@@ -14,7 +14,8 @@ import { models as coverSoldierModels } from '/core3d/actor/soldiers/CoverSoldie
 import * as rifleman from '/core3d/actor/derived/ww2/ResistanceFighter.js'
 import * as partisan from '/core3d/actor/derived/ww2/PartisanLowpoly.js'
 import * as gunner from '/core3d/actor/derived/ww2/SovietPartisan.js'
-import { YardAttacker, YardDefender, YardWalk } from '/scenes/drvar/yardCover.js'
+import { YardDefender, YardWalk } from '/scenes/drvar/yardCover.js'
+import CoverFighter from '/core/gameplay/controllers/CoverFighter.js'
 import { createPageElements } from './helpers/dom.js'
 
 test('crouching keeps feet on the ground, slows movement, and uses a real stone wall as cover', () => {
@@ -41,7 +42,7 @@ test('crouching keeps feet on the ground, slows movement, and uses a real stone 
   assert.equal(seen(), false)
 
   // The wall interrupts a burst already aimed at the player.
-  const shooter = new YardAttacker(attacker, { targets: [player], clearShot: seen, sees: seen })
+  const shooter = new CoverFighter(attacker, { targets: [player], clearShot: seen, sees: seen })
   attacker.fireAt(player)
   attacker.setState('attack')
   const health = player.health.current

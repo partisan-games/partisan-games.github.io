@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { clipFor, playOnce, restOnGround } from '/core3d/actor/characters/fall.js'
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js'
 import Health from '/core/gameplay/Health.js'
 import { loadedModel } from '/core3d/assets/models.js'
@@ -33,9 +34,7 @@ export default class MortarCrew {
       mesh.position.set(index ? .48 : -.50, 0, index ? .38 : .12)
       mesh.rotation.y = index ? 1.45 : -1.5
       this.mesh.add(mesh)
-      const tracks = death.tracks.filter(track => figure.getObjectByName(track.name.split('.')[0]))
-      return { mesh, figure, pose, health: new Health({ maximum: 48 }),
-        death: new THREE.AnimationClip(death.name, death.duration, tracks) }
+      return { mesh, figure, pose, health: new Health({ maximum: 48 }), death: clipFor(figure, death) }
     })
     this.round = makeRound()
     this.mesh.add(this.round)
@@ -82,10 +81,7 @@ export default class MortarCrew {
       if (!member.health.damage(damage)) continue
       member.figure.position.set(0, 0, 0)
       member.mixer = new THREE.AnimationMixer(member.figure)
-      const fall = member.mixer.clipAction(member.death)
-      fall.setLoop(THREE.LoopOnce, 1)
-      fall.clampWhenFinished = true
-      fall.play()
+      playOnce(member.mixer, member.death)
       member.mixer.update(0)
     }
     if (!this.ready) {
@@ -131,10 +127,7 @@ export default class MortarCrew {
     for (const member of this.members) if (member.mixer) {
       member.mixer.update(dt)
       if (member.mixer.time >= member.death.duration) {
-        member.mesh.updateMatrixWorld(true)
-        member.figure.traverse(part => part.skeleton?.update())
-        const ground = this.mesh.getWorldPosition(new THREE.Vector3()).y
-        member.mesh.position.y += ground - new THREE.Box3().setFromObject(member.figure, true).min.y
+        restOnGround(member.mesh, member.figure, this.mesh.getWorldPosition(new THREE.Vector3()).y)
         member.mixer = null
       }
     }

@@ -1,8 +1,8 @@
 import GameObject2D from '/core/actor/GameObject2D.js'
-import canvas2d from '/core/io/canvas2d.js'
+import { viewport } from '/core/io/canvas2d.js'
 
 export default class Recurring extends GameObject2D {
-  constructor({ src, groundY, probability = .25, x = Math.random() * canvas2d.width + canvas2d.width, callback, ...rest } = {}) {
+  constructor({ src, groundY, probability = .25, x = Math.random() * viewport.width + viewport.width, callback, ...rest } = {}) {
     super(src, { x, ...rest })
     this.wrapElapsed = 0
     this.probability = probability

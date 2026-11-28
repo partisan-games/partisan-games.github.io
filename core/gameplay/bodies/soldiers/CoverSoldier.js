@@ -68,12 +68,15 @@ const states = {
  * A soldier on foot, seen from the front, who fights from where he stands: sent to a `goal` `{ x, z, cover }`, he runs
  * there, by the points `{ x, z }` of his route first, and, if `cover` gives the height of a cover there in metres, ducks behind it, seen still if it is `overlooked`. Told to fire at a `target`, any body with `alive` and `takeHit`, he
  * rises, aims for a while, so the other side can shoot him first, then fires a burst that hurts the target each
- * second until told to cease fire or the target dies. Behind cover he can be hit only while he is up.
+ * second until told to cease fire or the target dies. Behind cover he can be hit only while he is up. On uneven
+ * ground, `groundAt(x, z)` gives its height, and he keeps his feet on it.
  */
 export default class CoverSoldier extends Body {
-  constructor({ speed = coverSoldier.speed, size = coverSoldier.size, ...rest } = {}) {
+  constructor({ speed = coverSoldier.speed, size = coverSoldier.size, groundAt = null, ...rest } = {}) {
     super({ size, ...rest, states })
     this.speed = speed
+    this.groundAt = groundAt
+    if (groundAt) this.y = groundAt(this.x, this.z) + size.height / 2
     this.goal = null
     /** The points he still runs by on his way to his goal. */
     this.route = []
@@ -101,6 +104,11 @@ export default class CoverSoldier extends Body {
 
   ceaseFire() {
     if (this.state === 'aim' || this.state === 'attack') this.setState('idle')
+  }
+
+  update(dt) {
+    super.update(dt)
+    if (this.groundAt) this.y = this.groundAt(this.x, this.z) + this.size.height / 2
   }
 
   /** Whether a shot can reach him: always in the open, behind cover too low for him and while he is up to fire. */

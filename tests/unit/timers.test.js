@@ -37,3 +37,22 @@ test('lightning lights the sky for half a second and the thunder follows by dist
   play(.1)
   assert.equal(light.intensity, 1, 'dark again at 0.55 s')
 })
+
+test('lightning in a second game brings back that game\'s own light and sky, not the first one\'s', async t => {
+  const { lightningStrike } = await import('/core3d/light.js')
+  const { Color } = await import('three')
+  t.mock.method(Math, 'random', () => 0)
+  for (const [intensity, sky] of [[1, 0x223344], [.5, 0x556677]]) {
+    const clock = new GameClock()
+    const scope = new ResourceScope({ clock })
+    t.after(() => scope.dispose())
+    const light = new AmbientLight(0xffffff, intensity)
+    const scene = new Scene()
+    scene.background = new Color(sky)
+    scene.userData.audio = { output: { preload() {} }, emit() {} }
+    lightningStrike(light, scene, scope)
+    clock.advance(1)
+    assert.equal(light.intensity, intensity)
+    assert.equal(scene.background.getHex(), sky)
+  }
+})

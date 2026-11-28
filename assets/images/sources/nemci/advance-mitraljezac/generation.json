@@ -1,0 +1,55 @@
+{
+  "tool": "built-in image_gen",
+  "references": [
+    "previous.webp",
+    "assets/images/sources/nemci/advance-strelac/movement.png"
+  ],
+  "prompt": "Draw a complete game-ready pixel-art animation sheet for the German machine gunner in the FIRST reference, faithfully preserving his identity, clothing colors and belt-fed compact dark machine gun with hanging brass ammunition belt. Use SECOND reference only as the required style and proportions: simple muted grey-olive jacket, stone-grey trousers, charcoal boots and steel helmet, black belt with small pouches, lean adult figure, realistically small head, few clean flat shadow clusters, thin selective dark contours. The gunner is a different man from that reference. Keep the same compact machine gun in all action poses, no rifle substitution. EXACTLY FOUR COLUMNS by SEVEN ROWS, 28 isolated full-body figures, same adult body scale throughout. Portrait sheet, ideally 1024x1792 or larger so a standing figure has at least 170-190 actual drawn pixels. Transparent background and ample clear gaps between every pose, no ground, no labels, shadows, borders or effects. All poses face RIGHT in true side view. Row1 four near-identical standing idle aim poses with only tiny controlled breathing, both feet planted, gun horizontal at shoulder, same head and body position. Rows2,3,4 together show ONE 12-frame rightward walk cycle while holding the gun at chest height pointing right, first six frames one leg step and second six opposite leg step: heel-contact, weight-shift, passing under hip, toe push, knee swings, next contact. Natural small rise and fall, no sliding or both legs moving together, hands keep weapon steady. Row5 four standing firing poses, tiny recoil then recovery, keep ammo belt and gun consistent, NO painted muzzle flash as engine supplies it. Row6 four hit reactions, still the same soldier: flinch back, bend knee and lean, regain balance, recover to idle. Row7 four non-graphic death fall poses: stagger back, knees buckle, drop to one knee with hand to ground, fully collapsed on side with limp limbs and machine gun beside hands. Prone figure may be wide, keep entire silhouette isolated within its cell and preserve normal body size. Maintain clean fine pixel detail at natural scale, no deliberate big coarse blocks, no smooth painted surfaces. Uniform is plain fabric with restrained same-color folds, never camouflage.",
+  "source": "poses.png",
+  "preparation": "prepare.py",
+  "output": "assets/images/game-ready/vojnici/advance-gunner.webp",
+  "frame": [
+    256,
+    212
+  ],
+  "gutter": 4,
+  "anchor": [
+    88,
+    196
+  ],
+  "standingPixels": 180,
+  "clips": {
+    "walk": {
+      "row": 0,
+      "frames": 12
+    },
+    "idle": {
+      "row": 1,
+      "column": 0
+    },
+    "fire": {
+      "row": 1,
+      "columns": [
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "hit": {
+      "row": 1,
+      "columns": [
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "dead": {
+      "row": 2,
+      "frames": 4
+    }
+  },
+  "sourceSha256": "d9fd376c43674a5cad5d12e0b37d37d313da7d12e36a1f19f5f29c10b6ecef16",
+  "outputSha256": "d8ff1ffc4bb77538a632cba9743d65bd05b36c562125635c23498365e37b6092"
+}

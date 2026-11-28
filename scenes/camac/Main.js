@@ -1,5 +1,5 @@
 import Scene2D from '/core/Scene2D.js'
-import canvas2d from '/core/io/canvas2d.js'
+import { canvas2d, viewport } from '/core/io/canvas2d.js'
 import Input from '/core/io/Input.js'
 import { inputLayouts } from '/core/io/inputLayouts.js'
 import { icons } from '/core/io/icons.js'
@@ -11,7 +11,7 @@ import { screenView } from '/core/actor/worldView.js'
 import Boat from '/core/gameplay/bodies/boats/Boat.js'
 import TurnKeys from '/core/gameplay/controllers/TurnKeys.js'
 import BoatSprite from '/core/actor/boats/BoatSprite.js'
-import Obala from './Obala.js'
+import Obala, { channel } from './Obala.js'
 import SBoatEncounter from './SBoatEncounter.js'
 import collideWithWreck from './wreckCollision.js'
 import BoatCamera from './BoatCamera.js'
@@ -35,24 +35,25 @@ const stagePause = 2
 /**
  * The stages, sailed in turn without a new coin: the name a stage is announced by, the coast painted along it, how
  * far the boat sails it, in pixels, the sides its islands lie on in turn when it has its own (-1 above, 1 below, 0
- * both), the pace of the S-boats' passes (seconds before the first and between two), its fleet, and whether it ends
+ * both), its fleet, which comes along the way, and whether it ends
  * landing troops at a pier: out of the harbour of Vis by night, among rocky islands on both sides, the landing on
  * Šolta, and back across the channel.
  */
 export const stages = [
-  { name: 'Out of Vis harbour', coast: 'vis-luka', length: 20000, sides: [0, 1, 0, -1, 0], sBoats: { first: 6, quiet: 14 }, fleet: ['german-skiff', 'german-launch', 'vorpostenboot', 'rboot', 'german-patrol-vessel', 'sboat'] },
-  { name: 'Assault on Šolta', coast: 'solta', length: 9000, sBoats: { first: 10, quiet: 20 }, fleet: ['german-launch', 'german-skiff', 'mfp', 'german-patrol-vessel', 'sboat'], landing: true },
-  { name: 'Back to Vis', coast: 'vis-kanal', length: 8000, sBoats: { first: 4, quiet: 12 }, fleet: ['sboat', 'rboot', 'german-patrol-vessel', 'german-skiff', 'german-launch'] },
+  { name: 'Out of Vis harbour', coast: 'vis-luka', length: 20000, sides: [0, 1, 0, -1, 0], fleet: ['german-skiff', 'german-launch', 'vorpostenboot', 'rboot', 'german-patrol-vessel', 'sboat'] },
+  { name: 'Assault on Šolta', coast: 'solta', length: 9000, fleet: ['german-launch', 'german-skiff', 'mfp', 'german-patrol-vessel', 'sboat'], landing: true },
+  { name: 'Back to Vis', coast: 'vis-kanal', length: 8000, fleet: ['sboat', 'rboot', 'german-patrol-vessel', 'german-skiff', 'german-launch'] },
 ]
 
 export default class CamacScene extends Scene2D {
   /** `stage` is the one a game starts at, the first unless asked otherwise. */
-  constructor({ stage = 0, ...options } = {}) {
+  constructor({ stage = 0 } = {}) {
     super({
       controlKeys: { ...baseControls, [keys.down.label]: '', [attackLabels.Space]: 'shoot', [keys.attack2.label]: 'rocket' },
       intro: text.intro,
       reportText: text.report,
-      ...options,
+      // a window 1920 px wide shows the channel as before, at its natural size
+      view: { width: 1920, height: channel.height },
     })
     this.stage = stage
   }
@@ -66,8 +67,8 @@ export default class CamacScene extends Scene2D {
     /** The enemies in play, which the boat's gun hits, and those in play with their views and controllers. */
     this.targets = []
     this.enlisted = []
-    this.startX = this.camera.screenX(canvas2d.width, 0)
-    this.player = new Boat({ x: this.startX / pxPerMeter, z: canvas2d.height / 2 / pxPerMeter, startX: this.startX / pxPerMeter,
+    this.startX = this.camera.screenX(viewport.width, 0)
+    this.player = new Boat({ x: this.startX / pxPerMeter, z: viewport.height / 2 / pxPerMeter, startX: this.startX / pxPerMeter,
       clock: this.session.clock, targets: this.targets, canFire: () => this.running && this.onScreen(this.player),
       view: this.screenView })
     this.playerView = new BoatSprite(this.player, { projection: this.projection, camera: this })
@@ -89,14 +90,15 @@ export default class CamacScene extends Scene2D {
     const stage = stages[this.stage]
     for (const enemy of [...this.enlisted]) this.discharge(enemy)
     this.remove(...this.stageScenery)
-    Object.assign(this.player, { x: this.startX / pxPerMeter, z: canvas2d.height / 2 / pxPerMeter, vx: 0, vz: 0, yaw: 0 })
+    Object.assign(this.player, { x: this.startX / pxPerMeter, z: viewport.height / 2 / pxPerMeter, vx: 0, vz: 0, yaw: 0 })
     this.camera = new BoatCamera()
     this.cameraX = 0
     if (!this.controllers.includes(this.keys)) this.controllers.push(this.keys)
     this.obala = new Obala(canvas2d, stage.coast, { start: this.startX, length: stage.length, sides: stage.sides })
     /** Where the stage ends, in pixels: at its pier, or ahead on the open sea. */
     this.finishX = this.startX + stage.length
-    this.encounter = new SBoatEncounter({ scene: this, target: this.player, pace: stage.sBoats, fleet: stage.fleet })
+    this.encounter = new SBoatEncounter({ scene: this, target: this.player, start: this.startX, length: stage.length,
+      fleet: stage.fleet })
     this.minefield = new Minefield({ scene: this, stage })
     this.shoreDefenses = new ShoreDefenses({ coast: this.obala, scene: this, target: this.player })
     this.airRaids = new AirRaids({ scene: this, target: this.player })
@@ -134,7 +136,7 @@ export default class CamacScene extends Scene2D {
   onScreen(body) {
     const { x, y } = this.projection.point(body)
     const half = this.projection.length(Math.max(body.size.length, body.size.width)) / 2
-    return x + half >= this.cameraX && x - half <= this.cameraX + canvas2d.width && y + half >= 0 && y - half <= canvas2d.height
+    return x + half >= this.cameraX && x - half <= this.cameraX + viewport.width && y + half >= 0 && y - half <= viewport.height
   }
 
   /** Puts an enemy in play: `{ body, view }`, with its `controllers`. */
@@ -180,8 +182,8 @@ export default class CamacScene extends Scene2D {
     const halfX = (dx * boat.size.length + dz * boat.size.width) * pxPerMeter / 2
     const halfY = (dz * boat.size.length + dx * boat.size.width) * pxPerMeter / 2
     const { x, y } = this.projection.point(boat)
-    const upper = this.obala.edgeRange(x - halfX, x + halfX, -1)?.max ?? 0
-    const lower = this.obala.edgeRange(x - halfX, x + halfX, 1)?.min ?? this.canvas.height
+    const upper = this.obala.edgeRange(x - halfX, x + halfX, -1)?.max ?? channel.top
+    const lower = this.obala.edgeRange(x - halfX, x + halfX, 1)?.min ?? channel.bottom
     const middle = (upper + lower) / 2
     const min = Math.min(middle, upper + halfY), max = Math.max(middle, lower - halfY)
     if (y >= min && y <= max) return
@@ -217,7 +219,7 @@ export default class CamacScene extends Scene2D {
     if (this.input.attack2) this.player.fireRocket()
     super.update(dt, t)
     this.camera.update(dt, this.player.alive && this.input.up, this.projection.point(this.player).x > this.startX)
-    this.cameraX = this.camera.left(this.projection.point(this.player).x, canvas2d.width, this.playerView.width || 0)
+    this.cameraX = this.camera.left(this.projection.point(this.player).x, viewport.width, this.playerView.width || 0)
     this.splashHits()
     if (wreck) collideWithWreck(this.player, wreck.body, before.player, before.wreck)
     this.keepOnWater()
@@ -225,7 +227,7 @@ export default class CamacScene extends Scene2D {
     for (const { view, x, y } of trails) this.waterEffects.trail(view, { x, y }, dt)
     this.landing?.update()
     if (this.landing?.active) this.releaseKeys()
-    this.cameraX = this.camera.left(this.projection.point(this.player).x, canvas2d.width, this.playerView.width || 0)
+    this.cameraX = this.camera.left(this.projection.point(this.player).x, viewport.width, this.playerView.width || 0)
     if (this.player.dead) this.defeat()
     else if (!this.landing && toFinish <= 0) this.finishStage()
   }

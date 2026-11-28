@@ -1,3 +1,4 @@
+import { clamp } from '/core/utils.js'
 import Doppler from './Doppler.js'
 import { resolveAudioProfile, distanceCutoff, screenMix } from './audioProfiles.js'
 
@@ -6,7 +7,6 @@ const listenerTransitionTime = .5
 /** Time constant of ordinary output smoothing between updates, in seconds. */
 const smoothingTime = .03
 
-const clamp = (value, min, max) => Math.max(min, Math.min(max, value))
 const smoothing = dt => -Math.expm1(-dt / smoothingTime)
 
 export function validateDistanceProfile({ nearDistance, fadeStart, maxDistance } = {}) {

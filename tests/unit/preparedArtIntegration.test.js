@@ -99,12 +99,32 @@ test('the partisan rises before walking, kneels before firing, and uses the stan
   assert.deepEqual(ctx.draws[1].slice(1, 5), [800, 320, 160, 160])
 })
 
+test('both mortar crews draw standing, loading, reaching and falling from the same atlas', async() => {
+  const { default: MortarCrewSprite } = await import('/core/actor/soldiers/MortarCrewSprite.js')
+  for (const [italian, column, fallRow] of [[true, 0, 1], [false, 3, 2]]) {
+    const body = new Crew({ x: 5, yaw: italian ? Math.PI : 0 })
+    const view = new MortarCrewSprite(body, { italian, ...viewOptions() })
+    loadAtlas(view.sheet, 1488, 660)
+    const ctx = context()
+    for (const [state, offset] of [['idle', 0], ['load', 2], ['attack', 1]]) {
+      body.setState(state)
+      view.render(ctx)
+      assert.deepEqual(ctx.draws.at(-1).slice(0, 5), [view.sheet.image, 4 + (column + offset) * 248, 4, 240, 212])
+    }
+    body.takeHit(100)
+    body.update(2)
+    view.update(2)
+    view.render(ctx)
+    assert.deepEqual(ctx.draws.at(-1).slice(0, 5), [view.sheet.image, 1244, 4 + fallRow * 220, 240, 212])
+  }
+})
+
 test('a rifleman shows the reload during his existing shot cooldown and cannot shoot in an explicit reload', () => {
   const clock = new Clock()
   const body = new Rifleman({ clock, random: () => 0 })
   const view = new RiflemanView(body, { art: spriteArt.rifleman, ...viewOptions() })
-  loadAtlas(view, 512, 768)
-  loadAtlas(view.reloadArt, 1024, 128)
+  loadAtlas(view, 1984, 1180)
+  loadAtlas(view.reloadArt, 1984, 1180)
   body.setState('attack')
   clock.advance(.1)
   body.update(.1)
@@ -116,20 +136,22 @@ test('a rifleman shows the reload during his existing shot cooldown and cannot s
   view.render(ctx)
   assert.equal(body.shotsFired, 1, 'the existing two-second fire rate is unchanged')
   assert.equal(ctx.draws[0][0], view.reloadArt.image)
+  assert.equal(view.reloadArt.image.src, view.image.src)
+  assert.equal(ctx.draws[0][2], 712)
   body.setState('reload')
   assert.equal(body.shoot(), false)
   body.update(1.4)
   view.update(1.4)
   view.render(ctx)
   assert.equal(ctx.draws.at(-1)[0], view.reloadArt.image)
-  assert.equal(ctx.draws.at(-1)[1], 896, 'the final reload phase is sampled at its measured action time')
+  assert.equal(ctx.draws.at(-1)[1], 1740, 'the final reload phase is sampled at its measured action time')
   body.update(.21)
   assert.equal(body.state, 'idle')
   body.setState('dead')
   view.update(0)
   view.render(ctx)
   assert.equal(ctx.draws.at(-1)[0], view.image, 'death cancels the reload presentation')
-  assert.equal(ctx.draws.at(-1)[2], 256)
+  assert.equal(ctx.draws.at(-1)[2], 240)
 })
 
 for (const yaw of [0, Math.PI]) test(`Hummel fires a real shell at the drawn muzzle and then returns to idle, yaw ${yaw}`, t => {

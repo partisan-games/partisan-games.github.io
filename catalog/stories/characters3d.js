@@ -1,8 +1,9 @@
-import { MathUtils, NearestFilter, NearestMipmapLinearFilter } from 'three'
+import { MathUtils, NearestFilter, NearestMipmapLinearFilter, Vector3 } from 'three'
 import Stage3D from '../Stage3D.js'
 import TwoHandedGrip from '/core3d/actor/characters/TwoHandedGrip.js'
 import dressFighter, { outfitTexture } from '/core3d/actor/characters/dressFighter.js'
-import { variants, infantryWeapons } from '/core3d/actor/derived/ww2/partisanLooks.js'
+import { variants, infantryWeapons, infantryModels } from '/core3d/actor/derived/ww2/partisanLooks.js'
+import makeInfantryFighter, * as infantryFighterModule from '/core3d/actor/characters/InfantryFighter.js'
 import * as italianLooksModule from '/core3d/actor/derived/ww2/italianLooks.js'
 import { poseSurrender, surrenderArms } from '/core3d/actor/characters/surrenderPose.js'
 import { loadedModel, requestModels } from '/core3d/assets/models.js'
@@ -465,7 +466,37 @@ const chetnikRifleman = {
   },
 }
 
+/**
+ * The rifleman of a Jablanica fort, firing at an unseen stand-in 20 m ahead; the buttons fell him, and he lies on
+ * the ground, or make him surrender, dropping his rifle.
+ */
+const fortRifleman = {
+  id: 'borac-u-utvrdjenju-3d', name: 'Borac u utvrđenju', game: 'Battle for Jablanica', block: infantryFighterModule,
+  stage: Stage3D, catalogGroup: ['Vojnici', 'Partizani'],
+  create: async stage => {
+    await requestModels(infantryModels, { parallelAnimations: true })
+    const textures = new Map()
+    stage.session.scope.add(() => textures.forEach(texture => texture.dispose()))
+    const fighter = makeInfantryFighter(variants.strelac, [{ position: new Vector3(0, 1, 20) }], textures)
+    stage.scene.add(fighter.mesh)
+    fighter.place(new Vector3(), () => 0)
+    const { body } = fighter
+    let surrendered = false
+    Object.defineProperty(body, 'acts', { value: ['fall', 'surrender'] })
+    body.act = act => {
+      if (act === 'fall') fighter.fall()
+      else if (body.alive && !surrendered) {
+        surrendered = true
+        fighter.surrender()
+      }
+    }
+    stage.controllers.push({ update: dt => surrendered ? fighter.updateSurrender(dt, false) : fighter.update(dt) })
+    return body
+  },
+}
+
 export const ww2 = [
+  fortRifleman,
   germanHeavyInfantry,
   germanRifleman,
   character('nacisticki-agent-3d', 'Nacistički agent', library, naziAgentModule),

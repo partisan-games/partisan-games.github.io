@@ -47,9 +47,13 @@ test('the city draws nothing until its picture has loaded', () => {
   assert.equal(drawn.length, 0)
 })
 
-test('a picture is drawn with its own ground strip on the scene ground line', () => {
+test('a picture is drawn with its own ground strip on the scene ground line', async() => {
   const calls = []
-  const canvas = { width: 800, height: 600, getContext: () => ({ drawImage: (...args) => calls.push(args) }) }
+  const { canvas2d, viewport } = await import('/core/io/canvas2d.js')
+  // the screen shows 800 × 600 of the world
+  Object.assign(canvas2d, { width: 800, height: 600 })
+  viewport.required = null
+  const canvas = { getContext: () => ({ drawImage: (...args) => calls.push(args) }) }
   const background = new BattleBackground(canvas, battlefields.sremFront1945, { groundY: 480 })
   const { width, height, ground } = battlefields.sremFront1945
   background.drawOnGround('picture', width, height)
@@ -89,7 +93,7 @@ function layerLoading(t, response = { ok: true, json: async() => ({ width: 1536,
 
 test('the scene waits for Batina clouds as well as its environment plate, and loads no living things there', async t => {
   const { background, images, loaded } = layerLoading(t)
-  const { default: Scene } = await import('/core/Scene.js')
+  const { default: Scene } = await import('/core/Scene2D.js')
   let ready = false
   const waiting = Scene.prototype.imagesLoaded.call({ children: [], background }).then(() => {
     ready = true
@@ -109,13 +113,13 @@ test('the scene waits for Batina clouds as well as its environment plate, and lo
 
 test('a failed Batina layout reaches the scene loading error path', async t => {
   const { background } = layerLoading(t, { ok: false })
-  const { default: Scene } = await import('/core/Scene.js')
+  const { default: Scene } = await import('/core/Scene2D.js')
   await assert.rejects(Scene.prototype.imagesLoaded.call({ children: [], background }), /Background layout could not be loaded/)
 })
 
 test('a missing Batina cloud layer reaches the scene loading error path', async t => {
   const { background, images, loaded } = layerLoading(t)
-  const { default: Scene } = await import('/core/Scene.js')
+  const { default: Scene } = await import('/core/Scene2D.js')
   const waiting = assert.rejects(Scene.prototype.imagesLoaded.call({ children: [], background }), /Image could not be loaded/)
   loaded(images[0])
   images[1].dispatchEvent(new Event('error'))
@@ -137,7 +141,7 @@ test('optional props are awaited and composed afresh without changing the source
   }))
   const props = [{ id: 'partisan-fallen-prone', x: 700, y: 780 }]
   const background = new BattleBackground({ width: 800, height: 600, getContext: () => ({}) }, { ...battlefields.grahovo, props })
-  const { default: Scene } = await import('/core/Scene.js')
+  const { default: Scene } = await import('/core/Scene2D.js')
   let ready = false
   const waiting = Scene.prototype.imagesLoaded.call({ children: [], background }).then(() => {
     ready = true

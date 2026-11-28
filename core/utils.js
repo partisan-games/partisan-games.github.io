@@ -6,6 +6,9 @@ export function shuffle(a) {
   return a
 }
 
+/** `value` kept within `min` and `max`, by default the share from 0 to 1. */
+export const clamp = (value, min = 0, max = 1) => Math.max(min, Math.min(max, value))
+
 export function randomInRange(min, max) {
   return Math.random() * (max - min) + min
 }

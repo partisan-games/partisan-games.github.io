@@ -1,11 +1,8 @@
 import { keyboard } from './io/Keyboard.js'
 import { keys } from './io/keys.js'
-import imageReady from './io/imageReady.js'
-import { wreckFor } from './actor/wreckView.js'
 import GameLoop from './GameLoop.js'
 import UI from '../ui/UI.js'
 import GameSession from './runtime/GameSession.js'
-import FixedStep from './runtime/FixedStep.js'
 import PausePolicy from './PausePolicy.js'
 import World from './World.js'
 import SceneAudio from './io/audio/SceneAudio.js'
@@ -19,13 +16,10 @@ const canvasOwners = new WeakMap()
 export default class Scene {
   constructor({
     usePointerLock, controlKeys, intro, reportText, customStartScreen, startButtonText, showControls, uiStyle, canvas, disableEvents = false,
-    fixedStep = false,
   } = {}) {
     this.usePointerLock = usePointerLock
     this.disableEvents = disableEvents
     this.session = new GameSession()
-    // a scene that opts in updates its world in equal steps instead of once per drawn frame
-    if (fixedStep) this.stepper = new FixedStep()
     this.gameLoop = new GameLoop(this.loop)
     this.ui = new UI(this, {
       reportText, intro, customStartScreen, startButtonText, showControls, controlKeys, uiStyle,
@@ -102,17 +96,9 @@ export default class Scene {
   /** A click anywhere on the page, for games that react to it; the start and pause screens handle their own buttons. */
   handleClick() {}
 
+  /** Waits for the pictures the first frame draws; a 3D scene loads its models in init(). */
   imagesLoaded() {
-    const withDescendants = children => children.flatMap(object =>
-      [object, ...withDescendants(object.children || [])]
-    )
-    const roots = [...new Set([...this.children, this.player, this.background].filter(Boolean))]
-    const images = withDescendants(roots).filter(({ image }) => image).flatMap(object => {
-      // an object destroyed from the start, such as a ruin in the scenery, is drawn as its wreck at once
-      const wreck = object.dead && wreckFor(object.image.src)
-      return [imageReady(object.image, object.imageLoaded), ...wreck ? [imageReady(wreck)] : []]
-    })
-    return Promise.all(images)
+    return Promise.resolve()
   }
 
   /** Gets ready what the player chose on the start screen, such as a plane to load; a game with choices overrides it. */
@@ -219,7 +205,6 @@ export default class Scene {
 
   unpause() {
     this.gameLoop.unpause()
-    this.stepper?.reset()
     this.session.resume()
     this.syncSounds()
     this.ui.hideScreen()
@@ -245,38 +230,22 @@ export default class Scene {
 
   render() {}
 
-  /** Game rules for one simulation step, in a scene with `fixedStep`. */
-  fixedUpdate() {}
-
-  /** Camera, animations and anything else seen, once per drawn frame, in a scene with `fixedStep`. */
-  present() {}
+  /** Draws the frame: the scene cleared, then what it shows. */
+  draw() {
+    this.clear()
+    this.render()
+  }
 
   loop = (dt, t) => {
     const audioTime = this.session.presentationClock.now
     this.syncSounds()
-    if (this.stepper) this.simulate(dt, t)
-    else {
-      this.session.update(dt)
-      this.handleInput(dt)
-      this.update(dt, t)
-    }
+    this.session.update(dt)
+    this.handleInput(dt)
+    this.update(dt, t)
     this.syncSounds()
     this.sceneAudio.update(this.session.presentationClock.now - audioTime)
-    this.clear()
-    this.render()
+    this.draw()
     this.ui.render(t)
-  }
-
-  /** Input once per drawn frame, so a press acts once however many steps follow; then the steps; then what is seen. */
-  simulate(dt, t) {
-    this.handleInput(dt)
-    const { step } = this.stepper
-    for (let i = this.stepper.advance(dt); i > 0; i--) {
-      this.session.update(step)
-      this.update(step, t)
-      this.fixedUpdate(step)
-    }
-    this.present(dt, t)
   }
 
   finish() {

@@ -1,9 +1,9 @@
 import { randomInRange } from '/core/utils.js'
-import canvas2d from '/core/io/canvas2d.js'
+import { viewport } from '/core/io/canvas2d.js'
 import Recurring from './Recurring.js'
 import Sound from '/core/io/audio/SoundSource.js'
 
-const randomHeight = () => randomInRange(canvas2d.height * .2, canvas2d.height * .4)
+const randomHeight = () => randomInRange(viewport.height * .2, viewport.height * .4)
 
 export const italianAirplanePictures = {
   fiat: 'game-ready/avioni/fiat-cr42.webp',

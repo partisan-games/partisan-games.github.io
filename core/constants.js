@@ -16,8 +16,8 @@ export const origins = Object.freeze({
 
 /** CSS skies a 3D view shows behind its transparent canvas. */
 export const skyGradients = {
-  svetla: 'linear-gradient(to bottom, #94c5f8 1%, #a6e6ff 70%, #b1b5ea 100%)',
-  modra: 'linear-gradient(180deg, #0B3D91 0%, #000000 100%)',
-  suton: 'linear-gradient(to bottom, #ff8a00 0%, yellow 100%)',
-  mrkla: 'linear-gradient(to bottom, #020111 70%, #191621 100%)',
+  light: 'linear-gradient(to bottom, #94c5f8 1%, #a6e6ff 70%, #b1b5ea 100%)',
+  deepBlue: 'linear-gradient(180deg, #0B3D91 0%, #000000 100%)',
+  dusk: 'linear-gradient(to bottom, #ff8a00 0%, yellow 100%)',
+  night: 'linear-gradient(to bottom, #020111 70%, #191621 100%)',
 }

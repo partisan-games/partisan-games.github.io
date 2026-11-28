@@ -25,7 +25,7 @@ const key = (type, code) => document.dispatchEvent(new KeyboardEvent(type, { cod
 /** The scene of `mission`: by default the first, which starts in the air with enemies of every kind. */
 function createScene(t, { mission = 0, manager = {} } = {}) {
   continueWithMission(mission)
-  const scene = new FranjoKluzScene(manager)
+  const scene = new FranjoKluzScene({ manager })
   scene.init()
   scene.clear = () => {}
   scene.session.start()
@@ -591,4 +591,16 @@ test('the far clouds are drawn behind the groves and the plane, so they never hi
   assert.ok(clouds.depth < groves.depth, 'the clouds are the farthest layer')
   assert.ok(clouds.position.z > groves.position.z)
   assert.ok(clouds.position.z > scene.playerView.position.z)
+})
+
+test('a mission in the air starts as high above the ground on a low and a tall screen', async t => {
+  const screen = (await import('/core/io/canvas2d.js')).default
+  const heights = []
+  for (const height of [600, 1440]) {
+    Object.assign(screen, { width: 1920, height })
+    const scene = createScene(t)
+    assert.equal(scene.mission.takeoff, false, 'the first mission starts in the air')
+    heights.push(scene.player.y)
+  }
+  assert.equal(heights[0], heights[1])
 })

@@ -1,3 +1,4 @@
+import { clamp } from '/core/utils.js'
 import { wagons } from '/core3d/actor/derived/Train.js'
 
 /**
@@ -31,7 +32,6 @@ export const river = { half: 12, banks: 5, depth: 4, wavelength: 1300, swing: 15
 export const railway = { swing: 28, wavelength: 2900, piece: 8.04, span: 16.19 }
 
 const smooth = t => t * t * (3 - 2 * t)
-const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
 
 /** The floor's half-width and the hills' height at `u`, each part turning into the next over `blend` metres. */
 export function valleyAt(u) {

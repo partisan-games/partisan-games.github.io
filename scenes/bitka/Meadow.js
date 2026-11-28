@@ -1,3 +1,4 @@
+import { clamp } from '/core/utils.js'
 export const width = 480
 export const height = 270
 export const focalLength = 310
@@ -12,7 +13,6 @@ const treeLayers = [
 
 const mix = (a, b, factor) => a + (b - a) * factor
 const smooth = value => value * value * (3 - 2 * value)
-const clamp = value => Math.max(0, Math.min(1, value))
 
 function random(x, y) {
   const bits = Math.imul(x ^ 0x3f45, 0x27d4eb2d) ^ Math.imul(y ^ 0x71d3, 0x165667b1)

@@ -46,7 +46,9 @@ export default class AtlasSprite extends BodySprite {
     ctx.rotate(this.angle)
     ctx.scale(this.flipY, 1)
     ctx.imageSmoothingEnabled = false
-    const source = wrecked ? [0, 0, sourceWidth, sourceHeight] : atlasFrame(width, height, this.frame, art.clips[this.clip].row, art.gutter)
+    const clip = art.clips[this.clip]
+    const source = wrecked ? [0, 0, sourceWidth, sourceHeight]
+      : atlasFrame(width, height, (clip.firstColumn ?? 0) + this.frame, clip.row, art.gutter)
     ctx.drawImage(image, ...source,
       (dx - (left + right) / 2) * scale, this.height / 2 + (dy - art.anchor.y) * scale, sourceWidth * scale, sourceHeight * scale)
     ctx.restore()

@@ -4,7 +4,7 @@ import { bankHeight } from './Canyon.js'
 import { infantryWeapons, riflemanModel, variants } from '/core3d/actor/derived/ww2/partisanLooks.js'
 import dressNikoletina from '/core3d/actor/derived/ww2/nikoletinaLook.js'
 import dressSutjeska from '/core3d/actor/derived/ww2/sutjeskaLook.js'
-import makeInfantryFighter from './InfantryFighter.js'
+import makeInfantryFighter from '/core3d/actor/characters/InfantryFighter.js'
 
 const gunfireProfile = {
   nearDistance: 4, fadeStart: 25, maxDistance: 40, farCutoff: 1100,

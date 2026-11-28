@@ -13,7 +13,8 @@ before(async() => {
   ;({ formationMembers } = await import('/scenes/vis/formations.js'))
   ;({ settings } = await import('/scenes/vis/settings.js'))
   ;({ levels } = await import('/scenes/vis/levels.js'))
-  canvas2d = (await import('/core/io/canvas2d.js')).default
+  // what the screen shows of the world, where the waves fly
+  canvas2d = (await import('/core/io/canvas2d.js')).viewport
 })
 
 /** Plays `scene` until its plane has landed on the base, letting the pictures load between frames. */
@@ -193,7 +194,12 @@ test('a bomb shoots down the planes around the player, takes out their rounds, a
   const { scene, waves, play } = createScene(t, [{ at: 0, formation: 'line', count: 3, path: 'straight', x: .5 }])
   play(1.5)
   const { player } = scene
-  for (const { body } of waves.enemies) body.z = player.z - 5
+  // they hold just ahead of the player, whatever their path
+  for (const { body, flight } of waves.enemies) {
+    const { x } = body
+    flight.position = () => ({ x, z: player.z - 5 })
+    body.z = player.z - 5
+  }
   const [near] = waves.enemies
   near.body.reload.start(0)
   near.body.aimAt(player)
@@ -279,4 +285,16 @@ test('the chosen plane takes its own energy and bombs', t => {
   scene.prepare('breguet')
   assert.equal(scene.player.health.maximum, 12)
   assert.equal(scene.player.bombs, 5)
+})
+
+test('the fight flies alike on a wide and a narrow screen: the same sky to fly in and the same blast of a bomb', async t => {
+  const screen = (await import('/core/io/canvas2d.js')).default
+  const flights = []
+  for (const [width, height] of [[3440, 1440], [844, 390]]) {
+    Object.assign(screen, { width, height })
+    const { scene } = createScene(t)
+    const { bounds } = scene.player
+    flights.push([bounds.maxX - bounds.minX, bounds.maxZ - bounds.minZ, scene.player.z - bounds.minZ])
+  }
+  assert.deepEqual(flights[0], flights[1])
 })

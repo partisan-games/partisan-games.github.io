@@ -1,4 +1,4 @@
-import canvas2d from '/core/io/canvas2d.js'
+import { viewport } from '/core/io/canvas2d.js'
 import DiveBomber from '/core/gameplay/bodies/aircraft/DiveBomber.js'
 import DiveBomberSprite from '/core/actor/aircraft/DiveBomberSprite.js'
 import Bombardier from '/core/gameplay/controllers/Bombardier.js'
@@ -28,13 +28,13 @@ export default class AirAttack {
 
   /** The defenders, where the dive aims and its bomb bursts: in front of the trenches, near the bottom of the screen. */
   get defenders() {
-    return { ...this.projection.toWorld({ x: canvas2d.width / 2, y: canvas2d.height * airAttack.defendersAt }), alive: true }
+    return { ...this.projection.toWorld({ x: viewport.width / 2, y: viewport.height * airAttack.defendersAt }), alive: true }
   }
 
   launch() {
     const { projection, scene } = this
     const fromLeft = this.random() < .5
-    const { x } = projection.toWorld({ x: fromLeft ? -100 : canvas2d.width + 100, y: 0 })
+    const { x } = projection.toWorld({ x: fromLeft ? -100 : viewport.width + 100, y: 0 })
     const body = new DiveBomber({ x, y: airAttack.altitude, yaw: fromLeft ? 0 : Math.PI, canFire: () => scene.session.state === 'running',
       groundAt: () => this.defenders.y, onImpact: point => this.onBomb(point) })
     const view = new DiveBomberSprite(body, { projection, camera: still })
@@ -58,7 +58,7 @@ export default class AirAttack {
     const { plane } = this
     if (plane) {
       const { x } = this.projection.point(plane.body)
-      const gone = plane.body.alive && (plane.body.forward > 0 ? x > canvas2d.width + 200 : x < -200)
+      const gone = plane.body.alive && (plane.body.forward > 0 ? x > viewport.width + 200 : x < -200)
       if (gone || (plane.body.dead && plane.body.stateTime >= airAttack.fall)) this.clear()
       return
     }

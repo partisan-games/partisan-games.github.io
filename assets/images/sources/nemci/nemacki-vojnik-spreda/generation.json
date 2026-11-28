@@ -1,0 +1,33 @@
+{
+  "tool": "built-in image_gen",
+  "references": [
+    "assets/images/game-ready/vojnici/nemci-spreda-celo.webp",
+    "assets/images/game-ready/vojnici/nemci-spreda.webp",
+    "assets/images/armies/nemci/vojnici/vojnik-06.png",
+    "https://www.awm.gov.au/collection/C104954"
+  ],
+  "prompt": "Create a distinctly new complete WWII German infantry enemy sprite sheet for a fictional video game, following the first two references only for the silhouette of the original helmet and the actions, and the third for the original game pixel art style. The old large-headed drawing is NOT a body model. Fresh identity: adult man about forty, lean tall narrow torso, long realistic limbs, naturally small adult head (about 1/7.5 body height), narrow face, strong prominent jaw, visibly dark short mustache, tired eyes and thin eyebrows. Give him a DIFFERENT uniform from references: a 1943-pattern German army late-war field-grey wool blouse inspired by Australian War Memorial object REL/02702A, straight short skirt reaching only the top of thighs, four clearly drawn flat patch pockets with straight plain flaps (two chest, two hip), small grey buttons, matching collar, two black Y straps over the shoulders and a black belt, mid-grey trousers distinct from the blouse, dark low lace-up boots and muted grey ankle gaiters rather than tall riding boots. Dark grey steel helmet and no insignia. The short coat, low boots, Y straps and mustache must be identifiable even when small. Same new uniform and man throughout. He carries a wood-stock rifle, held across the chest at rest, brought up aimed toward the viewer during the firing pose. Clean restrained drawn pixel art with dark selective outlines, intentional small pixel clusters, subdued earthy tones, minimal texture, realistically proportioned, not cartoonish or over-detailed. Generate ONE transparent sheet with EXACTLY four equal columns by six equal rows, one complete full-body figure per cell and clear alpha margin, uniform drawing scale and boot line, intended natural standing height 180 freshly drawn pixels. Use 1024x1536 portrait sheet. Row 1 four nearly identical true FRONT facing idle poses holding the rifle lowered across the chest, slight breathing. Row 2 four frames WALK TO SCREEN LEFT in honest LEFT side/three-quarter view, legs alternating in planted contact, an under-body passing step, opposite contact and opposite passing step. Row 3 four matching WALK TO SCREEN RIGHT, correct opposite direction with distinctly alternating near and far boot placements; one boot at least always on the ground, hips gently shift, no leg crossing or sideways dance, rifle held steadily at low ready. Row 4 four FRONT-facing frames holding rifle aimed directly toward viewer at shoulder height, including a tiny recoil returned to aim, NO built-in muzzle flash. Row 5 four FRONT-facing non-graphic hit reactions: recoil slightly, shift weight, regain balance and return to standing, face unchanged. Row 6 four non-graphic staged fall frames: knees buckle, kneel and lose balance, tip onto side, lie fully on his side with rifle secured beside him; fully visible including both feet. Dark low-saturation uniform with simple shadow clusters, adult human figure, subdued palette. Strictly no ground, shadows, text, colored backgrounds, cell borders or duplicate people within any cell. True transparent alpha outside all silhouettes.",
+  "source": "poses.png",
+  "sourceSha256": "2e9bb2cba5a0d028653c716959643901b53f83fcfcc6840f5c7142d8f4d2e77a",
+  "preparation": "prepare.py",
+  "output": "assets/images/game-ready/vojnici/nemacki-vojnik-spreda.webp",
+  "outputSha256": "423cffb03397cbc8867c9e5467ea60d3b040058e4e366b8c678c1a13d77c0e16",
+  "cell": [
+    224,
+    212
+  ],
+  "gutter": 4,
+  "anchor": [
+    112,
+    197
+  ],
+  "standingPixels": 180,
+  "rows": [
+    "idle",
+    "walk-left",
+    "walk-right",
+    "attack",
+    "hit",
+    "dead"
+  ]
+}

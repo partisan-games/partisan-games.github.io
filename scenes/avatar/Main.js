@@ -28,7 +28,7 @@ export default class AvatarScene extends Scene3D {
       controlKeys: avatarControls,
       customStartScreen,
       uiStyle: 'white',
-      canvasBackground: skyGradients.suton,
+      canvasBackground: skyGradients.dusk,
     })
   }
 

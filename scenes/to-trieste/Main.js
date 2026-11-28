@@ -1,4 +1,5 @@
-import canvas2d, { ctx } from '/core/io/canvas2d.js'
+import { partisanTank, germanTank, somuaTank } from '/core/actor/tankLooks.js'
+import { ctx, viewport } from '/core/io/canvas2d.js'
 import Scene2D from '/core/Scene2D.js'
 import { healthBar } from '/ui/components.js'
 import { tankLeftControls } from '/ui/Controls.js'
@@ -33,7 +34,6 @@ import AntiTankGunSprite from '/core/actor/artillery/AntiTankGunSprite.js'
 import BunkerSprite from '/core/actor/artillery/BunkerSprite.js'
 import FighterSprite from '/core/actor/aircraft/FighterSprite.js'
 import DiveBomberSprite from '/core/actor/aircraft/DiveBomberSprite.js'
-import vehicleArt from '/core/actor/vehicleArt.js'
 import spriteArt from '/core/actor/spriteArt.js'
 import Route from './Route.js'
 import BattleFeedback from './BattleFeedback.js'
@@ -52,6 +52,12 @@ const levelLength = scroll * 180
  * front of the enemies and their buildings.
  */
 export const layers = Object.freeze({ ground: -.5, unit: -1, player: -1.5, projectile: -2, effect: -3 })
+/**
+ * The road between the enemies, in metres: a bunker every `bunker` metres and a vehicle every `vehicle` metres, as on a
+ * screen 1920 px wide, and planes come in `planeHeight` metres up; the same on every screen, so it is as hard on each
+ * (owner, 2026-11-28).
+ */
+export const spacing = { bunker: 62, vehicle: 120, planeHeight: 11.5 }
 /** Seconds before the first air raid and between the start of one and the next. */
 const raids = { first: 28, every: 36 }
 /** Its tanks do not break down: the column's fights are decided by health alone. */
@@ -73,12 +79,14 @@ export default class ToTriesteScene extends Scene2D {
   constructor() {
     super({ controlKeys: tankLeftControls,
       intro: text.intro,
-      reportText: text.report })
+      reportText: text.report,
+      // a window 1920 px wide shows the road as before, at its natural size, a narrower one smaller (owner, 2026-11-28)
+      view: { width: 1920, height: 400 } })
   }
 
   async init() {
     /** The line the road's units stand on, in pixels. */
-    this.groundLine = canvas2d.height * .8 + 24
+    this.groundLine = viewport.height * .8 + 24
     this.projection = sideProjection({ pxPerMeter, groundY: this.groundLine })
     /** What the screen shows, where rounds leave play. */
     this.screenView = screenView(this.projection, this)
@@ -86,17 +94,17 @@ export default class ToTriesteScene extends Scene2D {
     this.levelLength = levelLength
     this.route = new Route({ groundY: this.groundLine, distance: () => this.cameraX, length: levelLength })
     /** The view's left and its right for the tank, in metres, which keep the tank in it. */
-    this.bounds = { min: 0, max: toMeters(canvas2d.width * .9) }
+    this.bounds = { min: 0, max: toMeters(viewport.width * .9) }
     /** What the tank's shells can hit: every enemy in play. */
     this.targets = []
     // the tank rolls on with the column, as fast as the view moves along the road
-    this.player = new Tank({ kind: tankKinds.partisan, x: toMeters(randomInRange(0, canvas2d.width * .3)), yaw: 0,
+    this.player = new Tank({ kind: tankKinds.partisan, x: toMeters(randomInRange(0, viewport.width * .3)), yaw: 0,
       march: toMeters(scroll), clock: this.session.clock, targets: this.targets, bounds: this.bounds,
       canFire: () => this.running, breakdown: noBreakdown, performance: modelPerformance.partisanTank })
     this.player.y = this.player.size.height / 2
     this.vehicleCollisions = new VehicleCollisions(this.player)
-    this.playerView = new TankSprite(this.player, { art: vehicleArt.partisanTank, ...this.views, z: layers.player,
-      barrel: { src: 'game-ready/tenkovi/partizanski-tenk-cev-pixel.webp' }, shellLayer: layers.projectile })
+    this.playerView = new TankSprite(this.player, { art: partisanTank.art, ...this.views, z: layers.player,
+      barrel: partisanTank.barrel, shellLayer: layers.projectile })
     this.audioPlayer = () => this.playerView
     this.controllers.push(new TankKeys(this.player, { keyboard, keys: leftPlayerKeys }))
     // partisan riflemen of the Fourth Army hold positions by the road and fire while the enemy is in sight
@@ -106,17 +114,17 @@ export default class ToTriesteScene extends Scene2D {
     /** Every enemy in play: { sort, kind, body, view, controllers }, and the air raid now over the road. */
     this.hostiles = []
     this.raid = { next: 0, at: this.session.clock.now + raids.first, plane: null }
-    const bunkerGap = Math.max(480, canvas2d.width * .65)
-    let left = canvas2d.width + bunkerGap
+    // they wait beyond the right of the view
+    const right = toMeters(viewport.width)
+    let left = right + spacing.bunker
     for (const kind of ['house', 'pillbox']) {
-      const half = bunkerKinds[kind].size.length * pxPerMeter / 2
-      this.spawn(this.bunker(kind, toMeters(left + half)))
-      left += half * 2 + bunkerGap
+      const half = bunkerKinds[kind].size.length / 2
+      this.spawn(this.bunker(kind, left + half))
+      left += half * 2 + spacing.bunker
     }
-    const groundGap = Math.max(720, canvas2d.width * 1.25)
     ;['germanTank', 'zundapp-k600', 'motorcycle', 'bmw-r12', 'truck', 'mercedes-830bl', 'halftrack', 'sdkfz-231',
       'antiTankGun', 'pzkpf-612', 'armoredCar', 'marder-ii', 'tank', 'elefant'].forEach((kind, index) =>
-      this.spawn(this.groundEnemy(kind, toMeters(canvas2d.width + groundGap * .5 + index * groundGap))))
+      this.spawn(this.groundEnemy(kind, right + spacing.vehicle * (.5 + index))))
     this.feedback = new BattleFeedback({ units: () => [this.player, ...this.hostiles.map(({ body }) => body)],
       flies: body => this.hostiles.some(hostile => hostile.body === body && hostile.sort === 'plane'),
       projection: this.projection, clock: this.session.presentationClock, layers })
@@ -141,8 +149,8 @@ export default class ToTriesteScene extends Scene2D {
   inView(body) {
     const { x, y } = this.projection.point(body)
     const halfWidth = this.projection.length(body.size.length) / 2, halfHeight = this.projection.length(body.size.height) / 2
-    return x + halfWidth > this.cameraX && x - halfWidth < this.cameraX + canvas2d.width && y + halfHeight > 0 &&
-      y - halfHeight < canvas2d.height
+    return x + halfWidth > this.cameraX && x - halfWidth < this.cameraX + viewport.width && y + halfHeight > 0 &&
+      y - halfHeight < viewport.height
   }
 
   /** An enemy may fire only while the game runs and its gun is on the screen. */
@@ -150,7 +158,7 @@ export default class ToTriesteScene extends Scene2D {
     return () => {
       if (!this.running) return false
       const { x } = this.projection.point(body.muzzle ?? body)
-      return x >= this.cameraX && x <= this.cameraX + canvas2d.width
+      return x >= this.cameraX && x <= this.cameraX + viewport.width
     }
   }
 
@@ -196,8 +204,7 @@ export default class ToTriesteScene extends Scene2D {
         breakdown: noBreakdown, rearAim: false, performance, health: enemy.health * performance.health / tank.health })
       view = new TankSprite(body, { ...this.views, z: layers.unit, shellLayer: layers.projectile, facing: -1,
         ...tankKind === 'german'
-          ? { art: vehicleArt.germanTank, barrel: { src: 'game-ready/tenkovi/nemacki-tenk-cev-pixel.webp', facing: -1 } }
-          : { art: vehicleArt.somuaS35, barrel: { src: 'game-ready/tenkovi/somua-s35-barrel.webp', facing: -1, crop: [126, 203, 1923, 309] } } })
+          ? { art: germanTank.art, barrel: germanTank.barrel } : { art: somuaTank.art, barrel: somuaTank.barrel } })
     }
     body.canFire = this.mayFire(body)
     body.y = body.size.height / 2
@@ -211,26 +218,26 @@ export default class ToTriesteScene extends Scene2D {
 
   /** A plane of the air raid comes in from the right over the road, at its height. */
   plane(kind) {
-    const altitude = toMeters(Math.min(230, Math.max(120, canvas2d.height * .28)))
+    const altitude = spacing.planeHeight
     const options = { y: altitude, yaw: Math.PI, health: enemy.health, clock: this.session.clock, canFire: () => this.running }
     if (kind === 'diveBomber') {
       const body = new DiveBomber({ ...options, onImpact: point => this.bombBlast(point) })
-      body.x = toMeters(this.cameraX + canvas2d.width) + body.size.length / 2 + 1
+      body.x = toMeters(this.cameraX + viewport.width) + body.size.length / 2 + 1
       body.enter()
       const view = new DiveBomberSprite(body, this.views)
       return { sort: 'plane', kind, body, view, controllers: [new Bombardier(body, this.player, { sees: this.sees, aim: dropLead(body.bomb.pull) })] }
     }
     if (kind === 'bomber') {
       const body = new LevelBomber({ ...options, y: altitude * 1.4, onImpact: point => this.bombBlast(point) })
-      body.x = toMeters(this.cameraX + canvas2d.width) + body.size.length / 2 + 1
+      body.x = toMeters(this.cameraX + viewport.width) + body.size.length / 2 + 1
       body.enter()
       const view = new PictureAircraftSprite(body, { picture: aircraftPictures.he111, ...this.views })
       return { sort: 'plane', kind, body, view, controllers: [new Bombardier(body, this.player, { sees: this.sees, aim: dropLead(body.bombs[0].pull) })] }
     }
     const body = new Fighter({ ...options, targets: [this.player], gun: fighterGun, view: this.screenView })
-    body.x = toMeters(this.cameraX + canvas2d.width) + body.size.length / 2 + 1
+    body.x = toMeters(this.cameraX + viewport.width) + body.size.length / 2 + 1
     const view = new FighterSprite(body, this.views)
-    const strafer = new Strafer(body, this.player, { sees: this.sees, viewWidth: () => toMeters(canvas2d.width),
+    const strafer = new Strafer(body, this.player, { sees: this.sees, viewWidth: () => toMeters(viewport.width),
       aim: lead(fighterGun.speed) })
     return { sort: 'plane', kind, body, view, controllers: [strafer] }
   }
@@ -279,14 +286,10 @@ export default class ToTriesteScene extends Scene2D {
       if (body.x + body.size.length / 2 >= left) continue
       this.despawn(hostile)
       if (sort === 'plane') continue
-      const right = toMeters(this.cameraX + canvas2d.width)
-      if (sort === 'bunker') {
-        const gap = toMeters(Math.max(480, canvas2d.width * .65))
-        this.spawn(this.bunker(kind, Math.max(right, this.farthest('bunker')) + gap + body.size.length / 2))
-      } else {
-        const gap = toMeters(Math.max(720, canvas2d.width * 1.25))
-        this.spawn(this.groundEnemy(kind, Math.max(right, this.farthest('ground')) + gap))
-      }
+      const right = toMeters(this.cameraX + viewport.width)
+      if (sort === 'bunker')
+        this.spawn(this.bunker(kind, Math.max(right, this.farthest('bunker')) + spacing.bunker + body.size.length / 2))
+      else this.spawn(this.groundEnemy(kind, Math.max(right, this.farthest('ground')) + spacing.vehicle))
     }
   }
 
@@ -319,7 +322,7 @@ export default class ToTriesteScene extends Scene2D {
     this.player.march = blocked ? 0 : toMeters(scroll)
     this.cameraX = Math.min(this.levelLength, this.cameraX + (blocked ? 0 : scroll * dt))
     this.bounds.min = toMeters(this.cameraX)
-    this.bounds.max = toMeters(this.cameraX + canvas2d.width * .9)
+    this.bounds.max = toMeters(this.cameraX + viewport.width * .9)
     this.airRaid()
     this.escort.update(dt)
     const vehicles = this.hostiles.filter(({ sort }) => sort === 'ground').map(({ body }) => body)
@@ -334,7 +337,7 @@ export default class ToTriesteScene extends Scene2D {
   }
 
   clear() {
-    ctx.clearRect(0, 0, canvas2d.width, canvas2d.height)
+    ctx.clearRect(0, 0, viewport.width, viewport.height)
     this.route?.render()
   }
 

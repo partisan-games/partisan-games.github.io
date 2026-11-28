@@ -30,7 +30,7 @@ To see every background picture in the project, open `/pages/pozadine.html` on t
 See [PLAN](docs/PLAN.md).
 
 - razrađivati postojeće nivoe redom
-- kritički proveri game engine arhitekturu, reusability, DRY i tehnički dug
+- u katalogu organizuj 2d vojnike u bočno i spreda. svaka od te dve grupe da bude kompatibilna sa svim igrama te perspektive (npr. neretva i otpisani koriste sve vojnike spreda)
 
 ## Credits
 

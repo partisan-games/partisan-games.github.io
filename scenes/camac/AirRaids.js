@@ -1,4 +1,4 @@
-import canvas2d from '/core/io/canvas2d.js'
+import { viewport } from '/core/io/canvas2d.js'
 import AttackPlane, { attackPlaneKinds } from '/core/gameplay/bodies/aircraft/AttackPlane.js'
 import AttackPlaneSprite, { attackPlaneImages } from '/core/actor/aircraft/AttackPlaneSprite.js'
 import PathFlight from '/core/gameplay/controllers/PathFlight.js'
@@ -33,7 +33,7 @@ export default class AirRaids {
     const { scene, target, random } = this
     const { projection, session } = scene
     const boat = projection.point(target)
-    const from = { x: scene.cameraX + canvas2d.width + raid.margin, y: random() < .5 ? -raid.margin / 2 : canvas2d.height + raid.margin / 2 }
+    const from = { x: scene.cameraX + viewport.width + raid.margin, y: random() < .5 ? -raid.margin / 2 : viewport.height + raid.margin / 2 }
     const length = Math.hypot(boat.x - from.x, boat.y - from.y)
     const way = { x: (boat.x - from.x) / length, y: (boat.y - from.y) / length }
     const speed = projection.length(fighter.speed)

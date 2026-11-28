@@ -68,6 +68,14 @@ export default class PotezSprite extends BodySprite {
     this.crewTime = 0
     this.propellerTurn = 0
     this.seen = { shots: body.shotsFired, alive: body.alive, wrecked: body.wrecked }
+    // on the airframe from the first frame, the one drawn behind the start screen before the game runs
+    this.placeParts()
+  }
+
+  /** The loaded airframe takes its size, and its parts their places on it. */
+  onload() {
+    super.onload()
+    this.placeParts()
   }
 
   /** A damaged plane smokes and a shot down one burns, once its flame has loaded. */

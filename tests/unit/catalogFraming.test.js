@@ -24,7 +24,8 @@ test('the stage frames the scaled, posed skin before its first render', async() 
       camera.lookAt(target)
       camera.updateMatrixWorld()
     } }
-    Stage3D.prototype.frame.call({ camera, controls, track() {}, meshOf: Stage3D.prototype.meshOf }, { mesh })
+    Stage3D.prototype.frame.call({ camera, controls, track() {}, meshOf: Stage3D.prototype.meshOf,
+      frameBillboard: Stage3D.prototype.frameBillboard }, { mesh })
     assert.ok(Math.abs(target.y - 4) < .001, 'the five-metre posed mesh begins 1.5 m above the origin')
     assert.ok(camera.position.distanceTo(target) < 10, 'the camera fits the actor at world scale')
     for (let i = 0; i < geometry.attributes.position.count; i++) {

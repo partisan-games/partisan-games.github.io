@@ -26,10 +26,10 @@ const rendererFor = canvas => {
 
 export default class Scene3D extends Scene {
   constructor({
-    canvas = document.getElementById('platno-3d'),
+    canvas = document.getElementById('canvas-3d'),
     canvasWidth = window.innerWidth,
     canvasHeight = window.innerHeight,
-    canvasBackground = skyGradients.svetla,
+    canvasBackground = skyGradients.light,
     toon = false,
     ...rest
   } = {}) {
@@ -77,12 +77,12 @@ export default class Scene3D extends Scene {
     }
   }
 
-  set canvasBackground(boja) {
-    this.canvas.style.background = boja
+  set canvasBackground(color) {
+    this.canvas.style.background = color
   }
 
-  set backgroundColor(boja) {
-    this.scene.background = new THREE.Color(boja)
+  set backgroundColor(color) {
+    this.scene.background = new THREE.Color(color)
   }
 
   handleResize() {

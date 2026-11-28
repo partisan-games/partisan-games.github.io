@@ -53,18 +53,20 @@ test('front-facing soldier views load their own poses and draw without owning a 
   createPageElements()
   const draws = []
   const context = { globalAlpha: 1, save() {}, restore() {}, translate() {}, rotate() {},
-    drawImage: (...args) => draws.push(args) }
+    scale() {}, fillRect() {}, drawImage: (...args) => draws.push(args) }
   t.mock.method(HTMLCanvasElement.prototype, 'getContext', () => context)
   const { default: TrenchSoldierSprite } = await import('/core/actor/soldiers/TrenchSoldierSprite.js')
   const { sideProjection } = await import('/core/actor/projection.js')
   for (const faction of ['nemci', 'cetnici']) for (const scale of [1, .5]) {
     const body = new TrenchSoldier({ x: 10 })
     const view = new TrenchSoldierSprite(body, { faction, scale, inTrench: true, projection: sideProjection({ pxPerMeter: 22, groundY: 500 }) })
-    assert.ok(view.image.src.endsWith(`${faction}-spreda.webp`))
-    loadAtlas(view, 192, 288)
+    assert.ok(view.image.src.endsWith(faction === 'nemci' ? 'nemac-u-rovu.webp' : `${faction}-spreda.webp`))
+    loadAtlas(view, ...(faction === 'nemci' ? [992, 1320] : [192, 288]))
     await view.imageLoaded
-    assert.equal(view.frames.length, 4, 'all poses are ready when the image loader finishes')
-    assert.equal(view.frames[0].length, 3)
+    if (faction === 'cetnici') {
+      assert.equal(view.frames.length, 4, 'all poses are ready when the image loader finishes')
+      assert.equal(view.frames[0].length, 3)
+    }
     assert.deepEqual([view.width, view.height], [68 * scale, 76 * scale])
     assert.equal(view.y, 500 - 24 * scale)
     draws.length = 0
@@ -77,7 +79,7 @@ test('front-facing soldier views load their own poses and draw without owning a 
       view.render(context)
     }
     assert.ok(draws.length > 0)
-    assert.ok(draws.every(([image]) => image instanceof HTMLCanvasElement), 'only isolated soldier poses are drawn')
+    assert.ok(draws.every(([image]) => faction === 'nemci' ? image === view.image : image instanceof HTMLCanvasElement))
   }
 })
 
@@ -88,16 +90,39 @@ test('the full front figure steps only as it covers ground', async() => {
   const projection = sideProjection({ pxPerMeter: 100, groundY: 500 })
   const frameOf = body => {
     const view = new TrenchSoldierSprite(body, { projection })
-    loadAtlas(view, 208 * 7, 188)
+    loadAtlas(view, 992, 1320)
     body.setState('move')
     body.update(.2)
     view.update(.2)
     let frame
     view.render({ save() {}, restore() {}, translate() {}, rotate() {}, scale() {}, drawImage: (_, x) => {
-      frame = x / 208
+      frame = (x - 4) / 248
     } })
     return frame
   }
-  assert.equal(frameOf(new TrenchSoldier()), 3, 'rising in place, his feet stay in their first walking pose')
-  assert.notEqual(frameOf(new Occupier()), 3, 'walking, he steps')
+  assert.equal(frameOf(new TrenchSoldier()), 0, 'his short first step stays in the first walking pose')
+  assert.notEqual(frameOf(new Occupier()), 0, 'walking farther advances the step')
+})
+
+test('the redrawn German has a hit reaction and a terminal fall in both games', async() => {
+  createPageElements()
+  const { default: TrenchSoldierSprite } = await import('/core/actor/soldiers/TrenchSoldierSprite.js')
+  const { sideProjection } = await import('/core/actor/projection.js')
+  for (const body of [new TrenchSoldier(), new Occupier({ health: 10 })]) {
+    const view = new TrenchSoldierSprite(body, { projection: sideProjection({ pxPerMeter: 100, groundY: 500 }) })
+    loadAtlas(view, 992, 1320)
+    const draws = []
+    const ctx = { save() {}, restore() {}, translate() {}, scale() {}, drawImage: (...args) => draws.push(args) }
+    body.takeHit(1)
+    view.update(0)
+    view.render(ctx)
+    assert.equal(draws.at(-1)[2], 884)
+    body.takeHit(1000)
+    body.update(2)
+    view.update(2)
+    view.render(ctx)
+    assert.deepEqual(draws.at(-1).slice(1, 5), [748, 1104, 240, 212])
+    body.setState('move')
+    assert.equal(body.state, 'dead')
+  }
 })

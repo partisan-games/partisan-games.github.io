@@ -1,8 +1,7 @@
 import { separateModels } from './catalogEntries.js'
 import Tank, * as tankModule from '/core/gameplay/bodies/vehicles/Tank.js'
 import TankSprite from '/core/actor/vehicles/TankSprite.js'
-import vehicleArt from '/core/actor/vehicleArt.js'
-import { germanTank, m15, stug, hotchkiss } from '/core/actor/tankLooks.js'
+import { partisanTank, germanTank, m15, stug, hotchkiss } from '/core/actor/tankLooks.js'
 import { modelPerformance } from '/core/gameplay/modelPerformance.js'
 import { yawOf } from './helpers.js'
 import scales from '../scales.js'
@@ -26,12 +25,10 @@ const tank = (stage, way, { id, kind, art, barrel, facing = 1, rearAim = true })
 const game = 'Tenkići'
 /** The tanks as large as Do Trsta's earlier pixel tank, at 25 px a metre. */
 const pxPerMeter = scales.side
-const partisan = { id: 'partisanTank', kind: tankModule.tankKinds.partisan, art: vehicleArt.partisanTank,
-  barrel: { src: 'game-ready/tenkovi/partizanski-tenk-cev-pixel.webp' } }
 
 export const vehicles = [
   { id: 'partizanski-tenk', name: 'Partizanski tenk', game, pxPerMeter, way: 1, block: tankModule,
-    create: (stage, way) => tank(stage, way, partisan) },
+    create: (stage, way) => tank(stage, way, partisanTank) },
   { id: 'nemacki-tenk', name: 'Nemački tenk', game, pxPerMeter, way: -1, block: tankModule,
     modelIds: { 'tiger-i': 'nemacki-tenk', 'm15-42': 'm15-42', 'stug-iii': 'stug-iii', hotchkiss: 'hotchkiss' },
     looks: [germanTank, m15, stug, hotchkiss].map(value => ({ id: value.id, name: value.name, value })),

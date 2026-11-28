@@ -27,7 +27,7 @@ function countListeners(t) {
   const live = new Set()
   const key = (target, [type, listener, options]) => [target, type, listener, Boolean(options?.capture ?? options)]
   const find = entry => [...live].find(other => other.every((part, i) => part === entry[i]))
-  for (const owner of new Set([window, document, document.getElementById('platno')].map(listenerOwner))) {
+  for (const owner of new Set([window, document, document.getElementById('canvas-2d')].map(listenerOwner))) {
     const { addEventListener, removeEventListener } = owner
     owner.addEventListener = function(...args) {
       if (onPage(this) && !find(key(this, args))) live.add(key(this, args))

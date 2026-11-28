@@ -1,5 +1,6 @@
 import BattleBackground, { battlefields } from '/scenes/tenkici/BattleBackground.js'
 import imageReady from '/core/io/imageReady.js'
+import { viewport } from '/core/io/canvas2d.js'
 import GroundLayer from './GroundLayer.js'
 
 export const landscapeFilter = 'sepia(12%) saturate(76%) brightness(92%)'
@@ -18,7 +19,7 @@ export default class Battlefield {
     this.time = 0
     this.places = placeOrder.map(id => new BattleBackground(canvas, battlefields[id], { groundY, pictureFilter: landscapeFilter }))
     this.audioChildren = this.places
-    this.ground = new GroundLayer({ width: canvas.width, height: canvas.height, floorY: terrain.floorY, surface: terrain.surface })
+    this.ground = new GroundLayer({ width: viewport.width, height: viewport.height, floorY: terrain.floorY, surface: terrain.surface })
     terrain.view = this.ground
     this.picture = document.createElement('canvas')
     this.showNextPlace()
@@ -50,11 +51,11 @@ export default class Battlefield {
   }
 
   preparePicture() {
-    const { place, picture, canvas } = this
+    const { place, picture } = this
     this.pictureReady = false
     if (place.scenery && [...place.scenery.images.values()].some(image => !image.complete || !image.naturalWidth)) return
-    picture.width = canvas.width
-    picture.height = canvas.height
+    picture.width = viewport.width
+    picture.height = viewport.height
     const ctx = picture.getContext('2d')
     ctx.imageSmoothingEnabled = false
     if (!place.renderPicture(this.time, ctx)) return
@@ -75,13 +76,14 @@ export default class Battlefield {
   }
 
   render() {
-    const { place, ctx, canvas, picture, wind } = this
-    if (!this.pictureReady || picture.width !== canvas.width || picture.height !== canvas.height) this.preparePicture()
+    const { place, ctx, picture, wind } = this
+    if (!this.pictureReady || picture.width !== Math.floor(viewport.width) || picture.height !== Math.floor(viewport.height))
+      this.preparePicture()
     ctx.save()
     ctx.imageSmoothingEnabled = false
     if (this.pictureReady) {
       ctx.drawImage(picture, 0, 0)
-      place.renderEffects(this.time, wind ? wind.drift * place.efekti.width / canvas.width : undefined)
+      place.renderEffects(this.time, wind ? wind.drift * place.efekti.width / viewport.width : undefined)
     }
     this.ground.render(ctx)
     ctx.restore()

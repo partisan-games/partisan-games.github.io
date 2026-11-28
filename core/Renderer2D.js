@@ -13,14 +13,15 @@ export default class Renderer2D {
     this.cameraX = this.cameraY = 0
   }
 
-  clear({ background, backgroundColor } = {}) {
+  /** Clears the `width` by `height` the screen shows, in the units it is drawn in. */
+  clear({ background, backgroundColor, width = this.canvas.width, height = this.canvas.height } = {}) {
     if (background)
       background.render()
     else if (backgroundColor) {
       this.ctx.fillStyle = backgroundColor
-      this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height)
+      this.ctx.fillRect(0, 0, width, height)
     } else
-      this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height)
+      this.ctx.clearRect(0, 0, width, height)
   }
 
   drawShape(predmet) {

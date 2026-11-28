@@ -1,3 +1,4 @@
+import CoverFighter from '/core/gameplay/controllers/CoverFighter.js'
 import * as THREE from 'three'
 import config from '/config.js'
 import Scene3D from '/core/Scene3D.js'
@@ -10,7 +11,7 @@ import { icons } from '/core/io/icons.js'
 import optionalEffect from '/core/io/optionalEffect.js'
 import Character from '/core/gameplay/bodies/characters/Character.js'
 import Parachutist from '/core/gameplay/bodies/characters/Parachutist.js'
-import CoverSoldier, { coverSoldier } from '/core/gameplay/bodies/soldiers/CoverSoldier.js'
+import CoverSoldier from '/core/gameplay/bodies/soldiers/CoverSoldier.js'
 import Transport from '/core/gameplay/bodies/aircraft/Transport.js'
 import Firearm, { firearms } from '/core/gameplay/Firearm.js'
 import TriggerKeys from '/core/gameplay/controllers/TriggerKeys.js'
@@ -24,7 +25,7 @@ import Streets from './Streets.js'
 import ReliefColumn, { columnDepth } from './ReliefColumn.js'
 import WeaponView from './WeaponView.js'
 import { keys } from '/core/io/keys.js'
-import { crouchHeight, YardAttacker, YardDefender, YardWalk } from './yardCover.js'
+import { crouchHeight, YardDefender, YardWalk } from './yardCover.js'
 import { rayBoxEntry } from '/core/collision/ray.js'
 import { createPlayerBox } from '/core3d/geometry/index.js'
 import { loadedModel, requestModels } from '/core3d/assets/models.js'
@@ -84,13 +85,6 @@ const comradeInset = yard.inside + .75
 /** A house or the church as a box a shot can strike, from the ground it covers and its `height`. */
 const blockOf = ({ min, max, height, base = 0 }) => ({ x: (min.x + max.x) / 2, y: base + height / 2, z: (min.z + max.z) / 2,
   size: { length: max.x - min.x, height, width: max.z - min.z } })
-
-class DrvarSoldier extends CoverSoldier {
-  update(dt) {
-    super.update(dt)
-    this.y = groundAt(this.x, this.z) + this.size.height / 2
-  }
-}
 
 class YardComradeModel extends CharacterModel {
   constructor(body, options, standingHeight) {
@@ -519,7 +513,7 @@ export default class DrvarScene extends Scene3D {
       this.remove(body, this.views.get(body))
       this.views.delete(body)
       const { x, z } = this.besideHouse(body.x, body.z)
-      const soldier = new DrvarSoldier({ x, z, y: groundAt(x, z) + coverSoldier.size.height / 2 })
+      const soldier = new CoverSoldier({ x, z, groundAt })
       this.enemies.push(soldier)
       const view = new CoverSoldierModel(soldier, { flashPicture: this.textures.get(flash.picture), front: this.player, viewer: this.player })
       this.soldierViews.add(view)
@@ -529,7 +523,7 @@ export default class DrvarScene extends Scene3D {
         continue
       }
       const { burst, rise } = waves[this.wave]
-      this.controllers.push(new YardAttacker(soldier, { targets: this.partisans, range: fireRange, burst, rise,
+      this.controllers.push(new CoverFighter(soldier, { targets: this.partisans, range: fireRange, burst, rise,
         sees: this.canOpenFire, clearShot: this.clearEnemyShot }))
       const inSight = spot => this.sees({ x: spot.x, y: groundAt(spot.x, spot.z) + eyeHeight, z: spot.z },
         this.playerWalk.posture.standingEye)

@@ -81,9 +81,9 @@ test('play again starts the same game anew without reloading the page', async() 
   await play('fifth')
   const scene = log.at(-1)
   const reload = mock.method(location, 'reload', () => {})
-  modal().innerHTML = '<button id="igraj-opet">Play again</button>'
+  modal().innerHTML = '<button id="play-again">Play again</button>'
 
-  modal().querySelector('#igraj-opet').click()
+  modal().querySelector('#play-again').click()
   await settle()
 
   assert.equal(reload.mock.callCount(), 0)

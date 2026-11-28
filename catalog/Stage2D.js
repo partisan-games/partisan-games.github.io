@@ -17,7 +17,7 @@ const skyShare = .8
  * is in metres.
  */
 export default class Stage2D extends Scene2D {
-  constructor({ pxPerMeter = scales.side } = {}) {
+  constructor({ pxPerMeter = scales.side, previewPixelsPerMeter = pxPerMeter } = {}) {
     super({ disableEvents: true, showControls: false })
     this.groundY = Math.round(this.height * skyShare)
     this.projection = sideProjection({ pxPerMeter, groundY: this.groundY })
@@ -26,8 +26,9 @@ export default class Stage2D extends Scene2D {
     this.target = new Target({ x: this.width / 2, y: this.groundY - 300 })
     // the target hears what the block does, as the player does in a game
     this.audioPlayer = () => this.target
-    /** How many times larger than its game the view draws the blocks, around the middle of the ground line. */
-    this.zoom = 1
+    /** Preview magnification around the middle of the ground line. */
+    this.defaultZoom = previewPixelsPerMeter / pxPerMeter
+    this.resetView()
   }
 
   /** Zooms the view in, or out with a `factor` below 1. */
@@ -36,9 +37,9 @@ export default class Stage2D extends Scene2D {
     if (zoom > 0 && Number.isFinite(zoom)) this.zoom = zoom
   }
 
-  /** Draws the blocks at their natural size again. */
+  /** Restores the story's opening scale. */
   resetView() {
-    this.zoom = 1
+    this.zoom = this.defaultZoom
   }
 
   /** Keeps `block` in the middle of the view, or with none lets the view stand. */
@@ -64,7 +65,9 @@ export default class Stage2D extends Scene2D {
   render() {
     this.renderer.cameraX = this.cameraX
     this.renderer.cameraY = this.cameraY
-    const { ctx } = this.renderer, x = this.width / 2, y = this.groundY - this.cameraY
+    const { ctx } = this.renderer, x = this.width / 2
+    // Stories seen from above have no horizon and start in the middle of the canvas.
+    const y = (this.groundY || this.height / 2) - this.cameraY
     ctx.save()
     ctx.translate(x, y)
     ctx.scale(this.zoom, this.zoom)

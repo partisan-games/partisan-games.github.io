@@ -251,7 +251,7 @@ test('FPS camp initializes with real model files, ten enemies and two first aids
   const fresh = () => {
     const game = Object.assign(Object.create(FpsBaseScene.prototype), {
       scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(), world: new World(),
-      session: new GameSession(), canvas: document.getElementById('platno'), syncSounds() {},
+      session: new GameSession(), canvas: document.getElementById('canvas-2d'), syncSounds() {},
       sceneAudio: { output: { preload: file => preloaded.push(file) }, emit: (...args) => shouted.push(args) },
     })
     games.push(game)

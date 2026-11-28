@@ -1,5 +1,5 @@
 import { icons, iconImages } from '/core/io/icons.js'
-import canvas2d, { drawSky } from '/core/io/canvas2d.js'
+import { drawSky, viewport } from '/core/io/canvas2d.js'
 import Scene2D from '/core/Scene2D.js'
 import { healthBar } from '/ui/components.js'
 import { randomInRange } from '/core/utils.js'
@@ -47,12 +47,14 @@ const text = texts['franjo-kluz']
 /** The Potez sinks unless it is flown, metres a second squared: the player has to keep it up (a rule of this game). */
 const potezSink = 2.92
 
-const groundLevel = canvas2d.height
+/**
+ * The part of the sky and the ground every screen shows whole, in pixels: a window 1920 px wide shows the flight as
+ * before, at its natural size, a narrower one smaller, so the flight is alike on each (owner, 2026-11-28).
+ */
+const view = { width: 1920, height: 400 }
 /** How many pixels a metre of the world is drawn: the bodies are in metres, the levels and scenery in pixels. */
 const pxPerMeter = 30.8
 const toMeters = pixels => pixels / pxPerMeter
-/** The camera rises once the plane climbs above `cameraTop`. */
-const cameraTop = canvas2d.height / 4
 /**
  * World x of the ruin the plane must fly over, of the airfield a mission takes off from, and of the plane standing on
  * its runway, which begins half the 780 px building past the airfield's x; the sizes come only with the pictures.
@@ -60,8 +62,8 @@ const cameraTop = canvas2d.height / 4
 const ruinX = 1200
 const departureX = -200
 const takeoffX = departureX + 600
-/** Where the plane starts in the air, in pixels. */
-const flightStart = { x: 200, y: 200 }
+/** A mission in the air starts at `x`, `height` pixels above the ground: as before on a 950 px high window, on any. */
+const flightStart = { x: 200, height: 750 }
 /** Where the scene is found, to start it again for the next mission. */
 const scenePath = 'franjo-kluz'
 /** Seconds the story of a won mission shows before the next one: as long as the UI shows a message. */
@@ -93,7 +95,7 @@ const landing = { airspeed: 19.5, hardSink: 4.87, crashSink: 11.36, stopped: .65
 /** How close to a bomb's impact a target is destroyed, in metres: the reach of the burst beyond its body. */
 export const blast = { radius: 3.89 }
 /** The ruin comes back this far ahead after the plane passes it, as the old scrolling scenery did. */
-const ruinReturn = { min: canvas2d.width, max: canvas2d.width * 3 }
+const ruinReturn = { min: 1920, max: 5760 }
 /** A raider enters this far outside the view unless its raid says otherwise, and has gone this far past it, in px. */
 const raiderMargin = 200
 const raiderGone = 600
@@ -106,10 +108,11 @@ const scoutAltitude = 13
 const crashScreenDelay = 1.5
 
 export default class FranjoKluzScene extends Scene2D {
-  constructor(manager) {
+  constructor({ manager } = {}) {
     super({
       controlKeys: { ...baseControls, Space: 'Machine gun', [inputLayouts.potez.bombKey]: 'Drop bomb' },
       intro: text.intro,
+      view,
       reportText: 'Prijedor, 23 May 1942\n\nThe partisans are fighting on Kozara. Your task is to seize an NDH plane and join them.',
     })
     this.manager = manager
@@ -119,7 +122,9 @@ export default class FranjoKluzScene extends Scene2D {
     this.missionIndex = missionToStart || missionToTry()
     missionToStart = 0
     this.mission = missions[this.missionIndex]
-    this.projection = sideProjection({ pxPerMeter, groundY: groundLevel })
+    /** The ground is the bottom of what the screen shows. */
+    this.groundLevel = viewport.height
+    this.projection = sideProjection({ pxPerMeter, groundY: this.groundLevel })
     /** What the screen shows, where rounds leave play. */
     this.screenView = screenView(this.projection, this)
     /** Whether the enemy knows the plane is hostile; the NDH plane of a disguised mission fools it until half way. */
@@ -128,20 +133,20 @@ export default class FranjoKluzScene extends Scene2D {
     this.siren = { sounds: [new Sound('air-raid-siren.mp3', { profile: 'ambience', autoplay: this.mission.airRaid })] }
     this.audioChildren.push(this.siren)
     const camera = this
-    const departure = this.mission.takeoff && new Airfield({ camera, groundY: groundLevel, x: departureX })
-    this.aerodrom = new Airfield({ camera, groundY: groundLevel, x: this.mission.airfieldX })
+    const departure = this.mission.takeoff && new Airfield({ camera, groundY: this.groundLevel, x: departureX })
+    this.aerodrom = new Airfield({ camera, groundY: this.groundLevel, x: this.mission.airfieldX })
     this.airfields = [departure, this.aerodrom].filter(Boolean)
-    this.ruina = new WorldSprite('game-ready/scenery/franjo-kluz/ruina.webp', { camera, groundY: groundLevel, x: ruinX })
+    this.ruina = new WorldSprite('game-ready/scenery/franjo-kluz/ruina.webp', { camera, groundY: this.groundLevel, x: ruinX })
 
     /** What the plane's guns and bombs can hit, what the observer fires back at, and what it can crash into. */
     this.targets = []
     this.fighters = []
     this.solids = []
     /** The view's left and right in metres, which keep the plane in it. */
-    this.bounds = { min: 0, max: toMeters(canvas2d.width) }
-    const start = departure ? { x: takeoffX, y: groundLevel } : flightStart
+    this.bounds = { min: 0, max: toMeters(viewport.width) }
+    const start = { x: departure ? takeoffX : flightStart.x, y: this.groundLevel - (departure ? 0 : flightStart.height) }
     this.player = new Potez({
-      x: toMeters(start.x), y: toMeters(groundLevel - start.y), onGround: Boolean(departure),
+      x: toMeters(start.x), y: toMeters(this.groundLevel - start.y), onGround: Boolean(departure),
       clock: this.session.clock, groundAt: x => this.groundAt(x), bounds: this.bounds, canFire: () => this.running,
       targets: this.targets, fighters: this.fighters, solids: this.solids, onBombImpact: point => this.destroyAround(point),
       view: this.screenView, sink: potezSink,
@@ -173,11 +178,11 @@ export default class FranjoKluzScene extends Scene2D {
 
     this.scenery = [
       new ParallaxLayer({ src: 'game-ready/scenery/shumarak.webp', count: 10, depth: .2, z: 2, camera,
-        place: height => groundLevel + 5 - height / 2 }),
+        place: height => this.groundLevel + 5 - height / 2 }),
       new ParallaxLayer({ src: 'nature/oblak.gif', count: 3, depth: .1, drift: -32, z: 3, camera,
-        place: () => randomInRange(0, groundLevel) }),
+        place: () => randomInRange(0, this.groundLevel) }),
       new ParallaxLayer({ src: 'nature/zbun.png', count: 10, depth: 1, z: -2, camera,
-        place: height => randomInRange(groundLevel - height / 2, canvas2d.height) }),
+        place: height => randomInRange(this.groundLevel - height / 2, viewport.height) }),
     ]
 
     // partisan riflemen guard the airfields and fire at the raiders over them
@@ -317,8 +322,8 @@ export default class FranjoKluzScene extends Scene2D {
   inView(body) {
     const { x, y } = this.projection.point(body)
     const halfWidth = this.projection.length(body.size.length) / 2, halfHeight = this.projection.length(body.size.height) / 2
-    return x + halfWidth > this.cameraX && x - halfWidth < this.cameraX + canvas2d.width &&
-      y + halfHeight > this.cameraY && y - halfHeight < this.cameraY + canvas2d.height
+    return x + halfWidth > this.cameraX && x - halfWidth < this.cameraX + viewport.width &&
+      y + halfHeight > this.cameraY && y - halfHeight < this.cameraY + viewport.height
   }
 
   /** Whether the enemy is on the ground, or a raider now over the view. */
@@ -347,7 +352,7 @@ export default class FranjoKluzScene extends Scene2D {
   sendRaiders() {
     const raid = this.mission.raids[this.raidersSent]
     if (!raid || !this.running) return
-    const edge = raid.fromBehind ? this.cameraX : this.cameraX + canvas2d.width
+    const edge = raid.fromBehind ? this.cameraX : this.cameraX + viewport.width
     if (edge < raid.x) return
     const raider = this.raiders[this.raidersSent++]
     if (raider.body.alive) this.enterRaider(raider, raid)
@@ -367,7 +372,7 @@ export default class FranjoKluzScene extends Scene2D {
   enterRaider(raider, { fromBehind, distance = raiderMargin }) {
     const { body, view } = raider
     raider.fromBehind = fromBehind
-    body.x = toMeters(fromBehind ? this.cameraX - distance : this.cameraX + canvas2d.width + distance)
+    body.x = toMeters(fromBehind ? this.cameraX - distance : this.cameraX + viewport.width + distance)
     body.face(fromBehind ? 1 : -1)
     if (body instanceof DiveBomber || body instanceof LevelBomber) {
       body.y = this.groundAt(body.x) + (body instanceof LevelBomber ? bomberAltitude : diveBomberAltitude)
@@ -401,7 +406,7 @@ export default class FranjoKluzScene extends Scene2D {
       if (body.crashed) this.leaveFight(body)
       if (body.dead) continue
       const screenX = this.projection.point(body).x - this.cameraX
-      if (screenX >= -raiderGone && !(raider.fromBehind && screenX > canvas2d.width + raiderGone)) continue
+      if (screenX >= -raiderGone && !(raider.fromBehind && screenX > viewport.width + raiderGone)) continue
       this.inPlay.delete(body)
       this.leaveFight(body)
       this.release(body, Interceptor)
@@ -423,20 +428,20 @@ export default class FranjoKluzScene extends Scene2D {
   }
 
   /**
-   * The view moves on at the plane's airspeed and rises with it above `cameraTop`, never sinking under the ground; the
+   * The view moves on at the plane's airspeed and rises with it above a quarter of the screen's height, never sinking under the ground; the
    * plane keeps within it.
    */
   followPlane(dt) {
     this.cameraX += this.player.airspeed * pxPerMeter * dt
-    this.cameraY = Math.min(0, this.projection.point(this.player).y - cameraTop)
+    this.cameraY = Math.min(0, this.projection.point(this.player).y - viewport.height / 4)
     this.bounds.min = toMeters(this.cameraX)
-    this.bounds.max = toMeters(this.cameraX + canvas2d.width)
+    this.bounds.max = toMeters(this.cameraX + viewport.width)
   }
 
   /** The height in metres of what stands under `x` metres: a runway's top, or the ground elsewhere. */
   groundAt(x) {
-    const surface = this.airfieldAt(x)?.surface ?? groundLevel
-    return toMeters(groundLevel - surface)
+    const surface = this.airfieldAt(x)?.surface ?? this.groundLevel
+    return toMeters(this.groundLevel - surface)
   }
 
   /** The airfield whose runway is under `x` metres, if any. */
@@ -460,13 +465,13 @@ export default class FranjoKluzScene extends Scene2D {
     const { ruina, ruinBody } = this
     ruinBody.size = { length: toMeters(ruina.width), height: toMeters(ruina.height), width: 1 }
     ruinBody.x = toMeters(ruina.x)
-    ruinBody.y = toMeters(groundLevel - ruina.y)
+    ruinBody.y = toMeters(this.groundLevel - ruina.y)
   }
 
   /** The ruin never comes back over the airfield to land on or its runway. */
   returnRuin() {
     if (this.ruina.x + this.ruina.width / 2 > this.cameraX) return
-    this.ruina.x = this.clearOfAirfields(this.cameraX + canvas2d.width + randomInRange(ruinReturn.min, ruinReturn.max))
+    this.ruina.x = this.clearOfAirfields(this.cameraX + viewport.width + randomInRange(ruinReturn.min, ruinReturn.max))
     this.ruina.audioRevision = (this.ruina.audioRevision ?? 0) + 1
     this.placeRuin()
   }
@@ -533,7 +538,7 @@ export default class FranjoKluzScene extends Scene2D {
   }
 
   clear() {
-    drawSky(groundLevel - this.cameraY, 'blue', 'lightblue', -this.cameraY)
+    drawSky(this.groundLevel - this.cameraY, 'blue', 'lightblue', -this.cameraY)
   }
 
   update(dt, t) {

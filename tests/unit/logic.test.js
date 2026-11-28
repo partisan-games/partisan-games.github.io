@@ -12,7 +12,7 @@ let granice, canvas2d
 before(async() => {
   createPageElements()
   granice = await import('/core/utils/bounds.js')
-  canvas2d = document.getElementById('platno')
+  canvas2d = document.getElementById('canvas-2d')
   canvas2d.width = 800
   canvas2d.height = 600
 })
@@ -37,13 +37,10 @@ test('unutar is true only strictly inside the box', () => {
   assert.equal(isInside({ x: 5, y: 0 }, box(0, 0)), false)
 })
 
-test('screen bounds: leaving and leaving completely differ by half the size', () => {
-  const { exitedRight, exitedRightFully, exitedTop, offScreen, exitedAnywhere } = granice
-  assert.equal(exitedRight(box(canvas2d.width + 1, 0)), true)
+test('screen bounds: a thing is off the screen once wholly past its edge', () => {
+  const { exitedRightFully, offScreen } = granice
   assert.equal(exitedRightFully(box(canvas2d.width + 1, 0)), false)
   assert.equal(exitedRightFully(box(canvas2d.width + 6, 0)), true)
-  assert.equal(exitedTop(box(10, -1)), true)
-  assert.equal(exitedAnywhere(box(400, 300)), false)
   assert.equal(offScreen(box(400, 300)), false)
 })
 

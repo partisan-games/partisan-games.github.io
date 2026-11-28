@@ -1,12 +1,12 @@
 import GameObject2D from '/core/actor/GameObject2D.js'
-import { canvas2d, ctx } from '/core/io/canvas2d.js'
+import { ctx, viewport } from '/core/io/canvas2d.js'
 
 /** Where the runway runs up the picture: across it, and its near end and the place a landed plane stands, down it. */
 const runway = { x: .478, start: .76, stop: .6 }
 
 export default class Baza extends GameObject2D {
   constructor({ speed, ...rest }) {
-    super('game-ready/scenery/vis/baza.webp', { x: 0, y: -canvas2d.height, z: 1, width: canvas2d.width, origin: 'GORE_LEVO', shadow: false, ...rest })
+    super('game-ready/scenery/vis/baza.webp', { x: 0, y: -viewport.height, z: 1, width: viewport.width, origin: 'GORE_LEVO', shadow: false, ...rest })
     this.korak = speed
   }
 
@@ -32,7 +32,7 @@ export default class Baza extends GameObject2D {
   }
 
   get gone() {
-    return this.y > canvas2d.height
+    return this.y > viewport.height
   }
 
   render() {

@@ -1,3 +1,4 @@
+import { viewport } from '/core/io/canvas2d.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import { showCrosshair, hideCrosshair } from '/core/io/crosshair.js'
 import Scene2D from '/core/Scene2D.js'
@@ -15,8 +16,12 @@ import { texts } from '/scenes/texts.js'
 
 const text = texts.neretva
 
-const DALJI_Y = window.innerHeight * 0.25
-const BLIZI_Y = window.innerHeight * 0.5
+/**
+ * The part of the river every screen shows whole, in pixels: a window 1920 px wide shows the trenches as before, at
+ * their natural size, a narrower one smaller, so the rows of targets are alike on each (owner, 2026-11-28). The far
+ * and the near row of trenches lie at `rows` of the height the screen shows.
+ */
+const view = { width: 1920, height: 400, rows: { far: .25, near: .5 } }
 /**
  * How many pixels a metre is drawn in the near row of trenches; the far row is half as near, and the Ju 87 flies
  * nearer the defenders than the near row.
@@ -52,7 +57,7 @@ function seeded(seed) {
 
 export default class NeretvaScene extends Scene2D {
   constructor() {
-    super({ intro: text.intro, showControls: false, reportText: text.report })
+    super({ intro: text.intro, showControls: false, reportText: text.report, view })
   }
 
   init() {
@@ -69,7 +74,7 @@ export default class NeretvaScene extends Scene2D {
     this.battlefield = new Battlefield()
     this.manTrenches(this.army('nemci'))
     // Ju 87s attack the crossing while the Germans hold the trenches
-    const projection = sideProjection({ pxPerMeter: planePxPerMeter, groundY: BLIZI_Y })
+    const projection = sideProjection({ pxPerMeter: planePxPerMeter, groundY: viewport.height * view.rows.near })
     this.airAttack = new AirAttack({ scene: this, projection, onBomb: point => {
       this.health.damage(airAttack.damage)
       this.battlefield.impact(projection.point(point))
@@ -84,8 +89,9 @@ export default class NeretvaScene extends Scene2D {
     return {
       ...army,
       background: new Background(`background/neretva-1943-${faction}.png`),
-      near: this.praviSvabe(8, sideProjection({ pxPerMeter, groundY: BLIZI_Y }), { scale: 1, faction, kind }),
-      far: this.praviSvabe(12, sideProjection({ pxPerMeter: pxPerMeter / 2, groundY: DALJI_Y }), { scale: .5, faction, kind }),
+      near: this.praviSvabe(8, sideProjection({ pxPerMeter, groundY: viewport.height * view.rows.near }), { scale: 1, faction, kind }),
+      far: this.praviSvabe(12, sideProjection({ pxPerMeter: pxPerMeter / 2, groundY: viewport.height * view.rows.far }),
+        { scale: .5, faction, kind }),
     }
   }
 
@@ -186,7 +192,8 @@ export default class NeretvaScene extends Scene2D {
     if (this.crossing?.shown) return
     if (event.target.closest('button, input, select, a, #ui, #modal, dialog')) return
     this.player.shotSound.play()
-    const aim = { x: event.pageX, y: event.pageY }
+    // the screen's pixels in the world's
+    const aim = { x: event.pageX / viewport.scale, y: event.pageY / viewport.scale }
     if (this.airAttack.shoot(aim)) {
       this.pogoci++
       return

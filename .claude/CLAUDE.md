@@ -4,7 +4,7 @@ Small 2D and 3D browser games in plain ES modules, no build step. `index.html` m
 
 ## Game lifecycle facts that caused most bugs
 
-- Switching games changes `location.hash` without a page reload (`scenes/main.js`, `scenes/SceneManager.js`). Whatever a scene or its objects add to `document`, `window`, `body` or the shared `#platno-3d` canvas must be removed in `end()`, or it lives on in the next game.
+- Switching games changes `location.hash` without a page reload (`scenes/main.js`, `scenes/SceneManager.js`). Whatever a scene or its objects add to `document`, `window`, `body` or the shared `#canvas-3d` canvas must be removed in `end()`, or it lives on in the next game.
 - `init()` is async. A newer start can end a scene while its `init` still runs; `SceneManager` ends it again when `init` finishes. Async click handlers in scenes must check `this.ui.ended` after each `await` and guard against a second click.
 - The game loop keeps running after victory or defeat: `finish()` only stops game time. Scenes check end conditions every frame, so `Scene.defeat`/`victory` keep the first result and `UI.showMessage` stays silent while any central screen (`ui.screen`: start, pause, end) is shown. Scenes call `this.defeat`/`this.victory`; `ui.showDefeatScreen`/`showVictoryScreen` only draw the screen and are for `Scene`.
 - Central screens are shown on events (`UI.showScreen`/`hideScreen`); the loop only redraws `sceneUI`. Delayed game actions use `after()` of `this.session.gameplay` (stops at the result) or `this.session.presentation` (plays on after it), or of a 3D actor's own `clock`, so they wait in a pause and die with the game; ESLint forbids browser timers and wall-clock time in game code.

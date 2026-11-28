@@ -68,23 +68,52 @@ test('the catalog exposes and draws all six crouch-walk frames, mirrored about t
       if (frame) actor.update(.144)
       actor.render(ctx)
     }
-    assert.deepEqual(seen, Array.from({ length: 6 }, (_, i) => [i * art.rifleman.width, art.rifleman.clips['crouch-walk'].row * art.rifleman.height]))
+    assert.deepEqual(seen, Array.from({ length: 6 }, (_, i) => [i * (art.rifleman.width + 8) + 4,
+      art.rifleman.clips['crouch-walk'].row * (art.rifleman.height + 8) + 4]))
     assert.ok(anchors.every(([x, y]) => x === 400 && y === 500))
     assert.ok(flips.every(flip => flip === way))
   }
 })
 
-test('every advance atlas doubles pixel density while preserving world dimensions and anchors', () => {
-  for (const kind of ['rifleman', 'gunner', 'backpack', 'officer']) {
-    assert.deepEqual([art[kind].width, art[kind].height, art[kind].standingPixels], [192, 168, 138])
-    assert.deepEqual(art[kind].anchor, { x: 62, y: 152 })
-    assert.equal(art[kind].width / art[kind].standingPixels, 96 / 69)
-  }
+test('advance art descriptors preserve actor dimensions while exposing the new infantry reactions', () => {
+  assert.equal(art.rifleman.standingPixels, 160)
+  assert.ok(art.rifleman.clips.hit && art.rifleman.clips.dead)
+  assert.ok(art.gunner.standingPixels >= 160)
+  assert.ok(art.gunner.clips.hit && art.gunner.clips.dead)
+  assert.ok(art.backpack.standingPixels >= 160)
+  assert.ok(art.backpack.clips.hit && art.backpack.clips.dead)
+  assert.deepEqual([art.officer.width, art.officer.height, art.officer.standingPixels], [192, 168, 138])
+  assert.deepEqual(art.officer.anchor, { x: 62, y: 152 })
+  assert.equal(art.officer.width / art.officer.standingPixels, 96 / 69)
   assert.deepEqual([art.tank.width, art.tank.height, art.tank.standingPixels], [542, 282, 182])
   assert.deepEqual(art.tank.anchor, { x: 200, y: 282 })
   assert.deepEqual(art.tank.crewAnchor, { x: 206, y: 120 })
   assert.deepEqual([art.commander.width, art.commander.height, art.commander.standingPixels], [104, 128, 76])
   assert.deepEqual(art.commander.anchor, { x: 34, y: 84 })
+})
+
+for (const [id, hitY, finalFrame] of [
+  ['advance-strelac', 604, [700, 804, 224, 192]],
+  ['advance-mitraljezac', 224, [796, 444, 256, 212]],
+  ['advance-strelac-ranac', 224, [892, 444, 288, 212]],
+]) test(`${id} exposes hit and holds the final grounded death frame`, async() => {
+  createPageElements()
+  const { soldiers: stories } = await import('/catalog/stories/advance.js')
+  const actor = stories.find(story => story.id === id).create({ width: 800, groundY: 500, add() {} }, 1)
+  for (const { image } of actor.children) Object.defineProperty(image, 'naturalWidth', { value: 2784 })
+  const draws = []
+  const ctx = { save() {}, restore() {}, translate() {}, scale() {}, drawImage: (...args) => draws.push(args.slice(1, 5)) }
+  actor.setState('hit')
+  actor.update(.1)
+  actor.render(ctx)
+  assert.equal(draws.at(-1)[1], hitY)
+  actor.setState('dead')
+  actor.update(2)
+  actor.render(ctx)
+  assert.deepEqual(draws.at(-1), finalFrame)
+  actor.update(5)
+  actor.render(ctx)
+  assert.deepEqual(draws.at(-1), finalFrame)
 })
 
 test('the actual shared view animates tracks and commander and mirrors their placement together', async() => {
@@ -206,6 +235,33 @@ test('the Panzer catalogue fires from the existing barrel tip in both directions
   }
 })
 
+test('the catalogue gunner repeats recoil and muzzle flashes for two seconds and stops on death', async() => {
+  createPageElements()
+  const { soldiers: stories } = await import('/catalog/stories/advance.js')
+  const actor = stories.find(({ id }) => id === 'advance-mitraljezac').create({ width: 800, groundY: 500, add() {} }, 1)
+  Object.defineProperty(actor.children[0].image, 'naturalWidth', { value: 3168 })
+  const draws = [], flashes = []
+  const ctx = { save() {}, restore() {}, translate() {}, scale() {},
+    drawImage: (...args) => draws.push(args.slice(1, 5)), fillRect: (...args) => flashes.push(args),
+    createRadialGradient: () => ({ addColorStop() {} }) }
+  actor.setState('fire')
+  actor.render(ctx)
+  const firstFrame = draws.at(-1)
+  actor.update(1.31)
+  actor.render(ctx)
+  assert.equal(actor.state, 'fire')
+  assert.deepEqual(draws.at(-1), firstFrame)
+  assert.equal(flashes.length, 4, 'each sampled shot has a muzzle flash and smoke')
+  actor.update(.7)
+  assert.equal(actor.state, 'idle')
+  actor.setState('fire')
+  actor.setState('dead')
+  actor.update(3)
+  actor.render(ctx)
+  assert.equal(actor.state, 'dead')
+  assert.equal(flashes.length, 4)
+})
+
 test('the T-34-85 catalogue uses the prepared drive and fire rows with a shared ground anchor', async() => {
   createPageElements()
   const { vehicles } = await import('/catalog/stories/advance.js')
@@ -321,7 +377,9 @@ test('the new catalog actors use the shared walking and signaling atlases in bot
         actor.render(ctx)
         actor.update(ms / 2000)
       }
-      assert.deepEqual(draws, art[kind].clips[state].ms.map((_, i) => [i * art[kind].width, art[kind].clips[state].row * art[kind].height]))
+      const { width, height, gutter = 0 } = art[kind]
+      assert.deepEqual(draws, art[kind].clips[state].ms.map((_, i) => [i * (width + 2 * gutter) + gutter,
+        art[kind].clips[state].row * (height + 2 * gutter) + gutter]))
       assert.ok(anchors.every(([x, y]) => x === 400 && y === 500))
       assert.ok(flips.every(flip => flip === way))
     }

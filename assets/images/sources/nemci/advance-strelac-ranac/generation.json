@@ -1,0 +1,63 @@
+{
+  "tool": "built-in image_gen",
+  "references": [
+    "previous.webp",
+    "assets/images/sources/nemci/advance-mitraljezac/poses.png"
+  ],
+  "prompt": "Draw a complete game-ready pixel-art animation atlas of the German rifleman with BACKPACK in the FIRST reference. Keep the same plain muted grey-green tunic, stone grey trousers, black boots, dark grey helmet, brown wood-stock long rifle, olive backpack and grey rolled blanket strapped on top. Match SECOND reference's simple restrained original-game pixel art: lean adult proportions, small realistic head, thin selective dark contours, plain color surfaces with just a few clean shadow clusters. New drawing with fine intentional pixels for a natural standing height of 180px, not a magnification. One soldier per cell, clearly distinct as a backpack carrier. Exactly FOUR COLUMNS and SEVEN ROWS, 28 full-body poses in a portrait sheet with generous transparent margins between every pose. Same man and uniform throughout; same body scale, feet aligned within each row. Row1 four almost identical standing idle aiming poses, both feet planted exactly alike. Rows2,3,4 are ONE full 12-frame natural walking cycle right while carrying rifle at low ready, six phases of near leg step then six opposite leg step: heel contact, planted weight transfer, under-hip passing, toe-off, knee swing, next contact; stable torso and gun and backpack, one planted foot, no sliding. Row5 four firing poses facing right with rifle level at shoulder, aim, small recoil, recover, aim. No muzzle flash or smoke as engine adds effects. Row6 four hit reactions: flinch backwards, buckle a little, recover, upright again. Row7 four restrained non-graphic fall poses: stagger backwards with knees soft, drop to one knee, tip down with a hand on the ground, fully motionless lying on side with legs relaxed and rifle alongside. On the four fall poses include a SMALL dark burgundy stain on the tunic at left chest as readable game feedback, consistent through falling, visible on final clothing. No open wound, no exposed anatomy, no gore, no spray or large blood pool. Keep backpack and blanket attached and in correct position in every pose including lying. Whole final body and weapon must fit comfortably inside cell without shrinking scale or cropping. No ground, captions, borders, shading backdrop or separate shadows. Fully transparent alpha outside all 28 sprites.",
+  "source": "poses.png",
+  "deathEdit": {
+    "tool": "built-in image_gen",
+    "reference": "poses.png",
+    "source": "death-blood.png",
+    "prompt": "Edit only the four figures in the BOTTOM ROW of this transparent 4-column 7-row pixel-art sprite sheet. They need a CLEARLY VISIBLE small dark burgundy bloodstain on the jacket near the upper chest, consistently carried through all four fall poses. Draw a readable patch of roughly 12 by 10 source pixels, dark red with a few muted red highlight pixels. On the final lying figure place the dark red stain on the exposed upper sleeve and side of chest, plus a very small dark burgundy smear directly below that shoulder. Restrained non-graphic pixel-art game feedback, no open wound, gore, exposed anatomy, spray, dismemberment or large pools. Preserve every figure's pose, body, face, backpack and blanket, weapon, clothing colors, margins, exact original dimensions 948x1659 and transparent alpha. All six rows above the bottom must stay as in reference. Do not recolor any other part of the drawing. Keep crisp simple pixel clusters consistent with the game art.",
+    "usage": "Only the last row is used.",
+    "sha256": "0c416cede8c62ef0ff3d36189f0c2448df6e150919e643ea7da27b7108015dfc"
+  },
+  "preparation": "prepare.py",
+  "output": "assets/images/game-ready/vojnici/advance-backpack.webp",
+  "frame": [
+    288,
+    212
+  ],
+  "gutter": 4,
+  "anchor": [
+    104,
+    196
+  ],
+  "standingPixels": 180,
+  "clips": {
+    "walk": {
+      "row": 0,
+      "frames": 12
+    },
+    "idle": {
+      "row": 1,
+      "frame": 0
+    },
+    "fire": {
+      "row": 1,
+      "frames": [
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "hit": {
+      "row": 1,
+      "frames": [
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "dead": {
+      "row": 2,
+      "frames": 4
+    }
+  },
+  "sourceSha256": "99e9564a492a4ac5152098a20d10077d6f6bc57652037ed23380f117b6786a6d",
+  "outputSha256": "ca97fda022b10506f950e1c5716e8fcdebe3ac766b83d5bf9d60b829797f6660"
+}

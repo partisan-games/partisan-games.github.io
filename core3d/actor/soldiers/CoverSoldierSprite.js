@@ -1,41 +1,64 @@
-import { Group } from 'three'
+import { Group, Quaternion } from 'three'
+import atlasFrame, { sampleArtClip } from '/core/actor/atlasFrame.js'
 import { trench } from '/core/gameplay/bodies/soldiers/TrenchSoldier.js'
-import { billboard, showFrame } from '/core3d/assets/pixelArt.js'
+import { billboard } from '/core3d/assets/pixelArt.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import { audioPoint } from '/core/io/audio/audio3d.js'
 
-/**
- * The German soldier of Neretva seen from the front, a 1.8 m man: `pxPerMeter` of each picture, as they are drawn at
- * different sizes. The whole figure has seven poses:
- * standing with his rifle, kneeling and lying as he dies, three walking steps and firing; it covers `stride` metres
- * in one cycle of its steps. The upper body, which rises behind cover, has a row each for peeking, aiming, firing
- * and being hit, each in three faces; behind cover his head is `headroom` metres above it.
- */
 export const coverSoldierArt = {
-  whole: 'game-ready/vojnici/nemci-spreda-celo.webp',
-  upper: 'game-ready/vojnici/nemci-spreda.webp',
-  pxPerMeter: { whole: 100, upper: 63 }, poses: 7, faces: 3, rows: 4, stride: 1.3, headroom: .45,
+  picture: 'game-ready/vojnici/nemacki-vojnik-spreda.webp', flash: 'pucanje.png',
+  width: 224, height: 212, gutter: 4, standingPixels: 180,
+  anchor: { x: 112, y: 197 }, muzzle: [112, 53], stride: 1.27, headroom: .45,
+  clips: {
+    idle: { row: 0, ms: [1000] },
+    'walk-left': { row: 1, ms: [180, 180, 180, 180], loop: true },
+    'walk-right': { row: 2, ms: [180, 180, 180, 180], loop: true },
+    attack: { row: 3, ms: [100, 160, 360, 580], loop: true },
+    hit: { row: 4, ms: [80, 80, 80, 80] },
+    dead: { row: 5, ms: [120, 180, 200, 300] },
+  },
 }
 
-const pose = { stand: 0, kneel: 1, lie: 2, steps: [3, 4, 5, 4], fire: 6 }
-const row = { aim: 1, fire: 2, hit: 3 }
-/** Seconds of each shot of a burst that his muzzle flashes. */
-const flash = .055
+const { width, height, gutter, anchor, muzzle, clips } = coverSoldierArt
+const clipSeconds = clip => clip.ms.reduce((sum, ms) => sum + ms, 0) / 1000
+const walkSeconds = clipSeconds(clips['walk-left'])
+const hitSeconds = clipSeconds(clips.hit)
+const flashSeconds = .055
+const upperTop = 17
+const breathSeconds = 2.8
 
-/**
- * A `CoverSoldier` facing the camera, drawn from the `whole` and `upper` textures of `coverSoldierArt`, with one of
- * its three `face`s. In the open his whole figure walks, stands, fires and lies where he falls. Behind cover he is out
- * of sight until he rises to aim and fire; shot there, he sinks back behind it. His burst sounds from where he is.
- */
+/** Sample only this frame's pixels, and only its head and weapon when he is behind cover. */
+function showPose(sprite, name, time, top, visibleHeight) {
+  const { row, frame } = sampleArtClip(clips[name], time)
+  const [x, y] = atlasFrame(width, height, frame, row, gutter)
+  const { map } = sprite.material
+  map.repeat.set(width / map.image.width, visibleHeight / map.image.height)
+  map.offset.set(x / map.image.width, 1 - (y + top + visibleHeight) / map.image.height)
+}
+
+/** Frontal rifleman with directional steps and a cropped view behind cover. */
 export default class CoverSoldierSprite {
-  constructor(body, { whole, upper, face = 0, art = coverSoldierArt }) {
-    Object.assign(this, { body, face, art })
-    this.whole = billboard(whole, { pxPerMeter: art.pxPerMeter.whole, columns: art.poses })
-    this.upper = billboard(upper, { pxPerMeter: art.pxPerMeter.upper, columns: art.faces, rows: art.rows })
-    this.mesh = new Group()
-    this.mesh.add(this.whole, this.upper)
-    /** Metres walked, so the steps keep pace with the body. */
+  constructor(body, { texture, flashPicture, camera }) {
+    Object.assign(this, { body, camera })
+    this.pixelsPerMeter = coverSoldierArt.standingPixels / body.size.height
+    this.upperHeight = Math.round(coverSoldierArt.headroom * this.pixelsPerMeter)
+    this.whole = billboard(texture, { pxPerMeter: this.pixelsPerMeter })
+    this.whole.center.set(anchor.x / width, 1 - anchor.y / height)
+    this.whole.scale.set(width / this.pixelsPerMeter, height / this.pixelsPerMeter, 1)
+    this.upper = billboard(texture, { pxPerMeter: this.pixelsPerMeter })
+    this.upper.center.x = anchor.x / width
+    this.upper.scale.set(width / this.pixelsPerMeter, this.upperHeight / this.pixelsPerMeter, 1)
+    this.mesh = new Group().add(this.whole, this.upper)
+    if (flashPicture) {
+      this.flash = billboard(flashPicture, { pxPerMeter: 100 })
+      this.flash.center.set(.5, .5)
+      this.mesh.add(this.flash)
+    }
+    this.cameraRotation = new Quaternion()
     this.walked = 0
+    this.walkName = 'walk-right'
+    this.hitsSeen = body.hitsTaken
+    this.hitTime = Infinity
     this.burstSound = new Sound('rafal.mp3', { loop: true, profile: 'rifle', spatial: audioPoint(this) })
     this.sounds = [this.burstSound]
     this.update(0)
@@ -43,32 +66,53 @@ export default class CoverSoldierSprite {
 
   update(dt) {
     const { body } = this
-    if (body.state === 'move') this.walked += Math.hypot(body.vx, body.vz) * dt
+    this.hitTime = body.hitsTaken > this.hitsSeen ? 0 : this.hitTime + dt
+    this.hitsSeen = body.hitsTaken
+    if (body.state === 'move') this.updateWalk(dt)
+    else this.walked = 0
     this.mesh.position.set(body.x, body.y - body.size.height / 2, body.z)
     this.burstSound.setPlaying(body.state === 'attack')
     this.whole.visible = !body.inCover
-    this.upper.visible = body.inCover && this.upperRow !== null
-    if (this.whole.visible) showFrame(this.whole, this.wholePose)
-    if (this.upper.visible) {
-      showFrame(this.upper, this.face, this.upperRow)
-      this.upper.position.y = body.goal.cover + this.art.headroom - this.upper.scale.y
+    this.upper.visible = body.inCover && (body.state === 'aim' || body.state === 'attack'
+      || body.dead && body.stateTime < trench.fallTime)
+    const firing = body.state === 'attack' && body.stateTime % trench.shotInterval < flashSeconds
+    const { name, time } = this.animation(firing)
+    if (this.whole.visible) {
+      showPose(this.whole, name, time, 0, height)
+      // Scale around the boot anchor so a breath moves the shoulders by about two pixels at catalogue scale.
+      const breath = name === 'idle' ? .006 * (1 - Math.cos(2 * Math.PI * time / breathSeconds)) : 0
+      this.whole.scale.y = (height / this.pixelsPerMeter) * (1 + breath)
     }
+    if (this.upper.visible) {
+      this.upper.position.y = body.goal.cover + coverSoldierArt.headroom - this.upper.scale.y
+      showPose(this.upper, name, time, upperTop, this.upperHeight)
+    }
+    if (this.flash) this.updateFlash(firing)
   }
 
-  get wholePose() {
-    const { state, stateTime } = this.body
-    if (state === 'move') return pose.steps[Math.floor(this.walked / this.art.stride * 4) % 4]
-    if (state === 'dead') return stateTime < .12 ? pose.stand : stateTime < .75 ? pose.kneel : pose.lie
-    if (state === 'attack' && stateTime % trench.shotInterval < flash) return pose.fire
-    return pose.stand
+  updateWalk(dt) {
+    const { vx, vz } = this.body
+    const [rightX, , rightZ] = this.camera?.matrixWorld.elements ?? [1, 0, 0]
+    const across = vx * rightX + vz * rightZ
+    if (Math.abs(across) > 1e-6) this.walkName = across < 0 ? 'walk-left' : 'walk-right'
+    this.walked += Math.hypot(vx, vz) * dt
   }
 
-  /** The row of the upper body behind cover, or null while he is out of sight. */
-  get upperRow() {
-    const { state, stateTime } = this.body
-    if (state === 'aim') return row.aim
-    if (state === 'attack') return stateTime % trench.shotInterval < flash ? row.fire : row.aim
-    if (state === 'dead' && stateTime < trench.fallTime) return row.hit
-    return null
+  animation(firing) {
+    const { state, stateTime, dead } = this.body
+    if (dead) return { name: 'dead', time: stateTime }
+    if (this.hitTime < hitSeconds) return { name: 'hit', time: this.hitTime }
+    if (state === 'move') return { name: this.walkName, time: this.walked / coverSoldierArt.stride * walkSeconds }
+    if (state === 'aim' || state === 'attack') return { name: 'attack', time: firing ? clips.attack.ms[0] / 1000 : 0 }
+    return { name: 'idle', time: stateTime }
+  }
+
+  updateFlash(firing) {
+    this.flash.visible = firing && this.hitTime >= hitSeconds && (this.whole.visible || this.upper.visible)
+    if (!this.flash.visible) return
+    const foot = this.upper.visible ? upperTop + this.upperHeight : anchor.y
+    this.flash.position.set((muzzle[0] - anchor.x) / this.pixelsPerMeter, (foot - muzzle[1]) / this.pixelsPerMeter, .02)
+    if (this.camera) this.flash.position.applyQuaternion(this.camera.getWorldQuaternion(this.cameraRotation))
+    if (this.upper.visible) this.flash.position.y += this.upper.position.y
   }
 }

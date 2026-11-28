@@ -13,7 +13,7 @@ Ovo je redosled koraka; pravila su u odeljcima na koje koraci vode, i ona važe.
 2. 3D model sačuvaj u folder nazvan po modelu: avioni idu u [aircraft](../../../assets/models/aircraft), ostalo u odgovarajuću vrstu pod `assets/models`. U folder idu `model.glb`, `preview.png` i kratak `README.md`. README navodi trouglove i veličinu, autora i izvornu stranicu iz metapodataka modela, i da li je model u igri, katalogu ili rezervi. Uz pripremljeni 2D art čuvaj izvor i ponovljivu pripremu, kao u [game-ready](../../../docs/ART.md#pravila-pripreme-i-ponovne-upotrebe).
 3. Proceni trošak modela u sceni koja ga koristi: trouglove, materijale, pozive za iscrtavanje i veličinu tekstura, prema tome koliko se primeraka vidi odjednom. Dozvoljene su samo optimizacije koje ne menjaju oblik:
    - smanjenje slika, [pripremom](../../../scripts/shrink-glb-textures.py);
-   - spajanje delova sa istim materijalom, kao [optimizacija figura](../../../scenes/cannon/optimizeFigure.js);
+   - spajanje delova sa istim materijalom, kao [optimizacija figura](../../../core3d/assets/optimizeGeometry.js);
    - uklanjanje duplikata i mapa koje se ne koriste.
 
    Trouglovi preuzetog modela se ne smanjuju (vidi [3D avione](../../../docs/ART.md#3d-avioni)); pretežak model zameni lakšim. Trošak pre i posle uporedi istom merom i upiši u README.

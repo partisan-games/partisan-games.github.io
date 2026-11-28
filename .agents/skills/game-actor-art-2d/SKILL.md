@@ -14,6 +14,7 @@ Ova veština važi samo za projekat Partisan Games. Spoji crtež, radnju i prika
 - Pre upotrebe izvorne sličice kao ideje primeni [obaveznu obradu i precrtavanje](../../../docs/ART.md#pravila-pripreme-i-ponovne-upotrebe): pakovanje izvornika u atlas ili proceduralno pomeranje delova ne znači da je osnovni crtež precrtan. Proveri poreklo svih povezanih delova aktera, uključujući vozilo i posadu, pre predaje igri i katalogu.
 - Za istorijsku uniformu, oznaku jedinice, šlem ili opremu prvo pročitaj odgovarajući zapis u [ISTORIJA](../../../docs/ISTORIJA.md) i proveri stvarni istorijski izvor. Postojeći pixel art može biti stilska ili identitetska referenca, ali nije dokaz istorijskog izgleda; iz njega ne izmišljaj boje i oznake jedinice.
 - Sačuvaj identitet prihvaćenog aktera. Potrebne sposobnosti proceni prema njegovoj ulozi, a ne samo trenutnom nivou; utvrđenu nepotpunost zabeleži bez samovoljnog širenja zadatka. Ako je dogovoren samo art, završi pripremu i jasno označi da povezivanje nije urađeno.
+- Pri ujednačavanju vojnika prvo izmeri vidljivu izvornu figuru, kataloško uvećanje i stvarno povezane radnje. Primenjuj [pravila stila, identiteta i razmere](../../../docs/ART.md#stil-aerodromske-posade). Aktera definiši prema pogledu i rasponu veličina prikaza. Probnu pozu proveri na oba kraja raspona pre animiranja. Katalog i igre podrazumevano dele isti atlas. Ako mali prikaz zahteva pojednostavljen crtež, zadrži zajedničku logiku, stanja i događaje animacije. Pre generisanja popiši poze i uklopi njihov broj u izlaznu rezoluciju.
 
 ## Ugovor crteža
 
@@ -22,10 +23,13 @@ Ova veština važi samo za projekat Partisan Games. Spoji crtež, radnju i prika
 - Odredi dozvoljene promene. Kada se traži samo trzaj šaka i oružja, ostatak štiti maskom i proverom piksela; ne pomeraj isečen trup ispod mirne glave. Ta nepomičnost nije pravilo za hod, pad ili radnju koja zahteva pomeranje celog tela.
 - Odvoji smer radnje od strane na koju je lik okrenut. Ogledanje je prihvatljivo samo ako čuva traženi izgled i pozu. Bacanje na drugu stranu bez okretanja lika može zahtevati novi pokret, ne ogledanje postojećeg atlasa.
 - Uskladi kadrove sa događajem: bomba do otpuštanja ostaje u šaci, projektil/plamen izlazi iz stvarne cevi, a završni kadar ima dogovoreno trajanje i ponašanje. Efekte koje već crta igra ne ugrađuj ponovo u telo.
+- Pre predaje proveri oslonac stopala i raspon pomeranja glave tokom celog `idle` ciklusa. Otkloni trešenje uz očuvan blag pokret mirovanja. Za hod proveri smenu nogu, vezu s pređenim putem i smer na ekranu. Zasebne likove uporedi zajedno da ostanu prepoznatljivo različiti kroz sve radnje.
 
 Za generisanje ili vizuelnu izmenu rastera koristi raspoloživi alat i pravila za slike; uklopi rezultat postojećom ponovljivom pripremom. Sačuvaj izvor, reference, prompt i poreklo, kao i mere, kadrove, trajanja, sidrišta, tačke događaja i hashove koji su potrebni tom potrošaču. Ne propisuj svuda binarnu alfu ili isti broj kadrova: prati ugovor konkretnog arta.
 
 ## Faze i granice aktera
+
+- Za vojnika ubijenog metkom proveri trajne tragove pogotka i krvi na odeći u završnoj pozi prema [pravilima za pale borce](../../../docs/ART.md#2d-scenografija-i-pali-borci). Isti trag prenesi kroz kadrove pada i proveri vidljivost pri veličini igre. Kratki efekat pogotka nije dovoljan dokaz da je završni crtež potpun.
 
 - Za uništiva vozila i oruđa obavezno poveži i uporedi ispravan crtež, trajno nacrtan **Pogođen**, aktivno uništenje (`dead`) i hladnu **Olupinu** (`wreck`) na istoj razmeri i sidrištu. Tragovi pogotka prenose se i pojačavaju do završnog crteža. Dugmad i razliku posle prolaska kratkih efekata proveri prema [obaveznim fazama u katalogu](../../../docs/KATALOG.md#obavezne-faze-unistenja).
 - Zdravlje nula ne znači nužno gotovu olupinu. Prati stvarni tok aktera: obaranje, pad, dodir, poleganje ili tonjenje i završetak, gde postoje. Izbor slike i skrivanje delova veži za odgovarajuću fazu. Ne dodaj svakom akteru isto novo stanje samo zato što je jednom avionu trebalo `falling`.
@@ -38,3 +42,4 @@ Za generisanje ili vizuelnu izmenu rastera koristi raspoloživi alat i pravila z
 - Pregledaj prelaze i završetak u veličini igre. Provera samo prvog kadra, izabranog naziva klipa ili prisustva fajla ne dokazuje radnju. Ciljana automatizovana provera treba da potvrdi stvarni događaj/ponašanje; stub koji prihvati svaki napad ne dokazuje da zahtev nije izgubljen dok je akter zauzet.
 - Biraj provere prema promeni: zaštita piksela i geometrije za atlase, stvarno telo/animator za prelaze, dogovoreni runtime za učitavanje i prikaz. Koristi postojeće dozvole za izvršavanje i ne dodaj punu testnu seriju ili skupe generacije po automatizmu.
 - Odvojeno navedi pripremljeno, povezano, stvarno provereno i vlasnikovo prihvatanje. Daj upotrebljiv link do pregleda prema pravilima projekta; prolazak testa ne zamenjuje vizuelni pregled niti dokazuje da ga je vlasnik odobrio.
+- Za automatsko oružje proveri [kataloški rafal](../../../docs/KATALOG.md) i posle prvog bljeska, sa ponavljanjem trzaja, prestankom paljbe i prelaskom u pad. Proveri aktivni lokalni port pre predaje linka.

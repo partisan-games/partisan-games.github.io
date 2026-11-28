@@ -11,7 +11,7 @@ import stageColors from '/catalog/stageColors.js'
 export default function createModelViewer(view) {
   const canvas = view.querySelector('canvas')
   const status = view.querySelector('.model-status')
-  canvas.style.background = skyGradients.svetla
+  canvas.style.background = skyGradients.light
 
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true })
   renderer.setPixelRatio(Math.min(2, window.devicePixelRatio))

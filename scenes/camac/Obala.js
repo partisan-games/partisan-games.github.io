@@ -1,5 +1,20 @@
 import { assets } from '/config.js'
+import { viewport } from '/core/io/canvas2d.js'
 import { coastlines, sampleSpacing, shoreBand, tileWidth } from './coastlines.js'
+
+/**
+ * The channel the boat sails, in pixels: 900 high in the middle of what the screen shows, as on a window that high, so
+ * it is as wide on every screen (owner, 2026-11-28); its coasts reach in from its `top` and its `bottom`.
+ */
+export const channel = {
+  height: 900,
+  get top() {
+    return (viewport.height - this.height) / 2
+  },
+  get bottom() {
+    return this.top + this.height
+  },
+}
 
 /**
  * The art of each stage's sea: the picture its open water comes from, and the coasts its islands and its town are cut
@@ -61,7 +76,7 @@ export default class Obala {
   }
 
   get bandScale() {
-    return Math.min(shoreBand, Math.floor(this.canvas.height / 2)) / shoreBand
+    return Math.min(shoreBand, Math.floor(channel.height / 2)) / shoreBand
   }
 
   /**
@@ -90,11 +105,11 @@ export default class Obala {
     return edge[index] + (edge[index + 1] - edge[index]) * (sample - index)
   }
 
-  /** The screen y where the water meets the coast on `side` (-1 above, 1 below) at `x`; the screen's edge with none. */
+  /** The screen y where the water meets the coast on `side` (-1 above, 1 below) at `x`; the channel's edge with none. */
   edgeAt(x, side) {
     const land = this.landAt(x, side)
     const depth = land ? this.depth(land.art, x) * land.reach * this.bandScale : 0
-    return side < 0 ? depth : this.canvas.height - depth
+    return side < 0 ? channel.top + depth : channel.bottom - depth
   }
 
   /** Extremes of the piecewise linear coast under the full width of a hull or a shore position. */
@@ -127,16 +142,16 @@ export default class Obala {
     for (const side of [-1, 1])
       for (let left = Math.floor(x / sampleSpacing) * sampleSpacing; left < x + width; left += sampleSpacing) {
         const land = this.landAt(left + sampleSpacing / 2, side)
-        if (land) this.drawLand(ctx, land, left, side, height)
+        if (land) this.drawLand(ctx, land, left, side)
       }
     ctx.restore()
   }
 
   /**
    * One column of land, `sampleSpacing` wide from `left`, cut from its band down to the coast and squeezed by its
-   * reach, from the screen's edge on `side` into the sea.
+   * reach, from the channel's edge on `side` into the sea.
    */
-  drawLand(ctx, { art, reach }, left, side, height) {
+  drawLand(ctx, { art, reach }, left, side) {
     const image = this.images[art.picture]
     const { mirror, x } = this.source(left)
     const rows = Math.min(shoreBand, Math.ceil(this.depth(art, left + sampleSpacing / 2)) + 2)
@@ -145,7 +160,7 @@ export default class Obala {
     const fromTop = art.band === 'top'
     const inward = side < 0 ? 1 : -1
     ctx.save()
-    ctx.translate(left + (mirror ? sampleSpacing : 0), side < 0 ? 0 : height)
+    ctx.translate(left + (mirror ? sampleSpacing : 0), side < 0 ? channel.top : channel.bottom)
     ctx.scale(mirror ? -1 : 1, (fromTop ? inward : -inward) * drawn / rows)
     const sourceX = mirror ? x - sampleSpacing : x
     ctx.drawImage(image, Math.max(0, sourceX), fromTop ? 0 : image.naturalHeight - rows, sampleSpacing, rows,

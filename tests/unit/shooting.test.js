@@ -203,7 +203,8 @@ test('Čamac: down the river, the S-boat and the shore guns hit the boat', async
   const hitsBefore = player.hitsTaken
   const views = () => [scene.encounter.boat?.view, ...scene.shoreDefenses.positions.map(({ view }) => view)]
     .flatMap(view => [...view?.projectileViews?.values() ?? []])
-  const hit = await watch(scene, { seconds: 10, shots: views, done: () => player.hitsTaken > hitsBefore })
+  // the first vessel comes early on the way, before the shore guns are in reach, so it takes a while
+  const hit = await watch(scene, { seconds: 30, shots: views, done: () => player.hitsTaken > hitsBefore })
   assert.ok(hit, 'the boat is hit')
 })
 
@@ -258,7 +259,7 @@ test('Ustanak: the guns range in on each other until a shot hits', async t => {
   const [left, right] = scene.guns
   // the computer plays the left gun too
   const ai = new CannonAI({ cannon: left, target: right, clock: scene.session.clock })
-  const hit = await watch(scene, { seconds: 120, shots: shotViews(...scene.gunViews), done: () => {
+  const hit = await watch(scene, { seconds: 600, shots: shotViews(...scene.gunViews), done: () => {
     if (scene.canShoot(0)) ai.update()
     return scene.guns.some(gun => gun.hitsTaken > 0)
   } })

@@ -1,3 +1,5 @@
+import Spinner from '/ui/Spinner.js'
+
 const validPath = /^[\w-]+$/
 
 class SceneManager {
@@ -22,16 +24,13 @@ class SceneManager {
       await scene.play()
       if (scene.session.state !== 'ready' || this.scene !== scene) return
     }
-    scene.clear()
-    scene.render()
+    // drawn as every frame is, at the scale of the screen
+    scene.draw()
     scene.ui.renderStartScreen()
   }
 
-  async initSpinner() {
-    if (!this.spinner) {
-      const module = await import('/core3d/loaders.js')
-      this.spinner = new module.Spinner()
-    }
+  initSpinner() {
+    this.spinner ??= new Spinner()
   }
 
   endScene() {
@@ -56,7 +55,7 @@ class SceneManager {
 
     try {
       if (showSpinner) {
-        await this.initSpinner()
+        this.initSpinner()
         this.spinner.show()
       }
       this.endScene()
@@ -66,7 +65,8 @@ class SceneManager {
       const SceneClass = (await this.importScene(path)).default
       if (!isCurrent()) return
 
-      const scene = this.scene = new SceneClass(this)
+      // a scene gets its options by name; only one that starts the next scene itself uses the manager
+      const scene = this.scene = new SceneClass({ manager: this })
       scene.prepaid = prepaid
       await scene.init()
       // a newer start ended this scene while init was still running; end what init set up after that

@@ -1,4 +1,4 @@
-import canvas2d, { ctx } from '/core/io/canvas2d.js'
+import { ctx, viewport } from '/core/io/canvas2d.js'
 import Sound from '/core/io/audio/SoundSource.js'
 
 /** Bounded world-space effects; rendering never advances their lifetime. */
@@ -56,7 +56,7 @@ export default class WaterEffects {
   }
 
   visible(x, margin = 50) {
-    return x >= this.viewLeft() - margin && x <= this.viewLeft() + canvas2d.width + margin
+    return x >= this.viewLeft() - margin && x <= this.viewLeft() + viewport.width + margin
   }
 
   renderWakes() {

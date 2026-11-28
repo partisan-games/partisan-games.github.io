@@ -1,49 +1,35 @@
 import BodySprite from '/core/actor/BodySprite.js'
 import ArtClip from '/core/actor/ArtClip.js'
-import { partisanCrewDeath, italianCrewDeath } from '/core/actor/actionArt.js'
 
-/**
- * The mortar crewman's sheet at 80 px a metre, facing right: a row an army, a column a pose, each frame with a clear
- * margin round it, and where his feet stand in a frame.
- */
+/** Standing and working poses share the first row. The next two rows contain each crew's fall. */
 const sheet = {
-  src: 'game-ready/artiljerija/minobacac/posada-sprites.webp', pxPerMeter: 80, frame: 160, margin: 4,
-  feet: { x: 76, y: 154 }, rows: { italian: 0, partisan: 1 },
+  src: 'game-ready/artiljerija/minobacac/posada-sprites.webp', width: 240, height: 212, gutter: 4,
+  anchor: { x: 110, y: 196 },
 }
-/** The pose for each state of the crew: standing by, kneeling with a bomb while loading, and reaching up to drop it. */
-const poses = { idle: 0, attack: 1, load: 2 }
+const pose = column => ({ ms: [1], frameColumns: [column] })
+const deathMs = [100, 120, 140, 140, 160, 180]
+const clips = (start, deathRow) => ({
+  idle: pose(start), attack: pose(start + 1), load: pose(start + 2),
+  dead: { row: deathRow, ms: deathMs },
+})
+const italianClips = clips(0, 1), partisanClips = clips(3, 2)
 
 /**
  * How a mortar crewman looks, partisan or `italian`, standing on the body's bottom: standing by, kneeling with a bomb
- * while the shot is charged, and reaching to drop it as it fires. He falls as a gun crew falls. It only reads the body.
+ * while the shot is charged, reaching to drop it as it fires, and falling in the same uniform.
  */
 export default class MortarCrewSprite extends BodySprite {
   constructor(body, { italian = false, projection, camera }) {
-    super(body, sheet.src, { projection, camera })
-    this.row = sheet.rows[italian ? 'italian' : 'partisan']
-    this.deathArt = new ArtClip(italian ? italianCrewDeath : partisanCrewDeath)
-    this.children.push(this.deathArt)
+    super(body, null, { projection, camera })
+    this.sheet = new ArtClip({ ...sheet, clips: italian ? italianClips : partisanClips })
+    this.children.push(this.sheet)
   }
 
   render(ctx) {
-    if (!this.shown || !this.image.naturalWidth) return
+    if (!this.shown) return
     const { body, projection } = this
-    const feet = { x: this.x, y: this.y + this.height / 2 }
-    if (body.dead) {
-      this.deathArt.draw(ctx, { name: 'death', time: body.stateTime, ...feet,
-        scaleX: this.width / 128, scaleY: this.height / 128, flip: this.flipY })
-      return
-    }
-    const { frame, margin } = sheet
-    const step = frame + margin * 2
-    const size = projection.length(frame / sheet.pxPerMeter)
-    const scale = size / frame
-    ctx.save()
-    ctx.translate(feet.x, feet.y)
-    ctx.scale(this.flipY, 1)
-    ctx.imageSmoothingEnabled = false
-    ctx.drawImage(this.image, (poses[body.state] ?? 0) * step + margin, this.row * step + margin, frame, frame,
-      -sheet.feet.x * scale, -sheet.feet.y * scale, size, size)
-    ctx.restore()
+    const name = body.dead ? 'dead' : body.state
+    this.sheet.draw(ctx, { name, time: body.stateTime, x: this.x, y: this.y + this.height / 2,
+      scaleX: projection.length(.01), flip: this.flipY })
   }
 }

@@ -1,4 +1,4 @@
-import { createCatalog, dimensionOf, findStory } from './catalog.js'
+import { createCatalog, dimensionOf, findStory, soldierPreviewScale } from './catalog.js'
 import Stage2D from './Stage2D.js'
 import { attackControls } from './attackControls.js'
 import { blockStats } from './blockStats.js'
@@ -50,7 +50,7 @@ async function show() {
     panel.append(title, message)
     return
   }
-  const stage = new Stage({ pxPerMeter: story.pxPerMeter })
+  const stage = new Stage({ pxPerMeter: story.pxPerMeter, previewPixelsPerMeter: soldierPreviewScale(kind, story) })
   // a 3D block waits for its models
   await stage.init()
   const block = await story.create(stage, way, look?.value)

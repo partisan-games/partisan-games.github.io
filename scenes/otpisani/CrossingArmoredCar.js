@@ -1,3 +1,4 @@
+import { inSightAcross } from '/core/actor/worldView.js'
 import ActorAtlas from '/core/actor/ActorAtlas.js'
 import { gunCarrierPictures } from '/core/actor/vehicles/GunCarrierSprite.js'
 import { gunCarrierKinds } from '/core/gameplay/bodies/vehicles/GunCarrier.js'
@@ -41,7 +42,7 @@ export default class CrossingArmoredCar {
 
   /** In sight of the player, wholly or in part. */
   get inSight() {
-    return this.x + this.width / 2 > this.camera.cameraX && this.x - this.width / 2 < this.camera.cameraX + this.camera.width
+    return inSightAcross(this, this.camera)
   }
 
   update(dt) {

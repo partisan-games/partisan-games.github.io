@@ -1,9 +1,17 @@
 import { test, before } from 'node:test'
 import assert from 'node:assert/strict'
 import { createPageElements } from './helpers/dom.js'
+import GameClock from '/core/runtime/GameClock.js'
+import ResourceScope from '/core/runtime/ResourceScope.js'
 
 let UI
 const fakeScene = { sceneUI: () => '' }
+
+/** A scene whose game time the test moves on: what a message waits on. */
+function timedScene() {
+  const clock = new GameClock()
+  return { clock, scene: { ...fakeScene, session: { presentationClock: clock, presentation: new ResourceScope({ clock }) } } }
+}
 
 before(async() => {
   createPageElements()
@@ -77,15 +85,15 @@ test('a message does not cover the end screen', () => {
   ui.end()
 })
 
-test('a message from a game that has ended does not clear the next game screen later', t => {
-  t.mock.timers.enable({ apis: ['setTimeout'] })
-  const ui = new UI(fakeScene)
+test('a message from a game that has ended does not clear the next game screen later', () => {
+  const { clock, scene } = timedScene()
+  const ui = new UI(scene)
   ui.showMessage('destroy the factories')
   ui.end()
 
   const modal = document.getElementById('modal')
   modal.innerHTML = '<button id="start">Start</button>'
-  t.mock.timers.tick(3000)
+  clock.advance(3)
 
   assert.equal(modal.querySelector('#start')?.id, 'start')
 })
@@ -116,19 +124,31 @@ test('start screen reports share one stylesheet', async() => {
 
 for (const middle of ['same', 'different'])
   test(`the latest repeated message keeps its full duration (${middle})`, t => {
-    t.mock.timers.enable({ apis: ['setTimeout'] })
-    const ui = new UI(fakeScene)
+    const { clock, scene } = timedScene()
+    const ui = new UI(scene)
     t.after(() => ui.end())
     ui.showMessage('same')
-    t.mock.timers.tick(1000)
+    clock.advance(1)
     ui.showMessage(middle)
-    t.mock.timers.tick(1000)
+    clock.advance(1)
     ui.showMessage('same')
-    t.mock.timers.tick(2999)
+    clock.advance(2.999)
     assert.match(ui.messageElement.textContent, /same/)
-    t.mock.timers.tick(1)
+    clock.advance(.001)
     assert.equal(ui.messageElement.textContent, '')
   })
+
+test('a message stays up through a pause, which stops game time', t => {
+  const { clock, scene } = timedScene()
+  const ui = new UI(scene)
+  t.after(() => ui.end())
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  ui.showMessage('hold the bridge')
+  t.mock.timers.tick(10_000) // ten seconds in pause: the page's time runs, the game's does not
+  assert.match(ui.messageElement.textContent, /hold the bridge/)
+  clock.advance(3)
+  assert.equal(ui.messageElement.textContent, '')
+})
 
 test('a stopped report cannot insert itself into a replacement start screen', async t => {
   t.mock.timers.enable({ apis: ['setTimeout'] })
@@ -197,10 +217,10 @@ test('the start screen only starts, the top button of every later screen goes ba
   const ui = new UI(fakeScene, { intro: 'Reach the forest', onStart() {}, onContinue() {} })
   const modal = document.getElementById('modal')
   for (const [show, last] of [
-    [() => ui.showPauseScreen(), 'igraj-opet'],
+    [() => ui.showPauseScreen(), 'play-again'],
     [() => ui.showScreen('pause', ui.settingsScreen()), 'settings-back'],
-    [() => ui.showDefeatScreen('Finished'), 'igraj-opet'],
-    [() => ui.showVictoryScreen('Finished'), 'igraj-opet'],
+    [() => ui.showDefeatScreen('Finished'), 'play-again'],
+    [() => ui.showVictoryScreen('Finished'), 'play-again'],
   ]) {
     show()
     const buttons = [...modal.querySelectorAll('button')]
@@ -208,7 +228,7 @@ test('the start screen only starts, the top button of every later screen goes ba
     assert.equal(buttons.at(-1).id, last)
   }
   ui.showPauseScreen()
-  assert.deepEqual([...modal.querySelectorAll('button')].map(button => button.id), ['menu', 'settings', 'continue', 'igraj-opet'])
+  assert.deepEqual([...modal.querySelectorAll('button')].map(button => button.id), ['menu', 'settings', 'continue', 'play-again'])
   ui.renderStartScreen()
   assert.deepEqual([...modal.querySelectorAll('button')].map(button => button.id), ['start'])
   ui.end()

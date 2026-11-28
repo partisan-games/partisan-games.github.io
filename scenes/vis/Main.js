@@ -1,6 +1,6 @@
 import { icons } from '/core/io/icons.js'
 import Scene2D from '/core/Scene2D.js'
-import canvas2d from '/core/io/canvas2d.js'
+import { viewport } from '/core/io/canvas2d.js'
 import Input from '/core/io/Input.js'
 import { inputLayouts } from '/core/io/inputLayouts.js'
 import { baseControls } from '/ui/Controls.js'
@@ -21,7 +21,7 @@ import PowerUps from './PowerUps.js'
 import { levels } from './levels.js'
 import { healthBar } from '/ui/components.js'
 import Sound from '/core/io/audio/SoundSource.js'
-import { settings } from './settings.js'
+import { arena, settings } from './settings.js'
 import { fighterBomberPlane } from '/core/actor/aircraft/fighterBomberPlanes.js'
 import { modelPerformance } from '/core/gameplay/modelPerformance.js'
 import customStartScreen, { planes } from './startScreen.js'
@@ -50,6 +50,7 @@ export default class VisScene extends Scene2D {
       intro: text.intro,
       reportText: text.report,
       customStartScreen,
+      view: arena,
     })
   }
 
@@ -90,7 +91,8 @@ export default class VisScene extends Scene2D {
     const { size, image } = fighterBomberPlane(aircraftId)
     const body = new FighterBomber({ size: { ...size }, distanceScale, clock: this.session.clock, targets: this.targets, solids: this.targets,
       canFire: () => this.session.state === 'running', view: this.screenView,
-      bounds: { minX: 0, maxX: canvas2d.width / pxPerMeter, minZ: 0, maxZ: canvas2d.height / pxPerMeter } })
+      bounds: { minX: arena.left / pxPerMeter, maxX: (arena.left + arena.width) / pxPerMeter, minZ: arena.top / pxPerMeter,
+        maxZ: (arena.top + arena.height) / pxPerMeter } })
     this.placeAtStart(body)
     this.playerView = new FighterBomberSprite(body, { src: image, projection: this.projection })
     // it flies above the clouds, drawn after them
@@ -101,14 +103,15 @@ export default class VisScene extends Scene2D {
 
   /** The plane starts, and comes back after a lost life, at the bottom middle of the screen. */
   placeAtStart(body) {
-    body.x = canvas2d.width / 2 / pxPerMeter
-    body.z = (canvas2d.height - 127.5) / pxPerMeter
+    body.x = (arena.left + arena.width / 2) / pxPerMeter
+    body.z = (arena.top + arena.height - 127.5) / pxPerMeter
   }
 
-  /** Whether an enemy plane is over the screen, from where it may fire. */
+  /** Whether an enemy plane is over the arena, from where it may fire; a taller screen does not let it fire sooner. */
   onScreen(body) {
     const { x, y } = this.projection.point(body)
-    return this.session.state === 'running' && x >= 0 && x <= canvas2d.width && y >= 0 && y <= canvas2d.height
+    const { left, top, width, height } = arena
+    return this.session.state === 'running' && x >= left && x <= left + width && y >= top && y <= top + height
   }
 
   /* the engine hums while the game runs */
@@ -177,7 +180,7 @@ export default class VisScene extends Scene2D {
    */
   burstBomb() {
     const centre = this.projection.point(this.player)
-    const radius = rules.bombRadius * Math.min(canvas2d.width, canvas2d.height)
+    const radius = rules.bombRadius * Math.min(arena.width, arena.height)
     const reach = radius + 128 * rules.burstScale / 2
     const inBlast = body => {
       const { x, y } = this.projection.point(body)
@@ -195,7 +198,7 @@ export default class VisScene extends Scene2D {
       const distance = radius * Math.sqrt(Math.random()) // evenly over the circle, not crowded in the middle
       const x = centre.x + Math.cos(angle) * distance
       const below = Math.sin(angle) * distance
-      const y = centre.y + (centre.y + below > canvas2d.height ? -below : below) // a burst under the screen shows above
+      const y = centre.y + (centre.y + below > viewport.height ? -below : below) // a burst under the screen shows above
       this.session.presentation.after(Math.random() * rules.bombSpread, () => this.explode(x, y))
     }
   }

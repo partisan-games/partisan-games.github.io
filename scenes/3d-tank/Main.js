@@ -2,7 +2,7 @@ import Scene3D from '/core/Scene3D.js'
 import { skyGradients } from '/core/constants.js'
 import PhysicsWorld from '/core3d/physics/PhysicsWorld.js'
 import { hemLight } from '/core3d/light.js'
-import { leaveTracks } from '/core3d/physics/leaveTracks.js'
+import TrackMarks from '/core3d/physics/TrackMarks.js'
 import Tank, { models as tankModels } from '/core3d/physics/Tank.js'
 import TankGun from '/core3d/physics/TankGun.js'
 import TankGunModel from '/core3d/physics/TankGunModel.js'
@@ -55,7 +55,7 @@ export default class Tank3DScene extends Scene3D {
       controlKeys: { ...baseControls, Space: 'hold to charge, release to fire' },
       reportText: text.report,
       intro: text.intro,
-      canvasBackground: skyGradients.modra,
+      canvasBackground: skyGradients.deepBlue,
     })
   }
 
@@ -69,6 +69,8 @@ export default class Tank3DScene extends Scene3D {
     this.session.scope.add(() => this.physics.dispose())
 
     this.trackGround = buildValleyFloor(this.physics).trackGround
+    this.trackMarks = new TrackMarks({ scene: this.scene })
+    this.session.scope.add(() => this.trackMarks.end())
 
     const { gunVisuals } = await buildKraljevo(this.physics)
     buildValley(this.physics)
@@ -129,8 +131,9 @@ export default class Tank3DScene extends Scene3D {
     super.update(dt)
 
     if ((this.player.input.left || this.player.input.right) && this.player.speed >= 20)
-      leaveTracks({ body: this.player.body, wheelMeshes: this.player.wheelMeshes,
-        ground: this.trackGround(this.player.mesh.position), scene: this.scene })
+      this.trackMarks.leave({ mesh: this.player.mesh, wheelMeshes: this.player.wheelMeshes,
+        ground: this.trackGround(this.player.mesh.position) })
+    this.trackMarks.update(dt)
 
     this.physics.update(dt)
     this.smoke?.update(dt, t)

@@ -1,5 +1,4 @@
 import WalkKeys from '/core/gameplay/controllers/WalkKeys.js'
-import CoverFighter from '/core/gameplay/controllers/CoverFighter.js'
 import { keys } from '/core/io/keys.js'
 
 export const crouchHeight = 1.02
@@ -45,23 +44,6 @@ export class YardWalk extends WalkKeys {
     this.posture.update(crouched, dt)
     body.speed = this.walkSpeed * (crouched ? .55 : 1)
     body.run = crouched ? 1 : this.runScale
-    super.update(dt)
-  }
-}
-
-/** Cancels aim or fire as soon as that target ducks behind cover. */
-export class YardAttacker extends CoverFighter {
-  constructor(body, options) {
-    super(body, options)
-    this.clearShot = options.clearShot
-  }
-
-  update(dt) {
-    const { body } = this
-    if ((body.state === 'aim' || body.state === 'attack') && (!body.target?.alive || !this.clearShot(body, body.target))) {
-      body.ceaseFire()
-      return
-    }
     super.update(dt)
   }
 }

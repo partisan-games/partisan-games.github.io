@@ -7,7 +7,7 @@ test.beforeEach(async({ page }) => {
     window.artDraws = []
     const original = CanvasRenderingContext2D.prototype.drawImage
     CanvasRenderingContext2D.prototype.drawImage = function(image, ...args) {
-      if (this.canvas.id === 'platno' && image.src) {
+      if (this.canvas.id === 'canvas-2d' && image.src) {
         window.artDraws.push({ src: image.src, source: args.slice(0, 4), at: performance.now() })
         if (window.artDraws.length > 1000) window.artDraws.splice(0, 500)
       }
@@ -45,7 +45,7 @@ for (const way of ['1', '-1']) test(`new field gun and wreck: facing ${way}`, as
   if (carriageStillDrawn) await page.waitForTimeout(160)
   expect(await page.evaluate(() => window.artDraws.some(draw =>
     draw.at > performance.now() - 100 && draw.src.endsWith('/field-gun-carriage-pixel.webp')))).toBe(false)
-  await page.locator('#platno').screenshot({ path: info.outputPath('gun-wreck.png') })
+  await page.locator('#canvas-2d').screenshot({ path: info.outputPath('gun-wreck.png') })
   expect(errors).toEqual([])
 })
 
@@ -57,7 +57,7 @@ for (const [name, file] of [['partizanska', 'partizanska'], ['italijanska', 'ita
     await drawn(page, `/${file}-posada-death-sprites.webp`, 800, 0)
     await page.waitForTimeout(200)
     await drawn(page, `/${file}-posada-death-sprites.webp`, 800, 0)
-    await page.locator('#platno').screenshot({ path: info.outputPath('crew-fallen.png') })
+    await page.locator('#canvas-2d').screenshot({ path: info.outputPath('crew-fallen.png') })
   })
 
 test('partisan walk and both falls use the prepared atlas through actual state controls', async({ page }, info) => {
@@ -66,7 +66,7 @@ test('partisan walk and both falls use the prepared atlas through actual state c
   await drawn(page, '/partizanski-strelac-movement-sprites.webp', null, 160)
   await state(page, 'dead')
   await drawn(page, '/partizanski-strelac-movement-sprites.webp', 800, 480)
-  await page.locator('#platno').screenshot({ path: info.outputPath('standing-fall.png') })
+  await page.locator('#canvas-2d').screenshot({ path: info.outputPath('standing-fall.png') })
   await page.locator('[data-again]').click()
   await state(page, 'dead')
   await drawn(page, '/partizanski-strelac-movement-sprites.webp', 800, 320)
@@ -76,12 +76,12 @@ test('German rifle reload is wired to its model and existing shot cooldown', asy
   await page.goto('/pages/catalog.html#vojnici/strelac')
   await state(page, 'reload')
   // Reload returns to idle; unlike death, its last frame is transient and may be skipped by a long render step.
-  await drawn(page, '/nemacki-strelac-reload-sprites.webp')
+  await drawn(page, '/nemacki-strelac-sprites.webp', null, 712)
   // the rifle aims up or straight, so its attack starts from a shot button, not a state button
   await press(page, '[data-shot="straight"]')
-  await drawn(page, '/nemacki-strelac-reload-sprites.webp')
+  await drawn(page, '/nemacki-strelac-sprites.webp', null, 712)
   await state(page, 'dead')
-  await drawn(page, '/nemacki-strelac-sprites.webp', 384, 256)
+  await drawn(page, '/nemacki-strelac-sprites.webp', 748, 240)
 })
 
 test('Hummel actual fire control uses the new attack, a shell, then the existing wreck', async({ page }, info) => {
@@ -90,7 +90,7 @@ test('Hummel actual fire control uses the new attack, a shell, then the existing
   await drawn(page, '/hummel-fire-sprites.webp')
   // the shell flies only a moment: look for it before a slow screenshot lets it land
   await drawn(page, '/projektili/granata.webp')
-  await page.locator('#platno').screenshot({ path: info.outputPath('hummel-fire.png') })
+  await page.locator('#canvas-2d').screenshot({ path: info.outputPath('hummel-fire.png') })
   await drawn(page, '/hummel-sprites.webp')
   await state(page, 'dead')
   await drawn(page, '/wrecks/hummel.webp')
@@ -103,9 +103,10 @@ test('Ustanak level uses the redrawn mortar and falls its crew when that mortar 
   await page.waitForFunction(() => window.sceneManager.instance.scene.session.state === 'running')
   await drawn(page, '/minobacac/cev.webp')
   await page.evaluate(() => window.sceneManager.instance.scene.guns[1].takeHit(1000))
-  await drawn(page, '/italijanska-posada-death-sprites.webp', 800, 0)
+  // the Italian crew's last fallen frame: its row of the shared sheet, the sixth column
+  await drawn(page, '/minobacac/posada-sprites.webp', 1244, 224)
   expect(await page.evaluate(() => window.sceneManager.instance.scene.crews[1].state)).toBe('dead')
-  await page.locator('#platno').screenshot({ path: info.outputPath('ustanak-integrated.png') })
+  await page.locator('#canvas-2d').screenshot({ path: info.outputPath('ustanak-integrated.png') })
 })
 
 test('Kluz level uses the same Hummel attack without enlisting it as an anti-aircraft gun', async({ page }, info) => {
@@ -126,6 +127,6 @@ test('Kluz level uses the same Hummel attack without enlisting it as an anti-air
   })
   expect(result).toEqual({ automatic: false, fired: true })
   await drawn(page, '/hummel-fire-sprites.webp')
-  await page.locator('#platno').screenshot({ path: info.outputPath('kluz-hummel-integrated.png') })
+  await page.locator('#canvas-2d').screenshot({ path: info.outputPath('kluz-hummel-integrated.png') })
   expect(errors).toEqual([])
 })

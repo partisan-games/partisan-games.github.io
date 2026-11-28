@@ -1,5 +1,5 @@
 import GameObject2D from '/core/actor/GameObject2D.js'
-import canvas2d, { ctx } from '/core/io/canvas2d.js'
+import { ctx, viewport } from '/core/io/canvas2d.js'
 import imageReady from '/core/io/imageReady.js'
 
 export const stages = ['lika', 'senj', 'rijeka', 'trst'].map(id => ({ id }))
@@ -39,7 +39,7 @@ export default class Route extends GameObject2D {
     this.groundY = groundY
     this.distance = distance
     this.stageLength = length / stages.length
-    this.roadHeight = Math.min(140, Math.max(64, canvas2d.height * .16))
+    this.roadHeight = Math.min(140, Math.max(64, viewport.height * .16))
     this.forest = new GameObject2D('game-ready/scenery/shumarak.webp', { width: 250, visible: false })
     this.buildings = [
       new GameObject2D('game-ready/scenery/do-trsta/kuca-07.webp', { width: 72, visible: false }),
@@ -136,12 +136,12 @@ export default class Route extends GameObject2D {
     ctx.fillStyle = color
     ctx.beginPath()
     ctx.moveTo(0, this.groundY)
-    for (let x = -24; x <= canvas2d.width + 24; x += 24) {
+    for (let x = -24; x <= viewport.width + 24; x += 24) {
       const worldX = x + distance
       const y = base + Math.sin(worldX / 240) * height + Math.sin(worldX / 93) * height * .25
       ctx.lineTo(x, y)
     }
-    ctx.lineTo(canvas2d.width + 24, this.groundY)
+    ctx.lineTo(viewport.width + 24, this.groundY)
     ctx.closePath()
     ctx.fill()
   }
@@ -158,7 +158,7 @@ export default class Route extends GameObject2D {
       const phase = distance * depth.speed % tileWidth
       const bottom = this.groundY - depth.setback
       ctx.globalAlpha = depth.alpha
-      for (let origin = -tileWidth - phase; origin < canvas2d.width; origin += tileWidth) {
+      for (let origin = -tileWidth - phase; origin < viewport.width; origin += tileWidth) {
         for (const x of depth.trees) this.drawSprite(this.forest, origin + x, bottom + 3, depth.scale)
         for (const [index, x] of depth.houses) {
           const sprite = this.buildings[index]
@@ -186,13 +186,13 @@ export default class Route extends GameObject2D {
   renderClouds(distance) {
     const phase = distance * .04 % CLOUD_SPACING
     ctx.save()
-    for (let origin = -CLOUD_SPACING - phase; origin < canvas2d.width; origin += CLOUD_SPACING)
+    for (let origin = -CLOUD_SPACING - phase; origin < viewport.width; origin += CLOUD_SPACING)
       for (const cloud of CLOUDS) {
         const image = this.clouds[cloud.shape]
         const x = origin + cloud.x
         const width = image.width * cloud.scale
         const height = image.height * cloud.scale
-        if (x + width < 0 || x > canvas2d.width) continue
+        if (x + width < 0 || x > viewport.width) continue
         ctx.globalAlpha = cloud.alpha
         ctx.drawImage(image, x, this.groundY * cloud.height - height, width, height)
       }
@@ -206,23 +206,23 @@ export default class Route extends GameObject2D {
     const ground = this.groundY
     ctx.save()
     ctx.fillStyle = this.sky
-    ctx.fillRect(0, 0, canvas2d.width, canvas2d.height)
+    ctx.fillRect(0, 0, viewport.width, viewport.height)
     this.renderClouds(distance)
     this.ridge(distance * .1, ground - 120, 27, '#9ba99a')
     this.ridge(distance * .24, ground - 65, 20, '#7d9276')
     this.ridge(distance * .28, ground - 82, 5, '#87946d')
     this.village(distance)
     ctx.fillStyle = '#7c885b'
-    ctx.fillRect(0, ground - 8, canvas2d.width, canvas2d.height - ground + 8)
+    ctx.fillRect(0, ground - 8, viewport.width, viewport.height - ground + 8)
     const phase = distance % TILE_WIDTH
-    for (let x = -phase; x < canvas2d.width; x += TILE_WIDTH)
+    for (let x = -phase; x < viewport.width; x += TILE_WIDTH)
       ctx.drawImage(this.road, x, this.roadTop)
     ctx.fillStyle = '#596e43'
     const verge = this.roadHeight + this.roadTop
-    ctx.fillRect(0, verge, canvas2d.width, 3)
+    ctx.fillRect(0, verge, viewport.width, 3)
     // Small tufts frame the road without crossing the aiming area.
     ctx.fillStyle = '#657b4d'
-    for (let x = -(distance % 83); x < canvas2d.width; x += 83) {
+    for (let x = -(distance % 83); x < viewport.width; x += 83) {
       ctx.beginPath()
       ctx.moveTo(x, this.roadTop)
       ctx.lineTo(x + 3, ground - 11)

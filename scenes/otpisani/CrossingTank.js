@@ -1,3 +1,4 @@
+import { inSightAcross } from '/core/actor/worldView.js'
 import AdvanceSprite, { advanceHeight } from '/core/actor/AdvanceSprite.js'
 import art from '/core/actor/advanceArt.js'
 import MuzzleFlash from '/core/actor/effects/MuzzleFlash.js'
@@ -50,7 +51,7 @@ export default class CrossingTank {
 
   /** In sight of the player, wholly or in part. */
   get inSight() {
-    return this.x + this.width / 2 > this.camera.cameraX && this.x - this.width / 2 < this.camera.cameraX + this.camera.width
+    return inSightAcross(this, this.camera)
   }
 
   update(dt) {

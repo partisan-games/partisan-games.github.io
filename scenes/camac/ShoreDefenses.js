@@ -1,4 +1,5 @@
-import canvas2d from '/core/io/canvas2d.js'
+import { viewport } from '/core/io/canvas2d.js'
+import { channel } from './Obala.js'
 import Marksman from '/core/gameplay/controllers/Marksman.js'
 import ShoreMachineGun, { nest } from '/core/gameplay/bodies/artillery/ShoreMachineGun.js'
 import ShoreMachineGunSprite from '/core/actor/artillery/ShoreMachineGunSprite.js'
@@ -13,9 +14,10 @@ export default class ShoreDefenses {
     this.coast = coast
     this.scene = scene
     this.target = target
-    this.spacing = Math.max(1000, canvas2d.width * 1.1)
+    // as far apart on every screen, as on one 1920 px wide
+    this.spacing = 2112
     this.positions = []
-    let nextX = canvas2d.width * 1.5
+    let nextX = 2880
     for (const side of [-1, 1]) {
       const post = this.place(side, nextX)
       if (post) nextX = this.scene.projection.point(post.body).x + this.spacing
@@ -39,7 +41,7 @@ export default class ShoreDefenses {
       const edges = coast.edgeRange(left, right, side)
       const boundary = side < 0 ? edges.min : edges.max
       const y = boundary + side * (footprint.height / 2 + 2)
-      if (y - footprint.height / 2 < 1 || y + footprint.height / 2 > canvas2d.height - 1) continue
+      if (y - footprint.height / 2 < channel.top + 1 || y + footprint.height / 2 > channel.bottom - 1) continue
       return this.deploy(side, scene.projection.toWorld({ x, y }))
     }
     return null
@@ -63,10 +65,10 @@ export default class ShoreDefenses {
     if (!scene.running) return
     for (const post of [...this.positions]) {
       const { x } = scene.projection.point(post.body)
-      if (x + this.footprint.width / 2 >= scene.cameraX - canvas2d.width * .5) continue
+      if (x + this.footprint.width / 2 >= scene.cameraX - viewport.width * .5) continue
       this.positions.splice(this.positions.indexOf(post), 1)
       scene.discharge(post)
-      const lastX = Math.max(scene.cameraX + canvas2d.width, ...this.positions.map(other => scene.projection.point(other.body).x))
+      const lastX = Math.max(scene.cameraX + viewport.width, ...this.positions.map(other => scene.projection.point(other.body).x))
       this.place(post.body.side, lastX + this.spacing)
     }
   }

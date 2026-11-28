@@ -78,12 +78,6 @@ export const centerMesh = mesh => {
 
 export const adjustHeight = mesh => mesh.translateY(getHeight(mesh) / 2)
 
-export const belongsTo = (object, name) => {
-  if (!object) return false
-  if (object.name === name) return true
-  return belongsTo(object.parent, name)
-}
-
 export function randomGray(min = 175, max = 250) { // range 0-255
   const v = (randFloat(min, max) | 0).toString(16)
   return '#' + v + v + v

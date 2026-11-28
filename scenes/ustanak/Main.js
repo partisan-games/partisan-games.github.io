@@ -1,4 +1,4 @@
-import canvas2d from '/core/io/canvas2d.js'
+import { viewport } from '/core/io/canvas2d.js'
 import Scene2D from '/core/Scene2D.js'
 import { sideProjection } from '/core/actor/projection.js'
 import Mortar, { mortar } from '/core/gameplay/bodies/artillery/Mortar.js'
@@ -33,9 +33,13 @@ import { texts } from '/scenes/texts.js'
 
 const text = texts.ustanak
 
-const groundLevel = canvas2d.height * .75
-/** The line the wheels and the feet stand on, in pixels: a little under the far edge of the field. */
-const floorY = groundLevel + 34.875
+/**
+ * The field the two sides fight over, in pixels: 48 m wide and at least `height` high, which every screen shows whole,
+ * a wider or taller one with more of the land and sky round it, so the duel is alike on each (owner, 2026-11-28); a
+ * window 1920 px wide shows it as before, at its natural size. Its far edge is `ground` of what the screen shows down
+ * from the top, the line the wheels and the feet stand on `floor` pixels lower, and the planes fly at `planes` of it.
+ */
+const field = { width: 1920, height: 400, ground: .75, floor: 34.875, planes: [.4, .2] }
 /**
  * The chance each second that a plane waiting past the left edge flies over: rarely, yet they still come, each about
  * once in two and a half minutes, so one of the two a little more than once a minute (owner, 2026-11-27). The second waits there from the start; the first
@@ -68,7 +72,8 @@ const secondPlayerControls = {
 
 export default class UstanakScene extends Scene2D {
   constructor() {
-    super({ controlKeys: { W: 'up', S: 'down', Space: 'shoot' }, customStartScreen, reportText: text.report, showControls: true })
+    super({ controlKeys: { W: 'up', S: 'down', Space: 'shoot' }, customStartScreen, reportText: text.report, showControls: true,
+      view: field })
   }
 
   init() {
@@ -85,16 +90,20 @@ export default class UstanakScene extends Scene2D {
     this.wind = new Wind()
     this.windEffects = new WindEffects(this.wind)
     // Craters stop 8 px above the bottom of the screen, so the layer never opens to nothing.
-    this.terrain = new Terrain({ floorY, width: canvas2d.width, bottom: canvas2d.height - 8, hill: {
-      middle: canvas2d.width / 2, width: canvas2d.width * hill.width, height: hill.height * pxPerMeter } })
-    this.projection = sideProjection({ pxPerMeter, groundY: floorY })
+    /** The field's left edge on the screen, and its far edge and floor, in pixels. */
+    this.fieldLeft = (viewport.width - field.width) / 2
+    const groundLevel = viewport.height * field.ground
+    this.floorY = groundLevel + field.floor
+    this.terrain = new Terrain({ floorY: this.floorY, width: viewport.width, bottom: viewport.height - 8, hill: {
+      middle: viewport.width / 2, width: field.width * hill.width, height: hill.height * pxPerMeter } })
+    this.projection = sideProjection({ pxPerMeter, groundY: this.floorY })
     this.battlefield = new Battlefield({ canvas: this.canvas, groundY: groundLevel, wind: this.wind, terrain: this.terrain })
     this.audioChildren = [this.wind, this.battlefield]
-    this.bunker = new Bunker({ x: canvas2d.width * .75, smoky: true, z: 1, imageFilter: landscapeFilter })
+    this.bunker = new Bunker({ x: this.fieldLeft + field.width * .75, smoky: true, z: 1, imageFilter: landscapeFilter })
     this.bunker.onload = () => this.bunker.placeOnGround(groundLevel + 20)
-    const avion = new Airplane({ src: italianAirplanePictures.fiat, y: canvas2d.height * .4, scale: .85, speed: -240,
-      x: canvas2d.width + 240 * randomInRange(...firstPass), probability: airplaneChance })
-    const avion2 = new Airplane({ src: italianAirplanePictures.imam, y: canvas2d.height * .2, scale: 0.66, speed: -320,
+    const avion = new Airplane({ src: italianAirplanePictures.fiat, y: viewport.height * field.planes[0], scale: .85, speed: -240,
+      x: viewport.width + 240 * randomInRange(...firstPass), probability: airplaneChance })
+    const avion2 = new Airplane({ src: italianAirplanePictures.imam, y: viewport.height * field.planes[1], scale: 0.66, speed: -320,
       x: waiting, probability: airplaneChance })
     this.add(avion, avion2)
     this.airplanes = [avion, avion2]
@@ -104,12 +113,13 @@ export default class UstanakScene extends Scene2D {
 
   /** The height of the field in metres under `x` metres: a crater lowers it. */
   groundAt(x) {
-    return (floorY - this.terrain.heightAt(x * pxPerMeter)) / pxPerMeter
+    return (this.floorY - this.terrain.heightAt(x * pxPerMeter)) / pxPerMeter
   }
 
   /** `metres` from the left edge of the field for the partisans (side 0), from the right for the Italians. */
   placeOf(side, metres) {
-    return side === 0 ? metres : canvas2d.width / pxPerMeter - metres
+    const edge = side === 0 ? this.fieldLeft : this.fieldLeft + field.width
+    return edge / pxPerMeter + (side === 0 ? metres : -metres)
   }
 
   /**
@@ -121,7 +131,7 @@ export default class UstanakScene extends Scene2D {
     const views = { projection: this.projection, camera: this }
     const flagTime = () => this.battlefield.time
     this.guns = [0, 1].map(side => new Mortar({ x: this.placeOf(side, places.gun), yaw: side * Math.PI, groundAt,
-      wind: this.wind, bounds: { min: 0, max: canvas2d.width / pxPerMeter }, onBlast: (x, y) => this.blast(x, y),
+      wind: this.wind, bounds: { min: 0, max: viewport.width / pxPerMeter }, onBlast: (x, y) => this.blast(x, y),
       canFire: () => this.canShoot(side) }))
     // a bomb bursts on an airplane it meets in flight (owner, 2026-11-27)
     const aircraft = this.airplanes.map(plane => airTarget(plane, this.projection))

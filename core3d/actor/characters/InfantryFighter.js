@@ -6,14 +6,15 @@ import { loadedModel } from '/core3d/assets/models.js'
 import { infantryBody, regular, riflemanModel } from '/core3d/actor/derived/ww2/partisanLooks.js'
 import Rifleman from '/core3d/actor/artillery/Rifleman.js'
 import { poseSurrender, surrenderArms } from '/core3d/actor/characters/surrenderPose.js'
-import optimizeFigure from './optimizeFigure.js'
+import optimizeGeometry from '/core3d/assets/optimizeGeometry.js'
+import { clipFor, playOnce, restOnGround } from './fall.js'
 
-function compatibleClip(clip, figure) {
-  const tracks = clip.tracks.filter(track => figure.getObjectByName(track.name.split('.')[0]))
-  return new THREE.AnimationClip(clip.name, clip.duration, tracks)
-}
-
-class InfantryFighter {
+/**
+ * A rifleman of the partisans or their enemies who fights from his post in a fort, as in the Battle for Jablanica: in
+ * `look`'s dress and with its `weapon`, he fires at `posts`, the targets of his rifle, in single shots or bursts; hit,
+ * he falls and lies on the ground; told to surrender, he drops his rifle and walks with his hands up.
+ */
+export class InfantryFighter {
   constructor(body, source, { weapon, outfit, hatColor, equip, dress, stature = 1 }, posts, textures) {
     this.body = body
     this.mesh = new THREE.Group()
@@ -23,16 +24,16 @@ class InfantryFighter {
     this.figure.scale.multiplyScalar(stature)
     this.mesh.add(this.figure)
     equip?.(this.figure)
-    optimizeFigure(this.figure)
+    optimizeGeometry(this.figure)
     const clips = loadedModel(riflemanModel).userData.animations
     const action = weapon.rounds > 1 ? 'burst' : 'fire'
-    const clip = compatibleClip(clips.find(item => item.name === riflemanModel.animDict[action]), this.figure)
+    const clip = clipFor(this.figure, clips.find(item => item.name === riflemanModel.animDict[action]))
     this.gun = new Rifleman(this.figure, clip, weapon.model)
     const death = clips.find(item => item.name === 'Crouch Death')
       ?? loadedModel(regular).userData.animations.find(item => item.name === regular.animDict.death)
-    this.deathClip = compatibleClip(death, this.figure)
+    this.deathClip = clipFor(this.figure, death)
     const walk = loadedModel(regular).userData.animations.find(item => item.name === 'Rifle Walk')
-    this.walkClip = compatibleClip(walk, this.figure)
+    this.walkClip = clipFor(this.figure, walk)
     this.rounds = weapon.rounds
     this.posts = posts
     this.chest = this.figure.getObjectByName('mixamorigSpine2')
@@ -64,10 +65,7 @@ class InfantryFighter {
     if (!this.alive) return
     this.body.setState('dead')
     this.gun.mixer.stopAllAction()
-    this.falling = this.gun.mixer.clipAction(this.deathClip)
-    this.falling.setLoop(THREE.LoopOnce, 1)
-    this.falling.clampWhenFinished = true
-    this.falling.play()
+    this.falling = playOnce(this.gun.mixer, this.deathClip)
   }
 
   surrender() {
@@ -87,13 +85,13 @@ class InfantryFighter {
     if (!this.falling) return
     this.gun.mixer.update(dt)
     if (this.falling.paused) {
-      const box = new THREE.Box3().setFromObject(this.figure, true)
-      this.mesh.position.y += this.groundHeight(this.mesh.position.x, this.mesh.position.z) - box.min.y
+      restOnGround(this.mesh, this.figure, this.groundHeight(this.mesh.position.x, this.mesh.position.z))
       this.falling = null
     }
   }
 }
 
+/** A fighter of `look`, its models loaded, firing at `posts`; `textures` keeps the dress textures the game frees. */
 export default function makeInfantryFighter(look, posts, textures) {
   const mesh = loadedModel(look.model)
   const body = makeCharacterBody(mesh, infantryBody.animDict, infantryBody.body)

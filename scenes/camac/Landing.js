@@ -1,4 +1,5 @@
-import canvas2d, { ctx } from '/core/io/canvas2d.js'
+import { ctx, viewport } from '/core/io/canvas2d.js'
+import { channel } from './Obala.js'
 
 /**
  * A fictional landing site within the historical operation, not a mapped wartime pier. It lies in the pixels of the
@@ -25,7 +26,7 @@ export default class Landing {
     return this.coast.edgeAt(this.x, -1)
   }
   get pierY() {
-    return Math.min(canvas2d.height * .45, Math.max(115, this.shoreY + 85))
+    return Math.min(channel.top + channel.height * .45, Math.max(channel.top + 115, this.shoreY + 85))
   }
   get active() {
     return this.startedAt !== null
@@ -62,7 +63,7 @@ export default class Landing {
   }
 
   render() {
-    if (this.x + 110 < this.viewLeft() || this.x - 110 > this.viewLeft() + canvas2d.width || this.shoreY === null) return
+    if (this.x + 110 < this.viewLeft() || this.x - 110 > this.viewLeft() + viewport.width || this.shoreY === null) return
     const shore = this.shoreY, end = this.pierY
     ctx.save()
     ctx.fillStyle = '#66513b'

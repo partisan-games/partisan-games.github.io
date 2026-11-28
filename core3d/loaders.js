@@ -192,25 +192,3 @@ export const loadModel = async(param, { parallelAnimations = false } = {}) => {
       throw new Error(`Unknown file extension: ${ext}`)
   }
 }
-
-export class Spinner {
-  constructor() {
-    this.img = document.createElement('img')
-    this.img.src = '/assets/images/ui/loader.gif'
-    this.img.classList.add('central-screen')
-    document.body.appendChild(this.img)
-    this.hide()
-  }
-
-  show() {
-    this.img.style.display = 'block'
-  }
-
-  hide() {
-    this.img.style.display = 'none'
-  }
-
-  get loading() {
-    return this.img.style.display !== 'none'
-  }
-}

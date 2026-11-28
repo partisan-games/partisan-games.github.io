@@ -62,6 +62,10 @@ Panel čita blok:
 
 Ciljni prikaz svih aktera koristi [standardna stanja](ARHITEKTURA.md#standardna-stanja-aktera) `idle`, `move`, `attack`, `dead`, uz izbor konkretnog pokreta/napada i jasno nedostupne radnje koje ne pripadaju ulozi.
 
+**Trajanje rafala.** Kataloški prikaz automatskog oružja treba da omogući pregled neprekidnog rafala sa ponovljenim trzajima i bljescima. Mitraljezac iz The Germans Advance posle izbora `fire` puca dve sekunde, pa se vraća u mirovanje. Ponavljanje kadrova i efekata koristi istu fazu pucnja. Promena stanja ili smrt odmah prekida rafal. Kataloško trajanje uređuje priča aktera, dok se ritam nivoa ili promo scene vodi kroz njihove postojeće potrošače.
+
+Pri predaji lokalnog linka proveri aktivni port HTTP zahtevom. U ovoj radnoj sesiji katalog je dostupan na portu `8080`. [Pravila razmere, stila i provere 2D pokreta](ART.md#razmera) važe i kada se ravni crtež prikazuje na 3D pozornici.
+
 - `states`, `state` i `setState(name)` daju dugmad stanja;
 - svako stanje mora moći da se uključi direktno, dugmetom, mimo toka igre: ono što mu treba postavlja samo pri ulasku (lovac pri ulasku u `extend` sam bira tačku ispred sebe), inače dugme ruši blok;
 - letelica u katalogu leti u mestu, kao bombarderi: priča joj svakog kadra vraća položaj, a nevidljiva meta stoji ispred nje. Avioni imaju ista stanja `move`, `land` i `dead` kao ostali, uz svoja (vlasnik, 2026-11-26);

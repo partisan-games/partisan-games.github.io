@@ -120,7 +120,7 @@ def main():
         assert left >= 0 and left + art.width <= width and top >= 0 and y <= height, pose
         atlas.paste(art, (pose['column'] * step_x + gutter + left, pose['row'] * step_y + gutter + top), art.getchannel('A'))
         pose['bounds'] = [left, top, left + art.width, y]
-    crew['sha256'] = save(atlas, output / crew['file'])
+    crew['sha256'] = save(atlas, SOURCE / crew['file'])
     data['sourceSha256'] = {name: sha256((SOURCE / name).read_bytes()).hexdigest() for name in sorted(sources)}
     manifest.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
 

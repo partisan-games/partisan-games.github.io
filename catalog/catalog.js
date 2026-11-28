@@ -1,7 +1,11 @@
 import Stage2D from './Stage2D.js'
+import scales from './scales.js'
 
 // Flat art can need a 3D stage (billboards); its renderer does not define its art dimension.
 export const dimensionOf = story => story.dimension ?? (!story.stage || story.stage === Stage2D ? '2d' : '3d')
+
+export const soldierPreviewScale = (kind, story) =>
+  kind.id === 'vojnici' && dimensionOf(story) === '2d' ? scales.soldierPreview : undefined
 
 export function findStory(kinds, address) {
   const [kindId, storyId, selection] = address.split('/')

@@ -1,3 +1,4 @@
+import { inSightAcross } from '/core/actor/worldView.js'
 import AdvanceSprite from '/core/actor/AdvanceSprite.js'
 import Sound from '/core/io/audio/SoundSource.js'
 
@@ -28,7 +29,7 @@ export default class ReliefTank {
 
   /** In sight of the player, wholly or in part. */
   get inSight() {
-    return this.x + this.width / 2 > this.camera.cameraX && this.x - this.width / 2 < this.camera.cameraX + this.camera.width
+    return inSightAcross(this, this.camera)
   }
 
   /** Gone past the far edge of the view. */

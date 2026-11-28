@@ -1,0 +1,46 @@
+{
+  "tool": "built-in image_gen",
+  "references": [
+    "previous-sprites.webp",
+    "previous-reload.webp",
+    "previous-hit.webp",
+    "assets/images/armies/nemci/vojnici/vojnik-01.png",
+    "assets/images/armies/nemci/vojnici/vojnik-03.png"
+  ],
+  "prompt": "Redraw the existing side-view German infantry enemy for a historical 2D video game, as ONE genuine transparent pixel-art sprite sheet. First 3 references show the exact existing animation poses and equipment. Last 2 small sprites are authoritative style. Match their realistic, compact, understated pixel-art silhouettes, selective charcoal outlines, muted gray-green uniform with plain field cap, black boots and the same dark compact firearm and tan ammunition pouches. Use flat restrained shading in intentional clusters like the small sprites, no noisy texture, caricature or photorealism. The same uniform and equipment are required in every frame. Right-facing clean side view, youthful adult with normal realistic proportions, consistent scale. Exact grid 6 columns x 6 rows, evenly sized cells, 36 independent isolated poses, no text, no framing, no ground, no added symbols, no shadow, completely transparent space between poses. Choose square high-resolution output for 180 real freshly drawn pixels tall or more. Poses strictly in this order by cell from left to right: row 1: four subtle standing idle poses with weapon held level, then first two firing frames (level aim then small orange muzzle flash just beyond the same barrel tip); row 2: remaining two firing frames (fading gray smoke then aim recovery), then four non-graphic fall frames (stagger, buckle, fall backwards and lie fully flat facing sky with feet to the right). Row 3: four subtle at-ease standing poses holding weapon vertically at shoulder, then first two walk poses (stepping right with weapon held upward at shoulder). Row 4: last two walk poses, then four firing upward poses matching final row of first reference (aim diagonally up, small orange flash, tiny gray smoke, recover aim). Row 5: first six poses of reload shown by second reference (lower, take out magazine, reach down, bring it up, insert, steady). Row 6: final two reload poses (finish and raise weapon), then four non-graphic hit poses from third reference (aim, recoil back, buckle slightly, recover). Keep compact silhouettes, thin sleeves, lean soldier, do not bulk up the shoulders or enlarge the head. Preserve foot line and exact horizontal side view. Do not crop any weapon or long prone figure; give each frame room on all sides. Do not render coarse magnified pixels; draw detailed readable pixel clusters as though the intended game figure is about 180 screen pixels high.",
+  "source": "redraw.png",
+  "sourceSha256": "c5199e5a811c4b9106ddc90114df724295827cd3fc13bac1d8ab70b4f7ce28f3",
+  "preparation": "prepare.py",
+  "output": "assets/images/game-ready/vojnici/nemacki-strelac-sprites.webp",
+  "outputSha256": "79d965b0c826e25b45478152c6b0d3d31b5701c97528f285c70d76bed904a1df",
+  "cell": [
+    240,
+    228
+  ],
+  "gutter": 4,
+  "anchor": [
+    124,
+    211
+  ],
+  "standingPixels": 180,
+  "rows": [
+    [
+      "idle",
+      "fire"
+    ],
+    [
+      "death",
+      "rest"
+    ],
+    [
+      "walk",
+      "fireUp"
+    ],
+    [
+      "reload"
+    ],
+    [
+      "hit"
+    ]
+  ]
+}

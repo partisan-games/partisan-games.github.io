@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises'
 import * as THREE from 'three'
 import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js'
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js'
-import optimizeFigure from '/scenes/cannon/optimizeFigure.js'
+import optimizeFigure from '/core3d/assets/optimizeGeometry.js'
 
 const triangles = geometry => {
   const result = []

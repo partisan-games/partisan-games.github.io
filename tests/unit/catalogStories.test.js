@@ -12,13 +12,92 @@ before(async() => {
 
 const stories = () => kinds.flatMap(kind => kind.stories.map(story => ({ kind, story })))
 
+test('2D soldiers share the catalogue scale across views and reset to it after zooming', async t => {
+  const { dimensionOf, soldierPreviewScale } = await import('/catalog/catalog.js')
+  const { default: scales } = await import('/catalog/scales.js')
+  for (const { kind, story } of stories()) {
+    const expected = kind.id === 'vojnici' && dimensionOf(story) === '2d' ? 100 : undefined
+    assert.equal(soldierPreviewScale(kind, story), expected, story.id)
+  }
+  for (const pxPerMeter of [scales.side, scales.front]) {
+    const stage = new Stage2D({ pxPerMeter, previewPixelsPerMeter: scales.soldierPreview })
+    stage.clear = () => {}
+    t.after(() => stage.end())
+    const figureHeight = stage.projection.length(1.8)
+    assert.equal(figureHeight, 1.8 * pxPerMeter)
+    assert.equal(figureHeight * stage.zoom, 180)
+    stage.zoomBy(2)
+    assert.equal(figureHeight * stage.zoom, 360)
+    stage.resetView()
+    assert.equal(figureHeight * stage.zoom, 180)
+  }
+})
+
+test('the overhead soldier stays centred when enlarged to the catalogue scale', async t => {
+  const { fromAbove } = await import('/catalog/stories/helpers.js')
+  const stage = new Stage2D({ pxPerMeter: 40, previewPixelsPerMeter: 100 })
+  stage.clear = () => {}
+  t.after(() => stage.end())
+  fromAbove(stage)
+  const translations = []
+  stage.renderer.ctx = { save() {}, restore() {}, scale() {}, translate: (...point) => translations.push(point) }
+  stage.renderer.drawObjects = () => {}
+  stage.render()
+  assert.deepEqual(translations[0], [stage.width / 2, stage.height / 2])
+})
+
+test('the 3D catalogue stage frames a 2D soldier billboard at 100 pixels per metre', async() => {
+  const { Group, PerspectiveCamera, Sprite, Vector3 } = await import('three')
+  const { default: Stage3D } = await import('/catalog/Stage3D.js')
+  const sprite = new Sprite()
+  sprite.center.set(.5, 0)
+  sprite.scale.set(1, 1.8, 1)
+  const group = new Group().add(new Sprite(), sprite)
+  group.children[0].visible = false
+  group.position.set(3, 2, 1)
+  const height = 600
+  const camera = new PerspectiveCamera(75, 1, .1, 1000)
+  const stage = {
+    camera,
+    previewPixelsPerMeter: 100,
+    renderer: { getSize: size => size.set(height, height) },
+    controls: { target: new Vector3() },
+  }
+  const slope = Math.tan(camera.fov * Math.PI / 360)
+  assert.ok(Stage3D.prototype.frameBillboard.call(stage, group, slope))
+  camera.lookAt(stage.controls.target)
+  camera.updateMatrixWorld()
+  const feet = sprite.getWorldPosition(new Vector3())
+  const up = new Vector3(0, 1, 0).transformDirection(camera.matrixWorld)
+  const head = feet.clone().addScaledVector(up, 1.8)
+  assert.ok(Math.abs((head.project(camera).y - feet.project(camera).y) * height / 2 - 180) < 1e-8)
+  assert.ok(Math.abs((head.y + feet.y) / 2) < 1e-8)
+})
+
 /** The stories on the 2D stage; a 3D one needs a graphics card and loaded models, so the browser check opens it. */
 const stories2D = () => stories().filter(({ story }) => !story.stage)
+
+test('the catalogue runner uses the same 180 px atlas as the games', async t => {
+  const { actorArt } = await import('/core/actor/reinforcementArt.js')
+  const { default: PartisanSprite } = await import('/core/actor/soldiers/PartisanSprite.js')
+  const { story } = stories().find(({ story }) => story.id === 'partizanski-strelac-trk')
+  const stage = new Stage2D({ pxPerMeter: story.pxPerMeter, previewPixelsPerMeter: 100 })
+  stage.clear = () => {}
+  t.after(() => stage.end())
+  const block = story.create(stage, story.way)
+  const view = stage.children.find(child => child.body === block)
+  const { art } = view.sheet
+  const normal = new PartisanSprite(block, { projection: stage.projection })
+  assert.match(art.src, /partisan-runner-sprites\.webp$/)
+  assert.equal(art.bounds[3] - art.bounds[1], 180)
+  assert.equal(art, normal.sheet.art)
+  assert.equal(normal.sheet.art, actorArt['partisan-runner'])
+})
 
 /** A story on a stage that lives its frames one by one, drawing nothing: happy-dom has no canvas. */
 function staged(t, story, look = story.looks?.[0]) {
   const stage = new Stage2D({ pxPerMeter: story.pxPerMeter })
-  stage.clear = stage.render = () => {}
+  stage.clear = stage.draw = () => {}
   t.after(() => stage.end())
   const block = story.create(stage, story.way, look?.value)
   stage.session.start()

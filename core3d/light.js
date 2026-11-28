@@ -4,8 +4,6 @@ import { assets } from '/config.js'
 
 const { randInt } = THREE.MathUtils
 
-let oldIntensity, oldBackground
-
 export function dirLight({
   scene,
   pos = [20, 50, 20],
@@ -73,8 +71,9 @@ export const createMoon = ({
 /** `scope` is the ResourceScope whose clock the flash and the thunder wait on. */
 export function lightningStrike(light, scene, scope) {
   scene.userData.audio?.output.preload('thunder.mp3')
-  if (!oldIntensity) oldIntensity = light.intensity
-  if (!oldBackground) oldBackground = new THREE.Color(scene.background)
+  // the calm light and sky of this game, kept on them, so a strike over another one does not bring this one's back
+  const oldIntensity = light.userData.calmIntensity ??= light.intensity
+  const oldBackground = scene.userData.calmBackground ??= new THREE.Color(scene.background)
 
   const distance = randInt(100, 3000)
   light.intensity = mapRange(distance, 3000, 100, 1.2, 2)

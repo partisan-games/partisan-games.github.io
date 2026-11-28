@@ -63,7 +63,7 @@ export const pauseScreen = ({ container, button }, { costsToken }) => /* html */
     ${mainMenuButton(button)}
     <button class="${button}" id="settings"><span class="icon">${icons.settings}</span> Settings</button>
     <button class="${button}" id="continue"><span class="icon">${icons.continue}</span> Continue</button>
-    <button class="${button}" id="igraj-opet" ${costsToken ? 'data-paid' : ''}><span class="icon">${icons.replay}</span> Play again</button>
+    <button class="${button}" id="play-again" ${costsToken ? 'data-paid' : ''}><span class="icon">${icons.replay}</span> Play again</button>
   </div>
 `
 
@@ -95,7 +95,7 @@ export const endScreen = ({ container, button }, { outcome, costsToken }) => /* 
   <div class="central-screen flex-column ${container}">
     ${outcome}
     ${mainMenuButton(button)}
-    <button class="${button}" id="igraj-opet" ${costsToken ? 'data-paid' : ''}><span class="icon">${icons.replay}</span> Play again</button>
+    <button class="${button}" id="play-again" ${costsToken ? 'data-paid' : ''}><span class="icon">${icons.replay}</span> Play again</button>
   </div>
 `
 
@@ -349,19 +349,21 @@ export default class UI {
     if (this.ended || this.screen) return // a message would cover the start, pause or end screen
 
     this.message = txt
-    clearTimeout(this.messageTimer)
     this.messageElement.innerHTML = messageScreen(txt)
-    this.messageTimer = setTimeout(() => {
+    // three seconds of the game, so a pause keeps the message up; it ends with the game
+    const { session } = this.scene
+    if (this.messageTimer != null) session.presentationClock.cancel(this.messageTimer)
+    this.messageTimer = session.presentation.after(3, () => {
+      this.messageTimer = null
       if (this.ended) return
       this.message = ''
       this.messageElement.innerHTML = ''
-    }, 3000)
+    })
   }
 
   end() {
     if (this.ended) return
     this.ended = true
-    clearTimeout(this.messageTimer)
     modalElement.removeEventListener('click', this.handleScreenClick)
     modalElement.removeEventListener('input', this.handleScreenInput)
     modalElement.removeEventListener('change', this.handleScreenChange)

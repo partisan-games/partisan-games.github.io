@@ -1,5 +1,5 @@
 import { assets } from '/config.js'
-import canvas2d, { ctx } from '/core/io/canvas2d.js'
+import { ctx, viewport } from '/core/io/canvas2d.js'
 
 /**
  * Scenery repeated across the screen and moving at `depth` of the camera's horizontal speed: 1 moves with the
@@ -12,7 +12,7 @@ export default class ParallaxLayer {
     this.drift = drift
     this.camera = camera
     this.position = { z }
-    this.sprites = Array.from({ length: count }, () => ({ x: Math.random() * canvas2d.width, y: 0 }))
+    this.sprites = Array.from({ length: count }, () => ({ x: Math.random() * viewport.width, y: 0 }))
     this.image = new Image()
     this.imageLoaded = new Promise(resolve => {
       this.image.onload = () => {
@@ -33,7 +33,7 @@ export default class ParallaxLayer {
   render() {
     if (!this.image.naturalWidth) return
     const { naturalWidth: width, naturalHeight: height } = this.image
-    const span = canvas2d.width + width
+    const span = viewport.width + width
     const left = this.camera.cameraX
     for (const sprite of this.sprites) {
       const screenX = ((sprite.x - left * this.depth) % span + span) % span - width / 2

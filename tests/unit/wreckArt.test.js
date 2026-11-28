@@ -34,6 +34,18 @@ function readyWreck(body, width) {
   return image
 }
 
+test('the Potez propeller sits on its hub before the game has run a frame, as behind the start screen', async t => {
+  const { default: Potez } = await import('/core/gameplay/bodies/aircraft/Potez.js')
+  const { default: PotezSprite } = await import('/core/actor/aircraft/PotezSprite.js')
+  const session = new GameSession()
+  t.after(() => session.dispose())
+  const view = new PotezSprite(new Potez({ clock: session.clock, x: 10, y: 60 }), { projection })
+  loadAtlas(view, 400, 173)
+  const placed = { x: view.propeller.x, y: view.propeller.y }
+  view.update(0)
+  assert.deepEqual(placed, { x: view.propeller.x, y: view.propeller.y })
+})
+
 test('both Potez markings keep their airframe while falling and show a level wreck only after impact', async t => {
   const { default: Potez } = await import('/core/gameplay/bodies/aircraft/Potez.js')
   const { default: PotezSprite, markings } = await import('/core/actor/aircraft/PotezSprite.js')

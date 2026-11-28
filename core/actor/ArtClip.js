@@ -1,5 +1,5 @@
 import GameObject2D from './GameObject2D.js'
-import atlasFrame from './atlasFrame.js'
+import atlasFrame, { sampleArtClip } from './atlasFrame.js'
 
 /** A separately loaded atlas, drawn by its owning view at a measured anchor; never an independent actor. */
 export default class ArtClip extends GameObject2D {
@@ -9,20 +9,7 @@ export default class ArtClip extends GameObject2D {
   }
 
   sample(name, seconds, reverse = false) {
-    const clip = this.art.clips[name]
-    const duration = clip.ms.reduce((sum, ms) => sum + ms, 0)
-    const elapsed = Math.max(0, seconds * 1000)
-    const time = clip.loop ? elapsed % duration : Math.min(elapsed, duration)
-    let end = 0, frame = clip.ms.length - 1
-    for (let i = 0; i < clip.ms.length; i++) {
-      end += clip.ms[i]
-      if (time < end) {
-        frame = i
-        break
-      }
-    }
-    const index = reverse ? clip.ms.length - 1 - frame : frame
-    return { row: clip.row || 0, frame: clip.frameColumns?.[index] ?? index }
+    return sampleArtClip(this.art.clips[name], seconds, reverse)
   }
 
   seconds(name) {

@@ -1,4 +1,4 @@
-import { canvas2d, ctx } from '/core/io/canvas2d.js'
+import { ctx, viewport } from '/core/io/canvas2d.js'
 import { assets } from '/config.js'
 import { panorama } from './streets.js'
 
@@ -12,16 +12,16 @@ export default class Panorama {
 
   /** Screen pixels to a pixel of the picture. */
   get scale() {
-    return canvas2d.height / panorama.height
+    return viewport.height / panorama.height
   }
 
   /** How far the camera can slide before the picture's right edge reaches the screen's. */
   get length() {
-    return Math.max(0, panorama.width * this.scale - canvas2d.width)
+    return Math.max(0, panorama.width * this.scale - viewport.width)
   }
 
   render() {
     if (!this.image.naturalWidth) return
-    ctx.drawImage(this.image, -this.camera.cameraX, 0, panorama.width * this.scale, canvas2d.height)
+    ctx.drawImage(this.image, -this.camera.cameraX, 0, panorama.width * this.scale, viewport.height)
   }
 }

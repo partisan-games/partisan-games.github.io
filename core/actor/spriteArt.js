@@ -3,19 +3,20 @@ export default {
   'rifleman': {
     'src': 'game-ready/vojnici/nemacki-strelac-sprites.webp',
     'frame': {
-      'width': 128,
-      'height': 128
+      'width': 240,
+      'height': 228
     },
-    'columns': 4,
+    'columns': 8,
+    'gutter': 4,
     'anchor': {
-      'x': 64,
-      'y': 120
+      'x': 124,
+      'y': 211
     },
     'body': [
-      40,
-      23,
-      107,
-      120
+      62,
+      31,
+      186,
+      211
     ],
     'clips': {
       'idle': {
@@ -25,37 +26,40 @@ export default {
         'loop': true
       },
       'fire': {
-        'row': 1,
+        'row': 0,
+        'firstColumn': 4,
         'frameCount': 4,
         'seconds': 0.32,
         'loop': false
       },
       'death': {
-        'row': 2,
+        'row': 1,
         'frameCount': 4,
         'seconds': 0.64,
         'loop': false
       },
       'rest': {
-        'row': 3,
+        'row': 1,
+        'firstColumn': 4,
         'frameCount': 4,
         'seconds': 1.6,
         'loop': true
       },
       'walk': {
-        'row': 4,
+        'row': 2,
         'frameCount': 4,
         'seconds': 0.8,
         'loop': true
       },
       'fireUp': {
-        'row': 5,
+        'row': 2,
+        'firstColumn': 4,
         'frameCount': 4,
         'seconds': 0.32,
         'loop': false,
         'muzzle': {
-          'x': 87,
-          'y': 15
+          'x': 150,
+          'y': 21
         }
       }
     }

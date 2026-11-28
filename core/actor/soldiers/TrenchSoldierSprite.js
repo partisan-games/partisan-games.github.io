@@ -1,7 +1,8 @@
 import BodySprite from '/core/actor/BodySprite.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import { trench } from '/core/gameplay/bodies/soldiers/TrenchSoldier.js'
-import standingArt from './frontStandingArt.js'
+import standingArt, { germanTrenchArt } from './frontStandingArt.js'
+import atlasFrame, { sampleArtClip } from '/core/actor/atlasFrame.js'
 
 /** Seconds between two shots of the burst, as drawn. */
 const { shotInterval } = trench
@@ -17,7 +18,7 @@ const stride = 1.3
  */
 export default class TrenchSoldierSprite extends BodySprite {
   constructor(body, { faction = 'nemci', variant = 0, scale = 1, projection, camera, inTrench = false }) {
-    super(body, `game-ready/vojnici/${faction}-spreda${inTrench ? '' : '-celo'}.webp`, { projection, camera, scale,
+    super(body, faction === 'nemci' ? germanTrenchArt.src : `game-ready/vojnici/${faction}-spreda${inTrench ? '' : '-celo'}.webp`, { projection, camera, scale,
       width: (inTrench ? 68 : standingArt.width) * scale, height: (inTrench ? 76 : standingArt.height) * scale })
     Object.assign(this, { faction, variant, scale, inTrench })
     this.fit()
@@ -25,6 +26,10 @@ export default class TrenchSoldierSprite extends BodySprite {
     this.animationTime = 0
     /** Metres walked, so the steps keep pace with the body instead of a clock. */
     this.walked = 0
+    this.previousX = body.x
+    this.walkDirection = body.forward
+    this.hitsSeen = body.hitsTaken
+    this.sinceHit = Infinity
     this.frames = inTrench ? frameCache.get(faction) : null
     this.burstSound = new Sound('rafal.mp3', { loop: true, profile: 'rifle', spatial: { getPosition: () => this.position } })
     this.sounds.push(this.burstSound)
@@ -32,7 +37,7 @@ export default class TrenchSoldierSprite extends BodySprite {
 
   /** The soldier owns only his atlas; loading it also prepares the padded poses before the scene starts. */
   onload() {
-    if (this.inTrench && !this.frames) {
+    if (this.faction !== 'nemci' && this.inTrench && !this.frames) {
       this.frames = frameCache.get(this.faction) ?? Array.from({ length: 4 }, (_, row) => Array.from({ length: 3 }, (_, column) => {
         const frame = document.createElement('canvas')
         frame.width = 68
@@ -54,7 +59,16 @@ export default class TrenchSoldierSprite extends BodySprite {
   update(dt) {
     super.update(dt)
     this.animationTime += dt
-    if (this.body.state === 'move') this.walked += Math.abs(this.body.vx) * dt
+    if (this.faction === 'nemci') {
+      const distance = this.body.x - this.previousX
+      if (this.body.state === 'move') {
+        this.walked += Math.abs(distance)
+        if (distance) this.walkDirection = Math.sign(distance)
+      }
+      this.previousX = this.body.x
+      this.sinceHit = this.body.hitsTaken > this.hitsSeen ? 0 : this.sinceHit + dt
+      this.hitsSeen = this.body.hitsTaken
+    } else if (this.body.state === 'move') this.walked += Math.abs(this.body.vx) * dt
     this.burstSound.setPlaying(this.body.state === 'attack')
   }
 
@@ -70,6 +84,7 @@ export default class TrenchSoldierSprite extends BodySprite {
   }
 
   render(ctx) {
+    if (this.faction === 'nemci') return this.renderGerman(ctx)
     if (!this.inTrench) return this.renderStanding(ctx)
     if (!this.shown || !this.frames) return
     const { state, stateTime } = this.body
@@ -95,6 +110,44 @@ export default class TrenchSoldierSprite extends BodySprite {
       if (rise < 1) this.renderFigure(ctx, 0, { alpha: 1 - rise })
       this.renderFigure(ctx, 1, { x: Math.sin(this.animationTime * 1.3 + this.idlePhase) * .45,
         y: (1 - rise) * 10 + breath * .65, angle: breath * .006, alpha: rise })
+    }
+    ctx.restore()
+  }
+
+  /** One full-body atlas supplies the street fighter and its upper-body view behind the trench. */
+  renderGerman(ctx) {
+    if (!this.shown || !this.image.naturalWidth) return
+    const { body, scale } = this
+    const { state, stateTime } = body
+    if (this.inTrench && (state === 'idle' || body.dead && stateTime >= trench.fallTime)) return
+    let name = 'idle', time = stateTime
+    if (body.dead) name = this.inTrench ? 'hit' : 'dead'
+    else if (this.sinceHit < .34) {
+      name = 'hit'
+      time = this.sinceHit
+    } else if (state === 'move') {
+      name = this.walkDirection < 0 ? 'walk-left' : 'walk-right'
+      time = this.walked / germanTrenchArt.stride * .72
+    } else if (state === 'aim' || state === 'attack') {
+      name = 'attack'
+      time = state === 'attack' ? stateTime % (body.shotInterval ?? shotInterval) : 0
+    }
+    const { width, height, gutter, anchor, clips, muzzle } = germanTrenchArt
+    const frame = sampleArtClip(clips[name], time)
+    const [sx, sy] = atlasFrame(width, height, frame.frame, frame.row, gutter)
+    const top = this.inTrench ? 16 : 0
+    const sink = this.inTrench && body.dead ? Math.min(76, stateTime / trench.fallTime * 76) : 0
+    const drawnHeight = this.inTrench ? 76 - sink : height
+    ctx.save()
+    ctx.imageSmoothingEnabled = false
+    ctx.translate(this.x, this.y)
+    const breath = !this.inTrench && name === 'idle' ? .005 * (1 - Math.cos(this.animationTime * 2 * Math.PI / 2.8)) : 0
+    ctx.scale(scale, scale * (1 + breath))
+    const dy = this.inTrench ? -38 + sink : -anchor.y
+    ctx.drawImage(this.image, sx, sy + top, width, drawnHeight, -anchor.x, dy, width, drawnHeight)
+    if (state === 'attack' && this.sinceHit >= .34 && stateTime % (body.shotInterval ?? shotInterval) < .055) {
+      ctx.fillStyle = '#ffe5a0'
+      ctx.fillRect(muzzle[0] - anchor.x - 2, dy + muzzle[1] - top - 2, 4, 4)
     }
     ctx.restore()
   }

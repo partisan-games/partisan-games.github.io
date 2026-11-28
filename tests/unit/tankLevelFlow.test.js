@@ -88,3 +88,23 @@ test('the complete level keeps scrolling through its stages, ground combat, airc
   assert.equal(replay.vehicleCollisions.blocked, false, 'a replay starts without old contacts')
   assert.ok(replay.hostiles.every(hostile => hostile.sort !== 'plane'))
 })
+
+test('the road to Trieste spaces its enemies and flies its planes in metres, alike on a narrow and a wide screen', async t => {
+  createPageElements()
+  const ctx = new Proxy({ createLinearGradient: () => ({ addColorStop() {} }) }, { get: (o, k) => o[k] ?? (() => {}) })
+  t.mock.method(HTMLCanvasElement.prototype, 'getContext', () => ctx)
+  loadImages(t, { '/game-ready/projektili/granata.webp': [32, 8], '/plamen.gif': [75, 98], '-1945.webp': [1536, 1024] })
+  const { default: Scene, spacing } = await import('/scenes/to-trieste/Main.js')
+  const { canvas2d } = await import('/core/io/canvas2d.js')
+  const gaps = []
+  for (const width of [800, 2560]) {
+    canvas2d.width = width
+    const scene = new Scene()
+    t.after(() => scene.end())
+    await scene.init()
+    const ground = scene.hostiles.filter(({ sort }) => sort === 'ground').map(({ body }) => body.x)
+    gaps.push(ground[1] - ground[0])
+    assert.equal(scene.plane('fighter').body.y, spacing.planeHeight)
+  }
+  assert.deepEqual(gaps, [spacing.vehicle, spacing.vehicle])
+})

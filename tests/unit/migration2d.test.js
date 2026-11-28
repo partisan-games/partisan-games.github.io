@@ -216,6 +216,8 @@ test('neretva trenches lie in groups, not evenly, and a click on the lower half 
   post.body.setState('aim')
   scene.session.ready()
   scene.session.start()
-  scene.handleClick({ target: scene.canvas, pageX: post.cover.x, pageY: post.cover.y + 8 })
+  // a click lands where the screen draws the trench, at the screen's scale
+  const { viewport } = await import('/core/io/canvas2d.js')
+  scene.handleClick({ target: scene.canvas, pageX: post.cover.x * viewport.scale, pageY: (post.cover.y + 8) * viewport.scale })
   assert.equal(post.body.state, 'dead')
 })

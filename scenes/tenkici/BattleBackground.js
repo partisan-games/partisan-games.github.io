@@ -1,4 +1,5 @@
 import { assets } from '/config.js'
+import { viewport } from '/core/io/canvas2d.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import renderLayers from './renderLayers.js'
 import imageReady from '/core/io/imageReady.js'
@@ -209,25 +210,25 @@ export default class BattleBackground {
 
   /** Where the scene's ground line is on the canvas. */
   get groundY() {
-    return this.sceneGroundY ?? this.canvas.height * this.place.ground
+    return this.sceneGroundY ?? viewport.height * this.place.ground
   }
 
-  /** A point of the effects layer on the canvas, above and below the ground line as the picture is drawn. */
+  /** A point of the effects layer on the screen, above and below the ground line as the picture is drawn. */
   toCanvas(x, y) {
     const { width, height, ground } = this.place
-    const horizon = height * ground, { groundY, canvas } = this
+    const horizon = height * ground, { groundY } = this
     return {
-      x: x * canvas.width / width,
-      y: y < horizon ? y * groundY / horizon : groundY + (y - horizon) * (canvas.height - groundY) / (height - horizon),
+      x: x * viewport.width / width,
+      y: y < horizon ? y * groundY / horizon : groundY + (y - horizon) * (viewport.height - groundY) / (height - horizon),
     }
   }
 
   /** Draws `picture` with its ground strip on the ground line: the part above stretched to it, the rest below it. */
   drawOnGround(picture, width, height, ctx = this.ctx) {
-    const { canvas, groundY } = this
+    const { groundY } = this
     const horizon = height * this.place.ground
-    ctx.drawImage(picture, 0, 0, width, horizon, 0, 0, canvas.width, groundY)
-    ctx.drawImage(picture, 0, horizon, width, height - horizon, 0, groundY, canvas.width, canvas.height - groundY)
+    ctx.drawImage(picture, 0, 0, width, horizon, 0, 0, viewport.width, groundY)
+    ctx.drawImage(picture, 0, horizon, width, height - horizon, 0, groundY, viewport.width, viewport.height - groundY)
   }
 
   update(dt) {

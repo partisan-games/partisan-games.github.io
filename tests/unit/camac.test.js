@@ -43,10 +43,13 @@ test('the view follows the boat down the river and the shore nests stay where th
   for (const { body, x, z } of nests) assert.deepEqual([body.x, body.z], [x, z])
 })
 
-test('an S-boat comes after its quiet start, and its sunk wreck leaves play', t => {
+test('a vessel comes once the boat has sailed to its place, not before, and its sunk wreck leaves play', t => {
   const { scene, play } = createScene(t)
   scene.shoreDefenses.positions.forEach(({ body }) => body.setState('dead'))
-  play(10.2)
+  play(30)
+  assert.equal(scene.encounter.boat, null, 'none comes to a boat lying still')
+  scene.player.x = (scene.encounter.due(0) + 1) / scene.projection.pxPerMeter
+  play(1 / 30)
   const { boat } = scene.encounter
   assert.ok(boat, 'it has come')
   assert.ok(scene.targets.includes(boat.body))
@@ -108,8 +111,9 @@ test('the stages follow each other without a new coin, out of the harbour, to Š
   assert.equal(scene.stage, 1)
   assert.ok(scene.landing, 'the pier of Šolta is ahead')
   scene.stage = 2
+  const before = [...scene.enlisted]
   scene.startStage()
-  assert.equal(scene.enlisted.length, 0, 'the enemies of the last stage are gone')
+  assert.ok(before.every(enemy => !scene.enlisted.includes(enemy)), 'the enemies of the last stage are gone')
   sail()
   assert.match(scene.ui.outro, /returned safely to Vis/)
 })
@@ -140,7 +144,7 @@ test('enemy rounds sink the boat and the game is lost', t => {
 
 test('each stage deploys its fleet in order, and transitions remove its vessel, controller and hit record', t => {
   const { scene, play } = createScene(t, 0)
-  // the passes are hurried along the clock, and the raids that come meanwhile must not sink the boat
+  // the boat is set on along the way to each vessel, and the raids that come meanwhile must not sink it
   scene.player.health = new Health({ maximum: 10000 })
   const all = new Set()
   for (let stage = 0; stage < 3; stage++) {
@@ -148,7 +152,7 @@ test('each stage deploys its fleet in order, and transitions remove its vessel, 
     scene.startStage()
     const { encounter } = scene
     for (let pass = 0; pass < encounter.fleet.length; pass++) {
-      scene.session.clock.advance(60)
+      scene.player.x = (encounter.due(pass) + 1) / scene.projection.pxPerMeter
       encounter.update()
       const enemy = encounter.boat
       assert.equal(enemy.id, encounter.fleet[pass])
@@ -188,4 +192,16 @@ test('a continuous full-throttle crossing meets every vessel type and returns ho
   assert.ok(bossOnReturn, 'the strongest enemy is visible on the return crossing')
   assert.equal(scene.stage, 2)
   assert.match(scene.ui.outro, /returned safely to Vis/)
+})
+
+test('the channel is as wide and the shore guns as far apart on a wide and a tall screen', t => {
+  const screen = document.getElementById('canvas-2d')
+  const seen = []
+  for (const [width, height] of [[3440, 1440], [1200, 1600]]) {
+    Object.assign(screen, { width, height })
+    const { scene } = createScene(t, 1)
+    const open = scene.obala.edgeAt(-1e6, 1) - scene.obala.edgeAt(-1e6, -1)
+    seen.push([open, scene.shoreDefenses.spacing])
+  }
+  assert.deepEqual(seen[0], seen[1])
 })

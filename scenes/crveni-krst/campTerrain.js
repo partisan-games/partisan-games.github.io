@@ -1,3 +1,4 @@
+import { clamp } from '/core/utils.js'
 import { DataTexture, EquirectangularReflectionMapping, LinearFilter, LinearMipmapNearestFilter,
   MeshStandardMaterial, NearestFilter, RGBAFormat, SRGBColorSpace } from 'three'
 import { createGround } from '/core3d/ground.js'
@@ -5,7 +6,6 @@ import { createGround } from '/core3d/ground.js'
 export const horizonColor = 0x26313f
 const groundSize = 130, groundPixels = 512
 const half = groundSize / 2, texel = groundSize / groundPixels
-const clamp = value => Math.max(0, Math.min(1, value))
 
 function texture(data, width, height) {
   const map = new DataTexture(data, width, height, RGBAFormat)

@@ -4,6 +4,7 @@ import Health from '/core/gameplay/Health.js'
 import { loadedModel } from '/core3d/assets/models.js'
 import { regular, resistanceFighterModel } from '/core3d/actor/derived/ww2/partisanLooks.js'
 import { fitCrewPose } from './crewPose.js'
+import { playOnce, restOnGround } from '/core3d/actor/characters/fall.js'
 
 /** The two who serve the gun: the gunner at the trail and the loader at the breech. */
 export const stations = [
@@ -112,10 +113,7 @@ export default class Crew {
     if (member.round) member.round.visible = false
     member.figure.position.set(0, 0, 0)
     const mixer = new THREE.AnimationMixer(member.figure)
-    const fall = mixer.clipAction(this.deathClip)
-    fall.setLoop(THREE.LoopOnce, 1)
-    fall.clampWhenFinished = true
-    fall.play()
+    playOnce(mixer, this.deathClip)
     member.fallMixer = mixer
     mixer.update(0)
     return true
@@ -123,9 +121,7 @@ export default class Crew {
 
   /** Lays the fallen member on the ground, measured in his final pose. */
   finishFall(member) {
-    member.mesh.updateMatrixWorld(true)
-    member.figure.traverse(part => part.skeleton?.update())
-    member.mesh.position.y -= new THREE.Box3().setFromObject(member.figure, true).min.y
+    restOnGround(member.mesh, member.figure)
     member.fallMixer = null
   }
 

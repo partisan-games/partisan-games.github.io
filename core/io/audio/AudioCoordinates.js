@@ -1,3 +1,4 @@
+import { clamp } from '/core/utils.js'
 const isPoint = (value, dimensions) => Boolean(value) && Number.isFinite(value.x) && Number.isFinite(value.y)
   && (dimensions === 2 || Number.isFinite(value.z))
 
@@ -10,8 +11,6 @@ const unit = (x, y, z) => {
   if (!Number.isFinite(length) || !length) throw new RangeError('Audio orientation needs a nonzero direction')
   return { x: x / length, y: y / length, z: z / length }
 }
-
-const clamp = (value, min, max) => Math.max(min, Math.min(max, value))
 
 /** One world-offset snapshot, shared by the player and every moving source within the same update. */
 class AudioFrame {

@@ -16,8 +16,8 @@
   </script>
   <style>
     body { overflow: hidden; }
-    #platno, #platno-3d { position: fixed; inset: 0; }
-    body[data-stage="3d"] #platno, body[data-stage="2d"] #platno-3d { display: none; }
+    #canvas-2d, #canvas-3d { position: fixed; inset: 0; }
+    body[data-stage="3d"] #canvas-2d, body[data-stage="2d"] #canvas-3d { display: none; }
     body[data-stage="unavailable"] canvas { display: none; }
     .catalog-panel, .catalog-list {
       position: fixed; top: 12px; z-index: 10; width: 220px; max-height: calc(100vh - 24px); overflow: auto;
@@ -72,8 +72,8 @@
   </style>
 </head>
 <body>
-  <canvas id="platno"></canvas>
-  <canvas id="platno-3d"></canvas>
+  <canvas id="canvas-2d"></canvas>
+  <canvas id="canvas-3d"></canvas>
   <main id="ui"></main>
   <div id="modal"></div>
   <nav class="catalog-list" id="catalog-list" aria-label="Katalog aktera"><a class="catalog-home" href="/">← Početna</a></nav>

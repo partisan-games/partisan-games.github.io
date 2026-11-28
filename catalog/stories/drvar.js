@@ -44,10 +44,10 @@ export const soldiers = [
   {
     id: 'nemacki-vojnik-spreda', name: 'Nemački vojnik spreda', game, block: coverSoldierModule, stage: Stage3D, dimension: '2d',
     create: async stage => {
-      const [whole, upper] = await Promise.all([loadPixelArt(coverSoldierArt.whole), loadPixelArt(coverSoldierArt.upper)])
+      const [texture, flashPicture] = await Promise.all([loadPixelArt(coverSoldierArt.picture), loadPixelArt(coverSoldierArt.flash)])
       const body = new CoverSoldier({ y: coverSoldierModule.coverSoldier.size.height / 2 })
       drill(stage, body)
-      stage.add(body, new CoverSoldierSprite(body, { whole, upper }))
+      stage.add(body, new CoverSoldierSprite(body, { texture, flashPicture, camera: stage.camera }))
       return body
     },
   },

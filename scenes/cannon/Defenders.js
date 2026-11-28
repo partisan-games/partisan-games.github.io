@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { Ammo, createRigidBody } from '/core3d/physics/index.js'
 import { italianLooks } from '/core3d/actor/derived/ww2/italianLooks.js'
-import makeInfantryFighter from './InfantryFighter.js'
+import makeInfantryFighter from '/core3d/actor/characters/InfantryFighter.js'
 import Gunner from './Gunner.js'
 import { bankHeight } from './Canyon.js'
 import { clearFortPath } from './fortPath.js'

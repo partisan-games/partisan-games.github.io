@@ -28,7 +28,7 @@ test('a failed actor cannot prevent session, UI, input and 3D cleanup', async t 
   createPageElements()
   const { default: Scene } = await import('/core/Scene.js')
   const { default: Scene3D } = await import('/core/Scene3D.js')
-  const scene = new Scene({ canvas: document.getElementById('platno'), disableEvents: true })
+  const scene = new Scene({ canvas: document.getElementById('canvas-2d'), disableEvents: true })
   const error = new Error('actor cleanup')
   const ended = []
   scene.world.add({ end() {

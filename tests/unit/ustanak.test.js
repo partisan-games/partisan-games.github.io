@@ -416,13 +416,24 @@ test('the duel tells the player to destroy the enemy mortar and reports hitting 
 
 test('a hill rises between the mortars, which stand on level ground', async t => {
   const scene = createScene(t)
-  const { default: canvas2d } = await import('/core/io/canvas2d.js')
-  // the field is drawn at 40 px a metre
-  const middle = canvas2d.width / 2 / 40
+  const { viewport } = await import('/core/io/canvas2d.js')
+  // the field is drawn at 40 px a metre, in the middle of what the screen shows
+  const middle = viewport.width / 2 / 40
   const heights = Array.from({ length: 41 }, (_, i) => scene.groundAt(middle + (i - 20) * .25))
   assert.ok(Math.abs(Math.max(...heights) - 1.8) < .1, 'a hill about 1.8 m high')
   assert.notEqual(heights[10], heights[30], 'its two sides unlike each other, as a natural mound')
   assert.equal(scene.groundAt(scene.guns[0].x), 0, 'the mortars stand on level ground')
+})
+
+test('the mortars stand as far apart on a narrow, a wide and a tall screen, the field shown whole', async t => {
+  const { canvas2d, viewport } = await import('/core/io/canvas2d.js')
+  for (const [width, height] of [[1024, 768], [3440, 1440], [844, 390]]) {
+    Object.assign(canvas2d, { width, height })
+    const scene = createScene(t)
+    const [left, right] = scene.guns
+    assert.ok(Math.abs(right.x - left.x - (48 - 2 * 3.75)) < 1e-9, `${width}×${height}`)
+    assert.ok(left.x * 40 >= 0 && right.x * 40 <= viewport.width, 'both on the screen')
+  }
 })
 
 test('a bomb that meets an airplane bursts on it in the air and fells it, digging no crater', t => {

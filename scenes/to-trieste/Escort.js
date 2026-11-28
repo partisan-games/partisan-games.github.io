@@ -1,4 +1,4 @@
-import canvas2d from '/core/io/canvas2d.js'
+import { viewport } from '/core/io/canvas2d.js'
 import Partisan from '/core/gameplay/bodies/soldiers/Partisan.js'
 import PartisanSprite from '/core/actor/soldiers/PartisanSprite.js'
 
@@ -15,7 +15,7 @@ export const escort = { count: 4, apart: 26, behind: 60 }
 export default class Escort {
   constructor({ scene, projection, enemyInSight, z }) {
     Object.assign(this, { scene, projection, enemyInSight })
-    const first = (scene.cameraX + canvas2d.width * .6) / projection.pxPerMeter
+    const first = (scene.cameraX + viewport.width * .6) / projection.pxPerMeter
     this.soldiers = Array.from({ length: escort.count }, (_, i) => {
       const body = new Partisan({ role: i === 3 ? 'lmg' : 'runner',
         x: i === 3 ? first : scene.player.x - 3 - i * 2, y: .9, yaw: 0, targets: scene.targets, bulletLife: 2 })

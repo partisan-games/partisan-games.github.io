@@ -1,3 +1,4 @@
+import { viewport } from '/core/io/canvas2d.js'
 /** The numbers of the vis game, its waves and its enemy kinds; each block keeps its own in its module. */
 export const settings = {
   scrollSpeed: 150, // px per second: the sea, the island and the base
@@ -18,5 +19,20 @@ export const settings = {
       scale: .5, hits: 60, points: 5000, speed: 60,
       fire: { interval: 1.2, spread: [-.5, -.25, 0, .25, .5] },
     },
+  },
+}
+
+/**
+ * The sky the fight is in, in pixels, which every screen shows whole, in its middle: a wider or taller one shows more
+ * sea round it, so the waves fly alike on each (owner, 2026-11-28); a browser window on a 1920 × 1080 screen shows it
+ * at its natural size. `left` and `top` are where it is on what the screen shows.
+ */
+export const arena = {
+  width: 1920, height: 900,
+  get left() {
+    return (viewport.width - this.width) / 2
+  },
+  get top() {
+    return (viewport.height - this.height) / 2
   },
 }

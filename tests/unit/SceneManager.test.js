@@ -121,11 +121,9 @@ test('draws the complete scene before showing its start menu and hiding the spin
     imagesLoaded() {
       return ready
     }
-    clear() {
-      calls.push('background')
-    }
-    render() {
-      calls.push('objects')
+    // the frame behind the menu is drawn as every frame is, at the screen's scale
+    draw() {
+      calls.push('frame')
     }
   } })
   const starting = createManager().start('game')
@@ -135,7 +133,7 @@ test('draws the complete scene before showing its start menu and hiding the spin
   assert.equal(log[0].session.state, 'loading')
   finishImages()
   await starting
-  assert.deepEqual(calls, ['background', 'objects', 'menu'])
+  assert.deepEqual(calls, ['frame', 'menu'])
   assert.equal(log[0].session.state, 'ready')
   assert.equal(log[0].started, 0)
   assert.equal(spinner.visible, false)
@@ -163,4 +161,18 @@ test('finishing old image loading cannot draw or start a scene after navigation'
   assert.equal(log[0].session.state, 'disposed')
   assert.equal(log[1].started, 1)
   assert.equal(manager.scene, log[1])
+})
+
+test('a scene gets its options by name, the manager among them, and none of the manager\'s own fields', async() => {
+  let received
+  modules.game = async() => ({ default: class extends createSceneClass() {
+    constructor(options) {
+      super()
+      received = options
+    }
+  } })
+  const manager = createManager()
+  await manager.start('game')
+  assert.deepEqual(Object.keys(received), ['manager'])
+  assert.equal(received.manager, manager)
 })

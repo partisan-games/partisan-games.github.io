@@ -6,6 +6,7 @@ import scales from '../scales.js'
 
 const pxPerMeter = scales.side
 const commanderHit = 'Komandir pogođen'
+const gunnerBurstSeconds = 2
 
 function story(kind, id, name, game = 'The Germans Advance') {
   return { id, name, game, pxPerMeter, way: 1, block: advanceArt,
@@ -39,7 +40,7 @@ function story(kind, id, name, game = 'The Germans Advance') {
           if (state !== commanderHit || this.state !== 'drive') this.stateTime = 0
           if (state === commanderHit || this.state === commanderHit) this.crewTime = 0
           this.state = state
-          if (this.destroyed) this.health.damage(this.health.current)
+          if (this.destroyed && this.health) this.health.damage(this.health.current)
           if (state === 'wreck') {
             fire.clear()
             smoke.clear()
@@ -48,7 +49,9 @@ function story(kind, id, name, game = 'The Germans Advance') {
         update(dt) {
           this.stateTime += dt
           this.crewTime += dt
-          if (this.state === 'dead') {
+          if (kind === 'gunner' && this.state === 'fire' && this.stateTime >= gunnerBurstSeconds)
+            this.setState('idle')
+          if (tank && this.state === 'dead') {
             fire.x = smoke.x = this.x - way * sprite.worldWidth * pxPerMeter * .13
             fire.y = smoke.y = stage.groundY - sprite.height * pxPerMeter * .55
             fire.update(dt * .22)
@@ -59,13 +62,14 @@ function story(kind, id, name, game = 'The Germans Advance') {
           const hit = this.state === commanderHit
           const damaged = this.health && this.health.current < this.health.maximum
           const name = hit ? 'drive' : this.state
-          const pose = { name, time: this.stateTime, x: this.x, y: stage.groundY, scale: pxPerMeter, flip: way }
+          const shotTime = kind === 'gunner' && name === 'fire' ? this.stateTime % sprite.sheet.seconds('fire') : this.stateTime
+          const pose = { name, time: shotTime, x: this.x, y: stage.groundY, scale: pxPerMeter, flip: way }
           const fall = hit && this.crewTime >= hitDuration
-          const condition = this.destroyed ? 'dead' : damaged ? 'damaged' : undefined
+          const condition = tank && this.destroyed ? 'dead' : damaged ? 'damaged' : undefined
           sprite.draw(ctx, { ...pose, crewName: fall ? 'dead' : hit ? 'hit' : 'idle',
             crewTime: fall ? this.crewTime - hitDuration : this.crewTime, condition })
-          sprite.drawShot(ctx, { ...pose, age: this.stateTime })
-          if (this.state === 'dead') {
+          sprite.drawShot(ctx, { ...pose, age: shotTime })
+          if (tank && this.state === 'dead') {
             smoke.render(true)
             fire.render()
           }

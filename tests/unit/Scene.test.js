@@ -3,14 +3,22 @@ import assert from 'node:assert/strict'
 import { createPageElements } from './helpers/dom.js'
 import { installFakeFrames } from './helpers/frames.js'
 
-let Scene
+let Scene, Scene2D
 
 before(async() => {
   createPageElements()
   Scene = (await import('/core/Scene.js')).default
+  Scene2D = (await import('/core/Scene2D.js')).default
 })
 
 const createScene = () => new Scene({ canvas: document.createElement('canvas') })
+/** A 2D scene: the one that waits for its pictures. */
+const create2DScene = () => {
+  // happy-dom draws nothing: a context that takes every call
+  const canvas = document.createElement('canvas')
+  canvas.getContext = () => new Proxy({}, { get: (context, key) => context[key] ?? (() => {}) })
+  return new Scene2D({ canvas })
+}
 
 test('automatic starts and synthetic clicks leave audio locked; trusted input unlocks it', t => {
   installFakeFrames()
@@ -69,26 +77,8 @@ test('Esc on a decorative scene does not open a pause menu that the decorative s
   assert.equal(document.getElementById('modal').textContent.includes('Game paused'), false)
 })
 
-test('audio transitions advance with simulated time instead of dropped fixed-step frame time', t => {
-  const frames = installFakeFrames()
-  const scene = new Scene({ canvas: document.createElement('canvas'), fixedStep: true, disableEvents: true })
-  t.after(() => scene.end())
-  const elapsed = []
-  t.mock.method(scene.sceneAudio, 'update', dt => elapsed.push(dt))
-  scene.start()
-  frames.step()
-  frames.step(2000)
-  assert.ok(elapsed.at(-1) > 0)
-  assert.ok(elapsed.at(-1) < .1, 'dropped time cannot finish an audio transition instantly')
-  assert.equal(elapsed.at(-1), scene.session.presentationClock.now)
-  scene.pause()
-  const count = elapsed.length
-  frames.step(2000)
-  assert.equal(elapsed.length, count)
-})
-
 test('cached images still wait for object dimensions and load callbacks', async() => {
-  const scene = createScene()
+  const scene = create2DScene()
   let finishLoading
   const imageLoaded = new Promise(resolve => {
     finishLoading = resolve
@@ -108,7 +98,7 @@ test('cached images still wait for object dimensions and load callbacks', async(
 })
 
 test('initial drawing waits for nested images as well as the tank body', async() => {
-  const scene = createScene()
+  const scene = create2DScene()
   const body = new EventTarget()
   const barrel = new EventTarget()
   body.complete = false
@@ -139,7 +129,7 @@ test('first drawing waits for the wreck of an object destroyed from the start', 
     complete = false
   }, configurable: true, writable: true })
   t.after(() => Object.defineProperty(globalThis, 'Image', descriptor))
-  const scene = createScene()
+  const scene = create2DScene()
   const src = '/assets/images/game-ready/artiljerija/house-bunker-pixel.webp'
   scene.add({ image: { complete: true, naturalWidth: 1, src }, dead: true })
   const wreck = wreckFor(src)
@@ -158,13 +148,13 @@ test('first drawing waits for the wreck of an object destroyed from the start', 
 })
 
 test('first drawing waits for a background, a separate player and image decoding', async() => {
-  const scene = createScene()
+  const scene = create2DScene()
   const background = Object.assign(new EventTarget(), { complete: false })
   let finishDecode
   const decoded = new Promise(resolve => {
     finishDecode = resolve
   })
-  scene.background = { image: background }
+  scene.background = { image: background, render() {} }
   scene.player = { image: { complete: true, decode: () => decoded } }
   let ready = false
   const loading = scene.imagesLoaded().then(() => {
@@ -180,7 +170,7 @@ test('first drawing waits for a background, a separate player and image decoding
 })
 
 test('an image failure rejects readiness instead of leaving the loading screen stuck', async() => {
-  const scene = createScene()
+  const scene = create2DScene()
   const image = Object.assign(new EventTarget(), { complete: false })
   scene.add({ image, imageLoaded: new Promise(() => {}) })
   const loading = scene.imagesLoaded()
@@ -404,4 +394,28 @@ test('a game that locks the mouse does not lock it when started by touch, locks 
   setVisibility('hidden')
   document.dispatchEvent(new Event('visibilitychange'))
   assert.equal(scene.ui.screen, 'pause')
+})
+
+test('a 2D scene shows the part of the world it needs whole on any screen, and more of the world around it', async t => {
+  createPageElements()
+  const { canvas2d, viewport: view } = await import('/core/io/canvas2d.js')
+
+  const transforms = []
+  t.mock.method(canvas2d, 'getContext', () => new Proxy({ setTransform: (...m) => transforms.push(m) },
+    { get: (o, k) => o[k] ?? (() => {}) }))
+  const screens = [[1920, 1080, 1, 1920, 1080], [3840, 2160, 2, 1920, 1080], [3440, 1440, 4 / 3, 2580, 1080],
+    [390, 844, .203125, 1920, 4155]]
+  for (const [width, height, scale, worldWidth, worldHeight] of screens) {
+    Object.assign(canvas2d, { width, height })
+    const scene = new Scene2D({ view: { width: 1920, height: 1080 } })
+    t.after(() => scene.end())
+    assert.ok(Math.abs(view.scale - scale) < 1e-9, `${width}×${height} draws ${view.scale} screen pixels a world pixel`)
+    assert.ok(Math.abs(scene.width - worldWidth) < 1 && Math.abs(scene.height - worldHeight) < 1,
+      `and shows ${scene.width}×${scene.height} of the world`)
+    scene.draw()
+    assert.deepEqual(transforms.at(-2), [scale, 0, 0, scale, 0, 0])
+  }
+  const plain = new Scene2D({})
+  t.after(() => plain.end())
+  assert.equal(view.scale, 1, 'a game that asks for no part draws one to one, as before')
 })

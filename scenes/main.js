@@ -121,7 +121,7 @@ document.addEventListener('click', async e => {
     location.hash = ''
 
   // a new scene of the same game, without reloading the page
-  if (button?.id === 'igraj-opet' && !button.disabled)
+  if (button?.id === 'play-again' && !button.disabled)
     route()
 })
 

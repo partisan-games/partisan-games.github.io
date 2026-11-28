@@ -7,7 +7,7 @@ from PIL import Image, ImageChops
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'assets/images/sources/partizani/partisan-runner'
-OUTPUT = ROOT / 'assets/images/game-ready/vojnici/partisan-runner-sprites.webp'
+OUTPUT = SOURCE / 'compact-reference.webp'
 WIDTH, HEIGHT = 160, 144
 GUTTER = 4
 RUN_ROW = 1

@@ -20,6 +20,9 @@ Za browser je potreban instaliran Chromium. Velike serije, buildovi i paralelni 
 
 ## Unit tests (`tests/unit/`)
 
+<a id="pilot-2d-vojnika"></a>
+**Pilot manjeg atlasa 2D vojnika (2026-11-28).** Na radnoj verziji nad `98cf06a1` otpisani strelac ima 421 piksel za stojeću figuru u atlasu 2080 × 3120. Zajedničko odsecanje prazne margine čuva izvorne piksele i smanjuje procenu dekodiranog RGBA sa 24,76 na 18,46 MiB. Izvoz za 180 px, sa iste 24 ćelije i providnim razmakom, ima 824 × 1128, 336.352 bajta prema postojećih 1.432.876 i oko 3,55 MiB RGBA. Na 180, 105 i 62 px offline je upoređen po jedan kadar svih šest redova. Atlas je probni, a cele animacije i izgled u pregledaču još čekaju proveru. [Atlas i metapodaci](../core/actor/soldiers/frontEnemyArt.js) · [Razmere nivoa](../scenes/otpisani/streets.js).
+
 Teren Ratweeka. [Ciljani test](../tests/unit/ratweekLand.test.js) proverava visine, zajedničku teksturu, neprekinut spoj između segmenata i da ulice koriste prolaze između postojećih kuća. Ravnicu, prilaz Nišu i klisuru uporedili smo u offline prikazu iz ugla prateće kamere.
 
 U Opsadi Kraljeva ciljani test koristi stvarne FBX modele i proverava pet različitih mesta u pratnji, oba četnika, raspored 16 nemačkih branilaca duž proboja i veći domet odbrane. Proba težine u pregledaču vodi se u [IG-34](PLAN.md#ig-34). [Test scene](../tests/unit/kraljevoEscort.test.js) · [Test modela u katalogu](../tests/unit/catalogResources.test.js)

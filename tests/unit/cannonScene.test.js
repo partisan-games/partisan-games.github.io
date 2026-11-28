@@ -31,7 +31,7 @@ async function level(t) {
   })
   const game = Object.assign(Object.create(CannonScene.prototype), {
     scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(75, 16 / 9, .1, 1000),
-    canvas: document.getElementById('platno'),
+    canvas: document.getElementById('canvas-2d'),
     session: new GameSession(), gameLoop: new GameLoop(() => {}), world: new World(), syncSounds() {},
   })
   game.ui = new UI(game, { showControls: false })

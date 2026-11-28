@@ -1,5 +1,5 @@
 import GameObject2D from '/core/actor/GameObject2D.js'
-import canvas2d from '/core/io/canvas2d.js'
+import { viewport } from '/core/io/canvas2d.js'
 /** Px per second a power-up falls, slower than the sea, and its size. */
 export const powerUp = { fallSpeed: 100, scale: .5 }
 
@@ -17,7 +17,7 @@ export class PowerUp extends GameObject2D {
   }
 
   get gone() {
-    return this.y > canvas2d.height + this.height
+    return this.y > viewport.height + this.height
   }
 }
 

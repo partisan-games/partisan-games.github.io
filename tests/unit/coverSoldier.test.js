@@ -88,3 +88,13 @@ test('a soldier set to move leaves his cover at once, however he is sent on', ()
   soldier.setState('move')
   assert.equal(soldier.inCover, false)
 })
+
+test('on uneven ground a soldier keeps his feet on it as he runs', () => {
+  const groundAt = x => x / 10
+  const soldier = new CoverSoldier({ x: 0, z: 0, groundAt })
+  assert.equal(soldier.y, coverSoldier.size.height / 2)
+  soldier.moveTo({ x: 5, z: 0 })
+  for (let i = 0; i < 90; i++) soldier.update(1 / 30)
+  assert.ok(Math.abs(soldier.y - (groundAt(soldier.x) + coverSoldier.size.height / 2)) < 1e-9)
+  assert.ok(soldier.x > 4)
+})

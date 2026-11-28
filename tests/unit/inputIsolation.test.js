@@ -62,7 +62,7 @@ test('a disclosure summary keeps its native keys and clears held gameplay input 
 test('canceling a pointer without a left-button release cannot leave fire held', t => {
   const keyboard = new Keyboard({ attackKey: 'pointer' })
   t.after(() => keyboard.end())
-  const canvas = document.getElementById('platno')
+  const canvas = document.getElementById('canvas-2d')
   canvas.tabIndex = -1
   canvas.focus()
   canvas.dispatchEvent(new PointerEvent('pointerdown', { button: 0, bubbles: true }))
@@ -215,7 +215,7 @@ test('touch catalog preserves missing, empty and unknown bindings and their orde
 test('shooting handlers reject inactive phases and UI clicks, and aim at the triggering click', async t => {
   const { default: Neretva } = await import('/scenes/neretva/Main.js')
   const { default: Otpisani } = await import('/scenes/otpisani/Main.js')
-  const canvas = document.getElementById('platno')
+  const canvas = document.getElementById('canvas-2d')
   const button = document.createElement('button')
   document.body.append(button)
   t.after(() => button.remove())

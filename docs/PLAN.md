@@ -7,17 +7,21 @@ Trajni spisak otvorenih poslova i ideja; završene stavke se uklanjaju, ovaj dok
 | # | ID | Posao | Ko | Status |
 |---|---|---|---|---|
 | | **[Art](#art)** | | | |
+| 1 | [AR-P20](#ar-p20) | Precrtavanje i dopuna stanja 2D vojnika po prioritetu | Codex | 🔄 In progress |
 | | **[Igre i ideje](#igre)** | | | |
-| 1 | [IG-18](#ig-18) | Otpisani kao arkadna pucačina kroz četiri beogradske ulice | Claude | 🔄 In progress |
-| 2 | [IG-29](#ig-29) | Dovršiti logor Crveni krst u Escape Concentration Camp | Codex, Claude | 🔄 In progress |
-| 3 | [CK-01](#ck-01) | Crveni krst: uskladiti vidljivog lika, telo i stopala | Claude | 🔄 In progress |
-| 4 | [CK-02](#ck-02) | Crveni krst: prave animacije i prelazi | Claude | 🔄 In progress |
-| 5 | [CK-06](#ck-06) | Crveni krst: zvuci po snegu i završna provera ambijenta | Claude | 🔄 In progress |
-| 6 | [CK-07](#ck-07) | Crveni krst: pregled celog proboja i regresije | Claude | 📋 TODO |
-| 7 | [IG-31](#ig-31) | Ratweek: proveriti brzinu prikaza terena u letu | Claude, Codex, vlasnik | 🔄 In progress |
-| 8 | [IG-34](#ig-34) | Napraviti vernu scenu i igru opsade Kraljeva po dogovorenom scenariju | Vlasnik, Claude, Codex | 🔄 In progress |
-| 9 | [IG-35](#ig-35) | Otkriti igre na telefonu posle merenja i optimizacije, kad su nivoi gotovi | Claude, vlasnik | 📋 TODO |
-| 10 | [IG-38](#ig-38) | Ustanak: pogoci granate u strelca i zastavnika | Codex, Claude | 📋 TODO |
+| 2 | [IG-18](#ig-18) | Otpisani kao arkadna pucačina kroz četiri beogradske ulice | Claude | 🔄 In progress |
+| 3 | [IG-29](#ig-29) | Dovršiti logor Crveni krst u Escape Concentration Camp | Codex, Claude | 🔄 In progress |
+| 4 | [CK-01](#ck-01) | Crveni krst: uskladiti vidljivog lika, telo i stopala | Claude | 🔄 In progress |
+| 5 | [CK-02](#ck-02) | Crveni krst: prave animacije i prelazi | Claude | 🔄 In progress |
+| 6 | [CK-06](#ck-06) | Crveni krst: zvuci po snegu i završna provera ambijenta | Claude | 🔄 In progress |
+| 7 | [CK-07](#ck-07) | Crveni krst: pregled celog proboja i regresije | Claude | 📋 TODO |
+| 8 | [IG-31](#ig-31) | Ratweek: proveriti brzinu prikaza terena u letu | Claude, Codex, vlasnik | 🔄 In progress |
+| 9 | [IG-34](#ig-34) | Napraviti vernu scenu i igru opsade Kraljeva po dogovorenom scenariju | Vlasnik, Claude, Codex | 🔄 In progress |
+| 10 | [IG-35](#ig-35) | Otkriti igre na telefonu posle merenja i optimizacije, kad su nivoi gotovi | Claude, vlasnik | 📋 TODO |
+| 11 | [IG-38](#ig-38) | Ustanak: pogoci granate u strelca i zastavnika | Codex, Claude | 📋 TODO |
+| 12 | [AK-01](#ak-01) | Akteri kao zajednički blokovi, bez dupliranja, u igrama i katalogu | Claude | 🔄 In progress |
+| 13 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača | Claude | 📋 TODO |
+| 14 | [EN-01](#en-01) | Engine: logika odvojena od prikaza, jedan izvor ulaza, toka nivoa i resursa, bez tehničkog duga | Claude | 🔄 In progress |
 
 ## Održavanje plana
 
@@ -29,6 +33,35 @@ Važe [DOCS](DOCS.md), [ugovor arta](ART.md#obavezna-integracija) i [arhitektura
 
 <a id="vlasnik"></a>
 ## Art
+
+<a id="ar-p20"></a>
+<a id="ak-01-2d-vojnici"></a>
+### AR-P20 · Precrtavanje i dopuna stanja 2D vojnika
+
+Redosled preostalih dorada, prvo sitni crteži kojima nedostaju osnovne radnje primerene ulozi. Mere su visine vidljive figure u izvornom crtežu.
+
+| # | Vojnik / stavka kataloga | Frakcija | Razlog i sledeći zahvat | Status |
+|---|---|---|---|---|
+| 1 | [Podoficir](http://localhost:8080/pages/catalog.html#vojnici/advance-podoficir) | Nemci | 138 px. Dodati pogodak i pad uz očuvan hod i signalizaciju. | 📋 TODO |
+| 2 | [Automatar iz Otpisanih](http://localhost:8080/pages/catalog.html#vojnici/otpisani-automatar) | Nemci | Ima mirovanje i napad. Dodati hod, pogodak i pad. | 📋 TODO |
+| 3 | [Mitraljezac iza zaklona](http://localhost:8080/pages/catalog.html#vojnici/otpisani-mitraljezac) | Nemci | Katalog ima čučanj i provirivanje. Dodati paljbu, pogodak i pad. Kretanje prilagoditi ulozi. | 📋 TODO |
+| 4 | [Partizanski zastavnik](http://localhost:8080/pages/catalog.html#vojnici/zastavnik) i [italijanski zastavnik](http://localhost:8080/pages/catalog.html#vojnici/zastavnik-italijanski) | Partizani, Italijani | Detaljno mirovanje prelazi na hod od 71–72 px. Ujednačiti mirovanje, hod, pogodak i pad. | 📋 TODO |
+| 5 | [Partizanski puškomitraljezac](http://localhost:8080/pages/catalog.html#vojnici/partizanski-puskomitraljezac) | Partizani | 80 px. Pokreti postoje, pripremiti detaljniji zajednički atlas. | 📋 TODO |
+| 6 | [Aerodromska posada](http://localhost:8080/pages/catalog.html#vojnici/aerodromska-posada) | Partizani | 82 px. Sačuvati mirovanje, kretanje, rad, pogodak i pad u detaljnijem crtežu. | 📋 TODO |
+| 7 | [Nemački jurišnik](http://localhost:8080/pages/catalog.html#vojnici/jurisnik) | Nemci | Oko 95 px. Osnovne radnje postoje, podići kvalitet prema dorađenom strelcu iz iste igre. | 📋 TODO |
+| 8 | [Četnik strelac](http://localhost:8080/pages/catalog.html#vojnici/cetnik-strelac), [jurišnik](http://localhost:8080/pages/catalog.html#vojnici/cetnik-jurisnik) i [mitraljezac](http://localhost:8080/pages/catalog.html#vojnici/cetnik-mitraljezac) | Četnici | 144 px. Dodati zaseban pogodak i proveriti detalje na standardnoj meri. | 📋 TODO |
+| 9 | [Četnik spreda](http://localhost:8080/pages/catalog.html#vojnici/cetnik-u-rovu) | Četnici | 180 px. Proveriti kratak ciklus hoda i doslednost celog tela, zaklona i pada. | 📋 TODO |
+| 10 | [Partizanski strelac iz Ustanka](http://localhost:8080/pages/catalog.html#vojnici/partizanski-strelac) | Partizani | Osnovni crtež je detaljan, pokreti koriste manje atlase. Ujednačiti izgled kroz sve radnje. | 📋 TODO |
+| 11 | [Partizanska posada topa](http://localhost:8080/pages/catalog.html#vojnici/posada-topa) i [italijanska posada topa](http://localhost:8080/pages/catalog.html#vojnici/posada-topa-italijanska) | Partizani, Italijani | Detaljno mirovanje i manji crteži pada. Ujednačiti proporcije, kvalitet i tragove ranjavanja. | 📋 TODO |
+| 12 | [Italijanski strelac](http://localhost:8080/pages/catalog.html#vojnici/italijanski-strelac) | Italijani | Mirovanje, napad, pogodak i pad postoje. Dodati hod za širu ponovnu upotrebu. | 📋 TODO |
+| 13 | [Bombaš](http://localhost:8080/pages/catalog.html#vojnici/bombas) | Partizani | Oko 70 px, pogled odozgo. Radnje postoje. Proveriti čitljivost na kataloškom uvećanju pre odluke o precrtavanju. | 📋 TODO |
+| 14 | [Nemački padobranac](http://localhost:8080/pages/catalog.html#vojnici/nemacki-padobranac) | Figura pod padobranom ima 180 px. Proveriti prelaz pri pogotku i sletanju i povezivanje s borcem na zemlji. | 📋 TODO |
+
+Svaki nalaz pre dorade proveriti u tadašnjem kodu i atlasu. Završenu doradu ukloniti iz tabele. Dokaze provere i ograničenja čuvati u TESTING, a trajna pravila i izvore u ART.
+
+Jedan odobren crtež, jedan skup animacija i jedan opis aktera za sve igre istog pogleda. [Kataloški prikaz 1:1](ART.md#razmera) svih 2D vojnika koristi 100 px/m, pa stojeći vojnik od 1,8 m zauzima 180 px. Veličinu atlasa biramo prema kadrovima u igrama. Niži ljudi, čučanj i figura iza zaklona zadržavaju stvarnu visinu poze. Za pogled odozgo meri projektovanu figuru i oslonac u tom pogledu.
+
+Za svakog aktera odredi pogled i podržani raspon veličina prikaza prema [pravilu ponovne upotrebe](ART.md#razmera). Proveri probnu pozu na najmanjoj i najvećoj veličini pre pripreme animacija. Katalog i igre podrazumevano dele jedan atlas. Pojednostavljen prikaz za mali raspon uvodi se kada provera pokaže gubitak čitljivosti, uz zajedničku logiku, stanja i događaje animacije. Prvo uklanjamo suvišne margine i prazne ćelije. Manji izvoz zbog učitavanja ili memorije zasnivamo na merenju.
 
 ### Mogućnosti bez naloga za izradu
 
@@ -176,10 +209,11 @@ Prva scena (2026-11-25, [raspored](../scenes/3d-tank/kraljevo.js)): drum od Ča�
 
 Nemačka odbrana pojačana je na 16 branilaca. Osam ih drži rov i prilaz Ratarskoj školi, po trojica brane ulične barikade, a dvojica ulaz na trg. Težinu proboja sa pojačanom odbranom treba proveriti u igri.
 
+- [ ] Izmeriti težinu proboja [botom](#tz-01), sa taktikama „juri pravo na trg“, „zastani i gađaj svako gnezdo pa kreni“ i nešto između.
+
 Scena treba više da liči na Kraljevo (vlasnik, 2026-11-27), prema [istraživanju](ISTORIJA.md#kraljevo-oktobar-1941--polazište-za-izgled-opsade-kraljeva): grad je u dolini na ušću Ibra u Zapadnu Moravu, a tenkovi su išli putem od Čačka do centra.
 
 - [ ] [Dolina](../scenes/3d-tank/valley.js) ima vidljive planinske padine, Ružića brdo iza tenka, Moravu uz drum, Ibar iza trga i niske terase sa obe strane prilaza. Tenk prati reljef po terasama, a drum i trg ostaju prohodni. Pogledati iz tenka u igri i doterati boje i visine po potrebi.
-- [ ] Istražiti zašto saborci ne ratuju pametno i prelako ginu: prate tenk i usred bitke (vlasnik, 2026-11-28). Nalazi: [raspored](../scenes/3d-tank/Main.js) ih drži 1,5–8 m ispred tenka, pa prvi ulaze u vatru i najbliža su meta Nemcima; [pratilac](../core/gameplay/controllers/Escort.js) na više od 6 m od svog mesta ne puca nego trči za tenkom; vide 40 m, a Nemci dobacuju 45 i 55 m, pa ginu pre nego što uzvrate, i ne reaguju na vatru; nemaju zaklon ni čučanj, iako model partizana ima neiskorišćenu animaciju pucanja iz čučnja. Uzor iz sličnih igara i doktrine pešadije uz tenk: idu iza i uz tenk kao zaklon, pod vatrom stanu, čučnu i uzvraćaju, a nastavljaju tek kad vatra prestane. Urađeno u zajedničkom [pratiocu](../core/gameplay/controllers/Escort.js), za svaku igru koja ga koristi (vlasnik, 2026-11-28): neprijatelj na vidiku ga zaustavlja gde god da je i on uzvraća, posle borbe sačeka 3 s pa tek onda nastavlja, a pogođen od nekoga koga ne vidi odlazi na svoje mesto uz vođu; i čuči dok se bori i čeka. Čučanj (Mixamo „Crouching Idle“) imaju svi partizani i četnici, u svakoj igri i u katalogu (dugme crouch). U Kraljevu saborci idu uz tenk, ne ispred njegove sredine. Ostaje da se pogleda u igri.
 - [ ] Codex: doraditi [sud na trgu](../scenes/3d-tank/kraljevo.js), naspram ulaza ulice: privremeno je to zgrada sa lučnim ulazom iz [gradskih kuća](../assets/models/building/town/building/preview.jpg), na kojoj treba bar ukloniti italijanski natpis pozorišta i uskladiti je sa međuratnom Srbijom (vlasnik, 2026-11-28).
 - [x] Codex: pripremljena [olupina poljskog topa](../assets/models/weapon/cannon/field-gun-75-wreck.glb) iz [istog modela](../assets/models/weapon/cannon/field-gun-75.glb), sa istim ishodištem i cevi ka −Z. [Blender priprema](../scripts/build-field-gun-wreck.py) zadržava 4.768 trouglova, sa sedam primitiva i jednim materijalom. Uništen top zadržava poslednji smer nišanjenja, uz malo žarište i dim koji se ugasi za 2,4 s. [Katalog](../pages/catalog.html#artiljerija-3d/nemacki-top-kraljevo) prikazuje mirovanje, pucanje sa trzajem, pogodak, uništenje i zasebnu hladnu olupinu bez vatre i dima.
 - [x] [Pogođen top](../assets/models/weapon/cannon/field-gun-75-hit.glb) dobija lokalnu garež i useke uz sačuvanu maslinastu boju. Olupina zadržava tragove na istim delovima, uz znatno više gareži i dodatna oštećenja. Katalog i scena koriste iste modele. [Blender priprema](../scripts/paint-field-gun-hit.py) zadržava ishodište, položaj cevi i 4.768 trouglova.
@@ -199,6 +233,48 @@ Radi se na kraju, kad su nivoi gotovi (vlasnik, 2026-11-26). Na početnoj strani
 ### IG-38 · Ustanak — pogoci u strelca i zastavnika
 
 U [Ustanku](../scenes/ustanak/Main.js) granata može da pogodi i ubije strelca ili zastavnika na obe strane. Pogibija svakog od njih nanosi malu jednokratnu štetu minobacaču njegove strane. Pobedu u rundi i dalje određuje uništenje minobacača.
+
+<a id="ak-01"></a>
+## AK-01 · Akteri kao zajednički blokovi
+
+Glavni akteri treba da budu zajednički blokovi koji rade u svim igrama i u katalogu, bez dupliranja (vlasnik, 2026-11-28). Pregled 2026-11-28: 2D igre uglavnom grade aktere od zajedničkih delova; problemi su u 3D igrama i Otpisanima. Svaki nalaz pre izmene proveriti u kodu; redom po uticaju:
+
+- [ ] **Vojnik u Bici za Jablanicu:** udovi za pogodak od eksplozije i hod zarobljenika u [Defenders](../scenes/cannon/Defenders.js) su još vojnička logika u nivou. Urađeno 2026-11-28: [borac u utvrđenju](../core3d/actor/characters/InfantryFighter.js) je zajednički blok sa pričom u katalogu, a pad i polaganje palog na tlo dele ga sa posadom topa i minobacača ([fall](../core3d/actor/characters/fall.js)); [Gunner](../scenes/cannon/Gunner.js) ostaje pravilo nivoa.
+- [ ] **Čučanj:** Drvar ima svoj [Posture i YardWalk](../scenes/drvar/yardCover.js), Crveni krst svoje [tastere](../scenes/crveni-krst/stealth.js), a biblioteka [Prisoner](../core/gameplay/bodies/characters/Prisoner.js) i [Posture](../core/gameplay/bodies/characters/Posture.js). Jedan čučanj na telu lika i jedna opcija na kontrolerima tastera. Već zajedničko (2026-11-28): telo lika sa klipom čučnja ima `crouched` i dugme u katalogu, a [prikaz lika](../core3d/actor/characters/CharacterModel.js) pušta čučanj kad stoji; Drvarov `YardComradeModel` to još ponavlja.
+- [ ] **Podklase koje samo krpe biblioteku:** `YardComradeModel` ([Drvar](../scenes/drvar/Main.js)) i `CampGuard` ([stealth](../scenes/crveni-krst/stealth.js)) pretvoriti u opcije zajedničkih klasa. Urađeno 2026-11-28: `DrvarSoldier` je opcija `groundAt` [vojnika iz zaklona](../core/gameplay/bodies/soldiers/CoverSoldier.js), a `YardAttacker` opcija `clearShot` [borca iz zaklona](../core/gameplay/controllers/CoverFighter.js).
+- [ ] **Pratioci:** [Escort](../core/gameplay/controllers/Escort.js), `CampCompanion` ([Crveni krst](../scenes/crveni-krst/EscapingPrisoners.js)) i [2D Escort](../scenes/to-trieste/Escort.js) dele formaciju i „bori se pa sustigni“; spojiti zajedničko.
+- [ ] **Oružje u ruci preko sveta:** [WeaponView](../scenes/drvar/WeaponView.js) i prikaz u [Crvenom krstu](../scenes/crveni-krst/Main.js) dva puta grade istu scenu oružja; jedan core3d prikaz.
+- [ ] **Vozila u Otpisanima:** [CrossingTank](../scenes/otpisani/CrossingTank.js), [CrossingArmoredCar](../scenes/otpisani/CrossingArmoredCar.js) i [ReliefTank](../scenes/otpisani/ReliefTank.js) ponavljaju kretanje, vidik i pucanje; jedno 2D vozilo u prolazu u core, sa pričom u katalogu. Zajednička provera vidika je od 2026-11-28 u [worldView](../core/actor/worldView.js).
+- [ ] **Pravljenje neprijatelja po vrsti:** [Franjo Kluz](../scenes/franjo-kluz/Main.js) i [Do Trsta](../scenes/to-trieste/Main.js) prave iste avione (Ju 87, He 111, Bf 109) i nosače topova po vrsti, svako sa svojim opcijama; izgledi tenkova su od 2026-11-28 svi u [tankLooks](../core/actor/tankLooks.js), i partizanski. Ponavlja se tek na dva mesta, pa zajednička funkcija „vrsta → telo i prikaz“ čeka treću igru koja zatraži iste neprijatelje.
+- [ ] **Sitniji delovi u nivoima:** granata i tragovi u [Jablanici](../scenes/cannon/Tracers.js), kolona u [Drvaru](../scenes/drvar/ReliefColumn.js), putnici u [Čamcu](../scenes/camac/Passengers.js), mina u [Krupnju](../scenes/bunker/Mina.js), lokomotiva mimo [Train](../core3d/actor/derived/Train.js).
+- [ ] **Katalog:** priču nemaju 2D mitraljezac, morska mina i bomba, 3D tenk Kraljeva sa topom, Humvee, Rifleman, Avatar, PartisanAim i Corpses.
+- [ ] **Težina iz jednog izvora:** da bi [tri nivoa težine](#tz-01) bila moguća, sve igre treba da čitaju štetu, preciznost i brzinu reakcije neprijatelja i zdravlje igrača iz jednog izvora; danas zajedničku štetu neprijatelja iz [damage.js](../core/gameplay/damage.js) koriste samo 3 igre. Podešavanje se čuva kao tema prozora u [styles.js](../ui/styles.js) i menja samo te vrednosti, ne raspored nivoa.
+
+<a id="tz-01"></a>
+## TZ-01 · Merenje težine nivoa botom
+
+Zajednički alat za razne igre (vlasnik, 2026-11-28): bot igra nivo stotinama puta kroz logiku igre, bez pregledača, sa dve-tri taktike prosečnog igrača za taj nivo, i beleži procenat pobeda, vreme i gubitke. Ako i najbolja taktika retko pobeđuje, nivo je pretežak, a ako i najgora lako pobeđuje, prelak. Cilj je da se isprobaju sve igre i da se težina koriguje po potrebi: nivo koji ispadne pretežak ili prelak dobija izmenu vrednosti (domet, šteta, broj neprijatelja) i novo merenje, dok ne bude u meri. Strategija uz uštedu tokena: jedno zajedničko pokretanje bez pregledača igra nivo ubrzano i vraća samo kratak zbir (pobede, vreme, gubici), a taktike nivoa su po nekoliko redova; agent čita samo zbir, ne tok igre. Tokeni idu samo na pisanje taktika (oko 30–60 hiljada za prvi nivo, manje za sledeće), igranje je lokalno. Prvi nivo je [Kraljevo](#ig-34).
+
+
+- [ ] Uvesti podešavanje tri nivoa težine za sve igre (vlasnik, 2026-11-28), sa jednim izvorom vrednosti po igri; bot meri svaki nivo težine posebno. Preduslov je [težina iz jednog izvora](#ak-01).
+
+<a id="en-01"></a>
+## EN-01 · Arhitektura engine-a
+
+Kritički pregled 2026-11-28 (vlasnik: pre popravki). Nalaze pre izmene proveriti u kodu; redom po uticaju. Isti kadar i slučajnost sa semenom su preduslov za [bota](#tz-01) i [težinu iz jednog izvora](#ak-01).
+
+- [ ] **Isti kadar na svakom ekranu** (vlasnik, 2026-11-28: igra treba da izgleda što sličnije na svakom ekranu i da bude igriva i na telefonu). Danas 2D igre (Do Trsta, Franjo Kluz, Ustanak, Vis, Čamac, Neretva) računaju razmake, brzine i bojište iz veličine prozora ([canvas2d](../core/io/canvas2d.js)), pa se težina menja sa ekranom, a bot nema prozor; uzor je [Otpisani](../scenes/otpisani/Panorama.js), koji panoramu i vojnike razvlači na visinu ekrana. Pravilo za sve 2D igre:
+  - Svaka igra kaže koji deo sveta uvek mora da se vidi, širinu i visinu u metrima; taj deo se uveća ili smanji da stane ceo na ekran, a ostatak ekrana pokazuje još sveta okolo (na širem ekranu levo i desno, na uspravnom više neba i zemlje). Igre sa bojištem na ekranu (Ustanak, Vis) traže celo bojište; igre kroz nivo (Do Trsta, Franjo Kluz, Čamac) deo puta, a višak sa strane popuni teren.
+  - Pravila su u metrima: razmaci, brzine, domet i bojište ne zavise od ekrana. Zajednička mera je [viewport](../core/io/canvas2d.js): 2D scena traži svoj deo sveta (`view`), a ostatak uklapa sama; igra koja ga ne traži crta se kao ranije. Urađeno 2026-11-28 za Do Trsta, Ustanak, Vis, Franju Kluza, Čamac, Neretvu i Krupanj: prozor širok 1920 px prikazuje ih kao ranije, uži ih smanjuje; razmaci, polazna visina, kanal, red rovova i broj prepreka više ne zavise od ekrana, a klik se preračunava u tačke sveta. Otpisani i Tenkići su već bili srazmerni ekranu. Ostaje: manji kadar na telefonu i poruka da se telefon okrene, i pregled svake igre u pregledaču (na višem ekranu od traženog dela, Čamac pokazuje vodu van kanala).
+  - Na telefonu traženi deo sme biti manji, da vojnici budu krupniji, ali uvek veći od dometa neprijatelja koji pucaju na igrača; u Ustanku celo bojište mora da stane. Vojnik ne sme biti manji od oko 30 px. Mesto za dugmad za dodir u donjim uglovima ostaje van traženog dela. Uspravan telefon za igre koje traže širinu dobija poruku da se telefon okrene.
+  - Crteži se uvećavaju preko izvorne veličine samo na velikim ekranima (1440 px visine za trećinu, 4K duplo), što je prihvatljivo uz blago omekšavanje dok ne bude većeg arta; dugmad i natpisi ostaju vezani za ekran.
+  - Rizik: menja se izgled svih 2D igara, a agent ga ne vidi bez pregledača; posle svake igre pogledati je ili odobriti snimke ekrana.
+- [ ] **Scena ne može bez stranice:** [Scene](../core/Scene.js) u konstruktoru pravi UI, zvuk i platno, a petlja meša simulaciju i crtanje; [GameLoop](../core/GameLoop.js) je vezan za `requestAnimationFrame`. Za [bota](#tz-01) to nije prepreka: igra se pokreće u istom okruženju kao unit testovi (happy-dom sa [podešavanjem](../tests/unit/setup/register.js), lažni kadrovi iz [frames](../tests/unit/helpers/frames.js), platno bez crtanja), a pravila više ne zavise od veličine ekrana. Odvajanje simulacije od prikaza ostaje čišćenje bez žurbe, kad neka igra zatraži.
+- [ ] **Slučajnost bez semena:** 31 fajl u `core/gameplay` zove `Math.random` direktno. Za ponovljiva merenja nije potrebno menjati tih 31 fajl: [bot](#tz-01) za vreme igranja zamenjuje `Math.random` generatorom sa semenom, kao što testovi već rade. Pravila iz `core3d/actor` (npr. [EnemyGun](../core3d/actor/artillery/EnemyGun.js)) preneti u `core/gameplay`, a pogotke tražiti kroz upit sveta, kad bot dođe do 3D igara.
+- [ ] **Tok nivoa četiri puta:** Čamac, Otpisani, Franjo Kluz, Tenkići i Ustanak svaki na svoj način vode etape i runde, neki sa stanjem na nivou modula koje preživi „Igraj ponovo“; zajednički tok etapa u sesiji i spisak uslova pobede i poraza koje proverava osnovna scena.
+- [ ] **Teksture:** oko 20 zasebnih `TextureLoader`-a i keševa po modulima, a gašenje igre briše sve teksture, pa postoji zakrpa „revived“ u [Scene3D](../core/Scene3D.js); jedan keš sa brojanjem korišćenja.
+- [ ] **Dva ulaza:** globalni [keyboard](../core/io/Keyboard.js) i `Input` po sceni, gašenje ručno; jedan ulaz po sceni u njenom opsegu i komande koje bot može da zada.
+- [ ] **Sitnije:** podrazumevani naslov pobede „Pobeda!“ u engleskom UI-ju ([UI](../ui/UI.js)) traži odobren tekst; scene kataloga grade ceo UI igre. Urađeno 2026-11-28: spiner bez three.js, jedan `clamp`, uklonjeni mrtvi `belongsTo` i metode starog [GameObject2D](../core/actor/GameObject2D.js), osnovna scena više ne učitava 2D slike za 3D igre, poruka traje vreme igre, scena dobija opcije po imenu, tragovi gusenica i svetlo munje vezani za svoju igru, engleski nazivi (`play-again`, `canvas-2d`, `canvas-3d`, nebo `light`/`deepBlue`/`dusk`/`night`).
 
 ## Ideje za kasnije
 

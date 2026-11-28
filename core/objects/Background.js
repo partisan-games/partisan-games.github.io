@@ -1,4 +1,4 @@
-import { canvas2d, ctx } from '../io/canvas2d.js'
+import { ctx, viewport } from '../io/canvas2d.js'
 import { assets } from '/config.js'
 
 export default class Background {
@@ -13,6 +13,6 @@ export default class Background {
   onload() {}
 
   render() {
-    ctx.drawImage(this.image, 0, 0, canvas2d.width, canvas2d.height)
+    ctx.drawImage(this.image, 0, 0, viewport.width, viewport.height)
   }
 }

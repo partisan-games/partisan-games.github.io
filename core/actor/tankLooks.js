@@ -4,6 +4,12 @@ import vehicleArt from './vehicleArt.js'
 
 const folder = 'game-ready/tenkovi/'
 
+/** The partisans' captured tank, facing right. */
+export const partisanTank = {
+  id: 'partisanTank', name: 'Partizanski tenk', kind: tankKinds.partisan, art: vehicleArt.partisanTank,
+  barrel: { src: folder + 'partizanski-tenk-cev-pixel.webp' },
+}
+
 export const germanTank = {
   id: 'tiger-i', name: 'Tigar I', kind: tankKinds.german, art: vehicleArt.germanTank, facing: -1,
   barrel: { src: folder + 'nemacki-tenk-cev-pixel.webp', facing: -1 },

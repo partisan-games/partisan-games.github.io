@@ -1,4 +1,4 @@
-import canvas2d from '/core/io/canvas2d.js'
+import { viewport } from '/core/io/canvas2d.js'
 import { getRandomCoords, findFarthestPoints } from '/core/utils.js'
 import Scene2D from '/core/Scene2D.js'
 import Input from '/core/io/Input.js'
@@ -25,7 +25,13 @@ const ZADATO_VREME = 30
 /** How many grenades the grenadier carries. */
 const GRENADES = 3
 const fieldSize = 100
-const BROJ_PREPREKA = (canvas2d.width / fieldSize) * (canvas2d.height / fieldSize) / 4
+/**
+ * The yard every screen shows whole, in pixels: a window 1920 px wide shows it as before, at its natural size, a
+ * narrower one smaller (owner, 2026-11-28); a quarter of its squares of `fieldSize` hold an obstacle, as many on every
+ * screen.
+ */
+const view = { width: 1920, height: 900 }
+const BROJ_PREPREKA = Math.round((view.width / fieldSize) * (view.height / fieldSize) / 4)
 /** How many pixels a metre of the field is drawn. */
 const pxPerMeter = 40
 
@@ -33,6 +39,7 @@ export default class BunkerScene extends Scene2D {
   constructor() {
     super({ intro: text.intro,
       reportText: text.report,
+      view,
       controlKeys: { ...baseControls, [attackLabels.Space]: 'throw grenade' } })
   }
 
@@ -41,7 +48,7 @@ export default class BunkerScene extends Scene2D {
     this.projection = topProjection({ pxPerMeter })
     /** What the screen shows, where rounds leave play. */
     this.screenView = screenView(this.projection, this)
-    const pozicije = getRandomCoords({ n: BROJ_PREPREKA, fieldSize, margin: 40 })
+    const pozicije = getRandomCoords({ n: BROJ_PREPREKA, fieldSize, margin: 40, width: viewport.width, height: viewport.height })
     const najdaljeTacke = findFarthestPoints(pozicije)
 
     this.player = new Grenadier({ ...this.projection.toWorld(najdaljeTacke[0]), grenades: GRENADES, onBurst: point => this.blast(point) })

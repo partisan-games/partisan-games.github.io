@@ -15,7 +15,7 @@ export default class AvatarPlanetsScene extends Scene3D {
   constructor() {
     super({
       controlKeys: avatarControls,
-      canvasBackground: skyGradients.mrkla,
+      canvasBackground: skyGradients.night,
       toon: false,
     })
   }

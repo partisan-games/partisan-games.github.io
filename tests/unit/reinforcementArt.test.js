@@ -85,8 +85,8 @@ test('a hit is a finite view reaction, freezes at zero time, and never overrides
   const world = new World()
   world.add(body, view)
   t.after(() => world.end())
-  loaded(view, 512, 768)
-  loaded(view.hitReaction, view.hitReaction.art.width * 4, view.hitReaction.art.height)
+  loaded(view, 1984, 1180)
+  loaded(view.hitReaction, 1984, 1180)
   const collider = { ...body.size }
   const draws = []
   t.mock.method(ctx, 'drawImage', (...args) => draws.push(args))
@@ -94,6 +94,8 @@ test('a hit is a finite view reaction, freezes at zero time, and never overrides
   world.update(0)
   view.render(ctx)
   assert.equal(draws.at(-1)[0], view.hitReaction.image)
+  assert.equal(view.hitReaction.image.src, view.image.src)
+  assert.equal(draws.at(-1)[2], 948)
   world.update(.12)
   view.render(ctx)
   const frame = draws.at(-1)[1]
@@ -228,19 +230,22 @@ test('partisan roles move, actually shoot, reject unsupported work/attack, and c
 test('the runner draws all eight padded frames at the same traveled distances in both games', async() => {
   const { default: PartisanSprite } = await import('/core/actor/soldiers/PartisanSprite.js')
   const { clips, anchor, bounds } = actorArt['partisan-runner']
-  assert.deepEqual(anchor, { x: 80, y: 140 })
-  assert.deepEqual(bounds, [45, 59, 120, 140])
+  assert.deepEqual(anchor, { x: 150, y: 200 })
+  assert.deepEqual(bounds, [67, 20, 233, 200])
   assert.equal(clips.run.ms.length, 8)
   assert.equal(clips.run.ms.reduce((sum, ms) => sum + ms, 0), 560)
 
   for (const speed of [8, 3.5]) {
     const body = new Partisan({ role: 'runner', y: .9 })
     const view = new PartisanSprite(body, { projection: sideProjection({ pxPerMeter: 40, groundY: 300 }) })
-    loaded(view.sheet, 1344, 760)
+    loaded(view.sheet, 2464, 690)
     const draws = []
     const canvas = { ...ctx, drawImage: (...args) => draws.push(args.slice(1)) }
     view.render(canvas)
-    assert.deepEqual(draws.at(-1).slice(0, 4), [4, 4, 160, 144])
+    assert.deepEqual(draws.at(-1).slice(0, 4), [4, 4, 300, 222])
+    assert.deepEqual(view.sheet.sample('attack', 0), { row: 0, frame: 4 })
+    assert.deepEqual(view.sheet.sample('hit', 0), { row: 2, frame: 0 })
+    assert.deepEqual(view.sheet.sample('dead', 1), { row: 2, frame: 7 })
 
     body.moveSpeed = speed
     body.setState('move')
@@ -251,7 +256,7 @@ test('the runner draws all eight padded frames at the same traveled distances in
       body.update(dt)
       view.update(dt)
       view.render(canvas)
-      assert.deepEqual(draws.at(-1).slice(0, 4), [4 + index * 168, 156, 160, 144])
+      assert.deepEqual(draws.at(-1).slice(0, 4), [4 + index * 308, 234, 300, 222])
       assert.ok(Math.abs(body.x - sample * .008) < 1e-6)
       previous = sample
       phase += duration
@@ -260,7 +265,7 @@ test('the runner draws all eight padded frames at the same traveled distances in
     body.update(dt)
     view.update(dt)
     view.render(canvas)
-    assert.deepEqual(draws.at(-1).slice(0, 4), [4, 156, 160, 144])
+    assert.deepEqual(draws.at(-1).slice(0, 4), [4, 234, 300, 222])
   }
 })
 

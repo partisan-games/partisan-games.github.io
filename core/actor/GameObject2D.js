@@ -1,10 +1,8 @@
-import { canvas2d } from '../io/canvas2d.js'
+import { viewport } from '../io/canvas2d.js'
 import { overlaps } from '../collision/rectangles.js'
-import {
-  exitedBottom, exitedTop, exitedRight, exitedLeft, exitedLeftFully, exitedRightFully, offScreen
-} from '/core/utils/bounds.js'
+import { exitedLeftFully, offScreen } from '/core/utils/bounds.js'
 import Vector from '../Vector.js'
-import { origins, FPS, frames } from '../constants.js'
+import { origins, FPS } from '../constants.js'
 import { assets } from '/config.js'
 import Sound from '/core/io/audio/SoundSource.js'
 
@@ -102,38 +100,17 @@ export default class GameObject2D {
     return this.#angle
   }
 
-  set angle(noviUgao) {
-    this.#angle = (noviUgao + Math.PI * 2) % (Math.PI * 2)
-  }
-
-  turn(noviUgao) {
-    this.angle = noviUgao
-    this.speed = this.speed // points the movement along the new angle
-  }
-
-  angleTo(cilj) {
-    return Math.atan2(cilj.y - this.y, cilj.x - this.x)
+  set angle(angle) {
+    this.#angle = (angle + Math.PI * 2) % (Math.PI * 2)
   }
 
   get speed() {
     return Math.hypot(this.dx, this.dy)
   }
 
-  set speed(velicina) {
-    this.dx = velicina * Math.cos(this.angle)
-    this.dy = velicina * Math.sin(this.angle)
-  }
-
-  addForce(velicina, angle = this.angle) {
-    this.dx += velicina * Math.cos(angle)
-    this.dy += velicina * Math.sin(angle)
-  }
-
-  /** faktorTrenja is the share of speed lost per frame at tunedFps */
-  applyFriction(frictionFactor = 0.1, dt = 1 / this.tunedFps) {
-    const modifikator = (1 - frictionFactor) ** frames(dt, this.tunedFps)
-    this.dx *= modifikator
-    this.dy *= modifikator
+  set speed(speed) {
+    this.dx = speed * Math.cos(this.angle)
+    this.dy = speed * Math.sin(this.angle)
   }
 
   stop() {
@@ -171,8 +148,8 @@ export default class GameObject2D {
     return this.visible && other.visible && overlaps(this, other)
   }
 
-  distanceTo(predmet) {
-    return this.position.distanceTo(predmet.position)
+  distanceTo(other) {
+    return this.position.distanceTo(other.position)
   }
 
   get offScreen() {
@@ -181,49 +158,16 @@ export default class GameObject2D {
 
   checkBounds() {}
 
-  wrapAround() {
-    if (exitedLeftFully(this)) this.x = canvas2d.width + this.width / 2
-    if (exitedRightFully(this)) this.x = 0
-    if (exitedBottom(this)) this.y = 0
-    if (exitedTop(this)) this.y = canvas2d.height
-  }
-
   reenterFromRight(callback) {
     if (!exitedLeftFully(this)) return
 
-    this.x = canvas2d.width + this.width / 2
+    this.x = viewport.width + this.width / 2
     this.audioRevision = (this.audioRevision ?? 0) + 1
     if (callback) callback()
   }
 
-  bounce() {
-    if (exitedTop(this) || exitedBottom(this))
-      this.turn(2 * Math.PI - this.angle)
-    if (exitedLeft(this) || exitedRight(this))
-      this.turn(Math.PI - this.angle)
-  }
-
-  keepOnScreen() {
-    this.keepOnScreenHorizontally()
-    this.keepOnScreenVertically()
-  }
-
-  keepOnScreenHorizontally() {
-    const marginaLevo = this.width / 4
-    const marginaDesno = canvas2d.width - marginaLevo
-    if (this.x <= marginaLevo) this.x = marginaLevo
-    if (this.x >= marginaDesno) this.x = marginaDesno
-  }
-
-  keepOnScreenVertically() {
-    const marginaGore = this.height / 2
-    const marginaDole = canvas2d.height - marginaGore
-    if (this.y <= marginaGore) this.y = marginaGore
-    if (this.y >= marginaDole) this.y = marginaDole
-  }
-
-  set flammable(bul) {
-    if (bul) {
+  set flammable(flammable) {
+    if (flammable) {
       if (!this.burnSound) {
         this.burnSound = new Sound('fire.mp3', { volume: .3, loop: true, profile: 'fire', spatial: { getPosition: () => this.position } })
         this.sounds.push(this.burnSound)

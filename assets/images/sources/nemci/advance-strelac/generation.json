@@ -1,0 +1,31 @@
+{
+  "tool": "built-in image_gen",
+  "references": [
+    "previous.webp"
+  ],
+  "sources": [
+    {
+      "file": "movement.png",
+      "prompt": "Redraw the attached existing side-view infantry sprite faithfully as a game-ready high-definition pixel-art atlas, same restrained simple pixel style, olive gray plain tunic, stone grey trousers, dark boots and helmet, brown long rifle, slim adult soldier and realistic small head. He faces right. Never change clothes, coloring or outline language into another style. Need exact FOUR COLUMNS by EIGHT ROWS, portrait contact sheet with 32 isolated sprites and transparent gaps, all the same body scale, feet aligned within each row, blank transparent background, no text borders ground shadow or effects. Newly drawn crisp small pixel details, uniform color clusters with few tones, meant to display around 180px tall. Each of 32 sprites should fill roughly 80 percent of cell height at standing height. Pose order row-major: first FOUR poses are subtle standing and firing level at shoulder (aim, recoil slightly back, recover, aim). Next TWELVE poses (rows2,3,4) one complete natural right-walking cycle, rifle held low ready, six poses per step, alternate legs, progression from heel contact through stance passing push-off and swing, torso and equipment steady. Next TWELVE poses (rows5,6,7) same walking cycle while holding rifle horizontally aimed at shoulder. Last FOUR poses row8: first three gradual stand-to-kneel transitions keeping rifle aimed right; fourth is stable one-knee-down aim. Maintain silhouette of original, preserve lean limbs, the same man, no fat head, no large diffuse shading, no cartoon round face, no extra weapon. All 32 full-body figures have clean alpha margins. Same thin selective dark contour and muted simple colors as the reference.",
+      "sha256": "d99b2e8255cde55466fdc99a9fc243a5e08ff917fbe6f8c62f656edb1df461ea"
+    },
+    {
+      "file": "actions.png",
+      "prompt": "Draw a companion sprite sheet for the EXACT soldier in FIRST reference: same small head proportions, simple pixel-art outline, simple olive tunic and stone grey trousers, black boots and helmet, long wood-stock rifle. Second reference shows his earlier movements only. FOUR COLUMNS x FIVE ROWS, exact 20 isolated full-body poses, transparent background and generous clear alpha margins, same scale and ground baseline. Row1 four frames of kneeling on one knee aiming and firing level right (aim, tiny recoil, recover, aim), NO baked-in flash or smoke. Row2 six total frames of low crouching right-walk start here (four poses), bent knees, torso leans forward, rifle held horizontal, natural opposite foot steps. Row3 first two cells finish the crouching walk (poses5,6), last two cells HIT reactions standing (flinch backward, buckle slightly). Row4 first two cells finish standing HIT (recover and steady), last two cells begin non-graphic DEATH (stagger backwards, knees buckle). Row5 first two cells finish DEATH (one knee and hand down, fully lying on side motionless with rifle along ground); last two cells relaxed standing holding rifle horizontal at chest idle breathing. Must be 20 individual sprites in exactly specified order, all same man, clothes and drawing style, right-facing side view, serious adult natural proportions. Retain light limited flat palette, thin dark outlines, no detailed photo texturing. Clear fully transparent surrounding pixels, no floor, labels, borders or extra figures. Full standing figure should be at least 190px high when output has room. Match reference faithfully and keep silhouette skinny. Bodies lying or crouching stay proportionally shorter, do not enlarge them to fill cell.",
+      "sha256": "afb054547ad80ed993d66b0603046831313d8169f0ee6842ae0e90fed2f62a43"
+    }
+  ],
+  "preparation": "prepare.py",
+  "output": "assets/images/game-ready/vojnici/advance-rifleman.webp",
+  "cell": [
+    224,
+    192
+  ],
+  "gutter": 4,
+  "anchor": [
+    80,
+    176
+  ],
+  "standingPixels": 160,
+  "outputSha256": "aef78235682e8becc554a7c1dec36c0f1ee8a3033b57ecc782439593dc826974"
+}

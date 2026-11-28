@@ -21,7 +21,7 @@ function battle(t, { living = 4, whiteRaised = true } = {}) {
   const scene = Object.assign(Object.create(Scene.prototype), {
     session: new GameSession(),
     gameLoop: new GameLoop(() => {}),
-    canvas: document.getElementById('platno'),
+    canvas: document.getElementById('canvas-2d'),
     player: { dead: false },
     defenders: { living, surrendered: false, surrender() {
       this.surrendered = true

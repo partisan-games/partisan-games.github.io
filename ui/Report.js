@@ -89,11 +89,11 @@ export default class Report {
 
   init() {
     if (this.intervalId) return
-    this.intervalId = setInterval(this.kucaj, 80)
+    this.intervalId = setInterval(this.typeNext, 80)
     // The scene attaches the optional typing track; no media is created outside its audio session.
   }
 
-  kucaj = () => {
+  typeNext = () => {
     const letter = this.characters[this.i++]
     if (letter) letter.style.visibility = 'visible'
     if (this.i >= this.characters.length) this.stop()

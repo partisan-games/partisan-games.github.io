@@ -1,4 +1,4 @@
-import { Box3, Spherical, Vector3 } from 'three'
+import { Box3, Spherical, Vector2, Vector3 } from 'three'
 import Scene3D from '/core/Scene3D.js'
 import { createFloor } from '/core3d/ground.js'
 import { ambLight, dirLight } from '/core3d/light.js'
@@ -36,8 +36,16 @@ function extent(size, axis) {
  * with the mouse.
  */
 export default class Stage3D extends Scene3D {
-  constructor() {
+  constructor({ previewPixelsPerMeter } = {}) {
     super({ disableEvents: true, showControls: false })
+    this.previewPixelsPerMeter = previewPixelsPerMeter
+  }
+
+  handleResize() {
+    const previousHeight = this.renderer.getSize(new Vector2()).y
+    super.handleResize()
+    if (this.previewPixelsPerMeter && this.controls && previousHeight > 0)
+      this.zoomBy(previousHeight / window.innerHeight)
   }
 
   async init() {
@@ -97,17 +105,36 @@ export default class Stage3D extends Scene3D {
     return block.mesh ?? this.children.find(child => child.body === block)?.mesh
   }
 
+  frameBillboard(mesh, slope) {
+    if (!this.previewPixelsPerMeter) return false
+    const sprite = mesh.isSprite ? mesh : mesh.children.find(child => child.isSprite && child.visible)
+      ?? mesh.children.find(child => child.isSprite)
+    if (!sprite) return false
+    const center = sprite.getWorldPosition(new Vector3())
+    center.addScaledVector(viewUp, sprite.getWorldScale(new Vector3()).y * (.5 - sprite.center.y))
+    const height = this.renderer.getSize(new Vector2()).y
+    const distance = height / (2 * slope * this.previewPixelsPerMeter)
+    this.controls.target.copy(center)
+    this.camera.position.copy(center).addScaledVector(viewDirection, distance)
+    return true
+  }
+
   /** Frame the actor itself, including the initial altitude of birds and airships. */
   frame(block) {
     const mesh = this.meshOf(block)
     if (!mesh) return
+    const slope = Math.tan(this.camera.fov * Math.PI / 360)
+    if (this.frameBillboard(mesh, slope)) {
+      this.controls.update()
+      this.track(block)
+      return
+    }
     optimizeGeometry(mesh)
     // The first rendered frame normally updates these, including each skinned mesh's inverse bind matrix.
     mesh.updateMatrixWorld(true)
     const box = new Box3().setFromObject(mesh, true)
     if (box.isEmpty()) return
     const center = box.getCenter(new Vector3()), size = box.getSize(new Vector3())
-    const slope = Math.tan(this.camera.fov * Math.PI / 360)
     // Reserve space beside the actor for the panels and in front of it for the nearest wing or limb.
     const distance = extent(size, viewDirection) + Math.max(extent(size, viewUp) / (.76 * slope),
       extent(size, viewRight) / (.58 * slope * this.camera.aspect))

@@ -72,7 +72,7 @@
     }
   ],
   "crew": {
-    "file": "posada-sprites.webp",
+    "file": "previous-crew.webp",
     "frame": [
       160,
       160
@@ -212,6 +212,45 @@
       }
     ],
     "sha256": "74093ae1c8012876fb73847bbf182980cdffc657ec51928b2984b4c2395cf547"
+  },
+  "crewRedraw": {
+    "tool": "built-in image_gen",
+    "references": [
+      "previous-crew.webp",
+      "assets/images/game-ready/artiljerija/partizanska-posada-death-sprites.webp",
+      "assets/images/game-ready/artiljerija/italijanska-posada-death-sprites.webp",
+      "assets/images/armies/partizani/artiljerija/posada-01.png",
+      "assets/images/armies/talijani/artiljerija/bacac-posada-01.png"
+    ],
+    "prompt": "Redraw this exact side-view WWII mortar crew art for a 2D pixel game. First reference is the Italian (top) and Yugoslav partisan (bottom) mortar crew with their three poses and their uniforms. Next two references show the six-frame non-graphic fall motion in the game, partisan then Italian. Last two small references are the authoritative original in-game art style: simple clean volume clusters with few levels, crisp dark selective outlines, solid blocks of muted earthy color, realistically small adult heads, few finely placed seam and equipment details. Match the originals' restrained 2D pixel art and hand-drawn colors, no painterly materials, glowing highlights, photo texture or grain. Preserve these existing characters, not new clothing: Italian muted grey-green tunic and trousers, olive gray rounded helmet, khaki gaiters, dark boots; partisan folded olive cap with subtle red pin, olive jacket over light undershirt, dark brown trousers, khaki gaiters, dark boots. They face RIGHT in strict flat side view. Same natural body proportions and scale for every pose. EXACTLY 6 COLUMNS × 3 ROWS of equal cells in a wide landscape arrangement, 18 independent full silhouettes, sufficiently small to all fit with generous transparent gaps and at least 180 freshly drawn pixels of height for each standing crewman. Top row columns 1–3 show the Italian; columns 4–6 show the partisan, both in exact same order: (1) standing holding shell upright in one hand, (2) leaning forward reaching at a similar height to drop shell, (3) kneeling on one knee holding shell. Second row all six cells show Italian falling right: tall kneeling upright, flinch forward, drop shell and bend, catch himself with right hand, collapse onto side, lie still on his side/stomach with limp arm. Third row same six motions for the partisan in his own clothing. Fall must read clearly at a glance, recoverable clear margins on every side. No wounds or blood, no mortar prop, extra weapons, ground, shadows, captions or divider lines. Genuine transparent background. Keep the standing and working positions faithful to first sheet, use the other sheets only as movement guides.",
+    "source": "crew-redraw.png",
+    "sourceSha256": "e977a37b0be915853c737001ec8eb57a16d5a73dcdc96cb95afa156d9f39bcf3",
+    "preparation": "prepare_crew.py",
+    "file": "posada-sprites.webp",
+    "sha256": "2cfc90007d729a68ba11b33a87fe950fba89fdb2999b4affaff15fd3872b97fc",
+    "frame": [
+      240,
+      212
+    ],
+    "gutter": 4,
+    "anchor": [
+      110,
+      196
+    ],
+    "standingPixels": 180,
+    "pixelsPerMetre": 100,
+    "rows": [
+      [
+        "italian idle",
+        "italian attack",
+        "italian load",
+        "partisan idle",
+        "partisan attack",
+        "partisan load"
+      ],
+      "italian falling (6 frames)",
+      "partisan falling (6 frames)"
+    ]
   },
   "sourceSha256": {
     "kneeling.png": "2e23b82bbc98e73476162280568f46caf6b6a15d59d91578b387f154b97451fa",

@@ -48,20 +48,21 @@ test('a message waits behind the pause menu and is still there after continuing'
 })
 
 test('an older message timer does not remove a newer message', t => {
-  t.mock.timers.enable({ apis: ['setTimeout'] })
   installFakeFrames()
   const scene = createScene()
+  t.after(() => scene.end())
   scene.start()
+  // a message lasts three seconds of the game
+  const play = seconds => scene.session.presentationClock.advance(seconds)
 
   scene.ui.showMessage('first')
-  t.mock.timers.tick(2000)
+  play(2)
   scene.ui.showMessage('second')
-  t.mock.timers.tick(1000)
+  play(1)
 
   assert.match(message().textContent, /second/)
-  t.mock.timers.tick(2000)
+  play(2)
   assert.equal(message().textContent.trim(), '')
-  scene.end()
 })
 
 test('the message element goes away with the game', () => {

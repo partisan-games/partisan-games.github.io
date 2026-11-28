@@ -1,3 +1,4 @@
+import { clamp } from '/core/utils.js'
 import { AnimationClip, Group, LatheGeometry, Mesh, MeshStandardMaterial, Quaternion, Vector2, Vector3 } from 'three'
 import { model as worker } from './Worker.js'
 
@@ -6,7 +7,6 @@ const animDict = { ...worker.animDict, attack: pipeSwingName }
 // Both FBXs use the same Mixamo rig and bind axes.
 export const pipeSwingModel = { ...worker, animDict }
 
-const clamp = value => Math.max(0, Math.min(value, 1))
 const smooth = value => value * value * (3 - 2 * value)
 
 /** Ease the recorded swing into the pose used when the worker holds the pipe. */

@@ -1,4 +1,4 @@
-import { canvas2d } from '/core/io/canvas2d.js'
+import { viewport } from '/core/io/canvas2d.js'
 import Scene2D from '/core/Scene2D.js'
 import BattleBackground, { battlefields } from './BattleBackground.js'
 import { healthBar } from '/ui/components.js'
@@ -10,8 +10,7 @@ import TankSprite from '/core/actor/vehicles/TankSprite.js'
 import TankKeys from '/core/gameplay/controllers/TankKeys.js'
 import TankAI from '/core/gameplay/controllers/TankAI.js'
 import { sideProjection } from '/core/actor/projection.js'
-import vehicleArt from '/core/actor/vehicleArt.js'
-import { germanTank, m15, stug } from '/core/actor/tankLooks.js'
+import { partisanTank, germanTank, m15, stug } from '/core/actor/tankLooks.js'
 import { modelPerformance } from '/core/gameplay/modelPerformance.js'
 import { keyboard } from '/core/io/Keyboard.js'
 import { leftPlayerKeys, rightPlayerKeys } from '/core/io/keys.js'
@@ -21,7 +20,7 @@ import { texts } from '/scenes/texts.js'
 
 const text = texts.tenkici
 
-const groundLevel = canvas2d.height * 0.8
+const groundLevel = viewport.height * 0.8
 /** The battlefield is this many metres wide, whatever the screen, so the tanks keep their size to it. */
 export const fieldLength = 74.8
 /**
@@ -66,7 +65,7 @@ export default class TenkiciScene extends Scene2D {
     this.tenk.targets.push(this.tenk2)
     this.tenk2.targets.push(this.tenk)
     const view = (body, art, barrel, facing) => new TankSprite(body, { art, facing, barrel, projection: this.projection })
-    this.tenkView = view(this.tenk, vehicleArt.partisanTank, { src: 'game-ready/tenkovi/partizanski-tenk-cev-pixel.webp' })
+    this.tenkView = view(this.tenk, partisanTank.art, partisanTank.barrel)
     this.tenk2View = view(this.tenk2, enemy.art, enemy.barrel, enemy.facing)
     this.add(this.tenk, this.tenkView, this.tenk2, this.tenk2View)
     this.controllers.splice(0, this.controllers.length,

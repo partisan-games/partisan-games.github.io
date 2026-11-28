@@ -1,3 +1,7 @@
+import spriteArt from './spriteArt.js'
+
+const { rifleman } = spriteArt
+
 // Measurements of the art, kept by hand.
 export const actorArt = {
   'rboot': {
@@ -818,18 +822,18 @@ export const actorArt = {
   },
   'partisan-runner': {
     'src': 'game-ready/vojnici/partisan-runner-sprites.webp',
-    'width': 160,
-    'height': 144,
+    'width': 300,
+    'height': 222,
     'gutter': 4,
     'anchor': {
-      'x': 80.0,
-      'y': 140
+      'x': 150,
+      'y': 200
     },
     'bounds': [
-      45,
-      59,
-      120,
-      140
+      67,
+      20,
+      233,
+      200
     ],
     'facing': 1,
     'clips': {
@@ -858,7 +862,8 @@ export const actorArt = {
         'loop': true
       },
       'attack': {
-        'row': 2,
+        'row': 0,
+        'frameColumns': [4, 5, 6, 7],
         'ms': [
           100.0,
           100.0,
@@ -868,7 +873,7 @@ export const actorArt = {
         'loop': false
       },
       'hit': {
-        'row': 3,
+        'row': 2,
         'ms': [
           80.0,
           80.0,
@@ -878,7 +883,8 @@ export const actorArt = {
         'loop': false
       },
       'dead': {
-        'row': 4,
+        'row': 2,
+        'frameColumns': [4, 5, 6, 7],
         'ms': [
           200.0,
           200.0,
@@ -892,8 +898,8 @@ export const actorArt = {
       'animation': 'attack',
       'frame': 0,
       'point': [
-        119,
-        78
+        231,
+        59
       ],
       'eventTime': 0
     }
@@ -1121,23 +1127,15 @@ export const actorArt = {
     }
   },
   'rifleman-hit': {
-    'src': 'game-ready/vojnici/rifleman-hit-sprites.webp',
-    'width': 136,
-    'height': 136,
-    'anchor': {
-      'x': 68.0,
-      'y': 132
-    },
-    'bounds': [
-      36,
-      35,
-      101,
-      132
-    ],
+    'src': rifleman.src,
+    ...rifleman.frame,
+    'gutter': rifleman.gutter,
+    'anchor': rifleman.anchor,
+    'bounds': rifleman.body,
     'facing': 1,
     'clips': {
       'hit': {
-        'row': 0,
+        'row': 4,
         'ms': [
           80.0,
           80.0,
@@ -1147,16 +1145,8 @@ export const actorArt = {
         'loop': false
       }
     },
-    'referenceSize': [
-      128,
-      128
-    ],
-    'referenceBounds': [
-      40,
-      23,
-      107,
-      120
-    ]
+    'referenceSize': [rifleman.frame.width, rifleman.frame.height],
+    'referenceBounds': rifleman.body
   },
   'assault-hit': {
     'src': 'game-ready/vojnici/assault-hit-sprites.webp',

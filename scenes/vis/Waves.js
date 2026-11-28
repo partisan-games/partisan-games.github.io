@@ -1,11 +1,11 @@
-import canvas2d from '/core/io/canvas2d.js'
+import { viewport } from '/core/io/canvas2d.js'
 import PathFlight from '/core/gameplay/controllers/PathFlight.js'
 import Gunner from '/core/gameplay/controllers/Gunner.js'
 import AttackPlane, { attackPlaneKinds } from '/core/gameplay/bodies/aircraft/AttackPlane.js'
 import AttackPlaneSprite, { attackPlaneImages } from '/core/actor/aircraft/AttackPlaneSprite.js'
 import { formationMembers } from './formations.js'
 import { paths } from './paths.js'
-import { settings } from './settings.js'
+import { arena, settings } from './settings.js'
 import { enemyAircraftSize } from '/core/actor/aircraft/fighterBomberPlanes.js'
 
 /** Seconds before the boss flies away, and seconds a shot down plane falls before it is gone. */
@@ -18,8 +18,10 @@ const pick = list => list[Math.floor(Math.random() * list.length)]
 
 /** Where a plane of a wave is t seconds into its flight, in pixels, shifted across its path for its place. */
 const route = ({ path = 'straight', x = Math.random(), y = .1, side = 'left', across = 0, speed }) => t => {
-  const position = paths[path].position(t, { x, y, side, speed, width: canvas2d.width, height: canvas2d.height })
+  const position = paths[path].position(t, { x, y, side, speed, width: arena.width, height: arena.height })
   position[paths[path].across] += across
+  position.x += arena.left
+  position.y += arena.top
   return position
 }
 
@@ -120,9 +122,9 @@ export default class Waves {
     const { body } = plane
     if (body.dead) return body.stateTime >= fall.seconds
     const { x, y } = this.projection.point(body)
-    const onScreen = x >= 0 && x <= canvas2d.width && y >= 0 && y <= canvas2d.height
+    const onScreen = x >= 0 && x <= viewport.width && y >= 0 && y <= viewport.height
     if (onScreen) plane.entered = true
-    return plane.entered && (x < -outside || x > canvas2d.width + outside || y < -outside || y > canvas2d.height + outside)
+    return plane.entered && (x < -outside || x > viewport.width + outside || y < -outside || y > viewport.height + outside)
   }
 
   removeGone() {
