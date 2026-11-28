@@ -14,7 +14,6 @@ import FlagBearerSprite from '/core/actor/soldiers/FlagBearerSprite.js'
 import { healthBar } from '/ui/components.js'
 import { mainMenuButton } from '/ui/UI.js'
 import { currentStyleClasses } from '/ui/styles.js'
-import { keyboard } from '/core/io/Keyboard.js'
 import { keys, leftPlayerKeys, rightPlayerKeys } from '/core/io/keys.js'
 import Controls from '/ui/Controls.js'
 import Turns from './Turns.js'
@@ -38,8 +37,10 @@ const text = texts.ustanak
  * a wider or taller one with more of the land and sky round it, so the duel is alike on each (owner, 2026-11-28); a
  * window 1920 px wide shows it as before, at its natural size. Its far edge is `ground` of what the screen shows down
  * from the top, the line the wheels and the feet stand on `floor` pixels lower, and the planes fly at `planes` of it.
+ * On a phone the sides stand closer, on a field 36 m wide, so they are drawn bigger (owner, 2026-11-28).
  */
 const field = { width: 1920, height: 400, ground: .75, floor: 34.875, planes: [.4, .2] }
+const phoneField = { ...field, width: 1440 }
 /**
  * The chance each second that a plane waiting past the left edge flies over: rarely, yet they still come, each about
  * once in two and a half minutes, so one of the two a little more than once a minute (owner, 2026-11-27). The second waits there from the start; the first
@@ -73,7 +74,7 @@ const secondPlayerControls = {
 export default class UstanakScene extends Scene2D {
   constructor() {
     super({ controlKeys: { W: 'up', S: 'down', Space: 'shoot' }, customStartScreen, reportText: text.report, showControls: true,
-      view: field })
+      view: field, phoneView: phoneField })
   }
 
   init() {
@@ -90,16 +91,17 @@ export default class UstanakScene extends Scene2D {
     this.wind = new Wind()
     this.windEffects = new WindEffects(this.wind)
     // Craters stop 8 px above the bottom of the screen, so the layer never opens to nothing.
+    this.field = viewport.onPhone ? phoneField : field
     /** The field's left edge on the screen, and its far edge and floor, in pixels. */
-    this.fieldLeft = (viewport.width - field.width) / 2
+    this.fieldLeft = (viewport.width - this.field.width) / 2
     const groundLevel = viewport.height * field.ground
     this.floorY = groundLevel + field.floor
     this.terrain = new Terrain({ floorY: this.floorY, width: viewport.width, bottom: viewport.height - 8, hill: {
-      middle: viewport.width / 2, width: field.width * hill.width, height: hill.height * pxPerMeter } })
+      middle: viewport.width / 2, width: this.field.width * hill.width, height: hill.height * pxPerMeter } })
     this.projection = sideProjection({ pxPerMeter, groundY: this.floorY })
     this.battlefield = new Battlefield({ canvas: this.canvas, groundY: groundLevel, wind: this.wind, terrain: this.terrain })
     this.audioChildren = [this.wind, this.battlefield]
-    this.bunker = new Bunker({ x: this.fieldLeft + field.width * .75, smoky: true, z: 1, imageFilter: landscapeFilter })
+    this.bunker = new Bunker({ x: this.fieldLeft + this.field.width * .75, smoky: true, z: 1, imageFilter: landscapeFilter })
     this.bunker.onload = () => this.bunker.placeOnGround(groundLevel + 20)
     const avion = new Airplane({ src: italianAirplanePictures.fiat, y: viewport.height * field.planes[0], scale: .85, speed: -240,
       x: viewport.width + 240 * randomInRange(...firstPass), probability: airplaneChance })
@@ -118,7 +120,7 @@ export default class UstanakScene extends Scene2D {
 
   /** `metres` from the left edge of the field for the partisans (side 0), from the right for the Italians. */
   placeOf(side, metres) {
-    const edge = side === 0 ? this.fieldLeft : this.fieldLeft + field.width
+    const edge = side === 0 ? this.fieldLeft : this.fieldLeft + this.field.width
     return edge / pxPerMeter + (side === 0 ? metres : -metres)
   }
 
@@ -166,7 +168,7 @@ export default class UstanakScene extends Scene2D {
   }
 
   bindKeys() {
-    this.cannonKeys = this.guns.map((gun, side) => new CannonKeys(gun, { keyboard, keys: this.keysOf(side) }))
+    this.cannonKeys = this.guns.map((gun, side) => new CannonKeys(gun, { keyboard: this.keyboard, keys: this.keysOf(side) }))
   }
 
   /** The house is scenery, never a shell target; only a nearby explosion ruins it. A burst in the air digs nothing. */
@@ -209,7 +211,7 @@ export default class UstanakScene extends Scene2D {
   start() {
     this.battlefield.startRound()
     super.start()
-    this.turns.waitForRelease = keyboard.isDown(leftPlayerKeys.shoot)
+    this.turns.waitForRelease = this.keyboard.isDown(leftPlayerKeys.shoot)
     // the report has told where the match begins, so the opening message is only the turn and how to play
     this.announceTurn()
   }
@@ -262,7 +264,7 @@ export default class UstanakScene extends Scene2D {
 
   handleInput(dt) {
     if (this.ui.outro || this.session.state !== 'running') return
-    if (keyboard.isDown(keys.pause)) {
+    if (this.keyboard.isDown(keys.pause)) {
       this.pause()
       return
     }
@@ -271,7 +273,7 @@ export default class UstanakScene extends Scene2D {
       for (const side of this.vsComputer ? [0] : [0, 1]) this.aim(side, dt)
       return
     }
-    if (this.turns.waitForRelease && !keyboard.isDown(leftPlayerKeys.shoot))
+    if (this.turns.waitForRelease && !this.keyboard.isDown(leftPlayerKeys.shoot))
       this.turns.waitForRelease = false
     if (this.turns.phase !== 'aim' || (this.vsComputer && this.turns.active === 1)) return
     if (this.turns.waitForRelease) return
@@ -281,7 +283,7 @@ export default class UstanakScene extends Scene2D {
   /** A player aims and fires the piece of `side`; its crew loads while fire is held and stands by when it is let go. */
   aim(side, dt) {
     const crew = this.crews[side]
-    if (crew.state !== 'attack') crew.setState(keyboard.isDown(this.keysOf(side).shoot) ? 'load' : 'idle')
+    if (crew.state !== 'attack') crew.setState(this.keyboard.isDown(this.keysOf(side).shoot) ? 'load' : 'idle')
     this.cannonKeys[side].handleInput(dt)
   }
 
@@ -341,7 +343,7 @@ export default class UstanakScene extends Scene2D {
     this.announcingTurn = false
     this.ui.message = ''
     this.ui.messageElement.replaceChildren()
-    keyboard.reset()
+    this.keyboard.reset()
     for (const gun of this.guns)
       gun.shells.projectiles.forEach(shell => shell.setState('idle'))
     if (this.score[winner] === 2) {
@@ -371,7 +373,7 @@ export default class UstanakScene extends Scene2D {
     this.ui.sounds.forEach(sound => sound.stop())
     this.remove(...this.roundObjects)
     this.turnNotice?.dispose()
-    keyboard.reset()
+    this.keyboard.reset()
     this.round++
     this.wind.nextRound()
     this.terrain.reset()

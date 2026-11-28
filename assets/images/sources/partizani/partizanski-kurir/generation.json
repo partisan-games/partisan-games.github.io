@@ -1,0 +1,111 @@
+{
+  "tool": "OpenAI ImageGen",
+  "source": "poses.png",
+  "prompt": "Draw a clean transparent 2D pixel-art animation sheet for this SAME original historical game rifleman in FIRST reference, 1024x1792px, EXACTLY4 columns x7 rows of invisible256x256 cells,28 complete poses. Preserve FIRST reference soldier identity and uniform: plain olive-gray tunic and trousers, dark boots, olive brimless sidecap with NO red star, brown waist belt/pouches and canvas satchel, clean-shaven slim adult face with dark hair. SAME long wooden-stock bolt-action rifle, not submachinegun. SECOND reference guides approved hand-drawn pixel style only: restrained few flat colors, selective dark contours, adult normal small head, natural proportions. Do not copy second character's weapon or uniform. Improve real detail at native resolution, no chunky enlarged pixels or photo painting. Strict SIDE PROFILE facing SCREEN RIGHT. Standing man helmet/cap to soles about210-220px; same physical SCALE in EVERY frame. A low knees-bent crouched aiming stance is about190-200px tall (NOT kneeling). Boots/fallen body share consistent ground baseline. Plenty of clear margin in every cell. ROW1 four subtle idle breathing frames in low knees-bent crouch, both feet planted, rifle shouldered aimed horizontally RIGHT, stable face/feet, no jitter. ROW2 four tiny firing recoil frames from SAME low crouch with level rifle aimed RIGHT, stable legs, natural subtle shoulder recoil. ROW3 four continuous fatal fall poses from low crouch, modest dark-crimson bullet wound on tunic, knees buckle, sink, settling on side, final lying DEAD on SIDE with relaxed limbs and eyes closed, permanent visible crimson stain on tunic and small smear at chest, not sleeping, no gore. ROW4 four relaxed upright standing idle poses, rifle held vertically over shoulder with wooden butt below, stable boots and head, subtle breathing. ROW5 four consecutive upright WALK poses moving RIGHT with rifle over shoulder: left contact, passing, right contact, passing, realistic alternating feet. ROW6 four firing recoil poses in low crouch with rifle aimed diagonally UP and RIGHT at sky at roughly45degrees, both hands hold rifle normally, same crouching legs as ROW1. ROW7 four nonfatal hit reaction poses from low crouch with rifle: small dark-red tunic stain, flinch, recoil, recover. No detached limbs. Keep gun and whole man inside EACH cell even in broad final fall. SAME face, hair, sidecap, uniform and weapon in all28poses. NO muzzleflashes, NO smoke, NO bullets, NO explosions because game adds those. No flag or red star, no insignia invention, no terrain or floor shadows, no backdrop, no labels/grid/text. Real alpha transparent background.",
+  "references": [
+    {
+      "file": "original.webp",
+      "role": "Accepted assault rifleman identity, uniform, cap and rifle",
+      "originalProjectPath": "assets/images/game-ready/vojnici/partizanski-kurir-sprites.webp"
+    },
+    {
+      "file": "assets/images/game-ready/vojnici/nemacki-strelac-sprites.webp",
+      "role": "Approved drawing style only"
+    }
+  ],
+  "woundEdit": {
+    "file": "wounded.png",
+    "prompt": "Edit ONLY the THIRD ROW of this exact transparent 4-column x7-row pixel art sprite sheet. Keep every other row absolutely unchanged and retain exact native resolution, grid positions, silhouettes, original drawing style, face and cap sizes, palette, weapons and poses. Third row contains four death fall poses of the same rifleman: in EACH of these FOUR cells add a clearly visible dark crimson bullet wound/blood stain on the tunic chest or side. The stain must persist through the collapse and be clearly visible ON THE CLOTHING in the LAST side-lying DEAD pose at the far right of the third row, with a small dark crimson smear beside the chest and hand on ground. Non-graphic, NO gore, no anatomy detail. Final figure's limbs remain relaxed and unchanged, same head/face/cap/rifle, no new limbs. Mark him as killed, not peacefully sleeping. Do not alter anything else. Do not add flashes or smoke. First two rows and last FOUR rows UNCHANGED. Keep exact4x7 sheet composition, full transparent alpha background, same output size.",
+    "use": "Only death row 2; all other rows use the initial drawing."
+  },
+  "output": "assets/images/game-ready/vojnici/partizanski-kurir-sprites.webp",
+  "prepare": "python -B assets/images/sources/partizani/partizanski-kurir/prepare.py",
+  "cell": [
+    288,
+    256
+  ],
+  "gutter": 4,
+  "columns": 4,
+  "rows": [
+    "crouched-aim-idle",
+    "level-fire",
+    "death",
+    "upright-rest",
+    "walk",
+    "raised-fire",
+    "hit"
+  ],
+  "sourceSize": [
+    948,
+    1659
+  ],
+  "deathSourceColumnEdges": [
+    0,
+    237,
+    465,
+    680,
+    948
+  ],
+  "anchor": [
+    150,
+    244
+  ],
+  "bodyReferenceBounds": [
+    50,
+    70,
+    250,
+    244
+  ],
+  "standingCapToSolePixels": 189,
+  "alphaThreshold": 160,
+  "resizing": "None. Every action retains its native scale; reference body bounds preserve the existing physical body.",
+  "idleSelection": {
+    "crouched": [
+      0,
+      3,
+      0,
+      3
+    ],
+    "upright": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  "strideMetres": 0.776,
+  "displayStandingPixels": [
+    55,
+    72,
+    180
+  ],
+  "muzzle": {
+    "level": [
+      247,
+      141
+    ],
+    "raised": [
+      222,
+      62
+    ],
+    "raisedAngle": -0.7853981633974483
+  },
+  "blood": "Persistent dark crimson chest wound in all hit and fall frames, including the last relaxed fallen pose.",
+  "effects": "Separate engine muzzle flash and projectile origins share the measured muzzle in both directions.",
+  "sha256": {
+    "original.webp": "b3f885e1f01ea1b98fd0e8452db6f6b4bc2e40a71086c09a3b8c98285ab35096",
+    "poses.png": "30bd578676c5cd337754fd07719deed6487e02b736b2a615c306c9630055d0a9",
+    "wounded.png": "c1021994d250795aa4b39797da475fd8f4019cf58a31459d9c97b87838729a89",
+    "prepare.py": "e7958412b6ec0cfd06285f82225d3182474dbe558d72218bafd7a633981d4cc8",
+    "nemacki-strelac-sprites.webp": "79d965b0c826e25b45478152c6b0d3d31b5701c97528f285c70d76bed904a1df",
+    "partizanski-kurir-sprites.webp": "4e401ab226320ef8c86b8bf032db4810108550742b57338e4aed1da5dce08e5e"
+  },
+  "flashWorldWidthMetres": 0.4,
+  "reclassification": {
+    "date": "2026-11-29",
+    "name": "Partizanski kurir",
+    "reason": "Owner reclassified the existing assault character as a partisan courier; no redraw or pixel changes. Original prompts retained as historical provenance, not uniform evidence.",
+    "previousSource": "Historical source folder nemci/nemacki-jurisnik, consolidated into this folder on 2026-11-29.",
+    "sha256": "4e401ab226320ef8c86b8bf032db4810108550742b57338e4aed1da5dce08e5e"
+  }
+}

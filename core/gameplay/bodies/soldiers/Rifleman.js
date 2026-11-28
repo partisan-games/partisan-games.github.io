@@ -18,7 +18,9 @@ export const patrol = { speed: .97, range: 2.6 }
  */
 export const riflemanKinds = {
   soldier: { size: { length: 1.41, height: 1.83, width: .43 }, health: 10, muzzleUp: { ahead: .26, above: 1.06 }, reloadTime: 1.6 },
-  assault: { size: { length: 2.21, height: 1.66, width: .43 }, health: 10, muzzleUp: { ahead: .66, above: 1 } },
+  courier: { size: { length: 2.21, height: 1.66, width: .43 }, health: 10,
+    muzzleLevel: { ahead: 0.9254022988505747, above: 0.1526436781609195 },
+    muzzleUp: { ahead: 0.6868965517241379, above: 0.9063218390804598 } },
 }
 
 const stand = soldier => {
@@ -107,8 +109,9 @@ export default class Rifleman extends Body {
   }
 
   get muzzle() {
-    if (!this.raised) return { x: this.x, y: this.y, z: this.z }
-    const { ahead, above } = this.kind.muzzleUp
+    const point = this.raised ? this.kind.muzzleUp : this.kind.muzzleLevel
+    if (!point) return { x: this.x, y: this.y, z: this.z }
+    const { ahead, above } = point
     return { x: this.x + this.forward * ahead, y: this.y + above, z: this.z }
   }
 

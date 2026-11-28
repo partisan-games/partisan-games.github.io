@@ -99,7 +99,6 @@ const pxPerMeter = scales.side
 
 export const soldiers = [
   { id: 'strelac', name: 'Nemački strelac', game, pxPerMeter, way: -1, block: riflemanModule, create: soldier('soldier') },
-  { id: 'jurisnik', name: 'Nemački jurišnik', game, pxPerMeter, way: -1, block: riflemanModule, create: soldier('assault') },
 ]
 
 export const vehicles = [

@@ -229,9 +229,7 @@ export default class OtpisaniScene extends Scene2D {
 
   updateTank(dt) {
     if (this.tank) {
-      const { x, width, direction, destroyed } = this.tank
-      const passed = direction > 0 ? x - width / 2 > this.cameraX + this.width : x + width / 2 < this.cameraX
-      if (passed || (destroyed && x + width / 2 < this.cameraX)) {
+      if (this.tank.gone) {
         this.remove(this.tank)
         this.tank = null
       }
@@ -245,7 +243,6 @@ export default class OtpisaniScene extends Scene2D {
     const { vehicle } = this.stage
     const tank = vehicle === 'tank' ? new CrossingTank({ ...place, onShot: damage => this.health.damage(damage) })
       : new CrossingArmoredCar({ kind: vehicle, ...place, onShot: damage => this.health.damage(damage) })
-    tank.x -= place.direction * tank.width / 2
     this.tank = tank
     this.tankSpawned = true
     this.add(tank)
@@ -280,7 +277,6 @@ export default class OtpisaniScene extends Scene2D {
     const place = this.crossingFrom(-this.germanDirection)
     if (!place) return
     const tank = new ReliefTank({ ...place, onShot: () => this.reliefShot() })
-    tank.x -= place.direction * tank.width / 2
     this.relief = tank
     this.reliefSent = true
     this.add(tank)

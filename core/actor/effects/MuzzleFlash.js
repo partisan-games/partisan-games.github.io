@@ -5,16 +5,17 @@ import spriteArt from '/core/actor/spriteArt.js'
 
 const art = spriteArt['muzzle-flash']
 const duration = art.clips.fire.seconds
-const scale = .75
 
 /** One flash anchored at the gun's muzzle; World advances it once with its owning gun. */
 export default class MuzzleFlash extends Sprite {
-  constructor(camera) {
+  constructor(camera, { width = art.frame.width * .75 } = {}) {
+    const scale = width / art.frame.width
     super(art.src, {
       names: ['fire'], frameCount: art.columns, defaultAnimation: 'fire', animationTime: duration,
       width: art.frame.width * scale, height: art.frame.height * scale, z: -1,
     })
     this.camera = camera
+    this.pixelScale = scale
     this.age = 0
     this.hide()
   }
@@ -42,6 +43,7 @@ export default class MuzzleFlash extends Sprite {
   render() {
     if (!this.shown || !this.animation) return
     const { width, height } = art.frame
+    const scale = this.pixelScale
     const frame = Math.min(art.columns - 1, Math.floor(this.age / duration * art.columns))
     ctx.save()
     ctx.translate(this.x, this.y)

@@ -3,6 +3,7 @@ import BulletSprite from '/core/actor/projectiles/BulletSprite.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import ArtClip from '/core/actor/ArtClip.js'
 import { riflemanReload } from '/core/actor/actionArt.js'
+import MuzzleFlash from '/core/actor/effects/MuzzleFlash.js'
 
 /** The clip of each state; firing has its own clips, level and raised. */
 const clips = { idle: 'rest', move: 'walk', dead: 'death' }
@@ -19,6 +20,11 @@ export default class RiflemanSprite extends AtlasSprite {
     this.shotsSeen = body.shotsFired
     /** Seconds since the last shot; before the first, the rifle is held at aim. */
     this.sinceShot = Infinity
+    this.walked = 0
+    if (art.clips.fire.muzzle) {
+      this.flash = new MuzzleFlash(camera ?? { cameraX: 0, cameraY: 0 }, { width: projection.length(.4) })
+      this.children.push(this.flash)
+    }
     if (body.kind.reloadTime) {
       this.reloadArt = new ArtClip(riflemanReload)
       this.children.push(this.reloadArt)
@@ -28,12 +34,18 @@ export default class RiflemanSprite extends AtlasSprite {
   update(dt) {
     super.update(dt)
     const { body } = this
+    if (body.state === 'move') this.walked += Math.abs(body.vx) * dt
     this.sinceShot += dt
     if (body.shotsFired > this.shotsSeen) {
       this.sinceShot = 0
       this.shotSound.play()
+      if (this.flash) {
+        const angle = this.art.clips[body.raised ? 'fireUp' : 'fire'].muzzle.angle ?? 0
+        this.flash.start(this.projection.point(body.muzzle), body.forward > 0 ? angle : Math.PI - angle)
+      }
     }
     this.shotsSeen = body.shotsFired
+    if (body.dead || body.state !== 'attack') this.flash?.hide()
     if (body.state === 'attack') {
       this.clip = body.raised ? 'fireUp' : 'fire'
       this.clipTime = this.sinceShot
@@ -42,7 +54,8 @@ export default class RiflemanSprite extends AtlasSprite {
       this.clipTime = 0
     } else {
       this.clip = clips[body.state]
-      this.clipTime = body.stateTime
+      this.clipTime = body.state === 'move' && this.art.stride
+        ? this.walked / this.art.stride * this.art.clips.walk.seconds : body.stateTime
     }
     this.syncViews(body.bullets.projectiles, bullet => new BulletSprite(bullet, this.projection))
   }

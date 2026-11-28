@@ -1,4 +1,4 @@
-import { keyboard } from './io/Keyboard.js'
+import Keyboard from './io/Keyboard.js'
 import { keys } from './io/keys.js'
 import GameLoop from './GameLoop.js'
 import UI from '../ui/UI.js'
@@ -26,6 +26,9 @@ export default class Scene {
       ...disableEvents ? {} : { onStart: () => this.play(), onContinue: () => this.unpause() },
     })
     this.world = new World()
+    /** The keys held in this game, for the pause and for games whose players share the keyboard; it ends with the game. */
+    this.keyboard = new Keyboard()
+    this.session.scope.add(() => this.keyboard.end())
     this.sceneAudio = new SceneAudio()
     this.audioChildren = []
 
@@ -216,7 +219,7 @@ export default class Scene {
     if (this.ui.outro) return
 
     // A decorative scene has no pause screen the player could leave with Continue.
-    if (!this.disableEvents && keyboard.isDown(keys.pause)) this.pause()
+    if (!this.disableEvents && this.keyboard.isDown(keys.pause)) this.pause()
 
     if (this.session.state !== 'running' || this.ui.screen) return
     this.world.handleInput(dt)

@@ -1,9 +1,9 @@
-import { inSightAcross } from '/core/actor/worldView.js'
+import CrossingVehicle from '/core/actor/vehicles/CrossingVehicle.js'
+import VehicleGun from '/core/gameplay/VehicleGun.js'
 import AdvanceSprite, { advanceHeight } from '/core/actor/AdvanceSprite.js'
 import art from '/core/actor/advanceArt.js'
 import MuzzleFlash from '/core/actor/effects/MuzzleFlash.js'
 import Sound from '/core/io/audio/SoundSource.js'
-import VehicleGun from './VehicleGun.js'
 
 /** Metres a second: slow enough that a grenade thrown at it lands on it, unless at its very tail (owner, 2026-11-27). */
 const speed = 4
@@ -16,30 +16,20 @@ const muzzle = { x: 401, y: 149 }
 /** A shell every few seconds while it is in sight, each a tenth of the player's health. */
 const gun = { interval: 3.5, damage: 10 }
 
-export default class CrossingTank {
-  /** `camera` (`cameraX`, `width`) tells when it is in sight to fire; `onShot(damage)` is each of its hits. */
-  constructor({ x, feet, pixelsPerMeter, direction, camera, onShot = () => {} }) {
-    this.sprite = new AdvanceSprite('tank')
-    this.flash = new MuzzleFlash(camera)
-    this.children = [...this.sprite.children, this.flash]
-    this.gun = new VehicleGun(gun)
+/** A Panzer III crossing the street, two grenades from a wreck; its commander looks out of the hatch. */
+export default class CrossingTank extends CrossingVehicle {
+  /** As a `CrossingVehicle`; `onShot(damage)` is each of its hits. */
+  constructor({ onShot = () => {}, ...place }) {
+    const sprite = new AdvanceSprite('tank')
+    super({ ...place, speed, length: sprite.worldWidth, armor: 2, gun: new VehicleGun(gun) })
+    this.sprite = sprite
+    this.flash = new MuzzleFlash(place.camera)
+    this.children = [...sprite.children, this.flash]
     this.shotSound = new Sound('cannon-shot.mp3', { profile: 'cannon', spatial: { getPosition: () => this.muzzle } })
     this.sounds = [this.shotSound]
-    Object.assign(this, { camera, onShot })
-    this.x = x
-    this.feet = feet
-    this.pixelsPerMeter = pixelsPerMeter
-    this.direction = direction
-    this.width = this.sprite.worldWidth * pixelsPerMeter
-    this.layer = -.5
-    this.travelTime = 0
-    this.armor = 2
+    this.onShot = onShot
     /** Seconds since a bullet hit the commander, or null while he looks out. */
     this.commanderHit = null
-  }
-
-  get destroyed() {
-    return this.armor === 0
   }
 
   /** Where the barrel's tip is on the screen. */
@@ -49,20 +39,18 @@ export default class CrossingTank {
     return { x: this.x + this.direction * (muzzle.x - anchor.x) * scale, y: this.feet + (muzzle.y - anchor.y) * scale }
   }
 
-  /** In sight of the player, wholly or in part. */
-  get inSight() {
-    return inSightAcross(this, this.camera)
+  update(dt) {
+    // a wreck stands still, its last picture held
+    if (this.destroyed) return
+    if (this.commanderHit !== null) this.commanderHit += dt
+    super.update(dt)
   }
 
-  update(dt) {
-    if (this.destroyed) return
-    this.travelTime += dt
-    if (this.commanderHit !== null) this.commanderHit += dt
-    this.x += this.direction * speed * this.pixelsPerMeter * dt
-    if (!this.gun.update(dt, this.inSight)) return
+  fire() {
     this.flash.start(this.muzzle, this.direction > 0 ? 0 : Math.PI)
     this.shotSound.play()
     this.onShot(gun.damage)
+    return true
   }
 
   contains(x, y) {
@@ -94,12 +82,6 @@ export default class CrossingTank {
     const hit = this.sprite.crew.seconds('hit')
     return this.commanderHit < hit ? { crewName: 'hit', crewTime: this.commanderHit }
       : { crewName: 'dead', crewTime: this.commanderHit - hit }
-  }
-
-  blast(x, y) {
-    if (this.destroyed || !this.contains(x, y)) return false
-    this.armor--
-    return true
   }
 
   render(ctx) {

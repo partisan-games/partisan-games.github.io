@@ -314,6 +314,128 @@ test('the runner draws all eight padded frames at the same traveled distances in
   }
 })
 
+test('the detailed partisan gunner shares padded poses, distance-paced steps and the real muzzle', async() => {
+  const { readFile } = await import('node:fs/promises')
+  const { default: PartisanSprite } = await import('/core/actor/soldiers/PartisanSprite.js')
+  const art = actorArt['partisan-lmg']
+  const bytes = await readFile('assets/images/' + art.src)
+  assert.equal(bytes.toString('ascii', 8, 16), 'WEBPVP8L')
+  const dimensions = bytes.readUInt32LE(21)
+  assert.deepEqual([(dimensions & 0x3fff) + 1, (dimensions >>> 14 & 0x3fff) + 1], [1184, 1320])
+  assert.equal(art.bounds[3] - art.bounds[1], 220, 'the drawn standing figure has enough native pixels for the catalogue')
+  assert.equal(art.clips.attack.ms.reduce((sum, ms) => sum + ms, 0), 180, 'all recoil poses fit between shots')
+  for (const yaw of [0, Math.PI]) for (const speed of [3, 1.5]) {
+    const body = new Partisan({ role: 'lmg', y: .9, yaw })
+    const projection = sideProjection({ pxPerMeter: 100, groundY: 300 })
+    const view = new PartisanSprite(body, { projection })
+    loaded(view.sheet, 1184, 1320)
+    const draws = []
+    const paint = { ...ctx, drawImage: (...args) => draws.push(args) }
+    const row = expected => {
+      view.render(paint)
+      assert.equal(draws.at(-1)[2], expected * 264 + 4)
+    }
+    row(0)
+    body.moveSpeed = speed
+    body.setState('move')
+    body.update(.3 / speed)
+    view.update(.3 / speed)
+    row(1)
+    assert.equal(draws.at(-1)[1], 4, 'less than a quarter stride stays in the first step')
+    body.update(.3 / speed)
+    view.update(.3 / speed)
+    row(1)
+    assert.equal(draws.at(-1)[1], 300, 'the same covered distance advances the step at either speed')
+    const firingX = body.x
+    body.setState('attack')
+    assert.equal(body.vx, 0, 'a kneeling gunner stops before his burst')
+    body.update(.01)
+    assert.equal(body.x, firingX, 'he cannot slide while kneeling')
+    body.shoot()
+    view.update(0)
+    for (let frame = 0; frame < 4; frame++) {
+      body.sinceShot = (frame + .5) * .045
+      row(2)
+      assert.equal(draws.at(-1)[1], 4 + frame * 296)
+    }
+    const muzzle = projection.point(body.muzzle), scale = view.height / 220
+    assert.ok(Math.abs(muzzle.x - view.x - (258 - 156) * scale * view.flipY) < 1e-9)
+    assert.ok(Math.abs(muzzle.y - (view.y + view.height / 2 - (244 - 125) * scale)) < 1e-9)
+    body.takeHit(1)
+    view.update(0)
+    row(3)
+    body.takeHit(1000)
+    body.update(2)
+    view.update(2)
+    row(4)
+    assert.equal(draws.at(-1)[1], 892, 'the final fallen pose stays visible')
+    assert.equal(view.flash.visible, false)
+  }
+})
+
+test('the partisan courier retains every pose and both real muzzle origins', async t => {
+  const { readFile } = await import('node:fs/promises')
+  const { riflemanKinds } = await import('/core/gameplay/bodies/soldiers/Rifleman.js')
+  const { default: art } = await import('/core/actor/soldiers/courierArt.js')
+  const bytes = await readFile('assets/images/' + art.src)
+  assert.equal(bytes.toString('ascii', 8, 16), 'WEBPVP8L')
+  const dimensions = bytes.readUInt32LE(21)
+  assert.deepEqual([(dimensions & 0x3fff) + 1, (dimensions >>> 14 & 0x3fff) + 1], [1184, 1848])
+  for (const way of [-1, 1]) {
+    const clock = new GameClock()
+    const body = new Rifleman({ kind: riflemanKinds.courier, y: .83, yaw: way < 0 ? Math.PI : 0, clock, random: () => 0 })
+    const projection = sideProjection({ pxPerMeter: 100, groundY: 300 })
+    const view = new RiflemanSprite(body, { art, projection })
+    const world = new World()
+    world.add(body, view)
+    t.after(() => world.end())
+    loaded(view, 1184, 1848)
+    loaded(view.hitReaction, 1184, 1848)
+    const draws = []
+    const paint = { ...ctx, drawImage: (...args) => draws.push(args) }
+    const row = index => {
+      view.render(paint)
+      assert.equal(draws.at(-1)[2], index * 264 + 4)
+      assert.deepEqual(draws.at(-1).slice(3, 5), [288, 256])
+    }
+    world.update(0)
+    row(3)
+    body.setState('move')
+    body.face(way)
+    world.update(.3)
+    row(4)
+    assert.equal(draws.at(-1)[1], 300, 'the walking frame follows distance')
+    body.setState('attack')
+    for (const raised of [false, true]) {
+      body.raised = raised
+      clock.advance(2.1)
+      world.update(.01)
+      row(raised ? 5 : 1)
+      assert.equal(view.flash.visible, true)
+      assert.equal(view.flash.width, projection.length(.4), 'flash size follows the same world scale as the soldier')
+      const { muzzle } = art.clips[raised ? 'fireUp' : 'fire']
+      const expectedX = view.x + (muzzle.x - 150) * view.artScale * view.flipY
+      const expectedY = view.y + view.height / 2 + (muzzle.y - 244) * view.artScale
+      assert.ok(Math.abs(view.flash.x - expectedX) < 1e-9, 'flash follows the drawn muzzle horizontally')
+      assert.ok(Math.abs(view.flash.y - expectedY) < 1e-9, 'flash follows the drawn muzzle vertically')
+      const from = projection.point(body.muzzle)
+      assert.deepEqual([view.flash.x, view.flash.y], [from.x, from.y])
+    }
+    body.takeHit(1)
+    world.update(0)
+    row(6)
+    body.takeHit(100)
+    world.update(2)
+    row(2)
+    assert.equal(draws.at(-1)[1], 892, 'the last bloody fallen drawing stays')
+    assert.equal(view.flash.visible, false)
+  }
+  const regular = new RiflemanSprite(new Rifleman({ clock: new GameClock() }), {
+    art: spriteArt.rifleman, projection: sideProjection({ pxPerMeter: 100, groundY: 300 }),
+  })
+  assert.equal(regular.flash, undefined, 'existing embedded rifleman effects are retained')
+})
+
 test('a mine can be shot on the continuous path and stays destroyed', () => {
   const mine = new SeaMine({ x: 5, z: 3 })
   assert.ok(mine.hitTime({ x: 0, z: 3 }, { x: 10, z: 3 }) !== null)

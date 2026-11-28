@@ -18,7 +18,12 @@ const states = {
   move: { update: body => {
     body.vx = body.forward * body.moveSpeed
   } },
-  attack: { update: body => body.shoot() },
+  attack: {
+    enter: body => {
+      if (body.role === 'lmg') stop(body)
+    },
+    update: body => body.shoot(),
+  },
   work: { enter: stop },
   dead: { enter: stop },
 }

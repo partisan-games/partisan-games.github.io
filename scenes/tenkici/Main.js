@@ -12,7 +12,6 @@ import TankAI from '/core/gameplay/controllers/TankAI.js'
 import { sideProjection } from '/core/actor/projection.js'
 import { partisanTank, germanTank, m15, stug } from '/core/actor/tankLooks.js'
 import { modelPerformance } from '/core/gameplay/modelPerformance.js'
-import { keyboard } from '/core/io/Keyboard.js'
 import { leftPlayerKeys, rightPlayerKeys } from '/core/io/keys.js'
 import { randomInRange } from '/core/utils.js'
 import customStartScreen from './startScreen.js'
@@ -69,9 +68,9 @@ export default class TenkiciScene extends Scene2D {
     this.tenk2View = view(this.tenk2, enemy.art, enemy.barrel, enemy.facing)
     this.add(this.tenk, this.tenkView, this.tenk2, this.tenk2View)
     this.controllers.splice(0, this.controllers.length,
-      new TankKeys(this.tenk, { keyboard, keys: leftPlayerKeys }),
+      new TankKeys(this.tenk, { keyboard: this.keyboard, keys: leftPlayerKeys }),
       this.mode === 'dva-igraca'
-        ? new TankKeys(this.tenk2, { keyboard, keys: rightPlayerKeys })
+        ? new TankKeys(this.tenk2, { keyboard: this.keyboard, keys: rightPlayerKeys })
         : new TankAI(this.tenk2, { clock, targets: this.tenk2.targets }),
     )
   }
@@ -104,7 +103,7 @@ export default class TenkiciScene extends Scene2D {
     this.mode = mode
     if (mode !== 'dva-igraca') return
     const ai = this.controllers.findIndex(controller => controller.body === this.tenk2)
-    this.controllers.splice(ai, 1, new TankKeys(this.tenk2, { keyboard, keys: rightPlayerKeys }))
+    this.controllers.splice(ai, 1, new TankKeys(this.tenk2, { keyboard: this.keyboard, keys: rightPlayerKeys }))
     this.controls2UI = new Controls({ positionClass: 'bottom-right', controlKeys: tankRightControls,
       canToggle: () => this.ui.canToggleControls() })
   }
@@ -121,7 +120,7 @@ export default class TenkiciScene extends Scene2D {
     this.ui.messageElement.replaceChildren()
     this.roundWinner = winner
     this.score[winner]++
-    keyboard.reset()
+    this.keyboard.reset()
     const result = text.destroyed(this.sideName(1 - winner), this.score.join(' : '))
     if (this.score[winner] === 2) {
       if (winner === 0) this.victory(result)
@@ -148,7 +147,7 @@ export default class TenkiciScene extends Scene2D {
     if (this.roundWinner === null || this.ui.outro || this.session.state !== 'running') return
     this.ui.sounds.forEach(sound => sound.stop())
     this.remove(this.tenk, this.tenkView, this.tenk2, this.tenk2View)
-    keyboard.reset()
+    this.keyboard.reset()
     this.round++
     this.roundWinner = null
     this.setUpRound()

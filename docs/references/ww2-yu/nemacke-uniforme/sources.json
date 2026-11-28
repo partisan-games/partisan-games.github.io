@@ -1,0 +1,1416 @@
+{
+  "title": "Nemačke uniforme WW2 — vizuelna baza za Jugoslaviju",
+  "researched_on": "2026-11-28",
+  "scope": "Obavezna početna referenca za nemački 2D i 3D art; pojedinačna jedinica i primena zahtevaju proveru mesta i datuma.",
+  "images": [
+    {
+      "id": "us-manual-plate-01",
+      "path": "images/us-war-department-1945-plate-01.jpg",
+      "source_page": "https://www.ibiblio.org/hyperwar/Germany/HB/HB-9.html",
+      "download_url": "https://www.ibiblio.org/hyperwar/Germany/HB/img/30-451-09b-1.jpg",
+      "creator": "U.S. War Department",
+      "title": "TM-E 30-451, Handbook on German Military Forces, chapter IX, plate I",
+      "date": "1945-03-15",
+      "license": "Public domain — United States federal government work",
+      "credit": "U.S. War Department, TM-E 30-451 (15 March 1945), plate I; digitization hosted by HyperWar/ibiblio.",
+      "changes": "None; downloaded source bytes preserved.",
+      "use": "Generic wartime uniform identification; not deployment evidence for any Yugoslav battle.",
+      "dimensions": [
+        1493,
+        2081
+      ],
+      "sha256": "4effa205de5447079ca44551dfb3d39f0fe62b2498e44ec79934e9118860dffe",
+      "bytes": 176327,
+      "downloaded_on": "2026-11-28"
+    },
+    {
+      "id": "us-manual-plate-03",
+      "path": "images/us-war-department-1945-plate-03.jpg",
+      "source_page": "https://www.ibiblio.org/hyperwar/Germany/HB/HB-9.html",
+      "download_url": "https://www.ibiblio.org/hyperwar/Germany/HB/img/30-451-09b-3.jpg",
+      "creator": "U.S. War Department",
+      "title": "TM-E 30-451, Handbook on German Military Forces, chapter IX, plate III",
+      "date": "1945-03-15",
+      "license": "Public domain — United States federal government work",
+      "credit": "U.S. War Department, TM-E 30-451 (15 March 1945), plate III; digitization hosted by HyperWar/ibiblio.",
+      "changes": "None; downloaded source bytes preserved.",
+      "use": "Insignia identification according to the labels in the plate; not a generic combination for one soldier.",
+      "dimensions": [
+        1509,
+        2078
+      ],
+      "sha256": "9ab1f37eaff2bee874ce181e299d1f5a1f4f295a6c8a5f09d018663e32680515",
+      "bytes": 192161,
+      "downloaded_on": "2026-11-28"
+    },
+    {
+      "id": "montenegro-1943",
+      "path": "images/montenegro-gebirgsjaeger-1943.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-J14577,_Montenegro,_Gebirgsj%C3%A4ger-Einsatz_gegen_Partisanen.jpg",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Bundesarchiv_Bild_183-J14577%2C_Montenegro%2C_Gebirgsj%C3%A4ger-Einsatz_gegen_Partisanen.jpg",
+      "creator": "Zepke",
+      "date": "1943-06",
+      "archive_id": "Bundesarchiv Bild 183-J14577",
+      "license": "CC BY-SA 3.0 DE",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+      "credit": "Bundesarchiv, Bild 183-J14577 / Zepke / CC-BY-SA 3.0",
+      "changes": "No local changes; Commons-hosted version includes an earlier crop documented on its file page.",
+      "use": "Officer/general uniform reference only. Foreground subject is General Walter Stettner; not a representative uniform for an enlisted mountain infantryman. Monochrome, not color evidence.",
+      "dimensions": [
+        544,
+        792
+      ],
+      "sha256": "6eefa29e4a04a4b22f03008505e1b94bfe3d15f9ffecc60fe362600a5df1906c",
+      "bytes": 60266,
+      "downloaded_on": "2026-11-28",
+      "classification": {
+        "organization": "Heer",
+        "branch": "Gebirgsjäger",
+        "rank_category": "General / visoki oficir",
+        "person": "Walter Stettner",
+        "unit": "Komandni kadar brdskih jedinica; konkretna potjedinica nije utvrđena u ovoj evidenciji"
+      }
+    },
+    {
+      "id": "drvar-1944",
+      "path": "images/drvar-paratroopers-1944.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Nema%C4%8Dki_padobranski_specijalci_u_Drvaru.jpg",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Nema%C4%8Dki_padobranski_specijalci_u_Drvaru.jpg",
+      "creator": "Unknown photographer",
+      "date": "1944-05-25",
+      "date_basis": "Commons file description; no original negative number established here.",
+      "original_source_as_listed": "https://znaci.org/fotogalerija.php",
+      "license": "Public domain according to Commons PD-Yugoslavia declaration on the source page",
+      "credit": "Unknown photographer; znaci.org, via Wikimedia Commons, Nemački padobranski specijalci u Drvaru.",
+      "changes": "None; downloaded source bytes preserved.",
+      "use": "Visual context attributed to Drvar; weaker provenance than an identified archival negative. Does not independently establish precise fabric colors or camouflage pattern.",
+      "dimensions": [
+        1298,
+        950
+      ],
+      "sha256": "c0e95bb621fcd5e95d009ca7b086ce9d35048f4c8241b35742f2dc3a913ac77a",
+      "bytes": 559793,
+      "downloaded_on": "2026-11-28"
+    },
+    {
+      "id": "user-reference-1",
+      "path": "images/korisnik/waffen-ss/totenkopf/podoficir-istocni-front-do-1943.jpg",
+      "source_page": null,
+      "download_url": "https://i.pinimg.com/736x/32/55/df/3255dfcf68a98eeda3110ce5cb2b6ee7.jpg",
+      "source_type": "Korisnikova sekundarna vizuelna referenca; originalna publikacija/proizvod nisu utvrđeni",
+      "provided_by": "Vlasnik projekta",
+      "saved_on": "2026-11-28",
+      "creator": "Ron Volstad — potpis VOLSTAD 97",
+      "license": "Nije utvrđena; sačuvano za istraživanje, nije odobren gotov resurs igre",
+      "changes": "Bez izmena; sačuvani bajtovi korisnikovog izvora",
+      "classification": {
+        "organization": "Waffen-SS",
+        "branch": "Panzergrenadiere / pešadija",
+        "unit": "SS Panzer-Grenadier Division Totenkopf",
+        "role": "Podoficir sa MP40",
+        "depicted_period": "Istočni front, do 1943, prema natpisu ilustracije",
+        "basis": "Natpis ilustracije izričito navodi Totenkopf i SS-Scharführer. Originalna publikacija nije utvrđena.",
+        "confidence": "Identifikovano prema natpisu; nije nezavisno potvrđeno."
+      },
+      "use_limitations": "Divizijske oznake i maskirna navlaka nisu generička Heer uniforma niti dokaz upotrebe u Jugoslaviji.",
+      "dimensions": [
+        645,
+        880
+      ],
+      "bytes": 117976,
+      "sha256": "d6fd1ca70da0b10f656ee2e77d42d6f95efbcf79fc437f4aba9935e5afd2e2bf"
+    },
+    {
+      "id": "user-reference-2",
+      "path": "images/korisnik/heer/mesovite-jedinice/istocni-front-1944-1945.jpg",
+      "source_page": null,
+      "download_url": "https://i.pinimg.com/736x/3a/e7/c3/3ae7c387254e868bd3278f9c6634b877.jpg",
+      "source_type": "Korisnikova sekundarna vizuelna referenca; originalna publikacija/proizvod nisu utvrđeni",
+      "provided_by": "Vlasnik projekta",
+      "saved_on": "2026-11-28",
+      "creator": "Autor nije utvrđen",
+      "license": "Nije utvrđena; sačuvano za istraživanje, nije odobren gotov resurs igre",
+      "changes": "Bez izmena; sačuvani bajtovi korisnikovog izvora",
+      "classification": {
+        "organization": "Heer",
+        "branch": "Feldgendarmerie; Panzerjäger; Panzergrenadiere",
+        "unit": "Nije navedena konkretna formacija",
+        "role": "Tri figure: vojna žandarmerija, protivtenkovski vojnik, oklopni grenadir",
+        "depicted_period": "Istočni front, 1944–45, prema natpisu",
+        "basis": "Natpis razlikuje tri uloge i njihovo godišnje doba. Panzerjäger ovde označava protivtenkovsku ulogu, ne tenkistu.",
+        "confidence": "Rodovi prema natpisu; konkretne jedinice nepoznate."
+      },
+      "use_limitations": "Ne prenositi kasnoratnu ili zimsku odeću na 1941; svaka figura je poseban referentni komplet.",
+      "dimensions": [
+        719,
+        960
+      ],
+      "bytes": 105266,
+      "sha256": "66903cdc5ae357442e44ef44f3991b040c6f1b8fe708e9a4cfeeb37c7624ed80"
+    },
+    {
+      "id": "user-reference-3",
+      "path": "images/korisnik/nepotvrdjena-pripadnost/mitraljesci/mitraljezac-maskirna-navlaka.jpg",
+      "source_page": null,
+      "download_url": "https://i.pinimg.com/736x/8f/49/5a/8f495ad27f74ae9114b46b5ee217a7de.jpg",
+      "source_type": "Korisnikova sekundarna vizuelna referenca; originalna publikacija/proizvod nisu utvrđeni",
+      "provided_by": "Vlasnik projekta",
+      "saved_on": "2026-11-28",
+      "creator": "Potpis izgleda kao Wróbel; atribucija nepotvrđena",
+      "license": "Nije utvrđena; sačuvano za istraživanje, nije odobren gotov resurs igre",
+      "changes": "Bez izmena; sačuvani bajtovi korisnikovog izvora",
+      "classification": {
+        "organization": "Verovatno Waffen-SS; nepotvrđeno",
+        "branch": "Pešadija / mitraljesci",
+        "unit": "Nepoznata",
+        "role": "Mitraljezac sa municijskim redenicima i kutijom municije",
+        "depicted_period": "Datum i ratište nisu navedeni",
+        "basis": "Pripadnost procenjena po tipu maskirne navlake; nema čitljivog natpisa jedinice ni dovoljno jasnih oznaka.",
+        "confidence": "Vizuelna pretpostavka, ne potvrđena jedinica ili uniformni uzorak."
+      },
+      "use_limitations": "Ne nazivati konkretnom SS divizijom; šaru i pripadnost potvrditi pre istorijski specifičnog arta.",
+      "dimensions": [
+        506,
+        735
+      ],
+      "bytes": 56949,
+      "sha256": "84557327dbe112d8528cc6e8843a9797e2762c5a7153634fe036062ff980d364"
+    },
+    {
+      "id": "user-reference-4",
+      "path": "images/korisnik/heer/grossdeutschland/pesadija-zandarmerija-flak-1939-1944.jpg",
+      "source_page": null,
+      "download_url": "https://i.pinimg.com/1200x/e2/82/43/e28243d250ef19f31dcc350a029a9a49.jpg",
+      "source_type": "Korisnikova sekundarna vizuelna referenca; originalna publikacija/proizvod nisu utvrđeni",
+      "provided_by": "Vlasnik projekta",
+      "saved_on": "2026-11-28",
+      "creator": "Autor nije pouzdano utvrđen; potpis na slici",
+      "license": "Nije utvrđena; sačuvano za istraživanje, nije odobren gotov resurs igre",
+      "changes": "Bez izmena; sačuvani bajtovi korisnikovog izvora",
+      "classification": {
+        "organization": "Heer",
+        "branch": "Pešadija; Feldgendarmerie; protivavionska artiljerija",
+        "unit": "Großdeutschland — različite potjedinice i periodi",
+        "role": "Tri figure: strelac, vojni žandarm, podoficir Flak jedinice",
+        "depicted_period": "1939; 1941; 1943–44, prema natpisu",
+        "basis": "Natpisi navode Infanterie-Regiment Großdeutschland, Feldgendarmerietrupp GD i Flak-Abteilung GD.",
+        "confidence": "Identifikovano prema natpisima, bez utvrđene originalne publikacije."
+      },
+      "use_limitations": "Großdeutschland ovde pripada Heer-u, ne Waffen-SS. Posebna slova i rukavne trake ne prenositi na običnu pešadiju; nije dokaz balkanske upotrebe.",
+      "dimensions": [
+        871,
+        1230
+      ],
+      "bytes": 102595,
+      "sha256": "487c907f031e4c6da1f436f5e823e12d94fc1433c6ab1915e189b1e4a5936eb7"
+    },
+    {
+      "id": "user-reference-5",
+      "path": "images/korisnik/waffen-ss/jedinica-nepoznata/mitraljezac-bocna-kapa.jpg",
+      "source_page": null,
+      "download_url": "https://i.pinimg.com/736x/c3/37/e3/c337e33ab522a4f423764807db590509.jpg",
+      "source_type": "Korisnikova sekundarna vizuelna referenca; originalna publikacija/proizvod nisu utvrđeni",
+      "provided_by": "Vlasnik projekta",
+      "saved_on": "2026-11-28",
+      "creator": "Autor nije utvrđen; slika izgleda kao fotografija oslikane figure",
+      "license": "Nije utvrđena; sačuvano za istraživanje, nije odobren gotov resurs igre",
+      "changes": "Bez izmena; sačuvani bajtovi korisnikovog izvora",
+      "classification": {
+        "organization": "Waffen-SS — vizuelna identifikacija",
+        "branch": "Pešadija / mitraljesci",
+        "unit": "Nepoznata",
+        "role": "Mitraljezac sa bočnom kapom, redenicima i oružjem preko ramena",
+        "depicted_period": "Datum i ratište nisu navedeni",
+        "basis": "Rukavni orao i oznake na kapi upućuju na Waffen-SS; nema potvrde konkretne divizije.",
+        "confidence": "Vizuelna identifikacija organizacije; jedinica i poreklo ostaju nepoznati."
+      },
+      "use_limitations": "Koristan raspored opreme i odnos sivih pantalona i bluze. Nije referenca za oznake Heer-a; maketa nije primarni ratni izvor.",
+      "dimensions": [
+        272,
+        500
+      ],
+      "bytes": 17704,
+      "sha256": "7daaa25cefe6e09495b3fa6305dd7d3d8d3c896bdda117e5dca075b15c3a3be6"
+    },
+    {
+      "id": "user-reference-6",
+      "path": "images/korisnik/heer/jedinica-nepoznata/pesadinac-puska-slem.jpg",
+      "source_page": null,
+      "download_url": "https://i.pinimg.com/736x/d1/fc/c8/d1fcc83b4c140858d2830cd2b71995d3.jpg",
+      "source_type": "Korisnikova sekundarna vizuelna referenca; originalna publikacija/proizvod nisu utvrđeni",
+      "provided_by": "Vlasnik projekta",
+      "saved_on": "2026-11-28",
+      "creator": "Potpis CIORDA; puna atribucija nije potvrđena",
+      "license": "Nije utvrđena; sačuvano za istraživanje, nije odobren gotov resurs igre",
+      "changes": "Bez izmena; sačuvani bajtovi korisnikovog izvora",
+      "classification": {
+        "organization": "Heer — vizuelna identifikacija",
+        "branch": "Pešadija",
+        "unit": "Nepoznata",
+        "role": "Pešadinac sa puškom, šlemom, dvogledom i dodatnom opremom",
+        "depicted_period": "Datum i ratište nisu navedeni",
+        "basis": "Grudni orao i kragne upućuju na Heer; izgled sam ne potvrđuje formaciju.",
+        "confidence": "Vizuelna identifikacija organizacije; jedinica, datum i ratište nepoznati."
+      },
+      "use_limitations": "Koristan kroj i silueta; opremu i oznaku čina ne kopirati automatski na svakog strelca.",
+      "dimensions": [
+        300,
+        621
+      ],
+      "bytes": 23836,
+      "sha256": "d66df0a9c77538ec5d0fe62137191bcc7eb789b4502ea4a6181857ffa7ca009e"
+    },
+    {
+      "id": "gebirgsjaeger-enlisted-museum-1939",
+      "path": "images/heer/brdske-jedinice/brdski-vojnik-muzejski-prikaz-1939.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:020210813_Gebirgsj%C3%A4ger,_1939.jpg",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/020210813_Gebirgsj%C3%A4ger%2C_1939.jpg",
+      "creator": "Silar",
+      "date": "2021-08-12",
+      "depicted_period": "1939 prema nazivu datoteke; fotografija iz 2021, nije ratni snimak",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "Silar, 020210813 Gebirgsjäger, 1939.jpg, Wikimedia Commons, CC BY-SA 4.0",
+      "changes": "Bez lokalnih izmena; sačuvani izvorni bajtovi",
+      "classification": {
+        "organization": "Heer",
+        "branch": "Gebirgsjäger / brdska pešadija",
+        "unit": "Konkretna jedinica nije navedena",
+        "rank_category": "Vojnički muzejski komplet; tačan čin nije utvrđen",
+        "basis": "Izvor označen Gebirgsjäger; pregledan muzejski prikaz sa puškom, fišeklijama i vojničkom kopčom, bez vidljivih generalskih ili oficirskih oznaka",
+        "confidence": "Vizuelni uzor opreme i vojničkog kompleta; ne dokazuje borbenu upotrebu ove kombinacije"
+      },
+      "use_limitations": "Muzejska postavka, ne ratna fotografija. Ne potvrđuje određenu jedinicu, upotrebu u Jugoslaviji, originalnost svakog predmeta ili ratnu kalibrisanu boju. Bluza je delimično pokrivena dodatnim slojem.",
+      "saved_on": "2026-11-28",
+      "bytes": 2528086,
+      "sha256": "025566bfac00c9fbc59fd02296180f32b27c69a57ac0e9d45555de45d3a92db9",
+      "dimensions": [
+        2736,
+        3648
+      ]
+    },
+    {
+      "id": "heer-infantry-1936",
+      "path": "images/commons/heer/pesadija/poljska-uniforma-1936.jpg",
+      "title": "Das Ehrenkleid des Soldaten (Martin Lezius 1936) Military uniform illustrations by Erich Döbrich(-Steglitz) (1896-1945) Germany army Deutsches Reichsheer 1936 Wehrmacht Infanterist in Felduniform Infantryman field PD-old.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Das_Ehrenkleid_des_Soldaten_%28Martin_Lezius_1936%29_Military_uniform_illustrations_by_Erich_D%C3%B6brich%28-Steglitz%29_%281896-1945%29_Germany_army_Deutsches_Reichsheer_1936_Wehrmacht_Infanterist_in_Felduniform_Infantryman_field_PD-old.jpg",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Das_Ehrenkleid_des_Soldaten_%28Martin_Lezius_1936%29_Military_uniform_illustrations_by_Erich_D%C3%B6brich%28-Steglitz%29_%281896-1945%29_Germany_army_Deutsches_Reichsheer_1936_Wehrmacht_Infanterist_in_Felduniform_Infantryman_field_PD-old.jpg",
+      "creator": "Erich R. Döbrich-Steglitz; knjiga Martin Lezius, 1936",
+      "credit": "Erich R. Döbrich-Steglitz; knjiga Martin Lezius, 1936, Das Ehrenkleid des Soldaten (Martin Lezius 1936) Military uniform illustrations by Erich Döbrich(-Steglitz) (1896-1945) Germany army Deutsches Reichsheer 1936 Wehrmacht Infanterist in Felduniform Infantryman field PD-old.jpg",
+      "license": "Public domain — prema Commons PD-old",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "changes": "Bez lokalnih izmena; sačuvana originalna Commons datoteka",
+      "classification": {
+        "organization": "Heer",
+        "branch": "Pešadija",
+        "unit": "Konkretna jedinica nije navedena",
+        "rank_category": "Vojnik prema naslovu; tačan čin nije utvrđen",
+        "depicted_period": "1936",
+        "confidence": "Natpisi primarnog izvora i opis na Commons; ograničenja uz unos"
+      },
+      "use_limitations": "Predratni kroj i oprema; nije dokaz upotrebe istog kompleta u Jugoslaviji.",
+      "saved_on": "2026-11-28",
+      "bytes": 912346,
+      "dimensions": [
+        1104,
+        2048
+      ],
+      "sha256": "27e3d78d817847d1e21bcca863df869b25fc40b1aee37272dca373cfa13ea0a7"
+    },
+    {
+      "id": "heer-rifleman-four-views-1943",
+      "path": "images/commons/heer/pesadija/strelac-cetiri-pogleda-1943.jpg",
+      "title": "Handbook on German Army Identification 1943 09 German rifleman (Deutsche Schütze) field uniform front back left right. Helmet, belt, buckle, ammo, bayonet, spade, gas mask, canteen, rations bag, trousers, boots (WWII) handbookongerma.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Handbook_on_German_Army_Identification_1943_09_German_rifleman_%28Deutsche_Sch%C3%BCtze%29_field_uniform_front_back_left_right._Helmet%2C_belt%2C_buckle%2C_ammo%2C_bayonet%2C_spade%2C_gas_mask%2C_canteen%2C_rations_bag%2C_trousers%2C_boots_%28WWII%29_handbookongerma.jpg",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Handbook_on_German_Army_Identification_1943_09_German_rifleman_%28Deutsche_Sch%C3%BCtze%29_field_uniform_front_back_left_right._Helmet%2C_belt%2C_buckle%2C_ammo%2C_bayonet%2C_spade%2C_gas_mask%2C_canteen%2C_rations_bag%2C_trousers%2C_boots_%28WWII%29_handbookongerma.jpg",
+      "creator": "U.S. War Department, MITC Camp Ritchie; Commons: Wolfmann",
+      "credit": "U.S. War Department, MITC Camp Ritchie; Commons: Wolfmann, Handbook on German Army Identification 1943 09 German rifleman (Deutsche Schütze) field uniform front back left right. Helmet, belt, buckle, ammo, bayonet, spade, gas mask, canteen, rations bag, trousers, boots (WWII) handbookongerma.jpg",
+      "license": "CC BY-SA 4.0 za sken prema Commons; izvorni državni rad je public domain",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Bez lokalnih izmena; sačuvana originalna Commons datoteka",
+      "classification": {
+        "organization": "Heer",
+        "branch": "Pešadija / strelac",
+        "unit": "Konkretna jedinica nije navedena",
+        "rank_category": "Vojnički prikaz, bez imenovanog čina",
+        "depicted_period": "1943",
+        "confidence": "Natpisi primarnog izvora i opis na Commons; ograničenja uz unos"
+      },
+      "use_limitations": "Crno-beli prikaz iz četiri ugla; ne dokazuje boju ni određenu jedinicu.",
+      "saved_on": "2026-11-28",
+      "bytes": 1646805,
+      "dimensions": [
+        2088,
+        3347
+      ],
+      "sha256": "a349f42d48e3974aac130f0d6efe281d58ba43a3ef43a909697e5a40f4e96287"
+    },
+    {
+      "id": "heer-caps-mountain-parachute-1943",
+      "path": "images/commons/detalji/kape-i-padobranski-slem-1943.jpg",
+      "title": "Handbook on German Army Identification 1943 07 Wehrmacht field cap forage side cap (Feldmutze) Mountain cap (Bergmutze) Parachutist helmet w Luftwaffe eagle decal (WWII US War Dep No copyright USHMM) handbookongerman02unit 0013.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Handbook_on_German_Army_Identification_1943_07_Wehrmacht_field_cap_forage_side_cap_%28Feldmutze%29_Mountain_cap_%28Bergmutze%29_Parachutist_helmet_w_Luftwaffe_eagle_decal_%28WWII_US_War_Dep_No_copyright_USHMM%29_handbookongerman02unit_0013.jpg",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Handbook_on_German_Army_Identification_1943_07_Wehrmacht_field_cap_forage_side_cap_%28Feldmutze%29_Mountain_cap_%28Bergmutze%29_Parachutist_helmet_w_Luftwaffe_eagle_decal_%28WWII_US_War_Dep_No_copyright_USHMM%29_handbookongerman02unit_0013.jpg",
+      "creator": "U.S. War Department, MITC Camp Ritchie; Commons: Wolfmann",
+      "credit": "U.S. War Department, MITC Camp Ritchie; Commons: Wolfmann, Handbook on German Army Identification 1943 07 Wehrmacht field cap forage side cap (Feldmutze) Mountain cap (Bergmutze) Parachutist helmet w Luftwaffe eagle decal (WWII US War Dep No copyright USHMM) handbookongerman02unit 0013.jpg",
+      "license": "CC BY-SA 4.0 za sken prema Commons; izvorni državni rad je public domain",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Bez lokalnih izmena; sačuvana originalna Commons datoteka",
+      "classification": {
+        "organization": "Heer; na tabli kapa postoji i zaseban Luftwaffe primer",
+        "branch": "Pešadija; brdske jedinice; Luftwaffe padobranci — odvojeni primeri",
+        "unit": "Konkretna jedinica nije navedena",
+        "rank_category": "Čin nije predmet table",
+        "depicted_period": "1943",
+        "confidence": "Natpisi primarnog izvora i opis na Commons; ograničenja uz unos"
+      },
+      "use_limitations": "Luftwaffe padobranski šlem nije opšti Heer šlem niti dokaz opreme SS 500.",
+      "saved_on": "2026-11-28",
+      "bytes": 1519637,
+      "dimensions": [
+        2088,
+        3347
+      ],
+      "sha256": "6dc059fb9339adb6f96841125eab42bb01981601083662e1c3d516f3deccfe43"
+    },
+    {
+      "id": "panzer-oni-1943",
+      "path": "images/commons/heer/oklopne-jedinice/tenkisticke-uniforme-oni-1943.jpg",
+      "title": "ONI JAN 1 Uniforms and Insignia Page 006 German Army WW2 Mobile troops (Schnelle Truppen). Black uniform, Panzer beret, field cap, Totenkopf device, lapel, emblem, device, etc. June 1943 Field recognition. US public doc. No known copyri.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:ONI_JAN_1_Uniforms_and_Insignia_Page_006_German_Army_WW2_Mobile_troops_%28Schnelle_Truppen%29._Black_uniform%2C_Panzer_beret%2C_field_cap%2C_Totenkopf_device%2C_lapel%2C_emblem%2C_device%2C_etc._June_1943_Field_recognition._US_public_doc._No_known_copyri.jpg",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/5/59/ONI_JAN_1_Uniforms_and_Insignia_Page_006_German_Army_WW2_Mobile_troops_%28Schnelle_Truppen%29._Black_uniform%2C_Panzer_beret%2C_field_cap%2C_Totenkopf_device%2C_lapel%2C_emblem%2C_device%2C_etc._June_1943_Field_recognition._US_public_doc._No_known_copyri.jpg",
+      "creator": "U.S. Joint Army-Navy, JAN 1; Commons: Wolfmann",
+      "credit": "U.S. Joint Army-Navy, JAN 1; Commons: Wolfmann, ONI JAN 1 Uniforms and Insignia Page 006 German Army WW2 Mobile troops (Schnelle Truppen). Black uniform, Panzer beret, field cap, Totenkopf device, lapel, emblem, device, etc. June 1943 Field recognition. US public doc. No known copyri.jpg",
+      "license": "Public domain — američki državni rad",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "changes": "Bez lokalnih izmena; sačuvana originalna Commons datoteka",
+      "classification": {
+        "organization": "Heer",
+        "branch": "Tenkisti i posade jurišnih oruđa — odvojeni primeri",
+        "unit": "Konkretna jedinica nije navedena",
+        "rank_category": "Podoficirski i oficirski primer; pratiti natpise svake figure",
+        "depicted_period": "1943-06",
+        "confidence": "Natpisi primarnog izvora i opis na Commons; ograničenja uz unos"
+      },
+      "use_limitations": "Commons upozorava na netačan crtež lobanje. Detalj ne precrtavati bez drugog izvora; primer nije generički vojnički čin.",
+      "saved_on": "2026-11-28",
+      "bytes": 933642,
+      "dimensions": [
+        2995,
+        1798
+      ],
+      "sha256": "f0a6cd7702161d1b4636421b92816fd2468c74e9c2b3ce6f83616744cce37cdc"
+    },
+    {
+      "id": "panzer-winter-101i-278-0889-13",
+      "path": "images/commons/heer/oklopne-jedinice/tenkisti-zimska-oprema-rusija.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-278-0889-13,_Russland,_Panzersoldaten_in_Winterausr%C3%BCstung.jpg",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Bundesarchiv_Bild_101I-278-0889-13%2C_Russland%2C_Panzersoldaten_in_Winterausr%C3%BCstung.jpg",
+      "creator": "Wehmeyer",
+      "date": "1944-01",
+      "archive_id": "Bundesarchiv Bild 101I-278-0889-13",
+      "credit": "Bundesarchiv, Bild 101I-278-0889-13 / Wehmeyer / CC-BY-SA 3.0",
+      "license": "CC BY-SA 3.0 DE",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+      "changes": "Bez lokalnih izmena; sačuvan arhivski rub sa potpisom",
+      "classification": {
+        "organization": "Heer",
+        "branch": "Tenkovske posade",
+        "unit": "Konkretna jedinica nije navedena",
+        "rank_category": "Vidljivi oficirski detalji kapa; tačni činovi nisu utvrđeni",
+        "depicted_period": "Sovjetski Savez, januar 1944",
+        "confidence": "Mesto, datum i uloga prema arhivskom opisu; detalji kapa vizuelno pregledani"
+      },
+      "use_limitations": "Zimski spoljni slojevi preko tenkističke odeće; nije uzor osnovne pešadijske uniforme. Ne kopirati oficirske kape, slušalice i odlikovanja na svakog vojnika. Monohromatski snimak ne potvrđuje boje niti primenu u Jugoslaviji.",
+      "saved_on": "2026-11-28",
+      "bytes": 48281,
+      "sha256": "2a6c893b3b8b84f714cd39d856d4354c0e8d60208c6f9b83aad36126fbfdec0e",
+      "dimensions": [
+        530,
+        800
+      ]
+    },
+    {
+      "id": "ru-oni-field-1943",
+      "path": "images/commons/heer/pesadija/poljska-uniforma-oni-1943.jpg",
+      "title": "ONI JAN 1 Uniforms and Insignia Page 004 German Army WW2 Field gray uniforms officers and men. Field caps, national emblem, steel helmet, decals, equipment, tornister, infantry rifleman. June 1943 Field recognition. US public doc. No co.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:ONI_JAN_1_Uniforms_and_Insignia_Page_004_German_Army_WW2_Field_gray_uniforms_officers_and_men._Field_caps,_national_emblem,_steel_helmet,_decals,_equipment,_tornister,_infantry_rifleman._June_1943_Field_recognition._US_public_doc._No_co.jpg",
+      "source_article": "https://ru.wikipedia.org/wiki/Униформа_сухопутных_войск_Вермахта",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/1/17/ONI_JAN_1_Uniforms_and_Insignia_Page_004_German_Army_WW2_Field_gray_uniforms_officers_and_men._Field_caps%2C_national_emblem%2C_steel_helmet%2C_decals%2C_equipment%2C_tornister%2C_infantry_rifleman._June_1943_Field_recognition._US_public_doc._No_co.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "creator": "Military Intelligence Division of the United States Department of War during World War II",
+      "credit": "Image file made from a scanned PDF version of  \"JAN #1 UNIFORMS AND INSIGNIA \"  found on  here  as part of the  HyperWar Project  at the  ibiblio  site, a digital library and archive project run by the University of North Carolina.",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_description": "Page (003) from  \"JAN #1 a joint Army and Navy publication UNIFORMS AND INSIGNIA prepared by the Military Intelligence Service and the Division of Naval Intelligence\",  a recognition manual released by the  US War Departement during World War II  for field use by the American fighting forces.\n    German Army ( Wehrmacht Heer ) . Field gray uniforms. Officers and men. June 1943. \n  Private infantry rifleman (grenadier, fusilier) \n Officer's field cap. Eagle in aluminum thread ** National emblem ( Hoheitszeichen , stylized German imperial eagle  Reichsadler  with swastika) \n Enlisted man's field cap. Eagle in gray thread \n Modern steel helmet ( Stahlhelm ); National colors decal on right side of helmet, Eagle of Army and Navy ( Wehrmacht Adler ) decal on left side; \n Pack, field equipment, tornister content    \n This cumulative military manual was a \"Joint Army-Navy\" (\"JAN\") publication illustrating uniforms and insignia of the navies, armies and air forces of  Japan ,  Nazi Germany  ( Heer /German Army,   Kriegsmarine /German Navy ,   Luftwaffe /German Air Force ,   Waffen-SS /German Armed Elite Guard ),  Facist Italy , occupied  France  and  the Netherlands  (parts of their navies were based in Western Allied countries), neutral  Facist Spain  and  Portugal , and Allied  Turkey . \n   \n \nThe collection of plates was published as a US Government unclassified public document 1943-44, in the format of a pocket-sized loose-leaf string-tied binder allowing for additional pages and corrections. Today it is in the public domain without any known copyright restrictions.",
+      "source_date": "1943",
+      "changes": "Bez lokalnih izmena; original sa Commons",
+      "saved_on": "2026-11-28",
+      "dimensions": [
+        2987,
+        1801
+      ],
+      "bytes": 1136783,
+      "sha256": "134e0ea6df029570bbaba2f761b03779e6d158d002c8adeedf781a89f8f373a4",
+      "classification": {
+        "uniform": "Feldgrau poljska uniforma",
+        "organization_branch_rank_unit": "Heer, pešadija; vojnik sa puškom; pojedinačna jedinica nije navedena",
+        "depicted_period": "Ratna identifikaciona tabla JAN 1, jun 1943",
+        "confidence": "Prema izvornom predmetu/natpisu i vizuelnoj proveri; pojedinačne neizvesnosti navedene uz prikaz"
+      },
+      "visual_description": "Vojnička poljska uniforma spreda i otpozadi, raspored opreme i razlika vojničke i oficirske bočne kape.",
+      "use_limitations": "Natpisi razlikuju činove i delove opreme; ne kopirati sve prikazane oznake na jednog vojnika. Tabla ne dokazuje lokalni komplet u Jugoslaviji."
+    },
+    {
+      "id": "ru-m36-private-stockholm",
+      "path": "images/commons/heer/pesadija/m36-vojnik-muzej-stockholm.jpg",
+      "title": "German uniform m-1936.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:German_uniform_m-1936.jpg",
+      "source_article": "https://ru.wikipedia.org/wiki/Униформа_сухопутных_войск_Вермахта",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/6/62/German_uniform_m-1936.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "creator": "Staffan Vilcans",
+      "credit": "German uniform m/1936",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source_description": "German army uniform model 1936 for a private in the  Wehrmacht , the armed forces of Nazi Germany. Feldblouse, Stahlhelm, Mauser K98 ammunition pouches, etc. This Army uniform was a gift to the Army Museum in Stockholm on August 3, 1939. The wall behind the mannequin is decorated with copies of old Communist and Nazi posters of Sweden: Är det lögn? (...) Judefråga (...) Nils Dahlrot; Vad vill nationalsocialismen? (...) Sven-Olov Lindholm; Editorial cartoon by Elias Blix/Stig höök; etc.",
+      "source_date": "2015-07-27 16:11",
+      "changes": "Bez lokalnih izmena; original sa Commons",
+      "saved_on": "2026-11-28",
+      "dimensions": [
+        2848,
+        4288
+      ],
+      "bytes": 4939763,
+      "sha256": "880f965009e6380dde72a1c15c03a5a16fc3a4479da80c4b0c0ab2096c0ebafb",
+      "classification": {
+        "uniform": "Feldgrau poljska uniforma",
+        "organization_branch_rank_unit": "Heer; vojnik, prema muzejskom opisu; konkretna jedinica nije navedena",
+        "depicted_period": "M36; muzejski predmet poklonjen muzeju u Stokholmu 3. avgusta 1939; fotografija 2015",
+        "confidence": "Prema izvornom predmetu/natpisu i vizuelnoj proveri; pojedinačne neizvesnosti navedene uz prikaz"
+      },
+      "visual_description": "M36 vojnički komplet: tamna kragna, džepovi sa naborima, fišeklije i opasač.",
+      "use_limitations": "Muzejski izvor određuje vojnički komplet, ali ne potvrđuje borbenu upotrebu u Jugoslaviji. Fotografija nije kalibrisana karta boja."
+    },
+    {
+      "id": "ru-m43-reenactment",
+      "path": "images/commons/heer/pesadija/m43-rekonstrukcija.jpg",
+      "title": "Feldbluse M43.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Feldbluse_M43.jpg",
+      "source_article": "https://ru.wikipedia.org/wiki/Униформа_сухопутных_войск_Вермахта",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Feldbluse_M43.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "creator": "original author : SuperTank17 derivative work by Omaemona1982",
+      "credit": "derivative of  File:Moments after the 1945 battle near Elbe reenactment during the VII Aircraft Picnic in Kraków.jpg  by  SuperTank17",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source_description": "M43野戦服",
+      "source_date": "2011-07-30",
+      "changes": "Bez lokalnih izmena; original sa Commons",
+      "saved_on": "2026-11-28",
+      "dimensions": [
+        1237,
+        2024
+      ],
+      "bytes": 692938,
+      "sha256": "751cec21b43ed2c0cdf5fc8749d1d5e8701886f2511a5e4e7915ac1ab4246d74",
+      "classification": {
+        "uniform": "Feldgrau poljska uniforma",
+        "organization_branch_rank_unit": "Heer, brdska oznaka i podoficirski detalji na kragni vidljivi na rekonstrukciji; tačan čin i jedinica nepotvrđeni",
+        "depicted_period": "M43 prema opisu; savremena rekonstrukcija 2011",
+        "confidence": "Prema izvornom predmetu/natpisu i vizuelnoj proveri; pojedinačne neizvesnosti navedene uz prikaz"
+      },
+      "visual_description": "M43 bluza: kragna u boji bluze, džepovi bez nabora i jednostavniji poklopci; vidljivi podoficirski detalji i brdska oznaka.",
+      "use_limitations": "Savremena rekonstrukcija, ne ratni snimak; odvojiti opšti kroj od podoficirskih i brdskih oznaka. Ne koristiti kao običnog vojnika bez prilagođavanja potvrđenih oznaka."
+    },
+    {
+      "id": "ru-sniper-camouflage-1943",
+      "path": "images/commons/heer/maskirna-odeca/snajperista-1943.jpg",
+      "title": "Bundesarchiv Bild 101I-297-1728-06, Im Westen, Scharfschütze.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-297-1728-06,_Im_Westen,_Scharfsch%C3%BCtze.jpg",
+      "source_article": "https://ru.wikipedia.org/wiki/Униформа_сухопутных_войск_Вермахта",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Bundesarchiv_Bild_101I-297-1728-06%2C_Im_Westen%2C_Scharfsch%C3%BCtze.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "creator": "Kurth",
+      "credit": "This image was provided to Wikimedia Commons by the  German Federal Archive  (Deutsches Bundesarchiv) as part of a  cooperation project . The German Federal Archive guarantees an authentic representation only using the originals (negative and/or positive), resp. the digitalization of the originals as provided by the  Digital Image Archive .",
+      "license": "CC BY-SA 3.0 de",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+      "source_description": "",
+      "source_date": "1943 date QS:P571,+1943-00-00T00:00:00Z/9",
+      "changes": "Bez lokalnih izmena; original sa Commons",
+      "saved_on": "2026-11-28",
+      "dimensions": [
+        501,
+        786
+      ],
+      "bytes": 46178,
+      "sha256": "b4444948cc17e7432f1ea5cdc5a61d37a941ff14b483be0ae2d91f0adcf8f354",
+      "classification": {
+        "uniform": "Maskirna navlaka preko uniforme",
+        "organization_branch_rank_unit": "Heer prema arhivskoj klasifikaciji; snajperista; tačan čin i jedinica nisu navedeni",
+        "depicted_period": "Zapad, 1943; arhivski snimak Kurtha, Bild 101I-297-1728-06",
+        "confidence": "Prema izvornom predmetu/natpisu i vizuelnoj proveri; pojedinačne neizvesnosti navedene uz prikaz"
+      },
+      "visual_description": "Maskirna navlaka sa kapuljačom; vidljiv kroj kapuljače, zakopčavanje i sitni potezi šare.",
+      "use_limitations": "Ratna crno-bela fotografija potvrđuje kroj i nošenje, ne RGB boje ili primenu određene jedinice u Jugoslaviji; ne poistovećivati navlaku sa SS šarama."
+    },
+    {
+      "id": "ru-winter-museum-luxembourg",
+      "path": "images/commons/heer/zimske/zimski-komplet-muzej-luksemburg.jpg",
+      "title": "German cold weather uniform WWII (32658447641).jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:German_cold_weather_uniform_WWII_(32658447641).jpg",
+      "source_article": "https://ru.wikipedia.org/wiki/Униформа_сухопутных_войск_Вермахта",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/German_cold_weather_uniform_WWII_%2832658447641%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "creator": "Thomas Quine",
+      "credit": "German cold weather uniform WWII",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source_description": "Luxembourg 2015",
+      "source_date": "2015-07-18 15:36",
+      "changes": "Bez lokalnih izmena; original sa Commons",
+      "saved_on": "2026-11-28",
+      "dimensions": [
+        3648,
+        5472
+      ],
+      "bytes": 7367811,
+      "sha256": "08496008044dcd0593a83d9ed228e2e6232f12beae2535b02c7a91d4cbbbbe03",
+      "classification": {
+        "uniform": "Zimska jakna sa kapuljačom",
+        "organization_branch_rank_unit": "Nemački zimski vojnički prikaz prema opisu izložbe; organizacija, jedinica i čin nisu potvrđeni",
+        "depicted_period": "Muzejski prikaz, Luksemburg; fotografija Thomas Quine, 2015",
+        "confidence": "Prema izvornom predmetu/natpisu i vizuelnoj proveri; pojedinačne neizvesnosti navedene uz prikaz"
+      },
+      "visual_description": "Topla jednobojna jakna sa kapuljačom, rukavice, šal i oprema mitraljesca; koristan odnos debljine tkanine i opreme.",
+      "use_limitations": "Muzejska postavka, ne ratni dokaz određene kombinacije; tip materijala i tačan model zimske jakne nisu potvrđeni. Svetlo izložbe utiče na boju."
+    },
+    {
+      "id": "ru-winter-soldier-1944",
+      "path": "images/commons/heer/zimske/vojnik-zimska-odeca-1944.jpg",
+      "title": "Bundesarchiv Bild 101I-277-0850-09, Russland, Soldat in Winterbekleidung.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-277-0850-09,_Russland,_Soldat_in_Winterbekleidung.jpg",
+      "source_article": "https://ru.wikipedia.org/wiki/Униформа_сухопутных_войск_Вермахта",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/1/11/Bundesarchiv_Bild_101I-277-0850-09%2C_Russland%2C_Soldat_in_Winterbekleidung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "creator": "Jacob",
+      "credit": "This image was provided to Wikimedia Commons by the  German Federal Archive  (Deutsches Bundesarchiv) as part of a  cooperation project . The German Federal Archive guarantees an authentic representation only using the originals (negative and/or positive), resp. the digitalization of the originals as provided by the  Digital Image Archive .",
+      "license": "CC BY-SA 3.0 de",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+      "source_description": "",
+      "source_date": "January 1944 date QS:P571,+1944-01-00T00:00:00Z/10",
+      "changes": "Bez lokalnih izmena; original sa Commons",
+      "saved_on": "2026-11-28",
+      "dimensions": [
+        532,
+        800
+      ],
+      "bytes": 62086,
+      "sha256": "53101f2759d01044697452bae9ace9c7c1325b3d0499cfdf5754fabf433955ac",
+      "classification": {
+        "uniform": "Zimska jakna sa kapuljačom",
+        "organization_branch_rank_unit": "Vojnik u zimskoj odeći prema arhivu; konkretna jedinica i čin nisu navedeni",
+        "depicted_period": "Sovjetski Savez, januar 1944; Jacob, Bild 101I-277-0850-09",
+        "confidence": "Prema izvornom predmetu/natpisu i vizuelnoj proveri; pojedinačne neizvesnosti navedene uz prikaz"
+      },
+      "visual_description": "Zimska jakna sa kapuljačom preko omotača za glavu i vrat, vezivanje i remenje preko spoljnog sloja.",
+      "use_limitations": "Crno-bela fotografija ne određuje boju; nema potvrde jedinice ili istog modela jakne kao na ostalim slikama."
+    },
+    {
+      "id": "ru-field-tunic-berlin",
+      "path": "images/commons/heer/pesadija/bluza-muzej-berlin.jpg",
+      "title": "Giacca della wehrmacht.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Giacca_della_wehrmacht.JPG",
+      "source_article": "https://ru.wikipedia.org/wiki/Униформа_сухопутных_войск_Вермахта",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Giacca_della_wehrmacht.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "creator": "Prof.Quatermass",
+      "credit": "Own work",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "source_description": "Giacca della Wehemacht conservata presso il Museo Tedesco Russo di Berlino",
+      "source_date": "",
+      "changes": "Bez lokalnih izmena; original sa Commons",
+      "saved_on": "2026-11-28",
+      "dimensions": [
+        683,
+        1024
+      ],
+      "bytes": 132388,
+      "sha256": "d24fab2c6eb61ec5dd975387b5623f06786e99af232578a959f689597c23e45f",
+      "classification": {
+        "uniform": "Feldgrau poljska uniforma",
+        "organization_branch_rank_unit": "Heer prema predmetu; rukavna oznaka nižeg čina; jedinica i tačan čin nisu ovde potvrđeni",
+        "depicted_period": "Muzejski predmet u Nemačko-ruskom muzeju u Berlinu; tačan model nije potvrđen",
+        "confidence": "Prema izvornom predmetu/natpisu i vizuelnoj proveri; pojedinačne neizvesnosti navedene uz prikaz"
+      },
+      "visual_description": "Krupni prikaz feldgrau bluze sa ravnim poklopcima džepova, rasporedom dugmadi, rupama za kuke opasača i rukavnom oznakom.",
+      "use_limitations": "Odraz u staklu menja boju. Ne proglašavati bluzu M40 ili M43 samo prema naslovu članka; naziv izvornog predmeta je opštiji."
+    },
+    {
+      "id": "ru-feldgendarmerie-gorget",
+      "path": "images/commons/heer/zandarmerija/prsni-znak-muzejski-predmet.jpg",
+      "title": "Ausstellung «Luxemburger in der Polizei des NS-Staates», Feldgendarmerie-Kolli, MM-101.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Ausstellung_%C2%ABLuxemburger_in_der_Polizei_des_NS-Staates%C2%BB,_Feldgendarmerie-Kolli,_MM-101.jpg",
+      "source_article": "https://ru.wikipedia.org/wiki/Униформа_сухопутных_войск_Вермахта",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Ausstellung_%C2%ABLuxemburger_in_der_Polizei_des_NS-Staates%C2%BB%2C_Feldgendarmerie-Kolli%2C_MM-101.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "creator": "Self-photographed by Jwh",
+      "credit": "Own picture  Jwh",
+      "license": "CC BY-SA 3.0 lu",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/lu/deed.en",
+      "source_description": "Dëse Kolli vun der däitscher Feldgendarmerie (dohier d'Bezeechnung \"Kettenhunde\") gouf an der Ausstellung «Luxemburger in der Polizei des NS-Staates» gewisen (den Objet gouf vum  Dikrecher Militärmusée  zur Verfügung gestallt). \nD'Expositioun koum duerch d'Kooperatioun vum Landesarchiv Thüringen mam  Lëtzebuerger Policemusée  zustanen a konnt vum 4. bis zum 25. Februar 2018 am  Dikrecher  Musée d'histoire(s) besicht ginn.",
+      "source_date": "2018-02-04",
+      "changes": "Bez lokalnih izmena; original sa Commons",
+      "saved_on": "2026-11-28",
+      "dimensions": [
+        2885,
+        3499
+      ],
+      "bytes": 7184242,
+      "sha256": "dfe380af1fb854143eed2f4df65f9486e241d2e6175092d444512ce724f703bb",
+      "classification": {
+        "uniform": "Poljska uniforma sa službenim oznakama žandarmerije",
+        "organization_branch_rank_unit": "Feldgendarmerie; službeni prsni znak, ne lični čin niti oznaka određene divizije",
+        "depicted_period": "Muzejski predmet; fotografija izložbe 2018",
+        "confidence": "Prema izvornom predmetu/natpisu i vizuelnoj proveri; pojedinačne neizvesnosti navedene uz prikaz"
+      },
+      "visual_description": "Prsni znak sa natpisom Feldgendarmerie, lancem, orlom i kružnim detaljima: upotrebljiv krupan uzor službene opreme.",
+      "use_limitations": "Prikazan je zaseban predmet, ne ceo komplet uniforme; ne određivati čin ili jedinicu samo prema znaku."
+    }
+  ],
+  "linked_sources": [
+    {
+      "id": "unit-index",
+      "url": "https://sh.wikipedia.org/wiki/Nema%C4%8Dke_jedinice_u_Jugoslaviji_u_Drugom_svetskom_ratu",
+      "type": "secondary",
+      "use": "User-supplied starting index; not a uniform specification or battle-by-battle order of battle.",
+      "topics": [
+        "Jugoslavija",
+        "jedinice",
+        "Heer",
+        "SS"
+      ]
+    },
+    {
+      "id": "bundesarchiv-formations",
+      "url": "https://www.bundesarchiv.de/das-bundesarchiv/aus-unserer-archivarbeit/digitalisierte-bestaende-der-abteilung-militaerarchiv/",
+      "type": "institutional",
+      "use": "717/718 Infantry Division histories, April 1943 redesignations, Kraljevo context. Not used for disputed 704 formation date.",
+      "topics": [
+        "Kraljevo",
+        "717",
+        "718",
+        "117 Jäger",
+        "118 Jäger",
+        "period"
+      ]
+    },
+    {
+      "id": "awm-m43-tunic",
+      "url": "https://www.awm.gov.au/collection/C104954",
+      "object": "REL/02702A",
+      "type": "museum-object",
+      "use": "1943 pattern infantry tunic; cut and insignia placement, no Yugoslav deployment claim.",
+      "topics": [
+        "M43",
+        "bluza",
+        "džepovi",
+        "kragna",
+        "Heer"
+      ]
+    },
+    {
+      "id": "awm-helmet",
+      "url": "https://www.awm.gov.au/collection/C1036245",
+      "object": "REL32447",
+      "type": "museum-object",
+      "use": "M35/40 helmet shape and finish; object associated with El Alamein, not Yugoslavia.",
+      "topics": [
+        "šlem",
+        "M35",
+        "M40",
+        "metal"
+      ]
+    },
+    {
+      "id": "awm-smock",
+      "url": "https://www.awm.gov.au/collection/C106357",
+      "object": "REL/07687",
+      "type": "museum-object",
+      "use": "M42 reversible SS camouflage smock; does not establish use by a specific Yugoslav formation.",
+      "topics": [
+        "SS",
+        "M42",
+        "maskirna navlaka",
+        "proleće",
+        "jesen"
+      ]
+    },
+    {
+      "id": "awm-ss-tunic",
+      "url": "https://www.awm.gov.au/collection/C110179",
+      "object": "REL/21109",
+      "type": "museum-object",
+      "use": "SS officer tunic and sleeve eagle; specific rank and LAH insignia cannot be copied onto generic infantry.",
+      "topics": [
+        "SS",
+        "oficir",
+        "rukavni orao",
+        "LAH"
+      ]
+    },
+    {
+      "id": "tunic-chronology",
+      "url": "https://en.wikipedia.org/wiki/Uniforms_of_the_German_Army_(1935%E2%80%931945)",
+      "type": "secondary",
+      "use": "Chronology and search terminology; verify specific visual details against period or museum sources.",
+      "topics": [
+        "M36",
+        "M40",
+        "M41",
+        "M42",
+        "M43",
+        "M44",
+        "hronologija"
+      ]
+    },
+    {
+      "id": "splittertarn",
+      "url": "https://en.wikipedia.org/wiki/Splittertarnmuster",
+      "type": "secondary",
+      "use": "Pattern identification starting point; not evidence of local deployment.",
+      "topics": [
+        "Splittertarn",
+        "šara",
+        "tekstura"
+      ]
+    },
+    {
+      "id": "mountain-manual",
+      "url": "https://www.ibiblio.org/hyperwar/NHC/NewPDFs/USArmy/USArmy.German.Mountain.Warfare.SS-21.1944-02-29.pdf",
+      "type": "wartime-primary",
+      "title": "German Mountain Warfare, Special Series 21",
+      "date": "1944-02-29",
+      "pages": "87–89 (printed)",
+      "use": "Mountain/Jäger/SS insignia distinctions. Relevant indexed text consulted; full PDF not reviewed.",
+      "topics": [
+        "brdska uniforma",
+        "Jäger",
+        "runolist",
+        "hrastovo lišće",
+        "oznake"
+      ]
+    },
+    {
+      "id": "handschar",
+      "url": "https://en.wikipedia.org/wiki/13th_Waffen_Mountain_Division_of_the_SS_Handschar_(1st_Croatian)",
+      "type": "secondary",
+      "use": "Unit-specific uniform leads; not a generic Balkan German outfit.",
+      "topics": [
+        "Handschar",
+        "fes",
+        "13 SS"
+      ]
+    },
+    {
+      "id": "luftwaffe-manual",
+      "url": "https://ww1.lonesentry.com/manuals/tme30/ch9sec3.html",
+      "type": "wartime-primary-transcription",
+      "use": "TM-E 30-451 Luftwaffe clothing and parachutist equipment; not proof of SS 500 configuration.",
+      "topics": [
+        "Luftwaffe",
+        "padobranci",
+        "plavosiva"
+      ]
+    },
+    {
+      "id": "drvar-order",
+      "url": "https://znaci.org/zb/4_4_25_2.pdf",
+      "type": "published-primary-document-translation",
+      "date": "1944-05-23",
+      "use": "Order identifying SS Parachute Battalion 500 for the Drvar operation; unit context, not fabric-color evidence.",
+      "topics": [
+        "Drvar",
+        "SS 500",
+        "25 maj 1944"
+      ]
+    },
+    {
+      "id": "prinz-eugen-colorization",
+      "url": "https://commons.wikimedia.org/wiki/File:SS_soldiers_of_the_Prinz_Eugen_division_in_Serbia_1943.png",
+      "type": "modern-colorization",
+      "status": "excluded-as-color-evidence",
+      "use": "Page identifies speculative 2022 colorization. Do not use as authoritative uniform colors or camouflage-pattern proof.",
+      "topics": [
+        "Prinz Eugen",
+        "kolorizacija",
+        "nepouzdane boje"
+      ]
+    },
+    {
+      "id": "commons-heer-uniforms",
+      "url": "https://commons.wikimedia.org/wiki/Category:Heer_uniforms_(Wehrmacht)",
+      "type": "image-discovery-index",
+      "use": "Vlasnikov polazni izbor; detaljna klasifikacija i pravo korišćenja određuju se za svaku sliku zasebno.",
+      "topics": [
+        "Heer",
+        "uniforme",
+        "činovi"
+      ]
+    },
+    {
+      "id": "ru-heer-uniforms-article",
+      "url": "https://ru.wikipedia.org/wiki/Униформа_сухопутных_войск_Вермахта",
+      "type": "secondary-image-discovery-index",
+      "use": "Vlasnikov članak za izbor dopunskih slika; autori, licence i klasifikacije čuvaju se uz izvorne Commons datoteke.",
+      "topics": [
+        "uniforme",
+        "M36",
+        "M43",
+        "oprema",
+        "zimska odeća"
+      ]
+    },
+    {
+      "id": "commons-feldgendarmerie",
+      "url": "https://commons.wikimedia.org/wiki/Category:Uniforms_of_Feldgendarmerie",
+      "topics": [
+        "Žandarmerija",
+        "prsni znak",
+        "gorget",
+        "lanac",
+        "rukavne oznake"
+      ],
+      "type": "consulted-reference",
+      "use": "Pregledana kategorija; proveriti svaki predmet zasebno.",
+      "recorded_on": "2026-11-29"
+    },
+    {
+      "id": "commons-gebirgsjaeger",
+      "url": "https://commons.wikimedia.org/wiki/Category:Gebirgsj%C3%A4ger_(Wehrmacht)",
+      "topics": [
+        "Brdska uniforma",
+        "Gebirgsjäger",
+        "runolist",
+        "Bergmütze"
+      ],
+      "type": "consulted-reference",
+      "use": "Pregledana kategorija sa vojnicima i oficirima; čin utvrđivati iz pojedinačnog prikaza.",
+      "recorded_on": "2026-11-29"
+    },
+    {
+      "id": "commons-panzer",
+      "url": "https://commons.wikimedia.org/wiki/Category:Panzer_uniforms_of_the_Wehrmacht",
+      "topics": [
+        "Tenkisti",
+        "Panzer",
+        "crna bluza",
+        "jurišna oruđa"
+      ],
+      "type": "consulted-reference",
+      "use": "Pregledana kategorija; razdvojiti podoficire i oficire.",
+      "recorded_on": "2026-11-29"
+    },
+    {
+      "id": "commons-handbook-1943",
+      "url": "https://commons.wikimedia.org/wiki/Category:Handbook_on_German_Army_Identification_(1943)",
+      "topics": [
+        "Oprema",
+        "fišeklije",
+        "kape",
+        "četiri ugla",
+        "činovi",
+        "oznake"
+      ],
+      "type": "consulted-reference",
+      "use": "Pregledana zbirka primarnog ratnog priručnika; izabrane strane sačuvane lokalno.",
+      "recorded_on": "2026-11-29"
+    },
+    {
+      "id": "splittertarn-original-crop",
+      "url": "https://commons.wikimedia.org/wiki/File:Buntfarbenmuster_31_(Splittertarn)_(cropped).jpg",
+      "topics": [
+        "Tekstura",
+        "Splittertarn 31",
+        "Buntfarbenmuster",
+        "Zeltbahn",
+        "kišni potezi"
+      ],
+      "type": "consulted-reference",
+      "use": "Pregledan opis skena predmeta, autor Mediatus, isečak Chiswick Chap; CC BY-SA 3.0 među ponuđenim licencama. Slika još nije sačuvana u projektu.",
+      "recorded_on": "2026-11-29"
+    },
+    {
+      "id": "user-extra-heer-rifleman",
+      "url": "https://i.pinimg.com/736x/0a/65/be/0a65be5661ca869bee37e26456e33cd2.jpg",
+      "topics": [
+        "Pešadija",
+        "strelac",
+        "puška preko ramena",
+        "šlem",
+        "feldgrau"
+      ],
+      "type": "consulted-reference",
+      "use": "Vizuelno pregledan crtež; jedinica, datum, autor i licenca nepotvrđeni. Nije sačuvan kao projektni original.",
+      "recorded_on": "2026-11-29"
+    },
+    {
+      "id": "user-extra-heer-mp40",
+      "url": "https://i.pinimg.com/736x/a0/78/8b/a0788b50c4a5997684b4bf79070ae536.jpg",
+      "topics": [
+        "Pešadija",
+        "automatar",
+        "MP40",
+        "torbice",
+        "dvogled"
+      ],
+      "type": "consulted-reference",
+      "use": "Vizuelno pregledan crtež; jedinica i poreklo nisu potvrđeni. Nije sačuvan kao projektni original.",
+      "recorded_on": "2026-11-29"
+    },
+    {
+      "id": "user-extra-zeltbahn-gunner",
+      "url": "https://i.pinimg.com/736x/0f/7b/3a/0f7b3a71a4dfc3d8a9cb06d63e7bbe5e.jpg",
+      "topics": [
+        "Mitraljezac",
+        "maskirno šatorsko krilo",
+        "Zeltbahn",
+        "kapuljača"
+      ],
+      "type": "consulted-reference",
+      "use": "Vizuelno pregledan prikaz figure sa knjigom u uglu; jedinica, autor i licenca nepotvrđeni. Nije sačuvan kao projektni original.",
+      "recorded_on": "2026-11-29"
+    },
+    {
+      "id": "user-extra-infantry-models",
+      "url": "https://d7z22c0gz59ng.cloudfront.net/japan_contents/img/usr/item/3/35371/35371_1.jpg",
+      "topics": [
+        "Pešadija",
+        "makete",
+        "mitraljez",
+        "fišeklije",
+        "pet figura"
+      ],
+      "type": "consulted-reference",
+      "use": "Vizuelno pregledana fotografija pet oslikanih figura; izvor proizvoda i datiranje uniforme nisu ovde potvrđeni. Nije sačuvana u projektu.",
+      "recorded_on": "2026-11-29"
+    },
+    {
+      "id": "user-winter-camouflage-model",
+      "url": "https://www.super-hobby.rs/zdjecia/9/2/6/114_rd.jpg",
+      "topics": [
+        "Zimska uniforma",
+        "maskirna jakna i pantalone",
+        "maketa"
+      ],
+      "type": "consulted-reference",
+      "use": "Vizuelno pregledana maketa; konkretna jedinica, datum i tačan model kompleta nepotvrđeni. Nije sačuvana u projektu.",
+      "recorded_on": "2026-11-29"
+    },
+    {
+      "id": "user-winter-white-thumbnail",
+      "url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFoVhoQLJHg73qPX7t5c5tYwP-X-aQo6fPBZaQWtK0z1GqUId0xUAxWCGw&s=10",
+      "topics": [
+        "Zimska uniforma",
+        "bela navlaka",
+        "redenici",
+        "mitraljesci"
+      ],
+      "type": "consulted-reference",
+      "use": "Pregledana mala kopija preko Google slike; izgleda kolorisano, poreklo nepotvrđeno. Ne koristiti za tačne boje; original nije utvrđen niti sačuvan u projektu.",
+      "recorded_on": "2026-11-29"
+    },
+    {
+      "id": "us-manual-1945-ch9",
+      "url": "https://www.ibiblio.org/hyperwar/Germany/HB/HB-9.html",
+      "topics": [
+        "Heer",
+        "SS",
+        "Luftwaffe",
+        "oprema",
+        "kape",
+        "tenkisti",
+        "činovi"
+      ],
+      "type": "consulted-reference",
+      "use": "Primarni američki priručnik iz 1945; odgovarajuće table sačuvane lokalno. Tadašnji pregled sa ograničenjima savezničkih saznanja.",
+      "recorded_on": "2026-11-29"
+    },
+    {
+      "id": "us-manual-1945-ch9-heeres-insignia",
+      "url": "https://www.lonesentry.com/manuals/tme30/ch9sec2.html",
+      "topics": [
+        "Heer",
+        "kragne",
+        "naramenice",
+        "Litzen",
+        "činovi"
+      ],
+      "type": "consulted-reference",
+      "use": "Pregledan prepis istog ratnog priručnika; nije nezavisan drugi istorijski dokaz.",
+      "recorded_on": "2026-11-29"
+    },
+    {
+      "id": "us-manual-1945-ch9-clothing",
+      "url": "https://ww1.lonesentry.com/manuals/tme30/ch9sec1.html",
+      "topics": [
+        "Odeća",
+        "poljska bluza",
+        "oprema",
+        "period"
+      ],
+      "type": "consulted-reference",
+      "use": "Pregledan prepis priručnika TM-E 30-451; upozorava na nepotpunost ratnih informacija.",
+      "recorded_on": "2026-11-29"
+    },
+    {
+      "id": "bundesarchiv-yugoslavia-guide",
+      "url": "https://www.bundesarchiv.de/im-archiv-recherchieren/archivgut-recherchieren/nach-themen/die-zerschlagung-jugoslawiens-im-zweiten-weltkrieg/",
+      "topics": [
+        "Jugoslavija",
+        "jedinice",
+        "arhiva",
+        "ratne fotografije"
+      ],
+      "type": "consulted-reference",
+      "use": "Institucionalni putokaz ka vojnim fondovima i fotografijama; ne određuje sam izgled uniforme.",
+      "recorded_on": "2026-11-29"
+    },
+    {
+      "id": "drvar-report-1944",
+      "url": "https://znaci.org/zb/4_4_26_2.pdf",
+      "topics": [
+        "Drvar",
+        "izveštaj",
+        "1944",
+        "Prinz Eugen",
+        "Brandenburg"
+      ],
+      "type": "consulted-reference",
+      "use": "Pregledan indeksirani izveštaj od 3. juna 1944; kontekst snaga, ne dokaz boje uniforme.",
+      "recorded_on": "2026-11-29"
+    },
+    {
+      "id": "mountain-manual-mirror",
+      "url": "https://landsurvival.com/MANUALS/UsArmyWwiiGermanMountainWarfare1944.pdf",
+      "topics": [
+        "Brdska uniforma",
+        "Jäger",
+        "runolist",
+        "SS",
+        "rezervna veza"
+      ],
+      "type": "consulted-reference",
+      "use": "Drugi host iste publikacije Special Series 21; nije nezavisni istorijski izvor.",
+      "recorded_on": "2026-11-29"
+    },
+    {
+      "id": "awm-luftwaffe-tropical",
+      "url": "https://collection.awm.gov.au/C392793",
+      "topics": [
+        "Luftwaffe",
+        "tropska bluza",
+        "khaki",
+        "mediteranski prostor"
+      ],
+      "type": "consulted-reference",
+      "use": "Pregledan muzejski opis REL28088; nije dokaz da su sve nemačke uniforme u Jugoslaviji bile khaki.",
+      "recorded_on": "2026-11-29"
+    },
+    {
+      "id": "natlib-parachutists-crete",
+      "url": "https://natlib.govt.nz/records/23033701",
+      "topics": [
+        "Padobranci",
+        "Krit",
+        "1941",
+        "navlaka",
+        "Luftwaffe"
+      ],
+      "type": "consulted-reference",
+      "use": "Konsultovan indeksirani opis fotografije; Krit nije Drvar i ne potvrđuje komplet SS 500.",
+      "recorded_on": "2026-11-29"
+    },
+    {
+      "id": "rejected-mountain-officer-plate",
+      "url": "https://commons.wikimedia.org/wiki/File:1943_Handbook_On_German_Military_Forces_Page_069_TM-E_30-451_Army_(Wehrmacht_)_continental_uniforms_mountain_troops_-_no_known_copyright.jpg",
+      "topics": [
+        "Brdska uniforma",
+        "oficiri",
+        "proveren pa odbačen kao vojnički uzor"
+      ],
+      "type": "consulted-reference",
+      "use": "Tabla vizuelno pregledana: natpisi označavaju potporučnike i kapetana. Ne koristiti kao glavni prikaz običnog brdskog vojnika. Nije dodata u projekat.",
+      "recorded_on": "2026-11-29"
+    },
+    {
+      "id": "mountain-crossing-1943",
+      "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-204-1721-04,_Jugoslawien,_Gebirgsj%C3%A4ger_bei_Fluss-%C3%9Cberquerung.jpg",
+      "topics": [
+        "Brdske jedinice",
+        "Jugoslavija",
+        "decembar 1943",
+        "prelaz reke"
+      ],
+      "type": "consulted-reference",
+      "use": "Pregledana fotografija Przibille: lica u prvom planu nisu potvrđena kao obični vojnici. Dopunski kontekst, nije izabran glavni vojnički uzor niti sačuvan u projektu.",
+      "recorded_on": "2026-11-29"
+    },
+    {
+      "id": "juniorgeneral-ww2-index",
+      "url": "https://www.juniorgeneral.org/index.php/figure/figureList/ww2",
+      "type": "secondary-art-discovery-index",
+      "topics": [
+        "Junior General",
+        "2D art",
+        "papirne figure",
+        "WW2",
+        "Nemci",
+        "Italijani",
+        "partizani"
+      ],
+      "use": "Pregledan indeks i otvoreno pet konkretnih listova. Sadrži savremene autorske crteže za štampanje; upotrebljiv za stil, poze i raspored opreme, uz zasebnu istorijsku proveru.",
+      "recorded_on": "2026-11-29"
+    },
+    {
+      "id": "juniorgeneral-german-mountain",
+      "url": "https://www.juniorgeneral.org/index.php/figure/view/MountainTroops143",
+      "art_url": "https://www.juniorgeneral.org//donated/2009/april17/mtn.png",
+      "type": "secondary-paper-miniature-art",
+      "topics": [
+        "Junior General",
+        "brdska uniforma",
+        "Gebirgsjäger",
+        "skije",
+        "mitraljez"
+      ],
+      "creator": "Doughnut Dude",
+      "license_as_shown_on_page": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "Vizuelno pregledan list nemačkih brdskih vojnika, više oružja, skije i krplje. Stil i poze su korisni; oznake i raznovremeno naoružanje ne potvrđuju jedan istorijski komplet ili period.",
+      "local_copy": "Pregledana privremena kopija; nije uvezena u projekat niti mapu uniformi.",
+      "recorded_on": "2026-11-29"
+    },
+    {
+      "id": "juniorgeneral-yugoslav-partisans",
+      "url": "https://www.juniorgeneral.org/index.php/figure/view/YugoslavPartisans",
+      "art_url": "https://www.juniorgeneral.org//donated/2011/nov11/part.png",
+      "type": "secondary-paper-miniature-art",
+      "topics": [
+        "Junior General",
+        "partizani",
+        "Jugoslavija",
+        "bočni prikaz",
+        "poze"
+      ],
+      "creator": "Vasily Zaitzev",
+      "license_as_shown_on_page": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "Vizuelno pregledan list jugoslovenskih partizana, 2011, sa puškama, automatima i mitraljezima. Likovni i pozni uzor, ne primarni dokaz uniforme.",
+      "local_copy": "Pregledana privremena kopija; nije uvezena u projekat niti mapu uniformi.",
+      "recorded_on": "2026-11-29"
+    },
+    {
+      "id": "juniorgeneral-italian-alpini",
+      "url": "https://www.juniorgeneral.org/index.php/figure/view/MountainTroops",
+      "art_url": "https://www.juniorgeneral.org//donated/jakub/w2alpini.gif",
+      "type": "secondary-paper-miniature-art",
+      "topics": [
+        "Junior General",
+        "Italijani",
+        "Alpini",
+        "brdska uniforma",
+        "minobacač",
+        "posada"
+      ],
+      "creator": "Jakub Sawicki",
+      "license_as_shown_on_page": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "Vizuelno pregledan list italijanskih Alpina sa Carcano, MAB, Breda, skijama, mulom i artiljerijskim posadama. Posebne oznake Alpina ne prenositi na sve Italijane.",
+      "local_copy": "Pregledana privremena kopija; nije uvezena u projekat niti mapu uniformi.",
+      "recorded_on": "2026-11-29"
+    },
+    {
+      "id": "juniorgeneral-yugoslavia-1941",
+      "url": "https://www.juniorgeneral.org/index.php/figure/view/Infantry65",
+      "art_url": "https://www.juniorgeneral.org//donated/2010/march27/yugo.png",
+      "type": "secondary-paper-miniature-art",
+      "topics": [
+        "Junior General",
+        "Heer",
+        "Jugoslavija",
+        "1941",
+        "pešadija",
+        "podoficir",
+        "oficir"
+      ],
+      "creator": "Judiel Lumbad",
+      "license_as_shown_on_page": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "Vizuelno pregledan list nazvan 1941 Invasion of Yugoslavia: strelci, vezista, bolničar, podoficir i oficiri. Natpis ilustratora je sekundarna identifikacija; konkretne divizije nisu potvrđene. Stranica navodi CC BY-NC-SA 4.0, a slika ima zaseban tekst o ličnoj upotrebi i dozvolama; uslove ne smatrati automatski razjašnjenim.",
+      "local_copy": "Pregledana privremena kopija; nije uvezena u projekat niti mapu uniformi.",
+      "recorded_on": "2026-11-29"
+    },
+    {
+      "id": "juniorgeneral-german-winter-1941",
+      "url": "https://www.juniorgeneral.org/index.php/figure/view/InfantryWinter",
+      "art_url": "https://www.juniorgeneral.org//donated/2009/may01/winter1.png",
+      "type": "secondary-paper-miniature-art",
+      "topics": [
+        "Junior General",
+        "zimska uniforma",
+        "1941–42",
+        "bela navlaka",
+        "šinjel",
+        "posade"
+      ],
+      "creator": "Clive",
+      "license_as_shown_on_page": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "Vizuelno pregledan list Istočnog fronta 1941–42: poljska odeća, improvizovane bele navlake, snežne košulje, MG i minobacačke poze. Koristan za razlikovanje zimskog sloja od osnovne uniforme; prikaz nije ratni dokaz datiranja svakog detalja.",
+      "local_copy": "Pregledana privremena kopija; nije uvezena u projekat niti mapu uniformi.",
+      "recorded_on": "2026-11-29"
+    }
+  ],
+  "project_examples": [
+    {
+      "asset_path": "assets/images/armies/nemci/vojnici/vojnik-09.png",
+      "title": "Poljska uniforma, jednobojni komplet",
+      "description": "Sivozelena bluza i pantalone, šlem, opasač i fišeklije; čist prikaz osnovnih masa uniforme.",
+      "classification": "Pešadijski vojnički izgled; projektna nemačka zbirka, verovatno Heer. Konkretna jedinica, čin i godina nisu potvrđeni.",
+      "use_limitations": "Uporediti sa strelcem iz četiri ugla i poljskom uniformom na tabli I.",
+      "evidence_type": "Projektni art; nije samostalan istorijski dokaz",
+      "source_index": "assets/images/armies/index.csv",
+      "external_creator": "Nije utvrđen u pregledanim lokalnim metapodacima",
+      "view": "koso",
+      "dimensions": [
+        74,
+        73
+      ],
+      "sha256": "a972e89078164b44b9922d38c66604810cecdd1a24e70a486c36a29ff06f5b98"
+    },
+    {
+      "asset_path": "assets/images/armies/nemci/vojnici/vojnik-18.png",
+      "title": "Poljska bluza i svetlije pantalone",
+      "description": "Tamnija bluza, sivkaste pantalone, šlem i čizme; dobar primer da gornji i donji deo ne moraju biti iste nijanse.",
+      "classification": "Pešadijski vojnički izgled; pripadnost Heer-u je radna procena, bez potvrđene divizije i datuma.",
+      "use_limitations": "Razlika boje tkanine može ostati; ne određivati M36/M40 samo iz nekoliko piksela.",
+      "evidence_type": "Projektni art; nije samostalan istorijski dokaz",
+      "source_index": "assets/images/armies/index.csv",
+      "external_creator": "Nije utvrđen u pregledanim lokalnim metapodacima",
+      "view": "bocno",
+      "dimensions": [
+        61,
+        72
+      ],
+      "sha256": "77e781c9d74df733cc270f0708408096832a2a7ec13a83f0c17c3e7cba80241d"
+    },
+    {
+      "asset_path": "assets/images/armies/nemci/vojnici/vojnik-10.png",
+      "title": "Maskirni gornji sloj, jednobojne pantalone",
+      "description": "Gornji deo ima šaru, pantalone ostaju jednobojne. Koristan za razdvajanje slojeva, oružja i remenja.",
+      "classification": "Pešadija; Heer ili Waffen-SS i konkretna jedinica nisu pouzdano razlučivi iz ovog crteža.",
+      "use_limitations": "Tip šare i navlake potvrditi istorijskim izvorom; slika nije dokaz konkretnog maskirnog uzorka.",
+      "evidence_type": "Projektni art; nije samostalan istorijski dokaz",
+      "source_index": "assets/images/armies/index.csv",
+      "external_creator": "Nije utvrđen u pregledanim lokalnim metapodacima",
+      "view": "bocno",
+      "dimensions": [
+        74,
+        73
+      ],
+      "sha256": "81dc6c6c16eb526f80569fbd2f45d144580c91d742c3bc4fc034093b88dd0769"
+    },
+    {
+      "asset_path": "assets/images/armies/nemci/vojnici/vojnik-20.png",
+      "title": "Bela zimska navlaka samo gore",
+      "description": "Bela navlaka šlema i gornji deo, sivkaste pantalone, čizme i oprema u odvojenim bojama.",
+      "classification": "Pešadijski zimski izgled; organizacija, jedinica, čin i period nisu posebno potvrđeni.",
+      "use_limitations": "Primer kombinovanja zimskog sloja sa postojećom odećom; ne nazivati ceo komplet belim.",
+      "evidence_type": "Projektni art; nije samostalan istorijski dokaz",
+      "source_index": "assets/images/armies/index.csv",
+      "external_creator": "Nije utvrđen u pregledanim lokalnim metapodacima",
+      "view": "bocno",
+      "dimensions": [
+        80,
+        80
+      ],
+      "sha256": "84db4d5870422bc02441a733c1b08eac11f2fababe30cdc5803c0af1cffb9a1d"
+    },
+    {
+      "asset_path": "assets/images/armies/nemci/vojnici/mitraljesci/mitraljezac-zima-01.png",
+      "title": "Beli zimski komplet, mitraljezac",
+      "description": "Svetla jakna i pantalone, beli pokrivač šlema, puškomitraljez i torbice za opremu; čitljiva jednobojna snežna silueta.",
+      "classification": "Mitraljezac / pešadija; jedinica i tačan čin nisu potvrđeni.",
+      "use_limitations": "Bela odeća odgovara prikazu snežnog zaklona; ne birati je za nivo bez snega po automatizmu.",
+      "evidence_type": "Projektni art; nije samostalan istorijski dokaz",
+      "source_index": "assets/images/armies/index.csv",
+      "external_creator": "Nije utvrđen u pregledanim lokalnim metapodacima",
+      "view": "bocno",
+      "dimensions": [
+        75,
+        75
+      ],
+      "sha256": "04b89dfb9bcf723a26238a27b2e5f89bd1d93f107fc730e12b2f584e85f107fa"
+    },
+    {
+      "asset_path": "assets/images/armies/nemci/vojnici/pokret/pokret-zima-01.png",
+      "title": "Zimska oprema u hodu",
+      "description": "Svetliji ogrtač ili kaput, pokrivač šlema, ranac i puška preko ramena; koristan raspored slojeva i tereta.",
+      "classification": "Pešadijski prikaz u pokretu; konkretan tip kaputa, jedinica i čin nisu utvrđeni.",
+      "use_limitations": "Slojeve i njihovu debljinu uzeti kao likovni primer; ne pripisivati model parki ili krznu bez potvrde.",
+      "evidence_type": "Projektni art; nije samostalan istorijski dokaz",
+      "source_index": "assets/images/armies/index.csv",
+      "external_creator": "Nije utvrđen u pregledanim lokalnim metapodacima",
+      "view": "bocno",
+      "dimensions": [
+        39,
+        76
+      ],
+      "sha256": "27c96a513299582857cfcac3e6e9608758cfee5d3e8cf43c705d4b2a6cba33e5"
+    },
+    {
+      "asset_path": "assets/images/armies/nemci/vojnici/narednik-01.png",
+      "title": "Podoficirski projektni prikaz",
+      "description": "Bočna kapa, jednobojna bluza i pantalone, opasač sa opremom i automatsko oružje.",
+      "classification": "U projektu nazvan narednik; tačan nemački čin i jedinica nisu potvrđeni čitljivim oznakama.",
+      "use_limitations": "Voditi zasebno od običnog vojnika; za čin proveriti istorijske kragne, naramenice i rukav.",
+      "evidence_type": "Projektni art; nije samostalan istorijski dokaz",
+      "source_index": "assets/images/armies/index.csv",
+      "external_creator": "Nije utvrđen u pregledanim lokalnim metapodacima",
+      "view": "koso",
+      "dimensions": [
+        74,
+        74
+      ],
+      "sha256": "afd96e121596e8e8e676f0e31e8147353bd45c91a59b162da8a357fd647026e3"
+    },
+    {
+      "asset_path": "assets/images/armies/nemci/vojnici/oficir-03.png",
+      "title": "Oficirski projektni prikaz",
+      "description": "Kapa sa štitnikom, duža bluza sa džepovima, braon opasač i pištolj; jasno drugačija komandna silueta.",
+      "classification": "U projektu nazvan oficir; konkretan čin, jedinica i vreme nisu potvrđeni.",
+      "use_limitations": "Koristan za oficira, ne za osnovnu pešadijsku uniformu; boju opasača i detalje proveriti prema odabranom periodu.",
+      "evidence_type": "Projektni art; nije samostalan istorijski dokaz",
+      "source_index": "assets/images/armies/index.csv",
+      "external_creator": "Nije utvrđen u pregledanim lokalnim metapodacima",
+      "view": "koso",
+      "dimensions": [
+        42,
+        75
+      ],
+      "sha256": "e153b24792725a40997da9b77bb4d49fa6291071be2db2b24f1c625e019daecb"
+    },
+    {
+      "asset_path": "assets/images/armies/nemci/vojnici/pokret/pokret-zima-06.png",
+      "title": "Dugi šinjel sa kapom sa štitnikom",
+      "description": "Dugi tamni kaput, kapa sa štitnikom, opasač i čizme; projektni primer zimske komandne siluete.",
+      "classification": "Komandni izgled prema kapi; konkretan čin i organizacija nisu potvrđeni, naziv datoteke ih ne određuje.",
+      "use_limitations": "Ne prikazivati kao osnovni šinjel svakog pešadinca; kroj, oznake i razlike po činu proveriti zasebno.",
+      "evidence_type": "Projektni art; nije samostalan istorijski dokaz",
+      "source_index": "assets/images/armies/index.csv",
+      "external_creator": "Nije utvrđen u pregledanim lokalnim metapodacima",
+      "view": "bocno",
+      "dimensions": [
+        40,
+        74
+      ],
+      "sha256": "72cb27c91afea3d566ece1303ac2cfd05fb596be21b157bb15847412f21a5348"
+    }
+  ],
+  "map_grouping": "Isključivo prema uniformi: jedan unos sa više slika; zajednički opis jednom, a izvor, organizacija, rod, jedinica, čin, period i pouzdanost uz odgovarajuću sliku. Ne spajati različite potvrđene krojeve ili šare kao da su identični.",
+  "source_retention": "Čuvati svaki korisnikov i sadržajno konsultovan online izvor, uključujući odbačene ili nepotvrđene: URL, temu/ključne reči, šta dokazuje, ograničenja i status lokalne kopije. Pre nove pretrage koristiti lokalni indeks IZVORI.md i ovaj registar."
+}

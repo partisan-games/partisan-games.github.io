@@ -15,10 +15,11 @@ const folders = {
     'TopViewSprite.js', 'FighterBomberSprite.js', 'AttackPlaneSprite.js', 'fighterBomberPlanes.js', 'PictureAircraftSprite.js', 'topAircraftArt.js'],
   'core/actor/artillery': ['GunCrew.js', 'crewArt.js', 'FlakSprite.js', 'FieldGunSprite.js', 'MortarSprite.js', 'AntiTankGunSprite.js', 'BunkerSprite.js',
     'ShoreMachineGunSprite.js', 'ShoreDestruction.js', 'shoreNestArt.js'],
-  'core/actor/soldiers': ['machineGunnerArt.js', 'RiflemanSprite.js', 'CannonCrewSprite.js', 'MortarCrewSprite.js', 'SkirmisherSprite.js',
+  'core/actor/soldiers': ['courierArt.js', 'machineGunnerArt.js', 'RiflemanSprite.js', 'CannonCrewSprite.js', 'MortarCrewSprite.js', 'SkirmisherSprite.js',
     'FlagBearerSprite.js', 'flagBearerArt.js', 'Flag.js', 'MachineGunnerSprite.js', 'GrenadierSprite.js',
     'TrenchSoldierSprite.js', 'PartisanSprite.js', 'FrontEnemySprite.js', 'frontEnemyArt.js', 'frontStandingArt.js'],
-  'core/actor/vehicles': ['TankSprite.js', 'VehicleSprite.js', 'GunCarrierSprite.js', 'RoadVehicleSprite.js', 'roadVehicleArt.js'],
+  'core/actor/vehicles': ['TankSprite.js', 'VehicleSprite.js', 'GunCarrierSprite.js', 'RoadVehicleSprite.js', 'roadVehicleArt.js',
+    'CrossingVehicle.js'],
   // a bomber's guns are seen in the story of the fighter they fire at
   'core/gameplay/bodies/aircraft': ['wreck.js', 'GunTurrets.js'],
   'core/gameplay/bodies/artillery': ['ArtilleryPiece.js'],
@@ -35,7 +36,7 @@ const folders = {
   'scenes/bunker': ['Main.js', 'Mina.js'],
   'scenes/neretva': ['Main.js', 'AirAttack.js', 'Battlefield.js', 'BridgeCrossing.js'],
   // The street tank views reuse the Panzer III and T-34-85 already shown in the catalog.
-  'scenes/otpisani': ['Main.js', 'streets.js', 'Panorama.js', 'AmbushView.js', 'CrossingTank.js', 'CrossingArmoredCar.js', 'VehicleGun.js',
+  'scenes/otpisani': ['Main.js', 'streets.js', 'Panorama.js', 'AmbushView.js', 'CrossingTank.js', 'CrossingArmoredCar.js',
     'ThrownGrenade.js', 'ReliefTank.js'],
   'scenes/ustanak': [
     'Main.js', 'startScreen.js', 'Turns.js', 'airTarget.js', 'Battlefield.js', 'GroundLayer.js', 'Terrain.js', 'Wind.js', 'WindEffects.js',
@@ -48,8 +49,7 @@ const folders = {
   // PartisanAim is the existing Partisan's aiming configuration; look libraries and mesh dressers are shown
   // through their owning character stories rather than as duplicate actors.
   'core3d/actor/derived/ww2': ['PartisanAim.js', 'partisanLooks.js', 'italianLooks.js', 'shapeM33.js', 'soldierFace.js', 'savoBlouse.js'],
-  // the cannon fires through the Ammo physics world, which its stage does not have yet
-  'core3d/actor/derived': ['Cannon.js', 'RenaultTracks.js', 'HotchkissTracks.js', 'tankCondition.js'],
+  'core3d/actor/derived': ['RenaultTracks.js', 'HotchkissTracks.js', 'tankCondition.js'],
   // bases of the planes, a plane's look, and its missile, seen in the planes' stories
   // the planes are looks of the Warplane body, seen in its' stories
   'core3d/aircraft/derived': ['Bomber.js', 'FlyingFortress.js', 'Liberator.js', 'Messerschmitt.js', 'Mitchell.js', 'Spitfire.js'],

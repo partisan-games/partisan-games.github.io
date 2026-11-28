@@ -3,15 +3,19 @@ import Renderer2D from './Renderer2D.js'
 import { canvas2d, viewport } from '/core/io/canvas2d.js'
 import imageReady from '/core/io/imageReady.js'
 import { wreckFor } from '/core/actor/wreckView.js'
+import { isTouchScreen } from '/config.js'
 
 /**
  * A 2D game. `view`, in the world's pixels `{ width, height }`, is the part of the world it must always show: scaled to
  * fit the screen whole, the rest of the screen showing more around it; without one the world is drawn one to one.
+ * `phoneView` is the smaller part a phone shows, so its soldiers are bigger there.
  */
 export default class Scene2D extends Scene {
-  constructor({ canvas = canvas2d, view: required = null, ...params }) {
+  constructor({ canvas = canvas2d, view: required = null, phoneView = null, ...params }) {
     super({ canvas, ...params })
     viewport.required = required
+    viewport.phone = phoneView
+    if (isTouchScreen && required && required.width > required.height) this.ui.askForLandscape()
     this.backgroundColor = null
     this.renderer = new Renderer2D({ canvas: this.canvas })
     this.audioWorldOffset = { x: 0, y: 0 }

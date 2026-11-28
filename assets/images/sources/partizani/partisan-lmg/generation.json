@@ -1,0 +1,83 @@
+{
+  "tool": "OpenAI ImageGen",
+  "source": "poses.png",
+  "prompt": "Draw a finished transparent hand-drawn pixel art game animation sheet 1024px wide x1280px high, EXACTLY FOUR columns and FIVE rows, 20 complete poses in invisible256x256 cells. FIRST reference is the character identity to redraw properly at higher native resolution: slim adult Yugoslav partisan machinegunner, clean-shaven long face, dark hair, pale khaki sidecap with tiny red star, light olive gray tunic and dark olive trousers, brown belt/pouches and dark boots. Carries the SAME BREN style light machinegun with wood shoulder stock, long narrow barrel and distinctive vertical TOP MOUNTED curved magazine above receiver. Never substitute rifle or submachinegun, keep this same weapon in ALL20poses. SECOND reference is the approved illustration/pixel style, not a different character to copy: restrained flat pixel clusters, selective fine dark edges, few muted colors, natural small adult head, plain fabric with quiet folds, no camouflage, no gritty photo shading, no caricature. Every pose is STRICT SIDE PROFILE facing SCREEN RIGHT; all feet share baseline, consistent anatomy and size, man stands roughly190-200px tall, empty transparent margins around every complete sprite. Row1 FOUR subtle idle breathing poses standing with machinegun low across chest, stable boots and cap, no jitter. Row2 FOUR consecutive natural jogging strides with heavy gun at waist: left contact, passing, right contact, passing, distinct alternating legs, controlled low torso. Row3 FOUR FIRING recoil frames while KNEELING with one knee on ground and other foot planted, aimed HORIZONTALLY RIGHT, gun butt against shoulder, muzzle forward to right, TOP curved magazine visible, same scale body. Stable knee, face and feet; only natural small shoulder/gun recoil and arms. NO muzzleflash, smoke, bullets (game adds effects). Row4 FOUR nonfatal bullet HIT reactions while STANDING with small dark-red stain upper chest tunic: impact flinch, lean, settle, recover. Row5 FOUR FATAL collapse poses while holding same Bren: first bloody chest knees buckle, second sinks to knee, third settling onto side, final fully down lying on SIDE with relaxed limbs and eyes shut and machinegun dropped alongside. Last pose is visibly dead with dark-red bullet wound stain on tunic and modest smear beside chest, NO gore. Stain persists through ALL hit and fall frames including LAST. Entire person and long gun fit separately in each cell even in broad final fall. Same physical body dimensions and outfit in all frames, no squashing. No labels, no grid, no scenery, no ground shadows, no background color wash, actual ALPHA TRANSPARENT background.",
+  "references": [
+    {
+      "file": "original.webp",
+      "role": "Original gunner identity, uniform and top-mounted-magazine weapon",
+      "originalProjectPath": "assets/images/game-ready/vojnici/partisan-lmg-sprites.webp"
+    },
+    {
+      "file": "../partisan-runner/catalog-restyle.png",
+      "role": "Approved drawing style, not replacement identity"
+    }
+  ],
+  "prepare": "python -B assets/images/sources/partizani/partisan-lmg/prepare.py",
+  "output": "assets/images/game-ready/vojnici/partisan-lmg-sprites.webp",
+  "cell": [
+    288,
+    256
+  ],
+  "gutter": 4,
+  "columns": 4,
+  "rows": [
+    "idle",
+    "run",
+    "attack",
+    "hit",
+    "dead"
+  ],
+  "anchor": [
+    156,
+    244
+  ],
+  "bounds": [
+    74,
+    24,
+    238,
+    244
+  ],
+  "standingPixels": 220,
+  "sourceRows": [
+    0,
+    315,
+    600,
+    830,
+    1120,
+    1402
+  ],
+  "deathColumnEdges": [
+    0,
+    280,
+    530,
+    815,
+    1122
+  ],
+  "alphaThreshold": 160,
+  "resizing": "None. Native pixels retained; only transparent margins are packed.",
+  "registration": "Cap pivots exclude the top magazine; shared baseline through idle, firing, hit and fall.",
+  "strideMetres": 1.68,
+  "attackCycleSeconds": 0.18,
+  "displayStandingPixels": [
+    55,
+    72,
+    180
+  ],
+  "blood": "Persistent chest wound in hit and all four fall poses, clearly present in final relaxed prone pose.",
+  "muzzle": {
+    "point": [
+      258,
+      125
+    ],
+    "aheadMetres": 0.8345454545454546,
+    "aboveMetres": 0.07363636363636361
+  },
+  "sha256": {
+    "original.webp": "2165c5dd4ba2c5185102a5c70028d2197b688fd41326118bfa92ab674ca08063",
+    "poses.png": "ee4f7f157d9cdaef3b0ed8881839c0d946328ab6c93e8ffa244ba4280324fa09",
+    "prepare.py": "1db7d8d170115d340115a403e19025f027fb9fea4705a9a15e34da3fb6c7c799",
+    "partisan-lmg-sprites.webp": "a367591dcd22bb97585551d6a8fa4bf95dc6813ccf3a17136c31ad9b9b23de45",
+    "catalog-restyle.png": "8906e0df7f1818653e81aa1849df9bcc2456fc8f746a11d53159a39fdb393210"
+  }
+}

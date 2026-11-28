@@ -64,66 +64,6 @@ export default {
       }
     }
   },
-  'assault': {
-    'src': 'game-ready/vojnici/nemacki-jurisnik-sprites.webp',
-    'frame': {
-      'width': 128,
-      'height': 128
-    },
-    'columns': 4,
-    'anchor': {
-      'x': 64,
-      'y': 120
-    },
-    'body': [
-      14,
-      35,
-      118,
-      120
-    ],
-    'clips': {
-      'idle': {
-        'row': 0,
-        'frameCount': 4,
-        'seconds': 1.4,
-        'loop': true
-      },
-      'fire': {
-        'row': 1,
-        'frameCount': 4,
-        'seconds': 0.32,
-        'loop': false
-      },
-      'death': {
-        'row': 2,
-        'frameCount': 4,
-        'seconds': 0.64,
-        'loop': false
-      },
-      'rest': {
-        'row': 3,
-        'frameCount': 4,
-        'seconds': 1.6,
-        'loop': true
-      },
-      'walk': {
-        'row': 4,
-        'frameCount': 4,
-        'seconds': 0.8,
-        'loop': true
-      },
-      'fireUp': {
-        'row': 5,
-        'frameCount': 4,
-        'seconds': 0.32,
-        'loop': false,
-        'muzzle': {
-          'x': 100,
-          'y': 26
-        }
-      }
-    }
-  },
   'opel-blitz': {
     'src': 'game-ready/kamioni/opel-blitz-sprites.webp',
     'frame': {

@@ -419,3 +419,17 @@ test('a 2D scene shows the part of the world it needs whole on any screen, and m
   t.after(() => plain.end())
   assert.equal(view.scale, 1, 'a game that asks for no part draws one to one, as before')
 })
+
+test('on a phone a 2D scene shows its smaller phone view, drawn bigger', async t => {
+  createPageElements()
+  const { canvas2d, viewport } = await import('/core/io/canvas2d.js')
+  t.mock.method(canvas2d, 'getContext', () => new Proxy({}, { get: (o, k) => o[k] ?? (() => {}) }))
+  const scene = new Scene2D({ view: { width: 1920, height: 400 }, phoneView: { width: 1280, height: 267 } })
+  t.after(() => scene.end())
+  Object.assign(canvas2d, { width: 844, height: 390 })
+  assert.equal(viewport.onPhone, true)
+  assert.ok(Math.abs(viewport.scale - 844 / 1280) < 1e-9)
+  Object.assign(canvas2d, { width: 1920, height: 1080 })
+  assert.equal(viewport.onPhone, false)
+  assert.equal(viewport.scale, 1)
+})

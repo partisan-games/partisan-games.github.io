@@ -13,11 +13,9 @@ import { sideProjection } from '/core/actor/projection.js'
 import { screenView } from '/core/actor/worldView.js'
 import Body from '/core/gameplay/bodies/Body.js'
 import Potez, { plane } from '/core/gameplay/bodies/aircraft/Potez.js'
-import Fighter from '/core/gameplay/bodies/aircraft/Fighter.js'
 import DiveBomber from '/core/gameplay/bodies/aircraft/DiveBomber.js'
 import LevelBomber from '/core/gameplay/bodies/aircraft/LevelBomber.js'
 import Scout from '/core/gameplay/bodies/aircraft/Scout.js'
-import PictureAircraftSprite, { aircraftPictures } from '/core/actor/aircraft/PictureAircraftSprite.js'
 import Rifleman, { riflemanKinds } from '/core/gameplay/bodies/soldiers/Rifleman.js'
 import Vehicle, { vehicleKinds } from '/core/gameplay/bodies/vehicles/Vehicle.js'
 import Flak, { flak } from '/core/gameplay/bodies/artillery/Flak.js'
@@ -27,16 +25,14 @@ import Interceptor from '/core/gameplay/controllers/Interceptor.js'
 import PlaneKeys from '/core/gameplay/controllers/PlaneKeys.js'
 import RearGunner from '/core/gameplay/controllers/RearGunner.js'
 import PotezSprite, { markings } from '/core/actor/aircraft/PotezSprite.js'
-import FighterSprite from '/core/actor/aircraft/FighterSprite.js'
-import DiveBomberSprite from '/core/actor/aircraft/DiveBomberSprite.js'
+import { makeAircraft, makeGunCarrier } from '/core/actor/enemies.js'
 import RiflemanSprite from '/core/actor/soldiers/RiflemanSprite.js'
 import VehicleSprite from '/core/actor/vehicles/VehicleSprite.js'
 import FlakSprite from '/core/actor/artillery/FlakSprite.js'
 import WorldSprite from '/core/actor/WorldSprite.js'
 import { groundUnitLooks } from '/core/actor/groundUnitLooks.js'
-import GunCarrier, { gunCarrierKinds } from '/core/gameplay/bodies/vehicles/GunCarrier.js'
+import { gunCarrierKinds } from '/core/gameplay/bodies/vehicles/GunCarrier.js'
 import AirfieldGuard from './AirfieldGuard.js'
-import GunCarrierSprite, { gunCarrierPictures } from '/core/actor/vehicles/GunCarrierSprite.js'
 import { missions } from './missions.js'
 import Airfield from './Airfield.js'
 import ParallaxLayer from './ParallaxLayer.js'
@@ -49,9 +45,11 @@ const potezSink = 2.92
 
 /**
  * The part of the sky and the ground every screen shows whole, in pixels: a window 1920 px wide shows the flight as
- * before, at its natural size, a narrower one smaller, so the flight is alike on each (owner, 2026-11-28).
+ * before, at its natural size, a narrower one smaller, so the flight is alike on each (owner, 2026-11-28); a phone shows
+ * a third less, drawn bigger.
  */
 const view = { width: 1920, height: 400 }
+const phoneView = { width: 1280, height: 267 }
 /** How many pixels a metre of the world is drawn: the bodies are in metres, the levels and scenery in pixels. */
 const pxPerMeter = 30.8
 const toMeters = pixels => pixels / pxPerMeter
@@ -113,6 +111,7 @@ export default class FranjoKluzScene extends Scene2D {
       controlKeys: { ...baseControls, Space: 'Machine gun', [inputLayouts.potez.bombKey]: 'Drop bomb' },
       intro: text.intro,
       view,
+      phoneView,
       reportText: 'Prijedor, 23 May 1942\n\nThe partisans are fighting on Kozara. Your task is to seize an NDH plane and join them.',
     })
     this.manager = manager
@@ -220,11 +219,8 @@ export default class FranjoKluzScene extends Scene2D {
       body.y = body.size.height / 2
       return { body, view: new FlakSprite(body, this.views) }
     }
-    if (kind in gunCarrierKinds) {
-      const body = new GunCarrier({ ...place, kind: gunCarrierKinds[kind], y: gunCarrierKinds[kind].size.height / 2, yaw: Math.PI,
-        view: this.screenView })
-      return { body, view: new GunCarrierSprite(body, { picture: gunCarrierPictures[kind], ...this.views }) }
-    }
+    if (kind in gunCarrierKinds)
+      return makeGunCarrier(kind, { ...place, y: gunCarrierKinds[kind].size.height / 2, yaw: Math.PI, view: this.screenView }, this.views)
     const { art, attack, facing = 1 } = groundUnitLooks[kind]
     if (riflemanKinds[kind]) {
       const body = new Rifleman({ ...place, kind: riflemanKinds[kind], y: riflemanKinds[kind].size.height / 2, yaw: Math.PI,
@@ -241,20 +237,9 @@ export default class FranjoKluzScene extends Scene2D {
   createRaider(kind) {
     const options = { clock: this.session.clock, canFire: () => this.running, groundAt: x => this.groundAt(x),
       onCrash: point => this.destroyAround(point) }
-    if (kind === 'diveBomber') {
-      const body = new DiveBomber({ ...options, onImpact: point => this.bombGround(point) })
-      return { body, view: new DiveBomberSprite(body, this.views) }
-    }
-    if (kind === 'bomber') {
-      const body = new LevelBomber({ ...options, onImpact: point => this.bombGround(point) })
-      return { body, view: new PictureAircraftSprite(body, { picture: aircraftPictures.he111, ...this.views }) }
-    }
-    if (kind === 'scout') {
-      const body = new Scout(options)
-      return { body, view: new PictureAircraftSprite(body, { picture: aircraftPictures.storch, ...this.views }) }
-    }
-    const body = new Fighter({ ...options, targets: [this.player], view: this.screenView })
-    return { body, view: new FighterSprite(body, this.views) }
+    const bombs = { onImpact: point => this.bombGround(point) }
+    const own = { diveBomber: bombs, bomber: bombs, fighter: { targets: [this.player], view: this.screenView } }
+    return makeAircraft(kind, { ...options, ...own[kind] }, this.views)
   }
 
   /** What the Ju 87s dive on: the plane, only while it stands on the ground. */

@@ -6,11 +6,10 @@ import { mortar } from '/core/gameplay/bodies/artillery/Mortar.js'
 import { crater } from '/scenes/ustanak/Terrain.js'
 import { loadAtlas } from './helpers/atlas.js'
 
-let keyboard, Scene
+let Scene
 
 before(async() => {
   createPageElements()
-  ;({ keyboard } = await import('/core/io/Keyboard.js'))
   Scene = (await import('/scenes/ustanak/Main.js')).default
 })
 
@@ -22,10 +21,7 @@ function createScene(t, { tempo = 'turns', mode = 'jedan-igrac' } = {}) {
   const scene = new Scene()
   scene.init()
   scene.clear = () => {}
-  t.after(() => {
-    keyboard.reset()
-    scene.end()
-  })
+  t.after(() => scene.end())
   const screen = document.createElement('div')
   screen.id = 'start-screen'
   screen.innerHTML = `<input type="radio" name="tempo" value="${tempo}" checked>`
@@ -171,15 +167,15 @@ test('the scene routes shared keys only to the active human gun', t => {
   scene.vsComputer = false
   scene.turns.waitForRelease = false
   const [own, enemy] = scene.guns
-  keyboard.pressed.Space = true
+  scene.keyboard.pressed.Space = true
   scene.handleInput(.5)
   assert.equal(own.force, mortar.minForce + mortar.chargeRate * .5)
   assert.equal(enemy.force, mortar.minForce)
-  keyboard.pressed.Space = false
+  scene.keyboard.pressed.Space = false
   scene.handleInput(.01)
   scene.update(0, 0)
   assert.equal(scene.turns.phase, 'flight')
-  keyboard.pressed.Space = true
+  scene.keyboard.pressed.Space = true
   scene.handleInput(.5)
   assert.equal(enemy.force, mortar.minForce)
   own.shells.projectiles.forEach(shell => shell.setState('idle'))
@@ -189,9 +185,9 @@ test('the scene routes shared keys only to the active human gun', t => {
   scene.session.update(1.2)
   scene.handleInput(.5)
   assert.equal(enemy.force, mortar.minForce, 'held fire does not transfer to the next player')
-  keyboard.pressed.Space = false
+  scene.keyboard.pressed.Space = false
   scene.handleInput(.01)
-  keyboard.pressed.Space = true
+  scene.keyboard.pressed.Space = true
   scene.handleInput(.5)
   assert.equal(enemy.force, mortar.minForce + mortar.chargeRate * .5)
   assert.equal(own.force, mortar.minForce)
@@ -201,11 +197,11 @@ test('a player can charge and fire while the opening instructions remain visible
   const scene = createScene(t)
   scene.announceTurn()
   scene.handleInput(0)
-  keyboard.pressed.Space = true
+  scene.keyboard.pressed.Space = true
   scene.handleInput(.2)
   assert.ok(scene.guns[0].charged)
   assert.equal(scene.crews[0].state, 'load', 'the crew loads while fire is held')
-  keyboard.pressed.Space = false
+  scene.keyboard.pressed.Space = false
   scene.handleInput(0)
   scene.update(0, 0)
   assert.equal(scene.turns.phase, 'flight')
@@ -294,12 +290,12 @@ test('round transitions preserve scores, alternate opening sides and cancel old 
   assert.equal(scene.canShoot(0), false)
   scene.update(1, 1)
   assert.deepEqual(scene.score, [1, 0], 'the round is counted only once')
-  keyboard.pressed.Space = true
+  scene.keyboard.pressed.Space = true
   scene.nextRound()
   assert.equal(scene.round, 2)
   assert.equal(scene.turns.active, 1)
   assert.equal(scene.turns.waitForRelease, true)
-  assert.equal(keyboard.isDown({ codes: ['Space'] }), false)
+  assert.equal(scene.keyboard.isDown({ codes: ['Space'] }), false)
   assert.equal(scene.ai.nextForce, null)
   assert.equal(scene.children.includes(own), false, 'the guns of the last round are gone')
   assert.equal(scene.guns[0].charged, false)
@@ -425,13 +421,13 @@ test('a hill rises between the mortars, which stand on level ground', async t =>
   assert.equal(scene.groundAt(scene.guns[0].x), 0, 'the mortars stand on level ground')
 })
 
-test('the mortars stand as far apart on a narrow, a wide and a tall screen, the field shown whole', async t => {
+test('the mortars stand as far apart on a narrow, a wide and a tall screen, closer on a phone, the field shown whole', async t => {
   const { canvas2d, viewport } = await import('/core/io/canvas2d.js')
-  for (const [width, height] of [[1024, 768], [3440, 1440], [844, 390]]) {
+  for (const [width, height, field] of [[1024, 768, 48], [3440, 1440, 48], [844, 390, 36]]) {
     Object.assign(canvas2d, { width, height })
     const scene = createScene(t)
     const [left, right] = scene.guns
-    assert.ok(Math.abs(right.x - left.x - (48 - 2 * 3.75)) < 1e-9, `${width}×${height}`)
+    assert.ok(Math.abs(right.x - left.x - (field - 2 * 3.75)) < 1e-9, `${width}×${height}`)
     assert.ok(left.x * 40 >= 0 && right.x * 40 <= viewport.width, 'both on the screen')
   }
 })
@@ -455,20 +451,20 @@ test('in real time two players fire at once, the second with the arrows and Ente
   const scene = createScene(t, { tempo: 'real-time', mode: 'dva-igraca' })
   assert.equal(scene.realTime, true)
   const [own, enemy] = scene.guns
-  keyboard.pressed.Space = keyboard.pressed.Enter = true
+  scene.keyboard.pressed.Space = scene.keyboard.pressed.Enter = true
   scene.handleInput(.5)
-  keyboard.pressed.Space = keyboard.pressed.Enter = false
+  scene.keyboard.pressed.Space = scene.keyboard.pressed.Enter = false
   scene.handleInput(.01)
   assert.equal(own.hasActiveShot && enemy.hasActiveShot, true, 'both shots fly at once')
-  keyboard.pressed.Space = true
+  scene.keyboard.pressed.Space = true
   scene.handleInput(.5)
-  keyboard.pressed.Space = false
+  scene.keyboard.pressed.Space = false
   scene.handleInput(.01)
   assert.equal(own.shotsFired, 1, 'no second shot while the first flies')
   own.shells.projectiles.forEach(shell => shell.setState('idle'))
-  keyboard.pressed.Space = true
+  scene.keyboard.pressed.Space = true
   scene.handleInput(.5)
-  keyboard.pressed.Space = false
+  scene.keyboard.pressed.Space = false
   scene.handleInput(.01)
   assert.equal(own.shotsFired, 2)
 })

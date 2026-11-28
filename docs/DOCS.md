@@ -25,6 +25,8 @@ Zajednička osnova za razvoj 2D i 3D igara, sa istorijski zasnovanim sadržajem.
 
 Pokretanje projekta opisuje [README](../README.md). Istorijske slike i poreklo čuvaju se u [references/ww2-yu](references/ww2-yu/), a merni artefakti se povezuju iz tehničkog opisa.
 
+[Mapa uniformi](UNIFORME.md) obavezna je vizuelna referenca za nemački 2D i 3D art: jedan unos po uniformi, više slika i zajednički opis, sa podacima o jedinici, činu, periodu i poreklu uz slike. Organizacija mape određena je [njenim pravilima](UNIFORME.md#pravila-mape), a šira istorija i procena izvora čuvaju se u [pratećem istraživanju](references/ww2-yu/nemacke-uniforme/istrazivanje.md).
+
 ## Pojmovnik
 
 Vlasnikovi nazivi i ono što znače u kodu. Ovde idu samo pojmovi koji se stvarno koriste u razgovoru, a nisu očigledni iz koda.
@@ -71,6 +73,8 @@ Naslov kartice ima oblik „Godina: Naslov” (vlasnik, 2026-11-24): godina u `.
 
 Jedna činjenica ili odluka ima jedno autoritativno mesto; ostali dokumenti vode link do njega. Dokumentujemo trajne odluke, razloge, ograničenja i istorijske izvore. Ne prepričavamo implementaciju: spiskovi klasa i metoda, potpisi API-ja, brojevi igara i testova i slični promenljivi podaci ostaju u kodu i alatima koji ih već prikazuju. Pišemo po temi, bez dnevnika završenih koraka i kopiranja celih planova.
 
+Online izvore koje korisnik dostavi ili koje sadržajno konsultujemo trajno evidentirati u lokalnoj bazi odgovarajuće teme: tačan URL, ključne reči, šta potvrđuje i ograničenja, uz podatak postoji li lokalna kopija. Sačuvati i odbačene izvore sa razlogom; pre nove pretrage proveriti postojeći indeks. Za nemačke uniforme polazište je [indeks izvora](references/ww2-yu/nemacke-uniforme/IZVORI.md), a potpuna evidencija [sources.json](references/ww2-yu/nemacke-uniforme/sources.json).
+
 Zapis čuvamo samo ako daje trajno znanje koje nije već dostupno na drugom mestu. Uz odluku navesti razlog i bitno ograničenje; uz istorijsku tvrdnju izvor i kontekst. Ako je merenje neophodno za razumevanje ograničenja, povezati dokaz sa datumom/revizijom, bez održavanja prepisa rezultata. Predloge i otvoren posao voditi isključivo u [PLAN](PLAN.md), a ne kao važeću arhitekturu ili TODO u matičnom dokumentu.
 
 Istorijski zapis dodatno prati period, područje, korisnika opreme i varijantu; tehnički zapis prati vlasnika stanja, zavisnosti i životni ciklus. Detaljni obrasci su u odgovarajućim dokumentima. Postojeći art u `assets` ostaje istorijski prihvaćen prema [vlasnikovoj odluci](KONTEKST.md#prihvaćen-art-projekta).
@@ -89,7 +93,7 @@ Pre uklanjanja proveriti zavisnosti, a posle uskladiti skripte, metapodatke i ve
 
 Svaki novi UI element zahteva prethodno izričito odobrenje vlasnika, uključujući brojače, tekstove, indikatore, dugmad i obaveštenja. Nalog za izmenu gameplay-a ili završetak plana sam po sebi ne odobrava dodavanje UI elemenata.
 
-Tekstovi koje igre prikazuju igraču (izveštaj pre starta, zadatak, poruke u toku igre i ishodi) stoje na jednom mestu, u [scenes/texts.js](../scenes/texts.js), a [stranica tekstova](../pages/texts.html) ih prikazuje po igrama (vlasnik, 2026-11-28). Isto važi za izmenu postojećih UI tekstova: uvoda, poruka, ishoda, natpisa dugmadi i opisa kontrola. Izuzetak je usklađivanje teksta sa promenjenim gameplay-om bez kreativnosti i bez novih termina (npr. uklonjen tenk iz uvoda, „refuel” kad goriva više nema): radi se odmah i javlja vlasniku. Sve ostalo čeka odobrenje; do tada stari tekst ostaje, a predlog se pokazuje vlasniku.
+Tekstovi koje igre prikazuju igraču (izveštaj pre starta, zadatak, poruke u toku igre i ishodi) stoje na jednom mestu, u [scenes/texts.js](../scenes/texts.js); tekstovi zajedničkog UI-ja, kao poruka da se telefon okrene, stoje u [ui/texts.js](../ui/texts.js), jer UI ne sme da uvozi igre, a spisak ih uključuje, a [stranica tekstova](../pages/texts.html) ih prikazuje po igrama (vlasnik, 2026-11-28). Isto važi za izmenu postojećih UI tekstova: uvoda, poruka, ishoda, natpisa dugmadi i opisa kontrola. Izuzetak je usklađivanje teksta sa promenjenim gameplay-om bez kreativnosti i bez novih termina (npr. uklonjen tenk iz uvoda, „refuel” kad goriva više nema): radi se odmah i javlja vlasniku. Sve ostalo čeka odobrenje; do tada stari tekst ostaje, a predlog se pokazuje vlasniku.
 
 Za uputstva postojećih komandi važi dodatna odluka vlasnika: nedostajuće i netačne opise ispravljati automatski prema stvarnom kodu. Pitanje je potrebno kada dva tastera rade isto, a jedan je već naveden; skrivene prečice i granice ovog odobrenja opisuje [UI vodič](UI.md#komande-tastatura-i-touch).
 

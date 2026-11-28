@@ -1,5 +1,8 @@
 import Partisan, * as partisanModule from '/core/gameplay/bodies/soldiers/Partisan.js'
 import PartisanSprite from '/core/actor/soldiers/PartisanSprite.js'
+import Rifleman, * as riflemanModule from '/core/gameplay/bodies/soldiers/Rifleman.js'
+import RiflemanSprite from '/core/actor/soldiers/RiflemanSprite.js'
+import courierArt from '/core/actor/soldiers/courierArt.js'
 import { yawOf } from './helpers.js'
 import scales from '../scales.js'
 
@@ -14,4 +17,14 @@ export const soldiers = [
     const view = new PartisanSprite(body, { projection: stage.projection, camera: stage })
     stage.add(body, view)
     return body
-  } }))
+  } })).concat({
+  id: 'partizanski-kurir', name: 'Partizanski kurir', game: 'Katalog', pxPerMeter: scales.side,
+  way: 1, block: riflemanModule,
+  create(stage, way) {
+    const kind = riflemanModule.riflemanKinds.courier
+    const body = new Rifleman({ kind, x: stage.width / 2 / stage.projection.pxPerMeter,
+      y: kind.size.height / 2, yaw: yawOf(way), clock: stage.session.clock, targets: [stage.dummy] })
+    stage.add(body, new RiflemanSprite(body, { art: courierArt, projection: stage.projection, camera: stage }))
+    return body
+  },
+})

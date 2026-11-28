@@ -275,10 +275,13 @@ test('the corner shows the plane health, then rounds left above bombs left', t =
 
 test('soldiers face the plane, which comes from the left, and vehicles drawn that way stay as they are', t => {
   const scene = createScene(t)
-  for (const kind of ['soldier', 'assault']) {
-    assert.equal(enemyOf(scene, kind).body.forward, -1)
-    assert.equal(enemyOf(scene, kind).view.flipY, -1)
+  for (const { body, view } of scene.enemies.filter(({ body }) => body instanceof Rifleman)) {
+    assert.equal(body.forward, -1)
+    assert.equal(view.flipY, -1)
+    assert.equal(view.art.src, 'game-ready/vojnici/nemacki-strelac-sprites.webp')
   }
+  assert.ok(missions.every(mission => mission.enemies.every(({ kind }) => kind !== 'assault' && kind !== 'courier')),
+    'the partisan courier is not a German enemy in either mission')
   assert.equal(enemyOf(scene, 'truck').body.forward, -1)
   assert.equal(enemyOf(scene, 'truck').view.flipY, 1)
 })

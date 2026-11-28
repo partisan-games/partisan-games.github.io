@@ -27,6 +27,8 @@ Pripremljeni kandidati mogu biti u katalogu pre izbora za nivo. Panel ih označa
 
 Sezonska namena mora biti vidljiva u panelu. Stražar u šinjelu ima `allowedSeasons: ['winter']`: šinjel je isključivo zimska uniforma i ne koristi se u prolećnim, letnjim ili jesenjim nivoima. Ograničenje se poštuje i pri kasnijem izboru sastava nivoa.
 
+Za izbor nemačke uniforme ili novu varijantu izgleda koristi [mapu uniformi](UNIFORME.md) i proveri period, jedinicu i čin uz odgovarajuću sliku. Mapa čuva jedan unos uniforme sa više istorijskih i projektnih prikaza prema [svojim pravilima](UNIFORME.md#pravila-mape); istorijska identifikacija postojeće kataloške varijante ne proizlazi samo iz njenog naziva ili odobrenog izgleda.
+
 ## Upotreba
 
 - Katalog prikazuje aktere i scenografiju. Svaka nova ili precrtana zgrada i svaki rekvizit dobija svoju stavku u **Scenografiji**, pod odgovarajućom vrstom. Igra i katalog učitavaju isti crtež. Pozadine nivoa i efekti poput eksplozije vide se uz scenu ili aktera.
@@ -94,7 +96,7 @@ Pre predaje proveri direktan izbor `dead` i **Olupine**, dugme **Pogođen** i **
 
 Scenografija je složena po vrsti predmeta, ne po igrama, da isti predmet služi u više igara. U 2D su [pali borci i krv](../core/sceneryArt.js) kojima igre pokrivaju bojište, crkva iz Do Trsta i zakloni iz Neretve ([priče](../catalog/stories/scenery.js)); nemaju stanja, pa se samo vide. Hladna olupina je stanje `wreck` u priči svog vozila ili oruđa. Paket [Crveni krst](../pages/catalog.html#scenografija-3d/sklop) daje sedam originalnih delova ambijenta, raspoređenih u **Zgrade**, **Ograde i kapije** i **Zakloni**, i jedan zajednički sklop u **Sklopovi**, sa probama kapije i reflektora. Isti paket koristi Escape Concentration Camp; kataloški sklop nije njegov raspored niti istorijski tlocrt. [Mere, poreklo i povezivanje](../assets/models/building/crveni-krst/README.md).
 
-3D priče učitavaju FBX telo i lokalne klipove paralelno, uz čekanje svih animacija. [Pozornica](../catalog/Stage3D.js) posle pripreme izgleda grupiše neprozirne trouglove po materijalu preko [zajedničke optimizacije](../core3d/assets/optimizeGeometry.js). Pri promeni pešadijske varijante prvo se vraća sačuvana izvorna geometrija, zatim primenjuje oprema i tek onda optimizuje; sačuvati taj redosled. Detalji modela, kosti i providni redosled ostaju isti. 2D akteri koriste [manje kopije istih slika](ART.md#manje-slike-aktera-bez-promene-arta).
+3D priče učitavaju FBX telo i lokalne klipove paralelno, uz čekanje svih animacija. [Pozornica](../catalog/Stage3D.js) posle pripreme izgleda grupiše neprozirne trouglove po materijalu preko [zajedničke optimizacije](../core3d/assets/optimizeGeometry.js). Pri promeni pešadijske varijante prvo se vraća sačuvana izvorna geometrija, zatim primenjuje oprema i tek onda optimizuje; sačuvati taj redosled. Detalji modela, kosti i providni redosled ostaju isti. 2D akteri koriste [iste slike kao igre](ART.md#slike-aktera-kao-lossless-webp).
 
 Postojeću pokrivenost aktera grafikom, pripremu i povezivanje dopuna vodi [ART](ART.md). Postojanje stanja ili priče samo po sebi ne dokazuje da telo ima poseban animirani klip.
 

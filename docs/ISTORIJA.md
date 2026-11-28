@@ -4,6 +4,8 @@ Istorijske činjenice sa izvorima i pravila istraživanja: šta se dogodilo, ko 
 
 ## Izbor sadržaja igre
 
+**Nemačke uniforme:** [slikovna mapa](UNIFORME.md) je obavezno polazište za nemački 2D i 3D art: jedan unos po uniformi sa više prikaza, a jedinica, rod, čin, period i izvor uz odgovarajuću sliku. Pravila dopunjavanja su [u samoj mapi](UNIFORME.md#pravila-mape); istorijska obrazloženja, razlike krojeva i ograničenja dokaza u [istraživačkim beleškama](references/ww2-yu/nemacke-uniforme/istrazivanje.md). Odaberi referencu odgovarajućeg čina i proveri stvarni izvor; opšti spisak jedinica ili projektni crtež ne potvrđuju određeni komplet u konkretnoj bici.
+
 Pre izbora odrediti **period, područje i sukobljene strane** konkretnog nivoa. Za novog protivnika ili opremu zapisati **naziv i varijantu → ko je koristi → kada i gde → ulogu i naoružanje → izvor i stepen pouzdanosti → vezani asset i primenu u igri**. Ako podatak nije poznat, označiti ga kao neproveren; ne popunjavati pretpostavkom. Ovo je format narednih zapisa, ne tvrdnja da je istorijsko istraživanje već urađeno.
 
 Kontekst nivoa izvodi se iz istraženog događaja: **istorijski događaj → mesto i datum → jedinice i protivnici → potvrđena oprema → priča i ciljevi → teren, građevine i pozadina bitke**. Naziv mesta, priču i art pozadine ne određivati pre te provere. Fotografije, karte i opisi predela služe za izgled terena i naselja u odgovarajućem periodu; scenske pojedinosti koje izvori ne potvrđuju jasno odvojiti kao umetničku rekonstrukciju.

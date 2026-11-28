@@ -10,7 +10,6 @@ import Hummel from '/core/gameplay/bodies/vehicles/Hummel.js'
  */
 export const groundUnitLooks = {
   soldier: { art: spriteArt.rifleman },
-  assault: { art: spriteArt.assault },
   truck: { Body: Vehicle, art: spriteArt['opel-blitz'], facing: -1 },
   legionTruck: { Body: Vehicle, art: spriteArt['opel-blitz-legion'], facing: -1 },
   tank: { Body: Hummel, art: spriteArt.hummel, attack: hummelFire, facing: 1 },

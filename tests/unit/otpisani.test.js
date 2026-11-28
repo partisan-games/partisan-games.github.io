@@ -374,7 +374,7 @@ test('once a street a Red Army T-34 crosses the other way, fells up to three Ger
     scene.update(.1, 0)
   }
   assert.equal(scene.fallen - fallen, 3, 'three Germans fell to its shells')
-  assert.equal(tank.shells, 0)
+  assert.equal(tank.gun.shells, 0)
   assert.equal(scene.poeni, points, 'its kills are not the player\'s score')
   assert.equal(scene.relief, null, 'it has passed')
   scene.update(100, 0)

@@ -9,9 +9,13 @@ Prati [odobreni stil](../../../docs/ART.md#3d-pixel-art). Uporedi Kočin odobren
 
 ## Izvor i novi crtež
 
+Za svaki nemački art obavezno prvo pročitaj [bazu nemačkih uniformi u Jugoslaviji](../../../docs/UNIFORME.md) i otvori odgovarajući vizuelni izvor. Uz poreklo teksture zabeleži mesto, datum, organizaciju/rod, jedinicu ako je poznata, ulogu i šta je rekonstrukcija. Pravilo važi i za varijacije, posade i pale borce. Postojeći model, AI art i kolorizacija nisu dokaz istorijske uniforme.
+
+Odaberi komplet odgovarajućeg čina: generalske i oficirske detalje ne prenosi na običnog vojnika. Mapa ima jedan unos po uniformi sa više slika prema [pravilima mape](../../../docs/UNIFORME.md#pravila-mape); nova tekstura ili drugi izvor nisu zasebna grupa. Potvrđene krojeve, boje i oznake razlikuj od stilskog uzora i proveri [prateće istraživanje](../../../docs/references/ww2-yu/nemacke-uniforme/istrazivanje.md) kada treba razjasniti period, rod ili jedinicu.
+
 **Precrtavanje 3D modela radi se samo na postojećim teksturama i maskama.** Zabranjeno je dodavati geometriju, preoblikovati postojeću ili zamenjivati delove geometrijom drugog modela. Detalje poput kape, kose i brade nacrtaj na postojećoj UV mapi.
 
-Kad precrtavaš generičke vojnike, napravi novu varijaciju sa prepoznatljivo drugačijim licem, kosom ili obrvama. Kod regularnih vojski sačuvaj boju, šaru i oznake postojeće uniforme. Za imenovane likove prati odobreni identitet, a partizansku odeću prilagodi dogovorenom izgledu.
+Kad precrtavaš generičke vojnike, napravi novu varijaciju sa prepoznatljivo drugačijim licem, kosom ili obrvama. Kod regularnih vojski sačuvaj istorijski potvrđenu propisanu boju, šaru i oznake za jedinicu i period; postojeći art nije dokaz njihove tačnosti. Za imenovane likove prati odobreni identitet, a partizansku odeću prilagodi dogovorenom izgledu.
 
 1. Pronađi model, materijale i potrošače. Pogledaj stvarni model i njegove UV mape, uključujući ugrađene FBX ili GLB teksture, pre crtanja. Kod zajedničkog atlasa proveri koji UV delovi zaista pripadaju pojedinačnim materijalima i akterima, uključujući preklopljena ostrva. Istorijske boje i oznake uzmi iz potvrđenih projektnih izvora.
 2. Referenci iz 2D arta daj ulogu likovnog uzora, a postojećoj UV mapi ulogu tehničkog rasporeda. Nacrtaj nove bojene površine i detalje u čitljivim grupama oštrih piksela. Za raster koristi imagegen ako zadatak traži generisanje ili precrtavanje. Čuvaj traženi identitet, osnovne materijale, oznake i oblik. Za jednobojan materijal ostavi jednobojnu teksturu kad je tako dogovoreno, pa neka volumen daje svetlo scene.

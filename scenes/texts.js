@@ -1,9 +1,13 @@
+import { uiTexts } from '/ui/texts.js'
+
 /**
  * Every text a game shows the player, in one place to read and change them (owner, 2026-11-28): the report before the
  * start, the task, the messages during play, and the words of a won or lost game. A function makes a text with
  * what the game knows at that moment. The UI page `/pages/texts.html` lists them all.
  */
 export const texts = {
+  /** What the UI of every game may show. */
+  shared: uiTexts,
   ustanak: {
     report: 'Montenegro, 13 July 1941\n\nThe people of Montenegro rise against the Italian occupiers. You are ordered to destroy the Italian garrison at Grahovo.',
     howToPlay: 'Destroy the enemy mortar. Hold Space to charge, release to fire.',

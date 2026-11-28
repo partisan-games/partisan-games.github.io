@@ -4,6 +4,13 @@ const { rifleman } = spriteArt
 
 // Measurements of the art, kept by hand.
 export const actorArt = {
+  'courier-hit': {
+    src: 'game-ready/vojnici/partizanski-kurir-sprites.webp',
+    width: 288, height: 256, gutter: 4,
+    anchor: { x: 150, y: 244 }, bounds: [50, 70, 250, 244], facing: 1,
+    clips: { hit: { row: 6, ms: [80, 80, 80, 80], loop: false } },
+    referenceSize: [288, 256], referenceBounds: [50, 70, 250, 244],
+  },
   'rboot': {
     'src': 'game-ready/brodovi/rboot-sprites.webp',
     'width': 1408,
@@ -906,77 +913,82 @@ export const actorArt = {
   },
   'partisan-lmg': {
     'src': 'game-ready/vojnici/partisan-lmg-sprites.webp',
-    'width': 160,
-    'height': 144,
+    'width': 288,
+    'height': 256,
+    'gutter': 4,
     'anchor': {
-      'x': 80.0,
-      'y': 140
+      'x': 156,
+      'y': 244
     },
     'bounds': [
-      54,
-      59,
-      118,
-      139
+      74,
+      24,
+      238,
+      244
     ],
+    'stride': 1.68,
     'facing': 1,
     'clips': {
       'idle': {
         'row': 0,
+        'frameColumns': [
+          0,
+          3,
+          0,
+          3
+        ],
         'ms': [
-          400.0,
-          400.0,
-          400.0,
-          400.0
+          700,
+          700,
+          700,
+          700
         ],
         'loop': true
       },
       'run': {
         'row': 1,
         'ms': [
-          140.0,
-          140.0,
-          140.0,
-          140.0
+          140,
+          140,
+          140,
+          140
         ],
         'loop': true
       },
       'attack': {
         'row': 2,
         'ms': [
-          100.0,
-          100.0,
-          100.0,
-          100.0
-        ],
-        'loop': false
+          45,
+          45,
+          45,
+          45
+        ]
       },
       'hit': {
         'row': 3,
         'ms': [
-          80.0,
-          80.0,
-          80.0,
-          80.0
-        ],
-        'loop': false
+          80,
+          80,
+          80,
+          80
+        ]
       },
       'dead': {
         'row': 4,
         'ms': [
-          200.0,
-          200.0,
-          200.0,
-          200.0
-        ],
-        'loop': false
+          200,
+          200,
+          200,
+          200
+        ]
       }
     },
     'muzzle': {
       'animation': 'attack',
       'frame': 0,
       'point': [
-        117,
-        93
+        258,
+        125
       ],
       'eventTime': 0
     }
@@ -1147,44 +1159,6 @@ export const actorArt = {
     },
     'referenceSize': [rifleman.frame.width, rifleman.frame.height],
     'referenceBounds': rifleman.body
-  },
-  'assault-hit': {
-    'src': 'game-ready/vojnici/assault-hit-sprites.webp',
-    'width': 136,
-    'height': 136,
-    'anchor': {
-      'x': 68.0,
-      'y': 132
-    },
-    'bounds': [
-      20,
-      47,
-      116,
-      132
-    ],
-    'facing': 1,
-    'clips': {
-      'hit': {
-        'row': 0,
-        'ms': [
-          80.0,
-          80.0,
-          80.0,
-          80.0
-        ],
-        'loop': false
-      }
-    },
-    'referenceSize': [
-      128,
-      128
-    ],
-    'referenceBounds': [
-      14,
-      35,
-      118,
-      120
-    ]
   },
   'skirmisher-hit': {
     'src': 'game-ready/vojnici/skirmisher-hit-sprites.webp',
@@ -2006,8 +1980,8 @@ export const actorArt = {
   }
 }
 export const hitBySource = {
+  'game-ready/vojnici/partizanski-kurir-sprites.webp': 'courier-hit',
   'game-ready/vojnici/nemacki-strelac-sprites.webp': 'rifleman-hit',
-  'game-ready/vojnici/nemacki-jurisnik-sprites.webp': 'assault-hit',
   'game-ready/vojnici/partizanski-strelac-sprites.webp': 'skirmisher-hit',
   'game-ready/artiljerija/partizanska-posada-sprites.webp': 'partisan-crew-hit',
   'game-ready/artiljerija/italijanska-posada-sprites.webp': 'italian-crew-hit',

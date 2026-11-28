@@ -176,4 +176,3 @@ class Keyboard {
 
 export default Keyboard
 
-export const keyboard = new Keyboard() // export instance

@@ -108,32 +108,34 @@ function actionsOf(vehicle, methods, reset = () => {}) {
 }
 
 /** A tank body that only records the commands its keys give. */
-async function tankOn(playerKeys) {
+async function tankOn(t, playerKeys) {
   const { default: TankKeys } = await import('/core/gameplay/controllers/TankKeys.js')
-  const { keyboard } = await import('/core/io/Keyboard.js')
+  const keyboard = new Keyboard()
+  t.after(() => keyboard.end())
   const body = {}
   const controller = new TankKeys(body, { keyboard, keys: playerKeys })
   return Object.assign(body, { handleInput: dt => controller.handleInput(dt) })
 }
 
-test('the left tank drives, aims and fires with A, D, W, S and Space', async() => {
+test('the left tank drives, aims and fires with A, D, W, S and Space', async t => {
   const { leftPlayerKeys } = await import('/core/io/keys.js')
-  assert.deepEqual(actionsOf(await tankOn(leftPlayerKeys), ['drive', 'raiseBarrel', 'lowerBarrel', 'shoot']), {
+  assert.deepEqual(actionsOf(await tankOn(t, leftPlayerKeys), ['drive', 'raiseBarrel', 'lowerBarrel', 'shoot']), {
     KeyA: ['drive'], KeyD: ['drive'], KeyW: ['raiseBarrel'], KeyS: ['lowerBarrel'], Space: ['shoot'],
   })
 })
 
-test('the right tank drives, aims and fires with the arrows and Enter', async() => {
+test('the right tank drives, aims and fires with the arrows and Enter', async t => {
   const { rightPlayerKeys } = await import('/core/io/keys.js')
-  assert.deepEqual(actionsOf(await tankOn(rightPlayerKeys), ['drive', 'raiseBarrel', 'lowerBarrel', 'shoot']), {
+  assert.deepEqual(actionsOf(await tankOn(t, rightPlayerKeys), ['drive', 'raiseBarrel', 'lowerBarrel', 'shoot']), {
     ArrowLeft: ['drive'], ArrowRight: ['drive'], ArrowUp: ['raiseBarrel'], ArrowDown: ['lowerBarrel'], Enter: ['shoot'],
   })
 })
 
-test('the ustanak gun aims with W and S and fires when Space is released', async() => {
+test('the ustanak gun aims with W and S and fires when Space is released', async t => {
   const { default: FieldGun, fieldGun } = await import('/core/gameplay/bodies/artillery/FieldGun.js')
   const { default: CannonKeys } = await import('/core/gameplay/controllers/CannonKeys.js')
-  const { keyboard } = await import('/core/io/Keyboard.js')
+  const keyboard = new Keyboard()
+  t.after(() => keyboard.end())
   const { leftPlayerKeys } = await import('/core/io/keys.js')
   const cannon = new FieldGun({ x: 23 })
   const player = new CannonKeys(cannon, { keyboard, keys: leftPlayerKeys })

@@ -16,23 +16,23 @@ const firstRaids = [
 
 /** World x of every enemy on the ground, in the order the plane meets them; `flak` is an anti-aircraft gun, and a `motorcycle`, `halftrack` or `armoredCar` carries a machine gun or cannon. */
 const firstEnemies = [
-  { kind: 'soldier', x: 2200 }, { kind: 'assault', x: 2320 }, { kind: 'soldier', x: 2460 },
+  { kind: 'soldier', x: 2200 }, { kind: 'soldier', x: 2320 }, { kind: 'soldier', x: 2460 },
   { kind: 'motorcycle', x: 3350 }, { kind: 'truck', x: 3600 }, { kind: 'legionTruck', x: 3900 }, { kind: 'truck', x: 4200 },
   { kind: 'flak', x: 5200 },
-  { kind: 'soldier', x: 6400 }, { kind: 'assault', x: 6500 },
+  { kind: 'soldier', x: 6400 }, { kind: 'soldier', x: 6500 },
   { kind: 'flak', x: 7600 },
   { kind: 'tank', x: 8200 },
   { kind: 'train', x: 9000 },
-  { kind: 'soldier', x: 10_300 }, { kind: 'soldier', x: 10_420 }, { kind: 'assault', x: 10_560 },
+  { kind: 'soldier', x: 10_300 }, { kind: 'soldier', x: 10_420 }, { kind: 'soldier', x: 10_560 },
   { kind: 'flak', x: 11_800 },
   { kind: 'halftrack', x: 12_700 }, { kind: 'truck', x: 13_000 }, { kind: 'truck', x: 13_300 }, { kind: 'legionTruck', x: 13_600 },
   { kind: 'truck', x: 13_900 }, { kind: 'motorcycle', x: 14_200 },
   { kind: 'flak', x: 15_200 }, { kind: 'flak', x: 15_700 },
-  { kind: 'assault', x: 17_000 }, { kind: 'soldier', x: 17_120 },
+  { kind: 'soldier', x: 17_000 }, { kind: 'soldier', x: 17_120 },
   { kind: 'train', x: 18_600 },
   { kind: 'tank', x: 19_600 },
   { kind: 'flak', x: 20_400 },
-  { kind: 'soldier', x: 21_600 }, { kind: 'assault', x: 21_720 }, { kind: 'soldier', x: 21_860 },
+  { kind: 'soldier', x: 21_600 }, { kind: 'soldier', x: 21_720 }, { kind: 'soldier', x: 21_860 },
 ]
 
 /**
@@ -42,12 +42,12 @@ const firstEnemies = [
 const secondEnemies = [
   { kind: 'motorcycle', x: 2150 }, { kind: 'truck', x: 2400 }, { kind: 'truck', x: 2700 }, { kind: 'legionTruck', x: 3000 },
   { kind: 'flak', x: 3500 },
-  { kind: 'soldier', x: 5200 }, { kind: 'assault', x: 5320 },
+  { kind: 'soldier', x: 5200 }, { kind: 'soldier', x: 5320 },
   { kind: 'halftrack', x: 5900 }, { kind: 'tank', x: 6200 },
   { kind: 'flak', x: 7000 },
   { kind: 'train', x: 8800 },
   { kind: 'flak', x: 10_500 },
-  { kind: 'soldier', x: 12_000 }, { kind: 'soldier', x: 12_120 }, { kind: 'assault', x: 12_260 },
+  { kind: 'soldier', x: 12_000 }, { kind: 'soldier', x: 12_120 }, { kind: 'soldier', x: 12_260 },
   { kind: 'motorcycle', x: 12_750 }, { kind: 'legionTruck', x: 13_000 }, { kind: 'truck', x: 13_300 }, { kind: 'halftrack', x: 13_650 },
   { kind: 'flak', x: 14_000 },
 ]

@@ -7,6 +7,7 @@ import { currentStyleClasses, setUiStyle, styleChoices, uiStyleChoice, chooseUiS
 import Sound from '/core/io/audio/SoundSource.js'
 import { setVolume } from './settings.js'
 import { resetGameplayInput, hasBlockingUi } from '/core/io/inputContext.js'
+import { uiTexts } from './texts.js'
 
 const elementUI = document.getElementById('ui')
 const modalElement = document.getElementById('modal')
@@ -191,6 +192,14 @@ export default class UI {
     ;(controls[next] || modalElement).focus({ preventScroll: true })
   }
 
+  /** Asks the player to turn the phone sideways while it is held upright, as a game that shows a wide view needs. */
+  askForLandscape() {
+    this.turnPhone ??= Object.assign(document.createElement('p'), {
+      className: `${currentStyleClasses().container} central-screen turn-phone`, textContent: uiTexts.turnPhone,
+    })
+    this.messageElement.after(this.turnPhone)
+  }
+
   canToggleControls() {
     return !document.querySelector('dialog[open]')
       && (!hasBlockingUi() || (drawnBy.get(modalElement) === this && ['start', 'pause'].includes(this.screen)))
@@ -371,6 +380,7 @@ export default class UI {
     document.removeEventListener('keydown', this.handleModalKey)
     this.clear()
     this.messageElement.remove()
+    this.turnPhone?.remove()
     this.pauseButton?.remove()
     this.report?.stop()
     this.controlsUI?.end()

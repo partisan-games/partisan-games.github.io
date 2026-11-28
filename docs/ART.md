@@ -17,6 +17,13 @@ Kod [Renaulta FT](../core3d/actor/derived/RenaultTracks.js) tekstura obe gusenic
 **Novi 3D modeli dolaze od vlasnika, ne od Codexa (vlasnik, 2026-11-27).** Codex dorađuje postojeće modele i teksture. Kad modela nema, igra koristi najbližu zgradu ili predmet iz projekta, koju Codex po potrebi dorađuje (vlasnik, 2026-11-28).
 
 <a id="precrtavanje-uniformi"></a>
+
+**Obavezna referenca za nemački art (vlasnik, 2026-11-28).** Pre svakog novog crteža, precrtavanja, teksture, varijacije, posade ili palog nemačkog borca pročitaj [lokalnu bazu nemačkih uniformi](UNIFORME.md) i pregledaj odgovarajući stvarni vizuelni izvor. Utvrdi mesto, datum, organizaciju/rod, jedinicu ako je poznata i ulogu; zabeleži potvrđeno i rekonstrukciju uz poreklo arta. Ovo važi za 2D i 3D. Postojeći art i naknadne kolorizacije nisu dokaz istorijske boje ili oznaka.
+
+Uniformu biraj kroz [slikovnu mapu i njena pravila](UNIFORME.md#pravila-mape): jedan unos po uniformi, sa više istorijskih i projektnih prikaza. Novo poreklo slike, jedinica ili čin sami ne stvaraju novu grupu; posebnosti se beleže uz sliku. Za običnog vojnika uzmi odgovarajući vojnički komplet, a oficirske i generalske krojeve, opremu i oznake ne preslikavaj. Za širu istorijsku proveru otvori [istraživačke beleške](references/ww2-yu/nemacke-uniforme/istrazivanje.md).
+
+Pre nove pretrage nemačkih uniformi koristi [indeks online izvora po detaljima](references/ww2-yu/nemacke-uniforme/IZVORI.md). Korisnikove i nove konsultovane izvore čuvaj u registru sa ključnim rečima, ograničenjima i statusom lokalne kopije, uključujući odbačene uzore sa razlogom.
+
 **Precrtavanje odeće i uniformi u 2D i 3D (vlasnik, 2026-11-27).** Kod partizana se odeća može menjati i kombinovati s istorijski primerenim zaplenjenim komadima različitih uniformi. Kod nemačke, italijanske i drugih regularnih vojski pri precrtavanju sačuvati propisanu osnovnu boju i šaru uniforme prema potvrđenom prikazu jedinice i perioda. Pixel art menja način crtanja, a propisana boja i šara ostaju iste.
 
 **Jednobojna tkanina.** Držati jednu osnovnu boju i blage nijanse iste boje uz nabore i šavove. Široke fleke, pruge i jak kontrast na jednobojnoj odeći stvaraju utisak maskirne šare. U 3D prepustiti glavno senčenje svetlu scene. Pre predaje proveriti da se i pri uobičajenoj veličini prikaza svaki jednobojni komad čita kao jedna boja.
@@ -141,6 +148,13 @@ Postojeća [kula](../core3d/actor/buildings/buildingModels.js) nije izabrana za 
 Kadar, trajanje, sidrište, tačke događaja i putanje završnih slika čitaju se iz metapodataka ispod. Trenutna stanja i upotreba pripadaju kodu i [katalogu](../pages/catalog.html); ovde se ne prepisuju opisi gotovih animacija.
 
 ### Pešadija i posade
+
+[Partizanski kurir](../pages/catalog.html#vojnici/partizanski-kurir) je prethodni jurišnik, preklasifikovan po odluci vlasnika 2026-11-29 bez promene piksela ili pokreta. Ima zaseban [atlas od 28 poza](../assets/images/game-ready/vojnici/partizanski-kurir-sprites.webp), ćeliju 288 × 256 sa razmakom 4 px, nezavisne mere, mirovanje, hod, oba pravca paljbe, pogodak i pad. [Izvori i priprema](../assets/images/sources/partizani/partizanski-kurir/generation.json) čuvaju poreklo i prvobitne promptove. Nemački duplikat je uklonjen; sva njegova mesta u Franji Kluzu koristi postojeći nemački strelac.
+
+
+Partizanski puškomitraljezac koristi [detaljan zajednički atlas](../assets/images/game-ready/vojnici/partisan-lmg-sprites.webp) u Do Trsta, Franji Kluzu i [katalogu](../pages/catalog.html#vojnici/partizanski-puskomitraljezac). Stojeća figura ima 220 izvornih piksela, ćelija 288 × 256 i razmak 4 px. Svih 20 poza zadržava istu razmeru, a konačna poza trajne tragove krvi. Korak prati put, sva četiri trzaja staju između dva pucnja od 0,18 s, a metak izlazi iz nove cevi. Pri klečećoj paljbi prestaje kretanje ovog lika. [Izvor, prompt i priprema](../assets/images/sources/partizani/partisan-lmg/generation.json).
+
+Pri registraciji glave ne koristiti nekritički najviši deo siluete. Gornji spremnik puškomitraljeza može preći iznad kape i pomeriti izračunato središte glave. Poravnati kapu ili lice odvojeno od opreme i uporediti sve kadrove rafala.
 
 | Resurs | Metapodaci / izvor |
 |---|---|

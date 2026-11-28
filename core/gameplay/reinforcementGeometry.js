@@ -31,8 +31,8 @@ export default {
     'above': 0.47777777777777775
   },
   'partisan-lmg': {
-    'ahead': 0.6975,
-    'above': 0.1349999999999999
+    'ahead': 0.8345454545454546,
+    'above': 0.07363636363636361
   },
   'partisan-rear': {
     'ahead': 0.5817073170731708,

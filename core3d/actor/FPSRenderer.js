@@ -1,4 +1,3 @@
-import { keyboard } from '/core/io/Keyboard.js'
 import { iconImages } from '/core/io/icons.js'
 import { assets } from '/config.js'
 
@@ -105,7 +104,7 @@ export default class FPSRenderer extends HTMLCanvasElement {
   }
 
   drawShake(img, elapsedTime = 1, xAlign = 0.5, yAlign = 1) {
-    const shaking = keyboard.controlsPressed ? 6 : 1
+    const shaking = this.moving ? 6 : 1
     const shakeX = Math.cos(elapsedTime * 2) * shaking
     const shakeY = Math.sin(elapsedTime * 4) * shaking
 

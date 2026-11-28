@@ -329,6 +329,18 @@ button {
 
 /* SCENE UI */
 
+/* shown only while a phone that should lie sideways is held upright */
+.turn-phone {
+  display: none;
+}
+
+@media (orientation: portrait) {
+  .turn-phone {
+    display: block;
+    z-index: var(--z-top);
+  }
+}
+
 /* on a touch screen, in the free middle of the top edge, out of the thumbs' way */
 .pause-button {
   position: fixed;

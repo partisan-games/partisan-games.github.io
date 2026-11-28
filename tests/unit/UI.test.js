@@ -268,3 +268,14 @@ test('on a touch screen the pause button pauses the game, hides under a screen a
   ui.end()
   assert.equal(document.querySelector('.pause-button'), null)
 })
+
+test('a game that needs a wide view asks to turn the phone, once, and takes the request away when it ends', async() => {
+  const { uiTexts } = await import('/ui/texts.js')
+  const ui = new UI(fakeScene)
+  ui.askForLandscape()
+  ui.askForLandscape()
+  const asked = [...document.querySelectorAll('.turn-phone')]
+  assert.deepEqual(asked.map(element => element.textContent), [uiTexts.turnPhone])
+  ui.end()
+  assert.equal(document.querySelectorAll('.turn-phone').length, 0)
+})

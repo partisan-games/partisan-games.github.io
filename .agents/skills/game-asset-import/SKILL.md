@@ -9,6 +9,10 @@ Ovo je redosled koraka; pravila su u odeljcima na koje koraci vode, i ona važe.
 
 ## 1. Izbor i smeštaj
 
+Za nemačke likove i posade pre prihvatanja istorijskog izgleda obavezno pročitaj [bazu nemačkih uniformi u Jugoslaviji](../../../docs/UNIFORME.md). Proveri datum, organizaciju/rod, jedinicu ako je poznata, ulogu i odgovarajući vizuelni izvor; naziv preuzetog modela nije dokaz uniforme. Potrebno precrtavanje radi odgovarajućom art veštinom.
+
+Prikaz uporedi sa odgovarajućom uniformom i činom, bez korišćenja visokog oficira kao uzora za običnog vojnika. Ako uvoz dopunjuje mapu, sliku poveži sa postojećim unosom uniforme prema [pravilima mape](../../../docs/UNIFORME.md#pravila-mape); ne pravi novu grupu po poreklu, jedinici ili činu. Svaka slika čuva svoje poreklo i pouzdanost; istorijska obrazloženja ostaju u [istraživanju](../../../docs/references/ww2-yu/nemacke-uniforme/istrazivanje.md).
+
 1. Od više preuzetih verzija istog modela uporedi trouglove, slike, odvojene delove i izgled, pa uzmi onaj sa najvećim kvalitetom za najmanje trouglova, kako izgleda u igri, koji odgovara periodu i ulozi. Pregled iscrtaj u Blenderu. Različiti oblici iste vrste, kao vrbe ili vagoni, nisu verzije: uvezi sve, da ih igra koristi naizmenično (vlasnik, 2026-11-28).
 2. 3D model sačuvaj u folder nazvan po modelu: avioni idu u [aircraft](../../../assets/models/aircraft), ostalo u odgovarajuću vrstu pod `assets/models`. U folder idu `model.glb`, `preview.png` i kratak `README.md`. README navodi trouglove i veličinu, autora i izvornu stranicu iz metapodataka modela, i da li je model u igri, katalogu ili rezervi. Uz pripremljeni 2D art čuvaj izvor i ponovljivu pripremu, kao u [game-ready](../../../docs/ART.md#pravila-pripreme-i-ponovne-upotrebe).
 3. Proceni trošak modela u sceni koja ga koristi: trouglove, materijale, pozive za iscrtavanje i veličinu tekstura, prema tome koliko se primeraka vidi odjednom. Dozvoljene su samo optimizacije koje ne menjaju oblik:

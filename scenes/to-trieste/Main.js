@@ -3,7 +3,6 @@ import { ctx, viewport } from '/core/io/canvas2d.js'
 import Scene2D from '/core/Scene2D.js'
 import { healthBar } from '/ui/components.js'
 import { tankLeftControls } from '/ui/Controls.js'
-import { keyboard } from '/core/io/Keyboard.js'
 import { leftPlayerKeys } from '/core/io/keys.js'
 import { sideProjection } from '/core/actor/projection.js'
 import { screenView } from '/core/actor/worldView.js'
@@ -13,16 +12,12 @@ import { modelPerformance } from '/core/gameplay/modelPerformance.js'
 import VehicleCollisions from '/core/gameplay/VehicleCollisions.js'
 import Vehicle, { vehicleKinds } from '/core/gameplay/bodies/vehicles/Vehicle.js'
 import GunCarrier, { gunCarrierKinds } from '/core/gameplay/bodies/vehicles/GunCarrier.js'
+import { makeAircraft, makeGunCarrier } from '/core/actor/enemies.js'
 import RoadVehicle, { roadVehicleKinds } from '/core/gameplay/bodies/vehicles/RoadVehicle.js'
 import RoadVehicleSprite from '/core/actor/vehicles/RoadVehicleSprite.js'
-import LevelBomber from '/core/gameplay/bodies/aircraft/LevelBomber.js'
 import Escort from './Escort.js'
-import PictureAircraftSprite, { aircraftPictures } from '/core/actor/aircraft/PictureAircraftSprite.js'
-import GunCarrierSprite, { gunCarrierPictures } from '/core/actor/vehicles/GunCarrierSprite.js'
 import AntiTankGun from '/core/gameplay/bodies/artillery/AntiTankGun.js'
 import Bunker, { bunker, bunkerKinds } from '/core/gameplay/bodies/artillery/Bunker.js'
-import Fighter from '/core/gameplay/bodies/aircraft/Fighter.js'
-import DiveBomber from '/core/gameplay/bodies/aircraft/DiveBomber.js'
 import TankKeys from '/core/gameplay/controllers/TankKeys.js'
 import Marksman from '/core/gameplay/controllers/Marksman.js'
 import { lead } from '/core/gameplay/controllers/Gunner.js'
@@ -32,8 +27,6 @@ import TankSprite from '/core/actor/vehicles/TankSprite.js'
 import VehicleSprite from '/core/actor/vehicles/VehicleSprite.js'
 import AntiTankGunSprite from '/core/actor/artillery/AntiTankGunSprite.js'
 import BunkerSprite from '/core/actor/artillery/BunkerSprite.js'
-import FighterSprite from '/core/actor/aircraft/FighterSprite.js'
-import DiveBomberSprite from '/core/actor/aircraft/DiveBomberSprite.js'
 import spriteArt from '/core/actor/spriteArt.js'
 import Route from './Route.js'
 import BattleFeedback from './BattleFeedback.js'
@@ -80,8 +73,9 @@ export default class ToTriesteScene extends Scene2D {
     super({ controlKeys: tankLeftControls,
       intro: text.intro,
       reportText: text.report,
-      // a window 1920 px wide shows the road as before, at its natural size, a narrower one smaller (owner, 2026-11-28)
-      view: { width: 1920, height: 400 } })
+      // a window 1920 px wide shows the road as before, at its natural size, a narrower one smaller, and a phone a third
+      // less, drawn bigger (owner, 2026-11-28)
+      view: { width: 1920, height: 400 }, phoneView: { width: 1280, height: 267 } })
   }
 
   async init() {
@@ -106,7 +100,7 @@ export default class ToTriesteScene extends Scene2D {
     this.playerView = new TankSprite(this.player, { art: partisanTank.art, ...this.views, z: layers.player,
       barrel: partisanTank.barrel, shellLayer: layers.projectile })
     this.audioPlayer = () => this.playerView
-    this.controllers.push(new TankKeys(this.player, { keyboard, keys: leftPlayerKeys }))
+    this.controllers.push(new TankKeys(this.player, { keyboard: this.keyboard, keys: leftPlayerKeys }))
     // partisan riflemen of the Fourth Army hold positions by the road and fire while the enemy is in sight
     this.escort = new Escort({ scene: this, projection: this.projection, z: layers.unit,
       enemyInSight: () => this.hostiles.some(({ body, sort }) => sort !== 'plane' && body.alive && this.inView(body)) })
@@ -192,8 +186,7 @@ export default class ToTriesteScene extends Scene2D {
       body = new Vehicle({ ...place, kind: vehicleKinds.truck })
       view = new VehicleSprite(body, { art: spriteArt['opel-blitz'], facing: -1, ...this.views })
     } else if (kind in gunCarrierKinds) {
-      body = new GunCarrier({ ...armed, kind: gunCarrierKinds[kind] })
-      view = new GunCarrierSprite(body, { picture: gunCarrierPictures[kind], ...this.views })
+      ;({ body, view } = makeGunCarrier(kind, armed, this.views))
     } else if (kind === 'antiTankGun') {
       body = new AntiTankGun(armed)
       view = new AntiTankGunSprite(body, { ...this.views, z: layers.unit, shellLayer: layers.projectile })
@@ -220,23 +213,16 @@ export default class ToTriesteScene extends Scene2D {
   plane(kind) {
     const altitude = spacing.planeHeight
     const options = { y: altitude, yaw: Math.PI, health: enemy.health, clock: this.session.clock, canFire: () => this.running }
-    if (kind === 'diveBomber') {
-      const body = new DiveBomber({ ...options, onImpact: point => this.bombBlast(point) })
-      body.x = toMeters(this.cameraX + viewport.width) + body.size.length / 2 + 1
-      body.enter()
-      const view = new DiveBomberSprite(body, this.views)
-      return { sort: 'plane', kind, body, view, controllers: [new Bombardier(body, this.player, { sees: this.sees, aim: dropLead(body.bomb.pull) })] }
-    }
-    if (kind === 'bomber') {
-      const body = new LevelBomber({ ...options, y: altitude * 1.4, onImpact: point => this.bombBlast(point) })
-      body.x = toMeters(this.cameraX + viewport.width) + body.size.length / 2 + 1
-      body.enter()
-      const view = new PictureAircraftSprite(body, { picture: aircraftPictures.he111, ...this.views })
-      return { sort: 'plane', kind, body, view, controllers: [new Bombardier(body, this.player, { sees: this.sees, aim: dropLead(body.bombs[0].pull) })] }
-    }
-    const body = new Fighter({ ...options, targets: [this.player], gun: fighterGun, view: this.screenView })
+    const onImpact = point => this.bombBlast(point)
+    const own = { diveBomber: { onImpact }, bomber: { y: altitude * 1.4, onImpact },
+      fighter: { targets: [this.player], gun: fighterGun, view: this.screenView } }
+    const { body, view } = makeAircraft(kind, { ...options, ...own[kind] }, this.views)
     body.x = toMeters(this.cameraX + viewport.width) + body.size.length / 2 + 1
-    const view = new FighterSprite(body, this.views)
+    if (kind !== 'fighter') {
+      body.enter()
+      const { pull } = body.bomb ?? body.bombs[0]
+      return { sort: 'plane', kind, body, view, controllers: [new Bombardier(body, this.player, { sees: this.sees, aim: dropLead(pull) })] }
+    }
     const strafer = new Strafer(body, this.player, { sees: this.sees, viewWidth: () => toMeters(viewport.width),
       aim: lead(fighterGun.speed) })
     return { sort: 'plane', kind, body, view, controllers: [strafer] }

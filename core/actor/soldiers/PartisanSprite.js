@@ -33,6 +33,7 @@ export default class PartisanSprite extends BodySprite {
     const { body, seen } = this
     // At 8 m/s this is clip time; slower runners take the same stride over more time.
     if (body.role === 'runner') this.runTime += Math.abs(body.vx) * dt / body.kind.speed
+    else if (this.sheet.art.stride) this.runTime += Math.abs(body.vx) * dt / this.sheet.art.stride * this.sheet.seconds('run')
     this.sinceHit = body.hitsTaken > seen.hits ? 0 : this.sinceHit + dt
     if (body.shotsFired > seen.shots) {
       this.shotSound.play()
@@ -54,7 +55,7 @@ export default class PartisanSprite extends BodySprite {
     const name = body.dead ? 'dead' : this.sinceHit < .32 ? 'hit' : body.state === 'work' ? 'work'
       : body.sinceShot < .4 && body.kind.armed ? 'attack' : Math.abs(body.vx) > .025 ? 'run' : 'idle'
     const time = name === 'hit' ? this.sinceHit : name === 'attack' ? body.sinceShot : name === 'dead' ? body.stateTime
-      : name === 'run' && body.role === 'runner' ? this.runTime : this.elapsed
+      : name === 'run' && (body.role === 'runner' || this.sheet.art.stride) ? this.runTime : this.elapsed
     // A man's standing height sets the scale; weapons and the fallen pose may extend past his hit box.
     const { bounds, width, height, gutter } = this.sheet.art
     const [left, top, right, bottom] = bounds

@@ -19,9 +19,10 @@ const text = texts.neretva
 /**
  * The part of the river every screen shows whole, in pixels: a window 1920 px wide shows the trenches as before, at
  * their natural size, a narrower one smaller, so the rows of targets are alike on each (owner, 2026-11-28). The far
- * and the near row of trenches lie at `rows` of the height the screen shows.
+ * and the near row of trenches lie at `rows` of the height the screen shows; a phone shows a third less, drawn bigger.
  */
 const view = { width: 1920, height: 400, rows: { far: .25, near: .5 } }
+const phoneView = { width: 1280, height: 267 }
 /**
  * How many pixels a metre is drawn in the near row of trenches; the far row is half as near, and the Ju 87 flies
  * nearer the defenders than the near row.
@@ -57,7 +58,7 @@ function seeded(seed) {
 
 export default class NeretvaScene extends Scene2D {
   constructor() {
-    super({ intro: text.intro, showControls: false, reportText: text.report, view })
+    super({ intro: text.intro, showControls: false, reportText: text.report, view, phoneView })
   }
 
   init() {

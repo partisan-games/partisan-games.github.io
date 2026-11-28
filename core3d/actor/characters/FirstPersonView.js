@@ -41,6 +41,8 @@ export default class FirstPersonView {
   update(dt) {
     const { body, seen, renderer } = this
     renderer.showTarget = this.showTarget()
+    // the weapon shakes harder while the player walks
+    renderer.moving = body.moving
     if (this.weaponSource) renderer.weaponSrc = this.weaponSource()
     this.place()
     if (this.renderer.weaponSrc && body.shotsFired > seen.shots) this.sway += recoil
