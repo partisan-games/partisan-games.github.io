@@ -52,7 +52,7 @@ test('the selected Drvar weapon is visible below the crosshair on desktop and po
   const assertAim = () => {
     const bore = new Vector3(0, 0, -1).applyQuaternion(view.pose.quaternion)
     const distance = (-12 - view.pose.position.z) / bore.z
-    const projected = view.pose.position.clone().addScaledVector(bore, distance).project(view.camera)
+    const projected = view.pose.position.clone().addScaledVector(bore, distance).project(view.overlay.camera)
     assert.ok(Math.hypot(projected.x, projected.y) < 1e-6, 'the bore points toward the centre of the crosshair')
   }
   for (const [kind, settings] of Object.entries(firearms)) {
@@ -63,7 +63,7 @@ test('the selected Drvar weapon is visible below the crosshair on desktop and po
     assert.equal(Object.values(view.models).filter(mesh => mesh.visible).length, 1)
     for (const aspect of [16 / 9, .55]) {
       view.render(renderer, aspect)
-      const { top, vertices } = visibleShape(model, view.camera)
+      const { top, vertices } = visibleShape(model, view.overlay.camera)
       assert.ok(vertices > 60, `${vertices} visible vertices for ${kind}`)
       assert.ok(top > -.86 && top < -.57, `only the barrel tip fits at the bottom for ${kind}: ${top}`)
       assertAim()

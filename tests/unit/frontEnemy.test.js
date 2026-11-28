@@ -63,7 +63,10 @@ test('all frontal walkers use actual left/right walks, freeze hits in pause and 
     const { width, height, gutter } = view.clip.art
     // where a frame of the atlas starts, with the clear gutter round each cell
     const cell = (column, row) => atlasFrame(width, height, column, row, gutter)
-    assert.equal(view.clip.seconds('attack'), body.shotInterval, 'the firing animation follows actual shots')
+    // a gunner's burst loops for its length within each interval; a rifleman's shot lasts the interval
+    const { burstDuration } = kinds[kind]
+    if (burstDuration) assert.ok(burstDuration < body.shotInterval, 'a burst ends before the next one')
+    else assert.equal(view.clip.seconds('attack'), body.shotInterval, 'the firing animation follows actual shots')
     const collider = { ...body.size }
     body.setState('move')
     world.update(.2)
@@ -88,7 +91,7 @@ test('all frontal walkers use actual left/right walks, freeze hits in pause and 
     const paused = render()[0].slice(1)
     world.update(0)
     assert.deepEqual(render()[0].slice(1), paused)
-    world.update(.23)
+    world.update(view.clip.seconds('hit') - .1 + .01)
     assert.equal(render()[0][2], cell(0, 3)[1], 'attack resumes after the finite hit')
     body.takeHit(1)
     world.update(2)

@@ -9,6 +9,7 @@ import { poseSurrender, surrenderArms } from '/core3d/actor/characters/surrender
 import { loadedModel, requestModels } from '/core3d/assets/models.js'
 import optimizeGeometry from '/core3d/assets/optimizeGeometry.js'
 import makeCharacter, { makeCharacterBody } from '/core3d/actor/characters/makeCharacter.js'
+import Character from '/core/gameplay/bodies/characters/Character.js'
 import CharacterModel from '/core3d/actor/characters/CharacterModel.js'
 import * as workerPipeModule from '/core3d/actor/derived/ww2/WorkerPipe.js'
 import * as chetnikModule from '/core3d/actor/derived/ww2/Chetnik.js'
@@ -29,7 +30,6 @@ import * as sovietPartisanModule from '/core3d/actor/derived/ww2/SovietPartisan.
 import * as nikoletinaModule from '/core3d/actor/derived/ww2/nikoletinaLook.js'
 import * as workerModule from '/core3d/actor/derived/ww2/Worker.js'
 import * as prisonerModule from '/core3d/actor/derived/ww2/Prisoner.js'
-import Prisoner from '/core/gameplay/bodies/characters/Prisoner.js'
 import Posture from '/core/gameplay/bodies/characters/Posture.js'
 import * as tankModule from '/core3d/actor/derived/Tank.js'
 import * as hotchkissModule from '/core3d/actor/derived/Hotchkiss.js'
@@ -391,7 +391,7 @@ const prisoners = prisonerModule.prisonerLooks.map(({ name, height }, index) => 
   stage: Stage3D,
   create: async stage => {
     await requestModels(prisonerModule.models, { parallelAnimations: true })
-    const body = new Prisoner({ size: { height, length: .4, width: .4 } })
+    const body = new Character({ crouch: true, size: { height, length: .4, width: .4 } })
     const model = new prisonerModule.default(body, { index, textures: new Map() })
     const posture = new Posture(body, { durations: model.postureDurations,
       shift: (clip, time) => model.postureShift(clip, time) })

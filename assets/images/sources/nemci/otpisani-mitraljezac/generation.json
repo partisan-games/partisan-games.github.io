@@ -1,13 +1,172 @@
 {
   "generator": "OpenAI ImageGen",
-  "prompt": "Draw a small transparent two-pose sprite sheet for an original historical pixel-art game. Two equal square cells in one horizontal row, one sprite centered per cell, with wide clear margins, no text or grid. The same adult 1940s infantry character wears a matte dark steel helmet and solid muted gray-green tunic and trousers, black boots and brown web gear. The first image is the exact sprite drawing style to match: distinct clean pixel clusters and natural proportions. The other images give reference for a period uniform and the shape of the carried prop. View from near front, with a slight turn to screen right. In the left cell he crouches low with one knee down, holding the compact dark historical prop diagonally low across his lap, elbows relaxed, silhouette low. In the right cell he is in a higher kneel with that same knee on the same baseline, shoulders and head raised, holding the same prop horizontally at chest height at a slight angle to screen right. Keep the exact same scale, helmet and face in both, clear glove shapes and both boots inside the frame. Calm archival figure study with two poses. Fully transparent background, no props outside the figure, no terrain, no effects, no captions.",
-  "source": "poses.png",
-  "visualReferences": [
-    "assets/images/game-ready/vojnici/otpisani-rifleman-pixel-sprites.webp",
-    "assets/images/game-ready/vojnici/otpisani-sentry-pixel-sprites.webp",
-    "assets/images/armies/nemci/vojnici/rovovi/mitraljezac-01.png",
-    "assets/images/armies/nemci/vojnici/mitraljesci/mitraljezac-11.png"
+  "sources": [
+    {
+      "file": "actions.png",
+      "prompt": "Create a finished transparent game sprite sheet, 1024x1536 pixels, exactly FOUR columns by SIX rows of invisible 256x256 cells, one whole character pose per cell, 24 poses. FIRST reference is the SAME kneeling German machine gunner to preserve: long angular clean-shaven adult face, steel helmet, dark gloves, brown Y-straps/pouches, plain muted field gray-green tunic/trousers, dark boots, perforated barrel shroud wooden-stock 1940s light machinegun. Do not copy the second character: SECOND reference only guides the approved realistic hand-drawn pixel art style. Small realistic adult head 1/7.5 of full standing height, restrained cloth shadows, selective fine dark edges, no camouflage, no photorealism, no caricature, no chunky enlargement. Use SAME body and uniform proportions across ALL cells: adult would be 240 pixels tall if standing; a HIGH kneeling pose measures about180px, a LOW kneeling pose about165px. Figures fit all cells with generous empty transparent gaps, identical floor baseline within cells, body and long gun fully included. View near-front as enemies in a FIRST PERSON game, BOTH shoulders visible while slight turn to screen RIGHT. Row1 FOUR subtle low-kneeling idle breathing poses, same knee on floor, gun lowered diagonally across lap, boots/helmet stable. Row2 FOUR consecutive natural LOW CROUCH steps traveling LEFT, knees flexed and torso low, gun held safely, left contact/pass/right contact/pass, not crawling. Row3 same FOUR crouched walking steps traveling RIGHT. Row4 FOUR HIGH-KNEEL firing recoil poses, right knee remains grounded, left foot planted, long machinegun raised and aimed towards CAMERA with a slight screen-right angle, barrel is FORESHORTENED, dark muzzle just to the right of the chest and outside head silhouette, gun butt braced against shoulder, both hands gripping naturally, stay kneeling. Distinct tiny recoil variations with stable head and knee, NO drawn muzzle flashes, NO smoke (game adds effects). Row5 FOUR nonfatal bullet hit reaction poses from that SAME HIGH-KNEEL, small lasting dark-red blood stain on upper-left chest of jacket, natural recoil/recovery, helmet retained. Row6 FOUR consecutive FATAL fall poses from that same kneel: first shoulders buckle and bloody chest; second torso sinks/leans sideways; third settling onto side; fourth fully collapsed on ground with relaxed limbs, eyes shut, dark-red bullet wound stain STILL VISIBLE on jacket. Whole fallen body and dropped machinegun fit each separate cell. Restrained non-graphic wound only, no gore. All 24 sprites must keep same identity, scale and equipment and realistic anatomy. Two arms/two legs. No terrain, no scenery, no floor shadows, no white matting, no text, no grid. Truly transparent alpha background.",
+      "references": [
+        "poses.png",
+        "../otpisani-automatar/actions.png"
+      ],
+      "use": "Rows 0 and 1; complete leftward walking poses are mirrored for rightward movement to preserve gloves and long gun."
+    },
+    {
+      "file": "frontal-actions.png",
+      "prompt": "Edit this transparent 4-column by 6-row animation sprite sheet for a FIRST PERSON shooting game. Preserve the first THREE rows exactly, including their placement, height, palette, identity, uniforms and animation poses. Replace only the bottom THREE rows, keeping the same invisible 256x256 grid and common floor baseline. Critical corrections: the kneeling man in row4 (firing) and row5 (hit) must AIM AT THE VIEWER, not fire horizontally at screen right. Both shoulders visible and face unobstructed. Rotate the held machinegun into depth towards camera: wooden shoulder stock partly hidden at shoulder, short heavily foreshortened perforated barrel, dark ROUND MUZZLE visible near the right side of his chest, not a long sideways line. Both dark-GLOVED hands must grip naturally. Four row4 poses show subtle recoil of this camera-facing weapon. Row5 four poses show small bullet hit reaction in this same kneeling frontal position, with dark red wound stain on upper left chest, recover at the end. Row6 four stages falling from the KNEEL and ending lying on his SIDE with relaxed limbs, chest wound visibly dark-red, no gore. In ALL bottom three rows retain SAME gray steel helmet, long angular clean-shaven face, plain gray-green uniform, DARK GLOVES, brown Y-STRAPS across BOTH shoulders and chest, brown belt pouches, and SAME LONG PERFORATED-BARREL MACHINEGUN WITH WOODEN STOCK as first image. Do not replace him with a rifleman or submachinegunner. Retain the shoulder Y-straps and gloves even while falling. Long dropped machinegun, whole body and relaxed final pose fit inside cell. Stay anatomically correct. Keep existing detailed restrained pixel drawing style, adult proportions and consistent scale. No resizing head. First THREE rows unchanged. No flashes, smoke, terrain, grid, lettering or shadows. Fully transparent alpha background. Output 1024x1536.",
+      "references": [
+        "actions.png"
+      ],
+      "use": "Intermediate reference correcting firing direction and fall equipment."
+    },
+    {
+      "file": "slim-barrel.png",
+      "prompt": "Make a precise limited correction to this 1024x1536 transparent 4-column by6-row sprite sheet. Preserve all figures, poses, faces, helmet sizes, straps, gloves, pixel style, grid registration, background alpha and first THREE rows EXACTLY. In row4 firing and row5 hit, and the FIRST cell of row6 kneeling fall, the camera-facing weapon currently has an absurdly FAT tube that looks like a bazooka. It must be the SLIM historical light machinegun with a narrow ventilated barrel shroud shown in the idle row. Redraw only the weapon and the immediately touching hand pixels in those 9 cells. Reduce the outer muzzle/shroud diameter to HALF its current width and the dark bore to ONE THIRD current size, approximately a 3px dark bore inside a 7px outer muzzle at this actual 1024px sheet resolution. The narrow shroud extends forward and slightly toward screen right, from shoulder to chest, with little ventilation holes along its slim side, visibly FORESHORTENED to point at the viewer, NOT a long horizontal side silhouette. Show slim barrel length about30px from receiver into depth, muzzle clearly smaller than a hand, wooden stock behind, narrow receiver, dark gloves correctly wrap grips. No drum, no launcher, no thick cylinder, no oversized muzzle, no large pipe. Keep exact same kneeling poses, anatomy, both hands, faces and uniforms. Death row chest blood and final prone body unchanged. No effects, NO flashes, NO smoke. Transparent background, output SAME exact layout and size. Everything outside these gun regions remains as it is.",
+      "references": [
+        "frontal-actions.png"
+      ],
+      "use": "Rows 3, 4 and 5. Firing and hit face the player, not screen right."
+    }
   ],
+  "output": "assets/images/game-ready/vojnici/otpisani-machine-gunner-pixel-sprites.webp",
+  "preparation": {
+    "script": "prepare.py",
+    "alphaThreshold": 128,
+    "resizing": "None; retains native drawn pixels",
+    "alignment": "Shared baseline at 244; pivot 128 in source for kneeling and walking; horizontal bounds center for fallen poses",
+    "deathColumnEdges": [
+      0,
+      230,
+      480,
+      739,
+      1024
+    ]
+  },
+  "cell": [
+    288,
+    256
+  ],
+  "gutter": 4,
+  "columns": 4,
+  "rows": 6,
+  "anchor": [
+    144,
+    244
+  ],
+  "standingPixels": 285,
+  "visiblePosePixels": {
+    "idle": 200,
+    "attack": 215
+  },
+  "standingDisplayPixels": [
+    70,
+    180
+  ],
+  "muzzle": [
+    141,
+    114
+  ],
+  "attackMuzzles": [
+    [
+      141,
+      114
+    ],
+    [
+      143,
+      112
+    ],
+    [
+      141,
+      112
+    ],
+    [
+      144,
+      116
+    ]
+  ],
+  "clips": {
+    "idle": {
+      "row": 0,
+      "frameColumns": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "ms": [
+        700,
+        700,
+        700,
+        700
+      ],
+      "loop": true
+    },
+    "walk-left": {
+      "row": 1,
+      "ms": [
+        170,
+        170,
+        170,
+        170
+      ],
+      "loop": true
+    },
+    "walk-right": {
+      "row": 2,
+      "ms": [
+        170,
+        170,
+        170,
+        170
+      ],
+      "loop": true
+    },
+    "attack": {
+      "row": 3,
+      "ms": [
+        50,
+        50,
+        50,
+        50
+      ],
+      "loop": true
+    },
+    "hit": {
+      "row": 4,
+      "ms": [
+        70,
+        90,
+        100,
+        100
+      ]
+    },
+    "dead": {
+      "row": 5,
+      "ms": [
+        120,
+        160,
+        180,
+        340
+      ]
+    }
+  },
+  "runtime": {
+    "strideMetres": 1,
+    "gameBurstSeconds": 1.2,
+    "gameShotIntervalSeconds": 1.8,
+    "catalogueBurstSeconds": 2,
+    "burstShotIntervalSeconds": 0.1
+  },
+  "blood": "Persistent restrained chest wound throughout hit and all four falling poses, including relaxed terminal side-lying body.",
+  "identitySource": {
+    "file": "poses.png",
+    "prompt": "Draw a small transparent two-pose sprite sheet for an original historical pixel-art game. Two equal square cells in one horizontal row, one sprite centered per cell, with wide clear margins, no text or grid. The same adult 1940s infantry character wears a matte dark steel helmet and solid muted gray-green tunic and trousers, black boots and brown web gear. The first image is the exact sprite drawing style to match: distinct clean pixel clusters and natural proportions. The other images give reference for a period uniform and the shape of the carried prop. View from near front, with a slight turn to screen right. In the left cell he crouches low with one knee down, holding the compact dark historical prop diagonally low across his lap, elbows relaxed, silhouette low. In the right cell he is in a higher kneel with that same knee on the same baseline, shoulders and head raised, holding the same prop horizontally at chest height at a slight angle to screen right. Keep the exact same scale, helmet and face in both, clear glove shapes and both boots inside the frame. Calm archival figure study with two poses. Fully transparent background, no props outside the figure, no terrain, no effects, no captions.",
+    "visualReferences": [
+      "assets/images/game-ready/vojnici/otpisani-rifleman-pixel-sprites.webp",
+      "assets/images/game-ready/vojnici/otpisani-sentry-pixel-sprites.webp",
+      "assets/images/armies/nemci/vojnici/rovovi/mitraljezac-01.png",
+      "assets/images/armies/nemci/vojnici/mitraljesci/mitraljezac-11.png"
+    ]
+  },
   "historicalReferences": [
     {
       "institution": "Australian War Memorial",
@@ -15,70 +174,12 @@
       "use": "Gray steel helmet from the museum collection; no individual unit markings copied."
     }
   ],
-  "preparation": {
-    "split": "Two equal columns, left to right, no trimming of source before splitting.",
-    "alphaThreshold": 128,
-    "sourceAnchors": [
-      [
-        385,
-        766
-      ],
-      [
-        315,
-        766
-      ]
-    ],
-    "scale": 0.24,
-    "resampling": "Nearest neighbor, applied uniformly to each alpha crop.",
-    "alignment": "Ground the bottom of both poses at anchor y and horizontally register the grounded knee."
-  },
-  "output": "assets/images/game-ready/vojnici/otpisani-machine-gunner-pixel-sprites.webp",
-  "cell": [
-    192,
-    180
-  ],
-  "gutter": 4,
-  "anchor": [
-    72,
-    168
-  ],
-  "visualBounds": {
-    "crouch": [
-      47,
-      43,
-      133,
-      168
-    ],
-    "peek": [
-      47,
-      32,
-      161,
-      168
-    ]
-  },
-  "clips": {
-    "crouch": {
-      "row": 0,
-      "frameColumns": [
-        0
-      ],
-      "ms": [
-        1000
-      ]
-    },
-    "peek": {
-      "row": 0,
-      "frameColumns": [
-        1
-      ],
-      "ms": [
-        1000
-      ]
-    }
-  },
-  "previewScale": "100 pixels per metre; raised pose reads as approximately 1.36 m high.",
   "sha256": {
     "poses.png": "555ed3669f3d9a35850968bcee981e5bb3f398f054b89103c748bd7a6a9fc3c0",
-    "otpisani-machine-gunner-pixel-sprites.webp": "79f8c5835b813abd4205c91ca59595a0f1d18af593a257cff7cc314716918533"
+    "actions.png": "1558945997b379ddff41ece2ee93faa9a736280051741905a414b0857c539564",
+    "frontal-actions.png": "73937fb55ffa775205cf50e3c985ef321bd0794295419725bcf1c46bd721e3db",
+    "slim-barrel.png": "66d69a169a5e14f4a07c02bf81a8b7d26315354df2fb28097e7cf2d3592182d1",
+    "prepare.py": "ec2e50f36ddc20ad33163b34bbb7d8b0d1ed9ec5e7f84abae535924d450e44bb",
+    "otpisani-machine-gunner-pixel-sprites.webp": "833c2e2031698ed963c04ca8f19af4d0a19e121e7d8f076a24402c6e4823424f"
   }
 }

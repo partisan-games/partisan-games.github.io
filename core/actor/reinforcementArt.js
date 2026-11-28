@@ -1224,82 +1224,6 @@ export const actorArt = {
       366
     ]
   },
-  'partisan-bearer-hit': {
-    'src': 'game-ready/vojnici/partisan-bearer-hit-sprites-redraw.webp',
-    'width': 551,
-    'height': 732,
-    'anchor': {
-      'x': 275.5,
-      'y': 728
-    },
-    'bounds': [
-      57,
-      81,
-      493,
-      728
-    ],
-    'facing': 1,
-    'clips': {
-      'hit': {
-        'row': 0,
-        'ms': [
-          80.0,
-          80.0,
-          80.0,
-          80.0
-        ],
-        'loop': false
-      }
-    },
-    'referenceSize': [
-      543,
-      724
-    ],
-    'referenceBounds': [
-      33,
-      32,
-      480,
-      682
-    ]
-  },
-  'italian-bearer-hit': {
-    'src': 'game-ready/vojnici/italian-bearer-hit-sprites.webp',
-    'width': 452,
-    'height': 451,
-    'anchor': {
-      'x': 226.0,
-      'y': 447
-    },
-    'bounds': [
-      139,
-      48,
-      326,
-      447
-    ],
-    'facing': 1,
-    'clips': {
-      'hit': {
-        'row': 0,
-        'ms': [
-          80.0,
-          80.0,
-          80.0,
-          80.0
-        ],
-        'loop': false
-      }
-    },
-    'referenceSize': [
-      444,
-      443
-    ],
-    'referenceBounds': [
-      140,
-      22,
-      335,
-      423
-    ]
-  },
   'partisan-crew-hit': {
     'src': 'game-ready/artiljerija/partisan-crew-hit-sprites.webp',
     'width': 324,
@@ -2085,8 +2009,6 @@ export const hitBySource = {
   'game-ready/vojnici/nemacki-strelac-sprites.webp': 'rifleman-hit',
   'game-ready/vojnici/nemacki-jurisnik-sprites.webp': 'assault-hit',
   'game-ready/vojnici/partizanski-strelac-sprites.webp': 'skirmisher-hit',
-  'game-ready/vojnici/partizanski-zastavnik-sprites-redraw.webp': 'partisan-bearer-hit',
-  'game-ready/vojnici/zastavnici-sprites.webp': 'italian-bearer-hit',
   'game-ready/artiljerija/partizanska-posada-sprites.webp': 'partisan-crew-hit',
   'game-ready/artiljerija/italijanska-posada-sprites.webp': 'italian-crew-hit',
   'game-ready/vojnici/bombas-sprites.webp': 'grenadier-hit',

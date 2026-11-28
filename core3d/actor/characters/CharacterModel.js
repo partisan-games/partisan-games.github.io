@@ -8,8 +8,8 @@ import optionalEffect, { failOptionalEffect } from '/core/io/optionalEffect.js'
 import wreckFire from './wreckFire.js'
 
 /** The clips played once and held at their end; every other clip loops. */
-const once = ['attack', 'attack2', 'special', 'jump', 'pain', 'death']
-const swings = ['attack', 'attack2', 'special']
+const once = ['attack', 'crouchAttack', 'attack2', 'special', 'jump', 'pain', 'death']
+const swings = ['attack', 'crouchAttack', 'attack2', 'special']
 /** Seconds a clip takes to blend into the next. */
 const fade = .25
 /** A blow reaching farther than this, in metres, is a shot, and sparks where it ends. */
@@ -103,7 +103,10 @@ export default class CharacterModel {
     const has = name => name in actions
     if (body.dead) return 'death'
     if (body.hurt > 0 && has('pain')) return 'pain'
-    if (body.state === 'attack' && body.swing) return body.swing.kind
+    if (body.state === 'attack' && body.swing) {
+      const { kind } = body.swing
+      return kind === 'attack' && body.crouched && has('crouchAttack') ? 'crouchAttack' : kind
+    }
     if (body.airborne) {
       if (body.leap > 0 || body.vy > 0) return has('jump') ? 'jump' : this.clip
       return has('fall') ? 'fall' : this.clip

@@ -1,0 +1,50 @@
+{
+  "tool": "built-in image_gen",
+  "references": [
+    "previous.webp",
+    "assets/images/sources/nemci/advance-strelac-ranac/poses.png"
+  ],
+  "prompt": "Redraw the German infantry NCO in the FIRST reference as a complete 2D pixel-art animated soldier. Preserve his helmet, muted olive-gray tunic, stone-grey trousers, black boots and belt pouches, brown rifle slung vertically on back, and slim adult body. No backpack. SECOND reference supplies only the established simple original-game art style: thin selective dark outlines, small realistic adult head, flat clean few-tone folds, clear silhouette, restrained colors and fine pixels. Keep this NCO distinct from the second soldier. EXACTLY FOUR COLUMNS and EIGHT ROWS, 32 complete isolated figures in a portrait sheet, same figure size throughout, at least 170-190 freshly drawn pixels per standing man if room permits. True transparent background and wide clear margins between all figures, no labels borders ground shadows or other objects. Face RIGHT in strict side view. ROW1 four near-identical standing IDLE poses with arms relaxed and rifle slung on back, only slight breathing. ROWS2,3,4 form ONE complete 12-frame WALK RIGHT cycle, six phases per alternating step, natural heel-contact weight transfer passing under hips toe-off knee swing next contact, arms swing gently, rifle steady on back. ROW5 and first two cells ROW6 form SIX-FRAME hand SIGNAL: begin arms down; forearm raises with elbow bent; point forward horizontally to right; hold point with slight wrist emphasis; forearm lowers; return relaxed. Feet stay exactly fixed in these six poses, arm stays at shoulder height. Last two cells ROW6 begin HIT (flinch back, soften knees). First two cells ROW7 finish HIT (regain balance, upright). Last two cells ROW7 begin DEATH (stagger back, knees buckle). First two cells ROW8 finish DEATH (one knee and hand down, fully collapsed on side motionless with limbs relaxed, rifle beside body). Last two cells ROW8 two additional standing relaxed poses, used as spare drawing references. Include a modest clearly visible dark burgundy stain on jacket at chest in all four death poses, follows same location on clothing, final stain on exposed shoulder/side, no open wound, exposed anatomy, gore, large pools or sprays. Gun remains slung throughout walking, signals and hit reactions, drops beside body at end. Keep full prone body isolated in its cell without shrinking its anatomy or cropping feet. Thin defined pixel contour, restrained plain fabric, no camouflage or photo grain. This is fictional historical-game art. Preserve natural proportions with a small adult head. No firing poses needed, his task is signaling.",
+  "source": "poses.png",
+  "preparation": "prepare.py",
+  "output": "assets/images/game-ready/vojnici/advance-officer.webp",
+  "frame": [
+    288,
+    212
+  ],
+  "gutter": 4,
+  "anchor": [
+    104,
+    196
+  ],
+  "standingPixels": 179,
+  "clips": {
+    "walk": {
+      "row": 0,
+      "frames": 12
+    },
+    "signal": {
+      "row": 1,
+      "frames": 6
+    },
+    "hit": {
+      "row": 1,
+      "frames": [
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "idle": {
+      "row": 1,
+      "frame": 10
+    },
+    "dead": {
+      "row": 2,
+      "frames": 4
+    }
+  },
+  "sourceSha256": "82ddb0cedb32c0d54d1df9bb7d3cac734849b87025790736ab00e78b4a316260",
+  "outputSha256": "2f494da313340a997e40b0f25a9678b56034a0415a1049fdfcfcfa4d64225039"
+}

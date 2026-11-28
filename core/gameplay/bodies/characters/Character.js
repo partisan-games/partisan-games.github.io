@@ -11,11 +11,14 @@ import { rayBoxEntry } from '../../../collision/ray.js'
  * rises, and `climb` how fast it follows the ground up or down, in metres a second. It is airborne once its feet
  * are `airborne` of its height above the ground. A blow reaches `reach` metres the way it aims from `strikeHeight`
  * of its height and deals `damage`; a swing with no measured length lasts `swing` seconds and lands halfway through.
+ * Crouched, it is `crouch.height` of its standing height, walks at `crouch.speed` of its pace, neither runs nor
+ * jumps, and goes down or up at `crouch.pace` metres a second.
  */
 export const character = {
   speed: 2, run: 2, back: .75, keep: .5 ** 30, turn: Math.PI / 2,
   fall: 42 / earthGravity, lift: 42 * 1.66, fallSpeed: 14, climb: 2, airborne: .25,
   reach: 1.5, strikeHeight: .66, damage: [35, 55], swing: .3,
+  crouch: { height: .7, speed: .45, pace: 3.5 },
 }
 
 /** The kinds of attack that deal a blow; another kind, as `special`, is only shown. */
@@ -51,6 +54,8 @@ const states = {
  * not walk into its targets, unless one is not `solid`, as a ghost. A hit that does not kill hurts it for
  * `actions.pain` seconds; a `guarded` one cannot be hurt while it attacks. One that `walks` not, as a gun on its
  * carriage, only turns; a bird or an airship keeps `altitude` metres above the ground or, in level flight, sea level.
+ * Given `crouch` (`true` or its own measures), it can crouch: it has `crouched`, and its height follows it, or its
+ * `crouchProgress` from 0 standing to 1 crouched while a posture change plays.
  *
  * The scene answers its questions about the world: `groundAt(x, z, y)` is the height of the ground under height `y`,
  * so what floats over its head is not its ground, `isBlocked(from,
@@ -64,7 +69,7 @@ export default class Character extends Body {
     guarded = false, walks = true, altitude = 0, levelFlight = false, lift = character.lift, aimable = false,
     pitchRange = { min: -Math.PI / 10, max: Math.PI / 8 }, actions = { attack: character.swing }, targets = [],
     groundAt: ground = () => 0, isBlocked = () => false, resolveWallStep = null, obstacleAt = () => Infinity, bounds = null, random = Math.random,
-    size = { length: .5, height: 1.8, width: .5 }, ...rest
+    size = { length: .5, height: 1.8, width: .5 }, crouch = null, ...rest
   } = {}) {
     super({ size, ...rest, states })
     Object.assign(this, { speed, run, reach, damage, jumping, maxLift, turnWhileAttack, strikeHeight, strikeAhead, solid, guarded, walks, lift, pitchRange,
@@ -91,6 +96,11 @@ export default class Character extends Body {
     /** The last blow: where it started and ended, and the body it hit, if any. */
     this.strike = null
     this.y = this.supportHeight + size.height / 2
+    if (crouch) {
+      this.crouch = { ...character.crouch, ...crouch === true ? {} : crouch }
+      this.standingHeight = size.height
+      this.crouched = false
+    }
   }
 
   get feet() {
@@ -119,7 +129,7 @@ export default class Character extends Body {
   }
 
   get running() {
-    return this.steering.running
+    return this.steering.running && !this.crouched
   }
 
   /** The way it faces, along the ground. */
@@ -163,7 +173,7 @@ export default class Character extends Body {
 
   /** Starts a leap from the ground, or, flying, pushes itself up a little more; call it while jump is held. */
   jump(dt = 0) {
-    if (this.dead || this.hurt > 0) return
+    if (this.dead || this.hurt > 0 || this.crouched) return
     if (this.jumping === 'leap') {
       if (!this.airborne && this.actions.jump) this.leap = this.actions.jump
       return
@@ -274,10 +284,10 @@ export default class Character extends Body {
   /** The velocity it is steered to along the ground, in metres a second. */
   get steered() {
     if (this.state !== 'move' || !this.walks) return { x: 0, z: 0 }
-    const { ahead, side, running } = this.steering
+    const { ahead, side } = this.steering, { running } = this
     // moving with no way given, as a story sets it, it walks ahead
     const forward = !ahead && !side ? 1 : ahead
-    const pace = this.speed * (running ? this.run : 1)
+    const pace = this.speed * (running ? this.run : 1) * (this.crouched ? this.crouch.speed : 1)
     const along = forward > 0 ? forward * pace : forward * (running ? pace * character.back : this.speed)
     const across = side * pace
     const { x, z } = this.heading
@@ -296,7 +306,27 @@ export default class Character extends Body {
     this.yaw += turn * this.turnRate() * dt
   }
 
+  /** The height its posture asks for now, standing, crouched or on the way. */
+  get postureHeight() {
+    const progress = this.crouchProgress ?? (this.crouched ? 1 : 0)
+    return this.standingHeight * (1 - progress * (1 - this.crouch.height))
+  }
+
+  /** Whether one that can crouch has reached the height of its posture. */
+  get heightSettled() {
+    return !this.crouch || Math.abs(this.postureHeight - this.size.height) < 1e-5
+  }
+
+  /** Goes down or up toward the height of its posture for `dt` seconds, its feet staying where they are; `Infinity`, at once. */
+  followPosture(dt) {
+    const remaining = this.postureHeight - this.size.height
+    const change = Math.sign(remaining) * Math.min(Math.abs(remaining), this.crouch.pace * dt)
+    this.size.height += change
+    this.y += change / 2
+  }
+
   update(dt) {
+    if (this.crouch) this.followPosture(dt)
     this.hurt = Math.max(0, this.hurt - dt)
     this.leap = Math.max(0, this.leap - dt)
     this.steerTurn(dt)

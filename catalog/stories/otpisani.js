@@ -1,46 +1,30 @@
 import Occupier, * as occupierModule from '/core/gameplay/bodies/soldiers/Occupier.js'
 import FrontEnemySprite from '/core/actor/soldiers/FrontEnemySprite.js'
-import ArtClip from '/core/actor/ArtClip.js'
-import * as frontEnemyArt from '/core/actor/soldiers/frontEnemyArt.js'
 import enemyKinds from '/core/gameplay/frontEnemyKinds.js'
 import { yawOf } from './helpers.js'
 import scales from '../scales.js'
 
-function poseStory(id, name, art, initialPose) {
-  return {
-    id, name, game: 'Otpisani', block: frontEnemyArt, pxPerMeter: scales.front, catalogGroup: ['Vojnici', 'Nemci'],
-    create(stage) {
-      const sheet = new ArtClip(art)
-      const actor = {
-        x: stage.width / 2,
-        state: initialPose,
-        states: Object.keys(art.clips),
-        children: [sheet],
-        setState(state) {
-          this.state = state
-        },
-        render(ctx) {
-          sheet.draw(ctx, { name: this.state, time: 0, x: this.x, y: stage.groundY, scaleX: 1 })
-        },
-      }
-      stage.add(actor)
-      return actor
-    },
+// A long catalogue burst uses the game's body and view, then returns to cover.
+class MachineGunnerPreview extends Occupier {
+  update(dt) {
+    super.update(dt)
+    if (this.state === 'attack' && this.stateTime >= 2) this.setState('idle')
   }
 }
 
 export const soldiers = [
-  ...[
-    ['rifleman', 'otpisani-strelac', 'Strelac sa puškom'],
-    ['sentry', 'otpisani-strazar', 'Stražar u šinjelu'],
-  ].map(([kind, id, name]) => ({ id, name, game: 'Otpisani', way: 1, block: occupierModule, pxPerMeter: scales.front,
-    catalogGroup: ['Vojnici', 'Nemci'],
-    create(stage, way) {
-      const body = new Occupier({ x: stage.width / 2 / stage.projection.pxPerMeter, y: .9,
-        yaw: yawOf(way), shotInterval: enemyKinds[kind].shotInterval })
-      stage.add(body, new FrontEnemySprite(body, { kind, projection: stage.projection, camera: stage }))
-      return body
-    } })),
-  poseStory('otpisani-mitraljezac', 'Mitraljezac iza zaklona', frontEnemyArt.coveredMachineGunner, 'peek'),
-  poseStory('otpisani-automatar', 'Vojnik s automatom', frontEnemyArt.submachineGunner, 'attack'),
-]
+  ['rifleman', 'otpisani-strelac', 'Strelac sa puškom'],
+  ['sentry', 'otpisani-strazar', 'Stražar u šinjelu'],
+  ['submachineGunner', 'otpisani-automatar', 'Vojnik s automatom'],
+  ['machineGunner', 'otpisani-mitraljezac', 'Mitraljezac iza zaklona'],
+].map(([kind, id, name]) => ({ id, name, game: 'Otpisani', way: 1, block: occupierModule, pxPerMeter: scales.front,
+  catalogGroup: ['Vojnici', 'Nemci'],
+  create(stage, way) {
+    const gunner = kind === 'machineGunner'
+    const Soldier = gunner ? MachineGunnerPreview : Occupier
+    const body = new Soldier({ x: stage.width / 2 / stage.projection.pxPerMeter, y: .9,
+      yaw: yawOf(way), shotInterval: gunner ? 2.6 : enemyKinds[kind].shotInterval })
+    stage.add(body, new FrontEnemySprite(body, { kind, projection: stage.projection, camera: stage,
+      burstDuration: gunner ? 2 : undefined }))
+    return body
+  } }))

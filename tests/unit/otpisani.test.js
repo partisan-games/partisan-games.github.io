@@ -125,7 +125,7 @@ test('the new gunners fire from doorways and cover, then stop after a hit', t =>
     shoot(scene, view.x, chest)
     assert.equal(body.dead, true)
     scene.lieInWait(0)
-    assert.ok(!scene.occupiers.some(occupier => occupier.body === body))
+    assert.ok(scene.occupiers.some(occupier => occupier.body === body), 'a drawn fall remains in the street')
   }
 })
 

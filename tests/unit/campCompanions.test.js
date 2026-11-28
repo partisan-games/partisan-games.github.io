@@ -3,12 +3,14 @@ import assert from 'node:assert/strict'
 import Character from '/core/gameplay/bodies/characters/Character.js'
 import CampCompanion from '/scenes/crveni-krst/EscapingPrisoners.js'
 import CampNavigation from '/scenes/crveni-krst/CampNavigation.js'
-import { CampGuard, alarm, raiseAlarm } from '/scenes/crveni-krst/stealth.js'
-import Prisoner from '/core/gameplay/bodies/characters/Prisoner.js'
+import PursuitAI, { alarm, raiseAlarm } from '/core/gameplay/controllers/PursuitAI.js'
 import { description as flameThrower } from '/core3d/actor/derived/ww2/GermanFlameThrower.js'
 
+/** A camp prisoner: a character who can crouch. */
+const prisoner = options => new Character({ crouch: true, ...options })
+
 function setup({ enemyX = 15, coverPoints = [], sees = () => true, postureDurations, postureShift } = {}) {
-  const body = new Character({ reach: 1.65, actions: { attack: .9 }, damage: [40, 40] })
+  const body = prisoner({ reach: 1.65, actions: { attack: .9 }, damage: [40, 40] })
   const leader = new Character({ x: -8 })
   const enemy = new Character({ x: enemyX, reach: 25, health: 100 })
   enemy.face(body)
@@ -165,8 +167,8 @@ test('guards can aim at a visible companion and the companion can die from their
   const player = new Character({ x: 15 })
   const companion = new Character({ x: 3, health: 25 })
   const guard = new Character({ reach: 25, damage: [40, 40] })
-  const ai = new CampGuard(guard, { target: player, candidates: [player, companion], sees: () => true,
-    litAt: () => false, random: () => .5 })
+  const ai = new PursuitAI(guard, { target: player, candidates: [player, companion], sees: () => true,
+    navigation: new CampNavigation(guard.isBlocked), random: () => .5 })
   guard.face(player)
   ai.update(.1)
   assert.equal(ai.target, companion)
@@ -224,7 +226,7 @@ test('reversing a posture transition preserves its progress and death interrupts
 })
 
 test('the prisoner collision height follows the companion posture without moving his feet', () => {
-  const body = new Prisoner()
+  const body = prisoner()
   const leader = new Character({ x: -8 })
   const { size: { height }, feet } = body
   const controller = new CampCompanion(body, { leader, enemies: [], index: 0, coverPoints: [],
@@ -303,8 +305,8 @@ test('a companion turns to a nearby guard before swinging and the blow still con
 })
 
 test('companions choose distinct places behind the leader and do not orbit when he only looks around', () => {
-  const leader = new Prisoner({ x: 12 })
-  const companions = [leader, ...[-1, 0, 1].map(z => new Prisoner({ z, speed: 1.5 }))]
+  const leader = prisoner({ x: 12 })
+  const companions = [leader, ...[-1, 0, 1].map(z => prisoner({ z, speed: 1.5 }))]
   const navigation = new CampNavigation(() => false)
   const controllers = companions.slice(1).map((body, index) => new CampCompanion(body, {
     leader, index, companions, navigation, enemies: [], coverPoints: [], sees: () => true,
@@ -325,9 +327,9 @@ test('companions choose distinct places behind the leader and do not orbit when 
 })
 
 test('a companion goes around a stationary companion instead of passing through him', () => {
-  const leader = new Prisoner({ x: 9 })
-  const body = new Prisoner({ speed: 1.5 })
-  const parked = new Prisoner({ x: 3, z: -.35 })
+  const leader = prisoner({ x: 9 })
+  const body = prisoner({ speed: 1.5 })
+  const parked = prisoner({ x: 3, z: -.35 })
   const controller = new CampCompanion(body, { leader, companions: [leader, body, parked], index: 0,
     enemies: [], coverPoints: [], sees: () => true, navigation: new CampNavigation(() => false) })
   for (let frame = 0; frame < 1500; frame++) {
@@ -344,9 +346,9 @@ test('a companion waits in a narrow passage and continues after the person block
     const size = Math.hypot(direction.x, direction.z)
     return Math.abs(from.z + direction.z / size * length) > .5
   }
-  const leader = new Prisoner({ x: 9 })
-  const body = new Prisoner({ speed: 1.5, isBlocked })
-  const parked = new Prisoner({ x: 3 })
+  const leader = prisoner({ x: 9 })
+  const body = prisoner({ speed: 1.5, isBlocked })
+  const parked = prisoner({ x: 3 })
   const controller = new CampCompanion(body, { leader, companions: [leader, body, parked], index: 0,
     enemies: [], coverPoints: [], sees: () => true, navigation: new CampNavigation(isBlocked) })
   for (let frame = 0; frame < 600; frame++) {
@@ -364,8 +366,8 @@ test('a companion waits in a narrow passage and continues after the person block
 })
 
 test('the group keeps its spacing and rejoins after the leader walks and changes direction', () => {
-  const leader = new Prisoner({ x: 8 })
-  const companions = [leader, ...[-1, 0, 1].map(z => new Prisoner({ z, speed: 1.5 }))]
+  const leader = prisoner({ x: 8 })
+  const companions = [leader, ...[-1, 0, 1].map(z => prisoner({ z, speed: 1.5 }))]
   const navigation = new CampNavigation(() => false)
   const controllers = companions.slice(1).map((body, index) => new CampCompanion(body, {
     leader, index, companions, navigation, enemies: [], coverPoints: [], sees: () => true, postureDurations: { crouchDown: 1, crouchUp: 1 },
@@ -396,8 +398,8 @@ test('a changed destination discards an old bypass instead of sending the compan
 })
 
 test('all companions close a gap during a long player sprint and settle when he stops', () => {
-  const leader = new Prisoner({ x: 12 })
-  const companions = [leader, ...[-1, 0, 1].map((z, index) => new Prisoner({ z, speed: 1.5 + index * .12 }))]
+  const leader = prisoner({ x: 12 })
+  const companions = [leader, ...[-1, 0, 1].map((z, index) => prisoner({ z, speed: 1.5 + index * .12 }))]
   const navigation = new CampNavigation(() => false)
   const controllers = companions.slice(1).map((body, index) => new CampCompanion(body, {
     leader, index, companions, navigation, enemies: [], coverPoints: [], sees: () => true, postureDurations: { crouchDown: 1.567, crouchUp: 1.567 },
@@ -503,8 +505,8 @@ test('a companion who dies frees the cover he reserved', () => {
 
 test('a guard\'s shout sends the guards in hearing to search where it came from, not those far off', () => {
   const navigation = new CampNavigation(() => false)
-  const prisoner = new Prisoner({ x: 0 })
-  const guard = x => new CampGuard(new Character({ x }), { target: prisoner, candidates: [prisoner], sees: () => false,
+  const escapee = prisoner({ x: 0 })
+  const guard = x => new PursuitAI(new Character({ x }), { target: escapee, candidates: [escapee], sees: () => false,
     navigation })
   const caller = guard(5), near = guard(5 + alarm.hearing - 1), far = guard(5 + alarm.hearing + 1)
   raiseAlarm([caller, near, far], caller)

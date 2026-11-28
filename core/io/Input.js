@@ -1,6 +1,7 @@
 import { isTouchScreen, hasMouse } from '/config.js'
 import Touch from './Touch.js'
 import Keyboard from './Keyboard.js'
+import { keys } from './keys.js'
 
 /**
  * Interface for all user inputs
@@ -53,6 +54,11 @@ class Input {
 
   get special() {
     return this.keyboard?.special || this.screen?.special
+  }
+
+  /** The crouch key, or on a touch screen the special button, which a game that crouches shows for it. */
+  get crouch() {
+    return this.keyboard?.isDown(keys.crouch) || this.screen?.special
   }
 
   get pressed() {

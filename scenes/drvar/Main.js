@@ -25,7 +25,8 @@ import Streets from './Streets.js'
 import ReliefColumn, { columnDepth } from './ReliefColumn.js'
 import WeaponView from './WeaponView.js'
 import { keys } from '/core/io/keys.js'
-import { crouchHeight, YardDefender, YardWalk } from './yardCover.js'
+import { standingEye, yardCrouch, YardDefender } from './yardCover.js'
+import WalkKeys from '/core/gameplay/controllers/WalkKeys.js'
 import { rayBoxEntry } from '/core/collision/ray.js'
 import { createPlayerBox } from '/core3d/geometry/index.js'
 import { loadedModel, requestModels } from '/core3d/assets/models.js'
@@ -79,38 +80,11 @@ const fireRange = 50
 /** The height a man up from cover sees and is seen from, in metres. */
 const eyeHeight = 1.5
 const strikeHeight = .82
-const crouchAnimation = 'Crouching Idle'
 const comradeInset = yard.inside + .75
 
 /** A house or the church as a box a shot can strike, from the ground it covers and its `height`. */
 const blockOf = ({ min, max, height, base = 0 }) => ({ x: (min.x + max.x) / 2, y: base + height / 2, z: (min.z + max.z) / 2,
   size: { length: max.x - min.x, height, width: max.z - min.z } })
-
-class YardComradeModel extends CharacterModel {
-  constructor(body, options, standingHeight) {
-    super(body, options)
-    this.standingHeight = standingHeight
-    const bounds = new THREE.Box3()
-    this.mesh.traverse(part => {
-      if (part.isSkinnedMesh) bounds.expandByObject(part, true)
-    })
-    // The imported crouch clip has a vertical root offset on our rigs.
-    this.crouchLift = bounds.isEmpty() ? 0 : body.feet - bounds.min.y
-    this.place()
-  }
-
-  place() {
-    super.place()
-    if (!this.crouchLift || this.body.dead) return
-    const crouched = (this.standingHeight - this.body.size.height) / (this.standingHeight - crouchHeight)
-    this.mesh.position.y += this.crouchLift * THREE.MathUtils.clamp(crouched, 0, 1)
-  }
-
-  chooseClip() {
-    if (this.body.alive && this.body.crouched && !this.body.swing) return 'crouch'
-    return super.chooseClip()
-  }
-}
 
 const reliefLeaders = [
   { figure: resistanceFighter, look: variants.vuna },
@@ -238,17 +212,16 @@ export default class DrvarScene extends Scene3D {
       return inChurch || inTrunk || this.comrades.some(comrade => comrade.alive && Math.hypot(comrade.x - x, comrade.z - z) < size.length)
     }
     this.player = new Character({ ...postAt(openingPost), yaw: openingPost.yaw, pitch: openingPost.pitch, y: .89, size,
-      strikeHeight, actions: { attack: .1 }, pitchRange: { min: -Math.PI / 6, max: Math.PI / 2.5 }, targets: this.targets,
+      strikeHeight, actions: { attack: .1 }, crouch: yardCrouch, pitchRange: { min: -Math.PI / 6, max: Math.PI / 2.5 }, targets: this.targets,
       groundAt, isBlocked, obstacleAt: this.obstacleAt, bounds: { min: { x: -inside.x, z: -inside.z }, max: inside } })
     const layout = inputLayouts.firstPerson
     const input = new Input({ ...layout, ...layout.buttonDict && { buttonDict: { ...layout.buttonDict, special: icons.sneak } } })
     this.trigger = new TriggerKeys(this.player, input, new Firearm(firearms.rifle))
-    this.playerWalk = new YardWalk(this.player, input)
     this.weaponView = new WeaponView(this.player, () => this.trigger.firearm, {
       rifle: resistanceFighter.twoHandedWeapon, machineGun: sovietPartisan.twoHandedWeapon,
     })
-    this.session.scope.add(() => this.disposeScene(this.weaponView.scene))
-    this.controllers.push(this.playerWalk, new MouseLook(this.player), new TouchLook(this.player), this.trigger)
+    this.session.scope.add(() => this.disposeScene(this.weaponView.overlay.scene))
+    this.controllers.push(new WalkKeys(this.player, input), new MouseLook(this.player), new TouchLook(this.player), this.trigger)
     const playerModel = new CharacterModel(this.player, { mesh: createPlayerBox({ visible: false }), attackSound: 'rifle.mp3' })
     this.audioPlayer = () => playerModel
     this.add(this.player, playerModel, new FirstPersonView(this.player, { camera: this.camera, weaponSrc: null, behind: 0,
@@ -256,21 +229,19 @@ export default class DrvarScene extends Scene3D {
   }
 
   /**
-   * A comrade at his post, with the crouch animation already loaded for the Germans.
+   * A comrade at his post.
    */
   placeComrade(post, { figure, look }) {
     const gun = figure === sovietPartisan ? firearms.machineGun : firearms.rifle
     const { reach, damage } = gun
     const mesh = loadedModel(figure.model)
-    const crouch = loadedModel(coverSoldierModels[0]).userData.animations.find(clip => clip.name === crouchAnimation)
     const body = makeCharacterBody(mesh, figure.animDict, figure.body, { ...postAt(post, comradeInset), yaw: post.yaw, walks: false,
       targets: this.targets, strikeHeight, reach, damage, pitchRange: { min: -Math.PI / 6, max: Math.PI / 2.5 },
-      groundAt, obstacleAt: this.obstacleAt })
+      groundAt, obstacleAt: this.obstacleAt, crouch: yardCrouch })
     if (gun.automatic) body.actions.attack = .21
     const defender = new YardDefender(body, { enemies: this.enemies, gun, sees: this.sees })
-    const model = new YardComradeModel(body, { mesh, animations: [...mesh.userData.animations, crouch],
-      animDict: { ...figure.animDict, crouch: crouchAnimation },
-      twoHandedWeapon: loadedModel(figure.twoHandedWeapon), attackSound: figure.attackSound }, defender.posture.standingHeight)
+    const model = new CharacterModel(body, { mesh, animations: mesh.userData.animations, animDict: figure.animDict,
+      twoHandedWeapon: loadedModel(figure.twoHandedWeapon), attackSound: figure.attackSound })
     figure.dress?.(model.mesh)
     if (look) dressFighter(model.mesh, look.outfit, this.outfits, look.hatColor)
     this.controllers.push(defender)
@@ -526,7 +497,7 @@ export default class DrvarScene extends Scene3D {
       this.controllers.push(new CoverFighter(soldier, { targets: this.partisans, range: fireRange, burst, rise,
         sees: this.canOpenFire, clearShot: this.clearEnemyShot }))
       const inSight = spot => this.sees({ x: spot.x, y: groundAt(spot.x, spot.z) + eyeHeight, z: spot.z },
-        this.playerWalk.posture.standingEye)
+        standingEye(this.player))
       const place = fightingPlace(soldier, { spots: this.coverSpots, target: this.player, range: fireRange, reach: covers.reach,
         behind: covers.behind, inSight, onReserve: spot => {
           soldier.coverSpot = spot

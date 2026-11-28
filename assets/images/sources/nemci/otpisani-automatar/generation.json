@@ -1,6 +1,115 @@
 {
   "generator": "OpenAI ImageGen",
-  "sources": [
+  "source": "actions.png",
+  "prompt": "Draw a production-ready transparent 2D game sprite animation sheet, 1024 pixels wide by 1536 pixels tall, EXACTLY 4 columns and 6 rows of equal invisible 256x256 cells (24 figures). Reference is the SAME individual and his exact accepted uniform/palette, helmet, boots, dark compact submachinegun and adult face. Preserve his identity. Realistic adult proportions small normal head about 1/7.5 height, muted gray-green plain cloth, restrained few-tone pixel clusters and selective fine dark outlines. Clear hand-drawn game pixel art, NOT chibi, NOT painterly, no large contrasting camouflage-like cloth patches. Each standing figure approximately 185-205 px tall with matching scale in ALL frames, feet baseline same within cells. Plenty of transparent space around EACH figure. Facing CAMERA for standing, attacking and hit, as FPS enemies shoot towards viewer. Row1 FOUR consecutive subtle idle breathing poses, boots/head stable, minimal chest/arm motion. Row2 FOUR consecutive natural steps traveling screen LEFT while torso turns 3/4 towards viewer, alternating left foot contact, passing, right foot contact, passing. Row3 equivalent FOUR walking RIGHT poses. Row4 FOUR consecutive FIRING recoil poses aiming compact gun directly at VIEWER with short foreshortened dark muzzle near sternum, both hands hold naturally, face unobstructed, same body height, NO muzzleflash (engine adds it). Row5 FOUR frames NONFATAL bullet hit reaction, small visible dark red stain near jacket upper left chest, flinch/shoulder recoil then recover standing. Row6 FOUR continuous DEATH FALL frames of this SAME man wounded by bullets, dark red blood on chest persists throughout: first knees buckle, second falling sideways, third settling on side, fourth fully prone on his side on ground with relaxed limbs and eyes shut, stain clearly visible on uniform in FINAL pose. Restrained non-graphic blood only, no gore, no severing. His whole body and dropped compact gun fit EACH cell even in broad final horizontal pose. No added people, no ground/shadows, no labels, no grid, no text, no effects. Actual alpha transparent background. Anatomically correct two arms two legs, fixed face and outfit, stable consistent figure size through all 24 poses. Every cell contains exactly one complete pose. Repaint poses properly, no cutout warping.",
+  "references": [
+    {
+      "file": "poses.png",
+      "role": "Accepted character identity, uniform and drawing style"
+    }
+  ],
+  "output": "assets/images/game-ready/vojnici/otpisani-submachine-gunner-pixel-sprites.webp",
+  "preparation": {
+    "script": "prepare.py",
+    "alphaThreshold": 128,
+    "resizing": "None. All poses retain their native drawn pixels.",
+    "registration": "Shared foot baseline, helmet pivot for idle/walk/attack; fixed pivot for hits; bounds center for fall.",
+    "legacy": "Earlier two-pose source images remain identity references; this file describes the current shared atlas."
+  },
+  "cell": [
+    256,
+    256
+  ],
+  "gutter": 4,
+  "columns": 4,
+  "rows": 6,
+  "anchor": [
+    128,
+    244
+  ],
+  "standingPixels": 231,
+  "muzzle": [
+    128,
+    70
+  ],
+  "supportedStandingDisplayPixels": [
+    70,
+    231
+  ],
+  "clips": {
+    "idle": {
+      "row": 0,
+      "frameColumns": [
+        0,
+        1,
+        3,
+        1
+      ],
+      "ms": [
+        700,
+        700,
+        700,
+        700
+      ],
+      "loop": true
+    },
+    "walk-left": {
+      "row": 1,
+      "ms": [
+        170,
+        170,
+        170,
+        170
+      ],
+      "loop": true
+    },
+    "walk-right": {
+      "row": 2,
+      "ms": [
+        170,
+        170,
+        170,
+        170
+      ],
+      "loop": true
+    },
+    "attack": {
+      "row": 3,
+      "ms": [
+        50,
+        50,
+        50,
+        50
+      ],
+      "loop": true
+    },
+    "hit": {
+      "row": 4,
+      "ms": [
+        70,
+        90,
+        100,
+        100
+      ]
+    },
+    "dead": {
+      "row": 5,
+      "ms": [
+        120,
+        160,
+        180,
+        340
+      ]
+    }
+  },
+  "blood": "A restrained chest wound remains drawn in all hit and fall poses, including the terminal relaxed side-lying pose.",
+  "sha256": {
+    "actions.png": "30f8d2264cff188bf557531961e0e61ced15817c0fad1c7ca8d37727c08609fb",
+    "poses.png": "b25f0a4878383f7da4f40be2ecaed3ec349285fc54b9cddb288bac1247dacc6e",
+    "prepare.py": "2426de479a43fc13ebe9afcd2e7be755e10c8a68d9f0d196fe89445fd6ef79a4",
+    "otpisani-submachine-gunner-pixel-sprites.webp": "44d25932dcafbcea37b685d945ca57e6cfdbc7b8880058b6ddc7ceae12ac5df0"
+  },
+  "identitySources": [
     {
       "file": "poses.png",
       "prompt": "Create one transparent pixel-art sprite sheet for an original 1940s game. Exactly two equal square panels side by side, with no lines or labels, one full-body adult soldier in each, both standing directly front-facing, both shoulders seen, both boots pointing at viewer. Same gray steel helmet with no insignia, plain field gray-green wool jacket and trousers, plain dark boots and two slim pouches on belt, between the two poses absolutely same face, anatomy and style. He holds a compact dark 1940s prop carbine with slim straight magazine and narrow stock against his chest. Left pose relaxed ready low with prop across waist; right pose steady with the same prop raised closer to the shoulder, slightly foreshortened so it remains recognizable, held securely in both hands. No muzzle effect, no action or contact between people, no scenery, no background, no props elsewhere, no text. Deliberate realistic pixel clusters matching the muted green frontal rifleman in the reference. Fit the whole silhouette in each invisible cell, substantial transparent gaps, exact consistent height and foot positions.",
@@ -12,53 +121,22 @@
       "visualReference": "poses.png"
     }
   ],
-  "preparation": {
-    "selection": "Left half of poses.png, right half of frontal-aim.png",
-    "alphaThreshold": 128,
-    "scale": 0.22959183673469388,
-    "resampling": "nearest neighbor",
-    "sourceAnchorX": [
-      450,
-      414
+  "attackMuzzles": [
+    [
+      128,
+      70
     ],
-    "alignment": "Common baseline at the bottom of the opaque figures."
-  },
-  "output": "assets/images/game-ready/vojnici/otpisani-submachine-gunner-pixel-sprites.webp",
-  "cell": [
-    192,
-    216
-  ],
-  "gutter": 4,
-  "anchor": [
-    96,
-    200
-  ],
-  "standingPixels": 180,
-  "muzzle": [
-    96,
-    70
-  ],
-  "visibleBounds": {
-    "idle": [
-      59,
-      20,
-      139,
-      200
+    [
+      128,
+      62
     ],
-    "attack": [
-      65,
-      20,
-      127,
-      200
+    [
+      128,
+      57
+    ],
+    [
+      128,
+      73
     ]
-  },
-  "columns": {
-    "idle": 0,
-    "attack": 1
-  },
-  "sha256": {
-    "poses.png": "b25f0a4878383f7da4f40be2ecaed3ec349285fc54b9cddb288bac1247dacc6e",
-    "frontal-aim.png": "8333929c9d99db9d84a962894b311ad49d2543a9bce894f0bbb2ca5308670330",
-    "otpisani-submachine-gunner-pixel-sprites.webp": "d2d8101bd8d0107dbd732f88e968fa5f0bb35b7c8e5b2f2e37731cd4820729fa"
-  }
+  ]
 }

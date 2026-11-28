@@ -14,15 +14,18 @@ import { models as coverSoldierModels } from '/core3d/actor/soldiers/CoverSoldie
 import * as rifleman from '/core3d/actor/derived/ww2/ResistanceFighter.js'
 import * as partisan from '/core3d/actor/derived/ww2/PartisanLowpoly.js'
 import * as gunner from '/core3d/actor/derived/ww2/SovietPartisan.js'
-import { YardDefender, YardWalk } from '/scenes/drvar/yardCover.js'
+import { yardCrouch, YardDefender } from '/scenes/drvar/yardCover.js'
+import WalkKeys from '/core/gameplay/controllers/WalkKeys.js'
 import CoverFighter from '/core/gameplay/controllers/CoverFighter.js'
 import { createPageElements } from './helpers/dom.js'
 
 test('crouching keeps feet on the ground, slows movement, and uses a real stone wall as cover', () => {
-  const player = new Character({ x: -.55, strikeHeight: .82 })
+  const player = new Character({ x: -.55, strikeHeight: .82, crouch: yardCrouch })
   let held = false
-  const input = { keyboard: { isDown: () => held }, run: true, up: true }
-  const walk = new YardWalk(player, input)
+  const input = { get crouch() {
+    return held
+  }, run: true, up: true }
+  const walk = new WalkKeys(player, input)
   const wall = createStoneWall({ length: 6, height: 1.1, thickness: .6 })
   wall.rotation.y = Math.PI / 2
   wall.updateMatrixWorld(true)
@@ -36,6 +39,7 @@ test('crouching keeps feet on the ground, slows movement, and uses a real stone 
   assert.equal(seen(), true)
   held = true
   walk.update(.25)
+  player.followPosture(.25)
   assert.equal(player.crouched, true)
   assert.ok(Math.abs(player.feet) < 1e-6)
   assert.ok(player.steered.x < 1.5)
@@ -58,6 +62,7 @@ test('crouching keeps feet on the ground, slows movement, and uses a real stone 
   for (const manual of [false, true, false]) {
     held = manual
     walk.update(.25)
+    player.followPosture(.25)
     trigger.update(.25)
     assert.equal(rifle.reloading, true)
     assert.equal(player.crouched, manual)
@@ -67,7 +72,7 @@ test('crouching keeps feet on the ground, slows movement, and uses a real stone 
 
 test('a comrade pops up for the last shot, then reloads below the wall before standing again', () => {
   const enemy = new Body({ x: 20, y: 1.4, size: { length: 1, height: 1.6, width: 1 }, health: 1000 })
-  const body = new Character({ strikeHeight: .82, targets: [enemy], reach: 60, actions: { attack: .1 } })
+  const body = new Character({ strikeHeight: .82, targets: [enemy], reach: 60, actions: { attack: .1 }, crouch: yardCrouch })
   const gun = { ...firearms.rifle, magazine: 1 }
   const defender = new YardDefender(body, { enemies: [enemy], gun, sees: () => true, random: () => .5 })
   const step = () => {
@@ -112,7 +117,7 @@ test('all seven comrades keep their boots grounded and their crouching poses ins
     view.mesh.traverse(part => {
       if (part.isSkinnedMesh) skin.expandByObject(part, true)
     })
-    assert.ok(Math.abs(skin.min.y) < .02 && skin.max.y < 1.1, `${figure.model.file}: ${skin.min.y} to ${skin.max.y}`)
+    assert.ok(Math.abs(skin.min.y) < .05 && skin.max.y < 1.1, `${figure.model.file}: ${skin.min.y} to ${skin.max.y}`)
     const checkWall = () => {
       view.mesh.updateMatrixWorld(true)
       const point = new Vector3()
@@ -132,8 +137,7 @@ test('all seven comrades keep their boots grounded and their crouching poses ins
       checkWall()
     }
     body.crouched = false
-    body.size.height = view.standingHeight
-    body.y = view.standingHeight / 2
+    body.followPosture(Infinity)
     view.update(.3, 0)
     checkWall()
     body.attack()

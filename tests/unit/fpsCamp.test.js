@@ -14,6 +14,7 @@ import GameSession from '/core/runtime/GameSession.js'
 import World from '/core/World.js'
 import SceneAudio from '/core/io/audio/SceneAudio.js'
 import { fixture } from './helpers/audioBackend.js'
+import Character from '/core/gameplay/bodies/characters/Character.js'
 
 const randomFor = seed => {
   let value = seed
@@ -45,11 +46,10 @@ function modelFiles(t) {
 
 test('camp weapon shots play with active 3D audio at the moving player eye position', async t => {
   createPageElements()
-  const { default: Prisoner } = await import('/core/gameplay/bodies/characters/Prisoner.js')
   const { default: CampWeapons } = await import('/scenes/crveni-krst/CampWeapons.js')
   const { engine } = fixture()
   await engine.unlock()
-  const player = new Prisoner({ x: -35, z: -35 })
+  const player = new Character({ crouch: true, x: -35, z: -35 })
   const audio = new SceneAudio({ engine, coordinates: { dimensions: 3, unitsPerAudioUnit: 1 },
     getListener: () => ({ position: player.eye, forward: player.aim, up: { x: 0, y: 1, z: 0 } }) })
   const weapons = new CampWeapons({ player, guardSounds: ['rifle.mp3', 'rifle-burst.mp3', 'fire-swoosh.mp3'] })
@@ -173,12 +173,13 @@ test('real camp assembly blocks exactly the closed maze edges and lets the open 
 })
 
 test('camp crouch slows the prisoner, keeps his feet planted and suppresses sprint and jump', async() => {
-  const { default: Prisoner } = await import('/core/gameplay/bodies/characters/Prisoner.js')
-  const { PrisonerKeys } = await import('/scenes/crveni-krst/stealth.js')
-  const prisoner = new Prisoner({ jumping: 'fly' })
+  const { default: CharacterKeys } = await import('/core/gameplay/controllers/CharacterKeys.js')
+  const prisoner = new Character({ crouch: true, jumping: 'fly' })
   const { size: { height }, feet } = prisoner
   let held = true
-  const keys = new PrisonerKeys(prisoner, { keyboard: { isDown: () => held }, screen: {}, up: true, run: true, jump: true })
+  const keys = new CharacterKeys(prisoner, { get crouch() {
+    return held
+  }, up: true, run: true, jump: true })
   keys.update(.2)
   prisoner.update(.2)
   assert.equal(prisoner.crouched, true)
@@ -187,6 +188,10 @@ test('camp crouch slows the prisoner, keeps his feet planted and suppresses spri
   assert.ok(Math.abs(prisoner.steered.x - prisoner.speed * .45) < 1e-9)
   assert.ok(Math.abs(prisoner.size.height - height * .7) < 1e-9)
   assert.ok(Math.abs(prisoner.feet - feet) < 1e-9)
+  keys.input.attack = true
+  keys.update(.05)
+  assert.equal(prisoner.crouched, false, 'he stands up to swing')
+  keys.input.attack = false
   held = false
   keys.input.jump = false
   keys.update(.2)
@@ -196,12 +201,13 @@ test('camp crouch slows the prisoner, keeps his feet planted and suppresses spri
 })
 
 test('camp guards see a crouching prisoner at normal range only when he is lit and in view', async() => {
-  const { CampGuard } = await import('/scenes/crveni-krst/stealth.js')
-  const { default: Prisoner } = await import('/core/gameplay/bodies/characters/Prisoner.js')
-  const prisoner = new Prisoner({ x: 16, z: 0 })
-  const sentry = new Prisoner({ x: 0, z: 0 })
+  const { default: PursuitAI } = await import('/core/gameplay/controllers/PursuitAI.js')
+  const { default: CampNavigation } = await import('/scenes/crveni-krst/CampNavigation.js')
+  const prisoner = new Character({ crouch: true, x: 16, z: 0 })
+  const sentry = new Character({ x: 0, z: 0 })
   let lit = false, visible = true
-  const guard = new CampGuard(sentry, { target: prisoner, sees: () => visible, litAt: () => lit })
+  const guard = new PursuitAI(sentry, { target: prisoner, sees: () => visible, litAt: () => lit,
+    navigation: new CampNavigation(sentry.isBlocked) })
   sentry.face(prisoner)
   assert.equal(guard.spotted, true)
   prisoner.crouched = true
@@ -466,12 +472,12 @@ test('FPS camp initializes with real model files, ten enemies and two first aids
   repeat.player.swingOn(length / 2)
   avatar.update(length / 2)
   assert.equal(avatar.action.getClip().name, 'Rifle Aiming Idle')
-  const standingHead = repeat.viewCamera.position.y
+  const standingHead = repeat.handView.camera.position.y
   repeat.player.crouched = true
   avatar.update(.2)
   assert.equal(avatar.action.getClip().name, 'Crouched Walking')
   assert.equal(avatar.action.paused, true)
-  assert.ok(repeat.viewCamera.position.y < standingHead - .15)
+  assert.ok(repeat.handView.camera.position.y < standingHead - .15)
   repeat.player.vx = .9
   avatar.update(.2)
   assert.equal(avatar.action.paused, false)
@@ -483,7 +489,7 @@ test('FPS camp initializes with real model files, ten enemies and two first aids
   repeat.player.vx = 0
   repeat.player.crouched = false
   avatar.update(.2)
-  assert.ok(Math.abs(repeat.viewCamera.position.y - standingHead) < .01)
+  assert.ok(Math.abs(repeat.handView.camera.position.y - standingHead) < .01)
   guard.body.takeHit(guard.body.health.current)
   assert.equal(weapons.pickUp(), false, 'a distant guard cannot be looted')
   guard.body.x = repeat.player.x + 1
@@ -505,14 +511,10 @@ test('FPS camp initializes with real model files, ten enemies and two first aids
   assert.equal(disposed, true, 'scene disposal owns the new fence materials')
 })
 
-test('on a touch screen the sneak button, held, crouches the prisoner and the hand button takes a weapon once per press', async t => {
-  const { default: Prisoner } = await import('/core/gameplay/bodies/characters/Prisoner.js')
-  const { PrisonerKeys } = await import('/scenes/crveni-krst/stealth.js')
+test('on a touch screen the hand button takes a weapon once per press', async t => {
   const { default: CampWeapons } = await import('/scenes/crveni-krst/CampWeapons.js')
-  const prisoner = new Prisoner({})
-  const screen = { special: true }
-  new PrisonerKeys(prisoner, { keyboard: { isDown: () => false }, screen }).update(.2)
-  assert.equal(prisoner.crouched, true)
+  const prisoner = new Character({ crouch: true })
+  const screen = {}
   const weapons = new CampWeapons({ player: prisoner, guardSounds: [], canTake: () => true, touch: screen })
   t.after(() => weapons.end())
   const pickUp = t.mock.method(weapons, 'pickUp', () => true)

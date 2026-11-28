@@ -62,27 +62,14 @@ export default class Defenders {
         const offset = slit.position.clone().sub(muzzle.getWorldPosition(new THREE.Vector3()))
         fighter.mesh.position.add(offset)
       }
-      const bone = name => fighter.figure.getObjectByName('mixamorig' + name).getWorldPosition(new THREE.Vector3())
-      const head = bone('Head')
+      fighter.measureLimbs()
       const member = { fighter, gunner: new Gunner(), position: muzzle.getWorldPosition(new THREE.Vector3()),
         slit, rounds: look.weapon.rounds }
       this.members.push(member)
       this.posts.push(member)
-      const segments = [[head, head.clone().addScaledVector(up, .26), .25, .24],
-        [bone('Hips'), bone('Neck'), .37, .24]]
-      for (const side of ['Left', 'Right']) {
-        for (const [from, to, size] of [['Arm', 'ForeArm', .13], ['ForeArm', 'Hand', .12],
-          ['UpLeg', 'Leg', .18], ['Leg', 'Foot', .15], ['Foot', 'ToeBase', .12]])
-          segments.push([bone(side + from), bone(side + to), size, size])
-        const hand = bone(side + 'Hand')
-        const finger = fighter.figure.getObjectByName('mixamorig' + side + 'HandMiddle1')
-        if (finger) segments.push([hand, finger.getWorldPosition(new THREE.Vector3()), .1, .08])
-      }
-      member.bodySegments = segments.map(([from, to, width, depth]) => ({
-        line: new THREE.Line3(from, to), radius: Math.min(width, depth) / 2,
-      }))
+      const segments = fighter.limbs.map(({ line, width, depth }) => [line.start.clone(), line.end.clone(), width, depth])
       segments.push([fighter.gun.grip.rifle.getWorldPosition(new THREE.Vector3()), member.position, .09, .09])
-      member.collider = hitBody(physics, head, segments)
+      member.collider = hitBody(physics, segments[0][0], segments)
       this.contacts.set(Ammo.getPointer(member.collider.userData.body), member)
     }
     const gunners = [italianLooks.mg, italianLooks.mgCoat, italianLooks.mgRoll, italianLooks.mgBag]
@@ -107,22 +94,8 @@ export default class Defenders {
   }
 
   blast(point, radius, walls) {
-    const closest = new THREE.Vector3()
-    const ray = new THREE.Raycaster()
-    for (const member of this.members) {
-      if (!member.fighter.alive) continue
-      const reached = member.bodySegments.some(segment => {
-        segment.line.closestPointToPoint(point, true, closest)
-        const distance = closest.distanceTo(point)
-        if (distance > radius + segment.radius) return false
-        if (distance <= segment.radius) return true
-        ray.ray.origin.copy(closest)
-        ray.ray.direction.subVectors(point, closest).normalize()
-        ray.far = distance - .01
-        return !ray.intersectObjects(walls, false).length
-      })
-      if (reached) this.kill(member)
-    }
+    for (const member of this.members)
+      if (member.fighter.alive && member.fighter.reachedBy(point, radius, walls)) this.kill(member)
   }
 
   kill(member) {
@@ -166,17 +139,8 @@ export default class Defenders {
     const step = prisonerStep.subVectors(destination, member.fighter.mesh.position)
     const distance = step.length()
     step.clampLength(0, surrenderSpeed * dt)
-    member.fighter.mesh.rotation.y = Math.atan2(-step.x, -step.z)
-    member.fighter.mesh.position.add(step)
-    member.fighter.body.x = member.fighter.mesh.position.x
-    member.fighter.body.y = member.fighter.mesh.position.y + member.fighter.body.size.height / 2
-    member.fighter.body.z = member.fighter.mesh.position.z
-    member.fighter.body.yaw = member.fighter.mesh.rotation.y + Math.PI / 2
+    member.fighter.move(step, { facing: true })
     member.position.add(step)
-    for (const { line } of member.bodySegments) {
-      line.start.add(step)
-      line.end.add(step)
-    }
     if (distance <= surrenderSpeed * dt) member.route.shift()
     member.fighter.updateSurrender(dt, true)
   }
@@ -207,15 +171,8 @@ export default class Defenders {
       member.destination = null
       return
     }
-    member.fighter.mesh.position.add(step)
-    member.fighter.body.x += step.x
-    member.fighter.body.y += step.y
-    member.fighter.body.z += step.z
+    member.fighter.move(step)
     member.position.add(step)
-    for (const { line } of member.bodySegments) {
-      line.start.add(step)
-      line.end.add(step)
-    }
     collider.position.copy(next)
     const { body } = collider.userData
     const transform = body.getWorldTransform()

@@ -1,42 +1,46 @@
 // Measurements of the art, kept by hand.
 export const coveredMachineGunner = {
   src: 'game-ready/vojnici/otpisani-machine-gunner-pixel-sprites.webp',
-  width: 192,
-  height: 180,
+  width: 288,
+  height: 256,
   gutter: 4,
-  anchor: { x: 72, y: 168 },
-  standingPixels: 180,
-  muzzle: [160, 70],
-  targetPixels: { idle: 125, attack: 136 },
+  anchor: { x: 144, y: 244 },
+  standingPixels: 285,
+  muzzle: [141, 114],
+  attackMuzzles: [[141, 114], [143, 112], [141, 112], [144, 116]],
+  targetPixels: { idle: 200, attack: 215 },
   clips: {
-    crouch: { row: 0, frameColumns: [0], ms: [1000] },
-    peek: { row: 0, frameColumns: [1], ms: [1000] },
+    idle: { row: 0, frameColumns: [0, 1, 0, 1], ms: [700, 700, 700, 700], loop: true },
+    'walk-left': { row: 1, ms: [170, 170, 170, 170], loop: true },
+    'walk-right': { row: 2, ms: [170, 170, 170, 170], loop: true },
+    attack: { row: 3, ms: [50, 50, 50, 50], loop: true },
+    hit: { row: 4, ms: [70, 90, 100, 100] },
+    dead: { row: 5, ms: [120, 160, 180, 340] },
   },
 }
 
 export const submachineGunner = {
   src: 'game-ready/vojnici/otpisani-submachine-gunner-pixel-sprites.webp',
-  width: 192,
-  height: 216,
+  width: 256,
+  height: 256,
   gutter: 4,
-  anchor: { x: 96, y: 200 },
-  standingPixels: 180,
-  muzzle: [96, 70],
+  anchor: { x: 128, y: 244 },
+  standingPixels: 231,
+  muzzle: [128, 70],
+  attackMuzzles: [[128, 70], [128, 62], [128, 57], [128, 73]],
   clips: {
-    idle: { row: 0, frameColumns: [0], ms: [1000] },
-    attack: { row: 0, frameColumns: [1], ms: [1000] },
+    idle: { row: 0, frameColumns: [0, 1, 3, 1], ms: [700, 700, 700, 700], loop: true },
+    'walk-left': { row: 1, ms: [170, 170, 170, 170], loop: true },
+    'walk-right': { row: 2, ms: [170, 170, 170, 170], loop: true },
+    attack: { row: 3, ms: [50, 50, 50, 50], loop: true },
+    hit: { row: 4, ms: [70, 90, 100, 100] },
+    dead: { row: 5, ms: [120, 160, 180, 340] },
   },
 }
 
 export default {
   submachineGunner,
-  machineGunner: {
-    ...coveredMachineGunner,
-    clips: {
-      idle: coveredMachineGunner.clips.crouch,
-      attack: coveredMachineGunner.clips.peek,
-    },
-  },
+  machineGunner: coveredMachineGunner,
   'rifleman': {
     'src': 'game-ready/vojnici/otpisani-rifleman-pixel-sprites.webp',
     'width': 512,

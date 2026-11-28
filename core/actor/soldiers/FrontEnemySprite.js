@@ -7,11 +7,12 @@ import kinds from '/core/gameplay/frontEnemyKinds.js'
 
 /** Full street-fighting figures shared by Otpisani and its catalogue. */
 export default class FrontEnemySprite extends BodySprite {
-  constructor(body, { kind = 'rifleman', projection, camera } = {}) {
+  constructor(body, { kind = 'rifleman', projection, camera, burstDuration = kinds[kind]?.burstDuration } = {}) {
     const descriptor = art[kind]
     if (!descriptor) throw new RangeError('Unknown frontal enemy: ' + kind)
     super(body, descriptor.src, { projection, camera })
     this.kind = kind
+    this.burstDuration = burstDuration
     this.clip = new ArtClip(descriptor)
     this.children.push(this.clip)
     this.flash = new Image()
@@ -45,6 +46,11 @@ export default class FrontEnemySprite extends BodySprite {
       const name = this.body.forward < 0 ? 'walk-left' : 'walk-right'
       return { name, time: this.walked / kinds[this.kind].stride * this.clip.seconds(name) }
     }
+    const { burstDuration } = this
+    if (this.body.state === 'attack' && burstDuration) {
+      const time = (this.body.stateTime + 1e-9) % this.body.shotInterval
+      return { name: time < burstDuration ? 'attack' : 'idle', time }
+    }
     return { name: this.body.state === 'attack' ? 'attack' : 'idle', time: this.body.stateTime }
   }
 
@@ -62,11 +68,15 @@ export default class FrontEnemySprite extends BodySprite {
     if (!this.shown) return
     const { name, time } = this.animation
     if (!this.clip.art.clips[name]) return
-    const { anchor, muzzle, standingPixels } = this.clip.art
+    const { anchor, standingPixels, attackMuzzles } = this.clip.art
+    const muzzle = name === 'attack' && attackMuzzles
+      ? attackMuzzles[this.clip.sample(name, time).frame] : this.clip.art.muzzle
     const scale = this.height / standingPixels
     const { x } = this, y = this.y + this.height / 2
     const drawn = this.clip.draw(ctx, { name, time, x, y, scaleX: scale })
-    if (!drawn || name !== 'attack' || this.shotTime >= .06 || !this.flash.naturalWidth) return
+    const { burstShotInterval } = kinds[this.kind]
+    const flashTime = burstShotInterval ? time % burstShotInterval : this.shotTime
+    if (!drawn || name !== 'attack' || flashTime >= .06 || !this.flash.naturalWidth) return
     const effectScale = this.height / (this.clip.art.effectStandingPixels ?? standingPixels)
     const width = this.flash.naturalWidth * effectScale * .65
     const height = this.flash.naturalHeight * effectScale * .65

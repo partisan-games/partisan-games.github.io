@@ -145,14 +145,10 @@ test('the skirmisher hit preserves the visible kneeling height and foot line in 
   }
 })
 
-test('bearers and gun crews retain visible scale and ground contact during a hit, both armies and directions', async t => {
-  const { default: Bearer, bearerKinds } = await import('/core/gameplay/bodies/soldiers/FlagBearer.js')
-  const BearerView = (await import('/core/actor/soldiers/FlagBearerSprite.js')).default
+test('gun crews retain visible scale and ground contact during a hit, both armies and directions', async t => {
   const Crew = (await import('/core/gameplay/bodies/soldiers/CannonCrew.js')).default
   const CrewView = (await import('/core/actor/soldiers/CannonCrewSprite.js')).default
   const cases = [
-    { italian: false, bearer: true, size: [2172, 724], rows: 1, top: 32, bottom: 682 },
-    { italian: true, bearer: true, size: [1774, 887], rows: 2, top: 22, bottom: 423 },
     { italian: false, size: [1263, 1246], rows: 4, top: 15, bottom: 295 },
     { italian: true, size: [1254, 1254], rows: 4, top: 16, bottom: 303 },
   ]
@@ -160,9 +156,8 @@ test('bearers and gun crews retain visible scale and ground contact during a hit
   const paint = { save() {}, restore() {}, translate() {}, rotate() {}, scale() {}, beginPath() {},
     moveTo() {}, lineTo() {}, stroke() {}, drawImage: (...args) => draws.push(args) }
   for (const item of cases) for (const yaw of [0, Math.PI]) {
-    const body = item.bearer ? new Bearer({ yaw, kind: bearerKinds[item.italian ? 'italian' : 'partisan'] }) : new Crew({ yaw })
-    const View = item.bearer ? BearerView : CrewView
-    const view = new View(body, { italian: item.italian, projection: sideProjection({ pxPerMeter: 40, groundY: 300 }), flagTime: () => 0 })
+    const body = new Crew({ yaw })
+    const view = new CrewView(body, { italian: item.italian, projection: sideProjection({ pxPerMeter: 40, groundY: 300 }) })
     const world = new World()
     world.add(body, view)
     t.after(() => world.end())
@@ -180,6 +175,56 @@ test('bearers and gun crews retain visible scale and ground contact during a hit
     assert.equal(struck[0], view.hitReaction.image)
     assert.ok(Math.abs((hit.bounds[3] - hit.bounds[1]) * struck[8] / hit.height - height) < .2)
     assert.ok(Math.abs(struck[6] + hit.bounds[3] * struck[8] / hit.height - feet) < .2)
+  }
+})
+
+test('both bearers keep native detail, ground contact and a falling flag in all shared actions', async() => {
+  const { readFile } = await import('node:fs/promises')
+  const { default: Bearer, bearerKinds } = await import('/core/gameplay/bodies/soldiers/FlagBearer.js')
+  const { default: BearerView } = await import('/core/actor/soldiers/FlagBearerSprite.js')
+  const draws = []
+  const paint = { save() {}, restore() {}, translate() {}, scale() {}, beginPath() {}, moveTo() {}, lineTo() {}, stroke() {},
+    drawImage: (...args) => draws.push(args) }
+  for (const italian of [false, true]) for (const yaw of [0, Math.PI]) for (const pxPerMeter of [40, 100]) {
+    const body = new Bearer({ yaw, kind: bearerKinds[italian ? 'italian' : 'partisan'] })
+    const view = new BearerView(body, { italian, projection: sideProjection({ pxPerMeter, groundY: 300 }), flagTime: () => 0 })
+    const { art } = view.sheet
+    const bytes = await readFile('assets/images/' + art.src)
+    assert.equal(bytes.toString('ascii', 8, 16), 'WEBPVP8L')
+    const dimensions = bytes.readUInt32LE(21)
+    assert.deepEqual([(dimensions & 0x3fff) + 1, (dimensions >>> 14 & 0x3fff) + 1],
+      [4 * (art.width + 8), 4 * (art.height + 8)], 'the real exported atlas matches the runtime grid')
+    loaded(view.sheet, 4 * (art.width + 8), 4 * (art.height + 8))
+    const frame = row => {
+      draws.length = 0
+      view.render(paint)
+      assert.equal(draws.length, 1)
+      const [image, , sy, width, height] = draws[0]
+      assert.equal(image, view.sheet.image)
+      assert.deepEqual([sy, width, height], [row * (art.height + 8) + 4, art.width, art.height])
+      assert.ok(Math.abs(draws[0][6] + art.anchor.y * view.height / art.referencePixels) < 1e-9,
+        'feet stay on the shared baseline')
+    }
+    frame(0)
+    assert.equal(view.flag.width, 104 * view.height / 80, 'the separate flag uses the same physical scale')
+    assert.ok(Math.abs(view.poleX - view.x - art.poleAhead * view.height / art.referencePixels * view.flipY) < 1e-9)
+    body.setState('move')
+    body.update(.2)
+    view.update(.2)
+    frame(1)
+    assert.equal(draws[0][1], 364, 'the stepping pose follows distance walked')
+    body.takeHit(1)
+    view.update(0)
+    frame(2)
+    body.takeHit(1000)
+    body.update(2)
+    view.update(2)
+    frame(3)
+    assert.equal(draws[0][1], 1084, 'the last drawn bloody fall is held')
+    assert.equal(view.poleAngle, Math.PI / 2)
+    assert.equal(view.flag.settle, 1)
+    body.setState('move')
+    assert.equal(body.state, 'dead')
   }
 })
 

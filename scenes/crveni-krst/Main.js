@@ -1,7 +1,8 @@
 import Scene3D from '/core/Scene3D.js'
 import { sample } from '/core3d/helpers.js'
 import { hemLight } from '/core3d/light.js'
-import { Box3, DirectionalLight, Fog, HemisphereLight, PerspectiveCamera, Scene } from 'three'
+import { Box3, DirectionalLight, Fog, HemisphereLight, PerspectiveCamera } from 'three'
+import OverlayView from '/core3d/OverlayView.js'
 import campLayout from './campLayout.js'
 import CampEnvironment, { models as campModels } from './CampEnvironment.js'
 import { createCampGround, createCampHorizon, horizonColor } from './campTerrain.js'
@@ -26,9 +27,10 @@ import TouchLook from '/core3d/actor/characters/TouchLook.js'
 import FirstPersonView from '/core3d/actor/characters/FirstPersonView.js'
 import CampWeapons, { takeWeapon } from './CampWeapons.js'
 import PrisonerAvatar, { prisonerModel } from './PrisonerAvatar.js'
-import { CampGuard, PrisonerKeys, raiseAlarm } from './stealth.js'
+import PursuitAI, { raiseAlarm } from '/core/gameplay/controllers/PursuitAI.js'
 import CampCompanion from './EscapingPrisoners.js'
-import Prisoner from '/core/gameplay/bodies/characters/Prisoner.js'
+import Character from '/core/gameplay/bodies/characters/Character.js'
+import CharacterKeys from '/core/gameplay/controllers/CharacterKeys.js'
 import { keys } from '/core/io/keys.js'
 import PrisonerModel, { PrisonerFootsteps, models as escapeModels, prisonerLooks } from '/core3d/actor/derived/ww2/Prisoner.js'
 import CampNavigation from './CampNavigation.js'
@@ -51,7 +53,6 @@ export default class FpsBaseScene extends Scene3D {
       intro: text.intro,
       reportText: 'Crveni Krst camp, Niš, 12 February 1942\n\nThe prisoners have planned their breakout. You have overpowered a guard and taken his rifle. Find a way out.',
     })
-    this.viewRenderer = this.renderer
   }
 
   async init() {
@@ -72,22 +73,21 @@ export default class FpsBaseScene extends Scene3D {
     const coords = [...this.layout.spawnPoints]
     const enemyWorld = this.camp.queries()
     const { impactAt, ...playerWorld } = this.camp.queries()
-    this.player = new Prisoner({ ...this.maze.tilePosition(1, 1), size: { length: .4, height: 1.78, width: .4 },
+    this.player = new Character({ crouch: true, ...this.maze.tilePosition(1, 1), size: { length: .4, height: 1.78, width: .4 },
       reach: 1.65, actions: { attack: .9 }, jumping: 'fly', strikeHeight: .89, ...playerWorld })
     this.player.face({ x: 0, z: 0 })
     // on a touch screen two more buttons stand for the keys to sneak and to take a weapon
     const input = new Input({ ...inputLayouts.firstPerson, ...isTouchScreen && {
       buttonDict: { ...inputLayouts.firstPerson.buttonDict, special: icons.sneak, attack2: icons.take } } })
-    this.controllers.push(new PrisonerKeys(this.player, input),
+    this.controllers.push(new CharacterKeys(this.player, input),
       new MouseLook(this.player), new TouchLook(this.player))
     const playerModel = new PrisonerFootsteps(this.player, { mesh: createPlayerBox({ visible: false }), impactAt, ground: footing })
     this.audioPlayer = () => playerModel
-    this.viewScene = new Scene()
-    this.viewCamera = new PerspectiveCamera(88, this.camera.aspect, .10, 20)
+    this.handView = new OverlayView(new PerspectiveCamera(88, this.camera.aspect, .10, 20))
     const viewLight = new DirectionalLight(0xdce4ef, 1.15)
     viewLight.position.set(-.4, .9, .65)
-    this.viewScene.add(this.viewCamera, new HemisphereLight(0xc2cddb, 0x726054, 1.35), viewLight)
-    const avatar = new PrisonerAvatar(this.player, this.viewScene, this.viewCamera)
+    this.handView.scene.add(new HemisphereLight(0xc2cddb, 0x726054, 1.35), viewLight)
+    const avatar = new PrisonerAvatar(this.player, this.handView.scene, this.handView.camera)
     this.prisonerAvatar = avatar
     const weapons = new CampWeapons({ player: this.player, playerView: playerModel, avatar, queries: enemyWorld,
       canTake: () => this.session.state === 'running', touch: input.screen, guardSounds: soldiers.map(soldier => soldier.attackSound) })
@@ -112,7 +112,7 @@ export default class FpsBaseScene extends Scene3D {
       const { body, model } = makeCharacter(soldier, { x, z, targets: [this.player], damage: computerDamage, ground: footing,
         ...enemyWorld })
       weapons.register(body, model, soldier)
-      const guard = new CampGuard(body, { target: this.player, candidates: this.prisoners,
+      const guard = new PursuitAI(body, { target: this.player, candidates: this.prisoners,
         way: 'wander', sees, litAt, onFirstSpot, navigation })
       guards.push(guard)
       this.controllers.push(guard)
@@ -147,7 +147,7 @@ export default class FpsBaseScene extends Scene3D {
     })
     this.escapees = Array.from({ length: 3 }, (_, index) => {
       const look = prisonerLooks[index]
-      const body = new Prisoner({ x: this.layout.start.x - .6 + index * .6,
+      const body = new Character({ crouch: true, x: this.layout.start.x - .6 + index * .6,
         z: this.layout.start.z + 1, speed: 1.5 + index * .12, reach: 1.65,
         size: { height: look.height, length: .4, width: .4 }, actions: { attack: 1.74 },
         targets: this.enemies, solid: false, ...playerWorld })
@@ -179,26 +179,14 @@ export default class FpsBaseScene extends Scene3D {
 
   render() {
     super.render()
-    if (!this.viewScene || this.prisonerAvatar.current.pose === 'rifle') return
-
-    const { viewRenderer, viewCamera } = this
-    if (viewCamera.aspect !== this.camera.aspect) {
-      viewCamera.aspect = this.camera.aspect
-      viewCamera.updateProjectionMatrix()
-    }
-    const { autoClear } = viewRenderer
-    viewRenderer.autoClear = false
-    try {
-      viewRenderer.clearDepth()
-      viewRenderer.render(this.viewScene, viewCamera)
-    } finally {
-      viewRenderer.autoClear = autoClear
-    }
+    if (!this.handView || this.prisonerAvatar.current.pose === 'rifle') return
+    this.handView.fit(this.camera.aspect)
+    this.handView.render(this.renderer)
   }
 
   disposeScene() {
     super.disposeScene()
-    if (this.viewScene) super.disposeScene(this.viewScene)
+    if (this.handView) super.disposeScene(this.handView.scene)
   }
 
   update(dt, t) {

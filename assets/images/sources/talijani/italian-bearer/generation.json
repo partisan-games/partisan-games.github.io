@@ -1,0 +1,78 @@
+{
+  "tool": "OpenAI ImageGen",
+  "source": "poses.png",
+  "prompt": "Draw one complete transparent 2D pixel-art sprite animation sheet, 1024x1024, exactly 4 columns and 4 rows of invisible 256x256 cells. Character identity/reference is ONLY the BOTTOM ROW Italian flag bearer of the first reference: clean-shaven adult, olive feathered steel helmet with a small dark side plume, plain muted olive green tunic/trousers, brown diagonal shoulder belt and waist belt, dark brown boots. Preserve his uniform colors and helmet. Match the simple approved 1990s hand-drawn pixel style of the SECOND reference partisan, with thin strong selective dark edges, few flat color shades, natural adult proportions and small head, no caricature and no painterly shading. He faces screen RIGHT in SIDE PROFILE, not towards camera, helmet and face consistent across all16 frames. Figure helmet to soles approximately216px (plume can reach a little higher). Same fixed scale and foot baseline in ALL cells, entire fallen body fits cell, generous transparent margins. His LEFT arm hangs at his side. His RIGHT upper arm angles forward, forearm extends upward and front hand forms CLOSED GRIP at shoulder level, holding an INVISIBLE vertical flagpole which game draws separately. Do NOT draw flag, pole, rifle or any weapon. Row1 four subtle stable idle breathing poses, head/boots steady, hand grip at same point. Row2 FOUR natural consecutive marching steps moving right: left contact, passing, right contact, passing. Keep front hand steady holding invisible pole and left arm relaxed near side. Row3 FOUR bullet HIT reaction poses with small visible dark-red bullet wound stain on chest side, flinch then recover. Row4 FOUR complete death FALL poses with same chest blood stain: knees buckle, torso tilts down, settling on side, then lying on side on ground with relaxed limbs and eyes shut. NO extra limbs. Persistent dark crimson stain on tunic clearly visible in last fallen pose, restrained non-graphic wound, no gore. No peaceful sleeping face, no rigor/clenched raised limbs in last pose. Keep all 16 poses same exact character, clothing and SCALE. No flag art, no poles, no scenery, no floor shadows, no text, no grid. Fully transparent background.",
+  "visualReferences": [
+    "assets/images/game-ready/vojnici/zastavnici-sprites.webp (bottom Italian row only)",
+    "assets/images/sources/partizani/partisan-bearer-redraw/poses.png (drawing style only)"
+  ],
+  "identity": "Same clean-shaven olive-uniformed bearer with feathered steel helmet; no flag imagery changed.",
+  "prepare": "python -B assets/images/sources/talijani/italian-bearer/prepare.py",
+  "output": "assets/images/game-ready/vojnici/italian-bearer.webp",
+  "cell": [
+    352,
+    320
+  ],
+  "gutter": 4,
+  "anchor": [
+    144,
+    304
+  ],
+  "referencePixels": 282,
+  "poleAhead": 70,
+  "rows": [
+    "idle",
+    "walk",
+    "hit",
+    "dead"
+  ],
+  "alphaThreshold": 160,
+  "resizing": "None. Native pixels retained in every action.",
+  "idle": {
+    "frameColumns": [
+      0,
+      1,
+      0,
+      1
+    ],
+    "ms": [
+      700,
+      700,
+      700,
+      700
+    ]
+  },
+  "walk": {
+    "ms": [
+      160,
+      160,
+      160,
+      160
+    ],
+    "strideMetres": 0.8
+  },
+  "hit": {
+    "ms": [
+      80,
+      80,
+      80,
+      80
+    ]
+  },
+  "dead": {
+    "ms": [
+      120,
+      160,
+      180,
+      240
+    ],
+    "holdFinal": true
+  },
+  "blood": "Chest wound persists in every hit/fall pose and the final relaxed prone drawing.",
+  "displayRange": "World body 2 m; body itself about 72 px in gameplay and 180 px in catalogue, helmet plume extends above.",
+  "sha256": {
+    "poses.png": "a0e6a0ac3c6ad031e6e0528ca7a98269f0e1ca0251f272d3fd313226f1f69953",
+    "prepare.py": "80080d2b1e7fdd0d808983f0b9f9cf7c4db26b1caf01e043fc93811424177c8e",
+    "italian-bearer.webp": "ce0f5b71731ce397e335b2e1892dd7b2b646cd6bcc0bfd2f26ea9b797ee74130"
+  }
+}

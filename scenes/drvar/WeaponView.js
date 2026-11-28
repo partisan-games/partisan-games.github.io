@@ -1,5 +1,6 @@
-import { Box3, DirectionalLight, Group, HemisphereLight, PerspectiveCamera, Scene, Vector3 } from 'three'
+import { Box3, DirectionalLight, Group, HemisphereLight, PerspectiveCamera, Vector3 } from 'three'
 import { loadedModel } from '/core3d/assets/models.js'
+import OverlayView from '/core3d/OverlayView.js'
 
 const weaponKind = firearm => firearm.automatic ? 'machineGun' : 'rifle'
 
@@ -29,7 +30,7 @@ function heldModel(description, length) {
   return held
 }
 
-/** The weapon is drawn over the world with its own camera, so a nearby wall cannot clip its barrel. */
+/** The weapon in the player's hands, drawn over the world, so a nearby wall cannot clip its barrel. */
 export default class WeaponView {
   constructor(player, firearm, { rifle, machineGun }) {
     this.player = player
@@ -39,14 +40,13 @@ export default class WeaponView {
     this.elapsed = 0
     this.sway = 0
     this.direction = new Vector3()
-    this.scene = new Scene()
-    this.camera = new PerspectiveCamera(49, 1, .05, 8)
+    this.overlay = new OverlayView(new PerspectiveCamera(49, 1, .05, 8))
     const light = new DirectionalLight(0xffe8c8, 2.5)
     light.position.set(-1, 2, 1)
     this.pose = new Group()
     this.models = { rifle: heldModel(rifle, 1.09), machineGun: heldModel(machineGun, 1.2) }
     this.pose.add(...Object.values(this.models))
-    this.scene.add(this.pose, new HemisphereLight(0xfff5e3, 0xa69a8a, 2), light)
+    this.overlay.scene.add(this.pose, new HemisphereLight(0xfff5e3, 0xa69a8a, 2), light)
     this.update(0)
   }
 
@@ -68,7 +68,7 @@ export default class WeaponView {
 
   place() {
     const { pose, direction } = this
-    const across = .15 * Math.min(1, this.camera.aspect / .9)
+    const across = .15 * Math.min(1, this.overlay.camera.aspect / .9)
     pose.position.set(across + this.sway, -.285 + this.sway - this.reload * .12, -.99)
     direction.subVectors(aimPoint, pose.position).normalize()
     pose.quaternion.setFromUnitVectors(forward, direction)
@@ -77,20 +77,7 @@ export default class WeaponView {
   }
 
   render(renderer, aspect) {
-    if (this.camera.aspect !== aspect) {
-      this.camera.aspect = aspect
-      this.camera.updateProjectionMatrix()
-      this.place()
-    }
-    const { autoClear } = renderer
-    const { autoReset } = renderer.info
-    renderer.autoClear = renderer.info.autoReset = false
-    try {
-      renderer.clearDepth()
-      renderer.render(this.scene, this.camera)
-    } finally {
-      renderer.autoClear = autoClear
-      renderer.info.autoReset = autoReset
-    }
+    if (this.overlay.fit(aspect)) this.place()
+    this.overlay.render(renderer)
   }
 }

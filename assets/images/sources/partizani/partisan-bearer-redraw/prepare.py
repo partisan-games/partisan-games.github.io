@@ -1,40 +1,33 @@
-"""Register each redrawn pose to its original bounding box and pack lossless atlases."""
+"""Pack the approved partisan drawings without shrinking the walking poses."""
 from pathlib import Path
-
 from PIL import Image
 
-
 SOURCE = Path(__file__).resolve().parent
-VOJNICI = SOURCE.parents[2] / 'game-ready/vojnici'
-# Original file stem, original cell size, and rows on the redrawn sprite sheet.
-ATLASES = (
-    ('partizanski-zastavnik-sprites', 543, 724, (0,)),
-    ('partisan-bearer-actions', 128, 88, (1, 3)),
-    ('partisan-bearer-hit-sprites', 551, 732, (2,)),
-)
+OUTPUT = SOURCE.parents[2] / 'game-ready/vojnici/partisan-bearer.webp'
 
 
 def main():
-    with Image.open(SOURCE / 'poses.png') as image:
-        sheet = image.convert('RGBA')
-    for stem, width, height, rows in ATLASES:
-        with Image.open(VOJNICI / f'{stem}.webp') as image:
-            original = image.convert('RGBA')
-        atlas = Image.new('RGBA', original.size)
-        assert original.size == (4 * width, len(rows) * height)
-        for row, source_row in enumerate(rows):
-            for column in range(4):
-                x, y = column * width, row * height
-                left, top, right, bottom = original.getchannel('A').crop((x, y, x + width, y + height)).getbbox()
-                pose = sheet.crop((
-                    column * sheet.width // 4, source_row * sheet.height // 4,
-                    (column + 1) * sheet.width // 4, (source_row + 1) * sheet.height // 4,
-                ))
-                pose.putalpha(pose.getchannel('A').point(lambda alpha: 255 if alpha >= 160 else 0))
-                pose = pose.crop(pose.getbbox()).resize((right - left, bottom - top), Image.Resampling.NEAREST)
-                assert pose.getbbox() == (0, 0, right - left, bottom - top)
-                atlas.paste(pose, (x + left, y + top))
-        atlas.save(VOJNICI / f'{stem}-redraw.webp', lossless=True, method=6)
+    images = []
+    for name in ('poses.png', 'wounded.png'):
+        with Image.open(SOURCE / name) as image:
+            sheet = image.convert('RGBA')
+        sheet.putalpha(sheet.getchannel('A').point(lambda a: 255 if a >= 160 else 0))
+        images.append(sheet)
+    atlas = Image.new('RGBA', (1440, 1056))
+    for row in range(4):
+        sheet = images[row >= 2]
+        for column in range(4):
+            pose = sheet.crop((column * sheet.width // 4, row * sheet.height // 4,
+                               (column + 1) * sheet.width // 4, (row + 1) * sheet.height // 4))
+            left, top, right, bottom = pose.getbbox(alpha_only=True)
+            pivot = (left + right) // 2 if row == 3 else 154
+            x, y = 144 + left - pivot, 244 - (bottom - top)
+            pose = pose.crop((left, top, right, bottom))
+            assert 0 < x < x + pose.width < 352 and 0 < y < y + pose.height < 256
+            atlas.paste(pose, (column * 360 + 4 + x, row * 264 + 4 + y))
+    atlas.save(OUTPUT, lossless=True, exact=True, method=6)
+    with Image.open(OUTPUT) as saved:
+        assert atlas.tobytes() == saved.tobytes()
 
 
 if __name__ == '__main__':

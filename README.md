@@ -30,7 +30,7 @@ To see every background picture in the project, open `/pages/pozadine.html` on t
 See [PLAN](docs/PLAN.md).
 
 - razrađivati postojeće nivoe redom
-- u katalogu organizuj 2d vojnike u bočno i spreda. svaka od te dve grupe da bude kompatibilna sa svim igrama te perspektive (npr. neretva i otpisani koriste sve vojnike spreda)
+- u katalogu organizuj 2d vojnike u bočno i spreda. svaka od te dve grupe da bude kompatibilna sa svim igrama te perspektive (npr. neretva i otpisani koriste sve vojnike spreda). avione takođe možeš organizovati u bočno i odozgo. 2d katalog je bazen kompletnih predmeta sa standardnim stanjima, za sve igre. dodaj to u dokumentaciju. vozila ne moraš, ona su uglavnom sa strane. 
 
 ## Credits
 

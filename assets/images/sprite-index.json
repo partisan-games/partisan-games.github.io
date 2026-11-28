@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "measuredAt": "2026-11-28T21:06:10.557242+00:00",
-  "baseRevision": "98cf06a180d5fcf58574dbb1bca79823bb9241e0",
+  "measuredAt": "2026-11-28T21:43:18.968474+00:00",
+  "baseRevision": "17dde0d5dd451cd48b9c7ab802b800a60226db2b",
   "scope": "Art linked by docs/ART.md, including shared variants; not all unused library art or a runtime/visual acceptance test.",
   "interpretation": "imageFrames counts file-container frames. A PNG atlas normally has one; named sprite clips require metadata and a runtime mapping. hashes detect exact input changes, not art quality.",
   "images": [
@@ -326,6 +326,16 @@
       "distinctImageFrames": 1
     },
     {
+      "asset": "assets/images/game-ready/vojnici/advance-officer.webp",
+      "sha256": "2f494da313340a997e40b0f25a9678b56034a0415a1049fdfcfcfa4d64225039",
+      "kind": "WEBP",
+      "width": 3552,
+      "height": 660,
+      "imageFrames": 1,
+      "hasTransparentPixelsInFirstFrame": true,
+      "distinctImageFrames": 1
+    },
+    {
       "asset": "assets/images/game-ready/vojnici/advance-rifleman.webp",
       "sha256": "aef78235682e8becc554a7c1dec36c0f1ee8a3033b57ecc782439593dc826974",
       "kind": "WEBP",
@@ -341,6 +351,16 @@
       "kind": "WEBP",
       "width": 377,
       "height": 585,
+      "imageFrames": 1,
+      "hasTransparentPixelsInFirstFrame": true,
+      "distinctImageFrames": 1
+    },
+    {
+      "asset": "assets/images/game-ready/vojnici/italian-bearer.webp",
+      "sha256": "ce0f5b71731ce397e335b2e1892dd7b2b646cd6bcc0bfd2f26ea9b797ee74130",
+      "kind": "WEBP",
+      "width": 1440,
+      "height": 1312,
       "imageFrames": 1,
       "hasTransparentPixelsInFirstFrame": true,
       "distinctImageFrames": 1
@@ -386,6 +406,16 @@
       "distinctImageFrames": 1
     },
     {
+      "asset": "assets/images/game-ready/vojnici/otpisani-machine-gunner-pixel-sprites.webp",
+      "sha256": "833c2e2031698ed963c04ca8f19af4d0a19e121e7d8f076a24402c6e4823424f",
+      "kind": "WEBP",
+      "width": 1184,
+      "height": 1584,
+      "imageFrames": 1,
+      "hasTransparentPixelsInFirstFrame": true,
+      "distinctImageFrames": 1
+    },
+    {
       "asset": "assets/images/game-ready/vojnici/otpisani-rifleman-pixel-sprites.webp",
       "sha256": "5c648ca3c0c7daea3625265430b02df0107fe3464de43b58b311722d1167d665",
       "kind": "WEBP",
@@ -406,21 +436,21 @@
       "distinctImageFrames": 1
     },
     {
-      "asset": "assets/images/game-ready/vojnici/partisan-bearer-actions-redraw.webp",
-      "sha256": "aed67d634e7b4a25e46467c4e2c8e3bcebd26477e050ad371aaef77cc56e4d65",
+      "asset": "assets/images/game-ready/vojnici/otpisani-submachine-gunner-pixel-sprites.webp",
+      "sha256": "44d25932dcafbcea37b685d945ca57e6cfdbc7b8880058b6ddc7ceae12ac5df0",
       "kind": "WEBP",
-      "width": 512,
-      "height": 176,
+      "width": 1056,
+      "height": 1584,
       "imageFrames": 1,
       "hasTransparentPixelsInFirstFrame": true,
       "distinctImageFrames": 1
     },
     {
-      "asset": "assets/images/game-ready/vojnici/partisan-bearer-hit-sprites-redraw.webp",
-      "sha256": "9412180dd664b971f299437445e69e537f31c24508a79bf38ec98b35f26f5030",
+      "asset": "assets/images/game-ready/vojnici/partisan-bearer.webp",
+      "sha256": "ce9484d84490ce833e9c9217951caa36b08ba7bccc0b8fbed73c0c445f11802f",
       "kind": "WEBP",
-      "width": 2204,
-      "height": 732,
+      "width": 1440,
+      "height": 1056,
       "imageFrames": 1,
       "hasTransparentPixelsInFirstFrame": true,
       "distinctImageFrames": 1
@@ -431,16 +461,6 @@
       "kind": "WEBP",
       "width": 2464,
       "height": 690,
-      "imageFrames": 1,
-      "hasTransparentPixelsInFirstFrame": true,
-      "distinctImageFrames": 1
-    },
-    {
-      "asset": "assets/images/game-ready/vojnici/partizanski-zastavnik-sprites-redraw.webp",
-      "sha256": "c3d2e4653d91f76cc9ffba76afeb3d09b0bdefd8d0f44856022ad25d0a777de5",
-      "kind": "WEBP",
-      "width": 2172,
-      "height": 724,
       "imageFrames": 1,
       "hasTransparentPixelsInFirstFrame": true,
       "distinctImageFrames": 1
@@ -748,12 +768,20 @@
       "sha256": "d8ff1ffc4bb77538a632cba9743d65bd05b36c562125635c23498365e37b6092"
     },
     {
+      "path": "assets/images/game-ready/vojnici/advance-officer.webp",
+      "sha256": "2f494da313340a997e40b0f25a9678b56034a0415a1049fdfcfcfa4d64225039"
+    },
+    {
       "path": "assets/images/game-ready/vojnici/advance-rifleman.webp",
       "sha256": "aef78235682e8becc554a7c1dec36c0f1ee8a3033b57ecc782439593dc826974"
     },
     {
       "path": "assets/images/game-ready/vojnici/drvar-padobranac.webp",
       "sha256": "703660023eac5635a2d74f51ca81f81b44b5d0bded6e4d5a089080990071016f"
+    },
+    {
+      "path": "assets/images/game-ready/vojnici/italian-bearer.webp",
+      "sha256": "ce0f5b71731ce397e335b2e1892dd7b2b646cd6bcc0bfd2f26ea9b797ee74130"
     },
     {
       "path": "assets/images/game-ready/vojnici/italijanski-strelac-sprites.webp",
@@ -772,6 +800,10 @@
       "sha256": "423cffb03397cbc8867c9e5467ea60d3b040058e4e366b8c678c1a13d77c0e16"
     },
     {
+      "path": "assets/images/game-ready/vojnici/otpisani-machine-gunner-pixel-sprites.webp",
+      "sha256": "833c2e2031698ed963c04ca8f19af4d0a19e121e7d8f076a24402c6e4823424f"
+    },
+    {
       "path": "assets/images/game-ready/vojnici/otpisani-rifleman-pixel-sprites.webp",
       "sha256": "5c648ca3c0c7daea3625265430b02df0107fe3464de43b58b311722d1167d665"
     },
@@ -780,20 +812,16 @@
       "sha256": "f3ef13e29ed474cc0f856cbeaf49efefd43f2d9cc415f08cf0a110b31ce46324"
     },
     {
-      "path": "assets/images/game-ready/vojnici/partisan-bearer-actions-redraw.webp",
-      "sha256": "aed67d634e7b4a25e46467c4e2c8e3bcebd26477e050ad371aaef77cc56e4d65"
+      "path": "assets/images/game-ready/vojnici/otpisani-submachine-gunner-pixel-sprites.webp",
+      "sha256": "44d25932dcafbcea37b685d945ca57e6cfdbc7b8880058b6ddc7ceae12ac5df0"
     },
     {
-      "path": "assets/images/game-ready/vojnici/partisan-bearer-hit-sprites-redraw.webp",
-      "sha256": "9412180dd664b971f299437445e69e537f31c24508a79bf38ec98b35f26f5030"
+      "path": "assets/images/game-ready/vojnici/partisan-bearer.webp",
+      "sha256": "ce9484d84490ce833e9c9217951caa36b08ba7bccc0b8fbed73c0c445f11802f"
     },
     {
       "path": "assets/images/game-ready/vojnici/partisan-runner-sprites.webp",
       "sha256": "00f89b631c4baa91717770400b64f78e9671653c697220c43030cff53b5f9093"
-    },
-    {
-      "path": "assets/images/game-ready/vojnici/partizanski-zastavnik-sprites-redraw.webp",
-      "sha256": "c3d2e4653d91f76cc9ffba76afeb3d09b0bdefd8d0f44856022ad25d0a777de5"
     },
     {
       "path": "assets/images/game-ready/vozila/sdkfz251-sprites.webp",
@@ -844,6 +872,10 @@
       "sha256": "35b230ccc83c8c56323bd2052768aa68afd06bea27e7fe69bb5b09fb6673ac08"
     },
     {
+      "path": "assets/images/sources/nemci/advance-podoficir/generation.json",
+      "sha256": "13a12fafccb39c8e16c18d38a3ecb87dcdaf6ed0b248ce0fe26292fe4bd2f725"
+    },
+    {
       "path": "assets/images/sources/nemci/advance-strelac/generation.json",
       "sha256": "1266c972f0695fa7b89ffc26fdd4fdc3b62c8f94adf0e799d86bcaf5f4161b63"
     },
@@ -872,6 +904,14 @@
       "sha256": "49eb506a1d490e51575f6936640d19bc80e608c831b4cf775f36ec7b3644a3a3"
     },
     {
+      "path": "assets/images/sources/nemci/otpisani-automatar/generation.json",
+      "sha256": "3c82cdf9844ec1c5f79ae07cb7cf60ea5ea102fea50037b156d3c4f2abea54af"
+    },
+    {
+      "path": "assets/images/sources/nemci/otpisani-mitraljezac/generation.json",
+      "sha256": "d715d9e704a7b1e851650faa4cb37a59c8dad9f1232eb2c09d890ffe66f5cc01"
+    },
+    {
       "path": "assets/images/sources/nemci/padobranci/generation.json",
       "sha256": "8e1fcb2f9436df87f39f5ba89dd51cdd63fdc4f0abdf1e38202f95ec39305163"
     },
@@ -889,7 +929,7 @@
     },
     {
       "path": "assets/images/sources/partizani/partisan-bearer-redraw/generation.json",
-      "sha256": "78c4d026e6133e19a51fd7688feac37bcd629fca1e94c385b7a46d3c74f27f83"
+      "sha256": "3724c2961f22c088193f5eee52404dc471d05af62695208b707a34fb200ea097"
     },
     {
       "path": "assets/images/sources/partizani/partisan-runner/generation.json",
@@ -914,6 +954,10 @@
     {
       "path": "assets/images/sources/ratweek-dolina/source.json",
       "sha256": "9349e662b94ebe84c2068f0daf0e57f5a951cd96dc27e78468a7c018d90d9443"
+    },
+    {
+      "path": "assets/images/sources/talijani/italian-bearer/generation.json",
+      "sha256": "3dbc9c2eeefe7a71fcf06d26114739337adfba31d2c6797044ca61d5c9125ee7"
     },
     {
       "path": "assets/images/sources/talijani/ustanak-strelac/generation.json",
@@ -1089,7 +1133,7 @@
     },
     {
       "path": "core/gameplay/frontEnemyKinds.js",
-      "sha256": "8cdf93204d6a491e158998a30ba8b341e62f4ccb228747047b91a9341d2511f6"
+      "sha256": "1a36a0c637216cad6b6a6c47b0101952f195f43f833ae456bcadde270006b570"
     },
     {
       "path": "core/gameplay/modelPerformance.js",
@@ -1153,7 +1197,7 @@
     },
     {
       "path": "docs/ART.md",
-      "sha256": "f17caac9553fb8df260b47acb7109b791ed0ce9f6e8f52be3a88c33275bd2de6"
+      "sha256": "183737db69541fb4375cbd4604c76dd1d486011d3ca38fafed71f8003f8749d0"
     },
     {
       "path": "docs/ISTORIJA.md",
@@ -1169,7 +1213,7 @@
     },
     {
       "path": "docs/PLAN.md",
-      "sha256": "8de8ec207ae621c27751ecc44274b4457f160de0dc5fceb687e2891bf194ace5"
+      "sha256": "1fd54b9422ce30e635bfa218ba44193000b142047a36c8cd4d5b4ead041e4101"
     },
     {
       "path": "docs/references/ww2-yu/crveni-krst/README.md",
@@ -1181,7 +1225,7 @@
     },
     {
       "path": "docs/TESTING.md",
-      "sha256": "331d56dcf9a116fe02e43b9518d89184b8f4e24262442ea05f42611d846c9c9e"
+      "sha256": "b93e81c81e4306ab7e6c0d792977d7478bcffd83359d6b0c30ac3824555b18e0"
     },
     {
       "path": "index.html",
@@ -1205,7 +1249,7 @@
     },
     {
       "path": "scenes/drvar/Main.js",
-      "sha256": "12fe6fecdd04f0648ed61ebaf15c447b859ac33bb150701e4d812ad5bc2b7f12"
+      "sha256": "8fbc80a22765e2fb51658f608478b77cc4ed4ad62fe193adbdab58f044c78ad4"
     },
     {
       "path": "scenes/drvar/scenery.js",

@@ -1,64 +1,21 @@
-import WalkKeys from '/core/gameplay/controllers/WalkKeys.js'
-import { keys } from '/core/io/keys.js'
+/** Behind the yard wall a man crouches to about 1.02 m, walks at a bit over half his pace and goes down or up fast. */
+export const yardCrouch = { height: .57, speed: .55, pace: 4.4 }
 
-export const crouchHeight = 1.02
-const postureSpeed = 4.4
-
-/** Move the hitbox and eye together while keeping the feet in place. */
-class Posture {
-  constructor(body) {
-    this.body = body
-    this.standingHeight = body.size.height
-  }
-
-  get standingEye() {
-    const { body, standingHeight } = this
-    return { x: body.x, y: body.feet + standingHeight * body.strikeHeight, z: body.z }
-  }
-
-  update(crouched, dt) {
-    const { body } = this
-    body.crouched = crouched
-    const goal = crouched ? crouchHeight : this.standingHeight
-    const remaining = goal - body.size.height
-    const change = Math.sign(remaining) * Math.min(Math.abs(remaining), postureSpeed * dt)
-    body.size.height += change
-    body.y += change / 2
-    return Math.abs(remaining - change) < 1e-5
-  }
-}
-
-export class YardWalk extends WalkKeys {
-  constructor(body, input) {
-    super(body, input)
-    this.posture = new Posture(body)
-    this.walkSpeed = body.speed
-    this.runScale = body.run
-  }
-
-  update(dt) {
-    const { body, input } = this
-    if (body.dead) return
-    const manual = input.keyboard?.isDown(keys.crouch) || input.screen?.special
-    const crouched = !body.airborne && Boolean(manual)
-    this.posture.update(crouched, dt)
-    body.speed = this.walkSpeed * (crouched ? .55 : 1)
-    body.run = crouched ? 1 : this.runScale
-    super.update(dt)
-  }
-}
+/** Where a man who can crouch sees from once up, crouched or not. */
+export const standingEye = body => ({ x: body.x, y: body.feet + body.standingHeight * body.strikeHeight, z: body.z })
 
 /** A defender pops up for a shot or a short burst, then crouches at his post between shots and to reload. */
 export class YardDefender {
   constructor(body, { enemies, gun, sees, random = Math.random }) {
     Object.assign(this, { body, enemies, gun, sees, random })
-    this.posture = new Posture(body)
     this.rounds = gun.magazine
     this.wait = .45 + random()
     this.shotWait = 0
     this.reload = 0
     this.target = null
-    this.posture.update(true, 1)
+    body.crouched = true
+    // he waits at his post already down
+    body.followPosture(Infinity)
   }
 
   canShoot(target, eye) {
@@ -69,23 +26,23 @@ export class YardDefender {
   }
 
   update(dt) {
-    const { body, gun, posture } = this
+    const { body, gun } = this
     if (body.dead) return
     this.wait = Math.max(0, this.wait - dt)
     this.shotWait = Math.max(0, this.shotWait - dt)
     if (this.reload > 0) {
       this.reload = Math.max(0, this.reload - dt)
       if (this.reload === 0) this.rounds = gun.magazine
-      posture.update(true, dt)
+      body.crouched = true
       return
     }
     if (this.rounds === 0 && !body.swing) {
       this.reload = gun.reload
       this.target = null
-      posture.update(true, dt)
+      body.crouched = true
       return
     }
-    const eye = posture.standingEye
+    const eye = standingEye(body)
     if (this.target && !this.canShoot(this.target, eye)) this.target = null
     if (!this.target && this.wait === 0 && this.rounds > 0 && !body.swing && !body.hurt) {
       const visible = this.enemies.filter(enemy => this.canShoot(enemy, eye))
@@ -94,8 +51,8 @@ export class YardDefender {
       if (!this.target) this.wait = .16
     }
     const raised = Boolean((this.target || body.swing) && !body.hurt)
-    const ready = posture.update(!raised, dt)
-    if (!ready || !raised || !this.target || body.swing || this.shotWait > 0) return
+    body.crouched = !raised
+    if (!body.heightSettled || !raised || !this.target || body.swing || this.shotWait > 0) return
 
     const { x, y, z } = this.target
     const dx = x - eye.x, dy = y - eye.y, dz = z - eye.z

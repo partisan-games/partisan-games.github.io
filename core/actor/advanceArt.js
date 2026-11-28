@@ -29,11 +29,14 @@ export default {
     },
   },
   officer: {
-    src: 'game-ready/vojnici/advance-officer.webp', width: 192, height: 168, anchor: { x: 62, y: 152 }, standingPixels: 138,
+    src: 'game-ready/vojnici/advance-officer.webp', width: 288, height: 212, gutter: 4,
+    anchor: { x: 104, y: 196 }, standingPixels: 179,
     clips: {
-      idle: { row: 0, ms: [1000], loop: true },
-      walk: { row: 1, ms: [72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72], loop: true },
-      signal: { row: 2, ms: [100, 140, 400, 400, 160, 200], loop: false },
+      idle: { row: 1, frameColumns: [10], ms: [1000], loop: true },
+      walk: { row: 0, ms: [72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72], loop: true },
+      signal: { row: 1, ms: [100, 140, 400, 400, 160, 200], loop: false },
+      hit: { row: 1, frameColumns: [6, 7, 8, 9], ms: [80, 80, 80, 100] },
+      dead: { row: 2, ms: [120, 160, 200, 300] },
     },
   },
   gunner: {

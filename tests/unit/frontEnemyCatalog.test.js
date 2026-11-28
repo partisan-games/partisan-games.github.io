@@ -20,19 +20,128 @@ test('the remaining enemy candidates remain individually selectable', () => {
 for (const [id, marking] of [['otpisani-strelac', 'rifleman'], ['otpisani-strazar', 'sentry']])
   test(`the redrawn ${marking} reads all six action rows inside the atlas margins`, () => checkActionRows(id, marking))
 
-test('the covered gunner uses a fixed anchor for both poses', () => {
+test('the covered gunner shares his crouch, steps, long burst and terminal fall with the game view', async() => {
+  const { sideProjection } = await import('/core/actor/projection.js')
   const story = stories.find(({ id }) => id === 'otpisani-mitraljezac')
-  const actor = story.create({ width: 800, groundY: 500, add() {} })
-  const [sheet] = actor.children
-  loadAtlas(sheet, 400, 188)
+  let view
+  const stage = { width: 800, height: 600, cameraX: 0, cameraY: 0,
+    projection: sideProjection({ pxPerMeter: 100, groundY: 500 }),
+    add(_, sprite) {
+      view = sprite
+    } }
+  const body = story.create(stage, story.way)
+  loadAtlas(view.clip, 1184, 1584)
+  Object.defineProperties(view.flash, { naturalWidth: { value: 32 }, naturalHeight: { value: 32 } })
   const draws = []
   const ctx = { save() {}, restore() {}, translate() {}, scale() {}, drawImage: (...args) => draws.push(args) }
-  assert.deepEqual(actor.states, ['crouch', 'peek'])
-  for (const [state, x] of [['peek', 204], ['crouch', 4]]) {
-    actor.setState(state)
-    actor.render(ctx)
-    assert.deepEqual(draws.pop(), [sheet.image, x, 4, 192, 180, -72, -168, 192, 180])
+  assert.deepEqual(body.states, ['idle', 'move', 'attack', 'dead'])
+  const renderRow = row => {
+    draws.length = 0
+    view.render(ctx)
+    assert.equal(draws[0][0], view.clip.image)
+    assert.equal(draws[0][2], row * 264 + 4)
   }
+  renderRow(0)
+  assert.ok(Math.abs(view.targetHeight - 125) < 2, 'low kneeling keeps its physical scale')
+  const ground = view.y + view.height / 2
+  for (const [yaw, row] of [[Math.PI, 1], [0, 2]]) {
+    body.yaw = yaw
+    body.setState('move')
+    body.update(.2)
+    view.update(.2)
+    renderRow(row)
+    assert.equal(view.y + view.height / 2, ground)
+    assert.ok(Number.isFinite(view.animation.time))
+  }
+  body.setState('attack')
+  assert.ok(Math.abs(view.targetHeight - 136) < 1, 'raised kneeling keeps its physical scale')
+  for (let i = 0; i < 19; i++) {
+    body.update(.1)
+    view.update(.1)
+    renderRow(3)
+    assert.equal(draws.length, 2, 'repeated flashes and recoil continue through the long preview burst')
+  }
+  body.update(.15)
+  view.update(.15)
+  assert.equal(body.state, 'idle', 'the catalogue burst ends after two seconds')
+  renderRow(0)
+  body.takeHit(.1)
+  view.update(0)
+  renderRow(4)
+  body.takeHit(10)
+  body.update(2)
+  view.update(2)
+  renderRow(5)
+  assert.deepEqual(draws[0].slice(1, 5), [892, 1324, 288, 256])
+  assert.equal(draws.length, 1, 'no firing effect remains after death')
+  body.setState('attack')
+  assert.equal(body.state, 'dead')
+})
+
+test('the automatar walks, sustains a burst, reacts to hits and keeps his final fallen pose', async() => {
+  const { sideProjection } = await import('/core/actor/projection.js')
+  const { default: Occupier } = await import('/core/gameplay/bodies/soldiers/Occupier.js')
+  const { default: FrontEnemySprite } = await import('/core/actor/soldiers/FrontEnemySprite.js')
+  const story = stories.find(({ id }) => id === 'otpisani-automatar')
+  let view
+  const stage = { width: 800, height: 600, cameraX: 0, cameraY: 0,
+    projection: sideProjection({ pxPerMeter: 100, groundY: 500 }),
+    add(_, sprite) {
+      view = sprite
+    } }
+  const body = story.create(stage, story.way)
+  loadAtlas(view.clip, 1056, 1584)
+  Object.defineProperties(view.flash, { naturalWidth: { value: 32 }, naturalHeight: { value: 32 } })
+  const draws = []
+  const ctx = { save() {}, restore() {}, translate() {}, scale() {}, drawImage: (...args) => draws.push(args) }
+  assert.equal(view.height, 180)
+  assert.equal(view.clip.art.standingPixels, 231)
+  for (const [yaw, name] of [[Math.PI, 'walk-left'], [0, 'walk-right']]) {
+    body.yaw = yaw
+    body.setState('move')
+    body.update(.2)
+    view.update(.2)
+    assert.equal(view.animation.name, name)
+    assert.ok(Number.isFinite(view.animation.time))
+  }
+  body.setState('attack')
+  view.update(0)
+  for (let i = 0; i < 7; i++) {
+    draws.length = 0
+    view.render(ctx)
+    assert.equal(draws.length, 2, 'repeated muzzle flashes continue after the first shot')
+    assert.equal(view.animation.name, 'attack')
+    body.update(.1)
+    view.update(.1)
+  }
+  body.update(.15)
+  view.update(.15)
+  assert.equal(view.animation.name, 'idle', 'he relaxes between bursts')
+  body.update(.6)
+  view.update(.6)
+  assert.equal(view.animation.name, 'attack', 'the next burst starts')
+  const flashPositions = []
+  for (const time of [0, .05, .1, .15]) {
+    body.stateTime = time
+    draws.length = 0
+    view.render(ctx)
+    if (draws.length === 2) flashPositions.push(draws[1][2])
+  }
+  assert.equal(new Set(flashPositions).size, 4, 'the flash follows the muzzle through recoil')
+  const survivor = new Occupier({ health: 10 })
+  const survivorView = new FrontEnemySprite(survivor, { kind: 'submachineGunner', projection: stage.projection, camera: stage })
+  survivor.takeHit(1)
+  survivorView.update(0)
+  assert.equal(survivorView.animation.name, 'hit')
+  body.takeHit(100)
+  body.update(2)
+  view.update(2)
+  draws.length = 0
+  view.render(ctx)
+  assert.equal(draws.length, 1, 'the fallen actor cannot fire')
+  assert.deepEqual(draws[0].slice(1, 5), [796, 1324, 256, 256])
+  body.setState('move')
+  assert.equal(body.state, 'dead')
 })
 
 async function checkActionRows(id, marking) {

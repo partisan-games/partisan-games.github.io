@@ -82,9 +82,8 @@ test('advance art descriptors preserve actor dimensions while exposing the new i
   assert.ok(art.gunner.clips.hit && art.gunner.clips.dead)
   assert.ok(art.backpack.standingPixels >= 160)
   assert.ok(art.backpack.clips.hit && art.backpack.clips.dead)
-  assert.deepEqual([art.officer.width, art.officer.height, art.officer.standingPixels], [192, 168, 138])
-  assert.deepEqual(art.officer.anchor, { x: 62, y: 152 })
-  assert.equal(art.officer.width / art.officer.standingPixels, 96 / 69)
+  assert.ok(art.officer.standingPixels >= 160)
+  assert.ok(art.officer.clips.hit && art.officer.clips.dead)
   assert.deepEqual([art.tank.width, art.tank.height, art.tank.standingPixels], [542, 282, 182])
   assert.deepEqual(art.tank.anchor, { x: 200, y: 282 })
   assert.deepEqual(art.tank.crewAnchor, { x: 206, y: 120 })
@@ -96,6 +95,7 @@ for (const [id, hitY, finalFrame] of [
   ['advance-strelac', 604, [700, 804, 224, 192]],
   ['advance-mitraljezac', 224, [796, 444, 256, 212]],
   ['advance-strelac-ranac', 224, [892, 444, 288, 212]],
+  ['advance-podoficir', 224, [892, 444, 288, 212]],
 ]) test(`${id} exposes hit and holds the final grounded death frame`, async() => {
   createPageElements()
   const { soldiers: stories } = await import('/catalog/stories/advance.js')
@@ -378,7 +378,7 @@ test('the new catalog actors use the shared walking and signaling atlases in bot
         actor.update(ms / 2000)
       }
       const { width, height, gutter = 0 } = art[kind]
-      assert.deepEqual(draws, art[kind].clips[state].ms.map((_, i) => [i * (width + 2 * gutter) + gutter,
+      assert.deepEqual(draws, art[kind].clips[state].ms.map((_, i) => [(art[kind].clips[state].frameColumns?.[i] ?? i) * (width + 2 * gutter) + gutter,
         art[kind].clips[state].row * (height + 2 * gutter) + gutter]))
       assert.ok(anchors.every(([x, y]) => x === 400 && y === 500))
       assert.ok(flips.every(flip => flip === way))

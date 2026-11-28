@@ -1,6 +1,8 @@
 /**
  * Walks a character from a player's input, which the scene makes: the arrows walk and turn it, run makes it run, the
- * side keys step it aside and jump jumps; a joystick's `screen.forward` walks it too. Its attacks are another's to lead.
+ * side keys step it aside and jump jumps; a joystick's `screen.forward` walks it too. One that can crouch crouches
+ * while crouch is held on the ground, and gets up as it is let go; otherwise its crouch is left as another set it, as
+ * a story's button. Its attacks are another's to lead.
  */
 export default class WalkKeys {
   constructor(body, input) {
@@ -11,6 +13,10 @@ export default class WalkKeys {
   update(dt) {
     const { body, input } = this
     if (body.dead) return
+    // crouched first, so a jump on the same press does not lift it off the ground first
+    const held = Boolean(input.crouch)
+    if ('crouched' in body && (held || this.crouchHeld)) body.crouched = held && !body.airborne
+    this.crouchHeld = held
     const screen = input.screen?.forward
     const ahead = screen ? -screen : input.up ? 1 : input.down ? -1 : 0
     const side = (input.strafeRight ? 1 : 0) - (input.strafeLeft ? 1 : 0)

@@ -7,6 +7,7 @@ const animDict = {
   attack: 'Gunplay',
   // crouched, as the escorts of a tank between shots (owner, 2026-11-28)
   crouch: 'Crouching Idle',
+  crouchAttack: 'Fire Rifle Crouch',
   pain: 'Hit Reaction',
   death: 'Dying',
 }

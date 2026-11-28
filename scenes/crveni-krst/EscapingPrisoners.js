@@ -1,5 +1,4 @@
 import Posture from '/core/gameplay/bodies/characters/Posture.js'
-import { crouchHeight } from '/core/gameplay/bodies/characters/Prisoner.js'
 
 const distance = (a, b) => Math.hypot(a.x - b.x, a.z - b.z)
 /** Directions and distances, in metres, a companion with no cover looks along for a place out of the enemy's sight. */
@@ -35,7 +34,7 @@ export default class CampCompanion {
   /** Whether `point` on the ground hides him crouching from every one of `threats`, whatever his posture now. */
   hidden(point, threats) {
     const { body } = this
-    const y = (body.standingHeight ?? body.size.height) * crouchHeight * .9
+    const y = body.standingHeight * body.crouch.height * .9
     return threats.every(enemy => !this.exposed(enemy, { x: point.x, y, z: point.z }))
   }
 

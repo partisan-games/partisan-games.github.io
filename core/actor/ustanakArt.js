@@ -81,36 +81,4 @@ export default {
     'footOffset': 26,
     'defaultAnimation': 'idle'
   },
-  'partisanBearer': {
-    'src': 'game-ready/vojnici/partizanski-zastavnik-sprites-redraw.webp',
-    'names': [
-      'partisan'
-    ],
-    'columns': 4,
-    'durations': {
-      'partisan': 1.6
-    },
-    'width': 60,
-    'height': 80,
-    'baseline': 0.95,
-    'footOffset': 35,
-    'defaultAnimation': 'partisan'
-  },
-  'italianBearer': {
-    'src': 'game-ready/vojnici/zastavnici-sprites.webp',
-    'names': [
-      'partisan',
-      'italian'
-    ],
-    'columns': 4,
-    'durations': {
-      'partisan': 1.6,
-      'italian': 1.6
-    },
-    'width': 80,
-    'height': 80,
-    'baseline': 0.95,
-    'footOffset': 35,
-    'defaultAnimation': 'italian'
-  }
 }

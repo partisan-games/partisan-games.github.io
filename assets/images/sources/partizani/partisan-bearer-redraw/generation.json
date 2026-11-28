@@ -4,7 +4,7 @@
   "referenceSha256": "60833f632bee02595978528001281b6d6f0d03609f114f04035e847acfa6c639",
   "source": "poses.png",
   "sourceSha256": "d8b778aa45953804cbdf27c586b817b3bd6fc28d162e8b6b4a89c154a2462760",
-  "prompt": "Meticulously retrace this exact in-game transparent pixel-art sprite sheet into a finished clean pixel-art asset. This is a very close restoration, not a redesign. Same 4×4 arrangement and aspect ratio; preserve all sixteen poses, their exact anchors in each cell, placement within the grid, silhouettes and relative sizes. Retain the specific adult partisan, with the exact mature stern face looking three-quarters right, small flat dark olive side cap with a tiny red mark at the front tip, prominent black horseshoe moustache descending on both sides of his mouth, exposed chin, dark hair and short sideburns. Keep his adult body proportions and his distinctive light gray-olive button-neck tunic with two chest pockets, dark olive trousers tucked into black boots, and paired brown leather pouches. Match every local color to the reference, and preserve the reference's flat hard-edged 1990s pixel clusters and dark contours. Preserve the short extended closed gripping fist and nearly horizontal arm facing right, and the vertical long wooden-stock object held in the other hand on his left, following the original pose exactly, and its positions next to him in the final two frames. Add no flag artwork or props or other objects. \nOnly redraw the outlines and pixel clusters cleanly, and give existing folds, seams and boot outlines just enough crisp intentional detail to read well; no added colors, bulk, gradient, shine, lighting or photo detail. The silhouette, face, cap, clothing and gesture should read as the exact same game character at a glance. Trace pose by pose: row 1 subtle idle; row 2 existing march; row 3 existing lean and recovery; row 4 existing collapse all the way to lying low. Bottom of the feet or body stays at the matching level. Four columns and four rows with plenty of transparent separation and nothing cut off. True alpha, no text, no guide lines, no background.",
+  "prompt": "Meticulously retrace this exact in-game transparent pixel-art sprite sheet into a finished clean pixel-art asset. This is a very close restoration, not a redesign. Same 4\u00d74 arrangement and aspect ratio; preserve all sixteen poses, their exact anchors in each cell, placement within the grid, silhouettes and relative sizes. Retain the specific adult partisan, with the exact mature stern face looking three-quarters right, small flat dark olive side cap with a tiny red mark at the front tip, prominent black horseshoe moustache descending on both sides of his mouth, exposed chin, dark hair and short sideburns. Keep his adult body proportions and his distinctive light gray-olive button-neck tunic with two chest pockets, dark olive trousers tucked into black boots, and paired brown leather pouches. Match every local color to the reference, and preserve the reference's flat hard-edged 1990s pixel clusters and dark contours. Preserve the short extended closed gripping fist and nearly horizontal arm facing right, and the vertical long wooden-stock object held in the other hand on his left, following the original pose exactly, and its positions next to him in the final two frames. Add no flag artwork or props or other objects. \nOnly redraw the outlines and pixel clusters cleanly, and give existing folds, seams and boot outlines just enough crisp intentional detail to read well; no added colors, bulk, gradient, shine, lighting or photo detail. The silhouette, face, cap, clothing and gesture should read as the exact same game character at a glance. Trace pose by pose: row 1 subtle idle; row 2 existing march; row 3 existing lean and recovery; row 4 existing collapse all the way to lying low. Bottom of the feet or body stays at the matching level. Four columns and four rows with plenty of transparent separation and nothing cut off. True alpha, no text, no guide lines, no background.",
   "originalAtlases": [
     "../../../game-ready/vojnici/partizanski-zastavnik-sprites.webp",
     "../../../game-ready/vojnici/partisan-bearer-actions.webp",
@@ -16,5 +16,49 @@
     "hit",
     "dead"
   ],
-  "prepare": "python -B assets/images/sources/partizani/partisan-bearer-redraw/prepare.py"
+  "prepare": "python -B assets/images/sources/partizani/partisan-bearer-redraw/prepare.py",
+  "woundEdit": {
+    "file": "wounded.png",
+    "prompt": "Edit this exact transparent pixel art sprite sheet of the approved moustached partisan flag bearer. Preserve his identical original drawing style, identity, head size, flat colors, dark contours, cap, moustache, clothing, long wooden-stock rifle held vertically in left hand, empty outstretched gripping right hand, all 16 poses and their registration. NO redesign, no realistic new character, no new detail style. Preserve first TWO rows completely. Only in the third row (four bullet HIT reaction poses) and fourth row (four DEATH FALL poses), paint a small dark crimson bullet wound/blood stain on the tunic on visible upper chest/side. The same wound stain must persist through all four fall poses and remain CLEARLY VISIBLE on the clothing of the last lying-down pose. In last two prone poses include modest dark crimson stain on tunic near wound and small smear touching ground directly beside chest; NO gore or anatomical injury. Keep his existing relaxed final lying pose and same exact limbs and rifle, no added arm/leg. Background remains transparent. No flag fabric or flagpole added because engine draws those separately. Preserve exact 4 columns x4 rows source layout, existing pose scale and all silhouettes. Only blood stains in bottom TWO rows are changed. Output at original source resolution and composition.",
+    "reference": "poses.png",
+    "use": "Only rows 2 and 3; original accepted idle/walk source pixels are preserved."
+  },
+  "output": "assets/images/game-ready/vojnici/partisan-bearer.webp",
+  "cell": [
+    352,
+    256
+  ],
+  "gutter": 4,
+  "anchor": [
+    144,
+    244
+  ],
+  "referencePixels": 240,
+  "poleAhead": 71,
+  "resizing": "None. All actions now use the native source scale instead of separate resized atlases.",
+  "alphaThreshold": 160,
+  "walk": {
+    "strideMetres": 0.8,
+    "ms": [
+      160,
+      160,
+      160,
+      160
+    ]
+  },
+  "dead": {
+    "ms": [
+      120,
+      160,
+      180,
+      240
+    ],
+    "holdFinal": true
+  },
+  "sha256": {
+    "poses.png": "d8b778aa45953804cbdf27c586b817b3bd6fc28d162e8b6b4a89c154a2462760",
+    "prepare.py": "21a1049a16e0b6717d093f216f31dcdda91461032e0faa976886609544d272bd",
+    "partisan-bearer.webp": "ce9484d84490ce833e9c9217951caa36b08ba7bccc0b8fbed73c0c445f11802f",
+    "wounded.png": "95df90dd7b459740f8d19af47112b2eb07806cd9e176e908871c085057547815"
+  }
 }
