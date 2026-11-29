@@ -1,4 +1,4 @@
-import { aimError } from '/core/gameplay/Firearm.js'
+import { aimAt } from '/core/gameplay/Firearm.js'
 
 /** Behind the yard wall a man crouches to about 1.02 m, walks at a bit over half his pace and goes down or up fast. */
 export const yardCrouch = { height: .57, speed: .55, pace: 4.4 }
@@ -56,12 +56,7 @@ export class YardDefender {
     body.crouched = !raised
     if (!body.heightSettled || !raised || !this.target || body.swing || this.shotWait > 0) return
 
-    const { x, y, z } = this.target
-    const dx = x - eye.x, dy = y - eye.y, dz = z - eye.z
-    const error = aimError(Math.hypot(dx, dy, dz))
-    const spread = () => (this.random() - .5) * 2 * error
-    body.yaw = Math.atan2(-dz, dx) + spread()
-    body.pitch = Math.atan2(dy, Math.hypot(dx, dz)) + spread()
+    aimAt(body, eye, this.target, this.random)
     body.attack()
     if (!body.swing) return
     this.rounds--

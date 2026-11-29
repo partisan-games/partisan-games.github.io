@@ -5,7 +5,7 @@ import { aimError } from '../Firearm.js'
  * `cone` radians of its way; a follower keeps `followDistance` and a patrol turns back every `patrolDistance` metres.
  * Standing, it looks about every `look` seconds; wandering, every `roam` seconds for each metre of its height. Fleeing,
  * it runs at least `flee` seconds. Each swing it aims within `spread` radians of the target, or, with a gun, within a
- * soldier's `aimError` at its distance.
+ * soldier's `aimError`.
  */
 export const characterAI = {
   sight: 25, near: .3, cone: .8, followDistance: 1.5, patrolDistance: 10,
@@ -182,7 +182,7 @@ export default class CharacterAI {
     this.stand()
     if (body.swing) return
     body.face(target)
-    const spread = body.gun ? aimError(Math.hypot(target.x - body.x, target.z - body.z)) : characterAI.spread
+    const spread = body.gun ? aimError : characterAI.spread
     this.faceAngle(body.yaw + (this.random() * 2 - 1) * spread)
     body.attack()
   }

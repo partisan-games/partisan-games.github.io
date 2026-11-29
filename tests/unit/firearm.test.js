@@ -25,7 +25,7 @@ test('guns take their rate, magazine and range from the real weapon table', () =
   assert.equal(machineGun.automatic, true)
   assert.ok(Math.abs(machineGun.repeat - .05) < 1e-12, 'an MG 42 fires 1200 rounds a minute')
   assert.equal(machineGun.magazine, 50, 'its first belt')
-  assert.equal(machineGun.reach, 300, 'the game reach where the table has no range')
+  assert.equal(machineGun.reach, 1000, 'the range assumed where the table has none')
 })
 
 test('a rifle fires once a pull, no faster than its bolt allows', () => {
@@ -34,11 +34,12 @@ test('a rifle fires once a pull, no faster than its bolt allows', () => {
   assert.equal(fired, Math.ceil(9 / rifle.repeat))
 })
 
-test('a shot strays more the farther its target: near it mostly hits a man, far it hardly ever does', () => {
-  const offBy = distance => aimError(distance) * distance
-  assert.ok(offBy(50) < .5, `within ${offBy(50).toFixed(2)} m of a man at 50 m`)
-  assert.ok(offBy(200) > 2.5, `up to ${offBy(200).toFixed(2)} m off at 200 m`)
-  assert.ok(offBy(500) > 10, 'and far off at the edge of its range')
+test('a shot in battle hits a man at 30 m about every other time, at 100 m rarely and at 200 m hardly ever', () => {
+  // a standing man, half a metre wide and 1.8 m tall, aimed at his middle; the shot strays evenly within the error
+  const hits = distance => Math.min(1, .25 / (aimError * distance)) * Math.min(1, .9 / (aimError * distance))
+  assert.ok(Math.abs(hits(30) - .5) < .1, `${hits(30).toFixed(2)} at 30 m`)
+  assert.ok(hits(100) > .05 && hits(100) < .08, `${hits(100).toFixed(3)} at 100 m`)
+  assert.ok(hits(200) < .025, `${hits(200).toFixed(3)} at 200 m`)
 })
 
 test('a rifle pulled before its bolt is worked fires the moment it can, not a click later', () => {

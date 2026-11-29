@@ -69,6 +69,51 @@ for (const italian of [false, true]) test(`${italian ? 'Italian' : 'partisan'} c
   assert.deepEqual(ctx.draws.at(-1), ctx.draws.at(-2), 'later renders retain the final frame')
 })
 
+test('the completed partisan fires from his standing supplement and returns to the original crouching art', t => {
+  for (const way of [-1, 1]) {
+    const clock = new Clock()
+    const kind = { ...sideSoldiers.skirmisher, kneel: { ...sideSoldiers.skirmisher.kneel, rests: false } }
+    const body = new SideSoldier({ kind, clock, x: 5 })
+    body.face(way)
+    const view = new SideSoldierView(body, { art: art.partisanMovement, ...viewOptions() })
+    loadAtlas(view.sheets[0], 2112, 1160)
+    loadAtlas(view.sheets[1], 1056, 464)
+    const ctx = context()
+    view.render(ctx)
+    assert.equal(ctx.draws.at(-1)[0], view.sheets[1].image, 'standing idle uses the new whole pose')
+    const flash = t.mock.method(view.flash, 'start', () => {})
+    const tick = dt => {
+      clock.advance(dt)
+      body.update(dt)
+      view.update(dt)
+    }
+    body.setState('attack')
+    for (let i = 0; i < 300 && !body.shotsFired; i++) tick(1 / 30)
+    assert.ok(body.shotsFired > 0, 'the real rifle fires while standing')
+    view.render(ctx)
+    assert.equal(ctx.draws.at(-1)[0], view.sheets[1].image)
+    assert.equal(flash.mock.callCount(), 1, 'a supplementary attack must still create its muzzle flash')
+    const { art: standing } = view.sheets[1]
+    const anchor = view.anchorAt(standing), { muzzle } = standing.clips.attack
+    const point = flash.mock.calls[0].arguments[0]
+    assert.equal(point.x, anchor.x + way * (muzzle.x - standing.anchor.x) * view.scaleOf(standing))
+    assert.equal(point.y, anchor.y + (muzzle.y - standing.anchor.y) * view.scaleOf(standing))
+    body.setState('kneel')
+    tick(.61)
+    const shots = body.shotsFired
+    for (let i = 0; i < 300 && body.shotsFired === shots; i++) tick(1 / 30)
+    view.render(ctx)
+    assert.equal(body.crouched, true)
+    assert.equal(view.animation.name, 'crouchAttack')
+    assert.equal(ctx.draws.at(-1)[0], view.sheets[0].image, 'the original kneeling poses stay in use')
+    body.setState('standUp')
+    tick(.61)
+    view.render(ctx)
+    assert.equal(body.crouched, false)
+    assert.equal(ctx.draws.at(-1)[0], view.sheets[1].image)
+  }
+})
+
 test('the partisan rises before walking, kneels before firing, and uses the standing death after walking', () => {
   const body = new SideSoldier({ kind: sideSoldiers.skirmisher, x: 5 })
   const view = new SideSoldierView(body, { art: art.partisanMovement, ...viewOptions() })
@@ -186,35 +231,15 @@ test('both mortar crews draw standing, loading, reaching and falling from the sa
   }
 })
 
-test('a rifleman shows the reload during his existing shot cooldown and cannot shoot in an explicit reload', () => {
-  const clock = new Clock()
-  const body = new SideSoldier({ kind: sideSoldiers.rifleman, clock, random: () => 0 })
+test('a rifleman at rest shows his aim as it turns: level, or with his gun raised to the sky', () => {
+  const body = new SideSoldier({ kind: sideSoldiers.rifleman, random: () => 0 })
   const view = new SideSoldierView(body, { art: spriteArt.rifleman, ...viewOptions() })
-  loadAtlas(view.sheets[0], 1984, 1180)
-  body.setState('attack')
-  clock.advance(.1)
-  body.update(.1)
-  view.update(.1)
-  clock.advance(.4)
-  body.update(.4)
-  view.update(.4)
-  const ctx = context()
-  view.render(ctx)
-  assert.equal(body.shotsFired, 1, 'one shot, then the bolt of his rifle')
-  assert.equal(ctx.draws[0][0], view.sheets[0].image)
-  assert.equal(ctx.draws[0][2], 712)
-  body.setState('reload')
-  assert.equal(body.shoot(), false)
-  body.update(1.4)
-  view.update(1.4)
-  view.render(ctx)
-  assert.equal(ctx.draws.at(-1)[1], 1740, 'the final reload phase is sampled at its measured action time')
-  body.update(.21)
-  assert.equal(body.state, 'idle')
-  body.setState('dead')
-  view.update(0)
-  view.render(ctx)
-  assert.equal(ctx.draws.at(-1)[2], 240, 'death cancels the reload presentation')
+  assert.equal(view.animation.name, 'idle')
+  body.aiming = true
+  body.aimAt({ x: body.x - 13, y: body.y + 1 })
+  assert.equal(view.animation.name, 'aim')
+  body.aimAt({ x: body.x - 1, y: body.y + 13 })
+  assert.deepEqual(view.animation, { name: 'raisedAttack', time: 0 })
 })
 
 for (const yaw of [0, Math.PI]) test(`Hummel fires a real shell at the drawn muzzle and then returns to idle, yaw ${yaw}`, t => {

@@ -13,7 +13,6 @@ export const animDict = {
   attack: 'Firing Rifle',
   // attack2: 'Fire Rifle Crouch',
   jump: 'Jump Forward',
-  // special: 'Toss Grenade',
   // crouched, as the escorts of a tank between shots (owner, 2026-11-28)
   crouch: 'Crouching Idle',
   crouchAttack: 'Fire Rifle Crouch',
@@ -31,3 +30,10 @@ export const models = [meshModel, rifle]
 /** How it looks, sounds and acts, for a character made of a body and its model. */
 export const description = { firearm: 'mauserM24', ...partisanTraits, model: meshModel, animDict, twoHandedWeapon: rifle,
   body: { ...partisanTraits.body, aimable: true } }
+
+/**
+ * The same partisan with spoon grenades, which he throws as his `special`, a body's `GrenadeHand` lets them go: the
+ * whole Mixamo throw, whose hand pulls the pin with the teeth first, as a spoon grenade is set off (owner, 2026-11-30).
+ */
+const grenadierClips = { ...animDict, special: 'Toss Grenade' }
+export const grenadier = { ...description, model: { ...meshModel, animDict: grenadierClips }, animDict: grenadierClips }

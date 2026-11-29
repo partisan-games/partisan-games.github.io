@@ -4,7 +4,7 @@ import { loadedModel } from '/core3d/assets/models.js'
 const up = new THREE.Vector3(0, 1, 0), origin = new THREE.Vector3()
 
 /** The point between the thumb and index of `hand`, in its own coordinates, where it is whatever the fingers do. */
-function palmOf(figure, hand, side) {
+export function palmOf(figure, hand, side) {
   const joint = name => hand.worldToLocal((figure.getObjectByName(`mixamorig${side}Hand${name}`) ?? hand)
     .getWorldPosition(new THREE.Vector3()))
   return joint('Thumb1').lerp(joint('Index1'), .5)
@@ -13,7 +13,8 @@ function palmOf(figure, hand, side) {
 /**
  * A gun of `weaponModels` in both hands of a Mixamo `figure`: its grip between the thumb and index of the right hand,
  * pointed at the left hand, whose fingers its fore-end meets as far along it as the hands are apart, at its real
- * length whatever the figure's scale. `fitHands` keeps it so after the figure's bones move.
+ * length whatever the figure's scale. `fitHands` keeps it so after the figure's bones move, unless the left hand holds
+ * it alone (`holdLeft`), as while the right throws a grenade.
  */
 export default class TwoHandedGrip {
   constructor(figure, weapon) {
@@ -46,11 +47,24 @@ export default class TwoHandedGrip {
     this.frame = new THREE.Matrix4()
     this.orientation = new THREE.Quaternion()
     this.parentRotation = new THREE.Quaternion()
-    this.rifle.scale.setScalar(this.propScale / this.right.getWorldScale(new THREE.Vector3()).x)
+    this.restScale = this.propScale / this.right.getWorldScale(new THREE.Vector3()).x
+    this.rifle.scale.setScalar(this.restScale)
+    this.leftAlone = false
+    this.fitHands()
+  }
+
+  /** The left hand holds the gun alone, as it held it when the right let go, or both hands take it again. */
+  holdLeft(alone) {
+    if (alone === this.leftAlone) return
+    this.leftAlone = alone
+    if (alone) return this.left.attach(this.rifle)
+    this.right.add(this.rifle)
+    this.rifle.scale.setScalar(this.restScale)
     this.fitHands()
   }
 
   fitHands() {
+    if (this.leftAlone) return
     this.right.localToWorld(this.rightPosition.copy(this.rightAnchor))
     this.left.localToWorld(this.leftPosition.copy(this.leftAnchor))
     const span = this.leftPosition.distanceTo(this.rightPosition) / this.propScale

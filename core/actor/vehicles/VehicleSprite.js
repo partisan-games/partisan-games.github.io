@@ -2,6 +2,7 @@ import AtlasSprite from '/core/actor/AtlasSprite.js'
 import ArtClip from '/core/actor/ArtClip.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import ShellSprite from '/core/actor/projectiles/ShellSprite.js'
+import { damageVisible } from '../wreckView.js'
 
 /**
  * How a truck, tank or train body looks in 2D, from its atlas `art`, which points the way `facing` says: standing with
@@ -58,7 +59,7 @@ export default class VehicleSprite extends AtlasSprite {
 
   render(ctx) {
     if (!this.shown) return
-    if (this.body.alive && this.body.health.current < this.body.health.maximum / 2) return super.render(ctx)
+    if (damageVisible(this)) return super.render(ctx)
     const firing = this.body.state === 'attack' && this.attackArt && this.sinceShot < this.attackTime
     const [left, , right] = this.art.body
     const anchorX = this.x + (this.art.anchor.x - (left + right) / 2) * this.artScale * this.flipY

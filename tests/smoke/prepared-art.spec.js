@@ -67,18 +67,18 @@ test('partisan walk and both falls use the prepared atlas through actual state c
   await state(page, 'dead')
   await drawn(page, '/partizanski-strelac-standard.webp', 1852, 700)
   await page.locator('#canvas-2d').screenshot({ path: info.outputPath('standing-fall.png') })
+  // the catalog's partisan stands at rest, so he kneels before the second fall
   await page.locator('[data-again]').click()
+  await state(page, 'kneel')
+  await page.waitForTimeout(800)
   await state(page, 'dead')
   await drawn(page, '/partizanski-strelac-standard.webp', 796, 700)
 })
 
-test('German rifle reload is wired to its model and existing shot cooldown', async({ page }) => {
+test('the German rifleman fires his MP 40 and falls through his atlas', async({ page }) => {
   await page.goto('/pages/catalog.html#vojnici/strelac')
-  await state(page, 'reload')
-  // Reload returns to idle; unlike death, its last frame is transient and may be skipped by a long render step.
-  await drawn(page, '/nemacki-strelac-sprites.webp', null, 712)
   await state(page, 'attack')
-  await drawn(page, '/nemacki-strelac-sprites.webp', null, 712)
+  await drawn(page, '/nemacki-strelac-sprites.webp', null, 4)
   await state(page, 'dead')
   await drawn(page, '/nemacki-strelac-sprites.webp', 748, 240)
 })

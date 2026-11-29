@@ -20,4 +20,4 @@ export const models = [meshModel, mg42Detailed]
 
 /** How it looks, sounds and acts, for a character made of a body and its model. */
 export const description = { firearm: 'mg42', model: meshModel, animDict, twoHandedWeapon: mg42Detailed, dress: dressNikoletina,
-  attackSound: 'rifle.mp3', body: { reach: 10 } }
+  attackSound: 'rifle.mp3' }

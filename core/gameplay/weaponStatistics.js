@@ -3,7 +3,8 @@
  * written in Oružje NOB, and from the English Wikipedia infobox the cyclic rate of fire in rounds a minute
  * (`rate`, lowest and highest), the practical rate (`practicalRate`), the muzzle velocity in m/s and the effective
  * range in metres (`range`, lowest and highest); `source` is its page and `note` how a value was qualified, shown on
- * /pages/statistike.html. A value the sources lack is left out.
+ * /pages/statistike.html. A value the sources lack is left out; a game that needs it anyway takes `assumedRange`, which
+ * the note explains and the page does not show as the source's.
  */
 export const weaponStatistics = {
   kar98k: { name: 'Karabiner 98', type: 'Puška', caliber: '7,92x57', rounds: '5', practicalRate: 15, velocity: 760,
@@ -44,12 +45,12 @@ export const weaponStatistics = {
     source: 'https://en.wikipedia.org/wiki/Breda_30' },
   mg34: { name: 'MG-34', type: 'Univerzalni mitraljez', caliber: '7,92x57', rounds: '50/75/250', rate: [800, 900],
     practicalRate: 150, velocity: 765,
-    source: 'https://en.wikipedia.org/wiki/MG_34',
-    note: 'Infoboks u polju dometa navodi opseg nišana (200–2000 m), ne efikasan domet, pa domet nije prenet.' },
+    source: 'https://en.wikipedia.org/wiki/MG_34', assumedRange: 1000,
+    note: 'Infoboks u polju dometa navodi opseg nišana (200–2000 m), ne efikasan domet, pa domet nije prenet; igre uzimaju 1000 m sa dvonošca, kao puškomitraljez ZB vz.26 istog metka.' },
   mg42: { name: 'MG-42', type: 'Univerzalni mitraljez', caliber: '7,92x57', rounds: '50/250', rate: [1200, 1200],
     practicalRate: 153, velocity: 740,
-    source: 'https://en.wikipedia.org/wiki/MG_42',
-    note: 'Infoboks u polju dometa navodi opseg nišana (200–2000 m), ne efikasan domet, pa domet nije prenet.' },
+    source: 'https://en.wikipedia.org/wiki/MG_42', assumedRange: 1000,
+    note: 'Infoboks u polju dometa navodi opseg nišana (200–2000 m), ne efikasan domet, pa domet nije prenet; igre uzimaju 1000 m sa dvonošca, kao puškomitraljez ZB vz.26 istog metka.' },
   flammenwerfer35: { name: 'Flammenwerfer 35', type: 'Plamenobacač', range: [25, 25],
     source: 'https://en.wikipedia.org/wiki/Flammenwerfer_35' },
 }

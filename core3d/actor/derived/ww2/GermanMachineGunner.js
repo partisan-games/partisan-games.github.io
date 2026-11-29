@@ -16,4 +16,4 @@ export const meshModel = { file: 'german-machine-gunner.fbx', animDict, prefix: 
 export const models = [meshModel, mg42]
 
 /** How it looks, sounds and acts, for a character made of a body and its model. */
-export const description = { firearm: 'mg42', uniform: blackSS, model: meshModel, animDict, twoHandedWeapon: mg42, attackSound: 'rifle-burst.mp3', body: { speed: 1.8, reach: 14 } }
+export const description = { firearm: 'mg42', uniform: blackSS, model: meshModel, animDict, twoHandedWeapon: mg42, attackSound: 'rifle-burst.mp3', body: { speed: 1.8 } }

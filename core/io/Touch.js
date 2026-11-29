@@ -33,7 +33,9 @@ const css = /* css */`
   .joystick-btn:hover,
   .game-btn:hover,
   .joystick-btn:active,
-  .game-btn:active {
+  .game-btn:active,
+  .joystick-btn.held,
+  .game-btn.held {
     background: var(--touch-pressed);
   }
   .joystick-btn {
@@ -191,6 +193,11 @@ export default class Touch {
     })
     // a held button is a long press, which opens the browser's menu instead of moving on
     element.addEventListener('contextmenu', e => e.preventDefault())
+  }
+
+  /** Shows as pressed each button whose key `held(key)` finds held another way, as on the keyboard. */
+  showHeld(held) {
+    for (const [element, { key }] of this.presses) element.classList.toggle('held', Boolean(held(key)))
   }
 
   /** Tells the corner how tall the buttons are now, as their rows change with the screen width. */

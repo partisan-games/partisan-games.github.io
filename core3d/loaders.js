@@ -149,10 +149,17 @@ export async function loadFbxAnimations(names, prefix = '') {
   return responses.map(res => res.children[0].animations[0])
 }
 
+/** The frames a second at which a clip is cut. */
+const clipRate = 30
+
+/** `clips`, each named in `starts` cut to begin that many seconds in, as a throw without its start; the others as they are. */
+export const startClips = (clips, starts = {}) => clips.map(clip => !starts[clip.name] ? clip
+  : THREE.AnimationUtils.subclip(clip, clip.name, Math.round(starts[clip.name] * clipRate), Math.round(clip.duration * clipRate) + 1, clipRate))
+
 /*
 * Handle model load and preparation (scale, rotate, etc.)
 * param object: { file, size, texture, mtl, angle, axis, shouldCenter, shouldAdjustHeight, ... }
-  * param.animDict is needed for separate fbx animations
+  * param.animDict is needed for separate fbx animations; param.clipStarts cuts some of them to begin later (`startClips`)
   * param.size sometimes not working, so you must use 'scale'
 * returns a promise that resolves with the { mesh, animations }
 */
@@ -179,12 +186,12 @@ export const loadModel = async(param, { parallelAnimations = false } = {}) => {
             // Start the body now rather than waiting for every external motion to finish downloading and parsing.
             const [mesh, animations] = await Promise.all([
               loadFbx({ ...params, animations: [] }),
-              loadFbxAnimations(local, prefix),
+              loadFbxAnimations(local, prefix).then(clips => startClips(clips, params.clipStarts)),
             ])
             mesh.userData.animations = [...animations, ...mesh.userData.animations]
             return mesh
           }
-          params.animations = await loadFbxAnimations(local, prefix)
+          params.animations = startClips(await loadFbxAnimations(local, prefix), params.clipStarts)
         }
       }
       return loadFbx(params)

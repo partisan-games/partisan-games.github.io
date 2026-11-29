@@ -117,14 +117,6 @@ test('a weak charge strikes a low wall near on the way, and a full one flies ove
     return gun.lastBlast.z
   }
   assert.ok(Math.abs(burstAt(20) - 14.5) < .6, 'the weak shot bursts on the wall')
-  tank.input.attack = true
-  gun.update(0)
-  const weakLay = gun.lay
-  gun.update(10)
-  assert.ok(weakLay > gun.lay && gun.lay > 0, `the barrel goes down most for the weakest charge: ${weakLay}, ${gun.lay}`)
-  tank.input.attack = false
-  gun.update(0)
-  assert.equal(gun.lay, 0, 'and up again once fired')
   assert.ok(burstAt(120) > 100, 'the full shot flies over it')
   world.dispose()
 })
@@ -184,5 +176,18 @@ test('a shell scars a fixed wall it strikes, not a loose crate', () => {
   gun.update(gun.lastShot.duration)
   assert.equal(gun.lastScar?.object, wall)
   assert.ok(Math.abs(gun.lastScar.point.z - 29.5) < .01)
+  world.dispose()
+})
+
+test('a shell laid on the ground the world gives is not lifted by a tall thing under the end of its range', () => {
+  const { world, tank, gun } = range({ x: 30, z: 0 })
+  const trunk = new THREE.Mesh(new THREE.BoxGeometry(.6, 4, .6))
+  const end = gun.line.muzzle.z + tankGun.range[0]
+  trunk.position.set(0, 2, end)
+  world.add(trunk, 0)
+  const lifted = gun.aim(tankGun.range[0])
+  assert.ok(lifted.at.y > 3, `laid on the first solid below, the trunk's top: ${lifted.at.y}`)
+  const laid = new TankGun({ tank, world, clock: new GameClock(), groundAt: () => 0 }).aim(tankGun.range[0])
+  assert.ok(laid.at.y < 1, `laid on the ground: ${laid.at.y}`)
   world.dispose()
 })

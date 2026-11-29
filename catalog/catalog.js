@@ -117,6 +117,8 @@ export function createCatalog(root, kinds, storage) {
   }
   for (const [key, group] of groups) {
     if (!key.endsWith('/Vojnici')) continue
+    // soldiers come first in 2D and in 3D, before vehicles (owner, 2026-11-30)
+    groups.get(key.slice(0, key.indexOf('/'))).firstElementChild.after(group)
     const partisans = groups.get(key + '/Partizani')
     const germans = groups.get(key + '/Nemci')
     if (partisans) group.firstElementChild.after(partisans)

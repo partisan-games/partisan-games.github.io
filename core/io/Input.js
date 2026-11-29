@@ -3,14 +3,26 @@ import Touch from './Touch.js'
 import Keyboard from './Keyboard.js'
 import { keys } from './keys.js'
 
+/** The events after which the keyboard may hold other keys than before, on the document and on the window. */
+const keyChanges = { document: ['keydown', 'keyup', 'visibilitychange', 'game-input-reset'], window: ['blur'] }
+
 /**
- * Interface for all user inputs
+ * Interface for all user inputs. A button on the screen looks pressed while its key is held on the keyboard too
+ * (owner, 2026-11-29).
  */
 class Input {
   constructor({ useKeyboard = hasMouse, useJoystick = isTouchScreen, buttonDict, attackKey, touchPressesPointer } = {}) {
     if (useKeyboard) this.keyboard = new Keyboard({ attackKey, touchPressesPointer })
     this.screen = new Touch({ useJoystick, buttonDict })
+    if (this.keyboard) this.listenKeys('addEventListener')
   }
+
+  listenKeys(method) {
+    keyChanges.document.forEach(type => document[method](type, this.showKeys))
+    keyChanges.window.forEach(type => window[method](type, this.showKeys))
+  }
+
+  showKeys = () => this.screen.showHeld(key => this.keyboard[key])
 
   get up() {
     return this.keyboard?.up || this.screen?.up
@@ -78,6 +90,7 @@ class Input {
   }
 
   end() {
+    if (this.keyboard) this.listenKeys('removeEventListener')
     this.screen?.end()
     this.keyboard?.end()
   }

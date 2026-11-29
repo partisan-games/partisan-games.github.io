@@ -20,6 +20,8 @@ Opšta komponenta ostaje u zajedničkom kodu i kada ima samo jednog korisnika. U
 
 Za protivnike koji pamte i traže izgubljenu metu postoji zajednički [PursuitAI](../core/gameplay/controllers/PursuitAI.js), koji nivo izričito bira umesto osnovnog `CharacterAI`. Prima `target`, živi niz `candidates`, upit `sees` i navigaciju sa `route(from, to)` i `clear(from, to)` u XZ koordinatama. Navigacija određuje granice i prepreke sveta; upravljač ne uvozi scenu, modele ili prikaz. Progonitelj slabo vidi metu koja čuči, osim izbliza ili pod svetlom (`litAt`), okreće se za koracima koje čuje i dolazi na tuđi uzvik (`raiseAlarm`); tako čuvaju logor u Crvenom krstu. Ostali postojeći upravljači zadržavaju svoja pravila dok nivo ne izabere poteru.
 
+Za pešadiju koja napada utvrđene položaje postoji zajednički [Assault](../core/gameplay/controllers/Assault.js) sa odredom (`Squad`): nivo daje neprijateljske linije redom i zaklone (`{ at, radius }`), a svaki borac sam napreduje skokovima od zaklona do zaklona i puca iz svakog, primiče se liniji koja drži do 20 m, a kad u njoj ostane živa trećina ili manje, juriša na njen položaj. Odred je podeljen na dve polovine, pa jedna trči samo dok druga stoji i puca; borac nikad ne uzmiče i ne prati tenk (vlasnik, 2026-11-29). Tako napadaju ustanici u Kraljevu.
+
 ## Gradivni blokovi
 
 Akter čine telo, prikaz i upravljač koje sastavlja scena:

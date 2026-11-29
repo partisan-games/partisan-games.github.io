@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "measuredAt": "2026-11-29T18:36:48.650414+00:00",
-  "baseRevision": "f30a7cf6fd69457917e6b19e4c47f7e6be26f2ab",
+  "measuredAt": "2026-11-29T20:05:01.481635+00:00",
+  "baseRevision": "d967b93956ef68a1285e5f159be36007e961dbbd",
   "scope": "Art linked by docs/ART.md, including shared variants; not all unused library art or a runtime/visual acceptance test.",
   "interpretation": "imageFrames counts file-container frames. A PNG atlas normally has one; named sprite clips require metadata and a runtime mapping. hashes detect exact input changes, not art quality.",
   "images": [
@@ -107,7 +107,7 @@
     },
     {
       "asset": "assets/images/game-ready/artiljerija/minobacac/posada-sprites.webp",
-      "sha256": "2cfc90007d729a68ba11b33a87fe950fba89fdb2999b4affaff15fd3872b97fc",
+      "sha256": "9266ff8ba3c99acaa8ef38acaa7f978559345c8058473a970e1a98ea850b605f",
       "kind": "WEBP",
       "width": 1488,
       "height": 660,
@@ -137,7 +137,7 @@
     },
     {
       "asset": "assets/images/game-ready/artiljerija/partizanska-posada-reakcije.webp",
-      "sha256": "c0c66a24835b6833eea6fb223dbc54f6aad8e149897dfbb1d66abacf9ed67789",
+      "sha256": "1eac822c88cea6cf91ea3dc278d5a03a786accc8baeacfb09fa88f3c849f06e5",
       "kind": "WEBP",
       "width": 2080,
       "height": 688,
@@ -457,7 +457,7 @@
     },
     {
       "asset": "assets/images/game-ready/vojnici/bombas-original-dorada.webp",
-      "sha256": "23fd9bf02c5c509f8bc8ac060ecd84e174ed7333141cb32753dd6790fd056a63",
+      "sha256": "b313dc2265e7f4e3a4685ef0f82b4764d83c4b1234b62cb47e074aaf000bf35d",
       "kind": "WEBP",
       "width": 2112,
       "height": 792,
@@ -467,7 +467,7 @@
     },
     {
       "asset": "assets/images/game-ready/vojnici/bombas-original-hit.webp",
-      "sha256": "0300d0fc343d2eda190cbb8826c2846476b7678d5f89c3ec32d525fb04f0eb02",
+      "sha256": "78e2061ed8afb281181b589df1c61ff1ff2f3bbf3cebeb494ab27f467a717b6a",
       "kind": "WEBP",
       "width": 1056,
       "height": 264,
@@ -717,7 +717,7 @@
     },
     {
       "asset": "assets/images/game-ready/vojnici/partisan-bearer.webp",
-      "sha256": "ce9484d84490ce833e9c9217951caa36b08ba7bccc0b8fbed73c0c445f11802f",
+      "sha256": "d2fe066383359eaa46b2770702f75b3f905cc4bc1e8a62bfd26a08b0ea64a057",
       "kind": "WEBP",
       "width": 1440,
       "height": 1056,
@@ -747,10 +747,20 @@
     },
     {
       "asset": "assets/images/game-ready/vojnici/partizanski-kurir-sprites.webp",
-      "sha256": "4e401ab226320ef8c86b8bf032db4810108550742b57338e4aed1da5dce08e5e",
+      "sha256": "96c6eb96c3b9a63aca85b09a515b795c99f4ac8d5cbadbec13b01762bdbfc276",
       "kind": "WEBP",
       "width": 1184,
       "height": 1848,
+      "imageFrames": 1,
+      "hasTransparentPixelsInFirstFrame": true,
+      "distinctImageFrames": 1
+    },
+    {
+      "asset": "assets/images/game-ready/vojnici/partizanski-strelac-standing.webp",
+      "sha256": "20582da64ac570a63f2022ef9708314992b0e4e0e14372a155d23e23d9331bab",
+      "kind": "WEBP",
+      "width": 1056,
+      "height": 464,
       "imageFrames": 1,
       "hasTransparentPixelsInFirstFrame": true,
       "distinctImageFrames": 1
@@ -981,7 +991,7 @@
     },
     {
       "path": "assets/images/game-ready/artiljerija/minobacac/posada-sprites.webp",
-      "sha256": "2cfc90007d729a68ba11b33a87fe950fba89fdb2999b4affaff15fd3872b97fc"
+      "sha256": "9266ff8ba3c99acaa8ef38acaa7f978559345c8058473a970e1a98ea850b605f"
     },
     {
       "path": "assets/images/game-ready/artiljerija/pak38-cev.webp",
@@ -993,7 +1003,7 @@
     },
     {
       "path": "assets/images/game-ready/artiljerija/partizanska-posada-reakcije.webp",
-      "sha256": "c0c66a24835b6833eea6fb223dbc54f6aad8e149897dfbb1d66abacf9ed67789"
+      "sha256": "1eac822c88cea6cf91ea3dc278d5a03a786accc8baeacfb09fa88f3c849f06e5"
     },
     {
       "path": "assets/images/game-ready/avioni/bf109-damaged.webp",
@@ -1121,11 +1131,11 @@
     },
     {
       "path": "assets/images/game-ready/vojnici/bombas-original-dorada.webp",
-      "sha256": "23fd9bf02c5c509f8bc8ac060ecd84e174ed7333141cb32753dd6790fd056a63"
+      "sha256": "b313dc2265e7f4e3a4685ef0f82b4764d83c4b1234b62cb47e074aaf000bf35d"
     },
     {
       "path": "assets/images/game-ready/vojnici/bombas-original-hit.webp",
-      "sha256": "0300d0fc343d2eda190cbb8826c2846476b7678d5f89c3ec32d525fb04f0eb02"
+      "sha256": "78e2061ed8afb281181b589df1c61ff1ff2f3bbf3cebeb494ab27f467a717b6a"
     },
     {
       "path": "assets/images/game-ready/vojnici/bombas-sprites.webp",
@@ -1225,7 +1235,7 @@
     },
     {
       "path": "assets/images/game-ready/vojnici/partisan-bearer.webp",
-      "sha256": "ce9484d84490ce833e9c9217951caa36b08ba7bccc0b8fbed73c0c445f11802f"
+      "sha256": "d2fe066383359eaa46b2770702f75b3f905cc4bc1e8a62bfd26a08b0ea64a057"
     },
     {
       "path": "assets/images/game-ready/vojnici/partisan-lmg-sprites.webp",
@@ -1237,7 +1247,11 @@
     },
     {
       "path": "assets/images/game-ready/vojnici/partizanski-kurir-sprites.webp",
-      "sha256": "4e401ab226320ef8c86b8bf032db4810108550742b57338e4aed1da5dce08e5e"
+      "sha256": "96c6eb96c3b9a63aca85b09a515b795c99f4ac8d5cbadbec13b01762bdbfc276"
+    },
+    {
+      "path": "assets/images/game-ready/vojnici/partizanski-strelac-standing.webp",
+      "sha256": "20582da64ac570a63f2022ef9708314992b0e4e0e14372a155d23e23d9331bab"
     },
     {
       "path": "assets/images/game-ready/vozila/sdkfz251-sprites.webp",
@@ -1404,6 +1418,10 @@
       "sha256": "6f9c213b06f9577e6a20e5d62a903f27dcc2c378847e474b8f57229fbaa6a852"
     },
     {
+      "path": "assets/images/sources/nemci/franjo-kluz-mp40/generation-attempt.json",
+      "sha256": "26dbd88f9fd5c41c9329f4742d380bbe4983ab1e8d574b3bf6d413677de6a598"
+    },
+    {
       "path": "assets/images/sources/nemci/franjo-kluz-strelac/generation.json",
       "sha256": "dede4617092b08dbaaaa339af3f4dc5cd09de1b98c35123980dfb227c3ebfbcd"
     },
@@ -1496,12 +1514,16 @@
       "sha256": "55891361e68876c29a7a52901a5de4f43153618619c3e614f86304b2bb12b421"
     },
     {
+      "path": "assets/images/sources/partizani/bearer-cap-cleanup/generation.json",
+      "sha256": "bd872a17b3964bc7e25664d185335cd44f2c025e84dab9868c9201defbfdbb99"
+    },
+    {
       "path": "assets/images/sources/partizani/bombas-original-animacije/generation.json",
       "sha256": "965d1a6de06ce875b36f9a8a10cd94cc5bb3faee452066598aa4ec2e9681d252"
     },
     {
       "path": "assets/images/sources/partizani/bombas-original-hit/generation.json",
-      "sha256": "11c63bd4b0ac2adb4ee7c7789474fee072e3e8705655c220b0a23c9290f9c9a4"
+      "sha256": "ff064f05b2e266d27c35d53bc31987e5b68bf105fd85d392da8ec6504a99c33a"
     },
     {
       "path": "assets/images/sources/partizani/bombas-rifle-hit/generation.json",
@@ -1516,8 +1538,24 @@
       "sha256": "39743cc7fbd5e1a725b2fd65dda612936edea5e168e15516ac3554e51793b423"
     },
     {
+      "path": "assets/images/sources/partizani/cap-stars/README.md",
+      "sha256": "d839064ef94810d87f78bb44ab4e2f30bdc671be84002e0a9f646e802d721527"
+    },
+    {
+      "path": "assets/images/sources/partizani/courier-idle/generation.json",
+      "sha256": "8784c479ee168af23be7c5b9658e1645f3fbf59d72efd0763b07c2e48ddb1727"
+    },
+    {
+      "path": "assets/images/sources/partizani/courier-idle/prepare.py",
+      "sha256": "e61c1ce017c2cfb4fa7345c317c030a536b4df5613b4bcdae3001b2b1a63090c"
+    },
+    {
       "path": "assets/images/sources/partizani/crni-pixel-art/generation.json",
       "sha256": "1be6135e1e96d5abc6b604718f4623966c007579e6df27f3ac064b8913134854"
+    },
+    {
+      "path": "assets/images/sources/partizani/grenadier-cap-cleanup/generation.json",
+      "sha256": "55a4be42ddd977e8c3ba20476454a8235249b3b6bb4ff2a9863df8f1f51d6c6f"
     },
     {
       "path": "assets/images/sources/partizani/partisan-bearer-redraw/generation.json",
@@ -1538,6 +1576,14 @@
     {
       "path": "assets/images/sources/partizani/savo-pixel-art/generation.json",
       "sha256": "a549e87cadbe9c16ee19bd66745b804363969644812a7786d5403215695cc3db"
+    },
+    {
+      "path": "assets/images/sources/partizani/strelac-standing/generation.json",
+      "sha256": "8fa42b520b7e746e6d0d63ff1551b9b1554805b8430fc3b669e5cdb5e3065ce9"
+    },
+    {
+      "path": "assets/images/sources/partizani/strelac-standing/prepare.py",
+      "sha256": "b237b8cfcc65e536874104028d98e564016c102ee1655266479e004e99d24e92"
     },
     {
       "path": "assets/images/sources/partizani/sutjeska-pixel-art/generation.json",
@@ -1733,11 +1779,15 @@
     },
     {
       "path": "core/actor/actionArt.js",
-      "sha256": "26df2b95067b1e4f491f34e12571c33cb3b3af7aef52c954b73f301be22ff733"
+      "sha256": "bfa0bfe60a4591a5cb615bc42d7d6f4ef0dc8e00783bfea6b1ef475fa14e5c99"
     },
     {
       "path": "core/actor/AdvanceSprite.js",
       "sha256": "f2f9342858afee2702c1c608c16904fbcbd381bafffc524af3d04bc597c69041"
+    },
+    {
+      "path": "core/actor/aircraft/DiveBomberSprite.js",
+      "sha256": "1b05b6d53a99dd3f6170293ad1c6a5cffbe54019232ae579d4ba64293bf5e584"
     },
     {
       "path": "core/actor/aircraft/fighterBomberPlanes.js",
@@ -1746,6 +1796,10 @@
     {
       "path": "core/actor/aircraft/FighterBomberSprite.js",
       "sha256": "7c936b991852fdc17da313214fef1c8aa13b0a7f0bf99454b2e0d7b55f12fd8d"
+    },
+    {
+      "path": "core/actor/aircraft/FighterSprite.js",
+      "sha256": "a7a5cf7af5ea399da9daa83309e1b004c771429c4b5138202d5bb7e1abef6e8d"
     },
     {
       "path": "core/actor/projectiles/BulletSprite.js",
@@ -1837,7 +1891,7 @@
     },
     {
       "path": "docs/ART.md",
-      "sha256": "30291a1f27d4a69031c4e78b1aaa6c6732b7bc28d07fffcfe2c75312a1e86187"
+      "sha256": "9d1f8843d096f903c7846fcffbbfa6a7a240e765b71fdeff3b53687085f38f5d"
     },
     {
       "path": "docs/ISTORIJA.md",
@@ -1845,7 +1899,7 @@
     },
     {
       "path": "docs/KATALOG.md",
-      "sha256": "a7099ca969723a2741800112003062692cee4391aedca9ad156a562af992b591"
+      "sha256": "2b5719b11177b2d409e5e0e13ac8c070f1d31dda37b1666996d96df0a8e76630"
     },
     {
       "path": "docs/KONTEKST.md",
@@ -1853,7 +1907,7 @@
     },
     {
       "path": "docs/PLAN.md",
-      "sha256": "e9bcc9fb05c24b85f89b62cc03680489fccb215a0282cea7078e75e51dbe8fc7"
+      "sha256": "20288d5ceef52a679c57bffdf907d26158e45a0e834b61eb98e13b884cf67dc8"
     },
     {
       "path": "docs/references/ww2-yu/cetnicke-uniforme/README.md",
@@ -1873,11 +1927,11 @@
     },
     {
       "path": "docs/STATISTIKE.md",
-      "sha256": "01e1594c857004571959a53cebb55bfee38d7a9faafc724549b58a246d30cabf"
+      "sha256": "44c182d3440af3185d394406db349df4f0fa1aadfe79503070b4ad1e40f71b5d"
     },
     {
       "path": "docs/TESTING.md",
-      "sha256": "6ee54360f23b279609fbe05e81373a503e6ba7b357eccd53e7cfdbd8671147ff"
+      "sha256": "37bdc3a603ec614eab546bf35ef09b8f5eeea18e97d3dc336e95f22f28bafe8b"
     },
     {
       "path": "docs/UNIFORME.md",

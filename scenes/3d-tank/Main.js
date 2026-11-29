@@ -12,7 +12,7 @@ import Health from '/core/gameplay/Health.js'
 import { healthBar } from '/ui/components.js'
 import { baseControls } from '/ui/Controls.js'
 import { BigSmoke, Fire } from '/core3d/Particles.js'
-import { buildKraljevo, kraljevo, posts, defence, models as kraljevoModels } from './kraljevo.js'
+import { buildKraljevo, kraljevo, lines, defence, shotCover, models as kraljevoModels } from './kraljevo.js'
 import { buildValley, buildValleyFloor, groundHeight, models as valleyModels } from './valley.js'
 import { description as germanMachineGunner, models as germanMachineGunnerModels } from '/core3d/actor/derived/ww2/GermanMachineGunnerMG34.js'
 import { description as ssSoldier, models as ssSoldierModels } from '/core3d/actor/derived/ww2/SSSoldier.js'
@@ -21,9 +21,7 @@ import { description as germanSoldier, models as germanSoldierModels } from '/co
 import { requestModels } from '/core3d/assets/models.js'
 import makeCharacter from '/core3d/actor/characters/makeCharacter.js'
 import meshTarget from '/core3d/actor/characters/meshTarget.js'
-import CharacterAI from '/core/gameplay/controllers/CharacterAI.js'
-import NearestTarget from '/core/gameplay/controllers/NearestTarget.js'
-import Escort, { escort } from '/core/gameplay/controllers/Escort.js'
+import Assault, { Squad } from '/core/gameplay/controllers/Assault.js'
 import { description as partisan, models as partisanModels } from '/core3d/actor/derived/ww2/Partisan.js'
 import { description as partisanLowpoly, models as partisanLowpolyModels } from '/core3d/actor/derived/ww2/PartisanLowpoly.js'
 import { description as resistanceFighter, models as resistanceFighterModels } from '/core3d/actor/derived/ww2/ResistanceFighter.js'
@@ -34,16 +32,18 @@ import { texts } from '/scenes/texts.js'
 
 const text = texts['3d-tank']
 
-/**
- * Where the men go by the tank: beside it and no farther ahead than its middle, so it stays nearer the Germans ahead and
- * draws their fire, as infantry keeps in a tank's lee, and yet within sight of the camera behind it.
- */
+/** The insurgents behind their parapet as the attack begins, either side of the tank. */
 const formation = [
-  { description: partisan, ahead: 0, side: -3 },
-  { description: partisanLowpoly, ahead: 0, side: 3 },
-  { description: resistanceFighter, ahead: 0, side: -5.5 },
-  { description: chetnik, ahead: 0, side: 5.5 },
-  { description: chetnikSubara, ahead: -1, side: -2 },
+  { description: partisan, x: 3, z: -40 },
+  { description: partisanLowpoly, x: -3, z: -40 },
+  { description: resistanceFighter, x: 5.5, z: -40 },
+  { description: chetnik, x: -5.5, z: -40 },
+  { description: chetnikSubara, x: 2.5, z: -41 },
+  { description: partisan, x: -2.5, z: -41 },
+  { description: partisanLowpoly, x: 8, z: -40 },
+  { description: resistanceFighter, x: 10.5, z: -40 },
+  { description: chetnik, x: -8, z: -40 },
+  { description: chetnikSubara, x: -10.5, z: -40 },
 ]
 
 const defenders = { machineGun: germanMachineGunner, rifle: germanSoldier, officer: naziOfficer, ss: ssSoldier }
@@ -72,7 +72,10 @@ export default class Tank3DScene extends Scene3D {
     this.trackMarks = new TrackMarks({ scene: this.scene })
     this.session.scope.add(() => this.trackMarks.end())
 
-    const { gunVisuals } = await buildKraljevo(this.physics)
+    const { gunVisuals, cover, spots, wrecks } = await buildKraljevo(this.physics)
+    this.session.scope.add(() => wrecks.forEach(wreck => wreck.end()))
+    // a shot stops at the first bag, wall or house in its way
+    const obstacleAt = shotCover(cover)
     buildValley(this.physics)
 
     // a tank has no jump, so it fires on Space and brakes by driving back
@@ -88,7 +91,7 @@ export default class Tank3DScene extends Scene3D {
     this.fire.mesh.position.set(-8.5, 1, 150)
     this.addMesh(this.fire.mesh)
 
-    // The soldiers' bullets do not harm the tank; its escort can fall.
+    // The soldiers' bullets do not harm the tank; the insurgents can fall.
     const tank = meshTarget(this.player.mesh, { facesPositiveZ: true })
     // the shells of the German guns do
     this.armor = new Health({ maximum: kraljevo.armor.health })
@@ -102,28 +105,37 @@ export default class Tank3DScene extends Scene3D {
       return gun
     })
     this.enemies = []
-    this.comrades = formation.map(({ description, ...place }) => {
-      // they run 6 m/s, as fast as a man can, to keep up with the tank
+    const lineBodies = lines.map(() => [])
+    const squad = new Squad({ lines: lineBodies, spots })
+    // they fight on their own, line after line, and go no faster than the ground they clear lets them
+    const attackers = formation.map(({ description, x, z }) => {
+      // they run 6 m/s, as fast as a man can
       const { body, model } = makeCharacter(description,
-        { speed: 3, reach: escort.sight, targets: this.enemies, damage: computerDamage, groundAt: groundHeight })
-      const guard = new Escort(body, { leader: tank, enemies: this.enemies, place })
-      Object.assign(body, guard.post)
-      this.controllers.push(guard)
+        { x, z, speed: 3, targets: this.enemies, damage: computerDamage, groundAt: groundHeight, obstacleAt })
       this.add(body, model)
-      return body
+      return new Assault(body, { squad, enemies: this.enemies })
     })
+    this.controllers.push(...attackers)
+    this.comrades = attackers.map(({ body }) => body)
     const germanTargets = [tank, ...this.comrades]
-    // each holds his post, facing down the road (-z), and fires on what comes into reach
-    for (const { arm, kind = arm, ...post } of posts) {
-      const { body, model } = makeCharacter(defenders[kind],
-        { ...post, ...defence[arm], yaw: Math.PI / 2, targets: germanTargets, groundAt: groundHeight })
-      const ai = new CharacterAI(body, { target: tank, way: 'defend', sight: defence[arm].reach })
-      // Each picks the nearest of the tank and its escort before it decides what to do.
-      this.controllers.push(new NearestTarget(ai, { candidates: germanTargets }), ai)
-      this.add(body, model)
-      this.enemies.push(body)
-    }
-    const gun = new TankGun({ tank: this.player, world: this.physics, targets: [...this.enemies, ...this.guns], clock: this.session.clock })
+    // each holds his post behind his cover, facing down the road (-z), and fights as the insurgents do, from where he
+    // stands: a squad with no line to take
+    const holding = new Squad({ lines: [], spots: [] })
+    lines.forEach((line, i) => {
+      for (const { arm, kind = arm, ...post } of line) {
+        const { body, model } = makeCharacter(defenders[kind],
+          { ...post, ...defence[arm], yaw: Math.PI / 2, targets: germanTargets, groundAt: groundHeight, obstacleAt })
+        this.controllers.push(new Assault(body, { squad: holding, enemies: germanTargets }))
+        this.add(body, model)
+        this.enemies.push(body)
+        lineBodies[i].push(body)
+      }
+    })
+    // the insurgents wait for the attack already behind their parapet
+    for (const attacker of attackers) attacker.takePosition()
+    // its shells are laid on the ground, not on the trees and wrecks of the fields
+    const gun = new TankGun({ tank: this.player, world: this.physics, targets: [...this.enemies, ...this.guns], clock: this.session.clock,
+      groundAt: groundHeight })
     this.add(gun, new TankGunModel(gun))
   }
 

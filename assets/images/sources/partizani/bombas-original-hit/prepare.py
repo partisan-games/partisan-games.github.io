@@ -1,5 +1,6 @@
 """Pack whole generated hit poses, retaining the reference's foot contact and scale."""
 from pathlib import Path
+from runpy import run_path
 from hashlib import sha256
 import json
 from PIL import Image
@@ -38,3 +39,5 @@ data['scale'] = scale
 data['sha256'] = {name: sha256((HERE / name).read_bytes()).hexdigest() for name in [data['source'], data['reference']]}
 data['sha256'].update({name: sha256((ROOT / name).read_bytes()).hexdigest() for name in [data['baseAtlas'], data['output']]})
 (HERE / 'generation.json').write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+run_path(str(HERE.parent / 'grenadier-cap-cleanup' / 'prepare.py'), run_name='__main__')

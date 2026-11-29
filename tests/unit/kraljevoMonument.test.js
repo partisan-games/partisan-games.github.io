@@ -58,19 +58,14 @@ test('Milutin loads with its embedded textures and stands on a solid base at the
   assert.equal(catalogObjects[0], preview)
   assert.notEqual(preview.mesh, monument)
 
-  // The unseen trunk of each roadside linden is solid.
-  const { avenue, road } = kraljevo
-  const lindens = scene.children.filter(({ visible, position: { x, z } }) =>
-    visible && z > road.from && z < avenue.to && Math.abs(x) >= avenue.aside[0] && Math.abs(x) <= avenue.aside[1])
-  assert.ok(lindens.length >= 12, `${lindens.length} lindens`)
-  assert.ok(new Set(lindens.map(({ position }) => Math.round(Math.abs(position.x)))).size > 2)
-  for (const linden of lindens) {
-    const { x, z } = linden.position
-    const trunk = [...bodies.keys()].find(mesh => !mesh.visible && mesh.position.x === x && mesh.position.z === z)
-    assert.equal(bodies.get(trunk), 0)
-    const height = new THREE.Box3().setFromObject(linden).getSize(new THREE.Vector3()).y
-    assert.ok(height > 9 && height < 14, `a linden ${height} m tall`)
-  }
+  // The trees strewn over the fields, off the road, each stand on a solid unseen trunk.
+  const trunks = [...bodies.keys()].filter(mesh => !mesh.visible && mesh.geometry?.parameters?.height === 4)
+  const trees = trunks.map(trunk => scene.children.find(child => child.visible && child.position.x === trunk.position.x
+    && child.position.z === trunk.position.z))
+  assert.ok(trees.length >= kraljevo.fields.trees, `${trees.length} trees`)
+  assert.ok(trunks.every(trunk => bodies.get(trunk) === 0 && Math.abs(trunk.position.x) >= kraljevo.fields.aside[0]))
+  assert.ok(trunks.some(({ position }) => Math.abs(position.x) > 30), 'some far out in the fields')
+  assert.ok(trees.every(Boolean), 'each trunk under its tree')
   // the bags of the trench and of the machine-gun nests, beside the road too, give way to the tank
   const bagWalls = [...bodies.keys()].filter(mesh => mesh.name === 'SandbagWall')
   assert.ok(bagWalls.length > 10, `${bagWalls.length} walls of bags`)

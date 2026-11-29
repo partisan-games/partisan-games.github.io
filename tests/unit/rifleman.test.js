@@ -20,9 +20,9 @@ function soldierAlone({ canFire = () => true, kind = sideSoldiers.rifleman } = {
   return { soldier, target, live }
 }
 
-test('a rifleman has the states idle, move, attack, reload and dead, and starts at ease', () => {
+test('a rifleman has the states idle, move, attack and dead, and starts at ease', () => {
   const { soldier } = soldierAlone()
-  assert.deepEqual(soldier.states, ['idle', 'move', 'attack', 'reload', 'dead'])
+  assert.deepEqual(soldier.states, ['idle', 'move', 'attack', 'dead'])
   assert.equal(soldier.state, 'idle')
 })
 
@@ -54,16 +54,18 @@ test('a soldier set to fire hits where he aims as often as he reloads; at ease, 
   live(1)
   assert.equal(soldier.shotsFired, 0, 'at ease')
   soldier.setState('attack')
-  live(rifle.interval * 2 + 1)
-  assert.equal(soldier.shotsFired, 3)
-  assert.equal(target.health.current, 100 - 3 * rifle.damage, 'each bullet takes a little of the plane')
+  live(1)
+  const fired = soldier.shotsFired
+  assert.ok(fired >= 3, `a burst: ${fired} shots`)
   running = false
-  live(rifle.interval * 2)
-  assert.equal(soldier.shotsFired, 3, 'not after the result')
+  // the last bullets of the burst reach the plane
+  live(1)
+  assert.equal(soldier.shotsFired, fired, 'not after the result')
+  assert.equal(target.health.current, 100 - fired * rifle.damage, 'each bullet takes a little of the plane')
   running = true
   soldier.setState('dead')
-  live(rifle.interval * 2)
-  assert.equal(soldier.shotsFired, 3, 'not once dead')
+  live(1)
+  assert.equal(soldier.shotsFired, fired, 'not once dead')
   assert.equal(soldier.alive, false)
 })
 

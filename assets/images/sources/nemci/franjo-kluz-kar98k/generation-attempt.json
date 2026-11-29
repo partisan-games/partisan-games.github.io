@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-29",
+  "actor": "vojnici/strelac",
+  "variant": "kar98k-fallback",
+  "status": "rejected-no-image-created",
+  "tool": "image_gen",
+  "requestId": "75aefbb3-c092-4b26-94b0-163b62f65f57",
+  "moderationStage": "output",
+  "reportedCategories": [
+    "violence",
+    "abuse",
+    "other"
+  ],
+  "prompt": "Repair weapon continuity in this existing side-view pixel-art German infantryman sprite atlas for a historical World War II game. Keep the SAME recognizable adult man, same plain field cap, same gray-green field uniform, tan pouches, black boots, adult proportions, face and exact restrained pixel-art style. The requested fallback is a Kar98k bolt-action RIFLE in EVERY pose, replacing the inconsistent compact MP40 seen in some cells. Give him the same recognizable long brown wooden-stock Kar98k with slender dark steel barrel and receiver, solid shoulder stock, NO protruding long box magazine and NO wire stock, constant physical size and design throughout. Keep his established hand positions wherever compatible with the longer rifle, adjusting only the hands/forearms necessary to hold it naturally. Preserve the existing poses, all body/foot positions, native detail and uniform colors; this is not a character redesign. Preserve EXACTLY the same eight-column by five-row transparent atlas layout, equal 240:228 cell aspect and 4px gutters, with the final four cells of row5 empty. Row1: four level aiming poses followed by four level firing-cycle poses with the original small effects. Row2: the existing four fall poses followed by four quiet upright rest poses carrying the rifle at shoulder. Row3: four walking poses carrying the rifle at shoulder, then four upward-aiming firing-cycle poses with their original effects. Row4: eight consecutive simple BOLT-CYCLING recovery animation poses of this same wooden-stock rifle: firing hand briefly works the receiver/bolt and returns to the firing grip, support hand keeps the rifle steady; NO changing detachable magazine, no different weapon. Row5: four existing brief flinch/recovery poses with the same rifle, then four empty transparent cells. Preserve their original framing, facing RIGHT, cap and clothing in every frame. All rifles including long barrels must fit fully inside their cell with generous transparent margins; no cropped tips or overlap between cells. Keep total grid exactly8x5 and each complete adult standing figure about180+ freshly drawn pixels tall, crisp small clusters, not enlarged blurry or coarse pixels. No background, ground, shadows, labels, grid lines, new emblems, extra people or additional effects. Genuine transparent alpha outside the sprites. Output only the corrected complete atlas.",
+  "references": [
+    "previous-atlas.webp"
+  ],
+  "historicalReference": "docs/references/ww2-yu/nemacke-uniforme/images/commons/heer/pesadija/poljska-uniforma-oni-1943.jpg",
+  "uniform": "Existing plain gray-green German infantry field uniform and cap retained; no new unit identification.",
+  "result": "No image created. Runtime atlas, MP40 configuration, reload clip and catalogue name unchanged. Do not repeat the same rejected request."
+}

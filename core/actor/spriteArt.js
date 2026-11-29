@@ -8,7 +8,7 @@ export default {
     anchor: { x: 124, y: 211 }, bounds: [62, 31, 186, 211], sound: 'rifle.mp3',
     clips: {
       aim: { row: 0, ms: [350, 350, 350, 350], loop: true },
-      attack: { row: 0, frameColumns: [4, 5, 6, 7], ms: [80, 80, 80, 80] },
+      attack: { row: 0, frameColumns: [4, 5, 6, 7], ms: [80, 80, 80, 80], muzzle: { x: 192, y: 91 } },
       dead: { row: 1, ms: [160, 160, 160, 160] },
       idle: { row: 1, frameColumns: [4, 5, 6, 7], ms: [400, 400, 400, 400], loop: true },
       walk: { row: 2, ms: [200, 200, 200, 200], loop: true },

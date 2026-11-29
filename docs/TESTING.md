@@ -11,7 +11,7 @@ Katalog (2026-11-23): prošlo 19 ciljanih testova navigacije, kataloga, pokriven
 | `npx eslint <putanje>` | Ciljana provera bez automatskih ispravki. `npm run lint` koristi `--fix` i može izmeniti kod. |
 | `node --import ./tests/unit/setup/register.js --test <test>` | Ciljana Node provera. |
 | `npm test` | Cela unit serija. |
-| `npm run check` | Importi, literalne putanje resursa, scene kartica i da kartice na početnoj odgovaraju spisku igara u [games.js](../games.js). |
+| `npm run check` | Importi i da modul izvozi uvezena imena, literalne putanje resursa, scene kartica i da kartice na početnoj odgovaraju spisku igara u [games.js](../games.js). |
 | `npm run verify` | Lint sa ispravkama, unit serija, provera projekta i smoke; provera pred svaki commit (vlasnik, 2026-11-26). |
 | `npm run smoke` | Chromium specifikacije iz [tests/smoke](../tests/smoke/); obuhvat se čita iz postojećih fajlova. |
 | `npm run probe -- <adresa> [koraci]` | Jedna igra ili priča, stvarni ulaz, `eval:` i `shot`; alat pokreće i gasi svoj server. `--touch` glumi telefon (tač ekran bez miša), `--size=390x844` njegov ekran. |
@@ -25,7 +25,7 @@ Za browser je potreban instaliran Chromium. Velike serije, buildovi i paralelni 
 
 Teren Ratweeka. [Ciljani test](../tests/unit/ratweekLand.test.js) proverava visine, zajedničku teksturu, neprekinut spoj između segmenata i da ulice koriste prolaze između postojećih kuća. Ravnicu, prilaz Nišu i klisuru uporedili smo u offline prikazu iz ugla prateće kamere.
 
-U Opsadi Kraljeva ciljani test koristi stvarne FBX modele i proverava pet različitih mesta u pratnji, oba četnika, raspored 16 nemačkih branilaca duž proboja i veći domet odbrane. Proba težine u pregledaču vodi se u [IG-34](PLAN.md#ig-34). [Test scene](../tests/unit/kraljevoEscort.test.js) · [Test modela u katalogu](../tests/unit/catalogResources.test.js)
+U Opsadi Kraljeva ciljani test koristi stvarne FBX modele i proverava deset ustanika iza grudobrana, oba četnika, raspored 30 nemačkih branilaca u pet linija, domet po oružju i da grudobran zaustavlja metak. Proba težine u pregledaču vodi se u [IG-34](PLAN.md#ig-34). [Test scene](../tests/unit/kraljevoAssault.test.js) · [Test modela u katalogu](../tests/unit/catalogResources.test.js)
 
 Fiksna brzina pratnje uz jedan prag udaljenosti terala je saborce da često menjaju hod i mirovanje. Proporcionalna brzina i odvojeni pragovi prelaza stabilizuju pratnju. [Test kontrolera](../tests/unit/characterControllers.test.js) proverava sporu, srednju i brzu vožnju i zaustavljanje na 30 i 120 FPS.
 
@@ -68,6 +68,7 @@ Gašenje posle greške (2026-11-24): [regresione provere](../tests/unit/cleanup.
 - Nijedan test ne sme povremeno da pada: nestabilan test se popravlja do uzroka, ne pušta ponovo. Tako izazvan pad uhvatiti ponavljanjem samog testa (npr. 30 puta) i ispisom stanja tek pri padu; potvrda popravke je isto toliko čistih ponavljanja i tri čista `npm run verify`.
 - Pozu 3D lika meriti onako kako je igra crta: posle `update` modela (oružje se u šake namešta posle miksera) i `mesh.updateMatrixWorld(true)`; `Box3` i `getVertexPosition` inače čitaju zastarele kosti i oružje u početnoj pozi (Drvar, 2026-11-29: lažan nalaz da puške ulaze u zemlju).
 - Kad test isprazni scenu, i projektili koji su već u letu moraju da nestanu, inače pogode ono što test posle postavi (Do Trsta, 2026-11-25: meci pratnje ubijali su novi bunker).
+- Tvrdnja ne poredi ceo prikaz, telo ili sliku (`assert.equal(view.flash, undefined)`), nego istinitost ili broj: pri padu Node ispisuje ceo objekat sa slikama, test traje minutima i pada sa `Array buffer allocation failed` umesto sa porukom (2026-11-29, `reinforcementArt`).
 - Na deo koji objekat sam učitava preko `import()` čekati dok ne postoji; `await import` istog modula u testu i jedan `await` ne garantuju redosled, jer testno okruženje razrešava module van glavne niti (Ustanak, 2026-11-25).
 
 ## Smoke test (`tests/smoke/`)

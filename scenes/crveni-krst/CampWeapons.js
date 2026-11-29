@@ -6,9 +6,9 @@ const pickupDistance = 2
 export const takeWeapon = { code: 'KeyF', label: 'F' }
 
 const equipment = {
-  'weapon/rifle.fbx': { pose: 'rifle', attack: .48, reach: 100 },
-  'weapon/luger/model.fbx': { pose: 'pistol', attack: .34, reach: 24 },
-  'weapon/mg-42/lowpoly.fbx': { pose: 'heavy', attack: .24, reach: 100 },
+  'weapon/rifle.fbx': { pose: 'rifle', attack: .48 },
+  'weapon/luger/model.fbx': { pose: 'pistol', attack: .34 },
+  'weapon/mg-42/lowpoly.fbx': { pose: 'heavy', attack: .24 },
   'weapon/flame-gun/model.fbx': { pose: 'heavy', attack: .4, reach: 7, fire: true },
 }
 
@@ -73,7 +73,7 @@ export default class CampWeapons {
   equip(model, sound, firearm) {
     const settings = equipment[model.file]
     this.avatar.equip(model, settings)
-    this.player.reach = settings.reach
+    if (settings.reach) this.player.reach = settings.reach
     this.player.actions.attack = settings.attack
     this.player.arm(firearm && firearmOf(firearm))
     this.playerView.attackSound = this.attackSounds.get(sound)

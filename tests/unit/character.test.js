@@ -118,6 +118,16 @@ test('a blow lands halfway through the swing on the nearest target ahead, not on
   near(walled.strike.to.x, .5)
 })
 
+test('a gun gives its real reach, a machine gun with no known range its assumed one, and no gun keeps the own', () => {
+  const rifleman = new Character({ reach: 10, gun: firearmOf('kar98k') })
+  assert.equal(rifleman.reach, 500)
+  rifleman.arm(firearmOf('mg42'))
+  assert.equal(rifleman.reach, 1000)
+  const flamer = new Character({ reach: 7 })
+  flamer.arm(null)
+  assert.equal(flamer.reach, 7)
+})
+
 test('a gun fires no faster than it allows: a rifle waits its bolt, an automatic bursts and fills its magazine', () => {
   const target = new Character({ x: 1.2, health: 1e9 })
   const rifleman = new Character({ actions: { attack: .5 }, targets: [target], gun: firearmOf('mauserM24') })

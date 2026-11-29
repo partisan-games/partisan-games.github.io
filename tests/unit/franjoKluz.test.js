@@ -395,15 +395,16 @@ test('in NDH markings the plane fools the enemy until half way, then all of it o
   const fires = () => {
     for (const reload of [gun.reload, soldier.weapon.reload]) reload.start(0)
     // the view keeps the plane in it
-    const over = body => {
-      Object.assign(player, { x: body.x, y: 14 })
+    // within the reach of each, as the MP 40's is short
+    const over = (body, y = 14) => {
+      Object.assign(player, { x: body.x, y })
       scene.cameraX = body.x * P - 300
     }
     over(gun)
     scene.update(1 / 30, 0) // the gunners aim
     gun.trainBarrel(10) // and the barrel turns onto the plane
     scene.update(1 / 30, 0)
-    over(soldier)
+    over(soldier, soldier.reach / 2)
     scene.update(1 / 30, 0)
     scene.update(1 / 30, 0)
     return shooters.map(shooter => shooter.shotsFired > 0)

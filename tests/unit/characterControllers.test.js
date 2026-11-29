@@ -4,7 +4,6 @@ import Character from '/core/gameplay/bodies/characters/Character.js'
 import CharacterKeys from '/core/gameplay/controllers/CharacterKeys.js'
 import WalkKeys from '/core/gameplay/controllers/WalkKeys.js'
 import CharacterAI from '/core/gameplay/controllers/CharacterAI.js'
-import Escort, { escort } from '/core/gameplay/controllers/Escort.js'
 import NearestTarget from '/core/gameplay/controllers/NearestTarget.js'
 
 /** Plays `seconds` at 30 frames a second, the controllers deciding before the bodies move, as in a scene. */
@@ -92,50 +91,6 @@ test('a follower walks after its target and stops close to it; a fleer runs away
   assert.ok(fleer.x > 7, 'it runs away from its target')
 })
 
-test('an escort keeps its place beside its leader, the way the leader faces, and stops to shoot the nearest enemy it sees', () => {
-  // the leader faces +z, so ahead is +z and its right is -x
-  const leader = { x: 30, z: 0, yaw: -Math.PI / 2 }
-  const enemies = []
-  const body = new Character({ reach: escort.sight, actions: { attack: .2 }, targets: enemies })
-  const guard = new Escort(body, { leader, enemies, place: { ahead: 4, side: 3 }, random: () => .5 })
-  play(8, [guard], [body])
-  const distance = Math.hypot(27 - body.x, 4 - body.z)
-  assert.ok(distance <= escort.keep + .5, `it keeps to its place ahead and to the right: ${body.x}, ${body.z}`)
-  const far = new Character({ x: body.x + 30, z: 1, health: 1000 }), near = new Character({ x: body.x + 15, health: 1000 })
-  enemies.push(far, near)
-  const { x } = body
-  play(escort.pause[1] * 2, [guard], [body, far, near])
-  assert.ok(Math.abs(body.x - x) < .5, 'it stands to shoot')
-  assert.ok(near.hitsTaken > 0 && far.hitsTaken === 0, 'it shoots the nearest')
-  const hidden = new Escort(new Character({ actions: { attack: .2 } }), { leader, enemies, sees: () => false })
-  assert.equal(hidden.target, null, 'it does not shoot what it cannot see')
-})
-
-test('a tank escort keeps a steady gait as the tank creeps, speeds up and stops', () => {
-  for (const fps of [30, 120]) {
-    const leader = { x: 0, z: 0, yaw: -Math.PI / 2 }
-    const body = new Character({ speed: 3 })
-    const guard = new Escort(body, { leader, enemies: [] })
-    const drive = (speed, check) => {
-      for (let frame = 0; frame < fps * 6; frame++) {
-        leader.z += speed / fps
-        guard.update(1 / fps)
-        body.update(1 / fps)
-        if (frame >= fps * 4) check()
-      }
-    }
-    for (const speed of [.8, 3, 5]) drive(speed, () => {
-      assert.equal(body.state, 'move')
-      assert.equal(body.running, speed > body.speed)
-      assert.ok(Math.abs(body.vz - speed) < .1)
-    })
-    drive(0, () => {
-      assert.equal(body.state, 'idle')
-      assert.ok(Math.abs(body.vz) < .01)
-    })
-  }
-})
-
 test('a fighter turns to the nearest living candidate, and to the next when its target falls', () => {
   const body = new Character()
   const ai = new CharacterAI(body, { random: () => .5 })
@@ -146,30 +101,4 @@ test('a fighter turns to the nearest living candidate, and to the next when its 
   comrade.takeHit(1000)
   pick.update(1 / 30)
   assert.equal(ai.target, tank, 'a fallen target is replaced at once')
-})
-
-test('an escort fights before it follows, holds a while after the fight, and a hit it cannot answer sends it on', () => {
-  const leader = { x: 0, z: 0, yaw: 0 }
-  const enemy = new Character({ x: -10, health: 1000 })
-  const body = new Character({ reach: escort.sight, actions: { attack: .2 }, targets: [enemy] })
-  body.crouched = false
-  const guard = new Escort(body, { leader, enemies: [enemy], random: () => .5 })
-  leader.x = 30
-  play(escort.pause[1] * 2, [guard], [body, enemy])
-  assert.ok(Math.abs(body.x) < .5, `left behind in a fight, it stands its ground: ${body.x}`)
-  assert.ok(enemy.hitsTaken > 0, 'and fires back')
-  assert.equal(body.crouched, true, 'crouched, as it can')
-  enemy.takeHit(1000)
-  play(escort.calm - .5, [guard], [body, enemy])
-  assert.ok(Math.abs(body.x) < .5, 'it holds a while after the fight')
-  play(2, [guard], [body, enemy])
-  assert.ok(body.x > 3, `then it goes after its leader: ${body.x}`)
-  assert.equal(body.crouched, false, 'upright')
-
-  const hitBody = new Character({ actions: { attack: .2 } })
-  const hitGuard = new Escort(hitBody, { leader, enemies: [], random: () => .5 })
-  hitGuard.quiet = 0
-  hitBody.takeHit(1)
-  play(1, [hitGuard], [hitBody])
-  assert.ok(hitBody.x > 1, `hit with no one in sight, it does not wait to be hit again: ${hitBody.x}`)
 })

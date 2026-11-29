@@ -2,7 +2,7 @@ import Body from '../Body.js'
 import Cooldown from '../../Cooldown.js'
 import ProjectilePool from '../projectiles/ProjectilePool.js'
 import Bullet from '../projectiles/Bullet.js'
-import Grenade from '../projectiles/Grenade.js'
+import Grenade, { lob } from '../projectiles/Grenade.js'
 import { stand } from '../ground.js'
 import geometry from '../../reinforcementGeometry.js'
 import { aimError, firearmOf } from '../../Firearm.js'
@@ -50,8 +50,8 @@ const partisanRifle = (role, key = 'mauserM24') => lineRifle('partisan-' + role,
 export const sideSoldiers = {
   skirmisher: { size: { length: 2.2, height: 2, width: .25 }, speed: 1, kneel: { rise: .6, rests: true },
     weapon: { ...sideGun('mauserM24'), bullets: false, waits: true } },
-  rifleman: { size: { length: 1.41, height: 1.83, width: .43 }, health: 10, speed: .97, reloadTime: 1.6,
-    weapon: { ...sideGun('kar98k'), steep, turns: true, above: true, staggered: true, muzzle: { up: { ahead: .26, above: 1.06 } },
+  rifleman: { size: { length: 1.41, height: 1.83, width: .43 }, health: 10, speed: .97,
+    weapon: { ...sideGun('mp40'), steep, turns: true, above: true, staggered: true, muzzle: { level: { ahead: .68, above: .36 }, up: { ahead: .26, above: 1.06 } },
       shots: { straight: { x: 13, y: 1.93 }, up: { x: 6.5, y: 13 } } } },
   courier: { size: { length: 2.21, height: 1.66, width: .43 }, health: 10, speed: .97,
     weapon: { ...sideGun('mauserM24'), steep, turns: true, above: true, staggered: true, muzzle: {
@@ -175,8 +175,7 @@ class Rifle {
     if (this.bullets) {
       const from = soldier.muzzle, aim = soldier.aimPoint
       const pitch = aim ? Math.atan2(aim.y - from.y, Math.abs(aim.x - from.x)) : 0
-      // the farther the aim, the more a shot strays, as the real distance makes it
-      const error = aim ? aimError(Math.hypot(aim.x - from.x, aim.y - from.y) / sideScale) : 0
+      const error = aim ? aimError : 0
       this.bullets.fire(from, soldier.yaw, pitch + (this.random() * 2 - 1) * error, this.gun.speed)
     }
     // an empty magazine takes its time to fill, and he fires again from a full one
@@ -231,11 +230,8 @@ class GrenadeBag {
     this.grenades--
     const { short, ahead, hand, flight, feet } = this.throw
     const reach = short + (ahead - short) * this.strength
-    this.grenade.launch({ x: soldier.x + soldier.forward * hand.ahead, y: hand.up, z: soldier.z + feet }, {
-      x: soldier.forward * (reach - hand.ahead) / flight,
-      y: (this.grenade.gravity * flight * flight / 2 - hand.up) / flight,
-      z: 0,
-    })
+    const from = { x: soldier.x + soldier.forward * hand.ahead, y: hand.up, z: soldier.z + feet }
+    this.grenade.launch(from, lob(from, { x: soldier.x + soldier.forward * reach, y: 0, z: from.z }, flight, this.grenade.gravity))
   }
 
   update(soldier, dt) {
@@ -264,9 +260,10 @@ export default class SideSoldier extends Body {
     /** Whether he stands; one who kneels at rest starts kneeling. */
     this.standing = !kind.kneel?.rests
     this.fellStanding = false
-    /** The point he aims at, and whether his rifle is raised to the sky for it. */
+    /** The point he aims at, whether his rifle is raised to the sky for it, and whether he shows his aim at rest. */
     this.aimPoint = null
     this.raised = false
+    this.aiming = false
     const { weapon } = kind
     this.weapon = !weapon ? null : weapon.grenade ? new GrenadeBag(this, weapon, { onBurst, grenades })
       : new Rifle(this, weapon, { clock, targets, view, bulletLife, random })

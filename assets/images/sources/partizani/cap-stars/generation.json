@@ -1,0 +1,66 @@
+{
+  "date": "2026-11-29",
+  "tool": "image_gen",
+  "source": "generated-star.png",
+  "prompt": "One tiny flat red five-pointed star badge for the cloth cap of a Yugoslav partisan in a 2D pixel-art historical game. This is ONLY an isolated insignia cutout, not a cap or person. Solid saturated scarlet-red fill, clean sharp symmetric five points, one point straight upward, compact classic star silhouette, no outline, no white, no shine, no gradient, no bevel, no shadow, no glow, no text or other shape. Transparent alpha background. Center the star with generous transparent margin. It must remain readable as a tiny red mark when registered onto an existing sprite cap; its local color is a strong clear dark-scarlet red, not orange or pink.",
+  "preparation": "prepare.py",
+  "registration": "marks.json",
+  "status": "prepared-for-owner-review",
+  "description": "Generated red star registered on existing partisan caps; no anatomy, weapons, uniforms, cell sizes, timing or alpha changes.",
+  "untouched": "This shared pass retains the detailed grenadier, runner and LMG badges; rear-view cap front is hidden. Original grenadier uses ../grenadier-cap-cleanup/; flag bearer uses ../bearer-cap-cleanup/.",
+  "outputs": {
+    "game-ready/vojnici/partizanski-strelac-standard.webp": {
+      "sha256": "c381224d644ae88532526c0007af74e82c1e0133c42272b7c45857b197711f7d",
+      "baseSha256": "c381224d644ae88532526c0007af74e82c1e0133c42272b7c45857b197711f7d",
+      "marks": 0,
+      "changedPixels": 0,
+      "alphaUnchanged": true
+    },
+    "game-ready/vojnici/partizanski-strelac-standing.webp": {
+      "sha256": "20582da64ac570a63f2022ef9708314992b0e4e0e14372a155d23e23d9331bab",
+      "baseSha256": "20582da64ac570a63f2022ef9708314992b0e4e0e14372a155d23e23d9331bab",
+      "marks": 0,
+      "changedPixels": 0,
+      "alphaUnchanged": true
+    },
+    "game-ready/vojnici/partisan-loader-sprites.webp": {
+      "sha256": "c7999e8549db8b14aa09d748ff4f0528096abb0f0e880f6ed34ee689d5d583bd",
+      "baseSha256": "6e3fbec801b14228e1aea80294b4a538c3e2eb00d56c6241fac49ed51fe5739e",
+      "marks": 19,
+      "changedPixels": 76,
+      "alphaUnchanged": true
+    },
+    "game-ready/vojnici/partizanski-kurir-sprites.webp": {
+      "sha256": "96c6eb96c3b9a63aca85b09a515b795c99f4ac8d5cbadbec13b01762bdbfc276",
+      "baseSha256": "b4007f11e336e17f753997d26e54ed184cc70f66563bce0f511b9cf4bf39e85f",
+      "marks": 22,
+      "changedPixels": 109,
+      "alphaUnchanged": true
+    },
+    "game-ready/artiljerija/partizanska-posada-sprites.webp": {
+      "sha256": "f22a37affd81fc34a0b01e499c00834e6a307b3c1e15ebafd45947112a0ab56e",
+      "baseSha256": "f2c84ad7cbf6a13c2435bffac1441b01b9403a13debc99da9f26fff9e20c52d5",
+      "marks": 16,
+      "changedPixels": 240,
+      "alphaUnchanged": true
+    },
+    "game-ready/artiljerija/partizanska-posada-reakcije.webp": {
+      "sha256": "1eac822c88cea6cf91ea3dc278d5a03a786accc8baeacfb09fa88f3c849f06e5",
+      "baseSha256": "c0c66a24835b6833eea6fb223dbc54f6aad8e149897dfbb1d66abacf9ed67789",
+      "marks": 8,
+      "changedPixels": 125,
+      "alphaUnchanged": true
+    },
+    "game-ready/artiljerija/minobacac/posada-sprites.webp": {
+      "sha256": "9266ff8ba3c99acaa8ef38acaa7f978559345c8058473a970e1a98ea850b605f",
+      "baseSha256": "2cfc90007d729a68ba11b33a87fe950fba89fdb2999b4affaff15fd3872b97fc",
+      "marks": 8,
+      "changedPixels": 32,
+      "alphaUnchanged": true
+    }
+  },
+  "sourceSha256": "a61854999eae173c698a1fb16f8ad65ef1754e327d878fad753a7a3790a09862",
+  "badgeSha256": "0cd744de91d574190bb85d7a5fa3c6b951967aa908cd7ee82ee33d3695c65ea5",
+  "review": "Courier: 22 manually aligned front-centre dots; six poses omitted. Rifleman atlases retain their original front badges. Loader and mortar crew reviewed with their final obscured-cap poses omitted. Cannon crew unchanged.",
+  "registrationMethod": "Reviewed anatomical front-centre points in marks.json; cap silhouette matching is not used. Hidden or ambiguous front panels are omitted."
+}

@@ -140,7 +140,6 @@ export default class Stage3D extends Scene3D {
     const slope = Math.tan(this.camera.fov * Math.PI / 360)
     if (this.frameBillboard(mesh, slope)) {
       this.controls.update()
-      this.track(block)
       return
     }
     optimizeGeometry(mesh)
@@ -155,7 +154,6 @@ export default class Stage3D extends Scene3D {
     this.controls.target.copy(center)
     this.camera.position.copy(center).addScaledVector(viewDirection, Math.max(this.camera.near * 2, distance))
     this.controls.update()
-    this.track(block)
   }
 
   /**

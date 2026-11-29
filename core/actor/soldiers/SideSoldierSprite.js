@@ -33,7 +33,7 @@ export default class SideSoldierSprite extends BodySprite {
     this.art = art
     this.sheets = [art, ...art.parts ?? []].map(part => new ArtClip(part))
     this.children.push(...this.sheets)
-    const muzzle = art.clips.attack?.muzzle ?? art.clips.crouchAttack?.muzzle
+    const muzzle = this.sheetOf('attack')?.art.clips.attack.muzzle ?? this.sheetOf('crouchAttack')?.art.clips.crouchAttack.muzzle
     if (muzzle) {
       this.flash = new MuzzleFlash(camera ?? { cameraX: 0, cameraY: 0 }, { width: projection.length(muzzle.flash ?? flashWidth) })
       this.children.push(this.flash)
@@ -190,14 +190,18 @@ export default class SideSoldierSprite extends BodySprite {
     return time < lowering ? this.kneeling(body.kind.kneel.rise - lowering + time) : { name: 'crouchDead', time: time - lowering }
   }
 
-  /** Walking or running as far as he goes, or else aiming or at ease. */
+  /** Walking or running as far as he goes, or else aiming, level or with his rifle raised to the sky, or at ease. */
   get movement() {
     const { body, art: { stride } } = this
     if (body.state === 'move' || this.movementSpeed > still) {
       const name = this.pose(this.has('walk') ? 'walk' : 'run')
       return { name, time: stride ? this.walked / stride * this.seconds(name) : this.elapsed }
     }
-    if (['aim', 'attack'].includes(body.state) && this.has('aim')) return { name: 'aim', time: body.stateTime }
+    if (['aim', 'attack'].includes(body.state) || body.aiming) {
+      // raised, he holds the first frame of his raised shot, before its flash
+      if (body.raised && this.has('raisedAttack')) return { name: this.pose('raisedAttack'), time: 0 }
+      if (this.has('aim')) return { name: 'aim', time: body.stateTime }
+    }
     return { name: this.pose('idle'), time: this.elapsed }
   }
 

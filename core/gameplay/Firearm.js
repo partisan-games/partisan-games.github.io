@@ -7,24 +7,35 @@ const reloadSeconds = 3
 /**
  * A gun of `weaponStatistics` by its `key`, from its real values: an automatic fires while its trigger is held at its
  * cyclic rate, any other gun once a pull at its practical rate; it holds its `magazine` of rounds, then takes `reload`
- * seconds to fill, and reaches its effective range in metres times the game's `scale`, or `reach` where no range is
- * known, with its bullet's `speed` at the same scale; one that fires no rounds, as a flamethrower, is null. The damage
+ * seconds to fill, and reaches its effective range in metres, or the `assumedRange` its record gives in place of an unknown one, times the game's `scale`, or
+ * `reach` where neither is known, with its bullet's `speed` at the same scale; one that fires no rounds, as a flamethrower, is null. The damage
  * of a hit is the game's own.
  */
 export function firearmOf(key, { scale = 1, reach } = {}) {
-  const { type, rounds, rate, practicalRate, range, velocity } = weaponStatistics[key]
+  const { type, rounds, rate, practicalRate, range, assumedRange, velocity } = weaponStatistics[key]
+  const metres = range?.[1] ?? assumedRange
   const automatic = automaticTypes.includes(type)
   const perMinute = automatic || !practicalRate ? rate && (rate[0] + rate[1]) / 2 : practicalRate
   if (!perMinute) return null
   return { automatic, repeat: 60 / perMinute, magazine: parseInt(rounds), reload: reloadSeconds,
-    reach: range ? range[1] * scale : reach, speed: velocity * scale }
+    reach: metres ? metres * scale : reach, speed: velocity * scale }
 }
 
 /**
- * How far off, in radians either way, a soldier's shot may go at a target `distance` real metres away, as a rifleman's
- * under fire: within some 50 m he mostly hits a man, at 200 m rarely and beyond hardly ever, though his gun reaches.
+ * How far off, in radians either way, a soldier's shot may go in battle, at any distance: some 1°, so he hits a man at
+ * 30 m about every other shot, at 100 m one in 14 and at 200 m one in 50. These are the hits of riflemen at the butts
+ * (Hitchman, ORO-T-160, 1952) cut to the seventh to tenth that small arms achieved under fire in over 100 battles
+ * (Rowland, RUSI Journal 1986; owner, 2026-11-29).
  */
-export const aimError = distance => .0011 * Math.sqrt(distance)
+export const aimError = Math.PI / 180
+
+/** Turns `body` to fire from `from` at `target`, its yaw and pitch each off by up to `aimError`, as `random` picks. */
+export function aimAt(body, from, target, random = Math.random) {
+  const dx = target.x - from.x, dy = target.y - from.y, dz = target.z - from.z
+  const off = () => (random() * 2 - 1) * aimError
+  body.yaw = Math.atan2(-dz, dx) + off()
+  body.pitch = Math.atan2(dy, Math.hypot(dx, dz)) + off()
+}
 
 /**
  * A gun in a shooter's hands, of the kind `firearmOf` gives: it fires when its trigger is pulled, a rifle once a pull,

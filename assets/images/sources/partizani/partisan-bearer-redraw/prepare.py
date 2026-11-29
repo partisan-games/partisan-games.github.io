@@ -1,5 +1,6 @@
 """Pack the approved partisan drawings without shrinking the walking poses."""
 from pathlib import Path
+from runpy import run_path
 from PIL import Image
 
 SOURCE = Path(__file__).resolve().parent
@@ -32,3 +33,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+    run_path(str(SOURCE.parent / 'bearer-cap-cleanup' / 'prepare.py'), run_name='__main__')

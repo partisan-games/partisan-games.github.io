@@ -3758,7 +3758,6 @@
     {
      "name": "weapon",
      "files": [
-      ["bomb.fbx",0.0],
       ["kasikara.fbx",0.0],
       ["rifle.fbx",0.0]
      ],
@@ -3767,6 +3766,13 @@
        "name": "axe-lowpoly",
        "files": [
         ["model.fbx",0.1]
+       ],
+       "folders": []
+      },
+      {
+       "name": "bren",
+       "files": [
+        ["model.glb",0.2]
        ],
        "folders": []
       },
@@ -3836,6 +3842,20 @@
        "name": "rifle-berthier",
        "files": [
         ["model.fbx",0.1]
+       ],
+       "folders": []
+      },
+      {
+       "name": "sten",
+       "files": [
+        ["model.glb",0.2]
+       ],
+       "folders": []
+      },
+      {
+       "name": "stick-grenade",
+       "files": [
+        ["model.glb",0.1]
        ],
        "folders": []
       }

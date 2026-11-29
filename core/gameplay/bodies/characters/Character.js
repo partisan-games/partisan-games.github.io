@@ -57,7 +57,8 @@ const states = {
  * Given `crouch` (`true` or its own measures), it can crouch: it has `crouched`, and its height follows it, or its
  * `crouchProgress` from 0 standing to 1 crouched while a posture change plays.
  *
- * Given a `gun`, a kind of `firearmOf`, its blows are shots no faster than the gun allows: after a shot it attacks
+ * Given a `gun`, a kind of `firearmOf`, its blows are shots that reach as far as the gun and come no faster than it
+ * allows: after a shot it attacks
  * again only once its gun is ready, an automatic fires again each `repeat` seconds while its swing lasts, and an empty
  * magazine takes the gun's `reload` seconds to fill; rounds never run out.
  *
@@ -276,9 +277,13 @@ export default class Character extends Body {
     target?.takeHit(damageAt({ distance, reach: this.reach, range: this.damage, roll: this.roll }), this)
   }
 
-  /** Takes up a `gun` of `firearmOf` loaded and ready, or none for blows of its own; `gun` is its kind and state. */
+  /**
+   * Takes up a `gun` of `firearmOf` loaded and ready, and its reach, or none for blows of its own and keeps its reach;
+   * `gun` is its kind and state.
+   */
   arm(gun) {
     this.gun = gun && { ...gun, rounds: gun.magazine, wait: 0 }
+    if (gun?.reach) this.reach = gun.reach
   }
 
   /** After a shot its gun waits for the next round, or fills its emptied magazine. */

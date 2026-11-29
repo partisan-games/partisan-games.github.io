@@ -1,5 +1,6 @@
 """Prepare the approved original's action drawings without changing physics or Bombas2."""
 from pathlib import Path
+from runpy import run_path
 from hashlib import sha256
 import json
 import numpy as np
@@ -65,3 +66,6 @@ data['sha256'] = {p: sha256((ROOT / p).read_bytes()).hexdigest() for p in (data[
 data['sha256'][data['source']] = sha256((HERE / data['source']).read_bytes()).hexdigest()
 (HERE / 'generation.json').write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
 print('Prepared', atlas.size, output.name)
+
+# Keep the owner-requested unmarked profile cap when the action atlas is rebuilt.
+run_path(str(HERE.parent / 'grenadier-cap-cleanup' / 'prepare.py'), run_name='__main__')

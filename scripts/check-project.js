@@ -5,7 +5,7 @@ import { dirname, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const sourceDirs = ['core', 'core3d', 'scenes', 'ui', 'pages']
+const sourceDirs = ['core', 'core3d', 'scenes', 'ui', 'pages', 'catalog']
 const assetExtensions = 'png|jpe?g|gif|webp|svg|fbx|glb|gltf|obj|mtl|dae|md2|mp3|ogg|wav|m4a|bvh|ttf|otf|woff2?'
 
 const problems = []
@@ -56,6 +56,49 @@ for (const file of sourceFiles)
     for (const [, literal] of text.matchAll(assetPattern))
       if (literal.includes('/') && !assetExists(literal)) report(file, i + 1, `asset not found "${literal}"`)
   })
+
+/**
+ * The names a module exports, and whether it has a default; one that passes on all of another's (`export *`) is
+ * taken to export anything.
+ */
+const exportsOf = new Map()
+function exportNames(file) {
+  if (exportsOf.has(file)) return exportsOf.get(file)
+  const text = readFileSync(file, 'utf8')
+  const names = new Set()
+  for (const [, name] of text.matchAll(/^export\s+(?:async\s+)?(?:const|let|var|function\*?|class)\s+([\w$]+)/gm)) names.add(name)
+  for (const [, list] of text.matchAll(/^export\s*\{([^}]*)\}/gm))
+    for (const part of list.split(',')) {
+      const name = part.trim().split(/\s+as\s+/).pop()
+      if (name) names.add(name)
+    }
+  // names bound together by destructuring, as `export const { a, b } = ...`
+  for (const [, list] of text.matchAll(/^export\s+const\s*\{([^}]*)\}/gm))
+    for (const part of list.split(',')) names.add(part.trim().split(/\s*:\s*/).pop().split('=')[0].trim())
+  const found = { names, default: /^export\s+default\b/m.test(text) || names.has('default'), all: /^export\s*\*\s*from/m.test(text) }
+  exportsOf.set(file, found)
+  return found
+}
+
+// a default or named import that its module does not export, which only the browser would report, and only when
+// the page is opened
+const bindingPattern = /^\s*import\s+([\w$]+)?\s*,?\s*(?:\{([^}]*)\})?\s*from\s*['"]([^'"]+)['"]/gm
+for (const file of sourceFiles.filter(file => file.endsWith('.js'))) {
+  const text = readFileSync(file, 'utf8')
+  for (const match of text.matchAll(bindingPattern)) {
+    const [, defaultName, list, specifier] = match
+    const target = resolveImport(specifier, file)
+    if (!target || !existsSync(target) || !target.endsWith('.js') || target.includes(`${sep}libs${sep}`)) continue
+    const line = text.slice(0, match.index).split('\n').length
+    const exported = exportNames(target)
+    if (exported.all) continue
+    if (defaultName && !exported.default) report(file, line, `"${specifier}" has no default export`)
+    for (const part of (list ?? '').split(',')) {
+      const name = part.trim().split(/\s+as\s+/)[0]
+      if (name && !exported.names.has(name)) report(file, line, `"${specifier}" does not export "${name}"`)
+    }
+  }
+}
 
 const scenes = readdirSync(join(root, 'scenes')).filter(name => existsSync(join(root, 'scenes', name, 'Main.js')))
 const menuPaths = new Set()

@@ -5,6 +5,7 @@ import ActorAtlas from '../ActorAtlas.js'
 import { actorArt } from '../reinforcementArt.js'
 import MuzzleFlash from '../effects/MuzzleFlash.js'
 import DamageSmoke from '../effects/DamageSmoke.js'
+import { damageVisible } from '../wreckView.js'
 
 /**
  * The prepared atlas of each kind, the way its front points (1 right, -1 left), and the
@@ -52,7 +53,7 @@ export default class GunCarrierSprite extends BodySprite {
   render(ctx) {
     if (!this.shown) return
     const moving = Math.abs(this.body.vx) > .025
-    const damaged = this.body.health.current < this.body.health.maximum / 2
+    const damaged = damageVisible(this)
     const clip = this.body.dead ? 'dead' : damaged ? 'damaged' : this.sinceShot < .4 ? 'attack' : moving ? 'drive' : 'idle'
     const time = this.body.state === 'wreck' ? this.sheet.seconds('dead')
       : clip === 'attack' ? this.sinceShot : moving || clip === 'idle' ? this.elapsed : 0

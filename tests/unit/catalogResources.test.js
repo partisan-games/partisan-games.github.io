@@ -483,7 +483,8 @@ test('switching Koča variants keeps him in the same scene and pose', async t =>
   const objects = []
   const stage = { add: (...items) => objects.push(...items), session: { scope: { add() {} } } }
   const body = await story.create(stage, 1, findStory([kind], address).look.value)
-  const [, view] = objects
+  // his grenades are on the stage before him
+  const view = objects.find(object => object.body === body)
   const skin = view.mesh.getObjectByProperty('isSkinnedMesh', true)
   assert.match(skin.material.find(({ name }) => name === '_1___Default').map.name, /\/sutjeska-pixel-art\/uniform\.webp$/)
   const originalGeometry = skin.geometry
@@ -536,7 +537,7 @@ test('switching Koča variants keeps him in the same scene and pose', async t =>
 
   stage.setLook(original.value)
   assert.equal(skin.geometry, originalGeometry)
-  assert.equal(objects[0], body)
+  assert.ok(objects.includes(body))
   assert.deepEqual(objects, before)
   assert.deepEqual(view.mesh.position.toArray(), [2, 0, 1])
   assert.equal(view.actions.idle.time, .18)
@@ -775,11 +776,21 @@ test('the German rifleman switches texture on his existing animated catalogue mo
   const story = ww2.find(({ id }) => id === 'nemacki-vojnik-3d')
   const [original, pixelArt] = story.looks
   assert.deepEqual(story.looks.map(({ id }) => id), ['original', 'pixel-art'])
+  // and the model of his grenade
+  t.mock.method(THREE.ImageBitmapLoader.prototype, 'load', (_url, onLoad) => {
+    queueMicrotask(() => onLoad({ width: 4, height: 4 }))
+    return {}
+  })
+  t.mock.method(GLTFLoader.prototype, 'loadAsync', async url => {
+    const bytes = await readFile('.' + decodeURI(url))
+    return new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
+  })
   const objects = []
   const cleanups = []
   const stage = { add: (...items) => objects.push(...items), session: { scope: { add: cleanup => cleanups.push(cleanup) } } }
-  await story.create(stage, 1, original.value)
-  const [, view] = objects
+  const body = await story.create(stage, 1, original.value)
+  // his grenades are on the stage before him
+  const view = objects.find(object => object.body === body)
   const skin = view.mesh.getObjectByProperty('isSkinnedMesh', true)
   const { geometry, skeleton, material } = skin
   const { actions } = view

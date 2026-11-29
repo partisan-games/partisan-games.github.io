@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-29",
+  "actor": "vojnici/strelac",
+  "status": "rejected-no-image-created",
+  "tool": "image_gen",
+  "requestId": "a329aff5-08f2-4aa5-bc6d-fd0610d61eb4",
+  "moderationStage": "output",
+  "reportedCategories": [
+    "abuse",
+    "violence",
+    "other"
+  ],
+  "prompt": "Edit the supplied pixel-art sprite poses for a historical World War II game. The first reference is exactly 4 columns x 3 rows of the SAME existing ordinary adult German soldier facing RIGHT. The second reference shows his accepted compact MP40 submachine gun held horizontally: keep that same dark metal compact receiver, straight box magazine and wire stock consistently. Preserve this exact person's face, small field cap, muted plain gray-green uniform, light tan ammunition pouches, black boots, lean adult proportions, selective dark outlines and restrained original pixel-art style. This is an equipment-continuity correction, not a character redesign. In ROW 1 (four quiet idle poses) and ROW 2 (four successive walking poses), replace the incorrect long rifle sticking up behind his shoulder with the compact MP40 hanging from its shoulder sling IN FRONT across his chest, muzzle safely downward; his right hand rests naturally on the carried weapon. No long rifle behind his back remains. Keep the original four walking leg poses and each pose's fixed foot baseline. In ROW 3, keep the four existing upward-aiming action poses and effects, but the weapon must unmistakably be the SAME compact MP40 as the second reference, same physical length relative to his head in all frames, rather than a long rifle. Preserve the flash and little smoke only in the second and third poses of row 3 respectively. Maintain all original pose centers, same figure size, head shapes, palette, exact equal 4x3 grid, cell aspect 240:228, fully transparent background and generous transparent space. Draw clean crisp deliberate pixels at native sprite resolution, no blurry upscaling, no new emblems or text, no added figures, no background, no ground shadow. All weapons, legs and effects must remain completely inside their own cell. Output the corrected 12-pose sheet only.",
+  "references": [
+    "reference-poses.png",
+    "weapon-reference.png"
+  ],
+  "note": "Existing runtime atlas unchanged. No retry of this request."
+}

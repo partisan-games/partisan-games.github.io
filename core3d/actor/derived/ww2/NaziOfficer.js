@@ -17,4 +17,4 @@ const meshModel = { file: 'nazi-officer.fbx', prefix: 'character/soldier/', anim
 export const models = [meshModel, luger]
 
 /** How it looks, sounds and acts, for a character made of a body and its model. */
-export const description = { firearm: 'luger', uniform: blackSS, model: meshModel, animDict, rightHandWeapon: luger, attackSound: 'rifle.mp3', body: { speed: 1.9, reach: 10 } }
+export const description = { firearm: 'luger', uniform: blackSS, model: meshModel, animDict, rightHandWeapon: luger, attackSound: 'rifle.mp3', body: { speed: 1.9 } }

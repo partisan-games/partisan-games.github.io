@@ -37,3 +37,15 @@ test('a keyboard removes every document and window listener it added', t => {
   new Input({ useKeyboard: true, useJoystick: false }).end()
   assert.equal(active.size, 0)
 })
+
+test('an arrow on the screen looks pressed while its key is held on the keyboard', t => {
+  const input = new Input({ useKeyboard: true, useJoystick: true })
+  t.after(() => input.end())
+  const up = document.querySelectorAll('.joystick-btn')[0]
+  const key = type => document.dispatchEvent(new KeyboardEvent(type, { code: 'ArrowUp', bubbles: true }))
+
+  key('keydown')
+  assert.ok(up.classList.contains('held'))
+  key('keyup')
+  assert.ok(!up.classList.contains('held'))
+})

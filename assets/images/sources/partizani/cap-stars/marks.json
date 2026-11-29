@@ -1,0 +1,1000 @@
+[
+  {
+    "name": "strelac",
+    "src": "game-ready/vojnici/partizanski-strelac-standard.webp",
+    "cell": [
+      256,
+      224
+    ],
+    "gutter": 4,
+    "backup": "originals/partizanski-strelac-standard.webp",
+    "baseSha256": "c381224d644ae88532526c0007af74e82c1e0133c42272b7c45857b197711f7d",
+    "marks": [],
+    "skipReason": "Keep the original front-cap red badges. Added side-panel marks removed during the stricter perspective review."
+  },
+  {
+    "name": "strelac part 0",
+    "src": "game-ready/vojnici/partizanski-strelac-standing.webp",
+    "cell": [
+      256,
+      224
+    ],
+    "gutter": 4,
+    "backup": "originals/partizanski-strelac-standing.webp",
+    "baseSha256": "20582da64ac570a63f2022ef9708314992b0e4e0e14372a155d23e23d9331bab",
+    "marks": [],
+    "skipReason": "Keep the original front-cap red badges. Added side-panel marks removed during the stricter perspective review."
+  },
+  {
+    "name": "loader",
+    "src": "game-ready/vojnici/partisan-loader-sprites.webp",
+    "cell": [
+      160,
+      144
+    ],
+    "gutter": 0,
+    "backup": "originals/partisan-loader-sprites.webp",
+    "baseSha256": "6e3fbec801b14228e1aea80294b4a538c3e2eb00d56c6241fac49ed51fe5739e",
+    "marks": [
+      {
+        "cell": [
+          0,
+          0
+        ],
+        "at": [
+          84,
+          64
+        ],
+        "size": 2,
+        "angle": 0
+      },
+      {
+        "cell": [
+          0,
+          1
+        ],
+        "at": [
+          244,
+          64
+        ],
+        "size": 2,
+        "angle": 0
+      },
+      {
+        "cell": [
+          0,
+          2
+        ],
+        "at": [
+          404,
+          64
+        ],
+        "size": 2,
+        "angle": 0
+      },
+      {
+        "cell": [
+          0,
+          3
+        ],
+        "at": [
+          564,
+          64
+        ],
+        "size": 2,
+        "angle": 0
+      },
+      {
+        "cell": [
+          1,
+          0
+        ],
+        "at": [
+          89,
+          206
+        ],
+        "size": 2,
+        "angle": 0
+      },
+      {
+        "cell": [
+          1,
+          1
+        ],
+        "at": [
+          249,
+          206
+        ],
+        "size": 2,
+        "angle": 0
+      },
+      {
+        "cell": [
+          1,
+          2
+        ],
+        "at": [
+          409,
+          206
+        ],
+        "size": 2,
+        "angle": 0
+      },
+      {
+        "cell": [
+          1,
+          3
+        ],
+        "at": [
+          569,
+          206
+        ],
+        "size": 2,
+        "angle": 0
+      },
+      {
+        "cell": [
+          3,
+          0
+        ],
+        "at": [
+          84,
+          494
+        ],
+        "size": 2,
+        "angle": 0
+      },
+      {
+        "cell": [
+          3,
+          1
+        ],
+        "at": [
+          227,
+          490
+        ],
+        "size": 2,
+        "angle": 30
+      },
+      {
+        "cell": [
+          3,
+          2
+        ],
+        "at": [
+          411,
+          505
+        ],
+        "size": 2,
+        "angle": -15
+      },
+      {
+        "cell": [
+          3,
+          3
+        ],
+        "at": [
+          567,
+          496
+        ],
+        "size": 2,
+        "angle": 0
+      },
+      {
+        "cell": [
+          4,
+          0
+        ],
+        "at": [
+          84,
+          638
+        ],
+        "size": 2,
+        "angle": 0
+      },
+      {
+        "cell": [
+          4,
+          1
+        ],
+        "at": [
+          217,
+          641
+        ],
+        "size": 2,
+        "angle": 30
+      },
+      {
+        "cell": [
+          4,
+          2
+        ],
+        "at": [
+          396,
+          672
+        ],
+        "size": 2,
+        "angle": -30
+      },
+      {
+        "cell": [
+          5,
+          0
+        ],
+        "at": [
+          82,
+          802
+        ],
+        "size": 2,
+        "angle": -15
+      },
+      {
+        "cell": [
+          5,
+          1
+        ],
+        "at": [
+          232,
+          780
+        ],
+        "size": 2,
+        "angle": 0
+      },
+      {
+        "cell": [
+          5,
+          2
+        ],
+        "at": [
+          396,
+          797
+        ],
+        "size": 2,
+        "angle": -15
+      },
+      {
+        "cell": [
+          5,
+          3
+        ],
+        "at": [
+          552,
+          795
+        ],
+        "size": 2,
+        "angle": -15
+      }
+    ]
+  },
+  {
+    "name": "kurir",
+    "src": "game-ready/vojnici/partizanski-kurir-sprites.webp",
+    "cell": [
+      288,
+      256
+    ],
+    "gutter": 4,
+    "backup": "../courier-idle/registered-base.webp",
+    "baseSha256": "b4007f11e336e17f753997d26e54ed184cc70f66563bce0f511b9cf4bf39e85f",
+    "marks": [
+      {
+        "cell": [
+          0,
+          0
+        ],
+        "at": [
+          154,
+          108
+        ],
+        "size": 2,
+        "angle": 0,
+        "review": "manual front-centre above brim; narrow red dot, not a side-panel star"
+      },
+      {
+        "cell": [
+          0,
+          1
+        ],
+        "at": [
+          449,
+          108
+        ],
+        "size": 2,
+        "angle": 0,
+        "review": "manual front-centre above brim; narrow red dot, not a side-panel star"
+      },
+      {
+        "cell": [
+          0,
+          2
+        ],
+        "at": [
+          746,
+          108
+        ],
+        "size": 2,
+        "angle": 0,
+        "review": "manual front-centre above brim; narrow red dot, not a side-panel star"
+      },
+      {
+        "cell": [
+          0,
+          3
+        ],
+        "at": [
+          1042,
+          108
+        ],
+        "size": 2,
+        "angle": 0,
+        "review": "manual front-centre above brim; narrow red dot, not a side-panel star"
+      },
+      {
+        "cell": [
+          1,
+          0
+        ],
+        "at": [
+          154,
+          375
+        ],
+        "size": 2,
+        "angle": 0,
+        "review": "manual front-centre above brim; narrow red dot, not a side-panel star"
+      },
+      {
+        "cell": [
+          1,
+          1
+        ],
+        "at": [
+          449,
+          372
+        ],
+        "size": 2,
+        "angle": 0,
+        "review": "manual front-centre above brim; narrow red dot, not a side-panel star"
+      },
+      {
+        "cell": [
+          1,
+          2
+        ],
+        "at": [
+          745,
+          365
+        ],
+        "size": 2,
+        "angle": 0,
+        "review": "manual front-centre above brim; narrow red dot, not a side-panel star"
+      },
+      {
+        "cell": [
+          1,
+          3
+        ],
+        "at": [
+          1042,
+          377
+        ],
+        "size": 2,
+        "angle": 0,
+        "review": "manual front-centre above brim; narrow red dot, not a side-panel star"
+      },
+      {
+        "cell": [
+          4,
+          0
+        ],
+        "at": [
+          150,
+          1123
+        ],
+        "size": 2,
+        "angle": 0,
+        "review": "manual front-centre above brim; narrow red dot, not a side-panel star"
+      },
+      {
+        "cell": [
+          4,
+          1
+        ],
+        "at": [
+          447,
+          1120
+        ],
+        "size": 2,
+        "angle": 0,
+        "review": "manual front-centre above brim; narrow red dot, not a side-panel star"
+      },
+      {
+        "cell": [
+          4,
+          2
+        ],
+        "at": [
+          747,
+          1123
+        ],
+        "size": 2,
+        "angle": 0,
+        "review": "manual front-centre above brim; narrow red dot, not a side-panel star"
+      },
+      {
+        "cell": [
+          4,
+          3
+        ],
+        "at": [
+          1044,
+          1120
+        ],
+        "size": 2,
+        "angle": 0,
+        "review": "manual front-centre above brim; narrow red dot, not a side-panel star"
+      },
+      {
+        "cell": [
+          5,
+          0
+        ],
+        "at": [
+          144,
+          1422
+        ],
+        "size": 2,
+        "angle": 0,
+        "review": "manual front-centre above brim; narrow red dot, not a side-panel star"
+      },
+      {
+        "cell": [
+          5,
+          2
+        ],
+        "at": [
+          728,
+          1418
+        ],
+        "size": 2,
+        "angle": 0,
+        "review": "manual front-centre above brim; narrow red dot, not a side-panel star"
+      },
+      {
+        "cell": [
+          5,
+          3
+        ],
+        "at": [
+          1027,
+          1424
+        ],
+        "size": 2,
+        "angle": 0,
+        "review": "manual front-centre above brim; narrow red dot, not a side-panel star"
+      },
+      {
+        "cell": [
+          6,
+          0
+        ],
+        "at": [
+          151,
+          1693
+        ],
+        "size": 2,
+        "angle": 0,
+        "review": "manual front-centre above brim; narrow red dot, not a side-panel star"
+      },
+      {
+        "cell": [
+          6,
+          2
+        ],
+        "at": [
+          745,
+          1696
+        ],
+        "size": 2,
+        "angle": 0,
+        "review": "manual front-centre above brim; narrow red dot, not a side-panel star"
+      },
+      {
+        "cell": [
+          6,
+          3
+        ],
+        "at": [
+          1041,
+          1694
+        ],
+        "size": 2,
+        "angle": 0,
+        "review": "manual front-centre above brim; narrow red dot, not a side-panel star"
+      },
+      {
+        "cell": [
+          3,
+          0
+        ],
+        "at": [
+          147,
+          860
+        ],
+        "size": 5,
+        "angle": 0,
+        "badge": "../bearer-cap-cleanup/star.png",
+        "review": "Fixed front-panel centre in all four newly drawn idle poses; five-point authored star."
+      },
+      {
+        "cell": [
+          3,
+          1
+        ],
+        "at": [
+          443,
+          860
+        ],
+        "size": 5,
+        "angle": 0,
+        "badge": "../bearer-cap-cleanup/star.png",
+        "review": "Fixed front-panel centre in all four newly drawn idle poses; five-point authored star."
+      },
+      {
+        "cell": [
+          3,
+          2
+        ],
+        "at": [
+          739,
+          860
+        ],
+        "size": 5,
+        "angle": 0,
+        "badge": "../bearer-cap-cleanup/star.png",
+        "review": "Fixed front-panel centre in all four newly drawn idle poses; five-point authored star."
+      },
+      {
+        "cell": [
+          3,
+          3
+        ],
+        "at": [
+          1035,
+          860
+        ],
+        "size": 5,
+        "angle": 0,
+        "badge": "../bearer-cap-cleanup/star.png",
+        "review": "Fixed front-panel centre in all four newly drawn idle poses; five-point authored star."
+      }
+    ],
+    "review": "New four-pose quiet idle with fixed head/cap placement and a small sharp star; other action placements retained."
+  },
+  {
+    "name": "posada-topa",
+    "src": "game-ready/artiljerija/partizanska-posada-sprites.webp",
+    "cell": [
+      315.75,
+      311.5
+    ],
+    "gutter": 0,
+    "backup": "originals/partizanska-posada-sprites.webp",
+    "baseSha256": "f2c84ad7cbf6a13c2435bffac1441b01b9403a13debc99da9f26fff9e20c52d5",
+    "marks": [
+      {
+        "cell": [
+          0,
+          0
+        ],
+        "at": [
+          184,
+          31
+        ],
+        "size": 7,
+        "angle": 0
+      },
+      {
+        "cell": [
+          0,
+          1
+        ],
+        "at": [
+          500,
+          31
+        ],
+        "size": 7,
+        "angle": 0
+      },
+      {
+        "cell": [
+          0,
+          2
+        ],
+        "at": [
+          816,
+          31
+        ],
+        "size": 7,
+        "angle": 0
+      },
+      {
+        "cell": [
+          0,
+          3
+        ],
+        "at": [
+          1132,
+          31
+        ],
+        "size": 7,
+        "angle": 0
+      },
+      {
+        "cell": [
+          1,
+          0
+        ],
+        "at": [
+          185,
+          344
+        ],
+        "size": 7,
+        "angle": 0
+      },
+      {
+        "cell": [
+          1,
+          1
+        ],
+        "at": [
+          502,
+          344
+        ],
+        "size": 7,
+        "angle": 0
+      },
+      {
+        "cell": [
+          1,
+          2
+        ],
+        "at": [
+          819,
+          345
+        ],
+        "size": 7,
+        "angle": 0
+      },
+      {
+        "cell": [
+          1,
+          3
+        ],
+        "at": [
+          1136,
+          345
+        ],
+        "size": 7,
+        "angle": 0
+      },
+      {
+        "cell": [
+          2,
+          0
+        ],
+        "at": [
+          190,
+          661
+        ],
+        "size": 7,
+        "angle": 0
+      },
+      {
+        "cell": [
+          2,
+          1
+        ],
+        "at": [
+          504,
+          669
+        ],
+        "size": 7,
+        "angle": 0,
+        "review": "manually aligned on cap; automatic match was on cheek or shoulder"
+      },
+      {
+        "cell": [
+          2,
+          2
+        ],
+        "at": [
+          820,
+          666
+        ],
+        "size": 7,
+        "angle": 0,
+        "review": "manually aligned on cap; automatic match was on cheek or shoulder"
+      },
+      {
+        "cell": [
+          2,
+          3
+        ],
+        "at": [
+          1138,
+          664
+        ],
+        "size": 7,
+        "angle": 0
+      },
+      {
+        "cell": [
+          3,
+          0
+        ],
+        "at": [
+          188,
+          976
+        ],
+        "size": 7,
+        "angle": 0
+      },
+      {
+        "cell": [
+          3,
+          1
+        ],
+        "at": [
+          503,
+          974
+        ],
+        "size": 7,
+        "angle": 0
+      },
+      {
+        "cell": [
+          3,
+          2
+        ],
+        "at": [
+          818,
+          973
+        ],
+        "size": 7,
+        "angle": 0
+      },
+      {
+        "cell": [
+          3,
+          3
+        ],
+        "at": [
+          1135,
+          973
+        ],
+        "size": 7,
+        "angle": 0
+      }
+    ]
+  },
+  {
+    "name": "posada-topa-reakcije",
+    "src": "game-ready/artiljerija/partizanska-posada-reakcije.webp",
+    "cell": [
+      512,
+      336
+    ],
+    "gutter": 4,
+    "backup": "originals/partizanska-posada-reakcije.webp",
+    "baseSha256": "c0c66a24835b6833eea6fb223dbc54f6aad8e149897dfbb1d66abacf9ed67789",
+    "marks": [
+      {
+        "cell": [
+          0,
+          0
+        ],
+        "at": [
+          290,
+          52
+        ],
+        "size": 7,
+        "angle": 0
+      },
+      {
+        "cell": [
+          0,
+          1
+        ],
+        "at": [
+          778,
+          51
+        ],
+        "size": 7,
+        "angle": 15,
+        "review": "manually aligned on cap; automatic match was on cheek or shoulder"
+      },
+      {
+        "cell": [
+          0,
+          2
+        ],
+        "at": [
+          1346,
+          76
+        ],
+        "size": 7,
+        "angle": -15
+      },
+      {
+        "cell": [
+          0,
+          3
+        ],
+        "at": [
+          1849,
+          52
+        ],
+        "size": 7,
+        "angle": 0
+      },
+      {
+        "cell": [
+          1,
+          0
+        ],
+        "at": [
+          312,
+          417
+        ],
+        "size": 7,
+        "angle": -15
+      },
+      {
+        "cell": [
+          1,
+          1
+        ],
+        "at": [
+          804,
+          438
+        ],
+        "size": 7,
+        "angle": -15
+      },
+      {
+        "cell": [
+          1,
+          2
+        ],
+        "at": [
+          1307,
+          489
+        ],
+        "size": 7,
+        "angle": -15
+      },
+      {
+        "cell": [
+          1,
+          3
+        ],
+        "at": [
+          1963,
+          605
+        ],
+        "size": 7,
+        "angle": -90,
+        "review": "manually aligned on cap; automatic match was on cheek or shoulder"
+      }
+    ]
+  },
+  {
+    "name": "minobacac",
+    "src": "game-ready/artiljerija/minobacac/posada-sprites.webp",
+    "cell": [
+      240,
+      212
+    ],
+    "gutter": 4,
+    "backup": "originals/posada-sprites.webp",
+    "baseSha256": "2cfc90007d729a68ba11b33a87fe950fba89fdb2999b4affaff15fd3872b97fc",
+    "marks": [
+      {
+        "cell": [
+          0,
+          3
+        ],
+        "at": [
+          874,
+          30
+        ],
+        "size": 3,
+        "angle": 0
+      },
+      {
+        "cell": [
+          0,
+          4
+        ],
+        "at": [
+          1145,
+          40
+        ],
+        "size": 3,
+        "angle": 0
+      },
+      {
+        "cell": [
+          0,
+          5
+        ],
+        "at": [
+          1382,
+          82
+        ],
+        "size": 3,
+        "angle": 0
+      },
+      {
+        "cell": [
+          2,
+          0
+        ],
+        "at": [
+          128,
+          534
+        ],
+        "size": 3,
+        "angle": 0
+      },
+      {
+        "cell": [
+          2,
+          1
+        ],
+        "at": [
+          387,
+          543
+        ],
+        "size": 3,
+        "angle": 0
+      },
+      {
+        "cell": [
+          2,
+          2
+        ],
+        "at": [
+          654,
+          559
+        ],
+        "size": 3,
+        "angle": -15
+      },
+      {
+        "cell": [
+          2,
+          3
+        ],
+        "at": [
+          909,
+          572
+        ],
+        "size": 3,
+        "angle": -15
+      },
+      {
+        "cell": [
+          2,
+          4
+        ],
+        "at": [
+          1169,
+          594
+        ],
+        "size": 3,
+        "angle": -45
+      }
+    ]
+  }
+]

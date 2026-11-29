@@ -1,5 +1,6 @@
 """Pack the rifleman's native poses, using the wound edit only for the fall row."""
 from pathlib import Path
+from runpy import run_path
 from PIL import Image
 
 SOURCE = Path(__file__).resolve().parent
@@ -44,3 +45,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+    run_path(str(SOURCE.parent / 'courier-idle' / 'prepare.py'), run_name='__main__')

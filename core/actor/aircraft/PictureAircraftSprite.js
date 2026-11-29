@@ -5,6 +5,7 @@ import Sound from '/core/io/audio/SoundSource.js'
 import ActorAtlas from '../ActorAtlas.js'
 import { actorArt } from '../reinforcementArt.js'
 import DamageSmoke from '../effects/DamageSmoke.js'
+import { damageVisible } from '../wreckView.js'
 
 /** A crash burst is drawn this far above the ground, in pixels, so the fire stands on it. */
 const burstLift = 64
@@ -48,7 +49,7 @@ export default class PictureAircraftSprite extends BodySprite {
 
   render(ctx) {
     if (!this.shown) return
-    const damaged = this.body.health.current < this.body.health.maximum / 2
+    const damaged = damageVisible(this)
     const clip = this.body.dead ? 'dead' : damaged ? 'damaged' : this.body.state === 'attack' && this.sheet.art.clips.attack ? 'attack' : 'idle'
     const time = clip === 'attack' ? .79 : this.elapsed
     ctx.save()

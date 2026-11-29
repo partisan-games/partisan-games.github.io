@@ -35,6 +35,7 @@ test('Reset recreates the paratrooper in his initial camera frame after landing,
       this.controllers = []
       this.children = []
       this.restores = 0
+      this.gameLoop = { sceneLoop() {} }
     }
     async init() {}
     add(...objects) {
@@ -43,6 +44,9 @@ test('Reset recreates the paratrooper in his initial camera frame after landing,
     frame(body) {
       this.body = body
       this.cameraView = { altitude: body.y }
+    }
+    follow(block) {
+      this.followed = block
     }
     start() {
       started(this)

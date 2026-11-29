@@ -61,21 +61,18 @@ const fighter = (stage, way) => {
 /** The Ju 87 flies at its height, high enough to dive on the ground below it. */
 const diveBomber = (stage, way) => {
   const body = new DiveBomber({ ...middle(stage, 12.86), yaw: yawOf(way) })
-  stage.follow(body)
   return put(stage, body, new DiveBomberSprite(body, views(stage)))
 }
 
 /** The He 111 flies level high above the ground, where its bombs fall on the stand-in when it is set to fire. */
 const levelBomber = (stage, way) => {
   const body = new LevelBomber({ ...middle(stage, 20), yaw: yawOf(way) })
-  stage.follow(body)
   return put(stage, body, new PictureAircraftSprite(body, { picture: aircraftPictures.he111, ...views(stage) }))
 }
 
 /** The Storch flies low and slow. */
 const scout = (stage, way) => {
   const body = new Scout({ ...middle(stage, 9), yaw: yawOf(way) })
-  stage.follow(body)
   return put(stage, body, new PictureAircraftSprite(body, { picture: aircraftPictures.storch, ...views(stage) }))
 }
 
@@ -83,7 +80,6 @@ const scout = (stage, way) => {
 const plane = (stage, way, src) => {
   const body = new Potez({ ...middle(stage, stage.dummy.y), clock: stage.session.clock })
   playerControls(stage, input => new PlaneKeys(body, { input, bombKey: inputLayouts.potez.bombKey }), inputLayouts.potez)
-  stage.follow(body)
   return put(stage, body, new PotezSprite(body, { src, ...views(stage) }))
 }
 

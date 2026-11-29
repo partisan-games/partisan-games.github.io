@@ -11,7 +11,8 @@ const palm = (figure, side) => {
   return thumb.lerp(figure.getObjectByName(`mixamorig${side}HandIndex1`).getWorldPosition(new THREE.Vector3()), .5)
 }
 
-test('any character holds any gun in both hands at its real length, and takes another while it plays', async t => {
+/** The models' files load from disk, their pictures as blank ones. */
+function modelFiles(t) {
   t.mock.method(THREE.TextureLoader.prototype, 'load', (_name, onLoad) => {
     const texture = new THREE.Texture()
     if (onLoad) queueMicrotask(() => onLoad(texture))
@@ -26,6 +27,10 @@ test('any character holds any gun in both hands at its real length, and takes an
     const buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength)
     return Loader === GLTFLoader ? new Loader().parseAsync(buffer, '') : new Loader().parse(buffer, '')
   })
+}
+
+test('any character holds any gun in both hands at its real length, and takes another while it plays', async t => {
+  modelFiles(t)
   const weapons = await import('/core3d/actor/weaponModels.js')
   const { requestModels, loadedModel } = await import('/core3d/assets/models.js')
   const { default: Animator } = await import('/core3d/actor/Animator.js')
@@ -60,4 +65,79 @@ test('any character holds any gun in both hands at its real length, and takes an
     assert.equal(anim.twoHandedWeapon, null)
     assert.equal(rifle.parent, null, 'a gun put away leaves the hand')
   }
+})
+
+test('while the right hand throws a grenade, the left holds the gun alone as it held it, then both take it again', async t => {
+  modelFiles(t)
+  const { rifle } = await import('/core3d/actor/weaponModels.js')
+  const { requestModels, loadedModel } = await import('/core3d/assets/models.js')
+  const { default: Animator } = await import('/core3d/actor/Animator.js')
+  const { grenadier } = await import('/core3d/actor/derived/ww2/GermanSoldier.js')
+  await requestModels([grenadier.model, rifle], { parallelAnimations: true })
+  const source = loadedModel(grenadier.model)
+  const mesh = clone(source)
+  const anim = new Animator({ mesh, animations: source.userData.animations, animDict: grenadier.animDict, twoHandedWeapon: rifle })
+  const left = mesh.getObjectByName('mixamorigLeftHand'), right = mesh.getObjectByName('mixamorigRightHand')
+  const gun = anim.twoHandedWeapon
+  anim.actions.special.play()
+  anim.update(.05)
+  const inLeft = () => left.matrixWorld.clone().invert().multiply(gun.matrixWorld)
+  anim.grip.holdLeft(true)
+  mesh.updateMatrixWorld(true)
+  const held = inLeft()
+  // the throw swings the right hand far from the left
+  anim.update(1.75)
+  mesh.updateMatrixWorld(true)
+  assert.equal(gun.parent, left, 'the right hand let go')
+  assert.ok(inLeft().elements.every((value, i) => Math.abs(value - held.elements[i]) < 1e-6), 'the left holds it as it did')
+  anim.grip.holdLeft(false)
+  anim.update(0)
+  mesh.updateMatrixWorld(true)
+  assert.equal(gun.parent, right)
+  assert.ok(gun.getWorldPosition(new THREE.Vector3()).distanceTo(palm(mesh, 'Right')) < .001, 'the grip in the right hand again')
+})
+
+test('a grenade shows in the right hand from the start of the throw until it leaves the hand', async t => {
+  modelFiles(t)
+  const { rifle } = await import('/core3d/actor/weaponModels.js')
+  const { requestModels } = await import('/core3d/assets/models.js')
+  const { default: makeCharacter } = await import('/core3d/actor/characters/makeCharacter.js')
+  const { default: GrenadeHand } = await import('/core/gameplay/bodies/characters/GrenadeHand.js')
+  const { default: GrenadeInHand } = await import('/core3d/actor/characters/GrenadeInHand.js')
+  const { grenadeModels } = await import('/core3d/actor/GrenadeModel.js')
+  const { grenadier } = await import('/core3d/actor/derived/ww2/GermanSoldier.js')
+  await requestModels([grenadier.model, rifle, grenadeModels.stick], { parallelAnimations: true })
+  const { body, model } = makeCharacter(grenadier)
+  const hand = new GrenadeHand(body)
+  const held = new GrenadeInHand(hand, model.mesh, grenadeModels.stick)
+  const frame = () => {
+    for (const part of [hand, body, hand.grenade, model, held]) part.update(1 / 30)
+  }
+  frame()
+  assert.equal(held.held.visible, false, 'not before the throw')
+  body.attack('special')
+  frame()
+  assert.equal(held.held.visible, true, 'in his hand as the throw begins')
+  assert.equal(held.held.parent, model.mesh.getObjectByName('mixamorigRightHand'))
+  while (!hand.grenade.active) frame()
+  assert.equal(held.held.visible, false, 'gone from the hand once it flies')
+  held.end()
+  assert.equal(held.held.parent, null)
+})
+
+test('a flying grenade keeps the turn, centre and scale its model was loaded with, as in the hand', async t => {
+  modelFiles(t)
+  const { requestModels, loadedModel } = await import('/core3d/assets/models.js')
+  const { default: Grenade } = await import('/core/gameplay/bodies/projectiles/Grenade.js')
+  const { default: GrenadeModel, grenadeModels } = await import('/core3d/actor/GrenadeModel.js')
+  await requestModels([grenadeModels.spoon])
+  const loaded = loadedModel(grenadeModels.spoon)
+  const grenade = new Grenade({ fuse: 4 })
+  const view = new GrenadeModel(grenade, { model: grenadeModels.spoon })
+  grenade.launch({ x: 1, y: 1.7, z: 0 }, { x: 10, y: 5, z: 0 })
+  grenade.update(.3)
+  view.update(.3)
+  const [model] = view.shell.children
+  assert.ok(model.quaternion.equals(loaded.quaternion) && model.position.equals(loaded.position) && model.scale.equals(loaded.scale))
+  assert.ok(view.shell.position.distanceTo(new THREE.Vector3(grenade.x, grenade.y, grenade.z)) < 1e-9, 'where it flies')
 })

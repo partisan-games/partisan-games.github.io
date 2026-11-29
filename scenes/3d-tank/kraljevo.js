@@ -11,6 +11,8 @@ import { models as cannonModels, hitModel, wreckModel } from '/core3d/actor/deri
 import Barricade, { models as barricadeModels } from '/core3d/actor/buildings/Barricade.js'
 import WireFence, { models as wireModels } from '/core3d/actor/buildings/WireFence.js'
 import ConcreteBlock, { concreteMaterial, wallCourses } from '/core3d/actor/buildings/ConcreteBlock.js'
+import WarDebris, { TruckDebris, createScorch, scorchPicture, warDebris } from '/core3d/actor/buildings/WarDebris.js'
+import { assets } from '/config.js'
 
 /**
  * The way into Kraljevo on 31 October 1941, in metres, the tank coming along +z on the road from Čačak: the wire and
@@ -19,8 +21,29 @@ import ConcreteBlock, { concreteMaterial, wallCourses } from '/core3d/actor/buil
  */
 export const kraljevo = {
   road: { width: 8, from: -90, to: 215 },
-  // The gaps and setback of the old avenue vary independently on each side.
-  avenue: { aside: [6.5, 11], apart: [8, 21], to: 38, height: [.78, 1.12] },
+  // lindens strewn over the fields either side of the road, `aside` metres from its middle, from `from` to `to` along
+  // it, and here and there a grove of `grove.trees` within `grove.radius`; each `height` times its model's (owner,
+  // 2026-11-29)
+  fields: { trees: 40, aside: [6, 60], from: -90, to: 118, height: [.78, 1.12], groves: 4, grove: { trees: [5, 8], radius: 7 } },
+  // the insurgents' line round the tank's start, which the attack sets out from after months of siege: a parapet of
+  // bags with a way through for the tank, closed by bags at both ends, and a pillbox on the left; no wire of their own
+  // bars their way out (owner, 2026-11-29)
+  camp: { z: -38, half: 14.9, gap: 2.2, bunker: { x: -19, z: -40 } },
+  // cover strewn at random over the open ground between the lines, so no one crosses it bare (owner, 2026-11-29):
+  // `count` pieces from `from` to `to` along the road, within `half` of its middle, of the `kinds` that fit there;
+  // each piece at least `apart` from the rest and `aside` from the road's middle, clear of the tank's way
+  scatter: {
+    apart: 4,
+    kinds: { bags: { aside: 3 }, blocks: { aside: 3 }, lorry: { aside: 7.5 }, tree: { aside: 8 } },
+    // the open ground draws from these, a felled tree one time in six
+    mix: ['bags', 'bags', 'blocks', 'blocks', 'lorry', 'tree'],
+    // a month of fighting on the same ground: shell holes burnt black, `scorch` metres across, litter of barrels and
+    // ammunition boxes, and a `burnt` share of the trees nearer the front struck by shells, not all (owner, 2026-11-29)
+    scorches: 34, scorch: [2, 5], litter: 18, burnt: .2,
+    stretches: [{ from: -30, to: 42, count: 8, half: 16 }, { from: 48, to: 54, count: 1, half: 14 },
+      { from: 67, to: 128, count: 6, half: 16 }, { from: 146, to: 172, count: 2, half: 6.5, kinds: ['bags', 'blocks'] },
+      { from: 181, to: 212, count: 2, half: 6.5, kinds: ['bags', 'blocks'] }],
+  },
   wire: { z: 45, half: 40 },
   trench: { z: 58, half: 38, gap: 4.5 },
   nests: [{ x: -16, z: 62 }, { x: 18, z: 62 }],
@@ -45,34 +68,66 @@ export const kraljevo = {
   square: { z: 232, radius: 18, houses: [.25, 1.5, 1.75, .72, 1.28], church: { turn: .5, scale: 1.5 }, court: { turn: 0 } },
 }
 
-/** German posts cover the trench and school, the two street barricades and the entrance to the square. */
-export const posts = [
-  { x: -16, z: 63.5, arm: 'machineGun' }, { x: 18, z: 63.5, arm: 'machineGun' },
-  { x: -8, z: 60.5, arm: 'rifle' }, { x: 9, z: 60.5, arm: 'rifle' },
-  { x: -24, z: 75, arm: 'rifle' }, { x: 8, z: 79, arm: 'rifle' }, { x: 28, z: 86, arm: 'rifle', kind: 'officer' },
-  { x: 23, z: 100, arm: 'rifle' },
-  { x: -3, z: 144, arm: 'rifle', kind: 'ss' }, { x: -6, z: 146, arm: 'rifle' }, { x: 5, z: 149, arm: 'rifle' },
-  { x: 3, z: 179, arm: 'rifle' }, { x: -5, z: 182, arm: 'rifle' }, { x: 6, z: 185, arm: 'rifle' },
-  { x: -6, z: 219, arm: 'rifle' }, { x: 6, z: 221, arm: 'rifle' },
+/**
+ * The German lines the insurgents take one after another, each its posts: the trench, the ground by the school up to
+ * the concrete wall before the street, the two street barricades, close behind each to fire over it, and the entrance
+ * to the square.
+ */
+export const lines = [
+  [{ x: -16, z: 63.5, arm: 'machineGun' }, { x: 18, z: 63.5, arm: 'machineGun' }, { x: -8, z: 60.5, arm: 'rifle' },
+    { x: 9, z: 60.5, arm: 'rifle' }, { x: -28, z: 60.5, arm: 'rifle' }, { x: 28, z: 60.5, arm: 'rifle' }],
+  [{ x: -24, z: 75, arm: 'rifle' }, { x: 8, z: 79, arm: 'rifle' }, { x: 28, z: 86, arm: 'rifle', kind: 'officer' },
+    { x: -20, z: 82, arm: 'rifle' }, { x: 23, z: 100, arm: 'rifle' }, { x: 24, z: 108, arm: 'rifle' },
+    { x: -18, z: 104, arm: 'rifle' }, { x: -2, z: 114.5, arm: 'rifle' }, { x: 2, z: 114.5, arm: 'rifle' }],
+  [{ x: -3.6, z: 141.8, arm: 'rifle', kind: 'ss' }, { x: -1.2, z: 141.8, arm: 'rifle' }, { x: 1.2, z: 141.8, arm: 'rifle' },
+    { x: 3.6, z: 141.8, arm: 'rifle' }, { x: -6, z: 142, arm: 'rifle' }],
+  [{ x: -3.6, z: 176.8, arm: 'rifle' }, { x: -1.2, z: 176.8, arm: 'rifle' }, { x: 1.2, z: 176.8, arm: 'rifle' },
+    { x: 3.6, z: 176.8, arm: 'rifle' }, { x: 6, z: 177, arm: 'rifle' }],
+  [{ x: -6, z: 219, arm: 'rifle' }, { x: 6, z: 221, arm: 'rifle' }, { x: 0, z: 224, arm: 'rifle', kind: 'ss' },
+    { x: -10, z: 225, arm: 'rifle' }, { x: 10, z: 227, arm: 'rifle' }],
 ]
 
+/** Every German post, line after line. */
+export const posts = lines.flat()
+
+/** How near a shooter his own parapet stands, in metres: he fires over it, not into it. */
+const parapet = 3.5
+
 /**
- * How far and how hard the dug-in Germans fire, in metres and health. They outreach the men with the tank, whose
- * rifles carry 40 m, so infantry cannot take a post alone; the tank's gun outreaches them all. A tank that rushes the
- * line takes its men into this fire, and most of them fall; one that first shells the posts from afar, with its men
- * beside it, opens the way for them.
+ * How far a shot from `from` the way of `direction` goes before one of `cover`, the meshes that stop bullets, beyond
+ * the shooter's own parapet, or Infinity; a body's `obstacleAt`.
  */
-export const defence = { machineGun: { reach: 55, damage: [30, 50] }, rifle: { reach: 45, damage: [15, 35] } }
+export function shotCover(cover) {
+  const raycaster = new THREE.Raycaster()
+  return (from, direction, reach) => {
+    raycaster.set(new THREE.Vector3(from.x, from.y, from.z), new THREE.Vector3(direction.x, direction.y, direction.z).normalize())
+    raycaster.near = parapet
+    raycaster.far = reach
+    return raycaster.intersectObjects(cover)[0]?.distance ?? Infinity
+  }
+}
+
+/** How hard the dug-in Germans fire, in health; each reaches as far as his gun. */
+export const defence = { machineGun: { damage: [30, 50] }, rifle: { damage: [15, 35] } }
 
 /** The farming school: a two-storey public building of the town's kind. */
 const schoolKind = 'european-building'
 /** The court on the square: a building of the project, with an arched door, stands in until Codex reworks it (owner, 2026-11-28). */
 const courtKind = 'building'
 
+/**
+ * A felled tree: the half-thickness of its trunk, in metres, which it lies raised by, its `scale` of its model and how
+ * far, in radians, it lies off straight across the road.
+ */
+const felled = { trunk: .3, scale: [.55, 1], slant: .7 }
+const fallenKinds = ['burnt-oak', 'oak', 'linden']
+/** How far before a German post its own bags lie, and how far aside other cover may lie and still cover it, in metres. */
+const postCover = { before: 1.8, aside: 2.5 }
+
 /** What to load before the scene is built. */
 export const models = [...sandbagsModels, ...wireModels, townHouseModel(schoolKind), townHouseModel(courtKind),
   ...cannonModels, hitModel, wreckModel, ...monumentModels,
-  trees.linden.model, ...barricadeModels, ...churchModels]
+  ...fallenKinds.map(kind => trees[kind].model), ...['truck', 'army-truck', 'barrel', 'ammunition-box'].map(kind => warDebris[kind].model), ...barricadeModels, ...churchModels]
 
 const facades = Object.keys(facadeKinds)
 const earth = 0x8a7350
@@ -85,11 +140,17 @@ const cobbles = 0x8c8a84
 
 /**
  * Builds the way in on `physics`; solid things are fixed, the sandbags of the barricades loose, for the tank to push.
- * Gives the drawn guns, one for each of `kraljevo.guns`, each with its unseen wreck, for the scene to turn and wreck.
+ * Gives the drawn guns, one for each of `kraljevo.guns`, each with its unseen wreck, for the scene to turn and wreck,
+ * the `cover` that stops bullets, everything solid but the wire, and the cover `spots` men fight behind, as a
+ * `Squad` takes them: the bags, the barricades, the walls, the wrecks, the felled trees, the pillboxes and the monument;
+ * and the `wrecks` to end with the game.
  */
 export async function buildKraljevo(physics) {
   const { scene } = physics
-  const { road, avenue, wire, trench, nests, bunker, guns, school, street, barricades, blockWalls, square } = kraljevo
+  const { road, fields, camp, scatter, wire, trench, nests, bunker, guns, school, street, barricades, blockWalls, square } = kraljevo
+  const cover = [], spots = [], wrecks = []
+  /** A cover spot at `mesh`, which may move, reaching `radius` out from its middle. */
+  const spot = (mesh, radius) => spots.push({ at: mesh.position, radius })
 
   /** A fixed box `size` big at `at`, unseen, for what is drawn by `visual`; a shell that strikes it scars there. */
   const solid = (visual, size, at, turn = 0) => {
@@ -98,6 +159,7 @@ export async function buildKraljevo(physics) {
     body.position.set(at.x, size.y / 2, at.z)
     body.rotation.y = turn
     physics.add(body, 0)
+    cover.push(body)
     if (visual) {
       visual.position.set(at.x, 0, at.z)
       visual.rotation.y = turn
@@ -106,25 +168,20 @@ export async function buildKraljevo(physics) {
     return body
   }
 
-  const flat = (geometry, color, x, z) => {
+  // each surface a little above the one it lies on, so that the two do not flicker where they overlap
+  const flat = (geometry, color, x, z, y) => {
     const mesh = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ color }))
     mesh.rotation.x = -Math.PI / 2
-    mesh.position.set(x, .02, z)
+    mesh.position.set(x, y, z)
     mesh.receiveShadow = true
     scene.add(mesh)
   }
-  flat(new THREE.PlaneGeometry(road.width, road.to - road.from), earth, 0, (road.from + road.to) / 2)
-  flat(new THREE.PlaneGeometry(street.half * 2, square.z - street.from + street.length), cobbles, 0, (street.from + square.z) / 2)
-  flat(new THREE.CircleGeometry(square.radius, 32), cobbles, 0, square.z)
-  solid(new Milutin().mesh, { x: 10, y: 1.5, z: 10 }, { x: 0, z: square.z })
+  flat(new THREE.PlaneGeometry(road.width, road.to - road.from), earth, 0, (road.from + road.to) / 2, .02)
+  flat(new THREE.PlaneGeometry(street.half * 2, square.z - street.from + street.length), cobbles, 0, (street.from + square.z) / 2, .03)
+  flat(new THREE.CircleGeometry(square.radius, 32), cobbles, 0, square.z, .035)
+  spot(solid(new Milutin().mesh, { x: 10, y: 1.5, z: 10 }, { x: 0, z: square.z }), 5)
 
   const { randFloat } = THREE.MathUtils
-  for (const side of [-1, 1])
-    for (let z = road.from + randFloat(4, 16); z < avenue.to; z += randFloat(...avenue.apart)) {
-      const tree = new Tree('linden').mesh
-      tree.scale.multiplyScalar(randFloat(...avenue.height))
-      solid(tree, { x: .6, y: 4, z: .6 }, { x: side * randFloat(...avenue.aside), z }, Math.random() * Math.PI * 2)
-    }
 
   // the barbed wire before the trench, across the road too, light enough for the tank to knock over (owner, 2026-11-28)
   for (let x = -wire.half; x < wire.half; x += WireFence.width) {
@@ -141,10 +198,17 @@ export async function buildKraljevo(physics) {
     mesh.position.z = at.z
     mesh.rotation.y = turn
     physics.add(mesh, SandbagWall.mass)
+    cover.push(mesh)
+    spot(mesh, .6)
   }
   const bag = SandbagWall.width
-  for (let x = -trench.half; x < trench.half; x += bag)
-    if (Math.abs(x + bag / 2) > trench.gap) sandbags({ x: x + bag / 2, z: trench.z })
+  const parapetAcross = ({ z, half, gap }) => {
+    for (let x = -half; x < half; x += bag)
+      if (Math.abs(x + bag / 2) > gap) sandbags({ x: x + bag / 2, z })
+  }
+  parapetAcross(trench)
+  parapetAcross(camp)
+  for (const side of [-1, 1]) sandbags({ x: side * (camp.half + 1), z: camp.z - bag / 2 }, Math.PI / 2)
 
   // each machine gun behind a wall of bags with a bag either side
   for (const { x, z } of nests) {
@@ -153,7 +217,10 @@ export async function buildKraljevo(physics) {
   }
 
   const pillbox = await loadModel({ file: 'building/bunker.fbx', size: 3, texture: 'terrain/concrete.jpg' })
-  solid(pillbox, new THREE.Box3().setFromObject(pillbox).getSize(new THREE.Vector3()), bunker)
+  const pillboxSize = new THREE.Box3().setFromObject(pillbox).getSize(new THREE.Vector3())
+  const pillboxRadius = Math.max(pillboxSize.x, pillboxSize.z) / 2
+  spot(solid(pillbox, pillboxSize, bunker), pillboxRadius)
+  spot(solid(pillbox.clone(), pillboxSize, camp.bunker), pillboxRadius)
 
   // Each gun turns to its target. Its damaged and destroyed models wait at the same anchor.
   const gunVisuals = guns.map(at => {
@@ -186,6 +253,7 @@ export async function buildKraljevo(physics) {
       // its front, +z, to the street
       mesh.rotation.y = -side * Math.PI / 2
       physics.add(mesh, 0)
+      cover.push(mesh)
     }
 
   // the square, built round but where the street comes in, at half a turn
@@ -199,6 +267,7 @@ export async function buildKraljevo(physics) {
     // its front, +z, to the middle of the square
     mesh.rotation.y = angle + Math.PI
     physics.add(mesh, 0)
+    cover.push(mesh)
   })
 
   // the church, its tower and door toward the monument, solid as its walls
@@ -220,15 +289,122 @@ export async function buildKraljevo(physics) {
       mesh.position.x = side * Barricade.width
       mesh.position.z = z
       physics.add(mesh, barricade.mass)
+      cover.push(mesh)
+      spot(mesh, .5)
     }
 
   const concrete = concreteMaterial()
-  for (const { x, z, length, courses, turn } of blockWalls)
+  const blockWall = ({ x, z, length, courses, turn }) => {
     for (const place of wallCourses(length, courses)) {
       const { mesh } = new ConcreteBlock(concrete)
       mesh.position.set(x + Math.cos(turn) * place.x, place.y, z - Math.sin(turn) * place.x)
       mesh.rotation.y = turn
       physics.add(mesh, ConcreteBlock.mass)
+      cover.push(mesh)
+      // a man takes cover at a block of the bottom course
+      if (place.y === wallCourses(length, 1)[0].y) spot(mesh, .5)
     }
-  return { gunVisuals }
+  }
+  blockWalls.forEach(blockWall)
+
+  // a German post with no bags, barricade or wall just before it gets its own wall of bags, to fire over
+  for (const post of posts) {
+    const covered = spots.some(({ at }) => Math.abs(at.x - post.x) < postCover.aside
+      && post.z - at.z > 0 && post.z - at.z < postCover.before + 1)
+    if (!covered) sandbags({ x: post.x, z: post.z - postCover.before })
+  }
+
+  // the lorries and felled trees lie across the way to the Germans, their long side toward them
+  const strewn = {
+    bags: at => sandbags(at, randFloat(-.4, .4)),
+    blocks: at => blockWall({ ...at, length: 3, courses: 2, turn: randFloat(-.4, .4) }),
+    lorry: at => {
+      const lorry = new TruckDebris(Math.random() < .5 ? 'truck' : 'army-truck')
+      lorry.setState('wreck')
+      wrecks.push(lorry)
+      const { mesh } = lorry
+      const size = new THREE.Box3().setFromObject(mesh).getSize(new THREE.Vector3())
+      spot(solid(mesh, size, at, Math.PI / 2 + randFloat(-.3, .3)), size.x / 2)
+    },
+    tree: at => {
+      // each of its own kind and size, rolled on its trunk, lying from its stump outward, away from the road, at a slant
+      const kind = fallenKinds[Math.floor(Math.random() * fallenKinds.length)], scale = randFloat(...felled.scale)
+      const { mesh } = new Tree(kind)
+      const out = Math.sign(at.x), yaw = randFloat(-felled.slant, felled.slant), length = trees[kind].model.size * scale
+      mesh.scale.multiplyScalar(scale)
+      mesh.rotation.set(0, Math.random() * Math.PI * 2, -out * Math.PI / 2, 'ZYX')
+      const fallen = new THREE.Group()
+      fallen.add(mesh)
+      fallen.position.set(at.x, felled.trunk, at.z)
+      fallen.rotation.y = yaw
+      scene.add(fallen)
+      const middle = { x: at.x + out * Math.cos(yaw) * length / 2, z: at.z - out * Math.sin(yaw) * length / 2 }
+      spot(solid(null, { x: length, y: felled.trunk * 4, z: felled.trunk * 4 }, middle, yaw), felled.trunk * 2)
+    },
+  }
+  // each piece clear of the posts, the guns, the pillboxes, the walls, the trees and the other pieces
+  const taken = [...posts, ...guns, bunker, camp.bunker, ...blockWalls]
+  const clear = (at, apart) => !taken.some(other => Math.hypot(other.x - at.x, other.z - at.z) < apart)
+  // nothing grows across the lines, the wire or the road
+  const across = [camp, wire, trench].map(({ z, half }) => ({ z, half: half + 2 }))
+  const growsAt = at => Math.abs(at.x) >= fields.aside[0] && clear(at, 3)
+    && !across.some(({ z, half }) => Math.abs(at.z - z) < 3 && Math.abs(at.x) < half)
+    && !(at.x > school.x - 3 && Math.abs(at.z - school.z) < 15)
+  // a tree nearer the front may be struck by a shell
+  const plant = at => {
+    const tree = new Tree(at.z > camp.z && Math.random() < scatter.burnt ? 'burnt-oak' : 'linden').mesh
+    tree.scale.multiplyScalar(randFloat(...fields.height))
+    spot(solid(tree, { x: .6, y: 4, z: .6 }, at, Math.random() * Math.PI * 2), .3)
+    taken.push(at)
+  }
+  const field = () => ({ x: randFloat(...fields.aside) * (Math.random() < .5 ? -1 : 1), z: randFloat(fields.from, fields.to) })
+  for (let planted = 0, tries = 0; planted < fields.trees && tries < fields.trees * 10; tries++) {
+    const at = field()
+    if (!growsAt(at)) continue
+    plant(at)
+    planted++
+  }
+  for (let i = 0; i < fields.groves; i++) {
+    const middle = field()
+    const count = THREE.MathUtils.randInt(...fields.grove.trees)
+    for (let planted = 0, tries = 0; planted < count && tries < count * 10; tries++) {
+      const angle = Math.random() * Math.PI * 2, away = Math.random() * fields.grove.radius
+      const at = { x: middle.x + Math.cos(angle) * away, z: middle.z + Math.sin(angle) * away }
+      if (!growsAt(at)) continue
+      plant(at)
+      planted++
+    }
+  }
+  for (const { from, to, count, half, kinds = scatter.mix } of scatter.stretches)
+    for (let placed = 0, tries = 0; placed < count && tries < 50; tries++) {
+      const kind = kinds[Math.floor(Math.random() * kinds.length)]
+      const at = { x: randFloat(scatter.kinds[kind].aside, half) * (Math.random() < .5 ? -1 : 1), z: randFloat(from, to) }
+      if (taken.some(other => Math.hypot(other.x - at.x, other.z - at.z) < scatter.apart)) continue
+      strewn[kind](at)
+      taken.push(at)
+      placed++
+    }
+
+  const scorchMap = new THREE.TextureLoader().load(assets.images + scorchPicture)
+  const anywhere = () => {
+    const { from, to, half } = scatter.stretches[Math.floor(Math.random() * scatter.stretches.length)]
+    return { x: randFloat(-half, half), z: randFloat(from, to) }
+  }
+  for (let i = 0; i < scatter.scorches; i++) {
+    const mesh = createScorch(randFloat(...scatter.scorch), scorchMap)
+    const { x, z } = anywhere()
+    mesh.position.x = x
+    mesh.position.z = z
+    mesh.rotation.z = Math.random() * Math.PI * 2
+    scene.add(mesh)
+  }
+  for (let i = 0; i < scatter.litter; i++) {
+    const { mesh } = new WarDebris(i % 2 ? 'barrel' : 'ammunition-box')
+    const at = anywhere()
+    if (taken.some(other => Math.hypot(other.x - at.x, other.z - at.z) < 2)) continue
+    mesh.position.set(at.x, 0, at.z)
+    mesh.rotation.y = Math.random() * Math.PI * 2
+    scene.add(mesh)
+  }
+  return { gunVisuals, cover, spots, wrecks }
 }

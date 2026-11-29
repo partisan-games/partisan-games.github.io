@@ -17,4 +17,4 @@ const meshModel = { file: 'resistance-fighter.fbx', angle: Math.PI, animDict, pr
 export const models = [meshModel, rifle]
 
 /** How it looks, sounds and acts, for a character made of a body and its model. */
-export const description = { firearm: 'mauserM24', model: meshModel, animDict, twoHandedWeapon: rifle, attackSound: 'rifle.mp3', body: { reach: 50 } }
+export const description = { firearm: 'mauserM24', model: meshModel, animDict, twoHandedWeapon: rifle, attackSound: 'rifle.mp3' }

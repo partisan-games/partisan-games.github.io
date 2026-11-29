@@ -24,15 +24,25 @@ const states = {
 }
 
 /**
+ * The speed, `{ x, y, z }` in metres a second, that throws a grenade from `from` to land on `to` after `flight` seconds
+ * under `gravity`.
+ */
+export const lob = (from, to, flight, gravity) => ({
+  x: (to.x - from.x) / flight,
+  y: (to.y - from.y + gravity * flight * flight / 2) / flight,
+  z: (to.z - from.z) / flight,
+})
+
+/**
  * A hand grenade, which flies from the hand that throws it, falls as its world pulls, bounces off the ground and what
- * blocks it, and bursts when its fuse burns down, in the air or on the ground, calling `onBurst(point)`; what the burst
- * reaches is up to the world. `groundAt(x, z)` is the ground's height and `isBlocked(from, direction, distance)` whether
+ * blocks it, and bursts when its `fuse`, in seconds, burns down, in the air or on the ground, calling `onBurst(point)`;
+ * what the burst reaches is up to the world. `groundAt(x, z)` is the ground's height and `isBlocked(from, direction, distance)` whether
  * something stands in its way. `bursts` counts its bursts.
  */
 export default class Grenade extends Body {
-  constructor({ onBurst = () => {}, groundAt = () => 0, isBlocked = () => false, ...rest } = {}) {
+  constructor({ onBurst = () => {}, groundAt = () => 0, isBlocked = () => false, fuse = grenade.fuse, ...rest } = {}) {
     super({ size: { length: .1, height: .1, width: .1 }, ...rest, states })
-    Object.assign(this, { onBurst, groundAt, isBlocked })
+    Object.assign(this, { onBurst, groundAt, isBlocked, fuse })
     this.bursts = 0
   }
 
@@ -63,7 +73,7 @@ export default class Grenade extends Body {
 
   /** Follows its path to now, or to its fuse, bouncing on the way, and bursts when the fuse burns down. */
   fly() {
-    const now = Math.min(this.stateTime, grenade.fuse)
+    const now = Math.min(this.stateTime, this.fuse)
     let point = this.at(now)
     const was = { x: this.x, y: this.y, z: this.z }
     const way = { x: point.x - was.x, y: point.y - was.y, z: point.z - was.z }
@@ -78,7 +88,7 @@ export default class Grenade extends Body {
     point = this.land(point, now)
     Object.assign(this, point)
     this.time = now
-    if (now >= grenade.fuse) this.setState('burst')
+    if (now >= this.fuse) this.setState('burst')
   }
 
   /** Its speed up `time` seconds after the throw, in flight. */

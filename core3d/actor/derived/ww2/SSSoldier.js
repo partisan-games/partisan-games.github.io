@@ -17,4 +17,4 @@ export const models = [meshModel, rifle]
 
 /** How it looks, sounds and acts, for a character made of a body and its model. */
 export const description = { firearm: 'kar98k', uniform: ssField, model: meshModel, animDict, twoHandedWeapon: rifle, attackSound: 'rifle.mp3', raise: .1,
-  body: { speed: 1.75, reach: 10 } }
+  body: { speed: 1.75 } }

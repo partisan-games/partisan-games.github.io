@@ -36,7 +36,10 @@ const put = (stage, body, view) => {
 }
 
 const skirmisher = (stage, way, italian = false, view = 'side') => {
-  const body = new SideSoldier({ kind: sideSoldierModule.sideSoldiers.skirmisher, ...placed(stage, way) })
+  const { skirmisher: original } = sideSoldierModule.sideSoldiers
+  // The completed partisan can preview either posture; the level retains its kneeling-at-rest kind.
+  const kind = italian ? original : { ...original, kneel: { ...original.kneel, rests: false } }
+  const body = new SideSoldier({ kind, ...placed(stage, way) })
   return put(stage, body, new SideSoldierSprite(body, { art: italian ? italianRiflemanViews[view] : partisanMovement, ...views(stage) }))
 }
 

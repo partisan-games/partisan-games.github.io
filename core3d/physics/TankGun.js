@@ -24,13 +24,15 @@ const partOf = (object, whole) => {
  * The gun of `tank`, a physics vehicle with `mesh`, `height`, `depth` and `input`, in its physics `world`: it fires
  * along the tank's nose when `input.attack` is released, at the living ones of `targets`, bodies with `x`, `y`, `z` and
  * `takeHit`, and at whatever stands in the world; a target may have a `mesh` among the world's solids, its body, and a
- * shell that strikes it hits that target. `clock` is the game clock. Views read `shotsFired`, `blasts`,
- * `lastShot`, `lastBlast` and `lastScar`, where the last shell struck something fixed, as a wall: a ray intersection, or null;
- * and `lay`, how far below the tank's nose, in radians, the shot being charged would go, which the barrel shows.
+ * shell that strikes it hits that target. `groundAt(x, z)`, where the world gives it, is the ground's height that a shell
+ * is laid on, so a tree or a wreck under the end of its range does not lift it; without it the shell is laid on the
+ * first solid below. `clock` is the game clock. Views read `shotsFired`, `blasts`,
+ * `lastShot`, `lastBlast` and `lastScar`, where the last shell struck something fixed, as a wall: a ray intersection, or
+ * null. The barrel stays as it is: the charge only carries the shell farther (owner, 2026-11-29).
  */
 export default class TankGun {
-  constructor({ tank, world, targets = [], clock }) {
-    Object.assign(this, { tank, world, targets })
+  constructor({ tank, world, targets = [], clock, groundAt = null }) {
+    Object.assign(this, { tank, world, targets, groundAt })
     this.reload = new Cooldown({ seconds: tankGun.reload, clock })
     this.raycaster = new THREE.Raycaster()
     this.shotsFired = 0
@@ -40,7 +42,6 @@ export default class TankGun {
     this.lastShot = null
     this.held = false
     this.power = tankGun.range[0]
-    this.lay = 0
   }
 
   /** Where the shell leaves the barrel, and the way it flies. */
@@ -63,10 +64,13 @@ export default class TankGun {
     // the physics moves the meshes after the last frame was drawn
     for (const mesh of solids) mesh.updateMatrixWorld()
     const end = barrel.clone().multiplyScalar(range).add(muzzle)
-    this.raycaster.set(point.copy(end).setY(end.y + 50), away.set(0, -1, 0))
-    this.raycaster.far = Infinity
-    const [below] = this.raycaster.intersectObjects(solids, true)
-    if (below) end.copy(below.point)
+    if (this.groundAt) end.y = this.groundAt(end.x, end.z)
+    else {
+      this.raycaster.set(point.copy(end).setY(end.y + 50), away.set(0, -1, 0))
+      this.raycaster.far = Infinity
+      const [below] = this.raycaster.intersectObjects(solids, true)
+      if (below) end.copy(below.point)
+    }
     const way = end.clone().sub(muzzle)
     const length = way.length()
     way.normalize()
@@ -146,14 +150,10 @@ export default class TankGun {
     }
     const held = Boolean(this.tank.input.attack)
     const [min, max] = tankGun.range
-    if (held) {
-      this.power = Math.min(max, this.power + tankGun.charge * dt)
-      const { way } = this.aim(this.power)
-      this.lay = Math.asin(this.line.way.y) - Math.asin(way.y)
-    } else if (this.held) {
+    if (held) this.power = Math.min(max, this.power + tankGun.charge * dt)
+    else if (this.held) {
       this.fire(this.power)
       this.power = min
-      this.lay = 0
     }
     this.held = held
   }

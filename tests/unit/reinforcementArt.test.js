@@ -429,7 +429,7 @@ test('the partisan courier retains every pose and both real muzzle origins', asy
   const regular = new SideSoldierSprite(new SideSoldier({ kind: sideSoldiers.rifleman, clock: new GameClock() }), {
     art: spriteArt.rifleman, projection: sideProjection({ pxPerMeter: 100, groundY: 300 }),
   })
-  assert.equal(regular.flash, undefined, 'existing embedded rifleman effects are retained')
+  assert.ok(regular.flash !== undefined, 'the MP 40 of the rifleman flashes at its drawn muzzle')
 })
 
 test('a mine can be shot on the continuous path and stays destroyed', () => {

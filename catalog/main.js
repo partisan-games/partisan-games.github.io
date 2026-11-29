@@ -1,7 +1,7 @@
 import { createCatalog, dimensionOf, findStory, soldierPreviewScale } from './catalog.js'
 import Stage2D from './Stage2D.js'
 import { attackControls } from './attackControls.js'
-import barrelControls from './barrelControls.js'
+import standardControls from './standardControls.js'
 import { blockStats, number } from './blockStats.js'
 import { lookOwners, uniformRows } from './uniformStats.js'
 import { infoSection } from './infoSection.js'
@@ -25,6 +25,24 @@ let way = 1
 
 /** How many times a story has been asked for, so a slow one that a newer one overtook ends unseen. */
 let asked = 0
+
+/** The shares of real time the stage can play at, to watch a quick move slowly (owner, 2026-11-30), and the chosen one. */
+const speeds = [1, .5, .25]
+let speed = 1
+
+/** Plays `stage` at the chosen speed: its loop gets that share of each frame's time. */
+function slowable(stage) {
+  const { sceneLoop } = stage.gameLoop
+  stage.gameLoop.sceneLoop = (dt, t) => sceneLoop(dt * speed, t)
+}
+
+/** The speeds, and whether the camera follows the block on `stage`. */
+const animationButtons = stage => /* html */`
+  <fieldset>
+    <legend>Animacija</legend>
+    ${speeds.map(share => `<button data-speed="${share}" aria-pressed="${share === speed}">${share}×</button>`).join('')}
+    <button data-follow aria-pressed="${Boolean(stage.followed)}">Prati kamerom</button>
+  </fieldset>`
 
 /** Makes the story in the address anew; another story than the one shown starts facing its own way. */
 async function show({ restart = false } = {}) {
@@ -64,11 +82,13 @@ async function show({ restart = false } = {}) {
   const block = await story.create(stage, way, look?.value, weapon?.value)
   if (stage instanceof Stage2D) await stage.imagesLoaded()
   if (turn !== asked) return stage.end()
-  // a barrel turns with the standard arrows, unless the block already has its game's controls
-  const barrel = attackControls(block).barrel && !stage.controllers.length ? barrelControls(stage, block) : null
+  // a block with none of its game's controls gets the standard ones
+  const barrel = stage.controllers.length ? null : standardControls(stage, block)
   stage.controllers.push(keepStocked(block))
   stage.frame?.(block)
   if (view) stage.view = view
+  stage.follow(block)
+  slowable(stage)
   stage.start()
   shown = { kind, story, look, weapon, stage, block, barrel }
   drawPanel()
@@ -150,7 +170,7 @@ function drawPanel() {
         <legend>Pucanje</legend>
         ${shotButtons(controls.shots)}
       </fieldset>` : ''}
-    <button data-follow aria-pressed="${Boolean(stage.followed)}">Prati kamerom</button>
+    ${animationButtons(stage)}
     ${canBeHit(block) ? healthBar(block) : ''}
     ${infoSection([...blockStats(block, shownFirearm(story, look, weapon)), ...uniformRows(story, look)])}
   `
@@ -190,6 +210,11 @@ panel.addEventListener('click', event => {
   }
   if ('zoom' in button.dataset) return stage.zoomBy(Number(button.dataset.zoom))
   if ('resetView' in button.dataset) return stage.resetView(block)
+  if ('speed' in button.dataset) {
+    speed = Number(button.dataset.speed)
+    for (const other of panel.querySelectorAll('[data-speed]')) other.setAttribute('aria-pressed', String(other === button))
+    return
+  }
   if ('follow' in button.dataset) {
     stage.follow(stage.followed ? null : block)
     button.setAttribute('aria-pressed', String(Boolean(stage.followed)))

@@ -19,6 +19,9 @@ import * as germanFlameThrowerModule from '/core3d/actor/derived/ww2/GermanFlame
 import * as germanMachineGunnerModule from '/core3d/actor/derived/ww2/GermanMachineGunner.js'
 import * as germanMachineGunnerMG34Module from '/core3d/actor/derived/ww2/GermanMachineGunnerMG34.js'
 import * as germanSoldierModule from '/core3d/actor/derived/ww2/GermanSoldier.js'
+import GrenadeHand, { grenades } from '/core/gameplay/bodies/characters/GrenadeHand.js'
+import GrenadeModel, { grenadeModels } from '/core3d/actor/GrenadeModel.js'
+import GrenadeInHand from '/core3d/actor/characters/GrenadeInHand.js'
 import * as naziAgentModule from '/core3d/actor/derived/ww2/NaziAgent.js'
 import * as naziOfficerModule from '/core3d/actor/derived/ww2/NaziOfficer.js'
 import * as partisanModule from '/core3d/actor/derived/ww2/Partisan.js'
@@ -171,6 +174,16 @@ const italianNames = [
   'Mitraljeski puškomitraljezac (šinjel)', 'Mitraljeski puškomitraljezac (torba)',
 ]
 
+/**
+ * Gives `body` on the stage, shown by `model`, a hand with grenades of a `kind` of `grenades`, whose model is loaded,
+ * which it throws as its special.
+ */
+function addGrenades(stage, body, model, kind) {
+  const hand = new GrenadeHand(body, { kind: grenades[kind] })
+  stage.add(hand, hand.grenade, new GrenadeModel(hand.grenade, { model: grenadeModels[kind] }),
+    new GrenadeInHand(hand, model.mesh, grenadeModels[kind]))
+}
+
 function infantryStory(id, name, game, block, portraitNames = {}) {
   const uniform = block === partisanModule ? kocaUniform : block === partisanLowpolyModule ? savaUniform : partisanMixed
   const base = { ...character(id, name, [game, gameTitles('cannon')].join(', '), block), uniform }
@@ -193,8 +206,12 @@ function infantryStory(id, name, game, block, portraitNames = {}) {
   const story = {
     ...base, lookLabel: 'Varijacije',
     create: async(stage, way, look) => {
-      await requestModels([...block.models, ...looks.map(({ value }) => value.weapon.model)], { parallelAnimations: true })
-      const { body, model } = makeCharacter({ ...block.description, dress: undefined })
+      // one who throws spoon grenades has them here (owner, 2026-11-30)
+      const { grenadier } = block
+      await requestModels([...block.models, ...looks.map(({ value }) => value.weapon.model),
+        ...grenadier ? [grenadier.model, grenadeModels.spoon] : []], { parallelAnimations: true })
+      const { body, model } = makeCharacter({ ...grenadier ?? block.description, dress: undefined })
+      if (grenadier) addGrenades(stage, body, model, 'spoon')
       stage.add(body, model)
       if ('crouched' in body) await fallFromCrouch(body, model)
       const infantry = enableInfantryLooks(stage, model)
@@ -350,9 +367,13 @@ const germanRifleman = {
     { id: 'pixel-art', name: 'Pixel art', value: true, uniform: kraljevoInfantry,
       aliases: ['drugi-svetski-rat-3d/nemacki-vojnik-3d/poljska-pixel-art'] },
   ],
+  // he throws a stick grenade as his special, so it is tried here before a game hands him one (owner, 2026-11-29)
   async create(stage, way, pixelArt) {
-    await requestModels(germanSoldierModule.models, { parallelAnimations: true })
-    const { body, model } = makeCharacter(germanSoldierModule.description)
+    const { grenadier, grenadierModel, models } = germanSoldierModule
+    await requestModels([grenadierModel, ...models.filter(model => model !== germanSoldierModule.meshModel), grenadeModels.stick],
+      { parallelAnimations: true })
+    const { body, model } = makeCharacter(grenadier)
+    addGrenades(stage, body, model, 'stick')
     const skin = model.mesh.getObjectByProperty('isSkinnedMesh', true)
     const original = skin.material
     let pixel

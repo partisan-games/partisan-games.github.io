@@ -1,0 +1,69 @@
+{
+  "date": "2026-11-29",
+  "tool": "image_gen",
+  "source": "poses.png",
+  "reference": "idle-reference.png",
+  "baseAtlas": "original-atlas.webp",
+  "prompt": "Draw FOUR new quiet IDLE BREATHING poses of EXACTLY this accepted adult partisan courier, in one horizontal row of FOUR equal cells. This is a subtle animation repair, NOT a redesign. Preserve the same recognizable clean-shaven young profile and facial features, brown hair, olive/khaki field cap with short brim, plain muted khaki shirt, dark suspenders and belt, plain olive-brown trousers, dark tall boots, same greenish shoulder satchel on screen LEFT hip and the same long wood-stock rifle slung diagonally along his back with barrel projecting above his screen-LEFT shoulder. His near hand holds the strap near his chest, far arm relaxed down. Same RIGHT-facing slightly three-quarter standing posture, lean realistic adult proportions and small head. Match the restrained hand-drawn pixel-art of the reference, small deliberate clusters and dark selective outlines, no anime/cartoon, oversized coarse pixels, painterly or realistic rendering. All four cells must have IDENTICAL HEAD, FACE, CAP and RIFLE position and size, fixed planted feet and ground baseline. Draw very restrained breathing in the torso, upper shirt and near forearm only: frame1 rest, frame2 small inhale, frame3 small fullest inhale, frame4 gentle exhale toward frame1. No bobbing, bouncing, stepping, head tilt, changing cap shape, moving the rifle, shrugging or waving. Keep the very small original motion scale; don't exaggerate the breathing to make it obvious. Leave the cap UNMARKED, no red insignia at all: a separate carefully registered small embroidered star will be placed later only on its actual front panel. No red pixels anywhere. Keep the same clothing colors and individual identity in every frame. Each cell has original aspect 288:256, generous transparent margins, entire rifle, head, satchel, hands and boots fully inside its own cell. NO shadows, ground, background, text, labels, grids, extra figures, attacks or injuries. Genuine transparent alpha. ONLY the four new whole-body idle poses.",
+  "status": "prepared-for-owner-review",
+  "preparation": "prepare.py",
+  "output": "registered-base.webp",
+  "runtimeOutput": "assets/images/game-ready/vojnici/partizanski-kurir-sprites.webp",
+  "cell": [
+    288,
+    256
+  ],
+  "gutter": 4,
+  "anchor": [
+    150,
+    244
+  ],
+  "decision": "Four newly drawn subtle idle poses replace only the old duplicate alternating idle row. All other rows unchanged; the authored small star is registered at one fixed front-cap coordinate by cap-stars/prepare.py.",
+  "placements": [
+    [
+      83,
+      41,
+      162,
+      244
+    ],
+    [
+      83,
+      41,
+      162,
+      244
+    ],
+    [
+      83,
+      41,
+      163,
+      244
+    ],
+    [
+      83,
+      41,
+      163,
+      244
+    ]
+  ],
+  "scale": 0.35802469135802467,
+  "sourceSha256": "f728643a5c76a6a4d279d5255ef800d56ba60725e5a04de1254bb9f1f3825be2",
+  "baseSha256": "4e401ab226320ef8c86b8bf032db4810108550742b57338e4aed1da5dce08e5e",
+  "outputSha256": "b4007f11e336e17f753997d26e54ed184cc70f66563bce0f511b9cf4bf39e85f",
+  "idleFrameSha256": [
+    "83385bb8df3f6434f47897f0a3723c8f4b1c462e886e5c23100b5b7a8ddd5da5",
+    "44cd4649442871071590fdefdd92b4005c530b6a5f5c331a4612678eebc8d4a3",
+    "05bb90f093444f3c9017938df7ca34e5dcce87ccea9c7475df3c69ccbbaa270f",
+    "6e8824a73c605f08e6aac3b4a2c5e8a7b1899a802bac110dcfcce44a396d2262"
+  ],
+  "star": {
+    "centre": [
+      143,
+      64
+    ],
+    "size": [
+      5,
+      5
+    ],
+    "sameMaskInAllFrames": true
+  }
+}

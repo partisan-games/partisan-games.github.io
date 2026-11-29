@@ -8,8 +8,6 @@ import PowerMeter from '/ui/PowerMeter.js'
 import { tankGun } from './TankGun.js'
 
 const shotLook = { flash: .105, shellReveal: .024, muzzleSmoke: .58, fireball: .28, impactSmoke: 1.1, trail: 12 }
-/** How quickly the barrel follows the lay of the shot, a share of the way each second. */
-const barrelPace = 10
 const textureLoader = new THREE.TextureLoader()
 
 function sprite(map, color, blending = THREE.NormalBlending) {
@@ -31,8 +29,6 @@ export default class TankGunModel {
     this.gun = gun
     this.mesh = new THREE.Group()
     this.shotSound = new Sound('cannon-shot.mp3', { profile: 'cannon', spatial: audioPoint(gun.tank) })
-    // the barrel goes down as the shot is charged, to show where the shell will come down (owner, 2026-11-28)
-    this.barrel = gun.tank.mesh.getObjectByName('gun')
     this.sounds = [this.shotSound]
     const [min, max] = tankGun.range
     this.power = new PowerMeter({ min, max, chargePerSecond: tankGun.charge })
@@ -114,10 +110,9 @@ export default class TankGunModel {
   }
 
   update(dt = 0) {
-    const { gun, seen, barrel } = this
+    const { gun, seen } = this
     this.power.value = gun.power
     this.power.render()
-    if (barrel) barrel.rotation.x += (gun.lay - barrel.rotation.x) * Math.min(1, dt * barrelPace)
     if (gun.lastShot !== seen.shot) {
       seen.shot = gun.lastShot
       this.shotSound.play()

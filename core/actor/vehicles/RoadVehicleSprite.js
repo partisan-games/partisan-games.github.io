@@ -5,6 +5,7 @@ import MuzzleFlash from '../effects/MuzzleFlash.js'
 import DamageSmoke from '../effects/DamageSmoke.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import roadVehicleArt from './roadVehicleArt.js'
+import { damageVisible } from '../wreckView.js'
 
 export { roadVehicleArt }
 
@@ -45,7 +46,7 @@ export default class RoadVehicleSprite extends BodySprite {
     if (!this.shown) return
     const { body } = this
     const moving = Math.abs(body.vx) > .025
-    const clip = body.dead ? 'dead' : this.sinceShot < .4 ? 'attack' : body.health.current < body.health.maximum / 2
+    const clip = body.dead ? 'dead' : this.sinceShot < .4 ? 'attack' : damageVisible(this)
       ? 'damaged' : moving ? 'drive' : 'idle'
     const time = body.state === 'wreck' ? this.sheet.seconds('dead')
       : body.dead ? body.stateTime : clip === 'attack' ? this.sinceShot : moving || clip === 'idle' ? this.elapsed : 0

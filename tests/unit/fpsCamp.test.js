@@ -447,7 +447,7 @@ test('FPS camp initializes with real model files, ten enemies and two first aids
   assert.equal(firstPerson.renderer.showTarget, true, 'the initial rifle has a crosshair')
   assert.equal(firstPerson.renderer.weaponSrc, '/assets/images/ui/savo.png', 'the initial rifle uses the original 2D drawing')
   assert.equal(avatar.current.pose, 'rifle')
-  assert.equal(repeat.player.reach, 100)
+  assert.equal(repeat.player.reach, repeat.player.gun.reach, 'the rifle reaches as far as a Kar98k')
   assert.equal(repeat.player.actions.attack, .48)
   const playerKeys = repeat.controllers.find(controller => controller.body === repeat.player && controller.input)
   repeat.player.face({ x: 0, z: -10 })
@@ -464,6 +464,8 @@ test('FPS camp initializes with real model files, ten enemies and two first aids
   }
   assert.equal(repeat.player.shotsFired, beforeShot + 1)
   assert.ok(weapons.playerView.ricochet, 'the shot runs through the real model impact effects')
+  // the bolt is worked before the next shot
+  repeat.player.update(repeat.player.gun.wait)
   repeat.player.attack()
   const { length } = repeat.player.swing
   repeat.player.swingOn(length / 2)

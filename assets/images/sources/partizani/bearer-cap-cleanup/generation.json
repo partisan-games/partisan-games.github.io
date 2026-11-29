@@ -1,0 +1,304 @@
+{
+  "date": "2026-11-29",
+  "tool": "image_gen",
+  "source": "cap-redraw.png",
+  "reference": "cap-reference.png",
+  "baseAtlas": "previous-atlas.webp",
+  "output": "assets/images/game-ready/vojnici/partisan-bearer.webp",
+  "prompt": "Edit ONLY this existing pixel-art Yugoslav partisan cloth cap, shown alone on a transparent canvas. Preserve its squat olive green silhouette, original plain flat olive fill, thin black contour and original slight three-quarter side perspective, same cap shape and view. Remove the ugly red smeared streak on its upper RIGHT outline entirely, restoring a clean black/olive edge there. Draw ONE very small sharply defined saturated red FIVE-POINTED STAR, one point upright, centered on the large flat FRONT panel above the wearer's forehead, slightly to the right of image center. It is a tidy embroidered insignia, not paint, stain or liquid: absolutely NO red outside that small star, no drips, smear, glow, halo, shading on the star or red outline. Keep the star about one seventh of the cap width, at the middle height of the front panel, safely separated from every cap edge. Pure deliberate pixel-art clusters, no gradients, no new textures or realistic cloth, same restrained simple game drawing. Show ONLY this single corrected cap with its whole outline and transparent background. No head, face, hair, person, letters, extra objects or additional cap variations.",
+  "status": "prepared-for-owner-review",
+  "preparation": "prepare.py",
+  "description": "Remove old red cap-edge streaks; register the newly drawn compact star on the front panel. Preserve the entire actor outside these small masks, including wounds on the uniform.",
+  "caps": [
+    {
+      "cell": [
+        0,
+        0
+      ],
+      "capBox": [
+        119,
+        27,
+        168,
+        49
+      ],
+      "starCentre": [
+        146,
+        39
+      ],
+      "angle": 0,
+      "removedSpillPixels": 45
+    },
+    {
+      "cell": [
+        0,
+        1
+      ],
+      "capBox": [
+        120,
+        27,
+        169,
+        49
+      ],
+      "starCentre": [
+        147,
+        39
+      ],
+      "angle": 0,
+      "removedSpillPixels": 53
+    },
+    {
+      "cell": [
+        0,
+        2
+      ],
+      "capBox": [
+        120,
+        27,
+        169,
+        49
+      ],
+      "starCentre": [
+        147,
+        39
+      ],
+      "angle": 0,
+      "removedSpillPixels": 57
+    },
+    {
+      "cell": [
+        0,
+        3
+      ],
+      "capBox": [
+        120,
+        27,
+        169,
+        49
+      ],
+      "starCentre": [
+        147,
+        39
+      ],
+      "angle": 0,
+      "removedSpillPixels": 56
+    },
+    {
+      "cell": [
+        1,
+        0
+      ],
+      "capBox": [
+        119,
+        22,
+        168,
+        44
+      ],
+      "starCentre": [
+        146,
+        34
+      ],
+      "angle": 0,
+      "removedSpillPixels": 56
+    },
+    {
+      "cell": [
+        1,
+        1
+      ],
+      "capBox": [
+        119,
+        23,
+        168,
+        46
+      ],
+      "starCentre": [
+        146,
+        35
+      ],
+      "angle": 0,
+      "removedSpillPixels": 54
+    },
+    {
+      "cell": [
+        1,
+        2
+      ],
+      "capBox": [
+        119,
+        26,
+        168,
+        48
+      ],
+      "starCentre": [
+        146,
+        38
+      ],
+      "angle": 0,
+      "removedSpillPixels": 59
+    },
+    {
+      "cell": [
+        1,
+        3
+      ],
+      "capBox": [
+        119,
+        23,
+        169,
+        46
+      ],
+      "starCentre": [
+        147,
+        35
+      ],
+      "angle": 0,
+      "removedSpillPixels": 52
+    },
+    {
+      "cell": [
+        2,
+        0
+      ],
+      "capBox": [
+        121,
+        26,
+        171,
+        50
+      ],
+      "starCentre": [
+        149,
+        39
+      ],
+      "angle": 0,
+      "removedSpillPixels": 38
+    },
+    {
+      "cell": [
+        2,
+        1
+      ],
+      "capBox": [
+        109,
+        31,
+        160,
+        60
+      ],
+      "starCentre": [
+        140,
+        45
+      ],
+      "angle": 15,
+      "removedSpillPixels": 45
+    },
+    {
+      "cell": [
+        2,
+        2
+      ],
+      "capBox": [
+        116,
+        31,
+        165,
+        56
+      ],
+      "starCentre": [
+        145,
+        44
+      ],
+      "angle": 10,
+      "removedSpillPixels": 42
+    },
+    {
+      "cell": [
+        2,
+        3
+      ],
+      "capBox": [
+        116,
+        26,
+        167,
+        53
+      ],
+      "starCentre": [
+        145,
+        40
+      ],
+      "angle": 10,
+      "removedSpillPixels": 49
+    },
+    {
+      "cell": [
+        3,
+        0
+      ],
+      "capBox": [
+        111,
+        19,
+        162,
+        43
+      ],
+      "starCentre": [
+        139,
+        31
+      ],
+      "angle": 5,
+      "removedSpillPixels": 49
+    },
+    {
+      "cell": [
+        3,
+        1
+      ],
+      "capBox": [
+        98,
+        34,
+        150,
+        63
+      ],
+      "starCentre": [
+        128,
+        47
+      ],
+      "angle": 15,
+      "removedSpillPixels": 51
+    },
+    {
+      "cell": [
+        3,
+        2
+      ],
+      "capBox": [
+        155,
+        110,
+        205,
+        145
+      ],
+      "starCentre": [
+        184,
+        130
+      ],
+      "angle": -15,
+      "removedSpillPixels": 64
+    },
+    {
+      "cell": [
+        3,
+        3
+      ],
+      "capBox": [
+        224,
+        173,
+        262,
+        219
+      ],
+      "starCentre": null,
+      "angle": 0,
+      "removedSpillPixels": 42
+    }
+  ],
+  "sourceSha256": "00b5793fc36d19ae4ae9fa01d932e2654e43b0a6689e39d8cde4f2f3d5b26352",
+  "baseSha256": "ce9484d84490ce833e9c9217951caa36b08ba7bccc0b8fbed73c0c445f11802f",
+  "outputSha256": "d2fe066383359eaa46b2770702f75b3f905cc4bc1e8a62bfd26a08b0ea64a057",
+  "changedPixels": 995,
+  "alphaUnchanged": true
+}

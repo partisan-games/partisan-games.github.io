@@ -4,6 +4,7 @@ import { createPageElements } from './helpers/dom.js'
 import { loadAtlas } from './helpers/atlas.js'
 
 const context = { save() {}, restore() {}, translate() {}, rotate() {}, scale() {}, drawImage() {} }
+
 let wreckFor, bodyImage, Tank, tankKinds, TankSprite, vehicleArt, AntiTankGun, AntiTankGunSprite, Bunker, bunkerKinds,
   BunkerSprite, Vehicle, vehicleKinds, VehicleSprite, kinds, Flak, FlakSprite, projection, GameSession
 
@@ -33,6 +34,62 @@ function readyWreck(body, width) {
   Object.defineProperties(image, { complete: { value: true, configurable: true }, naturalWidth: { value: width, configurable: true } })
   return image
 }
+
+test('downed side-view fighters and dive bombers keep their damaged burning airframes grounded in either direction', async t => {
+  const { default: Fighter } = await import('/core/gameplay/bodies/aircraft/Fighter.js')
+  const { default: FighterSprite } = await import('/core/actor/aircraft/FighterSprite.js')
+  const { default: DiveBomber } = await import('/core/gameplay/bodies/aircraft/DiveBomber.js')
+  const { default: DiveBomberSprite } = await import('/core/actor/aircraft/DiveBomberSprite.js')
+  for (const [Aircraft, View, width, height] of [[Fighter, FighterSprite, 404, 132], [DiveBomber, DiveBomberSprite, 400, 148]])
+    for (const way of [-1, 1]) {
+      const session = new GameSession()
+      t.after(() => session.dispose())
+      const body = new Aircraft({ clock: session.clock, x: 10, y: 15, groundAt: () => 2 })
+      body.face(way)
+      body.vx = way * 12
+      body.vy = 0
+      const view = new View(body, { projection })
+      loadAtlas(view, width, height)
+      loadAtlas(view.damageArt, width, height)
+      Object.defineProperty(view.damageArt.image, 'complete', { value: true, configurable: true })
+      const burst = t.mock.method(view.burst, 'start', () => {})
+      const fires = []
+      view.flame = { update() {}, render: () => fires.push([view.flame.x, view.flame.y]) }
+      const draws = []
+      const drawContext = { ...context, drawImage: image => draws.push(image) }
+      const size = [view.width, view.height]
+      body.takeHit(body.health.maximum)
+      view.update(0)
+      assert.equal(view.picture, view.damageArt.image, 'death must not restore the intact painting')
+      if (view.propeller) assert.equal(view.propeller.visible, true, 'the propeller remains on the falling aircraft')
+      const blades = view.propellers && t.mock.method(view.propellers, 'renderLocal', () => {})
+      if (blades) view.drawOver(drawContext)
+      for (let i = 0; i < 100 && !body.crashed; i++) {
+        body.update(.1)
+        view.update(.1)
+      }
+      assert.equal(body.crashed, true)
+      assert.equal(burst.mock.callCount(), 1)
+      assert.equal(view.visible, true)
+      if (view.propeller) assert.equal(view.propeller.visible, false, 'the crashed engine no longer spins above the wreck')
+      assert.equal(view.angle, 0)
+      const { art } = view.damageArt
+      const bottom = view.y + (art.bounds[3] / art.height - .5) * view.height
+      assert.ok(Math.abs(bottom - projection.point(body).y) < 1e-9, 'visible airframe rests on the impact ground')
+      assert.deepEqual([view.width, view.height], size)
+      const resting = [body.x, body.y, view.x, view.y, view.angle]
+      for (let i = 0; i < 120; i++) {
+        body.update(.1)
+        view.update(.1)
+      }
+      view.render(drawContext)
+      assert.deepEqual([body.x, body.y, view.x, view.y, view.angle], resting)
+      assert.equal(draws[0], view.damageArt.image)
+      assert.equal(fires.length, 1, 'the damaged grounded airframe keeps burning')
+      if (blades) assert.equal(blades.mock.callCount(), 1, 'the propeller layer is not drawn after impact')
+      assert.equal(burst.mock.callCount(), 1, 'impact does not repeat')
+    }
+})
 
 test('the Potez propeller sits on its hub before the game has run a frame, as behind the start screen', async t => {
   const { default: Potez } = await import('/core/gameplay/bodies/aircraft/Potez.js')
@@ -213,4 +270,71 @@ test('the player boat draws damage and then its wreck at the same size and bow p
   assert.equal(bodyImage(view), wreck)
   assert.deepEqual([view.width, view.height], size)
   assert.deepEqual(view.projection.point(boat.muzzle), bow)
+})
+
+test('registered damage pictures appear before smoke, clear on repair, and retain the heavy stage', async() => {
+  createPageElements()
+  const { damageBySource } = await import('/core/actor/reinforcementArt.js')
+  const { default: Body } = await import('/core/gameplay/bodies/Body.js')
+  const { default: BodySprite } = await import('/core/actor/BodySprite.js')
+  const { default: DamageSmoke } = await import('/core/actor/effects/DamageSmoke.js')
+  for (const src of Object.keys(damageBySource)) {
+    const body = new Body({ health: 100, states: { idle: {}, dead: {} } })
+    const view = new BodySprite(body, src, { projection })
+    for (const art of [view.damageArt, view.heavyArt].filter(Boolean)) {
+      loadAtlas(art, art.art.width, art.art.height)
+      Object.defineProperty(art.image, 'complete', { value: true, configurable: true })
+    }
+    const smoke = view.children.find(child => child instanceof DamageSmoke)
+    body.takeHit(40)
+    assert.equal(bodyImage(view), view.image, src + ': intact at 60%')
+    body.takeHit(5)
+    assert.equal(bodyImage(view), view.damageArt.image, src + ': painted damage at 55%')
+    assert.equal(smoke.active, false, src + ': no smoke at 55%')
+    body.takeHit(5)
+    assert.equal(smoke.active, false, src + ': no smoke at 50%')
+    body.takeHit(5)
+    assert.equal(smoke.active, true, src + ': smoke below 50%')
+    body.takeHit(21)
+    assert.equal(bodyImage(view), view.heavyArt?.image ?? view.damageArt.image, src + ': heavy damage retained')
+    body.health.reset()
+    assert.equal(bodyImage(view), view.image, src + ': repaired picture')
+    assert.equal(smoke.active, false, src + ': repaired smoke')
+  }
+})
+
+test('custom vehicle and aircraft atlases show damage before their smoke without changing death or repair', async t => {
+  createPageElements()
+  const { default: Body } = await import('/core/gameplay/bodies/Body.js')
+  const { default: RoadVehicleSprite, roadVehicleArt } = await import('/core/actor/vehicles/RoadVehicleSprite.js')
+  const { default: GunCarrierSprite, gunCarrierPictures } = await import('/core/actor/vehicles/GunCarrierSprite.js')
+  const { default: PictureAircraftSprite, aircraftPictures } = await import('/core/actor/aircraft/PictureAircraftSprite.js')
+  const { default: DamageSmoke } = await import('/core/actor/effects/DamageSmoke.js')
+  const views = [
+    ...Object.keys(roadVehicleArt).map(id => body => new RoadVehicleSprite(body, { id, projection })),
+    ...Object.values(gunCarrierPictures).map(picture => body => new GunCarrierSprite(body, { picture, projection })),
+    ...Object.values(aircraftPictures).map(picture => body => new PictureAircraftSprite(body, { picture, projection })),
+  ]
+  for (const create of views) {
+    const body = new Body({ health: 100, states: { idle: {}, dead: {} } })
+    body.shotsFired = body.gunPitch = 0
+    const view = create(body)
+    view.flammable = false
+    const clips = []
+    t.mock.method(view.sheet, 'drawLocal', (ctx, actor, clip) => clips.push(clip))
+    const smoke = view.children.find(child => child instanceof DamageSmoke)
+    for (const [amount, clip, smoking] of [[40, 'idle', false], [5, 'damaged', false], [10, 'damaged', true]]) {
+      body.takeHit(amount)
+      view.render(context)
+      assert.equal(clips.at(-1), clip, view.image.src)
+      assert.equal(smoke.active, smoking)
+    }
+    body.health.reset()
+    view.render(context)
+    assert.equal(clips.at(-1), 'idle')
+    body.takeHit(100)
+    view.render(context)
+    assert.equal(clips.at(-1), 'dead')
+    assert.equal(smoke.active, false)
+  }
 })

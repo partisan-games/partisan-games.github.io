@@ -91,7 +91,7 @@ export default class FpsBaseScene extends Scene3D {
     this.prisonerAvatar = avatar
     const weapons = new CampWeapons({ player: this.player, playerView: playerModel, avatar, queries: enemyWorld,
       canTake: () => this.session.state === 'running', touch: input.screen, guardSounds: soldiers.map(soldier => soldier.attackSound) })
-    weapons.equip(germanSoldier.twoHandedWeapon, germanSoldier.attackSound)
+    weapons.equip(germanSoldier.twoHandedWeapon, germanSoldier.attackSound, germanSoldier.firearm)
     this.add(this.player, playerModel, new FirstPersonView(this.player, { camera: this.camera,
       weaponSrc: () => avatar.current.pose === 'rifle' ? '/assets/images/ui/savo.png' : null, behind: 0 }),
     avatar, weapons)

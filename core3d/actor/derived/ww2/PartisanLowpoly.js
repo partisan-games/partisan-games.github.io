@@ -20,4 +20,4 @@ const meshModel = { file: 'partisan-lowpoly.fbx', angle: Math.PI, animDict, pref
 export const models = [meshModel, rifle]
 
 /** How it looks, sounds and acts, for a character made of a body and its model. */
-export const description = { firearm: 'mauserM24', model: meshModel, animDict, twoHandedWeapon: rifle, attackSound: 'rifle.mp3', body: { reach: 10 } }
+export const description = { firearm: 'mauserM24', model: meshModel, animDict, twoHandedWeapon: rifle, attackSound: 'rifle.mp3' }

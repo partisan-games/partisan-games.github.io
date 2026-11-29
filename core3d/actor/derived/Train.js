@@ -2,14 +2,14 @@ import * as THREE from 'three'
 import { loadedModel } from '/core3d/assets/models.js'
 
 /**
- * The rolling stock of a freight train, each its model in metres along z, standing on the rails at its middle:
- * `length` from buffer to buffer.
+ * The rolling stock of a freight train, each its model in metres along z, from buffer to buffer. The locomotive's model
+ * has its leading wheels towards +z, so it is turned to lead towards -z, away from its train.
  */
 export const railwayCars = {
-  locomotive: { name: 'Lokomotiva', model: { file: 'vehicle/train/locomotive/locomotive.glb', size: 4.6 }, length: 7.9 },
-  boxcar: { name: 'Teretni vagon', model: { file: 'vehicle/train/boxcar/model.glb', scale: 1 }, length: 12.74 },
-  'high-boxcar': { name: 'Visoki vagon', model: { file: 'vehicle/train/high-boxcar/model.glb', scale: 1 }, length: 11.98 },
-  'ore-car': { name: 'Rudni vagon', model: { file: 'vehicle/train/ore-car/model.glb', scale: 1 }, length: 12.45 },
+  locomotive: { name: 'Lokomotiva', model: { file: 'vehicle/train/locomotive/locomotive.glb', size: 4.6, angle: Math.PI } },
+  boxcar: { name: 'Teretni vagon', model: { file: 'vehicle/train/boxcar/model.glb', scale: 1 } },
+  'high-boxcar': { name: 'Visoki vagon', model: { file: 'vehicle/train/high-boxcar/model.glb', scale: 1 } },
+  'ore-car': { name: 'Rudni vagon', model: { file: 'vehicle/train/ore-car/model.glb', scale: 1 } },
 }
 
 /** What to load; a game awaits requestModels(models) before it makes a train. */
@@ -18,25 +18,22 @@ export const models = Object.values(railwayCars).map(({ model }) => model)
 /** The cars a freight train is made of, behind its locomotive. */
 export const wagons = Object.keys(railwayCars).filter(kind => kind !== 'locomotive')
 
-/** Metres between the buffers of two cars. */
-const coupling = .6
-
 /**
  * A train of `cars`, kinds of `railwayCars` from the front, the locomotive first: the cars one behind the other along
- * +z, the whole train centred on its middle.
+ * +z, coupled buffer to buffer, as long as their models are (owner, 2026-11-30), the whole train centred on its middle.
  */
 export default class Train {
   constructor(cars = ['locomotive', 'boxcar', 'ore-car', 'boxcar']) {
     this.mesh = new THREE.Group()
     this.mesh.name = 'Train'
-    const lengths = cars.map(kind => railwayCars[kind].length)
-    this.length = lengths.reduce((sum, length) => sum + length, 0) + coupling * (cars.length - 1)
-    let front = -this.length / 2
-    cars.forEach((kind, i) => {
+    let back = 0
+    for (const kind of cars) {
       const car = loadedModel(railwayCars[kind].model).clone(true)
-      car.position.z = front + lengths[i] / 2
+      const { min, max } = new THREE.Box3().setFromObject(car)
+      car.position.z += back - min.z
+      back += max.z - min.z
       this.mesh.add(car)
-      front += lengths[i] + coupling
-    })
+    }
+    for (const car of this.mesh.children) car.position.z -= back / 2
   }
 }

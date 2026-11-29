@@ -25,4 +25,14 @@ export const meshModel = { file: 'german-soldier.fbx', angle: Math.PI, prefix: '
 export const models = [meshModel, rifle]
 
 /** How it looks, sounds and acts, for a character made of a body and its model. */
-export const description = { firearm: 'kar98k', uniform: germanBlueGrey, model: meshModel, animDict, twoHandedWeapon: rifle, attackSound: 'rifle.mp3', body: { reach: 10 } }
+export const description = { firearm: 'kar98k', uniform: germanBlueGrey, model: meshModel, animDict, twoHandedWeapon: rifle, attackSound: 'rifle.mp3' }
+
+/**
+ * The same rifleman with stick grenades, which he throws as his `special`, a body's `GrenadeHand` lets them go. The
+ * throw begins after its first second, where the hand goes to the mouth to pull a pin with the teeth, as a spoon
+ * grenade is set off and not a stick grenade (owner, 2026-11-30).
+ */
+const grenadierClips = { ...animDict, special: 'Toss Grenade' }
+export const grenadierModel = { ...meshModel, animDict: { ...meshModel.animDict, special: grenadierClips.special },
+  clipStarts: { [grenadierClips.special]: 1 } }
+export const grenadier = { ...description, model: grenadierModel, animDict: grenadierClips }

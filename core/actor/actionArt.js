@@ -11,13 +11,25 @@ export const italianMovement = {
   },
 }
 
-/** One registered sheet for the approved partisan and all his supplementary actions. */
+/** Standing poses supplement the approved kneeling and movement art without replacing it. */
+const partisanStanding = {
+  view: 'side', src: 'game-ready/vojnici/partizanski-strelac-standing.webp',
+  width: 256, height: 224, gutter: 4, anchor: { x: 128, y: 196 },
+  standingPixels: 180, bounds: [28, -4, 228, 196],
+  clips: {
+    idle: { row: 0, ms: [700, 700, 700, 700], loop: true },
+    attack: { row: 1, ms: [90, 70, 120, 120], muzzle: { x: 188, y: 54, flash: .4 } },
+  },
+}
+
+/** The approved partisan and his supplementary standing actions. */
 export const partisanMovement = {
   uniform: partisanMixed, firearm: 'mauserM24',
   view: 'side',
   src: 'game-ready/vojnici/partizanski-strelac-standard.webp',
   width: 256, height: 224, gutter: 4, anchor: { x: 128, y: 196 },
   standingPixels: 180, bounds: [28, -4, 228, 196], stride: 1, sound: 'rifle.mp3', soundVolume: .25,
+  parts: [partisanStanding],
   clips: {
     crouch: { row: 0, ms: [350, 350, 350, 350], loop: true },
     crouchAttack: { row: 0, frameColumns: [4, 5, 6, 7], ms: [100, 100, 100, 100] },

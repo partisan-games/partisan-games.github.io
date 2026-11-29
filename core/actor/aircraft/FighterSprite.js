@@ -17,7 +17,7 @@ const burstLift = 64
 
 /**
  * How a Bf 109 body looks and sounds in 2D: the plane with its spinning propeller, the bang of its guns and its
- * bullets, its fire once shot down, and the burst where its wreck crashes, after which it is gone. It only reads the
+ * bullets, its fire once shot down, and the burst where its damaged airframe stays on the ground. It only reads the
  * body.
  */
 export default class FighterSprite extends BodySprite {
@@ -32,6 +32,21 @@ export default class FighterSprite extends BodySprite {
     this.crashSeen = body.crashed
     this.propellerTurn = 0
     this.propellerSpin = propeller.spin
+  }
+
+  /** A downed fighter keeps the existing damaged drawing, including while it falls. */
+  get picture() {
+    const damaged = this.damageArt?.image
+    return this.body.dead && damaged?.complete && damaged.naturalWidth > 0 ? damaged : super.picture
+  }
+
+  /** After impact, lay the airframe level with its visible bottom resting on the ground. */
+  fit() {
+    super.fit()
+    if (!this.body.crashed) return
+    this.angle = 0
+    const { height, bounds: [, , , bottom] } = this.damageArt.art
+    this.y -= (bottom / height - .5) * this.height
   }
 
   /**
@@ -53,7 +68,7 @@ export default class FighterSprite extends BodySprite {
     part.setPosition(this.x + hubX * cos - hubY * sin, this.y + hubX * sin + hubY * cos)
     part.angle = this.angle
     part.flipY = this.flipY
-    part.visible = this.visible
+    part.visible = this.visible && !this.body.crashed
   }
 
   update(dt) {
@@ -63,7 +78,6 @@ export default class FighterSprite extends BodySprite {
     this.shotsSeen = body.shotsFired
     if (body.crashed && !this.crashSeen) this.burst.start(this.x, this.y - burstLift)
     this.crashSeen = body.crashed
-    this.visible = !body.crashed
     this.spinPropeller(dt)
     this.syncViews(body.bullets.projectiles, bullet => new BulletSprite(bullet, this.projection))
   }

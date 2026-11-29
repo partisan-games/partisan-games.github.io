@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-29",
+  "tool": "image_gen",
+  "source": "cleaned-head.png",
+  "reference": "cap-reference.png",
+  "prompt": "Targeted cleanup of the supplied ORIGINAL simple pixel-art grenadier head, for an existing 2D game. Remove ONLY the red blob projecting from the front-right edge of his small dark grey cloth cap. Restore that cap edge in clean grey and black using the same simple flat pixel style. Keep his face, hair, tiny eye, skin colors, cap shape, dimensions, orientation and every non-red detail exactly as in the reference. He is seen in strict side profile and the front centre of the cap is not properly visible, so DO NOT add a replacement star, dot, badge or any red anywhere. The requested result is simply the same recognizable existing little head with a clean UNMARKED grey cap, no redesign or added detail. Transparent background, same framing, no extra objects, text, shadow, glow or gradients.",
+  "status": "prepared-for-owner-review",
+  "preparation": "prepare.py",
+  "decision": "Do not force insignia onto the original grenadier cap edge: the physical front-centre panel is unclear in profile. Remove only the old cap badge pixels; preserve the face, weapon, animation and wound marks.",
+  "outputs": {
+    "bombas-original-dorada.webp": {
+      "sha256": "b313dc2265e7f4e3a4685ef0f82b4764d83c4b1234b62cb47e074aaf000bf35d",
+      "baseSha256": "23fd9bf02c5c509f8bc8ac060ecd84e174ed7333141cb32753dd6790fd056a63",
+      "poses": 24,
+      "changedPixels": 619,
+      "alphaUnchanged": true
+    },
+    "bombas-original-hit.webp": {
+      "sha256": "78e2061ed8afb281181b589df1c61ff1ff2f3bbf3cebeb494ab27f467a717b6a",
+      "baseSha256": "0300d0fc343d2eda190cbb8826c2846476b7678d5f89c3ec32d525fb04f0eb02",
+      "poses": 4,
+      "changedPixels": 64,
+      "alphaUnchanged": true
+    }
+  },
+  "sourceSha256": "a5ba96ffecd9694ed473c56a20be9c24ad63f532bf9fa3c34c3e4d190324f2ef"
+}

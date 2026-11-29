@@ -1,4 +1,4 @@
-import { aimError } from '../Firearm.js'
+import { aimAt } from '../Firearm.js'
 
 /** The seconds between a defender's shots, at least and at most; his aim is off by a soldier's `aimError`. */
 export const defender = { pause: [2, 4] }
@@ -27,12 +27,7 @@ export default class Defender {
     const targets = this.enemies.filter(enemy => enemy.alive && enemy.exposed !== false)
     if (!targets.length) return
     const target = targets[Math.floor(this.random() * targets.length)]
-    const { eye } = body
-    const dx = target.x - eye.x, dy = target.y - eye.y, dz = target.z - eye.z
-    const error = aimError(Math.hypot(dx, dy, dz))
-    const off = () => (this.random() * 2 - 1) * error
-    body.yaw = Math.atan2(-dz, dx) + off()
-    body.pitch = Math.atan2(dy, Math.hypot(dx, dz)) + off()
+    aimAt(body, body.eye, target, this.random)
     body.attack()
     this.wait = this.nextPause()
   }

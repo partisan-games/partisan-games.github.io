@@ -18,6 +18,7 @@ import Building from '/core/gameplay/bodies/buildings/Building.js'
 import Tower, { airfieldTower } from '/core/gameplay/bodies/buildings/Tower.js'
 import CharacterKeys from '/core/gameplay/controllers/CharacterKeys.js'
 import CharacterAI from '/core/gameplay/controllers/CharacterAI.js'
+import { firearmOf } from '/core/gameplay/Firearm.js'
 import { computerDamage } from '/core/gameplay/damage.js'
 import Input from '/core/io/Input.js'
 import { inputLayouts } from '/core/io/inputLayouts.js'
@@ -75,7 +76,7 @@ export default class FpsAirportScene extends Scene3D {
     // the player's targets: the parked planes, the towers and the soldiers
     this.enemies = []
     const playerSolids = []
-    this.player = new Character({ x: 100, size: { length: .4, height: 1.78, width: .4 }, reach: 100, jumping: 'fly',
+    this.player = new Character({ x: 100, size: { length: .4, height: 1.78, width: .4 }, gun: firearmOf('mauserM24'), jumping: 'fly',
       strikeHeight: .82, targets: this.enemies, ...worldQueries(playerSolids) })
     this.player.face({ x: 78, z: 48 })
     this.controllers.push(new CharacterKeys(this.player, new Input(inputLayouts.firstPerson)),

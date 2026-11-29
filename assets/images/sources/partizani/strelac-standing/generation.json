@@ -1,0 +1,123 @@
+{
+  "date": "2026-11-29",
+  "tool": "image_gen",
+  "source": "poses.png",
+  "reference": "standing-reference.png",
+  "baseAtlas": "assets/images/game-ready/vojnici/partizanski-strelac-standard.webp",
+  "output": "assets/images/game-ready/vojnici/partizanski-strelac-standing.webp",
+  "prompt": "Draw eight supplementary STANDING animation poses of EXACTLY the accepted Yugoslav partisan rifleman in the two references, for the same side-view pixel-art game. Do not redesign the character. Reference 1 is his standing silhouette and scale; reference 2 establishes his exact shoulder aiming position and long wooden bolt-action rifle. Preserve his plain tan/khaki collared shirt, dark brown suspenders and belt, plain olive-gray trousers, dark brown tall boots, tan partisan side cap with its existing small star, same short brown hair and simple natural adult profile. Keep the recognizable lean adult proportions, small head, simple flat deliberate pixel clusters, selective dark outline, muted original game palette. No added camouflage, patterned cloth, dramatic shading, realism or cute cartoon proportions. EXACT 4 columns x 2 rows, eight equal cells, each cell aspect 256:224, full whole figure facing RIGHT with identical foot baseline, same figure size, generous transparent margins. ROW1: four subtle standing idle breathing poses holding the rifle ready across his waist as in reference1, feet planted and head steady. ROW2: four standing shoulder-aiming firing-cycle poses: aim level; restrained shoulder recoil with hands firmly gripping the rifle; settle; recover exact aiming position. Use the rifle from reference2 but with knees straight or only naturally slightly braced, not kneeling, crouching or walking. Keep the SAME rifle barrel tip in the SAME location through the four aiming poses, with the butt against the shoulder, no bent weapon or detached hands. NO muzzleflash, smoke, sparks or projectiles: the game adds its own flash. No injury, wounds, blood, fallen figures, text, labels, grid, ground, cast shadows or background. Real transparent alpha around all eight isolated figures. Only the new eight standing poses, not the reference images or any additional action.",
+  "status": "prepared-for-owner-review",
+  "identity": "Existing partisan rifleman; same mixed clothing and rifle, no new historical unit attribution.",
+  "cell": [
+    256,
+    224
+  ],
+  "gutter": 4,
+  "anchor": [
+    128,
+    196
+  ],
+  "bounds": [
+    28,
+    -4,
+    228,
+    196
+  ],
+  "standingPixels": 180,
+  "clips": {
+    "idle": {
+      "row": 0,
+      "ms": [
+        700,
+        700,
+        700,
+        700
+      ],
+      "loop": true
+    },
+    "attack": {
+      "row": 1,
+      "ms": [
+        90,
+        70,
+        120,
+        120
+      ]
+    }
+  },
+  "placements": [
+    [
+      34,
+      16,
+      169,
+      196
+    ],
+    [
+      34,
+      14,
+      169,
+      196
+    ],
+    [
+      35,
+      14,
+      169,
+      196
+    ],
+    [
+      33,
+      18,
+      170,
+      196
+    ],
+    [
+      41,
+      17,
+      190,
+      196
+    ],
+    [
+      38,
+      17,
+      188,
+      196
+    ],
+    [
+      40,
+      17,
+      188,
+      196
+    ],
+    [
+      40,
+      17,
+      189,
+      196
+    ]
+  ],
+  "muzzles": [
+    [
+      189,
+      54.5
+    ],
+    [
+      187,
+      52.5
+    ],
+    [
+      187,
+      54.5
+    ],
+    [
+      188,
+      54.5
+    ]
+  ],
+  "scale": 0.47493403693931396,
+  "sha256": {
+    "poses.png": "b1a1ea6033e42b6e5fa9503a5cf139682d955693cfe8bbf31db55197f60f75d7",
+    "standing-reference.png": "3ecc85bd9f85db7ba36f5411350bf11419dd8ec5f03a9ecd1bacf4efa7752abe",
+    "assets/images/game-ready/vojnici/partizanski-strelac-standard.webp": "c381224d644ae88532526c0007af74e82c1e0133c42272b7c45857b197711f7d",
+    "assets/images/game-ready/vojnici/partizanski-strelac-standing.webp": "20582da64ac570a63f2022ef9708314992b0e4e0e14372a155d23e23d9331bab"
+  }
+}

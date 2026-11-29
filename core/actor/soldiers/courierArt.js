@@ -9,7 +9,7 @@ export default {
     aim: { row: 0, ms: [350, 350, 350, 350], loop: true },
     attack: { row: 1, ms: [80, 80, 80, 80], muzzle: { x: 247, y: 141, angle: 0 } },
     dead: { row: 2, ms: [160, 160, 160, 160] },
-    idle: { row: 3, ms: [400, 400, 400, 400], loop: true },
+    idle: { row: 3, ms: [650, 650, 650, 650], loop: true },
     walk: { row: 4, ms: [200, 200, 200, 200], loop: true },
     raisedAttack: { row: 5, ms: [80, 80, 80, 80], muzzle: { x: 222, y: 62, angle: -Math.PI / 4 } },
     hit: { row: 6, ms: [80, 80, 80, 80] },

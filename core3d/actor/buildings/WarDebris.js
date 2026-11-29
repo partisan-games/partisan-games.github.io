@@ -47,7 +47,28 @@ export const warDebris = {
   'ammunition-box': { name: 'Sanduk municije', model: { file: 'item/ammunition-box/scene.gltf', size: .4, fitVisible: true } },
   // the Italian armoured car of the Great War, still with Italian units in Yugoslavia in 1941-1943
   'lancia-1zm': { name: 'Lancia 1ZM', game: 'Zajednička biblioteka',
-    model: { file: 'vehicle/armored-car/lancia-1ZM/lancia.fbx', size: 2.8, fitVisible: true } },
+    model: { file: 'vehicle/armored-car/lancia-1ZM/lancia.fbx', size: 2.8, fitVisible: true }, prepare: linearAndOpen },
+}
+
+/**
+ * A model whose file gives its colours already linear, which loading takes for sRGB and darkens again, and some of
+ * whose faces are turned inwards, so it shows through from one side: its own copies of its materials, with the
+ * colours as written and both sides drawn (Lancia 1ZM, 2026-11-30).
+ */
+function linearAndOpen(mesh) {
+  const copies = new Map()
+  const copy = material => {
+    if (!copies.has(material)) {
+      const fixed = material.clone()
+      fixed.color?.convertLinearToSRGB()
+      fixed.side = DoubleSide
+      copies.set(material, fixed)
+    }
+    return copies.get(material)
+  }
+  mesh.traverse(part => {
+    if (part.isMesh) part.material = Array.isArray(part.material) ? part.material.map(copy) : copy(part.material)
+  })
 }
 
 /** What to load; a game awaits requestModels(models) before it makes a piece of debris. */
@@ -58,6 +79,7 @@ export default class WarDebris {
   constructor(kind) {
     this.kind = kind
     this.mesh = loadedModel(warDebris[kind].model).clone(true)
+    warDebris[kind].prepare?.(this.mesh)
     if (kind === 'army-truck') {
       const windows = this.mesh.getObjectByName(armyWindows)
       if (windows) windows.material = glass
