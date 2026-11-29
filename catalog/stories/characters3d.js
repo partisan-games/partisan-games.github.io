@@ -1,9 +1,9 @@
-import { MathUtils, NearestFilter, NearestMipmapLinearFilter, Vector3 } from 'three'
+import { MathUtils, NearestFilter, NearestMipmapLinearFilter } from 'three'
 import Stage3D from '../Stage3D.js'
 import TwoHandedGrip from '/core3d/actor/characters/TwoHandedGrip.js'
 import dressFighter, { outfitTexture } from '/core3d/actor/characters/dressFighter.js'
-import { variants, infantryWeapons, infantryModels } from '/core3d/actor/derived/ww2/partisanLooks.js'
-import makeInfantryFighter, * as infantryFighterModule from '/core3d/actor/characters/InfantryFighter.js'
+import { variants, infantryWeapons, regular } from '/core3d/actor/derived/ww2/partisanLooks.js'
+import { clipFor } from '/core3d/actor/characters/fall.js'
 import * as italianLooksModule from '/core3d/actor/derived/ww2/italianLooks.js'
 import { poseSurrender, surrenderArms } from '/core3d/actor/characters/surrenderPose.js'
 import { loadedModel, requestModels } from '/core3d/assets/models.js'
@@ -84,7 +84,7 @@ const brownSavoLook = {
   value: { ...variants.smedji, ...brownSavoPixel.value, outfit: { avocado: variants.smedji.outfit.avocado } },
 }
 const crniPixelLook = pixelOutfitLook({
-  'mat_11-27373E00.jpg': 'crni-pixel-art/cap.webp',
+  'mat_11-27373E00.jpg': 'worker-cap-star/pixel-art.webp',
   'mat_12-27374460.jpg': 'crni-pixel-art/face.webp',
   'mat_14-color_0.467440-0.467440-0.467440.jpg': 'crni-pixel-art/nape.webp',
   'mat_15-27374EA0.jpg': 'crni-pixel-art/shirt.webp',
@@ -130,19 +130,28 @@ const worker = {
     { id: 'cev', name: 'Cev', value: 'pipe', block: workerPipeModule, aliases: ['radnik-cev-3d'] },
   ],
   async create(stage, way, equipment) {
-    if (equipment === 'unarmed') return plainWorker.create(stage, way)
-
-    await requestModels([pipeSwingModel], { parallelAnimations: true })
-    const mesh = loadedModel(pipeSwingModel)
-    const { animDict } = pipeSwingModel
-    const swing = smoothPipeSwing(mesh.userData.animations)
-    const animations = mesh.userData.animations.map(clip => clip.name === swing.name ? swing : clip)
-    const body = makeCharacterBody(mesh, animDict, {}, { actions: { attack: swing.duration } })
-    const view = new CharacterModel(body, { mesh, animations, animDict })
-    mountMetalPipe(view.mesh, { tipLength: .32 })
-    stage.add(body, view)
-    return body
+    return (await makeWorker(stage, equipment)).body
   },
+}
+
+/** The worker on the stage with his bare hands (`unarmed`) or a metal pipe (`pipe`), each with its own clips. */
+async function makeWorker(stage, equipment) {
+  if (equipment === 'unarmed') {
+    await requestModels(workerModule.models, { parallelAnimations: true })
+    const { body, model } = makeCharacter(workerModule.description)
+    stage.add(body, model)
+    return { body, view: model }
+  }
+  await requestModels([pipeSwingModel], { parallelAnimations: true })
+  const mesh = loadedModel(pipeSwingModel)
+  const { animDict } = pipeSwingModel
+  const swing = smoothPipeSwing(mesh.userData.animations)
+  const animations = mesh.userData.animations.map(clip => clip.name === swing.name ? swing : clip)
+  const body = makeCharacterBody(mesh, animDict, {}, { actions: { attack: swing.duration } })
+  const view = new CharacterModel(body, { mesh, animations, animDict })
+  mountMetalPipe(view.mesh, { tipLength: .32 })
+  stage.add(body, view)
+  return { body, view }
 }
 
 function infantryStory(id, name, game, block, portraitNames = {}) {
@@ -169,7 +178,13 @@ function infantryStory(id, name, game, block, portraitNames = {}) {
       await requestModels([...block.models, ...looks.map(({ value }) => value.weapon.model)], { parallelAnimations: true })
       const { body, model } = makeCharacter({ ...block.description, dress: undefined })
       stage.add(body, model)
+      if ('crouched' in body) await fallFromCrouch(body, model)
       const infantry = enableInfantryLooks(stage, model)
+      // only the Italians of Jablanica surrender in a game (owner, 2026-11-29)
+      if (!Object.values(italianLooks).includes(look)) {
+        stage.setLook(look)
+        return body
+      }
       const arms = surrenderArms(model.mesh)
       let surrendered = false
       const act = body.act.bind(body)
@@ -192,7 +207,7 @@ function infantryStory(id, name, game, block, portraitNames = {}) {
   const baseLook = block === sovietPartisanModule ? nikoletinaLook
     : { id: 'original', name: block === partisanLowpolyModule ? 'Osnovna' : 'Maskirna' }
   const original = { ...story, looks: [baseLook],
-    catalogGroup: ['Vojnici', id === 'vojnik-3d' ? 'Ostali' : 'Partizani'] }
+    catalogGroup: ['Vojnici', 'Partizani'] }
   const identities = new Map()
   // Old links use the first equipment variant of each combat role as the story ID.
   const oldRoleIds = new Map()
@@ -215,7 +230,7 @@ function infantryStory(id, name, game, block, portraitNames = {}) {
     const identity = `${army}/${portrait}`
     if (!identities.has(identity)) identities.set(identity, {
       ...story, id: `${id}-${italian ? `italian-vojnik-${portrait + 1}` : 's-brkovima'}`,
-      name: italian ? `Italijanski vojnik ${portrait + 1}` : portraitNames[portrait],
+      name: italian ? `Vojnik ${portrait + 1}` : portraitNames[portrait],
       catalogGroup: ['Vojnici', army], looks: [],
     })
     identities.get(identity).looks.push(look)
@@ -228,6 +243,18 @@ function infantryStory(id, name, game, block, portraitNames = {}) {
   }
   if (block === sovietPartisanModule) original.looks.unshift(nikoletinaPixelLook)
   return [original, ...identities.values()]
+}
+
+/** Shot while crouched, he falls from the crouch and lies there, as a fighter in a fort does in Jablanica. */
+async function fallFromCrouch(body, model) {
+  await requestModels([regular], { parallelAnimations: true })
+  const recording = loadedModel(regular).userData.animations.find(clip => clip.name === regular.animDict.death)
+  const fall = model.anim.mixer.clipAction(clipFor(model.mesh, recording))
+  const setState = body.setState.bind(body)
+  body.setState = name => {
+    if (name === 'dead' && body.crouched) model.anim.actions.death = fall
+    setState(name)
+  }
 }
 
 function enableInfantryLooks(stage, { mesh, anim }) {
@@ -275,7 +302,7 @@ function enableInfantryLooks(stage, { mesh, anim }) {
   }
 }
 
-const machineGunner = character('nemacki-mitraljezac-3d', 'Nemački vojnik s teškom opremom', '3D Tank, FPS Airport, FPS Base', germanMachineGunnerModule)
+const machineGunner = character('nemacki-mitraljezac-3d', 'SS mitraljezac', '3D Tank, FPS Airport, FPS Base', germanMachineGunnerModule)
 const heavyPixelMaps = Object.fromEntries([
   ['3359EFA0', 'face', [6]],
   ['3754B440', 'trousers', [3, 10, 18]],
@@ -306,11 +333,12 @@ const pixelMachineGunner = maps => ({
   },
 })
 const germanRifleman = {
-  ...character('nemacki-vojnik-3d', 'Nemački vojnik', 'Drvar, Kraljevo, Aerodrom, Crveni krst', germanSoldierModule),
+  ...character('nemacki-vojnik-3d', 'Strelac', 'Drvar, Kraljevo, Aerodrom, Crveni krst', germanSoldierModule),
   catalogGroup: ['Vojnici', 'Nemci'],
   looks: [
     { id: 'original', name: 'Osnovna' },
-    { id: 'pixel-art', name: 'Pixel art', value: true },
+    { id: 'pixel-art', name: 'Pixel art', value: true,
+      aliases: ['drugi-svetski-rat-3d/nemacki-vojnik-3d/poljska-pixel-art'] },
   ],
   async create(stage, way, pixelArt) {
     await requestModels(germanSoldierModule.models, { parallelAnimations: true })
@@ -336,18 +364,19 @@ const germanRifleman = {
     return body
   },
 }
-const flameThrower = character('nemacki-bacac-plamena-3d', 'Bacač plamena', 'FPS Base', germanFlameThrowerModule)
+const flameThrower = character('nemacki-bacac-plamena-3d', 'SS bacač plamena · crna uniforma', 'FPS Base', germanFlameThrowerModule)
 const germanHeavyInfantry = {
   ...machineGunner, lookLabel: 'Oprema', catalogGroup: ['Vojnici', 'Nemci'],
   looks: [
-    { id: 'pixel-art-drugo-lice', name: 'Mitraljez · Pixel art · Drugo lice', value: pixelMachineGunner({
+    { id: 'pixel-art-drugo-lice', name: 'Crna SS uniforma · MG 42 · Pixel art · Drugo lice', value: pixelMachineGunner({
       ...heavyPixelMaps,
       'mat_6-3359EFA0.jpg': 'german-heavy-pixel-art/face-new-identity.webp',
       'mat_15-278A34A0.jpg': 'german-heavy-pixel-art/eyes-new-identity.webp',
     }) },
-    { id: 'mitraljez', name: 'Mitraljez', value: machineGunner },
-    { id: 'pixel-art', name: 'Mitraljez · Pixel art', value: pixelMachineGunner(heavyPixelMaps) },
+    { id: 'mitraljez', name: 'Crna SS uniforma · MG 42', value: machineGunner },
+    { id: 'pixel-art', name: 'Crna SS uniforma · MG 42 · Pixel art', value: pixelMachineGunner(heavyPixelMaps) },
     { id: 'bacac-plamena', name: flameThrower.name, value: flameThrower, block: flameThrower.block, aliases: [flameThrower.id] },
+
   ],
   create(stage, way, equipment) {
     return equipment.create(stage, way)
@@ -355,27 +384,87 @@ const germanHeavyInfantry = {
 }
 
 const [resistanceFighter, ...resistanceIdentities] = infantryStory(
-  'borac-pokreta-otpora-3d', 'Drug Crni', 'Liberated City', resistanceFighterModule,
+  'borac-pokreta-otpora-3d', 'Radnik', 'Liberated City', resistanceFighterModule,
   { moustache: 'Brka' },
 )
 const brka = resistanceIdentities.find(({ id }) => id.endsWith('-s-brkovima'))
-brka.looks.push({ ...brkaPixelLook, value: { ...brkaPixelLook.value, weapon: variants.brkovi.weapon } })
+/** The camp's prisoner `prisonerModule.prisonerLooks[index]`, a variation of a worker, as in his level. */
+const prisonerLook = index => {
+  const { name } = prisonerModule.prisonerLooks[index]
+  const id = `logoras-${name.toLowerCase()}`
+  return { id, name: `Logoraš ${name}`, value: { prisoner: index }, block: prisonerModule, aliases: [id] }
+}
+
+/** What a worker of the resistance can hold, whatever he wears; the rifle is the one his story gives him. */
+const workerWeapons = [
+  { id: 'puska', name: 'Puška', value: 'rifle' },
+  { id: 'goloruk', name: 'Goloruk', value: 'unarmed', aliases: ['radnik-3d/original'] },
+  { id: 'cev', name: 'Cev', value: 'pipe', block: workerPipeModule, aliases: ['radnik-3d/cev', 'radnik-cev-3d'] },
+  { id: 'mp40', name: 'MP40', value: 'mp40' },
+]
+
+/**
+ * A worker of the resistance in `outfit`, his clothes or who he is, holding `weapon`; `rifleOf(clothes)` is the rifle
+ * he holds in those clothes, or none for the model's own. A prisoner with his pipe is the man of his level.
+ */
+async function createWorker(stage, way, outfit, weapon, rifleOf) {
+  if (outfit.prisoner !== undefined && weapon === 'pipe') return createPrisoner(stage, outfit.prisoner)
+  const clothes = outfit.prisoner !== undefined ? { outfit: prisonerModule.prisonerLooks[outfit.prisoner].outfit } : outfit
+  if (weapon === 'unarmed' || weapon === 'pipe') {
+    const { body, view } = await makeWorker(stage, weapon)
+    const textures = new Map()
+    stage.session.scope.add(() => textures.forEach(texture => texture.dispose()))
+    clothes.dress?.(view.mesh, textures)
+    dressFighter(view.mesh, clothes.outfit, textures, clothes.hatColor)
+    return body
+  }
+  const gun = weapon === 'mp40' ? variants.sivi.weapon : rifleOf(clothes)
+  const held = gun ? { outfit: clothes.outfit ?? {}, weapon: gun } : {}
+  const body = await resistanceFighter.create(stage, way, { ...clothes, ...held })
+  // the clips of bare hands, the pipe and a rifle differ, so another choice makes him anew
+  delete stage.setLook
+  return body
+}
+
+/** A look of the infantry as clothes alone, named for them, as the weapon is chosen apart. */
+const clothesOf = (look, name) => {
+  const { outfit, hatColor, equip, dress } = look.value
+  return { ...look, name, value: { outfit, hatColor, equip, dress } }
+}
+
+/** Brka, a man of his own, in his clothes and as the camp's prisoner Petar, with any of the worker's weapons. */
+Object.assign(brka, {
+  looks: [
+    clothesOf(brka.looks.find(({ id }) => id === 'indigo'), 'Plava košulja'),
+    clothesOf(brka.looks.find(({ id }) => id === 'brkovi'), 'Siva kapa'),
+    clothesOf(brkaPixelLook, 'Pixel art'),
+    // Petar of the camp, a man of his own
+    { ...prisonerLook(1), name: 'Logoraš' },
+  ],
+  weapons: workerWeapons,
+  create: (stage, way, outfit = {}, weapon = outfit.prisoner === undefined ? 'rifle' : 'pipe') =>
+    createWorker(stage, way, outfit, weapon, () => variants.brkovi.weapon),
+})
+/** The worker's outfits from the infantry looks of his model, named for the clothes alone, as the weapon is chosen apart. */
+const workerOutfits = { vuna: 'Vunena košulja', sivi: 'Siva košulja', oker: 'Oker košulja' }
+/**
+ * The worker of the resistance: his variations are his clothes and who he is, as the camp's prisoners Ilija and Jovan
+ * in theirs; his weapons, bare hands, the pipe, a rifle or an MP40, go with every one of them.
+ */
 const workerFighter = {
   ...worker, name: resistanceFighter.name, game: resistanceFighter.game,
   catalogGroup: resistanceFighter.catalogGroup, lookLabel: 'Varijacije',
   looks: [
-    { id: 'puska', name: 'Puška', block: resistanceFighter.block, aliases: [resistanceFighter.id, `${resistanceFighter.id}/original`] },
-    ...worker.looks,
-    ...resistanceFighter.looks.slice(1),
+    { id: 'osnovna', name: 'Osnovna', value: {}, block: resistanceFighter.block,
+      aliases: ['radnik-3d/puska', resistanceFighter.id, `${resistanceFighter.id}/original`] },
+    ...resistanceFighter.looks.slice(1).map(look => clothesOf(look, workerOutfits[look.id] ?? look.name)),
     { ...crniPixelLook, block: resistanceFighter.block },
+    prisonerLook(0), prisonerLook(2),
   ],
-  async create(stage, way, equipment) {
-    if (equipment === 'unarmed' || equipment === 'pipe') return worker.create(stage, way, equipment)
-    const body = await resistanceFighter.create(stage, way, equipment)
-    // Unarmed, pipe and rifle use different animation sets, so switching rebuilds the preview.
-    delete stage.setLook
-    return body
-  },
+  weapons: workerWeapons,
+  // a prisoner comes with his pipe, as in his level
+  create: (stage, way, outfit = {}, weapon = outfit.prisoner === undefined ? 'rifle' : 'pipe') =>
+    createWorker(stage, way, outfit, weapon, clothes => clothes.outfit ? variants.vuna.weapon : null),
 }
 
 /** The crouched poses the buttons put a prisoner in. */
@@ -386,44 +475,42 @@ const crouchedPoses = { crouch: 'crouchIdle', rest: 'crouchRest', peek: 'crouchP
  * recorded movement, rests or peers round a corner in a crouch, swings his pipe only once he stands, and wounded
  * stands bent over his wound.
  */
-const prisoners = prisonerModule.prisonerLooks.map(({ name, height }, index) => ({
-  id: `logoras-${name.toLowerCase()}`, name: `Logoraš ${name}`, game: 'Escape Concentration Camp', block: prisonerModule,
-  stage: Stage3D,
-  create: async stage => {
-    await requestModels(prisonerModule.models, { parallelAnimations: true })
-    const body = new Character({ crouch: true, size: { height, length: .4, width: .4 } })
-    const model = new prisonerModule.default(body, { index, textures: new Map() })
-    const posture = new Posture(body, { durations: model.postureDurations,
-      shift: (clip, time) => model.postureShift(clip, time) })
-    const attack = body.act.bind(body)
-    let swing = false
-    Object.defineProperty(body, 'acts', { value: [...Object.keys(crouchedPoses), 'wounded',
-      ...body.acts.filter(act => act !== 'crouch')] })
-    body.act = act => {
-      if (act === 'attack') {
-        body.crouched = false
-        swing = true
-        return
-      }
-      if (act === 'wounded') {
-        body.crouched = false
-        if (model.wounded) body.health.reset()
-        else body.health.damage(body.health.current - body.health.maximum / 3)
-        return
-      }
-      body.crouched = act !== 'crouch' || !body.crouched
-      body.waitPose = crouchedPoses[act]
+/** One of the camp's prisoners, `prisonerModule.prisonerLooks[index]`, on the stage as in his level. */
+async function createPrisoner(stage, index) {
+  const { height } = prisonerModule.prisonerLooks[index]
+  await requestModels(prisonerModule.models, { parallelAnimations: true })
+  const body = new Character({ crouch: true, size: { height, length: .4, width: .4 } })
+  const model = new prisonerModule.default(body, { index, textures: new Map() })
+  const posture = new Posture(body, { durations: model.postureDurations,
+    shift: (clip, time) => model.shownPostureShift(clip, time) })
+  const attack = body.act.bind(body)
+  let swing = false
+  Object.defineProperty(body, 'acts', { value: [...Object.keys(crouchedPoses), 'wounded',
+    ...body.acts.filter(act => act !== 'crouch')] })
+  body.act = act => {
+    if (act === 'attack') {
+      body.crouched = false
+      swing = true
+      return
     }
-    stage.controllers.push({ update: dt => {
-      posture.update(dt)
-      if (!swing || body.posture || posture.crouched) return
-      swing = false
-      attack('attack')
-    } })
-    stage.add(body, model)
-    return body
-  },
-}))
+    if (act === 'wounded') {
+      body.crouched = false
+      if (model.wounded) body.health.reset()
+      else body.health.damage(body.health.current - body.health.maximum / 3)
+      return
+    }
+    body.crouched = act !== 'crouch' || !body.crouched
+    body.waitPose = crouchedPoses[act]
+  }
+  stage.controllers.push({ update: dt => {
+    posture.update(dt)
+    if (!swing || body.posture || posture.crouched) return
+    swing = false
+    attack('attack')
+  } })
+  stage.add(body, model)
+  return body
+}
 
 const chetnikPixelMaps = {
   skin: 'cetnik-strelac-pixel-art/face.webp',
@@ -434,7 +521,7 @@ const chetnikPixelMaps = {
 }
 const chetnikPixelLook = pixelOutfitLook(chetnikPixelMaps, { useMapColors: true })
 const chetnikRifleman = {
-  ...character('cetnik-strelac-3d', 'Četnik strelac', 'Siege of Kraljevo', chetnikModule),
+  ...character('cetnik-strelac-3d', 'Strelac', 'Siege of Kraljevo', chetnikModule),
   catalogGroup: ['Vojnici', 'Četnici'],
   looks: [{ id: 'original', name: 'Osnovna' }, chetnikPixelLook],
   async create(stage, way, look) {
@@ -466,52 +553,24 @@ const chetnikRifleman = {
   },
 }
 
-/**
- * The rifleman of a Jablanica fort, firing at an unseen stand-in 20 m ahead; the buttons fell him, and he lies on
- * the ground, or make him surrender, dropping his rifle.
- */
-const fortRifleman = {
-  id: 'borac-u-utvrdjenju-3d', name: 'Borac u utvrđenju', game: 'Battle for Jablanica', block: infantryFighterModule,
-  stage: Stage3D, catalogGroup: ['Vojnici', 'Partizani'],
-  create: async stage => {
-    await requestModels(infantryModels, { parallelAnimations: true })
-    const textures = new Map()
-    stage.session.scope.add(() => textures.forEach(texture => texture.dispose()))
-    const fighter = makeInfantryFighter(variants.strelac, [{ position: new Vector3(0, 1, 20) }], textures)
-    stage.scene.add(fighter.mesh)
-    fighter.place(new Vector3(), () => 0)
-    const { body } = fighter
-    let surrendered = false
-    Object.defineProperty(body, 'acts', { value: ['fall', 'surrender'] })
-    body.act = act => {
-      if (act === 'fall') fighter.fall()
-      else if (body.alive && !surrendered) {
-        surrendered = true
-        fighter.surrender()
-      }
-    }
-    stage.controllers.push({ update: dt => surrendered ? fighter.updateSurrender(dt, false) : fighter.update(dt) })
-    return body
-  },
-}
-
 export const ww2 = [
-  fortRifleman,
   germanHeavyInfantry,
   germanRifleman,
-  character('nacisticki-agent-3d', 'Nacistički agent', library, naziAgentModule),
-  character('nacisticki-oficir-3d', 'Nacistički oficir', '3D Tank, FPS Airport, FPS Base', naziOfficerModule),
+  { ...character('nacisticki-agent-3d', 'Agent', library, naziAgentModule),
+    catalogGroup: ['Vojnici', 'Nemci'] },
+  { ...character('nacisticki-oficir-3d', 'SS oficir', '3D Tank, FPS Airport, FPS Base', naziOfficerModule),
+    catalogGroup: ['Vojnici', 'Nemci'] },
   infantryStory('partizan-3d', 'Koča', 'Liberated City, Spomenici', partisanModule),
   infantryStory('partizan-jednostavan-model-3d', 'Sava', 'Liberated City', partisanLowpolyModule),
   workerFighter,
-  ...prisoners,
   ...resistanceIdentities,
   character('ss-vojnik-3d', 'SS vojnik', '3D Tank, FPS Airport, FPS Base', sSSoldierModule),
-  infantryStory('vojnik-3d', 'Vojnik', library, soldierModule),
+  // the bare model belongs to no known army (owner, 2026-11-29); only the Italians dressed on it are shown
+  ...infantryStory('vojnik-3d', 'Vojnik', library, soldierModule).slice(1),
   infantryStory('sovjetski-partizan-3d', 'Nikoletina', 'Liberated City', sovietPartisanModule),
   chetnikRifleman,
   {
-    ...character('cetnik-subara-3d', 'Četnik sa šubarom', 'Siege of Kraljevo', subaraModule),
+    ...character('cetnik-subara-3d', 'Strelac (šubara)', 'Siege of Kraljevo', subaraModule),
     catalogGroup: ['Vojnici', 'Četnici'],
     looks: [
       { id: 'original', name: 'Osnovna' },

@@ -1,0 +1,33 @@
+{
+  "tool": "Built-in OpenAI image_gen",
+  "date": "2026-11-29",
+  "prompt": "Edit this existing flat 256 by 256 UV texture of a dark brown cloth cap. Preserve the exact texture layout, all seams, fabric and colors. Add ONE small crisp red five-pointed star badge on the large lower central fabric island: centered at x=153,y=130 in the reference's 256x256 coordinates, about 28 pixels wide and 27 pixels tall. Point straight upward. Clearly red throughout, subtle darker-red stitched edge, no white, no circle, no glow, no metallic mount. A clean legible embroidered red partisan star, restrained hand-drawn pixel detail, five symmetrical sharp points. This is a flat UV texture, not a rendering of a hat: keep all existing shapes and everything outside the small badge unchanged. No text, no extra icons.",
+  "source": "generated.png",
+  "reference": "original-cap.png extracted from the embedded mat_11-27373E00.jpg in assets/models/character/soldier/resistance-fighter.fbx",
+  "preparation": "python -B assets/images/sources/partizani/worker-cap-star/prepare.py",
+  "outputs": [
+    "assets/models/character/soldier/worker-cap-star/original.webp",
+    "assets/models/character/soldier/worker-cap-star/pixel-art.webp"
+  ],
+  "badge": {
+    "center": [
+      153,
+      130
+    ],
+    "size": [
+      28,
+      27
+    ],
+    "verticalFlip": true,
+    "reason": "Front cap UV island is vertically inverted on the model"
+  },
+  "invariants": "Only the generated red badge is composited. All other cap pixels, FBX, UVs, skinning and animations remain unchanged. Prisoner variations retain their existing caps.",
+  "optimization": "Two 256x256 lossless WebP maps reuse the existing cap material and UV slot. No extra geometry, materials or draw calls. Original mesh contains 9,921 triangles including its weapon.",
+  "validation": "Offline front render checked placement and upright orientation; targeted worker catalogResources test and ESLint passed. Browser review remains with owner.",
+  "sha256": {
+    "generated.png": "6f3899c9d58c302bf18f1a8164a49cfb06f9a5c63c359c1eb35bba4b8410de84",
+    "original-cap.png": "55ec1366d7d5a58dcd73fe9354dc23b6f73313a80a8330b911e0e618760c6819",
+    "assets\\models\\character\\soldier\\worker-cap-star\\original.webp": "bc4d80f8b71d77969fd911f8b9763b6c0d7dfd7dd0b675dc28f9c8ec703e9548",
+    "assets\\models\\character\\soldier\\worker-cap-star\\pixel-art.webp": "e5539c0d3ca1ed7fc62d3db31bb255bd8e06d2c4ac8e2f11b5c4a13e47ddcf7d"
+  }
+}

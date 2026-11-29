@@ -2,7 +2,8 @@ import BodySprite from '/core/actor/BodySprite.js'
 import ArtClip from '/core/actor/ArtClip.js'
 
 /** Standing and working poses share the first row. The next two rows contain each crew's fall. */
-const sheet = {
+export const mortarCrewArt = {
+  view: 'side',
   src: 'game-ready/artiljerija/minobacac/posada-sprites.webp', width: 240, height: 212, gutter: 4,
   anchor: { x: 110, y: 196 },
 }
@@ -21,7 +22,7 @@ const italianClips = clips(0, 1), partisanClips = clips(3, 2)
 export default class MortarCrewSprite extends BodySprite {
   constructor(body, { italian = false, projection, camera }) {
     super(body, null, { projection, camera })
-    this.sheet = new ArtClip({ ...sheet, clips: italian ? italianClips : partisanClips })
+    this.sheet = new ArtClip({ ...mortarCrewArt, clips: italian ? italianClips : partisanClips })
     this.children.push(this.sheet)
   }
 

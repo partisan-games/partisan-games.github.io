@@ -7,27 +7,47 @@ export const dimensionOf = story => story.dimension ?? (!story.stage || story.st
 export const soldierPreviewScale = (kind, story) =>
   kind.id === 'vojnici' && dimensionOf(story) === '2d' ? scales.soldierPreview : undefined
 
+/**
+ * The story at `address`, `kind/story/look/weapon`, with its look and, for a story whose weapons are chosen apart from
+ * its looks, its weapon; an old address of a look leads to it too.
+ */
 export function findStory(kinds, address) {
-  const [kindId, storyId, selection] = address.split('/')
+  const [kindId, storyId, selection, weaponId] = address.split('/')
   const kind = kinds.find(({ id }) => id === kindId) ?? kinds[0]
   const path = [storyId, selection].filter(Boolean).join('/')
+  const withWeapon = found => ({ ...found,
+    weapon: found.story.weapons?.find(({ id }) => id === weaponId) ?? found.look?.weapon ?? found.story.weapons?.[0] })
   for (const story of kind.stories) {
     const look = story.looks?.find(look => look.aliases?.includes(path))
-    if (look) return { kind, story, look }
-    if (story.aliases?.includes(path)) return { kind, story, look: story.looks?.[0] }
+    if (look) return withWeapon({ kind, story, look })
+    const weapon = story.weapons?.find(weapon => weapon.aliases?.includes(path))
+    if (weapon) return { kind, story, look: story.looks[0], weapon }
+    if (story.aliases?.includes(path)) return withWeapon({ kind, story, look: story.looks?.[0] })
   }
   const story = kind.stories.find(({ id }) => id === storyId) ?? kind.stories[0]
-  return { kind, story, look: story.looks?.find(({ id }) => id === selection) ?? story.looks?.[0] }
+  return withWeapon({ kind, story, look: story.looks?.find(({ id }) => id === selection) ?? story.looks?.[0] })
 }
 
 const normalize = text => text.toLocaleLowerCase('sr-Latn').normalize('NFD').replace(/\p{Diacritic}/gu, '').replaceAll('đ', 'dj')
 
+/** The views of 2D soldiers and planes, each a pool that every game of that view can use (owner, 2026-11-29). */
+const views = { side: 'Bočno', front: 'Spreda', top: 'Odozgo' }
+
+/** A soldier with several views stays directly in his army; single-view art sits under its view. */
 export function groupOf(kind, story) {
+  const group = armyGroupOf(kind, story)
+  if (story.artViews && dimensionOf(story) === '2d') return group
+  return story.view && dimensionOf(story) === '2d' ? [...group, views[story.view]] : group
+}
+
+function armyGroupOf(kind, story) {
   if (story.catalogGroup) return story.catalogGroup
   if (kind.id === 'drugi-svetski-rat-3d' || kind.id === 'vojnici') {
     const name = normalize(story.name)
     const army = /italij|italian/.test(name) ? 'Italijani' : /nemac|nemack|nacist|ss vojnik/.test(name) ? 'Nemci'
-      : /sovjets/.test(name) ? 'Sovjeti' : /partizan|pokreta otpora/.test(name) ? 'Partizani' : /cetni/.test(name) ? 'Četnici' : 'Ostali'
+      : /sovjets/.test(name) ? 'Sovjeti' : /partizan|pokreta otpora/.test(name) ? 'Partizani' : /cetni/.test(name) ? 'Četnici' : null
+    // every soldier belongs to a known army (owner, 2026-11-29)
+    if (!army) throw new Error(`The soldier ${story.id} has no army: give it a catalogGroup`)
     return ['Vojnici', army]
   }
   return [{ 'letelice-3d': 'Letelice', 'artiljerija-3d': 'Artiljerija' }[kind.id] ?? kind.title]
@@ -89,7 +109,6 @@ export function createCatalog(root, kinds, storage) {
     parent.append(link)
     entries.push({ link, ancestors, text: normalize([...path, story.name, story.game, ...(story.looks ?? []).map(look => look.name)].join(' ')) })
   }
-  for (const [key, group] of groups) if (key.endsWith('/Ostali')) group.parentElement.append(group)
   for (const [key, group] of groups) {
     if (!key.endsWith('/Vojnici')) continue
     const partisans = groups.get(key + '/Partizani')

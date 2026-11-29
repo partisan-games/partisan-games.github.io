@@ -7,9 +7,9 @@ import { loadedModel } from '/core3d/assets/models.js'
  */
 export const railwayCars = {
   locomotive: { name: 'Lokomotiva', model: { file: 'vehicle/train/locomotive/locomotive.glb', size: 4.6 }, length: 7.9 },
-  boxcar: { name: 'Zatvoreni teretni vagon', model: { file: 'vehicle/train/boxcar/model.glb', scale: 1 }, length: 12.74 },
-  'high-boxcar': { name: 'Visoki zatvoreni vagon', model: { file: 'vehicle/train/high-boxcar/model.glb', scale: 1 }, length: 11.98 },
-  'ore-car': { name: 'Otvoreni vagon za rudu', model: { file: 'vehicle/train/ore-car/model.glb', scale: 1 }, length: 12.45 },
+  boxcar: { name: 'Teretni vagon', model: { file: 'vehicle/train/boxcar/model.glb', scale: 1 }, length: 12.74 },
+  'high-boxcar': { name: 'Visoki vagon', model: { file: 'vehicle/train/high-boxcar/model.glb', scale: 1 }, length: 11.98 },
+  'ore-car': { name: 'Rudni vagon', model: { file: 'vehicle/train/ore-car/model.glb', scale: 1 }, length: 12.45 },
 }
 
 /** What to load; a game awaits requestModels(models) before it makes a train. */

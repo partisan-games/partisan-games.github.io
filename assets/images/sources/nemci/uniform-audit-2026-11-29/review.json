@@ -1,0 +1,131 @@
+{
+  "date": "2026-11-29",
+  "scope": "Prvi vizuelni prolaz aktivnih kataloških izgleda i deljenih posada. Neutralne poze i UV materijali nisu potpuna provera svih animacija, istorijskih kompleta i neaktivne biblioteke.",
+  "references": [
+    "docs/UNIFORME.md",
+    "docs/references/ww2-yu/nemacke-uniforme/istrazivanje.md"
+  ],
+  "observations": [
+    {
+      "actor": "vojnici/strelac",
+      "appearance": "Automat, bočni pogled",
+      "finding": "Kapa i torbice nisu dovoljno istorijski jasni; ranija generacija odbijena, lokalne probe odbačene i uklonjene."
+    },
+    {
+      "actor": "vojnici/nemac-u-rovu",
+      "appearance": "Poljska bluza, spreda",
+      "finding": "Šlem, obična bluza i oprema zadržani; tačan kroj, jedinica i model puške nisu potvrđeni."
+    },
+    {
+      "actor": "vojnici/otpisani-strelac",
+      "appearance": "Poljska bluza i puška",
+      "finding": "Prepoznatljiva poljska silueta zadržana, bez izmišljanja konkretne jedinice."
+    },
+    {
+      "actor": "vojnici/otpisani-strazar",
+      "appearance": "Šinjel, šal, rukavice i puška",
+      "finding": "Sivobraon nijansa sama nije dovoljan dokaz pogrešne uniforme; postojeći crtež zadržan."
+    },
+    {
+      "actor": "vojnici/otpisani-automatar",
+      "appearance": "Poljska bluza i automat",
+      "finding": "Zadržan; tačan model automata nije istorijski potvrđen ovim pregledom."
+    },
+    {
+      "actor": "vojnici/otpisani-mitraljezac",
+      "appearance": "Poljska bluza, čučanj",
+      "finding": "Zadržan; ne imenovati tačan mitraljez samo iz umanjenog crteža."
+    },
+    {
+      "actor": "vojnici/nemacki-padobranac",
+      "appearance": "Skakačka oprema, Drvar",
+      "finding": "Kratak šlem i padobranska navlaka; jedinicu u Drvaru proveravati prema dokumentu o SS bataljonu 500, ne automatski Luftwaffe."
+    },
+    {
+      "actor": "vojnici/nemacki-vojnik-spreda",
+      "appearance": "Poljska bluza, Drvar",
+      "finding": "Pešadijski šlem i bluza nisu isti komplet kao skakačka oprema; ostaje provera veze sa konkretnom jedinicom."
+    },
+    {
+      "actor": "vojnici/advance-strelac",
+      "appearance": "Bluza i sive pantalone",
+      "finding": "Zadržan; obična poljska odeća, konkretna jedinica nepoznata."
+    },
+    {
+      "actor": "vojnici/advance-mitraljezac",
+      "appearance": "Poljska odeća, mitraljez",
+      "finding": "Torbice na opasaču treba dodatno proveriti prema ulozi; crtež nije proizvoljno menjan."
+    },
+    {
+      "actor": "vojnici/advance-strelac-ranac",
+      "appearance": "Poljska odeća i ranac",
+      "finding": "Zadržan, bez potvrde konkretne jedinice."
+    },
+    {
+      "actor": "vojnici/advance-podoficir",
+      "appearance": "Puška i znak za napredovanje",
+      "finding": "Naziv više ne tvrdi podoficirski čin bez potvrde; jedan rukavni ševron nije dokaz podoficirskog čina. URL očuvan."
+    },
+    {
+      "actor": "vozila/panzer-iii",
+      "appearance": "Komandir u kupoli",
+      "finding": "Pešadijska bluza i šlem treba da se zamene potvrđenom tenkističkom odećom. Nenasilna studija odbijena."
+    },
+    {
+      "actor": "scenografija/german-fallen-supine",
+      "appearance": "Pali vojnik, siva odeća",
+      "finding": "Pregledana uniforma i trajni trag krvi. Nije izmišljena jedinica iz male polegle figure."
+    },
+    {
+      "actor": "drugi-svetski-rat-3d/nemacki-vojnik-3d",
+      "appearance": "Poljska uniforma",
+      "finding": "Dodata probna generisana tekstura jednobojne tkanine; lice, šake, oprema i UV ivice zaštićeni. Kroj kape i jedinica ostaju nepotvrđeni."
+    },
+    {
+      "actor": "drugi-svetski-rat-3d/nemacki-mitraljezac-3d",
+      "appearance": "MG 42, poljska proba",
+      "finding": "Probna poljska uniforma odbačena i uklonjena po nalogu vlasnika: nedostajale su odgovarajuće oznake. Izvorne varijacije ostaju. Budući komplet mora biti istorijski potkrepljen i zadržati propisane oznake; kragna i upotreba MG 42 u scenama iz 1941. ostaju otvoreni.",
+      "recognizedUniform": "Crna SS uniforma; stilizovana kombinacija sa MG 42."
+    },
+    {
+      "actor": "drugi-svetski-rat-3d/nemacki-mitraljezac-3d/bacac-plamena",
+      "appearance": "Bacač plamena, deljeni model",
+      "finding": "Zadržana izvorna crna odeća. Nova uniforma nije prećutno primenjena na drugu opremu; tačan model i period bacača proveriti."
+    },
+    {
+      "actor": "drugi-svetski-rat-3d/nacisticki-agent-3d",
+      "appearance": "Mantil, šešir i pištolj",
+      "finding": "Stilizovan agent sa političkom trakom; nije uzor za Heer pešadiju. Organizacija i istorijski komplet ostaju nepotvrđeni.",
+      "recognizedUniform": "Civilni mantil; organizacija se ne zaključuje iz šešira i mantila."
+    },
+    {
+      "actor": "drugi-svetski-rat-3d/nacisticki-oficir-3d",
+      "appearance": "Šinjel, kapa i pištolj",
+      "finding": "Politička traka na stilizovanom oficiru nije dokaz Heer borbene uniforme; dorada poljskog šinjela odbijena. Ostaje izbor potvrđenog kompleta.",
+      "recognizedUniform": "SS oficirski šinjel, prema vizuelnoj sličnosti; bez tvrdnje o konkretnom činu ili jedinici."
+    },
+    {
+      "actor": "artiljerija-3d/nemacki-top-kraljevo",
+      "appearance": "Posada topa, deljeni model",
+      "finding": "Koristi GermanSoldier. Nova probna tekstura nije automatski preneta na posadu/igru; proveriti sve instance i kontekst 1941."
+    },
+    {
+      "actor": "vojnici/nemacki-vojnik-iza-zaklona",
+      "appearance": "3D strelac, deljeni model",
+      "finding": "Koristi GermanSoldier; probna kataloška varijacija ne menja izgled igre."
+    }
+  ],
+  "offlinePreview": "Blender 4.5; stvarna FBX geometrija i UV mape, proba bez svetlosnih senki spreda/sa strane/otpozadi. Svetlo igre i animirani šavovi čekaju pregled vlasnika.",
+  "geometry": {
+    "german-soldier": {
+      "triangles": 7436,
+      "materials": 1
+    },
+    "german-machine-gunner": {
+      "triangles": 10225,
+      "materialGroupsInGame": 23
+    },
+    "changes": "Nema izmena geometrije, kostura, animacija ili oružja. Broj grupa i poziva ne raste; dodate su samo opcione teksture."
+  },
+  "catalogNamingRule": "Owner clarification: name recognizable uniform families by sufficient visual resemblance to UNIFORME.md. This does not establish a specific division/battalion or deployment in the level."
+}

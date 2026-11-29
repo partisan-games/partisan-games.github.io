@@ -1,0 +1,29 @@
+{
+  "tool": "image_gen",
+  "date": "2026-11-29",
+  "source": "field-uniform-generated.png",
+  "prompt": "Edit this existing technical UV texture atlas for the German Heer rifleman model in a historical game. Output the same flat square texture map, NOT a standing person, portrait or scene. This is a clothing-material correction only: every UV island, seam, outline, skin/face patch, hand, leather strap, metal fitting and background must stay in exactly its current position and orientation. Preserve ALL skin and facial pixels; preserve brown leather straps, pouches, dark boots, metal and buttons. Change ONLY the green wool fabric islands. Existing broad alternating light and dark zigzag bands make plain cloth look patterned; replace them with a restrained SOLID feldgrau gray-green wool surface, subtle small seam and fold accents in very close values, not camouflage or stripes. Gray-green tunic and plain gray-green trousers, absolutely no new pattern or markings. Maintain dark selective edge definition where cloth islands meet empty background. Historical ordinary field clothing, no new insignia, symbols, decorations, text, flags, weapons or objects. Preserve every island dimension and edge. Fine hand-painted pixel clusters consistent with the existing atlas, no blur or photographic texture. Face and hands remain unchanged. Return the complete edited flat UV atlas, same layout and proportions, ready for the existing 3D mesh.",
+  "scope": "Cloth-only material correction trial; source UV, skin and equipment protected.",
+  "uniformReference": "docs/references/ww2-yu/nemacke-uniforme/images/commons/heer/pesadija/poljska-uniforma-oni-1943.jpg",
+  "unit": "Not established",
+  "period": "1941\u20131944 reconstruction; usage dates of weapons require separate checks",
+  "protectedPixels": 169189,
+  "woolPixels": 92955,
+  "referenceTextureSha256": "e4e83523516dce50537fff665f929fa8f44db7de829c3c4cb1114b9ca167f2fd",
+  "preparationNotes": "Six close-value wool colors inside eroded original cloth mask; every other pixel preserved.",
+  "modelTriangles": 7436,
+  "materialSlots": 1,
+  "geometryChanges": false,
+  "output": "assets/models/character/soldier/german-soldier-pixel-art/uniform.webp",
+  "outputSha256": "bd47b59f7a4981473d1b14160904849f8a69c51453438db08db0cbf156adb77e",
+  "sourceSha256": "10ae46f359f5c6aecf16c13bbbaafb43a923a2ae770c7255605eacaa6ba45273",
+  "preparation": "python -B scripts/prepare-german-field-uniforms.py",
+  "size": [
+    512,
+    512
+  ],
+  "modelSha256": "e598a81534fa4b03317dd555277b7f7e9fd343f21fe4adb3ac4934716f9ca948",
+  "catalogLook": "drugi-svetski-rat-3d/nemacki-vojnik-3d/pixel-art",
+  "referenceTexture": "assets/images/sources/nemci/german-soldier-pixel-art/previous-uniform.webp",
+  "disposition": "Retained as the only Pixel art look by owner; replaces the previous Pixel art texture."
+}

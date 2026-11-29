@@ -1,0 +1,96 @@
+{
+  "tool": "Built-in OpenAI image_gen",
+  "date": "2026-11-29",
+  "source": "strelac-hit-fall.png",
+  "prompt": "Draw supplementary action sprites for the SAME original historical WWII Yugoslav Chetnik rifleman in the reference, NOT a new character. Match his face, short dark beard, compact BLACK fur/cloth cap with no new emblem, drab olive jacket, muted tan trousers, black tall boots, brown waist belt and straps, and the SAME long wooden-stock bolt-action rifle. Strict SIDE VIEW facing SCREEN RIGHT, head can remain slight three-quarter as reference. Exact original restrained hand-drawn pixel-art language: narrow selective charcoal outlines, simple flat olive/tan/skin clusters, small adult head, lean ordinary adult proportions, NO anime, caricature, photorealistic painting, noisy camouflage or exaggerated muscles. Plain uniform only; preserve existing colors and equipment. Transparent action sheet of EXACT4 columns x2 rows,8 complete isolated poses, same physical body scale and clear ground baseline in each row, generous transparent margins around whole rifle/body. Draw at enough native detail for a standing man144px high after preparation. ROW1 a nonfatal HIT REACTION four consecutive frames: (1) same upright low-ready stance with rifle across waist and tiny dark burgundy bullet-wound spot at side of jacket; (2) small shoulder flinch backward with both boots planted, rifle still held; (3) knees bend slightly as he braces, no collapse; (4) recovers to same low-ready stance, boots and head steady. A restrained finite flinch, not falling or dying. ROW2 a separate four-frame fatal fall continuation of the SAME man: (1) head/shoulder recoil as balance fails, rifle held; (2) knees buckle and one knee lowers; (3) sinks onto hip and elbow, rifle safely beside hands; (4) fully horizontal SIDE-lying motionless body, relaxed limbs, normal anatomy, closed eyes, persistent small dark crimson wound ON THE JACKET and a modest dark-red smear by chest. Non-graphic stylized game defeat, no gore or anatomy detail. Entire fallen man and rifle must fit within their own cell, SAME body size as standing man. Keep beard short and dark in all8frames, identical cap/clothes/weapon. No muzzleflash, smoke, bullet, terrain, floor shadow, labels, borders, scenery or other people. Genuine transparent alpha background.",
+  "reference": "Temporary neutral crop of strelac.png, first idle pose; original reference assets/images/armies/cetnici/cetnik-03.png",
+  "preparation": "python -B scripts/prepare-cetnik-art.py strelac",
+  "previousAtlas": "strelac-before-hit.webp",
+  "preservedRows": [
+    "idle",
+    "move",
+    "attack"
+  ],
+  "cell": [
+    232,
+    164
+  ],
+  "gutter": 4,
+  "anchor": [
+    112,
+    154
+  ],
+  "standingPixels": 144,
+  "atlas": [
+    960,
+    860
+  ],
+  "rows": {
+    "idle": 0,
+    "move": 1,
+    "attack": 2,
+    "dead": 3,
+    "hit": 4
+  },
+  "sourceCuts": {
+    "hit": {
+      "y": [
+        0,
+        443
+      ],
+      "x": [
+        0,
+        443,
+        887,
+        1330,
+        1774
+      ],
+      "hips": [
+        205,
+        641,
+        1057,
+        1513
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    "dead": {
+      "y": [
+        443,
+        887
+      ],
+      "x": [
+        0,
+        400,
+        780,
+        1250,
+        1774
+      ],
+      "hips": [
+        205,
+        589,
+        991,
+        1515
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "scale": "144/398, shared across all supplementary poses; nearest-neighbour technical preparation",
+  "hitRecovery": "Source pose 0 reused as last hit frame because source pose 3 loses its wound.",
+  "alphaThreshold": 128,
+  "sourceSha256": "9ac04520d56534ca686b35a7a03e1740276d6309ebcfcb3335b9524c17101be1",
+  "atlasSha256": "5c218074a8d722b2ddbc7b1d49f35d391c753da40129c4d645d4bd83a7a42d59",
+  "previousAtlasSha256": "8de2acbf6dcb10f3f482ce13095593978b4d13d7a5842cb35bb1bbf3c6ad7ee8",
+  "output": "assets/images/game-ready/vojnici/cetnik-strelac-bocno.webp",
+  "catalog": "vojnici/cetnik-strelac-bocno",
+  "view": "side"
+}

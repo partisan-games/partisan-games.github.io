@@ -26,16 +26,20 @@ let asked = 0
 async function show() {
   const turn = ++asked
   const previous = shown
-  const { kind, story, look } = find(location.hash.slice(1))
-  const address = `${kind.id}/${story.id}${look ? '/' + look.id : ''}`
+  const { kind, story, look, weapon } = find(location.hash.slice(1))
+  const address = `${kind.id}/${story.id}${look ? '/' + look.id : ''}${weapon ? '/' + weapon.id : ''}`
   if (location.hash.slice(1) !== address) history.replaceState(null, '', '#' + address)
-  if (previous?.story === story && previous.look !== look && previous.stage.setLook) {
+  // a look of another block is another actor, made anew
+  const sameBlock = (previous?.look?.block ?? story.block) === (look?.block ?? story.block)
+  if (previous?.story === story && previous.look !== look && previous.weapon === weapon && sameBlock && previous.stage.setLook) {
     previous.stage.setLook(look?.value)
     previous.look = look
     drawPanel()
     return
   }
   shown = null
+  // the same story made anew, for another look or weapon, keeps the view it had, so the actor does not jump
+  const view = previous?.story === story ? previous.stage.view : null
   previous?.stage.end()
   if (story !== previous?.story) way = story.way ?? 1
   catalog.select(kind, story)
@@ -53,13 +57,14 @@ async function show() {
   const stage = new Stage({ pxPerMeter: story.pxPerMeter, previewPixelsPerMeter: soldierPreviewScale(kind, story) })
   // a 3D block waits for its models
   await stage.init()
-  const block = await story.create(stage, way, look?.value)
+  const block = await story.create(stage, way, look?.value, weapon?.value)
   if (stage instanceof Stage2D) await stage.imagesLoaded()
   if (turn !== asked) return stage.end()
   stage.controllers.push(keepStocked(block))
   stage.frame?.(block)
+  if (view) stage.view = view
   stage.start()
-  shown = { kind, story, look, stage, block }
+  shown = { kind, story, look, weapon, stage, block }
   drawPanel()
 }
 
@@ -85,18 +90,21 @@ const hitButton = block => canBeHit(block) ? '<button data-hit>Pogođen</button>
 const healthBar = ({ health }) => /* html */`
   <label class="catalog-health">Zdravlje <progress data-health max="${health.maximum}" value="${health.current}"></progress></label>`
 
-/** One button for each of a character's actions, which it does once. */
-const actButtons = names => /* html */`
-  <fieldset>
-    <legend>Radnje</legend>
-    ${names.map(name => `<button data-act="${name}">${name}</button>`).join('')}
-  </fieldset>`
+/** One button for each of a character's actions, which it does once; they stand among its states (owner, 2026-11-29). */
+const actButtons = names => names.map(name => `<button data-act="${name}">${name}</button>`).join('')
 
 /** The looks of a block drawn in several ways, as the markings of a plane, the one shown pressed; each has an address. */
-const lookButtons = (kind, story, current) => /* html */`
+const lookButtons = (kind, story, current, weapon) => /* html */`
   <fieldset>
     <legend>${story.lookLabel ?? 'Izgled'}</legend>
-    ${story.looks.map(look => `<button data-look="${kind.id}/${story.id}/${look.id}" aria-pressed="${look === current}">${look.name}</button>`).join('')}
+    ${story.looks.map(look => `<button data-look="${kind.id}/${story.id}/${look.id}${weapon ? '/' + weapon.id : ''}" aria-pressed="${look === current}">${look.name}</button>`).join('')}
+  </fieldset>`
+
+/** The weapons a block can hold whatever it wears, the one held pressed; each has an address. */
+const weaponButtons = (kind, story, look, current) => /* html */`
+  <fieldset>
+    <legend>Oružje</legend>
+    ${story.weapons.map(weapon => `<button data-look="${kind.id}/${story.id}/${look.id}/${weapon.id}" aria-pressed="${weapon === current}">${weapon.name}</button>`).join('')}
   </fieldset>`
 
 /** The two sides a block can face, the one it faces pressed. */
@@ -114,7 +122,7 @@ const shotButtons = shots => Object.keys(shotNames)
   .join('')
 
 function drawPanel() {
-  const { kind, story, look, block, stage } = shown
+  const { kind, story, look, weapon, block, stage } = shown
   const controls = attackControls(block)
   // a hit stands before death, or before Reset in a block that cannot die
   const hit = hitButton(block), dies = block.states?.includes('dead')
@@ -123,11 +131,12 @@ function drawPanel() {
       <h2>${story.name}</h2>
       <button data-zoom="1.25" aria-label="Približi">+</button><button data-zoom="0.8" aria-label="Udalji">−</button><button data-reset-view aria-label="Vrati početni pogled">1:1</button>
     </div>
-    ${story.looks ? lookButtons(kind, story, look) : ''}
+    ${story.looks ? lookButtons(kind, story, look, weapon) : ''}
+    ${story.weapons ? weaponButtons(kind, story, look, weapon) : ''}
     ${'way' in story ? sideButtons() : ''}
-    ${block.states ? stateButtons('Stanja', controls.states, (dies ? '' : hit) + resetButton, { dead: hit }) : hit + resetButton}
+    ${block.states ? stateButtons('Stanja', controls.states, actButtons(controls.acts) + (dies ? '' : hit) + resetButton, { dead: hit })
+    : controls.acts.length ? stateButtons('Stanja', [], actButtons(controls.acts) + hit + resetButton) : hit + resetButton}
     ${controls.animations.length ? stateButtons('Animacije', controls.animations) : ''}
-    ${controls.acts.length ? actButtons(controls.acts) : ''}
     ${controls.shots.length ? /* html */`
       <fieldset>
         <legend>Pucanje</legend>

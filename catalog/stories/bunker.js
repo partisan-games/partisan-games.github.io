@@ -1,5 +1,5 @@
 import Grenadier, * as grenadierModule from '/core/gameplay/bodies/soldiers/Grenadier.js'
-import GrenadierSprite from '/core/actor/soldiers/GrenadierSprite.js'
+import GrenadierSprite, { grenadierArt } from '/core/actor/soldiers/GrenadierSprite.js'
 import { topProjection } from '/core/actor/projection.js'
 import { fromAbove } from './helpers.js'
 import scales from '../scales.js'
@@ -30,6 +30,6 @@ const grenadier = (stage, way = 1) => {
 }
 
 export const soldiers = [
-  { id: 'bombas', name: 'Bombaš', game, pxPerMeter, way: 1, block: grenadierModule, create: grenadier,
+  { id: 'bombas', art: grenadierArt, name: 'Bombaš', game, pxPerMeter, way: 1, block: grenadierModule, create: grenadier,
     catalogGroup: ['Vojnici', 'Partizani'] },
 ]

@@ -7,7 +7,7 @@ const retreats = { turns: 12, distances: [2.5, 4, 6] }
 /** Follow through the maze, charge nearby guards and wait out distant fire behind solid cover. */
 export default class CampCompanion {
   constructor(body, { leader, enemies, navigation, coverPoints, sees, index, companions = [], random = Math.random,
-    postureDurations, postureShift = () => 0 }) {
+    postureDurations, postureShift }) {
     Object.assign(this, { body, leader, enemies, navigation, coverPoints, sees, index, companions, random })
     this.state = 'follow'
     this.route = []

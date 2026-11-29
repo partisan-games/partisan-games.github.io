@@ -78,6 +78,8 @@ Ambijenti redom, po putu Save Kovačevića 1941: Grahovo, Vilusi, okolina Nikši
 
 **Samo minobacači (vlasnik, 2026-11-27):** top je izbačen iz Ustanka; na početku se bira tempo, podrazumevano potezni. Minobacači su italijanski 81 mm sa posadama: nišan je strm, od 45° do 85°, a mina leti visokim lukom 5–10 s; na sredini njihovog polja je nizak širok humak, visok 1,8 m, nepravilnog oblika (vlasnik, 2026-11-28), koje mine raskopavaju kraterima, a poruke govore o minobacaču. Mina koja u letu naiđe na avion eksplodira na njemu i obara ga, bez kratera na zemlji. Tempo je potezni ili real time: u real time igri oba oruđa nišane i pucaju istovremeno, svako ponovo čim mu padne prethodni hitac, a drugi igrač koristi strelice i Enter. Obe strane imaju isto vojnika: ispred svakog minobacača kleči strelac koji puca ka drugoj strani.
 
+**Pogoci u borce:** granata koja pogodi strelca ili zastavnika bilo koje strane ubija ga, a njegova pogibija jednom oduzme malo zdravlja minobacaču njegove strane; rundu i dalje dobija uništen minobacač ([mere](../scenes/ustanak/Main.js)).
+
 ## Vis
 
 Vertikalna arkadna pucačina o partizanskom letu do Visa, sa sopstvenim izgledom i sadržajem. Zamišljeni tok su tri etape: posle prve dve sletanje na aerodrom, posle treće na Vis; ovo opisuje koncept, ne stanje implementacije.
@@ -174,7 +176,7 @@ Hotchkiss H35 prate tri partizana i dva četnika. Šesnaest nemačkih pešadinac
 
 **Pobeda (vlasnik, 2026-11-24):** ostaje izlazak iz lavirinta; nije potrebno ubiti stražare, otključati kapiju ili ispuniti novi zadatak. U kodu ostaje postojeća provera udaljenosti manje od 5 m od izlaza; izlazna kapija je već otvorena.
 
-**Kontekst i granice:** prema [Narodnom muzeju Niš](https://narodnimuzejnis.rs/en/o-muzeju/objekti/memorijalni-kompleks-12-februar/), 147 golorukih logoraša napalo je stražu; 105 je pobeglo, a 42 su poginula na žicama. Drugi izvori navode drugačiji broj učesnika ([Novosti](https://www.novosti.rs/drustvo/vesti/1085326/slobode-domoglo-105-logorasa-pre-80-godina-nisu-dogodio-prvi-proboj-nacistickog-logora-evropi-foto), [Jewish Virtual Library](https://www.jewishvirtuallibrary.org/crveni-krst-concentration-camp)); novije [istraživanje prostora i proboja](ISTORIJA.md#crveni-krst-12-februar-1942) razdvaja potvrđeno, navode pojedinačnih publikacija i likovne procene. Lavirint, puška, prva pomoć i borba sa stražom su arkadna sloboda, a ne prikaz samog proboja. Cilj misije, partizani na Suvoj planini, deo je okvira igre. Prerada lavirinta u logor je u [PLAN-u](PLAN.md#ig-29).
+**Kontekst i granice:** prema [Narodnom muzeju Niš](https://narodnimuzejnis.rs/en/o-muzeju/objekti/memorijalni-kompleks-12-februar/), 147 golorukih logoraša napalo je stražu; 105 je pobeglo, a 42 su poginula na žicama. Drugi izvori navode drugačiji broj učesnika ([Novosti](https://www.novosti.rs/drustvo/vesti/1085326/slobode-domoglo-105-logorasa-pre-80-godina-nisu-dogodio-prvi-proboj-nacistickog-logora-evropi-foto), [Jewish Virtual Library](https://www.jewishvirtuallibrary.org/crveni-krst-concentration-camp)); novije [istraživanje prostora i proboja](ISTORIJA.md#crveni-krst-12-februar-1942) razdvaja potvrđeno, navode pojedinačnih publikacija i likovne procene. Lavirint, puška, prva pomoć i borba sa stražom su arkadna sloboda, a ne prikaz samog proboja. Cilj misije, partizani na Suvoj planini, deo je okvira igre.
 
 ## Bunker
 

@@ -13,12 +13,14 @@ test('a prisoner in the catalog crouches, rests and peers as in his level, and g
     return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
   const { ww2 } = await import('/catalog/stories/characters3d.js')
-  const stories = ww2.filter(({ id }) => id.startsWith('logoras-'))
-  assert.deepEqual(stories.map(({ name }) => name), ['Logoraš Ilija', 'Logoraš Petar', 'Logoraš Jovan'])
+  // Ilija and Jovan are variations of the worker, Petar of Brka
+  const looks = ww2.flatMap(story => (story.looks ?? []).filter(({ id }) => id.startsWith('logoras-')).map(look => ({ story, look })))
+  assert.deepEqual(looks.map(({ story, look }) => `${story.name}: ${look.name}`),
+    ['Radnik: Logoraš Ilija', 'Radnik: Logoraš Jovan', 'Brka: Logoraš'])
 
   const objects = [], controllers = []
   const stage = { add: (...items) => objects.push(...items), controllers }
-  const body = await stories[0].create(stage, 1)
+  const body = await looks[0].story.create(stage, 1, looks[0].look.value)
   const [, view] = objects
   const live = seconds => {
     for (let i = 0; i < seconds * 30; i++) {

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "measuredAt": "2026-11-28T23:29:37.351149+00:00",
-  "baseRevision": "cba50c8bca0e20695b7b8cc30e6cf8be5ebdf384",
+  "measuredAt": "2026-11-29T01:29:25.680826+00:00",
+  "baseRevision": "f8934c8e076b77ae9a83a279daeebf846353f30b",
   "scope": "Art linked by docs/ART.md, including shared variants; not all unused library art or a runtime/visual acceptance test.",
   "interpretation": "imageFrames counts file-container frames. A PNG atlas normally has one; named sprite clips require metadata and a runtime mapping. hashes detect exact input changes, not art quality.",
   "images": [
@@ -337,10 +337,20 @@
     },
     {
       "asset": "assets/images/game-ready/vojnici/advance-rifleman.webp",
-      "sha256": "aef78235682e8becc554a7c1dec36c0f1ee8a3033b57ecc782439593dc826974",
+      "sha256": "1cca6bd1c02dd67e5a5b85c04bc29cbf90cf2de290c0d79d8ad0fa30e91e2940",
       "kind": "WEBP",
       "width": 2784,
       "height": 1000,
+      "imageFrames": 1,
+      "hasTransparentPixelsInFirstFrame": true,
+      "distinctImageFrames": 1
+    },
+    {
+      "asset": "assets/images/game-ready/vojnici/cetnik-jurisnik-spreda.webp",
+      "sha256": "1eec453ab2a89ad8832875fd148585658b38a8c1971dc7ca4593b40a9cac05e7",
+      "kind": "WEBP",
+      "width": 928,
+      "height": 1100,
       "imageFrames": 1,
       "hasTransparentPixelsInFirstFrame": true,
       "distinctImageFrames": 1
@@ -531,6 +541,16 @@
       "kind": "WEBP",
       "width": 208,
       "height": 130,
+      "imageFrames": 1,
+      "hasTransparentPixelsInFirstFrame": false,
+      "distinctImageFrames": 1
+    },
+    {
+      "asset": "assets/images/sources/nemci/uniform-audit-2026-11-29/3d-uniform-comparison.jpg",
+      "sha256": "2a5ed7f3e3ea63dfe554629677d52e22cc8edba904612b83748f86185c8c9b7d",
+      "kind": "JPEG",
+      "width": 1152,
+      "height": 248,
       "imageFrames": 1,
       "hasTransparentPixelsInFirstFrame": false,
       "distinctImageFrames": 1
@@ -793,7 +813,11 @@
     },
     {
       "path": "assets/images/game-ready/vojnici/advance-rifleman.webp",
-      "sha256": "aef78235682e8becc554a7c1dec36c0f1ee8a3033b57ecc782439593dc826974"
+      "sha256": "1cca6bd1c02dd67e5a5b85c04bc29cbf90cf2de290c0d79d8ad0fa30e91e2940"
+    },
+    {
+      "path": "assets/images/game-ready/vojnici/cetnik-jurisnik-spreda.webp",
+      "sha256": "1eec453ab2a89ad8832875fd148585658b38a8c1971dc7ca4593b40a9cac05e7"
     },
     {
       "path": "assets/images/game-ready/vojnici/drvar-padobranac.webp",
@@ -888,8 +912,24 @@
       "sha256": "1de9c26c874d6a10623f37dddff6b9c62e669be036c6deb3495dd96a3ed2307c"
     },
     {
+      "path": "assets/images/sources/cetnici/frontalni-strelac/generation.json",
+      "sha256": "4f7b4f076dae92994d42424a3123d7cd11ca69bc1ea853b28deaa990df23ce5a"
+    },
+    {
+      "path": "assets/images/sources/cetnici/frontalni-strelac/prepare.py",
+      "sha256": "a591e5289496274b3cd589f83c2347180fd9d2ab3b66eb38d271a68faa861a15"
+    },
+    {
       "path": "assets/images/sources/cetnici/generation.json",
-      "sha256": "5ddba558d4f8ff030d7bd7bf122d6dff4b6d38ce2d2e241a6bb651066116ed9f"
+      "sha256": "83297d5d87c2009729125f4e11785cd849787b190300f23018a1e274c615c02c"
+    },
+    {
+      "path": "assets/images/sources/cetnici/jurisnik-front/generation.json",
+      "sha256": "c2a03e6b6a5e4e70229440cb1b529cd9d17dc6f16ee96a671d54d1fa2b74ab0f"
+    },
+    {
+      "path": "assets/images/sources/cetnici/jurisnik-front/prepare.py",
+      "sha256": "b0b1fd8b18c6ad46fe53fa561b648daf617fbc588aa09e17326b91cc7bce275f"
     },
     {
       "path": "assets/images/sources/cetnici/kokarda-m72/source.json",
@@ -905,7 +945,15 @@
     },
     {
       "path": "assets/images/sources/nemci/advance-strelac/generation.json",
-      "sha256": "1266c972f0695fa7b89ffc26fdd4fdc3b62c8f94adf0e799d86bcaf5f4161b63"
+      "sha256": "f175d829401fa97f9fb5b1ae8243cef0bbd6f0d2d606a0ffa71dd5ab48cb24ed"
+    },
+    {
+      "path": "assets/images/sources/nemci/advance-strelac/head-proportions.json",
+      "sha256": "f8282e336672eb0eca442df30cd46bcf7fdb4c7ab2e5894478fc9187d97796a1"
+    },
+    {
+      "path": "assets/images/sources/nemci/advance-strelac/prepare.py",
+      "sha256": "40760ed2397cba0ff080ac4bf96006bd8b4adce63730f3921fda422fdc050b40"
     },
     {
       "path": "assets/images/sources/nemci/advance-strelac-ranac/generation.json",
@@ -920,8 +968,12 @@
       "sha256": "ea766cc2403e83942ecf0b6a78a095aca580082d0bec1dc8d2c3ca4198d0ebe8"
     },
     {
+      "path": "assets/images/sources/nemci/german-soldier-pixel-art/field-uniform-generation.json",
+      "sha256": "78b282fd30ecef09bd93ff76df6aa20981a705ca93c445fe6bd4d34e48583d09"
+    },
+    {
       "path": "assets/images/sources/nemci/german-soldier-pixel-art/generation.json",
-      "sha256": "ddbbb8e1f3ef9c5af0db59380953c70fd00e4acdedf95dc69c197938d9ee84ef"
+      "sha256": "0080a8c2347de18573ad3f93d54d5ebfa4474ac6630818c96b27566065c44cfd"
     },
     {
       "path": "assets/images/sources/nemci/nemac-u-rovu/generation.json",
@@ -946,6 +998,14 @@
     {
       "path": "assets/images/sources/nemci/panzer-commander/source.json",
       "sha256": "9ef3dc80f900a65781d57c6818578253f35c3414e5d2656bf377f892c60b0f28"
+    },
+    {
+      "path": "assets/images/sources/nemci/uniform-audit-2026-11-29/3d-uniform-comparison.jpg",
+      "sha256": "2a5ed7f3e3ea63dfe554629677d52e22cc8edba904612b83748f86185c8c9b7d"
+    },
+    {
+      "path": "assets/images/sources/nemci/uniform-audit-2026-11-29/review.json",
+      "sha256": "55891361e68876c29a7a52901a5de4f43153618619c3e614f86304b2bb12b421"
     },
     {
       "path": "assets/images/sources/partizani/brka-pixel-art/generation.json",
@@ -1149,7 +1209,7 @@
     },
     {
       "path": "catalog/stories/partisans.js",
-      "sha256": "96900c7e98b506142499d5f887e23f2c4c7b9b94f9aade6bc34ea5aaafb5f9a7"
+      "sha256": "e345c29456ec6047eda60e6552576c51f95733a7948c5032f02ac9f7b686f6bb"
     },
     {
       "path": "core/actor/AdvanceSprite.js",
@@ -1157,15 +1217,15 @@
     },
     {
       "path": "core/actor/aircraft/fighterBomberPlanes.js",
-      "sha256": "3573b117dba1e40509102c56eaab23b1924c8b21ae31fe308c8efe583e9235a7"
+      "sha256": "ae0bfa846fdf6c41718afa58a9cf176f48c0ad2ffa2a0768370ebaa99afd8738"
     },
     {
       "path": "core/actor/soldiers/cetnikArt.js",
-      "sha256": "92331e426601e0818d65a5c459bcb27a316f6f639043d855c270ebaca11702ff"
+      "sha256": "462ab2d72c856c9f3bab22a278452b7b42d9341322c72f913046a0ee21dbd24c"
     },
     {
       "path": "core/actor/soldiers/TrenchSoldierSprite.js",
-      "sha256": "8b59628dbc39f0d13d3cc5174ed04c8cb470084005bff5b334cca47e8e346410"
+      "sha256": "941db054d97b8e4b96aa189f7252e24bafd7a44d203da78d9337e926422bfe9d"
     },
     {
       "path": "core/gameplay/frontEnemyKinds.js",
@@ -1233,7 +1293,7 @@
     },
     {
       "path": "docs/ART.md",
-      "sha256": "54a66ade50e26844cccde93e97796f63d2b9a5dfad2d6d9e11cd8015bf7ac4f8"
+      "sha256": "de1817fc33ea57464c4b49b58051b824f1bfd72a27e54ad13868e1087857aee2"
     },
     {
       "path": "docs/ISTORIJA.md",
@@ -1241,19 +1301,23 @@
     },
     {
       "path": "docs/KATALOG.md",
-      "sha256": "eac769b60cc02fbfaaff6f6aa3928b75a8456b1aefd814552930f262b6600a5e"
+      "sha256": "b64c4026fdabcb686d55ce89cc744cbe7610fe371b45afc8b497f16ea9c80f0c"
     },
     {
       "path": "docs/KONTEKST.md",
-      "sha256": "d122842e12796447f26cb8365b854c2f4d42870cd80f71eccfcba7812fac0c12"
+      "sha256": "507c1a1a228c592d60c7781eb07b30cfa7968d5895ffc1486b35a3adf5aa8ce2"
     },
     {
       "path": "docs/PLAN.md",
-      "sha256": "bb703d29ba4d301541c35e79a189cd68245f40297c5a9b413e31e84caa586bfc"
+      "sha256": "a63cfd1c2659769fe9606a9869543c770320c2381e3f3e1ac7505fcf34804b79"
+    },
+    {
+      "path": "docs/references/ww2-yu/cetnicke-uniforme/README.md",
+      "sha256": "d5f288987313821915fd0f55a880e9f15c383ac39a0c119a6c5ec0e65f5c68da"
     },
     {
       "path": "docs/references/ww2-yu/crveni-krst/README.md",
-      "sha256": "708c7ba040c52924f3160d3db027d507666ffd6baf5d5ecea75755cc2f0f9bd8"
+      "sha256": "15c20aa144bdbb58a9b98addacad68d73c205a9c24fecb10c6f2b41f580075ec"
     },
     {
       "path": "docs/references/ww2-yu/nemacke-uniforme/istrazivanje.md",
@@ -1269,7 +1333,7 @@
     },
     {
       "path": "docs/TESTING.md",
-      "sha256": "c6273e4caa70eb260bf52e6b402041d456f5725e3cbbfec61fb4a3390a65a280"
+      "sha256": "862da7193a3aedd5c48a76b3ba874ef831ba8db71615cf298723da7c74214daa"
     },
     {
       "path": "docs/UNIFORME.md",
@@ -1337,7 +1401,11 @@
     },
     {
       "path": "scripts/prepare-cetnik-art.py",
-      "sha256": "c1d7d29a4364d5c129978e7a38f5d8b08af964c50324066815d785130afa0dfc"
+      "sha256": "9e302664b730b7bd57a941fdf0aedb85e5ad94ae79d5a9e69214a9cca5a647f8"
+    },
+    {
+      "path": "scripts/prepare-german-field-uniforms.py",
+      "sha256": "3bb8ec4a9ca6d072ccb73a151e359764f3859d444e47c7ec6e103f27f1e65c28"
     },
     {
       "path": "scripts/prepare-jablanica-texture.py",
@@ -1357,7 +1425,7 @@
     },
     {
       "path": "tests/unit/catalogResources.test.js",
-      "sha256": "4dd29274a0543ab0f8207944a25535f50a73328205490d6781e1457a5b54fd45"
+      "sha256": "f4320b40a0f4c0b06f66ea7af63c79a6084407cc4f760d28eac00705d6457ab8"
     }
   ]
 }

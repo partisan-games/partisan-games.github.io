@@ -1,0 +1,83 @@
+{
+  "tool": "Built-in OpenAI image_gen",
+  "date": "2026-11-29",
+  "source": "jurisnik-hit-fall.png",
+  "reference": "First idle cel of jurisnik.png, cropped at [0,0,326,310]",
+  "prompt": "Draw supplementary pixel-art animation poses for EXACTLY the same adult rifleman in the attached existing sprite, preserving his identity and style, not a new character. Black short beard, ordinary lean adult proportions, small head, plain olive-grey folded sidecap WITHOUT ANY BADGE, dark mustard olive plain jacket, grey trousers, black tall boots, brown cross-body cartridge bandolier, brown backpack and belt pouch, same long wood-stock rifle. Strict SIDE VIEW facing SCREEN RIGHT, same slight three-quarter head as reference. Copy the restrained hand-drawn pixel illustration: selective dark contour, flat muted color clusters, no glossy rendering, anime, caricature, huge beard, extra camouflage. Transparent sheet EXACTLY FOUR columns and TWO rows; eight isolated whole-body figures with generous blank margins. Each figure same physical scale. First row FOUR nonfatal hit-reaction poses: 1 upright low-ready rifle stance with a small dark burgundy wound on side of jacket; 2 slight shoulder recoil, both boots grounded and rifle held; 3 slight knee bend and brace; 4 returns to the first stance with the SAME small wound visible. A small finite flinch, no collapse in first row. Second row FOUR successive fall poses of same man: 1 losing balance, shoulder recoils; 2 knees buckle and one knee meets ground; 3 seated on hip lowering onto elbow, rifle beside hands; 4 fully horizontal relaxed side-lying body and rifle, eyes closed, dark burgundy wound remains on jacket and small dark-red smear at chest. Stylized non-graphic game defeat, no gore or exposed anatomy. Same clothes, cap, backpack, rifle, face and beard through all eight poses. Normal human limbs, no fists between legs. Fit ALL rifle tips, feet and horizontal body inside each cell with clear separation. NO muzzleflash, smoke, text, floor shadows, backdrop or other people. Genuine transparent alpha. Draw fine native details that remain readable at 144px standing height.",
+  "preparation": "python -B scripts/prepare-cetnik-art.py jurisnik",
+  "output": "assets/images/game-ready/vojnici/cetnik-jurisnik.webp",
+  "previousAtlas": "jurisnik-before-hit.webp",
+  "view": "side, facing right; catalogue only",
+  "catalog": "vojnici/cetnik-jurisnik",
+  "cell": [
+    232,
+    164
+  ],
+  "gutter": 4,
+  "anchor": [
+    112,
+    154
+  ],
+  "standingPixels": 144,
+  "atlas": [
+    960,
+    860
+  ],
+  "preservedRows": [
+    "idle",
+    "move",
+    "attack"
+  ],
+  "sourceStandingPixels": 383,
+  "rows": {
+    "hit": 4,
+    "dead": 3
+  },
+  "sourceCuts": {
+    "hit": {
+      "y": [
+        0,
+        443
+      ],
+      "x": [
+        0,
+        443,
+        887,
+        1330,
+        1774
+      ],
+      "hips": [
+        195,
+        626,
+        1073,
+        1526
+      ]
+    },
+    "dead": {
+      "y": [
+        443,
+        887
+      ],
+      "x": [
+        0,
+        420,
+        820,
+        1250,
+        1774
+      ],
+      "hips": [
+        191,
+        591,
+        1007,
+        1480
+      ]
+    }
+  },
+  "finalPose": "Mirrored as a whole to keep the head on the same side as the preceding fall poses.",
+  "scale": "One common 144/383 nearest-neighbour scale for the supplementary poses.",
+  "sha256": {
+    "assets\\images\\game-ready\\vojnici\\cetnik-jurisnik.webp": "9dd84597a065bc0d05f348849c9c49a8886b53be4f88864b9fedd3e7b9d88a77",
+    "assets\\images\\sources\\cetnici\\jurisnik-hit-fall.png": "dbe859197719d0c577e4ac77244b76a28c0a3f73f11ea8311ba05961153e7821",
+    "assets\\images\\sources\\cetnici\\jurisnik-before-hit.webp": "e7139b777463eb80265339b7a800db1fff32dace5abe389f1dc1c72b0a2508a3"
+  }
+}

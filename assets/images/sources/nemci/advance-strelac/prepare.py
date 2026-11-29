@@ -2,6 +2,7 @@
 
 from pathlib import Path
 from PIL import Image
+from head_proportions import correct_heads
 
 SOURCE = Path(__file__).resolve().parent
 OUTPUT = SOURCE.parents[2] / 'game-ready/vojnici/advance-rifleman.webp'
@@ -48,6 +49,7 @@ def main():
             assert 0 < x < x + pose.width < WIDTH and 0 < y < y + pose.height < HEIGHT
             atlas.paste(pose, ((column + index) * (WIDTH + 2 * GUTTER) + GUTTER + x,
                                row * (HEIGHT + 2 * GUTTER) + GUTTER + y))
+    atlas = correct_heads(atlas)
     atlas.save(OUTPUT, lossless=True, exact=True, method=6)
 
 SECOND_STANDING = 213

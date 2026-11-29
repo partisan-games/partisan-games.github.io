@@ -1,6 +1,7 @@
 """Pack the measured cels from the Chetnik source sheets with Pillow."""
 
 from hashlib import sha256
+import argparse
 from pathlib import Path
 
 from PIL import Image
@@ -11,6 +12,37 @@ OUTPUT = ROOT / 'assets/images/game-ready/vojnici'
 WIDTH, HEIGHT, GUTTER = 232, 164, 4
 ANCHOR_X, ANCHOR_Y = 112, 154
 STANDING_PIXELS = 144
+
+
+def pack_hit_fall(atlas, role):
+    """Measured source cuts avoid clipping the wider, horizontal fall poses."""
+    with Image.open(SOURCE / f'{role}-hit-fall.png') as source:
+        image = source.convert('RGBA')
+    image.putalpha(image.getchannel('A').point(lambda alpha: 255 if alpha >= 128 else 0))
+    scale = STANDING_PIXELS / (398 if role == 'strelac' else 383)
+    rows = (
+        (4, 0, 443, (0, 443, 887, 1330, 1774), (205, 641, 1057, 1513), (0, 1, 2, 0)),
+        (3, 443, 887, (0, 400, 780, 1250, 1774), (205, 589, 991, 1515), (0, 1, 2, 3)),
+    ) if role == 'strelac' else (
+        (4, 0, 443, (0, 443, 887, 1330, 1774), (195, 626, 1073, 1526), (0, 1, 2, 3)),
+        (3, 443, 887, (0, 420, 820, 1250, 1774), (191, 591, 1007, 1480), (0, 1, 2, 3)),
+    )
+    for row, top, bottom, cuts, hips, order in rows:
+        for column, index in enumerate(order):
+            left, right = cuts[index:index + 2]
+            frame = image.crop((left, top, right, bottom))
+            x0, y0, x1, y1 = frame.getbbox()
+            frame = frame.crop((x0, y0, x1, y1))
+            offset = hips[index] - left - x0
+            if role == 'jurisnik' and row == 3 and index == 3:
+                frame = frame.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+                offset = frame.width - offset
+            frame = frame.resize((round(frame.width * scale), round(frame.height * scale)), Image.Resampling.NEAREST)
+            x = ANCHOR_X - round(offset * scale)
+            y = ANCHOR_Y - frame.height
+            assert 0 <= x <= WIDTH - frame.width and 0 <= y <= HEIGHT - frame.height, (row, column, x, y)
+            atlas.paste(frame, (column * (WIDTH + 2 * GUTTER) + GUTTER + x,
+                              row * (HEIGHT + 2 * GUTTER) + GUTTER + y))
 
 # The alpha boxes mark the visible bounds; measured x values track the hips
 # through the motion. Row and column cuts only run through empty space.
@@ -54,10 +86,13 @@ def pack(role, measurements):
     image.putalpha(image.getchannel('A').point(lambda alpha: 255 if alpha >= 128 else 0))
     tops = (0, *measurements['rows'], image.height)
     pitch_x, pitch_y = WIDTH + 2 * GUTTER, HEIGHT + 2 * GUTTER
-    atlas = Image.new('RGBA', (4 * pitch_x, 4 * pitch_y))
+    supplemented = role in ('strelac', 'jurisnik')
+    atlas = Image.new('RGBA', (4 * pitch_x, (5 if supplemented else 4) * pitch_y))
     muzzle = None
 
     for row, cuts in enumerate(measurements['columns']):
+        if supplemented and row == 3:
+            continue
         lefts = (0, *cuts, image.width)
         order = measurements['attack'] if row == 2 else range(4)
         for column, index in enumerate(order):
@@ -79,11 +114,17 @@ def pack(role, measurements):
                 mx, my = measurements['muzzle']
                 muzzle = (x + round((mx - left - x0) * scale), y + round((my - top - y0) * scale))
 
-    destination = OUTPUT / f'cetnik-{role}.webp'
-    atlas.save(destination, lossless=True, method=6)
+    if supplemented:
+        pack_hit_fall(atlas, role)
+    atlas.paste((0, 0, 0, 0), (0, 0, *atlas.size), atlas.getchannel('A').point(lambda a: 255 if a == 0 else 0))
+    destination = OUTPUT / ('cetnik-strelac-bocno.webp' if role == 'strelac' else f'cetnik-{role}.webp')
+    atlas.save(destination, lossless=True, method=6, exact=True)
     print(f'{role}: muzzle={muzzle}, source={sha256(source_path.read_bytes()).hexdigest()}, atlas={sha256(destination.read_bytes()).hexdigest()}')
 
 
 if __name__ == '__main__':
-    for role, measurements in SHEETS.items():
-        pack(role, measurements)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('role', nargs='?', choices=SHEETS)
+    args = parser.parse_args()
+    for role in ([args.role] if args.role else SHEETS):
+        pack(role, SHEETS[role])

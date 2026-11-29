@@ -12,7 +12,6 @@ const put = (stage, prop) => {
 }
 
 const fallen = { partisan: 'Pali partizan', german: 'Pali Nemac', italian: 'Pali Italijan' }
-const lying = { prone: 'potrbuške', supine: 'na leđima', side: 'na boku' }
 const names = { 'blood-patch': 'Mrlja krvi', 'blood-smear': 'Razmazana krv', 'blood-pool': 'Lokva krvi' }
 const groups = { fallen: 'Pali borci', blood: 'Krv' }
 
@@ -21,9 +20,9 @@ const groups = { fallen: 'Pali borci', blood: 'Krv' }
  * the dead state of their vehicles and guns, shown in those stories.
  */
 const props = Object.entries(sceneryArt).filter(([, art]) => art.kind !== 'wreck').map(([id, art]) => {
-  const [side, , pose] = id.split('-')
+  const [side] = id.split('-')
   return {
-    id, name: names[id] ?? `${fallen[side]}, ${lying[pose]}`, game: 'Tenkići', block: sceneryModule,
+    id, name: names[id] ?? fallen[side], game: 'Tenkići', block: sceneryModule,
     catalogGroup: ['Scenografija', groups[art.kind]],
     create: stage => put(stage, new SceneryLayer([{ id, x: stage.width / 2, y: stage.groundY }])),
   }
@@ -52,13 +51,13 @@ const pictures = [
   { id: 'crkva-do-trsta', name: 'Crkva', game: 'Do Trsta', group: 'Zgrade', src: 'game-ready/scenery/crkva-do-trsta.webp' },
   { id: 'kamena-kuca-do-trsta', name: 'Kamena kuća', game: 'Do Trsta', group: 'Zgrade',
     src: 'game-ready/scenery/do-trsta/kuca-04.webp' },
-  { id: 'kuca-sa-dimnjakom-do-trsta', name: 'Kuća sa dimnjakom', game: 'Do Trsta', group: 'Zgrade',
+  { id: 'kuca-sa-dimnjakom-do-trsta', name: 'Kuća (dimnjak)', game: 'Do Trsta', group: 'Zgrade',
     src: 'game-ready/scenery/do-trsta/kuca-07.webp' },
   { id: 'aerodrom-franjo-kluz', name: 'Zgrada aerodroma', game: 'Franjo Kluz', group: 'Zgrade',
     src: 'game-ready/scenery/franjo-kluz/aerodrom.webp' },
   { id: 'rusevina-franjo-kluz', name: 'Ruševina', game: 'Franjo Kluz', group: 'Zgrade',
     src: 'game-ready/scenery/franjo-kluz/ruina.webp' },
-  { id: 'baza-vis', name: 'Baza na Visu', game: 'Vis', group: 'Zgrade',
+  { id: 'baza-vis', name: 'Viška baza', game: 'Vis', group: 'Zgrade',
     src: 'game-ready/scenery/vis/baza.webp', view: { onGround: false } },
   { id: 'ostrvo-vis', name: 'Ostrvo', game: 'Vis', group: 'Teren',
     src: 'game-ready/scenery/vis/ostrvo.webp', view: { scale: 2, onGround: false } },
@@ -71,7 +70,7 @@ const pictures = [
 export const scenery = [
   ...props,
   {
-    id: 'sanduk-otpisani', name: 'Sanduk sa zalihama', game: 'Otpisani', block: supplyCrateModule,
+    id: 'sanduk-otpisani', name: 'Sanduk zaliha', game: 'Otpisani', block: supplyCrateModule,
     catalogGroup: ['Scenografija', 'Predmeti'],
     create: stage => put(stage, new SupplyCrate({ x: stage.width / 2, feet: stage.groundY })),
   },

@@ -15,4 +15,6 @@ export const inputLayouts = {
   firstPerson: { useKeyboard: true, attackKey: 'pointer', touchPressesPointer: false,
     ...isTouchScreen && { buttonDict: { attack: icons.shoot } } },
   fighterBomber: { attackKey: 'Space', buttonDict: { attack: icons.shoot, special: icons.bomb } },
+  // a tank or a mortar: the joystick drives it and raises its barrel; letting go of the button fires
+  groundGun: { buttonDict: { attack: icons.shoot } },
 }

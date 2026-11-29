@@ -31,6 +31,15 @@ export default class Stage2D extends Scene2D {
     this.resetView()
   }
 
+  /** How near the view is, kept when the same story is made anew, as for another look. */
+  get view() {
+    return { zoom: this.zoom }
+  }
+
+  set view({ zoom }) {
+    this.zoom = zoom
+  }
+
   /** Zooms the view in, or out with a `factor` below 1. */
   zoomBy(factor) {
     const zoom = this.zoom * factor

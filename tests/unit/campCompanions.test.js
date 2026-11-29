@@ -519,7 +519,7 @@ test('a guard\'s shout sends the guards in hearing to search where it came from,
 
 test('getting up a companion takes the recorded step forward, but not through a wall', () => {
   for (const wall of [false, true]) {
-    const { body, controller } = setup({ postureDurations: { crouchDown: 1, crouchUp: 1 }, postureShift: (name, time) => name === 'crouchUp' ? time * .4 : 0 })
+    const { body, controller } = setup({ postureDurations: { crouchDown: 1, crouchUp: 1 }, postureShift: (name, time) => ({ ahead: name === 'crouchUp' ? time * .4 : 0, side: 0 }) })
     controller.navigation = new CampNavigation(() => wall)
     controller.decide = () => {
       body.crouched = false

@@ -9,12 +9,14 @@ import Skirmisher, * as skirmisherModule from '/core/gameplay/bodies/soldiers/Sk
 import FlagBearer, * as bearerModule from '/core/gameplay/bodies/soldiers/FlagBearer.js'
 import FieldGunSprite from '/core/actor/artillery/FieldGunSprite.js'
 import MortarSprite from '/core/actor/artillery/MortarSprite.js'
-import MortarCrewSprite from '/core/actor/soldiers/MortarCrewSprite.js'
+import MortarCrewSprite, { mortarCrewArt } from '/core/actor/soldiers/MortarCrewSprite.js'
 import CannonCrewSprite from '/core/actor/soldiers/CannonCrewSprite.js'
 import SkirmisherSprite from '/core/actor/soldiers/SkirmisherSprite.js'
 import FlagBearerSprite from '/core/actor/soldiers/FlagBearerSprite.js'
 import Airplane, * as airplaneModule from '/core/objects/Airplane.js'
 import { yawOf } from './helpers.js'
+import ustanakArt from '/core/actor/ustanakArt.js'
+import flagBearerArt from '/core/actor/soldiers/flagBearerArt.js'
 import scales from '../scales.js'
 
 /** Ustanak draws its battle at 40 px a metre, where a man is 1.8 m tall. */
@@ -66,8 +68,8 @@ const mortarCrew = (stage, way, italian) => {
 
 /** The partisan and the Italian look of a block, named as its story says them. */
 const armies = (partisan, italian) => [
-  { id: partisan, name: partisan[0].toUpperCase() + partisan.slice(1), value: false },
-  { id: italian, name: italian[0].toUpperCase() + italian.slice(1), value: true },
+  { id: partisan, name: partisan[0].toUpperCase() + partisan.slice(1), value: false, catalogGroup: ['Vojnici', 'Partizani'] },
+  { id: italian, name: italian[0].toUpperCase() + italian.slice(1), value: true, catalogGroup: ['Vojnici', 'Italijani'] },
 ]
 
 const game = 'Ustanak'
@@ -87,19 +89,22 @@ export const aircraft = [
 ]
 
 export const soldiers = [
-  { id: 'partizanski-strelac', name: 'Partizanski strelac', game, pxPerMeter, way: 1, block: skirmisherModule, create: skirmisher },
-  { id: 'italijanski-strelac', name: 'Italijanski strelac', game, pxPerMeter, way: -1, block: skirmisherModule,
+  { id: 'partizanski-strelac', art: ustanakArt.rifleman, catalogGroup: ['Vojnici', 'Partizani'], name: 'Strelac', game, pxPerMeter, way: 1, block: skirmisherModule, create: skirmisher },
+  { id: 'italijanski-strelac', art: ustanakArt.italianRifleman, catalogGroup: ['Vojnici', 'Italijani'], name: 'Strelac', game, pxPerMeter, way: -1, block: skirmisherModule,
     create: (stage, way) => skirmisher(stage, way, true) },
-  { id: 'zastavnik', name: 'Zastavnik', game, pxPerMeter, way: 1, looks: armies('partizanski', 'italijanski'), block: bearerModule, create: bearer,
-    modelNames: { partizanski: 'Partizanski zastavnik', italijanski: 'Italijanski zastavnik' } },
-  { id: 'posada-topa', name: 'Posada topa', game, pxPerMeter, way: 1, looks: armies('partizanska', 'italijanska'), block: crewModule, create: crew,
-    modelNames: { partizanska: 'Partizanska posada topa', italijanska: 'Italijanska posada topa' } },
-  { id: 'posada-minobacaca', name: 'Posada minobacača', game: mortarGame, pxPerMeter, way: 1, looks: armies('partizanska', 'italijanska'),
+  { id: 'zastavnik', art: flagBearerArt.partisan, name: 'Zastavnik', game, pxPerMeter, way: 1, looks: armies('partizanski', 'italijanski'), block: bearerModule, create: bearer,
+    modelNames: { partizanski: 'Zastavnik', italijanski: 'Zastavnik' } },
+  { id: 'posada-topa', art: ustanakArt.partisanCrew, name: 'Posada topa', game, pxPerMeter, way: 1, looks: armies('partizanska', 'italijanska'), block: crewModule, create: crew,
+    modelNames: { partizanska: 'Posada topa', italijanska: 'Posada topa' } },
+  { id: 'posada-minobacaca', art: mortarCrewArt, name: 'Posada minobacača', game: mortarGame, pxPerMeter, way: 1, looks: armies('partizanska', 'italijanska'),
     block: crewModule, create: mortarCrew,
-    modelNames: { partizanska: 'Partizanska posada minobacača', italijanska: 'Italijanska posada minobacača' } },
-].flatMap(story => story.looks ? separateModels(story) : [story])
+    modelNames: { partizanska: 'Posada minobacača', italijanska: 'Posada minobacača' } },
+].flatMap(story => story.looks ? separateModels(story).map((model, index) => ({ ...model,
+  art: story.id === 'zastavnik' ? flagBearerArt[index ? 'italian' : 'partisan']
+    : story.id === 'posada-topa' ? ustanakArt[index ? 'italianCrew' : 'partisanCrew'] : story.art,
+})) : [story])
 
 export const artillery = [
-  { id: 'ustanak-top', name: 'Schneider 155 L', game, pxPerMeter, way: 1, block: fieldGunModule, create: gun },
-  { id: 'minobacac-81', name: 'Minobacač 81 mm Mod. 35', game: mortarGame, pxPerMeter, way: 1, block: mortarModule, create: mortarPiece },
+  { id: 'ustanak-top', name: 'Schneider 155', game, pxPerMeter, way: 1, block: fieldGunModule, create: gun },
+  { id: 'minobacac-81', name: 'Minobacač 81', game: mortarGame, pxPerMeter, way: 1, block: mortarModule, create: mortarPiece },
 ]

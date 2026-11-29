@@ -93,6 +93,17 @@ export default class Stage3D extends Scene3D {
     controls.update()
   }
 
+  /** Where the camera looks from and at, kept when the same story is made anew, as for another look or weapon. */
+  get view() {
+    return { position: this.camera.position.clone(), target: this.controls.target.clone() }
+  }
+
+  set view({ position, target }) {
+    this.camera.position.copy(position)
+    this.controls.target.copy(target)
+    this.controls.update()
+  }
+
   /** Frames `block` again as it was first shown, keeping whether the camera follows it. */
   resetView(block) {
     const { followed } = this

@@ -6,17 +6,10 @@ import { billboard, showFrame } from '/core3d/assets/pixelArt.js'
 import spriteArt from '/core/actor/spriteArt.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import { audioPoint } from '/core/io/audio/audio3d.js'
+import { coverClips as animDict, meshModel, models, twoHandedWeaponModel as rifleModel } from '/core3d/actor/derived/ww2/GermanSoldier.js'
 
-/**
- * The German rifleman with the clips of a soldier who fights from cover: he rises to fire, and he crouches behind it
- * with the top of his head 1.04 m up, under the `crouch` height of his body.
- */
-const animDict = { run: 'Rifle Run', crouch: 'Crouching Idle', aim: 'Rifle Aiming Idle', fire: 'Firing Rifle', death: 'Dying' }
-const meshModel = { file: 'german-soldier.fbx', angle: Math.PI, animDict, prefix: 'character/soldier/', size: 1.8 }
-const rifleModel = { file: 'weapon/rifle.fbx', scale: 1.33, angle: Math.PI }
-
-/** What to load; a game awaits requestModels(models) before it creates one of these. */
-export const models = [meshModel, rifleModel]
+/** What to load: the one German rifleman of `GermanSoldier`, whose clips include his fight from cover. */
+export { models }
 
 /** The flash of a shot, drawn for the 2D games: one of its frames shows `flash.seconds` at the muzzle, `flash.size` metres across. */
 const flashArt = spriteArt['muzzle-flash']
@@ -43,7 +36,7 @@ const fade = .25
 export const far = { distance: 50, frames: 3 }
 
 /**
- * A `CoverSoldier` as a 3D German rifleman, who faces where he runs, then his target, and otherwise the `front`
+ * A `CoverSoldier` as the 3D German rifleman fighting from cover, who faces where he runs, then his target, and otherwise the `front`
  * `{ x, z }` he holds. In the open he stands aiming; behind cover he crouches until he rises to aim and fire, and he
  * falls where he is shot, and lies still. His burst sounds from where he is, and each of its shots flashes at his
  * muzzle, from the `flashPicture` texture of `flash.picture`. A `viewer` `{ x, z }` lets a far one cost less.

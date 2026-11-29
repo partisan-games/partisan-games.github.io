@@ -1,5 +1,6 @@
 /** Preserved courier poses and measurements, independent of the German replacement. */
 export default {
+  view: 'side',
   'src': 'game-ready/vojnici/partizanski-kurir-sprites.webp',
   'frame': {
     'width': 288,

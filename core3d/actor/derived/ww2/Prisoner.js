@@ -1,4 +1,4 @@
-import { AnimationUtils, LoopOnce } from 'three'
+import { LoopOnce, Vector3 } from 'three'
 import { loadedModel } from '/core3d/assets/models.js'
 import CharacterModel from '/core3d/actor/characters/CharacterModel.js'
 import dressFighter from '/core3d/actor/characters/dressFighter.js'
@@ -11,14 +11,16 @@ const animDict = { ...worker.animDict, idle: standingIdles[0], restIdle: standin
   // the pipe swing eases from this pose
   swingRest: worker.animDict.idle, run: 'Running', attack: pipeSwingName,
   crouchWalk: 'Crouched Walking', crouchIdle: 'Crouching Idle', crouchRest: 'Crouch Idle',
-  crouchPeek: 'Crouch Look Around Corner', crouchUp: 'Crouch To Stand', crouchDown: 'Standing To Crouched',
-  injuredIdle: 'Injured Idle' }
+  crouchPeek: 'Crouch Look Around Corner', crouchUp: 'Crouched To Standing', crouchDown: 'Standing To Crouched',
+  injuredIdle: 'Injured Idle', pain: 'Hit Reaction' }
 /**
  * A prisoner of the camp: the worker's model with the crouching, resting, peering, getting-up and crouching-down
- * recordings, and a wounded man's way of standing.
+ * recordings, a wounded man's way of standing, and a flinch from a hit he survives standing.
  */
 export const description = { ...worker, model: { ...worker.model, animDict }, animDict }
 export const models = [description.model]
+
+const toe = new Vector3()
 
 const shirt = 'mat_15-27374EA0.jpg', trousers = 'mat_9-27375500.jpg'
 const cap = 'mat_11-27373E00.jpg', face = 'mat_12-27374460.jpg'
@@ -47,9 +49,12 @@ function alignCrouch(clip, idle, inPlace = false) {
 }
 
 /** How far forward the hips of `clip` have gone at `time` since its start, in the model's units. */
-function hipsForward(clip, time) {
+/** How far the recorded hips have gone `time` seconds into `clip`, in its units: `ahead` and to the right `side`. */
+function hipsShift(clip, time) {
   const root = clip.tracks.find(track => track.name === 'mixamorigHips.position')
-  return root.createInterpolant().evaluate(time)[2] - root.values[2]
+  const [x, , z] = root.createInterpolant().evaluate(time)
+  // the recording faces +z, so its +x is the man's left
+  return { ahead: z - root.values[2], side: root.values[0] - x }
 }
 
 /** A character whose steps are quieter while he crouches. */
@@ -71,9 +76,8 @@ export default class PrisonerModel extends PrisonerFootsteps {
     const source = mesh.userData.animations
     const idle = source.find(clip => clip.name === animDict.crouchIdle)
     const swing = smoothPipeSwing(source)
-    // The first/last holds are not part of getting up; keep the recorded movement and recovery.
-    const recordedStand = AnimationUtils.subclip(source.find(clip => clip.name === animDict.crouchUp),
-      animDict.crouchUp, 24, 72, 30)
+    // getting up starts from the very crouch he rests in, so his feet do not glide into another stance first
+    const recordedStand = source.find(clip => clip.name === animDict.crouchUp)
     // played in place: the body itself takes the recorded step, so the planted foot stays put
     const stand = alignCrouch(recordedStand, idle, true)
     const recordedCrouch = source.find(clip => clip.name === animDict.crouchDown)
@@ -86,6 +90,8 @@ export default class PrisonerModel extends PrisonerFootsteps {
       return clip
     })
     body.actions.attack = swing.duration
+    const pain = source.find(clip => clip.name === animDict.pain)
+    if (pain) body.actions.pain = pain.duration
     super(body, { mesh, animations,
       animDict: { ...animDict, idle: standingIdles[index % standingIdles.length] }, ...options })
     const look = prisonerLooks[index]
@@ -94,6 +100,7 @@ export default class PrisonerModel extends PrisonerFootsteps {
     dressFighter(this.mesh, look.outfit, textures)
     mountMetalPipe(this.mesh, { tipLength: .32 })
     this.recorded = { crouchUp: recordedStand, crouchDown: recordedCrouch }
+    this.toes = ['Left', 'Right'].map(side => this.mesh.getObjectByName(`mixamorig${side}ToeBase`))
     this.idlePhases = {}
     for (const state of ['idle', 'crouchIdle', 'crouchRest']) {
       this.idlePhases[state] = this.actions[state].getClip().duration * index / prisonerLooks.length
@@ -103,11 +110,38 @@ export default class PrisonerModel extends PrisonerFootsteps {
   }
 
   /**
-   * How far forward, in metres, the body has stepped `time` seconds into getting up or crouching down, as the
-   * recording moves his hips: up he steps forward, down back, about as far, so he keeps his place in the group.
+   * How far, in metres, the body has stepped `time` seconds into getting up or crouching down, as the recording moves
+   * his hips, `ahead` and to his right `side`: up he steps forward and a little aside, down back about as far, so he
+   * keeps his place in the group and his feet do not slide.
    */
   postureShift(name, time) {
-    return hipsForward(this.recorded[name], time) * this.hipsScale
+    const { ahead, side } = hipsShift(this.recorded[name], time)
+    return { ahead: ahead * this.hipsScale, side: side * this.hipsScale }
+  }
+
+  update(dt, t) {
+    super.update(dt, t)
+    if (this.body.alive) this.keepToesOnGround()
+  }
+
+  /**
+   * His toes may go under the ground, while one pose fades into the next (up to 7 cm crouching down from a standing
+   * rest) and in Dwarf Idle, recorded on a shorter figure (8 cm); he is raised just enough to stand on them.
+   */
+  keepToesOnGround() {
+    this.mesh.updateMatrixWorld(true)
+    const lowest = Math.min(...this.toes.map(bone => bone.getWorldPosition(toe).y))
+    if (lowest < this.body.feet) this.mesh.position.y += this.body.feet - lowest
+  }
+
+  /**
+   * The step of getting up or crouching down as far as the shown pose has turned into its recording: while the
+   * recording fades in over the pose before it, the body steps only that share, so the foot he stands on stays put.
+   */
+  shownPostureShift(name, time) {
+    const { ahead, side } = this.postureShift(name, time)
+    const weight = this.actions[name]?.getEffectiveWeight() ?? 1
+    return { ahead: ahead * weight, side: side * weight }
   }
 
   /** How long getting up and crouching down take, as recorded. */

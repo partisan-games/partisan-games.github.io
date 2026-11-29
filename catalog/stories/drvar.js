@@ -5,7 +5,6 @@ import CoverSoldier, * as coverSoldierModule from '/core/gameplay/bodies/soldier
 import Transport, * as transportModule from '/core/gameplay/bodies/aircraft/Transport.js'
 import ParachutistSprite, { parachutistArt } from '/core3d/actor/soldiers/ParachutistSprite.js'
 import CoverSoldierSprite, { coverSoldierArt } from '/core3d/actor/soldiers/CoverSoldierSprite.js'
-import CoverSoldierModel, * as coverSoldierModelModule from '/core3d/actor/soldiers/CoverSoldierModel.js'
 import TransportSprite, { transportArt } from '/core3d/actor/aircraft/TransportSprite.js'
 import { loadPixelArt } from '/core3d/assets/pixelArt.js'
 import { requestModels } from '/core3d/assets/models.js'
@@ -34,7 +33,7 @@ function drill(stage, soldier) {
 
 export const soldiers = [
   {
-    id: 'nemacki-padobranac', name: 'Nemački padobranac', game, block: parachutistModule, stage: Stage3D, dimension: '2d',
+    id: 'nemacki-padobranac', art: parachutistArt, catalogGroup: ['Vojnici', 'Nemci'], name: 'Padobranac', game, block: parachutistModule, stage: Stage3D, dimension: '2d',
     create: async stage => {
       const body = new Parachutist({ y: dropHeight, drift: { x: .6, z: 0 } })
       stage.add(body, new ParachutistSprite(body, { texture: await loadPixelArt(parachutistArt.picture) }))
@@ -42,7 +41,7 @@ export const soldiers = [
     },
   },
   {
-    id: 'nemacki-vojnik-spreda', name: 'Nemački vojnik spreda', game, block: coverSoldierModule, stage: Stage3D, dimension: '2d',
+    id: 'nemacki-vojnik-spreda', art: coverSoldierArt, catalogGroup: ['Vojnici', 'Nemci'], name: 'Zaklonjeni strelac', game, block: coverSoldierModule, stage: Stage3D, dimension: '2d',
     create: async stage => {
       const [texture, flashPicture] = await Promise.all([loadPixelArt(coverSoldierArt.picture), loadPixelArt(coverSoldierArt.flash)])
       const body = new CoverSoldier({ y: coverSoldierModule.coverSoldier.size.height / 2 })
@@ -51,22 +50,11 @@ export const soldiers = [
       return body
     },
   },
-  {
-    id: 'nemacki-vojnik-iza-zaklona', name: 'Nemački vojnik iza zaklona', game, block: coverSoldierModelModule, stage: Stage3D,
-    create: async stage => {
-      const [flashPicture] = await Promise.all([loadPixelArt(coverSoldierModelModule.flash.picture), requestModels(coverSoldierModelModule.models)])
-      const body = new CoverSoldier({ y: coverSoldierModule.coverSoldier.size.height / 2 })
-      drill(stage, body)
-      // he faces the camera
-      stage.add(body, new CoverSoldierModel(body, { flashPicture, front: { x: 0, z: stage.camera.position.z } }))
-      return body
-    },
-  },
 ]
 
 export const aircraft3d = [
   {
-    id: 'junkers-ju-52-model', name: 'Junkers Ju 52', game, block: ju52Module, stage: Stage3D,
+    id: 'junkers-ju-52-model', name: 'Ju 52', game, block: ju52Module, stage: Stage3D,
     create: async stage => {
       await requestModels(ju52Module.models)
       const body = new Transport({ y: 20 })
@@ -78,7 +66,7 @@ export const aircraft3d = [
 
 export const aircraft = [
   {
-    id: 'junkers-ju-52', name: 'Junkers Ju 52', game, block: transportModule, stage: Stage3D, dimension: '2d',
+    id: 'junkers-ju-52', name: 'Ju 52', game, block: transportModule, stage: Stage3D, dimension: '2d',
     create: async stage => {
       const body = new Transport({ x: -40, y: 20 })
       stage.add(body, new TransportSprite(body, { texture: await loadPixelArt(transportArt.picture), camera: stage.camera }))

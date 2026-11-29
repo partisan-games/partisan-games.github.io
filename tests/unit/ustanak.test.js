@@ -482,3 +482,20 @@ test('in real time the computer fires without waiting for the player, and again 
   scene.update(0, 0)
   assert.equal(enemy.shotsFired, 2)
 })
+
+test('a shell kills a skirmisher or a flag bearer of either side, and his fall costs his mortar a little, once', t => {
+  const scene = createScene(t)
+  const [own, enemy] = scene.guns
+  for (const man of scene.soldiers.flat()) assert.ok(own.targets.includes(man) && enemy.targets.includes(man))
+  const before = enemy.health.current
+  const [skirmisher, bearer] = scene.soldiers[1]
+  skirmisher.takeHit(20)
+  assert.equal(skirmisher.dead, true, 'one shell kills him')
+  scene.update(0, 0)
+  scene.update(0, 0)
+  assert.equal(enemy.health.current, before - 10, 'his mortar pays once')
+  bearer.takeHit(30)
+  scene.update(0, 0)
+  assert.equal(enemy.health.current, before - 20)
+  assert.equal(own.dead || enemy.dead, false, 'the round is still won by a mortar alone')
+})

@@ -21,10 +21,10 @@ import Train, * as trainModule from '/core3d/actor/derived/Train.js'
 const camp = [
   ['sklop', 'Logor', 'Sklopovi'],
   ['storehouse', 'Zidana zgrada', 'Zgrade'],
-  ['watchtower', 'Kula sa reflektorom', 'Zgrade'],
+  ['watchtower', 'Stražarska kula', 'Zgrade'],
   ['fence-straight', 'Žičana ograda', 'Ograde i kapije'],
   ['fence-corner', 'Ugao ograde', 'Ograde i kapije'],
-  ['fence-terminal', 'Završni stub ograde', 'Ograde i kapije'],
+  ['fence-terminal', 'Stub ograde', 'Ograde i kapije'],
   ['gate', 'Kapija', 'Ograde i kapije'],
   ['timber-screen', 'Drveni zaklon', 'Zakloni'],
 ].map(([kind, name, group]) => ({
@@ -49,7 +49,7 @@ const church = {
 }
 
 const milutin = {
-  id: 'kraljevo-milutin', name: 'Spomenik srpskim ratnicima (Milutin)', game: 'Siege of Kraljevo', block: monumentModule, stage: Stage3D,
+  id: 'kraljevo-milutin', name: 'Spomenik ratnicima', game: 'Siege of Kraljevo', block: monumentModule, stage: Stage3D,
   catalogGroup: ['Scenografija', 'Zgrade'],
   create: async stage => {
     await requestModels(monumentModule.models)
@@ -60,7 +60,7 @@ const milutin = {
 }
 
 const sandbags = {
-  id: 'sandbags', name: 'Džakovi sa peskom', game: 'Escape Concentration Camp', block: sandbagsModule, stage: Stage3D,
+  id: 'sandbags', name: 'Džakovi peska', game: 'Escape Concentration Camp', block: sandbagsModule, stage: Stage3D,
   catalogGroup: ['Scenografija', 'Zakloni'],
   create: async stage => {
     await requestModels(sandbagsModule.models)
@@ -71,7 +71,7 @@ const sandbags = {
 }
 
 const barricade = {
-  id: 'barikada-dzakovi', name: 'Barikada od džakova', game: 'Siege of Kraljevo', block: barricadeModule, stage: Stage3D,
+  id: 'barikada-dzakovi', name: 'Barikada džakova', game: 'Siege of Kraljevo', block: barricadeModule, stage: Stage3D,
   catalogGroup: ['Scenografija', 'Zakloni'],
   create: async stage => {
     await requestModels(barricadeModule.models)
@@ -82,7 +82,7 @@ const barricade = {
 }
 
 const wireFence = {
-  id: 'bodljikava-zica', name: 'Bodljikava žica pred rovom', game: 'Siege of Kraljevo', block: wireModule, stage: Stage3D,
+  id: 'bodljikava-zica', name: 'Bodljikava žica', game: 'Siege of Kraljevo', block: wireModule, stage: Stage3D,
   catalogGroup: ['Scenografija', 'Zakloni'],
   create: async stage => {
     await requestModels(wireModule.models)
@@ -93,7 +93,7 @@ const wireFence = {
 }
 
 const sandbagWall = {
-  id: 'zid-od-dzakova-rov', name: 'Zid od džakova rova i gnezda', game: 'Siege of Kraljevo', block: sandbagWallModule,
+  id: 'zid-od-dzakova-rov', name: 'Zid džakova', game: 'Siege of Kraljevo', block: sandbagWallModule,
   stage: Stage3D, catalogGroup: ['Scenografija', 'Zakloni'],
   create: async stage => {
     await requestModels(sandbagWallModule.models)
@@ -104,7 +104,7 @@ const sandbagWall = {
 }
 
 const concreteWall = {
-  id: 'zid-od-betonskih-blokova', name: 'Zid od betonskih blokova', game: 'Siege of Kraljevo', block: concreteModule,
+  id: 'zid-od-betonskih-blokova', name: 'Betonski zid', game: 'Siege of Kraljevo', block: concreteModule,
   stage: Stage3D, catalogGroup: ['Scenografija', 'Zakloni'],
   create: stage => {
     const material = concreteModule.concreteMaterial()
@@ -121,7 +121,7 @@ const concreteWall = {
 }
 
 const facadeHouse = {
-  id: 'kuca-sa-fasadom', name: 'Kuća sa fasadom', game: 'Siege of Kraljevo', block: facadeModule, stage: Stage3D,
+  id: 'kuca-sa-fasadom', name: 'Kuća (fasada)', game: 'Siege of Kraljevo', block: facadeModule, stage: Stage3D,
   catalogGroup: ['Scenografija', 'Kuće grada'], lookLabel: 'Fasada',
   // a picture, a front or the back, on every wall, so each shows from any side
   looks: [

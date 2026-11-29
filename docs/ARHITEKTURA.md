@@ -118,6 +118,6 @@ Informativna poruka ne zaustavlja komande ni tok poteza. Dekorativna scena ne pr
 
 ## Katalog za isprobavanje
 
-[Katalog](KATALOG.md) je vlasnikov katalog aktera: tip, model i uloga određuju stavku nezavisno od zajedničkog koda. Blok mora moći sam na pozornicu sa svojim zavisnostima i relevantnim radnjama. Zajednička biblioteka može čuvati upotrebljive aktere i module koje nijedna trenutna igra ne koristi.
+[Katalog](KATALOG.md) je vlasnikov katalog aktera: tip, model i uloga određuju stavku nezavisno od zajedničkog koda. Katalog je temelj igara (vlasnik, 2026-11-29): svaka radnja i svako stanje koje akter ima u bilo kom nivou, kao čučanj, skok, pad ili predaja, mora postojati u njegovoj priči; kad se dve priče spajaju, ono što je imala samo uklonjena dodaje se onoj koja ostaje. Blok mora moći sam na pozornicu sa svojim zavisnostima i relevantnim radnjama. Zajednička biblioteka može čuvati upotrebljive aktere i module koje nijedna trenutna igra ne koristi.
 
 Blok ima ciljane provere sa lažnim zavisnostima, a scena proverava sastavljanje i svoja pravila. Dokaz birati prema ugovoru: unit test ne potvrđuje vizuelni osećaj, native memoriju ni konačne performanse. Obim i izvršene rezultate održava [TESTING](TESTING.md).

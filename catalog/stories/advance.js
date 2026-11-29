@@ -9,7 +9,8 @@ const commanderHit = 'Komandir pogođen'
 const gunnerBurstSeconds = 2
 
 function story(kind, id, name, game = 'The Germans Advance') {
-  return { id, name, game, pxPerMeter, way: 1, block: advanceArt,
+  return { id, name, art: advanceArt.default[kind], game, pxPerMeter, way: 1, block: advanceArt,
+    ...(['rifleman', 'gunner', 'backpack', 'officer'].includes(kind) && { catalogGroup: ['Vojnici', 'Nemci'] }),
     create(stage, way) {
       const sprite = new AdvanceSprite(kind)
       const { clips } = sprite.sheet.art
@@ -82,13 +83,13 @@ function story(kind, id, name, game = 'The Germans Advance') {
 }
 
 export const soldiers = [
-  story('rifleman', 'advance-strelac', 'Nemački strelac · The Germans Advance'),
-  story('gunner', 'advance-mitraljezac', 'Nemački mitraljezac · The Germans Advance'),
-  story('backpack', 'advance-strelac-ranac', 'Nemački strelac sa rancem'),
-  story('officer', 'advance-podoficir', 'Nemački podoficir · znak za napredovanje'),
+  story('rifleman', 'advance-strelac', 'Strelac'),
+  story('gunner', 'advance-mitraljezac', 'Mitraljezac'),
+  story('backpack', 'advance-strelac-ranac', 'Strelac (ranac)'),
+  story('officer', 'advance-podoficir', 'Podoficir'),
 ]
 
 export const vehicles = [
-  story('tank', 'panzer-iii', 'Panzer III sa posadom'),
+  story('tank', 'panzer-iii', 'Panzer III'),
   story('t34', 't34-85', 'T-34-85', 'Otpisani'),
 ]

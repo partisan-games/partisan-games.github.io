@@ -3,11 +3,21 @@ import Scene from './Scene.js'
 import { audioListener } from '/core/io/audio/audio3d.js'
 import { hasBlockingUi } from '/core/io/inputContext.js'
 import runCleanups from './runtime/runCleanups.js'
+import { isTouchScreen } from '/config.js'
 import { skyGradients } from '/core/constants.js'
 
 // One renderer per canvas for the whole site: games draw on the same canvas, and a new renderer
 // would leave the previous one's state and shaders on the graphics card.
 const renderers = new WeakMap()
+/**
+ * The most screen pixels drawn for one of the page's: more only cost the battery, and a phone's 3× screen would draw
+ * nine times the pixels, so a touch screen draws at most 1.5.
+ */
+const pixelRatio = { most: 2, phone: 1.5 }
+
+/** How many pixels it draws for one of the page's, on a touch screen or not, at the screen's `devicePixelRatio`. */
+export const drawnPixelRatio = (touchScreen, devicePixelRatio) =>
+  Math.min(touchScreen ? pixelRatio.phone : pixelRatio.most, devicePixelRatio)
 
 /**
  * Textures that the shared renderer uploaded again after their game had freed them. Three.js r160 keeps the last
@@ -59,7 +69,7 @@ export default class Scene3D extends Scene {
 
     this.renderer = rendererFor(this.canvas)
     this.renderer.setSize(canvasWidth, canvasHeight)
-    this.renderer.setPixelRatio(Math.min(2, window.devicePixelRatio)) // save battery by limit pixel ratio to 2
+    this.renderer.setPixelRatio(drawnPixelRatio(isTouchScreen, window.devicePixelRatio))
     this.renderer.shadowMap.enabled = true
     // Compare outlines in place without changing the scene's materials or lighting.
     const preview = new URLSearchParams(window.location.search).get('outline')

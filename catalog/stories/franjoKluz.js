@@ -21,7 +21,6 @@ import PotezSprite, { markings } from '/core/actor/aircraft/PotezSprite.js'
 import { groundUnitLooks as kinds } from '/core/actor/groundUnitLooks.js'
 import { yawOf } from './helpers.js'
 import scales from '../scales.js'
-
 /** Where a block stands or flies on the stage, in metres: the middle of the view, `height` above the ground. */
 const middle = (stage, height = 0) => ({ x: stage.width / 2 / stage.projection.pxPerMeter, y: height })
 /** What every view on the stage draws with. */
@@ -98,14 +97,14 @@ const game = 'Franjo Kluz'
 const pxPerMeter = scales.side
 
 export const soldiers = [
-  { id: 'strelac', name: 'Nemački strelac', game, pxPerMeter, way: -1, block: riflemanModule, create: soldier('soldier') },
+  { id: 'strelac', art: kinds.soldier.art, catalogGroup: ['Vojnici', 'Nemci'], name: 'Automatičar', game, pxPerMeter, way: -1, block: riflemanModule, create: soldier('soldier') },
 ]
 
 export const vehicles = [
   { id: 'hummel', name: 'Hummel', game, pxPerMeter, way: kinds.tank.facing, block: hummelModule, create: vehicle('tank') },
   { id: 'opel-blitz', name: 'Opel Blitz', game, pxPerMeter, way: kinds.truck.facing, block: vehicleModule, create: vehicle('truck') },
-  { id: 'opel-blitz-legija', name: 'Opel Blitz, legija', game, pxPerMeter, way: kinds.legionTruck.facing, block: vehicleModule, create: vehicle('legionTruck') },
-  { id: 'bp42', name: 'Oklopni voz BP-42', game, pxPerMeter, way: kinds.train.facing, block: trainModule, create: vehicle('train') },
+  { id: 'opel-blitz-legija', name: 'Opel (legija)', game, pxPerMeter, way: kinds.legionTruck.facing, block: vehicleModule, create: vehicle('legionTruck') },
+  { id: 'bp42', name: 'Oklopni voz', game, pxPerMeter, way: kinds.train.facing, block: trainModule, create: vehicle('train') },
 ]
 
 export const aircraft = [

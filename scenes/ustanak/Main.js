@@ -19,6 +19,10 @@ import Controls from '/ui/Controls.js'
 import Turns from './Turns.js'
 import CannonAI from '/core/gameplay/controllers/CannonAI.js'
 import CannonKeys from '/core/gameplay/controllers/CannonKeys.js'
+import { heldKey } from '/core/gameplay/controllers/heldKey.js'
+import Touch from '/core/io/Touch.js'
+import { inputLayouts } from '/core/io/inputLayouts.js'
+import { isTouchScreen } from '/config.js'
 import Bunker from '/core/objects/Bunker.js'
 import Battlefield, { landscapeFilter } from './Battlefield.js'
 import Airplane, { italianAirplanePictures } from '/core/objects/Airplane.js'
@@ -58,6 +62,11 @@ const pxPerMeter = 40
  * a little farther back (owner, 2026-11-27), its flag bearer, and the skirmishers in front of the mortar.
  */
 const places = { gun: 3.75, crew: [3.15, 3.45], bearer: { partisan: 1, italian: 2 }, skirmisher: 5.5 }
+/**
+ * A shell that strikes a skirmisher or a flag bearer, of either side, kills him: he has `health`, less than a shell
+ * deals; his fall costs his side's mortar `cost` of its health, once. The round is still won by its mortar alone.
+ */
+const fallen = { health: 20, cost: 10 }
 /**
  * The two sides duel with mortars only (owner, 2026-11-27), over a hill `height` metres high and a `width` share of
  * the screen wide in the middle of the field: a low broad mound (owner, 2026-11-28).
@@ -141,10 +150,14 @@ export default class UstanakScene extends Scene2D {
     this.guns[1].targets.push(this.guns[0], ...aircraft)
     this.crews = [0, 1].map(side => new CannonCrew({ x: this.placeOf(side, places.crew[side]), yaw: side * Math.PI, groundAt }))
     const bearers = ['partisan', 'italian'].map((kind, side) => new FlagBearer({ kind: bearerKinds[kind],
-      x: this.placeOf(side, places.bearer[kind]), yaw: side * Math.PI, groundAt }))
+      x: this.placeOf(side, places.bearer[kind]), yaw: side * Math.PI, groundAt, health: fallen.health }))
     // a kneeling skirmisher on each side, so both are as many (owner, 2026-11-27)
     this.skirmishers = [0, 1].map(side => new Skirmisher({ x: this.placeOf(side, places.skirmisher), yaw: side * Math.PI,
-      groundAt, canWalk: side === 0 }))
+      groundAt, canWalk: side === 0, health: fallen.health }))
+    /** Each side's men a shell can kill, and those whose fall its mortar has already paid for. */
+    this.soldiers = [0, 1].map(side => [this.skirmishers[side], bearers[side]])
+    this.fallenPaid = new Set()
+    for (const gun of this.guns) gun.targets.push(...this.soldiers.flat())
     this.skirmishers.forEach(skirmisher => skirmisher.setState('attack'))
     this.gunViews = this.guns.map(gun => new MortarSprite(gun, views))
     const guns = [this.guns[1], this.gunViews[1], this.guns[0], this.gunViews[0]]
@@ -168,7 +181,24 @@ export default class UstanakScene extends Scene2D {
   }
 
   bindKeys() {
-    this.cannonKeys = this.guns.map((gun, side) => new CannonKeys(gun, { keyboard: this.keyboard, keys: this.keysOf(side) }))
+    // the touch screen aims for whoever has the first player's keys: the player against the computer, or in turns both
+    this.cannonKeys = this.guns.map((gun, side) => new CannonKeys(gun, { keyboard: this.keyboard, keys: this.keysOf(side),
+      screen: this.keysOf(side) === leftPlayerKeys ? this.touch : null }))
+  }
+
+  /** On a touch screen a joystick aims the mortar and a button charges and fires it; one for the whole game. */
+  get touch() {
+    if (!isTouchScreen) return null
+    if (!this.touchScreen) {
+      this.touchScreen = new Touch({ useJoystick: true, ...inputLayouts.groundGun })
+      this.session.scope.add(() => this.touchScreen.end())
+    }
+    return this.touchScreen
+  }
+
+  /** Whether the first player holds fire, on the keyboard or the screen. */
+  get firstFireHeld() {
+    return heldKey({ keyboard: this.keyboard, keys: leftPlayerKeys, screen: this.touch }, 'shoot')
   }
 
   /** The house is scenery, never a shell target; only a nearby explosion ruins it. A burst in the air digs nothing. */
@@ -211,7 +241,7 @@ export default class UstanakScene extends Scene2D {
   start() {
     this.battlefield.startRound()
     super.start()
-    this.turns.waitForRelease = this.keyboard.isDown(leftPlayerKeys.shoot)
+    this.turns.waitForRelease = this.firstFireHeld
     // the report has told where the match begins, so the opening message is only the turn and how to play
     this.announceTurn()
   }
@@ -273,7 +303,7 @@ export default class UstanakScene extends Scene2D {
       for (const side of this.vsComputer ? [0] : [0, 1]) this.aim(side, dt)
       return
     }
-    if (this.turns.waitForRelease && !this.keyboard.isDown(leftPlayerKeys.shoot))
+    if (this.turns.waitForRelease && !this.firstFireHeld)
       this.turns.waitForRelease = false
     if (this.turns.phase !== 'aim' || (this.vsComputer && this.turns.active === 1)) return
     if (this.turns.waitForRelease) return
@@ -283,7 +313,7 @@ export default class UstanakScene extends Scene2D {
   /** A player aims and fires the piece of `side`; its crew loads while fire is held and stands by when it is let go. */
   aim(side, dt) {
     const crew = this.crews[side]
-    if (crew.state !== 'attack') crew.setState(this.keyboard.isDown(this.keysOf(side).shoot) ? 'load' : 'idle')
+    if (crew.state !== 'attack') crew.setState(this.cannonKeys[side].held('shoot') ? 'load' : 'idle')
     this.cannonKeys[side].handleInput(dt)
   }
 
@@ -306,11 +336,23 @@ export default class UstanakScene extends Scene2D {
     return Promise.all([super.imagesLoaded(), this.battlefield.loaded(), imageReady(wreckFor(this.bunker.image.src))])
   }
 
+  /** A fallen skirmisher or flag bearer costs his side's mortar a little of its health, once. */
+  payForFallen() {
+    this.soldiers.forEach((men, side) => {
+      for (const man of men) {
+        if (man.alive || this.fallenPaid.has(man)) continue
+        this.fallenPaid.add(man)
+        this.guns[side].takeHit(fallen.cost)
+      }
+    })
+  }
+
   update(dt, t) {
     this.wind.update(dt)
     this.battlefield.update(dt)
     super.update(dt, t)
     this.watchShots()
+    this.payForFallen()
     this.windEffects.update(this.children, dt)
     if (this.ui.outro || this.roundWinner !== null || this.session.state !== 'running') return
     const [own, enemy] = this.guns

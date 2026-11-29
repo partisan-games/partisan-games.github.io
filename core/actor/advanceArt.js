@@ -1,8 +1,9 @@
 // Measurements of the art, kept by hand.
 export default {
   rifleman: {
+    view: 'side',
     src: 'game-ready/vojnici/advance-rifleman.webp', width: 224, height: 192, gutter: 4,
-    anchor: { x: 80, y: 176 }, standingPixels: 160,
+    anchor: { x: 80, y: 176 }, standingPixels: 155,
     clips: {
       idle: { row: 3, frameColumns: [10], ms: [1000], loop: true },
       walk: { row: 0, ms: [72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72], loop: true },
@@ -17,6 +18,7 @@ export default {
     },
   },
   backpack: {
+    view: 'side',
     src: 'game-ready/vojnici/advance-backpack.webp', width: 288, height: 212, gutter: 4,
     anchor: { x: 104, y: 196 }, standingPixels: 180,
     clips: {
@@ -29,6 +31,7 @@ export default {
     },
   },
   officer: {
+    view: 'side',
     src: 'game-ready/vojnici/advance-officer.webp', width: 288, height: 212, gutter: 4,
     anchor: { x: 104, y: 196 }, standingPixels: 179,
     clips: {
@@ -40,6 +43,7 @@ export default {
     },
   },
   gunner: {
+    view: 'side',
     src: 'game-ready/vojnici/advance-gunner.webp', width: 256, height: 212, gutter: 4,
     anchor: { x: 88, y: 196 }, standingPixels: 180,
     clips: {
@@ -72,6 +76,7 @@ export default {
     },
   },
   commander: {
+    view: 'side',
     src: 'game-ready/vojnici/advance-commander.webp', width: 104, height: 128, gutter: 4, anchor: { x: 34, y: 84 }, standingPixels: 76,
     clips: {
       idle: { row: 0, ms: [300, 135, 135, 245, 135, 135], loop: true },

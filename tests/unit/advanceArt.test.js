@@ -76,7 +76,7 @@ test('the catalog exposes and draws all six crouch-walk frames, mirrored about t
 })
 
 test('advance art descriptors preserve actor dimensions while exposing the new infantry reactions', () => {
-  assert.equal(art.rifleman.standingPixels, 160)
+  assert.equal(art.rifleman.standingPixels, 155)
   assert.ok(art.rifleman.clips.hit && art.rifleman.clips.dead)
   assert.ok(art.gunner.standingPixels >= 160)
   assert.ok(art.gunner.clips.hit && art.gunner.clips.dead)

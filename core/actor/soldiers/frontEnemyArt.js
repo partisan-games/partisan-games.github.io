@@ -1,5 +1,6 @@
 // Measurements of the art, kept by hand.
 export const coveredMachineGunner = {
+  view: 'front',
   src: 'game-ready/vojnici/otpisani-machine-gunner-pixel-sprites.webp',
   width: 288,
   height: 256,
@@ -20,6 +21,7 @@ export const coveredMachineGunner = {
 }
 
 export const submachineGunner = {
+  view: 'front',
   src: 'game-ready/vojnici/otpisani-submachine-gunner-pixel-sprites.webp',
   width: 256,
   height: 256,
@@ -42,6 +44,7 @@ export default {
   submachineGunner,
   machineGunner: coveredMachineGunner,
   'rifleman': {
+    view: 'front',
     'src': 'game-ready/vojnici/otpisani-rifleman-pixel-sprites.webp',
     'width': 512,
     'height': 512,
@@ -118,6 +121,7 @@ export default {
     }
   },
   'sentry': {
+    view: 'front',
     'src': 'game-ready/vojnici/otpisani-sentry-pixel-sprites.webp',
     'width': 512,
     'height': 512,

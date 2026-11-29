@@ -10,14 +10,18 @@ Pripremljeni art za igre je u `assets/images/game-ready`, izvan izvornog foldera
 
 [Art katalog](../art/index.html), povezan sa naslovne, ima dve osnovne sekcije: **2D** prati celu strukturu `assets/images/armies`, a **3D** strukturu `assets/models`. U obe je levo pretraživo stablo foldera, desno galerija izabranog foldera. To je jedna stranica: [catalog.js](../art/catalog.js) iz spiska [catalog.json](../art/catalog.json) crta stablo i folder koji adresa imenuje, npr. `#2d/ameri/diverzanti`, sa podfolderima i slikama koje se nalaze neposredno u njemu. Slike se ne kopiraju, čuvaju providnost i GIF animaciju, prikazuju izvorne dimenzije i otvaraju original klikom. U sekciji **3D** stablo navodi i imena modela u folderima sa više modela; klik na ime ili na folder sa jednim modelom odmah prikazuje model, a adresa (`#3d/folder/ime-fajla`) pamti izbor. Folder pokazuje svoje modele, a izabrani se učitava tek kad je izabran, u [prikazivač](../art/modelViewer.js) sa tlom kataloga, svetlim nebom i okretanjem mišem; FBX fajlovi sa samo animacijom, bez modela, i folderi u kojima su samo teksture se ne prikazuju. Posle dodavanja ili uklanjanja slika, modela ili foldera pokrenuti `python -B scripts/build-art-catalog.py`: menja samo `catalog.json`, i to samo redove promenjenih fajlova; `--check` proverava da je spisak ažuran.
 
+## 2D katalog kao bazen predmeta
+
+2D katalog je bazen kompletnih predmeta sa standardnim stanjima, zajednički za sve igre (vlasnik, 2026-11-29). Vojnici i avioni su grupisani po pogledu: vojnici unutar svoje frakcije bočno i spreda, a avioni bočno i odozgo; vozila su uglavnom sa strane i ne grupišu se. Svaki predmet iz grupe nekog pogleda mora moći da uđe u svaku igru tog pogleda, na primer svaki vojnik spreda i u Neretvu i u Otpisane. Pogled priče dolazi iz [spiska vrsta](../catalog/stories/index.js) po igri, a priča može da navede svoj `view`.
+
 ## Stavke kataloga i varijante
 
 **Dogovor vlasnika, dopunjen 2026-11-24.** Lik u katalogu ima jednu stavku koja prati njegov identitet. Kod vozila stavku određuju tip i model.
 
 - **Jedan tip i model vozila je jedna stavka.** Mali čamac, patrolni brod, desantna teglenica i različiti modeli tenkova imaju zasebne stavke, čak i kada koriste istu klasu. Različiti modeli vozila ne skrivaju se pod „Izgled”.
-- **Skinovi ostaju unutar iste stavke.** Boje, oznake i druge vizuelne varijacije istog aktera biraju se kroz „Izgled”; dodat predmet poput cevi bira se kao varijanta opreme istog aktera. Promena strane prikaza takođe pripada istoj stavci.
+- **Skinovi ostaju unutar iste stavke.** Boje, oznake i druge vizuelne varijacije istog aktera, odeća i lik, biraju se kroz „Izgled” ili „Varijacije”. Oružje nije varijacija (vlasnik, 2026-11-29): akter koji menja oružje ima poseban odeljak „Oružje” (`weapons` priče, adresa `#vrsta/priča/izgled/oružje`), koji radi sa svakom varijacijom, a `create(stage, way, look, weapon)` dobija oba izbora. Radnje (`acts`) stoje među dugmadima „Stanja”. Promena strane prikaza takođe pripada istoj stavci.
 - **Jedan vojnik ima jedno mesto u katalogu.** Čuvamo lice i identitet lika kroz priču. Sava može da nosi pušku, nož ili mitraljez, a svako oružje i svaka uniforma su varijante u Savinoj stavci.
-- **2D partizani se nazivaju po ulozi.** Koristimo nazive poput „Partizanski zastavnik“ i „Partizanski strelac“, bez ličnih imena i nadimaka.
+- **Nazivi su kratki.** Najviše dve reči ili oznaka modela, da stanu u jedan red; unutar sekcije frakcije bez prefiksa frakcije, pa „Zastavnik“ i „Strelac“, a ne „Partizanski zastavnik“ (vlasnik, 2026-11-29). Svaki vojnik ima frakciju; grupe „Ostali“ nema.
 - **Različiti ljudi imaju zasebne stavke.** Više likova može koristiti isti 3D model tela, uz lice koje pripada svakom od njih.
 - **Sekcije služe snalaženju.** Akteri koji dele kod mogu biti u istoj sekciji, ali to nije obavezno. Imena i raspored treba da pomognu vlasniku da pronađe aktera, nezavisno od organizacije klasa i datoteka.
 

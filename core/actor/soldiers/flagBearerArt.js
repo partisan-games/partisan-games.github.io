@@ -7,12 +7,14 @@ const clips = {
 
 export default {
   partisan: {
+    view: 'side',
     src: 'game-ready/vojnici/partisan-bearer.webp',
     width: 352, height: 256, gutter: 4,
     anchor: { x: 144, y: 244 }, referencePixels: 240, poleAhead: 71, stride: .8,
     clips,
   },
   italian: {
+    view: 'side',
     src: 'game-ready/vojnici/italian-bearer.webp',
     width: 352, height: 320, gutter: 4,
     anchor: { x: 144, y: 304 }, referencePixels: 282, poleAhead: 70, stride: .8,

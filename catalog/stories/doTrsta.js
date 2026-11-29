@@ -63,7 +63,7 @@ export const vehicles = [
     },
   })),
   { id: 'somua-s35', name: 'Somua S35', game, pxPerMeter, way: -1, block: tankModule, create: somua },
-  { id: 'motociklista', name: 'Motociklista sa mitraljezom', game, pxPerMeter, way: -1, block: gunCarrierModule, create: gunCarrier('motorcycle') },
+  { id: 'motociklista', name: 'Motociklista', game, pxPerMeter, way: -1, block: gunCarrierModule, create: gunCarrier('motorcycle') },
   { id: 'sdkfz-251', name: 'Sd.Kfz. 251', game, pxPerMeter, way: -1, block: gunCarrierModule, create: gunCarrier('halftrack') },
   { id: 'sdkfz-222', name: 'Sd.Kfz. 222', game, pxPerMeter, way: -1, block: gunCarrierModule, create: gunCarrier('armoredCar') },
 ]

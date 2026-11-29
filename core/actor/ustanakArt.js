@@ -1,5 +1,6 @@
 /** The Italian rifleman shares the skirmisher's 88 × 80 display size; the sheet retains detail at 5×. */
 const italianRifleman = {
+  view: 'side',
   src: 'game-ready/vojnici/italijanski-strelac-sprites.webp',
   names: ['idle', 'fire', 'hit', 'dead'],
   columns: 4,
@@ -23,6 +24,7 @@ export const italianRiflemanHit = {
 export default {
   italianRifleman,
   'partisanCrew': {
+    view: 'side',
     'src': 'game-ready/artiljerija/partizanska-posada-sprites.webp',
     'names': [
       'idle',
@@ -44,6 +46,7 @@ export default {
     'defaultAnimation': 'idle'
   },
   'italianCrew': {
+    view: 'side',
     'src': 'game-ready/artiljerija/italijanska-posada-sprites.webp',
     'names': [
       'idle',
@@ -65,6 +68,7 @@ export default {
     'defaultAnimation': 'idle'
   },
   'rifleman': {
+    view: 'side',
     'src': 'game-ready/vojnici/partizanski-strelac-sprites.webp',
     'names': [
       'idle',

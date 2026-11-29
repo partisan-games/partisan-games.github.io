@@ -1,0 +1,86 @@
+{
+  "tool": "image_gen",
+  "sources": [
+    {
+      "file": "poses.png",
+      "prompt": "Draw an entirely new game-ready front-view WWII Yugoslav Chetnik rifleman sprite sheet, replacing the caricature in the first reference. First reference gives ONLY the existing frontal weapon direction and role, NOT its oversized head, broad face or enormous beard. The archival group photograph is a clothing/anatomy reference: Chetniks are the bearded men standing at the back in mixed Yugoslav military clothing, NOT the Italian soldiers with steel helmets kneeling at front. Do not copy a named historical person's likeness. Third tiny project sprite gives restrained original pixel illustration style only. One realistic adult man aged about35, lean ordinary human body with small proportionate head, seven-and-a-half-head-tall anatomy, clear cheekbones, readable dark eyes, straight brows, normal small nose and visible mouth. Short dark brown beard following jaw, modest moustache, beard ends just below chin, cheeks visible; NOT huge fluffy beard, not white/gray beard, no elderly caricature, fantasy dwarf, Santa Claus, anime, chibi or comic villain. Olive-gray Yugoslav sajkaca folded sidecap, one small silver cap badge, no red star; plain worn gray-olive military tunic and trousers, simple brown leather belt and cartridge pouches, dark boots, wood-stock bolt-action rifle. Restrained muted olive/earth/charcoal colors, small purposeful pixel clusters and selective charcoal outline, good native detail to be displayed at180px standing height, no coarse magnified pixels, no painterly gloss. Exact4 columns x2 rows invisible equal cells, 8 isolated full-body poses, same face, cap, beard, outfit, size and ground line. ROW1 cell1 frontal standing aiming rifle straight TOWARD VIEWER at shoulder height, barrel opening near sternum; cell2 non-graphic collapsing to one knee with rifle lowered, body unbalanced; cell3 fully side-lying motionless after a game defeat, relaxed limbs and rifle beside hands, small dark crimson mark on tunic but no gore; cell4 frontal walking with left leg contacting ahead, rifle held aimed forward. ROW2 cell1 frontal passing walking step; cell2 frontal right leg contact; cell3 SAME frontal aimed stance as first cell with a tiny firearm recoil, NO flash/smoke/bullet; cell4 SAME man frontal standing low-ready rifle across waist as extra neutral reference. Leave room for whole fallen body, no resizing him relative to upright poses. Keep every whole figure and weapon inside its cell with generous transparent gaps. NO terrain, floor shadow, background, grid, text, labels, extra people, politics, flags, muzzle flashes or explosions. True transparent alpha background."
+    },
+    {
+      "file": "cover-poses.png",
+      "prompt": "Draw a matching transparent front-facing upper-body animation sheet for a WWII Yugoslav Chetnik rifleman game. FIRST reference is the newly drawn full-body character: preserve that restrained mature pixel illustration style, realistic adult face, small head, clear dark eyes, brown hair, short neat dark beard and moustache, worn plain gray-olive field jacket, brown straps, wood-stock bolt rifle. SECOND reference is ONLY the old 3-column x4-row UPPER BODY action layout to replace, NOT its huge heads, oversized cheeks or fluffy beards. EXACT3 columns x4 rows, twelve separate upper-body sprites, invisible equal cells, generous alpha margins, no grid/text. Each man shown cap to waist, same natural scale, shoulders naturally broader than head, adult7.5-head body proportions inferred even though legs cropped. All face directly VIEWER. Column1 same main man wearing olive Yugoslav sajkaca folded sidecap with tiny silver badge. Column2 different mature man in compact BLACK fur subara with tiny silver badge, short dark beard, no bushy whiskers. Column3 different mature man in plain charcoal soft sidecap, short brown beard. None elderly, no white beard, no cartoon villain, Santa, dwarf, anime or caricature. ROW1 crouched low peeking over invisible cover, shoulders down and rifle held safe horizontally near lower chest; no terrain or actual cover drawn. ROW2 standing upper-body aiming rifle straight TOWARD VIEWER at shoulder height, muzzle center in front of chest, both hands natural and visible. ROW3 same aimed stance with tiny recoil only, NO muzzleflash, smoke or bullet. ROW4 staggered upper-body defeat pose, one shoulder drops and body leans sideways slightly, modest dark crimson wound mark on jacket, non-graphic and NO gore; same face and outfit. All head/neck/body shapes and weapon remain consistent per column. Muted earth/olive/charcoal palette, compact crisp pixel clusters, few controlled shades, no overrendered photo texture or coarse enlarged pixels. Keep every whole cap and every hand fully inside its cell, bottom crop at waist consistent. No scenery, floor, cast shadow, badges of invented rank, flags, political text, muzzle flashes, effects or extra objects. True alpha background."
+    }
+  ],
+  "references": [
+    {
+      "file": "docs/references/ww2-yu/cetnicke-uniforme/jablanica-1943.jpg",
+      "role": "Historical anatomy/clothing reference: bearded standing Chetniks at back; not the Italian soldiers in front. Black-and-white photograph does not establish color."
+    },
+    {
+      "file": "assets/images/armies/cetnici/cetnik-01.png",
+      "role": "Original project illustration style and restrained palette."
+    }
+  ],
+  "full": {
+    "frame": [
+      208,
+      188
+    ],
+    "gutter": 4,
+    "anchor": [
+      104,
+      186
+    ],
+    "standingPixels": 180,
+    "frameOrder": [
+      "idle-aim",
+      "collapse",
+      "dead",
+      "left-contact",
+      "passing",
+      "right-contact",
+      "attack"
+    ]
+  },
+  "cover": {
+    "frame": [
+      64,
+      72
+    ],
+    "gutter": 4,
+    "columns": 3,
+    "rows": [
+      "low-ready",
+      "aim",
+      "attack",
+      "collapse"
+    ],
+    "looks": [
+      "sajkaca",
+      "black-subara",
+      "charcoal-sidecap"
+    ]
+  },
+  "preparation": "python -B assets/images/sources/cetnici/frontalni-strelac/prepare.py",
+  "scope": "Replace caricature with mature proportions and short dark beard; preserve existing game states and view direction. No individual historical likeness or unit asserted.",
+  "sha256": {
+    "poses.png": "31a1707cf007192232f2be3d9e96609cf197133198c3cbd80bc87fc07ee110be",
+    "cover-poses.png": "6841b40757daecb6571a17e2ae67231e3d926da545c714d8d71e4090441b1af3",
+    "prepare.py": "a591e5289496274b3cd589f83c2347180fd9d2ab3b66eb38d271a68faa861a15"
+  },
+  "outputs": {
+    "cetnici-spreda-celo.webp": {
+      "sha256": "bdeed1ac02b91c2590870de134d5076e15921c4c1786a3a4ea06878825c801bd",
+      "size": [
+        1512,
+        196
+      ]
+    },
+    "cetnici-spreda.webp": {
+      "sha256": "8698cbd00ab6f9997780d634b7a68c3d9d0e0e40f675bbdd6b799cd144848119",
+      "size": [
+        216,
+        320
+      ]
+    }
+  }
+}

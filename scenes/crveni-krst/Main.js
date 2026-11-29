@@ -159,7 +159,7 @@ export default class FpsBaseScene extends Scene3D {
       const controller = new CampCompanion(body, { leader: this.player, enemies: this.enemies,
         navigation, coverPoints, sees: enemyWorld.sees, index, companions: this.prisoners,
         postureDurations: model.postureDurations,
-        postureShift: (name, time) => model.postureShift(name, time) })
+        postureShift: (name, time) => model.shownPostureShift(name, time) })
       this.controllers.push(controller)
       this.add(body, model)
       return { body, model, controller }

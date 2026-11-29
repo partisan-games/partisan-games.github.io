@@ -5,12 +5,13 @@ const gutter = 4
 const anchor = { x: 112, y: 154 }
 const standingPixels = 144
 
-function sheet(src, muzzle, stride, attack) {
-  return { src, width, height, gutter, anchor, standingPixels, muzzle, clips: {
+function sheet(src, muzzle, stride, attack, hit = false) {
+  return { view: 'side', src, width, height, gutter, anchor, standingPixels, muzzle, clips: {
     idle: { row: 0, ms: [320, 280, 320, 280], loop: true },
     move: { row: 1, ms: [stride, stride, stride, stride], loop: true },
     attack: { row: 2, ...attack },
     dead: { row: 3, ms: [100, 140, 160, 200] },
+    ...(hit ? { hit: { row: 4, ms: [80, 90, 100, 130] } } : {}),
   } }
 }
 
@@ -25,7 +26,22 @@ const gunnerAttack = {
 }
 
 export const sheets = {
-  strelac: sheet('game-ready/vojnici/cetnik-strelac.webp', [178, 44], 135, { ms: [130, 70, 120, 140] }),
-  jurisnik: sheet('game-ready/vojnici/cetnik-jurisnik.webp', [199, 48], 95, { ms: [110, 65, 100, 140] }),
+  strelac: sheet('game-ready/vojnici/cetnik-strelac-bocno.webp', [178, 44], 135, { ms: [130, 70, 120, 140] }, true),
+  jurisnik: sheet('game-ready/vojnici/cetnik-jurisnik.webp', [199, 48], 95, { ms: [110, 65, 100, 140] }, true),
   mitraljezac: sheet('game-ready/vojnici/cetnik-mitraljezac.webp', [212, 40], 160, gunnerAttack),
+  jurisnikFront: {
+    view: 'front', src: 'game-ready/vojnici/cetnik-jurisnik-spreda.webp',
+    width: 224, height: 212, gutter: 4, anchor: { x: 112, y: 196 }, standingPixels: 180,
+    muzzle: [111, 65],
+    clips: {
+      idle: { row: 0, ms: [700, 700, 700, 700], loop: true },
+      walk: { row: 1, ms: [150, 150, 150, 150], loop: true },
+      attack: { row: 2, ms: [100, 70, 100, 130] },
+      hit: { row: 3, ms: [80, 90, 100, 130] },
+      dead: { row: 4, ms: [100, 140, 200, 320] },
+    },
+  },
 }
+
+/** One identity, two separately drawn views; the side atlas keeps its existing consumers. */
+export const jurisnikViews = { side: sheets.jurisnik, front: sheets.jurisnikFront }

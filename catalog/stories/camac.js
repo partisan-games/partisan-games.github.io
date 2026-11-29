@@ -56,7 +56,7 @@ export const boats = [
     modelIds: { 'german-launch': 'nemacki-patrolni-camac', 'german-skiff': 'nemacki-mali-camac',
       'german-patrol-vessel': 'nemacki-patrolni-brod', rboot: 'rboot', mfp: 'mfp', vorpostenboot: 'vorpostenboot' },
     looks: [['german-launch', 'Patrolni čamac'], ['german-skiff', 'Mali čamac'], ['german-patrol-vessel', 'Patrolni brod'],
-      ['rboot', 'Minolovac R-boot'], ['mfp', 'Desantna teglenica MFP'], ['vorpostenboot', 'Naoružani ribarski brod']]
+      ['rboot', 'Minolovac R-boot'], ['mfp', 'Teglenica MFP'], ['vorpostenboot', 'Ribarski brod']]
       .map(([id, name]) => ({ id, name, value: id })),
     create(stage, way, id = 'german-launch') {
       const body = new PatrolBoat({ ...at(stage, .5, .5), kind: patrolBoatModule.patrolBoatKinds[id], clock: stage.session.clock })

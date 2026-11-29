@@ -17,14 +17,24 @@ import * as drvar from './drvar.js'
 import * as advance from './advance.js'
 
 /**
+ * The 2D soldiers and planes of a game, drawn from the `view` all games of that view share: from the side, from the
+ * front or from above; a story that says its own view keeps it.
+ */
+const seen = (view, stories) => stories.map(story => ({ view, ...story }))
+
+/**
  * The kinds of blocks, each with its stories. A story is one block alone on the stage: `create(stage)` puts it there
  * and gives it back; `block` is the module it comes from; `game` is where the world uses it; `stage` is the stage
  * class it needs, the 2D one by default, and `pxPerMeter` how large it draws a block in metres: the natural scale of its view, from `scales.js`.
  */
 export default [
-  { id: 'vojnici', title: 'Vojnici', stories: [...franjoKluz.soldiers, ...ustanak.soldiers, ...bunker.soldiers, ...neretva.soldiers, ...cetnici.soldiers, ...otpisani.soldiers, ...partisans.soldiers, ...drvar.soldiers, ...advance.soldiers] },
+  { id: 'vojnici', title: 'Vojnici', stories: [
+    ...franjoKluz.soldiers, ...ustanak.soldiers, ...bunker.soldiers, ...neretva.soldiers, ...cetnici.soldiers,
+    ...otpisani.soldiers, ...partisans.soldiers, ...drvar.soldiers, ...advance.soldiers,
+  ].map(story => ({ ...story, view: story.art.view })) },
   { id: 'vozila', title: 'Tenkovi i vozila', stories: [...tenkici.vehicles, ...franjoKluz.vehicles, ...doTrsta.vehicles, ...characters3d.vehicles, ...advance.vehicles] },
-  { id: 'avioni', title: 'Avioni', stories: [...franjoKluz.aircraft, ...ustanak.aircraft, ...vis.aircraft, ...drvar.aircraft] },
+  { id: 'avioni', title: 'Avioni', stories: [...seen('side', franjoKluz.aircraft), ...seen('side', ustanak.aircraft),
+    ...seen('top', vis.aircraft), ...seen('side', drvar.aircraft)] },
   { id: 'brodovi', title: 'Brodovi', stories: [...camac.boats] },
   { id: 'artiljerija', title: 'Artiljerija', stories: [...franjoKluz.artillery, ...ustanak.artillery, ...doTrsta.artillery, ...camac.artillery] },
   { id: 'scenografija', title: 'Scenografija', stories: scenery },

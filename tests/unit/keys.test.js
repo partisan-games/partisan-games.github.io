@@ -154,3 +154,19 @@ test('the ustanak gun aims with W and S and fires when Space is released', async
     cannon.force = fieldGun.minForce // what firing does
   }), { Space: ['launch'] })
 })
+
+test('on a touch screen the joystick aims the mortar and the button charges it and, let go, fires', async() => {
+  const { default: CannonKeys } = await import('/core/gameplay/controllers/CannonKeys.js')
+  const { leftPlayerKeys } = await import('/core/io/keys.js')
+  const calls = []
+  const gun = { charged: false, charge: () => {
+    gun.charged = true
+    calls.push('charge')
+  }, launch: () => calls.push('launch'), turnBarrel: way => calls.push(way > 0 ? 'up' : 'down') }
+  const screen = { up: true, attack: true }
+  const player = new CannonKeys(gun, { keyboard: { isDown: () => false }, keys: leftPlayerKeys, screen })
+  player.handleInput(.1)
+  Object.assign(screen, { up: false, down: true, attack: false })
+  player.handleInput(.1)
+  assert.deepEqual(calls, ['charge', 'up', 'launch', 'down'])
+})

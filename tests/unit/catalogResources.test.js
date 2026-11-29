@@ -27,7 +27,7 @@ test('the Bf 109 in the catalogue shows its states and is flown and fired with t
   const stage = { controllers: [], session: { clock, scope: { add: fn => cleanup.push(fn) } }, add() {} }
   t.after(() => cleanup.reverse().forEach(fn => fn()))
   const story = aircraft.find(({ id }) => id === 'lovac-bf-109-3d')
-  assert.equal(story.name, 'Messerschmitt Bf 109')
+  assert.equal(story.name, 'Bf 109')
   assert.ok(story.aliases.includes('mesersmit-3d'), 'the old address of the flown plane leads here')
   const body = await story.create(stage, 1)
   assert.ok(['move', 'land', 'attack', 'extend', 'dead'].every(state => body.states.includes(state)))
@@ -549,7 +549,7 @@ test('switching Koča variants keeps him in the same scene and pose', async t =>
   assert.deepEqual(runtime.body.size, body.size)
 })
 
-test('Drug Crni uses his rifle model with the pixel-art maps in the existing UV slots', async t => {
+test('the worker uses his rifle model with the pixel-art maps in the existing UV slots', async t => {
   createPageElements()
   t.mock.method(THREE.TextureLoader.prototype, 'load', url => Object.assign(new THREE.Texture(), { name: url }))
   t.mock.method(FBXLoader.prototype, 'loadAsync', async url => {
@@ -561,10 +561,10 @@ test('Drug Crni uses his rifle model with the pixel-art maps in the existing UV 
   const { description } = await import('/core3d/actor/derived/ww2/ResistanceFighter.js')
   const story = ww2.find(({ id }) => id === 'radnik-3d')
   const look = story.looks.find(({ id }) => id === 'pixel-art')
-  assert.equal(story.looks[0].id, 'puska')
+  assert.equal(story.weapons[0].id, 'puska')
   const objects = []
   const stage = { add: (...items) => objects.push(...items), session: { scope: { add() {} } } }
-  const body = await story.create(stage, 1, look.value)
+  const body = await story.create(stage, 1, look.value, story.weapons[0].value)
   const [, view] = objects
   const original = makeCharacter(description)
   const maps = []
@@ -573,9 +573,10 @@ test('Drug Crni uses his rifle model with the pixel-art maps in the existing UV 
     const source = original.model.mesh.getObjectByName(part.name)
     assert.equal(part.geometry, source.geometry)
     assert.equal(part.skeleton.bones.length, source.skeleton.bones.length)
-    if (part.material.map.name.includes('/crni-pixel-art/')) maps.push(part.material.map)
+    if (/\/(crni-pixel-art|worker-cap-star)\//.test(part.material.map.name)) maps.push(part.material.map)
   })
   assert.equal(maps.length, 5)
+  assert.ok(maps.some(map => map.name.endsWith('/worker-cap-star/pixel-art.webp')))
   for (const map of maps) {
     assert.equal(map.magFilter, THREE.NearestFilter)
     assert.equal((await readFile('.' + map.name)).toString('ascii', 8, 12), 'WEBP')
@@ -584,7 +585,7 @@ test('Drug Crni uses his rifle model with the pixel-art maps in the existing UV 
   assert.ok(view.actions.walk && view.actions.attack && view.anim.twoHandedWeapon.parent)
 })
 
-test('Brka switches his face and clothing maps on the same model with the Berthier rifle', async t => {
+test('Brka wears his pixel-art face and clothing maps on the same model', async t => {
   createPageElements()
   t.mock.method(THREE.TextureLoader.prototype, 'load', url => Object.assign(new THREE.Texture(), { name: url }))
   t.mock.method(FBXLoader.prototype, 'loadAsync', async url => {
@@ -595,26 +596,20 @@ test('Brka switches his face and clothing maps on the same model with the Berthi
   const brka = ww2.find(({ id }) => id === 'borac-pokreta-otpora-3d-s-brkovima')
   const original = brka.looks.find(({ id }) => id === 'brkovi')
   const pixelArt = brka.looks.find(({ id }) => id === 'pixel-art')
-  const objects = []
-  const stage = { add: (...items) => objects.push(...items), session: { scope: { add() {} } } }
-  await brka.create(stage, 1, original.value)
-  const [, view] = objects
-  const skin = view.mesh.getObjectByProperty('isSkinnedMesh', true)
-  const face = view.mesh.getObjectsByProperty('isSkinnedMesh', true).find(part => part.material.name === 'mat_12-27374460.jpg')
-  const { geometry, skeleton, material } = face
-  const { actions } = view
-  stage.setLook(pixelArt.value)
-  assert.notEqual(face.material, material)
-  assert.ok(face.material.map.name.endsWith('/brka-pixel-art/face.webp'))
-  assert.equal((await readFile('.' + face.material.map.name)).toString('ascii', 8, 12), 'WEBP')
-  assert.equal(face.material.map.magFilter, THREE.NearestFilter)
-  assert.equal(pixelArt.value.weapon, original.value.weapon)
-  assert.equal(face.geometry, geometry)
-  assert.equal(face.skeleton, skeleton)
-  assert.equal(view.actions, actions)
-  assert.ok(skin.parent)
-  stage.setLook(original.value)
-  assert.equal(face.material.map, material.map)
+  // each look is Brka made anew in it, with the rifle chosen apart
+  const made = async look => {
+    const objects = []
+    const stage = { add: (...items) => objects.push(...items), session: { scope: { add() {} } } }
+    await brka.create(stage, 1, look.value, brka.weapons[0].value)
+    const [, view] = objects
+    return view.mesh.getObjectsByProperty('isSkinnedMesh', true).find(part => part.material.name === 'mat_12-27374460.jpg')
+  }
+  const face = await made(original), pixel = await made(pixelArt)
+  assert.notEqual(pixel.material, face.material)
+  assert.ok(pixel.material.map.name.endsWith('/brka-pixel-art/face.webp'))
+  assert.equal((await readFile('.' + pixel.material.map.name)).toString('ascii', 8, 12), 'WEBP')
+  assert.equal(pixel.material.map.magFilter, THREE.NearestFilter)
+  assert.equal(pixel.geometry.attributes.position.count, face.geometry.attributes.position.count)
 })
 
 test('Sava opens in pixel art and can switch to his original materials on the same mesh', async t => {
@@ -771,7 +766,7 @@ test('the German rifleman switches texture on his existing animated catalogue mo
   const { ww2 } = await import('/catalog/stories/characters3d.js')
   const story = ww2.find(({ id }) => id === 'nemacki-vojnik-3d')
   const [original, pixelArt] = story.looks
-  assert.deepEqual([original.id, pixelArt.id], ['original', 'pixel-art'])
+  assert.deepEqual(story.looks.map(({ id }) => id), ['original', 'pixel-art'])
   const objects = []
   const cleanups = []
   const stage = { add: (...items) => objects.push(...items), session: { scope: { add: cleanup => cleanups.push(cleanup) } } }

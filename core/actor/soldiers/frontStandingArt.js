@@ -1,5 +1,6 @@
 // Measurements of the art, kept by hand.
 export const germanTrenchArt = {
+  view: 'front',
   src: 'game-ready/vojnici/nemac-u-rovu.webp', width: 240, height: 212, gutter: 4,
   anchor: { x: 120, y: 196 }, standingPixels: 180, muzzle: [120, 58], stride: 1.3,
   clips: {
@@ -12,7 +13,16 @@ export const germanTrenchArt = {
   },
 }
 
+export const chetnikCoverArt = {
+  view: 'front', src: 'game-ready/vojnici/cetnici-spreda.webp',
+  width: 64, height: 72, gutter: 4,
+  muzzles: [[32, 35], [31, 35], [33, 35]],
+}
+
 export default {
+  view: 'front', src: 'game-ready/vojnici/cetnici-spreda-celo.webp',
+  gutter: 4,
+  muzzle: [99, 45],
   'width': 208,
   'height': 188,
   'anchor': {

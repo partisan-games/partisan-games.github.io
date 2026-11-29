@@ -8,6 +8,9 @@ import Controls, { tankLeftControls, tankRightControls } from '/ui/Controls.js'
 import Tank, { tankKinds } from '/core/gameplay/bodies/vehicles/Tank.js'
 import TankSprite from '/core/actor/vehicles/TankSprite.js'
 import TankKeys from '/core/gameplay/controllers/TankKeys.js'
+import Touch from '/core/io/Touch.js'
+import { inputLayouts } from '/core/io/inputLayouts.js'
+import { isTouchScreen } from '/config.js'
 import TankAI from '/core/gameplay/controllers/TankAI.js'
 import { sideProjection } from '/core/actor/projection.js'
 import { partisanTank, germanTank, m15, stug } from '/core/actor/tankLooks.js'
@@ -47,6 +50,16 @@ export default class TenkiciScene extends Scene2D {
     this.setUpRound()
   }
 
+  /** On a touch screen a joystick and a fire button drive the left tank, as its keys do; one for the whole game. */
+  get touchScreen() {
+    if (!isTouchScreen) return null
+    if (!this.touch) {
+      this.touch = new Touch({ useJoystick: true, ...inputLayouts.groundGun })
+      this.session.scope.add(() => this.touch.end())
+    }
+    return this.touch
+  }
+
   /** The next battlefield, two whole tanks on it and what drives them. */
   setUpRound() {
     this.battlefield = battlefieldOrder[nextBattlefield++ % battlefieldOrder.length]
@@ -68,7 +81,7 @@ export default class TenkiciScene extends Scene2D {
     this.tenk2View = view(this.tenk2, enemy.art, enemy.barrel, enemy.facing)
     this.add(this.tenk, this.tenkView, this.tenk2, this.tenk2View)
     this.controllers.splice(0, this.controllers.length,
-      new TankKeys(this.tenk, { keyboard: this.keyboard, keys: leftPlayerKeys }),
+      new TankKeys(this.tenk, { keyboard: this.keyboard, keys: leftPlayerKeys, screen: this.touchScreen }),
       this.mode === 'dva-igraca'
         ? new TankKeys(this.tenk2, { keyboard: this.keyboard, keys: rightPlayerKeys })
         : new TankAI(this.tenk2, { clock, targets: this.tenk2.targets }),

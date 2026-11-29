@@ -12,6 +12,37 @@ before(async() => {
 
 const stories = () => kinds.flatMap(kind => kind.stories.map(story => ({ kind, story })))
 
+test('every 2D soldier gets its catalogue view from its reusable atlas', () => {
+  const kind = kinds.find(({ id }) => id === 'vojnici')
+  for (const story of kind.stories) {
+    assert.ok(story.art.src || story.art.picture, story.id)
+    assert.ok(['side', 'front', 'rear', 'top'].includes(story.art.view), story.id)
+    assert.equal(story.view, story.art.view, story.id)
+  }
+})
+
+test('soldier atlases and supplementary poses declare their own view outside the catalogue', async() => {
+  const modules = await Promise.all([
+    '/core/actor/spriteArt.js', '/core/actor/ustanakArt.js', '/core/actor/actionArt.js',
+    '/core/actor/reinforcementArt.js', '/core/actor/advanceArt.js', '/core/actor/artillery/crewArt.js',
+    '/core/actor/soldiers/cetnikArt.js', '/core/actor/soldiers/courierArt.js',
+    '/core/actor/soldiers/flagBearerArt.js', '/core/actor/soldiers/frontEnemyArt.js',
+    '/core/actor/soldiers/frontStandingArt.js', '/core/actor/soldiers/machineGunnerArt.js',
+    '/core/actor/soldiers/MortarCrewSprite.js', '/core/actor/soldiers/GrenadierSprite.js',
+    '/core3d/actor/soldiers/CoverSoldierSprite.js', '/core3d/actor/soldiers/ParachutistSprite.js',
+  ].map(file => import(file)))
+  const seen = new Set()
+  function check(value) {
+    if (!value || typeof value !== 'object' || seen.has(value)) return
+    seen.add(value)
+    const source = value.src ?? value.picture
+    if (typeof source === 'string' && /game-ready\/(vojnici\/|artiljerija\/.*(crew|posada))/.test(source))
+      assert.ok(['side', 'front', 'rear', 'top'].includes(value.view), source)
+    for (const child of Object.values(value)) check(child)
+  }
+  modules.forEach(check)
+})
+
 test('2D soldiers share the catalogue scale across views and reset to it after zooming', async t => {
   const { dimensionOf, soldierPreviewScale } = await import('/catalog/catalog.js')
   const { default: scales } = await import('/catalog/scales.js')
@@ -115,12 +146,14 @@ test('the side-view Chetniks start an attack, resume the selected motion and sta
   const kind = kinds.find(({ id }) => id === 'vojnici')
   assert.equal(soldiers.length, 3)
   for (const story of soldiers) {
-    assert.ok(kind.stories.includes(story))
+    const listed = kind.stories.find(({ id }) => id === story.id)
+    assert.equal(listed?.create, story.create)
+    assert.equal(listed.view, 'side')
     assert.deepEqual(groupOf(kind, story), ['Vojnici', 'Četnici'])
     const { block, live } = staged(t, story)
     const [sheet, flash] = block.children
     const shots = t.mock.method(block.sounds[0], 'play', () => {})
-    assert.deepEqual(block.states, ['idle', 'move', 'attack', 'dead'])
+    assert.deepEqual(block.states, ['idle', 'move', 'attack', 'dead', ...(story.id !== 'cetnik-mitraljezac' ? ['hit'] : [])])
     const boxes = []
     Object.defineProperty(sheet.image, 'naturalWidth', { value: 1 })
     block.render({
@@ -147,6 +180,95 @@ test('the side-view Chetniks start an attack, resume the selected motion and sta
     assert.equal(block.state, 'dead')
     assert.equal(staged(t, story).block.state, 'idle')
   }
+})
+
+test('the front Chetnik catalogue address uses the Neretva view while the side rifleman stays separate', async t => {
+  const { findStory } = await import('/catalog/catalog.js')
+  const { default: TrenchSoldierSprite } = await import('/core/actor/soldiers/TrenchSoldierSprite.js')
+  const front = findStory(kinds, 'vojnici/cetnik-strelac').story
+  const side = findStory(kinds, 'vojnici/cetnik-strelac-bocno').story
+  assert.equal(findStory(kinds, 'vojnici/cetnik-u-rovu').story, front)
+  assert.notEqual(front, side)
+  const { stage, block } = staged(t, front)
+  const view = stage.children.find(child => child.body === block)
+  assert.ok(view instanceof TrenchSoldierSprite)
+  assert.equal(view.faction, 'cetnici')
+  assert.ok(view.image.src.endsWith('/game-ready/vojnici/cetnici-spreda-celo.webp'))
+  const sideActor = staged(t, side).block
+  assert.equal(sideActor.children[0].art.src, 'game-ready/vojnici/cetnik-strelac-bocno.webp')
+})
+
+for (const id of ['cetnik-strelac-bocno', 'cetnik-jurisnik']) test(`${id} recovers from a separate hit without firing and death interrupts recovery`, async t => {
+  const { soldiers } = await import('/catalog/stories/cetnici.js')
+  const story = soldiers.find(story => story.id === id)
+  const { block, live } = staged(t, story)
+  const [sheet, flash] = block.children
+  const shots = t.mock.method(block.sounds[0], 'play', () => {})
+  for (const motion of ['idle', 'move']) {
+    block.setState(motion)
+    block.setState('hit')
+    assert.deepEqual(sheet.sample('hit', 0), { row: 4, frame: 0 })
+    live(.2)
+    assert.equal(block.state, 'hit')
+    assert.equal(flash.visible, false)
+    assert.ok(live(.3, () => block.state === motion))
+  }
+  block.setState('attack')
+  block.setState('hit')
+  assert.ok(live(.5, () => block.state === 'move'))
+  assert.equal(shots.mock.callCount(), 0)
+  block.setState('hit')
+  block.setState('attack')
+  assert.ok(live(1, () => block.state === 'move'))
+  block.setState('hit')
+  block.setState('dead')
+  live(2)
+  assert.equal(block.state, 'dead')
+  assert.deepEqual(sheet.sample('dead', block.stateTime), { row: 3, frame: 3 })
+})
+
+test('the front-view trial keeps its five standard actions and recovers without replacing the side atlas', async t => {
+  const { findStory } = await import('/catalog/catalog.js')
+  const { jurisnikViews } = await import('/core/actor/soldiers/cetnikArt.js')
+  const front = findStory(kinds, 'vojnici/cetnik-jurisnik/spreda')
+  const side = findStory(kinds, 'vojnici/cetnik-jurisnik/bocno')
+  assert.equal(front.story, side.story)
+  assert.equal(front.story.name, 'Jurišnik')
+  assert.equal(findStory(kinds, 'vojnici/cetnik-jurisnik-spreda').look, front.look)
+  assert.equal(front.story.artViews.front, jurisnikViews.front)
+  assert.equal(front.story.artViews.side, jurisnikViews.side)
+  const entries = kinds.find(({ id }) => id === 'vojnici').stories
+  assert.equal(entries.filter(story => story.id.startsWith('cetnik-jurisnik')).length, 1)
+  for (const selected of [front, side]) {
+    const { block, stage } = staged(t, selected.story, selected.look)
+    const [sheet] = block.children
+    assert.equal(sheet.art, jurisnikViews[selected.look.value])
+    Object.defineProperty(sheet.image, 'naturalWidth', { value: 1 })
+    let drawnHeight
+    block.render({ save() {}, translate() {}, scale() {}, restore() {},
+      drawImage(...args) {
+        drawnHeight = args[8]
+      } })
+    assert.ok(Math.abs(drawnHeight * sheet.art.standingPixels / sheet.art.height - 1.8 * stage.projection.pxPerMeter) < 1e-8)
+  }
+  const { block, live } = staged(t, front.story, front.look)
+  const [sheet, flash] = block.children
+  assert.deepEqual(block.states, ['idle', 'walk', 'attack', 'hit', 'dead'])
+  const shots = t.mock.method(block.sounds[0], 'play', () => {})
+  block.setState('walk')
+  assert.deepEqual(sheet.sample('walk', .2), { row: 1, frame: 1 })
+  block.setState('attack')
+  assert.ok(live(.3, () => flash.visible))
+  assert.equal(shots.mock.callCount(), 1)
+  assert.ok(live(.5, () => block.state === 'walk'))
+  block.setState('hit')
+  assert.equal(flash.visible, false)
+  assert.ok(live(.5, () => block.state === 'walk'))
+  block.setState('dead')
+  live(2)
+  assert.deepEqual(sheet.sample('dead', block.stateTime), { row: 4, frame: 3 })
+  block.setState('idle')
+  assert.equal(block.state, 'dead')
 })
 
 test('the Chetnik machine gunner sustains a burst with repeated flashes and cuts it short when he falls', async t => {

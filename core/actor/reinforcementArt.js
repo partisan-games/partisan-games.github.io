@@ -5,6 +5,7 @@ const { rifleman } = spriteArt
 // Measurements of the art, kept by hand.
 export const actorArt = {
   'courier-hit': {
+    view: 'side',
     src: 'game-ready/vojnici/partizanski-kurir-sprites.webp',
     width: 288, height: 256, gutter: 4,
     anchor: { x: 150, y: 244 }, bounds: [50, 70, 250, 244], facing: 1,
@@ -828,6 +829,7 @@ export const actorArt = {
     ]
   },
   'partisan-runner': {
+    view: 'side',
     'src': 'game-ready/vojnici/partisan-runner-sprites.webp',
     'width': 300,
     'height': 222,
@@ -912,6 +914,7 @@ export const actorArt = {
     }
   },
   'partisan-lmg': {
+    view: 'side',
     'src': 'game-ready/vojnici/partisan-lmg-sprites.webp',
     'width': 288,
     'height': 256,
@@ -994,6 +997,7 @@ export const actorArt = {
     }
   },
   'partisan-rear': {
+    view: 'rear',
     'src': 'game-ready/vojnici/partisan-rear-sprites.webp',
     'width': 160,
     'height': 144,
@@ -1071,6 +1075,7 @@ export const actorArt = {
     }
   },
   'partisan-loader': {
+    view: 'side',
     'src': 'game-ready/vojnici/partisan-loader-sprites.webp',
     'width': 160,
     'height': 144,
@@ -1139,6 +1144,7 @@ export const actorArt = {
     }
   },
   'rifleman-hit': {
+    view: rifleman.view,
     'src': rifleman.src,
     ...rifleman.frame,
     'gutter': rifleman.gutter,
@@ -1161,6 +1167,7 @@ export const actorArt = {
     'referenceBounds': rifleman.body
   },
   'skirmisher-hit': {
+    view: 'side',
     'src': 'game-ready/vojnici/skirmisher-hit-sprites.webp',
     'width': 452,
     'height': 452,
@@ -1199,6 +1206,7 @@ export const actorArt = {
     ]
   },
   'partisan-crew-hit': {
+    view: 'side',
     'src': 'game-ready/artiljerija/partisan-crew-hit-sprites.webp',
     'width': 324,
     'height': 320,
@@ -1237,6 +1245,7 @@ export const actorArt = {
     ]
   },
   'italian-crew-hit': {
+    view: 'side',
     'src': 'game-ready/artiljerija/italian-crew-hit-sprites.webp',
     'width': 322,
     'height': 322,
@@ -1275,6 +1284,7 @@ export const actorArt = {
     ]
   },
   'grenadier-hit': {
+    view: 'side',
     'src': 'game-ready/vojnici/grenadier-hit-sprites.webp',
     'width': 74,
     'height': 80,
@@ -1313,6 +1323,7 @@ export const actorArt = {
     ]
   },
   'machine-gunner-hit': {
+    view: 'side',
     'src': 'game-ready/vojnici/mitraljezac-pixel-sprites.webp',
     'width': 126,
     'height': 54,
@@ -1881,6 +1892,7 @@ export const actorArt = {
     ]
   },
   'deck-crew': {
+    view: 'side',
     'src': 'game-ready/vojnici/deck-crew-sprites.webp',
     'width': 34,
     'height': 34,

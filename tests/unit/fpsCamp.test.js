@@ -296,10 +296,10 @@ test('FPS camp initializes with real model files, ten enemies and two first aids
   assert.equal(walkers.length, 1 + game.escapees.length + game.enemies.length)
   for (const { stepSound } of walkers) assert.match(stepSound.file, /^footstep-snow-/, 'everyone in the camp steps on snow')
   const standUp = steps.actions.crouchUp.getClip().duration
-  const standStep = steps.postureShift('crouchUp', standUp)
+  const standStep = steps.postureShift('crouchUp', standUp).ahead
   // the recording moves his hips in its own units; only the model's scales make them metres
   assert.ok(standStep > .15 && standStep < .4, `getting up he steps forward as recorded, about a quarter metre: ${standStep}`)
-  const crouchStep = steps.postureShift('crouchDown', steps.actions.crouchDown.getClip().duration)
+  const crouchStep = steps.postureShift('crouchDown', steps.actions.crouchDown.getClip().duration).ahead
   assert.ok(crouchStep < -.1 && standStep + crouchStep > -.1 && standStep + crouchStep < .1,
     `crouching down he steps back as recorded, so up and down again he keeps his place: ${crouchStep}`)
   assert.equal(new Set(game.escapees.map(({ model }) => model.actions.crouchIdle.timeScale)).size, 3)
@@ -311,7 +311,7 @@ test('FPS camp initializes with real model files, ten enemies and two first aids
     assert.equal(model.actions.crouchIdle.getClip().name, 'Crouching Idle')
     assert.equal(model.actions.crouchRest.getClip().name, 'Crouch Idle')
     assert.equal(model.actions.crouchPeek.getClip().name, 'Crouch Look Around Corner')
-    assert.equal(model.actions.crouchUp.getClip().name, 'Crouch To Stand')
+    assert.equal(model.actions.crouchUp.getClip().name, 'Crouched To Standing')
     assert.equal(model.actions.crouchDown.getClip().name, 'Standing To Crouched')
     const hand = model.mesh.getObjectByName('mixamorigRightHand')
     model.update(0, 0)

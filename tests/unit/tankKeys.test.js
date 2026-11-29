@@ -62,3 +62,18 @@ test('left and right drive the tank, up and down raise and lower the barrel', ()
   tap(leftPlayerKeys.down)
   assert.ok(tank.elevation < start)
 })
+
+test('on a touch screen the joystick drives the tank and raises its barrel, and letting go of the button fires', () => {
+  const tank = new Tank({ x: 10, clock: new GameClock() })
+  const screen = { right: true, up: true, attack: true }
+  const keys = new TankKeys(tank, { keyboard: fakeKeyboard(), keys: leftPlayerKeys, screen })
+  const { x, elevation } = tank
+  keys.handleInput(1 / 30)
+  tank.update(1 / 30)
+  assert.ok(tank.x > x || tank.vx > 0, 'it drives right')
+  assert.ok(tank.elevation !== elevation, 'its barrel moves')
+  const shots = tank.shotsFired
+  Object.assign(screen, { right: false, up: false, attack: false })
+  keys.handleInput(1 / 30)
+  assert.equal(tank.shotsFired, shots + 1)
+})

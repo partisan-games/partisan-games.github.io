@@ -1,7 +1,7 @@
 import BodySprite from '/core/actor/BodySprite.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import { trench } from '/core/gameplay/bodies/soldiers/TrenchSoldier.js'
-import standingArt, { germanTrenchArt } from './frontStandingArt.js'
+import standingArt, { germanTrenchArt, chetnikCoverArt } from './frontStandingArt.js'
 import atlasFrame, { sampleArtClip } from '/core/actor/atlasFrame.js'
 
 /** Seconds between two shots of the burst, as drawn. */
@@ -42,7 +42,8 @@ export default class TrenchSoldierSprite extends BodySprite {
         const frame = document.createElement('canvas')
         frame.width = 68
         frame.height = 76
-        frame.getContext('2d').drawImage(this.image, column * 64, row * 72, 64, 72, 2, 2, 64, 72)
+        const { width, height, gutter } = chetnikCoverArt
+        frame.getContext('2d').drawImage(this.image, ...atlasFrame(width, height, column, row, gutter), 2, 2, width, height)
         return frame
       }))
       frameCache.set(this.faction, this.frames)
@@ -80,6 +81,11 @@ export default class TrenchSoldierSprite extends BodySprite {
     ctx.rotate(angle)
     // an isolated, padded frame cannot sample neighbouring poses when turned or scaled
     ctx.drawImage(this.frames[row][this.variant], -34 * scale, -38 * scale, 68 * scale, 76 * scale)
+    if (row === 2) {
+      const [mx, my] = chetnikCoverArt.muzzles[this.variant]
+      ctx.fillStyle = '#ffe5a0'
+      ctx.fillRect((mx - 34) * scale, (my - 38) * scale, 4 * scale, 4 * scale)
+    }
     ctx.restore()
   }
 
@@ -170,8 +176,12 @@ export default class TrenchSoldierSprite extends BodySprite {
     ctx.translate(this.x, this.y)
     ctx.rotate(angle)
     ctx.scale(this.scale, this.scale * (1 - squeeze))
-    const { width, height, anchor } = standingArt
-    ctx.drawImage(this.image, frame * width, 0, width, height, -anchor.x, -anchor.y, width, height)
+    const { width, height, anchor, gutter, muzzle } = standingArt
+    ctx.drawImage(this.image, ...atlasFrame(width, height, frame, 0, gutter), -anchor.x, -anchor.y, width, height)
+    if (state === 'attack' && frame === 6) {
+      ctx.fillStyle = '#ffe5a0'
+      ctx.fillRect(muzzle[0] - anchor.x - 2, muzzle[1] - anchor.y - 2, 4, 4)
+    }
     ctx.restore()
   }
 }

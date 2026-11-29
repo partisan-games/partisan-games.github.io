@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-29",
+  "actor": "vojnici/strelac",
+  "status": "rejected-no-image-created",
+  "tool": "image_gen",
+  "requestId": "a44a6e89-ffe0-4dfd-bbd6-e891959be693",
+  "moderationStage": "output",
+  "reportedCategories": [
+    "abuse",
+    "other"
+  ],
+  "prompt": "Original 2D hand-drawn pixel illustration sprite sheet for a historical game. Subject is an ordinary adult German Heer infantryman circa 1941–1942, NOT an officer, no specific division attributed. Calm model-sheet presentation with NO fighting or injury. Twelve complete poses in exact4 columns x3 rows invisible equal cells, transparent alpha background, full figure and carried equipment inside each cell, generous transparent margins. Strict side view facing RIGHT. Reference small sprite establishes understated original game style only: selective charcoal outlines, restrained flat pixel shading, muted palette, lean realistic ADULT body with small head, 7-head-tall proportions. Fresh detailed drawing for a figure roughly180-200px high, no cute cartoon, anime, bobblehead, painterly realism or oversized pixels. Uniform: recognizable M35/M40 German steel helmet silhouette with flared neck guard and short brim; plain solid gray-green field tunic, dark green collar, shoulder straps and four flap pockets; plain gray trousers; black leather tall marching boots, black belt; appropriate pair of tan/gray canvas long magazine pouches with three narrow vertical pockets each, small breadbag and cylindrical gas-mask canister at rear hip. Carries a historically recognizable dark metal MP40 submachine gun with straight box magazine and slim folded wire stock, held safely, never firing, index finger outside trigger guard. No camouflage. Uniform and identity consistent in every pose. ROW1: four subtle standing idle breathing poses carrying the MP40 low across waist, both boots planted, no head wobble. ROW2: four consecutive WALK cycle poses to right carrying equipment, left-contact, passing, right-contact, passing, natural alternating feet. ROW3: four quiet upright rest poses with MP40 hanging safely from shoulder sling, hands relaxed, feet stable. Identical scale and ground baseline in all cells. No political emblems or flags, no text, labels, framing, grid, floor shadow, terrain, scene, target, firing, smoke, violence, wounds or fallen figures. Authentic historical costume and original game illustration.",
+  "sourceStyleReference": "assets/images/armies/nemci/vojnici/vojnik-09.png",
+  "historicalReference": "docs/references/ww2-yu/nemacke-uniforme/images/commons/heer/pesadija/poljska-uniforma-oni-1943.jpg",
+  "review": {
+    "finding": "Existing firearm is a submachine gun; exact weapon model, cap pattern and unit are not reliably established by current drawing.",
+    "proposedReconstruction": "Heer infantry equipment for 1941–1942, helmet, plain field uniform, MP40 with matching magazine pouches; specific unit unknown.",
+    "actions": "Existing complete atlas retained. No generated image, new states or historical approval claimed."
+  }
+}

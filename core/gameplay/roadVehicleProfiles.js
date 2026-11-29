@@ -22,7 +22,7 @@ export default {
     }
   },
   'bmw-r12': {
-    'name': 'BMW R12 sa prikolicom',
+    'name': 'BMW R12',
     'size': {
       'length': 2.1,
       'height': 1.65,
@@ -64,7 +64,7 @@ export default {
     }
   },
   'pzkpf-612': {
-    'name': 'Pz.Kpfw. 612 (37 mm)',
+    'name': 'Pz.Kpfw. 612',
     'size': {
       'length': 5.85,
       'height': 2.725,
@@ -85,7 +85,7 @@ export default {
     }
   },
   'mercedes-830bl': {
-    'name': 'Horch 830 BL',
+    'name': 'Horch 830',
     'size': {
       'length': 5.05,
       'height': 2.05,
@@ -106,7 +106,7 @@ export default {
     }
   },
   'marder-ii': {
-    'name': 'Marder II (76 mm)',
+    'name': 'Marder II',
     'size': {
       'length': 6.36,
       'height': 2.875,

@@ -2,6 +2,7 @@ import Occupier, * as occupierModule from '/core/gameplay/bodies/soldiers/Occupi
 import FrontEnemySprite from '/core/actor/soldiers/FrontEnemySprite.js'
 import enemyKinds from '/core/gameplay/frontEnemyKinds.js'
 import { yawOf } from './helpers.js'
+import frontEnemyArt from '/core/actor/soldiers/frontEnemyArt.js'
 import scales from '../scales.js'
 
 // A long catalogue burst uses the game's body and view, then returns to cover.
@@ -13,11 +14,11 @@ class MachineGunnerPreview extends Occupier {
 }
 
 export const soldiers = [
-  ['rifleman', 'otpisani-strelac', 'Strelac sa puškom'],
-  ['sentry', 'otpisani-strazar', 'Stražar u šinjelu'],
-  ['submachineGunner', 'otpisani-automatar', 'Vojnik s automatom'],
-  ['machineGunner', 'otpisani-mitraljezac', 'Mitraljezac iza zaklona'],
-].map(([kind, id, name]) => ({ id, name, game: 'Otpisani', way: 1, block: occupierModule, pxPerMeter: scales.front,
+  ['rifleman', 'otpisani-strelac', 'Ulični strelac'],
+  ['sentry', 'otpisani-strazar', 'Stražar'],
+  ['submachineGunner', 'otpisani-automatar', 'Ulični automatičar'],
+  ['machineGunner', 'otpisani-mitraljezac', 'Ulični mitraljezac'],
+].map(([kind, id, name]) => ({ id, name, art: frontEnemyArt[kind], game: 'Otpisani', way: 1, block: occupierModule, pxPerMeter: scales.front,
   catalogGroup: ['Vojnici', 'Nemci'],
   create(stage, way) {
     const gunner = kind === 'machineGunner'

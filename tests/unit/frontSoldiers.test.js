@@ -61,7 +61,7 @@ test('front-facing soldier views load their own poses and draw without owning a 
     const body = new TrenchSoldier({ x: 10 })
     const view = new TrenchSoldierSprite(body, { faction, scale, inTrench: true, projection: sideProjection({ pxPerMeter: 22, groundY: 500 }) })
     assert.ok(view.image.src.endsWith(faction === 'nemci' ? 'nemac-u-rovu.webp' : `${faction}-spreda.webp`))
-    loadAtlas(view, ...(faction === 'nemci' ? [992, 1320] : [192, 288]))
+    loadAtlas(view, ...(faction === 'nemci' ? [992, 1320] : [216, 320]))
     await view.imageLoaded
     if (faction === 'cetnici') {
       assert.equal(view.frames.length, 4, 'all poses are ready when the image loader finishes')
@@ -124,5 +124,42 @@ test('the redrawn German has a hit reaction and a terminal fall in both games', 
     assert.deepEqual(draws.at(-1).slice(1, 5), [748, 1104, 240, 212])
     body.setState('move')
     assert.equal(body.state, 'dead')
+  }
+})
+
+test('the redrawn Chetnik samples padded poses, flashes only while shooting and holds his grounded fall', async() => {
+  createPageElements()
+  const { default: TrenchSoldierSprite } = await import('/core/actor/soldiers/TrenchSoldierSprite.js')
+  const { sideProjection } = await import('/core/actor/projection.js')
+  for (const scale of [1, .5]) {
+    const body = new TrenchSoldier()
+    const view = new TrenchSoldierSprite(body, { faction: 'cetnici', scale,
+      projection: sideProjection({ pxPerMeter: 100, groundY: 500 }) })
+    loadAtlas(view, 1512, 196)
+    const draws = [], flashes = []
+    const ctx = { save() {}, restore() {}, translate() {}, rotate() {}, scale() {},
+      drawImage: (...args) => draws.push(args), fillRect: (...args) => flashes.push(args) }
+    view.render(ctx)
+    assert.deepEqual(draws.at(-1).slice(1, 5), [4, 4, 208, 188])
+    body.setState('move')
+    view.update(0)
+    view.render(ctx)
+    assert.deepEqual(draws.at(-1).slice(1, 5), [652, 4, 208, 188])
+    body.setState('attack')
+    view.update(0)
+    view.render(ctx)
+    assert.deepEqual(draws.at(-1).slice(1, 5), [1300, 4, 208, 188])
+    assert.equal(flashes.length, 1)
+    body.update(.08)
+    view.update(.08)
+    view.render(ctx)
+    assert.equal(flashes.length, 1, 'the flash ends before the next shot')
+    body.setState('dead')
+    body.update(2)
+    view.update(2)
+    view.render(ctx)
+    assert.deepEqual(draws.at(-1).slice(1, 5), [436, 4, 208, 188])
+    assert.deepEqual(draws.at(-1).slice(5), [-104, -186, 208, 188])
+    assert.equal(flashes.length, 1, 'the fallen soldier never flashes')
   }
 })

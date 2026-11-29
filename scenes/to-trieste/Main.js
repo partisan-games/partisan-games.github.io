@@ -19,6 +19,9 @@ import Escort from './Escort.js'
 import AntiTankGun from '/core/gameplay/bodies/artillery/AntiTankGun.js'
 import Bunker, { bunker, bunkerKinds } from '/core/gameplay/bodies/artillery/Bunker.js'
 import TankKeys from '/core/gameplay/controllers/TankKeys.js'
+import Touch from '/core/io/Touch.js'
+import { inputLayouts } from '/core/io/inputLayouts.js'
+import { isTouchScreen } from '/config.js'
 import Marksman from '/core/gameplay/controllers/Marksman.js'
 import { lead } from '/core/gameplay/controllers/Gunner.js'
 import Strafer from '/core/gameplay/controllers/Strafer.js'
@@ -100,7 +103,10 @@ export default class ToTriesteScene extends Scene2D {
     this.playerView = new TankSprite(this.player, { art: partisanTank.art, ...this.views, z: layers.player,
       barrel: partisanTank.barrel, shellLayer: layers.projectile })
     this.audioPlayer = () => this.playerView
-    this.controllers.push(new TankKeys(this.player, { keyboard: this.keyboard, keys: leftPlayerKeys }))
+    // on a touch screen a joystick and a fire button drive the tank, as the keys do
+    const screen = isTouchScreen ? new Touch({ useJoystick: true, ...inputLayouts.groundGun }) : null
+    if (screen) this.session.scope.add(() => screen.end())
+    this.controllers.push(new TankKeys(this.player, { keyboard: this.keyboard, keys: leftPlayerKeys, screen }))
     // partisan riflemen of the Fourth Army hold positions by the road and fire while the enemy is in sight
     this.escort = new Escort({ scene: this, projection: this.projection, z: layers.unit,
       enemyInSight: () => this.hostiles.some(({ body, sort }) => sort !== 'plane' && body.alive && this.inView(body)) })

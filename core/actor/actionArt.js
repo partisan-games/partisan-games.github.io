@@ -2,6 +2,7 @@ import spriteArt from './spriteArt.js'
 
 /** Runtime measurements of the prepared clips linked in docs/ART.md; sources keep the full provenance. */
 export const partisanMovement = {
+  view: 'side',
   src: 'game-ready/vojnici/partizanski-strelac-movement-sprites.webp',
   width: 160, height: 160, anchor: { x: 80, y: 140.8 },
   clips: {
@@ -13,6 +14,7 @@ export const partisanMovement = {
 }
 
 const crewDeath = src => ({
+  view: 'side',
   src, width: 160, height: 128, anchor: { x: 80, y: 123.52 },
   clips: { death: { ms: [100, 120, 140, 140, 160, 180] } },
 })
@@ -21,6 +23,7 @@ export const italianCrewDeath = crewDeath('game-ready/artiljerija/italijanska-po
 
 const { rifleman } = spriteArt
 export const riflemanReload = {
+  view: rifleman.view,
   src: rifleman.src, ...rifleman.frame, anchor: rifleman.anchor, gutter: rifleman.gutter,
   clips: { reload: { row: 3, ms: [160, 160, 180, 220, 220, 220, 220, 220] } },
 }

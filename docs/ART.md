@@ -2,6 +2,14 @@
 
 Pravila izrade i veze do izvora. Otvoreni poslovi su u [PLAN-u](PLAN.md#art), provere u [TESTING](TESTING.md#art-verification-record), a tema i prihvaćeni izbori igara u [KONTEKST](KONTEKST.md).
 
+## Imenovanje prema prepoznatoj uniformi
+
+Prema nalogu vlasnika 2026-11-29, za naziv kataloškog izgleda dovoljna je jasna vizuelna sličnost sa odgovarajućom uniformom u [mapi](UNIFORME.md). U nazivima pešadijskih likova koristiti razumljiv naziv „nemačka pešadija” umesto „Heer” (vlasnik, 2026-11-29); SS, poljsku ili skakačku uniformu navesti kada ih crtež/model prepoznatljivo prikazuje. Naziv uniforme nije tvrdnja da je model istorijski prikaz određene jedinice u konkretnoj bici; bataljon, diviziju i precizan čin ne izvoditi iz naziva nivoa. Agentu u civilnom mantilu ne pripisivati Gestapo samo prema stereotipu. Primeri iz kataloga: strelac nemačke pešadije, mitraljezac u crnoj SS uniformi i SS oficir u šinjelu; mešoviti/stilizovani detalji i dalje mogu zahtevati kasniju doradu.
+
+## Ograničenje lokalnog crtanja Codexa
+
+**Pouka vlasnika, 2026-11-29:** Codex nema pouzdanu sposobnost samostalnog ručnog precrtavanja kvalitetnih likova, lica i prirodnih animacionih poza. Lokalna promena palete i programsko docrtavanje nemačkog automatičara nisu zadovoljili vlasnika i obe probe su poništene. Ako vlasnik ponovo pita za tu sposobnost, jasno reći ovo ograničenje; ne predstavljati tehničku obradu piksela kao umetničko precrtavanje niti nuditi isti postupak kao pouzdanu zamenu za generator ili crtača. Pouzdane tehničke sposobnosti ostaju priprema i pakovanje atlasa, providnost, merenje, povezivanje animacija i zaštita postojećih piksela.
+
 ## Bf 109 — zajednički 3D prikaz
 
 [Bf 109 K-4](../assets/models/aircraft/messerschmitt-bf-109/README.md) sa 1.886 trouglova je lovac u Ratweeku, Franji Kluzu i oba kataloška prikaza (2026-11-28). Koristi sopstveni odvojeni propeler; raspon je 9,92 m prema projektnim merama. Izdvajanje propelera mora sačuvati sve trouglove i UV koordinate, a svaka instanca rotira samo svoj primerak.
@@ -149,6 +157,10 @@ Kadar, trajanje, sidrište, tačke događaja i putanje završnih slika čitaju s
 
 ### Pešadija i posade
 
+Isti vojnik sa više nacrtanih pogleda ostaje jedna stavka kataloga, direktno u svojoj frakciji, izvan podele „Bočno”/„Spreda”. `artViews` povezuje njegove atlase po pogledu, a izbor „Pogled” menja atlas unutar iste stavke, uz istu prikazanu visinu figure i očuvano kadriranje; dva pogleda nisu dva lika.
+
+Svaki atlas 2D vojnika i njegovih dopunskih radnji u svojim podacima nosi `view`: `side` (bočno) ili `front` (spreda); stvarni prikaz otpozadi nosi `rear`. To je smer crteža pri borbi, nezavisno od projekcije nivoa: frontalni vojnik sme imati bočno nacrtan hod levo–desno. Kataloška priča navodi svoj `art`, a pogled čita iz `art.view`, bez ručnog razvrstavanja po igri. Isti podaci dostupni su prikazu u igri; oznaka sama ne potvrđuje da su sve radnje nacrtane ili da je telo već preneto na zajednički ugovor. Za podršku drugom pogledu potreban je zaseban nacrtan atlas iste osobe.
+
 [Partizanski kurir](../pages/catalog.html#vojnici/partizanski-kurir) je prethodni jurišnik, preklasifikovan po odluci vlasnika 2026-11-29 bez promene piksela ili pokreta. Ima zaseban [atlas od 28 poza](../assets/images/game-ready/vojnici/partizanski-kurir-sprites.webp), ćeliju 288 × 256 sa razmakom 4 px, nezavisne mere, mirovanje, hod, oba pravca paljbe, pogodak i pad. [Izvori i priprema](../assets/images/sources/partizani/partizanski-kurir/generation.json) čuvaju poreklo i prvobitne promptove. Nemački duplikat je uklonjen; sva njegova mesta u Franji Kluzu koristi postojeći nemački strelac.
 
 
@@ -158,6 +170,7 @@ Pri registraciji glave ne koristiti nekritički najviši deo siluete. Gornji spr
 
 | Resurs | Metapodaci / izvor |
 |---|---|
+| Četnički jurišnik — proba spreda | [Atlas](../assets/images/game-ready/vojnici/cetnik-jurisnik-spreda.webp), [izvor i prompt](../assets/images/sources/cetnici/jurisnik-front/generation.json), [ponovljiva priprema](../assets/images/sources/cetnici/jurisnik-front/prepare.py). Bočni prikaz ostaje zaseban; vizuelno odobrenje probe daje vlasnik. |
 | Italijanski strelac za Ustanak | [Atlas](../assets/images/game-ready/vojnici/italijanski-strelac-sprites.webp), [poreklo i priprema](../assets/images/sources/talijani/ustanak-strelac/generation.json), [radnje u katalogu](../pages/catalog.html#vojnici/italijanski-strelac). Prikaz 88 × 80 pri 40 px/m, kao kod partizanskog strelca. |
 | Frontalna pešadija u Otpisanima | [Strelac sa puškom](../pages/catalog.html#vojnici/otpisani-strelac) i [stražar u šinjelu](../pages/catalog.html#vojnici/otpisani-strazar) dele isti pixel art stil. Njihovi atlasi ([strelac](../assets/images/game-ready/vojnici/otpisani-rifleman-pixel-sprites.webp) i [stražar](../assets/images/game-ready/vojnici/otpisani-sentry-pixel-sprites.webp)) imaju isti raspored redova za mirovanje, hod u oba smera, pucanje, pogodak i pad. |
 | Automatar spreda | [Zajednički atlas](../assets/images/game-ready/vojnici/otpisani-submachine-gunner-pixel-sprites.webp) od 24 nacrtane poze koriste Otpisani i [katalog](../pages/catalog.html#vojnici/otpisani-automatar). Vidljiva stojeća figura ima 231 izvorni piksel, ćelija 256 × 256, razmak 4 px. Hod prati pređeni put, rafal traje 0,8 s uz pauzu do sledećeg, a bljesak prati cev kroz trzaj. Pad zadržava krvavu završnu pozu. [Poreklo i priprema](../assets/images/sources/nemci/otpisani-automatar/generation.json). |
@@ -273,7 +286,7 @@ Podoficir iz The Germans Advance koristi [jedan atlas](../assets/images/game-rea
 [Mitraljez · Pixel art · Drugo lice](../pages/catalog.html#drugi-svetski-rat-3d/nemacki-mitraljezac-3d/pixel-art-drugo-lice) je podrazumevani kataloški prikaz sa svetlijom kosom, obrijanim licem i sivoplavim očima. Koristi istu uniformu, šlem, oznake i opremu kao prvi Pixel art prikaz, uz samo dve dodatne mape od 128 × 128 i 64 × 64. [Izvor i priprema](../assets/images/sources/nemci/german-heavy-pixel-art/generation.json).
 
 <a id="drug-crni-pixel-art"></a>
-[Drug Crni · Pixel art](../pages/catalog.html#drugi-svetski-rat-3d/radnik-3d/pixel-art) je probni izgled na postojećem modelu sa puškom. Potamnjena kapa, izbledela plavosiva košulja, maslinaste pantalone, lice i potiljak koriste postojeće UV mape. Telo ima 9.921 trougao i 18 mreža sa po jednim materijalom. Isti model nosi igrača u Liberated City i koristi se za saborce u Drvaru i Kraljevu. Četiri mape od 256 × 256 i potiljak od 32 × 32 zajedno imaju 257 kB. Pri istom RGBA formatu i mip nivoima, pet izmenjenih mapa zauzima oko 1,34 MiB prema 4,33 MiB za izvornike. [Izvor i priprema](../assets/images/sources/partizani/crni-pixel-art/generation.json).
+[Radnik · Pixel art](../pages/catalog.html#drugi-svetski-rat-3d/radnik-3d/pixel-art) je probni izgled na postojećem modelu sa puškom. Potamnjena kapa, izbledela plavosiva košulja, maslinaste pantalone, lice i potiljak koriste postojeće UV mape. Telo ima 9.921 trougao i 18 mreža sa po jednim materijalom. Isti model nosi igrača u Liberated City i koristi se za saborce u Drvaru i Kraljevu. Četiri mape od 256 × 256 i potiljak od 32 × 32 zajedno imaju 257 kB. Pri istom RGBA formatu i mip nivoima, pet izmenjenih mapa zauzima oko 1,34 MiB prema 4,33 MiB za izvornike. [Izvor i priprema](../assets/images/sources/partizani/crni-pixel-art/generation.json).
 
 <a id="brka-pixel-art"></a>
 [Brka · Pixel art](../pages/catalog.html#drugi-svetski-rat-3d/borac-pokreta-otpora-3d-s-brkovima/pixel-art) zadržava brkove i pušku Berthier varijacije sa sivom kapom. Precrtani su lice, kapa, jednobojna svetla košulja i sive pantalone sa blagim senkama uz šavove. Isti model kao kod [Druga Crnog](#drug-crni-pixel-art) ima 9.921 trougao i 18 mreža sa po jednim materijalom. Četiri mape od 256 × 256 imaju ukupno 230 kB i oko 1,33 MiB dekodirano sa mip nivoima. Mapa potiljka deli se sa Drugom Crnim. [Izvor i priprema](../assets/images/sources/partizani/brka-pixel-art/generation.json). Na ramenu je pomerena ivica novog crteža izložila praznu pozadinu atlasa. Pri precrtavanju proveriti šavove na samom modelu i produžiti boju tkanine preko ruba UV ostrva da prazni pikseli ne uđu u šav.
@@ -372,3 +385,13 @@ Agent bira i ugrađuje raspored prema sceni, uz očuvanje čitljivosti borbe; al
 [Indeks arta](../assets/images/sprite-index.json) obnavlja [skripta](../scripts/index-sprite-art.py) iz direktno povezanih resursa i opisa `sprites.json` u ovom dokumentu. Indeks meri datoteke i kadrove; hash, različiti kadrovi i broj slika ne dokazuju kvalitet, prirodan pokret ili prihvatanje.
 
 Stvarne mere i ponašanje održavaju se u metapodacima i kodu, potvrđene odluke u kontekstu, otvoreni poslovi u planu, a izvršene provere u TESTING. Ne čuvati dnevnik dorada, opise već ugrađenih vizuelnih scena ni kopije tih podataka u ovom dokumentu.
+
+## AR-P21 — tkanina 3D strelca
+
+[Strelac](http://localhost:8080/pages/catalog.html#drugi-svetski-rat-3d/nemacki-vojnik-3d/pixel-art) ima generisanu mirniju jednobojnu tkaninu; priprema štiti svaki piksel van originalne maske vune, uključujući lice i kožnu opremu. Ovo je jedina Pixel art varijacija strelca, zadržana po nalogu vlasnika; prethodna Pixel art varijacija je uklonjena. Osnovni izgled i igre ostaju dostupni. Proba poljske uniforme mitraljesca je uklonjena po nalogu vlasnika jer je uklonjeno previše oznaka; nije prihvaćen istorijski izgled.
+
+[Priprema](../scripts/prepare-german-field-uniforms.py), [UV zaštita i poreklo](../assets/images/sources/nemci/german-soldier-pixel-art/field-uniform-generation.json) i [pregled](../assets/images/sources/nemci/uniform-audit-2026-11-29/review.json). [Offline poređenje strelca iz tri ugla](../assets/images/sources/nemci/uniform-audit-2026-11-29/3d-uniform-comparison.jpg) prikazuje stvarni model bez dinamičkih senki. Geometrija, kostur, animacije, oružje i broj materijalnih grupa ostaju isti: 7.436 trouglova i jedan materijal. Istorijske nepoznanice ostaju u planu.
+
+Bočni strelac `advance-strelac`, 2026-11-29: postojeći pikseli glave i šlema tehnički smanjeni na 86% oko vrata u svih 52 kadra, prema poređenju sa ostalim bočnim vojnicima. Ovo je korekcija razmere delova postojećeg crteža, ne novo crtanje lica. Ćelija 224 × 192, razmak 4 px i sidrište [80,176] ostaju isti; stvarna stojeća figura sada je 155 px. [Mere i maske](../assets/images/sources/nemci/advance-strelac/head-proportions.json) i [ponovljiva priprema](../assets/images/sources/nemci/advance-strelac/prepare.py) štite sve piksele van glave i čuvaju stari atlas kao izvor. Katalog i igra koriste isti korigovani atlas.
+
+Frontalni četnik (`cetnik-u-rovu`) precrtan je 2026-11-29 sa normalnim odraslim proporcijama, jasnim licem i kratkom tamnom bradom. [Poreklo i promptovi](../assets/images/sources/cetnici/frontalni-strelac/generation.json), [istorijska fotografija i ograničenja](references/ww2-yu/cetnicke-uniforme/README.md) i [priprema](../assets/images/sources/cetnici/frontalni-strelac/prepare.py). Cela figura zadržava 180 px, ćeliju 208 × 188 i sidrište [104,186], uz novi razmak 4 px; atlas je 1512 × 196. Tri gornja prikaza za zaklon imaju ćelije 64 × 72, isti razmak i atlas 216 × 320. Pucanj crta prikaz na izmerenim ustima cevi, a pad zadržava nacrtani trag pogotka. Katalog i igre dele iste atlase.

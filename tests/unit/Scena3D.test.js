@@ -93,3 +93,10 @@ test('a game that ends frees the shared portrait atlas its Italian soldiers draw
 
   assert.ok(freed())
 })
+
+test('a 3D game draws at most twice the page pixels, and on a phone one and a half times', async() => {
+  const { drawnPixelRatio } = await import('/core/Scene3D.js')
+  assert.equal(drawnPixelRatio(false, 3), 2)
+  assert.equal(drawnPixelRatio(true, 3), 1.5)
+  assert.equal(drawnPixelRatio(true, 1), 1, 'a plain screen draws one to one')
+})

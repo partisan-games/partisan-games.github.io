@@ -1,0 +1,108 @@
+{
+  "tool": "Built-in OpenAI image_gen",
+  "date": "2026-11-29",
+  "source": "poses.png",
+  "reference": "../jurisnik.png, first idle cel [0,0,326,310]",
+  "prompt": "Create a new second-view animation atlas of EXACTLY THE SAME adult historical WWII Yugoslav Chetnik rifleman from the attached approved SIDE-VIEW sprite. Keep his short squared BLACK beard and moustache, dark hair, small adult head and lean realistic proportions, plain folded olive-grey sidecap WITHOUT badge or red star, muted mustard olive single-color tunic, grey trousers, tall black boots, brown diagonal cartridge bandolier, brown waist belt and pouch, and brown backpack. Same wooden-stock rifle. Exact same restrained crisp hand-drawn pixel illustration, selective dark outline, flat small color clusters, NOT anime, chibi, caricature, realistic painting, noisy camouflage or glossy 3D. This new sheet is for a FIRST PERSON SHOOTING GAME: all standing combat poses FACE DIRECTLY TOWARD THE VIEWER, rifle aiming straight at camera during shooting, strong foreshortening, barrel end near chest-center. Do NOT make the firing poses side-on or point the rifle horizontally offscreen. Draw EXACTLY FOUR columns and FIVE rows, 20 distinct isolated complete poses, transparent gaps and generous margins, consistent physical body and head size. Row 1: FOUR nearly identical front-facing IDLE low-ready poses holding rifle diagonally across waist, tiny breathing only, boots planted, calm stern expression. Row 2: FOUR phases of WALKING SCREEN RIGHT shown from right-facing side profile matching original sprite: left contact, passing, right contact, passing; same man, same scale. Row 3: FOUR FRONT-FACING attack poses: raise rifle to shoulder pointing at viewer, aim directly into camera, restrained recoil still pointing at viewer, recover; NO muzzle flash, smoke or projectiles. Row 4: FOUR FRONT-FACING short hit reaction poses: upright with a small burgundy wound spot on left jacket side, slight shoulder flinch backward, brace knees slightly, recover upright with wound retained. Row 5: FOUR front-oriented fatal fall poses: loses balance with same small wound, knees buckle, sinks onto hip and elbow, finally relaxed motionless fully horizontal side-lying body on ground with rifle beside hands, small dark crimson jacket wound and discreet dark-red smear remain visible. Non-graphic stylized game defeat, no exposed anatomy or gore. Clear anatomy, no stray hands or extra limbs. Keep the whole fallen body and rifle inside its own cell, never clip feet or hat, no cell overlaps. Native fine pixel detail suitable for a standing figure displayed at180px height. Plain true transparent alpha background, no terrain, shadows, labels, borders or other characters.",
+  "output": "assets/images/game-ready/vojnici/cetnik-jurisnik-spreda.webp",
+  "view": "front",
+  "identity": "cetnik-jurisnik",
+  "status": "trial for owner review",
+  "cell": [
+    224,
+    212
+  ],
+  "gutter": 4,
+  "anchor": [
+    112,
+    196
+  ],
+  "standingPixels": 180,
+  "sourceStandingPixels": 250,
+  "cuts": {
+    "x": [
+      0,
+      280,
+      560,
+      820,
+      1122
+    ],
+    "y": [
+      0,
+      280,
+      540,
+      820,
+      1100,
+      1402
+    ]
+  },
+  "hips": [
+    [
+      160,
+      427,
+      694,
+      961
+    ],
+    [
+      146,
+      422,
+      680,
+      955
+    ],
+    [
+      157,
+      424,
+      692,
+      957
+    ],
+    [
+      160,
+      427,
+      694,
+      961
+    ],
+    [
+      158,
+      423,
+      665,
+      963
+    ]
+  ],
+  "orders": [
+    [
+      0,
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      2,
+      3
+    ],
+    [
+      1,
+      2,
+      3,
+      1
+    ],
+    [
+      0,
+      1,
+      2,
+      3
+    ],
+    [
+      0,
+      1,
+      2,
+      3
+    ]
+  ],
+  "note": "Combat faces the camera; walking laterally uses the same man's side profile, as in the existing front-view soldiers. The side atlas remains separate. No game migration is part of this preview.",
+  "sha256": {
+    "poses.png": "ea4f9f12283c732eaf3d2cfd8c9ded751705e6a65302b5a8e0316d99ca191e00",
+    "assets/images/game-ready/vojnici/cetnik-jurisnik-spreda.webp": "1eec453ab2a89ad8832875fd148585658b38a8c1971dc7ca4593b40a9cac05e7"
+  }
+}

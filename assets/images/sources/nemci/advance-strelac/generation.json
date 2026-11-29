@@ -26,6 +26,18 @@
     80,
     176
   ],
-  "standingPixels": 160,
-  "outputSha256": "aef78235682e8becc554a7c1dec36c0f1ee8a3033b57ecc782439593dc826974"
+  "standingPixels": 155,
+  "outputSha256": "1cca6bd1c02dd67e5a5b85c04bc29cbf90cf2de290c0d79d8ad0fa30e91e2940",
+  "technicalHeadCorrection": {
+    "date": "2026-11-29",
+    "method": "Nearest-neighbor scale of existing head and helmet pixels, 0.86 around each measured neck; no repainting.",
+    "frames": 52,
+    "measurements": "head-proportions.json",
+    "preparation": "head_proportions.py, applied by prepare.py",
+    "previousAtlas": "before-head-proportions.webp",
+    "previousAtlasSha256": "aef78235682e8becc554a7c1dec36c0f1ee8a3033b57ecc782439593dc826974",
+    "originalBodyReferenceStandingPixels": 160,
+    "resultStandingPixels": 155,
+    "unchanged": "Cell, gutter, anchors, clip order/timing and every pixel outside per-frame head masks. No code changes to gameplay or muzzle origins."
+  }
 }

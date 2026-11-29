@@ -72,14 +72,31 @@ test('Drvar sprites stay under 2D despite needing a 3D stage, while real models 
 
 test('chetniks have their own army group, not the miscellaneous one', () => {
   const soldiers = kinds.find(({ id }) => id === 'vojnici')
-  const chetnik = soldiers.stories.find(({ id }) => id === 'cetnik-u-rovu')
-  assert.deepEqual(groupOf(soldiers, chetnik), ['Vojnici', 'Četnici'])
+  const chetnik = soldiers.stories.find(({ id }) => id === 'cetnik-strelac')
+  assert.equal(findStory(kinds, 'vojnici/cetnik-u-rovu').story, chetnik)
+  assert.equal(findStory(kinds, 'vojnici/cetnik-strelac-bocno').story.name, 'Strelac (bočno)')
+  assert.deepEqual(groupOf(soldiers, chetnik), ['Vojnici', 'Četnici', 'Spreda'])
   const { kind, story } = findStory(kinds, 'drugi-svetski-rat-3d/cetnik-strelac-3d')
   assert.equal(story.id, 'cetnik-strelac-3d')
   assert.deepEqual(groupOf(kind, story), ['Vojnici', 'Četnici'])
   const subara = findStory(kinds, 'drugi-svetski-rat-3d/cetnik-subara-3d')
-  assert.equal(subara.story.name, 'Četnik sa šubarom')
+  assert.equal(subara.story.name, 'Strelac (šubara)')
   assert.deepEqual(groupOf(subara.kind, subara.story), ['Vojnici', 'Četnici'])
+})
+
+test('the Chetnik assault soldier has one catalogue entry with both view choices', () => {
+  const root = document.createElement('nav')
+  createCatalog(root, kinds)
+  const links = root.querySelectorAll('a[href^="#vojnici/cetnik-jurisnik"]')
+  assert.equal(links.length, 1)
+  assert.equal(links[0].textContent, 'Jurišnik')
+  assert.equal(links[0].parentElement.firstElementChild.textContent, 'Četnici')
+  const front = findStory(kinds, 'vojnici/cetnik-jurisnik/spreda')
+  const side = findStory(kinds, 'vojnici/cetnik-jurisnik/bocno')
+  assert.equal(front.story, side.story)
+  assert.equal(front.story.lookLabel, 'Pogled')
+  assert.deepEqual(front.story.looks.map(look => look.name), ['Bočno', 'Spreda'])
+  assert.deepEqual(groupOf(front.kind, front.story), ['Vojnici', 'Četnici'])
 })
 
 test('Partizani and Nemci are the first two army groups in both dimensions', () => {
@@ -113,24 +130,24 @@ test('old model links resolve to separate actors instead of skins', () => {
   assert.equal(findStory(kinds, 'letelice-3d/bombarder-3d/original').look.id, 'original')
 })
 
-test('Drug Crni opens with a rifle and keeps his unarmed and pipe addresses', () => {
+test('the worker chooses his weapon apart from his clothes, opens with a rifle and keeps his old addresses', () => {
   const section = 'drugi-svetski-rat-3d'
   const worker = findStory(kinds, section + '/radnik-3d')
+  assert.equal(worker.story.name, 'Radnik')
+  assert.equal(worker.look.id, 'osnovna')
+  assert.equal(worker.weapon.id, 'puska')
+  assert.equal(findStory(kinds, section + '/radnik-3d/logoras-ilija/mp40').weapon.id, 'mp40', 'any clothes, any weapon')
   const unarmed = findStory(kinds, section + '/radnik-3d/original')
-  const pipe = findStory(kinds, section + '/radnik-3d/cev')
-  const old = findStory(kinds, section + '/radnik-cev-3d')
-  assert.equal(worker.story.name, 'Drug Crni')
-  assert.equal(worker.look.id, 'puska')
   assert.equal(unarmed.story, worker.story)
-  assert.equal(unarmed.look.name, 'Goloruk')
-  assert.equal(unarmed.look.value, 'unarmed')
-  assert.equal(pipe.look.id, 'cev')
-  assert.equal(pipe.story, worker.story)
-  assert.equal(old.story, worker.story)
-  assert.equal(old.look, pipe.look)
+  assert.equal(unarmed.weapon.value, 'unarmed')
+  for (const old of ['radnik-3d/cev', 'radnik-cev-3d']) {
+    const pipe = findStory(kinds, `${section}/${old}`)
+    assert.equal(pipe.story, worker.story)
+    assert.equal(pipe.weapon.value, 'pipe', old)
+  }
   const resistance = findStory(kinds, section + '/borac-pokreta-otpora-3d')
   assert.equal(resistance.story, worker.story)
-  assert.equal(resistance.look.id, 'puska')
+  assert.equal(resistance.look.id, 'osnovna')
   assert.ok(!worker.kind.stories.some(story => story.id === 'radnik-cev-3d'))
 })
 
@@ -141,7 +158,9 @@ test('old infantry links open the equipment of the right individual', async() =>
   for (const [prefix, choices] of [['italijanski-branilac-3d', italianLooks], ['saborci-jablanica', variants]])
     for (const [id, value] of Object.entries(choices)) {
       const resolved = open(`${prefix}/${id}`)
-      assert.equal(resolved.look?.value, value, id)
+      // the worker wears the clothes of a look and chooses his weapon apart
+      if (resolved.story.weapons) assert.equal(resolved.look?.value.outfit, value.outfit, id)
+      else assert.equal(resolved.look?.value, value, id)
       assert.equal(open(`${resolved.story.id}/${resolved.look.id}`).look, resolved.look)
     }
   const italianSoldiers = Object.keys(italianLooks).map(id => open(`italijanski-branilac-3d/${id}`).story)
@@ -150,7 +169,7 @@ test('old infantry links open the equipment of the right individual', async() =>
 
   const { story: lowpoly, look: lowpolyDefault } = open('partizan-jednostavan-model-3d')
   assert.equal(lowpoly.name, 'Sava')
-  assert.equal(findStory(kinds, 'vojnici/zastavnik').story.name, 'Partizanski zastavnik')
+  assert.equal(findStory(kinds, 'vojnici/zastavnik').story.name, 'Zastavnik')
   assert.equal(lowpolyDefault.id, 'pixel-art')
   assert.equal(open('partizan-jednostavan-model-3d/pixel-art').look, lowpolyDefault)
   assert.equal(open('partizan-jednostavan-model-3d/original').look.name, 'Osnovna')
@@ -234,8 +253,6 @@ test('search opens matching paths, restores disclosures and selection opens ever
       if (parent.tagName === 'DETAILS') disclosures++
     assert.equal(disclosures, 2, link.textContent)
   }
-  const ostali = [...root.querySelectorAll('h3')].find(heading => heading.textContent === 'Ostali').parentElement
-  assert.equal(ostali, ostali.parentElement.lastElementChild)
   const italian = [...root.querySelectorAll('h3')].find(heading => heading.textContent === 'Italijani')
   assert.equal(italian.parentElement.tagName, 'SECTION')
   search.value = 'nema-takvog-aktera'

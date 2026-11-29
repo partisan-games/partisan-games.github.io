@@ -6,11 +6,11 @@ import { loadedModel } from '/core3d/assets/models.js'
  */
 export const townHouses = {
   'rock-house': { name: 'Kamena kuća', height: 5.5 },
-  'simple-house': { name: 'Prizemnica od kamena', height: 6.5 },
+  'simple-house': { name: 'Kamena prizemnica', height: 6.5 },
   'old-house': { name: 'Stara kuća', height: 5.5 },
   'common-house': { name: 'Kuća', height: 6 },
-  house: { name: 'Kuća sa tremom', height: 6 },
-  cornershop: { name: 'Kuća sa radnjom', height: 9 },
+  house: { name: 'Kuća (trem)', height: 6 },
+  cornershop: { name: 'Kuća (radnja)', height: 9 },
   'storey-house': { name: 'Spratnica', height: 9 },
   building: { name: 'Zgrada', height: 10, obj: true },
   apartment: { name: 'Stambena zgrada', height: 13 },

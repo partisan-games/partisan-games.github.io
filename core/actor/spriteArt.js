@@ -1,6 +1,7 @@
 /** Measurements of the art, kept by hand. */
 export default {
   'rifleman': {
+    view: 'side',
     'src': 'game-ready/vojnici/nemacki-strelac-sprites.webp',
     'frame': {
       'width': 240,

@@ -6,6 +6,7 @@ import Sound from '/core/io/audio/SoundSource.js'
 import { audioPoint } from '/core/io/audio/audio3d.js'
 
 export const coverSoldierArt = {
+  view: 'front',
   picture: 'game-ready/vojnici/nemacki-vojnik-spreda.webp', flash: 'pucanje.png',
   width: 224, height: 212, gutter: 4, standingPixels: 180,
   anchor: { x: 112, y: 197 }, muzzle: [112, 53], stride: 1.27, headroom: .45,

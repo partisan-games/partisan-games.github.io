@@ -1,6 +1,7 @@
 // Measurements of the art, kept by hand.
 export default {
   'flak38': {
+    view: 'side',
     'src': 'game-ready/artiljerija/flak38-crew-sprites.webp',
     'frame': {
       'width': 256,
@@ -18,6 +19,7 @@ export default {
     'deathSeconds': 0.64
   },
   'pak38': {
+    view: 'side',
     'src': 'game-ready/artiljerija/pak38-crew-sprites.webp',
     'frame': {
       'width': 256,
