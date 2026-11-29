@@ -1,3 +1,4 @@
+import { gameTitles } from '/games.js'
 import AdvanceSprite from '/core/actor/AdvanceSprite.js'
 import SideSoldier, * as sideSoldierModule from '/core/gameplay/bodies/soldiers/SideSoldier.js'
 import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
@@ -82,8 +83,8 @@ function story(kind, id, name, game = 'The Germans Advance') {
 }
 
 /** A German of `kind` from the advance, a soldier like any other of his view; his bullets hit the stand-in. */
-const soldier = (art, kind, id, name, artViews) => ({ id, name, art, game: 'The Germans Advance', pxPerMeter, way: 1,
-  block: sideSoldierModule, catalogGroup: ['Vojnici', 'Nemci'],
+const soldier = (art, kind, id, name, artViews) => ({ id, name, art, game: gameTitles('bitka'), pxPerMeter, way: 1,
+  block: sideSoldierModule,
   ...artViews && { artViews, lookLabel: 'Pogled', looks: [
     { id: 'bocno', name: 'Bočno', value: 'side' },
     { id: 'spreda', name: 'Spreda', value: 'front' },

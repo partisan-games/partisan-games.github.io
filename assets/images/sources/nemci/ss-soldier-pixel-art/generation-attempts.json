@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-29",
+  "actor": "drugi-svetski-rat-3d/ss-vojnik-3d",
+  "tool": "built-in image_gen",
+  "status": "blocked-by-image-generator",
+  "model": "assets/models/character/soldier/nazi.fbx",
+  "prompt": "Repaint the SIX UV TEXTURE MAPS in reference1 from scratch as restrained pixel-art textures for the EXISTING Waffen-SS rifleman model in a WWII historical video game. This is a technical texture-sheet task, not a character illustration. Keep the EXACT THREE-COLUMN TWO-ROW panel layout and every UV island inside each panel in exactly the original location, scale, outline and orientation. Top-left panel: dark grey German steel helmet and its existing small historic decals. Top-middle: plain charcoal grey long military overcoat, its seams, pockets, buttons, collar, armband and original small insignia; preserve their positions and original colors, do not add or enlarge symbols. Top-right: plain dark grey trousers and dark equipment with the same island layout. Bottom-left: unfolded head/face map. Create a DIFFERENT ordinary adult male identity: clean-shaven, short ash-brown hair, straighter eyebrows, narrower cheeks, natural proportions, no caricature. Preserve the facial UV registration exactly: front face in the same center, ears left and right, side head on corresponding sides, hairline and neck boundaries in place. Bottom-middle: brown iris and eye whites in exactly the original circular UV positions; no invented extra eyes. Bottom-right: faded olive canvas pouch/canteen cover, same seams and existing boundaries. Reference2 shows the rendering language ONLY: sharp purposeful pixels, simple flat color clusters, clearly readable face and fabric; do not copy its moustache or partisan features. Reference3 is historical clothing context ONLY; preserve the actual GREY OVERCOAT from reference1 rather than changing it to that figure's green tunic. No new camouflage: grey coat and trousers must remain monochrome cloth with close-value fold shading, not patches, noise or painted dramatic lighting. Pixel art should be newly drawn coherent detail, not a filter or a mosaic over the existing photo. No 3D geometry, standing character, scene, labels, panel borders, shadows or rearrangement. Keep all original empty grey/white background regions in their original positions. Output ONLY the flat rectangular 3x2 texture sheet, same aspect ratio as reference1, with crisp readable detail suited to six256px runtime maps.",
+  "references": [
+    "material-reference.png",
+    "assets/models/character/soldier/sutjeska-pixel-art/face.webp",
+    "docs/references/ww2-yu/nemacke-uniforme/images/korisnik/waffen-ss/jedinica-nepoznata/mitraljezac-bocna-kapa.jpg"
+  ],
+  "panels": [
+    {
+      "tile": 0,
+      "original": "original-1.jpg",
+      "purpose": "helmet"
+    },
+    {
+      "tile": 1,
+      "original": "original-2.jpg",
+      "purpose": "overcoat"
+    },
+    {
+      "tile": 2,
+      "original": "original-4.jpg",
+      "purpose": "trousers"
+    },
+    {
+      "tile": 3,
+      "original": "original-10.jpg",
+      "purpose": "face"
+    },
+    {
+      "tile": 4,
+      "original": "original-13.jpg",
+      "purpose": "eyes"
+    },
+    {
+      "tile": 5,
+      "original": "original-3.jpg",
+      "purpose": "canvas"
+    }
+  ],
+  "historicalScope": {
+    "organization": "Waffen-SS",
+    "unit": "7. SS dobrovoljačka brdska divizija „Prinz Eugen” — postojeća procena u katalogu, ne potvrđena pripadnost modela.",
+    "period": "Jugoslavija, 1942–1944; postojeći kataloški kontekst.",
+    "role": "rifleman",
+    "referenceLimit": "Reference depicts a model figure in a plain tunic, not proof of this model's precise overcoat, medals or local unit issue. Existing costume and palette were to be preserved."
+  },
+  "optimization": {
+    "triangles": 11266,
+    "sourceDrawGroups": 23,
+    "sourceUniqueEmbeddedImages": 15,
+    "geometryChanges": false,
+    "notes": "Planned six shared256px material maps; remaining equipment would retain original materials. No output image or runtime change; no completed before-after comparison."
+  },
+  "requestId": "17cf8e78-01fe-4163-bced-a63b13337986",
+  "result": "moderation_blocked; output stage; categories=[other]; safety_violations=[abuse]",
+  "outcome": "No image returned. No pixel-art texture or catalogue variation created. Original FBX and runtime materials remain unchanged. No equivalent retry.",
+  "modelSha256": "46f9f58903b623acab8d05740e0cbc4d6a267cfdd5c78a376d50c1adeeae5a54"
+}

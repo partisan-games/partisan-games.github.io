@@ -1,0 +1,70 @@
+{
+  "tool": "image_gen",
+  "date": "2026-11-29",
+  "source": "poses.png",
+  "reference": "idle-reference.png",
+  "baseAtlas": "assets/images/game-ready/vojnici/bombas-original-dorada.webp",
+  "output": "assets/images/game-ready/vojnici/bombas-original-hit.webp",
+  "prompt": "Draw FOUR additional HIT-REACTION animation frames of EXACTLY the partisan grenadier shown in the reference. This is an extension of his existing sprite atlas, NOT a redesign. Preserve the much-loved ORIGINAL SIMPLE PIXEL drawing: angular blocky flat face with only its existing few dark facial pixels, small dark grey partisan side cap with its tiny red star, plain light grey shirt with dark vertical straps, olive green trousers, black boots, olive belt pouches. Keep the same dark grenade in his extended left hand (screen LEFT) and same long rifle angled up in his right hand (screen RIGHT). Do not modernize, beautify or add realistic facial detail, gradients, highlights, thick muscle anatomy or cartoon features. Exactly ONE ROW of FOUR separate whole-body poses on genuine transparent background, equal square cells with generous margins. All poses retain his facing SCREEN RIGHT and existing slightly front-turned torso, same adult proportions and clothing identity. Four restrained nonfatal impact reactions: 1 a small flinch of the near shoulder with both boots planted; 2 torso leans back just a little and knees brace, grenade and rifle remain firmly held; 3 begins recovery, torso straightens; 4 back close to original ready stance. Subtle readable motion, not a fall, throw, firing action or dance. Keep the feet at the same baseline, same size throughout; all limbs, rifle barrel and grenade entirely inside their own cell. No blood, wounds, death, violence scene, bullets, muzzleflash, spark, smoke, text, grid, frame, floor or shadows. ONLY the four new clean pixel-art poses, not the original atlas. Transparent alpha everywhere outside the actor.",
+  "status": "prepared-for-owner-review",
+  "geometry": {
+    "width": 256,
+    "height": 256,
+    "gutter": 4,
+    "anchor": {
+      "x": 128,
+      "y": 128
+    },
+    "bounds": [
+      45.5,
+      38,
+      210.5,
+      218
+    ],
+    "standingPixels": 180
+  },
+  "clip": {
+    "hit": {
+      "row": 0,
+      "ms": [
+        70,
+        80,
+        80,
+        90
+      ]
+    }
+  },
+  "placements": [
+    [
+      58,
+      33,
+      195,
+      213
+    ],
+    [
+      57,
+      35,
+      194,
+      213
+    ],
+    [
+      57,
+      34,
+      195,
+      213
+    ],
+    [
+      57,
+      33,
+      195,
+      213
+    ]
+  ],
+  "scale": 0.33771106941838647,
+  "sha256": {
+    "poses.png": "d5f63ebcbc3d90c8f6632ffcf796b2b5ae8de6db934ce2f10f3f480f2a0f71a9",
+    "idle-reference.png": "3aaf702f414247a29b640151830cb68dd5cf7fb9b6fef8f60da48cdc1f1a604d",
+    "assets/images/game-ready/vojnici/bombas-original-dorada.webp": "23fd9bf02c5c509f8bc8ac060ecd84e174ed7333141cb32753dd6790fd056a63",
+    "assets/images/game-ready/vojnici/bombas-original-hit.webp": "0300d0fc343d2eda190cbb8826c2846476b7678d5f89c3ec32d525fb04f0eb02"
+  }
+}

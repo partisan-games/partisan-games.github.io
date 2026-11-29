@@ -71,7 +71,7 @@ test('the stand-in takes the place of the player: a block aimed at it fires, and
   target.x = soldier.x + 10
   assert.equal(soldier.aimAt(target), true)
   soldier.setState('attack')
-  live(5)
+  live(soldier.kind.weapon.interval * 2 + 1)
   assert.ok(target.hitsTaken > 1, 'the rounds hit it again and again')
   assert.equal(target.alive, true)
 })

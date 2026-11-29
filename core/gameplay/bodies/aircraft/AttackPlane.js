@@ -41,7 +41,7 @@ const states = {
  */
 export default class AttackPlane extends Body {
   constructor({ kind = attackPlaneKinds.fighter, clock, targets = [], canFire = () => true, damage = 1, random = Math.random, view = null,
-    distanceScale = 1, ...rest } = {}) {
+    distanceScale = 1, onBulletHit, ...rest } = {}) {
     super({ size: kind.size, health: kind.hits, yaw: -Math.PI / 2, ...rest, states })
     Object.assign(this, { kind, targets, canFire, random, distanceScale })
     this.aim = null
@@ -49,7 +49,7 @@ export default class AttackPlane extends Body {
     this.reload = new Cooldown({ seconds: kind.fire.interval, clock })
     // the planes of a formation do not fire together
     this.reload.start(kind.fire.interval * random())
-    this.bullets = new ProjectilePool(() => new Bullet({ view, damage: { min: damage, max: damage }, random }))
+    this.bullets = new ProjectilePool(() => new Bullet({ view, damage: { min: damage, max: damage }, random, onHit: onBulletHit }))
   }
 
   get forward() {

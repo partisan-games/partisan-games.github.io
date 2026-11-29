@@ -12,7 +12,7 @@ import optionalEffect from '/core/io/optionalEffect.js'
 import Character from '/core/gameplay/bodies/characters/Character.js'
 import Parachutist from '/core/gameplay/bodies/characters/Parachutist.js'
 import Transport from '/core/gameplay/bodies/aircraft/Transport.js'
-import Firearm, { firearms } from '/core/gameplay/Firearm.js'
+import Firearm, { firearmOf } from '/core/gameplay/Firearm.js'
 import TriggerKeys from '/core/gameplay/controllers/TriggerKeys.js'
 import fightingPlace from './fightingPlace.js'
 import landedSoldier from './landing.js'
@@ -81,6 +81,14 @@ const fireRange = 50
 const eyeHeight = 1.5
 const strikeHeight = .82
 const comradeInset = yard.inside + .75
+/**
+ * A partisan's gun by its `weaponStatistics` key, at its real rate, magazine and range in the yard's true metres (300
+ * where the table has no range); the damage of a hit is the level's, a rifle's heavier than one round of an automatic.
+ */
+const drvarGun = key => {
+  const gun = firearmOf(key, { reach: 300 })
+  return { ...gun, damage: gun.automatic ? [40, 60] : [80, 120] }
+}
 
 /** A house or the church as a box a shot can strike, from the ground it covers and its `height`. */
 const blockOf = ({ min, max, height, base = 0 }) => ({ x: (min.x + max.x) / 2, y: base + height / 2, z: (min.z + max.z) / 2,
@@ -217,7 +225,7 @@ export default class DrvarScene extends Scene3D {
       groundAt, isBlocked, obstacleAt: this.obstacleAt, bounds: { min: { x: -inside.x, z: -inside.z }, max: inside } })
     const layout = inputLayouts.firstPerson
     const input = new Input({ ...layout, ...layout.buttonDict && { buttonDict: { ...layout.buttonDict, special: icons.sneak } } })
-    this.trigger = new TriggerKeys(this.player, input, new Firearm(firearms.rifle))
+    this.trigger = new TriggerKeys(this.player, input, new Firearm(drvarGun(resistanceFighter.firearm)))
     this.weaponView = new WeaponView(this.player, () => this.trigger.firearm, {
       rifle: resistanceFighter.twoHandedWeapon, machineGun: sovietPartisan.twoHandedWeapon,
     })
@@ -233,7 +241,7 @@ export default class DrvarScene extends Scene3D {
    * A comrade at his post.
    */
   placeComrade(post, { figure, look }) {
-    const gun = figure === sovietPartisan ? firearms.machineGun : firearms.rifle
+    const gun = drvarGun(figure.firearm)
     const { reach, damage } = gun
     const mesh = loadedModel(figure.model)
     const body = makeCharacterBody(mesh, figure.animDict, figure.body, { ...postAt(post, comradeInset), yaw: post.yaw, walks: false,
@@ -537,7 +545,7 @@ export default class DrvarScene extends Scene3D {
   takeMachineGun() {
     const [gunner] = this.comrades
     if (!gunner.dead || this.trigger.firearm.automatic) return
-    this.trigger.equip(new Firearm(firearms.machineGun))
+    this.trigger.equip(new Firearm(drvarGun(sovietPartisan.firearm)))
     this.ui.showMessage(messages.machineGun)
   }
 

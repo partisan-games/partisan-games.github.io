@@ -1,7 +1,7 @@
 import { modelStatistics } from './modelStatistics.js'
 
 /**
- * How each model moves and fights, the values agreed for the games from docs/STATISTIKE.md, shared by its 2D and 3D
+ * How each model moves and fights, the values agreed for the games from the real ones in modelStatistics, shared by its 2D and 3D
  * views. Speed and firepower are shares of the plain body of its kind, health the hits it takes, or for a tank, its armour as the damage it takes; a model not listed
  * moves and fights as the plain one.
  */

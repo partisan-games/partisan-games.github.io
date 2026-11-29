@@ -1,3 +1,4 @@
+import { gameTitles } from '/games.js'
 import Stage3D from '../Stage3D.js'
 import Body from '/core/gameplay/bodies/Body.js'
 import Parachutist, * as parachutistModule from '/core/gameplay/bodies/characters/Parachutist.js'
@@ -10,7 +11,7 @@ import { loadPixelArt } from '/core3d/assets/pixelArt.js'
 import { requestModels } from '/core3d/assets/models.js'
 import Ju52, * as ju52Module from '/core3d/actor/aircraft/Ju52.js'
 
-const game = 'Raid on Drvar (u izradi)'
+const game = gameTitles('drvar')
 
 /** Metres above the floor a paratrooper starts from, high enough to watch him sink for a few seconds. */
 const dropHeight = 25
@@ -33,7 +34,7 @@ function drill(stage, soldier) {
 
 export const soldiers = [
   {
-    id: 'nemacki-padobranac', art: parachutistArt, catalogGroup: ['Vojnici', 'Nemci'], name: 'Padobranski mitraljezac', game, block: parachutistModule, stage: Stage3D, dimension: '2d',
+    id: 'nemacki-padobranac', art: parachutistArt, name: 'Padobranski mitraljezac', game, block: parachutistModule, stage: Stage3D, dimension: '2d',
     create: async stage => {
       const body = new Parachutist({ y: dropHeight, drift: { x: .6, z: 0 } })
       const [texture, collapseTexture, landingTexture] = await Promise.all([
@@ -44,7 +45,7 @@ export const soldiers = [
     },
   },
   {
-    id: 'nemacki-vojnik-spreda', art: coverSoldierArt, catalogGroup: ['Vojnici', 'Nemci'], name: 'Padobranski mitraljezac (brkovi)', game, block: frontSoldierModule, stage: Stage3D, dimension: '2d',
+    id: 'nemacki-vojnik-spreda', art: coverSoldierArt, name: 'Padobranski mitraljezac (brkovi)', game, block: frontSoldierModule, stage: Stage3D, dimension: '2d',
     artViews: coverSoldierViews, lookLabel: 'Pogled', looks: [
       { id: 'spreda', name: 'Spreda', value: 'front' },
       { id: 'bocno', name: 'Bočno', value: 'side' },

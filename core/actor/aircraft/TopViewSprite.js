@@ -15,6 +15,7 @@ export default class TopViewSprite extends BodySprite {
     super(body, src, { ...options, flammable: true })
     this.alpha = 1
     this.fallScale = 1
+    this.roundArt = options.roundArt
   }
 
   /** Its span across the view and its length down it; the picture points up the view, a quarter turn from yaw 0. */
@@ -27,7 +28,7 @@ export default class TopViewSprite extends BodySprite {
 
   /** Its rounds, made the first time each is seen. */
   syncRounds(pool) {
-    this.syncViews(pool.projectiles, round => new BulletSprite(round, this.projection))
+    this.syncViews(pool.projectiles, round => new BulletSprite(round, this.projection, this.roundArt))
   }
 
   update(dt) {
@@ -39,6 +40,7 @@ export default class TopViewSprite extends BodySprite {
 
   render(ctx) {
     if (!this.shown || !this.image.naturalWidth) return
+    if (this.burning && this.smoky) this.flame.render(true)
     ctx.save()
     ctx.globalAlpha *= this.alpha
     ctx.translate(this.x, this.y)
@@ -47,10 +49,10 @@ export default class TopViewSprite extends BodySprite {
     ctx.scale(this.scaleX * scale, this.scaleY * scale)
     ctx.shadowColor = 'rgba(0, 0, 0, 0.5)'
     ctx.shadowOffsetX = ctx.shadowOffsetY = shadowOffset * lift
-    ctx.drawImage(this.image, -this.width / 2, -this.height / 2, this.width, this.height)
+    ctx.drawImage(this.picture, -this.width / 2, -this.height / 2, this.width, this.height)
     ctx.shadowColor = 'transparent'
     this.drawOver(ctx)
     ctx.restore()
-    if (this.burning) this.flame.render(this.smoky)
+    if (this.burning && !this.smoky) this.flame.render(false)
   }
 }

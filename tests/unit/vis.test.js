@@ -43,6 +43,41 @@ function createScene(t, schedule) {
   return { scene, waves: scene.waves, play }
 }
 
+test('Vis rounds keep the dark player picture, distinguish the sides and disappear once out of flight', async t => {
+  loadImages(t, { 'game-ready/projektili/granata.webp': [32, 8] })
+  const { scene, waves } = createScene(t, [])
+  const enemy = waves.plane('fighter', () => ({ x: 400, y: 100 }))
+  const palettes = []
+  for (const [body, view] of [[scene.player, scene.playerView], [enemy.body, enemy.view]]) {
+    body.bullets.fire({ x: body.x, y: body.y, z: body.z }, 0, 0, 1)
+    view.update(0)
+    const round = [...view.projectileViews.values()][0]
+    await round.imageLoaded
+    round.update()
+    const marks = []
+    const ctx = { save() {}, restore() {}, translate() {}, rotate() {},
+      drawImage(image, x, y, width, height) {
+        marks.push({ image, color: this.filter, width, height })
+      }, fillRect(x, y, width, height) {
+        marks.push({ color: this.fillStyle, width, height })
+      } }
+    round.render(ctx, { x: 0, y: 0 })
+    assert.ok(marks.some(mark => mark.width > 0 && mark.height > 0), 'a flying round is drawn')
+    if (body === scene.player) {
+      assert.equal(marks.length, 1)
+      assert.equal(marks[0].image, round.image, 'the player uses the drawn bullet, not a rectangular tracer')
+      assert.ok(marks[0].color, 'the picture is darkened')
+    }
+    palettes.push(marks.map(mark => mark.color))
+    body.bullets.projectiles[0].setState('idle')
+    round.update()
+    marks.length = 0
+    round.render(ctx, { x: 0, y: 0 })
+    assert.equal(marks.length, 0, 'a retired pooled round leaves no phantom tracer')
+  }
+  assert.notDeepEqual(palettes[0], palettes[1], 'friendly and hostile fire can be told apart')
+})
+
 /** Where a plane is on the screen. */
 const onScreen = (scene, body) => scene.projection.point(body)
 
@@ -63,7 +98,9 @@ test('a wave comes at its time, and a shot down plane leaves the scene and the t
 })
 
 test('a plane that flies across the screen and out is gone', t => {
-  const { waves, play } = createScene(t, [{ at: 0, path: 'straight', x: .5 }, { at: 1, path: 'fromBelow', x: .3 }])
+  const { scene, waves, play } = createScene(t, [{ at: 0, path: 'straight', x: .5 }, { at: 1, path: 'fromBelow', x: .3 }])
+  // This checks retirement, so incoming fire must not end the session before the planes leave.
+  scene.player.shield = Infinity
   play(1.1)
   assert.equal(waves.enemies.length, 2)
   play(30)
@@ -272,6 +309,42 @@ test('the first two stages end at an airfield, where the plane lands, is service
 test('the plane flies above the clouds: the renderer draws it after them', t => {
   const { scene } = createScene(t, [])
   assert.ok(scene.oblaci.every(cloud => scene.playerView.position.z < cloud.position.z))
+})
+
+test('enemy rounds spark at the swept impact point, follow that part of the plane and leave no effect after a shielded hit', t => {
+  const { scene, waves } = createScene(t, [])
+  const enemy = waves.plane('fighter', () => ({ x: 400, y: 100 }))
+  const { player } = scene
+  const { impacts } = scene.playerView
+  const start = { x: player.x - 20, y: player.y, z: player.z }
+  const round = enemy.body.bullets.fire(start, 0, 0, 1000)
+  enemy.body.bullets.update(.05, [player])
+  assert.equal(player.hitsTaken, 1)
+  assert.equal(impacts.bursts.length, 1)
+  const offset = { ...impacts.bursts[0] }
+  assert.ok(offset.x < 0, 'the hit is on the incoming side, not at the aircraft center')
+  assert.equal(offset.z, 0)
+  const reused = enemy.body.bullets.fire({ x: player.x + 20, y: player.y, z: player.z }, 0, 0, 1)
+  assert.equal(reused, round)
+  assert.deepEqual(impacts.bursts[0], offset, 'reusing a bullet does not move its previous impact')
+  reused.setState('idle')
+  player.shield = 1
+  enemy.body.bullets.fire(start, 0, 0, 1000)
+  enemy.body.bullets.update(.05, [player])
+  assert.equal(impacts.bursts.length, 1)
+  player.x += 1
+  const marks = []
+  const ctx = { globalAlpha: 1, save() {}, restore() {}, fillRect(x, y) {
+    marks.push({ x, y })
+  } }
+  impacts.render(ctx)
+  const point = scene.projection.point({ x: player.x + offset.x, y: player.y, z: player.z })
+  const averageX = marks.reduce((sum, mark) => sum + mark.x, 0) / marks.length
+  assert.ok(Math.abs(averageX - point.x) < 1, 'sparks stay on the struck part while the plane moves')
+  impacts.update(1)
+  marks.length = 0
+  impacts.render(ctx)
+  assert.equal(marks.length, 0, 'the local burst ends')
 })
 
 test('an airfield never takes away bombs above a full load', t => {

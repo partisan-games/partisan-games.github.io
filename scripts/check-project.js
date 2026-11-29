@@ -2,7 +2,7 @@
 // and pages that reach a bare import, as `three`, without the import map that names it.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { dirname, join, relative, resolve, sep } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const sourceDirs = ['core', 'core3d', 'scenes', 'ui', 'pages']
@@ -100,6 +100,14 @@ for (const page of htmlPages) {
   const missing = new Set(modules.flatMap(module => [...reachedBare(module)]).filter(name => !names.includes(name)))
   for (const name of missing) report(join(root, page), 1, `imports "${name}" without an import map for it`)
 }
+
+// the home page's cabinets show the games of games.js, in its order and with its years, titles and subtitles
+const { games } = await import(pathToFileURL(join(root, 'games.js')).href)
+const cabinets = [...indexHtml.matchAll(/data-path="([^"]+)"[^>]*>\s*<h3><span class="arcade-year">([^<]*):<\/span>([^<]*)(?:<small class="arcade-subtitle">([^<]*)<\/small>)?<\/h3>/g)]
+  .map(([, path, year, title, subtitle]) => ({ path, year, title, subtitle }))
+const listed = Object.entries(games).map(([path, { year, title, subtitle }]) => ({ path, year, title, subtitle }))
+if (JSON.stringify(cabinets) !== JSON.stringify(listed))
+  report(join(root, 'index.html'), 1, 'its game cabinets differ from games.js; write the year, title and subtitle there and here alike')
 
 if (problems.length) {
   console.error(problems.join('\n'))

@@ -1,0 +1,70 @@
+{
+  "tool": "image_gen",
+  "date": "2026-11-29",
+  "source": "poses.png",
+  "reference": "idle-reference.png",
+  "baseAtlas": "assets/images/game-ready/vojnici/bombas-2-sprites.webp",
+  "output": "assets/images/game-ready/vojnici/bombas-2-hit.webp",
+  "prompt": "Draw FOUR additional restrained HIT-REACTION frames of EXACTLY the existing adult partisan grenadier with rifle in the reference. Extend this accepted game sprite, do not redesign him. Preserve the same recognizable clean-shaven young face, short dark hair, grey partisan side cap and small red star, grey collared shirt with dark straps, olive trousers, belt pouches and black boots. Same detailed but restrained pixel-art rendering, natural adult proportions, small head, sharp small color clusters and quiet plain fabric shading. His grenade stays in the extended hand on screen LEFT; his long wooden-stock rifle stays angled upward in the hand on screen RIGHT. Facing and torso angle remain the reference's side/right-facing three-quarter view. EXACTLY ONE ROW, FOUR equal square cells, generous transparent margins, same body and head scale, fixed foot baseline. Frame1 brief small shoulder flinch with feet planted; frame2 leans back slightly and braces his knees but keeps both weapons securely held; frame3 begins to straighten; frame4 settles close to his original ready stance. The entire figure, gun barrel and grenade must fit inside every cell. Minimal readable hit reaction rather than dramatic head tilt, throwing, firing, dancing or falling. No blood, wounds, death, projectiles, muzzleflash, sparks, smoke, ground, shadow, labels, grid, outlines around cells or extra people. Genuine transparent alpha background. Output only the FOUR NEW whole-body poses, preserving the style and exact individual from the reference.",
+  "status": "prepared-for-owner-review",
+  "geometry": {
+    "width": 256,
+    "height": 256,
+    "gutter": 4,
+    "anchor": {
+      "x": 128,
+      "y": 128
+    },
+    "bounds": [
+      45.5,
+      38,
+      210.5,
+      218
+    ],
+    "standingPixels": 180
+  },
+  "clip": {
+    "hit": {
+      "row": 0,
+      "ms": [
+        70,
+        80,
+        80,
+        90
+      ]
+    }
+  },
+  "placements": [
+    [
+      63,
+      33,
+      208,
+      213
+    ],
+    [
+      59,
+      38,
+      204,
+      213
+    ],
+    [
+      59,
+      35,
+      204,
+      213
+    ],
+    [
+      59,
+      33,
+      206,
+      213
+    ]
+  ],
+  "scale": 0.36363636363636365,
+  "sha256": {
+    "poses.png": "1fb3c5b58e49471fb31ea9566b5b577ad7b77d1847ead23f58100801577ad1c8",
+    "idle-reference.png": "49f8270408f1654a3679c2060a74636ddb2757ff186972135013623da6c75cf8",
+    "assets/images/game-ready/vojnici/bombas-2-sprites.webp": "faf3a67f24987346116bc39f385aee02c5134d9ee29330e1114ead085868207e",
+    "assets/images/game-ready/vojnici/bombas-2-hit.webp": "8e743f5405a4881b33e9dafda44d00933fb3e3592af41c2f43aa7c27566567f9"
+  }
+}

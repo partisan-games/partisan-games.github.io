@@ -1,3 +1,4 @@
+import { gameTitles } from '/games.js'
 import SideSoldier, * as sideSoldierModule from '/core/gameplay/bodies/soldiers/SideSoldier.js'
 import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
 import { grenadierArt, grenadier2Art } from '/core/actor/soldiers/grenadierArt.js'
@@ -10,7 +11,7 @@ import GrenadierKeys from '/core/gameplay/controllers/GrenadierKeys.js'
 
 /** Bunker is seen from above at 40 px a metre. */
 const pxPerMeter = scales.top
-const game = 'Bunker'
+const game = gameTitles('bunker')
 const views = stage => {
   fromAbove(stage)
   return { projection: topProjection({ pxPerMeter }), camera: stage }
@@ -31,8 +32,6 @@ const grenadier = art => (stage, way = 1) => {
 }
 
 export const soldiers = [
-  { id: 'bombas', art: grenadierArt, name: 'Bombaš (automat)', game, pxPerMeter, way: 1, block: sideSoldierModule, create: grenadier(grenadierArt),
-    catalogGroup: ['Vojnici', 'Partizani'] },
-  { id: 'bombas-2', art: grenadier2Art, name: 'Bombaš (puška)', game, pxPerMeter, way: 1, block: sideSoldierModule, create: grenadier(grenadier2Art),
-    catalogGroup: ['Vojnici', 'Partizani'] },
+  { id: 'bombas', art: grenadierArt, name: 'Bombaš (automat)', game, pxPerMeter, way: 1, block: sideSoldierModule, create: grenadier(grenadierArt) },
+  { id: 'bombas-2', art: grenadier2Art, name: 'Bombaš (puška)', game, pxPerMeter, way: 1, block: sideSoldierModule, create: grenadier(grenadier2Art) },
 ]

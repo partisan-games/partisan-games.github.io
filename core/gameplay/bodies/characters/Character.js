@@ -57,6 +57,10 @@ const states = {
  * Given `crouch` (`true` or its own measures), it can crouch: it has `crouched`, and its height follows it, or its
  * `crouchProgress` from 0 standing to 1 crouched while a posture change plays.
  *
+ * Given a `gun`, a kind of `firearmOf`, its blows are shots no faster than the gun allows: after a shot it attacks
+ * again only once its gun is ready, an automatic fires again each `repeat` seconds while its swing lasts, and an empty
+ * magazine takes the gun's `reload` seconds to fill; rounds never run out.
+ *
  * The scene answers its questions about the world: `groundAt(x, z, y)` is the height of the ground under height `y`,
  * so what floats over its head is not its ground, `isBlocked(from,
  * direction, distance)` whether it can step that way and `obstacleAt(from, direction, reach)` how far a blow goes
@@ -69,7 +73,7 @@ export default class Character extends Body {
     guarded = false, walks = true, altitude = 0, levelFlight = false, lift = character.lift, aimable = false,
     pitchRange = { min: -Math.PI / 10, max: Math.PI / 8 }, actions = { attack: character.swing }, targets = [],
     groundAt: ground = () => 0, isBlocked = () => false, resolveWallStep = null, obstacleAt = () => Infinity, bounds = null, random = Math.random,
-    size = { length: .5, height: 1.8, width: .5 }, crouch = null, ...rest
+    size = { length: .5, height: 1.8, width: .5 }, crouch = null, gun = null, ...rest
   } = {}) {
     super({ size, ...rest, states })
     Object.assign(this, { speed, run, reach, damage, jumping, maxLift, turnWhileAttack, strikeHeight, strikeAhead, solid, guarded, walks, lift, pitchRange,
@@ -79,6 +83,7 @@ export default class Character extends Body {
     this.altitude = altitude
     this.levelFlight = levelFlight
     this.area = { kinds: [], reach: 3, damage: [89, 135], ...area }
+    this.arm(gun)
     this.steering = { ahead: 0, side: 0, turn: 0, running: false }
     this.aimable = aimable
     this.aiming = false
@@ -184,9 +189,10 @@ export default class Character extends Body {
     this.vy = Math.min(character.fallSpeed, this.vy + this.lift * dt)
   }
 
-  /** Swings `kind` unless it is already swinging, reeling or dead. */
+  /** Swings `kind` unless it is already swinging, reeling or dead, or its gun is not ready for a blow. */
   attack(kind = 'attack') {
     if (this.dead || this.hurt > 0 || this.swing || !this.acts.includes(kind) || kind === 'jump' || kind === 'aim') return
+    if (this.gun?.wait > 0 && blows.includes(kind)) return
     this.swing = this.newSwing(kind)
     super.setState('attack')
   }
@@ -239,6 +245,8 @@ export default class Character extends Body {
     if (!swing) return this.setState(this.moving ? 'move' : 'idle')
     swing.time += dt
     if (!swing.landed && swing.time >= swing.length / 2) this.land()
+    // an automatic's burst goes on at its rate while the swing lasts
+    else if (swing.landed && this.gun?.automatic && this.gun.wait <= 0 && blows.includes(swing.kind)) this.land()
     if (swing.time >= swing.length) {
       this.swing = null
       this.setState(this.moving ? 'move' : 'idle')
@@ -249,6 +257,7 @@ export default class Character extends Body {
   land(swing = this.swing) {
     swing.landed = true
     this.shotsFired++
+    if (this.gun && blows.includes(swing.kind)) this.loadNext()
     if (this.area.kinds.includes(swing.kind)) return this.landAround()
     const from = this.eye
     const direction = this.aim
@@ -265,6 +274,18 @@ export default class Character extends Body {
     this.strike = { from, to: { x: from.x + direction.x * length, y: from.y + direction.y * length,
       z: from.z + direction.z * length }, target }
     target?.takeHit(damageAt({ distance, reach: this.reach, range: this.damage, roll: this.roll }), this)
+  }
+
+  /** Takes up a `gun` of `firearmOf` loaded and ready, or none for blows of its own; `gun` is its kind and state. */
+  arm(gun) {
+    this.gun = gun && { ...gun, rounds: gun.magazine, wait: 0 }
+  }
+
+  /** After a shot its gun waits for the next round, or fills its emptied magazine. */
+  loadNext() {
+    const { gun } = this
+    gun.wait = Math.min(0, gun.wait) + (--gun.rounds > 0 ? gun.repeat : gun.reload)
+    if (gun.rounds === 0) gun.rounds = gun.magazine
   }
 
   /** The blow lands on every living target within the reach of its area blow around it. */
@@ -329,6 +350,8 @@ export default class Character extends Body {
     if (this.crouch) this.followPosture(dt)
     this.hurt = Math.max(0, this.hurt - dt)
     this.leap = Math.max(0, this.leap - dt)
+    // a shot late by part of a frame carries over to the next, never more
+    if (this.gun) this.gun.wait = Math.max(this.gun.wait - dt, -dt)
     this.steerTurn(dt)
     const free = this.alive && this.hurt === 0
     const target = free ? this.steered : { x: 0, z: 0 }

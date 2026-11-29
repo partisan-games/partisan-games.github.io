@@ -238,8 +238,9 @@ test('a gun sounds only its real shots, its crew loads once, and the skirmisher 
   crew.setState('attack')
   crewView.update(0)
   assert.equal(crewView.loadSound.playing, false)
-  rifle.update(2.9)
-  rifleView.update(2.9)
+  const { interval } = sideSoldiers.skirmisher.weapon
+  rifle.update(interval - .1)
+  rifleView.update(interval - .1)
   assert.equal(rifleView.shotSound.playback.voices.size, 0)
   rifle.update(.1)
   rifleView.update(.1)

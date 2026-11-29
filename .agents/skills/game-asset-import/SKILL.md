@@ -35,7 +35,7 @@ Prikaz uporedi sa odgovarajućom uniformom i činom, bez korišćenja visokog of
 
 Vozilo ili avion dobija stvarne podatke i svoje vrednosti igre ([obavezan korak](../../../docs/ART.md#obavezna-integracija)):
 
-- masu, najveću brzinu i naoružanje iz izvora, u [STATISTIKE](../../../docs/STATISTIKE.md) i [modelStatistics](../../../core/gameplay/modelStatistics.js);
+- masu, najveću brzinu i naoružanje iz izvora, sa `source` i `note`, u [modelStatistics](../../../core/gameplay/modelStatistics.js), koji prikazuje [stranica statistika](../../../pages/statistike.html); pravila su u [STATISTIKE](../../../docs/STATISTIKE.md);
 - brzinu, izdržljivost, vatrenu moć i bombe izvedene iz tih podataka, u [modelPerformance](../../../core/gameplay/modelPerformance.js), da se modeli razlikuju u igri.
 
 Vrednost koje nema u izvoru se izostavlja, ne izmišlja.

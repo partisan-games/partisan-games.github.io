@@ -1,3 +1,4 @@
+import { selectedUniform } from './uniformStats.js'
 import Stage2D from './Stage2D.js'
 import scales from './scales.js'
 
@@ -41,14 +42,17 @@ export function groupOf(kind, story) {
   return story.view && dimensionOf(story) === '2d' ? [...group, views[story.view]] : group
 }
 
+/** The faction of each army a uniform names, which the catalogue groups soldiers by. */
+const factions = { Partizani: 'Partizani', Četnici: 'Četnici', 'Italijanska vojska': 'Italijani', 'Nemačka kopnena vojska': 'Nemci',
+  'Nemačka vojska': 'Nemci', SS: 'Nemci', 'Waffen-SS': 'Nemci' }
+
+/** A soldier sits in the faction of the army his uniform names; one with no such uniform says his own `catalogGroup`. */
 function armyGroupOf(kind, story) {
   if (story.catalogGroup) return story.catalogGroup
   if (kind.id === 'drugi-svetski-rat-3d' || kind.id === 'vojnici') {
-    const name = normalize(story.name)
-    const army = /italij|italian/.test(name) ? 'Italijani' : /nemac|nemack|nacist|ss vojnik/.test(name) ? 'Nemci'
-      : /sovjets/.test(name) ? 'Sovjeti' : /partizan|pokreta otpora/.test(name) ? 'Partizani' : /cetni/.test(name) ? 'Četnici' : null
+    const army = factions[selectedUniform(story, story.looks?.[0])?.army]
     // every soldier belongs to a known army (owner, 2026-11-29)
-    if (!army) throw new Error(`The soldier ${story.id} has no army: give it a catalogGroup`)
+    if (!army) throw new Error(`The soldier ${story.id} has no army: give it a uniform of one or a catalogGroup`)
     return ['Vojnici', army]
   }
   return [{ 'letelice-3d': 'Letelice', 'artiljerija-3d': 'Artiljerija' }[kind.id] ?? kind.title]

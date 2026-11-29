@@ -19,6 +19,7 @@ function scene(art = grenadierArt) {
   const body = new SideSoldier({ kind: sideSoldiers.grenadier, x: 2.5, z: 3 })
   const view = new SideSoldierSprite(body, { projection: topProjection({ pxPerMeter: 40 }), art, z: -1 })
   loadAtlas(view.sheets[0], 2112, 792)
+  for (const sheet of view.sheets.slice(1)) loadAtlas(sheet, 1056, 264)
   loadAtlas(view.blood, 512, 64)
   loadAtlas(view.blood.stain, 96, 48)
   const world = new World()
@@ -97,7 +98,8 @@ test('the detailed grenadier draws all 24 padded poses from one real atlas at th
 })
 
 test('a nonlethal hit keeps the actual grenade pose before and after release, both directions', t => {
-  for (const art of [grenadierArt, grenadier2Art]) for (const facing of [-1, 1]) for (const time of [null, .2, .5]) {
+  for (const art of [grenadierArt, grenadier2Art]) for (const facing of [-1, 1]) for (const time of [grenadeThrow.release * .8,
+    (grenadeThrow.release + grenadeThrow.duration) / 2]) {
     const { body, view, world } = scene(art)
     t.after(() => world.end())
     body.face(facing)
@@ -113,6 +115,36 @@ test('a nonlethal hit keeps the actual grenade pose before and after release, bo
     assert.deepEqual(drawnCell(view), expected, 'the hit draws the real idle/throw pose, including its equipment')
     assert.equal(body.grenade.active, flying)
     assert.equal(view.hitReaction, undefined, 'the replacement atlas with the missing grenade is not loaded')
+  }
+})
+
+test('both grenadiers flinch through their own drawn poses, recover, and let death interrupt the hit', t => {
+  for (const art of [grenadierArt, grenadier2Art]) {
+    const { body, view, world } = scene(art)
+    t.after(() => world.end())
+    const position = [body.x, body.y, body.z]
+    body.takeHit(.1)
+    world.update(0)
+    const columns = []
+    for (const dt of [0, .075, .08, .08]) {
+      world.update(dt)
+      assert.equal(view.animation.name, 'hit')
+      assert.deepEqual([body.x, body.y, body.z], position)
+      const [image, x] = drawnCell(view)
+      assert.equal(image, view.sheets[1].image)
+      columns.push(x)
+    }
+    assert.deepEqual(columns, [4, 268, 532, 796])
+    world.update(.1)
+    assert.equal(view.animation.name, 'idle')
+    assert.equal(drawnCell(view)[0], view.sheets[0].image)
+    body.takeHit(.1)
+    world.update(0)
+    assert.equal(view.animation.name, 'hit')
+    body.takeHit(1)
+    world.update(0)
+    assert.equal(view.animation.name, 'dead')
+    assert.equal(drawnCell(view)[0], view.sheets[0].image)
   }
 })
 

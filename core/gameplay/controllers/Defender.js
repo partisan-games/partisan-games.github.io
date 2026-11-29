@@ -1,5 +1,7 @@
-/** The seconds between a defender's shots, at least and at most, and how far off his aim may be, in radians each way. */
-export const defender = { pause: [2, 4], spread: .02 }
+import { aimError } from '../Firearm.js'
+
+/** The seconds between a defender's shots, at least and at most; his aim is off by a soldier's `aimError`. */
+export const defender = { pause: [2, 4] }
 
 /**
  * Holds a position: now and then the body fires at one of the living `enemies` it can hit, an array the scene keeps,
@@ -7,8 +9,8 @@ export const defender = { pause: [2, 4], spread: .02 }
  * unless it is not `exposed`, as one behind cover. The body has `eye`, `yaw`, `pitch` and `attack()`.
  */
 export default class Defender {
-  constructor(body, { enemies, pause = defender.pause, spread = defender.spread, random = Math.random }) {
-    Object.assign(this, { body, enemies, pause, spread, random })
+  constructor(body, { enemies, pause = defender.pause, random = Math.random }) {
+    Object.assign(this, { body, enemies, pause, random })
     this.wait = this.nextPause()
   }
 
@@ -27,7 +29,8 @@ export default class Defender {
     const target = targets[Math.floor(this.random() * targets.length)]
     const { eye } = body
     const dx = target.x - eye.x, dy = target.y - eye.y, dz = target.z - eye.z
-    const off = () => (this.random() * 2 - 1) * this.spread
+    const error = aimError(Math.hypot(dx, dy, dz))
+    const off = () => (this.random() * 2 - 1) * error
     body.yaw = Math.atan2(-dz, dx) + off()
     body.pitch = Math.atan2(dy, Math.hypot(dx, dz)) + off()
     body.attack()

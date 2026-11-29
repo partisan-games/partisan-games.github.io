@@ -7,11 +7,10 @@ Trajni spisak otvorenih poslova i ideja; završene stavke se uklanjaju, ovaj dok
 | # | ID | Posao | Ko | Status |
 |---|---|---|---|---|
 | | **[Igre i ideje](#igre)** | | | |
-| 1 | [KT-01](#kt-01) | 2D vojnici zajednički za sve igre istog pogleda | Claude | 📋 TODO |
-| 2 | [OR-01](#or-01) | Istorijsko naoružanje pešadije u katalogu i igri | Claude | 🔄 In progress |
-| 3 | [IG-34](#ig-34) | Napraviti vernu scenu i igru opsade Kraljeva po dogovorenom scenariju | Vlasnik, Claude, Codex | 🔄 In progress |
-| 4 | [IG-35](#ig-35) | Otkriti igre na telefonu i Tenkići za dvojicu na jednom telefonu | Claude, vlasnik | 📋 TODO |
-| 5 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
+| 1 | [IG-34](#ig-34) | Napraviti vernu scenu i igru opsade Kraljeva po dogovorenom scenariju | Vlasnik, Claude, Codex | 🔄 In progress |
+| 2 | [IG-35](#ig-35) | Otkriti igre na telefonu i Tenkići za dvojicu na jednom telefonu | Claude, vlasnik | 📋 TODO |
+| 3 | [AR-02](#ar-02) | Nacrtati standardna stanja koja nedostaju 2D akterima | Codex | 📋 TODO |
+| 4 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
 
 
 ## Održavanje plana
@@ -29,23 +28,21 @@ Okvir, logika i izvori su u [KONTEKST](KONTEKST.md#demolish-barricades), a izgle
 - [ ] Codex: doraditi [sud na trgu](../scenes/3d-tank/kraljevo.js), naspram ulaza ulice: ukloniti italijanski natpis pozorišta i uskladiti zgradu sa međuratnom Srbijom (vlasnik, 2026-11-28).
 - [ ] Težinu proboja sa 16 branilaca izmeriti [botom](#tz-01), kad bot dođe na red.
 
-<a id="kt-01"></a>
-### KT-01 · 2D vojnici zajednički za sve igre istog pogleda
+<a id="ar-02"></a>
+### AR-02 · Standardna stanja 2D aktera
 
-Svaki 2D vojnik iz grupe pogleda u katalogu mora moći u svaku igru tog pogleda ([pravilo](KATALOG.md#2d-katalog-kao-bazen-predmeta)). Spreda je telo već zajedničko, [FrontSoldier](../core/gameplay/bodies/soldiers/FrontSoldier.js), a 2D prikaz takođe, [FrontSoldierSprite](../core/actor/soldiers/FrontSoldierSprite.js); Drvarov 3D prikaz `CoverSoldierSprite` bira klip istom funkcijom [frontAnimation](../core/actor/soldiers/frontAnimation.js). Bočno je telo takođe zajedničko, [SideSoldier](../core/gameplay/bodies/soldiers/SideSoldier.js), a 2D prikaz takođe, [SideSoldierSprite](../core/actor/soldiers/SideSoldierSprite.js), i za vojnike iz animacije The Germans Advance, koja ih i dalje crta po svom scenariju.
+Pregled 2D kataloga (2026-11-29) prema [standardnim stanjima](ARHITEKTURA.md#standardna-stanja-aktera): ovim akterima nedostaju nacrtani klipovi. Crteži idu po [pravilima arta](ART.md), bez improvizovanih oblika.
 
-- [ ] Oba pogleda (vlasnik, 2026-11-29): jedno telo sa istim stanjima i [standardnim imenima klipova](ARHITEKTURA.md#standardna-stanja-aktera); hod (`walk`) i trčanje (`run`) dele se između pogleda. Pogled bira postojeći borbeni atlas.
+Redosled je po prioritetu: prvo akteri kojima igrač upravlja.
 
-<a id="or-01"></a>
-### OR-01 · Istorijsko naoružanje pešadije
-
-Po uzoru na vozila ([modelStatistics](../core/gameplay/modelStatistics.js), [STATISTIKE](STATISTIKE.md)), svaki pešak nosi stvarno oružje sa istorijskim podacima, katalog ih prikazuje ispod zdravlja, a igra iz njih računa svoje brojeve (vlasnik, 2026-11-29). Prioritetni izvor naziva, kalibra i okvira je [Oružje NOB](references/ww2-yu/oruzje-nob/README.md); on nema brzinu paljbe ni domet. Tabela oružja je u [weaponStatistics](../core/gameplay/weaponStatistics.js), sa izvorima u [STATISTIKE](STATISTIKE.md#pešadijsko-naoružanje); novo oružje se dodaje tamo.
-
-- Oružje pešaka (vlasnik, 2026-11-29): 2D atlas ga nosi kao `firearm` pored `uniform`, 3D opis i izgled takođe, a izbor oružja u katalogu kao `firearm` na izboru. Gde crtež ili model nije jasan ili ne odgovara jedinici, dodeljeno je približno oružje te vojske i igra ga tretira kao takvo (italijanski MP 40 i MG 42 kao MAB 38 i Breda 30; SS mitraljezac i četnik sa šubarom u nivoima iz 1941. nose pravi model MG-34, a u kasnijim MG-42); oružje odgovara jedinici i periodu iz uniforme, a partizani mogu nositi svako oružje dostupno u Jugoslaviji u Drugom svetskom ratu.
-- [x] Imena pešaka po [pravilu kataloga](KATALOG.md#stavke-kataloga-i-varijante): rod i uloga iz oružja, a vidljiva osobina u zagradi kad se poklope; partizani i četnici bez roda nose samo ulogu.
-- [x] Katalog: naoružanje sa kalibrom, okvir, brzina paljbe i domet u sekciji Info ispod trake zdravlja, istoj za vojnike i vozila ([blockStats](../catalog/blockStats.js), [infoSection](../catalog/infoSection.js)); zdravlje je podatak iz igre, pa stoji uz traku.
-- [ ] Igra: razmak hitaca, okvir sa punjenjem, domet i brzina metka računaju se iz tabele umesto ručnih brojeva; postojeći model puške i puškomitraljeza ([Firearm](../core/gameplay/Firearm.js)) i puška bočnog vojnika postaju jedan model oružja. Razmeru za igru (domet i brzina metka u metrima scene) i težinu svake igre daje jedan faktor po igri, a ne izmišljen broj po vojniku.
-- [ ] Promene koje igrač oseti u nivoima (brža ili sporija paljba, punjenje) proveriti igranjem pre komita.
+- [ ] Proveriti [partizanski čamac](../pages/catalog.html#brodovi/partizanski-camac), igrača u Čamcu, koji se crta posebnim kodom.
+- [ ] Neprijateljski avioni u Visu (lovci, Bf 110, He 111): oštećeno stanje, olupina i znak pogotka.
+- [ ] Bf 109 i Ju 87 iz Franja Kluza: oštećeno stanje.
+- [ ] Panzer III i T-34-85 iz Napada: `hit` i `dead`.
+- [ ] [Posada minobacača](../pages/catalog.html#vojnici/posada-minobacaca), partizanska i italijanska: nema atlas klipova.
+- [ ] Strelci iz Ustanka, partizanski i italijanski: samo klečeće poze, bez stojećeg `idle` i `attack`.
+- [ ] Fiat CR.42 i IMAM Ro.57: oštećeno stanje i olupina.
+- [ ] Proveriti ostale brodove, padobranca i Ju 52, koji se crtaju posebnim kodom.
 
 <a id="ig-35"></a>
 ### IG-35 · Igre na telefonu

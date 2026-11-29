@@ -1,3 +1,4 @@
+import { gameTitles } from '/games.js'
 import SideSoldier, * as sideSoldierModule from '/core/gameplay/bodies/soldiers/SideSoldier.js'
 import FrontSoldier, * as frontSoldierModule from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
 import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
@@ -35,13 +36,12 @@ const bothViews = (story, kind, artViews) => ({ ...story, art: artViews.side, ar
     : sideChetnik(kind, artViews.side))(stage, way),
 })
 
-const story = { catalogGroup: ['Vojnici', 'Četnici'], game: 'Katalog', block: sideSoldierModule, pxPerMeter: scales.side, way: 1 }
+const story = { game: 'Katalog', block: sideSoldierModule, pxPerMeter: scales.side, way: 1 }
 
 export const soldiers = [
   bothViews({ ...story, id: 'cetnik-jurisnik', name: 'Jurišnik' }, sideSoldiers.chetnikAssault, chetnikAssaultViews),
   bothViews({ ...story, id: 'cetnik-mitraljezac', name: 'Puškomitraljezac' }, sideSoldiers.chetnikGunner, chetnikGunnerViews),
-  { id: 'cetnik-strelac', art: chetnikRiflemanViews.front, artViews: chetnikRiflemanViews,
-    catalogGroup: ['Vojnici', 'Četnici'], name: 'Strelac (šajkača)', game: 'Neretva, Otpisani', pxPerMeter: scales.front, block: frontSoldierModule,
+  { id: 'cetnik-strelac', art: chetnikRiflemanViews.front, artViews: chetnikRiflemanViews, name: 'Strelac (šajkača)', game: gameTitles('neretva', 'otpisani'), pxPerMeter: scales.front, block: frontSoldierModule,
     lookLabel: 'Pogled', looks: [
       { id: 'spreda', name: 'Spreda', value: 'front', aliases: ['cetnik-u-rovu'] },
       { id: 'bocno', name: 'Bočno', value: 'side', block: sideSoldierModule, aliases: ['cetnik-strelac-bocno'] },

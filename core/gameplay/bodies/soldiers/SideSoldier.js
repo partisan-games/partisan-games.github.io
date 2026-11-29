@@ -5,13 +5,25 @@ import Bullet from '../projectiles/Bullet.js'
 import Grenade from '../projectiles/Grenade.js'
 import { stand } from '../ground.js'
 import geometry from '../../reinforcementGeometry.js'
+import { aimError, firearmOf } from '../../Firearm.js'
 
 /**
- * A rifle: the seconds between shots, the bullet speed in metres a second, the health one bullet takes, its reach in
- * metres, and how steep, in radians, a shot must be for the soldier to raise it to the sky. Measured from the earlier
- * pixel soldier at 30.8 px a metre.
+ * Metres of the side view to a real metre, for a gun's reach and its bullet: a rifle's 760 m/s round crosses the
+ * screen at 30 m/s and reaches about 20 m, as the soldiers were measured at 30.8 px a metre.
  */
-export const rifle = { interval: 2, speed: 29.21, damage: 3, reach: 19.5, steep: .6 }
+const sideScale = 30 / 760
+
+/**
+ * A soldier's gun by its `weaponStatistics` key, at its real rate (`interval` seconds between shots), magazine, reach
+ * and bullet speed in the side view, with the health one bullet takes in these games.
+ */
+export const sideGun = key => {
+  const { repeat, ...gun } = firearmOf(key, { scale: sideScale })
+  return { ...gun, firearm: key, interval: repeat, damage: 3 }
+}
+
+/** How steep, in radians, a shot must be for a soldier to raise his rifle to the sky. */
+const steep = .6
 
 /**
  * A grenade's throw: it lasts `duration` seconds and lets the grenade go at `release` from his hand; it flies `flight`
@@ -22,49 +34,50 @@ export const rifle = { interval: 2, speed: 29.21, damage: 3, reach: 19.5, steep:
 export const grenadeThrow = { duration: .5, release: .25, flight: .5, short: 2.5, ahead: 5, feet: .85, charge: .5,
   hand: { ahead: .375, up: 1.675 } }
 
-const lineRifle = name => ({ interval: 1.4, speed: 30, damage: 3, ahead: true, muzzle: { level: geometry[name] } })
-const partisanRifle = role => lineRifle('partisan-' + role)
+const lineRifle = (name, key) => ({ ...sideGun(key), ahead: true, muzzle: { level: geometry[name] } })
+const partisanRifle = (role, key = 'mauserM24') => lineRifle('partisan-' + role, key)
 
 /**
  * The numbers of each soldier seen from the side, which a game picks and may change: his hit box in metres, health,
  * walking pace in metres a second, the seconds he takes to kneel or rise (`kneel.rise`), kneeling at rest to fire
  * (`kneel.rests`) or walking crouched at `kneel.pace` of his pace, the seconds to reload after a shot
- * (`reloadTime`), whether he `works` with no weapon, and his `weapon`. A rifle fires bullets every `interval` seconds,
- * or only counts its shots (`bullets: false`), the first after a wait (`waits`); it can `turn` to aim, only `above`
+ * (`reloadTime`), whether he `works` with no weapon, and his `weapon`. A gun fires bullets every `interval` seconds
+ * and pauses `reload` seconds after its `magazine` (ammunition never runs out), or only counts its shots
+ * (`bullets: false`), the first after a wait (`waits`); it can `turn` to aim, only `above`
  * him or only `ahead`, stops him to fire unless he fires on the move (`onTheMove`), and fires from its `muzzle`, level
  * or raised, ahead of his middle and above it, at the `shots` a story offers. A grenade is thrown as `grenadeThrow`.
  */
 export const sideSoldiers = {
   skirmisher: { size: { length: 2.2, height: 2, width: .25 }, speed: 1, kneel: { rise: .6, rests: true },
-    weapon: { interval: 3, bullets: false, waits: true } },
+    weapon: { ...sideGun('mauserM24'), bullets: false, waits: true } },
   rifleman: { size: { length: 1.41, height: 1.83, width: .43 }, health: 10, speed: .97, reloadTime: 1.6,
-    weapon: { ...rifle, turns: true, above: true, staggered: true, muzzle: { up: { ahead: .26, above: 1.06 } },
+    weapon: { ...sideGun('kar98k'), steep, turns: true, above: true, staggered: true, muzzle: { up: { ahead: .26, above: 1.06 } },
       shots: { straight: { x: 13, y: 1.93 }, up: { x: 6.5, y: 13 } } } },
   courier: { size: { length: 2.21, height: 1.66, width: .43 }, health: 10, speed: .97,
-    weapon: { ...rifle, turns: true, above: true, staggered: true, muzzle: {
+    weapon: { ...sideGun('mauserM24'), steep, turns: true, above: true, staggered: true, muzzle: {
       level: { ahead: 0.9254022988505747, above: 0.1526436781609195 },
       up: { ahead: 0.6868965517241379, above: 0.9063218390804598 } },
     shots: { straight: { x: 13, y: 1.93 }, up: { x: 6.5, y: 13 } } } },
   runner: { size: { length: .7, height: 1.8, width: .55 }, speed: 8,
     weapon: { ...partisanRifle('runner'), onTheMove: true, shots: { straight: { x: 10, y: 0 } } } },
   lmg: { size: { length: .7, height: 1.8, width: .55 }, speed: 3,
-    weapon: { ...partisanRifle('lmg'), interval: .18, shots: { straight: { x: 10, y: 0 } } } },
+    weapon: { ...partisanRifle('lmg', 'zb26'), shots: { straight: { x: 10, y: 0 } } } },
   rear: { size: { length: .7, height: 1.8, width: .55 }, speed: 2,
     weapon: { ...partisanRifle('rear'), onTheMove: true, shots: { straight: { x: 10, y: 0 } } } },
   loader: { size: { length: .7, height: 1.8, width: .55 }, speed: 2, works: true },
   germanInfantry: { size: { length: .9, height: 1.8, width: .43 }, speed: 1.05, kneel: { rise: .175, pace: .5 },
-    weapon: { ...lineRifle('german-infantry'), shots: { straight: { x: 10, y: 0 } } } },
+    weapon: { ...lineRifle('german-infantry', 'kar98k'), shots: { straight: { x: 10, y: 0 } } } },
   germanPackInfantry: { size: { length: .9, height: 1.8, width: .43 }, speed: 1.05,
-    weapon: { ...lineRifle('german-pack-infantry'), shots: { straight: { x: 10, y: 0 } } } },
+    weapon: { ...lineRifle('german-pack-infantry', 'kar98k'), shots: { straight: { x: 10, y: 0 } } } },
   germanGunner: { size: { length: .9, height: 1.8, width: .43 }, speed: 1.05,
-    weapon: { ...lineRifle('german-gunner'), interval: .13, shots: { straight: { x: 10, y: 0 } } } },
+    weapon: { ...lineRifle('german-gunner', 'mp40'), shots: { straight: { x: 10, y: 0 } } } },
   germanOfficer: { size: { length: .9, height: 1.8, width: .43 }, speed: 1.05, works: true },
   chetnikRifleman: { size: { length: .9, height: 1.8, width: .43 }, speed: 1.4,
-    weapon: { ...lineRifle('chetnik-rifleman'), shots: { straight: { x: 10, y: 0 } } } },
+    weapon: { ...lineRifle('chetnik-rifleman', 'mauserM24'), shots: { straight: { x: 10, y: 0 } } } },
   chetnikAssault: { size: { length: .9, height: 1.8, width: .43 }, speed: 4,
-    weapon: { ...lineRifle('chetnik-assault'), onTheMove: true, shots: { straight: { x: 10, y: 0 } } } },
+    weapon: { ...lineRifle('chetnik-assault', 'mauserM24'), onTheMove: true, shots: { straight: { x: 10, y: 0 } } } },
   chetnikGunner: { size: { length: .9, height: 1.8, width: .43 }, speed: 1.2,
-    weapon: { ...lineRifle('chetnik-gunner'), interval: .11, shots: { straight: { x: 10, y: 0 } } } },
+    weapon: { ...lineRifle('chetnik-gunner', 'zb26'), shots: { straight: { x: 10, y: 0 } } } },
   // he walks as fast as the keys of Krupanj take him at most
   grenadier: { size: { length: 1.65, height: 1.8, width: 1.8 }, health: 1, speed: 5.26, weapon: { grenade: grenadeThrow } },
 }
@@ -134,12 +147,14 @@ function statesOf(kind, walks) {
   }
 }
 
-/** A rifle that fires bullets at the living ones of `targets`, or only counts its shots. */
+/** A gun that fires bullets at the living ones of `targets`, or only counts its shots, pausing to fill its magazine. */
 class Rifle {
   constructor(soldier, gun, { clock, targets, view, bulletLife, random }) {
     this.gun = gun
     this.targets = targets
+    this.random = random
     this.reload = new Cooldown({ seconds: gun.interval, clock: clock ?? soldier })
+    this.rounds = gun.magazine ?? Infinity
     // soldiers standing together do not fire together
     if (gun.staggered) this.reload.start(random() * gun.interval)
     this.bullets = gun.bullets === false ? null
@@ -160,9 +175,16 @@ class Rifle {
     if (this.bullets) {
       const from = soldier.muzzle, aim = soldier.aimPoint
       const pitch = aim ? Math.atan2(aim.y - from.y, Math.abs(aim.x - from.x)) : 0
-      this.bullets.fire(from, soldier.yaw, pitch, this.gun.speed)
+      // the farther the aim, the more a shot strays, as the real distance makes it
+      const error = aim ? aimError(Math.hypot(aim.x - from.x, aim.y - from.y) / sideScale) : 0
+      this.bullets.fire(from, soldier.yaw, pitch + (this.random() * 2 - 1) * error, this.gun.speed)
     }
-    this.reload.start()
+    // an empty magazine takes its time to fill, and he fires again from a full one
+    if (--this.rounds > 0) this.reload.start()
+    else {
+      this.rounds = this.gun.magazine
+      this.reload.start(this.gun.reload)
+    }
     return true
   }
 

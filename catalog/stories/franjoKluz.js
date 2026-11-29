@@ -1,3 +1,4 @@
+import { gameTitles } from '/games.js'
 import SideSoldier, * as sideSoldierModule from '/core/gameplay/bodies/soldiers/SideSoldier.js'
 import { playerControls } from '../playerControls.js'
 import { inputLayouts } from '/core/io/inputLayouts.js'
@@ -92,12 +93,12 @@ const flak = stage => {
   return put(stage, body, new FlakSprite(body, views(stage)))
 }
 
-const game = 'Franjo Kluz'
+const game = gameTitles('franjo-kluz')
 /** Franjo Kluz draws its world at 30.8 px a metre. */
 const pxPerMeter = scales.side
 
 export const soldiers = [
-  { id: 'strelac', art: kinds.soldier.art, catalogGroup: ['Vojnici', 'Nemci'], name: 'Pešadijski mitraljezac (kapa)', game, pxPerMeter, way: -1, block: sideSoldierModule, create: soldier('soldier') },
+  { id: 'strelac', art: kinds.soldier.art, name: 'Pešadijski mitraljezac (kapa)', game, pxPerMeter, way: -1, block: sideSoldierModule, create: soldier('soldier') },
 ]
 
 export const vehicles = [

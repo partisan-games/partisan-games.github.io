@@ -6,6 +6,8 @@ export const settings = {
   restTime: 4, // seconds the plane stands on an airfield on the way before it takes off
   engineVolume: .3, // of the game volume, a hum under the guns
   formationGap: 125, // px between planes in a formation, a little more than a fighter's width
+  // the energy an enemy round takes: about a third of a plane's, so it lasts some three hits, as it had three lives
+  enemyRoundDamage: 3.5,
   enemies: {
     fighter: {
       scale: .5, hits: 1, points: 100, speed: 190,

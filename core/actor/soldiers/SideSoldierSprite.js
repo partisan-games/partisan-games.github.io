@@ -160,7 +160,9 @@ export default class SideSoldierSprite extends BodySprite {
     if (body.dead) return this.fall
     // a hit shows only where it is drawn for the way he stands
     const hit = body.crouched ? 'crouchHit' : 'hit'
-    if (this.has(hit) && this.sinceHit < this.seconds(hit)) return { name: hit, time: this.sinceHit }
+    // Keep the held/empty hand in sync with the grenade's release during a throw.
+    const throwing = body.grenade && body.state === 'attack'
+    if (!throwing && this.has(hit) && this.sinceHit < this.seconds(hit)) return { name: hit, time: this.sinceHit }
     if (body.state === 'work') return { name: 'work', time: this.elapsed }
     if (body.state === 'standUp') return this.rising(body.stateTime)
     if (body.state === 'kneel') return this.kneeling(body.stateTime)

@@ -1,3 +1,4 @@
+import { gameTitles } from '/games.js'
 import { Group } from 'three'
 import Stage3D from '../Stage3D.js'
 import Dummy from '../Dummy.js'
@@ -130,19 +131,19 @@ const gunTower = async stage => {
 }
 
 export const aircraft = [
-  { id: 'bombarder-3d', aliases: ['ratni-avion-3d/bombarder'], name: 'Avro Lancaster', game: 'Operation Ratweek', block: warplaneModule,
+  { id: 'bombarder-3d', aliases: ['ratni-avion-3d/bombarder'], name: 'Avro Lancaster', game: gameTitles('ratweek'), block: warplaneModule,
     stage: Stage3D, looks: [{ id: 'pixel-art', name: 'Pixel art', value: true }, { id: 'original', name: 'Osnovna' }],
     create: bomber(bomberModule, lancasterLooks) },
-  { id: 'bombarder-b-17-3d', name: 'B-17 Fortress', game: 'Operation Ratweek', block: warplaneModule, stage: Stage3D,
+  { id: 'bombarder-b-17-3d', name: 'B-17 Fortress', game: gameTitles('ratweek'), block: warplaneModule, stage: Stage3D,
     create: bomber(flyingFortressModule) },
-  { id: 'bombarder-b-24-3d', name: 'B-24 Liberator', game: 'Operation Ratweek', block: warplaneModule, stage: Stage3D,
+  { id: 'bombarder-b-24-3d', name: 'B-24 Liberator', game: gameTitles('ratweek'), block: warplaneModule, stage: Stage3D,
     looks: [{ id: 'original', name: 'Osnovna' }, { id: 'pixel-art', name: 'Pixel art', value: true }],
     create: bomber(liberatorModule, liberatorLooks) },
-  { id: 'bombarder-b-25-3d', name: 'B-25 Mitchell', game: 'Operation Ratweek', block: warplaneModule, stage: Stage3D,
+  { id: 'bombarder-b-25-3d', name: 'B-25 Mitchell', game: gameTitles('ratweek'), block: warplaneModule, stage: Stage3D,
     looks: [{ id: 'pixel-art', name: 'Pixel art', value: true }, { id: 'original', name: 'Osnovna' }],
     create: bomber(mitchellModule, mitchellLooks) },
   { id: 'lovac-bf-109-3d', aliases: ['mesersmit-3d', 'ratni-avion-3d', 'ratni-avion-3d/mesersmit'], name: 'Bf 109',
-    game: 'Operation Ratweek', block: interceptorModule, stage: Stage3D,
+    game: gameTitles('ratweek'), block: interceptorModule, stage: Stage3D,
     create: fighter(messerschmittModule) },
   { id: 'lovac-spitfire-3d', name: 'Spitfire', game: 'Zajednička biblioteka', block: interceptorModule,
     stage: Stage3D, create: fighter(spitfireModule) },
@@ -186,11 +187,11 @@ const germanGun = async stage => {
 }
 
 export const artillery = [
-  { id: 'poljski-top-3d', name: 'Poljski top', game: 'Battle for Jablanica', block: cannonModule, stage: Stage3D,
+  { id: 'poljski-top-3d', name: 'Poljski top', game: gameTitles('cannon'), block: cannonModule, stage: Stage3D,
     create: fieldGun },
-  { id: 'nemacki-top-kraljevo', name: 'Nemački top', game: 'Siege of Kraljevo', block: enemyGunModule, stage: Stage3D,
+  { id: 'nemacki-top-kraljevo', name: 'Nemački top', game: gameTitles('3d-tank'), block: enemyGunModule, stage: Stage3D,
     create: germanGun },
-  { id: 'minobacac-81-3d', name: 'Italijanski minobacač', game: 'Battle for Jablanica (proba posade)',
+  { id: 'minobacac-81-3d', name: 'Italijanski minobacač', game: gameTitles('cannon'),
     block: mortarModule, stage: Stage3D, create: async stage => {
       await requestModels(mortarModule.models, { parallelAnimations: true })
       const block = new mortarModule.default()
@@ -201,6 +202,6 @@ export const artillery = [
 ]
 
 export const towers = [
-  { id: 'kula-3d', name: 'Topovska kula', game: 'Operation Ratweek, FPS Airport', block: towerModule, stage: Stage3D, create: gunTower,
+  { id: 'kula-3d', name: 'Topovska kula', game: gameTitles('ratweek', 'fps-airport'), block: towerModule, stage: Stage3D, create: gunTower,
     catalogGroup: ['Scenografija', 'Zgrade'] },
 ]

@@ -4,7 +4,7 @@ import GameObject2D from '/core/actor/GameObject2D.js'
 export default class PokretnaPozadina extends GameObject2D {
 
   constructor(speed = 10, width = window.innerWidth, height = window.innerHeight) {
-    super('textures/okean.gif', { width, z: 2 })
+    super('background/vis-ocean-redraw.webp', { width, z: 2 })
     this.screen = { width, height }
     this.dx = 0
     this.dy = speed

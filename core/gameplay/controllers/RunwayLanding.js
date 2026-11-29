@@ -7,7 +7,8 @@ export const landing = { approach: 15, touchdown: 10, climb: 5, liftRate: .7 }
 
 /**
  * Lands a plane seen from above on a runway that runs up the view (towards a smaller z), lets it stand and takes it off
- * again: it flies to `runway.start` ({ x, z }), sinks as it rolls up to `runway.stop` and stands there, calling
+ * again: it flies to `runway.start` ({ x, z }), or, already over the runway's near half, across onto it where it is,
+ * never back, sinks as it rolls up to `runway.stop` and stands there, calling
  * `onLanded()`; after `rest` seconds it calls `onRested()` and climbs away up the runway, calling `onAirborne()` once
  * it flies at its height again. The body has `x`, `z`, `vx`, `vz` and `lift`, from 1 at its height to 0 on the ground.
  */
@@ -15,6 +16,7 @@ export default class RunwayLanding {
   constructor(body, { runway, rest, onLanded = () => {}, onRested = () => {}, onAirborne = () => {}, distanceScale = 1 }) {
     Object.assign(this, { body, runway, rest, onLanded, onRested, onAirborne, distanceScale })
     this.phase = 'approach'
+    this.touchdown = null
     this.rested = 0
     this.speed = 0
   }
@@ -31,10 +33,13 @@ export default class RunwayLanding {
   update(dt) {
     const { body, runway } = this
     body.vx = body.vz = 0
-    if (this.phase === 'approach' && this.flyTo(runway.start, landing.approach, dt)) this.phase = 'roll'
+    // where it is when the landing begins: past the near end it touches down on the way, at most half up the runway
+    const middle = (runway.start.z + runway.stop.z) / 2
+    this.touchdown ??= { x: runway.start.x, z: Math.min(runway.start.z, Math.max(middle, body.z)) }
+    if (this.phase === 'approach' && this.flyTo(this.touchdown, landing.approach, dt)) this.phase = 'roll'
     else if (this.phase === 'roll') {
       // braking evenly, it stops at the stop, on the ground by then
-      const share = (body.z - runway.stop.z) / (runway.start.z - runway.stop.z)
+      const share = (body.z - runway.stop.z) / (this.touchdown.z - runway.stop.z)
       const speed = Math.max(.5, landing.touchdown * Math.sqrt(Math.max(0, share)))
       body.lift = Math.max(0, Math.min(body.lift, share))
       if (this.flyTo(runway.stop, speed, dt)) {

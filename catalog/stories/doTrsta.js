@@ -1,3 +1,4 @@
+import { gameTitles } from '/games.js'
 import AntiTankGun, * as antiTankGunModule from '/core/gameplay/bodies/artillery/AntiTankGun.js'
 import Bunker, * as bunkerModule from '/core/gameplay/bodies/artillery/Bunker.js'
 import Tank, * as tankModule from '/core/gameplay/bodies/vehicles/Tank.js'
@@ -52,7 +53,7 @@ const bunker = kind => (stage, way) => {
   return put(stage, body, new BunkerSprite(body, { kind, ...views(stage) }))
 }
 
-const game = 'Do Trsta'
+const game = gameTitles('to-trieste')
 
 export const vehicles = [
   ...Object.entries(roadVehicleModule.roadVehicleKinds).map(([id, kind]) => ({
@@ -71,5 +72,5 @@ export const vehicles = [
 export const artillery = [
   { id: 'pak38', name: 'PaK 38', game, pxPerMeter, way: -1, block: antiTankGunModule, create: gun },
   { id: 'bunker-do-trsta', name: 'Bunker', game, pxPerMeter, way: -1, block: bunkerModule, create: bunker('pillbox') },
-  { id: 'kuca-bunker', name: 'Kuća-bunker', game: 'Bunker, Ustanak, Do Trsta', pxPerMeter, way: -1, block: bunkerModule, create: bunker('house') },
+  { id: 'kuca-bunker', name: 'Kuća-bunker', game: gameTitles('bunker', 'ustanak', 'to-trieste'), pxPerMeter, way: -1, block: bunkerModule, create: bunker('house') },
 ]

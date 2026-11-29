@@ -3,6 +3,7 @@ import PathFlight from '/core/gameplay/controllers/PathFlight.js'
 import Gunner from '/core/gameplay/controllers/Gunner.js'
 import AttackPlane, { attackPlaneKinds } from '/core/gameplay/bodies/aircraft/AttackPlane.js'
 import AttackPlaneSprite, { attackPlaneImages } from '/core/actor/aircraft/AttackPlaneSprite.js'
+import { aircraftRoundArt } from '/core/actor/projectiles/BulletSprite.js'
 import { formationMembers } from './formations.js'
 import { paths } from './paths.js'
 import { arena, settings } from './settings.js'
@@ -96,9 +97,11 @@ export default class Waves {
     const base = attackPlaneKinds[type]
     const kind = { ...base, size: enemyAircraftSize(src), speed: base.speed * distanceScale }
     const body = new AttackPlane({ kind, distanceScale, clock: this.scene.session.clock, targets: [this.player],
-      view: this.scene.screenView })
+      damage: settings.enemyRoundDamage, view: this.scene.screenView, onBulletHit: ({ target, point, damaged }) => {
+        if (damaged && target === this.player) this.scene.playerView.impacts.start(point)
+      } })
     body.canFire = () => this.canFire(body)
-    const view = new AttackPlaneSprite(body, { src, projection: this.projection })
+    const view = new AttackPlaneSprite(body, { src, projection: this.projection, roundArt: aircraftRoundArt.enemy })
     const position = t => this.projection.toWorld(path(t))
     const flight = new PathFlight(body, { position, delay })
     return { type, body, view, flight, gunner: new Gunner(body, this.player), entered: false }

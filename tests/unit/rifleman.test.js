@@ -1,8 +1,10 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import SideSoldier, { rifle, sideSoldiers } from '/core/gameplay/bodies/soldiers/SideSoldier.js'
+import SideSoldier, { sideSoldiers } from '/core/gameplay/bodies/soldiers/SideSoldier.js'
 import Body from '/core/gameplay/bodies/Body.js'
 import GameClock from '/core/runtime/GameClock.js'
+
+const rifle = sideSoldiers.rifleman.weapon
 
 /** A soldier facing left at x 50, with a plane-sized target, on his own clock, with no page. */
 function soldierAlone({ canFire = () => true, kind = sideSoldiers.rifleman } = {}) {

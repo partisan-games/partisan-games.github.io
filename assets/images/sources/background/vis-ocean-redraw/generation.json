@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-29",
+  "tool": "built-in image_gen",
+  "status": "accepted-in-game",
+  "approvalRequiredBeforeIntegration": false,
+  "prompt": "Create a NEW hand-drawn pixel-art endless SEA BACKGROUND for Vis, a top-down WWII aerial arcade game over the Adriatic. It is a replacement-art proposal ONLY. Reference1 shows the old water texture and the uninterrupted all-water composition; REINTERPRET its water naturally, do not reproduce its swimming-pool caustic web. Reference2 is the game's existing tiny pixel-art island for the shared illustration style and restrained color language ONLY; do NOT include any land. Output ONE single fully opaque near-square PORTRAIT ocean tile, aspect8:9, designed to seamlessly repeat especially from top to bottom, also left to right. Camera EXACTLY VERTICAL90-DEGREES overhead, uniform orthographic scale throughout: NO horizon, perspective, vanishing point, sky, islands, shoreline, seabed, ships, airplanes, objects, clouds or cast cloud shadows. Show deep open Adriatic water with an attractive rich medium cobalt-to-marine blue base, restrained teal blue undertones, subtle broad water movement and scattered small elongated wavelets. Controlled hand-drawn pixel clusters and crisp stepped edges; layered but low-contrast blue shading and sparse muted blue-cyan wave highlights, only occasional tiny pale glints. Most of the water should be a calm coherent medium-blue field so grey/olive airplanes, yellow bullets and orange explosions are highly legible. No white frothy surf lines, huge waves, crashing ocean, noisy stippling, harsh outlines, photorealism, blurry gradients, bathtub caustic meshes, psychedelic marble patterns, dramatic illumination or obvious repeating emblems. Keep wavelet directions mildly varied and natural without obvious diagonal stripes or regular rows. Even brightness from all edges to all edges; NO center glow, vignette, dark borders or bright patches. Matching wraparound shapes at tile edges and a non-obvious repeat. Professional polished2D pixel illustration consistent with the existing artwork, clean purposeful detail, neither coarse giant pixels nor a photographic surface with a pixel filter. Full canvas is only blue open sea, flat texture artwork, no text, grid or border. Render the new tile itself, not a mockup or tiled contact sheet.",
+  "source": "generated.png",
+  "references": [
+    "original-reference.png",
+    "assets/images/game-ready/scenery/vis/ostrvo.webp"
+  ],
+  "original": "assets/images/textures/okean.gif",
+  "output": "assets/images/background/vis-ocean-redraw.webp",
+  "preparation": "prepare.py",
+  "layout": "Two identical640x720 tiles stacked vertically, matching the original640x1440 scrolling texture contract.",
+  "integration": "Selected in scenes/vis/PokretnaPozadina.js and retained by owner on2026-11-29. Original assets/images/textures/okean.gif remains preserved.",
+  "seams": "Two identical640x720 tiles, layout verified technically; owner accepted the background appearance in the game on2026-11-29.",
+  "size": [
+    640,
+    1440
+  ],
+  "sourceSize": [
+    1182,
+    1330
+  ],
+  "sha256": {
+    "generated.png": "ed8c4d29df1f05fcaa8e33c303d887917e205c6193bb1d020310f5ba5b1ea4c2",
+    "assets/images/background/vis-ocean-redraw.webp": "7e82c07cef32ab8979e5743f53370b43b6d55590de9f34141cf3f869ecaf7e22",
+    "assets/images/textures/okean.gif": "fb1eae3603245d3cad3c5e8144823a9cccf1289651cd0412644d9289a9aeee37"
+  },
+  "ownerReview": {
+    "date": "2026-11-29",
+    "decision": "ok je pozadina i metak ostaje"
+  }
+}

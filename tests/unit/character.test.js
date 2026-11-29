@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import Character, { character } from '/core/gameplay/bodies/characters/Character.js'
 import { rayBoxEntry } from '/core/collision/ray.js'
+import { firearmOf } from '/core/gameplay/Firearm.js'
 
 const near = (actual, expected, within = .02) =>
   assert.ok(Math.abs(actual - expected) <= within, `${actual} is not about ${expected}`)
@@ -115,6 +116,36 @@ test('a blow lands halfway through the swing on the nearest target ahead, not on
   assert.equal(walled.shotsFired, 1)
   assert.equal(ahead.hitsTaken, 1, 'the wall took the blow')
   near(walled.strike.to.x, .5)
+})
+
+test('a gun fires no faster than it allows: a rifle waits its bolt, an automatic bursts and fills its magazine', () => {
+  const target = new Character({ x: 1.2, health: 1e9 })
+  const rifleman = new Character({ actions: { attack: .5 }, targets: [target], gun: firearmOf('mauserM24') })
+  const tryFor = (body, seconds) => {
+    for (let t = 0; t < seconds; t += 1 / 30) {
+      body.attack()
+      play(body, 1 / 30)
+    }
+  }
+  tryFor(rifleman, 3.9)
+  assert.equal(rifleman.shotsFired, 1, 'one shot in the four seconds of its bolt')
+  tryFor(rifleman, 1)
+  assert.equal(rifleman.shotsFired, 2, 'and the next once they are over')
+
+  const gunner = new Character({ actions: { attack: 1 }, targets: [target], gun: firearmOf('mp40') })
+  gunner.attack()
+  play(gunner, 1)
+  const burst = gunner.shotsFired
+  assert.ok(burst >= 4 && burst <= 6, `one swing bursts at about 525 rounds a minute, not ${burst} rounds`)
+  for (let t = 0; gunner.shotsFired < gunner.gun.magazine && t < 20; t += 1 / 30) {
+    gunner.attack()
+    play(gunner, 1 / 30)
+  }
+  assert.equal(gunner.shotsFired, 32, 'a full magazine')
+  tryFor(gunner, 2.5)
+  assert.equal(gunner.shotsFired, 32, 'then none while it fills')
+  tryFor(gunner, 1.5)
+  assert.ok(gunner.shotsFired > 32, 'and it fires again from a full one')
 })
 
 test('a hit that does not kill makes it reel for its pain and breaks off its swing; one that kills lays it dead', () => {

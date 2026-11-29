@@ -1,3 +1,4 @@
+import { gameTitles } from '/games.js'
 import { partisanMixed, italianField } from '/core/actor/uniforms.js'
 import { separateModels } from './catalogEntries.js'
 import { playerControls } from '../playerControls.js'
@@ -70,11 +71,11 @@ const mortarCrew = (stage, way, italian) => {
 
 /** The partisan and the Italian look of a block, named as its story says them. */
 const armies = (partisan, italian) => [
-  { id: partisan, name: partisan[0].toUpperCase() + partisan.slice(1), value: false, catalogGroup: ['Vojnici', 'Partizani'] },
-  { id: italian, name: italian[0].toUpperCase() + italian.slice(1), value: true, catalogGroup: ['Vojnici', 'Italijani'] },
+  { id: partisan, name: partisan[0].toUpperCase() + partisan.slice(1), value: false },
+  { id: italian, name: italian[0].toUpperCase() + italian.slice(1), value: true },
 ]
 
-const game = 'Ustanak'
+const game = gameTitles('ustanak')
 const mortarGame = 'Ustanak, proba sa minobacačima'
 
 const plane = src => (stage, way) => {
@@ -91,8 +92,8 @@ export const aircraft = [
 ]
 
 export const soldiers = [
-  { id: 'partizanski-strelac', art: partisanMovement, catalogGroup: ['Vojnici', 'Partizani'], name: 'Strelac', game, pxPerMeter, way: 1, block: sideSoldierModule, create: skirmisher },
-  { id: 'italijanski-strelac', art: italianRiflemanViews.side, catalogGroup: ['Vojnici', 'Italijani'], name: 'Pešadijski strelac', game, pxPerMeter, way: -1, block: sideSoldierModule,
+  { id: 'partizanski-strelac', art: partisanMovement, name: 'Strelac', game, pxPerMeter, way: 1, block: sideSoldierModule, create: skirmisher },
+  { id: 'italijanski-strelac', art: italianRiflemanViews.side, name: 'Pešadijski strelac', game, pxPerMeter, way: -1, block: sideSoldierModule,
     artViews: italianRiflemanViews, lookLabel: 'Pogled', looks: [
       { id: 'bocno', name: 'Bočno', value: 'side' },
       { id: 'spreda', name: 'Spreda', value: 'front' },

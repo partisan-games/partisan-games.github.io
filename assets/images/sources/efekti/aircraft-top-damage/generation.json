@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-29",
+  "tool": "built-in image_gen",
+  "source": "decals.png",
+  "prompts": [
+    "Draw a pixel-art DAMAGE DECAL ATLAS for the existing top-down historical aircraft in the reference. The reference is only for scale, material language, overhead orientation and wing/fuselage placement; DO NOT redraw any airplane, markings, background or silhouette. Output ONLY damage marks on a truly transparent background: THREE equal SQUARE CELLS in ONE horizontal row, generous transparent margin, no borders or labels. Every cell is an overlay for an aircraft whose nose points UP, tail DOWN and wings extend LEFT and RIGHT across the middle. All three cells must use EXACTLY the same positions and sizes of shared damage details so damage logically accumulates. Focus marks on the central wing roots around normalized x0.36 and0.64,y0.46, plus smaller marks on the fuselage center x0.50,y0.32 and0.65. Avoid far wingtips and empty corners. CELL1 light damage: a small diagonal group of dark bullet perforations with muted chipped silver-grey paint rims near the left wing root, a smaller two-hole group near the right wing root, one tiny metal scuff on the narrow fuselage. Thin sharp dark cracks, no huge craters. CELL2 heavy damage: KEEP all cell1 holes and scuffs, add larger irregular charcoal soot around both damaged wing roots, a few short exposed dull-metal scratches and bent metal edges, soot streak flowing down the central fuselage from behind the engine. CELL3 destroyed surface: KEEP and strengthen exactly the cell2 damage, add more ashy charcoal charring, a few torn metal cracks and blackened scars; remains a surface overlay, not scattered detached airplane parts. Do NOT draw fire, glowing embers, smoke, explosions, dust, projectiles, ground shadows, blood, people or any underlying plane: the game supplies moving effects and clips these marks to the unchanged aircraft silhouette. Restrained hand-drawn pixel clusters, clear crisp edges, controlled small palette of near-black, charcoal, dull brown-grey scorch and desaturated silver-grey scuffs. No bright white outlines, soft photographic brush, gradients or random full-canvas noise. Most of each square must remain transparent. Make the marks visible yet small enough that the original aircraft color and national markings remain recognisable. Sheet aspect3:1. Each equal cell is a256px runtime decal; draw enough detail for that resolution. Output only the three damage decal cells with genuine alpha transparency.",
+    "Edit this damage-decal sheet: REMOVE the entire large white/grey cloudy background around all three groups of damage marks and replace it with fully transparent alpha. Keep ONLY the small actual bullet holes with their narrow chipped rims, the short scratches, charcoal cracks, and the local dark soot streaks touching those holes and scratches. Everything farther from actual holes/scratches/soot must be alpha ZERO, including all three huge white circular fields and their broad grey borders. The canvas should be overwhelmingly empty transparency with tiny floating damage marks, not three discs or clouds. Keep all actual marks at exactly the same pixel positions and sizes, same canvas and three-cell arrangement. Do not add anything. No white backing, grey haze, surrounding outlines, glow, paper, discs or backdrop. Preserve the three increasing damage stages as small transparent decals."
+  ],
+  "references": [
+    "aircraft-reference.png"
+  ],
+  "output": "assets/images/game-ready/efekti/aircraft-top-damage.webp",
+  "preparation": "prepare.py",
+  "stages": [
+    "damaged",
+    "heavy",
+    "dead"
+  ],
+  "usage": "Painted decal overlays clipped to original top-down aircraft alpha. Original art, silhouette and performance unchanged. Earlier damage layers remain beneath later layers. Cached at native size once per aircraft and stage.",
+  "review": "Integrated for owner review; technical and gameplay verification are recorded separately.",
+  "sha256": {
+    "decals.png": "00ec9a95d15716b03590b2eb181571728474b84ad1257fcfe5d8cda1429ae473",
+    "assets/images/game-ready/efekti/aircraft-top-damage.webp": "80196f2d5148f6aa76868c2076f5377232c38057c17a7449cffdc425a8ff6171"
+  },
+  "cell": [
+    256,
+    256
+  ],
+  "gutter": 4
+}

@@ -15,8 +15,8 @@ export const attackPlaneImages = {
  * body.
  */
 export default class AttackPlaneSprite extends TopViewSprite {
-  constructor(body, { src, projection, camera }) {
-    super(body, src, { projection, camera })
+  constructor(body, { src, projection, camera, roundArt }) {
+    super(body, src, { projection, camera, roundArt })
     this.propellers = new AircraftPropellers(src)
     this.engineSound = new Sound('engine-aircraft.mp3', { loop: true, profile: 'engine', volume: .2, spatial: { getPosition: () => this.position } })
     this.explosionSound = new Sound('explosion.mp3', { profile: 'explosion', spatial: { getPosition: () => this.position } })

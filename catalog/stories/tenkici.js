@@ -1,3 +1,4 @@
+import { gameTitles } from '/games.js'
 import { separateModels } from './catalogEntries.js'
 import Tank, * as tankModule from '/core/gameplay/bodies/vehicles/Tank.js'
 import TankSprite from '/core/actor/vehicles/TankSprite.js'
@@ -21,7 +22,7 @@ const tank = (stage, way, { id, kind, art, barrel, facing = 1, rearAim = true })
   return block
 }
 
-const game = 'Tenkići'
+const game = gameTitles('tenkici')
 /** The tanks as large as Do Trsta's earlier pixel tank, at 25 px a metre. */
 const pxPerMeter = scales.side
 

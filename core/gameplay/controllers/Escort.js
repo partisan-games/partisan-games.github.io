@@ -1,10 +1,12 @@
+import { aimError } from '../Firearm.js'
+
 /**
  * An escort keeps within `keep` metres of its place by its leader, matching pace as it approaches. It fights first: an
  * enemy within `sight` metres it can see stops it wherever it is, and it fires a shot every `pause` seconds at least
- * and at most, aiming within `spread` radians. When its last enemy is gone it holds `calm` seconds before it goes on,
+ * and at most, its aim off by a soldier's `aimError`. When its last enemy is gone it holds `calm` seconds before it goes on,
  * so it does not run on into fire in the middle of a fight (owner, 2026-11-28).
  */
-export const escort = { keep: 2, sight: 40, pause: [1.5, 3], spread: .03, calm: 3 }
+export const escort = { keep: 2, sight: 40, pause: [1.5, 3], calm: 3 }
 
 /**
  * Goes with `leader` (anything with `x`, `z` and `yaw`) and fights beside it, as infantry with a tank: it stops to shoot
@@ -64,7 +66,8 @@ export default class Escort {
     if (this.wait > 0) return
     const { eye } = body
     const dx = target.x - eye.x, dy = target.y - eye.y, dz = target.z - eye.z
-    const off = () => (this.random() * 2 - 1) * escort.spread
+    const error = aimError(Math.hypot(dx, dy, dz))
+    const off = () => (this.random() * 2 - 1) * error
     body.yaw = Math.atan2(-dz, dx) + off()
     body.pitch = Math.atan2(dy, Math.hypot(dx, dz)) + off()
     body.attack()

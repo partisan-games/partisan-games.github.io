@@ -404,7 +404,7 @@ test('the partisan courier retains every pose and both real muzzle origins', asy
     body.setState('attack')
     for (const raised of [false, true]) {
       body.raised = raised
-      clock.advance(2.1)
+      clock.advance(sideSoldiers.courier.weapon.interval + .1)
       world.update(.01)
       row(raised ? 5 : 1)
       assert.equal(view.flash.visible, true)

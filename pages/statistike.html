@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Statistike</title>
+  <link rel="icon" href="data:,">
+  <style>
+    body { margin: 0; padding: 24px; background: #1d1f1a; color: #ddd; font: 15px/1.5 system-ui, sans-serif; }
+    main { max-width: 1200px; margin: auto; }
+    a { color: #e4c86c; }
+    h1 { margin: 12px 0 4px; font-size: 24px; }
+    header p { margin: 0 0 24px; color: #aaa; }
+    h2 { margin: 32px 0 8px; font-size: 19px; color: #e4c86c; }
+    .scroll { overflow-x: auto; }
+    table { border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 6px 10px; border-bottom: 1px solid #3a3d34; text-align: left; vertical-align: top; }
+    th { color: #999; font-weight: 600; }
+    td:last-child { min-width: 240px; color: #bbb; }
+    @media (max-width: 560px) { body { padding: 16px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="/">← Početna</a>
+      <h1>Statistike</h1>
+      <p>Stvarni podaci koje igre koriste, sa izvorima, prikazani iz koda. Menjaju se na jednom mestu,
+        u <code>core/gameplay/weaponStatistics.js</code>; pravila su u <code>docs/STATISTIKE.md</code>.</p>
+    </header>
+    <div id="statistics" class="scroll"></div>
+  </main>
+  <script type="module">
+    import renderStatistics from '/pages/statistike.js'
+    renderStatistics(document.getElementById('statistics'))
+  </script>
+</body>
+</html>

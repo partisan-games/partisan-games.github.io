@@ -1,5 +1,6 @@
 import Sound from '/core/io/audio/SoundSource.js'
 import { gameplayInputAllowed } from '/core/io/inputContext.js'
+import { firearmOf } from '/core/gameplay/Firearm.js'
 
 const pickupDistance = 2
 export const takeWeapon = { code: 'KeyF', label: 'F' }
@@ -12,7 +13,8 @@ const equipment = {
 }
 
 /**
- * Handles one transfer per guard. Their actual model, sound and attack type follow the weapon. On a touch screen the
+ * Handles one transfer per guard. Their actual model, sound and attack type follow the weapon, which fires as its real
+ * gun (`firearm`) allows. On a touch screen the
  * button of `touch`, the screen of the player's input, takes it as its `attack2` is pressed.
  */
 export default class CampWeapons {
@@ -28,7 +30,7 @@ export default class CampWeapons {
   register(body, view, description) {
     const model = description.twoHandedWeapon ?? description.rightHandWeapon
     const carried = view.anim?.twoHandedWeapon ?? view.anim?.rightHandWeapon
-    this.guards.push({ body, carried, model, sound: description.attackSound, taken: false })
+    this.guards.push({ body, carried, model, sound: description.attackSound, firearm: description.firearm, taken: false })
   }
 
   onKey = event => {
@@ -62,17 +64,18 @@ export default class CampWeapons {
     }
     if (!found) return false
 
-    this.equip(found.model, found.sound)
+    this.equip(found.model, found.sound, found.firearm)
     found.taken = true
     if (found.carried) found.carried.visible = false
     return true
   }
 
-  equip(model, sound) {
+  equip(model, sound, firearm) {
     const settings = equipment[model.file]
     this.avatar.equip(model, settings)
     this.player.reach = settings.reach
     this.player.actions.attack = settings.attack
+    this.player.arm(firearm && firearmOf(firearm))
     this.playerView.attackSound = this.attackSounds.get(sound)
   }
 

@@ -200,7 +200,7 @@ test('a rifleman shows the reload during his existing shot cooldown and cannot s
   view.update(.4)
   const ctx = context()
   view.render(ctx)
-  assert.equal(body.shotsFired, 1, 'the existing two-second fire rate is unchanged')
+  assert.equal(body.shotsFired, 1, 'one shot, then the bolt of his rifle')
   assert.equal(ctx.draws[0][0], view.sheets[0].image)
   assert.equal(ctx.draws[0][2], 712)
   body.setState('reload')

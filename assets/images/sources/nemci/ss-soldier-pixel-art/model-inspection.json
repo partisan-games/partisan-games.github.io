@@ -1,0 +1,249 @@
+{
+  "model": "assets/models/character/soldier/nazi.fbx",
+  "triangles": 11266,
+  "drawCalls": 23,
+  "meshes": [
+    {
+      "name": "9Y5P0VU0EXY1F806EA101JT7U",
+      "materials": [
+        {
+          "name": "mat_0-17B14C80.jpg",
+          "color": "b2b2b2",
+          "map": "embedded-0"
+        },
+        {
+          "name": "mat_1-278A3DA0.jpg",
+          "color": "b2b2b2",
+          "map": "embedded-1"
+        },
+        {
+          "name": "mat_2-3753F2C0.jpg",
+          "color": "b2b2b2",
+          "map": "embedded-2"
+        },
+        {
+          "name": "mat_3-278A3DA0.jpg",
+          "color": "b2b2b2",
+          "map": "embedded-1"
+        },
+        {
+          "name": "mat_4-3359AD00.jpg",
+          "color": "b2b2b2",
+          "map": "embedded-3"
+        },
+        {
+          "name": "mat_5-278A3B20.jpg",
+          "color": "b2b2b2",
+          "map": "embedded-4"
+        },
+        {
+          "name": "mat_6-3753F2C0.jpg",
+          "color": "b2b2b2",
+          "map": "embedded-2"
+        },
+        {
+          "name": "mat_7-3753F6A0.jpg",
+          "color": "b2b2b2",
+          "map": "embedded-5"
+        },
+        {
+          "name": "mat_8-D3E7CE0.jpg",
+          "color": "b2b2b2",
+          "map": "embedded-6"
+        },
+        {
+          "name": "mat_9-28FF79E0.jpg",
+          "color": "b2b2b2",
+          "map": "embedded-7"
+        },
+        {
+          "name": "mat_10-3753F2C0.jpg",
+          "color": "b2b2b2",
+          "map": "embedded-2"
+        },
+        {
+          "name": "mat_11-3753F6A0.jpg",
+          "color": "b2b2b2",
+          "map": "embedded-5"
+        },
+        {
+          "name": "mat_12-278A3DA0.jpg",
+          "color": "b2b2b2",
+          "map": "embedded-1"
+        },
+        {
+          "name": "mat_13-278A3B20.jpg",
+          "color": "b2b2b2",
+          "map": "embedded-4"
+        },
+        {
+          "name": "mat_14-2FE07B80.jpg",
+          "color": "b2b2b2",
+          "map": "embedded-8"
+        },
+        {
+          "name": "mat_15-2FE07B80.jpg",
+          "color": "b2b2b2",
+          "map": "embedded-8"
+        },
+        {
+          "name": "mat_16-278A10C0.jpg",
+          "color": "b2b2b2",
+          "map": "embedded-9"
+        },
+        {
+          "name": "mat_17-322DF360.jpg",
+          "color": "b2b2b2",
+          "map": "embedded-10"
+        },
+        {
+          "name": "mat_18-278A10C0.jpg",
+          "color": "b2b2b2",
+          "map": "embedded-9"
+        },
+        {
+          "name": "mat_19-278A3880.jpg",
+          "color": "b2b2b2",
+          "map": "embedded-11"
+        },
+        {
+          "name": "mat_20-3753F920.jpg",
+          "color": "b2b2b2",
+          "map": "embedded-12"
+        },
+        {
+          "name": "mat_21-278A34A0.jpg",
+          "color": "b2b2b2",
+          "map": "embedded-13"
+        },
+        {
+          "name": "mat_22-278A3DA0.jpg",
+          "color": "b2b2b2",
+          "map": "embedded-1"
+        },
+        {
+          "name": "mat_23-default-grey.jpg",
+          "color": "000000",
+          "map": "embedded-14"
+        }
+      ],
+      "groups": [
+        {
+          "start": 0,
+          "count": 42,
+          "materialIndex": 0
+        },
+        {
+          "start": 42,
+          "count": 1872,
+          "materialIndex": 1
+        },
+        {
+          "start": 1914,
+          "count": 1782,
+          "materialIndex": 2
+        },
+        {
+          "start": 3696,
+          "count": 48,
+          "materialIndex": 3
+        },
+        {
+          "start": 3744,
+          "count": 714,
+          "materialIndex": 4
+        },
+        {
+          "start": 4458,
+          "count": 2280,
+          "materialIndex": 5
+        },
+        {
+          "start": 6738,
+          "count": 4839,
+          "materialIndex": 6
+        },
+        {
+          "start": 11577,
+          "count": 660,
+          "materialIndex": 7
+        },
+        {
+          "start": 12237,
+          "count": 120,
+          "materialIndex": 8
+        },
+        {
+          "start": 12357,
+          "count": 2034,
+          "materialIndex": 9
+        },
+        {
+          "start": 14391,
+          "count": 3762,
+          "materialIndex": 10
+        },
+        {
+          "start": 18153,
+          "count": 360,
+          "materialIndex": 11
+        },
+        {
+          "start": 18513,
+          "count": 2622,
+          "materialIndex": 12
+        },
+        {
+          "start": 21135,
+          "count": 2304,
+          "materialIndex": 13
+        },
+        {
+          "start": 23439,
+          "count": 48,
+          "materialIndex": 14
+        },
+        {
+          "start": 23487,
+          "count": 597,
+          "materialIndex": 15
+        },
+        {
+          "start": 24084,
+          "count": 570,
+          "materialIndex": 16
+        },
+        {
+          "start": 24654,
+          "count": 6600,
+          "materialIndex": 17
+        },
+        {
+          "start": 31254,
+          "count": 828,
+          "materialIndex": 18
+        },
+        {
+          "start": 32082,
+          "count": 156,
+          "materialIndex": 19
+        },
+        {
+          "start": 32238,
+          "count": 408,
+          "materialIndex": 20
+        },
+        {
+          "start": 32646,
+          "count": 792,
+          "materialIndex": 21
+        },
+        {
+          "start": 33438,
+          "count": 360,
+          "materialIndex": 22
+        }
+      ]
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { gameTitles } from '/games.js'
 import SideSoldier, * as sideSoldierModule from '/core/gameplay/bodies/soldiers/SideSoldier.js'
 import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
 import FrontSoldier, * as frontSoldierModule from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
@@ -16,18 +17,17 @@ class AutomaticInfantryPreview extends SideSoldier {
 }
 
 /** One identity, its combat views and the same body and gait for either view. */
-function infantryWithViews(id, name, artViews, { interval, Soldier = SideSoldier }) {
+function infantryWithViews(id, name, artViews, Soldier = SideSoldier) {
   return {
     id, name, art: artViews.front, artViews,
-    game: 'Otpisani', way: 1, block: sideSoldierModule, pxPerMeter: scales.front,
-    catalogGroup: ['Vojnici', 'Nemci'], lookLabel: 'Pogled',
+    game: gameTitles('otpisani'), way: 1, block: sideSoldierModule, pxPerMeter: scales.front, lookLabel: 'Pogled',
     looks: [
       { id: 'spreda', name: 'Spreda', value: 'front' },
       { id: 'bocno', name: 'Bočno', value: 'side' },
     ],
     create(stage, way, view = 'front') {
       const infantry = sideSoldierModule.sideSoldiers.germanInfantry
-      const kind = { ...infantry, kneel: undefined, weapon: { ...infantry.weapon, interval } }
+      const kind = { ...infantry, kneel: undefined, weapon: { ...infantry.weapon, ...sideSoldierModule.sideGun(artViews.front.firearm) } }
       const body = new Soldier({ kind, x: stage.width / 2 / stage.projection.pxPerMeter, y: kind.size.height / 2,
         yaw: yawOf(way), targets: [stage.dummy], clock: stage.session.clock })
       stage.add(body, new SideSoldierSprite(body, { art: artViews[view], projection: stage.projection, camera: stage }))
@@ -37,11 +37,10 @@ function infantryWithViews(id, name, artViews, { interval, Soldier = SideSoldier
 }
 
 const multiView = {
-  sentry: infantryWithViews('otpisani-strazar', 'Lovački strelac (šinjel)', sentryViews, { interval: enemyKinds.sentry.shotInterval }),
-  submachineGunner: infantryWithViews('otpisani-automatar', 'Lovački mitraljezac', submachineViews,
-    { interval: frontEnemyArt.submachineGunner.burstShotInterval, Soldier: AutomaticInfantryPreview }),
+  sentry: infantryWithViews('otpisani-strazar', 'Lovački strelac (šinjel)', sentryViews),
+  submachineGunner: infantryWithViews('otpisani-automatar', 'Lovački mitraljezac', submachineViews, AutomaticInfantryPreview),
   machineGunner: infantryWithViews('otpisani-mitraljezac', 'Lovački mitraljezac (oprtač)', coveredGunnerViews,
-    { interval: frontEnemyArt.machineGunner.burstShotInterval, Soldier: AutomaticInfantryPreview }),
+    AutomaticInfantryPreview),
 }
 
 export const soldiers = [
@@ -49,8 +48,7 @@ export const soldiers = [
   ['sentry', 'otpisani-strazar', 'Lovački strelac (šinjel)'],
   ['submachineGunner', 'otpisani-automatar', 'Lovački mitraljezac'],
   ['machineGunner', 'otpisani-mitraljezac', 'Lovački mitraljezac (oprtač)'],
-].map(([kind, id, name]) => multiView[kind] ?? ({ id, name, art: frontEnemyArt[kind], game: 'Otpisani', way: 1, block: frontSoldierModule, pxPerMeter: scales.front,
-  catalogGroup: ['Vojnici', 'Nemci'],
+].map(([kind, id, name]) => multiView[kind] ?? ({ id, name, art: frontEnemyArt[kind], game: gameTitles('otpisani'), way: 1, block: frontSoldierModule, pxPerMeter: scales.front,
   create(stage, way) {
     const body = new FrontSoldier({ ...frontSoldierModule.occupier, x: stage.width / 2 / stage.projection.pxPerMeter, y: .9,
       yaw: yawOf(way), shotInterval: enemyKinds[kind].shotInterval })

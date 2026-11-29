@@ -26,9 +26,9 @@ const states = {
  * once. `damage` is the range a flight's damage is drawn from by `random`.
  */
 export default class Bullet extends Body {
-  constructor({ view = null, life = view ? Infinity : bullet.life, damage = bullet.damage, random = Math.random, ...rest } = {}) {
+  constructor({ view = null, life = view ? Infinity : bullet.life, damage = bullet.damage, random = Math.random, onHit, ...rest } = {}) {
     super({ size: { length: .2, height: .2, width: .2 }, ...rest, states })
-    Object.assign(this, { view, life, damageRange: damage, random })
+    Object.assign(this, { view, life, damageRange: damage, random, onHit })
     this.damage = 0
   }
 
@@ -68,7 +68,9 @@ export default class Bullet extends Body {
   /** Stops where it entered the target, which takes its damage. */
   strike({ target, time }) {
     Object.assign(this, along(this.path, time))
+    const hits = target.hitsTaken
     target.takeHit(this.damage)
+    this.onHit?.({ target, point: { x: this.x, y: this.y, z: this.z }, damaged: target.hitsTaken > hits })
     this.setState('idle')
   }
 }

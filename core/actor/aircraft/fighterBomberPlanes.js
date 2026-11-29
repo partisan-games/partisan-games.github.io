@@ -1,18 +1,14 @@
-/** Real model dimensions in metres: fuselage length, overall height and wingspan (width). Sources: docs/STATISTIKE.md. */
-export const fighterBomberPlanes = [
-  { id: 'spitfire', name: 'Spitfire Mk Vb', image: 'game-ready/avioni/spitfire-top.webp', size: { length: 9.12, height: 3.86, width: 11.23 } },
-  { id: 'hurricane', name: 'Hurricane Mk IV', image: 'game-ready/avioni/hurricane-top.webp', size: { length: 9.84, height: 4, width: 12.19 } },
-  { id: 'breguet', name: 'Breguet 19', image: 'game-ready/avioni/breguet-top.webp', size: { length: 9.51, height: 3.69, width: 14.83 } },
-  { id: 'yak', name: 'Yak-1b', image: 'game-ready/avioni/yak-top.webp', size: { length: 8.48, height: 2.64, width: 10 } },
-  { id: 'il2', name: 'Il-2', image: 'game-ready/avioni/il2-top.webp', size: { length: 11.6, height: 4.17, width: 14.6 } },
-]
+import { modelStatistics } from '/core/gameplay/modelStatistics.js'
 
-export const enemyAircraftSizes = {
-  bf109: { length: 8.94, width: 9.92, height: 2.6 },
-  fw190: { length: 8.95, width: 10.5, height: 3.95 },
-  bf110: { length: 12.65, width: 16.25, height: 3.5 },
-  he111: { length: 16.4, width: 22.6, height: 4 },
-}
+/** The player's planes seen from above, each as big as the real one in `modelStatistics`. */
+export const fighterBomberPlanes = ['spitfire', 'hurricane', 'breguet', 'yak', 'il2'].map(id => {
+  const { name, size } = modelStatistics[id]
+  return { id, name, image: `game-ready/avioni/${id}-top.webp`, size }
+})
+
+/** The enemy planes' real sizes, by the name of their picture. */
+export const enemyAircraftSizes = Object.fromEntries(['bf109', 'fw190', 'bf110', 'he111']
+  .map(id => [id, modelStatistics[id.replace(/(\d)/, '-$1')].size]))
 
 /** Unidentified fighter paint variants deliberately use the Bf109 size reference. */
 export const enemyAircraftSize = src => enemyAircraftSizes[src.split('/').pop().replace(/-top\.webp$/, '')] ?? enemyAircraftSizes.bf109

@@ -6,7 +6,7 @@ import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js'
 import Body from '/core/gameplay/bodies/Body.js'
 import Character from '/core/gameplay/bodies/characters/Character.js'
 import FrontSoldier from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
-import Firearm, { firearms } from '/core/gameplay/Firearm.js'
+import Firearm, { firearmOf } from '/core/gameplay/Firearm.js'
 import TriggerKeys from '/core/gameplay/controllers/TriggerKeys.js'
 import { createStoneWall } from '/core3d/geometry/stoneWall.js'
 import { requestModels } from '/core3d/assets/models.js'
@@ -55,7 +55,7 @@ test('crouching keeps feet on the ground, slows movement, and uses a real stone 
   assert.equal(attacker.state, 'idle')
   assert.equal(player.health.current, health)
 
-  const rifle = new Firearm(firearms.rifle)
+  const rifle = new Firearm(firearmOf('mauserM24'))
   rifle.rounds = 0
   rifle.wait = rifle.reload
   const trigger = new TriggerKeys(player, input, rifle)
@@ -73,7 +73,7 @@ test('crouching keeps feet on the ground, slows movement, and uses a real stone 
 test('a comrade pops up for the last shot, then reloads below the wall before standing again', () => {
   const enemy = new Body({ x: 20, y: 1.4, size: { length: 1, height: 1.6, width: 1 }, health: 1000 })
   const body = new Character({ strikeHeight: .82, targets: [enemy], reach: 60, actions: { attack: .1 }, crouch: yardCrouch })
-  const gun = { ...firearms.rifle, magazine: 1 }
+  const gun = { ...firearmOf('mauserM24'), magazine: 1 }
   const defender = new YardDefender(body, { enemies: [enemy], gun, sees: () => true, random: () => .5 })
   const step = () => {
     defender.update(.025)

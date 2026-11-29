@@ -1,3 +1,4 @@
+import { gameTitles } from '/games.js'
 import { separateModels } from './catalogEntries.js'
 import { playerControls } from '../playerControls.js'
 import { inputLayouts } from '/core/io/inputLayouts.js'
@@ -47,7 +48,7 @@ const nest = stage => {
   return put(stage, body, new ShoreMachineGunSprite(body, views(stage)))
 }
 
-const game = 'Partisan Navy'
+const game = gameTitles('camac')
 
 export const boats = [
   { id: 'partizanski-camac', name: 'Partizanski čamac', game, pxPerMeter, block: boatModule, create: boat },

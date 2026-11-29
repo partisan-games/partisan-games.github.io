@@ -3,15 +3,19 @@ import Cooldown from '../../Cooldown.js'
 import ProjectilePool from '../projectiles/ProjectilePool.js'
 import Bullet from '../projectiles/Bullet.js'
 import { turn } from '../../angles.js'
+import { firearmOf } from '../../Firearm.js'
+
+const firearm = 'mg42'
 
 /**
  * A machine-gun nest on a river bank seen from above: its sandbagged ring, as large as a real one, how far its gun
  * stands behind the ring's middle and how long the gun is, in metres; how far the gun swings either way from straight
- * out over the water and how fast it turns, in radians and radians a second; seconds between rounds; rounds in a burst
- * and seconds between bursts; its rounds' speed in metres a second and damage; and its health.
+ * out over the water and how fast it turns, in radians and radians a second; its gun (an MG 42) and the seconds between
+ * its rounds; rounds in a burst and seconds between bursts, which also stand for changing its belt; its rounds' speed in metres a second and damage; and its health.
  */
 export const nest = {
-  size: { length: 4.8, height: 1.2, width: 1.92 }, mount: .32, gun: 1.2, swing: Math.PI * .4, turn: 1.8, interval: .14,
+  size: { length: 4.8, height: 1.2, width: 1.92 }, mount: .32, gun: 1.2, swing: Math.PI * .4, turn: 1.8, firearm,
+  interval: firearmOf(firearm).repeat,
   burst: 4, burstWait: 4.5, bulletSpeed: 24, damage: 3, health: 30,
 }
 

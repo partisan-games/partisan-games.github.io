@@ -4,8 +4,8 @@ import RunwayLanding from '/core/gameplay/controllers/RunwayLanding.js'
 
 const runway = { start: { x: 50, z: 40 }, stop: { x: 50, z: 20 } }
 
-function landing(rest = 4) {
-  const body = { x: 30, z: 70, vx: 3, vz: -2, lift: 1 }
+function landing(rest = 4, from = { x: 30, z: 70 }) {
+  const body = { ...from, vx: 3, vz: -2, lift: 1 }
   const events = []
   const controller = new RunwayLanding(body, { runway, rest, onLanded: () => events.push('landed'),
     onRested: () => events.push('rested'), onAirborne: () => events.push('airborne') })
@@ -28,6 +28,17 @@ test('a plane flies to the near end of the runway, sinks as it rolls up it, and 
   fly(5)
   assert.deepEqual([body.x, body.z, body.lift], [runway.stop.x, runway.stop.z, 0])
   assert.deepEqual(events, ['landed'])
+})
+
+test('a plane already past the near end lands on the way up the runway, never flying back to it', () => {
+  const { body, controller, fly } = landing(4, { x: 40, z: 34 })
+  let farthestBack = body.z
+  while (controller.phase !== 'rest') {
+    fly(1 / 30)
+    farthestBack = Math.max(farthestBack, body.z)
+  }
+  assert.equal(farthestBack, 34, 'it never turned back down the view')
+  assert.deepEqual([body.x, body.z, body.lift], [runway.stop.x, runway.stop.z, 0])
 })
 
 test('a landed plane rests its while, then climbs away up the runway and is airborne at its height', () => {

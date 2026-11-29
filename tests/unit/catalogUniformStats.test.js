@@ -117,13 +117,11 @@ test('the Info describes the selected clothes instead of repeating the base unif
 
 test('every German actor and each of its appearances has a unit, with estimates disclosed', async() => {
   const { default: kinds } = await import('/catalog/stories/index.js')
-  const { default: audit } = await import('../../docs/references/ww2-yu/jedinice-kataloga.json', { with: { type: 'json' } })
-  const germanIds = audit.actors.filter(actor => actor.faction === 'Nemci').map(actor => actor.id)
-  assert.ok(germanIds.length >= 17)
-  const stories = kinds.flatMap(kind => kind.stories)
-  for (const id of germanIds) {
-    const story = stories.find(item => item.id === id)
-    assert.ok(story, id)
+  const { groupOf } = await import('/catalog/catalog.js')
+  const germans = kinds.flatMap(kind => kind.stories.filter(story => groupOf(kind, story)[1] === 'Nemci'))
+  assert.ok(germans.length >= 17)
+  for (const story of germans) {
+    const { id } = story
     for (const look of story.looks?.length ? story.looks : [null]) {
       const uniform = selectedUniform(story, look)
       assert.ok(uniform?.unit, `${id}/${look?.id ?? 'default'}`)

@@ -9,6 +9,8 @@ import { topProjection } from '/core/actor/projection.js'
 import { screenView } from '/core/actor/worldView.js'
 import FighterBomber from '/core/gameplay/bodies/aircraft/FighterBomber.js'
 import FighterBomberSprite from '/core/actor/aircraft/FighterBomberSprite.js'
+import HitSparks from './HitSparks.js'
+import { aircraftRoundArt } from '/core/actor/projectiles/BulletSprite.js'
 import TopDownKeys from '/core/gameplay/controllers/TopDownKeys.js'
 import RunwayLanding from '/core/gameplay/controllers/RunwayLanding.js'
 import Explosion from '/core/actor/effects/Explosion.js'
@@ -94,7 +96,9 @@ export default class VisScene extends Scene2D {
       bounds: { minX: arena.left / pxPerMeter, maxX: (arena.left + arena.width) / pxPerMeter, minZ: arena.top / pxPerMeter,
         maxZ: (arena.top + arena.height) / pxPerMeter } })
     this.placeAtStart(body)
-    this.playerView = new FighterBomberSprite(body, { src: image, projection: this.projection })
+    this.playerView = new FighterBomberSprite(body, { src: image, projection: this.projection, roundArt: aircraftRoundArt.player })
+    this.playerView.impacts = new HitSparks(body, this.projection)
+    this.playerView.children.push(this.playerView.impacts)
     // it flies above the clouds, drawn after them
     this.playerView.position.z = -1
     this.playerView.hide()

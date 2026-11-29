@@ -173,6 +173,8 @@ Kadar, trajanje, sidrište, tačke događaja i putanje završnih slika čitaju s
 
 **Odbijena generacija (vlasnik, 2026-11-29).** Zabeležiti konkretan pokušaj i preći na sledećeg lika iz reda. Ne prekidati ceo art prolaz zbog jednog odbijanja, ne menjati postojeći prihvaćeni art i ne predstavljati nedobijenu sliku kao završen posao. Poštovati ograničenja generatora; ne prikrivati odbijeni sadržaj.
 
+[SS strelac — pokušaj 3D pixel-art tekstura](../assets/images/sources/nemci/ss-soldier-pixel-art/generation-attempts.json), 2026-11-29: precrtavanje šest postojećih UV mapa (šlem, šinjel, pantalone, lice, oči i platnena oprema) odbijeno je u izlaznoj proveri, `other` / `abuse`; konkretan razlog nije naveden. Model ima 11.266 trouglova i 23 izvorne grupe za crtanje. Nova tekstura niti varijacija nisu dobijene; originalni model i katalog nisu promenjeni.
+
 Neutralni pokušaji 2026-11-29: [mitraljezac iz Franjo Kluz](../assets/images/sources/nemci/franjo-kluz-front/neutral-generation-attempt.json) i [ulični strelac](../assets/images/sources/nemci/street-rifleman-side/neutral-generation-attempt.json) odbijeni su i za samo četiri mirne stojeće poze, bez nišanjenja, pucanja, povreda, krvi ili smrti. Alat je prijavio izlaznu kategoriju `other` i `abuse`, bez konkretnog spornog detalja; iz toga se ne može zaključiti šta je uzrok odbijanja. Za `advance-strelac` ranije je već odbijen [neutralni zahtev](../assets/images/sources/nemci/advance-front/generation-attempts.json), pa nije ponovljen. Novi prikazi nisu dobijeni ni povezani; postojeći art ostaje očuvan.
 
 [Pešadijski mitraljezac — oba borbena pogleda](../pages/catalog.html#vojnici/nemac-u-rovu/bocno) ima zaseban [bočni atlas](../assets/images/game-ready/vojnici/nemac-u-rovu-bocno.webp) od 16 poza (mirovanje, pucanje, pogodak, pad), ćelije 288 × 224 sa razmakom 4 px i figuru od 180 px. Izvorni frontalni atlas ostaje neizmenjen; oba pogleda u katalogu koriste isti postojeći hod i isto telo, bez dupliranja lika. [Izvor, prompt i mere](../assets/images/sources/nemci/trench-rifleman-side/generation.json) · [Priprema](../assets/images/sources/nemci/trench-rifleman-side/prepare.py). Vizuelni pregled vlasnika sledi.
@@ -234,7 +236,7 @@ Na [četniku sa šubarom](../pages/catalog.html#drugi-svetski-rat-3d/cetnik-suba
 
 Probna Pixel art varijacija četnika sa šubarom ima novo lice, kosu i gušću tamnu bradu na teksturi od 1024 × 1024. Obe varijacije koriste isti model, animacije i srebrnu kokardu, a osnovna ostaje prvi prikaz u katalogu. [Probna varijacija](../pages/catalog.html#drugi-svetski-rat-3d/cetnik-subara-3d/pixel-art) · [Poreklo i priprema](../assets/images/sources/cetnici/cetnik-subara-pixel-art/generation.json).
 
-Šinjel je isključivo zimska uniforma; [metapodaci kandidata](../core/gameplay/frontEnemyKinds.js) ograničavaju stražara na zimu.
+Šinjel je zimska uniforma.
 
 Partizan otpozadi ima pogled iz zadnje tri četvrtine. Njegova [priča](../catalog/stories/partisans.js) koristi bočnu projekciju od 40 px/m, a Neretva ga prikazuje pri 38 px/m. Njegovo telo ostaje visoko 1,8 m. Perspektivu i razmeru prikaza zadaj kroz projekciju cele figure.
 
@@ -402,7 +404,13 @@ Slike u [game-ready](../assets/images/game-ready) čuvaju se samo kao lossless W
 
 <a id="šest-ambijenata-sadašnjih-nivoa"></a>
 <a id="batina-izabrana-animirana-pozadina"></a>
+Oba bombaša imaju dopunski atlas sa četiri cele nacrtane poze reakcije na pogodak (320 ms): [original](../assets/images/game-ready/vojnici/bombas-original-hit.webp) i [puška](../assets/images/game-ready/vojnici/bombas-2-hit.webp). Ćelija ostaje 256 × 256 sa rubom 4 px; skala i oslonac na stopalima izmereni su prema njihovoj postojećoj idle pozi. [Poreklo originala](../assets/images/sources/partizani/bombas-original-hit/generation.json) i [poreklo druge varijante](../assets/images/sources/partizani/bombas-rifle-hit/generation.json) sadrže zahtev generatoru, izvor, pripremu i hash vrednosti. Glavni atlasi su netaknuti. Tokom bacanja zadržava se nacrtana poza sa punom ili praznom šakom prema stvarnom trenutku otpuštanja bombe; zaseban hit je ne sme prekriti i vratiti bombu u ruku.
+
 ### Izvori pozadina
+
+**Vis — pogodak i oštećenja aviona.** [Nacrtani slojevi](../assets/images/game-ready/efekti/aircraft-top-damage.webp) dodaju se od prvog gubitka zdravlja, pojačavaju ispod polovine i ostaju na uništenom avionu; svaka faza zadržava prethodne tragove. [Izvor, promptovi i priprema](../assets/images/sources/efekti/aircraft-top-damage/generation.json). [Prikaz](../core/actor/aircraft/FighterBomberSprite.js) zadržava nacrtana oštećenja, a popravka vraća odgovarajući izgled. Ceo avion ne sme zasvetleti pri pogotku (vlasnik, 2026-11-29). Varnice pri kontaktu metka prikazuje samo igra Vis, na stvarnoj tački udara koju prenosi mehanika projektila. Sudar i njegove varnice ne dodavati u katalog; tamo ostaju samostalna nacrtana stanja aviona (vlasnik, 2026-11-29). Slojevi su ograničeni originalnom providnošću i keširaju se jednom po fazi, pa silueta, razmera i sudar ostaju isti. Dim živog aviona crta se iza trupa. Provera u browseru za Spitfire, Hurricane, Breguet, Yak i kataloški Il-2 potvrđuje rast oštećenja bez promene alfa siluete; vlasnikov pregled nove dorade sledi.
+
+**Vis — prihvaćeno more i metak (vlasnik, 2026-11-29).** Ostaje [nova pixel-art morska pozadina](../assets/images/background/vis-ocean-redraw.webp), dve iste pločice 640 × 720 u slici 640 × 1440; [izvor, priprema i odluka vlasnika](../assets/images/sources/background/vis-ocean-redraw/generation.json). Igračev metak ostaje izvorna nacrtana [slika zrna](../assets/images/game-ready/projektili/granata.webp) u veličini 16 × 4 px, gotovo crna pomoću `brightness(0.12)` u [prikazu metka](../core/actor/projectiles/BulletSprite.js), a ne crni pravougaoni trag.
 
 | Grupa | Podaci i pregled |
 |---|---|

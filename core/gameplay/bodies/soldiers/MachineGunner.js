@@ -2,14 +2,18 @@ import Body from '../Body.js'
 import Cooldown from '../../Cooldown.js'
 import ProjectilePool from '../projectiles/ProjectilePool.js'
 import Bullet from '../projectiles/Bullet.js'
+import { firearmOf } from '../../Firearm.js'
+
+/** His MG 34, at its real rate; his rest after each short burst stands for changing its belt too. */
+const gun = firearmOf('mg34')
 
 /**
- * The machine gun seen from above: seconds between rounds, rounds in a burst, seconds of rest after a burst and before
- * the first, the round speed in metres a second, and where the muzzle is from the gunner's place: `ahead` of it and to
+ * The machine gun seen from above: seconds between rounds (its MG 34's), rounds in a burst, seconds of rest after a
+ * burst and before the first, the round speed in metres a second, and where the muzzle is from the gunner's place: `ahead` of it and to
  * his right, `side`, as his gun is drawn. Measured from the earlier pixel gunner at 40 px a metre, where a man is
  * 1.8 m tall.
  */
-export const machineGun = { reload: .1, burst: 5, pause: 3, speed: 15, muzzle: { ahead: 1.55, side: .3 } }
+export const machineGun = { reload: gun.repeat, burst: 5, pause: 3, speed: 15, muzzle: { ahead: 1.55, side: .3 } }
 
 /** The gunner holds fire, or fires bursts where he aims as often as his gun allows, or lies dead. */
 const states = {
@@ -19,8 +23,7 @@ const states = {
 }
 
 /**
- * A machine gunner lying behind his gun, seen from above, who turns it anywhere; his place is the gun's pivot. His
- * rounds hit the living ones of `targets` and kill with one hit. `clock` is the game clock, and he fires only while
+ * A machine gunner lying behind his gun, seen from above, who turns it anywhere; his place is the gun's pivot. His rounds hit the living ones of `targets` and kill with one hit. `clock` is the game clock, and he fires only while
  * `canFire()`.
  */
 export default class MachineGunner extends Body {

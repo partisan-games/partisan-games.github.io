@@ -1,16 +1,35 @@
+import { weaponStatistics } from './weaponStatistics.js'
+
+const automaticTypes = ['Automat', 'Puškomitraljez', 'Univerzalni mitraljez']
+/** Seconds to fill a gun again, which no source gives; the same for every gun until one does. */
+const reloadSeconds = 3
+
 /**
- * The partisans' guns: a bolt-action rifle, a shot a click, five rounds in its clip; and the ZB vz. 26 light machine
- * gun, firing while the trigger is held, twenty rounds in its magazine. `repeat` is the seconds between shots,
- * `reload` the seconds to fill it again, `reach` metres and `damage` the range of a hit's damage.
+ * A gun of `weaponStatistics` by its `key`, from its real values: an automatic fires while its trigger is held at its
+ * cyclic rate, any other gun once a pull at its practical rate; it holds its `magazine` of rounds, then takes `reload`
+ * seconds to fill, and reaches its effective range in metres times the game's `scale`, or `reach` where no range is
+ * known, with its bullet's `speed` at the same scale; one that fires no rounds, as a flamethrower, is null. The damage
+ * of a hit is the game's own.
  */
-export const firearms = {
-  rifle: { automatic: false, repeat: .7, magazine: 5, reload: 3, reach: 300, damage: [80, 120] },
-  machineGun: { automatic: true, repeat: .12, magazine: 20, reload: 3, reach: 300, damage: [40, 60] },
+export function firearmOf(key, { scale = 1, reach } = {}) {
+  const { type, rounds, rate, practicalRate, range, velocity } = weaponStatistics[key]
+  const automatic = automaticTypes.includes(type)
+  const perMinute = automatic || !practicalRate ? rate && (rate[0] + rate[1]) / 2 : practicalRate
+  if (!perMinute) return null
+  return { automatic, repeat: 60 / perMinute, magazine: parseInt(rounds), reload: reloadSeconds,
+    reach: range ? range[1] * scale : reach, speed: velocity * scale }
 }
 
 /**
- * A gun in a shooter's hands: it fires when its trigger is pulled, a rifle once a pull, an automatic again and again
- * while it is held, each shot after `repeat` seconds. Its last round spent, it reloads for `reload` seconds.
+ * How far off, in radians either way, a soldier's shot may go at a target `distance` real metres away, as a rifleman's
+ * under fire: within some 50 m he mostly hits a man, at 200 m rarely and beyond hardly ever, though his gun reaches.
+ */
+export const aimError = distance => .0011 * Math.sqrt(distance)
+
+/**
+ * A gun in a shooter's hands, of the kind `firearmOf` gives: it fires when its trigger is pulled, a rifle once a pull,
+ * an automatic again and again while it is held, each shot after `repeat` seconds. Its last round spent, it reloads for
+ * `reload` seconds.
  */
 export default class Firearm {
   constructor(kind) {
@@ -18,6 +37,8 @@ export default class Firearm {
     this.rounds = kind.magazine
     this.wait = 0
     this.held = false
+    /** A pull of a gun that fires once a pull, waiting to fire as soon as the bolt is worked. */
+    this.pulled = false
   }
 
   get reloading() {
@@ -30,15 +51,20 @@ export default class Firearm {
     return 1 - this.wait / (this.reloading ? this.reload : this.repeat)
   }
 
-  /** Whether it fires now, with its trigger `held` or not this frame. */
+  /**
+   * Whether it fires now, with its trigger `held` or not this frame: at once if it is ready, or else a pull fires the
+   * moment it is ready again.
+   */
   pull(held, dt) {
     this.wait -= dt
-    const pulled = held && (this.automatic || !this.held)
+    if (held && !this.held) this.pulled = true
     this.held = held
     if (this.reloading && this.wait <= 0) this.rounds = this.magazine
+    const firing = this.automatic ? held : this.pulled
     // the time a shot is late carries over to the next, so its rate keeps to `repeat` at any frame rate
-    if (!pulled) this.wait = Math.max(0, this.wait)
-    if (!pulled || this.wait > 0) return false
+    if (!firing) this.wait = Math.max(0, this.wait)
+    if (!firing || this.wait > 0) return false
+    this.pulled = false
     this.rounds--
     this.wait += this.reloading ? this.reload : this.repeat
     return true

@@ -1,6 +1,7 @@
 import TopViewSprite from './TopViewSprite.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import AircraftPropellers from './AircraftPropellers.js'
+import aircraftDamage from './aircraftDamage.js'
 
 /**
  * How it looks: seconds between solid and faint while it is safe; the propeller seen edge on, in shares of the plane's
@@ -17,8 +18,8 @@ const propellerFrames = [{ span: 1, alpha: .55 }, { span: .82, alpha: .35 }, { s
  * It only reads the body.
  */
 export default class FighterBomberSprite extends TopViewSprite {
-  constructor(body, { src, projection, camera }) {
-    super(body, src, { projection, camera })
+  constructor(body, { src, projection, camera, roundArt }) {
+    super(body, src, { projection, camera, roundArt })
     this.gunSound = new Sound('aircraft-gun.mp3', { profile: 'rifle', spatial: { getPosition: () => this.position } })
     this.bombSound = new Sound('explosion.mp3', { profile: 'explosion', spatial: { getPosition: () => this.position } })
     this.sounds.push(this.gunSound, this.bombSound)
@@ -36,6 +37,12 @@ export default class FighterBomberSprite extends TopViewSprite {
   /** A damaged plane smokes and a shot down one burns. */
   get burning() {
     return this.flammable && (this.body.dead || this.body.damaged)
+  }
+
+  get picture() {
+    const { body } = this
+    const level = body.dead ? 3 : body.damaged ? 2 : body.health.current < body.health.maximum ? 1 : 0
+    return aircraftDamage(this.image, level)
   }
 
   update(dt) {

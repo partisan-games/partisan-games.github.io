@@ -1,10 +1,20 @@
 {
   "schemaVersion": 1,
-  "measuredAt": "2026-11-29T15:15:38.275892+00:00",
-  "baseRevision": "54d01d872a15c116297cb88031e7360a7d7a402b",
+  "measuredAt": "2026-11-29T18:36:48.650414+00:00",
+  "baseRevision": "f30a7cf6fd69457917e6b19e4c47f7e6be26f2ab",
   "scope": "Art linked by docs/ART.md, including shared variants; not all unused library art or a runtime/visual acceptance test.",
   "interpretation": "imageFrames counts file-container frames. A PNG atlas normally has one; named sprite clips require metadata and a runtime mapping. hashes detect exact input changes, not art quality.",
   "images": [
+    {
+      "asset": "assets/images/background/vis-ocean-redraw.webp",
+      "sha256": "7e82c07cef32ab8979e5743f53370b43b6d55590de9f34141cf3f869ecaf7e22",
+      "kind": "WEBP",
+      "width": 640,
+      "height": 1440,
+      "imageFrames": 1,
+      "hasTransparentPixelsInFirstFrame": false,
+      "distinctImageFrames": 1
+    },
     {
       "asset": "assets/images/buildings/bunker-house.png",
       "sha256": "843cfe12b880b643400ef5ad0a79d4f5c6959aa60d0272612f0d4cede5a93b17",
@@ -226,6 +236,16 @@
       "distinctImageFrames": 1
     },
     {
+      "asset": "assets/images/game-ready/efekti/aircraft-top-damage.webp",
+      "sha256": "80196f2d5148f6aa76868c2076f5377232c38057c17a7449cffdc425a8ff6171",
+      "kind": "WEBP",
+      "width": 792,
+      "height": 264,
+      "imageFrames": 1,
+      "hasTransparentPixelsInFirstFrame": true,
+      "distinctImageFrames": 1
+    },
+    {
       "asset": "assets/images/game-ready/efekti/padobran-sleganje.webp",
       "sha256": "910a4306bbfd5239f14466b2a7ac53cb3edc3edd64def5f7b8a7bf240d12e2f9",
       "kind": "WEBP",
@@ -271,6 +291,16 @@
       "kind": "WEBP",
       "width": 192,
       "height": 96,
+      "imageFrames": 1,
+      "hasTransparentPixelsInFirstFrame": true,
+      "distinctImageFrames": 1
+    },
+    {
+      "asset": "assets/images/game-ready/projektili/granata.webp",
+      "sha256": "feb7881343cac2324ef95cf373d8860dd1aec076c51f2d54336b63f9b1df9ddb",
+      "kind": "WEBP",
+      "width": 32,
+      "height": 8,
       "imageFrames": 1,
       "hasTransparentPixelsInFirstFrame": true,
       "distinctImageFrames": 1
@@ -406,6 +436,16 @@
       "distinctImageFrames": 1
     },
     {
+      "asset": "assets/images/game-ready/vojnici/bombas-2-hit.webp",
+      "sha256": "8e743f5405a4881b33e9dafda44d00933fb3e3592af41c2f43aa7c27566567f9",
+      "kind": "WEBP",
+      "width": 1056,
+      "height": 264,
+      "imageFrames": 1,
+      "hasTransparentPixelsInFirstFrame": true,
+      "distinctImageFrames": 1
+    },
+    {
       "asset": "assets/images/game-ready/vojnici/bombas-2-sprites.webp",
       "sha256": "faf3a67f24987346116bc39f385aee02c5134d9ee29330e1114ead085868207e",
       "kind": "WEBP",
@@ -421,6 +461,16 @@
       "kind": "WEBP",
       "width": 2112,
       "height": 792,
+      "imageFrames": 1,
+      "hasTransparentPixelsInFirstFrame": true,
+      "distinctImageFrames": 1
+    },
+    {
+      "asset": "assets/images/game-ready/vojnici/bombas-original-hit.webp",
+      "sha256": "0300d0fc343d2eda190cbb8826c2846476b7678d5f89c3ec32d525fb04f0eb02",
+      "kind": "WEBP",
+      "width": 1056,
+      "height": 264,
       "imageFrames": 1,
       "hasTransparentPixelsInFirstFrame": true,
       "distinctImageFrames": 1
@@ -883,11 +933,15 @@
     },
     {
       "path": ".agents/skills/game-asset-import/SKILL.md",
-      "sha256": "af00315094c751675acaabc05438245eafa41eec5916a99713f44161b3ef0d7f"
+      "sha256": "e418f3469bcf115fda112f058cb92b1b372614a0cdc0900ecff55d0bff6960fb"
     },
     {
       "path": "assets/images/background/batina-1944/layout.json",
       "sha256": "8a5fdcf65555c5cc2a7330a92ca57a573ccf496746a53e5c44fc0eca617ac458"
+    },
+    {
+      "path": "assets/images/background/vis-ocean-redraw.webp",
+      "sha256": "7e82c07cef32ab8979e5743f53370b43b6d55590de9f34141cf3f869ecaf7e22"
     },
     {
       "path": "assets/images/buildings/bunker-house.png",
@@ -978,6 +1032,10 @@
       "sha256": "083d5f6ae6d2731fdd1b732507c8069229b08a5762970b91b490e232d6e4aaed"
     },
     {
+      "path": "assets/images/game-ready/efekti/aircraft-top-damage.webp",
+      "sha256": "80196f2d5148f6aa76868c2076f5377232c38057c17a7449cffdc425a8ff6171"
+    },
+    {
       "path": "assets/images/game-ready/efekti/padobran-sleganje.webp",
       "sha256": "910a4306bbfd5239f14466b2a7ac53cb3edc3edd64def5f7b8a7bf240d12e2f9"
     },
@@ -996,6 +1054,10 @@
     {
       "path": "assets/images/game-ready/polozaji/shore-mg-gun.webp",
       "sha256": "4eae4014b8575702693a20f08df14dfec24e28e29103590c6d632000ae9a89d4"
+    },
+    {
+      "path": "assets/images/game-ready/projektili/granata.webp",
+      "sha256": "feb7881343cac2324ef95cf373d8860dd1aec076c51f2d54336b63f9b1df9ddb"
     },
     {
       "path": "assets/images/game-ready/tenkovi/nemacki-tenk-cev-pixel.webp",
@@ -1050,12 +1112,20 @@
       "sha256": "1cca6bd1c02dd67e5a5b85c04bc29cbf90cf2de290c0d79d8ad0fa30e91e2940"
     },
     {
+      "path": "assets/images/game-ready/vojnici/bombas-2-hit.webp",
+      "sha256": "8e743f5405a4881b33e9dafda44d00933fb3e3592af41c2f43aa7c27566567f9"
+    },
+    {
       "path": "assets/images/game-ready/vojnici/bombas-2-sprites.webp",
       "sha256": "faf3a67f24987346116bc39f385aee02c5134d9ee29330e1114ead085868207e"
     },
     {
       "path": "assets/images/game-ready/vojnici/bombas-original-dorada.webp",
       "sha256": "23fd9bf02c5c509f8bc8ac060ecd84e174ed7333141cb32753dd6790fd056a63"
+    },
+    {
+      "path": "assets/images/game-ready/vojnici/bombas-original-hit.webp",
+      "sha256": "0300d0fc343d2eda190cbb8826c2846476b7678d5f89c3ec32d525fb04f0eb02"
     },
     {
       "path": "assets/images/game-ready/vojnici/bombas-sprites.webp",
@@ -1198,6 +1268,10 @@
       "sha256": "2e31185a7e935384439863b078c10634d9442f283c41e3b739f61acb31235eb9"
     },
     {
+      "path": "assets/images/sources/background/vis-ocean-redraw/generation.json",
+      "sha256": "b1e1e8cd2fd05ed508105b0271522bcf8684eb268f39bdc75c249719e011d61c"
+    },
+    {
       "path": "assets/images/sources/buildings/kraljevo-fasade/generation.json",
       "sha256": "1d0fdbf15281eb3cc1d2654147b983c0ad213ab978b794f1ae07445da40b586f"
     },
@@ -1254,6 +1328,10 @@
       "sha256": "ab8200f88c3a2fc241ac7817479ec3640cc789b98382f59f146dfb0de08ac95b"
     },
     {
+      "path": "assets/images/sources/efekti/aircraft-top-damage/generation.json",
+      "sha256": "40c5cfd8c96b9591427739a0f1ff97d0a9a9c1a0e63a8e0ec20c1293d6043afd"
+    },
+    {
       "path": "assets/images/sources/efekti/padobran-sleganje/doskok-istrazivanje.md",
       "sha256": "55d71bcf57f3b595962db3aa90da73dff0e644706ad6c0dcededf53048d3884e"
     },
@@ -1268,6 +1346,10 @@
     {
       "path": "assets/images/sources/nemci/advance-backpack-front/prepare.py",
       "sha256": "f0b1c043241f9698cdca86b8defeaa0accb9c1c708cda81a93eebac9d9b5e65f"
+    },
+    {
+      "path": "assets/images/sources/nemci/advance-front/generation-attempts.json",
+      "sha256": "b76a5928bbbffc83150d5c66dc9246571db3ac4d7f3106609b9c3f97ee845ae9"
     },
     {
       "path": "assets/images/sources/nemci/advance-gunner-front/generation.json",
@@ -1318,6 +1400,10 @@
       "sha256": "522c95a4dbfc472e6b0f1142a480cc21ff41cb8ee6f51c9069dd05d235389433"
     },
     {
+      "path": "assets/images/sources/nemci/franjo-kluz-front/neutral-generation-attempt.json",
+      "sha256": "6f9c213b06f9577e6a20e5d62a903f27dcc2c378847e474b8f57229fbaa6a852"
+    },
+    {
       "path": "assets/images/sources/nemci/franjo-kluz-strelac/generation.json",
       "sha256": "dede4617092b08dbaaaa339af3f4dc5cd09de1b98c35123980dfb227c3ebfbcd"
     },
@@ -1362,12 +1448,20 @@
       "sha256": "9ef3dc80f900a65781d57c6818578253f35c3414e5d2656bf377f892c60b0f28"
     },
     {
+      "path": "assets/images/sources/nemci/ss-soldier-pixel-art/generation-attempts.json",
+      "sha256": "d61869ba7edfc08d09be05e6104ce66dce6f5be103ca541ad235595a87d99ec0"
+    },
+    {
       "path": "assets/images/sources/nemci/street-covered-gunner-side/generation.json",
       "sha256": "0641f928e8650fb3fe8627685ed5796991f36fec639e68872d9360f3ad08e58f"
     },
     {
       "path": "assets/images/sources/nemci/street-covered-gunner-side/prepare.py",
       "sha256": "e7a68400b8864f537b3fd858b12d7a595291dc19b112cacb5700098091167d66"
+    },
+    {
+      "path": "assets/images/sources/nemci/street-rifleman-side/neutral-generation-attempt.json",
+      "sha256": "933972b952edb9f7c39f5774ac3962e365b2cf08f0505884ac0c3dc1cd86992f"
     },
     {
       "path": "assets/images/sources/nemci/street-sentry-side/generation.json",
@@ -1404,6 +1498,14 @@
     {
       "path": "assets/images/sources/partizani/bombas-original-animacije/generation.json",
       "sha256": "965d1a6de06ce875b36f9a8a10cd94cc5bb3faee452066598aa4ec2e9681d252"
+    },
+    {
+      "path": "assets/images/sources/partizani/bombas-original-hit/generation.json",
+      "sha256": "11c63bd4b0ac2adb4ee7c7789474fee072e3e8705655c220b0a23c9290f9c9a4"
+    },
+    {
+      "path": "assets/images/sources/partizani/bombas-rifle-hit/generation.json",
+      "sha256": "ab3bafdbb705058e152ed4dba40b649d66b70e71a38b77d276493b2f4afbaf95"
     },
     {
       "path": "assets/images/sources/partizani/bombas-standard/generation.json",
@@ -1627,7 +1729,7 @@
     },
     {
       "path": "catalog/stories/partisans.js",
-      "sha256": "6a5bb74eb394f24bbe3fcc4b5142ecfd3b16e6ec1a58a58a4b8cf0ccce79142a"
+      "sha256": "194ed617943e623bf186d0f702d87ecead5d8e18bb129c40a0588b16b5f294a3"
     },
     {
       "path": "core/actor/actionArt.js",
@@ -1639,11 +1741,19 @@
     },
     {
       "path": "core/actor/aircraft/fighterBomberPlanes.js",
-      "sha256": "ae0bfa846fdf6c41718afa58a9cf176f48c0ad2ffa2a0768370ebaa99afd8738"
+      "sha256": "a42c9e580f1d4ae138aa5377ee347f5f0d75cf0a9536d553e316782d88439c49"
+    },
+    {
+      "path": "core/actor/aircraft/FighterBomberSprite.js",
+      "sha256": "7c936b991852fdc17da313214fef1c8aa13b0a7f0bf99454b2e0d7b55f12fd8d"
+    },
+    {
+      "path": "core/actor/projectiles/BulletSprite.js",
+      "sha256": "6be9e88e6e60bb5f7accc483f7210ed2232f203348111cccb86d23e13e9bde6b"
     },
     {
       "path": "core/actor/soldiers/cetnikArt.js",
-      "sha256": "8dafb4e0ca4d7c0857c4a3ce50f0995783393a16f93696391c2c6bd88e8b7dbd"
+      "sha256": "51d1dd307d7513f99e7045c9e81ca38b682ee4161ca65e0c9230c86397a36bc7"
     },
     {
       "path": "core/actor/soldiers/FrontSoldierSprite.js",
@@ -1655,23 +1765,19 @@
     },
     {
       "path": "core/actor/soldiers/grenadierArt.js",
-      "sha256": "b696df1611b5d0e95ab6e06558f0feb62143c767e5a387afca50eefe9b54286e"
+      "sha256": "a61969d7686cf4e9212c1016e73356763810f223f19adc85e20473bfc19072a0"
     },
     {
       "path": "core/actor/uniforms.js",
-      "sha256": "20c714dd11657de11db0af0054734c78b3f2c20fae044ea6278931c98cb9dc5a"
-    },
-    {
-      "path": "core/gameplay/frontEnemyKinds.js",
-      "sha256": "9529cf9c79dca197aa95ec5bf6c34ad48814e11881dd18f7ceaeeb828c88d726"
+      "sha256": "e9b73c9b08de875372646f8652b886f9e4a20ea71d54db8ebabb51ccc50273fd"
     },
     {
       "path": "core/gameplay/modelPerformance.js",
-      "sha256": "6489afbae8f04fc249c7ec45200f1758b2ae873993c48038ed62b325432b902e"
+      "sha256": "8240556ee0895a9511b0144d942180e0ed2b879ff50bebef4cdd45bcb2e5a261"
     },
     {
       "path": "core/gameplay/modelStatistics.js",
-      "sha256": "4a7a33d94c800a9ee3cf48c09f76f661ef62ed5460d40ff4359622859db52d82"
+      "sha256": "8e9a776a50994966791f2ed6489fa4ee38c2e0dbcf853ed35b3746a5f2e855d7"
     },
     {
       "path": "core/io/icons.js",
@@ -1731,7 +1837,7 @@
     },
     {
       "path": "docs/ART.md",
-      "sha256": "9a61109cd901cb8d7f79e83b2243602e9735d8f5d3984fa0690baa79b140760f"
+      "sha256": "30291a1f27d4a69031c4e78b1aaa6c6732b7bc28d07fffcfe2c75312a1e86187"
     },
     {
       "path": "docs/ISTORIJA.md",
@@ -1739,15 +1845,15 @@
     },
     {
       "path": "docs/KATALOG.md",
-      "sha256": "702f24f01e08af46de562ea0d9a13447ef32a690a4e459494c69b3f3f14b7334"
+      "sha256": "a7099ca969723a2741800112003062692cee4391aedca9ad156a562af992b591"
     },
     {
       "path": "docs/KONTEKST.md",
-      "sha256": "507c1a1a228c592d60c7781eb07b30cfa7968d5895ffc1486b35a3adf5aa8ce2"
+      "sha256": "7a01b61bc286dec8b997116bfb54e7e46411d91b7ac833d2e670333d4dde966e"
     },
     {
       "path": "docs/PLAN.md",
-      "sha256": "6f3e1f728ebdf6b13d56fba2573cdf26e9959e6d31020b81f53ff9e31ec58417"
+      "sha256": "e9bcc9fb05c24b85f89b62cc03680489fccb215a0282cea7078e75e51dbe8fc7"
     },
     {
       "path": "docs/references/ww2-yu/cetnicke-uniforme/README.md",
@@ -1767,11 +1873,11 @@
     },
     {
       "path": "docs/STATISTIKE.md",
-      "sha256": "29155c6710f7ee6f4edcfa252832434ce277a374642222cce51c32f4ebb7ed10"
+      "sha256": "01e1594c857004571959a53cebb55bfee38d7a9faafc724549b58a246d30cabf"
     },
     {
       "path": "docs/TESTING.md",
-      "sha256": "21d74b85f70820ed25a98901d2e830e1eedcd01584098a28c375eaaeb36d3d1e"
+      "sha256": "6ee54360f23b279609fbe05e81373a503e6ba7b357eccd53e7cfdbd8671147ff"
     },
     {
       "path": "docs/UNIFORME.md",
@@ -1779,11 +1885,11 @@
     },
     {
       "path": "index.html",
-      "sha256": "b9c89d2a00199842494641038c033e1342b83119b88d224962701662fac6fa06"
+      "sha256": "6fc6e18fa3ea726a508eeab5c09d6c92a4b19cf41fc33f7828e4c1112ad7b2f4"
     },
     {
       "path": "pages/catalog.html",
-      "sha256": "74e7b4269f6e0a439675ebdc0514e9a7726f59469121586029c6d51f8c5ac9dc"
+      "sha256": "fc2468b279a5858d7580e4414431c24eaac83b8dd1239730450fa6733bb5fa35"
     },
     {
       "path": "scenes/bitka/PromoLogo.js",
@@ -1803,7 +1909,7 @@
     },
     {
       "path": "scenes/drvar/Main.js",
-      "sha256": "62fe7edb28a9fe938843048a565117ec3d5f3217c5f23ac44105be7415a47def"
+      "sha256": "16c8b88911b37f20de215d405fa99625ca5fa6e5360c53205c02f8edd8dcc92e"
     },
     {
       "path": "scenes/drvar/scenery.js",

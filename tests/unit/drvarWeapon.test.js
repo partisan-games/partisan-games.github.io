@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
 import { Vector3 } from 'three'
 import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js'
-import Firearm, { firearms } from '/core/gameplay/Firearm.js'
+import Firearm, { firearmOf } from '/core/gameplay/Firearm.js'
 import { requestModels } from '/core3d/assets/models.js'
 import { description as rifle } from '/core3d/actor/derived/ww2/ResistanceFighter.js'
 import { description as machineGun } from '/core3d/actor/derived/ww2/SovietPartisan.js'
@@ -36,7 +36,7 @@ test('the selected Drvar weapon is visible below the crosshair on desktop and po
   const descriptions = { rifle: rifle.twoHandedWeapon, machineGun: machineGun.twoHandedWeapon }
   await requestModels(Object.values(descriptions))
   const player = { shotsFired: 0, vx: 0, vz: 0 }
-  let firearm = new Firearm(firearms.rifle)
+  let firearm = new Firearm(firearmOf('mauserM24'))
   const view = new WeaponView(player, () => firearm, descriptions)
   const renderer = {
     autoClear: true,
@@ -55,7 +55,7 @@ test('the selected Drvar weapon is visible below the crosshair on desktop and po
     const projected = view.pose.position.clone().addScaledVector(bore, distance).project(view.overlay.camera)
     assert.ok(Math.hypot(projected.x, projected.y) < 1e-6, 'the bore points toward the centre of the crosshair')
   }
-  for (const [kind, settings] of Object.entries(firearms)) {
+  for (const [kind, settings] of [['rifle', firearmOf('mauserM24')], ['machineGun', firearmOf('mg42')]]) {
     firearm = new Firearm(settings)
     view.update(0)
     const model = view.models[kind]

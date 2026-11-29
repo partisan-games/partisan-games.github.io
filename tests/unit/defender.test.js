@@ -21,7 +21,7 @@ test('a defender shoots down a paratrooper in the air, but not a soldier ducked 
   const body = new Character({ walks: false, reach: 300, damage: [200, 200], actions: { attack: .1 },
     pitchRange: { min: -Math.PI / 2, max: Math.PI / 2 }, targets: [hidden, falling] })
   body.y = body.size.height / 2
-  const defender = new Defender(body, { enemies: [hidden, falling], spread: 0, random: () => .5 })
+  const defender = new Defender(body, { enemies: [hidden, falling], random: () => .5 })
   play(body, defender, 4)
   assert.equal(falling.dead, true)
   assert.equal(hidden.alive, true)
