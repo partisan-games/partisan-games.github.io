@@ -1,0 +1,13 @@
+{
+  "actor": "vojnici/otpisani-strelac",
+  "prompt": "Draw a quiet SIDE-PROFILE character sheet of the same adult German WWII infantry rifleman in reference 1, for a historical video game. Preserve his recognisable clean-shaven angular face, dark steel helmet, plain muted grey-green field tunic with four flap pockets, grey trousers, black tall boots, leather belt and cartridge pouches, and brown wooden-stock rifle with leather sling. Reference 2 is only the construction reference for an ordinary enlisted field uniform: upper-left figure, not the officers or other uniforms. Keep the original restrained pixel illustration, thin selective charcoal contours, readable face, plain low-contrast fabric shading, natural adult proportions and small helmet, no cartoon exaggeration or camouflage-like mottling. All figures stand in true SIDE PROFILE facing SCREEN RIGHT. ONE ROW, FOUR equally spaced full-body quiet-standing poses: rest, tiny inhale, tiny exhale, rest. Same feet and head position, with only a very small change in shoulders from breathing. Rifle is carried low across waist angled down, hands relaxed and finger away from trigger. No aiming, firing, injuries, falls or combat action. Same exact person, clothing and body scale in every pose. At least250px real drawn height per figure so the face and equipment remain readable. Plenty of transparent margin around each figure, same foot baseline and no overlapping cells. No text, grid, scene, floor, shadow or additional people. Genuine transparent alpha. Return only this new right-facing neutral standing sheet; the approved frontal art is preserved.",
+  "requestId": "c06b5422-e78f-4645-8a47-d1ff837c1861",
+  "date": "2026-11-29",
+  "scope": "Only four quiet standing poses in the missing view; no aiming, firing, injury, blood or death.",
+  "references": [
+    "assets/images/sources/nemci/street-rifleman-side/neutral-reference.png",
+    "docs/references/ww2-yu/nemacke-uniforme/images/us-war-department-1945-plate-01.jpg"
+  ],
+  "result": "moderation_blocked; output stage; categories other; safety_violations=[abuse]",
+  "outcome": "No image returned. Existing art and catalogue remain unchanged. No equivalent retry."
+}

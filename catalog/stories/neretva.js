@@ -1,18 +1,24 @@
-import FrontSoldier, * as frontSoldierModule from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
-import FrontSoldierSprite from '/core/actor/soldiers/FrontSoldierSprite.js'
-import { germanTrenchArt, chetnikTrenchArt } from '/core/actor/soldiers/frontStandingArt.js'
+import SideSoldier, * as sideSoldierModule from '/core/gameplay/bodies/soldiers/SideSoldier.js'
+import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
+import { yawOf } from './helpers.js'
+import { germanTrenchViews } from '/core/actor/soldiers/frontStandingArt.js'
 import scales from '../scales.js'
-
-/** The free-standing figure uses the same body as a soldier behind a trench. */
-const trench = faction => stage => {
-  const body = new FrontSoldier({ ...frontSoldierModule.trenchSoldier, x: stage.width / 2 / stage.projection.pxPerMeter })
-  stage.add(body, new FrontSoldierSprite(body, { art: faction === 'nemci' ? germanTrenchArt : chetnikTrenchArt, projection: stage.projection, camera: stage }))
-  return body
-}
 
 const game = 'Neretva, Otpisani'
 
 export const soldiers = [
-  { id: 'nemac-u-rovu', art: germanTrenchArt, catalogGroup: ['Vojnici', 'Nemci'], name: 'Rovovski strelac', game, pxPerMeter: scales.front, block: frontSoldierModule, create: trench('nemci') },
-  { id: 'cetnik-strelac', art: chetnikTrenchArt, aliases: ['cetnik-u-rovu'], catalogGroup: ['Vojnici', 'Četnici'], name: 'Strelac', game, pxPerMeter: scales.front, block: frontSoldierModule, create: trench('cetnici') },
+  { id: 'nemac-u-rovu', art: germanTrenchViews.front, artViews: germanTrenchViews,
+    catalogGroup: ['Vojnici', 'Nemci'], name: 'Pešadijski mitraljezac', game, pxPerMeter: scales.front, block: sideSoldierModule,
+    lookLabel: 'Pogled', looks: [
+      { id: 'spreda', name: 'Spreda', value: 'front' },
+      { id: 'bocno', name: 'Bočno', value: 'side' },
+    ],
+    create(stage, way, view = 'front') {
+      const kind = { ...sideSoldierModule.sideSoldiers.germanInfantry, kneel: undefined }
+      const body = new SideSoldier({ kind, x: stage.width / 2 / stage.projection.pxPerMeter, y: kind.size.height / 2,
+        yaw: yawOf(way), targets: [stage.dummy], clock: stage.session.clock })
+      stage.add(body, new SideSoldierSprite(body, { art: germanTrenchViews[view], projection: stage.projection, camera: stage }))
+      return body
+    } },
+
 ]

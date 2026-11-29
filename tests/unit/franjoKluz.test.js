@@ -65,7 +65,7 @@ test('airfield loaders work in peace and take cover during a raid while the new 
   t.mock.method(scene.guard, 'underAttack', () => true)
   play(scene, .1)
   assert.ok(loaders.every(({ body }) => body.state === 'idle' && body.shotsFired === 0))
-  assert.ok(gunners.every(({ body, view }) => body.shotsFired > 0 && view.sheet.art.src.includes('partisan-lmg')))
+  assert.ok(gunners.every(({ body, view }) => body.shotsFired > 0 && view.art.src.includes('partisan-lmg')))
 })
 
 /** Where the plane is on the screen. */

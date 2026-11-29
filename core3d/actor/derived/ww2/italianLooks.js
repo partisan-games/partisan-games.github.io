@@ -3,6 +3,7 @@ import { infantryWeapons } from './partisanLooks.js'
 import { description as soldier } from './Soldier.js'
 import shapeM33 from './shapeM33.js'
 import soldierFace from './soldierFace.js'
+import { murgeInfantry, murgeMachineGunner } from '/core/actor/uniforms.js'
 
 const model = { ...soldier.model, size: 1.74, fitVisible: true, animDict: {} }
 const box = new THREE.BoxGeometry(1, 1, 1)
@@ -142,7 +143,13 @@ function soilUniform(figure, { amount, seed }) {
   })
 }
 
+const { rifle, berthier, mp40, mg } = infantryWeapons
+/** The Italian guns of the Murge division of 1943, for which the shared models stand in. */
+const italianFirearms = new Map([[rifle, 'carcanoM91'], [berthier, 'carcanoM91'], [mp40, 'mab38'], [mg, 'breda30']])
+
 function look(name, weapon, jacket, trousers, helmet, equip, face, wear, machineGunner = false) {
+  const baseUniform = machineGunner ? murgeMachineGunner : murgeInfantry
+  const uniform = equip === winterCoat ? { ...baseUniform, name: 'Sivozeleni šinjel preko poljske uniforme' } : baseUniform
   const outfit = {
     'mat_2-Chest.jpg': jacket, 'mat_7-Arms.jpg': jacket, 'mat_9-Arms.jpg': jacket,
     'mat_5-Pelvis.jpg': trousers, 'mat_11-Legs.jpg': trousers, 'mat_6-Feet.jpg': 0x655747,
@@ -150,7 +157,7 @@ function look(name, weapon, jacket, trousers, helmet, equip, face, wear, machine
     'mat_0-Hands.jpg': skinTones[face.portrait],
     'mat_10-Face.jpg': 0xffffff, 'mat_12-Eyes.jpg': 0xffffff,
   }
-  return { name, model, weapon, outfit, portrait: face.portrait, equip(figure) {
+  return { name, uniform, model, weapon, firearm: italianFirearms.get(weapon), outfit, portrait: face.portrait, equip(figure) {
     shapeM33(figure)
     soldierFace(figure, face)
     if (wear) soilUniform(figure, wear)
@@ -161,7 +168,6 @@ function look(name, weapon, jacket, trousers, helmet, equip, face, wear, machine
   } }
 }
 
-const { rifle, berthier, mp40, mg } = infantryWeapons
 export const italianLooks = {
   rifle: look('Italian rifleman · field pouches', rifle, 0x8b9383, 0x808778, 0x626b56, pouches, { portrait: 0, jaw: .23, nose: -.007, chin: -.004 }),
   rifleCoat: look('Italian rifleman · winter coat', rifle, 0x768071, 0x717969, 0x899080, winterCoat, { portrait: 1, jaw: -.18, nose: .016, chin: .009 }, { amount: .28, seed: 1 }),

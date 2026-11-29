@@ -1,3 +1,6 @@
+import { rifle } from '/core3d/actor/weaponModels.js'
+import { germanBlueGrey } from '/core/actor/uniforms.js'
+
 const animDict = {
   idle: 'Rifle Aiming Idle',
   walk: 'Rifle Walk',
@@ -17,10 +20,9 @@ export const coverClips = { run: 'Rifle Run', crouch: animDict.crouch, aim: anim
 /** The one German rifleman, loaded with the clips of both ways he fights. */
 export const meshModel = { file: 'german-soldier.fbx', angle: Math.PI, prefix: 'character/soldier/', size: 1.8,
   animDict: { ...animDict, coverRun: coverClips.run, coverDead: coverClips.dead } }
-export const twoHandedWeaponModel = { file: 'weapon/rifle.fbx', scale: 1.33, angle: Math.PI }
 
 /** What to load; a game awaits requestModels(models) before it creates one of these. */
-export const models = [meshModel, twoHandedWeaponModel]
+export const models = [meshModel, rifle]
 
 /** How it looks, sounds and acts, for a character made of a body and its model. */
-export const description = { model: meshModel, animDict, twoHandedWeapon: twoHandedWeaponModel, attackSound: 'rifle.mp3', body: { reach: 10 } }
+export const description = { firearm: 'kar98k', uniform: germanBlueGrey, model: meshModel, animDict, twoHandedWeapon: rifle, attackSound: 'rifle.mp3', body: { reach: 10 } }

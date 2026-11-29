@@ -1,0 +1,84 @@
+{
+  "date": "2026-11-29",
+  "tool": "built-in image_gen",
+  "source": "poses.png",
+  "prompt": "Draw the missing SIDE-VIEW combat poses for the specific historical German infantryman in the reference atlas, for a WWII history game. This is the existing trench rifleman, with his exact same narrow angular clean-shaven adult face, small charcoal steel helmet, dark plain feldgrau tunic and matching trousers, brown leather belt and pouches, black tall boots and brown wooden-stock bolt-action rifle. No changes of uniform, no new insignia, no new person. Match the restrained realistically proportioned pixel-art drawing in reference; no exaggerated head, cartoon, anime, photorealism or noisy camouflage-like shading. Use the already side-facing walking poses of reference rows2-3 to understand his exact profile; the new sheet faces SCREEN RIGHT in every active pose. FOUR COLUMNS by FOUR ROWS, sixteen isolated full-body poses on true transparent alpha, identical cell size, generous empty gutters and one scale/baseline. Row1: four almost identical standing idle poses, weapon carried low across torso pointed right, subtle breathing with steady boots and helmet. Row2: four aiming/firing-action frames with rifle shouldered horizontally right: aim, small shoulder recoil, settle, aim. Do not draw projectiles, fire, muzzle flashes or smoke; runtime supplies the effect. Row3: four brief non-graphic hit reactions: shoulder flinch, small backward lean, brace, regain balance. Row4: four non-graphic fatal fall poses of this same adult historical character: knees buckle, lowers onto hip and elbow, settles onto side, final relaxed motionless side-lying body entirely horizontal with rifle beside hands. Preserve the modest dark-red tunic hit mark already present in reference final row; no additional gore, exposed injury or blood spray. Final figure remains clearly the same man in the same uniform and helmet, fully contained with boots and weapon inside its own cell. Draw at native detail appropriate for a 180px standing person or above, not magnified coarse pixel blocks. Keep plain fabric plain; minimal controlled shadows and thin charcoal contours. No scene, ground, cast shadow, background rectangles, labels, grid lines or extra people. Output only this new side-view 4x4 sprite sheet, not a copy of the original atlas.",
+  "references": [
+    "assets/images/game-ready/vojnici/nemac-u-rovu.webp",
+    "docs/UNIFORME.md#poljske-jednobojne-uniforme"
+  ],
+  "identity": "Isti rovovski strelac; tamna poljska uniforma, čelični šlem, smeđa kožna oprema i drveni kundak.",
+  "historicalContext": "718. pešadijska divizija je dodeljena jedinica kataloga, procenjena prema uniformi; nema nove istorijske identifikacije.",
+  "output": "assets/images/game-ready/vojnici/nemac-u-rovu-bocno.webp",
+  "preparation": "prepare.py",
+  "view": "side",
+  "cell": [
+    288,
+    224
+  ],
+  "gutter": 4,
+  "anchor": [
+    144,
+    208
+  ],
+  "standingPixels": 180,
+  "sourceStandingPixels": 281,
+  "cuts": {
+    "x": [
+      0,
+      315,
+      630,
+      946,
+      1261
+    ],
+    "y": [
+      0,
+      340,
+      650,
+      970,
+      1247
+    ]
+  },
+  "roots": [
+    [
+      164,
+      164,
+      164,
+      164
+    ],
+    [
+      140,
+      148,
+      145,
+      145
+    ],
+    [
+      159,
+      163,
+      162,
+      160
+    ],
+    [
+      145,
+      135,
+      155,
+      150
+    ]
+  ],
+  "rows": [
+    "idle",
+    "attack",
+    "hit",
+    "dead"
+  ],
+  "sharedMovement": "Postojeći hod walkRight iz nemac-u-rovu.webp; isti izvor i fizička razmera za oba borbena pogleda.",
+  "sha256": {
+    "poses.png": "2bf499b96f27a16c5ecd72b5c1425406629a774babb128573a39883726c70dcf",
+    "assets/images/game-ready/vojnici/nemac-u-rovu-bocno.webp": "b14cac1e6ec722d0dce5083beecf516b8fd7aae2695462a4f7c0a87b053f2d05"
+  },
+  "preservedFrontSha256": "ed9b453080fe3dc509b69aedde66e67cd2ad02ad8086019e328e8bdb75a4c579",
+  "muzzle": [
+    228,
+    66
+  ]
+}

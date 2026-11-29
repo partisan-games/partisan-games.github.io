@@ -1,6 +1,7 @@
 import Background from '/core/objects/Background.js'
 import SideSoldier, { sideSoldiers } from '/core/gameplay/bodies/soldiers/SideSoldier.js'
-import PartisanSprite from '/core/actor/soldiers/PartisanSprite.js'
+import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
+import { partisanArt } from '/core/actor/reinforcementArt.js'
 import { sideProjection } from '/core/actor/projection.js'
 
 /** The picture's own size and scale: its stone piers say a metre is about 25 of its pixels. */
@@ -33,7 +34,7 @@ export default class BridgeCrossing {
       const body = new SideSoldier({ kind: sideSoldiers.runner, role: 'runner', x: start - i * column.apart, groundAt, yaw: 0 })
       body.speed = column.speed
       body.setState('move')
-      return { body, view: new PartisanSprite(body, { projection }) }
+      return { body, view: new SideSoldierSprite(body, { art: partisanArt.runner, projection }) }
     })
     this.drawables = this.men.flatMap(({ body, view }) => [body, view])
     this.elapsed = 0

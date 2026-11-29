@@ -71,7 +71,7 @@ try {
               burn = true
               origin = model.flame.mesh.position.toArray().map(round)
               if (model.flameKind.weaponMuzzle) {
-                const muzzle = model.anim.twoHandedWeapon.localToWorld(new Vector3(...model.flameKind.weaponMuzzle))
+                const muzzle = model.anim.muzzle.getWorldPosition(new Vector3())
                 weaponError = Math.max(weaponError ?? 0, round(muzzle.distanceTo(model.flame.mesh.position)))
               }
             }

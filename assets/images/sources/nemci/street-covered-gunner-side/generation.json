@@ -1,0 +1,110 @@
+{
+  "date": "2026-11-29",
+  "tool": "built-in image_gen",
+  "source": "poses.png",
+  "prompt": "Draw the missing SIDE-VIEW combat animation poses of the EXACT SAME kneeling historical German infantry gunner in the reference atlas, for a WWII history video game. Preserve the same adult long angular clean-shaven face, natural small charcoal steel helmet, plain muted grey-green tunic and trousers, clearly visible BROWN Y-STRAPS over BOTH shoulders and chest, brown leather belt and pouches, DARK GLOVES and brown-dark boots. Same slim dark firearm with the narrow PERFORATED BARREL SHROUD and brown wooden stock from the reference; preserve this exact gun, not a different weapon, not a launcher, no huge tube. The reference standing-scale is285px while his kneeling idle figure is200px: he must STAY LOW, ONE KNEE ON THE GROUND and other boot planted, not become a standing man. Use the reference's existing low moving poses only to understand his profile. All new active poses FACE SCREEN RIGHT in clear side profile. Match existing restrained realistic pixel art, thin selective dark outlines and quiet broad shaded clusters, plain cloth stays plain, normal adult anatomy; no anime, cute caricature, giant head, photorealism or noisy camouflage shading. ONE sprite sheet, exact FOUR COLUMNS by FOUR ROWS,16 complete isolated poses, equal cells, same body scale, constant ground baseline, generous true transparent margins. Row1 four almost identical KNEELING idle poses with gun lowered slightly across front pointing right, gentle chest breathing, fixed grounded knee/boot and stable helmet. Row2 four KNEELING automatic firing-action poses, same one-knee stance, shouldered gun pointed horizontally RIGHT, tiny recoil into shoulder then returns to aim. Keep both gloved hands correctly gripping gun; slim ventilated barrel muzzle smaller than a hand. Do not draw flashes, smoke, projectiles or fire, runtime supplies them. Row3 four brief non-graphic hit reactions while KNEELING: small shoulder flinch, slight lean back, brace, recover in the same kneel, modest dark-red left upper chest tunic stain as in reference. Row4 four non-graphic fatal fall poses STARTING FROM KNEEL: loses balance, sinks onto hip and elbow, lowers torso onto side, final relaxed fully horizontal motionless side-lying body with same gun alongside the hands. The small dark-red chest mark persists through all fall frames and final pose. No exposed injury, gore or blood spray. Retain helmet, gloves, both Y-straps, pouches, boots and same slender perforated gun throughout. Final horizontal whole figure and gun must fit cell fully without cropping. No new symbols or uniform changes, no scene, floor, shadows, grey/white rectangles, text, grid or extra people. True transparent alpha background. Output ONLY this new 4x4 SIDE pose sheet; existing front and low-walking atlas remains unchanged.",
+  "references": [
+    "assets/images/game-ready/vojnici/otpisani-machine-gunner-pixel-sprites.webp",
+    "docs/UNIFORME.md#poljske-jednobojne-uniforme"
+  ],
+  "identity": "Isti klečeći mitraljezac: tamne rukavice, smeđe Y-uprtače, poljska uniforma i isto vitko oružje sa perforiranom cevi i drvenim kundakom.",
+  "historicalContext": "Pripadnost ostaje kao frontalnom liku; nema novog istorijskog utvrđivanja jedinice.",
+  "output": "assets/images/game-ready/vojnici/otpisani-mitraljezac-bocno.webp",
+  "preparation": "prepare.py",
+  "view": "side",
+  "cell": [
+    320,
+    256
+  ],
+  "gutter": 4,
+  "anchor": [
+    160,
+    244
+  ],
+  "standingPixels": 285,
+  "kneelingPixels": 200,
+  "sourceKneelingPixels": 259,
+  "cuts": {
+    "xByRow": [
+      [
+        0,
+        316,
+        631,
+        946,
+        1262
+      ],
+      [
+        0,
+        316,
+        631,
+        946,
+        1262
+      ],
+      [
+        0,
+        316,
+        631,
+        946,
+        1262
+      ],
+      [
+        0,
+        290,
+        590,
+        910,
+        1262
+      ]
+    ],
+    "y": [
+      0,
+      345,
+      650,
+      950,
+      1246
+    ]
+  },
+  "roots": [
+    [
+      154,
+      154,
+      154,
+      154
+    ],
+    [
+      154,
+      154,
+      154,
+      154
+    ],
+    [
+      154,
+      154,
+      154,
+      154
+    ],
+    [
+      150,
+      155,
+      160,
+      170
+    ]
+  ],
+  "rows": [
+    "idle",
+    "attack",
+    "hit",
+    "dead"
+  ],
+  "sharedMovement": "Postojeći walkRight iz otpisani-machine-gunner-pixel-sprites.webp ostaje jedan zajednički niz za oba borbena pogleda.",
+  "scaleRule": "200 nacrtanih piksela kleka odgovara izvornom kleku. Stajaća referenca ostaje 285 px; klek se ne povećava na 1,8 m.",
+  "idlePlayback": "Kolone 0 i 3 naizmenično, bez većeg pomeranja glave.",
+  "sha256": {
+    "poses.png": "6272ea6ede11f46eaa27f08cd38da752e1011c90d8743073696aff56f4424064",
+    "assets/images/game-ready/vojnici/otpisani-mitraljezac-bocno.webp": "e97b6b46e770f1c0625984e779e7058de8bcbec0f01451d284e251752fff73d2"
+  },
+  "preservedFrontSha256": "833c2e2031698ed963c04ca8f19af4d0a19e121e7d8f076a24402c6e4823424f",
+  "muzzle": [
+    258,
+    101
+  ]
+}

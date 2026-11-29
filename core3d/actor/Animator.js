@@ -1,22 +1,54 @@
 import * as THREE from 'three'
 import { getMesh } from '/core3d/helpers.js'
-import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js'
+import { loadedModel } from '/core3d/assets/models.js'
+import TwoHandedGrip from '/core3d/actor/characters/TwoHandedGrip.js'
 
 const walkingStates = ['wander', 'follow', 'patrol']
 const runningStates = ['pursue', 'flee']
 
+/**
+ * The clips of a Mixamo `mesh` and the gun in its hands: `twoHandedWeapon` or `rightHandWeapon`, models of
+ * `weaponModels`. `hold` changes the gun in both hands while it plays.
+ */
 export default class Animator {
   constructor({ mesh, animations, animDict, twoHandedWeapon, rightHandWeapon, isAi }) {
     this.mesh = mesh
     this.actions = {}
-    this.rightHand = null
-    this.leftHand = null
+    this.grips = new Map()
+    this.grip = null
 
     this.setupMixer(animations, animDict)
     if (isAi) this.setupAIActions()
 
-    if (twoHandedWeapon) this.addTwoHandedWeapon(clone(twoHandedWeapon))
-    if (rightHandWeapon) this.addRightHandWeapon(clone(rightHandWeapon))
+    if (twoHandedWeapon) this.hold(twoHandedWeapon)
+    if (rightHandWeapon) {
+      this.rightHandWeapon = loadedModel(rightHandWeapon).clone()
+      this.mesh.getObjectByName('mixamorigRightHand').add(this.rightHandWeapon)
+    }
+  }
+
+  /** The gun in both hands, the model it was given; none is null. */
+  get weapon() {
+    return this.grip?.weapon ?? null
+  }
+
+  get twoHandedWeapon() {
+    return this.grip?.rifle ?? null
+  }
+
+  /** Where its gun's shots leave, which moves with the gun. */
+  get muzzle() {
+    return this.grip?.muzzle ?? null
+  }
+
+  /** Takes `weapon` in both hands instead of the gun it holds, or with null puts it away; a gun taken again is the same. */
+  hold(weapon) {
+    this.grip?.rifle.removeFromParent()
+    if (weapon && !this.grips.has(weapon)) this.grips.set(weapon, new TwoHandedGrip(this.mesh, weapon))
+    this.grip = weapon ? this.grips.get(weapon) : null
+    if (!this.grip) return
+    this.grip.right.add(this.grip.rifle)
+    this.grip.fitHands()
   }
 
   get run() {
@@ -58,25 +90,6 @@ export default class Animator {
   setDefaultRun() {
     const clip = this.actions.walk._clip
     this.actions.run = this.mixer.clipAction(clip.clone()).setEffectiveTimeScale(1.5)
-  }
-
-  findHands() {
-    this.mesh.traverse(child => {
-      if (child.name === 'mixamorigRightHand') this.rightHand = child
-      if (child.name === 'mixamorigLeftHandMiddle1') this.leftHand = child
-    })
-  }
-
-  addTwoHandedWeapon(mesh) {
-    if (!this.rightHand || !this.leftHand) this.findHands()
-    this.rightHand.add(mesh)
-    this.twoHandedWeapon = mesh
-  }
-
-  addRightHandWeapon(mesh) {
-    if (!this.rightHand) this.findHands()
-    this.rightHand.add(mesh)
-    this.rightHandWeapon = mesh
   }
 
   playAction(oldAction, name, onFinish) {
@@ -157,14 +170,8 @@ export default class Animator {
     this.mixer.removeEventListener(name, callback)
   }
 
-  updateRifle() {
-    const pos = new THREE.Vector3()
-    this.leftHand.getWorldPosition(pos)
-    this.twoHandedWeapon.lookAt(pos)
-  }
-
   update(delta) {
     this.mixer?.update(delta)
-    if (this.twoHandedWeapon) this.updateRifle()
+    this.grip?.fitHands()
   }
 }

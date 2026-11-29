@@ -3774,6 +3774,8 @@
        "name": "cannon",
        "files": [
         ["civil-war-cannon.fbx",0.8],
+        ["field-gun-75-hit.glb",0.3],
+        ["field-gun-75-wreck.glb",0.7],
         ["field-gun-75.glb",0.2],
         ["ww2-gun.fbx",0.9]
        ],
@@ -3797,6 +3799,13 @@
        "name": "machine-gun",
        "files": [
         ["model.fbx",0.0]
+       ],
+       "folders": []
+      },
+      {
+       "name": "mg-34",
+       "files": [
+        ["model.glb",0.2]
        ],
        "folders": []
       },

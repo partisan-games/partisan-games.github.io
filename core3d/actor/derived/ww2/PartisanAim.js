@@ -1,3 +1,4 @@
+import { berthier } from '/core3d/actor/weaponModels.js'
 import { partisanModel, partisanTraits } from './Partisan.js'
 
 export const animDict = {
@@ -10,10 +11,9 @@ export const animDict = {
 }
 
 const meshModel = { ...partisanModel, animDict }
-const twoHandedWeaponModel = { file: 'weapon/rifle-berthier/model.fbx', scale: .60, angle: Math.PI }
 
 /** What to load; a game awaits requestModels(models) before it creates one of these. */
-export const models = [meshModel, twoHandedWeaponModel]
+export const models = [meshModel, berthier]
 
 /** How it looks, sounds and acts, for a character made of a body and its model. */
-export const description = { model: meshModel, animDict, twoHandedWeapon: twoHandedWeaponModel, ...partisanTraits }
+export const description = { firearm: 'berthier', model: meshModel, animDict, twoHandedWeapon: berthier, ...partisanTraits }

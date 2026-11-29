@@ -1,93 +1,61 @@
-import ArtClip from '/core/actor/ArtClip.js'
-import MuzzleFlash from '/core/actor/effects/MuzzleFlash.js'
-import Sound from '/core/io/audio/SoundSource.js'
-import * as art from '/core/actor/soldiers/cetnikArt.js'
+import SideSoldier, * as sideSoldierModule from '/core/gameplay/bodies/soldiers/SideSoldier.js'
+import FrontSoldier, * as frontSoldierModule from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
+import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
+import FrontSoldierSprite from '/core/actor/soldiers/FrontSoldierSprite.js'
+import { clipSeconds } from '/core/actor/atlasFrame.js'
+import { chetnikRiflemanViews, chetnikAssaultViews, chetnikGunnerViews } from '/core/actor/soldiers/cetnikArt.js'
+import { yawOf } from './helpers.js'
 import scales from '../scales.js'
 
-const height = 1.8
+const { sideSoldiers } = sideSoldierModule
+const middle = stage => stage.width / 2 / stage.projection.pxPerMeter
+const views = stage => ({ projection: stage.projection, camera: stage })
 
-function soldierStory(role, name, sound) {
-  const atlas = art.sheets[role]
-  const identity = role.replace(/Front$/, '')
-  const front = atlas.view === 'front'
-  const pxPerMeter = front ? scales.front : scales.side
-  return {
-    art: atlas, id: front ? `cetnik-${identity}-spreda` : role === 'strelac' ? 'cetnik-strelac-bocno' : `cetnik-${role}`, catalogGroup: ['Vojnici', 'Četnici'], name, game: 'Katalog', block: art, pxPerMeter, way: 1,
-    create(stage, way = 1) {
-      const sheet = new ArtClip(art.sheets[role])
-      const movement = identity === 'jurisnik' ? art.jurisnikMovement : identity === 'mitraljezac' ? art.mitraljezacMovement : {}
-      const movementSheets = Object.fromEntries(Object.entries(movement).map(([name, motion]) =>
-        [name, motion.art === atlas ? sheet : new ArtClip(motion.art)]))
-      const { anchor, standingPixels, clips, muzzle } = sheet.art
-      const scaleX = height * stage.projection.pxPerMeter / standingPixels
-      const { ms, frameColumns, soundFrames = [1] } = clips.attack
-      let elapsed = 0
-      const frameTimes = ms.map(duration => {
-        const start = elapsed / 1000
-        elapsed += duration
-        return start
-      })
-      const fireTimes = frameTimes.filter((_, frame) => (frameColumns?.[frame] ?? frame) === 1)
-      const soundTimes = soundFrames.map(frame => frameTimes[frame])
-      const attackDuration = elapsed / 1000
-      const burst = fireTimes.length > 1
-      const flash = new MuzzleFlash(stage, front ? { width: 8 } : undefined)
-      const shot = new Sound(sound, { profile: 'rifle', volume: .25 })
-      const actor = {
-        x: stage.width / 2, states: Object.keys(movement).length ? ['idle', ...Object.keys(movement), 'attack', 'hit', 'dead'] : Object.keys(clips), state: 'idle', stateTime: 0,
-        afterAttack: 'idle', afterHit: 'idle', children: [...new Set([sheet, flash, ...Object.values(movementSheets)])], sounds: [shot],
-        setState(state) {
-          if (!this.states.includes(state) || this.state === 'dead' || this.state === state) return
-          if (state === 'attack') this.afterAttack = this.state === 'hit' ? this.afterHit : this.state
-          if (state === 'hit') this.afterHit = this.state === 'attack' ? this.afterAttack : this.state
-          if (burst && this.state === 'attack' && this.stateTime < attackDuration) shot.stop()
-          this.state = state
-          this.stateTime = 0
-          flash.hide()
-        },
-        update(dt) {
-          const previous = this.stateTime
-          this.stateTime += dt
-          if (this.state === 'hit') {
-            if (this.stateTime >= sheet.seconds('hit')) this.setState(this.afterHit)
-            return
-          }
-          if (this.state !== 'attack') return
-          if (this.stateTime >= attackDuration) return this.setState(this.afterAttack)
-          const crossed = time => previous < time && this.stateTime >= time
-          if (soundTimes.some(crossed)) shot.play()
-          const firing = !burst || sheet.sample('attack', this.stateTime).frame === 1
-          if (!firing) return flash.hide()
-          if (fireTimes.some(crossed)) flash.start({ x: this.x + way * (muzzle[0] - anchor.x) * scaleX,
-            y: stage.groundY + (muzzle[1] - anchor.y) * scaleX }, way > 0 ? 0 : Math.PI)
-        },
-        render(ctx) {
-          const activeSheet = movementSheets[this.state] ?? sheet
-          const scaleX = height * stage.projection.pxPerMeter / activeSheet.art.standingPixels
-          activeSheet.draw(ctx, { name: movement[this.state]?.clip ?? this.state, time: this.stateTime,
-            x: this.x, y: stage.groundY, scaleX, flip: way })
-        },
-      }
-      stage.add(actor)
-      return actor
-    },
-  }
+/** A Chetnik of `kind` seen from the side, drawn from `art`; his bullets hit the stand-in. */
+const sideChetnik = (kind, art) => (stage, way) => {
+  const body = new SideSoldier({ kind, x: middle(stage), y: kind.size.height / 2, yaw: yawOf(way), targets: [stage.dummy] })
+  stage.add(body, new SideSoldierSprite(body, { art, ...views(stage) }))
+  return body
 }
 
-export const soldiers = [
-  ['strelac', 'Strelac (bočno)', 'rifle.mp3'],
-  ['jurisnik', 'Jurišnik (bočno)', 'rifle.mp3'],
-  ['mitraljezac', 'Mitraljezac', 'rafal.mp3'],
-].map(([role, name, sound]) => {
-  const side = soldierStory(role, name, sound)
-  const artViews = role === 'jurisnik' ? art.jurisnikViews : role === 'mitraljezac' ? art.mitraljezacViews : null
-  if (!artViews) return side
-  const front = soldierStory(role + 'Front', name, sound)
-  return { ...side, name: role === 'jurisnik' ? 'Jurišnik' : name, lookLabel: 'Pogled', artViews,
-    looks: [
-      { id: 'bocno', name: 'Bočno', value: 'side' },
-      { id: 'spreda', name: 'Spreda', value: 'front', aliases: [`cetnik-${role}-spreda`] },
-    ],
-    create: (stage, way, view = 'side') => (view === 'front' ? front : side).create(stage, way),
-  }
+/** The same Chetnik seen from the front, firing as often as his `art` draws a shot. */
+const frontChetnik = art => (stage, way) => {
+  const body = new FrontSoldier({ x: middle(stage), y: .9, yaw: yawOf(way), shotInterval: clipSeconds(art.clips.attack) })
+  stage.add(body, new FrontSoldierSprite(body, { art, ...views(stage) }))
+  return body
+}
+
+/** A Chetnik drawn in both views, chosen as a look of one story. */
+const bothViews = (story, kind, artViews) => ({ ...story, art: artViews.side, artViews, lookLabel: 'Pogled',
+  looks: [
+    { id: 'bocno', name: 'Bočno', value: 'side' },
+    { id: 'spreda', name: 'Spreda', value: 'front', block: frontSoldierModule, aliases: [`${story.id}-spreda`] },
+  ],
+  create: (stage, way, view = 'side') => (view === 'front' ? frontChetnik(artViews.front)
+    : sideChetnik(kind, artViews.side))(stage, way),
 })
+
+const story = { catalogGroup: ['Vojnici', 'Četnici'], game: 'Katalog', block: sideSoldierModule, pxPerMeter: scales.side, way: 1 }
+
+export const soldiers = [
+  bothViews({ ...story, id: 'cetnik-jurisnik', name: 'Jurišnik' }, sideSoldiers.chetnikAssault, chetnikAssaultViews),
+  bothViews({ ...story, id: 'cetnik-mitraljezac', name: 'Puškomitraljezac' }, sideSoldiers.chetnikGunner, chetnikGunnerViews),
+  { id: 'cetnik-strelac', art: chetnikRiflemanViews.front, artViews: chetnikRiflemanViews,
+    catalogGroup: ['Vojnici', 'Četnici'], name: 'Strelac (šajkača)', game: 'Neretva, Otpisani', pxPerMeter: scales.front, block: frontSoldierModule,
+    lookLabel: 'Pogled', looks: [
+      { id: 'spreda', name: 'Spreda', value: 'front', aliases: ['cetnik-u-rovu'] },
+      { id: 'bocno', name: 'Bočno', value: 'side', block: sideSoldierModule, aliases: ['cetnik-strelac-bocno'] },
+    ],
+    create(stage, way, view = 'front') {
+      if (view === 'front') {
+        const body = new FrontSoldier({ ...frontSoldierModule.trenchSoldier, x: middle(stage) })
+        stage.add(body, new FrontSoldierSprite(body, { art: chetnikRiflemanViews.front, ...views(stage) }))
+        return body
+      }
+      const kind = sideSoldierModule.sideSoldiers.chetnikRifleman
+      const body = new SideSoldier({ kind, x: stage.width / 2 / stage.projection.pxPerMeter, y: kind.size.height / 2,
+        yaw: yawOf(way), targets: [stage.dummy] })
+      stage.add(body, new SideSoldierSprite(body, { art: chetnikRiflemanViews.side, projection: stage.projection, camera: stage }))
+      return body
+    } },
+]

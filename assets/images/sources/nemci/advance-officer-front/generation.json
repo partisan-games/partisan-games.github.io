@@ -1,0 +1,115 @@
+{
+  "date": "2026-11-29",
+  "tool": "built-in image_gen",
+  "source": "poses.png",
+  "prompt": "Draw the missing FRONT-VIEW animation poses of the EXACT historical German infantry NCO in the reference atlas for a WWII history video game. Preserve his slim adult build, natural small steel helmet, clean-shaven plain face, muted olive-grey tunic with small existing NCO sleeve chevron where visible, stone-grey trousers, black boots, belt and pouches, and long brown wooden-stock rifle SLUNG VERTICALLY ON HIS BACK. NO backpack. Same person, outfit, colors and rifle throughout. His role is operational hand signaling, NOT firing; rifle remains slung while standing and gesturing. FRONT means shoulders, torso and face toward viewer. Match existing understated simple hand-drawn pixel art, thin selective dark outlines, quiet plain few-tone folds, lean realistic adult proportions, no anime/chibi, oversized head, noisy texture or photorealism. One transparent sheet, EXACT FOUR COLUMNS by FOUR ROWS,16 isolated whole-body poses, equal cells, constant scale/boot line, generous clear margins, native detail appropriate to180px standing figure or higher. Row1 FOUR subtle front-facing standing IDLE breathing poses, arms relaxed, boots and helmet almost still. Row2 FOUR phases of a tactical HAND SIGNAL: arms relaxed; forearm lifts with ELBOW BENT in front of chest; bent-arm point horizontally toward SCREEN RIGHT at chest/shoulder height indicating direction; lowers forearm back to relaxed. Practical commanding gesture only, no salute, ritual, raised straight arm or political gesture. Feet stay planted and same rifle stays slung behind shoulder in these poses. Row3 FOUR non-graphic hit reactions: small shoulder flinch, slight backward lean, knees brace, recover, same slung rifle and visible gear. Row4 FOUR non-graphic fatal fall poses: knees buckle, lowers onto hip and elbow, settles onto side, final relaxed fully horizontal motionless body with same rifle now beside him. A modest dark-red jacket hit mark persists through fall and final pose, no exposed injury, gore or blood spray. Keep all limbs anatomically correct and final whole body/weapon entirely inside cell. No shooting poses or effects, no scene, ground, cast shadow, grey/white blocks, captions, grid, added symbols or extra people. Genuine transparent alpha background. Output ONLY the new FRONT 4x4 sheet; existing side and walking atlas remains unchanged.",
+  "references": [
+    "assets/images/game-ready/vojnici/advance-officer.webp",
+    "docs/UNIFORME.md#poljske-jednobojne-uniforme"
+  ],
+  "identity": "Isti podoficir sa šlemom, oznakom čina i puškom na leđima. Njegova uloga ostaje komandovanje rukom, bez pucanja.",
+  "output": "assets/images/game-ready/vojnici/advance-officer-spreda.webp",
+  "preparation": "prepare.py",
+  "view": "front",
+  "cell": [
+    288,
+    224
+  ],
+  "gutter": 4,
+  "anchor": [
+    144,
+    208
+  ],
+  "standingPixels": 179,
+  "sourceStandingPixels": 243,
+  "cuts": {
+    "xByRow": [
+      [
+        0,
+        312,
+        624,
+        935,
+        1247
+      ],
+      [
+        0,
+        312,
+        624,
+        935,
+        1247
+      ],
+      [
+        0,
+        312,
+        624,
+        935,
+        1247
+      ],
+      [
+        0,
+        300,
+        585,
+        885,
+        1247
+      ]
+    ],
+    "y": [
+      0,
+      335,
+      650,
+      960,
+      1261
+    ]
+  },
+  "roots": [
+    [
+      170,
+      156,
+      141,
+      135
+    ],
+    [
+      170,
+      156,
+      141,
+      135
+    ],
+    [
+      170,
+      156,
+      141,
+      135
+    ],
+    [
+      170,
+      160,
+      160,
+      180
+    ]
+  ],
+  "rows": [
+    "idle",
+    "work",
+    "hit",
+    "dead"
+  ],
+  "sharedMovement": "Postojećih dvanaest koraka iz advance-officer.webp deli se između pogleda.",
+  "idlePlayback": "Cele poze 0, 3, 3, 0 po 700 ms; bez lepljenja traka preko tela.",
+  "workPlayback": {
+    "ms": [
+      100,
+      240,
+      700,
+      360
+    ],
+    "seconds": 1.4
+  },
+  "sha256": {
+    "poses.png": "13b429386bea4988062fb335218bdd08fb5d71427d231304532f6027711910e1",
+    "assets/images/game-ready/vojnici/advance-officer-spreda.webp": "a84fa0152fa158d7fca99698f7ca8bbd0e21c3f671047edd85eb9fc39dc8d317"
+  },
+  "preservedAtlas": {
+    "path": "assets/images/game-ready/vojnici/advance-officer.webp",
+    "sha256": "2f494da313340a997e40b0f25a9678b56034a0415a1049fdfcfcfa4d64225039"
+  }
+}

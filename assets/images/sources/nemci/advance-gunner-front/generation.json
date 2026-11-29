@@ -1,0 +1,107 @@
+{
+  "date": "2026-11-29",
+  "tool": "built-in image_gen",
+  "source": "poses.png",
+  "prompt": "Create the missing FRONT-VIEW combat animation poses of the exact historical German infantry gunner in this existing side-view game atlas, for a WWII history game. Preserve his recognizable lean adult build, plain muted dark-grey/grey-green field tunic with darker collar, matching grey trousers, charcoal steel helmet, black tall boots, brown/tan belt pouches, and his same long dark machinegun with the clearly visible short hanging yellow-brass linked ammunition belt from the reference. This is the same existing person and outfit, not a new design, not a different gun or backpack. Keep restrained hand-drawn pixel-art style, crisp thin selective charcoal contours, quiet flat few-tone fabric clusters, no camouflage-like patches, realistic small adult head and proportions, not anime/chibi or photorealism. FRONT means torso and face toward camera, especially while firing, not a side-facing gunner. Draw ONE sheet, exact FOUR COLUMNS x FOUR ROWS, sixteen isolated complete full-body poses, equal cells, constant figure scale and foot baseline with generous true transparent margins. Row1: four subtle front-facing standing idle poses holding gun low across torso, both boots and helmet stay steady, tiny chest/arm breathing. Row2: four front-facing automatic firing recoil poses, same weapon shouldered with muzzle clearly pointing toward VIEWER, slim dark round muzzle seen in perspective, same hanging ammunition belt and hands correctly holding gun. Subtle recoil into shoulder then return to aim; no giant barrel, no bazooka, no muzzle flashes, smoke, projectiles or fire, game draws these. Row3: four brief non-graphic hit reactions while facing front: small shoulder flinch, slight lean back, brace, recover; modest dark-red tunic mark from the hit. Row4: four non-graphic fatal fall poses of the same man: knees buckle, lowers onto hip/elbow, torso settles to side, final relaxed fully horizontal motionless body with same gun alongside the hands. The modest dark-red tunic mark remains through fall and final pose; no open injury, gore or blood spray. Same helmet, face, uniform, pouches, boots, gun and ammunition belt in every frame. Full final horizontal figure and weapon fit inside its cell without cropping. Native crisp drawn detail appropriate to a 180-220px standing figure or higher, not crude magnified pixel blocks. No background rectangles, floor, cast shadows, scene, text, grid, new symbols or extra people. Genuine transparent alpha background. Only this NEW 4x4 FRONT combat sheet; the accepted side atlas and walking frames remain unchanged.",
+  "references": [
+    "assets/images/game-ready/vojnici/advance-gunner.webp",
+    "docs/UNIFORME.md#poljske-jednobojne-uniforme"
+  ],
+  "identity": "Isti nemački mitraljezac iz The Germans Advance: jednobojna siva poljska uniforma, tamni šlem i čizme, svetlije fišeklije i isto oružje sa visećim redenikom.",
+  "historicalContext": "Zadržana dodeljena jedinica i uniforma postojećeg bočnog lika; novi pogled nije nova istorijska identifikacija.",
+  "output": "assets/images/game-ready/vojnici/advance-gunner-spreda.webp",
+  "preparation": "prepare.py",
+  "view": "front",
+  "cell": [
+    288,
+    224
+  ],
+  "gutter": 4,
+  "anchor": [
+    144,
+    208
+  ],
+  "standingPixels": 180,
+  "sourceStandingPixels": 266,
+  "cuts": {
+    "xByRow": [
+      [
+        0,
+        312,
+        624,
+        935,
+        1247
+      ],
+      [
+        0,
+        312,
+        624,
+        935,
+        1247
+      ],
+      [
+        0,
+        312,
+        624,
+        935,
+        1247
+      ],
+      [
+        0,
+        310,
+        620,
+        890,
+        1247
+      ]
+    ],
+    "y": [
+      0,
+      335,
+      640,
+      960,
+      1261
+    ]
+  },
+  "roots": [
+    [
+      152,
+      148,
+      144,
+      144
+    ],
+    [
+      152,
+      148,
+      144,
+      144
+    ],
+    [
+      152,
+      148,
+      144,
+      144
+    ],
+    [
+      152,
+      148,
+      134,
+      170
+    ]
+  ],
+  "rows": [
+    "idle",
+    "attack",
+    "hit",
+    "dead"
+  ],
+  "sharedMovement": "Postojećih dvanaest koraka iz advance-gunner.webp koristi se u oba borbena pogleda, bez kopiranja slike.",
+  "sha256": {
+    "poses.png": "471b81cdc2e1e1836afb474e26191f20819be9c13890890f7dc76f1b2f3aa2f1",
+    "assets/images/game-ready/vojnici/advance-gunner-spreda.webp": "516584d55310774907d0057b875932e9ac30bc600a8dcf2b3c4425d80e864e04"
+  },
+  "preservedSideSha256": "d8ff1ffc4bb77538a632cba9743d65bd05b36c562125635c23498365e37b6092",
+  "muzzle": [
+    144,
+    77
+  ]
+}

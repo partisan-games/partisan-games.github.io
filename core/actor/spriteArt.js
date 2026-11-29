@@ -1,69 +1,21 @@
+import { germanField } from './uniforms.js'
+
 /** Measurements of the art, kept by hand. */
 export default {
   'rifleman': {
-    view: 'side',
-    'src': 'game-ready/vojnici/nemacki-strelac-sprites.webp',
-    'frame': {
-      'width': 240,
-      'height': 228
+    uniform: germanField, firearm: 'mp40',
+    view: 'side', src: 'game-ready/vojnici/nemacki-strelac-sprites.webp', width: 240, height: 228, gutter: 4,
+    anchor: { x: 124, y: 211 }, bounds: [62, 31, 186, 211], sound: 'rifle.mp3',
+    clips: {
+      aim: { row: 0, ms: [350, 350, 350, 350], loop: true },
+      attack: { row: 0, frameColumns: [4, 5, 6, 7], ms: [80, 80, 80, 80] },
+      dead: { row: 1, ms: [160, 160, 160, 160] },
+      idle: { row: 1, frameColumns: [4, 5, 6, 7], ms: [400, 400, 400, 400], loop: true },
+      walk: { row: 2, ms: [200, 200, 200, 200], loop: true },
+      raisedAttack: { row: 2, frameColumns: [4, 5, 6, 7], ms: [80, 80, 80, 80], muzzle: { x: 150, y: 21 } },
+      reload: { row: 3, ms: [160, 160, 180, 220, 220, 220, 220, 220] },
+      hit: { row: 4, ms: [80, 80, 80, 80] },
     },
-    'columns': 8,
-    'gutter': 4,
-    'anchor': {
-      'x': 124,
-      'y': 211
-    },
-    'body': [
-      62,
-      31,
-      186,
-      211
-    ],
-    'clips': {
-      'aim': {
-        'row': 0,
-        'frameCount': 4,
-        'seconds': 1.4,
-        'loop': true
-      },
-      'attack': {
-        'row': 0,
-        'firstColumn': 4,
-        'frameCount': 4,
-        'seconds': 0.32,
-        'loop': false
-      },
-      'dead': {
-        'row': 1,
-        'frameCount': 4,
-        'seconds': 0.64,
-        'loop': false
-      },
-      'idle': {
-        'row': 1,
-        'firstColumn': 4,
-        'frameCount': 4,
-        'seconds': 1.6,
-        'loop': true
-      },
-      'walk': {
-        'row': 2,
-        'frameCount': 4,
-        'seconds': 0.8,
-        'loop': true
-      },
-      'raisedAttack': {
-        'row': 2,
-        'firstColumn': 4,
-        'frameCount': 4,
-        'seconds': 0.32,
-        'loop': false,
-        'muzzle': {
-          'x': 150,
-          'y': 21
-        }
-      }
-    }
   },
   'opel-blitz': {
     'src': 'game-ready/kamioni/opel-blitz-sprites.webp',

@@ -1,18 +1,8 @@
-import spriteArt from './spriteArt.js'
+import { partisanMixed } from './uniforms.js'
 import { partisanCrewDeath, italianCrewDeath } from './actionArt.js'
-
-const { rifleman } = spriteArt
 
 // Measurements of the art, kept by hand.
 export const actorArt = {
-  'courier-hit': {
-    view: 'side',
-    src: 'game-ready/vojnici/partizanski-kurir-sprites.webp',
-    width: 288, height: 256, gutter: 4,
-    anchor: { x: 150, y: 244 }, bounds: [50, 70, 250, 244], facing: 1,
-    clips: { hit: { row: 6, ms: [80, 80, 80, 80], loop: false } },
-    referenceSize: [288, 256], referenceBounds: [50, 70, 250, 244],
-  },
   'rboot': {
     'src': 'game-ready/brodovi/rboot-sprites.webp',
     'width': 1408,
@@ -830,6 +820,9 @@ export const actorArt = {
     ]
   },
   'partisan-runner': {
+    uniform: partisanMixed, firearm: 'mauserM24',
+    sound: 'rifle.mp3', soundVolume: .25,
+    stride: 4.48,
     view: 'side',
     'src': 'game-ready/vojnici/partisan-runner-sprites.webp',
     'width': 300,
@@ -872,6 +865,7 @@ export const actorArt = {
         'loop': true
       },
       'attack': {
+        muzzle: { x: 231, y: 59 },
         'row': 0,
         'frameColumns': [4, 5, 6, 7],
         'ms': [
@@ -903,18 +897,11 @@ export const actorArt = {
         ],
         'loop': false
       }
-    },
-    'muzzle': {
-      'animation': 'attack',
-      'frame': 0,
-      'point': [
-        231,
-        59
-      ],
-      'eventTime': 0
     }
   },
   'partisan-lmg': {
+    uniform: partisanMixed, firearm: 'zb26',
+    sound: 'rafal.mp3', soundVolume: .25,
     view: 'side',
     'src': 'game-ready/vojnici/partisan-lmg-sprites.webp',
     'width': 288,
@@ -960,6 +947,7 @@ export const actorArt = {
         'loop': true
       },
       'attack': {
+        muzzle: { x: 258, y: 125 },
         'row': 2,
         'ms': [
           45,
@@ -986,18 +974,11 @@ export const actorArt = {
           200
         ]
       }
-    },
-    'muzzle': {
-      'animation': 'attack',
-      'frame': 0,
-      'point': [
-        258,
-        125
-      ],
-      'eventTime': 0
     }
   },
   'partisan-rear': {
+    uniform: partisanMixed, firearm: 'mauserM24',
+    sound: 'rifle.mp3', soundVolume: .25,
     view: 'rear',
     'src': 'game-ready/vojnici/partisan-rear-sprites.webp',
     'width': 160,
@@ -1035,6 +1016,7 @@ export const actorArt = {
         'loop': true
       },
       'attack': {
+        muzzle: { x: 115, y: 78 },
         'row': 2,
         'ms': [
           100.0,
@@ -1064,18 +1046,10 @@ export const actorArt = {
         ],
         'loop': false
       }
-    },
-    'muzzle': {
-      'animation': 'attack',
-      'frame': 0,
-      'point': [
-        115,
-        78
-      ],
-      'eventTime': 0
     }
   },
   'partisan-loader': {
+    uniform: partisanMixed,
     view: 'side',
     'src': 'game-ready/vojnici/partisan-loader-sprites.webp',
     'width': 160,
@@ -1144,109 +1118,8 @@ export const actorArt = {
       }
     }
   },
-  'rifleman-hit': {
-    view: rifleman.view,
-    'src': rifleman.src,
-    ...rifleman.frame,
-    'gutter': rifleman.gutter,
-    'anchor': rifleman.anchor,
-    'bounds': rifleman.body,
-    'facing': 1,
-    'clips': {
-      'hit': {
-        'row': 4,
-        'ms': [
-          80.0,
-          80.0,
-          80.0,
-          80.0
-        ],
-        'loop': false
-      }
-    },
-    'referenceSize': [rifleman.frame.width, rifleman.frame.height],
-    'referenceBounds': rifleman.body
-  },
-  'skirmisher-hit': {
-    view: 'side',
-    'src': 'game-ready/vojnici/skirmisher-hit-sprites.webp',
-    'width': 452,
-    'height': 452,
-    'anchor': {
-      'x': 226.0,
-      'y': 448
-    },
-    'bounds': [
-      72,
-      198,
-      385,
-      448
-    ],
-    'facing': 1,
-    'clips': {
-      'hit': {
-        'row': 0,
-        'ms': [
-          80.0,
-          80.0,
-          80.0,
-          80.0
-        ],
-        'loop': false
-      }
-    },
-    'referenceSize': [
-      444,
-      444
-    ],
-    'referenceBounds': [
-      46,
-      111,
-      407,
-      366
-    ]
-  },
   'partisan-crew-hit': partisanCrewDeath,
   'italian-crew-hit': italianCrewDeath,
-  'grenadier-hit': {
-    view: 'side',
-    'src': 'game-ready/vojnici/grenadier-hit-sprites.webp',
-    'width': 74,
-    'height': 80,
-    'anchor': {
-      'x': 37.0,
-      'y': 76
-    },
-    'bounds': [
-      10,
-      6,
-      69,
-      76
-    ],
-    'facing': 1,
-    'clips': {
-      'hit': {
-        'row': 0,
-        'ms': [
-          80.0,
-          80.0,
-          80.0,
-          80.0
-        ],
-        'loop': false
-      }
-    },
-    'referenceSize': [
-      66,
-      72
-    ],
-    'referenceBounds': [
-      0,
-      0,
-      66,
-      70
-    ]
-  },
   'machine-gunner-hit': {
     view: 'side',
     'src': 'game-ready/vojnici/mitraljezac-pixel-sprites.webp',
@@ -1916,13 +1789,13 @@ export const actorArt = {
     ]
   }
 }
+/** The prepared partisan of each role who fights beside a column. */
+export const partisanArt = { runner: actorArt['partisan-runner'], lmg: actorArt['partisan-lmg'],
+  rear: actorArt['partisan-rear'], loader: actorArt['partisan-loader'] }
+
 export const hitBySource = {
-  'game-ready/vojnici/partizanski-kurir-sprites.webp': 'courier-hit',
-  'game-ready/vojnici/nemacki-strelac-sprites.webp': 'rifleman-hit',
-  'game-ready/vojnici/partizanski-strelac-sprites.webp': 'skirmisher-hit',
   'game-ready/artiljerija/partizanska-posada-sprites.webp': 'partisan-crew-hit',
   'game-ready/artiljerija/italijanska-posada-sprites.webp': 'italian-crew-hit',
-  'game-ready/vojnici/bombas-sprites.webp': 'grenadier-hit',
   'game-ready/vojnici/mitraljezac-pixel-sprites.webp': 'machine-gunner-hit'
 }
 export const damageBySource = {

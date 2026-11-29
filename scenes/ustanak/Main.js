@@ -9,7 +9,9 @@ import MortarSprite from '/core/actor/artillery/MortarSprite.js'
 import { wreckFor } from '/core/actor/wreckView.js'
 import imageReady from '/core/io/imageReady.js'
 import MortarCrewSprite from '/core/actor/soldiers/MortarCrewSprite.js'
-import SkirmisherSprite from '/core/actor/soldiers/SkirmisherSprite.js'
+import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
+import { partisanMovement } from '/core/actor/actionArt.js'
+import { italianRiflemanViews } from '/core/actor/ustanakArt.js'
 import FlagBearerSprite from '/core/actor/soldiers/FlagBearerSprite.js'
 import { healthBar } from '/ui/components.js'
 import { mainMenuButton } from '/ui/UI.js'
@@ -163,7 +165,7 @@ export default class UstanakScene extends Scene2D {
     const guns = [this.guns[1], this.gunViews[1], this.guns[0], this.gunViews[0]]
     const crews = this.crews.flatMap((crew, side) => [crew, new MortarCrewSprite(crew, { italian: side === 1, ...views })])
     const skirmishers = this.skirmishers.flatMap((skirmisher, side) =>
-      [skirmisher, new SkirmisherSprite(skirmisher, { italian: side === 1, ...views })])
+      [skirmisher, new SideSoldierSprite(skirmisher, { art: side === 1 ? italianRiflemanViews.side : partisanMovement, ...views })])
     this.roundObjects = [
       // the loader stands behind the mortar
       ...crews, ...guns, ...skirmishers,

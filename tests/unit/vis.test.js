@@ -201,6 +201,8 @@ test('a bomb shoots down the planes around the player, takes out their rounds, a
     body.z = player.z - 5
   }
   const [near] = waves.enemies
+  // rounds it may have fired while flying in are far off, out of the blast; only the one fired here counts
+  for (const round of near.body.bullets.projectiles) round.setState('idle')
   near.body.reload.start(0)
   near.body.aimAt(player)
   near.body.shoot()

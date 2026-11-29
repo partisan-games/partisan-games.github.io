@@ -1,6 +1,7 @@
 import { viewport } from '/core/io/canvas2d.js'
 import SideSoldier, { sideSoldiers } from '/core/gameplay/bodies/soldiers/SideSoldier.js'
-import PartisanSprite from '/core/actor/soldiers/PartisanSprite.js'
+import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
+import { partisanArt } from '/core/actor/reinforcementArt.js'
 
 /**
  * The partisan riflemen of the Fourth Army along the road: how many hold positions at a time, how far apart, in
@@ -20,7 +21,7 @@ export default class Escort {
       const role = i === 3 ? 'lmg' : 'runner'
       const body = new SideSoldier({ kind: sideSoldiers[role], role,
         x: i === 3 ? first : scene.player.x - 3 - i * 2, y: .9, yaw: 0, targets: scene.targets, bulletLife: 2 })
-      const view = new PartisanSprite(body, { projection, camera: scene })
+      const view = new SideSoldierSprite(body, { art: partisanArt[role], projection, camera: scene })
       view.position.z = z
       return { body, view }
     })

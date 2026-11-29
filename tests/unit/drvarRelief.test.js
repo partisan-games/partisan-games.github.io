@@ -21,7 +21,7 @@ test('Drvar advances with game time and wins when the Ličani reach the churchya
   } }
   const session = new GameSession()
   const scene = Object.assign(Object.create(DrvarScene.prototype), {
-    session, wave: 0, enemies: [{ alive: true }], targets: [], planes: [], soldierViews: new Set(), player: { dead: false },
+    session, wave: 0, enemies: [{ alive: true }], targets: [], planes: [], soldierViews: new Set(), landedCanopies: new Set(), player: { dead: false },
     gameLoop: { start() {} },
     ui: { clearIntro() {}, showMessage() {} },
     world: { update() {} },

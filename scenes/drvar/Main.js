@@ -11,11 +11,11 @@ import { icons } from '/core/io/icons.js'
 import optionalEffect from '/core/io/optionalEffect.js'
 import Character from '/core/gameplay/bodies/characters/Character.js'
 import Parachutist from '/core/gameplay/bodies/characters/Parachutist.js'
-import FrontSoldier from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
 import Transport from '/core/gameplay/bodies/aircraft/Transport.js'
 import Firearm, { firearms } from '/core/gameplay/Firearm.js'
 import TriggerKeys from '/core/gameplay/controllers/TriggerKeys.js'
 import fightingPlace from './fightingPlace.js'
+import landedSoldier from './landing.js'
 import buildTown, { roads } from './town.js'
 import { createCave, createTerrain, createUnac, craterPlots, craters, groundAt, riverBanks } from './terrain.js'
 import { formationFor, reliefAt, waves, wind } from './assault.js'
@@ -40,7 +40,7 @@ import makeCharacter, { makeCharacterBody } from '/core3d/actor/characters/makeC
 import MouseLook from '/core3d/actor/characters/MouseLook.js'
 import TouchLook from '/core3d/actor/characters/TouchLook.js'
 import FirstPersonView from '/core3d/actor/characters/FirstPersonView.js'
-import ParachutistSprite, { parachutistArt } from '/core3d/actor/soldiers/ParachutistSprite.js'
+import ParachutistSprite, { parachutistArt, parachuteCollapseArt, parachutistLandingArt } from '/core3d/actor/soldiers/ParachutistSprite.js'
 import CoverSoldierModel, { flash, models as coverSoldierModels } from '/core3d/actor/soldiers/CoverSoldierModel.js'
 import Ju52, { models as ju52Models } from '/core3d/actor/aircraft/Ju52.js'
 import Corpses from '/core3d/actor/Corpses.js'
@@ -118,7 +118,7 @@ export default class DrvarScene extends Scene3D {
   }
 
   async init() {
-    const pictures = [parachutistArt.picture, flash.picture]
+    const pictures = [parachutistArt.picture, parachuteCollapseArt.picture, parachutistLandingArt.picture, flash.picture]
     const [textures] = await Promise.all([
       Promise.all(pictures.map(loadPixelArt)).then(loaded => new Map(pictures.map((src, i) => [src, loaded[i]]))),
       requestModels([...sovietPartisanModels, ...resistanceFighterModels, ...partisanLowpolyModels, ...churchModels, ...sandbagsModels, ...ju52Models,
@@ -192,6 +192,7 @@ export default class DrvarScene extends Scene3D {
     this.views = new Map()
     /** The soldiers on foot still standing or falling; one who has come to lie joins the `corpses`. */
     this.soldierViews = new Set()
+    this.landedCanopies = new Set()
     this.corpses = new Corpses()
     this.addMesh(this.corpses.mesh)
     this.session.scope.add(() => this.corpses.end())
@@ -241,7 +242,7 @@ export default class DrvarScene extends Scene3D {
     if (gun.automatic) body.actions.attack = .21
     const defender = new YardDefender(body, { enemies: this.enemies, gun, sees: this.sees })
     const model = new CharacterModel(body, { mesh, animations: mesh.userData.animations, animDict: figure.animDict,
-      twoHandedWeapon: loadedModel(figure.twoHandedWeapon), attackSound: figure.attackSound })
+      twoHandedWeapon: figure.twoHandedWeapon, attackSound: figure.attackSound })
     figure.dress?.(model.mesh)
     if (look) dressFighter(model.mesh, look.outfit, this.outfits, look.hatColor)
     this.controllers.push(defender)
@@ -467,7 +468,8 @@ export default class DrvarScene extends Scene3D {
         plane.sent++
         const body = new Parachutist({ x: plane.x, y: plane.y - 3, z: plane.z, groundAt,
           drift: { x: -wind, z: THREE.MathUtils.randFloatSpread(wind) } })
-        const view = new ParachutistSprite(body, { texture: this.textures.get(parachutistArt.picture) })
+        const view = new ParachutistSprite(body, { texture: this.textures.get(parachutistArt.picture),
+          collapseTexture: this.textures.get(parachuteCollapseArt.picture), landingTexture: this.textures.get(parachutistLandingArt.picture) })
         this.enemies.push(body)
         this.views.set(body, view)
         this.add(body, view)
@@ -479,20 +481,22 @@ export default class DrvarScene extends Scene3D {
    * himself, his part over, leaves the game.
    */
   landJumpers() {
-    for (const body of this.enemies.filter(enemy => enemy instanceof Parachutist && enemy.feet <= groundAt(enemy.x, enemy.z))) {
+    for (const body of this.enemies.filter(enemy => enemy instanceof Parachutist && enemy.feet <= groundAt(enemy.x, enemy.z)
+      && (enemy.dead || this.views.get(enemy)?.landingFinished))) {
       this.enemies.splice(this.enemies.indexOf(body), 1)
-      this.remove(body, this.views.get(body))
+      const jumperView = this.views.get(body)
+      this.remove(body)
+      jumperView.update(0)
+      jumperView.detachSoldier()
+      this.landedCanopies.add(jumperView)
       this.views.delete(body)
       const { x, z } = this.besideHouse(body.x, body.z)
-      const soldier = new FrontSoldier({ x, z, groundAt })
+      const soldier = landedSoldier(body, { x, z, groundAt })
       this.enemies.push(soldier)
       const view = new CoverSoldierModel(soldier, { flashPicture: this.textures.get(flash.picture), front: this.player, viewer: this.player })
       this.soldierViews.add(view)
       this.add(soldier, view)
-      if (body.dead) {
-        soldier.setState('dead')
-        continue
-      }
+      if (body.dead) continue
       const { burst, rise } = waves[this.wave]
       this.controllers.push(new CoverFighter(soldier, { targets: this.partisans, range: fireRange, burst, rise,
         sees: this.canOpenFire, clearShot: this.clearEnemyShot }))
@@ -544,6 +548,12 @@ export default class DrvarScene extends Scene3D {
       if (enemy.dead && enemy.coverSpot) this.releaseCover(enemy)
     this.dropJumpers()
     this.landJumpers()
+    for (const view of this.landedCanopies)
+      if (view.collapseFinished) {
+        this.remove(view)
+        view.dispose()
+        this.landedCanopies.delete(view)
+      }
     this.retirePlanes()
     this.layDead()
     this.targets.length = 0

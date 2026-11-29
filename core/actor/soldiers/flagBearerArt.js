@@ -1,3 +1,5 @@
+import { partisanMixed, italianField } from '../uniforms.js'
+
 const clips = {
   idle: { ms: [400, 400, 400, 400], loop: true },
   walk: { row: 1, ms: [160, 160, 160, 160], loop: true },
@@ -7,6 +9,7 @@ const clips = {
 
 export default {
   partisan: {
+    uniform: partisanMixed, firearm: 'mauserM24',
     view: 'side',
     src: 'game-ready/vojnici/partisan-bearer.webp',
     width: 352, height: 256, gutter: 4,
@@ -14,6 +17,7 @@ export default {
     clips,
   },
   italian: {
+    uniform: italianField,
     view: 'side',
     src: 'game-ready/vojnici/italian-bearer.webp',
     width: 352, height: 320, gutter: 4,

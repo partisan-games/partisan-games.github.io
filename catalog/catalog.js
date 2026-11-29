@@ -33,9 +33,10 @@ const normalize = text => text.toLocaleLowerCase('sr-Latn').normalize('NFD').rep
 /** The views of 2D soldiers and planes, each a pool that every game of that view can use (owner, 2026-11-29). */
 const views = { side: 'Bočno', front: 'Spreda', top: 'Odozgo' }
 
-/** A soldier with several views stays directly in his army; single-view art sits under its view. */
+/** Partisans and multi-view soldiers sit directly in their army; other single-view art sits under its view. */
 export function groupOf(kind, story) {
   const group = armyGroupOf(kind, story)
+  if (group[0] === 'Vojnici' && group[1] === 'Partizani') return group
   if (story.artViews && dimensionOf(story) === '2d') return group
   return story.view && dimensionOf(story) === '2d' ? [...group, views[story.view]] : group
 }

@@ -11,7 +11,7 @@ import LevelBomber, * as levelBomberModule from '/core/gameplay/bodies/aircraft/
 import Scout, * as scoutModule from '/core/gameplay/bodies/aircraft/Scout.js'
 import Flak, * as flakModule from '/core/gameplay/bodies/artillery/Flak.js'
 import Potez, * as potezModule from '/core/gameplay/bodies/aircraft/Potez.js'
-import RiflemanSprite from '/core/actor/soldiers/RiflemanSprite.js'
+import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
 import VehicleSprite from '/core/actor/vehicles/VehicleSprite.js'
 import FighterSprite from '/core/actor/aircraft/FighterSprite.js'
 import DiveBomberSprite from '/core/actor/aircraft/DiveBomberSprite.js'
@@ -37,7 +37,7 @@ const soldier = kind => (stage, way) => {
   const settings = sideSoldierModule.sideSoldiers.rifleman
   const body = new SideSoldier({ kind: settings, ...middle(stage, settings.size.height / 2), yaw: yawOf(way),
     clock: stage.session.clock, targets: [stage.dummy] })
-  return put(stage, body, new RiflemanSprite(body, { art: kinds[kind].art, ...views(stage) }))
+  return put(stage, body, new SideSoldierSprite(body, { art: kinds[kind].art, ...views(stage) }))
 }
 
 /** A vehicle; its picture points the way `facing` says, and is mirrored for the other side. */
@@ -97,7 +97,7 @@ const game = 'Franjo Kluz'
 const pxPerMeter = scales.side
 
 export const soldiers = [
-  { id: 'strelac', art: kinds.soldier.art, catalogGroup: ['Vojnici', 'Nemci'], name: 'Automatičar', game, pxPerMeter, way: -1, block: sideSoldierModule, create: soldier('soldier') },
+  { id: 'strelac', art: kinds.soldier.art, catalogGroup: ['Vojnici', 'Nemci'], name: 'Pešadijski mitraljezac (kapa)', game, pxPerMeter, way: -1, block: sideSoldierModule, create: soldier('soldier') },
 ]
 
 export const vehicles = [

@@ -1,0 +1,11 @@
+# Doskok istog padobranca — istraživanje
+
+2026-11-29. Vlasnik traži da postojeći lik ostane vidljiv tokom prizemljenja i sleganja kupole; bez zamene drugim vojnikom. Nalaz je primenjen u nacrtanom atlasu doskoka; vlasnik je zatim precizirao završni čučanj spreda sa spuštenom glavom, tako da šlem zaklanja lice. Izvori potvrđuju osnovni obrazac, dok su konkretni kadrovi i trajanje rekonstrukcija za igru.
+
+- Bruce Quarrie, *German Airborne Troops 1939–45*, Osprey, 1983, štampana str. 24: opis sistema RZ povezuje položaj nagnut napred sa doskokom i prevaljivanjem napred; zatim razmatra otkopčavanje veza i opasnost da vetar vuče čoveka kupolom. [PDF, strana 25 u datoteci](https://www.canadianairborneforces.ca/_files/ugd/1fde60_ad480793effc49a0883a61099824bcf6.pdf#page=25). Sekundarni istorijski izvor; opis ne dokazuje jedan jedini položaj u svakom doskoku u Drvaru.
+- Imperial War Museums, film *Fallschirmjäger*, GWY 962, 1940: muzejski opis navodi obuku padova, kontrolu padobrana na vetru i otkopčavanje veza odmah posle sletanja. [Kataloški zapis](https://film.iwmcollections.org.uk/record/19145). Pročitan je opis, film nije odgledan; stranica navodi da snimak trenutno nije dostupan.
+- Australian War Memorial, F02462, *Parachute training in the German Army*, TF7-151: sačuvan ratni nastavni film za buduće proučavanje konkretnih poza. [Muzejski zapis](https://www.awm.gov.au/collection/F02462). Pročitan opis; nije korišćen kao dokaz pojedinačnih neodgledanih kadrova.
+
+Predlog za animaciju: isti lik priprema doskok, povija kolena/trup pri dodiru, kratko se prevali napred, pređe na koleno i oslobađa se veza; završava vidljiv u klečećoj/prizemljenoj pozi. Kupola gubi nosivi oblik i sleže u smeru vetra. Pad platna preko čoveka može se dogoditi, ali nije obavezan završetak svakog doskoka. Tačne poze, broj kadrova i trajanje su dizajnerska rekonstrukcija, ne istorijski izmerene vrednosti.
+
+Čučanj može predstavljati upijanje udara i završno klečanje; samo menjanje visine slike nije nacrtan doskok. Potrebni su novi kadrovi baš postojeće osobe, iste opreme i razmere. Borac ostaje vidljiv dok se kupola sleže i pošto se platno ukloni. Pogodak/smrt zahtevaju odvojeno ponašanje od uspešnog doskoka; ne puštati zdrav završetak preminulom.

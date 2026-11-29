@@ -20,8 +20,7 @@ export default function makeCharacter({ model, animDict, twoHandedWeapon, rightH
   const crouch = animations.some(clip => clip.name === animDict.crouch)
   const body = makeCharacterBody(mesh, animDict, settings, { ...crouch && { crouch: true }, ...options })
   const view = new CharacterModel(body, { mesh, animations, animDict, attackSound, attackProfile, flame, raise, deathPose, impactAt, partMotion, ground,
-    twoHandedWeapon: twoHandedWeapon && loadedModel(twoHandedWeapon),
-    rightHandWeapon: rightHandWeapon && loadedModel(rightHandWeapon) })
+    twoHandedWeapon, rightHandWeapon })
   dress?.(view.mesh)
   return { body, model: view }
 }

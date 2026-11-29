@@ -1,71 +1,58 @@
+import { chetnikMixed } from '../uniforms.js'
+import { chetnikTrenchArt } from './frontStandingArt.js'
+
 // Cell measurements are reproduced by scripts/prepare-cetnik-art.py.
 const width = 232
 const height = 164
 const gutter = 4
 const anchor = { x: 112, y: 154 }
-const standingPixels = 144
+/** 144 pixels make his 1.8 m; his body's box is 0.9 m wide. */
+const bounds = [76, 10, 148, 154]
 
-function sheet(src, muzzle, stride, attack, hit = false, motion = 'walk') {
-  return { view: 'side', src, width, height, gutter, anchor, standingPixels, muzzle, clips: {
-    idle: { row: 0, ms: [320, 280, 320, 280], loop: true },
-    [motion]: { row: 1, ms: [stride, stride, stride, stride], loop: true },
-    attack: { row: 2, ...attack },
-    dead: { row: 3, ms: [100, 140, 160, 200] },
-    ...(hit ? { hit: { row: 4, ms: [80, 90, 100, 130] } } : {}),
-  } }
+/** Each round of a burst, its two recoil frames; rafal.mp3 holds five reports. */
+const round = { frameColumns: [1, 2], ms: [55, 55] }
+
+/**
+ * A Chetnik seen from the side, his steps (`motion`, `step` ms a frame) covering `stride` metres a cycle at the pace of
+ * his body.
+ */
+function sideArt(src, muzzle, motion, step, stride, attack, sound = 'rifle.mp3') {
+  return { uniform: chetnikMixed, firearm: 'mauserM24', view: 'side', src, width, height, gutter, anchor, bounds, standingPixels: 144, stride, sound, soundVolume: .25,
+    clips: {
+      idle: { row: 0, ms: [320, 280, 320, 280], loop: true },
+      [motion]: { row: 1, ms: [step, step, step, step], loop: true },
+      attack: { row: 2, ...attack, muzzle },
+      dead: { row: 3, ms: [100, 140, 160, 200] },
+      hit: { row: 4, ms: [80, 90, 100, 130] },
+    } }
 }
 
-// The five reports in rafal.mp3 start about 110 ms apart.
-const roundsPerRecording = 5
-const recordings = 3
-const burst = Array.from({ length: roundsPerRecording * recordings }, () => [1, 2]).flat()
-const gunnerAttack = {
-  frameColumns: [0, ...burst, 3],
-  ms: [140, ...burst.map(() => 55), 160],
-  soundFrames: Array.from({ length: recordings }, (_, index) => 1 + index * roundsPerRecording * 2),
-}
-
-export const sheets = {
-  strelac: sheet('game-ready/vojnici/cetnik-strelac-bocno.webp', [178, 44], 135, { ms: [130, 70, 120, 140] }, true),
-  jurisnik: sheet('game-ready/vojnici/cetnik-jurisnik.webp', [199, 48], 95, { ms: [110, 65, 100, 140] }, true, 'run'),
-  mitraljezac: sheet('game-ready/vojnici/cetnik-mitraljezac.webp', [212, 40], 160, gunnerAttack, true),
-  mitraljezacFront: {
-    view: 'front', src: 'game-ready/vojnici/cetnik-mitraljezac-spreda.webp',
-    width: 224, height: 212, gutter: 4, anchor: { x: 112, y: 196 }, standingPixels: 180,
-    muzzle: [114, 64],
+/** A Chetnik seen from the front, his steps covering `stride` metres a cycle. */
+function frontArt(src, muzzle, motion, stride, attack, sound) {
+  return { uniform: chetnikMixed, firearm: 'mauserM24', view: 'front', src, width: 224, height: 212, gutter: 4, anchor: { x: 112, y: 196 }, standingPixels: 180,
+    muzzle, stride, sound, soundVolume: .25, soundLoops: sound === 'rafal.mp3',
     clips: {
       idle: { row: 0, ms: [700, 700, 700, 700], loop: true },
-      run: { row: 1, ms: [100, 100, 100, 100], loop: true },
-      attack: { row: 2, ...gunnerAttack },
+      [motion.name]: { row: 1, ms: motion.ms, loop: true },
+      attack: { row: 2, ...attack },
       hit: { row: 3, ms: [80, 90, 100, 130] },
       dead: { row: 4, ms: [100, 140, 200, 320] },
-    },
-  },
-  jurisnikFront: {
-    view: 'front', src: 'game-ready/vojnici/cetnik-jurisnik-spreda.webp',
-    width: 224, height: 212, gutter: 4, anchor: { x: 112, y: 196 }, standingPixels: 180,
-    muzzle: [111, 65],
-    clips: {
-      idle: { row: 0, ms: [700, 700, 700, 700], loop: true },
-      walk: { row: 1, ms: [150, 150, 150, 150], loop: true },
-      attack: { row: 2, ms: [100, 70, 100, 130] },
-      hit: { row: 3, ms: [80, 90, 100, 130] },
-      dead: { row: 4, ms: [100, 140, 200, 320] },
-    },
-  },
+    } }
 }
 
-/** One identity, two separately drawn views; the side atlas keeps its existing consumers. */
-export const jurisnikViews = { side: sheets.jurisnik, front: sheets.jurisnikFront }
+export const chetnikRiflemanArt = sideArt('game-ready/vojnici/cetnik-strelac-bocno.webp', { x: 178, y: 44 }, 'walk', 135,
+  .76, { ms: [130, 70, 120, 140] })
+export const chetnikAssaultArt = sideArt('game-ready/vojnici/cetnik-jurisnik.webp', { x: 199, y: 48 }, 'run', 95, 1.52,
+  { ms: [110, 65, 100, 140] })
+export const chetnikGunnerArt = { ...sideArt('game-ready/vojnici/cetnik-mitraljezac.webp', { x: 212, y: 40 }, 'walk', 160,
+  .77, round, 'rafal.mp3'), shotsPerSound: 5, firearm: 'zb26' }
 
-/** Walking and running are different motions, shared by both combat views. */
-export const jurisnikMovement = {
-  walk: { art: sheets.jurisnikFront, clip: 'walk' },
-  run: { art: sheets.jurisnik, clip: 'run' },
-}
+export const chetnikAssaultFrontArt = frontArt('game-ready/vojnici/cetnik-jurisnik-spreda.webp', [111, 65],
+  { name: 'walk', ms: [150, 150, 150, 150] }, 1.5, { ms: [100, 70, 100, 130] }, 'rifle.mp3')
+export const chetnikGunnerFrontArt = { ...frontArt('game-ready/vojnici/cetnik-mitraljezac-spreda.webp', [114, 64],
+  { name: 'run', ms: [100, 100, 100, 100] }, 1, round, 'rafal.mp3'), firearm: 'zb26' }
 
-export const mitraljezacViews = { side: sheets.mitraljezac, front: sheets.mitraljezacFront }
-export const mitraljezacMovement = {
-  move: { art: sheets.mitraljezac, clip: 'walk' },
-  run: { art: sheets.mitraljezacFront, clip: 'run' },
-}
+/** One identity, two separately drawn views. */
+export const chetnikRiflemanViews = { front: chetnikTrenchArt, side: chetnikRiflemanArt }
+export const chetnikAssaultViews = { side: chetnikAssaultArt, front: chetnikAssaultFrontArt }
+export const chetnikGunnerViews = { side: chetnikGunnerArt, front: chetnikGunnerFrontArt }

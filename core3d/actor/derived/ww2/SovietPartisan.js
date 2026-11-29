@@ -1,3 +1,4 @@
+import { mg42Detailed } from '/core3d/actor/weaponModels.js'
 import dressNikoletina from './nikoletinaLook.js'
 
 const animDict = {
@@ -13,11 +14,10 @@ const animDict = {
 }
 
 const meshModel = { file: 'soviet-partisan.fbx', prefix: 'character/soldier/', animDict, angle: Math.PI, size: 1.8 }
-const twoHandedWeaponModel = { file: 'weapon/mg-42/model.fbx', scale: .4 }
 
 /** What to load; a game awaits requestModels(models) before it creates one of these. */
-export const models = [meshModel, twoHandedWeaponModel]
+export const models = [meshModel, mg42Detailed]
 
 /** How it looks, sounds and acts, for a character made of a body and its model. */
-export const description = { model: meshModel, animDict, twoHandedWeapon: twoHandedWeaponModel, dress: dressNikoletina,
+export const description = { firearm: 'mg42', model: meshModel, animDict, twoHandedWeapon: mg42Detailed, dress: dressNikoletina,
   attackSound: 'rifle.mp3', body: { reach: 10 } }

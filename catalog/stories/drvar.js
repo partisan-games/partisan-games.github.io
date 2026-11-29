@@ -3,8 +3,8 @@ import Body from '/core/gameplay/bodies/Body.js'
 import Parachutist, * as parachutistModule from '/core/gameplay/bodies/characters/Parachutist.js'
 import FrontSoldier, * as frontSoldierModule from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
 import Transport, * as transportModule from '/core/gameplay/bodies/aircraft/Transport.js'
-import ParachutistSprite, { parachutistArt } from '/core3d/actor/soldiers/ParachutistSprite.js'
-import CoverSoldierSprite, { coverSoldierArt } from '/core3d/actor/soldiers/CoverSoldierSprite.js'
+import ParachutistSprite, { parachutistArt, parachuteCollapseArt, parachutistLandingArt } from '/core3d/actor/soldiers/ParachutistSprite.js'
+import CoverSoldierSprite, { coverSoldierArt, coverSoldierViews } from '/core3d/actor/soldiers/CoverSoldierSprite.js'
 import TransportSprite, { transportArt } from '/core3d/actor/aircraft/TransportSprite.js'
 import { loadPixelArt } from '/core3d/assets/pixelArt.js'
 import { requestModels } from '/core3d/assets/models.js'
@@ -33,20 +33,30 @@ function drill(stage, soldier) {
 
 export const soldiers = [
   {
-    id: 'nemacki-padobranac', art: parachutistArt, catalogGroup: ['Vojnici', 'Nemci'], name: 'Padobranac', game, block: parachutistModule, stage: Stage3D, dimension: '2d',
+    id: 'nemacki-padobranac', art: parachutistArt, catalogGroup: ['Vojnici', 'Nemci'], name: 'Padobranski mitraljezac', game, block: parachutistModule, stage: Stage3D, dimension: '2d',
     create: async stage => {
       const body = new Parachutist({ y: dropHeight, drift: { x: .6, z: 0 } })
-      stage.add(body, new ParachutistSprite(body, { texture: await loadPixelArt(parachutistArt.picture) }))
+      const [texture, collapseTexture, landingTexture] = await Promise.all([
+        loadPixelArt(parachutistArt.picture), loadPixelArt(parachuteCollapseArt.picture), loadPixelArt(parachutistLandingArt.picture),
+      ])
+      stage.add(body, new ParachutistSprite(body, { texture, collapseTexture, landingTexture }))
       return body
     },
   },
   {
-    id: 'nemacki-vojnik-spreda', art: coverSoldierArt, catalogGroup: ['Vojnici', 'Nemci'], name: 'Zaklonjeni strelac', game, block: frontSoldierModule, stage: Stage3D, dimension: '2d',
-    create: async stage => {
-      const [texture, flashPicture] = await Promise.all([loadPixelArt(coverSoldierArt.picture), loadPixelArt(coverSoldierArt.flash)])
+    id: 'nemacki-vojnik-spreda', art: coverSoldierArt, catalogGroup: ['Vojnici', 'Nemci'], name: 'Padobranski mitraljezac (brkovi)', game, block: frontSoldierModule, stage: Stage3D, dimension: '2d',
+    artViews: coverSoldierViews, lookLabel: 'Pogled', looks: [
+      { id: 'spreda', name: 'Spreda', value: 'front' },
+      { id: 'bocno', name: 'Bočno', value: 'side' },
+    ],
+    create: async(stage, way, view = 'front') => {
+      const art = coverSoldierViews[view]
+      const [texture, flashPicture, walkTexture] = await Promise.all([
+        loadPixelArt(art.picture), loadPixelArt(art.flash), loadPixelArt(coverSoldierArt.picture),
+      ])
       const body = new FrontSoldier({ y: frontSoldierModule.frontSoldier.size.height / 2 })
       drill(stage, body)
-      stage.add(body, new CoverSoldierSprite(body, { texture, flashPicture, camera: stage.camera }))
+      stage.add(body, new CoverSoldierSprite(body, { texture, flashPicture, walkTexture, art, camera: stage.camera }))
       return body
     },
   },

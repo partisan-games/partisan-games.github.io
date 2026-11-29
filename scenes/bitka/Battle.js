@@ -95,7 +95,7 @@ export function soldierAt(soldier, time) {
   const signal = signalAt(soldier, time)
   if (soldier.kind === 'officer') {
     const travel = travelAt(soldier, time)
-    return { x: travel.x, z: soldier.z, kind: soldier.kind, pose: signal === undefined ? 'walk' : 'signal',
+    return { x: travel.x, z: soldier.z, kind: soldier.kind, pose: signal === undefined ? 'walk' : 'work',
       poseTime: signal === undefined ? travel.standing / marchSpeed : time - signal, shotAge: Infinity }
   }
   const age = time - soldier.phase

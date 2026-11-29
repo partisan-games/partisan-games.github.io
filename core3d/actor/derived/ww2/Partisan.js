@@ -1,3 +1,4 @@
+import { rifle } from '/core3d/actor/weaponModels.js'
 import dressSutjeska from './sutjeskaLook.js'
 
 export { partisanOutfits } from './sutjeskaLook.js'
@@ -23,11 +24,10 @@ export const animDict = {
 export const partisanModel = { file: 'partisan.fbx', angle: Math.PI, prefix: 'character/soldier/', size: 1.8 }
 export const partisanTraits = { attackSound: 'rifle.mp3', body: { reach: 50 }, dress: dressSutjeska }
 const meshModel = { ...partisanModel, animDict }
-const twoHandedWeaponModel = { file: 'weapon/rifle.fbx', scale: 1.25, angle: Math.PI }
 
 /** What to load; a game awaits requestModels(models) before it creates one of these. */
-export const models = [meshModel, twoHandedWeaponModel]
+export const models = [meshModel, rifle]
 
 /** How it looks, sounds and acts, for a character made of a body and its model. */
-export const description = { ...partisanTraits, model: meshModel, animDict, twoHandedWeapon: twoHandedWeaponModel,
+export const description = { firearm: 'mauserM24', ...partisanTraits, model: meshModel, animDict, twoHandedWeapon: rifle,
   body: { ...partisanTraits.body, aimable: true } }

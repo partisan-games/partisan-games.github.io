@@ -1,6 +1,7 @@
 import SideSoldier, { sideSoldiers } from '/core/gameplay/bodies/soldiers/SideSoldier.js'
-import SkirmisherSprite from '/core/actor/soldiers/SkirmisherSprite.js'
-import PartisanSprite from '/core/actor/soldiers/PartisanSprite.js'
+import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
+import { partisanArt } from '/core/actor/reinforcementArt.js'
+import { partisanMovement } from '/core/actor/actionArt.js'
 
 /**
  * Where the guards of a partisan airfield stand, in pixels from the middle of its building: beside the runway ahead
@@ -18,12 +19,12 @@ export default class AirfieldGuard {
     this.underAttack = underAttack
     this.guards = airfields.flatMap(airfield => guardPosts.map(offset => {
       const body = new SideSoldier({ kind: sideSoldiers.skirmisher, x: (airfield.x + offset) / pxPerMeter, groundAt, yaw: 0 })
-      return { body, view: new SkirmisherSprite(body, views) }
+      return { body, view: new SideSoldierSprite(body, { art: partisanMovement, ...views }) }
     }))
     for (const airfield of airfields)
       for (const [role, offset] of [['loader', 220], ['loader', 350], ['lmg', 940]]) {
         const body = new SideSoldier({ kind: sideSoldiers[role], role, x: (airfield.x + offset) / pxPerMeter, groundAt })
-        this.guards.push({ body, view: new PartisanSprite(body, views) })
+        this.guards.push({ body, view: new SideSoldierSprite(body, { art: partisanArt[role], ...views }) })
       }
 
   }

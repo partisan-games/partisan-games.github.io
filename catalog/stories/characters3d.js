@@ -1,6 +1,6 @@
+import { partisanMixed, chetnikMixed, kocaUniform, savaUniform, kraljevoInfantry } from '/core/actor/uniforms.js'
 import { MathUtils, NearestFilter, NearestMipmapLinearFilter } from 'three'
 import Stage3D from '../Stage3D.js'
-import TwoHandedGrip from '/core3d/actor/characters/TwoHandedGrip.js'
 import dressFighter, { outfitTexture } from '/core3d/actor/characters/dressFighter.js'
 import { variants, infantryWeapons, regular } from '/core3d/actor/derived/ww2/partisanLooks.js'
 import { clipFor } from '/core3d/actor/characters/fall.js'
@@ -16,6 +16,7 @@ import * as chetnikModule from '/core3d/actor/derived/ww2/Chetnik.js'
 import * as subaraModule from '/core3d/actor/derived/ww2/ChetnikSubara.js'
 import * as germanFlameThrowerModule from '/core3d/actor/derived/ww2/GermanFlameThrower.js'
 import * as germanMachineGunnerModule from '/core3d/actor/derived/ww2/GermanMachineGunner.js'
+import * as germanMachineGunnerMG34Module from '/core3d/actor/derived/ww2/GermanMachineGunnerMG34.js'
 import * as germanSoldierModule from '/core3d/actor/derived/ww2/GermanSoldier.js'
 import * as naziAgentModule from '/core3d/actor/derived/ww2/NaziAgent.js'
 import * as naziOfficerModule from '/core3d/actor/derived/ww2/NaziOfficer.js'
@@ -36,9 +37,13 @@ import * as hotchkissModule from '/core3d/actor/derived/Hotchkiss.js'
 
 /** A character no game uses yet stays in the shared library, ready for one. */
 const library = 'Zajednička biblioteka'
+const kocaCamouflage = { ...kocaUniform, name: 'Maskirna bluza i braon pantalone, partizanska kapa' }
+const savaClothes = { ...savaUniform, name: 'Vojnička bluza, tamne pantalone i partizanska kapa' }
+const nikoletinaClothes = { ...partisanMixed, name: 'Maslinasta bluza, braon pantalone i partizanska kapa' }
+const workerClothes = { ...partisanMixed, name: 'Svetla radnička košulja, maslinaste pantalone i braon kapa' }
 const { italianLooks } = italianLooksModule
 const { mountMetalPipe, pipeSwingModel, smoothPipeSwing } = workerPipeModule
-const sutjeskaLook = { id: 'sutjeska', name: 'Sutjeska', value: { dress: sutjeskaModule.default }, block: sutjeskaModule }
+const sutjeskaLook = { id: 'sutjeska', name: 'Sutjeska', uniform: kocaCamouflage, value: { dress: sutjeskaModule.default }, block: sutjeskaModule }
 const sutjeskaPixelMaps = {
   '_1___Default': 'sutjeska-pixel-art/uniform.webp',
   Tex_0534_0_dds: 'sutjeska-pixel-art/face.webp',
@@ -59,7 +64,7 @@ const pixelOutfitLook = (maps, { useMapColors = false, shape } = {}) => ({ id: '
     map.minFilter = NearestMipmapLinearFilter
   }
 } } })
-const sutjeskaPixelLook = pixelOutfitLook(sutjeskaPixelMaps)
+const sutjeskaPixelLook = { ...pixelOutfitLook(sutjeskaPixelMaps), uniform: kocaCamouflage }
 const kocaPortraitLook = {
   ...pixelOutfitLook({
     ...sutjeskaPixelMaps,
@@ -68,6 +73,7 @@ const kocaPortraitLook = {
   }),
   id: 'portret-1943',
   name: 'Portret 1943',
+  uniform: kocaCamouflage,
 }
 const savoPixelMaps = {
   'army.green': 'savo-pixel-art/uniform.webp',
@@ -75,12 +81,13 @@ const savoPixelMaps = {
   brown: 'savo-pixel-art/hair-and-leather.webp',
   'navy.blue': 'savo-pixel-art/trousers.webp',
 }
-const savoPixelLook = pixelOutfitLook(savoPixelMaps, { useMapColors: true, shape: shapeSavoBlouse })
+const savoPixelLook = { ...pixelOutfitLook(savoPixelMaps, { useMapColors: true, shape: shapeSavoBlouse }), uniform: { ...savaUniform, name: 'Maslinasta bluza, sivosmeđe pantalone i partizanska kapa' } }
 const brownSavoPixel = pixelOutfitLook({
   ...savoPixelMaps, 'army.green': 'savo-pixel-art/uniform-brown.webp',
 }, { useMapColors: true, shape: shapeSavoBlouse })
 const brownSavoLook = {
   id: 'smedji-pixel-art', name: 'Braon · Berthier · Pixel art',
+  uniform: { ...savaUniform, name: 'Braon bluza, sivosmeđe pantalone i partizanska kapa' },
   value: { ...variants.smedji, ...brownSavoPixel.value, outfit: { avocado: variants.smedji.outfit.avocado } },
 }
 const crniPixelLook = pixelOutfitLook({
@@ -97,9 +104,10 @@ const brkaPixelLook = pixelOutfitLook({
   'mat_15-27374EA0.jpg': 'brka-pixel-art/shirt.webp',
   'mat_9-27375500.jpg': 'brka-pixel-art/trousers.webp',
 })
+brkaPixelLook.uniform = { ...partisanMixed, name: 'Braon košulja, tamne pantalone i radnička kapa' }
 const nikoletinaLook = { id: 'jugoslovenska', name: 'Jugosloven', value: { dress: sovietPartisanModule.description.dress },
-  block: nikoletinaModule }
-const nikoletinaPixelLook = { id: 'pixel-art', name: 'Pixel art', value: { dress: nikoletinaModule.dressNikoletinaPixelArt } }
+  uniform: nikoletinaClothes, block: nikoletinaModule }
+const nikoletinaPixelLook = { id: 'pixel-art', name: 'Pixel art', uniform: nikoletinaClothes, value: { dress: nikoletinaModule.dressNikoletinaPixelArt } }
 
 /**
  * A story of a 3D character, with its model and weapon as its games have them. A 3D block needs its models loaded
@@ -154,8 +162,17 @@ async function makeWorker(stage, equipment) {
   return { body, view }
 }
 
+/** The Italian soldiers of the Murge division by their portrait, named for their branch, gun and what sets them apart. */
+const italianNames = [
+  'Pešadijski strelac (torbice)', 'Pešadijski strelac (šinjel)', 'Pešadijski strelac (torba)', 'Pešadijski strelac (ćebe)',
+  'Pešadijski mitraljezac (šinjel)', 'Pešadijski mitraljezac (torba)',
+  'Mitraljeski puškomitraljezac (torbice)', 'Mitraljeski puškomitraljezac (ćebe)',
+  'Mitraljeski puškomitraljezac (šinjel)', 'Mitraljeski puškomitraljezac (torba)',
+]
+
 function infantryStory(id, name, game, block, portraitNames = {}) {
-  const base = character(id, name, game + ', Battle for Jablanica', block)
+  const uniform = block === partisanModule ? kocaUniform : block === partisanLowpolyModule ? savaUniform : partisanMixed
+  const base = { ...character(id, name, game + ', Battle for Jablanica', block), uniform }
   const source = block.description.model
   const choices = [
     ...Object.entries(variants).map(([id, value]) => ({ id, value, army: 'partisan' })),
@@ -164,13 +181,13 @@ function infantryStory(id, name, game, block, portraitNames = {}) {
   const looks = choices
     .filter(({ value }) => value.model.file === source.file && value.model.prefix === source.prefix)
     .map(({ id, value, army }) => {
-      if (army === 'italian') return { id: 'italian-' + id, name: value.name, value,
+      if (army === 'italian') return { uniform: value.uniform, id: 'italian-' + id, name: value.name, value,
         aliases: ['italijanski-branilac-3d/' + id, ...(id === 'rifle' ? ['italijanski-branilac-3d'] : [])] }
       const oldStory = 'jablanica-' + ({ oker: 'vuna', brkovi: 'indigo' }[id] ?? id)
       const aliases = ['partizan-3d/' + id, 'saborci-jablanica/' + id, oldStory + '/' + id]
       if (oldStory === 'jablanica-' + id) aliases.push(oldStory)
       if (id === 'strelac') aliases.push('saborci-jablanica')
-      return { id, name: value.name, value, aliases }
+      return { id, name: value.name, value, uniform: { ...uniform, name: value.uniform.name }, aliases }
     })
   const story = {
     ...base, lookLabel: 'Varijacije',
@@ -205,7 +222,9 @@ function infantryStory(id, name, game, block, portraitNames = {}) {
     },
   }
   const baseLook = block === sovietPartisanModule ? nikoletinaLook
-    : { id: 'original', name: block === partisanLowpolyModule ? 'Osnovna' : 'Maskirna' }
+    : { id: 'original', name: block === partisanLowpolyModule ? 'Osnovna' : 'Maskirna',
+      uniform: block === partisanLowpolyModule ? savaClothes : block === partisanModule
+        ? { ...kocaUniform, name: 'Maskirno odelo i partizanska kapa' } : workerClothes }
   const original = { ...story, looks: [baseLook],
     catalogGroup: ['Vojnici', 'Partizani'] }
   const identities = new Map()
@@ -230,8 +249,8 @@ function infantryStory(id, name, game, block, portraitNames = {}) {
     const identity = `${army}/${portrait}`
     if (!identities.has(identity)) identities.set(identity, {
       ...story, id: `${id}-${italian ? `italian-vojnik-${portrait + 1}` : 's-brkovima'}`,
-      name: italian ? `Vojnik ${portrait + 1}` : portraitNames[portrait],
-      catalogGroup: ['Vojnici', army], looks: [],
+      name: italian ? italianNames[portrait] : portraitNames[portrait],
+      catalogGroup: ['Vojnici', army], uniform: look.uniform, looks: [],
     })
     identities.get(identity).looks.push(look)
   }
@@ -242,6 +261,7 @@ function infantryStory(id, name, game, block, portraitNames = {}) {
     original.looks.splice(original.looks.findIndex(look => look.id === 'smedji') + 1, 0, brownSavoLook)
   }
   if (block === sovietPartisanModule) original.looks.unshift(nikoletinaPixelLook)
+  for (const look of original.looks) if (!Object.hasOwn(look, 'uniform')) look.uniform = uniform
   return [original, ...identities.values()]
 }
 
@@ -258,20 +278,16 @@ async function fallFromCrouch(body, model) {
 }
 
 function enableInfantryLooks(stage, { mesh, anim }) {
-  const originalWeapon = anim.twoHandedWeapon
-  originalWeapon.removeFromParent()
+  const originalWeapon = anim.weapon
   const parts = []
   mesh.traverse(part => {
     if (part.isMesh) parts.push({ part, material: part.material, geometry: part.geometry })
   })
   const textures = new Map()
   const originals = new Set(parts.flatMap(({ material }) => material))
-  let grip, equipment
+  let equipment
   stage.setLook = look => {
-    originalWeapon.removeFromParent()
-    grip?.rifle.removeFromParent()
     equipment?.removeFromParent()
-    grip = null
     for (const { part, material, geometry } of parts) {
       for (const current of [].concat(part.material))
         if (!originals.has(current)) current.dispose()
@@ -284,25 +300,20 @@ function enableInfantryLooks(stage, { mesh, anim }) {
       dressFighter(mesh, look.outfit, textures, look.hatColor)
       if (look === variants.strelac) sutjeskaModule.enlargePartisanCapBadge(mesh)
       equipment = look.equip?.(mesh)
-      anim.twoHandedWeapon = null
-      grip = new TwoHandedGrip(mesh, look.weapon.model)
-    } else anim.addTwoHandedWeapon(originalWeapon)
+    }
+    anim.hold(look?.weapon?.model ?? originalWeapon)
     optimizeGeometry(mesh)
   }
-  stage.add({ update: () => {
-    if (grip?.rifle.parent) grip.fitHands()
-  } })
   stage.session.scope.add(() => textures.forEach(texture => texture.dispose()))
   return {
     unarm() {
-      anim.twoHandedWeapon?.removeFromParent()
-      grip?.rifle.removeFromParent()
-      anim.twoHandedWeapon = null
+      anim.hold(null)
     },
   }
 }
 
-const machineGunner = character('nemacki-mitraljezac-3d', 'SS mitraljezac', '3D Tank, FPS Airport, FPS Base', germanMachineGunnerModule)
+const machineGunner = character('nemacki-mitraljezac-3d', 'SS mitraljezac', 'FPS Airport, FPS Base, Crveni krst', germanMachineGunnerModule)
+const machineGunnerMG34 = character('nemacki-mitraljezac-mg34-3d', 'SS mitraljezac', '3D Tank', germanMachineGunnerMG34Module)
 const heavyPixelMaps = Object.fromEntries([
   ['3359EFA0', 'face', [6]],
   ['3754B440', 'trousers', [3, 10, 18]],
@@ -333,11 +344,11 @@ const pixelMachineGunner = maps => ({
   },
 })
 const germanRifleman = {
-  ...character('nemacki-vojnik-3d', 'Strelac', 'Drvar, Kraljevo, Aerodrom, Crveni krst', germanSoldierModule),
+  ...character('nemacki-vojnik-3d', 'Pešadijski strelac', 'Drvar, Kraljevo, Aerodrom, Crveni krst', germanSoldierModule),
   catalogGroup: ['Vojnici', 'Nemci'],
   looks: [
     { id: 'original', name: 'Osnovna' },
-    { id: 'pixel-art', name: 'Pixel art', value: true,
+    { id: 'pixel-art', name: 'Pixel art', value: true, uniform: kraljevoInfantry,
       aliases: ['drugi-svetski-rat-3d/nemacki-vojnik-3d/poljska-pixel-art'] },
   ],
   async create(stage, way, pixelArt) {
@@ -374,6 +385,7 @@ const germanHeavyInfantry = {
       'mat_15-278A34A0.jpg': 'german-heavy-pixel-art/eyes-new-identity.webp',
     }) },
     { id: 'mitraljez', name: 'Crna SS uniforma · MG 42', value: machineGunner },
+    { id: 'mg34', name: 'Crna SS uniforma · MG 34', value: machineGunnerMG34, block: germanMachineGunnerMG34Module },
     { id: 'pixel-art', name: 'Crna SS uniforma · MG 42 · Pixel art', value: pixelMachineGunner(heavyPixelMaps) },
     { id: 'bacac-plamena', name: flameThrower.name, value: flameThrower, block: flameThrower.block, aliases: [flameThrower.id] },
 
@@ -392,15 +404,15 @@ const brka = resistanceIdentities.find(({ id }) => id.endsWith('-s-brkovima'))
 const prisonerLook = index => {
   const { name } = prisonerModule.prisonerLooks[index]
   const id = `logoras-${name.toLowerCase()}`
-  return { id, name: `Logoraš ${name}`, value: { prisoner: index }, block: prisonerModule, aliases: [id] }
+  return { id, uniform: null, name: `Logoraš ${name}`, value: { prisoner: index }, block: prisonerModule, aliases: [id] }
 }
 
 /** What a worker of the resistance can hold, whatever he wears; the rifle is the one his story gives him. */
 const workerWeapons = [
-  { id: 'puska', name: 'Puška', value: 'rifle' },
+  { id: 'puska', name: 'Puška', value: 'rifle', firearm: 'mauserM24' },
   { id: 'goloruk', name: 'Goloruk', value: 'unarmed', aliases: ['radnik-3d/original'] },
   { id: 'cev', name: 'Cev', value: 'pipe', block: workerPipeModule, aliases: ['radnik-3d/cev', 'radnik-cev-3d'] },
-  { id: 'mp40', name: 'MP40', value: 'mp40' },
+  { id: 'mp40', name: 'MP40', value: 'mp40', firearm: 'mp40' },
 ]
 
 /**
@@ -456,9 +468,10 @@ const workerFighter = {
   catalogGroup: resistanceFighter.catalogGroup, lookLabel: 'Varijacije',
   looks: [
     { id: 'osnovna', name: 'Osnovna', value: {}, block: resistanceFighter.block,
+      uniform: workerClothes,
       aliases: ['radnik-3d/puska', resistanceFighter.id, `${resistanceFighter.id}/original`] },
     ...resistanceFighter.looks.slice(1).map(look => clothesOf(look, workerOutfits[look.id] ?? look.name)),
-    { ...crniPixelLook, block: resistanceFighter.block },
+    { ...crniPixelLook, uniform: workerClothes, block: resistanceFighter.block },
     prisonerLook(0), prisonerLook(2),
   ],
   weapons: workerWeapons,
@@ -521,8 +534,8 @@ const chetnikPixelMaps = {
 }
 const chetnikPixelLook = pixelOutfitLook(chetnikPixelMaps, { useMapColors: true })
 const chetnikRifleman = {
-  ...character('cetnik-strelac-3d', 'Strelac', 'Siege of Kraljevo', chetnikModule),
-  catalogGroup: ['Vojnici', 'Četnici'],
+  ...character('cetnik-strelac-3d', 'Strelac (šubara)', 'Siege of Kraljevo', chetnikModule),
+  catalogGroup: ['Vojnici', 'Četnici'], uniform: { ...chetnikMixed, name: 'Braon vojnička bluza, kaki pantalone i šubara' },
   looks: [{ id: 'original', name: 'Osnovna' }, chetnikPixelLook],
   async create(stage, way, look) {
     await requestModels(chetnikModule.models, { parallelAnimations: true })
@@ -556,7 +569,7 @@ const chetnikRifleman = {
 export const ww2 = [
   germanHeavyInfantry,
   germanRifleman,
-  { ...character('nacisticki-agent-3d', 'Agent', library, naziAgentModule),
+  { ...character('nacisticki-agent-3d', 'SD agent', library, naziAgentModule),
     catalogGroup: ['Vojnici', 'Nemci'] },
   { ...character('nacisticki-oficir-3d', 'SS oficir', '3D Tank, FPS Airport, FPS Base', naziOfficerModule),
     catalogGroup: ['Vojnici', 'Nemci'] },
@@ -564,14 +577,14 @@ export const ww2 = [
   infantryStory('partizan-jednostavan-model-3d', 'Sava', 'Liberated City', partisanLowpolyModule),
   workerFighter,
   ...resistanceIdentities,
-  character('ss-vojnik-3d', 'SS vojnik', '3D Tank, FPS Airport, FPS Base', sSSoldierModule),
+  { ...character('ss-vojnik-3d', 'SS strelac', '3D Tank, FPS Airport, FPS Base', sSSoldierModule), catalogGroup: ['Vojnici', 'Nemci'] },
   // the bare model belongs to no known army (owner, 2026-11-29); only the Italians dressed on it are shown
   ...infantryStory('vojnik-3d', 'Vojnik', library, soldierModule).slice(1),
   infantryStory('sovjetski-partizan-3d', 'Nikoletina', 'Liberated City', sovietPartisanModule),
   chetnikRifleman,
   {
-    ...character('cetnik-subara-3d', 'Strelac (šubara)', 'Siege of Kraljevo', subaraModule),
-    catalogGroup: ['Vojnici', 'Četnici'],
+    ...character('cetnik-subara-3d', 'Mitraljezac', 'Siege of Kraljevo', subaraModule),
+    catalogGroup: ['Vojnici', 'Četnici'], uniform: { ...chetnikMixed, name: 'Maslinasta bluza, braon pantalone i crna šubara s kokardom' },
     looks: [
       { id: 'original', name: 'Osnovna' },
       { id: 'pixel-art', name: 'Pixel art', value: true },

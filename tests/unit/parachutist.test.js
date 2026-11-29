@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import Parachutist, { parachutist } from '/core/gameplay/bodies/characters/Parachutist.js'
 import Character from '/core/gameplay/bodies/characters/Character.js'
+import landedSoldier from '/scenes/drvar/landing.js'
 
 const fall = (body, seconds, dt = 1 / 30) => {
   for (let t = 0; t < seconds; t += dt) body.update(dt)
@@ -28,6 +29,45 @@ test('shot dead in the air he still sinks under his canopy and lies where he lan
   assert.equal(body.dead, true)
   assert.equal(body.landed, false)
   assert.equal(body.feet, 0)
+  body.setState('landed')
+  assert.equal(body.state, 'dead', 'landing controls cannot revive a casualty')
+})
+
+test('selecting landed uses the real ground and stops drift immediately', () => {
+  const body = new Parachutist({ x: 3, z: 2, y: 25, drift: { x: .6, z: -.2 }, groundAt: (x, z) => x / 4 + z / 2 })
+  body.setState('landed')
+  assert.equal(body.feet, 1.75)
+  assert.deepEqual([body.vx, body.vy, body.vz], [0, 0, 0])
+  fall(body, 1)
+  assert.deepEqual([body.x, body.feet, body.z], [3, 1.75, 2])
+})
+
+test('collapse is a grounded landing phase which finishes without restarting descent', () => {
+  const body = new Parachutist({ y: 20, drift: { x: .6, z: -.2 } })
+  body.setState('collapse')
+  assert.equal(body.feet, 0)
+  assert.equal(body.landed, true)
+  assert.deepEqual([body.vx, body.vy, body.vz], [0, 0, 0])
+  body.update(parachutist.collapseSeconds - .01)
+  assert.equal(body.state, 'collapse')
+  body.update(.02)
+  assert.equal(body.state, 'landed')
+  assert.equal(body.feet, 0)
+})
+
+for (const lethal of [false, true]) test(`the Drvar ground fighter retains ${lethal ? 'death' : 'all airborne wounds'} on landing`, () => {
+  const body = new Parachutist({ y: 20, health: 150 })
+  const source = new Character()
+  body.takeHit(20, source)
+  body.takeHit(lethal ? 200 : 30, source)
+  fall(body, 10)
+  const soldier = landedSoldier(body, { x: 6, z: -3, groundAt: () => 2 })
+  assert.equal(soldier.health.maximum, 150)
+  assert.equal(soldier.health.current, lethal ? 0 : 100)
+  assert.equal(soldier.hitsTaken, 2, 'the transfer neither erases nor invents a hit')
+  assert.equal(soldier.hitBy, source)
+  assert.equal(soldier.state, lethal ? 'dead' : 'idle')
+  assert.deepEqual([soldier.x, soldier.y - soldier.size.height / 2, soldier.z], [6, 2, -3])
 })
 
 test('a rifleman on the ground hits a parachutist above him', () => {

@@ -4,9 +4,13 @@ import Body from '../Body.js'
  * A German paratrooper's round canopy, as the RZ 20 of 1944, sank about `descent` metres a second; the man under it is
  * the hit box, as big as a soldier on foot, so a shot through the canopy does not hurt him.
  */
-export const parachutist = { descent: 5.5, size: { length: .5, height: 1.8, width: .5 } }
+export const parachutist = { descent: 5.5, collapseSeconds: 1.6, size: { length: .5, height: 1.8, width: .5 } }
 
-const states = { descend: {}, landed: {}, dead: {} }
+const states = { descend: {}, collapse: {
+  update: body => {
+    if (body.stateTime >= parachutist.collapseSeconds) body.setState('landed')
+  },
+}, landed: {}, dead: {} }
 
 /**
  * A soldier hanging under his parachute: he sinks `descent` metres a second, drifting with the wind's `drift`
@@ -23,11 +27,21 @@ export default class Parachutist extends Body {
   }
 
   get landed() {
-    return this.state === 'landed'
+    return this.state === 'landed' || this.state === 'collapse'
   }
 
   get feet() {
     return this.y - this.size.height / 2
+  }
+
+  /** A forced landing in a preview has the same ground contact as a natural one; death is terminal. */
+  setState(name) {
+    if (this.dead && name !== 'dead') return
+    if (name === 'landed' || name === 'collapse') {
+      this.y = this.groundAt(this.x, this.z) + this.size.height / 2
+      this.vx = this.vy = this.vz = 0
+    }
+    super.setState(name)
   }
 
   update(dt) {
@@ -37,6 +51,6 @@ export default class Parachutist extends Body {
     if (this.feet > ground) return
     this.y = ground + this.size.height / 2
     this.vx = this.vy = this.vz = 0
-    if (this.alive) this.setState('landed')
+    if (this.alive) this.setState('collapse')
   }
 }

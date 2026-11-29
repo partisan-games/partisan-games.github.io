@@ -1,0 +1,168 @@
+{
+  "date": "2026-11-29",
+  "generator": "OpenAI image_gen",
+  "source": "poses.png",
+  "reference": "lik-uzor.png",
+  "original": "assets/images/game-ready/vojnici/drvar-padobranac.webp",
+  "history": "../../efekti/padobran-sleganje/doskok-istrazivanje.md",
+  "uniformReference": "docs/UNIFORME.md#padobranske-uniforme",
+  "prompt": "Draw a coherent landing animation of EXACTLY the SAME adult parachutist in the attached existing approved sprite, with the SAME helmet, face, olive-grey plain jump smock, dark grey harness/chest/thigh straps and metal buckles, belt pouches, darker trousers, black tall boots and same slung compact dark firearm across waist. Preserve his natural adult proportions, exact subdued colors, small helmet/head size and restrained readable pixel-art detail; no new camouflage, symbols, insignia, different uniform or different face. EXACT FOUR COLUMNS by THREE ROWS,12 isolated complete drawn poses on TRUE TRANSPARENT ALPHA, generous gaps and same physical man/head/limb scale in all cells. Keep genuine native detail for a180px tall standing figure. Fixed camera looks at him FROM THE FRONT, except natural brief tumbling through a forward landing roll; final poses must face FRONT, never back. No parachute canopy or long suspension lines in this sheet, only the same man and his secured equipment. ROW1 frames1-4 of landing:1 BOTH BOOTS touch ground, knees soften, arms begin lowering from reference's riser grips;2 bends knees deeply/torso inclines forward;3 crouches and braces with hands near ground, helmet tilts down;4 TUCKED forward shoulder-roll with curved back, helmet near ground and feet following over, physically intelligible roll rather than lying on side. ROW2 frames5-8 continuing SAME forward landing:1 rolls through onto one knee facing camera;2 low front kneeling, hands undo waist harness buckle;3 settles into low front-facing crouch, chin deeply down;4 FINAL HELD LOW SQUAT facing CAMERA FRONT, knees bent, torso bowed, HEAD DOWN SO ONLY TOP AND FRONT OF HELMET IS VISIBLE, ABSOLUTELY NO FACE/EYES/NOSE VISIBLE. Do not turn him away or show back in final pose. This bowed-helmet crouch will hold while parachute falls beside him. Keep him full-size and visible, not shrinking away. All living poses carry same secured weapon and exact harness/pouches throughout. ROW3 FOUR alternative non-graphic fatal-impact fall poses of SAME person, used only if already a casualty before touching down:1 knees buckle limp and torso leans;2 loses balance onto hip/elbow;3 lies down with limbs relaxing;4 final fully horizontal motionless relaxed body with small dark crimson smock mark, no gore, no exposed anatomy, no cramped spasm or smiling/sleeping face. Keep exact clothing/helmet/equipment and physical head/limb lengths, no extra/missing limbs. Body stays wholly within each cell. No blood effects in living rows. No scene, ground, cast shadow, text, labels, grid, explosion, extra people or cropped boots/helmet/gun. Complete pose progression, identity and front-facing final head-bowed squat take priority.",
+  "output": "assets/images/game-ready/vojnici/drvar-padobranac-doskok.webp",
+  "cell": [
+    224,
+    208
+  ],
+  "gutter": 4,
+  "anchor": [
+    112,
+    196
+  ],
+  "standingPixels": 180,
+  "view": "front",
+  "sourceStandingPixels": 334,
+  "cuts": {
+    "x": [
+      0,
+      362,
+      724,
+      1086,
+      1448
+    ],
+    "y": [
+      0,
+      362,
+      724,
+      1086
+    ],
+    "deadX": [
+      0,
+      350,
+      694,
+      1030,
+      1448
+    ]
+  },
+  "clips": {
+    "land": {
+      "row": 0,
+      "ms": [
+        120,
+        180,
+        160,
+        200,
+        180,
+        220,
+        220,
+        320
+      ]
+    },
+    "dead": {
+      "row": 1,
+      "ms": [
+        120,
+        200,
+        220,
+        360
+      ]
+    }
+  },
+  "notes": "Same approved parachutist costume and equipment; exact original man crop for first contact pose. Final healthy pose faces front in low squat, bowed helmet hides face. Eight landing poses and four separate casualty poses. Timing/pose sequence is a design reconstruction, not a claim of a specific photographed Drvar landing.",
+  "bounds": {
+    "0,0": [
+      60,
+      16,
+      164,
+      196
+    ],
+    "0,1": [
+      53,
+      40,
+      170,
+      196
+    ],
+    "0,2": [
+      59,
+      79,
+      164,
+      196
+    ],
+    "0,3": [
+      51,
+      95,
+      173,
+      196
+    ],
+    "0,4": [
+      52,
+      57,
+      171,
+      196
+    ],
+    "0,5": [
+      58,
+      44,
+      166,
+      196
+    ],
+    "0,6": [
+      59,
+      63,
+      164,
+      196
+    ],
+    "0,7": [
+      55,
+      79,
+      168,
+      196
+    ],
+    "1,0": [
+      59,
+      34,
+      165,
+      196
+    ],
+    "1,1": [
+      38,
+      74,
+      185,
+      196
+    ],
+    "1,2": [
+      32,
+      91,
+      191,
+      196
+    ],
+    "1,3": [
+      12,
+      137,
+      212,
+      196
+    ]
+  },
+  "sha256": {
+    "lik-uzor.png": "bab96b9fc2f35bf9ecfc4f84cca6218cd372b239dea3654c171aa3c4402766f9",
+    "poses.png": "97fc407517278efb11ba802f7cc30b7200aad8348909d4bc8699706edb18e230",
+    "assets/images/game-ready/vojnici/drvar-padobranac-doskok.webp": "b702df8e5ef45184f4db9a8fe3c89a050a305101fe31079453afdc51ad5b3ccd"
+  },
+  "playback": {
+    "land": {
+      "row": 0,
+      "frameColumns": [
+        0,
+        1,
+        6,
+        7
+      ],
+      "ms": [
+        70,
+        90,
+        100,
+        140
+      ],
+      "holdLast": true
+    },
+    "note": "Po nalogu vlasnika kratko prizemljenje direktno u spušten čučanj; preskočeni kolut i oporavak. Izvorni atlas ostaje neizmenjen."
+  }
+}

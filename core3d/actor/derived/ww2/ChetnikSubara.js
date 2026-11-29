@@ -2,9 +2,11 @@ import { BufferGeometry, DoubleSide, Float32BufferAttribute, Mesh, MeshStandardM
   NearestFilter, NearestMipmapLinearFilter, SRGBColorSpace, TextureLoader } from 'three'
 import { assets } from '/config.js'
 import { outfitTexture } from '/core3d/actor/characters/dressFighter.js'
-import { description as nikoletina, models } from './SovietPartisan.js'
+import { mg34 } from '/core3d/actor/weaponModels.js'
+import { description as nikoletina, models as nikoletinaModels } from './SovietPartisan.js'
 
-export { models }
+/** Nikoletina with the older MG 34 in place of his MG 42. */
+export const models = [nikoletinaModels[0], mg34]
 
 // Rings are in the source FBX's coordinates: height, forward, across.
 const furRings = [
@@ -169,4 +171,4 @@ export function subaraLooks(figure, scope) {
   }
 }
 
-export const description = { ...nikoletina, dress: dressWithSubara }
+export const description = { ...nikoletina, dress: dressWithSubara, twoHandedWeapon: mg34, firearm: 'mg34' }

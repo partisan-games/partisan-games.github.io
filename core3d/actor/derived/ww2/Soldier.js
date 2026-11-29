@@ -1,3 +1,4 @@
+import { rifle } from '/core3d/actor/weaponModels.js'
 const animDict = {
   idle: 'Rifle Idle',
   walk: 'Rifle Walk',
@@ -11,10 +12,9 @@ const animDict = {
 }
 
 const meshModel = { file: 'soldier.fbx', angle: Math.PI, animDict, prefix: 'character/soldier/' }
-const twoHandedWeaponModel = { file: 'weapon/rifle.fbx', scale: 1.25, angle: Math.PI }
 
 /** What to load; a game awaits requestModels(models) before it creates one of these. */
-export const models = [meshModel, twoHandedWeaponModel]
+export const models = [meshModel, rifle]
 
 /** How it looks, sounds and acts, for a character made of a body and its model. */
-export const description = { model: meshModel, animDict, twoHandedWeapon: twoHandedWeaponModel, attackSound: 'rifle.mp3', body: { reach: 10 } }
+export const description = { model: meshModel, animDict, twoHandedWeapon: rifle, attackSound: 'rifle.mp3', body: { reach: 10 } }

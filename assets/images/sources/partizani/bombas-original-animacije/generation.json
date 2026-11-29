@@ -41,7 +41,7 @@
         2,
         3
       ],
-      "seconds": 0.6
+      "seconds": 2.8
     },
     "walk": {
       "row": 1,
@@ -240,7 +240,8 @@
   },
   "sha256": {
     "assets/images/game-ready/vojnici/bombas-original-proba.webp": "fe72a91bc0deb74bbbbe7701093d2f5ab660d99cc4f838c91fd096ec45dd0c31",
-    "assets/images/game-ready/vojnici/bombas-original-dorada.webp": "a0ec6dbfea85fc995f3fa98eb681ba5e44396bfdf3ec45582095e7c8fe0de3f4",
+    "assets/images/game-ready/vojnici/bombas-original-dorada.webp": "23fd9bf02c5c509f8bc8ac060ecd84e174ed7333141cb32753dd6790fd056a63",
     "poses.png": "7c83c3b81caa1fa66da4c549259fb332517af03e739a2254b21228bdcee280db"
-  }
+  },
+  "idlePreparation": "Cele izvorne idle poze, bez prelepljivanja horizontalnih traka glave, puške ili nogu. Mirovanje 4 × 700 ms; granice ćelije i ostale radnje ostaju iste."
 }

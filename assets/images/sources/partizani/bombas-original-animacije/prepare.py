@@ -51,11 +51,8 @@ offset = data['releaseHand'][0] - hx * scale
 for i in range(8):
     put(cell(4 + i // 4, i % 4), 2, i, scale, offset)
 
-# Protect planted head/boots during idle; actual drawn chest/hand changes retain breathing.
+# Idle poses stay whole: copying horizontal strips would cut across the raised rifle and arms.
 first = atlas.crop((G, G, G + W, G + H))
-for col in range(1, 4):
-    for top, bottom in ((0, 80), (180, H)):
-        atlas.paste(first.crop((0, top, W, bottom)), (col * 264 + G, G + top))
 # Begin and end the throw in the same ready pose, including the next grenade.
 for col in (0, 7):
     atlas.paste(first, (col * 264 + G, 2 * 264 + G))

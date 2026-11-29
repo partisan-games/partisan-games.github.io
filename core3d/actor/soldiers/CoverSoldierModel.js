@@ -1,4 +1,4 @@
-import { Box3, Group, LoopOnce, LoopRepeat, Object3D, Vector3 } from 'three'
+import { Group, LoopOnce, LoopRepeat, Vector3 } from 'three'
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js'
 import Animator from '/core3d/actor/Animator.js'
 import { loadedModel } from '/core3d/assets/models.js'
@@ -6,7 +6,8 @@ import { billboard, showFrame } from '/core3d/assets/pixelArt.js'
 import spriteArt from '/core/actor/spriteArt.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import { audioPoint } from '/core/io/audio/audio3d.js'
-import { coverClips as animDict, meshModel, models, twoHandedWeaponModel as rifleModel } from '/core3d/actor/derived/ww2/GermanSoldier.js'
+import { coverClips as animDict, meshModel, models } from '/core3d/actor/derived/ww2/GermanSoldier.js'
+import { rifle as rifleModel } from '/core3d/actor/weaponModels.js'
 
 /** What to load: the one German rifleman of `GermanSoldier`, whose clips include his fight from cover. */
 export { models }
@@ -14,18 +15,6 @@ export { models }
 /** The flash of a shot, drawn for the 2D games: one of its frames shows `flash.seconds` at the muzzle, `flash.size` metres across. */
 const flashArt = spriteArt['muzzle-flash']
 export const flash = { picture: flashArt.src, size: .45, seconds: flashArt.clips.fire.seconds / flashArt.columns }
-
-/** The muzzle of the rifle in its own frame: the far end of the barrel, which points along its +z at the left hand. */
-function muzzleOf(rifle) {
-  rifle.updateMatrixWorld(true)
-  const toRifle = rifle.matrixWorld.clone().invert(), box = new Box3()
-  rifle.traverse(part => {
-    if (!part.isMesh) return
-    part.geometry.computeBoundingBox()
-    box.union(part.geometry.boundingBox.clone().applyMatrix4(part.matrixWorld).applyMatrix4(toRifle))
-  })
-  return new Vector3((box.min.x + box.max.x) / 2, (box.min.y + box.max.y) / 2, box.max.z)
-}
 
 /** Seconds one clip blends into the next. */
 const fade = .25
@@ -46,10 +35,7 @@ export default class CoverSoldierModel {
     Object.assign(this, { body, front, viewer })
     const mesh = loadedModel(meshModel)
     this.model = clone(mesh)
-    this.anim = new Animator({ mesh: this.model, animations: mesh.userData.animations, animDict, twoHandedWeapon: loadedModel(rifleModel) })
-    this.muzzle = new Object3D()
-    this.muzzle.position.copy(muzzleOf(loadedModel(rifleModel)))
-    this.anim.twoHandedWeapon.add(this.muzzle)
+    this.anim = new Animator({ mesh: this.model, animations: mesh.userData.animations, animDict, twoHandedWeapon: rifleModel })
     // the flash is its own object in the scene, at its own size, not scaled with the model's bones
     this.flash = billboard(flashPicture, { pxPerMeter: flashArt.frame.width / flash.size, columns: flashArt.columns })
     this.flash.center.set(.5, .5)
@@ -123,7 +109,7 @@ export default class CoverSoldierModel {
     picture.visible = this.flashing > 0
     if (!picture.visible) return
     this.mesh.updateMatrixWorld(true)
-    picture.position.copy(this.mesh.worldToLocal(this.muzzle.getWorldPosition(new Vector3())))
+    picture.position.copy(this.mesh.worldToLocal(this.anim.muzzle.getWorldPosition(new Vector3())))
   }
 
   get lying() {

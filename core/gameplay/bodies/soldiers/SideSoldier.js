@@ -22,18 +22,20 @@ export const rifle = { interval: 2, speed: 29.21, damage: 3, reach: 19.5, steep:
 export const grenadeThrow = { duration: .5, release: .25, flight: .5, short: 2.5, ahead: 5, feet: .85, charge: .5,
   hand: { ahead: .375, up: 1.675 } }
 
-const partisanRifle = role => ({ interval: 1.4, speed: 30, damage: 3, ahead: true, muzzle: { level: geometry['partisan-' + role] } })
+const lineRifle = name => ({ interval: 1.4, speed: 30, damage: 3, ahead: true, muzzle: { level: geometry[name] } })
+const partisanRifle = role => lineRifle('partisan-' + role)
 
 /**
  * The numbers of each soldier seen from the side, which a game picks and may change: his hit box in metres, health,
- * walking pace in metres a second, the seconds he takes to kneel or rise (`kneel`), to reload after a shot
+ * walking pace in metres a second, the seconds he takes to kneel or rise (`kneel.rise`), kneeling at rest to fire
+ * (`kneel.rests`) or walking crouched at `kneel.pace` of his pace, the seconds to reload after a shot
  * (`reloadTime`), whether he `works` with no weapon, and his `weapon`. A rifle fires bullets every `interval` seconds,
  * or only counts its shots (`bullets: false`), the first after a wait (`waits`); it can `turn` to aim, only `above`
  * him or only `ahead`, stops him to fire unless he fires on the move (`onTheMove`), and fires from its `muzzle`, level
  * or raised, ahead of his middle and above it, at the `shots` a story offers. A grenade is thrown as `grenadeThrow`.
  */
 export const sideSoldiers = {
-  skirmisher: { size: { length: 2.2, height: 2, width: .25 }, speed: 1, kneel: { rise: .6 },
+  skirmisher: { size: { length: 2.2, height: 2, width: .25 }, speed: 1, kneel: { rise: .6, rests: true },
     weapon: { interval: 3, bullets: false, waits: true } },
   rifleman: { size: { length: 1.41, height: 1.83, width: .43 }, health: 10, speed: .97, reloadTime: 1.6,
     weapon: { ...rifle, turns: true, above: true, staggered: true, muzzle: { up: { ahead: .26, above: 1.06 } },
@@ -50,6 +52,19 @@ export const sideSoldiers = {
   rear: { size: { length: .7, height: 1.8, width: .55 }, speed: 2,
     weapon: { ...partisanRifle('rear'), onTheMove: true, shots: { straight: { x: 10, y: 0 } } } },
   loader: { size: { length: .7, height: 1.8, width: .55 }, speed: 2, works: true },
+  germanInfantry: { size: { length: .9, height: 1.8, width: .43 }, speed: 1.05, kneel: { rise: .175, pace: .5 },
+    weapon: { ...lineRifle('german-infantry'), shots: { straight: { x: 10, y: 0 } } } },
+  germanPackInfantry: { size: { length: .9, height: 1.8, width: .43 }, speed: 1.05,
+    weapon: { ...lineRifle('german-pack-infantry'), shots: { straight: { x: 10, y: 0 } } } },
+  germanGunner: { size: { length: .9, height: 1.8, width: .43 }, speed: 1.05,
+    weapon: { ...lineRifle('german-gunner'), interval: .13, shots: { straight: { x: 10, y: 0 } } } },
+  germanOfficer: { size: { length: .9, height: 1.8, width: .43 }, speed: 1.05, works: true },
+  chetnikRifleman: { size: { length: .9, height: 1.8, width: .43 }, speed: 1.4,
+    weapon: { ...lineRifle('chetnik-rifleman'), shots: { straight: { x: 10, y: 0 } } } },
+  chetnikAssault: { size: { length: .9, height: 1.8, width: .43 }, speed: 4,
+    weapon: { ...lineRifle('chetnik-assault'), onTheMove: true, shots: { straight: { x: 10, y: 0 } } } },
+  chetnikGunner: { size: { length: .9, height: 1.8, width: .43 }, speed: 1.2,
+    weapon: { ...lineRifle('chetnik-gunner'), interval: .11, shots: { straight: { x: 10, y: 0 } } } },
   // he walks as fast as the keys of Krupanj take him at most
   grenadier: { size: { length: 1.65, height: 1.8, width: 1.8 }, health: 1, speed: 5.26, weapon: { grenade: grenadeThrow } },
 }
@@ -64,10 +79,10 @@ const baseStates = {
   idle: { enter: stop },
   move: {
     enter: (soldier, from) => {
-      if (soldier.kind.kneel && from !== 'standUp') soldier.setState('standUp')
+      if (soldier.kind.kneel?.rests && from !== 'standUp') soldier.setState('standUp')
     },
     update: soldier => {
-      if (!soldier.steered) soldier.vx = soldier.forward * soldier.speed
+      if (!soldier.steered) soldier.vx = soldier.forward * soldier.speed * (soldier.crouched ? soldier.kind.kneel.pace : 1)
     },
   },
   attack: {
@@ -80,11 +95,14 @@ const baseStates = {
   dead: { enter: stop },
 }
 
+/** He rises or kneels where he stands, then does what he did before, or walks on after rising to walk. */
 const kneelStates = {
   standUp: {
     enter: stop,
     update: soldier => {
-      if (soldier.stateTime >= soldier.kind.kneel.rise) soldier.setState('move')
+      if (soldier.stateTime < soldier.kind.kneel.rise) return
+      soldier.standing = true
+      soldier.setState(soldier.kind.kneel.rests ? 'move' : soldier.afterKneel || 'idle')
     },
   },
   kneel: {
@@ -221,7 +239,8 @@ export default class SideSoldier extends Body {
     this.now = 0
     this.sinceShot = Infinity
     this.steered = false
-    this.standing = false
+    /** Whether he stands; one who kneels at rest starts kneeling. */
+    this.standing = !kind.kneel?.rests
     this.fellStanding = false
     /** The point he aims at, and whether his rifle is raised to the sky for it. */
     this.aimPoint = null
@@ -241,15 +260,25 @@ export default class SideSoldier extends Body {
     this.yaw = way < 0 ? Math.PI : 0
   }
 
+  /** Whether he kneels or crouches, as one who can does. */
+  get crouched() {
+    return Boolean(this.kind.kneel) && !this.standing
+  }
+
   setState(name) {
     if ((this.dead && name !== 'dead') || !this.states.includes(name)) return
-    if (this.kind.kneel && this.states.includes('kneel')) {
+    const { kneel } = this.kind
+    if (kneel && this.states.includes('kneel')) {
       if (name === 'dead') this.fellStanding = this.standing || this.state === 'standUp'
-      if (['idle', 'attack'].includes(name) && this.standing) {
+      if (kneel.rests && ['idle', 'attack'].includes(name) && this.standing) {
         this.afterKneel = name
         return super.setState('kneel')
       }
-      if (name === 'move' && this.state === 'standUp') this.standing = true
+      // one who crouches at will keeps doing what he did, and does not kneel twice
+      if (!kneel.rests && ['kneel', 'standUp'].includes(name)) {
+        if (this.standing === (name === 'standUp')) return
+        if (!['kneel', 'standUp'].includes(this.state)) this.afterKneel = this.state
+      }
     }
     super.setState(name)
   }

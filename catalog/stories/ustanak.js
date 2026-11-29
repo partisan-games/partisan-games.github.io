@@ -1,3 +1,4 @@
+import { partisanMixed, italianField } from '/core/actor/uniforms.js'
 import { separateModels } from './catalogEntries.js'
 import { playerControls } from '../playerControls.js'
 import CannonKeys from '/core/gameplay/controllers/CannonKeys.js'
@@ -11,7 +12,8 @@ import FieldGunSprite from '/core/actor/artillery/FieldGunSprite.js'
 import MortarSprite from '/core/actor/artillery/MortarSprite.js'
 import MortarCrewSprite, { mortarCrewArt } from '/core/actor/soldiers/MortarCrewSprite.js'
 import CannonCrewSprite from '/core/actor/soldiers/CannonCrewSprite.js'
-import SkirmisherSprite from '/core/actor/soldiers/SkirmisherSprite.js'
+import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
+import { partisanMovement } from '/core/actor/actionArt.js'
 import FlagBearerSprite from '/core/actor/soldiers/FlagBearerSprite.js'
 import Airplane, * as airplaneModule from '/core/objects/Airplane.js'
 import { yawOf } from './helpers.js'
@@ -34,7 +36,7 @@ const put = (stage, body, view) => {
 
 const skirmisher = (stage, way, italian = false, view = 'side') => {
   const body = new SideSoldier({ kind: sideSoldierModule.sideSoldiers.skirmisher, ...placed(stage, way) })
-  return put(stage, body, new SkirmisherSprite(body, { ...views(stage), italian, view }))
+  return put(stage, body, new SideSoldierSprite(body, { art: italian ? italianRiflemanViews[view] : partisanMovement, ...views(stage) }))
 }
 
 const bearer = (stage, way, italian) => {
@@ -89,21 +91,23 @@ export const aircraft = [
 ]
 
 export const soldiers = [
-  { id: 'partizanski-strelac', art: ustanakArt.rifleman, catalogGroup: ['Vojnici', 'Partizani'], name: 'Strelac', game, pxPerMeter, way: 1, block: sideSoldierModule, create: skirmisher },
-  { id: 'italijanski-strelac', art: ustanakArt.italianRifleman, catalogGroup: ['Vojnici', 'Italijani'], name: 'Strelac', game, pxPerMeter, way: -1, block: sideSoldierModule,
+  { id: 'partizanski-strelac', art: partisanMovement, catalogGroup: ['Vojnici', 'Partizani'], name: 'Strelac', game, pxPerMeter, way: 1, block: sideSoldierModule, create: skirmisher },
+  { id: 'italijanski-strelac', art: italianRiflemanViews.side, catalogGroup: ['Vojnici', 'Italijani'], name: 'Pešadijski strelac', game, pxPerMeter, way: -1, block: sideSoldierModule,
     artViews: italianRiflemanViews, lookLabel: 'Pogled', looks: [
       { id: 'bocno', name: 'Bočno', value: 'side' },
       { id: 'spreda', name: 'Spreda', value: 'front' },
     ],
     create: (stage, way, view = 'side') => skirmisher(stage, way, true, view) },
   { id: 'zastavnik', art: flagBearerArt.partisan, name: 'Zastavnik', game, pxPerMeter, way: 1, looks: armies('partizanski', 'italijanski'), block: bearerModule, create: bearer,
-    modelNames: { partizanski: 'Zastavnik', italijanski: 'Zastavnik' } },
+    modelNames: { partizanski: 'Zastavnik', italijanski: 'Pešadijski zastavnik' } },
   { id: 'posada-topa', art: ustanakArt.partisanCrew, name: 'Posada topa', game, pxPerMeter, way: 1, looks: armies('partizanska', 'italijanska'), block: crewModule, create: crew,
     modelNames: { partizanska: 'Posada topa', italijanska: 'Posada topa' } },
   { id: 'posada-minobacaca', art: mortarCrewArt, name: 'Posada minobacača', game: mortarGame, pxPerMeter, way: 1, looks: armies('partizanska', 'italijanska'),
     block: crewModule, create: mortarCrew,
     modelNames: { partizanska: 'Posada minobacača', italijanska: 'Posada minobacača' } },
 ].flatMap(story => story.looks && !story.artViews ? separateModels(story).map((model, index) => ({ ...model,
+  uniform: story.id === 'zastavnik' ? (index ? italianField : partisanMixed)
+    : { ...(index ? italianField : partisanMixed), branch: 'Artiljerija' },
   art: story.id === 'zastavnik' ? flagBearerArt[index ? 'italian' : 'partisan']
     : story.id === 'posada-topa' ? ustanakArt[index ? 'italianCrew' : 'partisanCrew'] : story.art,
 })) : [story])

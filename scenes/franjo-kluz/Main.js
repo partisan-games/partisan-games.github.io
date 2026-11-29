@@ -26,7 +26,7 @@ import PlaneKeys from '/core/gameplay/controllers/PlaneKeys.js'
 import RearGunner from '/core/gameplay/controllers/RearGunner.js'
 import PotezSprite, { markings } from '/core/actor/aircraft/PotezSprite.js'
 import { makeAircraft, makeGunCarrier } from '/core/actor/enemies.js'
-import RiflemanSprite from '/core/actor/soldiers/RiflemanSprite.js'
+import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
 import VehicleSprite from '/core/actor/vehicles/VehicleSprite.js'
 import FlakSprite from '/core/actor/artillery/FlakSprite.js'
 import WorldSprite from '/core/actor/WorldSprite.js'
@@ -225,7 +225,7 @@ export default class FranjoKluzScene extends Scene2D {
     if (kind === 'soldier') {
       const body = new SideSoldier({ ...place, kind: sideSoldiers.rifleman, y: sideSoldiers.rifleman.size.height / 2, yaw: Math.PI,
         view: this.screenView })
-      return { body, view: new RiflemanSprite(body, { art, ...this.views }) }
+      return { body, view: new SideSoldierSprite(body, { art, ...this.views }) }
     }
     const { Body: VehicleBody } = groundUnitLooks[kind]
     const body = new VehicleBody({ kind: vehicleKinds[kind], x: place.x, y: vehicleKinds[kind].size.height / 2,

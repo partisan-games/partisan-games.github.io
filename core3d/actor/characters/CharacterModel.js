@@ -270,9 +270,8 @@ export default class CharacterModel {
         this.flameMuzzle.getWorldPosition(flame.mesh.position)
         this.flameMuzzle.getWorldQuaternion(flame.mesh.quaternion)
       } else if (weaponMuzzle) {
-        const gun = this.anim.twoHandedWeapon
-        gun.localToWorld(flame.mesh.position.fromArray(weaponMuzzle))
-        gun.getWorldQuaternion(flame.mesh.quaternion)
+        this.anim.muzzle.getWorldPosition(flame.mesh.position)
+        this.anim.twoHandedWeapon.getWorldQuaternion(flame.mesh.quaternion)
       } else if (muzzle)
         this.mesh.localToWorld(flame.mesh.position.fromArray(muzzle))
       else if (!around) {

@@ -12,7 +12,8 @@ import { screenView } from '/core/actor/worldView.js'
 import SideSoldier, { sideSoldiers } from '/core/gameplay/bodies/soldiers/SideSoldier.js'
 import { grenade } from '/core/gameplay/bodies/projectiles/Grenade.js'
 import MachineGunner from '/core/gameplay/bodies/soldiers/MachineGunner.js'
-import GrenadierSprite from '/core/actor/soldiers/GrenadierSprite.js'
+import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
+import { grenadierArt } from '/core/actor/soldiers/grenadierArt.js'
 import MachineGunnerSprite from '/core/actor/soldiers/MachineGunnerSprite.js'
 import Gunner from '/core/gameplay/controllers/Gunner.js'
 import GrenadierKeys from '/core/gameplay/controllers/GrenadierKeys.js'
@@ -52,7 +53,7 @@ export default class BunkerScene extends Scene2D {
     const najdaljeTacke = findFarthestPoints(pozicije)
 
     this.player = new SideSoldier({ kind: sideSoldiers.grenadier, ...this.projection.toWorld(najdaljeTacke[0]), grenades: GRENADES, onBurst: point => this.blast(point) })
-    this.playerView = new GrenadierSprite(this.player, { projection: this.projection })
+    this.playerView = new SideSoldierSprite(this.player, { art: grenadierArt, projection: this.projection, z: -1 })
     this.audioPlayer = () => this.playerView
     this.input = new Input(inputLayouts.grenadier)
     this.controllers.push(new GrenadierKeys(this.player, { input: this.input }))

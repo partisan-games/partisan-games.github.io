@@ -15,9 +15,9 @@ const folders = {
     'TopViewSprite.js', 'FighterBomberSprite.js', 'AttackPlaneSprite.js', 'fighterBomberPlanes.js', 'PictureAircraftSprite.js', 'topAircraftArt.js'],
   'core/actor/artillery': ['GunCrew.js', 'crewArt.js', 'FlakSprite.js', 'FieldGunSprite.js', 'MortarSprite.js', 'AntiTankGunSprite.js', 'BunkerSprite.js',
     'ShoreMachineGunSprite.js', 'ShoreDestruction.js', 'shoreNestArt.js'],
-  'core/actor/soldiers': ['courierArt.js', 'machineGunnerArt.js', 'RiflemanSprite.js', 'CannonCrewSprite.js', 'MortarCrewSprite.js', 'SkirmisherSprite.js',
-    'FlagBearerSprite.js', 'flagBearerArt.js', 'Flag.js', 'MachineGunnerSprite.js', 'GrenadierSprite.js',
-    'FrontSoldierSprite.js', 'frontAnimation.js', 'PartisanSprite.js', 'frontEnemyArt.js', 'frontStandingArt.js'],
+  'core/actor/soldiers': ['courierArt.js', 'machineGunnerArt.js', 'SideSoldierSprite.js', 'CannonCrewSprite.js', 'MortarCrewSprite.js',
+    'FlagBearerSprite.js', 'flagBearerArt.js', 'Flag.js', 'MachineGunnerSprite.js', 'grenadierArt.js',
+    'FrontSoldierSprite.js', 'frontAnimation.js', 'frontEnemyArt.js', 'frontStandingArt.js', 'cetnikArt.js'],
   'core/actor/vehicles': ['TankSprite.js', 'VehicleSprite.js', 'GunCarrierSprite.js', 'RoadVehicleSprite.js', 'roadVehicleArt.js',
     'CrossingVehicle.js'],
   // a bomber's guns are seen in the story of the fighter they fire at

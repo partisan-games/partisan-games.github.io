@@ -1,56 +1,66 @@
+import { germanField } from './uniforms.js'
+
 // Measurements of the art, kept by hand.
-export default {
+const advanceArt = {
   rifleman: {
+    uniform: germanField, firearm: 'kar98k',
     view: 'side',
     src: 'game-ready/vojnici/advance-rifleman.webp', width: 224, height: 192, gutter: 4,
-    anchor: { x: 80, y: 176 }, standingPixels: 155,
+    anchor: { x: 80, y: 176 }, standingPixels: 155, bounds: [41.25, 21, 118.75, 176], stride: .91,
+    sound: 'rifle.mp3', soundVolume: .25,
     clips: {
       idle: { row: 3, frameColumns: [10], ms: [1000], loop: true },
       walk: { row: 0, ms: [72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72], loop: true },
-      attack: { row: 2, ms: [34, 32, 34, 30], loop: false, muzzles: [[102, -121]] },
+      attack: { row: 2, ms: [34, 32, 34, 30], loop: false, muzzles: [[102, -121]], muzzle: { x: 182, y: 55 } },
       aimWalk: { row: 1, ms: [72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72], loop: true },
       kneel: { row: 2, frameColumns: [4, 5, 6], ms: [60, 60, 55], loop: false },
       crouch: { row: 2, frameColumns: [7], ms: [1000], loop: true },
-      crouchAttack: { row: 2, frameColumns: [8, 9, 10, 11], ms: [34, 32, 34, 30], loop: false, muzzles: [[92, -94]] },
+      crouchAttack: { row: 2, frameColumns: [8, 9, 10, 11], ms: [34, 32, 34, 30], loop: false, muzzles: [[92, -94]],
+        muzzle: { x: 172, y: 82 } },
       crouchWalk: { row: 3, ms: [144, 144, 144, 144, 144, 144], loop: true },
       hit: { row: 3, frameColumns: [6, 7, 8, 9], ms: [80, 80, 80, 100] },
       dead: { row: 4, ms: [120, 160, 200, 300] },
     },
   },
   backpack: {
+    uniform: germanField, firearm: 'kar98k',
     view: 'side',
     src: 'game-ready/vojnici/advance-backpack.webp', width: 288, height: 212, gutter: 4,
-    anchor: { x: 104, y: 196 }, standingPixels: 180,
+    anchor: { x: 104, y: 196 }, standingPixels: 180, bounds: [59, 16, 149, 196], stride: .91,
+    sound: 'rifle.mp3', soundVolume: .25,
     clips: {
       idle: { row: 1, ms: [1000], loop: true },
       walk: { row: 0, ms: [72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72], loop: true },
       attack: { row: 1, frameColumns: [4, 5, 6, 7], ms: [34, 32, 34, 30], loop: false,
-        muzzles: [[101, -131], [97, -136], [61, -143], [99, -131]] },
+        muzzles: [[101, -131], [97, -136], [61, -143], [99, -131]], muzzle: { x: 205, y: 65 } },
       hit: { row: 1, frameColumns: [8, 9, 10, 11], ms: [80, 80, 80, 100] },
       dead: { row: 2, ms: [120, 160, 200, 300] },
     },
   },
   officer: {
+    uniform: germanField, firearm: 'kar98k',
     view: 'side',
     src: 'game-ready/vojnici/advance-officer.webp', width: 288, height: 212, gutter: 4,
-    anchor: { x: 104, y: 196 }, standingPixels: 179,
+    anchor: { x: 104, y: 196 }, standingPixels: 179, bounds: [59.25, 17, 148.75, 196], stride: .91,
     clips: {
       idle: { row: 1, frameColumns: [10], ms: [1000], loop: true },
       walk: { row: 0, ms: [72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72], loop: true },
-      signal: { row: 1, ms: [100, 140, 400, 400, 160, 200], loop: false },
+      work: { row: 1, ms: [100, 140, 400, 400, 160, 200], loop: false },
       hit: { row: 1, frameColumns: [6, 7, 8, 9], ms: [80, 80, 80, 100] },
       dead: { row: 2, ms: [120, 160, 200, 300] },
     },
   },
   gunner: {
+    uniform: germanField, firearm: 'mp40',
     view: 'side',
     src: 'game-ready/vojnici/advance-gunner.webp', width: 256, height: 212, gutter: 4,
-    anchor: { x: 88, y: 196 }, standingPixels: 180,
+    anchor: { x: 88, y: 196 }, standingPixels: 180, bounds: [43, 16, 133, 196], stride: .91,
+    sound: 'rafal.mp3', soundVolume: .25, shotsPerSound: 5,
     clips: {
       idle: { row: 1, ms: [1000], loop: true },
       walk: { row: 0, ms: [72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72], loop: true },
       attack: { row: 1, frameColumns: [4, 5, 6, 7], ms: [34, 32, 34, 30], loop: false,
-        muzzles: [[90, -133], [93, -140], [99, -147], [93, -133]] },
+        muzzles: [[90, -133], [93, -140], [99, -147], [93, -133]], muzzle: { x: 178, y: 63 } },
       hit: { row: 1, frameColumns: [8, 9, 10, 11], ms: [80, 80, 80, 100] },
       dead: { row: 2, ms: [120, 160, 200, 300] },
     },
@@ -85,3 +95,60 @@ export default {
     },
   },
 }
+
+/** Pair combat views while keeping a single copy of the actor's original walk and stride. */
+function combatViews(side, front) {
+  const { walk, ...clips } = side.clips
+  const parts = [{ ...side, clips: { walk } }]
+  return { side: { ...side, clips, parts }, front: { ...front, parts } }
+}
+
+const gunnerFront = {
+  uniform: advanceArt.gunner.uniform, firearm: advanceArt.gunner.firearm, view: 'front',
+  src: 'game-ready/vojnici/advance-gunner-spreda.webp',
+  width: 288, height: 224, gutter: 4, anchor: { x: 144, y: 208 },
+  standingPixels: 180, bounds: [99, 28, 189, 208], stride: advanceArt.gunner.stride,
+  sound: 'rafal.mp3', soundVolume: .25, shotsPerSound: 5,
+  clips: {
+    idle: { row: 0, ms: [700, 700, 700, 700], loop: true },
+    aim: { row: 1, frameColumns: [0], ms: [1000], loop: true },
+    attack: { row: 1, ms: advanceArt.gunner.clips.attack.ms, muzzle: { x: 144, y: 77, flash: .12 } },
+    hit: { row: 2, ms: [80, 80, 80, 100] },
+    dead: { row: 3, ms: [120, 160, 200, 300] },
+  },
+}
+
+export const advanceGunnerViews = combatViews(advanceArt.gunner, gunnerFront)
+
+const backpackFront = {
+  uniform: advanceArt.backpack.uniform, firearm: advanceArt.backpack.firearm, view: 'front',
+  src: 'game-ready/vojnici/advance-backpack-spreda.webp',
+  width: 288, height: 224, gutter: 4, anchor: { x: 144, y: 208 },
+  standingPixels: 180, bounds: [99, 28, 189, 208], stride: advanceArt.backpack.stride,
+  sound: 'rifle.mp3', soundVolume: .25,
+  clips: {
+    idle: { row: 0, frameColumns: [0, 1, 1, 0], ms: [700, 700, 700, 700], loop: true },
+    aim: { row: 1, frameColumns: [0], ms: [1000], loop: true },
+    attack: { row: 1, ms: advanceArt.backpack.clips.attack.ms, muzzle: { x: 144, y: 69, flash: .12 } },
+    hit: { row: 2, ms: [80, 80, 80, 100] },
+    dead: { row: 3, ms: [120, 160, 200, 300] },
+  },
+}
+
+export const advanceBackpackViews = combatViews(advanceArt.backpack, backpackFront)
+
+const officerFront = {
+  uniform: advanceArt.officer.uniform, firearm: advanceArt.officer.firearm, view: 'front',
+  src: 'game-ready/vojnici/advance-officer-spreda.webp',
+  width: 288, height: 224, gutter: 4, anchor: { x: 144, y: 208 },
+  standingPixels: 179, bounds: [99.25, 29, 188.75, 208], stride: advanceArt.officer.stride,
+  clips: {
+    idle: { row: 0, frameColumns: [0, 3, 3, 0], ms: [700, 700, 700, 700], loop: true },
+    work: { row: 1, ms: [100, 240, 700, 360], loop: false },
+    hit: { row: 2, ms: [80, 80, 80, 100] },
+    dead: { row: 3, ms: [120, 160, 200, 300] },
+  },
+}
+
+export const advanceOfficerViews = combatViews(advanceArt.officer, officerFront)
+export default advanceArt

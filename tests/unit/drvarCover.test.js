@@ -112,6 +112,9 @@ test('all seven comrades keep their boots grounded and their crouching poses ins
     assert.ok(positions.every(({ x, z }) => Math.hypot(body.x - x, body.z - z) > 2), 'each post leaves room for the others')
     positions.push(body)
     const { view } = scene
+    // as the game draws him: after a frame, which fits the gun in his hands to his pose, and with his bones in place
+    view.update(0)
+    view.mesh.updateMatrixWorld(true)
     assert.equal(view.clip, 'crouch')
     const skin = new Box3()
     view.mesh.traverse(part => {

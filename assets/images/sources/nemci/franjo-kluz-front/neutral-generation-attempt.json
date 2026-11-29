@@ -1,0 +1,13 @@
+{
+  "actor": "vojnici/strelac",
+  "prompt": "Draw four quiet FRONT-VIEW standing poses of the same adult German WWII infantry soldier from the first reference, for a historical video game. Reference 1 establishes the existing individual's lean proportions, face, dark grey side cap, plain charcoal grey field tunic and trousers, black boots, belt, narrow tan pouches and compact MP40 carried across the waist. Preserve this individual and his clothing, not the helmeted person in reference 2. Reference 2 is only a historical uniform construction guide; use its upper-left enlisted field uniform for pocket and collar construction. Same restrained pixel illustration style, selective thin dark outlines, clear face, simple flat shading of plain fabric, ordinary small adult head, no camouflage-like patches, no caricature. Output ONE ROW of FOUR separate full-body FRONT-facing quiet standing poses: at rest, very slight inhale, slight exhale, back at rest. Boots planted on the same baseline; tiny breathing only, no head swaying. Hands hold the lowered weapon safely across waist with muzzle angled down and finger away from trigger; this is a neutral character turnaround, no aiming, firing, action, injuries or fallen figures. Same person and scale in all four cells. Four equally spaced figures with ample transparent margins, each visible figure at least 250 pixels tall with clean details suitable for a180px game display. No floor, shadows, scene, labels, frames or extra figures. Genuine transparent background. Return only this new frontal quiet-standing sheet; existing side art stays unchanged.",
+  "requestId": "a94819e9-6487-47c0-94d6-3de3bbfc354b",
+  "date": "2026-11-29",
+  "scope": "Only four quiet standing poses in the missing view; no aiming, firing, injury, blood or death.",
+  "references": [
+    "assets/images/sources/nemci/franjo-kluz-front/neutral-reference.png",
+    "docs/references/ww2-yu/nemacke-uniforme/images/us-war-department-1945-plate-01.jpg"
+  ],
+  "result": "moderation_blocked; output stage; categories other; safety_violations=[abuse]",
+  "outcome": "No image returned. Existing art and catalogue remain unchanged. No equivalent retry."
+}

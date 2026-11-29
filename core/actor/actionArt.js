@@ -1,9 +1,10 @@
-import spriteArt from './spriteArt.js'
+import { partisanMixed, italianField } from './uniforms.js'
 
 /** The existing Italian rifleman's rise and eight steps, registered to his combat atlas. */
 export const italianMovement = {
+  uniform: italianField,
   view: 'side', src: 'game-ready/vojnici/italijanski-strelac-hod.webp',
-  width: 440, height: 400, gutter: 4, anchor: { x: 220, y: 340 }, stride: 1,
+  width: 440, height: 400, gutter: 4, anchor: { x: 220, y: 340 }, bounds: [0, -60, 440, 340], stride: 1,
   clips: {
     standUp: { row: 0, ms: [150, 150, 150, 150] },
     walk: { row: 1, ms: [125, 125, 125, 125, 125, 125, 125, 125], loop: true },
@@ -12,19 +13,20 @@ export const italianMovement = {
 
 /** One registered sheet for the approved partisan and all his supplementary actions. */
 export const partisanMovement = {
+  uniform: partisanMixed, firearm: 'mauserM24',
   view: 'side',
   src: 'game-ready/vojnici/partizanski-strelac-standard.webp',
   width: 256, height: 224, gutter: 4, anchor: { x: 128, y: 196 },
-  standingPixels: 180, referenceSize: [200, 200], stride: 1,
+  standingPixels: 180, bounds: [28, -4, 228, 196], stride: 1, sound: 'rifle.mp3', soundVolume: .25,
   clips: {
-    idle: { row: 0, ms: [350, 350, 350, 350], loop: true },
-    attack: { row: 0, frameColumns: [4, 5, 6, 7], ms: [100, 100, 100, 100] },
+    crouch: { row: 0, ms: [350, 350, 350, 350], loop: true },
+    crouchAttack: { row: 0, frameColumns: [4, 5, 6, 7], ms: [100, 100, 100, 100] },
     standUp: { row: 1, ms: [160, 140, 140, 160] },
-    hit: { row: 1, frameColumns: [4, 5, 6, 7], ms: [80, 80, 80, 80] },
+    crouchHit: { row: 1, frameColumns: [4, 5, 6, 7], ms: [80, 80, 80, 80] },
     walk: { row: 2, ms: Array(8).fill(100), loop: true },
-    dead: { row: 3, ms: [100, 180, 200, 280] },
-    deadStanding: { row: 3, frameColumns: [4, 5, 6, 7], ms: [100, 180, 200, 280] },
-    hitStanding: { row: 4, ms: [80, 80, 80, 80] },
+    crouchDead: { row: 3, ms: [100, 180, 200, 280] },
+    dead: { row: 3, frameColumns: [4, 5, 6, 7], ms: [100, 180, 200, 280] },
+    hit: { row: 4, ms: [80, 80, 80, 80] },
   },
 }
 
@@ -45,13 +47,6 @@ export const partisanCrewDeath = crewReactions('game-ready/artiljerija/partizans
   [315.75, 311.5], [45, 15, 268, 295], [149, 32, 362, 312])
 export const italianCrewDeath = crewReactions('game-ready/artiljerija/italijanska-posada-reakcije.webp',
   [313.5, 313.5], [47, 16, 253, 303], [153, 25, 358, 312])
-
-const { rifleman } = spriteArt
-export const riflemanReload = {
-  view: rifleman.view,
-  src: rifleman.src, ...rifleman.frame, anchor: rifleman.anchor, gutter: rifleman.gutter,
-  clips: { reload: { row: 3, ms: [160, 160, 180, 220, 220, 220, 220, 220] } },
-}
 
 export const hummelAttack = {
   gutter: 4,

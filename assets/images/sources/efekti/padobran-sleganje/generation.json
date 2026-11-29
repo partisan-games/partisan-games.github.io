@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-29",
+  "generator": "OpenAI image_gen",
+  "prompt": "Draw a FOUR-FRAME sprite animation of ONLY this same beige round parachute CANOPY DEFLATING AND CRUMPLING after landing, no person. Exact muted cream/tan canvas palette, radial stitched gores, angular restrained pixel art texture and crisp stepped edges as attached approved canopy. FOUR COLUMNS in ONE horizontal row, transparent background, isolated complete canopy in every cell, generous gaps, same cloth physical scale and total amount of fabric. Frame1 round inflated dome, front-quarter view, very close shape to reference with lower hem at baseline. Frame2 dome partially loses air, top dips inward asymmetrically, right edge starts folding under, slack folds increase. Frame3 mostly deflated, soft fabric sags into several overlapping broad folded lobes, still a low arch with one side lying down. Frame4 fully collapsed loose irregular canvas heap on the ground, low wide folded crumpled cloth mass; radial seams still recognizable, no upright dome, not a smooth oval blob. Keep final heap's material volume, NOT a tiny shrunken canopy. Fine hanging suspension cords can become slack and curl beside hem, but no taut long lines or suspension harness, human, gun, symbols or text. Canvas ONLY, no soldier anywhere in the sheet. Cloth should fold naturally like thin heavy canvas, not melted plastic, explosion, balloon popping or torn shreds. Genuine coherent pixel game art same detail scale in all four poses, no photorealism, vector gradients, scene, shadows, terrain, labels, dividers or white background; true transparent alpha including gaps. Keep all edges of every canopy fully inside its cell; dome approximately340px wide,160px high in first pose, collapsed heap about320px wide and45px high.",
+  "reference": "kupola-uzor.png",
+  "source": "poses.png",
+  "original": "assets/images/game-ready/vojnici/drvar-padobranac.webp",
+  "output": "assets/images/game-ready/efekti/padobran-sleganje.webp",
+  "cell": [
+    416,
+    256
+  ],
+  "gutter": 4,
+  "anchor": [
+    208,
+    232
+  ],
+  "cuts": [
+    0,
+    542,
+    1059,
+    1597,
+    2172
+  ],
+  "visibleSizes": [
+    [
+      377,
+      180
+    ],
+    [
+      365,
+      150
+    ],
+    [
+      375,
+      94
+    ],
+    [
+      390,
+      45
+    ]
+  ],
+  "clips": {
+    "collapse": {
+      "ms": [
+        240,
+        360,
+        440,
+        560
+      ]
+    }
+  },
+  "notes": "First pose retains the approved dome; subsequent drawn folds registered to common ground baseline and physical canvas dimensions. Canvas only: no soldier or uniform changes.",
+  "sha256": {
+    "poses.png": "0d1e39c4dd9a2fc6a0237c7754d8df3ae118823d38b18420bf71fc846c4c4424",
+    "kupola-uzor.png": "033a3ee8fb194aa8f4ee0760740b1b6171abc29fd60786dd753e14672b100a79",
+    "assets/images/game-ready/efekti/padobran-sleganje.webp": "910a4306bbfd5239f14466b2a7ac53cb3edc3edd64def5f7b8a7bf240d12e2f9"
+  }
+}

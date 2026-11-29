@@ -4,6 +4,32 @@ import { createPageElements } from './helpers/dom.js'
 import art from '/core/actor/advanceArt.js'
 import { duration, soldierAt, soldiers } from '/scenes/bitka/Battle.js'
 
+/** A catalogue stage at 40 px a metre with its stand-in, keeping the soldier and the view a story puts on it. */
+async function sideStage() {
+  createPageElements()
+  const { sideProjection } = await import('/core/actor/projection.js')
+  const { default: Body } = await import('/core/gameplay/bodies/Body.js')
+  return { width: 800, projection: sideProjection({ pxPerMeter: 40, groundY: 500 }), dummy: new Body({ x: 100 }),
+    add(body, view) {
+      Object.assign(this, { body, view })
+    } }
+}
+
+/** The soldier of the story `id`, his view's atlas loaded, and what its next frame draws. */
+async function staged(id, way = 1, combatView = 'side') {
+  const stage = await sideStage()
+  const { soldiers: stories } = await import('/catalog/stories/advance.js')
+  stories.find(story => story.id === id).create(stage, way, combatView)
+  const { body, view } = stage
+  for (const { image } of view.sheets) Object.defineProperty(image, 'naturalWidth', { value: 2784 })
+  const frame = () => {
+    const draws = []
+    view.render({ save() {}, restore() {}, translate() {}, scale() {}, drawImage: (...args) => draws.push(args.slice(1, 5)) })
+    return draws.at(-1)
+  }
+  return { body, view, frame }
+}
+
 test('the scene selects every intended infantry pose and the right fire clip after kneeling', () => {
   const seen = Object.fromEntries(['gunner', 'rifleman', 'backpack', 'officer'].map(kind => [kind, new Set()]))
   for (let frame = 0; frame / 120 < duration; frame++) for (const soldier of soldiers) {
@@ -13,7 +39,7 @@ test('the scene selects every intended infantry pose and the right fire clip aft
     assert.ok(unit.poseTime >= 0)
     if (unit.shotAge < .42) assert.ok(art[unit.kind].clips[unit.shot].muzzles.length)
   }
-  assert.deepEqual([...seen.officer].sort(), ['signal', 'walk'])
+  assert.deepEqual([...seen.officer].sort(), ['walk', 'work'])
   assert.deepEqual([...seen.backpack].sort(), ['attack', 'walk'])
   assert.deepEqual([...seen.gunner].sort(), ['attack', 'walk'])
   assert.deepEqual([...seen.rifleman].sort(), ['aimWalk', 'attack', 'crouchAttack', 'crouchWalk', 'kneel', 'walk'])
@@ -51,27 +77,28 @@ test('the advancing rifleman plants his feet to kneel and shoot, then advances w
   assert.equal(still.x, soldier.x)
 })
 
-test('the catalog exposes and draws all six crouchWalk frames, mirrored about the same ground anchor', async() => {
-  createPageElements()
-  const { soldiers: stories } = await import('/catalog/stories/advance.js')
+test('the catalogue rifleman kneels, walks crouched at his crouching pace and aims from the crouch', async() => {
   for (const way of [1, -1]) {
-    const stage = { width: 800, groundY: 500, add() {} }
-    const actor = stories.find(story => story.id === 'advance-strelac').create(stage, way)
-    assert.ok(actor.states.includes('crouchWalk'))
-    for (const { image } of actor.children) Object.defineProperty(image, 'naturalWidth', { value: 1152, configurable: true })
-    actor.setState('crouchWalk')
-    actor.update(.072)
-    const seen = [], anchors = [], flips = []
-    const ctx = { save() {}, restore() {}, translate: (x, y) => anchors.push([x, y]),
-      scale: flip => flips.push(flip), drawImage: (_image, x, y) => seen.push([x, y]) }
-    for (let frame = 0; frame < 6; frame++) {
-      if (frame) actor.update(.144)
-      actor.render(ctx)
-    }
-    assert.deepEqual(seen, Array.from({ length: 6 }, (_, i) => [i * (art.rifleman.width + 8) + 4,
-      art.rifleman.clips.crouchWalk.row * (art.rifleman.height + 8) + 4]))
-    assert.ok(anchors.every(([x, y]) => x === 400 && y === 500))
-    assert.ok(flips.every(flip => flip === way))
+    const { body, view, frame } = await staged('advance-strelac', way)
+    body.setState('kneel')
+    view.update(0)
+    assert.equal(view.animation.name, 'kneel')
+    body.update(.2)
+    view.update(.2)
+    assert.equal(body.crouched, true)
+    assert.equal(view.animation.name, 'crouch')
+    body.setState('move')
+    body.update(.1)
+    view.update(.1)
+    assert.equal(view.animation.name, 'crouchWalk')
+    assert.equal(frame()[1], art.rifleman.clips.crouchWalk.row * (art.rifleman.height + 8) + 4)
+    assert.ok(Math.abs(body.vx - way * body.speed * body.kind.kneel.pace) < 1e-9)
+    assert.equal(view.attackName, 'crouchAttack')
+    body.setState('standUp')
+    body.update(.2)
+    view.update(.2)
+    assert.equal(body.state, 'move', 'he rises and walks on')
+    assert.equal(view.animation.name, 'walk')
   }
 })
 
@@ -96,24 +123,18 @@ for (const [id, hitY, finalFrame] of [
   ['advance-mitraljezac', 224, [796, 444, 256, 212]],
   ['advance-strelac-ranac', 224, [892, 444, 288, 212]],
   ['advance-podoficir', 224, [892, 444, 288, 212]],
-]) test(`${id} exposes hit and holds the final grounded death frame`, async() => {
-  createPageElements()
-  const { soldiers: stories } = await import('/catalog/stories/advance.js')
-  const actor = stories.find(story => story.id === id).create({ width: 800, groundY: 500, add() {} }, 1)
-  for (const { image } of actor.children) Object.defineProperty(image, 'naturalWidth', { value: 2784 })
-  const draws = []
-  const ctx = { save() {}, restore() {}, translate() {}, scale() {}, drawImage: (...args) => draws.push(args.slice(1, 5)) }
-  actor.setState('hit')
-  actor.update(.1)
-  actor.render(ctx)
-  assert.equal(draws.at(-1)[1], hitY)
-  actor.setState('dead')
-  actor.update(2)
-  actor.render(ctx)
-  assert.deepEqual(draws.at(-1), finalFrame)
-  actor.update(5)
-  actor.render(ctx)
-  assert.deepEqual(draws.at(-1), finalFrame)
+]) test(`${id} shows a hit and holds the final grounded death frame`, async() => {
+  const { body, view, frame } = await staged(id)
+  body.takeHit(1)
+  view.update(.1)
+  assert.equal(frame()[1], hitY)
+  body.takeHit(1000)
+  body.update(2)
+  view.update(2)
+  assert.deepEqual(frame(), finalFrame)
+  body.update(5)
+  view.update(5)
+  assert.deepEqual(frame(), finalFrame)
 })
 
 test('the actual shared view animates tracks and commander and mirrors their placement together', async() => {
@@ -235,31 +256,17 @@ test('the Panzer catalogue fires from the existing barrel tip in both directions
   }
 })
 
-test('the catalogue gunner repeats recoil and muzzle flashes for two seconds and stops on death', async() => {
-  createPageElements()
-  const { soldiers: stories } = await import('/catalog/stories/advance.js')
-  const actor = stories.find(({ id }) => id === 'advance-mitraljezac').create({ width: 800, groundY: 500, add() {} }, 1)
-  Object.defineProperty(actor.children[0].image, 'naturalWidth', { value: 3168 })
-  const draws = [], flashes = []
-  const ctx = { save() {}, restore() {}, translate() {}, scale() {},
-    drawImage: (...args) => draws.push(args.slice(1, 5)), fillRect: (...args) => flashes.push(args),
-    createRadialGradient: () => ({ addColorStop() {} }) }
-  actor.setState('attack')
-  actor.render(ctx)
-  const firstFrame = draws.at(-1)
-  actor.update(1.31)
-  actor.render(ctx)
-  assert.equal(actor.state, 'attack')
-  assert.deepEqual(draws.at(-1), firstFrame)
-  assert.equal(flashes.length, 4, 'each sampled shot has a muzzle flash and smoke')
-  actor.update(.7)
-  assert.equal(actor.state, 'idle')
-  actor.setState('attack')
-  actor.setState('dead')
-  actor.update(3)
-  actor.render(ctx)
-  assert.equal(actor.state, 'dead')
-  assert.equal(flashes.length, 4)
+for (const combatView of ['side', 'front']) test(`the catalogue gunner fires a stream of rounds with recoil in ${combatView}, one recording for every five`, async t => {
+  const { body, view } = await staged('advance-mitraljezac', 1, combatView)
+  const shots = t.mock.method(view.shotSound, 'play', () => {})
+  body.setState('attack')
+  for (let i = 0; i < 33; i++) {
+    body.update(1 / 30)
+    view.update(1 / 30)
+  }
+  assert.ok(body.shotsFired >= 7)
+  assert.equal(shots.mock.callCount(), Math.ceil(body.shotsFired / 5))
+  assert.equal(view.animation.name, 'attack')
 })
 
 test('the T-34-85 catalogue uses the prepared drive and fire rows with a shared ground anchor', async() => {
@@ -349,8 +356,8 @@ test('the Panzer and T-34 catalogue use the same hull for burning and cold wreck
 test('a signaling NCO stays planted, never fires, and resumes his own marching phase', () => {
   for (const soldier of soldiers.filter(unit => unit.kind === 'officer')) for (const at of soldier.signals) {
     const start = soldierAt(soldier, at + .01), end = soldierAt(soldier, at + 1.39)
-    assert.equal(start.pose, 'signal')
-    assert.equal(end.pose, 'signal')
+    assert.equal(start.pose, 'work')
+    assert.equal(end.pose, 'work')
     assert.equal(start.shotAge, Infinity)
     assert.ok(Math.abs(start.x - end.x) < 1e-8)
     const resumed = soldierAt(soldier, at + 1.5)
@@ -359,28 +366,49 @@ test('a signaling NCO stays planted, never fires, and resumes his own marching p
   }
 })
 
-test('the new catalog actors use the shared walking and signaling atlases in both directions', async() => {
-  createPageElements()
-  const { soldiers: stories } = await import('/catalog/stories/advance.js')
-  for (const [id, kind, state] of [['advance-strelac-ranac', 'backpack', 'walk'], ['advance-podoficir', 'officer', 'signal']])
+test('the new catalog actors walk and signal from their own atlases in both directions', async() => {
+  for (const [id, kind, state, clip] of [['advance-strelac-ranac', 'backpack', 'move', 'walk'], ['advance-podoficir', 'officer', 'work', 'work']])
     for (const way of [1, -1]) {
-      const actor = stories.find(story => story.id === id).create({ width: 800, groundY: 500, add() {} }, way)
-      assert.equal(actor.children[0].art, art[kind])
-      if (kind === 'officer') assert.ok(!actor.states.includes('attack'))
-      Object.defineProperty(actor.children[0].image, 'naturalWidth', { value: 1152, configurable: true })
-      const draws = [], anchors = [], flips = []
-      const ctx = { save() {}, restore() {}, translate: (x, y) => anchors.push([x, y]),
-        scale: flip => flips.push(flip), drawImage: (_image, x, y) => draws.push([x, y]) }
-      actor.setState(state)
-      for (const ms of art[kind].clips[state].ms) {
-        actor.update(ms / 2000)
-        actor.render(ctx)
-        actor.update(ms / 2000)
-      }
-      const { width, height, gutter = 0 } = art[kind]
-      assert.deepEqual(draws, art[kind].clips[state].ms.map((_, i) => [(art[kind].clips[state].frameColumns?.[i] ?? i) * (width + 2 * gutter) + gutter,
-        art[kind].clips[state].row * (height + 2 * gutter) + gutter]))
-      assert.ok(anchors.every(([x, y]) => x === 400 && y === 500))
-      assert.ok(flips.every(flip => flip === way))
+      const { body, view } = await staged(id, way)
+      assert.equal(view.sheetOf(clip).art.src, art[kind].src)
+      assert.equal(view.sheetOf(clip).art.clips[clip], art[kind].clips[clip])
+      if (kind === 'officer') assert.ok(!body.states.includes('attack'))
+      assert.equal(view.way, way)
+      body.setState(state)
+      view.update(0)
+      assert.equal(view.animation.name, clip)
     }
+})
+
+test('the NCO shares his march between combat views and signals without gaining a shooting action', async() => {
+  const { advanceOfficerViews } = await import('/core/actor/advanceArt.js')
+  assert.equal(advanceOfficerViews.front.parts, advanceOfficerViews.side.parts)
+  for (const combatView of ['side', 'front']) {
+    const { body, view, frame } = await staged('advance-podoficir', 1, combatView)
+    const selected = advanceOfficerViews[combatView]
+    assert.equal(view.art, selected)
+    assert.ok(!body.states.includes('attack'))
+    assert.equal(view.has('attack'), false)
+    assert.equal(view.sheetOf('walk').art.clips.walk, art.officer.clips.walk)
+    assert.equal(selected.bounds[3] - selected.bounds[1], art.officer.standingPixels)
+    assert.equal(selected.anchor.y, selected.bounds[3])
+    body.setState('work')
+    body.update(.8)
+    view.update(.8)
+    assert.equal(view.animation.name, 'work')
+    const column = combatView === 'front' ? 2 : 3
+    assert.deepEqual(frame(), [column * (selected.width + 8) + 4, selected.height + 12, selected.width, selected.height])
+    body.setState('move')
+    view.update(0)
+    assert.equal(view.animation.name, 'walk')
+    body.takeHit(1)
+    view.update(0)
+    assert.equal(view.animation.name, 'hit')
+    body.takeHit(body.health.maximum)
+    body.update(1)
+    view.update(1)
+    assert.equal(view.animation.name, 'dead')
+    const row = combatView === 'front' ? 3 : 2
+    assert.deepEqual(frame(), [3 * (selected.width + 8) + 4, row * (selected.height + 8) + 4, selected.width, selected.height])
+  }
 })

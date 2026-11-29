@@ -1,0 +1,1685 @@
+{
+  "reviewed": "2026-11-29",
+  "scope": "Svi 2D i 3D likovi i njihovi izgledi. Vlasnik 2026-11-29 traži jedinicu za svakog Nemca, uključujući procenu prema uniformi i ulozi. Procene su vidljivo označene; izvor potvrđuje postojanje/ratni put jedinice, ne pripadnost generičkog modela.",
+  "sources": [
+    {
+      "url": "https://znaci.org/zb/4_4_25_2.pdf",
+      "detail": "Zapovest 500. SS padobranskog bataljona od 23. maja 1944, PDF str. 34 i dalje; Drvar."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Nema%C4%8Dki_padobranski_specijalci_u_Drvaru.jpg",
+      "detail": "Sačuvana fotografska referenca za padobranca."
+    },
+    {
+      "url": "https://znaci.org/zb/4_4_13_1.pdf",
+      "detail": "Naredba štaba 1. proleterske divizije od 3. maja 1943; Koča."
+    },
+    {
+      "url": "https://enciklopedija.hr/clanak/popovic-koca",
+      "detail": "Provera komandovanja Koče Popovića brigadom/divizijom/korpusom; ne mešati periode."
+    },
+    {
+      "url": "https://znaci.org/zb/4_2_9.pdf",
+      "detail": "Dokumenti april–maj 1943: Sava Kovačević komandant Pete crnogorske brigade."
+    },
+    {
+      "url": "https://znaci.org/odrednica.php?slug=sava-kovacevic",
+      "detail": "Dokumenti, 5. proleterska brigada i 3. udarna divizija."
+    },
+    {
+      "url": "https://narodniheroji.me/index.php/heroji?id=1:kovacevic-sava&view=hero",
+      "detail": "Biografija, Srđa Martinović i Branislav Borilović; Neretva i Sutjeska."
+    },
+    {
+      "url": "https://znaci.org/dokument.php?br=295",
+      "detail": "Izveštaj 717. pešadijske divizije, Kraljevo 1941."
+    },
+    {
+      "url": "https://znaci.org/00001/4_14_2_48.htm",
+      "detail": "Dokumenti 7–24. februara 1943, napomene o Jablanici i 259. puku."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Mostrina_-_259%C2%B0,_260%C2%B0_%22Murge%22.png",
+      "detail": "Crno-crveno-crne oznake pukova Murge; već sačuvano u ISTORIJA.md."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:World_War_II_-_Mostrina_-_Battaglioni_mitraglieri.png",
+      "detail": "Posebne oznake mitraljeskih bataljona; već sačuvano u ISTORIJA.md."
+    },
+    {
+      "url": "https://znaci.org/00001/183.pdf",
+      "detail": "Monografija: sastav štaba 5. proleterske (crnogorske) brigade, komandant Sava Kovačević; provera razlike u odnosu na 4. brigadu koja je zauzela Jablanicu."
+    },
+    {
+      "url": "https://znaci.org/zb/4_12_3_5.htm",
+      "detail": "Izveštaj 718. pešadijske divizije od 6. januara 1943. o dejstvima u Bosni; istorijsko polazište za procenu generičke pešadije."
+    },
+    {
+      "url": "https://www.bundesarchiv.de/das-bundesarchiv/aus-unserer-archivarbeit/digitalisierte-bestaende-der-abteilung-militaerarchiv/",
+      "detail": "717. pešadijska divizija preformirana u 117. lovačku aprila 1943; datum procenjenog kasnijeg kompleta."
+    },
+    {
+      "url": "https://znaci.org/zb/4_12_4_218.htm",
+      "detail": "Dokumenta jul 1944: raspored i prikupljanje 117. lovačke divizije južno od Beograda."
+    },
+    {
+      "url": "https://znaci.org/odrednica.php?slug=7-ss-divizija-prinz-eugen",
+      "detail": "Dokumenti o 7. SS brdskoj diviziji na jugoslovenskom ratištu; pripadnost SS modela je procena."
+    },
+    {
+      "url": "https://www.bundesarchiv.de/assets/bundesarchiv/de/Downloads/Tessin/Bd_16-3_ocr.pdf",
+      "detail": "Tessin, raspored nemačkih jedinica: Einsatzgruppe Serbien; istorijska formacija za procenu crne SS i civilnog agenta."
+    },
+    {
+      "url": "https://nuremberg.law.harvard.edu/transcripts/12-transcript-for-nmt-11-ministries-case?seq=5369",
+      "detail": "Primarni sudski zapisnik, 13. maj 1948: Einsatzgruppen i Fuchs u Srbiji; ne potvrđuje uniformu konkretnog modela."
+    }
+  ],
+  "actors": [
+    {
+      "id": "strelac",
+      "name": "Pešadijski mitraljezac (kapa)",
+      "catalog": "vojnici",
+      "game": "Franjo Kluz",
+      "appearances": [
+        {
+          "id": "default",
+          "uniform": "Poljska uniforma (feldgrau)",
+          "unit": "718. pešadijska divizija",
+          "period": "Jugoslavija, 1941–mart 1943.",
+          "note": "Pretpostavljena pripadnost prema poljskoj uniformi i ulozi pešadije; crtež ne potvrđuje divizijske oznake.",
+          "identification": "estimated",
+          "source": {
+            "title": "Poljske jednobojne uniforme",
+            "href": "../docs/UNIFORME.md#poljske-jednobojne-uniforme"
+          },
+          "assessment": "Pretpostavljena kataloška pripadnost po nalogu vlasnika; nije identifikacija originalnog crteža."
+        }
+      ],
+      "faction": "Nemci"
+    },
+    {
+      "id": "partizanski-strelac",
+      "name": "Strelac",
+      "catalog": "vojnici",
+      "game": "Ustanak",
+      "appearances": [
+        {
+          "id": "default",
+          "uniform": "Mešovita vojna i civilna odeća",
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": {
+            "title": "Partizanska odeća — reference",
+            "href": "../docs/references/ww2-yu/partizanske-uniforme/README.md"
+          },
+          "assessment": "Ustaničke i italijanske posade; nije utvrđen jedan garnizon i jedinica za sve upotrebe. Ne prenositi Murge iz 1943. na jul 1941."
+        }
+      ],
+      "faction": "Partizani"
+    },
+    {
+      "id": "italijanski-strelac",
+      "name": "Pešadijski strelac",
+      "catalog": "vojnici",
+      "game": "Ustanak",
+      "appearances": [
+        {
+          "id": "bocno",
+          "uniform": "Sivozelena poljska uniforma",
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": null,
+          "assessment": "Ustaničke i italijanske posade; nije utvrđen jedan garnizon i jedinica za sve upotrebe. Ne prenositi Murge iz 1943. na jul 1941."
+        },
+        {
+          "id": "spreda",
+          "uniform": "Sivozelena poljska uniforma",
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": null,
+          "assessment": "Ustaničke i italijanske posade; nije utvrđen jedan garnizon i jedinica za sve upotrebe. Ne prenositi Murge iz 1943. na jul 1941."
+        }
+      ],
+      "faction": "Italijani"
+    },
+    {
+      "id": "zastavnik",
+      "name": "Zastavnik",
+      "catalog": "vojnici",
+      "game": "Ustanak",
+      "appearances": [
+        {
+          "id": "default",
+          "uniform": "Mešovita vojna i civilna odeća",
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": {
+            "title": "Partizanska odeća — reference",
+            "href": "../docs/references/ww2-yu/partizanske-uniforme/README.md"
+          },
+          "assessment": "Ustaničke i italijanske posade; nije utvrđen jedan garnizon i jedinica za sve upotrebe. Ne prenositi Murge iz 1943. na jul 1941."
+        }
+      ],
+      "faction": "Partizani"
+    },
+    {
+      "id": "zastavnik-italijanski",
+      "name": "Pešadijski zastavnik",
+      "catalog": "vojnici",
+      "game": "Ustanak",
+      "appearances": [
+        {
+          "id": "default",
+          "uniform": "Sivozelena poljska uniforma",
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": null,
+          "assessment": "Ustaničke i italijanske posade; nije utvrđen jedan garnizon i jedinica za sve upotrebe. Ne prenositi Murge iz 1943. na jul 1941."
+        }
+      ],
+      "faction": "Italijani"
+    },
+    {
+      "id": "posada-topa",
+      "name": "Posada topa",
+      "catalog": "vojnici",
+      "game": "Ustanak",
+      "appearances": [
+        {
+          "id": "default",
+          "uniform": "Mešovita vojna i civilna odeća",
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": {
+            "title": "Partizanska odeća — reference",
+            "href": "../docs/references/ww2-yu/partizanske-uniforme/README.md"
+          },
+          "assessment": "Ustaničke i italijanske posade; nije utvrđen jedan garnizon i jedinica za sve upotrebe. Ne prenositi Murge iz 1943. na jul 1941."
+        }
+      ],
+      "faction": "Partizani"
+    },
+    {
+      "id": "posada-topa-italijanska",
+      "name": "Posada topa",
+      "catalog": "vojnici",
+      "game": "Ustanak",
+      "appearances": [
+        {
+          "id": "default",
+          "uniform": "Sivozelena poljska uniforma",
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": null,
+          "assessment": "Ustaničke i italijanske posade; nije utvrđen jedan garnizon i jedinica za sve upotrebe. Ne prenositi Murge iz 1943. na jul 1941."
+        }
+      ],
+      "faction": "Italijani"
+    },
+    {
+      "id": "posada-minobacaca",
+      "name": "Posada minobacača",
+      "catalog": "vojnici",
+      "game": "Ustanak, proba sa minobacačima",
+      "appearances": [
+        {
+          "id": "default",
+          "uniform": "Mešovita vojna i civilna odeća",
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": {
+            "title": "Partizanska odeća — reference",
+            "href": "../docs/references/ww2-yu/partizanske-uniforme/README.md"
+          },
+          "assessment": "Ustaničke i italijanske posade; nije utvrđen jedan garnizon i jedinica za sve upotrebe. Ne prenositi Murge iz 1943. na jul 1941."
+        }
+      ],
+      "faction": "Partizani"
+    },
+    {
+      "id": "posada-minobacaca-italijanska",
+      "name": "Posada minobacača",
+      "catalog": "vojnici",
+      "game": "Ustanak, proba sa minobacačima",
+      "appearances": [
+        {
+          "id": "default",
+          "uniform": "Sivozelena poljska uniforma",
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": null,
+          "assessment": "Ustaničke i italijanske posade; nije utvrđen jedan garnizon i jedinica za sve upotrebe. Ne prenositi Murge iz 1943. na jul 1941."
+        }
+      ],
+      "faction": "Italijani"
+    },
+    {
+      "id": "bombas",
+      "name": "Bombaš (automat)",
+      "catalog": "vojnici",
+      "game": "Bunker",
+      "appearances": [
+        {
+          "id": "default",
+          "uniform": "Mešovita vojna i civilna odeća",
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": {
+            "title": "Partizanska odeća — reference",
+            "href": "../docs/references/ww2-yu/partizanske-uniforme/README.md"
+          },
+          "assessment": "Generički ili izmišljeni lik za više igara; nema potvrđenih jedinijskih oznaka ili veze sa istorijskom osobom."
+        }
+      ],
+      "faction": "Partizani"
+    },
+    {
+      "id": "bombas-2",
+      "name": "Bombaš (puška)",
+      "catalog": "vojnici",
+      "game": "Bunker",
+      "appearances": [
+        {
+          "id": "default",
+          "uniform": "Mešovita vojna i civilna odeća",
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": {
+            "title": "Partizanska odeća — reference",
+            "href": "../docs/references/ww2-yu/partizanske-uniforme/README.md"
+          },
+          "assessment": "Generički ili izmišljeni lik za više igara; nema potvrđenih jedinijskih oznaka ili veze sa istorijskom osobom."
+        }
+      ],
+      "faction": "Partizani"
+    },
+    {
+      "id": "nemac-u-rovu",
+      "name": "Pešadijski mitraljezac",
+      "catalog": "vojnici",
+      "game": "Neretva, Otpisani",
+      "appearances": [
+        {
+          "id": "spreda",
+          "uniform": "Poljska uniforma (feldgrau)",
+          "unit": "718. pešadijska divizija",
+          "period": "Jugoslavija, 1941–mart 1943.",
+          "note": "Pretpostavljena pripadnost prema poljskoj uniformi i ulozi pešadije; crtež ne potvrđuje divizijske oznake.",
+          "identification": "estimated",
+          "source": {
+            "title": "Poljske jednobojne uniforme",
+            "href": "../docs/UNIFORME.md#poljske-jednobojne-uniforme"
+          },
+          "assessment": "Pretpostavljena kataloška pripadnost po nalogu vlasnika; nije identifikacija originalnog crteža."
+        },
+        {
+          "id": "bocno",
+          "uniform": "Poljska uniforma (feldgrau)",
+          "unit": "718. pešadijska divizija",
+          "period": "Jugoslavija, 1941–mart 1943.",
+          "note": "Pretpostavljena pripadnost prema poljskoj uniformi i ulozi pešadije; crtež ne potvrđuje divizijske oznake.",
+          "identification": "estimated",
+          "source": {
+            "title": "Poljske jednobojne uniforme",
+            "href": "../docs/UNIFORME.md#poljske-jednobojne-uniforme"
+          },
+          "assessment": "Pretpostavljena kataloška pripadnost po nalogu vlasnika; nije identifikacija originalnog crteža."
+        }
+      ],
+      "faction": "Nemci"
+    },
+    {
+      "id": "cetnik-strelac",
+      "name": "Strelac (šajkača)",
+      "catalog": "vojnici",
+      "game": "Neretva, Otpisani",
+      "appearances": [
+        {
+          "id": "spreda",
+          "uniform": "Poljska uniforma bivše Jugoslovenske vojske, šajkača s kokardom",
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": {
+            "title": "Četnička odeća — reference",
+            "href": "../docs/references/ww2-yu/cetnicke-uniforme/README.md"
+          },
+          "assessment": "Komplet vojna uniforma i kokarda ne određuju odred/brigadu; izvor odeće iz Jablanice ne dokazuje jedinicu u Kraljevu."
+        },
+        {
+          "id": "bocno",
+          "uniform": "Mešovita vojna i civilna odeća, šubara",
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": {
+            "title": "Četnička odeća — reference",
+            "href": "../docs/references/ww2-yu/cetnicke-uniforme/README.md"
+          },
+          "assessment": "Mešovita četnička odeća i kokarda ne određuju odred/brigadu; izvor odeće iz Jablanice ne dokazuje jedinicu u Kraljevu."
+        }
+      ],
+      "faction": "Četnici"
+    },
+    {
+      "id": "cetnik-jurisnik",
+      "name": "Jurišnik",
+      "catalog": "vojnici",
+      "game": "Katalog",
+      "appearances": [
+        {
+          "id": "bocno",
+          "uniform": "Mešovita vojna i civilna odeća, šubara",
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": {
+            "title": "Četnička odeća — reference",
+            "href": "../docs/references/ww2-yu/cetnicke-uniforme/README.md"
+          },
+          "assessment": "Mešovita četnička odeća i kokarda ne određuju odred/brigadu; izvor odeće iz Jablanice ne dokazuje jedinicu u Kraljevu."
+        },
+        {
+          "id": "spreda",
+          "uniform": "Mešovita vojna i civilna odeća, šubara",
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": {
+            "title": "Četnička odeća — reference",
+            "href": "../docs/references/ww2-yu/cetnicke-uniforme/README.md"
+          },
+          "assessment": "Mešovita četnička odeća i kokarda ne određuju odred/brigadu; izvor odeće iz Jablanice ne dokazuje jedinicu u Kraljevu."
+        }
+      ],
+      "faction": "Četnici"
+    },
+    {
+      "id": "cetnik-mitraljezac",
+      "name": "Puškomitraljezac",
+      "catalog": "vojnici",
+      "game": "Katalog",
+      "appearances": [
+        {
+          "id": "bocno",
+          "uniform": "Mešovita vojna i civilna odeća, šubara",
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": {
+            "title": "Četnička odeća — reference",
+            "href": "../docs/references/ww2-yu/cetnicke-uniforme/README.md"
+          },
+          "assessment": "Mešovita četnička odeća i kokarda ne određuju odred/brigadu; izvor odeće iz Jablanice ne dokazuje jedinicu u Kraljevu."
+        },
+        {
+          "id": "spreda",
+          "uniform": "Mešovita vojna i civilna odeća, šubara",
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": {
+            "title": "Četnička odeća — reference",
+            "href": "../docs/references/ww2-yu/cetnicke-uniforme/README.md"
+          },
+          "assessment": "Mešovita četnička odeća i kokarda ne određuju odred/brigadu; izvor odeće iz Jablanice ne dokazuje jedinicu u Kraljevu."
+        }
+      ],
+      "faction": "Četnici"
+    },
+    {
+      "id": "otpisani-strelac",
+      "name": "Lovački strelac",
+      "catalog": "vojnici",
+      "game": "Otpisani",
+      "appearances": [
+        {
+          "id": "default",
+          "uniform": "Poljska uniforma (feldgrau)",
+          "unit": "117. lovačka divizija",
+          "period": "Jugoslavija, 1943–1944.",
+          "note": "Pretpostavljena pripadnost prema jednobojnoj poljskoj uniformi i pešadijskoj ulozi; jedinica je nastala preformiranjem 717. pešadijske divizije. Nije identifikacija po oznakama.",
+          "identification": "estimated",
+          "source": {
+            "title": "Istorijat divizija — Bundesarchiv",
+            "href": "https://www.bundesarchiv.de/das-bundesarchiv/aus-unserer-archivarbeit/digitalisierte-bestaende-der-abteilung-militaerarchiv/"
+          },
+          "assessment": "Pretpostavljena kataloška pripadnost po nalogu vlasnika; nije identifikacija originalnog crteža."
+        }
+      ],
+      "faction": "Nemci"
+    },
+    {
+      "id": "otpisani-strazar",
+      "name": "Lovački strelac (šinjel)",
+      "catalog": "vojnici",
+      "game": "Otpisani",
+      "appearances": [
+        {
+          "id": "spreda",
+          "uniform": "Zimski šinjel, šlem i šal",
+          "unit": "117. lovačka divizija",
+          "period": "Jugoslavija, 1943–1944.",
+          "note": "Pretpostavljena pripadnost prema jednobojnoj poljskoj uniformi i pešadijskoj ulozi; jedinica je nastala preformiranjem 717. pešadijske divizije. Nije identifikacija po oznakama.",
+          "identification": "estimated",
+          "source": {
+            "title": "Istorijat divizija — Bundesarchiv",
+            "href": "https://www.bundesarchiv.de/das-bundesarchiv/aus-unserer-archivarbeit/digitalisierte-bestaende-der-abteilung-militaerarchiv/"
+          },
+          "assessment": "Pretpostavljena kataloška pripadnost po nalogu vlasnika; nije identifikacija originalnog crteža."
+        },
+        {
+          "id": "bocno",
+          "uniform": "Zimski šinjel, šlem i šal",
+          "unit": "117. lovačka divizija",
+          "period": "Jugoslavija, 1943–1944.",
+          "note": "Pretpostavljena pripadnost prema jednobojnoj poljskoj uniformi i pešadijskoj ulozi; jedinica je nastala preformiranjem 717. pešadijske divizije. Nije identifikacija po oznakama.",
+          "identification": "estimated",
+          "source": {
+            "title": "Istorijat divizija — Bundesarchiv",
+            "href": "https://www.bundesarchiv.de/das-bundesarchiv/aus-unserer-archivarbeit/digitalisierte-bestaende-der-abteilung-militaerarchiv/"
+          },
+          "assessment": "Pretpostavljena kataloška pripadnost po nalogu vlasnika; nije identifikacija originalnog crteža."
+        }
+      ],
+      "faction": "Nemci"
+    },
+    {
+      "id": "otpisani-automatar",
+      "name": "Lovački mitraljezac",
+      "catalog": "vojnici",
+      "game": "Otpisani",
+      "appearances": [
+        {
+          "id": "spreda",
+          "uniform": "Poljska uniforma (feldgrau)",
+          "unit": "117. lovačka divizija",
+          "period": "Jugoslavija, 1943–1944.",
+          "note": "Pretpostavljena pripadnost prema jednobojnoj poljskoj uniformi i pešadijskoj ulozi; jedinica je nastala preformiranjem 717. pešadijske divizije. Nije identifikacija po oznakama.",
+          "identification": "estimated",
+          "source": {
+            "title": "Istorijat divizija — Bundesarchiv",
+            "href": "https://www.bundesarchiv.de/das-bundesarchiv/aus-unserer-archivarbeit/digitalisierte-bestaende-der-abteilung-militaerarchiv/"
+          },
+          "assessment": "Pretpostavljena kataloška pripadnost po nalogu vlasnika; nije identifikacija originalnog crteža."
+        },
+        {
+          "id": "bocno",
+          "uniform": "Poljska uniforma (feldgrau)",
+          "unit": "117. lovačka divizija",
+          "period": "Jugoslavija, 1943–1944.",
+          "note": "Pretpostavljena pripadnost prema jednobojnoj poljskoj uniformi i pešadijskoj ulozi; jedinica je nastala preformiranjem 717. pešadijske divizije. Nije identifikacija po oznakama.",
+          "identification": "estimated",
+          "source": {
+            "title": "Istorijat divizija — Bundesarchiv",
+            "href": "https://www.bundesarchiv.de/das-bundesarchiv/aus-unserer-archivarbeit/digitalisierte-bestaende-der-abteilung-militaerarchiv/"
+          },
+          "assessment": "Pretpostavljena kataloška pripadnost po nalogu vlasnika; nije identifikacija originalnog crteža."
+        }
+      ],
+      "faction": "Nemci"
+    },
+    {
+      "id": "otpisani-mitraljezac",
+      "name": "Lovački mitraljezac (oprtač)",
+      "catalog": "vojnici",
+      "game": "Otpisani",
+      "appearances": [
+        {
+          "id": "spreda",
+          "uniform": "Poljska uniforma (feldgrau)",
+          "unit": "117. lovačka divizija",
+          "period": "Jugoslavija, 1943–1944.",
+          "note": "Pretpostavljena pripadnost prema jednobojnoj poljskoj uniformi i pešadijskoj ulozi; jedinica je nastala preformiranjem 717. pešadijske divizije. Nije identifikacija po oznakama.",
+          "identification": "estimated",
+          "source": {
+            "title": "Istorijat divizija — Bundesarchiv",
+            "href": "https://www.bundesarchiv.de/das-bundesarchiv/aus-unserer-archivarbeit/digitalisierte-bestaende-der-abteilung-militaerarchiv/"
+          },
+          "assessment": "Pretpostavljena kataloška pripadnost po nalogu vlasnika; nije identifikacija originalnog crteža."
+        },
+        {
+          "id": "bocno",
+          "uniform": "Poljska uniforma (feldgrau)",
+          "unit": "117. lovačka divizija",
+          "period": "Jugoslavija, 1943–1944.",
+          "note": "Pretpostavljena pripadnost prema jednobojnoj poljskoj uniformi i pešadijskoj ulozi; jedinica je nastala preformiranjem 717. pešadijske divizije. Nije identifikacija po oznakama.",
+          "identification": "estimated",
+          "source": {
+            "title": "Istorijat divizija — Bundesarchiv",
+            "href": "https://www.bundesarchiv.de/das-bundesarchiv/aus-unserer-archivarbeit/digitalisierte-bestaende-der-abteilung-militaerarchiv/"
+          },
+          "assessment": "Pretpostavljena kataloška pripadnost po nalogu vlasnika; nije identifikacija originalnog crteža."
+        }
+      ],
+      "faction": "Nemci"
+    },
+    {
+      "id": "partizanski-strelac-trk",
+      "name": "Strelac (trk)",
+      "catalog": "vojnici",
+      "game": "Do Trsta",
+      "appearances": [
+        {
+          "id": "default",
+          "uniform": "Mešovita vojna i civilna odeća",
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": {
+            "title": "Partizanska odeća — reference",
+            "href": "../docs/references/ww2-yu/partizanske-uniforme/README.md"
+          },
+          "assessment": "Generički ili izmišljeni lik za više igara; nema potvrđenih jedinijskih oznaka ili veze sa istorijskom osobom."
+        }
+      ],
+      "faction": "Partizani"
+    },
+    {
+      "id": "partizanski-puskomitraljezac",
+      "name": "Puškomitraljezac",
+      "catalog": "vojnici",
+      "game": "Do Trsta, Franjo Kluz",
+      "appearances": [
+        {
+          "id": "default",
+          "uniform": "Mešovita vojna i civilna odeća",
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": {
+            "title": "Partizanska odeća — reference",
+            "href": "../docs/references/ww2-yu/partizanske-uniforme/README.md"
+          },
+          "assessment": "Generički ili izmišljeni lik za više igara; nema potvrđenih jedinijskih oznaka ili veze sa istorijskom osobom."
+        }
+      ],
+      "faction": "Partizani"
+    },
+    {
+      "id": "aerodromska-posada",
+      "name": "Nosač",
+      "catalog": "vojnici",
+      "game": "Franjo Kluz",
+      "appearances": [
+        {
+          "id": "default",
+          "uniform": "Mešovita vojna i civilna odeća",
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": {
+            "title": "Partizanska odeća — reference",
+            "href": "../docs/references/ww2-yu/partizanske-uniforme/README.md"
+          },
+          "assessment": "Generički ili izmišljeni lik za više igara; nema potvrđenih jedinijskih oznaka ili veze sa istorijskom osobom."
+        }
+      ],
+      "faction": "Partizani"
+    },
+    {
+      "id": "partizanski-kurir",
+      "name": "Kurir",
+      "catalog": "vojnici",
+      "game": "Katalog",
+      "appearances": [
+        {
+          "id": "default",
+          "uniform": "Mešovita vojna i civilna odeća",
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": {
+            "title": "Partizanska odeća — reference",
+            "href": "../docs/references/ww2-yu/partizanske-uniforme/README.md"
+          },
+          "assessment": "Generički ili izmišljeni lik za više igara; nema potvrđenih jedinijskih oznaka ili veze sa istorijskom osobom."
+        }
+      ],
+      "faction": "Partizani"
+    },
+    {
+      "id": "nemacki-padobranac",
+      "name": "Padobranski mitraljezac",
+      "catalog": "vojnici",
+      "game": "Raid on Drvar (u izradi)",
+      "appearances": [
+        {
+          "id": "default",
+          "uniform": "Padobranski kombinezon i skakačka oprema",
+          "unit": "500. SS padobranski bataljon",
+          "period": "Drvar, 25. maj 1944.",
+          "note": null,
+          "identification": null,
+          "source": {
+            "title": "Bataljonska zapovest za desant, 23. maj 1944, str. 34–38 PDF-a",
+            "href": "https://znaci.org/zb/4_4_25_2.pdf"
+          },
+          "assessment": "Dokumentovana pripadnost u navedenom istorijskom kontekstu."
+        }
+      ],
+      "faction": "Nemci"
+    },
+    {
+      "id": "nemacki-vojnik-spreda",
+      "name": "Padobranski mitraljezac (brkovi)",
+      "catalog": "vojnici",
+      "game": "Raid on Drvar (u izradi)",
+      "appearances": [
+        {
+          "id": "spreda",
+          "uniform": "Poljska uniforma (feldgrau)",
+          "unit": "500. SS padobranski bataljon",
+          "period": "Drvar, 25. maj 1944.",
+          "note": "Pretpostavljena pripadnost zemaljskog borca desantu 500. SS bataljona; bluza M43 je približan izgled, bez potvrde jedinice na samom atlasu.",
+          "identification": "estimated",
+          "source": {
+            "title": "Bataljonska zapovest za desant, 23. maj 1944, str. 34–38 PDF-a",
+            "href": "https://znaci.org/zb/4_4_25_2.pdf"
+          },
+          "assessment": "Pretpostavljena kataloška pripadnost po nalogu vlasnika; nije identifikacija originalnog crteža."
+        },
+        {
+          "id": "bocno",
+          "uniform": "Poljska uniforma (feldgrau)",
+          "unit": "500. SS padobranski bataljon",
+          "period": "Drvar, 25. maj 1944.",
+          "note": "Pretpostavljena pripadnost zemaljskog borca desantu 500. SS bataljona; bluza M43 je približan izgled, bez potvrde jedinice na samom atlasu.",
+          "identification": "estimated",
+          "source": {
+            "title": "Bataljonska zapovest za desant, 23. maj 1944, str. 34–38 PDF-a",
+            "href": "https://znaci.org/zb/4_4_25_2.pdf"
+          },
+          "assessment": "Pretpostavljena kataloška pripadnost po nalogu vlasnika; nije identifikacija originalnog crteža."
+        }
+      ],
+      "faction": "Nemci"
+    },
+    {
+      "id": "advance-strelac",
+      "name": "Pešadijski strelac",
+      "catalog": "vojnici",
+      "game": "The Germans Advance",
+      "appearances": [
+        {
+          "id": "default",
+          "uniform": "Poljska uniforma (feldgrau)",
+          "unit": "718. pešadijska divizija",
+          "period": "Jugoslavija, 1941–mart 1943.",
+          "note": "Pretpostavljena pripadnost prema poljskoj uniformi i ulozi pešadije; crtež ne potvrđuje divizijske oznake.",
+          "identification": "estimated",
+          "source": {
+            "title": "Poljske jednobojne uniforme",
+            "href": "../docs/UNIFORME.md#poljske-jednobojne-uniforme"
+          },
+          "assessment": "Pretpostavljena kataloška pripadnost po nalogu vlasnika; nije identifikacija originalnog crteža."
+        }
+      ],
+      "faction": "Nemci"
+    },
+    {
+      "id": "advance-mitraljezac",
+      "name": "Pešadijski mitraljezac (šal)",
+      "catalog": "vojnici",
+      "game": "The Germans Advance",
+      "appearances": [
+        {
+          "id": "bocno",
+          "uniform": "Poljska uniforma (feldgrau)",
+          "unit": "718. pešadijska divizija",
+          "period": "Jugoslavija, 1941–mart 1943.",
+          "note": "Pretpostavljena pripadnost prema poljskoj uniformi i ulozi pešadije; crtež ne potvrđuje divizijske oznake.",
+          "identification": "estimated",
+          "source": {
+            "title": "Poljske jednobojne uniforme",
+            "href": "../docs/UNIFORME.md#poljske-jednobojne-uniforme"
+          },
+          "assessment": "Pretpostavljena kataloška pripadnost po nalogu vlasnika; nije identifikacija originalnog crteža."
+        },
+        {
+          "id": "spreda",
+          "uniform": "Poljska uniforma (feldgrau)",
+          "unit": "718. pešadijska divizija",
+          "period": "Jugoslavija, 1941–mart 1943.",
+          "note": "Pretpostavljena pripadnost prema poljskoj uniformi i ulozi pešadije; crtež ne potvrđuje divizijske oznake.",
+          "identification": "estimated",
+          "source": {
+            "title": "Poljske jednobojne uniforme",
+            "href": "../docs/UNIFORME.md#poljske-jednobojne-uniforme"
+          },
+          "assessment": "Pretpostavljena kataloška pripadnost po nalogu vlasnika; nije identifikacija originalnog crteža."
+        }
+      ],
+      "faction": "Nemci"
+    },
+    {
+      "id": "advance-strelac-ranac",
+      "name": "Pešadijski strelac (ranac)",
+      "catalog": "vojnici",
+      "game": "The Germans Advance",
+      "appearances": [
+        {
+          "id": "bocno",
+          "uniform": "Poljska uniforma (feldgrau)",
+          "unit": "718. pešadijska divizija",
+          "period": "Jugoslavija, 1941–mart 1943.",
+          "note": "Pretpostavljena pripadnost prema poljskoj uniformi i ulozi pešadije; crtež ne potvrđuje divizijske oznake.",
+          "identification": "estimated",
+          "source": {
+            "title": "Poljske jednobojne uniforme",
+            "href": "../docs/UNIFORME.md#poljske-jednobojne-uniforme"
+          },
+          "assessment": "Pretpostavljena kataloška pripadnost po nalogu vlasnika; nije identifikacija originalnog crteža."
+        },
+        {
+          "id": "spreda",
+          "uniform": "Poljska uniforma (feldgrau)",
+          "unit": "718. pešadijska divizija",
+          "period": "Jugoslavija, 1941–mart 1943.",
+          "note": "Pretpostavljena pripadnost prema poljskoj uniformi i ulozi pešadije; crtež ne potvrđuje divizijske oznake.",
+          "identification": "estimated",
+          "source": {
+            "title": "Poljske jednobojne uniforme",
+            "href": "../docs/UNIFORME.md#poljske-jednobojne-uniforme"
+          },
+          "assessment": "Pretpostavljena kataloška pripadnost po nalogu vlasnika; nije identifikacija originalnog crteža."
+        }
+      ],
+      "faction": "Nemci"
+    },
+    {
+      "id": "advance-podoficir",
+      "name": "Pešadijski podoficir",
+      "catalog": "vojnici",
+      "game": "The Germans Advance",
+      "appearances": [
+        {
+          "id": "bocno",
+          "uniform": "Poljska uniforma (feldgrau)",
+          "unit": "718. pešadijska divizija",
+          "period": "Jugoslavija, 1941–mart 1943.",
+          "note": "Pretpostavljena pripadnost prema poljskoj uniformi i ulozi pešadije; crtež ne potvrđuje divizijske oznake.",
+          "identification": "estimated",
+          "source": {
+            "title": "Poljske jednobojne uniforme",
+            "href": "../docs/UNIFORME.md#poljske-jednobojne-uniforme"
+          },
+          "assessment": "Pretpostavljena kataloška pripadnost po nalogu vlasnika; nije identifikacija originalnog crteža."
+        },
+        {
+          "id": "spreda",
+          "uniform": "Poljska uniforma (feldgrau)",
+          "unit": "718. pešadijska divizija",
+          "period": "Jugoslavija, 1941–mart 1943.",
+          "note": "Pretpostavljena pripadnost prema poljskoj uniformi i ulozi pešadije; crtež ne potvrđuje divizijske oznake.",
+          "identification": "estimated",
+          "source": {
+            "title": "Poljske jednobojne uniforme",
+            "href": "../docs/UNIFORME.md#poljske-jednobojne-uniforme"
+          },
+          "assessment": "Pretpostavljena kataloška pripadnost po nalogu vlasnika; nije identifikacija originalnog crteža."
+        }
+      ],
+      "faction": "Nemci"
+    },
+    {
+      "id": "nemacki-mitraljezac-3d",
+      "name": "SS mitraljezac",
+      "catalog": "drugi-svetski-rat-3d",
+      "game": "3D Tank, FPS Airport, FPS Base",
+      "appearances": [
+        {
+          "id": "pixel-art-drugo-lice",
+          "uniform": "Crna uniforma sa SS oznakama",
+          "unit": "Operativna grupa Policije bezbednosti i SD za Srbiju (Einsatzgruppe Serbien)",
+          "period": "Srbija, 1941.",
+          "note": "Pretpostavljena pripadnost prema crnoj SS uniformi i ulozi okupacione bezbednosne formacije. Art je stilizovan; oznake, naoružanje i komplet nisu potvrđen prikaz ove jedinice.",
+          "identification": "estimated",
+          "source": {
+            "title": "Mapa uniformi i oznaka",
+            "href": "../docs/UNIFORME.md"
+          },
+          "assessment": "Pretpostavljena kataloška pripadnost po nalogu vlasnika; nije identifikacija originalnog crteža."
+        },
+        {
+          "id": "mitraljez",
+          "uniform": "Crna uniforma sa SS oznakama",
+          "unit": "Operativna grupa Policije bezbednosti i SD za Srbiju (Einsatzgruppe Serbien)",
+          "period": "Srbija, 1941.",
+          "note": "Pretpostavljena pripadnost prema crnoj SS uniformi i ulozi okupacione bezbednosne formacije. Art je stilizovan; oznake, naoružanje i komplet nisu potvrđen prikaz ove jedinice.",
+          "identification": "estimated",
+          "source": {
+            "title": "Mapa uniformi i oznaka",
+            "href": "../docs/UNIFORME.md"
+          },
+          "assessment": "Pretpostavljena kataloška pripadnost po nalogu vlasnika; nije identifikacija originalnog crteža."
+        },
+        {
+          "id": "mg34",
+          "uniform": "Crna uniforma sa SS oznakama",
+          "unit": "Operativna grupa Policije bezbednosti i SD za Srbiju (Einsatzgruppe Serbien)",
+          "period": "Srbija, 1941.",
+          "note": "Pretpostavljena pripadnost prema crnoj SS uniformi i ulozi okupacione bezbednosne formacije. Art je stilizovan; oznake, naoružanje i komplet nisu potvrđen prikaz ove jedinice.",
+          "identification": "estimated",
+          "source": {
+            "title": "Mapa uniformi i oznaka",
+            "href": "../docs/UNIFORME.md"
+          },
+          "assessment": "Pretpostavljena kataloška pripadnost po nalogu vlasnika; nije identifikacija originalnog crteža."
+        },
+        {
+          "id": "pixel-art",
+          "uniform": "Crna uniforma sa SS oznakama",
+          "unit": "Operativna grupa Policije bezbednosti i SD za Srbiju (Einsatzgruppe Serbien)",
+          "period": "Srbija, 1941.",
+          "note": "Pretpostavljena pripadnost prema crnoj SS uniformi i ulozi okupacione bezbednosne formacije. Art je stilizovan; oznake, naoružanje i komplet nisu potvrđen prikaz ove jedinice.",
+          "identification": "estimated",
+          "source": {
+            "title": "Mapa uniformi i oznaka",
+            "href": "../docs/UNIFORME.md"
+          },
+          "assessment": "Pretpostavljena kataloška pripadnost po nalogu vlasnika; nije identifikacija originalnog crteža."
+        },
+        {
+          "id": "bacac-plamena",
+          "uniform": "Crna uniforma sa SS oznakama",
+          "unit": "Operativna grupa Policije bezbednosti i SD za Srbiju (Einsatzgruppe Serbien)",
+          "period": "Srbija, 1941.",
+          "note": "Pretpostavljena pripadnost prema crnoj SS uniformi i ulozi okupacione bezbednosne formacije. Art je stilizovan; oznake, naoružanje i komplet nisu potvrđen prikaz ove jedinice.",
+          "identification": "estimated",
+          "source": {
+            "title": "Mapa uniformi i oznaka",
+            "href": "../docs/UNIFORME.md"
+          },
+          "assessment": "Pretpostavljena kataloška pripadnost po nalogu vlasnika; nije identifikacija originalnog crteža."
+        }
+      ],
+      "faction": "Nemci"
+    },
+    {
+      "id": "nemacki-vojnik-3d",
+      "name": "Pešadijski strelac",
+      "catalog": "drugi-svetski-rat-3d",
+      "game": "Drvar, Kraljevo, Aerodrom, Crveni krst",
+      "appearances": [
+        {
+          "id": "original",
+          "uniform": "Plavosiva uniforma",
+          "unit": "717. pešadijska divizija",
+          "period": "Kraljevo, oktobar 1941.",
+          "note": "Pretpostavljena pripadnost ulozi odbrane Kraljeva; originalna tekstura je plavosiva, ne feldgrau. Sama boja ne potvrđuje rod ili jedinicu.",
+          "identification": "estimated",
+          "source": {
+            "title": "Izveštaji 717. divizije — Kraljevo",
+            "href": "https://znaci.org/dokument.php?br=295"
+          },
+          "assessment": "Pretpostavljena kataloška pripadnost po nalogu vlasnika; nije identifikacija originalnog crteža."
+        },
+        {
+          "id": "pixel-art",
+          "uniform": "Poljska uniforma (feldgrau)",
+          "unit": "717. pešadijska divizija",
+          "period": "Kraljevo, oktobar 1941.",
+          "note": "Pretpostavljena pripadnost modela istorijskoj odbrani Kraljeva iz 717. divizije; uniforma ne potvrđuje jedinicu. Isti model se koristi i u drugim igrama.",
+          "identification": "estimated",
+          "source": {
+            "title": "Izveštaji 717. divizije — Kraljevo",
+            "href": "https://znaci.org/dokument.php?br=295"
+          },
+          "assessment": "Pretpostavljena kataloška pripadnost po nalogu vlasnika; nije identifikacija originalnog crteža."
+        }
+      ],
+      "faction": "Nemci"
+    },
+    {
+      "id": "nacisticki-agent-3d",
+      "name": "SD agent",
+      "catalog": "drugi-svetski-rat-3d",
+      "game": "Zajednička biblioteka",
+      "appearances": [
+        {
+          "id": "default",
+          "uniform": "Civilno odelo",
+          "unit": "Operativna grupa Policije bezbednosti i SD za Srbiju (Einsatzgruppe Serbien)",
+          "period": "Srbija, 1941.",
+          "note": "Pretpostavljena pripadnost prema ulozi okupacionog agenta; civilno odelo samo po sebi ne određuje službu ili jedinicu.",
+          "identification": "estimated",
+          "source": {
+            "title": "Mapa uniformi i oznaka",
+            "href": "../docs/UNIFORME.md"
+          },
+          "assessment": "Pretpostavljena kataloška pripadnost po nalogu vlasnika; nije identifikacija originalnog crteža."
+        }
+      ],
+      "faction": "Nemci"
+    },
+    {
+      "id": "nacisticki-oficir-3d",
+      "name": "SS oficir",
+      "catalog": "drugi-svetski-rat-3d",
+      "game": "3D Tank, FPS Airport, FPS Base",
+      "appearances": [
+        {
+          "id": "default",
+          "uniform": "Crna uniforma sa SS oznakama",
+          "unit": "Operativna grupa Policije bezbednosti i SD za Srbiju (Einsatzgruppe Serbien)",
+          "period": "Srbija, 1941.",
+          "note": "Pretpostavljena pripadnost prema crnoj SS uniformi i ulozi okupacione bezbednosne formacije. Art je stilizovan; oznake, naoružanje i komplet nisu potvrđen prikaz ove jedinice.",
+          "identification": "estimated",
+          "source": {
+            "title": "Mapa uniformi i oznaka",
+            "href": "../docs/UNIFORME.md"
+          },
+          "assessment": "Pretpostavljena kataloška pripadnost po nalogu vlasnika; nije identifikacija originalnog crteža."
+        }
+      ],
+      "faction": "Nemci"
+    },
+    {
+      "id": "partizan-3d",
+      "name": "Koča",
+      "catalog": "drugi-svetski-rat-3d",
+      "game": "Liberated City, Spomenici, Battle for Jablanica",
+      "appearances": [
+        {
+          "id": "pixel-art",
+          "uniform": "Maskirna bluza i braon pantalone, partizanska kapa",
+          "unit": "1. proleterska divizija",
+          "period": "Neretva i Sutjeska, 1943.",
+          "note": "Pripadnost Koče Popovića, prema kome je napravljen lik; odeća je umetnička rekonstrukcija.",
+          "identification": null,
+          "source": {
+            "title": "Dokumenti štaba 1. proleterske divizije, maj 1943.",
+            "href": "https://znaci.org/zb/4_4_13_1.pdf"
+          },
+          "assessment": "Dokumentovana pripadnost u navedenom istorijskom kontekstu."
+        },
+        {
+          "id": "portret-1943",
+          "uniform": "Maskirna bluza i braon pantalone, partizanska kapa",
+          "unit": "1. proleterska divizija",
+          "period": "Neretva i Sutjeska, 1943.",
+          "note": "Pripadnost Koče Popovića, prema kome je napravljen lik; odeća je umetnička rekonstrukcija.",
+          "identification": null,
+          "source": {
+            "title": "Dokumenti štaba 1. proleterske divizije, maj 1943.",
+            "href": "https://znaci.org/zb/4_4_13_1.pdf"
+          },
+          "assessment": "Dokumentovana pripadnost u navedenom istorijskom kontekstu."
+        },
+        {
+          "id": "sutjeska",
+          "uniform": "Maskirna bluza i braon pantalone, partizanska kapa",
+          "unit": "1. proleterska divizija",
+          "period": "Neretva i Sutjeska, 1943.",
+          "note": "Pripadnost Koče Popovića, prema kome je napravljen lik; odeća je umetnička rekonstrukcija.",
+          "identification": null,
+          "source": {
+            "title": "Dokumenti štaba 1. proleterske divizije, maj 1943.",
+            "href": "https://znaci.org/zb/4_4_13_1.pdf"
+          },
+          "assessment": "Dokumentovana pripadnost u navedenom istorijskom kontekstu."
+        },
+        {
+          "id": "strelac",
+          "uniform": "Jednobojna vunena bluza i braon pantalone, partizanska kapa",
+          "unit": "1. proleterska divizija",
+          "period": "Neretva i Sutjeska, 1943.",
+          "note": "Pripadnost Koče Popovića, prema kome je napravljen lik; odeća je umetnička rekonstrukcija.",
+          "identification": null,
+          "source": {
+            "title": "Dokumenti štaba 1. proleterske divizije, maj 1943.",
+            "href": "https://znaci.org/zb/4_4_13_1.pdf"
+          },
+          "assessment": "Dokumentovana pripadnost u navedenom istorijskom kontekstu."
+        },
+        {
+          "id": "original",
+          "uniform": "Maskirno odelo i partizanska kapa",
+          "unit": "1. proleterska divizija",
+          "period": "Neretva i Sutjeska, 1943.",
+          "note": "Pripadnost Koče Popovića, prema kome je napravljen lik; odeća je umetnička rekonstrukcija.",
+          "identification": null,
+          "source": {
+            "title": "Dokumenti štaba 1. proleterske divizije, maj 1943.",
+            "href": "https://znaci.org/zb/4_4_13_1.pdf"
+          },
+          "assessment": "Dokumentovana pripadnost u navedenom istorijskom kontekstu."
+        }
+      ],
+      "faction": "Partizani"
+    },
+    {
+      "id": "partizan-jednostavan-model-3d",
+      "name": "Sava",
+      "catalog": "drugi-svetski-rat-3d",
+      "game": "Liberated City, Battle for Jablanica",
+      "appearances": [
+        {
+          "id": "pixel-art",
+          "uniform": "Maslinasta bluza, sivosmeđe pantalone i partizanska kapa",
+          "unit": "5. proleterska crnogorska brigada (Neretva); 3. udarna divizija (Sutjeska)",
+          "period": "Februar–jun 1943.",
+          "note": "Jedinice kojima je komandovao Sava Kovačević, prema kome je napravljen lik; odeća je rekonstrukcija.",
+          "identification": null,
+          "source": {
+            "title": "Sava Kovačević — biografija",
+            "href": "https://narodniheroji.me/index.php/heroji?id=1:kovacevic-sava&view=hero"
+          },
+          "assessment": "Dokumentovana pripadnost u navedenom istorijskom kontekstu."
+        },
+        {
+          "id": "original",
+          "uniform": "Vojnička bluza, tamne pantalone i partizanska kapa",
+          "unit": "5. proleterska crnogorska brigada (Neretva); 3. udarna divizija (Sutjeska)",
+          "period": "Februar–jun 1943.",
+          "note": "Jedinice kojima je komandovao Sava Kovačević, prema kome je napravljen lik; odeća je rekonstrukcija.",
+          "identification": null,
+          "source": {
+            "title": "Sava Kovačević — biografija",
+            "href": "https://narodniheroji.me/index.php/heroji?id=1:kovacevic-sava&view=hero"
+          },
+          "assessment": "Dokumentovana pripadnost u navedenom istorijskom kontekstu."
+        },
+        {
+          "id": "smedji",
+          "uniform": "Braon bluza, tamne pantalone i partizanska kapa",
+          "unit": "5. proleterska crnogorska brigada (Neretva); 3. udarna divizija (Sutjeska)",
+          "period": "Februar–jun 1943.",
+          "note": "Jedinice kojima je komandovao Sava Kovačević, prema kome je napravljen lik; odeća je rekonstrukcija.",
+          "identification": null,
+          "source": {
+            "title": "Sava Kovačević — biografija",
+            "href": "https://narodniheroji.me/index.php/heroji?id=1:kovacevic-sava&view=hero"
+          },
+          "assessment": "Dokumentovana pripadnost u navedenom istorijskom kontekstu."
+        },
+        {
+          "id": "smedji-pixel-art",
+          "uniform": "Braon bluza, sivosmeđe pantalone i partizanska kapa",
+          "unit": "5. proleterska crnogorska brigada (Neretva); 3. udarna divizija (Sutjeska)",
+          "period": "Februar–jun 1943.",
+          "note": "Jedinice kojima je komandovao Sava Kovačević, prema kome je napravljen lik; odeća je rekonstrukcija.",
+          "identification": null,
+          "source": {
+            "title": "Sava Kovačević — biografija",
+            "href": "https://narodniheroji.me/index.php/heroji?id=1:kovacevic-sava&view=hero"
+          },
+          "assessment": "Dokumentovana pripadnost u navedenom istorijskom kontekstu."
+        },
+        {
+          "id": "zimski",
+          "uniform": "Tamnomaslinasta bluza i tamne pantalone, tamna kapa",
+          "unit": "5. proleterska crnogorska brigada (Neretva); 3. udarna divizija (Sutjeska)",
+          "period": "Februar–jun 1943.",
+          "note": "Jedinice kojima je komandovao Sava Kovačević, prema kome je napravljen lik; odeća je rekonstrukcija.",
+          "identification": null,
+          "source": {
+            "title": "Sava Kovačević — biografija",
+            "href": "https://narodniheroji.me/index.php/heroji?id=1:kovacevic-sava&view=hero"
+          },
+          "assessment": "Dokumentovana pripadnost u navedenom istorijskom kontekstu."
+        },
+        {
+          "id": "maslinasti",
+          "uniform": "Maslinasta bluza i tamne pantalone, partizanska kapa",
+          "unit": "5. proleterska crnogorska brigada (Neretva); 3. udarna divizija (Sutjeska)",
+          "period": "Februar–jun 1943.",
+          "note": "Jedinice kojima je komandovao Sava Kovačević, prema kome je napravljen lik; odeća je rekonstrukcija.",
+          "identification": null,
+          "source": {
+            "title": "Sava Kovačević — biografija",
+            "href": "https://narodniheroji.me/index.php/heroji?id=1:kovacevic-sava&view=hero"
+          },
+          "assessment": "Dokumentovana pripadnost u navedenom istorijskom kontekstu."
+        }
+      ],
+      "faction": "Partizani"
+    },
+    {
+      "id": "radnik-3d",
+      "name": "Radnik",
+      "catalog": "drugi-svetski-rat-3d",
+      "game": "Liberated City, Battle for Jablanica",
+      "appearances": [
+        {
+          "id": "osnovna",
+          "uniform": "Svetla radnička košulja, maslinaste pantalone i braon kapa",
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": {
+            "title": "Partizanska odeća — reference",
+            "href": "../docs/references/ww2-yu/partizanske-uniforme/README.md"
+          },
+          "assessment": "Generički ili izmišljeni lik za više igara; nema potvrđenih jedinijskih oznaka ili veze sa istorijskom osobom."
+        },
+        {
+          "id": "vuna",
+          "uniform": "Braon vunena košulja i svetle pantalone",
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": {
+            "title": "Partizanska odeća — reference",
+            "href": "../docs/references/ww2-yu/partizanske-uniforme/README.md"
+          },
+          "assessment": "Generički ili izmišljeni lik za više igara; nema potvrđenih jedinijskih oznaka ili veze sa istorijskom osobom."
+        },
+        {
+          "id": "sivi",
+          "uniform": "Siva radnička košulja i tamne pantalone",
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": {
+            "title": "Partizanska odeća — reference",
+            "href": "../docs/references/ww2-yu/partizanske-uniforme/README.md"
+          },
+          "assessment": "Generički ili izmišljeni lik za više igara; nema potvrđenih jedinijskih oznaka ili veze sa istorijskom osobom."
+        },
+        {
+          "id": "oker",
+          "uniform": "Oker košulja, smeđe pantalone i kapa",
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": {
+            "title": "Partizanska odeća — reference",
+            "href": "../docs/references/ww2-yu/partizanske-uniforme/README.md"
+          },
+          "assessment": "Generički ili izmišljeni lik za više igara; nema potvrđenih jedinijskih oznaka ili veze sa istorijskom osobom."
+        },
+        {
+          "id": "pixel-art",
+          "uniform": "Svetla radnička košulja, maslinaste pantalone i braon kapa",
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": {
+            "title": "Partizanska odeća — reference",
+            "href": "../docs/references/ww2-yu/partizanske-uniforme/README.md"
+          },
+          "assessment": "Generički ili izmišljeni lik za više igara; nema potvrđenih jedinijskih oznaka ili veze sa istorijskom osobom."
+        },
+        {
+          "id": "logoras-ilija",
+          "uniform": null,
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": null,
+          "assessment": "Logoraš; vojna jedinica ove osobe nije utvrđena."
+        },
+        {
+          "id": "logoras-jovan",
+          "uniform": null,
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": null,
+          "assessment": "Logoraš; vojna jedinica ove osobe nije utvrđena."
+        }
+      ],
+      "faction": "Partizani"
+    },
+    {
+      "id": "borac-pokreta-otpora-3d-s-brkovima",
+      "name": "Brka",
+      "catalog": "drugi-svetski-rat-3d",
+      "game": "Liberated City, Battle for Jablanica",
+      "appearances": [
+        {
+          "id": "indigo",
+          "uniform": "Plava košulja i radničke pantalone",
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": {
+            "title": "Partizanska odeća — reference",
+            "href": "../docs/references/ww2-yu/partizanske-uniforme/README.md"
+          },
+          "assessment": "Generički ili izmišljeni lik za više igara; nema potvrđenih jedinijskih oznaka ili veze sa istorijskom osobom."
+        },
+        {
+          "id": "brkovi",
+          "uniform": "Radnička košulja, sive pantalone i siva kapa",
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": {
+            "title": "Partizanska odeća — reference",
+            "href": "../docs/references/ww2-yu/partizanske-uniforme/README.md"
+          },
+          "assessment": "Generički ili izmišljeni lik za više igara; nema potvrđenih jedinijskih oznaka ili veze sa istorijskom osobom."
+        },
+        {
+          "id": "pixel-art",
+          "uniform": "Braon košulja, tamne pantalone i radnička kapa",
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": {
+            "title": "Partizanska odeća — reference",
+            "href": "../docs/references/ww2-yu/partizanske-uniforme/README.md"
+          },
+          "assessment": "Generički ili izmišljeni lik za više igara; nema potvrđenih jedinijskih oznaka ili veze sa istorijskom osobom."
+        },
+        {
+          "id": "logoras-petar",
+          "uniform": null,
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": null,
+          "assessment": "Logoraš; vojna jedinica ove osobe nije utvrđena."
+        }
+      ],
+      "faction": "Partizani"
+    },
+    {
+      "id": "ss-vojnik-3d",
+      "name": "SS strelac",
+      "catalog": "drugi-svetski-rat-3d",
+      "game": "3D Tank, FPS Airport, FPS Base",
+      "appearances": [
+        {
+          "id": "default",
+          "uniform": "Poljska uniforma sa SS oznakama",
+          "unit": "7. SS dobrovoljačka brdska divizija „Prinz Eugen”",
+          "period": "Jugoslavija, 1942–1944.",
+          "note": "Pretpostavljena pripadnost prema SS poljskom izgledu i ulozi. Divizijski znak i komplet brdske opreme nisu potvrđeni na modelu.",
+          "identification": "estimated",
+          "source": {
+            "title": "Dokumenti o 7. SS diviziji",
+            "href": "https://znaci.org/odrednica.php?slug=7-ss-divizija-prinz-eugen"
+          },
+          "assessment": "Pretpostavljena kataloška pripadnost po nalogu vlasnika; nije identifikacija originalnog crteža."
+        }
+      ],
+      "faction": "Nemci"
+    },
+    {
+      "id": "vojnik-3d-italian-vojnik-1",
+      "name": "Pešadijski strelac (torbice)",
+      "catalog": "drugi-svetski-rat-3d",
+      "game": "Zajednička biblioteka, Battle for Jablanica",
+      "appearances": [
+        {
+          "id": "italian-rifle",
+          "uniform": "Sivozelena poljska uniforma",
+          "unit": "259. i 260. pešadijski puk, 154. pešadijska divizija „Murge”",
+          "period": "Hercegovina, februar 1943.",
+          "note": "Crno–crveno–crne pukovske oznake Murge. Posadu kasarne u Jablanici činili su delovi 1. bataljona 259. puka.",
+          "identification": null,
+          "source": {
+            "title": "Jablanica — izvori i pukovske oznake",
+            "href": "../docs/ISTORIJA.md"
+          },
+          "assessment": "Dokumentovana pripadnost u navedenom istorijskom kontekstu."
+        }
+      ],
+      "faction": "Italijani"
+    },
+    {
+      "id": "vojnik-3d-italian-vojnik-2",
+      "name": "Pešadijski strelac (šinjel)",
+      "catalog": "drugi-svetski-rat-3d",
+      "game": "Zajednička biblioteka, Battle for Jablanica",
+      "appearances": [
+        {
+          "id": "italian-rifleCoat",
+          "uniform": "Sivozeleni šinjel preko poljske uniforme",
+          "unit": "259. i 260. pešadijski puk, 154. pešadijska divizija „Murge”",
+          "period": "Hercegovina, februar 1943.",
+          "note": "Crno–crveno–crne pukovske oznake Murge. Posadu kasarne u Jablanici činili su delovi 1. bataljona 259. puka.",
+          "identification": null,
+          "source": {
+            "title": "Jablanica — izvori i pukovske oznake",
+            "href": "../docs/ISTORIJA.md"
+          },
+          "assessment": "Dokumentovana pripadnost u navedenom istorijskom kontekstu."
+        }
+      ],
+      "faction": "Italijani"
+    },
+    {
+      "id": "vojnik-3d-italian-vojnik-3",
+      "name": "Pešadijski strelac (torba)",
+      "catalog": "drugi-svetski-rat-3d",
+      "game": "Zajednička biblioteka, Battle for Jablanica",
+      "appearances": [
+        {
+          "id": "italian-berthier",
+          "uniform": "Sivozelena poljska uniforma",
+          "unit": "259. i 260. pešadijski puk, 154. pešadijska divizija „Murge”",
+          "period": "Hercegovina, februar 1943.",
+          "note": "Crno–crveno–crne pukovske oznake Murge. Posadu kasarne u Jablanici činili su delovi 1. bataljona 259. puka.",
+          "identification": null,
+          "source": {
+            "title": "Jablanica — izvori i pukovske oznake",
+            "href": "../docs/ISTORIJA.md"
+          },
+          "assessment": "Dokumentovana pripadnost u navedenom istorijskom kontekstu."
+        }
+      ],
+      "faction": "Italijani"
+    },
+    {
+      "id": "vojnik-3d-italian-vojnik-4",
+      "name": "Pešadijski strelac (ćebe)",
+      "catalog": "drugi-svetski-rat-3d",
+      "game": "Zajednička biblioteka, Battle for Jablanica",
+      "appearances": [
+        {
+          "id": "italian-berthierRoll",
+          "uniform": "Sivozelena poljska uniforma",
+          "unit": "259. i 260. pešadijski puk, 154. pešadijska divizija „Murge”",
+          "period": "Hercegovina, februar 1943.",
+          "note": "Crno–crveno–crne pukovske oznake Murge. Posadu kasarne u Jablanici činili su delovi 1. bataljona 259. puka.",
+          "identification": null,
+          "source": {
+            "title": "Jablanica — izvori i pukovske oznake",
+            "href": "../docs/ISTORIJA.md"
+          },
+          "assessment": "Dokumentovana pripadnost u navedenom istorijskom kontekstu."
+        }
+      ],
+      "faction": "Italijani"
+    },
+    {
+      "id": "vojnik-3d-italian-vojnik-5",
+      "name": "Pešadijski mitraljezac (šinjel)",
+      "catalog": "drugi-svetski-rat-3d",
+      "game": "Zajednička biblioteka, Battle for Jablanica",
+      "appearances": [
+        {
+          "id": "italian-mp40",
+          "uniform": "Sivozeleni šinjel preko poljske uniforme",
+          "unit": "259. i 260. pešadijski puk, 154. pešadijska divizija „Murge”",
+          "period": "Hercegovina, februar 1943.",
+          "note": "Crno–crveno–crne pukovske oznake Murge. Posadu kasarne u Jablanici činili su delovi 1. bataljona 259. puka.",
+          "identification": null,
+          "source": {
+            "title": "Jablanica — izvori i pukovske oznake",
+            "href": "../docs/ISTORIJA.md"
+          },
+          "assessment": "Dokumentovana pripadnost u navedenom istorijskom kontekstu."
+        }
+      ],
+      "faction": "Italijani"
+    },
+    {
+      "id": "vojnik-3d-italian-vojnik-6",
+      "name": "Pešadijski mitraljezac (torba)",
+      "catalog": "drugi-svetski-rat-3d",
+      "game": "Zajednička biblioteka, Battle for Jablanica",
+      "appearances": [
+        {
+          "id": "italian-mp40Bag",
+          "uniform": "Sivozelena poljska uniforma",
+          "unit": "259. i 260. pešadijski puk, 154. pešadijska divizija „Murge”",
+          "period": "Hercegovina, februar 1943.",
+          "note": "Crno–crveno–crne pukovske oznake Murge. Posadu kasarne u Jablanici činili su delovi 1. bataljona 259. puka.",
+          "identification": null,
+          "source": {
+            "title": "Jablanica — izvori i pukovske oznake",
+            "href": "../docs/ISTORIJA.md"
+          },
+          "assessment": "Dokumentovana pripadnost u navedenom istorijskom kontekstu."
+        }
+      ],
+      "faction": "Italijani"
+    },
+    {
+      "id": "vojnik-3d-italian-vojnik-7",
+      "name": "Mitraljeski puškomitraljezac (torbice)",
+      "catalog": "drugi-svetski-rat-3d",
+      "game": "Zajednička biblioteka, Battle for Jablanica",
+      "appearances": [
+        {
+          "id": "italian-mg",
+          "uniform": "Sivozelena poljska uniforma",
+          "unit": "154. mitraljeski bataljon, 154. pešadijska divizija „Murge”",
+          "period": "Hercegovina, februar 1943.",
+          "note": "Crveno-bele oznake samostalnog mitraljeskog bataljona; pripadnost određuju oznake, a ne trenutno oružje.",
+          "identification": null,
+          "source": {
+            "title": "Jablanica — izvori i pukovske oznake",
+            "href": "../docs/ISTORIJA.md"
+          },
+          "assessment": "Dokumentovana pripadnost u navedenom istorijskom kontekstu."
+        }
+      ],
+      "faction": "Italijani"
+    },
+    {
+      "id": "vojnik-3d-italian-vojnik-8",
+      "name": "Mitraljeski puškomitraljezac (ćebe)",
+      "catalog": "drugi-svetski-rat-3d",
+      "game": "Zajednička biblioteka, Battle for Jablanica",
+      "appearances": [
+        {
+          "id": "italian-mgRoll",
+          "uniform": "Sivozelena poljska uniforma",
+          "unit": "154. mitraljeski bataljon, 154. pešadijska divizija „Murge”",
+          "period": "Hercegovina, februar 1943.",
+          "note": "Crveno-bele oznake samostalnog mitraljeskog bataljona; pripadnost određuju oznake, a ne trenutno oružje.",
+          "identification": null,
+          "source": {
+            "title": "Jablanica — izvori i pukovske oznake",
+            "href": "../docs/ISTORIJA.md"
+          },
+          "assessment": "Dokumentovana pripadnost u navedenom istorijskom kontekstu."
+        }
+      ],
+      "faction": "Italijani"
+    },
+    {
+      "id": "vojnik-3d-italian-vojnik-9",
+      "name": "Mitraljeski puškomitraljezac (šinjel)",
+      "catalog": "drugi-svetski-rat-3d",
+      "game": "Zajednička biblioteka, Battle for Jablanica",
+      "appearances": [
+        {
+          "id": "italian-mgCoat",
+          "uniform": "Sivozeleni šinjel preko poljske uniforme",
+          "unit": "154. mitraljeski bataljon, 154. pešadijska divizija „Murge”",
+          "period": "Hercegovina, februar 1943.",
+          "note": "Crveno-bele oznake samostalnog mitraljeskog bataljona; pripadnost određuju oznake, a ne trenutno oružje.",
+          "identification": null,
+          "source": {
+            "title": "Jablanica — izvori i pukovske oznake",
+            "href": "../docs/ISTORIJA.md"
+          },
+          "assessment": "Dokumentovana pripadnost u navedenom istorijskom kontekstu."
+        }
+      ],
+      "faction": "Italijani"
+    },
+    {
+      "id": "vojnik-3d-italian-vojnik-10",
+      "name": "Mitraljeski puškomitraljezac (torba)",
+      "catalog": "drugi-svetski-rat-3d",
+      "game": "Zajednička biblioteka, Battle for Jablanica",
+      "appearances": [
+        {
+          "id": "italian-mgBag",
+          "uniform": "Sivozelena poljska uniforma",
+          "unit": "154. mitraljeski bataljon, 154. pešadijska divizija „Murge”",
+          "period": "Hercegovina, februar 1943.",
+          "note": "Crveno-bele oznake samostalnog mitraljeskog bataljona; pripadnost određuju oznake, a ne trenutno oružje.",
+          "identification": null,
+          "source": {
+            "title": "Jablanica — izvori i pukovske oznake",
+            "href": "../docs/ISTORIJA.md"
+          },
+          "assessment": "Dokumentovana pripadnost u navedenom istorijskom kontekstu."
+        }
+      ],
+      "faction": "Italijani"
+    },
+    {
+      "id": "sovjetski-partizan-3d",
+      "name": "Nikoletina",
+      "catalog": "drugi-svetski-rat-3d",
+      "game": "Liberated City, Battle for Jablanica",
+      "appearances": [
+        {
+          "id": "pixel-art",
+          "uniform": "Maslinasta bluza, braon pantalone i partizanska kapa",
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": {
+            "title": "Partizanska odeća — reference",
+            "href": "../docs/references/ww2-yu/partizanske-uniforme/README.md"
+          },
+          "assessment": "Generički ili izmišljeni lik za više igara; nema potvrđenih jedinijskih oznaka ili veze sa istorijskom osobom."
+        },
+        {
+          "id": "jugoslovenska",
+          "uniform": "Maslinasta bluza, braon pantalone i partizanska kapa",
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": {
+            "title": "Partizanska odeća — reference",
+            "href": "../docs/references/ww2-yu/partizanske-uniforme/README.md"
+          },
+          "assessment": "Generički ili izmišljeni lik za više igara; nema potvrđenih jedinijskih oznaka ili veze sa istorijskom osobom."
+        },
+        {
+          "id": "mitraljezac",
+          "uniform": "Maslinasta bluza, teget pantalone i partizanska kapa",
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": {
+            "title": "Partizanska odeća — reference",
+            "href": "../docs/references/ww2-yu/partizanske-uniforme/README.md"
+          },
+          "assessment": "Generički ili izmišljeni lik za više igara; nema potvrđenih jedinijskih oznaka ili veze sa istorijskom osobom."
+        }
+      ],
+      "faction": "Partizani"
+    },
+    {
+      "id": "cetnik-strelac-3d",
+      "name": "Strelac (šubara)",
+      "catalog": "drugi-svetski-rat-3d",
+      "game": "Siege of Kraljevo",
+      "appearances": [
+        {
+          "id": "original",
+          "uniform": "Braon vojnička bluza, kaki pantalone i šubara",
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": {
+            "title": "Četnička odeća — reference",
+            "href": "../docs/references/ww2-yu/cetnicke-uniforme/README.md"
+          },
+          "assessment": "Mešovita četnička odeća i kokarda ne određuju odred/brigadu; izvor odeće iz Jablanice ne dokazuje jedinicu u Kraljevu."
+        },
+        {
+          "id": "pixel-art",
+          "uniform": "Braon vojnička bluza, kaki pantalone i šubara",
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": {
+            "title": "Četnička odeća — reference",
+            "href": "../docs/references/ww2-yu/cetnicke-uniforme/README.md"
+          },
+          "assessment": "Mešovita četnička odeća i kokarda ne određuju odred/brigadu; izvor odeće iz Jablanice ne dokazuje jedinicu u Kraljevu."
+        }
+      ],
+      "faction": "Četnici"
+    },
+    {
+      "id": "cetnik-subara-3d",
+      "name": "Mitraljezac",
+      "catalog": "drugi-svetski-rat-3d",
+      "game": "Siege of Kraljevo",
+      "appearances": [
+        {
+          "id": "original",
+          "uniform": "Maslinasta bluza, braon pantalone i crna šubara s kokardom",
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": {
+            "title": "Četnička odeća — reference",
+            "href": "../docs/references/ww2-yu/cetnicke-uniforme/README.md"
+          },
+          "assessment": "Mešovita četnička odeća i kokarda ne određuju odred/brigadu; izvor odeće iz Jablanice ne dokazuje jedinicu u Kraljevu."
+        },
+        {
+          "id": "pixel-art",
+          "uniform": "Maslinasta bluza, braon pantalone i crna šubara s kokardom",
+          "unit": null,
+          "period": null,
+          "note": null,
+          "identification": null,
+          "source": {
+            "title": "Četnička odeća — reference",
+            "href": "../docs/references/ww2-yu/cetnicke-uniforme/README.md"
+          },
+          "assessment": "Mešovita četnička odeća i kokarda ne određuju odred/brigadu; izvor odeće iz Jablanice ne dokazuje jedinicu u Kraljevu."
+        }
+      ],
+      "faction": "Četnici"
+    }
+  ]
+}

@@ -710,6 +710,14 @@ test('Sava opens in pixel art and can switch to his original materials on the sa
 
 test('the heavy German infantry trial uses six pixel maps and the original MG animations', async t => {
   createPageElements()
+  t.mock.method(THREE.ImageBitmapLoader.prototype, 'load', (_url, onLoad) => {
+    queueMicrotask(() => onLoad({ width: 512, height: 512 }))
+    return {}
+  })
+  t.mock.method(GLTFLoader.prototype, 'loadAsync', async url => {
+    const bytes = await readFile('.' + decodeURI(url))
+    return new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
+  })
   t.mock.method(THREE.TextureLoader.prototype, 'load', url => Object.assign(new THREE.Texture(), { name: url }))
   t.mock.method(FBXLoader.prototype, 'loadAsync', async url => {
     const bytes = await readFile('.' + decodeURI(url))
@@ -717,13 +725,13 @@ test('the heavy German infantry trial uses six pixel maps and the original MG an
   })
   const { ww2 } = await import('/catalog/stories/characters3d.js')
   const story = ww2.find(({ id }) => id === 'nemacki-mitraljezac-3d')
-  assert.deepEqual(story.looks.map(({ id }) => id), ['pixel-art-drugo-lice', 'mitraljez', 'pixel-art', 'bacac-plamena'])
+  assert.equal(story.looks[0].id, 'pixel-art-drugo-lice')
+  for (const id of ['mitraljez', 'pixel-art', 'bacac-plamena']) assert.ok(story.looks.some(look => look.id === id), id)
   const views = []
   const cleanups = []
   const stage = { add: (body, view) => views.push(view), session: { scope: { add: cleanup => cleanups.push(cleanup) } } }
-  await story.create(stage, 1, story.looks[0].value)
-  await story.create(stage, 1, story.looks[1].value)
-  await story.create(stage, 1, story.looks[2].value)
+  for (const id of ['pixel-art-drugo-lice', 'mitraljez', 'pixel-art'])
+    await story.create(stage, 1, story.looks.find(look => look.id === id).value)
   const [newPortrait, original, pixelArt] = views
   const skin = view => view.mesh.getObjectByProperty('isSkinnedMesh', true)
   assert.equal(skin(original).geometry, skin(pixelArt).geometry)
@@ -947,6 +955,14 @@ test('the 3D Chetnik uses the rifle animations and the reshaped cap follows the 
 
 test('the second Chetnik wears a fur cap and uses hair and beard textures on the original skin', async t => {
   createPageElements()
+  t.mock.method(THREE.ImageBitmapLoader.prototype, 'load', (_url, onLoad) => {
+    queueMicrotask(() => onLoad({ width: 512, height: 512 }))
+    return {}
+  })
+  t.mock.method(GLTFLoader.prototype, 'loadAsync', async url => {
+    const bytes = await readFile('.' + decodeURI(url))
+    return new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
+  })
   t.mock.method(THREE.TextureLoader.prototype, 'load', name => Object.assign(new THREE.Texture(), { name }))
   t.mock.method(FBXLoader.prototype, 'loadAsync', async url => {
     const bytes = await readFile('.' + decodeURI(url))

@@ -118,8 +118,11 @@ export default class Stage3D extends Scene3D {
 
   frameBillboard(mesh, slope) {
     if (!this.previewPixelsPerMeter) return false
-    const sprite = mesh.isSprite ? mesh : mesh.children.find(child => child.isSprite && child.visible)
-      ?? mesh.children.find(child => child.isSprite)
+    let sprite
+    mesh.traverseVisible(child => {
+      if (!sprite && child.isSprite) sprite = child
+    })
+    sprite ??= mesh.isSprite ? mesh : mesh.children.find(child => child.isSprite)
     if (!sprite) return false
     const center = sprite.getWorldPosition(new Vector3())
     center.addScaledVector(viewUp, sprite.getWorldScale(new Vector3()).y * (.5 - sprite.center.y))

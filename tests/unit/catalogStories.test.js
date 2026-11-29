@@ -28,7 +28,7 @@ test('soldier atlases and supplementary poses declare their own view outside the
     '/core/actor/soldiers/cetnikArt.js', '/core/actor/soldiers/courierArt.js',
     '/core/actor/soldiers/flagBearerArt.js', '/core/actor/soldiers/frontEnemyArt.js',
     '/core/actor/soldiers/frontStandingArt.js', '/core/actor/soldiers/machineGunnerArt.js',
-    '/core/actor/soldiers/MortarCrewSprite.js', '/core/actor/soldiers/GrenadierSprite.js',
+    '/core/actor/soldiers/MortarCrewSprite.js', '/core/actor/soldiers/grenadierArt.js',
     '/core3d/actor/soldiers/CoverSoldierSprite.js', '/core3d/actor/soldiers/ParachutistSprite.js',
   ].map(file => import(file)))
   const seen = new Set()
@@ -110,19 +110,16 @@ const stories2D = () => stories().filter(({ story }) => !story.stage)
 
 test('the catalogue runner uses the same 180 px atlas as the games', async t => {
   const { actorArt } = await import('/core/actor/reinforcementArt.js')
-  const { default: PartisanSprite } = await import('/core/actor/soldiers/PartisanSprite.js')
   const { story } = stories().find(({ story }) => story.id === 'partizanski-strelac-trk')
   const stage = new Stage2D({ pxPerMeter: story.pxPerMeter, previewPixelsPerMeter: 100 })
   stage.clear = () => {}
   t.after(() => stage.end())
   const block = story.create(stage, story.way)
   const view = stage.children.find(child => child.body === block)
-  const { art } = view.sheet
-  const normal = new PartisanSprite(block, { projection: stage.projection })
+  const { art } = view
+  assert.equal(art, actorArt['partisan-runner'])
   assert.match(art.src, /partisan-runner-sprites\.webp$/)
   assert.equal(art.bounds[3] - art.bounds[1], 180)
-  assert.equal(art, normal.sheet.art)
-  assert.equal(normal.sheet.art, actorArt['partisan-runner'])
 })
 
 /** A story on a stage that lives its frames one by one, drawing nothing: happy-dom has no canvas. */
@@ -140,253 +137,61 @@ function staged(t, story, look = story.looks?.[0]) {
   return { stage, block, live }
 }
 
-test('the side-view Chetniks start an attack, resume the selected motion and stay down after falling', async t => {
+test('the Chetniks are real side and front soldiers drawn by the shared views, both views one story', async t => {
   const { soldiers } = await import('/catalog/stories/cetnici.js')
-  const { groupOf } = await import('/catalog/catalog.js')
+  const { findStory, groupOf } = await import('/catalog/catalog.js')
+  const { default: SideSoldierSprite } = await import('/core/actor/soldiers/SideSoldierSprite.js')
+  const { default: FrontSoldierSprite } = await import('/core/actor/soldiers/FrontSoldierSprite.js')
   const kind = kinds.find(({ id }) => id === 'vojnici')
   assert.equal(soldiers.length, 3)
   for (const story of soldiers) {
-    const listed = kind.stories.find(({ id }) => id === story.id)
-    assert.equal(listed?.create, story.create)
-    assert.equal(listed.view, 'side')
     assert.deepEqual(groupOf(kind, story), ['Vojnici', 'Četnici'])
-    const { block, live } = staged(t, story)
-    const [sheet, flash] = block.children
-    const shots = t.mock.method(block.sounds[0], 'play', () => {})
-    assert.deepEqual(block.states, story.id === 'cetnik-mitraljezac' ? ['idle', 'move', 'run', 'attack', 'hit', 'dead']
-      : story.id === 'cetnik-jurisnik' ? ['idle', 'walk', 'run', 'attack', 'hit', 'dead']
-        : ['idle', 'walk', 'attack', 'dead', 'hit'])
-    const boxes = []
-    Object.defineProperty(sheet.image, 'naturalWidth', { value: 1 })
-    block.render({
-      save() {}, translate() {}, scale() {}, restore() {},
-      drawImage(...args) {
-        boxes.push(args)
-      },
-    })
-    assert.equal(boxes[0][8] * sheet.art.standingPixels / sheet.art.height, 72)
-
-    const walkState = story.id === 'cetnik-mitraljezac' ? 'move' : 'walk'
-    block.setState(walkState)
-    block.setState('attack')
-    assert.ok(live(1, () => flash.visible))
-    assert.equal(shots.mock.callCount(), 1)
-    assert.ok(live(2, () => block.state === walkState))
-    const expectedRecordings = story.id === 'cetnik-mitraljezac' ? 3 : 1
-    assert.equal(shots.mock.callCount(), expectedRecordings)
-    block.setState('attack')
-    block.setState('dead')
-    live(2)
-    assert.deepEqual(sheet.sample(block.state, block.stateTime), { row: 3, frame: 3 })
-    assert.equal(shots.mock.callCount(), expectedRecordings)
-    block.setState('idle')
-    assert.equal(block.state, 'dead')
-    assert.equal(staged(t, story).block.state, 'idle')
+    const { block, stage } = staged(t, story, story.looks.find(look => look.value === 'side'))
+    const view = stage.children.find(child => child.body === block)
+    assert.ok(view instanceof SideSoldierSprite)
+    assert.equal(view.art, story.artViews.side)
+    assert.ok(Math.abs(view.scale * view.art.standingPixels - 1.8 * stage.projection.pxPerMeter) < 1e-8)
+  }
+  for (const id of ['cetnik-jurisnik', 'cetnik-mitraljezac']) {
+    const front = findStory(kinds, `vojnici/${id}/spreda`)
+    assert.equal(findStory(kinds, `vojnici/${id}-spreda`).look, front.look)
+    assert.equal(front.story, findStory(kinds, `vojnici/${id}/bocno`).story)
+    const { block, stage } = staged(t, front.story, front.look)
+    const view = stage.children.find(child => child.body === block)
+    assert.ok(view instanceof FrontSoldierSprite)
+    assert.equal(view.art, front.story.artViews.front)
   }
 })
 
-test('the front Chetnik catalogue address uses the Neretva view while the side rifleman stays separate', async t => {
+test('the Chetnik machine gunner fires a stream of bullets, one recording for every five rounds', async t => {
+  const { soldiers } = await import('/catalog/stories/cetnici.js')
+  const { block, stage, live } = staged(t, soldiers.find(({ id }) => id === 'cetnik-mitraljezac'))
+  const view = stage.children.find(child => child.body === block)
+  const shots = t.mock.method(view.shotSound, 'play', () => {})
+  block.setState('attack')
+  live(1.1)
+  assert.ok(block.shotsFired >= 7)
+  assert.equal(shots.mock.callCount(), Math.ceil(block.shotsFired / 5))
+})
+
+test('the Chetnik rifleman joins both existing views and keeps old addresses and renderers', async t => {
   const { findStory } = await import('/catalog/catalog.js')
   const { default: FrontSoldierSprite } = await import('/core/actor/soldiers/FrontSoldierSprite.js')
-  const front = findStory(kinds, 'vojnici/cetnik-strelac').story
-  const side = findStory(kinds, 'vojnici/cetnik-strelac-bocno').story
-  assert.equal(findStory(kinds, 'vojnici/cetnik-u-rovu').story, front)
-  assert.notEqual(front, side)
-  const { stage, block } = staged(t, front)
+  const front = findStory(kinds, 'vojnici/cetnik-strelac')
+  const side = findStory(kinds, 'vojnici/cetnik-strelac-bocno')
+  assert.equal(findStory(kinds, 'vojnici/cetnik-u-rovu').story, front.story)
+  assert.equal(front.story, side.story)
+  assert.equal(front.look.value, 'front')
+  assert.equal(side.look.value, 'side')
+  assert.equal(kinds.find(kind => kind.id === 'vojnici').stories.filter(story => story.id === 'cetnik-strelac').length, 1)
+  assert.equal(kinds.find(kind => kind.id === 'vojnici').stories.some(story => story.id === 'cetnik-strelac-bocno'), false)
+  const { stage, block } = staged(t, front.story, front.look)
   const view = stage.children.find(child => child.body === block)
   assert.ok(view instanceof FrontSoldierSprite)
   assert.ok(view.image.src.endsWith('/game-ready/vojnici/cetnik-strelac-spreda-sprites.webp'))
-  const sideActor = staged(t, side).block
-  assert.equal(sideActor.children[0].art.src, 'game-ready/vojnici/cetnik-strelac-bocno.webp')
-})
-
-for (const id of ['cetnik-strelac-bocno', 'cetnik-jurisnik', 'cetnik-mitraljezac']) test(`${id} recovers from a separate hit without firing and death interrupts recovery`, async t => {
-  const { soldiers } = await import('/catalog/stories/cetnici.js')
-  const story = soldiers.find(story => story.id === id)
-  const { block, live } = staged(t, story)
-  const [sheet, flash] = block.children
-  const shots = t.mock.method(block.sounds[0], 'play', () => {})
-  const walkState = id === 'cetnik-mitraljezac' ? 'move' : 'walk'
-  for (const motion of ['idle', walkState]) {
-    block.setState(motion)
-    block.setState('hit')
-    assert.deepEqual(sheet.sample('hit', 0), { row: 4, frame: 0 })
-    live(.2)
-    assert.equal(block.state, 'hit')
-    assert.equal(flash.visible, false)
-    assert.ok(live(.3, () => block.state === motion))
-  }
-  block.setState('attack')
-  block.setState('hit')
-  assert.ok(live(.5, () => block.state === walkState))
-  assert.equal(shots.mock.callCount(), 0)
-  block.setState('hit')
-  block.setState('attack')
-  assert.ok(live(2.3, () => block.state === walkState))
-  block.setState('hit')
-  block.setState('dead')
-  live(2)
-  assert.equal(block.state, 'dead')
-  assert.deepEqual(sheet.sample('dead', block.stateTime), { row: 3, frame: 3 })
-})
-
-test('the unified rifleman shares walking and running across both views and keeps his combat actions', async t => {
-  const { findStory } = await import('/catalog/catalog.js')
-  const { jurisnikViews } = await import('/core/actor/soldiers/cetnikArt.js')
-  const front = findStory(kinds, 'vojnici/cetnik-jurisnik/spreda')
-  const side = findStory(kinds, 'vojnici/cetnik-jurisnik/bocno')
-  assert.equal(front.story, side.story)
-  assert.equal(front.story.name, 'Jurišnik')
-  assert.equal(findStory(kinds, 'vojnici/cetnik-jurisnik-spreda').look, front.look)
-  assert.equal(front.story.artViews.front, jurisnikViews.front)
-  assert.equal(front.story.artViews.side, jurisnikViews.side)
-  const entries = kinds.find(({ id }) => id === 'vojnici').stories
-  assert.equal(entries.filter(story => story.id.startsWith('cetnik-jurisnik')).length, 1)
-  for (const selected of [front, side]) {
-    const { block, stage, live } = staged(t, selected.story, selected.look)
-    const [sheet] = block.children
-    assert.equal(sheet.art, jurisnikViews[selected.look.value])
-    Object.defineProperty(sheet.image, 'naturalWidth', { value: 1, configurable: true })
-    let drawnHeight
-    block.render({ save() {}, translate() {}, scale() {}, restore() {},
-      drawImage(...args) {
-        drawnHeight = args[8]
-      } })
-    assert.ok(Math.abs(drawnHeight * sheet.art.standingPixels / sheet.art.height - 1.8 * stage.projection.pxPerMeter) < 1e-8)
-    for (const [motion, expected] of [['walk', jurisnikViews.front], ['run', jurisnikViews.side]]) {
-      block.setState(motion)
-      const movingSheet = block.children.find(child => child.art === expected)
-      Object.defineProperty(movingSheet.image, 'naturalWidth', { value: 1, configurable: true })
-      let source
-      block.render({ save() {}, translate() {}, scale() {}, restore() {},
-        drawImage(image) {
-          source = image
-        } })
-      assert.equal(source, movingSheet.image)
-      assert.equal(expected.clips[motion].loop, true)
-      block.setState('attack')
-      assert.ok(live(.6, () => block.state === motion))
-      block.setState('hit')
-      assert.ok(live(.6, () => block.state === motion))
-    }
-  }
-  const { block, live } = staged(t, front.story, front.look)
-  const [sheet, flash] = block.children
-  assert.deepEqual(block.states, ['idle', 'walk', 'run', 'attack', 'hit', 'dead'])
-  const shots = t.mock.method(block.sounds[0], 'play', () => {})
-  block.setState('walk')
-  assert.deepEqual(sheet.sample('walk', .2), { row: 1, frame: 1 })
-  block.setState('attack')
-  assert.ok(live(.3, () => flash.visible))
-  assert.equal(shots.mock.callCount(), 1)
-  assert.ok(live(.5, () => block.state === 'walk'))
-  block.setState('hit')
-  assert.equal(flash.visible, false)
-  assert.ok(live(.5, () => block.state === 'walk'))
-  block.setState('dead')
-  live(2)
-  assert.deepEqual(sheet.sample('dead', block.stateTime), { row: 4, frame: 3 })
-  block.setState('idle')
-  assert.equal(block.state, 'dead')
-})
-
-test('the Chetnik machine gunner sustains a burst with repeated flashes and cuts it short when he falls', async t => {
-  const { soldiers } = await import('/catalog/stories/cetnici.js')
-  const story = soldiers.find(({ id }) => id === 'cetnik-mitraljezac')
-  const { block, live } = staged(t, story)
-  const [, flash] = block.children
-  const flashes = t.mock.method(flash, 'start')
-  const shots = t.mock.method(block.sounds[0], 'play', () => {})
-  const stop = t.mock.method(block.sounds[0], 'stop')
-  block.setState('attack')
-  live(1.5)
-  assert.equal(block.state, 'attack')
-  assert.ok(flashes.mock.callCount() > 10)
-  assert.ok(live(1, () => block.state === 'idle'))
-  assert.equal(flashes.mock.callCount(), 15)
-  assert.equal(shots.mock.callCount(), 3)
-  assert.equal(stop.mock.callCount(), 0)
-
-  block.setState('attack')
-  assert.ok(live(.5, () => flash.visible))
-  block.setState('dead')
-  assert.equal(flash.visible, false)
-  assert.equal(stop.mock.callCount(), 1)
-  live(2)
-  assert.equal(flashes.mock.callCount(), 16)
-  assert.equal(shots.mock.callCount(), 4)
-})
-
-test('a hit interrupts the Chetnik machine gun burst, hides the flash and resumes his previous walk', async t => {
-  const { soldiers } = await import('/catalog/stories/cetnici.js')
-  const { block, live } = staged(t, soldiers.find(story => story.id === 'cetnik-mitraljezac'))
-  const [, flash] = block.children
-  const shots = t.mock.method(block.sounds[0], 'play', () => {})
-  const stop = t.mock.method(block.sounds[0], 'stop')
-  const flashes = t.mock.method(flash, 'start')
-  block.setState('move')
-  block.setState('attack')
-  assert.ok(live(.8, () => flash.visible))
-  assert.ok(shots.mock.callCount() > 0)
-  const reports = shots.mock.callCount(), sparks = flashes.mock.callCount()
-  block.setState('hit')
-  assert.equal(flash.visible, false)
-  assert.equal(stop.mock.callCount(), 1)
-  assert.ok(live(.6, () => block.state === 'move'))
-  live(.5)
-  assert.equal(shots.mock.callCount(), reports)
-  assert.equal(flashes.mock.callCount(), sparks)
-})
-
-test('the complete Chetnik machine gunner shares both movements and his sustained burst in both views', async t => {
-  const { findStory, groupOf } = await import('/catalog/catalog.js')
-  const { mitraljezacViews, mitraljezacMovement } = await import('/core/actor/soldiers/cetnikArt.js')
-  const side = findStory(kinds, 'vojnici/cetnik-mitraljezac/bocno')
-  const front = findStory(kinds, 'vojnici/cetnik-mitraljezac/spreda')
-  assert.equal(side.story, front.story)
-  assert.equal(findStory(kinds, 'vojnici/cetnik-mitraljezac-spreda').look, front.look)
-  assert.deepEqual(groupOf(front.kind, front.story), ['Vojnici', 'Četnici'])
-  assert.equal(front.kind.stories.filter(story => story.id === 'cetnik-mitraljezac').length, 1)
-  for (const selected of [side, front]) {
-    const { block, stage, live } = staged(t, selected.story, selected.look)
-    const [sheet, flash] = block.children
-    assert.equal(sheet.art, mitraljezacViews[selected.look.value])
-    assert.deepEqual(block.states, ['idle', 'move', 'run', 'attack', 'hit', 'dead'])
-    for (const child of block.children)
-      if (child.art) Object.defineProperty(child.image, 'naturalWidth', { value: 1 })
-    for (const motion of ['move', 'run']) {
-      block.setState(motion)
-      let source, drawnHeight
-      block.render({ save() {}, restore() {}, translate() {}, scale() {},
-        drawImage(image, ...rect) {
-          source = image
-          drawnHeight = rect[7]
-        } })
-      const active = block.children.find(child => child.art === mitraljezacMovement[motion].art)
-      assert.equal(source, active.image)
-      assert.ok(Math.abs(drawnHeight * active.art.standingPixels / active.art.height - 1.8 * stage.projection.pxPerMeter) < 1e-8)
-    }
-    const shots = t.mock.method(block.sounds[0], 'play', () => {})
-    const stop = t.mock.method(block.sounds[0], 'stop')
-    const flashes = t.mock.method(flash, 'start')
-    block.setState('attack')
-    live(1.5)
-    assert.equal(block.state, 'attack')
-    assert.ok(live(.6, () => block.state === 'run'))
-    assert.equal(flashes.mock.callCount(), 15)
-    assert.equal(shots.mock.callCount(), 3)
-    block.setState('attack')
-    assert.ok(live(.5, () => flash.visible))
-    block.setState('hit')
-    assert.equal(flash.visible, false)
-    assert.equal(stop.mock.callCount(), 1)
-    assert.ok(live(.5, () => block.state === 'run'))
-    block.setState('dead')
-    live(2)
-    assert.deepEqual(sheet.sample('dead', block.stateTime), { row: selected.look.value === 'front' ? 4 : 3, frame: 3 })
-    block.setState('idle')
-    assert.equal(block.state, 'dead')
-  }
+  const sideStage = staged(t, side.story, side.look)
+  const sideView = sideStage.stage.children.find(child => child.body === sideStage.block)
+  assert.equal(sideView.art.src, 'game-ready/vojnici/cetnik-strelac-bocno.webp')
 })
 
 test('the Italian rifleman shares the partisan scale and shoots, flinches and falls in the catalogue', async t => {
@@ -396,8 +201,7 @@ test('the Italian rifleman shares the partisan scale and shoots, flinches and fa
   const partisan = staged(t, soldiers.find(({ id }) => id === 'partizanski-strelac')).block
   assert.deepEqual(block.size, partisan.size)
   assert.deepEqual(block.states, ['idle', 'move', 'attack', 'standUp', 'kneel', 'dead'])
-  for (const image of [view.image, view.hitReaction.image, view.flashArt.image])
-    Object.defineProperties(image, { naturalWidth: { value: 1792 }, naturalHeight: { value: 1632 } })
+  Object.defineProperties(view.sheets[0].image, { naturalWidth: { value: 1792 }, naturalHeight: { value: 1632 } })
   const draws = []
   const ctx = { save() {}, restore() {}, translate() {}, rotate() {}, scale() {},
     drawImage(image, ...rect) {
@@ -408,8 +212,8 @@ test('the Italian rifleman shares the partisan scale and shoots, flinches and fa
   block.setState('attack')
   assert.ok(live(3.2, () => block.shotsFired === 1))
   view.render(ctx)
-  assert.equal(draws.at(-2).rect[1], 412)
-  assert.equal(draws.at(-1).image, view.flashArt.image)
+  assert.equal(draws.at(-1).rect[1], 412)
+  assert.equal(view.flash.visible, true)
   block.takeHit(10)
   live(.04)
   view.render(ctx)
@@ -434,11 +238,11 @@ test('the Italian rifleman has one identity with front and side combat art and t
     const { stage, block, live } = staged(t, selected.story, selected.look)
     const view = stage.children.find(child => child.body === block)
     assert.equal(view.art, italianRiflemanViews[selected.look.value])
-    assert.equal(view.hitReaction.art.src, view.art.src)
-    assert.equal(view.walkArt.art.src, 'game-ready/vojnici/italijanski-strelac-hod.webp')
-    for (const image of [view.image, view.hitReaction.image, view.flashArt.image])
-      Object.defineProperties(image, { naturalWidth: { value: 1792 }, naturalHeight: { value: 1632 } })
-    Object.defineProperties(view.walkArt.image, { naturalWidth: { value: 3584 }, naturalHeight: { value: 816 } })
+    const [combat, walking] = view.sheets
+    assert.equal(combat.art.src, view.art.src)
+    assert.equal(walking.art.src, 'game-ready/vojnici/italijanski-strelac-hod.webp')
+    Object.defineProperties(combat.image, { naturalWidth: { value: 1792 }, naturalHeight: { value: 1632 } })
+    Object.defineProperties(walking.image, { naturalWidth: { value: 3584 }, naturalHeight: { value: 816 } })
     const draws = []
     const ctx = { save() {}, restore() {}, translate() {}, rotate() {}, scale() {},
       drawImage(image, ...rect) {
@@ -447,21 +251,21 @@ test('the Italian rifleman has one identity with front and side combat art and t
     block.setState('attack')
     assert.ok(live(3.2, () => block.shotsFired === 1))
     view.render(ctx)
-    assert.equal(draws.at(-2).image, view.image)
-    assert.equal(draws.at(-1).image, view.flashArt.image)
+    assert.equal(draws.at(-1).image, combat.image)
+    assert.equal(view.flash.visible, true)
     block.takeHit(10)
     live(.04)
     view.render(ctx)
-    assert.equal(draws.at(-1).image, view.hitReaction.image)
+    assert.equal(draws.at(-1).image, combat.image)
     assert.equal(draws.at(-1).rect[1], 820)
     block.setState('move')
     assert.ok(live(1, () => block.state === 'move'))
     view.render(ctx)
-    assert.equal(draws.at(-1).image, view.walkArt.image)
+    assert.equal(draws.at(-1).image, walking.image)
     block.setState('dead')
     live(2)
     view.render(ctx)
-    assert.equal(draws.at(-1).image, view.image)
+    assert.equal(draws.at(-1).image, combat.image)
     assert.deepEqual(draws.at(-1).rect.slice(0, 4), [1348, 1228, 440, 400])
   }
 })
@@ -517,3 +321,96 @@ test('every block fires each shot it lists, where it aims', t => {
   }
 })
 
+for (const [id, file, viewsName, originalView = 'front'] of [
+  ['nemac-u-rovu', '/core/actor/soldiers/frontStandingArt.js', 'germanTrenchViews'],
+  ['otpisani-strazar', '/core/actor/soldiers/frontEnemyArt.js', 'sentryViews'],
+  ['otpisani-automatar', '/core/actor/soldiers/frontEnemyArt.js', 'submachineViews'],
+  ['otpisani-mitraljezac', '/core/actor/soldiers/frontEnemyArt.js', 'coveredGunnerViews'],
+  ['advance-mitraljezac', '/core/actor/advanceArt.js', 'advanceGunnerViews', 'side'],
+  ['advance-strelac-ranac', '/core/actor/advanceArt.js', 'advanceBackpackViews', 'side'],
+]) test(`${id} switches combat view in one entry and retains his shared gait and final fall`, async t => {
+  const { findStory, groupOf } = await import('/catalog/catalog.js')
+  const { [viewsName]: artViews } = await import(file)
+  const front = findStory(kinds, `vojnici/${id}/spreda`)
+  const side = findStory(kinds, `vojnici/${id}/bocno`)
+  assert.equal(front.story, side.story)
+  assert.equal(findStory(kinds, `vojnici/${id}`).look.value, originalView, 'the old link retains its original view')
+  assert.deepEqual(groupOf(front.kind, front.story), ['Vojnici', 'Nemci'])
+  assert.equal(artViews.side.parts[0], artViews.front.parts[0], 'walking pixels are shared')
+  for (const selected of [side, front]) {
+    const { stage, block, live } = staged(t, selected.story, selected.look)
+    const view = stage.children.find(child => child.body === block)
+    const [combat, walking] = view.sheets
+    assert.equal(view.art, artViews[selected.look.value])
+    const height = sheet => view.scaleOf(sheet.art) * (sheet.art.bounds[3] - sheet.art.bounds[1])
+    assert.ok(Math.abs(height(combat) - height(walking)) < 1e-9, 'different native pixel sizes retain the same physical height')
+    assert.deepEqual(view.anchorAt(combat.art), view.anchorAt(walking.art), 'feet remain on the same anchor')
+    for (const sheet of [combat, walking]) Object.defineProperty(sheet.image, 'naturalWidth', { value: 1184 })
+    const draws = []
+    const ctx = { save() {}, restore() {}, translate() {}, scale() {},
+      drawImage(image, ...rect) {
+        draws.push({ image, rect })
+      } }
+    block.setState('attack')
+    assert.ok(live(4, () => block.shotsFired === 1), 'the rifle actually fires')
+    view.render(ctx)
+    assert.equal(draws.at(-1).image, combat.image)
+    assert.equal(view.flash.visible, true)
+    block.takeHit(10)
+    live(.04)
+    assert.equal(view.animation.name, 'hit')
+    live(.4)
+    block.setState('move')
+    live(.6)
+    view.render(ctx)
+    assert.equal(draws.at(-1).image, walking.image)
+    block.setState('dead')
+    live(2)
+    view.render(ctx)
+    assert.equal(draws.at(-1).image, combat.image)
+    assert.equal(combat.sample('dead', block.stateTime).frame, 3)
+    const final = draws.at(-1).rect
+    live(1)
+    view.render(ctx)
+    assert.deepEqual(draws.at(-1).rect, final, 'the final body remains still')
+  }
+})
+
+for (const id of ['otpisani-automatar', 'otpisani-mitraljezac']) test(`${id} sustains the catalogue burst in either view and then stops`, async t => {
+  const { findStory } = await import('/catalog/catalog.js')
+  for (const choice of ['spreda', 'bocno']) {
+    const { story, look } = findStory(kinds, `vojnici/${id}/${choice}`)
+    const { block, stage, live } = staged(t, story, look)
+    const view = stage.children.find(child => child.body === block)
+    const sound = t.mock.method(view.shotSound, 'play', () => {})
+    block.setState('attack')
+    live(.2)
+    const first = block.shotsFired
+    assert.ok(first > 0)
+    live(1.2)
+    assert.equal(block.state, 'attack', 'the burst continues well after its first flash')
+    assert.ok(block.shotsFired >= first + 10)
+    assert.ok(view.sinceShot < .11)
+    live(1)
+    assert.equal(block.state, 'idle')
+    assert.equal(view.flash.visible, false)
+    const shots = block.shotsFired
+    live(.5)
+    assert.equal(block.shotsFired, shots, 'lowering the gun ends the actual shooting')
+    assert.equal(sound.mock.callCount(), Math.ceil(shots / 5), 'one recording accompanies five rounds')
+  }
+})
+
+test('the covered gunner remains low in both views instead of stretching the kneel to standing height', async t => {
+  const { findStory } = await import('/catalog/catalog.js')
+  for (const choice of ['spreda', 'bocno']) {
+    const { story, look } = findStory(kinds, `vojnici/otpisani-mitraljezac/${choice}`)
+    const { stage, block } = staged(t, story, look)
+    const view = stage.children.find(child => child.body === block)
+    assert.equal(view.art.standingPixels, 285)
+    const kneelingHeight = view.scale * view.art.targetPixels.idle
+    const standingHeight = stage.projection.length(1.8)
+    assert.ok(Math.abs(kneelingHeight - standingHeight * 200 / 285) < 1e-9)
+    assert.ok(kneelingHeight < standingHeight * .75)
+  }
+})

@@ -1,4 +1,7 @@
 import AdvanceSprite from '/core/actor/AdvanceSprite.js'
+import SideSoldier, * as sideSoldierModule from '/core/gameplay/bodies/soldiers/SideSoldier.js'
+import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
+import { yawOf } from './helpers.js'
 import * as advanceArt from '/core/actor/advanceArt.js'
 import Health from '/core/gameplay/Health.js'
 import Flame from '/core/actor/Flame.js'
@@ -6,11 +9,9 @@ import scales from '../scales.js'
 
 const pxPerMeter = scales.side
 const commanderHit = 'Komandir pogođen'
-const gunnerBurstSeconds = 2
 
 function story(kind, id, name, game = 'The Germans Advance') {
   return { id, name, art: advanceArt.default[kind], game, pxPerMeter, way: 1, block: advanceArt,
-    ...(['rifleman', 'gunner', 'backpack', 'officer'].includes(kind) && { catalogGroup: ['Vojnici', 'Nemci'] }),
     create(stage, way) {
       const sprite = new AdvanceSprite(kind)
       const { clips } = sprite.sheet.art
@@ -50,8 +51,6 @@ function story(kind, id, name, game = 'The Germans Advance') {
         update(dt) {
           this.stateTime += dt
           this.crewTime += dt
-          if (kind === 'gunner' && this.state === 'attack' && this.stateTime >= gunnerBurstSeconds)
-            this.setState('idle')
           if (tank && this.state === 'dead') {
             fire.x = smoke.x = this.x - way * sprite.worldWidth * pxPerMeter * .13
             fire.y = smoke.y = stage.groundY - sprite.height * pxPerMeter * .55
@@ -63,7 +62,7 @@ function story(kind, id, name, game = 'The Germans Advance') {
           const hit = this.state === commanderHit
           const damaged = this.health && this.health.current < this.health.maximum
           const name = hit ? 'drive' : this.state
-          const shotTime = kind === 'gunner' && name === 'attack' ? this.stateTime % sprite.sheet.seconds('attack') : this.stateTime
+          const shotTime = this.stateTime
           const pose = { name, time: shotTime, x: this.x, y: stage.groundY, scale: pxPerMeter, flip: way }
           const fall = hit && this.crewTime >= hitDuration
           const condition = tank && this.destroyed ? 'dead' : damaged ? 'damaged' : undefined
@@ -82,11 +81,27 @@ function story(kind, id, name, game = 'The Germans Advance') {
   }
 }
 
+/** A German of `kind` from the advance, a soldier like any other of his view; his bullets hit the stand-in. */
+const soldier = (art, kind, id, name, artViews) => ({ id, name, art, game: 'The Germans Advance', pxPerMeter, way: 1,
+  block: sideSoldierModule, catalogGroup: ['Vojnici', 'Nemci'],
+  ...artViews && { artViews, lookLabel: 'Pogled', looks: [
+    { id: 'bocno', name: 'Bočno', value: 'side' },
+    { id: 'spreda', name: 'Spreda', value: 'front' },
+  ] },
+  create(stage, way, view = 'side') {
+    const body = new SideSoldier({ kind, x: stage.width / 2 / stage.projection.pxPerMeter, y: kind.size.height / 2,
+      yaw: yawOf(way), targets: [stage.dummy] })
+    stage.add(body, new SideSoldierSprite(body, { art: artViews?.[view] ?? art, projection: stage.projection, camera: stage }))
+    return body
+  } })
+
+const { sideSoldiers } = sideSoldierModule
+const arts = advanceArt.default
 export const soldiers = [
-  story('rifleman', 'advance-strelac', 'Strelac'),
-  story('gunner', 'advance-mitraljezac', 'Mitraljezac'),
-  story('backpack', 'advance-strelac-ranac', 'Strelac (ranac)'),
-  story('officer', 'advance-podoficir', 'Podoficir'),
+  soldier(arts.rifleman, sideSoldiers.germanInfantry, 'advance-strelac', 'Pešadijski strelac'),
+  soldier(advanceArt.advanceGunnerViews.side, sideSoldiers.germanGunner, 'advance-mitraljezac', 'Pešadijski mitraljezac (šal)', advanceArt.advanceGunnerViews),
+  soldier(advanceArt.advanceBackpackViews.side, sideSoldiers.germanPackInfantry, 'advance-strelac-ranac', 'Pešadijski strelac (ranac)', advanceArt.advanceBackpackViews),
+  soldier(advanceArt.advanceOfficerViews.side, sideSoldiers.germanOfficer, 'advance-podoficir', 'Pešadijski podoficir', advanceArt.advanceOfficerViews),
 ]
 
 export const vehicles = [

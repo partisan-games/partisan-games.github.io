@@ -54,7 +54,7 @@ test('the 3D soldier runs to cover facing his way, crouches there, rises to fire
   body.shotsFired++
   view.update(1 / 30)
   assert.equal(view.flash.visible, true, 'his shot flashes')
-  const muzzle = view.muzzle.getWorldPosition(new THREE.Vector3())
+  const muzzle = view.anim.muzzle.getWorldPosition(new THREE.Vector3())
   assert.ok(view.flash.getWorldPosition(new THREE.Vector3()).distanceTo(muzzle) < 1e-6, 'at his muzzle')
   assert.ok(muzzle.y > 1 && muzzle.y < 1.8, `the muzzle is at his shoulders, ${muzzle.y.toFixed(2)} m up`)
   body.ceaseFire()

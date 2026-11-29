@@ -6,7 +6,7 @@ import { loadAtlas } from './helpers/atlas.js'
 const ctx = { save() {}, restore() {}, translate() {}, rotate() {}, scale() {}, drawImage() {},
   beginPath() {}, arc() {}, fill() {} }
 let Body, BodySprite, World, sideProjection, bodyImage, actorArt, damageBySource, SeaMine
-let SideSoldier, sideSoldiers, RiflemanSprite, spriteArt, GameClock
+let SideSoldier, sideSoldiers, SideSoldierSprite, spriteArt, GameClock
 let ActorAtlas, GunCarrier, gunCarrierKinds
 
 const loaded = (view, width, height) => {
@@ -25,7 +25,7 @@ before(async() => {
   ;({ actorArt, damageBySource } = await import('/core/actor/reinforcementArt.js'))
   ;({ default: SeaMine } = await import('/core/gameplay/bodies/boats/SeaMine.js'))
   ;({ default: SideSoldier, sideSoldiers } = await import('/core/gameplay/bodies/soldiers/SideSoldier.js'))
-  ;({ default: RiflemanSprite } = await import('/core/actor/soldiers/RiflemanSprite.js'))
+  ;({ default: SideSoldierSprite } = await import('/core/actor/soldiers/SideSoldierSprite.js'))
   ;({ default: spriteArt } = await import('/core/actor/spriteArt.js'))
   ;({ default: GameClock } = await import('/core/runtime/GameClock.js'))
   ;({ default: ActorAtlas } = await import('/core/actor/ActorAtlas.js'))
@@ -80,20 +80,18 @@ test('a hit is a finite view reaction, freezes at zero time, and never overrides
   const body = new SideSoldier({ kind: sideSoldiers.rifleman, x: 10, clock: new GameClock() })
   const projection = sideProjection({ pxPerMeter: 22, groundY: 300 })
   const art = Object.values(spriteArt).find(item => item.src === 'game-ready/vojnici/nemacki-strelac-sprites.webp')
-  const view = new RiflemanSprite(body, { art, projection })
+  const view = new SideSoldierSprite(body, { art, projection })
   const world = new World()
   world.add(body, view)
   t.after(() => world.end())
-  loaded(view, 1984, 1180)
-  loaded(view.hitReaction, 1984, 1180)
+  loaded(view.sheets[0], 1984, 1180)
   const collider = { ...body.size }
   const draws = []
   t.mock.method(ctx, 'drawImage', (...args) => draws.push(args))
   body.takeHit(1)
   world.update(0)
   view.render(ctx)
-  assert.equal(draws.at(-1)[0], view.hitReaction.image)
-  assert.equal(view.hitReaction.image.src, view.image.src)
+  assert.equal(draws.at(-1)[0], view.sheets[0].image)
   assert.equal(draws.at(-1)[2], 948)
   world.update(.12)
   view.render(ctx)
@@ -103,26 +101,26 @@ test('a hit is a finite view reaction, freezes at zero time, and never overrides
   assert.equal(draws.at(-1)[1], frame)
   world.update(.3)
   view.render(ctx)
-  assert.equal(draws.at(-1)[0], view.image)
+  assert.equal(draws.at(-1)[2], 240, 'back at ease')
   body.takeHit(1000)
   world.update(0)
-  assert.equal(view.renderHit(ctx), false)
+  assert.equal(view.animation.name, 'dead')
   assert.deepEqual(body.size, collider)
 })
 
 test('the skirmisher hit preserves the visible kneeling height and foot line in both directions', async t => {
-  const SkirmisherSprite = (await import('/core/actor/soldiers/SkirmisherSprite.js')).default
+  const { partisanMovement } = await import('/core/actor/actionArt.js')
   const { readFile } = await import('node:fs/promises')
   const { bounds } = JSON.parse(await readFile('assets/images/sources/partizani/ustanak-strelac-standard/generation.json', 'utf8'))
   const draws = []
   t.mock.method(ctx, 'drawImage', (...args) => draws.push(args))
   for (const yaw of [0, Math.PI]) {
     const body = new SideSoldier({ kind: sideSoldiers.skirmisher, yaw })
-    const view = new SkirmisherSprite(body, { projection: sideProjection({ pxPerMeter: 40, groundY: 300 }) })
+    const view = new SideSoldierSprite(body, { art: partisanMovement, projection: sideProjection({ pxPerMeter: 40, groundY: 300 }) })
     const world = new World()
     world.add(body, view)
     t.after(() => world.end())
-    loaded(view.movementArt, 2112, 1160)
+    loaded(view.sheets[0], 2112, 1160)
     view.render(ctx)
     const idleDraw = draws.at(-1)
     const idleHeight = (bounds['0,0'][3] - bounds['0,0'][1]) * idleDraw[8] / 224
@@ -131,7 +129,7 @@ test('the skirmisher hit preserves the visible kneeling height and foot line in 
     world.update(0)
     view.render(ctx)
     const hitDraw = draws.at(-1)
-    assert.equal(hitDraw[0], view.movementArt.image)
+    assert.equal(hitDraw[0], view.sheets[0].image)
     assert.deepEqual(hitDraw.slice(1, 5), [1060, 236, 256, 224])
     const hitHeight = (bounds['1,4'][3] - bounds['1,4'][1]) * hitDraw[8] / 224
     const hitFoot = hitDraw[6] + bounds['1,4'][3] * hitDraw[8] / 224
@@ -275,7 +273,6 @@ test('partisan roles move, actually shoot, reject unsupported work/attack, and c
 })
 
 test('the runner draws all eight padded frames at the same traveled distances in both games', async() => {
-  const { default: PartisanSprite } = await import('/core/actor/soldiers/PartisanSprite.js')
   const { clips, anchor, bounds } = actorArt['partisan-runner']
   assert.deepEqual(anchor, { x: 150, y: 200 })
   assert.deepEqual(bounds, [67, 20, 233, 200])
@@ -284,15 +281,15 @@ test('the runner draws all eight padded frames at the same traveled distances in
 
   for (const speed of [8, 3.5]) {
     const body = new SideSoldier({ kind: sideSoldiers.runner, role: 'runner', y: .9 })
-    const view = new PartisanSprite(body, { projection: sideProjection({ pxPerMeter: 40, groundY: 300 }) })
-    loaded(view.sheet, 2464, 690)
+    const view = new SideSoldierSprite(body, { art: actorArt['partisan-runner'], projection: sideProjection({ pxPerMeter: 40, groundY: 300 }) })
+    loaded(view.sheets[0], 2464, 690)
     const draws = []
     const canvas = { ...ctx, drawImage: (...args) => draws.push(args.slice(1)) }
     view.render(canvas)
     assert.deepEqual(draws.at(-1).slice(0, 4), [4, 4, 300, 222])
-    assert.deepEqual(view.sheet.sample('attack', 0), { row: 0, frame: 4 })
-    assert.deepEqual(view.sheet.sample('hit', 0), { row: 2, frame: 0 })
-    assert.deepEqual(view.sheet.sample('dead', 1), { row: 2, frame: 7 })
+    assert.deepEqual(view.sheets[0].sample('attack', 0), { row: 0, frame: 4 })
+    assert.deepEqual(view.sheets[0].sample('hit', 0), { row: 2, frame: 0 })
+    assert.deepEqual(view.sheets[0].sample('dead', 1), { row: 2, frame: 7 })
 
     body.speed = speed
     body.setState('move')
@@ -318,7 +315,6 @@ test('the runner draws all eight padded frames at the same traveled distances in
 
 test('the detailed partisan gunner shares padded poses, distance-paced steps and the real muzzle', async() => {
   const { readFile } = await import('node:fs/promises')
-  const { default: PartisanSprite } = await import('/core/actor/soldiers/PartisanSprite.js')
   const art = actorArt['partisan-lmg']
   const bytes = await readFile('assets/images/' + art.src)
   assert.equal(bytes.toString('ascii', 8, 16), 'WEBPVP8L')
@@ -329,8 +325,8 @@ test('the detailed partisan gunner shares padded poses, distance-paced steps and
   for (const yaw of [0, Math.PI]) for (const speed of [3, 1.5]) {
     const body = new SideSoldier({ kind: sideSoldiers.lmg, role: 'lmg', y: .9, yaw })
     const projection = sideProjection({ pxPerMeter: 100, groundY: 300 })
-    const view = new PartisanSprite(body, { projection })
-    loaded(view.sheet, 1184, 1320)
+    const view = new SideSoldierSprite(body, { art, projection })
+    loaded(view.sheets[0], 1184, 1320)
     const draws = []
     const paint = { ...ctx, drawImage: (...args) => draws.push(args) }
     const row = expected => {
@@ -356,7 +352,7 @@ test('the detailed partisan gunner shares padded poses, distance-paced steps and
     body.shoot()
     view.update(0)
     for (let frame = 0; frame < 4; frame++) {
-      body.sinceShot = (frame + .5) * .045
+      view.sinceShot = (frame + .5) * .045
       row(2)
       assert.equal(draws.at(-1)[1], 4 + frame * 296)
     }
@@ -386,12 +382,11 @@ test('the partisan courier retains every pose and both real muzzle origins', asy
     const clock = new GameClock()
     const body = new SideSoldier({ kind: sideSoldiers.courier, y: .83, yaw: way < 0 ? Math.PI : 0, clock, random: () => 0 })
     const projection = sideProjection({ pxPerMeter: 100, groundY: 300 })
-    const view = new RiflemanSprite(body, { art, projection })
+    const view = new SideSoldierSprite(body, { art, projection })
     const world = new World()
     world.add(body, view)
     t.after(() => world.end())
-    loaded(view, 1184, 1848)
-    loaded(view.hitReaction, 1184, 1848)
+    loaded(view.sheets[0], 1184, 1848)
     const draws = []
     const paint = { ...ctx, drawImage: (...args) => draws.push(args) }
     const row = index => {
@@ -415,12 +410,12 @@ test('the partisan courier retains every pose and both real muzzle origins', asy
       assert.equal(view.flash.visible, true)
       assert.equal(view.flash.width, projection.length(.4), 'flash size follows the same world scale as the soldier')
       const { muzzle } = art.clips[raised ? 'raisedAttack' : 'attack']
-      const expectedX = view.x + (muzzle.x - 150) * view.artScale * view.flipY
-      const expectedY = view.y + view.height / 2 + (muzzle.y - 244) * view.artScale
+      const expectedX = view.x + (muzzle.x - 150) * view.scale * view.flipY
+      const expectedY = view.y + view.height / 2 + (muzzle.y - 244) * view.scale
       assert.ok(Math.abs(view.flash.x - expectedX) < 1e-9, 'flash follows the drawn muzzle horizontally')
       assert.ok(Math.abs(view.flash.y - expectedY) < 1e-9, 'flash follows the drawn muzzle vertically')
       const from = projection.point(body.muzzle)
-      assert.deepEqual([view.flash.x, view.flash.y], [from.x, from.y])
+      assert.ok(Math.hypot(view.flash.x - from.x, view.flash.y - from.y) < 1e-9, 'the bullet leaves where the flash shows')
     }
     body.takeHit(1)
     world.update(0)
@@ -431,7 +426,7 @@ test('the partisan courier retains every pose and both real muzzle origins', asy
     assert.equal(draws.at(-1)[1], 892, 'the last bloody fallen drawing stays')
     assert.equal(view.flash.visible, false)
   }
-  const regular = new RiflemanSprite(new SideSoldier({ kind: sideSoldiers.rifleman, clock: new GameClock() }), {
+  const regular = new SideSoldierSprite(new SideSoldier({ kind: sideSoldiers.rifleman, clock: new GameClock() }), {
     art: spriteArt.rifleman, projection: sideProjection({ pxPerMeter: 100, groundY: 300 }),
   })
   assert.equal(regular.flash, undefined, 'existing embedded rifleman effects are retained')

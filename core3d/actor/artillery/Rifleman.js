@@ -1,10 +1,9 @@
 import * as THREE from 'three'
 import TwoHandedGrip from '/core3d/actor/characters/TwoHandedGrip.js'
-
-import { rifleModel } from '/core3d/actor/derived/ww2/partisanLooks.js'
+import { rifle } from '/core3d/actor/weaponModels.js'
 
 export default class Rifleman {
-  constructor(figure, fireClip, weapon = rifleModel) {
+  constructor(figure, fireClip, weapon = rifle) {
     this.mixer = new THREE.AnimationMixer(figure)
     this.fire = this.mixer.clipAction(fireClip)
     this.fire.setLoop(THREE.LoopOnce, 1)

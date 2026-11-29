@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "measuredAt": "2026-11-29T10:33:04.998834+00:00",
-  "baseRevision": "d2e87e26fc4810fa63e09a354e6dd1d7898a4c35",
+  "measuredAt": "2026-11-29T15:15:38.275892+00:00",
+  "baseRevision": "54d01d872a15c116297cb88031e7360a7d7a402b",
   "scope": "Art linked by docs/ART.md, including shared variants; not all unused library art or a runtime/visual acceptance test.",
   "interpretation": "imageFrames counts file-container frames. A PNG atlas normally has one; named sprite clips require metadata and a runtime mapping. hashes detect exact input changes, not art quality.",
   "images": [
@@ -226,6 +226,16 @@
       "distinctImageFrames": 1
     },
     {
+      "asset": "assets/images/game-ready/efekti/padobran-sleganje.webp",
+      "sha256": "910a4306bbfd5239f14466b2a7ac53cb3edc3edd64def5f7b8a7bf240d12e2f9",
+      "kind": "WEBP",
+      "width": 1696,
+      "height": 264,
+      "imageFrames": 1,
+      "hasTransparentPixelsInFirstFrame": true,
+      "distinctImageFrames": 1
+    },
+    {
       "asset": "assets/images/game-ready/efekti/plamen-pucnja-sprites.webp",
       "sha256": "dfa9a28a030e560c8ad46b1c3b267bd75cf5d5e311782224ac830c572856969c",
       "kind": "WEBP",
@@ -316,6 +326,16 @@
       "distinctImageFrames": 1
     },
     {
+      "asset": "assets/images/game-ready/vojnici/advance-backpack-spreda.webp",
+      "sha256": "e483988f95f369c2a882d1da5fc90ffc727c99bd598554d0e3160f05cecde805",
+      "kind": "WEBP",
+      "width": 1184,
+      "height": 928,
+      "imageFrames": 1,
+      "hasTransparentPixelsInFirstFrame": true,
+      "distinctImageFrames": 1
+    },
+    {
       "asset": "assets/images/game-ready/vojnici/advance-backpack.webp",
       "sha256": "ca97fda022b10506f950e1c5716e8fcdebe3ac766b83d5bf9d60b829797f6660",
       "kind": "WEBP",
@@ -336,11 +356,31 @@
       "distinctImageFrames": 1
     },
     {
+      "asset": "assets/images/game-ready/vojnici/advance-gunner-spreda.webp",
+      "sha256": "516584d55310774907d0057b875932e9ac30bc600a8dcf2b3c4425d80e864e04",
+      "kind": "WEBP",
+      "width": 1184,
+      "height": 928,
+      "imageFrames": 1,
+      "hasTransparentPixelsInFirstFrame": true,
+      "distinctImageFrames": 1
+    },
+    {
       "asset": "assets/images/game-ready/vojnici/advance-gunner.webp",
       "sha256": "d8ff1ffc4bb77538a632cba9743d65bd05b36c562125635c23498365e37b6092",
       "kind": "WEBP",
       "width": 3168,
       "height": 660,
+      "imageFrames": 1,
+      "hasTransparentPixelsInFirstFrame": true,
+      "distinctImageFrames": 1
+    },
+    {
+      "asset": "assets/images/game-ready/vojnici/advance-officer-spreda.webp",
+      "sha256": "a84fa0152fa158d7fca99698f7ca8bbd0e21c3f671047edd85eb9fc39dc8d317",
+      "kind": "WEBP",
+      "width": 1184,
+      "height": 928,
       "imageFrames": 1,
       "hasTransparentPixelsInFirstFrame": true,
       "distinctImageFrames": 1
@@ -377,7 +417,7 @@
     },
     {
       "asset": "assets/images/game-ready/vojnici/bombas-original-dorada.webp",
-      "sha256": "a0ec6dbfea85fc995f3fa98eb681ba5e44396bfdf3ec45582095e7c8fe0de3f4",
+      "sha256": "23fd9bf02c5c509f8bc8ac060ecd84e174ed7333141cb32753dd6790fd056a63",
       "kind": "WEBP",
       "width": 2112,
       "height": 792,
@@ -446,6 +486,16 @@
       "distinctImageFrames": 1
     },
     {
+      "asset": "assets/images/game-ready/vojnici/drvar-padobranac-doskok.webp",
+      "sha256": "b702df8e5ef45184f4db9a8fe3c89a050a305101fe31079453afdc51ad5b3ccd",
+      "kind": "WEBP",
+      "width": 1856,
+      "height": 432,
+      "imageFrames": 1,
+      "hasTransparentPixelsInFirstFrame": true,
+      "distinctImageFrames": 1
+    },
+    {
       "asset": "assets/images/game-ready/vojnici/drvar-padobranac.webp",
       "sha256": "703660023eac5635a2d74f51ca81f81b44b5d0bded6e4d5a089080990071016f",
       "kind": "WEBP",
@@ -496,6 +546,16 @@
       "distinctImageFrames": 1
     },
     {
+      "asset": "assets/images/game-ready/vojnici/nemac-u-rovu-bocno.webp",
+      "sha256": "b14cac1e6ec722d0dce5083beecf516b8fd7aae2695462a4f7c0a87b053f2d05",
+      "kind": "WEBP",
+      "width": 1184,
+      "height": 928,
+      "imageFrames": 1,
+      "hasTransparentPixelsInFirstFrame": true,
+      "distinctImageFrames": 1
+    },
+    {
       "asset": "assets/images/game-ready/vojnici/nemac-u-rovu.webp",
       "sha256": "ed9b453080fe3dc509b69aedde66e67cd2ad02ad8086019e328e8bdb75a4c579",
       "kind": "WEBP",
@@ -516,6 +576,16 @@
       "distinctImageFrames": 1
     },
     {
+      "asset": "assets/images/game-ready/vojnici/nemacki-vojnik-bocno.webp",
+      "sha256": "cddf3c4cf7f4c9dd0d618c0aa9da6826c4bc99c12b0bf5e77ba5999580cfeebc",
+      "kind": "WEBP",
+      "width": 1184,
+      "height": 928,
+      "imageFrames": 1,
+      "hasTransparentPixelsInFirstFrame": true,
+      "distinctImageFrames": 1
+    },
+    {
       "asset": "assets/images/game-ready/vojnici/nemacki-vojnik-spreda.webp",
       "sha256": "423cffb03397cbc8867c9e5467ea60d3b040058e4e366b8c678c1a13d77c0e16",
       "kind": "WEBP",
@@ -526,11 +596,31 @@
       "distinctImageFrames": 1
     },
     {
+      "asset": "assets/images/game-ready/vojnici/otpisani-automatar-bocno.webp",
+      "sha256": "2605e58e2b8347ca726b6e6d093535889126811408af3379d9b04b082034411b",
+      "kind": "WEBP",
+      "width": 1312,
+      "height": 1120,
+      "imageFrames": 1,
+      "hasTransparentPixelsInFirstFrame": true,
+      "distinctImageFrames": 1
+    },
+    {
       "asset": "assets/images/game-ready/vojnici/otpisani-machine-gunner-pixel-sprites.webp",
       "sha256": "833c2e2031698ed963c04ca8f19af4d0a19e121e7d8f076a24402c6e4823424f",
       "kind": "WEBP",
       "width": 1184,
       "height": 1584,
+      "imageFrames": 1,
+      "hasTransparentPixelsInFirstFrame": true,
+      "distinctImageFrames": 1
+    },
+    {
+      "asset": "assets/images/game-ready/vojnici/otpisani-mitraljezac-bocno.webp",
+      "sha256": "e97b6b46e770f1c0625984e779e7058de8bcbec0f01451d284e251752fff73d2",
+      "kind": "WEBP",
+      "width": 1312,
+      "height": 1056,
       "imageFrames": 1,
       "hasTransparentPixelsInFirstFrame": true,
       "distinctImageFrames": 1
@@ -551,6 +641,16 @@
       "kind": "WEBP",
       "width": 2080,
       "height": 3120,
+      "imageFrames": 1,
+      "hasTransparentPixelsInFirstFrame": true,
+      "distinctImageFrames": 1
+    },
+    {
+      "asset": "assets/images/game-ready/vojnici/otpisani-strazar-bocno.webp",
+      "sha256": "ba007fafad9e203bf96f3ec3e79896ffe8ee40cd99b8efbdd67fcdc866d3dc16",
+      "kind": "WEBP",
+      "width": 1184,
+      "height": 928,
       "imageFrames": 1,
       "hasTransparentPixelsInFirstFrame": true,
       "distinctImageFrames": 1
@@ -878,6 +978,10 @@
       "sha256": "083d5f6ae6d2731fdd1b732507c8069229b08a5762970b91b490e232d6e4aaed"
     },
     {
+      "path": "assets/images/game-ready/efekti/padobran-sleganje.webp",
+      "sha256": "910a4306bbfd5239f14466b2a7ac53cb3edc3edd64def5f7b8a7bf240d12e2f9"
+    },
+    {
       "path": "assets/images/game-ready/efekti/plamen-pucnja-sprites.webp",
       "sha256": "dfa9a28a030e560c8ad46b1c3b267bd75cf5d5e311782224ac830c572856969c"
     },
@@ -914,6 +1018,10 @@
       "sha256": "293316daea62e84f1242b11f0d1a50ea2b1ec5e787d767ecad3a584d33727a06"
     },
     {
+      "path": "assets/images/game-ready/vojnici/advance-backpack-spreda.webp",
+      "sha256": "e483988f95f369c2a882d1da5fc90ffc727c99bd598554d0e3160f05cecde805"
+    },
+    {
       "path": "assets/images/game-ready/vojnici/advance-backpack.webp",
       "sha256": "ca97fda022b10506f950e1c5716e8fcdebe3ac766b83d5bf9d60b829797f6660"
     },
@@ -922,8 +1030,16 @@
       "sha256": "58189ddf665e094d057234c0b86062cdf8f600f97a2c387b9afe50b98b455593"
     },
     {
+      "path": "assets/images/game-ready/vojnici/advance-gunner-spreda.webp",
+      "sha256": "516584d55310774907d0057b875932e9ac30bc600a8dcf2b3c4425d80e864e04"
+    },
+    {
       "path": "assets/images/game-ready/vojnici/advance-gunner.webp",
       "sha256": "d8ff1ffc4bb77538a632cba9743d65bd05b36c562125635c23498365e37b6092"
+    },
+    {
+      "path": "assets/images/game-ready/vojnici/advance-officer-spreda.webp",
+      "sha256": "a84fa0152fa158d7fca99698f7ca8bbd0e21c3f671047edd85eb9fc39dc8d317"
     },
     {
       "path": "assets/images/game-ready/vojnici/advance-officer.webp",
@@ -939,7 +1055,7 @@
     },
     {
       "path": "assets/images/game-ready/vojnici/bombas-original-dorada.webp",
-      "sha256": "a0ec6dbfea85fc995f3fa98eb681ba5e44396bfdf3ec45582095e7c8fe0de3f4"
+      "sha256": "23fd9bf02c5c509f8bc8ac060ecd84e174ed7333141cb32753dd6790fd056a63"
     },
     {
       "path": "assets/images/game-ready/vojnici/bombas-sprites.webp",
@@ -966,6 +1082,10 @@
       "sha256": "0be07d82360a2439240236fc88fd25dba0ac491cb8e851c4afde489dd55aa35a"
     },
     {
+      "path": "assets/images/game-ready/vojnici/drvar-padobranac-doskok.webp",
+      "sha256": "b702df8e5ef45184f4db9a8fe3c89a050a305101fe31079453afdc51ad5b3ccd"
+    },
+    {
       "path": "assets/images/game-ready/vojnici/drvar-padobranac.webp",
       "sha256": "703660023eac5635a2d74f51ca81f81b44b5d0bded6e4d5a089080990071016f"
     },
@@ -986,6 +1106,10 @@
       "sha256": "0a834f418b93caac9edbc3688ac1c1f602313f77541550f0e6946b1ab56825b9"
     },
     {
+      "path": "assets/images/game-ready/vojnici/nemac-u-rovu-bocno.webp",
+      "sha256": "b14cac1e6ec722d0dce5083beecf516b8fd7aae2695462a4f7c0a87b053f2d05"
+    },
+    {
       "path": "assets/images/game-ready/vojnici/nemac-u-rovu.webp",
       "sha256": "ed9b453080fe3dc509b69aedde66e67cd2ad02ad8086019e328e8bdb75a4c579"
     },
@@ -994,12 +1118,24 @@
       "sha256": "79d965b0c826e25b45478152c6b0d3d31b5701c97528f285c70d76bed904a1df"
     },
     {
+      "path": "assets/images/game-ready/vojnici/nemacki-vojnik-bocno.webp",
+      "sha256": "cddf3c4cf7f4c9dd0d618c0aa9da6826c4bc99c12b0bf5e77ba5999580cfeebc"
+    },
+    {
       "path": "assets/images/game-ready/vojnici/nemacki-vojnik-spreda.webp",
       "sha256": "423cffb03397cbc8867c9e5467ea60d3b040058e4e366b8c678c1a13d77c0e16"
     },
     {
+      "path": "assets/images/game-ready/vojnici/otpisani-automatar-bocno.webp",
+      "sha256": "2605e58e2b8347ca726b6e6d093535889126811408af3379d9b04b082034411b"
+    },
+    {
       "path": "assets/images/game-ready/vojnici/otpisani-machine-gunner-pixel-sprites.webp",
       "sha256": "833c2e2031698ed963c04ca8f19af4d0a19e121e7d8f076a24402c6e4823424f"
+    },
+    {
+      "path": "assets/images/game-ready/vojnici/otpisani-mitraljezac-bocno.webp",
+      "sha256": "e97b6b46e770f1c0625984e779e7058de8bcbec0f01451d284e251752fff73d2"
     },
     {
       "path": "assets/images/game-ready/vojnici/otpisani-rifleman-pixel-sprites.webp",
@@ -1008,6 +1144,10 @@
     {
       "path": "assets/images/game-ready/vojnici/otpisani-sentry-pixel-sprites.webp",
       "sha256": "f3ef13e29ed474cc0f856cbeaf49efefd43f2d9cc415f08cf0a110b31ce46324"
+    },
+    {
+      "path": "assets/images/game-ready/vojnici/otpisani-strazar-bocno.webp",
+      "sha256": "ba007fafad9e203bf96f3ec3e79896ffe8ee40cd99b8efbdd67fcdc866d3dc16"
     },
     {
       "path": "assets/images/game-ready/vojnici/otpisani-submachine-gunner-pixel-sprites.webp",
@@ -1114,8 +1254,40 @@
       "sha256": "ab8200f88c3a2fc241ac7817479ec3640cc789b98382f59f146dfb0de08ac95b"
     },
     {
+      "path": "assets/images/sources/efekti/padobran-sleganje/doskok-istrazivanje.md",
+      "sha256": "55d71bcf57f3b595962db3aa90da73dff0e644706ad6c0dcededf53048d3884e"
+    },
+    {
+      "path": "assets/images/sources/efekti/padobran-sleganje/generation.json",
+      "sha256": "0da9d757d9786f607f28ee0e471812410e2203dee161a2d84837846a39f5936c"
+    },
+    {
+      "path": "assets/images/sources/nemci/advance-backpack-front/generation.json",
+      "sha256": "33f2127e99931d51d79d692e383d51cb60a48582f7cbaf551a7ef7c81f4c1bac"
+    },
+    {
+      "path": "assets/images/sources/nemci/advance-backpack-front/prepare.py",
+      "sha256": "f0b1c043241f9698cdca86b8defeaa0accb9c1c708cda81a93eebac9d9b5e65f"
+    },
+    {
+      "path": "assets/images/sources/nemci/advance-gunner-front/generation.json",
+      "sha256": "2bfaaf286c1bad6bc3e2e5563d5e668de3e0c584d03da7314389a33d4322d1d9"
+    },
+    {
+      "path": "assets/images/sources/nemci/advance-gunner-front/prepare.py",
+      "sha256": "54aeddf601650f8da915bff5f3e00cea0cd4b85de8e3d482800852c9988601eb"
+    },
+    {
       "path": "assets/images/sources/nemci/advance-mitraljezac/generation.json",
       "sha256": "35b230ccc83c8c56323bd2052768aa68afd06bea27e7fe69bb5b09fb6673ac08"
+    },
+    {
+      "path": "assets/images/sources/nemci/advance-officer-front/generation.json",
+      "sha256": "2877c0954848ff96018c47fab3c40662474c7344e56e6a5e3c274c2f9aa3aa61"
+    },
+    {
+      "path": "assets/images/sources/nemci/advance-officer-front/prepare.py",
+      "sha256": "7b20039c21bdc1d42e3782801aa61ffa1c663906b5b8b3c85518f7aa02fc79d6"
     },
     {
       "path": "assets/images/sources/nemci/advance-podoficir/generation.json",
@@ -1136,6 +1308,14 @@
     {
       "path": "assets/images/sources/nemci/advance-strelac-ranac/generation.json",
       "sha256": "1deba4613d6366cc32b3c830e7d1b8f3341aee1c10c25b68fa0485ba993694a1"
+    },
+    {
+      "path": "assets/images/sources/nemci/drvar-rifleman-side/generation.json",
+      "sha256": "a42a2fe17798e329706012020061cac0cbfa5427b941005ea14c3494b701103a"
+    },
+    {
+      "path": "assets/images/sources/nemci/drvar-rifleman-side/prepare.py",
+      "sha256": "522c95a4dbfc472e6b0f1142a480cc21ff41cb8ee6f51c9069dd05d235389433"
     },
     {
       "path": "assets/images/sources/nemci/franjo-kluz-strelac/generation.json",
@@ -1170,12 +1350,48 @@
       "sha256": "d715d9e704a7b1e851650faa4cb37a59c8dad9f1232eb2c09d890ffe66f5cc01"
     },
     {
+      "path": "assets/images/sources/nemci/padobranac-doskok/generation.json",
+      "sha256": "331cb7f577786618ecd1fb74f2c0695dddceceedff44c92811a58cb4f2cc5d46"
+    },
+    {
       "path": "assets/images/sources/nemci/padobranci/generation.json",
       "sha256": "8e1fcb2f9436df87f39f5ba89dd51cdd63fdc4f0abdf1e38202f95ec39305163"
     },
     {
       "path": "assets/images/sources/nemci/panzer-commander/source.json",
       "sha256": "9ef3dc80f900a65781d57c6818578253f35c3414e5d2656bf377f892c60b0f28"
+    },
+    {
+      "path": "assets/images/sources/nemci/street-covered-gunner-side/generation.json",
+      "sha256": "0641f928e8650fb3fe8627685ed5796991f36fec639e68872d9360f3ad08e58f"
+    },
+    {
+      "path": "assets/images/sources/nemci/street-covered-gunner-side/prepare.py",
+      "sha256": "e7a68400b8864f537b3fd858b12d7a595291dc19b112cacb5700098091167d66"
+    },
+    {
+      "path": "assets/images/sources/nemci/street-sentry-side/generation.json",
+      "sha256": "7049b66afd5027b3de858a8e5c648566c3ed6e6f31b3aa612aed561d3d679493"
+    },
+    {
+      "path": "assets/images/sources/nemci/street-sentry-side/prepare.py",
+      "sha256": "1091bf7f67e7da534a0e953a5a34004bb920ad4319f6186bca425af410bb640c"
+    },
+    {
+      "path": "assets/images/sources/nemci/street-submachine-side/generation.json",
+      "sha256": "6762365871c703854a9168fd2df75f8161f3272cab26208f615b93c3e0a5b565"
+    },
+    {
+      "path": "assets/images/sources/nemci/street-submachine-side/prepare.py",
+      "sha256": "1091bf7f67e7da534a0e953a5a34004bb920ad4319f6186bca425af410bb640c"
+    },
+    {
+      "path": "assets/images/sources/nemci/trench-rifleman-side/generation.json",
+      "sha256": "897cabd1c1cb6a1446a784b7ec3484161d7e845be4dc6d323891f113caf11d7e"
+    },
+    {
+      "path": "assets/images/sources/nemci/trench-rifleman-side/prepare.py",
+      "sha256": "1091bf7f67e7da534a0e953a5a34004bb920ad4319f6186bca425af410bb640c"
     },
     {
       "path": "assets/images/sources/nemci/uniform-audit-2026-11-29/3d-uniform-comparison.jpg",
@@ -1187,7 +1403,7 @@
     },
     {
       "path": "assets/images/sources/partizani/bombas-original-animacije/generation.json",
-      "sha256": "e2257fe76375d993443ec10b4377e1722c176c09dc0a55899a2c1312dd4b58b8"
+      "sha256": "965d1a6de06ce875b36f9a8a10cd94cc5bb3faee452066598aa4ec2e9681d252"
     },
     {
       "path": "assets/images/sources/partizani/bombas-standard/generation.json",
@@ -1411,11 +1627,11 @@
     },
     {
       "path": "catalog/stories/partisans.js",
-      "sha256": "43a6f5a1303d7d61c5d142cede890500e87f087d5c982f01ce4ca2a2570132e0"
+      "sha256": "6a5bb74eb394f24bbe3fcc4b5142ecfd3b16e6ec1a58a58a4b8cf0ccce79142a"
     },
     {
       "path": "core/actor/actionArt.js",
-      "sha256": "03c628f29a53de17ba3ad74bacbb5d1f04e3201b0d45c7d7220eb7357548be9b"
+      "sha256": "26df2b95067b1e4f491f34e12571c33cb3b3af7aef52c954b73f301be22ff733"
     },
     {
       "path": "core/actor/AdvanceSprite.js",
@@ -1427,19 +1643,23 @@
     },
     {
       "path": "core/actor/soldiers/cetnikArt.js",
-      "sha256": "a108a5d6d501f914ab805825ede7ba753df540b91a690c81e9a683ad6910a57d"
+      "sha256": "8dafb4e0ca4d7c0857c4a3ce50f0995783393a16f93696391c2c6bd88e8b7dbd"
     },
     {
       "path": "core/actor/soldiers/FrontSoldierSprite.js",
-      "sha256": "0160037edb336bd3fbc673c4f38a5b5f83eec90efdfea5881a0f1322f14fd0c7"
+      "sha256": "1bc0323d96ba84e22dfb727b715c7b5001adca14142ee93d68391fe3c13eaaa9"
     },
     {
       "path": "core/actor/soldiers/frontStandingArt.js",
-      "sha256": "9aa995fe5cdba6b2351bd4f63081a5f25776cc841f0de32aee788018a6f41ea1"
+      "sha256": "0a023f3913b8ef0b109bf4f17ce0bb18fc39bc0754f6bfbfe308fe4d47d278b2"
     },
     {
-      "path": "core/actor/soldiers/GrenadierSprite.js",
-      "sha256": "409f41cb4bf55c431ad4108d1d756e3bd8d8da2b3fe29b2086aed69a0e9620d9"
+      "path": "core/actor/soldiers/grenadierArt.js",
+      "sha256": "b696df1611b5d0e95ab6e06558f0feb62143c767e5a387afca50eefe9b54286e"
+    },
+    {
+      "path": "core/actor/uniforms.js",
+      "sha256": "20c714dd11657de11db0af0054734c78b3f2c20fae044ea6278931c98cb9dc5a"
     },
     {
       "path": "core/gameplay/frontEnemyKinds.js",
@@ -1498,6 +1718,10 @@
       "sha256": "9d79506241bbae8c69ec0339b1da049da07f6ead88190bb86c409391ee6aa0fa"
     },
     {
+      "path": "core3d/actor/soldiers/ParachutistSprite.js",
+      "sha256": "395e304912bc2a3ad915006f389888c8c6687cfb6083b5a20e9e72c934855736"
+    },
+    {
       "path": "core3d/assets/optimizeGeometry.js",
       "sha256": "9e87782f9e1073444da8242ba9edbba86055bef30ecf3038b908fa5b599b308f"
     },
@@ -1507,7 +1731,7 @@
     },
     {
       "path": "docs/ART.md",
-      "sha256": "85ad28ce7f989a700dc731faebc8620c29e8e8d72ccfccfe4f09ade3d4bf7b0b"
+      "sha256": "9a61109cd901cb8d7f79e83b2243602e9735d8f5d3984fa0690baa79b140760f"
     },
     {
       "path": "docs/ISTORIJA.md",
@@ -1515,7 +1739,7 @@
     },
     {
       "path": "docs/KATALOG.md",
-      "sha256": "8c768900efdb426b9d12e02c76c018404390c1ee5225ce08c73ed5483098bc79"
+      "sha256": "702f24f01e08af46de562ea0d9a13447ef32a690a4e459494c69b3f3f14b7334"
     },
     {
       "path": "docs/KONTEKST.md",
@@ -1523,7 +1747,7 @@
     },
     {
       "path": "docs/PLAN.md",
-      "sha256": "75aee027fc364eb66114210e2cfe57c3ab8774aaf555a4339f3ab1e13f8f13dd"
+      "sha256": "6f3e1f728ebdf6b13d56fba2573cdf26e9959e6d31020b81f53ff9e31ec58417"
     },
     {
       "path": "docs/references/ww2-yu/cetnicke-uniforme/README.md",
@@ -1543,11 +1767,11 @@
     },
     {
       "path": "docs/STATISTIKE.md",
-      "sha256": "42ba33d09719541f6746537fac0440c7d4e223e46f33840c932736ca16facb96"
+      "sha256": "29155c6710f7ee6f4edcfa252832434ce277a374642222cce51c32f4ebb7ed10"
     },
     {
       "path": "docs/TESTING.md",
-      "sha256": "aba34c5f59cbd4a980b688bda8da14966399eb74ac8daf5f747f5b436f7fc5cb"
+      "sha256": "21d74b85f70820ed25a98901d2e830e1eedcd01584098a28c375eaaeb36d3d1e"
     },
     {
       "path": "docs/UNIFORME.md",
@@ -1559,7 +1783,7 @@
     },
     {
       "path": "pages/catalog.html",
-      "sha256": "2903178c87a7d75e03805400e74ebf795ad065e9451f854adde771eee8e560b3"
+      "sha256": "74e7b4269f6e0a439675ebdc0514e9a7726f59469121586029c6d51f8c5ac9dc"
     },
     {
       "path": "scenes/bitka/PromoLogo.js",
@@ -1574,8 +1798,12 @@
       "sha256": "f52c29211144d3835d4582cab8ed1a17aeeb21f112b23723622fa4ae89eb8fe6"
     },
     {
+      "path": "scenes/drvar/landing.js",
+      "sha256": "ec253af9727fb342ed1ee8d15785ae24405ca2ba938d50724b490e914092e1c7"
+    },
+    {
       "path": "scenes/drvar/Main.js",
-      "sha256": "54c18085f0e3e6b79ecd3ba83ee62c4b728a1714c057148cf11a6ab1999757f9"
+      "sha256": "62fe7edb28a9fe938843048a565117ec3d5f3217c5f23ac44105be7415a47def"
     },
     {
       "path": "scenes/drvar/scenery.js",
@@ -1639,7 +1867,7 @@
     },
     {
       "path": "tests/unit/catalogResources.test.js",
-      "sha256": "29aff788f917ba054a3eb6a725ffdac9878f8cfb6f0708179347ab7f7ec24216"
+      "sha256": "0ef1526f9b90a03fb02ea0172e2540cd203627a1bbe12f3e700ed1f3b5680787"
     }
   ]
 }

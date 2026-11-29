@@ -111,3 +111,27 @@ Neidentifikovani obojeni lovci koriste mere Bf 109 kao projektnu zamenu; crtež 
 | Poljski top 75 mm | Battle for Jablanica | 75 mm | — | — | — | 2 |
 
 Model poljskog topa iz Jablanice nije prepoznat, pa za njega nema izvora.
+
+## Pešadijsko naoružanje
+
+Stvarni podaci oružja pešaka su u [weaponStatistics](../core/gameplay/weaponStatistics.js) ([OR-01](PLAN.md#or-01)). Naziv, tip, kalibar i broj metaka preneti su kako piše u [Oružju NOB](references/ww2-yu/oruzje-nob/README.md), prioritetnom izvoru; brzina paljbe, brzina zrna i efikasan domet su iz infoboksa engleske Vikipedije (prikupljeno 2026-11-29). Brzina paljbe je ciklična, a praktična samo gde je infoboks navodi; crta znači da infoboks polje nema.
+
+| Model (Wikipedia) | Kalibar | Metaka | Brzina paljbe u minuti | Brzina zrna m/s | Efikasan domet |
+|---|---|---|---|---|---|
+| Karabiner 98 ([Karabiner 98k](https://en.wikipedia.org/wiki/Karabiner_98k)) | 7,92x57 | 5 | — | 760 | 500 m |
+| Mauser M24 ([FN Model 24 and Model 30](https://en.wikipedia.org/wiki/FN_Model_24_and_Model_30)) | 8x57 IS | 5 | — | 760 | 500 m |
+| Berthier ([Berthier rifle](https://en.wikipedia.org/wiki/Berthier_rifle)) | 8x50R | 3/5 | — | 701 | — |
+| Carcano M1891 ([Carcano](https://en.wikipedia.org/wiki/Carcano)) | 6,5x52 | 6 | — | 730 | — |
+| Luger Parabellum P-08 ([Luger pistol](https://en.wikipedia.org/wiki/Luger_pistol)) | 9x19 | 8 | 116 | 350–400 | 50 m |
+| MP 40 ([MP 40](https://en.wikipedia.org/wiki/MP_40)) | 9x19 | 32 | 500–550 | 400 | 100–200 m |
+| Beretta MAB 38 ([Beretta Model 38](https://en.wikipedia.org/wiki/Beretta_Model_38)) | 9x19 | 30/40 | 600 | 420 | 200 m |
+| Sten Mk.II ([Sten](https://en.wikipedia.org/wiki/Sten)) | 9x19 | 32 | 500–600 | 365 | 60 m |
+| Thompson M1928A1 ([Thompson submachine gun](https://en.wikipedia.org/wiki/Thompson_submachine_gun)) | .45 ACP | 20/30/50 | 600–725 | 285 | 150 m |
+| PPSh-41 ([PPSh-41](https://en.wikipedia.org/wiki/PPSh-41)) | 7,62x25 | 35/71 | 1250 | 488 | 150–200 m |
+| ZB vz.26 ([ZB vz. 26](https://en.wikipedia.org/wiki/ZB_vz._26)) | 8x57 IS | 20 | 500 | 764 | 1000 m |
+| Breda Modello 30 ([Breda 30](https://en.wikipedia.org/wiki/Breda_30)) | 6,5x52 | 20 | 500, praktična 150 | 620 | 1000 m |
+| MG-34 ([MG 34](https://en.wikipedia.org/wiki/MG_34)) | 7,92x57 | 50/75/250 | 800–900, praktična 150 | 765 | — |
+| MG-42 ([MG 42](https://en.wikipedia.org/wiki/MG_42)) | 7,92x57 | 50/250 | 1200, praktična 153 | 740 | — |
+| Flammenwerfer 35 ([Flammenwerfer 35](https://en.wikipedia.org/wiki/Flammenwerfer_35)) | — | — | — | — | 25 m |
+
+Berthier nije u Oružju NOB, pa su kalibar i broj metaka sa Vikipedije; Lugerova brzina zrna u kodu je donja granica (350). Vikipedija nema stranicu jugoslovenske puške M24, pa su brzina zrna i domet sa stranice porodice FN 24/30, čiji infoboks prikazuje jugoslovensku pušku M1924. Za puške sa obrtnim zatvaračem infoboksi nemaju brzinu paljbe. Za MG-34 i MG-42 infoboks u polju dometa navodi opseg nišana (200–2000 m), ne efikasan domet, pa domet nije prenet.

@@ -64,7 +64,7 @@ function bakeRun(figure, outfit, textures) {
   const mesh = clone(source)
   mesh.rotation.y = -Math.PI / 2
   const anim = new Animator({ mesh, animations: source.userData.animations, animDict: { run: figure.animDict.run },
-    twoHandedWeapon: loadedModel(figure.twoHandedWeapon) })
+    twoHandedWeapon: figure.twoHandedWeapon })
   const parts = [], sharedMaterials = new Set()
   mesh.traverse(part => {
     if (!part.isMesh) return

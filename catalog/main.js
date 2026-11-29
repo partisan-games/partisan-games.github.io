@@ -2,7 +2,10 @@ import { createCatalog, dimensionOf, findStory, soldierPreviewScale } from './ca
 import Stage2D from './Stage2D.js'
 import { attackControls } from './attackControls.js'
 import barrelControls from './barrelControls.js'
-import { blockStats } from './blockStats.js'
+import { blockStats, number } from './blockStats.js'
+import { lookOwners, uniformRows } from './uniformStats.js'
+import { infoSection } from './infoSection.js'
+import { weaponStatistics } from '/core/gameplay/weaponStatistics.js'
 import keepStocked from './keepStocked.js'
 import kinds from './stories/index.js'
 
@@ -24,7 +27,7 @@ let way = 1
 let asked = 0
 
 /** Makes the story in the address anew; another story than the one shown starts facing its own way. */
-async function show() {
+async function show({ restart = false } = {}) {
   const turn = ++asked
   const previous = shown
   const { kind, story, look, weapon } = find(location.hash.slice(1))
@@ -32,7 +35,7 @@ async function show() {
   if (location.hash.slice(1) !== address) history.replaceState(null, '', '#' + address)
   // a look of another block is another actor, made anew
   const sameBlock = (previous?.look?.block ?? story.block) === (look?.block ?? story.block)
-  if (previous?.story === story && previous.look !== look && previous.weapon === weapon && sameBlock && previous.stage.setLook) {
+  if (!restart && previous?.story === story && previous.look !== look && previous.weapon === weapon && sameBlock && previous.stage.setLook) {
     previous.stage.setLook(look?.value)
     previous.look = look
     drawPanel()
@@ -40,7 +43,7 @@ async function show() {
   }
   shown = null
   // the same story made anew, for another look or weapon, keeps the view it had, so the actor does not jump
-  const view = previous?.story === story ? previous.stage.view : null
+  const view = !restart && previous?.story === story ? previous.stage.view : null
   previous?.stage.end()
   if (story !== previous?.story) way = story.way ?? 1
   catalog.select(kind, story)
@@ -91,7 +94,7 @@ const canBeHit = block => Boolean(block.health?.maximum && block.takeHit)
 const hitButton = block => canBeHit(block) ? '<button data-hit>hit</button>' : ''
 /** A bar of the health a block has left. */
 const healthBar = ({ health }) => /* html */`
-  <label class="catalog-health">Zdravlje <progress data-health max="${health.maximum}" value="${health.current}"></progress></label>`
+  <label class="catalog-health">Zdravlje: ${number(health.maximum, 1)} <progress data-health max="${health.maximum}" value="${health.current}"></progress></label>`
 
 /** One button for each of a character's actions, which it does once; they stand among its states (owner, 2026-11-29). */
 const actButtons = names => names.map(name => `<button data-act="${name}">${name}</button>`).join('')
@@ -149,8 +152,15 @@ function drawPanel() {
       </fieldset>` : ''}
     <button data-follow aria-pressed="${Boolean(stage.followed)}">Prati kamerom</button>
     ${canBeHit(block) ? healthBar(block) : ''}
-    ${blockStats(block)}
+    ${infoSection([...blockStats(block, shownFirearm(story, look, weapon)), ...uniformRows(story, look)])}
   `
+}
+
+/** The real values of the gun the shown look carries: the chosen weapon's, none bare hands, or its look's or story's. */
+function shownFirearm(story, look, weapon) {
+  const key = weapon ? weapon.firearm
+    : lookOwners(story, look).map(owner => owner.firearm ?? owner.weapon?.firearm).find(Boolean)
+  return weaponStatistics[key]
 }
 
 /** Aims `block` at the point of its `shot`, ahead of it the way it faces. */
@@ -164,7 +174,7 @@ panel.addEventListener('click', event => {
   if (!button || !shown) return
   if ('again' in button.dataset) {
     way = shown.story.way ?? 1
-    return show()
+    return show({ restart: true })
   }
   const { block, stage } = shown
   if ('hit' in button.dataset) return block.takeHit(block.health.maximum * hitShare)

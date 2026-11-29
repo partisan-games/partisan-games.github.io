@@ -27,7 +27,7 @@ export default class FrontSoldierSprite extends BodySprite {
     this.children.push(this.clip)
     this.flash = new Image()
     this.flash.src = assets.images + 'pucanje.png'
-    this.shotSound = new Sound(art.sound, { loop: Boolean(art.soundLoops), profile: 'rifle',
+    this.shotSound = new Sound(art.sound, { loop: Boolean(art.soundLoops), profile: 'rifle', volume: art.soundVolume ?? 1,
       spatial: { getPosition: () => this.position } })
     this.sounds.push(this.shotSound)
     this.shotsSeen = body.shotsFired
@@ -67,8 +67,10 @@ export default class FrontSoldierSprite extends BodySprite {
     this.hitsSeen = body.hitsTaken
   }
 
-  /** The steps across the way he goes, or faces before he sets off. */
+  /** The steps across the way he goes, or faces before he sets off; one drawn coming on serves both ways. */
   get walkName() {
+    const { clips } = this.art
+    if (!clips.walkLeft) return clips.walk ? 'walk' : 'run'
     return (this.body.vx || this.body.forward) < 0 ? 'walkLeft' : 'walkRight'
   }
 

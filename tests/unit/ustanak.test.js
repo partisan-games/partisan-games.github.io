@@ -389,14 +389,15 @@ test('the uprising duels with mortars, each with its own crew drawn', async t =>
 })
 
 test('each side has its skirmisher kneeling and firing toward the other, the Italian in his own uniform', async t => {
-  const { default: SkirmisherSprite } = await import('/core/actor/soldiers/SkirmisherSprite.js')
+  const { default: SideSoldierSprite } = await import('/core/actor/soldiers/SideSoldierSprite.js')
+  const { italianRiflemanViews } = await import('/core/actor/ustanakArt.js')
   const scene = createScene(t)
   const [partisan, italian] = scene.skirmishers
   assert.ok(partisan.x < scene.guns[1].x && italian.x > scene.guns[0].x)
   assert.ok(Math.cos(partisan.yaw) > 0 && Math.cos(italian.yaw) < 0, 'they face each other')
   assert.ok(scene.skirmishers.every(soldier => soldier.state === 'attack'))
-  const views = scene.roundObjects.filter(view => view instanceof SkirmisherSprite)
-  assert.deepEqual(views.map(view => Boolean(view.flashArt)), [false, true], 'the Italian is drawn as the Italian rifleman')
+  const views = scene.roundObjects.filter(view => view instanceof SideSoldierSprite)
+  assert.deepEqual(views.map(view => view.art === italianRiflemanViews.side), [false, true], 'the Italian is drawn as the Italian rifleman')
 })
 
 test('the duel tells the player to destroy the enemy mortar and reports hitting it', t => {

@@ -1,0 +1,110 @@
+{
+  "date": "2026-11-29",
+  "tool": "built-in image_gen",
+  "source": "poses.png",
+  "prompt": "Draw the missing SIDE-VIEW combat animation poses of the EXACT German infantryman in the reference atlas for a WWII history video game. This existing individual is an adult man with a narrow weathered face and a SHORT DARK MOUSTACHE, small dark charcoal steel helmet, plain dark grey-green four-pocket field tunic and matching trousers, dark leather shoulder straps/belt/pouches, black-brown tall boots and same long brown wooden-stock rifle. Preserve this particular moustached face, adult build, clothing cut/colors, helmet and rifle; do not replace him with a different man. Use reference left/right walking rows to understand his actual profile. New active poses face SCREEN RIGHT in a clear lateral view. Same restrained realistic pixel-art illustration, fine selective dark outlines, quiet broad shaded clusters, plain fabric, natural adult head size, not chibi/anime, photorealism or noisy camouflage. ONE sheet EXACT FOUR COLUMNS x FOUR ROWS,16 isolated whole-body poses, equal cells, consistent scale and planted-foot baseline, generous true transparent gaps. Native readable detail for180px standing height or higher. Row1 FOUR subtle standing idle poses with rifle lowered across torso pointed right, nearly fixed head and boots, gentle breathing. Row2 FOUR rifle firing-action poses: rifle shouldered horizontally right, tiny shoulder recoil, settles, returns to aim. Both hands grip rifle properly. No drawn muzzle flashes, smoke, fire or projectiles, runtime draws them. Row3 FOUR brief non-graphic hit reactions: shoulder flinch, slight backward lean, brace, recover, modest dark-red tunic mark. Row4 FOUR non-graphic fatal fall poses: knees buckle, lowers onto hip and elbow, torso settles onto side, final relaxed fully horizontal motionless body with rifle alongside hands. Small dark-red tunic hit mark persists through the fall and final pose; no gore, open injury or blood spray. Same moustache, helmet, uniform, leather straps, boots and rifle throughout. Full final horizontal body and rifle entirely fit cell, no cropping or shrinking scale. No new insignia, scene, ground, cast shadow, background rectangles, text, grid or extra people. Fully transparent alpha background. Output ONLY the new SIDE 4x4 sheet; accepted frontal and walking atlas stays unchanged.",
+  "references": [
+    "assets/images/game-ready/vojnici/nemacki-vojnik-spreda.webp",
+    "docs/UNIFORME.md#poljske-jednobojne-uniforme"
+  ],
+  "identity": "Isti Drvarov strelac sa kratkim tamnim brkovima, sivomaslinastom uniformom, šlemom i dugom puškom sa drvenim kundakom.",
+  "output": "assets/images/game-ready/vojnici/nemacki-vojnik-bocno.webp",
+  "preparation": "prepare.py",
+  "view": "side",
+  "cell": [
+    288,
+    224
+  ],
+  "gutter": 4,
+  "anchor": [
+    144,
+    208
+  ],
+  "standingPixels": 180,
+  "sourceStandingPixels": 307,
+  "cuts": {
+    "xByRow": [
+      [
+        0,
+        316,
+        632,
+        947,
+        1263
+      ],
+      [
+        0,
+        316,
+        632,
+        947,
+        1263
+      ],
+      [
+        0,
+        316,
+        632,
+        947,
+        1263
+      ],
+      [
+        0,
+        300,
+        600,
+        920,
+        1263
+      ]
+    ],
+    "y": [
+      0,
+      330,
+      630,
+      960,
+      1246
+    ]
+  },
+  "roots": [
+    [
+      146,
+      148,
+      148,
+      147
+    ],
+    [
+      126,
+      126,
+      126,
+      126
+    ],
+    [
+      146,
+      148,
+      148,
+      147
+    ],
+    [
+      146,
+      150,
+      165,
+      175
+    ]
+  ],
+  "rows": [
+    "idle",
+    "attack",
+    "hit",
+    "dead"
+  ],
+  "sharedMovement": "Postojeći levi i desni koraci iz nemacki-vojnik-spreda.webp ostaju zajednički za oba pogleda.",
+  "idlePlayback": "Cele poze 0, 1, 1, 0 po 700 ms; bez sečenja glave ili oružja.",
+  "sha256": {
+    "poses.png": "d7fab9e49ccfc2586103a4e5755f0f8ef0e9d64e58c040bacf549480af108502",
+    "assets/images/game-ready/vojnici/nemacki-vojnik-bocno.webp": "cddf3c4cf7f4c9dd0d618c0aa9da6826c4bc99c12b0bf5e77ba5999580cfeebc"
+  },
+  "preservedAtlas": {
+    "path": "assets/images/game-ready/vojnici/nemacki-vojnik-spreda.webp",
+    "sha256": "423cffb03397cbc8867c9e5467ea60d3b040058e4e366b8c678c1a13d77c0e16"
+  },
+  "muzzle": [
+    228,
+    72
+  ]
+}

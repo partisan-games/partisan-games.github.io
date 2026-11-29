@@ -1,0 +1,108 @@
+{
+  "date": "2026-11-29",
+  "tool": "built-in image_gen",
+  "source": "poses.png",
+  "prompt": "Create the missing FRONT-VIEW combat animation poses of this EXACT existing historical German infantry rifleman with backpack, for a WWII history game. Preserve the same lean adult man, plain muted grey-green tunic with darker collar, grey trousers, charcoal steel helmet and black tall boots, brown/tan belt ammunition pouches, OLIVE-GREEN RECTANGULAR BACKPACK with a HORIZONTAL GREY ROLLED BLANKET on top, shoulder straps, and same long brown wooden-stock bolt-action rifle. No new design, uniform colors, camouflage, insignia, weapons or accessories. FRONT means shoulders, torso and face toward camera; rifle firing directly toward VIEWER. Backpack stays BEHIND the torso, only straps, edges and top blanket visible from front, never a large pack on his chest. Preserve his recognizable natural small adult head, clean-shaven plain profile translated to front, same build. Match the existing restrained hand-drawn pixel-art style, thin selective dark outlines, quiet broad flat shading with plain fabric, no anime/chibi, giant head, photorealism or noisy textures. One sheet exact FOUR COLUMNS by FOUR ROWS,16 isolated complete full-body poses, equal cells and same physical scale and boot baseline, generous true transparent margins. Row1 four subtle front-facing standing idle poses with rifle held low across chest; nearly fixed head and boots with tiny breathing, pack and blanket stay attached naturally. Row2 four front-facing firing-action poses of the same rifle: shouldered aim pointing at viewer, small shoulder recoil, settling, back to aim. Slim round muzzle clearly faces camera, smaller than a hand, no large tube. Both hands correctly grip weapon. Do NOT draw flashes, smoke, projectiles or fire, runtime adds these. Row3 four brief non-graphic hit reactions: shoulder flinch, slight backward lean, knees brace, regain balance; modest dark-red tunic mark as in existing reference fall. Row4 four non-graphic fatal fall poses: knees buckle, lowers to hip and elbow, torso settles on SIDE, final relaxed fully horizontal motionless body with rifle beside hands. Preserve the modest dark-red jacket mark through fall and final pose, no gore, open injury or blood spray. BACKPACK AND GREY BLANKET remain physically attached on his back throughout ALL poses, especially falling and lying; do not remove or float them. Same helmet, face, uniform, pouches and weapon throughout. Final whole horizontal figure, pack and rifle completely inside cell without cropping. Native readable pixel detail for at least180-220px standing height, not crude enlarged pixel blocks. No scene, floor, cast shadow, rectangles, text, grid lines or extra people. Fully transparent alpha. Output only this new 4x4 FRONT combat sheet; the approved side and walking atlas remains unchanged.",
+  "references": [
+    "assets/images/game-ready/vojnici/advance-backpack.webp",
+    "docs/UNIFORME.md#poljske-jednobojne-uniforme"
+  ],
+  "identity": "Isti strelac sa maslinastim rancem i sivim smotanim ćebetom, poljskom uniformom i dugom puškom sa drvenim kundakom.",
+  "historicalContext": "Pripadnost ostaje kao kod postojećeg bočnog lika; uniforma i jedinica nisu ponovo istorijski identifikovane.",
+  "output": "assets/images/game-ready/vojnici/advance-backpack-spreda.webp",
+  "preparation": "prepare.py",
+  "view": "front",
+  "cell": [
+    288,
+    224
+  ],
+  "gutter": 4,
+  "anchor": [
+    144,
+    208
+  ],
+  "standingPixels": 180,
+  "sourceStandingPixels": 281,
+  "cuts": {
+    "xByRow": [
+      [
+        0,
+        312,
+        624,
+        935,
+        1247
+      ],
+      [
+        0,
+        312,
+        624,
+        935,
+        1247
+      ],
+      [
+        0,
+        312,
+        624,
+        935,
+        1247
+      ],
+      [
+        0,
+        280,
+        550,
+        855,
+        1247
+      ]
+    ],
+    "y": [
+      0,
+      335,
+      650,
+      975,
+      1261
+    ]
+  },
+  "roots": [
+    [
+      154,
+      146,
+      136,
+      129
+    ],
+    [
+      154,
+      146,
+      136,
+      129
+    ],
+    [
+      154,
+      146,
+      136,
+      129
+    ],
+    [
+      154,
+      150,
+      165,
+      185
+    ]
+  ],
+  "rows": [
+    "idle",
+    "attack",
+    "hit",
+    "dead"
+  ],
+  "sharedMovement": "Postojećih dvanaest koraka iz advance-backpack.webp koristi se za oba pogleda, bez dupliranja slike.",
+  "idlePlayback": "Cele poze 0, 1, 1, 0, po 700 ms: mirnija glava, bez prelepljivanja traka delova tela ili puške.",
+  "sha256": {
+    "poses.png": "75ad8dba7a1a71de00d4fcc1febf7f3f578d4590a2f4ab6cbb5e2f1e86e3aded",
+    "assets/images/game-ready/vojnici/advance-backpack-spreda.webp": "e483988f95f369c2a882d1da5fc90ffc727c99bd598554d0e3160f05cecde805"
+  },
+  "preservedSideSha256": "ca97fda022b10506f950e1c5716e8fcdebe3ac766b83d5bf9d60b829797f6660",
+  "muzzle": [
+    144,
+    69
+  ]
+}
