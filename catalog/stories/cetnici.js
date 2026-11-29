@@ -30,7 +30,7 @@ const frontChetnik = art => (stage, way) => {
 const bothViews = (story, kind, artViews) => ({ ...story, art: artViews.side, artViews, lookLabel: 'Pogled',
   looks: [
     { id: 'bocno', name: 'Bočno', value: 'side' },
-    { id: 'spreda', name: 'Spreda', value: 'front', block: frontSoldierModule, aliases: [`${story.id}-spreda`] },
+    { id: 'spreda', name: 'Spreda', value: 'front', block: frontSoldierModule },
   ],
   create: (stage, way, view = 'side') => (view === 'front' ? frontChetnik(artViews.front)
     : sideChetnik(kind, artViews.side))(stage, way),
@@ -43,8 +43,8 @@ export const soldiers = [
   bothViews({ ...story, id: 'cetnik-mitraljezac', name: 'Puškomitraljezac' }, sideSoldiers.chetnikGunner, chetnikGunnerViews),
   { id: 'cetnik-strelac', art: chetnikRiflemanViews.front, artViews: chetnikRiflemanViews, name: 'Strelac (šajkača)', game: gameTitles('neretva', 'otpisani'), pxPerMeter: scales.front, block: frontSoldierModule,
     lookLabel: 'Pogled', looks: [
-      { id: 'spreda', name: 'Spreda', value: 'front', aliases: ['cetnik-u-rovu'] },
-      { id: 'bocno', name: 'Bočno', value: 'side', block: sideSoldierModule, aliases: ['cetnik-strelac-bocno'] },
+      { id: 'spreda', name: 'Spreda', value: 'front' },
+      { id: 'bocno', name: 'Bočno', value: 'side', block: sideSoldierModule },
     ],
     create(stage, way, view = 'front') {
       if (view === 'front') {

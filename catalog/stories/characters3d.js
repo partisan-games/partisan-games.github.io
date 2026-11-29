@@ -3,7 +3,7 @@ import { partisanMixed, chetnikMixed, kocaUniform, savaUniform, kraljevoInfantry
 import { MathUtils, NearestFilter, NearestMipmapLinearFilter } from 'three'
 import Stage3D from '../Stage3D.js'
 import dressFighter, { outfitTexture } from '/core3d/actor/characters/dressFighter.js'
-import { variants, infantryWeapons, regular } from '/core3d/actor/derived/ww2/partisanLooks.js'
+import { variants, regular } from '/core3d/actor/derived/ww2/partisanLooks.js'
 import { clipFor } from '/core3d/actor/characters/fall.js'
 import * as italianLooksModule from '/core3d/actor/derived/ww2/italianLooks.js'
 import { poseSurrender, surrenderArms } from '/core3d/actor/characters/surrenderPose.js'
@@ -139,7 +139,7 @@ const worker = {
   lookLabel: 'Oprema',
   looks: [
     { id: 'original', name: 'Goloruk', value: 'unarmed' },
-    { id: 'cev', name: 'Cev', value: 'pipe', block: workerPipeModule, aliases: ['radnik-cev-3d'] },
+    { id: 'cev', name: 'Cev', value: 'pipe', block: workerPipeModule },
   ],
   async create(stage, way, equipment) {
     return (await makeWorker(stage, equipment)).body
@@ -195,13 +195,8 @@ function infantryStory(id, name, game, block, portraitNames = {}) {
   const looks = choices
     .filter(({ value }) => value.model.file === source.file && value.model.prefix === source.prefix)
     .map(({ id, value, army }) => {
-      if (army === 'italian') return { uniform: value.uniform, id: 'italian-' + id, name: value.name, value,
-        aliases: ['italijanski-branilac-3d/' + id, ...(id === 'rifle' ? ['italijanski-branilac-3d'] : [])] }
-      const oldStory = 'jablanica-' + ({ oker: 'vuna', brkovi: 'indigo' }[id] ?? id)
-      const aliases = ['partizan-3d/' + id, 'saborci-jablanica/' + id, oldStory + '/' + id]
-      if (oldStory === 'jablanica-' + id) aliases.push(oldStory)
-      if (id === 'strelac') aliases.push('saborci-jablanica')
-      return { id, name: value.name, value, uniform: { ...uniform, name: value.uniform.name }, aliases }
+      if (army === 'italian') return { uniform: value.uniform, id: 'italian-' + id, name: value.name, value }
+      return { id, name: value.name, value, uniform: { ...uniform, name: value.uniform.name } }
     })
   const story = {
     ...base, lookLabel: 'Varijacije',
@@ -245,19 +240,10 @@ function infantryStory(id, name, game, block, portraitNames = {}) {
         ? { ...kocaUniform, name: 'Maskirno odelo i partizanska kapa' } : workerClothes }
   const original = { ...story, looks: [baseLook] }
   const identities = new Map()
-  // Old links use the first equipment variant of each combat role as the story ID.
-  const oldRoleIds = new Map()
   for (const look of looks) {
     const italian = look.id.startsWith('italian-')
-    const { portrait, weapon } = look.value
+    const { portrait } = look.value
     const army = italian ? 'Italijani' : 'Partizani'
-    const oldRole = `${army}/${weapon === infantryWeapons.mg ? 'mg' : weapon === infantryWeapons.mp40 ? 'mp40' : 'rifle'}`
-    if (!oldRoleIds.has(oldRole)) {
-      const oldId = `${id}-${look.id}`
-      oldRoleIds.set(oldRole, oldId)
-      look.aliases.push(oldId)
-    }
-    look.aliases.push(`${id}/${look.id}`, `${oldRoleIds.get(oldRole)}/${look.id}`)
 
     if (portrait === undefined) {
       original.looks.push(look)
@@ -364,8 +350,7 @@ const germanRifleman = {
   ...character('nemacki-vojnik-3d', 'Pešadijski strelac', gameTitles('drvar', '3d-tank', 'fps-airport', 'crveni-krst'), germanSoldierModule),
   looks: [
     { id: 'original', name: 'Osnovna' },
-    { id: 'pixel-art', name: 'Pixel art', value: true, uniform: kraljevoInfantry,
-      aliases: ['drugi-svetski-rat-3d/nemacki-vojnik-3d/poljska-pixel-art'] },
+    { id: 'pixel-art', name: 'Pixel art', value: true, uniform: kraljevoInfantry },
   ],
   // he throws a stick grenade as his special, so it is tried here before a game hands him one (owner, 2026-11-29)
   async create(stage, way, pixelArt) {
@@ -407,7 +392,7 @@ const germanHeavyInfantry = {
     { id: 'mitraljez', name: 'Crna SS uniforma · MG 42', value: machineGunner },
     { id: 'mg34', name: 'Crna SS uniforma · MG 34', value: machineGunnerMG34, block: germanMachineGunnerMG34Module },
     { id: 'pixel-art', name: 'Crna SS uniforma · MG 42 · Pixel art', value: pixelMachineGunner(heavyPixelMaps) },
-    { id: 'bacac-plamena', name: flameThrower.name, value: flameThrower, block: flameThrower.block, aliases: [flameThrower.id] },
+    { id: 'bacac-plamena', name: flameThrower.name, value: flameThrower, block: flameThrower.block },
 
   ],
   create(stage, way, equipment) {
@@ -424,14 +409,14 @@ const brka = resistanceIdentities.find(({ id }) => id.endsWith('-s-brkovima'))
 const prisonerLook = index => {
   const { name } = prisonerModule.prisonerLooks[index]
   const id = `logoras-${name.toLowerCase()}`
-  return { id, uniform: null, name: `Logoraš ${name}`, value: { prisoner: index }, block: prisonerModule, aliases: [id] }
+  return { id, uniform: null, name: `Logoraš ${name}`, value: { prisoner: index }, block: prisonerModule }
 }
 
 /** What a worker of the resistance can hold, whatever he wears; the rifle is the one his story gives him. */
 const workerWeapons = [
   { id: 'puska', name: 'Puška', value: 'rifle', firearm: 'mauserM24' },
-  { id: 'goloruk', name: 'Goloruk', value: 'unarmed', aliases: ['radnik-3d/original'] },
-  { id: 'cev', name: 'Cev', value: 'pipe', block: workerPipeModule, aliases: ['radnik-3d/cev', 'radnik-cev-3d'] },
+  { id: 'goloruk', name: 'Goloruk', value: 'unarmed' },
+  { id: 'cev', name: 'Cev', value: 'pipe', block: workerPipeModule },
   { id: 'mp40', name: 'MP40', value: 'mp40', firearm: 'mp40' },
 ]
 
@@ -488,8 +473,7 @@ const workerFighter = {
   catalogGroup: resistanceFighter.catalogGroup, lookLabel: 'Varijacije',
   looks: [
     { id: 'osnovna', name: 'Osnovna', value: {}, block: resistanceFighter.block,
-      uniform: workerClothes,
-      aliases: ['radnik-3d/puska', resistanceFighter.id, `${resistanceFighter.id}/original`] },
+      uniform: workerClothes },
     ...resistanceFighter.looks.slice(1).map(look => clothesOf(look, workerOutfits[look.id] ?? look.name)),
     { ...crniPixelLook, uniform: workerClothes, block: resistanceFighter.block },
     prisonerLook(0), prisonerLook(2),

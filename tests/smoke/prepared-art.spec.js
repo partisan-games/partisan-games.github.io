@@ -33,7 +33,7 @@ const state = (page, name) => press(page, `[data-state="${name}"]`)
 for (const way of ['1', '-1']) test(`new field gun and wreck: facing ${way}`, async({ page }, info) => {
   const errors = []
   page.on('pageerror', error => errors.push(error.message))
-  await page.goto('/pages/catalog.html#artiljerija/ustanak-top')
+  await page.goto('/pages/catalog.html#2d/artiljerija/schneider-155')
   await page.locator(`[data-way="${way}"]`).click()
   await drawn(page, '/field-gun-barrel-pixel.webp')
   await drawn(page, '/field-gun-carriage-pixel.webp')
@@ -51,7 +51,7 @@ for (const way of ['1', '-1']) test(`new field gun and wreck: facing ${way}`, as
 
 for (const [name, file] of [['partizanska', 'partizanska'], ['italijanska', 'italijanska']])
   test(`gun crew terminal fall: ${name}`, async({ page }, info) => {
-    await page.goto(`/pages/catalog.html#vojnici/posada-topa/${name}`)
+    await page.goto(`/pages/catalog.html#2d/vojnici/partizani/posada-topa/${name}`)
     await state(page, 'load')
     await state(page, 'dead')
     await drawn(page, `/${file}-posada-reakcije.webp`, 1564, 348)
@@ -61,7 +61,7 @@ for (const [name, file] of [['partizanska', 'partizanska'], ['italijanska', 'ita
   })
 
 test('partisan walk and both falls use the prepared atlas through actual state controls', async({ page }, info) => {
-  await page.goto('/pages/catalog.html#vojnici/partizanski-strelac')
+  await page.goto('/pages/catalog.html#2d/vojnici/partizani/strelac')
   await state(page, 'move')
   await drawn(page, '/partizanski-strelac-standard.webp', null, 468)
   await state(page, 'dead')
@@ -76,7 +76,7 @@ test('partisan walk and both falls use the prepared atlas through actual state c
 })
 
 test('the German rifleman fires his MP 40 and falls through his atlas', async({ page }) => {
-  await page.goto('/pages/catalog.html#vojnici/strelac')
+  await page.goto('/pages/catalog.html#2d/vojnici/nemci/bocno/pesadijski-mitraljezac-kapa')
   await state(page, 'attack')
   await drawn(page, '/nemacki-strelac-sprites.webp', null, 4)
   await state(page, 'dead')
@@ -84,7 +84,7 @@ test('the German rifleman fires his MP 40 and falls through his atlas', async({ 
 })
 
 test('Hummel actual fire control uses the new attack, a shell, then the existing wreck', async({ page }, info) => {
-  await page.goto('/pages/catalog.html#vozila/hummel')
+  await page.goto('/pages/catalog.html#2d/tenkovi-i-vozila/hummel')
   await state(page, 'attack')
   await drawn(page, '/hummel-fire-sprites.webp')
   // the shell flies only a moment: look for it before a slow screenshot lets it land

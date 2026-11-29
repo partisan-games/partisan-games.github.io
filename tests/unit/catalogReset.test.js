@@ -63,7 +63,7 @@ test('Reset recreates the paratrooper in his initial camera frame after landing,
     }
   }
   story.stage = PreviewStage
-  history.replaceState(null, '', '#vojnici/nemacki-padobranac')
+  history.replaceState(null, '', '#2d/vojnici/nemci/spreda/padobranski-mitraljezac')
   const firstStart = nextStart()
   await import('/catalog/main.js')
   let stage = await firstStart

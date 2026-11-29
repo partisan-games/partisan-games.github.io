@@ -8,28 +8,54 @@ export const dimensionOf = story => story.dimension ?? (!story.stage || story.st
 export const soldierPreviewScale = (kind, story) =>
   kind.id === 'vojnici' && dimensionOf(story) === '2d' ? scales.soldierPreview : undefined
 
+const normalize = text => text.toLocaleLowerCase('sr-Latn').normalize('NFD').replace(/\p{Diacritic}/gu, '').replaceAll('đ', 'dj')
+
+/** A name as a part of an address: lower case, without diacritics, words joined by hyphens. */
+export const slug = name => normalize(name).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
 /**
- * The story at `address`, `kind/story/look/weapon`, with its look and, for a story whose weapons are chosen apart from
- * its looks, its weapon; an old address of a look leads to it too.
+ * The address of a story: its place in the catalogue's tree and its name, so renaming a story, its group or its look
+ * changes its address (owner, 2026-11-30); a look and a weapon chosen apart from it follow by their names.
  */
-export function findStory(kinds, address) {
-  const [kindId, storyId, selection, weaponId] = address.split('/')
-  const kind = kinds.find(({ id }) => id === kindId) ?? kinds[0]
-  const path = [storyId, selection].filter(Boolean).join('/')
-  const withWeapon = found => ({ ...found,
-    weapon: found.story.weapons?.find(({ id }) => id === weaponId) ?? found.look?.weapon ?? found.story.weapons?.[0] })
-  for (const story of kind.stories) {
-    const look = story.looks?.find(look => look.aliases?.includes(path))
-    if (look) return withWeapon({ kind, story, look })
-    const weapon = story.weapons?.find(weapon => weapon.aliases?.includes(path))
-    if (weapon) return { kind, story, look: story.looks[0], weapon }
-    if (story.aliases?.includes(path)) return withWeapon({ kind, story, look: story.looks?.[0] })
+export const addressOf = (kind, story, look, weapon) =>
+  [dimensionOf(story), ...groupOf(kind, story), story.name, look?.name, weapon?.name].filter(Boolean).map(slug).join('/')
+
+/** Every story by its address; two stories at one address, or two looks or weapons of one by one name, are an error. */
+const addresses = new WeakMap()
+function storiesByAddress(kinds) {
+  if (addresses.has(kinds)) return addresses.get(kinds)
+  const found = new Map()
+  for (const kind of kinds) for (const story of kind.stories) {
+    const address = addressOf(kind, story)
+    if (found.has(address)) throw new Error(`Two stories at the catalogue address ${address}: give one another name`)
+    for (const choices of [story.looks, story.weapons].filter(Boolean)) {
+      const names = choices.map(({ name }) => slug(name))
+      const twice = names.find((name, i) => names.indexOf(name) !== i)
+      if (twice) throw new Error(`Two choices named ${twice} in ${address}: give one another name`)
+    }
+    found.set(address, { kind, story })
   }
-  const story = kind.stories.find(({ id }) => id === storyId) ?? kind.stories[0]
-  return withWeapon({ kind, story, look: story.looks?.find(({ id }) => id === selection) ?? story.looks?.[0] })
+  addresses.set(kinds, found)
+  return found
 }
 
-const normalize = text => text.toLocaleLowerCase('sr-Latn').normalize('NFD').replace(/\p{Diacritic}/gu, '').replaceAll('đ', 'dj')
+/**
+ * The story at `address`, with its look and, for a story whose weapons are chosen apart from its looks, its weapon;
+ * an unknown address leads to the first story.
+ */
+export function findStory(kinds, address) {
+  const parts = address.split('/')
+  const stories = storiesByAddress(kinds)
+  // the longest beginning of the address that names a story; what follows names its look, then its weapon
+  let at = parts.length
+  while (at > 0 && !stories.has(parts.slice(0, at).join('/'))) at--
+  const { kind, story } = stories.get(parts.slice(0, at).join('/')) ?? { kind: kinds[0], story: kinds[0].stories[0] }
+  const [lookName, weaponName] = at ? parts.slice(at) : []
+  const named = (choices, name) => choices?.find(choice => slug(choice.name) === name)
+  const look = named(story.looks, lookName) ?? story.looks?.[0]
+  const weapon = named(story.weapons, weaponName) ?? look?.weapon ?? story.weapons?.[0]
+  return { kind, story, look, weapon }
+}
 
 /** The views of 2D soldiers and planes, each a pool that every game of that view can use (owner, 2026-11-29). */
 const views = { side: 'Bočno', front: 'Spreda', top: 'Odozgo' }
@@ -108,7 +134,7 @@ export function createCatalog(root, kinds, storage) {
       parent = group
     })
     const link = document.createElement('a')
-    link.href = `#${kind.id}/${story.id}`
+    link.href = `#${addressOf(kind, story)}`
     link.textContent = story.name
     link.setAttribute('aria-current', 'false')
     if (story.artViews) parent.insertBefore(link, parent.querySelector(':scope > details'))
@@ -147,7 +173,7 @@ export function createCatalog(root, kinds, storage) {
   search.addEventListener('input', filter)
   return {
     select(kind, story) {
-      const address = `#${kind.id}/${story.id}`
+      const address = `#${addressOf(kind, story)}`
       for (const { link, ancestors } of entries) {
         const selected = link.getAttribute('href') === address
         const changed = selected && link.getAttribute('aria-current') !== 'true'

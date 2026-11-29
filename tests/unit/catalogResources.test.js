@@ -10,6 +10,7 @@ import { wreckFor } from '/core/actor/wreckView.js'
 import wreckArt from '/core/actor/wreckArt.js'
 import { createPageElements } from './helpers/dom.js'
 import { loadImages } from './helpers/images.js'
+import { addressByIds } from './helpers/catalogAddress.js'
 
 test('the Bf 109 in the catalogue shows its states and is flown and fired with the game keys', async t => {
   createPageElements()
@@ -68,7 +69,7 @@ test('the catalogue bombers switch paint on the same model and propellers', asyn
     ['bombarder-b-25-3d', 'pixel-art', 2, 'S_22-FACES', 'fuselage', 8],
     ['bombarder-3d', 'pixel-art', 4, 'VMtl44', 'fuselage-a', 17],
   ]) {
-    const { story, look } = findStory(kinds, 'letelice-3d/' + id)
+    const { story, look } = findStory(kinds, addressByIds(kinds, 'letelice-3d/' + id))
     assert.equal(look.id, first)
     const cleanup = []
     let view
@@ -110,7 +111,7 @@ test('the catalogue bombers switch paint on the same model and propellers', asyn
     assert.equal(glass?.material, originalGlass)
   }
 
-  const { story, look } = findStory(kinds, 'letelice-3d/bombarder-b-24-3d')
+  const { story, look } = findStory(kinds, '3d/letelice/b-24-liberator')
   assert.equal(look.id, 'original')
   const release = []
   let liberator
@@ -476,10 +477,10 @@ test('switching Koča variants keeps him in the same scene and pose', async t =>
   const pixelArt = story.looks.find(({ id }) => id === 'pixel-art')
   const portrait1943 = story.looks.find(({ id }) => id === 'portret-1943')
   const kind = { id: 'drugi-svetski-rat-3d', stories: [story] }
-  const address = `${kind.id}/${story.id}`
+  const address = addressByIds([kind], `${kind.id}/${story.id}`)
   assert.equal(findStory([kind], address).look, pixelArt)
-  assert.equal(findStory([kind], `${address}/portret-1943`).look, portrait1943)
-  assert.equal(findStory([kind], `${address}/sutjeska`).look, sutjeska)
+  assert.equal(findStory([kind], addressByIds([kind], `${kind.id}/${story.id}/portret-1943`)).look, portrait1943)
+  assert.equal(findStory([kind], addressByIds([kind], `${kind.id}/${story.id}/sutjeska`)).look, sutjeska)
   const objects = []
   const stage = { add: (...items) => objects.push(...items), session: { scope: { add() {} } } }
   const body = await story.create(stage, 1, findStory([kind], address).look.value)

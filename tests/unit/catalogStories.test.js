@@ -1,6 +1,7 @@
 import { test, before } from 'node:test'
 import assert from 'node:assert/strict'
 import { createPageElements } from './helpers/dom.js'
+import { addressByIds } from './helpers/catalogAddress.js'
 
 let Stage2D, kinds
 
@@ -153,9 +154,8 @@ test('the Chetniks are real side and front soldiers drawn by the shared views, b
     assert.ok(Math.abs(view.scale * view.art.standingPixels - 1.8 * stage.projection.pxPerMeter) < 1e-8)
   }
   for (const id of ['cetnik-jurisnik', 'cetnik-mitraljezac']) {
-    const front = findStory(kinds, `vojnici/${id}/spreda`)
-    assert.equal(findStory(kinds, `vojnici/${id}-spreda`).look, front.look)
-    assert.equal(front.story, findStory(kinds, `vojnici/${id}/bocno`).story)
+    const front = findStory(kinds, addressByIds(kinds, `vojnici/${id}/spreda`))
+    assert.equal(front.story, findStory(kinds, addressByIds(kinds, `vojnici/${id}/bocno`)).story)
     const { block, stage } = staged(t, front.story, front.look)
     const view = stage.children.find(child => child.body === block)
     assert.ok(view instanceof FrontSoldierSprite)
@@ -174,12 +174,11 @@ test('the Chetnik machine gunner fires a stream of bullets, one recording for ev
   assert.equal(shots.mock.callCount(), Math.ceil(block.shotsFired / 5))
 })
 
-test('the Chetnik rifleman joins both existing views and keeps old addresses and renderers', async t => {
+test('the Chetnik rifleman joins both existing views and keeps their renderers', async t => {
   const { findStory } = await import('/catalog/catalog.js')
   const { default: FrontSoldierSprite } = await import('/core/actor/soldiers/FrontSoldierSprite.js')
-  const front = findStory(kinds, 'vojnici/cetnik-strelac')
-  const side = findStory(kinds, 'vojnici/cetnik-strelac-bocno')
-  assert.equal(findStory(kinds, 'vojnici/cetnik-u-rovu').story, front.story)
+  const front = findStory(kinds, '2d/vojnici/cetnici/strelac-sajkaca')
+  const side = findStory(kinds, '2d/vojnici/cetnici/strelac-sajkaca/bocno')
   assert.equal(front.story, side.story)
   assert.equal(front.look.value, 'front')
   assert.equal(side.look.value, 'side')
@@ -228,8 +227,8 @@ test('the Italian rifleman shares the partisan scale and shoots, flinches and fa
 test('the Italian rifleman has one identity with front and side combat art and the same eight-step walk', async t => {
   const { findStory, groupOf } = await import('/catalog/catalog.js')
   const { italianRiflemanViews } = await import('/core/actor/ustanakArt.js')
-  const side = findStory(kinds, 'vojnici/italijanski-strelac/bocno')
-  const front = findStory(kinds, 'vojnici/italijanski-strelac/spreda')
+  const side = findStory(kinds, '2d/vojnici/italijani/pesadijski-strelac/bocno')
+  const front = findStory(kinds, '2d/vojnici/italijani/pesadijski-strelac/spreda')
   assert.equal(side.story, front.story)
   assert.equal(side.story.lookLabel, 'Pogled')
   assert.deepEqual(groupOf(front.kind, front.story), ['Vojnici', 'Italijani'])
@@ -270,8 +269,9 @@ test('the Italian rifleman has one identity with front and side combat art and t
   }
 })
 
-test('every story has its own address and names its game', () => {
-  const addresses = stories().map(({ kind, story }) => `${kind.id}/${story.id}`)
+test('every story has its own address and names its game', async() => {
+  const { addressOf } = await import('/catalog/catalog.js')
+  const addresses = stories().map(({ kind, story }) => addressOf(kind, story))
   assert.equal(new Set(addresses).size, addresses.length)
   for (const { story } of stories()) assert.ok(story.name && story.game, story.id)
 })
@@ -331,10 +331,10 @@ for (const [id, file, viewsName, originalView = 'front'] of [
 ]) test(`${id} switches combat view in one entry and retains his shared gait and final fall`, async t => {
   const { findStory, groupOf } = await import('/catalog/catalog.js')
   const { [viewsName]: artViews } = await import(file)
-  const front = findStory(kinds, `vojnici/${id}/spreda`)
-  const side = findStory(kinds, `vojnici/${id}/bocno`)
+  const front = findStory(kinds, addressByIds(kinds, `vojnici/${id}/spreda`))
+  const side = findStory(kinds, addressByIds(kinds, `vojnici/${id}/bocno`))
   assert.equal(front.story, side.story)
-  assert.equal(findStory(kinds, `vojnici/${id}`).look.value, originalView, 'the old link retains its original view')
+  assert.equal(findStory(kinds, addressByIds(kinds, `vojnici/${id}`)).look.value, originalView, 'he opens in his original view')
   assert.deepEqual(groupOf(front.kind, front.story), ['Vojnici', 'Nemci'])
   assert.equal(artViews.side.parts[0], artViews.front.parts[0], 'walking pixels are shared')
   for (const selected of [side, front]) {
@@ -379,7 +379,7 @@ for (const [id, file, viewsName, originalView = 'front'] of [
 for (const id of ['otpisani-automatar', 'otpisani-mitraljezac']) test(`${id} sustains the catalogue burst in either view and then stops`, async t => {
   const { findStory } = await import('/catalog/catalog.js')
   for (const choice of ['spreda', 'bocno']) {
-    const { story, look } = findStory(kinds, `vojnici/${id}/${choice}`)
+    const { story, look } = findStory(kinds, addressByIds(kinds, `vojnici/${id}/${choice}`))
     const { block, stage, live } = staged(t, story, look)
     const view = stage.children.find(child => child.body === block)
     const sound = t.mock.method(view.shotSound, 'play', () => {})
@@ -404,7 +404,7 @@ for (const id of ['otpisani-automatar', 'otpisani-mitraljezac']) test(`${id} sus
 test('the covered gunner remains low in both views instead of stretching the kneel to standing height', async t => {
   const { findStory } = await import('/catalog/catalog.js')
   for (const choice of ['spreda', 'bocno']) {
-    const { story, look } = findStory(kinds, `vojnici/otpisani-mitraljezac/${choice}`)
+    const { story, look } = findStory(kinds, `2d/vojnici/nemci/lovacki-mitraljezac-oprtac/${choice}`)
     const { stage, block } = staged(t, story, look)
     const view = stage.children.find(child => child.body === block)
     assert.equal(view.art.standingPixels, 285)

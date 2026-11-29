@@ -1,6 +1,7 @@
 import { before, test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createPageElements } from './helpers/dom.js'
+import { addressByIds } from './helpers/catalogAddress.js'
 
 let stories
 before(async() => {
@@ -16,9 +17,9 @@ test('enemy roles remain individually selectable while each role owns its view c
   assert.equal(new Set(selected).size, ids.length)
   const kinds = [{ id: 'vojnici', stories }]
   for (const story of selected) {
-    assert.equal(findStory(kinds, `vojnici/${story.id}`).story, story)
+    assert.equal(findStory(kinds, addressByIds(kinds, `vojnici/${story.id}`)).story, story)
     for (const look of story.looks ?? []) {
-      const found = findStory(kinds, `vojnici/${story.id}/${look.id}`)
+      const found = findStory(kinds, addressByIds(kinds, `vojnici/${story.id}/${look.id}`))
       assert.equal(found.story, story)
       assert.equal(found.look, look)
     }

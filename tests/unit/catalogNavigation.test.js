@@ -2,6 +2,7 @@ import { test, before } from 'node:test'
 import assert from 'node:assert/strict'
 import { createPageElements } from './helpers/dom.js'
 import { loadImages } from './helpers/images.js'
+import { addressByIds } from './helpers/catalogAddress.js'
 
 let kinds, createCatalog, findStory, groupOf
 before(async() => {
@@ -25,7 +26,7 @@ test('redrawn scenery has its own entries, loads the game art and fits the stage
   ]
   loadImages(t, Object.fromEntries(scenery.map(([, , path, size]) => [path, size])))
   for (const [id, group, path, [width, height]] of scenery) {
-    const { kind, story } = findStory(kinds, `scenografija/${id}`)
+    const { kind, story } = findStory(kinds, addressByIds(kinds, `scenografija/${id}`))
     assert.deepEqual(groupOf(kind, story), ['Scenografija', group])
     const added = []
     const stage = { width: 640, groundY: 400, add: block => added.push(block) }
@@ -62,7 +63,7 @@ test('Drvar sprites stay under 2D despite needing a 3D stage, while real models 
     ['letelice-3d', 'junkers-ju-52-model', '3D'],
     ['scenografija-3d', 'drvar-crkva', '3D'],
   ]) {
-    const link = root.querySelector(`a[href="#${kind}/${id}"]`)
+    const link = root.querySelector(`a[href="#${addressByIds(kinds, `${kind}/${id}`)}"]`)
     assert.ok(link, id)
     let group = link.closest('details')
     while (group.parentElement.closest('details')) group = group.parentElement.closest('details')
@@ -73,16 +74,17 @@ test('Drvar sprites stay under 2D despite needing a 3D stage, while real models 
 test('chetniks have their own army group, not the miscellaneous one', () => {
   const soldiers = kinds.find(({ id }) => id === 'vojnici')
   const chetnik = soldiers.stories.find(({ id }) => id === 'cetnik-strelac')
-  assert.equal(findStory(kinds, 'vojnici/cetnik-u-rovu').story, chetnik)
-  const side = findStory(kinds, 'vojnici/cetnik-strelac-bocno')
+  const front = findStory(kinds, '2d/vojnici/cetnici/strelac-sajkaca/spreda')
+  assert.equal(front.story, chetnik)
+  assert.equal(front.look.value, 'front')
+  const side = findStory(kinds, '2d/vojnici/cetnici/strelac-sajkaca/bocno')
   assert.equal(side.story, chetnik)
   assert.equal(side.look.value, 'side')
-  assert.equal(findStory(kinds, 'vojnici/cetnik-u-rovu').look.value, 'front')
   assert.deepEqual(groupOf(soldiers, chetnik), ['Vojnici', 'Četnici'])
-  const { kind, story } = findStory(kinds, 'drugi-svetski-rat-3d/cetnik-strelac-3d')
+  const { kind, story } = findStory(kinds, '3d/vojnici/cetnici/strelac-subara')
   assert.equal(story.id, 'cetnik-strelac-3d')
   assert.deepEqual(groupOf(kind, story), ['Vojnici', 'Četnici'])
-  const subara = findStory(kinds, 'drugi-svetski-rat-3d/cetnik-subara-3d')
+  const subara = findStory(kinds, '3d/vojnici/cetnici/mitraljezac')
   assert.equal(subara.story.name, 'Mitraljezac')
   assert.deepEqual(groupOf(subara.kind, subara.story), ['Vojnici', 'Četnici'])
 })
@@ -90,13 +92,13 @@ test('chetniks have their own army group, not the miscellaneous one', () => {
 test('the Chetnik assault soldier has one catalogue entry with both view choices', () => {
   const root = document.createElement('nav')
   createCatalog(root, kinds)
-  const links = root.querySelectorAll('a[href^="#vojnici/cetnik-jurisnik"]')
+  const links = root.querySelectorAll('a[href^="#2d/vojnici/cetnici/jurisnik"]')
   assert.equal(links.length, 1)
   assert.equal(links[0].textContent, 'Jurišnik')
   assert.equal(links[0].parentElement.firstElementChild.textContent, 'Četnici')
   assert.equal(links[0].parentElement.children[1], links[0])
-  const front = findStory(kinds, 'vojnici/cetnik-jurisnik/spreda')
-  const side = findStory(kinds, 'vojnici/cetnik-jurisnik/bocno')
+  const front = findStory(kinds, '2d/vojnici/cetnici/jurisnik/spreda')
+  const side = findStory(kinds, '2d/vojnici/cetnici/jurisnik/bocno')
   assert.equal(front.story, side.story)
   assert.equal(front.story.lookLabel, 'Pogled')
   assert.deepEqual(front.story.looks.map(look => look.name), ['Bočno', 'Spreda'])
@@ -114,75 +116,37 @@ test('Partizani and Nemci are the first two army groups in both dimensions', () 
   }
 })
 
-test('old model links resolve to separate actors instead of skins', () => {
-  for (const [kind, story, selections] of [
-    ['brodovi', 'nemacko-patrolno-plovilo', ['german-launch', 'german-skiff', 'german-patrol-vessel', 'rboot', 'mfp', 'vorpostenboot']],
-    ['vozila', 'nemacki-tenk', ['tiger-i', 'm15-42', 'stug-iii', 'hotchkiss']],
-    ['avioni', 'vis-lovac', ['bf109', 'fw190', 'sivi', 'pustinjski', 'zeleni', 'zuti-nos']],
-    ['letelice-3d', 'ratni-avion-3d', ['mesersmit', 'bombarder']],
-    ['vojnici', 'zastavnik', ['partizanski', 'italijanski']],
-    ['vojnici', 'posada-topa', ['partizanska', 'italijanska']],
+test('models that share a factory are separate actors, each with its own address', () => {
+  for (const [kind, ids] of [
+    ['brodovi', ['nemacki-patrolni-camac', 'nemacki-mali-camac', 'rboot']],
+    ['vozila', ['nemacki-tenk', 'm15-42', 'stug-iii', 'hotchkiss']],
   ]) {
-    const resolved = selections.map(look => findStory(kinds, `${kind}/${story}/${look}`).story)
-    assert.equal(new Set(resolved).size, selections.length, story)
-    for (const actor of resolved.filter(actor => actor.id !== 'bombarder-3d')) assert.equal(actor.looks, undefined)
-    assert.equal(findStory(kinds, `${kind}/${story}`).story, resolved[0])
+    const resolved = ids.map(id => findStory(kinds, addressByIds(kinds, `${kind}/${id}`)).story)
+    assert.deepEqual(resolved.map(({ id }) => id), ids)
+    for (const actor of resolved) assert.equal(actor.looks, undefined)
   }
-  const lancaster = findStory(kinds, 'letelice-3d/ratni-avion-3d/bombarder')
+  const lancaster = findStory(kinds, '3d/letelice/avro-lancaster')
   assert.equal(lancaster.look.id, 'pixel-art')
-  assert.equal(findStory(kinds, 'letelice-3d/bombarder-3d/pixel-art').story, lancaster.story)
-  assert.equal(findStory(kinds, 'letelice-3d/bombarder-3d/original').look.id, 'original')
+  assert.equal(findStory(kinds, '3d/letelice/avro-lancaster/osnovna').look.id, 'original')
 })
 
-test('the worker chooses his weapon apart from his clothes, opens with a rifle and keeps his old addresses', () => {
-  const section = 'drugi-svetski-rat-3d'
-  const worker = findStory(kinds, section + '/radnik-3d')
+test('the worker chooses his weapon apart from his clothes and opens with a rifle', () => {
+  const at = path => findStory(kinds, addressByIds(kinds, `drugi-svetski-rat-3d/${path}`))
+  const worker = at('radnik-3d')
   assert.equal(worker.story.name, 'Radnik')
   assert.equal(worker.look.id, 'osnovna')
   assert.equal(worker.weapon.id, 'puska')
-  assert.equal(findStory(kinds, section + '/radnik-3d/logoras-ilija/mp40').weapon.id, 'mp40', 'any clothes, any weapon')
-  const unarmed = findStory(kinds, section + '/radnik-3d/original')
-  assert.equal(unarmed.story, worker.story)
-  assert.equal(unarmed.weapon.value, 'unarmed')
-  for (const old of ['radnik-3d/cev', 'radnik-cev-3d']) {
-    const pipe = findStory(kinds, `${section}/${old}`)
-    assert.equal(pipe.story, worker.story)
-    assert.equal(pipe.weapon.value, 'pipe', old)
-  }
-  const resistance = findStory(kinds, section + '/borac-pokreta-otpora-3d')
-  assert.equal(resistance.story, worker.story)
-  assert.equal(resistance.look.id, 'osnovna')
-  assert.ok(!worker.kind.stories.some(story => story.id === 'radnik-cev-3d'))
+  assert.equal(at('radnik-3d/logoras-ilija/mp40').weapon.id, 'mp40', 'any clothes, any weapon')
+  assert.equal(at('radnik-3d/osnovna/cev').weapon.value, 'pipe')
+  assert.equal(at('radnik-3d/osnovna/goloruk').weapon.value, 'unarmed')
 })
 
-test('old infantry links open the equipment of the right individual', async() => {
-  const { italianLooks } = await import('/core3d/actor/derived/ww2/italianLooks.js')
-  const { variants } = await import('/core3d/actor/derived/ww2/partisanLooks.js')
-  const open = path => findStory(kinds, `drugi-svetski-rat-3d/${path}`)
-  for (const [prefix, choices] of [['italijanski-branilac-3d', italianLooks], ['saborci-jablanica', variants]])
-    for (const [id, value] of Object.entries(choices)) {
-      const resolved = open(`${prefix}/${id}`)
-      // the worker wears the clothes of a look and chooses his weapon apart
-      if (resolved.story.weapons) assert.equal(resolved.look?.value.outfit, value.outfit, id)
-      else assert.equal(resolved.look?.value, value, id)
-      assert.equal(open(`${resolved.story.id}/${resolved.look.id}`).look, resolved.look)
-    }
-  const italianSoldiers = Object.keys(italianLooks).map(id => open(`italijanski-branilac-3d/${id}`).story)
-  assert.equal(new Set(italianSoldiers).size, italianSoldiers.length)
-  assert.equal(open('vojnik-3d-italian-rifle/italian-rifleCoat').look.value, italianLooks.rifleCoat)
-
+test('infantry looks open the equipment of the right individual, and an unknown look the default', () => {
+  const open = path => findStory(kinds, addressByIds(kinds, `drugi-svetski-rat-3d/${path}`))
   const { story: lowpoly, look: lowpolyDefault } = open('partizan-jednostavan-model-3d')
   assert.equal(lowpoly.name, 'Sava')
-  assert.equal(findStory(kinds, 'vojnici/zastavnik').story.name, 'Zastavnik')
   assert.equal(lowpolyDefault.id, 'pixel-art')
-  assert.equal(open('partizan-jednostavan-model-3d/pixel-art').look, lowpolyDefault)
   assert.equal(open('partizan-jednostavan-model-3d/original').look.name, 'Osnovna')
-  for (const id of ['smedji', 'zimski', 'maslinasti']) {
-    const oldRole = open(`partizan-jednostavan-model-3d-${id}`)
-    assert.equal(oldRole.story, lowpoly)
-    assert.equal(oldRole.look.value, variants[id])
-  }
-  const partisan = id => open(`saborci-jablanica/${id}`).story
   const nikoletina = open('sovjetski-partizan-3d')
   assert.equal(nikoletina.story.name, 'Nikoletina')
   assert.deepEqual(groupOf(nikoletina.kind, nikoletina.story), ['Vojnici', 'Partizani'])
@@ -191,24 +155,29 @@ test('old infantry links open the equipment of the right individual', async() =>
   const jugoslovenska = open('sovjetski-partizan-3d/jugoslovenska')
   assert.equal(jugoslovenska.story, nikoletina.story)
   assert.equal(jugoslovenska.look.name, 'Jugosloven')
-  assert.equal(open('sovjetski-partizan-3d/original').look, nikoletina.look, 'an unknown look opens the default')
-  assert.equal(partisan('indigo'), partisan('brkovi'))
-  assert.equal(partisan('brkovi').name, 'Brka')
-  assert.equal(partisan('vuna'), partisan('sivi'))
-  assert.notEqual(partisan('indigo'), partisan('vuna'))
+  const address = addressByIds(kinds, 'drugi-svetski-rat-3d/sovjetski-partizan-3d')
+  assert.equal(findStory(kinds, `${address}/nepoznat`).look, nikoletina.look, 'an unknown look opens the default')
 
   const german = open('nemacki-mitraljezac-3d')
-  const flame = open('nemacki-bacac-plamena-3d')
-  assert.equal(flame.story, german.story)
   assert.equal(german.look.id, 'pixel-art-drugo-lice')
   assert.equal(open('nemacki-mitraljezac-3d/mitraljez').look.id, 'mitraljez')
-  assert.equal(flame.look.id, 'bacac-plamena')
+  assert.equal(open('nemacki-mitraljezac-3d/bacac-plamena').story, german.story)
   assert.notEqual(german.story, open('nemacki-vojnik-3d').story)
 })
 
-test('Pixel art is the default look of Koča, and Sutjeska and Maskirna keep their addresses', () => {
-  const path = 'drugi-svetski-rat-3d/partizan-3d'
-  const original = findStory(kinds, `${path}/original`)
+test('renaming a story changes its address, and two stories at one address are an error', async() => {
+  const { addressOf } = await import('/catalog/catalog.js')
+  const kind = kinds.find(({ id }) => id === 'scenografija-3d')
+  const story = kind.stories[0]
+  const renamed = { ...story, name: 'Novi naziv' }
+  assert.ok(addressOf(kind, renamed).endsWith('/novi-naziv'))
+  const twins = [{ ...kind, stories: [story, { ...story, id: 'twin' }] }]
+  assert.throws(() => findStory(twins, ''), /Two stories at the catalogue address/)
+})
+
+test('Pixel art is the default look of Koča, beside Sutjeska and Maskirna', () => {
+  const path = '3d/vojnici/partizani/koca'
+  const original = findStory(kinds, `${path}/maskirna`)
   const candidate = findStory(kinds, `${path}/sutjeska`)
   assert.equal(candidate.story, original.story)
   assert.equal(candidate.story.name, 'Koča')
@@ -240,7 +209,7 @@ test('search opens matching paths, restores disclosures and selection opens ever
   search.value = ''
   search.dispatchEvent(new Event('input'))
   assert.equal(matches[0].closest('details').open, false)
-  const { kind, story } = findStory(kinds, 'brodovi/nemacko-patrolno-plovilo/german-skiff')
+  const { kind, story } = findStory(kinds, addressByIds(kinds, 'brodovi/nemacki-mali-camac'))
   catalog.select(kind, story)
   assert.equal(matches[0].getAttribute('aria-current'), 'true')
   assert.equal(matches[0].closest('details').open, true)

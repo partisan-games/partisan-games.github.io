@@ -131,7 +131,7 @@ const gunTower = async stage => {
 }
 
 export const aircraft = [
-  { id: 'bombarder-3d', aliases: ['ratni-avion-3d/bombarder'], name: 'Avro Lancaster', game: gameTitles('ratweek'), block: warplaneModule,
+  { id: 'bombarder-3d', name: 'Avro Lancaster', game: gameTitles('ratweek'), block: warplaneModule,
     stage: Stage3D, looks: [{ id: 'pixel-art', name: 'Pixel art', value: true }, { id: 'original', name: 'Osnovna' }],
     create: bomber(bomberModule, lancasterLooks) },
   { id: 'bombarder-b-17-3d', name: 'B-17 Fortress', game: gameTitles('ratweek'), block: warplaneModule, stage: Stage3D,
@@ -142,7 +142,7 @@ export const aircraft = [
   { id: 'bombarder-b-25-3d', name: 'B-25 Mitchell', game: gameTitles('ratweek'), block: warplaneModule, stage: Stage3D,
     looks: [{ id: 'pixel-art', name: 'Pixel art', value: true }, { id: 'original', name: 'Osnovna' }],
     create: bomber(mitchellModule, mitchellLooks) },
-  { id: 'lovac-bf-109-3d', aliases: ['mesersmit-3d', 'ratni-avion-3d', 'ratni-avion-3d/mesersmit'], name: 'Bf 109',
+  { id: 'lovac-bf-109-3d', name: 'Bf 109',
     game: gameTitles('ratweek'), block: interceptorModule, stage: Stage3D,
     create: fighter(messerschmittModule) },
   { id: 'lovac-spitfire-3d', name: 'Spitfire', game: 'Zajednička biblioteka', block: interceptorModule,

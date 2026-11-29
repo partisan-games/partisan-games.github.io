@@ -1,4 +1,4 @@
-import { createCatalog, dimensionOf, findStory, soldierPreviewScale } from './catalog.js'
+import { addressOf, createCatalog, dimensionOf, findStory, soldierPreviewScale } from './catalog.js'
 import Stage2D from './Stage2D.js'
 import { attackControls } from './attackControls.js'
 import standardControls from './standardControls.js'
@@ -49,7 +49,7 @@ async function show({ restart = false } = {}) {
   const turn = ++asked
   const previous = shown
   const { kind, story, look, weapon } = find(location.hash.slice(1))
-  const address = `${kind.id}/${story.id}${look ? '/' + look.id : ''}${weapon ? '/' + weapon.id : ''}`
+  const address = addressOf(kind, story, look, weapon)
   if (location.hash.slice(1) !== address) history.replaceState(null, '', '#' + address)
   // a look of another block is another actor, made anew
   const sameBlock = (previous?.look?.block ?? story.block) === (look?.block ?? story.block)
@@ -123,14 +123,14 @@ const actButtons = names => names.map(name => `<button data-act="${name}">${name
 const lookButtons = (kind, story, current, weapon) => /* html */`
   <fieldset>
     <legend>${story.lookLabel ?? 'Izgled'}</legend>
-    ${story.looks.map(look => `<button data-look="${kind.id}/${story.id}/${look.id}${weapon ? '/' + weapon.id : ''}" aria-pressed="${look === current}">${look.name}</button>`).join('')}
+    ${story.looks.map(look => `<button data-look="${addressOf(kind, story, look, weapon)}" aria-pressed="${look === current}">${look.name}</button>`).join('')}
   </fieldset>`
 
 /** The weapons a block can hold whatever it wears, the one held pressed; each has an address. */
 const weaponButtons = (kind, story, look, current) => /* html */`
   <fieldset>
     <legend>Oružje</legend>
-    ${story.weapons.map(weapon => `<button data-look="${kind.id}/${story.id}/${look.id}/${weapon.id}" aria-pressed="${weapon === current}">${weapon.name}</button>`).join('')}
+    ${story.weapons.map(weapon => `<button data-look="${addressOf(kind, story, look, weapon)}" aria-pressed="${weapon === current}">${weapon.name}</button>`).join('')}
   </fieldset>`
 
 /** The two sides a block can face, the one it faces pressed. */
