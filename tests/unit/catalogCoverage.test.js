@@ -17,7 +17,7 @@ const folders = {
     'ShoreMachineGunSprite.js', 'ShoreDestruction.js', 'shoreNestArt.js'],
   'core/actor/soldiers': ['courierArt.js', 'machineGunnerArt.js', 'RiflemanSprite.js', 'CannonCrewSprite.js', 'MortarCrewSprite.js', 'SkirmisherSprite.js',
     'FlagBearerSprite.js', 'flagBearerArt.js', 'Flag.js', 'MachineGunnerSprite.js', 'GrenadierSprite.js',
-    'TrenchSoldierSprite.js', 'PartisanSprite.js', 'FrontEnemySprite.js', 'frontEnemyArt.js', 'frontStandingArt.js'],
+    'FrontSoldierSprite.js', 'frontAnimation.js', 'PartisanSprite.js', 'frontEnemyArt.js', 'frontStandingArt.js'],
   'core/actor/vehicles': ['TankSprite.js', 'VehicleSprite.js', 'GunCarrierSprite.js', 'RoadVehicleSprite.js', 'roadVehicleArt.js',
     'CrossingVehicle.js'],
   // a bomber's guns are seen in the story of the fighter they fire at

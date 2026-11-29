@@ -7,17 +7,18 @@ import FrontSoldier, { occupier } from '/core/gameplay/bodies/soldiers/FrontSold
 import kinds from '/core/gameplay/frontEnemyKinds.js'
 import atlasFrame from '/core/actor/atlasFrame.js'
 
-let FrontEnemySprite, sideProjection
+let FrontSoldierSprite, frontEnemyArt, sideProjection
 before(async() => {
   createPageElements()
-  ;({ default: FrontEnemySprite } = await import('/core/actor/soldiers/FrontEnemySprite.js'))
+  ;({ default: FrontSoldierSprite } = await import('/core/actor/soldiers/FrontSoldierSprite.js'))
+  ;({ default: frontEnemyArt } = await import('/core/actor/soldiers/frontEnemyArt.js'))
   ;({ sideProjection } = await import('/core/actor/projection.js'))
 })
 
 function fixture(kind, yaw = 0) {
   const body = new FrontSoldier({ ...occupier, x: 5, y: .9, yaw, shotInterval: kinds[kind].shotInterval })
   const projection = sideProjection({ pxPerMeter: 100, groundY: 600 })
-  const view = new FrontEnemySprite(body, { kind, projection })
+  const view = new FrontSoldierSprite(body, { art: frontEnemyArt[kind], projection })
   const { width, height } = view.clip.art
   loadAtlas(view, width * 4, height * 6)
   loadAtlas(view.clip, width * 4, height * 6)
@@ -37,7 +38,7 @@ function fixture(kind, yaw = 0) {
 }
 
 /** The kinds that walk in from an edge; the gunners in hiding only rise and fire. */
-const walkers = Object.keys(kinds).filter(kind => kinds[kind].stride)
+const walkers = Object.keys(kinds)
 
 test('frontal Germans fire at their own cadence and stop when killed', () => {
   for (const kind of Object.keys(kinds)) {
@@ -64,8 +65,8 @@ test('all frontal walkers use actual left/right walks, freeze hits in pause and 
     // where a frame of the atlas starts, with the clear gutter round each cell
     const cell = (column, row) => atlasFrame(width, height, column, row, gutter)
     // a gunner's burst loops for its length within each interval; a rifleman's shot lasts the interval
-    const { burstDuration } = kinds[kind]
-    if (burstDuration) assert.ok(burstDuration < body.shotInterval, 'a burst ends before the next one')
+    const { burst } = frontEnemyArt[kind]
+    if (burst) assert.ok(burst < body.shotInterval, 'a burst ends before the next one')
     else assert.equal(view.clip.seconds('attack'), body.shotInterval, 'the firing animation follows actual shots')
     const collider = { ...body.size }
     body.setState('move')
@@ -124,7 +125,7 @@ test('frontal walkers step as far as they go, so their feet do not slide', t => 
     const { body, view, world, render } = fixture(kind)
     t.after(() => world.end())
     body.setState('move')
-    world.update(kinds[kind].stride / occupier.speed / 4 + .005)
+    world.update(frontEnemyArt[kind].stride / occupier.speed / 4 + .005)
     const { width, height, gutter } = view.clip.art
     assert.equal(render()[0][1], atlasFrame(width, height, 1, 0, gutter)[0], 'a quarter of the drawn stride walked shows the second walk frame')
   }

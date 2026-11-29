@@ -28,13 +28,23 @@ export const partisanMovement = {
   },
 }
 
-const crewDeath = src => ({
+const crewReactions = (src, referenceSize, referenceBounds, bounds) => ({
   view: 'side',
-  src, width: 160, height: 128, anchor: { x: 80, y: 123.52 },
-  clips: { dead: { ms: [100, 120, 140, 140, 160, 180] } },
+  src, width: 512, height: 336, gutter: 4,
+  referenceSize, referenceBounds, bounds,
+  anchor: {
+    x: (bounds[0] + bounds[2]) / 2 + referenceSize[0] / 2 - (referenceBounds[0] + referenceBounds[2]) / 2,
+    y: bounds[3] + referenceSize[1] * .965 - referenceBounds[3],
+  },
+  clips: {
+    hit: { row: 0, ms: [80, 80, 80, 80] },
+    dead: { row: 1, ms: [100, 160, 220, 360] },
+  },
 })
-export const partisanCrewDeath = crewDeath('game-ready/artiljerija/partizanska-posada-death-sprites.webp')
-export const italianCrewDeath = crewDeath('game-ready/artiljerija/italijanska-posada-death-sprites.webp')
+export const partisanCrewDeath = crewReactions('game-ready/artiljerija/partizanska-posada-reakcije.webp',
+  [315.75, 311.5], [45, 15, 268, 295], [149, 32, 362, 312])
+export const italianCrewDeath = crewReactions('game-ready/artiljerija/italijanska-posada-reakcije.webp',
+  [313.5, 313.5], [47, 16, 253, 303], [153, 25, 358, 312])
 
 const { rifleman } = spriteArt
 export const riflemanReload = {

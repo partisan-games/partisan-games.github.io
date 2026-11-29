@@ -54,22 +54,22 @@ for (const [name, file] of [['partizanska', 'partizanska'], ['italijanska', 'ita
     await page.goto(`/pages/catalog.html#vojnici/posada-topa/${name}`)
     await state(page, 'load')
     await state(page, 'dead')
-    await drawn(page, `/${file}-posada-death-sprites.webp`, 800, 0)
+    await drawn(page, `/${file}-posada-reakcije.webp`, 1564, 348)
     await page.waitForTimeout(200)
-    await drawn(page, `/${file}-posada-death-sprites.webp`, 800, 0)
+    await drawn(page, `/${file}-posada-reakcije.webp`, 1564, 348)
     await page.locator('#canvas-2d').screenshot({ path: info.outputPath('crew-fallen.png') })
   })
 
 test('partisan walk and both falls use the prepared atlas through actual state controls', async({ page }, info) => {
   await page.goto('/pages/catalog.html#vojnici/partizanski-strelac')
   await state(page, 'move')
-  await drawn(page, '/partizanski-strelac-movement-sprites.webp', null, 160)
+  await drawn(page, '/partizanski-strelac-standard.webp', null, 468)
   await state(page, 'dead')
-  await drawn(page, '/partizanski-strelac-movement-sprites.webp', 800, 480)
+  await drawn(page, '/partizanski-strelac-standard.webp', 1852, 700)
   await page.locator('#canvas-2d').screenshot({ path: info.outputPath('standing-fall.png') })
   await page.locator('[data-again]').click()
   await state(page, 'dead')
-  await drawn(page, '/partizanski-strelac-movement-sprites.webp', 800, 320)
+  await drawn(page, '/partizanski-strelac-standard.webp', 796, 700)
 })
 
 test('German rifle reload is wired to its model and existing shot cooldown', async({ page }) => {

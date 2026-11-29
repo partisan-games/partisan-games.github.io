@@ -5,7 +5,8 @@ import Scene2D from '/core/Scene2D.js'
 import Background from '/core/objects/Background.js'
 import imageReady from '/core/io/imageReady.js'
 import FrontSoldier, { frontSoldier, trenchSoldier } from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
-import TrenchSoldierSprite from '/core/actor/soldiers/TrenchSoldierSprite.js'
+import FrontSoldierSprite from '/core/actor/soldiers/FrontSoldierSprite.js'
+import { germanTrenchArt, chetnikTrenchArt } from '/core/actor/soldiers/frontStandingArt.js'
 import Cover from '/core/objects/Cover.js'
 import { sideProjection } from '/core/actor/projection.js'
 import Health from '/core/gameplay/Health.js'
@@ -161,7 +162,7 @@ export default class NeretvaScene extends Scene2D {
       const along = x / width
       const at = { x, y: ground + (dug.bow * 4 * along * (1 - along) + dug.rise * (random() * 2 - 1)) * scale }
       const body = new FrontSoldier({ ...trenchSoldier, ...projection.toWorld(at) })
-      const view = new TrenchSoldierSprite(body, { faction, scale, projection, inTrench: true })
+      const view = new FrontSoldierSprite(body, { art: faction === 'nemci' ? germanTrenchArt : chetnikTrenchArt, scale, projection, inTrench: true })
       const cover = new Cover({ ...projection.point(body), scale, kind, flipY: i % 2 ? -1 : 1 })
       return { body, view, cover }
     })

@@ -10,10 +10,11 @@ import { partisanCrewDeath, italianCrewDeath } from '/core/actor/actionArt.js'
  */
 export default class CannonCrewSprite extends StandingSprite {
   constructor(body, { italian = false, projection, camera }) {
-    super(body, italian ? ustanakArt.italianCrew : ustanakArt.partisanCrew, { projection, camera })
+    const reactions = italian ? italianCrewDeath : partisanCrewDeath
+    super(body, italian ? ustanakArt.italianCrew : ustanakArt.partisanCrew, { projection, camera, hitArt: reactions })
     this.loadSound = new Sound('cannon-load.mp3', { volume: .65, profile: 'cannon', spatial: { getPosition: () => this.position } })
     this.sounds.push(this.loadSound)
-    this.deathArt = new ArtClip(italian ? italianCrewDeath : partisanCrewDeath)
+    this.deathArt = new ArtClip(reactions)
     this.children.push(this.deathArt)
   }
 
@@ -37,10 +38,14 @@ export default class CannonCrewSprite extends StandingSprite {
   render(ctx) {
     if (!this.shown) return
     if (this.renderHit(ctx)) return
-    if (this.body.dead && this.deathArt.draw(ctx, {
-      name: 'dead', time: this.body.stateTime, x: this.x, y: this.y + this.height / 2,
-      scaleX: this.width / 128, scaleY: this.height / 128, flip: this.flipY,
-    })) return
+    if (this.body.dead) {
+      const [width, height] = this.deathArt.art.referenceSize
+      this.deathArt.draw(ctx, {
+        name: 'dead', time: this.body.stateTime, x: this.x, y: this.y + this.height / 2,
+        scaleX: this.width / width, scaleY: this.height / height, flip: this.flipY,
+      })
+      return
+    }
     super.render(ctx)
   }
 }

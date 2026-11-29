@@ -81,7 +81,8 @@ test('the covered gunner shares his crouch, steps, long burst and terminal fall 
 test('the automatar walks, sustains a burst, reacts to hits and keeps his final fallen pose', async() => {
   const { sideProjection } = await import('/core/actor/projection.js')
   const { default: FrontSoldier, occupier } = await import('/core/gameplay/bodies/soldiers/FrontSoldier.js')
-  const { default: FrontEnemySprite } = await import('/core/actor/soldiers/FrontEnemySprite.js')
+  const { default: FrontSoldierSprite } = await import('/core/actor/soldiers/FrontSoldierSprite.js')
+  const { default: frontEnemyArt } = await import('/core/actor/soldiers/frontEnemyArt.js')
   const story = stories.find(({ id }) => id === 'otpisani-automatar')
   let view
   const stage = { width: 800, height: 600, cameraX: 0, cameraY: 0,
@@ -129,7 +130,7 @@ test('the automatar walks, sustains a burst, reacts to hits and keeps his final 
   }
   assert.equal(new Set(flashPositions).size, 4, 'the flash follows the muzzle through recoil')
   const survivor = new FrontSoldier({ ...occupier, health: 10 })
-  const survivorView = new FrontEnemySprite(survivor, { kind: 'submachineGunner', projection: stage.projection, camera: stage })
+  const survivorView = new FrontSoldierSprite(survivor, { art: frontEnemyArt.submachineGunner, projection: stage.projection, camera: stage })
   survivor.takeHit(1)
   survivorView.update(0)
   assert.equal(survivorView.animation.name, 'hit')

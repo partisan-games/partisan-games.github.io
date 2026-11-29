@@ -142,7 +142,9 @@ test('neretva: the Germans hold the trenches first, the partisans cross the rive
   scene.init()
   scene.clear = () => {}
   t.after(() => scene.end())
-  const factions = () => new Set(scene.sveSvabe.map(({ view }) => view.faction))
+  const { germanTrenchArt, chetnikTrenchArt } = await import('/core/actor/soldiers/frontStandingArt.js')
+  const factionOf = new Map([[germanTrenchArt, 'nemci'], [chetnikTrenchArt, 'cetnici']])
+  const factions = () => new Set(scene.sveSvabe.map(({ view }) => factionOf.get(view.art)))
   t.mock.method(scene.ui, 'showMessage')
   assert.deepEqual([...factions()], ['nemci'])
   assert.ok(scene.background.image.src.endsWith('/neretva-1943-nemci.png'))

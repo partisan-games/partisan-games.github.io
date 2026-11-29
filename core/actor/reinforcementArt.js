@@ -1,4 +1,5 @@
 import spriteArt from './spriteArt.js'
+import { partisanCrewDeath, italianCrewDeath } from './actionArt.js'
 
 const { rifleman } = spriteArt
 
@@ -1205,84 +1206,8 @@ export const actorArt = {
       366
     ]
   },
-  'partisan-crew-hit': {
-    view: 'side',
-    'src': 'game-ready/artiljerija/partisan-crew-hit-sprites.webp',
-    'width': 324,
-    'height': 320,
-    'anchor': {
-      'x': 162.0,
-      'y': 316
-    },
-    'bounds': [
-      67,
-      37,
-      282,
-      316
-    ],
-    'facing': 1,
-    'clips': {
-      'hit': {
-        'row': 0,
-        'ms': [
-          80.0,
-          80.0,
-          80.0,
-          80.0
-        ],
-        'loop': false
-      }
-    },
-    'referenceSize': [
-      316,
-      312
-    ],
-    'referenceBounds': [
-      45,
-      15,
-      268,
-      295
-    ]
-  },
-  'italian-crew-hit': {
-    view: 'side',
-    'src': 'game-ready/artiljerija/italian-crew-hit-sprites.webp',
-    'width': 322,
-    'height': 322,
-    'anchor': {
-      'x': 161.0,
-      'y': 318
-    },
-    'bounds': [
-      57,
-      32,
-      262,
-      318
-    ],
-    'facing': 1,
-    'clips': {
-      'hit': {
-        'row': 0,
-        'ms': [
-          80.0,
-          80.0,
-          80.0,
-          80.0
-        ],
-        'loop': false
-      }
-    },
-    'referenceSize': [
-      314,
-      314
-    ],
-    'referenceBounds': [
-      47,
-      16,
-      253,
-      303
-    ]
-  },
+  'partisan-crew-hit': partisanCrewDeath,
+  'italian-crew-hit': italianCrewDeath,
   'grenadier-hit': {
     view: 'side',
     'src': 'game-ready/vojnici/grenadier-hit-sprites.webp',

@@ -165,7 +165,7 @@ test('gun crews retain visible scale and ground contact during a hit, both armie
     t.after(() => world.end())
     loaded(view, ...item.size)
     const hit = view.hitReaction.art
-    loaded(view.hitReaction, hit.width * 4, hit.height)
+    loaded(view.hitReaction, (hit.width + 2 * (hit.gutter ?? 0)) * 4, hit.height + 2 * (hit.gutter ?? 0))
     view.render(paint)
     const idle = draws.at(-1), sourceHeight = item.size[1] / item.rows
     const height = (item.bottom - item.top) * idle[8] / sourceHeight

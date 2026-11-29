@@ -2,9 +2,8 @@ import { attackLabels } from '/core/io/keys.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import Scene2D from '/core/Scene2D.js'
 import FrontSoldier, { occupier } from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
-import FrontEnemySprite from '/core/actor/soldiers/FrontEnemySprite.js'
-import { coveredMachineGunner } from '/core/actor/soldiers/frontEnemyArt.js'
-import TrenchSoldierSprite from '/core/actor/soldiers/TrenchSoldierSprite.js'
+import frontEnemyArt, { coveredMachineGunner } from '/core/actor/soldiers/frontEnemyArt.js'
+import FrontSoldierSprite from '/core/actor/soldiers/FrontSoldierSprite.js'
 import enemyKinds from '/core/gameplay/frontEnemyKinds.js'
 import { sideProjection } from '/core/actor/projection.js'
 import { showCrosshair, hideCrosshair } from '/core/io/crosshair.js'
@@ -35,7 +34,7 @@ const doorLineup = ['rifleman', 'submachineGunner', 'sentry', 'nemac']
  * How fast the street slides by, in screen heights a second; how long, in seconds, a German in hiding waits before he
  * fires and how long he fires before he hides again; and what share of the Germans step out of hiding.
  */
-const pace = { slide: .03, aim: [.6, 1.4], exposed: [2.5, 4], ambushShare: .7 }
+const pace = { slide: .03, aim: [.9, 1.8], exposed: [2.5, 4], ambushShare: .7 }
 const tankArrival = 9
 /**
  * The Red Army's help (owner, 2026-11-27): once a street, `arrival` seconds into it and once no German vehicle is on
@@ -139,14 +138,10 @@ export default class OtpisaniScene extends Scene2D {
   /** A German at `x` panorama pixels, with what draws him there. */
   occupierAt(place, x, kind, options = {}) {
     const projection = this.projectionAt(place)
-    // the full figure stands with its feet on its point, the others with their middle
-    const body = new FrontSoldier({ ...occupier, x: x * this.scale / projection.length(1), y: kind === 'nemac' ? 0 : .9,
+    const body = new FrontSoldier({ ...occupier, x: x * this.scale / projection.length(1), y: .9,
       shotInterval: enemyKinds[kind]?.shotInterval ?? occupier.shotInterval, ...options })
-    // the full figure is drawn at its art's own scale unless told how many of its pixels make a metre here
-    const view = kind === 'nemac'
-      ? new TrenchSoldierSprite(body, { faction: 'nemci', projection, camera: this,
-        scale: projection.length(1) / germanTrenchArt.pixelsPerMetre })
-      : new FrontEnemySprite(body, { kind, projection, camera: this })
+    const art = kind === 'nemac' ? germanTrenchArt : frontEnemyArt[kind]
+    const view = new FrontSoldierSprite(body, { art, projection, camera: this })
     return { body, view }
   }
 
@@ -163,7 +158,7 @@ export default class OtpisaniScene extends Scene2D {
     const kind = lineup[this.spawned++ % lineup.length]
     const { body, view } = this.occupierAt(street, edge, kind, { yaw: fromLeft ? 0 : Math.PI, initial: 'move' })
     this.occupiers.push({ body, view })
-    this.walks.set(body, { walked: 0, walkTime: randomInRange(.7, 3.2) })
+    this.walks.set(body, { walked: 0, walkTime: randomInRange(1, 3.5) })
     this.add(body, view)
   }
 
@@ -337,7 +332,7 @@ export default class OtpisaniScene extends Scene2D {
     const view = shown.view ?? shown
     const sunk = (shown.sunk ?? 0) * view.height
     const height = view.targetHeight ?? view.height
-    return (view.inTrench === false ? view.y - view.height / 2 : view.y + (view.height - height) / 2) + sunk
+    return view.y + (view.height - height) / 2 + sunk
   }
 
   fell(body, options) {

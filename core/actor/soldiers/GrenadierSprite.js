@@ -4,26 +4,35 @@ import GrenadeSprite from '/core/actor/projectiles/GrenadeSprite.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import { assets } from '/config.js'
 import { grenadeThrow } from '/core/gameplay/bodies/soldiers/SideSoldier.js'
+import atlasFrame from '/core/actor/atlasFrame.js'
 
 /** The atlas: its rows, with their frames and seconds; how long it keeps walking after a stop, and its stride. */
-const clips = { idle: { row: 0, frames: 2, seconds: .6 }, walk: { row: 1, frames: 8, seconds: .8 }, dead: { row: 2, frames: 6, seconds: .6 } }
+const clips = { idle: { row: 0, frames: 4, seconds: .6 }, walk: { row: 1, frames: 8, seconds: .8 },
+  dead: { row: 0, frames: 4, columns: [4, 5, 6, 7], seconds: .6 } }
 const columns = 8
-export const grenadierArt = { view: 'side', src: 'game-ready/vojnici/bombas-sprites.webp', clips, columns }
-/** The throw, drawn to the right from his standing pose, in its own atlas of eight frames, and the seconds of each. */
-const throwArt = { view: 'side', src: 'game-ready/vojnici/bombas-throw-right-sprites.webp', frames: [.1, .1, .1, .1, .08, .1, .1, .12] }
+const throwFrames = [.1, .1, .1, .1, .08, .1, .1, .12]
+export const grenadierArt = { view: 'side', src: 'game-ready/vojnici/bombas-original-dorada.webp', clips, columns,
+  width: 256, height: 256, gutter: 4, anchor: { x: 128, y: 128 },
+  referenceSize: [165, 180], standingPixels: 180,
+  releaseHand: { x: 165.5, y: 45.5 },
+  throw: { view: 'side', src: 'game-ready/vojnici/bombas-original-dorada.webp', row: 2 },
+}
+export const grenadier2Art = { ...grenadierArt, src: 'game-ready/vojnici/bombas-2-sprites.webp',
+  throw: { view: 'side', src: 'game-ready/vojnici/bombas-2-sprites.webp', row: 2 },
+}
 
 /** The seconds the throw's frames are drawn for, which play faster or slower to last as long as his throw. */
-const throwArtSeconds = throwArt.frames.reduce((sum, length) => sum + length)
+const throwArtSeconds = throwFrames.reduce((sum, length) => sum + length)
 
 /** The frame of the throw `seconds` into his throw; the last one holds. */
 function throwFrame(seconds) {
   const drawn = seconds * throwArtSeconds / grenadeThrow.duration
   let end = 0
-  for (const [frame, length] of throwArt.frames.entries()) {
+  for (const [frame, length] of throwFrames.entries()) {
     end += length
     if (drawn < end) return frame
   }
-  return throwArt.frames.length - 1
+  return throwFrames.length - 1
 }
 const slowDown = .15
 /** Pixels between two footsteps, and the speed in metres a second at which the walk plays at its own pace. */
@@ -35,17 +44,18 @@ const step = { every: 35, pace: 4 }
  * body.
  */
 export default class GrenadierSprite extends BodySprite {
-  constructor(body, { projection, camera }) {
-    super(body, grenadierArt.src, { projection, camera, z: -1, hitReaction: false })
+  constructor(body, { projection, camera, art = grenadierArt }) {
+    super(body, art.src, { projection, camera, z: -1, hitReaction: false })
+    this.art = art
     this.stepSound = new Sound('footstep-gravel-01.mp3', { variants: ['footstep-gravel-02.mp3', 'footstep-gravel-03.mp3', 'footstep-gravel-04.mp3'],
       profile: 'footstep', spatial: { getPosition: () => this.position } })
     this.hitSound = new Sound('body-impact-01.mp3', { profile: 'impact', spatial: { getPosition: () => this.position } })
     this.throwSound = new Sound('grenade-throw.mp3', { volume: .65, profile: 'footstep', spatial: { getPosition: () => this.position } })
     this.sounds.push(this.stepSound, this.hitSound, this.throwSound)
     this.throwsSeen = body.shotsFired
-    this.blood = new FallingBlood({ fallTime: clips.dead.seconds })
+    this.blood = new FallingBlood({ fallTime: art.clips.dead.seconds })
     this.throwImage = new Image()
-    this.throwImage.src = assets.images + throwArt.src
+    this.throwImage.src = assets.images + art.throw.src
     this.children.push(this.blood, new GrenadeSprite(body.grenade, { projection, camera }))
     this.clip = 'idle'
     this.clipTime = 0
@@ -65,6 +75,7 @@ export default class GrenadierSprite extends BodySprite {
   }
 
   update(dt) {
+    const { clips } = this.art
     const before = { x: this.x, y: this.y }
     super.update(dt)
     const { body } = this
@@ -112,15 +123,16 @@ export default class GrenadierSprite extends BodySprite {
 
   /** The frame of `clip` it shows now, in its atlas: the image and the source rectangle. */
   get frame() {
+    const { width, height, gutter, clips, throw: throwing } = this.art
     if (this.clip === 'throw') {
-      const image = this.throwImage, width = image.naturalWidth / throwArt.frames.length
-      return { image, x: throwFrame(this.body.stateTime) * width, y: 0, width, height: image.naturalHeight }
+      const [x, y] = atlasFrame(width, height, throwFrame(this.body.stateTime), throwing.row, gutter)
+      return { image: this.throwImage, x, y, width, height }
     }
     const clip = clips[this.clip]
-    const width = this.image.naturalWidth / columns, height = this.image.naturalHeight / 3
     const time = this.clip === 'dead' ? this.clipTime : this.clipTime % clip.seconds
     const frame = Math.min(clip.frames - 1, Math.floor(time / clip.seconds * clip.frames))
-    return { image: this.image, x: frame * width, y: clip.row * height, width, height }
+    const [x, y] = atlasFrame(width, height, clip.columns?.[frame] ?? frame, clip.row, gutter)
+    return { image: this.image, x, y, width, height }
   }
 
   render(ctx) {
@@ -132,7 +144,10 @@ export default class GrenadierSprite extends BodySprite {
     ctx.translate(this.x - this.body.forward * recoil, this.y)
     // drawn facing right, he is mirrored whole to face left, the way he walks and throws
     ctx.scale(this.body.forward, 1)
-    ctx.drawImage(image, x, y, width, height, -this.width / 2, -this.height / 2, this.width, this.height)
+    const { anchor, referenceSize: [rw, rh] } = this.art
+    const sx = this.width / rw, sy = this.height / rh
+    if (this.art.gutter) ctx.imageSmoothingEnabled = false
+    ctx.drawImage(image, x, y, width, height, -anchor.x * sx, -anchor.y * sy, width * sx, height * sy)
     ctx.restore()
   }
 }

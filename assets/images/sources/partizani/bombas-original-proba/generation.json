@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-29",
+  "generator": "OpenAI image_gen",
+  "status": "Owner approved recognizable identity/style and requested animation continuation on2026-11-29; full animation atlas in ../bombas-original-animacije/generation.json. Full animations await owner visual review.",
+  "prompt": "Gently refine THIS EXACT original pixel-art game character in ONE single identical full-body idle pose. This is NOT a new character, NOT a realistic remake or redesign. The owner loves the original and must recognize it instantly. Preserve its EXACT distinctive slim long-legged silhouette, head size, body and limb proportions, three-quarter frontal view looking SCREEN RIGHT, same pose and hand positions, GREY flat folded sidecap with TINY red star at screen-right edge, short chestnut/dark hair, simple clean-shaven face, straight plain light grey jacket OPEN in the center over a broad pure BLACK shirt area, two narrow light grey vertical webbing straps either side of the open black center, modest olive belt pouches, plain olive trousers, tall pure black boots. LEFT arm extends horizontally toward SCREEN LEFT holding the short BLACK stick grenade upright at an angle; RIGHT arm holds the SAME very LONG narrow dark grey rifle diagonally UP to SCREEN RIGHT, barrel above head. Keep the same gun length and tilt, cap shape, hairline, broad flat black open jacket center, slim torso, olive trouser tone and black boot shapes. Only improve the ambiguous eye/nose/chin with a FEW crisp readable pixels, give both little hands clear but simple grip silhouettes, and clean stair-stepped contours and the joins of jacket/sleeves. Restrained broad FLAT color clusters, only2or3 shades per material, selective thin dark contour, no fabric noise or bright contrast patches. It should still feel like the original slightly naive classic hand-drawn small sprite, only carefully restored with genuine native details for a180pixel standing figure. NOT an anatomically muscular hero, broad shoulders, cute anime, chibi, big head, facial portrait, photorealism, detailed buttons/pockets, added equipment, realistic painted shading or camouflage. Draw just ONE complete figure with true transparent alpha around it, generous margin around the rifle tip/boots/grenade. No scene, ground, shadow, frames, labels, text, comparison or additional figure. Pixel art rendering with crisp intentional pixel clusters and no blur, without simply upscaling the original. EXACT original identity, stance and proportions take priority over detail.",
+  "reference": "original.png",
+  "referenceAtlas": "assets/images/game-ready/vojnici/bombas-sprites.webp",
+  "source": "pose-refined.png",
+  "output": "assets/images/game-ready/vojnici/bombas-original-proba.webp",
+  "comparison": "poredjenje.png",
+  "standingPixels": 180,
+  "preparation": "Crop alpha>=128 bounds, nearest-neighbour technical registration to180px; original displayed at same180px and70px for comparison. Generated drawing, not local procedural painting.",
+  "initialSource": "pose.png",
+  "sha256": {
+    "pose-refined.png": "fb1e9d484b1a66f2f343d52abde66aa77b85fc4fb7672dc225fd37054a4306cc",
+    "original.png": "813704b0161d2b66e57de2750489f5675e5c4852dd57731e43fa1d14ff95be4d",
+    "assets/images/game-ready/vojnici/bombas-original-proba.webp": "fe72a91bc0deb74bbbbe7701093d2f5ab660d99cc4f838c91fd096ec45dd0c31"
+  }
+}

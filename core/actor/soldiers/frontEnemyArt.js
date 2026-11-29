@@ -10,6 +10,7 @@ export const coveredMachineGunner = {
   muzzle: [141, 114],
   attackMuzzles: [[141, 114], [143, 112], [141, 112], [144, 116]],
   targetPixels: { idle: 200, attack: 215 },
+  sound: 'rafal.mp3', stride: 1, burst: 1.2, burstShotInterval: .1,
   clips: {
     idle: { row: 0, frameColumns: [0, 1, 0, 1], ms: [700, 700, 700, 700], loop: true },
     'walkLeft': { row: 1, ms: [170, 170, 170, 170], loop: true },
@@ -21,6 +22,7 @@ export const coveredMachineGunner = {
 }
 
 export const submachineGunner = {
+  sound: 'rafal.mp3', stride: 1.36, burst: .8, burstShotInterval: .1,
   view: 'front',
   src: 'game-ready/vojnici/otpisani-submachine-gunner-pixel-sprites.webp',
   width: 256,
@@ -45,6 +47,7 @@ export default {
   machineGunner: coveredMachineGunner,
   'rifleman': {
     view: 'front',
+    sound: 'rifle.mp3', stride: 1.27,
     'src': 'game-ready/vojnici/otpisani-rifleman-pixel-sprites.webp',
     'width': 512,
     'height': 512,
@@ -122,6 +125,7 @@ export default {
   },
   'sentry': {
     view: 'front',
+    sound: 'rifle.mp3', stride: 1.34,
     'src': 'game-ready/vojnici/otpisani-sentry-pixel-sprites.webp',
     'width': 512,
     'height': 512,

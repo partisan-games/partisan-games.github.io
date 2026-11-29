@@ -52,16 +52,16 @@ test('front-facing soldier views load their own poses and draw without owning a 
   createPageElements()
   const draws = []
   const context = { globalAlpha: 1, save() {}, restore() {}, translate() {}, rotate() {},
-    scale() {}, fillRect() {}, drawImage: (...args) => draws.push(args) }
+    scale() {}, fillRect() {}, beginPath() {}, rect() {}, clip() {}, drawImage: (...args) => draws.push(args) }
   t.mock.method(HTMLCanvasElement.prototype, 'getContext', () => context)
-  const { default: TrenchSoldierSprite } = await import('/core/actor/soldiers/TrenchSoldierSprite.js')
+  const { default: FrontSoldierSprite } = await import('/core/actor/soldiers/FrontSoldierSprite.js')
+  const { germanTrenchArt, chetnikTrenchArt } = await import('/core/actor/soldiers/frontStandingArt.js')
   const { sideProjection } = await import('/core/actor/projection.js')
   for (const faction of ['nemci', 'cetnici']) for (const scale of [1, .5]) {
     const body = new FrontSoldier({ ...trenchSoldier, x: 10 })
-    const view = new TrenchSoldierSprite(body, { faction, scale, inTrench: true, projection: sideProjection({ pxPerMeter: 22, groundY: 500 }) })
+    const view = new FrontSoldierSprite(body, { art: { nemci: germanTrenchArt, cetnici: chetnikTrenchArt }[faction], scale, inTrench: true, projection: sideProjection({ pxPerMeter: 22, groundY: 500 }) })
     assert.ok(view.image.src.endsWith(view.art.src))
-    loadAtlas(view, 992, 1320)
-    await view.imageLoaded
+    loadAtlas(view.clip, 992, 1320)
     assert.deepEqual([view.width, view.height], [68 * scale, 76 * scale])
     assert.equal(view.y, 500 - 24 * scale)
     draws.length = 0
@@ -74,18 +74,19 @@ test('front-facing soldier views load their own poses and draw without owning a 
       view.render(context)
     }
     assert.ok(draws.length > 0)
-    assert.ok(draws.every(([image]) => image === view.image), 'both armies draw from their one atlas')
+    assert.ok(draws.every(([image]) => image === view.clip.image), 'both armies draw from their one atlas')
   }
 })
 
 test('the full front figure steps only as it covers ground', async() => {
   createPageElements()
-  const { default: TrenchSoldierSprite } = await import('/core/actor/soldiers/TrenchSoldierSprite.js')
+  const { default: FrontSoldierSprite } = await import('/core/actor/soldiers/FrontSoldierSprite.js')
+  const { germanTrenchArt } = await import('/core/actor/soldiers/frontStandingArt.js')
   const { sideProjection } = await import('/core/actor/projection.js')
   const projection = sideProjection({ pxPerMeter: 100, groundY: 500 })
   const frameOf = body => {
-    const view = new TrenchSoldierSprite(body, { projection })
-    loadAtlas(view, 992, 1320)
+    const view = new FrontSoldierSprite(body, { art: germanTrenchArt, projection })
+    loadAtlas(view.clip, 992, 1320)
     body.setState('move')
     body.update(.2)
     view.update(.2)
@@ -101,11 +102,12 @@ test('the full front figure steps only as it covers ground', async() => {
 
 test('the redrawn German and Chetnik have a hit reaction and a terminal fall in both games', async() => {
   createPageElements()
-  const { default: TrenchSoldierSprite } = await import('/core/actor/soldiers/TrenchSoldierSprite.js')
+  const { default: FrontSoldierSprite } = await import('/core/actor/soldiers/FrontSoldierSprite.js')
+  const { germanTrenchArt, chetnikTrenchArt } = await import('/core/actor/soldiers/frontStandingArt.js')
   const { sideProjection } = await import('/core/actor/projection.js')
   for (const faction of ['nemci', 'cetnici']) for (const body of [new FrontSoldier(trenchSoldier), new FrontSoldier({ ...occupier, health: 10 })]) {
-    const view = new TrenchSoldierSprite(body, { faction, projection: sideProjection({ pxPerMeter: 100, groundY: 500 }) })
-    loadAtlas(view, 992, 1320)
+    const view = new FrontSoldierSprite(body, { art: { nemci: germanTrenchArt, cetnici: chetnikTrenchArt }[faction], projection: sideProjection({ pxPerMeter: 100, groundY: 500 }) })
+    loadAtlas(view.clip, 992, 1320)
     const draws = []
     const ctx = { save() {}, restore() {}, translate() {}, scale() {}, drawImage: (...args) => draws.push(args) }
     body.takeHit(1)
@@ -120,4 +122,21 @@ test('the redrawn German and Chetnik have a hit reaction and a terminal fall in 
     body.setState('move')
     assert.equal(body.state, 'dead')
   }
+})
+
+test('seen from the front a soldier shows a hit over his steps and fires each shot only for its burst', async() => {
+  const { default: frontAnimation } = await import('/core/actor/soldiers/frontAnimation.js')
+  const { coverSoldierArt: art } = await import('/core3d/actor/soldiers/CoverSoldierSprite.js')
+  const soldier = new FrontSoldier({ shotInterval: 1 })
+  const view = { hitTime: Infinity, walkName: 'walkLeft', walked: 0, burst: .4 }
+  soldier.moveTo({ x: 5, z: 0 })
+  assert.equal(frontAnimation(soldier, art, view).name, 'walkLeft')
+  assert.equal(frontAnimation(soldier, art, { ...view, hitTime: 0 }).name, 'hit')
+  soldier.setState('attack')
+  live(soldier, .2)
+  assert.equal(frontAnimation(soldier, art, view).name, 'attack')
+  live(soldier, .4)
+  assert.equal(frontAnimation(soldier, art, view).name, 'idle')
+  soldier.takeHit(soldier.health.maximum)
+  assert.equal(frontAnimation(soldier, art, { ...view, hitTime: 0 }).name, 'dead')
 })

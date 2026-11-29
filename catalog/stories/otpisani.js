@@ -1,5 +1,5 @@
 import FrontSoldier, * as frontSoldierModule from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
-import FrontEnemySprite from '/core/actor/soldiers/FrontEnemySprite.js'
+import FrontSoldierSprite from '/core/actor/soldiers/FrontSoldierSprite.js'
 import enemyKinds from '/core/gameplay/frontEnemyKinds.js'
 import { yawOf } from './helpers.js'
 import frontEnemyArt from '/core/actor/soldiers/frontEnemyArt.js'
@@ -25,7 +25,7 @@ export const soldiers = [
     const Soldier = gunner ? MachineGunnerPreview : FrontSoldier
     const body = new Soldier({ ...frontSoldierModule.occupier, x: stage.width / 2 / stage.projection.pxPerMeter, y: .9,
       yaw: yawOf(way), shotInterval: gunner ? 2.6 : enemyKinds[kind].shotInterval })
-    stage.add(body, new FrontEnemySprite(body, { kind, projection: stage.projection, camera: stage,
-      burstDuration: gunner ? 2 : undefined }))
+    stage.add(body, new FrontSoldierSprite(body, { art: frontEnemyArt[kind], projection: stage.projection, camera: stage,
+      burst: gunner ? 2 : undefined }))
     return body
   } }))

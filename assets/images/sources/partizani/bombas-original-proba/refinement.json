@@ -1,0 +1,9 @@
+{
+  "generator": "OpenAI image_gen",
+  "inputs": [
+    "pose.png",
+    "original.png"
+  ],
+  "output": "pose-refined.png",
+  "prompt": "Edit ONLY the grenade in the far SCREEN LEFT outstretched hand of the FIRST image (the restored simple pixel sprite). The SECOND image is the beloved original reference. In the first image the grenade became too tiny and grey, almost a knife. Restore the original's clearly visible BLACK STICK GRENADE: a broad black cylindrical/rectangular head ABOVE a short handle, held at the SAME grip point in the LEFT outstretched hand, tilted slightly upward-left just like the second original image. Approximately DOUBLE the tiny grenade's current head size so the full held grenade is about the height of the character's cap plus face. Black head with at most one charcoal-grey highlight, not a silver dagger or long sword. Keep every other part of FIRST image unchanged: exact figure pose/silhouette/proportions, simple low-detail flat pixel style, face, grey folded cap, plain grey open jacket, black shirt, olive trousers and pouches, black boots, and LONG narrow rifle angled upward on SCREEN RIGHT. Do not alter the right-hand rifle. No redesign, additional details, new shading or additional people. Single complete figure, exactly same framing and TRUE transparent background; include original full boots and rifle tip."
+}

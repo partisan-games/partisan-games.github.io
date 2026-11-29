@@ -1,5 +1,6 @@
 import { Group, Quaternion } from 'three'
-import atlasFrame, { sampleArtClip } from '/core/actor/atlasFrame.js'
+import atlasFrame, { sampleArtClip, clipSeconds } from '/core/actor/atlasFrame.js'
+import frontAnimation from '/core/actor/soldiers/frontAnimation.js'
 import { frontSoldier } from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
 import { billboard } from '/core3d/assets/pixelArt.js'
 import Sound from '/core/io/audio/SoundSource.js'
@@ -21,8 +22,6 @@ export const coverSoldierArt = {
 }
 
 const { width, height, gutter, anchor, muzzle, clips } = coverSoldierArt
-const clipSeconds = clip => clip.ms.reduce((sum, ms) => sum + ms, 0) / 1000
-const walkSeconds = clipSeconds(clips.walkLeft)
 const hitSeconds = clipSeconds(clips.hit)
 const flashSeconds = .055
 const upperTop = 17
@@ -76,8 +75,9 @@ export default class CoverSoldierSprite {
     this.whole.visible = !body.inCover
     this.upper.visible = body.inCover && (body.state === 'aim' || body.state === 'attack'
       || body.dead && body.stateTime < frontSoldier.fallTime)
-    const firing = body.state === 'attack' && body.stateTime % frontSoldier.shotInterval < flashSeconds
-    const { name, time } = this.animation(firing)
+    const firing = body.state === 'attack' && body.stateTime % body.shotInterval < flashSeconds
+    const { hitTime, walkName, walked } = this
+    const { name, time } = frontAnimation(body, coverSoldierArt, { hitTime, walkName, walked })
     if (this.whole.visible) {
       showPose(this.whole, name, time, 0, height)
       // Scale around the boot anchor so a breath moves the shoulders by about two pixels at catalogue scale.
@@ -97,15 +97,6 @@ export default class CoverSoldierSprite {
     const across = vx * rightX + vz * rightZ
     if (Math.abs(across) > 1e-6) this.walkName = across < 0 ? 'walkLeft' : 'walkRight'
     this.walked += Math.hypot(vx, vz) * dt
-  }
-
-  animation(firing) {
-    const { state, stateTime, dead } = this.body
-    if (dead) return { name: 'dead', time: stateTime }
-    if (this.hitTime < hitSeconds) return { name: 'hit', time: this.hitTime }
-    if (state === 'move') return { name: this.walkName, time: this.walked / coverSoldierArt.stride * walkSeconds }
-    if (state === 'aim' || state === 'attack') return { name: 'attack', time: firing ? clips.attack.ms[0] / 1000 : 0 }
-    return { name: 'idle', time: stateTime }
   }
 
   updateFlash(firing) {

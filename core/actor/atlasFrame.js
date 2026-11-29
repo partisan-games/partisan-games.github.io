@@ -3,6 +3,9 @@ export default function atlasFrame(width, height, column, row, gutter = 0) {
   return [column * (width + 2 * gutter) + gutter, row * (height + 2 * gutter) + gutter, width, height]
 }
 
+/** Seconds a timed clip lasts. */
+export const clipSeconds = clip => clip.ms.reduce((sum, ms) => sum + ms, 0) / 1000
+
 /** Samples the same timed clip for a canvas view or a billboard texture. */
 export function sampleArtClip(clip, seconds, reverse = false) {
   const duration = clip.ms.reduce((sum, ms) => sum + ms, 0)

@@ -92,14 +92,15 @@ test('each German in the lineup falls when shot in the chest, crossing or in hid
     for (const { body, view: shown } of scene.occupiers) {
       const view = shown.view ?? shown
       // the chest is two thirds of the way up the figure, whose feet are at the bottom of its picture
-      const feet = view.inTrench === false ? view.y : view.y + view.height / 2
+      const feet = view.y + view.height / 2
       shoot(scene, view.x, feet - (view.targetHeight ?? view.height) * .65)
       assert.equal(body.dead, true, `${view.constructor.name} falls when shot in the chest`)
     }
   }
 })
 
-test('the new gunners fire from doorways and cover, then stop after a hit', t => {
+test('the new gunners fire from doorways and cover, then stop after a hit', async t => {
+  const { default: frontEnemyArt } = await import('/core/actor/soldiers/frontEnemyArt.js')
   const scene = createScene(t, .1)
   const door = streets[0].spots.find(spot => !spot.opening && spot.from > 60)
   const cover = streets[0].spots.find(spot => spot.opening && spot.opening.top === undefined)
@@ -107,10 +108,10 @@ test('the new gunners fire from doorways and cover, then stop after a hit', t =>
     scene.cameraX = Math.max(0, spot.from * scene.scale - 100)
     scene.ambush(spot)
     // The first enemy in each rotation remains a rifleman.
-    if (scene.occupiers.at(-1).view.view.kind !== kind) scene.ambush(spot)
+    if (scene.occupiers.at(-1).view.view.art !== frontEnemyArt[kind]) scene.ambush(spot)
     const { body, view: shown } = scene.occupiers.at(-1)
     const { view } = shown
-    assert.equal(view.kind, kind)
+    assert.equal(view.art, frontEnemyArt[kind])
     assert.equal(view.animation.name, 'idle')
     assert.equal(body.shotsFired, 0)
     shown.update(shown.riseTime)

@@ -1,0 +1,235 @@
+{
+  "date": "2026-11-29",
+  "generator": "OpenAI image_gen",
+  "purpose": "New hit/fall extensions of approved Ustanak gun crews; original idle/loading/fire/recoil images retained.",
+  "cell": [
+    512,
+    336
+  ],
+  "gutter": 4,
+  "standingPixels": null,
+  "view": "side",
+  "clips": {
+    "hit": {
+      "row": 0,
+      "ms": [
+        80,
+        80,
+        80,
+        80
+      ]
+    },
+    "dead": {
+      "row": 1,
+      "ms": [
+        100,
+        160,
+        220,
+        360
+      ]
+    }
+  },
+  "historicalContext": {
+    "setting": "Ustanak, Montenegro, July 1941; generic partisan and Italian gun loaders, no specific unit attribution.",
+    "reference": "docs/ISTORIJA.md#crna-gora-jul-1941--polazište-za-igru-ustanak",
+    "uniforms": "Existing approved costume retained. These are action extensions, not newly verified historical uniform reconstructions."
+  },
+  "actors": [
+    {
+      "key": "partizanska",
+      "source": "partizanska.png",
+      "reference": "assets/images/game-ready/artiljerija/partizanska-posada-sprites.webp",
+      "referenceSize": [
+        315.75,
+        311.5
+      ],
+      "referenceBounds": [
+        45,
+        15,
+        268,
+        295
+      ],
+      "output": "assets/images/game-ready/artiljerija/partizanska-posada-reakcije.webp",
+      "cuts": [
+        [
+          0,
+          443,
+          887,
+          1330,
+          1774
+        ],
+        [
+          0,
+          440,
+          850,
+          1285,
+          1774
+        ]
+      ],
+      "sourceRows": [
+        0,
+        450,
+        887
+      ],
+      "targetHeight": 280,
+      "prompt": "Draw supplementary sprite poses of EXACTLY the LEFT character in the reference pair: a clean side-view adult Yugoslav partisan artillery loader with a SMALL DARK MUSTACHE, black hair under his olive folded cap, plain dark BROWN jacket, OLIVE trousers, dark charcoal boots, brown diagonal belt and olive hip pouch. He kneels on his rear left knee facing SCREEN RIGHT, right shin upright in front. The right-hand Italian in the reference is NOT the requested subject. Keep precisely the existing left character's broad clean flat color clusters, selective thick near-black outline, very simple face, 2-3 shades per material and anatomically adult proportions. No realism, painterly details, anime, chibi or camouflage. This is an action-extension sheet of an already approved simple pixel game character, not a new design. EXACTLY FOUR COLUMNS and TWO ROWS, EIGHT isolated complete poses on true transparent background. Generous clear gaps, identical head/body/boot scale in every cell. Each upright kneeling body approx 280 pixels tall for genuine detail; complete collapsed body also same physical man. Row1 FOUR subtle nonfatal KNEELING HIT REACTIONS: small shoulder jolt, braces, slight flinch, recovers original kneeling posture. Tiny dark crimson wound on jacket, no big blood effects. Keep holding the reference's olive artillery shell in both hands throughout these four hits. Row2 FOUR phases of KNEELING FALL: begins tilted from same one-knee posture, loses balance with shoulder and hips rotating, sinks to hip/elbow with legs relaxing, finally fully horizontal relaxed motionless body side-lying with shell set down beside hands and modest visible dark-red mark on jacket. Final is a fallen battlefield casualty, not smiling, sleeping or clenched in a spasm. Non-graphic, no gore, no exposed anatomy. Maintain wound placement and small dark-red chest stain through fall to final frame. No missing arms, spare hands, extra limbs, straight upright final pose, or cropped feet. No artillery gun, scene, ground, cast shadows, lettering, grid or additional people. All eight poses must be clearly distinct drawn action frames; all safely within their own cells. Preserve the accepted reference's costume, identity and blocky restrained rendering exactly.",
+      "bounds": {
+        "0,0": [
+          149,
+          32,
+          362,
+          312
+        ],
+        "0,1": [
+          158,
+          28,
+          354,
+          312
+        ],
+        "0,2": [
+          155,
+          46,
+          356,
+          312
+        ],
+        "0,3": [
+          152,
+          32,
+          359,
+          312
+        ],
+        "1,0": [
+          154,
+          42,
+          358,
+          312
+        ],
+        "1,1": [
+          134,
+          63,
+          377,
+          312
+        ],
+        "1,2": [
+          111,
+          113,
+          401,
+          312
+        ],
+        "1,3": [
+          94,
+          194,
+          417,
+          312
+        ]
+      },
+      "anchor": [
+        256.875,
+        317.59749999999997
+      ],
+      "sha256": {
+        "assets/images/game-ready/artiljerija/partizanska-posada-reakcije.webp": "c0c66a24835b6833eea6fb223dbc54f6aad8e149897dfbb1d66abacf9ed67789",
+        "assets/images/game-ready/artiljerija/partizanska-posada-sprites.webp": "f2c84ad7cbf6a13c2435bffac1441b01b9403a13debc99da9f26fff9e20c52d5",
+        "partizanska.png": "d2bf0018c38f18545bf9064b74d9f99a02ea94c97a2cd196d69d6cc12fc60688"
+      }
+    },
+    {
+      "key": "italijanska",
+      "source": "italijanska.png",
+      "reference": "assets/images/game-ready/artiljerija/italijanska-posada-sprites.webp",
+      "referenceSize": [
+        313.5,
+        313.5
+      ],
+      "referenceBounds": [
+        47,
+        16,
+        253,
+        303
+      ],
+      "output": "assets/images/game-ready/artiljerija/italijanska-posada-reakcije.webp",
+      "cuts": [
+        [
+          0,
+          443,
+          887,
+          1330,
+          1774
+        ],
+        [
+          0,
+          390,
+          800,
+          1245,
+          1774
+        ]
+      ],
+      "sourceRows": [
+        0,
+        450,
+        887
+      ],
+      "targetHeight": 287,
+      "prompt": "Create EIGHT supplementary action poses of EXACTLY the RIGHT character in the attached reference pair: the clean-shaven Italian artillery loader kneeling in side profile, facing SCREEN RIGHT, olive-grey plain tunic and trousers, SMALL YELLOW COLLAR TABS, brown waist belt, brown tall boots, rounded olive Italian-style steel helmet. Preserve this already accepted outfit and simple clean-shaven face, no new colors or insignia. The mustached brown-jacket partisan on the LEFT is NOT the subject. Match EXACTLY the right character's simple blocky pixel game drawing: flat large color clusters, selective thick dark outlines, 2-3 shades per material, adult realistic proportions, no anime, chibi, rendering, painterly gradients or camouflage. This is an action extension of an existing character, not a redesign. TRUE TRANSPARENT background. EXACTLY FOUR COLUMNS x TWO ROWS, eight isolated complete poses, generous transparent gaps. Each kneeling upright body approximately280pixels high in its native cell, with identical scale/head/boot dimensions across all eight. Row1 FOUR nonfatal KNEELING HIT REACTIONS: brief shoulder jolt, braces, recovers initial one-knee posture. Keep hands at waist/chest as original (no weapon). One small dark crimson tunic wound persists, no big blood effects. Row2 FOUR KNEELING FALL phases: visibly tilts losing balance from original knee-down posture, drops onto hip, leans onto elbow with relaxed extended legs, finally fully horizontal relaxed fallen body side-lying, limbs loose and naturally resting, not smiling, not a sleeping pose or a cramped spasm. Keep SAME man's body and head dimensions all the way through the fall; do not shrink final body. Modest visible dark-red mark on tunic and little dark-red smear near chest retained in final. Non-graphic stylized game casualty, no gore or exposed anatomy. Helmet retained, collar tabs and belt remain visible as pose permits. No spare arms, hands between legs, missing limbs or cropped helmet/boots. No gun, scenery, floor, shadows, text, labels, grid, additional soldiers. Full figures safely separated in their own cells. The last pose must be truly horizontal and settled rather than still kneeling.",
+      "bounds": {
+        "0,0": [
+          153,
+          25,
+          358,
+          312
+        ],
+        "0,1": [
+          154,
+          23,
+          357,
+          312
+        ],
+        "0,2": [
+          154,
+          41,
+          357,
+          312
+        ],
+        "0,3": [
+          152,
+          27,
+          359,
+          312
+        ],
+        "1,0": [
+          147,
+          42,
+          365,
+          312
+        ],
+        "1,1": [
+          117,
+          75,
+          394,
+          312
+        ],
+        "1,2": [
+          96,
+          108,
+          416,
+          312
+        ],
+        "1,3": [
+          66,
+          202,
+          446,
+          312
+        ]
+      },
+      "anchor": [
+        262.25,
+        311.5274999999999
+      ],
+      "sha256": {
+        "assets/images/game-ready/artiljerija/italijanska-posada-reakcije.webp": "d974ed429f39ed485fa44dcda076a3ba1d5f5063bfd41d59446b2f31b3f75730",
+        "assets/images/game-ready/artiljerija/italijanska-posada-sprites.webp": "f2464ed80203ebd51586a8c30fc9d8d514b8b77e911e0bcf93d43e7fee1898df",
+        "italijanska.png": "5ca8516bd33b17dc3e7dc4e1963021ed9433dbfd7a2f779ded413ab844cdc61f"
+      }
+    }
+  ]
+}

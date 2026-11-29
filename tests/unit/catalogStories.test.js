@@ -187,15 +187,14 @@ test('the side-view Chetniks start an attack, resume the selected motion and sta
 
 test('the front Chetnik catalogue address uses the Neretva view while the side rifleman stays separate', async t => {
   const { findStory } = await import('/catalog/catalog.js')
-  const { default: TrenchSoldierSprite } = await import('/core/actor/soldiers/TrenchSoldierSprite.js')
+  const { default: FrontSoldierSprite } = await import('/core/actor/soldiers/FrontSoldierSprite.js')
   const front = findStory(kinds, 'vojnici/cetnik-strelac').story
   const side = findStory(kinds, 'vojnici/cetnik-strelac-bocno').story
   assert.equal(findStory(kinds, 'vojnici/cetnik-u-rovu').story, front)
   assert.notEqual(front, side)
   const { stage, block } = staged(t, front)
   const view = stage.children.find(child => child.body === block)
-  assert.ok(view instanceof TrenchSoldierSprite)
-  assert.equal(view.faction, 'cetnici')
+  assert.ok(view instanceof FrontSoldierSprite)
   assert.ok(view.image.src.endsWith('/game-ready/vojnici/cetnik-strelac-spreda-sprites.webp'))
   const sideActor = staged(t, side).block
   assert.equal(sideActor.children[0].art.src, 'game-ready/vojnici/cetnik-strelac-bocno.webp')

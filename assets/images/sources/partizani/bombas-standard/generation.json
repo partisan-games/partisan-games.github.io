@@ -1,0 +1,249 @@
+{
+  "date": "2026-11-29",
+  "generator": "OpenAI image_gen",
+  "source": "poses.png",
+  "throwSource": "throw-alpha.png",
+  "discardedThrowSource": "throw.png",
+  "prompt": "Redraw the SAME existing Yugoslav partisan grenadier in the provided game sprite sheet, at genuine higher native pixel detail, not by enlarging pixels. Reference image shows an adult clean-shaven dark-haired partisan, plain GREY jacket OPEN down front over black shirt with thin grey straps, olive green trousers, tall BLACK boots, GREY sidecap with TINY RED STAR, olive belt grenade pouches, a LONG GREY-DARK bolt-action rifle in his right-side hand angled upward toward SCREEN RIGHT, and a BLACK STICK HAND GRENADE in the opposite hand. Preserve this distinct costume and silhouette; no camouflage, beard, helmet, different character or heroic caricature. Same almost frontal THREE-QUARTER view looking screen right as original, both arms visible. Full body game art, deliberately clean restrained stepped pixel contours, selective charcoal outlines, broad flat color clusters with2-3tones per material. Match the project source's simple adult sprite style with readable adult face/hands rather than huge chibi head, anime or painterly detail. EXACTLY FOUR COLUMNS and SIX ROWS:24 separate complete poses, uniform character/head/weapon scale, generous gaps, TRUE TRANSPARENT background. Body about220pixels high per standing pose for subsequent preparation to180px, with full native drawn details. Row1 FOUR very subtle idle breathing poses, cap/head/feet fixed, grenade held out on SCREEN LEFT and long rifle angled up on SCREEN RIGHT as reference. Row2 FIRST FOUR phases of an8pose walk to SCREEN RIGHT carrying both the grenade and angled rifle: contact, weight shift, passing, heel lift. Row3 NEXT FOUR phases of same walk with opposite foot, ends seamless loop. Row4 FOUR non-graphic fall poses: struck/jolts and torso tips with small dark crimson jacket mark, knees buckle onto hip, sinks to elbow, finally horizontal relaxed motionless fallen body with visible dark-red jacket stain, naturally rested limbs and rifle beside him; not sleeping or smiling, no gore or exposed anatomy. Row5 FIRST FOUR phases of an8pose GRENADE THROW toward SCREEN RIGHT: standing neutral holding grenade SCREEN LEFT; grenade arm draws back; grenade arm lifts above shoulder toward head; LAST HELD FRAME grenade clearly still gripped high, just SCREEN RIGHT of head, at cap height. Row6 NEXT FOUR completing SAME throw: FIRST frame EMPTY OPEN RELEASE HAND just screen right of head at cap height, no grenade anywhere in this frame; then follow-through arm forward-right/down; lowers empty arm; recovers idle and readies next grenade at SCREEN LEFT. Keep long rifle secure in other hand SCREEN RIGHT throughout throw so it cannot jump between hands. The first four throw poses visibly retain grenade; release is exactly between row5last and row6first. Empty release palm at head height slightly right of torso center, not a far extended horizontal arm. Preserve foot positions and cap/head placement during all throwing poses. No extra flying grenades, muzzle flash, explosions, text, grid, background, scenery, ground, cast shadows, unrelated people or cropped long rifles/limbs. Keep every whole pose separated safely inside its cell.",
+  "throwPrompt": "Create an EIGHT-FRAME GRENADE THROW animation of EXACTLY the SAME adult partisan grenadier in the attached clean sprite reference. Keep same grey cap/tiny red star, short dark hair, clean-shaven face, plain grey open jacket/black shirt, olive trousers/pouches, black boots, and long rifle angled upwards on SCREEN RIGHT, same body and adult head proportions, same restrained pixel drawing style. EXACTLY FOUR COLUMNS by TWO ROWS on TRUE TRANSPARENT ALPHA, generous empty margins, no scenery/shadows. Only action poses, no new person. Facing same THREE-QUARTER FRONT/SCREEN RIGHT; feet and head fixed at same coordinates, same genuine native body scale approx240px high each. IMPORTANT throw is toward SCREEN RIGHT: the grenade arm starts SCREEN LEFT but MUST CROSS IN FRONT OF HIS FACE during the overhand throw. At the release his raised EMPTY HAND is on SCREEN RIGHT of his face, slightly outside the cap's right edge, AT CAP HEIGHT. NOT an empty raised hand on SCREEN LEFT, not sideways waving. Keep rifle held secure by his OTHER hand on SCREEN RIGHT during this crossing movement. ROW1 col1 idle grenade held screen-left as reference, col2 draws grenade arm backward-left, col3 bends grenade arm lifting grenade behind left shoulder, col4 grenade arm swings ACROSS ABOVE HIS FOREHEAD so GRENADE HELD IN FINGERS is just SCREEN RIGHT of the cap's right edge at cap height. ROW2 col1 exactly SAME release pose as prior cell but EMPTY OPEN PALM now visible just SCREEN RIGHT of cap right edge at cap height; no grenade in that cell; elbow points screen-left as forearm passes across forehead. ROW2 col2 follows through arm diagonally across chest toward SCREEN RIGHT; col3 lowers empty arm toward waist; col4 returns reference stance and readies next grenade screen-left. Hold drawn grenade only frames1-4; frame5 has same release fingertips location as grenade center in frame4; no flying projectiles or duplicate grenades. Native adult standing height240px, full rifle/boots/head each cell uncropped, no animated feet, no unrelated person, no labels/grid/background. Authentic same clean stepped pixel outlines and flat grey/olive color clusters, not a new style or photorealism. Physically correct shoulder/elbow and exactly two arms, no hands between legs.",
+  "alphaPreparation": "image_gen background removal, same eight poses; original opaque throw retained as source.",
+  "reference": "assets/images/game-ready/vojnici/bombas-sprites.webp",
+  "referenceThrow": "assets/images/game-ready/vojnici/bombas-throw-right-sprites.webp",
+  "output": "assets/images/game-ready/vojnici/bombas-2-sprites.webp",
+  "cell": [
+    256,
+    256
+  ],
+  "gutter": 4,
+  "anchor": [
+    128,
+    128
+  ],
+  "referenceSize": [
+    165,
+    180
+  ],
+  "standingPixels": 180,
+  "releaseHand": [
+    165.5,
+    45.5
+  ],
+  "view": "side",
+  "scope": "Redraw approved grenadier in same grey jacket, cap, olive trousers, rifle and stick grenade; no claimed specific historical unit. Existing physics and old small flying-grenade crop retained.",
+  "clips": {
+    "idle": {
+      "row": 0,
+      "columns": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "seconds": 0.6
+    },
+    "walk": {
+      "row": 1,
+      "columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "seconds": 0.8
+    },
+    "dead": {
+      "row": 0,
+      "columns": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "seconds": 0.6
+    },
+    "throw": {
+      "row": 2,
+      "columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durations": [
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.08,
+        0.1,
+        0.1,
+        0.12
+      ],
+      "releaseFrame": 4
+    }
+  },
+  "bounds": {
+    "0,0": [
+      45,
+      33,
+      217,
+      213
+    ],
+    "0,1": [
+      45,
+      32,
+      217,
+      213
+    ],
+    "0,2": [
+      46,
+      34,
+      218,
+      213
+    ],
+    "0,3": [
+      46,
+      33,
+      218,
+      213
+    ],
+    "1,0": [
+      47,
+      33,
+      218,
+      213
+    ],
+    "1,1": [
+      51,
+      32,
+      219,
+      213
+    ],
+    "1,2": [
+      51,
+      32,
+      218,
+      213
+    ],
+    "1,3": [
+      52,
+      32,
+      219,
+      213
+    ],
+    "1,4": [
+      53,
+      32,
+      219,
+      213
+    ],
+    "1,5": [
+      52,
+      32,
+      219,
+      213
+    ],
+    "1,6": [
+      51,
+      32,
+      219,
+      213
+    ],
+    "1,7": [
+      52,
+      32,
+      220,
+      213
+    ],
+    "0,4": [
+      58,
+      35,
+      199,
+      213
+    ],
+    "0,5": [
+      54,
+      53,
+      201,
+      213
+    ],
+    "0,6": [
+      42,
+      90,
+      213,
+      213
+    ],
+    "0,7": [
+      12,
+      152,
+      243,
+      213
+    ],
+    "2,0": [
+      50,
+      34,
+      212,
+      213
+    ],
+    "2,1": [
+      48,
+      34,
+      212,
+      213
+    ],
+    "2,2": [
+      74,
+      34,
+      213,
+      213
+    ],
+    "2,3": [
+      95,
+      34,
+      213,
+      213
+    ],
+    "2,4": [
+      95,
+      34,
+      213,
+      213
+    ],
+    "2,5": [
+      95,
+      34,
+      212,
+      213
+    ],
+    "2,6": [
+      91,
+      34,
+      212,
+      213
+    ],
+    "2,7": [
+      51,
+      34,
+      213,
+      213
+    ]
+  },
+  "sha256": {
+    "assets/images/game-ready/vojnici/bombas-sprites.webp": "c37bcd7e5b9662d93e96f3c0a867922006d95e99b2309576ee3112c02b98f881",
+    "assets/images/game-ready/vojnici/bombas-throw-right-sprites.webp": "c38598f7f12f7d08cf878438595f40d63c0794442ad9d8a1e35ced2854a7f6d1",
+    "poses.png": "646e76b0665308cd200f9b40dc005609fb4726d3049f361f728594445784caec",
+    "throw.png": "24aa2a1a5d831c44a529f764ccd97c07b0b5a47d7573f49008a31fcf8439463f",
+    "throw-alpha.png": "50c22fc14747c0ccbb7922a7fcb908ff6dbf602b17649cc3d7d7b270478d79ab",
+    "assets/images/game-ready/vojnici/bombas-2-sprites.webp": "faf3a67f24987346116bc39f385aee02c5134d9ee29330e1114ead085868207e"
+  },
+  "alphaRemovalPrompt": "Remove ONLY the white/off-white background from this exact eight-frame sprite sheet. Return actual fully transparent alpha pixels outside the figures, including transparent gaps and holes between arms/rifle/torso/legs. Keep ALL character pixels, their exact poses, facial features, grey uniform and cap, black rifle, four-column two-row layout, grenade in first four cells, empty release hand in row2 first cell, scale, feet positions and framing unchanged. No repainting, no new character design, no new background, no white halo, no checkerboard image. This is a background-removal asset preparation task: isolated eight existing full-body sprites on true transparent background.",
+  "name": "Bombas 2"
+}

@@ -1,12 +1,12 @@
 import FrontSoldier, * as frontSoldierModule from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
-import TrenchSoldierSprite from '/core/actor/soldiers/TrenchSoldierSprite.js'
+import FrontSoldierSprite from '/core/actor/soldiers/FrontSoldierSprite.js'
 import { germanTrenchArt, chetnikTrenchArt } from '/core/actor/soldiers/frontStandingArt.js'
 import scales from '../scales.js'
 
 /** The free-standing figure uses the same body as a soldier behind a trench. */
 const trench = faction => stage => {
   const body = new FrontSoldier({ ...frontSoldierModule.trenchSoldier, x: stage.width / 2 / stage.projection.pxPerMeter })
-  stage.add(body, new TrenchSoldierSprite(body, { faction, projection: stage.projection, camera: stage }))
+  stage.add(body, new FrontSoldierSprite(body, { art: faction === 'nemci' ? germanTrenchArt : chetnikTrenchArt, projection: stage.projection, camera: stage }))
   return body
 }
 

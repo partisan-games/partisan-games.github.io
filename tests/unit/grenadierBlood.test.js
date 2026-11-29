@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { createPageElements } from './helpers/dom.js'
 import { loadAtlas } from './helpers/atlas.js'
 
-let SideSoldier, sideSoldiers, grenadeThrow, GrenadierSprite, World, Renderer2D, topProjection
+let SideSoldier, sideSoldiers, grenadeThrow, GrenadierSprite, grenadierArt, grenadier2Art, World, Renderer2D, topProjection
 before(async() => {
   createPageElements()
   ;[SideSoldier, GrenadierSprite, World, Renderer2D] = await Promise.all([
@@ -12,12 +12,13 @@ before(async() => {
   ]).then(modules => modules.map(module => module.default))
   ;({ topProjection } = await import('/core/actor/projection.js'))
   ;({ grenadeThrow, sideSoldiers } = await import('/core/gameplay/bodies/soldiers/SideSoldier.js'))
+  ;({ grenadierArt, grenadier2Art } = await import('/core/actor/soldiers/GrenadierSprite.js'))
 })
 
-function scene() {
+function scene(art = grenadierArt) {
   const body = new SideSoldier({ kind: sideSoldiers.grenadier, x: 2.5, z: 3 })
-  const view = new GrenadierSprite(body, { projection: topProjection({ pxPerMeter: 40 }) })
-  loadAtlas(view, 528, 216)
+  const view = new GrenadierSprite(body, { projection: topProjection({ pxPerMeter: 40 }), art })
+  loadAtlas(view, 2112, 792)
   loadAtlas(view.blood, 512, 64)
   loadAtlas(view.blood.stain, 96, 48)
   const world = new World()
@@ -30,12 +31,70 @@ function live(world, seconds, fps) {
   for (let i = 0; i < Math.round(seconds * fps); i++) world.update(1 / fps, 0)
 }
 
+test('the refined original grenadier is the game default and Bombas 2 stays a separate catalogue entry', async t => {
+  const { soldiers } = await import('/catalog/stories/bunker.js')
+  const { body, world } = scene()
+  t.after(() => world.end())
+  const original = new GrenadierSprite(body, { projection: topProjection({ pxPerMeter: 40 }) })
+  assert.equal(original.art, grenadierArt)
+  assert.ok(original.image.src.endsWith('/bombas-original-dorada.webp'))
+  assert.ok(original.throwImage.src.endsWith('/bombas-original-dorada.webp'))
+  for (const [name, time, rectangle] of [
+    ['idle', 0, [4, 4, 256, 256]], ['walk', .799, [1852, 268, 256, 256]], ['dead', .6, [1852, 4, 256, 256]],
+  ]) {
+    original.clip = name
+    original.clipTime = time
+    const { x, y, width, height } = original.frame
+    assert.deepEqual([x, y, width, height], rectangle)
+  }
+  assert.equal(soldiers.find(story => story.id === 'bombas').art, grenadierArt)
+  const second = soldiers.find(story => story.id === 'bombas-2')
+  assert.equal(second.name, 'Bombaš 2')
+  assert.equal(second.art, grenadier2Art)
+})
+
+test('the detailed grenadier draws all 24 padded poses from one real atlas at the shared scale', async t => {
+  for (const art of [grenadierArt, grenadier2Art]) {
+    const { readFile } = await import('node:fs/promises')
+    const bytes = await readFile('assets/images/' + art.src)
+    assert.equal(bytes.toString('ascii', 8, 16), 'WEBPVP8L')
+    const dimensions = bytes.readUInt32LE(21)
+    assert.deepEqual([(dimensions & 0x3fff) + 1, (dimensions >>> 14 & 0x3fff) + 1], [2112, 792])
+    const { body, view, world } = scene(art)
+    t.after(() => world.end())
+    Object.defineProperties(view.throwImage, { naturalWidth: { value: 2112 }, naturalHeight: { value: 792 } })
+    const frames = new Set()
+    const ctx = { save() {}, restore() {}, translate() {}, scale() {}, drawImage: (...args) => {
+      assert.deepEqual(args.slice(3, 5), [256, 256])
+      assert.equal((args[1] - 4) % 264, 0)
+      assert.equal((args[2] - 4) % 264, 0)
+      frames.add(`${args[1]},${args[2]}`)
+    } }
+    for (const name of ['idle', 'walk', 'dead']) {
+      view.clip = name
+      const clip = art.clips[name]
+      for (let i = 0; i < clip.frames; i++) {
+        view.clipTime = (i + .5) * clip.seconds / clip.frames
+        view.render(ctx)
+      }
+    }
+    view.clip = 'throw'
+    for (const time of [.02, .09, .15, .22, .27, .32, .39, .47]) {
+      body.stateTime = time
+      view.render(ctx)
+    }
+    assert.equal(frames.size, 24)
+    const catalogue = new GrenadierSprite(body, { projection: topProjection({ pxPerMeter: 100 }), art })
+    assert.equal(art.standingPixels * catalogue.height / art.referenceSize[1], 180)
+  }
+})
+
 test('a nonlethal hit keeps the actual grenade pose before and after release, both directions', t => {
-  for (const facing of [-1, 1]) for (const time of [null, .2, .5]) {
-    const { body, view, world } = scene()
+  for (const art of [grenadierArt, grenadier2Art]) for (const facing of [-1, 1]) for (const time of [null, .2, .5]) {
+    const { body, view, world } = scene(art)
     t.after(() => world.end())
     body.face(facing)
-    Object.defineProperties(view.throwImage, { naturalWidth: { value: 528 }, naturalHeight: { value: 72 } })
+    Object.defineProperties(view.throwImage, { naturalWidth: { value: 2112 }, naturalHeight: { value: 792 } })
     if (time !== null) {
       body.shoot()
       world.update(time)
@@ -64,11 +123,11 @@ test('the throw sounds once when the grenade actually leaves the hand', t => {
   assert.equal(cue.mock.callCount(), 1)
 })
 
-test('the original release hand and flying grenade coincide in both directions', t => {
-  for (const facing of [-1, 1]) {
-    const { body, view, world } = scene()
+test('both grenadiers release the flying grenade from their drawn hand in both directions', t => {
+  for (const art of [grenadierArt, grenadier2Art]) for (const facing of [-1, 1]) {
+    const { body, view, world } = scene(art)
     body.face(facing)
-    Object.defineProperties(view.throwImage, { naturalWidth: { value: 528 }, naturalHeight: { value: 72 } })
+    Object.defineProperties(view.throwImage, { naturalWidth: { value: 2112 }, naturalHeight: { value: 792 } })
     let released
     const launch = body.grenade.launch.bind(body.grenade)
     t.mock.method(body.grenade, 'launch', (point, velocity) => {
@@ -78,12 +137,15 @@ test('the original release hand and flying grenade coincide in both directions',
     body.shoot()
     world.update(grenadeThrow.release - .001, 0)
     assert.equal(released, undefined)
-    assert.equal(view.frame.x, 66 * 3, 'the last held-grenade frame precedes release')
+    const stride = art.width + 2 * art.gutter
+    assert.equal(view.frame.x, art.gutter + stride * 3, 'the last held-grenade frame precedes release')
+    assert.equal(view.frame.y, art.gutter + art.throw.row * (art.height + 2 * art.gutter))
     world.update(.001, 0)
     assert.ok(released)
-    assert.equal(view.frame.x, 66 * 4, 'release selects the empty-hand frame')
-    const drawn = { x: view.x + facing * (48 / 66 - .5) * view.width,
-      y: view.y + (3 / 72 - .5) * view.height }
+    assert.equal(view.frame.x, art.gutter + stride * 4, 'release selects the empty-hand frame')
+    const { releaseHand, anchor, referenceSize: [rw, rh] } = art
+    const drawn = { x: view.x + facing * (releaseHand.x - anchor.x) / rw * view.width,
+      y: view.y + (releaseHand.y - anchor.y) / rh * view.height }
     const ground = view.projection.point(released)
     assert.ok(Math.hypot(drawn.x - ground.x, drawn.y - (ground.y - view.projection.length(released.y))) < 1e-8)
     const flight = view.children.find(child => child.grenade === body.grenade)

@@ -1,0 +1,246 @@
+{
+  "date": "2026-11-29",
+  "generator": "OpenAI image_gen",
+  "source": "poses.png",
+  "prompt": "Animate EXACTLY THIS owner-approved SIMPLE ORIGINAL pixel-art partisan grenadier, not a realistic remake. The reference has a deliberately simple slightly naive classic small sprite: slim long legs and torso, flat GREY cap/tiny red star, brown short hair, clean-shaven simple profile face looking SCREEN RIGHT, plain light GREY jacket with LARGE BLACK OPEN CENTER and TWO THIN STRAIGHT GREY VERTICAL STRAPS, plain olive trousers, tall pure BLACK boots, 3 olive belt grenade pouches. Its arms spread apart: SCREEN LEFT arm holds a clearly substantial BLACK STICK GRENADE upright/tilted left; SCREEN RIGHT hand holds a VERY LONG SLENDER DARK GREY RIFLE angled UP RIGHT above head. Preserve exactly this recognizable silhouette, costume, gun length, head shape/size and almost frontal3/4 stance. VERY FLAT broad color clusters, at most2tones per material, clean thin dark stepped outlines, simple angular anatomy, no texture/noise, no extra details, detailed face, muscular hero, anime or cartoon redesign. EXACT FOUR COLUMNS by SIX ROWS,24 complete isolated poses on TRUE TRANSPARENT ALPHA with wide gaps and same genuine native body/head/weapon scale. Native upright figure about210-230pixels tall per cell for final180px preparation. Row1 FOUR subtly different IDLE breathing poses, identical planted feet and cap/face placement; arms extended with grenade left and rifle right exactly reference. Row2 FIRST FOUR phases of8-pose walk to SCREEN RIGHT: first-foot contact, weight shift, passing, heel lift. Row3 NEXT FOUR phases completing same continuous walk with opposite-foot contact/passing and return to start; keep upper body stable and weapons correctly gripped. Row4 FOUR phases of a non-graphic FALL: small shoulder jolt with visible dark crimson spot on grey jacket, knees buckle/torso tilts, lands on hip/elbow, finally fully horizontal motionless relaxed body with dark-red jacket mark and rifle beside him. No sleeping/smiling pose, cramps, gore or exposed anatomy; correct complete limbs; same man/head/limb lengths throughout. Row5 FIRST FOUR of8-pose GRENADE THROW:1 exact idle;2 arm draws grenade backward-left;3 lifts grenade behind left shoulder;4 arm crosses IN FRONT OF FOREHEAD so GRENADE IN FINGERS is just SCREEN RIGHT of cap at cap height. Row6 NEXT FOUR throw phases:1 EMPTY OPEN RELEASE PALM at SAME point SCREEN RIGHT of cap at CAP HEIGHT (forearm crosses forehead, elbow toward screen-left), NO GRENADE anywhere in cell;2 follows through diagonally across chest RIGHTWARD;3 empty arm lowers toward waist;4 returns exact idle/readies next grenade screen-left. The last held grenade and following empty palm must occupy SAME screen point just RIGHT of head, not a waving hand left of head. Rifle stays in OTHER hand screen-right throughout. Head and boots steady during throw and idle; no shifted body scale between actions. Only first4 throw frames hold grenade, frame5 has empty release hand. Fully transparent holes/background, no ground or shadows, text, grid, scene, extra people, cropped rifles/feet or stray floating grenades. All24 poses are real new action drawings of the EXACT flat original character, not the more realistically detailed Bombaš2.",
+  "reference": "assets/images/game-ready/vojnici/bombas-original-proba.webp",
+  "approvedTrial": "assets/images/sources/partizani/bombas-original-proba/generation.json",
+  "ownerDirection": "Recognizable original character trial accepted; continue its animations, preserve Bombas2 separately.",
+  "output": "assets/images/game-ready/vojnici/bombas-original-dorada.webp",
+  "cell": [
+    256,
+    256
+  ],
+  "gutter": 4,
+  "anchor": [
+    128,
+    128
+  ],
+  "referenceSize": [
+    165,
+    180
+  ],
+  "standingPixels": 180,
+  "releaseHand": [
+    165.5,
+    45.5
+  ],
+  "sourceReleaseHand": [
+    172,
+    36
+  ],
+  "sourceThrowFeet": 241,
+  "view": "side",
+  "historicalScope": "Preserve existing approved generic partisan costume and identity; no specific unit attribution or new uniform reconstruction.",
+  "clips": {
+    "idle": {
+      "row": 0,
+      "columns": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "seconds": 0.6
+    },
+    "walk": {
+      "row": 1,
+      "columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "seconds": 0.8
+    },
+    "dead": {
+      "row": 0,
+      "columns": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "seconds": 0.6
+    },
+    "throw": {
+      "row": 2,
+      "columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durations": [
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.08,
+        0.1,
+        0.1,
+        0.12
+      ],
+      "releaseFrame": 4
+    }
+  },
+  "bounds": {
+    "0,0": [
+      53,
+      33,
+      211,
+      213
+    ],
+    "0,1": [
+      54,
+      32,
+      210,
+      213
+    ],
+    "0,2": [
+      53,
+      33,
+      210,
+      213
+    ],
+    "0,3": [
+      54,
+      33,
+      211,
+      213
+    ],
+    "1,0": [
+      53,
+      34,
+      210,
+      213
+    ],
+    "1,1": [
+      54,
+      35,
+      211,
+      213
+    ],
+    "1,2": [
+      54,
+      35,
+      211,
+      213
+    ],
+    "1,3": [
+      54,
+      35,
+      211,
+      213
+    ],
+    "1,4": [
+      53,
+      35,
+      211,
+      213
+    ],
+    "1,5": [
+      54,
+      40,
+      211,
+      213
+    ],
+    "1,6": [
+      53,
+      39,
+      211,
+      213
+    ],
+    "1,7": [
+      54,
+      35,
+      211,
+      213
+    ],
+    "0,4": [
+      48,
+      33,
+      207,
+      213
+    ],
+    "0,5": [
+      47,
+      40,
+      209,
+      213
+    ],
+    "0,6": [
+      40,
+      69,
+      215,
+      213
+    ],
+    "0,7": [
+      40,
+      143,
+      217,
+      213
+    ],
+    "2,0": [
+      53,
+      33,
+      211,
+      213
+    ],
+    "2,1": [
+      42,
+      29,
+      214,
+      213
+    ],
+    "2,2": [
+      54,
+      29,
+      213,
+      213
+    ],
+    "2,3": [
+      90,
+      29,
+      215,
+      213
+    ],
+    "2,4": [
+      94,
+      30,
+      213,
+      213
+    ],
+    "2,5": [
+      97,
+      30,
+      215,
+      213
+    ],
+    "2,6": [
+      64,
+      30,
+      214,
+      213
+    ],
+    "2,7": [
+      53,
+      33,
+      211,
+      213
+    ]
+  },
+  "sha256": {
+    "assets/images/game-ready/vojnici/bombas-original-proba.webp": "fe72a91bc0deb74bbbbe7701093d2f5ab660d99cc4f838c91fd096ec45dd0c31",
+    "assets/images/game-ready/vojnici/bombas-original-dorada.webp": "a0ec6dbfea85fc995f3fa98eb681ba5e44396bfdf3ec45582095e7c8fe0de3f4",
+    "poses.png": "7c83c3b81caa1fa66da4c549259fb332517af03e739a2254b21228bdcee280db"
+  }
+}
