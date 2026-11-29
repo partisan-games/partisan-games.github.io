@@ -17,7 +17,12 @@ import { buildValley, buildValleyFloor, groundHeight, models as valleyModels } f
 import { description as germanMachineGunner, models as germanMachineGunnerModels } from '/core3d/actor/derived/ww2/GermanMachineGunnerMG34.js'
 import { description as ssSoldier, models as ssSoldierModels } from '/core3d/actor/derived/ww2/SSSoldier.js'
 import { description as naziOfficer, models as naziOfficerModels } from '/core3d/actor/derived/ww2/NaziOfficer.js'
-import { description as germanSoldier, models as germanSoldierModels } from '/core3d/actor/derived/ww2/GermanSoldier.js'
+import { description as germanSoldier, grenadier as germanGrenadier, grenadierModel, models as germanSoldierModels }
+  from '/core3d/actor/derived/ww2/GermanSoldier.js'
+import GrenadeHand from '/core/gameplay/bodies/characters/GrenadeHand.js'
+import Grenadier from '/core/gameplay/controllers/Grenadier.js'
+import GrenadeModel, { grenadeModels } from '/core3d/actor/GrenadeModel.js'
+import GrenadeInHand from '/core3d/actor/characters/GrenadeInHand.js'
 import { requestModels } from '/core3d/assets/models.js'
 import makeCharacter from '/core3d/actor/characters/makeCharacter.js'
 import meshTarget from '/core3d/actor/characters/meshTarget.js'
@@ -46,7 +51,8 @@ const formation = [
   { description: chetnikSubara, x: -10.5, z: -40 },
 ]
 
-const defenders = { machineGun: germanMachineGunner, rifle: germanSoldier, officer: naziOfficer, ss: ssSoldier }
+const defenders = { machineGun: germanMachineGunner, rifle: germanSoldier, grenadier: germanGrenadier, officer: naziOfficer,
+  ss: ssSoldier }
 
 export default class Tank3DScene extends Scene3D {
   constructor() {
@@ -62,7 +68,7 @@ export default class Tank3DScene extends Scene3D {
   async init() {
     await requestModels([...tankModels, ...germanMachineGunnerModels, ...ssSoldierModels, ...naziOfficerModels, ...germanSoldierModels,
       ...partisanModels, ...partisanLowpolyModels, ...resistanceFighterModels, ...chetnikModels, ...chetnikSubaraModels,
-      ...kraljevoModels, ...valleyModels])
+      ...kraljevoModels, ...valleyModels, grenadierModel, grenadeModels.stick])
     hemLight({ intensity: Math.PI * 1.25, scene: this.scene })
 
     this.physics = new PhysicsWorld({ scene: this.scene })
@@ -126,6 +132,7 @@ export default class Tank3DScene extends Scene3D {
         const { body, model } = makeCharacter(defenders[kind],
           { ...post, ...defence[arm], yaw: Math.PI / 2, targets: germanTargets, groundAt: groundHeight, obstacleAt })
         this.controllers.push(new Assault(body, { squad: holding, enemies: germanTargets }))
+        if (kind === 'grenadier') this.arm(body, model, armored, obstacleAt)
         this.add(body, model)
         this.enemies.push(body)
         lineBodies[i].push(body)
@@ -137,6 +144,27 @@ export default class Tank3DScene extends Scene3D {
     const gun = new TankGun({ tank: this.player, world: this.physics, targets: [...this.enemies, ...this.guns], clock: this.session.clock,
       groundAt: groundHeight })
     this.add(gun, new TankGunModel(gun))
+  }
+
+  /**
+   * Gives the German shown by `model` stick grenades, which he throws at the `tank` close by; a wall or house in the
+   * way of one sends it back.
+   */
+  arm(body, model, tank, obstacleAt) {
+    const hand = new GrenadeHand(body, {
+      onBurst: point => this.burst(point, tank),
+      isBlocked: (from, direction, distance) => obstacleAt(from, direction, distance) < distance,
+    })
+    this.controllers.push(new Grenadier(hand, [tank]))
+    this.add(hand, hand.grenade, new GrenadeModel(hand.grenade), new GrenadeInHand(hand, model.mesh, grenadeModels.stick))
+  }
+
+  /** A grenade's burst at `point` takes armour from the tank close by and kills the men by it. */
+  burst(point, tank) {
+    const { grenade } = kraljevo
+    const away = body => Math.hypot(body.x - point.x, body.z - point.z)
+    if (away(tank) <= grenade.tank) tank.takeHit(grenade.damage)
+    for (const man of [...this.enemies, ...this.comrades]) if (man.alive && away(man) <= grenade.men) man.takeHit(1e6)
   }
 
   update(dt, t) {

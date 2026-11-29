@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import Character from '/core/gameplay/bodies/characters/Character.js'
 import GrenadeHand, { grenades, tossGrenade } from '/core/gameplay/bodies/characters/GrenadeHand.js'
+import Grenadier, { grenadier } from '/core/gameplay/controllers/Grenadier.js'
 
 const stickGrenade = grenades.stick
 
@@ -43,4 +44,30 @@ test('one throw lets one grenade go, and none while the last still flies', () =>
   play(3.1)
   assert.ok(hand.grenade.x > x, 'the first flies on, not thrown again from his hand')
   assert.equal(body.shotsFired, 0, 'a throw is no shot')
+})
+
+test('a grenadier throws at the nearest target within a throw, not at one too near or too far, and stands to throw', () => {
+  const { body, hand, bursts, play } = thrower()
+  body.crouch = { height: .7, speed: .45, pace: 3.5 }
+  body.crouched = true
+  const target = new Character({ x: grenadier.reach + 5, z: 0 })
+  const controller = new Grenadier(hand, [target])
+  const frames = seconds => {
+    for (let i = 0; i < Math.round(seconds * 30); i++) {
+      controller.update()
+      play(1 / 30)
+    }
+  }
+  frames(.5)
+  assert.equal(body.swing, null, 'out of his throw')
+  target.x = grenadier.near - 2
+  frames(.5)
+  assert.equal(body.swing, null, 'so near the burst would reach him')
+  Object.assign(target, { x: 0, z: -15 })
+  frames(.1)
+  assert.equal(body.swing?.kind, 'special', 'he throws')
+  assert.equal(body.crouched, false, 'standing')
+  frames(3 + grenades.stick.fuse)
+  assert.equal(bursts.length, 1)
+  assert.ok(Math.hypot(bursts[0].x - target.x, bursts[0].z - target.z) < 4, `by the target: ${JSON.stringify(bursts[0])}`)
 })

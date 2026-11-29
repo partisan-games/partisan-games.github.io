@@ -19,7 +19,8 @@ export const tossGrenade = { release: 1.2, hand: { ahead: .4, up: 1.7 } }
 
 /**
  * A character's hand with one grenade of a `kind` of `grenades`: when his `special` swing, his `throwing`, reaches
- * its release, the grenade leaves it to land ahead of him the way he faces, unless the last one still flies.
+ * its release, the grenade leaves it to land on the point `throwAt` gave, or else its distance ahead of him the way he
+ * faces, unless the last one still flies; a nearer throw flies lower and shorter, as a lob does.
  * `grenade` is a body of its own, which the scene adds to its world with its view; `onBurst(point)` is for the world
  * to judge what the burst reaches.
  */
@@ -30,6 +31,12 @@ export default class GrenadeHand {
     this.grenade = new Grenade({ onBurst, isBlocked, groundAt: (x, z) => thrower.groundAt(x, z), gravity: thrower.gravity,
       fuse: kind.fuse })
     this.released = false
+    this.target = null
+  }
+
+  /** Where the next grenade lands, `{ x, z }`, or with none its distance ahead. */
+  throwAt(target) {
+    this.target = target && { x: target.x, z: target.z }
   }
 
   update() {
@@ -44,7 +51,9 @@ export default class GrenadeHand {
     const { thrower: body, kind: { distance, flight }, throwing: { hand } } = this
     const ahead = metres => ({ x: body.x + Math.cos(body.yaw) * metres, z: body.z - Math.sin(body.yaw) * metres })
     const from = { ...ahead(hand.ahead), y: body.feet + hand.up }
-    const landing = ahead(distance)
-    this.grenade.launch(from, lob(from, { ...landing, y: body.groundAt(landing.x, landing.z) }, flight, this.grenade.gravity))
+    const landing = this.target ?? ahead(distance)
+    // a lob of the same angle flies as long as the root of how far it goes
+    const time = Math.max(.2, flight * Math.sqrt(Math.hypot(landing.x - body.x, landing.z - body.z) / distance))
+    this.grenade.launch(from, lob(from, { ...landing, y: body.groundAt(landing.x, landing.z) }, time, this.grenade.gravity))
   }
 }

@@ -30,7 +30,6 @@ To see every background picture in the project, open `/pages/pozadine.html` on t
 See [PLAN](docs/PLAN.md).
 
 - razrađivati postojeće nivoe redom
-- kraljevo: neki od neprijatelja bi trebalo da imaju bombe kojima napadaju tenk, ovako je tenk gotovo neuništiv.
 
 ## Credits
 

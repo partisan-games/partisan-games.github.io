@@ -52,6 +52,9 @@ export const kraljevo = {
   guns: [{ x: 8, z: 76 }, { x: -8, z: 76 }],
   // what the tank takes before it is destroyed: a shell of a gun takes `enemyGun.damage`
   armor: { health: 500 },
+  // a stick grenade that bursts within `tank` metres of the tank's middle takes `damage` of its armour, a fifth, and
+  // kills a man within `men` metres of it, German or insurgent
+  grenade: { tank: 3, damage: 100, men: 3 },
   school: { x: 31, z: 96 },
   street: { half: 13, from: 130, length: 18, gap: 2, houses: 4, height: [9, 13] },
   barricades: [58, 140, 175],
@@ -71,20 +74,21 @@ export const kraljevo = {
 /**
  * The German lines the insurgents take one after another, each its posts: the trench, the ground by the school up to
  * the concrete wall before the street, the two street barricades, close behind each to fire over it, and the entrance
- * to the square.
+ * to the square. The riflemen nearest the road, about a third of them, also throw stick grenades at the tank
+ * (`grenadier`, owner, 2026-11-30).
  */
 export const lines = [
-  [{ x: -16, z: 63.5, arm: 'machineGun' }, { x: 18, z: 63.5, arm: 'machineGun' }, { x: -8, z: 60.5, arm: 'rifle' },
-    { x: 9, z: 60.5, arm: 'rifle' }, { x: -28, z: 60.5, arm: 'rifle' }, { x: 28, z: 60.5, arm: 'rifle' }],
-  [{ x: -24, z: 75, arm: 'rifle' }, { x: 8, z: 79, arm: 'rifle' }, { x: 28, z: 86, arm: 'rifle', kind: 'officer' },
+  [{ x: -16, z: 63.5, arm: 'machineGun' }, { x: 18, z: 63.5, arm: 'machineGun' }, { x: -8, z: 60.5, arm: 'rifle', kind: 'grenadier' },
+    { x: 9, z: 60.5, arm: 'rifle', kind: 'grenadier' }, { x: -28, z: 60.5, arm: 'rifle' }, { x: 28, z: 60.5, arm: 'rifle' }],
+  [{ x: -24, z: 75, arm: 'rifle' }, { x: 8, z: 79, arm: 'rifle', kind: 'grenadier' }, { x: 28, z: 86, arm: 'rifle', kind: 'officer' },
     { x: -20, z: 82, arm: 'rifle' }, { x: 23, z: 100, arm: 'rifle' }, { x: 24, z: 108, arm: 'rifle' },
-    { x: -18, z: 104, arm: 'rifle' }, { x: -2, z: 114.5, arm: 'rifle' }, { x: 2, z: 114.5, arm: 'rifle' }],
-  [{ x: -3.6, z: 141.8, arm: 'rifle', kind: 'ss' }, { x: -1.2, z: 141.8, arm: 'rifle' }, { x: 1.2, z: 141.8, arm: 'rifle' },
-    { x: 3.6, z: 141.8, arm: 'rifle' }, { x: -6, z: 142, arm: 'rifle' }],
-  [{ x: -3.6, z: 176.8, arm: 'rifle' }, { x: -1.2, z: 176.8, arm: 'rifle' }, { x: 1.2, z: 176.8, arm: 'rifle' },
+    { x: -18, z: 104, arm: 'rifle' }, { x: -2, z: 114.5, arm: 'rifle', kind: 'grenadier' }, { x: 2, z: 114.5, arm: 'rifle' }],
+  [{ x: -3.6, z: 141.8, arm: 'rifle', kind: 'ss' }, { x: -1.2, z: 141.8, arm: 'rifle', kind: 'grenadier' }, { x: 1.2, z: 141.8, arm: 'rifle' },
+    { x: 3.6, z: 141.8, arm: 'rifle', kind: 'grenadier' }, { x: -6, z: 142, arm: 'rifle' }],
+  [{ x: -3.6, z: 176.8, arm: 'rifle', kind: 'grenadier' }, { x: -1.2, z: 176.8, arm: 'rifle' }, { x: 1.2, z: 176.8, arm: 'rifle', kind: 'grenadier' },
     { x: 3.6, z: 176.8, arm: 'rifle' }, { x: 6, z: 177, arm: 'rifle' }],
-  [{ x: -6, z: 219, arm: 'rifle' }, { x: 6, z: 221, arm: 'rifle' }, { x: 0, z: 224, arm: 'rifle', kind: 'ss' },
-    { x: -10, z: 225, arm: 'rifle' }, { x: 10, z: 227, arm: 'rifle' }],
+  [{ x: -6, z: 219, arm: 'rifle', kind: 'grenadier' }, { x: 6, z: 221, arm: 'rifle' }, { x: 0, z: 224, arm: 'rifle', kind: 'ss' },
+    { x: -10, z: 225, arm: 'rifle' }, { x: 10, z: 227, arm: 'rifle', kind: 'grenadier' }],
 ]
 
 /** Every German post, line after line. */
