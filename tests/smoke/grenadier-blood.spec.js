@@ -11,7 +11,11 @@ for (const facing of [-1, 1]) test(`Bunker keeps visible ground blood after deat
     await scene.play()
     scene.player.takeHit(1)
   }, facing)
-  await page.waitForFunction(() => window.sceneManager.instance.scene.playerView.clipTime === .6)
+  // the fall is over once the drops have all landed into a full stain
+  await page.waitForFunction(() => {
+    const { blood } = window.sceneManager.instance.scene.playerView
+    return !blood.visible && blood.stain.visible && blood.stain.scaleX === 1
+  })
 
   const measure = () => page.evaluate(() => {
     const { scene } = window.sceneManager.instance
