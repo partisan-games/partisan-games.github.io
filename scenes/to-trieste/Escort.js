@@ -1,5 +1,5 @@
 import { viewport } from '/core/io/canvas2d.js'
-import Partisan from '/core/gameplay/bodies/soldiers/Partisan.js'
+import SideSoldier, { sideSoldiers } from '/core/gameplay/bodies/soldiers/SideSoldier.js'
 import PartisanSprite from '/core/actor/soldiers/PartisanSprite.js'
 
 /**
@@ -17,7 +17,8 @@ export default class Escort {
     Object.assign(this, { scene, projection, enemyInSight })
     const first = (scene.cameraX + viewport.width * .6) / projection.pxPerMeter
     this.soldiers = Array.from({ length: escort.count }, (_, i) => {
-      const body = new Partisan({ role: i === 3 ? 'lmg' : 'runner',
+      const role = i === 3 ? 'lmg' : 'runner'
+      const body = new SideSoldier({ kind: sideSoldiers[role], role,
         x: i === 3 ? first : scene.player.x - 3 - i * 2, y: .9, yaw: 0, targets: scene.targets, bulletLife: 2 })
       const view = new PartisanSprite(body, { projection, camera: scene })
       view.position.z = z
@@ -34,9 +35,9 @@ export default class Escort {
       if (body.role === 'runner') {
         const distance = scene.player.x - 3 - i * 2 - body.x
         body.yaw = distance < 0 ? Math.PI : 0
-        body.moveSpeed = dt > 0 ? Math.min(body.kind.speed, Math.abs(distance) / dt) : 0
+        body.speed = dt > 0 ? Math.min(body.kind.speed, Math.abs(distance) / dt) : 0
         body.setState(Math.abs(distance) > .1 ? 'move' : 'idle')
-        body.vx = body.forward * body.moveSpeed
+        body.vx = body.forward * body.speed
         if (fighting && body.forward > 0) {
           body.aimAt(body.ahead(15))
           body.setState('attack')

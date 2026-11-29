@@ -34,7 +34,7 @@ test('the covered gunner shares his crouch, steps, long burst and terminal fall 
   Object.defineProperties(view.flash, { naturalWidth: { value: 32 }, naturalHeight: { value: 32 } })
   const draws = []
   const ctx = { save() {}, restore() {}, translate() {}, scale() {}, drawImage: (...args) => draws.push(args) }
-  assert.deepEqual(body.states, ['idle', 'move', 'attack', 'dead'])
+  assert.deepEqual(body.states, ['idle', 'move', 'aim', 'attack', 'dead'])
   const renderRow = row => {
     draws.length = 0
     view.render(ctx)
@@ -80,7 +80,7 @@ test('the covered gunner shares his crouch, steps, long burst and terminal fall 
 
 test('the automatar walks, sustains a burst, reacts to hits and keeps his final fallen pose', async() => {
   const { sideProjection } = await import('/core/actor/projection.js')
-  const { default: Occupier } = await import('/core/gameplay/bodies/soldiers/Occupier.js')
+  const { default: FrontSoldier, occupier } = await import('/core/gameplay/bodies/soldiers/FrontSoldier.js')
   const { default: FrontEnemySprite } = await import('/core/actor/soldiers/FrontEnemySprite.js')
   const story = stories.find(({ id }) => id === 'otpisani-automatar')
   let view
@@ -96,7 +96,7 @@ test('the automatar walks, sustains a burst, reacts to hits and keeps his final 
   const ctx = { save() {}, restore() {}, translate() {}, scale() {}, drawImage: (...args) => draws.push(args) }
   assert.equal(view.height, 180)
   assert.equal(view.clip.art.standingPixels, 231)
-  for (const [yaw, name] of [[Math.PI, 'walk-left'], [0, 'walk-right']]) {
+  for (const [yaw, name] of [[Math.PI, 'walkLeft'], [0, 'walkRight']]) {
     body.yaw = yaw
     body.setState('move')
     body.update(.2)
@@ -128,7 +128,7 @@ test('the automatar walks, sustains a burst, reacts to hits and keeps his final 
     if (draws.length === 2) flashPositions.push(draws[1][2])
   }
   assert.equal(new Set(flashPositions).size, 4, 'the flash follows the muzzle through recoil')
-  const survivor = new Occupier({ health: 10 })
+  const survivor = new FrontSoldier({ ...occupier, health: 10 })
   const survivorView = new FrontEnemySprite(survivor, { kind: 'submachineGunner', projection: stage.projection, camera: stage })
   survivor.takeHit(1)
   survivorView.update(0)

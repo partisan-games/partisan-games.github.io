@@ -4,8 +4,8 @@ const animDict = {
   run: 'Rifle Run',
   attack: 'Crouch Rapid Fire',
   attack2: 'Machine Gun Idle',
-  pain: 'Hit Reaction',
-  death: 'Crouch Death',
+  hit: 'Hit Reaction',
+  dead: 'Crouch Death',
 }
 
 const meshModel = { file: 'german-machine-gunner.fbx', animDict, prefix: 'character/soldier/', angle: Math.PI }

@@ -18,11 +18,11 @@ export const flak = { reach: 32.5, reload: 3, shellSpeed: 19.5, burstRadius: 2.2
 export const barrel = { breech: { x: .05, y: .41 }, length: 1.39, rest: 2.29, rate: 1.5, lowest: .15, onTarget: .1 }
 
 /**
- * A crew at ease leaves the gun alone; set to fire, it trains the barrel where it aims and fires once on target; a
- * destroyed gun lies still.
+ * The crew trains the barrel where it aims, as every gun's barrel follows its aim, and fires once on target only when
+ * set to fire; a destroyed gun lies still.
  */
 const states = {
-  idle: {},
+  idle: { update: (gun, dt) => gun.trainBarrel(dt) },
   attack: {
     update: (gun, dt) => {
       gun.trainBarrel(dt)

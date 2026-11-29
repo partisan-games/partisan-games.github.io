@@ -1,20 +1,26 @@
-const attackNames = ['attack', 'fire']
+/** The two shots a barrel or a rifle moves between: level and raised, which `aimUp` and `aimDown` step through. */
+const aimed = ['straight', 'up']
 
-/** Give a single attack one entry; several aimed attacks replace its generic entry. */
+/**
+ * Give a single attack one entry; several aimed attacks replace its generic entry. A block that aims `straight` and
+ * `up` keeps its attack and moves its barrel between them instead (`barrel`).
+ */
 export function attackControls(block) {
   const states = block.states ?? []
   const animations = Object.keys(block.anim?.actions ?? {})
   const acts = block.acts ?? []
   const shots = Object.keys(block.shots ?? {})
   const manual = shots.filter(name => !block.shots[name].automatic)
-  const state = attackNames.find(name => states.includes(name))
-  const animation = attackNames.find(name => animations.includes(name))
-  const specific = manual.length > 1
+  const barrel = aimed.every(name => manual.includes(name))
+  const state = states.includes('attack')
+  const animation = animations.includes('attack')
+  const specific = !barrel && manual.length > 1
   return {
-    states: states.filter(name => !specific || !attackNames.includes(name)),
-    animations: animations.filter(name => !attackNames.includes(name) || (!specific && !state)),
-    acts: acts.filter(name => !attackNames.includes(name) || (!specific && !state && !animation)),
-    shots: shots.filter(name => !(manual.length === 1 && state && name === manual[0])),
+    states: states.filter(name => !specific || name !== 'attack'),
+    animations: animations.filter(name => name !== 'attack' || (!specific && !state)),
+    acts: acts.filter(name => name !== 'attack' || (!specific && !state && !animation)),
+    shots: shots.filter(name => !(barrel && aimed.includes(name)) && !(manual.length === 1 && state && name === manual[0])),
+    barrel,
     primary: ['straight', 'down', 'drop'].find(name => manual.includes(name)) ?? manual[0],
   }
 }

@@ -77,8 +77,7 @@ test('German rifle reload is wired to its model and existing shot cooldown', asy
   await state(page, 'reload')
   // Reload returns to idle; unlike death, its last frame is transient and may be skipped by a long render step.
   await drawn(page, '/nemacki-strelac-sprites.webp', null, 712)
-  // the rifle aims up or straight, so its attack starts from a shot button, not a state button
-  await press(page, '[data-shot="straight"]')
+  await state(page, 'attack')
   await drawn(page, '/nemacki-strelac-sprites.webp', null, 712)
   await state(page, 'dead')
   await drawn(page, '/nemacki-strelac-sprites.webp', 748, 240)

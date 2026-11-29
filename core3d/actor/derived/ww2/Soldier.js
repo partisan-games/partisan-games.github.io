@@ -6,8 +6,8 @@ const animDict = {
   // attack2: 'Fire Rifle Crouch',
   // jump: 'Jump Forward',
   // special: 'Toss Grenade',
-  pain: 'Hit Reaction',
-  death: 'Dying',
+  hit: 'Hit Reaction',
+  dead: 'Dying',
 }
 
 const meshModel = { file: 'soldier.fbx', angle: Math.PI, animDict, prefix: 'character/soldier/' }

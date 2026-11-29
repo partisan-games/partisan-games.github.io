@@ -106,7 +106,8 @@ export function createCatalog(root, kinds, storage) {
     link.href = `#${kind.id}/${story.id}`
     link.textContent = story.name
     link.setAttribute('aria-current', 'false')
-    parent.append(link)
+    if (story.artViews) parent.insertBefore(link, parent.querySelector(':scope > details'))
+    else parent.append(link)
     entries.push({ link, ancestors, text: normalize([...path, story.name, story.game, ...(story.looks ?? []).map(look => look.name)].join(' ')) })
   }
   for (const [key, group] of groups) {

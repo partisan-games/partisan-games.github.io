@@ -4,8 +4,8 @@ const animDict = {
   run: 'Pistol Run',
   attack: 'Shooting',
   pursue: 'Pistol Walk',
-  pain: 'Pistol Hit Reaction',
-  death: 'Dying',
+  hit: 'Pistol Hit Reaction',
+  dead: 'Dying',
 }
 
 const meshModel = { file: 'nazi-agent.fbx', prefix: 'character/soldier/', animDict, angle: Math.PI + .3, size: 1.8 }

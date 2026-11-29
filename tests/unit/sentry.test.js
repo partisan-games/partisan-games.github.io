@@ -1,12 +1,19 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import Sentry, { watch } from '/core/gameplay/controllers/Sentry.js'
+import Sentry, { watch, patrol } from '/core/gameplay/controllers/Sentry.js'
+import SideSoldier, { sideSoldiers } from '/core/gameplay/bodies/soldiers/SideSoldier.js'
 
 const body = (state = 'idle') => ({
   state,
   alive: true,
+  x: 0,
+  forward: 1,
+  speed: 1,
   setState(name) {
     this.state = name
+  },
+  face(way) {
+    this.forward = way
   },
 })
 
@@ -39,4 +46,19 @@ test('a sentry leaves alone a body that is firing or dead, and starts afresh whe
   sentry.body.alive = false
   sentry.body.state = 'idle'
   assert.ok(watched(sentry, 30).every(state => state === 'idle'))
+})
+
+test('on patrol a sentry walks its soldier to and fro within reach of his post', () => {
+  const soldier = new SideSoldier({ kind: sideSoldiers.rifleman, x: 50, y: 1.28, yaw: Math.PI })
+  const sentry = new Sentry(soldier, { random: () => 0 })
+  soldier.setState('move')
+  let seen = { min: 50, max: 50 }
+  for (let i = 0; i < 30 * 20; i++) {
+    soldier.update(1 / 30)
+    sentry.update(1 / 30)
+    if (soldier.state !== 'move') soldier.setState('move')
+    seen = { min: Math.min(seen.min, soldier.x), max: Math.max(seen.max, soldier.x) }
+  }
+  assert.ok(seen.max - 50 <= patrol.range + .05 && 50 - seen.min <= patrol.range + .05, `${seen.min} ${seen.max}`)
+  assert.ok(seen.max - seen.min > patrol.range, 'he walks both ways')
 })

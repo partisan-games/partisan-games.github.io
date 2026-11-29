@@ -14,9 +14,9 @@ test('the scene selects every intended infantry pose and the right fire clip aft
     if (unit.shotAge < .42) assert.ok(art[unit.kind].clips[unit.shot].muzzles.length)
   }
   assert.deepEqual([...seen.officer].sort(), ['signal', 'walk'])
-  assert.deepEqual([...seen.backpack].sort(), ['fire', 'walk'])
-  assert.deepEqual([...seen.gunner].sort(), ['fire', 'walk'])
-  assert.deepEqual([...seen.rifleman].sort(), ['crouch-fire', 'crouch-walk', 'fire', 'kneel', 'walk', 'walk-aim'])
+  assert.deepEqual([...seen.backpack].sort(), ['attack', 'walk'])
+  assert.deepEqual([...seen.gunner].sort(), ['attack', 'walk'])
+  assert.deepEqual([...seen.rifleman].sort(), ['aimWalk', 'attack', 'crouchAttack', 'crouchWalk', 'kneel', 'walk'])
 })
 
 test('the rifleman raises his rifle before firing without resetting the marching phase', () => {
@@ -25,9 +25,9 @@ test('the rifleman raises his rifle before firing without resetting the marching
   const raising = soldierAt(rifleman, rifleman.phase - .09)
   const fire = soldierAt(rifleman, rifleman.phase + .01)
   assert.equal(march.pose, 'walk')
-  assert.equal(raising.pose, 'walk-aim')
+  assert.equal(raising.pose, 'aimWalk')
   assert.ok(raising.poseTime > march.poseTime)
-  assert.equal(fire.pose, 'fire')
+  assert.equal(fire.pose, 'attack')
 })
 
 test('the advancing rifleman plants his feet to kneel and shoot, then advances with the crouch walk', () => {
@@ -36,12 +36,12 @@ test('the advancing rifleman plants his feet to kneel and shoot, then advances w
   assert.ok(kneel.every(pose => pose.pose === 'kneel' && pose.shotAge === Infinity))
   assert.ok(Math.abs(kneel[0].x - kneel[1].x) < 1e-8, 'knees do not slide during the transition')
   const walk = [soldierAt(soldier, 6.45), soldierAt(soldier, 6.55)]
-  assert.ok(walk.every(pose => pose.pose === 'crouch-walk'))
+  assert.ok(walk.every(pose => pose.pose === 'crouchWalk'))
   assert.ok(Math.abs(walk[1].x - walk[0].x - soldier.speed * .5 * .1) < 1e-8)
   assert.ok(walk[1].poseTime > walk[0].poseTime, 'stepping follows actual distance')
   const shotAt = soldier.phase + Math.ceil((soldier.crouchAt + .175 - soldier.phase) / soldier.interval) * soldier.interval
   const fire = [soldierAt(soldier, shotAt + .02), soldierAt(soldier, shotAt + .10)]
-  assert.ok(fire.every(pose => pose.pose === 'crouch-fire'))
+  assert.ok(fire.every(pose => pose.pose === 'crouchAttack'))
   assert.ok(Math.abs(fire[0].x - fire[1].x) < 1e-8, 'the firing pose stays planted')
   assert.ok(Math.abs(fire[0].x - fire[0].shotX) < 1e-8, 'the muzzle stays with the stationary shooter')
   const standingShot = [soldierAt(soldier, soldier.phase + .02), soldierAt(soldier, soldier.phase + .10)]
@@ -51,15 +51,15 @@ test('the advancing rifleman plants his feet to kneel and shoot, then advances w
   assert.equal(still.x, soldier.x)
 })
 
-test('the catalog exposes and draws all six crouch-walk frames, mirrored about the same ground anchor', async() => {
+test('the catalog exposes and draws all six crouchWalk frames, mirrored about the same ground anchor', async() => {
   createPageElements()
   const { soldiers: stories } = await import('/catalog/stories/advance.js')
   for (const way of [1, -1]) {
     const stage = { width: 800, groundY: 500, add() {} }
     const actor = stories.find(story => story.id === 'advance-strelac').create(stage, way)
-    assert.ok(actor.states.includes('crouch-walk'))
+    assert.ok(actor.states.includes('crouchWalk'))
     for (const { image } of actor.children) Object.defineProperty(image, 'naturalWidth', { value: 1152, configurable: true })
-    actor.setState('crouch-walk')
+    actor.setState('crouchWalk')
     actor.update(.072)
     const seen = [], anchors = [], flips = []
     const ctx = { save() {}, restore() {}, translate: (x, y) => anchors.push([x, y]),
@@ -69,7 +69,7 @@ test('the catalog exposes and draws all six crouch-walk frames, mirrored about t
       actor.render(ctx)
     }
     assert.deepEqual(seen, Array.from({ length: 6 }, (_, i) => [i * (art.rifleman.width + 8) + 4,
-      art.rifleman.clips['crouch-walk'].row * (art.rifleman.height + 8) + 4]))
+      art.rifleman.clips.crouchWalk.row * (art.rifleman.height + 8) + 4]))
     assert.ok(anchors.every(([x, y]) => x === 400 && y === 500))
     assert.ok(flips.every(flip => flip === way))
   }
@@ -225,7 +225,7 @@ test('the Panzer catalogue fires from the existing barrel tip in both directions
       },
       drawImage: (image, x, y) => draws.push([image, point, x, y]),
     }
-    actor.setState('fire')
+    actor.setState('attack')
     actor.render(ctx)
     const size = 40 * 2.27 / 182
     assert.deepEqual(draws.at(-1), [flash.image, [400 + 201 * size * way, 500 - 133 * size], 0, 0])
@@ -244,17 +244,17 @@ test('the catalogue gunner repeats recoil and muzzle flashes for two seconds and
   const ctx = { save() {}, restore() {}, translate() {}, scale() {},
     drawImage: (...args) => draws.push(args.slice(1, 5)), fillRect: (...args) => flashes.push(args),
     createRadialGradient: () => ({ addColorStop() {} }) }
-  actor.setState('fire')
+  actor.setState('attack')
   actor.render(ctx)
   const firstFrame = draws.at(-1)
   actor.update(1.31)
   actor.render(ctx)
-  assert.equal(actor.state, 'fire')
+  assert.equal(actor.state, 'attack')
   assert.deepEqual(draws.at(-1), firstFrame)
   assert.equal(flashes.length, 4, 'each sampled shot has a muzzle flash and smoke')
   actor.update(.7)
   assert.equal(actor.state, 'idle')
-  actor.setState('fire')
+  actor.setState('attack')
   actor.setState('dead')
   actor.update(3)
   actor.render(ctx)
@@ -278,7 +278,7 @@ test('the T-34-85 catalogue uses the prepared drive and fire rows with a shared 
     actor.setState('drive')
     actor.update(.2)
     actor.render(ctx)
-    actor.setState('fire')
+    actor.setState('attack')
     actor.render(ctx)
     actor.update(.06)
     actor.render(ctx)
@@ -366,7 +366,7 @@ test('the new catalog actors use the shared walking and signaling atlases in bot
     for (const way of [1, -1]) {
       const actor = stories.find(story => story.id === id).create({ width: 800, groundY: 500, add() {} }, way)
       assert.equal(actor.children[0].art, art[kind])
-      if (kind === 'officer') assert.ok(!actor.states.includes('fire'))
+      if (kind === 'officer') assert.ok(!actor.states.includes('attack'))
       Object.defineProperty(actor.children[0].image, 'naturalWidth', { value: 1152, configurable: true })
       const draws = [], anchors = [], flips = []
       const ctx = { save() {}, restore() {}, translate: (x, y) => anchors.push([x, y]),

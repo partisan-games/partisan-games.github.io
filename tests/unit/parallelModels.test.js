@@ -28,7 +28,7 @@ test('parallel loading starts the body and motion together, waits for both and k
     if (starts.length === 2) bothStarted.resolve()
     return url.endsWith('model.fbx') ? body.promise : motion.promise
   })
-  const descriptor = { prefix: 'parallel-test/', file: 'model.fbx', size: 2, animDict: { death: 'Fall' } }
+  const descriptor = { prefix: 'parallel-test/', file: 'model.fbx', size: 2, animDict: { dead: 'Fall' } }
   const loading = requestModel(descriptor, { parallelAnimations: true })
   assert.equal(requestModel({ ...descriptor }), loading, 'strategy never duplicates or changes the prepared-model identity')
   await bothStarted.promise
@@ -62,7 +62,7 @@ test('without the opt-in, animations still finish before the body starts', { tim
     }
     return Promise.resolve(figure())
   })
-  const loading = requestModel({ prefix: 'serial-test/', file: 'model.fbx', animDict: { death: 'Fall' } })
+  const loading = requestModel({ prefix: 'serial-test/', file: 'model.fbx', animDict: { dead: 'Fall' } })
   await motionStarted.promise
   assert.deepEqual(starts, ['/assets/models/serial-test/Fall.fbx'])
   motion.resolve(figure(true))
@@ -79,7 +79,7 @@ test('a failed parallel motion load stays unusable and can be retried without st
     if (failing) throw new Error('motion unavailable')
     return figure(true)
   })
-  const descriptor = { prefix: 'retry-parallel-test/', file: 'model.fbx', animDict: { death: 'Fall' } }
+  const descriptor = { prefix: 'retry-parallel-test/', file: 'model.fbx', animDict: { dead: 'Fall' } }
   const failed = requestModel(descriptor, { parallelAnimations: true })
   await assert.rejects(failed, /motion unavailable/)
   assert.throws(() => loadedModel(descriptor), /before it has loaded/)

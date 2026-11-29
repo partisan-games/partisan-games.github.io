@@ -1,0 +1,377 @@
+{
+  "source": "poses.png",
+  "generator": "OpenAI image_gen",
+  "date": "2026-11-29",
+  "prompt": "Draw supplementary action poses of EXACTLY THE SAME existing WWII Yugoslav partisan rifleman in the attached approved SIDE-VIEW game sprite. Preserve his simple clean-shaven face, dark brown/black hair, olive folded partisan cap with a TINY RED STAR, plain LIGHT KHAKI-OLIVE tunic, brown diagonal sling and leather belt/pouches, DARK OLIVE trousers, tall dark brown boots and the SAME VERY LONG wooden-stock bolt-action rifle. No beard, no helmet, no new camouflage, different clothes or new equipment. Match the source's simple bold intentionally stepped pixel-art drawing: strong selective charcoal outlines, broad flat olive/khaki/skin color clusters with only2-3tones per material, clean adult silhouette and readable hands. NOT photorealistic, painted, anime, chibi or a new detailed character style. Keep his exact adult head/torso/weapon proportions. All poses face SCREEN RIGHT in side profile. EXACTLY FOUR columns and SEVEN rows,28 isolated complete poses on true transparent alpha, generous gaps and identical physical body/head/weapon scale. Row1 FOUR phases rising from the reference's one-knee kneel: same kneeling posture, hip rises, rear leg straightens, fully upright carrying rifle securely low. Row2 FIRST FOUR phases of an eight-pose normal WALK to right: contact, weight shift, passing, heel lift. Row3 NEXT FOUR phases completing that SAME eight-pose loop with opposite foot contacts and passing, seamlessly returning to row2 first pose. Ordinary walking, not running. Row4 FOUR KNEELING nonfatal hit reactions matching reference kneeling height: small shoulder jolt, brief brace, recovers; tiny dark crimson spot on tunic stays visible. Row5 FOUR STANDING nonfatal hit reactions: small shoulder recoil, knees brace slightly, recovers upright, same small tunic wound remains. Row6 FOUR KNEELING fall poses: loses balance from reference knee-down posture, shoulder drops and tilts, onto hip and elbow, fully horizontal relaxed motionless side-lying body with rifle beside hands, small dark crimson tunic wound and modest dark-red smear by chest. Row7 FOUR STANDING fall poses: torso visibly tilts losing balance, knees buckle, sinks to hip/elbow, fully horizontal relaxed motionless body and rifle with same small wound visible. Both final bodies same physical man as all standing/kneeling figures, no shortened limbs. Non-graphic stylized game defeat only, no gore or exposed anatomy, no smiling/sleeping pose, no extra limbs or hands between legs. Keep whole long rifle, boots, cap and fallen body safely within each cell without overlaps. Source's kneeling figure255px high corresponds to a full standing man approximately380px high before technical preparation; maintain SAME head size and torso across these heights. Enough genuine native pixel detail for a standing body180px tall after preparation. No muzzleflash, smoke, projectile, scene, terrain, cast shadows, labels, grid or other people. Genuine fully transparent background.",
+  "reference": "assets/images/game-ready/vojnici/partizanski-strelac-sprites.webp",
+  "output": "assets/images/game-ready/vojnici/partizanski-strelac-standard.webp",
+  "cell": [
+    256,
+    224
+  ],
+  "gutter": 4,
+  "anchor": [
+    128,
+    196
+  ],
+  "standingPixels": 180,
+  "view": "side",
+  "referenceSize": [
+    200,
+    200
+  ],
+  "notes": "Approved idle/attack reused and technically registered; 28 supplementary action poses newly generated in same style. Generic early Yugoslav partisan, existing accepted costume retained; no specific unit attribution. No procedural painting.",
+  "clips": {
+    "idle": {
+      "row": 0,
+      "columns": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "ms": [
+        350,
+        350,
+        350,
+        350
+      ]
+    },
+    "attack": {
+      "row": 0,
+      "columns": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "ms": [
+        100,
+        100,
+        100,
+        100
+      ]
+    },
+    "standUp": {
+      "row": 1,
+      "columns": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "ms": [
+        160,
+        140,
+        140,
+        160
+      ]
+    },
+    "hit": {
+      "row": 1,
+      "columns": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "ms": [
+        80,
+        80,
+        80,
+        80
+      ]
+    },
+    "walk": {
+      "row": 2,
+      "columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "ms": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ]
+    },
+    "dead": {
+      "row": 3,
+      "columns": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "ms": [
+        100,
+        180,
+        200,
+        280
+      ]
+    },
+    "deadStanding": {
+      "row": 3,
+      "columns": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "ms": [
+        100,
+        180,
+        200,
+        280
+      ]
+    },
+    "hitStanding": {
+      "row": 4,
+      "columns": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "ms": [
+        80,
+        80,
+        80,
+        80
+      ]
+    }
+  },
+  "bounds": {
+    "0,0": [
+      44,
+      59,
+      241,
+      196
+    ],
+    "0,1": [
+      45,
+      58,
+      242,
+      196
+    ],
+    "0,2": [
+      45,
+      59,
+      242,
+      196
+    ],
+    "0,3": [
+      45,
+      59,
+      242,
+      196
+    ],
+    "0,4": [
+      44,
+      59,
+      241,
+      196
+    ],
+    "0,5": [
+      42,
+      58,
+      247,
+      196
+    ],
+    "0,6": [
+      44,
+      59,
+      249,
+      196
+    ],
+    "0,7": [
+      45,
+      59,
+      242,
+      196
+    ],
+    "1,0": [
+      44,
+      59,
+      241,
+      196
+    ],
+    "1,1": [
+      36,
+      53,
+      201,
+      196
+    ],
+    "1,2": [
+      28,
+      34,
+      201,
+      196
+    ],
+    "1,3": [
+      36,
+      16,
+      190,
+      196
+    ],
+    "2,0": [
+      29,
+      36,
+      190,
+      196
+    ],
+    "2,1": [
+      33,
+      35,
+      187,
+      196
+    ],
+    "2,2": [
+      30,
+      31,
+      178,
+      196
+    ],
+    "2,3": [
+      35,
+      30,
+      187,
+      196
+    ],
+    "2,4": [
+      27,
+      33,
+      188,
+      196
+    ],
+    "2,5": [
+      37,
+      34,
+      187,
+      196
+    ],
+    "2,6": [
+      35,
+      35,
+      180,
+      196
+    ],
+    "2,7": [
+      37,
+      33,
+      183,
+      196
+    ],
+    "1,4": [
+      35,
+      57,
+      192,
+      196
+    ],
+    "1,5": [
+      31,
+      63,
+      191,
+      196
+    ],
+    "1,6": [
+      33,
+      61,
+      187,
+      196
+    ],
+    "1,7": [
+      33,
+      63,
+      186,
+      196
+    ],
+    "4,0": [
+      39,
+      21,
+      191,
+      196
+    ],
+    "4,1": [
+      35,
+      32,
+      185,
+      196
+    ],
+    "4,2": [
+      29,
+      24,
+      180,
+      196
+    ],
+    "4,3": [
+      35,
+      21,
+      183,
+      196
+    ],
+    "3,0": [
+      31,
+      63,
+      189,
+      196
+    ],
+    "3,1": [
+      30,
+      79,
+      181,
+      196
+    ],
+    "3,2": [
+      12,
+      96,
+      168,
+      196
+    ],
+    "3,3": [
+      8,
+      142,
+      193,
+      196
+    ],
+    "3,4": [
+      35,
+      23,
+      187,
+      196
+    ],
+    "3,5": [
+      21,
+      49,
+      170,
+      196
+    ],
+    "3,6": [
+      8,
+      82,
+      173,
+      196
+    ],
+    "3,7": [
+      8,
+      145,
+      207,
+      196
+    ]
+  },
+  "sha256": {
+    "assets/images/game-ready/vojnici/partizanski-strelac-sprites.webp": "6f7893aa46a8bdaa5cabeb17ab37da0c45a6884bd2af9aea9c21cb96c4f70417",
+    "assets/images/game-ready/vojnici/partizanski-strelac-standard.webp": "c381224d644ae88532526c0007af74e82c1e0133c42272b7c45857b197711f7d",
+    "poses.png": "be0247a25e18a1e375d51a2e55a8df510ea14feedd3bbc6b26b4bf4f16fe5935"
+  }
+}

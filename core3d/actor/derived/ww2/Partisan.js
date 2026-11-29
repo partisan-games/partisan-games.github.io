@@ -16,8 +16,8 @@ export const animDict = {
   // crouched, as the escorts of a tank between shots (owner, 2026-11-28)
   crouch: 'Crouching Idle',
   crouchAttack: 'Fire Rifle Crouch',
-  pain: 'Hit Reaction',
-  death: 'Dying',
+  hit: 'Hit Reaction',
+  dead: 'Dying',
 }
 
 export const partisanModel = { file: 'partisan.fbx', angle: Math.PI, prefix: 'character/soldier/', size: 1.8 }

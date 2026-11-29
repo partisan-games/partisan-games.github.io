@@ -6,7 +6,7 @@ export const animDict = {
   run: 'Rifle Run Aim',
   jump: 'Jump Forward',
   attack: 'Firing Rifle',
-  death: 'Dying',
+  dead: 'Dying',
 }
 
 const meshModel = { ...partisanModel, animDict }

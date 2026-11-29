@@ -3,7 +3,7 @@ import Scene2D from '/core/Scene2D.js'
 import { sideProjection } from '/core/actor/projection.js'
 import Mortar, { mortar } from '/core/gameplay/bodies/artillery/Mortar.js'
 import CannonCrew from '/core/gameplay/bodies/soldiers/CannonCrew.js'
-import Skirmisher from '/core/gameplay/bodies/soldiers/Skirmisher.js'
+import SideSoldier, { sideSoldiers } from '/core/gameplay/bodies/soldiers/SideSoldier.js'
 import FlagBearer, { bearerKinds } from '/core/gameplay/bodies/soldiers/FlagBearer.js'
 import MortarSprite from '/core/actor/artillery/MortarSprite.js'
 import { wreckFor } from '/core/actor/wreckView.js'
@@ -152,8 +152,8 @@ export default class UstanakScene extends Scene2D {
     const bearers = ['partisan', 'italian'].map((kind, side) => new FlagBearer({ kind: bearerKinds[kind],
       x: this.placeOf(side, places.bearer[kind]), yaw: side * Math.PI, groundAt, health: fallen.health }))
     // a kneeling skirmisher on each side, so both are as many (owner, 2026-11-27)
-    this.skirmishers = [0, 1].map(side => new Skirmisher({ x: this.placeOf(side, places.skirmisher), yaw: side * Math.PI,
-      groundAt, canWalk: side === 0, health: fallen.health }))
+    this.skirmishers = [0, 1].map(side => new SideSoldier({ kind: sideSoldiers.skirmisher, x: this.placeOf(side, places.skirmisher),
+      yaw: side * Math.PI, groundAt, walks: side === 0, health: fallen.health }))
     /** Each side's men a shell can kill, and those whose fall its mortar has already paid for. */
     this.soldiers = [0, 1].map(side => [this.skirmishers[side], bearers[side]])
     this.fallenPaid = new Set()

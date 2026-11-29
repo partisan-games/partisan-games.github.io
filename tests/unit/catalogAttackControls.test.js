@@ -13,12 +13,19 @@ test('one attack keeps its state and aiming target without a duplicate shot or a
 })
 
 test('different attacks replace the generic attack, and automatic weapons remain separately aimable', () => {
-  const controls = attackControls({ states: ['idle', 'fire', 'dead'],
+  const controls = attackControls({ states: ['idle', 'attack', 'dead'],
     shots: { straight: {}, drop: {}, behind: { automatic: true } } })
   assert.deepEqual(controls.states, ['idle', 'dead'])
   assert.deepEqual(controls.shots, ['straight', 'drop', 'behind'])
-  const single = attackControls({ states: ['fire'], shots: { straight: {}, behind: { automatic: true } } })
+  const single = attackControls({ states: ['attack'], shots: { straight: {}, behind: { automatic: true } } })
   assert.deepEqual(single.shots, ['behind'])
+})
+
+test('a barrel that aims straight and up keeps its attack and its other shots, without the two aimed ones', () => {
+  const controls = attackControls({ states: ['idle', 'attack', 'dead'], shots: { straight: {}, up: {}, behind: {} } })
+  assert.equal(controls.barrel, true)
+  assert.deepEqual(controls.states, ['idle', 'attack', 'dead'])
+  assert.deepEqual(controls.shots, ['behind'])
 })
 
 test('an actor without an attack state retains its shot control', () => {

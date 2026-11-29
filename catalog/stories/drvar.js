@@ -1,7 +1,7 @@
 import Stage3D from '../Stage3D.js'
 import Body from '/core/gameplay/bodies/Body.js'
 import Parachutist, * as parachutistModule from '/core/gameplay/bodies/characters/Parachutist.js'
-import CoverSoldier, * as coverSoldierModule from '/core/gameplay/bodies/soldiers/CoverSoldier.js'
+import FrontSoldier, * as frontSoldierModule from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
 import Transport, * as transportModule from '/core/gameplay/bodies/aircraft/Transport.js'
 import ParachutistSprite, { parachutistArt } from '/core3d/actor/soldiers/ParachutistSprite.js'
 import CoverSoldierSprite, { coverSoldierArt } from '/core3d/actor/soldiers/CoverSoldierSprite.js'
@@ -41,10 +41,10 @@ export const soldiers = [
     },
   },
   {
-    id: 'nemacki-vojnik-spreda', art: coverSoldierArt, catalogGroup: ['Vojnici', 'Nemci'], name: 'Zaklonjeni strelac', game, block: coverSoldierModule, stage: Stage3D, dimension: '2d',
+    id: 'nemacki-vojnik-spreda', art: coverSoldierArt, catalogGroup: ['Vojnici', 'Nemci'], name: 'Zaklonjeni strelac', game, block: frontSoldierModule, stage: Stage3D, dimension: '2d',
     create: async stage => {
       const [texture, flashPicture] = await Promise.all([loadPixelArt(coverSoldierArt.picture), loadPixelArt(coverSoldierArt.flash)])
-      const body = new CoverSoldier({ y: coverSoldierModule.coverSoldier.size.height / 2 })
+      const body = new FrontSoldier({ y: frontSoldierModule.frontSoldier.size.height / 2 })
       drill(stage, body)
       stage.add(body, new CoverSoldierSprite(body, { texture, flashPicture, camera: stage.camera }))
       return body

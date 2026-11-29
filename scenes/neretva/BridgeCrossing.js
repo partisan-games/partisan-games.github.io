@@ -1,5 +1,5 @@
 import Background from '/core/objects/Background.js'
-import Partisan from '/core/gameplay/bodies/soldiers/Partisan.js'
+import SideSoldier, { sideSoldiers } from '/core/gameplay/bodies/soldiers/SideSoldier.js'
 import PartisanSprite from '/core/actor/soldiers/PartisanSprite.js'
 import { sideProjection } from '/core/actor/projection.js'
 
@@ -30,8 +30,8 @@ export default class BridgeCrossing {
     }
     const start = points[2].x
     this.men = Array.from({ length: column.count }, (_, i) => {
-      const body = new Partisan({ role: 'runner', x: start - i * column.apart, groundAt, yaw: 0 })
-      body.moveSpeed = column.speed
+      const body = new SideSoldier({ kind: sideSoldiers.runner, role: 'runner', x: start - i * column.apart, groundAt, yaw: 0 })
+      body.speed = column.speed
       body.setState('move')
       return { body, view: new PartisanSprite(body, { projection }) }
     })

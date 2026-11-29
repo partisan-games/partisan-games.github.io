@@ -930,7 +930,7 @@ test('the 3D Chetnik uses the rifle animations and the reshaped cap follows the 
   stage.setLook(base.value)
   assert.equal(skin.material, originalMaterials)
   cleanups.forEach(cleanup => cleanup())
-  for (const [state, name] of Object.entries({ walk: 'Rifle Walk', run: 'Rifle Run', attack: 'Firing Rifle', death: 'Dying' })) {
+  for (const [state, name] of Object.entries({ walk: 'Rifle Walk', run: 'Rifle Run', attack: 'Firing Rifle', dead: 'Dying' })) {
     const action = actions[state]
     const clip = action.getClip()
     assert.equal(clip.name, name)
@@ -1008,8 +1008,8 @@ test('the second Chetnik wears a fur cap and uses hair and beard textures on the
   assert.equal(disposeMaterial.mock.callCount(), 1)
   view.mesh.updateMatrixWorld(true)
   const before = hat.localToWorld(new THREE.Vector3(1, .05, 0))
-  view.actions.death.reset().play()
-  view.anim.mixer.update(view.actions.death.getClip().duration * .7)
+  view.actions.dead.reset().play()
+  view.anim.mixer.update(view.actions.dead.getClip().duration * .7)
   assert.ok(hat.localToWorld(new THREE.Vector3(1, .05, 0)).distanceTo(before) > .1)
 
   const { default: makeCharacter } = await import('/core3d/actor/characters/makeCharacter.js')

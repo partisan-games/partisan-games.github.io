@@ -3,10 +3,10 @@ import FallingBlood from '/core/actor/effects/FallingBlood.js'
 import GrenadeSprite from '/core/actor/projectiles/GrenadeSprite.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import { assets } from '/config.js'
-import { grenadier } from '/core/gameplay/bodies/soldiers/Grenadier.js'
+import { grenadeThrow } from '/core/gameplay/bodies/soldiers/SideSoldier.js'
 
 /** The atlas: its rows, with their frames and seconds; how long it keeps walking after a stop, and its stride. */
-const clips = { idle: { row: 0, frames: 2, seconds: .6 }, walk: { row: 1, frames: 8, seconds: .8 }, death: { row: 2, frames: 6, seconds: .6 } }
+const clips = { idle: { row: 0, frames: 2, seconds: .6 }, walk: { row: 1, frames: 8, seconds: .8 }, dead: { row: 2, frames: 6, seconds: .6 } }
 const columns = 8
 export const grenadierArt = { view: 'side', src: 'game-ready/vojnici/bombas-sprites.webp', clips, columns }
 /** The throw, drawn to the right from his standing pose, in its own atlas of eight frames, and the seconds of each. */
@@ -17,7 +17,7 @@ const throwArtSeconds = throwArt.frames.reduce((sum, length) => sum + length)
 
 /** The frame of the throw `seconds` into his throw; the last one holds. */
 function throwFrame(seconds) {
-  const drawn = seconds * throwArtSeconds / grenadier.throw.duration
+  const drawn = seconds * throwArtSeconds / grenadeThrow.duration
   let end = 0
   for (const [frame, length] of throwArt.frames.entries()) {
     end += length
@@ -43,7 +43,7 @@ export default class GrenadierSprite extends BodySprite {
     this.throwSound = new Sound('grenade-throw.mp3', { volume: .65, profile: 'footstep', spatial: { getPosition: () => this.position } })
     this.sounds.push(this.stepSound, this.hitSound, this.throwSound)
     this.throwsSeen = body.shotsFired
-    this.blood = new FallingBlood({ fallTime: clips.death.seconds })
+    this.blood = new FallingBlood({ fallTime: clips.dead.seconds })
     this.throwImage = new Image()
     this.throwImage.src = assets.images + throwArt.src
     this.children.push(this.blood, new GrenadeSprite(body.grenade, { projection, camera }))
@@ -77,15 +77,15 @@ export default class GrenadierSprite extends BodySprite {
     if (this.seenAlive && body.dead) {
       this.hitSound.play()
       this.blood.start({ x: this.x + 5, y: this.y - 10, groundY: this.y + this.height / 2,
-        groundX: this.x + body.facing * this.width * .2,
+        groundX: this.x + body.forward * this.width * .2,
         width: this.width, height: this.height })
-      this.clip = 'death'
+      this.clip = 'dead'
       this.clipTime = 0
     }
     this.seenAlive = body.alive
     if (body.dead) {
       // a large step must still reach and hold the fallen pose
-      this.clipTime = Math.min(this.clipTime + dt, clips.death.seconds)
+      this.clipTime = Math.min(this.clipTime + dt, clips.dead.seconds)
       return
     }
     if (dt > 0) {
@@ -95,17 +95,18 @@ export default class GrenadierSprite extends BodySprite {
         this.stepSound.play()
       }
     }
-    if (body.throwing) {
+    if (body.state === 'attack') {
       this.clip = 'throw'
       return
     }
-    const moving = body.speed > .125
+    const speed = Math.hypot(body.vx, body.vz)
+    const moving = speed > .125
     this.stops = moving ? slowDown : Math.max(0, this.stops - dt)
     const walking = moving || this.stops > 0
     const clip = walking ? 'walk' : 'idle'
     if (clip !== this.clip) this.clipTime = 0
     this.clip = clip
-    const pace = walking ? body.speed / step.pace * (moving ? 1 : this.stops / slowDown) : 1
+    const pace = walking ? speed / step.pace * (moving ? 1 : this.stops / slowDown) : 1
     this.clipTime += dt * pace
   }
 
@@ -117,7 +118,7 @@ export default class GrenadierSprite extends BodySprite {
     }
     const clip = clips[this.clip]
     const width = this.image.naturalWidth / columns, height = this.image.naturalHeight / 3
-    const time = this.clip === 'death' ? this.clipTime : this.clipTime % clip.seconds
+    const time = this.clip === 'dead' ? this.clipTime : this.clipTime % clip.seconds
     const frame = Math.min(clip.frames - 1, Math.floor(time / clip.seconds * clip.frames))
     return { image: this.image, x: frame * width, y: clip.row * height, width, height }
   }
@@ -128,9 +129,9 @@ export default class GrenadierSprite extends BodySprite {
     if (!image.naturalWidth) return
     ctx.save()
     const recoil = this.body.alive && this.sinceHit < .32 ? Math.sin(Math.PI * this.sinceHit / .32) * 2 : 0
-    ctx.translate(this.x - this.body.facing * recoil, this.y)
+    ctx.translate(this.x - this.body.forward * recoil, this.y)
     // drawn facing right, he is mirrored whole to face left, the way he walks and throws
-    ctx.scale(this.body.facing, 1)
+    ctx.scale(this.body.forward, 1)
     ctx.drawImage(image, x, y, width, height, -this.width / 2, -this.height / 2, this.width, this.height)
     ctx.restore()
   }

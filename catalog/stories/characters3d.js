@@ -248,11 +248,11 @@ function infantryStory(id, name, game, block, portraitNames = {}) {
 /** Shot while crouched, he falls from the crouch and lies there, as a fighter in a fort does in Jablanica. */
 async function fallFromCrouch(body, model) {
   await requestModels([regular], { parallelAnimations: true })
-  const recording = loadedModel(regular).userData.animations.find(clip => clip.name === regular.animDict.death)
+  const recording = loadedModel(regular).userData.animations.find(clip => clip.name === regular.animDict.dead)
   const fall = model.anim.mixer.clipAction(clipFor(model.mesh, recording))
   const setState = body.setState.bind(body)
   body.setState = name => {
-    if (name === 'dead' && body.crouched) model.anim.actions.death = fall
+    if (name === 'dead' && body.crouched) model.anim.actions.dead = fall
     setState(name)
   }
 }

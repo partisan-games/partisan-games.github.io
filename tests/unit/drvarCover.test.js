@@ -5,7 +5,7 @@ import { Box3, Raycaster, Texture, TextureLoader, Vector3 } from 'three'
 import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js'
 import Body from '/core/gameplay/bodies/Body.js'
 import Character from '/core/gameplay/bodies/characters/Character.js'
-import CoverSoldier from '/core/gameplay/bodies/soldiers/CoverSoldier.js'
+import FrontSoldier from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
 import Firearm, { firearms } from '/core/gameplay/Firearm.js'
 import TriggerKeys from '/core/gameplay/controllers/TriggerKeys.js'
 import { createStoneWall } from '/core3d/geometry/stoneWall.js'
@@ -29,7 +29,7 @@ test('crouching keeps feet on the ground, slows movement, and uses a real stone 
   const wall = createStoneWall({ length: 6, height: 1.1, thickness: .6 })
   wall.rotation.y = Math.PI / 2
   wall.updateMatrixWorld(true)
-  const attacker = new CoverSoldier({ x: 5, y: .9 })
+  const attacker = new FrontSoldier({ x: 5, y: .9 })
   const origin = new Vector3(attacker.x, 1.5, 0)
   const seen = () => {
     const direction = new Vector3().copy(player.eye).sub(origin)

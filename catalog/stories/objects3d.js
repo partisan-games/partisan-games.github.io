@@ -148,7 +148,7 @@ export const aircraft = [
     stage: Stage3D, create: fighter(spitfireModule) },
 ]
 
-const germanCrewman = { ...germanRifleman.model, animDict: { death: 'Crouch Death' } }
+const germanCrewman = { ...germanRifleman.model, animDict: { dead: 'Crouch Death' } }
 
 /** The crew demonstrates the drill in the catalog. The gun's target stays outside the preview. */
 const germanGun = async stage => {

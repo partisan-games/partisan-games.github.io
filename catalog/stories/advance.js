@@ -50,7 +50,7 @@ function story(kind, id, name, game = 'The Germans Advance') {
         update(dt) {
           this.stateTime += dt
           this.crewTime += dt
-          if (kind === 'gunner' && this.state === 'fire' && this.stateTime >= gunnerBurstSeconds)
+          if (kind === 'gunner' && this.state === 'attack' && this.stateTime >= gunnerBurstSeconds)
             this.setState('idle')
           if (tank && this.state === 'dead') {
             fire.x = smoke.x = this.x - way * sprite.worldWidth * pxPerMeter * .13
@@ -63,7 +63,7 @@ function story(kind, id, name, game = 'The Germans Advance') {
           const hit = this.state === commanderHit
           const damaged = this.health && this.health.current < this.health.maximum
           const name = hit ? 'drive' : this.state
-          const shotTime = kind === 'gunner' && name === 'fire' ? this.stateTime % sprite.sheet.seconds('fire') : this.stateTime
+          const shotTime = kind === 'gunner' && name === 'attack' ? this.stateTime % sprite.sheet.seconds('attack') : this.stateTime
           const pose = { name, time: shotTime, x: this.x, y: stage.groundY, scale: pxPerMeter, flip: way }
           const fall = hit && this.crewTime >= hitDuration
           const condition = tank && this.destroyed ? 'dead' : damaged ? 'damaged' : undefined

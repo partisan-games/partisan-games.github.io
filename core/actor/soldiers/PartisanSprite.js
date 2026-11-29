@@ -46,14 +46,14 @@ export default class PartisanSprite extends BodySprite {
     }
     if (body.dead) this.flash.hide()
     Object.assign(seen, { shots: body.shotsFired, hits: body.hitsTaken })
-    this.syncViews(body.bullets.projectiles, bullet => new BulletSprite(bullet, this.projection))
+    this.syncViews(body.bullets?.projectiles ?? [], bullet => new BulletSprite(bullet, this.projection))
   }
 
   render(ctx) {
     if (!this.shown) return
     const { body } = this
     const name = body.dead ? 'dead' : this.sinceHit < .32 ? 'hit' : body.state === 'work' ? 'work'
-      : body.sinceShot < .4 && body.kind.armed ? 'attack' : Math.abs(body.vx) > .025 ? 'run' : 'idle'
+      : body.sinceShot < .4 && body.kind.weapon ? 'attack' : Math.abs(body.vx) > .025 ? 'run' : 'idle'
     const time = name === 'hit' ? this.sinceHit : name === 'attack' ? body.sinceShot : name === 'dead' ? body.stateTime
       : name === 'run' && (body.role === 'runner' || this.sheet.art.stride) ? this.runTime : this.elapsed
     // A man's standing height sets the scale; weapons and the fallen pose may extend past his hit box.

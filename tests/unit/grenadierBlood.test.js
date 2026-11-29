@@ -3,19 +3,19 @@ import assert from 'node:assert/strict'
 import { createPageElements } from './helpers/dom.js'
 import { loadAtlas } from './helpers/atlas.js'
 
-let Grenadier, grenadier, GrenadierSprite, World, Renderer2D, topProjection
+let SideSoldier, sideSoldiers, grenadeThrow, GrenadierSprite, World, Renderer2D, topProjection
 before(async() => {
   createPageElements()
-  ;[Grenadier, GrenadierSprite, World, Renderer2D] = await Promise.all([
-    import('/core/gameplay/bodies/soldiers/Grenadier.js'), import('/core/actor/soldiers/GrenadierSprite.js'),
+  ;[SideSoldier, GrenadierSprite, World, Renderer2D] = await Promise.all([
+    import('/core/gameplay/bodies/soldiers/SideSoldier.js'), import('/core/actor/soldiers/GrenadierSprite.js'),
     import('/core/World.js'), import('/core/Renderer2D.js'),
   ]).then(modules => modules.map(module => module.default))
   ;({ topProjection } = await import('/core/actor/projection.js'))
-  ;({ grenadier } = await import('/core/gameplay/bodies/soldiers/Grenadier.js'))
+  ;({ grenadeThrow, sideSoldiers } = await import('/core/gameplay/bodies/soldiers/SideSoldier.js'))
 })
 
 function scene() {
-  const body = new Grenadier({ x: 2.5, z: 3 })
+  const body = new SideSoldier({ kind: sideSoldiers.grenadier, x: 2.5, z: 3 })
   const view = new GrenadierSprite(body, { projection: topProjection({ pxPerMeter: 40 }) })
   loadAtlas(view, 528, 216)
   loadAtlas(view.blood, 512, 64)
@@ -34,7 +34,7 @@ test('a nonlethal hit keeps the actual grenade pose before and after release, bo
   for (const facing of [-1, 1]) for (const time of [null, .2, .5]) {
     const { body, view, world } = scene()
     t.after(() => world.end())
-    body.facing = facing
+    body.face(facing)
     Object.defineProperties(view.throwImage, { naturalWidth: { value: 528 }, naturalHeight: { value: 72 } })
     if (time !== null) {
       body.shoot()
@@ -58,7 +58,7 @@ test('the throw sounds once when the grenade actually leaves the hand', t => {
   const { body, view, world } = scene()
   const cue = t.mock.method(view.throwSound, 'play', () => {})
   body.shoot()
-  live(world, grenadier.throw.release - .1, 30)
+  live(world, grenadeThrow.release - .1, 30)
   assert.equal(cue.mock.callCount(), 0)
   live(world, .2, 30)
   assert.equal(cue.mock.callCount(), 1)
@@ -67,7 +67,7 @@ test('the throw sounds once when the grenade actually leaves the hand', t => {
 test('the original release hand and flying grenade coincide in both directions', t => {
   for (const facing of [-1, 1]) {
     const { body, view, world } = scene()
-    body.facing = facing
+    body.face(facing)
     Object.defineProperties(view.throwImage, { naturalWidth: { value: 528 }, naturalHeight: { value: 72 } })
     let released
     const launch = body.grenade.launch.bind(body.grenade)
@@ -76,7 +76,7 @@ test('the original release hand and flying grenade coincide in both directions',
       launch(point, velocity)
     })
     body.shoot()
-    world.update(grenadier.throw.release - .001, 0)
+    world.update(grenadeThrow.release - .001, 0)
     assert.equal(released, undefined)
     assert.equal(view.frame.x, 66 * 3, 'the last held-grenade frame precedes release')
     world.update(.001, 0)
@@ -156,7 +156,7 @@ test('the renderer clips falling drops at the contact plane and draws the pool u
   drawn.length = 0
   renderer.drawObjects(world.objects)
   assert.deepEqual(drawn, [view.blood.stain.image, view.image], 'the settled state contains no suspended drops')
-  const exposedEdge = (view.blood.stain.x - view.x) * body.facing + view.blood.stain.width / 2
+  const exposedEdge = (view.blood.stain.x - view.x) * body.forward + view.blood.stain.width / 2
   assert.ok(exposedEdge > view.width / 2,
     'the pool reaches beyond the head side of the corpse instead of being hidden underneath it')
   world.update(30, 0)

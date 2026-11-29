@@ -1,0 +1,144 @@
+{
+  "tool": "Built-in OpenAI image_gen",
+  "date": "2026-11-29",
+  "source": "poses.png",
+  "reference": "../mitraljezac.png first idle cel; same approved character and weapon",
+  "historicalReference": "docs/references/ww2-yu/cetnicke-uniforme/README.md and jablanica-1943.jpg. Mixed clothing is documented; the B&W photograph does not establish these colors or a named unit.",
+  "prompt": "Draw the supplementary FRONT combat view and a shared running cycle of EXACTLY THE SAME adult WWII Yugoslav Chetnik machine gunner in the approved attached side-view sprite. Preserve his short black beard and moustache, dark hair, small ordinary adult head, black plain fur/folded cap, LONG plain charcoal-grey coat reaching lower shins, charcoal trousers, black boots, diagonal grey bandolier and small brown waist pouch. Same long dark metal machine gun, brown stock and thin bipod. Do not give him a short rifle, oversized beard, new symbols, camouflage or different clothing. Exact same restrained hand-drawn pixel illustration: selective thin charcoal contours, flat muted color clusters, readable realistic face, not anime, caricature, painterly or 3D. EXACT FOUR columns by FIVE rows,20 isolated full-body figures with same physical body/head/weapon size and generous transparent margins. Row1 FOUR near-identical STANDING FRONT-FACING idle poses, face and chest directly toward viewer, machine gun held low across waist, head and feet steady, minimal breathing. Row2 FOUR phases of clearly RUNNING SCREEN RIGHT in SIDE PROFILE: extended stride, airborne passing, opposite stride, passing. Long coat moves with legs, machine gun securely carried low, same man and scale; distinct from slow walking. Row3 FOUR STANDING FRONT-FACING machine-gun firing poses: raise to shoulder, aim and fire STRAIGHT INTO CAMERA, small recoil still aimed directly into camera, steady recovery. The very foreshortened gun has a round muzzle near chest-center with barrel and bipod receding backward toward body; do not point it horizontally sideways. No muzzleflash, smoke or bullets. Row4 FOUR STANDING FRONT-FACING short nonfatal hit reaction poses: slight shoulder recoil, brace knees, recover; modest dark burgundy wound spot on side of coat stays visible. No collapse in this row. Row5 FOUR fatal-fall poses: loses balance with same coat wound, knees buckle and coat folds naturally, sinks onto hip and elbow, final fully horizontal relaxed motionless side-lying body with eyes closed, coat lies naturally and machine gun beside hands. Small dark crimson stain on coat and modest dark-red smear persist, non-graphic game defeat only, no gore or exposed anatomy. Correct limbs, no extra hands. Whole horizontal body, boots, long gun and bipod fit entirely inside their cell, same physical body size as standing figure. Native fine pixel details for standing height180px after preparation. No terrain, cast shadows, scene, text, borders, visible grid or other characters. Genuine transparent alpha background.",
+  "preparation": "python -B assets/images/sources/cetnici/mitraljezac-front/prepare.py",
+  "output": "assets/images/game-ready/vojnici/cetnik-mitraljezac-spreda.webp",
+  "view": "front",
+  "cell": [
+    224,
+    212
+  ],
+  "gutter": 4,
+  "anchor": [
+    112,
+    196
+  ],
+  "standingPixels": 180,
+  "sourceStandingPixels": 261,
+  "cuts": {
+    "x": [
+      0,
+      280,
+      560,
+      840,
+      1122
+    ],
+    "y": [
+      0,
+      290,
+      560,
+      840,
+      1122,
+      1402
+    ]
+  },
+  "rowCuts": {
+    "4": [
+      0,
+      280,
+      540,
+      815,
+      1122
+    ]
+  },
+  "hips": [
+    [
+      143,
+      420,
+      697,
+      975
+    ],
+    [
+      128,
+      414,
+      683,
+      968
+    ],
+    [
+      142,
+      419,
+      696,
+      974
+    ],
+    [
+      143,
+      420,
+      697,
+      975
+    ],
+    [
+      141,
+      408,
+      675,
+      969
+    ]
+  ],
+  "targetHips": [
+    [
+      112,
+      112,
+      112,
+      112
+    ],
+    [
+      112,
+      112,
+      112,
+      112
+    ],
+    [
+      112,
+      112,
+      112,
+      112
+    ],
+    [
+      112,
+      112,
+      112,
+      112
+    ],
+    [
+      112,
+      112,
+      112,
+      128
+    ]
+  ],
+  "airborne": {
+    "1": [
+      0,
+      7,
+      0,
+      7
+    ]
+  },
+  "rows": {
+    "idle": 0,
+    "run": 1,
+    "attack": 2,
+    "hit": 3,
+    "dead": 4
+  },
+  "note": "Combat faces the camera. The new running cycle is a side profile, shared with both combat views; slow walking remains the unchanged original side atlas. Front attack will reuse the same sustained burst timings and sound frames.",
+  "sha256": {
+    "poses.png": "2c5a814010db85b66eec8ab9e0e96bf131d33a582df7d3602c32ef1b47bdf1ee",
+    "assets/images/game-ready/vojnici/cetnik-mitraljezac-spreda.webp": "6afd4017406dfb0ad947a0997449b61b231667ad00f4f6c296dfa50c30c475a3",
+    "assets/images/game-ready/vojnici/cetnik-mitraljezac.webp": "f015e900582707051d9e15899100612d29357fbc07b49802e9f4c77de901507f"
+  },
+  "catalog": "vojnici/cetnik-mitraljezac/spreda",
+  "sharedMovement": {
+    "move": {
+      "source": "assets/images/game-ready/vojnici/cetnik-mitraljezac.webp",
+      "clip": "walk"
+    },
+    "run": {
+      "source": "assets/images/game-ready/vojnici/cetnik-mitraljezac-spreda.webp",
+      "clip": "run"
+    }
+  }
+}

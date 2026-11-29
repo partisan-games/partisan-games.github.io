@@ -1,0 +1,32 @@
+{
+  "actor": "vojnici/advance-strelac",
+  "date": "2026-11-29",
+  "status": "blocked-by-image-generator",
+  "reference": {
+    "atlas": "assets/images/game-ready/vojnici/advance-rifleman.webp",
+    "crop": [
+      2324,
+      604,
+      2548,
+      796
+    ],
+    "uniformGuide": "docs/UNIFORME.md",
+    "uniformImage": "docs/references/ww2-yu/nemacke-uniforme/images/us-war-department-1945-plate-01.jpg",
+    "historicalScope": "Regular army enlisted field uniform; upper-left figure only. No specific unit or location established; the plate dates from 1945 and does not establish local issue in Yugoslavia."
+  },
+  "attempts": [
+    {
+      "scope": "Complete supplementary front-view atlas and shared walking",
+      "prompt": "Create a supplementary FRONT-VIEW pixel-art animation sheet for EXACTLY THE SAME adult WWII German regular army infantry rifleman in reference1. Keep his specific slim clean-shaven face, dark hair, small ordinary adult head and lean proportions, charcoal grey steel helmet, plain muted grey-green field tunic with dark collar, medium grey trousers, black high boots, black leather belt with cartridge pouches and simple Y straps, same long wooden-stock bolt-action rifle. Reference2 historical uniform plate: use ONLY upper-left ordinary enlisted field uniform for collar tabs, breast pocket construction, shoulder straps, belt and pouch placement; do NOT borrow the officer, mountain NCO, parade uniform or overcoat. Regular army enlisted uniform, no invented camouflage, no SS runes or armband. Tiny historically appropriate light-grey collar bars and small grey breast-eagle mark on the soldier's RIGHT breast (viewer LEFT); subtle, not decorative focal symbols. Keep the exact original restrained pixel illustration style, thin selective charcoal contours, small purposeful flat clusters, plain fabric shading, no noisy mottling, anime, caricature, giant helmet, modern gear or photorealistic rendering. Native detail for a180px standing figure. EXACTLY FOUR columns and FIVE rows,20 full-body isolated poses on genuine transparent alpha. Same physical body/head/weapon size through every pose, generous transparent gutters and no overlaps. Row1 FOUR almost-identical front-facing IDLE low-ready poses, rifle diagonal at waist, boots planted, barely perceptible breathing, head steady. Row2 FOUR slow walking poses facing SCREEN RIGHT in side profile matching reference1: alternating foot contacts and passing steps, clearly ordinary walking, NOT running. Row3 FOUR FRONT-FACING attack animation poses: rifle raised to shoulder and pointing STRAIGHT INTO CAMERA, aim, small recoil still pointed at viewer, recovery; foreshortened barrel end near chest center, absolutely not horizontally to either side. No muzzleflash or projectiles. Row4 FOUR front-facing nonfatal hit reaction poses: slight shoulder recoil, brace knees, recovery; small dark burgundy spot on side of tunic persists, no collapse in this row. Row5 FOUR falling/defeated poses of same soldier, small jacket wound persists: loses balance, knees buckle, sinks onto hip and elbow, finally fully horizontal relaxed side-lying motionless body with rifle beside hands and a small dark crimson smear near jacket. Non-graphic stylized game defeat, no gore or exposed anatomy. Normal anatomy and no extra limbs. Whole lying body and rifle fit own cell, same body size as standing. Do not add text, borders, floor shadows, terrain, smoke or other characters. Keep his original uniform and identity. Transparent background.",
+      "requestId": "24ff39e0-c5b8-419c-ad3f-87f88ec97ba5",
+      "result": "moderation_blocked at output; categories other, violence; reported safety_violations violence, abuse"
+    },
+    {
+      "scope": "Reduced nonviolent subset: front idle and slow walking only; no attacks, wounds or death",
+      "prompt": "Draw a nonviolent character animation reference sheet of the SAME adult WWII German regular army infantry rifleman in the attached approved game sprite. This request is ONLY quiet standing and ordinary walking, NO aiming, shooting, impact, injuries, blood, falling, dead bodies, violence or combat poses. Preserve the original man's slim clean-shaven face, charcoal steel helmet, muted solid grey-green field tunic with dark collar, medium grey trousers, black boots, black leather belt and ammunition pouches, shoulder straps, same wooden-stock rifle carried safely diagonally down across waist with muzzle pointing down. Preserve ordinary enlisted field uniform cut and subtle small collar bars and right-breast grey eagle placement; no SS runes, armband, new camouflage or fantasy insignia. Retain existing restrained pixel illustration style, dark selective outline, small flat color clusters, normal adult proportions and small helmet, NOT anime or chibi. Exactly FOUR columns by TWO rows, eight full-body isolated figures, generous transparent margins, same body/head scale throughout. Top row: FOUR front-facing low-ready idle poses, quiet minimal breathing with steady head and boots planted. Bottom row: FOUR phases of slow walking to SCREEN RIGHT in side profile, alternating contact and passing legs, rifle safely carried low. Clean anatomy. Native fine detail for a180px standing figure. No scene, cast shadows, text, frame borders or other people. True transparent alpha background.",
+      "requestId": "e5964f16-d4b9-4681-b545-c840aeb32d0d",
+      "result": "moderation_blocked at output; category other; reported safety_violations abuse"
+    }
+  ],
+  "outcome": "No image returned by either request. Existing atlas and catalogue story remain unchanged; no incomplete actor advertised as complete. The requested second view remains unfinished."
+}

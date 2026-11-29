@@ -27,6 +27,12 @@ def pack_hit_fall(atlas, role):
         (4, 0, 443, (0, 443, 887, 1330, 1774), (195, 626, 1073, 1526), (0, 1, 2, 3)),
         (3, 443, 887, (0, 420, 820, 1250, 1774), (191, 591, 1007, 1480), (0, 1, 2, 3)),
     )
+    if role == 'mitraljezac':
+        scale = STANDING_PIXELS / 376
+        rows = (
+            (4, 0, 443, (0, 443, 887, 1330, 1774), (128, 547, 957, 1415), (0, 1, 2, 3)),
+            (3, 443, 887, (0, 395, 760, 1200, 1774), (136, 538, 913, 1475), (0, 1, 2, 3)),
+        )
     for row, top, bottom, cuts, hips, order in rows:
         for column, index in enumerate(order):
             left, right = cuts[index:index + 2]
@@ -34,11 +40,13 @@ def pack_hit_fall(atlas, role):
             x0, y0, x1, y1 = frame.getbbox()
             frame = frame.crop((x0, y0, x1, y1))
             offset = hips[index] - left - x0
-            if role == 'jurisnik' and row == 3 and index == 3:
+            if role in ('jurisnik', 'mitraljezac') and row == 3 and index == 3:
                 frame = frame.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
                 offset = frame.width - offset
             frame = frame.resize((round(frame.width * scale), round(frame.height * scale)), Image.Resampling.NEAREST)
             x = ANCHOR_X - round(offset * scale)
+            if role == 'mitraljezac' and row == 3 and index == 3:
+                x += 28
             y = ANCHOR_Y - frame.height
             assert 0 <= x <= WIDTH - frame.width and 0 <= y <= HEIGHT - frame.height, (row, column, x, y)
             atlas.paste(frame, (column * (WIDTH + 2 * GUTTER) + GUTTER + x,
@@ -86,7 +94,7 @@ def pack(role, measurements):
     image.putalpha(image.getchannel('A').point(lambda alpha: 255 if alpha >= 128 else 0))
     tops = (0, *measurements['rows'], image.height)
     pitch_x, pitch_y = WIDTH + 2 * GUTTER, HEIGHT + 2 * GUTTER
-    supplemented = role in ('strelac', 'jurisnik')
+    supplemented = role in ('strelac', 'jurisnik', 'mitraljezac')
     atlas = Image.new('RGBA', (4 * pitch_x, (5 if supplemented else 4) * pitch_y))
     muzzle = None
 

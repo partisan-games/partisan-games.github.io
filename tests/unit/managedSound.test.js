@@ -6,15 +6,16 @@ import GameClock from '/core/runtime/GameClock.js'
 import { createPageElements } from './helpers/dom.js'
 import { fixture } from './helpers/audioBackend.js'
 
-let FieldGun, FieldGunSprite, CannonCrew, CannonCrewSprite, Skirmisher, SkirmisherSprite, sideProjection
+let FieldGun, FieldGunSprite, CannonCrew, CannonCrewSprite, SideSoldier, sideSoldiers, SkirmisherSprite, sideProjection
 let Wind, Airplane, GameObject2D, Ustanak, Tank, TankSprite, vehicleArt, ShellBody, ShellSprite
 before(async() => {
   createPageElements()
   ;({ sideProjection } = await import('/core/actor/projection.js'))
-  ;[FieldGun, FieldGunSprite, CannonCrew, CannonCrewSprite, Skirmisher, SkirmisherSprite] = await Promise.all([
+  ;({ sideSoldiers } = await import('/core/gameplay/bodies/soldiers/SideSoldier.js'))
+  ;[FieldGun, FieldGunSprite, CannonCrew, CannonCrewSprite, SideSoldier, SkirmisherSprite] = await Promise.all([
     import('/core/gameplay/bodies/artillery/FieldGun.js'), import('/core/actor/artillery/FieldGunSprite.js'),
     import('/core/gameplay/bodies/soldiers/CannonCrew.js'), import('/core/actor/soldiers/CannonCrewSprite.js'),
-    import('/core/gameplay/bodies/soldiers/Skirmisher.js'), import('/core/actor/soldiers/SkirmisherSprite.js'),
+    import('/core/gameplay/bodies/soldiers/SideSoldier.js'), import('/core/actor/soldiers/SkirmisherSprite.js'),
   ]).then(modules => modules.map(module => module.default))
   ;[Wind, Airplane, GameObject2D, Ustanak, Tank, TankSprite, vehicleArt, ShellBody, ShellSprite] = await Promise.all([
     import('/scenes/ustanak/Wind.js'), import('/core/objects/Airplane.js'),
@@ -220,7 +221,7 @@ test('a shell whistles in flight, bursts with one bang, and goes quiet out of pl
 test('a gun sounds only its real shots, its crew loads once, and the skirmisher fires at his interval', async t => {
   const { audio } = await audioFor(t)
   const views = { projection: sideProjection({ pxPerMeter: 10, groundY: 500 }) }
-  const gun = new FieldGun({ x: 10 }), crew = new CannonCrew({ x: 5 }), rifle = new Skirmisher({ x: 20 })
+  const gun = new FieldGun({ x: 10 }), crew = new CannonCrew({ x: 5 }), rifle = new SideSoldier({ kind: sideSoldiers.skirmisher, x: 20 })
   const gunView = new FieldGunSprite(gun, views), crewView = new CannonCrewSprite(crew, views)
   const rifleView = new SkirmisherSprite(rifle, views)
   rifle.setState('attack')

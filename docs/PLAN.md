@@ -2,7 +2,7 @@
 
 Trajni spisak otvorenih poslova i ideja; završene stavke se uklanjaju, ovaj dokument ostaje.
 
-**Status:** 📋 TODO · 🔄 In progress · ⛔ Blocked.
+**Status:** 📋 TODO · 🔄 In progress · ⛔ Blocked · ✅ Done.
 
 | # | ID | Posao | Ko | Status |
 |---|---|---|---|---|
@@ -30,13 +30,12 @@ Redosled preostalih dorada, prvo sitni crteži kojima nedostaju osnovne radnje p
 | # | Vojnik / stavka kataloga | Frakcija | Razlog i sledeći zahvat | Status |
 |---|---|---|---|---|
 | 1 | [Četnik mitraljezac](http://localhost:8080/pages/catalog.html#vojnici/cetnik-mitraljezac) | Četnici | 144 px, bočno. Dodati zaseban pogodak i proveriti detalje na standardnoj meri. | 📋 TODO |
-| 2 | [Četnik spreda](http://localhost:8080/pages/catalog.html#vojnici/cetnik-u-rovu) | Četnici | 180 px. Proveriti kratak ciklus hoda i doslednost celog tela, zaklona i pada. | 📋 TODO |
-| 3 | [Partizanski strelac iz Ustanka](http://localhost:8080/pages/catalog.html#vojnici/partizanski-strelac) | Partizani | Osnovni crtež je detaljan, pokreti koriste manje atlase. Ujednačiti izgled kroz sve radnje. | 📋 TODO |
-| 4 | [Partizanska posada topa](http://localhost:8080/pages/catalog.html#vojnici/posada-topa) i [italijanska posada topa](http://localhost:8080/pages/catalog.html#vojnici/posada-topa-italijanska) | Partizani, Italijani | Detaljno mirovanje i manji crteži pada. Ujednačiti proporcije, kvalitet i tragove ranjavanja. | 📋 TODO |
-| 5 | [Italijanski strelac](http://localhost:8080/pages/catalog.html#vojnici/italijanski-strelac) | Italijani | Mirovanje, napad, pogodak i pad postoje. Dodati hod za širu ponovnu upotrebu. | 📋 TODO |
-| 6 | [Bombaš](http://localhost:8080/pages/catalog.html#vojnici/bombas) | Partizani | Oko 70 px, bočno. Radnje postoje. Proveriti čitljivost na kataloškom uvećanju pre odluke o precrtavanju. | 📋 TODO |
-| 7 | [Nemački padobranac](http://localhost:8080/pages/catalog.html#vojnici/nemacki-padobranac) | Nemci | Figura pod padobranom ima 180 px. Proveriti prelaz pri pogotku i sletanju i povezivanje s borcem na zemlji. | 📋 TODO |
-| 8 | Vojnici za oba pogleda ([KT-01](#kt-01)) | Nemci, četnici, Italijani, partizani | Najpre vlasnik ocenjuje [probu jurišnika spreda](http://localhost:8080/pages/catalog.html#vojnici/cetnik-jurisnik/spreda). Potom ostalim vojnicima nacrtati stanja drugog pogleda: mirovanje, pucanje, pogodak i pad, ka kameri ili iz profila; hod levo–desno može biti iz profila. | 📋 TODO |
+| 2 | [Četnik spreda](http://localhost:8080/pages/catalog.html#vojnici/cetnik-u-rovu) | Četnici | [Novi atlas](../assets/images/game-ready/vojnici/cetnik-strelac-spreda-sprites.webp): 24 kadra, šest standardnih klipova, figura 180 px; mere `chetnikTrenchArt` u `frontStandingArt.js`. Art spreman za zajednički prikaz i isti gornji isečak iza zaklona; prikaz prebacuje Claude. | ✅ Done |
+| 3 | [Partizanska posada topa](http://localhost:8080/pages/catalog.html#vojnici/posada-topa) i [italijanska posada topa](http://localhost:8080/pages/catalog.html#vojnici/posada-topa-italijanska) | Partizani, Italijani | Detaljno mirovanje i manji crteži pada. Ujednačiti proporcije, kvalitet i tragove ranjavanja. | 📋 TODO |
+| 4 | [Italijanski strelac](http://localhost:8080/pages/catalog.html#vojnici/italijanski-strelac) | Italijani | Mirovanje, napad, pogodak i pad postoje. Dodati hod za širu ponovnu upotrebu. | 📋 TODO |
+| 5 | [Bombaš](http://localhost:8080/pages/catalog.html#vojnici/bombas) | Partizani | Oko 70 px, bočno. Radnje postoje. Proveriti čitljivost na kataloškom uvećanju pre odluke o precrtavanju. | 📋 TODO |
+| 6 | [Nemački padobranac](http://localhost:8080/pages/catalog.html#vojnici/nemacki-padobranac) | Nemci | Figura pod padobranom ima 180 px. Proveriti prelaz pri pogotku i sletanju i povezivanje s borcem na zemlji. | 📋 TODO |
+| 7 | Vojnici za oba pogleda ([KT-01](#kt-01)) | Nemci, četnici, Italijani, partizani | Ostalim vojnicima dopuniti mirovanje, pucanje, pogodak i pad za drugi borbeni pogled, po [odobrenom uzoru kompletnog lika](ART.md#pešadija-i-posade). Korak `move` i trčanje `run` deliti između pogleda; isti lik objediniti u jednu stavku direktno u frakciji. | 📋 TODO |
 
 Svaki nalaz pre dorade proveriti u kodu i atlasu; pravila veličine i ponovne upotrebe su u [ART](ART.md#razmera).
 
@@ -54,11 +53,11 @@ Okvir, logika i izvori su u [KONTEKST](KONTEKST.md#demolish-barricades), a izgle
 <a id="kt-01"></a>
 ### KT-01 · 2D vojnici zajednički za sve igre istog pogleda
 
-Svaki 2D vojnik iz grupe pogleda u katalogu mora moći u svaku igru tog pogleda ([pravilo](KATALOG.md#2d-katalog-kao-bazen-predmeta)). Danas svaka igra ima svoje telo i prikaz: spreda Neretva `TrenchSoldier`, Otpisani `Occupier` sa `FrontEnemySprite`, a Drvar `CoverSoldier`; bočno Ustanak `Skirmisher`, Krupanj bombaš, Franjo Kluz `Rifleman`, Do Trsta `Partisan`, The Germans Advance svoj prikaz, a četnici svoj atlas.
+Svaki 2D vojnik iz grupe pogleda u katalogu mora moći u svaku igru tog pogleda ([pravilo](KATALOG.md#2d-katalog-kao-bazen-predmeta)). Spreda je telo već zajedničko, [FrontSoldier](../core/gameplay/bodies/soldiers/FrontSoldier.js), a prikazi su još posebni: Neretva `TrenchSoldierSprite`, Otpisani `FrontEnemySprite`, Drvar 3D `CoverSoldierSprite`. Bočno je telo takođe zajedničko, [SideSoldier](../core/gameplay/bodies/soldiers/SideSoldier.js), a prikazi su posebni: `SkirmisherSprite`, `RiflemanSprite`, `PartisanSprite`, `GrenadierSprite`, The Germans Advance i četnici svoj.
 
-- [ ] Spreda: jedno telo i jedan prikaz sa standardnim stanjima, koje Neretva, Otpisani i Drvar koriste za sve svoje vojnike, uz ista pravila igre.
-- [ ] Bočno: isto za Ustanak, Krupanj, Franju Kluza, Do Trsta, The Germans Advance i četnike.
-- [ ] Oba pogleda (vlasnik, 2026-11-29): jedno telo sa istim stanjima i istim imenima klipova (`idle`, `walk`, `attack`, `hit`, `dead`) umesto današnjih `move`/`walk`, `fire`/`attack` i `death`/`dead`; pogled bira samo atlas. Vojnik prelazi u drugi pogled kad dobije crteže iz [AR-P20](#ar-p20) (stavka 8).
+- [ ] Spreda: `TrenchSoldierSprite` već crta Nemca i četnika iz istog standardnog atlasa; spojiti ga sa `FrontEnemySprite` u jedan 2D prikaz, a 3D prikaz Drvara neka bira klip na isti način.
+- [ ] Bočno: jedan 2D prikaz sa standardnim klipovima umesto posebnih prikaza Ustanka, Franje Kluza, Do Trsta i Krupnja; The Germans Advance i četnici prelaze na `SideSoldier`.
+- [ ] Oba pogleda (vlasnik, 2026-11-29): jedno telo sa istim stanjima i [standardnim imenima klipova](ARHITEKTURA.md#standardna-stanja-aktera); hod (`walk`) i trčanje (`run`) dele se između pogleda. Pogled bira borbeni atlas; vojnik dobija drugi pogled kroz [AR-P20](#ar-p20) (stavka 7).
 
 <a id="ig-35"></a>
 ### IG-35 · Igre na telefonu

@@ -1,6 +1,6 @@
 import { Group, Quaternion } from 'three'
 import atlasFrame, { sampleArtClip } from '/core/actor/atlasFrame.js'
-import { trench } from '/core/gameplay/bodies/soldiers/TrenchSoldier.js'
+import { frontSoldier } from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
 import { billboard } from '/core3d/assets/pixelArt.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import { audioPoint } from '/core/io/audio/audio3d.js'
@@ -12,8 +12,8 @@ export const coverSoldierArt = {
   anchor: { x: 112, y: 197 }, muzzle: [112, 53], stride: 1.27, headroom: .45,
   clips: {
     idle: { row: 0, ms: [1000] },
-    'walk-left': { row: 1, ms: [180, 180, 180, 180], loop: true },
-    'walk-right': { row: 2, ms: [180, 180, 180, 180], loop: true },
+    'walkLeft': { row: 1, ms: [180, 180, 180, 180], loop: true },
+    'walkRight': { row: 2, ms: [180, 180, 180, 180], loop: true },
     attack: { row: 3, ms: [100, 160, 360, 580], loop: true },
     hit: { row: 4, ms: [80, 80, 80, 80] },
     dead: { row: 5, ms: [120, 180, 200, 300] },
@@ -22,7 +22,7 @@ export const coverSoldierArt = {
 
 const { width, height, gutter, anchor, muzzle, clips } = coverSoldierArt
 const clipSeconds = clip => clip.ms.reduce((sum, ms) => sum + ms, 0) / 1000
-const walkSeconds = clipSeconds(clips['walk-left'])
+const walkSeconds = clipSeconds(clips.walkLeft)
 const hitSeconds = clipSeconds(clips.hit)
 const flashSeconds = .055
 const upperTop = 17
@@ -57,7 +57,7 @@ export default class CoverSoldierSprite {
     }
     this.cameraRotation = new Quaternion()
     this.walked = 0
-    this.walkName = 'walk-right'
+    this.walkName = 'walkRight'
     this.hitsSeen = body.hitsTaken
     this.hitTime = Infinity
     this.burstSound = new Sound('rafal.mp3', { loop: true, profile: 'rifle', spatial: audioPoint(this) })
@@ -75,8 +75,8 @@ export default class CoverSoldierSprite {
     this.burstSound.setPlaying(body.state === 'attack')
     this.whole.visible = !body.inCover
     this.upper.visible = body.inCover && (body.state === 'aim' || body.state === 'attack'
-      || body.dead && body.stateTime < trench.fallTime)
-    const firing = body.state === 'attack' && body.stateTime % trench.shotInterval < flashSeconds
+      || body.dead && body.stateTime < frontSoldier.fallTime)
+    const firing = body.state === 'attack' && body.stateTime % frontSoldier.shotInterval < flashSeconds
     const { name, time } = this.animation(firing)
     if (this.whole.visible) {
       showPose(this.whole, name, time, 0, height)
@@ -95,7 +95,7 @@ export default class CoverSoldierSprite {
     const { vx, vz } = this.body
     const [rightX, , rightZ] = this.camera?.matrixWorld.elements ?? [1, 0, 0]
     const across = vx * rightX + vz * rightZ
-    if (Math.abs(across) > 1e-6) this.walkName = across < 0 ? 'walk-left' : 'walk-right'
+    if (Math.abs(across) > 1e-6) this.walkName = across < 0 ? 'walkLeft' : 'walkRight'
     this.walked += Math.hypot(vx, vz) * dt
   }
 

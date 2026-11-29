@@ -28,9 +28,9 @@ export default class CannonCrewSprite extends StandingSprite {
     if (state !== 'load') this.loadSound.stop()
     else if (this.seenState !== 'load') this.loadSound.play()
     this.seenState = state
-    const fired = state === 'attack' && stateTime >= art.durations.fire
-    this.clip = state === 'attack' ? fired ? 'recoil' : 'fire' : state
-    this.clipTime = fired ? stateTime - art.durations.fire : stateTime
+    const fired = state === 'attack' && stateTime >= art.durations.attack
+    this.clip = state === 'attack' ? fired ? 'recoil' : 'attack' : state
+    this.clipTime = fired ? stateTime - art.durations.attack : stateTime
     this.loop = state === 'idle'
   }
 
@@ -38,7 +38,7 @@ export default class CannonCrewSprite extends StandingSprite {
     if (!this.shown) return
     if (this.renderHit(ctx)) return
     if (this.body.dead && this.deathArt.draw(ctx, {
-      name: 'death', time: this.body.stateTime, x: this.x, y: this.y + this.height / 2,
+      name: 'dead', time: this.body.stateTime, x: this.x, y: this.y + this.height / 2,
       scaleX: this.width / 128, scaleY: this.height / 128, flip: this.flipY,
     })) return
     super.render(ctx)

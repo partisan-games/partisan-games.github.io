@@ -26,8 +26,47 @@
       "source": "mitraljezac.png",
       "sourceSha256": "9f3584cd47cef809d9589941047551b15589ec08119694bddc7e95f2966e59cc",
       "atlas": "assets/images/game-ready/vojnici/cetnik-mitraljezac.webp",
-      "atlasSha256": "02886245f90cffa9c5594c3d7f533c7ac758687f6f0ce943d176a1fa1c1452a4",
-      "prompt": "Machine gunner in charcoal coat and trousers with dark cap and a long recognizable machine gun with a thin bipod. Preserve exact clothing. Use controlled small recoil. Create a transparent VIDEO GAME PIXEL ART SPRITE SHEET for the ONE soldier in the attached identity and style reference. Faithfully redraw this adult Yugoslav WWII soldier as realistic retro pixel art, matching his distinctive actual face and beard if present, cap, outfit, colors and proportions from the reference in EVERY frame. Right facing orthographic side view (the head may be three-quarter as in the original), full body, crisp hard pixel steps, muted historically grounded colors, compact detailed pixel clusters, no soft painted outlines. Do not draw scenery, base, green tile, cast shadow, muzzle flash, blood, text, borders, or cell markings. Exactly 4 columns and 4 rows, genuinely transparent gaps, each sprite centered in its own equal-sized cell, identical head and torso scale across all 16 cells, all cels separate and untouched. Row 1 four standing idle cadences (minimal body motion); row 2 four phases of a continuous rightward locomotion cycle (leg silhouettes clearly change); row 3 four attack phases raise, fire, recoil, recover, the gun held by the hands, pointed right while firing; row 4 four separate fall phases hit standing, knees giving way, low fall, fully horizontal on ground. Leave generous clear space around the figures, especially the horizontal death pose. Keep the same eye-level orthographic camera throughout."
+      "atlasSha256": "f015e900582707051d9e15899100612d29357fbc07b49802e9f4c77de901507f",
+      "prompt": "Machine gunner in charcoal coat and trousers with dark cap and a long recognizable machine gun with a thin bipod. Preserve exact clothing. Use controlled small recoil. Create a transparent VIDEO GAME PIXEL ART SPRITE SHEET for the ONE soldier in the attached identity and style reference. Faithfully redraw this adult Yugoslav WWII soldier as realistic retro pixel art, matching his distinctive actual face and beard if present, cap, outfit, colors and proportions from the reference in EVERY frame. Right facing orthographic side view (the head may be three-quarter as in the original), full body, crisp hard pixel steps, muted historically grounded colors, compact detailed pixel clusters, no soft painted outlines. Do not draw scenery, base, green tile, cast shadow, muzzle flash, blood, text, borders, or cell markings. Exactly 4 columns and 4 rows, genuinely transparent gaps, each sprite centered in its own equal-sized cell, identical head and torso scale across all 16 cells, all cels separate and untouched. Row 1 four standing idle cadences (minimal body motion); row 2 four phases of a continuous rightward locomotion cycle (leg silhouettes clearly change); row 3 four attack phases raise, fire, recoil, recover, the gun held by the hands, pointed right while firing; row 4 four separate fall phases hit standing, knees giving way, low fall, fully horizontal on ground. Leave generous clear space around the figures, especially the horizontal death pose. Keep the same eye-level orthographic camera throughout.",
+      "supplement": "mitraljezac-hit-fall.json"
+    },
+    "frontalni-strelac-standard": {
+      "view": "front",
+      "source": "frontalni-strelac-standard/poses.png",
+      "sourceSha256": "18e0f036271f34daf9ac85e32da8693d3c68e5cec0ab034b3352a6545bb6cf94",
+      "atlas": "assets/images/game-ready/vojnici/cetnik-strelac-spreda-sprites.webp",
+      "atlasSha256": "0be07d82360a2439240236fc88fd25dba0ac491cb8e851c4afde489dd55aa35a",
+      "generation": "frontalni-strelac-standard/generation.json",
+      "preparation": "assets/images/sources/cetnici/frontalni-strelac-standard/prepare.py",
+      "references": [
+        "assets/images/sources/cetnici/frontalni-strelac/poses.png",
+        "assets/images/game-ready/vojnici/cetnici-spreda-celo.webp"
+      ],
+      "cell": [
+        240,
+        212
+      ],
+      "gutter": 4,
+      "anchor": [
+        120,
+        196
+      ],
+      "standingPixels": 180,
+      "rows": {
+        "idle": 0,
+        "walkLeft": 1,
+        "walkRight": 2,
+        "attack": 3,
+        "hit": 4,
+        "dead": 5
+      },
+      "cover": {
+        "top": 16,
+        "height": 76,
+        "note": "Use the upper body from this same atlas, as for germanTrenchArt. No separate bust images."
+      },
+      "metadata": "core/actor/soldiers/frontStandingArt.js: chetnikTrenchArt",
+      "integration": "New art only; existing full-body/cover atlases and legacy metadata remain for Claude to migrate the view."
     }
   }
 }

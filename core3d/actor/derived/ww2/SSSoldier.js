@@ -4,8 +4,8 @@ const animDict = {
   run: 'Crouched Run',
   attack: 'Firing Rifle',
   attack2: 'Fire Rifle Crouch',
-  pain: 'Hit Reaction',
-  death: 'Death Crouching Headshot Front',
+  hit: 'Hit Reaction',
+  dead: 'Death Crouching Headshot Front',
 }
 
 const meshModel = { file: 'nazi.fbx', animDict, prefix: 'character/soldier/', angle: Math.PI, size: 1.8 }

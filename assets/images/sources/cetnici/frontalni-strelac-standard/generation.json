@@ -1,0 +1,136 @@
+{
+  "tool": "Built-in OpenAI image_gen",
+  "date": "2026-11-29",
+  "source": "poses.png",
+  "prompt": "Draw a game-ready STANDARD ANIMATION ATLAS of the EXACT SAME existing WWII Yugoslav Chetnik rifleman in the attached approved FRONT-VIEW character reference. Preserve his specific mature but young adult face, lean ordinary proportions with small head, short DARK BROWN jaw beard and modest moustache, visible cheeks and readable eyes. Preserve his OLIVE-GREY SAJKACA folded sidecap with crossed crease and the ONE SMALL SILVER BADGE on the viewer's right of the cap; not a fur hat, no red star, no oversized beard. Same plain worn grey-olive military tunic and trousers, brown diagonal rifle sling, brown waist belt with rectangular buckle and two cartridge pouches, black high boots, long wooden-stock bolt-action rifle. Match the existing detailed restrained hand-drawn pixel illustration, fine purposeful matte color clusters, selective thin charcoal outline, subdued fabric wear. No anime, caricature, giant helmet/head, coarse block enlargement, glossy 3D, extra camouflage or new insignia. Exactly FOUR columns and SIX rows,24 complete isolated full-body figures on true transparent alpha, same physical body/head/weapon scale, generous clear margins. All rows keep the same eye-level camera. Row1 IDLE: four FRONTAL standing poses aiming rifle at shoulder straight TOWARD CAMERA; foreshortened dark round muzzle just below face at upper chest. Subtly animate breathing through chest/shoulders and supporting hands, but cap/head and both boot positions stay fixed. Row2 WALK LEFT: four slow walking contact/passing/opposite-contact/passing poses in LEFT-facing side profile, moving screen-left, rifle steadily carried low. Row3 WALK RIGHT: four slow walking contact/passing/opposite-contact/passing poses in RIGHT-facing side profile, moving screen-right, same identity and uniform. Row4 ATTACK: four FRONTAL shoulder-aimed firing poses with muzzle pointing STRAIGHT AT VIEWER near upper chest: ready, brief small backward shoulder-and-hands recoil with barrel slightly raised, recovery, settles to ready. Actual recoil must be visibly drawn in the figure; no muzzleflash, smoke or bullets. Row5 HIT: four FRONTAL finite nonfatal flinch poses: small dark crimson wound on one tunic side, shoulder jolt, knees brace slightly, recovers while wound persists. Do not fall in this row. Row6 DEAD: four clearly successive drawn fall poses of same soldier: standing torso loses balance and visibly tilts, knees buckle and torso lowers further, onto hip and elbow with rifle lowered, fully horizontal relaxed motionless side-lying body with normal anatomy, closed eyes and rifle by hands. A modest dark crimson jacket wound persists throughout the fall and a discreet dark-red mark beside torso in final pose. Non-graphic stylized game defeat only, no gore or exposed anatomy. The tilt must be in the drawing, without relying on rotating the frame in code. No extra limbs, hands between legs or sleeping smile. Same body size in fallen pose; whole body and rifle fit their own cell without cropping or touching neighbors. Native clear detail for a180px standing figure, readable face and weapon. For frontal rows keep head, shoulders and foreshortened rifle in the upper42percent of the standing figure, so that the SAME upper-body crop can be used behind a wall. Do not draw separate busts or scenery. No cast shadows, terrain, text, grid or borders. Fully transparent background.",
+  "references": [
+    {
+      "file": "../frontalni-strelac/poses.png",
+      "crop": [
+        0,
+        0,
+        443,
+        443
+      ],
+      "role": "Approved identity, uniform, cap, weapon and drawing style"
+    },
+    {
+      "file": "../../../game-ready/vojnici/cetnici-spreda-celo.webp",
+      "crop": [
+        4,
+        4,
+        212,
+        192
+      ],
+      "role": "Existing 180px runtime appearance"
+    }
+  ],
+  "historicalReference": "docs/references/ww2-yu/cetnicke-uniforme/README.md; no new attribution of a unit or clothing colors from B&W photography.",
+  "output": "assets/images/game-ready/vojnici/cetnik-strelac-spreda-sprites.webp",
+  "preparation": "python -B assets/images/sources/cetnici/frontalni-strelac-standard/prepare.py",
+  "view": "front",
+  "cell": [
+    240,
+    212
+  ],
+  "gutter": 4,
+  "anchor": [
+    120,
+    196
+  ],
+  "standingPixels": 180,
+  "sourceStandingPixels": 245,
+  "alphaThreshold": 200,
+  "cuts": {
+    "x": [
+      0,
+      256,
+      512,
+      768,
+      1024
+    ],
+    "y": [
+      0,
+      268,
+      507,
+      744,
+      1006,
+      1283,
+      1536
+    ]
+  },
+  "rowCuts": {
+    "5": [
+      0,
+      256,
+      480,
+      724,
+      1024
+    ]
+  },
+  "hips": [
+    [
+      154,
+      397,
+      638,
+      881
+    ],
+    [
+      146,
+      391,
+      634,
+      877
+    ],
+    [
+      139,
+      383,
+      626,
+      868
+    ],
+    [
+      154,
+      397,
+      639,
+      881
+    ],
+    [
+      154,
+      396,
+      639,
+      881
+    ],
+    [
+      139,
+      366,
+      588,
+      866
+    ]
+  ],
+  "idleRegistration": "The four separately drawn idle cels are registered to180px. The cap/face band y0:50 and boot band y160:212 are preserved from idle0 to prevent jitter; breathing remains in each newly drawn chest and hands.",
+  "rows": {
+    "idle": 0,
+    "walkLeft": 1,
+    "walkRight": 2,
+    "attack": 3,
+    "hit": 4,
+    "dead": 5
+  },
+  "cover": {
+    "top": 16,
+    "height": 76,
+    "note": "Use the upper body from this same atlas, as for germanTrenchArt. No separate bust images."
+  },
+  "muzzle": [
+    120,
+    55
+  ],
+  "integration": "Art and metadata only. Existing default export, chetnikCoverArt and runtime sprites are retained for Claude's migration.",
+  "sha256": {
+    "poses.png": "18e0f036271f34daf9ac85e32da8693d3c68e5cec0ab034b3352a6545bb6cf94",
+    "assets/images/game-ready/vojnici/cetnik-strelac-spreda-sprites.webp": "0be07d82360a2439240236fc88fd25dba0ac491cb8e851c4afde489dd55aa35a"
+  },
+  "priorRuntimeSha256": {
+    "assets/images/game-ready/vojnici/cetnici-spreda-celo.webp": "bdeed1ac02b91c2590870de134d5076e15921c4c1786a3a4ea06878825c801bd",
+    "assets/images/game-ready/vojnici/cetnici-spreda.webp": "8698cbd00ab6f9997780d634b7a68c3d9d0e0e40f675bbdd6b799cd144848119"
+  }
+}

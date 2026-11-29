@@ -52,7 +52,7 @@ const states = {
  * living `targets` straight ahead within its reach, unless something nearer stands in the way. A blow of one of the
  * `area.kinds`, as a spell, hits every one of them within `area.reach` around it instead, with `area.damage`. It does
  * not walk into its targets, unless one is not `solid`, as a ghost. A hit that does not kill hurts it for
- * `actions.pain` seconds; a `guarded` one cannot be hurt while it attacks. One that `walks` not, as a gun on its
+ * `actions.hit` seconds; a `guarded` one cannot be hurt while it attacks. One that `walks` not, as a gun on its
  * carriage, only turns; a bird or an airship keeps `altitude` metres above the ground or, in level flight, sea level.
  * Given `crouch` (`true` or its own measures), it can crouch: it has `crouched`, and its height follows it, or its
  * `crouchProgress` from 0 standing to 1 crouched while a posture change plays.
@@ -201,7 +201,7 @@ export default class Character extends Body {
    * get up, if it can crouch (has `crouched`).
    */
   get acts() {
-    const names = Object.keys(this.actions).filter(name => name !== 'pain')
+    const names = Object.keys(this.actions).filter(name => name !== 'hit')
     if (this.aimable) names.unshift('aim')
     if (this.jumping === 'fly' && !names.includes('jump')) names.push('jump')
     if ('crouched' in this) names.push('crouch')
@@ -221,7 +221,7 @@ export default class Character extends Body {
     if (this.guarded && this.state === 'attack') return false
     const killed = super.takeHit(damage, source)
     if (!killed && this.alive) {
-      this.hurt = this.actions.pain ?? 0
+      this.hurt = this.actions.hit ?? 0
       // Pain interrupts the pose, but not the timing of the blow already under way.
       if (this.swing?.landed === false) this.pendingBlow = this.swing
       this.swing = null

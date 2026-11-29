@@ -10,7 +10,7 @@ function figure() {
   mesh.add(new THREE.Mesh(new THREE.BoxGeometry(.5, 1.8, .4).translate(0, .9, 0)))
   mesh.userData.animations = [['Idle', 2], ['Walk', 1], ['Swing', .8], ['Dying', 1.5]]
     .map(([name, seconds]) => new THREE.AnimationClip(name, seconds, []))
-  return { mesh, animDict: { idle: 'Idle', walk: 'Walk', attack: 'Swing', death: 'Dying' } }
+  return { mesh, animDict: { idle: 'Idle', walk: 'Walk', attack: 'Swing', dead: 'Dying' } }
 }
 
 test('broken shot sound and particle effects do not interrupt damage or the next world object', async t => {
@@ -77,7 +77,7 @@ test('a character model stands on its body\'s feet, faces its way and plays the 
   assert.equal(model.clip, 'attack')
   body.takeHit(1000)
   model.update(1 / 30)
-  assert.equal(model.clip, 'death')
+  assert.equal(model.clip, 'dead')
 })
 
 test('a character with a crouch clip crouches on its button when it stands, fires crouched and walks', async() => {

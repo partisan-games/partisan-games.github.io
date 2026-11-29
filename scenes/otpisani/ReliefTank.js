@@ -35,7 +35,7 @@ export default class ReliefTank extends CrossingVehicle {
     const { sinceShot } = this.gun
     const shot = sinceShot < firing
     const draw = { x: this.x, y: this.feet, scale: this.pixelsPerMeter, flip: this.direction }
-    this.sprite.draw(ctx, { ...draw, name: shot ? 'fire' : 'drive', time: shot ? sinceShot : this.travelTime })
-    if (shot) this.sprite.drawShot(ctx, { ...draw, name: 'fire', age: sinceShot })
+    this.sprite.draw(ctx, { ...draw, name: shot ? 'attack' : 'drive', time: shot ? sinceShot : this.travelTime })
+    if (shot) this.sprite.drawShot(ctx, { ...draw, name: 'attack', age: sinceShot })
   }
 }

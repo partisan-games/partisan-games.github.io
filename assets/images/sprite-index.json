@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "measuredAt": "2026-11-29T01:29:25.680826+00:00",
-  "baseRevision": "f8934c8e076b77ae9a83a279daeebf846353f30b",
+  "measuredAt": "2026-11-29T02:43:07.746225+00:00",
+  "baseRevision": "d2fc343b187e2c74a83bf9431ea1b23ac8fad76b",
   "scope": "Art linked by docs/ART.md, including shared variants; not all unused library art or a runtime/visual acceptance test.",
   "interpretation": "imageFrames counts file-container frames. A PNG atlas normally has one; named sprite clips require metadata and a runtime mapping. hashes detect exact input changes, not art quality.",
   "images": [
@@ -356,6 +356,36 @@
       "distinctImageFrames": 1
     },
     {
+      "asset": "assets/images/game-ready/vojnici/cetnik-mitraljezac-spreda.webp",
+      "sha256": "6afd4017406dfb0ad947a0997449b61b231667ad00f4f6c296dfa50c30c475a3",
+      "kind": "WEBP",
+      "width": 928,
+      "height": 1100,
+      "imageFrames": 1,
+      "hasTransparentPixelsInFirstFrame": true,
+      "distinctImageFrames": 1
+    },
+    {
+      "asset": "assets/images/game-ready/vojnici/cetnik-mitraljezac.webp",
+      "sha256": "f015e900582707051d9e15899100612d29357fbc07b49802e9f4c77de901507f",
+      "kind": "WEBP",
+      "width": 960,
+      "height": 860,
+      "imageFrames": 1,
+      "hasTransparentPixelsInFirstFrame": true,
+      "distinctImageFrames": 1
+    },
+    {
+      "asset": "assets/images/game-ready/vojnici/cetnik-strelac-spreda-sprites.webp",
+      "sha256": "0be07d82360a2439240236fc88fd25dba0ac491cb8e851c4afde489dd55aa35a",
+      "kind": "WEBP",
+      "width": 992,
+      "height": 1320,
+      "imageFrames": 1,
+      "hasTransparentPixelsInFirstFrame": true,
+      "distinctImageFrames": 1
+    },
+    {
       "asset": "assets/images/game-ready/vojnici/drvar-padobranac.webp",
       "sha256": "703660023eac5635a2d74f51ca81f81b44b5d0bded6e4d5a089080990071016f",
       "kind": "WEBP",
@@ -371,6 +401,26 @@
       "kind": "WEBP",
       "width": 1440,
       "height": 1312,
+      "imageFrames": 1,
+      "hasTransparentPixelsInFirstFrame": true,
+      "distinctImageFrames": 1
+    },
+    {
+      "asset": "assets/images/game-ready/vojnici/italijanski-strelac-hod.webp",
+      "sha256": "924c1bb8189af8666cae9d6ea6f326cf9d9af1d98517eaa14a350c2a2834dd0b",
+      "kind": "WEBP",
+      "width": 3584,
+      "height": 816,
+      "imageFrames": 1,
+      "hasTransparentPixelsInFirstFrame": true,
+      "distinctImageFrames": 1
+    },
+    {
+      "asset": "assets/images/game-ready/vojnici/italijanski-strelac-spreda.webp",
+      "sha256": "90e27aad74e7bed07f608be3573a77c92b4c2c9c4683d4ecb193b77405863d80",
+      "kind": "WEBP",
+      "width": 1792,
+      "height": 1632,
       "imageFrames": 1,
       "hasTransparentPixelsInFirstFrame": true,
       "distinctImageFrames": 1
@@ -820,12 +870,32 @@
       "sha256": "1eec453ab2a89ad8832875fd148585658b38a8c1971dc7ca4593b40a9cac05e7"
     },
     {
+      "path": "assets/images/game-ready/vojnici/cetnik-mitraljezac-spreda.webp",
+      "sha256": "6afd4017406dfb0ad947a0997449b61b231667ad00f4f6c296dfa50c30c475a3"
+    },
+    {
+      "path": "assets/images/game-ready/vojnici/cetnik-mitraljezac.webp",
+      "sha256": "f015e900582707051d9e15899100612d29357fbc07b49802e9f4c77de901507f"
+    },
+    {
+      "path": "assets/images/game-ready/vojnici/cetnik-strelac-spreda-sprites.webp",
+      "sha256": "0be07d82360a2439240236fc88fd25dba0ac491cb8e851c4afde489dd55aa35a"
+    },
+    {
       "path": "assets/images/game-ready/vojnici/drvar-padobranac.webp",
       "sha256": "703660023eac5635a2d74f51ca81f81b44b5d0bded6e4d5a089080990071016f"
     },
     {
       "path": "assets/images/game-ready/vojnici/italian-bearer.webp",
       "sha256": "ce0f5b71731ce397e335b2e1892dd7b2b646cd6bcc0bfd2f26ea9b797ee74130"
+    },
+    {
+      "path": "assets/images/game-ready/vojnici/italijanski-strelac-hod.webp",
+      "sha256": "924c1bb8189af8666cae9d6ea6f326cf9d9af1d98517eaa14a350c2a2834dd0b"
+    },
+    {
+      "path": "assets/images/game-ready/vojnici/italijanski-strelac-spreda.webp",
+      "sha256": "90e27aad74e7bed07f608be3573a77c92b4c2c9c4683d4ecb193b77405863d80"
     },
     {
       "path": "assets/images/game-ready/vojnici/italijanski-strelac-sprites.webp",
@@ -920,12 +990,20 @@
       "sha256": "a591e5289496274b3cd589f83c2347180fd9d2ab3b66eb38d271a68faa861a15"
     },
     {
+      "path": "assets/images/sources/cetnici/frontalni-strelac-standard/generation.json",
+      "sha256": "216ab192474b2067000df97df8b8ff2b56aca160e12aad289570409f6ebb0e2f"
+    },
+    {
+      "path": "assets/images/sources/cetnici/frontalni-strelac-standard/prepare.py",
+      "sha256": "b665125a2c93a26266289b4b893a213cfad7587f3db9fe8c1dc6eded1d39ca4e"
+    },
+    {
       "path": "assets/images/sources/cetnici/generation.json",
-      "sha256": "83297d5d87c2009729125f4e11785cd849787b190300f23018a1e274c615c02c"
+      "sha256": "5d1159933cff9e64922c0b948dbdba0f1f0e43f0d4022925a936967895080971"
     },
     {
       "path": "assets/images/sources/cetnici/jurisnik-front/generation.json",
-      "sha256": "c2a03e6b6a5e4e70229440cb1b529cd9d17dc6f16ee96a671d54d1fa2b74ab0f"
+      "sha256": "052bfc1df2c22518b6b1d5f8356b42784aade93a1d29b2b52164b4a8c01291fa"
     },
     {
       "path": "assets/images/sources/cetnici/jurisnik-front/prepare.py",
@@ -934,6 +1012,18 @@
     {
       "path": "assets/images/sources/cetnici/kokarda-m72/source.json",
       "sha256": "c67bfaafef0cf4f13275658f3ed87676a3f8d645b3c0c7316cb1a4c0bea1c00d"
+    },
+    {
+      "path": "assets/images/sources/cetnici/mitraljezac-front/generation.json",
+      "sha256": "7c20100b209e764d22d308721f771af4653054cd84cb776c48eebdf7ba8c96c3"
+    },
+    {
+      "path": "assets/images/sources/cetnici/mitraljezac-front/prepare.py",
+      "sha256": "0ed3bbee640bf6e969f2a954045e6fba17d1a34138f89930974dd0d051a3c32f"
+    },
+    {
+      "path": "assets/images/sources/cetnici/mitraljezac-hit-fall.json",
+      "sha256": "ab8200f88c3a2fc241ac7817479ec3640cc789b98382f59f146dfb0de08ac95b"
     },
     {
       "path": "assets/images/sources/nemci/advance-mitraljezac/generation.json",
@@ -1056,8 +1146,24 @@
       "sha256": "3dbc9c2eeefe7a71fcf06d26114739337adfba31d2c6797044ca61d5c9125ee7"
     },
     {
+      "path": "assets/images/sources/talijani/ustanak-strelac/front/generation.json",
+      "sha256": "46867e90e74c83d7c2d8215f1b1f39f38b87f21014a180ac146c53a9df37f238"
+    },
+    {
+      "path": "assets/images/sources/talijani/ustanak-strelac/front/prepare.py",
+      "sha256": "3b6de4b1f2c5ac987f576151076db413cffed23d58ce3671ce005c40c2f6ebb6"
+    },
+    {
       "path": "assets/images/sources/talijani/ustanak-strelac/generation.json",
       "sha256": "e9b810d9a9131163719c31d87cd7b26db6a12119532f5ad752d0a2b0110c472f"
+    },
+    {
+      "path": "assets/images/sources/talijani/ustanak-strelac/walk/generation.json",
+      "sha256": "6e594928f9e18e6bfe95fcf1f90862657e5f350c684477bffbb7587037df3f6d"
+    },
+    {
+      "path": "assets/images/sources/talijani/ustanak-strelac/walk/prepare.py",
+      "sha256": "49940e6aac3294a49fe2bd7630ba1b2b338832041de66fc4bf998be8835c44e0"
     },
     {
       "path": "assets/images/sources/tenkovi/advance-tank-damage/generation.json",
@@ -1209,7 +1315,7 @@
     },
     {
       "path": "catalog/stories/partisans.js",
-      "sha256": "e345c29456ec6047eda60e6552576c51f95733a7948c5032f02ac9f7b686f6bb"
+      "sha256": "43a6f5a1303d7d61c5d142cede890500e87f087d5c982f01ce4ca2a2570132e0"
     },
     {
       "path": "core/actor/AdvanceSprite.js",
@@ -1221,11 +1327,15 @@
     },
     {
       "path": "core/actor/soldiers/cetnikArt.js",
-      "sha256": "462ab2d72c856c9f3bab22a278452b7b42d9341322c72f913046a0ee21dbd24c"
+      "sha256": "a108a5d6d501f914ab805825ede7ba753df540b91a690c81e9a683ad6910a57d"
+    },
+    {
+      "path": "core/actor/soldiers/frontStandingArt.js",
+      "sha256": "2d607b59aac8521c4c06676ea274b1ff8c872377a9335d66b51ae1fc8c953f7d"
     },
     {
       "path": "core/actor/soldiers/TrenchSoldierSprite.js",
-      "sha256": "941db054d97b8e4b96aa189f7252e24bafd7a44d203da78d9337e926422bfe9d"
+      "sha256": "cabac75014fd55e1253e24d19be7ebd6fb31b02f4b6a24c4e15aaa48419f1dff"
     },
     {
       "path": "core/gameplay/frontEnemyKinds.js",
@@ -1257,7 +1367,7 @@
     },
     {
       "path": "core3d/actor/artillery/MortarCrew.js",
-      "sha256": "1ebb535f5e3bc02b5dbec22e654dbcd365483019b719823200b403f4a16d074a"
+      "sha256": "77ca4225b075060e158873e776917a4ae3bce19a2d59976a94b45dd7c54db730"
     },
     {
       "path": "core3d/actor/buildings/buildingModels.js",
@@ -1293,7 +1403,7 @@
     },
     {
       "path": "docs/ART.md",
-      "sha256": "de1817fc33ea57464c4b49b58051b824f1bfd72a27e54ad13868e1087857aee2"
+      "sha256": "57bd9689e5f7d851efe4069cc0df5d25d0ccaf1a0cea125183b9d7cbf928d397"
     },
     {
       "path": "docs/ISTORIJA.md",
@@ -1301,7 +1411,7 @@
     },
     {
       "path": "docs/KATALOG.md",
-      "sha256": "b64c4026fdabcb686d55ce89cc744cbe7610fe371b45afc8b497f16ea9c80f0c"
+      "sha256": "8c768900efdb426b9d12e02c76c018404390c1ee5225ce08c73ed5483098bc79"
     },
     {
       "path": "docs/KONTEKST.md",
@@ -1309,7 +1419,7 @@
     },
     {
       "path": "docs/PLAN.md",
-      "sha256": "a63cfd1c2659769fe9606a9869543c770320c2381e3f3e1ac7505fcf34804b79"
+      "sha256": "08a6268eb50460dee05140da1585e6871f0e19412dcfdf39465d27881fb987aa"
     },
     {
       "path": "docs/references/ww2-yu/cetnicke-uniforme/README.md",
@@ -1333,7 +1443,7 @@
     },
     {
       "path": "docs/TESTING.md",
-      "sha256": "862da7193a3aedd5c48a76b3ba874ef831ba8db71615cf298723da7c74214daa"
+      "sha256": "58685cf89aee9e1eadb1b651a1c9ce1005a3b01585a5fdd8299f3b775f119ef2"
     },
     {
       "path": "docs/UNIFORME.md",
@@ -1361,7 +1471,7 @@
     },
     {
       "path": "scenes/drvar/Main.js",
-      "sha256": "8fbc80a22765e2fb51658f608478b77cc4ed4ad62fe193adbdab58f044c78ad4"
+      "sha256": "54c18085f0e3e6b79ecd3ba83ee62c4b728a1714c057148cf11a6ab1999757f9"
     },
     {
       "path": "scenes/drvar/scenery.js",
@@ -1401,7 +1511,7 @@
     },
     {
       "path": "scripts/prepare-cetnik-art.py",
-      "sha256": "9e302664b730b7bd57a941fdf0aedb85e5ad94ae79d5a9e69214a9cca5a647f8"
+      "sha256": "ee49ecfe7fa31dfd9575df4d507f72d010e3e140fc80af83f8dd08e90851d966"
     },
     {
       "path": "scripts/prepare-german-field-uniforms.py",
@@ -1425,7 +1535,7 @@
     },
     {
       "path": "tests/unit/catalogResources.test.js",
-      "sha256": "f4320b40a0f4c0b06f66ea7af63c79a6084407cc4f760d28eac00705d6457ab8"
+      "sha256": "29aff788f917ba054a3eb6a725ffdac9878f8cfb6f0708179347ab7f7ec24216"
     }
   ]
 }

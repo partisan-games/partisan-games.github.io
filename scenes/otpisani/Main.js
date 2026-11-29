@@ -1,7 +1,7 @@
 import { attackLabels } from '/core/io/keys.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import Scene2D from '/core/Scene2D.js'
-import Occupier from '/core/gameplay/bodies/soldiers/Occupier.js'
+import FrontSoldier, { occupier } from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
 import FrontEnemySprite from '/core/actor/soldiers/FrontEnemySprite.js'
 import { coveredMachineGunner } from '/core/actor/soldiers/frontEnemyArt.js'
 import TrenchSoldierSprite from '/core/actor/soldiers/TrenchSoldierSprite.js'
@@ -20,7 +20,7 @@ import AmbushView from './AmbushView.js'
 import CrossingTank from './CrossingTank.js'
 import CrossingArmoredCar from './CrossingArmoredCar.js'
 import SupplyCrate from '/core/objects/SupplyCrate.js'
-import standingArt from '/core/actor/soldiers/frontStandingArt.js'
+import { germanTrenchArt } from '/core/actor/soldiers/frontStandingArt.js'
 import ThrownGrenade from './ThrownGrenade.js'
 import ReliefTank from './ReliefTank.js'
 import { texts } from '/scenes/texts.js'
@@ -140,12 +140,12 @@ export default class OtpisaniScene extends Scene2D {
   occupierAt(place, x, kind, options = {}) {
     const projection = this.projectionAt(place)
     // the full figure stands with its feet on its point, the others with their middle
-    const body = new Occupier({ x: x * this.scale / projection.length(1), y: kind === 'nemac' ? 0 : .9,
-      shotInterval: enemyKinds[kind]?.shotInterval, ...options })
+    const body = new FrontSoldier({ ...occupier, x: x * this.scale / projection.length(1), y: kind === 'nemac' ? 0 : .9,
+      shotInterval: enemyKinds[kind]?.shotInterval ?? occupier.shotInterval, ...options })
     // the full figure is drawn at its art's own scale unless told how many of its pixels make a metre here
     const view = kind === 'nemac'
       ? new TrenchSoldierSprite(body, { faction: 'nemci', projection, camera: this,
-        scale: projection.length(1) / standingArt.pixelsPerMetre })
+        scale: projection.length(1) / germanTrenchArt.pixelsPerMetre })
       : new FrontEnemySprite(body, { kind, projection, camera: this })
     return { body, view }
   }

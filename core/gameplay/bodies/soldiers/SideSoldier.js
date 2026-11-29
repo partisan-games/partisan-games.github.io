@@ -1,0 +1,321 @@
+import Body from '../Body.js'
+import Cooldown from '../../Cooldown.js'
+import ProjectilePool from '../projectiles/ProjectilePool.js'
+import Bullet from '../projectiles/Bullet.js'
+import Grenade from '../projectiles/Grenade.js'
+import { stand } from '../ground.js'
+import geometry from '../../reinforcementGeometry.js'
+
+/**
+ * A rifle: the seconds between shots, the bullet speed in metres a second, the health one bullet takes, its reach in
+ * metres, and how steep, in radians, a shot must be for the soldier to raise it to the sky. Measured from the earlier
+ * pixel soldier at 30.8 px a metre.
+ */
+export const rifle = { interval: 2, speed: 29.21, damage: 3, reach: 19.5, steep: .6 }
+
+/**
+ * A grenade's throw: it lasts `duration` seconds and lets the grenade go at `release` from his hand; it flies `flight`
+ * seconds to the ground `feet` metres down the view from his middle, from `short` metres in front of his middle for
+ * the gentlest throw to `ahead` for the strongest, which a player gets by holding the throw `charge` seconds. Where
+ * his `hand` lets go, ahead of his middle and above that ground, is measured from the picture of his throw.
+ */
+export const grenadeThrow = { duration: .5, release: .25, flight: .5, short: 2.5, ahead: 5, feet: .85, charge: .5,
+  hand: { ahead: .375, up: 1.675 } }
+
+const partisanRifle = role => ({ interval: 1.4, speed: 30, damage: 3, ahead: true, muzzle: { level: geometry['partisan-' + role] } })
+
+/**
+ * The numbers of each soldier seen from the side, which a game picks and may change: his hit box in metres, health,
+ * walking pace in metres a second, the seconds he takes to kneel or rise (`kneel`), to reload after a shot
+ * (`reloadTime`), whether he `works` with no weapon, and his `weapon`. A rifle fires bullets every `interval` seconds,
+ * or only counts its shots (`bullets: false`), the first after a wait (`waits`); it can `turn` to aim, only `above`
+ * him or only `ahead`, stops him to fire unless he fires on the move (`onTheMove`), and fires from its `muzzle`, level
+ * or raised, ahead of his middle and above it, at the `shots` a story offers. A grenade is thrown as `grenadeThrow`.
+ */
+export const sideSoldiers = {
+  skirmisher: { size: { length: 2.2, height: 2, width: .25 }, speed: 1, kneel: { rise: .6 },
+    weapon: { interval: 3, bullets: false, waits: true } },
+  rifleman: { size: { length: 1.41, height: 1.83, width: .43 }, health: 10, speed: .97, reloadTime: 1.6,
+    weapon: { ...rifle, turns: true, above: true, staggered: true, muzzle: { up: { ahead: .26, above: 1.06 } },
+      shots: { straight: { x: 13, y: 1.93 }, up: { x: 6.5, y: 13 } } } },
+  courier: { size: { length: 2.21, height: 1.66, width: .43 }, health: 10, speed: .97,
+    weapon: { ...rifle, turns: true, above: true, staggered: true, muzzle: {
+      level: { ahead: 0.9254022988505747, above: 0.1526436781609195 },
+      up: { ahead: 0.6868965517241379, above: 0.9063218390804598 } },
+    shots: { straight: { x: 13, y: 1.93 }, up: { x: 6.5, y: 13 } } } },
+  runner: { size: { length: .7, height: 1.8, width: .55 }, speed: 8,
+    weapon: { ...partisanRifle('runner'), onTheMove: true, shots: { straight: { x: 10, y: 0 } } } },
+  lmg: { size: { length: .7, height: 1.8, width: .55 }, speed: 3,
+    weapon: { ...partisanRifle('lmg'), interval: .18, shots: { straight: { x: 10, y: 0 } } } },
+  rear: { size: { length: .7, height: 1.8, width: .55 }, speed: 2,
+    weapon: { ...partisanRifle('rear'), onTheMove: true, shots: { straight: { x: 10, y: 0 } } } },
+  loader: { size: { length: .7, height: 1.8, width: .55 }, speed: 2, works: true },
+  // he walks as fast as the keys of Krupanj take him at most
+  grenadier: { size: { length: 1.65, height: 1.8, width: 1.8 }, health: 1, speed: 5.26, weapon: { grenade: grenadeThrow } },
+}
+
+/** Stops him, unless a controller steers his speed itself, as the keys glide a grenadier to a stop; a dead one stops. */
+const stop = soldier => {
+  if (!soldier.steered || soldier.dead) soldier.vx = soldier.vz = 0
+}
+
+/** He stands, walks the way he faces, fires his weapon, or lies dead; some also kneel, reload or work. */
+const baseStates = {
+  idle: { enter: stop },
+  move: {
+    enter: (soldier, from) => {
+      if (soldier.kind.kneel && from !== 'standUp') soldier.setState('standUp')
+    },
+    update: soldier => {
+      if (!soldier.steered) soldier.vx = soldier.forward * soldier.speed
+    },
+  },
+  attack: {
+    enter: soldier => {
+      if (!soldier.kind.weapon.onTheMove) stop(soldier)
+      soldier.weapon.begin(soldier)
+    },
+    update: (soldier, dt) => soldier.weapon.attack(soldier, dt),
+  },
+  dead: { enter: stop },
+}
+
+const kneelStates = {
+  standUp: {
+    enter: stop,
+    update: soldier => {
+      if (soldier.stateTime >= soldier.kind.kneel.rise) soldier.setState('move')
+    },
+  },
+  kneel: {
+    enter: stop,
+    update: soldier => {
+      if (soldier.stateTime < soldier.kind.kneel.rise) return
+      soldier.standing = false
+      soldier.setState(soldier.afterKneel || 'idle')
+    },
+  },
+}
+
+/** His states, from what his numbers give him. */
+function statesOf(kind, walks) {
+  const { idle, move, attack, dead } = baseStates
+  return {
+    idle,
+    ...walks && { move },
+    ...kind.weapon && { attack },
+    ...walks && kind.kneel && kneelStates,
+    ...kind.reloadTime && { reload: {
+      enter: stop,
+      update: soldier => {
+        if (soldier.stateTime >= soldier.kind.reloadTime) soldier.setState('idle')
+      },
+    } },
+    ...kind.works && { work: { enter: stop } },
+    dead,
+  }
+}
+
+/** A rifle that fires bullets at the living ones of `targets`, or only counts its shots. */
+class Rifle {
+  constructor(soldier, gun, { clock, targets, view, bulletLife, random }) {
+    this.gun = gun
+    this.targets = targets
+    this.reload = new Cooldown({ seconds: gun.interval, clock: clock ?? soldier })
+    // soldiers standing together do not fire together
+    if (gun.staggered) this.reload.start(random() * gun.interval)
+    this.bullets = gun.bullets === false ? null
+      : new ProjectilePool(() => new Bullet({ view, life: bulletLife, random, damage: { min: gun.damage, max: gun.damage } }))
+  }
+
+  begin() {
+    if (this.gun.waits) this.reload.start()
+  }
+
+  attack(soldier) {
+    soldier.shoot()
+  }
+
+  /** Fires towards the aimed point, or level with none, if it has reloaded; returns whether it fired. */
+  shoot(soldier) {
+    if (soldier.state === 'reload' || !soldier.canFire() || !this.reload.ready) return false
+    if (this.bullets) {
+      const from = soldier.muzzle, aim = soldier.aimPoint
+      const pitch = aim ? Math.atan2(aim.y - from.y, Math.abs(aim.x - from.x)) : 0
+      this.bullets.fire(from, soldier.yaw, pitch, this.gun.speed)
+    }
+    this.reload.start()
+    return true
+  }
+
+  update(soldier, dt) {
+    this.bullets?.update(dt, this.targets)
+  }
+}
+
+/** Grenades thrown the way he faces; `onBurst(point)` is where one bursts, for the world to judge. */
+class GrenadeBag {
+  constructor(soldier, { grenade }, { onBurst, grenades }) {
+    this.throw = grenade
+    this.grenades = grenades
+    this.grenade = new Grenade({ onBurst, gravity: soldier.gravity })
+    this.strength = 1
+  }
+
+  begin() {
+    this.released = false
+  }
+
+  attack(soldier) {
+    // set to throw with no grenade to hand or one still flying, as a story's button may, he does not
+    if (!this.released && (this.grenades <= 0 || this.grenade.active)) return soldier.setState('idle')
+    // also when a long step passes the moment of release
+    if (!this.released && soldier.stateTime >= this.throw.release) this.release(soldier)
+    if (soldier.stateTime >= this.throw.duration) soldier.setState('idle')
+  }
+
+  /** Begins a throw, from his gentlest (`strength` 0) to his strongest (1), if he can; returns whether he began. */
+  shoot(soldier, strength = 1) {
+    if (soldier.state === 'attack' || this.grenade.active || this.grenades <= 0) return false
+    this.strength = Math.min(1, Math.max(0, strength))
+    soldier.vx = soldier.vz = 0
+    soldier.setState('attack')
+    return soldier.state === 'attack'
+  }
+
+  /** The grenade leaves his hand to fall on the ground in front of him after its flight. */
+  release(soldier) {
+    this.released = true
+    soldier.shotsFired++
+    soldier.sinceShot = 0
+    this.grenades--
+    const { short, ahead, hand, flight, feet } = this.throw
+    const reach = short + (ahead - short) * this.strength
+    this.grenade.launch({ x: soldier.x + soldier.forward * hand.ahead, y: hand.up, z: soldier.z + feet }, {
+      x: soldier.forward * (reach - hand.ahead) / flight,
+      y: (this.grenade.gravity * flight * flight / 2 - hand.up) / flight,
+      z: 0,
+    })
+  }
+
+  update(soldier, dt) {
+    this.grenade.update(dt)
+  }
+}
+
+/**
+ * A soldier on foot seen from the side, the same in every game of that view: he faces right (yaw 0) or left (yaw π),
+ * walks the way he faces, and fires his weapon, a rifle or grenades; his numbers, one of `sideSoldiers`, are his
+ * `kind`, and his `role` names it. A game makes him go and may extend his moves without changing him: a controller
+ * that sets his speed itself marks him `steered`, as the keys walk a grenadier up and down the view in Krupanj. One
+ * that cannot `walk` only kneels and fires. Standing on `groundAt(x)`, he falls when it gives way; his bullets hit the
+ * living ones of `targets`; `clock` is the game clock, so reloading waits in a pause, and he fires only while
+ * `canFire()`.
+ */
+export default class SideSoldier extends Body {
+  constructor({ kind = sideSoldiers.rifleman, role, walks = true, groundAt = null, clock, targets = [], view = null,
+    bulletLife, canFire = () => true, random = Math.random, onBurst, grenades = Infinity, ...rest } = {}) {
+    super({ size: kind.size, health: kind.health, ...rest, states: statesOf(kind, walks) })
+    Object.assign(this, { kind, role, groundAt, canFire, speed: kind.speed })
+    /** Seconds he has lived, the clock of a rifle with no game clock. */
+    this.now = 0
+    this.sinceShot = Infinity
+    this.steered = false
+    this.standing = false
+    this.fellStanding = false
+    /** The point he aims at, and whether his rifle is raised to the sky for it. */
+    this.aimPoint = null
+    this.raised = false
+    const { weapon } = kind
+    this.weapon = !weapon ? null : weapon.grenade ? new GrenadeBag(this, weapon, { onBurst, grenades })
+      : new Rifle(this, weapon, { clock, targets, view, bulletLife, random })
+    if (groundAt) this.y = groundAt(this.x) + this.size.height / 2
+  }
+
+  /** The way he faces: 1 right, -1 left. */
+  get forward() {
+    return Math.cos(this.yaw) < 0 ? -1 : 1
+  }
+
+  face(way) {
+    this.yaw = way < 0 ? Math.PI : 0
+  }
+
+  setState(name) {
+    if ((this.dead && name !== 'dead') || !this.states.includes(name)) return
+    if (this.kind.kneel && this.states.includes('kneel')) {
+      if (name === 'dead') this.fellStanding = this.standing || this.state === 'standUp'
+      if (['idle', 'attack'].includes(name) && this.standing) {
+        this.afterKneel = name
+        return super.setState('kneel')
+      }
+      if (name === 'move' && this.state === 'standUp') this.standing = true
+    }
+    super.setState(name)
+  }
+
+  get reach() {
+    return this.kind.weapon?.reach
+  }
+
+  /** The points his rifle can be aimed at, ahead of him and above. */
+  get shots() {
+    return this.kind.weapon?.shots ?? {}
+  }
+
+  /**
+   * Aims at `point`: a rifle that `turns` faces it and is raised if it is steep; one that fires only `above` him or
+   * only `ahead` cannot aim elsewhere. Returns whether he can aim there.
+   */
+  aimAt(point) {
+    const gun = this.kind.weapon
+    if (!gun || gun.grenade) return false
+    if (gun.above && point.y <= this.y) return false
+    if (gun.ahead && this.forward * (point.x - this.x) <= 0) return false
+    if (gun.turns && point.x !== this.x) this.face(point.x - this.x)
+    this.raised = Math.atan2(point.y - this.y, Math.abs(point.x - this.x)) > (gun.steep ?? Infinity)
+    this.aimPoint = { x: point.x, y: point.y }
+    return true
+  }
+
+  /** Where his shot leaves: his rifle's muzzle, level or raised, or else his middle. */
+  get muzzle() {
+    const muzzle = this.kind.weapon?.muzzle
+    const point = this.raised ? muzzle?.up : muzzle?.level
+    if (!point) return { x: this.x, y: this.y, z: this.z }
+    return { x: this.x + this.forward * point.ahead, y: this.y + point.above, z: this.z }
+  }
+
+  /** Fires his weapon now, a grenade as hard as `strength`, from 0 to 1, if he can; returns whether he did. */
+  shoot(strength) {
+    if (this.dead || !this.weapon) return false
+    const shot = this.weapon.shoot(this, strength)
+    if (shot && !this.kind.weapon.grenade) {
+      this.shotsFired++
+      this.sinceShot = 0
+    }
+    return shot
+  }
+
+  /** The bullets of his rifle in the air, which still hit after he falls. */
+  get bullets() {
+    return this.weapon?.bullets ?? null
+  }
+
+  /** His grenades: the one in the air, how many he has left, and how hard the last was thrown. */
+  get grenade() {
+    return this.weapon?.grenade
+  }
+
+  get grenades() {
+    return this.weapon?.grenades
+  }
+
+  update(dt) {
+    this.now += dt
+    this.sinceShot += dt
+    super.update(dt)
+    if (this.groundAt) stand(this, dt)
+    this.weapon?.update(this, dt)
+  }
+}

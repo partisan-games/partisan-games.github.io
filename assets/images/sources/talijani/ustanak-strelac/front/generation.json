@@ -1,0 +1,133 @@
+{
+  "tool": "Built-in OpenAI image_gen",
+  "date": "2026-11-29",
+  "source": "poses.png",
+  "prompt": "Draw a supplementary FRONT-VIEW sprite animation atlas of EXACTLY the same WWII Italian infantry rifleman in the attached existing pixel sprite. Preserve his clean-shaven face, small helmeted head, plain muted grey-olive M33 helmet and chinstrap, plain grey-olive tunic and trousers, brown belt and cartridge pouches, olive lower-leg wraps, dark brown boots, same wooden-stock Carcano rifle. Same restrained simple bold 16-bit pixel illustration: selective charcoal contour, limited flat colors and small hard clusters, no painterly smoothing, anime, chibi or exaggerated head, no invented emblems or camouflage. The existing reference shows him KNEELING. Keep him KNEELING on one knee in all combat poses, with ordinary adult proportions, same head/torso size; this is not a standing character or a bust. For the new front view, his face and chest look STRAIGHT AT THE CAMERA. Exactly FOUR columns and FOUR rows, sixteen separate full-body poses with generous transparent margins and identical body scale and ground baseline. Row1 FOUR almost-identical quiet kneeling ready poses, rifle held low diagonally, minimal breathing, no head shake. Row2 FOUR kneeling firing-animation poses: raises rifle to shoulder and aims STRAIGHT INTO THE CAMERA, slight recoil still aimed at viewer, recovers; the short foreshortened muzzle end sits near chest-center. Never aim sideways. No muzzleflash, smoke, projectiles or extra weapons. Row3 FOUR small nonfatal hit-reaction poses while staying on knee: slight shoulder flinch, brace, recover; small dark crimson wound spot on side of jacket persists. Row4 FOUR kneeling defeat/fall poses: balance fails, lowered shoulder and arm reach toward ground, rests onto hip and elbow, final fully horizontal relaxed motionless side-lying body with rifle by hands and a modest dark-red stain on tunic and near chest. Non-graphic stylized game depiction only, no gore or exposed anatomy. Correct normal limbs, no extra hands or limbs between legs. Preserve exact identity, helmet, equipment and color palette in all frames. Whole body and rifle must fit within each cell; don't cut off feet or overlap other poses. Fine native detail for a kneeling figure232px high. No floor shadows, labels, borders, backdrop or scenery. Genuine transparent alpha background.",
+  "reference": "../poses.png and the first approved runtime kneeling cel from assets/images/game-ready/vojnici/italijanski-strelac-sprites.webp",
+  "historicalReferences": "Same M33 helmet and Carcano references, with their limits, as ../generation.json; no new unit attribution.",
+  "view": "front",
+  "cell": [
+    440,
+    400
+  ],
+  "gutter": 4,
+  "anchor": [
+    220,
+    340
+  ],
+  "scale": 0.8957528957528957,
+  "sourceKneelingPixels": 259,
+  "targetKneelingPixels": 232,
+  "cuts": {
+    "x": [
+      0,
+      315,
+      630,
+      945,
+      1261
+    ],
+    "y": [
+      0,
+      328,
+      637,
+      950,
+      1247
+    ]
+  },
+  "hips": [
+    [
+      148,
+      460,
+      773,
+      1086
+    ],
+    [
+      148,
+      460,
+      773,
+      1086
+    ],
+    [
+      148,
+      460,
+      773,
+      1086
+    ],
+    [
+      147,
+      452,
+      744,
+      1108
+    ]
+  ],
+  "targetHips": [
+    [
+      120,
+      120,
+      120,
+      120
+    ],
+    [
+      120,
+      120,
+      120,
+      120
+    ],
+    [
+      120,
+      120,
+      120,
+      120
+    ],
+    [
+      120,
+      140,
+      190,
+      250
+    ]
+  ],
+  "orders": [
+    [
+      0,
+      1,
+      0,
+      1
+    ],
+    [
+      1,
+      2,
+      3,
+      1
+    ],
+    [
+      0,
+      1,
+      2,
+      3
+    ],
+    [
+      0,
+      1,
+      2,
+      3
+    ]
+  ],
+  "output": "assets/images/game-ready/vojnici/italijanski-strelac-spreda.webp",
+  "preparation": "python -B assets/images/sources/talijani/ustanak-strelac/front/prepare.py",
+  "muzzle": [
+    127,
+    184
+  ],
+  "notes": "All combat poses kneel as in the existing actor. Shared rise and walking art remains in ../walk. Attack uses the three camera-aimed cels; the unused first source attack has its muzzle lower. Fall registration follows the head as the body lowers.",
+  "sha256": {
+    "poses.png": "d56754346cd17420fbe1e83292629b96b0e7b1285756682f9e891c1b243cce1d",
+    "assets/images/game-ready/vojnici/italijanski-strelac-spreda.webp": "90e27aad74e7bed07f608be3573a77c92b4c2c9c4683d4ecb193b77405863d80"
+  },
+  "deathCuts": [
+    0,
+    290,
+    585,
+    905,
+    1261
+  ]
+}

@@ -44,7 +44,9 @@ Scenografija poput rova nije deo figure koju zaklanja. Oružje i stvarni delovi 
 | `attack` | Izvodi napad svoje vrste; kretanje može trajati istovremeno. |
 | `dead` | Nepovratno je borbeno onesposobljen; nova instanca ili izričit reset vraćaju život. |
 
-Kretanje, stav i radnja oružja ostaju odvojeni podaci. `walk`, `drive`, `fire` i slični nazivi mogu opisivati klip ili vrstu pokreta, a ne paralelna osnovna stanja. Nišanjenje samo po sebi ne ispaljuje projektil. Završen napad vraća `move` ako se akter i dalje kreće, inače `idle`.
+Kretanje, stav i radnja oružja ostaju odvojeni podaci. `walk`, `run` i `drive` opisuju klip ili vrstu pokreta, a ne paralelna osnovna stanja.
+
+Klipovi 2D crteža i 3D modela nose ista imena (vlasnik, 2026-11-29): `idle`, `walk`, `run`, `drive`, `attack`, `hit` i `dead`, a stav ili smer ide ispred osnovnog imena, u camelCase obliku: `crouchWalk`, `crouchAttack`, `aimWalk`, `raisedAttack`, `walkLeft`. Nema starih sinonima (`move` za klip, `fire`, `death`, `pain`, `rest`) ni imena sa crticom; jedino bljesak pucnja, kao efekat a ne stanje, ima klip `fire`. Katalog na dugmadima prikazuje ova engleska imena, bez prevoda (vlasnik, 2026-11-29). Nišanjenje samo po sebi ne ispaljuje projektil. Završen napad vraća `move` ako se akter i dalje kreće, inače `idle`.
 
 Smrt ima prvenstvo: jednom prekida nove napade, upravljanje i punjenje. Pad, potonuće, već ispaljeni projektili i završni efekti mogu se dovršiti; `dead` nije isto što i uklonjen objekat. Dodatne radnje, poput nišanjenja, punjenja i reakcije na pogodak, imaju sopstveno vreme i pravila prekida. Ponavljanje istog stanja ne restartuje njegov sat.
 

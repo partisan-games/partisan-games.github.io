@@ -11,9 +11,9 @@ export default class VehicleSprite extends AtlasSprite {
   constructor(body, { art, attack, facing, projection, camera }) {
     super(body, art, { facing, projection, camera, flammable: true })
     if (attack && body.shells) {
-      this.fireArt = new ArtClip(attack)
-      this.fireTime = this.fireArt.seconds('fire')
-      this.children.push(this.fireArt)
+      this.attackArt = new ArtClip(attack)
+      this.attackTime = this.attackArt.seconds('attack')
+      this.children.push(this.attackArt)
       if (attack.effect) {
         this.muzzleFlash = new ArtClip(attack.effect)
         this.children.push(this.muzzleFlash)
@@ -30,7 +30,7 @@ export default class VehicleSprite extends AtlasSprite {
     const { body } = this
     this.clip = body.state === 'move' ? 'drive' : 'idle'
     this.clipTime = body.alive ? body.stateTime : 0
-    if (this.fireArt) {
+    if (this.attackArt) {
       this.sinceShot += dt
       if (body.shotsFired > this.shotsSeen) {
         this.sinceShot = 0
@@ -50,7 +50,7 @@ export default class VehicleSprite extends AtlasSprite {
     const { frame } = flash.sample('fire', this.sinceShot)
     const { muzzleX, smokeStep } = flash.art
     // The flame follows recoil. The two smoke poses drift from the original discharge point.
-    const barrel = this.fireArt.sample('fire', this.sinceShot).frame
+    const barrel = this.attackArt.sample('attack', this.sinceShot).frame
     const dx = frame < 2 ? muzzleX[barrel] - muzzleX[0] : (frame - 1) * smokeStep.x
     const dy = frame < 2 ? 0 : (frame - 1) * smokeStep.y
     flash.setPosition(this.shotPoint.x + dx * this.artScale * this.flipY, this.shotPoint.y + dy * this.artScale)
@@ -59,10 +59,10 @@ export default class VehicleSprite extends AtlasSprite {
   render(ctx) {
     if (!this.shown) return
     if (this.body.alive && this.body.health.current < this.body.health.maximum / 2) return super.render(ctx)
-    const firing = this.body.state === 'attack' && this.fireArt && this.sinceShot < this.fireTime
+    const firing = this.body.state === 'attack' && this.attackArt && this.sinceShot < this.attackTime
     const [left, , right] = this.art.body
     const anchorX = this.x + (this.art.anchor.x - (left + right) / 2) * this.artScale * this.flipY
-    if (firing && this.fireArt.draw(ctx, { name: 'fire', time: this.sinceShot, x: anchorX, y: this.y + this.height / 2,
+    if (firing && this.attackArt.draw(ctx, { name: 'attack', time: this.sinceShot, x: anchorX, y: this.y + this.height / 2,
       scaleX: this.artScale, flip: this.flipY })) {
       const flash = this.muzzleFlash
       if (flash?.visible) flash.draw(ctx, { name: 'fire', time: this.sinceShot, x: flash.x, y: flash.y,

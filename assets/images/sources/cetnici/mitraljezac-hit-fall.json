@@ -1,0 +1,80 @@
+{
+  "tool": "Built-in OpenAI image_gen",
+  "date": "2026-11-29",
+  "source": "mitraljezac-hit-fall.png",
+  "prompt": "Draw supplementary HIT and FALL animation poses for exactly the SAME original adult WWII Yugoslav Chetnik machine gunner shown in the attached approved pixel-art sprite. Preserve short dark beard and dark hair, BLACK plain folded fur cap, lean ordinary adult body with small head, long CHARCOAL GREY coat reaching lower shins, same charcoal trousers and black boots, diagonal grey bandolier, brown belt pouch. SAME long dark metal machine gun with brown stock and thin bipod folded/down beneath barrel. Do not replace it with a short rifle. Strict SIDE VIEW facing SCREEN RIGHT, same modest three-quarter head as reference. Match original restrained pixel illustration, selective dark contour, flat muted charcoal color clusters, readable clear face, no anime, caricature, enormous beard, camouflage or painterly rendering. EXACT FOUR columns and TWO rows, eight complete isolated poses at same physical body/head/gun scale, generous transparent space around muzzle and boots. First row four nonfatal HIT reaction poses: (1) upright low-ready stance with small dark burgundy wound on coat side; (2) small shoulder recoil backwards, boots planted, machine gun still in both hands; (3) slight knee brace with coat following legs; (4) recovers to upright low-ready, small coat wound remains visible. Short finite flinch, no fall in top row. Second row four fatal FALL poses: (1) balance fails, shoulder recoils; (2) knees buckle, coat folds naturally, gun lowers; (3) sinks onto hip and elbow, machine gun beside hands; (4) fully horizontal relaxed motionless side-lying figure, eyes closed, long coat lies on ground and legs are anatomically clear, machine gun set beside the body. Persistent small dark crimson jacket wound and modest dark-red smear near torso. Non-graphic stylized game defeat, no gore or exposed anatomy. Normal human hands and legs, no extra limbs or hands between legs. Whole body, boots, machine gun and bipod must fit entirely in each cell, never clip or overlap another pose. Draw at fine native pixel detail for a144px standing figure after technical preparation. No firing, muzzleflash, smoke, bullets, ground, cast shadow, scene, labels or grid. Genuine transparent alpha background.",
+  "reference": "First idle pose from mitraljezac.png; original assets/images/armies/cetnici/mitraljezac-07.png",
+  "preparation": "python -B scripts/prepare-cetnik-art.py mitraljezac",
+  "previousAtlas": "mitraljezac-before-hit.webp",
+  "output": "assets/images/game-ready/vojnici/cetnik-mitraljezac.webp",
+  "view": "side",
+  "cell": [
+    232,
+    164
+  ],
+  "gutter": 4,
+  "anchor": [
+    112,
+    154
+  ],
+  "standingPixels": 144,
+  "sourceStandingPixels": 376,
+  "atlas": [
+    960,
+    860
+  ],
+  "rows": {
+    "idle": 0,
+    "walk": 1,
+    "attack": 2,
+    "dead": 3,
+    "hit": 4
+  },
+  "sourceCuts": {
+    "hit": {
+      "x": [
+        0,
+        443,
+        887,
+        1330,
+        1774
+      ],
+      "y": [
+        0,
+        443
+      ],
+      "hips": [
+        128,
+        547,
+        957,
+        1415
+      ]
+    },
+    "dead": {
+      "x": [
+        0,
+        395,
+        760,
+        1200,
+        1774
+      ],
+      "y": [
+        443,
+        887
+      ],
+      "hips": [
+        136,
+        538,
+        913,
+        1475
+      ]
+    }
+  },
+  "finalPose": "Mirrored as a whole to maintain head-side continuity; placed 28px to the right to keep the full relaxed body and long machine gun within the cell.",
+  "invariants": "Idle, walk and attack retain identical visible pixels and alpha. The existing machine-gun burst timing and sound frames remain unchanged.",
+  "sha256": {
+    "assets/images/sources/cetnici/mitraljezac-hit-fall.png": "874c582dd0c9d0efd9dfec2ffcb88d9cc37d54aef036bf8b1d8eeaaaafd733a6",
+    "assets/images/sources/cetnici/mitraljezac-before-hit.webp": "02886245f90cffa9c5594c3d7f533c7ac758687f6f0ce943d176a1fa1c1452a4",
+    "assets/images/game-ready/vojnici/cetnik-mitraljezac.webp": "f015e900582707051d9e15899100612d29357fbc07b49802e9f4c77de901507f"
+  }
+}

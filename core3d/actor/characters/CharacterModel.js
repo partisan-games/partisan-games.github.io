@@ -8,7 +8,7 @@ import optionalEffect, { failOptionalEffect } from '/core/io/optionalEffect.js'
 import wreckFire from './wreckFire.js'
 
 /** The clips played once and held at their end; every other clip loops. */
-const once = ['attack', 'crouchAttack', 'attack2', 'special', 'jump', 'pain', 'death']
+const once = ['attack', 'crouchAttack', 'attack2', 'special', 'jump', 'hit', 'dead']
 const swings = ['attack', 'crouchAttack', 'attack2', 'special']
 /** Seconds a clip takes to blend into the next. */
 const fade = .25
@@ -20,7 +20,7 @@ const stepsRecorded = 12
 /** The seconds of each one-off clip in `animDict`, which a character's body takes as the lengths of its actions. */
 export function clipLengths(animations, animDict) {
   const lengths = {}
-  for (const name of ['attack', 'attack2', 'special', 'jump', 'pain']) {
+  for (const name of ['attack', 'attack2', 'special', 'jump', 'hit']) {
     const clip = animations.find(clip => clip.name === animDict[name])
     if (clip) lengths[name] = clip.duration
   }
@@ -101,8 +101,8 @@ export default class CharacterModel {
   chooseClip() {
     const { body, actions } = this
     const has = name => name in actions
-    if (body.dead) return 'death'
-    if (body.hurt > 0 && has('pain')) return 'pain'
+    if (body.dead) return 'dead'
+    if (body.hurt > 0 && has('hit')) return 'hit'
     if (body.state === 'attack' && body.swing) {
       const { kind } = body.swing
       return kind === 'attack' && body.crouched && has('crouchAttack') ? 'crouchAttack' : kind
@@ -161,7 +161,7 @@ export default class CharacterModel {
   showDeath(dt) {
     const { body, mesh, deathPose } = this
     if (deathPose === 'intact') return
-    if (!this.actions.death) {
+    if (!this.actions.dead) {
       const t = Math.min(body.stateTime / .9, 1)
       const ease = t * t * (3 - 2 * t)
       const airborne = body.altitude && body.feet > body.supportHeight + .01
@@ -178,7 +178,7 @@ export default class CharacterModel {
       const offset = this.bounds.isEmpty() ? 0 : aboveGround
         ? Math.max(0, body.supportHeight - this.bounds.min.y) : body.feet - this.bounds.min.y
       mesh.position.y += offset
-      if (this.actions.death?.paused || (!this.actions.death && body.stateTime >= .9 && this.settled === 1))
+      if (this.actions.dead?.paused || (!this.actions.dead && body.stateTime >= .9 && this.settled === 1))
         this.finalOffset = offset
     } else mesh.position.y += this.finalOffset
   }

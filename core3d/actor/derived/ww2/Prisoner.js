@@ -12,7 +12,7 @@ const animDict = { ...worker.animDict, idle: standingIdles[0], restIdle: standin
   swingRest: worker.animDict.idle, run: 'Running', attack: pipeSwingName,
   crouchWalk: 'Crouched Walking', crouchIdle: 'Crouching Idle', crouchRest: 'Crouch Idle',
   crouchPeek: 'Crouch Look Around Corner', crouchUp: 'Crouched To Standing', crouchDown: 'Standing To Crouched',
-  injuredIdle: 'Injured Idle', pain: 'Hit Reaction' }
+  injuredIdle: 'Injured Idle', hit: 'Hit Reaction' }
 /**
  * A prisoner of the camp: the worker's model with the crouching, resting, peering, getting-up and crouching-down
  * recordings, a wounded man's way of standing, and a flinch from a hit he survives standing.
@@ -90,8 +90,8 @@ export default class PrisonerModel extends PrisonerFootsteps {
       return clip
     })
     body.actions.attack = swing.duration
-    const pain = source.find(clip => clip.name === animDict.pain)
-    if (pain) body.actions.pain = pain.duration
+    const hit = source.find(clip => clip.name === animDict.hit)
+    if (hit) body.actions.hit = hit.duration
     super(body, { mesh, animations,
       animDict: { ...animDict, idle: standingIdles[index % standingIdles.length] }, ...options })
     const look = prisonerLooks[index]

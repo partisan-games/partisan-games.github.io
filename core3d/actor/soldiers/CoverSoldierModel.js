@@ -70,9 +70,9 @@ export default class CoverSoldierModel {
   /** The clip of what the body does now. */
   get chosenClip() {
     const { state, inCover } = this.body
-    if (state === 'dead') return 'death'
+    if (state === 'dead') return 'dead'
     if (state === 'move') return 'run'
-    if (state === 'attack') return 'fire'
+    if (state === 'attack') return 'attack'
     return inCover && state !== 'aim' ? 'crouch' : 'aim'
   }
 
@@ -90,7 +90,7 @@ export default class CoverSoldierModel {
     const previous = actions[this.clip], action = actions[name]
     this.clip = name
     action.reset()
-    action.setLoop(name === 'death' ? LoopOnce : LoopRepeat, Infinity)
+    action.setLoop(name === 'dead' ? LoopOnce : LoopRepeat, Infinity)
     action.clampWhenFinished = true
     if (previous) action.crossFadeFrom(previous, fade)
     action.play()
@@ -127,7 +127,7 @@ export default class CoverSoldierModel {
   }
 
   get lying() {
-    return this.clip === 'death' && !this.anim.actions.death.isRunning()
+    return this.clip === 'dead' && !this.anim.actions.dead.isRunning()
   }
 
   animate(dt) {

@@ -4,7 +4,7 @@ import { showCrosshair, hideCrosshair } from '/core/io/crosshair.js'
 import Scene2D from '/core/Scene2D.js'
 import Background from '/core/objects/Background.js'
 import imageReady from '/core/io/imageReady.js'
-import TrenchSoldier, { trench } from '/core/gameplay/bodies/soldiers/TrenchSoldier.js'
+import FrontSoldier, { frontSoldier, trenchSoldier } from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
 import TrenchSoldierSprite from '/core/actor/soldiers/TrenchSoldierSprite.js'
 import Cover from '/core/objects/Cover.js'
 import { sideProjection } from '/core/actor/projection.js'
@@ -160,8 +160,8 @@ export default class NeretvaScene extends Scene2D {
       if (i) x += steps[i - 1] * unit
       const along = x / width
       const at = { x, y: ground + (dug.bow * 4 * along * (1 - along) + dug.rise * (random() * 2 - 1)) * scale }
-      const body = new TrenchSoldier(projection.toWorld(at))
-      const view = new TrenchSoldierSprite(body, { faction, variant: i % 3, scale, projection, inTrench: true })
+      const body = new FrontSoldier({ ...trenchSoldier, ...projection.toWorld(at) })
+      const view = new TrenchSoldierSprite(body, { faction, scale, projection, inTrench: true })
       const cover = new Cover({ ...projection.point(body), scale, kind, flipY: i % 2 ? -1 : 1 })
       return { body, view, cover }
     })
@@ -172,9 +172,9 @@ export default class NeretvaScene extends Scene2D {
     this.calm = Math.max(0, this.calm - dt)
     for (const [rovovi, ucestalost] of this.ucestalost)
       for (const post of rovovi) {
-        if (post.body.dead && post.body.stateTime >= trench.fallTime) {
+        if (post.body.dead && post.body.stateTime >= frontSoldier.fallTime) {
           const previous = post.body
-          post.body = new TrenchSoldier({ x: previous.x, y: previous.y, z: previous.z })
+          post.body = new FrontSoldier({ ...trenchSoldier, x: previous.x, y: previous.y, z: previous.z })
           post.view.body = post.body
           this.remove(previous)
           this.addBehind(post.body)
@@ -185,7 +185,7 @@ export default class NeretvaScene extends Scene2D {
 
   /** Each soldier firing wears the defender down. */
   takeFire(dt) {
-    for (const { body } of this.sveSvabe) if (body.state === 'attack') this.health.damage(trench.damage * dt)
+    for (const { body } of this.sveSvabe) if (body.state === 'attack') this.health.damage(frontSoldier.damage * dt)
   }
 
   handleClick(event) {

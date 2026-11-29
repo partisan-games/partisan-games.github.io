@@ -24,7 +24,7 @@ export default class MortarCrew {
     this.health = new Health({ maximum: 96 })
     this.shotsFired = 0
     this.muzzle = this.mesh.getObjectByName('Muzzle')
-    const death = loadedModel(regular).userData.animations.find(clip => clip.name === regular.animDict.death)
+    const death = loadedModel(regular).userData.animations.find(clip => clip.name === regular.animDict.dead)
     this.members = looks.map((look, index) => {
       const figure = clone(loadedModel(look.model)), mesh = new THREE.Group()
       dressFighter(figure, look.outfit)

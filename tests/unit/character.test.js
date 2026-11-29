@@ -118,7 +118,7 @@ test('a blow lands halfway through the swing on the nearest target ahead, not on
 })
 
 test('a hit that does not kill makes it reel for its pain and breaks off its swing; one that kills lays it dead', () => {
-  const body = new Character({ actions: { attack: 1, pain: .5 } })
+  const body = new Character({ actions: { attack: 1, hit: .5 } })
   body.steer({ ahead: 1 })
   body.attack()
   body.takeHit(10)
@@ -140,7 +140,7 @@ test('a hit that does not kill makes it reel for its pain and breaks off its swi
 
 test('pain interrupts the pose but neither advances nor repeats a pending blow', () => {
   const target = new Character({ x: 1 })
-  const body = new Character({ actions: { attack: 2, pain: .5 }, targets: [target], random: () => 0 })
+  const body = new Character({ actions: { attack: 2, hit: .5 }, targets: [target], random: () => 0 })
   body.attack()
   body.update(.1)
   body.takeHit(1)
@@ -159,7 +159,7 @@ test('pain interrupts the pose but neither advances nor repeats a pending blow',
 
 test('death cancels an interrupted blow and a new swing replaces its pending blow', () => {
   const target = new Character({ x: 1 })
-  const body = new Character({ actions: { attack: 2, attack2: 1, pain: .1 }, targets: [target] })
+  const body = new Character({ actions: { attack: 2, attack2: 1, hit: .1 }, targets: [target] })
   body.attack()
   body.update(.1)
   body.takeHit(1)

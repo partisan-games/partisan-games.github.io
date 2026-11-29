@@ -11,7 +11,7 @@ import { icons } from '/core/io/icons.js'
 import optionalEffect from '/core/io/optionalEffect.js'
 import Character from '/core/gameplay/bodies/characters/Character.js'
 import Parachutist from '/core/gameplay/bodies/characters/Parachutist.js'
-import CoverSoldier from '/core/gameplay/bodies/soldiers/CoverSoldier.js'
+import FrontSoldier from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
 import Transport from '/core/gameplay/bodies/aircraft/Transport.js'
 import Firearm, { firearms } from '/core/gameplay/Firearm.js'
 import TriggerKeys from '/core/gameplay/controllers/TriggerKeys.js'
@@ -484,7 +484,7 @@ export default class DrvarScene extends Scene3D {
       this.remove(body, this.views.get(body))
       this.views.delete(body)
       const { x, z } = this.besideHouse(body.x, body.z)
-      const soldier = new CoverSoldier({ x, z, groundAt })
+      const soldier = new FrontSoldier({ x, z, groundAt })
       this.enemies.push(soldier)
       const view = new CoverSoldierModel(soldier, { flashPicture: this.textures.get(flash.picture), front: this.player, viewer: this.player })
       this.soldierViews.add(view)

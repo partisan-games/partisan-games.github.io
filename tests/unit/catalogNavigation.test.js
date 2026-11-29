@@ -91,6 +91,7 @@ test('the Chetnik assault soldier has one catalogue entry with both view choices
   assert.equal(links.length, 1)
   assert.equal(links[0].textContent, 'Jurišnik')
   assert.equal(links[0].parentElement.firstElementChild.textContent, 'Četnici')
+  assert.equal(links[0].parentElement.children[1], links[0])
   const front = findStory(kinds, 'vojnici/cetnik-jurisnik/spreda')
   const side = findStory(kinds, 'vojnici/cetnik-jurisnik/bocno')
   assert.equal(front.story, side.story)

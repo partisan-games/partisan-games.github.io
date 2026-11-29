@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { createPageElements } from './helpers/dom.js'
 import { loadAtlas } from './helpers/atlas.js'
 import World from '/core/World.js'
-import Occupier, { occupier } from '/core/gameplay/bodies/soldiers/Occupier.js'
+import FrontSoldier, { occupier } from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
 import kinds from '/core/gameplay/frontEnemyKinds.js'
 import atlasFrame from '/core/actor/atlasFrame.js'
 
@@ -15,7 +15,7 @@ before(async() => {
 })
 
 function fixture(kind, yaw = 0) {
-  const body = new Occupier({ x: 5, y: .9, yaw, shotInterval: kinds[kind].shotInterval })
+  const body = new FrontSoldier({ ...occupier, x: 5, y: .9, yaw, shotInterval: kinds[kind].shotInterval })
   const projection = sideProjection({ pxPerMeter: 100, groundY: 600 })
   const view = new FrontEnemySprite(body, { kind, projection })
   const { width, height } = view.clip.art
@@ -42,7 +42,7 @@ const walkers = Object.keys(kinds).filter(kind => kinds[kind].stride)
 test('frontal Germans fire at their own cadence and stop when killed', () => {
   for (const kind of Object.keys(kinds)) {
     const { shotInterval } = kinds[kind]
-    const body = new Occupier({ shotInterval })
+    const body = new FrontSoldier({ ...occupier, shotInterval })
     body.setState('attack')
     body.update(.5)
     assert.equal(body.shotsFired, 1)

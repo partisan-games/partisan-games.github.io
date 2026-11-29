@@ -20,26 +20,26 @@ export default {
       211
     ],
     'clips': {
-      'idle': {
+      'aim': {
         'row': 0,
         'frameCount': 4,
         'seconds': 1.4,
         'loop': true
       },
-      'fire': {
+      'attack': {
         'row': 0,
         'firstColumn': 4,
         'frameCount': 4,
         'seconds': 0.32,
         'loop': false
       },
-      'death': {
+      'dead': {
         'row': 1,
         'frameCount': 4,
         'seconds': 0.64,
         'loop': false
       },
-      'rest': {
+      'idle': {
         'row': 1,
         'firstColumn': 4,
         'frameCount': 4,
@@ -52,7 +52,7 @@ export default {
         'seconds': 0.8,
         'loop': true
       },
-      'fireUp': {
+      'raisedAttack': {
         'row': 2,
         'firstColumn': 4,
         'frameCount': 4,

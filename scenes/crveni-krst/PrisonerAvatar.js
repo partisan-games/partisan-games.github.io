@@ -17,8 +17,8 @@ const motions = {
 const animDict = {
   ...Object.fromEntries(Object.entries(motions).flatMap(([pose, clips]) =>
     Object.entries(clips).map(([state, name]) => [pose + state, name]))),
-  sneakIdle: crouchClip,
-  sneakWalk: crouchClip,
+  crouchIdle: crouchClip,
+  crouchWalk: crouchClip,
 }
 export const prisonerModel = { ...worker, animDict }
 
@@ -26,7 +26,7 @@ const armTrack = /^mixamorig(?:Left|Right)(?:Shoulder|Arm|ForeArm|Hand)/
 
 function inPlace(clip, state) {
   const animation = clip.clone()
-  if (state.startsWith('sneak')) animation.tracks = animation.tracks.filter(track => !armTrack.test(track.name))
+  if (state.startsWith('crouch')) animation.tracks = animation.tracks.filter(track => !armTrack.test(track.name))
   const root = animation.tracks.find(track => track.name === 'mixamorigHips.position')
   if (!root) return animation
 
@@ -103,7 +103,7 @@ export default class PrisonerAvatar {
     const motion = swing ? 'attack' : body.moving ? 'walk' : 'idle'
     const crouching = body.crouched && !swing
     const creeping = crouching && Math.hypot(body.vx, body.vz) > .04
-    const action = this.clips.get(crouching ? (creeping ? 'sneakWalk' : 'sneakIdle') : current.pose + motion)
+    const action = this.clips.get(crouching ? (creeping ? 'crouchWalk' : 'crouchIdle') : current.pose + motion)
     if (action !== this.action) {
       const previous = this.action
       action.reset()

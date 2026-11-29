@@ -1,7 +1,7 @@
 const animDict = {
   idle: 'Warrior Idle',
   walk: 'Walk',
-  death: 'Dying',
+  dead: 'Dying',
 }
 
 /* MODEL DESCRIPTION: the scene awaits requestModels(models) before construction. */

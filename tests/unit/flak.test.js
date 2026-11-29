@@ -59,10 +59,10 @@ test('the barrel turns towards the plane at its own pace and fires only once it 
   assert.equal(gun.shotsFired, 1)
 })
 
-test('a flak at ease neither trains its barrel nor fires', () => {
+test('a flak at ease trains its barrel where it aims, as the catalog arrows turn it, but holds fire', () => {
   const { gun, plane, live } = gunAlone()
   gun.aimAt(plane)
   live(5)
-  assert.equal(gun.barrelAngle, barrel.rest)
+  assert.ok(Math.abs(turn(gun.barrelAngle, gun.aimAngle)) <= barrel.onTarget)
   assert.equal(gun.shotsFired, 0)
 })

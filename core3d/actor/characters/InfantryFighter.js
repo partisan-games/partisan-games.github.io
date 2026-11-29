@@ -34,11 +34,11 @@ export class InfantryFighter {
     equip?.(this.figure)
     optimizeGeometry(this.figure)
     const clips = loadedModel(riflemanModel).userData.animations
-    const action = weapon.rounds > 1 ? 'burst' : 'fire'
+    const action = weapon.rounds > 1 ? 'burst' : 'attack'
     const clip = clipFor(this.figure, clips.find(item => item.name === riflemanModel.animDict[action]))
     this.gun = new Rifleman(this.figure, clip, weapon.model)
     const death = clips.find(item => item.name === 'Crouch Death')
-      ?? loadedModel(regular).userData.animations.find(item => item.name === regular.animDict.death)
+      ?? loadedModel(regular).userData.animations.find(item => item.name === regular.animDict.dead)
     this.deathClip = clipFor(this.figure, death)
     const walk = loadedModel(regular).userData.animations.find(item => item.name === 'Rifle Walk')
     this.walkClip = clipFor(this.figure, walk)

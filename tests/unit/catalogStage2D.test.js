@@ -2,12 +2,12 @@ import { test, before } from 'node:test'
 import assert from 'node:assert/strict'
 import { createPageElements } from './helpers/dom.js'
 
-let Stage2D, Rifleman, riflemanKinds, RiflemanSprite, kinds
+let Stage2D, SideSoldier, sideSoldiers, RiflemanSprite, kinds
 
 before(async() => {
   createPageElements()
   ;({ default: Stage2D } = await import('/catalog/Stage2D.js'))
-  ;({ default: Rifleman, riflemanKinds } = await import('/core/gameplay/bodies/soldiers/Rifleman.js'))
+  ;({ default: SideSoldier, sideSoldiers } = await import('/core/gameplay/bodies/soldiers/SideSoldier.js'))
   RiflemanSprite = (await import('/core/actor/soldiers/RiflemanSprite.js')).default
   ;({ groundUnitLooks: kinds } = await import('/core/actor/groundUnitLooks.js'))
 })
@@ -47,7 +47,7 @@ function riflemanStage(t) {
   const { dummy: target } = stage
   stage.clear = stage.render = () => {} // happy-dom draws nothing
   t.after(() => stage.end())
-  const soldier = new Rifleman({ kind: riflemanKinds.soldier, x: 20, y: 1.28, clock: stage.session.clock, targets: [target] })
+  const soldier = new SideSoldier({ kind: sideSoldiers.rifleman, x: 20, y: 1.28, clock: stage.session.clock, targets: [target] })
   stage.add(soldier, new RiflemanSprite(soldier, { art: kinds.soldier.art, projection: stage.projection, camera: stage }))
   // frames are lived one by one here, not by the browser's animation loop
   stage.session.start()

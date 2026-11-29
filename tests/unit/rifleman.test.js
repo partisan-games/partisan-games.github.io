@@ -1,14 +1,14 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import Rifleman, { rifle, patrol, riflemanKinds } from '/core/gameplay/bodies/soldiers/Rifleman.js'
+import SideSoldier, { rifle, sideSoldiers } from '/core/gameplay/bodies/soldiers/SideSoldier.js'
 import Body from '/core/gameplay/bodies/Body.js'
 import GameClock from '/core/runtime/GameClock.js'
 
 /** A soldier facing left at x 50, with a plane-sized target, on his own clock, with no page. */
-function soldierAlone({ canFire = () => true, kind = riflemanKinds.soldier } = {}) {
+function soldierAlone({ canFire = () => true, kind = sideSoldiers.rifleman } = {}) {
   const clock = new GameClock()
   const target = new Body({ x: 40, y: 12, size: { length: 10, height: 4, width: 12 }, states: { idle: {}, dead: {} } })
-  const soldier = new Rifleman({ kind, x: 50, y: 1.28, yaw: Math.PI, clock, targets: [target], canFire, random: () => 0 })
+  const soldier = new SideSoldier({ kind, x: 50, y: 1.28, yaw: Math.PI, clock, targets: [target], canFire, random: () => 0 })
   const live = seconds => {
     for (let i = 0; i < seconds * 30; i++) {
       clock.advance(1 / 30)
@@ -18,24 +18,19 @@ function soldierAlone({ canFire = () => true, kind = riflemanKinds.soldier } = {
   return { soldier, target, live }
 }
 
-test('a soldier has the states idle, move, attack and dead, and starts at ease', () => {
+test('a rifleman has the states idle, move, attack, reload and dead, and starts at ease', () => {
   const { soldier } = soldierAlone()
-  assert.deepEqual(soldier.states, ['idle', 'move', 'attack', 'dead', 'reload'])
+  assert.deepEqual(soldier.states, ['idle', 'move', 'attack', 'reload', 'dead'])
   assert.equal(soldier.state, 'idle')
 })
 
-test('a soldier keeps his state: at ease he stands, on patrol he walks to and fro within reach of his post', () => {
+test('a soldier keeps his state: at ease he stands, set to move he walks the way he faces at his pace', () => {
   const { soldier, live } = soldierAlone()
   live(2)
   assert.equal(soldier.x, 50)
   soldier.setState('move')
-  let seen = { min: 50, max: 50 }
-  for (let i = 0; i < 30 * 20; i++) {
-    live(1 / 30)
-    seen = { min: Math.min(seen.min, soldier.x), max: Math.max(seen.max, soldier.x) }
-  }
-  assert.ok(seen.max - 50 <= patrol.range + 1e-9 && 50 - seen.min <= patrol.range + 1e-9)
-  assert.ok(seen.max - seen.min > patrol.range, 'he walks both ways')
+  live(1)
+  assert.ok(Math.abs(soldier.x - (50 - sideSoldiers.rifleman.speed)) < 1e-6)
 })
 
 test('a soldier aims only at a point above him, raising his rifle for a steep one, and faces it', () => {
@@ -57,21 +52,21 @@ test('a soldier set to fire hits where he aims as often as he reloads; at ease, 
   live(1)
   assert.equal(soldier.shotsFired, 0, 'at ease')
   soldier.setState('attack')
-  live(rifle.reload * 2 + 1)
+  live(rifle.interval * 2 + 1)
   assert.equal(soldier.shotsFired, 3)
   assert.equal(target.health.current, 100 - 3 * rifle.damage, 'each bullet takes a little of the plane')
   running = false
-  live(rifle.reload * 2)
+  live(rifle.interval * 2)
   assert.equal(soldier.shotsFired, 3, 'not after the result')
   running = true
   soldier.setState('dead')
-  live(rifle.reload * 2)
+  live(rifle.interval * 2)
   assert.equal(soldier.shotsFired, 3, 'not once dead')
   assert.equal(soldier.alive, false)
 })
 
 test('one bullet fells a soldier, and each kind lists the shots he fires', () => {
-  for (const kind of Object.values(riflemanKinds)) {
+  for (const kind of [sideSoldiers.rifleman, sideSoldiers.courier]) {
     const { soldier } = soldierAlone({ kind })
     soldier.takeHit(10)
     assert.equal(soldier.state, 'dead')

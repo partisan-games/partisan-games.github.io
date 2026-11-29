@@ -3,18 +3,19 @@ import assert from 'node:assert/strict'
 import { createPageElements } from './helpers/dom.js'
 import { loadAtlas } from './helpers/atlas.js'
 
-let ArtClip, art, Crew, CrewView, Skirmisher, SkirmisherView, Rifleman, RiflemanView, Hummel, VehicleView, Gun, GunView
+let ArtClip, art, Crew, CrewView, SideSoldier, sideSoldiers, SkirmisherView, RiflemanView, Hummel, VehicleView, Gun, GunView
 let sideProjection, spriteArt, Clock
 before(async() => {
   createPageElements()
-  ;[ArtClip, Crew, CrewView, Skirmisher, SkirmisherView, Rifleman, RiflemanView, Hummel, VehicleView, Gun, GunView, Clock] = await Promise.all([
+  ;[ArtClip, Crew, CrewView, SideSoldier, SkirmisherView, RiflemanView, Hummel, VehicleView, Gun, GunView, Clock] = await Promise.all([
     import('/core/actor/ArtClip.js'), import('/core/gameplay/bodies/soldiers/CannonCrew.js'), import('/core/actor/soldiers/CannonCrewSprite.js'),
-    import('/core/gameplay/bodies/soldiers/Skirmisher.js'), import('/core/actor/soldiers/SkirmisherSprite.js'),
-    import('/core/gameplay/bodies/soldiers/Rifleman.js'), import('/core/actor/soldiers/RiflemanSprite.js'),
+    import('/core/gameplay/bodies/soldiers/SideSoldier.js'), import('/core/actor/soldiers/SkirmisherSprite.js'),
+    import('/core/actor/soldiers/RiflemanSprite.js'),
     import('/core/gameplay/bodies/vehicles/Hummel.js'), import('/core/actor/vehicles/VehicleSprite.js'),
     import('/core/gameplay/bodies/artillery/FieldGun.js'), import('/core/actor/artillery/FieldGunSprite.js'),
     import('/core/runtime/GameClock.js'),
   ]).then(modules => modules.map(module => module.default))
+  ;({ sideSoldiers } = await import('/core/gameplay/bodies/soldiers/SideSoldier.js'))
   art = await import('/core/actor/actionArt.js')
   ;({ sideProjection } = await import('/core/actor/projection.js'))
   ;({ default: spriteArt } = await import('/core/actor/spriteArt.js'))
@@ -28,13 +29,13 @@ const context = () => {
 }
 
 test('separate clips honour unequal frame times, loops, reverse order and a long final step', () => {
-  const clip = new ArtClip(art.hummelFire)
-  assert.deepEqual(clip.sample('fire', .039), { row: 0, frame: 0 })
-  assert.deepEqual(clip.sample('fire', .04), { row: 0, frame: 1 })
-  assert.deepEqual(clip.sample('fire', 30), { row: 0, frame: 5 })
+  const clip = new ArtClip(art.hummelAttack)
+  assert.deepEqual(clip.sample('attack', .039), { row: 0, frame: 0 })
+  assert.deepEqual(clip.sample('attack', .04), { row: 0, frame: 1 })
+  assert.deepEqual(clip.sample('attack', 30), { row: 0, frame: 5 })
   const walk = new ArtClip(art.partisanMovement)
-  assert.deepEqual(walk.sample('walk', .85), { row: 1, frame: 0 })
-  assert.deepEqual(walk.sample('standUp', 0, true), { row: 0, frame: 3 })
+  assert.deepEqual(walk.sample('walk', .85), { row: 2, frame: 0 })
+  assert.deepEqual(walk.sample('standUp', 0, true), { row: 1, frame: 3 })
 })
 
 for (const italian of [false, true]) test(`${italian ? 'Italian' : 'partisan'} crew cancels loading and holds its actual fall atlas`, t => {
@@ -62,10 +63,10 @@ for (const italian of [false, true]) test(`${italian ? 'Italian' : 'partisan'} c
 })
 
 test('the partisan rises before walking, kneels before firing, and uses the standing death after walking', () => {
-  const body = new Skirmisher({ x: 5 })
+  const body = new SideSoldier({ kind: sideSoldiers.skirmisher, x: 5 })
   const view = new SkirmisherView(body, viewOptions())
-  loadAtlas(view, 1774, 887)
-  loadAtlas(view.movementArt, 1280, 640)
+  loadAtlas(view, 2112, 1160)
+  loadAtlas(view.movementArt, 2112, 1160)
   body.setState('move')
   assert.equal(body.state, 'standUp')
   body.update(.3)
@@ -88,15 +89,75 @@ test('the partisan rises before walking, kneels before firing, and uses the stan
   const ctx = context()
   view.render(ctx)
   assert.equal(ctx.draws[0][0], view.movementArt.image)
-  assert.deepEqual(ctx.draws[0].slice(1, 5), [800, 480, 160, 160])
-  const kneeling = new Skirmisher()
+  assert.deepEqual(ctx.draws[0].slice(1, 5), [1852, 700, 256, 224])
+  const kneeling = new SideSoldier({ kind: sideSoldiers.skirmisher })
   const kneelingView = new SkirmisherView(kneeling, viewOptions())
-  loadAtlas(kneelingView.movementArt, 1280, 640)
+  loadAtlas(kneelingView.movementArt, 2112, 1160)
   kneeling.takeHit(100)
   kneeling.update(3)
   kneelingView.update(3)
   kneelingView.render(ctx)
-  assert.deepEqual(ctx.draws[1].slice(1, 5), [800, 320, 160, 160])
+  assert.deepEqual(ctx.draws[1].slice(1, 5), [796, 700, 256, 224])
+})
+
+test('the Italian rises, walks eight distance-paced steps and returns to his original kneeling and fallen art', () => {
+  for (const way of [1, -1]) {
+    const body = new SideSoldier({ kind: sideSoldiers.skirmisher, x: 5, yaw: way === 1 ? 0 : Math.PI })
+    const view = new SkirmisherView(body, { italian: true, ...viewOptions() })
+    loadAtlas(view, 1792, 1632)
+    loadAtlas(view.walkArt, 3584, 816)
+    const tick = dt => {
+      body.update(dt)
+      view.update(dt)
+      view.hitReaction.update(dt)
+    }
+    const ctx = context()
+    body.setState('move')
+    tick(.3)
+    view.render(ctx)
+    assert.equal(body.x, 5, 'rising keeps the feet grounded')
+    assert.equal(ctx.draws.at(-1)[0], view.walkArt.image)
+    tick(.31)
+    assert.equal(body.state, 'move')
+    const frames = new Set()
+    for (let step = 0; step < 8; step++) {
+      tick(.125)
+      view.render(ctx)
+      const draw = ctx.draws.at(-1)
+      assert.equal(draw[0], view.walkArt.image)
+      assert.equal(draw[2], 412)
+      assert.equal(draw[6], -68, 'the atlas uses the original foot baseline')
+      frames.add(draw[1])
+    }
+    assert.equal(frames.size, 8)
+    const paused = ctx.draws.at(-1)
+    view.render(ctx)
+    assert.deepEqual(ctx.draws.at(-1), paused)
+    body.takeHit(10)
+    tick(.04)
+    view.render(ctx)
+    assert.equal(ctx.draws.at(-1)[0], view.walkArt.image, 'a hit while walking does not swap in a kneeling body')
+    body.setState('attack')
+    assert.equal(body.state, 'kneel')
+    tick(.61)
+    view.render(ctx)
+    assert.equal(body.state, 'attack')
+    assert.equal(ctx.draws.at(-1)[0], view.image)
+    body.setState('move')
+    tick(.61)
+    body.takeHit(100)
+    tick(.1)
+    view.render(ctx)
+    assert.equal(ctx.draws.at(-1)[0], view.walkArt.image, 'the standing casualty first lowers to the existing fall')
+    tick(2)
+    view.render(ctx)
+    assert.equal(ctx.draws.at(-1)[0], view.image)
+    assert.deepEqual(ctx.draws.at(-1).slice(1, 5), [1348, 1228, 440, 400])
+    const fallen = ctx.draws.at(-1)
+    tick(1)
+    view.render(ctx)
+    assert.deepEqual(ctx.draws.at(-1), fallen)
+  }
 })
 
 test('both mortar crews draw standing, loading, reaching and falling from the same atlas', async() => {
@@ -121,7 +182,7 @@ test('both mortar crews draw standing, loading, reaching and falling from the sa
 
 test('a rifleman shows the reload during his existing shot cooldown and cannot shoot in an explicit reload', () => {
   const clock = new Clock()
-  const body = new Rifleman({ clock, random: () => 0 })
+  const body = new SideSoldier({ kind: sideSoldiers.rifleman, clock, random: () => 0 })
   const view = new RiflemanView(body, { art: spriteArt.rifleman, ...viewOptions() })
   loadAtlas(view, 1984, 1180)
   loadAtlas(view.reloadArt, 1984, 1180)
@@ -157,22 +218,22 @@ test('a rifleman shows the reload during his existing shot cooldown and cannot s
 for (const yaw of [0, Math.PI]) test(`Hummel fires a real shell at the drawn muzzle and then returns to idle, yaw ${yaw}`, t => {
   const body = new Hummel({ x: 6, y: 1.68, yaw })
   const options = viewOptions()
-  const view = new VehicleView(body, { art: spriteArt.hummel, attack: art.hummelFire, facing: 1, ...options })
+  const view = new VehicleView(body, { art: spriteArt.hummel, attack: art.hummelAttack, facing: 1, ...options })
   loadAtlas(view, 1312, 336)
-  loadAtlas(view.fireArt, 2352, 184)
+  loadAtlas(view.attackArt, 2352, 184)
   const sound = t.mock.method(view.shotSound, 'play', () => {})
   assert.equal(body.shoot(), true)
   assert.equal(body.shoot(), false)
   assert.equal(body.shotsFired, 1)
   assert.equal(body.shells.projectiles.length, 1)
   const point = options.projection.point(body.muzzle)
-  const { muzzle, anchor } = art.hummelFire
+  const { muzzle, anchor } = art.hummelAttack
   assert.ok(Math.abs(point.x - (view.x + body.forward * (muzzle.x - anchor.x) * view.artScale)) < 1e-8)
   assert.ok(Math.abs(point.y - (view.y + view.height / 2 - (anchor.y - muzzle.y) * view.artScale)) < 1e-8)
   view.update(.01)
   const ctx = context()
   view.render(ctx)
-  assert.equal(ctx.draws[0][0], view.fireArt.image)
+  assert.equal(ctx.draws[0][0], view.attackArt.image)
   assert.deepEqual(ctx.draws[0].slice(1, 5), [4, 4, 384, 176], 'recoil starts inside its padded cell')
   view.update(0)
   assert.equal(sound.mock.callCount(), 1)
@@ -191,9 +252,9 @@ for (const yaw of [0, Math.PI]) test(`BP-42 fires once from the prepared barrel,
   const body = new Train({ x: 10, yaw })
   body.y = body.size.height / 2
   const options = viewOptions()
-  const view = new VehicleView(body, { art: spriteArt.bp42, attack: art.bp42Fire, facing: -1, ...options })
+  const view = new VehicleView(body, { art: spriteArt.bp42, attack: art.bp42Attack, facing: -1, ...options })
   loadAtlas(view, 2304, 512)
-  loadAtlas(view.fireArt, 4224, 256)
+  loadAtlas(view.attackArt, 4224, 256)
   t.mock.method(view.shotSound, 'play', () => {})
   body.setState('move')
   body.update(.25)

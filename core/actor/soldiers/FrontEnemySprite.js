@@ -43,7 +43,7 @@ export default class FrontEnemySprite extends BodySprite {
     if (this.clip.art.clips.hit && this.hitTime < this.clip.seconds('hit'))
       return { name: 'hit', time: this.hitTime }
     if (this.body.state === 'move') {
-      const name = this.body.forward < 0 ? 'walk-left' : 'walk-right'
+      const name = this.body.forward < 0 ? 'walkLeft' : 'walkRight'
       return { name, time: this.walked / kinds[this.kind].stride * this.clip.seconds(name) }
     }
     const { burstDuration } = this

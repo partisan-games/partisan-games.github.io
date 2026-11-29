@@ -63,7 +63,7 @@ function loadRound(member, elevation, dt) {
 export default class Crew {
   constructor(carriage, { elevation = carriage.getObjectByName('Elevation'), positions = stations, fallModel = regular } = {}) {
     this.elevation = elevation
-    this.deathClip = loadedModel(fallModel).userData.animations.find(clip => clip.name === fallModel.animDict.death)
+    this.deathClip = loadedModel(fallModel).userData.animations.find(clip => clip.name === fallModel.animDict.dead)
     this.members = positions.map(({ x, z, yaw, loader, model }) => {
       const mesh = new THREE.Group(), figure = clone(loadedModel(model))
       const pose = fitCrewPose(figure, loader)

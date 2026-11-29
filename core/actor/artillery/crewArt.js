@@ -15,8 +15,8 @@ export default {
       26,
       26
     ],
-    'fireSeconds': 0.8,
-    'deathSeconds': 0.64
+    'attackSeconds': 0.8,
+    'deadSeconds': 0.64
   },
   'pak38': {
     view: 'side',
@@ -33,7 +33,7 @@ export default {
       12,
       97
     ],
-    'fireSeconds': 0.8,
-    'deathSeconds': 0.64
+    'attackSeconds': 0.8,
+    'deadSeconds': 0.64
   }
 }

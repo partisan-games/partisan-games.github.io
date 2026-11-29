@@ -4,8 +4,8 @@ export const animDict = {
   run: 'Pistol Run',
   attack: 'Shooting',
   special: 'Yelling',
-  pain: 'Hit Reaction Pistol',
-  death: 'Standing React Death Backward',
+  hit: 'Hit Reaction Pistol',
+  dead: 'Standing React Death Backward',
 }
 
 const meshModel = { file: 'nazi-officer.fbx', prefix: 'character/soldier/', animDict, angle: Math.PI + .3, size: 2 }

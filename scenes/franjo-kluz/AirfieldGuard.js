@@ -1,6 +1,5 @@
-import Skirmisher from '/core/gameplay/bodies/soldiers/Skirmisher.js'
+import SideSoldier, { sideSoldiers } from '/core/gameplay/bodies/soldiers/SideSoldier.js'
 import SkirmisherSprite from '/core/actor/soldiers/SkirmisherSprite.js'
-import Partisan from '/core/gameplay/bodies/soldiers/Partisan.js'
 import PartisanSprite from '/core/actor/soldiers/PartisanSprite.js'
 
 /**
@@ -18,12 +17,12 @@ export default class AirfieldGuard {
   constructor({ airfields, groundAt, pxPerMeter, views, underAttack }) {
     this.underAttack = underAttack
     this.guards = airfields.flatMap(airfield => guardPosts.map(offset => {
-      const body = new Skirmisher({ x: (airfield.x + offset) / pxPerMeter, groundAt, yaw: 0 })
+      const body = new SideSoldier({ kind: sideSoldiers.skirmisher, x: (airfield.x + offset) / pxPerMeter, groundAt, yaw: 0 })
       return { body, view: new SkirmisherSprite(body, views) }
     }))
     for (const airfield of airfields)
       for (const [role, offset] of [['loader', 220], ['loader', 350], ['lmg', 940]]) {
-        const body = new Partisan({ role, x: (airfield.x + offset) / pxPerMeter, groundAt })
+        const body = new SideSoldier({ kind: sideSoldiers[role], role, x: (airfield.x + offset) / pxPerMeter, groundAt })
         this.guards.push({ body, view: new PartisanSprite(body, views) })
       }
 
@@ -36,7 +35,7 @@ export default class AirfieldGuard {
   update() {
     const wanted = this.underAttack() ? 'attack' : 'idle'
     for (const { body } of this.guards) {
-      if (body instanceof Partisan) {
+      if (body.role) {
         body.aimAt(body.ahead(15))
         body.setState(body.role === 'loader' ? (this.underAttack() ? 'idle' : 'work') : this.underAttack() ? 'attack' : 'idle')
         continue

@@ -1,4 +1,4 @@
-import Rifleman, * as riflemanModule from '/core/gameplay/bodies/soldiers/Rifleman.js'
+import SideSoldier, * as sideSoldierModule from '/core/gameplay/bodies/soldiers/SideSoldier.js'
 import { playerControls } from '../playerControls.js'
 import { inputLayouts } from '/core/io/inputLayouts.js'
 import PlaneKeys from '/core/gameplay/controllers/PlaneKeys.js'
@@ -34,8 +34,8 @@ const put = (stage, body, view) => {
 
 /** A soldier at ease; his bullets hit the stand-in. */
 const soldier = kind => (stage, way) => {
-  const settings = riflemanModule.riflemanKinds[kind]
-  const body = new Rifleman({ kind: settings, ...middle(stage, settings.size.height / 2), yaw: yawOf(way),
+  const settings = sideSoldierModule.sideSoldiers.rifleman
+  const body = new SideSoldier({ kind: settings, ...middle(stage, settings.size.height / 2), yaw: yawOf(way),
     clock: stage.session.clock, targets: [stage.dummy] })
   return put(stage, body, new RiflemanSprite(body, { art: kinds[kind].art, ...views(stage) }))
 }
@@ -97,7 +97,7 @@ const game = 'Franjo Kluz'
 const pxPerMeter = scales.side
 
 export const soldiers = [
-  { id: 'strelac', art: kinds.soldier.art, catalogGroup: ['Vojnici', 'Nemci'], name: 'Automatičar', game, pxPerMeter, way: -1, block: riflemanModule, create: soldier('soldier') },
+  { id: 'strelac', art: kinds.soldier.art, catalogGroup: ['Vojnici', 'Nemci'], name: 'Automatičar', game, pxPerMeter, way: -1, block: sideSoldierModule, create: soldier('soldier') },
 ]
 
 export const vehicles = [

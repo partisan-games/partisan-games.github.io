@@ -1,6 +1,7 @@
 import { createCatalog, dimensionOf, findStory, soldierPreviewScale } from './catalog.js'
 import Stage2D from './Stage2D.js'
 import { attackControls } from './attackControls.js'
+import barrelControls from './barrelControls.js'
 import { blockStats } from './blockStats.js'
 import keepStocked from './keepStocked.js'
 import kinds from './stories/index.js'
@@ -8,8 +9,8 @@ import kinds from './stories/index.js'
 const list = document.getElementById('catalog-list')
 const panel = document.getElementById('catalog-panel')
 
-/** What each shot a block can take is called on its button, in the order the buttons stand, the higher above. */
-const shotNames = { up: 'Pucaj gore', straight: 'Pucaj pravo', down: 'Obruši se', drop: 'Baci bombe', behind: 'Pucaj unazad' }
+/** The shots of a block in the order of their buttons, the higher one above. */
+const shotNames = ['up', 'straight', 'down', 'drop', 'behind']
 
 const catalog = createCatalog(list, kinds)
 const find = address => findStory(kinds, address)
@@ -60,22 +61,24 @@ async function show() {
   const block = await story.create(stage, way, look?.value, weapon?.value)
   if (stage instanceof Stage2D) await stage.imagesLoaded()
   if (turn !== asked) return stage.end()
+  // a barrel turns with the standard arrows, unless the block already has its game's controls
+  const barrel = attackControls(block).barrel && !stage.controllers.length ? barrelControls(stage, block) : null
   stage.controllers.push(keepStocked(block))
   stage.frame?.(block)
   if (view) stage.view = view
   stage.start()
-  shown = { kind, story, look, weapon, stage, block }
+  shown = { kind, story, look, weapon, stage, block, barrel }
   drawPanel()
 }
 
 /**
- * One button for each of `names`, which set the block to that state, with the buttons `before` a name in front of it,
- * and any `more` buttons after them.
+ * One button for each of `names`, under its standard English name (owner, 2026-11-29), which set the block to that
+ * state, with the buttons `before` a name in front of it, and any `more` buttons after them.
  */
 const stateButtons = (legend, names, more = '', before = {}) => /* html */`
   <fieldset>
     <legend>${legend}</legend>
-    ${names.map(name => `${before[name] ?? ''}<button data-state="${name}">${name === 'wreck' ? 'Olupina' : name}</button>`).join('')}
+    ${names.map(name => `${before[name] ?? ''}<button data-state="${name}">${name}</button>`).join('')}
     ${more}
   </fieldset>`
 
@@ -85,7 +88,7 @@ const resetButton = '<button data-again>Reset</button>'
 /** A tenth of its health off a block that can be hit, to show it damaged after a few. */
 const hitShare = .1
 const canBeHit = block => Boolean(block.health?.maximum && block.takeHit)
-const hitButton = block => canBeHit(block) ? '<button data-hit>Pogođen</button>' : ''
+const hitButton = block => canBeHit(block) ? '<button data-hit>hit</button>' : ''
 /** A bar of the health a block has left. */
 const healthBar = ({ health }) => /* html */`
   <label class="catalog-health">Zdravlje <progress data-health max="${health.maximum}" value="${health.current}"></progress></label>`
@@ -116,9 +119,9 @@ const sideButtons = () => /* html */`
   </fieldset>`
 
 /** The block's shots, the higher one above. */
-const shotButtons = shots => Object.keys(shotNames)
+const shotButtons = shots => shotNames
   .filter(name => shots.includes(name))
-  .map(name => `<button class="catalog-shot" data-shot="${name}">${shotNames[name]}</button>`)
+  .map(name => `<button class="catalog-shot" data-shot="${name}">${name}</button>`)
   .join('')
 
 function drawPanel() {
@@ -126,6 +129,8 @@ function drawPanel() {
   const controls = attackControls(block)
   // a hit stands before death, or before Reset in a block that cannot die
   const hit = hitButton(block), dies = block.states?.includes('dead')
+  // a model's animations are its states too, set by the same buttons (owner, 2026-11-29)
+  const states = [...new Set([...controls.states, ...controls.animations])]
   panel.innerHTML = /* html */`
     <div class="catalog-heading">
       <h2>${story.name}</h2>
@@ -134,9 +139,9 @@ function drawPanel() {
     ${story.looks ? lookButtons(kind, story, look, weapon) : ''}
     ${story.weapons ? weaponButtons(kind, story, look, weapon) : ''}
     ${'way' in story ? sideButtons() : ''}
-    ${block.states ? stateButtons('Stanja', controls.states, actButtons(controls.acts) + (dies ? '' : hit) + resetButton, { dead: hit })
-    : controls.acts.length ? stateButtons('Stanja', [], actButtons(controls.acts) + hit + resetButton) : hit + resetButton}
-    ${controls.animations.length ? stateButtons('Animacije', controls.animations) : ''}
+    ${block.states || states.length || controls.acts.length
+    ? stateButtons('Stanja', states, actButtons(controls.acts) + (dies ? '' : hit) + resetButton, { dead: hit })
+    : hit + resetButton}
     ${controls.shots.length ? /* html */`
       <fieldset>
         <legend>Pucanje</legend>
@@ -181,11 +186,12 @@ panel.addEventListener('click', event => {
     return
   }
   const { state, act } = button.dataset
-  // a block set to fire with no aim, as a gun, first aims at its straight shot, as its button would
   if (event.isTrusted && stage instanceof Stage2D) stage.sceneAudio.unlock().catch(() => {})
+  // a block set to fire fires where its barrel points, or else first aims at its straight shot, as its button would
   if (state === 'attack') {
     const { primary } = attackControls(block)
-    if (primary) aim(block, primary)
+    if (shown.barrel) shown.barrel.aim()
+    else if (primary) aim(block, primary)
   }
   if (state) block.setState(state)
   if (act) block.act(act)

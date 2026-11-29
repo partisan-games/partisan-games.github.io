@@ -3,8 +3,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import * as THREE from 'three'
 import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js'
-import CoverSoldier from '/core/gameplay/bodies/soldiers/CoverSoldier.js'
-import { trench } from '/core/gameplay/bodies/soldiers/TrenchSoldier.js'
+import FrontSoldier, { frontSoldier } from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
 import Body from '/core/gameplay/bodies/Body.js'
 import { requestModels } from '/core3d/assets/models.js'
 import CoverSoldierModel, { far, flash, models } from '/core3d/actor/soldiers/CoverSoldierModel.js'
@@ -35,7 +34,7 @@ const run = (body, view, seconds, dt = 1 / 30) => {
 test('the 3D soldier runs to cover facing his way, crouches there, rises to fire at his target and falls where shot', async t => {
   modelFiles(t)
   await requestModels(models)
-  const body = new CoverSoldier({ y: .9 })
+  const body = new FrontSoldier({ y: .9 })
   const view = new CoverSoldierModel(body, { flashPicture: flashPicture(), front: { x: 2, z: 10 } })
   assert.equal(view.clip, 'aim')
   body.moveTo({ x: 2, z: 0, cover: 1.2 })
@@ -50,8 +49,8 @@ test('the 3D soldier runs to cover facing his way, crouches there, rises to fire
   view.update(0)
   assert.equal(view.clip, 'aim')
   assert.ok(Math.abs(view.yaw - Math.PI / 2) < .1, 'he faces his target')
-  run(body, view, trench.aimTime + .1)
-  assert.equal(view.clip, 'fire')
+  run(body, view, frontSoldier.aimTime + .1)
+  assert.equal(view.clip, 'attack')
   body.shotsFired++
   view.update(1 / 30)
   assert.equal(view.flash.visible, true, 'his shot flashes')
@@ -62,17 +61,17 @@ test('the 3D soldier runs to cover facing his way, crouches there, rises to fire
   run(body, view, flash.seconds + .05)
   assert.equal(view.flash.visible, false, 'only for a moment')
   body.fireAt(target)
-  run(body, view, trench.aimTime + .1)
+  run(body, view, frontSoldier.aimTime + .1)
   body.takeHit(body.health.maximum)
   view.update(0)
-  assert.equal(view.clip, 'death')
+  assert.equal(view.clip, 'dead')
 })
 
 test('a soldier far from the viewer casts no shadow and moves his bones less often, and a fallen one lies still', async t => {
   modelFiles(t)
   await requestModels(models)
   const viewer = { x: 0, z: 0 }
-  const body = new CoverSoldier({ x: far.distance + 10, y: .9 })
+  const body = new FrontSoldier({ x: far.distance + 10, y: .9 })
   const view = new CoverSoldierModel(body, { flashPicture: flashPicture(), viewer })
   const shadows = () => {
     const casting = []

@@ -69,7 +69,7 @@ test('neretva raises hidden soldiers now and then, the routed Chetniks half as o
 
 test('neretva replaces a fallen defender only after his collapse and reuses his cover and view', async t => {
   const { default: Neretva } = await import('/scenes/neretva/Main.js')
-  const { trench } = await import('/core/gameplay/bodies/soldiers/TrenchSoldier.js')
+  const { frontSoldier } = await import('/core/gameplay/bodies/soldiers/FrontSoldier.js')
   const scene = new Neretva()
   scene.init()
   scene.clear = () => {}
@@ -78,10 +78,10 @@ test('neretva replaces a fallen defender only after his collapse and reuses his 
   const [post] = scene.sveSvabe
   const { body, cover, view } = post
   body.setState('dead')
-  body.update(trench.fallTime / 2)
+  body.update(frontSoldier.fallTime / 2)
   scene.podizi(0)
   assert.equal(post.body, body)
-  body.update(trench.fallTime / 2)
+  body.update(frontSoldier.fallTime / 2)
   scene.podizi(0)
   assert.ok(body.dead && !scene.children.includes(body))
   assert.equal(post.body.state, 'idle')

@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import Skirmisher, { volley } from '/core/gameplay/bodies/soldiers/Skirmisher.js'
+import SideSoldier, { sideSoldiers } from '/core/gameplay/bodies/soldiers/SideSoldier.js'
 import CannonCrew, { drill } from '/core/gameplay/bodies/soldiers/CannonCrew.js'
 import FlagBearer from '/core/gameplay/bodies/soldiers/FlagBearer.js'
 import { ground } from '/core/gameplay/bodies/ground.js'
@@ -27,12 +27,12 @@ test('a flag bearer marches in his facing direction, rests, and stays where he f
 })
 
 test('a skirmisher stands until set to fire, then fires again and again at his interval', () => {
-  const soldier = new Skirmisher({ x: 30 })
-  assert.deepEqual(soldier.states, ['idle', 'attack', 'standUp', 'move', 'kneel', 'dead'])
-  live(soldier, volley.interval * 2)
+  const soldier = new SideSoldier({ kind: sideSoldiers.skirmisher, x: 30 })
+  assert.deepEqual(soldier.states, ['idle', 'move', 'attack', 'standUp', 'kneel', 'dead'])
+  live(soldier, sideSoldiers.skirmisher.weapon.interval * 2)
   assert.equal(soldier.shotsFired, 0, 'he stands')
   soldier.setState('attack')
-  live(soldier, volley.interval * 2 + .1)
+  live(soldier, sideSoldiers.skirmisher.weapon.interval * 2 + .1)
   assert.equal(soldier.shotsFired, 2)
   assert.equal(soldier.state, 'attack', 'he keeps firing')
 })
@@ -53,7 +53,7 @@ test('a gun crew stands by, loads while set to, and after a shot and its recoil 
 test('they stand on the ground under their feet, fall with gravity into a crater, never below it, and stand up on new ground', () => {
   let depth = 0
   const groundAt = () => -depth
-  const bodies = [new Skirmisher({ x: 30, groundAt }), new CannonCrew({ x: 11, groundAt }), new FlagBearer({ x: 4, groundAt })]
+  const bodies = [new SideSoldier({ kind: sideSoldiers.skirmisher, x: 30, groundAt }), new CannonCrew({ x: 11, groundAt }), new FlagBearer({ x: 4, groundAt })]
   const feet = body => body.y - body.size.height / 2
   for (const body of bodies) assert.equal(feet(body), 0)
   depth = 2.4

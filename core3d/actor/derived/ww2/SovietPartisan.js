@@ -8,8 +8,8 @@ const animDict = {
   // crouched, as the escorts of a tank between shots (owner, 2026-11-28)
   crouch: 'Crouching Idle',
   crouchAttack: 'Fire Rifle Crouch',
-  pain: 'Hit Reaction',
-  death: 'Dying',
+  hit: 'Hit Reaction',
+  dead: 'Dying',
 }
 
 const meshModel = { file: 'soviet-partisan.fbx', prefix: 'character/soldier/', animDict, angle: Math.PI, size: 1.8 }

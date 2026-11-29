@@ -1,10 +1,12 @@
+import { partisanMovement } from './actionArt.js'
+
 /** The Italian rifleman shares the skirmisher's 88 × 80 display size; the sheet retains detail at 5×. */
 const italianRifleman = {
   view: 'side',
   src: 'game-ready/vojnici/italijanski-strelac-sprites.webp',
-  names: ['idle', 'fire', 'hit', 'dead'],
+  names: ['idle', 'attack', 'hit', 'dead'],
   columns: 4,
-  durations: { idle: 1.4, fire: .4, dead: .8 },
+  durations: { idle: 1.4, attack: .4, dead: .8 },
   width: 440, height: 400, gutter: 4,
   baseline: .85,
   muzzle: { x: 356, y: 175 },
@@ -20,6 +22,16 @@ export const italianRiflemanHit = {
   clips: { hit: { row: 2, ms: [70, 80, 90, 80] } },
 }
 
+export const italianRiflemanFront = {
+  ...italianRifleman, view: 'front', src: 'game-ready/vojnici/italijanski-strelac-spreda.webp',
+  muzzle: { x: 127, y: 184 },
+}
+export const italianRiflemanViews = { side: italianRifleman, front: italianRiflemanFront }
+export const italianRiflemanHits = {
+  side: italianRiflemanHit,
+  front: { ...italianRiflemanHit, ...italianRiflemanFront, clips: italianRiflemanHit.clips },
+}
+
 /** Measurements of the art, kept by hand. */
 export default {
   italianRifleman,
@@ -29,14 +41,14 @@ export default {
     'names': [
       'idle',
       'load',
-      'fire',
+      'attack',
       'recoil'
     ],
     'columns': 4,
     'durations': {
       'idle': 1.4,
       'load': 0.75,
-      'fire': 0.32,
+      'attack': 0.32,
       'recoil': 0.55
     },
     'width': 60,
@@ -51,14 +63,14 @@ export default {
     'names': [
       'idle',
       'load',
-      'fire',
+      'attack',
       'recoil'
     ],
     'columns': 4,
     'durations': {
       'idle': 1.4,
       'load': 0.75,
-      'fire': 0.32,
+      'attack': 0.32,
       'recoil': 0.55
     },
     'width': 60,
@@ -68,20 +80,18 @@ export default {
     'defaultAnimation': 'idle'
   },
   'rifleman': {
+    ...partisanMovement,
     view: 'side',
-    'src': 'game-ready/vojnici/partizanski-strelac-sprites.webp',
     'names': [
       'idle',
-      'fire'
+      'attack'
     ],
     'columns': 4,
     'durations': {
       'idle': 1.4,
-      'fire': 0.4
+      'attack': 0.4
     },
-    'width': 88,
-    'height': 80,
-    'baseline': 0.85,
+    'baseline': partisanMovement.anchor.y / partisanMovement.height,
     'footOffset': 26,
     'defaultAnimation': 'idle'
   },

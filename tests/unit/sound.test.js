@@ -28,11 +28,11 @@ async function audioFor(t, dimensions = 2) {
 
 test('different soldiers have independent shot points and sound randomness does not consume gameplay random', async t => {
   const { audio, engine } = await audioFor(t)
-  const { default: Occupier } = await import('/core/gameplay/bodies/soldiers/Occupier.js')
+  const { default: FrontSoldier, occupier } = await import('/core/gameplay/bodies/soldiers/FrontSoldier.js')
   const { default: FrontEnemySprite } = await import('/core/actor/soldiers/FrontEnemySprite.js')
   const { sideProjection } = await import('/core/actor/projection.js')
   const projection = sideProjection({ pxPerMeter: 22, groundY: 600 })
-  const [first, second] = [5, 25].map(x => new FrontEnemySprite(new Occupier({ x }), { projection }))
+  const [first, second] = [5, 25].map(x => new FrontEnemySprite(new FrontSoldier({ ...occupier, x }), { projection }))
   audio.sync([first, second], 'running')
   for (const soldier of [first, second]) soldier.shotSound.play()
   assert.notEqual(first.shotSound.playback.audio, second.shotSound.playback.audio)
@@ -52,10 +52,10 @@ test('different soldiers have independent shot points and sound randomness does 
 
 test('a trench firing transition starts one repeating burst instead of replaying the entire clip per bullet', async t => {
   const { audio } = await audioFor(t)
-  const { default: TrenchSoldier } = await import('/core/gameplay/bodies/soldiers/TrenchSoldier.js')
+  const { default: FrontSoldier, trenchSoldier } = await import('/core/gameplay/bodies/soldiers/FrontSoldier.js')
   const { default: TrenchSoldierSprite } = await import('/core/actor/soldiers/TrenchSoldierSprite.js')
   const { sideProjection } = await import('/core/actor/projection.js')
-  const body = new TrenchSoldier()
+  const body = new FrontSoldier(trenchSoldier)
   const soldier = new TrenchSoldierSprite(body, { projection: sideProjection({ pxPerMeter: 22, groundY: 400 }) })
   audio.sync([soldier], 'running')
   body.setState('aim'); body.setState('attack')

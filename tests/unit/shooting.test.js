@@ -282,7 +282,7 @@ test('Bunker: the machine gunner hits the grenadier in his reach', async t => {
 test('Bunker: the attack key held to full strength and let go throws a grenade in front of the grenadier, which destroys the bunker it bursts by', async t => {
   loadImages(t)
   const { default: Scene } = await import('/scenes/bunker/Main.js')
-  const { grenadier } = await import('/core/gameplay/bodies/soldiers/Grenadier.js')
+  const { grenadeThrow } = await import('/core/gameplay/bodies/soldiers/SideSoldier.js')
   const scene = new Scene()
   t.after(() => scene.end())
   scene.init()
@@ -293,11 +293,11 @@ test('Bunker: the attack key held to full strength and let go throws a grenade i
   gunner.canFire = () => false
   await play(scene, .1)
   // left of the bunker, facing it, a throw away
-  Object.assign(player, projection.toWorld({ x: bunker.x - projection.length(grenadier.throw.ahead), y: bunker.y - 36 }),
-    { vx: 0, vz: 0, facing: 1 })
+  Object.assign(player, projection.toWorld({ x: bunker.x - projection.length(grenadeThrow.ahead), y: bunker.y - 36 }),
+    { vx: 0, vz: 0, yaw: 0 })
   // the attack key held and let go, as the page without a mouse has no keyboard input
   const input = scene.controllers.find(controller => controller.input).input = { attack: true }
-  await play(scene, grenadier.throw.charge + .1)
+  await play(scene, grenadeThrow.charge + .1)
   input.attack = false
   const destroyed = await watch(scene, { seconds: 3, shots: () => [], done: () => bunker.dead })
   assert.ok(player.grenade.bursts > 0, 'the grenade burst')
@@ -308,7 +308,7 @@ test('Bunker: the attack key held to full strength and let go throws a grenade i
 test('Bunker: a grenade destroys a mine its burst reaches, which then no longer goes off under the grenadier', async t => {
   loadImages(t)
   const { default: Scene } = await import('/scenes/bunker/Main.js')
-  const { grenadier } = await import('/core/gameplay/bodies/soldiers/Grenadier.js')
+  const { grenadeThrow } = await import('/core/gameplay/bodies/soldiers/SideSoldier.js')
   const scene = new Scene()
   t.after(() => scene.end())
   scene.init()
@@ -318,9 +318,9 @@ test('Bunker: a grenade destroys a mine its burst reaches, which then no longer 
   const [mina] = scene.mine.splice(0)
   scene.mine.push(mina)
   await play(scene, .1)
-  Object.assign(player, { vx: 0, vz: 0, facing: 1 })
+  Object.assign(player, { vx: 0, vz: 0, yaw: 0 })
   // the mine lies where the grenade will land
-  const landing = projection.point({ x: player.x + grenadier.throw.ahead, z: player.z + grenadier.throw.feet })
+  const landing = projection.point({ x: player.x + grenadeThrow.ahead, z: player.z + grenadeThrow.feet })
   Object.assign(mina, landing)
   player.shoot()
   await watch(scene, { seconds: 2, shots: () => [], done: () => player.grenade.bursts > 0 })

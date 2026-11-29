@@ -9,7 +9,7 @@ import Background from '/core/objects/Background.js'
 import Bunker, { gunnerWindow } from '/core/objects/Bunker.js'
 import { topProjection } from '/core/actor/projection.js'
 import { screenView } from '/core/actor/worldView.js'
-import Grenadier from '/core/gameplay/bodies/soldiers/Grenadier.js'
+import SideSoldier, { sideSoldiers } from '/core/gameplay/bodies/soldiers/SideSoldier.js'
 import { grenade } from '/core/gameplay/bodies/projectiles/Grenade.js'
 import MachineGunner from '/core/gameplay/bodies/soldiers/MachineGunner.js'
 import GrenadierSprite from '/core/actor/soldiers/GrenadierSprite.js'
@@ -51,14 +51,14 @@ export default class BunkerScene extends Scene2D {
     const pozicije = getRandomCoords({ n: BROJ_PREPREKA, fieldSize, margin: 40, width: viewport.width, height: viewport.height })
     const najdaljeTacke = findFarthestPoints(pozicije)
 
-    this.player = new Grenadier({ ...this.projection.toWorld(najdaljeTacke[0]), grenades: GRENADES, onBurst: point => this.blast(point) })
+    this.player = new SideSoldier({ kind: sideSoldiers.grenadier, ...this.projection.toWorld(najdaljeTacke[0]), grenades: GRENADES, onBurst: point => this.blast(point) })
     this.playerView = new GrenadierSprite(this.player, { projection: this.projection })
     this.audioPlayer = () => this.playerView
     this.input = new Input(inputLayouts.grenadier)
     this.controllers.push(new GrenadierKeys(this.player, { input: this.input }))
     this.bunker = new Bunker(najdaljeTacke[1])
     // he sets out facing the bunker, to throw that way
-    this.player.facing = Math.sign(najdaljeTacke[1].x - najdaljeTacke[0].x) || -1
+    this.player.face(Math.sign(najdaljeTacke[1].x - najdaljeTacke[0].x) || -1)
     // the gunner lies at the bunker's window, his rounds flying at the grenadier
     this.mitraljezac = new MachineGunner({ ...this.projection.toWorld({ x: this.bunker.x + gunnerWindow.x, y: this.bunker.y + gunnerWindow.y }),
       clock: this.session.clock, targets: [this.player], canFire: () => this.session.state === 'running', view: this.screenView })

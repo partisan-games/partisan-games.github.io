@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { PerspectiveCamera, Texture } from 'three'
-import CoverSoldier from '/core/gameplay/bodies/soldiers/CoverSoldier.js'
+import FrontSoldier from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
 import CoverSoldierSprite, { coverSoldierArt } from '/core3d/actor/soldiers/CoverSoldierSprite.js'
 import ParachutistSprite, { parachutistArt } from '/core3d/actor/soldiers/ParachutistSprite.js'
 import Parachutist from '/core/gameplay/bodies/characters/Parachutist.js'
@@ -30,7 +30,7 @@ const run = (body, view, seconds, dt = 1 / 30) => {
 }
 
 test('behind cover he is out of sight until he rises, his head just above it', () => {
-  const body = new CoverSoldier({ y: .9 })
+  const body = new FrontSoldier({ y: .9 })
   const view = new CoverSoldierSprite(body, textures())
   body.moveTo({ x: 1, z: 0, cover: 1.2 })
   run(body, view, 1)
@@ -44,7 +44,7 @@ test('behind cover he is out of sight until he rises, his head just above it', (
 })
 
 test('in the open his whole figure stands on the ground and lies where he falls', () => {
-  const body = new CoverSoldier({ y: .9 })
+  const body = new FrontSoldier({ y: .9 })
   const view = new CoverSoldierSprite(body, textures())
   assert.equal(view.whole.visible, true)
   assert.equal(view.mesh.position.y, 0)
@@ -56,7 +56,7 @@ test('in the open his whole figure stands on the ground and lies where he falls'
 })
 
 test('standing in the open he is drawn as tall as the body that takes the hits', () => {
-  const body = new CoverSoldier({ y: .9 })
+  const body = new FrontSoldier({ y: .9 })
   const view = new CoverSoldierSprite(body, textures())
   assert.notEqual(coverSoldierArt.picture, frontEnemyArt.rifleman.src)
   const standing = view.whole.scale.y * coverSoldierArt.standingPixels / height
@@ -64,7 +64,7 @@ test('standing in the open he is drawn as tall as the body that takes the hits',
 })
 
 test('idle breathing completes a gentle cycle around a fixed boot anchor', () => {
-  const body = new CoverSoldier({ y: .9 })
+  const body = new FrontSoldier({ y: .9 })
   const view = new CoverSoldierSprite(body, textures())
   const { offset } = view.whole.material.map
   const standing = offset.clone()
@@ -89,7 +89,7 @@ test('idle breathing completes a gentle cycle around a fixed boot anchor', () =>
 })
 
 test('the billboard turns into the direction seen by the camera and walks through all four steps', () => {
-  const body = new CoverSoldier({ y: .9 })
+  const body = new FrontSoldier({ y: .9 })
   const camera = new PerspectiveCamera()
   const view = new CoverSoldierSprite(body, { ...textures(), camera })
   body.moveTo({ x: 3, z: 0 })
@@ -108,7 +108,7 @@ test('the billboard turns into the direction seen by the camera and walks throug
 })
 
 test('the shot flash follows the muzzle in the open and above cover', () => {
-  const body = new CoverSoldier({ y: .9 })
+  const body = new FrontSoldier({ y: .9 })
   const view = new CoverSoldierSprite(body, textures())
   body.target = new Body()
   body.setState('attack')

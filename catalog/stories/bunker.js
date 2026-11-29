@@ -1,4 +1,4 @@
-import Grenadier, * as grenadierModule from '/core/gameplay/bodies/soldiers/Grenadier.js'
+import SideSoldier, * as sideSoldierModule from '/core/gameplay/bodies/soldiers/SideSoldier.js'
 import GrenadierSprite, { grenadierArt } from '/core/actor/soldiers/GrenadierSprite.js'
 import { topProjection } from '/core/actor/projection.js'
 import { fromAbove } from './helpers.js'
@@ -23,13 +23,13 @@ const put = (stage, body, view) => {
 
 /** The player's grenadier, walked and throwing on the keys and buttons of the game, with grenades to test without end. */
 const grenadier = (stage, way = 1) => {
-  const body = new Grenadier(middle(stage))
-  body.facing = way
+  const body = new SideSoldier({ kind: sideSoldierModule.sideSoldiers.grenadier, ...middle(stage) })
+  body.face(way)
   playerControls(stage, input => new GrenadierKeys(body, { input }), inputLayouts.grenadier)
   return put(stage, body, new GrenadierSprite(body, views(stage)))
 }
 
 export const soldiers = [
-  { id: 'bombas', art: grenadierArt, name: 'Bombaš', game, pxPerMeter, way: 1, block: grenadierModule, create: grenadier,
+  { id: 'bombas', art: grenadierArt, name: 'Bombaš', game, pxPerMeter, way: 1, block: sideSoldierModule, create: grenadier,
     catalogGroup: ['Vojnici', 'Partizani'] },
 ]

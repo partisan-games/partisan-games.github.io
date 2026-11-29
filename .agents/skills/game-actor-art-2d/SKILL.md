@@ -20,6 +20,11 @@ Ova veština važi samo za projekat Partisan Games. Spoji crtež, radnju i prika
 
 ## Ugovor crteža
 
+- Cilj dopune je [kompletan vojnik sa oba pogleda](../../../docs/ART.md#pešadija-i-posade), a ne niz odvojenih kataloških likova. Pre crtanja proveri stvarni borbeni pogled i potrošače; za FPS pucanj cev ide ka kameri. Novi pogled nacrtaj kao zaseban atlas iste osobe, uz očuvan prethodni atlas i njegove potrošače.
+- Razlikuj lagani korak (`move`) i trčanje (`run`). Oba klipa su zajednička svim podržanim borbenim pogledima; ne precrtavaj ih samo zbog novog pogleda i ne tretiraj stare nazive `walk` i `move` kao dokaz istog pokreta.
+- Isti lik sa više pogleda ima jednu stavku, izbor „Pogled” i mesto direktno u svojoj frakciji, na vrhu pre podgrupa „Bočno”/„Spreda”, prema [pravilima kataloga](../../../docs/KATALOG.md#2d-katalog-kao-bazen-predmeta). Očuvaj stare linkove kao izbore istog lika.
+- Proveri oba kretanja u oba pogleda, jednaku vidljivu visinu i oslonac pri promeni atlasa, kao i povratak na baš izabrano kretanje posle napada ili pogotka. Jedna funkcionalna poza, prisutna oznaka `view` ili prolazak tehničkog testa nisu potvrda kompletnosti ni vlasnikovog vizuelnog odobrenja.
+
 - Utvrdi pogled, orijentaciju, proporcije, paletu, ćeliju, sidrište/oslonac, razmeru i alfa ugovor. Ne menjaj sudarne mere zbog praznih margina nove slike. Pregledaj i početnu pozu prethodnog stanja, ne samo izdvojeni novi klip.
 - Precrtavanje čuva izričito traženi stil originala. Ne tumači „obradi/precrtaj” kao dozvolu za drugi stil, više realizma ili druge proporcije. Očuvanje stila nije očuvanje male rezolucije: prema [pravilu kvaliteta i razmere](../../../docs/ART.md#pravila-pripreme-i-ponovne-upotrebe) obezbedi stvarno nacrtane detalje za najveći planirani prikaz, uključujući krupne kadrove, bez grubog smanjivanja i ponovnog uvećavanja. Pre generisanja navedi koje stilske osobine reference ostaju iste, pa proveri i prirodnu veličinu i najveći prikaz; tehnički test nije dokaz vizuelnog kvaliteta.
 - Odredi dozvoljene promene. Kada se traži samo trzaj šaka i oružja, ostatak štiti maskom i proverom piksela; ne pomeraj isečen trup ispod mirne glave. Ta nepomičnost nije pravilo za hod, pad ili radnju koja zahteva pomeranje celog tela.

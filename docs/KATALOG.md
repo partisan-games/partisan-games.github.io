@@ -12,7 +12,9 @@ Pripremljeni art za igre je u `assets/images/game-ready`, izvan izvornog foldera
 
 ## 2D katalog kao bazen predmeta
 
-2D katalog je bazen kompletnih predmeta sa standardnim stanjima, zajednički za sve igre (vlasnik, 2026-11-29). Vojnici i avioni su grupisani po pogledu: vojnici unutar svoje frakcije bočno i spreda, a avioni bočno i odozgo; vozila su uglavnom sa strane i ne grupišu se. Svaki predmet iz grupe nekog pogleda mora moći da uđe u svaku igru tog pogleda, na primer svaki vojnik spreda i u Neretvu i u Otpisane. Pogled priče dolazi iz [spiska vrsta](../catalog/stories/index.js) po igri, a priča može da navede svoj `view`.
+2D katalog je bazen kompletnih predmeta sa standardnim stanjima, zajednički za sve igre (vlasnik, 2026-11-29). Cilj je da svi vojnici postanu [kompletni likovi](ART.md#pešadija-i-posade). Isti vojnik sa oba borbena pogleda ima jednu stavku direktno na vrhu svoje frakcije, pre podgrupa po pogledu, i izbor „Pogled: Bočno / Spreda”. Podgrupe „Bočno” i „Spreda” služe još nepotpunim likovima koji imaju samo jedan borbeni pogled. Hod (`walk`) i trčanje (`run`) ostaju odvojene zajedničke radnje u oba prikaza.
+
+Svaki predmet mora moći da uđe u svaku igru svog podržanog pogleda, na primer svaki vojnik spreda i u Neretvu i u Otpisane. Pogled se čita iz podataka atlasa (`art.view`, odnosno atlasa u `artViews`), a ne iz igre ili imena fajla. Promena pogleda čuva veličinu figure i kadriranje; raniji linkovi otvaraju odgovarajući izbor istog lika. Avioni ostaju grupisani bočno i odozgo; vozila su uglavnom sa strane i ne grupišu se.
 
 ## Stavke kataloga i varijante
 
@@ -39,12 +41,12 @@ Za izbor nemačke uniforme ili novu varijantu izgleda koristi [mapu uniformi](UN
 - Levo je sklopivo stablo **2D / 3D → vrsta → podvrsta**, npr. **3D → Vojnici → Italijanski**. Nadgrupe rade mišem i tastaturom i pamte stanje u lokalnom skladištu pregledača. Pretraga po nazivu, igri ili skinu otvara put do rezultata; brisanje pretrage vraća zapamćene grupe. Direktan link otvara sve grupe izabranog aktera, a Reset ih ne gradi ponovo.
 - Priča ima adresu `#vrsta/priča`, a varijanta `#vrsta/priča/izgled`. Zasebne stavke imaju pojedinačni likovi i različiti modeli čamaca, tenkova i aviona. Pregledač preusmerava stare adrese na odgovarajuću stavku i varijantu. Primer je [mali nemački čamac](../pages/catalog.html#brodovi/nemacki-mali-camac).
 - Akter kojim igrač upravlja u svojoj igri u katalogu se vodi istim, standardnim kontrolama: tastaturom igre i strelicama i dugmadima na ekranu, preko kontrolera te igre ([kontrole igrača](../catalog/playerControls.js), [rasporedi unosa](../core/io/inputLayouts.js)). Strelice stoje na sceni između spiska i panela. Panel tada nema dugmad koja ponavljaju kontrole, poput „Levo” ili „Ispali”; komande ostaju samo za ono što kontrole ne mogu, kao meta za vežbu ili sletanje (odluka vlasnika, 2026-11-25). Ostali blokovi nemaju upravljanje: pokreću se dugmadima svojih stanja i pucanja.
-- Desno su izbor strane („Nalevo”, „Nadesno”), dugmad stanja bloka sa „Pogođen” ispred `dead` i „Reset” kao poslednjim u tom redu, zatim pucanja koja blok podržava („Pucaj gore”, „Pucaj pravo”), „Prati kamerom”, a na dnu traka trenutnog zdravlja bloka koji može biti pogođen. Panel nema podešavanja (odluka vlasnika, 2026-11-22). Nema ni pasusa sa opisima i napomenama: ime stavke navodi model, kao „Bombarder Avro Lancaster” (odluka vlasnika, 2026-11-25).
+- Desno su izbor strane („Nalevo”, „Nadesno”), dugmad stanja bloka (u odeljku „Stanja” su i radnje i animacije 3D modela, bez posebnih odeljaka) sa `hit` ispred `dead` i „Reset” kao poslednjim u tom redu, zatim pucanja koja blok podržava pod svojim imenima (`down`, `drop`, `behind`), „Prati kamerom”, a na dnu traka trenutnog zdravlja bloka koji može biti pogođen. Panel nema podešavanja (odluka vlasnika, 2026-11-22). Nema ni pasusa sa opisima i napomenama: ime stavke navodi model, kao „Bombarder Avro Lancaster” (odluka vlasnika, 2026-11-25).
 - Svaka priča stavlja svoj blok na sredinu pozornice, bez obzira na to odakle on ulazi u igri (odluka vlasnika, 2026-11-22).
 - Isti akter okrenut na drugu stranu nije posebna priča (odluka vlasnika, 2026-11-22): bočna priča navodi `way`, stranu na koju je akter okrenut u svojoj igri (1 desno, -1 levo), a njen `create(stage, way)` pravi telo okrenuto na izabranu stranu; prikaz sliku sam ogleda po pravcu tela. Izbor strane ostaje dok se priča pravi ponovo, a „Reset” i druga priča vraćaju njen `way`. Za skinove istog aktera, kao oznake Poteza, priča navodi `looks` (`id`, ime i vrednost koju `create(stage, way, look)` dobija), a panel ima dugmad „Izgled”. Svaki izgled ima svoju adresu, `#vrsta/priča/izgled`, pa se može otvoriti i iz testa. Zajednički kod nije osnov da se različiti akteri spoje kroz `looks`.
 - „Reset” ponovo pravi priču; potreban je jer stanje ne vraća mrtav blok, a blok koji odleti ili odveze se ostaje van ekrana. Isto radi klik na priču u spisku.
 - Kamera stoji; „Prati kamerom” drži blok u sredini ekrana. Avion igrača, koji leti brzinom leta, prati od početka.
-- Dugme napada prvo nanišani top pravo, a Ju 87 prema tlu ispred aviona. Komanda „Obruši se” pokreće isti nalet iz trenutnog položaja. Bombarderi iz Ratweeka koriste strelice za upravljanje, Space za raketu i C za rafal, i nanišane metu ispred, iznad ili iza aviona. [Messerschmitt Bf 109](../pages/catalog.html#letelice-3d/lovac-bf-109-3d) je jedna priča sa svim stanjima lovca; strelice ga preuzimaju (stanje `flown`), a Space puca pravo iz nosa. Kuli se može postaviti meta koju njen top može da pogodi.
+- Top ili puška koji gađaju pravo i uvis pomeraju cev između ta dva hica standardnim kontrolama, tasterima ↑ i ↓ i strelicama na ekranu ([kontrole cevi](../catalog/barrelControls.js)), a `attack` puca kuda cev stoji (vlasnik, 2026-11-29). Ju 87 nišani prema tlu ispred aviona. Bombarderi iz Ratweeka koriste strelice za upravljanje, Space za raketu i C za rafal, i nanišane metu ispred, iznad ili iza aviona. [Messerschmitt Bf 109](../pages/catalog.html#letelice-3d/lovac-bf-109-3d) je jedna priča sa svim stanjima lovca; strelice ga preuzimaju (stanje `flown`), a Space puca pravo iz nosa. Kuli se može postaviti meta koju njen top može da pogodi.
 
 ## Pozornica
 
@@ -64,18 +66,18 @@ Priče su u [catalog/stories](../catalog/stories/), po jedna datoteka za igru, a
 
 Panel čita blok:
 
-**Jedna radnja ima jedno dugme.** Kada `attack` (ili 3D animacija `fire`) pokreće jedini napad aktera, panel prikazuje njega, bez dodatnog „Pucaj pravo” za istu radnju. Kod više različitih napada posebna dugmad zamenjuju opštu komandu napada. Duplirani napad iz animacija i radnji takođe se skriva; samostalno nišanjenje automatskog oružja ostaje dostupno.
+**Jedna radnja ima jedno dugme.** Kada `attack` pokreće jedini napad aktera, panel prikazuje njega, bez dodatnog `straight` za istu radnju. Kod više različitih napada posebna dugmad zamenjuju opštu komandu napada. Duplirani napad iz animacija i radnji takođe se skriva; samostalno nišanjenje automatskog oružja ostaje dostupno.
 
 Ciljni prikaz svih aktera koristi [standardna stanja](ARHITEKTURA.md#standardna-stanja-aktera) `idle`, `move`, `attack`, `dead`, uz izbor konkretnog pokreta/napada i jasno nedostupne radnje koje ne pripadaju ulozi.
 
-**Trajanje rafala.** Kataloški prikaz automatskog oružja treba da omogući pregled neprekidnog rafala sa ponovljenim trzajima i bljescima. Mitraljezac iz The Germans Advance posle izbora `fire` puca dve sekunde, pa se vraća u mirovanje. Ponavljanje kadrova i efekata koristi istu fazu pucnja. Promena stanja ili smrt odmah prekida rafal. Kataloško trajanje uređuje priča aktera, dok se ritam nivoa ili promo scene vodi kroz njihove postojeće potrošače.
+**Trajanje rafala.** Kataloški prikaz automatskog oružja treba da omogući pregled neprekidnog rafala sa ponovljenim trzajima i bljescima. Mitraljezac iz The Germans Advance posle izbora `attack` puca dve sekunde, pa se vraća u mirovanje. Ponavljanje kadrova i efekata koristi istu fazu pucnja. Promena stanja ili smrt odmah prekida rafal. Kataloško trajanje uređuje priča aktera, dok se ritam nivoa ili promo scene vodi kroz njihove postojeće potrošače.
 
 Pri predaji lokalnog linka proveri aktivni port HTTP zahtevom. U ovoj radnoj sesiji katalog je dostupan na portu `8080`. [Pravila razmere, stila i provere 2D pokreta](ART.md#razmera) važe i kada se ravni crtež prikazuje na 3D pozornici.
 
 - `states`, `state` i `setState(name)` daju dugmad stanja;
 - svako stanje mora moći da se uključi direktno, dugmetom, mimo toka igre: ono što mu treba postavlja samo pri ulasku (lovac pri ulasku u `extend` sam bira tačku ispred sebe), inače dugme ruši blok;
 - letelica u katalogu leti u mestu, kao bombarderi: priča joj svakog kadra vraća položaj, a nevidljiva meta stoji ispred nje. Avioni imaju ista stanja `move`, `land` i `dead` kao ostali, uz svoja (vlasnik, 2026-11-26);
-- `health` (`current`, `maximum`) i `takeHit(damage)` daju dugme „Pogođen”, koje bloku skida desetinu zdravlja, i traku zdravlja na dnu;
+- `health` (`current`, `maximum`) i `takeHit(damage)` daju dugme `hit`, koje bloku skida desetinu zdravlja, i traku zdravlja na dnu;
 - posebno stanje „Komandir pogođen“ kod Panzera III prikazuje pogodak posade dok tenk nastavlja da vozi;
 - stvarna masa, najveća brzina i naoružanje modela iz `physical` ([zajednički zapis](../core/gameplay/modelStatistics.js)), uz `health.maximum` i `performance.bombs`, ispisuju se na dnu panela, ispod trake zdravlja. Odnosi balansa (`speed`, `firepower`) se ne prikazuju, jer ne govore koliko je model brz ili jak. Panel čita samo telo; vrednost koje nema u izvorima se izostavlja;
 - `shots` (tačka ispred bloka i iznad njega za svako pucanje), `forward` (1 desno, -1 levo) i `aimAt(point)` daju dugmad pucanja: dugme nanišani blok u tačku tog pucanja i stavi ga u `attack`; pucanje sa `automatic`, kao zadnji strelac Poteza, samo nanišani, jer to oružje puca samo, pa ostala oružja bloka ćute.
@@ -94,7 +96,7 @@ Svako uništivo vozilo i oruđe u 2D i 3D katalogu prikazuje sve sledeće faze:
 | **Uništen** (`dead`) | Kumulativna šteta završnog arta i jasno vidljiv aktivan efekat, na primer malo žarište ili dim primeren akteru. Prikaz ostaje prepoznatljiv kao aktivno uništenje i kad se prvi prasak i dim raziđu. Letelica odigra pad ako ga ima. |
 | **Olupina** (`wreck`) | Direktan prikaz završnog oštećenog arta kao hladnog ostatka, bez vatre, dima, eksplozije ili ponavljanja pada. |
 
-Pre predaje proveri direktan izbor `dead` i **Olupine**, dugme **Pogođen** i **Reset**. Uporedi sva četiri prikaza u istom kadru i pri istoj razmeri. Posebno proveri da trajni trag prvog pogotka ostaje ili je vidljivo pojačan na uništenom artu i da se aktivno i hladno stanje razlikuju posle kratkih efekata. Vizuelnu proveru radi prema [pravilima projekta](DOCS.md). [Likovna gradacija](ART.md#gradacija-unistenja).
+Pre predaje proveri direktan izbor `dead` i `wreck`, dugme `hit` i **Reset**. Uporedi sva četiri prikaza u istom kadru i pri istoj razmeri. Posebno proveri da trajni trag prvog pogotka ostaje ili je vidljivo pojačan na uništenom artu i da se aktivno i hladno stanje razlikuju posle kratkih efekata. Vizuelnu proveru radi prema [pravilima projekta](DOCS.md). [Likovna gradacija](ART.md#gradacija-unistenja).
 
 ## Provere
 

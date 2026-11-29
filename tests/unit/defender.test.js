@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import Defender from '/core/gameplay/controllers/Defender.js'
 import Character from '/core/gameplay/bodies/characters/Character.js'
 import Parachutist from '/core/gameplay/bodies/characters/Parachutist.js'
-import CoverSoldier from '/core/gameplay/bodies/soldiers/CoverSoldier.js'
+import FrontSoldier from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
 
 const dt = 1 / 30
 const play = (body, controller, seconds) => {
@@ -14,7 +14,7 @@ const play = (body, controller, seconds) => {
 }
 
 test('a defender shoots down a paratrooper in the air, but not a soldier ducked behind cover', () => {
-  const hidden = new CoverSoldier({ x: 30, z: 5, y: .9 })
+  const hidden = new FrontSoldier({ x: 30, z: 5, y: .9 })
   Object.assign(hidden, { inCover: true, goal: { x: 30, z: 5, cover: 1.2 } })
   const falling = new Parachutist({ x: 40, y: 30, z: -10 })
   falling.update = () => {}

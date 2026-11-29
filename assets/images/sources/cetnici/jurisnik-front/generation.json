@@ -104,5 +104,9 @@
   "sha256": {
     "poses.png": "ea4f9f12283c732eaf3d2cfd8c9ded751705e6a65302b5a8e0316d99ca191e00",
     "assets/images/game-ready/vojnici/cetnik-jurisnik-spreda.webp": "1eec453ab2a89ad8832875fd148585658b38a8c1971dc7ca4593b40a9cac05e7"
+  },
+  "movementContract": {
+    "move": "Shared slow step, this atlas row 1",
+    "run": "Shared run, ../jurisnik.png prepared side atlas row 1"
   }
 }

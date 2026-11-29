@@ -106,11 +106,11 @@ export function soldierAt(soldier, time) {
   const shotAt = time - cycle
   const validShot = age >= 0 && (!crouched || shotAt >= crouchAt + kneelingTime)
   const firing = validShot && cycle < firingTime
-  const shot = time - cycle >= crouchAt ? 'crouch-fire' : 'fire'
+  const shot = time - cycle >= crouchAt ? 'crouchAttack' : 'attack'
   const untilNextShot = age < 0 ? -age : soldier.interval - cycle
   const raising = untilNextShot <= .10 || (age >= 0 && cycle >= firingTime && cycle < .24)
-  const walk = soldier.kind === 'rifleman' && raising ? 'walk-aim' : 'walk'
-  const pose = kneeling ? 'kneel' : firing ? shot : crouched ? soldier.speed ? 'crouch-walk' : 'crouch' : walk
+  const walk = soldier.kind === 'rifleman' && raising ? 'aimWalk' : 'walk'
+  const pose = kneeling ? 'kneel' : firing ? shot : crouched ? soldier.speed ? 'crouchWalk' : 'crouch' : walk
   const travel = travelAt(soldier, time)
   const poseTime = kneeling ? time - crouchAt : firing ? cycle
     : crouched ? travel.crouched / (marchSpeed * crouchSpeed) : travel.standing / marchSpeed

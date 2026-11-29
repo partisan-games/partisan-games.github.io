@@ -7,12 +7,12 @@ export default {
     clips: {
       idle: { row: 3, frameColumns: [10], ms: [1000], loop: true },
       walk: { row: 0, ms: [72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72], loop: true },
-      fire: { row: 2, ms: [34, 32, 34, 30], loop: false, muzzles: [[102, -121]] },
-      'walk-aim': { row: 1, ms: [72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72], loop: true },
+      attack: { row: 2, ms: [34, 32, 34, 30], loop: false, muzzles: [[102, -121]] },
+      aimWalk: { row: 1, ms: [72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72], loop: true },
       kneel: { row: 2, frameColumns: [4, 5, 6], ms: [60, 60, 55], loop: false },
       crouch: { row: 2, frameColumns: [7], ms: [1000], loop: true },
-      'crouch-fire': { row: 2, frameColumns: [8, 9, 10, 11], ms: [34, 32, 34, 30], loop: false, muzzles: [[92, -94]] },
-      'crouch-walk': { row: 3, ms: [144, 144, 144, 144, 144, 144], loop: true },
+      crouchAttack: { row: 2, frameColumns: [8, 9, 10, 11], ms: [34, 32, 34, 30], loop: false, muzzles: [[92, -94]] },
+      crouchWalk: { row: 3, ms: [144, 144, 144, 144, 144, 144], loop: true },
       hit: { row: 3, frameColumns: [6, 7, 8, 9], ms: [80, 80, 80, 100] },
       dead: { row: 4, ms: [120, 160, 200, 300] },
     },
@@ -24,7 +24,7 @@ export default {
     clips: {
       idle: { row: 1, ms: [1000], loop: true },
       walk: { row: 0, ms: [72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72], loop: true },
-      fire: { row: 1, frameColumns: [4, 5, 6, 7], ms: [34, 32, 34, 30], loop: false,
+      attack: { row: 1, frameColumns: [4, 5, 6, 7], ms: [34, 32, 34, 30], loop: false,
         muzzles: [[101, -131], [97, -136], [61, -143], [99, -131]] },
       hit: { row: 1, frameColumns: [8, 9, 10, 11], ms: [80, 80, 80, 100] },
       dead: { row: 2, ms: [120, 160, 200, 300] },
@@ -49,7 +49,7 @@ export default {
     clips: {
       idle: { row: 1, ms: [1000], loop: true },
       walk: { row: 0, ms: [72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72], loop: true },
-      fire: { row: 1, frameColumns: [4, 5, 6, 7], ms: [34, 32, 34, 30], loop: false,
+      attack: { row: 1, frameColumns: [4, 5, 6, 7], ms: [34, 32, 34, 30], loop: false,
         muzzles: [[90, -133], [93, -140], [99, -147], [93, -133]] },
       hit: { row: 1, frameColumns: [8, 9, 10, 11], ms: [80, 80, 80, 100] },
       dead: { row: 2, ms: [120, 160, 200, 300] },
@@ -62,7 +62,7 @@ export default {
     clips: {
       idle: { row: 0, ms: [1000], loop: true },
       drive: { row: 1, ms: [95, 95, 95, 95, 95, 95], loop: true },
-      fire: { row: 0, ms: [240], muzzles: [[201, -133]] },
+      attack: { row: 0, ms: [240], muzzles: [[201, -133]] },
     },
   },
   t34: {
@@ -72,7 +72,7 @@ export default {
     clips: {
       idle: { row: 0, ms: [1000], loop: true },
       drive: { row: 1, ms: [95, 95, 95, 95, 95, 95], loop: true },
-      fire: { row: 2, ms: [40, 70, 100, 130], muzzles: [[390, -161]], effectScale: 3 },
+      attack: { row: 2, ms: [40, 70, 100, 130], muzzles: [[390, -161]], effectScale: 3 },
     },
   },
   commander: {

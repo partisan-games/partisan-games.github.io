@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { createPageElements } from './helpers/dom.js'
 import { icons } from '/core/io/icons.js'
 
-let continueWithMission, missions, layout, raids, plane, airspeed, FranjoKluzScene, Flak, Rifleman, Sentry, Gunner
+let continueWithMission, missions, layout, raids, plane, airspeed, FranjoKluzScene, Flak, sideSoldiers, Sentry, Gunner
 
 /** Pixels a metre in the scene. */
 const P = 30.8
@@ -12,7 +12,7 @@ before(async() => {
   createPageElements()
   ;({ plane, airspeed } = await import('/core/gameplay/bodies/aircraft/Potez.js'))
   ;({ default: Flak } = await import('/core/gameplay/bodies/artillery/Flak.js'))
-  ;({ default: Rifleman } = await import('/core/gameplay/bodies/soldiers/Rifleman.js'))
+  ;({ sideSoldiers } = await import('/core/gameplay/bodies/soldiers/SideSoldier.js'))
   ;({ default: Sentry } = await import('/core/gameplay/controllers/Sentry.js'))
   ;({ default: Gunner } = await import('/core/gameplay/controllers/Gunner.js'))
   ;({ missions } = await import('/scenes/franjo-kluz/missions.js'))
@@ -275,7 +275,7 @@ test('the corner shows the plane health, then rounds left above bombs left', t =
 
 test('soldiers face the plane, which comes from the left, and vehicles drawn that way stay as they are', t => {
   const scene = createScene(t)
-  for (const { body, view } of scene.enemies.filter(({ body }) => body instanceof Rifleman)) {
+  for (const { body, view } of scene.enemies.filter(({ body }) => body.kind === sideSoldiers.rifleman)) {
     assert.equal(body.forward, -1)
     assert.equal(view.flipY, -1)
     assert.equal(view.art.src, 'game-ready/vojnici/nemacki-strelac-sprites.webp')
@@ -390,10 +390,10 @@ test('in NDH markings the plane fools the enemy until half way, then all of it o
   const scene = createScene(t)
   const { player, aerodrom } = scene
   const gun = scene.enemies.map(({ body }) => body).find(body => body instanceof Flak)
-  const soldier = scene.enemies.map(({ body }) => body).find(body => body instanceof Rifleman)
+  const soldier = scene.enemies.map(({ body }) => body).find(body => body.kind === sideSoldiers.rifleman)
   const shooters = [gun, soldier]
   const fires = () => {
-    for (const shooter of shooters) shooter.reload.start(0)
+    for (const reload of [gun.reload, soldier.weapon.reload]) reload.start(0)
     // the view keeps the plane in it
     const over = body => {
       Object.assign(player, { x: body.x, y: 14 })
@@ -431,7 +431,7 @@ test('before the siren an attack alerts only the enemies in view, and those who 
   const scene = createScene(t)
   const bodies = scene.enemies.map(({ body }) => body)
   for (const body of bodies) body.x = -5000 // out of the way
-  const [near, beside, ahead, later] = bodies.filter(body => body instanceof Rifleman)
+  const [near, beside, ahead, later] = bodies.filter(body => body.kind === sideSoldiers.rifleman)
   scene.cameraX = 900
   near.x = 1000 / P
   beside.x = 1200 / P
@@ -456,7 +456,7 @@ test('before the siren an attack alerts only the enemies in view, and those who 
 
 test('every soldier keeps watch as a sentry until he is alerted, when a gunner takes over', t => {
   const scene = createScene(t)
-  const soldiers = scene.enemies.map(({ body }) => body).filter(body => body instanceof Rifleman)
+  const soldiers = scene.enemies.map(({ body }) => body).filter(body => body.kind === sideSoldiers.rifleman)
   const watched = scene.controllers.filter(controller => controller instanceof Sentry).map(controller => controller.body)
   assert.deepEqual(watched, soldiers)
   scene.openFire([soldiers[0]])

@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import MachineGunner, { machineGun } from '/core/gameplay/bodies/soldiers/MachineGunner.js'
-import Grenadier, { grenadier } from '/core/gameplay/bodies/soldiers/Grenadier.js'
+import SideSoldier, { sideSoldiers, grenadeThrow } from '/core/gameplay/bodies/soldiers/SideSoldier.js'
 import Grenade, { grenade } from '/core/gameplay/bodies/projectiles/Grenade.js'
 import GameClock from '/core/runtime/GameClock.js'
 import GrenadierKeys from '/core/gameplay/controllers/GrenadierKeys.js'
@@ -14,9 +14,24 @@ const live = (clock, bodies, seconds, fps = 30) => {
   }
 }
 
+/** A grenadier on the keys of Krupanj, which `input` presses; `play` runs him and his keys as a world does. */
+const onKeys = body => {
+  const input = {}
+  const keys = new GrenadierKeys(body, { input })
+  const play = (clock, seconds, fps = 30) => {
+    for (let i = 0; i < seconds * fps; i++) {
+      clock.advance(1 / fps)
+      keys.handleInput(1 / fps)
+      body.update(1 / fps)
+      keys.update(1 / fps)
+    }
+  }
+  return { input, keys, play }
+}
+
 test('a machine gunner turns his gun where he aims and fires bursts of five after his wait, which kill', () => {
   const clock = new GameClock()
-  const target = new Grenadier({ x: 2.5, z: 12.5 })
+  const target = new SideSoldier({ kind: sideSoldiers.grenadier, x: 2.5, z: 12.5 })
   const gunner = new MachineGunner({ x: 12.5, z: 12.5, clock, targets: [target] })
   assert.deepEqual(gunner.states, ['idle', 'attack', 'dead'])
   gunner.aimAt(target)
@@ -31,58 +46,65 @@ test('a machine gunner turns his gun where he aims and fires bursts of five afte
   assert.equal(gunner.shotsFired, machineGun.burst, 'then rests')
 })
 
-test('a grenadier walks where he is pushed, as far at 30 as at 60 frames a second, and stops when let go', () => {
+test('the keys of Krupanj push a grenadier, as far at 30 as at 60 frames a second, and he glides to a stop when let go', () => {
   const at = fps => {
     const clock = new GameClock()
-    const body = new Grenadier({ x: 0, z: 0 })
-    for (let i = 0; i < fps / 2; i++) {
-      body.steer(1, 0, 1 / fps)
-      live(clock, [body], 1 / fps, fps)
-    }
-    return body
+    const body = new SideSoldier({ kind: sideSoldiers.grenadier, x: 0, z: 0 })
+    const { input, play } = onKeys(body)
+    input.right = true
+    play(clock, .5, fps)
+    input.right = false
+    return { body, clock, play }
   }
-  const [x30, x60] = [at(30).x, at(60).x]
+  const [x30, x60] = [at(30).body.x, at(60).body.x]
   assert.ok(Math.abs(x30 - x60) < x60 * .15, `${x30} and ${x60}`)
-  const clock = new GameClock()
-  const body = at(30)
-  live(clock, [body], 2)
-  assert.ok(body.speed < .1)
-  body.setState('dead')
-  const { vx } = body
-  body.steer(1, 0, 1)
-  assert.equal(body.vx, vx, 'the dead do not walk')
+  const { body, clock, play } = at(30)
+  play(clock, 2)
+  assert.equal(Math.hypot(body.vx, body.vz), 0)
+  assert.equal(body.state, 'idle')
+  const dead = new SideSoldier({ kind: sideSoldiers.grenadier, x: 0, z: 0 })
+  const keys = onKeys(dead)
+  dead.setState('dead')
+  keys.input.right = true
+  keys.play(clock, 1)
+  assert.equal(dead.x, 0, 'the dead do not walk')
 })
 
 test('a grenadier throws his grenade the way he last walked, 5 m from him, where it bursts once', () => {
   const clock = new GameClock()
   const bursts = []
-  const body = new Grenadier({ x: 50, z: 50, onBurst: point => bursts.push(point) })
-  body.steer(1, 0, .1)
-  live(clock, [body], 1)
-  assert.equal(body.facing, 1)
+  const body = new SideSoldier({ kind: sideSoldiers.grenadier, x: 50, z: 50, yaw: Math.PI, onBurst: point => bursts.push(point) })
+  const { input, play } = onKeys(body)
+  input.right = true
+  play(clock, .1)
+  input.right = false
+  play(clock, 1)
+  assert.equal(body.forward, 1)
   const { x } = body
   assert.equal(body.shoot(), true)
   assert.equal(body.shoot(), false, 'not while he throws')
-  body.steer(-1, 0, .1)
-  assert.equal(body.facing, 1, 'he stands while he throws')
-  live(clock, [body], grenadier.throw.release - .05)
+  input.left = true
+  play(clock, 1 / 30)
+  input.left = false
+  assert.equal(body.forward, 1, 'he stands while he throws')
+  live(clock, [body], grenadeThrow.release - .05 - 1 / 30)
   assert.equal(body.grenade.active, false, 'still in his hand')
   live(clock, [body], 2)
   assert.equal(bursts.length, 1)
-  assert.ok(Math.abs(bursts[0].x - (x + grenadier.throw.ahead)) < 1e-9, '5 m from where he stands')
+  assert.ok(Math.abs(bursts[0].x - (x + grenadeThrow.ahead)) < 1e-9, '5 m from where he stands')
   assert.equal(bursts[0].y, 0, 'on the ground')
-  assert.ok(Math.abs(bursts[0].z - (50 + grenadier.throw.feet)) < 1e-9, 'level with his boots, not below them')
+  assert.ok(Math.abs(bursts[0].z - (50 + grenadeThrow.feet)) < 1e-9, 'level with his boots, not below them')
   assert.equal(body.state, 'idle')
 })
 
 test('the longer the player holds the throw key, the farther the grenade flies, from short to his strongest', () => {
   const clock = new GameClock()
   const bursts = []
-  const body = new Grenadier({ x: 0, z: 0, onBurst: point => bursts.push(point.x) })
-  body.facing = 1
+  const body = new SideSoldier({ kind: sideSoldiers.grenadier, x: 0, z: 0, onBurst: point => bursts.push(point.x) })
+  body.face(1)
   const input = { attack: false }
   const keys = new GrenadierKeys(body, { input })
-  const { short, ahead, charge } = grenadier.throw
+  const { short, ahead, charge } = grenadeThrow
   // held a `share` of the full charge, in steps that add up to it exactly
   const hold = share => {
     input.attack = true
@@ -102,8 +124,8 @@ test('the longer the player holds the throw key, the farther the grenade flies, 
 test('a grenadier throws only the grenades he has, and not at all once he falls before letting go', () => {
   const clock = new GameClock()
   const bursts = []
-  const body = new Grenadier({ x: 0, z: 0, grenades: 2, onBurst: point => bursts.push(point) })
-  body.facing = 1
+  const body = new SideSoldier({ kind: sideSoldiers.grenadier, x: 0, z: 0, grenades: 2, onBurst: point => bursts.push(point) })
+  body.face(1)
   assert.deepEqual(body.states, ['idle', 'move', 'attack', 'dead'])
   body.shoot(0)
   assert.equal(body.state, 'attack')
@@ -117,9 +139,9 @@ test('a grenadier throws only the grenades he has, and not at all once he falls 
   live(clock, [body], 2)
   assert.equal(bursts.length, 2, 'a story button cannot make him throw one he has not got')
 
-  const fallen = new Grenadier({ onBurst: point => bursts.push(point) })
+  const fallen = new SideSoldier({ kind: sideSoldiers.grenadier, onBurst: point => bursts.push(point) })
   fallen.shoot()
-  live(clock, [fallen], grenadier.throw.release / 2)
+  live(clock, [fallen], grenadeThrow.release / 2)
   fallen.setState('dead')
   live(clock, [fallen], 2)
   assert.equal(fallen.grenade.active, false)
@@ -127,19 +149,21 @@ test('a grenadier throws only the grenades he has, and not at all once he falls 
   assert.equal(bursts.length, 2)
 })
 
-test('a grenadier walks while steered and stops when the keys let go; set walking with no keys, he walks on', () => {
+test('a grenadier walks while the keys hold and stops when they let go; set walking with no keys, he walks as any soldier', () => {
   const clock = new GameClock()
-  const body = new Grenadier()
-  body.steer(1, 0, 1 / 30)
-  live(clock, [body], 1 / 30)
+  const body = new SideSoldier({ kind: sideSoldiers.grenadier })
+  const { input, play } = onKeys(body)
+  input.right = true
+  play(clock, 1 / 30)
   assert.equal(body.state, 'move')
-  live(clock, [body], 1 / 30)
+  input.right = false
+  play(clock, 1 / 30)
   assert.equal(body.state, 'idle')
-  const walker = new Grenadier()
+  const walker = new SideSoldier({ kind: sideSoldiers.grenadier, yaw: Math.PI })
   walker.setState('move')
   live(clock, [walker], 1)
   assert.equal(walker.state, 'move')
-  assert.ok(walker.x < -1, 'on the way he faces')
+  assert.ok(Math.abs(walker.x + sideSoldiers.grenadier.speed) < 1e-6, 'on the way he faces, at his pace')
 })
 
 test('a grenade falls as its world pulls, bounces back off a wall and along the ground, and bursts once, when its fuse burns down', t => {

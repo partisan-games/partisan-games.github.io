@@ -12,8 +12,8 @@ export const coveredMachineGunner = {
   targetPixels: { idle: 200, attack: 215 },
   clips: {
     idle: { row: 0, frameColumns: [0, 1, 0, 1], ms: [700, 700, 700, 700], loop: true },
-    'walk-left': { row: 1, ms: [170, 170, 170, 170], loop: true },
-    'walk-right': { row: 2, ms: [170, 170, 170, 170], loop: true },
+    'walkLeft': { row: 1, ms: [170, 170, 170, 170], loop: true },
+    'walkRight': { row: 2, ms: [170, 170, 170, 170], loop: true },
     attack: { row: 3, ms: [50, 50, 50, 50], loop: true },
     hit: { row: 4, ms: [70, 90, 100, 100] },
     dead: { row: 5, ms: [120, 160, 180, 340] },
@@ -32,8 +32,8 @@ export const submachineGunner = {
   attackMuzzles: [[128, 70], [128, 62], [128, 57], [128, 73]],
   clips: {
     idle: { row: 0, frameColumns: [0, 1, 3, 1], ms: [700, 700, 700, 700], loop: true },
-    'walk-left': { row: 1, ms: [170, 170, 170, 170], loop: true },
-    'walk-right': { row: 2, ms: [170, 170, 170, 170], loop: true },
+    'walkLeft': { row: 1, ms: [170, 170, 170, 170], loop: true },
+    'walkRight': { row: 2, ms: [170, 170, 170, 170], loop: true },
     attack: { row: 3, ms: [50, 50, 50, 50], loop: true },
     hit: { row: 4, ms: [70, 90, 100, 100] },
     dead: { row: 5, ms: [120, 160, 180, 340] },
@@ -70,7 +70,7 @@ export default {
         ],
         'loop': true
       },
-      'walk-left': {
+      'walkLeft': {
         'row': 1,
         'ms': [
           180,
@@ -80,7 +80,7 @@ export default {
         ],
         'loop': true
       },
-      'walk-right': {
+      'walkRight': {
         'row': 2,
         'ms': [
           180,
@@ -144,7 +144,7 @@ export default {
         ],
         'loop': true
       },
-      'walk-left': {
+      'walkLeft': {
         'row': 1,
         'ms': [
           180,
@@ -154,7 +154,7 @@ export default {
         ],
         'loop': true
       },
-      'walk-right': {
+      'walkRight': {
         'row': 2,
         'ms': [
           180,

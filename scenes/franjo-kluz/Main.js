@@ -16,7 +16,7 @@ import Potez, { plane } from '/core/gameplay/bodies/aircraft/Potez.js'
 import DiveBomber from '/core/gameplay/bodies/aircraft/DiveBomber.js'
 import LevelBomber from '/core/gameplay/bodies/aircraft/LevelBomber.js'
 import Scout from '/core/gameplay/bodies/aircraft/Scout.js'
-import Rifleman, { riflemanKinds } from '/core/gameplay/bodies/soldiers/Rifleman.js'
+import SideSoldier, { sideSoldiers } from '/core/gameplay/bodies/soldiers/SideSoldier.js'
 import Vehicle, { vehicleKinds } from '/core/gameplay/bodies/vehicles/Vehicle.js'
 import Flak, { flak } from '/core/gameplay/bodies/artillery/Flak.js'
 import Sentry from '/core/gameplay/controllers/Sentry.js'
@@ -172,7 +172,7 @@ export default class FranjoKluzScene extends Scene2D {
     /** Those who know the plane is hostile; their gunners fire at it, and the soldiers among them keep watch no more. */
     this.alerted = new Set()
     // calm soldiers keep watch: they stand and walk their patrol in turn until they fire
-    this.controllers.push(...this.enemies.filter(({ body }) => body instanceof Rifleman).map(({ body }) => new Sentry(body)))
+    this.controllers.push(...this.enemies.filter(({ body }) => body.kind === sideSoldiers.rifleman).map(({ body }) => new Sentry(body)))
     this.followPlane(0)
 
     this.scenery = [
@@ -222,8 +222,8 @@ export default class FranjoKluzScene extends Scene2D {
     if (kind in gunCarrierKinds)
       return makeGunCarrier(kind, { ...place, y: gunCarrierKinds[kind].size.height / 2, yaw: Math.PI, view: this.screenView }, this.views)
     const { art, attack, facing = 1 } = groundUnitLooks[kind]
-    if (riflemanKinds[kind]) {
-      const body = new Rifleman({ ...place, kind: riflemanKinds[kind], y: riflemanKinds[kind].size.height / 2, yaw: Math.PI,
+    if (kind === 'soldier') {
+      const body = new SideSoldier({ ...place, kind: sideSoldiers.rifleman, y: sideSoldiers.rifleman.size.height / 2, yaw: Math.PI,
         view: this.screenView })
       return { body, view: new RiflemanSprite(body, { art, ...this.views }) }
     }
