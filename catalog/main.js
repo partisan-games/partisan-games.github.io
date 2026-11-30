@@ -194,12 +194,25 @@ function aim(block, shot) {
   block.aimAt({ x: block.x + block.forward * x, y: block.y + y, z: (block.z ?? 0) + z })
 }
 
+/** Copies the path in `line` and says so for a moment beside it; the note leaves when its fading ends. */
+async function copyPath(line) {
+  line.querySelector('.catalog-copied')?.remove()
+  await navigator.clipboard.writeText(line.textContent)
+  const note = document.createElement('span')
+  note.className = 'catalog-copied'
+  note.textContent = 'Kopirano'
+  note.addEventListener('animationend', () => note.remove())
+  line.append(note)
+}
+
 // toggle does not bubble
 panel.addEventListener('toggle', event => {
   if (event.target.matches('.catalog-info')) infoOpen = event.target.open
 }, true)
 
 panel.addEventListener('click', event => {
+  const file = event.target.closest('.catalog-file')
+  if (file) return copyPath(file)
   const button = event.target.closest('button')
   if (!button || !shown) return
   if ('again' in button.dataset) {

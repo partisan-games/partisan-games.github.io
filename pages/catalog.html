@@ -47,7 +47,8 @@
     .catalog-list a[aria-current="true"] { background: #6a5d2c; color: white; }
     .catalog-health { display: block; margin-top: 8px; }
     .catalog-health progress { display: block; box-sizing: border-box; width: 100%; min-width: 0; }
-    .catalog-panel .catalog-info { min-width: 0; margin-top: 12px; padding: 8px; border: 1px solid #666; }
+    .catalog-panel .catalog-info { min-width: 0; margin-top: 12px; }
+    details.catalog-info { padding: 8px; border: 1px solid #666; }
     .catalog-info summary { color: #bbb; cursor: pointer; }
     .catalog-info summary:focus-visible { outline: 2px solid #e4c86c; outline-offset: 3px; }
     .catalog-info[open] summary { margin-bottom: 8px; }
@@ -57,6 +58,8 @@
     .catalog-stats dd { margin: 2px 0 0; overflow-wrap: normal; word-break: normal; }
     /* the address of the shown actor's file is one long word, broken anywhere so it fits the panel */
     .catalog-panel .catalog-file { margin: -4px 0 12px; font-size: 12px; overflow-wrap: anywhere; }
+    .catalog-copied { margin-left: 6px; color: #e4c86c; animation: catalog-fade 1.5s forwards; }
+    @keyframes catalog-fade { 70% { opacity: 1; } 100% { opacity: 0; } }
     .catalog-panel fieldset { margin: 0 0 12px; padding: 8px; border: 1px solid #666; }
     .catalog-panel legend { padding: 0 4px; color: #bbb; }
     .catalog-panel button {
