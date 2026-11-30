@@ -24,6 +24,8 @@ Za pešadiju koja napada utvrđene položaje postoji zajednički [Assault](../co
 
 ## Gradivni blokovi
 
+Naslovna animacija je režija postojećih aktera, kao nivo igre: raspored, kamera, zaklon i trenuci radnji ostaju u sceni. Ne praviti zasebne kopije hoda, bacanja, leta bombe, uništenja ili požara za promo. [Scena](../scenes/bitka/BattleScene.js) koristi `World`, `SideSoldier` i `SideSoldierSprite`, a [isti tenk](../core/actor/createAdvanceActor.js) koristi i katalog; šumarak je postojeći `game-ready` predmet. Zajednički efekti crtaju na platnu igre, koje preview koristi samo dok nijedna igra nije otvorena, pa gotov kadar prenosi na svoje platno.
+
 Akter čine telo, prikaz i upravljač koje sastavlja scena:
 
 - **Telo** poseduje položaj, stanje, zdravlje, oružje i sudare. Zna šta ume; ne bira ulogu u nivou. Zavisnosti dobija kroz opcije, bez globalne scene, ulaza ili slike.

@@ -2,7 +2,6 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createPageElements } from './helpers/dom.js'
 import art from '/core/actor/advanceArt.js'
-import { duration, soldierAt, soldiers } from '/scenes/bitka/Battle.js'
 
 /** A catalogue stage at 40 px a metre with its stand-in, keeping the soldier and the view a story puts on it. */
 async function sideStage() {
@@ -29,53 +28,6 @@ async function staged(id, way = 1, combatView = 'side') {
   }
   return { body, view, frame }
 }
-
-test('the scene selects every intended infantry pose and the right fire clip after kneeling', () => {
-  const seen = Object.fromEntries(['gunner', 'rifleman', 'backpack', 'officer'].map(kind => [kind, new Set()]))
-  for (let frame = 0; frame / 120 < duration; frame++) for (const soldier of soldiers) {
-    const unit = soldierAt(soldier, frame / 120)
-    seen[unit.kind].add(unit.pose)
-    assert.ok(art[unit.kind].clips[unit.pose])
-    assert.ok(unit.poseTime >= 0)
-    if (unit.shotAge < .42) assert.ok(art[unit.kind].clips[unit.shot].muzzles.length)
-  }
-  assert.deepEqual([...seen.officer].sort(), ['walk', 'work'])
-  assert.deepEqual([...seen.backpack].sort(), ['attack', 'walk'])
-  assert.deepEqual([...seen.gunner].sort(), ['attack', 'walk'])
-  assert.deepEqual([...seen.rifleman].sort(), ['aimWalk', 'attack', 'crouchAttack', 'crouchWalk', 'kneel', 'walk'])
-})
-
-test('the rifleman raises his rifle before firing without resetting the marching phase', () => {
-  const rifleman = soldiers.find(soldier => soldier.kind === 'rifleman')
-  const march = soldierAt(rifleman, rifleman.phase - .11)
-  const raising = soldierAt(rifleman, rifleman.phase - .09)
-  const fire = soldierAt(rifleman, rifleman.phase + .01)
-  assert.equal(march.pose, 'walk')
-  assert.equal(raising.pose, 'aimWalk')
-  assert.ok(raising.poseTime > march.poseTime)
-  assert.equal(fire.pose, 'attack')
-})
-
-test('the advancing rifleman plants his feet to kneel and shoot, then advances with the crouch walk', () => {
-  const soldier = soldiers.find(soldier => soldier.crouchAt !== undefined)
-  const kneel = [soldierAt(soldier, soldier.crouchAt + .01), soldierAt(soldier, soldier.crouchAt + .15)]
-  assert.ok(kneel.every(pose => pose.pose === 'kneel' && pose.shotAge === Infinity))
-  assert.ok(Math.abs(kneel[0].x - kneel[1].x) < 1e-8, 'knees do not slide during the transition')
-  const walk = [soldierAt(soldier, 6.45), soldierAt(soldier, 6.55)]
-  assert.ok(walk.every(pose => pose.pose === 'crouchWalk'))
-  assert.ok(Math.abs(walk[1].x - walk[0].x - soldier.speed * .5 * .1) < 1e-8)
-  assert.ok(walk[1].poseTime > walk[0].poseTime, 'stepping follows actual distance')
-  const shotAt = soldier.phase + Math.ceil((soldier.crouchAt + .175 - soldier.phase) / soldier.interval) * soldier.interval
-  const fire = [soldierAt(soldier, shotAt + .02), soldierAt(soldier, shotAt + .10)]
-  assert.ok(fire.every(pose => pose.pose === 'crouchAttack'))
-  assert.ok(Math.abs(fire[0].x - fire[1].x) < 1e-8, 'the firing pose stays planted')
-  assert.ok(Math.abs(fire[0].x - fire[0].shotX) < 1e-8, 'the muzzle stays with the stationary shooter')
-  const standingShot = [soldierAt(soldier, soldier.phase + .02), soldierAt(soldier, soldier.phase + .10)]
-  assert.ok(Math.abs(standingShot[0].x - standingShot[1].x) < 1e-8)
-  const still = soldierAt({ ...soldier, speed: 0 }, 6.5)
-  assert.equal(still.pose, 'crouch')
-  assert.equal(still.x, soldier.x)
-})
 
 test('the catalogue rifleman kneels, walks crouched at his crouching pace and aims from the crouch', async() => {
   for (const way of [1, -1]) {
@@ -353,19 +305,6 @@ test('the Panzer and T-34 catalogue use the same hull for burning and cold wreck
   }
 })
 
-test('a signaling NCO stays planted, never fires, and resumes his own marching phase', () => {
-  for (const soldier of soldiers.filter(unit => unit.kind === 'officer')) for (const at of soldier.signals) {
-    const start = soldierAt(soldier, at + .01), end = soldierAt(soldier, at + 1.39)
-    assert.equal(start.pose, 'work')
-    assert.equal(end.pose, 'work')
-    assert.equal(start.shotAge, Infinity)
-    assert.ok(Math.abs(start.x - end.x) < 1e-8)
-    const resumed = soldierAt(soldier, at + 1.5)
-    assert.equal(resumed.pose, 'walk')
-    assert.ok(resumed.x > end.x)
-  }
-})
-
 test('the new catalog actors walk and signal from their own atlases in both directions', async() => {
   for (const [id, kind, state, clip] of [['advance-strelac-ranac', 'backpack', 'move', 'walk'], ['advance-podoficir', 'officer', 'work', 'work']])
     for (const way of [1, -1]) {
@@ -392,6 +331,9 @@ test('the NCO shares his march between combat views and signals without gaining 
     assert.equal(view.sheetOf('walk').art.clips.walk, art.officer.clips.walk)
     assert.equal(selected.bounds[3] - selected.bounds[1], art.officer.standingPixels)
     assert.equal(selected.anchor.y, selected.bounds[3])
+    body.setState('move')
+    body.update(3)
+    view.update(3)
     body.setState('work')
     body.update(.8)
     view.update(.8)

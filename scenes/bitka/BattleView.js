@@ -1,9 +1,10 @@
 import imageReady from '/core/io/imageReady.js'
-import AdvanceSprite from '/core/actor/AdvanceSprite.js'
-import { cameraAt, soldierAt, soldiers, tankAt, tanks } from './Battle.js'
-import Meadow, { focalLength, height, horizon, width } from './Meadow.js'
+import { canvas2d, ctx } from '/core/io/canvas2d.js'
+import { cameraAt } from './Battle.js'
+import Meadow, { height, width } from './Meadow.js'
 import { promoAt } from './PromoTimeline.js'
 import drawPromoLogo from './PromoLogo.js'
+import BattleScene from './BattleScene.js'
 
 export default class BattleView {
   constructor(canvas) {
@@ -16,19 +17,17 @@ export default class BattleView {
   async init() {
     const grass = new Image()
     grass.src = '/assets/images/textures/terrain/grass.jpg'
-    this.sprites = Object.fromEntries([...new Set(soldiers.map(soldier => soldier.kind)), 'tank'].map(kind => [kind, new AdvanceSprite(kind)]))
-    const sheets = Object.values(this.sprites).flatMap(sprite => sprite.children)
-    await Promise.all([imageReady(grass), ...sheets.map(sheet => imageReady(sheet.image, sheet.imageLoaded)),
-      document.fonts?.load('28px "Press Start 2P"')])
-    this.meadow = new Meadow(this.frame, grass)
+    this.scene = new BattleScene()
+    await Promise.all([this.scene.init(), imageReady(grass), document.fonts?.load('28px "Press Start 2P"')])
+    this.meadow = new Meadow(ctx, grass)
   }
 
   render(elapsed) {
-    if (!this.meadow) return
+    if (!this.meadow || location.hash) return
 
     const { frame } = this
     const { width: canvasWidth, height: canvasHeight } = frame.canvas
-    const { battleTime, showBattle, logoOpacity, fade } = promoAt(elapsed)
+    const { battleTime, showBattle, sceneFade, logoOpacity, fade } = promoAt(elapsed)
     const scale = Math.min(canvasWidth / width, canvasHeight / height)
     if (scale <= 0) return
 
@@ -40,15 +39,16 @@ export default class BattleView {
     frame.rect(0, 0, width, height)
     frame.clip()
     frame.imageSmoothingEnabled = true
+    frame.fillStyle = '#0c1217'
+    frame.fillRect(0, 0, width, height)
     if (showBattle) {
-      // the battle seen mirrored, the attack going right to left; the logo over it reads as written
-      frame.save()
-      frame.translate(width, 0)
-      frame.scale(-1, 1)
       this.drawBattle(battleTime, scale)
-      frame.restore()
       frame.fillStyle = this.vignette
       frame.fillRect(0, 0, width, height)
+      if (sceneFade > 0) {
+        frame.fillStyle = `rgba(12, 18, 23, ${sceneFade})`
+        frame.fillRect(0, 0, width, height)
+      }
     }
     if (logoOpacity > 0) {
       frame.fillStyle = `rgba(12, 18, 23, ${logoOpacity})`
@@ -64,41 +64,20 @@ export default class BattleView {
     frame.restore()
   }
 
-  drawBattle(time, scale) {
+  drawBattle(time) {
+    this.scene.seek(time)
+    // Existing game effects draw on the game canvas; the preview only borrows it while no game is open.
+    const scale = Math.min(canvas2d.width / width, canvas2d.height / height)
+    ctx.save()
+    ctx.setTransform(1, 0, 0, 1, 0, 0)
+    ctx.clearRect(0, 0, canvas2d.width, canvas2d.height)
+    ctx.scale(scale, scale)
     const camera = cameraAt(time)
     this.meadow.draw(camera, scale)
     this.meadow.drawTufts(camera, time, 4.5, 28)
-    const units = [
-      ...soldiers.map(soldier => soldierAt(soldier, time)),
-      ...tanks.map(tank => tankAt(tank, time)),
-    ]
-    units.sort((a, b) => b.z - a.z)
-    for (const unit of units) this.drawActor(unit, camera)
+    this.scene.render()
     this.meadow.drawTufts(camera, time, .65, 4.5)
-  }
-
-  drawActor(unit, [cameraX, cameraY, cameraZ]) {
-    const distance = unit.z - cameraZ
-    if (distance <= .32) return
-
-    const scale = focalLength / distance
-    const sprite = this.sprites[unit.kind]
-    const w = sprite.worldWidth * scale
-    const anchorX = width / 2 + (unit.x - cameraX) * scale
-    const groundY = horizon + cameraY * scale
-    const { anchor, width: frameWidth } = sprite.sheet.art
-    const x = anchorX - w * anchor.x / frameWidth
-    if (x + w <= 0 || x >= width || groundY <= 0 || groundY - sprite.height * scale >= height) return
-
-    const radius = unit.kind === 'tank' ? w * .49 : scale * .36
-    this.frame.fillStyle = '#28302149'
-    this.frame.beginPath()
-    this.frame.ellipse(anchorX + radius * .28, groundY - 1, radius, radius * .20, 0, 0, 2 * Math.PI)
-    this.frame.fill()
-    sprite.draw(this.frame, { name: unit.pose, time: unit.poseTime, x: anchorX, y: groundY, scale,
-      crewTime: unit.crewTime, crewVisible: unit.crewVisible })
-    if (unit.shotAge < .42)
-      sprite.drawShot(this.frame, { name: unit.shot, age: unit.shotAge, x: width / 2 + (unit.shotX - cameraX) * scale,
-        y: groundY, scale })
+    ctx.restore()
+    this.frame.drawImage(canvas2d, 0, 0, width * scale, height * scale, 0, 0, width, height)
   }
 }

@@ -18,8 +18,6 @@
   height: 100%;
 }
 .battle-preview > canvas:not([hidden]) { display: block; }
-/* the still before the film, mirrored as the film is drawn */
-.battle-preview > img { transform: scaleX(-1); }
 .battle-preview > button {
   position: absolute;
   right: 12px;

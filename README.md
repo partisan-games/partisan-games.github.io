@@ -32,7 +32,6 @@ See [PLAN](docs/PLAN.md).
 - razrađivati postojeće nivoe redom
 - art: nemci/pesadijski-podoficir/bocno nema napad
 - FINALIZACIJA: final tač scena. proveriti validnost svih naslova i podnaslova na naslovnoj. sadržaj i cilj nekih igara se promenio. ažurirati sve snimke ekrana.
-- dodati partizanski otpor u uvodnu animaciju
 
 ## Credits
 
