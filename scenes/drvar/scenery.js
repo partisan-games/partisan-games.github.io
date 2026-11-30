@@ -6,7 +6,6 @@ import { groundAt } from './terrain.js'
 
 export const treeModels = [trees.oak.model, trees['burnt-oak'].model]
 export const openingPost = { x: .69, z: -.08, yaw: .22, pitch: .1 }
-export const morningHaze = 0xb7c4cc
 
 // The western walls frame the relief column. The gable is the first landmark from the eastern wall.
 const ruinSites = [

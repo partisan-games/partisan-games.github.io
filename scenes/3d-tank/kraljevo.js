@@ -1,6 +1,8 @@
 import * as THREE from 'three'
 import { hits } from '/core/gameplay/durability.js'
 import { loadModel } from '/core3d/loaders.js'
+import { groundPicture } from './valley.js'
+import { morning } from '/core3d/morning.js'
 import optimizeGeometry from '/core3d/assets/optimizeGeometry.js'
 import { loadedModel } from '/core3d/assets/models.js'
 import Milutin, { models as monumentModels } from '/core3d/actor/buildings/Milutin.js'
@@ -22,8 +24,10 @@ import { assets } from '/config.js'
  * monument to the Serbian warriors. The sources name the places, not their distances; these are chosen for play.
  */
 export const kraljevo = {
-  // how far anyone sees through the mist, and its colour, the deep blue sky's near the horizon (owner, 2026-11-30)
-  visibility: { metres: 150, color: 0x072556 },
+  // an early misty morning (owner, 2026-11-30): no one sees farther than the mist lets him, and the low sun stands
+  // `from` the tank, in metres, and on a computer casts the shadows of what lies within `shadows` metres of it
+  visibility: { metres: 150, color: morning.haze },
+  sun: { from: [-45, 22, 40], shadows: 40 },
   road: { width: 8, from: -90, to: 215 },
   // lindens strewn over the fields either side of the road, `aside` metres from its middle, from `from` to `to` along
   // it, and here and there a grove of `grove.trees` within `grove.radius`; each `height` times its model's (owner,
@@ -138,13 +142,19 @@ export const models = [...sandbagsModels, ...wireModels, townHouseModel(schoolKi
   ...fallenKinds.map(kind => trees[kind].model), ...['truck', 'army-truck', 'barrel', 'ammunition-box'].map(kind => warDebris[kind].model), ...barricadeModels, ...churchModels]
 
 const facades = Object.keys(facadeKinds)
-const earth = 0x8a7350
+/**
+ * The pictures of the ground the fighting goes over: the beaten earth of the road and the stone paving of the street
+ * and the square, each tinted by `color` and repeating every `metres`.
+ */
+const ground = {
+  road: { file: 'terrain/dirt.jpg', color: 0xc9b48e, metres: 4 },
+  paving: { file: 'walls/stonetiles.jpg', color: 0xd8d4c8, metres: 2 },
+}
 /**
  * Each barricade is three stretches of sandbags across the road, each light enough, at `mass` kilograms, for the tank
  * to push aside, as it pushed the crates before them.
  */
 const barricade = { across: [-1, 0, 1], mass: 110 }
-const cobbles = 0x8c8a84
 
 /**
  * Builds the way in on `physics`; solid things are fixed, the sandbags of the barricades loose, for the tank to push.
@@ -176,17 +186,23 @@ export async function buildKraljevo(physics) {
     return body
   }
 
-  // each surface a little above the one it lies on, so that the two do not flicker where they overlap
-  const flat = (geometry, color, x, z, y) => {
-    const mesh = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ color }))
+  // each surface a little above the one it lies on, so that the two do not flicker where they overlap; its picture
+  // `look` repeats every `look.metres` along both sides of its `size`
+  const flat = (geometry, { file, color, metres }, size, x, z, y) => {
+    const map = groundPicture(file)
+    map.repeat.set(size.x / metres, size.z / metres)
+    const mesh = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ map, color }))
     mesh.rotation.x = -Math.PI / 2
     mesh.position.set(x, y, z)
     mesh.receiveShadow = true
     scene.add(mesh)
   }
-  flat(new THREE.PlaneGeometry(road.width, road.to - road.from), earth, 0, (road.from + road.to) / 2, .02)
-  flat(new THREE.PlaneGeometry(street.half * 2, square.z - street.from + street.length), cobbles, 0, (street.from + square.z) / 2, .03)
-  flat(new THREE.CircleGeometry(square.radius, 32), cobbles, 0, square.z, .035)
+  const roadSize = { x: road.width, z: road.to - road.from }
+  flat(new THREE.PlaneGeometry(roadSize.x, roadSize.z), ground.road, roadSize, 0, (road.from + road.to) / 2, .02)
+  const streetSize = { x: street.half * 2, z: square.z - street.from + street.length }
+  flat(new THREE.PlaneGeometry(streetSize.x, streetSize.z), ground.paving, streetSize, 0, (street.from + square.z) / 2, .03)
+  const squareSize = square.radius * 2
+  flat(new THREE.CircleGeometry(square.radius, 32), ground.paving, { x: squareSize, z: squareSize }, 0, square.z, .035)
   spot(solid(new Milutin().mesh, { x: 10, y: 1.5, z: 10 }, { x: 0, z: square.z }), 5)
 
   const { randFloat } = THREE.MathUtils

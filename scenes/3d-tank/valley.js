@@ -60,12 +60,59 @@ export function hillHeight(x, z) {
   return Math.max(ring, hill)
 }
 
-function material(file, color, repeat) {
+/** A picture of the ground, smooth and sharp also far off and at a slant, as the eye sees the ground from a tank. */
+export function groundPicture(file, repeat = 1) {
   const map = createTexture({ file, repeat })
   map.colorSpace = THREE.SRGBColorSpace
+  map.magFilter = THREE.LinearFilter
+  map.anisotropy = 8
+  return map
+}
+
+function material(file, color, repeat) {
+  const map = groundPicture(file, repeat)
   const made = new THREE.MeshLambertMaterial({ map, color })
   // the toon outline would draw every ridge of the hills as a line
   made.userData.outlineParameters = { visible: false }
+  return made
+}
+
+/**
+ * How much of the meadow at `x`, `z` is, for `kind` 0, grass dried by the autumn and, for `kind` 1, bare earth: 0 to 1,
+ * in large uneven patches, so the field is not the same all over.
+ */
+function patches(x, z, kind) {
+  const [a, b, c] = [[.071, .023, .089], [.053, .061, .043]][kind]
+  const wave = Math.sin(x * a + z * b + kind * 2.3) + Math.sin(z * c - x * .037 + 1.7 + kind) + .6 * Math.sin((x - z * kind) * .19)
+  return THREE.MathUtils.clamp((wave - (kind ? .9 : .4)) / 1.2, 0, 1)
+}
+
+/**
+ * The meadow: its grass passes into dry grass and bare earth as the `cover` of each vertex says, in one draw; the edge
+ * of a patch follows the light and dark of the grass instead of a smooth line.
+ */
+function meadowMaterial() {
+  const made = material('terrain/meadow.jpg', 0xd6d8c4, 1)
+  const dry = groundPicture('terrain/suva-trava.jpg'), earth = groundPicture('terrain/dirt.jpg')
+  made.onBeforeCompile = shader => {
+    Object.assign(shader.uniforms, { dryMap: { value: dry }, earthMap: { value: earth } })
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nattribute vec2 cover;\nvarying vec2 vCover;')
+      .replace('#include <uv_vertex>', '#include <uv_vertex>\nvCover = cover;')
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\nuniform sampler2D dryMap;\nuniform sampler2D earthMap;\nvarying vec2 vCover;')
+      .replace('#include <map_fragment>', `
+        vec4 grass = texture2D(map, vMapUv);
+        float blades = dot(grass.rgb, vec3(.6)) - .25;
+        float dried = smoothstep(.3, .7, vCover.x + blades);
+        float bare = smoothstep(.3, .7, vCover.y + blades);
+        vec4 ground = mix(grass, texture2D(dryMap, vMapUv * .7) * vec4(1., .95, .8, 1.), dried);
+        diffuseColor *= mix(ground, texture2D(earthMap, vMapUv * 1.6) * vec4(.85, .78, .66, 1.), bare);`)
+  }
+  made.addEventListener('dispose', () => {
+    dry.dispose()
+    earth.dispose()
+  })
   return made
 }
 
@@ -84,13 +131,16 @@ export function buildValleyFloor(physics) {
     }
   geometry.computeVertexNormals()
   const { normal } = geometry.attributes
-  const colors = []
+  const colors = [], cover = []
   for (let i = 0; i < position.count; i++) {
     const shade = .91 + .23 * normal.getX(i) - .19 * normal.getZ(i)
     colors.push(shade, shade, shade)
+    const x = position.getX(i), z = position.getZ(i)
+    cover.push(patches(x, z, 0), patches(x, z, 1))
   }
   geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3))
-  const ground = new THREE.Mesh(geometry, material('terrain/grass.jpg', 0x91a06e, 1))
+  geometry.setAttribute('cover', new THREE.Float32BufferAttribute(cover, 2))
+  const ground = new THREE.Mesh(geometry, meadowMaterial())
   ground.material.vertexColors = true
   ground.receiveShadow = true
 

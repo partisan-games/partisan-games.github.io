@@ -1,7 +1,9 @@
 import Scene3D from '/core/Scene3D.js'
-import { skyGradients } from '/core/constants.js'
 import PhysicsWorld from '/core3d/physics/PhysicsWorld.js'
-import { hemLight } from '/core3d/light.js'
+import { dirLight, hemLight } from '/core3d/light.js'
+import { morning } from '/core3d/morning.js'
+import { isTouchScreen } from '/config.js'
+import { Object3D } from 'three'
 import limitVisibility from '/core3d/visibility.js'
 import TrackMarks from '/core3d/physics/TrackMarks.js'
 import Tank, { models as tankModels } from '/core3d/physics/Tank.js'
@@ -70,13 +72,20 @@ export default class Tank3DScene extends Scene3D {
       controlKeys: { ...baseControls, Space: 'hold to charge, release to fire' },
       reportText: text.report,
       intro: text.intro,
-      canvasBackground: skyGradients.deepBlue,
+      canvasBackground: morning.sky,
     })
   }
 
   async init() {
     await requestModels([...tankModels, ...modelsOf(characters), ...kraljevoModels, ...valleyModels, grenadeModels.stick])
-    hemLight({ intensity: Math.PI * 1.25, scene: this.scene })
+    hemLight({ ...morning.hemisphere, scene: this.scene })
+    // the sun follows the tank, so its shadows fall round it; a phone draws none (owner, 2026-11-30)
+    this.sun = dirLight({ scene: this.scene, target: new Object3D(), ...morning.sun, area: kraljevo.sun.shadows, mapSize: 2048 })
+    this.sun.castShadow = !isTouchScreen
+    this.sun.shadow.normalBias = .035
+    this.sun.shadow.camera.far = 150
+    this.sun.shadow.camera.updateProjectionMatrix()
+    this.scene.add(this.sun.target)
     // a misty October day: no one sees, and so no one fires, farther than the fog lets him (owner, 2026-11-30)
     const sees = limitVisibility({ scene: this.scene, camera: this.camera, ...kraljevo.visibility })
 
@@ -189,8 +198,11 @@ export default class Tank3DScene extends Scene3D {
     this.smoke?.update(dt, t)
     this.fire?.update(dt, t)
 
-    // a soldier the tank drives over dies
     const { x, z } = this.player.mesh.position
+    const [aside, above, along] = kraljevo.sun.from
+    this.sun.target.position.set(x, 0, z)
+    this.sun.position.set(x + aside, above, z + along)
+    // a soldier the tank drives over dies
     this.enemies.forEach(enemy => {
       if (Math.hypot(enemy.x - x, enemy.z - z) < 1.5) enemy.takeHit(enemy.health.current)
     })

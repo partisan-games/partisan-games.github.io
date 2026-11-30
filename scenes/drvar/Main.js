@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import config from '/config.js'
 import Scene3D from '/core/Scene3D.js'
 import { hemLight, dirLight } from '/core3d/light.js'
+import { morning } from '/core3d/morning.js'
 import { fpsControls } from '/ui/Controls.js'
 import { currentStyleClasses } from '/ui/styles.js'
 import Input from '/core/io/Input.js'
@@ -20,7 +21,7 @@ import buildTown, { roads } from './town.js'
 import { createCave, createTerrain, createUnac, craterPlots, craters, groundAt, riverBanks } from './terrain.js'
 import { formationFor, reliefAt, waves, wind } from './assault.js'
 import placeWarTraces, { models as warTraceModels } from './warTraces.js'
-import { morningHaze, openingPost, placeRuins, placeTrees, ridgeTrees, treeModels } from './scenery.js'
+import { openingPost, placeRuins, placeTrees, ridgeTrees, treeModels } from './scenery.js'
 import Streets from './Streets.js'
 import ReliefColumn, { columnDepth } from './ReliefColumn.js'
 import WeaponView from './WeaponView.js'
@@ -136,14 +137,14 @@ export default class DrvarScene extends Scene3D {
     // a newer start ended this scene while its pictures loaded: they are its alone, so it frees them
     if (!this.session.active) return textures.forEach(texture => texture.dispose())
     this.textures = textures
-    this.backgroundColor = morningHaze
-    this.scene.fog = new THREE.Fog(morningHaze, 62, 315)
-    hemLight({ intensity: 1.07, skyColor: 0xd2e0ef, groundColor: 0x77715f, scene: this.scene })
+    this.backgroundColor = morning.haze
+    this.scene.fog = new THREE.Fog(morning.haze, 62, 315)
+    hemLight({ ...morning.hemisphere, scene: this.scene })
     const shadowFocus = new THREE.Object3D()
     shadowFocus.position.set(13, 0, 0)
     this.scene.add(shadowFocus)
     const sun = dirLight({ scene: this.scene, target: shadowFocus, pos: [-33, 47, 42],
-      color: 0xffdfb0, intensity: 1.74, area: 43, mapSize: 1024 })
+      ...morning.sun, area: 43, mapSize: 1024 })
     sun.shadow.normalBias = .035
     sun.shadow.bias = -.00022
     sun.shadow.camera.far = 175
@@ -596,7 +597,7 @@ export default class DrvarScene extends Scene3D {
 function createMorningSky() {
   const geometry = new THREE.SphereGeometry(810, 32, 16)
   const { position } = geometry.attributes
-  const horizon = new THREE.Color(morningHaze), upper = new THREE.Color(0x668ba9)
+  const horizon = new THREE.Color(morning.haze), upper = new THREE.Color(morning.upperSky)
   const color = new THREE.Color(), colors = []
   for (let i = 0; i < position.count; i++) {
     const height = position.getY(i) / 810
