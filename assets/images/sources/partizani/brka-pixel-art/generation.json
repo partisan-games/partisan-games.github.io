@@ -1,9 +1,9 @@
 {
   "tool": "built-in image_gen",
-  "model": "assets/models/character/soldier/resistance-fighter.fbx",
+  "model": "assets/models/character/soldier/resistance-fighter/model.fbx",
   "reference": "uv-reference.png",
-  "faceReference": "assets/models/character/soldier/partisan-moustache.jpg",
-  "styleReference": "assets/models/character/soldier/sutjeska-pixel-art/uniform.webp",
+  "faceReference": "assets/models/character/soldier/resistance-fighter/partisan-moustache.jpg",
+  "styleReference": "assets/models/character/soldier/partisan/sutjeska-pixel-art/uniform.webp",
   "source": "redraw.png",
   "clothingRevision": {
     "reference": "clothes-reference.png",
@@ -16,8 +16,8 @@
     256,
     256
   ],
-  "outputFolder": "assets/models/character/soldier/brka-pixel-art",
-  "sharedNape": "assets/models/character/soldier/crni-pixel-art/nape.webp",
+  "outputFolder": "assets/models/character/soldier/resistance-fighter/brka-pixel-art",
+  "sharedNape": "assets/models/character/soldier/resistance-fighter/crni-pixel-art/nape.webp",
   "maps": [
     {
       "name": "cap",

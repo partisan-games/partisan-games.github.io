@@ -7,7 +7,7 @@ from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / 'assets/images/sources/nemci'
-MODELS = ROOT / 'assets/models/character/soldier'
+MODELS = ROOT / 'assets/models/character/soldier/german-soldier'
 
 
 def digest(path):

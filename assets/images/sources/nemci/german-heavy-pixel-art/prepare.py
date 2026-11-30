@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 
 SOURCE = Path(__file__).resolve().parent
-TARGET = SOURCE.parents[3] / 'models/character/soldier/german-heavy-pixel-art'
+TARGET = SOURCE.parents[3] / 'models/character/soldier/german-machine-gunner/german-heavy-pixel-art'
 PANELS = [
     ('face', 128, .88),
     ('trousers', 256, .78),

@@ -20,7 +20,7 @@ export const animDict = {
   dead: 'Dying',
 }
 
-export const partisanModel = { file: 'partisan.fbx', angle: Math.PI, prefix: 'character/soldier/', size: 1.8 }
+export const partisanModel = { file: 'partisan/model.fbx', angle: Math.PI, prefix: 'character/soldier/', size: 1.8 }
 export const partisanTraits = { attackSound: 'rifle.mp3', body: { reach: 50 }, dress: dressSutjeska }
 const meshModel = { ...partisanModel, animDict }
 

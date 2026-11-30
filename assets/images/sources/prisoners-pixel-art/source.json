@@ -1,8 +1,8 @@
 {
   "tool": "built-in image_gen",
-  "model": "assets/models/character/soldier/resistance-fighter.fbx",
-  "guide": "assets/models/character/soldier/crni-pixel-art/face.webp",
-  "output": "assets/models/character/soldier/prisoners-pixel-art",
+  "model": "assets/models/character/soldier/resistance-fighter/model.fbx",
+  "guide": "assets/models/character/soldier/resistance-fighter/crni-pixel-art/face.webp",
+  "output": "assets/models/character/soldier/resistance-fighter/prisoners-pixel-art",
   "size": [
     256,
     256

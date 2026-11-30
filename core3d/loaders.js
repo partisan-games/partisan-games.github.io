@@ -188,16 +188,18 @@ export const loadModel = async(param, { parallelAnimations = false } = {}) => {
         params.file = prefix + file
         if (animDict) {
           const local = Object.values(animDict)
+          // motions are shared by every model in the folder, so they keep apart in their own
+          const clipFolder = prefix + 'animations/'
           if (parallelAnimations) {
             // Start the body now rather than waiting for every external motion to finish downloading and parsing.
             const [mesh, animations] = await Promise.all([
               loadFbx({ ...params, animations: [] }),
-              loadFbxAnimations(local, prefix).then(clips => startClips(clips, params.clipStarts)),
+              loadFbxAnimations(local, clipFolder).then(clips => startClips(clips, params.clipStarts)),
             ])
             mesh.userData.animations = [...animations, ...mesh.userData.animations]
             return mesh
           }
-          params.animations = startClips(await loadFbxAnimations(local, prefix), params.clipStarts)
+          params.animations = startClips(await loadFbxAnimations(local, clipFolder), params.clipStarts)
         }
       }
       return loadFbx(params)

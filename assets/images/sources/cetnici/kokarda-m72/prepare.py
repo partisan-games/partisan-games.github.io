@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw
 
 
 ROOT = Path(__file__).resolve().parents[5]
-OUTPUT = ROOT / 'assets/models/character/soldier/chetnik-cockade-m72.webp'
+OUTPUT = ROOT / 'assets/models/character/soldier/soviet-partisan/chetnik-cockade-m72.webp'
 badge = Image.new('RGBA', (64, 64))
 draw = ImageDraw.Draw(badge)
 

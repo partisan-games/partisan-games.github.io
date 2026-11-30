@@ -48,6 +48,7 @@ test('Reset recreates the paratrooper in his initial camera frame after landing,
     follow(block) {
       this.followed = block
     }
+    artFile() {}
     start() {
       started(this)
     }

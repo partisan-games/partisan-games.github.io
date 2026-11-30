@@ -1,7 +1,7 @@
 import { Float32BufferAttribute, MathUtils, ShaderChunk } from 'three'
 import { outfitTexture } from '/core3d/actor/characters/dressFighter.js'
 
-export const partisanOutfits = { wool: { '_1___Default': 'partisan-wool-uniform.webp' } }
+export const partisanOutfits = { wool: { '_1___Default': 'partisan/partisan-wool-uniform.webp' } }
 
 const { smoothstep } = MathUtils
 const band = (value, center, width) => 1 - smoothstep(Math.abs(value - center), 0, width)

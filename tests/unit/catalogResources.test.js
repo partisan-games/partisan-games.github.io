@@ -392,7 +392,7 @@ test('Sutjeska dresses the existing catalogue mesh and keeps the original animat
     const bytes = await readFile(`assets/models/character/soldier/${name}.fbx`)
     return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   }
-  const original = await load('partisan')
+  const original = await load('partisan/model')
   const candidate = clone(original)
   const source = original.getObjectByProperty('isSkinnedMesh', true)
   const dressed = candidate.getObjectByProperty('isSkinnedMesh', true)
@@ -446,7 +446,7 @@ test('Sutjeska dresses the existing catalogue mesh and keeps the original animat
   assert.ok(noseReceded)
 
   for (const name of ['Rifle Idle', 'Rifle Walk', 'Firing Rifle', 'Dying']) {
-    const [clip] = (await load(name)).animations
+    const [clip] = (await load(`animations/${name}`)).animations
     const mixer = new THREE.AnimationMixer(candidate)
     mixer.clipAction(clip).play()
     mixer.update(0)
@@ -906,7 +906,7 @@ test('the 3D Chetnik uses the rifle animations and the reshaped cap follows the 
   assert.equal(objects[0], body)
   assert.ok(view.anim.twoHandedWeapon?.parent)
   const skin = view.mesh.getObjectByProperty('name', 'Partisan')
-  const source = await new FBXLoader().loadAsync('/assets/models/character/soldier/partisan-lowpoly.fbx')
+  const source = await new FBXLoader().loadAsync('/assets/models/character/soldier/partisan-lowpoly/model.fbx')
   const original = source.getObjectByName('Partisan')
   assert.deepEqual(skin.skeleton.bones.map(bone => bone.name), original.skeleton.bones.map(bone => bone.name))
   const { position, skinIndex, skinWeight } = skin.geometry.attributes

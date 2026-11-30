@@ -1,5 +1,5 @@
 {
-  "model": "assets/models/character/soldier/nazi.fbx",
+  "model": "assets/models/character/soldier/nazi/model.fbx",
   "triangles": 11266,
   "drawCalls": 23,
   "meshes": [

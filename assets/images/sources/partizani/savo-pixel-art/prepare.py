@@ -8,7 +8,7 @@ from PIL import Image, ImageOps
 
 
 SOURCE = Path(__file__).resolve().parent
-OUTPUT = SOURCE.parents[3] / "models/character/soldier/savo-pixel-art"
+OUTPUT = SOURCE.parents[3] / "models/character/soldier/partisan-lowpoly/savo-pixel-art"
 SIZE = 256
 COLORS = {
     "skin": ("face", (193, 135, 99)),

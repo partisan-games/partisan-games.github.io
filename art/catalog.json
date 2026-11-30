@@ -3347,20 +3347,86 @@
      "folders": [
       {
        "name": "soldier",
-       "files": [
-        ["cetnik.fbx",0.7],
-        ["german-machine-gunner.fbx",1.1],
-        ["german-soldier.fbx",1.4],
-        ["nazi-agent.fbx",1.0],
-        ["nazi-officer.fbx",1.0],
-        ["nazi.fbx",1.3],
-        ["partisan-lowpoly.fbx",0.7],
-        ["partisan.fbx",1.4],
-        ["resistance-fighter.fbx",1.8],
-        ["soldier.fbx",0.6],
-        ["soviet-partisan.fbx",1.5]
-       ],
-       "folders": []
+       "files": [],
+       "folders": [
+        {
+         "name": "cetnik",
+         "files": [
+          ["model.fbx",0.7]
+         ],
+         "folders": []
+        },
+        {
+         "name": "german-machine-gunner",
+         "files": [
+          ["model.fbx",1.1]
+         ],
+         "folders": []
+        },
+        {
+         "name": "german-soldier",
+         "files": [
+          ["model.fbx",1.4]
+         ],
+         "folders": []
+        },
+        {
+         "name": "nazi",
+         "files": [
+          ["model.fbx",1.3]
+         ],
+         "folders": []
+        },
+        {
+         "name": "nazi-agent",
+         "files": [
+          ["model.fbx",1.0]
+         ],
+         "folders": []
+        },
+        {
+         "name": "nazi-officer",
+         "files": [
+          ["model.fbx",1.0]
+         ],
+         "folders": []
+        },
+        {
+         "name": "partisan",
+         "files": [
+          ["model.fbx",1.4]
+         ],
+         "folders": []
+        },
+        {
+         "name": "partisan-lowpoly",
+         "files": [
+          ["model.fbx",0.7]
+         ],
+         "folders": []
+        },
+        {
+         "name": "resistance-fighter",
+         "files": [
+          ["model.fbx",1.8]
+         ],
+         "folders": []
+        },
+        {
+         "name": "soldier",
+         "files": [
+          ["model.fbx",0.6]
+         ],
+         "folders": []
+        },
+        {
+         "name": "soviet-partisan",
+         "files": [
+          ["model.fbx",1.5]
+         ],
+         "folders": []
+        }
+       ]
       }
      ]
     },

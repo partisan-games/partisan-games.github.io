@@ -72,7 +72,7 @@ export function dressNikoletinaNavy(figure) {
 export function dressNikoletinaPixelArt(figure, textures) {
   const skin = capMesh(figure)
   const material = skin.material.clone()
-  const map = outfitTexture('nikoletina-pixel-art.webp', material.map, textures)
+  const map = outfitTexture('soviet-partisan/nikoletina-pixel-art.webp', material.map, textures)
   map.magFilter = NearestFilter
   map.minFilter = NearestMipmapLinearFilter
   material.map = map

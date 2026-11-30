@@ -10,7 +10,7 @@ from scipy.ndimage import binary_fill_holes, distance_transform_edt, label
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'assets/images/sources/partizani/nikoletina-pixel-art/atlas.png'
-OUTPUT = ROOT / 'assets/models/character/soldier/nikoletina-pixel-art.webp'
+OUTPUT = ROOT / 'assets/models/character/soldier/soviet-partisan/nikoletina-pixel-art.webp'
 SIZE = 512
 
 # Each correspondence holds the model UV and the same landmark on the redraw, from the top left.

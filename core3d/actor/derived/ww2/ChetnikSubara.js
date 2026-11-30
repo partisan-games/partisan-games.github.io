@@ -72,7 +72,7 @@ function furHat() {
 let cockadeMap
 function paintCockade(material) {
   if (!cockadeMap) {
-    cockadeMap = new TextureLoader().load(assets.models + 'character/soldier/chetnik-cockade-m72.webp')
+    cockadeMap = new TextureLoader().load(assets.models + 'character/soldier/soviet-partisan/chetnik-cockade-m72.webp')
     cockadeMap.colorSpace = SRGBColorSpace
     cockadeMap.magFilter = NearestFilter
   }
@@ -99,7 +99,7 @@ function paintCockade(material) {
 let faceMap
 function paintFace(material) {
   if (!faceMap) {
-    faceMap = new TextureLoader().load(assets.models + 'character/soldier/chetnik-face.svg')
+    faceMap = new TextureLoader().load(assets.models + 'character/soldier/soviet-partisan/chetnik-face.svg')
     faceMap.colorSpace = SRGBColorSpace
   }
   const paintUniform = material.onBeforeCompile
@@ -159,7 +159,7 @@ export function subaraLooks(figure, scope) {
     if (enabled && !pixel) {
       pixel = original.clone()
       pixel.onBeforeCompile = paintUniform
-      pixel.map = outfitTexture('cetnik-subara-pixel-art.webp', original.map, new Map())
+      pixel.map = outfitTexture('soviet-partisan/cetnik-subara-pixel-art.webp', original.map, new Map())
       pixel.map.magFilter = NearestFilter
       pixel.map.minFilter = NearestMipmapLinearFilter
       scope.add(() => {

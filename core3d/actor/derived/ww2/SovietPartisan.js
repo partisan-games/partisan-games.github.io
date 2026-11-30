@@ -13,7 +13,7 @@ const animDict = {
   dead: 'Dying',
 }
 
-const meshModel = { file: 'soviet-partisan.fbx', prefix: 'character/soldier/', animDict, angle: Math.PI, size: 1.8 }
+const meshModel = { file: 'soviet-partisan/model.fbx', prefix: 'character/soldier/', animDict, angle: Math.PI, size: 1.8 }
 
 /** What to load; a game awaits requestModels(models) before it creates one of these. */
 export const models = [meshModel, mg42Detailed]

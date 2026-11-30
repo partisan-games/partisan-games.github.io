@@ -32,7 +32,7 @@ test('parallel loading starts the body and motion together, waits for both and k
   const loading = requestModel(descriptor, { parallelAnimations: true })
   assert.equal(requestModel({ ...descriptor }), loading, 'strategy never duplicates or changes the prepared-model identity')
   await bothStarted.promise
-  assert.deepEqual(new Set(starts), new Set(['/assets/models/parallel-test/model.fbx', '/assets/models/parallel-test/Fall.fbx']))
+  assert.deepEqual(new Set(starts), new Set(['/assets/models/parallel-test/model.fbx', '/assets/models/parallel-test/animations/Fall.fbx']))
   let ready = false
   loading.then(() => {
     ready = true
@@ -64,7 +64,7 @@ test('without the opt-in, animations still finish before the body starts', { tim
   })
   const loading = requestModel({ prefix: 'serial-test/', file: 'model.fbx', animDict: { dead: 'Fall' } })
   await motionStarted.promise
-  assert.deepEqual(starts, ['/assets/models/serial-test/Fall.fbx'])
+  assert.deepEqual(starts, ['/assets/models/serial-test/animations/Fall.fbx'])
   motion.resolve(figure(true))
   const prepared = await loading
   assert.equal(starts[1], '/assets/models/serial-test/model.fbx')

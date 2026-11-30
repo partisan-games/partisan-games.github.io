@@ -11,7 +11,7 @@ from scipy.spatial import Delaunay
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'assets/images/sources/partizani/sutjeska-pixel-art'
-TARGET = ROOT / 'assets/models/character/soldier/sutjeska-pixel-art'
+TARGET = ROOT / 'assets/models/character/soldier/partisan/sutjeska-pixel-art'
 
 # Coordinates are fractions from the top left: existing UV landmark, then the painted landmark.
 UNIFORM = [

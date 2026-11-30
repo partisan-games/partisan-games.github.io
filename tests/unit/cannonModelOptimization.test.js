@@ -17,7 +17,7 @@ const triangles = geometry => {
 
 test('the actual low-poly soldier drops to 10 groups with identical triangles, skinning and source data', async t => {
   t.mock.method(THREE.TextureLoader.prototype, 'load', () => new THREE.Texture())
-  const bytes = await readFile('assets/models/character/soldier/partisan-lowpoly.fbx')
+  const bytes = await readFile('assets/models/character/soldier/partisan-lowpoly/model.fbx')
   const source = new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   const original = source.getObjectByName('Partisan').geometry
   const sourceGroups = structuredClone(original.groups)

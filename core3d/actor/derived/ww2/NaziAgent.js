@@ -10,7 +10,7 @@ const animDict = {
   dead: 'Dying',
 }
 
-const meshModel = { file: 'nazi-agent.fbx', prefix: 'character/soldier/', animDict, angle: Math.PI + .3, size: 1.8 }
+const meshModel = { file: 'nazi-agent/model.fbx', prefix: 'character/soldier/', animDict, angle: Math.PI + .3, size: 1.8 }
 
 /** What to load; a game awaits requestModels(models) before it creates one of these. */
 export const models = [meshModel, luger]

@@ -1,8 +1,8 @@
 {
   "tool": "built-in image_gen",
-  "model": "assets/models/character/soldier/resistance-fighter.fbx",
+  "model": "assets/models/character/soldier/resistance-fighter/model.fbx",
   "reference": "uv-reference.png",
-  "styleReference": "assets/models/character/soldier/sutjeska-pixel-art/uniform.webp",
+  "styleReference": "assets/models/character/soldier/partisan/sutjeska-pixel-art/uniform.webp",
   "source": "redraw.png",
   "meshTriangles": 9921,
   "meshCount": 18,
@@ -10,7 +10,7 @@
     256,
     256
   ],
-  "outputFolder": "assets/models/character/soldier/crni-pixel-art",
+  "outputFolder": "assets/models/character/soldier/resistance-fighter/crni-pixel-art",
   "maps": [
     {
       "name": "cap",

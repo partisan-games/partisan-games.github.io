@@ -9,7 +9,8 @@ Trajni spisak otvorenih poslova i ideja; završene stavke se uklanjaju, ovaj dok
 | | **[TODO](#todo)** | | | |
 | 1 | [IG-34](#ig-34) | Napraviti vernu scenu i igru opsade Kraljeva po dogovorenom scenariju | Vlasnik, Claude, Codex | 🔄 In progress |
 | 2 | [AR-02](#ar-02) | Nacrtati standardna stanja koja nedostaju 2D akterima | Codex | 📋 TODO |
-| 3 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
+| 3 | [AR-03](#ar-03) | Spojiti low-poly partizana i četnika u jedan 3D model | Codex | 📋 TODO |
+| 4 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
 
 
 ## Održavanje plana
@@ -34,6 +35,14 @@ Pregled 2D kataloga (2026-11-29) prema [standardnim stanjima](ARHITEKTURA.md#sta
 - [ ] Italijanski strelac iz Ustanka: dodati stojeći `idle` i `attack` uz postojeće klečeće poze, u oba njegova pogleda.
 - [ ] Minobacač iz Ustanka: dodati `damaged` stanje.
 - [ ] Fiat CR.42 i IMAM Ro.57: oštećeno stanje i olupina.
+
+<a id="ar-03"></a>
+### AR-03 · Jedan model za Savu i četnika
+
+[Sava](../assets/models/character/soldier/partisan-lowpoly/model.fbx) i [četnik](../assets/models/character/soldier/cetnik/model.fbx) imaju isto telo i kostur; četnik ima još šubaru sa kokardom i druge materijale (vlasnik, 2026-11-30).
+
+- [ ] Codex: u Blenderu napraviti jedan model sa oba pokrivala kao zasebnim delovima i materijalima oba lika, bez promene tela, kostura i UV-a, kako bi postojeće teksture i pokreti ostali ispravni.
+- [ ] Claude: oba lika učitavaju taj model, izgled uključuje svoje pokrivalo, a četnikove teksture prelaze u folder `partisan-lowpoly/` umesto foldera `cetnik/`.
 
 <a id="tz-01"></a>
 ### TZ-01 · Merenje težine nivoa botom

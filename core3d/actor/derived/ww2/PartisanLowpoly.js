@@ -14,7 +14,7 @@ const animDict = {
   dead: 'Dying',
 }
 
-const meshModel = { file: 'partisan-lowpoly.fbx', angle: Math.PI, animDict, prefix: 'character/soldier/', size: 1.8 }
+const meshModel = { file: 'partisan-lowpoly/model.fbx', angle: Math.PI, animDict, prefix: 'character/soldier/', size: 1.8 }
 
 /** What to load; a game awaits requestModels(models) before it creates one of these. */
 export const models = [meshModel, rifle]

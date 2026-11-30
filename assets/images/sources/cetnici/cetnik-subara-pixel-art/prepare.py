@@ -8,7 +8,7 @@ from scipy.ndimage import distance_transform_edt
 
 
 SOURCE = Path(__file__).resolve().parent
-TARGET = SOURCE.parents[3] / 'models/character/soldier/cetnik-subara-pixel-art.webp'
+TARGET = SOURCE.parents[3] / 'models/character/soldier/soviet-partisan/cetnik-subara-pixel-art.webp'
 FACE = (620, 570, 1180, 1110)
 NAPE = (1400, 34, 1590, 169)
 HEAD_OUTLINE = [

@@ -17,7 +17,7 @@ const animDict = {
 /** The clips of the same rifleman fighting from cover, as Drvar's view of him plays them. */
 export const coverClips = { run: 'Rifle Run', crouch: animDict.crouch, aim: animDict.idle, attack: animDict.attack, dead: 'Dying' }
 
-const file = { file: 'german-soldier.fbx', angle: Math.PI, prefix: 'character/soldier/', size: 1.8 }
+const file = { file: 'german-soldier/model.fbx', angle: Math.PI, prefix: 'character/soldier/', size: 1.8 }
 /** The German rifleman with his clips as a character; a game loads only the clips it plays. */
 export const meshModel = { ...file, animDict }
 /** The same rifleman with only the clips of his fight from cover. */

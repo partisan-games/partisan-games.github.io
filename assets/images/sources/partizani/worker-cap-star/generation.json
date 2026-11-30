@@ -3,11 +3,11 @@
   "date": "2026-11-29",
   "prompt": "Edit this existing flat 256 by 256 UV texture of a dark brown cloth cap. Preserve the exact texture layout, all seams, fabric and colors. Add ONE small crisp red five-pointed star badge on the large lower central fabric island: centered at x=153,y=130 in the reference's 256x256 coordinates, about 28 pixels wide and 27 pixels tall. Point straight upward. Clearly red throughout, subtle darker-red stitched edge, no white, no circle, no glow, no metallic mount. A clean legible embroidered red partisan star, restrained hand-drawn pixel detail, five symmetrical sharp points. This is a flat UV texture, not a rendering of a hat: keep all existing shapes and everything outside the small badge unchanged. No text, no extra icons.",
   "source": "generated.png",
-  "reference": "original-cap.png extracted from the embedded mat_11-27373E00.jpg in assets/models/character/soldier/resistance-fighter.fbx",
+  "reference": "original-cap.png extracted from the embedded mat_11-27373E00.jpg in assets/models/character/soldier/resistance-fighter/model.fbx",
   "preparation": "python -B assets/images/sources/partizani/worker-cap-star/prepare.py",
   "outputs": [
-    "assets/models/character/soldier/worker-cap-star/original.webp",
-    "assets/models/character/soldier/worker-cap-star/pixel-art.webp"
+    "assets/models/character/soldier/resistance-fighter/worker-cap-star/original.webp",
+    "assets/models/character/soldier/resistance-fighter/worker-cap-star/pixel-art.webp"
   ],
   "badge": {
     "center": [

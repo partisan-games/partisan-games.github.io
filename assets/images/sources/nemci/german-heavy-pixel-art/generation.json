@@ -1,6 +1,6 @@
 {
   "tool": "OpenAI ImageGen",
-  "model": "assets/models/character/soldier/german-machine-gunner.fbx",
+  "model": "assets/models/character/soldier/german-machine-gunner/model.fbx",
   "reference": "uv-reference.png",
   "source": "redraw.png",
   "embeddedPanels": [
@@ -15,7 +15,7 @@
   },
   "prompt": "Precisely repaint this fictional video game UV texture atlas as clean matte pixel art. The square image is divided into 2 equally sized square columns and 2 rows with absolutely no gaps, borders, words or lines. Trace each panel in place, preserve fixed outlines, anchors, colors, feature positions and orientation. This is a texture edition, not a character illustration. Upper left is exactly the unfolded adult face and neck and hair UV, with fixed eyebrows, eye holes (the pale placeholder openings at their exact locations), nose and mouth, close-cropped brown hair and a little beard stubble. Keep its scowling expression and all separate details below the chin. Upper right is muted dark slate grey cloth and black leather UV, with the dark red thin line and folds in exactly the same places. Bottom left is one brown eyeball texture with centered brown iris, black pupil and off-white surrounding color, no veins. Bottom right is the worn muted olive canvas military bag texture on white, with fixed silhouette, pockets, seams and stitching. Make careful discreet pixel clusters at medium retro game resolution with 4 to 6 earthy color values in each material. Natural warm light complexion, dark brown hair, slate grey wool, drab canvas, low contrast and simple contours. No markings, change of garment cut, gradients, blur, heavy outline, extra facial features or layout changes. Preserve seamless color continuity, especially at the face and clothing edges.",
   "prepare": "python -B assets/images/sources/nemci/german-heavy-pixel-art/prepare.py",
-  "outputDirectory": "assets/models/character/soldier/german-heavy-pixel-art",
+  "outputDirectory": "assets/models/character/soldier/german-machine-gunner/german-heavy-pixel-art",
   "sizes": {
     "face": 128,
     "trousers": 256,

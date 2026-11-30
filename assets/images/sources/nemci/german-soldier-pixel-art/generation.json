@@ -1,9 +1,9 @@
 {
   "tool": "built-in image_gen",
-  "model": "assets/models/character/soldier/german-soldier.fbx",
+  "model": "assets/models/character/soldier/german-soldier/model.fbx",
   "material": "TexMap",
   "reference": "uv-reference.png",
-  "styleReference": "assets/models/character/soldier/sutjeska-pixel-art/uniform.webp",
+  "styleReference": "assets/models/character/soldier/partisan/sutjeska-pixel-art/uniform.webp",
   "source": "redraw.png",
   "output": "assets/images/sources/nemci/german-soldier-pixel-art/previous-uniform.webp",
   "frame": [

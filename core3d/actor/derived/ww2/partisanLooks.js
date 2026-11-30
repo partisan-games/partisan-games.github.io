@@ -22,7 +22,7 @@ export const infantryBody = { animDict: basePartisan.animDict, body: basePartisa
 // Material slots in the original soldier FBXs keep fabric, equipment and faces separate.
 const shirt = 'mat_15-27374EA0.jpg', trousers = 'mat_9-27375500.jpg', face = 'mat_12-27374460.jpg'
 const cap = 'mat_11-27373E00.jpg'
-const indigo = 'indigo-work-shirt.jpg', wool = 'brown-wool-shirt.jpg', moustache = 'partisan-moustache.jpg'
+const indigo = 'resistance-fighter/indigo-work-shirt.jpg', wool = 'resistance-fighter/brown-wool-shirt.jpg', moustache = 'resistance-fighter/partisan-moustache.jpg'
 const uniform = name => ({ ...partisanMixed, name })
 
 export const variants = {

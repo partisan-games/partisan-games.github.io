@@ -9,7 +9,7 @@ from scipy.ndimage import distance_transform_edt
 
 
 SOURCE = Path(__file__).resolve().parent
-TARGET = SOURCE.parents[3] / 'models/character/soldier/cetnik-strelac-pixel-art'
+TARGET = SOURCE.parents[3] / 'models/character/soldier/cetnik/cetnik-strelac-pixel-art'
 SIZE = 256
 PALETTE = {
     'skin': ('face', (145, 92, 62)),

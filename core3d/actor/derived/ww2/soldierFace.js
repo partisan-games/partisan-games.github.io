@@ -12,7 +12,7 @@ const landmarks = [
 
 function applyPortrait(material) {
   if (!atlas) {
-    atlas = new TextureLoader().load(assets.models + 'character/soldier/italian-portraits.jpg')
+    atlas = new TextureLoader().load(assets.models + 'character/soldier/soldier/italian-portraits.jpg')
     atlas.colorSpace = SRGBColorSpace
   }
   // kept among the material's uniforms, so a 3D game that ends frees the atlas with its other textures

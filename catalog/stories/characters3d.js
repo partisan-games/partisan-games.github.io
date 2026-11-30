@@ -49,9 +49,9 @@ const { italianLooks } = italianLooksModule
 const { mountMetalPipe, pipeSwingModel, smoothPipeSwing } = workerPipeModule
 const sutjeskaLook = { id: 'sutjeska', name: 'Sutjeska', uniform: kocaCamouflage, value: { dress: sutjeskaModule.default }, block: sutjeskaModule }
 const sutjeskaPixelMaps = {
-  '_1___Default': 'sutjeska-pixel-art/uniform.webp',
-  Tex_0534_0_dds: 'sutjeska-pixel-art/face.webp',
-  Tex_0532_0_dds: 'sutjeska-pixel-art/eyes.webp',
+  '_1___Default': 'partisan/sutjeska-pixel-art/uniform.webp',
+  Tex_0534_0_dds: 'partisan/sutjeska-pixel-art/face.webp',
+  Tex_0532_0_dds: 'partisan/sutjeska-pixel-art/eyes.webp',
 }
 const pixelOutfitLook = (maps, { useMapColors = false, shape } = {}) => ({ id: 'pixel-art', name: 'Pixel art', value: { dress(mesh, textures) {
   shape?.(mesh)
@@ -72,22 +72,22 @@ const sutjeskaPixelLook = { ...pixelOutfitLook(sutjeskaPixelMaps), uniform: koca
 const kocaPortraitLook = {
   ...pixelOutfitLook({
     ...sutjeskaPixelMaps,
-    Tex_0534_0_dds: 'sutjeska-pixel-art/face-koca-1943.webp',
-    Tex_0532_0_dds: 'sutjeska-pixel-art/eyes-koca-1943.webp',
+    Tex_0534_0_dds: 'partisan/sutjeska-pixel-art/face-koca-1943.webp',
+    Tex_0532_0_dds: 'partisan/sutjeska-pixel-art/eyes-koca-1943.webp',
   }),
   id: 'portret-1943',
   name: 'Portret 1943',
   uniform: kocaCamouflage,
 }
 const savoPixelMaps = {
-  'army.green': 'savo-pixel-art/uniform.webp',
-  skin: 'savo-pixel-art/face.webp',
-  brown: 'savo-pixel-art/hair-and-leather.webp',
-  'navy.blue': 'savo-pixel-art/trousers.webp',
+  'army.green': 'partisan-lowpoly/savo-pixel-art/uniform.webp',
+  skin: 'partisan-lowpoly/savo-pixel-art/face.webp',
+  brown: 'partisan-lowpoly/savo-pixel-art/hair-and-leather.webp',
+  'navy.blue': 'partisan-lowpoly/savo-pixel-art/trousers.webp',
 }
 const savoPixelLook = { ...pixelOutfitLook(savoPixelMaps, { useMapColors: true, shape: shapeSavoBlouse }), uniform: { ...savaUniform, name: 'Maslinasta bluza, sivosmeđe pantalone i partizanska kapa' } }
 const brownSavoPixel = pixelOutfitLook({
-  ...savoPixelMaps, 'army.green': 'savo-pixel-art/uniform-brown.webp',
+  ...savoPixelMaps, 'army.green': 'partisan-lowpoly/savo-pixel-art/uniform-brown.webp',
 }, { useMapColors: true, shape: shapeSavoBlouse })
 const brownSavoLook = {
   id: 'smedji-pixel-art', name: 'Braon · Berthier · Pixel art',
@@ -95,18 +95,18 @@ const brownSavoLook = {
   value: { ...variants.smedji, ...brownSavoPixel.value, outfit: { avocado: variants.smedji.outfit.avocado } },
 }
 const crniPixelLook = pixelOutfitLook({
-  'mat_11-27373E00.jpg': 'worker-cap-star/pixel-art.webp',
-  'mat_12-27374460.jpg': 'crni-pixel-art/face.webp',
-  'mat_14-color_0.467440-0.467440-0.467440.jpg': 'crni-pixel-art/nape.webp',
-  'mat_15-27374EA0.jpg': 'crni-pixel-art/shirt.webp',
-  'mat_9-27375500.jpg': 'crni-pixel-art/trousers.webp',
+  'mat_11-27373E00.jpg': 'resistance-fighter/worker-cap-star/pixel-art.webp',
+  'mat_12-27374460.jpg': 'resistance-fighter/crni-pixel-art/face.webp',
+  'mat_14-color_0.467440-0.467440-0.467440.jpg': 'resistance-fighter/crni-pixel-art/nape.webp',
+  'mat_15-27374EA0.jpg': 'resistance-fighter/crni-pixel-art/shirt.webp',
+  'mat_9-27375500.jpg': 'resistance-fighter/crni-pixel-art/trousers.webp',
 })
 const brkaPixelLook = pixelOutfitLook({
-  'mat_11-27373E00.jpg': 'brka-pixel-art/cap.webp',
-  'mat_12-27374460.jpg': 'brka-pixel-art/face.webp',
-  'mat_14-color_0.467440-0.467440-0.467440.jpg': 'crni-pixel-art/nape.webp',
-  'mat_15-27374EA0.jpg': 'brka-pixel-art/shirt.webp',
-  'mat_9-27375500.jpg': 'brka-pixel-art/trousers.webp',
+  'mat_11-27373E00.jpg': 'resistance-fighter/brka-pixel-art/cap.webp',
+  'mat_12-27374460.jpg': 'resistance-fighter/brka-pixel-art/face.webp',
+  'mat_14-color_0.467440-0.467440-0.467440.jpg': 'resistance-fighter/crni-pixel-art/nape.webp',
+  'mat_15-27374EA0.jpg': 'resistance-fighter/brka-pixel-art/shirt.webp',
+  'mat_9-27375500.jpg': 'resistance-fighter/brka-pixel-art/trousers.webp',
 })
 brkaPixelLook.uniform = { ...partisanMixed, name: 'Braon košulja, tamne pantalone i radnička kapa' }
 const nikoletinaLook = { id: 'jugoslovenska', name: 'Jugosloven', value: { dress: sovietPartisanModule.description.dress },
@@ -327,7 +327,7 @@ const heavyPixelMaps = Object.fromEntries([
   ['37547580', 'tunic', [4, 17, 22]],
   ['278A3DA0', 'helmet', [5, 11, 13]],
 ].flatMap(([source, map, slots]) => slots.map(slot =>
-  [`mat_${slot}-${source}.jpg`, `german-heavy-pixel-art/${map}.webp`])))
+  [`mat_${slot}-${source}.jpg`, `german-machine-gunner/german-heavy-pixel-art/${map}.webp`])))
 const pixelMachineGunner = maps => ({
   async create(stage) {
     await requestModels(germanMachineGunnerModule.models, { parallelAnimations: true })
@@ -367,7 +367,7 @@ const germanRifleman = {
     stage.setLook = enabled => {
       if (enabled && !pixel) {
         pixel = original.clone()
-        pixel.map = outfitTexture('german-soldier-pixel-art/uniform.webp', original.map, new Map())
+        pixel.map = outfitTexture('german-soldier/german-soldier-pixel-art/uniform.webp', original.map, new Map())
         pixel.map.magFilter = NearestFilter
         pixel.map.minFilter = NearestMipmapLinearFilter
         stage.session.scope.add(() => {
@@ -388,8 +388,8 @@ const germanHeavyInfantry = {
   looks: [
     { id: 'pixel-art-drugo-lice', name: 'Crna SS uniforma · MG 42 · Pixel art · Drugo lice', value: pixelMachineGunner({
       ...heavyPixelMaps,
-      'mat_6-3359EFA0.jpg': 'german-heavy-pixel-art/face-new-identity.webp',
-      'mat_15-278A34A0.jpg': 'german-heavy-pixel-art/eyes-new-identity.webp',
+      'mat_6-3359EFA0.jpg': 'german-machine-gunner/german-heavy-pixel-art/face-new-identity.webp',
+      'mat_15-278A34A0.jpg': 'german-machine-gunner/german-heavy-pixel-art/eyes-new-identity.webp',
     }) },
     { id: 'mitraljez', name: 'Crna SS uniforma · MG 42', value: machineGunner },
     { id: 'mg34', name: 'Crna SS uniforma · MG 34', value: machineGunnerMG34, block: germanMachineGunnerMG34Module },
@@ -532,11 +532,11 @@ async function createPrisoner(stage, index) {
 }
 
 const chetnikPixelMaps = {
-  skin: 'cetnik-strelac-pixel-art/face.webp',
-  brown: 'cetnik-strelac-pixel-art/hair-beard.webp',
-  'brown.uniform': 'cetnik-strelac-pixel-art/blouse.webp',
-  'khaki.trousers': 'cetnik-strelac-pixel-art/trousers.webp',
-  lips: 'cetnik-strelac-pixel-art/lips.webp',
+  skin: 'cetnik/cetnik-strelac-pixel-art/face.webp',
+  brown: 'cetnik/cetnik-strelac-pixel-art/hair-beard.webp',
+  'brown.uniform': 'cetnik/cetnik-strelac-pixel-art/blouse.webp',
+  'khaki.trousers': 'cetnik/cetnik-strelac-pixel-art/trousers.webp',
+  lips: 'cetnik/cetnik-strelac-pixel-art/lips.webp',
 }
 const chetnikPixelLook = pixelOutfitLook(chetnikPixelMaps, { useMapColors: true })
 const chetnikRifleman = {

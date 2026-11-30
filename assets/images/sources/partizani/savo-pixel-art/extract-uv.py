@@ -8,7 +8,7 @@ import bpy
 
 args = sys.argv[sys.argv.index("--") + 1:]
 destination = Path(args[0])
-model = Path(args[1] if len(args) > 1 else "assets/models/character/soldier/partisan-lowpoly.fbx").resolve()
+model = Path(args[1] if len(args) > 1 else "assets/models/character/soldier/partisan-lowpoly/model.fbx").resolve()
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.fbx(filepath=str(model))
 parts = []

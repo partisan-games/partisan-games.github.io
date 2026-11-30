@@ -8,10 +8,10 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
-FOLDER = ROOT / "assets/models/character/soldier"
+FOLDER = ROOT / "assets/models/character/soldier/resistance-fighter"
 OUTPUT = FOLDER / "prisoners-pixel-art"
 GUIDE = FOLDER / "crni-pixel-art/face.webp"
-MODEL = FOLDER / "resistance-fighter.fbx"
+MODEL = FOLDER / "model.fbx"
 SIZE = (256, 256)
 
 

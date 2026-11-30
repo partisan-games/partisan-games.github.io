@@ -3,7 +3,7 @@ from pathlib import Path
 
 from PIL import Image
 
-folder = Path(__file__).resolve().parent.parent / 'assets/models/character/soldier'
+folder = Path(__file__).resolve().parent.parent / 'assets/models/character/soldier/partisan'
 source = folder / 'partisan-wool-uniform.png'
 destination = source.with_suffix('.webp')
 

@@ -14,7 +14,7 @@
   "modelTriangles": 7436,
   "materialSlots": 1,
   "geometryChanges": false,
-  "output": "assets/models/character/soldier/german-soldier-pixel-art/uniform.webp",
+  "output": "assets/models/character/soldier/german-soldier/german-soldier-pixel-art/uniform.webp",
   "outputSha256": "bd47b59f7a4981473d1b14160904849f8a69c51453438db08db0cbf156adb77e",
   "sourceSha256": "10ae46f359f5c6aecf16c13bbbaafb43a923a2ae770c7255605eacaa6ba45273",
   "preparation": "python -B scripts/prepare-german-field-uniforms.py",

@@ -6,7 +6,7 @@
  * adjustments of its own.
  */
 export const rifle = { file: 'weapon/rifle.fbx', scale: 1.25, angle: Math.PI,
-  hold: { length: 1.04, grip: [.68, .50, .22], fore: [.56, .72, .40], tip: [.13, .78, 1] } }
+  hold: { length: 1.04, grip: [.68, .33, .22], fore: [.70, .60, .40], tip: [.13, .78, 1] } }
 
 export const berthier = { file: 'weapon/rifle-berthier/model.fbx', scale: .6, angle: Math.PI,
   hold: { length: 1.09, grip: [.57, .533, .275], fore: [.67, .767, .50], tip: [.53, .89, 1] } }

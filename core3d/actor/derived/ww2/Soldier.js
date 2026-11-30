@@ -11,7 +11,7 @@ const animDict = {
   dead: 'Dying',
 }
 
-const meshModel = { file: 'soldier.fbx', angle: Math.PI, animDict, prefix: 'character/soldier/' }
+const meshModel = { file: 'soldier/model.fbx', angle: Math.PI, animDict, prefix: 'character/soldier/' }
 
 /** What to load; a game awaits requestModels(models) before it creates one of these. */
 export const models = [meshModel, rifle]
