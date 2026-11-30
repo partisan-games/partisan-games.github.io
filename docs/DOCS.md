@@ -20,7 +20,6 @@ Zajednička osnova za razvoj 2D i 3D igara, sa istorijski zasnovanim sadržajem.
 | Učenje kompozicije | [Kompozicija umesto nasleđivanja](COMPOSITION.md) | Uporedni primeri i sastavljanje zdravlja i oružja. |
 | Provere | [TESTING](TESTING.md) | Komande, pokrivenost i ograničenja provera. |
 | Isprobavanje blokova | [Katalog](KATALOG.md) | Upotreba kataloga i dodavanje priča za blokove. |
-| Posebna tehnika prikaza | [Animacija pozadine](ANIMACIJA-POZADINE.md) | Konkretno rešenje, neuspešni pristupi i preventivne provere. |
 | Otvoreni poslovi i ideje | [PLAN](PLAN.md) | Jedini trajni plan, sa sekcijama za art, arhitekturu, katalog i igre; čuva se u gitu i ne briše se. |
 
 Pokretanje projekta opisuje [README](../README.md). Istorijske slike i poreklo čuvaju se u [references/ww2-yu](references/ww2-yu/), a merni artefakti se povezuju iz tehničkog opisa.
@@ -72,6 +71,8 @@ Naslov kartice ima oblik „Godina: Naslov” (vlasnik, 2026-11-24): godina u `.
 
 Jedna činjenica ili odluka ima jedno autoritativno mesto; ostali dokumenti vode link do njega. Dokumentujemo trajne odluke, razloge, ograničenja i istorijske izvore. Ne prepričavamo implementaciju: spiskovi klasa i metoda, potpisi API-ja, brojevi igara i testova i slični promenljivi podaci ostaju u kodu i alatima koji ih već prikazuju. Pišemo po temi, bez dnevnika završenih koraka i kopiranja celih planova.
 
+Pravila igre i odluke vlasnika pišu se rečima u odeljku igre u [KONTEKST-u](KONTEKST.md). Brojevi (dometi, trajanja, uglovi, šteta, broj protivnika) žive samo u kodu, a odeljak linkuje fajl koji ih drži, da se dokument i igra ne raziđu. Kad se mehanika promeni, isti posao prepisuje i taj odeljak.
+
 Online izvore koje korisnik dostavi ili koje sadržajno konsultujemo trajno evidentirati u lokalnoj bazi odgovarajuće teme: tačan URL, ključne reči, šta potvrđuje i ograničenja, uz podatak postoji li lokalna kopija. Sačuvati i odbačene izvore sa razlogom; pre nove pretrage proveriti postojeći indeks. Za nemačke uniforme polazište je [indeks izvora](references/ww2-yu/nemacke-uniforme/IZVORI.md), a potpuna evidencija [sources.json](references/ww2-yu/nemacke-uniforme/sources.json).
 
 Zapis čuvamo samo ako daje trajno znanje koje nije već dostupno na drugom mestu. Uz odluku navesti razlog i bitno ograničenje; uz istorijsku tvrdnju izvor i kontekst. Ako je merenje neophodno za razumevanje ograničenja, povezati dokaz sa datumom/revizijom, bez održavanja prepisa rezultata. Predloge i otvoren posao voditi isključivo u [PLAN](PLAN.md), a ne kao važeću arhitekturu ili TODO u matičnom dokumentu.
@@ -122,7 +123,7 @@ Načelno je Space skok kad lik skače, inače pucanje. Izuzeci su dozvoljeni, np
 
 Art i zvukovi su obavezan deo igre i planiraju se zajedno sa radnjom. Placeholder nije konačan art; pre izrade proveriti odgovarajuće postojeće resurse. Istorijski prihvaćen izvor nije automatski gotov crtež za igru.
 
-Pripremu, kvalitet, poreklo, organizaciju resursa i povezivanje sa svim potrošačima održava [ART](ART.md). Pokretne slojeve i pauzu uređuje [animacija pozadine](ANIMACIJA-POZADINE.md); stilske i istorijske izbore pojedinačne igre njen [kontekst](KONTEKST.md). Ne kopirati te ugovore u svaki dokument.
+Pripremu, kvalitet, poreklo, organizaciju resursa i povezivanje sa svim potrošačima održava [ART](ART.md). Pokretne slojeve pozadine i pauzu uređuju [pravila pozadina](ART.md#pravila-pripreme-i-predaje-pozadina); stilske i istorijske izbore pojedinačne igre njen [kontekst](KONTEKST.md). Ne kopirati te ugovore u svaki dokument.
 
 ## Jedan trajni plan
 
