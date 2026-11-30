@@ -32,6 +32,7 @@ import Tracers from './Tracers.js'
 import SurrenderChoice from './SurrenderChoice.js'
 import ScorchMarks from './ScorchMarks.js'
 import { texts } from '/scenes/texts.js'
+import { uiTexts } from '/ui/texts.js'
 
 const text = texts.cannon
 
@@ -52,11 +53,11 @@ const missBy = 2.5
 const cameraAimHeight = body => body.y + body.aim.y * 9
 
 const controlKeys = {
-  '← or A': 'left',
-  '→ or D': 'right',
-  [keys.up.label]: 'raise the barrel',
-  [keys.down.label]: 'lower the barrel',
-  [`Mouse or ${keys.jump.label}`]: 'shoot',
+  [keys.left.label]: uiTexts.controls.left,
+  [keys.right.label]: uiTexts.controls.right,
+  [keys.up.label]: uiTexts.controls.raiseBarrel,
+  [keys.down.label]: uiTexts.controls.lowerBarrel,
+  [`Mouse or ${keys.jump.label}`]: uiTexts.controls.shoot,
 }
 
 export default class CannonScene extends Scene3D {

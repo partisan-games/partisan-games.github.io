@@ -16,7 +16,12 @@ description: "Doteruje završni art i dizajn postojećeg 2D ili 3D nivoa u Parti
 
 ## Likovni stil 3D scene
 
-Uskladi ceo 3D kadar sa stripovskim pixel art stilom projekta. Posmatraj aktere, teren, objekte, nebo i efekte zajedno, iz stvarnog pogleda igrača. Za ujednačavanje kadra razmotri ograničenu paletu, jasne prelaze svetla i senke i suptilne konture. Pripremi i probni prikaz sa toon senčenjem ili sličnim stripovskim efektom. Pokaži vlasniku isti kadar u osnovnom i probnom prikazu, uz poređenje čitljivosti aktera, cilja i prostora. Vlasnik bira koji prikaz ulazi u nivo.
+Posmatraj aktere, teren, objekte, nebo i efekte zajedno, iz stvarnog pogleda igrača. Prikaz je prirodan: crne konture (`toon`) ima samo Avatar, a stepenasto senčenje i stripovske linije se ne nude. Kadar nose svetlo, senke, izmaglica i tlo:
+
+- Atmosfera: doba dana i vremenske prilike biraju se za mesto, a zajedničke vrednosti imaju jedan izvor ([jutro](../../../core3d/morning.js)). Magla i domet pogleda postavljaju se zajedno kroz [vidljivost](../../../core3d/visibility.js): ista daljina skriva prizor i ograničava pogled boraca, pa niko ne puca iz magle; nebo ili pozadina dobijaju boju magle.
+- Svetlo: usmereno sunce prati igrača i baca senke na računaru, a telefon ih ne crta; opšte svetlo neba ostaje meko.
+- Tlo: jedna ponovljena slika izgleda lažno. Koristi [pretapanje više slika tla](../../../docs/ART.md#završna-dorada-3d-scene--primer-drvara) u jednom crtanju i slike tla bez pikselizacije pod kosim uglom. Novi art se ne naručuje; traži ga među postojećim slikama i modelima projekta.
+- Za promenu izgleda koja se dâ uključiti parametrom (npr. `?outline=off`) daj vlasniku dve adrese za poređenje umesto izmene koda.
 
 ## Tragovi ratnog razaranja
 
@@ -25,11 +30,11 @@ U ratnim nivoima scenografijom pokaži šta je mesto pretrpelo. Prema mestu i tr
 ## Dorada i provera
 
 - Kreni od promene koja daje najveći vizuelni pomak u normalnom pogledu igrača. U Drvaru su položaj kamere, postojeća ruševina i odvojene boje svetla i daljine dali čitljiv kadar. Izmene položaja kamere ili objekata proveri uz prolaze, sudare, nišan i animacije. Promene pravila igre i interfejsa prate dogovoreni obim i [pravila projekta](../../../docs/DOCS.md).
-- Proveri početni kadar, najgušći trenutak igre i završnicu u meri u kojoj ih dorada dotiče. Uporedi isti pogled pre i posle kad postoji snimak. Za rad u pregledaču koristi snimke ili povratnu informaciju vlasnika, prema pravilima projekta.
+- Proveri početni kadar, najgušći trenutak igre i završnicu u meri u kojoj ih dorada dotiče. Uporedi isti pogled pre i posle kad postoji snimak. Za rad u pregledaču koristi snimke ili povratnu informaciju vlasnika, prema pravilima projekta. Snimak praviš probom (`npm run probe -- <igra> --size=1200x750 shot`), umanjen pre pregleda; ne skrivaj interfejs postavljanjem `visibility`, jer podređeni sloj sa sopstvenim `visibility: visible` tada ostaje i boji snimak.
 - Precizno reci šta je provereno u stvarnoj igri, šta na izdvojenom prikazu i šta je potvrđeno tehničkim testom. Trajne usvojene likovne odluke upiši u [ART](../../../docs/ART.md).
 
 ## Završna optimizacija nivoa
 
 Kada su sve dorade nivoa gotove, optimizuj nivo kao poslednji korak. Pregledaj stvarni tok partije, naročito trenutak sa najviše aktera i efekata. Gde možeš da meriš u okviru pravila projekta, uporedi vreme kadra, pozive za iscrtavanje i zastoje pre i posle, u istom prizoru i sa istim podešavanjima.
 
-Kreni od najvećeg utvrđenog troška, bilo da su to senke, efekti, ponovljeni modeli ili obrada aktera. Primeni promene koje čuvaju odobreni izgled i ponašanje nivoa, pa ponovo proveri mesto na kome si merio i prizore koje izmena dotiče. Zabeleži šta je optimizovano, merljivu korist gde je dostupna i šta još traži proveru vlasnika u igri.
+Kreni od najvećeg utvrđenog troška, bilo da su to senke, efekti, ponovljeni modeli ili obrada aktera. `npm run mobile-check -- <igra>` daje broj crtanja i trouglova na telefonu. Provereni lekovi: lik se posle svog izgleda provlači kroz `optimizeGeometry`, nepokretan model dobija `mergeStill`, mnogo sličnih fizičkih tela crta jedan `InstancedMesh` uz nevidljiva tela fizike ([tvrđava u Jablanici](../../../scenes/cannon/FortView.js)), a magla skraćuje daljinu crtanja. Učitani model se ne menja pre izgleda koji računaju na redosled njegovih tačaka ([ART](../../../docs/ART.md#preuzeto-drvece)). Primeni promene koje čuvaju odobreni izgled i ponašanje nivoa, pa ponovo proveri mesto na kome si merio i prizore koje izmena dotiče. Zabeleži šta je optimizovano, merljivu korist gde je dostupna i šta još traži proveru vlasnika u igri.

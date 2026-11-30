@@ -2,4 +2,13 @@
 export const uiTexts = {
   // any game, on a phone held upright: every game is played lying sideways (owner, 2026-11-30)
   turnPhone: 'Turn your phone sideways.',
+  // what each key does, in the controls list of every game, one wording for one action (owner, 2026-11-30)
+  controls: {
+    left: 'left', right: 'right', forward: 'forward', backward: 'backward', up: 'up', down: 'down',
+    strafeLeft: 'strafe left', strafeRight: 'strafe right', run: 'run', jump: 'jump', sneak: 'sneak', brake: 'brake',
+    attack: 'attack', shoot: 'shoot', machineGun: 'machine gun', bomb: 'bomb', grenade: 'grenade', rocket: 'rocket',
+    takeWeapon: 'take weapon', chargeAndFire: 'hold to charge, release to fire',
+    raiseBarrel: 'raise the barrel', lowerBarrel: 'lower the barrel',
+    rotateCamera: 'rotate camera', zoom: 'zoom', panCamera: 'pan camera',
+  },
 }

@@ -22,6 +22,26 @@ test('walking keys walk a shooter whose gun fires on its own trigger, so the att
   assert.equal(body.swing, null)
 })
 
+test('a press of crouch crouches a character and the next gets it up, the key let go between them', () => {
+  const input = {}
+  const body = new Character({ crouch: true })
+  const walk = new WalkKeys(body, input)
+  const press = () => {
+    input.crouch = true
+    walk.update(1 / 30)
+    walk.update(1 / 30)
+    input.crouch = false
+    walk.update(1 / 30)
+  }
+  press()
+  assert.equal(body.crouched, true, 'it stays crouched after the key is let go')
+  input.up = true
+  play(.5, [walk], [body])
+  assert.equal(body.crouched, true, 'and walks crouched')
+  press()
+  assert.equal(body.crouched, false)
+})
+
 test('keys walk, run, turn and side-step a character, jump it and swing the attack held', () => {
   const input = {}
   const body = new Character({ actions: { attack: .5, attack2: .5, jump: .4 } })

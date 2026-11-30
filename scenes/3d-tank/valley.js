@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { createTexture } from '/core3d/helpers.js'
+import groundPicture from './groundPicture.js'
 import Tree, { trees, willows } from '/core3d/actor/nature/Tree.js'
 import { Ammo, createRigidBody } from '/core3d/physics/index.js'
 
@@ -58,15 +58,6 @@ export function hillHeight(x, z) {
   const ring = range * ridges * smooth(hills.from, hills.to, distance)
   const hill = ruzica.height * Math.max(0, 1 - Math.hypot(x - ruzica.x, z - ruzica.z) / ruzica.radius) ** 2
   return Math.max(ring, hill)
-}
-
-/** A picture of the ground, smooth and sharp also far off and at a slant, as the eye sees the ground from a tank. */
-export function groundPicture(file, repeat = 1) {
-  const map = createTexture({ file, repeat })
-  map.colorSpace = THREE.SRGBColorSpace
-  map.magFilter = THREE.LinearFilter
-  map.anisotropy = 8
-  return map
 }
 
 function material(file, color, repeat) {

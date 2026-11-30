@@ -18,6 +18,7 @@ import leadCharacter from '/core3d/actor/characters/leadCharacter.js'
 import worldQueries from '/core3d/actor/characters/worldQueries.js'
 import CharacterAI from '/core/gameplay/controllers/CharacterAI.js'
 import { icons } from '/core/io/icons.js'
+import { uiTexts } from '/ui/texts.js'
 
 const cellSize = 10
 const rows = 6
@@ -70,7 +71,7 @@ const comrades = [partisan, partisanAim, partisanLowpoly, sovietPartisan].map(de
 
 export default class LiberatedCityScene extends Scene3D {
   constructor() {
-    super({ controlKeys: { ...thirdPersonControls, [keys.jump.label]: '', [attackLabels.Enter]: 'shoot' } })
+    super({ controlKeys: { ...thirdPersonControls, [keys.jump.label]: '', [attackLabels.Enter]: uiTexts.controls.shoot } })
   }
 
   async init() {

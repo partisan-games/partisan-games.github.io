@@ -1,49 +1,48 @@
 import { keys, attackLabels, leftPlayerKeys, rightPlayerKeys } from '/core/io/keys.js'
 import { currentStyleClasses, onStyleChange } from './styles.js'
 import { hasBlockingUi } from '/core/io/inputContext.js'
+import { uiTexts } from '/ui/texts.js'
+
+const { controls: action } = uiTexts
 
 export const baseControls = {
-  [keys.left.label]: 'left',
-  [keys.right.label]: 'right',
-  [keys.up.label]: 'forward',
-  [keys.down.label]: 'backward',
+  [keys.left.label]: action.left,
+  [keys.right.label]: action.right,
+  [keys.up.label]: action.forward,
+  [keys.down.label]: action.backward,
 }
 
 export const avatarControls = {
   ...baseControls,
-  [keys.strafeLeft.label]: 'strafe left',
-  [keys.strafeRight.label]: 'strafe right',
-  [keys.run.label]: 'run',
-  [keys.jump.label]: 'jump',
+  [keys.strafeLeft.label]: action.strafeLeft,
+  [keys.strafeRight.label]: action.strafeRight,
+  [keys.run.label]: action.run,
+  [keys.jump.label]: action.jump,
 }
 
 export const fpsControls = {
   ...baseControls,
-  [keys.strafeLeft.label]: 'strafe left',
-  [keys.strafeRight.label]: 'strafe right',
-  [keys.run.label]: 'run',
-  [attackLabels.pointer]: 'attack',
-  [keys.jump.label]: 'jump',
+  [keys.strafeLeft.label]: action.strafeLeft,
+  [keys.strafeRight.label]: action.strafeRight,
+  [keys.run.label]: action.run,
+  [attackLabels.pointer]: action.attack,
+  [keys.jump.label]: action.jump,
 }
 
 export const thirdPersonControls = {
   ...avatarControls,
-  [attackLabels.Enter]: 'attack',
+  [attackLabels.Enter]: action.attack,
 }
 
 export const orbitControls = {
-  'Mouse drag': 'rotate camera',
-  'Mouse wheel': 'zoom',
-  'Right mouse drag': 'pan camera',
+  'Mouse drag': action.rotateCamera,
+  'Mouse wheel': action.zoom,
+  'Right mouse drag': action.panCamera,
 }
 
-const playerControls = playerKeys => ({
-  [playerKeys.left.label]: 'left',
-  [playerKeys.right.label]: 'right',
-  [playerKeys.up.label]: 'up',
-  [playerKeys.down.label]: 'down',
-  [playerKeys.shoot.label]: 'shoot',
-})
+/** What the keys of one of the players who share a keyboard do; `actions` are the ones his game has. */
+export const playerControls = (playerKeys, actions = ['left', 'right', 'up', 'down', 'shoot']) =>
+  Object.fromEntries(actions.map(name => [playerKeys[name].label, action[name]]))
 
 export const tankLeftControls = playerControls(leftPlayerKeys)
 export const tankRightControls = playerControls(rightPlayerKeys)

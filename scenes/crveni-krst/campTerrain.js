@@ -1,9 +1,8 @@
 import { clamp } from '/core/utils.js'
-import { DataTexture, EquirectangularReflectionMapping, LinearFilter, LinearMipmapNearestFilter,
+import { DataTexture, LinearMipmapNearestFilter,
   MeshStandardMaterial, NearestFilter, RGBAFormat, SRGBColorSpace } from 'three'
 import { createGround } from '/core3d/ground.js'
 
-export const horizonColor = 0x26313f
 const groundSize = 130, groundPixels = 512
 const half = groundSize / 2, texel = groundSize / groundPixels
 
@@ -80,31 +79,4 @@ export function createCampGround(layout) {
   ground.material = new MeshStandardMaterial({ map: groundColorMap(layout), roughness: 1 })
   ground.name = 'CampSnow'
   return ground
-}
-
-/** Low shapes outside the camp on an original panoramic night sky. The fog meets the sky at the horizon. */
-export function createCampHorizon() {
-  const width = 512, height = 256
-  const data = new Uint8Array(width * height * 4)
-  for (let x = 0; x < width; x++) {
-    const angle = 2 * Math.PI * x / width
-    const lowRise = .022 + .012 * Math.sin(3 * angle) + .007 * Math.cos(7 * angle)
-    const roof = Math.max(0, 1 - Math.abs((x % 31) - 15) / 6)
-    const settlement = Math.max(0, Math.cos(3 * angle + 1.2))
-    const skyline = lowRise + settlement * (.017 + .024 * roof)
-    for (let y = 0; y < height; y++) {
-      const altitude = Math.PI * ((y + .5) / height - .5)
-      const sky = clamp(altitude / 1.1)
-      const silhouette = clamp((skyline - altitude) * 125) * clamp((altitude + .016) * 78)
-      const i = (y * width + x) * 4
-      data[i] = 38 - 17 * sky - 6 * silhouette
-      data[i + 1] = 49 - 22 * sky - 7 * silhouette
-      data[i + 2] = 63 - 24 * sky - 7 * silhouette
-      data[i + 3] = 255
-    }
-  }
-  const map = texture(data, width, height)
-  map.mapping = EquirectangularReflectionMapping
-  map.minFilter = map.magFilter = LinearFilter
-  return map
 }

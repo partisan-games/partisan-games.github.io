@@ -151,8 +151,6 @@ test('real camp assembly blocks exactly the closed maze edges and lets the open 
   assert.ok(camp.props.flatMap(prop => prop.lights).every(light => light.castShadow && light.shadow.mapSize.x <= 1024
     && light.shadow.camera.far === light.distance), 'the beams stop at walls on screen, with small shadow maps')
   assert.equal(camp.mesh.children.filter(child => child.name === 'CampFence').length, 3, 'all wire and posts use three instanced draws')
-  assert.ok(camp.mesh.children.filter(child => child.name === 'CampFence')
-    .every(child => child.material.userData.outlineParameters.visible === false))
   const crate = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial())
   crate.position.set(-35, .5, -35)
   crate.updateMatrixWorld(true)

@@ -20,6 +20,7 @@ import { createLandPiece, trackModel } from './landscape.js'
 import { landmarks } from './route.js'
 import customStartScreen, { planes } from './startScreen.js'
 import { texts } from '/scenes/texts.js'
+import { uiTexts } from '/ui/texts.js'
 
 const text = texts.ratweek
 
@@ -63,7 +64,7 @@ function createAimMark() {
 export default class WarplaneScene extends Scene3D {
   constructor() {
     super({
-      controlKeys: { ...baseControls, [attackLabels[inputLayouts.warplane.attackKey]]: 'bombs', [keys.attack2.label]: 'machine guns' },
+      controlKeys: { ...baseControls, [attackLabels[inputLayouts.warplane.attackKey]]: uiTexts.controls.bomb, [keys.attack2.label]: uiTexts.controls.machineGun },
       customStartScreen,
       reportText: text.report,
     })

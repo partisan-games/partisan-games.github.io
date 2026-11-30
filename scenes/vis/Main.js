@@ -29,6 +29,7 @@ import { modelPerformance } from '/core/gameplay/modelPerformance.js'
 import customStartScreen, { planes } from './startScreen.js'
 import { texts } from '/scenes/texts.js'
 import { blastDamage, hits } from '/core/gameplay/durability.js'
+import { uiTexts } from '/ui/texts.js'
 
 const text = texts.vis
 
@@ -50,7 +51,7 @@ export const rules = {
 export default class VisScene extends Scene2D {
   constructor() {
     super({
-      controlKeys: { ...baseControls, [attackLabels[inputLayouts.fighterBomber.attackKey]]: 'shoot', [keys.special.label]: 'bomb' },
+      controlKeys: { ...baseControls, [attackLabels[inputLayouts.fighterBomber.attackKey]]: uiTexts.controls.shoot, [keys.special.label]: uiTexts.controls.bomb },
       intro: text.intro,
       reportText: text.report,
       customStartScreen,

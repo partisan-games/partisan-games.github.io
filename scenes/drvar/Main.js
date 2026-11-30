@@ -56,6 +56,7 @@ import Sandbags, { models as sandbagsModels } from '/core3d/actor/buildings/Sand
 import { models as townHouseModels } from '/core3d/actor/buildings/TownHouse.js'
 import { models as drvarPropModels } from '/core3d/actor/buildings/DrvarProp.js'
 import { texts } from '/scenes/texts.js'
+import { uiTexts } from '/ui/texts.js'
 
 const messages = texts.drvar
 
@@ -123,7 +124,7 @@ const postAt = ({ x, z }, inset = yard.inside) => ({
 
 export default class DrvarScene extends Scene3D {
   constructor() {
-    super({ usePointerLock: true, controlKeys: { ...fpsControls, [keys.crouch.label]: 'hold to crouch' },
+    super({ usePointerLock: true, controlKeys: { ...fpsControls, [keys.crouch.label]: uiTexts.controls.sneak },
       intro: messages.intro, reportText: messages.report })
   }
 

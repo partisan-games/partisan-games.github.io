@@ -9,13 +9,14 @@ import Humvee, { models as humveeModels } from '/core3d/physics/Humvee.js'
 import { requestModels } from '/core3d/assets/models.js'
 import { keys } from '/core/io/keys.js'
 import { baseControls } from '/ui/Controls.js'
+import { uiTexts } from '/ui/texts.js'
 
 const { randFloatSpread } = THREE.MathUtils
 
 export default class PhysicsVehicleScene extends Scene3D {
   constructor() {
     super({
-      controlKeys: { ...baseControls, [keys.jump.label]: 'brake' },
+      controlKeys: { ...baseControls, [keys.jump.label]: uiTexts.controls.brake },
     })
   }
 

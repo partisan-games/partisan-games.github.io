@@ -22,6 +22,7 @@ import AirRaids from './AirRaids.js'
 import WaterEffects from './WaterEffects.js'
 import Minefield from './Minefield.js'
 import { texts } from '/scenes/texts.js'
+import { uiTexts } from '/ui/texts.js'
 
 const text = texts.camac
 
@@ -49,7 +50,7 @@ export default class CamacScene extends Scene2D {
   /** `stage` is the one a game starts at, the first unless asked otherwise. */
   constructor({ stage = 0 } = {}) {
     super({
-      controlKeys: { ...baseControls, [keys.down.label]: '', [attackLabels.Space]: 'shoot', [keys.attack2.label]: 'rocket' },
+      controlKeys: { ...baseControls, [keys.down.label]: '', [attackLabels.Space]: uiTexts.controls.shoot, [keys.attack2.label]: uiTexts.controls.rocket },
       intro: text.intro,
       reportText: text.report,
       // a window 1920 px wide shows the channel as before, at its natural size

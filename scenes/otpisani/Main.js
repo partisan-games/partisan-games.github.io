@@ -24,6 +24,7 @@ import ThrownGrenade from './ThrownGrenade.js'
 import ReliefTank from './ReliefTank.js'
 import { texts } from '/scenes/texts.js'
 import { hits } from '/core/gameplay/durability.js'
+import { uiTexts } from '/ui/texts.js'
 
 const text = texts.otpisani
 
@@ -50,7 +51,7 @@ const canShoot = ({ session, ui }) => session.state === 'running' && !ui.screen 
 export default class OtpisaniScene extends Scene2D {
   constructor() {
     super({
-      controlKeys: { [attackLabels.pointer]: 'shoot', [attackLabels.rightPointer]: 'grenade' },
+      controlKeys: { [attackLabels.pointer]: uiTexts.controls.shoot, [attackLabels.rightPointer]: uiTexts.controls.grenade },
       intro: text.intro,
       reportText: text.report,
     })

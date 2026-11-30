@@ -7,23 +7,33 @@ const css = /* css */`
     font-display: swap;
   }
 
+  /* a window with a report takes the same share of every screen as on a laptop, where it reads well, but never so
+     much of its height that it would not fit (owner, 2026-11-30) */
+  .central-screen:has(> .report) {
+    width: clamp(var(--window-min-width), 21vw, 70vh);
+    max-width: calc(100vw - var(--edge) * 2);
+  }
+
   .report {
     background-color: #cccccc;
     background-image: url(/assets/images/ui/document.jpg);
-    background-size: cover;
-    /* as wide as its window, which the rest of the start screen sizes: its own text never widens it */
+    /* the whole paper, its frame too, in its own shape, which a longer text stretches down */
+    background-size: 100% 100%;
+    aspect-ratio: 717 / 632;
+    /* as wide as its window, which the rest of the start screen sizes: its own text never widens it; the letters
+       grow with it, so a line holds as many words on every screen */
     width: 100%;
-    contain: inline-size;
-    min-height: 260px;
+    container-type: inline-size;
 
     & p {
       color: #333;
       font-family: '1942 Report', Courier, monospace;
-      font-size: initial;
+      font-size: max(16px, 5cqw);
       font-weight: bold;
       line-height: 1.2;
       margin: 0;
-      padding: 140px 12% 8px;
+      /* below the counter at the top of the paper */
+      padding: 40% 12% 6%;
       text-shadow: none;
     }
 
@@ -37,6 +47,7 @@ const css = /* css */`
   @media (max-height: 500px) {
     .report {
       min-height: 0;
+      aspect-ratio: auto;
       flex: 1 1 auto;
       overflow-y: auto;
     }

@@ -16,7 +16,7 @@ import FlagBearerSprite from '/core/actor/soldiers/FlagBearerSprite.js'
 import { mainMenuButton } from '/ui/UI.js'
 import { currentStyleClasses } from '/ui/styles.js'
 import { keys, leftPlayerKeys, rightPlayerKeys } from '/core/io/keys.js'
-import Controls from '/ui/Controls.js'
+import Controls, { playerControls } from '/ui/Controls.js'
 import Turns from './Turns.js'
 import CrewRelief from './CrewRelief.js'
 import CannonAI from '/core/gameplay/controllers/CannonAI.js'
@@ -76,13 +76,12 @@ const hill = { height: 1.8, width: .42 }
 /** The history before the match; the messages in play keep to the turns and how to play. */
 
 /** The second player's keys in real time, beside the first one's. */
-const secondPlayerControls = {
-  [rightPlayerKeys.up.label]: 'up', [rightPlayerKeys.down.label]: 'down', [rightPlayerKeys.shoot.label]: 'shoot',
-}
+/** Each player aims his mortar up and down and fires it. */
+const mortarActions = ['up', 'down', 'shoot']
 
 export default class UstanakScene extends Scene2D {
   constructor() {
-    super({ controlKeys: { W: 'up', S: 'down', Space: 'shoot' }, customStartScreen, reportText: text.report,
+    super({ controlKeys: playerControls(leftPlayerKeys, mortarActions), customStartScreen, reportText: text.report,
       view: field, phoneView: phoneField })
   }
 
@@ -257,7 +256,7 @@ export default class UstanakScene extends Scene2D {
     this.realTime = document.querySelector('#start-screen input[name="tempo"]:checked')?.value === 'real-time'
     this.bindKeys()
     if (this.realTime && !this.vsComputer) this.controls2UI = new Controls({ positionClass: 'bottom-right',
-      controlKeys: secondPlayerControls, canToggle: () => this.ui.canToggleControls() })
+      controlKeys: playerControls(rightPlayerKeys, mortarActions), canToggle: () => this.ui.canToggleControls() })
   }
 
   canShoot(side) {

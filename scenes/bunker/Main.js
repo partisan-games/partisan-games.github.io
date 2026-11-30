@@ -20,6 +20,7 @@ import Gunner from '/core/gameplay/controllers/Gunner.js'
 import GrenadierKeys from '/core/gameplay/controllers/GrenadierKeys.js'
 import Mina from './Mina.js'
 import { texts } from '/scenes/texts.js'
+import { uiTexts } from '/ui/texts.js'
 
 const text = texts.bunker
 
@@ -42,7 +43,7 @@ export default class BunkerScene extends Scene2D {
     super({ intro: text.intro,
       reportText: text.report,
       view,
-      controlKeys: { ...baseControls, [attackLabels.Space]: 'throw grenade' } })
+      controlKeys: { ...baseControls, [attackLabels.Space]: uiTexts.controls.grenade } })
   }
 
   init() {

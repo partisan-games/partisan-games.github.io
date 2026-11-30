@@ -1,11 +1,12 @@
 import Scene3D from '/core/Scene3D.js'
 import { sample } from '/core3d/helpers.js'
 import { hemLight } from '/core3d/light.js'
-import { Box3, DirectionalLight, Fog, HemisphereLight, PerspectiveCamera } from 'three'
+import { Box3, Color, DirectionalLight, HemisphereLight, PerspectiveCamera } from 'three'
 import OverlayView from '/core3d/OverlayView.js'
 import campLayout from './campLayout.js'
 import CampEnvironment, { models as campModels } from './CampEnvironment.js'
-import { createCampGround, createCampHorizon, horizonColor } from './campTerrain.js'
+import { createCampGround } from './campTerrain.js'
+import limitVisibility from '/core3d/visibility.js'
 import { description as germanMachineGunner } from '/core3d/actor/derived/ww2/GermanMachineGunner.js'
 import { description as ssSoldier } from '/core3d/actor/derived/ww2/SSSoldier.js'
 import { description as naziOfficer } from '/core3d/actor/derived/ww2/NaziOfficer.js'
@@ -35,6 +36,7 @@ import { keys } from '/core/io/keys.js'
 import PrisonerModel, { PrisonerFootsteps, models as escapeModels, prisonerLooks } from '/core3d/actor/derived/ww2/Prisoner.js'
 import CampNavigation from './CampNavigation.js'
 import { texts } from '/scenes/texts.js'
+import { uiTexts } from '/ui/texts.js'
 
 const text = texts['crveni-krst']
 
@@ -44,13 +46,18 @@ const soldiers = [germanMachineGunner, ssSoldier, naziOfficer, germanFlameThrowe
 const halt = 'halt.mp3'
 /** Everyone in the camp walks on snow. */
 const footing = 'snow'
+/**
+ * A thick snowy mist over the camp at night (owner, 2026-11-30): it thickens from `clear` metres and hides all at
+ * `metres`, and no one sees farther.
+ */
+const mist = { metres: 50, clear: 8, color: 0x6f7988 }
 const shout = { group: 'speech', nearDistance: 4, fadeStart: 20, maxDistance: 32, farCutoff: 2500, maxVoices: 2 }
 
 export default class FpsBaseScene extends Scene3D {
   constructor() {
     super({
       usePointerLock: true,
-      controlKeys: { ...fpsControls, [keys.crouch.label]: 'hold to sneak', [takeWeapon.label]: 'take weapon' },
+      controlKeys: { ...fpsControls, [keys.crouch.label]: uiTexts.controls.sneak, [takeWeapon.label]: uiTexts.controls.takeWeapon },
       intro: text.intro,
       reportText: 'Crveni Krst camp, Niš, 12 February 1942\n\nThe prisoners have planned their breakout. You have overpowered a guard and taken his rifle. Find a way out.',
     })
@@ -59,8 +66,8 @@ export default class FpsBaseScene extends Scene3D {
   async init() {
     this.sceneAudio.output.preload(halt)
     await requestModels([...modelsOf(soldiers), ...firstAidModels, ...campModels, ...escapeModels, prisonerModel], { parallelAnimations: true })
-    this.scene.background = createCampHorizon()
-    this.scene.fog = new Fog(horizonColor, 55, 125)
+    const throughMist = limitVisibility({ scene: this.scene, camera: this.camera, ...mist })
+    this.scene.background = new Color(mist.color)
     this.light = hemLight({ intensity: 1.25, skyColor: 0x9cabcf, groundColor: 0x36332e, scene: this.scene })
     const moon = new DirectionalLight(0xb8caf0, 1.1)
     moon.position.set(-25, 45, 20)
@@ -102,7 +109,7 @@ export default class FpsBaseScene extends Scene3D {
       this.sceneAudio.emit(halt, { profile: shout, spatial: { position: guard.eye } })
       raiseAlarm(guards, guards.find(controller => controller.body === guard))
     }
-    const sees = (guard, prisoner) => enemyWorld.sees(guard.eye, prisoner.eye)
+    const sees = (guard, prisoner) => throughMist(guard.eye, prisoner.eye) && enemyWorld.sees(guard.eye, prisoner.eye)
     const litAt = point => this.camp.litAt(point, enemyWorld.sees)
     this.prisoners = [this.player]
     this.enemies = Array.from({ length: 10 }, () => {

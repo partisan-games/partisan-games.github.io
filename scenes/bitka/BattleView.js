@@ -41,7 +41,12 @@ export default class BattleView {
     frame.clip()
     frame.imageSmoothingEnabled = true
     if (showBattle) {
+      // the battle seen mirrored, the attack going right to left; the logo over it reads as written
+      frame.save()
+      frame.translate(width, 0)
+      frame.scale(-1, 1)
       this.drawBattle(battleTime, scale)
+      frame.restore()
       frame.fillStyle = this.vignette
       frame.fillRect(0, 0, width, height)
     }

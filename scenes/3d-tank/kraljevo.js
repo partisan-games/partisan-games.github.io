@@ -1,8 +1,7 @@
 import * as THREE from 'three'
 import { hits } from '/core/gameplay/durability.js'
 import { loadModel } from '/core3d/loaders.js'
-import { groundPicture } from './valley.js'
-import { morning } from '/core3d/morning.js'
+import groundPicture from './groundPicture.js'
 import optimizeGeometry from '/core3d/assets/optimizeGeometry.js'
 import { loadedModel } from '/core3d/assets/models.js'
 import Milutin, { models as monumentModels } from '/core3d/actor/buildings/Milutin.js'
@@ -24,9 +23,11 @@ import { assets } from '/config.js'
  * monument to the Serbian warriors. The sources name the places, not their distances; these are chosen for play.
  */
 export const kraljevo = {
-  // an early misty morning (owner, 2026-11-30): no one sees farther than the mist lets him, and the low sun stands
-  // `from` the tank, in metres, and on a computer casts the shadows of what lies within `shadows` metres of it
-  visibility: { metres: 150, color: morning.haze },
+  // an early misty morning (owner, 2026-11-30): a white mist, thickening from `clear` metres, hides all at `metres`, and
+  // no one sees farther; the `sky` pales into it. The low sun stands `from` the tank, in metres, and on a computer
+  // casts the shadows of what lies within `shadows` metres of it
+  visibility: { metres: 150, clear: 25, color: 0xdde3e6 },
+  sky: 'linear-gradient(to bottom, #8fa8ba 0%, #dde3e6 50%)',
   sun: { from: [-45, 22, 40], shadows: 40 },
   road: { width: 8, from: -90, to: 215 },
   // lindens strewn over the fields either side of the road, `aside` metres from its middle, from `from` to `to` along

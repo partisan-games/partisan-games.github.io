@@ -50,13 +50,15 @@ test('extended camera motion and actors stay finite as the camera passes through
 
 test('the actual view fades the battle into the wordmark in landscape and portrait frames', () => {
   for (const [canvasWidth, canvasHeight] of [[960, 540], [360, 800]]) {
-    const text = [], transforms = [], battles = []
+    const text = [], transforms = [], battles = [], mirrors = []
     const context = {
       canvas: { width: canvasWidth, height: canvasHeight },
       createRadialGradient: () => ({ addColorStop() {} }),
       save() {}, restore() {}, beginPath() {}, rect() {}, clip() {}, fillRect() {},
       moveTo() {}, lineTo() {}, closePath() {}, fill() {},
       setTransform: (...values) => transforms.push(values),
+      translate: (...values) => mirrors.push(['translate', ...values]),
+      scale: (...values) => mirrors.push(['scale', ...values]),
       fillText(value, x, y) {
         text.push({ value, x, y, alpha: this.globalAlpha, font: this.font })
       },
@@ -66,6 +68,7 @@ test('the actual view fades the battle into the wordmark in landscape and portra
     view.drawBattle = time => battles.push(time)
     view.render(12)
     assert.deepEqual(battles, [12])
+    assert.deepEqual(mirrors, [['translate', 480, 0], ['scale', -1, 1]], 'the battle goes right to left, toward the player')
     assert.equal(text.length, 0)
     view.render(18.6)
     assert.equal(battles.at(-1), 18)

@@ -58,7 +58,7 @@ const folders = {
   // nothing stands in a level before it stands in the catalog (owner, 2026-11-28): the scenery and cover of the games
   // the list of models, and the view of a tower, seen in the tower's story
   'core3d/actor/buildings': ['buildingModels.js', 'BuildingModel.js'],
-  'scenes/3d-tank': ['Main.js', 'kraljevo.js', 'valley.js'],
+  'scenes/3d-tank': ['Main.js', 'kraljevo.js', 'valley.js', 'groundPicture.js'],
 }
 
 /** 3D objects that are actors: the towers that fire. */

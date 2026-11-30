@@ -5,7 +5,7 @@ import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { createCampProp, createCampStudy, campModels } from '/core3d/actor/buildings/CampProp.js'
 import campLayout from '/scenes/crveni-krst/campLayout.js'
-import { createCampGround, createCampHorizon } from '/scenes/crveni-krst/campTerrain.js'
+import { createCampGround } from '/scenes/crveni-krst/campTerrain.js'
 import { createPageElements } from './helpers/dom.js'
 
 const directory = 'assets/models/building/crveni-krst/'
@@ -29,9 +29,6 @@ test('snow compaction follows open camp links and foundations on the existing fl
   assert.ok(tone(storehouse.x, storehouse.z - storehouse.depth / 2 - .1) < tone(storehouse.x, storehouse.z - 8) - 12)
   assert.equal(ground.geometry.index.count, 6)
   assert.ok(ground.receiveShadow)
-  const horizon = createCampHorizon()
-  assert.equal(horizon.mapping, THREE.EquirectangularReflectionMapping)
-  assert.equal(horizon.image.data.length, 512 * 256 * 4)
 })
 
 function textures(t) {

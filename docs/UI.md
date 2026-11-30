@@ -30,7 +30,7 @@ Kako UI izgleda pokazuje [pages/ui.html](../pages/ui.html); ovde su pravila koja
 
 ## Komande, tastatura i touch
 
-- Jedna radnja je jedan red u Controls sa kratkim imenom i javnim tasterima; Esc se ne navodi. Netačne opise ispravljati prema kodu, a za drugi taster iste radnje pitati.
+- Jedna radnja je jedan red u Controls sa kratkim imenom i javnim tasterima; Esc se ne navodi. Ime radnje je jedno za sve igre, malim slovima, iz `uiTexts.controls` u [ui/texts.js](../ui/texts.js), a taster iz [keys.js](../core/io/keys.js) (vlasnik, 2026-11-30); igra ne piše svoje ime radnje ni ime tastera. Netačne opise ispravljati prema kodu, a za drugi taster iste radnje pitati.
 - <a id="skrivena-precica-za-trcanje"></a>Trčanje: javno CapsLock; levi Shift je skrivena prečica.
 - <a id="skrivene-precice-za-bocno-kretanje"></a>Bočno kretanje: javno Q/E; PageUp/PageDown su skrivene. Skrivene tastere ne otkrivati.
 - Igre su za desktop. Na dodirnom ekranu igra koja se pauzira ima dugme pauze gore na sredini; ostala touch dugmad samo kad ih igra zatraži.

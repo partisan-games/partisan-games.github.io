@@ -37,6 +37,8 @@ import { description as chetnikFull } from '/core3d/actor/derived/ww2/Chetnik.js
 import { description as chetnikSubaraFull } from '/core3d/actor/derived/ww2/ChetnikSubara.js'
 import { durability } from '/core/gameplay/durability.js'
 import { texts } from '/scenes/texts.js'
+import { uiTexts } from '/ui/texts.js'
+import { attackLabels } from '/core/io/keys.js'
 
 const text = texts['3d-tank']
 
@@ -68,10 +70,10 @@ const characters = [...Object.values(defenders), ...formation.map(({ description
 export default class Tank3DScene extends Scene3D {
   constructor() {
     super({
-      controlKeys: { ...baseControls, Space: 'hold to charge, release to fire' },
+      controlKeys: { ...baseControls, [attackLabels.Space]: uiTexts.controls.chargeAndFire },
       reportText: text.report,
       intro: text.intro,
-      canvasBackground: morning.sky,
+      canvasBackground: kraljevo.sky,
     })
   }
 

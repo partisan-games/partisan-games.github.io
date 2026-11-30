@@ -37,6 +37,8 @@ import { missions } from './missions.js'
 import Airfield from './Airfield.js'
 import ParallaxLayer from './ParallaxLayer.js'
 import { texts } from '/scenes/texts.js'
+import { uiTexts } from '/ui/texts.js'
+import { attackLabels } from '/core/io/keys.js'
 
 const text = texts['franjo-kluz']
 
@@ -108,7 +110,7 @@ const crashScreenDelay = 1.5
 export default class FranjoKluzScene extends Scene2D {
   constructor({ manager } = {}) {
     super({
-      controlKeys: { ...baseControls, Space: 'Machine gun', [inputLayouts.potez.bombKey]: 'Drop bomb' },
+      controlKeys: { ...baseControls, [attackLabels.Space]: uiTexts.controls.machineGun, [inputLayouts.potez.bombKey]: uiTexts.controls.bomb },
       intro: text.intro,
       view,
       phoneView,
