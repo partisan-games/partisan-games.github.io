@@ -46,30 +46,31 @@ test('it banks into a move across, the way it moves', () => {
   assert.ok(plane.roll < -.2, `it banks right: ${plane.roll}`)
 })
 
-test('keys fire a missile, and the next only after its reload of game time; it bursts on a building and destroys it', () => {
+test('keys drop a bomb, and the next only after its reload of game time; it falls on a building and destroys it', () => {
   const clock = new GameClock()
-  // a building ahead and below, where the missile's dive from 29 m up takes it
-  const target = new Building({ x: 0, y: 5, z: -40, size: { length: 30, height: 10, width: 30 } })
+  // a building below, where the bombs fall from 29 m up as the world here stands still
+  const target = new Building({ x: 0, y: 5, z: 0, size: { length: 30, height: 10, width: 30 } })
   const plane = new Warplane({ clock, targets: [target], height: 29 })
   const keys = new WarplaneKeys(plane, { attack: true })
   keys.update()
   keys.update()
-  assert.equal(plane.shotsFired, 1)
+  assert.equal(plane.bombsDropped, 1)
   fly(plane, clock, warplane.reload + 1 / 30)
   keys.update()
-  assert.equal(plane.shotsFired, 2)
-  fly(plane, clock, 1)
-  assert.ok(target.dead, 'one missile destroys a building')
-  assert.ok(plane.missiles.projectiles.some(missile => missile.bursts > 0))
+  assert.equal(plane.bombsDropped, 2)
+  fly(plane, clock, 1.5)
+  assert.ok(target.dead, 'one bomb destroys a building')
+  assert.ok(plane.bombs.projectiles.some(bomb => bomb.bursts > 0))
 })
 
-test('a missile fired now strikes the ground the aim shows, as that ground comes at the plane, and nothing beyond it', () => {
+test('a bomb dropped now strikes the ground the aim shows, ahead of the plane as that ground comes at it, and nothing beyond it', () => {
   for (const [beyond, struck] of [[0, true], [30, false]]) {
     const clock = new GameClock(), plane = new Warplane({ clock, groundAt: () => 2 })
     const { x, z } = plane.aim()
+    assert.ok(z < plane.z - 50, `the aim is well ahead of the plane: ${z}`)
     const target = new Building({ x, y: 4, z: z - beyond, size: { length: 8, height: 4, width: 8 } })
     plane.targets.push(target)
-    plane.fire()
+    plane.dropBomb()
     // the world moves past the plane, as in the game
     for (let i = 0; i < 90; i++) {
       clock.advance(1 / 30)
@@ -80,13 +81,13 @@ test('a missile fired now strikes the ground the aim shows, as that ground comes
   }
 })
 
-test('a missile that misses bursts on the ground', () => {
+test('a bomb that misses bursts on the ground', () => {
   const clock = new GameClock(), plane = new Warplane({ clock, groundAt: () => 2 })
-  plane.fire()
-  fly(plane, clock, 2)
-  const [missile] = plane.missiles.projectiles
-  assert.equal(missile.bursts, 1)
-  assert.equal(missile.y, 2)
+  plane.dropBomb()
+  fly(plane, clock, 3)
+  const [bomb] = plane.bombs.projectiles
+  assert.equal(bomb.bursts, 1)
+  assert.equal(bomb.y, 2)
 })
 
 test('a landed warplane slows down the same at 30 and at 60 frames a second', () => {
@@ -110,7 +111,7 @@ test('a destroyed warplane settles on elevated ground and cannot resume flight',
   assert.equal(plane.speed, 0)
   assert.equal(plane.airborne, false)
   near(plane.y, 6 + plane.size.height * 2 / 3)
-  assert.equal(plane.fire(), false)
+  assert.equal(plane.dropBomb(), false)
 })
 
 test('a tower fires at a target in range every interval of game time, and its rounds hit', () => {
@@ -195,7 +196,7 @@ test('the bomber\'s guns fire only while held, lead a crossing fighter and shoot
   fighter.setState('extend')
   fighter.goal = { x: 1000, y: bomber.y, z: -80 }
   const guns = new GunTurrets({ plane: bomber, targets: [fighter], clock })
-  const keys = new WarplaneKeys(bomber, { attack2: false }, guns)
+  const keys = new WarplaneKeys(bomber, { attack2: false }, { guns })
   keys.update()
   play(clock, [fighter, guns], .5)
   assert.equal(guns.shotsFired, 0, 'they hold their fire until the player fires')
@@ -254,11 +255,11 @@ test('the guns aim only at a living fighter within their range', () => {
   assert.equal(guns.target, null)
 })
 
-test('a missile leaves the plane at its launch height, low in the fuselage of its model', () => {
+test('a bomb leaves the plane at its launch height, low in the fuselage of its model', () => {
   const plane = new Warplane({ clock: new GameClock(), height: 20, launchHeight: .3 })
-  assert.equal(plane.fire(), true)
-  const [missile] = plane.missiles.projectiles.filter(round => round.active)
-  assert.deepEqual([missile.x, missile.y, missile.z], [plane.x, 20.3, plane.z])
+  assert.equal(plane.dropBomb(), true)
+  const [bomb] = plane.bombs.projectiles.filter(round => round.active)
+  assert.deepEqual([bomb.x, bomb.y, bomb.z], [plane.x, 20.3, plane.z])
 })
 
 test('a bomber flies, lasts, fires and hits as its model does', () => {
@@ -266,9 +267,9 @@ test('a bomber flies, lasts, fires and hits as its model does', () => {
   const plane = new Warplane({ clock, performance })
   assert.equal(plane.speed, warplane.speed * 1.2)
   assert.equal(plane.health.maximum, 300)
-  assert.equal(plane.fire(), true)
+  assert.equal(plane.dropBomb(), true)
   fly(plane, clock, warplane.reload / 2 + 1 / 30)
-  assert.equal(plane.fire(), true, 'twice the bomb rate, half the wait')
+  assert.equal(plane.dropBomb(), true, 'twice the bomb rate, half the wait')
   const guns = new GunTurrets({ plane, clock })
   guns.firing = true
   guns.update(1 / 30)

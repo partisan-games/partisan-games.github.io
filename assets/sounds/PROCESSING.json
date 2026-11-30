@@ -417,15 +417,6 @@
       "bytes": 34604
     },
     {
-      "file": "rocket-thrust.mp3",
-      "candidate": "13",
-      "source": "https://freesound.org/people/qubodup/sounds/146770/",
-      "license": "CC0-1.0",
-      "review": "Measured after processing; not auditioned, checked in a browser, or verified in a full game mix",
-      "prepared_sha256": "23989578e6bc77b24c8f238fbc482a623188277812ddc54d5907e5eae4bad749",
-      "bytes": 105721
-    },
-    {
       "file": "footstep-gravel-01.mp3",
       "candidate": "04",
       "source": "https://freesound.org/people/IENBA/sounds/818562/",

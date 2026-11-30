@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { assets } from '/config.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import { audioPoint } from '/core/io/audio/audio3d.js'
 import { shootDecals } from '/core3d/decals.js'
@@ -7,24 +8,36 @@ import { shootDecals } from '/core3d/decals.js'
 const scorchSize = { least: 6, most: 9 }
 const down = { x: 0, y: -1, z: 0 }
 
-const missileMesh = new THREE.Mesh(new THREE.CylinderGeometry(.4, .4, 2), new THREE.MeshBasicMaterial({ color: 0x333333 }))
-missileMesh.rotateX(Math.PI * .5)
+/** The picture of a falling bomb, nose down, as the 2D games show it: its size in pixels, and how long it is in metres. */
+const bombPicture = { src: 'items/bomba.png', width: 48, height: 114, length: 1.6 }
+const textureLoader = new THREE.TextureLoader()
 
-/** A missile in flight: its body and the roar of its rocket, seen while it flies. */
-class MissileModel {
-  constructor(body) {
+/** The look all the bombs of one plane share: the picture, upright and as long as a bomb, facing the camera. */
+function bombLook() {
+  const { src, width, height, length } = bombPicture
+  const map = textureLoader.load(assets.images + src)
+  map.colorSpace = THREE.SRGBColorSpace
+  map.magFilter = THREE.NearestFilter
+  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map, alphaTest: .5 }))
+  sprite.scale.set(length * width / height, length, 1)
+  return sprite
+}
+
+/** A bomb falling: its picture and the whistle of its fall, seen and heard while it falls. */
+class BombModel {
+  constructor(body, look) {
     this.body = body
-    this.mesh = missileMesh.clone()
-    this.thrustSound = new Sound('rocket-thrust.mp3', { volume: .3, loop: true, profile: 'flight', spatial: audioPoint(this) })
-    this.sounds = [this.thrustSound]
+    this.mesh = look
+    this.fallSound = new Sound('shell-flight.mp3', { volume: .45, loop: true, profile: 'flight', spatial: audioPoint(this) })
+    this.sounds = [this.fallSound]
   }
 
   update() {
     const { body, mesh } = this
-    const flying = body.state === 'flight'
-    mesh.visible = flying
+    const falling = body.state === 'flight'
+    mesh.visible = falling
     mesh.position.set(body.x, body.y, body.z)
-    this.thrustSound.setPlaying(flying)
+    this.fallSound.setPlaying(falling)
   }
 }
 
@@ -62,8 +75,8 @@ function onShaft(part) {
  * How a warplane looks and sounds in 3D: its model where the body flies, nosed up as it pitches and banked as it rolls,
  * its propellers turning as fast as it flies, its own ones named in `propellerNames` and the `propeller` given, set at
  * `propellerPlace`, or the blades of `discPropellers` over the discs its model has for them, smoke trailing from the first hit on, its engine while it flies and, when it comes down shot, the
- * blast and crash of its fall, its wreck burning and the scorch on the ground under it, which `impactAt(from, direction, far)` finds, as `worldQueries` gives; its missiles,
- * if it fires them, and the blast and bang where each one bursts. It only reads the body.
+ * blast and crash of its fall, its wreck burning and the scorch on the ground under it, which `impactAt(from, direction, far)` finds, as `worldQueries` gives; its bombs,
+ * if it drops them, and the blast and bang where each one bursts. It only reads the body.
  */
 export default class WarplaneModel {
   constructor(body, { mesh, propeller, propellerPlace = [0, .63, -.5], propellerNames = [], discPropellers, impactAt }) {
@@ -93,12 +106,12 @@ export default class WarplaneModel {
       return [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1)]
         .reduce((best, axis) => along(axis) > along(best) ? axis : best)
     })
-    this.missiles = []
+    this.bombs = []
     this.bursts = new Map()
     this.engineSound = new Sound('engine-aircraft.mp3', { volume: .25, loop: true, profile: 'engine', spatial: audioPoint(this) })
     this.crashSound = new Sound('metal-impact.mp3', { profile: 'impact', spatial: audioPoint(this) })
     this.sounds = [this.engineSound, this.crashSound]
-    this.audioChildren = this.missiles
+    this.audioChildren = this.bombs
     this.seen = { hits: 0, crashed: false }
     import('/core3d/Particles.js').then(({ Explosion, Smoke, Fire }) => {
       this.explosion = new Explosion({ size: 4 })
@@ -113,14 +126,15 @@ export default class WarplaneModel {
     mesh.rotation.set(body.pitch, body.yaw - Math.PI / 2, body.roll)
   }
 
-  /** A model for each missile of the pool, if it fires missiles, made the first time the pool has it. */
-  syncMissiles() {
-    for (const missile of (this.body.missiles?.projectiles ?? []).slice(this.missiles.length)) {
-      const model = new MissileModel(missile)
-      this.missiles.push(model)
+  /** A model for each bomb of the pool, if it drops bombs, made the first time the pool has it. */
+  syncBombs() {
+    for (const bomb of (this.body.bombs?.projectiles ?? []).slice(this.bombs.length)) {
+      this.look ??= bombLook()
+      const model = new BombModel(bomb, this.look.clone())
+      this.bombs.push(model)
       this.mesh.parent?.add(model.mesh)
       this.audioScene?.attach(model)
-      this.bursts.set(missile, missile.bursts)
+      this.bursts.set(bomb, bomb.bursts)
     }
   }
 
@@ -153,12 +167,12 @@ export default class WarplaneModel {
     fire.update(dt, t, { min: -body.size.height, max: 0 })
   }
 
-  /** Where a missile has burst since the last frame, the blast flares and bangs. */
+  /** Where a bomb has burst since the last frame, the blast flares and bangs. */
   showBursts() {
-    for (const { body: missile } of this.missiles) {
-      if (missile.bursts === this.bursts.get(missile)) continue
-      this.bursts.set(missile, missile.bursts)
-      const point = { x: missile.x, y: missile.y, z: missile.z }
+    for (const { body: bomb } of this.bombs) {
+      if (bomb.bursts === this.bursts.get(bomb)) continue
+      this.bursts.set(bomb, bomb.bursts)
+      const point = { x: bomb.x, y: bomb.y, z: bomb.z }
       if (this.explosion) {
         this.explosion.reset({ pos: new THREE.Vector3(point.x, point.y, point.z), unitAngle: .2 })
         if (!this.explosion.mesh.parent) this.mesh.parent?.add(this.explosion.mesh)
@@ -207,14 +221,14 @@ export default class WarplaneModel {
     // the smoke trails longer the more of its health it has lost, whatever its health
     this.smoke?.update(dt, t, { min: 5 * body.health.current / body.health.maximum - 5 })
     this.propellers.forEach((propeller, i) => propeller.rotateOnAxis(this.propellerAxes[i], -body.speed * dt))
-    this.syncMissiles()
-    this.missiles.forEach(missile => missile.update())
+    this.syncBombs()
+    this.bombs.forEach(bomb => bomb.update())
     this.showBursts()
     this.explosion?.expand({ velocity: 1.1, maxRounds: 30 })
   }
 
   end() {
-    this.missiles.forEach(missile => missile.mesh.removeFromParent())
+    this.bombs.forEach(bomb => bomb.mesh.removeFromParent())
     this.explosion?.mesh.removeFromParent()
     this.fire?.mesh.removeFromParent()
     this.scorch?.removeFromParent()

@@ -26,7 +26,7 @@ Kako UI izgleda pokazuje [pages/ui.html](../pages/ui.html); ovde su pravila koja
 - Uvod je jedna kratka rečenica zadatka; početni prozor ima samo Start, osim igara sa izborom režima ili aktera.
 - Pauza: **Main menu, Settings, Continue, Play again**. Ishod: **Main menu, Play again**. Greška: samo meni.
 - Esc tokom igre pauzira; u prozorima ne radi ništa. Poruka se ne prikazuje dok je otvoren centralni prozor.
-- Ista radnja ima isti simbol u dugmetu i HUD-u ([icons](../core/io/icons.js)): pucanje 💥, udarac 👊, magija ✨, municija slika metka.
+- Ista radnja ima isti simbol u dugmetu i HUD-u ([icons](../core/io/icons.js)): pucanje 💥, udarac 👊, magija ✨, ručna bomba kašikara, avionska bomba svoja slika, municija slika metka.
 
 ## Komande, tastatura i touch
 

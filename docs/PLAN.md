@@ -11,7 +11,6 @@ Trajni spisak otvorenih poslova i ideja; završene stavke se uklanjaju, ovaj dok
 | 2 | [IG-35](#ig-35) | Prikazati igre na telefonu i prilagoditi ih | Claude, vlasnik | 📋 TODO |
 | 3 | [AR-02](#ar-02) | Nacrtati standardna stanja koja nedostaju 2D akterima | Codex | 📋 TODO |
 | 4 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
-| 5 | [TZ-02](#tz-02) | Uskladiti zdravlje i štetu pešadije, vozila, tenkova i aviona | Claude, Codex, vlasnik | 📋 TODO |
 
 
 ## Održavanje plana
@@ -34,6 +33,7 @@ Okvir, logika i izvori su u [KONTEKST](KONTEKST.md#demolish-barricades), a izgle
 Pregled 2D kataloga (2026-11-29) prema [standardnim stanjima](ARHITEKTURA.md#standardna-stanja-aktera): ovim akterima nedostaju nacrtani klipovi. Crteži idu po [pravilima arta](ART.md), bez improvizovanih oblika.
 
 - [ ] Italijanski strelac iz Ustanka: dodati stojeći `idle` i `attack` uz postojeće klečeće poze, u oba njegova pogleda.
+- [ ] Minobacač iz Ustanka: dodati `damaged` stanje.
 - [ ] Fiat CR.42 i IMAM Ro.57: oštećeno stanje i olupina.
 
 <a id="ig-35"></a>
@@ -50,17 +50,6 @@ Odloženo (vlasnik, 2026-11-28). Bot igra nivo stotinama puta kroz logiku igre, 
 
 - [ ] Napisati bota i taktike za Kraljevo, pa za ostale igre.
 - [ ] Uvesti podešavanje tri nivoa težine za sve igre (vlasnik, 2026-11-28): jedan modul sa tri nivoa kao množiocima štete, preciznosti i reakcije neprijatelja i zdravlja igrača, srednji je današnja igra, sačuvan u [podešavanjima](../ui/settings.js); svaka igra ga primenjuje na svoja tri-četiri mesta ([pravilo](ARHITEKTURA.md#obrasci-pri-nadogradnji)), a izbor na ekranu traži odobren tekst. Bot meri svaki nivo posebno.
-
-<a id="tz-02"></a>
-### TZ-02 · Zajednička skala zdravlja i štete
-
-**Cilj (vlasnik, 2026-11-29):** približno realni odnosi izdržljivosti vojnika, vozila, tenkova i aviona, isti u 2D, 3D i katalogu; težina igre sme da se promeni.
-
-**Stanje:** skala je usvojena i upisana u [durability](../core/gameplay/durability.js) i [STATISTIKE](STATISTIKE.md#zdravlje-i-šteta); izgled oštećenja zavisi od udela zdravlja. Kraljevo i Franjo Kluz su prebačeni i vlasnik je proverio njihovu težinu (2026-11-30).
-
-- [ ] **Primena i provera.** Svi akteri i scene su prebačeni na čiste vrednosti iz tabele, i za igrača, bez olakšica; dosadašnja težina igara nije merilo (vlasnik, 2026-11-30). Zgrade su dobile svoju vrstu, 800, kao laki tenk, ne više (vlasnik, 2026-11-30). Pravila su upisana u [ARHITEKTURA](ARHITEKTURA.md#gradivni-blokovi), [STATISTIKE](STATISTIKE.md#zdravlje-i-šteta) i [KATALOG](KATALOG.md). Vlasnik je odlučio o svemu što je postalo preteško (2026-11-30). Ostaje: testirati pri komitu, vlasnik isprobava težinu, pa ukloniti stavku.
-
-**Gotovo kada:** broj zdravlja ima isto značenje u celom projektu, odnosi oružja i ciljeva odgovaraju usvojenoj tabeli, katalog i igra ne daju različite osnovne vrednosti istom modelu, a vlasnik je proverio novu težinu. Precizna balistika, oklop sa probojem i zasebni oštećivi delovi nisu deo ovog zadatka.
 
 ## Ideje za kasnije
 

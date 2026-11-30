@@ -18,7 +18,7 @@ const folders = {
     'ShoreMachineGunSprite.js', 'ShoreDestruction.js', 'shoreNestArt.js'],
   'core/actor/soldiers': ['courierArt.js', 'machineGunnerArt.js', 'SideSoldierSprite.js', 'CannonCrewSprite.js', 'MortarCrewSprite.js',
     'FlagBearerSprite.js', 'flagBearerArt.js', 'Flag.js', 'MachineGunnerSprite.js', 'grenadierArt.js',
-    'FrontSoldierSprite.js', 'frontAnimation.js', 'frontEnemyArt.js', 'frontStandingArt.js', 'cetnikArt.js'],
+    'FrontSoldierSprite.js', 'frontAnimation.js', 'frontEnemyArt.js', 'frontStandingArt.js', 'cetnikArt.js', 'kerovicArt.js'],
   'core/actor/vehicles': ['TankSprite.js', 'VehicleSprite.js', 'GunCarrierSprite.js', 'RoadVehicleSprite.js', 'roadVehicleArt.js',
     'CrossingVehicle.js'],
   // a bomber's guns are seen in the story of the fighter they fire at
@@ -40,7 +40,8 @@ const folders = {
   'scenes/otpisani': ['Main.js', 'streets.js', 'Panorama.js', 'AmbushView.js', 'CrossingTank.js', 'CrossingArmoredCar.js',
     'ThrownGrenade.js', 'ReliefTank.js'],
   'scenes/ustanak': [
-    'Main.js', 'startScreen.js', 'Turns.js', 'airTarget.js', 'Battlefield.js', 'GroundLayer.js', 'Terrain.js', 'Wind.js', 'WindEffects.js',
+    'Main.js', 'startScreen.js', 'Turns.js', 'CrewRelief.js', 'airTarget.js', 'Battlefield.js', 'GroundLayer.js', 'Terrain.js', 'Wind.js',
+    'WindEffects.js',
   ],
   'scenes/tenkici': ['Main.js', 'startScreen.js', 'BattleBackground.js', 'renderLayers.js'],
   'scenes/vis': [
@@ -51,7 +52,7 @@ const folders = {
   // through their owning character stories rather than as duplicate actors.
   'core3d/actor/derived/ww2': ['PartisanAim.js', 'partisanLooks.js', 'italianLooks.js', 'shapeM33.js', 'soldierFace.js', 'savoBlouse.js'],
   'core3d/actor/derived': ['RenaultTracks.js', 'HotchkissTracks.js', 'tankCondition.js'],
-  // bases of the planes, a plane's look, and its missile, seen in the planes' stories
+  // bases of the planes, and a plane's look, seen in the planes' stories
   // the planes are looks of the Warplane body, seen in its' stories
   'core3d/aircraft/derived': ['Bomber.js', 'FlyingFortress.js', 'Liberator.js', 'Messerschmitt.js', 'Mitchell.js', 'Spitfire.js'],
   // nothing stands in a level before it stands in the catalog (owner, 2026-11-28): the scenery and cover of the games

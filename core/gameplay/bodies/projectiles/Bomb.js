@@ -7,6 +7,9 @@ import { earthGravity } from '../../gravity.js'
  */
 export const bomb = { fall: 16.21 / earthGravity }
 
+/** How hard a bomb is pulled down in a world of `gravity`. */
+export const bombPull = gravity => gravity * bomb.fall
+
 const states = {
   idle: {
     enter: bomb => {
@@ -41,7 +44,7 @@ export default class Bomb extends Body {
 
   /** How hard it is pulled down: its world's gravity, as much stronger as its games drop bombs. */
   get pull() {
-    return this.gravity * bomb.fall
+    return bombPull(this.gravity)
   }
 
   get active() {

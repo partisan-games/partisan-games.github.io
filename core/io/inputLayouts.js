@@ -7,8 +7,8 @@ import { attackLabels } from './keys.js'
  * the buttons on the screen; a first-person player looks round with the mouse or a finger. The Potez drops a bomb on its `bombKey`, Enter, or the 💣 button.
  */
 export const inputLayouts = {
-  warplane: { attackKey: 'Space', buttonDict: { attack: icons.rocket, attack2: icons.shoot } },
-  grenadier: { attackKey: 'Space', buttonDict: { attack: icons.bomb } },
+  warplane: { attackKey: 'Space', buttonDict: { attack: icons.bomb, attack2: icons.shoot } },
+  grenadier: { attackKey: 'Space', buttonDict: { attack: icons.grenade } },
   boat: { attackKey: 'Space', buttonDict: { attack: icons.shoot, attack2: icons.rocket } },
   potez: { attackKey: 'Space', buttonDict: { attack: icons.shoot, special: icons.bomb }, bombKey: attackLabels.Enter },
   // a finger on the game turns the view, so on a touch screen the fire button shoots; the mouse needs none

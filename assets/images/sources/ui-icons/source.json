@@ -1,6 +1,6 @@
 {
   "image": "../../ui/pixel-icons.webp",
-  "sha256": "b251793936cb470df0327e0ea8cd58fcbf2b1a0f78251b07e2d653e360bdece8",
+  "sha256": "5e81745aad5815cd0bd8ba5a47ecd19f89ff4a6af0c1fc56461b7032320af112",
   "cell": {
     "width": 64,
     "height": 64
@@ -81,16 +81,20 @@
       "x": 192,
       "y": 128
     },
-    "bomb": {
+    "grenade": {
       "x": 256,
       "y": 128
     },
-    "rocket": {
+    "bomb": {
       "x": 320,
       "y": 128
     },
-    "take": {
+    "rocket": {
       "x": 0,
+      "y": 192
+    },
+    "take": {
+      "x": 64,
       "y": 192
     }
   }

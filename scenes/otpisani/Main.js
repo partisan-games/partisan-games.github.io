@@ -427,7 +427,7 @@ export default class OtpisaniScene extends Scene2D {
       <div class="top-right">
         ${healthBar(this.health.current / this.health.maximum)}
         <div>${this.reloadTime > 0 ? 'Reloading…' : `Ammo: ${this.ammunition}`}</div>
-        <button class="hud-button" data-grenade aria-label="Grenades" aria-pressed="${this.grenadeArmed}" ${this.grenades ? '' : 'disabled'}>${icons.bomb} ${this.grenades}</button>
+        <button class="hud-button" data-grenade aria-label="Grenades" aria-pressed="${this.grenadeArmed}" ${this.grenades ? '' : 'disabled'}>${icons.grenade} ${this.grenades}</button>
       </div>
     `
   }

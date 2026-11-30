@@ -63,7 +63,7 @@ function createAimMark() {
 export default class WarplaneScene extends Scene3D {
   constructor() {
     super({
-      controlKeys: { ...baseControls, [attackLabels[inputLayouts.warplane.attackKey]]: 'rockets', [keys.attack2.label]: 'machine guns' },
+      controlKeys: { ...baseControls, [attackLabels[inputLayouts.warplane.attackKey]]: 'bombs', [keys.attack2.label]: 'machine guns' },
       customStartScreen,
       reportText: text.report,
     })
@@ -144,7 +144,7 @@ export default class WarplaneScene extends Scene3D {
     this.guns = new GunTurrets({ plane: body, targets: this.fighters, clock: this.session.clock, turrets: description.turrets })
     this.add(this.guns, new ProjectilesModel(this.guns, { shotSound: 'aircraft-gun.mp3' }))
     this.fighterWait.start(fighterWaits.first)
-    this.controllers.push(new WarplaneKeys(body, new Input(inputLayouts.warplane), this.guns))
+    this.controllers.push(new WarplaneKeys(body, new Input(inputLayouts.warplane), { guns: this.guns }))
     this.audioPlayer = () => model
     // the camera flies behind the plane, never turning with it
     const chase = new ChaseCamera({ camera: this.camera, mesh: model.mesh, rotate: false, speed: body.speed * .75,
@@ -156,7 +156,7 @@ export default class WarplaneScene extends Scene3D {
     this.add(body, model, { update: () => this.followPlane() })
   }
 
-  /** The mark on the ground where a missile fired now would strike, while the plane can fire. */
+  /** The mark on the ground where a bomb dropped now would strike, while the plane can drop one. */
   showAim() {
     const { player, aimMark } = this
     const aim = player.alive && !player.landing && player.aim()

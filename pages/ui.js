@@ -49,7 +49,7 @@ const hud = [
   }],
   ['Municija i bombe', () => `<div><img src="${assets.images}${iconImages.ammunition}" alt="Rounds" width="32" height="8"> 120
     <br>${icons.bomb.repeat(3)}</div>`],
-  ['Bombe (Otpisani)', () => `<button class="hud-button" aria-label="Grenades" aria-pressed="true">${icons.bomb} 3</button>`],
+  ['Bombe (Otpisani)', () => `<button class="hud-button" aria-label="Grenades" aria-pressed="true">${icons.grenade} 3</button>`],
   ['Kontrole', classes => {
     const controls = new Controls({ controlKeys: baseControls, positionClass: '', canToggle: () => true })
     controls.stopRestyling()

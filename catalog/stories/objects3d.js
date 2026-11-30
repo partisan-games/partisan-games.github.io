@@ -88,14 +88,14 @@ const fighter = plane => async stage => {
     { target: standIn, clock: stage.session.clock, ...place, y: 20 })
   stage.add(body, model, guns)
   stage.controllers.push({ update: () => Object.assign(body, place) })
-  // the game's keys fly it and fire its guns, as the warplanes are flown
-  playerControls(stage, input => new WarplaneKeys(body, input), inputLayouts.warplane)
+  // the game's keys fly it as the warplanes are flown, and Space fires its guns
+  playerControls(stage, input => new WarplaneKeys(body, input, { attack: () => body.fire() }), inputLayouts.warplane)
   return body
 }
 
 /**
  * A bomber of Ratweek, of `plane`'s module, over the stage, flying on in place, flown with the game's own controls: the arrows steer it,
- * Space fires a rocket and C, held, its guns, on the keyboard or the buttons on the screen. Its guns fire at an unseen
+ * Space drops a bomb and C, held, its guns, on the keyboard or the buttons on the screen. Its guns fire at an unseen
  * stand-in for a fighter circling it, ahead, above and behind in turn, so each turret's arc shows.
  */
 const bomber = (plane, looks) => async(stage, _way, look) => {
@@ -107,7 +107,7 @@ const bomber = (plane, looks) => async(stage, _way, look) => {
   }
   const guns = new GunTurrets({ plane: body, clock: stage.session.clock, turrets: plane.description.turrets })
   stage.add(body, model, guns, new ProjectilesModel(guns, { shotSound: 'aircraft-gun.mp3' }))
-  playerControls(stage, input => new WarplaneKeys(body, input, guns), inputLayouts.warplane)
+  playerControls(stage, input => new WarplaneKeys(body, input, { guns }), inputLayouts.warplane)
   const fighter = new Dummy({ size: { length: 9, height: 3, width: 10 } })
   guns.targets.push(fighter)
   let around = 0

@@ -4,7 +4,7 @@ import { loadedModel } from '/core3d/assets/models.js'
 import { modelSize } from '/core3d/actor/characters/CharacterModel.js'
 import WarplaneModel from './WarplaneModel.js'
 
-/** How high in the model, as a share of its height from its lowest point, its missiles leave it. */
+/** How high in the model, as a share of its height from its lowest point, its bombs leave it. */
 const belly = .2
 
 /**
@@ -15,7 +15,7 @@ const belly = .2
 export default function makeWarplane({ model, propeller, propellerNames, discPropellers, physical, performance },
   options = {}, { impactAt } = {}) {
   const mesh = loadedModel(model)
-  // missiles leave from low in the fuselage, wherever the model has its origin
+  // bombs leave from low in the fuselage, wherever the model has its origin
   const { min, max } = new Box3().setFromObject(mesh)
   const body = new Warplane({ size: modelSize(mesh), launchHeight: min.y + (max.y - min.y) * belly, performance, ...options })
   body.physical = physical

@@ -116,6 +116,18 @@ def grenade():
     return a.finish()
 
 
+def aerial_bomb():
+    a = Icon()
+    a.poly([(19, 5), (45, 5), (36, 19), (28, 19)], OLIVE)
+    a.line([(32, 5), (32, 19)], "#4c5340", 2)
+    a.poly([(23, 24), (27, 18), (37, 18), (41, 24), (43, 40), (40, 51), (32, 58),
+            (24, 51), (21, 40)], OLIVE, width=3)
+    a.line([(27, 26), (25, 40), (27, 50)], "#b6bb91", 2.5, True)
+    a.line([(22.5, 28), (41.5, 28)], GOLD, 2.5)
+    a.line([(22.5, 28), (41.5, 28)], INK, .8)
+    return a.finish()
+
+
 def rocket():
     a = Icon()
     a.poly([(17, 41), (21, 38), (27, 44), (17, 54), (8, 56), (12, 48)], RED)
@@ -238,7 +250,8 @@ def icons():
         "jump": jump,
         "sneak": jump.transpose(Image.Transpose.FLIP_TOP_BOTTOM),
         "shoot": shooting(),
-        "bomb": grenade(),
+        "grenade": grenade(),
+        "bomb": aerial_bomb(),
         "rocket": rocket(),
         "take": hand(),
     }
