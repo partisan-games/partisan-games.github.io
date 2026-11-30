@@ -124,7 +124,7 @@ Sklopive sekcije koriste native `details`/`summary`; `summary` mora biti UI cilj
 
 - 3D lik se ne može napraviti u unit testu bez učitanog modela, pa 3D priče proverava browser. Top iz igre Battle for Jablanica ima priču bez fizike: posada puni top i trgne se pri opaljenju, a let granate i rušenje tvrđave ostaju u igri (odluka vlasnika, 2026-11-23).
 - Katalog je za predmete i aktere, ne za prikaz scena (odluka vlasnika, 2026-11-25): pozornica prikazuje jednog aktera, a protivnika ili metu mu zamenjuje nevidljivi zamenik, kao lovcu Bf 109 zamenik bombardera. Više aktera koji deluju jedan na drugog uvodi se tek ako vlasnik to zatraži.
-- [Nemac](../pages/catalog.html#2d/vojnici/nemci/pesadijski-mitraljezac) i [Četnik](../pages/catalog.html#2d/vojnici/cetnici/strelac-sajkaca/spreda) imaju celu figuru koja hoda, nišani, puca i ostaje na zemlji posle pada. U Neretvi se Nemci zaklanjaju u rovovima, a četnici iza gomila kamenja. [Zakloni](../core/objects/Cover.js) su zasebna scenografija.
+- [Nemac](../pages/catalog.html#2d/vojnici/nemci/pesadijski-strelac-rov) i [Četnik](../pages/catalog.html#2d/vojnici/cetnici/strelac-sajkaca/spreda) imaju celu figuru koja hoda, nišani, puca i ostaje na zemlji posle pada. U Neretvi se Nemci zaklanjaju u rovovima, a četnici iza gomila kamenja. [Zakloni](../core/objects/Cover.js) su zasebna scenografija.
 - Namerno nije preuzeto: biblioteka Storybook i React (traže build), kontrole iz unutrašnjih polja objekta (daju besmislena polja) i upravljanje vremenom igre, poput pauze ili usporavanja (vlasniku ne treba).
 
 ## Uniforma i pripadnost

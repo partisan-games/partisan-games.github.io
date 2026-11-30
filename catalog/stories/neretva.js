@@ -8,7 +8,7 @@ import scales from '../scales.js'
 const game = gameTitles('neretva', 'otpisani')
 
 export const soldiers = [
-  { id: 'nemac-u-rovu', art: germanTrenchViews.front, artViews: germanTrenchViews, name: 'Pešadijski mitraljezac', game, pxPerMeter: scales.front, block: sideSoldierModule,
+  { id: 'nemac-u-rovu', art: germanTrenchViews.front, artViews: germanTrenchViews, name: 'Pešadijski strelac (rov)', game, pxPerMeter: scales.front, block: sideSoldierModule,
     lookLabel: 'Pogled', looks: [
       { id: 'spreda', name: 'Spreda', value: 'front' },
       { id: 'bocno', name: 'Bočno', value: 'side' },

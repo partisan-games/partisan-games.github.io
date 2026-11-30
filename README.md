@@ -30,8 +30,7 @@ To see every background picture in the project, open `/pages/pozadine.html` on t
 See [PLAN](docs/PLAN.md).
 
 - razrađivati postojeće nivoe redom
-- greška: pesadijski-mitraljezac/spreda ima pušku. ovaj isto padobranski-mitraljezac-brkovi/spreda
-- nemci/pesadijski-podoficir/bocno nema napad
+- art: nemci/pesadijski-podoficir/bocno nema napad
 
 ## Credits
 

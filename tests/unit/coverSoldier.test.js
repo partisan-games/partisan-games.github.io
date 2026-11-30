@@ -97,3 +97,14 @@ test('on uneven ground a soldier keeps his feet on it as he runs', () => {
   assert.ok(Math.abs(soldier.y - (groundAt(soldier.x) + frontSoldier.size.height / 2)) < 1e-9)
   assert.ok(soldier.x > 4)
 })
+
+test('drawn with a rifle he fires it once each few seconds, with a submachine gun in bursts', () => {
+  const shots = firearm => {
+    const soldier = new FrontSoldier({ firearm, aimTime: 0 })
+    soldier.fireAt(new Body({ z: 10 }))
+    run(soldier, 4)
+    return soldier.shotsFired
+  }
+  assert.ok(shots('kar98k') <= 2, `a rifle: ${shots('kar98k')} shots in 4 s`)
+  assert.ok(shots('mp40') > 20, `a submachine gun: ${shots('mp40')} shots in 4 s`)
+})

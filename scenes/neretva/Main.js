@@ -161,8 +161,9 @@ export default class NeretvaScene extends Scene2D {
       if (i) x += steps[i - 1] * unit
       const along = x / width
       const at = { x, y: ground + (dug.bow * 4 * along * (1 - along) + dug.rise * (random() * 2 - 1)) * scale }
-      const body = new FrontSoldier({ ...trenchSoldier, ...projection.toWorld(at) })
-      const view = new FrontSoldierSprite(body, { art: faction === 'nemci' ? germanTrenchArt : chetnikTrenchArt, scale, projection, inTrench: true })
+      const art = faction === 'nemci' ? germanTrenchArt : chetnikTrenchArt
+      const body = new FrontSoldier({ ...trenchSoldier, ...projection.toWorld(at), firearm: art.firearm })
+      const view = new FrontSoldierSprite(body, { art, scale, projection, inTrench: true })
       const cover = new Cover({ ...projection.point(body), scale, kind, flipY: i % 2 ? -1 : 1 })
       return { body, view, cover }
     })
@@ -175,7 +176,7 @@ export default class NeretvaScene extends Scene2D {
       for (const post of rovovi) {
         if (post.body.dead && post.body.stateTime >= frontSoldier.fallTime) {
           const previous = post.body
-          post.body = new FrontSoldier({ ...trenchSoldier, x: previous.x, y: previous.y, z: previous.z })
+          post.body = new FrontSoldier({ ...trenchSoldier, x: previous.x, y: previous.y, z: previous.z, firearm: post.view.art.firearm })
           post.view.body = post.body
           this.remove(previous)
           this.addBehind(post.body)
