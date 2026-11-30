@@ -111,6 +111,14 @@ export default class Stage3D extends Scene3D {
     this.track(followed)
   }
 
+  /** The address of the model file of `block` itself, the nearest to its mesh, not of what it carries. */
+  artFile(block) {
+    for (let level = [this.meshOf(block)].filter(Boolean); level.length; level = level.flatMap(({ children }) => children)) {
+      const file = level.find(({ userData }) => userData.file)?.userData.file
+      if (file) return file
+    }
+  }
+
   /** What shows `block`: its own mesh, or its view's. */
   meshOf(block) {
     return block.mesh ?? this.children.find(child => child.body === block)?.mesh

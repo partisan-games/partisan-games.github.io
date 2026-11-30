@@ -147,6 +147,9 @@ const shotButtons = shots => shotNames
   .map(name => `<button class="catalog-shot" data-shot="${name}">${name}</button>`)
   .join('')
 
+/** The Info stays as the viewer left it while the panel is drawn anew. */
+let infoOpen = false
+
 function drawPanel() {
   const { kind, story, look, weapon, block, stage } = shown
   const controls = attackControls(block)
@@ -154,11 +157,13 @@ function drawPanel() {
   const hit = hitButton(block), dies = block.states?.includes('dead')
   // a model's animations are its states too, set by the same buttons (owner, 2026-11-29)
   const states = [...new Set([...controls.states, ...controls.animations])]
+  const artFile = stage.artFile(block)
   panel.innerHTML = /* html */`
     <div class="catalog-heading">
       <h2>${story.name}</h2>
       <button data-zoom="1.25" aria-label="Približi">+</button><button data-zoom="0.8" aria-label="Udalji">−</button><button data-reset-view aria-label="Vrati početni pogled">1:1</button>
     </div>
+    ${artFile ? `<p class="catalog-file">${artFile}</p>` : ''}
     ${story.looks ? lookButtons(kind, story, look, weapon) : ''}
     ${story.weapons ? weaponButtons(kind, story, look, weapon) : ''}
     ${'way' in story ? sideButtons() : ''}
@@ -172,7 +177,7 @@ function drawPanel() {
       </fieldset>` : ''}
     ${animationButtons(stage)}
     ${canBeHit(block) ? healthBar(block) : ''}
-    ${infoSection([...blockStats(block, shownFirearm(story, look, weapon)), ...uniformRows(story, look)])}
+    ${infoSection([...blockStats(block, shownFirearm(story, look, weapon)), ...uniformRows(story, look)], infoOpen)}
   `
 }
 
@@ -188,6 +193,11 @@ function aim(block, shot) {
   const { x, y, z = 0 } = block.shots[shot]
   block.aimAt({ x: block.x + block.forward * x, y: block.y + y, z: (block.z ?? 0) + z })
 }
+
+// toggle does not bubble
+panel.addEventListener('toggle', event => {
+  if (event.target.matches('.catalog-info')) infoOpen = event.target.open
+}, true)
 
 panel.addEventListener('click', event => {
   const button = event.target.closest('button')
