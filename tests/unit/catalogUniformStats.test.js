@@ -53,7 +53,7 @@ test('unit data is escaped while notes, period and source stay internal', () => 
 test('real 2D and 3D catalogue entries expose outfit metadata outside their gameplay bodies', async() => {
   const { default: kinds } = await import('/catalog/stories/index.js')
   const all = kinds.flatMap(kind => kind.stories)
-  for (const id of ['nemacki-padobranac', 'nemacki-vojnik-3d', 'nemacki-mitraljezac-3d', 'bombas', 'bombas-2']) {
+  for (const id of ['nemacki-padobranac', 'nemacki-vojnik-3d', 'nemacki-ss-vojnik-3d', 'bombas', 'bombas-2']) {
     const story = all.find(item => item.id === id)
     assert.ok(story, id)
     assert.ok(selectedUniform(story), id)
@@ -64,9 +64,7 @@ test('real 2D and 3D catalogue entries expose outfit metadata outside their game
   const { description } = await import('/core3d/actor/derived/ww2/GermanSoldier.js')
   assert.equal(selectedUniform({ block: { description } }), germanBlueGrey)
   const { ww2 } = await import('/catalog/stories/characters3d.js')
-  const mixed = ww2.find(item => item.looks?.some(look => look.uniform === murgeInfantry))
-  assert.ok(mixed, 'Jablanica infantry carries its historical unit')
-  assert.equal(selectedUniform(mixed, mixed.looks[0]), murgeInfantry)
+  assert.ok(ww2.some(item => selectedUniform(item) === murgeInfantry), 'Jablanica infantry carries its historical unit')
   assert.equal(selectedUniform(all.find(item => item.id === 'italijanski-strelac')), italianField)
   assert.equal(selectedUniform(all.find(item => item.id === 'nemacki-padobranac')), drvarParatrooper)
   const { parachutistLandingArt } = await import('/core3d/actor/soldiers/ParachutistSprite.js')
@@ -90,8 +88,8 @@ test('the Info describes the selected clothes instead of repeating the base unif
   const stories = kinds.flatMap(kind => kind.stories)
   const outfit = (id, lookId) => {
     const story = stories.find(story => story.id === id)
-    const look = story.looks.find(look => look.id === lookId)
-    assert.ok(look, `${id}/${lookId}`)
+    const look = lookId && story.looks.find(look => look.id === lookId)
+    assert.ok(!lookId || look, `${id}/${lookId}`)
     return text(uniformStats(story, look))
   }
   const original = outfit('nemacki-vojnik-3d', 'original')
@@ -109,10 +107,10 @@ test('the Info describes the selected clothes instead of repeating the base unif
   assert.match(outfit('sovjetski-partizan-3d', 'mitraljezac'), /teget pantalone/)
   assert.match(outfit('radnik-3d', 'sivi'), /Siva radnička košulja i tamne pantalone/)
   assert.match(outfit('radnik-3d', 'oker'), /Oker košulja/)
-  const coat = outfit('vojnik-3d-italian-vojnik-2', 'italian-rifleCoat')
+  const coat = outfit('vojnik-3d-italian-vojnik-2')
   assert.match(coat, /šinjel/)
   assert.match(coat, /259/)
-  assert.doesNotMatch(outfit('vojnik-3d-italian-vojnik-1', 'italian-rifle'), /šinjel/)
+  assert.doesNotMatch(outfit('vojnik-3d-italian-vojnik-1'), /šinjel/)
 })
 
 test('every German actor and each of its appearances has a unit, with estimates disclosed', async() => {

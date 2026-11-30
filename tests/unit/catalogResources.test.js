@@ -691,8 +691,8 @@ test('Sava opens in pixel art and can switch to his original materials on the sa
   const olive = material('army.green').map
   const blouseIndices = torso.geometry.index.count
   stage.setLook(brown.value)
-  assert.equal(brown.value.weapon, originalBrown.value.weapon)
-  assert.equal(brown.value.weapon.model.file, 'weapon/rifle-berthier/model.fbx')
+  assert.equal(brown.value.weapon, undefined, 'clothes hold no gun; the gun is chosen apart')
+  assert.equal(view.anim.twoHandedWeapon, rifle)
   assert.equal(torso.geometry.index.count, blouseIndices)
   assert.equal(material('avocado').color.getHex(), originalBrown.value.outfit.avocado)
   assert.deepEqual(['skin', 'brown', 'navy.blue'].map(name => material(name).map), shared)
@@ -708,6 +708,14 @@ test('Sava opens in pixel art and can switch to his original materials on the sa
     assert.equal(part.material, before[i].material)
     assert.equal(part.geometry, before[i].geometry)
   }
+
+  const berthier = savo.weapons.find(weapon => weapon.id === 'berthier').value
+  assert.equal(berthier.model.file, 'weapon/rifle-berthier/model.fbx')
+  objects.length = 0
+  await savo.create(stage, 1, brown.value, berthier)
+  const [, armed] = objects
+  stage.setLook(original.value)
+  assert.equal(armed.anim.grip, armed.anim.grips.get(berthier.model), 'any clothes, the chosen gun')
 })
 
 test('the heavy German infantry trial uses six pixel maps and the original MG animations', async t => {
@@ -726,13 +734,12 @@ test('the heavy German infantry trial uses six pixel maps and the original MG an
     return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
   const { ww2 } = await import('/catalog/stories/characters3d.js')
-  const story = ww2.find(({ id }) => id === 'nemacki-mitraljezac-3d')
+  const story = ww2.find(({ id }) => id === 'nemacki-ss-vojnik-3d')
   assert.equal(story.looks[0].id, 'pixel-art-drugo-lice')
-  for (const id of ['mitraljez', 'pixel-art', 'bacac-plamena']) assert.ok(story.looks.some(look => look.id === id), id)
   const views = []
   const cleanups = []
   const stage = { add: (body, view) => views.push(view), session: { scope: { add: cleanup => cleanups.push(cleanup) } } }
-  for (const id of ['pixel-art-drugo-lice', 'mitraljez', 'pixel-art'])
+  for (const id of ['pixel-art-drugo-lice', 'original', 'pixel-art'])
     await story.create(stage, 1, story.looks.find(look => look.id === id).value)
   const [newPortrait, original, pixelArt] = views
   const skin = view => view.mesh.getObjectByProperty('isSkinnedMesh', true)
@@ -764,6 +771,14 @@ test('the heavy German infantry trial uses six pixel maps and the original MG an
   for (const map of textures) map.addEventListener('dispose', () => disposed++)
   cleanups.forEach(cleanup => cleanup())
   assert.equal(disposed, 6)
+
+  views.length = 0
+  const flameThrower = story.weapons.find(weapon => weapon.id === 'bacac-plamena').value
+  await story.create(stage, 1, story.looks.find(look => look.id === 'pixel-art').value, flameThrower)
+  const [burner] = views
+  assert.ok(skin(burner).material.some(({ map }) => map?.name.includes('/german-heavy-pixel-art/')), 'any clothes, any weapon')
+  const { flameGun } = await import('/core3d/actor/weaponModels.js')
+  assert.equal(burner.anim.grip, burner.anim.grips.get(flameGun))
 })
 
 test('the German rifleman switches texture on his existing animated catalogue model', async t => {
@@ -858,7 +873,7 @@ test('Nikoletina keeps the same cap when switching weapons and trouser colors', 
   assert.equal(runtimeSkin.material.customProgramCacheKey(), recolored.customProgramCacheKey())
 
   stage.setLook(machineGunner.value)
-  assert.equal(gun.parent, null)
+  assert.equal(view.anim.twoHandedWeapon, gun, 'his trousers change, not his gun')
   assert.deepEqual(skin.geometry.attributes.position.array, reshaped.attributes.position.array)
   const navyShader = { ...THREE.ShaderLib.phong, uniforms: {} }
   skin.material.onBeforeCompile(navyShader)

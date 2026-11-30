@@ -157,10 +157,13 @@ test('infantry looks open the equipment of the right individual, and an unknown 
   const address = addressByIds(kinds, 'drugi-svetski-rat-3d/sovjetski-partizan-3d')
   assert.equal(findStory(kinds, `${address}/nepoznat`).look, nikoletina.look, 'an unknown look opens the default')
 
-  const german = open('nemacki-mitraljezac-3d')
+  const german = open('nemacki-ss-vojnik-3d')
   assert.equal(german.look.id, 'pixel-art-drugo-lice')
-  assert.equal(open('nemacki-mitraljezac-3d/mitraljez').look.id, 'mitraljez')
-  assert.equal(open('nemacki-mitraljezac-3d/bacac-plamena').story, german.story)
+  assert.equal(german.weapon.id, 'mg42')
+  const flame = open('nemacki-ss-vojnik-3d/pixel-art/bacac-plamena')
+  assert.equal(flame.story, german.story)
+  assert.equal(flame.look.id, 'pixel-art', 'any clothes, any weapon')
+  assert.equal(flame.weapon.id, 'bacac-plamena')
   assert.notEqual(german.story, open('nemacki-vojnik-3d').story)
 })
 
