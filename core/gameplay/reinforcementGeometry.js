@@ -43,5 +43,6 @@ export default {
   'chetnik-gunner': { ahead: 1.25, above: .525 },
   'german-infantry': { ahead: 1.185, above: .505 },
   'german-pack-infantry': { ahead: 1.01, above: .41 },
-  'german-gunner': { ahead: .9, above: .43 }
+  'german-gunner': { ahead: .9, above: .43 },
+  'german-officer': { ahead: 83 * 1.8 / 179, above: 146 * 1.8 / 179 - .9 }
 }

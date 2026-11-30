@@ -1,0 +1,14 @@
+{
+  "rejected": "rejected-v1.png",
+  "reason": "Owner rejected the attack's changed drawing style: broader body, larger head, lighter trousers and modeled shading.",
+  "reference": "style-reference.png contains the existing side idle and front idle figures, enlarged only with nearest-neighbor sampling.",
+  "requirements": [
+    "Redraw the entire firing stance, not just arms on idle legs: separated and staggered feet, supported torso, shoulder contact and cheek-to-stock contact. Use stance-reference-small.jpg for anatomy only.",
+    "Retain the narrow shoulders, small face and helmet silhouette of the original figure.",
+    "Keep the original dark grey trousers, muted green-grey tunic and thin charcoal outlines.",
+    "Use simple broad color regions; no rendered highlights or extra cloth texture.",
+    "Change the arms and rifle pose rather than redesigning the body, face, boots or uniform.",
+    "Compare the registered attack next to the original at the same 179 px figure height before accepting the preparation."
+  ],
+  "acceptance": "Owner visual review is required; passing registration or unit tests does not establish a matching art style."
+}

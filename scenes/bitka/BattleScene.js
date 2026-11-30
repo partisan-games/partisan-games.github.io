@@ -119,7 +119,8 @@ export default class BattleScene {
       this.guard = this.infantry.reduce((nearest, soldier) => distance(soldier.body) < distance(nearest.body) ? soldier : nearest).body
     }
     for (const { body, spec } of this.infantry) {
-      const notices = body === this.guard && this.time >= ambush.noticeAt
+      const officer = spec.kind === 'officer' && spec.group === tanks.at(-1).group
+      const notices = (body === this.guard || officer) && this.time >= ambush.noticeAt
       if (notices || this.time >= ambush.reactAt && spec.group === tanks.at(-1).group) {
         body.face(this.bomber.x - body.x)
         if (body.kind.weapon) body.aimAt(this.bomber)

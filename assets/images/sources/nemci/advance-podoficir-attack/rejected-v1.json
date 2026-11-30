@@ -1,0 +1,36 @@
+{
+  "tool": "built-in image_gen",
+  "references": [
+    "assets/images/game-ready/vojnici/advance-officer.webp",
+    "assets/images/game-ready/vojnici/advance-officer-spreda.webp"
+  ],
+  "prompt": "Create an additional rifle attack animation sheet for the EXACT SAME German infantry NCO in these two existing game atlases. Reference 1 is his side identity and style; reference 2 is the same man from front. Preserve his face, small steel helmet, olive-gray plain field tunic, subdued collar and same small NCO markings, plain gray trousers, black tall boots, black belt pouches, brown wooden-stock Kar98k bolt-action rifle, lean realistic adult proportions and original fine pixel art with selective thin dark outlines and few-tone shading. No new uniform design, no backpack, no political emblems. Move his existing rifle from the back into his hands; do NOT leave a second rifle on his back. Draw EIGHT complete full-body figures in an exact FOUR COLUMN by TWO ROW grid with generous transparent margins and no overlap. All cells equal, identical standing height and foot baseline. ROW ONE: true SIDE PROFILE facing SCREEN RIGHT, four firing poses: rifle shouldered and aimed horizontally right, restrained recoil with shoulder and hands moving back slightly, settling, return to same aim. Both boots remain planted in identical positions and body remains upright, head and legs steady. ROW TWO: FRONT view facing the viewer, four corresponding poses: rifle shouldered aimed DIRECTLY AT THE CAMERA with barrel seen end-on aligned in front of upper chest, restrained recoil, settling, return to aim. Do not aim sideways in the front row. The barrel must be clearly readable in both views. No muzzle flash, bullets, smoke or effects; the game supplies those. Keep original artistic style without adding painterly texture, giant heads, cartoon proportions or more realism. Real drawn figure height at least 250px per cell. Transparent alpha background, no floor, shadow, text, labels or grid. This is only the missing attack poses; existing walking, signaling, hit and fallen art must remain unchanged.",
+  "history": {
+    "organization": "Heer infantry NCO; exact rank and unit unconfirmed",
+    "placeAndDate": "Existing generic WWII NCO, no new battle attribution",
+    "visualSource": "docs/references/ww2-yu/nemacke-uniforme/images/us-war-department-1945-plate-01.jpg",
+    "interpretation": "Existing accepted uniform and identity retained; rifle attack reconstructed for the game. No additional unit insignia."
+  },
+  "preparation": "prepare.py registers four drawn frames per view at the existing 179 px standing height, existing anchors and 4 px transparent gutters. Existing atlases are not modified.",
+  "registration": "registration.json",
+  "attackMilliseconds": [
+    34,
+    32,
+    34,
+    30
+  ],
+  "muzzles": {
+    "side": [
+      193,
+      43
+    ],
+    "front": [
+      144,
+      62
+    ]
+  },
+  "preservedAtlases": {
+    "assets/images/game-ready/vojnici/advance-officer.webp": "2f494da313340a997e40b0f25a9678b56034a0415a1049fdfcfcfa4d64225039",
+    "assets/images/game-ready/vojnici/advance-officer-spreda.webp": "a84fa0152fa158d7fca99698f7ca8bbd0e21c3f671047edd85eb9fc39dc8d317"
+  }
+}

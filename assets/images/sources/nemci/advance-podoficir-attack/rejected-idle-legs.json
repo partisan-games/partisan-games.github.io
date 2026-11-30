@@ -1,0 +1,38 @@
+{
+  "tool": "built-in image_gen",
+  "references": [
+    "style-reference.png"
+  ],
+  "prompt": "Edit this reference into an attack sprite sheet of THIS EXACT DRAWING, not a new interpretation. The left figure is the side view and right figure the front view of one existing man. Preserve the actual small face, helmet shape, thin neck, narrow shoulders, slim straight torso, thin limbs, simple grey trousers, plain black boots, collar, belt and pouch shapes and muted flat colors EXACTLY. The earlier attempt was rejected because it made him stockier with a large head and rendered shading. Do not do that. Original artwork uses thin dark outlines and large flat muted olive-grey and grey color regions with only 2-3 quiet shadow colors. No gradients, shiny highlights, texture, detailed cloth folds, heavy outlines, realistic modeling or new face details. Make FOUR COLUMNS by TWO ROWS of equal transparent cells, eight whole figures: top row four SIDE VIEW poses facing RIGHT, bottom row four FRONT poses facing camera. Work directly from the respective reference figure: copy its head, helmet, trousers and boots unchanged in each frame, keep exactly the original body proportions and silhouette. Only change the arms and rifle placement to shoulder his original wooden Kar98k rifle. Remove the slung rifle from the back so there is only one rifle. SIDE: aim horizontally right, tiny recoil, settle, same aim. FRONT: aim directly at viewer with muzzle end-on at upper chest, tiny recoil, settle, same aim. Rifle must be slim, not oversized. Feet remain planted and head remains stable. Preserve small original white sleeve chevron without new insignia. No flashes, smoke, bullets, scene, shadows, lettering or grid. Transparent alpha. Strict style matching is more important than adding detail. The final figures must look like the same existing sprite merely lifting its rifle, not a different artist's character.",
+  "history": {
+    "organization": "Heer infantry NCO; exact rank and unit unconfirmed",
+    "placeAndDate": "Existing generic WWII NCO, no new battle attribution",
+    "visualSource": "docs/references/ww2-yu/nemacke-uniforme/images/us-war-department-1945-plate-01.jpg",
+    "interpretation": "Existing accepted uniform and identity retained; rifle attack reconstructed for the game. No additional unit insignia."
+  },
+  "preparation": "prepare.py registers four drawn frames per view at the existing 179 px standing height, existing anchors and 4 px transparent gutters. Existing atlases are not modified.",
+  "registration": "registration.json",
+  "attackMilliseconds": [
+    34,
+    32,
+    34,
+    30
+  ],
+  "muzzles": {
+    "side": [
+      187,
+      50
+    ],
+    "front": [
+      144,
+      65
+    ]
+  },
+  "preservedAtlases": {
+    "assets/images/game-ready/vojnici/advance-officer.webp": "2f494da313340a997e40b0f25a9678b56034a0415a1049fdfcfcfa4d64225039",
+    "assets/images/game-ready/vojnici/advance-officer-spreda.webp": "a84fa0152fa158d7fca99698f7ca8bbd0e21c3f671047edd85eb9fc39dc8d317"
+  },
+  "previousAttempt": "rejected-v1.json",
+  "styleReview": "style-review.json",
+  "comparison": "comparison.png"
+}

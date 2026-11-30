@@ -1,0 +1,14 @@
+{
+  "rejected": "rejected-idle-legs.png",
+  "reason": "Arms were raised on an idle lower body; the pose did not show a supported rifle firing stance.",
+  "referencePage": "https://dfs.no/info/article/staaende-skytestilling-1667480032",
+  "referenceImage": "https://s3-mittlag-prod.innocode.dev/production/uploads/image/image/825216/2022_Plakat_st%C3%A5ende.jpg",
+  "localReference": "stance-reference-small.jpg",
+  "use": "Anatomy and rifle/body contact only; original character appearance and uniform remain the style reference.",
+  "checks": [
+    "Separate, staggered and planted feet instead of idle legs together.",
+    "A supported torso, rifle butt seated in the shoulder and cheek against the stock.",
+    "Eye aligned with the sights; support hand under the forward stock.",
+    "Same standing height and foot anchor; restrained recoil around the new firing stance."
+  ]
+}

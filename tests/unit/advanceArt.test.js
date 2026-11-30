@@ -311,7 +311,7 @@ test('the new catalog actors walk and signal from their own atlases in both dire
       const { body, view } = await staged(id, way)
       assert.equal(view.sheetOf(clip).art.src, art[kind].src)
       assert.equal(view.sheetOf(clip).art.clips[clip], art[kind].clips[clip])
-      if (kind === 'officer') assert.ok(!body.states.includes('attack'))
+      if (kind === 'officer') assert.ok(body.states.includes('attack'))
       assert.equal(view.way, way)
       body.setState(state)
       view.update(0)
@@ -319,15 +319,15 @@ test('the new catalog actors walk and signal from their own atlases in both dire
     }
 })
 
-test('the NCO shares his march between combat views and signals without gaining a shooting action', async() => {
+test('the armed NCO shares his march between combat views and keeps his signaling action', async() => {
   const { advanceOfficerViews } = await import('/core/actor/advanceArt.js')
-  assert.equal(advanceOfficerViews.front.parts, advanceOfficerViews.side.parts)
+  assert.equal(advanceOfficerViews.front.parts[0], advanceOfficerViews.side.parts[0])
   for (const combatView of ['side', 'front']) {
     const { body, view, frame } = await staged('advance-podoficir', 1, combatView)
     const selected = advanceOfficerViews[combatView]
     assert.equal(view.art, selected)
-    assert.ok(!body.states.includes('attack'))
-    assert.equal(view.has('attack'), false)
+    assert.ok(body.states.includes('attack'))
+    assert.equal(view.has('attack'), true)
     assert.equal(view.sheetOf('walk').art.clips.walk, art.officer.clips.walk)
     assert.equal(selected.bounds[3] - selected.bounds[1], art.officer.standingPixels)
     assert.equal(selected.anchor.y, selected.bounds[3])
@@ -352,5 +352,38 @@ test('the NCO shares his march between combat views and signals without gaining 
     assert.equal(view.animation.name, 'dead')
     const row = combatView === 'front' ? 3 : 2
     assert.deepEqual(frame(), [3 * (selected.width + 8) + 4, row * (selected.height + 8) + 4, selected.width, selected.height])
+  }
+})
+
+test('the NCO fires his rifle from the added attack atlas in both views and directions', async() => {
+  for (const combatView of ['side', 'front']) for (const way of [1, -1]) {
+    const { body, view, frame } = await staged('advance-podoficir', way, combatView)
+    const attack = view.sheetOf('attack').art
+    assert.ok(attack.src.includes('advance-officer-attack'))
+    assert.equal(attack.anchor, view.art.anchor)
+    assert.equal(attack.standingPixels, view.art.standingPixels)
+    body.setState('move')
+    body.update(.4)
+    view.update(.4)
+    body.setState('attack')
+    body.update(.01)
+    view.update(.01)
+    assert.equal(body.shotsFired, 1)
+    assert.equal(body.bullets.projectiles.length, 1)
+    assert.equal(view.animation.name, 'attack')
+    assert.deepEqual(frame(), [4, 4, attack.width, attack.height])
+    const { muzzle } = attack.clips.attack
+    const anchor = view.anchorAt(attack)
+    assert.ok(Math.abs(view.flash.x - anchor.x - way * (muzzle.x - attack.anchor.x) * view.scaleOf(attack)) < 1e-8)
+    assert.ok(Math.abs(view.flash.y - anchor.y - (muzzle.y - attack.anchor.y) * view.scaleOf(attack)) < 1e-8)
+    body.update(.15)
+    view.update(.15)
+    assert.equal(view.animation.name, 'aim')
+    body.setState('move')
+    view.update(0)
+    assert.equal(view.animation.name, 'walk')
+    body.setState('work')
+    view.update(0)
+    assert.equal(view.animation.name, 'work')
   }
 })

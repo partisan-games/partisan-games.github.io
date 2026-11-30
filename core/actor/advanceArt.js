@@ -42,6 +42,7 @@ const advanceArt = {
     view: 'side',
     src: 'game-ready/vojnici/advance-officer.webp', width: 288, height: 212, gutter: 4,
     anchor: { x: 104, y: 196 }, standingPixels: 179, bounds: [59.25, 17, 148.75, 196], stride: .91,
+    sound: 'rifle.mp3', soundVolume: .25,
     clips: {
       idle: { row: 1, frameColumns: [10], ms: [1000], loop: true },
       walk: { row: 0, ms: [72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72], loop: true },
@@ -142,6 +143,7 @@ const officerFront = {
   src: 'game-ready/vojnici/advance-officer-spreda.webp',
   width: 288, height: 224, gutter: 4, anchor: { x: 144, y: 208 },
   standingPixels: 179, bounds: [99.25, 29, 188.75, 208], stride: advanceArt.officer.stride,
+  sound: advanceArt.officer.sound, soundVolume: advanceArt.officer.soundVolume,
   clips: {
     idle: { row: 0, frameColumns: [0, 3, 3, 0], ms: [700, 700, 700, 700], loop: true },
     work: { row: 1, ms: [100, 240, 700, 360], loop: false },
@@ -150,5 +152,22 @@ const officerFront = {
   },
 }
 
-export const advanceOfficerViews = combatViews(advanceArt.officer, officerFront)
+function officerAttack(source, src, muzzle) {
+  return { view: source.view, src, width: source.width, height: source.height, gutter: source.gutter,
+    anchor: source.anchor, bounds: source.bounds, standingPixels: source.standingPixels,
+    clips: {
+      aim: { row: 0, frameColumns: [0], ms: [1000], loop: true },
+      attack: { row: 0, ms: [34, 32, 34, 30], muzzle,
+        muzzles: [[muzzle.x - source.anchor.x, muzzle.y - source.anchor.y]] },
+    } }
+}
+
+const officerSideAttack = officerAttack(advanceArt.officer, 'game-ready/vojnici/advance-officer-attack.webp', { x: 187, y: 50 })
+const officerFrontAttack = officerAttack(officerFront, 'game-ready/vojnici/advance-officer-attack-spreda.webp', { x: 144, y: 65, flash: .12 })
+advanceArt.officer.parts = [officerSideAttack]
+const officerViews = combatViews(advanceArt.officer, officerFront)
+export const advanceOfficerViews = {
+  side: { ...officerViews.side, parts: [...officerViews.side.parts, officerSideAttack] },
+  front: { ...officerViews.front, parts: [...officerViews.front.parts, officerFrontAttack] },
+}
 export default advanceArt

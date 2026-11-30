@@ -1,0 +1,145 @@
+{
+  "sourceSha256": "515ee1d36b6b730fbbf75042db41f898e42c59c60dbe5c09e03f4085c319d64d",
+  "outputs": {
+    "side": {
+      "path": "assets/images/game-ready/vojnici/advance-officer-attack.webp",
+      "width": 288,
+      "height": 212,
+      "anchor": [
+        104,
+        196
+      ],
+      "standingPixels": 179,
+      "gutter": 4,
+      "frames": [
+        {
+          "bounds": [
+            81,
+            17,
+            188,
+            196
+          ],
+          "feetSource": [
+            138,
+            0,
+            230,
+            30
+          ]
+        },
+        {
+          "bounds": [
+            81,
+            17,
+            187,
+            196
+          ],
+          "feetSource": [
+            139,
+            0,
+            230,
+            30
+          ]
+        },
+        {
+          "bounds": [
+            81,
+            17,
+            188,
+            196
+          ],
+          "feetSource": [
+            139,
+            0,
+            230,
+            30
+          ]
+        },
+        {
+          "bounds": [
+            81,
+            17,
+            188,
+            196
+          ],
+          "feetSource": [
+            139,
+            0,
+            230,
+            30
+          ]
+        }
+      ],
+      "sha256": "5f4cd4c627a61f7f5400a24efb879e56762906acec11218a28337b9dfddfb2be"
+    },
+    "front": {
+      "path": "assets/images/game-ready/vojnici/advance-officer-attack-spreda.webp",
+      "width": 288,
+      "height": 224,
+      "anchor": [
+        144,
+        208
+      ],
+      "standingPixels": 179,
+      "gutter": 4,
+      "frames": [
+        {
+          "bounds": [
+            116,
+            29,
+            166,
+            208
+          ],
+          "feetSource": [
+            179,
+            0,
+            267,
+            30
+          ]
+        },
+        {
+          "bounds": [
+            116,
+            29,
+            166,
+            208
+          ],
+          "feetSource": [
+            179,
+            0,
+            268,
+            30
+          ]
+        },
+        {
+          "bounds": [
+            116,
+            29,
+            166,
+            208
+          ],
+          "feetSource": [
+            179,
+            0,
+            267,
+            30
+          ]
+        },
+        {
+          "bounds": [
+            116,
+            29,
+            166,
+            208
+          ],
+          "feetSource": [
+            179,
+            0,
+            267,
+            30
+          ]
+        }
+      ],
+      "sha256": "76049b1f88bf8f5c0f36da26745697fa08dd6baba1c7b719f6ac2b02b0d4517b"
+    }
+  }
+}
