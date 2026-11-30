@@ -57,8 +57,9 @@
     .catalog-stats dt:first-child { margin-top: 0; }
     .catalog-stats dd { margin: 2px 0 0; overflow-wrap: normal; word-break: normal; }
     /* the address of the shown actor's file is one long word, broken anywhere so it fits the panel */
-    .catalog-panel .catalog-file { margin: -4px 0 12px; font-size: 12px; overflow-wrap: anywhere; }
-    .catalog-copied { margin-left: 6px; color: #e4c86c; animation: catalog-fade 1.5s forwards; }
+    .catalog-panel .catalog-file { position: relative; margin: -4px 0 12px; font-size: 12px; overflow-wrap: anywhere; }
+    /* drawn under the path, in its bottom margin, so it never moves the path's text */
+    .catalog-copied { position: absolute; top: 100%; right: 0; color: #e4c86c; pointer-events: none; animation: catalog-fade 1.5s forwards; }
     @keyframes catalog-fade { 70% { opacity: 1; } 100% { opacity: 0; } }
     .catalog-panel fieldset { margin: 0 0 12px; padding: 8px; border: 1px solid #666; }
     .catalog-panel legend { padding: 0 4px; color: #bbb; }

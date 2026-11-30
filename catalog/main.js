@@ -157,7 +157,7 @@ function drawPanel() {
   const hit = hitButton(block), dies = block.states?.includes('dead')
   // a model's animations are its states too, set by the same buttons (owner, 2026-11-29)
   const states = [...new Set([...controls.states, ...controls.animations])]
-  const artFile = stage.artFile(block)
+  const artFile = stage.artFile(block)?.replace(/^\//, '')
   panel.innerHTML = /* html */`
     <div class="catalog-heading">
       <h2>${story.name}</h2>
