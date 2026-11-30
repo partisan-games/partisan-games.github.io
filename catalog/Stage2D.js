@@ -51,6 +51,12 @@ export default class Stage2D extends Scene2D {
     this.zoom = this.defaultZoom
   }
 
+  /** The address of the picture or atlas of `block` itself, its own or its view's, from the site's root. */
+  artFile(block) {
+    const src = (block.image ?? this.children.find(child => child.body === block)?.image)?.src
+    if (src && !src.startsWith('data:')) return decodeURI(new URL(src, location.href).pathname)
+  }
+
   /** Keeps `block` in the middle of the view, or with none lets the view stand. */
   follow(block = null) {
     this.followed = block

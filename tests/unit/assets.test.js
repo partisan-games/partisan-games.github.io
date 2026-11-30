@@ -72,6 +72,16 @@ test('a model exported with its pictures at a web address takes them from its ow
   assert.equal(manager.resolveURL('/assets/models/building/town/house/own.jpg'), '/assets/models/building/town/house/own.jpg')
 })
 
+test('a loaded model and its clones keep the address of their file', async t => {
+  const loaders = await import('/core3d/loaders.js')
+  const { FBXLoader } = await import('three/examples/jsm/loaders/FBXLoader.js')
+  const { Group } = await import('three')
+  t.mock.method(FBXLoader.prototype, 'loadAsync', async() => new Group())
+  const mesh = await loaders.loadModel({ file: 'tank.fbx', prefix: 'tank/' })
+  assert.equal(mesh.userData.file, '/assets/models/tank/tank.fbx')
+  assert.equal(mesh.clone().userData.file, '/assets/models/tank/tank.fbx')
+})
+
 test('textured shapes take their textures from /assets/images/textures', async() => {
   const { createBox } = await import('/core3d/geometry/index.js')
   assert.deepEqual(await requestsOf(async() => createBox({ file: 'crate.gif' })), ['/assets/images/textures/crate.gif'])

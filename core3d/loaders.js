@@ -19,7 +19,7 @@ const createGroup = model => {
   return group
 }
 
-const prepareMesh = async({ model: imported, size = 2, texture, angle, axis = [0, 1, 0], animations, shouldCenter, shouldAdjustHeight, fitVisible, castShadow = true, receiveShadow = false, scale = getScale(imported, size), mergeStill }) => {
+const prepareMesh = async({ model: imported, file, size = 2, texture, angle, axis = [0, 1, 0], animations, shouldCenter, shouldAdjustHeight, fitVisible, castShadow = true, receiveShadow = false, scale = getScale(imported, size), mergeStill }) => {
   let model = imported
   if (fitVisible) {
     // Keep the imported rig's scale and bind matrices intact. Its visible skin can be offset from its skeleton.
@@ -61,6 +61,8 @@ const prepareMesh = async({ model: imported, size = 2, texture, angle, axis = [0
     mesh.userData.visibleSize = new THREE.Box3().setFromObject(mesh, true).getSize(new THREE.Vector3())
   }
   if (animations) mesh.userData.animations = animations
+  // the address of the model's file, which every clone keeps
+  mesh.userData.file = assets.models + file
   return mesh
 }
 
