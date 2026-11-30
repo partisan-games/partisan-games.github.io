@@ -40,8 +40,21 @@ function frontArt(src, muzzle, motion, stride, attack, sound) {
     } }
 }
 
-export const chetnikRiflemanArt = sideArt('game-ready/vojnici/cetnik-strelac-bocno.webp', { x: 178, y: 44 }, 'walk', 135,
-  .76, { ms: [130, 70, 120, 140] })
+export const chetnikRiflemanArt = {
+  uniform: chetnikTrenchArt.uniform, firearm: 'mauserM24', view: 'side',
+  src: 'game-ready/vojnici/cetnik-strelac-bocno-matched.webp', width: 288, height: 224, gutter: 4,
+  anchor: { x: 144, y: 208 }, bounds: [99, 28, 189, 208], standingPixels: 180,
+  stride: chetnikTrenchArt.stride, sound: 'rifle.mp3', soundVolume: .25,
+  clips: {
+    idle: { row: 0, frameColumns: [0], ms: [1000], loop: true },
+    aim: { row: 1, frameColumns: [0], ms: [1000], loop: true },
+    attack: { row: 1, ms: [130, 70, 120, 140], muzzle: { x: 240, y: 66 } },
+    hit: { row: 2, ms: [80, 90, 100, 130] },
+    dead: { row: 3, ms: [120, 180, 200, 300] },
+  },
+  parts: [{ ...chetnikTrenchArt, view: 'side', bounds: [75, 16, 165, 196],
+    clips: { walk: chetnikTrenchArt.clips.walkRight } }],
+}
 export const chetnikAssaultArt = sideArt('game-ready/vojnici/cetnik-jurisnik.webp', { x: 199, y: 48 }, 'run', 95, 1.52,
   { ms: [110, 65, 100, 140] })
 export const chetnikGunnerArt = { ...sideArt('game-ready/vojnici/cetnik-mitraljezac.webp', { x: 212, y: 40 }, 'walk', 160,

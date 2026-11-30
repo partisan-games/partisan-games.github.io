@@ -1,0 +1,112 @@
+{
+  "prompt": "Make a VERY SUBTLE precise polish of the attached approved 4-column SIX-row transparent pixel art rifleman atlas. User likes this version but says BLACK OUTLINE IS A LITTLE TOO THICK. Preserve exact same adult character, face, short beard, dark sajkaca cap and tiny badge, olive-khaki palette, clothing, rifle, wounds, all 24 poses, body scale, cell positions and pixel-art style. ONLY slightly reduce the visual weight of black edging: thin thick black bands around head, forearms, hands and trouser legs toward a clean narrow pixel outline; replace SOME internal near-black seams and lit outer edges with the darkest appropriate olive-brown cloth tone or skin shadow. Keep true near-black only at deep creases, contact shadows and selective silhouette accents. Target a small 10–15 percent reduction in outline heaviness, not a style overhaul. Keep clearly separated pixel clusters, crisp stepped edges and clean silhouettes; no blur, smoothing, gradients, antialiasing haze, painterly shading, added texture, glossy highlights, extra details or new colors. Keep the dark cap and boots dark; do not lighten them globally. Do not change face, head size, anatomy, pose, hand positions, gun length, lighting direction, overall palette or wound positions. Maintain ALL SIX rows and FOUR columns exactly with transparent padding: idle, walk left, walk right, attack toward camera, hit, death. Final lying pose and blood must be intact. Exact original atlas layout and original dimensions if possible. True fully transparent background with no shadows or scenery. This is only a gentle localized correction of overthick black lines.",
+  "tool": "Built-in OpenAI image_gen",
+  "date": "2026-11-30",
+  "source": "poses.png",
+  "references": [
+    {
+      "file": "../../../game-ready/vojnici/cetnik-strelac-spreda-pixel.webp",
+      "role": "Vlasniku bolji pixel-art izgled; sačuvati identitet, paletu i sve poze, samo blago ublažiti predebele crne ivice."
+    }
+  ],
+  "historicalReference": "docs/references/ww2-yu/cetnicke-uniforme/README.md; odeća i oznaka zadržavaju postojeći dizajn, nema novog pripisivanja jedinice ili boja iz crno-bele fotografije.",
+  "output": "assets/images/game-ready/vojnici/cetnik-strelac-spreda-outline.webp",
+  "preparation": "python assets/images/sources/cetnici/frontalni-strelac-standard/prepare.py assets/images/sources/cetnici/frontalni-strelac-outline",
+  "cell": [
+    240,
+    212
+  ],
+  "gutter": 4,
+  "anchor": [
+    120,
+    196
+  ],
+  "standingPixels": 180,
+  "alphaThreshold": 128,
+  "forceIdleHeight": false,
+  "stabilizeIdleBands": false,
+  "rows": {
+    "idle": 0,
+    "walkLeft": 1,
+    "walkRight": 2,
+    "attack": 3,
+    "hit": 4,
+    "dead": 5
+  },
+  "integration": "Katalog i Neretva dele isti frontalni atlas. Mere tela, pokreti, oslonac i prikaz iza zaklona ostaju u postojećem ugovoru.",
+  "muzzle": [
+    120,
+    70
+  ],
+  "idleRegistration": "Prvi celovit nacrtani kadar daje stabilno mirovanje; bez kopiranja delova glave i čizama između različitih crteža. Jedna izvorna skala za svih 24 poza.",
+  "cover": {
+    "top": 16,
+    "height": 76
+  },
+  "ownerCorrection": "Blaga dorada: smanjiti težinu crnih kontura oko glave, ruku i nogu; bez povratka na glatki ilustrativni stil i bez promene lika.",
+  "sourceStandingPixels": 194,
+  "cuts": {
+    "x": [
+      0,
+      272,
+      544,
+      815,
+      1087
+    ],
+    "y": [
+      0,
+      241,
+      482,
+      724,
+      965,
+      1206,
+      1447
+    ]
+  },
+  "rowCuts": {},
+  "hips": [
+    [
+      136,
+      408,
+      680,
+      952
+    ],
+    [
+      140,
+      412,
+      684,
+      956
+    ],
+    [
+      140,
+      412,
+      684,
+      956
+    ],
+    [
+      136,
+      408,
+      680,
+      952
+    ],
+    [
+      136,
+      408,
+      680,
+      952
+    ],
+    [
+      140,
+      415,
+      680,
+      950
+    ]
+  ],
+  "referenceHashes": {
+    "../../../game-ready/vojnici/cetnik-strelac-spreda-pixel.webp": "427c9a142d1457cf9ba63cc4501476cc6c8d687ff2676901bb44bdc74a346e98"
+  },
+  "sha256": {
+    "poses.png": "760948c91c7f51771c4a73d731e44ad20a8f6359c74b5d84194fa5054b3882e3",
+    "assets/images/game-ready/vojnici/cetnik-strelac-spreda-outline.webp": "5b35f8a581c8a5890dab28420fa3e24e0888275a5ef8749c07f7ab94d83365e9"
+  }
+}

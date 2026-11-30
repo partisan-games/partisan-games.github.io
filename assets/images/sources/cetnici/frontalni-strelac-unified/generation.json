@@ -1,0 +1,120 @@
+{
+  "tool": "Built-in OpenAI image_gen",
+  "date": "2026-11-30",
+  "source": "poses.png",
+  "references": [
+    {
+      "file": "previous.webp",
+      "role": "Postojeći identitet, šajkača, kratka brada, uniforma i oprema; sačuvano pre dorade"
+    },
+    {
+      "file": "../../../game-ready/vojnici/kerovic-front.webp",
+      "role": "Isključivo prihvaćen način crtanja i jasnoća piksela, ne identitet ili naoružanje"
+    }
+  ],
+  "historicalReference": "docs/references/ww2-yu/cetnicke-uniforme/README.md; odeća i oznaka zadržavaju postojeći dizajn, nema novog pripisivanja jedinice ili boja iz crno-bele fotografije.",
+  "output": "assets/images/game-ready/vojnici/cetnik-strelac-spreda-unified.webp",
+  "preparation": "python assets/images/sources/cetnici/frontalni-strelac-standard/prepare.py assets/images/sources/cetnici/frontalni-strelac-unified",
+  "cell": [
+    240,
+    212
+  ],
+  "gutter": 4,
+  "anchor": [
+    120,
+    196
+  ],
+  "standingPixels": 180,
+  "alphaThreshold": 128,
+  "forceIdleHeight": false,
+  "stabilizeIdleBands": false,
+  "rows": {
+    "idle": 0,
+    "walkLeft": 1,
+    "walkRight": 2,
+    "attack": 3,
+    "hit": 4,
+    "dead": 5
+  },
+  "integration": "Katalog i Neretva dele isti frontalni atlas. Mere tela, pokreti, oslonac i prikaz iza zaklona ostaju u postojećem ugovoru.",
+  "sourceStandingPixels": 211,
+  "cuts": {
+    "x": [
+      0,
+      272,
+      544,
+      815,
+      1087
+    ],
+    "y": [
+      0,
+      241,
+      482,
+      724,
+      965,
+      1206,
+      1447
+    ]
+  },
+  "rowCuts": {
+    "5": [
+      0,
+      272,
+      544,
+      784,
+      1087
+    ]
+  },
+  "hips": [
+    [
+      143,
+      403,
+      675,
+      947
+    ],
+    [
+      133,
+      392,
+      666,
+      939
+    ],
+    [
+      140,
+      411,
+      681,
+      952
+    ],
+    [
+      136,
+      408,
+      680,
+      952
+    ],
+    [
+      137,
+      409,
+      681,
+      953
+    ],
+    [
+      141,
+      398,
+      651,
+      942
+    ]
+  ],
+  "muzzle": [
+    118,
+    64
+  ],
+  "idleRegistration": "Prvi celovit nacrtani kadar daje stabilno mirovanje; bez kopiranja delova glave i čizama između različitih crteža. Jedna izvorna skala za svih 24 poza.",
+  "cover": {
+    "top": 16,
+    "height": 76
+  },
+  "sha256": {
+    "poses.png": "82ada61844efb2d183cba69f5e2a53e5d8ef41cc50f28b17b03adcd610cfcaef",
+    "assets/images/game-ready/vojnici/cetnik-strelac-spreda-unified.webp": "48533f06e2cefb3c0634d350af89c7919beecf74ef798aa6fb6079d09cbc0748"
+  },
+  "status": "Odbijeno: stil odskače od ostatka igre (vlasnik, 2026-11-30). Sačuvano kao izvor prethodne probe."
+}

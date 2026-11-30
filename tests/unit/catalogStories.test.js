@@ -235,12 +235,17 @@ test('the Chetnik rifleman joins both existing views and keeps their renderers',
   const { stage, block } = staged(t, front.story, front.look)
   const view = stage.children.find(child => child.body === block)
   assert.ok(view instanceof FrontSoldierSprite)
-  assert.ok(view.image.src.endsWith('/game-ready/vojnici/cetnik-strelac-spreda-sprites.webp'))
+  assert.ok(view.image.src.endsWith('/game-ready/vojnici/cetnik-strelac-spreda-outline.webp'))
   assert.equal(block.y - block.size.height / 2, 0)
   assert.equal(view.y + view.height / 2, stage.groundY)
   const sideStage = staged(t, side.story, side.look)
   const sideView = sideStage.stage.children.find(child => child.body === sideStage.block)
-  assert.equal(sideView.art.src, 'game-ready/vojnici/cetnik-strelac-bocno.webp')
+  assert.equal(sideView.art.src, 'game-ready/vojnici/cetnik-strelac-bocno-matched.webp')
+  assert.equal(sideView.sheetOf('walk').art.src, view.art.src)
+  assert.equal(sideView.sheetOf('walk').art.clips.walk, view.art.clips.walkRight)
+  const { muzzle } = sideView.art.clips.attack
+  assert.ok(Math.abs(sideStage.block.muzzle.x - sideStage.block.x - (muzzle.x - sideView.art.anchor.x) / 100) < 1e-8)
+  assert.ok(Math.abs(sideStage.block.muzzle.y - (sideView.art.anchor.y - muzzle.y) / 100) < 1e-8)
 })
 
 test('the Italian rifleman shares the partisan scale and shoots, flinches and falls in the catalogue', async t => {

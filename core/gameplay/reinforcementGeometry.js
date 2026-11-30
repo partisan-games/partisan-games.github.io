@@ -38,7 +38,7 @@ export default {
     'ahead': 0.5817073170731708,
     'above': 0.4390243902439025
   },
-  'chetnik-rifleman': { ahead: .825, above: .475 },
+  'chetnik-rifleman': { ahead: .96, above: .52 },
   'chetnik-assault': { ahead: 1.0875, above: .425 },
   'chetnik-gunner': { ahead: 1.25, above: .525 },
   'german-infantry': { ahead: 1.185, above: .505 },

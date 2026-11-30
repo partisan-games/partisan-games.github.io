@@ -1,0 +1,125 @@
+{
+  "prompt": "REDRAW SECOND attached sprite sheet from scratch in EXACT GAME PIXEL ART STYLE of FIRST attached SIDE-VIEW CHEtnik rifleman. FIRST image is the authoritative art style AND SAME CHARACTER: match its restrained warm khaki-olive cloth palette, nearly black folded cap, warm skin, brown wood rifle, black boots, strong selective near-black contours and FLAT clearly separated chunky pixel clusters. SECOND image is ONLY a pose/layout reference: its smooth illustrative shading and finely blended textures were REJECTED. Do NOT inherit its illustration style. Make the front-view character read as the SAME soldier as first image. Adult natural proportions, modest dark jaw beard/moustache, normal small head, dark charcoal SAJKACA folded cap (not fur hat), tiny pale badge, muted khaki-olive tunic and trousers, diagonal brown sling, brown belt and cartridge pouches, black boots, long wooden bolt-action rifle. STRICT ACTUAL PIXEL ART: strong 1–2 pixel stepped charcoal contour at natural ~180px standing size, only 3 clearly separated cloth tones, flat shapes of light and shadow, crisp pixel stair steps on face/hands/cap/weapon, simple readable facial marks. NO airbrush, smooth gradients, soft contours, painterly blending, grain, speckling, fabric noise, 3D volume rendering, vector illustration or thin realistic line drawing. Use pixel-art shapes like first image without deliberately making low-resolution enlarged blocks. Maintain sufficient authentic drawn detail for 180px figure. EXACT FOUR columns and SIX rows, 24 FULL BODY separated poses, equal grid cells with generous transparent padding, especially fallen body. Row1 FRONT idle carrying rifle diagonally lowered in BOTH hands, four very stable poses with planted boots and identical head position. Row2 LEFT-facing profile natural walking cycle four distinct alternating leg phases, rifle carried low. Row3 RIGHT-facing profile matching walking cycle of SAME character. Row4 FRONT firing rifle aimed STRAIGHT AT VIEWER with proper foreshortening and stock shouldered; four small recoil phases, NO muzzleflash. Row5 FRONT hit reaction four successive flinch/recovery phases with small permanent dark red mark on chest, same rifle. Row6 progressive front stagger, knees buckle, fall onto hip, then fully horizontal body lying on side with long rifle on ground and chest wound still visible. Keep same scale, cap, face, uniform and equipment through all poses. NO blood in idle/walk/fire rows. NO background, ground, cast shadows, haze, lettering, gridlines, colored fringe or effects. Truly transparent alpha0 background. This must visibly belong beside the FIRST original game character, not look like an illustrated portrait shrunk into a sprite.",
+  "tool": "Built-in OpenAI image_gen",
+  "date": "2026-11-30",
+  "source": "poses.png",
+  "references": [
+    {
+      "file": "../../../game-ready/vojnici/cetnik-strelac-bocno.webp",
+      "role": "Obavezan uzor stila i palete istog lika: tamna kontura, odvojene površine senke i svetla, zemljani tonovi."
+    },
+    {
+      "file": "../../../game-ready/vojnici/cetnik-strelac-spreda-unified.webp",
+      "role": "Samo raspored i radnje; ilustrativni stil ove probe je odbijen."
+    }
+  ],
+  "historicalReference": "docs/references/ww2-yu/cetnicke-uniforme/README.md; odeća i oznaka zadržavaju postojeći dizajn, nema novog pripisivanja jedinice ili boja iz crno-bele fotografije.",
+  "output": "assets/images/game-ready/vojnici/cetnik-strelac-spreda-pixel.webp",
+  "preparation": "python assets/images/sources/cetnici/frontalni-strelac-standard/prepare.py assets/images/sources/cetnici/frontalni-strelac-pixel",
+  "cell": [
+    240,
+    212
+  ],
+  "gutter": 4,
+  "anchor": [
+    120,
+    196
+  ],
+  "standingPixels": 180,
+  "alphaThreshold": 128,
+  "forceIdleHeight": false,
+  "stabilizeIdleBands": false,
+  "rows": {
+    "idle": 0,
+    "walkLeft": 1,
+    "walkRight": 2,
+    "attack": 3,
+    "hit": 4,
+    "dead": 5
+  },
+  "integration": "Katalog i Neretva dele isti frontalni atlas. Mere tela, pokreti, oslonac i prikaz iza zaklona ostaju u postojećem ugovoru.",
+  "muzzle": [
+    120,
+    64
+  ],
+  "idleRegistration": "Prvi celovit nacrtani kadar daje stabilno mirovanje; bez kopiranja delova glave i čizama između različitih crteža. Jedna izvorna skala za svih 24 poza.",
+  "cover": {
+    "top": 16,
+    "height": 76
+  },
+  "ownerCorrection": "Vlasnik je odbio prethodni unified art jer stilom odskače od ostatka igre; nova referenca je postojeći bočni strelac, bez mekog ilustrativnog senčenja.",
+  "sourceStandingPixels": 206,
+  "cuts": {
+    "x": [
+      0,
+      272,
+      544,
+      815,
+      1087
+    ],
+    "y": [
+      0,
+      241,
+      482,
+      724,
+      965,
+      1206,
+      1447
+    ]
+  },
+  "rowCuts": {
+    "5": [
+      0,
+      272,
+      544,
+      792,
+      1087
+    ]
+  },
+  "hips": [
+    [
+      126,
+      389,
+      661,
+      933
+    ],
+    [
+      130,
+      394,
+      666,
+      938
+    ],
+    [
+      128,
+      393,
+      665,
+      937
+    ],
+    [
+      130,
+      396,
+      668,
+      940
+    ],
+    [
+      128,
+      392,
+      664,
+      936
+    ],
+    [
+      133,
+      397,
+      661,
+      947
+    ]
+  ],
+  "sha256": {
+    "poses.png": "8264b8d914f5cb7486a5b6b5bc751f9fc3856f4ebf3635396fd3571ab8fd9a6e",
+    "assets/images/game-ready/vojnici/cetnik-strelac-spreda-pixel.webp": "427c9a142d1457cf9ba63cc4501476cc6c8d687ff2676901bb44bdc74a346e98"
+  },
+  "referenceHashes": {
+    "../../../game-ready/vojnici/cetnik-strelac-bocno.webp": "5c218074a8d722b2ddbc7b1d49f35d391c753da40129c4d645d4bd83a7a42d59",
+    "../../../game-ready/vojnici/cetnik-strelac-spreda-unified.webp": "48533f06e2cefb3c0634d350af89c7919beecf74ef798aa6fb6079d09cbc0748"
+  }
+}

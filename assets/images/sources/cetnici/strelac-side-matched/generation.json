@@ -1,0 +1,104 @@
+{
+  "prompt": "Draw the SIDE COMBAT view of the EXACT SAME rifleman in the attached approved FRONT-VIEW pixel-art atlas. Match his existing RIGHT-facing walking figure in row3 of that reference exactly for face, short dark beard/moustache, dark folded SAJKACA cap with small pale badge, khaki-olive tunic and trousers, brown diagonal sling, belt with cartridge pouches, black boots and long wooden bolt-action Mauser rifle. Same lean realistic adult anatomy, same normal small head, same muted earth palette and purposeful crisp pixel clusters. Preserve the recently corrected LIGHT SELECTIVE narrow dark contour: no heavy black bands, no thick cartoon outline. Darkest pixels only in contact/deep shadow, lit cloth edges use dark olive. No painterly gradients, soft illustrative shading, texture noise, blur or coarse enlarged pixels. EXACTLY FOUR columns by FOUR rows, 16 separated full-body figures, equal grid cells with generous transparent padding, ALL SIDE VIEW facing RIGHT. This is the same existing man, not a new character, no fur cap or long beard. Row1 four stable grounded idle poses holding rifle lowered diagonally in BOTH hands, identical body/head/boot position with minimal breathing. Row2 four shoulder-aimed rifle attack phases: aim horizontally right, small backward recoil, slight recovery, ready; rifle visibly long with wood stock, stock on shoulder, both hands holding correctly; no muzzle flash, smoke or bullet. Row3 four nonfatal hit reactions with small dark red wound on tunic chest, shoulder recoil, knees brace and recovery; maintain rifle. Row4 progressive side-facing stagger, knees buckle, onto hip/elbow, then completely horizontal body lying on ground with same chest wound and rifle beside him. Fallen body is the SAME scale and identity. All poses keep same clothing/head scale. Don't draw walk or run: existing approved walking frames will be reused directly. Draw real clear detail for natural 180px height, crisp stepped pixel edges and simple separate surfaces of light/shadow like attached reference. Genuinely transparent alpha0 background; no cast shadows, terrain, text, borders, gridlines or effects. No blood in idle or attack; keep modest permanent dark red wound through hit and death, visible on final lying torso. No clipped gun or boots, all sprites fully isolated.",
+  "tool": "Built-in OpenAI image_gen",
+  "date": "2026-11-30",
+  "source": "poses.png",
+  "references": [
+    {
+      "file": "../../../game-ready/vojnici/cetnik-strelac-spreda-outline.webp",
+      "role": "Isti lik, paleta, tanke selektivne konture, uniforma, lice, proporcije i već nacrtan hod"
+    }
+  ],
+  "output": "assets/images/game-ready/vojnici/cetnik-strelac-bocno-matched.webp",
+  "preparation": "python assets/images/sources/cetnici/frontalni-strelac-standard/prepare.py assets/images/sources/cetnici/strelac-side-matched",
+  "rowCount": 4,
+  "cell": [
+    288,
+    224
+  ],
+  "gutter": 4,
+  "anchor": [
+    144,
+    208
+  ],
+  "standingPixels": 180,
+  "alphaThreshold": 128,
+  "forceIdleHeight": false,
+  "stabilizeIdleBands": false,
+  "rows": {
+    "idle": 0,
+    "attack": 1,
+    "hit": 2,
+    "dead": 3
+  },
+  "sharedWalk": {
+    "source": "assets/images/game-ready/vojnici/cetnik-strelac-spreda-outline.webp",
+    "row": 2,
+    "reason": "Bočni i prednji borbeni prikaz koriste iste već dorađene hodajuće poze, umesto vraćanja na stari atlas."
+  },
+  "historicalReference": "docs/references/ww2-yu/cetnicke-uniforme/README.md; zadržana postojeća odeća, bez nove istorijske identifikacije.",
+  "ownerCorrection": "Doraditi i povezati sve bočne borbene radnje, ne samo frontalni atlas; oba pogleda čine jednu stavku istog lika.",
+  "sourceStandingPixels": 268,
+  "cuts": {
+    "x": [
+      0,
+      312,
+      624,
+      935,
+      1247
+    ],
+    "y": [
+      0,
+      315,
+      630,
+      946,
+      1261
+    ]
+  },
+  "rowCuts": {
+    "3": [
+      0,
+      312,
+      624,
+      888,
+      1247
+    ]
+  },
+  "hips": [
+    [
+      128,
+      434,
+      740,
+      1046
+    ],
+    [
+      128,
+      434,
+      740,
+      1046
+    ],
+    [
+      128,
+      434,
+      740,
+      1046
+    ],
+    [
+      132,
+      429,
+      741,
+      1070
+    ]
+  ],
+  "muzzle": [
+    240,
+    66
+  ],
+  "referenceHashes": {
+    "../../../game-ready/vojnici/cetnik-strelac-spreda-outline.webp": "5b35f8a581c8a5890dab28420fa3e24e0888275a5ef8749c07f7ab94d83365e9"
+  },
+  "sha256": {
+    "poses.png": "27c347f91a3fe97898d7e312951797e9d1f1950cf75353b4e75b50a7659f237a",
+    "assets/images/game-ready/vojnici/cetnik-strelac-bocno-matched.webp": "fbba8585766d23bb08b9c5da9ce95ce3a844079d05551dd692f6aa651f6239b8"
+  }
+}
