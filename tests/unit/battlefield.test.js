@@ -27,15 +27,14 @@ function loaded() {
   return field
 }
 
-test('each round is fought on the next place of the uprising, and the next match goes on from there', () => {
+test('every match begins at Grahovo, as played again, and each round is fought on the next place', () => {
   const shown = []
   for (const match of [loaded(), loaded()])
-    for (let round = 0; round < 2; round++) {
+    for (let round = 0; round < 3; round++) {
       match.startRound()
       shown.push(placeOrder[match.places.indexOf(match.place)])
     }
-  const first = placeOrder.indexOf(shown[0])
-  assert.deepEqual(shown, shown.map((_, i) => placeOrder[(first + i) % placeOrder.length]))
+  assert.deepEqual(shown, [...placeOrder, ...placeOrder])
 })
 
 test('only the place being fought on is heard burning', () => {

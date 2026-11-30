@@ -2,9 +2,10 @@ import Sound from '/core/io/audio/SoundSource.js'
 
 /**
  * How strong the wind of a round is at least and at most, either way, in metres a second squared on a shot; and by
- * how much that strength is multiplied for the speed, in px per second, at which it carries smoke and fire.
+ * how much that strength is multiplied for the speed, in px per second, at which it carries smoke and fire. It pushes
+ * as much harder as the mortar's bombs fall, so it bends their faster flight as far as before.
  */
-export const wind = { min: .2, max: .4, drift: 60 }
+export const wind = { min: .8, max: 1.6, drift: 15 }
 
 export default class Wind {
   constructor({ random = Math.random } = {}) {

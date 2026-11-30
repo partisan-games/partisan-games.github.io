@@ -33,7 +33,6 @@ See [PLAN](docs/PLAN.md).
 - art: nemci/pesadijski-podoficir/bocno nema napad
 - vojnici svi imaju zdravlje 100. trebalo bi da se malo razlikuju mozda?
 - franjo-kluz: indikator bombi treba biti istog izgleda kao granata koju baca, trenutno je kašikara što nije dobro za avion. mozda i dugme za bombu treba uskladiti?
-- mozda promeniti zdravlje / mehaniku ustanka da gine i posada
 
 ## Credits
 

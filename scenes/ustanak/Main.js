@@ -13,12 +13,12 @@ import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
 import { partisanMovement } from '/core/actor/actionArt.js'
 import { italianRiflemanViews } from '/core/actor/ustanakArt.js'
 import FlagBearerSprite from '/core/actor/soldiers/FlagBearerSprite.js'
-import { healthBar } from '/ui/components.js'
 import { mainMenuButton } from '/ui/UI.js'
 import { currentStyleClasses } from '/ui/styles.js'
 import { keys, leftPlayerKeys, rightPlayerKeys } from '/core/io/keys.js'
 import Controls from '/ui/Controls.js'
 import Turns from './Turns.js'
+import CrewRelief from './CrewRelief.js'
 import CannonAI from '/core/gameplay/controllers/CannonAI.js'
 import CannonKeys from '/core/gameplay/controllers/CannonKeys.js'
 import { heldKey } from '/core/gameplay/controllers/heldKey.js'
@@ -61,14 +61,12 @@ const airBurst = 3
 const pxPerMeter = 40
 /**
  * Where each side stands, in metres from its own edge of the field: its mortar, the loader behind it, the partisan one
- * a little farther back (owner, 2026-11-27), its flag bearer, and the skirmishers in front of the mortar.
+ * a little farther back (owner, 2026-11-27), its flag bearer, and the skirmishers in front of the mortar, far enough
+ * that even its lowest shot rises over them: a shell kills only the men it falls on, of either side (owner, 2026-11-30).
  */
-const places = { gun: 3.75, crew: [3.15, 3.45], bearer: { partisan: 1, italian: 2 }, skirmisher: 5.5 }
-/**
- * A shell that strikes a skirmisher or a flag bearer, of either side, kills him; his fall costs his side's mortar `cost`
- * of its health, as a share, once. The round is still won by its mortar alone.
- */
-const fallen = { cost: .1 }
+const places = { gun: 3.75, crew: [3.15, 3.45], bearer: { partisan: 1, italian: 2 }, skirmisher: 7.5 }
+/** The crewman's hit box in metres: one man beside the mortar, so a shell at the mortar does not stop on him. */
+const crewSize = { length: .7, height: 1.8, width: .55 }
 /**
  * The two sides duel with mortars only (owner, 2026-11-27), over a hill `height` metres high and a `width` share of
  * the screen wide in the middle of the field: a low broad mound (owner, 2026-11-28).
@@ -136,12 +134,14 @@ export default class UstanakScene extends Scene2D {
   }
 
   /**
-   * Both sides of a round: each mortar with its crew, flag bearer and skirmisher. The mortars fire at
-   * each other, in turns or at once, with the round's wind; their shots dig craters.
+   * Both sides of a round: each mortar with its crewman, flag bearer and skirmisher. The mortars fire at each other,
+   * in turns or at once, with the round's wind; their shots dig craters and kill the men they strike. A side loses the
+   * round when its mortar is destroyed or nobody is left to serve it.
    */
   setUpRound() {
     const groundAt = x => this.groundAt(x)
     const views = { projection: this.projection, camera: this }
+    this.views = views
     const flagTime = () => this.battlefield.time
     this.guns = [0, 1].map(side => new Mortar({ x: this.placeOf(side, places.gun), yaw: side * Math.PI, groundAt,
       wind: this.wind, bounds: { min: 0, max: viewport.width / pxPerMeter }, onBlast: (x, y) => this.blast(x, y),
@@ -150,31 +150,57 @@ export default class UstanakScene extends Scene2D {
     const aircraft = this.airplanes.map(plane => airTarget(plane, this.projection))
     this.guns[0].targets.push(this.guns[1], ...aircraft)
     this.guns[1].targets.push(this.guns[0], ...aircraft)
-    this.crews = [0, 1].map(side => new CannonCrew({ x: this.placeOf(side, places.crew[side]), yaw: side * Math.PI, groundAt }))
+    const crews = [0, 1].map(side => this.crewman(side, this.placeOf(side, places.crew[side])))
     const bearers = ['partisan', 'italian'].map((kind, side) => new FlagBearer({ kind: bearerKinds[kind],
       x: this.placeOf(side, places.bearer[kind]), yaw: side * Math.PI, groundAt }))
     // a kneeling skirmisher on each side, so both are as many (owner, 2026-11-27)
-    this.skirmishers = [0, 1].map(side => new SideSoldier({ kind: sideSoldiers.skirmisher, x: this.placeOf(side, places.skirmisher),
-      yaw: side * Math.PI, groundAt, walks: side === 0 }))
-    /** Each side's men a shell can kill, and those whose fall its mortar has already paid for. */
-    this.soldiers = [0, 1].map(side => [this.skirmishers[side], bearers[side]])
-    this.fallenPaid = new Set()
-    for (const gun of this.guns) gun.targets.push(...this.soldiers.flat())
-    this.skirmishers.forEach(skirmisher => skirmisher.setState('attack'))
+    const skirmishers = this.skirmishers = [0, 1].map(side => new SideSoldier({ kind: sideSoldiers.skirmisher, x: this.placeOf(side, places.skirmisher),
+      yaw: side * Math.PI, groundAt }))
+    skirmishers.forEach(skirmisher => skirmisher.setState('attack'))
+    // the skirmisher is the first to take the fallen crewman's place, then the flag bearer
+    this.reliefs = [0, 1].map(side => new CrewRelief({ crew: crews[side].body, reserves: [skirmishers[side], bearers[side]],
+      onArrive: man => this.relieve(side, man) }))
     this.gunViews = this.guns.map(gun => new MortarSprite(gun, views))
-    const guns = [this.guns[1], this.gunViews[1], this.guns[0], this.gunViews[0]]
-    const crews = this.crews.flatMap((crew, side) => [crew, new MortarCrewSprite(crew, { italian: side === 1, ...views })])
-    const skirmishers = this.skirmishers.flatMap((skirmisher, side) =>
-      [skirmisher, new SideSoldierSprite(skirmisher, { art: side === 1 ? italianRiflemanViews.side : partisanMovement, ...views })])
+    /** Each man's view, which leaves the field with him when he becomes the crewman. */
+    this.manViews = new Map([
+      ...skirmishers.map((skirmisher, side) => [skirmisher,
+        new SideSoldierSprite(skirmisher, { art: side === 1 ? italianRiflemanViews.side : partisanMovement, ...views })]),
+      ...bearers.map((bearer, side) => [bearer, new FlagBearerSprite(bearer, { italian: side === 1, flagTime, ...views })]),
+    ])
+    for (const gun of this.guns) gun.targets.push(...crews.map(crew => crew.body), ...skirmishers, ...bearers)
     this.roundObjects = [
       // the loader stands behind the mortar
-      ...crews, ...guns, ...skirmishers,
-      ...bearers.flatMap((bearer, side) => [bearer, new FlagBearerSprite(bearer, { italian: side === 1, flagTime, ...views })]),
+      ...crews.flatMap(({ body, view }) => [body, view]),
+      this.guns[1], this.gunViews[1], this.guns[0], this.gunViews[0],
+      ...[...this.manViews].flat(),
     ]
     this.add(...this.roundObjects)
     this.shotsSeen = [0, 0]
     this.bindKeys()
     this.ai = new CannonAI({ cannon: this.guns[1], target: this.guns[0], clock: this.session.clock })
+  }
+
+  /** A crewman of `side` at `x` metres, standing by its mortar, with his view. */
+  crewman(side, x) {
+    const body = new CannonCrew({ x, yaw: side * Math.PI, size: crewSize, groundAt: x => this.groundAt(x) })
+    return { body, view: new MortarCrewSprite(body, { italian: side === 1, ...this.views }) }
+  }
+
+  /** `man` of `side` has reached the mortar: he leaves the field and serves it as its new crewman. */
+  relieve(side, man) {
+    const crew = this.crewman(side, this.reliefs[side].post)
+    const leaving = [man, this.manViews.get(man)]
+    this.remove(...leaving)
+    for (const { targets } of this.guns) targets.splice(targets.indexOf(man), 1, crew.body)
+    this.roundObjects = this.roundObjects.filter(object => !leaving.includes(object))
+    this.roundObjects.push(crew.body, crew.view)
+    this.add(crew.body, crew.view)
+    return crew.body
+  }
+
+  /** The crewman serving the mortar of `side` now, alive or fallen. */
+  crewOf(side) {
+    return this.reliefs[side].crew
   }
 
   /** In turns both players aim with the same keys; in real time the second one has the arrows and Enter. */
@@ -236,7 +262,7 @@ export default class UstanakScene extends Scene2D {
 
   canShoot(side) {
     return this.session.state === 'running' && !this.ui.outro
-      && this.roundWinner === null
+      && this.roundWinner === null && this.crewOf(side).alive
       && (this.realTime || (this.turns.phase === 'aim' && this.turns.active === side))
   }
 
@@ -248,7 +274,7 @@ export default class UstanakScene extends Scene2D {
     this.announceTurn()
   }
 
-  announceTurn(result = '', newRound = false) {
+  announceTurn(newRound = false) {
     if (this.ui.outro || this.roundWinner !== null || this.session.state !== 'running') return
     this.turnNotice?.dispose()
     this.turnNotice = this.session.gameplay.child()
@@ -269,11 +295,6 @@ export default class UstanakScene extends Scene2D {
       location.textContent = this.battlefield.place.place.label
       screen.prepend(location)
     }
-    if (result) {
-      const status = document.createElement('p')
-      status.textContent = result
-      screen.prepend(status)
-    }
     const showInstructions = !this.instructionsShown && (!this.vsComputer || this.realTime || this.turns.active === 0)
     if (showInstructions) {
       const instructions = document.createElement('p')
@@ -286,8 +307,8 @@ export default class UstanakScene extends Scene2D {
     this.ui.turnSound.play()
     this.ui.messageElement.replaceChildren(screen)
     this.ai.beginTurn()
-    if (this.vsComputer && !this.realTime && this.turns.active === 1) this.crews[1].setState('load')
-    this.turnNotice.after(showInstructions ? 5 : newRound ? 3 : result ? 2 : 1.2, () => {
+    if (this.vsComputer && !this.realTime && this.turns.active === 1) this.crewOf(1).setState('load')
+    this.turnNotice.after(showInstructions ? 5 : newRound ? 3 : 1.2, () => {
       this.ui.message = ''
       this.ui.messageElement.replaceChildren()
       this.announcingTurn = false
@@ -314,7 +335,7 @@ export default class UstanakScene extends Scene2D {
 
   /** A player aims and fires the piece of `side`; its crew loads while fire is held and stands by when it is let go. */
   aim(side, dt) {
-    const crew = this.crews[side]
+    const crew = this.crewOf(side)
     if (crew.state !== 'attack') crew.setState(this.cannonKeys[side].held('shoot') ? 'load' : 'idle')
     this.cannonKeys[side].handleInput(dt)
   }
@@ -325,8 +346,7 @@ export default class UstanakScene extends Scene2D {
       if (gun.shotsFired === this.shotsSeen[side]) return
       this.shotsSeen[side] = gun.shotsFired
       if (!this.realTime) this.turns.fire(side)
-      this.shotTargetHealth = this.guns[1 - side].health.current
-      this.crews[side].setState('attack')
+      this.crewOf(side).setState('attack')
     })
   }
 
@@ -338,39 +358,22 @@ export default class UstanakScene extends Scene2D {
     return Promise.all([super.imagesLoaded(), this.battlefield.loaded(), imageReady(wreckFor(this.bunker.image.src))])
   }
 
-  /** A fallen skirmisher or flag bearer costs his side's mortar a little of its health, once. */
-  payForFallen() {
-    this.soldiers.forEach((men, side) => {
-      for (const man of men) {
-        if (man.alive || this.fallenPaid.has(man)) continue
-        this.fallenPaid.add(man)
-        this.guns[side].takeHit(this.guns[side].health.maximum * fallen.cost)
-      }
-    })
-  }
-
   update(dt, t) {
     this.wind.update(dt)
     this.battlefield.update(dt)
     super.update(dt, t)
     this.watchShots()
-    this.payForFallen()
+    for (const relief of this.reliefs) relief.update()
     this.windEffects.update(this.children, dt)
     if (this.ui.outro || this.roundWinner !== null || this.session.state !== 'running') return
     const [own, enemy] = this.guns
-    if (own.dead) return this.finishRound(1)
-    if (enemy.dead) return this.finishRound(0)
-    const shooter = this.turns.active
+    if (own.dead || this.reliefs[0].beaten) return this.finishRound(1)
+    if (enemy.dead || this.reliefs[1].beaten) return this.finishRound(0)
     if (this.realTime) {
       // the computer looks where its shot fell before it aims the next
       if (this.vsComputer && this.ai.lastShot && !enemy.hasActiveShot) this.ai.beginTurn()
-    } else if (this.turns.settle(own.hasActiveShot || enemy.hasActiveShot)) {
-      const target = this.guns[1 - shooter]
-      const hit = target.health.current < this.shotTargetHealth
-      const subject = this.vsComputer ? (shooter === 0 ? text.you : text.enemy) : text.player(shooter + 1)
-      const targetName = this.vsComputer ? (shooter === 0 ? text.enemyMortar : text.yourMortar) : text.playerMortar(2 - shooter)
-      this.announceTurn(hit ? text.hit(subject, targetName) : text.missed(subject))
-    }
+    // what a shot did is seen on the field, so the next turn is only announced (owner, 2026-11-30)
+    } else if (this.turns.settle(own.hasActiveShot || enemy.hasActiveShot)) this.announceTurn()
     if (this.vsComputer && this.canShoot(1)) this.ai.update()
   }
 
@@ -380,7 +383,7 @@ export default class UstanakScene extends Scene2D {
 
   finishRound(winner) {
     if (this.roundWinner !== null || this.ui.outro) return
-    if (this.guns[1 - winner].dead) this.crews[1 - winner].setState('dead')
+    if (this.guns[1 - winner].dead) this.crewOf(1 - winner).setState('dead')
     this.roundWinner = winner
     this.score[winner]++
     this.turnNotice?.dispose()
@@ -429,7 +432,7 @@ export default class UstanakScene extends Scene2D {
     this.turns.active = (this.round - 1) % 2
     this.ui.hideScreen()
     this.focusCanvas()
-    this.announceTurn('', true)
+    this.announceTurn(true)
   }
 
   unpause() {
@@ -447,12 +450,10 @@ export default class UstanakScene extends Scene2D {
     return /* html */`
     <div aria-label="Round score" style="position: absolute; top: var(--spacing); left: 50%; transform: translateX(-50%)">${this.score.join(' : ')}</div>
     <div class='top-left'>
-      ${healthBar(this.guns[0].health.current / this.guns[0].health.maximum)}
       <progress class="potisak" value="${this.guns[0].force}" max="${mortar.maxForce}"></progress>
     </div>
 
     <div class='top-right'>
-      ${healthBar(this.guns[1].health.current / this.guns[1].health.maximum)}
       ${this.vsComputer ? '' : `<progress class="potisak" value="${this.guns[1].force}" max="${mortar.maxForce}"></progress>`}
     </div>
     `

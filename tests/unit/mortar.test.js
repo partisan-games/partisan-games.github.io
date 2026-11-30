@@ -2,7 +2,6 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import GameClock from '/core/runtime/GameClock.js'
 import CannonAI from '/core/gameplay/controllers/CannonAI.js'
-import FieldGun from '/core/gameplay/bodies/artillery/FieldGun.js'
 import Mortar, { mortar } from '/core/gameplay/bodies/artillery/Mortar.js'
 
 /** Lets `piece` fire its charged shot and lives until it lands; gives where and after how many seconds. */
@@ -27,23 +26,20 @@ test('the mortar aims only steeply, and a higher tube throws nearer', () => {
   assert.equal(piece.elevation, mortar.highest)
   const distances = [.9, 1.2].map(elevation => {
     piece.elevation = elevation
-    piece.force = 20
+    piece.force = 40
     return landing(piece).x
   })
   assert.ok(distances[0] > distances[1] + 5, distances.join(' > '))
 })
 
 for (const way of [1, -1])
-  test(`aimed at a point ${way > 0 ? 'right' : 'left'}, a mortar bomb lands there after a longer flight than a ball`, () => {
+  test(`aimed at a point ${way > 0 ? 'right' : 'left'}, a mortar bomb lands there`, () => {
     const target = { x: 40 * way, y: 0 }
-    const flights = [new Mortar({ x: 0, yaw: way > 0 ? 0 : Math.PI }), new FieldGun({ x: 0, yaw: way > 0 ? 0 : Math.PI })]
-      .map(piece => {
-        assert.equal(piece.aimAt(target), true)
-        piece.force = piece.aimedForce
-        return landing(piece)
-      })
-    assert.ok(Math.abs(flights[0].x - target.x) < .5, `${flights[0].x}`)
-    assert.ok(flights[0].seconds > flights[1].seconds * 1.5, `${flights[0].seconds} s against ${flights[1].seconds} s`)
+    const piece = new Mortar({ x: 0, yaw: way > 0 ? 0 : Math.PI })
+    assert.equal(piece.aimAt(target), true)
+    piece.force = piece.aimedForce
+    const { x } = landing(piece)
+    assert.ok(Math.abs(x - target.x) < .5, `${x}`)
   })
 
 test('at full force, a mortar short of its target lowers its tube to throw farther', () => {

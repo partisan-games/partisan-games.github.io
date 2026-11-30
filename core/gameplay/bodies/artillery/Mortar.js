@@ -5,12 +5,13 @@ import { box, fromImage } from '../../../collision/shapes.js'
 
 /**
  * The settings of an `ArtilleryPiece` for an 81 mm mortar, which aims only steeply, from 45° to 85°: a higher tube
- * throws nearer. Its bombs fall twice as hard as a field gun's balls, so their high arc lasts longer than a ball's
- * low one, yet not so long that the duel drags; the elevations the computer opens with.
+ * throws nearer. Its bombs fall eight times as hard as a field gun's balls and leave twice as fast as they once did,
+ * which keeps their paths and halves their flight, so a shot no longer looks slowed down (owner, 2026-11-30); the
+ * elevations the computer opens with.
  */
 export const mortar = {
-  minForce: 9, maxForce: 22, chargeRate: 6, aimRate: .5, lowest: Math.PI / 4, highest: 85 * Math.PI / 180,
-  burnBelow: .2, shellFall: cannonball.fall * 2, aimElevations: [.9, 1, 1.1, 1.2, 1.3],
+  minForce: 18, maxForce: 44, chargeRate: 12, aimRate: .5, lowest: Math.PI / 4, highest: 85 * Math.PI / 180,
+  burnBelow: .2, shellFall: cannonball.fall * 8, aimElevations: [.9, 1, 1.1, 1.2, 1.3],
 }
 
 /**

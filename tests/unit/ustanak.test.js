@@ -90,15 +90,14 @@ test('the round composes the still backdrop once and keeps drawing the live wind
   assert.notEqual(frames[2].place, frames[1].place)
 })
 
-test('opening the start screen previews the same place until a round actually starts', t => {
+test('every match, also one played again after a started match, opens on Grahovo', t => {
   const order = ['Grahovo, 1941', 'Vilusi, 1941', 'Nikšić area, 1941']
   const title = new Scene()
   title.init()
   title.clear = () => {}
   t.after(() => title.end())
   const { place } = title.battlefield.place
-  const index = order.indexOf(place.label)
-  assert.ok(index >= 0)
+  assert.equal(place.label, order[0])
   const reopened = new Scene()
   reopened.init()
   reopened.clear = () => {}
@@ -112,7 +111,7 @@ test('opening the start screen previews the same place until a round actually st
   next.init()
   next.clear = () => {}
   t.after(() => next.end())
-  assert.equal(next.battlefield.place.place.label, order[(index + 1) % order.length])
+  assert.equal(next.battlefield.place.place.label, order[0])
 })
 
 test('the house starts intact without smoke and shells pass through it without a collision', async t => {
@@ -201,13 +200,13 @@ test('a player can charge and fire while the opening instructions remain visible
   scene.keyboard.pressed.Space = true
   scene.handleInput(.2)
   assert.ok(scene.guns[0].charged)
-  assert.equal(scene.crews[0].state, 'load', 'the crew loads while fire is held')
+  assert.equal(scene.crewOf(0).state, 'load', 'the crew loads while fire is held')
   scene.keyboard.pressed.Space = false
   scene.handleInput(0)
   scene.update(0, 0)
   assert.equal(scene.turns.phase, 'flight')
   assert.equal(scene.guns[0].hasActiveShot, true)
-  assert.equal(scene.crews[0].state, 'attack', 'and fires the shot')
+  assert.equal(scene.crewOf(0).state, 'attack', 'and fires the shot')
   assert.equal(scene.announcingTurn, true)
   assert.match(scene.ui.messageElement.textContent, /Hold Space/)
 })
@@ -229,7 +228,7 @@ test('turn announcements inform without blocking play and wait through a pause',
   scene.turns.settle(false)
   scene.announceTurn()
   assert.equal(scene.ui.messageElement.querySelector('h3').textContent, 'Computer\'s turn')
-  assert.equal(scene.crews[1].state, 'load', 'the computer\'s crew loads')
+  assert.equal(scene.crewOf(1).state, 'load', 'the computer\'s crew loads')
   assert.equal(scene.canShoot(1), true)
   scene.vsComputer = false
   scene.turns.active = 0
@@ -336,7 +335,7 @@ test('two computer round wins end the match with a defeat', t => {
 test('both guns and their crews stand on one ground that the shots dig, and a new round levels it', t => {
   const scene = createScene(t)
   assert.equal(scene.terrain.view, scene.battlefield.ground)
-  const crew = scene.crews[1]
+  const crew = scene.crewOf(1)
   const feet = () => crew.y - crew.size.height / 2
   assert.equal(feet(), 0)
   scene.terrain.blast(scene.projection.point(crew).x)
@@ -348,7 +347,7 @@ test('both guns and their crews stand on one ground that the shots dig, and a ne
   scene.nextRound()
   assert.equal(scene.groundAt(crew.x), 0)
   assert.deepEqual(scene.battlefield.ground.cuts, [])
-  assert.equal(scene.crews[1].y - scene.crews[1].size.height / 2, 0)
+  assert.equal(scene.crewOf(1).y - scene.crewOf(1).size.height / 2, 0)
 })
 
 for (const windEnabled of [false, true])
@@ -401,15 +400,10 @@ test('each side has its skirmisher kneeling and firing toward the other, the Ita
   assert.deepEqual(views.map(view => view.art === italianRiflemanViews.side), [false, true], 'the Italian is drawn as the Italian rifleman')
 })
 
-test('the duel tells the player to destroy the enemy mortar and reports hitting it', t => {
+test('the duel tells the player to destroy the enemy mortar', t => {
   const scene = createScene(t)
   scene.start()
   assert.match(scene.ui.messageElement.textContent, /Destroy the enemy mortar\. Hold Space to charge, release to fire\./)
-  scene.shotTargetHealth = scene.guns[1].health.current
-  scene.guns[1].takeHit(30)
-  scene.turns.settle = () => true
-  scene.update(0, 0)
-  assert.match(scene.ui.messageElement.textContent, /You hit the enemy mortar!/)
 })
 
 test('a hill rises between the mortars, which stand on level ground', async t => {
@@ -485,20 +479,32 @@ test('in real time the computer fires without waiting for the player, and again 
   assert.equal(enemy.shotsFired, 2)
 })
 
-test('a shell kills a skirmisher or a flag bearer of either side, and his fall costs his mortar a little, once', t => {
+test('even the lowest shot of a mortar rises over its own men, at the least and the most force', t => {
+  for (const side of [0, 1]) for (const force of [mortar.minForce, mortar.maxForce]) {
+    const scene = createScene(t)
+    scene.turns.active = side
+    const gun = scene.guns[side]
+    gun.elevation = mortar.lowest
+    gun.force = force
+    assert.ok(gun.launch())
+    for (let i = 0; i < 30 && gun.hasActiveShot; i++) scene.update(1 / 30, 0)
+    assert.ok(scene.crewOf(side).alive && scene.skirmishers[side].alive, `side ${side}, force ${force}`)
+  }
+})
+
+test('a shell kills the men of either side; a fallen crewman is relieved, and a side with nobody left loses the round', t => {
   const scene = createScene(t)
   const [own, enemy] = scene.guns
-  for (const man of scene.soldiers.flat()) assert.ok(own.targets.includes(man) && enemy.targets.includes(man))
-  const before = enemy.health.current
-  const [skirmisher, bearer] = scene.soldiers[1]
+  const skirmisher = scene.skirmishers[1]
+  for (const man of [scene.crewOf(1), skirmisher]) assert.ok(own.targets.includes(man) && enemy.targets.includes(man))
+  scene.crewOf(1).takeHit(hits.shell75.damage)
+  scene.update(0, 0)
+  assert.equal(scene.canShoot(1), false, 'the mortar is silent without its crewman')
+  assert.equal(skirmisher.state, 'standUp', 'the skirmisher leaves his post for the mortar')
+  assert.equal(scene.roundWinner, null)
+  assert.equal(enemy.health.current, enemy.health.maximum, 'a fallen man costs the mortar nothing')
+  for (const man of scene.reliefs[1].reserves) man.takeHit(hits.shell75.damage)
   skirmisher.takeHit(hits.shell75.damage)
-  assert.equal(skirmisher.dead, true, 'one shell kills him')
   scene.update(0, 0)
-  scene.update(0, 0)
-  const cost = enemy.health.maximum / 10
-  assert.equal(enemy.health.current, before - cost, 'his mortar pays a tenth of its health, once')
-  bearer.takeHit(hits.shell75.damage)
-  scene.update(0, 0)
-  assert.equal(enemy.health.current, before - 2 * cost)
-  assert.equal(own.dead || enemy.dead, false, 'the round is still won by a mortar alone')
+  assert.equal(scene.roundWinner, 0)
 })

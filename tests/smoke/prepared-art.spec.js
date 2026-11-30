@@ -104,7 +104,7 @@ test('Ustanak level uses the redrawn mortar and falls its crew when that mortar 
   await page.evaluate(() => window.sceneManager.instance.scene.guns[1].takeHit(1000))
   // the Italian crew's last fallen frame: its row of the shared sheet, the sixth column
   await drawn(page, '/minobacac/posada-sprites.webp', 1244, 224)
-  expect(await page.evaluate(() => window.sceneManager.instance.scene.crews[1].state)).toBe('dead')
+  expect(await page.evaluate(() => window.sceneManager.instance.scene.crewOf(1).state)).toBe('dead')
   await page.locator('#canvas-2d').screenshot({ path: info.outputPath('ustanak-integrated.png') })
 })
 

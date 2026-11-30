@@ -7,8 +7,6 @@ export const landscapeFilter = 'sepia(12%) saturate(76%) brightness(92%)'
 
 /** The places of the 1941 uprising on Sava Kovačević's path, one for each round (owner's decision). */
 export const placeOrder = ['grahovo', 'vilusi', 'niksic']
-/** The places go on in one sequence: the next round, and the next match, are fought on the next one. */
-let nextPlace = 0
 
 /** The background of each round, with the front layer of earth that shells cut into. */
 export default class Battlefield {
@@ -19,6 +17,8 @@ export default class Battlefield {
     this.time = 0
     this.places = placeOrder.map(id => new BattleBackground(canvas, battlefields[id], { groundY, pictureFilter: landscapeFilter }))
     this.audioChildren = this.places
+    /** Every match, a new battlefield, begins at Grahovo, as its report says, and each round moves on to the next place. */
+    this.nextPlace = 0
     this.ground = new GroundLayer({ width: viewport.width, height: viewport.height, floorY: terrain.floorY, surface: terrain.surface })
     terrain.view = this.ground
     this.picture = document.createElement('canvas')
@@ -27,7 +27,7 @@ export default class Battlefield {
 
   /** The start screen previews the next place without advancing the sequence. */
   showNextPlace() {
-    const next = this.places[nextPlace]
+    const next = this.places[this.nextPlace]
     if (this.place === next) return
     this.place = next
     this.pictureReady = false
@@ -38,7 +38,7 @@ export default class Battlefield {
   /** Only a round that actually starts takes its place in the sequence. */
   startRound() {
     this.showNextPlace()
-    nextPlace = (nextPlace + 1) % this.places.length
+    this.nextPlace = (this.nextPlace + 1) % this.places.length
   }
 
   loaded() {

@@ -56,7 +56,7 @@ Odbrana iz prvog lica smeštena je u crkveno dvorište u Drvaru 25. maja 1944. I
 
 ## Ustanak
 
-Po jedan nepokretan top sa posadom i zastavom na obe strane; levi sastav i raspored ostaju sačuvani. Nišanjenje nema tajmer: W/S menja ugao, držanje Space puni ograničenu snagu, puštanje ispaljuje. Samo aktivni igrač upravlja svojim topom i posadom; potez se menja tek posle završetka leta, eksplozije i štete. Zdravlje pripada topu; posada i zastava su dekoracija, a samostalno opaljivanje strelca nema štetu ni uticaj na poteze. AI koristi istu fiziku i koriguje početne promašaje.
+Po jedan nepokretan top sa posadom i zastavom na obe strane; levi sastav i raspored ostaju sačuvani. Nišanjenje nema tajmer: W/S menja ugao, držanje Space puni ograničenu snagu, puštanje ispaljuje. Samo aktivni igrač upravlja svojim topom i posadom; potez se menja tek posle završetka leta, eksplozije i štete. Samostalno opaljivanje strelca nema štetu ni uticaj na poteze. AI koristi istu fiziku i koriguje početne promašaje.
 
 Vetar i razaranje terena prihvaćeni su bez dodatnog UI-ja. Ponovljeni udari produbljuju rupe, borci i topovi prate novo tlo, a hitac iz ukopane cevi eksplodira na njenom otvoru; to je namerno ponašanje po uzoru na Worms. Zastave ostaju okrenute ka sredini prema [pravilu animacije](ANIMACIJA-POZADINE.md).
 
@@ -68,7 +68,7 @@ U 1P slušalac ostaje levi igrač/top i tokom računarevog poteza; prati njegov 
 
 Meč traje do dve dobijene runde, najviše tri. Strane naizmenično otvaraju runde; između njih igrač bira nastavak, rezultat ostaje, a topovi i nišanjenje kreću iz početka. U 2P ishod imenuje pobedničkog igrača; protiv računara poraz znači gubitak meča.
 
-Ambijenti redom, po putu Save Kovačevića 1941: Grahovo, Vilusi, okolina Nikšića. Svaka započeta runda uzima sledeće mesto, a niz se nastavlja i u sledećem meču. Naslovni ekran prikazuje mesto predstojeće runde i ponovni ulazak pre pokretanja meča ponovo prikazuje isto mesto. Tlo slike pada na fizičko tlo jedinica i granata. Bunker se prikazuje samo u prvoj rundi meča; žarište svake slike ima živu vatru i dim, koji nastavljaju i posle ishoda.
+Ambijenti redom, po putu Save Kovačevića 1941: Grahovo, Vilusi, okolina Nikšića. Svaki meč, i posle „Play again“, počinje u Grahovu, a svaka sledeća runda uzima sledeće mesto (vlasnik, 2026-11-30). Naslovni ekran prikazuje mesto predstojeće runde i ponovni ulazak pre pokretanja meča ponovo prikazuje isto mesto. Tlo slike pada na fizičko tlo jedinica i granata. Bunker se prikazuje samo u prvoj rundi meča; žarište svake slike ima živu vatru i dim, koji nastavljaju i posle ishoda.
 
 **Kontekst i granice:** italijanski protivnik i zastava odgovaraju; tri mesta ustanka uklapaju se u crnogorski teren i spaljena sela leta 1941. Nije potvrđeno da su ustanici imali top u dvoboju sa italijanskom artiljerijom: zarobljena oruđa i mesto takve borbe treba tražiti u vojnim istorijama napada na Berane i Kolašin (npr. Zoran Lakić). Partizanski minobacač ostaje pretpostavka igre, a avioni nad bojištem su italijanski. Činjenice i izvori: [Crna Gora, jul 1941](ISTORIJA.md#crna-gora-jul-1941--polazište-za-igru-ustanak).
 
@@ -76,9 +76,9 @@ Ambijenti redom, po putu Save Kovačevića 1941: Grahovo, Vilusi, okolina Nikši
 
 **Prihvaćen prikaz Ustanka:** borci, njihove animacije, minobacači i zastave ostaju osnova; prihvatanje prikaza ne dokazuje tehničke provere kasnijih izmena.
 
-**Samo minobacači (vlasnik, 2026-11-27):** top je izbačen iz Ustanka; na početku se bira tempo, podrazumevano potezni. Minobacači su italijanski 81 mm sa posadama: nišan je strm, od 45° do 85°, a mina leti visokim lukom 5–10 s; na sredini njihovog polja je nizak širok humak, visok 1,8 m, nepravilnog oblika (vlasnik, 2026-11-28), koje mine raskopavaju kraterima, a poruke govore o minobacaču. Mina koja u letu naiđe na avion eksplodira na njemu i obara ga, bez kratera na zemlji. Tempo je potezni ili real time: u real time igri oba oruđa nišane i pucaju istovremeno, svako ponovo čim mu padne prethodni hitac, a drugi igrač koristi strelice i Enter. Obe strane imaju isto vojnika: ispred svakog minobacača kleči strelac koji puca ka drugoj strani.
+**Samo minobacači (vlasnik, 2026-11-27):** top je izbačen iz Ustanka; na početku se bira tempo, podrazumevano potezni. Minobacači su italijanski 81 mm sa posadama: nišan je strm, od 45° do 85°, a mina leti visokim lukom oko 1,5–4,5 s, da let ne deluje usporeno (vlasnik, 2026-11-30); na sredini njihovog polja je nizak širok humak, visok 1,8 m, nepravilnog oblika (vlasnik, 2026-11-28), koje mine raskopavaju kraterima. Mina koja u letu naiđe na avion eksplodira na njemu i obara ga, bez kratera na zemlji. Tempo je potezni ili real time: u real time igri oba oruđa nišane i pucaju istovremeno, svako ponovo čim mu padne prethodni hitac, a drugi igrač koristi strelice i Enter. Obe strane imaju isto vojnika: ispred svakog minobacača kleči strelac koji puca ka drugoj strani.
 
-**Pogoci u borce:** granata koja pogodi strelca ili zastavnika bilo koje strane ubija ga, a njegova pogibija jednom oduzme malo zdravlja minobacaču njegove strane; rundu i dalje dobija uništen minobacač ([mere](../scenes/ustanak/Main.js)).
+**Ljudi i poraz (vlasnik, 2026-11-30):** svaka strana ima poslužioca, strelca i zastavnika. Minobacač i ljudi imaju svaki svoje zdravlje po zajedničkoj skali igre: minobacač izdrži jednu direktnu minu, a druga ga uništava; mina koja pogodi čoveka bilo koje strane ubija ga, pa i saborce. Strelac kleči dovoljno daleko ispred minobacača da ga ni najniži hitac ne zakači slučajno. Minobacač ne može bez poslužioca: kad poslužilac pogine, prvi preživeli, redom strelac pa zastavnik, napušta svoje mesto, odlazi do minobacača i postaje poslužilac; dok ne stigne, minobacač ne puca. Strana gubi rundu kad joj je minobacač uništen ili kad padnu svi njeni ljudi. Traka zdravlja ni poruke o pogotku i promašaju ne postoje, jer se ishod vidi na terenu; posle hica igra najavljuje samo sledeći potez.
 
 ## Vis
 
