@@ -1,6 +1,6 @@
 /** The avatar to choose before the game: each has his own power. */
 const startScreen = ({ container }) => /* html */`
-  <div class="central-screen ${container}">
+  <div class="central-screen ${container}" id="start-screen">
     <h2>Choose your avatar</h2>
     <div class="game-screen-select">
       <div data-paid>

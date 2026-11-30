@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { hits } from '/core/gameplay/durability.js'
 import { loadModel } from '/core3d/loaders.js'
+import optimizeGeometry from '/core3d/assets/optimizeGeometry.js'
 import { loadedModel } from '/core3d/assets/models.js'
 import Milutin, { models as monumentModels } from '/core3d/actor/buildings/Milutin.js'
 import Church, { models as churchModels } from '/core3d/actor/buildings/Church.js'
@@ -21,6 +22,8 @@ import { assets } from '/config.js'
  * monument to the Serbian warriors. The sources name the places, not their distances; these are chosen for play.
  */
 export const kraljevo = {
+  // how far anyone sees through the mist, and its colour, the deep blue sky's near the horizon (owner, 2026-11-30)
+  visibility: { metres: 150, color: 0x072556 },
   road: { width: 8, from: -90, to: 215 },
   // lindens strewn over the fields either side of the road, `aside` metres from its middle, from `from` to `to` along
   // it, and here and there a grove of `grove.trees` within `grove.radius`; each `height` times its model's (owner,
@@ -233,6 +236,8 @@ export async function buildKraljevo(physics) {
     const body = solid(visual, { x: 1.6, y: 1.3, z: 4 }, at)
     const damaged = loadedModel(hitModel).clone(true)
     const wreck = loadedModel(wreckModel).clone(true)
+    // the gun's model splits its few materials into hundreds of runs, each a draw of its own
+    for (const mesh of [visual, damaged, wreck]) optimizeGeometry(mesh)
     for (const mesh of [damaged, wreck]) {
       mesh.position.copy(visual.position)
       mesh.visible = false

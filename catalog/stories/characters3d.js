@@ -286,7 +286,7 @@ function enableInfantryLooks(stage, { mesh, anim }) {
   const originalWeapon = anim.weapon
   const parts = []
   mesh.traverse(part => {
-    if (part.isMesh) parts.push({ part, material: part.material, geometry: part.geometry })
+    if (part.isMesh) parts.push({ part, material: part.material, geometry: part.geometry.userData.source ?? part.geometry })
   })
   const textures = new Map()
   const originals = new Set(parts.flatMap(({ material }) => material))

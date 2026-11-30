@@ -251,7 +251,7 @@ test('Vis: an enemy on the screen hits the plane', async t => {
   assert.ok(hit, `the plane is hit after ${body.shotsFired} shots`)
 })
 
-test('Ustanak: the guns range in on each other until a shot hits', async t => {
+test('Ustanak: the guns range in on each other until a shot hits a mortar or leaves one with no one to serve it', async t => {
   loadImages(t)
   const { default: Scene } = await import('/scenes/ustanak/Main.js')
   const { default: CannonAI } = await import('/core/gameplay/controllers/CannonAI.js')
@@ -264,9 +264,10 @@ test('Ustanak: the guns range in on each other until a shot hits', async t => {
   const ai = new CannonAI({ cannon: left, target: right, clock: scene.session.clock })
   const hit = await watch(scene, { seconds: 600, shots: shotViews(...scene.gunViews), done: () => {
     if (scene.canShoot(0)) ai.update()
-    return scene.guns.some(gun => gun.hitsTaken > 0)
+    // a shot by the mortar kills its crewman and the men who come to take his place as well, which ends the round
+    return scene.guns.some(gun => gun.hitsTaken > 0) || scene.roundWinner !== null
   } })
-  assert.ok(hit, 'a gun is hit')
+  assert.ok(hit, 'a gun or its last crewman is hit')
 })
 
 test('Bunker: the machine gunner hits the grenadier in his reach', async t => {

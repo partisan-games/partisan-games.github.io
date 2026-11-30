@@ -60,7 +60,6 @@ export default class FpsAirportScene extends Scene3D {
   constructor() {
     super({
       usePointerLock: true,
-      showControls: true,
       canvasBackground: 'linear-gradient(#779db6, #ced9d6 58%, #d3d7c9)',
       controlKeys: fpsControls,
       intro: text.intro,

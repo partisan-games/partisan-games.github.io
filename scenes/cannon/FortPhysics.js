@@ -57,8 +57,10 @@ export default class FortPhysics {
     const definitions = part.userData.fragments
     if (!definitions) return false
     const mass = part.userData.mass / definitions.length
+    // the whole part was drawn among its kind; its fragments are few and drawn each on its own
+    const material = Object.assign(part.material.clone(), { visible: true })
     const fragments = definitions.map(({ size, offset }) => {
-      const fragment = new THREE.Mesh(new THREE.BoxGeometry(size.x, size.y, size.z), part.material)
+      const fragment = new THREE.Mesh(new THREE.BoxGeometry(size.x, size.y, size.z), material)
       fragment.position.copy(offset).applyQuaternion(part.quaternion).add(part.position)
       fragment.quaternion.copy(part.quaternion)
       fragment.castShadow = fragment.receiveShadow = true

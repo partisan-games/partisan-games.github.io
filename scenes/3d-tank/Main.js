@@ -2,6 +2,7 @@ import Scene3D from '/core/Scene3D.js'
 import { skyGradients } from '/core/constants.js'
 import PhysicsWorld from '/core3d/physics/PhysicsWorld.js'
 import { hemLight } from '/core3d/light.js'
+import limitVisibility from '/core3d/visibility.js'
 import TrackMarks from '/core3d/physics/TrackMarks.js'
 import Tank, { models as tankModels } from '/core3d/physics/Tank.js'
 import TankGun from '/core3d/physics/TankGun.js'
@@ -76,6 +77,8 @@ export default class Tank3DScene extends Scene3D {
   async init() {
     await requestModels([...tankModels, ...modelsOf(characters), ...kraljevoModels, ...valleyModels, grenadeModels.stick])
     hemLight({ intensity: Math.PI * 1.25, scene: this.scene })
+    // a misty October day: no one sees, and so no one fires, farther than the fog lets him (owner, 2026-11-30)
+    const sees = limitVisibility({ scene: this.scene, camera: this.camera, ...kraljevo.visibility })
 
     this.physics = new PhysicsWorld({ scene: this.scene })
     this.session.scope.add(() => this.physics.dispose())
@@ -126,7 +129,7 @@ export default class Tank3DScene extends Scene3D {
       const { body, model } = makeCharacter(description,
         { x, z, speed: 3, targets: this.enemies, groundAt: groundHeight, obstacleAt })
       this.add(body, model)
-      return new Assault(body, { squad, enemies: this.enemies })
+      return new Assault(body, { squad, enemies: this.enemies, sees })
     })
     this.controllers.push(...attackers)
     this.comrades = attackers.map(({ body }) => body)
@@ -138,7 +141,7 @@ export default class Tank3DScene extends Scene3D {
       for (const { arm, kind = arm, ...post } of line) {
         const { body, model } = makeCharacter(defenders[kind],
           { ...post, yaw: Math.PI / 2, targets: germanTargets, groundAt: groundHeight, obstacleAt })
-        this.controllers.push(new Assault(body, { squad: holding, enemies: germanTargets }))
+        this.controllers.push(new Assault(body, { squad: holding, enemies: germanTargets, sees }))
         if (kind === 'grenadier') this.arm(body, model, armored, obstacleAt)
         this.add(body, model)
         this.enemies.push(body)

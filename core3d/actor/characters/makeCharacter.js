@@ -2,6 +2,7 @@ import Character from '/core/gameplay/bodies/characters/Character.js'
 import { firearmOf } from '/core/gameplay/Firearm.js'
 import { loadedModel } from '/core3d/assets/models.js'
 import CharacterModel, { clipLengths, modelSize } from './CharacterModel.js'
+import optimizeGeometry from '/core3d/assets/optimizeGeometry.js'
 
 export function makeCharacterBody(mesh, animDict, settings, options) {
   const actions = clipLengths(mesh.userData.animations ?? [], animDict)
@@ -25,5 +26,7 @@ export default function makeCharacter({ model, animDict, firearm, twoHandedWeapo
   const view = new CharacterModel(body, { mesh, animations, animDict, attackSound, attackProfile, flame, raise, deathPose, impactAt, partMotion, ground,
     twoHandedWeapon, rightHandWeapon })
   dress?.(view.mesh)
+  // an imported figure splits a material into hundreds of runs, each a draw of its own
+  optimizeGeometry(view.mesh)
   return { body, model: view }
 }

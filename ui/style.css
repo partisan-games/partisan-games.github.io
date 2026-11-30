@@ -18,6 +18,7 @@
   --spacing: 8px; /* between the things side by side in a box */
   --padding: 12px; /* inside a window, and from a button's edge to its label */
   --edge: 16px; /* from the screen edge to the controls along it */
+  --pause-size: 44px; /* the pause button of a touch screen, in the middle of the top edge */
   --border-width: 2px; /* the frames of windows and the edges of buttons */
   /* how wide a window over the game may be: never wider than the phone, with the usual margin from its edges */
   --window-max-width: min(480px, calc(100vw - var(--edge) * 2));
@@ -327,17 +328,47 @@ button {
   }
 }
 
+/* on a phone lying sideways the choices shrink so they fit on the screen side by side */
+@media (max-height: 500px) {
+  .game-screen-select input[type="image"] {
+    min-width: 130px;
+    height: 100px;
+  }
+
+  .aircraft-select {
+    max-height: none;
+    flex-wrap: nowrap;
+    gap: var(--spacing);
+
+    input[type="image"] {
+      width: 100px;
+      min-width: 0;
+      height: 64px;
+    }
+  }
+
+  .two-by-two-select {
+    grid-template-columns: repeat(4, auto);
+  }
+}
+
 /* SCENE UI */
 
-/* shown only while a phone that should lie sideways is held upright */
+/* shown only while a phone that should lie sideways is held upright: over the whole game, controls included */
 .turn-phone {
   display: none;
 }
 
 @media (orientation: portrait) {
   .turn-phone {
-    display: block;
-    z-index: var(--z-top);
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--edge);
+    background: var(--black);
+    z-index: calc(var(--z-top) + 1);
   }
 }
 
@@ -347,8 +378,8 @@ button {
   top: var(--spacing);
   left: 50%;
   transform: translateX(-50%);
-  width: 44px;
-  height: 44px;
+  width: var(--pause-size);
+  height: var(--pause-size);
   padding: 0;
   display: flex;
   align-items: center;
@@ -387,6 +418,18 @@ button {
 .top-right {
   right: var(--spacing);
   top: var(--spacing);
+}
+
+.top-center {
+  position: absolute;
+  top: var(--spacing);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* the pause button of a touch screen takes the middle of the top edge */
+body:has(.pause-button:not([hidden])) .top-center {
+  top: calc(var(--spacing) * 2 + var(--pause-size));
 }
 
 .bottom-left {
@@ -524,10 +567,6 @@ progress[data-cannon-meter="power"],
 }
 
 @media (pointer: coarse) and (hover: none){
-  .hide-on-mobile {
-    display: none;
-  }
-
   /* a game's own button in its HUD, as grenades in Otpisani, looks on a touch screen as the touch buttons do */
   .hud-button {
     min-width: var(--touch-size);

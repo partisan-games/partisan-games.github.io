@@ -9,6 +9,7 @@ import SceneAudio from './io/audio/SceneAudio.js'
 import { admission } from './io/admission.js'
 import runCleanups from './runtime/runCleanups.js'
 import { gameplayInputAllowed } from './io/inputContext.js'
+import { isTouchScreen } from '/config.js'
 
 // the scene that last showed each shared canvas; a scene ended late must not hide or wipe the next scene's drawing
 const canvasOwners = new WeakMap()
@@ -46,7 +47,12 @@ export default class Scene {
     document.addEventListener('keydown', this.unlockAudio, true)
     document.addEventListener('click', this.handleClick)
     document.addEventListener('pointerdown', this.notePointer, true)
-    this.pausePolicy = new PausePolicy({ usePointerLock, pause: () => this.pause() })
+    // every game is played on a phone lying sideways (owner, 2026-11-30)
+    if (isTouchScreen) this.ui.askForLandscape()
+    this.pausePolicy = new PausePolicy({
+      usePointerLock, upright: isTouchScreen ? window.matchMedia('(orientation: portrait)') : null, pause: () => this.pause(),
+      paused: () => this.gameLoop.isPaused && this.ui.screen === 'pause', resume: () => this.unpause(),
+    })
   }
 
   init() {}

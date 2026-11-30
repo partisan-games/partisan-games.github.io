@@ -32,6 +32,15 @@ const css = /* css */`
       white-space: nowrap;
     }
   }
+
+  /* on a phone lying sideways the report gives way and scrolls, so the button under it stays on the screen */
+  @media (max-height: 500px) {
+    .report {
+      min-height: 0;
+      flex: 1 1 auto;
+      overflow-y: auto;
+    }
+  }
 `
 
 // one stylesheet for the whole page, shared by every start screen report
@@ -96,6 +105,9 @@ export default class Report {
   typeNext = () => {
     const letter = this.characters[this.i++]
     if (letter) letter.style.visibility = 'visible'
+    // a report shorter than its text, as on a phone, follows the typing
+    const report = this.p.parentNode
+    report.scrollTop = report.scrollHeight
     if (this.i >= this.characters.length) this.stop()
   }
 

@@ -173,3 +173,33 @@ test('an actual shell contact queues the blast until native contact dispatch is 
   assert.equal(game.physics.rigidBodies.includes(ball), false)
   assert.equal(game.physics.contacts.listeners.size, 0)
 })
+
+test('the stones are drawn together, each where its body lies, and the fragments of a broken part on their own', async t => {
+  const FortView = (await import('/scenes/cannon/FortView.js')).default
+  const game = bunker(t)
+  const { physics, stones, scene } = game
+  const built = [...stones]
+  const view = new FortView({ parts: stones, scene })
+  const stopFollowing = physics.afterStep(() => view.update())
+  t.after(stopFollowing)
+  assert.ok(view.sets.length < built.length / 10, 'a few sets draw all the stones')
+  assert.ok(built.every(stone => !stone.material.visible), 'no stone draws itself')
+
+  const point = built.find(part => part.position.y < .2 && Math.abs(part.position.x) < .3).position.clone()
+  for (let shot = 0; shot < 6; shot++) game.explode(point)
+  const strip = built.find(part => part.userData.fragments && stones.includes(part))
+  game.fortPhysics.fracture(strip)
+  advance(physics, 2)
+  const at = new THREE.Matrix4(), place = new THREE.Vector3()
+  for (const { mesh, stones: kind } of view.sets)
+    kind.forEach((stone, i) => {
+      mesh.getMatrixAt(i, at)
+      place.setFromMatrixPosition(at)
+      if (stone.parent) assert.ok(place.distanceTo(stone.position) < 1e-6, 'drawn where its body lies')
+      else assert.equal(new THREE.Vector3().setFromMatrixScale(at).length(), 0, 'a broken part is drawn no more')
+    })
+  assert.ok(built.some(stone => stone.position.distanceTo(stone.userData.home) > .5), 'the blast moved stones')
+  const fragments = stones.filter(part => !built.includes(part))
+  assert.equal(strip.parent, null)
+  assert.ok(fragments.length && fragments.every(fragment => fragment.material.visible), 'fragments draw themselves')
+})

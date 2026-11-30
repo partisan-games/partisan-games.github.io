@@ -912,7 +912,9 @@ test('the 3D Chetnik uses the rifle animations and the reshaped cap follows the 
   const { position, skinIndex, skinWeight } = skin.geometry.attributes
   const felt = skin.material.findIndex(({ name }) => name === 'dark.felt.and.boots')
   const cloth = skin.geometry.groups.filter(({ materialIndex }) => materialIndex === felt)
-  const point = index => new THREE.Vector3().fromBufferAttribute(position, index)
+  // the figure is drawn by material, through an index
+  const corner = i => skin.geometry.index ? skin.geometry.index.getX(i) : i
+  const point = i => new THREE.Vector3().fromBufferAttribute(position, corner(i))
   for (const [height, across] of [[1.141, -.013], [1.170, -.006]]) {
     const ray = new THREE.Ray(new THREE.Vector3(-.35, height, across), new THREE.Vector3(1, 0, 0))
     const covered = cloth.some(({ start, count }) => {
@@ -926,7 +928,7 @@ test('the 3D Chetnik uses the rifle animations and the reshaped cap follows the 
   }
   const badge = skin.material.findIndex(({ name }) => name === 'cockade')
   assert.ok(badge >= 0)
-  const vertex = skin.geometry.groups.find(group => group.materialIndex === badge).start
+  const vertex = corner(skin.geometry.groups.find(group => group.materialIndex === badge).start)
   const head = skin.skeleton.bones.findIndex(bone => bone.name === 'mixamorigHead')
   assert.ok([0, 1, 2, 3].some(i => skinIndex.getComponent(vertex, i) === head && skinWeight.getComponent(vertex, i) > .5))
 

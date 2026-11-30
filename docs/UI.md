@@ -34,6 +34,7 @@ Kako UI izgleda pokazuje [pages/ui.html](../pages/ui.html); ovde su pravila koja
 - <a id="skrivena-precica-za-trcanje"></a>Trčanje: javno CapsLock; levi Shift je skrivena prečica.
 - <a id="skrivene-precice-za-bocno-kretanje"></a>Bočno kretanje: javno Q/E; PageUp/PageDown su skrivene. Skrivene tastere ne otkrivati.
 - Igre su za desktop. Na dodirnom ekranu igra koja se pauzira ima dugme pauze gore na sredini; ostala touch dugmad samo kad ih igra zatraži.
+- Na telefonu se sve igre igraju položeno. Dok je telefon uspravan, poruka prekriva celu igru; uspravljanje pauzira igru, a polaganje je samo nastavlja, bez dugmeta (vlasnik, 2026-11-30).
 
 ## Džep i žetoni
 

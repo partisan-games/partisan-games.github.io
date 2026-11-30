@@ -15,6 +15,7 @@ Katalog (2026-11-23): prošlo 19 ciljanih testova navigacije, kataloga, pokriven
 | `npm run verify` | Lint sa ispravkama, unit serija, provera projekta i smoke; provera pred svaki commit (vlasnik, 2026-11-26). |
 | `npm run smoke` | Chromium specifikacije iz [tests/smoke](../tests/smoke/); obuhvat se čita iz postojećih fajlova. |
 | `npm run probe -- <adresa> [koraci]` | Jedna igra ili priča, stvarni ulaz, `eval:` i `shot`; alat pokreće i gasi svoj server. `--touch` glumi telefon (tač ekran bez miša), `--size=390x844` njegov ekran. |
+| `npm run mobile-check -- [igre]` | Sve igre sa početne kao na položenom telefonu (844 × 390, dodir, procesor 4× sporiji): red po igri sa greškama, elementima van ekrana ili preklopljenim, dugmadima na dodir bez dejstva, vremenom kadra i za 3D pozivima za crtanje i trouglovima. Vreme kadra 3D igre bez grafičke kartice je grubo; brojevi su tačni. |
 
 Za browser je potreban instaliran Chromium. Velike serije, buildovi i paralelni browseri traže posebno izričito odobrenje; odobrena ciljana provera ne odobrava ceo `verify` ili smoke.
 

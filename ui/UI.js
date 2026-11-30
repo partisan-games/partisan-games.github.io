@@ -192,11 +192,14 @@ export default class UI {
     ;(controls[next] || modalElement).focus({ preventScroll: true })
   }
 
-  /** Asks the player to turn the phone sideways while it is held upright, as a game that shows a wide view needs. */
+  /** While the phone is held upright, covers the whole game with the request to turn it sideways, so it cannot be played. */
   askForLandscape() {
-    this.turnPhone ??= Object.assign(document.createElement('p'), {
-      className: `${currentStyleClasses().container} central-screen turn-phone`, textContent: uiTexts.turnPhone,
-    })
+    if (!this.turnPhone) {
+      this.turnPhone = Object.assign(document.createElement('div'), { className: 'turn-phone' })
+      this.turnPhone.append(Object.assign(document.createElement('p'), {
+        className: currentStyleClasses().container, textContent: uiTexts.turnPhone,
+      }))
+    }
     this.messageElement.after(this.turnPhone)
   }
 

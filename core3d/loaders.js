@@ -2,6 +2,7 @@ import * as THREE from 'three'
 
 import { getHeight, centerMesh, adjustHeight } from '/core3d/helpers.js'
 import { assets } from '/config.js'
+import mergeParts from '/core3d/geometry/mergeParts.js'
 
 const textureLoader = new THREE.TextureLoader()
 
@@ -18,7 +19,7 @@ const createGroup = model => {
   return group
 }
 
-const prepareMesh = async({ model: imported, size = 2, texture, angle, axis = [0, 1, 0], animations, shouldCenter, shouldAdjustHeight, fitVisible, castShadow = true, receiveShadow = false, scale = getScale(imported, size) }) => {
+const prepareMesh = async({ model: imported, size = 2, texture, angle, axis = [0, 1, 0], animations, shouldCenter, shouldAdjustHeight, fitVisible, castShadow = true, receiveShadow = false, scale = getScale(imported, size), mergeStill }) => {
   let model = imported
   if (fitVisible) {
     // Keep the imported rig's scale and bind matrices intact. Its visible skin can be offset from its skeleton.
@@ -48,6 +49,9 @@ const prepareMesh = async({ model: imported, size = 2, texture, angle, axis = [0
       if (!child.geometry.attributes.normal) child.geometry.computeVertexNormals()
     }
   })
+
+  // a model whose parts never move apart draws each material at once
+  if (mergeStill) mergeParts(model)
 
   if (angle) model.rotateOnWorldAxis(new THREE.Vector3(...axis), angle)
 

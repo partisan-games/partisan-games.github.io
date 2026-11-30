@@ -10,6 +10,8 @@ function groupMaterials(source) {
     for (let i = group.start; i < group.start + group.count; i++) indices.push(source.index ? source.index.getX(i) : i)
   }
   const geometry = source.clone(), index = []
+  // a look that reshapes the loaded vertices starts again from `source`
+  geometry.userData = { ...source.userData, source }
   geometry.clearGroups()
   for (const [material, indices] of batches) {
     geometry.addGroup(index.length, indices.length, material)

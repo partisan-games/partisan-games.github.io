@@ -100,3 +100,12 @@ test('a 3D game draws at most twice the page pixels, and on a phone one and a ha
   assert.equal(drawnPixelRatio(true, 3), 1.5)
   assert.equal(drawnPixelRatio(true, 1), 1, 'a plain screen draws one to one')
 })
+
+test('a game drawn in outlines draws them, but not on a phone, where they would double the drawing', async() => {
+  const { drawsOutlines } = await import('/core/Scene3D.js')
+  assert.equal(drawsOutlines(true, false), true)
+  assert.equal(drawsOutlines('soft', false), 'soft', 'a game keeps its own kind of outline')
+  assert.equal(drawsOutlines(true, true), false)
+  assert.equal(drawsOutlines('soft', true), false)
+  assert.equal(drawsOutlines(false, false), false)
+})

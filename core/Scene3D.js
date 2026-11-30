@@ -20,6 +20,12 @@ export const drawnPixelRatio = (touchScreen, devicePixelRatio) =>
   Math.min(touchScreen ? pixelRatio.phone : pixelRatio.most, devicePixelRatio)
 
 /**
+ * The outlines a game made to be drawn in them draws: its own `toon` (`true` or `'soft'`), but none on a touch screen,
+ * as they double the drawing and a phone's small screen hardly shows them (owner, 2026-11-30).
+ */
+export const drawsOutlines = (toon, touchScreen) => touchScreen ? false : toon
+
+/**
  * Textures that the shared renderer uploaded again after their game had freed them. Three.js r160 keeps the last
  * shadow caster's texture in its shared depth material and can upload it in a later game, so the next game end frees it.
  */
@@ -73,7 +79,7 @@ export default class Scene3D extends Scene {
     this.renderer.shadowMap.enabled = true
     // Compare outlines in place without changing the scene's materials or lighting.
     const preview = new URLSearchParams(window.location.search).get('outline')
-    const outline = ['on', 'soft', 'off'].includes(preview) ? preview : toon
+    const outline = ['on', 'soft', 'off'].includes(preview) ? preview : drawsOutlines(toon, isTouchScreen)
     if (outline === 'soft')
       this.createToonRenderer({ defaultThickness: 0.0015, defaultAlpha: 0.55 })
     else if (outline === 'on' || outline === true)

@@ -45,6 +45,7 @@ import CoverSoldierModel, { flash, models as coverSoldierModels } from '/core3d/
 import Ju52, { models as ju52Models } from '/core3d/actor/aircraft/Ju52.js'
 import Corpses from '/core3d/actor/Corpses.js'
 import dressFighter from '/core3d/actor/characters/dressFighter.js'
+import optimizeGeometry from '/core3d/assets/optimizeGeometry.js'
 import { description as sovietPartisan, models as sovietPartisanModels } from '/core3d/actor/derived/ww2/SovietPartisan.js'
 import { description as resistanceFighter, models as resistanceFighterModels } from '/core3d/actor/derived/ww2/ResistanceFighter.js'
 import { description as partisanLowpoly, models as partisanLowpolyModels } from '/core3d/actor/derived/ww2/PartisanLowpoly.js'
@@ -253,6 +254,8 @@ export default class DrvarScene extends Scene3D {
       twoHandedWeapon: figure.twoHandedWeapon, attackSound: figure.attackSound })
     figure.dress?.(model.mesh)
     if (look) dressFighter(model.mesh, look.outfit, this.outfits, look.hatColor)
+    // once dressed, each material of the figure is drawn at once
+    optimizeGeometry(model.mesh)
     this.controllers.push(defender)
     this.add(body, model)
     return body

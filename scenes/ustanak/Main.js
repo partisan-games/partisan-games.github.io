@@ -82,7 +82,7 @@ const secondPlayerControls = {
 
 export default class UstanakScene extends Scene2D {
   constructor() {
-    super({ controlKeys: { W: 'up', S: 'down', Space: 'shoot' }, customStartScreen, reportText: text.report, showControls: true,
+    super({ controlKeys: { W: 'up', S: 'down', Space: 'shoot' }, customStartScreen, reportText: text.report,
       view: field, phoneView: phoneField })
   }
 
@@ -448,7 +448,7 @@ export default class UstanakScene extends Scene2D {
 
   sceneUI() {
     return /* html */`
-    <div aria-label="Round score" style="position: absolute; top: var(--spacing); left: 50%; transform: translateX(-50%)">${this.score.join(' : ')}</div>
+    <div aria-label="Round score" class="top-center">${this.score.join(' : ')}</div>
     <div class='top-left'>
       <progress class="potisak" value="${this.guns[0].force}" max="${mortar.maxForce}"></progress>
     </div>

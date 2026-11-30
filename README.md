@@ -32,6 +32,8 @@ See [PLAN](docs/PLAN.md).
 - razrađivati postojeće nivoe redom
 - art: nemci/pesadijski-podoficir/bocno nema napad
 - js i md fajlovi se redovno razilaze. gde čuvati pravila igre i kako ih sinhronizovati najbolje?
+- uvodna animacija: pokušati mirror prikaz
+- 3d scene (kraljevo i ostale) izgledaju dosta amaterski u odnosu na profi 3d igre. šta je u pitanju? šta još možemo popraviti?
 
 ## Credits
 

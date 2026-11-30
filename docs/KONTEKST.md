@@ -116,6 +116,8 @@ Vertikalna arkadna pucačina o partizanskom letu do Visa, sa sopstvenim izgledom
 
 **Više nivoa (odluka vlasnika, 2026-11-22):** meč ide do dve pobede, najviše tri runde, kao u Ustanku. Bojišta se smenjuju redom: Sremski front, jesen 1944 → Batina, novembar 1944 → proboj Sremskog fronta, april 1945, pa ispočetka, i kroz naredne mečeve. Grad, Bihać, Drvar i Užice nisu deo ove igre. Igrač zadržava isti partizanski tenk; protivnik jača od bojišta do bojišta: na Sremskom frontu 1944. je M15/42, kod Batine StuG III, a u proboju 1945. Tigar I, najjači, iako tamo nije istorijski potvrđen (odluka vlasnika, 2026-11-23), uz [granice istorijske potvrde](ISTORIJA.md#protivnički-oklop-po-bojištima-u-tenkićima).
 
+**Igra za dvojicu samo uz tastaturu (vlasnik, 2026-11-30):** dvojica igraju istovremeno za jednom tastaturom; na telefonu i drugom uređaju bez miša početni ekran nudi samo igru protiv računara.
+
 ## Otpisani
 
 **Okvir (vlasnik):** Igra je „Povratak otpisanih“, ilegalci u Beogradu 1944, u borbama za oslobođenje grada. Serija je igrani film, ne istorijski izvor; istorijski okvir je Beogradska operacija.
@@ -157,6 +159,8 @@ Hotchkiss H35 prate tri partizana i dva četnika. Šesnaest nemačkih pešadinac
 **Potisak (vlasnik, 2026-11-28)** je napunjena snaga tenkovskog hica koju pokazuje traka gore desno. Držanje dugmeta povećava domet, a puštanje opaljuje ako je top spreman. Mali bljesak kreće sa vrha cevi, granata ostavlja svetleći trag, a eksplozija i šteta nastaju pri dolasku. [Logika topa](../core3d/physics/TankGun.js) · [Prikaz](../core3d/physics/TankGunModel.js)
 
 **Logika (vlasnik, 2026-11-25):** prvo verna scena, pa igra; jedini uslov pobede je proboj utvrđene odbrane, a vreme se ne meri. Tok: drum od Čačka, Ratarska škola sa rovom, žicom i mitraljezima, ulica sa barikadama i trg sa Spomenikom srpskim ratnicima. Tenk mora prvo da pripremi teren: ukopani Nemci dobacuju dalje od saboraca, a tenkovski top dalje od svih ([vrednosti](../scenes/3d-tank/kraljevo.js)), pa saborci izginu ako tenk samo projuri. Tenk uništava top pogotkom ili gaženjem; puške mu ne mogu ništa.
+
+**Magla (vlasnik, 2026-11-30):** vidljivost je 150 m: magla se zgušnjava od 75 m i skriva sve na 150 m, a niko ne bira metu dalje od toga, pa niko ne puca iz magle ([vrednost](../scenes/3d-tank/kraljevo.js), [alat](../core3d/visibility.js)). Nemački topovi gađaju do 80 m, a tenkovski top do 120 m.
 
 **Izvori o terenu** ([Opsada Kraljeva](https://sr.wikipedia.org/sr-el/Opsada_Kraljeva), [znaci.org](https://znaci.org/odrednica.php?slug=opsada-kraljeva-1941)): ravna dolina na ušću Ibra u Zapadnu Moravu; ustanička artiljerija na Ružića brdu i u Sirči; napadi drumovima Čačak–Kraljevo i Raška–Kraljevo; nemačka uporišta u Ratarskoj školi, gde je poginuo Bojović, u Fabrici vagona, na stanici i aerodromu; oko 3.000 Nemaca sa tenkovima, artiljerijom i avijacijom. Tenkovi su 31. oktobra sa bombaškim grupama stigli do trga, pa se bez pešadije povukli. Bunkere, rovove, žicu, gnezda i tačne ulice izvori ne navode; za njih proveriti izveštaje 717. divizije na znaci.org.
 

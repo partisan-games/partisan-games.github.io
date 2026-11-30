@@ -6,19 +6,18 @@ Trajni spisak otvorenih poslova i ideja; završene stavke se uklanjaju, ovaj dok
 
 | # | ID | Posao | Ko | Status |
 |---|---|---|---|---|
-| | **[Igre i ideje](#igre)** | | | |
+| | **[TODO](#todo)** | | | |
 | 1 | [IG-34](#ig-34) | Napraviti vernu scenu i igru opsade Kraljeva po dogovorenom scenariju | Vlasnik, Claude, Codex | 🔄 In progress |
-| 2 | [IG-35](#ig-35) | Prikazati igre na telefonu i prilagoditi ih | Claude, vlasnik | 📋 TODO |
-| 3 | [AR-02](#ar-02) | Nacrtati standardna stanja koja nedostaju 2D akterima | Codex | 📋 TODO |
-| 4 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
+| 2 | [AR-02](#ar-02) | Nacrtati standardna stanja koja nedostaju 2D akterima | Codex | 📋 TODO |
+| 3 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
 
 
 ## Održavanje plana
 
 Ovo je spisak otvorenih poslova, bez istorije. Urađena stavka se briše, a trajne odluke idu u matični dokument ([DOCS](DOCS.md), [ART](ART.md), [KONTEKST](KONTEKST.md), [ARHITEKTURA](ARHITEKTURA.md), [TESTING](TESTING.md)); ID-jevi se ne koriste ponovo.
 
-<a id="igre"></a>
-## Igre i ideje
+<a id="todo"></a>
+## TODO
 
 <a id="ig-34"></a>
 ### IG-34 · Scenario opsade Kraljeva
@@ -36,15 +35,8 @@ Pregled 2D kataloga (2026-11-29) prema [standardnim stanjima](ARHITEKTURA.md#sta
 - [ ] Minobacač iz Ustanka: dodati `damaged` stanje.
 - [ ] Fiat CR.42 i IMAM Ro.57: oštećeno stanje i olupina.
 
-<a id="ig-35"></a>
-### IG-35 · Igre na telefonu
-
-Na telefonu su sakrivene (`hide-on-mobile` u [index.html](../index.html)) Ustanak, Crveni krst, Aerodrom, Tenkići i Do Trsta; sve imaju komande na dodir, pa ih vlasnik otkriva kad na telefonu drže kadrove.
-
-- [ ] Tenkići za dvojicu na jednom telefonu traže naizmenične poteze, jer je igra za dvojicu sada istovremena.
-
 <a id="tz-01"></a>
-## TZ-01 · Merenje težine nivoa botom
+### TZ-01 · Merenje težine nivoa botom
 
 Odloženo (vlasnik, 2026-11-28). Bot igra nivo stotinama puta kroz logiku igre, bez pregledača, sa dve-tri taktike prosečnog igrača, i vraća kratak zbir pobeda, vremena i gubitaka; nivo koji ispadne pretežak ili prelak dobija nove vrednosti i novo merenje. Igra se pokreće kao u unit testovima, sa `Math.random` sa semenom; zajednički tok nivoa i jedan ulaz po sceni prave se tek tada, koliko botu treba. Prvi nivo je [Kraljevo](#ig-34); pokretanje traži odobrenje vlasnika.
 

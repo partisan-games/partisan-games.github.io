@@ -36,7 +36,7 @@ let nextBattlefield = 0
 
 export default class TenkiciScene extends Scene2D {
   constructor() {
-    super({ controlKeys: tankLeftControls, customStartScreen, reportText: text.report, showControls: true })
+    super({ controlKeys: tankLeftControls, customStartScreen, reportText: text.report })
   }
 
   /** A match goes to two won rounds, at most three, as in Ustanak; each round is fought on the next battlefield. */
@@ -193,7 +193,7 @@ export default class TenkiciScene extends Scene2D {
         ${healthBar(this.tenk2.health.current / this.tenk2.health.maximum)}
       </div>
 
-      <div aria-label="Round score" style="position: absolute; top: var(--spacing); left: 50%; transform: translateX(-50%)">
+      <div aria-label="Round score" class="top-center">
         ${this.score.join(' : ')}
       </div>
     `
