@@ -2,7 +2,7 @@ import { germanField, chetnikField } from '../uniforms.js'
 
 // Measurements of the art, kept by hand.
 export const germanTrenchArt = {
-  uniform: germanField, firearm: 'mp40',
+  uniform: germanField, firearm: 'kar98k',
   view: 'front',
   src: 'game-ready/vojnici/nemac-u-rovu.webp', width: 240, height: 212, gutter: 4,
   anchor: { x: 120, y: 196 }, standingPixels: 180, pixelsPerMetre: 100, muzzle: [120, 58], stride: 1.3,

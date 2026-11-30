@@ -45,7 +45,7 @@ export const soldiers = [
     },
   },
   {
-    id: 'nemacki-vojnik-spreda', art: coverSoldierArt, name: 'Padobranski mitraljezac (brkovi)', game, block: frontSoldierModule, stage: Stage3D, dimension: '2d',
+    id: 'nemacki-vojnik-spreda', art: coverSoldierArt, name: 'Padobranski strelac (brkovi)', game, block: frontSoldierModule, stage: Stage3D, dimension: '2d',
     artViews: coverSoldierViews, lookLabel: 'Pogled', looks: [
       { id: 'spreda', name: 'Spreda', value: 'front' },
       { id: 'bocno', name: 'Bočno', value: 'side' },
@@ -55,7 +55,7 @@ export const soldiers = [
       const [texture, flashPicture, walkTexture] = await Promise.all([
         loadPixelArt(art.picture), loadPixelArt(art.flash), loadPixelArt(coverSoldierArt.picture),
       ])
-      const body = new FrontSoldier({ y: frontSoldierModule.frontSoldier.size.height / 2 })
+      const body = new FrontSoldier({ y: frontSoldierModule.frontSoldier.size.height / 2, firearm: art.firearm })
       drill(stage, body)
       stage.add(body, new CoverSoldierSprite(body, { texture, flashPicture, walkTexture, art, camera: stage.camera }))
       return body

@@ -48,7 +48,7 @@ export const soldiers = [
     ],
     create(stage, way, view = 'front') {
       if (view === 'front') {
-        const body = new FrontSoldier({ ...frontSoldierModule.trenchSoldier, x: middle(stage) })
+        const body = new FrontSoldier({ ...frontSoldierModule.trenchSoldier, x: middle(stage), firearm: chetnikRiflemanViews.front.firearm })
         stage.add(body, new FrontSoldierSprite(body, { art: chetnikRiflemanViews.front, ...views(stage) }))
         return body
       }

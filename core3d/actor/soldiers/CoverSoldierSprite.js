@@ -8,7 +8,7 @@ import { audioPoint } from '/core/io/audio/audio3d.js'
 import { drvarGroundSoldier } from '/core/actor/uniforms.js'
 
 export const coverSoldierArt = {
-  uniform: drvarGroundSoldier, firearm: 'mp40',
+  uniform: drvarGroundSoldier, firearm: 'kar98k',
   view: 'front',
   picture: 'game-ready/vojnici/nemacki-vojnik-spreda.webp', flash: 'pucanje.png',
   width: 224, height: 212, gutter: 4, standingPixels: 180,

@@ -1,4 +1,5 @@
 import Body from '../Body.js'
+import { firearmOf } from '../../Firearm.js'
 
 /**
  * A soldier seen from the front: the seconds he aims after he rises, the damage his burst does each second to a target
@@ -81,12 +82,13 @@ const states = {
  * faces; sent to a `goal` `{ x, z, cover }` he runs there, by the points `{ x, z }` of his route first, and, if `cover`
  * gives the height of a cover there in metres, ducks behind it, seen still if it is `overlooked`. Set to `aim` he rises
  * and aims for a while, so the other side can shoot him first, then fires a burst; told to fire at a `target`, any body
- * with `alive` and `takeHit`, his burst hurts it each second until told to cease fire or the target dies. On uneven
- * ground, `groundAt(x, z)` gives its height, and he keeps his feet on it.
+ * with `alive` and `takeHit`, his burst hurts it each second until told to cease fire or the target dies. Given the
+ * `firearm` he is drawn with, a key of `weaponStatistics`, he fires as often as it does: a rifle once each few seconds,
+ * not in bursts (owner, 2026-11-30). On uneven ground, `groundAt(x, z)` gives its height, and he keeps his feet on it.
  */
 export default class FrontSoldier extends Body {
-  constructor({ speed = frontSoldier.speed, size = frontSoldier.size, aimTime = frontSoldier.aimTime,
-    shotInterval = frontSoldier.shotInterval, groundAt = null, ...rest } = {}) {
+  constructor({ speed = frontSoldier.speed, size = frontSoldier.size, aimTime = frontSoldier.aimTime, firearm = null,
+    shotInterval = firearm ? firearmOf(firearm).repeat : frontSoldier.shotInterval, groundAt = null, ...rest } = {}) {
     super({ size, ...rest, states })
     Object.assign(this, { speed, aimTime, shotInterval, groundAt })
     if (groundAt) this.y = groundAt(this.x, this.z) + size.height / 2
