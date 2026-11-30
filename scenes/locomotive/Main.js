@@ -15,7 +15,7 @@ const ride = { speed: .025, y: .25 }
 
 export default class LocomotiveScene extends Scene3D {
   constructor() {
-    super({ toon: true, controlKeys: orbitControls })
+    super({ controlKeys: orbitControls })
   }
 
   async init() {

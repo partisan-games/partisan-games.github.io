@@ -15,7 +15,6 @@ const { randFloatSpread } = THREE.MathUtils
 export default class PhysicsVehicleScene extends Scene3D {
   constructor() {
     super({
-      toon: true,
       controlKeys: { ...baseControls, [keys.jump.label]: 'brake' },
     })
   }

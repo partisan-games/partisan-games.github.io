@@ -68,7 +68,6 @@ const characters = [...Object.values(defenders), ...formation.map(({ description
 export default class Tank3DScene extends Scene3D {
   constructor() {
     super({
-      toon: 'soft',
       controlKeys: { ...baseControls, Space: 'hold to charge, release to fire' },
       reportText: text.report,
       intro: text.intro,

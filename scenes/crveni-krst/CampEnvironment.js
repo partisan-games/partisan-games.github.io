@@ -36,8 +36,6 @@ export default class CampEnvironment {
         if (!part.isMesh) return
         if (!surfaces.has(part.material)) {
           const material = part.material.clone()
-          // The level's OutlineEffect would thicken tiny wires and does not transform instance normals.
-          material.userData.outlineParameters = { visible: false }
           surfaces.set(part.material, material)
         }
         const key = part.geometry.uuid

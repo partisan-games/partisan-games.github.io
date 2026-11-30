@@ -13,7 +13,7 @@ import { requestModels } from '/core3d/assets/models.js'
 
 export default class SpomeniciScene extends Scene3D {
   constructor() {
-    super({ controlKeys: thirdPersonControls, toon: true })
+    super({ controlKeys: thirdPersonControls })
   }
 
   async init() {

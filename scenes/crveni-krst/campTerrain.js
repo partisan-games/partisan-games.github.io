@@ -78,7 +78,6 @@ export function createCampGround(layout) {
   const ground = createGround({ size: groundSize, circle: false })
   ground.material.dispose()
   ground.material = new MeshStandardMaterial({ map: groundColorMap(layout), roughness: 1 })
-  ground.material.userData.outlineParameters = { visible: false }
   ground.name = 'CampSnow'
   return ground
 }

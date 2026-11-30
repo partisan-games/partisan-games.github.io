@@ -70,7 +70,7 @@ const comrades = [partisan, partisanAim, partisanLowpoly, sovietPartisan].map(de
 
 export default class LiberatedCityScene extends Scene3D {
   constructor() {
-    super({ controlKeys: { ...thirdPersonControls, [keys.jump.label]: '', [attackLabels.Enter]: 'shoot' }, toon: true })
+    super({ controlKeys: { ...thirdPersonControls, [keys.jump.label]: '', [attackLabels.Enter]: 'shoot' } })
   }
 
   async init() {

@@ -70,11 +70,7 @@ export function groundPicture(file, repeat = 1) {
 }
 
 function material(file, color, repeat) {
-  const map = groundPicture(file, repeat)
-  const made = new THREE.MeshLambertMaterial({ map, color })
-  // the toon outline would draw every ridge of the hills as a line
-  made.userData.outlineParameters = { visible: false }
-  return made
+  return new THREE.MeshLambertMaterial({ map: groundPicture(file, repeat), color })
 }
 
 /**
