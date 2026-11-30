@@ -62,6 +62,11 @@ test('the existing bomber walks out of cover, throws once and his actual grenade
   assert.equal(scene.bomber.grenade.bursts, 1)
   assert.equal(target.actor.state, 'dead')
   assert.equal(target.actor.health.alive, false)
+  assert.equal(scene.guard.dead, true, 'the grenade kills the nearby NCO')
+  const fallen = scene.infantry.filter(({ body }) => body.dead)
+  assert.ok(fallen.length >= 2, 'another nearby escort is caught in the blast')
+  assert.ok(fallen.every(({ body }) => body.hitBy === scene.bomber))
+  assert.ok(scene.infantry.some(({ spec, body }) => spec.group === tanks.at(-1).group && body.alive))
   const stopped = target.x
   scene.seek(22)
   assert.equal(target.x, stopped)
@@ -104,6 +109,11 @@ test('the tank escort turns on the bomber before the scene fades, without showin
   scene.seek(ambush.reactAt + .12)
   const escort = scene.infantry.filter(({ spec }) => spec.group === tanks.at(-1).group)
   for (const { body } of escort) {
+    if (body.dead) {
+      assert.equal(body.state, 'dead')
+      assert.equal(body.vx, 0)
+      continue
+    }
     assert.equal(body.forward, Math.sign(scene.bomber.x - body.x))
     assert.equal(body.state, body.kind.weapon ? 'attack' : 'work')
     assert.equal(body.vx, 0)

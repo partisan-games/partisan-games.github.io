@@ -4,6 +4,7 @@ import { duration } from './Battle.js'
 export const ambush = {
   start: duration, enter: .65, throwAt: duration + .8,
   noticeAt: duration + .8,
+  blastRadius: 3,
   release: duration + .8 + grenadeThrow.release,
   impact: duration + .8 + grenadeThrow.release + grenadeThrow.flight,
   reactAt: duration + .8 + grenadeThrow.release + grenadeThrow.flight + .2,

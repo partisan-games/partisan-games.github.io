@@ -110,6 +110,10 @@ export default class BattleScene {
     const target = this.tanks.at(-1)
     if (Math.abs(point.x - target.x) < 2.5 && Math.abs(point.z - target.z) < 1.5)
       target.actor.takeHit(hits.grenade.damage)
+    for (const { body } of this.infantry)
+      if (Math.hypot(body.x - point.x, body.z - point.z) <= ambush.blastRadius)
+        body.takeHit(hits.grenade.damage, this.bomber)
+
   }
 
   direct() {
@@ -119,6 +123,7 @@ export default class BattleScene {
       this.guard = this.infantry.reduce((nearest, soldier) => distance(soldier.body) < distance(nearest.body) ? soldier : nearest).body
     }
     for (const { body, spec } of this.infantry) {
+      if (body.dead) continue
       const officer = spec.kind === 'officer' && spec.group === tanks.at(-1).group
       const notices = (body === this.guard || officer) && this.time >= ambush.noticeAt
       if (notices || this.time >= ambush.reactAt && spec.group === tanks.at(-1).group) {
