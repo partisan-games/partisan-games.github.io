@@ -1,0 +1,238 @@
+{
+  "machineGunPrompts": {
+    "side": "Edit FIRST attached sprite atlas of Kerovic in shirt and fur cap. Replace his small pistol with the LARGE LONG MACHINE GUN he actually holds in the SECOND attached historical photograph (man in center). This long heavy weapon is essential to his identity. Closely study its silhouette, substantial stock/receiver, protruding box magazine, very long barrel and folded bipod. At full 1.8m standing man scale, gun should be about 1.1–1.2 metres long, clearly a heavy two-handed light machine gun, NOT a pistol, rifle, tiny submachinegun, sci-fi weapon or oversized cannon. Keep exact SAME accepted face, full dark beard, dark fur subara with pale badge, off-white rolled-sleeve shirt, brown shoulder strap, grey olive trousers and boots, restrained pixel style and normal adult body proportions. Repose ONLY arms/hands as required to hold machine gun convincingly: trigger hand at receiver, support hand under fore-end, stock near shoulder/chest, gun points forward-right. ALL POSES SIDE VIEW FACING RIGHT. Exactly FOUR columns and SIX rows, 24 separate full-body sprites in equal grid with generous transparent gaps. Row1 stable grounded idle carrying long machine gun with both hands at waist/chest; row2 four natural walk phases carrying it stably; row3 four running phases carrying with both hands; row4 four sustained automatic fire poses from shoulder with subtle recoil, barrel aimed horizontally RIGHT, no baked muzzle flash; row5 four hit reactions retaining weapon and small red shirt wound; row6 progressive stagger, knees buckle, fall and final fully horizontal body with gun resting alongside and visible permanent dark red chest wound. Preserve SAME character scale throughout, plenty of horizontal room for long weapon and final body. Keep shirt, face and cap unchanged. NO pistol anywhere. Genuinely transparent alpha0 background, no ground, shadows, text, gridlines, haze or muzzle effects. Crisp realistic game pixel art, selective dark outlines, muted earth palette, no colored edge fringe or caricature.",
+    "front": "Edit FIRST attached Kerovic uniform sprite sheet to replace small pistol with the exact LARGE LONG LIGHT MACHINE GUN from SECOND historical photo (man in middle). THIRD attached sheet is the correct SAME character with his machine gun in SIDE VIEW: match its gun, clothes, cap, face, proportions, palette and scale. Weapon is ZB-family box-magazine light machine gun: long barrel, prominent top box magazine, substantial receiver and stock, bipod near muzzle. It MUST look large and heavy, held with BOTH hands, not pistol or tiny submachinegun. Preserve the mature bearded Kerovic identity, dark fur cap with pale badge, off-white shirt rolled to elbows, brown shoulder strap, olive-grey pants and dark boots. EXACT FOUR columns SIX rows, separated full-body sprites on fully transparent background, same 4x6 layout as first sheet. FRONT COMBAT VIEW: row1 four grounded stable idle poses facing viewer holding machine gun across chest/waist; row2 four right-facing profile WALK phases carrying heavy machine gun; row3 four distinct right-facing RUN phases carrying gun; row4 four FRONT-FACING sustained automatic fire poses with machinegun stock shouldered and barrel pointed directly AT CAMERA in correct foreshortening, top magazine and BOTH hands clearly recognizable, subtle recoil and no baked muzzle flash; row5 four front-facing hit reactions keeping gun with permanent dark red shirt wound; row6 progressive front-facing stagger, knees buckle, fall and fully horizontal final body lying on ground with large machinegun alongside, wound visible. Keep head and body scale consistent through all poses. No pistol anywhere; no new badges, accessories, camouflage or medals. Serious adult realistic pixel art exactly matching approved character, muted colors, selective dark outline, purposeful crisp pixel clusters, no smooth-vector illustration. Generous transparent padding for gun and fallen body in all cells. No background, shadow, haze, colored fringe, grid, text or effects."
+  },
+  "prompts": {
+    "side": "Precisely EDIT the FIRST attached transparent 4-column by 6-row game sprite atlas. It is the approved character Kerovic, SIDE view. Preserve the exact same face, long dark beard, adult proportions, pose in EVERY cell, pistol, hands, trousers, boots, pixel art style, muted palette, framing and all cell positions. Change ONLY his outfit to match the man IN THE CENTER of the SECOND attached historical photograph: light warm grey/off-white plain military shirt with collar open at neck, sleeves rolled up to elbows exposing forearms, dark fur cap (subara) with ONE small pale round badge centered above forehead; same long beard visible below it. Keep existing brown shoulder strap over the shirt, belt and holster. Shirt is plain cloth, no camouflage, no epaulettes or invented medals. Photograph is black and white so shirt/fur colors are a restrained reconstruction. Keep the existing pistol as game equipment, do NOT replace it with the photo's long gun. Keep the same right-facing SIDE orientation in all 24 sprites. Rows remain idle, walk, run, pistol attack, hit, death. Transfer each existing red hit/death wound onto the shirt at exactly the same chest location, retaining permanent dark red blood in the final lying pose. Do not add blood to idle/walk/run/attack. Exact original canvas size and 4x6 layout with fully transparent gaps; no grey backdrop, no cast shadows, no labels, no muzzle flashes. Draw shirt and fur cap with the SAME detailed restrained pixel clusters as the approved sprite, keep visible pixel steps and realistic anatomy. Preserve original scale of body; cap can add a little height above hair, do not shrink the man to fit. Output a genuinely transparent RGBA atlas.",
+    "front": "Precisely EDIT the FIRST attached 4-column by 6-row transparent game sprite atlas of the approved Kerovic character. Preserve his EXACT face, long dark beard, proportions, pistol, hands, trousers, boots, pose in EVERY cell, pixel style, scale, and grid positions. Change ONLY outfit to the man IN THE CENTER of the SECOND historical photo: light warm grey/off-white plain collared shirt, neck open, sleeves rolled up to elbows, brown shoulder strap and belt, dark fur subara cap with ONE small pale round badge centered above forehead. THIRD image is the already drawn SAME uniform in SIDE view: match that shirt, cap, badge, palette and character identity. No camouflage, epaulettes, medals or extra weapons. Keep existing Luger pistol as game equipment; the photograph's long gun is not requested. FRONT COMBAT orientation: idle, pistol attack, hit and death face the viewer, attack pistol foreshortened pointing straight toward viewer; WALK and RUN remain right-facing profile crossing the screen as in first image. Rows remain idle, walk, run, pistol attack, hit, death with four distinct phases each. Preserve exact adult body dimensions and face; cap extends just above existing hair, do not shrink body. Transfer existing chest wounds onto the shirt through hit/death and make small dark-red blood persist visibly on final lying body. No blood in idle, walk, run or attack. Preserve all original cell positions in FOUR columns and SIX rows, no clipping or overlap. Genuinely fully transparent alpha-0 background and clear gaps, no shadow or haze, no text or lines. Crisp restrained realistic pixel art with purposeful pixel clusters and selective thin charcoal outlines, no colored fringe, no blurred painted edges, no caricature."
+  },
+  "tool": "Built-in OpenAI image_gen",
+  "date": "2026-11-30",
+  "name": "Kerović — uniforma",
+  "reference": {
+    "image": "reference.jpg",
+    "providedBy": "Vlasnik, D:/Downloads/Kerovic.jpg",
+    "subject": "Kerović u sredini fotografije",
+    "confirmed": "Svetla košulja sa otvorenim okovratnikom i rukavima zavrnutim do lakata, tamna šubara sa svetlom okruglom oznakom, duga brada, remen i opasač.",
+    "limitations": "Crno-bela fotografija ne potvrđuje boje ni sitne detalje oznake; datum i autor nisu dostavljeni. Puškomitraljez prema fotografiji; igra koristi postojeće parametre ZB vz.26, bez tvrdnje da je tačna podvarijanta potvrđena."
+  },
+  "approvedOriginal": {
+    "date": "2026-11-30",
+    "ownerFeedback": "veoma je dobar",
+    "preserve": {
+      "assets/images/game-ready/vojnici/kerovic-side.webp": "30efa0e626adcc441d48df7f43856d38f73877cc51decbf8c534b013db3550bb",
+      "assets/images/game-ready/vojnici/kerovic-front.webp": "40a5b2a5a908c26e773c8696071cd7feeb9c2c115de6b70ad0882c92887b6d44"
+    }
+  },
+  "cell": [
+    320,
+    224
+  ],
+  "gutter": 4,
+  "anchor": [
+    144,
+    208
+  ],
+  "standingPixels": 180,
+  "preparation": "python assets/images/sources/cetnici/kerovic/prepare.py assets/images/sources/cetnici/kerovic-uniform",
+  "rows": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hit",
+    "dead"
+  ],
+  "sheets": {
+    "side": {
+      "source": "mg-side.png",
+      "output": "assets/images/game-ready/vojnici/kerovic-uniform-mg-side.webp",
+      "sourceStandingPixels": 182,
+      "x": [
+        0,
+        289,
+        578,
+        868,
+        1157
+      ],
+      "y": [
+        0,
+        227,
+        453,
+        680,
+        907,
+        1133,
+        1360
+      ],
+      "rowCuts": {
+        "5": [
+          0,
+          289,
+          578,
+          820,
+          1157
+        ]
+      },
+      "hips": [
+        [
+          118,
+          390,
+          662,
+          934
+        ],
+        [
+          118,
+          390,
+          662,
+          934
+        ],
+        [
+          130,
+          403,
+          675,
+          947
+        ],
+        [
+          117,
+          390,
+          662,
+          934
+        ],
+        [
+          120,
+          392,
+          664,
+          936
+        ],
+        [
+          117,
+          390,
+          662,
+          975
+        ]
+      ],
+      "lift": {
+        "2": [
+          4,
+          9,
+          0,
+          0
+        ]
+      }
+    },
+    "front": {
+      "source": "mg-front.png",
+      "output": "assets/images/game-ready/vojnici/kerovic-uniform-mg-front.webp",
+      "sourceStandingPixels": 180,
+      "x": [
+        0,
+        289,
+        578,
+        868,
+        1157
+      ],
+      "y": [
+        0,
+        227,
+        453,
+        680,
+        907,
+        1133,
+        1360
+      ],
+      "rowCuts": {
+        "5": [
+          0,
+          289,
+          578,
+          820,
+          1157
+        ]
+      },
+      "hips": [
+        [
+          140,
+          423,
+          707,
+          991
+        ],
+        [
+          139,
+          422,
+          706,
+          990
+        ],
+        [
+          143,
+          426,
+          710,
+          994
+        ],
+        [
+          140,
+          423,
+          707,
+          991
+        ],
+        [
+          140,
+          423,
+          707,
+          991
+        ],
+        [
+          144,
+          425,
+          707,
+          985
+        ]
+      ],
+      "lift": {
+        "2": [
+          3,
+          11,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "sha256": {
+    "reference.jpg": "ab30da97ced7e61faf4001ff7abc04a6d7a8fefa517c14510c71d4aea3e10196",
+    "mg-side.png": "f195df5b3ad98a7d66d98185cbb84760f6647d3a84a55362f94f9c1b87651945",
+    "assets/images/game-ready/vojnici/kerovic-uniform-mg-side.webp": "2d693d31695a0bf33fbaf1a2a7ac9d0130768dbd629424038e36c79ff37ae55a",
+    "mg-front.png": "635f34fae0de6f12a09775e482d0b586322ffe3ff72d4904a0e11e950d43d5e7",
+    "assets/images/game-ready/vojnici/kerovic-uniform-mg-front.webp": "09b67363349334ccce70dd247540453c8d8ff84fe6a39a0fcbbea2acdd994468"
+  },
+  "supersededPistolTrial": {
+    "reason": "Vlasnik je ispravio izbor oružja: veliki mitraljez sa fotografije je Kerovićevo oružje u uniformi.",
+    "sources": [
+      "side.png",
+      "front.png"
+    ],
+    "prompts": "prompts"
+  },
+  "sources": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Chetniks_and_Germans_in_Lopare_1942.jpg",
+      "keywords": [
+        "Kerović",
+        "Lopare",
+        "ZB"
+      ],
+      "use": "Povezana grupna fotografija, opis Lopare jun 1942; ne prenosi se datum automatski na vlasnikov isečak.",
+      "localCopy": false
+    },
+    {
+      "url": "https://www.militaria.malopolska.pl/?p=5605",
+      "keywords": [
+        "Kerović",
+        "ZB-30J",
+        "puškomitraljez"
+      ],
+      "use": "Kolekcionarsko udruženje izričito opisuje bradatog Kerovića u beloj košulji sa ZB-30J; tehnička simulacija za sada koristi postojeću porodicu ZB vz.26.",
+      "localCopy": false
+    }
+  ]
+}

@@ -20,6 +20,8 @@ Za browser je potreban instaliran Chromium. Velike serije, buildovi i paralelni 
 
 ## Unit tests (`tests/unit/`)
 
+Kerović (2026-11-30): tri ciljana testa potvrđuju odvojene adrese obe Kerovićeve stavke, grupu četnika, razmeru, hod i trčanje u oba pogleda svake stavke, povratak iz pogotka u izabrani korak, pištolj prihvaćenog izgleda, rafalnu paljbu mitraljeza u uniformi i zadržavanje završnog pada; ciljani ESLint prolazi. Priprema potvrđuje providne rubove i jednakost dekodiranih lossless WebP piksela. Priprema uniforme proverava i nepromenjene SHA-256 vrednosti oba prihvaćena atlasa bez košulje. Browser nije pokretan. U [testu kataloških priča](../tests/unit/catalogStories.test.js) pomoćnik za adrese učitava se tek posle `createPageElements()`: njegov posredni import kataloga ranije je učitavao canvas/UI pre postojanja DOM elemenata, pa je samostalna ciljana provera padala pre prvog testa.
+
 <a id="pilot-2d-vojnika"></a>
 **Pilot manjeg atlasa 2D vojnika (2026-11-28).** Na radnoj verziji nad `98cf06a1` otpisani strelac ima 421 piksel za stojeću figuru u atlasu 2080 × 3120. Zajedničko odsecanje prazne margine čuva izvorne piksele i smanjuje procenu dekodiranog RGBA sa 24,76 na 18,46 MiB. Izvoz za 180 px, sa iste 24 ćelije i providnim razmakom, ima 824 × 1128, 336.352 bajta prema postojećih 1.432.876 i oko 3,55 MiB RGBA. Na 180, 105 i 62 px offline je upoređen po jedan kadar svih šest redova. Atlas je probni, a cele animacije i izgled u pregledaču još čekaju proveru. [Atlas i metapodaci](../core/actor/soldiers/frontEnemyArt.js) · [Razmere nivoa](../scenes/otpisani/streets.js).
 

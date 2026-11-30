@@ -1,12 +1,12 @@
 import { test, before } from 'node:test'
 import assert from 'node:assert/strict'
 import { createPageElements } from './helpers/dom.js'
-import { addressByIds } from './helpers/catalogAddress.js'
 
-let Stage2D, kinds
+let Stage2D, kinds, addressByIds
 
 before(async() => {
   createPageElements()
+  ;({ addressByIds } = await import('./helpers/catalogAddress.js'))
   ;({ default: Stage2D } = await import('/catalog/Stage2D.js'))
   ;({ default: kinds } = await import('/catalog/stories/index.js'))
 })
@@ -144,7 +144,7 @@ test('the Chetniks are real side and front soldiers drawn by the shared views, b
   const { default: SideSoldierSprite } = await import('/core/actor/soldiers/SideSoldierSprite.js')
   const { default: FrontSoldierSprite } = await import('/core/actor/soldiers/FrontSoldierSprite.js')
   const kind = kinds.find(({ id }) => id === 'vojnici')
-  assert.equal(soldiers.length, 3)
+  assert.equal(soldiers.length, 5)
   for (const story of soldiers) {
     assert.deepEqual(groupOf(kind, story), ['Vojnici', 'Četnici'])
     const { block, stage } = staged(t, story, story.looks.find(look => look.value === 'side'))
@@ -162,6 +162,54 @@ test('the Chetniks are real side and front soldiers drawn by the shared views, b
     assert.equal(view.art, front.story.artViews.front)
   }
 })
+
+for (const [id, uniform] of [['kerovic', false], ['kerovic-uniforma', true]])
+  test(`${id} keeps his pace and weapon in both views of his separate entry`, async t => {
+    const { soldiers } = await import('/catalog/stories/cetnici.js')
+    const { findStory } = await import('/catalog/catalog.js')
+    const story = soldiers.find(story => story.id === id)
+    assert.equal(story.looks.length, 2)
+    const prefix = uniform ? 'kerovic-uniform-mg' : 'kerovic'
+    assert.equal(story.artViews.side.src, `game-ready/vojnici/${prefix}-side.webp`)
+    assert.equal(story.artViews.front.src, `game-ready/vojnici/${prefix}-front.webp`)
+    for (const look of story.looks) {
+      const selected = findStory(kinds, addressByIds(kinds, `vojnici/${id}/${look.id}`))
+      assert.equal(selected.story.id, id)
+      assert.equal(selected.look.value, look.value)
+      const { block, stage, live } = staged(t, story, look)
+      const view = stage.children.find(child => child.body === block)
+      assert.equal(view.art.src, story.artViews[look.value].src)
+      assert.equal(view.art.uniform.name.includes('košulja'), uniform)
+      block.act('walk')
+      live(.2)
+      assert.equal(view.animation.name, 'walk')
+      block.act('run')
+      live(.2)
+      assert.equal(view.animation.name, 'run')
+      const before = block.x
+      live(.1)
+      assert.ok(Math.abs(block.x - before) > .3)
+      block.takeHit(.1)
+      live(.05)
+      assert.equal(view.animation.name, 'hit')
+      live(.5)
+      assert.equal(view.animation.name, 'run')
+      block.setState('attack')
+      live(.1)
+      assert.ok(block.shotsFired > 0)
+      assert.equal(view.art.firearm, uniform ? 'zb26' : 'luger')
+      const shots = block.shotsFired
+      live(1)
+      if (uniform) assert.ok(block.shotsFired - shots >= 7)
+      assert.equal(Boolean(block.bullets), look.value === 'side')
+      if (look.value === 'front') assert.equal(stage.children.some(child => child.body?.constructor.name === 'Bullet'), false)
+      block.setState('dead')
+      live(2)
+      assert.equal(view.animation.name, 'dead')
+      block.act('run')
+      assert.equal(block.state, 'dead')
+    }
+  })
 
 test('the Chetnik machine gunner fires a stream of bullets, one recording for every five rounds', async t => {
   const { soldiers } = await import('/catalog/stories/cetnici.js')
@@ -188,6 +236,8 @@ test('the Chetnik rifleman joins both existing views and keeps their renderers',
   const view = stage.children.find(child => child.body === block)
   assert.ok(view instanceof FrontSoldierSprite)
   assert.ok(view.image.src.endsWith('/game-ready/vojnici/cetnik-strelac-spreda-sprites.webp'))
+  assert.equal(block.y - block.size.height / 2, 0)
+  assert.equal(view.y + view.height / 2, stage.groundY)
   const sideStage = staged(t, side.story, side.look)
   const sideView = sideStage.stage.children.find(child => child.body === sideStage.block)
   assert.equal(sideView.art.src, 'game-ready/vojnici/cetnik-strelac-bocno.webp')

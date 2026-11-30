@@ -1,0 +1,208 @@
+{
+  "tool": "Built-in OpenAI image_gen",
+  "date": "2026-11-30",
+  "name": "Kerović",
+  "historicalReference": {
+    "image": "reference.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Commander_of_the_SS_Division_Handschar,_Desiderius_Hampel,_with_Majevica_Chetnik_commander,_Radivoje_Kerovi%C4%87.jpg",
+    "subject": "Radivoje Kerović, desno; Lopare, juli 1944.",
+    "author": "Unknown",
+    "license": "Public domain according to Wikimedia Commons",
+    "confirmed": "Go torzo, duga tamna brada i brkovi, otkrivena kovrdžava kosa, remen preko ramena i ručni sat.",
+    "reconstruction": "Boje nisu potvrđene crno-belom fotografijom; pantalone, čizme, futrola, Luger i borbene poze su rekonstrukcija, ne tvrdnja o njegovom stvarnom naoružanju."
+  },
+  "sources": [
+    {
+      "url": "https://sh.wikipedia.org/wiki/Radivoje_Kerovi%C4%87",
+      "keywords": [
+        "Radivoje Kerović",
+        "Majevica"
+      ],
+      "use": "Korisnikov biografski izvor; fotografija i ime istorijskog lica.",
+      "localCopy": false
+    }
+  ],
+  "prompts": {
+    "side": "Create a transparent pixel-art game sprite animation sheet of Radivoje Kerovic, using photo reference for the man ON THE RIGHT ONLY and second reference for GAME ART STYLE ONLY. Preserve his bare torso, wiry adult build, dark curly swept-back uncovered hair, prominent long full dark beard and moustache, long serious face, brown diagonal leather shoulder strap and wristwatch. Complete unseen lower body with muted olive-grey military trousers, brown belt with small holster and dark boots (explicit reconstruction). Carry a small period Luger-style pistol in right hand, lowered at rest. No hat, no coat, no rifle, no SS uniform. Serious realistic adult proportions, small normal head, restrained earth palette, selective charcoal outline, purposeful crisp pixel clusters like existing game soldier; not caricature or photorealism. EXACTLY FOUR COLUMNS AND SIX ROWS, 24 separated FULL BODY sprites, equal cells in a strict grid. SIDE VIEW facing RIGHT for every pose. Row 1 four nearly identical stable standing idle poses, grounded boots, subtle breathing only. Row 2 four distinct natural WALK phases, alternate legs. Row 3 four RUN phases visibly distinct from walk with airborne stride. Row 4 four pistol attack poses: aim right, fire right, small recoil, return to aim; gun points horizontally right, no baked muzzle flash. Row 5 four hit reaction poses with small permanent dark red wound on upper torso, recoil then recovery. Row 6 four progressive death poses with SAME wound: stagger, knees buckle, side fall, completely horizontal body resting on ground. Keep body proportions, clothes and identity identical in all 24 poses. Generous transparent padding between all sprites and around canvas, especially lying body; no clipping, no touching cells. No background, ground, labels, shadows, text, grid lines or effects. Each standing figure should have enough actually drawn detail for 180px tall display. Output at high resolution.",
+    "front": "Create a transparent pixel-art game sprite animation sheet of Radivoje Kerovic, using first photo reference for the man ON THE RIGHT ONLY, second reference for GAME ART STYLE ONLY and third reference as the SAME CHARACTER IDENTITY to preserve. Preserve his bare torso, wiry adult build, dark curly swept-back uncovered hair, prominent long full dark beard and moustache, long serious face, brown diagonal leather shoulder strap and wristwatch. Complete unseen lower body with muted olive-grey military trousers, brown belt with small holster and dark boots (explicit reconstruction). Carry a small period Luger-style pistol in right hand, lowered at rest. No hat, no coat, no rifle, no SS uniform. Serious realistic adult proportions, small normal head, restrained earth palette, selective charcoal outline, purposeful crisp pixel clusters like existing game soldier; not caricature or photorealism. EXACTLY FOUR COLUMNS AND SIX ROWS, 24 separated FULL BODY sprites, equal cells in a strict grid. FRONT COMBAT VIEW: idle, hit, attack and death show his face and torso facing the viewer; attack pistol barrel points STRAIGHT AT CAMERA, visibly foreshortened. WALK and RUN are right-facing profile locomotion across screen of the SAME character (as in reference style atlas). Row 1 four nearly identical stable standing idle poses, grounded boots, subtle breathing only. Row 2 four distinct natural WALK phases, alternate legs. Row 3 four RUN phases visibly distinct from walk with airborne stride. Row 4 four pistol attack poses: aim at camera, fire at camera, small recoil, return to aim; gun points directly toward viewer, no baked muzzle flash. Row 5 four hit reaction poses with small permanent dark red wound on upper torso, recoil then recovery. Row 6 four progressive death poses with SAME wound: stagger, knees buckle, side fall, completely horizontal body resting on ground. Keep body proportions, clothes and identity identical in all 24 poses. Generous transparent padding between all sprites and around canvas, especially lying body; no clipping, no touching cells. No background, ground, labels, shadows, text, grid lines or effects. Each standing figure should have enough actually drawn detail for 180px tall display. Output at high resolution. CRITICAL: genuinely fully transparent background (alpha 0), no grey backdrop or haze, no drop shadows. Keep uncovered thick curly hair and very long full beard from photograph. Keep chest strap diagonal identical to side-view character. Same normal adult proportions and height in all poses."
+  },
+  "cell": [
+    288,
+    224
+  ],
+  "gutter": 4,
+  "anchor": [
+    144,
+    208
+  ],
+  "standingPixels": 180,
+  "rows": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hit",
+    "dead"
+  ],
+  "sheets": {
+    "side": {
+      "source": "side.png",
+      "output": "assets/images/game-ready/vojnici/kerovic-side.webp",
+      "sourceStandingPixels": 219,
+      "x": [
+        0,
+        256,
+        512,
+        768,
+        1024
+      ],
+      "y": [
+        0,
+        256,
+        512,
+        768,
+        1024,
+        1280,
+        1536
+      ],
+      "rowCuts": {
+        "5": [
+          0,
+          256,
+          512,
+          740,
+          1024
+        ]
+      },
+      "hips": [
+        [
+          119,
+          375,
+          631,
+          887
+        ],
+        [
+          113,
+          369,
+          625,
+          881
+        ],
+        [
+          107,
+          363,
+          619,
+          875
+        ],
+        [
+          114,
+          370,
+          626,
+          882
+        ],
+        [
+          114,
+          370,
+          626,
+          882
+        ],
+        [
+          114,
+          370,
+          626,
+          886
+        ]
+      ],
+      "lift": {
+        "2": [
+          4,
+          9,
+          0,
+          0
+        ]
+      }
+    },
+    "front": {
+      "source": "front.png",
+      "output": "assets/images/game-ready/vojnici/kerovic-front.webp",
+      "sourceStandingPixels": 227,
+      "x": [
+        0,
+        256,
+        512,
+        768,
+        1024
+      ],
+      "y": [
+        0,
+        256,
+        512,
+        768,
+        1024,
+        1280,
+        1536
+      ],
+      "rowCuts": {
+        "5": [
+          0,
+          256,
+          512,
+          740,
+          1024
+        ]
+      },
+      "hips": [
+        [
+          130,
+          386,
+          642,
+          898
+        ],
+        [
+          117,
+          373,
+          629,
+          885
+        ],
+        [
+          109,
+          365,
+          621,
+          877
+        ],
+        [
+          132,
+          388,
+          644,
+          900
+        ],
+        [
+          130,
+          386,
+          642,
+          898
+        ],
+        [
+          119,
+          370,
+          622,
+          886
+        ]
+      ],
+      "lift": {
+        "2": [
+          3,
+          11,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "sha256": {
+    "side.png": "8600565c07e65ff7a9c293efb17b3a0dcd0903239712ed7844ae347abcb4c178",
+    "assets/images/game-ready/vojnici/kerovic-side.webp": "30efa0e626adcc441d48df7f43856d38f73877cc51decbf8c534b013db3550bb",
+    "front.png": "4eb03eca523c50e8bc387f21e0c0eb38c4e0efa29aef8608b0b09ddbce5f4299",
+    "assets/images/game-ready/vojnici/kerovic-front.webp": "40a5b2a5a908c26e773c8696071cd7feeb9c2c115de6b70ad0882c92887b6d44",
+    "reference.jpg": "cbc1eba49360afa7be1e3ba8442bad1b5c5195b816e1f0caf0954247223ca256"
+  }
+}

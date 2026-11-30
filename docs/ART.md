@@ -394,6 +394,8 @@ Jablanica koristi [WebP uniforme bez gubitka](../assets/models/character/soldier
 
 ## UI ikonice
 
+Kerovićeve obe kataloške stavke pri pucanju spreda zadržavaju animaciju, zvuk i bljesak, bez letećih projektila; bočni pogled prikazuje metke (nalog vlasnika, 2026-11-30). Prednja cev je usmerena prema posmatraču, pa bočni let metka ne odgovara crtežu.
+
 [UI atlas](../assets/images/ui/pixel-icons.webp) sadrži 19 ikonica u providnim ćelijama od 64 × 64 px. Svaka je nacrtana u punoj rezoluciji, sa glatkim ivicama, podebljanom konturom i jednostavnom siluetom. Prasak označava pucanje svim vrstama oružja, a čučanj koristi obrnuti znak za skok. [Izvor i koordinate](../assets/images/sources/ui-icons/source.json) čuvaju i uzore iz igara o Drugom svetskom ratu, a [crtež](../assets/images/sources/ui-icons/draw.py) ponovljivu pripremu. Zvanični [žeton](../assets/images/ui/coin.gif) koristi se kao zasebna slika. Igre ikonice uzimaju samo preko [icons.js](../core/io/icons.js), koji ih pravi iz koordinata atlasa; atlas sadrži samo ikonice koje neka igra prikazuje (vlasnik, 2026-11-28). Svaka se crta u punoj rezoluciji: uvećan stari crtež vlasnik smatra fušerajem i ne prihvata ga. Posle izmene crteža `draw.py` se pokreće ponovo, a novi atlas dobija novu adresu, pa ga pregledač ne uzima iz keša.
 
 ## Slike aktera kao lossless WebP
@@ -442,6 +444,8 @@ Olupine, poginuli i krv su opcioni odvojeni resursi, bez sudara i borbene logike
 Agent bira i ugrađuje raspored prema sceni, uz očuvanje čitljivosti borbe; alat za postavljanje nije obaveza vlasnika.
 
 ## Održavanje
+
+[Kerović](../pages/catalog.html#2d/vojnici/cetnici/kerovic) i [Kerović u uniformi](../pages/catalog.html#2d/vojnici/cetnici/kerovic-u-uniformi) su dve zasebne 2D stavke, svaka sa bočnim i prednjim borbenim pogledom, po nalogu vlasnika 2026-11-30. Vlasnik je 2026-11-30 prihvatio izgled bez košulje; njegovi atlasi ostaju neizmenjeni. Dodatni izgled ima svetlu košulju zavrnutih rukava i tamnu šubaru prema dostavljenoj fotografiji. Oba koriste istu logiku aktera, nacrtan hod i trčanje, pogodak i pad; prihvaćeni izgled bez košulje ima pištolj, a uniforma veliki puškomitraljez sa fotografije i rafalnu paljbu. [Ugovor](../core/actor/soldiers/kerovicArt.js), [istorijski uzori i granice rekonstrukcije](references/ww2-yu/cetnicke-uniforme/README.md), [originalni izvori i promptovi](../assets/images/sources/cetnici/kerovic/generation.json) i [uniforma, promptovi i priprema](../assets/images/sources/cetnici/kerovic-uniform/generation.json). Novi izgled čeka vlasnikov pregled u katalogu.
 
 [Indeks arta](../assets/images/sprite-index.json) obnavlja [skripta](../scripts/index-sprite-art.py) iz direktno povezanih resursa i opisa `sprites.json` u ovom dokumentu. Indeks meri datoteke i kadrove; hash, različiti kadrovi i broj slika ne dokazuju kvalitet, prirodan pokret ili prihvatanje.
 
