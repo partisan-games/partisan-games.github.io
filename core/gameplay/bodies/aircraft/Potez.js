@@ -1,4 +1,5 @@
 import Body from '../Body.js'
+import { durability, hits } from '../../durability.js'
 import Cooldown from '../../Cooldown.js'
 import ProjectilePool from '../projectiles/ProjectilePool.js'
 import Bullet from '../projectiles/Bullet.js'
@@ -30,7 +31,7 @@ export const flight = {
  * its damaged engine.
  */
 export const plane = {
-  health: 100, ceiling: 180.36, ammo: 200, bombs: 4, bombInterval: 1, wreckDamage: 50, damaged: { speed: .75, ceiling: .6 },
+  health: durability.lightPlane.health, ceiling: 180.36, ammo: 200, bombs: 4, bombInterval: 1, wreckDamage: 50, damaged: { speed: .75, ceiling: .6 },
 }
 /** The front machine gun: seconds between shots and bullet speed in metres a second, as the guns in Vis. */
 export const gun = { reload: .1, speed: 32.5 }
@@ -98,7 +99,7 @@ export default class Potez extends Body {
     this.tilted = false
     /** Wrecks it has flown into, which damage it only once. */
     this.grazed = new Set()
-    const bullet = () => new Bullet({ view, random })
+    const bullet = () => new Bullet({ view, random, damage: { min: hits.machineGun.damage, max: hits.machineGun.damage } })
     this.bullets = new ProjectilePool(bullet)
     this.rearBullets = new ProjectilePool(bullet)
     this.reload = new Cooldown({ seconds: gun.reload, clock })

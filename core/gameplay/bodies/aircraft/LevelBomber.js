@@ -1,14 +1,15 @@
 import Body from '../Body.js'
 import Bomb, { bomb } from '../projectiles/Bomb.js'
 import { fall } from './wreck.js'
+import { toughness } from '../../durability.js'
 
 /**
  * A He 111: its level speed in metres a second; how many bombs a pass drops, one each `interval` seconds; how far
- * around the aimed point a bomb may land, and the farthest it sees a target, in metres; and its health in bullet
- * damage, the most of the raiders. Sized in the scale of the Kluz planes, from its 690 × 190 px picture.
+ * around the aimed point a bomb may land, and the farthest it sees a target, in metres. It is as tough as a bomber of
+ * `durability`, the most of the raiders. Sized in the scale of the Kluz planes, from its 690 × 190 px picture.
  */
 export const levelBomber = {
-  speed: 10.2, bombs: 4, interval: .35, spread: 6, reach: 60, health: 150, size: { length: 16.5, height: 4.54, width: 16.5 },
+  speed: 10.2, bombs: 4, interval: .35, spread: 6, reach: 60, size: { length: 16.5, height: 4.54, width: 16.5 },
 }
 
 /**
@@ -35,7 +36,7 @@ const states = {
  */
 export default class LevelBomber extends Body {
   constructor({ canFire = () => true, groundAt = () => 0, onImpact = () => {}, onCrash = () => {}, ...rest } = {}) {
-    super({ size: levelBomber.size, health: levelBomber.health, ...rest, states })
+    super({ size: levelBomber.size, ...toughness('bomber'), ...rest, states })
     Object.assign(this, { canFire, groundAt, onCrash })
     this.crashed = false
     this.bombs = Array.from({ length: levelBomber.bombs }, () => new Bomb({ gravity: this.gravity, groundAt, onImpact }))

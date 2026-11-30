@@ -8,8 +8,8 @@ import optionalEffect, { failOptionalEffect } from '/core/io/optionalEffect.js'
 import wreckFire from './wreckFire.js'
 
 /** The clips played once and held at their end; every other clip loops. */
-const once = ['attack', 'crouchAttack', 'attack2', 'special', 'jump', 'hit', 'dead']
-const swings = ['attack', 'crouchAttack', 'attack2', 'special']
+const once = ['attack', 'crouchAttack', 'attack2', 'special', 'throw', 'jump', 'hit', 'dead']
+const swings = ['attack', 'crouchAttack', 'attack2', 'special', 'throw']
 /** Seconds a clip takes to blend into the next. */
 const fade = .25
 /** A blow reaching farther than this, in metres, is a shot, and sparks where it ends. */
@@ -20,7 +20,7 @@ const stepsRecorded = 12
 /** The seconds of each one-off clip in `animDict`, which a character's body takes as the lengths of its actions. */
 export function clipLengths(animations, animDict) {
   const lengths = {}
-  for (const name of ['attack', 'attack2', 'special', 'jump', 'hit']) {
+  for (const name of ['attack', 'attack2', 'special', 'throw', 'jump', 'hit']) {
     const clip = animations.find(clip => clip.name === animDict[name])
     if (clip) lengths[name] = clip.duration
   }
@@ -212,8 +212,8 @@ export default class CharacterModel {
     this.partMotion?.update()
     this.sinceSwing += dt
     this.play(this.chooseClip())
-    // the right hand lets go of the gun to throw a grenade, its special, and the left holds it
-    this.anim?.grip?.holdLeft(this.clip === 'special')
+    // the right hand lets go of the gun to throw a grenade and the left holds it
+    this.anim?.grip?.holdLeft(this.clip === 'throw')
     this.anim?.update(dt)
     if (body.dead) {
       this.showDeath(dt)

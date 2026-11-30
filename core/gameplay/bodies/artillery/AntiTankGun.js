@@ -5,12 +5,15 @@ import Shell from '../projectiles/Shell.js'
 import { tank } from '../vehicles/Tank.js'
 import { lowArc } from '../ballistics.js'
 import { modelStatistics } from '../../modelStatistics.js'
+import { toughness } from '../../durability.js'
+import CrewHealth from './CrewHealth.js'
 
 /**
- * A towed anti-tank gun: seconds between shots and before its first, and its health, which any shell takes. Its shells
+ * A towed anti-tank gun, as tough as a gun of `durability` and served by a `CrewHealth`: seconds between shots and before
+ * its first. Its shells
  * fly as the tank's do. Its barrel turns about a pivot ahead of its middle and above it, and is `length` long, in metres.
  */
-export const antiTankGun = { reload: 4.5, firstShot: 1.5, health: 10, barrel: { ahead: .67, above: .36, length: 2.26 } }
+export const antiTankGun = { reload: 4.5, firstShot: 1.5, barrel: { ahead: .67, above: .36, length: 2.26 } }
 
 /** The gun holds fire, or fires its laid shot as often as it reloads, or lies destroyed. */
 const states = {
@@ -26,8 +29,9 @@ const states = {
  */
 export default class AntiTankGun extends Body {
   constructor({ clock, targets = [], groundAt = () => 0, canFire = () => true, random = Math.random, ...rest } = {}) {
-    super({ size: { length: 5.85, height: 1.28, width: 1.58 }, health: antiTankGun.health, ...rest, states })
+    super({ size: { length: 5.85, height: 1.28, width: 1.58 }, ...toughness('gun'), ...rest, states })
     Object.assign(this, { targets, canFire })
+    this.crew = new CrewHealth(this)
     this.physical = modelStatistics['pak-38']
     /** The barrel's angle above level, and whether it is laid on a point it can reach. */
     this.elevation = 0

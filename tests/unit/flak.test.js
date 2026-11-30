@@ -8,7 +8,7 @@ import { turn } from '/core/gameplay/angles.js'
 /** A flak at x 100 with a plane-sized target, on its own clock, with no page. */
 function gunAlone({ canFire = () => true } = {}) {
   const clock = new GameClock()
-  const plane = new Body({ x: 85.7, y: 17.86, size: { length: 7.14, height: 2.86, width: 8.57 }, states: { idle: {}, dead: {} } })
+  const plane = new Body({ x: 85.7, y: 17.86, size: { length: 7.14, height: 2.86, width: 8.57 }, health: 1000, states: { idle: {}, dead: {} } })
   const gun = new Flak({ x: 100, y: 1.49, clock, targets: [plane], canFire, random: () => 0 })
   const live = seconds => {
     for (let i = 0; i < seconds * 30; i++) {
@@ -26,13 +26,13 @@ test('the flak bursts its shell where it aims, and the burst hurts a target only
   live(4)
   assert.ok(gun.shell.bursts >= 1)
   assert.ok(Math.hypot(gun.shell.x - plane.x, gun.shell.y - plane.y) < flak.burstRadius, 'it burst at the plane')
-  assert.equal(plane.health.current, 100 - flak.damage * gun.shell.bursts)
+  assert.equal(plane.health.current, 1000 - flak.damage * gun.shell.bursts)
   const far = gunAlone()
   far.gun.aimAt({ x: far.plane.x, y: far.plane.y + 7.14 })
   far.gun.setState('attack')
   far.live(4)
   assert.ok(far.gun.shell.bursts >= 1)
-  assert.equal(far.plane.health.current, 100, 'a burst too far off')
+  assert.equal(far.plane.health.current, 1000, 'a burst too far off')
 })
 
 test('the flak cannot aim out of reach or below its breech, and holds fire after the result', () => {

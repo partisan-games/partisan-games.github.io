@@ -7,14 +7,13 @@ export default {
       'height': 1.75,
       'width': 0.8
     },
-    'health': 20,
+    'durability': 'motorcycle',
     'speed': 5.5,
     'physicalModel': null,
     'armed': false,
     'gun': {
       'reload': 4.5,
       'speed': 40,
-      'damage': 12,
       'muzzle': {
         'ahead': -1.836061946902655,
         'above': 0.9796460176991151
@@ -28,14 +27,13 @@ export default {
       'height': 1.65,
       'width': 1.65
     },
-    'health': 25,
+    'durability': 'motorcycle',
     'speed': 5,
     'physicalModel': null,
     'armed': false,
     'gun': {
       'reload': 4.5,
       'speed': 40,
-      'damage': 12,
       'muzzle': {
         'ahead': -1.728879310344828,
         'above': 0.9426724137931034
@@ -49,14 +47,14 @@ export default {
       'height': 2.775,
       'width': 2.2
     },
-    'health': 70,
+    'durability': 'armoredCar',
     'speed': 4.8,
     'physicalModel': 'sdkfz-231',
     'armed': true,
     'gun': {
       'reload': 0.35,
       'speed': 40,
-      'damage': 4,
+      'hit': 'cannon20',
       'muzzle': {
         'ahead': 2.1619565217391306,
         'above': 0.9296739130434784
@@ -70,14 +68,14 @@ export default {
       'height': 2.725,
       'width': 2.2
     },
-    'health': 75,
+    'durability': 'armoredCar',
     'speed': 4,
     'physicalModel': 'pzkpf-612',
     'armed': true,
     'gun': {
       'reload': 4.5,
       'speed': 40,
-      'damage': 12,
+      'hit': 'shell37',
       'muzzle': {
         'ahead': -0.12044117647058812,
         'above': 1.0355882352941177
@@ -91,14 +89,13 @@ export default {
       'height': 2.05,
       'width': 1.8
     },
-    'health': 30,
+    'durability': 'car',
     'speed': 5,
     'physicalModel': null,
     'armed': false,
     'gun': {
       'reload': 4.5,
       'speed': 40,
-      'damage': 12,
       'muzzle': {
         'ahead': 2.989723926380368,
         'above': 1.7995398773006133
@@ -112,14 +109,14 @@ export default {
       'height': 2.875,
       'width': 2.28
     },
-    'health': 95,
+    'durability': 'lightTank',
     'speed': 3.5,
     'physicalModel': 'marder-ii',
     'armed': true,
     'gun': {
       'reload': 4.5,
       'speed': 40,
-      'damage': 12,
+      'hit': 'shell75',
       'muzzle': {
         'ahead': 3.1615652173913045,
         'above': 0.9201086956521738
@@ -133,14 +130,14 @@ export default {
       'height': 3.025,
       'width': 3.38
     },
-    'health': 180,
+    'durability': 'heavyTank',
     'speed': 2.3,
     'physicalModel': 'elefant',
     'armed': true,
     'gun': {
       'reload': 4.5,
       'speed': 40,
-      'damage': 12,
+      'hit': 'shell75',
       'muzzle': {
         'ahead': 4.046337209302326,
         'above': 0.7069767441860465

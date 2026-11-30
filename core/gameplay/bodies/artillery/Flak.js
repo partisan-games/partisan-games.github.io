@@ -2,14 +2,16 @@ import Body from '../Body.js'
 import Cooldown from '../../Cooldown.js'
 import FlakShell from '../projectiles/FlakShell.js'
 import { turn } from '../../angles.js'
+import { hits, toughness } from '../../durability.js'
+import CrewHealth from './CrewHealth.js'
 
 /**
  * Light anti-aircraft fire: how far the gun reaches, in metres, the seconds between shots, the shell speed in metres
- * a second, how close to a burst a target is hit, how much of a plane's health one hit takes (five bring it down),
- * and the gun's own health in bullet damage. A shell bursts before the next shot, so one shell is enough. Measured
+ * a second, how close to a burst a target is hit, and the damage of its 20 mm shell; the gun is as tough as a gun of
+ * `durability`. A shell bursts before the next shot, so one shell is enough. Measured
  * from the earlier pixel gun at 30.8 px a metre.
  */
-export const flak = { reach: 32.5, reload: 3, shellSpeed: 19.5, burstRadius: 2.27, damage: 20, health: 30 }
+export const flak = { reach: 32.5, reload: 3, shellSpeed: 19.5, burstRadius: 2.27, damage: hits.cannon20.damage }
 /**
  * The barrel turns about its breech, ahead of the gun's centre and above it, in metres; it is `length` long and
  * rests leaning left at `rest` radians from +x. It turns at `rate` radians a second, no lower than `lowest` above
@@ -33,13 +35,15 @@ const states = {
 }
 
 /**
- * A light anti-aircraft gun. Its shell bursts where it aims and hurts the living ones of `targets` close by. `clock`
+ * A light anti-aircraft gun, served by a `CrewHealth`. Its shell bursts where it aims and hurts the living ones of
+ * `targets` close by. `clock`
  * is the game clock, so reloading waits in a pause, and it fires only while `canFire()`.
  */
 export default class Flak extends Body {
   constructor({ clock, targets = [], canFire = () => true, random = Math.random, ...rest } = {}) {
-    super({ size: { length: 4.96, height: 2.97, width: 1.43 }, health: flak.health, ...rest, states })
+    super({ size: { length: 4.96, height: 2.97, width: 1.43 }, ...toughness('gun'), ...rest, states })
     Object.assign(this, { targets, canFire })
+    this.crew = new CrewHealth(this)
     /** Where the shell is to burst, once the gun has aimed. */
     this.aimPoint = null
     /** Where the barrel points, in radians from +x: straight up is π/2. */

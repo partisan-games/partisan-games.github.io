@@ -176,7 +176,7 @@ const italianNames = [
 
 /**
  * Gives `body` on the stage, shown by `model`, a hand with grenades of a `kind` of `grenades`, whose model is loaded,
- * which it throws as its special.
+ * which it throws as its `throw`.
  */
 function addGrenades(stage, body, model, kind) {
   const hand = new GrenadeHand(body, { kind: grenades[kind] })
@@ -200,13 +200,15 @@ function infantryStory(id, name, game, block, portraitNames = {}) {
     })
   const story = {
     ...base, lookLabel: 'Varijacije',
-    create: async(stage, way, look) => {
-      // one who throws spoon grenades has them here (owner, 2026-11-30)
-      const { grenadier } = block
+    // one who throws grenades has them here, spoon grenades or Molotov cocktails (owner, 2026-11-30)
+    ...block.grenadier && { weaponLabel: 'Bomba', weapons: [{ id: 'kasikara', name: 'Kašikara', value: 'spoon' },
+      { id: 'molotov', name: 'Molotovljev koktel', value: 'molotov' }] },
+    create: async(stage, way, look, bomb = 'spoon') => {
+      const grenadier = bomb === 'molotov' ? block.molotovThrower : block.grenadier
       await requestModels([...block.models, ...looks.map(({ value }) => value.weapon.model),
-        ...grenadier ? [grenadier.model, grenadeModels.spoon] : []], { parallelAnimations: true })
+        ...grenadier ? [grenadier.model, grenadeModels[bomb]] : []], { parallelAnimations: true })
       const { body, model } = makeCharacter({ ...grenadier ?? block.description, dress: undefined })
-      if (grenadier) addGrenades(stage, body, model, 'spoon')
+      if (grenadier) addGrenades(stage, body, model, bomb)
       stage.add(body, model)
       if ('crouched' in body) await fallFromCrouch(body, model)
       const infantry = enableInfantryLooks(stage, model)
@@ -352,7 +354,7 @@ const germanRifleman = {
     { id: 'original', name: 'Osnovna' },
     { id: 'pixel-art', name: 'Pixel art', value: true, uniform: kraljevoInfantry },
   ],
-  // he throws a stick grenade as his special, so it is tried here before a game hands him one (owner, 2026-11-29)
+  // he throws a stick grenade, so it is tried here before a game hands him one (owner, 2026-11-29)
   async create(stage, way, pixelArt) {
     const { grenadier, grenadierModel, models } = germanSoldierModule
     await requestModels([grenadierModel, ...models.filter(model => model !== germanSoldierModule.meshModel), grenadeModels.stick],

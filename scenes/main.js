@@ -96,6 +96,11 @@ const route = async() => {
 }
 
 if (location.hash) route()
+// a game opened by its link leads back to the menu, where the battle then plays
+import('./bitka/Preview.js').then(({ default: showBattlePreview }) => {
+  const preview = homepage.querySelector('.battle-preview')
+  if (preview) showBattlePreview(preview)
+})
 
 document.addEventListener('click', async e => {
   const button = e.target.closest('button')

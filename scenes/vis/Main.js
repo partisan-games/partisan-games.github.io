@@ -28,6 +28,7 @@ import { fighterBomberPlane } from '/core/actor/aircraft/fighterBomberPlanes.js'
 import { modelPerformance } from '/core/gameplay/modelPerformance.js'
 import customStartScreen, { planes } from './startScreen.js'
 import { texts } from '/scenes/texts.js'
+import { blastDamage, hits } from '/core/gameplay/durability.js'
 
 const text = texts.vis
 
@@ -38,11 +39,12 @@ const distanceScale = 10 / pxPerMeter
 /** The plane fires on Space; on a phone, with its buttons. */
 /**
  * The game's rules for the player: the seconds the plane is safe as it takes off into a new stage; the share of its
- * energy a power-up or a health pack gives back; a bomb's blast, as a share of the shorter side of the screen, and the hits it takes off each plane in it; how many bursts it
+ * energy a power-up or a health pack gives back; a bomb's blast, as a share of the shorter side of the screen, which
+ * deals a bomb's damage to each plane within `bombLethal` metres of the player and less farther off; how many bursts it
  * spreads over how many seconds, and their size against their 128 px frame.
  */
 export const rules = {
-  shieldTime: 2, repair: .5, bombRadius: .5, bombHits: 10, bombBursts: 12, bombSpread: .4, burstScale: 1.8,
+  shieldTime: 2, repair: .5, bombRadius: .5, bombLethal: 10, bombBursts: 12, bombSpread: .4, burstScale: 1.8,
 }
 
 export default class VisScene extends Scene2D {
@@ -191,7 +193,7 @@ export default class VisScene extends Scene2D {
       return Math.hypot(x - centre.x, y - centre.y) < reach
     }
     for (const plane of this.targets.filter(body => body.alive && inBlast(body))) {
-      plane.takeHit(rules.bombHits)
+      plane.takeHit(blastDamage(hits.bomb.damage, Math.hypot(plane.x - this.player.x, plane.z - this.player.z), rules.bombLethal))
       const { x, y } = this.projection.point(plane)
       this.explode(x, y)
     }
@@ -317,7 +319,7 @@ export default class VisScene extends Scene2D {
   bossBar() {
     const boss = this.waves.boss?.body
     if (!boss?.alive) return ''
-    return healthBar(boss.health.current / boss.kind.hits, 'top-right')
+    return healthBar(boss.health.current / boss.health.maximum, 'top-right')
   }
 
   end() {

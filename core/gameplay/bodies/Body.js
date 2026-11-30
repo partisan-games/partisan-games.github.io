@@ -9,13 +9,14 @@ import { earthGravity } from '../gravity.js'
  * controllers and the scene decide that.
  *
  * Views read it every frame and never write to it; they start effects when `shotsFired` or `hitsTaken` grows.
+ * `bulletShare` is the share of a bullet's damage it takes, as `durability` gives it; a bullet asks `bulletDamage`.
  */
 export default class Body {
   constructor({
     x = 0, y = 0, z = 0, yaw = 0, pitch = 0, size = { length: 1, height: 1, width: 1 }, health = 100, gravity = earthGravity,
-    states = { idle: {} }, initial = Object.keys(states)[0], wreckState = false,
+    bulletShare = 1, states = { idle: {} }, initial = Object.keys(states)[0], wreckState = false,
   } = {}) {
-    Object.assign(this, { x, y, z, yaw, pitch, size, gravity })
+    Object.assign(this, { x, y, z, yaw, pitch, size, gravity, bulletShare })
     this.vx = this.vy = this.vz = 0
     this.health = new Health({ maximum: health })
     this.shotsFired = 0

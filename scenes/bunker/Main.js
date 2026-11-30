@@ -11,6 +11,7 @@ import { topProjection } from '/core/actor/projection.js'
 import { screenView } from '/core/actor/worldView.js'
 import SideSoldier, { sideSoldiers } from '/core/gameplay/bodies/soldiers/SideSoldier.js'
 import { grenade } from '/core/gameplay/bodies/projectiles/Grenade.js'
+import { hits } from '/core/gameplay/durability.js'
 import MachineGunner from '/core/gameplay/bodies/soldiers/MachineGunner.js'
 import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
 import { grenadierArt } from '/core/actor/soldiers/grenadierArt.js'
@@ -77,13 +78,18 @@ export default class BunkerScene extends Scene2D {
     if (Math.hypot(x - this.bunker.x, y - this.bunker.y) < this.bunker.width / 2) this.destroyBunker()
   }
 
-  /** A grenade destroys the mines and the bunker its burst reaches. */
+  /**
+   * A grenade destroys the mines its burst reaches; one that bursts at the bunker deals its damage to the machine gunner
+   * inside, and the bunker falls with him.
+   */
   blast(point) {
     if (this.session.state !== 'running') return
     const { x, y } = this.projection.point(point)
     const reaches = item => Math.hypot(x - item.x, y - item.y) <= item.width / 2 + this.projection.length(grenade.radius)
     for (const mina of this.mine) if (mina.alive && reaches(mina)) mina.die()
-    if (this.bunker.alive && reaches(this.bunker)) this.destroyBunker()
+    if (!this.bunker.alive || !reaches(this.bunker)) return
+    this.mitraljezac.takeHit(hits.grenade.damage)
+    if (this.mitraljezac.dead) this.destroyBunker()
   }
 
   destroyBunker() {

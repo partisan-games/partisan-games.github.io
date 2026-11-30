@@ -450,6 +450,8 @@ test('FPS camp initializes with real model files, ten enemies and two first aids
   assert.equal(repeat.player.reach, repeat.player.gun.reach, 'the rifle reaches as far as a Kar98k')
   assert.equal(repeat.player.actions.attack, .48)
   const playerKeys = repeat.controllers.find(controller => controller.body === repeat.player && controller.input)
+  // the guards stand where chance put them; one in reach would shoot the player, whose pain this canvas cannot draw
+  for (const enemy of repeat.enemies) enemy.targets.length = 0
   repeat.player.face({ x: 0, z: -10 })
   const beforeShot = repeat.player.shotsFired
   playerKeys.input.keyboard.pressed.pointer = true

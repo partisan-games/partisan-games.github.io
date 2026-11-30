@@ -41,7 +41,8 @@ test('neretva aiming waits for game updates and its health cannot fall below zer
   assert.equal(scene.energija, 100)
   scene.update(.51)
   assert.equal(soldier.state, 'attack')
-  assert.ok(scene.energija < 100)
+  scene.update(soldier.shotInterval)
+  assert.ok(scene.energija < 100, 'his round hits the defender')
   scene.health.damage(1000)
   assert.equal(scene.energija, 0)
 })
@@ -148,10 +149,11 @@ test('neretva: the Germans hold the trenches first, the partisans cross the rive
   t.mock.method(scene.ui, 'showMessage')
   assert.deepEqual([...factions()], ['nemci'])
   assert.ok(scene.background.image.src.endsWith('/neretva-1943-nemci.png'))
-  const impact = { x: scene.width / 2, y: scene.height * .85 }
+  // a bomb that bursts along the line far from the player only wounds him
+  const impact = { x: scene.width * .1, y: scene.height * .85 }
   scene.airAttack.onBomb(scene.airAttack.projection.toWorld(impact))
   assert.deepEqual(scene.battlefield.impacts, [{ ...impact, at: 0 }])
-  assert.ok(scene.energija < 100, 'the impact still damages the defender')
+  assert.ok(scene.energija < 100 && scene.energija > 0, 'the impact wounds the defender')
   scene.preostaloVreme = 60.5
   scene.update(1)
   assert.deepEqual([...factions()], [], 'the trenches stand empty while the partisans cross')

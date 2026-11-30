@@ -4,13 +4,13 @@ import { showCrosshair, hideCrosshair } from '/core/io/crosshair.js'
 import Scene2D from '/core/Scene2D.js'
 import Background from '/core/objects/Background.js'
 import imageReady from '/core/io/imageReady.js'
-import FrontSoldier, { frontSoldier, trenchSoldier } from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
+import FrontSoldier, { frontSoldier, trenchSoldier, viewerTarget } from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
 import FrontSoldierSprite from '/core/actor/soldiers/FrontSoldierSprite.js'
 import { germanTrenchArt, chetnikTrenchArt } from '/core/actor/soldiers/frontStandingArt.js'
 import Cover from '/core/objects/Cover.js'
 import { sideProjection } from '/core/actor/projection.js'
 import Health from '/core/gameplay/Health.js'
-import AirAttack, { airAttack } from './AirAttack.js'
+import AirAttack from './AirAttack.js'
 import Battlefield from './Battlefield.js'
 import BridgeCrossing from './BridgeCrossing.js'
 import { texts } from '/scenes/texts.js'
@@ -70,6 +70,7 @@ export default class NeretvaScene extends Scene2D {
     this.pogoci = 0
     this.rekord = 0
     this.health = new Health()
+    this.defender = viewerTarget(this.health)
     this.preostaloVreme = holdTime
     this.chetniks = this.army('cetnici')
     this.crossing = new BridgeCrossing({ width: this.width, height: this.height })
@@ -78,7 +79,7 @@ export default class NeretvaScene extends Scene2D {
     // Ju 87s attack the crossing while the Germans hold the trenches
     const projection = sideProjection({ pxPerMeter: planePxPerMeter, groundY: viewport.height * view.rows.near })
     this.airAttack = new AirAttack({ scene: this, projection, onBomb: point => {
-      this.health.damage(airAttack.damage)
+      this.health.damage(this.airAttack.harmAt(point))
       this.battlefield.impact(projection.point(point))
     } })
     this.ucitajRekord()
@@ -163,6 +164,7 @@ export default class NeretvaScene extends Scene2D {
       const at = { x, y: ground + (dug.bow * 4 * along * (1 - along) + dug.rise * (random() * 2 - 1)) * scale }
       const art = faction === 'nemci' ? germanTrenchArt : chetnikTrenchArt
       const body = new FrontSoldier({ ...trenchSoldier, ...projection.toWorld(at), firearm: art.firearm })
+      body.target = this.defender
       const view = new FrontSoldierSprite(body, { art, scale, projection, inTrench: true })
       const cover = new Cover({ ...projection.point(body), scale, kind, flipY: i % 2 ? -1 : 1 })
       return { body, view, cover }
@@ -177,17 +179,13 @@ export default class NeretvaScene extends Scene2D {
         if (post.body.dead && post.body.stateTime >= frontSoldier.fallTime) {
           const previous = post.body
           post.body = new FrontSoldier({ ...trenchSoldier, x: previous.x, y: previous.y, z: previous.z, firearm: post.view.art.firearm })
+          post.body.target = this.defender
           post.view.body = post.body
           this.remove(previous)
           this.addBehind(post.body)
         }
         if (!this.calm && post.body.state === 'idle' && Math.random() < ucestalost * dt) post.body.setState('aim')
       }
-  }
-
-  /** Each soldier firing wears the defender down. */
-  takeFire(dt) {
-    for (const { body } of this.sveSvabe) if (body.state === 'attack') this.health.damage(frontSoldier.damage * dt)
   }
 
   handleClick(event) {
@@ -257,7 +255,6 @@ export default class NeretvaScene extends Scene2D {
     this.preostaloVreme -= dt
 
     super.update(dt)
-    this.takeFire(dt)
     this.airAttack.update(dt, Boolean(this.chetniks))
     this.crossRiver()
     this.podizi(dt)

@@ -8,6 +8,7 @@ import { italianLooks } from '/core3d/actor/derived/ww2/italianLooks.js'
 import { regular } from '/core3d/actor/derived/ww2/partisanLooks.js'
 import { fitCrewPose } from './crewPose.js'
 import { makeMortar, makeRound, models as mortarModels } from './mortarModel.js'
+import { durability } from '/core/gameplay/durability.js'
 
 const looks = [italianLooks.rifle, italianLooks.berthier]
 export const models = [...mortarModels, ...looks.map(look => look.model), regular]
@@ -15,13 +16,16 @@ const point = (x, y, z) => new THREE.Vector3(x, y, z)
 const up = point(0, 1, 0)
 const liftTime = .9, releaseTime = 1.3, cycleTime = 2.1
 
-/** Shared mortar and crew animation; combat targets and ballistics belong to the scene. */
+/**
+ * Shared mortar and crew animation; combat targets and ballistics belong to the scene. Each of its crew is as tough
+ * as a soldier, and it falls silent with the last of them.
+ */
 export default class MortarCrew {
   constructor() {
     this.mesh = makeMortar()
     this.states = ['idle', 'load', 'attack', 'dead']
     this.state = 'idle'
-    this.health = new Health({ maximum: 96 })
+    this.health = new Health({ maximum: looks.length * durability.soldier.health })
     this.shotsFired = 0
     this.muzzle = this.mesh.getObjectByName('Muzzle')
     const death = loadedModel(regular).userData.animations.find(clip => clip.name === regular.animDict.dead)
@@ -34,7 +38,7 @@ export default class MortarCrew {
       mesh.position.set(index ? .48 : -.50, 0, index ? .38 : .12)
       mesh.rotation.y = index ? 1.45 : -1.5
       this.mesh.add(mesh)
-      return { mesh, figure, pose, health: new Health({ maximum: 48 }), death: clipFor(figure, death) }
+      return { mesh, figure, pose, health: new Health({ maximum: durability.soldier.health }), death: clipFor(figure, death) }
     })
     this.round = makeRound()
     this.mesh.add(this.round)

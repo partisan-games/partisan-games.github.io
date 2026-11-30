@@ -1,14 +1,17 @@
 import { inSightAcross } from '/core/actor/worldView.js'
+import Health from '/core/gameplay/Health.js'
+import { durability, hits } from '/core/gameplay/durability.js'
 
 /**
  * A vehicle that crosses the view along a street: it comes in at the view's edge `x` the way of `direction` and drives
  * at `speed` metres a second, `length` metres long and `pixelsPerMeter` on the screen, its wheels on `feet`. While it is
- * in sight of the `camera` (`cameraX`, `width`) its `gun` fires, each shot through `fire()`; `armor` blasts on it wreck
- * it, and a wreck stays where it stopped.
+ * in sight of the `camera` (`cameraX`, `width`) its `gun` fires, each shot through `fire()`. It is as tough as its kind
+ * of `durability`, if it has one, and each blast on it deals its damage; a wreck stays where it stopped. With no kind, nothing destroys it.
  */
 export default class CrossingVehicle {
-  constructor({ x, feet, pixelsPerMeter, direction, camera, speed, length, armor = Infinity, gun = null }) {
-    Object.assign(this, { feet, pixelsPerMeter, direction, camera, speed, armor, gun })
+  constructor({ x, feet, pixelsPerMeter, direction, camera, speed, length, durability: kind = null, gun = null }) {
+    Object.assign(this, { feet, pixelsPerMeter, direction, camera, speed, gun })
+    this.health = kind && new Health({ maximum: durability[kind].health })
     this.width = length * pixelsPerMeter
     this.x = x - direction * this.width / 2
     this.layer = -.5
@@ -16,7 +19,7 @@ export default class CrossingVehicle {
   }
 
   get destroyed() {
-    return this.armor === 0
+    return Boolean(this.health) && !this.health.alive
   }
 
   /** In sight of the player, wholly or in part. */
@@ -52,10 +55,10 @@ export default class CrossingVehicle {
     return false
   }
 
-  /** A grenade's blast at `x`, `y` on it takes one of its armour; whether it hit. */
-  blast(x, y) {
+  /** A blast of `damage`, a grenade's unless given, at `x`, `y` on it; whether it hit. */
+  blast(x, y, damage = hits.grenade.damage) {
     if (this.destroyed || !this.contains(x, y)) return false
-    this.armor--
+    this.health?.damage(damage)
     return true
   }
 }

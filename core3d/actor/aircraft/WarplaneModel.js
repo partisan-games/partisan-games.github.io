@@ -204,7 +204,8 @@ export default class WarplaneModel {
       this.smoke.mesh.position.y += body.size.height * .4
       this.smoke.mesh.position.z += body.size.length * .4
     }
-    this.smoke?.update(dt, t, { min: body.health.current / 100 - 5 })
+    // the smoke trails longer the more of its health it has lost, whatever its health
+    this.smoke?.update(dt, t, { min: 5 * body.health.current / body.health.maximum - 5 })
     this.propellers.forEach((propeller, i) => propeller.rotateOnAxis(this.propellerAxes[i], -body.speed * dt))
     this.syncMissiles()
     this.missiles.forEach(missile => missile.update())

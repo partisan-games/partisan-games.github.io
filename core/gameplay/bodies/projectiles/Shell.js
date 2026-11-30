@@ -1,8 +1,9 @@
 import Body from '../Body.js'
 import { firstHit, along } from './hits.js'
+import { hits } from '../../durability.js'
 
-/** Metres a second squared it falls, the seconds its burst lasts before the target is damaged, and the damage. */
-export const shell = { fall: 1, burst: .15, damage: { min: 10, max: 20 } }
+/** Metres a second squared it falls, the seconds its burst lasts before the target is damaged, and the damage of a 75 mm shell. */
+export const shell = { fall: 1, burst: .15, damage: { min: hits.shell75.damage, max: hits.shell75.damage } }
 
 const states = {
   idle: {

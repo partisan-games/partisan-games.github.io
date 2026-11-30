@@ -34,6 +34,7 @@ import spriteArt from '/core/actor/spriteArt.js'
 import Route from './Route.js'
 import BattleFeedback from './BattleFeedback.js'
 import { texts } from '/scenes/texts.js'
+import { hits } from '/core/gameplay/durability.js'
 
 const text = texts['to-trieste']
 
@@ -60,16 +61,15 @@ const raids = { first: 28, every: 36 }
 const noBreakdown = { drive: 0, gun: 0 }
 /**
  * The enemies on the ground, in the order they first come: how hard a vehicle drives on, as its share of full
- * throttle, and the enemy tanks' reload, slower than the player's. Almost any shell destroys any of them: an enemy
- * tank's health is this one's share of its model's.
+ * throttle, and the enemy tanks' reload, slower than the player's. Each is as tough as its kind of `durability`.
  */
-const enemy = { health: 10, tankReload: 4.5, cruise: .372 }
+const enemy = { tankReload: 4.5, cruise: .372 }
 /** The model of each enemy tank. */
 const tankModels = { german: 'tiger-i', somua: 'somua-s35' }
 /** A Do Trsta fighter's gun: short bursts of light, fast rounds. */
-const fighterGun = { reload: .16, speed: 40.04, damage: 2, burst: 3, pause: 5 }
-/** How far from a bomb's impact the tank takes its damage, beyond its body, in metres, and the damage. */
-const bomb = { radius: 1.76, damage: 12 }
+const fighterGun = { reload: .16, speed: 40.04, damage: hits.machineGun.damage, burst: 3, pause: 5 }
+/** How far from a bomb's impact the tank takes its damage, beyond its body, in metres, and the damage of a bomb. */
+const bomb = { radius: 1.76, damage: hits.bomb.damage }
 
 export default class ToTriesteScene extends Scene2D {
   constructor() {
@@ -182,7 +182,7 @@ export default class ToTriesteScene extends Scene2D {
 
   /** An enemy on the ground at `x` metres, driving at the tank or standing, and firing at it if it is armed. */
   groundEnemy(kind, x) {
-    const place = { x, yaw: Math.PI, health: enemy.health }
+    const place = { x, yaw: Math.PI }
     const armed = { ...place, clock: this.session.clock, targets: [this.player] }
     let body, view
     if (kind in roadVehicleKinds) {
@@ -200,7 +200,7 @@ export default class ToTriesteScene extends Scene2D {
       const tankKind = kind === 'germanTank' ? 'german' : 'somua'
       const performance = modelPerformance[tankModels[tankKind]]
       body = new Tank({ ...armed, kind: tankKinds[tankKind], cruise: enemy.cruise, reloadTime: enemy.tankReload,
-        breakdown: noBreakdown, rearAim: false, performance, health: enemy.health * performance.health / tank.health })
+        breakdown: noBreakdown, rearAim: false, performance })
       view = new TankSprite(body, { ...this.views, z: layers.unit, shellLayer: layers.projectile, facing: -1,
         ...tankKind === 'german'
           ? { art: germanTank.art, barrel: germanTank.barrel } : { art: somuaTank.art, barrel: somuaTank.barrel } })
@@ -218,7 +218,7 @@ export default class ToTriesteScene extends Scene2D {
   /** A plane of the air raid comes in from the right over the road, at its height. */
   plane(kind) {
     const altitude = spacing.planeHeight
-    const options = { y: altitude, yaw: Math.PI, health: enemy.health, clock: this.session.clock, canFire: () => this.running }
+    const options = { y: altitude, yaw: Math.PI, clock: this.session.clock, canFire: () => this.running }
     const onImpact = point => this.bombBlast(point)
     const own = { diveBomber: { onImpact }, bomber: { y: altitude * 1.4, onImpact },
       fighter: { targets: [this.player], gun: fighterGun, view: this.screenView } }

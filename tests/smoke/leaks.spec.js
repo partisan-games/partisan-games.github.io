@@ -35,8 +35,8 @@ function countLeftovers() {
     return context
   }
 
-  // textures, buffers and shader programs that a game created on the graphics card and never deleted
-  const gpuObjects = { Texture: 0, Buffer: 0, Program: 0 }
+  // textures and buffers that a game created on the graphics card and never deleted
+  const gpuObjects = { Texture: 0, Buffer: 0 }
   for (const Context of [WebGLRenderingContext, WebGL2RenderingContext])
     for (const kind of Object.keys(gpuObjects)) {
       const create = Context.prototype[`create${kind}`]
@@ -75,8 +75,9 @@ test(`${switches} game switches leave no listeners, WebGL contexts, graphics car
       location.hash = name
     }, game)
     await waitForScene(page)
-    // in a 2D game right after a 3D one, the 3D game's objects on the graphics card must be gone;
-    // the shared renderer keeps the shaders it compiled in earlier rounds
+    // in a 2D game right after a 3D one, the 3D game's textures and buffers on the graphics card must be gone; the
+    // shared renderer keeps its shaders, and compiles one for a kept model's material only once it comes into view, as
+    // a guard of Crveni krst that wanders in front of the camera in one round and not in another, so they are not counted
     if (i === gpuFirst) gpuInEarlierRound = await page.evaluate(() => window.gpuObjects())
     if (i === gpuLast) expect(await page.evaluate(() => window.gpuObjects())).toEqual(gpuInEarlierRound)
     if (i === 2) afterSecond = await page.evaluate(() => window.leftovers())

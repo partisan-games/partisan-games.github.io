@@ -23,7 +23,7 @@ const folders = {
     'CrossingVehicle.js'],
   // a bomber's guns are seen in the story of the fighter they fire at
   'core/gameplay/bodies/aircraft': ['wreck.js', 'GunTurrets.js'],
-  'core/gameplay/bodies/artillery': ['ArtilleryPiece.js'],
+  'core/gameplay/bodies/artillery': ['ArtilleryPiece.js', 'CrewHealth.js'],
   // the Bunker game's machine gunner lies in the window of the house bunker, whose story shows him (owner's decision)
   'core/gameplay/bodies/soldiers': ['MachineGunner.js'],
   'core/gameplay/bodies/vehicles': ['CannonVehicle.js'],

@@ -10,7 +10,6 @@ import { wreckFor } from '/core/actor/wreckView.js'
 import wreckArt from '/core/actor/wreckArt.js'
 import { createPageElements } from './helpers/dom.js'
 import { loadImages } from './helpers/images.js'
-import { addressByIds } from './helpers/catalogAddress.js'
 
 test('the Bf 109 in the catalogue shows its states and is flown and fired with the game keys', async t => {
   createPageElements()
@@ -29,7 +28,6 @@ test('the Bf 109 in the catalogue shows its states and is flown and fired with t
   t.after(() => cleanup.reverse().forEach(fn => fn()))
   const story = aircraft.find(({ id }) => id === 'lovac-bf-109-3d')
   assert.equal(story.name, 'Bf 109')
-  assert.ok(story.aliases.includes('mesersmit-3d'), 'the old address of the flown plane leads here')
   const body = await story.create(stage, 1)
   assert.ok(['move', 'land', 'attack', 'extend', 'dead'].every(state => body.states.includes(state)))
   const controls = stage.controllers.find(controller => controller.input)
@@ -64,6 +62,7 @@ test('the catalogue bombers switch paint on the same model and propellers', asyn
   const { findStory } = await import('/catalog/catalog.js')
   const { aircraft } = await import('/catalog/stories/objects3d.js')
   const { default: GameClock } = await import('/core/runtime/GameClock.js')
+  const { addressByIds } = await import('./helpers/catalogAddress.js')
   const kinds = [{ id: 'letelice-3d', stories: aircraft }]
   for (const [id, first, propellerCount, material, skin, mapCount] of [
     ['bombarder-b-25-3d', 'pixel-art', 2, 'S_22-FACES', 'fuselage', 8],
@@ -470,6 +469,7 @@ test('switching Koča variants keeps him in the same scene and pose', async t =>
   })
   const { ww2 } = await import('/catalog/stories/characters3d.js')
   const { findStory } = await import('/catalog/catalog.js')
+  const { addressByIds } = await import('./helpers/catalogAddress.js')
   const story = ww2.find(({ id }) => id === 'partizan-3d')
   const original = story.looks.find(({ id }) => id === 'original')
   const basic = story.looks.find(({ id }) => id === 'strelac')

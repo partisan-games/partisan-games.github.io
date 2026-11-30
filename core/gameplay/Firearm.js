@@ -1,6 +1,10 @@
 import { weaponStatistics } from './weaponStatistics.js'
+import { hits } from './durability.js'
 
 const automaticTypes = ['Automat', 'Puškomitraljez', 'Univerzalni mitraljez']
+/** The kind of hit of each type of gun in `hits`. */
+const hitOfType = { Pištolj: hits.pistol, Automat: hits.submachineGun, Puška: hits.rifle, Puškomitraljez: hits.machineGun,
+  'Univerzalni mitraljez': hits.machineGun }
 /** Seconds to fill a gun again, which no source gives; the same for every gun until one does. */
 const reloadSeconds = 3
 
@@ -8,8 +12,8 @@ const reloadSeconds = 3
  * A gun of `weaponStatistics` by its `key`, from its real values: an automatic fires while its trigger is held at its
  * cyclic rate, any other gun once a pull at its practical rate; it holds its `magazine` of rounds, then takes `reload`
  * seconds to fill, and reaches its effective range in metres, or the `assumedRange` its record gives in place of an unknown one, times the game's `scale`, or
- * `reach` where neither is known, with its bullet's `speed` at the same scale; one that fires no rounds, as a flamethrower, is null. The damage
- * of a hit is the game's own.
+ * `reach` where neither is known, with its bullet's `speed` at the same scale; one that fires no rounds, as a flamethrower, is null. A
+ * hit deals the `damage` of its type of gun in `hits`, a bullet's, which armour stops.
  */
 export function firearmOf(key, { scale = 1, reach } = {}) {
   const { type, rounds, rate, practicalRate, range, assumedRange, velocity } = weaponStatistics[key]
@@ -18,7 +22,7 @@ export function firearmOf(key, { scale = 1, reach } = {}) {
   const perMinute = automatic || !practicalRate ? rate && (rate[0] + rate[1]) / 2 : practicalRate
   if (!perMinute) return null
   return { automatic, repeat: 60 / perMinute, magazine: parseInt(rounds), reload: reloadSeconds,
-    reach: metres ? metres * scale : reach, speed: velocity * scale }
+    reach: metres ? metres * scale : reach, speed: velocity * scale, damage: hitOfType[type].damage }
 }
 
 /**

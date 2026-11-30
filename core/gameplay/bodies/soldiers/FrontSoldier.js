@@ -1,20 +1,30 @@
 import Body from '../Body.js'
 import { firearmOf } from '../../Firearm.js'
+import { hits, bulletDamage } from '../../durability.js'
 
 /**
- * A soldier seen from the front: the seconds he aims after he rises, the damage his burst does each second to a target
- * close by, the seconds between its shots, the seconds he takes to fall, his pace in metres a second and his hit box.
- * Crouching he is `crouch` metres tall, so a lower cover does not hide him. His burst hurts fully up to `falloff.near`
- * metres away and less beyond, down to `falloff.least` of it at `falloff.far` and farther.
+ * A soldier seen from the front: the seconds he aims after he rises, the seconds between his shots, the seconds he
+ * takes to fall, his pace in metres a second and his hit box. Crouching he is `crouch` metres tall, so a lower cover
+ * does not hide him. In battle most rounds miss: `hitShare` of his rounds hit, so each round deals that share of its
+ * damage, fully up to `falloff.near` metres away and less beyond, down to `falloff.least` of it at `falloff.far` and
+ * farther.
  */
-export const frontSoldier = { aimTime: 2.5, damage: 10, shotInterval: .18, fallTime: 1.2, speed: 2.5,
+export const frontSoldier = { aimTime: 2.5, shotInterval: .18, hitShare: .03, fallTime: 1.2, speed: 2.5,
   size: { length: .5, height: 1.8, width: .5 }, crouch: 1.05, falloff: { near: 20, far: 120, least: .25 } }
 
 /** A soldier in a trench, who rises from it to fire; who fires at him, and how, is up to the world. */
 export const trenchSoldier = { speed: 1.15, size: { length: 1.6, height: 1.8, width: 1 } }
 
-/** An occupier who walks across the street and fires at the viewer at once, without aiming first; one hit fells him. */
-export const occupier = { speed: 1.98, shotInterval: .5, health: 1, size: { length: .5, height: 1.8, width: .25 } }
+/** An occupier who walks across the street and fires at the viewer at once, without aiming first. */
+export const occupier = { speed: 1.98, shotInterval: .5, size: { length: .5, height: 1.8, width: .25 } }
+
+/** The player as the target of the soldiers who fire at the viewer: their rounds take his `health`. */
+export const viewerTarget = health => ({
+  get alive() {
+    return health.alive
+  },
+  takeHit: damage => health.damage(damage),
+})
 
 /** The share of a burst's harm that reaches a target `distance` metres away. */
 export const harmAt = (distance, { near, far, least } = frontSoldier.falloff) =>
@@ -62,15 +72,18 @@ const states = {
       soldier.burstIndex = 0
       soldier.shotsFired++
     },
-    update: (soldier, dt) => {
+    update: soldier => {
       const index = Math.floor((soldier.stateTime + 1e-9) / soldier.shotInterval)
-      soldier.shotsFired += index - soldier.burstIndex
+      const shots = index - soldier.burstIndex
+      soldier.shotsFired += shots
       soldier.burstIndex = index
       const { target } = soldier
       if (!target) return
       if (!target.alive) return soldier.setState('idle')
-      const distance = Math.hypot(target.x - soldier.x, target.y - soldier.y, target.z - soldier.z)
-      target.takeHit(frontSoldier.damage * harmAt(distance) * dt, soldier)
+      if (!shots) return
+      // the viewer of a scene, a target with no place, is close by
+      const distance = 'x' in target ? Math.hypot(target.x - soldier.x, target.y - soldier.y, target.z - soldier.z) : 0
+      target.takeHit(bulletDamage(target, soldier.damage) * frontSoldier.hitShare * harmAt(distance) * shots, soldier)
     },
   },
   dead: { enter: stop },
@@ -81,16 +94,17 @@ const states = {
  * each game sets him going and gives his numbers, as `trenchSoldier` and `occupier`. Set to `move` he walks the way he
  * faces; sent to a `goal` `{ x, z, cover }` he runs there, by the points `{ x, z }` of his route first, and, if `cover`
  * gives the height of a cover there in metres, ducks behind it, seen still if it is `overlooked`. Set to `aim` he rises
- * and aims for a while, so the other side can shoot him first, then fires a burst; told to fire at a `target`, any body
- * with `alive` and `takeHit`, his burst hurts it each second until told to cease fire or the target dies. Given the
- * `firearm` he is drawn with, a key of `weaponStatistics`, he fires as often as it does: a rifle once each few seconds,
- * not in bursts (owner, 2026-11-30). On uneven ground, `groundAt(x, z)` gives its height, and he keeps his feet on it.
+ * and aims for a while, so the other side can shoot him first, then fires; told to fire at a `target`, any body with
+ * `alive` and `takeHit`, each of his rounds hits it until told to cease fire or the target dies. Given the `firearm` he
+ * is drawn with, a key of `weaponStatistics`, he fires as often as it does, a rifle once each few seconds, not in
+ * bursts, and each round deals its damage (owner, 2026-11-30); with none he fires a rifle's rounds. On uneven ground, `groundAt(x, z)` gives its height, and he keeps his feet on it.
  */
 export default class FrontSoldier extends Body {
   constructor({ speed = frontSoldier.speed, size = frontSoldier.size, aimTime = frontSoldier.aimTime, firearm = null,
-    shotInterval = firearm ? firearmOf(firearm).repeat : frontSoldier.shotInterval, groundAt = null, ...rest } = {}) {
+    shotInterval = firearm ? firearmOf(firearm).repeat : frontSoldier.shotInterval,
+    damage = firearm ? firearmOf(firearm).damage : hits.rifle.damage, groundAt = null, ...rest } = {}) {
     super({ size, ...rest, states })
-    Object.assign(this, { speed, aimTime, shotInterval, groundAt })
+    Object.assign(this, { speed, aimTime, shotInterval, damage, groundAt })
     if (groundAt) this.y = groundAt(this.x, this.z) + size.height / 2
     this.goal = null
     /** The points he still runs by on his way to his goal. */

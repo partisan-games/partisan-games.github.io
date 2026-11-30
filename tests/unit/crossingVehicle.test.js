@@ -2,6 +2,7 @@ import { before, test } from 'node:test'
 import assert from 'node:assert/strict'
 import VehicleGun from '/core/gameplay/VehicleGun.js'
 import { createPageElements } from './helpers/dom.js'
+import { hits } from '/core/gameplay/durability.js'
 
 let CrossingVehicle
 before(async() => {
@@ -36,10 +37,13 @@ test('a gun with nothing to hit keeps its shell and fires as soon as it has, at 
   assert.equal(gun.update(5, true), false, 'out of shells')
 })
 
-test('blasts on a crossing vehicle take its armour, and a wreck stops where it is', () => {
-  const vehicle = new CrossingVehicle({ x: 0, feet: 50, pixelsPerMeter: 10, direction: -1, camera, speed: 4, length: 2, armor: 1 })
+test('blasts on a crossing vehicle take its health, a bundle of grenades more than one, and a wreck stops where it is', () => {
+  const vehicle = new CrossingVehicle({ x: 0, feet: 50, pixelsPerMeter: 10, direction: -1, camera, speed: 4, length: 2,
+    durability: 'armoredCar' })
   vehicle.contains = () => true
   assert.equal(vehicle.blast(0, 0), true)
+  assert.equal(vehicle.destroyed, false, 'one grenade does not wreck an armoured car')
+  assert.equal(vehicle.blast(0, 0, hits.grenadeBundle.damage), true)
   assert.equal(vehicle.destroyed, true)
   assert.equal(vehicle.blast(0, 0), false)
   const { x } = vehicle

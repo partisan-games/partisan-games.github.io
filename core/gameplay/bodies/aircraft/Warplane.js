@@ -2,20 +2,21 @@ import Body from '../Body.js'
 import Cooldown from '../../Cooldown.js'
 import ProjectilePool from '../projectiles/ProjectilePool.js'
 import Missile, { missile } from '../projectiles/Missile.js'
+import { toughness } from '../../durability.js'
 
 /**
  * Measured from the earlier warplane, which flew on into the screen while the world came at it: its `speed` in
- * metres a second, its cruising `height`, its health and the seconds between missiles. Steered, it takes up its new
+ * metres a second, its cruising `height` and the seconds between missiles. Steered, it takes up its new
  * speed across or up by `steering`, and down to none by `braking`, each a second; it banks as it moves across, up to
  * `maxRoll`, by `banking` a second. Landing, it sinks at `sink` of its speed and brakes `brake` metres a second each
  * second on the ground; shot down, it rolls over by `crashRoll` a second. Missiles fly at `missileSpeed`, diving at
  * `missileDive` below level.
  */
-export const warplane = { speed: 40, height: 60, health: 500, reload: .5, steering: 12, braking: 18, banking: 6,
+export const warplane = { speed: 40, height: 60, reload: .5, steering: 12, braking: 18, banking: 6,
   maxRoll: Math.PI / 6, sink: .5, brake: 3, crashRoll: .375, missileSpeed: 60, missileDive: Math.atan2(50, 75) }
 
-/** A model as the plain warplane: its speed, firepower and rate of missiles as shares, and its health. */
-const plainPerformance = { speed: 1, health: warplane.health, firepower: 1, bombRate: 1 }
+/** A model as the plain warplane, a bomber: its speed, firepower and rate of missiles as shares, and its toughness. */
+const plainPerformance = { speed: 1, ...toughness('bomber'), firepower: 1, bombRate: 1 }
 
 /** It flies, comes down to land, or is shot down. */
 const states = {
@@ -35,7 +36,7 @@ export default class Warplane extends Body {
   constructor({ clock, limit = 50, height = warplane.height, groundAt = () => 0, targets = [],
     size = { length: 6, height: 2, width: 6 }, launchHeight = -size.height * .33, performance = {}, ...rest } = {}) {
     const model = { ...plainPerformance, ...performance }
-    super({ size, health: model.health, y: height, yaw: Math.PI / 2, ...rest, states })
+    super({ size, health: model.health, bulletShare: model.bulletShare, y: height, yaw: Math.PI / 2, ...rest, states })
     Object.assign(this, { limit, targets, groundAt, launchHeight, performance: model, speed: warplane.speed * model.speed })
     this.heights = { min: height / 2, max: height * 2 }
     this.velocity = { x: 0, y: 0 }

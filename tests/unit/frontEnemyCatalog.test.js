@@ -1,12 +1,12 @@
 import { before, test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createPageElements } from './helpers/dom.js'
-import { addressByIds } from './helpers/catalogAddress.js'
 
-let stories
+let stories, addressByIds
 before(async() => {
   createPageElements()
   ;({ soldiers: stories } = await import('/catalog/stories/otpisani.js'))
+  ;({ addressByIds } = await import('./helpers/catalogAddress.js'))
 })
 
 test('enemy roles remain individually selectable while each role owns its view choices', async() => {

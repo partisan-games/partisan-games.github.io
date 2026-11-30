@@ -12,13 +12,13 @@ import Health from '/core/gameplay/Health.js'
 import { healthBar } from '/ui/components.js'
 import { baseControls } from '/ui/Controls.js'
 import { BigSmoke, Fire } from '/core3d/Particles.js'
-import { buildKraljevo, kraljevo, lines, defence, shotCover, models as kraljevoModels } from './kraljevo.js'
+import { buildKraljevo, kraljevo, lines, shotCover, townTaken, models as kraljevoModels } from './kraljevo.js'
 import { buildValley, buildValleyFloor, groundHeight, models as valleyModels } from './valley.js'
-import { description as germanMachineGunner, models as germanMachineGunnerModels } from '/core3d/actor/derived/ww2/GermanMachineGunnerMG34.js'
-import { description as ssSoldier, models as ssSoldierModels } from '/core3d/actor/derived/ww2/SSSoldier.js'
-import { description as naziOfficer, models as naziOfficerModels } from '/core3d/actor/derived/ww2/NaziOfficer.js'
-import { description as germanSoldier, grenadier as germanGrenadier, grenadierModel, models as germanSoldierModels }
-  from '/core3d/actor/derived/ww2/GermanSoldier.js'
+import { description as germanMachineGunnerFull } from '/core3d/actor/derived/ww2/GermanMachineGunnerMG34.js'
+import { description as ssSoldierFull } from '/core3d/actor/derived/ww2/SSSoldier.js'
+import { description as naziOfficerFull } from '/core3d/actor/derived/ww2/NaziOfficer.js'
+import { grenadier as germanGrenadier } from '/core3d/actor/derived/ww2/GermanSoldier.js'
+import withClips, { fighterClips, modelsOf } from '/core3d/actor/characters/withClips.js'
 import GrenadeHand from '/core/gameplay/bodies/characters/GrenadeHand.js'
 import Grenadier from '/core/gameplay/controllers/Grenadier.js'
 import GrenadeModel, { grenadeModels } from '/core3d/actor/GrenadeModel.js'
@@ -27,15 +27,21 @@ import { requestModels } from '/core3d/assets/models.js'
 import makeCharacter from '/core3d/actor/characters/makeCharacter.js'
 import meshTarget from '/core3d/actor/characters/meshTarget.js'
 import Assault, { Squad } from '/core/gameplay/controllers/Assault.js'
-import { description as partisan, models as partisanModels } from '/core3d/actor/derived/ww2/Partisan.js'
-import { description as partisanLowpoly, models as partisanLowpolyModels } from '/core3d/actor/derived/ww2/PartisanLowpoly.js'
-import { description as resistanceFighter, models as resistanceFighterModels } from '/core3d/actor/derived/ww2/ResistanceFighter.js'
-import { description as chetnik, models as chetnikModels } from '/core3d/actor/derived/ww2/Chetnik.js'
-import { description as chetnikSubara, models as chetnikSubaraModels } from '/core3d/actor/derived/ww2/ChetnikSubara.js'
-import { computerDamage } from '/core/gameplay/damage.js'
+import { description as partisanFull } from '/core3d/actor/derived/ww2/Partisan.js'
+import { description as partisanLowpolyFull } from '/core3d/actor/derived/ww2/PartisanLowpoly.js'
+import { description as resistanceFighterFull } from '/core3d/actor/derived/ww2/ResistanceFighter.js'
+import { description as chetnikFull } from '/core3d/actor/derived/ww2/Chetnik.js'
+import { description as chetnikSubaraFull } from '/core3d/actor/derived/ww2/ChetnikSubara.js'
+import { durability } from '/core/gameplay/durability.js'
 import { texts } from '/scenes/texts.js'
 
 const text = texts['3d-tank']
+
+// each man only fights where he stands or moves up; the German riflemen share one model, whose grenadiers also throw
+const [partisan, partisanLowpoly, resistanceFighter, chetnik, chetnikSubara, germanMachineGunner, ssSoldier, naziOfficer] =
+  [partisanFull, partisanLowpolyFull, resistanceFighterFull, chetnikFull, chetnikSubaraFull, germanMachineGunnerFull, ssSoldierFull,
+    naziOfficerFull].map(description => withClips(description, fighterClips))
+const germanRifleman = withClips(germanGrenadier, [...fighterClips, 'throw'])
 
 /** The insurgents behind their parapet as the attack begins, either side of the tank. */
 const formation = [
@@ -51,8 +57,10 @@ const formation = [
   { description: chetnikSubara, x: -10.5, z: -40 },
 ]
 
-const defenders = { machineGun: germanMachineGunner, rifle: germanSoldier, grenadier: germanGrenadier, officer: naziOfficer,
+const defenders = { machineGun: germanMachineGunner, rifle: germanRifleman, grenadier: germanRifleman, officer: naziOfficer,
   ss: ssSoldier }
+/** Every man of the battle, to load. */
+const characters = [...Object.values(defenders), ...formation.map(({ description }) => description)]
 
 export default class Tank3DScene extends Scene3D {
   constructor() {
@@ -66,9 +74,7 @@ export default class Tank3DScene extends Scene3D {
   }
 
   async init() {
-    await requestModels([...tankModels, ...germanMachineGunnerModels, ...ssSoldierModels, ...naziOfficerModels, ...germanSoldierModels,
-      ...partisanModels, ...partisanLowpolyModels, ...resistanceFighterModels, ...chetnikModels, ...chetnikSubaraModels,
-      ...kraljevoModels, ...valleyModels, grenadierModel, grenadeModels.stick])
+    await requestModels([...tankModels, ...modelsOf(characters), ...kraljevoModels, ...valleyModels, grenadeModels.stick])
     hemLight({ intensity: Math.PI * 1.25, scene: this.scene })
 
     this.physics = new PhysicsWorld({ scene: this.scene })
@@ -100,7 +106,8 @@ export default class Tank3DScene extends Scene3D {
     // The soldiers' bullets do not harm the tank; the insurgents can fall.
     const tank = meshTarget(this.player.mesh, { facesPositiveZ: true })
     // the shells of the German guns do
-    this.armor = new Health({ maximum: kraljevo.armor.health })
+    // the Renault FT, a light tank
+    this.armor = new Health({ maximum: durability.lightTank.health })
     const armored = Object.assign(meshTarget(this.player.mesh, {
       facesPositiveZ: true, takeHit: damage => this.armor.damage(damage), alive: () => this.armor.alive,
     }), { mesh: this.player.mesh })
@@ -117,7 +124,7 @@ export default class Tank3DScene extends Scene3D {
     const attackers = formation.map(({ description, x, z }) => {
       // they run 6 m/s, as fast as a man can
       const { body, model } = makeCharacter(description,
-        { x, z, speed: 3, targets: this.enemies, damage: computerDamage, groundAt: groundHeight, obstacleAt })
+        { x, z, speed: 3, targets: this.enemies, groundAt: groundHeight, obstacleAt })
       this.add(body, model)
       return new Assault(body, { squad, enemies: this.enemies })
     })
@@ -130,7 +137,7 @@ export default class Tank3DScene extends Scene3D {
     lines.forEach((line, i) => {
       for (const { arm, kind = arm, ...post } of line) {
         const { body, model } = makeCharacter(defenders[kind],
-          { ...post, ...defence[arm], yaw: Math.PI / 2, targets: germanTargets, groundAt: groundHeight, obstacleAt })
+          { ...post, yaw: Math.PI / 2, targets: germanTargets, groundAt: groundHeight, obstacleAt })
         this.controllers.push(new Assault(body, { squad: holding, enemies: germanTargets }))
         if (kind === 'grenadier') this.arm(body, model, armored, obstacleAt)
         this.add(body, model)
@@ -164,7 +171,7 @@ export default class Tank3DScene extends Scene3D {
     const { grenade } = kraljevo
     const away = body => Math.hypot(body.x - point.x, body.z - point.z)
     if (away(tank) <= grenade.tank) tank.takeHit(grenade.damage)
-    for (const man of [...this.enemies, ...this.comrades]) if (man.alive && away(man) <= grenade.men) man.takeHit(1e6)
+    for (const man of [...this.enemies, ...this.comrades]) if (man.alive && away(man) <= grenade.men) man.takeHit(grenade.damage)
   }
 
   update(dt, t) {
@@ -182,11 +189,10 @@ export default class Tank3DScene extends Scene3D {
     // a soldier the tank drives over dies
     const { x, z } = this.player.mesh.position
     this.enemies.forEach(enemy => {
-      if (Math.hypot(enemy.x - x, enemy.z - z) < 1.5) enemy.takeHit(100)
+      if (Math.hypot(enemy.x - x, enemy.z - z) < 1.5) enemy.takeHit(enemy.health.current)
     })
 
-    // the town centre is the square; without the men who go with it, the tank cannot take the town
-    if (Math.hypot(x, z - kraljevo.square.z) < kraljevo.square.radius) this.victory(text.victory)
+    if (townTaken({ x, z }, this.comrades)) this.victory(text.victory)
     if (this.comrades.every(comrade => comrade.dead)) this.defeat(text.comradesFallen)
     if (!this.armor.alive) this.defeat(text.tankDestroyed)
   }

@@ -3,20 +3,22 @@ import Cooldown from '../../Cooldown.js'
 import ProjectilePool from '../projectiles/ProjectilePool.js'
 import Bullet from '../projectiles/Bullet.js'
 import { hullEntry } from '../projectiles/hits.js'
+import { hits, toughness } from '../../durability.js'
 
 /** Its bullets' speed in metres a second. */
 export const attackPlane = { bulletSpeed: 35 }
 
 /**
- * Each kind seen from above: real reference dimensions, how many hits bring it
- * down, its speed in metres a second, and its guns: seconds between shots, the angles of one shot, and where across
+ * Each kind seen from above: real reference dimensions, its toughness of `durability`, the heavy one a dive bomber's
+ * and the queen (`boss`) a bomber's, the toughest, its
+ * speed in metres a second, and its guns: seconds between shots, the angles of one shot, and where across
  * its span they fire from in turn. The boss keeps its nose down wherever it flies.
  */
 export const attackPlaneKinds = {
-  fighter: { size: { length: 8.94, height: 2.6, width: 9.92 }, hits: 1, speed: 19, fire: { interval: 2.5, spread: [0] }, guns: [0] },
-  heavy: { size: { length: 12.65, height: 3.5, width: 16.25 }, hits: 5, speed: 11, fire: { interval: 2, spread: [-.25, 0, .25] },
+  fighter: { size: { length: 8.94, height: 2.6, width: 9.92 }, ...toughness('fighter'), speed: 19, fire: { interval: 2.5, spread: [0] }, guns: [0] },
+  heavy: { size: { length: 12.65, height: 3.5, width: 16.25 }, ...toughness('diveBomber'), speed: 11, fire: { interval: 2, spread: [-.25, 0, .25] },
     guns: [0] },
-  boss: { size: { length: 16.4, height: 4, width: 22.6 }, hits: 60, speed: 6, steady: true,
+  boss: { size: { length: 16.4, height: 4, width: 22.6 }, ...toughness('bomber'), speed: 6, steady: true,
     fire: { interval: 1.2, spread: [-.5, -.25, 0, .25, .5] }, guns: [0, -.35, .35] },
 }
 
@@ -36,13 +38,13 @@ const states = {
 }
 
 /**
- * An enemy plane seen from above whose guns turn every way. Its bullets hit the living ones of `targets` for `damage`
- * each; `clock` is the game clock, and it fires only while `canFire()`. Its health is its hits.
+ * An enemy plane seen from above whose guns turn every way. Its bullets hit the living ones of `targets` with the
+ * `damage` of a machine-gun round; `clock` is the game clock, and it fires only while `canFire()`.
  */
 export default class AttackPlane extends Body {
-  constructor({ kind = attackPlaneKinds.fighter, clock, targets = [], canFire = () => true, damage = 1, random = Math.random, view = null,
+  constructor({ kind = attackPlaneKinds.fighter, clock, targets = [], canFire = () => true, damage = hits.machineGun.damage, random = Math.random, view = null,
     distanceScale = 1, onBulletHit, ...rest } = {}) {
-    super({ size: kind.size, health: kind.hits, yaw: -Math.PI / 2, ...rest, states })
+    super({ size: kind.size, health: kind.health, bulletShare: kind.bulletShare, yaw: -Math.PI / 2, ...rest, states })
     Object.assign(this, { kind, targets, canFire, random, distanceScale })
     this.aim = null
     this.gunIndex = 0
@@ -62,7 +64,7 @@ export default class AttackPlane extends Body {
   }
 
   get burning() {
-    return this.dead || this.health.current <= this.kind.hits / 2
+    return this.dead || this.health.current <= this.health.maximum / 2
   }
 
   /** The guns turn every way, so it fires down at the shot. */

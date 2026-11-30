@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import FrontSoldier, { frontSoldier } from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
 import Body from '/core/gameplay/bodies/Body.js'
+import { hits } from '/core/gameplay/durability.js'
 
 const run = (body, seconds, dt = 1 / 30) => {
   for (let t = 0; t < seconds; t += dt) body.update(dt)
@@ -42,14 +43,16 @@ test('he runs by the points of his route before he goes into cover at his goal',
   assert.equal(soldier.inCover, true)
 })
 
-test('he aims before he fires, so the other side can shoot first, then hurts his target each second', () => {
+test('he aims before he fires, so the other side can shoot first, then each of his rounds hurts his target by its share of hits', () => {
   const soldier = new FrontSoldier(), target = new Body({ health: 100 })
   soldier.fireAt(target)
   run(soldier, frontSoldier.aimTime - .1)
   assert.equal(target.health.current, 100)
   run(soldier, 1.1)
   assert.equal(soldier.state, 'attack')
-  assert.ok(Math.abs(target.health.current - (100 - frontSoldier.damage)) < 1, `${target.health.current}`)
+  const shots = Math.floor(1 / frontSoldier.shotInterval + 1e-9)
+  const expected = 100 - shots * hits.rifle.damage * frontSoldier.hitShare
+  assert.ok(Math.abs(target.health.current - expected) < 1e-6, `${target.health.current}`)
   soldier.ceaseFire()
   assert.equal(soldier.state, 'idle')
 })

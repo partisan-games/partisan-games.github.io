@@ -1,5 +1,6 @@
 import Body from '../Body.js'
 import { damageAt } from '../../damage.js'
+import { bulletDamage } from '../../durability.js'
 import { earthGravity } from '../../gravity.js'
 import { rayBoxEntry } from '../../../collision/ray.js'
 
@@ -21,7 +22,7 @@ export const character = {
   crouch: { height: .7, speed: .45, pace: 3.5 },
 }
 
-/** The kinds of attack that deal a blow; another kind, as `special`, is only shown. */
+/** The kinds of attack that deal a blow; another kind, as `special` or `throw`, is only shown. */
 const blows = ['attack', 'attack2']
 
 const states = {
@@ -48,7 +49,7 @@ const states = {
  * A person, beast or monster on foot. `x, y, z` is the middle of its hit box, so its feet are half its height lower.
  * It walks, runs, turns and side-steps as it is steered, and looks up and down within `pitchRange`; it jumps, either
  * in one leap of `actions.jump` seconds or, flying, pushing itself up by `lift` for at most `maxLift` seconds. It swings
- * `attack`, `attack2` or `special` for their seconds in `actions` and, halfway through a blow, hits the nearest of the
+ * `attack`, `attack2`, `special` or `throw` for their seconds in `actions` and, halfway through a blow, hits the nearest of the
  * living `targets` straight ahead within its reach, unless something nearer stands in the way. A blow of one of the
  * `area.kinds`, as a spell, hits every one of them within `area.reach` around it instead, with `area.damage`. It does
  * not walk into its targets, unless one is not `solid`, as a ghost. A hit that does not kill hurts it for
@@ -69,7 +70,7 @@ const states = {
  */
 export default class Character extends Body {
   constructor({
-    speed = character.speed, run = character.run, reach = character.reach, damage = character.damage,
+    speed = character.speed, run = character.run, reach = character.reach, damage = null,
     jumping = 'leap', maxLift = .28, turnWhileAttack = true, strikeHeight = character.strikeHeight, strikeAhead = 0, area = {}, solid = true,
     guarded = false, walks = true, altitude = 0, levelFlight = false, lift = character.lift, aimable = false,
     pitchRange = { min: -Math.PI / 10, max: Math.PI / 8 }, actions = { attack: character.swing }, targets = [],
@@ -274,7 +275,18 @@ export default class Character extends Body {
     const length = Math.min(distance, this.reach)
     this.strike = { from, to: { x: from.x + direction.x * length, y: from.y + direction.y * length,
       z: from.z + direction.z * length }, target }
-    target?.takeHit(damageAt({ distance, reach: this.reach, range: this.damage, roll: this.roll }), this)
+    const damage = damageAt({ distance, reach: this.reach, range: this.blowDamage, roll: this.roll })
+    // a shot is a bullet, which armour stops
+    target?.takeHit(this.gun && blows.includes(swing.kind) ? bulletDamage(target, damage) : damage, this)
+  }
+
+  /**
+   * The damage of its blow, a range: the one its game gives it, or else its gun's, a round's through armour, or else
+   * a blow of its own.
+   */
+  get blowDamage() {
+    if (this.damage) return this.damage
+    return this.gun ? [this.gun.damage, this.gun.damage] : character.damage
   }
 
   /**

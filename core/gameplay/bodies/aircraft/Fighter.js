@@ -1,4 +1,5 @@
 import Body from '../Body.js'
+import { durability, hits } from '../../durability.js'
 import Cooldown from '../../Cooldown.js'
 import ProjectilePool from '../projectiles/ProjectilePool.js'
 import Bullet from '../projectiles/Bullet.js'
@@ -12,8 +13,8 @@ import { fall } from './wreck.js'
  * of rounds. Measured from the earlier pixel fighter at 30.8 px a metre.
  */
 export const fighter = {
-  speed: 14.61, climb: 5.84, reach: 22.71, cone: .25, health: 40,
-  gun: { reload: .15, speed: 32.5, damage: 5, burst: Infinity, pause: 0 },
+  speed: 14.61, climb: 5.84, reach: 22.71, cone: .25, health: durability.fighter.health,
+  gun: { reload: .15, speed: 32.5, damage: hits.machineGun.damage, burst: Infinity, pause: 0 },
 }
 
 /**

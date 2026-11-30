@@ -71,9 +71,12 @@ Gašenje posle greške (2026-11-24): [regresione provere](../tests/unit/cleanup.
 - Pozu 3D lika meriti onako kako je igra crta: posle `update` modela (oružje se u šake namešta posle miksera) i `mesh.updateMatrixWorld(true)`; `Box3` i `getVertexPosition` inače čitaju zastarele kosti i oružje u početnoj pozi (Drvar, 2026-11-29: lažan nalaz da puške ulaze u zemlju).
 - Kad test isprazni scenu, i projektili koji su već u letu moraju da nestanu, inače pogode ono što test posle postavi (Do Trsta, 2026-11-25: meci pratnje ubijali su novi bunker).
 - Tvrdnja ne poredi ceo prikaz, telo ili sliku (`assert.equal(view.flash, undefined)`), nego istinitost ili broj: pri padu Node ispisuje ceo objekat sa slikama, test traje minutima i pada sa `Array buffer allocation failed` umesto sa porukom (2026-11-29, `reinforcementArt`).
+- Pomoćni modul testa ne uvozi statički module kataloga ili scene: oni pri učitavanju traže platno sa stranice, pa ceo fajl padne pre `createPageElements()`. Takav pomoćnik test uvozi sa `await import` posle njega (`helpers/catalogAddress.js`, 2026-11-30).
 - Na deo koji objekat sam učitava preko `import()` čekati dok ne postoji; `await import` istog modula u testu i jedan `await` ne garantuju redosled, jer testno okruženje razrešava module van glavne niti (Ustanak, 2026-11-25).
 
 ## Smoke test (`tests/smoke/`)
+
+- Broj šejdera na grafičkoj kartici nije mera curenja: deljeni renderer ih čuva, a za materijal modela iz keša prevodi ga tek kad model prvi put uđe u kadar, pa broj zavisi od slučaja (Crveni krst, 2026-11-30: stražar sa puškom ponekad uđe u kadar tek u trećem krugu). Curenje pokazuju teksture i baferi.
 
 Aktuelne provere uključuju [curenje pri smeni igara](../tests/smoke/leaks.spec.js), [pripremljeni art](../tests/smoke/prepared-art.spec.js) i [krv pri padu bombaša](../tests/smoke/grenadier-blood.spec.js). To nije automatski prolaz kroz svaku partiju ili potvrda svake touch komande. Nedostajuće teksture modela koje su poznato ograničenje vodi [known-issues](../tests/smoke/known-issues.js).
 

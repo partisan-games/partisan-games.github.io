@@ -2,6 +2,7 @@ import { test, before } from 'node:test'
 import assert from 'node:assert/strict'
 import { createPageElements } from './helpers/dom.js'
 import { loadImages } from './helpers/images.js'
+import { durability } from '/core/gameplay/durability.js'
 
 let Vis, rules, fall, boss, paths, formationMembers, settings, levels, canvas2d
 
@@ -204,11 +205,11 @@ test('a formation shot down to the last plane drops one power-up where that plan
 test('each plane shot down scores its points once, and none after the result', t => {
   const { scene, waves, play } = createScene(t, [{ at: 0, formation: 'pair', path: 'straight', x: .5 }])
   play(1)
-  waves.enemies[0].body.takeHit(1)
+  waves.enemies[0].body.takeHit(waves.enemies[0].body.health.current)
   play(.1)
   assert.equal(scene.score, settings.enemies.fighter.points)
   scene.defeat()
-  waves.enemies[1].body.takeHit(1)
+  waves.enemies[1].body.takeHit(waves.enemies[1].body.health.current)
   play(.1)
   assert.equal(scene.score, settings.enemies.fighter.points)
 })
@@ -276,7 +277,7 @@ test('the boss is the end of the last stage: the victory comes only after it is 
   scene.stage = 2
   play(10)
   assert.equal(scene.ui.outro, '', 'no victory while the boss flies')
-  waves.boss.body.takeHit(settings.enemies.boss.hits)
+  waves.boss.body.takeHit(waves.boss.body.health.maximum)
   play(fall.seconds + 1)
   assert.equal(scene.ui.outro, '', 'not before the plane has landed')
   await land(scene, play)
@@ -358,7 +359,7 @@ test('the chosen plane takes its own energy and bombs', t => {
   const { scene } = createScene(t, [])
   // its picture loads later; the plane is equipped at once
   scene.prepare('breguet')
-  assert.equal(scene.player.health.maximum, 12)
+  assert.equal(scene.player.health.maximum, durability.lightPlane.health)
   assert.equal(scene.player.bombs, 5)
 })
 

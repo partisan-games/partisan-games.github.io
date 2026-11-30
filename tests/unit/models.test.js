@@ -62,13 +62,16 @@ test('every game entry point waits for its model modules, including scene parts 
   // The actual scene tests construct those parts after init, so a missing model still fails at runtime.
   for (const file of sceneFiles.filter(path => basename(path) === 'Main.js')) {
     const text = readFileSync(file, 'utf8')
+    // what its preloads list; a character of a module may come in through `modelsOf` its trimmed description
+    const requested = [...text.matchAll(/requestModels\(\[([\s\S]*?)\]\s*[,)]/g)].map(([, list]) => list).join(' ')
     for (const [, clause, imported] of text.matchAll(/^import (.+?) from '([^']+)'/gm)) {
       if (!imported.startsWith('/') && !imported.startsWith('.')) continue
       const path = imported.startsWith('/') ? imported
         : '/' + relative(root, resolve(dirname(file), imported)).replaceAll('\\', '/')
       if (!describes.has(path)) continue
       const alias = clause.match(/models as (\w+)/)?.[1]
-      const awaited = alias && new RegExp(`requestModels\\([^)]*\\b${alias}\\b`).test(text)
+      const awaited = alias ? new RegExp(`\\b${alias}\\b`).test(requested)
+        : /\bdescription\b|\bgrenadier\b/.test(clause) && /\bmodelsOf\(/.test(requested)
       if (!awaited) problems.push(`${relative(root, file)} uses ${path} without requestModels`)
     }
     for (const [, path] of text.matchAll(/await import\(['`](\/core3d\/[^'`$]+(?:\$\{\w+\})?[^'`]*)['`]\)/g))

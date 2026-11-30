@@ -1,14 +1,16 @@
 import * as THREE from 'three'
 import Cooldown from '/core/gameplay/Cooldown.js'
 import Health from '/core/gameplay/Health.js'
+import { durability, hits } from '/core/gameplay/durability.js'
 
 /**
  * A German field gun: it fires at its target nearer than `reach` metres, every `interval` seconds and first after
  * `firstShot`; its shell lands within `spread` of a metre in each of the distance away, so it misses more often far off,
- * and hits the target within `hitRadius` metres of its middle for `damage`. Its barrel is `height` metres up; a shell of
- * the tank's gun takes its `health` (owner, 2026-11-28: the guns of Kraljevo fire at the tank).
+ * and hits the target within `hitRadius` metres of its middle for the `damage` of its 37 mm shell. Its barrel is `height`
+ * metres up; it has the `health` of a gun (owner, 2026-11-28: the guns of Kraljevo fire at the tank).
  */
-export const enemyGun = { reach: 80, interval: 6, firstShot: 3, spread: .03, hitRadius: 1.6, damage: 100, health: 100, height: 1.2 }
+export const enemyGun = { reach: 80, interval: 6, firstShot: 3, spread: .03, hitRadius: 1.6, damage: hits.shell37.damage,
+  health: durability.gun.health, height: 1.2 }
 
 const from = new THREE.Vector3(), way = new THREE.Vector3()
 

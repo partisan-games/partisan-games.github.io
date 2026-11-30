@@ -7,10 +7,11 @@ import { fpsControls } from '/ui/Controls.js'
 import { createAirport } from '/core3d/city.js'
 import { loadModel } from '/core3d/loaders.js'
 import { description as tank, models as tankModels } from '/core3d/actor/derived/Tank.js'
-import { description as germanMachineGunner, models as germanMachineGunnerModels } from '/core3d/actor/derived/ww2/GermanMachineGunner.js'
-import { description as ssSoldier, models as ssSoldierModels } from '/core3d/actor/derived/ww2/SSSoldier.js'
-import { description as naziOfficer, models as naziOfficerModels } from '/core3d/actor/derived/ww2/NaziOfficer.js'
-import { description as germanSoldier, models as germanSoldierModels } from '/core3d/actor/derived/ww2/GermanSoldier.js'
+import { description as germanMachineGunner } from '/core3d/actor/derived/ww2/GermanMachineGunner.js'
+import { description as ssSoldier } from '/core3d/actor/derived/ww2/SSSoldier.js'
+import { description as naziOfficer } from '/core3d/actor/derived/ww2/NaziOfficer.js'
+import { description as germanSoldier } from '/core3d/actor/derived/ww2/GermanSoldier.js'
+import withClips, { guardClips, modelsOf } from '/core3d/actor/characters/withClips.js'
 import { requestModels, loadedModel } from '/core3d/assets/models.js'
 import { createPlayerBox } from '/core3d/geometry/index.js'
 import Character from '/core/gameplay/bodies/characters/Character.js'
@@ -19,7 +20,6 @@ import Tower, { airfieldTower } from '/core/gameplay/bodies/buildings/Tower.js'
 import CharacterKeys from '/core/gameplay/controllers/CharacterKeys.js'
 import CharacterAI from '/core/gameplay/controllers/CharacterAI.js'
 import { firearmOf } from '/core/gameplay/Firearm.js'
-import { computerDamage } from '/core/gameplay/damage.js'
 import Input from '/core/io/Input.js'
 import { inputLayouts } from '/core/io/inputLayouts.js'
 import CharacterModel, { modelSize } from '/core3d/actor/characters/CharacterModel.js'
@@ -32,6 +32,7 @@ import BuildingModel from '/core3d/actor/buildings/BuildingModel.js'
 import { towerModel, parkedBombers } from '/core3d/actor/buildings/buildingModels.js'
 import airfieldMarkings from './airfieldMarkings.js'
 import { texts } from '/scenes/texts.js'
+import { toughness } from '/core/gameplay/durability.js'
 
 const text = texts['fps-airport']
 
@@ -52,6 +53,9 @@ async function airfieldValley() {
   return ground
 }
 
+/** The guards of the airfield, who only patrol and fire. */
+const guards = [germanMachineGunner, ssSoldier, naziOfficer, germanSoldier].map(description => withClips(description, guardClips))
+
 export default class FpsAirportScene extends Scene3D {
   constructor() {
     super({
@@ -66,7 +70,7 @@ export default class FpsAirportScene extends Scene3D {
 
   async init() {
     const bomberModels = Object.values(parkedBombers).map(({ model }) => model)
-    await requestModels([...bomberModels, towerModel, ...tankModels, ...germanMachineGunnerModels, ...ssSoldierModels, ...naziOfficerModels, ...germanSoldierModels])
+    await requestModels([...bomberModels, towerModel, ...tankModels, ...modelsOf(guards)])
     this.scene.fog = new Fog(0xc5d1d0, 145, 540)
     const ground = await airfieldValley()
     const floor = createFloor({ size: mapSize, file: 'terrain/asphalt.jpg' })
@@ -85,10 +89,12 @@ export default class FpsAirportScene extends Scene3D {
     this.audioPlayer = () => playerModel
     this.add(this.player, playerModel, new FirstPersonView(this.player, { camera: this.camera }))
 
+    // each as tough as its kind of plane: the Do 17 and the He 111 bombers, the Ju 87 a dive bomber
+    const toughnessOf = { dornier: 'bomber', stuka: 'diveBomber', heinkel: 'bomber' }
     const park = (kind, x, z) => {
       const { model, origin } = parkedBombers[kind]
       const mesh = loadedModel(model), size = modelSize(mesh)
-      const body = new Building({ kind: 'aircraft', size, x, z, y: size.height / 2 })
+      const body = new Building({ kind: 'aircraft', ...toughness(toughnessOf[kind]), size, x, z, y: size.height / 2 })
       this.add(body, new BuildingModel(body, { mesh, origin, smokyChance: .5 }))
       this.enemies.push(body)
       return body
@@ -124,8 +130,8 @@ export default class FpsAirportScene extends Scene3D {
 
     for (let i = 0; i < 10; i++) {
       const { x, z } = coords.pop()
-      const { body, model } = makeCharacter(sample([germanMachineGunner, ssSoldier, naziOfficer, germanSoldier]),
-        { x, z, bounds, targets: [this.player], damage: computerDamage, ...world })
+      const { body, model } = makeCharacter(sample(guards),
+        { x, z, bounds, targets: [this.player], ...world })
       this.controllers.push(new CharacterAI(body, { target: this.player, way: 'wander', sees: world.sees }))
       this.add(body, model)
       this.enemies.push(body)

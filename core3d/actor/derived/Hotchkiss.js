@@ -1,5 +1,6 @@
 import hotchkissTracks from './HotchkissTracks.js'
 import tankCondition from './tankCondition.js'
+import { hits, toughness } from '/core/gameplay/durability.js'
 
 /**
  * The Hotchkiss H35, one of the two tanks the partisans took at Kraljevo in 1941, at its real size: the model is in
@@ -14,4 +15,4 @@ export const models = [meshModel]
 export const description = { model: meshModel, animDict: {}, partMotion: tankCondition(hotchkissTracks),
   deathPose: 'armor', attackSound: 'cannon-shot.mp3', attackProfile: 'cannon',
   flame: { kinds: ['attack'], fromBlow: true, muzzleNode: 'muzzle', duration: .12 },
-  body: { speed: 2, health: 1000, reach: 40, strikeHeight: .796, strikeAhead: 1.43, actions: { attack: .8 } } }
+  body: { speed: 2, ...toughness('lightTank'), damage: [hits.shell37.damage, hits.shell37.damage], reach: 40, strikeHeight: .796, strikeAhead: 1.43, actions: { attack: .8 } } }

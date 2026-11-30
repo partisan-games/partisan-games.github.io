@@ -7,7 +7,7 @@ import GameClock from '/core/runtime/GameClock.js'
 /** A machine-gun carrier of `kind` at x 50 facing left, a target ahead of it, on its own clock. */
 function rider(kind = gunCarrierKinds.motorcycle) {
   const clock = new GameClock()
-  const target = new Body({ x: 30, y: 1, size: { length: 7, height: 3, width: 3 }, states: { idle: {}, dead: {} } })
+  const target = new Body({ x: 30, y: 1, size: { length: 7, height: 3, width: 3 }, health: 1e4, states: { idle: {}, dead: {} } })
   const body = new GunCarrier({ kind, x: 50, y: 1, yaw: Math.PI, clock, targets: [target] })
   const live = seconds => {
     for (let i = 0; i < seconds * 60; i++) {

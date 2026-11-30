@@ -1,12 +1,13 @@
 import Cooldown from '../../Cooldown.js'
 import ProjectilePool from '../projectiles/ProjectilePool.js'
 import Bullet from '../projectiles/Bullet.js'
+import { hits } from '../../durability.js'
 
 /**
  * A bomber's machine guns: within `range` metres they fire a round every `interval` seconds, at `bulletSpeed` for
  * `life` seconds, each taking `damage` off what it hits; the crew swings them `traverse` radians a second.
  */
-export const gunTurrets = { range: 160, interval: .1, bulletSpeed: 220, life: 1.2, damage: { min: 8, max: 14 }, traverse: .9 }
+export const gunTurrets = { range: 160, interval: .1, bulletSpeed: 220, life: 1.2, damage: { min: hits.machineGun.damage, max: hits.machineGun.damage }, traverse: .9 }
 
 const unit = ({ x, y, z }) => {
   const length = Math.hypot(x, y, z)

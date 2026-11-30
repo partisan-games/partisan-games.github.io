@@ -1,5 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { hits } from '/core/gameplay/durability.js'
 import SideSoldier, { sideSoldiers } from '/core/gameplay/bodies/soldiers/SideSoldier.js'
 import Body from '/core/gameplay/bodies/Body.js'
 import GameClock from '/core/runtime/GameClock.js'
@@ -9,7 +10,7 @@ const rifle = sideSoldiers.rifleman.weapon
 /** A soldier facing left at x 50, with a plane-sized target, on his own clock, with no page. */
 function soldierAlone({ canFire = () => true, kind = sideSoldiers.rifleman } = {}) {
   const clock = new GameClock()
-  const target = new Body({ x: 40, y: 12, size: { length: 10, height: 4, width: 12 }, states: { idle: {}, dead: {} } })
+  const target = new Body({ x: 40, y: 12, size: { length: 10, height: 4, width: 12 }, health: 1e4, states: { idle: {}, dead: {} } })
   const soldier = new SideSoldier({ kind, x: 50, y: 1.28, yaw: Math.PI, clock, targets: [target], canFire, random: () => 0 })
   const live = seconds => {
     for (let i = 0; i < seconds * 30; i++) {
@@ -61,7 +62,7 @@ test('a soldier set to fire hits where he aims as often as he reloads; at ease, 
   // the last bullets of the burst reach the plane
   live(1)
   assert.equal(soldier.shotsFired, fired, 'not after the result')
-  assert.equal(target.health.current, 100 - fired * rifle.damage, 'each bullet takes a little of the plane')
+  assert.equal(target.health.current, 1e4 - fired * rifle.damage, 'each bullet takes the damage of his gun')
   running = true
   soldier.setState('dead')
   live(1)
@@ -69,10 +70,12 @@ test('a soldier set to fire hits where he aims as often as he reloads; at ease, 
   assert.equal(soldier.alive, false)
 })
 
-test('one bullet fells a soldier, and each kind lists the shots he fires', () => {
+test('two rifle bullets fell a soldier, and each kind lists the shots he fires', () => {
   for (const kind of [sideSoldiers.rifleman, sideSoldiers.courier]) {
     const { soldier } = soldierAlone({ kind })
-    soldier.takeHit(10)
+    soldier.takeHit(hits.rifle.damage)
+    assert.equal(soldier.alive, true)
+    soldier.takeHit(hits.rifle.damage)
     assert.equal(soldier.state, 'dead')
     for (const shot of Object.values(soldier.shots))
       assert.equal(soldierAlone({ kind }).soldier.aimAt({ x: 50 - shot.x, y: 1.28 + shot.y }), true)

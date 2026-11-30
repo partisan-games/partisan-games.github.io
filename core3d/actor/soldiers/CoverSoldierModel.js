@@ -6,11 +6,11 @@ import { billboard, showFrame } from '/core3d/assets/pixelArt.js'
 import spriteArt from '/core/actor/spriteArt.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import { audioPoint } from '/core/io/audio/audio3d.js'
-import { coverClips as animDict, meshModel, models } from '/core3d/actor/derived/ww2/GermanSoldier.js'
+import { coverClips as animDict, coverModel } from '/core3d/actor/derived/ww2/GermanSoldier.js'
 import { rifle as rifleModel } from '/core3d/actor/weaponModels.js'
 
-/** What to load: the one German rifleman of `GermanSoldier`, whose clips include his fight from cover. */
-export { models }
+/** What to load: the German rifleman of `GermanSoldier` with only the clips of his fight from cover. */
+export const models = [coverModel, rifleModel]
 
 /** The flash of a shot, drawn for the 2D games: one of its frames shows `flash.seconds` at the muzzle, `flash.size` metres across. */
 const flashArt = spriteArt['muzzle-flash']
@@ -33,7 +33,7 @@ export const far = { distance: 50, frames: 3 }
 export default class CoverSoldierModel {
   constructor(body, { flashPicture, front = { x: 0, z: 0 }, viewer = null }) {
     Object.assign(this, { body, front, viewer })
-    const mesh = loadedModel(meshModel)
+    const mesh = loadedModel(coverModel)
     this.model = clone(mesh)
     this.anim = new Animator({ mesh: this.model, animations: mesh.userData.animations, animDict, twoHandedWeapon: rifleModel })
     // the flash is its own object in the scene, at its own size, not scaled with the model's bones

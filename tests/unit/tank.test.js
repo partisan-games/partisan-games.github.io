@@ -4,11 +4,12 @@ import Tank, { tank as settings, tankKinds } from '/core/gameplay/bodies/vehicle
 import Body from '/core/gameplay/bodies/Body.js'
 import GameClock from '/core/runtime/GameClock.js'
 import { modelPerformance } from '/core/gameplay/modelPerformance.js'
+import { hits } from '/core/gameplay/durability.js'
 
 /** A tank body alone with a target on the ground, on its own clock, with no page. */
 function tankAlone({ yaw = 0, x = 40, targetX = 0 } = {}) {
   const clock = new GameClock()
-  const target = new Body({ x: targetX, size: { length: 7, height: 3, width: 3 }, states: { idle: {}, dead: {} } })
+  const target = new Body({ x: targetX, size: { length: 7, height: 3, width: 3 }, health: 1000, states: { idle: {}, dead: {} } })
   const tank = new Tank({ kind: tankKinds.partisan, x, yaw, clock, targets: [target], random: () => .5 })
   const live = (seconds, fps = 30) => {
     for (let i = 0; i < seconds * fps; i++) {
@@ -144,12 +145,12 @@ test('a shell that hits takes the target health after its burst, and a hit tank 
   tank.elevation = 0
   tank.shoot()
   live(1)
-  assert.equal(target.health.current, 100 - 15)
+  assert.equal(target.health.current, 1000 - hits.shell75.damage)
   const hit = tankAlone()
-  hit.tank.takeHit(85)
+  hit.tank.takeHit(hit.tank.health.maximum * .85)
   assert.ok(hit.tank.vx < 0, 'a hit pushes it back')
   assert.equal(hit.tank.burning, true)
-  hit.tank.takeHit(20)
+  hit.tank.takeHit(hit.tank.health.maximum * .2)
   assert.equal(hit.tank.state, 'dead')
   hit.tank.setState('idle')
   assert.equal(hit.tank.shoot(), false, 'a dead tank fires no more')

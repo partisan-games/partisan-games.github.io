@@ -5,6 +5,7 @@ import SBoat, { sBoat } from '/core/gameplay/bodies/boats/SBoat.js'
 import ShoreMachineGun, { nest } from '/core/gameplay/bodies/artillery/ShoreMachineGun.js'
 import Raider from '/core/gameplay/controllers/Raider.js'
 import GameClock from '/core/runtime/GameClock.js'
+import { durability } from '/core/gameplay/durability.js'
 
 const live = (clock, bodies, seconds, fps = 30) => {
   for (let i = 0; i < seconds * fps; i++) {
@@ -46,13 +47,13 @@ test('the boat fires from its bow along its heading as it reloads, and hits alon
   const [round] = body.bullets.projectiles
   assert.deepEqual([round.x, round.z], [body.muzzle.x, body.muzzle.z])
   live(clock, [body], 1)
-  assert.equal(enemy.health.current, sBoat.health - boat.damage)
+  assert.equal(enemy.health.current, durability.ship.health - boat.damage)
   enemy.yaw = Math.PI / 2
   enemy.z = body.z + enemy.size.length / 2 + 1
   body.reload.start(0)
   body.shoot()
   live(clock, [body], 1)
-  assert.equal(enemy.health.current, sBoat.health - boat.damage, 'it passes the end of the turned hull')
+  assert.equal(enemy.health.current, durability.ship.health - boat.damage, 'it passes the end of the turned hull')
 })
 
 test('the boat fires its few rockets a launcher reload apart, and three of them sink an S-boat', () => {
@@ -62,7 +63,7 @@ test('the boat fires its few rockets a launcher reload apart, and three of them 
   assert.equal(body.fireRocket(), true)
   assert.equal(body.fireRocket(), false, 'not before the launcher is ready')
   live(clock, [body], boat.rocketReload + .1)
-  assert.equal(enemy.health.current, sBoat.health - boat.rocketDamage)
+  assert.equal(enemy.health.current, durability.ship.health - boat.rocketDamage)
   for (let i = 1; i < boat.rockets; i++) {
     assert.equal(body.fireRocket(), true)
     live(clock, [body], boat.rocketReload + .1)
@@ -102,7 +103,7 @@ test('the S-boat guns follow their aim in any state but fire only in attack, wit
 test('a sinking S-boat holds fire, stays a surface for a while and then is gone', () => {
   const clock = new GameClock()
   const body = new SBoat({ x: 100, z: 30, clock })
-  body.takeHit(sBoat.health)
+  body.takeHit(durability.ship.health)
   assert.equal(body.afloat, true)
   live(clock, [body], sBoat.surfaceTime + .1)
   assert.equal(body.afloat, false)

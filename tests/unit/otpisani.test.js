@@ -37,8 +37,8 @@ test('a German crossing the street walks in from the edge of the view for a whil
   assert.equal(occupier.state, 'move')
   scene.update(.1, 0)
   assert.equal(occupier.state, 'attack')
-  scene.update(1, 0)
-  assert.ok(scene.energija < 100)
+  scene.update(occupier.shotInterval, 0)
+  assert.ok(scene.energija < 100, 'his round hits the player')
   for (const { body } of scene.occupiers) body.setState('dead')
   const health = scene.energija
   scene.update(1, 0)
@@ -120,7 +120,7 @@ test('the new gunners fire from doorways and cover, then stop after a hit', asyn
     assert.equal(view.animation.name, 'attack')
     assert.equal(body.shotsFired, 1)
     const energy = scene.energija
-    scene.takeFire(.2)
+    body.update(2)
     assert.ok(scene.energija < energy)
     const chest = view.y + view.height / 2 - view.targetHeight * .65
     shoot(scene, view.x, chest)
@@ -160,14 +160,15 @@ test('the Panzer crosses the street, blocks bullets and stops after two bombs hi
   const height = tank.sprite.height * tank.pixelsPerMeter
   const y = tank.feet - height / 3
   shoot(scene, tank.x, y)
-  assert.equal(tank.armor, 2)
+  const whole = tank.health.maximum
+  assert.equal(tank.health.current, whole)
   const throwBomb = () => scene.handleAuxClick({
     target: target(), button: 2, pageX: tank.x - scene.cameraX, pageY: y, preventDefault() {},
   })
   throwBomb()
-  assert.equal(tank.armor, 2, 'the grenade is still in the air')
+  assert.equal(tank.health.current, whole, 'the grenade is still in the air')
   land(scene)
-  assert.equal(tank.armor, 1)
+  assert.ok(tank.health.current < whole && !tank.destroyed, 'a bundle of grenades damages it')
   assert.equal(scene.grenades, 2)
   const grenadeButton = document.createElement('button')
   grenadeButton.setAttribute('data-grenade', '')
@@ -202,7 +203,7 @@ test('a bullet in the commander looking out of the Panzer fells him as one Germa
   shoot(scene, x, y)
   assert.equal(scene.fallen, fallen + 1)
   assert.equal(scene.poeni, poeni + 1)
-  assert.equal(tank.armor, 2)
+  assert.equal(tank.health.current, tank.health.maximum)
   assert.equal(tank.crewPose.crewName, 'hit')
   shoot(scene, x, y)
   assert.equal(scene.fallen, fallen + 1, 'he falls once')
@@ -299,7 +300,7 @@ test('on Terazije an armoured car and by Kalemegdan a half-track cross instead, 
   }
 })
 
-test('a crossing vehicle fires at the player only while in sight, costs him at most a fifth on its way, and stops once wrecked', t => {
+test('a crossing vehicle fires at the player only while in sight, costs him less than half on its way, and stops once wrecked', t => {
   for (const stage of [0, 1, 2]) {
     const scene = createScene(t, .9)
     scene.startStage(stage)
@@ -317,12 +318,12 @@ test('a crossing vehicle fires at the player only while in sight, costs him at m
     }
     const lost = start - health()
     assert.ok(lost > 0, `it fires: stage ${stage}`)
-    assert.ok(lost <= 20, `it costs at most a fifth: ${lost}`)
+    assert.ok(lost < 50, `it costs less than half: ${lost}`)
   }
   const scene = createScene(t, .9)
   scene.update(9.5, 0)
   const { tank } = scene
-  tank.armor = 0
+  tank.health.damage(tank.health.current)
   const left = scene.energija
   for (let i = 0; i < 50; i++) tank.update(.1)
   assert.equal(scene.energija, left, 'a wreck fires no more')

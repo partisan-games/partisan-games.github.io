@@ -1,8 +1,9 @@
 import Body from '../Body.js'
+import { bulletDamage, hits } from '../../durability.js'
 import { firstHit, along } from './hits.js'
 
 /** Seconds a bullet flies before it falls out of play where nothing says what is in sight, and the damage of a hit. */
-export const bullet = { life: 1, damage: { min: 10, max: 20 } }
+export const bullet = { life: 1, damage: { min: hits.rifle.damage, max: hits.rifle.damage } }
 
 const states = {
   idle: {
@@ -23,12 +24,15 @@ const states = {
 /**
  * A bullet: out of play (`idle`) or flying straight on (`flight`) until it hits, leaves the `view`, the part of the
  * world in sight (`contains(point)`), or its `life` runs out: with a view, by default never. A hit takes the damage at
- * once. `damage` is the range a flight's damage is drawn from by `random`.
+ * once. `damage` is the range a flight's damage is drawn from by `random`; an `explosive` round, as a rocket or a
+ * 20 mm shell, deals all of it through armour, which stops part of a bullet's. A bullet that hits a gun with a `crew`
+ * hits its men instead.
  */
 export default class Bullet extends Body {
-  constructor({ view = null, life = view ? Infinity : bullet.life, damage = bullet.damage, random = Math.random, onHit, ...rest } = {}) {
+  constructor({ view = null, life = view ? Infinity : bullet.life, damage = bullet.damage, explosive = false, random = Math.random,
+    onHit, ...rest } = {}) {
     super({ size: { length: .2, height: .2, width: .2 }, ...rest, states })
-    Object.assign(this, { view, life, damageRange: damage, random, onHit })
+    Object.assign(this, { view, life, damageRange: damage, explosive, random, onHit })
     this.damage = 0
   }
 
@@ -65,11 +69,13 @@ export default class Bullet extends Body {
     return firstHit(this.path, targets)
   }
 
-  /** Stops where it entered the target, which takes its damage. */
+  /** Stops where it entered the target, which takes its damage through its armour. */
   strike({ target, time }) {
     Object.assign(this, along(this.path, time))
     const hits = target.hitsTaken
-    target.takeHit(this.damage)
+    if (this.explosive) target.takeHit(this.damage)
+    else if (target.crew) target.crew.takeRound(this.damage)
+    else target.takeHit(bulletDamage(target, this.damage))
     this.onHit?.({ target, point: { x: this.x, y: this.y, z: this.z }, damaged: target.hitsTaken > hits })
     this.setState('idle')
   }

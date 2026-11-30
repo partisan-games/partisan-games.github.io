@@ -4,11 +4,15 @@ import ProjectilePool from '../projectiles/ProjectilePool.js'
 import Shell from '../projectiles/Shell.js'
 import { modelStatistics } from '../../modelStatistics.js'
 import profiles from '../../roadVehicleProfiles.js'
+import { hits, toughness } from '../../durability.js'
 
 export const roadVehicleKinds = Object.fromEntries(Object.entries(profiles).map(([id, profile]) =>
-  [id, { ...profile, physical: modelStatistics[profile.physicalModel ?? id] }]))
+  [id, { ...profile, ...toughness(profile.durability), physical: modelStatistics[profile.physicalModel ?? id] }]))
 
-/** Fixed-gun road vehicles and unarmed transport, sharing their art and physical profiles across scenes. */
+/**
+ * Fixed-gun road vehicles and unarmed transport, sharing their art and physical profiles across scenes; each is as
+ * tough as its kind of `durability`, and its gun's shells deal the damage of their kind of `hits`.
+ */
 export default class RoadVehicle extends Vehicle {
   constructor({ kind, clock, targets = [], canFire = () => true, ...rest }) {
     const states = kind.armed ? { ...vehicleStates, attack: { update: body => {
@@ -20,8 +24,8 @@ export default class RoadVehicle extends Vehicle {
     this.aimPoint = null
     this.reload = new Cooldown({ seconds: kind.gun.reload, clock })
     this.reload.start(1.5)
-    this.shells = new ProjectilePool(() => new Shell({ fall: 0,
-      damage: { min: kind.gun.damage, max: kind.gun.damage } }))
+    const { damage } = hits[kind.gun.hit] ?? hits.shell75
+    this.shells = new ProjectilePool(() => new Shell({ fall: 0, damage: { min: damage, max: damage } }))
   }
 
   get muzzle() {

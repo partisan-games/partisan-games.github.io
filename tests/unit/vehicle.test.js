@@ -1,5 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { hits, bulletDamage } from '/core/gameplay/durability.js'
 import Vehicle, { vehicleKinds } from '/core/gameplay/bodies/vehicles/Vehicle.js'
 
 test('a vehicle stands, drives the way it faces at its speed, and stops where it is destroyed', () => {
@@ -19,16 +20,17 @@ test('a vehicle stands, drives the way it faces at its speed, and stops where it
   }
 })
 
-test('a truck falls to a few bullets, the armoured train only to many', () => {
-  const hitsToDestroy = kind => {
+test('a truck falls to a burst of machine-gun bullets, while bullets stop at the armour of the tank and the train', () => {
+  const bulletsToDestroy = kind => {
     const vehicle = new Vehicle({ kind })
-    let hits = 0
-    while (vehicle.alive) {
-      vehicle.takeHit(15)
-      hits++
+    let count = 0
+    while (vehicle.alive && count < 100) {
+      vehicle.takeHit(bulletDamage(vehicle, hits.machineGun.damage))
+      count++
     }
-    return hits
+    return vehicle.alive ? Infinity : count
   }
-  assert.ok(hitsToDestroy(vehicleKinds.truck) <= 3)
-  assert.ok(hitsToDestroy(vehicleKinds.train) > 10)
+  assert.ok(bulletsToDestroy(vehicleKinds.truck) <= 10)
+  assert.equal(bulletsToDestroy(vehicleKinds.tank), Infinity)
+  assert.equal(bulletsToDestroy(vehicleKinds.train), Infinity)
 })

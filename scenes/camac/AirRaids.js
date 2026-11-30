@@ -6,11 +6,11 @@ import Gunner from '/core/gameplay/controllers/Gunner.js'
 
 /**
  * A German fighter strafing the boat once a stage, near its end: how far outside the view it enters and leaves, in
- * pixels; how much a bullet takes off the boat; and how long it falls once shot down, in seconds.
+ * pixels; and how long it falls once shot down, in seconds.
  */
-export const raid = { margin: 300, damage: 3, fall: 2 }
-/** A fighter of the sea war: three rounds of the boat's gun bring it down, and it fires fast while it passes. */
-const fighter = { ...attackPlaneKinds.fighter, hits: 30, fire: { interval: .35, spread: [0] } }
+export const raid = { margin: 300, fall: 2 }
+/** A fighter of the sea war, which fires fast while it passes. */
+const fighter = { ...attackPlaneKinds.fighter, fire: { interval: .35, spread: [0] } }
 
 /**
  * Once a stage, near its end, a fighter comes in from ahead of the boat, low over the sea, flies over it firing and
@@ -37,7 +37,7 @@ export default class AirRaids {
     const length = Math.hypot(boat.x - from.x, boat.y - from.y)
     const way = { x: (boat.x - from.x) / length, y: (boat.y - from.y) / length }
     const speed = projection.length(fighter.speed)
-    const body = new AttackPlane({ kind: fighter, clock: session.clock, targets: [target], damage: raid.damage, random,
+    const body = new AttackPlane({ kind: fighter, clock: session.clock, targets: [target], random,
       canFire: () => scene.running && scene.onScreen(body), view: scene.screenView })
     const position = t => projection.toWorld({ x: from.x + way.x * speed * t, y: from.y + way.y * speed * t })
     const view = new AttackPlaneSprite(body, { src: attackPlaneImages.fighter[Math.floor(random() * attackPlaneImages.fighter.length)],

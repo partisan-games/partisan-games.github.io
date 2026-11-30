@@ -1,7 +1,7 @@
 import { attackLabels } from '/core/io/keys.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import Scene2D from '/core/Scene2D.js'
-import FrontSoldier, { occupier } from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
+import FrontSoldier, { occupier, viewerTarget } from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
 import frontEnemyArt, { coveredMachineGunner } from '/core/actor/soldiers/frontEnemyArt.js'
 import FrontSoldierSprite from '/core/actor/soldiers/FrontSoldierSprite.js'
 import enemyKinds from '/core/gameplay/frontEnemyKinds.js'
@@ -23,6 +23,7 @@ import { germanTrenchArt } from '/core/actor/soldiers/frontStandingArt.js'
 import ThrownGrenade from './ThrownGrenade.js'
 import ReliefTank from './ReliefTank.js'
 import { texts } from '/scenes/texts.js'
+import { hits } from '/core/gameplay/durability.js'
 
 const text = texts.otpisani
 
@@ -62,6 +63,7 @@ export default class OtpisaniScene extends Scene2D {
     this.player.shotSound = new Sound('pucanj.mp3', { profile: 'rifle', spatial: { getPosition: () => this.player.position } })
     this.player.sounds.push(this.player.shotSound)
     this.health = new Health()
+    this.defender = viewerTarget(this.health)
     this.audio = new Sound('otpisani.mp3', { stream: true, profile: 'music', loop: true })
     this.player.sounds.push(this.audio)
     this.grenadeSound = new Sound('explosion.mp3')
@@ -138,9 +140,10 @@ export default class OtpisaniScene extends Scene2D {
   /** A German at `x` panorama pixels, with what draws him there. */
   occupierAt(place, x, kind, options = {}) {
     const projection = this.projectionAt(place)
-    const body = new FrontSoldier({ ...occupier, x: x * this.scale / projection.length(1), y: .9,
-      shotInterval: enemyKinds[kind]?.shotInterval ?? occupier.shotInterval, ...options })
     const art = kind === 'nemac' ? germanTrenchArt : frontEnemyArt[kind]
+    const body = new FrontSoldier({ ...occupier, x: x * this.scale / projection.length(1), y: .9, firearm: art.firearm,
+      shotInterval: enemyKinds[kind]?.shotInterval ?? occupier.shotInterval, ...options })
+    body.target = this.defender
     const view = new FrontSoldierSprite(body, { art, projection, camera: this })
     return { body, view }
   }
@@ -315,11 +318,14 @@ export default class OtpisaniScene extends Scene2D {
     this.add(grenade)
   }
 
-  /** A grenade bursts at `x`, `y`: it fells every German near it, behind cover too, and damages the tank it hits. */
+  /**
+   * A grenade bursts at `x`, `y`: it fells every German near it, behind cover too, and one thrown at a vehicle is a
+   * bundle of grenades, as the partisans tied them against tanks.
+   */
   burstGrenade({ x, y }) {
     this.blast.start(x, y)
     this.grenadeSound.play()
-    if (this.tank?.blast(x, y) && this.tank.destroyed) this.poeni += 3
+    if (this.tank?.blast(x, y, hits.grenadeBundle.damage) && this.tank.destroyed) this.poeni += 3
     for (const { body, view: shown } of this.occupiers) {
       const view = shown.view ?? shown
       const metre = view.height / body.size.height
@@ -378,11 +384,6 @@ export default class OtpisaniScene extends Scene2D {
     }
   }
 
-  /** Each occupier firing wears the defender down. */
-  takeFire(dt) {
-    for (const { body } of this.occupiers) if (body.state === 'attack') this.health.damage(dt * 5)
-  }
-
   end() {
     document.removeEventListener('auxclick', this.handleAuxClick)
     super.end()
@@ -402,7 +403,6 @@ export default class OtpisaniScene extends Scene2D {
     }
     this.updateTank(dt)
     this.updateRelief(dt)
-    this.takeFire(dt)
     this.attack(dt)
     this.lieInWait(dt)
 

@@ -49,7 +49,7 @@ test('frontal Germans fire at their own cadence and stop when killed', () => {
     assert.equal(body.shotsFired, 1)
     body.update(shotInterval - .5)
     assert.equal(body.shotsFired, 2, kind)
-    body.takeHit(1)
+    body.takeHit(body.health.current)
     const fired = body.shotsFired
     body.setState('attack')
     body.update(10)
@@ -94,7 +94,7 @@ test('all frontal walkers use actual left/right walks, freeze hits in pause and 
     assert.deepEqual(render()[0].slice(1), paused)
     world.update(view.clip.seconds('hit') - .1 + .01)
     assert.equal(render()[0][2], cell(0, 3)[1], 'attack resumes after the finite hit')
-    body.takeHit(1)
+    body.takeHit(body.health.current)
     world.update(2)
     draws = render()
     assert.equal(draws.length, 1)

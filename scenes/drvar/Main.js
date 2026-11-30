@@ -83,11 +83,11 @@ const strikeHeight = .82
 const comradeInset = yard.inside + .75
 /**
  * A partisan's gun by its `weaponStatistics` key, at its real rate, magazine and range in the yard's true metres (300
- * where the table has no range); the damage of a hit is the level's, a rifle's heavier than one round of an automatic.
+ * where the table has no range), each hit dealing the damage of its type of gun.
  */
 const drvarGun = key => {
   const gun = firearmOf(key, { reach: 300 })
-  return { ...gun, damage: gun.automatic ? [40, 60] : [80, 120] }
+  return { ...gun, damage: [gun.damage, gun.damage] }
 }
 
 /** A house or the church as a box a shot can strike, from the ground it covers and its `height`. */

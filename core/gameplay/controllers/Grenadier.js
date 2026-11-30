@@ -19,7 +19,7 @@ export default class Grenadier {
   update() {
     const { hand } = this, body = hand.thrower
     if (body.dead) return
-    if (body.swing?.kind === 'special') {
+    if (body.swing?.kind === 'throw') {
       if ('crouched' in body) body.crouched = false
       return
     }
@@ -33,6 +33,6 @@ export default class Grenadier {
     if (!nearest) return
     body.face(nearest)
     hand.throwAt(nearest)
-    body.attack('special')
+    body.attack('throw')
   }
 }

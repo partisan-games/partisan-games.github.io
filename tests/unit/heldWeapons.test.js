@@ -79,7 +79,7 @@ test('while the right hand throws a grenade, the left holds the gun alone as it 
   const anim = new Animator({ mesh, animations: source.userData.animations, animDict: grenadier.animDict, twoHandedWeapon: rifle })
   const left = mesh.getObjectByName('mixamorigLeftHand'), right = mesh.getObjectByName('mixamorigRightHand')
   const gun = anim.twoHandedWeapon
-  anim.actions.special.play()
+  anim.actions.throw.play()
   anim.update(.05)
   const inLeft = () => left.matrixWorld.clone().invert().multiply(gun.matrixWorld)
   anim.grip.holdLeft(true)
@@ -115,7 +115,7 @@ test('a grenade shows in the right hand from the start of the throw until it lea
   }
   frame()
   assert.equal(held.held.visible, false, 'not before the throw')
-  body.attack('special')
+  body.attack('throw')
   frame()
   assert.equal(held.held.visible, true, 'in his hand as the throw begins')
   assert.equal(held.held.parent, model.mesh.getObjectByName('mixamorigRightHand'))

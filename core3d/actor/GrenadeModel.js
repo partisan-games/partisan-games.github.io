@@ -3,10 +3,14 @@ import { assets } from '/config.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import { loadedModel } from '/core3d/assets/models.js'
 
-/** The grenades of `grenades`: the M24 stick grenade, 0.365 m long, and the spoon grenade, 0.11 m tall. */
+/**
+ * The grenades of `grenades`: the M24 stick grenade, 0.365 m long, the spoon grenade, 0.11 m tall, and the bottle of a
+ * Molotov cocktail, 0.28 m tall.
+ */
 export const grenadeModels = {
   stick: { file: 'weapon/stick-grenade/model.glb', size: .365, shouldCenter: true },
   spoon: { file: 'weapon/kasikara.fbx', size: .11, shouldCenter: true },
+  molotov: { file: 'weapon/molotov/model.glb', size: .28, shouldCenter: true },
 }
 
 /**

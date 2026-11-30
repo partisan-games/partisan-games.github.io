@@ -2,14 +2,15 @@ import Building from './Building.js'
 import Cooldown from '../../Cooldown.js'
 import ProjectilePool from '../projectiles/ProjectilePool.js'
 import Bullet from '../projectiles/Bullet.js'
+import { hits } from '../../durability.js'
 
 /**
  * A tower's gun, measured from the earlier tower: it fires at a target within `range` metres every `interval` seconds,
- * rounds that fly at `speed` metres a second for `life` seconds and take `damage` off what they hit. An airfield tower
- * is the same gun, shorter-ranged and weaker.
+ * rounds that fly at `speed` metres a second for `life` seconds and deal the `damage` of a 20 mm flak shell. An airfield
+ * tower is a shorter-ranged machine gun.
  */
-export const tower = { range: 200, interval: .5, damage: 100, speed: 100, life: 5 }
-export const airfieldTower = { range: 50, interval: 1.5, damage: 10, speed: 100, life: 5 }
+export const tower = { range: 200, interval: .5, damage: hits.cannon20.damage, explosive: true, speed: 100, life: 5 }
+export const airfieldTower = { range: 50, interval: 1.5, damage: hits.machineGun.damage, speed: 100, life: 5 }
 
 /**
  * A tower with a gun on its top, which fires at the nearest living one of `targets` within its range, at where it is
@@ -20,7 +21,7 @@ export default class Tower extends Building {
     super({ kind: 'tower', ...rest })
     Object.assign(this, { targets, gun })
     this.reload = new Cooldown({ seconds: gun.interval, clock })
-    this.rounds = new ProjectilePool(() => new Bullet({ life: gun.life, damage: { min: gun.damage, max: gun.damage } }))
+    this.rounds = new ProjectilePool(() => new Bullet({ life: gun.life, damage: { min: gun.damage, max: gun.damage }, explosive: gun.explosive }))
   }
 
   get muzzle() {

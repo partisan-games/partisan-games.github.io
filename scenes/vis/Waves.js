@@ -97,7 +97,7 @@ export default class Waves {
     const base = attackPlaneKinds[type]
     const kind = { ...base, size: enemyAircraftSize(src), speed: base.speed * distanceScale }
     const body = new AttackPlane({ kind, distanceScale, clock: this.scene.session.clock, targets: [this.player],
-      damage: settings.enemyRoundDamage, view: this.scene.screenView, onBulletHit: ({ target, point, damaged }) => {
+      view: this.scene.screenView, onBulletHit: ({ target, point, damaged }) => {
         if (damaged && target === this.player) this.scene.playerView.impacts.start(point)
       } })
     body.canFire = () => this.canFire(body)

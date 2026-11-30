@@ -2,15 +2,16 @@ import { test, before } from 'node:test'
 import assert from 'node:assert/strict'
 import { createPageElements } from './helpers/dom.js'
 import Health from '/core/gameplay/Health.js'
+import { durability } from '/core/gameplay/durability.js'
 
-let Camac, collideWithWreck, Boat, SBoat, sBoat, GameClock, canvas2d
+let Camac, collideWithWreck, Boat, SBoat, GameClock, canvas2d
 
 before(async() => {
   createPageElements()
   ;({ default: Camac } = await import('/scenes/camac/Main.js'))
   ;({ default: collideWithWreck } = await import('/scenes/camac/wreckCollision.js'))
   ;({ default: Boat } = await import('/core/gameplay/bodies/boats/Boat.js'))
-  ;({ default: SBoat, sBoat } = await import('/core/gameplay/bodies/boats/SBoat.js'))
+  ;({ default: SBoat } = await import('/core/gameplay/bodies/boats/SBoat.js'))
   ;({ default: GameClock } = await import('/core/runtime/GameClock.js'))
   canvas2d = (await import('/core/io/canvas2d.js')).default
 })
@@ -53,7 +54,7 @@ test('a vessel comes once the boat has sailed to its place, not before, and its 
   const { boat } = scene.encounter
   assert.ok(boat, 'it has come')
   assert.ok(scene.targets.includes(boat.body))
-  boat.body.takeHit(sBoat.health)
+  boat.body.takeHit(durability.ship.health)
   play(6)
   assert.equal(scene.encounter.boat, null)
   assert.equal(scene.targets.includes(boat.body), false)
@@ -122,7 +123,7 @@ test('a fast boat cannot cross a sinking wreck, loses speed and glances off it',
   const clock = new GameClock()
   const boat = new Boat({ x: 10, z: 30, clock })
   const wreck = new SBoat({ x: 30, z: 30, yaw: Math.PI / 2, clock })
-  wreck.takeHit(sBoat.health)
+  wreck.takeHit(durability.ship.health)
   const before = { x: boat.x, z: boat.z }
   boat.x = 50
   boat.vx = 100
@@ -136,7 +137,7 @@ test('a fast boat cannot cross a sinking wreck, loses speed and glances off it',
 
 test('enemy rounds sink the boat and the game is lost', t => {
   const { scene, play } = createScene(t)
-  scene.player.takeHit(100)
+  scene.player.takeHit(scene.player.health.maximum)
   play(1 / 30)
   assert.match(scene.ui.outro, /Game over/)
   assert.ok(canvas2d.width > 0)

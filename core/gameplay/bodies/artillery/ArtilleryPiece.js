@@ -3,6 +3,7 @@ import ProjectilePool from '../projectiles/ProjectilePool.js'
 import Cannonball from '../projectiles/Cannonball.js'
 import { placeShape } from '../../../collision/shapes.js'
 import { sweepCircle } from '../../../collision/sweep.js'
+import { toughness } from '../../durability.js'
 
 /** The elevations `aimAt` tries, from the highest down. */
 const aimStep = .005
@@ -27,16 +28,16 @@ const states = {
 /**
  * A gun that throws one shot at a time along its barrel, facing right (yaw 0) or left (yaw π). Its `settings` give
  * the force of a shot, at least and at most, in metres a second, and how much holding fire adds to it each second;
- * how fast the barrel rises and sinks, in radians a second, and how far; under what health it burns; and how many
+ * how fast the barrel rises and sinks, in radians a second, and how far; under what share of its health it burns; and how many
  * times the world's gravity pulls its shots down (`shellFall`). Its shots fly with the `wind`, hit the living ones of
  * `targets`, burst on the ground, where `onBlast(x, y)` digs a crater, and leave play past the sides of `bounds`. It
  * fires only while `canFire()`. A piece gives its own `muzzle`, and its `parts`: the shapes drawn on it that take the
- * hits, each with the place, turn and mirroring it is drawn with.
+ * hits, each with the place, turn and mirroring it is drawn with. It is as tough as a gun of `durability`.
  */
 export default class ArtilleryPiece extends Body {
   constructor({ settings, targets = [], wind = null, groundAt = () => 0, bounds, onBlast, canFire = () => true,
     random = Math.random, ...rest }) {
-    super({ ...rest, states })
+    super({ ...toughness('gun'), ...rest, states })
     Object.assign(this, { settings, targets, wind, groundAt, canFire })
     this.elevation = settings.lowest
     this.force = settings.minForce
@@ -71,7 +72,7 @@ export default class ArtilleryPiece extends Body {
   }
 
   get burning() {
-    return this.health.current <= this.settings.burnBelow
+    return this.health.current <= this.health.maximum * this.settings.burnBelow
   }
 
   get hasActiveShot() {

@@ -5,13 +5,15 @@ import { loadedModel } from '/core3d/assets/models.js'
 import { regular, resistanceFighterModel } from '/core3d/actor/derived/ww2/partisanLooks.js'
 import { fitCrewPose } from './crewPose.js'
 import { playOnce, restOnGround } from '/core3d/actor/characters/fall.js'
+import { durability } from '/core/gameplay/durability.js'
 
 /** The two who serve the gun: the gunner at the trail and the loader at the breech. */
 export const stations = [
   { x: .87, z: .48, yaw: 1.02, loader: false, model: regular },
   { x: -.45, z: .98, yaw: -.68, loader: true, model: resistanceFighterModel },
 ]
-export const memberHealth = 48
+/** Each of them is as tough as a soldier. */
+export const memberHealth = durability.soldier.health
 /** What to load; a game awaits requestModels(models) before it makes a crew. */
 export const models = stations.map(station => station.model)
 

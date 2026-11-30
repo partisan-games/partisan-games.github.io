@@ -32,7 +32,7 @@ for (const [distance, random] of [[60, .5], [82, .1]])
     const ai = new CannonAI({ cannon, target, clock, random: () => random })
     const forces = [], health = [], misses = []
     // the real outline leaves room under a raised barrel, so a near miss may need a third shot
-    for (let shot = 0; shot < 3 && target.health.current === 100; shot++) {
+    for (let shot = 0; shot < 3 && target.health.current === target.health.maximum; shot++) {
       clock.advance(1.2)
       ai.update()
       const ball = cannon.shells.projectiles.find(projectile => projectile.active)
@@ -48,9 +48,9 @@ for (const [distance, random] of [[60, .5], [82, .1]])
       misses.push(Math.sign(cannon.forward * (target.x - ball.x)))
       ai.beginTurn()
     }
-    assert.equal(health[0], 100, 'the opening shot is not a near-perfect solution')
+    assert.equal(health[0], target.health.maximum, 'the opening shot is not a near-perfect solution')
     assert.ok((forces[1] - forces[0]) * misses[0] > 0, 'power corrects in the direction of the miss')
-    assert.ok(health.at(-1) < 100, 'corrections eventually find the target')
+    assert.ok(health.at(-1) < target.health.maximum, 'corrections eventually find the target')
   })
 
 test('computer ranging does not bypass the permission to fire, nor spend its wait during a pause', () => {

@@ -49,9 +49,9 @@ for (const way of ['1', '-1']) test(`new field gun and wreck: facing ${way}`, as
   expect(errors).toEqual([])
 })
 
-for (const [name, file] of [['partizanska', 'partizanska'], ['italijanska', 'italijanska']])
-  test(`gun crew terminal fall: ${name}`, async({ page }, info) => {
-    await page.goto(`/pages/catalog.html#2d/vojnici/partizani/posada-topa/${name}`)
+for (const [file, address] of [['partizanska', 'partizani/posada-topa'], ['italijanska', 'italijani/bocno/posada-topa']])
+  test(`gun crew terminal fall: ${file}`, async({ page }, info) => {
+    await page.goto(`/pages/catalog.html#2d/vojnici/${address}`)
     await state(page, 'load')
     await state(page, 'dead')
     await drawn(page, `/${file}-posada-reakcije.webp`, 1564, 348)

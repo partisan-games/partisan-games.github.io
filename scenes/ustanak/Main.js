@@ -65,10 +65,10 @@ const pxPerMeter = 40
  */
 const places = { gun: 3.75, crew: [3.15, 3.45], bearer: { partisan: 1, italian: 2 }, skirmisher: 5.5 }
 /**
- * A shell that strikes a skirmisher or a flag bearer, of either side, kills him: he has `health`, less than a shell
- * deals; his fall costs his side's mortar `cost` of its health, once. The round is still won by its mortar alone.
+ * A shell that strikes a skirmisher or a flag bearer, of either side, kills him; his fall costs his side's mortar `cost`
+ * of its health, as a share, once. The round is still won by its mortar alone.
  */
-const fallen = { health: 20, cost: 10 }
+const fallen = { cost: .1 }
 /**
  * The two sides duel with mortars only (owner, 2026-11-27), over a hill `height` metres high and a `width` share of
  * the screen wide in the middle of the field: a low broad mound (owner, 2026-11-28).
@@ -152,10 +152,10 @@ export default class UstanakScene extends Scene2D {
     this.guns[1].targets.push(this.guns[0], ...aircraft)
     this.crews = [0, 1].map(side => new CannonCrew({ x: this.placeOf(side, places.crew[side]), yaw: side * Math.PI, groundAt }))
     const bearers = ['partisan', 'italian'].map((kind, side) => new FlagBearer({ kind: bearerKinds[kind],
-      x: this.placeOf(side, places.bearer[kind]), yaw: side * Math.PI, groundAt, health: fallen.health }))
+      x: this.placeOf(side, places.bearer[kind]), yaw: side * Math.PI, groundAt }))
     // a kneeling skirmisher on each side, so both are as many (owner, 2026-11-27)
     this.skirmishers = [0, 1].map(side => new SideSoldier({ kind: sideSoldiers.skirmisher, x: this.placeOf(side, places.skirmisher),
-      yaw: side * Math.PI, groundAt, walks: side === 0, health: fallen.health }))
+      yaw: side * Math.PI, groundAt, walks: side === 0 }))
     /** Each side's men a shell can kill, and those whose fall its mortar has already paid for. */
     this.soldiers = [0, 1].map(side => [this.skirmishers[side], bearers[side]])
     this.fallenPaid = new Set()
@@ -344,7 +344,7 @@ export default class UstanakScene extends Scene2D {
       for (const man of men) {
         if (man.alive || this.fallenPaid.has(man)) continue
         this.fallenPaid.add(man)
-        this.guns[side].takeHit(fallen.cost)
+        this.guns[side].takeHit(this.guns[side].health.maximum * fallen.cost)
       }
     })
   }

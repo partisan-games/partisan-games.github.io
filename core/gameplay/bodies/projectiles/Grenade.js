@@ -36,13 +36,14 @@ export const lob = (from, to, flight, gravity) => ({
 /**
  * A hand grenade, which flies from the hand that throws it, falls as its world pulls, bounces off the ground and what
  * blocks it, and bursts when its `fuse`, in seconds, burns down, in the air or on the ground, calling `onBurst(point)`;
- * what the burst reaches is up to the world. `groundAt(x, z)` is the ground's height and `isBlocked(from, direction, distance)` whether
+ * what the burst reaches is up to the world. One that `shatters`, as a bottle of fire, bursts where it first meets the
+ * ground instead. `groundAt(x, z)` is the ground's height and `isBlocked(from, direction, distance)` whether
  * something stands in its way. `bursts` counts its bursts.
  */
 export default class Grenade extends Body {
-  constructor({ onBurst = () => {}, groundAt = () => 0, isBlocked = () => false, fuse = grenade.fuse, ...rest } = {}) {
+  constructor({ onBurst = () => {}, groundAt = () => 0, isBlocked = () => false, fuse = grenade.fuse, shatters = false, ...rest } = {}) {
     super({ size: { length: .1, height: .1, width: .1 }, ...rest, states })
-    Object.assign(this, { onBurst, groundAt, isBlocked, fuse })
+    Object.assign(this, { onBurst, groundAt, isBlocked, fuse, shatters })
     this.bursts = 0
   }
 
@@ -55,6 +56,8 @@ export default class Grenade extends Body {
     Object.assign(this, from)
     this.path = { start: 0, from: { ...from }, velocity: { ...velocity }, sliding: false }
     this.time = 0
+    /** The seconds after the throw it shattered on the ground, if it did. */
+    this.shattered = Infinity
     this.setState('flight')
   }
 
@@ -88,7 +91,7 @@ export default class Grenade extends Body {
     point = this.land(point, now)
     Object.assign(this, point)
     this.time = now
-    if (now >= this.fuse) this.setState('burst')
+    if (now >= Math.min(this.fuse, this.shattered)) this.setState('burst')
   }
 
   /** Its speed up `time` seconds after the throw, in flight. */
@@ -106,6 +109,10 @@ export default class Grenade extends Body {
     const g = this.gravity, drop = from.y - ground
     const t = (velocity.y + Math.sqrt(velocity.y ** 2 + 2 * g * Math.max(0, drop))) / g
     const contact = { x: from.x + velocity.x * t, y: ground, z: from.z + velocity.z * t }
+    if (this.shatters) {
+      this.shattered = start + t
+      return contact
+    }
     const up = -(velocity.y - g * t) * grenade.bounce
     const horizontal = { x: velocity.x * grenade.bounce, z: velocity.z * grenade.bounce }
     const sliding = up < grenade.settle

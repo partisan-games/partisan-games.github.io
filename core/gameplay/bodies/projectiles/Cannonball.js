@@ -1,13 +1,14 @@
 import Body from '../Body.js'
 import { earthGravity } from '../../gravity.js'
 import { firstHit, along } from './hits.js'
+import { hits } from '../../durability.js'
 
 /**
  * A round shot of an old field gun: its radius and fall in metres, the seconds its burst lasts before the target is
- * damaged, and the damage. Its fall is the game's own, a quarter of the Earth's, so that shots fly as in the earlier
+ * damaged, and the damage, a 75 mm shell's. Its fall is the game's own, a quarter of the Earth's, so that shots fly as in the earlier
  * pixel game (owner's choice, 2026-11-21).
  */
-export const cannonball = { radius: .1, fall: 2.45 / earthGravity, burst: .15, damage: { min: 20, max: 30 } }
+export const cannonball = { radius: .1, fall: 2.45 / earthGravity, burst: .15, damage: { min: hits.shell75.damage, max: hits.shell75.damage } }
 
 /** When a value moving evenly from `from` to `to` during a step first reaches `limit`, or null. */
 function whenReaches(from, to, limit) {

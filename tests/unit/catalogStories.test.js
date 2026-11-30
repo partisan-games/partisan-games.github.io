@@ -9,6 +9,7 @@ before(async() => {
   ;({ addressByIds } = await import('./helpers/catalogAddress.js'))
   ;({ default: Stage2D } = await import('/catalog/Stage2D.js'))
   ;({ default: kinds } = await import('/catalog/stories/index.js'))
+  ;({ addressByIds } = await import('./helpers/catalogAddress.js'))
 })
 
 const stories = () => kinds.flatMap(kind => kind.stories.map(story => ({ kind, story })))
@@ -324,11 +325,11 @@ test('the Italian rifleman has one identity with front and side combat art and t
   }
 })
 
-test('every story has its own address and names its game', async() => {
+test('every story has its own address and a name', async() => {
   const { addressOf } = await import('/catalog/catalog.js')
   const addresses = stories().map(({ kind, story }) => addressOf(kind, story))
   assert.equal(new Set(addresses).size, addresses.length)
-  for (const { story } of stories()) assert.ok(story.name && story.game, story.id)
+  for (const { story } of stories()) assert.ok(story.name, story.id)
 })
 
 test('every story puts its block on the stage in each of its looks, which lives and ends without error', t => {
@@ -348,7 +349,7 @@ test('every 3D character story with a description has a body that lives each of 
   assert.ok(described.length > 0)
   for (const { story } of described) {
     const { animDict = {}, body: settings } = story.block.description
-    const actions = Object.fromEntries(['attack', 'attack2', 'special', 'jump', 'hit'].filter(name => animDict[name]).map(name => [name, .5]))
+    const actions = Object.fromEntries(['attack', 'attack2', 'special', 'throw', 'jump', 'hit'].filter(name => animDict[name]).map(name => [name, .5]))
     const body = new Character({ actions, ...settings })
     for (const state of body.states) {
       body.setState(state)

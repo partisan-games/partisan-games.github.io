@@ -2,21 +2,27 @@ import { viewport } from '/core/io/canvas2d.js'
 import DiveBomber from '/core/gameplay/bodies/aircraft/DiveBomber.js'
 import DiveBomberSprite from '/core/actor/aircraft/DiveBomberSprite.js'
 import Bombardier from '/core/gameplay/controllers/Bombardier.js'
+import { blastDamage, hits } from '/core/gameplay/durability.js'
 
 /**
  * A Ju 87 attack on the crossing: seconds before the first and between two, at least and at most; how high above the
- * near trenches the plane comes in, in metres; how much of the defenders' strength its bomb takes; how long a shot
- * down one falls before it is gone, in seconds; and how far down the screen the defenders lie, as a share of its height.
+ * near trenches the plane comes in, in metres; how long a shot down one falls before it is gone, in seconds; and how
+ * far down the screen the defenders lie, as a share of its height. Its bomb deals all its damage within `lethal` metres
+ * of where it bursts, and less farther off.
  */
-export const airAttack = { first: 15, wait: { least: 20, most: 30 }, altitude: 10, damage: 15, fall: 3, defendersAt: .85 }
+export const airAttack = { first: 15, wait: { least: 20, most: 30 }, altitude: 10, fall: 3, defendersAt: .85, lethal: 3 }
+
+/** The harm of a bomb that bursts `distance` metres from a defender. */
+export const bombHarm = distance => blastDamage(hits.bomb.damage, distance, airAttack.lethal)
 
 /** Nothing in the scene moves the camera; the plane's burst and bomb are drawn where they are. */
 const still = { cameraX: 0, cameraY: 0 }
 
 /**
  * Now and then a Ju 87 comes in from a side of the sky and, once within its reach of them, dives on the defenders below
- * the near trenches and drops its bomb there, `onBomb(point)`; a click on it brings it down. `projection` draws the near row; the scene adds and removes
- * the plane, `{ body, view, controller }`.
+ * the near trenches, at a place along them, and drops its bomb there, `onBomb(point)`, which harms the player as
+ * `harmAt(point)` says; a click on it brings it down. `projection` draws the near row; the scene adds and removes the plane,
+ * `{ body, view, controller }`.
  */
 export default class AirAttack {
   constructor({ scene, projection, onBomb, random = Math.random }) {
@@ -26,9 +32,20 @@ export default class AirAttack {
     this.onBomb = onBomb
   }
 
-  /** The defenders, where the dive aims and its bomb bursts: in front of the trenches, near the bottom of the screen. */
-  get defenders() {
-    return { ...this.projection.toWorld({ x: viewport.width / 2, y: viewport.height * airAttack.defendersAt }), alive: true }
+  /** The player among the defenders: in front of the trenches, in the middle of the bottom of the screen. */
+  get defender() {
+    return this.projection.toWorld({ x: viewport.width / 2, y: viewport.height * airAttack.defendersAt })
+  }
+
+  /** The harm to the player of a bomb that bursts at `point`. */
+  harmAt(point) {
+    return bombHarm(Math.abs(point.x - this.defender.x))
+  }
+
+  /** Where a dive aims: a place anywhere along the defenders' line, so a bomb rarely bursts by the player himself. */
+  aimPoint() {
+    const { x, y } = this.projection.toWorld({ x: this.random() * viewport.width, y: viewport.height * airAttack.defendersAt })
+    return { x, y, alive: true }
   }
 
   launch() {
@@ -36,9 +53,9 @@ export default class AirAttack {
     const fromLeft = this.random() < .5
     const { x } = projection.toWorld({ x: fromLeft ? -100 : viewport.width + 100, y: 0 })
     const body = new DiveBomber({ x, y: airAttack.altitude, yaw: fromLeft ? 0 : Math.PI, canFire: () => scene.session.state === 'running',
-      groundAt: () => this.defenders.y, onImpact: point => this.onBomb(point) })
+      groundAt: () => this.defender.y, onImpact: point => this.onBomb(point) })
     const view = new DiveBomberSprite(body, { projection, camera: still })
-    const controller = new Bombardier(body, this.defenders, { sees: target => Math.abs(target.x - body.x) <= body.reach })
+    const controller = new Bombardier(body, this.aimPoint(), { sees: target => Math.abs(target.x - body.x) <= body.reach })
     this.plane = { body, view, controller }
     scene.add(body, view)
     scene.controllers.push(controller)

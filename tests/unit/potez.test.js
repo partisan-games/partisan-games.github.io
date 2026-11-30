@@ -134,10 +134,11 @@ test('a tilted plane levels out exactly once no key tilts it, also with uneven f
 
 test('hits wear the plane down: it smokes when damaged, falls tumbling at the last hit and is wrecked on the ground', () => {
   const { body, live } = planeAlone()
-  body.takeHit(60)
+  const { maximum } = body.health
+  body.takeHit(maximum * .6)
   assert.equal(body.burning, true)
   assert.equal(body.alive, true)
-  body.takeHit(40)
+  body.takeHit(maximum * .4)
   assert.equal(body.state, 'falling')
   assert.equal(body.dead, true, 'the shot-down plane cannot fight while falling')
   live(1 / 30)

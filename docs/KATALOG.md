@@ -77,7 +77,7 @@ Pri predaji lokalnog linka proveri aktivni port HTTP zahtevom. U ovoj radnoj ses
 - `states`, `state` i `setState(name)` daju dugmad stanja;
 - svako stanje mora moći da se uključi direktno, dugmetom, mimo toka igre: ono što mu treba postavlja samo pri ulasku (lovac pri ulasku u `extend` sam bira tačku ispred sebe), inače dugme ruši blok;
 - letelica u katalogu leti u mestu, kao bombarderi: priča joj svakog kadra vraća položaj, a nevidljiva meta stoji ispred nje. Avioni imaju ista stanja `move`, `land` i `dead` kao ostali, uz svoja (vlasnik, 2026-11-26);
-- `health` (`current`, `maximum`) i `takeHit(damage)` daju dugme `hit`, koje bloku skida desetinu zdravlja, i traku zdravlja na dnu;
+- `health` (`current`, `maximum`) i `takeHit(damage)` daju dugme `hit`, koje bloku skida desetinu zdravlja, i traku zdravlja na dnu; zdravlje je na zajedničkoj skali igara ([durability](../core/gameplay/durability.js)), pa katalog i igra pokazuju isti broj;
 - posebno stanje „Komandir pogođen“ kod Panzera III prikazuje pogodak posade dok tenk nastavlja da vozi;
 - stvarna masa, najveća brzina i naoružanje modela iz `physical` ([zajednički zapis](../core/gameplay/modelStatistics.js)), uz `health.maximum` i `performance.bombs`, ispisuju se na dnu panela, ispod trake zdravlja. Odnosi balansa (`speed`, `firepower`) se ne prikazuju, jer ne govore koliko je model brz ili jak. Panel čita samo telo; vrednost koje nema u izvorima se izostavlja;
 - `shots` (tačka ispred bloka i iznad njega za svako pucanje), `forward` (1 desno, -1 levo) i `aimAt(point)` daju dugmad pucanja: dugme nanišani blok u tačku tog pucanja i stavi ga u `attack`; pucanje sa `automatic`, kao zadnji strelac Poteza, samo nanišani, jer to oružje puca samo, pa ostala oružja bloka ćute.

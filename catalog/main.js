@@ -129,7 +129,7 @@ const lookButtons = (kind, story, current, weapon) => /* html */`
 /** The weapons a block can hold whatever it wears, the one held pressed; each has an address. */
 const weaponButtons = (kind, story, look, current) => /* html */`
   <fieldset>
-    <legend>Oružje</legend>
+    <legend>${story.weaponLabel ?? 'Oružje'}</legend>
     ${story.weapons.map(weapon => `<button data-look="${addressOf(kind, story, look, weapon)}" aria-pressed="${weapon === current}">${weapon.name}</button>`).join('')}
   </fieldset>`
 

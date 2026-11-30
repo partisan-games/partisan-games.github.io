@@ -10,7 +10,7 @@ import { box, fromImage } from '../../../collision/shapes.js'
  */
 export const mortar = {
   minForce: 9, maxForce: 22, chargeRate: 6, aimRate: .5, lowest: Math.PI / 4, highest: 85 * Math.PI / 180,
-  burnBelow: 20, shellFall: cannonball.fall * 2, aimElevations: [.9, 1, 1.1, 1.2, 1.3],
+  burnBelow: .2, shellFall: cannonball.fall * 2, aimElevations: [.9, 1, 1.1, 1.2, 1.3],
 }
 
 /**

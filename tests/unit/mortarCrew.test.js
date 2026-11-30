@@ -6,6 +6,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js'
 import { requestModels } from '/core3d/assets/models.js'
 import MortarCrew, { models } from '/core3d/actor/artillery/MortarCrew.js'
+import { durability } from '/core/gameplay/durability.js'
 
 const play = (crew, seconds) => {
   for (let frame = 0; frame < seconds * 60; frame++) crew.update(1 / 60)
@@ -46,9 +47,9 @@ test('the actual Italian mortar crew loads, fires once, stops on casualties and 
   assert.equal(crew.state, 'idle')
   crew.setState('attack')
   play(crew, .2)
-  crew.takeHit(48)
-  assert.equal(crew.ready, false)
-  assert.equal(crew.health.current, 48)
+  crew.takeHit(crew.health.maximum / 2)
+  assert.equal(crew.ready, false, 'one of the two has fallen')
+  assert.equal(crew.health.current, crew.health.maximum / 2)
   crew.setState('attack')
   play(crew, 3)
   assert.equal(crew.shotsFired, 1, 'a casualty interrupts the cycle before release')
@@ -65,5 +66,5 @@ test('the actual Italian mortar crew loads, fires once, stops on casualties and 
   }
   crew.setState('idle')
   assert.equal(crew.state, 'dead', 'only catalog Reset creates a fresh team')
-  assert.equal(new MortarCrew().health.current, 96)
+  assert.equal(new MortarCrew().health.current, 2 * durability.soldier.health, 'two soldiers')
 })

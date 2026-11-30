@@ -1,5 +1,6 @@
 import { test, before } from 'node:test'
 import assert from 'node:assert/strict'
+import { hits, bulletDamage } from '/core/gameplay/durability.js'
 import { createPageElements } from './helpers/dom.js'
 import { icons } from '/core/io/icons.js'
 
@@ -74,18 +75,17 @@ const screenOf = scene => {
   return { x: x - scene.cameraX, y: y - scene.cameraY }
 }
 
-test('a soldier falls to one bullet, the armoured train only to many, and one bomb destroys any enemy', t => {
+test('a soldier falls to two machine-gun bullets, the armoured train to none, and one bomb destroys any enemy', t => {
   const scene = createScene(t)
+  const bullet = target => target.takeHit(bulletDamage(target, hits.machineGun.damage))
   const soldier = enemyOf(scene, 'soldier').body
-  soldier.takeHit(15)
+  bullet(soldier)
+  assert.equal(soldier.alive, true)
+  bullet(soldier)
   assert.equal(soldier.state, 'dead')
   const train = enemyOf(scene, 'train').body
-  let hits = 0
-  while (train.alive) {
-    train.takeHit(15)
-    hits++
-  }
-  assert.ok(hits > 10)
+  for (let i = 0; i < 100; i++) bullet(train)
+  assert.equal(train.alive, true)
   const truck = enemyOf(scene, 'truck').body
   scene.destroyAround({ x: truck.x, y: 0 })
   assert.equal(truck.dead, true)

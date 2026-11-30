@@ -1,5 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import Grenadier from '/core/gameplay/controllers/Grenadier.js'
 import { readFile } from 'node:fs/promises'
 import { register } from 'node:module'
 import * as THREE from 'three'
@@ -30,7 +31,7 @@ test('the Kraljevo scene fields ten insurgents behind their parapet against thir
   t.mock.method(OBJLoader.prototype, 'loadAsync', async() => new THREE.Mesh(new THREE.BoxGeometry(2, 2, 4)))
   t.mock.method(MTLLoader.prototype, 'loadAsync', async() => new MTLLoader().parse('', ''))
   const { default: Kraljevo } = await import('/scenes/3d-tank/Main.js')
-  const { posts, defence, kraljevo } = await import('/scenes/3d-tank/kraljevo.js')
+  const { posts, kraljevo } = await import('/scenes/3d-tank/kraljevo.js')
   const cleanups = [], objects = []
   const scene = {
     scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(), controllers: [],
@@ -39,6 +40,7 @@ test('the Kraljevo scene fields ten insurgents behind their parapet against thir
       this.scene.add(mesh)
     },
     ui: { scoreUI: (label, value) => `${label} ${value}` },
+    arm: Kraljevo.prototype.arm, burst: Kraljevo.prototype.burst,
   }
   t.after(() => {
     for (const object of objects) object.end?.()
@@ -57,6 +59,7 @@ test('the Kraljevo scene fields ten insurgents behind their parapet against thir
   assert.ok(viewOf(furCap).mesh.getObjectByName('Šubara'))
 
   assert.equal(scene.enemies.length, 30)
+  assert.equal(scene.controllers.filter(controller => controller instanceof Grenadier).length, 10, 'ten throw grenades')
   assert.equal(furCap.reach, furCap.gun.reach)
   const [first] = scene.comrades
   const from = { x: -8, y: 1.2, z: 60.5 }, way = { x: first.x - from.x, y: .8 - from.y, z: first.z - from.z }
@@ -73,11 +76,22 @@ test('the Kraljevo scene fields ten insurgents behind their parapet against thir
     assert.ok(line.some(({ x }) => x < 0) && line.some(({ x }) => x > 0))
   }
   const fighters = scene.controllers.filter(controller => controller instanceof Assault)
-  for (const [i, { x, z, arm }] of posts.entries()) {
+  for (const [i, { x, z }] of posts.entries()) {
     const enemy = scene.enemies[i]
-    assert.deepEqual([enemy.x, enemy.z, enemy.damage], [x, z, defence[arm].damage])
+    assert.deepEqual([enemy.x, enemy.z], [x, z])
+    assert.deepEqual(enemy.blowDamage, [enemy.gun.damage, enemy.gun.damage], 'each hits as hard as his gun')
     assert.equal(enemy.reach, enemy.gun.reach, 'each reaches as far as his gun')
     const { enemies } = fighters.find(({ body }) => body === enemy)
     assert.ok(enemies.includes(rifleman) && enemies.includes(furCap), 'each fires on the insurgents')
   }
+})
+
+test('the tank on the square takes Kraljevo only with a living comrade there too', async() => {
+  createPageElements()
+  const { kraljevo, townTaken } = await import('/scenes/3d-tank/kraljevo.js')
+  const onSquare = { x: 0, z: kraljevo.square.z }, behind = { x: 0, z: kraljevo.square.z - kraljevo.square.radius - 50 }
+  assert.equal(townTaken(onSquare, [{ ...behind, alive: true }]), false, 'his comrades far behind')
+  assert.equal(townTaken(onSquare, [{ ...onSquare, alive: false }]), false, 'only a fallen comrade by it')
+  assert.equal(townTaken(onSquare, [{ ...behind, alive: true }, { ...onSquare, alive: true }]), true)
+  assert.equal(townTaken(behind, [{ ...onSquare, alive: true }]), false, 'the comrades there without the tank')
 })

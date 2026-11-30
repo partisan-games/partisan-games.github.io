@@ -3,17 +3,18 @@ import Cooldown from '../../Cooldown.js'
 import ProjectilePool from '../projectiles/ProjectilePool.js'
 import Bullet from '../projectiles/Bullet.js'
 import { hullEntry } from '../projectiles/hits.js'
+import { hits, toughness } from '../../durability.js'
 
 /**
  * A small motor boat seen from above, measured from the earlier pixel boat at 25 px a metre and 30 frames a second:
  * the push of its engine in metres a second squared, the share of its speed kept each second, how fast it turns, in
  * radians a second, and the push of the river's current; seconds between shots, the bullet speed, how far it aims,
- * in metres, and the damage of a round. Its anti-tank launcher has a few rockets, fired a second apart, each a third
- * of an S-boat's health.
+ * in metres, and the damage of a machine-gun round. Its anti-tank launcher has a few rockets, fired a second apart. It
+ * is as tough as a small boat of `durability`.
  */
 export const boat = {
-  thrust: 60, keep: .85 ** 30, turn: 1.41, current: 7.2, reload: .18, bulletSpeed: 28, reach: 42, damage: 10,
-  health: 100, rockets: 3, rocketReload: 1, rocketSpeed: 36, rocketDamage: 100,
+  thrust: 60, keep: .85 ** 30, turn: 1.41, current: 7.2, reload: .18, bulletSpeed: 28, reach: 42, damage: hits.machineGun.damage,
+  rockets: 3, rocketReload: 1, rocketSpeed: 36, rocketDamage: hits.rocket.damage,
 }
 
 /** The boat sails as it is steered; set to fire, it also fires as often as it reloads; or it is lost. */
@@ -32,13 +33,13 @@ const states = {
 export default class Boat extends Body {
   constructor({ startX = -Infinity, bounds = { minZ: -Infinity, maxZ: Infinity }, clock, targets = [],
     canFire = () => true, random = Math.random, view = null, ...rest } = {}) {
-    super({ size: { length: 7.1, height: .6, width: 3.04 }, health: boat.health, ...rest, states })
+    super({ size: { length: 7.1, height: .6, width: 3.04 }, ...toughness('smallBoat'), ...rest, states })
     Object.assign(this, { startX, bounds, targets, canFire })
     this.reload = new Cooldown({ seconds: boat.reload, clock })
     this.bullets = new ProjectilePool(() => new Bullet({ view, damage: { min: boat.damage, max: boat.damage }, random }))
     this.rockets = boat.rockets
     this.launcher = new Cooldown({ seconds: boat.rocketReload, clock })
-    this.rocketRounds = new ProjectilePool(() => new Bullet({ view, damage: { min: boat.rocketDamage, max: boat.rocketDamage }, random }))
+    this.rocketRounds = new ProjectilePool(() => new Bullet({ view, damage: { min: boat.rocketDamage, max: boat.rocketDamage }, explosive: true, random }))
   }
 
   get forward() {

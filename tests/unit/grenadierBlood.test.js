@@ -141,7 +141,7 @@ test('both grenadiers flinch through their own drawn poses, recover, and let dea
     body.takeHit(.1)
     world.update(0)
     assert.equal(view.animation.name, 'hit')
-    body.takeHit(1)
+    body.takeHit(body.health.current)
     world.update(0)
     assert.equal(view.animation.name, 'dead')
     assert.equal(drawnCell(view)[0], view.sheets[0].image)
@@ -191,7 +191,7 @@ test('grenadier blood descends during the fall and leaves only a stain on the gr
   const hit = t.mock.method(view.hitSound, 'play', () => {})
   assert.equal(view.blood.visible, false)
   assert.equal(view.blood.stain.visible, false)
-  body.takeHit(1)
+  body.takeHit(body.health.current)
   world.update(0, 0)
   const startY = view.blood.y
   assert.equal(view.blood.visible, true)
@@ -217,7 +217,7 @@ test('blood settles identically at 30/60/120 Hz or after one long step, and a fr
   const settled = []
   for (const fps of [30, 60, 120, null]) {
     const { body, view, world } = scene()
-    body.takeHit(1)
+    body.takeHit(body.health.current)
     world.update(0, 0)
     if (fps) live(world, .8, fps)
     else world.update(.8, 0)
@@ -234,7 +234,7 @@ test('blood settles identically at 30/60/120 Hz or after one long step, and a fr
 
 test('the renderer clips falling drops at the contact plane and draws the pool underneath the body', () => {
   const { body, view, world } = scene()
-  body.takeHit(1)
+  body.takeHit(body.health.current)
   world.update(.35, 0)
   const drawn = [], clips = []
   const ctx = {

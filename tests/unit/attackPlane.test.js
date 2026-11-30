@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import AttackPlane, { attackPlane, attackPlaneKinds } from '/core/gameplay/bodies/aircraft/AttackPlane.js'
 import Body from '/core/gameplay/bodies/Body.js'
 import GameClock from '/core/runtime/GameClock.js'
+import { hits } from '/core/gameplay/durability.js'
 
 /** An enemy plane seen from above at x 50, z 20, with a target below it, on its own clock. */
 function planeAlone(kind = attackPlaneKinds.fighter, { canFire = () => true, damage } = {}) {
@@ -35,13 +36,13 @@ test('it flies where it is put and holds fire until it is set to fire, then fire
   assert.equal(target.hitsTaken, 1)
 })
 
-test('a game sets how much each of its bullets takes, one by default', () => {
+test('a game sets how much each of its bullets takes, a machine-gun round by default', () => {
   for (const damage of [undefined, 4]) {
     const { body, target, live } = planeAlone(attackPlaneKinds.fighter, { damage })
     body.aimAt(target)
     body.setState('attack')
     live(1)
-    assert.equal(target.health.current, target.health.maximum - (damage ?? 1))
+    assert.equal(target.health.current, target.health.maximum - (damage ?? hits.machineGun.damage))
   }
 })
 
@@ -58,16 +59,18 @@ test('it fires only while it may, and a shot down plane not at all', () => {
   assert.equal(body.shotsFired, 0)
 })
 
-test('a heavy plane takes five hits and burns after half of them; a fighter falls to one', () => {
+test('a plane burns after half its health, the queen is the toughest, and a fighter falls to a bomb', () => {
   const heavy = planeAlone(attackPlaneKinds.heavy).body
-  heavy.takeHit(2)
+  const { maximum } = heavy.health
+  heavy.takeHit(maximum * .4)
   assert.equal(heavy.burning, false)
-  heavy.takeHit(1)
+  heavy.takeHit(maximum * .1)
   assert.equal(heavy.burning, true)
-  heavy.takeHit(2)
+  heavy.takeHit(maximum * .5)
   assert.equal(heavy.dead, true)
+  assert.ok(attackPlaneKinds.boss.health > attackPlaneKinds.heavy.health && attackPlaneKinds.heavy.health > attackPlaneKinds.fighter.health)
   const fighter = planeAlone().body
-  fighter.takeHit(1)
+  fighter.takeHit(hits.bomb.damage)
   assert.equal(fighter.dead, true)
 })
 

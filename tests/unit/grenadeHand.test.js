@@ -7,8 +7,8 @@ import Grenadier, { grenadier } from '/core/gameplay/controllers/Grenadier.js'
 const stickGrenade = grenades.stick
 
 /** A soldier facing +x whose throw lasts 3 s, as the Mixamo throw does, with his hand and grenade, as a scene updates them. */
-function thrower() {
-  const body = new Character({ actions: { attack: .5, special: 3 } })
+function thrower(options) {
+  const body = new Character({ actions: { attack: .5, throw: 3 }, ...options })
   const hand = new GrenadeHand(body)
   const bursts = []
   hand.grenade.onBurst = point => bursts.push(point)
@@ -21,7 +21,7 @@ function thrower() {
 
 test('a thrown stick grenade leaves the hand at its release, lands ahead the way he faces and bursts when its fuse burns down', () => {
   const { body, hand, bursts, play } = thrower()
-  body.attack('special')
+  body.attack('throw')
   play(3 - tossGrenade.release - .1)
   assert.equal(hand.grenade.active, false, 'still in his hand')
   play(.2)
@@ -37,18 +37,17 @@ test('a thrown stick grenade leaves the hand at its release, lands ahead the way
 
 test('one throw lets one grenade go, and none while the last still flies', () => {
   const { body, hand, play } = thrower()
-  body.attack('special')
+  body.attack('throw')
   play(3.1)
   const { x } = hand.grenade
-  body.attack('special')
+  body.attack('throw')
   play(3.1)
   assert.ok(hand.grenade.x > x, 'the first flies on, not thrown again from his hand')
   assert.equal(body.shotsFired, 0, 'a throw is no shot')
 })
 
 test('a grenadier throws at the nearest target within a throw, not at one too near or too far, and stands to throw', () => {
-  const { body, hand, bursts, play } = thrower()
-  body.crouch = { height: .7, speed: .45, pace: 3.5 }
+  const { body, hand, bursts, play } = thrower({ crouch: true })
   body.crouched = true
   const target = new Character({ x: grenadier.reach + 5, z: 0 })
   const controller = new Grenadier(hand, [target])
@@ -65,9 +64,22 @@ test('a grenadier throws at the nearest target within a throw, not at one too ne
   assert.equal(body.swing, null, 'so near the burst would reach him')
   Object.assign(target, { x: 0, z: -15 })
   frames(.1)
-  assert.equal(body.swing?.kind, 'special', 'he throws')
+  assert.equal(body.swing?.kind, 'throw', 'he throws')
   assert.equal(body.crouched, false, 'standing')
   frames(3 + grenades.stick.fuse)
   assert.equal(bursts.length, 1)
   assert.ok(Math.hypot(bursts[0].x - target.x, bursts[0].z - target.z) < 4, `by the target: ${JSON.stringify(bursts[0])}`)
+})
+
+test('a Molotov cocktail bursts where it first meets the ground, not after a fuse and not bouncing on', () => {
+  const body = new Character({ actions: { attack: .5, throw: 3 } })
+  const hand = new GrenadeHand(body, { kind: grenades.molotov })
+  const bursts = []
+  hand.grenade.onBurst = point => bursts.push(point)
+  hand.throwAt({ x: 10, z: 0 })
+  body.attack('throw')
+  for (let i = 0; i < 6 * 30 && !bursts.length; i++)
+    for (const part of [hand, body, hand.grenade]) part.update(1 / 30)
+  assert.equal(bursts.length, 1)
+  assert.ok(Math.abs(bursts[0].x - 10) < .5 && bursts[0].y === 0, `on the ground where it was thrown: ${JSON.stringify(bursts[0])}`)
 })

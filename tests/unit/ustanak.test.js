@@ -5,6 +5,7 @@ import Turns from '/scenes/ustanak/Turns.js'
 import { mortar } from '/core/gameplay/bodies/artillery/Mortar.js'
 import { crater } from '/scenes/ustanak/Terrain.js'
 import { loadAtlas } from './helpers/atlas.js'
+import { hits } from '/core/gameplay/durability.js'
 
 let Scene
 
@@ -300,8 +301,8 @@ test('round transitions preserve scores, alternate opening sides and cancel old 
   assert.equal(scene.children.includes(own), false, 'the guns of the last round are gone')
   assert.equal(scene.guns[0].charged, false)
   scene.update(2, 2)
-  assert.equal(scene.guns[0].health.current, 100, 'an old impact cannot damage the new round')
-  assert.equal(scene.guns[1].health.current, 100)
+  assert.equal(scene.guns[0].health.current, scene.guns[0].health.maximum, 'an old impact cannot damage the new round')
+  assert.equal(scene.guns[1].health.current, scene.guns[1].health.maximum)
   scene.guns[0].setState('dead')
   scene.update(0, 0)
   assert.deepEqual(scene.score, [1, 1])
@@ -404,7 +405,7 @@ test('the duel tells the player to destroy the enemy mortar and reports hitting 
   const scene = createScene(t)
   scene.start()
   assert.match(scene.ui.messageElement.textContent, /Destroy the enemy mortar\. Hold Space to charge, release to fire\./)
-  scene.shotTargetHealth = 100
+  scene.shotTargetHealth = scene.guns[1].health.current
   scene.guns[1].takeHit(30)
   scene.turns.settle = () => true
   scene.update(0, 0)
@@ -490,13 +491,14 @@ test('a shell kills a skirmisher or a flag bearer of either side, and his fall c
   for (const man of scene.soldiers.flat()) assert.ok(own.targets.includes(man) && enemy.targets.includes(man))
   const before = enemy.health.current
   const [skirmisher, bearer] = scene.soldiers[1]
-  skirmisher.takeHit(20)
+  skirmisher.takeHit(hits.shell75.damage)
   assert.equal(skirmisher.dead, true, 'one shell kills him')
   scene.update(0, 0)
   scene.update(0, 0)
-  assert.equal(enemy.health.current, before - 10, 'his mortar pays once')
-  bearer.takeHit(30)
+  const cost = enemy.health.maximum / 10
+  assert.equal(enemy.health.current, before - cost, 'his mortar pays a tenth of its health, once')
+  bearer.takeHit(hits.shell75.damage)
   scene.update(0, 0)
-  assert.equal(enemy.health.current, before - 20)
+  assert.equal(enemy.health.current, before - 2 * cost)
   assert.equal(own.dead || enemy.dead, false, 'the round is still won by a mortar alone')
 })

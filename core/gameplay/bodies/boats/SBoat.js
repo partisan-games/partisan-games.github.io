@@ -5,18 +5,18 @@ import Bullet from '../projectiles/Bullet.js'
 import { hullEntry } from '../projectiles/hits.js'
 import { turn } from '../../angles.js'
 import geometry from '../../sBoatGeometry.js'
+import { hits, toughness } from '../../durability.js'
 
 /**
  * A German S-boat seen from above: cruising and full speed in
  * metres a second; how fast the hull and the guns turn, in radians a second; seconds between rounds; rounds in a burst
  * and seconds between bursts and before the first; the nearest and farthest its guns fire, in metres, once they are on
- * aim within `onAim` radians; its bullets' speed and damage; its health, as the strongest enemy of Čamac (its
- * "kraljica"), some thirty rounds of the partisan boat; and the seconds its sinking hull stays a
+ * aim within `onAim` radians; its bullets' speed and the damage of its 20 mm rounds; and the seconds its sinking hull stays a
  * surface the boats run into, and the seconds it takes to sink out of sight.
  */
 export const sBoat = {
   cruise: 4.4, turn: .65, gunTurn: 1.2, interval: .22, burst: 3, burstWait: 4, firstBurst: 1.8, nearest: 6.4,
-  reach: 26, onAim: .08, bulletSpeed: 20, damage: 5, health: 300, surfaceTime: 2.6, sinkTime: 5,
+  reach: 26, onAim: .08, bulletSpeed: 20, damage: hits.cannon20.damage, surfaceTime: 2.6, sinkTime: 5,
 }
 /** Its two deck guns, as shares of its length ahead of its middle. */
 const { mounts } = geometry
@@ -61,7 +61,7 @@ const states = {
  */
 export default class SBoat extends Body {
   constructor({ lane = 0, clock, targets = [], canFire = () => true, random = Math.random, view = null, ...rest } = {}) {
-    super({ size: { length: 32.76, height: 1.2, width: 5.06 }, health: sBoat.health, yaw: Math.PI, ...rest, states })
+    super({ size: { length: 32.76, height: 1.2, width: 5.06 }, ...toughness('ship'), yaw: Math.PI, ...rest, states })
     Object.assign(this, { lane, targets, canFire, clock })
     this.course = this.yaw
     this.gunYaw = this.yaw
@@ -71,7 +71,7 @@ export default class SBoat extends Body {
     this.reload = new Cooldown({ seconds: sBoat.interval, clock })
     this.burstWait = new Cooldown({ seconds: sBoat.burstWait, clock })
     this.burstWait.start(sBoat.firstBurst)
-    this.bullets = new ProjectilePool(() => new Bullet({ view, damage: { min: sBoat.damage, max: sBoat.damage }, random }))
+    this.bullets = new ProjectilePool(() => new Bullet({ view, damage: { min: sBoat.damage, max: sBoat.damage }, explosive: true, random }))
   }
 
   get forward() {

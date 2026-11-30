@@ -6,14 +6,16 @@ import { hullEntry } from '../projectiles/hits.js'
 import { turn } from '../../angles.js'
 import profiles from '../../patrolBoatProfiles.js'
 import reinforcementVessels from '../../reinforcementVessels.js'
+import { hits, toughness } from '../../durability.js'
 
+/** Each German vessel, as tough as its kind of `durability`: the skiff a small boat, the launch a patrol boat, the rest ships. */
 export const patrolBoatKinds = {
-  ...reinforcementVessels,
-  'german-skiff': { ...profiles['german-skiff'], speed: 5.6, health: 30 },
-  'german-launch': { ...profiles['german-launch'], speed: 4.8, health: 60 },
-  'german-patrol-vessel': { ...profiles['german-patrol-vessel'], speed: 3.8, health: 120 },
+  ...Object.fromEntries(Object.entries(reinforcementVessels).map(([id, vessel]) => [id, { ...vessel, ...toughness('ship') }])),
+  'german-skiff': { ...profiles['german-skiff'], speed: 5.6, ...toughness('smallBoat') },
+  'german-launch': { ...profiles['german-launch'], speed: 4.8, ...toughness('patrolBoat') },
+  'german-patrol-vessel': { ...profiles['german-patrol-vessel'], speed: 3.8, ...toughness('ship') },
 }
-export const patrolBoat = { turn: 1.1, reach: 25, interval: .22, burst: 3, wait: 2.5, damage: 3, surface: 2.6, sink: 5 }
+export const patrolBoat = { turn: 1.1, reach: 25, interval: .22, burst: 3, wait: 2.5, damage: hits.machineGun.damage, surface: 2.6, sink: 5 }
 const stop = body => {
   body.vx = body.vz = 0
 }
@@ -31,7 +33,7 @@ const states = {
 export default class PatrolBoat extends Body {
   constructor({ kind = patrolBoatKinds['german-launch'], clock, targets = [], random = Math.random,
     canFire = () => true, lane = 0, view = null, ...options } = {}) {
-    super({ size: kind.size, health: kind.health, yaw: Math.PI, ...options, states })
+    super({ size: kind.size, health: kind.health, bulletShare: kind.bulletShare, yaw: Math.PI, ...options, states })
     Object.assign(this, { kind, clock, targets, canFire, lane })
     this.course = this.yaw
     this.rounds = this.bursts = 0

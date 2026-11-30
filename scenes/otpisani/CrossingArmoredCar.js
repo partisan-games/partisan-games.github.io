@@ -4,25 +4,28 @@ import ActorAtlas from '/core/actor/ActorAtlas.js'
 import { gunCarrierPictures } from '/core/actor/vehicles/GunCarrierSprite.js'
 import { gunCarrierKinds } from '/core/gameplay/bodies/vehicles/GunCarrier.js'
 import Sound from '/core/io/audio/SoundSource.js'
+import { hits } from '/core/gameplay/durability.js'
+import { frontSoldier } from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
 
 /**
  * Each one's gun while it is in sight: the armoured car's 20 mm cannon in short, hard bursts, the half-track's machine
- * gun in lighter, more frequent ones, so that crossing the screen either takes about a seventh of the player's health.
+ * gun in lighter, more frequent ones; as a soldier's, few of their rounds hit the player in his cover.
  */
-const guns = { armoredCar: { interval: 1.2, damage: 3 }, halftrack: { interval: .9, damage: 2 } }
+const guns = { armoredCar: { interval: 1.2, damage: hits.cannon20.damage * frontSoldier.hitShare },
+  halftrack: { interval: .9, damage: hits.machineGun.damage * frontSoldier.hitShare } }
 /** How long a burst shows its firing pictures. */
 const burst = .4
 
 /**
  * A German armoured car (`armoredCar`, the Sd.Kfz. 222) or half-track (`halftrack`, the Sd.Kfz. 251) that crosses the
  * street as the tank does, at its own speed and size in metres, `pixelsPerMeter` on the screen, its wheels on `feet`:
- * bullets glance off it and one grenade on it wrecks it, which leaves it burnt out where it stopped. While it is in
+ * bullets glance off it and grenades wreck it, which leaves it burnt out where it stopped. While it is in
  * sight of the `camera` (`cameraX`, `width`) it fires, each burst hitting the player through `onShot(damage)`.
  */
 export default class CrossingArmoredCar extends CrossingVehicle {
   constructor({ kind, onShot = () => {}, ...place }) {
     const { size, speed } = gunCarrierKinds[kind]
-    super({ ...place, speed, length: size.length, armor: 1, gun: new VehicleGun(guns[kind]) })
+    super({ ...place, speed, length: size.length, durability: kind, gun: new VehicleGun(guns[kind]) })
     this.picture = gunCarrierPictures[kind]
     this.sheet = new ActorAtlas(this.picture)
     this.children = [this.sheet]

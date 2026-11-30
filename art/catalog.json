@@ -3824,6 +3824,13 @@
        "folders": []
       },
       {
+       "name": "molotov",
+       "files": [
+        ["model.glb",0.5]
+       ],
+       "folders": []
+      },
+      {
        "name": "mortar-81-mod35",
        "files": [
         ["model.glb",0.3],

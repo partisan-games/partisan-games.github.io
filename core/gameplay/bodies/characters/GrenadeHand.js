@@ -3,11 +3,13 @@ import Grenade, { lob } from '../projectiles/Grenade.js'
 /**
  * Hand grenades: the seconds their fuse burns, and how far a soldier lobs one, in metres, where it lands after
  * `flight` seconds. The German stick grenade (M24) burns 4.5 s and throws farther on its handle than the Yugoslav
- * spoon grenade (kašikara), which burns 4 s.
+ * spoon grenade (kašikara), which burns 4 s. A Molotov cocktail, a heavier bottle, flies shorter and `shatters` in fire
+ * where it lands.
  */
 export const grenades = {
   stick: { fuse: 4.5, distance: 25, flight: 2 },
   spoon: { fuse: 4, distance: 20, flight: 1.8 },
+  molotov: { fuse: Infinity, shatters: true, distance: 15, flight: 1.6 },
 }
 
 /**
@@ -18,7 +20,7 @@ export const grenades = {
 export const tossGrenade = { release: 1.2, hand: { ahead: .4, up: 1.7 } }
 
 /**
- * A character's hand with one grenade of a `kind` of `grenades`: when his `special` swing, his `throwing`, reaches
+ * A character's hand with one grenade of a `kind` of `grenades`: when his `throw` swing, his `throwing`, reaches
  * its release, the grenade leaves it to land on the point `throwAt` gave, or else its distance ahead of him the way he
  * faces, unless the last one still flies; a nearer throw flies lower and shorter, as a lob does.
  * `grenade` is a body of its own, which the scene adds to its world with its view; `onBurst(point)` is for the world
@@ -29,7 +31,7 @@ export default class GrenadeHand {
   constructor(thrower, { kind = grenades.stick, throwing = tossGrenade, onBurst, isBlocked } = {}) {
     Object.assign(this, { thrower, kind, throwing })
     this.grenade = new Grenade({ onBurst, isBlocked, groundAt: (x, z) => thrower.groundAt(x, z), gravity: thrower.gravity,
-      fuse: kind.fuse })
+      fuse: kind.fuse, shatters: kind.shatters })
     this.released = false
     this.target = null
   }
@@ -41,7 +43,7 @@ export default class GrenadeHand {
 
   update() {
     const { swing } = this.thrower
-    if (swing?.kind !== 'special') this.released = false
+    if (swing?.kind !== 'throw') this.released = false
     else if (!this.released && swing.time >= swing.length - this.throwing.release) this.release()
   }
 

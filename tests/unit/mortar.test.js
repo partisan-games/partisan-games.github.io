@@ -63,14 +63,14 @@ for (const [distance, random] of [[25, .5], [45, .1]])
     const target = new Mortar({ x: 10 })
     const piece = new Mortar({ x: target.x + distance, yaw: Math.PI, targets: [target] })
     const ai = new CannonAI({ cannon: piece, target, clock, random: () => random })
-    for (let shot = 0; shot < 8 && target.health.current === 100; shot++) {
+    for (let shot = 0; shot < 8 && target.health.current === target.health.maximum; shot++) {
       clock.advance(1.2)
       ai.update()
       assert.ok(piece.hasActiveShot)
       while (piece.hasActiveShot) piece.update(1 / 60)
       ai.beginTurn()
     }
-    assert.ok(target.health.current < 100)
+    assert.ok(target.health.current < target.health.maximum)
   })
 
 for (const way of [1, -1])

@@ -1,17 +1,18 @@
 import Body from '../Body.js'
 import Bomb from '../projectiles/Bomb.js'
 import { fall } from './wreck.js'
+import { toughness } from '../../durability.js'
 
 /**
  * A Ju 87: its level speed, faster than a plane takes off, and its speed straight down, in metres a second; how fast
  * it climbs back to its height after a dive; how fast its nose turns, in radians a second, slow enough that it bends
  * into the dive and out of it in wide arcs; the shallowest dive it
  * takes, in radians below level; how far it sees a target to dive on, how close to the point it aims at a bomb let go
- * must fall, and how high above that point it lets its bomb go at the latest, in metres; its own health in bullet damage, more than a fighter's. Measured from the earlier pixel
+ * must fall, and how high above that point it lets its bomb go at the latest, in metres. It is as tough as a dive bomber of `durability`. Measured from the earlier pixel
  * Ju 87 at 30.8 px a metre.
  */
 export const diveBomber = {
-  speed: 11.69, diveSpeed: 16.89, climb: 9, pitchRate: 1.2, shallowest: .6, reach: 21.07, spread: .5, releaseHeight: 11.5, health: 60,
+  speed: 11.69, diveSpeed: 16.89, climb: 9, pitchRate: 1.2, shallowest: .6, reach: 21.07, spread: .5, releaseHeight: 11.5,
 }
 
 /** Its speed with its nose at `pitch`: the steeper it dives, the faster. */
@@ -40,7 +41,7 @@ const states = {
  */
 export default class DiveBomber extends Body {
   constructor({ canFire = () => true, groundAt = () => 0, onImpact = () => {}, onCrash = () => {}, ...rest } = {}) {
-    super({ size: { length: 8.11, height: 3, width: 9.86 }, health: diveBomber.health, ...rest, states })
+    super({ size: { length: 8.11, height: 3, width: 9.86 }, ...toughness('diveBomber'), ...rest, states })
     Object.assign(this, { canFire, groundAt, onCrash })
     this.crashed = false
     this.bomb = new Bomb({ gravity: this.gravity, groundAt, onImpact })

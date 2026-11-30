@@ -4,29 +4,30 @@ import ProjectilePool from '../projectiles/ProjectilePool.js'
 import Bullet from '../projectiles/Bullet.js'
 import geometry from '../../reinforcementGeometry.js'
 import { modelStatistics } from '../../modelStatistics.js'
+import { hits, toughness } from '../../durability.js'
 
 /**
- * Each kind of machine-gun carrier: its hit box with its crew, in metres, sized from its picture; its health in bullet
- * damage; how fast it drives, in metres a second; how far it fires, in metres; and its gun: seconds between rounds, rounds in a burst, seconds of
- * rest after a burst and before the first, the round speed in metres a second, the little of a tank's health a round
- * takes, and where it fires from, ahead of the middle and above it. The half-track is stronger and slower than the
+ * Each kind of machine-gun carrier: its hit box with its crew, in metres, sized from its picture; its toughness of
+ * `durability`; how fast it drives, in metres a second; how far it fires, in metres; and its gun: seconds between
+ * rounds, rounds in a burst, seconds of rest after a burst and before the first, the round speed in metres a second,
+ * the damage of a round, and where it fires from, ahead of the middle and above it. The half-track is stronger and slower than the
  * motorcycle, and fires longer bursts; the armoured car's 20 mm cannon fires short, hard bursts.
  */
 export const gunCarrierKinds = {
   motorcycle: {
     physical: modelStatistics['bmw-r75'],
-    size: { length: 3.56, height: 2.1, width: 1.7 }, health: 30, speed: 5.5, reach: 25,
-    gun: { reload: .12, burst: 6, pause: 2.5, firstShot: 1, speed: 35, damage: 2, ...geometry.motorcycle },
+    size: { length: 3.56, height: 2.1, width: 1.7 }, ...toughness('motorcycle'), speed: 5.5, reach: 25,
+    gun: { reload: .12, burst: 6, pause: 2.5, firstShot: 1, speed: 35, damage: hits.machineGun.damage, ...geometry.motorcycle },
   },
   halftrack: {
     physical: modelStatistics['sdkfz-251'],
-    size: { length: 5.8, height: 2.2, width: 2.1 }, health: 90, speed: 3.6, reach: 28,
-    gun: { reload: .1, burst: 10, pause: 2.8, firstShot: 1.2, speed: 36, damage: 2, ...geometry.sdkfz251 },
+    size: { length: 5.8, height: 2.2, width: 2.1 }, ...toughness('halftrack'), speed: 3.6, reach: 28,
+    gun: { reload: .1, burst: 10, pause: 2.8, firstShot: 1.2, speed: 36, damage: hits.machineGun.damage, ...geometry.sdkfz251 },
   },
   armoredCar: {
     physical: modelStatistics['sdkfz-222'],
-    size: { length: 4.8, height: 2, width: 1.95 }, health: 60, speed: 4.8, reach: 30,
-    gun: { reload: .25, burst: 4, pause: 2.2, firstShot: 1.4, speed: 40, damage: 4, ...geometry.sdkfz222 },
+    size: { length: 4.8, height: 2, width: 1.95 }, ...toughness('armoredCar'), speed: 4.8, reach: 30,
+    gun: { reload: .25, burst: 4, pause: 2.2, firstShot: 1.4, speed: 40, damage: hits.cannon20.damage, explosive: true, ...geometry.sdkfz222 },
   },
 }
 
@@ -58,7 +59,7 @@ const states = {
 export default class GunCarrier extends Body {
   constructor({ kind = gunCarrierKinds.motorcycle, clock, targets = [], canFire = () => true, random = Math.random, view = null,
     ...rest } = {}) {
-    super({ size: kind.size, health: kind.health, ...rest, states })
+    super({ size: kind.size, health: kind.health, bulletShare: kind.bulletShare, ...rest, states })
     Object.assign(this, { kind, targets, canFire })
     this.physical = kind.physical
     const { gun } = kind
@@ -67,7 +68,7 @@ export default class GunCarrier extends Body {
     this.pause = new Cooldown({ seconds: gun.pause, clock })
     this.pause.start(gun.firstShot)
     this.burstFired = 0
-    this.bullets = new ProjectilePool(() => new Bullet({ view, damage: { min: gun.damage, max: gun.damage }, random }))
+    this.bullets = new ProjectilePool(() => new Bullet({ view, damage: { min: gun.damage, max: gun.damage }, explosive: gun.explosive, random }))
   }
 
   /** The way it faces and drives: 1 right, -1 left. */

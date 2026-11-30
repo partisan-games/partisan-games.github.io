@@ -2,13 +2,13 @@ import { test, before } from 'node:test'
 import assert from 'node:assert/strict'
 import { createPageElements } from './helpers/dom.js'
 import { loadImages } from './helpers/images.js'
-import { addressByIds } from './helpers/catalogAddress.js'
 
-let kinds, createCatalog, findStory, groupOf
+let kinds, createCatalog, findStory, groupOf, addressByIds
 before(async() => {
   createPageElements()
   ;({ default: kinds } = await import('/catalog/stories/index.js'))
   ;({ createCatalog, findStory, groupOf } = await import('/catalog/catalog.js'))
+  ;({ addressByIds } = await import('./helpers/catalogAddress.js'))
 })
 
 test('redrawn scenery has its own entries, loads the game art and fits the stage', async t => {

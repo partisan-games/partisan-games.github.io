@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { Ammo } from './index.js'
 import Cooldown from '/core/gameplay/Cooldown.js'
+import { hits } from '/core/gameplay/durability.js'
 
 /**
  * A tank's gun, a 37 mm as on the Renault and Hotchkiss of 1941: holding the trigger charges the range, and releasing
@@ -9,7 +10,7 @@ import Cooldown from '/core/gameplay/Cooldown.js'
  * `radius` metres, less the farther off, and throws loose things within it away at up to `throw` metres a second.
  * A target nearer than `hitWidth` metres to the line of fire is hit outright.
  */
-export const tankGun = { reload: 1.5, range: [20, 120], charge: 50, radius: 4, damage: 100, throw: 12, hitWidth: .8 }
+export const tankGun = { reload: 1.5, range: [20, 120], charge: 50, radius: 4, damage: hits.shell37.damage, throw: 12, hitWidth: .8 }
 export const shellFlight = { speed: 260, minimumTime: .12 }
 
 const point = new THREE.Vector3(), away = new THREE.Vector3()

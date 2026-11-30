@@ -19,7 +19,6 @@ export const games = {
   otpisani: { year: '1944', title: 'Liberation of Belgrade', subtitle: 'Kill the Occupier!' },
   tenkici: { year: '1944–1945', title: 'Syrmian Front', subtitle: 'Tank Duel (2P)' },
   'to-trieste': { year: '1945', title: 'Trieste Operation', subtitle: 'To Trieste!' },
-  bitka: { year: '1941', title: 'The Germans Advance', subtitle: 'Partisan Games promo' },
   locomotive: { year: '1942', title: 'Partisan Railway', subtitle: 'Locomotive' },
   'liberated-city': { year: '1942', title: 'Bihać Republic', subtitle: 'Liberated City Tour' },
 }

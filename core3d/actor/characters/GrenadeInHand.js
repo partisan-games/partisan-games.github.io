@@ -23,7 +23,7 @@ export default class GrenadeInHand {
 
   update() {
     const { holder, held } = this
-    held.visible = holder.thrower.alive && holder.thrower.swing?.kind === 'special' && !holder.released
+    held.visible = holder.thrower.alive && holder.thrower.swing?.kind === 'throw' && !holder.released
       && !holder.grenade.active
     // at its own size, whatever the scale of the bones
     if (held.visible) held.scale.setScalar(1 / this.hand.getWorldScale(scale).x)

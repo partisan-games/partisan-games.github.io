@@ -5,6 +5,7 @@ import GameClock from '/core/runtime/GameClock.js'
 import Body from '/core/gameplay/bodies/Body.js'
 import { createPageElements } from './helpers/dom.js'
 import { loadAtlas } from './helpers/atlas.js'
+import { durability } from '/core/gameplay/durability.js'
 
 test('native 40 px/m hulls retain the level scale instead of inheriting the former 25 px/m source scale', async() => {
   createPageElements()
@@ -59,6 +60,6 @@ for (const [id, kind] of Object.entries(patrolBoatKinds))
     assert.equal(boat.sunk, true)
     assert.equal(boat.afloat, false)
     assert.deepEqual([boat.x, boat.z], position)
-    assert.ok(kind.health < 300, 'the S-boat remains the strongest enemy')
+    assert.ok(kind.health <= durability.ship.health, 'no vessel is tougher than the S-boat, a ship')
   })
 

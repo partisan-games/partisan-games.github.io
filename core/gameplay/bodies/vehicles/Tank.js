@@ -4,6 +4,7 @@ import Cooldown from '../../Cooldown.js'
 import ProjectilePool from '../projectiles/ProjectilePool.js'
 import Shell, { shell } from '../projectiles/Shell.js'
 import { modelStatistics } from '../../modelStatistics.js'
+import { toughness } from '../../durability.js'
 
 /**
  * Measured from the earlier pixel tank at 25 px a metre and 30 frames a second. `thrust` is metres a second squared
@@ -15,14 +16,17 @@ import { modelStatistics } from '../../modelStatistics.js'
  * share of its thrust, and its gun with the `breakdown.gun` chance, after which it reloads `longerReload` times as long.
  */
 export const tank = {
-  health: 100, thrust: 25.78, reverse: .6, recoil: .97, reloadTime: 1, burnBelow: .2,
+  thrust: 25.78, reverse: .6, recoil: .97, reloadTime: 1, burnBelow: .2,
   keep: { moving: .9 ** 30, standing: .7 ** 30 }, standingBelow: .0044,
   barrelSpeed: .5, highestBarrel: Math.PI * .2, aimReach: 259.6, shellSpeed: 20.24, shellFall: 3.61 / earthGravity,
   breakdown: { drive: .2, gun: .2, slower: .5, longerReload: 2 },
 }
 
-/** How a model of tank drives and fights against the plain one: its speed and the damage of its shells as shares, and its health. */
-const plainPerformance = { speed: 1, firepower: 1, health: tank.health }
+/**
+ * How a model of tank drives and fights against the plain one, a medium tank with a 75 mm gun: its speed and the
+ * damage of its shells as shares, and its toughness.
+ */
+const plainPerformance = { speed: 1, firepower: 1, ...toughness('mediumTank') }
 
 /**
  * The hit box and the barrel of each tank in metres: its pivot ahead of the centre and above it, at the front of the
@@ -58,7 +62,7 @@ export default class Tank extends Body {
     groundAt = () => 0, cruise = 1, march = 0, reloadTime = tank.reloadTime, canFire = () => true, random = Math.random,
     breakdown = tank.breakdown, rearAim = true, performance = plainPerformance, ...rest } = {}) {
     const model = { ...plainPerformance, ...performance }
-    super({ size: kind.size, health: model.health, ...rest, states })
+    super({ size: kind.size, health: model.health, bulletShare: model.bulletShare, ...rest, states })
     this.performance = model
     this.physical = model.physical ?? kind.physical
     Object.assign(this, { kind, targets, bounds, cruise, march, canFire, random })

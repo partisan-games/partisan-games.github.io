@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import FighterBomber, { fighterBomber } from '/core/gameplay/bodies/aircraft/FighterBomber.js'
 import AttackPlane from '/core/gameplay/bodies/aircraft/AttackPlane.js'
 import GameClock from '/core/runtime/GameClock.js'
+import { durability } from '/core/gameplay/durability.js'
 
 /** The plane in the middle of a 100 by 70 m view, on its own clock. */
 function planeAlone(options = {}) {
@@ -58,30 +59,31 @@ test('hits take its energy, under half of which it is damaged, and it falls when
   assert.deepEqual(body.states, ['move', 'attack', 'dead'])
   body.shield = 1
   body.takeHit(1)
-  assert.equal(body.health.current, fighterBomber.health, 'safe while shielded')
+  assert.equal(body.health.current, durability.fighter.health, 'safe while shielded')
   live(1.1)
-  body.takeHit(fighterBomber.health / 2)
+  body.takeHit(durability.fighter.health / 2)
   assert.equal(body.damaged, false)
   body.takeHit(1)
   assert.equal(body.damaged, true)
   body.repair(1)
-  assert.equal(body.health.current, fighterBomber.health, 'repaired up to its full energy, no more')
-  assert.equal(body.takeHit(fighterBomber.health), true)
+  assert.equal(body.health.current, durability.fighter.health, 'repaired up to its full energy, no more')
+  assert.equal(body.takeHit(durability.fighter.health), true)
   assert.equal(body.state, 'dead')
   body.repair(1)
   assert.equal(body.dead, true, 'a shot down plane is not repaired')
 })
 
-test('flying into an enemy plane takes a hit off it and energy off the plane, which is then safe a moment; while shielded it does not', () => {
+test('flying into an enemy plane takes the same blow off both, and the plane is then safe a moment; while shielded it does not', () => {
   const clock = new GameClock()
   const enemy = new AttackPlane({ x: 50, z: 50, clock })
   const { body, live } = planeAlone({ solids: [enemy] })
   body.shield = 1
   live(1 / 60)
   assert.equal(enemy.alive, true)
+  assert.equal(enemy.health.current, enemy.health.maximum)
   live(1)
-  assert.equal(enemy.alive, false)
-  assert.equal(body.health.current, fighterBomber.health - fighterBomber.crash.damage)
+  assert.equal(enemy.health.current, enemy.health.maximum - fighterBomber.crash.damage)
+  assert.equal(body.health.current, durability.fighter.health - fighterBomber.crash.damage)
   assert.ok(body.shield > 0)
 })
 
@@ -115,6 +117,6 @@ test('each plane model flies, fires and holds out as its performance says', asyn
   const yak = fly('yak'), breguet = fly('breguet')
   assert.ok(yak.speed > breguet.speed)
   assert.ok(yak.damage > breguet.damage)
-  assert.ok(breguet.health > yak.health)
+  assert.ok(yak.health > breguet.health, 'a fighter holds out longer than the light Breguet')
   assert.ok(breguet.bombs > yak.bombs)
 })

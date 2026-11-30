@@ -4,22 +4,24 @@ import Cooldown from '../../Cooldown.js'
 import ProjectilePool from '../projectiles/ProjectilePool.js'
 import Bullet from '../projectiles/Bullet.js'
 import { hullEntry } from '../projectiles/hits.js'
+import { durability, hits, toughness } from '../../durability.js'
 
 /**
  * A fighter-bomber seen from above, measured from the earlier pixel plane at 10 px a metre and 60 frames a second:
  * the push of a key in metres a second squared and the share of that speed kept each second; seconds between shots
- * and the bullet speed; the bombs it starts with; its energy,
- * in the hits of a bullet it takes, the energy flying into a plane takes and the seconds it is safe after that.
+ * and the bullet speed; the bombs it starts with; the damage flying into a plane deals to each of them, a third of a
+ * fighter's health, and the seconds it is safe after that. It is as tough as a fighter of `durability`, and each of its
+ * bullets deals a machine-gun round's damage times its model's firepower.
  */
 export const fighterBomber = {
   thrust: 186, keep: .9 ** 60, reload: .1, bulletSpeed: 100, bombs: 3,
-  health: 10, crash: { damage: 3, shield: 1 },
+  crash: { damage: durability.fighter.health / 3, shield: 1 },
 }
 /**
  * How a model of fighter-bomber flies and fights against the plain one: its speed and the damage of each bullet as
- * shares, the hits it takes and the bombs it carries.
+ * shares, its toughness and the bombs it carries.
  */
-export const plainPerformance = { speed: 1, firepower: 1, health: fighterBomber.health, bombs: fighterBomber.bombs }
+export const plainPerformance = { speed: 1, firepower: 1, ...toughness('fighter'), bombs: fighterBomber.bombs }
 /** The guns of each fire level, from the start up: metres across from the nose, radians off straight ahead. */
 export const fireLevels = [
   [{ across: 0, angle: 0 }],
@@ -39,7 +41,7 @@ const states = {
  * the scene moves), at its height (`lift` 1) or lower down to the ground (`lift` 0). Hits take its energy, and it is shot
  * down when none is left, unless it is safe: for `shield` seconds, which the scene gives it, and below
  * its height, out of the fight. Its guns hit the living ones of `targets`; flying into a living one of `solids` takes
- * one hit off that one and `crash.damage` off itself. Its bombs are the scene's to burst. `clock` is the game clock, and it fires only while
+ * `crash.damage` off both. Its bombs are the scene's to burst. `clock` is the game clock, and it fires only while
  * `canFire()`.
  */
 export default class FighterBomber extends Body {
@@ -49,7 +51,7 @@ export default class FighterBomber extends Body {
     Object.assign(this, { targets, solids, bounds, canFire, distanceScale })
     this.fireLevel = 0
     /** The damage every one of its bullets takes, which its model sets. */
-    this.bulletDamage = { min: 1, max: 1 }
+    this.bulletDamage = { min: hits.machineGun.damage, max: hits.machineGun.damage }
     this.equip(performance)
     this.bombsDropped = 0
     /** The seconds it is safe after flying into a plane, or as long as the scene gives it. */
@@ -64,7 +66,7 @@ export default class FighterBomber extends Body {
     this.performance = { ...plainPerformance, ...performance }
     this.health = new Health({ maximum: this.performance.health })
     this.bombs = this.performance.bombs
-    this.bulletDamage.min = this.bulletDamage.max = this.performance.firepower
+    this.bulletDamage.min = this.bulletDamage.max = hits.machineGun.damage * this.performance.firepower
   }
 
   /** It faces up the view. */
@@ -147,7 +149,7 @@ export default class FighterBomber extends Body {
     if (this.dead || this.invulnerable) return
     const crashed = this.solids.find(body => body.alive && this.overlaps(body))
     if (!crashed) return
-    crashed.takeHit(1)
+    crashed.takeHit(fighterBomber.crash.damage)
     this.takeHit(fighterBomber.crash.damage)
     if (this.alive) this.shield = fighterBomber.crash.shield
   }

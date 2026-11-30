@@ -7,6 +7,7 @@ import Tower, { tower } from '/core/gameplay/bodies/buildings/Tower.js'
 import WarplaneKeys from '/core/gameplay/controllers/WarplaneKeys.js'
 import Interceptor, { interceptor } from '/core/gameplay/bodies/aircraft/Interceptor.js'
 import GunTurrets, { gunTurrets } from '/core/gameplay/bodies/aircraft/GunTurrets.js'
+import { durability } from '/core/gameplay/durability.js'
 
 const near = (actual, expected, within = 1e-6) => assert.ok(Math.abs(actual - expected) <= within, `${actual} is not ${expected}`)
 
@@ -178,7 +179,7 @@ test('a fighter set to fly on holds its fire, wings level; set to land, it glide
 test('a fighter shot down falls to the ground and lies there', () => {
   const clock = new GameClock(), bomber = new Warplane({ clock })
   const fighter = new Interceptor({ target: bomber, clock, groundAt: () => 3, y: 40, z: -100 })
-  fighter.takeHit(interceptor.health)
+  fighter.takeHit(durability.fighter.health)
   play(clock, [fighter], 5)
   assert.equal(fighter.airborne, false)
   near(fighter.y, 3 + fighter.size.height / 2)
@@ -249,7 +250,7 @@ test('the guns aim only at a living fighter within their range', () => {
   assert.equal(guns.target, null)
   far.z = -50
   assert.equal(guns.target, far)
-  far.takeHit(interceptor.health)
+  far.takeHit(durability.fighter.health)
   assert.equal(guns.target, null)
 })
 

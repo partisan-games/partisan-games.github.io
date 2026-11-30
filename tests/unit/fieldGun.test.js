@@ -68,10 +68,10 @@ test('a fast shot that crosses the whole gun in one step bursts at its near side
   assert.equal(ball.state, 'burst')
   assert.ok(ball.x > target.carriage.x && ball.x < target.muzzle.x + .5, `at the near side: ${ball.x}`)
   ball.update(.14)
-  assert.equal(target.health.current, 100)
+  assert.equal(target.health.current, target.health.maximum)
   assert.equal(shooter.hasActiveShot, true, 'the turn waits for the damage')
   ball.update(.02)
-  assert.ok(target.health.current < 100)
+  assert.ok(target.health.current < target.health.maximum)
   assert.equal(shooter.hasActiveShot, false)
 })
 
@@ -92,13 +92,13 @@ test('of the ground and the gun, whichever a shot reaches first in a step ends i
   assert.equal(short.hit.target, undefined)
   assert.equal(blasts.length, 1, 'and digs a crater')
   short.ball.update(.2)
-  assert.equal(target.health.current, 100)
+  assert.equal(target.health.current, target.health.maximum)
 
   const over = flight({ x: target.x + 3, y: target.y - .75 }, { x: -50, y: -10 })
   assert.equal(over.hit.target, target, 'it stops on the gun, above the ground')
   assert.ok(over.ball.y > cannonball.radius)
   over.ball.update(.2)
-  assert.ok(target.health.current < 100)
+  assert.ok(target.health.current < target.health.maximum)
   assert.equal(blasts.length, 2, 'a hit too digs a crater under it')
 })
 

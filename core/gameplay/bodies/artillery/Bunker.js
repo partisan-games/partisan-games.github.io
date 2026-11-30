@@ -2,13 +2,14 @@ import Body from '../Body.js'
 import Cooldown from '../../Cooldown.js'
 import ProjectilePool from '../projectiles/ProjectilePool.js'
 import Bullet from '../projectiles/Bullet.js'
+import { hits, toughness } from '../../durability.js'
 
 /**
  * The machine gun of a bunker: seconds between rounds, rounds in a burst, seconds of rest after a burst and before the
- * first, the round speed in metres a second, and the little of a tank's health a round takes; and the bunker's health,
- * which any shell takes.
+ * first, the round speed in metres a second, and the damage of a machine-gun round, which does not get through a tank's
+ * armour; the bunker is as tough as a bunker of `durability`.
  */
-export const bunker = { reload: .13, burst: 5, pause: 4, firstShot: 1.5, speed: 35.99, damage: 3, health: 10 }
+export const bunker = { reload: .13, burst: 5, pause: 4, firstShot: 1.5, speed: 35.99, damage: hits.machineGun.damage }
 
 /**
  * Each kind of bunker: its hit box in metres and where its gun fires from, ahead of its middle and above it: a
@@ -33,7 +34,7 @@ const states = {
  */
 export default class Bunker extends Body {
   constructor({ kind = bunkerKinds.pillbox, clock, targets = [], canFire = () => true, random = Math.random, view = null, ...rest } = {}) {
-    super({ size: kind.size, health: bunker.health, ...rest, states })
+    super({ size: kind.size, ...toughness('bunker'), ...rest, states })
     Object.assign(this, { kind, targets, canFire })
     this.aimPoint = null
     this.reload = new Cooldown({ seconds: bunker.reload, clock })

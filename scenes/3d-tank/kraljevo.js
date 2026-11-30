@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { hits } from '/core/gameplay/durability.js'
 import { loadModel } from '/core3d/loaders.js'
 import { loadedModel } from '/core3d/assets/models.js'
 import Milutin, { models as monumentModels } from '/core3d/actor/buildings/Milutin.js'
@@ -50,11 +51,9 @@ export const kraljevo = {
   bunker: { x: -30, z: 72 },
   // the two German guns behind the trench, either side of the road, which fire at the tank (owner, 2026-11-28)
   guns: [{ x: 8, z: 76 }, { x: -8, z: 76 }],
-  // what the tank takes before it is destroyed: a shell of a gun takes `enemyGun.damage`
-  armor: { health: 500 },
-  // a stick grenade that bursts within `tank` metres of the tank's middle takes `damage` of its armour, a fifth, and
-  // kills a man within `men` metres of it, German or insurgent
-  grenade: { tank: 3, damage: 100, men: 3 },
+  // a stick grenade that bursts within `tank` metres of the tank's middle takes its damage, a fifth of a light tank,
+  // and kills a man within `men` metres of it, German or insurgent
+  grenade: { tank: 3, damage: hits.grenade.damage, men: 3 },
   school: { x: 31, z: 96 },
   street: { half: 13, from: 130, length: 18, gap: 2, houses: 4, height: [9, 13] },
   barricades: [58, 140, 175],
@@ -94,6 +93,11 @@ export const lines = [
 /** Every German post, line after line. */
 export const posts = lines.flat()
 
+const inSquare = ({ x, z }) => Math.hypot(x, z - kraljevo.square.z) < kraljevo.square.radius
+
+/** The town is taken when the tank and a living comrade are both on the square: the tank alone cannot hold it. */
+export const townTaken = (tank, comrades) => inSquare(tank) && comrades.some(comrade => comrade.alive && inSquare(comrade))
+
 /** How near a shooter his own parapet stands, in metres: he fires over it, not into it. */
 const parapet = 3.5
 
@@ -110,9 +114,6 @@ export function shotCover(cover) {
     return raycaster.intersectObjects(cover)[0]?.distance ?? Infinity
   }
 }
-
-/** How hard the dug-in Germans fire, in health; each reaches as far as his gun. */
-export const defence = { machineGun: { damage: [30, 50] }, rifle: { damage: [15, 35] } }
 
 /** The farming school: a two-storey public building of the town's kind. */
 const schoolKind = 'european-building'

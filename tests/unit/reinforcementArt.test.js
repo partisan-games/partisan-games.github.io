@@ -2,6 +2,7 @@ import { before, test, mock } from 'node:test'
 import assert from 'node:assert/strict'
 import { createPageElements } from './helpers/dom.js'
 import { loadAtlas } from './helpers/atlas.js'
+import { hits } from '/core/gameplay/durability.js'
 
 const ctx = { save() {}, restore() {}, translate() {}, rotate() {}, scale() {}, drawImage() {},
   beginPath() {}, arc() {}, fill() {} }
@@ -435,13 +436,13 @@ test('the partisan courier retains every pose and both real muzzle origins', asy
 test('a mine can be shot on the continuous path and stays destroyed', () => {
   const mine = new SeaMine({ x: 5, z: 3 })
   assert.ok(mine.hitTime({ x: 0, z: 3 }, { x: 10, z: 3 }) !== null)
-  mine.takeHit(20)
-  assert.equal(mine.state, 'dead')
+  mine.takeHit(hits.machineGun.damage)
+  assert.equal(mine.state, 'dead', 'one round sets it off')
   mine.update(1)
   assert.equal(mine.alive, false)
 })
 
-test('a deployed contact mine damages the player once and leaves no target in the next stage', async t => {
+test('a deployed contact mine sinks the player once and leaves no target in the next stage', async t => {
   const { default: Scene } = await import('/scenes/camac/Main.js')
   const scene = new Scene({ stage: 0 })
   scene.init()
@@ -451,13 +452,13 @@ test('a deployed contact mine damages the player once and leaves no target in th
   const point = field.pending[0]
   Object.assign(scene.player, point)
   scene.cameraX = scene.projection.point(scene.player).x
-  const before = scene.player.health.current
   field.update()
   const [{ body }] = field.mines
   assert.equal(body.dead, true)
-  assert.equal(scene.player.health.current, before - 35)
+  assert.equal(scene.player.dead, true, 'a contact mine sinks the boat')
+  const { hitsTaken } = scene.player
   field.update()
-  assert.equal(scene.player.health.current, before - 35, 'a detonated mine cannot hit twice')
+  assert.equal(scene.player.hitsTaken, hitsTaken, 'a detonated mine cannot hit twice')
   field.clear()
   assert.equal(scene.targets.includes(body), false)
   assert.equal(scene.children.includes(body), false)

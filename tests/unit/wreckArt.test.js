@@ -262,7 +262,7 @@ test('the player boat draws damage and then its wreck at the same size and bow p
   const bow = view.projection.point(boat.muzzle)
   assert.deepEqual(size, [71, 30.4])
   assert.equal(bodyImage(view), view.image)
-  boat.takeHit(60)
+  boat.takeHit(boat.health.maximum * .6)
   view.update(0)
   assert.equal(bodyImage(view), view.damageArt.image)
   boat.setState('dead')

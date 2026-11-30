@@ -6,17 +6,17 @@ import OverlayView from '/core3d/OverlayView.js'
 import campLayout from './campLayout.js'
 import CampEnvironment, { models as campModels } from './CampEnvironment.js'
 import { createCampGround, createCampHorizon, horizonColor } from './campTerrain.js'
-import { description as germanMachineGunner, models as germanMachineGunnerModels } from '/core3d/actor/derived/ww2/GermanMachineGunner.js'
-import { description as ssSoldier, models as ssSoldierModels } from '/core3d/actor/derived/ww2/SSSoldier.js'
-import { description as naziOfficer, models as naziOfficerModels } from '/core3d/actor/derived/ww2/NaziOfficer.js'
-import { description as germanFlameThrower, models as germanFlameThrowerModels } from '/core3d/actor/derived/ww2/GermanFlameThrower.js'
-import { description as germanSoldier, models as germanSoldierModels } from '/core3d/actor/derived/ww2/GermanSoldier.js'
+import { description as germanMachineGunner } from '/core3d/actor/derived/ww2/GermanMachineGunner.js'
+import { description as ssSoldier } from '/core3d/actor/derived/ww2/SSSoldier.js'
+import { description as naziOfficer } from '/core3d/actor/derived/ww2/NaziOfficer.js'
+import { description as germanFlameThrower } from '/core3d/actor/derived/ww2/GermanFlameThrower.js'
+import { description as germanSoldier } from '/core3d/actor/derived/ww2/GermanSoldier.js'
+import withClips, { guardClips, modelsOf } from '/core3d/actor/characters/withClips.js'
 import FirstAid, { models as firstAidModels } from '/core3d/objects/FirstAid.js'
 import { fpsControls } from '/ui/Controls.js'
 import { Snow, Fire } from '/core3d/Particles.js'
 import { createCrate, createRustyBarrel, createMetalBarrel, createPlayerBox } from '/core3d/geometry/index.js'
 import { requestModels } from '/core3d/assets/models.js'
-import { computerDamage } from '/core/gameplay/damage.js'
 import Input from '/core/io/Input.js'
 import { inputLayouts } from '/core/io/inputLayouts.js'
 import { icons } from '/core/io/icons.js'
@@ -38,7 +38,9 @@ import { texts } from '/scenes/texts.js'
 
 const text = texts['crveni-krst']
 
+/** The guards, who only patrol, chase and fire. */
 const soldiers = [germanMachineGunner, ssSoldier, naziOfficer, germanFlameThrower, germanSoldier]
+  .map(description => withClips(description, guardClips))
 const halt = 'halt.mp3'
 /** Everyone in the camp walks on snow. */
 const footing = 'snow'
@@ -57,8 +59,7 @@ export default class FpsBaseScene extends Scene3D {
 
   async init() {
     this.sceneAudio.output.preload(halt)
-    await requestModels([...germanMachineGunnerModels, ...ssSoldierModels, ...naziOfficerModels, ...germanFlameThrowerModels,
-      ...germanSoldierModels, ...firstAidModels, ...campModels, ...escapeModels, prisonerModel], { parallelAnimations: true })
+    await requestModels([...modelsOf(soldiers), ...firstAidModels, ...campModels, ...escapeModels, prisonerModel], { parallelAnimations: true })
     this.scene.background = createCampHorizon()
     this.scene.fog = new Fog(horizonColor, 55, 125)
     this.light = hemLight({ intensity: 1.25, skyColor: 0x9cabcf, groundColor: 0x36332e, scene: this.scene })
@@ -109,7 +110,7 @@ export default class FpsBaseScene extends Scene3D {
       const index = coords.findIndex(point => Math.hypot(point.x - this.player.x, point.z - this.player.z) > 12)
       const { x, z } = coords.splice(index, 1)[0]
       const soldier = sample(soldiers)
-      const { body, model } = makeCharacter(soldier, { x, z, targets: [this.player], damage: computerDamage, ground: footing,
+      const { body, model } = makeCharacter(soldier, { x, z, targets: [this.player], ground: footing,
         ...enemyWorld })
       weapons.register(body, model, soldier)
       const guard = new PursuitAI(body, { target: this.player, candidates: this.prisoners,

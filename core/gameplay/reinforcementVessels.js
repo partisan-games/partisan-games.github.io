@@ -11,8 +11,7 @@ export default {
       'across': -0.3375
     },
     'gunOffset': 0,
-    'speed': 3.2,
-    'health': 160
+    'speed': 3.2
   },
   'mfp': {
     'size': {
@@ -25,8 +24,7 @@ export default {
       'across': -2.7
     },
     'gunOffset': 3.141592653589793,
-    'speed': 2.2,
-    'health': 200
+    'speed': 2.2
   },
   'vorpostenboot': {
     'size': {
@@ -39,7 +37,6 @@ export default {
       'across': -0.1375
     },
     'gunOffset': 0,
-    'speed': 3.5,
-    'health': 140
+    'speed': 3.5
   }
 }

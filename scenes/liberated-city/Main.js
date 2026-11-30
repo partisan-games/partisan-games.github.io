@@ -6,10 +6,11 @@ import { thirdPersonControls } from '/ui/Controls.js'
 import Maze from '/core3d/mazes/Maze.js'
 import { truePrims } from '/core3d/mazes/algorithms.js'
 import { createFloor } from '/core3d/ground.js'
-import { description as partisan, models as partisanModels } from '/core3d/actor/derived/ww2/Partisan.js'
-import { description as partisanAim, models as partisanAimModels } from '/core3d/actor/derived/ww2/PartisanAim.js'
-import { description as partisanLowpoly, models as partisanLowpolyModels } from '/core3d/actor/derived/ww2/PartisanLowpoly.js'
-import { description as sovietPartisan, models as sovietPartisanModels } from '/core3d/actor/derived/ww2/SovietPartisan.js'
+import { description as partisan } from '/core3d/actor/derived/ww2/Partisan.js'
+import { description as partisanAim } from '/core3d/actor/derived/ww2/PartisanAim.js'
+import { description as partisanLowpoly } from '/core3d/actor/derived/ww2/PartisanLowpoly.js'
+import { description as sovietPartisan } from '/core3d/actor/derived/ww2/SovietPartisan.js'
+import withClips, { modelsOf } from '/core3d/actor/characters/withClips.js'
 import { sample } from '/core3d/helpers.js'
 import { requestModels } from '/core3d/assets/models.js'
 import makeCharacter from '/core3d/actor/characters/makeCharacter.js'
@@ -64,13 +65,16 @@ const posters = [
 
 const textures = ['ruin-01.jpg', 'ruin-02.jpg', 'ruin-03.jpg', 'ruin-04.jpg', 'ruin-back.jpg', 'warehouse.jpg']
 
+/** The comrades, who only stand and wander the streets. */
+const comrades = [partisan, partisanAim, partisanLowpoly, sovietPartisan].map(description => withClips(description, ['idle', 'walk', 'run']))
+
 export default class LiberatedCityScene extends Scene3D {
   constructor() {
     super({ controlKeys: { ...thirdPersonControls, [keys.jump.label]: '', [attackLabels.Enter]: 'shoot' }, toon: true })
   }
 
   async init() {
-    await requestModels([...resistanceFighterModels, ...partisanModels, ...partisanAimModels, ...partisanLowpolyModels, ...sovietPartisanModels])
+    await requestModels([...resistanceFighterModels, ...modelsOf(comrades)])
     const floor = createFloor({ file: 'terrain/ground.jpg' })
     this.addMesh(floor)
     this.addMesh(createSun({ pos: [50, 100, 50], intensity: 2 * Math.PI }))
@@ -90,7 +94,7 @@ export default class LiberatedCityScene extends Scene3D {
     // comrades wander the streets
     for (let i = 0; i < 10; i++) {
       const { x, z } = coords.pop()
-      const comrade = makeCharacter(sample([partisan, partisanAim, partisanLowpoly, sovietPartisan]), { x, z, ...world })
+      const comrade = makeCharacter(sample(comrades), { x, z, ...world })
       this.controllers.push(new CharacterAI(comrade.body, { way: 'wander' }))
       this.add(comrade.body, comrade.model)
     }

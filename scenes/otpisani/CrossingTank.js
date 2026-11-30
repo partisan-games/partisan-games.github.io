@@ -4,6 +4,8 @@ import AdvanceSprite, { advanceHeight } from '/core/actor/AdvanceSprite.js'
 import art from '/core/actor/advanceArt.js'
 import MuzzleFlash from '/core/actor/effects/MuzzleFlash.js'
 import Sound from '/core/io/audio/SoundSource.js'
+import { hits } from '/core/gameplay/durability.js'
+import { frontSoldier } from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
 
 /** Metres a second: slow enough that a grenade thrown at it lands on it, unless at its very tail (owner, 2026-11-27). */
 const speed = 4
@@ -13,15 +15,15 @@ const target = [[0, 188, 454, 282], [166, 107, 314, 188]]
 const commander = [0, 28, 44, 84]
 /** The tip of the barrel in the same atlas, measured on its drive frames. */
 const muzzle = { x: 401, y: 149 }
-/** A shell every few seconds while it is in sight, each a tenth of the player's health. */
-const gun = { interval: 3.5, damage: 10 }
+/** A 75 mm shell every few seconds while it is in sight; as a soldier's rounds, few of them hit the player in his cover. */
+const gun = { interval: 3.5, damage: hits.shell75.damage * frontSoldier.hitShare }
 
-/** A Panzer III crossing the street, two grenades from a wreck; its commander looks out of the hatch. */
+/** A Panzer III, a medium tank, crossing the street; its commander looks out of the hatch. */
 export default class CrossingTank extends CrossingVehicle {
   /** As a `CrossingVehicle`; `onShot(damage)` is each of its hits. */
   constructor({ onShot = () => {}, ...place }) {
     const sprite = new AdvanceSprite('tank')
-    super({ ...place, speed, length: sprite.worldWidth, armor: 2, gun: new VehicleGun(gun) })
+    super({ ...place, speed, length: sprite.worldWidth, durability: 'mediumTank', gun: new VehicleGun(gun) })
     this.sprite = sprite
     this.flash = new MuzzleFlash(place.camera)
     this.children = [...sprite.children, this.flash]
@@ -85,7 +87,7 @@ export default class CrossingTank extends CrossingVehicle {
   }
 
   render(ctx) {
-    const condition = this.destroyed ? 'dead' : this.armor < 2 ? 'damaged' : undefined
+    const condition = this.destroyed ? 'dead' : this.health.current < this.health.maximum ? 'damaged' : undefined
     this.sprite.draw(ctx, { name: 'drive', time: this.travelTime, x: this.x, y: this.feet,
       scale: this.pixelsPerMeter, flip: this.direction, condition, ...this.crewPose })
   }

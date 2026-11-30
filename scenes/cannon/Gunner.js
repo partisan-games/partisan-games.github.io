@@ -1,8 +1,10 @@
+import { hits } from '/core/gameplay/durability.js'
+
 /**
  * In seconds, how long a machine gunner waits before his first burst at most, beyond `firstWait`, and how long between
- * bursts at least and at most; how likely a burst hits a crew member, and how much damage it deals.
+ * bursts at least and at most; how likely a burst hits a crew member, and the damage of the round that hits him.
  */
-export const gunner = { firstWait: 2, firstSpread: 3, wait: { least: 5, most: 9 }, hitChance: .3, damage: 8 }
+export const gunner = { firstWait: 2, firstSpread: 3, wait: { least: 5, most: 9 }, hitChance: .3, damage: hits.machineGun.damage }
 
 /** An Italian machine gunner behind a firing slit, who fires a burst at the gun now and then while his post stands. */
 export default class Gunner {

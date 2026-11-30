@@ -10,7 +10,7 @@ import { box, circle, fromImage } from '../../../collision/shapes.js'
  */
 export const fieldGun = {
   minForce: 7.5, maxForce: 22.5, chargeRate: 7.5, aimRate: .5, lowest: .0832, highest: .6032, recoil: .125,
-  recoilReturn: .5, burnBelow: 20, shellFall: cannonball.fall, aimElevations: [.15, .22, .3, .4, .5],
+  recoilReturn: .5, burnBelow: .2, shellFall: cannonball.fall, aimElevations: [.15, .22, .3, .4, .5],
 }
 
 /**

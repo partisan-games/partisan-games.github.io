@@ -1,4 +1,5 @@
 import Body from '../Body.js'
+import { toughness } from '../../durability.js'
 import Cooldown from '../../Cooldown.js'
 import ProjectilePool from '../projectiles/ProjectilePool.js'
 import Bullet from '../projectiles/Bullet.js'
@@ -15,11 +16,11 @@ const sideScale = 30 / 760
 
 /**
  * A soldier's gun by its `weaponStatistics` key, at its real rate (`interval` seconds between shots), magazine, reach
- * and bullet speed in the side view, with the health one bullet takes in these games.
+ * and bullet speed in the side view, and the damage of its round on the shared scale of `durability`.
  */
 export const sideGun = key => {
   const { repeat, ...gun } = firearmOf(key, { scale: sideScale })
-  return { ...gun, firearm: key, interval: repeat, damage: 3 }
+  return { ...gun, firearm: key, interval: repeat }
 }
 
 /** How steep, in radians, a shot must be for a soldier to raise his rifle to the sky. */
@@ -38,7 +39,7 @@ const lineRifle = (name, key) => ({ ...sideGun(key), ahead: true, muzzle: { leve
 const partisanRifle = (role, key = 'mauserM24') => lineRifle('partisan-' + role, key)
 
 /**
- * The numbers of each soldier seen from the side, which a game picks and may change: his hit box in metres, health,
+ * The numbers of each soldier seen from the side, which a game picks and may change: his hit box in metres, his
  * walking pace in metres a second, the seconds he takes to kneel or rise (`kneel.rise`), kneeling at rest to fire
  * (`kneel.rests`) or walking crouched at `kneel.pace` of his pace, the seconds to reload after a shot
  * (`reloadTime`), whether he `works` with no weapon, and his `weapon`. A gun fires bullets every `interval` seconds
@@ -50,10 +51,10 @@ const partisanRifle = (role, key = 'mauserM24') => lineRifle('partisan-' + role,
 export const sideSoldiers = {
   skirmisher: { size: { length: 2.2, height: 2, width: .25 }, speed: 1, kneel: { rise: .6, rests: true },
     weapon: { ...sideGun('mauserM24'), bullets: false, waits: true } },
-  rifleman: { size: { length: 1.41, height: 1.83, width: .43 }, health: 10, speed: .97,
+  rifleman: { size: { length: 1.41, height: 1.83, width: .43 }, speed: .97,
     weapon: { ...sideGun('mp40'), steep, turns: true, above: true, staggered: true, muzzle: { level: { ahead: .68, above: .36 }, up: { ahead: .26, above: 1.06 } },
       shots: { straight: { x: 13, y: 1.93 }, up: { x: 6.5, y: 13 } } } },
-  courier: { size: { length: 2.21, height: 1.66, width: .43 }, health: 10, speed: .97,
+  courier: { size: { length: 2.21, height: 1.66, width: .43 }, speed: .97,
     weapon: { ...sideGun('mauserM24'), steep, turns: true, above: true, staggered: true, muzzle: {
       level: { ahead: 0.9254022988505747, above: 0.1526436781609195 },
       up: { ahead: 0.6868965517241379, above: 0.9063218390804598 } },
@@ -79,7 +80,7 @@ export const sideSoldiers = {
   chetnikGunner: { size: { length: .9, height: 1.8, width: .43 }, speed: 1.2,
     weapon: { ...lineRifle('chetnik-gunner', 'zb26'), shots: { straight: { x: 10, y: 0 } } } },
   // he walks as fast as the keys of Krupanj take him at most
-  grenadier: { size: { length: 1.65, height: 1.8, width: 1.8 }, health: 1, speed: 5.26, weapon: { grenade: grenadeThrow } },
+  grenadier: { size: { length: 1.65, height: 1.8, width: 1.8 }, speed: 5.26, weapon: { grenade: grenadeThrow } },
 }
 
 /** Stops him, unless a controller steers his speed itself, as the keys glide a grenadier to a stop; a dead one stops. */
@@ -244,14 +245,15 @@ class GrenadeBag {
  * walks the way he faces, and fires his weapon, a rifle or grenades; his numbers, one of `sideSoldiers`, are his
  * `kind`, and his `role` names it. A game makes him go and may extend his moves without changing him: a controller
  * that sets his speed itself marks him `steered`, as the keys walk a grenadier up and down the view in Krupanj. One
- * that cannot `walk` only kneels and fires. Standing on `groundAt(x)`, he falls when it gives way; his bullets hit the
+ * that cannot `walk` only kneels and fires. He is as tough as a soldier of `durability`, and each of his rounds deals the
+ * damage of his gun. Standing on `groundAt(x)`, he falls when it gives way; his bullets hit the
  * living ones of `targets`; `clock` is the game clock, so reloading waits in a pause, and he fires only while
  * `canFire()`.
  */
 export default class SideSoldier extends Body {
   constructor({ kind = sideSoldiers.rifleman, role, walks = true, groundAt = null, clock, targets = [], view = null,
     bulletLife, canFire = () => true, random = Math.random, onBurst, grenades = Infinity, ...rest } = {}) {
-    super({ size: kind.size, health: kind.health, ...rest, states: statesOf(kind, walks) })
+    super({ size: kind.size, ...toughness('soldier'), ...rest, states: statesOf(kind, walks) })
     Object.assign(this, { kind, role, groundAt, canFire, speed: kind.speed })
     /** Seconds he has lived, the clock of a rifle with no game clock. */
     this.now = 0

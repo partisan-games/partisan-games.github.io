@@ -69,6 +69,9 @@ async function trieste(t) {
 async function alone(scene) {
   for (const hostile of [...scene.hostiles]) scene.despawn(hostile)
   scene.raid.at = Infinity
+  // a vehicle it ran into may have held the tank; with the road clear it gathers its marching speed again
+  const { player } = scene
+  assert.ok(await watch(scene, { seconds: 5, shots: () => [], done: () => player.march > 0 && player.vx >= player.march * .99 }), 'the tank marches')
   scene.escort.enemyInSight = () => false
   const landed = await watch(scene, { seconds: 5, shots: () => [],
     done: () => scene.escort.soldiers.every(({ body }) => body.bullets.projectiles.every(bullet => !bullet.active)) })

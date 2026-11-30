@@ -4,6 +4,7 @@ import ProjectilePool from '../projectiles/ProjectilePool.js'
 import Bullet from '../projectiles/Bullet.js'
 import { turn } from '../../angles.js'
 import { firearmOf } from '../../Firearm.js'
+import { hits, toughness } from '../../durability.js'
 
 const firearm = 'mg42'
 
@@ -11,12 +12,13 @@ const firearm = 'mg42'
  * A machine-gun nest on a river bank seen from above: its sandbagged ring, as large as a real one, how far its gun
  * stands behind the ring's middle and how long the gun is, in metres; how far the gun swings either way from straight
  * out over the water and how fast it turns, in radians and radians a second; its gun (an MG 42) and the seconds between
- * its rounds; rounds in a burst and seconds between bursts, which also stand for changing its belt; its rounds' speed in metres a second and damage; and its health.
+ * its rounds; rounds in a burst and seconds between bursts, which also stand for changing its belt; its rounds' speed in
+ * metres a second and damage. The nest falls as its gunner does, so it is as tough as a soldier.
  */
 export const nest = {
   size: { length: 4.8, height: 1.2, width: 1.92 }, mount: .32, gun: 1.2, swing: Math.PI * .4, turn: 1.8, firearm,
   interval: firearmOf(firearm).repeat,
-  burst: 4, burstWait: 4.5, bulletSpeed: 24, damage: 3, health: 30,
+  burst: 4, burstWait: 4.5, bulletSpeed: 24, damage: hits.machineGun.damage,
 }
 
 /**
@@ -36,7 +38,7 @@ const states = {
  */
 export default class ShoreMachineGun extends Body {
   constructor({ side = -1, clock, targets = [], canFire = () => true, random = Math.random, view = null, ...rest } = {}) {
-    super({ size: nest.size, health: nest.health, ...rest, states, yaw: side < 0 ? 0 : Math.PI })
+    super({ size: nest.size, ...toughness('soldier'), ...rest, states, yaw: side < 0 ? 0 : Math.PI })
     Object.assign(this, { side, targets, canFire })
     /** Straight out over the water: down the view from the far bank, up it from the near one. */
     this.water = side < 0 ? -Math.PI / 2 : Math.PI / 2
