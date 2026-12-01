@@ -2,6 +2,9 @@ import { origins } from './constants.js'
 import { bodyImage } from './actor/wreckView.js'
 import Body from './gameplay/bodies/Body.js'
 
+/** How far back a drawn thing stands, its layer or its z; one with neither stands at 0. */
+const depth = item => item.layer ?? item.position?.z ?? 0
+
 const poravnajNiz = niz => niz.flatMap(predmet =>
   [predmet, ...(predmet.children ? poravnajNiz(predmet.children) : [])]
 )
@@ -78,9 +81,10 @@ export default class Renderer2D {
 
     // a view draws itself with the context and the camera; a body has nothing to draw
     const camera = { x: this.cameraX, y: this.cameraY, width: this.canvas.width, height: this.canvas.height }
+    // what draws nothing of its own, as a helper that keeps a view's flashes, has no depth and would break the order
     poravnajNiz(children)
-      .filter(predmet => !(predmet instanceof Body))
-      .sort((a, b) => (b.layer ?? b.position?.z) - (a.layer ?? a.position?.z))
+      .filter(predmet => !(predmet instanceof Body) && (predmet.render || predmet.image || 'shown' in predmet))
+      .sort((a, b) => depth(b) - depth(a))
       .forEach(predmet => predmet.render ? predmet.render(this.ctx, camera) : this.drawObject(predmet))
 
     this.ctx.restore()

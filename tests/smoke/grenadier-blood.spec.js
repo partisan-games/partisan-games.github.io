@@ -42,6 +42,8 @@ for (const facing of [-1, 1]) test(`Bunker keeps visible ground blood after deat
       pool: { x: stain.x, y: stain.y, width: stain.width, height: stain.height, scaleX: stain.scaleX, scaleY: stain.scaleY } }
   })
 
+  // the fallen player is seen a while before the game ends
+  await page.waitForFunction(() => window.sceneManager.instance.scene.session.state === 'finished')
   const settled = await measure()
   expect(settled.state).toBe('finished')
   // The old pool left only about 30 pixels: a thin edge rather than a readable stain.

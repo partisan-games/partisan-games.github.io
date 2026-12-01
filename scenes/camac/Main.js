@@ -20,6 +20,7 @@ import Landing from './Landing.js'
 import Passengers from './Passengers.js'
 import AirRaids from './AirRaids.js'
 import WaterEffects from './WaterEffects.js'
+import { splashSize } from '/core/actor/effects/WaterSplash.js'
 import Minefield from './Minefield.js'
 import { texts } from '/scenes/texts.js'
 import { uiTexts } from '/ui/texts.js'
@@ -76,7 +77,7 @@ export default class CamacScene extends Scene2D {
     this.audioPlayer = () => this.playerView
     this.input = new Input(inputLayouts.boat)
     this.keys = new TurnKeys(this.player, { input: this.input })
-    this.waterEffects = new WaterEffects({ session: this.session, viewLeft: () => this.cameraX })
+    this.waterEffects = new WaterEffects({ session: this.session, viewLeft: () => this.cameraX, splashWidth: splashSize * pxPerMeter })
     this.audioChildren.push(this.waterEffects)
     this.add(...this.waterEffects.drawables, this.player, this.playerView)
     this.hitsSeen = new Map()
@@ -229,7 +230,7 @@ export default class CamacScene extends Scene2D {
     this.landing?.update()
     if (this.landing?.active) this.releaseKeys()
     this.cameraX = this.camera.left(this.projection.point(this.player).x, viewport.width, this.playerView.width || 0)
-    if (this.player.dead) this.defeat()
+    if (this.player.dead) this.lose()
     else if (!this.landing && toFinish <= 0) this.finishStage()
   }
 

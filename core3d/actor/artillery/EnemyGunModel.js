@@ -2,8 +2,8 @@ import * as THREE from 'three'
 import Sound from '/core/io/audio/SoundSource.js'
 import { Explosion, FlameUp, Smoke } from '/core3d/Particles.js'
 import GunImpactCloud from './GunImpactCloud.js'
+import BarrelFlash from '/core3d/actor/BarrelFlash.js'
 
-const flashTime = .105
 const recoilTime = .24
 const smokeTime = 2.4
 const smokeOpacity = .36
@@ -20,10 +20,11 @@ export default class EnemyGunModel {
     this.restZ = this.elevation?.position.z
     this.muzzle = visual.getObjectByName('Muzzle')
     this.effectPoint = new THREE.Vector3()
+    this.flashWay = new THREE.Vector3()
     this.shotSound = new Sound('cannon-shot.mp3', { profile: 'cannon', spatial: { getPosition: () => visual.position } })
     this.sounds = [this.shotSound]
     this.explosion = new Explosion({ size: 3 })
-    this.flash = new Explosion({ size: .48, num: 9, color: 0xffc182 })
+    this.flash = new BarrelFlash()
     this.embers = new FlameUp({ num: 12, size: .52, color: 0xffa050, opacity: .85,
       minRadius: .02, maxRadius: .21, minVelocity: .75, maxVelocity: 1.35, min: -.65 })
     this.embers.mesh.frustumCulled = false
@@ -35,19 +36,24 @@ export default class EnemyGunModel {
     }
   }
 
-  updateMuzzle() {
-    const { recoilAge: age, elevation, damagedElevation, flash } = this
+  updateMuzzle(dt) {
+    const { recoilAge: age, elevation, damagedElevation } = this
     if (elevation) {
       elevation.position.z = this.restZ + .16 * Math.max(0, 1 - age / recoilTime) ** 2
       if (damagedElevation) damagedElevation.position.z = elevation.position.z
     }
-    flash.mesh.visible = this.gun.alive && age < flashTime
-    if (!flash.mesh.visible) return
-    const progress = age / flashTime
-    this.muzzle?.getWorldPosition(flash.mesh.position)
-    flash.mesh.scale.setScalar(1 + progress * 1.6)
-    flash.mesh.material.opacity = 1 - progress ** 2
-    flash.mesh.material.size = .48 + progress * .32
+    this.flash.update(dt, { ...this.muzzleFrame(), hidden: !this.gun.alive })
+  }
+
+  /** The tip of the barrel and the unit way out of it, from the pivot it is raised on to the muzzle. */
+  muzzleFrame() {
+    const { muzzle, elevation, visual, effectPoint: at, flashWay: way } = this
+    if (muzzle) muzzle.getWorldPosition(at)
+    else visual.localToWorld(at.set(0, .84, -1.4))
+    if (elevation) elevation.getWorldPosition(way)
+    else visual.localToWorld(way.set(0, .84, 0))
+    way.subVectors(at, way).normalize()
+    return { at, way }
   }
 
   update(dt, t) {
@@ -62,11 +68,11 @@ export default class EnemyGunModel {
     this.recoilAge += dt
     if (gun.shotsFired > seen.shots) {
       this.shotSound.play()
-      const pos = this.muzzle?.getWorldPosition(this.effectPoint) ?? visual.localToWorld(this.effectPoint.set(0, .84, -1.4))
-      this.flash.reset({ pos, unitAngle: .12 })
+      const { at, way } = this.muzzleFrame()
+      this.flash.fire(at, way)
       this.recoilAge = 0
     }
-    this.updateMuzzle()
+    this.updateMuzzle(dt)
     if (gun.blasts > seen.blasts) {
       this.explosion.reset({ pos: gun.lastBlast, unitAngle: .2 })
       this.audioScene?.emit('explosion.mp3', { profile: 'explosion', spatial: { position: gun.lastBlast.clone() } })

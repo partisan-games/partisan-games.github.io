@@ -1,4 +1,4 @@
-import { Group, MathUtils } from 'three'
+import { MathUtils } from 'three'
 import { loadedModel, requestModel } from '/core3d/assets/models.js'
 
 /** Original exterior kit in metres; no automatic fitting or rescaling of its connection points. */
@@ -81,23 +81,4 @@ export async function createCampProp(kind) {
   if (!descriptor) throw new RangeError(`Unknown camp prop: ${kind}`)
   await requestModel(descriptor)
   return new CampProp(loadedModel(descriptor))
-}
-
-/** One visual study assembled from the same seven files; not a layout installed into the game. */
-export async function createCampStudy() {
-  await Promise.all(models.map(model => requestModel(model)))
-  const group = new Group()
-  const placements = [
-    ['storehouse', 0, -7, 0], ['watchtower', -13, 10, 0],
-    ['fence-straight', -10, 8, Math.PI / 2], ['fence-straight', -10, 3, Math.PI / 2],
-    ['fence-straight', -5, 5, 0], ['fence-terminal', 0, 5, 0],
-    ['timber-screen', 4, 5, 0], ['gate', -7.5, 10, 0],
-  ]
-  for (const [kind, x, z, angle] of placements) {
-    const mesh = loadedModel(campModels[kind]).clone(true)
-    mesh.position.set(x, 0, z)
-    mesh.rotation.y = angle
-    group.add(mesh)
-  }
-  return new CampProp(group)
 }

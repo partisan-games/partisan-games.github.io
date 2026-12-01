@@ -220,12 +220,13 @@ export default class NeretvaScene extends Scene2D {
   }
 
   smrt() {
+    if (this.losing) return
     let poruka = text.fallen
     if (this.pogoci > this.rekord) {
       poruka += text.record(this.pogoci)
       localStorage.setItem('svabeRekord', this.pogoci)
     }
-    this.defeat(poruka)
+    this.lose(poruka)
   }
 
   ucitajRekord() {

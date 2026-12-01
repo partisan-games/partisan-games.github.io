@@ -87,7 +87,7 @@ Scena je [partizanska železnica](ISTORIJA.md#partizanska-železnica-19411944--p
 
 ## Battle for Jablanica
 
-**Okvir:** napadi NOVJ na uporišta italijanske divizije „Murge” u februaru 1943; etapa je Jablanica, 20–22. februar ([činjenice](ISTORIJA.md#neretva-februar-1943--polazište-za-battle-for-jablanica)). Partizani koriste prihvaćen model zaplenjenog topa. Moguća kampanja i kolona kamiona su u [PLAN-u](PLAN.md#ideje-za-kasnije).
+**Okvir:** napadi NOVJ na uporišta italijanske divizije „Murge” u februaru 1943; etapa je Jablanica, 20–22. februar ([činjenice](ISTORIJA.md#neretva-februar-1943--polazište-za-battle-for-jablanica)). Partizani koriste prihvaćen model zaplenjenog topa.
 
 **Igra:** partizanska posada teškim topom razara italijansko utvrđenje dok branioci uzvraćaju vatru. Saborci sa oba boka pucaju ka utvrđenju, van linije vatre topa. Svaki hitac pogađa sa verovatnoćom koja zavisi od zaklona mete: Italijani iza celih zidova i sa mitraljezima imaju prednost, saborci retko pogode mitraljesca na otvoru, a branioce obaraju tek kad top probije zid ispred njih. Posadu čine nišandžija i punilac; pogoci prvo obore nišandžiju, a punilac puni i puca dok i on ne padne. Pali mitraljezac može biti zamenjen preživelim vojnikom.
 

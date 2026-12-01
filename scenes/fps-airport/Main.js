@@ -157,7 +157,7 @@ export default class FpsAirportScene extends Scene3D {
     const destroyed = this.aircraft.filter(plane => plane.dead)
 
     if (this.player.dead)
-      this.defeat(text.defeat)
+      this.lose(text.defeat)
 
     if (destroyed.length === this.aircraft.length)
       this.victory(text.victory)

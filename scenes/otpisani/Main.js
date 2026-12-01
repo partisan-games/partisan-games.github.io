@@ -414,7 +414,7 @@ export default class OtpisaniScene extends Scene2D {
     }
     this.intervalIzlaska -= dt * 100
 
-    if (this.energija === 0) return this.defeat()
+    if (this.energija === 0) return this.lose()
     if (this.fallen < this.stage.quota) return
     if (this.stageIndex + 1 < streets.length) this.startStage(this.stageIndex + 1)
     else this.victory()

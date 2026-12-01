@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
-import { createCampProp, createCampStudy, campModels } from '/core3d/actor/buildings/CampProp.js'
+import { createCampProp, campModels } from '/core3d/actor/buildings/CampProp.js'
 import campLayout from '/scenes/crveni-krst/campLayout.js'
 import { createCampGround } from '/scenes/crveni-krst/campTerrain.js'
 import { createPageElements } from './helpers/dom.js'
@@ -132,13 +132,6 @@ test('gates pivot horizontally and reflector copies keep an independent target a
   assert.equal(tower.lenses[0].emissiveIntensity, 0)
   assert.equal(second.lenses[0].emissiveIntensity, 1)
   assert.equal(tower.lights[0].castShadow, false)
-  const study = await createCampStudy()
-  assert.equal(study.mesh.children.length, 8)
-  assert.equal(study.gates.length, 2)
-  assert.equal(study.lights.length, 1)
-  study.setState('open')
-  study.setState('sweeping')
-  assert.equal(study.gateOpen, true, 'the searchlight state leaves the gate as it is')
 })
 
 test('each camp catalog entry creates its real prop and every state it offers runs', async t => {
@@ -146,8 +139,8 @@ test('each camp catalog entry creates its real prop and every state it offers ru
   modelLoading(t)
   const campModule = await import('/core3d/actor/buildings/CampProp.js')
   const props = (await import('/catalog/stories/props3d.js')).props.filter(story => story.block === campModule)
-  assert.equal(props.length, 8)
-  assert.equal(new Set(props.map(story => story.id)).size, 8)
+  assert.equal(props.length, 7)
+  assert.equal(new Set(props.map(story => story.id)).size, 7)
   for (const story of props) {
     const stage = { children: [], add(block) {
       this.children.push(block)

@@ -138,7 +138,9 @@ test('a fast boat cannot cross a sinking wreck, loses speed and glances off it',
 test('enemy rounds sink the boat and the game is lost', t => {
   const { scene, play } = createScene(t)
   scene.player.takeHit(scene.player.health.maximum)
-  play(1 / 30)
+  play(1)
+  assert.ok(!scene.ui.outro, 'the sinking boat is seen first')
+  play(1)
   assert.match(scene.ui.outro, /Game over/)
   assert.ok(canvas2d.width > 0)
 })

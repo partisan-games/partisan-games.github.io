@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import Sound from '/core/io/audio/SoundSource.js'
+import BarrelFlash, { barrelFlashes } from './BarrelFlash.js'
 
 /**
  * A tracer, as the guns of planes fire: an orange streak 6 m long and 0.24 m thick along its flight, as the eye sees a
@@ -28,10 +29,11 @@ const ahead = new THREE.Vector3()
 /**
  * How the rounds of a `shooter` look and sound in 3D: a copy of `round` for each of its rounds (`shooter.rounds`, a
  * projectile pool) where it flies, and `shotSound`, if given, from where the shooter is (`x`, `y`, `z`) each time it
- * fires (`shotsFired` grows). The meshes sit in its own group, which the scene adds; it only reads the shooter.
+ * fires (`shotsFired` grows). Each round flashes where it leaves its barrel, a flash of the `barrelFlashes`, a small
+ * arm's unless given. The meshes sit in its own group, which the scene adds; it only reads the shooter.
  */
 export default class ProjectilesModel {
-  constructor(shooter, { round = tracerMesh, shotSound = null } = {}) {
+  constructor(shooter, { round = tracerMesh, shotSound = null, flash = barrelFlashes.smallArm } = {}) {
     this.shooter = shooter
     this.round = round
     this.mesh = new THREE.Group()
@@ -41,10 +43,33 @@ export default class ProjectilesModel {
     const getPosition = () => this.origin.set(shooter.x, shooter.y, shooter.z)
     this.shotSound = shotSound && new Sound(shotSound, { profile: 'rifle', spatial: { getPosition } })
     this.sounds = this.shotSound ? [this.shotSound] : []
+    this.flashKind = flash
+    this.flashes = []
+    this.launchesSeen = shooter.rounds.launches
+    this.way = new THREE.Vector3()
   }
 
-  update() {
+  /** A flash at the muzzle of each round launched since the last frame, pointing the way it flies. */
+  flashLaunches(dt) {
+    const { rounds } = this.shooter
+    for (const flash of this.flashes) flash.update(dt)
+    for (const { launched, vx, vy, vz } of rounds.projectiles) {
+      if (!(launched?.number > this.launchesSeen)) continue
+      let flash = this.flashes.find(spare => !spare.mesh.visible)
+      if (!flash) {
+        flash = new BarrelFlash(this.flashKind)
+        this.flashes.push(flash)
+        this.mesh.add(flash.mesh)
+      }
+      flash.fire(launched, this.way.set(vx, vy, vz).normalize())
+      flash.update(dt)
+    }
+    this.launchesSeen = rounds.launches
+  }
+
+  update(dt = 0) {
     const { shooter } = this
+    this.flashLaunches(dt)
     for (const round of shooter.rounds.projectiles.slice(this.rounds.length)) {
       const mesh = this.round.clone()
       this.mesh.add(mesh)

@@ -6,6 +6,17 @@ import TwoHandedGrip from '/core3d/actor/characters/TwoHandedGrip.js'
 const walkingStates = ['wander', 'follow', 'patrol']
 const runningStates = ['pursue', 'flee']
 
+/** The muzzle of a one-handed `gun`, a point of its `model` at its `tip` turned so its +z runs along its `barrel`. */
+export function muzzleOf(model, { tip, barrel }) {
+  model.updateMatrixWorld(true)
+  const bounds = new THREE.Box3().setFromObject(model), size = bounds.getSize(new THREE.Vector3())
+  const muzzle = new THREE.Object3D()
+  muzzle.position.copy(model.worldToLocal(new THREE.Vector3().fromArray(tip).multiply(size).add(bounds.min)))
+  muzzle.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3().fromArray(barrel))
+  model.add(muzzle)
+  return muzzle
+}
+
 /**
  * The clips of a Mixamo `mesh` and the gun in its hands: `twoHandedWeapon` or `rightHandWeapon`, models of
  * `weaponModels`. `hold` changes the gun in both hands while it plays.
@@ -23,6 +34,7 @@ export default class Animator {
     if (twoHandedWeapon) this.hold(twoHandedWeapon)
     if (rightHandWeapon) {
       this.rightHandWeapon = loadedModel(rightHandWeapon).clone()
+      if (rightHandWeapon.tip) this.pistolMuzzle = muzzleOf(this.rightHandWeapon, rightHandWeapon)
       this.mesh.getObjectByName('mixamorigRightHand').add(this.rightHandWeapon)
     }
   }
@@ -36,9 +48,9 @@ export default class Animator {
     return this.grip?.rifle ?? null
   }
 
-  /** Where its gun's shots leave, which moves with the gun. */
+  /** Where its gun's shots leave, which moves with the gun, its +z along the barrel. */
   get muzzle() {
-    return this.grip?.muzzle ?? null
+    return this.grip?.muzzle ?? this.pistolMuzzle ?? null
   }
 
   /** Takes `weapon` in both hands instead of the gun it holds, or with null puts it away; a gun taken again is the same. */

@@ -11,5 +11,5 @@ export const models = [meshModel]
 export const description = { model: meshModel, animDict: {},
   partMotion: tankCondition(renaultTracks, 'vehicles/renault-ft-plates.webp'), deathPose: 'armor',
   attackSound: 'cannon-shot.mp3', attackProfile: 'cannon',
-  flame: { kinds: ['attack'], fromBlow: true, muzzle: [0, 1.95, -1.486], duration: .12 },
+  cannonFlash: { muzzle: [0, 1.95, -1.486] },
   body: { speed: 2, ...toughness('lightTank'), damage: [hits.shell37.damage, hits.shell37.damage], reach: 40, strikeHeight: .78, strikeAhead: 1.486, actions: { attack: .8 } } }

@@ -9,6 +9,7 @@ import { regular } from '/core3d/actor/derived/ww2/partisanLooks.js'
 import { fitCrewPose } from './crewPose.js'
 import { makeMortar, makeRound, models as mortarModels } from './mortarModel.js'
 import { durability } from '/core/gameplay/durability.js'
+import BarrelFlash from '/core3d/actor/BarrelFlash.js'
 
 const looks = [italianLooks.rifle, italianLooks.berthier]
 export const models = [...mortarModels, ...looks.map(look => look.model), regular]
@@ -42,11 +43,8 @@ export default class MortarCrew {
     })
     this.round = makeRound()
     this.mesh.add(this.round)
-    this.flash = new THREE.Mesh(new THREE.SphereGeometry(1, 8, 6),
-      new THREE.MeshBasicMaterial({ color: 0xffdba0, transparent: true, depthWrite: false }))
-    this.flash.scale.setScalar(.001)
-    this.flash.visible = false
-    this.mesh.add(this.flash)
+    this.flash = new BarrelFlash()
+    this.mesh.add(this.flash.mesh)
     this.smoke = new THREE.Mesh(new THREE.SphereGeometry(1, 10, 8),
       new THREE.MeshLambertMaterial({ color: 0xc6c2af, transparent: true, depthWrite: false }))
     this.smoke.scale.setScalar(.001)
@@ -143,6 +141,7 @@ export default class MortarCrew {
           this.released = true
           this.shotsFired++
           this.effect = 0
+          this.flash.fire()
         }
         if (this.time >= cycleTime) {
           this.state = 'idle'
@@ -153,9 +152,7 @@ export default class MortarCrew {
     this.pose(this.time)
     this.effect += dt
     const { origin, axis } = this.muzzleFrame()
-    this.flash.visible = this.effect < .08
-    this.flash.position.copy(origin)
-    this.flash.scale.setScalar(.07)
+    this.flash.update(dt, { at: origin, way: axis })
     this.smoke.visible = this.effect < .8
     this.smoke.position.copy(origin).addScaledVector(axis, this.effect * .35)
     this.smoke.position.y += this.effect * .12

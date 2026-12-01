@@ -570,7 +570,7 @@ export default class DrvarScene extends Scene3D {
     this.layDead()
     this.targets.length = 0
     this.targets.push(...this.enemies.filter(enemy => enemy.alive && enemy.exposed !== false))
-    if (this.player.dead) return this.defeat(messages.defeat)
+    if (this.player.dead) return this.lose(messages.defeat)
     if (this.session.state !== 'running') return
     if (this.comrades[0].dead) this.takeMachineGun()
     this.weaponView?.update(dt)

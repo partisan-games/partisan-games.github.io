@@ -119,7 +119,7 @@ export default class BunkerScene extends Scene2D {
     if (this.ui.outro) return
     this.checkMines()
 
-    if (this.player.dead) this.defeat(text.fallen)
+    if (this.player.dead) this.lose(text.fallen)
     if (t > ZADATO_VREME) this.defeat(text.timeUp)
 
     this.proveriPobedu()

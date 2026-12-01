@@ -217,6 +217,21 @@ test('defeat shows the end screen on the next frame', () => {
   scene.end()
 })
 
+test('a lost player is seen a while, the game running, before the defeat; the first loss stands', () => {
+  const scene = createScene()
+  scene.start()
+  scene.session.start?.()
+  const shown = []
+  scene.defeat = text => shown.push(text)
+  scene.lose('sunk')
+  scene.lose('again')
+  scene.session.update(1)
+  assert.deepEqual(shown, [], 'the game runs on')
+  scene.session.update(1)
+  assert.deepEqual(shown, ['sunk'])
+  scene.end()
+})
+
 test('pause is ignored once the game is over', () => {
   installFakeFrames()
   const scene = createScene()

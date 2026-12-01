@@ -1,9 +1,13 @@
 import { ctx, viewport } from '/core/io/canvas2d.js'
 import Sound from '/core/io/audio/SoundSource.js'
+import WaterSplash from '/core/actor/effects/WaterSplash.js'
 
-/** Bounded world-space effects; rendering never advances their lifetime. */
+/**
+ * Bounded world-space effects; rendering never advances their lifetime. A hit on the water splashes, drawn `splashWidth`
+ * pixels wide; one on the bank kicks up earth.
+ */
 export default class WaterEffects {
-  constructor({ session, viewLeft }) {
+  constructor({ session, viewLeft, splashWidth }) {
     this.session = session
     const spatial = { getPosition: () => this.hitPoint }
     this.metalSound = new Sound('metal-impact.mp3', { volume: .4, profile: 'impact', spatial })
@@ -12,7 +16,8 @@ export default class WaterEffects {
     this.viewLeft = viewLeft
     this.wakes = Array.from({ length: 96 }, () => ({ life: 0 }))
     this.hits = Array.from({ length: 24 }, () => ({ life: 0 }))
-    this.wakeIndex = this.hitIndex = 0
+    this.splashes = Array.from({ length: 24 }, () => new WaterSplash({ width: splashWidth }))
+    this.wakeIndex = this.hitIndex = this.splashIndex = 0
     this.trailDistance = new WeakMap()
     this.drawables = [
       { position: { z: .75 }, render: () => this.renderWakes() },
@@ -24,6 +29,7 @@ export default class WaterEffects {
     if (this.session.state !== 'running') return
     for (const effect of this.wakes) effect.life = Math.max(0, effect.life - dt)
     for (const effect of this.hits) effect.life = Math.max(0, effect.life - dt)
+    for (const splash of this.splashes) splash.update(dt)
   }
 
   trail(boat, before, dt) {
@@ -51,8 +57,9 @@ export default class WaterEffects {
   hit(x, y, onWater) {
     this.hitPoint = { x, y }
     ;(onWater ? this.metalSound : this.groundSound).play()
+    if (onWater) return this.splashes[this.splashIndex++ % this.splashes.length].start(x, y)
     const hit = this.hits[this.hitIndex++ % this.hits.length]
-    Object.assign(hit, { x, y, onWater, life: .35 })
+    Object.assign(hit, { x, y, life: .35 })
   }
 
   visible(x, margin = 50) {
@@ -83,15 +90,15 @@ export default class WaterEffects {
   }
 
   renderHits() {
+    for (const splash of this.splashes) if (this.visible(splash.x)) splash.render()
     ctx.save()
     for (const hit of this.hits) {
       if (!hit.life || !this.visible(hit.x)) continue
       const progress = 1 - hit.life / .35
       ctx.globalAlpha = 1 - progress
-      ctx.strokeStyle = hit.onWater ? '#d3e6ee' : '#f6cd83'
-      ctx.lineWidth = hit.onWater ? 1.5 : 2
+      ctx.strokeStyle = '#f6cd83'
+      ctx.lineWidth = 2
       ctx.beginPath()
-      if (hit.onWater) ctx.ellipse(hit.x, hit.y, 3 + progress * 13, 2 + progress * 8, 0, 0, Math.PI * 2)
       for (let i = 0; i < 5; i++) {
         const angle = i * Math.PI * 2 / 5
         const radius = 3 + progress * 12

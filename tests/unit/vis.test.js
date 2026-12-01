@@ -224,8 +224,8 @@ test('hits take the energy of the plane, a power-up gives some back, and the gam
   play(1 / 60)
   assert.equal(scene.ui.outro, '')
   player.takeHit(full)
-  play(1 / 60)
-  assert.notEqual(scene.ui.outro, '', 'lost')
+  play(2)
+  assert.notEqual(scene.ui.outro, '', 'lost, once the falling plane is seen')
 })
 
 test('a bomb shoots down the planes around the player, takes out their rounds, and only so many bombs', t => {
@@ -444,7 +444,9 @@ test('the game is lost only when both planes are down', t => {
   play(1 / 60)
   assert.equal(scene.session.state, 'running')
   second.takeHit(second.health.maximum)
-  play(1 / 60)
+  play(1)
+  assert.equal(scene.session.state, 'running', 'the falling planes are seen first')
+  play(1)
   assert.notEqual(scene.session.state, 'running')
 })
 

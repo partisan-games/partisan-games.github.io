@@ -209,8 +209,8 @@ export default class Tank3DScene extends Scene3D {
     })
 
     if (townTaken({ x, z }, this.comrades)) this.victory(text.victory)
-    if (this.comrades.every(comrade => comrade.dead)) this.defeat(text.comradesFallen)
-    if (!this.armor.alive) this.defeat(text.tankDestroyed)
+    if (this.comrades.every(comrade => comrade.dead)) this.lose(text.comradesFallen)
+    if (!this.armor.alive) this.lose(text.tankDestroyed)
   }
 
   sceneUI() {
