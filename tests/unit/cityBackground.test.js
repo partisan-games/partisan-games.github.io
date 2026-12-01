@@ -8,7 +8,7 @@ before(async() => {
   createPageElements()
   // happy-dom has no 2D canvas
   mock.method(HTMLCanvasElement.prototype, 'getContext', () => ({}))
-  ;({ default: BattleBackground, battlefields } = await import('/scenes/tenkici/BattleBackground.js'))
+  ;({ default: BattleBackground, battlefields } = await import('/scenes/syrmian-front/BattleBackground.js'))
 })
 
 test('smoke over the ruined city follows the signed wind', () => {

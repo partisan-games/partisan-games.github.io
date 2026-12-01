@@ -96,7 +96,7 @@ test('Hummel actual fire control uses the new attack, a shell, then the existing
 })
 
 test('Ustanak level uses the redrawn mortar and falls its crew when that mortar is destroyed', async({ page }, info) => {
-  await page.goto('/#ustanak')
+  await page.goto('/#uprising')
   await waitForScene(page)
   await page.locator('#dva-igraca').click()
   await page.waitForFunction(() => window.sceneManager.instance.scene.session.state === 'running')
@@ -105,7 +105,7 @@ test('Ustanak level uses the redrawn mortar and falls its crew when that mortar 
   // the Italian crew's last fallen frame: its row of the shared sheet, the sixth column
   await drawn(page, '/minobacac/posada-sprites.webp', 1244, 224)
   expect(await page.evaluate(() => window.sceneManager.instance.scene.crewOf(1).state)).toBe('dead')
-  await page.locator('#canvas-2d').screenshot({ path: info.outputPath('ustanak-integrated.png') })
+  await page.locator('#canvas-2d').screenshot({ path: info.outputPath('uprising-integrated.png') })
 })
 
 test('Kluz level uses the same Hummel attack without enlisting it as an anti-aircraft gun', async({ page }, info) => {

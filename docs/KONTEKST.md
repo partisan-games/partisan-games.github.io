@@ -16,7 +16,7 @@ Novi akteri ulaze tek na izričit izbor vlasnika. Battle for Krupanj ne dobija n
 
 ### Najava bojišta
 
-Na početku svake runde Uprising in Montenegro i Syrmian Front kratko prikazuju mesto i proveren period na engleskom, u postojećem prostoru za poruke; Uprising in Montenegro je spaja sa najavom prvog poteza. Tekst je u [BattleBackground](../scenes/tenkici/BattleBackground.js), a [provera perioda](ISTORIJA.md#periodi-za-natpise-bojišta) prethodi svakoj izmeni. Najava prati vreme igre i miruje u pauzi. Izbor pejzaža ne tvrdi da se na tom mestu vodio prikazani dvoboj.
+Na početku svake runde Uprising in Montenegro i Syrmian Front kratko prikazuju mesto i proveren period na engleskom, u postojećem prostoru za poruke; Uprising in Montenegro je spaja sa najavom prvog poteza. Tekst je u [BattleBackground](../scenes/syrmian-front/BattleBackground.js), a [provera perioda](ISTORIJA.md#periodi-za-natpise-bojišta) prethodi svakoj izmeni. Najava prati vreme igre i miruje u pauzi. Izbor pejzaža ne tvrdi da se na tom mestu vodio prikazani dvoboj.
 
 ## Uprising in Montenegro
 
@@ -28,7 +28,7 @@ Na početku svake runde Uprising in Montenegro i Syrmian Front kratko prikazuju 
 
 **Meč:** do dve dobijene runde, najviše tri. Strane naizmenično otvaraju runde; rezultat ostaje, a oruđa i nišanjenje kreću iz početka. U igri za dvojicu ishod imenuje pobednika; protiv računara poraz je gubitak meča. Dvojica igraju za jednom tastaturom; uređaj bez miša nudi samo igru protiv računara.
 
-**Bojište:** mesta idu putem Save Kovačevića 1941: Grahovo, Vilusi, okolina Nikšića. Svaki meč počinje u Grahovu, a svaka runda uzima sledeće mesto; naslovni ekran prikazuje mesto predstojeće runde. Tlo slike je fizičko tlo jedinica i mina; na sredini polja je nizak širok humak nepravilnog oblika ([vrednosti](../scenes/ustanak/Main.js)), koji mine raskopavaju. Ponovljeni udari produbljuju rupe, a borci i oruđa prate novo tlo, po uzoru na Worms. Vetar deluje bez dodatnog UI-ja; zastave gledaju ka sredini i ne pokazuju vetar. Bunker je samo u prvoj rundi; žarište svake slike ima živu vatru i dim, i posle ishoda.
+**Bojište:** mesta idu putem Save Kovačevića 1941: Grahovo, Vilusi, okolina Nikšića. Svaki meč počinje u Grahovu, a svaka runda uzima sledeće mesto; naslovni ekran prikazuje mesto predstojeće runde. Tlo slike je fizičko tlo jedinica i mina; na sredini polja je nizak širok humak nepravilnog oblika ([vrednosti](../scenes/uprising/Main.js)), koji mine raskopavaju. Ponovljeni udari produbljuju rupe, a borci i oruđa prate novo tlo, po uzoru na Worms. Vetar deluje bez dodatnog UI-ja; zastave gledaju ka sredini i ne pokazuju vetar. Bunker je samo u prvoj rundi; žarište svake slike ima živu vatru i dim, i posle ishoda.
 
 **Likovi:** borci, njihove animacije, minobacači i zastave su prihvaćena osnova. Svaki borac čuva lice, kapu, odeću i proporcije svog originala: zastavnik Sava i posada imaju brkove, strelac nema brkove ni bradu ([referenca](../assets/images/scenes/uprising.webp)).
 
@@ -42,13 +42,13 @@ Na početku svake runde Uprising in Montenegro i Syrmian Front kratko prikazuju 
 
 **Okvir:** opsada Kraljeva u oktobru 1941 ([činjenice](ISTORIJA.md#kraljevo-oktobar-1941--polazište-za-siege-of-kraljevo)). Igrač vozi jedan od dva tenka koje su ustanici zaplenili od Nemaca i ruši nemačke barikade na ulazu u grad. Prvo verna scena, pa igra.
 
-**Tok:** drum od Čačka, Ratarska škola sa rovom, žicom i mitraljezima, ulica sa barikadama i trg sa Spomenikom srpskim ratnicima. Hotchkiss H35 prate partizani i četnici; nemačka pešadija drži položaje od škole do trga, a odvojeni poljski topovi mogu da unište tenk ([položaji](../scenes/3d-tank/kraljevo.js), [scena](../scenes/3d-tank/Main.js)). Ukopani Nemci dobacuju dalje od saboraca, a tenkovski top dalje od svih, pa saborci izginu ako tenk samo projuri. Tenk uništava top pogotkom ili gaženjem; puške mu ne mogu ništa.
+**Tok:** drum od Čačka, Ratarska škola sa rovom, žicom i mitraljezima, ulica sa barikadama i trg sa Spomenikom srpskim ratnicima. Hotchkiss H35 prate partizani i četnici; nemačka pešadija drži položaje od škole do trga, a odvojeni poljski topovi mogu da unište tenk ([položaji](../scenes/kraljevo/kraljevo.js), [scena](../scenes/kraljevo/Main.js)). Ukopani Nemci dobacuju dalje od saboraca, a tenkovski top dalje od svih, pa saborci izginu ako tenk samo projuri. Tenk uništava top pogotkom ili gaženjem; puške mu ne mogu ništa.
 
 **Ishod:** dolazak na trg je pobeda, a gubitak tenka ili svih saboraca poraz; vreme se ne meri.
 
 **Potisak** je napunjena snaga hica, prikazana trakom gore desno: držanje povećava domet, a puštanje opaljuje ako je top spreman. Bljesak kreće sa vrha cevi, granata ostavlja svetleći trag, a eksplozija i šteta nastaju pri dolasku ([logika](../core3d/physics/TankGun.js), [prikaz](../core3d/physics/TankGunModel.js)).
 
-**Prizor:** rano jutro sa izmaglicom; nisko toplo sunce prati tenk i na računaru baca senke, a telefon ih ne crta ([jutro](../core3d/morning.js), deljeno sa Drvarom). Bela magla skriva daljinu i niko ne puca iz nje ([alat](../core3d/visibility.js)). Dolina ima niske terase uz drum i brda u daljini; lipe su po poljima i šumarcima, vrbe u grupama uz obale, hrastovi na terasama, a poneka lipa bliže frontu je pogođena ([dolina](../scenes/3d-tank/valley.js)).
+**Prizor:** rano jutro sa izmaglicom; nisko toplo sunce prati tenk i na računaru baca senke, a telefon ih ne crta ([jutro](../core3d/morning.js), deljeno sa Drvarom). Bela magla skriva daljinu i niko ne puca iz nje ([alat](../core3d/visibility.js)). Dolina ima niske terase uz drum i brda u daljini; lipe su po poljima i šumarcima, vrbe u grupama uz obale, hrastovi na terasama, a poneka lipa bliže frontu je pogođena ([dolina](../scenes/kraljevo/valley.js)).
 
 ## Breakout from Crveni Krst
 
@@ -107,11 +107,11 @@ Scena je [partizanska železnica](ISTORIJA.md#partizanska-železnica-19411944--p
 
 **Okvir:** noćni prepad Prve krajiške proleterske brigade na aerodrom Rajlovac kod Sarajeva, 10/11. avgusta 1943 ([činjenice](ISTORIJA.md#rajlovac-1011-avgust-1943--polazište-za-attack-on-rajlovac-airfield)). Igra odstupa od izvora: igrač sam uništava avione puškom, umesto brigade sa zapaljivim flašama, a nemački bombarderi i straža sa SS vojnicima, kulama i tenkom nisu rekonstrukcija posade Nemaca i domobrana.
 
-**Ishod:** pobeda je uništenje svih aviona, a poraz pogibija igrača; stražare nije potrebno ubiti ([scena](../scenes/fps-airport/Main.js)).
+**Ishod:** pobeda je uništenje svih aviona, a poraz pogibija igrača; stražare nije potrebno ubiti ([scena](../scenes/rajlovac/Main.js)).
 
 ## Assault on Šolta (Čamac)
 
-**Okvir:** desant na Šoltu u maju 1944 ([sastav iz izvora](ISTORIJA.md#šolta-911-maj-1944--polazište-za-assault-on-šolta)); tehnička adresa je `camac`. Etape: noćno isplovljavanje sa Visa, desant na Šoltu, povratak na Vis pod napadom S-čamaca. Partizani su vidljivi u čamcu u sve tri etape, iskrcavaju se na Šolti i svi se vraćaju na Vis.
+**Okvir:** desant na Šoltu u maju 1944 ([sastav iz izvora](ISTORIJA.md#šolta-911-maj-1944--polazište-za-assault-on-šolta)). Etape: noćno isplovljavanje sa Visa, desant na Šoltu, povratak na Vis pod napadom S-čamaca. Partizani su vidljivi u čamcu u sve tri etape, iskrcavaju se na Šolti i svi se vraćaju na Vis.
 
 **Igra:** plovidba sa pogledom odozgo i horizontalnim praćenjem. Početni položaj čamca u kadru je njegova krajnja desna pozicija: potisak ga ne pomera udesno, bez potiska polako ode ulevo, a novi potisak ga vraća do početnog položaja; kamera ne prikazuje prostor pre početka trase ([Scroll Back](https://www.gamedeveloper.com/design/scroll-back-the-theory-and-practice-of-cameras-in-side-scrollers)). Kraj trase pokreće završnu animaciju kao sletanje na Visu: borba prestaje, čamac se poravnava i miruje dok se partizani iskrcavaju. Pristanište je zamišljeno.
 
@@ -143,7 +143,7 @@ Odbrana iz prvog lica u crkvenom dvorištu u Drvaru, 25. maja 1944 ([činjenice]
 
 **Okvir:** „Povratak otpisanih”: ilegalci u Beogradu 1944, u borbama za oslobođenje grada ([činjenice](ISTORIJA.md#beograd-oktobar-1944--polazište-za-liberation-of-belgrade)). Serija je igrani film, a uloga ilegalaca umetnički okvir, ne istorijska tvrdnja. Muzika iz serije je neprostorni sloj.
 
-**Igra:** pucačina po uzoru na mehaniku Operation Wolf. Prizor sam klizi kroz četiri ulice, redom borbi: Bulevar kralja Aleksandra, Terazije sa Palatom Albanijom, Kalemegdan i Savski most. Etapa traje dok igrač ne obori zadati broj Nemaca, koji izlaze na vrata, iza zaklona, u prozorima ili prelaze ulicu ([ulice](../scenes/otpisani/streets.js)). Po etapi ulicu prelazi jedno nemačko vozilo: Panzer III na Bulevaru i mostu, Sd.Kfz. 222 na Terazijama, Sd.Kfz. 251 na Kalemegdanu; puca dok je na vidiku, ali jedan prolaz ne može sam da ubije igrača. Metak u komandira koji viri iz kupole Panzera obara njega, a tenk vozi dalje.
+**Igra:** pucačina po uzoru na mehaniku Operation Wolf. Prizor sam klizi kroz četiri ulice, redom borbi: Bulevar kralja Aleksandra, Terazije sa Palatom Albanijom, Kalemegdan i Savski most. Etapa traje dok igrač ne obori zadati broj Nemaca, koji izlaze na vrata, iza zaklona, u prozorima ili prelaze ulicu ([ulice](../scenes/belgrade/streets.js)). Po etapi ulicu prelazi jedno nemačko vozilo: Panzer III na Bulevaru i mostu, Sd.Kfz. 222 na Terazijama, Sd.Kfz. 251 na Kalemegdanu; puca dok je na vidiku, ali jedan prolaz ne može sam da ubije igrača. Metak u komandira koji viri iz kupole Panzera obara njega, a tenk vozi dalje.
 
 **Molotovljevi kokteli** (desni klik ili dugme na dodir) obaraju pešake oko mesta gde se flaša razbije, i iza zaklona, i pale vozilo u koje padnu: ono stane, prestane da puca i za nekoliko sekundi izgori u olupinu ([vrednosti](../core/actor/vehicles/CrossingVehicle.js)). Sanduci na ulici dopunjuju municiju i koktele.
 
@@ -165,13 +165,13 @@ Odbrana iz prvog lica u crkvenom dvorištu u Drvaru, 25. maja 1944 ([činjenice]
 
 **Igrači:** jedan igrač bira tenk ili avion, a drugo vozilo vodi računar; dvojica dele tastaturu ([levi i desni igrač](../core/io/keys.js)), prvi u izabranom vozilu, drugi u drugom. Avion je partizanski Spitfire Mk Vc, samo pratnja: obara nemačke avione i gađa vozila ispred kolone topovima od 20 mm, koji probijaju oklop i ne ostaju bez municije, i bombama; nema zadnjeg strelca. Igra je dobijena kad tenk sa pešadijom uđe u Trst, a izgubljena kad tenk padne; kad sam igrač leti, i kad padne njegov avion, a u igri za dvojicu tenk nastavlja bez aviona. Za dvojicu su napadi iz vazduha češći. Avion koji dotakne put se ruši, jer na putu nema aerodroma.
 
-**Talasi:** svaka etapa je teža od prethodne, kao nivoi u Visu ([talasi](../scenes/to-trieste/waves.js)). U Lici dolaze pojedinačni lovci, laka vozila i bunkeri pored puta; u Senju par lovaca pa Ju 87, oklopna kola i protivtenkovski top; u Rijeci tri Ju 87 sa lovcima pratnje, polugusenice i tenkovi; pred Trstom tri He 111 sa lovcima i Elefant. Novi talas aviona kreće kad prethodni nestane ili mu istekne vreme, posle kratkog predaha.
+**Talasi:** svaka etapa je teža od prethodne, kao nivoi u Visu ([talasi](../scenes/trieste/waves.js)). U Lici dolaze pojedinačni lovci, laka vozila i bunkeri pored puta; u Senju par lovaca pa Ju 87, oklopna kola i protivtenkovski top; u Rijeci tri Ju 87 sa lovcima pratnje, polugusenice i tenkovi; pred Trstom tri He 111 sa lovcima i Elefant. Novi talas aviona kreće kad prethodni nestane ili mu istekne vreme, posle kratkog predaha.
 
-**Pešadija:** borci Četvrte armije prate tenk i pucaju dok je neprijatelj na zemlji u kadru; neprijatelj ih gađa i mogu da poginu. Dok je tenk živ, za svakog palog stiže pojačanje odpozadi, jedno po jedno ([pratnja](../scenes/to-trieste/Escort.js)).
+**Pešadija:** borci Četvrte armije prate tenk i pucaju dok je neprijatelj na zemlji u kadru; neprijatelj ih gađa i mogu da poginu. Dok je tenk živ, za svakog palog stiže pojačanje odpozadi, jedno po jedno ([pratnja](../scenes/trieste/Escort.js)).
 
 **Sudari:** tenk gazi lakša vozila, a sudar sa drugim tenkom nanosi veliku obostranu štetu i zaustavlja preživele, po [zajedničkim pravilima mašina](STATISTIKE.md#mašine).
 
-**Pozadina:** stari slojeviti pejzaž sa naslovne, sa kućama, crkvom, drvećem, oblacima i putem ([pejzaž](../scenes/to-trieste/Route.js)).
+**Pozadina:** stari slojeviti pejzaž sa naslovne, sa kućama, crkvom, drvećem, oblacima i putem ([pejzaž](../scenes/trieste/Route.js)).
 
 ## Avatar
 

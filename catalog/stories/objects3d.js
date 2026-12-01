@@ -187,11 +187,11 @@ const germanGun = async stage => {
 }
 
 export const artillery = [
-  { id: 'poljski-top-3d', name: 'Poljski top', game: gameTitles('cannon'), block: cannonModule, stage: Stage3D,
+  { id: 'poljski-top-3d', name: 'Poljski top', game: gameTitles('jablanica'), block: cannonModule, stage: Stage3D,
     create: fieldGun },
-  { id: 'nemacki-top-kraljevo', name: 'Nemački top', game: gameTitles('3d-tank'), block: enemyGunModule, stage: Stage3D,
+  { id: 'nemacki-top-kraljevo', name: 'Nemački top', game: gameTitles('kraljevo'), block: enemyGunModule, stage: Stage3D,
     create: germanGun },
-  { id: 'minobacac-81-3d', name: 'Italijanski minobacač', game: gameTitles('cannon'),
+  { id: 'minobacac-81-3d', name: 'Italijanski minobacač', game: gameTitles('jablanica'),
     block: mortarModule, stage: Stage3D, create: async stage => {
       await requestModels(mortarModule.models, { parallelAnimations: true })
       const block = new mortarModule.default()
@@ -202,6 +202,6 @@ export const artillery = [
 ]
 
 export const towers = [
-  { id: 'kula-3d', name: 'Topovska kula', game: gameTitles('ratweek', 'fps-airport'), block: towerModule, stage: Stage3D, create: gunTower,
+  { id: 'kula-3d', name: 'Topovska kula', game: gameTitles('ratweek', 'rajlovac'), block: towerModule, stage: Stage3D, create: gunTower,
     catalogGroup: ['Scenografija', 'Zgrade'] },
 ]

@@ -203,7 +203,7 @@ function addGrenades(stage, body, model, kind) {
 
 function infantryStory(id, name, game, block, portraitNames = {}) {
   const uniform = block === partisanModule ? kocaUniform : block === partisanLowpolyModule ? savaUniform : partisanMixed
-  const base = { ...character(id, name, [game, gameTitles('cannon')].join(', '), block), uniform }
+  const base = { ...character(id, name, [game, gameTitles('jablanica')].join(', '), block), uniform }
   const source = block.description.model
   const choices = [
     ...Object.entries(variants).map(([id, value]) => ({ id, value, army: 'partisan' })),
@@ -367,7 +367,7 @@ async function createHeavyInfantry(stage, maps, module) {
   return body
 }
 const germanRifleman = {
-  ...character('nemacki-vojnik-3d', 'Pešadijski strelac', gameTitles('drvar', '3d-tank', 'fps-airport', 'crveni-krst'), germanSoldierModule),
+  ...character('nemacki-vojnik-3d', 'Pešadijski strelac', gameTitles('drvar', 'kraljevo', 'rajlovac', 'crveni-krst'), germanSoldierModule),
   lookLabel: 'Varijacije',
   looks: [
     { id: 'original', name: 'Osnovna' },
@@ -403,7 +403,7 @@ const germanRifleman = {
 }
 /** The SS soldier: his variations are his clothes, his weapons a machine gun of either year or a flamethrower. */
 const germanHeavyInfantry = {
-  ...character('nemacki-ss-vojnik-3d', 'SS vojnik', gameTitles('fps-airport', 'crveni-krst', '3d-tank'),
+  ...character('nemacki-ss-vojnik-3d', 'SS vojnik', gameTitles('rajlovac', 'crveni-krst', 'kraljevo'),
     germanMachineGunnerModule),
   lookLabel: 'Varijacije',
   looks: [
@@ -559,7 +559,7 @@ const chetnikPixelMaps = {
 }
 const chetnikPixelLook = pixelOutfitLook(chetnikPixelMaps, { useMapColors: true })
 const chetnikRifleman = {
-  ...character('cetnik-strelac-3d', 'Strelac (šubara)', gameTitles('3d-tank'), chetnikModule), uniform: { ...chetnikMixed, name: 'Braon vojnička bluza, kaki pantalone i šubara' },
+  ...character('cetnik-strelac-3d', 'Strelac (šubara)', gameTitles('kraljevo'), chetnikModule), uniform: { ...chetnikMixed, name: 'Braon vojnička bluza, kaki pantalone i šubara' },
   lookLabel: 'Varijacije',
   looks: [{ id: 'original', name: 'Osnovna' }, chetnikPixelLook],
   async create(stage, way, look) {
@@ -596,18 +596,18 @@ export const ww2 = [
   germanRifleman,
   // a civilian suit names no army; the agent stays with the Germans by his role
   { ...character('nacisticki-agent-3d', 'SD agent', library, naziAgentModule), catalogGroup: ['Vojnici', 'Nemci'] },
-  { ...character('nacisticki-oficir-3d', 'SS oficir', gameTitles('3d-tank', 'fps-airport'), naziOfficerModule) },
+  { ...character('nacisticki-oficir-3d', 'SS oficir', gameTitles('kraljevo', 'rajlovac'), naziOfficerModule) },
   infantryStory('partizan-3d', 'Koča', 'Liberated City, Spomenici', partisanModule),
   savaStory(),
   workerFighter,
   ...resistanceIdentities,
-  { ...character('ss-vojnik-3d', 'SS strelac', gameTitles('3d-tank', 'fps-airport'), sSSoldierModule) },
+  { ...character('ss-vojnik-3d', 'SS strelac', gameTitles('kraljevo', 'rajlovac'), sSSoldierModule) },
   // the bare model belongs to no known army (owner, 2026-11-29); only the Italians dressed on it are shown
   ...infantryStory('vojnik-3d', 'Vojnik', library, soldierModule).slice(1),
   infantryStory('sovjetski-partizan-3d', 'Nikoletina', 'Liberated City', sovietPartisanModule),
   chetnikRifleman,
   {
-    ...character('cetnik-subara-3d', 'Mitraljezac', gameTitles('3d-tank'), subaraModule), uniform: { ...chetnikMixed, name: 'Maslinasta bluza, braon pantalone i crna šubara s kokardom' },
+    ...character('cetnik-subara-3d', 'Mitraljezac', gameTitles('kraljevo'), subaraModule), uniform: { ...chetnikMixed, name: 'Maslinasta bluza, braon pantalone i crna šubara s kokardom' },
     lookLabel: 'Varijacije',
     looks: [
       { id: 'original', name: 'Osnovna' },

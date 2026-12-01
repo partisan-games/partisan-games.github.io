@@ -79,7 +79,7 @@ export const soldiers = [
   kerovicStory('kerovic-uniforma', 'Kerović u uniformi', kerovicUniformViews),
   bothViews({ ...story, id: 'cetnik-jurisnik', name: 'Jurišnik' }, sideSoldiers.chetnikAssault, chetnikAssaultViews),
   bothViews({ ...story, id: 'cetnik-mitraljezac', name: 'Puškomitraljezac' }, sideSoldiers.chetnikGunner, chetnikGunnerViews),
-  { id: 'cetnik-strelac', art: chetnikRiflemanViews.front, artViews: chetnikRiflemanViews, name: 'Strelac (šajkača)', game: gameTitles('neretva', 'otpisani'), pxPerMeter: scales.front, block: frontSoldierModule,
+  { id: 'cetnik-strelac', art: chetnikRiflemanViews.front, artViews: chetnikRiflemanViews, name: 'Strelac (šajkača)', game: gameTitles('neretva', 'belgrade'), pxPerMeter: scales.front, block: frontSoldierModule,
     lookLabel: 'Pogled', looks: [
       { id: 'spreda', name: 'Spreda', value: 'front' },
       { id: 'bocno', name: 'Bočno', value: 'side', block: sideSoldierModule },

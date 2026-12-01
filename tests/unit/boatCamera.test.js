@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import BoatCamera from '/scenes/camac/BoatCamera.js'
+import BoatCamera from '/scenes/solta/BoatCamera.js'
 
 test('initial thrust holds the starting frame; later thrust only recovers the distance drifted left', () => {
   const camera = new BoatCamera()

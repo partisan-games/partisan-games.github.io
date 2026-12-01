@@ -1,14 +1,14 @@
 import * as franjoKluz from './franjoKluz.js'
-import * as ustanak from './ustanak.js'
-import * as tenkici from './tenkici.js'
+import * as uprising from './uprising.js'
+import * as syrmianFront from './syrmianFront.js'
 import * as vis from './vis.js'
-import * as doTrsta from './doTrsta.js'
-import * as camac from './camac.js'
-import * as bunker from './bunker.js'
+import * as trieste from './trieste.js'
+import * as solta from './solta.js'
+import * as krupanj from './krupanj.js'
 import { scenery } from './scenery.js'
 import * as neretva from './neretva.js'
 import * as cetnici from './cetnici.js'
-import * as otpisani from './otpisani.js'
+import * as belgrade from './belgrade.js'
 import * as characters3d from './characters3d.js'
 import * as objects3d from './objects3d.js'
 import * as partisans from './partisans.js'
@@ -29,14 +29,14 @@ const seen = (view, stories) => stories.map(story => ({ view, ...story }))
  */
 export default [
   { id: 'vojnici', title: 'Vojnici', stories: [
-    ...franjoKluz.soldiers, ...ustanak.soldiers, ...bunker.soldiers, ...neretva.soldiers, ...cetnici.soldiers,
-    ...otpisani.soldiers, ...partisans.soldiers, ...drvar.soldiers, ...advance.soldiers,
+    ...franjoKluz.soldiers, ...uprising.soldiers, ...krupanj.soldiers, ...neretva.soldiers, ...cetnici.soldiers,
+    ...belgrade.soldiers, ...partisans.soldiers, ...drvar.soldiers, ...advance.soldiers,
   ].map(story => ({ ...story, view: story.art.view })) },
-  { id: 'vozila', title: 'Tenkovi i vozila', stories: [...tenkici.vehicles, ...franjoKluz.vehicles, ...doTrsta.vehicles, ...characters3d.vehicles, ...advance.vehicles] },
-  { id: 'avioni', title: 'Avioni', stories: [...seen('side', franjoKluz.aircraft), ...seen('side', ustanak.aircraft),
-    ...seen('top', vis.aircraft), ...seen('side', drvar.aircraft), ...seen('side', doTrsta.aircraft)] },
-  { id: 'brodovi', title: 'Brodovi', stories: [...camac.boats] },
-  { id: 'artiljerija', title: 'Artiljerija', stories: [...franjoKluz.artillery, ...ustanak.artillery, ...doTrsta.artillery, ...camac.artillery] },
+  { id: 'vozila', title: 'Tenkovi i vozila', stories: [...syrmianFront.vehicles, ...franjoKluz.vehicles, ...trieste.vehicles, ...characters3d.vehicles, ...advance.vehicles] },
+  { id: 'avioni', title: 'Avioni', stories: [...seen('side', franjoKluz.aircraft), ...seen('side', uprising.aircraft),
+    ...seen('top', vis.aircraft), ...seen('side', drvar.aircraft), ...seen('side', trieste.aircraft)] },
+  { id: 'brodovi', title: 'Brodovi', stories: [...solta.boats] },
+  { id: 'artiljerija', title: 'Artiljerija', stories: [...franjoKluz.artillery, ...uprising.artillery, ...trieste.artillery, ...solta.artillery] },
   { id: 'scenografija', title: 'Scenografija', stories: scenery },
   { id: 'drugi-svetski-rat-3d', title: '3D Drugi svetski rat', stories: characters3d.ww2 },
   { id: 'letelice-3d', title: '3D letelice', stories: [...objects3d.aircraft, ...drvar.aircraft3d] },

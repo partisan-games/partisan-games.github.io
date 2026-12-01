@@ -8,7 +8,7 @@ import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js'
 import { MTLLoader } from 'three/examples/jsm/loaders/MTLLoader.js'
 import { requestModels } from '/core3d/assets/models.js'
 import { props } from '/catalog/stories/props3d.js'
-import { buildKraljevo, kraljevo, models } from '/scenes/3d-tank/kraljevo.js'
+import { buildKraljevo, kraljevo, models } from '/scenes/kraljevo/kraljevo.js'
 
 test('Milutin loads with its embedded textures and stands on a solid base at the centre of the square; lindens line the road', async t => {
   const file = '/assets/models/building/monument/milutin.glb'

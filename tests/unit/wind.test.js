@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import Wind, { wind as settings } from '/scenes/ustanak/Wind.js'
+import Wind, { wind as settings } from '/scenes/uprising/Wind.js'
 import FieldGun from '/core/gameplay/bodies/artillery/FieldGun.js'
 
 test('the wind of a round stays the same, can be switched off and carries the shots of both guns alike', () => {

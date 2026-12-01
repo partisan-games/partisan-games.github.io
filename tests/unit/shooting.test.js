@@ -48,7 +48,7 @@ const play = (scene, seconds, step = 1 / 30) => watch(scene, { seconds, step, sh
 
 async function trieste(t) {
   loadImages(t, { '/game-ready/projektili/granata.webp': [32, 8], '/plamen.gif': [75, 98] })
-  const { default: Scene } = await import('/scenes/to-trieste/Main.js')
+  const { default: Scene } = await import('/scenes/trieste/Main.js')
   const { default: Health } = await import('/core/gameplay/Health.js')
   const scene = new Scene()
   t.after(() => scene.end())
@@ -172,7 +172,7 @@ test('Franjo Kluz: once the alarm is raised, the flak hits the plane flying at i
 
 async function camac(t) {
   loadImages(t)
-  const { default: Scene } = await import('/scenes/camac/Main.js')
+  const { default: Scene } = await import('/scenes/solta/Main.js')
   // the landing on Šolta, whose banks are guarded
   const scene = new Scene({ stage: 1 })
   t.after(() => scene.end())
@@ -256,7 +256,7 @@ test('Vis: an enemy on the screen hits the plane', async t => {
 
 test('Ustanak: the guns range in on each other until a shot hits a mortar or leaves one with no one to serve it', async t => {
   loadImages(t)
-  const { default: Scene } = await import('/scenes/ustanak/Main.js')
+  const { default: Scene } = await import('/scenes/uprising/Main.js')
   const { default: CannonAI } = await import('/core/gameplay/controllers/CannonAI.js')
   const scene = new Scene()
   t.after(() => scene.end())
@@ -275,7 +275,7 @@ test('Ustanak: the guns range in on each other until a shot hits a mortar or lea
 
 test('Bunker: the machine gunner hits the grenadier in his reach', async t => {
   loadImages(t)
-  const { default: Scene } = await import('/scenes/bunker/Main.js')
+  const { default: Scene } = await import('/scenes/krupanj/Main.js')
   const scene = new Scene()
   t.after(() => scene.end())
   scene.init()
@@ -288,7 +288,7 @@ test('Bunker: the machine gunner hits the grenadier in his reach', async t => {
 
 test('Bunker: the attack key held to full strength and let go throws a grenade in front of the grenadier, which destroys the bunker it bursts by', async t => {
   loadImages(t)
-  const { default: Scene } = await import('/scenes/bunker/Main.js')
+  const { default: Scene } = await import('/scenes/krupanj/Main.js')
   const { grenadeThrow } = await import('/core/gameplay/bodies/soldiers/SideSoldier.js')
   const scene = new Scene()
   t.after(() => scene.end())
@@ -314,7 +314,7 @@ test('Bunker: the attack key held to full strength and let go throws a grenade i
 
 test('Bunker: a grenade destroys a mine its burst reaches, which then no longer goes off under the grenadier', async t => {
   loadImages(t)
-  const { default: Scene } = await import('/scenes/bunker/Main.js')
+  const { default: Scene } = await import('/scenes/krupanj/Main.js')
   const { grenadeThrow } = await import('/core/gameplay/bodies/soldiers/SideSoldier.js')
   const scene = new Scene()
   t.after(() => scene.end())
@@ -339,7 +339,7 @@ test('Bunker: a grenade destroys a mine its burst reaches, which then no longer 
 
 test('Tenkići: the tank driving itself hits the player\'s tank standing in its reach', async t => {
   loadImages(t)
-  const { default: Scene } = await import('/scenes/tenkici/Main.js')
+  const { default: Scene } = await import('/scenes/syrmian-front/Main.js')
   const scene = new Scene()
   t.after(() => scene.end())
   scene.init()

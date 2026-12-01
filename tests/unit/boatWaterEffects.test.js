@@ -5,7 +5,7 @@ import { createPageElements } from './helpers/dom.js'
 let WaterEffects
 before(async() => {
   createPageElements()
-  WaterEffects = (await import('/scenes/camac/WaterEffects.js')).default
+  WaterEffects = (await import('/scenes/solta/WaterEffects.js')).default
 })
 
 function setup() {

@@ -6,8 +6,8 @@ import { loadAtlas } from './helpers/atlas.js'
 before(() => createPageElements())
 
 test('the Italian planes over Ustanak are the catalog fighters, with their bodies and pictures', async t => {
-  const { default: Ustanak } = await import('/scenes/ustanak/Main.js')
-  const { aircraft } = await import('/catalog/stories/ustanak.js')
+  const { default: Ustanak } = await import('/scenes/uprising/Main.js')
+  const { aircraft } = await import('/catalog/stories/uprising.js')
   const { default: Stage2D } = await import('/catalog/Stage2D.js')
   const scene = new Ustanak()
   scene.init()
@@ -177,7 +177,7 @@ test('neretva: the Germans hold the trenches first, the partisans cross the rive
 
 test('all remaining 2D scenes can initialize, pause, finish and be replaced without model loads', async t => {
   // The tank's async asset preparation and full replay flow are covered by tankLevelFlow.test.js.
-  const names = ['bunker', 'camac', 'franjo-kluz', 'neretva', 'otpisani', 'ustanak']
+  const names = ['belgrade', 'franjo-kluz', 'krupanj', 'neretva', 'solta', 'uprising']
   for (const name of names)
     await t.test(name, async() => {
       const { default: Scene } = await import(`/scenes/${name}/Main.js`)

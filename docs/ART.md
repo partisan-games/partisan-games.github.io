@@ -122,7 +122,7 @@ Uzor je početni kadar Drvara; paleta se prilagođava mestu i dobu dana.
 - Kadar se slaže sa stvarne početne pozicije i visine pogleda: prvi plan (zid, saborac), orijentir u srednjem planu (ruševina sa zabatom) i otvoreno nebo gde se čita radnja. [Raspored Drvara](../scenes/drvar/scenery.js).
 - Planove razdvajaju svetlo i boja u sceni: toplo usmereno svetlo blizu, hladnija izmaglica u daljini. Globalni filter poput sepije daje isti ton svemu, pa se ne koristi. [Svetlo Drvara](../scenes/drvar/Main.js).
 - Odvojeni modeli dele razmeru materijala u metrima, da se tekstura nastavlja preko delova; nagorelo je tamnije. [Priprema kuće](../scripts/build-drvar-props.py).
-- Tlo nije jedna ponovljena slika: prirodna trava se po nepravilnim mrljama pretapa u suvu travu i zemlju, u jednom crtanju, a slike tla se crtaju glatko i oštro pod kosim uglom (`LinearFilter`, `anisotropy`), vezane za metre. [Livada](../scenes/3d-tank/valley.js) · [Drum i kaldrma](../scenes/3d-tank/kraljevo.js)
+- Tlo nije jedna ponovljena slika: prirodna trava se po nepravilnim mrljama pretapa u suvu travu i zemlju, u jednom crtanju, a slike tla se crtaju glatko i oštro pod kosim uglom (`LinearFilter`, `anisotropy`), vezane za metre. [Livada](../scenes/kraljevo/valley.js) · [Drum i kaldrma](../scenes/kraljevo/kraljevo.js)
 - Crne konture (`toon`) ima samo Avatar; parametar `outline` u adresi (`on`, `soft`, `off`) služi za poređenje.
 - Na kraju proveri kadar sa najviše terena i ponovljenih objekata; brzinu potvrđuje merenje u igri.
 

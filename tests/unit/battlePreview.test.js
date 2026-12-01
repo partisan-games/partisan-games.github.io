@@ -9,7 +9,7 @@ test('the home page battle can be played again after a game and the way back to 
     '<div class="battle-preview"><canvas hidden></canvas><button type="button" hidden>Pause animation</button></div>')
   const preview = document.querySelector('.battle-preview')
   const button = preview.querySelector('button')
-  const { default: showBattlePreview } = await import('/scenes/bitka/Preview.js')
+  const { default: showBattlePreview } = await import('/scenes/german-advance/Preview.js')
   showBattlePreview(preview)
   button.click()
   assert.equal(button.textContent, 'Play animation', 'paused')

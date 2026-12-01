@@ -12,8 +12,8 @@ import { healthBar } from '/ui/components.js'
 import { createWallet, showBalance } from '/ui/Arcade.js'
 import avatarStart from '/scenes/avatar/startScreen.js'
 import ratweekStart from '/scenes/ratweek/startScreen.js'
-import tankStart from '/scenes/tenkici/startScreen.js'
-import uprisingStart from '/scenes/ustanak/startScreen.js'
+import tankStart from '/scenes/syrmian-front/startScreen.js'
+import uprisingStart from '/scenes/uprising/startScreen.js'
 import visStart from '/scenes/vis/startScreen.js'
 
 const themes = Object.entries(styleClasses).map(([key, classes]) => ({ name: styleChoices[key], classes }))

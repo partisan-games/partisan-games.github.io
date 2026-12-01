@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import Wind from '/scenes/ustanak/Wind.js'
-import WindEffects from '/scenes/ustanak/WindEffects.js'
+import Wind from '/scenes/uprising/Wind.js'
+import WindEffects from '/scenes/uprising/WindEffects.js'
 
 test('wind carries smoke and fire particles once, preserves their sources, and stops when disabled', () => {
   const wind = new Wind({ random: () => .75 })

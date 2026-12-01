@@ -4,4 +4,4 @@
 
 Vlasnik je preuzeo četiri vrbe kao FBX „Weeping Willow Tree” (2026-11-28), sve su u projektu, svaka svog oblika; ovo je -15. Autor i izvorna stranica nisu bili u metapodacima. Lišće je bilo nacrtano na crnoj podlozi bez providnosti, pa je maska napravljena iz boje (crno postaje providno), a boja lišća razvučena ispod isečenih ivica da ne ostane taman obrub; lišće je alfa izrez (`MASK`), kora neprozirna. Ima 1.832 trougla, tri materijala i tri PNG slike smanjene sa 2048 na 1024 px; fajl je 1,06 MB.
 
-U igri: naizmenično sa ostalim vrbama uz daleke obale Morave i Ibra u [Kraljevu](../../../../../scenes/3d-tank/valley.js), preko [Tree](../../../../../core3d/actor/nature/Tree.js); u katalogu pod Scenografija › Drveće.
+U igri: naizmenično sa ostalim vrbama uz daleke obale Morave i Ibra u [Kraljevu](../../../../../scenes/kraljevo/valley.js), preko [Tree](../../../../../core3d/actor/nature/Tree.js); u katalogu pod Scenografija › Drveće.

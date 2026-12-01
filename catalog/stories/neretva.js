@@ -5,7 +5,7 @@ import { yawOf } from './helpers.js'
 import { germanTrenchViews } from '/core/actor/soldiers/frontStandingArt.js'
 import scales from '../scales.js'
 
-const game = gameTitles('neretva', 'otpisani')
+const game = gameTitles('neretva', 'belgrade')
 
 export const soldiers = [
   { id: 'nemac-u-rovu', art: germanTrenchViews.front, artViews: germanTrenchViews, name: 'Pešadijski strelac (rov)', game, pxPerMeter: scales.front, block: sideSoldierModule,

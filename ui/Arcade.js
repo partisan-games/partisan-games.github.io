@@ -33,10 +33,6 @@ export default class Arcade {
     this.coins = this.isLocal ? new DevelopmentCoins() : new DailyCoins()
     this.cards = [...document.querySelectorAll('.arcade-cabinet[data-path]')]
     this.games = new Map(this.cards.map(card => [card.dataset.path, card.querySelector('h3').textContent]))
-    // direct links to scenes left off the homepage still open
-    for (const [path, title] of Object.entries({
-      'to-trieste': 'To Trieste!',
-    })) this.games.set(path, title)
 
     this.wallet = this.createWallet()
 

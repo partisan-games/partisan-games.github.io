@@ -443,7 +443,7 @@ test('a mine can be shot on the continuous path and stays destroyed', () => {
 })
 
 test('a deployed contact mine sinks the player once and leaves no target in the next stage', async t => {
-  const { default: Scene } = await import('/scenes/camac/Main.js')
+  const { default: Scene } = await import('/scenes/solta/Main.js')
   const scene = new Scene({ stage: 0 })
   scene.init()
   scene.clear = () => {}

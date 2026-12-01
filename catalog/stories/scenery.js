@@ -24,7 +24,7 @@ const groups = { fallen: 'Pali borci', blood: 'Krv' }
 const props = Object.entries(sceneryArt).filter(([, art]) => art.kind !== 'wreck').map(([id, art]) => {
   const [side] = id.split('-')
   return {
-    id, name: names[id] ?? fallen[side], game: gameTitles('tenkici'), block: sceneryModule,
+    id, name: names[id] ?? fallen[side], game: gameTitles('syrmian-front'), block: sceneryModule,
     catalogGroup: ['Scenografija', groups[art.kind]],
     create: stage => put(stage, new SceneryLayer([{ id, x: stage.width / 2, y: stage.groundY }])),
   }
@@ -50,10 +50,10 @@ const picture = (stage, src, { scale = 1, onGround = true } = {}) => {
 }
 
 const pictures = [
-  { id: 'crkva-do-trsta', name: 'Crkva', game: gameTitles('to-trieste'), group: 'Zgrade', src: 'game-ready/scenery/crkva-do-trsta.webp' },
-  { id: 'kamena-kuca-do-trsta', name: 'Kamena kuća', game: gameTitles('to-trieste'), group: 'Zgrade',
+  { id: 'crkva-do-trsta', name: 'Crkva', game: gameTitles('trieste'), group: 'Zgrade', src: 'game-ready/scenery/crkva-do-trsta.webp' },
+  { id: 'kamena-kuca-do-trsta', name: 'Kamena kuća', game: gameTitles('trieste'), group: 'Zgrade',
     src: 'game-ready/scenery/do-trsta/kuca-04.webp' },
-  { id: 'kuca-sa-dimnjakom-do-trsta', name: 'Kuća (dimnjak)', game: gameTitles('to-trieste'), group: 'Zgrade',
+  { id: 'kuca-sa-dimnjakom-do-trsta', name: 'Kuća (dimnjak)', game: gameTitles('trieste'), group: 'Zgrade',
     src: 'game-ready/scenery/do-trsta/kuca-07.webp' },
   { id: 'aerodrom-franjo-kluz', name: 'Zgrada aerodroma', game: gameTitles('franjo-kluz'), group: 'Zgrade',
     src: 'game-ready/scenery/franjo-kluz/aerodrom.webp' },
@@ -63,7 +63,7 @@ const pictures = [
     src: 'game-ready/scenery/vis/baza.webp', view: { onGround: false } },
   { id: 'ostrvo-vis', name: 'Ostrvo', game: gameTitles('vis'), group: 'Teren',
     src: 'game-ready/scenery/vis/ostrvo.webp', view: { scale: 2, onGround: false } },
-  { id: 'sumarak', name: 'Šumarak', game: gameTitles('to-trieste'), group: 'Teren', src: 'game-ready/scenery/shumarak.webp' },
+  { id: 'sumarak', name: 'Šumarak', game: gameTitles('trieste'), group: 'Teren', src: 'game-ready/scenery/shumarak.webp' },
   { id: 'krater-neretva', name: 'Krater', game: gameTitles('neretva'), group: 'Tragovi rata', src: 'game-ready/scenery/neretva-crater.webp' },
   { id: 'granata', name: 'Granata', game: gameTitles('franjo-kluz'), group: 'Predmeti',
     src: iconImages.ammunition, view: { scale: 4, onGround: false } },
@@ -96,7 +96,7 @@ export const scenery = [
     })),
   },
   {
-    id: 'sanduk-otpisani', name: 'Sanduk zaliha', game: gameTitles('otpisani'), block: supplyCrateModule,
+    id: 'sanduk-otpisani', name: 'Sanduk zaliha', game: gameTitles('belgrade'), block: supplyCrateModule,
     catalogGroup: ['Scenografija', 'Predmeti'],
     create: stage => put(stage, new SupplyCrate({ x: stage.width / 2, feet: stage.groundY })),
   },

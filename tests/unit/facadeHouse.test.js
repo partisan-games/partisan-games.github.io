@@ -9,7 +9,7 @@ import { MTLLoader } from 'three/examples/jsm/loaders/MTLLoader.js'
 import { requestModels } from '/core3d/assets/models.js'
 import FacadeHouse, { facades } from '/core3d/actor/buildings/FacadeHouse.js'
 import { createRuin } from '/core3d/city.js'
-import { buildKraljevo, kraljevo, models } from '/scenes/3d-tank/kraljevo.js'
+import { buildKraljevo, kraljevo, models } from '/scenes/kraljevo/kraljevo.js'
 
 test('Kraljevo uses the pixel facade maps and Warplane shares the ruined front', async t => {
   t.mock.method(THREE.TextureLoader.prototype, 'load', url => Object.assign(new THREE.Texture(), { name: url }))

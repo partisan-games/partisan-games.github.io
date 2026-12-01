@@ -49,7 +49,7 @@ const church = {
 }
 
 const milutin = {
-  id: 'kraljevo-milutin', name: 'Spomenik ratnicima', game: gameTitles('3d-tank'), block: monumentModule, stage: Stage3D,
+  id: 'kraljevo-milutin', name: 'Spomenik ratnicima', game: gameTitles('kraljevo'), block: monumentModule, stage: Stage3D,
   catalogGroup: ['Scenografija', 'Zgrade'],
   create: async stage => {
     await requestModels(monumentModule.models)
@@ -71,7 +71,7 @@ const sandbags = {
 }
 
 const barricade = {
-  id: 'barikada-dzakovi', name: 'Barikada džakova', game: gameTitles('3d-tank'), block: barricadeModule, stage: Stage3D,
+  id: 'barikada-dzakovi', name: 'Barikada džakova', game: gameTitles('kraljevo'), block: barricadeModule, stage: Stage3D,
   catalogGroup: ['Scenografija', 'Zakloni'],
   create: async stage => {
     await requestModels(barricadeModule.models)
@@ -82,7 +82,7 @@ const barricade = {
 }
 
 const wireFence = {
-  id: 'bodljikava-zica', name: 'Bodljikava žica', game: gameTitles('3d-tank'), block: wireModule, stage: Stage3D,
+  id: 'bodljikava-zica', name: 'Bodljikava žica', game: gameTitles('kraljevo'), block: wireModule, stage: Stage3D,
   catalogGroup: ['Scenografija', 'Zakloni'],
   create: async stage => {
     await requestModels(wireModule.models)
@@ -93,7 +93,7 @@ const wireFence = {
 }
 
 const sandbagWall = {
-  id: 'zid-od-dzakova-rov', name: 'Zid džakova', game: gameTitles('3d-tank'), block: sandbagWallModule,
+  id: 'zid-od-dzakova-rov', name: 'Zid džakova', game: gameTitles('kraljevo'), block: sandbagWallModule,
   stage: Stage3D, catalogGroup: ['Scenografija', 'Zakloni'],
   create: async stage => {
     await requestModels(sandbagWallModule.models)
@@ -104,7 +104,7 @@ const sandbagWall = {
 }
 
 const concreteWall = {
-  id: 'zid-od-betonskih-blokova', name: 'Betonski zid', game: gameTitles('3d-tank'), block: concreteModule,
+  id: 'zid-od-betonskih-blokova', name: 'Betonski zid', game: gameTitles('kraljevo'), block: concreteModule,
   stage: Stage3D, catalogGroup: ['Scenografija', 'Zakloni'],
   create: stage => {
     const material = concreteModule.concreteMaterial()
@@ -121,7 +121,7 @@ const concreteWall = {
 }
 
 const facadeHouse = {
-  id: 'kuca-sa-fasadom', name: 'Kuća (fasada)', game: gameTitles('3d-tank'), block: facadeModule, stage: Stage3D,
+  id: 'kuca-sa-fasadom', name: 'Kuća (fasada)', game: gameTitles('kraljevo'), block: facadeModule, stage: Stage3D,
   catalogGroup: ['Scenografija', 'Kuće grada'], lookLabel: 'Fasada',
   // a picture, a front or the back, on every wall, so each shows from any side
   looks: [
@@ -138,7 +138,7 @@ const facadeHouse = {
 }
 
 /** The houses and ruins of a small town, each alone; they stand in Drvar, unless named here. */
-const townGames = { 'kraljevo-court': gameTitles('3d-tank') }
+const townGames = { 'kraljevo-court': gameTitles('kraljevo') }
 const town = Object.entries(townHouseModule.townHouses).map(([kind, { name }]) => ({
   id: `grad-${kind}`, name, game: townGames[kind] ?? gameTitles('drvar'), block: townHouseModule, stage: Stage3D,
   catalogGroup: ['Scenografija', 'Kuće grada'],

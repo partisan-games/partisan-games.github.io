@@ -40,7 +40,7 @@ const drawnCell = view => {
 }
 
 test('the refined original grenadier is the game default and Bombas 2 stays a separate catalogue entry', async t => {
-  const { soldiers } = await import('/catalog/stories/bunker.js')
+  const { soldiers } = await import('/catalog/stories/krupanj.js')
   const { view, world } = scene()
   t.after(() => world.end())
   assert.ok(view.sheets[0].image.src.endsWith('/bombas-original-dorada.webp'))

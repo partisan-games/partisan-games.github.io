@@ -23,35 +23,7 @@ Lokalni Blender 4.5.1 LTS je u `C:\Program Files\Blender Foundation\Blender 4.5\
 | Provere | [TESTING](TESTING.md) | Komande, pokrivenost i ograničenja provera. |
 | Katalog | [KATALOG](KATALOG.md) | Upotreba kataloga i dodavanje priča za blokove. |
 | Otvoreni poslovi | [PLAN](PLAN.md) | Jedini plan, po sekcijama. |
-
-## Pojmovnik
-
-Vlasnikovi nazivi koji se koriste u razgovoru, a nisu očigledni iz koda.
-
-| Naziv | U kodu | Gde |
-|---|---|---|
-| Jablanica, Battle for Jablanica | scena `cannon`, adresa `#jablanica` | [Kontekst igre](KONTEKST.md#battle-for-jablanica) |
-| Krupanj, Battle for Krupanj | scena `bunker`, adresa `#krupanj` | [Kontekst igre](KONTEKST.md#battle-for-krupanj) |
-| Atom, gradivni blok | Samostalan deo od kog sastavljamo igre; nije naziv klase | [Gradivni blokovi](ARHITEKTURA.md#gradivni-blokovi) |
-| Akter, lik | Vojnik, vozilo, avion ili drugi učesnik: telo, prikaz i upravljač | [Gradivni blokovi](ARHITEKTURA.md#gradivni-blokovi) |
-| Telo, prikaz, upravljač | [Body](../core/gameplay/bodies/Body.js); sprite ili model; kontroler iz `core/gameplay/controllers/` | [Gradivni blokovi](ARHITEKTURA.md#gradivni-blokovi) |
-| Osnovna stanja | `idle`, `move`, `attack`, `dead` | [Standardna stanja](ARHITEKTURA.md#standardna-stanja-aktera) |
-| Pad, olupina | `falling` obuhvata pad i poleganje; `dead` ostavlja olupinu na tlu, što nije uklanjanje objekta | [Život objekta](ARHITEKTURA.md#stanje-vreme-i-život-objekta) |
-| Atlas, sprite tabla; kadar | Slika sa mrežom poza; kadar je jedno polje, ne cela slika | [ART](ART.md#2d-akteri) |
-| Sidrište; linija oslonca | Tačka kadra vezana za položaj objekta; linija na kojoj čizme, točkovi ili trup naležu na tlo | [ART](ART.md#2d-akteri) |
-| Tragovi rata, rekviziti bojišta | Olupine, poginuli i drugi nepokretni elementi ambijenta | [Pali borci i olupine](ART.md#pali-borci-i-olupine) |
-| Katalog | [pages/catalog.html](../pages/catalog.html) i `catalog/`, ranije Storybook | [KATALOG](KATALOG.md) |
-| Priča, pozornica | Unos u `catalog/stories/`; `Stage2D`/`Stage3D` | [KATALOG](KATALOG.md) |
-| Avionče | [FighterBomber](../core/gameplay/bodies/aircraft/FighterBomber.js) | Vis |
-| Kraljica | Boss, najjači protivnik nivoa; u Visu He 111 ([AttackPlane](../core/gameplay/bodies/aircraft/AttackPlane.js) vrste `boss`) | Vis |
-| Vojnici sa strane | Telo [SideSoldier](../core/gameplay/bodies/soldiers/SideSoldier.js) i prikaz [SideSoldierSprite](../core/actor/soldiers/SideSoldierSprite.js), zajednički za sve igre sa strane | Ustanak, Franjo Kluz, Za Trst, Neretva, Krupanj, The Germans Advance |
-| Vojnici spreda | Telo [FrontSoldier](../core/gameplay/bodies/soldiers/FrontSoldier.js) i prikaz [FrontSoldierSprite](../core/actor/soldiers/FrontSoldierSprite.js), zajednički za sve igre spreda | Neretva, Otpisani, Drvar |
-| Kuća-bunker | [Bunker](../core/objects/Bunker.js) sa [mitraljescem](../core/gameplay/bodies/soldiers/MachineGunner.js) u prozoru; betonski bunker Za Trst je drugo telo ([Bunker](../core/gameplay/bodies/artillery/Bunker.js)) | Krupanj, Ustanak |
-| Minobacač | [Mortar](../core/gameplay/bodies/artillery/Mortar.js); [posada](../core/gameplay/bodies/soldiers/CannonCrew.js) je zaseban akter | Ustanak |
-| Poljski top | [FieldGun](../core/gameplay/bodies/artillery/FieldGun.js) | katalog |
-| Potez | [Potez](../core/gameplay/bodies/aircraft/Potez.js) | Franjo Kluz |
-| Tenkić | [Tank](../core/gameplay/bodies/vehicles/Tank.js), isto telo za igrača i neprijatelje | Tenkići, Za Trst |
-| Kamenko, Balonko, Laveni | Kože `STONE`, `DISCO` i `LAVA` u [Avatar.js](../core3d/actor/characters/Avatar.js) | Avatar |
+| Nazivi iz razgovora | [POJMOVNIK](POJMOVNIK.md) | Vlasnikovi nazivi i gde su u kodu. |
 
 ## Kako zapisujemo znanje
 
@@ -61,7 +33,7 @@ Vlasnikovi nazivi koji se koriste u razgovoru, a nisu očigledni iz koda.
 - **Pravila igre** pišu se rečima u odeljku igre u [KONTEKST-u](KONTEKST.md). Brojevi (dometi, trajanja, šteta, broj protivnika) žive samo u kodu, a odeljak linkuje fajl koji ih drži; ista izmena mehanike menja i odeljak.
 - **Izvori.** Online izvor koji korisnik dostavi ili koji sadržajno konsultujemo upisuje se u lokalnu bazu teme: URL, ključne reči, šta potvrđuje, ograničenja i postoji li lokalna kopija; odbačeni izvor sa razlogom. Pre nove pretrage proveriti postojeći indeks, za nemačke uniforme [IZVORI](references/ww2-yu/nemacke-uniforme/IZVORI.md).
 - **Pre i posle rada.** Pre rada pročitati relevantnu istorijsku temu i ugovor sistema koji se menja. Posle rada dopuniti postojeći zapis; nov fajl samo za samostalnu temu. HTML stranice stoje van `docs`.
-- **Ime igre** je ono sa njene kartice u [glavnom indeksu](../index.html). Tehnički ID, folder i klasa mogu biti stariji; ne koristiti ih kao ime igre u dokumentima i naslovima provera.
+- **Ime igre** je ono sa njene kartice u [glavnom indeksu](../index.html). Tehnički ID igre je ujedno njen folder u `scenes/` i adresa (`#kraljevo`), bez preusmerenja, i nosi kanonsko ime mesta ili događaja (`kraljevo`, `jablanica`, `krupanj`); stariji ID koji to još nije preimenuje se svuda, a do tada se ne koristi kao ime igre u dokumentima i naslovima provera.
 
 ## Čistoća repozitorijuma
 

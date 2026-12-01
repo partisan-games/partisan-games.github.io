@@ -8,7 +8,7 @@ import { uiTexts } from '/ui/texts.js'
 export const texts = {
   /** What the UI of every game may show. */
   shared: uiTexts,
-  ustanak: {
+  uprising: {
     report: 'Montenegro, 13 July 1941\n\nThe people of Montenegro rise against the Italian occupiers. You are ordered to destroy the Italian garrison at Grahovo.',
     howToPlay: 'Destroy the enemy mortar. Hold Space to charge, release to fire.',
     secondPlayer: ' Player 2: ↑ ↓ to aim, hold Enter to charge.',
@@ -21,14 +21,14 @@ export const texts = {
     roundWon: (round, side, plural) => `Round ${round}: ${side} ${plural ? 'win' : 'wins'}!`,
     matchWon: (side, plural, score) => `${side} ${plural ? 'win' : 'wins'} the match! ${score}`,
   },
-  bunker: {
+  krupanj: {
     report: 'Krupanj, September 1941\n\nInsurgents besiege the German garrison in Krupanj. Young bombers led by Žikica Jovanović Španac attack it at night.',
     intro: 'Bring Žikica Jovanović Španac to the German bunker!',
     victory: 'The enemy bunker has been destroyed!',
     fallen: 'You fell gloriously.',
     timeUp: 'Your time is up.',
   },
-  '3d-tank': {
+  kraljevo: {
     report: 'Kraljevo, October 1941\n\nPartisans and Chetniks besiege the German garrison in Kraljevo. Two captured tanks join the final assault.',
     intro: 'Break through the German defence to the town centre. Protect your comrades at all costs.',
     victory: 'You broke through to the town centre.',
@@ -59,7 +59,7 @@ export const texts = {
     hardLanding: 'A hard landing.',
     missionDone: landing => `Mission successfully completed! ${landing}`,
   },
-  cannon: {
+  jablanica: {
     report: 'Jablanica, February 1943\n\nItalian troops hold the old Austrian barracks above the Neretva. The partisan guns are ready to open fire.',
     intro: 'Shell the Italian fort until its garrison surrenders.',
     victoryTitle: 'Bravo!',
@@ -76,7 +76,7 @@ export const texts = {
     fallen: 'You fell bravely. ',
     record: killed => `You killed ${killed} enemies. That’s a new record!`,
   },
-  'fps-airport': {
+  rajlovac: {
     report: 'Rajlovac Airfield, Sarajevo, 1943\n\nGerman planes from this airfield sow death among our comrades. Your task is to sneak in and destroy them.',
     intro: 'Destroy all enemy aircraft.',
     victory: 'All enemy planes were destroyed.',
@@ -95,7 +95,7 @@ export const texts = {
     approaching: 'Ličani are approaching',
     holdUntilRelief: time => `Hold until relief · ${time}`,
   },
-  camac: {
+  solta: {
     report: 'Vis, May 1944\n\nPartisan boats raid the German-held islands. Your task is to land troops on Šolta.',
     intro: 'Strike at night and return safely to base.',
     stageDone: (stage, stages) => `Stage ${stage} of ${stages} complete`,
@@ -109,7 +109,7 @@ export const texts = {
     victory: 'You have completed the mission.',
     defeat: 'You have failed.',
   },
-  tenkici: {
+  'syrmian-front': {
     report: 'Syrmian Front, October 1944\n\nThe Germans dig in on the plain west of Belgrade. Your task is to destroy the enemy.',
     sides: ['Partisan tank', 'German tank'],
     destroyed: (side, score) => `${side} destroyed. ${score}`,
@@ -123,11 +123,11 @@ export const texts = {
     chooseAircraft: 'Choose your aircraft',
     pilotChooses: pilot => `Pilot ${pilot}, choose your aircraft`,
   },
-  otpisani: {
+  belgrade: {
     report: 'Belgrade, October 1944\n\nPartisans and the Red Army fight their way into the city. Your task is to strike the Germans from behind their lines.',
     intro: 'Kill all the occupiers!',
   },
-  'to-trieste': {
+  trieste: {
     report: 'Istria, April 1945\n\nThe Yugoslav Fourth Army races the Allies to Trieste. Your task is to lead the tanks into the city first.',
     intro: 'Break through the enemy positions, shoot down the planes and reach the end of the road.',
     defeat: 'You are dead. Mission failed.',

@@ -25,7 +25,7 @@ test('every 2D soldier gets its catalogue view from its reusable atlas', () => {
 
 test('soldier atlases and supplementary poses declare their own view outside the catalogue', async() => {
   const modules = await Promise.all([
-    '/core/actor/spriteArt.js', '/core/actor/ustanakArt.js', '/core/actor/actionArt.js',
+    '/core/actor/spriteArt.js', '/core/actor/uprisingArt.js', '/core/actor/actionArt.js',
     '/core/actor/reinforcementArt.js', '/core/actor/advanceArt.js', '/core/actor/artillery/crewArt.js',
     '/core/actor/soldiers/cetnikArt.js', '/core/actor/soldiers/courierArt.js',
     '/core/actor/soldiers/flagBearerArt.js', '/core/actor/soldiers/frontEnemyArt.js',
@@ -251,7 +251,7 @@ test('the Chetnik rifleman joins both existing views and keeps their renderers',
 
 test('the Italian rifleman is the combat soldier of his game in both views, one story with the Italian art', async t => {
   const { findStory, groupOf } = await import('/catalog/catalog.js')
-  const { italianRiflemanViews } = await import('/core/actor/ustanakArt.js')
+  const { italianRiflemanViews } = await import('/core/actor/uprisingArt.js')
   const side = findStory(kinds, '2d/vojnici/italijani/pesadijski-strelac/bocno')
   const front = findStory(kinds, '2d/vojnici/italijani/pesadijski-strelac/spreda')
   assert.equal(side.story, front.story)
