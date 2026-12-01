@@ -1,14 +1,24 @@
 import { fighterBomberPlane } from '/core/actor/aircraft/fighterBomberPlanes.js'
-import { assets } from '/config.js'
+import { assets, hasMouse } from '/config.js'
+import { texts } from '/scenes/texts.js'
 
-/** The aircraft the player may fly to Vis. */
+const text = texts.vis
+
+/** The aircraft the players may fly to Vis. */
 export const planes = ['spitfire', 'hurricane', 'breguet', 'yak'].map(fighterBomberPlane)
 
-/** The aircraft to choose before the flight to Vis. */
+/**
+ * The flight to Vis: each pilot chooses his aircraft in turn. Where there is a keyboard, one player is checked and two
+ * may be; a phone has no keyboard for two.
+ */
 const startScreen = ({ container }) => /* html */`
   <div class="central-screen flex-column ${container}" id="start-screen">
-    <p>Reach the Island of Vis</p>
-    <h2>Choose your aircraft</h2>
+    <p>${text.intro}</p>
+    ${hasMouse ? /* html */`<fieldset class="mode-choice">
+      <label><input type="radio" name="players" value="1" checked> 1 player</label>
+      <label><input type="radio" name="players" value="2"> 2 players</label>
+    </fieldset>` : ''}
+    <h2 id="aircraft-title">${text.chooseAircraft}</h2>
     <div class="game-screen-select aircraft-select">
       ${planes.map(plane => /* html */`
         <label data-paid>

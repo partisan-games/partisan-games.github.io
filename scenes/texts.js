@@ -116,10 +116,12 @@ export const texts = {
     roundWon: (round, side) => `Round ${round}: ${side} wins!`,
   },
   vis: {
-    report: 'Adriatic Sea, autumn 1944\n\nThe partisan squadron moves to Vis. Your task is to deliver a new Allied fighter from Italy.',
+    report: 'Adriatic Sea, 1944\n\nThe partisan squadron moves to Vis. Your task is to deliver a new Allied fighter from Italy.',
     intro: 'Reach the Island of Vis',
     sirens: 'Sirens! The enemy is attacking the base!',
     victory: 'You have successfully reached the island of Vis.',
+    chooseAircraft: 'Choose your aircraft',
+    pilotChooses: pilot => `Pilot ${pilot}, choose your aircraft`,
   },
   otpisani: {
     report: 'Belgrade, October 1944\n\nPartisans and the Red Army fight their way into the city. Your task is to strike the Germans from behind their lines.',

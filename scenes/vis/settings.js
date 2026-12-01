@@ -6,6 +6,7 @@ export const settings = {
   restTime: 4, // seconds the plane stands on an airfield on the way before it takes off
   engineVolume: .3, // of the game volume, a hum under the guns
   formationGap: 125, // px between planes in a formation, a little more than a fighter's width
+  twoPlayers: { enemyHealth: 1.5 }, // two pilots have twice the guns, so each enemy plane takes more hits
   enemies: {
     fighter: {
       scale: .5, points: 100, speed: 190,

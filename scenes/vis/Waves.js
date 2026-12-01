@@ -40,12 +40,12 @@ const bossRoute = speed => {
 /**
  * Sends the waves of a level into the scene at their times and takes out the planes that are gone. Each plane is
  * `{ type, body, view, flight, gunner }`. When a formation is shot down to the last plane, it calls
- * `onFormationDown` with where that plane fell, in pixels. The scene gives the `projection` and the `player` they fire
- * at, and `canFire(body)`.
+ * `onFormationDown` with where that plane fell, in pixels. The scene gives the `projection`, the `pilots` they fire
+ * at, each aiming at the nearest living one, and `canFire(body)`; against two pilots the enemy is tougher.
  */
 export default class Waves {
-  constructor({ scene, player, schedule, projection, canFire, onFormationDown = () => {} }) {
-    Object.assign(this, { scene, player, schedule, projection, canFire, onFormationDown })
+  constructor({ scene, pilots, schedule, projection, canFire, onFormationDown = () => {} }) {
+    Object.assign(this, { scene, pilots, schedule, projection, canFire, onFormationDown })
     this.time = 0
     this.next = 0
     this.enemies = []
@@ -69,8 +69,16 @@ export default class Waves {
     this.time += dt
     while (!this.allLaunched && this.schedule[this.next].at <= this.time)
       this.launch(this.schedule[this.next++])
+    for (const plane of this.enemies) plane.gunner.target = this.nearestPilot(plane.body)
     this.checkFormations()
     this.removeGone()
+  }
+
+  /** The plane of the living pilot nearest to `body`, or the first pilot's when none lives. */
+  nearestPilot(body) {
+    const living = this.pilots.map(pilot => pilot.body).filter(plane => plane.alive)
+    const distance = plane => Math.hypot(plane.x - body.x, plane.z - body.z)
+    return living.sort((a, b) => distance(a) - distance(b))[0] ?? this.pilots[0].body
   }
 
   launch(wave) {
@@ -90,21 +98,23 @@ export default class Waves {
       .map(({ across, delay }) => this.plane(enemy, route({ path, x, y, side, across, speed }), delay))
   }
 
-  /** A plane flown along its route, in pixels, that fires at the player while it may. */
+  /** A plane flown along its route, in pixels, that fires at the pilots while it may. */
   plane(type, path, delay = 0) {
     const src = pick(attackPlaneImages[type])
     const distanceScale = 10 / this.projection.pxPerMeter
     const base = attackPlaneKinds[type]
-    const kind = { ...base, size: enemyAircraftSize(src), speed: base.speed * distanceScale }
-    const body = new AttackPlane({ kind, distanceScale, clock: this.scene.session.clock, targets: [this.player],
+    const toughness = this.pilots.length > 1 ? settings.twoPlayers.enemyHealth : 1
+    const kind = { ...base, health: base.health * toughness, size: enemyAircraftSize(src), speed: base.speed * distanceScale }
+    const pilots = this.pilots.map(pilot => pilot.body)
+    const body = new AttackPlane({ kind, distanceScale, clock: this.scene.session.clock, targets: pilots,
       view: this.scene.screenView, onBulletHit: ({ target, point, damaged }) => {
-        if (damaged && target === this.player) this.scene.playerView.impacts.start(point)
+        if (damaged) this.pilots.find(pilot => pilot.body === target)?.view.impacts.start(point)
       } })
     body.canFire = () => this.canFire(body)
     const view = new AttackPlaneSprite(body, { src, projection: this.projection, roundArt: aircraftRoundArt.enemy })
     const position = t => this.projection.toWorld(path(t))
     const flight = new PathFlight(body, { position, delay })
-    return { type, body, view, flight, gunner: new Gunner(body, this.player), entered: false }
+    return { type, body, view, flight, gunner: new Gunner(body, this.nearestPilot(body)), entered: false }
   }
 
   /** A formation is down when none of its planes flies; the one alive in the last frame fell last. */

@@ -287,6 +287,23 @@ button {
     min-width: 140px;
     height: 110px;
     border: 3px solid var(--black);
+    cursor: pointer;
+    transition: transform .1s;
+  }
+
+  /* hovered as a button is: a thin white outline */
+  input[type="image"]:hover {
+    outline: 1px solid var(--white);
+  }
+
+  /* a pressed picture sinks a little; a chosen one, such as the first of two pilots' aircraft, keeps a light frame */
+  input[type="image"]:active {
+    transform: translateY(2px) scale(.97);
+    border-color: var(--white);
+  }
+
+  input[type="image"][data-chosen] {
+    border-color: var(--white);
   }
 }
 

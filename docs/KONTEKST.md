@@ -125,6 +125,8 @@ Scena je [partizanska železnica](ISTORIJA.md#partizanska-železnica-19411944--p
 
 **Granice:** Spitfire sa crvenom zvezdom odgovara jugoslovenskoj eskadrili tek od leta 1944. Protivnik je Luftwaffe nad Jadranom, bez potvrde pojedinačnih tipova; nivo ne tvrdi datum koji izvori ne potvrđuju. Jak-1b i Breguet 19 su dodatni izbor igrača: vizuelne interpretacije prema maketama i fotografijama, ne tvrdnja da su leteli sa Visa 1944. Italijanski Re.2005 nije izabran, jer se igra 1944.
 
+**Dva igrača:** igraju zajedno protiv računara, na jednoj tastaturi, pa ih telefon nema. Rezultat je zajednički. Oboren avion ispada do sledećeg aerodroma, odakle poleće popravljen sa ostalima; igra je izgubljena kad padnu oba, a dobijena kad avioni u vazduhu slete na Vis. Protivnici tada imaju više zdravlja ([množilac](../scenes/vis/settings.js)).
+
 ## Raid on Drvar
 
 Odbrana iz prvog lica u crkvenom dvorištu u Drvaru, 25. maja 1944 ([činjenice](ISTORIJA.md#drvar-25-maj-1944--polazište-za-raid-on-drvar)). Igrač sa saborcima izdržava talase desanta, od kojih je poslednji najjači; pobeda nastupa kad Ličani priđu dvorištu sa zapada ([talasi](../scenes/drvar/assault.js)). HUD prikazuje talas i vreme do pojačanja. [Likovne smernice](ART.md#završna-dorada-3d-scene) · [reference](references/ww2-yu/drvar/README.md).
