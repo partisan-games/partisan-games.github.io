@@ -1,43 +1,44 @@
-# UI: odluke vlasnika
+# UI
 
-Kako UI izgleda pokazuje [pages/ui.html](../pages/ui.html); ovde su pravila koja se na njoj ne vide. Nove elemente i tekstove odobravati prema [DOCS](DOCS.md#odobravanje-ui-elemenata).
+Kako UI izgleda pokazuje [pages/ui.html](../pages/ui.html); ovde su pravila koja se na njoj ne vide. Vrednosti stilova su u [styles](../ui/styles.js) i [CSS-u](../ui/style.css).
 
-## Osnova
+## Odobravanje UI elemenata
+
+Svaki nov UI element — brojač, tekst, indikator, dugme, obaveštenje, checkbox — traži prethodno izričito odobrenje vlasnika. Nalog za izmenu gameplay-a, završetak plana ili planirana opcija to ne odobravaju; do odobrenja se priprema samo logika, a vlasniku se pokazuje konkretan predlog.
+
+Isto važi za izmenu postojećih tekstova: uvoda, poruka, ishoda, natpisa dugmadi i opisa kontrola. Izuzetak je usklađivanje teksta sa promenjenim gameplay-om bez novih termina (npr. uklonjen tenk iz uvoda): radi se odmah i javlja vlasniku. Netačne i nedostajuće opise postojećih komandi agent ispravlja sam prema kodu, a za drugi taster iste radnje pita.
+
+Tekstovi igara stoje u [scenes/texts.js](../scenes/texts.js), tekstovi zajedničkog UI-ja u [ui/texts.js](../ui/texts.js) (UI ne sme da uvozi igre), a [stranica tekstova](../pages/texts.html) ih prikazuje po igrama. Odobrene poruke džepa su „Allow this site to save data to use arcade tokens.” i „The machine swallowed your token. Try giving it a kick.”
+
+Razvojne stranice, kao [pages/ui.html](../pages/ui.html) i [katalog](../pages/catalog.html), nisu igra: njihove kontrole i tekstove agent bira sam, a vlasnik ih pregleda gotove. Vide se samo na lokalnom serveru (`data-dev`), kao i probni nivoi.
+
+## Osnova i stilovi
 
 - Scena poseduje fazu i pravila; UI samo prikazuje stanje i prosleđuje akcije. Pauza, nastavak i ishod idu kroz scenu, ne kroz prikaz prozora.
 - Nedoslednost zajedničkog elementa rešava se u njegovom stilu, ne kopijom za jednu igru.
-- Svaki DOM element i slušalac ima vlasnika koji ga uklanja pri gašenju. Centralni prozor dobija fokus i zadržava Tab; Start i Continue vraćaju fokus platnu.
-
-## Naslovna
-
-- Sve dodato mora biti brzo: webp do 600 px sa `width`, `height` i `loading="lazy"`, bez pomeranja rasporeda, bez 3D scene i teške dekoracije.
-- Novčanik je jedna komponenta ([Arcade](../ui/Arcade.js)), svuda isti, i učitava se pre igara ([homeArcade](../ui/homeArcade.js)). Žeton se vrti samo u novčaniku.
-- Ispod naslova je animacija The Germans Advance ([Preview](../scenes/bitka/Preview.js)) (vlasnik, 2026-11-30): do učitavanja stoji slika, svira samo dok je u kadru i kartica vidljiva, gasi se pri ulasku u igru, a pri smanjenom kretanju ostaje mirna.
-- Razvojne stranice i probni nivoi (`data-dev`) vide se samo na lokalnom serveru.
-
-## Stilovi
-
-- Podrazumevana tema je `ww2`: White dugmad i maslinasta ivica glavnih prozora. Naslovna i novčanik uvek imaju ivicu WW2.
-- Settings ima Volume i **UI style** sa izborima **Predefined, White, WW2**; Predefined prati temu igre. Izbor se pamti i odmah menja otvorene prozore i HUD.
-- Vrednosti su u [styles](../ui/styles.js) i [CSS-u](../ui/style.css).
+- Svaki DOM element i slušalac ima vlasnika koji ga uklanja pri gašenju.
+- Podrazumevana tema je `ww2`: White dugmad i maslinasta ivica glavnih prozora; naslovna i novčanik uvek imaju ivicu WW2. Settings ima Volume i **UI style** (**Predefined, White, WW2**); Predefined prati temu igre, a izbor se pamti i odmah menja otvorene prozore i HUD.
 
 ## Prozori
 
-- Uvod je jedna kratka rečenica zadatka; početni prozor ima samo Start, osim igara sa izborom režima ili aktera.
-- Pauza: **Main menu, Settings, Continue, Play again**. Ishod: **Main menu, Play again**. Greška: samo meni.
-- Esc tokom igre pauzira; u prozorima ne radi ništa. Poruka se ne prikazuje dok je otvoren centralni prozor.
+- **Uvod** je kratko vojno naređenje: mesto i godina, pa zadatak vojnim izrazima, sa ciljem napada i objašnjenjem mesta koje igrač ne zna. Uzor: „Island of Vis, 1944. Your mission is to carry out a night amphibious assault on German positions on the island of Šolta and return safely to base.” Početni prozor ima samo Start, osim igara sa izborom režima ili aktera.
+- **Pauza:** Main menu, Settings, Continue, Play again. **Ishod:** Main menu, Play again. **Greška:** samo meni. Gornje dugme vraća na glavni meni (zajednički `mainMenuButton` iz [UI](../ui/UI.js)), a donje potvrđuje ili nastavlja.
+- Centralni prozor dobija fokus i zadržava Tab; Start i Continue vraćaju fokus platnu. Esc tokom igre pauzira, a u prozorima ne radi ništa. Poruka se ne prikazuje dok je otvoren centralni prozor.
 - Ista radnja ima isti simbol u dugmetu i HUD-u ([icons](../core/io/icons.js)): pucanje 💥, udarac 👊, magija ✨, ručna bomba kašikara, avionska bomba svoja slika, municija slika metka.
 
 ## Komande, tastatura i touch
 
-- Jedna radnja je jedan red u Controls sa kratkim imenom i javnim tasterima; Esc se ne navodi. Ime radnje je jedno za sve igre, malim slovima, iz `uiTexts.controls` u [ui/texts.js](../ui/texts.js), a taster iz [keys.js](../core/io/keys.js) (vlasnik, 2026-11-30); igra ne piše svoje ime radnje ni ime tastera. Netačne opise ispravljati prema kodu, a za drugi taster iste radnje pitati.
-- <a id="skrivena-precica-za-trcanje"></a>Trčanje: javno CapsLock; levi Shift je skrivena prečica.
-- <a id="skrivene-precice-za-bocno-kretanje"></a>Bočno kretanje: javno Q/E; PageUp/PageDown su skrivene. Skrivene tastere ne otkrivati.
-- Igre su za desktop. Na dodirnom ekranu igra koja se pauzira ima dugme pauze gore na sredini; ostala touch dugmad samo kad ih igra zatraži.
-- Na telefonu se sve igre igraju položeno. Dok je telefon uspravan, poruka prekriva celu igru; uspravljanje pauzira igru, a polaganje je samo nastavlja, bez dugmeta (vlasnik, 2026-11-30).
+- Jedna radnja je jedan red u Controls sa kratkim imenom i javnim tasterima; Esc se ne navodi. Ime radnje je jedno za sve igre, malim slovima, iz `uiTexts.controls` u [ui/texts.js](../ui/texts.js), a taster iz [keys.js](../core/io/keys.js); igra ne piše svoje ime radnje ni tastera.
+- Space je skok kad lik skače, inače pucanje; izuzeci su npr. kočnica 3D tenka i desni igrač za dvoje (Enter).
+- Trčanje je javno CapsLock, a levi Shift skrivena prečica; bočno kretanje je javno Q/E, a PageUp/PageDown skriveni. Skrivene tastere ne otkrivati.
+- Igre su pre svega za desktop. Na dodirnom ekranu igra koja se pauzira ima dugme pauze gore na sredini; ostala touch dugmad samo kad ih igra zatraži.
+- Na telefonu se igra položeno. Dok je telefon uspravan, poruka prekriva celu igru; uspravljanje pauzira igru, a polaganje je samo nastavlja, bez dugmeta.
 
-## Džep i žetoni
+## Naslovna i novčići
 
-- Nazivi su **pocket** i **tokens**. Besplatne igre ne zavise od džepa.
-- Odobrene poruke: „Allow this site to save data to use arcade tokens.” i „The machine swallowed your token. Try giving it a kick.”
-- Naplativo dugme ima zlatan žeton sa zvezdom, bez cene; bez žetona je disabled, bez dodatne poruke. Kartice naslovne zadržavaju CSS žeton, a scene i animacije imaju TRY.
+- **Brzina:** sve dodato je webp do 600 px sa `width`, `height` i `loading="lazy"`, bez pomeranja rasporeda, 3D scene i teške dekoracije. Ispod naslova je animacija The Germans Advance ([Preview](../scenes/bitka/Preview.js)): do učitavanja stoji slika, svira samo dok je u kadru i kartica vidljiva, gasi se pri ulasku u igru, a pri smanjenom kretanju miruje.
+- **Kartica** ima naslov „Godina: Naslov”: godina u `.arcade-year`, a naslov je bitka, operacija ili mesto radnje, npr. „1941: Battle for Krupanj”. Starije ime može ostati podnaslov u `.arcade-subtitle`. Igre bez istorijske radnje nemaju godinu; žanr se ne prikazuje. Naslov važi samo za naslovnu.
+- **Grupe:** **War Games** sa ratnim igrama, 2D i 3D zajedno, po vremenu radnje, i **Others** sa svim ostalim.
+- **Džep i žetoni** (**pocket**, **tokens**): novčanik je jedna komponenta ([Arcade](../ui/Arcade.js)), svuda ista, učitana pre igara ([homeArcade](../ui/homeArcade.js)); žeton se vrti samo u njemu.
+- **Besplatno:** scene i animacije se gledaju, ne igraju; kartica im prikazuje **TRY**, bez žetona. Scena sa startnim prozorom to javlja geterom `free` [scene](../core/Scene.js). Igre bez startnog prozora su besplatne i kreću odmah, i pri direktnom linku i reloadu; džep to ne sme uslovljavati.
+- **Naplata:** u igri sa startnim prozorom Start ili izbor režima naplaćuje jedan žeton, u 2D i 3D. Naplativo dugme ima zlatan žeton sa zvezdom, bez cene, a bez žetona je disabled, bez dodatne poruke. Kartica zadržava izgled automata sa „INSERT COIN” i CSS žetonom, ali klik na nju samo otvara igru. Play again ponovo otvara startni prozor i naplaćuje se kao prva partija.

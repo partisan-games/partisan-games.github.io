@@ -17,13 +17,14 @@ Sačuvani su i odbačeni uzori i korisnikove slike bez lokalne kopije. Link je t
 | Zimska odeća i navlake | [ru-heer-uniforms-article](https://ru.wikipedia.org/wiki/Униформа_сухопутных_войск_Вермахта) · [user-winter-camouflage-model](https://www.super-hobby.rs/zdjecia/9/2/6/114_rd.jpg) · [user-winter-white-thumbnail](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFoVhoQLJHg73qPX7t5c5tYwP-X-aQo6fPBZaQWtK0z1GqUId0xUAxWCGw&s=10) |
 | Žandarmerija, prsni znak i rukavne oznake | [commons-feldgendarmerie](https://commons.wikimedia.org/wiki/Category:Uniforms_of_Feldgendarmerie) |
 | Jedinice u Jugoslaviji, mesto i datum | [unit-index](https://sh.wikipedia.org/wiki/Nema%C4%8Dke_jedinice_u_Jugoslaviji_u_Drugom_svetskom_ratu) · [bundesarchiv-formations](https://www.bundesarchiv.de/das-bundesarchiv/aus-unserer-archivarbeit/digitalisierte-bestaende-der-abteilung-militaerarchiv/) · [bundesarchiv-yugoslavia-guide](https://www.bundesarchiv.de/im-archiv-recherchieren/archivgut-recherchieren/nach-themen/die-zerschlagung-jugoslawiens-im-zweiten-weltkrieg/) |
-| Drvar i padobranci | [drvar-order](https://znaci.org/zb/4_4_25_2.pdf) · [drvar-report-1944](https://znaci.org/zb/4_4_26_2.pdf) · [luftwaffe-manual](https://ww1.lonesentry.com/manuals/tme30/ch9sec3.html) |
-| Posebne SS jedinice i nepouzdane kolorizacije | [handschar](https://en.wikipedia.org/wiki/13th_Waffen_Mountain_Division_of_the_SS_Handschar_(1st_Croatian)) · [prinz-eugen-colorization](https://commons.wikimedia.org/wiki/File:SS_soldiers_of_the_Prinz_Eugen_division_in_Serbia_1943.png) |
+| Drvar i padobranci | [bandenkampf](https://bandenkampf.blogspot.com/2015/08/intro.html) · [drvar-order](https://znaci.org/zb/4_4_25_2.pdf) · [drvar-report-1944](https://znaci.org/zb/4_4_26_2.pdf) · [luftwaffe-manual](https://ww1.lonesentry.com/manuals/tme30/ch9sec3.html) |
+| Posebne SS jedinice i nepouzdane kolorizacije | [bandenkampf](https://bandenkampf.blogspot.com/2015/08/intro.html) · [handschar](https://en.wikipedia.org/wiki/13th_Waffen_Mountain_Division_of_the_SS_Handschar_(1st_Croatian)) · [prinz-eugen-colorization](https://commons.wikimedia.org/wiki/File:SS_soldiers_of_the_Prinz_Eugen_division_in_Serbia_1943.png) |
 
 ## Pregledani članci, zbirke i korisnikovi linkovi
 
 | Tema / ključne reči | Izvor | Šta daje i gde je ograničen |
 |---|---|---|
+| Jugoslavija, jedinice, Prinz Eugen, Handschar, 369, 118 Jäger, 1. brdska, SS 500, oznake | [bandenkampf](https://bandenkampf.blogspot.com/2015/08/intro.html) | Foto-blog Ivana Ž. (2015–2020, 482 objave): svaka objava je arhivska fotografija sa fotografom, datumom, mestom, izvornim natpisom i arhivom. Pregledan ceo kroz Blogger feed; zadržane nemačke jedinice u Jugoslaviji i oznake, a izabrane slike sačuvane lokalno. Jedinica i datum su prema natpisu arhive; detalji odeće čitani su sa crno-belih fotografija, pa boja nije dokazana. |
 | Jugoslavija, jedinice, Heer, SS | [unit-index](https://sh.wikipedia.org/wiki/Nema%C4%8Dke_jedinice_u_Jugoslaviji_u_Drugom_svetskom_ratu) | User-supplied starting index; not a uniform specification or battle-by-battle order of battle. |
 | Kraljevo, 717, 718, 117 Jäger, 118 Jäger, period | [bundesarchiv-formations](https://www.bundesarchiv.de/das-bundesarchiv/aus-unserer-archivarbeit/digitalisierte-bestaende-der-abteilung-militaerarchiv/) | 717/718 Infantry Division histories, April 1943 redesignations, Kraljevo context. Not used for disputed 704 formation date. |
 | M43, bluza, džepovi, kragna, Heer | [awm-m43-tunic](https://www.awm.gov.au/collection/C104954) | 1943 pattern infantry tunic; cut and insignia placement, no Yugoslav deployment claim. |
@@ -96,6 +97,42 @@ Sačuvani su i odbačeni uzori i korisnikove slike bez lokalne kopije. Link je t
 | Zimska jakna sa kapuljačom preko omotača za glavu i vrat, vezivanje i remenje preko spoljnog sloja. | [ru-winter-soldier-1944](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-277-0850-09,_Russland,_Soldat_in_Winterbekleidung.jpg) | [Slika](images/commons/heer/zimske/vojnik-zimska-odeca-1944.jpg) |
 | Krupni prikaz feldgrau bluze sa ravnim poklopcima džepova, rasporedom dugmadi, rupama za kuke opasača i rukavnom oznakom. | [ru-field-tunic-berlin](https://commons.wikimedia.org/wiki/File:Giacca_della_wehrmacht.JPG) | [Slika](images/commons/heer/pesadija/bluza-muzej-berlin.jpg) |
 | Prsni znak sa natpisom Feldgendarmerie, lancem, orlom i kružnim detaljima: upotrebljiv krupan uzor službene opreme. | [ru-feldgendarmerie-gorget](https://commons.wikimedia.org/wiki/File:Ausstellung_%C2%ABLuxemburger_in_der_Polizei_des_NS-Staates%C2%BB,_Feldgendarmerie-Kolli,_MM-101.jpg) | [Slika](images/commons/heer/zandarmerija/prsni-znak-muzejski-predmet.jpg) |
+| 118. Jäger-Division · April 1944 | [bandenkampf-bk0150](https://bandenkampf.blogspot.com/2016/03/bk0150.html) | [Slika](images/bandenkampf/heer/118-lovacka-divizija/bk0150.jpg) |
+| Comparison · a) March 1943; b) 2 June 1948 | [bandenkampf-bk0009](https://bandenkampf.blogspot.com/2015/08/bk0009.html) | [Slika](images/bandenkampf/waffen-ss/prinz-eugen/bk0009.jpg) |
+| 7. SS-Freiwilligen-Gebirgs-Division "Prinz Eugen" · July 1944 | [bandenkampf-bk0240](https://bandenkampf.blogspot.com/2017/07/bk0240.html) | [Slika](images/bandenkampf/waffen-ss/prinz-eugen/bk0240.jpg) |
+| 1. Gebirgs-Division · August 1944 | [bandenkampf-bk0453](https://bandenkampf.blogspot.com/2019/12/bk0453.html) | [Slika](images/bandenkampf/heer/1-brdska-divizija/bk0453.jpg) |
+| 1. Gebirgs-Division · 10 December 1943 | [bandenkampf-bk0206](https://bandenkampf.blogspot.com/2017/03/bk0206.html) | [Slika](images/bandenkampf/heer/1-brdska-divizija/bk0206.jpg) |
+| 118. Jäger-Division · September 1943 | [bandenkampf-bk0256](https://bandenkampf.blogspot.com/2017/09/bk0256.html) | [Slika](images/bandenkampf/heer/118-lovacka-divizija/bk0256.jpg) |
+| SS-Freiwilligen-Division "Prinz Eugen" · November 1942 | [bandenkampf-bk0135](https://bandenkampf.blogspot.com/2016/02/bk0135.html) | [Slika](images/bandenkampf/waffen-ss/prinz-eugen/bk0135.jpg) |
+| 1. Gebirgs-Division · June 1943 | [bandenkampf-bk0275](https://bandenkampf.blogspot.com/2017/10/bk0275.html) | [Slika](images/bandenkampf/heer/1-brdska-divizija/bk0275.jpg) |
+| SS-Freiwilligen-Division "Prinz Eugen" · December 1942 | [bandenkampf-bk0404](https://bandenkampf.blogspot.com/2018/12/bk0404.html) | [Slika](images/bandenkampf/waffen-ss/prinz-eugen/bk0404.jpg) |
+| Division "Brandenburg" · 9 January 1944 | [bandenkampf-bk0321](https://bandenkampf.blogspot.com/2018/02/bk0321.html) | [Slika](images/bandenkampf/heer/brandenburg/bk0321.jpg) |
+| SS-Freiwilligen-Division "Prinz Eugen" · 3 March 1943 | [bandenkampf-bk0198](https://bandenkampf.blogspot.com/2016/11/bk0198.html) | [Slika](images/bandenkampf/waffen-ss/prinz-eugen/bk0198.jpg) |
+| 1. Gebirgs-Division · 4 December 1943 | [bandenkampf-bk0156](https://bandenkampf.blogspot.com/2016/04/bk0156.html) | [Slika](images/bandenkampf/heer/1-brdska-divizija/bk0156.jpg) |
+| SS-Fallschirmjäger-Bataillon 500 · 25 May 1944 | [bandenkampf-bk0244](https://bandenkampf.blogspot.com/2017/08/bk0244.html) | [Slika](images/bandenkampf/waffen-ss/padobranski-bataljon-500/bk0244.jpg) |
+| SS-Fallschirmjäger-Bataillon 500 · May 1944 | [bandenkampf-bk0259](https://bandenkampf.blogspot.com/2017/09/bk0259.html) | [Slika](images/bandenkampf/waffen-ss/padobranski-bataljon-500/bk0259.jpg) |
+| 13. SS-Freiwilligen b. h. Gebirgs-Division (Kroatien) · March 1944 | [bandenkampf-bk0370](https://bandenkampf.blogspot.com/2018/10/bk0370.html) | [Slika](images/bandenkampf/waffen-ss/handschar/bk0370.jpg) |
+| 13. SS-Freiwilligen b. h. Gebirgs-Division (Kroatien) · spring 1944 | [bandenkampf-bk0112](https://bandenkampf.blogspot.com/2015/12/bk0112.html) | [Slika](images/bandenkampf/waffen-ss/handschar/bk0112.jpg) |
+| 13. SS-Freiwilligen b. h. Gebirgs-Division (Kroatien) · spring 1944 | [bandenkampf-bk0178](https://bandenkampf.blogspot.com/2016/07/bk0178.html) | [Slika](images/bandenkampf/waffen-ss/handschar/bk0178.jpg) |
+| 369. (kroatische) Infanterie-Division · 18 April 1944 | [bandenkampf-bk0055](https://bandenkampf.blogspot.com/2015/09/bk0055.html) | [Slika](images/bandenkampf/heer/369-divizija/bk0055.jpg) |
+| 369. (kroatische) Infanterie-Division · May 1943 | [bandenkampf-bk0265](https://bandenkampf.blogspot.com/2017/09/bk0265.html) | [Slika](images/bandenkampf/heer/369-divizija/bk0265.jpg) |
+| 369. (kroatische) Infanterie-Division · May 1943 | [bandenkampf-bk0434](https://bandenkampf.blogspot.com/2019/04/bk0434.html) | [Slika](images/bandenkampf/heer/369-divizija/bk0434.jpg) |
+| Grenadier-Regiment 92 (mot.) · November 1943 | [bandenkampf-bk0201](https://bandenkampf.blogspot.com/2016/12/bk0201.html) | [Slika](images/bandenkampf/heer/92-grenadirski-puk/bk0201.jpg) |
+| Grenadier-Regiment 92 (mot.) · September 1943 | [bandenkampf-bk0015](https://bandenkampf.blogspot.com/2015/08/bk0015.html) | [Slika](images/bandenkampf/heer/92-grenadirski-puk/bk0015.jpg) |
+| 7. SS-Freiwilligen-Gebirgs-Division "Prinz Eugen" · predmet | [bandenkampf-bk0088](https://bandenkampf.blogspot.com/2015/11/bk0088.html) | [Slika](images/bandenkampf/oznake/bk0088.jpg) |
+| Waffen-SS · predmet | [bandenkampf-bk0087](https://bandenkampf.blogspot.com/2015/11/bk0087.html) | [Slika](images/bandenkampf/oznake/bk0087.jpg) |
+| 13. Waffen-Gebirgs-Division der SS "Handschar" (kroatische Nr. 1) · predmet | [bandenkampf-bk0089](https://bandenkampf.blogspot.com/2015/11/bk0089.html) | [Slika](images/bandenkampf/oznake/bk0089.jpg) |
+| 13. Waffen-Gebirgs-Division der SS "Handschar" (kroatische Nr. 1) · predmet | [bandenkampf-bk0099](https://bandenkampf.blogspot.com/2015/11/bk0099.html) | [Slika](images/bandenkampf/oznake/bk0099.jpg) |
+| 13. Waffen-Gebirgs-Division der SS "Handschar" (kroatische Nr. 1) · predmet | [bandenkampf-bk0102](https://bandenkampf.blogspot.com/2015/11/bk0102.html) | [Slika](images/bandenkampf/oznake/bk0102.jpg) |
+| 13. Waffen-Gebirgs-Division der SS "Handschar" (kroatische Nr. 1) · predmet | [bandenkampf-bk0103](https://bandenkampf.blogspot.com/2015/11/bk0103.html) | [Slika](images/bandenkampf/oznake/bk0103.jpg) |
+| Gebirgstruppe · predmet | [bandenkampf-bk0096](https://bandenkampf.blogspot.com/2015/11/bk0096.html) | [Slika](images/bandenkampf/oznake/bk0096.jpg) |
+| Gebirgstruppe · predmet | [bandenkampf-bk0093](https://bandenkampf.blogspot.com/2015/11/bk0093.html) | [Slika](images/bandenkampf/oznake/bk0093.jpg) |
+| Gebirgstruppe der Waffen-SS · predmet | [bandenkampf-bk0095](https://bandenkampf.blogspot.com/2015/11/bk0095.html) | [Slika](images/bandenkampf/oznake/bk0095.jpg) |
+| Gebirgstruppe der Waffen-SS · predmet | [bandenkampf-bk0092](https://bandenkampf.blogspot.com/2015/11/bk0092.html) | [Slika](images/bandenkampf/oznake/bk0092.jpg) |
+| Jägertruppe · predmet | [bandenkampf-bk0097](https://bandenkampf.blogspot.com/2015/11/bk0097.html) | [Slika](images/bandenkampf/oznake/bk0097.jpg) |
+| Jägertruppe · predmet | [bandenkampf-bk0094](https://bandenkampf.blogspot.com/2015/11/bk0094.html) | [Slika](images/bandenkampf/oznake/bk0094.jpg) |
+| Waffen-Gebirgs-(Karstjäger-)Brigade der SS · predmet | [bandenkampf-bk0091](https://bandenkampf.blogspot.com/2015/11/bk0091.html) | [Slika](images/bandenkampf/oznake/bk0091.jpg) |
+| Deutsch-arabische Truppen · predmet | [bandenkampf-bk0100](https://bandenkampf.blogspot.com/2015/11/bk0100.html) | [Slika](images/bandenkampf/oznake/bk0100.jpg) |
 
 ## Dopunjavanje
 

@@ -4,15 +4,15 @@ Istorijske činjenice sa izvorima i pravila istraživanja: šta se dogodilo, ko 
 
 ## Izbor sadržaja igre
 
-**Nemačke uniforme:** [slikovna mapa](UNIFORME.md) je obavezno polazište za nemački 2D i 3D art: jedan unos po uniformi sa više prikaza, a jedinica, rod, čin, period i izvor uz odgovarajuću sliku. Pravila dopunjavanja su [u samoj mapi](UNIFORME.md#pravila-mape); istorijska obrazloženja, razlike krojeva i ograničenja dokaza u [istraživačkim beleškama](references/ww2-yu/nemacke-uniforme/istrazivanje.md). Odaberi referencu odgovarajućeg čina i proveri stvarni izvor; opšti spisak jedinica ili projektni crtež ne potvrđuju određeni komplet u konkretnoj bici.
+**Nemačke uniforme** se biraju iz [slikovne mape](UNIFORME.md), a obrazloženja i ograničenja dokaza su u [istraživačkim beleškama](references/ww2-yu/nemacke-uniforme/istrazivanje.md). Opšti spisak jedinica ili projektni crtež ne potvrđuju određeni komplet u konkretnoj bici.
 
-Pre izbora odrediti **period, područje i sukobljene strane** konkretnog nivoa. Za novog protivnika ili opremu zapisati **naziv i varijantu → ko je koristi → kada i gde → ulogu i naoružanje → izvor i stepen pouzdanosti → vezani asset i primenu u igri**. Ako podatak nije poznat, označiti ga kao neproveren; ne popunjavati pretpostavkom. Ovo je format narednih zapisa, ne tvrdnja da je istorijsko istraživanje već urađeno.
+Pre izbora odrediti **period, područje i sukobljene strane** konkretnog nivoa. Za novog protivnika ili opremu zapisati **naziv i varijantu → ko je koristi → kada i gde → ulogu i naoružanje → izvor i stepen pouzdanosti → vezani asset i primenu u igri**. Ako podatak nije poznat, označiti ga kao neproveren; ne popunjavati pretpostavkom.
 
 Kontekst nivoa izvodi se iz istraženog događaja: **istorijski događaj → mesto i datum → jedinice i protivnici → potvrđena oprema → priča i ciljevi → teren, građevine i pozadina bitke**. Naziv mesta, priču i art pozadine ne određivati pre te provere. Fotografije, karte i opisi predela služe za izgled terena i naselja u odgovarajućem periodu; scenske pojedinosti koje izvori ne potvrđuju jasno odvojiti kao umetničku rekonstrukciju.
 
 Za nivo sa tenkovskom borbom prvo pronaći gde i kada su jugoslovenski partizani stvarno učestvovali u odgovarajućoj borbi, zatim proveriti jedinice, ulogu i modele oklopnih vozila na obe strane. Samo pominjanje tenka u operaciji ne dokazuje tenkovski okršaj; ako igra prikazuje duel tenkova, proveriti i takav susret. Prihvaćen art ili opšti katalog opreme nisu zamena za dokaz njenog prisustva u konkretnoj bici.
 
-Nepotvrđene pojedinosti postojećih nivoa (artiljerija Ustanka, nemački avioni nad Visom, beogradska ilegala u Otpisanima, primarni izvori za Jablanicu, plovila i protivnik na Šolti) vlasnik je 2026-11-23 proglasio nebitnim za igru; ne istraživati ih bez novog razloga.
+Nepotvrđene pojedinosti postojećih nivoa (artiljerija Ustanka, nemački avioni nad Visom, beogradska ilegala u Otpisanima, primarni izvori za Jablanicu, plovila i protivnik na Šolti) vlasnik smatra nebitnim za igru; ne istraživati ih bez novog razloga.
 
 Odvojiti istorijsku upotrebu, vizuelnu interpretaciju i vlasnikovo prihvatanje arta. Prihvaćen postojeći asset ne traži ponovnu proveru, ali sam po sebi ne dokazuje da je svaka njegova upotreba primerena svakom periodu, području i strani. Novo pitanje o kontekstu ne otvara ponovo odobrenje izgleda postojećeg arta.
 
@@ -20,45 +20,9 @@ Dokaz upotrebe proveravati u pouzdanom izvoru za konkretan kontekst, prvenstveno
 
 Brzina, šteta, učestalost pojavljivanja i druga podešavanja igre vode se kao balans, odvojeno od istorijskih karakteristika. Novi zapis dodati po predmetu ili jedinici kada postoji dovoljno podataka; izvorne zbirke ispod ostaju dokazni materijal, bez prepisivanja svih podataka u više kataloga.
 
-<a id="pejzazi-za-art-12"></a>
-
-## Pejzaži za ART-12
-
-Izvori pregledani 20. 11. 2026. Za ove pozadine vlasnik traži **omaž mestima**, sa izgledom iz Drugog svetskog rata, bez rekonstrukcije konkretne bitke. Sažimanje udaljenosti, izbor običnih oštećenih kuća, rovova i polomljenog drveća jesu umetnička rekonstrukcija; nisu dokaz dokumentovanog razaranja tih objekata niti prisustva jedinica iz igre na tom položaju. Ovo ne menja pravilo istorijskog istraživanja za nove misije.
-
-| Mesto | Prepoznatljivo i izvor | Smernica za istorijski izgled |
-|---|---|---|
-| Bihać | Una i sedreni slapovi; Kapetanova kula, četvorougaono kameno telo koje se sužava naviše i četvorovodni krov. [Zavod USK: opis i fotografija kule](https://www.kulturnonaslijedjeusk.ba/bs/clanak/historijska-gradevina-kapetanova-kula-u-bihacu/19); [Grad Bihać: znamenitosti](https://www.bihac.org/sadrzaj/znamenitosti/5); [NP Una: ilustracije slapova](https://npuna.com/wp-content/uploads/2020/03/Izleti-i-edukativne-avanture-u-NP-Una.pdf). | Kulu ne mešati sa susednim crkvenim zvonikom. Spoj kule i većih slapova je sažet omaž Pounju, ne tvrdnja da je Štrbački buk uz kulu. Brošura NP dostupna kroz indeks pretraživača, direktni PDF pri proveri vraća 404; nije sačuvan niti u celini pregledan. |
-| Sutjeska | Šumoviti masivi Zelengore, kanjon Sutjeske i stenoviti Maglić; [Turistička organizacija RS](https://visitsrpska.org/en/national-park-sutjeska/) opisuje njihov međusobni položaj i vidikovce. | Šumu i kanjon sačuvati kao glavni motiv; nisu svi vrhovi u jednom stvarnom bočnom kadru. Bez posleratnog spomen-kompleksa na Tjentištu. |
-| Užice | Đetinja sa tri strane opkoljava stenoviti greben Starog grada; grad se širi u kotlinu. [TO Užice: Stari grad](https://www.turizamuzica.org.rs/stari-grad/). | Tvrđava je rušena 1863, dakle u ratu prikazati stare ostatke, ne zamišljeni očuvani srednjovekovni zamak ili današnju rekonstrukciju; bez savremenog visećeg mosta i solitera. |
-| Neretva | Klisura i porušena železnička konstrukcija kod Jablanice. [Muzej: istorija mosta](https://muzej-jablanica.com/ba/bs/memorijalni-kompleks/most); [ratna fotografija iz marta 1943, MRNJ preko Znaci](https://znaci.org/fotografija.php?br=11150). | Original iz 1888. srušen je 1943; kasniji nemački most srušen je 1968. za film. Današnja fotografija memorijala nije pouzdan uzor prvobitne konstrukcije. Fotografija 11150 potvrđuje strmo oborenu rešetku i kameni oslonac, ne ceo bočni izgled; ne dopunjavati ga kopiranjem filmskog mosta. Bez muzeja, izloženog voza i modernog prelaza. |
-| Drvar | Kotlina i prirodna pećina u litici, korišćena za Vrhovni štab početkom 1944; [Opština Drvar](https://www.opstinadrvar.net/titova-pecina/). | Motiv je prirodni otvor iznad naselja. Sadašnja muzejska uređenja i pristupne konstrukcije nisu dokaz ratnog izgleda; drvenu baraku dodavati samo uz odgovarajući ratni snimak, inače je izostaviti. |
-| Kozara | Povezani niži grebeni, kose i usečene potočne doline; [NP Kozara: reljef](https://npkozara.com/reljef/). | Obliji šumoviti predeli razlikuju je od kamenitog Maglića. Bez posleratnog spomenika, muzeja i uređenog platoa Mrakovice. |
-| Sremski front | Ravničarski prostor Srema i odbrambeni rovovi; istorijski kontekst fronta i literature naveden je [ispod](#sremski-front-početak-1945--polazište-za-igru-tenkići). [TO Vojvodine](https://vojvodina.travel/atrakcije/spomen-obelezje-sremski-front-adasevci/) locira mesto proboja kod Adaševaca i Bosuta. | Raspored rovova je umetnička rekonstrukcija, ne prepis savremene muzejske postavke. [Ministarstvo odbrane](https://www.mod.gov.rs/lat/1214/ministar-odbrane-polozio-venac-na-spomen-kompleksu-sremski-front-1214) datira memorijal u osamdesete godine: memorijal i autoput izostaviti. |
-| Beograd | Greben tvrđave na ušću Save u Dunav, iznad ravnice; [JP Beogradska tvrđava: istorija](https://www.beogradskatvrdjava.co.rs/историја-београдске-тврђаве/?lang=la). | Kalemegdan i ušće smestiti iza suve obale za borbu; bez Novog Beograda i savremenih mostova. Pobednik sme biti mali prepoznatljiv detalj: [postavljen je 1928](https://www.beogradskatvrdjava.co.rs/споменик-победник/), pa zabrana posleratnih spomenika ne obuhvata njega. |
-
-## Istorijsko polazište za Pohod na Trst
-
-Polazište za dalju istorijsku razradu je nastupanje Prve tenkovske brigade u sastavu Četvrte armije prema Trstu 1945. godine ([Vojno delo, Oklopne jedinice, str. 143](https://www.vojnodelo.mod.gov.rs/multimedia/file/vojna_biblioteka/vbnp-32-1962-1_deo-1-230.pdf)). To ne potvrđuje postojeći sastav protivnika i opreme za svaku borbu; svaki izabrani deo trase proveriti prema pravilima iznad. Dogovoreni okvir igre čuva [kontekst igre](KONTEKST.md#to-trieste).
-
-**Etape igre (provereno na Wikipediji 2026-11-20; tenkovsku brigadu imenom ne pominje nijedan od članaka, pa je proveriti u [Vojnom delu](https://www.vojnodelo.mod.gov.rs/multimedia/file/vojna_biblioteka/vbnp-32-1962-1_deo-1-230.pdf)):**
-
-- **Lika:** Ličko-primorska operacija, 20. mart – 15. april 1945; 4. armija zauzela je Gospić, Perušić, Lički Osik i Otočac. Branili su nemački XV brdski korpus (392. i 373. hrvatska pešadijska divizija) i 10. i 11. divizija NDH ([Lika-Primorje operation](https://en.wikipedia.org/wiki/Lika-Primorje_operation)).
-- **Senj i primorje:** članci ne opisuju Senj posebno, samo da je 4. armija u martu i aprilu oslobodila „čitavu Liku s primorjem”, uz Pag i Rab, a 16. aprila napala na frontu Lokve–Kraljevica protiv nemačke 237. divizije ([Riječka operacija](https://sh.wikipedia.org/wiki/Rije%C4%8Dka_operacija)). Detalje proveriti pre crtanja etape.
-- **Rijeka:** 16. april – 6. maj 1945; nemački 97. korpus (237. i 188. divizija i borbene grupe) držao je jaku utvrđenu liniju na zapadnoj obali Rječine; 19. divizija oslobodila je Sušak 21. aprila, a Nemci su napustili Rijeku u noći 2/3. maja, porušivši obalu u centru ([Riječka operacija](https://sh.wikipedia.org/wiki/Rije%C4%8Dka_operacija)).
-- **Trst:** 30. april – 3. maj 1945; branili su delovi 97. korpusa, policijski SS puk, snage Italijanske Socijalne Republike i četnička Dinarska divizija, u uporištima Palata pravde, tvrđava Sv. Justa i Opčine; pokretna grupa tenkova, motorizovane pešadije i artiljerije stigla je preko Divače ([Tršćanska operacija](https://sh.wikipedia.org/wiki/Tr%C5%A1%C4%87anska_operacija), [Race for Trieste](https://en.wikipedia.org/wiki/Race_for_Trieste)).
-
-## Neretva — polazište za izbor protivnika
-
-**Februar–mart 1943:** u širem sklopu bitke učestvuju nemačke, italijanske, ustaške i četničke snage. Njihov raspored zavisi od pravca i trenutka; to ne potvrđuje sve četiri grupe u svakom pojedinačnom položaju odbrane ranjenika.
-
-- **Četnici:** potvrđen protivnik pri prelasku na istočnu obalu i daljem prodoru. Jozo Tomasevich, [Bitka na Neretvi i njene posljedice](https://znaci.org/00001/40_51.htm), završni pregled prelaska 7–15. marta, razlikuje pritisak nemačkih, ustaških i italijanskih snaga zapadno od reke od četničkih i italijanskih snaga istočno. Primarni trag za kasniji raspored: [izveštaj italijanskog VI korpusa od 21. marta 1943](https://znaci.org/dokument.php?br=13064), Zbornik IV/11, str. 517, o organizaciji sadejstva na levoj obali; katalog nije zamena za čitanje dokumenta pri izboru jedinice.
-- **Italijani:** [naređenje VI korpusa od 13. marta 1943](https://znaci.org/zb/4_4_11_2.pdf) traži izveštaje o porazima garnizona u dolini Neretve i Prozoru. Njihovo prisustvo ne pretvara napad na garnizon automatski u odbranu ranjenika; zadatak igre povezati sa izabranim događajem.
-- **Ustaše i Nemci:** Goran Despotović, [Bitka na Neretvi](https://www.znaci.org/00001/30_60.htm), odeljci o protivudaru kod Gornjeg Vakufa i završnom prelasku, daje polazište za raspored ustaških i nemačkih snaga na pravcu Gornji Vakuf–Prozor i četnika kod mostobrana. Sekundarni pregled koristiti za nalaženje konkretnog dokumenta, jedinice i datuma pre izrade etape. Ustaše i domobrani nisu ista formacija.
-
 ## Glavni izvori za bitke i kontekst nivoa
 
-Po odluci vlasnika, sledeće stranice su glavne polazne reference za istorijsko istraživanje nivoa:
+Sledeće stranice su glavne polazne reference za istorijsko istraživanje nivoa:
 
 - [Drugi svjetski rat u Jugoslaviji — šablon](https://sh.wikipedia.org/wiki/%C5%A0ablon:Drugi_svjetski_rat_u_Jugoslaviji) — glavni ulazni indeks: od njega započeti traženje relevantne teme, pa nastaviti ka konkretnom događaju i njegovim izvorima.
 - [Lista osovinskih operacija u Jugoslaviji](https://sh.wikipedia.org/wiki/Lista_osovinskih_operacija_u_Jugoslaviji) — pregled operacija, trajanja, područja i sukobljenih snaga.
@@ -83,57 +47,13 @@ Za pomorsku igru izdvojeni su sledeći ulazi u istraživanje; ovo su kandidati, 
 
 Rečne teme u istoj grani uključuju Batinu, Virovitički mostobran i forsiranje Neretve. Sam naziv „forsiranje” ne potvrđuje borbu motornih čamaca: [članak o Neretvi](https://sh.wikipedia.org/wiki/Forsiranje_Neretve) opisuje i prelazak preko porušenog i naknadno podignutog mosta. Virovitički mostobran ostaje ulaz za dalje istraživanje, bez potvrđene misije ili plovila.
 
-## Sremski front, početak 1945 — polazište za igru Tenkići
+**Batinska bitka, Dunav, novembar 1944.** Sovjetske i jugoslovenske jedinice forsirale su Dunav kod Batine; kandidat za misiju prebacivanja boraca i snabdevanja mostobrana, ne još odabrana radnja igre. [Pregled događaja](https://sh.wikipedia.org/wiki/Batinska_bitka); [Batinska operacija, str. 31, deveta strana PDF-a](https://znaci.org/00001/152_3.pdf#page=9) izričito navodi da je 51. divizija za prve talase koristila ribarske i druge lokalno prikupljene čamce, bez dovoljno formacijskih sredstava za prelazak. To potvrđuje transport čamcima, ali ne dokazuje upotrebu brzog motornog čamca sa pramčanim mitraljezom niti duel patrolnih čamaca. Za takav prikaz potrebna je posebna provera plovila, posade i naoružanja; postojeći art nije dokaz njihove upotrebe u toj bici.
 
-- **Front i proboj:** posle teške zimske kampanje Jugoslovenska armija, uz sovjetsku podršku i bugarske i italijanske jedinice, probija front 12. aprila 1945; napad počinje u noći 11/12. aprila, pre nemačkog povlačenja ([Syrmian Front](https://en.wikipedia.org/wiki/Syrmian_Front)).
-- **Tenkovi:** u sremskoj operativnoj grupi su 1. proleterska, 21, 22, 42. i 48. divizija, 2. tenkovska brigada i inženjerijska brigada; proboj utvrđene zone počinje 12. aprila u 5 časova ([znaci.org](https://www.znaci.org/00001/224_17.pdf)). Nemački 34. armijski korpus ima oko 120.000 vojnika, oko 700 oruđa i nekoliko desetina tenkova; 21. srpska divizija nije mogla da se odbrani od SS jedinica i tenkova.
+## Osnovni izvor za oružje NOB
 
-### Protivnički oklop po bojištima u Tenkićima
+[Oružje NOB — katalog i original](references/ww2-yu/oruzje-nob/README.md) je prioritetni projektni izvor za izbor oružja. Podaci se održavaju tamo, bez prepisivanja kataloga u ovaj dokument; izvori ispod dopunjuju vazduhoplovni i vizuelni kontekst.
 
-| Bojište | Dokaz i izbor za igru |
-|---|---|
-| Srem, jesen 1944. | M15/42 u nemačkoj službi. Fotografija MRPNR NS 3772/3022 prikazuje dva uništena M15 kod Belegiša 8. oktobra. Monografija beleži dolazak 202. bataljona u Srem tokom oktobra. [Dimitrijević i Savić, *Oklopne jedinice na jugoslovenskom ratištu 1941–1945*](https://www.scribd.com/document/424490401/266555562-651-pdf-pdf) |
-| Batina, novembar 1944. | Dokumentovan je divizion jurišnih topova 7. SS divizije 17. novembra. U igri ga predstavlja StuG III sa čvrstom nadgradnjom. Tačna verzija pojedinačnog vozila u Batini ostaje nepoznata. [Zapis o divizionu kod Batine](https://znaci.org/00001/200_17.pdf) |
-| Srem, proleće 1945. | M15/42 predstavlja dokumentovanu nemačku tehniku tog fronta. Poznati su snimci kod Rume i Šarengrada iz januara i februara (VM 13840 i 2970). Fotografija olupine kod Tovarnika potvrđuje nemački tenk na mestu proboja, bez tipa u potpisu. [Monografija](https://www.scribd.com/document/424490401/266555562-651-pdf-pdf) · [Ratna fotografija iz Tovarnika](https://znaci.org/fotogalerija/fotogalerija11.html) |
-
-### Periodi za natpise bojišta
-
-Provereno 2026-11-22, pre ugradnje engleskih najava rundi. [Ministarstvo odbrane](https://www.mod.gov.rs/lat/10820/proboj-sremskog-fronta-10820) potvrđuje Sremski front od 21. oktobra 1944. i proboj 12. aprila 1945, pa najave navode oktobar 1944. odnosno april 1945. [SABA RH](https://sabh.hr/spomen-na-batinsku-bitku/) datira Batinsku operaciju u 11–29. novembar 1944; najava navodi mesec, bez tvrdnje da scena prikazuje određeni dan.
-
-Za Grahovo, Viluse i okolinu Nikšića najave navode samo 1941. [Nenad Perošević, *Nikšićki srez u ustanku 13. jula i antifašističkoj borbi (jul–decembar 1941)*, str. 133–134 i 137–138](https://istorijskizapisi.me/wp-content/uploads/2022/04/12-N-Perosevic-129-142.pdf#page=5), potvrđuje julske borbe i jesenji nastavak borbi u srezu. Godina povezuje ambijent sa potvrđenim periodom; slika i artiljerijski dvoboj ne dokazuju rekonstrukciju određenog dana ili pojedinačne borbe.
-
-### Ranije razmatrani protivnički oklop
-
-Drvar, Užice i Bihać nisu deo Tenkića; izvori ostaju za eventualnu drugu primenu.
-
-| Bojište | Potvrđeno i ograničenja |
-|---|---|
-| Drvar, maj 1944. | Delovi 202. nemačkog oklopnog bataljona učestvuju u operaciji. Somua S35 predstavlja francuske tenkove tog bataljona na osnovu njegovog inventara. Identitet konkretnog vozila u Drvaru ostaje otvoren. [Studija o operaciji](https://www.bmlv.gv.at/pdf_pool/omz/oemz2007_01.pdf) · [Sastav bataljona kod Dimitrijevića i Savića](https://www.scribd.com/document/424490401/266555562-651-pdf-pdf) |
-| Užice, jesen 1941. | Hočkis predstavlja nemački oklop korišćen protiv ustanika u zapadnoj Srbiji. Muzejski primerak zaplenjen je od Nemaca kod Gornjeg Milanovca, a u Užice stigao u ustaničkim rukama. [Svedočenje kustosa Narodnog muzeja Užice](https://zoomue.rs/tenk-ponovo-cuva-grad-video/) |
-| Bihać, novembar 1942. | Izveštaj o oslobođenju beleži zaplenjene protivtenkovske topove. Model tenka u sastavu branilaca ostaje nepotvrđen. [Dokumenti operacije](https://znaci.org/00003/501.pdf) |
-
-## Beograd, oktobar 1944 — polazište za igru Otpisani
-
-- **Tok:** borbe za Beograd traju od 12. do 20. oktobra 1944, posle tri godine i sedam meseci okupacije; jedinice NOVJ i Crvene armije napreduju sa Avale ka centru, pod Pekom Dapčevićem i maršalom Tolbuhinom ([Kosovo online](https://www.kosovo-online.com/vesti/drustvo/na-danasnji-dan-u-drugom-svetskom-ratu-oslobodjen-beograd-20-10-2023)). Istoričari dele operaciju na tri faze, sa slabom saradnjom saveznika u prvoj ([Vreme](https://vreme.com/vreme/nasi-tragicni-slavni-i-veliki-dani)).
-- **Gubici:** na Groblju oslobodilaca Beograda sahranjena su 2.944 pripadnika NOVJ i 961 borac Crvene armije ([Vreme](https://vreme.com/?p=4491402)).
-
-## Kozara, maj–jul 1942 — polazište za igru Franjo Kluz
-
-- **Prelazak:** 23. maja 1942. Franjo Kluz (Potez 25) i Rudi Čajavec sa mehaničarom Milutinom Jazbecom (Breguet 19) preleću iz vazduhoplovstva NDH u Banjaluci partizanima u tek oslobođeni Prijedor; Kluz sleće na aerodrom Urije ([Franjo Kluz](https://en.wikipedia.org/wiki/Franjo_Kluz), [Grad Prijedor](https://gradprijedor.com/drustvo/sjecanje-na-podvig-franje-kluze-i-rudija-cajavca)).
-- **Borba:** prva partizanska vazduhoplovna baza je u maju 1942. u Međuvođu, sredinom juna premeštena u Lušci Palanku; prvi borbeni letovi su 4. juna 1942. iz Prijedora i Međuvođa kod Kozare. Nemačka avijacija 6. jula uništava Potez na zemlji ([znaci.org](https://www.znaci.org/00001/115_12.pdf)). Čajavec gine ubrzo; datum se u izvorima razlikuje (4. jun ili 2. jul 1942).
-- **Kluz:** rođen u Jošiku kod Bosanske Dubice; kasnije pilot 1. lovačke eskadrile, oboren 14. septembra 1944. kod Omiša, narodni heroj ([Franjo Kluz](https://en.wikipedia.org/wiki/Franjo_Kluz)).
-
-**Protivnici u ofanzivi na Kozaru (10. jun – sredina jula 1942):** oko 15.000 Nemaca i oko 22.000 vojnika NDH (domobrani i ustaše), uz mađarske rečne monitore ili topovnjače na Savi (izvori navode 5 ili 6) i podršku artiljerije i avijacije ([Kozara Offensive](https://en.wikipedia.org/wiki/Kozara_Offensive)). Koji avioni i vozila su tačno učestvovali, opšti izvor ne kaže.
-
-**Oznake aviona NDH 1941–1944:** crveno-bela šahovnica na krilima, trupu i repu; 1944/45. zamenjuje je crno-beli trolisni krst ([Air Force of the Independent State of Croatia](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)).
-
-## Bihać, kraj 1942 — polazište za igru Liberated City
-
-- **Oslobođenje:** jedinice NOVJ oslobodile su Bihać 4. novembra 1942; izveštaji operacije beleže i zaplenjene protivtenkovske topove ([dokumentarna zbirka](https://znaci.org/00003/501.pdf)).
-- **AVNOJ:** 26. i 27. novembra 1942. u Bihaću je održano Prvo zasedanje AVNOJ-a, a grad je bio središte Bihaćke republike, slobodne teritorije do početka 1943 ([AVNOJ](https://sh.wikipedia.org/wiki/AVNOJ)).
-- **Ambijent:** kasna jesen; Kapetanova kula i Una opisani su u [pejzažima](#pejzaži-za-art-12).
-
-## Krupanj, 1941 — polazište za igru Bunker
+## Krupanj, 1941 — polazište za Battle for Krupanj
 
 - **Žikica Jovanović Španac:** učitelj i novinar, borac iz Španskog građanskog rata, u Rađevskoj četi Valjevskog partizanskog odreda. Njegov pucanj u Beloj Crkvi kod Krupnja 7. jula 1941. smatra se početkom ustanka u Srbiji. Poginuo je 13. marta 1942. u Radanovcima, a narodnim herojem je proglašen 1945 ([Wikipedia](https://en.wikipedia.org/wiki/%C5%BDikica_Jovanovi%C4%87_%C5%A0panac), [Bela Crkva incident](https://en.wikipedia.org/wiki/Bela_Crkva_incident)).
 - **Napad na garnizon:** početak septembra 1941; Žikica vodi omladince bombaše protiv nemačke posade u bolnici ([pregled borbe](https://sh.wikipedia.org/wiki/Bitka_za_Krupanj_1941.)). Martinovićevo sećanje i pregledni članak nisu potpuno saglasni u datumima pojedinih noći; za art koristiti početak septembra, bez tvrdnje o tačnom času i datumu prikazanog trenutka.
@@ -143,8 +63,14 @@ Drvar, Užice i Bihać nisu deo Tenkića; izvori ostaju za eventualnu drugu prim
 - **Rastinje i sezona:** [šumarska osnova, ekološke karakteristike, str. 11–12](https://upravazasume.gov.rs/wp-content/uploads/2019/12/G.J.-Op%C5%A1tinske-%C5%A1ume-Krupanj.pdf#page=11) opisuje regionalne šume hrasta, cera, graba i bukve, sa leskom, glogom i drugim podrastom. To potvrđuje regionalni karakter, ne stabla u bolničkom dvorištu 1941. Pretežno zeleno lišće i trava početkom septembra jesu sezonska umetnička procena; jesenje narandžasto lišće, gole krošnje i sveža kiša nisu međusobno zamenljive pretpostavke.
 - **Granice rekonstrukcije:** u pregledanim izvorima nije potvrđeno minsko polje ispred bolnice, niti vrsta i raspored mina. Postojeće mine su arkadna prepreka, ne istorijski podatak. Tačna geometrija prilaza, boja fasade 1941. i raspored pojedinačnih biljaka ostaju nepoznati; prostorna kompresija kadra i ambijentalna paleta moraju biti označene kao umetnička interpretacija.
 - **Krupanj:** oslobođen je pre sredine septembra 1941; posle toga Tito dolazi u obližnje Stolice, gde je 26. septembra savetovanje glavnih štabova ([Stolice conference](https://en.wikipedia.org/wiki/Stolice_conference), [znaci.org](https://www.znaci.org/00001/53_9.pdf)).
+- **Nemačke snage u zapadnoj Srbiji:** 342. pešadijska divizija stiže iz Francuske u septembru 1941; prve operacije su joj evakuacija Šapca, čišćenje okuke Save i Drine (operacija „Mačva”) i Cera ([Bandenkampf 0359](https://bandenkampf.blogspot.com/2018/08/bk0359.html)). Objava ne pominje Krupanj.
 
-## Kraljevo, oktobar 1941 — polazište za izgled Opsade Kraljeva
+## Crna Gora, jul 1941 — polazište za 13 July Uprising
+
+- **Početak i protivnik:** ustanak protiv italijanske okupacije počinje 13. jula 1941, dan posle skupštine na Cetinju koja je 12. jula pod italijanskim pokroviteljstvom proglasila „nezavisnu“ Crnu Goru ([Uprising in Montenegro (1941)](https://en.wikipedia.org/wiki/Uprising_in_Montenegro_(1941))). Brzo se diže oko 32.000 naoružanih ljudi.
+- **Tok:** ustanici oslobađaju veća mesta, među njima Berane, gde su zajedno sa komunistima učestvovale i snage Pavla Đurišića; zarobljeni italijanski vojnici drže se u logorima u Danilovgradu, Beranama, okolini Nikšića i na Brezi kod Kolašina ([Istorijski zapisi](https://istorijskizapisi.me/wp-content/uploads/2022/04/19-B-Miljic-231-253.pdf)).
+
+## Kraljevo, oktobar 1941 — polazište za Siege of Kraljevo
 
 **Potvrđeno u izvorima:**
 - **Položaj grada:** Kraljevo leži na ušću Ibra u Zapadnu Moravu, između Kotlenika na severu i Stolova na jugu ([Kraljevo](https://en.wikipedia.org/wiki/Kraljevo)). Centar je na levoj obali Ibra ([Novosti](https://www.novosti.rs/srbija/vesti/1042139/laksi-pristup-reci-uredjenje-leve-obale-ibra-centru-kraljeva-foto)).
@@ -154,32 +80,93 @@ Drvar, Užice i Bihać nisu deo Tenkića; izvori ostaju za eventualnu drugu prim
   - Ustanička artiljerija bila je na Ružića brdu i u Sirči i gađala je zapadni i centralni deo grada.
   - Pominju se i nemački aerodrom, železnička stanica, Fabrika vagona (u njenom krugu su vršena streljanja), ispad Nemaca „dolinom Ibra“ i most između stanice i Vrbe ([znaci.org](https://znaci.org/odrednica.php?slug=opsada-kraljeva-1941)).
 
-**Nije utvrđeno:** tačan položaj škole, aerodroma, Fabrike vagona, stanice i mostova prema centru i rekama, put tenkova kroz grad i izgled grada 1941. Za to slede izveštaji 717. divizije na znaci.org (`dokument.php?br=295`, `dokument.php?br=32483`).
+- **Opsada i odmazda:** opsada traje od 9. do 31. oktobra 1941, uz zajedničke snage partizana i četnika protiv oko 3.000 Nemaca sa tenkovima, artiljerijom i avijacijom; Nemci od 15. do 20. oktobra u odmazdi streljaju oko 2.000 stanovnika ([Siege of Kraljevo](https://en.wikipedia.org/wiki/Siege_of_Kraljevo)). U Ratarskoj školi poginuo je Bojović ([Opsada Kraljeva](https://sr.wikipedia.org/sr-el/Opsada_Kraljeva)).
+- **Tenkovi:** u završnom napadu 31. oktobra dejstvuje vod od dva zaplenjena tenka bivše jugoslovenske vojske, što se slavi kao Dan oklopnih jedinica ([Novosti](https://www.novosti.rs/c/drustvo/vesti/931236/cestitka-stefanovica-dan-roda-oklopnih-jedinica-secanje-prvo-dejstvovanje-tenkova-borbama-oslobodjenje-kraljeva)); po [Kuriru](https://www.kurir.rs/vesti/srbija/3987871/srbi-ga-zaplenili-od-nemaca-a-sada-decenijama-cuva-uzice-ovaj-hockis-je-jedan-od-1200-koliko-ih-je-ukupno-proizvedeno-u-svetu) jedan Hotchkiss i jedan Renault, čiji tačan model izvori ne razrešavaju.
 
-## Dolina Morave, septembar 1944 — polazište za teren Ratweeka
+**Nije utvrđeno:** tačan položaj škole, aerodroma, Fabrike vagona, stanice i mostova prema centru i rekama, put tenkova kroz grad, bunkeri, rovovi, žica, gnezda i izgled grada 1941. Za to slede izveštaji 717. divizije na znaci.org (`dokument.php?br=295`, `dokument.php?br=32483`).
 
-**Potvrđeno u izvorima:**
-- **Cilj Ratweeka:** od 1. septembra 1944. saveznička avijacija i partizani napadali su saobraćajnice, pre svega pruge; glavna je bila pruga Beograd–Solun, kojom su se Nemci povlačili iz Grčke. Fitzroy Maclean je sa Kočom Popovićem kod Bojnika organizovao rušenje pruge kod Leskovca ([Operation Ratweek](https://en.wikipedia.org/wiki/Operation_Ratweek_(1944))).
-- **Leskovac, 6. septembar:** napad je bio deo Ratweeka; izviđanje je tog dana javilo jaku koncentraciju oklopa i kamiona u gradu ([376. bombarderska grupa](https://www.armyaircorps-376bg.com/planning_440906.html)). Oko 12.18 bačeno je 69 t bombi sa oko 7.000 m i razoren je centar grada ([Kurir](https://www.kurir.rs/vesti/drustvo/4236094/saveznici-leskovac-sravnili-sa-zemljom-6-septembra), [Danas](https://www.danas.rs/drustvo/secanje-na-heroje-prkosa/)); procene poginulih kreću se od oko 1.000 do 6.000.
-- **Niš i jug:** od 15. do 21. septembra napadani su železnički mostovi i drugi objekti kod Niša, Skoplja i Kruševa ([Belgrade offensive](https://en.wikipedia.org/wiki/Belgrade_offensive)); to je kasnija faza od prvih udara Ratweeka.
+## Crveni krst, 12. februar 1942.
 
-**Nije utvrđeno:** koji su mostovi u dolini Južne Morave gađani i kada. Za to treba vojnoistorijski izvor, npr. Milivoje Perović o Leskovcu u ratu (str. 369–371).
+Polazište za [Escape Concentration Camp](KONTEKST.md#breakout-from-crveni-krst). [Narodni muzej Niš](https://narodnimuzejnis.rs/RS/o-muzeju/objekti/memorijalni-kompleks-12-februar/) potvrđuje datum proboja i navodi 147 učesnika, od kojih je 105 pobeglo; broj učesnika nije jednako naveden u svim izvorima.
 
-**Za igru:** deonica prati prugu dolinom, sa gradom nalik Leskovcu i Nišu, klisurom i mostovima; civilne kuće ostaju zabranjena meta, jer je razaranje Leskovca odnelo mnogo civilnih života.
+[Ivana Gruden, muzejska publikacija](https://narodnimuzejnis.rs/wp-content/uploads/2017/04/stradanje-slovenaca.pdf#page=29), štampana str. 29: glavni objekat je nekadašnji vojni magacin sa prizemljem, spratom i potkrovljem; dvorište ima apel plac i manji istočni prostor. Ograda je dvostruka, sa približno dva metra razmaka i koturima žice između; unutrašnja je niža. Opisane su dve kule sa mitraljezima i reflektorima, bez potvrđenog rasporeda u četiri ugla. Današnji pomoćni objekti građeni su posle proboja. Str. 34 pominje mraz i sneg u tom periodu; intenzitet sneženja tog dana nije utvrđen. Str. 39 navodi izlazak oko 19.30 i bekstvo preko žice iza zgrade prema Viniku; pominje i jednog poginulog nemačkog stražara. Noć ima oslonac u ovom izvoru; Suva planina ostaje cilj igre, ne potvrđeni neposredni smer bekstva.
 
-## Crna Gora, jul 1941 — polazište za igru Ustanak
+[CPI fotografska arhiva](https://holocaust.rs/en/crveni-krst-archive/) prenosi prikaze iz Milovanovićeve knjige iz 1983: dugu zgradu sa pravilnim prozorima, kosim krovom i dimnjacima, drvenu konstrukciju kule i žičanu ogradu. To su vizuelni oslonci, bez potvrde datuma pojedinačnih snimaka; prikaz celog kompleksa deluje kao maketa. [Sačuvane reference i poreklo](references/ww2-yu/crveni-krst/README.md).
 
-- **Početak i protivnik:** ustanak protiv italijanske okupacije počinje 13. jula 1941, dan posle skupštine na Cetinju koja je 12. jula pod italijanskim pokroviteljstvom proglasila „nezavisnu“ Crnu Goru ([Uprising in Montenegro (1941)](https://en.wikipedia.org/wiki/Uprising_in_Montenegro_(1941))). Brzo se diže oko 32.000 naoružanih ljudi.
-- **Tok:** ustanici oslobađaju veća mesta, među njima Berane, gde su zajedno sa komunistima učestvovale i snage Pavla Đurišića; zarobljeni italijanski vojnici drže se u logorima u Danilovgradu, Beranama, okolini Nikšića i na Brezi kod Kolašina ([Istorijski zapisi](https://istorijskizapisi.me/wp-content/uploads/2022/04/19-B-Miljic-231-253.pdf)).
+**Granice rekonstrukcije:** pregledani izvori ne daju izmeren tlocrt za 12. februar, tačne visine kula i ograde, boje fasade iz 1942, vrste drveća ni reljef u razmeri. Za art predložiti mirno dvorišno tlo, prigušene zimske boje i malo gole vegetacije; to je likovna procena. Današnji asfalt, memorijalne ploče, savremenu okolinu i razvijene krošnje ne prenositi automatski u 1942. Drvene barake kao osnovni smeštaj nisu potvrđene ovim nalazima.
 
-## Vis 1944 — polazište za igru Vis
+## Partizanska železnica, 1941–1944 — polazište za Partisan Railway
+
+[Partizanska železnica](https://sh.wikipedia.org/wiki/Partizanska_%C5%BEeljeznica) (ŽNOV) su uskotračne šumske pruge Bosanske krajine oko Drvara, Oštrelja, Srnetice, Potoka i Klekovače. Radila je u više perioda: jul–septembar 1941, od maja 1942. do nemačke ofanzive početkom 1943, od jeseni 1943. do januara 1944. na pravcima Jajce–Bugojno i Jajce–Šipovo, i septembar–novembar 1944. Godine 1942. Vrhovni štab boravi u vagonima kod Oštrelja, a pruga od jula do oktobra preveze oko 600 vagona žita. Prevozila je borce, ratni materijal i ranjenike. Poznate lokomotive su Krauss-Maffei iz 1904, Titov voz kod Oštrelja, i „Mala partizanka” (Krauss, Linc) u Jajcu.
+
+## Kozara, maj–jul 1942 — polazište za Franjo Kluz
+
+- **Prelazak:** 23. maja 1942. Franjo Kluz (Potez 25) i Rudi Čajavec sa mehaničarom Milutinom Jazbecom (Breguet 19) preleću iz vazduhoplovstva NDH u Banjaluci partizanima u tek oslobođeni Prijedor; Kluz sleće na aerodrom Urije ([Franjo Kluz](https://en.wikipedia.org/wiki/Franjo_Kluz), [Grad Prijedor](https://gradprijedor.com/drustvo/sjecanje-na-podvig-franje-kluze-i-rudija-cajavca)).
+- **Borba:** prva partizanska vazduhoplovna baza je u maju 1942. u Međuvođu, sredinom juna premeštena u Lušci Palanku; prvi borbeni letovi su 4. juna 1942. iz Prijedora i Međuvođa kod Kozare. Nemačka avijacija 6. jula uništava Potez na zemlji ([znaci.org](https://www.znaci.org/00001/115_12.pdf)). Čajavec gine ubrzo; datum se u izvorima razlikuje (4. jun ili 2. jul 1942).
+- **Kluz:** rođen u Jošiku kod Bosanske Dubice; kasnije pilot 1. lovačke eskadrile, oboren 14. septembra 1944. kod Omiša, narodni heroj ([Franjo Kluz](https://en.wikipedia.org/wiki/Franjo_Kluz)).
+
+**Protivnici u ofanzivi na Kozaru (10. jun – sredina jula 1942):** oko 15.000 Nemaca i oko 22.000 vojnika NDH (domobrani i ustaše), uz mađarske rečne monitore ili topovnjače na Savi (izvori navode 5 ili 6) i podršku artiljerije i avijacije ([Kozara Offensive](https://en.wikipedia.org/wiki/Kozara_Offensive)). Koji avioni i vozila su tačno učestvovali, opšti izvor ne kaže.
+
+**Slike aviona:** [POT-001: Potkozarje](references/ww2-yu/potkozarje/README.md) i [AV-001: Antifašistički vjesnik](references/ww2-yu/antifasisticki-vjesnik/README.md).
+
+**Oznake aviona NDH 1941–1944:** crveno-bela šahovnica na krilima, trupu i repu; 1944/45. zamenjuje je crno-beli trolisni krst ([Air Force of the Independent State of Croatia](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)).
+
+## Bihać, kraj 1942 — polazište za Bihać Republic
+
+- **Oslobođenje:** jedinice NOVJ oslobodile su Bihać 4. novembra 1942; izveštaji operacije beleže i zaplenjene protivtenkovske topove ([dokumentarna zbirka](https://znaci.org/00003/501.pdf)).
+- **AVNOJ:** 26. i 27. novembra 1942. u Bihaću je održano Prvo zasedanje AVNOJ-a, a grad je bio središte Bihaćke republike, slobodne teritorije do početka 1943 ([AVNOJ](https://sh.wikipedia.org/wiki/AVNOJ)).
+- **Ambijent:** kasna jesen; Kapetanova kula i Una opisani su u [pejzažima](#pejzaži-mesta).
+
+## Neretva — izbor protivnika za Battle of the Neretva
+
+**Februar–mart 1943:** u širem sklopu bitke učestvuju nemačke, italijanske, ustaške i četničke snage. Njihov raspored zavisi od pravca i trenutka; to ne potvrđuje sve četiri grupe u svakom pojedinačnom položaju odbrane ranjenika.
+
+- **Četnici:** potvrđen protivnik pri prelasku na istočnu obalu i daljem prodoru. Jozo Tomasevich, [Bitka na Neretvi i njene posljedice](https://znaci.org/00001/40_51.htm), završni pregled prelaska 7–15. marta, razlikuje pritisak nemačkih, ustaških i italijanskih snaga zapadno od reke od četničkih i italijanskih snaga istočno. Primarni trag za kasniji raspored: [izveštaj italijanskog VI korpusa od 21. marta 1943](https://znaci.org/dokument.php?br=13064), Zbornik IV/11, str. 517, o organizaciji sadejstva na levoj obali; katalog nije zamena za čitanje dokumenta pri izboru jedinice.
+- **Italijani:** [naređenje VI korpusa od 13. marta 1943](https://znaci.org/zb/4_4_11_2.pdf) traži izveštaje o porazima garnizona u dolini Neretve i Prozoru. Njihovo prisustvo ne pretvara napad na garnizon automatski u odbranu ranjenika; zadatak igre povezati sa izabranim događajem.
+- **Ustaše i Nemci:** Goran Despotović, [Bitka na Neretvi](https://www.znaci.org/00001/30_60.htm), odeljci o protivudaru kod Gornjeg Vakufa i završnom prelasku, daje polazište za raspored ustaških i nemačkih snaga na pravcu Gornji Vakuf–Prozor i četnika kod mostobrana. Sekundarni pregled koristiti za nalaženje konkretnog dokumenta, jedinice i datuma pre izrade etape. Ustaše i domobrani nisu ista formacija.
+- **Nemačke divizije u operaciji „Weiß”:** 7. SS divizija „Prinz Eugen” zauzima Bosansko Grahovo 3. marta 1943, a u drugoj fazi operacije u Bosni i Hercegovini dejstvuje i 369. hrvatska pešadijska divizija Wehrmachta ([Bandenkampf 0198](https://bandenkampf.blogspot.com/2016/11/bk0198.html), [Bandenkampf 0237](https://bandenkampf.blogspot.com/2017/07/bk0237.html)). Njihove uniforme su u [mapi uniformi](UNIFORME.md#uniforme-pojedinih-jedinica).
+
+## Neretva, februar 1943 — polazište za Battle for Jablanica
+
+Polazište za [Battle for Jablanica](KONTEKST.md#battle-for-jablanica). Izvori su članci sa sh.wikipedia [Bitka za Prozor (1943)](https://sh.wikipedia.org/wiki/Bitka_za_Prozor_(1943.)), [Napad na Jablanicu (1943)](https://sh.wikipedia.org/wiki/Napad_na_Jablanicu_(1943.)) i [154. pešadijska divizija Murge](https://sh.wikipedia.org/wiki/154._pje%C5%A1adijska_divizija_Murge), pročitani celi, i sažetak februarskih odeljaka [Bitke na Neretvi](https://sh.wikipedia.org/wiki/Bitka_na_Neretvi). Članak o diviziji se oslanja na Zbornik NOR 4/10 i navodi delove izveštaja italijanske komande; ovo nije nezavisna potvrda primarnim izvorom.
+
+- **Okvir:** od 9. do 22. februara partizani su oko Drežnice, Prozora, Ivan-sedla, Konjica i Jablanice zauzeli sva uporišta italijanske divizije Murđe osim Konjica.
+- **Sastav divizije:** 259. i 260. pešadijski puk „Murge”, 154. artiljerijski puk, 154. mitraljeski i 154. inženjerski bataljon, uz transportnu, medicinsku, snabdevačku i karabinjersku sekciju. Pešadinci i pripadnici mitraljeskog bataljona imaju različite uloge i oznake.
+- **Prozor, 15–17. februar:** posadu od oko 800 ljudi iz 3. bataljona 259. puka, sa lakim tenkovima i artiljerijom, štitio je prsten bunkera i redovi bodljikave žice preko raščišćenog polja. Posada je odbila poziv na predaju. Treća divizija napala je dva puta, noću, od 21.15 15. februara, uz minobacače, a u drugom napadu i sa 7 haubica („Prozor noćas mora pasti”). Poginulo je 220 Italijana, a 280 je zarobljeno; partizani su imali 23 mrtva i 117 ranjenih. Zaplenjeno je 5 lakih tenkova, 4 haubice, 2 protivtenkovska topa, 12 mitraljeza i 25 puškomitraljeza. Članak navodi i streljanje zarobljenika posle pada, uz Đilasov citat; to ne ulazi u igru.
+- **Drežnica, 16. februar:** Druga proleterska divizija razbila je bataljon 260. puka: 86 poginulih i 286 zarobljenih, među njima i komandant bataljona, uz 12 ranjenih partizana. Druga proleterska i 4. crnogorska brigada uništile su i italijansku kolonu koja je išla u pomoć Prozoru.
+- **Rama, 20. februar:** delovi 10. hercegovačke brigade napadali su dva dana posadu od oko 180 Italijana i domobrana sa 6 tenkova. Demoralisana posada bežala je ka Ostrošcu, bacajući oružje, i upala u zasedu 5. brigade, gde su uništena 2 tenka. Ukupno je 183 ubijeno i 7 zarobljeno, a zaplenjena su 4 tenka.
+- **Jablanica, 20–22. februar:** delovi 1. bataljona 259. puka zabarikadirali su se u staroj austrijskoj kasarni. Prema vazdušnim snimcima, kasarna i odbrambeni objekti bili su upola razrušeni i zapaljeni; radio-veza je bila prekinuta od podneva 21. do jutra 22. februara. Prema natpisu uz fotografiju, posada se predala kad je teški minobacač pogodio skladište municije. Na kraju je bilo 33 mrtva i 164 zarobljena; zaplenjeni su 9 puškomitraljeza, mitraljez i minobacač, a postoji i fotografija Save Kovačevića pored zaplenjenog italijanskog topa. Italijanska komanda je i 23. februara verovala da garnizon „snažno odoljeva”.
+- **Konjic i kraj divizije:** Konjic nije pao; između Jablanice i Konjica kretali su se Italijani sa četničkim jedinicama M.V.A.C. Desetkovana divizija učestvovala je na Sutjesci, odakle je povučena posle novih teških gubitaka, a rasformirana je posle kapitulacije Italije u septembru 1943.
+
+**Razlike mesta:** Prozor je noćni napad na prsten bunkera, žicu, topove i tenkove; Rama povlačenje i gonjenje ka Ostrošcu; Jablanica artiljerijsko razaranje kasarne i predaja posle pogotka skladišta municije; Drežnica napad na bataljon i kolonu koja ide u pomoć Prozoru.
+
+**Oznake:** 259. i 260. puk nose crno–crveno–crnu [pukovsku oznaku „Murge”](https://commons.wikimedia.org/wiki/File:Mostrina_-_259%C2%B0,_260%C2%B0_%22Murge%22.png), a 154. mitraljeski bataljon crveno-belu [oznaku mitraljeskih bataljona](https://commons.wikimedia.org/wiki/File:World_War_II_-_Mostrina_-_Battaglioni_mitraglieri.png). Oznaka sledi pripadnost jedinici, ne oružje koje lik drži.
+
+**Fotografije** (vizuelna referenca je zbirka [Battle for Jablanica (1943) na Wikimedia Commonsu](https://commons.wikimedia.org/wiki/Category:Battle_for_Jablanica_(1943))):
+- [Razrušena stara austrijska kasarna](https://commons.wikimedia.org/wiki/File:Razru%C5%A1ena_stara_austrijska_kasarna_u_Jablanici_1943.jpg), iz Dedijerovog Dnevnika, knjiga II, str. 113: širok pojas kamenog šuta, levo zaobljen deo zida sa dva tamna otvora, desno viši zid sa otvorom kroz koji se vidi nebo i gredama iznad ruševine. Prikazuje stanje posle borbe.
+- [Dvorište uništenog italijanskog uporišta](https://commons.wikimedia.org/wiki/File:Captured_Italian_stronghold_near_Jablanica.jpg), 23. februar 1943: svetao malter, širok pravougaoni ulaz sa kamenim okvirom, manji prozor, zaprežna kola sa žbicama i naslagani drveni sanduci; merilo za dvorište i fasadu.
+- [Zarobljen italijanski oklopni voz](https://commons.wikimedia.org/wiki/File:Zarobljen_italijanski_oklopni_voz.jpg), Muzej istorije Jugoslavije, inv. br. 16294, 1943: zakivane ploče, nepravilne svetle i tamne maskirne mrlje, rešetke na čelu i otvorena bočna vrata; položaj prema kasarni nije poznat.
+
+## Rajlovac, 10/11. avgust 1943 — polazište za Attack on Rajlovac Airfield
+
+Izvor je članak sa sh.wikipedia [Napad na aerodrom Rajlovac](https://sh.wikipedia.org/wiki/Napad_na_aerodrom_Rajlovac), pročitan ceo. Oslanja se na [nemački izveštaj od 12. avgusta 1943](https://www.znaci.org/00001/4_12_3_118.htm) i sećanja boraca Prve krajiške brigade ([Todorović](https://www.znaci.org/00001/2_7_32.htm), [Đukić](https://www.znaci.org/00001/2_7_34.htm)), koja nisu posebno čitana.
+
+- **Napad:** Prva krajiška proleterska brigada Pete krajiške divizije, komandant Vojo Todorović, posle noćnog usiljenog marša od Kreševa i dana skrivanja prelazi Bosnu i Miljacku i noću 10/11. avgusta napada glavnu vojnu vazduhoplovnu bazu Nemaca i NDH u Bosni. Tri bataljona napadaju aerodrom, a čete sa strane ruše prugu i cestu prema Sarajevu i Visokom, zauzimaju stanicu Podlugovi i zaustavljaju oklopni voz iz Sarajeva.
+- **Branioci:** Nemci i domobrani sa mitraljezima, minobacačima, protivavionskim vodom i reflektorima; nemački izveštaj navodi 240 Nemaca i 450 domobrana, a partizanska procena oko 300 Nemaca i 500 domobrana i ustaša. Posada je bila upozorena i osvetljavala je teren reflektorima i zapaljenim stogovima sena.
+- **Avioni:** noću nisu bili u hangarima, nego razmešteni po rubovima aerodroma. Brigada nije imala zapaljivu municiju, pa ih je palila izbliza, uglavnom zapaljivim flašama. Uništenih je 17, 5 nemačkih i 12 hrvatskih, po nemačkom izveštaju, 30 po izveštaju brigade i 34 po radiju „Slobodna Jugoslavija”, koji pominje bombardere Dornier i Junkers i avione Blenheim. Svoje avione odbranila je samo nemačka eskadrila za uznemiravanje.
+- **Ishod:** borba traje od oko 22 časa do 1.30, a brigada se pre svanuća izvlači preko ceste Kiseljak–Sarajevo, pre nemačkih tenkova i kamiona iz Sarajeva. Partizani imaju šest poginulih, a Nemci jednog mrtvog i dva ranjena.
+- **Granice izvora:** brojevi se razlikuju po izvoru. Infokutija članka navodi današnji sarajevski aerodrom kod Dobrinje, a tekst smešta napad kod stanice Rajlovac, preko Bosne.
+- **Aerodrom pre napada:** posle operacije „Weiß”, 21. marta 1943, na aerodromu Rajlovac je smotra 369. pešadijske divizije, koju odlikuje general NDH Vilko Begić ([Bandenkampf 0083](https://bandenkampf.blogspot.com/2015/11/bk0083.html)).
+
+## Vis, 1944 — polazište za Partisan Squadron
 
 - **Vrhovni štab:** posle desanta na Drvar Vis postaje vojno i političko središte; štab je u selu Žena Glava ispod Huma, a Tito radi u pećini na Humu ([Vis 1944, Hrvatski povijesni muzej, 1964](https://ftp.hismus.hr/media/documents/izdavastvo/ID-2-1964_Vis_1944.pdf)). Boravak od 7. juna do 19. septembra 1944. navodi samo [blog](https://mwalkeristra.blogspot.com/search/label/Vis); datume potvrditi istorijskim izvorom.
 - **Aerodrom:** prva vazduhoplovna baza na Visu nastaje u maju 1944. (isti izvor iz 1964); RAF-ov spisak baza navodi Plisko Polje.
 - **Partizanski avioni:** [No. 352 Squadron RAF](https://en.wikipedia.org/wiki/No._352_Squadron_RAF), jugoslovenska eskadrila, leti prvo na Hurricane-ima, zatim na Spitfire-ima. Prvi borbeni let je 18. avgusta 1944. iz Canne u Italiji; odred je na Visu od oktobra 1944, a cela eskadrila od 25. januara do 4. aprila 1945 ([History of War](https://www.historyofwar.org/air/units/RAF/352_wwII.html)). Franjo Kluz je oboren protivavionskom vatrom iznad Omiša 14. septembra 1944.
 - **Britanci:** savezničke jedinice koriste aerodrom tokom 1944; fotografije pokazuju Tita i Šubašića na aerodromu u julu 1944.
+- **Nemački zarobljenici:** posle partizanskog desanta na Korčulu, u aprilu 1944, zarobljeni pripadnici 750. puka 118. lovačke divizije čekaju u Komiži na prevoz u logor na Biševu ([Bandenkampf 0116](https://bandenkampf.blogspot.com/2015/12/bk0116.html), [Bandenkampf 0150](https://bandenkampf.blogspot.com/2016/03/bk0150.html)).
 
-## Šolta, 9–11. maj 1944 — sastav za igru čamca
+## Šolta, 9–11. maj 1944 — polazište za Assault on Šolta
 
 Izabrana operacija nije konačno oslobođenje Šolte u septembru: majski napad završio se povratkom na Vis. Monografija Mirka Novovića i Stevana Petkovića, [Prva dalmatinska brigada na Visu, odeljak o Šolti, strane PDF-a 42–49](https://znaci.org/00001/108_11.pdf#page=42), opisuje sastav, iskrcavanje i povlačenje; [nemački izveštaj od 12. maja, Zbornik XII/4, dokument 56](https://www.znaci.org/00001/4_12_4_56.htm) potvrđuje pojačanja i povlačenje napadača, uz perspektivu i procene protivničke komande. Brojeve gubitaka i protivničke procene ne preuzimati nekritički.
 
@@ -193,98 +180,93 @@ Izabrana operacija nije konačno oslobođenje Šolte u septembru: majski napad z
 
 **Palubno oružje za prikaz tipa:** Ingo Bauernfeind, *Schnell- und Torpedoboote: Deutsche und alliierte Einheiten 1939–1945*, Motorbuch Verlag, 2024, [str. 13](https://api.pageplace.de/preview/DT0400.9783613313187_A50355208/preview-9783613313187_A50355208.pdf#page=13), navodi dva topa 20 mm i dve torpedne cevi 533 mm za serije S 30–37 i S 54–61, uz napomenu o naknadnom dodavanju prednjeg topa nekim plovilima.
 
-## Neretva, februar 1943 — napadi na italijanske garnizone (igra Battle for Jablanica)
+## Drvar, 25. maj 1944 — polazište za Raid on Drvar
 
-Istorijski okvir igre Battle for Jablanica je bitka za Jablanicu u februaru 1943. Vlasnik je kao vizuelnu referencu izabrao zbirku [Battle for Jablanica (1943) na Wikimedia Commonsu](https://commons.wikimedia.org/wiki/Category:Battle_for_Jablanica_(1943)).
+Nemačko naređenje od 23. maja imenuje SS padobranski bataljon 500 ([dokument](https://znaci.org/zb/4_4_25_2.pdf)); fotografije operacije „Rösselsprung” sa natpisima arhiva su na Bandenkampfu. Mesta u gradu i karta su u [referencama scene](references/ww2-yu/drvar/README.md).
 
-- Na snimku razrušene stare austrijske kasarne vidi se širok pojas kamenog šuta. Levo je opstao zaobljen deo zida sa dva tamna otvora, a desno viši zid sa otvorom kroz koji se vidi nebo i gredama iznad ruševine. Snimak prikazuje stanje posle borbe. [Fotografija kasarne iz Dedijerovog Dnevnika, knjiga II, str. 113](https://commons.wikimedia.org/wiki/File:Razru%C5%A1ena_stara_austrijska_kasarna_u_Jablanici_1943.jpg).
-- Fotografija iz kruga uništenog italijanskog uporišta kod Jablanice, datirana 23. februara 1943, daje merilo za dvorište i fasadu. Vide se svetao malter, širok pravougaoni ulaz sa kamenim okvirom, manji prozor, zaprežna kola sa žbicama i naslagani drveni sanduci. [Fotografija dvorišta](https://commons.wikimedia.org/wiki/File:Captured_Italian_stronghold_near_Jablanica.jpg).
-- Na fotografiji zarobljenog italijanskog oklopnog voza vide se zakivane oklopne ploče, nepravilne svetle i tamne maskirne mrlje, rešetke na čelu i otvorena bočna vrata. Muzejski opis navodi 1943. godinu; tačan položaj voza u odnosu na kasarnu ostaje nepoznat. [Muzej istorije Jugoslavije, inv. br. 16294](https://commons.wikimedia.org/wiki/File:Zarobljen_italijanski_oklopni_voz.jpg).
+- **Let:** bataljon leti iz Petrovgrada u avionima Ju 52 4. transportnog puka ([Bandenkampf 0244](https://bandenkampf.blogspot.com/2017/08/bk0244.html)); uz padobrance slecu i jedrilice DFS 230 ([Bandenkampf 0376](https://bandenkampf.blogspot.com/2018/10/bk0376.html)).
+- **Drugi talas:** spušta se oko podne kod groblja, pod partizanskom vatrom još u vazduhu, sa teškim gubicima; pogiba zamenik komandanta bataljona SS-Hauptsturmführer Obermaier ([Bandenkampf 0376](https://bandenkampf.blogspot.com/2018/10/bk0376.html)).
+- **Posle napada:** padobranci na groblju i na zaplenjenim savezničkim džipovima ([Bandenkampf 0299](https://bandenkampf.blogspot.com/2017/12/bk0299.html), [Bandenkampf 0259](https://bandenkampf.blogspot.com/2017/09/bk0259.html)). Uniforme bataljona su u [mapi uniformi](UNIFORME.md#padobranske-uniforme).
+- **Brandenburg:** jedinica Benesch divizije „Brandenburg”, ranije jedinica Böckl, učestvuje u operaciji ([Bandenkampf 0321](https://bandenkampf.blogspot.com/2018/02/bk0321.html)).
 
-Polazište za [Battle for Jablanica](KONTEKST.md#battle-for-jablanica). Izvori su članci sa sh.wikipedia: [Bitka za Prozor (1943)](https://sh.wikipedia.org/wiki/Bitka_za_Prozor_(1943.)) i [Napad na Jablanicu (1943)](https://sh.wikipedia.org/wiki/Napad_na_Jablanicu_(1943.)) pročitani su celi, a za [Bitku na Neretvi](https://sh.wikipedia.org/wiki/Bitka_na_Neretvi) postoji samo sažetak februarskih odeljaka. Ovaj pregled nije nezavisna potvrda primarnim izvorom.
+## Dolina Morave, septembar 1944 — polazište za Operation Ratweek
 
-- **Okvir:** od 9. do 22. februara partizani su oko Drežnice, Prozora, Ivan-sedla, Konjica i Jablanice zauzeli sva uporišta osim Konjica. Branila ih je italijanska divizija Murđe.
-- **Prozor, 15–17. februar:** posadu od oko 800 ljudi, iz 3. bataljona 259. puka, sa lakim tenkovima i artiljerijom, štitio je prsten bunkera i redovi bodljikave žice preko raščišćenog polja. Treća divizija je napala dva puta. U drugom napadu imala je i 7 haubica, a Titova poruka glasila je „Prozor noćas mora pasti”. Zaplenjeno je 5 lakih tenkova, 4 haubice i 2 protivtenkovska topa.
-- **Jablanica, 20–22. februar:** delovi 1. bataljona 259. puka zabarikadirali su se u staroj austrijskoj kasarni. Prema natpisu uz fotografiju, predali su se tek kad je teški minobacač pogodio njihovo skladište municije. Zarobljena su 164 vojnika, a postoji i fotografija Save Kovačevića pored zaplenjenog italijanskog topa.
-- **Drežnica, 16. februar:** Druga proleterska divizija razbila je bataljon 260. puka i zarobila 286 vojnika. Druga proleterska i 4. crnogorska brigada uništile su i italijansku kolonu koja je išla u pomoć Prozoru.
-- **Rama, 20. februar** (samo sažetak): delovi 10. hercegovačke brigade zauzeli su je od oko 180 Italijana i domobrana sa 6 tenkova. Zaplenjena su 4 tenka.
-- **Oružje garnizona:** u Prozoru je, pored topova i tenkova, zaplenjeno 12 mitraljeza i 25 puškomitraljeza, a u Jablanici 9 puškomitraljeza, 1 mitraljez i minobacač.
+**Potvrđeno u izvorima:**
+- **Cilj Ratweeka:** od 1. septembra 1944. saveznička avijacija i partizani napadali su saobraćajnice, pre svega pruge; glavna je bila pruga Beograd–Solun, kojom su se Nemci povlačili iz Grčke. Fitzroy Maclean je sa Kočom Popovićem kod Bojnika organizovao rušenje pruge kod Leskovca ([Operation Ratweek](https://en.wikipedia.org/wiki/Operation_Ratweek_(1944))).
+- **Leskovac, 6. septembar:** napad je bio deo Ratweeka; izviđanje je tog dana javilo jaku koncentraciju oklopa i kamiona u gradu ([376. bombarderska grupa](https://www.armyaircorps-376bg.com/planning_440906.html)). Oko 12.18 bačeno je 69 t bombi sa oko 7.000 m i razoren je centar grada ([Kurir](https://www.kurir.rs/vesti/drustvo/4236094/saveznici-leskovac-sravnili-sa-zemljom-6-septembra), [Danas](https://www.danas.rs/drustvo/secanje-na-heroje-prkosa/)); procene poginulih kreću se od oko 1.000 do 6.000.
+- **Niš i jug:** od 15. do 21. septembra napadani su železnički mostovi i drugi objekti kod Niša, Skoplja i Kruševa ([Belgrade offensive](https://en.wikipedia.org/wiki/Belgrade_offensive)); to je kasnija faza od prvih udara Ratweeka.
 
-- **Propast divizije Murđe** ([154. pešadijska divizija Murge](https://sh.wikipedia.org/wiki/154._pje%C5%A1adijska_divizija_Murge), pročitan ceo; vlasnik ga je 2026-11-22 izabrao za kontekst igre). Članak se oslanja na Zbornik NOR 4/10, a delovi izveštaja italijanske komande navedeni su u celini:
-  - **Sastav:** 259. i 260. pešadijski puk „Murge”, 154. artiljerijski puk, 154. mitraljeski i 154. inženjerski bataljon, uz transportnu, medicinsku, snabdevačku i karabinjersku sekciju. Zbog toga italijanska strana buduće kampanje nije jedna vrsta vojnika: pešadinci i pripadnici posebnog mitraljeskog bataljona imaju različite uloge i oznake.
-  - **Prozor:** napad počinje 15. februara u 21.15, uz minobacače; posada je ranije odbila poziv na predaju. Poginulo je 220 Italijana, a 280 je zarobljeno. Partizani su imali 23 mrtva i 117 ranjenih. Članak navodi i da su zarobljenici posle pada streljani, uz Đilasov citat; to ne ulazi u igru.
-  - **Drežnica:** 86 poginulih i 286 zarobljenih, među njima i komandant bataljona. Partizani su imali 12 ranjenih. Zarobljeni oficir doneo je u Mostar pismo Druge proleterske o porazu.
-  - **Rama:** napad je trajao dva dana. Demoralisana posada bežala je ka Ostrošcu i bacala oružje po putu i u Neretvu. Kod Ostrošca je upala u zasedu 5. brigade, gde su uništena 2 tenka. Ukupno su 183 vojnika ubijena i 7 zarobljeno, a zaplenjena su 4 tenka.
-  - **Jablanica:** prema vazdušnim snimcima, kasarna i odbrambeni objekti bili su upola razrušeni i zapaljeni. Radio-veza je bila prekinuta od podneva 21. februara do jutra 22. Na kraju je bilo 33 mrtva i 164 zarobljena. Italijanska komanda je i 23. februara verovala da garnizon „snažno odoljeva”.
-  - **Konjic i kraj divizije:** Konjic nije pao. Između Jablanice i Konjica kretali su se Italijani sa četničkim jedinicama M.V.A.C. Desetkovana divizija zatim je učestvovala na Sutjesci, odakle je povučena posle novih teških gubitaka, a rasformirana je posle kapitulacije Italije u septembru 1943.
+- **Operacija:** Ratweek traje do druge polovine septembra; cilj su pruge i putevi kojima se nemačke grupe armija E i F povlače iz Grčke i sa Balkana. Učestvuju 15. američka vazduhoplovna armija iz Fođe, RAF i Balkansko vazduhoplovstvo, sa B-17 i lovcima-bombarderima P-51 i P-38. Gađani su mostovi, vijadukti, tuneli, železnički čvorovi i dunavski mostovi kod Beograda; Mustangi su srušili most kod Litije. Izvori ne navode tipove nemačkih lovaca ([Operation Ratweek](https://en.wikipedia.org/wiki/Operation_Ratweek_(1944))).
+- **Druga bombardovanja 1944:** fabrike su gađane u drugim napadima, npr. fabrike avionskih motora u Mariboru; Kraljevo je bombardovano šest puta, a bombardovani su i Beograd, Niš, Leskovac, Novi Sad, Kragujevac i Kruševac ([Allied bombing of Yugoslavia](https://en.wikipedia.org/wiki/Allied_bombing_of_Yugoslavia_in_World_War_II)). Fotografije: [bombardovanje 1944](references/ww2-yu/bombardovanje-1944/README.md).
 
-Za zajedničke italijanske likove koriste se stvarne oznake jedinica: 259. i 260. puk nose crno–crveno–crnu [pukovsku oznaku „Murge”](https://commons.wikimedia.org/wiki/File:Mostrina_-_259%C2%B0,_260%C2%B0_%22Murge%22.png), dok 154. mitraljeski bataljon pripada posebnoj vrsti jedinica sa crveno-belom [oznakom mitraljeskih bataljona](https://commons.wikimedia.org/wiki/File:World_War_II_-_Mostrina_-_Battaglioni_mitraglieri.png). Oznaka bira pripadnost jedinici, ne samo oružje koje lik trenutno drži.
+**Nije utvrđeno:** koji su mostovi u dolini Južne Morave gađani i kada. Za to treba vojnoistorijski izvor, npr. Milivoje Perović o Leskovcu u ratu (str. 369–371).
 
-**Šta igra uzima iz izvora:** italijansku posadu divizije „Murge” pod zastavom Kraljevine Italije, utvrđenu staru austrijsku kasarnu, puškarnice iz kojih branioci uzvraćaju vatru, predaju posade, zaplenjeni top u partizanskim rukama i klisuru kod Jablanice kao pozadinu. Top i utvrđenje su na istoj obali reke, a kasarna u igri počinje čitava i tek tokom napada dobija izgled ruševine sa fotografije. Izmišljeno je radi igre: sažimanje kompleksa u jedno pregledno utvrđenje, bela zastava kao vidljiv izbor predaje i ponuda predaje kada manje od polovine branilaca ostane živo. Istorijski opis umesto toga izdvaja pogodak skladišta municije; napad na Prozor bio je noćni i izvelo ga je više brigada.
+## Beograd, oktobar 1944 — polazište za Liberation of Belgrade
 
-**Istorijske razlike mesta:** Prozor, Rama i Jablanica čine tri različite etape propasti iste divizije, dok je Drežnica kandidat za zasedu na kolonu. Prozor donosi noćni napad na prsten bunkera, bodljikavu žicu, topove i tenkove; Rama povlačenje i gonjenje ka Ostrošcu; Jablanica artiljerijsko razaranje kasarne i predaju; Drežnica napad na bataljon i kolonu koja pokušava da pomogne Prozoru. Skladište municije koje jednim preciznim pogotkom slama otpor pripada Jablanici, a proboj tenkova i motorizovane kolone Prozoru i Rami.
+- **Tok:** borbe za Beograd traju od 12. do 20. oktobra 1944, posle tri godine i sedam meseci okupacije; jedinice NOVJ i Crvene armije napreduju sa Avale ka centru, pod Pekom Dapčevićem i maršalom Tolbuhinom ([Kosovo online](https://www.kosovo-online.com/vesti/drustvo/na-danasnji-dan-u-drugom-svetskom-ratu-oslobodjen-beograd-20-10-2023)). Istoričari dele operaciju na tri faze, sa slabom saradnjom saveznika u prvoj ([Vreme](https://vreme.com/vreme/nasi-tragicni-slavni-i-veliki-dani)).
+- **Gubici:** na Groblju oslobodilaca Beograda sahranjena su 2.944 pripadnika NOVJ i 961 borac Crvene armije ([Vreme](https://vreme.com/?p=4491402)).
+- **Branioci:** komandant nemačke 1. brdske divizije general Walter Stettner pogiba kod Beograda u oktobru 1944 ([Bandenkampf 0129](https://bandenkampf.blogspot.com/2016/01/bk0129.html)).
 
-## Rečne misije — kandidati
+## Sremski front, 1944–1945 — polazište za Syrmian Front
 
-**Batinska bitka, Dunav, novembar 1944.** Sovjetske i jugoslovenske jedinice forsirale su Dunav kod Batine; kandidat za misiju prebacivanja boraca i snabdevanja mostobrana, ne još odabrana radnja igre. [Pregled događaja](https://sh.wikipedia.org/wiki/Batinska_bitka); [Batinska operacija, str. 31, deveta strana PDF-a](https://znaci.org/00001/152_3.pdf#page=9) izričito navodi da je 51. divizija za prve talase koristila ribarske i druge lokalno prikupljene čamce, bez dovoljno formacijskih sredstava za prelazak. To potvrđuje transport čamcima, ali ne dokazuje upotrebu brzog motornog čamca sa pramčanim mitraljezom niti duel patrolnih čamaca. Za takav prikaz potrebna je posebna provera plovila, posade i naoružanja; postojeći art nije dokaz njihove upotrebe u toj bici.
+- **Front i proboj:** posle teške zimske kampanje Jugoslovenska armija, uz sovjetsku podršku i bugarske i italijanske jedinice, probija front 12. aprila 1945; napad počinje u noći 11/12. aprila, pre nemačkog povlačenja ([Syrmian Front](https://en.wikipedia.org/wiki/Syrmian_Front)).
+- **Tenkovi:** u sremskoj operativnoj grupi su 1. proleterska, 21, 22, 42. i 48. divizija, 2. tenkovska brigada i inženjerijska brigada; proboj utvrđene zone počinje 12. aprila u 5 časova ([znaci.org](https://www.znaci.org/00001/224_17.pdf)). Nemački 34. armijski korpus ima oko 120.000 vojnika, oko 700 oruđa i nekoliko desetina tenkova; 21. srpska divizija nije mogla da se odbrani od SS jedinica i tenkova.
+- **Nemci na proboju:** liniju od Mohova do Bapske drži 963. tvrđavska brigada pukovnika Clotza u sastavu 41. pešadijske divizije; od njena tri bataljona proboj preživljava jedan. Kod Ilinaca se predaju pripadnici 1231. puka iste divizije ([Bandenkampf 0189](https://bandenkampf.blogspot.com/2016/09/bk0189.html), [Bandenkampf 0222](https://bandenkampf.blogspot.com/2017/06/bk0222.html), [Bandenkampf 0269](https://bandenkampf.blogspot.com/2017/10/bk0269.html)).
 
-## Osnovni izvor za oružje NOB
+### Protivnički oklop po bojištima Sremskog fronta
 
-[Oružje NOB — katalog i original](references/ww2-yu/oruzje-nob/README.md) je prioritetni projektni izvor za izbor oružja, po odluci vlasnika. Podaci se održavaju tamo, bez prepisivanja kataloga u ovaj dokument; izvori ispod dopunjuju vazduhoplovni i vizuelni kontekst.
-
-## POT-001: Potkozarje
-
-[Članak](https://potkozarje.net/partizanska-eskadrila/), Mladen, 15. 5. 2021; preuzeto 14. 11. 2026. Sekundarni izvor, navodi Wikipediju bez konkretne reference. [Izvorne slike i poreklo](references/ww2-yu/potkozarje/README.md).
-
-| Model | Slika / rezolucija | Pogled i primena |
-|---|---|---|
-| Potez 25 | [Fotografija](references/ww2-yu/potkozarje/330px-potez25.jpg), 330×226 | Kosi pogled; referenca oblika. |
-| Breguet 19 | [Fotografija](references/ww2-yu/potkozarje/breguet_19.jpg), 355×200; [profil](references/ww2-yu/potkozarje/image4.png), 300×220 | Gornji bočni profil zajedničke table. |
-| Morane-Saulnier 406C1 | [Profil](references/ww2-yu/potkozarje/image4.png), 300×220 | Donji avion; izdvojiti za bočnu igru. |
-| Messerschmitt Bf 109 | [Pet profila](references/ww2-yu/potkozarje/image1.png), 300×475 | Varijante oznaka; potrebna identifikacija. |
-| Focke-Wulf Fw 190 | [Dva profila](references/ww2-yu/potkozarje/image2.png), 300×212 | Obe strane; bočna igra. |
-| Junkers Ju 87 Stuka | [Profil](references/ww2-yu/potkozarje/image3.png), 300×129 | Bočno; kandidat za izdvajanje. |
-
-Za Vis nema prikaza odozgo. Galerija nije dokaz ratne partizanske upotrebe: proveriti jedinicu, period i varijantu. Prva dva potpisa ne odgovaraju imenima fajlova. Spitfire se pominje bez varijante i odgovarajuće slike. Nema upotrebljivih slika kopnenih vozila i zasebnog oružja.
-
-## AV-001: Antifašistički vjesnik
-
-[Članak](https://www.antifasisticki-vjesnik.org/hr/kalendar/6/4/236/), pristupljeno 14. 11. 2026; navodi [Božu Lazarevića, Vazduhoplovstvo u NOR-u 1941–1945](https://znaci.net/00001/239_2.pdf). Datum 4. 6. 1942. označava događaj, ne objavu. [Originali i poreklo](references/ww2-yu/antifasisticki-vjesnik/README.md).
-
-| Model | Slika / rezolucija | Priprema za igru |
-|---|---|---|
-| Breguet XIX / 19 | [Tri pogleda](references/ww2-yu/antifasisticki-vjesnik/6_89_19.jpg), 726×967 | Spreda, odozgo i bočno; izdvojiti pogled i belu pozadinu. Najkorisniji prilog ovog izvora. |
-| Breguet XIX / 19 | [Bočni profil](references/ww2-yu/antifasisticki-vjesnik/rudi.jpg), 1000×523 | Krupniji bočni i mali prednji prikaz; kandidat za bočnu igru. |
-| Čajavčev avion prema potpisu | [Olupina](references/ww2-yu/antifasisticki-vjesnik/6_89_17.jpg), 725×507 | Ratna fotografija; istorijska referenca, nije gotov sprite. |
-
-Članak navodi Potez 25 sa naknadno ugrađenim „šarcem”, Breguet sa jednim zadnjim mitraljezom i improvizovane ručno bacane bombe. Tačni modeli oružja nisu navedeni; ne upisivati MG 42 samo na osnovu nadimka.
-
-**Neslaganje:** Čajavčev let i pogibija ovde su 4. juna, u POT-001 4. jula; proveriti navedenu knjigu pre korišćenja datuma. Slike ne potvrđuju ratnu autentičnost nacrtane šeme oznaka niti tačnu podvarijantu.
-
-
-## Šest ambijenata za ART-12
-
-Pejzaži služe prepoznatljivosti mesta, ne dokumentarnoj rekonstrukciji pojedinačnih borbi; raspored kuća, ljudi, oštećenja i rovova umetnička je odluka.
-
-| Ambijent | Geografski i istorijski oslonac |
+| Bojište | Dokaz i izbor za igru |
 |---|---|
-| Sremski front, 1944 / 1945 | Ravnica Srema; front od kraja oktobra 1944 do 12. aprila 1945 ([Ministarstvo odbrane](https://www.mod.gov.rs/lat/10820/proboj-sremskog-fronta-10820)). Različite sezone daju jesenji i prolećni ambijent. Memorijal iz osamdesetih ne pripada ratnoj slici ([izvor](https://www.mod.gov.rs/lat/1214/ministar-odbrane-polozio-venac-na-spomen-kompleksu-sremski-front-1214)). |
-| Batina | Dunav i lesni obronci Banskog brda. Most je iz 1974, pa ga izostaviti ([Proleksis](https://proleksis.lzmk.hr/11330/)); i spomenik/kompleks su posleratni ([TZ Baranje](https://tzbaranje.hr/wp-content/uploads/2019/10/Fantasticna-Baranja-HR.pdf)). |
-| Grahovo | Grahovsko polje, krečnjački obod i kamena naselja uz brda, prema [geografskoj studiji naselja Nikšića](https://maticacrnogorska.me/wp-content/uploads/2020/10/MATICA-br.-83-jesen-2020.pdf). Savremeni spomen-park nije ratni motiv. |
-| Vilusi | Krška zaravan, uvale, suvozidi i kamena seoska domaćinstva; razlikovati od širokog polja ([ista studija](https://maticacrnogorska.me/wp-content/uploads/2020/10/MATICA-br.-83-jesen-2020.pdf)). |
-| Okolina Nikšića | Široko polje sa planinskim obodom i raštrkanim kamenim selima. Grahovo i Vilusi pripadaju okviru nikšićkog sreza 1941 ([Istorijski zapisi](https://istorijskizapisi.me/wp-content/uploads/2022/04/12-N-Perosevic-129-142.pdf)). To ne potvrđuje artiljerijski dvoboj u svakom prikazanom ambijentu. |
+| Srem, jesen 1944. | M15/42 u nemačkoj službi. Fotografija MRPNR NS 3772/3022 prikazuje dva uništena M15 kod Belegiša 8. oktobra. Monografija beleži dolazak 202. bataljona u Srem tokom oktobra. [Dimitrijević i Savić, *Oklopne jedinice na jugoslovenskom ratištu 1941–1945*](https://www.scribd.com/document/424490401/266555562-651-pdf-pdf) |
+| Batina, novembar 1944. | Dokumentovan je divizion jurišnih topova 7. SS divizije 17. novembra. U igri ga predstavlja StuG III sa čvrstom nadgradnjom. Tačna verzija pojedinačnog vozila u Batini ostaje nepoznata. [Zapis o divizionu kod Batine](https://znaci.org/00001/200_17.pdf) |
+| Srem, proleće 1945. | M15/42 predstavlja dokumentovanu nemačku tehniku tog fronta. Poznati su snimci kod Rume i Šarengrada iz januara i februara (VM 13840 i 2970). Fotografija olupine kod Tovarnika potvrđuje nemački tenk na mestu proboja, bez tipa u potpisu. [Monografija](https://www.scribd.com/document/424490401/266555562-651-pdf-pdf) · [Ratna fotografija iz Tovarnika](https://znaci.org/fotogalerija/fotogalerija11.html) |
 
+### Periodi za natpise bojišta
 
-<a id="crveni-krst-12-februar-1942"></a>
-## Crveni krst, 12. februar 1942.
+[Ministarstvo odbrane](https://www.mod.gov.rs/lat/10820/proboj-sremskog-fronta-10820) potvrđuje Sremski front od 21. oktobra 1944. i proboj 12. aprila 1945, pa najave navode oktobar 1944. odnosno april 1945. [SABA RH](https://sabh.hr/spomen-na-batinsku-bitku/) datira Batinsku operaciju u 11–29. novembar 1944; najava navodi mesec, bez tvrdnje da scena prikazuje određeni dan.
 
-Istraženo 24. 11. 2026. za [Escape Concentration Camp](KONTEKST.md#escape-concentration-camp). [Narodni muzej Niš](https://narodnimuzejnis.rs/RS/o-muzeju/objekti/memorijalni-kompleks-12-februar/) potvrđuje datum proboja i navodi 147 učesnika, od kojih je 105 pobeglo; broj učesnika nije jednako naveden u svim izvorima.
+Za Grahovo, Viluse i okolinu Nikšića najave navode samo 1941. [Nenad Perošević, *Nikšićki srez u ustanku 13. jula i antifašističkoj borbi (jul–decembar 1941)*, str. 133–134 i 137–138](https://istorijskizapisi.me/wp-content/uploads/2022/04/12-N-Perosevic-129-142.pdf#page=5), potvrđuje julske borbe i jesenji nastavak borbi u srezu. Godina povezuje ambijent sa potvrđenim periodom; slika i artiljerijski dvoboj ne dokazuju rekonstrukciju određenog dana ili pojedinačne borbe.
 
-[Ivana Gruden, muzejska publikacija](https://narodnimuzejnis.rs/wp-content/uploads/2017/04/stradanje-slovenaca.pdf#page=29), štampana str. 29: glavni objekat je nekadašnji vojni magacin sa prizemljem, spratom i potkrovljem; dvorište ima apel plac i manji istočni prostor. Ograda je dvostruka, sa približno dva metra razmaka i koturima žice između; unutrašnja je niža. Opisane su dve kule sa mitraljezima i reflektorima, bez potvrđenog rasporeda u četiri ugla. Današnji pomoćni objekti građeni su posle proboja. Str. 34 pominje mraz i sneg u tom periodu; intenzitet sneženja tog dana nije utvrđen. Str. 39 navodi izlazak oko 19.30 i bekstvo preko žice iza zgrade prema Viniku; pominje i jednog poginulog nemačkog stražara. Noć ima oslonac u ovom izvoru; Suva planina ostaje cilj igre, ne potvrđeni neposredni smer bekstva.
+### Ranije razmatrani protivnički oklop
 
-[CPI fotografska arhiva](https://holocaust.rs/en/crveni-krst-archive/) prenosi prikaze iz Milovanovićeve knjige iz 1983: dugu zgradu sa pravilnim prozorima, kosim krovom i dimnjacima, drvenu konstrukciju kule i žičanu ogradu. To su vizuelni oslonci, bez potvrde datuma pojedinačnih snimaka; prikaz celog kompleksa deluje kao maketa. [Sačuvane reference i poreklo](references/ww2-yu/crveni-krst/README.md).
+Drvar, Užice i Bihać nisu deo Tenkića; izvori ostaju za eventualnu drugu primenu.
 
-**Granice rekonstrukcije:** pregledani izvori ne daju izmeren tlocrt za 12. februar, tačne visine kula i ograde, boje fasade iz 1942, vrste drveća ni reljef u razmeri. Za art predložiti mirno dvorišno tlo, prigušene zimske boje i malo gole vegetacije; to je likovna procena. Današnji asfalt, memorijalne ploče, savremenu okolinu i razvijene krošnje ne prenositi automatski u 1942. Drvene barake kao osnovni smeštaj nisu potvrđene ovim nalazima.
+| Bojište | Potvrđeno i ograničenja |
+|---|---|
+| Drvar, maj 1944. | Delovi 202. nemačkog oklopnog bataljona učestvuju u operaciji. Somua S35 predstavlja francuske tenkove tog bataljona na osnovu njegovog inventara. Identitet konkretnog vozila u Drvaru ostaje otvoren. [Studija o operaciji](https://www.bmlv.gv.at/pdf_pool/omz/oemz2007_01.pdf) · [Sastav bataljona kod Dimitrijevića i Savića](https://www.scribd.com/document/424490401/266555562-651-pdf-pdf) |
+| Užice, jesen 1941. | Hočkis predstavlja nemački oklop korišćen protiv ustanika u zapadnoj Srbiji. Muzejski primerak zaplenjen je od Nemaca kod Gornjeg Milanovca, a u Užice stigao u ustaničkim rukama. [Svedočenje kustosa Narodnog muzeja Užice](https://zoomue.rs/tenk-ponovo-cuva-grad-video/) |
+| Bihać, novembar 1942. | Izveštaj o oslobođenju beleži zaplenjene protivtenkovske topove. Model tenka u sastavu branilaca ostaje nepotvrđen. [Dokumenti operacije](https://znaci.org/00003/501.pdf) |
+
+## Trst, 1945 — polazište za Trieste Operation
+
+Polazište za dalju istorijsku razradu je nastupanje Prve tenkovske brigade u sastavu Četvrte armije prema Trstu 1945. godine ([Vojno delo, Oklopne jedinice, str. 143](https://www.vojnodelo.mod.gov.rs/multimedia/file/vojna_biblioteka/vbnp-32-1962-1_deo-1-230.pdf)). To ne potvrđuje postojeći sastav protivnika i opreme za svaku borbu; svaki izabrani deo trase proveriti prema pravilima iznad. Dogovoreni okvir igre čuva [kontekst igre](KONTEKST.md#trieste-operation-do-trsta).
+
+**Etape igre (prema Wikipediji; tenkovsku brigadu imenom ne pominje nijedan od članaka, pa je proveriti u [Vojnom delu](https://www.vojnodelo.mod.gov.rs/multimedia/file/vojna_biblioteka/vbnp-32-1962-1_deo-1-230.pdf)):**
+
+- **Lika:** Ličko-primorska operacija, 20. mart – 15. april 1945; 4. armija zauzela je Gospić, Perušić, Lički Osik i Otočac. Branili su nemački XV brdski korpus (392. i 373. hrvatska pešadijska divizija) i 10. i 11. divizija NDH ([Lika-Primorje operation](https://en.wikipedia.org/wiki/Lika-Primorje_operation)).
+- **Senj i primorje:** članci ne opisuju Senj posebno, samo da je 4. armija u martu i aprilu oslobodila „čitavu Liku s primorjem”, uz Pag i Rab, a 16. aprila napala na frontu Lokve–Kraljevica protiv nemačke 237. divizije ([Riječka operacija](https://sh.wikipedia.org/wiki/Rije%C4%8Dka_operacija)). Detalje proveriti pre crtanja etape.
+- **Rijeka:** 16. april – 6. maj 1945; nemački 97. korpus (237. i 188. divizija i borbene grupe) držao je jaku utvrđenu liniju na zapadnoj obali Rječine; 19. divizija oslobodila je Sušak 21. aprila, a Nemci su napustili Rijeku u noći 2/3. maja, porušivši obalu u centru ([Riječka operacija](https://sh.wikipedia.org/wiki/Rije%C4%8Dka_operacija)).
+- **Istra:** 188. brdska divizija je u Istri od februara 1944. do kraja rata, protiv VII i IX slovenačkog i XI hrvatskog korpusa ([Bandenkampf 0130](https://bandenkampf.blogspot.com/2016/01/bk0130.html)).
+- **Trst:** 30. april – 3. maj 1945; branili su delovi 97. korpusa, policijski SS puk, snage Italijanske Socijalne Republike i četnička Dinarska divizija, u uporištima Palata pravde, tvrđava Sv. Justa i Opčine; pokretna grupa tenkova, motorizovane pešadije i artiljerije stigla je preko Divače ([Tršćanska operacija](https://sh.wikipedia.org/wiki/Tr%C5%A1%C4%87anska_operacija), [Race for Trieste](https://en.wikipedia.org/wiki/Race_for_Trieste)).
+
+## Pejzaži mesta
+
+Pozadine su **omaž mestima**, sa izgledom iz Drugog svetskog rata, bez rekonstrukcije konkretne bitke. Sažimanje udaljenosti, izbor običnih oštećenih kuća, rovova i polomljenog drveća jesu umetnička rekonstrukcija; nisu dokaz dokumentovanog razaranja tih objekata niti prisustva jedinica iz igre na tom položaju. Isto važi za raspored kuća, ljudi, oštećenja i rovova.
+
+| Mesto | Prepoznatljivo i izvor | Smernica za istorijski izgled |
+|---|---|---|
+| Bihać | Una i sedreni slapovi; Kapetanova kula, četvorougaono kameno telo koje se sužava naviše i četvorovodni krov. [Zavod USK: opis i fotografija kule](https://www.kulturnonaslijedjeusk.ba/bs/clanak/historijska-gradevina-kapetanova-kula-u-bihacu/19); [Grad Bihać: znamenitosti](https://www.bihac.org/sadrzaj/znamenitosti/5); [NP Una: ilustracije slapova](https://npuna.com/wp-content/uploads/2020/03/Izleti-i-edukativne-avanture-u-NP-Una.pdf). | Kulu ne mešati sa susednim crkvenim zvonikom. Spoj kule i većih slapova je sažet omaž Pounju, ne tvrdnja da je Štrbački buk uz kulu. Brošura NP dostupna kroz indeks pretraživača, direktni PDF pri proveri vraća 404; nije sačuvan niti u celini pregledan. |
+| Sutjeska | Šumoviti masivi Zelengore, kanjon Sutjeske i stenoviti Maglić; [Turistička organizacija RS](https://visitsrpska.org/en/national-park-sutjeska/) opisuje njihov međusobni položaj i vidikovce. | Šumu i kanjon sačuvati kao glavni motiv; nisu svi vrhovi u jednom stvarnom bočnom kadru. Bez posleratnog spomen-kompleksa na Tjentištu. |
+| Užice | Đetinja sa tri strane opkoljava stenoviti greben Starog grada; grad se širi u kotlinu. [TO Užice: Stari grad](https://www.turizamuzica.org.rs/stari-grad/). | Tvrđava je rušena 1863, dakle u ratu prikazati stare ostatke, ne zamišljeni očuvani srednjovekovni zamak ili današnju rekonstrukciju; bez savremenog visećeg mosta i solitera. |
+| Neretva | Klisura i porušena železnička konstrukcija kod Jablanice. [Muzej: istorija mosta](https://muzej-jablanica.com/ba/bs/memorijalni-kompleks/most); [ratna fotografija iz marta 1943, MRNJ preko Znaci](https://znaci.org/fotografija.php?br=11150). | Original iz 1888. srušen je 1943; kasniji nemački most srušen je 1968. za film. Današnja fotografija memorijala nije pouzdan uzor prvobitne konstrukcije. Fotografija 11150 potvrđuje strmo oborenu rešetku i kameni oslonac, ne ceo bočni izgled; ne dopunjavati ga kopiranjem filmskog mosta. Bez muzeja, izloženog voza i modernog prelaza. |
+| Drvar | Kotlina i prirodna pećina u litici, korišćena za Vrhovni štab početkom 1944; [Opština Drvar](https://www.opstinadrvar.net/titova-pecina/). | Motiv je prirodni otvor iznad naselja. Sadašnja muzejska uređenja i pristupne konstrukcije nisu dokaz ratnog izgleda; drvenu baraku dodavati samo uz odgovarajući ratni snimak, inače je izostaviti. |
+| Kozara | Povezani niži grebeni, kose i usečene potočne doline; [NP Kozara: reljef](https://npkozara.com/reljef/). | Obliji šumoviti predeli razlikuju je od kamenitog Maglića. Bez posleratnog spomenika, muzeja i uređenog platoa Mrakovice. |
+| Sremski front | Ravničarski prostor Srema i odbrambeni rovovi; istorijski kontekst fronta i literature naveden je [ispod](#sremski-front-19441945--polazište-za-syrmian-front). Front traje od kraja oktobra 1944. do 12. aprila 1945 ([Ministarstvo odbrane](https://www.mod.gov.rs/lat/10820/proboj-sremskog-fronta-10820)), pa daje jesenji i prolećni ambijent. [TO Vojvodine](https://vojvodina.travel/atrakcije/spomen-obelezje-sremski-front-adasevci/) locira mesto proboja kod Adaševaca i Bosuta. | Raspored rovova je umetnička rekonstrukcija, ne prepis savremene muzejske postavke. [Ministarstvo odbrane](https://www.mod.gov.rs/lat/1214/ministar-odbrane-polozio-venac-na-spomen-kompleksu-sremski-front-1214) datira memorijal u osamdesete godine: memorijal i autoput izostaviti. |
+| Beograd | Greben tvrđave na ušću Save u Dunav, iznad ravnice; [JP Beogradska tvrđava: istorija](https://www.beogradskatvrdjava.co.rs/историја-београдске-тврђаве/?lang=la). | Kalemegdan i ušće smestiti iza suve obale za borbu; bez Novog Beograda i savremenih mostova. Pobednik sme biti mali prepoznatljiv detalj: [postavljen je 1928](https://www.beogradskatvrdjava.co.rs/споменик-победник/), pa zabrana posleratnih spomenika ne obuhvata njega. |
+| Batina | Dunav i lesni obronci Banskog brda. | Most je iz 1974 ([Proleksis](https://proleksis.lzmk.hr/11330/)), a spomenik i kompleks su posleratni ([TZ Baranje](https://tzbaranje.hr/wp-content/uploads/2019/10/Fantasticna-Baranja-HR.pdf)): izostaviti ih. |
+| Grahovo | Grahovsko polje, krečnjački obod i kamena naselja uz brda ([geografska studija naselja Nikšića](https://maticacrnogorska.me/wp-content/uploads/2020/10/MATICA-br.-83-jesen-2020.pdf)). | Savremeni spomen-park nije ratni motiv. |
+| Vilusi | Krška zaravan, uvale, suvozidi i kamena seoska domaćinstva ([ista studija](https://maticacrnogorska.me/wp-content/uploads/2020/10/MATICA-br.-83-jesen-2020.pdf)). | Razlikovati od širokog polja. |
+| Okolina Nikšića | Široko polje sa planinskim obodom i raštrkanim kamenim selima; Grahovo i Vilusi pripadaju nikšićkom srezu 1941 ([Istorijski zapisi](https://istorijskizapisi.me/wp-content/uploads/2022/04/12-N-Perosevic-129-142.pdf)). | To ne potvrđuje artiljerijski dvoboj u svakom prikazanom ambijentu. |
 
 ## Godišnja doba ratnih ambijenata
 

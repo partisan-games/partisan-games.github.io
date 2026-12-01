@@ -152,6 +152,21 @@ const listed = Object.entries(games).map(([path, { year, title, subtitle }]) => 
 if (JSON.stringify(cabinets) !== JSON.stringify(listed))
   report(join(root, 'index.html'), 1, 'its game cabinets differ from games.js; write the year, title and subtitle there and here alike')
 
+// docs/*.md state present rules; dated decisions and run logs pile up there, so they may live only in docs/references/
+const diaryPatterns = [
+  [/\b20\d\d-[01]\d-[0-3]\d\b/, 'a dated entry'],
+  [/\bprošl[aoi]\s+(?:je\s+|su\s+)?(?:svih\s+)?\d+\s+(?:\S+\s+)?(?:test|provera)/i, 'a test run log'],
+]
+for (const name of readdirSync(join(root, 'docs')).filter(name => name.endsWith('.md'))) {
+  const file = join(root, 'docs', name)
+  readFileSync(file, 'utf8').split('\n').forEach((line, index) => {
+    const prose = line.replace(/\]\([^)]*\)/g, ']')
+    for (const [pattern, what] of diaryPatterns)
+      if (pattern.test(prose))
+        report(file, index + 1, `${what}: write the rule without a date or run result; dated evidence goes in docs/references/`)
+  })
+}
+
 if (problems.length) {
   console.error(problems.join('\n'))
   console.error(`\n${problems.length} problem(s)`)

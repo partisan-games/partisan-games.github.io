@@ -149,6 +149,90 @@
       "sha256": "66903cdc5ae357442e44ef44f3991b040c6f1b8fe708e9a4cfeeb37c7624ed80"
     },
     {
+      "id": "user-reference-2-figura-1",
+      "path": "images/korisnik/heer/mesovite-jedinice/istocni-front-1944-1945-figura-1.jpg",
+      "derived_from": "user-reference-2",
+      "changes": "Isečak jedne figure (figura 1, Feldgendarmerie); delovi susednih figura prekriveni belim.",
+      "dimensions": [
+        240,
+        630
+      ],
+      "bytes": 47039,
+      "sha256": "ea76873b574291a095079fd598deaf4653f14950f358f3300691a5d595806a22"
+    },
+    {
+      "id": "user-reference-2-figura-2",
+      "path": "images/korisnik/heer/mesovite-jedinice/istocni-front-1944-1945-figura-2.jpg",
+      "derived_from": "user-reference-2",
+      "changes": "Isečak jedne figure (figura 2, Panzerjäger); delovi susednih figura prekriveni belim.",
+      "dimensions": [
+        375,
+        588
+      ],
+      "bytes": 53975,
+      "sha256": "8de815fa77b968d63f87c9fd48e57744db2164cd2703bfa3145ee5880179e991"
+    },
+    {
+      "id": "user-reference-2-figura-3",
+      "path": "images/korisnik/heer/mesovite-jedinice/istocni-front-1944-1945-figura-3.jpg",
+      "derived_from": "user-reference-2",
+      "changes": "Isečak jedne figure (figura 3, Panzergrenadier); delovi susednih figura prekriveni belim.",
+      "dimensions": [
+        307,
+        590
+      ],
+      "bytes": 63198,
+      "sha256": "f37d4f806630c99640f3b0a25302c766510667310bc3797bd85b907332fead6d"
+    },
+    {
+      "id": "us-manual-plate-03-letnja",
+      "path": "images/us-war-department-1945-plate-03-letnja.jpg",
+      "derived_from": "us-manual-plate-03",
+      "changes": "Isečak jedne figure (Summer uniform); delovi susednih figura prekriveni belim.",
+      "dimensions": [
+        300,
+        780
+      ],
+      "bytes": 49051,
+      "sha256": "30901e1052e4ed5d9abe1d70999d582396d98324ff6e9663c1c73a88225307f1"
+    },
+    {
+      "id": "us-manual-plate-03-vetrovka",
+      "path": "images/us-war-department-1945-plate-03-vetrovka.jpg",
+      "derived_from": "us-manual-plate-03",
+      "changes": "Isečak jedne figure (Mountain windjacket); delovi susednih figura prekriveni belim.",
+      "dimensions": [
+        280,
+        795
+      ],
+      "bytes": 52556,
+      "sha256": "00c69416e1145975b18c6e11b13879c0889f14985633e0a8821efe29712f89a7"
+    },
+    {
+      "id": "us-manual-plate-03-parka",
+      "path": "images/us-war-department-1945-plate-03-parka.jpg",
+      "derived_from": "us-manual-plate-03",
+      "changes": "Isečak jedne figure (Mountain parka); delovi susednih figura prekriveni belim.",
+      "dimensions": [
+        380,
+        795
+      ],
+      "bytes": 62543,
+      "sha256": "2f78e0f45407ec378625214a087789faf6f3f214576c64d7f6d818ba5c17a678"
+    },
+    {
+      "id": "us-manual-plate-03-zimska",
+      "path": "images/us-war-department-1945-plate-03-zimska.jpg",
+      "derived_from": "us-manual-plate-03",
+      "changes": "Isečak jedne figure (Winter uniform); delovi susednih figura prekriveni belim.",
+      "dimensions": [
+        345,
+        815
+      ],
+      "bytes": 72704,
+      "sha256": "b00e644c3481eb2f4e96a199c0db9387d8b3eae68b58ae338cdca805ab4842a0"
+    },
+    {
       "id": "user-reference-3",
       "path": "images/korisnik/nepotvrdjena-pripadnost/mitraljesci/mitraljezac-maskirna-navlaka.jpg",
       "source_page": null,
@@ -203,6 +287,18 @@
       ],
       "bytes": 102595,
       "sha256": "487c907f031e4c6da1f436f5e823e12d94fc1433c6ab1915e189b1e4a5936eb7"
+    },
+    {
+      "id": "user-reference-4-figura-2",
+      "path": "images/korisnik/heer/grossdeutschland/pesadija-zandarmerija-flak-1939-1944-figura-2.jpg",
+      "derived_from": "user-reference-4",
+      "changes": "Isečak jedne figure (figura 2, Feldgendarmerietrupp GD); delovi susednih figura i natpisa prekriveni belim.",
+      "dimensions": [
+        295,
+        795
+      ],
+      "bytes": 61853,
+      "sha256": "3b8e0c8f478333d633a870bec9c7d5efbc44e72fbab33eadebf1d4db82659aea"
     },
     {
       "id": "user-reference-5",
@@ -669,6 +765,1086 @@
       },
       "visual_description": "Prsni znak sa natpisom Feldgendarmerie, lancem, orlom i kružnim detaljima: upotrebljiv krupan uzor službene opreme.",
       "use_limitations": "Prikazan je zaseban predmet, ne ceo komplet uniforme; ne određivati čin ili jedinicu samo prema znaku."
+    },
+    {
+      "id": "bandenkampf-bk0150",
+      "path": "images/bandenkampf/heer/118-lovacka-divizija/bk0150.jpg",
+      "title": "0150 | Photo | 118. Jäger-Division",
+      "source_page": "https://bandenkampf.blogspot.com/2016/03/bk0150.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjjUmjPK2rGc7gjXoDrgKiHdtFDwqFStn7zTUmqvQJrW5AA8yoMymHRzFWL9h8l7Vi-KBzc_LoRk80eRTkZQ_ePhOewr9sCoWlqKrKFLICUxSXy4sZA9XCrHEuSE9znYjPPo5sPYuQbi3Y/s1600/BK0150.jpg",
+      "creator": "unknown",
+      "credit": "Muzej istorije Jugoslavije / Znaci, 5322; tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "Partisan attack on Mljet and Korčula. Captured members of the 750th Regiment, 118th Jäger Division, prepare to be transported from Vis to a POW camp on Biševo. On his right sleeve, the soldier in the foreground wears the insignia of Jäger units, three oak leaves. Also pictured (in the background) are a couple of Partisan guards, members of the XXVI Dalmatian Division.",
+      "source_date": "April 1944",
+      "location": "Komiža (district of Hvar), Yugoslavia",
+      "original_caption": "unknown",
+      "changes": "Bez lokalnih izmena; slika sa bloga u objavljenoj veličini",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        800,
+        556
+      ],
+      "bytes": 160988,
+      "sha256": "b14a8a4f6318e0ea9f3100380e9435e22c833104b066863ef2c58691f6ed36dd",
+      "classification": {
+        "uniform": "Feldgrau poljska uniforma",
+        "organization_branch_rank_unit": "118. Jäger-Division",
+        "depicted_period": "April 1944",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće prema natpisu"
+      },
+      "visual_description": "Bočna kapa, poljska bluza sa naramenicama i džepovima; na desnom rukavu tri hrastova lista (po tekstu).",
+      "use_limitations": "Crno-bela fotografija ne dokazuje boju."
+    },
+    {
+      "id": "bandenkampf-bk0009",
+      "path": "images/bandenkampf/waffen-ss/prinz-eugen/bk0009.jpg",
+      "title": "0009 | Photo | Comparison",
+      "source_page": "https://bandenkampf.blogspot.com/2015/08/bk0009.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgEPk1pFLCBvMX7epLzLKliMfB4vPVbSpepm_Bl_T86oawCSFymabdThyfZaQGg9fQshNNptAXdJd84IcXo2E9KnT-NyGyn9R6Ey053Wp0liyOCkZESqXFmLAQMbZzPdeIekqG7IvqfJ6w/s1600/BK0009.jpg",
+      "creator": "a) unknown; b) unknown",
+      "credit": "a) eBay; b) BPK, 30037147; tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "Viktor Brack – then and after. Brack was an SS-Oberführer (of the Allgemeine SS), chief of Office II of the Chancellery of the Führer and organiser of the euthanasia programme in Germany, in which over 70000 people were murdered (who, according to the German authorities, were \"unworthy of life\"). He served in Yugoslavia as a member of the Waffen-SS, from August 1942 to November 1944, at first as assistant to the quartermaster (O2) of the SS Division \"Prinz Eugen\" and then as quartermaster (Ib) of the V SS Mountain Corps. He was sentenced to death in Nuremberg (at the so-called Doctors' Trial) in 1947 and was hanged in Landsberg on 2 June 1948. He is pictured as an SS-Untersturmführer and officer of the \"Prinz Eugen\" Division in Bosnia and Herzegovina (after he was awarded the Iron Cross 2nd Class), and a few moments before hanging, in the Landsberg prison.",
+      "source_date": "a) March 1943; b) 2 June 1948",
+      "location": "a) unknown, Yugoslavia; b) Landsberg am Lech, Germany",
+      "original_caption": "a) unknown; b) unknown",
+      "changes": "Isečena leva polovina poređenja",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        400,
+        600
+      ],
+      "bytes": 85977,
+      "sha256": "a794aec379c82713ad830a11c2fb243d5821d8d8af28694713008afca33cec5a",
+      "classification": {
+        "uniform": "Jednobojna poljska uniforma Waffen-SS",
+        "organization_branch_rank_unit": "Comparison",
+        "depicted_period": "a) March 1943; b) 2 June 1948",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće prema natpisu"
+      },
+      "visual_description": "Zatvorena bluza sa četiri džepa sa preklopima, dvostruki ovratnik: levi sa SS runama, desni sa jednim čvorom čina; ramene epolete, širok kožni opasač sa kopčom, poljska kapa sa SS orlom i mrtvačkom glavom na prednjoj strani.",
+      "use_limitations": "Crno-bela fotografija ne dokazuje boju."
+    },
+    {
+      "id": "bandenkampf-bk0240",
+      "path": "images/bandenkampf/waffen-ss/prinz-eugen/bk0240.jpg",
+      "title": "0240 | Photo | 7. SS-Freiwilligen-Gebirgs-Division \"Prinz Eugen\"",
+      "source_page": "https://bandenkampf.blogspot.com/2017/07/bk0240.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjWK3ly5lgebMCJQfs5mH2brziBzO21rTrG6fuuZH3Rd-wSnDTzD_bditWHWOgfqCns60eLSZamkVz8-B6mN1GBIwMpMScgsIkJsM6rzkbflLHoS6yjL_PHIf9fxPbWtaeYx3AOiqRFEWs/s1600/BK0240.jpg",
+      "creator": "Ernst A. Zwilling, Air Force War Correspondent Battalion South-East",
+      "credit": "ECPAD, LFT SO F2679 L33; tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "Operation \"Daredevil\". Drained by the summer heat and daily fighting, members of the 14th Regiment, SS Division \"Prinz Eugen\", led by their commander Michael Groß, move through a farmyard in Montenegro, questioning the housewife along the way, asking whether her family has anything to do with the \"gangs\", which she denies decisively. It was soldiers of this very regiment who were one of the main participants in the horrific war crime that ended this (failed) German operation. By the order of SS-Oberführer August Schmidhuber, commander of the Albanian SS Division \"Skanderbeg\" and the leader of the operation, on 28 July 1944, for collaborating with the Partisans, the Montenegrin village of Velika was razed to the ground. On this occasion, 428 civilians – women, children and old people – were massacred in the most horrible ways (the figure does not include unborn and unbaptised children). The crime was committed by Battle Group E, consisting of recruit companies of the \"Skanderbeg\" Division, and an MG platoon and mortar section of the 14th Regiment, \"Prinz Eugen\" Division. The villagers were slaughtered, shot, burned alive, women and girls raped, children tortured and cut to death, unborn children cut from pregnant women's stomachs with bayonets... There were, however, also a couple of examples of humanity in this savage campaign – soldiers who helped the civilians escape and save their lives (the following quotes were taken from the book \"21st SS Division 'Skanderbeg'\" by Pavle Dželetović Ivanov). A statement by Zdravko Bjelanović (based on Jovana Bjelanović's testimony): \"The soldiers spoke good Serbian. One of them shouted 'run' and then fired over heads, so in all the confusion, a lot of people escaped certain death.\" A statement by Milorad Gojković (based on Zorka Gojković's testimony): \"Among them there was a blonde one, who told one of the women present: 'Dear sister, take these children into the woods, if others should come after we leave, they will shoot them all, exterminate them!' Soon they continued their journey and never came back. My wife Zorka said for the blonde one that: 'He was kind, if I should see him now, I would treat him, he saved my four children!'\" Unfortunately, most of the villagers of Velika did not have the fortune to encounter such soldiers on that day. One of the most distressing testimonies of the Albanian-German troops' savagery was left by Milunka Vučetić (née Bošković): \"When the soldiers arrived, I saw Tomislav, son of Milovan Vučetić, playing in the plum orchard. Two of them grabbed him, the third one ran over, then more of them gathered round, one took out a knife and began skinning the child from the eyes down. I couldn't bare to watch what they were doing. I started crying, while his mother Leposava – Lepa rushed over to defend him. She was killed in the creek. I heard when Leposava cried: 'What are you doing, people, you criminals!' Then they killed her. She didn't suffer, unlike her son. [...] Natalija, the daughter of Stanija and Radovan Vučetić, was tortured the most. She screamed and cried so hard that the mountains echoed. When the bloodthirsty men left, I came in to bring water to the survivors. Natalija was still alive, her clothes were torn and she was dripping with blood, with squeezed fists full of ashes. The son of Radovan and [Stanija] Vučetić somehow managed to crawl to me. They called him Žarko. His leg was torn off, the blood flowed, he embraced me and said: 'Sister-in-law, defend me!' Then he died in pain...\" (The commander of the \"Skanderbeg\" Division, August Schmidhuber, was hanged as a war criminal in February 1947, in Belgrade. The commander of the 14th Regiment, \"Prinz Eugen\" Division, Michael Groß, was shot as a war criminal in December of the same year.)",
+      "source_date": "July 1944",
+      "location": "unknown (district of Andrijevica), Yugoslavia",
+      "original_caption": "\"SS mountain troopers and Albanian volunteers in the fight against Bolshevik gangs in the mountains of Bosnia and Albania. SS men on a homestead in the Albanian mountains. A woman denies that they have anything to do with the Bolshevik gangs. The soldiers must be extremely cautious, because the enemy fights using all sorts of tricks and treacheries.\"",
+      "changes": "Bez lokalnih izmena; slika sa bloga u objavljenoj veličini",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        800,
+        534
+      ],
+      "bytes": 294400,
+      "sha256": "b351677ed7468324c2f58fe146718c69ebd14298fe964d69d047eba0fb1fb2ab",
+      "classification": {
+        "uniform": "Jednobojna poljska uniforma Waffen-SS",
+        "organization_branch_rank_unit": "7. SS-Freiwilligen-Gebirgs-Division \"Prinz Eugen\"",
+        "depicted_period": "July 1944",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće vizuelna procena"
+      },
+      "visual_description": "Jednobojna poljska bluza M40/M43 tipa sa kragnim natpisom sa runom, orlom na desnim grudima i okruglom značkom na levom džepu, Einheitsfeldmütze, remen, uz njega drugi vojnik u kratkoj kapi; kombinovano sa pakovanjem i opremom za marš.",
+      "use_limitations": "Crno-bela fotografija ne dokazuje boju."
+    },
+    {
+      "id": "bandenkampf-bk0453",
+      "path": "images/bandenkampf/heer/1-brdska-divizija/bk0453.jpg",
+      "title": "0453 | Photo | 1. Gebirgs-Division",
+      "source_page": "https://bandenkampf.blogspot.com/2019/12/bk0453.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhGSxxSBWqDOLY_uo043EaMMDoF5l_QzgCEPpfVkHNYJ3lf9_TnciXbDiS4bHNcbsbapNiWvVV0IijyDKhpdbFF1a9h4cKzMN9wLOWnuq2DMS6WiTGEcT9H-JstjnZnRpYNlkJgzuwyuxg/s1600/BK0453.jpg",
+      "creator": "unknown",
+      "credit": "; tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "Operation \"Rübezahl\". A captured second lieutenant of the 1st Mountain Division kips huddled under a tree at the foot of Sinjajevina, with a broken spirit, and a broken nose. He came to Yugoslavia, probably not for the first time, with the task of pursuing the Partisans, and now he is forced to retreat with them before his own troops. (The elite 1st Mountain Division was sent four times to Yugoslavia during World War II: in April 1941, April 1943, November 1943 and August 1944.) Resting beside the prisoner is a group of refugees – women, children and the elderly, who left their homes in fear of the Germans and retreated into the woods along with the Partisans.",
+      "source_date": "August 1944",
+      "location": "Dragovića Polje (district of Kolašin), Yugoslavia",
+      "original_caption": "unknown",
+      "changes": "Bez lokalnih izmena; slika sa bloga u objavljenoj veličini",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        800,
+        589
+      ],
+      "bytes": 338671,
+      "sha256": "4aa111783692f402982ff8aa7bf0dea5604a74ad8b50e1289b3516d6387ea6d1",
+      "classification": {
+        "uniform": "Brdska uniforma — vojnički komplet",
+        "organization_branch_rank_unit": "1. Gebirgs-Division",
+        "depicted_period": "August 1944",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće prema natpisu"
+      },
+      "visual_description": "Brdska kapa Bergmütze sa edelvajsom sa strane, poljska bluza sa kragnom i naramenicom, hlače sa vunenim gamašnama i planinske cipele.",
+      "use_limitations": "Crno-bela fotografija ne dokazuje boju."
+    },
+    {
+      "id": "bandenkampf-bk0206",
+      "path": "images/bandenkampf/heer/1-brdska-divizija/bk0206.jpg",
+      "title": "0206 | Photo | 1. Gebirgs-Division",
+      "source_page": "https://bandenkampf.blogspot.com/2017/03/bk0206.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg09ClWHtQpSwLl_2tygoKGN0oI2thQXVODd9_6shoJpHBkvEtEXLobY8cNa3eCs2YZpeXDucLdnjJWeVprSruR_SjDD5yOpklWBObuU6cXWR8nDjTACKekN3c9M0FOZ6iEWg_GFdj4aiM/s1600/BK0206.jpg",
+      "creator": "Przibilla, 693rd Propaganda Company",
+      "credit": "Bundesarchiv, Bild 101I-204-1721-04; tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "Operation \"Ball Lightning\". Members of the 99th Regiment, 1st Mountain Division, crossing over their improvised, plank bridge on the piers of the demolished Mehmed Paša Sokolović Bridge in Višegrad (on the right in the distance, there is a huge German inscription \"Victoria\", victory). The famous bridge on the Drina river was destroyed by the Partisans, members of the IV Krajina Brigade (of the V Krajina Division), during their retreat before the advancing German troops. Two months earlier, in early October, Višegrad was captured by the Chetniks, after fierce fighting against the Germans and Croats; at the end of the same month, the city was captured by the Partisans, after fighting against the Chetniks. During the December fighting in this area, the Germans and Chetniks fought together against the Partisans, and the town of Višegrad itself was abandoned by the Partisans without a fight. (Note: At the same time, a couple of hundred kilometres away, in Belgrade, Yugoslav diplomat and writer Ivo Andrić was finishing \"The Bridge on the Drina\" – a novel inspired by this very bridge, for which he would be awarded the Nobel Prize in Literature after the war.)",
+      "source_date": "10 December 1943",
+      "location": "Višegrad, Yugoslavia",
+      "original_caption": "unknown",
+      "changes": "Bez lokalnih izmena; slika sa bloga u objavljenoj veličini",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        800,
+        550
+      ],
+      "bytes": 145876,
+      "sha256": "130b9ddbc09a507d17642d44f9a3dbd608f503b62fbb0f5fca1cdf907f1838bf",
+      "classification": {
+        "uniform": "Brdska uniforma — vojnički komplet",
+        "organization_branch_rank_unit": "1. Gebirgs-Division",
+        "depicted_period": "10 December 1943",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće prema natpisu"
+      },
+      "visual_description": "Brdske kape sa edelvajsom, poljske bluze sa kragnama i tablicama; mazge sa teretom na mostu iza njih.",
+      "use_limitations": "Crno-bela fotografija ne dokazuje boju."
+    },
+    {
+      "id": "bandenkampf-bk0256",
+      "path": "images/bandenkampf/heer/118-lovacka-divizija/bk0256.jpg",
+      "title": "0256 | Photo | 118. Jäger-Division",
+      "source_page": "https://bandenkampf.blogspot.com/2017/09/bk0256.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi4CNndybfTb1IXvuKjwGQZA4NQ2rH2KbEJ-PcmhNarMkMCBYJl8lDG-XKE9VIKOC1b1xZMDKWgzB7JKrcokFqaNlJEmu04tS4dmT7odioJqd3XTIQsNE56WuZP59bmpHOZImQGH07rb0o/s1600/BK0256.jpg",
+      "creator": "unknown",
+      "credit": "Nationaal Archief, 27021A 040; tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "Operation \"Axis\". Members of the II Battalion, 750th Regiment, 118th Jäger Division, watching the Stuka bombing of the Kotor fortress while waiting for their turn to attack. Resisting in Kotor was the Italian \"Emilia\" Division, which, in a desperate attempt to prevent the disarming of its units, even armed the civilian population to fight the Germans. With a combined aviation and light infantry attack, the Italian resistance was crushed and the city was captured.",
+      "source_date": "September 1943",
+      "location": "Kotor, Yugoslavia",
+      "original_caption": "\"From the weapon coordination. The confusing and fissured mountains of Dalmatia often present our mountain Jäger with extremely difficult tasks. The Air Force, therefore, supports them by attacking with its dive bombers at decisive moments. A dramatic moment captured by the camera. A few seconds ago, Stuka bombs smashed an enemy resistance nest in the mountainous terrain of the fort of Kotor. The mountain Jäger are in a state of alert so that they could strike immediately thereafter.\"",
+      "changes": "Bez lokalnih izmena; slika sa bloga u objavljenoj veličini",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        800,
+        593
+      ],
+      "bytes": 167637,
+      "sha256": "04dfefdc942a63061493cc93e26f7f981e23fd06111b3037ff1447b5cb5db246",
+      "classification": {
+        "uniform": "Letnji komplet Jäger jedinica",
+        "organization_branch_rank_unit": "118. Jäger-Division",
+        "depicted_period": "September 1943",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće vizuelna procena"
+      },
+      "visual_description": "Bočne kape, košulje kratkih rukava, kratke pantalone sa dugim čarapama i planinskim cipelama, puška i mitraljez; siluete.",
+      "use_limitations": "Crno-bela fotografija ne dokazuje boju."
+    },
+    {
+      "id": "bandenkampf-bk0135",
+      "path": "images/bandenkampf/waffen-ss/prinz-eugen/bk0135.jpg",
+      "title": "0135 | Photo | SS-Freiwilligen-Division \"Prinz Eugen\"",
+      "source_page": "https://bandenkampf.blogspot.com/2016/02/bk0135.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgTRSGnV2-pusrVhj1dPv0to8Cxb5MeN5Dd3xF4KAJtVGBvIQXAFWWIXTFdUMv61gev3rrJJFhDbNLWHjoS0_ASWw5dH5zkVYxTmP_Zot9plRZWs5RTNXppUZU3UkxKcZBs9O2muugrGrM/s1600/BK0135.jpg",
+      "creator": "Fink, SS War Correspondent Battalion",
+      "credit": "NIOD / Beeldbank WO2, 623; tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "Soldiers of the SS Division \"Prinz Eugen\" singing on a break during mountaineering training. According to the original photo caption, what they are singing is \"Edelweiss\" – a prewar love song, particularly popular among mountain troopers (since the same flower also served as the insignia of their troops).",
+      "source_date": "November 1942",
+      "location": "unknown, Yugoslavia",
+      "original_caption": "\"SS mountain troopers among the rocks. Everything went well. A German mountain song rings out. What else could it be other than... 'It Was an Edelweiss'.\"",
+      "changes": "Bez lokalnih izmena; slika sa bloga u objavljenoj veličini",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        800,
+        588
+      ],
+      "bytes": 279275,
+      "sha256": "212ade12482289d1b04c97009a10e76d1a8e341252e6762d6aae62ecbfabd7e6",
+      "classification": {
+        "uniform": "Maskirna navlaka preko jednobojne uniforme",
+        "organization_branch_rank_unit": "SS-Freiwilligen-Division \"Prinz Eugen\"",
+        "depicted_period": "November 1942",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće vizuelna procena"
+      },
+      "visual_description": "Maskirna bluza (smock) sa šarom mrlja, maskirne kape sa vizirom, uže prebačeno preko ramena, čekićani planinski đonovi vidljivi; desni vojnik ima Odal kragni natpis ispod maskirne bluze.",
+      "use_limitations": "Crno-bela fotografija ne dokazuje boju."
+    },
+    {
+      "id": "bandenkampf-bk0275",
+      "path": "images/bandenkampf/heer/1-brdska-divizija/bk0275.jpg",
+      "title": "0275 | Photo | 1. Gebirgs-Division",
+      "source_page": "https://bandenkampf.blogspot.com/2017/10/bk0275.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjJm-4ro-x5yPR9MKVpAQT1wPt4kXOftUnsBntA6c5xshRchmBHy2jdgZm9nCFe-0vLdlhLnZefpQVlvCw3IzbOiH4w7oT3yFfNwvn2lnnCUKY7O4-6UUbwIylFuyZufSGK3gS1ckLE7Hs/s1600/BK0275.jpg",
+      "creator": "Karl N. Kempter, 1st Mountain Division",
+      "credit": "Muzej Jugoslavije / Znaci, 15030; tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "Operation \"Black\". A radio station of the 1st Mountain Division, somewhere on Durmitor (the soldiers in the foreground are wearing mountain troops parkas, which had two faces: khaki, for dry and rainy weather, and white, for snow).",
+      "source_date": "June 1943",
+      "location": "unknown, Yugoslavia",
+      "original_caption": "unknown",
+      "changes": "Bez lokalnih izmena; slika sa bloga u objavljenoj veličini",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        564,
+        800
+      ],
+      "bytes": 175434,
+      "sha256": "8603a3edbbce974c94bb2b02142171e3326c54e4b95ff6eafd4fcaba4d6081b4",
+      "classification": {
+        "uniform": "Brdski i zimski spoljni slojevi",
+        "organization_branch_rank_unit": "1. Gebirgs-Division",
+        "depicted_period": "June 1943",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće prema natpisu"
+      },
+      "visual_description": "Dvostrana brdska parka sa kapuljačom, levi ima kapu Bergmütze; po tekstu jedna strana je kaki, druga bela.",
+      "use_limitations": "Crno-bela fotografija ne dokazuje boju."
+    },
+    {
+      "id": "bandenkampf-bk0404",
+      "path": "images/bandenkampf/waffen-ss/prinz-eugen/bk0404.jpg",
+      "title": "0404 | Photo | SS-Freiwilligen-Division \"Prinz Eugen\"",
+      "source_page": "https://bandenkampf.blogspot.com/2018/12/bk0404.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjDnxxpU4y5FF-Nza73Zp4hUgm5CajXjj45U0xdr2vdximqbO_P8CchJn43Nm8CGaYgjO8ykCXITcxu1ZNL72R1dWT4NK9yXAgS_I5EFxiH_3omT3xwlPE2L2aRhaWGjjhKOzCoqoke2ys/s1600/BK0404.jpg",
+      "creator": "Keintzel, SS War Correspondent Battalion",
+      "credit": "; tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "With ropes and ice axes in their backpacks, mountaineers of the SS Division \"Prinz Eugen\", led by their machine gunner, practice moving through snow in an idyllic fir forest, in the mountains of Serbia.",
+      "source_date": "December 1942",
+      "location": "unknown, Yugoslavia",
+      "original_caption": "\"SS mountain troopers in high mountains. Suddenly, heavy snowfalls covered the tall fir forests with a thick snow blanket.\"",
+      "changes": "Bez lokalnih izmena; slika sa bloga u objavljenoj veličini",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        800,
+        579
+      ],
+      "bytes": 185210,
+      "sha256": "aa734168c3e3c18edfd592aecaf7cf3e12e4578063bfb7c4d843c6a201d34d5f",
+      "classification": {
+        "uniform": "Zimska odeća sa maskirnim gornjim slojem",
+        "organization_branch_rank_unit": "SS-Freiwilligen-Division \"Prinz Eugen\"",
+        "depicted_period": "December 1942",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće vizuelna procena"
+      },
+      "visual_description": "Maskirna bluza i pantalone sa šarom mrlja, kapa sa vizirom, ranac, uže i cepin (opisano u tekstu); čizme ili planinske cipele, mitraljezac vodi.",
+      "use_limitations": "Crno-bela fotografija ne dokazuje boju."
+    },
+    {
+      "id": "bandenkampf-bk0321",
+      "path": "images/bandenkampf/heer/brandenburg/bk0321.jpg",
+      "title": "0321 | Photo | Division \"Brandenburg\"",
+      "source_page": "https://bandenkampf.blogspot.com/2018/02/bk0321.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiK4pTqsklFYohVfgQdNeq_chUsb2XII3_6dgM0geN-sBuPxb9F1ORlDBBgU9LP2uIH4pE6dew6POsLor6otn6o0stWKSREEMCQoZZIa8O4AS35DU-olJoXMmm5VvVsqdMuE_xNp2ZmxSU/s1600/BK0321.jpg",
+      "creator": "Grah, 693rd Propaganda Company",
+      "credit": "\"Die Wehrmacht\" 4/8 (p. 23); tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "Operations \"Forest Noise\" and \"Jajce\". German commandos, members of Unit Böckl, \"Brandenburg\" Division (among whom there is an Asian volunteer), examine captured weapons in Jajce, mocking the outdated enemy rifles, after an unsuccessful attempt to destroy the Partisan Supreme Headquarters. During Operation \"Jajce\", the special unit of Lieutenant Fritz Böckl (a corrupt alcoholic, debauchee and sadist) was subordinated to the 92nd Grenadier Regiment, which also consisted of commandos, the so-called \"Brandenburgers\". Apart from failing to fulfill their primary task, these \"special\" troops also caused serious political damage, during their advance (from Banja Luka) to Jajce, with their reckless behaviour towards civilians; a quote from a report by the Croatian authorities to the German mission in Zagreb: \"The behaviour of the troops [of Motorised Regiment] 92 towards the population during their advance to Jajce politically very unwise. Looting, taking food and animal slaughter in unbelievable proportions. This happened due to the troops not being sufficiently instructed on how to properly treat the population. Our cooperation with the Serbs and Chetniks seriously disrupted. There is a deep indignation against our troops among the population...\" (Note: Both units also took part in the next, also unsuccessful, attempt to destroy the Partisan Supreme Headquarters – Operation \"Knight's Move\"; the corrupt Böckl was in the meantime dismissed, and his former unit was named after the new commander, Major Benesch.)",
+      "source_date": "9 January 1944",
+      "location": "Jajce, Yugoslavia",
+      "original_caption": "unknown",
+      "changes": "Bez lokalnih izmena; slika sa bloga u objavljenoj veličini",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        800,
+        575
+      ],
+      "bytes": 342059,
+      "sha256": "2e7f559c0f7bb460a2a58153ef3c5a4e837420ad181dcca57d45100a5ae021f3",
+      "classification": {
+        "uniform": "Jednobojna zimska jakna sa kapuljačom",
+        "organization_branch_rank_unit": "Division \"Brandenburg\"",
+        "depicted_period": "9 January 1944",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće vizuelna procena"
+      },
+      "visual_description": "Bočna kapa, debela vunena jakna sa kapuljačom i kragnom, rukavice; levo kolega u maskirnoj bluzi i bočnoj kapi, automat MP 40.",
+      "use_limitations": "Crno-bela fotografija ne dokazuje boju."
+    },
+    {
+      "id": "bandenkampf-bk0198",
+      "path": "images/bandenkampf/waffen-ss/prinz-eugen/bk0198.jpg",
+      "title": "0198 | Photo | SS-Freiwilligen-Division \"Prinz Eugen\"",
+      "source_page": "https://bandenkampf.blogspot.com/2016/11/bk0198.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiVoltG3qUF7YkgZxQTxzSYb14GpV1pV2y6M7nRQlXwbL6JRa_Vasj5EpoxLUxg_sCS0nbW2-Q3jAulCECGohMMtBZ1Oaw8eLSo8Q0YQrehAY0M4j_zDDmlxpqJUogt3jvCtK5x_t7meb8/s1600/BK0198.jpg",
+      "creator": "Kuch, SS Volunteer Division \"Prinz Eugen\"",
+      "credit": "United States Holocaust Memorial Museum, 69859; tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "Operation \"White\". On the morning of 3 March 1943, the entire SS Division \"Prinz Eugen\" headed towards Bosansko Grahovo, which was resiliently, yet hopelessly, defended by the newly-formed Partisan X Krajina Brigade (of the X Krajina Division). The Germans attacked with artillery, tanks and mortars, while many of the Partisans had only rifles – with about fifteen bullets at their disposal, which had to be used wisely. The city was captured on the same day by the division's 2nd regiment, led by SS-Obersturmbannführer Schmidhuber (however, already at the end of the same month, after the departure of the German troops, the Partisans returned to Grahovo). Pictured, an endless column of the \"Prinz Eugen\" Division advances towards Bosansko Grahovo; seen in the background is one of the staff cars (BMW 321), with the divisional insignia on its left fender (an Odal rune in a circle) and the insignia of motorised mountain division headquarters on the right one (a division headquarters flag, mountain and wheels).",
+      "source_date": "3 March 1943",
+      "location": "unknown (district of Bosansko Grahovo), Yugoslavia",
+      "original_caption": "unknown",
+      "changes": "Bez lokalnih izmena; slika sa bloga u objavljenoj veličini",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        800,
+        579
+      ],
+      "bytes": 221315,
+      "sha256": "3ad81052fac9ec7f6327f46d0630a03db799d6ded93a4938760ef3f70d1af33a",
+      "classification": {
+        "uniform": "Bela zimska navlaka",
+        "organization_branch_rank_unit": "SS-Freiwilligen-Division \"Prinz Eugen\"",
+        "depicted_period": "3 March 1943",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće vizuelna procena"
+      },
+      "visual_description": "Dugačke bele navlake preko uniforme do kolena, kape sa vizirom, ranac sa remenjem; marširaju po snegu iza službenog automobila BMW 321 sa SS tablicom.",
+      "use_limitations": "Crno-bela fotografija ne dokazuje boju."
+    },
+    {
+      "id": "bandenkampf-bk0156",
+      "path": "images/bandenkampf/heer/1-brdska-divizija/bk0156.jpg",
+      "title": "0156 | Photo | 1. Gebirgs-Division",
+      "source_page": "https://bandenkampf.blogspot.com/2016/04/bk0156.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg-PGCQnMtHkSC5ht-2NxRS8NUjZrz_Hg27u76Zn3APDYToI-GgZULZUexe5EQZHA0wDeelOK10mYcTOxrbGTyGJVvtwJjMzMNZ55bNX_7iwCpzTfTI_J5PQT1mAMY1FXtWH-OkUDnr374/s1600/BK0156.jpg",
+      "creator": "Günter Thiede, Army War Correspondent Platoon F",
+      "credit": "Bundesarchiv, Bild 183-J16445; tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "Operation \"Ball Lightning\". An anti-tank gun (75 mm Pak 40) of the 1st Mountain Division during street fighting against units of the I Šumadija Brigade (II Proletarian Division) in Prijepolje, on the first day of the operation.",
+      "source_date": "4 December 1943",
+      "location": "Prijepolje, Yugoslavia",
+      "original_caption": "\"From the anti-bandit war in Bosnia. In the middle of a street in a bandit-occupied place, a German heavy anti-tank gun has been mounted, and now successfully fights the pockets of resistance still held by the bandits.\"",
+      "changes": "Bez lokalnih izmena; slika sa bloga u objavljenoj veličini",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        800,
+        537
+      ],
+      "bytes": 254070,
+      "sha256": "a8e33748dd476b419922c9c61a712b2434931da29778bff1dfb154740c812008",
+      "classification": {
+        "uniform": "Bela zimska navlaka",
+        "organization_branch_rank_unit": "1. Gebirgs-Division",
+        "depicted_period": "4 December 1943",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće vizuelna procena"
+      },
+      "visual_description": "Beli zimski kombinezon (jakna i pantalone), kapa sa ušnjacima, automat MP 40 na ramenu, opasač.",
+      "use_limitations": "Crno-bela fotografija ne dokazuje boju."
+    },
+    {
+      "id": "bandenkampf-bk0244",
+      "path": "images/bandenkampf/waffen-ss/padobranski-bataljon-500/bk0244.jpg",
+      "title": "0244 | Photo | SS-Fallschirmjäger-Bataillon 500",
+      "source_page": "https://bandenkampf.blogspot.com/2017/08/bk0244.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi_wSWlTQDiMudNmwhroVKe7ELyt9lZEeTwRE1HrMevpG5lGtRuTeTjos55f4lx5VQPMWhgRq0a9lX-hAgQStRCdb2NxGC3Moq25aZC5G02xNwgekkb8RFoVrg8Ro8nzoEUiXn3kEoXkI8/s1600/BK0244.jpg",
+      "creator": "Adolf Kunzmann, SS Regiment \"Kurt Eggers\"",
+      "credit": "DPA / Alamy, FX97R9; tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "Operation \"Knight's Move\". Members of the Group Red, 500th SS Parachute Battalion, fly from Petrovgrad to Drvar in an \"Aunt Ju\" (Junkers Ju 52) of the II Group, 4th Transport Wing. Most of the soldiers do not even try to hide their worries about the upcoming jump into the \"bandits' nest\".",
+      "source_date": "25 May 1944",
+      "location": "unknown, Yugoslavia",
+      "original_caption": "\"SS paratroopers jump into the centre of Tito's bandit troops. As the Armed Forces High Command announced on 6 June 1944, troops of the Army and Waffen-SS under the command of Colonel General Rendulić in Croatia, supported by strong fighter pilot and ground attack units, raided the centre of Tito's bandit troops and smashed it after days of heavy fighting. The operation began in the dark. After hours of flying, the SS paratroopers' nerves are strained to the utmost, and they prepare themselves mentally for the jump.\"",
+      "changes": "Bez lokalnih izmena; slika sa bloga u objavljenoj veličini",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        800,
+        558
+      ],
+      "bytes": 140226,
+      "sha256": "499950d45fd94a03fe20afff5e9369850be43d1505511979bbdd3e78bc97f52d",
+      "classification": {
+        "uniform": "Padobranska borbena oprema",
+        "organization_branch_rank_unit": "SS-Fallschirmjäger-Bataillon 500",
+        "depicted_period": "25 May 1944",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće vizuelna procena"
+      },
+      "visual_description": "Padobranski šljem, kamuflažna padobranska bluza, padobranski pojas, automatska puška.",
+      "use_limitations": "Crno-bela fotografija ne dokazuje boju."
+    },
+    {
+      "id": "bandenkampf-bk0259",
+      "path": "images/bandenkampf/waffen-ss/padobranski-bataljon-500/bk0259.jpg",
+      "title": "0259 | Photo | SS-Fallschirmjäger-Bataillon 500",
+      "source_page": "https://bandenkampf.blogspot.com/2017/09/bk0259.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgfZovPBbORuZtkQ09cAiVIp6xehAKCuQpccgT3RgmuCKAZm7MfXYrwQSEMEiIR7bNkKFdHJFTe8_Gnn3dLZjTjy2GjwadzWLDbTeMCyqhjTjFzsPbkxbLvgS-wEUQ2q5gB_DFxmsqVCPQ/s1600/BK0259.jpg",
+      "creator": "Walter Henisch, 693rd Propaganda Company",
+      "credit": "Wehrmacht Awards Forum / Prosper Keating; tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "Operation \"Knight's Move\". Members of the 500th SS Parachute Battalion posing, with a small Partisan flag, in (and on) one of several Allied jeeps captured after the raid on Drvar.",
+      "source_date": "May 1944",
+      "location": "Drvar (district of Bosanski Petrovac), Yugoslavia",
+      "original_caption": "\"The jump into the bandits' nest. A captured bandit car, which is used by our paratroopers for 'shock troop rides'.\"",
+      "changes": "Bez lokalnih izmena; slika sa bloga u objavljenoj veličini",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        800,
+        579
+      ],
+      "bytes": 160672,
+      "sha256": "f20601d05453b1c2e48283551da3677b636a4be5e74e61908ef2d16a84708b74",
+      "classification": {
+        "uniform": "Padobranska borbena oprema",
+        "organization_branch_rank_unit": "SS-Fallschirmjäger-Bataillon 500",
+        "depicted_period": "May 1944",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće vizuelna procena"
+      },
+      "visual_description": "Padobranski šljem, tamna padobranska bluza, pantalone, čizme, automat MP 40.",
+      "use_limitations": "Crno-bela fotografija ne dokazuje boju."
+    },
+    {
+      "id": "bandenkampf-bk0370",
+      "path": "images/bandenkampf/waffen-ss/handschar/bk0370.jpg",
+      "title": "0370 | Photo | 13. SS-Freiwilligen b. h. Gebirgs-Division (Kroatien)",
+      "source_page": "https://bandenkampf.blogspot.com/2018/10/bk0370.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiy-AWN2Uer1FU42c1kUfOaUMSZD6IjiJOvMfAnFPgDK8bqBVc3xymXQCFs3kvDZ2PXJLMQZJGNr28L0dLNS4fHjMlrn0sZV-6NbKhJt1nhfJAJetSf6mZuiywMJ2mPLWumys_ethVm8MM/s1600/BK0370.jpg",
+      "creator": "Eugen Nonnenmacher, SS Regiment \"Kurt Eggers\"",
+      "credit": "NIOD / Beeldbank WO2, 3616; tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "Operation \"Sava\". After a hard, seven-month training in France and Germany, a bloody mutiny, political-religious brainwashing, march through Syrmia and cleansing of the Bosut Forest – the stirred-up, impatient and armed-to-the-teeth Bosnian SS volunteers finally return home, ready to fight. Upon arriving in Brčko, the new headquarters of the 13th SS Division, the volunteers take over the watch at the Sava Bridge, at the town entrance. (Note: instead of the usual hand grenades, some of the soldiers stuck trench knives in their belts.)",
+      "source_date": "March 1944",
+      "location": "Brčko, Yugoslavia",
+      "original_caption": "\"They are coming back, ready to fight! Immediately upon arriving, a detachment takes over the watch in front of an important bridge at the town entrance.\"",
+      "changes": "Bez lokalnih izmena; slika sa bloga u objavljenoj veličini",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        800,
+        592
+      ],
+      "bytes": 162542,
+      "sha256": "9995f56427f9af8904655ce1952d457c96f8d208b658629f7ec0c1f976e98358",
+      "classification": {
+        "uniform": "Waffen-SS uniforma sa fesom — Handschar",
+        "organization_branch_rank_unit": "13. SS-Freiwilligen b. h. Gebirgs-Division (Kroatien)",
+        "depicted_period": "March 1944",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće prema natpisu"
+      },
+      "visual_description": "Fes sa orlom, kamuflažna bluza, redenici sa mitraljeskom municijom, mitraljez, bomba i nož za opasačem.",
+      "use_limitations": "Crno-bela fotografija ne dokazuje boju."
+    },
+    {
+      "id": "bandenkampf-bk0112",
+      "path": "images/bandenkampf/waffen-ss/handschar/bk0112.jpg",
+      "title": "0112 | Photo | 13. SS-Freiwilligen b. h. Gebirgs-Division (Kroatien)",
+      "source_page": "https://bandenkampf.blogspot.com/2015/12/bk0112.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiTBh6p4rioSf2nOD_iV1CJlyVDSwVBoLLj__z5kCuvd-b1AkLIGyZXmUhkNciZcPwFamZzCw5jh63lXJ7b-37P7gFW9yxY3Zu-gSy6ndBeSGloM2svX828t_r_NgsOIG-4O9GBmDweMos/s1600/BK0112.jpg",
+      "creator": "Eugen Nonnenmacher, SS Regiment \"Kurt Eggers\"",
+      "credit": "Bundesarchiv, Bild 146-1973-116-11; tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "Five brothers, artillerymen of the 13th SS Mountain Division, posing for the SS war correspondent Nonnenmacher and his new photo report, entitled \"Five brothers and one howitzer\". According to the original photo caption, the boys, who manned a gun together, volunteered to protect their homeland, and they were known in the entire division. Pictured in the foreground are the youngest two: Ibro (loader) and Jašar (ammo handler), nicknamed \"the kid\". (Today, this is one of the best known images of the 13th SS Division, but the story of five volunteer brothers has been forgotten over time.)",
+      "source_date": "spring 1944",
+      "location": "unknown, Yugoslavia",
+      "original_caption": "\"Five brothers and one howitzer. The five brothers are known in the entire SS Volunteer B. H. Mountain Division. The five brothers came voluntarily to protect their homeland with weapons. They man a gun with joy.\"",
+      "changes": "Bez lokalnih izmena; slika sa bloga u objavljenoj veličini",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        800,
+        544
+      ],
+      "bytes": 122089,
+      "sha256": "f45563afda23c4aeb1976c45e75e31b1c31a974658f8282d35fc11b764e63eeb",
+      "classification": {
+        "uniform": "Waffen-SS uniforma sa fesom — Handschar",
+        "organization_branch_rank_unit": "13. SS-Freiwilligen b. h. Gebirgs-Division (Kroatien)",
+        "depicted_period": "spring 1944",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće vizuelna procena"
+      },
+      "visual_description": "Fes sa orlom i Totenkopfom, kamuflažna bluza, vidljive kragne sa SS oznakama.",
+      "use_limitations": "Crno-bela fotografija ne dokazuje boju."
+    },
+    {
+      "id": "bandenkampf-bk0178",
+      "path": "images/bandenkampf/waffen-ss/handschar/bk0178.jpg",
+      "title": "0178 | Photo | 13. SS-Freiwilligen b. h. Gebirgs-Division (Kroatien)",
+      "source_page": "https://bandenkampf.blogspot.com/2016/07/bk0178.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjFbnC8EWkK7riiRd6Hvy-ZheuLw59MSAR3UF3eReZzqLn32wphFqhEpyvqcuZCkM_WYv1MPaorULN1BA5rmDul8CTSWKcI3aFzUCIHYo_yP4p-EpdQ2zC0Zb9d7CiHgVuZVfqBR_pgenM/s1600/BK0178.jpg",
+      "creator": "unknown",
+      "credit": "Robin Lumsden, \"A Collector's Guide to the Waffen-SS\" (p. 136); tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "The famous German amphibious vehicle – Schwimmwagen (literally: swimming car) – in the service of the 13th SS Mountain Division. Standing in the car is the division commander, SS-Brigadeführer Karl-Gustav Sauberzweig, and the driver is SS-Unterscharführer Stefan Schaffhauser; on the right, approaching the vehicle is SS-Sturmbannführer Hans Hanke, commander of the II Battalion, 28th Regiment; standing in the background is SS-Sturmbannführer Erich Braun, the division chief of staff (Ia).",
+      "source_date": "spring 1944",
+      "location": "unknown, Yugoslavia",
+      "original_caption": "unknown",
+      "changes": "Bez lokalnih izmena; slika sa bloga u objavljenoj veličini",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        800,
+        586
+      ],
+      "bytes": 221755,
+      "sha256": "dd9584a86984171f1c6f8f05a4b8c56cba4f4570dc5658b36e74db71ff15bcab",
+      "classification": {
+        "uniform": "Waffen-SS uniforma sa fesom — Handschar",
+        "organization_branch_rank_unit": "13. SS-Freiwilligen b. h. Gebirgs-Division (Kroatien)",
+        "depicted_period": "spring 1944",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće vizuelna procena"
+      },
+      "visual_description": "Tamna jednobojna bluza sa SS znakom na kragni, hrvatski grb na rukavu, fes; desno oficir u sličnoj bluzi sa orlom na rukavu, jahaće pantalone i čizme.",
+      "use_limitations": "Crno-bela fotografija ne dokazuje boju."
+    },
+    {
+      "id": "bandenkampf-bk0055",
+      "path": "images/bandenkampf/heer/369-divizija/bk0055.jpg",
+      "title": "0055 | Photo | 369. (kroatische) Infanterie-Division",
+      "source_page": "https://bandenkampf.blogspot.com/2015/09/bk0055.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhyyMg_-w_0uqTOUgj0JQtH3xuLIv9DnX3xeGLc6VqSNDHfzq5oHl51huYASY0Biu0kgsCocV-Nwe1B2t1R5Ab3WoLWr5nwmV3LwutVHEv75jk-j7KXB4NAE-3VAyBBd2l5bc7iPo7gE3U/s1600/BK0055.jpg",
+      "creator": "unknown",
+      "credit": "Franz Schraml, \"Kriegsschauplatz Kroatien\" (p. 48/49); tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "The Poglavnik presents the 369th Grenadier Regiment with a flag. Colonel Kurt Fischer, commander of the 369th Regiment, 369th (Croatian) Infantry Division, posing with the new regimental flag on a field in front of the barracks in Mostar. The Poglavnik presented the regiment with the flag in memory of the Croatian Legion (369th Reinforced Croatian Infantry Regiment), which fought on the Eastern Front (as part of the German 100th Jäger Division) and was destroyed at Stalingrad. (It was this unit from which the 369th Division and its first regiment inherited their number.) On the obverse of the flag, there is the inscription \"By the grace of God and a stroke of luck\" (an old Serbian and Croatian motto, which the Croats incorrectly attributed to their Ban Jelačić) with the Croatian coat of arms and the regimental number over the Croatian tricolour, and on the (white) reverse, there is the inscription \"For the Poglavnik and the homeland\" with the monogram \"AP\" (Ante Pavelić).",
+      "source_date": "18 April 1944",
+      "location": "Mostar, Yugoslavia",
+      "original_caption": "unknown",
+      "changes": "Bez lokalnih izmena; slika sa bloga u objavljenoj veličini",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        591,
+        800
+      ],
+      "bytes": 153309,
+      "sha256": "fc4a390c1a376401307be566d0419212554b2d381bb8acba78e47d2cae888120",
+      "classification": {
+        "uniform": "Poljska uniforma hrvatskih legionarskih divizija",
+        "organization_branch_rank_unit": "369. (kroatische) Infanterie-Division",
+        "depicted_period": "18 April 1944",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće prema natpisu"
+      },
+      "visual_description": "Čelična kaciga M35, vunena bluza sa orlom iznad desnog džepa, kragna sa nemačkim tablicama, kockasti hrvatski štit na rukavu, opasač sa kopčom.",
+      "use_limitations": "Crno-bela fotografija ne dokazuje boju."
+    },
+    {
+      "id": "bandenkampf-bk0265",
+      "path": "images/bandenkampf/heer/369-divizija/bk0265.jpg",
+      "title": "0265 | Photo | 369. (kroatische) Infanterie-Division",
+      "source_page": "https://bandenkampf.blogspot.com/2017/09/bk0265.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhTrEzZ-vXv2knMNUwfui8bjQ-307nWc23qLHdyT10PGkljew_oyD6wWSDxNB8IMCuMNtwk5dQb3rHgbDFFP2VfJ0OpzmfTAIoU2PysTeNiRZiwYbLZZv74ciW1ynY0azR6YYbgECBgRNg/s1600/BK0265.jpg",
+      "creator": "unknown",
+      "credit": "Süddeutsche Zeitung Photo, 00081396 / Alamy, CPJ0PK; tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "Operation \"Black\". A member of a machine gun crew of the \"Devil's Division\" peeping out from his nest, near Goražde. Clearly visible on his right sleeve is a checkerboard with the inscription \"Croatia\" (Hrvatska).",
+      "source_date": "May 1943",
+      "location": "Goražde (district of Čajniče), Yugoslavia",
+      "original_caption": "unknown",
+      "changes": "Bez lokalnih izmena; slika sa bloga u objavljenoj veličini",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        578,
+        800
+      ],
+      "bytes": 159947,
+      "sha256": "a5904072b595cce020d51667acc8369d73471f398e6db68c4be5d0d0a4c0f149",
+      "classification": {
+        "uniform": "Poljska uniforma hrvatskih legionarskih divizija",
+        "organization_branch_rank_unit": "369. (kroatische) Infanterie-Division",
+        "depicted_period": "May 1943",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće prema natpisu"
+      },
+      "visual_description": "Kaciga M42, poljska bluza sa naramenicom i kockastim štitom sa natpisom Hrvatska na rukavu (po tekstu na desnom), karabin Kar 98k u rukama.",
+      "use_limitations": "Crno-bela fotografija ne dokazuje boju."
+    },
+    {
+      "id": "bandenkampf-bk0434",
+      "path": "images/bandenkampf/heer/369-divizija/bk0434.jpg",
+      "title": "0434 | Photo | 369. (kroatische) Infanterie-Division",
+      "source_page": "https://bandenkampf.blogspot.com/2019/04/bk0434.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhs7Iwe-eowpnew4WezdWGeMM26BZV1atgXG5msg4FCtsegvZS47FSa0XTzHEg73jCiX8MHEsnwi2cPzm4OvYjPDVPiAGmLVHp85rGUOm6SwgACFhtOvoUwsF0-1SidHgzQQlBAcIXa4o0/s1600/BK0434.jpg",
+      "creator": "unknown",
+      "credit": "; tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "Operation \"Black\". Members of the \"Devil's Division\" observing the surroundings from their machine gun nest, in the vicinity of Goražde. The young Croatian legionnaires are armed with a German MG 34 machine gun, known in Yugoslavia as the \"Spotty\" (Šarac).",
+      "source_date": "May 1943",
+      "location": "Goražde (district of Čajniče), Yugoslavia",
+      "original_caption": "unknown",
+      "changes": "Bez lokalnih izmena; slika sa bloga u objavljenoj veličini",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        800,
+        556
+      ],
+      "bytes": 199103,
+      "sha256": "7bb7218688cdcf0f49b0f67635f7cc339a82e831bf0235716596f8046bdabf5c",
+      "classification": {
+        "uniform": "Poljska uniforma hrvatskih legionarskih divizija",
+        "organization_branch_rank_unit": "369. (kroatische) Infanterie-Division",
+        "depicted_period": "May 1943",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće prema natpisu"
+      },
+      "visual_description": "Kacige M42/M35, poljske bluze sa naramenicama, na rukavu levog vojnika kockasti štit; mitraljez MG 34 sa trakom.",
+      "use_limitations": "Crno-bela fotografija ne dokazuje boju."
+    },
+    {
+      "id": "bandenkampf-bk0201",
+      "path": "images/bandenkampf/heer/92-grenadirski-puk/bk0201.jpg",
+      "title": "0201 | Photo | Grenadier-Regiment 92 (mot.)",
+      "source_page": "https://bandenkampf.blogspot.com/2016/12/bk0201.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgEpGkz71rWBH7dEu_nHxRz59pJKf9x_6aEYE9Uo_6RpzCk3557HTa65YhtOoIe3dXG46FgxdxeDrydwNVzYalZX83T7DU15xEEK9Z1CnYGgRLg6c-uH-E8g_MaBYriXDVpdSi48QWsW48/s1600/BK0201.jpg",
+      "creator": "Westermann, SS Regiment \"Kurt Eggers\"",
+      "credit": "Narodowe Archiwum Cyfrowe, 2-531; tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "At a Bosnian bazaar, three German soldiers, members of the 92nd Grenadier Regiment, search for Christmas presents for their girlfriends. They are dressed in tropical uniforms, and, on their right sleeves, they are wearing the insignia of their former unit, the German-Arabian Legion (287th Special Unit); shining on their lapels are the Death's Heads, badges of armoured troops. The photograph belongs to a report which follows the three soldiers up and down the bazaar, in search of presents. One of them chose a tea set and sent it to his beloved one by train. He bought it from a Muslim, described in the report as a Turkish seller who wears his fez inside the store too (i.e. he is indecent, according to European etiquette) and praises his merchandise with many words and gestures, before allowing the customer a detailed review of the item (simplified: a dodgy character). The report ends with an image of a girl reading soldier's letter, next to an opened present. (Note: Most of the wartime Christmas photographs were actually taken several weeks before the holiday itself, so that there would be enough time for the inevitable censorship before publication.)",
+      "source_date": "November 1943",
+      "location": "unknown, Yugoslavia",
+      "original_caption": "\"Christmas joy – from a Balkan bazaar. [...]\"",
+      "changes": "Bez lokalnih izmena; slika sa bloga u objavljenoj veličini",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        573,
+        800
+      ],
+      "bytes": 244482,
+      "sha256": "cc81b26675c822fae09054c5c0235558f434b73008dad8798155baaad934f38e",
+      "classification": {
+        "uniform": "Tropska uniforma 92. grenadirskog puka",
+        "organization_branch_rank_unit": "Grenadier-Regiment 92 (mot.)",
+        "depicted_period": "November 1943",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće prema natpisu"
+      },
+      "visual_description": "Tropska bluza sa zakrpljenim džepovima i naramenicama, bočna kapa, pantalone i cipele; na desnom rukavu oznaka bivše legije, na reverima mrtvačke glave oklopnika (po tekstu).",
+      "use_limitations": "Crno-bela fotografija ne dokazuje boju."
+    },
+    {
+      "id": "bandenkampf-bk0015",
+      "path": "images/bandenkampf/heer/92-grenadirski-puk/bk0015.jpg",
+      "title": "0015 | Photo | Grenadier-Regiment 92 (mot.)",
+      "source_page": "https://bandenkampf.blogspot.com/2015/08/bk0015.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj1lQY91YvY0-3Wr83TNCiBNaZ7VNn4aI4jGxyrAcihubYt_y4vLOYv5OscbYkmdjB0Ocs0xa8zfzUTiNOy_sDaLKm3Ub_hDicsMHvGtdKbTE12_H4LjNkVWHOtvFZqtOgeyhgCKbWXZwY/s1600/BK0015.jpg",
+      "creator": "unknown",
+      "credit": "Otto Kumm, \"7. SS-Gebirgs-Division 'Prinz Eugen' im Bild\" (p. 145); tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "Operations \"Axis\" and \"Gaiseric\". Officers of the 92nd Grenadier Regiment and SS Division \"Prinz Eugen\" study map on the Imotski–Split road (holding the map is the regimental commander, Colonel Werner von Hillebrandt). On their right sleeves, the grenadiers wear the insignia of the German-Arabian Legion (287th Special Unit), in which they previously served.",
+      "source_date": "September 1943",
+      "location": "unknown, Yugoslavia",
+      "original_caption": "unknown",
+      "changes": "Bez lokalnih izmena; slika sa bloga u objavljenoj veličini",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        800,
+        553
+      ],
+      "bytes": 262426,
+      "sha256": "34e5d21387973d02b768dfea9ebcd01d926c3490002d4807f613581a7599b3b8",
+      "classification": {
+        "uniform": "Tropska uniforma 92. grenadirskog puka",
+        "organization_branch_rank_unit": "Grenadier-Regiment 92 (mot.)",
+        "depicted_period": "September 1943",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće prema natpisu"
+      },
+      "visual_description": "Meke tropske kape sa vizirom, košulje/bluze otvorenog okovratnika sa naramenicama; levo na rukavu okrugla oznaka legije, desno maskirna bluza sa šarom u mrljama; dvogled i karta.",
+      "use_limitations": "Crno-bela fotografija ne dokazuje boju."
+    },
+    {
+      "id": "bandenkampf-bk0088",
+      "path": "images/bandenkampf/oznake/bk0088.jpg",
+      "title": "0088 | Insignia | 7. SS-Freiwilligen-Gebirgs-Division \"Prinz Eugen\"",
+      "source_page": "https://bandenkampf.blogspot.com/2015/11/bk0088.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhz9l8oJwNA1WzulwteeUixISlUpo7E0KHUms45QOMW9dIVpS0RHblw5_oTobMfHx3csTEPsu3YAyL6BrA7gWMs2-aLZXOR8Vko5GD87b-Zw2lW91vVVetjDJ4FXUAsbG_4dc4yEcbokBo/s1600/BK0088.jpg",
+      "creator": "nepoznat",
+      "credit": "Wehrmacht Awards Forum / chahler; tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "Collar insignia of the 7th SS Mountain Division \"Prinz Eugen\". Motif: Odal rune.",
+      "source_date": "",
+      "location": "",
+      "original_caption": "",
+      "changes": "Bez lokalnih izmena; slika sa bloga u objavljenoj veličini",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        800,
+        600
+      ],
+      "bytes": 111673,
+      "sha256": "6c96ffaa9ad5846e267fa62b85b8f52d239e6cc7ae7b9effd66b56e178feb200",
+      "classification": {
+        "uniform": "Oznake jedinica: Odal runa — 7. SS „Prinz Eugen”",
+        "organization_branch_rank_unit": "7. SS-Freiwilligen-Gebirgs-Division \"Prinz Eugen\"",
+        "depicted_period": "",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće prema natpisu"
+      },
+      "visual_description": "",
+      "use_limitations": "Predmet iz zbirke; ne dokazuje mesto nošenja."
+    },
+    {
+      "id": "bandenkampf-bk0087",
+      "path": "images/bandenkampf/oznake/bk0087.jpg",
+      "title": "0087 | Insignia | Waffen-SS",
+      "source_page": "https://bandenkampf.blogspot.com/2015/11/bk0087.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgmJSbsSQLnzj69kd-NOGK5SmAqt3Q-FuCOxNw-y_gJlh-f21_FPl1016VACvcTBKpiCvZlZvUDyCcZXrm5RZg0xoXvkaWhkEw5ibc4M81lJuuX9RSKN38az4LmekZVNVoh_A4kXal-kFc/s1600/BK0087.jpg",
+      "creator": "nepoznat",
+      "credit": "United States Holocaust Memorial Museum, 2003.112.16; tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "Collar insignia of the Waffen-SS. Motif: two Sig runes.",
+      "source_date": "",
+      "location": "",
+      "original_caption": "",
+      "changes": "Bez lokalnih izmena; slika sa bloga u objavljenoj veličini",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        800,
+        600
+      ],
+      "bytes": 113526,
+      "sha256": "b18f2f7f178f90f49a74f94f34bb0e9c01ecd8dfeeddd1849cc88baed81418dc",
+      "classification": {
+        "uniform": "Oznake jedinica: SS rune — Waffen-SS",
+        "organization_branch_rank_unit": "Waffen-SS",
+        "depicted_period": "",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće prema natpisu"
+      },
+      "visual_description": "Crni romboidni patch sa dve srebrno-sive SS-rune (munje) jedna pored druge.",
+      "use_limitations": "Predmet iz zbirke; ne dokazuje mesto nošenja."
+    },
+    {
+      "id": "bandenkampf-bk0089",
+      "path": "images/bandenkampf/oznake/bk0089.jpg",
+      "title": "0089 | Insignia | 13. Waffen-Gebirgs-Division der SS \"Handschar\" (kroatische Nr. 1)",
+      "source_page": "https://bandenkampf.blogspot.com/2015/11/bk0089.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgr4vpJYSBoMmpD9ynDIGwoWLO1HPAlLtcDq_rgU8NrZzz-iFLf1FA3VmIFI4_6kzhhiWv3fEA-r0gRR659x67hyphenhyphenAJrkugiFffdgPguES4We2I6mKpMzuRD5w2HzpM-rdUulkRir1SobKQ/s1600/BK0089.jpg",
+      "creator": "nepoznat",
+      "credit": "United States Holocaust Memorial Museum, 1990.152.1; tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "Collar insignia of the 13th SS Mountain Division \"Handschar\". Motif: a hand swinging a khanjar followed by the swastika.",
+      "source_date": "",
+      "location": "",
+      "original_caption": "",
+      "changes": "Bez lokalnih izmena; slika sa bloga u objavljenoj veličini",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        800,
+        600
+      ],
+      "bytes": 114567,
+      "sha256": "be66af4d5266f50565b788320fca1fba63307c6b38c9ed80bb343baf19ea33e9",
+      "classification": {
+        "uniform": "Oznake jedinica: Handžar i šahovnica — 13. SS „Handschar”",
+        "organization_branch_rank_unit": "13. Waffen-Gebirgs-Division der SS \"Handschar\" (kroatische Nr. 1)",
+        "depicted_period": "",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće prema natpisu"
+      },
+      "visual_description": "Crni romboidni patch sa srebrno-sivim zakrivljenim handžarom, šaka u drški, kukasti krst ispod sečiva.",
+      "use_limitations": "Predmet iz zbirke; ne dokazuje mesto nošenja."
+    },
+    {
+      "id": "bandenkampf-bk0099",
+      "path": "images/bandenkampf/oznake/bk0099.jpg",
+      "title": "0099 | Insignia | 13. Waffen-Gebirgs-Division der SS \"Handschar\" (kroatische Nr. 1)",
+      "source_page": "https://bandenkampf.blogspot.com/2015/11/bk0099.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjA4EtEsC1u2-o7CyzmAKsPosz-OLZeVye6Ojh_UknfSPYuphDZk1lYNaNkGlxiScOOfoMxaesiOGaLs5qeUfdAGIjJ9qU-m1ImzGXJLBWELuhVUk-V8q3qmkDBoEdV0IV3fAfVphUdRwk/s1600/BK0099.jpg",
+      "creator": "nepoznat",
+      "credit": "War Relics Forum / Adrian Stevenson; tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "Sleeve insignia of the 13th SS Mountain Division \"Handschar\". Motif: coat of arms of Croatia (checkerboard). Note: the insignia was also used by the 23rd SS Mountain Division \"Kama\", during its brief existence.",
+      "source_date": "",
+      "location": "",
+      "original_caption": "",
+      "changes": "Bez lokalnih izmena; slika sa bloga u objavljenoj veličini",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        800,
+        600
+      ],
+      "bytes": 146256,
+      "sha256": "5182680bca190bfb843b617c4823b51af2bdfe9c68f584b1e4d027d4a530a50f",
+      "classification": {
+        "uniform": "Oznake jedinica: Handžar i šahovnica — 13. SS „Handschar”",
+        "organization_branch_rank_unit": "13. Waffen-Gebirgs-Division der SS \"Handschar\" (kroatische Nr. 1)",
+        "depicted_period": "",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće prema natpisu"
+      },
+      "visual_description": "Crna sukna podloga, štit sa naizmeničnim crvenim i belim poljima i crvenim rubom (boje se vide na fotografiji).",
+      "use_limitations": "Predmet iz zbirke; ne dokazuje mesto nošenja."
+    },
+    {
+      "id": "bandenkampf-bk0102",
+      "path": "images/bandenkampf/oznake/bk0102.jpg",
+      "title": "0102 | Equipment | 13. Waffen-Gebirgs-Division der SS \"Handschar\" (kroatische Nr. 1)",
+      "source_page": "https://bandenkampf.blogspot.com/2015/11/bk0102.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhyKBZmJcUpo4sz7FJdQnlnzYtEj1PBp6G0Tp6boDyc8QtZIR6pUPp42ySGv40Qi0MMNWwCN-MMJ_Z5a8oJgn3mkfpX2cHs-RW1gMEfCtyOdhn-fapk-IUElHjhhdT344lLjwu2zes2ETA/s1600/BK0102.jpg",
+      "creator": "nepoznat",
+      "credit": "United States Holocaust Memorial Museum, 1991.196.1; tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "Fez of the 13th SS Mountain Division \"Handschar\". There were two fez types: a field-grey one (pictured), which was part of the service uniform, and a red one, which was part of the dress uniform. Note: the fez was also used by the 23rd SS Mountain Division \"Kama\", during its brief existence.",
+      "source_date": "",
+      "location": "",
+      "original_caption": "",
+      "changes": "Bez lokalnih izmena; slika sa bloga u objavljenoj veličini",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        800,
+        600
+      ],
+      "bytes": 97617,
+      "sha256": "9e4cf0a8e119483cfb33209259cf5371b829041c1e8933cf39aff4721d18d1d2",
+      "classification": {
+        "uniform": "Oznake jedinica: Fes — 13. i 23. SS divizija",
+        "organization_branch_rank_unit": "13. Waffen-Gebirgs-Division der SS \"Handschar\" (kroatische Nr. 1)",
+        "depicted_period": "",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće prema natpisu"
+      },
+      "visual_description": "Fes sivozelene poljske boje sa istim oznakama kao crveni paradni (SS orao iznad, mrtvačka glava ispod), tamna kićanka na vrhu.",
+      "use_limitations": "Predmet iz zbirke; ne dokazuje mesto nošenja."
+    },
+    {
+      "id": "bandenkampf-bk0103",
+      "path": "images/bandenkampf/oznake/bk0103.jpg",
+      "title": "0103 | Equipment | 13. Waffen-Gebirgs-Division der SS \"Handschar\" (kroatische Nr. 1)",
+      "source_page": "https://bandenkampf.blogspot.com/2015/11/bk0103.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi2B7AT3BLQJ8x7VPTsr37fec0uL4LXjJh_5-o_olhPDpwVgeDLbXtAPiGiRDnLdKr62IhiF3LZcW5v8uEmnzivMBRxb6W5Uxa4DrAmgf3tpBojc35Lh-4Rbnr8RaYMRZvOg3nYP9TZJ64/s1600/BK0103.jpg",
+      "creator": "nepoznat",
+      "credit": "Wehrmacht Awards Forum / BenVK; tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "Fez of the 13th SS Mountain Division \"Handschar\". There were two fez types: a field-grey one, which was part of the service uniform, and a red one (pictured), which was part of the dress uniform. Note: the fez was also used by the 23rd SS Mountain Division \"Kama\", during its brief existence.",
+      "source_date": "",
+      "location": "",
+      "original_caption": "",
+      "changes": "Bez lokalnih izmena; slika sa bloga u objavljenoj veličini",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        800,
+        600
+      ],
+      "bytes": 103666,
+      "sha256": "30b4894f96df2e182e0d7f8fb3f060b309335a4909744ee80a46a1feb2983bd1",
+      "classification": {
+        "uniform": "Oznake jedinica: Fes — 13. i 23. SS divizija",
+        "organization_branch_rank_unit": "13. Waffen-Gebirgs-Division der SS \"Handschar\" (kroatische Nr. 1)",
+        "depicted_period": "",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće prema natpisu"
+      },
+      "visual_description": "Crveni fes (boja se vidi na fotografiji predmeta i potvrđena je natpisom) sa srebrnim SS orlom i mrtvačkom glavom na crnoj podlozi; crna kićanka na vrhu.",
+      "use_limitations": "Predmet iz zbirke; ne dokazuje mesto nošenja."
+    },
+    {
+      "id": "bandenkampf-bk0096",
+      "path": "images/bandenkampf/oznake/bk0096.jpg",
+      "title": "0096 | Insignia | Gebirgstruppe",
+      "source_page": "https://bandenkampf.blogspot.com/2015/11/bk0096.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjPujpTslR1OwYFztFEhdqmWZ29TYrTDnMP2aIIh6gUH0zfJduJ_6yF-pf9KSLYCZmT0z5vlgD3WmelFyjIF7b1ghWgt3fl5xpBrby5Dxc2tWPsomrijxyK3A9QylbSnPRMI_DX2-5wx7c/s1600/BK0096.jpg",
+      "creator": "nepoznat",
+      "credit": "Wehrmacht Awards Forum / kenneth wolfe; tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "Cap insignia of German mountain troops. Motif: edelweiss. Note: the insignia was also used by mountain troops of the German Police and selected units of the SS and Police Commander of the Alpine Region.",
+      "source_date": "",
+      "location": "",
+      "original_caption": "",
+      "changes": "Bez lokalnih izmena; slika sa bloga u objavljenoj veličini",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        800,
+        600
+      ],
+      "bytes": 91950,
+      "sha256": "62c36177ac4bb1f4107c65a7fec06da9146d16bff7b856cd73af458b5fde7b58",
+      "classification": {
+        "uniform": "Oznake jedinica: Runolist — brdske jedinice Heer-a",
+        "organization_branch_rank_unit": "Gebirgstruppe",
+        "depicted_period": "",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće prema natpisu"
+      },
+      "visual_description": "Edelvajs sa više šiljastih latica i dugim stabljikama sa listovima; metal sive boje, središte (cvetne glavice) zlatno-žuto na fotografiji.",
+      "use_limitations": "Predmet iz zbirke; ne dokazuje mesto nošenja."
+    },
+    {
+      "id": "bandenkampf-bk0093",
+      "path": "images/bandenkampf/oznake/bk0093.jpg",
+      "title": "0093 | Insignia | Gebirgstruppe",
+      "source_page": "https://bandenkampf.blogspot.com/2015/11/bk0093.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjv4j8mlLVA7zO5EpGVejrWnDBTLP0KH0BTnIzgK6KwrXcISQlSw4UXzpN4ZT-pWc-alTelWSDOEiE-N-DX2vYs299MyOT6108Wn5u10EWkD41A6goxiJ3S4QPJJnp25VkYwBWkgiwsiHg/s1600/BK0093.jpg",
+      "creator": "nepoznat",
+      "credit": "Wehrmacht Awards Forum / Alex Ciavaglia; tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "Sleeve insignia of German mountain troops. Motif: edelweiss. Note: the insignia was also used by mountain troops of the German Police and selected units of the SS and Police Commander of the Alpine Region.",
+      "source_date": "",
+      "location": "",
+      "original_caption": "",
+      "changes": "Bez lokalnih izmena; slika sa bloga u objavljenoj veličini",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        800,
+        600
+      ],
+      "bytes": 159832,
+      "sha256": "825cbb6d09486fdff85d77cffbfe1e8a90c59ae14232f12d9a8b6e73a6d2badf",
+      "classification": {
+        "uniform": "Oznake jedinica: Runolist — brdske jedinice Heer-a",
+        "organization_branch_rank_unit": "Gebirgstruppe",
+        "depicted_period": "",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće prema natpisu"
+      },
+      "visual_description": "Tamnozelena ovalna podloga, bel edelvajs sa žutim središtem i zelenom stabljikom, okružen srebrnim pletenim užetom.",
+      "use_limitations": "Predmet iz zbirke; ne dokazuje mesto nošenja."
+    },
+    {
+      "id": "bandenkampf-bk0095",
+      "path": "images/bandenkampf/oznake/bk0095.jpg",
+      "title": "0095 | Insignia | Gebirgstruppe der Waffen-SS",
+      "source_page": "https://bandenkampf.blogspot.com/2015/11/bk0095.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgmWjNOAJXpfgnB9rOD4Klv0naP3OKW2C5pZaNP2TWpeYyJ_1GTI7WpZ-kdGh2XdhJk6n5BHC_TlIIVSiFE9eK-xFZ9hmq15NtmKkrpv6Wmn3VmQAr0RHTXlA5UbiXRS35uEhfwd3eRW_g/s1600/BK0095.jpg",
+      "creator": "nepoznat",
+      "credit": "Wehrmacht Awards Forum / Ron P; tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "Cap insignia of mountain troops of the Waffen-SS. Motif: edelweiss.",
+      "source_date": "",
+      "location": "",
+      "original_caption": "",
+      "changes": "Bez lokalnih izmena; slika sa bloga u objavljenoj veličini",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        800,
+        600
+      ],
+      "bytes": 132572,
+      "sha256": "741d06fc4c6ae6d1b58e73d67c798f8834ee239d05d8687fa0e06464a5f8781a",
+      "classification": {
+        "uniform": "Oznake jedinica: Runolist — brdske jedinice Waffen-SS",
+        "organization_branch_rank_unit": "Gebirgstruppe der Waffen-SS",
+        "depicted_period": "",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće prema natpisu"
+      },
+      "visual_description": "Beli (srebrnosivi) edelvajs sa žutim središtem na crnoj sukanoj podlozi nepravilnog oblika.",
+      "use_limitations": "Predmet iz zbirke; ne dokazuje mesto nošenja."
+    },
+    {
+      "id": "bandenkampf-bk0092",
+      "path": "images/bandenkampf/oznake/bk0092.jpg",
+      "title": "0092 | Insignia | Gebirgstruppe der Waffen-SS",
+      "source_page": "https://bandenkampf.blogspot.com/2015/11/bk0092.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEie00h1VIF-m5LTa4RkPhYlSNJ5e9hD2FtDyoBEEnOWbQ1NJykjDsDV8Y9m_dQzBNtGDLzD5pfwDb3jAanh0cO_ovdtvVoE_SLSr7Evq8hvOytily50nXeNELz1D4l5vxeJP0yMjM0-KLE/s1600/BK0092.jpg",
+      "creator": "nepoznat",
+      "credit": "Wehrmacht Awards Forum / RonR; tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "Sleeve insignia of mountain troops of the Waffen-SS. Motif: edelweiss.",
+      "source_date": "",
+      "location": "",
+      "original_caption": "",
+      "changes": "Bez lokalnih izmena; slika sa bloga u objavljenoj veličini",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        800,
+        600
+      ],
+      "bytes": 150078,
+      "sha256": "cb7e0f37ddee55c25e73fa42b00914a615dc37785de517a302b47527be57f1c8",
+      "classification": {
+        "uniform": "Oznake jedinica: Runolist — brdske jedinice Waffen-SS",
+        "organization_branch_rank_unit": "Gebirgstruppe der Waffen-SS",
+        "depicted_period": "",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće prema natpisu"
+      },
+      "visual_description": "Crna ovalna podloga, beo edelvajs sa žutim središtem i tankom belom ivicom po obodu.",
+      "use_limitations": "Predmet iz zbirke; ne dokazuje mesto nošenja."
+    },
+    {
+      "id": "bandenkampf-bk0097",
+      "path": "images/bandenkampf/oznake/bk0097.jpg",
+      "title": "0097 | Insignia | Jägertruppe",
+      "source_page": "https://bandenkampf.blogspot.com/2015/11/bk0097.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjcC6TTjjRNxW_dKqRa0IkMuZB9JaMNIxQCpVS9gPz85Tw52Vv7zX7KKoWLgiSkOx_IIhknWmJLRflAS7G8e3vaD9-81YHpBojqJHOGBEc0-NhafCWpAYxqygqaSLixxs1X20hIlrj4Bts/s1600/BK0097.jpg",
+      "creator": "nepoznat",
+      "credit": "War Relics Forum / Adrian Stevenson; tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "Cap insignia of German Jäger troops. Motif: three oakleaves with an acorn.",
+      "source_date": "",
+      "location": "",
+      "original_caption": "",
+      "changes": "Bez lokalnih izmena; slika sa bloga u objavljenoj veličini",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        800,
+        600
+      ],
+      "bytes": 82840,
+      "sha256": "ee0a26c907c0a15d7905c8d7535c05816c5e16d70a270a2b08400eefcbfd78b5",
+      "classification": {
+        "uniform": "Oznake jedinica: Hrastovo lišće — lovačke divizije",
+        "organization_branch_rank_unit": "Jägertruppe",
+        "depicted_period": "",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće prema natpisu"
+      },
+      "visual_description": "Tri nazubljena hrastova lista sastavljena u lepezu, na levoj strani žir sa peteljkom; liveni metal, sivo.",
+      "use_limitations": "Predmet iz zbirke; ne dokazuje mesto nošenja."
+    },
+    {
+      "id": "bandenkampf-bk0094",
+      "path": "images/bandenkampf/oznake/bk0094.jpg",
+      "title": "0094 | Insignia | Jägertruppe",
+      "source_page": "https://bandenkampf.blogspot.com/2015/11/bk0094.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEht6aOe9R9cBuj_YyAFEa2_gVIdFwEihtrebLSv_FOyyJSySQ78XFNIPEjhmAHXaRHjvGTdRGKu0Qh7Cb1Ci1JU7KP1Kf2req6NevH10uf4xYT_WndgAXxGvY6oKhzuxbePXP2zaJxMY2k/s1600/BK0094.jpg",
+      "creator": "nepoznat",
+      "credit": "Wehrmacht Awards Forum / cosimo; tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "Sleeve insignia of German Jäger troops. Motif: three oakleaves with an acorn.",
+      "source_date": "",
+      "location": "",
+      "original_caption": "",
+      "changes": "Bez lokalnih izmena; slika sa bloga u objavljenoj veličini",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        800,
+        600
+      ],
+      "bytes": 159750,
+      "sha256": "51d6249196246a1805f6b0d13860da500dec8ad03ff269933210f1d06541a9ea",
+      "classification": {
+        "uniform": "Oznake jedinica: Hrastovo lišće — lovačke divizije",
+        "organization_branch_rank_unit": "Jägertruppe",
+        "depicted_period": "",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće prema natpisu"
+      },
+      "visual_description": "Ovalna tamnozelena podloga sa pletenim užetom po rubu u maslinasto-žutoj boji, tri zelena hrastova lista sa smeđom peteljkom/žirom unutra (boje se vide na fotografiji predmeta).",
+      "use_limitations": "Predmet iz zbirke; ne dokazuje mesto nošenja."
+    },
+    {
+      "id": "bandenkampf-bk0091",
+      "path": "images/bandenkampf/oznake/bk0091.jpg",
+      "title": "0091 | Insignia | Waffen-Gebirgs-(Karstjäger-)Brigade der SS",
+      "source_page": "https://bandenkampf.blogspot.com/2015/11/bk0091.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgb-D7fwdbbrJDeRarsleN_qiz9ntkyZibggPVh72IzBdHjYKYge7ycqV-SX1WZVIhYRGt6TyUHyCuGlSHBw-C8OJu8xzhGRXwDrbnsITdG3dSmUnlXqEIc9udBBrqv7QDWOMpjKB3Jw_I/s1600/BK0091.jpg",
+      "creator": "nepoznat",
+      "credit": "Wehrmacht Awards Forum / Bob Hritz; tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "Collar insignia of the SS Karst Jäger Brigade. Motif: eryngo.",
+      "source_date": "",
+      "location": "",
+      "original_caption": "",
+      "changes": "Bez lokalnih izmena; slika sa bloga u objavljenoj veličini",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        800,
+        600
+      ],
+      "bytes": 121447,
+      "sha256": "c7c1d56306865e4a2a1b73c9a17b38835ed72c9da5455fded2e363ef11c5aadd",
+      "classification": {
+        "uniform": "Oznake jedinica: Zvezda — SS Karstjäger",
+        "organization_branch_rank_unit": "Waffen-Gebirgs-(Karstjäger-)Brigade der SS",
+        "depicted_period": "",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće prema natpisu"
+      },
+      "visual_description": "Crni romboidni patch sa vezenom srebrno-sivom zvezdom sa osam šiljaka.",
+      "use_limitations": "Predmet iz zbirke; ne dokazuje mesto nošenja."
+    },
+    {
+      "id": "bandenkampf-bk0100",
+      "path": "images/bandenkampf/oznake/bk0100.jpg",
+      "title": "0100 | Insignia | Deutsch-arabische Truppen",
+      "source_page": "https://bandenkampf.blogspot.com/2015/11/bk0100.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjsdIWEM1YZy7mUPBdKsQZDHcB8EVQJcfDDBjDdU1jDa10DsLa15Knc0YGsIOS0WdbYjtCOIFXhB4TmOnk3Qt1R6s4YNXHNv0WPxOnOb6JEqvEyjEdJk3ECSEXX1WZWgt5FQgyLgrb-nT8/s1600/BK0100.jpg",
+      "creator": "nepoznat",
+      "credit": "Wehrmacht Awards Forum / mseagle; tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "Sleeve insignia of German-Arabian troops. Motif: a palm tree and the rising sun, framed by a palm wreath with the swastika. Note: the insignia was initially used by the 287th and 288th special units, which fought on the Eastern Front and in Africa; in May 1943, the 288th Special Unit was disbanded, while the 287th was reorganised as the 92nd Grenadier Regiment and transferred to Yugoslavia; part of the unit was also used to form the 845th Infantry Battalion, which was transferred to Yugoslavia in October the following year.",
+      "source_date": "",
+      "location": "",
+      "original_caption": "",
+      "changes": "Bez lokalnih izmena; slika sa bloga u objavljenoj veličini",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        800,
+        600
+      ],
+      "bytes": 163972,
+      "sha256": "00e9e9c0cfd25506e7f2b6f45d577b825c185c7829c4e2492a760c71d207ff55",
+      "classification": {
+        "uniform": "Oznake jedinica: Palma i sunce — nemačko-arapske jedinice",
+        "organization_branch_rank_unit": "Deutsch-arabische Truppen",
+        "depicted_period": "",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće vizuelna procena"
+      },
+      "visual_description": "Ovalna tamnozelena oznaka: srebrnobela palma, žuto sunce sa zracima, bela palmina grana oko ivice, kukasti krst pri dnu.",
+      "use_limitations": "Predmet iz zbirke; ne dokazuje mesto nošenja."
     }
   ],
   "linked_sources": [
@@ -1263,6 +2439,24 @@
       "use": "Vizuelno pregledan list Istočnog fronta 1941–42: poljska odeća, improvizovane bele navlake, snežne košulje, MG i minobacačke poze. Koristan za razlikovanje zimskog sloja od osnovne uniforme; prikaz nije ratni dokaz datiranja svakog detalja.",
       "local_copy": "Pregledana privremena kopija; nije uvezena u projekat niti mapu uniformi.",
       "recorded_on": "2026-11-29"
+    },
+    {
+      "id": "bandenkampf",
+      "url": "https://bandenkampf.blogspot.com/2015/08/intro.html",
+      "type": "secondary",
+      "use": "Photo blog by Ivan Ž., 2015–2020, 482 posts: each an archival photo of German or German-led units in Yugoslavia with photographer, date, place, original caption and archive. Reviewed through the Blogger feed; German units in Yugoslavia kept, partisan, Chetnik, camp and press posts skipped. Unit and date follow the archive caption; uniform details are read from b/w photos.",
+      "topics": [
+        "Jugoslavija",
+        "jedinice",
+        "Prinz Eugen",
+        "Handschar",
+        "369",
+        "118 Jäger",
+        "1. Gebirgs",
+        "SS 500",
+        "Drvar",
+        "oznake"
+      ]
     }
   ],
   "project_examples": [

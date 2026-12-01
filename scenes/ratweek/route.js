@@ -5,7 +5,7 @@ import { wagons } from '/core3d/actor/derived/Train.js'
  * The stretch of the Belgrade–Salonika railway that the bomber follows up the valley of the South Morava, in metres:
  * `u` is the distance along the flight from where it begins, `x` the distance across the valley from its middle. It is
  * laid out after the valley, a plain, a gorge as at Grdelica and a plain again, with towns as Niš and Leskovac; it is
- * not a map ([ISTORIJA](../../docs/ISTORIJA.md#dolina-morave-septembar-1944--polazište-za-teren-ratweeka)). The
+ * not a map ([ISTORIJA](../../docs/ISTORIJA.md#dolina-morave-septembar-1944--polazište-za-operation-ratweek)). The
  * whole of it is the same in every game.
  */
 

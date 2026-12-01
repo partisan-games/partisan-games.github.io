@@ -5,7 +5,7 @@ description: "Doteruje završni art i dizajn postojećeg 2D ili 3D nivoa u Parti
 
 # Završna dorada nivoa
 
-[Drvar](../../../docs/ART.md#završna-dorada-3d-scene--primer-drvara) je uzor postupka. U njemu su zid i saborac dali prvi plan, ruševina je postala orijentir, a otvoreno nebo ostavilo dovoljno mesta da se desant jasno vidi. U novom nivou pronađi njegov glavni motiv i paletu prema mestu i dobu dana.
+[Drvar](../../../docs/ART.md#završna-dorada-3d-scene) je uzor postupka. U njemu su zid i saborac dali prvi plan, ruševina je postala orijentir, a otvoreno nebo ostavilo dovoljno mesta da se desant jasno vidi. U novom nivou pronađi njegov glavni motiv i paletu prema mestu i dobu dana.
 
 ## Pregled scene
 
@@ -20,12 +20,12 @@ Posmatraj aktere, teren, objekte, nebo i efekte zajedno, iz stvarnog pogleda igr
 
 - Atmosfera: doba dana i vremenske prilike biraju se za mesto, a zajedničke vrednosti imaju jedan izvor ([jutro](../../../core3d/morning.js)). Magla i domet pogleda postavljaju se zajedno kroz [vidljivost](../../../core3d/visibility.js): ista daljina skriva prizor i ograničava pogled boraca, pa niko ne puca iz magle; nebo ili pozadina dobijaju boju magle.
 - Svetlo: usmereno sunce prati igrača i baca senke na računaru, a telefon ih ne crta; opšte svetlo neba ostaje meko.
-- Tlo: jedna ponovljena slika izgleda lažno. Koristi [pretapanje više slika tla](../../../docs/ART.md#završna-dorada-3d-scene--primer-drvara) u jednom crtanju i slike tla bez pikselizacije pod kosim uglom. Novi art se ne naručuje; traži ga među postojećim slikama i modelima projekta.
+- Tlo: jedna ponovljena slika izgleda lažno. Koristi [pretapanje više slika tla](../../../docs/ART.md#završna-dorada-3d-scene) u jednom crtanju i slike tla bez pikselizacije pod kosim uglom. Novi art se ne naručuje; traži ga među postojećim slikama i modelima projekta.
 - Za promenu izgleda koja se dâ uključiti parametrom (npr. `?outline=off`) daj vlasniku dve adrese za poređenje umesto izmene koda.
 
 ## Tragovi ratnog razaranja
 
-U ratnim nivoima scenografijom pokaži šta je mesto pretrpelo. Prema mestu i trenutku radnje koristi tragove poput zapaljenih kuća i bunkera, okrnjenih zidova, čađi, oborenog crepa, prevrnutih vozila i olupina, tela poginulih saboraca i neprijatelja, tragova gusenica i kratera od bombi. Po potrebi dodaj i druge tragove primerene prizoru, poput polomljenog drveća, pokidanih ograda, razbijenih prozora ili rasute opreme. Rasporedi ih tako da se oštećenja čitaju kao deo istog događaja, a da igrač i dalje jasno vidi prolaze, zaklone, aktere i cilj. Koristi [postojeće rekvizite bojišta](../../../docs/ART.md#zasebni-rekviziti-bojišta) gde odgovaraju prizoru.
+U ratnim nivoima scenografijom pokaži šta je mesto pretrpelo. Prema mestu i trenutku radnje koristi tragove poput zapaljenih kuća i bunkera, okrnjenih zidova, čađi, oborenog crepa, prevrnutih vozila i olupina, tela poginulih saboraca i neprijatelja, tragova gusenica i kratera od bombi. Po potrebi dodaj i druge tragove primerene prizoru, poput polomljenog drveća, pokidanih ograda, razbijenih prozora ili rasute opreme. Rasporedi ih tako da se oštećenja čitaju kao deo istog događaja, a da igrač i dalje jasno vidi prolaze, zaklone, aktere i cilj. Koristi [postojeće rekvizite bojišta](../../../docs/ART.md#pali-borci-i-olupine) gde odgovaraju prizoru.
 
 ## Dorada i provera
 
@@ -37,4 +37,4 @@ U ratnim nivoima scenografijom pokaži šta je mesto pretrpelo. Prema mestu i tr
 
 Kada su sve dorade nivoa gotove, optimizuj nivo kao poslednji korak. Pregledaj stvarni tok partije, naročito trenutak sa najviše aktera i efekata. Gde možeš da meriš u okviru pravila projekta, uporedi vreme kadra, pozive za iscrtavanje i zastoje pre i posle, u istom prizoru i sa istim podešavanjima.
 
-Kreni od najvećeg utvrđenog troška, bilo da su to senke, efekti, ponovljeni modeli ili obrada aktera. `npm run mobile-check -- <igra>` daje broj crtanja i trouglova na telefonu. Provereni lekovi: lik se posle svog izgleda provlači kroz `optimizeGeometry`, nepokretan model dobija `mergeStill`, mnogo sličnih fizičkih tela crta jedan `InstancedMesh` uz nevidljiva tela fizike ([tvrđava u Jablanici](../../../scenes/cannon/FortView.js)), a magla skraćuje daljinu crtanja. Učitani model se ne menja pre izgleda koji računaju na redosled njegovih tačaka ([ART](../../../docs/ART.md#preuzeto-drvece)). Primeni promene koje čuvaju odobreni izgled i ponašanje nivoa, pa ponovo proveri mesto na kome si merio i prizore koje izmena dotiče. Zabeleži šta je optimizovano, merljivu korist gde je dostupna i šta još traži proveru vlasnika u igri.
+Kreni od najvećeg utvrđenog troška, bilo da su to senke, efekti, ponovljeni modeli ili obrada aktera. `npm run mobile-check -- <igra>` daje broj crtanja i trouglova na telefonu. Provereni lekovi: lik se posle svog izgleda provlači kroz `optimizeGeometry`, nepokretan model dobija `mergeStill`, mnogo sličnih fizičkih tela crta jedan `InstancedMesh` uz nevidljiva tela fizike ([tvrđava u Jablanici](../../../scenes/cannon/FortView.js)), a magla skraćuje daljinu crtanja. Učitani model se ne menja pre izgleda koji računaju na redosled njegovih tačaka ([ART](../../../docs/ART.md#drveće)). Primeni promene koje čuvaju odobreni izgled i ponašanje nivoa, pa ponovo proveri mesto na kome si merio i prizore koje izmena dotiče. Zabeleži šta je optimizovano, merljivu korist gde je dostupna i šta još traži proveru vlasnika u igri.

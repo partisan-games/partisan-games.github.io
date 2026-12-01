@@ -1,6 +1,6 @@
 # Crveni krst — originalni modularni ambijent
 
-Originalni modeli za pripremu IG-29; mere su procena za igru, ne arhitektonsko merenje. Istorijska osnova i ograničenja: [istraživanje](../../../../docs/ISTORIJA.md#crveni-krst-12-februar-1942), [vizuelne reference](../../../../docs/references/ww2-yu/crveni-krst/README.md), [pravila rasporeda](../../../../docs/KONTEKST.md#escape-concentration-camp).
+Originalni modeli za igru Breakout from Crveni Krst; mere su procena za igru, ne arhitektonsko merenje. Istorijska osnova i ograničenja: [istraživanje](../../../../docs/ISTORIJA.md#crveni-krst-12-februar-1942), [vizuelne reference](../../../../docs/references/ww2-yu/crveni-krst/README.md), [pravila rasporeda](../../../../docs/KONTEKST.md#breakout-from-crveni-krst).
 
 Paket koriste katalog i [Escape Concentration Camp / Crveni krst](../../../../index.html#crveni-krst). Uslov pobede ostaje izlazak iz lavirinta.
 
