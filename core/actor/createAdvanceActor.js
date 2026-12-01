@@ -2,7 +2,7 @@ import AdvanceSprite from './AdvanceSprite.js'
 import Health from '/core/gameplay/Health.js'
 import Flame from './Flame.js'
 
-const commanderHit = 'Komandir pogođen'
+const commanderHit = 'commanderHit'
 
 /** The catalogue tank, placed in screen pixels; its owner moves the placement, not its animation. */
 export default function createAdvanceActor(kind, place) {

@@ -153,12 +153,12 @@ test('the Panzer catalogue runs the commander hit and fall independently of the 
     const draws = [], anchors = [], flips = []
     const ctx = { save() {}, restore() {}, translate: (...at) => anchors.push(at), scale: flip => flips.push(flip),
       drawImage: (image, x, y) => draws.push([image, x, y]) }
-    assert.ok(actor.states.includes('Komandir pogođen'))
+    assert.ok(actor.states.includes('commanderHit'))
     assert.equal(actor.acts, undefined)
     actor.setState('drive')
     actor.update(.11)
-    actor.setState('Komandir pogođen')
-    assert.equal(actor.state, 'Komandir pogođen')
+    actor.setState('commanderHit')
+    assert.equal(actor.state, 'commanderHit')
     actor.render(ctx)
     actor.update(.07)
     actor.render(ctx)

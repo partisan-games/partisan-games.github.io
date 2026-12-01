@@ -249,70 +249,27 @@ test('the Chetnik rifleman joins both existing views and keeps their renderers',
   assert.ok(Math.abs(sideStage.block.muzzle.y - (sideView.art.anchor.y - muzzle.y) / 100) < 1e-8)
 })
 
-test('the Italian catalogue plays each atlas clip directly without a combat body', async t => {
-  const { default: ArtPreview2D } = await import('/catalog/ArtPreview2D.js')
-  const { default: standardControls } = await import('/catalog/standardControls.js')
+test('the Italian rifleman is the combat soldier of his game in both views, one story with the Italian art', async t => {
   const { findStory, groupOf } = await import('/catalog/catalog.js')
   const { italianRiflemanViews } = await import('/core/actor/ustanakArt.js')
   const side = findStory(kinds, '2d/vojnici/italijani/pesadijski-strelac/bocno')
   const front = findStory(kinds, '2d/vojnici/italijani/pesadijski-strelac/spreda')
   assert.equal(side.story, front.story)
   assert.deepEqual(groupOf(front.kind, front.story), ['Vojnici', 'Italijani'])
-  for (const selected of [side, front]) for (const way of [-1, 1]) {
-    const { stage, block, live } = staged(t, selected.story, selected.look)
-    block.way = way
-    assert.ok(block instanceof ArtPreview2D)
-    assert.equal(block.art === italianRiflemanViews[selected.look.value], true)
-    assert.equal(block.health, undefined)
-    assert.equal(block.weapon, undefined)
-    assert.equal(standardControls(stage, block), null)
-    assert.equal(block.states.includes('move'), false)
-    const expected = new Set([block.art, ...block.art.parts].flatMap(part => Object.keys(part.clips)))
-    expected.add('kneel')
-    assert.deepEqual(new Set(block.states), expected)
-    for (const sheet of block.sheets) Object.defineProperties(sheet.image, {
-      naturalWidth: { value: 3584 }, naturalHeight: { value: 1632 },
-    })
-    const draws = [], flips = []
-    const ctx = { save() {}, restore() {}, translate() {}, scale: flip => flips.push(flip),
-      drawImage: (...args) => draws.push(args) }
-    const position = [block.x, block.y]
-    for (const name of block.states) {
-      block.setState(name)
-      block.render(ctx)
-      const clip = block.clips.get(name)
-      assert.equal(draws.at(-1)[0] === clip.sheet.image, true, name)
-      assert.equal(flips.at(-1), way)
-      assert.equal(block.elapsed, 0, 'selection starts immediately at the beginning')
-      live(.2)
-      assert.equal(block.state, name, 'playing a clip never triggers another action')
-      assert.deepEqual([block.x, block.y], position, 'walk/run animate in place')
-    }
-    block.setState('attack')
-    live(.1)
-    block.setState('attack')
-    assert.equal(block.elapsed, 0, 'a repeated click restarts the animation without a reload delay')
-    block.setState('crouchAttack')
-    assert.equal(block.image === block.sheets[0].image, true, 'kneeling fire is directly selectable')
-    block.setState('dead')
-    live(2)
-    block.render(ctx)
-    const final = draws.at(-1)
-    live(2)
-    block.render(ctx)
-    assert.deepEqual(draws.at(-1), final, 'a non-looping clip holds its last cel')
-    block.update(0)
-    block.render(ctx)
-    assert.deepEqual(draws.at(-1), final, 'pause preserves the same cel')
-    block.setState('idle')
-    assert.equal(block.state, 'idle', 'another clip can be played after death without Reset')
-    block.setState('kneel')
-    block.render(ctx)
-    assert.equal(block.clips.get('kneel').reverse, true)
-    assert.equal(draws.at(-1)[1], 1348, 'kneel reverses the existing rise clip')
-    assert.equal(block.clips.get('kneel').sheet.art.view, selected.look.value)
-    assert.equal(stage.artFile(block).endsWith(block.clips.get('kneel').sheet.art.src), true)
+  for (const selected of [side, front]) {
+    const { stage, block } = staged(t, selected.story, selected.look)
+    assert.ok(stage.children.find(child => child.body === block).art === italianRiflemanViews[selected.look.value])
   }
+})
+
+test('every 2D character of the games is its combat body in each of its looks', async t => {
+  const { characterKinds, isCombatBody } = await import('/catalog/combatBody.js')
+  const missing = []
+  for (const { kind, story } of stories2D()) {
+    if (!characterKinds.includes(kind.id)) continue
+    for (const look of story.looks ?? [undefined]) if (!isCombatBody(staged(t, story, look).block)) missing.push(`${story.id} ${look?.id ?? ''}`.trim())
+  }
+  assert.deepEqual(missing, [])
 })
 
 test('every story has its own address and a name', async() => {

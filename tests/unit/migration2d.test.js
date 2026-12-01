@@ -5,9 +5,10 @@ import { loadAtlas } from './helpers/atlas.js'
 
 before(() => createPageElements())
 
-test('the Italian aircraft load the 2× redraws at their original sizes in Ustanak and in the catalog', async t => {
+test('the Italian aircraft load the 2× redraws at their original sizes in Ustanak, and the catalog fighters draw the same pictures', async t => {
   const { default: Ustanak } = await import('/scenes/ustanak/Main.js')
   const { aircraft } = await import('/catalog/stories/ustanak.js')
+  const { default: Stage2D } = await import('/catalog/Stage2D.js')
   const scene = new Ustanak()
   scene.init()
   scene.clear = () => {}
@@ -20,10 +21,11 @@ test('the Italian aircraft load the 2× redraws at their original sizes in Ustan
     loadAtlas(plane, width * 2, height * 2)
     assert.deepEqual([plane.width, plane.height, plane.dx], [width * scale, height * scale, speed])
 
-    const preview = story.create({ add() {}, width: 1280, groundY: 560 }, story.way)
-    loadAtlas(preview, width * 2, height * 2)
-    assert.equal(preview.image.src, plane.image.src)
-    assert.deepEqual([preview.width, preview.height, preview.flipY], [width, height, 1])
+    const stage = new Stage2D({ pxPerMeter: story.pxPerMeter })
+    stage.clear = stage.draw = () => {}
+    t.after(() => stage.end())
+    const fighter = story.create(stage, story.way)
+    assert.equal(stage.children.find(view => view.body === fighter).image.src, plane.image.src)
   }
 })
 

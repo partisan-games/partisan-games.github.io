@@ -1,6 +1,8 @@
 import { addressOf, createCatalog, dimensionOf, findStory, soldierPreviewScale } from './catalog.js'
 import Stage2D from './Stage2D.js'
 import { attackControls } from './attackControls.js'
+import { inStandardOrder } from './stateOrder.js'
+import { isCombatBody } from './combatBody.js'
 import standardControls from './standardControls.js'
 import { blockStats, number } from './blockStats.js'
 import { lookOwners, uniformRows } from './uniformStats.js'
@@ -95,14 +97,14 @@ async function show({ restart = false } = {}) {
 }
 
 /**
- * One button for each of `names`, under its standard English name (owner, 2026-11-29), which set the block to that
- * state, with the buttons `before` a name in front of it, and any `more` buttons after them.
+ * The block's states, which a button sets, and its actions, which it does once, under their standard English names
+ * (owner, 2026-11-29) and in the standard order, with the `more` buttons after them.
  */
-const stateButtons = (legend, names, more = '', before = {}) => /* html */`
+const stateButtons = (buttons, more) => /* html */`
   <fieldset>
-    <legend>${legend}</legend>
+    <legend>Stanja i radnje</legend>
     <div class="catalog-actions">
-      ${names.map(name => `${before[name] ?? ''}<button data-state="${name}">${name}</button>`).join('')}
+      ${inStandardOrder(buttons, ({ name }) => name).map(({ name, data }) => `<button ${data}="${name}">${name}</button>`).join('')}
       ${more}
     </div>
   </fieldset>`
@@ -112,14 +114,10 @@ const resetButton = '<button data-again>Reset</button>'
 
 /** A tenth of its health off a block that can be hit, to show it damaged after a few. */
 const hitShare = .1
-const canBeHit = block => Boolean(block.health?.maximum && block.takeHit)
-const hitButton = block => canBeHit(block) ? '<button data-hit>hit</button>' : ''
+const hitButton = block => isCombatBody(block) ? '<button data-hit>hit</button>' : ''
 /** A bar of the health a block has left. */
 const healthBar = ({ health }) => /* html */`
   <label class="catalog-health">Zdravlje: ${number(health.maximum, 1)} <progress data-health max="${health.maximum}" value="${health.current}"></progress></label>`
-
-/** One button for each of a character's actions, which it does once; they stand among its states (owner, 2026-11-29). */
-const actButtons = names => names.map(name => `<button data-act="${name}">${name}</button>`).join('')
 
 /** The looks of a block drawn in several ways, as the markings of a plane, the one shown pressed; each has an address. */
 const lookButtons = (kind, story, current, weapon) => /* html */`
@@ -155,10 +153,12 @@ let infoOpen = false
 function drawPanel() {
   const { kind, story, look, weapon, block, stage } = shown
   const controls = attackControls(block)
-  // a hit stands before death, or before Reset in a block that cannot die
-  const hit = hitButton(block), dies = block.states?.includes('dead')
+  // a hit stands among the states of a block that can die, or else before Reset
+  const dies = block.states?.includes('dead'), hit = dies ? '' : hitButton(block)
   // a model's animations are its states too, set by the same buttons (owner, 2026-11-29)
   const states = [...new Set([...controls.states, ...controls.animations])]
+  const buttons = [...states.map(name => ({ name, data: 'data-state' })), ...controls.acts.map(name => ({ name, data: 'data-act' })),
+    ...dies && isCombatBody(block) ? [{ name: 'hit', data: 'data-hit' }] : []]
   const artFile = stage.artFile(block)?.replace(/^\//, '')
   panel.innerHTML = /* html */`
     <div class="catalog-heading">
@@ -170,7 +170,7 @@ function drawPanel() {
     ${story.weapons ? weaponButtons(kind, story, look, weapon) : ''}
     ${'way' in story ? sideButtons() : ''}
     ${block.states || states.length || controls.acts.length
-    ? stateButtons('Stanja i radnje', states, actButtons(controls.acts) + (dies ? '' : hit) + resetButton, { dead: hit })
+    ? stateButtons(buttons, hit + resetButton)
     : hit + resetButton}
     ${controls.shots.length ? /* html */`
       <fieldset>
@@ -178,7 +178,7 @@ function drawPanel() {
         ${shotButtons(controls.shots)}
       </fieldset>` : ''}
     ${animationButtons(stage)}
-    ${canBeHit(block) ? healthBar(block) : ''}
+    ${isCombatBody(block) ? healthBar(block) : ''}
     ${infoSection([...blockStats(block, shownFirearm(story, look, weapon)), ...uniformRows(story, look)], infoOpen)}
   `
 }
