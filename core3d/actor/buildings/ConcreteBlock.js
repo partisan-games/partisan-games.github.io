@@ -30,13 +30,15 @@ export function wallCourses(length, courses) {
   return places
 }
 
+/** The shape of every block, one for all, so a wall of them can be drawn at once. */
+const shape = new THREE.BoxGeometry(block.width, block.height, block.depth)
+
 /** One concrete block of `material`, its mesh a box for a loose physics body, centred where it is put. */
 export default class ConcreteBlock {
   static mass = blockMass
 
   constructor(material) {
-    const { width, height, depth } = block
-    this.mesh = new THREE.Mesh(new THREE.BoxGeometry(width, height, depth), material)
+    this.mesh = new THREE.Mesh(shape, material)
     this.mesh.name = 'ConcreteBlock'
     this.mesh.castShadow = this.mesh.receiveShadow = true
   }

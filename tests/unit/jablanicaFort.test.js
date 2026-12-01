@@ -175,11 +175,11 @@ test('an actual shell contact queues the blast until native contact dispatch is 
 })
 
 test('the stones are drawn together, each where its body lies, and the fragments of a broken part on their own', async t => {
-  const FortView = (await import('/scenes/jablanica/FortView.js')).default
+  const InstancedParts = (await import('/core3d/assets/InstancedParts.js')).default
   const game = bunker(t)
   const { physics, stones, scene } = game
   const built = [...stones]
-  const view = new FortView({ parts: stones, scene })
+  const view = new InstancedParts({ parts: stones, scene })
   const stopFollowing = physics.afterStep(() => view.update())
   t.after(stopFollowing)
   assert.ok(view.sets.length < built.length / 10, 'a few sets draw all the stones')
@@ -191,7 +191,7 @@ test('the stones are drawn together, each where its body lies, and the fragments
   game.fortPhysics.fracture(strip)
   advance(physics, 2)
   const at = new THREE.Matrix4(), place = new THREE.Vector3()
-  for (const { mesh, stones: kind } of view.sets)
+  for (const { mesh, parts: kind } of view.sets)
     kind.forEach((stone, i) => {
       mesh.getMatrixAt(i, at)
       place.setFromMatrixPosition(at)

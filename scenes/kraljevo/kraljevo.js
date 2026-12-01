@@ -162,12 +162,12 @@ const barricade = { across: [-1, 0, 1], mass: 110 }
  * Gives the drawn guns, one for each of `kraljevo.guns`, each with its unseen wreck, for the scene to turn and wreck,
  * the `cover` that stops bullets, everything solid but the wire, and the cover `spots` men fight behind, as a
  * `Squad` takes them: the bags, the barricades, the walls, the wrecks, the felled trees, the pillboxes and the monument;
- * and the `wrecks` to end with the game.
+ * the `wrecks` to end with the game, and the loose concrete `blocks`, for the scene to draw together.
  */
 export async function buildKraljevo(physics) {
   const { scene } = physics
   const { road, fields, camp, scatter, wire, trench, nests, bunker, guns, school, street, barricades, blockWalls, square } = kraljevo
-  const cover = [], spots = [], wrecks = []
+  const cover = [], spots = [], wrecks = [], blocks = []
   /** A cover spot at `mesh`, which may move, reaching `radius` out from its middle. */
   const spot = (mesh, radius) => spots.push({ at: mesh.position, radius })
 
@@ -327,6 +327,7 @@ export async function buildKraljevo(physics) {
       mesh.position.set(x + Math.cos(turn) * place.x, place.y, z - Math.sin(turn) * place.x)
       mesh.rotation.y = turn
       physics.add(mesh, ConcreteBlock.mass)
+      blocks.push(mesh)
       cover.push(mesh)
       // a man takes cover at a block of the bottom course
       if (place.y === wallCourses(length, 1)[0].y) spot(mesh, .5)
@@ -433,5 +434,5 @@ export async function buildKraljevo(physics) {
     mesh.rotation.y = Math.random() * Math.PI * 2
     scene.add(mesh)
   }
-  return { gunVisuals, cover, spots, wrecks }
+  return { gunVisuals, cover, spots, wrecks, blocks }
 }

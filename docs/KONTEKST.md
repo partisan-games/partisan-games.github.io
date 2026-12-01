@@ -44,7 +44,7 @@ Na početku svake runde Uprising in Montenegro i Syrmian Front kratko prikazuju 
 
 **Tok:** drum od Čačka, Ratarska škola sa rovom, žicom i mitraljezima, ulica sa barikadama i trg sa Spomenikom srpskim ratnicima. Hotchkiss H35 prate partizani i četnici; nemačka pešadija drži položaje od škole do trga, a odvojeni poljski topovi mogu da unište tenk ([položaji](../scenes/kraljevo/kraljevo.js), [scena](../scenes/kraljevo/Main.js)). Ukopani Nemci dobacuju dalje od saboraca, a tenkovski top dalje od svih, pa saborci izginu ako tenk samo projuri. Tenk uništava top pogotkom ili gaženjem; puške mu ne mogu ništa.
 
-**Ishod:** dolazak na trg je pobeda, a gubitak tenka ili svih saboraca poraz; vreme se ne meri.
+**Ishod:** pobeda je kad su tenk i bar jedan živ saborac na trgu, jer tenk sam ne može da drži grad, a gubitak tenka ili svih saboraca poraz; vreme se ne meri.
 
 **Potisak** je napunjena snaga hica, prikazana trakom gore desno: držanje povećava domet, a puštanje opaljuje ako je top spreman. Bljesak kreće sa vrha cevi, granata ostavlja svetleći trag, a eksplozija i šteta nastaju pri dolasku ([logika](../core3d/physics/TankGun.js), [prikaz](../core3d/physics/TankGunModel.js)).
 

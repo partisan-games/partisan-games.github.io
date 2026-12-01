@@ -41,7 +41,7 @@ export function buildFort({ front = -13, base = 0 } = {}) {
     const area = geometry.type === 'CylinderGeometry'
       ? Math.PI * (radiusBottom ** 2 + radiusBottom * radiusTop + radiusTop ** 2) / 3
       : w * d
-    // `look` and `tint` draw it among the stones of its kind (FortView)
+    // `look` and `tint` draw it among the stones of its kind (InstancedParts)
     Object.assign(mesh.userData, { home: mesh.position.clone(), mass: area * h * density, look: material, tint })
     parts.push(mesh)
     return mesh

@@ -6,6 +6,7 @@ import { isTouchScreen } from '/config.js'
 import { Object3D } from 'three'
 import limitVisibility from '/core3d/visibility.js'
 import TrackMarks from '/core3d/physics/TrackMarks.js'
+import InstancedParts from '/core3d/assets/InstancedParts.js'
 import Tank, { models as tankModels } from '/core3d/physics/Tank.js'
 import TankGun from '/core3d/physics/TankGun.js'
 import TankGunModel from '/core3d/physics/TankGunModel.js'
@@ -97,7 +98,9 @@ export default class Tank3DScene extends Scene3D {
     this.trackMarks = new TrackMarks({ scene: this.scene })
     this.session.scope.add(() => this.trackMarks.end())
 
-    const { gunVisuals, cover, spots, wrecks } = await buildKraljevo(this.physics)
+    const { gunVisuals, cover, spots, wrecks, blocks } = await buildKraljevo(this.physics)
+    const blockView = new InstancedParts({ parts: blocks, scene: this.scene })
+    this.session.scope.add(this.physics.afterStep(() => blockView.update()))
     this.session.scope.add(() => wrecks.forEach(wreck => wreck.end()))
     // a shot stops at the first bag, wall or house in its way
     const obstacleAt = shotCover(cover)

@@ -9,11 +9,11 @@ import Sound from '/core/io/audio/SoundSource.js'
 import { Ammo } from '/core3d/physics/index.js'
 import PowerMeter from '/ui/PowerMeter.js'
 import { requestModels } from '/core3d/assets/models.js'
+import InstancedParts from '/core3d/assets/InstancedParts.js'
 import { keys } from '/core/io/keys.js'
 import { icons } from '/core/io/icons.js'
 import { bankHeight, buildCanyon } from './Canyon.js'
 import { buildFort } from './Fort.js'
-import FortView from './FortView.js'
 import { clearFortPath } from './fortPath.js'
 import FortPhysics from './FortPhysics.js'
 import SceneryPhysics from './SceneryPhysics.js'
@@ -133,7 +133,7 @@ export default class CannonScene extends Scene3D {
     this.posts = this.defenders.posts
     this.infantry = new Infantry(this.scene, this.session.scope, this.posts, this.scenery)
     this.fortPhysics = new FortPhysics({ parts: this.stones, physics: this.physics })
-    const fortView = new FortView({ parts: this.stones, scene: this.scene })
+    const fortView = new InstancedParts({ parts: this.stones, scene: this.scene })
     this.session.scope.add(this.physics.afterStep(() => fortView.update()))
     this.garrison = new Garrison(this.defenders.living)
     this.barrels = barrels.map(([x, z]) => createMetalBarrel({ r: .3, height: .9, translateHeight: false,
