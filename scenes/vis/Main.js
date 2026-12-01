@@ -2,8 +2,9 @@ import { icons } from '/core/io/icons.js'
 import Scene2D from '/core/Scene2D.js'
 import { viewport } from '/core/io/canvas2d.js'
 import Input from '/core/io/Input.js'
+import { sharedKeys } from '/core/io/sharedKeys.js'
 import { inputLayouts } from '/core/io/inputLayouts.js'
-import Controls, { baseControls, playerControls } from '/ui/Controls.js'
+import Controls, { baseControls, planePlayerControls } from '/ui/Controls.js'
 import { keys, attackLabels, leftPlayerKeys, rightPlayerKeys } from '/core/io/keys.js'
 import { topProjection } from '/core/actor/projection.js'
 import { screenView } from '/core/actor/worldView.js'
@@ -49,32 +50,8 @@ export const rules = {
   pilotGap: 240, runwayGap: 10,
 }
 
-/** What each of two players at one keyboard does with his keys. */
-const planeActions = ['left', 'right', 'up', 'down', 'shoot', 'bomb']
 /** The keys of one player, who flies with the arrows or WASD. */
 const onePlayerControls = { ...baseControls, [attackLabels[inputLayouts.fighterBomber.attackKey]]: uiTexts.controls.shoot, [keys.special.label]: uiTexts.controls.bomb }
-
-/** The keys of one of two players at one keyboard, read as the input of his plane's keys. */
-const sharedKeys = (keyboard, playerKeys) => ({
-  get left() {
-    return keyboard.isDown(playerKeys.left)
-  },
-  get right() {
-    return keyboard.isDown(playerKeys.right)
-  },
-  get up() {
-    return keyboard.isDown(playerKeys.up)
-  },
-  get down() {
-    return keyboard.isDown(playerKeys.down)
-  },
-  get attack() {
-    return keyboard.isDown(playerKeys.shoot)
-  },
-  get special() {
-    return keyboard.isDown(playerKeys.bomb)
-  },
-})
 
 /**
  * The flight to Vis, for one player or two at one keyboard who fly together. Each pilot is `{ body, view, keys,
@@ -159,10 +136,10 @@ export default class VisScene extends Scene2D {
     this.ui.controlsUI?.end()
     this.controls2UI?.end()
     this.controls2UI = null
-    const first = players > 1 ? playerControls(leftPlayerKeys, planeActions) : onePlayerControls
+    const first = players > 1 ? planePlayerControls(leftPlayerKeys) : onePlayerControls
     this.ui.controlsUI = new Controls({ controlKeys: first, canToggle })
     if (players > 1)
-      this.controls2UI = new Controls({ positionClass: 'bottom-right', controlKeys: playerControls(rightPlayerKeys, planeActions), canToggle })
+      this.controls2UI = new Controls({ positionClass: 'bottom-right', controlKeys: planePlayerControls(rightPlayerKeys), canToggle })
   }
 
   /** The planes start, and a downed one comes back, side by side at the bottom middle of the screen. */

@@ -1,7 +1,7 @@
 import { viewport } from '/core/io/canvas2d.js'
 import Scene2D from '/core/Scene2D.js'
 import BattleBackground, { battlefields } from './BattleBackground.js'
-import { healthBar } from '/ui/components.js'
+import { healthBar, powerBar } from '/ui/components.js'
 import { mainMenuButton } from '/ui/UI.js'
 import { currentStyleClasses } from '/ui/styles.js'
 import Controls, { tankLeftControls, tankRightControls } from '/ui/Controls.js'
@@ -186,11 +186,13 @@ export default class TenkiciScene extends Scene2D {
       <div class='top-left'>
         Partisan tank
         ${healthBar(this.tenk.health.current / this.tenk.health.maximum)}
+        ${powerBar(this.tenk.forceShare)}
       </div>
 
       <div class='top-right'>
         German tank
         ${healthBar(this.tenk2.health.current / this.tenk2.health.maximum)}
+        ${this.mode === 'dva-igraca' ? powerBar(this.tenk2.forceShare) : ''}
       </div>
 
       <div aria-label="Round score" class="top-center">

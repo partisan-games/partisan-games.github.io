@@ -252,3 +252,20 @@ test('a bomb falls by the gravity of its world, as much stronger as its games dr
   assert.ok(Math.abs(earth.pull - 16.21) < 1e-9, 'the earth pull of the games where bombs fall')
   assert.ok(Math.abs(moon.pull - 1.62 * bomb.fall) < 1e-9)
 })
+
+test('a game that shows less sky gives the plane a lower ceiling, which a damaged engine lowers in the same share', () => {
+  const { body, input, live } = planeAlone({ y: 5, ceiling: 15 })
+  input.up = true
+  live(10)
+  assert.ok(Math.abs(body.y + body.size.height / 2 - 15) < 1e-9)
+  body.takeHit(plane.health * .6)
+  assert.equal(body.ceiling, 15 * plane.damaged.ceiling)
+})
+
+test('a game may give the plane unlimited rounds: its gun keeps firing', () => {
+  const { body, input, live } = planeAlone({ ammo: Infinity })
+  input.attack = true
+  live(60)
+  assert.ok(body.shotsFired > plane.ammo)
+  assert.equal(body.ammo, Infinity)
+})

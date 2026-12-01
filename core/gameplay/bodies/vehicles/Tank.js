@@ -14,13 +14,18 @@ import { toughness } from '../../durability.js'
  * turns `barrelSpeed` radians a second up to `highestBarrel`, and is raised one radian for each `aimReach` metres. A hit
  * that does not destroy it breaks its drive with the `breakdown.drive` chance, after which it drives with the `slower`
  * share of its thrust, and its gun with the `breakdown.gun` chance, after which it reloads `longerReload` times as long.
+ * A player charges a shot as the Ustanak guns are charged, close to the feel of the shell's own speed: a tap fires at
+ * `force.least` of it, and holding fire adds `force.perSecond` of it each second, up to `force.most` of it.
  */
 export const tank = {
   thrust: 25.78, reverse: .6, recoil: .97, reloadTime: 1, burnBelow: .2,
   keep: { moving: .9 ** 30, standing: .7 ** 30 }, standingBelow: .0044,
   barrelSpeed: .5, highestBarrel: Math.PI * .2, aimReach: 259.6, shellSpeed: 20.24, shellFall: 3.61 / earthGravity,
-  breakdown: { drive: .2, gun: .2, slower: .5, longerReload: 2 },
+  breakdown: { drive: .2, gun: .2, slower: .5, longerReload: 2 }, force: { least: .85, most: 1.25, perSecond: .4 },
 }
+
+/** The speed of a shell tapped off, and of one charged full, in metres a second. */
+export const shotForce = { min: tank.shellSpeed * tank.force.least, max: tank.shellSpeed * tank.force.most }
 
 /**
  * How a model of tank drives and fights against the plain one, a medium tank with a 75 mm gun: its speed and the
@@ -75,6 +80,8 @@ export default class Tank extends Body {
     /** The barrel's angle above level, in radians. */
     this.elevation = tank.highestBarrel / 2
     this.reload = new Cooldown({ seconds: reloadTime, clock })
+    /** The speed the next charged shot leaves at. */
+    this.force = shotForce.min
     const damage = { min: shell.damage.min * model.firepower, max: shell.damage.max * model.firepower }
     this.shells = new ProjectilePool(() => new Shell({ gravity: this.gravity, fall: tank.shellFall, groundAt, damage, random }))
   }
@@ -126,15 +133,37 @@ export default class Tank extends Body {
     return { x: pivot.x + this.gunDirection * Math.cos(this.elevation) * length, y: pivot.y + Math.sin(this.elevation) * length, z: pivot.z }
   }
 
-  /** Fires where the barrel points if it has reloaded, and recoils; returns whether it fired. */
-  shoot() {
+  /** Fires where the barrel points at `speed` if it has reloaded, and recoils; returns whether it fired. */
+  shoot(speed = tank.shellSpeed) {
     if (this.dead || !this.canFire() || !this.reload.ready) return false
     this.reload.start(this.reload.seconds * (this.broken.gun ? this.breakdown.longerReload : 1))
-    const shell = this.shells.fire(this.muzzle, this.barrelYaw, this.elevation, tank.shellSpeed)
+    const shell = this.shells.fire(this.muzzle, this.barrelYaw, this.elevation, speed)
     shell.vx += this.vx
     shell.vz += this.vz
     this.shotsFired++
     this.vx -= this.gunDirection * tank.recoil
+    return true
+  }
+
+  /** Builds up the speed of the next shot while fire is held, up to a full charge. */
+  charge(dt) {
+    this.force = Math.min(shotForce.max, this.force + tank.shellSpeed * tank.force.perSecond * dt)
+  }
+
+  /** Whether fire has been held, so letting it go fires. */
+  get charged() {
+    return this.force > shotForce.min
+  }
+
+  /** The speed of the next shot as a share of a full charge, as the Ustanak guns show it: a tap's share at rest. */
+  get forceShare() {
+    return this.force / shotForce.max
+  }
+
+  /** Fires the charged shot if it can, and the next one starts uncharged; returns whether it fired. */
+  launch() {
+    if (!this.shoot(this.force)) return false
+    this.force = shotForce.min
     return true
   }
 

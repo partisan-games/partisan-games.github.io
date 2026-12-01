@@ -1,4 +1,5 @@
 import Cooldown from '../Cooldown.js'
+import { nearest } from './nearest.js'
 
 /**
  * Seconds between pushes, turns and shots; the share of turns that go back; the share of the tank's ground, behind
@@ -40,9 +41,7 @@ export default class TankAI {
 
   nearestTarget() {
     const { body } = this
-    const distance = target => Math.hypot(target.x - body.x, target.y - body.y)
-    return this.targets.filter(target => target.alive)
-      .reduce((nearest, target) => !nearest || distance(target) < distance(nearest) ? target : nearest, null)
+    return nearest(body, this.targets.filter(target => target.alive))
   }
 
   update(dt) {

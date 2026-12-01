@@ -53,6 +53,7 @@ async function trieste(t) {
   const scene = new Scene()
   t.after(() => scene.end())
   await scene.init()
+  await scene.prepare()
   t.mock.method(scene.ui, 'showMessage', () => {})
   scene.player.health = new Health({ maximum: 1_000_000 })
   scene.session.ready()
@@ -68,7 +69,7 @@ async function trieste(t) {
  */
 async function alone(scene) {
   for (const hostile of [...scene.hostiles]) scene.despawn(hostile)
-  scene.raid.at = Infinity
+  scene.airWaves.next.at = Infinity
   // a vehicle it ran into may have held the tank; with the road clear it gathers its marching speed again
   const { player } = scene
   assert.ok(await watch(scene, { seconds: 5, shots: () => [], done: () => player.march > 0 && player.vx >= player.march * .99 }), 'the tank marches')
@@ -85,6 +86,8 @@ test('Za Trst: far along the road, a shell of the tank flies in view all the way
   // 26.4 m ahead of the muzzle, which a level shell without the speed of the marching tank falls short of
   const target = scene.spawn(scene.bunker('pillbox', player.muzzle.x + 26.4 + 3.08)).body
   target.canFire = () => false
+  // on the road, not beside it: the flight of a level shell is checked here, not the aim up at a roadside bunker
+  target.y = target.size.height / 2
   player.elevation = 0
   player.reload.start(0)
   assert.equal(player.shoot(), true)

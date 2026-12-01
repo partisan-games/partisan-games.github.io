@@ -72,21 +72,24 @@ const states = {
  * fires his gun on his own at the one of `fighters` he aims at, while it is within his reach and cone; flying into a living one of `solids` destroys both, into a wreck damages it once. Its bombs burst on
  * the ground, where `onBombImpact(point)` deals the damage. `clock` is the game clock, and it fires only while
  * `canFire()`. In level flight its wings hold it up; a game that wants it to sink unless it is flown gives `sink`, in
- * metres a second squared.
+ * metres a second squared, one that shows less sky gives a lower `ceiling`, in metres above the ground, and one that
+ * arms it otherwise gives its gun's `ammo`, Infinity for no limit.
  */
 export default class Potez extends Body {
   constructor({ clock, groundAt = () => 0, bounds = { min: -Infinity, max: Infinity }, targets = [], fighters = [],
-    solids = [], canFire = () => true, onBombImpact = () => {}, onGround = false, sink = 0, random = Math.random, view = null,
-    ...rest } = {}) {
+    solids = [], canFire = () => true, onBombImpact = () => {}, onGround = false, sink = 0, ceiling = plane.ceiling,
+    ammo = plane.ammo, random = Math.random, view = null, ...rest } = {}) {
     super({ size: { length: 7.14, height: 3.09, width: 8.86 }, health: plane.health, ...rest, states,
       initial: onGround ? 'idle' : 'move', wreckState: true })
     Object.assign(this, { groundAt, bounds, targets, fighters, solids, canFire, sink })
+    /** How high its engine takes it, in metres above the ground. */
+    this.fullCeiling = ceiling
     this.airspeed = onGround ? 0 : airspeed.start
     /** Speed across the view, on top of the airspeed the view keeps. */
     this.across = 0
     this.vx = this.airspeed
     if (onGround) this.y = groundAt(this.x) + this.size.height / 2
-    this.ammo = plane.ammo
+    this.ammo = ammo
     this.bombs = plane.bombs
     this.bombsDropped = 0
     /** Whether the shot down plane has hit the ground. */
@@ -137,7 +140,7 @@ export default class Potez extends Body {
 
   /** How high it can climb: lower with a damaged engine. */
   get ceiling() {
-    return plane.ceiling * (this.damaged ? plane.damaged.ceiling : 1)
+    return this.fullCeiling * (this.damaged ? plane.damaged.ceiling : 1)
   }
 
   /** Its fastest airspeed: slower with a damaged engine. */

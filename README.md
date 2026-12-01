@@ -32,6 +32,7 @@ To see every background picture in the project, open `/pages/pozadine.html` on t
 See [PLAN](docs/PLAN.md).
 
 - razrađivati postojeće nivoe redom
+- dugmići + i - u katalogu nisu centrirani. centriraj ikonice u dugmetu.
 - art: neki crteži su otišli previše u karikaturu i stilizaciju i odstupili od izvornog realističnog pixel art stila igre. pronađi takve crteže i dodaj u plan popravke. poseban problem je što 2d neprijatelji (nemci, italijani) deluju previše simpatično. ovo je ratna igra, oni su fašisti, osvajači, okupatori i moraju izgledati zlokobno i preteće, ali bez preterivanja. još jedan problem je što su uniforme bez ikakvih oznaka, previše su generičke a nama trebaju istorijske.
 - FINALIZACIJA: final tač scena. proveriti validnost svih naslova i podnaslova na naslovnoj. sadržaj i cilj nekih igara se promenio. ažurirati sve snimke ekrana.
 

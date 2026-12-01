@@ -1,3 +1,5 @@
+import { nearest } from './nearest.js'
+
 /**
  * The observer of a two-seat plane: he aims his gun at the nearest living one of `fighters` that he can fire back at,
  * or at none, and the body fires at it on its own. The body has `alive`, `x`, `y`,
@@ -11,10 +13,7 @@ export default class RearGunner {
 
   update() {
     const { body } = this
-    const distance = fighter => Math.hypot(fighter.x - body.x, fighter.y - body.y)
-    const target = body.alive && this.fighters
-      .filter(fighter => fighter.alive && body.canFireBackAt(fighter))
-      .reduce((nearest, fighter) => !nearest || distance(fighter) < distance(nearest) ? fighter : nearest, null)
+    const target = body.alive && nearest(body, this.fighters.filter(fighter => fighter.alive && body.canFireBackAt(fighter)))
     body.aimBack(target || null)
   }
 }

@@ -1,13 +1,14 @@
 import { icons, iconImages } from '/core/io/icons.js'
 import { drawSky, viewport } from '/core/io/canvas2d.js'
 import Scene2D from '/core/Scene2D.js'
+import { deathScreenDelay } from '/core/constants.js'
 import { healthBar } from '/ui/components.js'
 import { randomInRange } from '/core/utils.js'
 import { assets } from '/config.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import Input from '/core/io/Input.js'
 import { inputLayouts } from '/core/io/inputLayouts.js'
-import { baseControls } from '/ui/Controls.js'
+import { potezControls } from '/ui/Controls.js'
 import { isLocalCoinHost } from '/ui/DevelopmentCoins.js'
 import { sideProjection } from '/core/actor/projection.js'
 import { screenView } from '/core/actor/worldView.js'
@@ -37,8 +38,6 @@ import { missions } from './missions.js'
 import Airfield from './Airfield.js'
 import ParallaxLayer from './ParallaxLayer.js'
 import { texts } from '/scenes/texts.js'
-import { uiTexts } from '/ui/texts.js'
-import { attackLabels } from '/core/io/keys.js'
 
 const text = texts['franjo-kluz']
 
@@ -104,13 +103,11 @@ const diveBomberAltitude = 14.61
 /** A He 111 flies higher, out of the Potez's way, and a Storch low, in metres above the ground. */
 const bomberAltitude = 21
 const scoutAltitude = 13
-/** Seconds between the wreck hitting the ground and the defeat screen, so the crash is seen. */
-const crashScreenDelay = 1.5
 
 export default class FranjoKluzScene extends Scene2D {
   constructor({ manager } = {}) {
     super({
-      controlKeys: { ...baseControls, [attackLabels.Space]: uiTexts.controls.machineGun, [inputLayouts.potez.bombKey]: uiTexts.controls.bomb },
+      controlKeys: potezControls,
       intro: text.intro,
       view,
       phoneView,
@@ -466,7 +463,7 @@ export default class FranjoKluzScene extends Scene2D {
   checkOutcome() {
     if (this.player.wrecked && !this.crashSeen) {
       this.crashSeen = true
-      this.session.gameplay.after(crashScreenDelay, () => this.defeat(this.crashReason ?? text.fallen))
+      this.session.gameplay.after(deathScreenDelay, () => this.defeat(this.crashReason ?? text.fallen))
     }
     this.checkLanding()
   }

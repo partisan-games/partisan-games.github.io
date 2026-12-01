@@ -19,7 +19,7 @@ export const games = {
   ratweek: { year: '1944', title: 'Operation Ratweek', subtitle: 'Warplane' },
   otpisani: { year: '1944', title: 'Liberation of Belgrade', subtitle: 'Kill the Occupier!' },
   tenkici: { year: '1944–1945', title: 'Syrmian Front', subtitle: 'Tank Duel', players: 2 },
-  'to-trieste': { year: '1945', title: 'Trieste Operation', subtitle: 'To Trieste!' },
+  'to-trieste': { year: '1945', title: 'Trieste Operation', subtitle: 'To Trieste!', players: 2 },
   locomotive: { year: '1942', title: 'Partisan Railway', subtitle: 'Locomotive' },
   'liberated-city': { year: '1942', title: 'Bihać Republic', subtitle: 'Liberated City Tour' },
 }

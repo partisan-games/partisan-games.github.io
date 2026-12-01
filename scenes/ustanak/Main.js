@@ -1,3 +1,4 @@
+import { powerBar } from '/ui/components.js'
 import { viewport } from '/core/io/canvas2d.js'
 import Scene2D from '/core/Scene2D.js'
 import { sideProjection } from '/core/actor/projection.js'
@@ -449,11 +450,11 @@ export default class UstanakScene extends Scene2D {
     return /* html */`
     <div aria-label="Round score" class="top-center">${this.score.join(' : ')}</div>
     <div class='top-left'>
-      <progress class="potisak" value="${this.guns[0].force}" max="${mortar.maxForce}"></progress>
+      ${powerBar(this.guns[0].force / mortar.maxForce)}
     </div>
 
     <div class='top-right'>
-      ${this.vsComputer ? '' : `<progress class="potisak" value="${this.guns[1].force}" max="${mortar.maxForce}"></progress>`}
+      ${this.vsComputer ? '' : powerBar(this.guns[1].force / mortar.maxForce)}
     </div>
     `
   }
