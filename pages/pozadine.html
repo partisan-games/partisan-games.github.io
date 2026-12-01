@@ -28,8 +28,8 @@
     const picture = /\.(png|jpe?g|gif|webp)$/i
     /** Ground textures, such as Ustanak's earth layer, are not backgrounds. */
     const groundTexture = /\btlo\b/
-    /** Pictures in the folders that are not shown here (owner's choice), e.g. the mountains, scenery for other games. */
-    const hidden = ['planine.png', 'grad.png', 'batina-1944-pixel.png', 'batina-1944-static.png', 'pozadina-dimi.gif', 'rusevine-varsava.jpg']
+    /** Pictures in the folders that are not shown here (owner's choice): Drvar's mountains, and the town that is the model for Ratweek's art. */
+    const hidden = ['planine.png', 'grad.png']
 
     /** The pictures in `folder`, read from the server's listing of it. */
     async function listed(folder) {

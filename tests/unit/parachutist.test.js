@@ -22,6 +22,19 @@ test('a parachutist sinks at his descent speed, drifting with the wind, and land
   assert.equal(body.x, x, 'once down he no longer drifts')
 })
 
+test('he is down for good wherever he lands, even where his feet come out a rounding above the ground', () => {
+  // (3.109 + .9) - .9 is a little more than 3.109
+  const ground = 3.1090021668989554
+  for (const alive of [true, false]) {
+    const body = new Parachutist({ y: 20, groundAt: () => ground })
+    if (!alive) body.takeHit(body.health.maximum)
+    fall(body, 5)
+    assert.ok(body.feet > ground, 'the rounding this guards against')
+    assert.equal(body.grounded, true)
+    assert.equal(body.landed, alive)
+  }
+})
+
 test('shot dead in the air he still sinks under his canopy and lies where he lands, never landed', () => {
   const body = new Parachutist({ y: 30 })
   body.takeHit(body.health.maximum)

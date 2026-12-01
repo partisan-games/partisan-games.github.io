@@ -430,17 +430,40 @@ test('the mortars stand as far apart on a narrow, a wide and a tall screen, clos
 
 test('a bomb that meets an airplane bursts on it in the air and fells it, digging no crater', t => {
   const scene = createScene(t)
-  const [plane] = scene.airplanes
-  Object.assign(plane, { x: 400, y: 120, width: 120, height: 40, visible: true, alive: true, dx: 0 })
-  const target = scene.projection.toWorld(plane)
-  const ground = scene.groundAt(target.x)
+  const [flyby] = scene.flybys
+  flyby.pass()
+  const { plane } = flyby
+  Object.assign(plane, { x: 10, y: 8 })
+  const ground = scene.groundAt(plane.x)
   const [gun] = scene.guns
-  gun.shells.fire({ x: target.x, y: target.y - 2, z: gun.z }, 0, Math.PI / 2, 20)
+  gun.shells.fire({ x: plane.x, y: plane.y - 2, z: gun.z }, 0, Math.PI / 2, 20)
   const [shell] = gun.shells.projectiles
   for (let step = 0; step < 20 && shell.active; step++) gun.shells.update(.02, gun.targets)
   assert.equal(plane.alive, false, 'the airplane is felled')
   assert.ok(shell.y > ground + 3, 'the bomb burst in the air')
-  assert.equal(scene.groundAt(target.x), ground, 'no crater under it')
+  assert.equal(scene.groundAt(plane.x), ground, 'no crater under it')
+})
+
+test('a felled plane crashes and its wreck stays on the field, that plane not coming again until the next round', t => {
+  const scene = createScene(t)
+  const [flyby] = scene.flybys
+  flyby.pass()
+  const { plane } = flyby
+  plane.x = 30
+  flyby.target.takeHit()
+  for (let step = 0; step < 900 && !plane.settled; step++) {
+    flyby.update(1 / 30)
+    plane.update(1 / 30)
+  }
+  assert.ok(plane.crashed && plane.settled, 'the wreck lies on the ground')
+  assert.ok(plane.x > 0, 'on the field')
+  flyby.chance = 1
+  for (let second = 0; second < 5; second++) flyby.update(1)
+  assert.equal(flyby.plane, plane, 'no new pass while its wreck lies there')
+  scene.roundWinner = 0
+  scene.nextRound()
+  assert.equal(flyby.plane, null, 'the next round clears the wreck')
+  assert.ok(!scene.children.includes(plane))
 })
 
 test('in real time two players fire at once, the second with the arrows and Enter, each again once its shot is over', t => {

@@ -15,7 +15,9 @@ const states = { descend: {}, collapse: {
 /**
  * A soldier hanging under his parachute: he sinks `descent` metres a second, drifting with the wind's `drift`
  * `{ x, z }` metres a second, until his feet reach `groundAt(x, z)`; then he has `landed`, and the scene sends him on
- * as a soldier on foot. Shot dead in the air, he still sinks under his canopy and lies where he lands.
+ * as a soldier on foot. Shot dead in the air, he still sinks under his canopy and lies where he lands. He is `grounded`
+ * with his feet on the ground, and stays so once they have touched it, though his feet worked out from his middle may
+ * then lie a rounding above it.
  */
 export default class Parachutist extends Body {
   constructor({ descent = parachutist.descent, drift = { x: 0, z: 0 }, groundAt = () => 0, size = parachutist.size, ...rest } = {}) {
@@ -24,10 +26,15 @@ export default class Parachutist extends Body {
     this.vx = drift.x
     this.vy = -descent
     this.vz = drift.z
+    this.touchedDown = false
   }
 
   get landed() {
     return this.state === 'landed' || this.state === 'collapse'
+  }
+
+  get grounded() {
+    return this.touchedDown || this.feet <= this.groundAt(this.x, this.z)
   }
 
   get feet() {
@@ -37,20 +44,21 @@ export default class Parachutist extends Body {
   /** A forced landing in a preview has the same ground contact as a natural one; death is terminal. */
   setState(name) {
     if (this.dead && name !== 'dead') return
-    if (name === 'landed' || name === 'collapse') {
-      this.y = this.groundAt(this.x, this.z) + this.size.height / 2
-      this.vx = this.vy = this.vz = 0
-    }
+    if (name === 'landed' || name === 'collapse') this.touchDown()
     super.setState(name)
+  }
+
+  /** His feet on the ground, where he stays. */
+  touchDown() {
+    this.y = this.groundAt(this.x, this.z) + this.size.height / 2
+    this.vx = this.vy = this.vz = 0
+    this.touchedDown = true
   }
 
   update(dt) {
     super.update(dt)
-    if (this.landed) return
-    const ground = this.groundAt(this.x, this.z)
-    if (this.feet > ground) return
-    this.y = ground + this.size.height / 2
-    this.vx = this.vy = this.vz = 0
+    if (this.touchedDown || this.feet > this.groundAt(this.x, this.z)) return
+    this.touchDown()
     if (this.alive) this.setState('collapse')
   }
 }

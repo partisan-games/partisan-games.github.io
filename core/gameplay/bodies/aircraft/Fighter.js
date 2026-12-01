@@ -6,6 +6,7 @@ import Bullet from '../projectiles/Bullet.js'
 import { turn } from '../../angles.js'
 import { advanceCrash, placeWreck } from './wreck.js'
 import { modelStatistics } from '../../modelStatistics.js'
+import { parked } from './parked.js'
 
 /**
  * An enemy fighter: its level speed and the most it climbs or sinks, in metres a second; how far and how far off its
@@ -34,7 +35,8 @@ export const fighterKinds = {
  * nose as often as its guns let it; shot down, it falls and crashes.
  */
 const states = {
-  idle: {},
+  idle: parked,
+  move: {},
   attack: { update: plane => plane.shoot() },
   dead: {},
 }
@@ -47,7 +49,7 @@ const states = {
 export default class Fighter extends Body {
   constructor({ kind = fighterKinds.bf109, clock, targets = [], canFire = () => true, groundAt = () => 0, onCrash = () => {},
     gun = fighter.gun, random = Math.random, view = null, ...rest } = {}) {
-    super({ size: kind.size, health: fighter.health, ...rest, states, wreckState: true })
+    super({ size: kind.size, health: fighter.health, initial: 'move', ...rest, states, wreckState: true })
     this.physical = kind.physical
     Object.assign(this, { targets, canFire, groundAt, onCrash, gun })
     this.crashed = false

@@ -11,8 +11,6 @@ Trajni spisak otvorenih poslova i ideja; završene stavke se uklanjaju, ovaj dok
 | 2 | [AR-02](#ar-02) | Nacrtati standardna stanja koja nedostaju 2D akterima | Codex | 📋 TODO |
 | 3 | [AR-04](#ar-04) | Vratiti realističan stil 2D likova, preteći izgled okupatora i istorijske uniforme | Codex | 📋 TODO |
 | 4 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
-| 5 | [IG-39](#ig-39) | Partizanski Spitfire umesto Poteza u Trieste Operation | Codex, Claude | 📋 TODO |
-| 6 | [IG-40](#ig-40) | Pregledati i po potrebi dovršiti započetu standardnu smrt 2D aviona | Claude | 📋 TODO |
 
 
 ## Održavanje plana
@@ -27,15 +25,13 @@ Ovo je spisak otvorenih poslova, bez istorije. Urađena stavka se briše, a traj
 
 Okvir, logika i izvori su u [KONTEKST](KONTEKST.md#siege-of-kraljevo), a izgled grada u [istraživanju](ISTORIJA.md#kraljevo-oktobar-1941--polazište-za-siege-of-kraljevo).
 
-- [ ] Claude: povezati [pripremljeni model suda](../assets/models/building/town/kraljevo-court/README.md) u [sceni Kraljeva](../scenes/3d-tank/kraljevo.js) umesto privremenog `courtKind = 'building'`. Art je u katalogu: uklonjeni su italijanska tabla i njeno ispupčenje, sačuvani prozori, luk, vrata, UV i razmera od 10 m visine. Registrovati novu vrstu zgrade u [TownHouse](../core3d/actor/buildings/TownHouse.js), sačuvati položaj i ugao na trgu i proveriti oslonac, sudare i izgled iz prilazne ulice; originalni model `building` ostaje za druge potrošače. Ovo je tipska adaptacija, ne dokumentovana rekonstrukcija stvarnog suda 1941.
-
 <a id="ar-02"></a>
 ### AR-02 · Standardna stanja 2D aktera
 
 Pregled 2D kataloga prema [standardnim stanjima](ARHITEKTURA.md#standardna-stanja-aktera): ovim akterima nedostaju nacrtani klipovi. Crteži idu po [pravilima arta](ART.md), bez improvizovanih oblika.
 
-- [ ] Claude: u postojeću pripremu [klečanja](../assets/images/sources/talijani/ustanak-strelac/prepare.py) i [hoda](../assets/images/sources/talijani/ustanak-strelac/walk/prepare.py) uključiti završno ujednačavanje razmere iz [metapodataka](../assets/images/sources/talijani/ustanak-strelac/scale-alignment/generation.json), da ponovno pokretanje ne vrati stare prekrupne poze. Završni atlasi i tačka pucnja već su pripremljeni; proveriti očuvanje reda hoda, oslonca i identičnih krajnjih poza `crouch` → `standUp` → `idle`. Codex ne menja skripte.
-- [ ] Pregledati sve aktere u katalogu i dodati efekat pucanja svima kojima nedostaje: kratak zaseban bljesak na stvarnom vrhu cevi, usklađen sa trenutkom pucnja, pogledom i smerom. Koristiti postojeće efekte igre i zajednički kod za igru i katalog, bez ponavljanja po akterima; razlike zadavati podacima. Bljesak nije deo crteža aktera.
+- [ ] Codex: nacrtati idle sa disanjem i sitnim pokretima, u istoj razmeri, osloncu i stilu kao hod i pucanj istog aktera, svima koji sada imaju samo jednu nepomičnu sličicu: [Pešadijski strelac, mitraljezac, strelac sa rancem i podoficir](../core/actor/advanceArt.js) (bočno), [Kerović i Kerović u uniformi](../core/actor/soldiers/kerovicArt.js) (bočno i spreda), [Strelac (šajkača)](../core/actor/soldiers/cetnikArt.js) (bočno i spreda), [Pešadijski strelac (rov)](../core/actor/soldiers/frontStandingArt.js) (spreda), [Lovački strelac (šinjel)](../core/actor/soldiers/frontEnemyArt.js) (spreda) i [Padobranski strelac (brkovi)](../core3d/actor/soldiers/CoverSoldierSprite.js).
+- [ ] Pregledati 3D aktere u katalogu i dodati efekat pucanja svima kojima nedostaje: kratak zaseban bljesak na stvarnom vrhu cevi, usklađen sa trenutkom pucnja, pogledom i smerom, preko zajedničkog koda, sa razlikama u podacima. 2D akteri ga dobijaju iz [mitraljeza aviona](../core/actor/aircraft/AircraftGun.js) i [bljeska na izlazu metka](../core/actor/effects/LaunchFlashes.js).
 
 <a id="ar-04"></a>
 ### AR-04 · Realistični likovi i istorijske uniforme
@@ -69,28 +65,8 @@ Odloženo. Bot igra nivo stotinama puta kroz logiku igre, bez pregledača, sa dv
 - [ ] Napisati bota i taktike za Kraljevo, pa za ostale igre.
 - [ ] Uvesti podešavanje tri nivoa težine za sve igre: jedan modul sa tri nivoa kao množiocima štete, preciznosti i reakcije neprijatelja i zdravlja igrača, srednji je današnja igra, sačuvan u [podešavanjima](../ui/settings.js); svaka igra ga primenjuje na svoja tri-četiri mesta ([pravilo](ARHITEKTURA.md#obrasci-pri-nadogradnji)), a izbor na ekranu traži odobren tekst. Bot meri svaki nivo posebno.
 
-<a id="ig-39"></a>
-### IG-39 · Spitfire u Trieste Operation
-
-Avion u [Trieste Operation](../scenes/to-trieste/Main.js) je privremeno Potez 25 iz Franjo Kluz, koji ne pripada 1945; pravila igre su u [KONTEKST](KONTEKST.md#trieste-operation-za-trst).
-
-- [ ] Claude: Spitfire zamenjuje Potez u bočnom prikazu, sa istim upravljanjem (`PlaneKeys`), i sliku izbora na početnom ekranu; puca iz 20 mm topova (`hits.cannon20`, probijaju oklop), sa neograničenom municijom. [Telo sa pilotom](../assets/images/game-ready/avioni/spitfire-partisan.webp) i [četiri kadra odvojene elise](../assets/images/game-ready/avioni/spitfire-partisan-propeler-sprites.webp) pripremljeni su i prikazani u katalogu. [Metapodaci](../assets/images/sources/partizani/spitfire-side/generation.json): telo 411×113 px sa vidljivom dužinom 403 px za 9,12 m, središte elise na telu `(383, 64)`, atlas 104×136 px, četiri ćelije 26×136 px sa središtem `(13, 68)` i ciklusom 120 ms. Zadržati oslonac i razmeru kroz zajednički prikaz; kataloška stavka trenutno prikazuje samo art, bez borbene logike.
-
-- [ ] Claude: pri povezivanju Spitfirea upotrebiti i [oštećenu sliku](../assets/images/game-ready/avioni/spitfire-partisan-damaged.webp) i [atlas stanja](../assets/images/game-ready/avioni/spitfire-partisan-states.webp) iz [metapodataka](../assets/images/sources/partizani/avioni/spitfire-states/generation.json): tri reda 480×192 px (`idle`, trajno oštećenje, hladna olupina), ispravno telo na `(34, 40)`, linija tla 170. [Zasebna olupina](../assets/images/game-ready/avioni/spitfire-partisan-wreck.webp) koristi sidrište `(240, 170)`. Crteži su u istoj kataloškoj stavci; postojeća zajednička fizika i efekti vode pad, vatru i dim, bez ponavljanja logike po avionu.
-
-<a id="ig-40"></a>
-### IG-40 · Predaja započetog koda za smrt 2D aviona
-
-Claude preuzima postojeće izmene iz zasebnog WIP komita na `main`, radi prenosa na drugu mašinu. Pre završnih provera uskladiti lokalne komite sa novijim udaljenim `main`. Codex je zaustavio kodiranje prema [podeli uloga](../AGENTS.md); ovo je predaja postojećih izmena, bez tvrdnje da je kod završen ili da su završne provere prošle. Odobreni art Fiata CR.42 i IMAM-a Ro.57 ostaje sačuvan. Ne počinjati posao iznova: prvo utvrditi šta je već završeno i dovršiti samo ono što nedostaje.
-
-- [ ] Pregledati [zajedničku fiziku pada i udara](../core/gameplay/bodies/aircraft/wreck.js) i njenu primenu na lovce, bombardere, izviđača i Potez. Ugovor je u [arhitekturi](ARHITEKTURA.md#standardna-stanja-aktera): dodir obrisa s tlom, jedan događaj udara, nizak odskok i kratko klizanje zavisni od brzine, zatim smirivanje; hladni `wreck` miruje bez efekata.
-- [ ] Pregledati [prikaz aviona iz atlasa](../core/actor/aircraft/PictureAircraftSprite.js), zadržavanje olupine posle udara, oslonac na tlu i Potezov prelaz `falling` → `dead`; završni vizuelni pregled ostalih aviona posle uopštavanja nije urađen.
-- [ ] Proveriti pokrivenost svih 2D aviona, posebno starijeg [Airplane](../core/objects/Airplane.js) u Ustanku i pogleda odozgo; dopuniti povezivanje gde je potrebno, uz jednu zajedničku logiku i podatke za razlike.
-- [ ] Pregledati i po potrebi dopuniti [zajedničke provere pada](../tests/unit/aircraftCrash.test.js), [italijanske avione](../tests/unit/italianAircraftArt.test.js), provere pojedinačnih tela i [Franju Kluza](../tests/unit/franjoKluz.test.js). Posebno proveriti izmenu testa položaja aerodroma, koji sada izoluje borbu da bi proveravao živ let; ne predstavljati ga kao proveru preživljavanja. Izvršiti odgovarajuće provere i uskladiti dokumentaciju pre zatvaranja stavke.
-
 ## Ideje za kasnije
 
-- **Claude — Molotovljev koktel u Otpisanima:** vlasnik je obezbedio crtež i traži povezivanje sa igrom. [Zapaljena flaša](../assets/images/game-ready/predmeti/molotov/lit.webp) je u katalogu, pripremljena je i [nezapaljena](../assets/images/game-ready/predmeti/molotov/unlit.webp); [poreklo, mere i priprema](../assets/images/sources/predmeti/molotov/ocal/source.json). U [ThrownGrenade](../scenes/otpisani/ThrownGrenade.js) i [Main](../scenes/otpisani/Main.js) zameniti današnji svežanj bombi Molotovljevim koktelom. Pogodak pali tenk i oklopna vozila, koja izgore za nekoliko sekundi; koristiti postojeći zajednički plamen i logiku oštećenja, bez kopiranja koda po vozilu. Sačuvati putanju bacanja, potrošnju i dopunu zaliha, dogovoreno dejstvo na pešadiju i uslove završetka; proveriti jedan udar po bacanju, oba smera vozila, pauzu, reset i konačnu hladnu olupinu. Codex je pripremio slike i katalog; kodiranje preuzima Claude.
 - **Claude — prskanje vode:** [nacrtani atlas](../assets/images/game-ready/effects/water-splash/splash.webp) je u katalogu; povezati ga umesto proceduralnog vodenog pogotka u [WaterEffects](../scenes/camac/WaterEffects.js), preko postojećeg zajedničkog prikaza efekata. [Metapodaci](../assets/images/sources/effects/water-splash/generation.json) daju sidrište i osam faza od ukupno 640 ms; poslednje četiri prazne ćelije služe samo pauzi kataloškog ponavljanja. Proveriti položaj na vodi, skaliranje, pauzu i uklanjanje posle kraja; trag čamca je zaseban efekat.
 - **Čamac:** dodatni desanti na Brač, Mljet i Korčulu ([kontekst](KONTEKST.md#assault-on-šolta-čamac)), uz istorijsku proveru.
 - **Battle for Jablanica:** kampanja kroz Prozor, Ramu i Jablanicu, možda i zasedu kod Drežnice, sa kolonom kamiona koja se probija putem uz reku; svaka etapa sa svojim događajem ([istorijske granice](ISTORIJA.md#neretva-februar-1943--polazište-za-battle-for-jablanica)).

@@ -5,7 +5,7 @@ import { loadAtlas } from './helpers/atlas.js'
 
 before(() => createPageElements())
 
-test('the Italian aircraft load the 2× redraws at their original sizes in Ustanak, and the catalog fighters draw the same pictures', async t => {
+test('the Italian planes over Ustanak are the catalog fighters, with their bodies and pictures', async t => {
   const { default: Ustanak } = await import('/scenes/ustanak/Main.js')
   const { aircraft } = await import('/catalog/stories/ustanak.js')
   const { default: Stage2D } = await import('/catalog/Stage2D.js')
@@ -13,19 +13,15 @@ test('the Italian aircraft load the 2× redraws at their original sizes in Ustan
   scene.init()
   scene.clear = () => {}
   t.after(() => scene.end())
-  const originals = [[272, 120, .85, -240], [458, 131, .66, -320]]
   for (const [i, story] of aircraft.entries()) {
-    const [width, height, scale, speed] = originals[i]
-    const plane = scene.children.find(view => view.image?.src.endsWith(`/${story.id}.webp`))
-    assert.ok(plane, story.id)
-    loadAtlas(plane, width * 2, height * 2)
-    assert.deepEqual([plane.width, plane.height, plane.dx], [width * scale, height * scale, speed])
-
+    const flyby = scene.flybys[i]
+    flyby.pass()
     const stage = new Stage2D({ pxPerMeter: story.pxPerMeter })
     stage.clear = stage.draw = () => {}
     t.after(() => stage.end())
     const fighter = story.create(stage, story.way)
-    assert.equal(stage.children.find(view => view.body === fighter).image.src, plane.image.src)
+    assert.equal(flyby.view.image.src, stage.children.find(view => view.body === fighter).image.src, story.id)
+    assert.deepEqual(flyby.plane.size, fighter.size)
   }
 })
 
@@ -160,7 +156,7 @@ test('neretva: the Germans hold the trenches first, the partisans cross the rive
   scene.update(1)
   assert.deepEqual([...factions()], [], 'the trenches stand empty while the partisans cross')
   assert.deepEqual(scene.battlefield.impacts, [], 'the shell marks stay on the former battlefield')
-  assert.ok(scene.background.image.src.endsWith('/neretva-late-winter-1943-pixel.png'))
+  assert.ok(scene.background.image.src.endsWith('/neretva-late-winter-1943-pixel.webp'))
   assert.equal(scene.ui.showMessage.mock.callCount(), 1)
   const held = scene.preostaloVreme
   for (let i = 0; i < 9; i++) scene.update(1)

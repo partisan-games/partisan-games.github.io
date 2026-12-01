@@ -49,7 +49,7 @@ const hud = [
   }],
   ['Municija i bombe', () => `<div><img src="${assets.images}${iconImages.ammunition}" alt="Rounds" width="32" height="8"> 120
     <br>${icons.bomb.repeat(3)}</div>`],
-  ['Bombe (Otpisani)', () => `<button class="hud-button" aria-label="Grenades" aria-pressed="true">${icons.grenade} 3</button>`],
+  ['Molotovljevi kokteli (Otpisani)', () => `<button class="hud-button" aria-label="Molotov cocktails" aria-pressed="true"><img src="${assets.images}${iconImages.molotov}" alt="" width="40" height="40"> 3</button>`],
   ['Kontrole', classes => {
     const controls = new Controls({ controlKeys: baseControls, positionClass: '', canToggle: () => true })
     controls.stopRestyling()
@@ -62,7 +62,7 @@ const hud = [
 ]
 
 /** Names on the page for the UI pictures known in code by another name. */
-const pictureNames = { sight: 'Nišan' }
+const pictureNames = { sight: 'Nišan', molotov: 'Molotovljev koktel' }
 
 /** The picture shown while a game loads, and every UI picture. */
 const pictures = [

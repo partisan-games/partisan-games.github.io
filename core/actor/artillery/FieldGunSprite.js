@@ -6,6 +6,7 @@ import { gunShape } from '/core/gameplay/bodies/artillery/FieldGun.js'
 import ArtClip from '/core/actor/ArtClip.js'
 import { actorArt } from '../reinforcementArt.js'
 import DamageSmoke from '../effects/DamageSmoke.js'
+import LaunchFlashes, { cannonFlash } from '/core/actor/effects/LaunchFlashes.js'
 
 const wreck = {
   src: 'game-ready/wrecks/field-gun.webp', width: 500, height: 260, anchor: { x: 240, y: 164.5 },
@@ -33,6 +34,7 @@ export default class FieldGunSprite extends BodySprite {
     this.shotSound = new Sound('cannon-shot.mp3', { profile: 'cannon', spatial: { getPosition: () => this.muzzle } })
     this.sounds.push(this.shotSound)
     this.shotsSeen = body.shotsFired
+    this.children.push(new LaunchFlashes(this, [body.shells], cannonFlash))
     this.update(0)
   }
 

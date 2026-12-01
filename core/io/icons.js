@@ -23,6 +23,8 @@ export const iconImages = Object.freeze({
   ammunition: 'game-ready/projektili/granata.webp',
   coin: 'ui/coin.gif',
   coinStill: 'ui/coin-still.png',
+  /** The unlit Molotov cocktail, at its own size: 40 px with a transparent border. */
+  molotov: 'game-ready/predmeti/molotov/unlit.webp',
   /** The one gun sight: in the middle of a first-person view, and the pointer where the player aims with the mouse. */
   sight: 'ui/crosshair.png',
 })

@@ -2,6 +2,7 @@ import BodySprite from '/core/actor/BodySprite.js'
 import BombSprite from '/core/actor/projectiles/BombSprite.js'
 import Explosion from '/core/actor/effects/Explosion.js'
 import AircraftPropellers from './AircraftPropellers.js'
+import { engineRunning } from '/core/gameplay/bodies/aircraft/parked.js'
 
 const src = 'game-ready/avioni/ju87.webp'
 /** A crash burst is drawn this far above the ground, in pixels, so the fire stands on it. */
@@ -39,7 +40,7 @@ export default class DiveBomberSprite extends BodySprite {
   update(dt) {
     super.update(dt)
     const { body } = this
-    this.propellers.update(dt, body.alive)
+    this.propellers.update(dt, engineRunning(body))
     if (body.crashed && !this.crashSeen) this.burst.start(this.x, this.y - burstLift)
     this.crashSeen = body.crashed
   }

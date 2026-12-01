@@ -7,6 +7,7 @@ import Explosion from '/core/actor/effects/Explosion.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import { assets } from '/config.js'
 import { wreckFor } from '/core/actor/wreckView.js'
+import LaunchFlashes from '/core/actor/effects/LaunchFlashes.js'
 
 /** The plane in partisan markings, and in the NDH markings it flew in until it went over to the partisans. */
 export const markings = {
@@ -68,6 +69,7 @@ export default class PotezSprite extends BodySprite {
     this.crewTime = 0
     this.propellerTurn = 0
     this.seen = { shots: body.shotsFired, alive: body.alive, wrecked: body.wrecked }
+    this.children.push(new LaunchFlashes(this, [body.bullets, body.rearBullets]))
     // on the airframe from the first frame, the one drawn behind the start screen before the game runs
     this.placeParts()
   }

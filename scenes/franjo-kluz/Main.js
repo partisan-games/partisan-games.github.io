@@ -13,7 +13,7 @@ import { isLocalCoinHost } from '/ui/DevelopmentCoins.js'
 import { sideProjection } from '/core/actor/projection.js'
 import { screenView } from '/core/actor/worldView.js'
 import Body from '/core/gameplay/bodies/Body.js'
-import Potez, { plane } from '/core/gameplay/bodies/aircraft/Potez.js'
+import Potez from '/core/gameplay/bodies/aircraft/Potez.js'
 import DiveBomber from '/core/gameplay/bodies/aircraft/DiveBomber.js'
 import LevelBomber from '/core/gameplay/bodies/aircraft/LevelBomber.js'
 import Scout from '/core/gameplay/bodies/aircraft/Scout.js'
@@ -259,8 +259,9 @@ export default class FranjoKluzScene extends Scene2D {
 
   /** A gunner for an armed enemy: the flak leads the plane with its slow shell; the Ju 87s dive on it on the ground. */
   gunnerFor(body) {
-    if (body instanceof DiveBomber || body instanceof LevelBomber) return new Gunner(body, this.groundedPlane())
-    return new Gunner(body, this.player, body instanceof Flak ? lead(flak.shellSpeed) : undefined)
+    const rest = this.raiders.some(raider => raider.body === body) ? 'move' : 'idle'
+    if (body instanceof DiveBomber || body instanceof LevelBomber) return new Gunner(body, this.groundedPlane(), { rest })
+    return new Gunner(body, this.player, { rest, ...body instanceof Flak && { aim: lead(flak.shellSpeed) } })
   }
 
   /** Every living target whose body reaches into a burst at `point` is destroyed. */
@@ -512,7 +513,7 @@ export default class FranjoKluzScene extends Scene2D {
     const { bombs, ammo, health } = this.player
     return /* html */`
       <div class="top-left">
-        ${healthBar(health.current / plane.health)}
+        ${healthBar(health.current / health.maximum)}
         <div>
           <img src="${assets.images}${iconImages.ammunition}" alt="Rounds" width="32" height="8"> ${ammo}
           <br>${icons.bomb.repeat(bombs)}

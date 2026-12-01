@@ -114,7 +114,7 @@ export default class Waves {
     const view = new AttackPlaneSprite(body, { src, projection: this.projection, roundArt: aircraftRoundArt.enemy })
     const position = t => this.projection.toWorld(path(t))
     const flight = new PathFlight(body, { position, delay })
-    return { type, body, view, flight, gunner: new Gunner(body, this.nearestPilot(body)), entered: false }
+    return { type, body, view, flight, gunner: new Gunner(body, this.nearestPilot(body), { rest: 'move' }), entered: false }
   }
 
   /** A formation is down when none of its planes flies; the one alive in the last frame fell last. */

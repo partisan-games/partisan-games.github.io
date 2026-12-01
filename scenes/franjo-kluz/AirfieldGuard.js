@@ -38,7 +38,7 @@ export default class AirfieldGuard {
     for (const { body } of this.guards) {
       if (body.role) {
         body.aimAt(body.ahead(15))
-        body.setState(body.role === 'loader' ? (this.underAttack() ? 'idle' : 'work') : this.underAttack() ? 'attack' : 'idle')
+        body.setState(body.role === 'loader' ? (this.underAttack() ? 'idle' : 'special') : this.underAttack() ? 'attack' : 'idle')
         continue
       }
       if (body.alive && body.state !== wanted && body.state !== 'kneel') body.setState(wanted)

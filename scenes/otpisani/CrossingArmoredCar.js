@@ -19,7 +19,7 @@ const burst = .4
 /**
  * A German armoured car (`armoredCar`, the Sd.Kfz. 222) or half-track (`halftrack`, the Sd.Kfz. 251) that crosses the
  * street as the tank does, at its own speed and size in metres, `pixelsPerMeter` on the screen, its wheels on `feet`:
- * bullets glance off it and grenades wreck it, which leaves it burnt out where it stopped. While it is in
+ * bullets glance off it and a Molotov cocktail burns it out where it stops. While it is in
  * sight of the `camera` (`cameraX`, `width`) it fires, each burst hitting the player through `onShot(damage)`.
  */
 export default class CrossingArmoredCar extends CrossingVehicle {
@@ -28,7 +28,7 @@ export default class CrossingArmoredCar extends CrossingVehicle {
     super({ ...place, speed, length: size.length, durability: kind, gun: new VehicleGun(guns[kind]) })
     this.picture = gunCarrierPictures[kind]
     this.sheet = new ActorAtlas(this.picture)
-    this.children = [this.sheet]
+    this.children.push(this.sheet)
     this.shotSound = new Sound('rafal.mp3', { profile: 'rifle', spatial: { getPosition: () => ({ x: this.x, y: this.feet }) } })
     this.sounds = [this.shotSound]
     this.onShot = onShot

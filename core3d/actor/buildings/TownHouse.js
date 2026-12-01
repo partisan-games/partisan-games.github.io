@@ -13,6 +13,7 @@ export const townHouses = {
   cornershop: { name: 'Kuća (radnja)', height: 9 },
   'storey-house': { name: 'Spratnica', height: 9 },
   building: { name: 'Zgrada', height: 10, obj: true },
+  'kraljevo-court': { name: 'Sud u Kraljevu', height: 10, obj: true },
   apartment: { name: 'Stambena zgrada', height: 13 },
   'european-building': { name: 'Gradska zgrada', height: 13 },
   cabin: { name: 'Brvnara', height: 5 },
@@ -27,9 +28,6 @@ export function modelOf(kind) {
   const model = { file: `${path}.${obj ? 'obj' : 'fbx'}`, size: height, fitVisible: true, receiveShadow: true }
   return obj ? { ...model, mtl: `${path}.mtl` } : model
 }
-
-/** What to load; a game awaits requestModels(models) before it makes a house. */
-export const models = Object.keys(townHouses).map(modelOf)
 
 /** A house of `kind`, one of `townHouses`, standing on the ground at its middle, its front toward +z. */
 export default class TownHouse {

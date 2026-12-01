@@ -60,9 +60,9 @@ test('flying level, shot down or after the result a Ju 87 drops no bomb', () => 
 test('a gunner dives the Ju 87 on a ground target ahead within its reach, and on nothing else', () => {
   const { body, live } = bomberAlone()
   const target = { x: 300, y: 0, alive: true }
-  const gunner = new Gunner(body, target)
+  const gunner = new Gunner(body, target, { rest: 'move' })
   live(1, gunner)
-  assert.equal(body.state, 'idle', 'behind and far')
+  assert.equal(body.state, 'move', 'behind and far')
   target.x = body.x - 10.71
   live(1 / 30, gunner)
   assert.equal(body.state, 'attack')

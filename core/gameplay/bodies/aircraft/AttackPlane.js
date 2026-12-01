@@ -4,6 +4,7 @@ import ProjectilePool from '../projectiles/ProjectilePool.js'
 import Bullet from '../projectiles/Bullet.js'
 import { hullEntry } from '../projectiles/hits.js'
 import { hits, toughness } from '../../durability.js'
+import { parked } from './parked.js'
 
 /** Its bullets' speed in metres a second. */
 export const attackPlane = { bulletSpeed: 35 }
@@ -27,7 +28,8 @@ export const attackPlaneKinds = {
  * flies on straight ahead.
  */
 const states = {
-  idle: {},
+  idle: parked,
+  move: {},
   attack: { update: plane => plane.shoot() },
   dead: {
     enter: plane => {
@@ -44,7 +46,7 @@ const states = {
 export default class AttackPlane extends Body {
   constructor({ kind = attackPlaneKinds.fighter, clock, targets = [], canFire = () => true, damage = hits.machineGun.damage, random = Math.random, view = null,
     distanceScale = 1, onBulletHit, ...rest } = {}) {
-    super({ size: kind.size, health: kind.health, bulletShare: kind.bulletShare, yaw: -Math.PI / 2, ...rest, states })
+    super({ size: kind.size, health: kind.health, bulletShare: kind.bulletShare, yaw: -Math.PI / 2, initial: 'move', ...rest, states })
     Object.assign(this, { kind, targets, canFire, random, distanceScale })
     this.aim = null
     this.gunIndex = 0

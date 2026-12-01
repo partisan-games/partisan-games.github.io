@@ -26,7 +26,7 @@ export default class CrossingTank extends CrossingVehicle {
     super({ ...place, speed, length: sprite.worldWidth, durability: 'mediumTank', gun: new VehicleGun(gun) })
     this.sprite = sprite
     this.flash = new MuzzleFlash(place.camera)
-    this.children = [...sprite.children, this.flash]
+    this.children.push(...sprite.children, this.flash)
     this.shotSound = new Sound('cannon-shot.mp3', { profile: 'cannon', spatial: { getPosition: () => this.muzzle } })
     this.sounds = [this.shotSound]
     this.onShot = onShot
@@ -78,17 +78,21 @@ export default class CrossingTank extends CrossingVehicle {
     return true
   }
 
+  /** Set alight, the commander looking out falls with it, as to a bullet. */
+  ignite(x, y) {
+    if (!super.ignite(x, y)) return false
+    this.commanderHit ??= 0
+    return true
+  }
+
   /** The commander looks out, then takes the hit and hangs over the hatch. */
   get crewPose() {
-    if (this.commanderHit === null) return { crewName: 'idle', crewTime: this.travelTime }
-    const hit = this.sprite.crew.seconds('hit')
-    return this.commanderHit < hit ? { crewName: 'hit', crewTime: this.commanderHit }
-      : { crewName: 'dead', crewTime: this.commanderHit - hit }
+    return this.sprite.crewPose(this.commanderHit, this.travelTime)
   }
 
   render(ctx) {
     const condition = this.destroyed ? 'dead' : this.health.current < this.health.maximum ? 'damaged' : undefined
     this.sprite.draw(ctx, { name: 'drive', time: this.travelTime, x: this.x, y: this.feet,
-      scale: this.pixelsPerMeter, flip: this.direction, condition, ...this.crewPose })
+      scale: this.pixelsPerMeter, flip: this.direction, condition, ...this.crewPose, crewVisible: !this.destroyed })
   }
 }

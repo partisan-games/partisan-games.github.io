@@ -2,6 +2,7 @@ import Body from '../Body.js'
 import Bomb, { bombPull, fallTime } from '../projectiles/Bomb.js'
 import { advanceCrash, placeWreck } from './wreck.js'
 import { toughness } from '../../durability.js'
+import { parked } from './parked.js'
 
 /**
  * A He 111: its level speed in metres a second; how many bombs a pass drops, one each `interval` seconds; how far
@@ -17,7 +18,7 @@ export const levelBomber = {
  * near the aimed point; shot down, it falls and crashes.
  */
 const states = {
-  idle: { update: plane => plane.cruise() },
+  idle: parked,
   move: { update: plane => plane.cruise() },
   attack: {
     update: (plane, dt) => {
@@ -36,10 +37,10 @@ const states = {
  */
 export default class LevelBomber extends Body {
   constructor({ canFire = () => true, groundAt = () => 0, onImpact = () => {}, onCrash = () => {}, ...rest } = {}) {
-    super({ size: levelBomber.size, ...toughness('bomber'), ...rest, states, wreckState: true })
+    super({ size: levelBomber.size, ...toughness('bomber'), initial: 'move', ...rest, states, wreckState: true })
     Object.assign(this, { canFire, groundAt, onCrash })
     this.crashed = false
-    this.bombs = Array.from({ length: levelBomber.bombs }, () => new Bomb({ gravity: this.gravity, groundAt, onImpact }))
+    this.bombBay = Array.from({ length: levelBomber.bombs }, () => new Bomb({ gravity: this.gravity, groundAt, onImpact }))
     this.enter()
   }
 
@@ -93,7 +94,7 @@ export default class LevelBomber extends Body {
 
   /** Lets the next bomb go, if it may and has one. */
   drop() {
-    const next = this.bombs.find(round => !round.active)
+    const next = this.bombBay.find(round => !round.active)
     if (!this.loaded || !next || !this.canFire()) return
     next.release({ x: this.x, y: this.y, z: this.z }, this)
     this.loaded--
@@ -105,6 +106,6 @@ export default class LevelBomber extends Body {
   update(dt) {
     if (this.dead) advanceCrash(this, dt, step => super.update(step))
     else super.update(dt)
-    this.bombs.forEach(round => round.update(dt))
+    this.bombBay.forEach(round => round.update(dt))
   }
 }

@@ -4,6 +4,7 @@ import ProjectilePool from '../projectiles/ProjectilePool.js'
 import FallingBomb, { fallingBomb } from '../projectiles/FallingBomb.js'
 import { bombPull } from '../projectiles/Bomb.js'
 import { toughness } from '../../durability.js'
+import { parked } from './parked.js'
 
 /**
  * Measured from the earlier warplane, which flew on into the screen while the world came at it: its `speed` in
@@ -18,8 +19,9 @@ export const warplane = { speed: 40, height: 60, reload: .5, steering: 12, braki
 /** A model as the plain warplane, a bomber: its speed, firepower and rate of bombs as shares, and its toughness. */
 const plainPerformance = { speed: 1, ...toughness('bomber'), firepower: 1, bombRate: 1 }
 
-/** It flies, comes down to land, or is shot down. */
+/** It stands parked, flies, comes down to land, or is shot down. */
 const states = {
+  idle: parked,
   move: {},
   land: {},
   dead: {},
@@ -36,7 +38,7 @@ export default class Warplane extends Body {
   constructor({ clock, limit = 50, height = warplane.height, groundAt = () => 0, targets = [],
     size = { length: 6, height: 2, width: 6 }, launchHeight = -size.height * .33, performance = {}, ...rest } = {}) {
     const model = { ...plainPerformance, ...performance }
-    super({ size, health: model.health, bulletShare: model.bulletShare, y: height, yaw: Math.PI / 2, ...rest, states })
+    super({ size, health: model.health, bulletShare: model.bulletShare, y: height, yaw: Math.PI / 2, initial: 'move', ...rest, states })
     Object.assign(this, { limit, targets, groundAt, launchHeight, performance: model, speed: warplane.speed * model.speed })
     this.heights = { min: height / 2, max: height * 2 }
     this.velocity = { x: 0, y: 0 }
@@ -112,7 +114,7 @@ export default class Warplane extends Body {
         this.y = Math.max(this.groundAt(this.x, this.z) + this.size.height * 2 / 3, this.y - this.speed * warplane.sink * dt)
         if (this.dead) this.roll -= warplane.crashRoll * dt
       } else this.speed = Math.max(0, this.speed - warplane.brake * dt)
-    } else {
+    } else if (this.state !== 'idle') {
       // its right, flying into the screen, is +x
       this.move('x', this.steering.across * this.speed, dt, -this.limit, this.limit)
       this.move('y', this.steering.climb * this.speed * .5, dt, this.heights.min, this.heights.max)

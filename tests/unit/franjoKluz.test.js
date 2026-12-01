@@ -4,14 +4,14 @@ import { hits, bulletDamage } from '/core/gameplay/durability.js'
 import { createPageElements } from './helpers/dom.js'
 import { icons } from '/core/io/icons.js'
 
-let continueWithMission, missions, layout, raids, plane, airspeed, FranjoKluzScene, Flak, sideSoldiers, Sentry, Gunner
+let continueWithMission, missions, layout, raids, plane, planeKinds, airspeed, FranjoKluzScene, Flak, sideSoldiers, Sentry, Gunner
 
 /** Pixels a metre in the scene. */
 const P = 30.8
 
 before(async() => {
   createPageElements()
-  ;({ plane, airspeed } = await import('/core/gameplay/bodies/aircraft/Potez.js'))
+  ;({ plane, airspeed, planeKinds } = await import('/core/gameplay/bodies/aircraft/Potez.js'))
   ;({ default: Flak } = await import('/core/gameplay/bodies/artillery/Flak.js'))
   ;({ sideSoldiers } = await import('/core/gameplay/bodies/soldiers/SideSoldier.js'))
   ;({ default: Sentry } = await import('/core/gameplay/controllers/Sentry.js'))
@@ -62,7 +62,7 @@ test('airfield loaders work in peace and take cover during a raid while the new 
   assert.ok(loaders.length > 0 && gunners.length > 0)
   t.mock.method(scene.guard, 'underAttack', () => false)
   play(scene, .1)
-  assert.ok(loaders.every(({ body }) => body.state === 'work' && body.shotsFired === 0))
+  assert.ok(loaders.every(({ body }) => body.state === 'special' && body.shotsFired === 0))
   t.mock.method(scene.guard, 'underAttack', () => true)
   play(scene, .1)
   assert.ok(loaders.every(({ body }) => body.state === 'idle' && body.shotsFired === 0))
@@ -123,7 +123,7 @@ test('the airfield stays at its place in the world while the plane flies on', t 
     play(scene, 1 / 30)
   }
   assert.equal(scene.aerodrom.x, airfieldX)
-  assert.equal(scene.player.alive, true)
+  assert.equal(scene.player.alive, true, 'the isolated flight ran its whole course')
   assert.ok(scene.cameraX > airfieldX, 'the plane has flown past it')
 })
 
@@ -266,7 +266,7 @@ test('the ruin never comes back over the airfield or its runway, and the plane c
 
 test('the corner shows the plane health, then rounds left above bombs left', t => {
   const scene = createScene(t)
-  scene.player.takeHit(plane.health * .6)
+  scene.player.takeHit(planeKinds.potez25.health * .6)
   scene.player.bombs = 2
   scene.player.ammo = 37
   const hud = scene.sceneUI()
@@ -533,7 +533,7 @@ test('a shot down raider wreck damages the plane once, a live raider destroys it
   player.checkCollisions()
   player.checkCollisions()
   assert.equal(player.alive, true)
-  assert.equal(player.health.current, plane.health - plane.wreckDamage, 'hit once')
+  assert.equal(player.health.current, planeKinds.potez25.health - plane.wreckDamage, 'hit once')
 
   const live = airRaid(t)
   play(live, 1 / 30)

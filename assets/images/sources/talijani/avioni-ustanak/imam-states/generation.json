@@ -21,7 +21,6 @@
   ],
   "ground": 320,
   "outputs": {
-    "damaged": "assets/images/game-ready/avioni/imam-ro57-damaged.webp",
     "atlas": "assets/images/game-ready/avioni/imam-ro57-states.webp"
   },
   "clips": {
@@ -31,8 +30,7 @@
     "wreck": 2
   },
   "consumers": {
-    "catalog": "PictureAircraftSprite: damaged in flight; wreck only after crash or cold wreck selection.",
-    "ustanak": "Legacy Airplane: damaged airframe while falling; its existing flight logic has no ground-impact wreck phase."
+    "catalog and Ustanak": "PictureAircraftSprite: damaged in flight; wreck only after crash or cold wreck selection."
   },
   "wreckPlacement": [
     51,
@@ -44,7 +42,6 @@
   "sha256": {
     "assets/images/game-ready/avioni/imam-ro57.webp": "f9a5287fffae9645c87b82f168ed36a4b1af99b227c8703986f5f500e0f100fd",
     "states.png": "648effe8cdda95a28b385951f81c1071921f751608cae28299174ec4a7788aca",
-    "assets/images/game-ready/avioni/imam-ro57-damaged.webp": "244b77d9f22c15d57b2e6f8c08106d4041a59323427acd2e51838c53b36daed4",
     "assets/images/game-ready/avioni/imam-ro57-states.webp": "7a46026fb01bd6c6b98b4dec656d3776b9ee240c22d79c75e6a496f08d1123a8"
   }
 }

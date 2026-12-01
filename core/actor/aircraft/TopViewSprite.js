@@ -1,5 +1,6 @@
 import BodySprite from '/core/actor/BodySprite.js'
 import BulletSprite from '/core/actor/projectiles/BulletSprite.js'
+import LaunchFlashes from '/core/actor/effects/LaunchFlashes.js'
 
 /** How far below a plane at its height its shadow falls, in pixels, and how big it looks on the ground. */
 const shadowOffset = 10
@@ -8,7 +9,8 @@ const groundScale = .75
 /**
  * The view of a plane seen from above, its picture pointing up the view: turned the way the body flies, with its
  * shadow on the sea, smaller and nearer its shadow the lower a landing body flies (`lift`), shrinking as it falls once
- * shot down, and its fire. A subclass may set `alpha` for a blink and draw over it in `drawOver(ctx)`.
+ * shot down, and its fire, and a flash where each of its rounds leaves its gun, pointing its way. A subclass may set
+ * `alpha` for a blink and draw over it in `drawOver(ctx)`.
  */
 export default class TopViewSprite extends BodySprite {
   constructor(body, src, options) {
@@ -16,6 +18,7 @@ export default class TopViewSprite extends BodySprite {
     this.alpha = 1
     this.fallScale = 1
     this.roundArt = options.roundArt
+    if (body.bullets) this.children.push(this.launchFlashes = new LaunchFlashes(this, [body.bullets]))
   }
 
   /** Its span across the view and its length down it; the picture points up the view, a quarter turn from yaw 0. */

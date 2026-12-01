@@ -27,6 +27,24 @@ export function touchpadMove(event) {
 }
 
 /** Project a box's half-size onto one of the camera's axes. */
+/**
+ * The box round what of `mesh` is shown: a part hidden for now, as the landed man under a canopy still in the air,
+ * waiting where it was made, has no place in it. A sprite is drawn round its `center`, not round its position.
+ */
+function shownBox(mesh) {
+  const box = new Box3()
+  mesh.updateMatrixWorld(true)
+  mesh.traverseVisible(part => {
+    if (part.isSprite) {
+      const size = part.getWorldScale(new Vector3())
+      const middle = part.getWorldPosition(new Vector3())
+        .add(new Vector3((.5 - part.center.x) * size.x, (.5 - part.center.y) * size.y, 0))
+      box.union(new Box3().setFromCenterAndSize(middle, size))
+    } else if (part.isMesh) box.union(new Box3().setFromObject(part))
+  })
+  return box
+}
+
 function extent(size, axis) {
   return (size.x * Math.abs(axis.x) + size.y * Math.abs(axis.y) + size.z * Math.abs(axis.z)) / 2
 }
@@ -170,7 +188,7 @@ export default class Stage3D extends Scene3D {
    */
   follow(block = null) {
     if (block) {
-      const mesh = this.meshOf(block), box = mesh && new Box3().setFromObject(mesh)
+      const mesh = this.meshOf(block), box = mesh && shownBox(mesh)
       const center = box && !box.isEmpty() ? box.getCenter(new Vector3()) : new Vector3().copy(block.mesh?.position ?? block)
       const shift = center.sub(this.controls.target)
       this.camera.position.add(shift)

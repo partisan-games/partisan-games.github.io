@@ -21,11 +21,11 @@ function pass({ ahead = 40, shown = true } = {}) {
 test('a strafer flies level until the target is ahead within reach, then dives at it once, firing once its nose is on it', () => {
   const far = pass({ ahead: 80 })
   far.fly(1 / 30)
-  assert.equal(far.body.state, 'idle', 'too far ahead')
+  assert.equal(far.body.state, 'move', 'too far ahead')
   assert.equal(far.body.vy, 0)
   const { body, target, fly } = pass()
   fly(1 / 30)
-  assert.equal(body.state, 'idle', 'its level nose is above the target')
+  assert.equal(body.state, 'move', 'its level nose is above the target')
   while (body.state !== 'attack' && body.x > target.x) fly(1 / 30)
   assert.ok(Math.abs(body.pitch + Math.atan2(body.y - target.y, body.x - target.x)) <= strafe.aim, 'it fires with its nose on the target')
   assert.ok(body.vy < 0 && body.pitch < 0, 'it dives nose first')
@@ -36,7 +36,7 @@ test('a strafer flies level until the target is ahead within reach, then dives a
 test('a strafer dives without firing at a target out of sight', () => {
   const { body, fly } = pass({ shown: false })
   fly(1)
-  assert.equal(body.state, 'idle')
+  assert.equal(body.state, 'move')
   assert.ok(body.vy < 0)
 })
 
@@ -47,7 +47,7 @@ test('a strafer pulls up near the target or low over it, and does not dive again
   body.y = strafe.lowest
   fly(1 / 30)
   assert.equal(strafer.phase, 'done')
-  assert.equal(body.state, 'idle')
+  assert.equal(body.state, 'move')
   fly(3)
   assert.ok(Math.abs(body.pitch) < 1e-9, 'level again')
   const near = pass({ ahead: strafe.pullUp + .5 })

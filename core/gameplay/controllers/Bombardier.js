@@ -26,6 +26,6 @@ export default class Bombardier {
   update() {
     const { body, target } = this
     if (!body.alive) return
-    body.setState(target.alive && this.sees(target) && body.aimAt(this.aim(target, body)) ? 'attack' : 'idle')
+    body.setState(target.alive && this.sees(target) && body.aimAt(this.aim(target, body)) ? 'attack' : 'move')
   }
 }

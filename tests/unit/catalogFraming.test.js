@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { Bone, BoxGeometry, BufferGeometry, Float32BufferAttribute, Group, Mesh, PerspectiveCamera, Scene, Skeleton, SkinnedMesh,
-  Uint16BufferAttribute, Vector3 } from 'three'
+  Sprite, Uint16BufferAttribute, Vector3 } from 'three'
 import { createPageElements } from './helpers/dom.js'
 
 test('the stage frames the scaled, posed skin before its first render', async() => {
@@ -50,6 +50,23 @@ test('following a block that has flown out of view turns the view onto it, from 
   assert.deepEqual(target.toArray(), [200, 40, -300])
   assert.ok(camera.position.clone().sub(target).distanceTo(offset) < 1e-9)
   assert.equal(stage.followed.mesh, mesh)
+})
+
+test('following a falling paratrooper turns the view onto his canopy, not onto his landing parts hidden on the ground', async() => {
+  createPageElements()
+  const { default: Stage3D } = await import('/catalog/Stage3D.js')
+  const canopy = new Sprite(), landed = new Sprite()
+  canopy.center.set(.5, 0)
+  canopy.scale.set(4, 6, 1)
+  canopy.position.set(1, 20, 0)
+  landed.visible = false
+  const mesh = new Group().add(canopy, landed)
+  const camera = new PerspectiveCamera(75), target = new Vector3(0, 1, 0)
+  camera.position.set(6, 4, 8)
+  const stage = { camera, controls: { target, update() {} }, children: [{ body: 'jumper', mesh }], meshOf: Stage3D.prototype.meshOf,
+    track: Stage3D.prototype.track }
+  Stage3D.prototype.follow.call(stage, 'jumper')
+  assert.deepEqual(target.toArray(), [1, 23, 0], 'the middle of the canopy drawn up from his feet')
 })
 
 test('the 3D catalog zooms closer than the old distance limits with the wheel and buttons', async t => {

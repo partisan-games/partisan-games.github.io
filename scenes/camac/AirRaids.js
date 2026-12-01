@@ -47,7 +47,7 @@ export default class AirRaids {
     const plane = { body, view }
     this.planes.push(plane)
     this.flown = true
-    scene.enlist(plane, [new PathFlight(body, { position }), new Gunner(body, target)])
+    scene.enlist(plane, [new PathFlight(body, { position }), new Gunner(body, target, { rest: 'move' })])
   }
 
   /** A plane past the view behind the boat, or fallen, leaves play; `nearEnd` stages send their one raid. */

@@ -42,7 +42,7 @@ const partisanRifle = (role, key = 'mauserM24') => lineRifle('partisan-' + role,
  * The numbers of each soldier seen from the side, which a game picks and may change: his hit box in metres, his
  * walking pace in metres a second, the seconds he takes to kneel or rise (`kneel.rise`), kneeling at rest to fire
  * (`kneel.rests`) or walking crouched at `kneel.pace` of his pace, the seconds to reload after a shot
- * (`reloadTime`), whether he `works` with no weapon, and his `weapon`. A gun fires bullets every `interval` seconds
+ * (`reloadTime`), whether he has a `special` action of his role, as a loader's work or an officer's signal, and his `weapon`. A gun fires bullets every `interval` seconds
  * and pauses `reload` seconds after its `magazine` (ammunition never runs out), or only counts its shots
  * (`bullets: false`), the first after a wait (`waits`); it can `turn` to aim, only `above`
  * him or only `ahead`, stops him to fire unless he fires on the move (`onTheMove`), and fires from its `muzzle`, level
@@ -65,14 +65,14 @@ export const sideSoldiers = {
     weapon: { ...partisanRifle('lmg', 'zb26'), shots: { straight: { x: 10, y: 0 } } } },
   rear: { size: { length: .7, height: 1.8, width: .55 }, speed: 2,
     weapon: { ...partisanRifle('rear'), onTheMove: true, shots: { straight: { x: 10, y: 0 } } } },
-  loader: { size: { length: .7, height: 1.8, width: .55 }, speed: 2, works: true },
+  loader: { size: { length: .7, height: 1.8, width: .55 }, speed: 2, special: true },
   germanInfantry: { size: { length: .9, height: 1.8, width: .43 }, speed: 1.05, kneel: { rise: .175, pace: .5 },
     weapon: { ...lineRifle('german-infantry', 'kar98k'), shots: { straight: { x: 10, y: 0 } } } },
   germanPackInfantry: { size: { length: .9, height: 1.8, width: .43 }, speed: 1.05,
     weapon: { ...lineRifle('german-pack-infantry', 'kar98k'), shots: { straight: { x: 10, y: 0 } } } },
   germanGunner: { size: { length: .9, height: 1.8, width: .43 }, speed: 1.05,
     weapon: { ...lineRifle('german-gunner', 'mp40'), shots: { straight: { x: 10, y: 0 } } } },
-  germanOfficer: { size: { length: .9, height: 1.8, width: .43 }, speed: 1.05, works: true,
+  germanOfficer: { size: { length: .9, height: 1.8, width: .43 }, speed: 1.05, special: true,
     weapon: { ...lineRifle('german-officer', 'kar98k'), shots: { straight: { x: 10, y: 0 } } } },
   chetnikRifleman: { size: { length: .9, height: 1.8, width: .43 }, speed: 1.4,
     weapon: { ...lineRifle('chetnik-rifleman', 'mauserM24'), shots: { straight: { x: 10, y: 0 } } } },
@@ -89,7 +89,13 @@ const stop = soldier => {
   if (!soldier.steered || soldier.dead) soldier.vx = soldier.vz = 0
 }
 
-/** He stands, walks the way he faces, fires his weapon, or lies dead; some also kneel, reload or work. */
+/**
+ * One shot of `fireOnce`, the same in every game: he stops and aims `aim` seconds, fires, an automatic at its rate,
+ * and goes on `after` seconds after his first round. Set to attack, as in the catalogue, he fires as his gun is ready.
+ */
+export const shot = { aim: .8, after: .2 }
+
+/** He stands, walks the way he faces, fires his weapon, or lies dead; some also kneel, reload or do their role's `special` action. */
 const baseStates = {
   idle: { enter: stop },
   move: {
@@ -105,7 +111,11 @@ const baseStates = {
       if (!soldier.kind.weapon.onTheMove) stop(soldier)
       soldier.weapon.begin(soldier)
     },
-    update: (soldier, dt) => soldier.weapon.attack(soldier, dt),
+    update: (soldier, dt) => {
+      // one shot is aimed before it is fired
+      if (soldier.afterShot === null || soldier.stateTime >= shot.aim) soldier.weapon.attack(soldier, dt)
+      soldier.finishShot()
+    },
   },
   dead: { enter: stop },
 }
@@ -144,7 +154,7 @@ function statesOf(kind, walks) {
         if (soldier.stateTime >= soldier.kind.reloadTime) soldier.setState('idle')
       },
     } },
-    ...kind.works && { work: { enter: stop } },
+    ...kind.special && { special: { enter: stop } },
     dead,
   }
 }
@@ -267,6 +277,8 @@ export default class SideSoldier extends Body {
     this.aimPoint = null
     this.raised = false
     this.aiming = false
+    /** What he does again after one shot of `fireOnce`, and when its first round went, or null. */
+    this.afterShot = this.shotFrom = null
     const { weapon } = kind
     this.weapon = !weapon ? null : weapon.grenade ? new GrenadeBag(this, weapon, { onBurst, grenades })
       : new Rifle(this, weapon, { clock, targets, view, bulletLife, random })
@@ -289,6 +301,8 @@ export default class SideSoldier extends Body {
 
   setState(name) {
     if ((this.dead && name !== 'dead') || !this.states.includes(name)) return
+    // any other state, or attack set again, ends one shot for good
+    if (name !== 'attack' || this.state === 'attack') this.afterShot = this.shotFrom = null
     const { kneel } = this.kind
     if (kneel && this.states.includes('kneel')) {
       if (name === 'dead') this.fellStanding = this.standing || this.state === 'standUp'
@@ -344,8 +358,29 @@ export default class SideSoldier extends Body {
     if (shot && !this.kind.weapon.grenade) {
       this.shotsFired++
       this.sinceShot = 0
+      if (this.afterShot !== null) this.shotFrom ??= this.now
     }
     return shot
+  }
+
+  /**
+   * One `shot`, as a story's attack fires over and over: he stops, aims, fires as soon as his gun is ready and then goes
+   * back to what he did. Returns whether he began it; he does not while he fires, kneels or rises.
+   */
+  fireOnce() {
+    const before = this.state
+    if (this.dead || !this.kind.weapon || this.kind.weapon.grenade || ['attack', 'kneel', 'standUp'].includes(before))
+      return false
+    this.setState('attack')
+    if (!['attack', 'kneel'].includes(this.state)) return false
+    this.afterShot = before
+    return true
+  }
+
+  /** Ends one shot of `fireOnce` its `after` seconds after its first round. */
+  finishShot() {
+    if (this.afterShot !== null && this.shotFrom !== null && this.now - this.shotFrom >= shot.after)
+      this.setState(this.afterShot)
   }
 
   /** The bullets of his rifle in the air, which still hit after he falls. */

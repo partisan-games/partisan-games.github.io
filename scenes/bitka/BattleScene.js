@@ -1,6 +1,6 @@
 import World from '/core/World.js'
 import Renderer2D from '/core/Renderer2D.js'
-import SideSoldier, { sideSoldiers, grenadeThrow } from '/core/gameplay/bodies/soldiers/SideSoldier.js'
+import SideSoldier, { sideSoldiers, grenadeThrow, shot } from '/core/gameplay/bodies/soldiers/SideSoldier.js'
 import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
 import { grenadierArt } from '/core/actor/soldiers/grenadierArt.js'
 import createAdvanceActor from '/core/actor/createAdvanceActor.js'
@@ -34,14 +34,15 @@ export default class BattleScene {
       const kind = source.weapon ? { ...source, weapon: { ...source.weapon, bullets: false } } : source
       const body = new SideSoldier({ kind, x: spec.x, z: spec.z, groundAt: () => 0 })
       body.face(-1)
-      body.speed = spec.speed
+      // one who stops to fire walks the faster between his shots, keeping his pace with the ranks
+      body.speed = spec.interval ? spec.speed * spec.interval / (spec.interval - shot.aim - shot.after) : spec.speed
       const view = this.addSoldier(body, art[spec.kind])
       return { spec, body, view }
     })
     this.tanks = tanks.map(spec => {
       const place = { x: 0, feet: 0, pixelsPerMeter: 1, direction: -1 }
       const actor = createAdvanceActor('tank', place)
-      actor.setState('drive')
+      actor.setState('move')
       actor.stateTime = spec.phase
       actor.crewTime = spec.crewPhase
       actor.crewVisible = spec.crewVisible
@@ -129,15 +130,16 @@ export default class BattleScene {
       if (notices || this.time >= ambush.reactAt && spec.group === tanks.at(-1).group) {
         body.face(this.bomber.x - body.x)
         if (body.kind.weapon) body.aimAt(this.bomber)
-        body.setState(body.kind.weapon ? 'attack' : 'work')
+        body.setState(body.kind.weapon ? 'attack' : 'special')
         continue
       }
       const signal = spec.signals?.some(at => this.time >= at && this.time < at + 1.4)
       const age = this.time - spec.phase
-      const firing = age >= 0 && age % spec.interval < .13
+      const due = age >= 0 && age % spec.interval < step
       const lowering = spec.crouchAt !== undefined && this.time >= spec.crouchAt && body.standing
       if (lowering) body.setState('kneel')
-      else if (!['kneel', 'standUp'].includes(body.state)) body.setState(signal ? 'work' : firing ? 'attack' : 'move')
+      else if (due) body.fireOnce()
+      else if (!['kneel', 'standUp', 'attack'].includes(body.state)) body.setState(signal ? 'special' : 'move')
     }
     if (this.time >= ambush.start && this.time < ambush.start + ambush.enter) {
       this.bomber.speed = (ambush.x - ambush.hiddenX) / ambush.enter

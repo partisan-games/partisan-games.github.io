@@ -115,10 +115,12 @@ export async function loadMd2(params) {
 /**
  * Where a model's picture loads from: one exported with its pictures at a web address, as the site it came from,
  * finds them by file name in its own `folder`, so a game never asks another site for them; the loader may have put
- * the folder before that address.
+ * the folder before that address. Model pictures are kept as WebP, whatever format the model names.
  */
-const fromOwnFolder = folder => url =>
-  /https?:\/\//.test(url.replace(location.origin, '')) ? folder + url.split('/').pop() : url
+const fromOwnFolder = folder => url => {
+  const own = /https?:\/\//.test(url.replace(location.origin, '')) ? folder + url.split('/').pop() : url
+  return own.replace(/\.(jpe?g|png|tga)$/i, '.webp')
+}
 
 export async function loadFbx(params) {
   const { FBXLoader } = await import('three/examples/jsm/loaders/FBXLoader.js')

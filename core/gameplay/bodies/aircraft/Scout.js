@@ -1,6 +1,7 @@
 import Body from '../Body.js'
 import { advanceCrash, placeWreck } from './wreck.js'
 import { toughness } from '../../durability.js'
+import { parked } from './parked.js'
 
 /**
  * A Fieseler Storch: its slow level speed in metres a second; it is as tough as a light plane of `durability`.
@@ -10,7 +11,7 @@ export const scout = { speed: 7.3, size: { length: 7.2, height: 2.8, width: 7.2 
 
 /** The spotter flies level where it is put; shot down, it falls and crashes. */
 const states = {
-  idle: { update: plane => plane.cruise() },
+  idle: parked,
   move: { update: plane => plane.cruise() },
   dead: {},
 }
@@ -21,7 +22,7 @@ const states = {
  */
 export default class Scout extends Body {
   constructor({ groundAt = () => 0, onCrash = () => {}, ...rest } = {}) {
-    super({ size: scout.size, ...toughness('lightPlane'), ...rest, states, wreckState: true })
+    super({ size: scout.size, ...toughness('lightPlane'), initial: 'move', ...rest, states, wreckState: true })
     Object.assign(this, { groundAt, onCrash })
     this.crashed = false
   }

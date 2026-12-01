@@ -1,8 +1,10 @@
-"""Register the drawing on the Ustanak rifleman's fixed ground line."""
+"""Register the drawing on the Ustanak rifleman's fixed ground line, then align each crouch cel to his standing scale."""
 
 from pathlib import Path
 
 from PIL import Image
+
+from scale_alignment import align_crouch
 
 HERE = Path(__file__).resolve().parent
 IMAGES = HERE.parents[2]
@@ -30,4 +32,5 @@ for row in range(4):
         assert 0 <= x <= WIDTH - pose.width and 0 <= y <= HEIGHT - pose.height
         sheet.alpha_composite(pose, (column * stride_x + GUTTER + x, row * stride_y + GUTTER + y))
 
-sheet.save(OUTPUT, lossless=True, method=6)
+align_crouch(sheet)
+sheet.save(OUTPUT, lossless=True, exact=True, method=6)

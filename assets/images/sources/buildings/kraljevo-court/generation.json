@@ -28,7 +28,7 @@
       "Resize facade-edit.png to 1024x1024 using ImageMagick's default resize, then crop 104x160 at +188+720 and reset page.",
       "Create a 104x160 black mask, fill a white rectangle from (8,8) to (95,151), then blur with sigma 3.",
       "Use the mask as opacity for the generated patch and composite over the unchanged decoded original JPEG at +188+720.",
-      "Export facade.webp using -define webp:lossless=true -define webp:exact=true."
+      "Export a lossless intermediate with -define webp:lossless=true -define webp:exact=true, then save facade.webp as lossy RGB WebP with Pillow 12.3, quality 90, method 6 (118 KB, PSNR 38.6 dB against the lossless one)."
     ],
     "outsidePatch": "Decoded source pixels retained without repainting or resampling."
   },
@@ -42,7 +42,7 @@
       "Rename mtllib reference to kraljevo-court.mtl.",
       "For noticeboard front vertices only, move x=-0.459522 to facade x=-0.439077, and mirrored x=0.457232 to facade x=0.439078. The source OBJ uses these exact front-plane values only for noticeboard vertices; no other vertex coordinate changes.",
       "Preserve every vt and f record and the original topology; flattening the signs retains the facade surface under their texture.",
-      "In the copied MTL, point the main map_Kd to facade.webp, retaining both original material declarations and default-grey.jpg. Only the main material is used by OBJ faces."
+      "In the copied MTL, point the main map_Kd to facade.webp, retaining both original material declarations and default-grey (now .webp, as every model picture). Only the main material is used by OBJ faces."
     ]
   },
   "scale": {
@@ -53,9 +53,9 @@
   "sha256": {
     "facade-before.jpg": "25cec6d0ec461a47a055d0e7b97c6634094a33d7e7479ad7b6484a354f6696f5",
     "facade-edit.png": "6e168cd3cf0fbb1026a11077549ce306e7e730629d687fe5509388fb99172ec2",
-    "facade.webp": "3437f5a48d0c8d38f52584f065fca611a70c6c471a903d0bdba7c523ab22c623",
+    "facade.webp": "b379c4364f9ea6c6da409c4ea3f4e2dd12ae946804a545edf40fedc6bd0769b8",
     "kraljevo-court.obj": "e20575619ed9f2e4028d51959706a50cb1886077fab7002e453d31c0ae89e71d",
-    "kraljevo-court.mtl": "f6a8d48f36aa736529d741ddb539982ecb67adefef986a4fe57d23e5d2b1645e"
+    "kraljevo-court.mtl": "c36e4648c4e453d24d3c536b34c19c3728c42a0bfad90b0461c7ae01b359dac5"
   },
   "verification": "Existing catalog probe loaded and rendered the model and texture without reported errors. Final model screenshot visually inspected. Native comparisons found no difference in OBJ records except vertex positions and mtllib. Actual Kraljevo gameplay and collisions await Claude integration.",
   "status": "Art and catalog complete; game scene integration assigned to Claude in docs/PLAN.md."

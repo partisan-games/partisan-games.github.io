@@ -3,6 +3,7 @@ import { assets } from '/config.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import { audioPoint } from '/core/io/audio/audio3d.js'
 import { shootDecals } from '/core3d/decals.js'
+import { engineRunning } from '/core/gameplay/bodies/aircraft/parked.js'
 
 /** The scorch a crashed plane leaves on the ground, as wide as its wingspan at most, in metres. */
 const scorchSize = { least: 6, most: 9 }
@@ -206,7 +207,7 @@ export default class WarplaneModel {
   update(dt, t) {
     const { body } = this
     this.place()
-    this.engineSound.setPlaying(body.alive && !body.landing)
+    this.engineSound.setPlaying(engineRunning(body) && !body.landing)
     if (body.dead && !body.airborne && !this.seen.crashed) {
       this.seen.crashed = true
       this.crash()
@@ -220,7 +221,9 @@ export default class WarplaneModel {
     }
     // the smoke trails longer the more of its health it has lost, whatever its health
     this.smoke?.update(dt, t, { min: 5 * body.health.current / body.health.maximum - 5 })
-    this.propellers.forEach((propeller, i) => propeller.rotateOnAxis(this.propellerAxes[i], -body.speed * dt))
+    // parked, its propellers stand still
+    if (body.state !== 'idle')
+      this.propellers.forEach((propeller, i) => propeller.rotateOnAxis(this.propellerAxes[i], -body.speed * dt))
     this.syncBombs()
     this.bombs.forEach(bomb => bomb.update())
     this.showBursts()

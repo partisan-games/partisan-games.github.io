@@ -2,6 +2,7 @@ import HullSprite from './HullSprite.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import { bodyImage, wreckFor } from '/core/actor/wreckView.js'
 import BulletSprite from '/core/actor/projectiles/BulletSprite.js'
+import LaunchFlashes from '/core/actor/effects/LaunchFlashes.js'
 
 const boatPicture = 'game-ready/brodovi/partizanski-camac.webp'
 
@@ -19,6 +20,7 @@ export default class BoatSprite extends HullSprite {
     this.launchSound = new Sound('fire-swoosh.mp3', { profile: 'cannon', spatial: { getPosition: () => this.position } })
     this.sounds.push(this.shotSound, this.engineSound, this.wakeSound, this.launchSound)
     this.shotsSeen = body.shotsFired
+    this.children.push(new LaunchFlashes(this, [body.bullets, body.rocketRounds]))
     this.rocketsSeen = body.rockets
   }
 
