@@ -33,7 +33,7 @@ Okvir, logika i izvori su u [KONTEKST](KONTEKST.md#siege-of-kraljevo), a izgled 
 
 Pregled 2D kataloga prema [standardnim stanjima](ARHITEKTURA.md#standardna-stanja-aktera): ovim akterima nedostaju nacrtani klipovi. Crteži idu po [pravilima arta](ART.md), bez improvizovanih oblika.
 
-- [ ] Minobacač iz Ustanka: dodati `damaged` stanje.
+- [ ] Minobacač iz Ustanka: oštećeni delovi i zaseban prikaz razorenog minobacača sa razbacanim krhotinama nacrtani i povezani u igri i katalogu; preostaje vlasnikov vizuelni pregled ([oštećenje](../assets/images/sources/artiljerija/minobacac/damaged/generation.json), [uništenje](../assets/images/sources/artiljerija/minobacac/wreck/generation.json)).
 - [ ] Fiat CR.42 i IMAM Ro.57: oštećeno stanje i olupina.
 - [ ] Pregledati sve aktere u katalogu i dodati efekat pucanja svima kojima nedostaje: kratak zaseban bljesak na stvarnom vrhu cevi, usklađen sa trenutkom pucnja, pogledom i smerom. Koristiti postojeće efekte igre i zajednički kod za igru i katalog, bez ponavljanja po akterima; razlike zadavati podacima. Bljesak nije deo crteža aktera.
 

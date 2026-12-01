@@ -11,7 +11,7 @@ import { box, fromImage } from '../../../collision/shapes.js'
  */
 export const mortar = {
   minForce: 18, maxForce: 44, chargeRate: 12, aimRate: .5, lowest: Math.PI / 4, highest: 85 * Math.PI / 180,
-  burnBelow: .2, shellFall: cannonball.fall * 8, aimElevations: [.9, 1, 1.1, 1.2, 1.3],
+  shellFall: cannonball.fall * 8, aimElevations: [.9, 1, 1.1, 1.2, 1.3],
 }
 
 /**
@@ -25,6 +25,7 @@ export const mortarShape = {
   tube: { image: { width: 104, height: 28 }, foot: { x: 6, y: 14 }, mouth: { x: 98, y: 14 } },
   bipod: { image: { width: 58, height: 56 }, feet: { x: 28, y: 54 }, top: { x: 28, y: 6 } },
   plate: { image: { width: 74, height: 26 }, bottom: { x: 36, y: 26 }, seat: { x: 36, y: 12 } },
+  wreck: { image: { width: 192, height: 96 }, ground: { x: 96, y: 88 } },
 }
 const { tube, bipod, plate } = mortarShape
 const tubeLength = (tube.mouth.x - tube.foot.x) * pixel
@@ -48,7 +49,7 @@ const plateShapes = fromImage(plate.image, pixel, [box(37, 19, 74, 14)]).map(sha
  */
 export default class Mortar extends ArtilleryPiece {
   constructor({ groundAt = () => 0, ...rest } = {}) {
-    super({ size: { length: 1.6, height: 1.4, width: .6 }, settings: mortar, groundAt, ...rest })
+    super({ size: { length: 1.6, height: 1.4, width: .6 }, settings: mortar, groundAt, ...rest, wreckState: true })
     this.elevation = 1.1
     this.y = groundAt(this.x) + seatHeight
     /** The parts the hit shapes turn and flip with, in the frame the pictures were measured in (y down). */

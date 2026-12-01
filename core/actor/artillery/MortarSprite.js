@@ -3,22 +3,30 @@ import GameObject2D from '/core/actor/GameObject2D.js'
 import MortarBombSprite from '/core/actor/projectiles/MortarBombSprite.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import { mortarShape } from '/core/gameplay/bodies/artillery/Mortar.js'
+import { damageVisible } from '/core/actor/wreckView.js'
+import FadingSmoke from '/core/actor/effects/FadingSmoke.js'
 
 const folder = 'game-ready/artiljerija/minobacac/'
 
 /**
  * How a mortar body looks and sounds in 2D: its base plate, its tube turned at its foot to its elevation, the bipod
- * under the tube, all drawn facing right and mirrored when it faces left; the bang of a shot, its fire when it burns,
- * and its bombs. Destroyed, its tube lies on the ground by the plate. It only reads the body.
+ * under the tube, all drawn facing right and mirrored when it faces left; the bang of a shot
+ * and its bombs. Destroyed, its shattered parts lie scattered on the ground. It only reads the body.
  */
 export default class MortarSprite extends BodySprite {
   constructor(body, { projection, camera }) {
-    super(body, folder + 'cev.webp', { projection, camera, flammable: true })
-    this.bipod = new GameObject2D(folder + 'dvonozac.webp')
-    this.plate = new GameObject2D(folder + 'ploca.webp')
+    super(body, folder + 'cev.webp', { projection, camera })
+    this.bipod = new GameObject2D(folder + 'dvonozac.webp', { visible: false })
+    this.plate = new GameObject2D(folder + 'ploca.webp', { visible: false })
+    this.wreck = new GameObject2D(folder + 'wreck.webp', { visible: false })
+    this.damagedParts = Object.fromEntries(['cev', 'dvonozac', 'ploca'].map(name =>
+      [name, new GameObject2D(folder + name + '-damaged.webp', { visible: false })]))
+    this.children.push(this.bipod, this.plate, this.wreck, ...Object.values(this.damagedParts))
     this.shotSound = new Sound('cannon-shot.mp3', { volume: .7, profile: 'cannon', spatial: { getPosition: () => this.muzzle } })
     this.sounds.push(this.shotSound)
     this.shotsSeen = body.shotsFired
+    this.smoke = new FadingSmoke()
+    this.stateSeen = null
     this.update(0)
   }
 
@@ -26,13 +34,17 @@ export default class MortarSprite extends BodySprite {
     return this.projection.point(this.body.muzzle)
   }
 
-  get burning() {
-    return this.flammable && this.body.burning
-  }
-
   update(dt) {
     super.update(dt)
     const { body } = this
+    if (body.state === 'dead') {
+      if (this.stateSeen !== 'dead') {
+        const point = this.projection.point({ x: body.x, y: body.ground + .1 })
+        this.smoke.start(point.x, point.y)
+      }
+      this.smoke.update(dt)
+    } else this.smoke.clear()
+    this.stateSeen = body.state
     if (body.shotsFired > this.shotsSeen) this.shotSound.play()
     this.shotsSeen = body.shotsFired
     this.syncViews(body.shells.projectiles, bomb => new MortarBombSprite(bomb, this.projection))
@@ -58,15 +70,26 @@ export default class MortarSprite extends BodySprite {
     const { body } = this
     const { tube, bipod, plate } = mortarShape
     const ground = { x: body.x, y: body.ground }
+    if (body.dead && this.wreck.image.naturalWidth) {
+      this.drawPart(ctx, this.wreck.image, mortarShape.wreck.ground, ground)
+      if (body.state === 'dead') this.smoke.render()
+      return
+    }
+    const damaged = body.dead || damageVisible(this)
+    const image = (name, original) => damaged && this.damagedParts[name].image.naturalWidth
+      ? this.damagedParts[name].image : original
+    const tubeImage = image('cev', this.image)
+    const bipodImage = image('dvonozac', this.bipod.image)
+    const plateImage = image('ploca', this.plate.image)
     if (body.dead)
-      // the tube lies on the ground, its foot by the plate
-      this.drawPart(ctx, this.image, tube.foot, { x: body.x, y: body.ground + (tube.image.height - tube.foot.y) * mortarShape.pixel })
+      // Keep the old parts visible until the shattered replacement has loaded.
+      this.drawPart(ctx, tubeImage, tube.foot, { x: body.x, y: body.ground + (tube.image.height - tube.foot.y) * mortarShape.pixel })
     else {
       const top = body.bipodTop
-      this.drawPart(ctx, this.bipod.image, bipod.feet, { x: top.x, y: body.ground })
-      this.drawPart(ctx, this.image, tube.foot, body, body.elevation)
+      this.drawPart(ctx, bipodImage, bipod.feet, { x: top.x, y: body.ground })
+      this.drawPart(ctx, tubeImage, tube.foot, body, body.elevation)
     }
-    this.drawPart(ctx, this.plate.image, plate.bottom, ground)
-    if (this.burning) this.flame.render(this.smoky)
+    this.drawPart(ctx, plateImage, plate.bottom, ground)
+    if (body.state === 'dead') this.smoke.render()
   }
 }

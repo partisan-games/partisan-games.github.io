@@ -1,0 +1,85 @@
+{
+  "tool": "Built-in OpenAI image_gen",
+  "source": "parts.png",
+  "reference": "reference.png",
+  "prompt": "Use case: precise-object-edit. Edit this existing 2D pixel-game mortar PARTS reference sheet into moderately BATTLE-DAMAGED versions of the EXACT same three parts. Keep square canvas and EXACTLY ONE COLUMN by THREE equal ROWS: TOP horizontal mortar tube pointing RIGHT, MIDDLE V-shaped bipod upright, BOTTOM elliptical flat base plate. Preserve each part's exact silhouette, relative length/width, position, unbroken functional structure, muted grey-olive color palette, extremely simple bold stepped pixel clusters and dark selective edge. This is an extra damage skin, not new equipment or a redesign. Add clear permanent surface damage readable at small in-game size: two small dark impact dents with tiny exposed dull steel edges along the tube, a chipped/scuffed patch on its support collar, worn grey metal scrapes and a dark small dent on each bipod leg, two angular exposed-metal chips and a dark impact scar on the plate. Use restrained localized dark charcoal and dull grey exposed steel clusters against the existing olive paint. Large enough clustered marks to remain legible after reducing to the reference's native tiny sprites, not photographic texture or fine noise. No severed tube, bent barrel, removed leg, exploded plate, new components, flames, smoke, sparks, muzzle flash, soldiers, text, background, floor or shadow. Opaque body interiors with actual transparent alpha everywhere outside the original silhouettes, including between the bipod legs. Match the original flat pixel art exactly. Keep all three parts strictly separate and horizontal tube must not become diagonal. Preserve transparent padding around each part.",
+  "prepare": "prepare.py",
+  "pixelsPerMetre": 80,
+  "scope": "Damage skin of the existing mortar; the accepted geometry, anchors, silhouette and pristine art stay unchanged.",
+  "parts": [
+    "cev",
+    "dvonozac",
+    "ploca"
+  ],
+  "outputFolder": "assets/images/game-ready/artiljerija/minobacac",
+  "registration": "Rows top to bottom: tube, bipod, base plate. Generated colors are registered to the existing visible bounds and clipped to the original alpha.",
+  "outputs": {
+    "cev": {
+      "src": "assets/images/game-ready/artiljerija/minobacac/cev-damaged.webp",
+      "size": [
+        104,
+        28
+      ],
+      "sourceBounds": [
+        301,
+        157,
+        968,
+        276
+      ],
+      "targetBounds": [
+        2,
+        6,
+        104,
+        24
+      ],
+      "sha256": "a9d3d4b5604c572ad87b463295ffdf97181bdee8c6699afb739f6de922cb3a64",
+      "originalSha256": "9fa5bf289b01b061a49d17782d69d8d431cd47e021f000a8e915f00b20d583d3"
+    },
+    "dvonozac": {
+      "src": "assets/images/game-ready/artiljerija/minobacac/dvonozac-damaged.webp",
+      "size": [
+        58,
+        56
+      ],
+      "sourceBounds": [
+        465,
+        39,
+        792,
+        379
+      ],
+      "targetBounds": [
+        4,
+        2,
+        54,
+        54
+      ],
+      "sha256": "4b8ea7f0433c4e30862278c8e54b5002f1a1b77b0f6ef2907dcba0f85586896e",
+      "originalSha256": "ae97b11af2c152bf6481bef5f450ebeaa55abd6b5450fd8c17eb87c0ef66bd61"
+    },
+    "ploca": {
+      "src": "assets/images/game-ready/artiljerija/minobacac/ploca-damaged.webp",
+      "size": [
+        74,
+        26
+      ],
+      "sourceBounds": [
+        386,
+        161,
+        868,
+        291
+      ],
+      "targetBounds": [
+        0,
+        6,
+        74,
+        26
+      ],
+      "sha256": "fdd5dab4dfec48349194ae5b8fba76dd1d421a335df5ba4a5d1fec3bb175370d",
+      "originalSha256": "7c364a0f2ca42209b93b6c79385314bb696703665d53ea10f8c57fd623973564"
+    }
+  },
+  "sha256": {
+    "parts.png": "e85633287a7a5b9705a186d69f39eca2e291f66dffc01a56575056cfb4ff0ae9",
+    "reference.png": "66ad5ea8edcc44dae5e3f76495131b0c3f6e53d2358f9220bbe273a9a3c1778d"
+  }
+}

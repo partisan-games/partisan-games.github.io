@@ -1,0 +1,45 @@
+{
+  "tool": "Built-in OpenAI image_gen",
+  "source": "wreck.png",
+  "references": [
+    "../damaged/reference.png",
+    "../damaged/parts.png"
+  ],
+  "prompt": "Create ONE final destroyed wreck sprite of EXACTLY this olive WWII infantry mortar, for an existing side-view pixel-art game. The two reference images show the three separated components of the SAME SINGLE mortar: top tube, middle V bipod, bottom base plate; first intact, second scratched. New image is NOT a parts sheet and NOT an assembled upright mortar: draw the scattered wreck of ONE mortar after a bomb blast has SMASHED it apart. Strict side view at ground level, no top-down perspective. Scatter all debris over a shallow horizontal strip, all settled and resting on an invisible common floor. Recognizably same modest olive-painted steel, simple bold flat pixel clusters and dark selective outline as reference, a few dull grey exposed metal highlights, jagged damage and localized black scorch. The tube is snapped into TWO unequal hollow thick-walled segments with torn jagged openings, original collar still identifiable on one, lengths together equal the original tube. One segment lies diagonally low left, other lies low right, both badly crumpled at the fracture; do NOT just lay an intact tube sideways. The V bipod is broken into three thin bent support struts and one detached adjustment clamp, spread between the tube fragments rather than standing or recognizable intact tripod. Base plate is seriously buckled and cracked, tilted flattened on the ground near center, one edge torn off, original oval plate still identifiable. Several small sharp shards scattered near larger pieces. SINGLE mortar's worth of wreckage, no large piles, no extra weapons, no shells or unexploded ordnance. Retain visible impact holes and exposed steel chips from damaged reference on surviving pieces, add stronger broken edges and localized charcoal blast stains. Final pose must immediately read as blast-shattered scrap beyond repair, not a dismantled functional mortar, not an intact gun simply toppled over. Flat restrained low-color true pixel art, no photorealism, painterly illustration, gradients, 3D rendering or smooth vector strokes. No fire, smoke, glow, sparks, motion lines, explosion, ground, soil patch, cast shadow, labels, grid, scene or people. TRUE TRANSPARENT ALPHA background including gaps between scattered pieces. Wide landscape canvas, one low horizontal wreck spread with ample transparent margin all around. Account for a game source where intact tube is about104pixels long; scattered footprint will be about176pixels wide in final prepared asset, so prioritize clear coarse fracture silhouettes and readable part silhouettes at small scale.",
+  "prepare": "prepare.py",
+  "output": "assets/images/game-ready/artiljerija/minobacac/wreck.webp",
+  "pixelsPerMetre": 80,
+  "size": [
+    192,
+    96
+  ],
+  "ground": [
+    96,
+    88
+  ],
+  "contentBox": [
+    8,
+    16,
+    184,
+    88
+  ],
+  "scope": "One mortar blasted into fractured scattered tube, buckled plate, broken bipod and shards; no fire. Reuses accepted palette and persists as the final dead artwork.",
+  "sourceBounds": [
+    77,
+    365,
+    1705,
+    616
+  ],
+  "placements": [
+    8,
+    61,
+    184,
+    88
+  ],
+  "sha256": {
+    "wreck.png": "aeb704f11009ae977bc0703f59cebd0aa07238e7001f9b93c9cbb60503b98489",
+    "../damaged/reference.png": "66ad5ea8edcc44dae5e3f76495131b0c3f6e53d2358f9220bbe273a9a3c1778d",
+    "../damaged/parts.png": "e85633287a7a5b9705a186d69f39eca2e291f66dffc01a56575056cfb4ff0ae9"
+  },
+  "outputSha256": "570c40031ba1a61314266c3faeb560420b383a4226b0e3ef92443ff2feff4610"
+}
