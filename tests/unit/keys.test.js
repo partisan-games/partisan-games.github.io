@@ -110,24 +110,34 @@ function actionsOf(vehicle, methods, reset = () => {}) {
 /** A tank body that only records the commands its keys give. */
 async function tankOn(t, playerKeys) {
   const { default: TankKeys } = await import('/core/gameplay/controllers/TankKeys.js')
+  const { default: Tank } = await import('/core/gameplay/bodies/vehicles/Tank.js')
   const keyboard = new Keyboard()
   t.after(() => keyboard.end())
-  const body = {}
+  const body = new Tank({ x: 10 })
   const controller = new TankKeys(body, { keyboard, keys: playerKeys })
   return Object.assign(body, { handleInput: dt => controller.handleInput(dt) })
 }
 
+/** What each key does to a tank: holding fire charges the shot, and letting it go fires it, which uncharges it. */
+const tankActions = async(t, playerKeys) => {
+  const { shotForce } = await import('/core/gameplay/bodies/vehicles/Tank.js')
+  const tank = await tankOn(t, playerKeys)
+  return actionsOf(tank, ['drive', 'raiseBarrel', 'lowerBarrel', 'launch'], () => {
+    tank.force = shotForce.min
+  })
+}
+
 test('the left tank drives, aims and fires with A, D, W, S and Space', async t => {
   const { leftPlayerKeys } = await import('/core/io/keys.js')
-  assert.deepEqual(actionsOf(await tankOn(t, leftPlayerKeys), ['drive', 'raiseBarrel', 'lowerBarrel', 'shoot']), {
-    KeyA: ['drive'], KeyD: ['drive'], KeyW: ['raiseBarrel'], KeyS: ['lowerBarrel'], Space: ['shoot'],
+  assert.deepEqual(await tankActions(t, leftPlayerKeys), {
+    KeyA: ['drive'], KeyD: ['drive'], KeyW: ['raiseBarrel'], KeyS: ['lowerBarrel'], Space: ['launch'],
   })
 })
 
 test('the right tank drives, aims and fires with the arrows and Enter', async t => {
   const { rightPlayerKeys } = await import('/core/io/keys.js')
-  assert.deepEqual(actionsOf(await tankOn(t, rightPlayerKeys), ['drive', 'raiseBarrel', 'lowerBarrel', 'shoot']), {
-    ArrowLeft: ['drive'], ArrowRight: ['drive'], ArrowUp: ['raiseBarrel'], ArrowDown: ['lowerBarrel'], Enter: ['shoot'],
+  assert.deepEqual(await tankActions(t, rightPlayerKeys), {
+    ArrowLeft: ['drive'], ArrowRight: ['drive'], ArrowUp: ['raiseBarrel'], ArrowDown: ['lowerBarrel'], Enter: ['launch'],
   })
 })
 

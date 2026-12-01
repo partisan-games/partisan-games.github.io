@@ -130,8 +130,10 @@ export const texts = {
   'to-trieste': {
     report: 'Istria, April 1945\n\nThe Yugoslav Fourth Army races the Allies to Trieste. Your task is to lead the tanks into the city first.',
     intro: 'Break through the enemy positions, shoot down the planes and reach the end of the road.',
-    defeat: 'Your tank is destroyed.',
+    defeat: 'You are dead. Mission failed.',
     victory: 'The breakthrough succeeded. You reached the end of the road.',
+    chooseVehicle: 'Choose your vehicle',
+    playerChooses: player => `Player ${player}, choose your vehicle`,
   },
   avatar: {
     lava: 'Get out of the lava, you\'re burning!',

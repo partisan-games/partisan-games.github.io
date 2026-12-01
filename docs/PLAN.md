@@ -11,7 +11,7 @@ Trajni spisak otvorenih poslova i ideja; završene stavke se uklanjaju, ovaj dok
 | 2 | [AR-02](#ar-02) | Nacrtati standardna stanja koja nedostaju 2D akterima | Codex | 📋 TODO |
 | 3 | [AR-03](#ar-03) | Spojiti low-poly partizana i četnika u jedan 3D model | Codex | 📋 TODO |
 | 4 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
-| 5 | [IG-39](#ig-39) | Drugi igrač u Trieste Operation | Claude | 🔄 In progress |
+| 5 | [IG-39](#ig-39) | Partizanski Spitfire umesto Poteza u Trieste Operation | Codex, Claude | 📋 TODO |
 
 
 ## Održavanje plana
@@ -54,19 +54,12 @@ Odloženo. Bot igra nivo stotinama puta kroz logiku igre, bez pregledača, sa dv
 - [ ] Uvesti podešavanje tri nivoa težine za sve igre: jedan modul sa tri nivoa kao množiocima štete, preciznosti i reakcije neprijatelja i zdravlja igrača, srednji je današnja igra, sačuvan u [podešavanjima](../ui/settings.js); svaka igra ga primenjuje na svoja tri-četiri mesta ([pravilo](ARHITEKTURA.md#obrasci-pri-nadogradnji)), a izbor na ekranu traži odobren tekst. Bot meri svaki nivo posebno.
 
 <a id="ig-39"></a>
-### IG-39 · Drugi igrač u Trieste Operation
+### IG-39 · Spitfire u Trieste Operation
 
-Drugi igrač deli tastaturu po rasporedu iz Partisan Squadron ([levi i desni igrač](../core/io/keys.js)), samo uz tastaturu. Igraju zajedno, protiv računara; kartica dobija oznaku 2P u [games.js](../games.js).
+Avion u [Trieste Operation](../scenes/to-trieste/Main.js) je privremeno Potez 25 iz Franjo Kluz, koji ne pripada 1945; pravila igre su u [KONTEKST](KONTEKST.md#trieste-operation-za-trst).
 
-**Trieste Operation** ([scena](../scenes/to-trieste/Main.js)). Prvi igrač vozi tenk kao sada, a drugi leti partizanskim lovcem iznad kolone: obara nemačke avione koji je napadaju i gađa vozila i pešadiju ispred nje. Cilj je da bar jedan igrač doprati pešadiju do Trsta: igra je dobijena kad tenk ili avion stigne do Trsta, a izgubljena kad padnu oba. Pešadija stiže kao pojačanje u razmacima dok je bar jedan igrač živ. Rezultat je zajednički.
-
-- [ ] Vlasnik odobrava tekst početnog ekrana: izbor „1 player” / „2 players” i izbor aviona drugog igrača.
-- [ ] Avion drugog igrača u bočnom prikazu, sa upravljanjem iz Franjo Kluz (`PlaneKeys`), unutar kadra koji prati tenk; tasteri desnog igrača iz [rasporeda](../core/io/keys.js).
-- [ ] Pobeda i poraz po pravilima iznad: igra traje dok je bar jedan igrač živ, a stiže do Trsta i sa samim avionom.
-- [ ] Pešadija pratnje dobija pojačanje u razmacima dok je bar jedan igrač živ.
-- [ ] Težina: napadi iz vazduha češći u igri za dvojicu, jednim množiocem u sceni.
-- [ ] HUD za oba igrača, kartica dobija `players: 2` i pločicu 2P, a pravila idu u [KONTEKST](KONTEKST.md#trieste-operation-za-trst).
-- [ ] Unit test: avion se upravlja nezavisno od tenka, igra se nastavlja kad padne jedan, a pešadija stiže dok je neko živ.
+- [ ] Codex: precrtati britanski [Spitfire sa strane](../assets/images/armies/britanci/avioni/spitfire-01.png) u partizanski Spitfire Mk Vc iz 1945, nosom nadesno, u bojama i oznakama [partizanskog Spitfirea odozgo](../assets/images/armies/partizani/avioni/spitfire-mkvb-realistic.png): krug sa crvenom zvezdom umesto RAF kokarde, bez slova eskadrile i serijskog broja. Pilot ostaje u kabini. Elisa ide u zaseban atlas od 4 kadra okretanja, kao [Potezova](../assets/images/game-ready/avioni/potez-25-propeler-sprites.webp), a telo se crta bez nje; uz atlas javiti piksel središta elise na telu. Razmera ostaje ista kao na uzoru (403 px za 9,12 m dužine), bez smanjivanja. Izlaz: `game-ready/avioni/spitfire-partisan.webp` i `spitfire-partisan-propeler-sprites.webp`, po [pravilima arta](ART.md).
+- [ ] Claude: Spitfire zamenjuje Potez u bočnom prikazu, sa istim upravljanjem (`PlaneKeys`), i sliku izbora na početnom ekranu; puca iz 20 mm topova (`hits.cannon20`, probijaju oklop), sa neograničenom municijom.
 
 ## Ideje za kasnije
 

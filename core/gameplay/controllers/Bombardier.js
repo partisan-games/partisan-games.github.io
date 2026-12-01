@@ -1,9 +1,11 @@
+import { fallTime } from '../bodies/projectiles/Bomb.js'
+
 /**
  * Where a bomb let go level from the body's height, falling at `gravity`, meets the target moving on: as far ahead of
  * it as the target goes while the bomb falls.
  */
 export const dropLead = gravity => (target, body) => {
-  const time = Math.sqrt(2 * Math.max(0, body.y - target.y) / gravity)
+  const time = fallTime(body.y - target.y, gravity)
   return { x: target.x + target.vx * time, y: target.y }
 }
 

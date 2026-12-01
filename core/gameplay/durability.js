@@ -22,12 +22,13 @@ export const durability = {
   halftrack: { health: 700, bullet: .1 },
   lightTank: { health: 800, bullet: 0 },
   building: { health: 800, bullet: 0 },
+  // two tank shells break a bunker, at most (owner, 2026-12-01)
+  bunker: { health: 800, bullet: 0 },
   ship: { health: 1000, bullet: 1 },
   mediumTank: { health: 1000, bullet: 0 },
   bomber: { health: 1200, bullet: 1 },
   heavyTank: { health: 1400, bullet: 0 },
   locomotive: { health: 1500, bullet: 1 },
-  bunker: { health: 2000, bullet: 0 },
   bridge: { health: 3000, bullet: 0 },
   armoredTrain: { health: 3000, bullet: 0 },
 }

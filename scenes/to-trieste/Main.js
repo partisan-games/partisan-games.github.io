@@ -1,9 +1,11 @@
 import { partisanTank, germanTank, somuaTank } from '/core/actor/tankLooks.js'
 import { ctx, viewport } from '/core/io/canvas2d.js'
 import Scene2D from '/core/Scene2D.js'
-import { healthBar } from '/ui/components.js'
-import { tankLeftControls } from '/ui/Controls.js'
-import { leftPlayerKeys } from '/core/io/keys.js'
+import { deathScreenDelay } from '/core/constants.js'
+import { healthBar, powerBar } from '/ui/components.js'
+import Controls, { planePlayerControls, playerControls, potezControls, tankLeftControls } from '/ui/Controls.js'
+import { leftPlayerKeys, rightPlayerKeys } from '/core/io/keys.js'
+import { sharedKeys } from '/core/io/sharedKeys.js'
 import { sideProjection } from '/core/actor/projection.js'
 import { screenView } from '/core/actor/worldView.js'
 import { randomInRange } from '/core/utils.js'
@@ -19,11 +21,13 @@ import Escort from './Escort.js'
 import AntiTankGun from '/core/gameplay/bodies/artillery/AntiTankGun.js'
 import Bunker, { bunker, bunkerKinds } from '/core/gameplay/bodies/artillery/Bunker.js'
 import TankKeys from '/core/gameplay/controllers/TankKeys.js'
+import TankAI from '/core/gameplay/controllers/TankAI.js'
+import EscortPilot from '/core/gameplay/controllers/EscortPilot.js'
 import Touch from '/core/io/Touch.js'
 import { inputLayouts } from '/core/io/inputLayouts.js'
 import { isTouchScreen } from '/config.js'
 import Marksman from '/core/gameplay/controllers/Marksman.js'
-import { lead } from '/core/gameplay/controllers/Gunner.js'
+import Gunner, { lead } from '/core/gameplay/controllers/Gunner.js'
 import Strafer from '/core/gameplay/controllers/Strafer.js'
 import Bombardier, { dropLead } from '/core/gameplay/controllers/Bombardier.js'
 import TankSprite from '/core/actor/vehicles/TankSprite.js'
@@ -32,9 +36,18 @@ import AntiTankGunSprite from '/core/actor/artillery/AntiTankGunSprite.js'
 import BunkerSprite from '/core/actor/artillery/BunkerSprite.js'
 import spriteArt from '/core/actor/spriteArt.js'
 import Route from './Route.js'
+import AirWaves, { stageEnemies } from './waves.js'
 import BattleFeedback from './BattleFeedback.js'
 import { texts } from '/scenes/texts.js'
 import { hits } from '/core/gameplay/durability.js'
+import Potez from '/core/gameplay/bodies/aircraft/Potez.js'
+import PotezSprite, { markings } from '/core/actor/aircraft/PotezSprite.js'
+import PlaneKeys from '/core/gameplay/controllers/PlaneKeys.js'
+import RearGunner from '/core/gameplay/controllers/RearGunner.js'
+import Interceptor from '/core/gameplay/controllers/Interceptor.js'
+import Input from '/core/io/Input.js'
+import { icons } from '/core/io/icons.js'
+import customStartScreen, { vehicles } from './startScreen.js'
 
 const text = texts['to-trieste']
 
@@ -45,18 +58,20 @@ const toMeters = pixels => pixels / pxPerMeter
 const scroll = 160
 const levelLength = scroll * 180
 /**
- * Drawing order: higher first. Scenery is drawn behind everything, before the objects; the player's tank passes in
- * front of the enemies and their buildings.
+ * Drawing order: higher first. Scenery is drawn behind everything, before the objects; the bunkers stand behind the
+ * road, so the units on it pass in front of them, and the player's tank passes in front of the enemies.
  */
-export const layers = Object.freeze({ ground: -.5, unit: -1, player: -1.5, projectile: -2, effect: -3 })
+export const layers = Object.freeze({ ground: -.5, building: -.75, unit: -1, player: -1.5, projectile: -2, effect: -3 })
 /**
- * The road between the enemies, in metres: a bunker every `bunker` metres and a vehicle every `vehicle` metres, as on a
- * screen 1920 px wide, and planes come in `planeHeight` metres up; the same on every screen, so it is as hard on each
- * (owner, 2026-11-28).
+ * The road between the enemies, in metres: a bunker every `bunker` metres, standing `roadside` metres up beside the
+ * road, and a vehicle every `vehicle` metres, as on a screen 1920 px wide, and planes come in `planeHeight` metres up;
+ * the same on every screen, so it is as hard on each (owner, 2026-11-28).
  */
-export const spacing = { bunker: 62, vehicle: 120, planeHeight: 11.5 }
-/** Seconds before the first air raid and between the start of one and the next. */
-const raids = { first: 28, every: 36 }
+export const spacing = { bunker: 62, vehicle: 120, planeHeight: 11.5, roadside: 1.5 }
+/** The waves of planes come this many times as often for two players, who have two guns against them. */
+const twoPlayerRaids = 1.5
+/** How many vehicles of the road wait ahead of the column at a time. */
+const vehiclesAhead = 14
 /** Its tanks do not break down: the column's fights are decided by health alone. */
 const noBreakdown = { drive: 0, gun: 0 }
 /**
@@ -74,7 +89,7 @@ const bomb = { radius: 1.76, damage: hits.bomb.damage }
 export default class ToTriesteScene extends Scene2D {
   constructor() {
     super({ controlKeys: tankLeftControls,
-      intro: text.intro,
+      customStartScreen,
       reportText: text.report,
       // a window 1920 px wide shows the road as before, at its natural size, a narrower one smaller, and a phone a third
       // less, drawn bigger (owner, 2026-11-28)
@@ -90,31 +105,76 @@ export default class ToTriesteScene extends Scene2D {
     this.score = 0
     this.levelLength = levelLength
     this.route = new Route({ groundY: this.groundLine, distance: () => this.cameraX, length: levelLength })
-    /** The view's left and its right for the tank, in metres, which keep the tank in it. */
+    /** The view's left and its right for the player, in metres, which keep the player in it. */
     this.bounds = { min: 0, max: toMeters(viewport.width * .9) }
-    /** What the tank's shells can hit: every enemy in play. */
+    /** What the player's shells, rounds and bombs can hit: every enemy in play, and the enemy planes among them. */
     this.targets = []
-    // the tank rolls on with the column, as fast as the view moves along the road
-    this.player = new Tank({ kind: tankKinds.partisan, x: toMeters(randomInRange(0, viewport.width * .3)), yaw: 0,
-      march: toMeters(scroll), clock: this.session.clock, targets: this.targets, bounds: this.bounds,
-      canFire: () => this.running, breakdown: noBreakdown, performance: modelPerformance.partisanTank })
-    this.player.y = this.player.size.height / 2
-    this.vehicleCollisions = new VehicleCollisions(this.player)
-    this.playerView = new TankSprite(this.player, { art: partisanTank.art, ...this.views, z: layers.player,
-      barrel: partisanTank.barrel, shellLayer: layers.projectile })
-    this.audioPlayer = () => this.playerView
-    // on a touch screen a joystick and a fire button drive the tank, as the keys do
-    const screen = isTouchScreen ? new Touch({ useJoystick: true, ...inputLayouts.groundGun }) : null
-    if (screen) this.session.scope.add(() => screen.end())
-    this.controllers.push(new TankKeys(this.player, { keyboard: this.keyboard, keys: leftPlayerKeys, screen }))
-    // partisan riflemen of the Fourth Army hold positions by the road and fire while the enemy is in sight
-    this.escort = new Escort({ scene: this, projection: this.projection, z: layers.unit,
-      enemyInSight: () => this.hostiles.some(({ body, sort }) => sort !== 'plane' && body.alive && this.inView(body)) })
-    this.add(this.player, this.playerView)
-    /** Every enemy in play: { sort, kind, body, view, controllers }, and the air raid now over the road. */
+    this.fighters = []
+    /** Every enemy in play: { sort, kind, body, view, controllers }, and how many vehicles each stage has sent. */
     this.hostiles = []
-    this.raid = { next: 0, at: this.session.clock.now + raids.first, plane: null }
-    // they wait beyond the right of the view
+    this.vehiclesSent = new Map()
+    /** Whether the tank or the plane is lost, and the defeat screen is on its way. */
+    this.lost = false
+    /** How many play, one or two at one keyboard, as chosen on the start screen. */
+    this.players = 1
+    /** The vehicles the players have picked so far, the first player's first. */
+    this.chosen = []
+    await this.imagesLoaded()
+  }
+
+  /**
+   * One player starts with the vehicle he picks. Two pick in turn, as in Vis, told by name who picks: the first's
+   * picture keeps its frame and the game starts once the second has picked the other; choosing the number again starts
+   * the picking over.
+   */
+  handleClick(e) {
+    const { target } = e
+    if (this.ui.screen !== 'start' || target.tagName !== 'INPUT') return
+    if (target.name === 'players') {
+      this.players = Number(target.value)
+      this.chosen = []
+      for (const picture of document.querySelectorAll('#start-screen [data-chosen]')) delete picture.dataset.chosen
+      return this.askPlayer(this.players > 1 ? text.playerChooses(1) : text.chooseVehicle)
+    }
+    if (!(target.id in vehicles) || this.chosen.includes(target.id)) return
+    if (this.players === 1) return this.play(target.id)
+    this.chosen.push(target.id)
+    target.dataset.chosen = ''
+    if (this.chosen.length < this.players) this.askPlayer(text.playerChooses(this.chosen.length + 1))
+    else this.play(this.chosen[0])
+  }
+
+  /** The heading over the pictures says who picks now. */
+  askPlayer(heading) {
+    const title = document.getElementById('vehicle-title')
+    if (title) title.textContent = heading
+  }
+
+  /**
+   * The column of the tank and its escort sets off with a plane over it, and the enemies ahead. The first player takes
+   * `vehicle`, the tank or the plane: alone, while the computer drives or flies the other; with two at one keyboard,
+   * the second takes the other.
+   */
+  async prepare(vehicle = 'tank') {
+    this.flying = vehicle === 'plane'
+    this.drive()
+    this.fly()
+    this.player = this.flying ? this.partisanPlane : this.tank
+    this.playerView = this.flying ? this.partisanPlaneView : this.tankView
+    if (this.players > 1) this.shareKeyboard()
+    else if (this.flying)
+      this.controllers.push(new TankAI(this.tank, { clock: this.session.clock, targets: this.targets }), this.planeKeys())
+    else
+      this.controllers.push(this.tankKeys(), new EscortPilot(this.partisanPlane, { fighters: this.fighters,
+        ground: () => this.hostiles.filter(({ sort }) => sort !== 'plane').map(({ body }) => body), inView: body => this.inView(body) }))
+    this.audioPlayer = () => this.playerView
+    this.add(this.tank, this.tankView, this.partisanPlane, this.partisanPlaneView)
+    /** What the enemy's rounds and bombs hit: the tank, the plane flying low past their guns, and the riflemen by the road. */
+    this.partisans = [this.tank, this.partisanPlane]
+    // partisan riflemen of the Fourth Army hold positions by the road and fire while the enemy is in sight
+    this.escort = new Escort({ scene: this, projection: this.projection, z: layers.unit, allies: this.partisans,
+      enemyInSight: () => this.hostiles.some(({ body, sort }) => sort !== 'plane' && body.alive && this.inView(body)) })
+    // they wait beyond the right of the view, the first vehicle behind both bunkers, so it does not meet the tank with one
     const right = toMeters(viewport.width)
     let left = right + spacing.bunker
     for (const kind of ['house', 'pillbox']) {
@@ -122,14 +182,78 @@ export default class ToTriesteScene extends Scene2D {
       this.spawn(this.bunker(kind, left + half))
       left += half * 2 + spacing.bunker
     }
-    ;['germanTank', 'zundapp-k600', 'motorcycle', 'bmw-r12', 'truck', 'mercedes-830bl', 'halftrack', 'sdkfz-231',
-      'antiTankGun', 'pzkpf-612', 'armoredCar', 'marder-ii', 'tank', 'elefant'].forEach((kind, index) =>
-      this.spawn(this.groundEnemy(kind, right + spacing.vehicle * (.5 + index))))
-    this.feedback = new BattleFeedback({ units: () => [this.player, ...this.hostiles.map(({ body }) => body)],
-      flies: body => this.hostiles.some(hostile => hostile.body === body && hostile.sort === 'plane'),
+    for (let index = 0; index < vehiclesAhead; index++)
+      this.spawn(this.nextVehicle(right + spacing.vehicle * (1.5 + index)))
+    this.airWaves = new AirWaves({ clock: this.session.clock, stage: () => this.route.stageAt(this.cameraX).id,
+      often: this.players > 1 ? twoPlayerRaids : 1,
+      launch: ({ kind, ahead = 0 }) => this.spawn(this.plane(kind, ahead)), inPlay: hostile => this.hostiles.includes(hostile) })
+    this.feedback = new BattleFeedback({ units: () => [this.tank, this.partisanPlane, ...this.hostiles.map(({ body }) => body)],
+      flies: body => body === this.partisanPlane ||
+        this.hostiles.some(hostile => hostile.body === body && hostile.sort === 'plane'),
       projection: this.projection, clock: this.session.presentationClock, layers })
     this.add(this.feedback.ground, this.feedback.front)
     await this.imagesLoaded()
+  }
+
+  /**
+   * The tank leads the column, rolling on as fast as the view moves along the road; a vehicle in its way stops both.
+   * No enemy comes from behind, so its turret never turns back.
+   */
+  drive() {
+    this.tank = new Tank({ kind: tankKinds.partisan, x: toMeters(randomInRange(0, viewport.width * .3)), yaw: 0,
+      march: toMeters(scroll), clock: this.session.clock, targets: this.targets, bounds: this.bounds,
+      canFire: () => this.running, breakdown: noBreakdown, rearAim: false, performance: modelPerformance.partisanTank })
+    this.tank.y = this.tank.size.height / 2
+    this.vehicleCollisions = new VehicleCollisions(this.tank)
+    this.tankView = new TankSprite(this.tank, { art: partisanTank.art, ...this.views, z: layers.player,
+      barrel: partisanTank.barrel, shellLayer: layers.projectile })
+  }
+
+  /** The player's keys on the tank; on a touch screen a joystick and a fire button drive it, as the keys do. */
+  tankKeys() {
+    const screen = isTouchScreen ? new Touch({ useJoystick: true, ...inputLayouts.groundGun }) : null
+    if (screen) this.session.scope.add(() => screen.end())
+    return new TankKeys(this.tank, { keyboard: this.keyboard, keys: leftPlayerKeys, screen })
+  }
+
+  /**
+   * The plane flies over the column, within the view that moves on at the column's pace and no higher than its top;
+   * its observer fires back at the enemy planes behind it, and its bombs hit the enemies on the road. For now it is
+   * Franjo Kluz's Potez, until the 1945 Spitfire is drawn.
+   */
+  fly() {
+    this.partisanPlane = new Potez({ x: toMeters(viewport.width * .2), y: spacing.planeHeight, clock: this.session.clock,
+      bounds: this.bounds, ceiling: toMeters(this.groundLine), ammo: Infinity, targets: this.targets, fighters: this.fighters,
+      canFire: () => this.running, onBombImpact: point => this.bombEnemies(point), view: this.screenView })
+    this.partisanPlaneView = new PotezSprite(this.partisanPlane, { src: markings.partisan, ...this.views })
+    this.partisanPlaneView.position.z = layers.player
+    this.controllers.push(new RearGunner(this.partisanPlane, { fighters: this.fighters }))
+  }
+
+  /** The player's keys on the plane, which the controls list then shows. */
+  planeKeys() {
+    const input = new Input(inputLayouts.potez)
+    this.session.scope.add(() => input.end())
+    if (this.ui.controlsUI) {
+      this.ui.controlsUI.end()
+      this.ui.controlsUI = new Controls({ controlKeys: potezControls, canToggle: () => this.ui.canToggleControls() })
+    }
+    return new PlaneKeys(this.partisanPlane, { input, bombKey: inputLayouts.potez.bombKey })
+  }
+
+  /**
+   * Two players at one keyboard: the first, on the left keys, takes the chosen vehicle and the second, on the right
+   * keys, the other; each sees his keys in his own corner.
+   */
+  shareKeyboard() {
+    const [tankKeys, planeKeys] = this.flying ? [rightPlayerKeys, leftPlayerKeys] : [leftPlayerKeys, rightPlayerKeys]
+    this.controllers.push(new TankKeys(this.tank, { keyboard: this.keyboard, keys: tankKeys }),
+      new PlaneKeys(this.partisanPlane, { input: sharedKeys(this.keyboard, planeKeys), bombKey: planeKeys.bomb.codes[0] }))
+    const tankList = playerControls(tankKeys), planeList = planePlayerControls(planeKeys)
+    const canToggle = () => this.ui.canToggleControls()
+    this.ui.controlsUI?.end()
+    this.ui.controlsUI = new Controls({ controlKeys: this.flying ? planeList : tankList, canToggle })
+    this.controls2UI = new Controls({ positionClass: 'bottom-right', controlKeys: this.flying ? tankList : planeList, canToggle })
   }
 
   imagesLoaded() {
@@ -167,23 +291,24 @@ export default class ToTriesteScene extends Scene2D {
 
   /** An enemy fires at the marching tank, ahead of it by the flight of its shot at `speed`. */
   marksman(body, speed, rest) {
-    return new Marksman(body, this.player, { rest, sees: this.sees, aim: lead(speed) })
+    return new Marksman(body, this.tank, { rest, sees: this.sees, aim: lead(speed) })
   }
 
   /** A bunker by the road at `x` metres, firing at the tank; the fortified house has its machine gunner in its right window. */
   bunker(kind, x) {
-    const body = new Bunker({ kind: bunkerKinds[kind], x, yaw: Math.PI, clock: this.session.clock, targets: [this.player],
+    const body = new Bunker({ kind: bunkerKinds[kind], x, yaw: Math.PI, clock: this.session.clock, targets: this.partisans,
       view: this.screenView })
     body.canFire = this.mayFire(body)
-    body.y = body.size.height / 2
-    const view = new BunkerSprite(body, { kind, ...this.views, z: layers.unit, roundLayer: layers.projectile })
+    // it stands by the road, drawn higher, beyond the road the column drives on
+    body.y = body.size.height / 2 + spacing.roadside
+    const view = new BunkerSprite(body, { kind, ...this.views, z: layers.building, roundLayer: layers.projectile })
     return { sort: 'bunker', kind, body, view, controllers: [this.marksman(body, bunker.speed)] }
   }
 
   /** An enemy on the ground at `x` metres, driving at the tank or standing, and firing at it if it is armed. */
   groundEnemy(kind, x) {
     const place = { x, yaw: Math.PI }
-    const armed = { ...place, clock: this.session.clock, targets: [this.player] }
+    const armed = { ...place, clock: this.session.clock, targets: this.partisans }
     let body, view
     if (kind in roadVehicleKinds) {
       body = new RoadVehicle({ ...armed, kind: roadVehicleKinds[kind] })
@@ -200,7 +325,7 @@ export default class ToTriesteScene extends Scene2D {
       const tankKind = kind === 'germanTank' ? 'german' : 'somua'
       const performance = modelPerformance[tankModels[tankKind]]
       body = new Tank({ ...armed, kind: tankKinds[tankKind], cruise: enemy.cruise, reloadTime: enemy.tankReload,
-        breakdown: noBreakdown, rearAim: false, performance })
+        breakdown: noBreakdown, performance })
       view = new TankSprite(body, { ...this.views, z: layers.unit, shellLayer: layers.projectile, facing: -1,
         ...tankKind === 'german'
           ? { art: germanTank.art, barrel: germanTank.barrel } : { art: somuaTank.art, barrel: somuaTank.barrel } })
@@ -215,19 +340,25 @@ export default class ToTriesteScene extends Scene2D {
     return { sort: 'ground', kind, body, view, controllers }
   }
 
-  /** A plane of the air raid comes in from the right over the road, at its height. */
-  plane(kind) {
+  /** A plane of a wave comes in from the right over the road, at its height, `ahead` metres beyond the edge. */
+  plane(kind, ahead = 0) {
     const altitude = spacing.planeHeight
     const options = { y: altitude, yaw: Math.PI, clock: this.session.clock, canFire: () => this.running }
     const onImpact = point => this.bombBlast(point)
     const own = { diveBomber: { onImpact }, bomber: { y: altitude * 1.4, onImpact },
       fighter: { targets: [this.player], gun: fighterGun, view: this.screenView } }
     const { body, view } = makeAircraft(kind, { ...options, ...own[kind] }, this.views)
-    body.x = toMeters(this.cameraX + viewport.width) + body.size.length / 2 + 1
+    body.x = toMeters(this.cameraX + viewport.width) + body.size.length / 2 + 1 + ahead
     if (kind !== 'fighter') {
       body.enter()
       const { pull } = body.bomb ?? body.bombs[0]
-      return { sort: 'plane', kind, body, view, controllers: [new Bombardier(body, this.player, { sees: this.sees, aim: dropLead(pull) })] }
+      return { sort: 'plane', kind, body, view, controllers: [new Bombardier(body, this.tank, { sees: this.sees, aim: dropLead(pull) })] }
+    }
+    // a fighter flies past the plane at its height and fires at it on the way
+    if (this.flying) {
+      body.y = this.player.y
+      const controllers = [new Interceptor(body, { plane: this.player }), new Gunner(body, this.player, lead(fighterGun.speed))]
+      return { sort: 'plane', kind, body, view, controllers }
     }
     const strafer = new Strafer(body, this.player, { sees: this.sees, viewWidth: () => toMeters(viewport.width),
       aim: lead(fighterGun.speed) })
@@ -236,10 +367,11 @@ export default class ToTriesteScene extends Scene2D {
 
   /** Puts an enemy in play: in the world, among the tank's targets, with its controllers. */
   spawn(hostile) {
-    hostile.view.position.z = layers.unit
+    hostile.view.position.z = hostile.sort === 'bunker' ? layers.building : layers.unit
     hostile.alive = true
     this.hostiles.push(hostile)
     this.targets.push(hostile.body)
+    if (hostile.sort === 'plane') this.fighters.push(hostile.body)
     this.controllers.push(...hostile.controllers)
     this.add(hostile.body, hostile.view)
     return hostile
@@ -249,17 +381,28 @@ export default class ToTriesteScene extends Scene2D {
   despawn(hostile) {
     this.hostiles.splice(this.hostiles.indexOf(hostile), 1)
     this.targets.splice(this.targets.indexOf(hostile.body), 1)
+    if (this.fighters.includes(hostile.body)) this.fighters.splice(this.fighters.indexOf(hostile.body), 1)
     const kept = this.controllers.filter(controller => !hostile.controllers.includes(controller))
     this.controllers.splice(0, this.controllers.length, ...kept)
     this.remove(hostile.body, hostile.view)
   }
 
-  /** A bomb burst damages the tank when it reaches its body. */
-  bombBlast({ x, y }) {
-    const { player } = this
-    if (player.dead || !this.running) return
-    const reach = bomb.radius + Math.max(player.size.length, player.size.height) / 2
-    if (Math.hypot(player.x - x, player.y - y) <= reach) player.takeHit(bomb.damage)
+  /** An enemy bomb's burst damages the partisans whose bodies it reaches, while the game runs. */
+  bombBlast(point) {
+    if (this.running) this.blast(point, this.partisans)
+  }
+
+  /** The partisan plane's bomb damages every enemy whose body its burst reaches. */
+  bombEnemies(point) {
+    this.blast(point, this.targets)
+  }
+
+  /** A bomb's burst at `x`, `y` damages each living one of `bodies` it reaches. */
+  blast({ x, y }, bodies) {
+    for (const body of bodies) {
+      const reach = bomb.radius + Math.max(body.size.length, body.size.height) / 2
+      if (body.alive && Math.hypot(body.x - x, body.y - y) <= reach) body.takeHit(bomb.damage)
+    }
   }
 
   /** The right edge of the farthest enemy of `sort`, in metres. */
@@ -267,9 +410,21 @@ export default class ToTriesteScene extends Scene2D {
     return Math.max(...this.hostiles.filter(hostile => hostile.sort === sort).map(({ body }) => body.x + body.size.length / 2))
   }
 
+  /** The enemies of the stage of the road at `x` metres: the stage the column is in when it meets them there. */
+  enemiesAt(x) {
+    return stageEnemies[this.route.stageAt(x * pxPerMeter - viewport.width).id]
+  }
+
+  /** The next vehicle of the stage of the road at `x` metres, standing or driving there; each stage sends its in turn. */
+  nextVehicle(x) {
+    const { ground } = this.enemiesAt(x)
+    this.vehiclesSent.set(ground, (this.vehiclesSent.get(ground) ?? -1) + 1)
+    return this.groundEnemy(ground[this.vehiclesSent.get(ground) % ground.length], x)
+  }
+
   /**
-   * An enemy passed on the left comes again from the right, as a new one, behind the last of its sort: bunkers a
-   * bunker gap apart, the rest a ground gap apart.
+   * An enemy passed on the left comes again from the right, as a new one, behind the last of its sort: a bunker a
+   * bunker gap apart, where its stage has bunkers, and the next vehicle of its stage a ground gap apart.
    */
   returnPassed() {
     const left = toMeters(this.cameraX)
@@ -279,24 +434,20 @@ export default class ToTriesteScene extends Scene2D {
       this.despawn(hostile)
       if (sort === 'plane') continue
       const right = toMeters(this.cameraX + viewport.width)
-      if (sort === 'bunker')
-        this.spawn(this.bunker(kind, Math.max(right, this.farthest('bunker')) + spacing.bunker + body.size.length / 2))
-      else this.spawn(this.groundEnemy(kind, Math.max(right, this.farthest('ground')) + spacing.vehicle))
+      if (sort === 'ground') {
+        this.spawn(this.nextVehicle(Math.max(right, this.farthest('ground')) + spacing.vehicle))
+        continue
+      }
+      const x = Math.max(right, this.farthest('bunker')) + spacing.bunker + body.size.length / 2
+      if (this.enemiesAt(x).bunkers) this.spawn(this.bunker(kind, x))
     }
   }
 
-  /** One plane at a time comes over the road, a fighter, a dive bomber and a level bomber in turn; a crashed one is gone. */
+  /** The planes come in the waves of the stage; a crashed one is gone once its burst is over. */
   airRaid() {
-    const { raid } = this
-    // a crashed plane is gone once its burst is over
-    if (raid.plane?.body.crashed && !raid.plane.view.burst.visible && this.hostiles.includes(raid.plane)) this.despawn(raid.plane)
-    if (raid.plane && this.hostiles.includes(raid.plane)) return
-    raid.plane = null
-    if (this.session.clock.now < raid.at) return
-    const kinds = ['fighter', 'diveBomber', 'bomber']
-    raid.plane = this.spawn(this.plane(kinds[raid.next]))
-    raid.next = (raid.next + 1) % kinds.length
-    raid.at = this.session.clock.now + raids.every
+    for (const hostile of this.hostiles.filter(({ sort, body, view }) => sort === 'plane' && body.crashed && !view.burst.visible))
+      this.despawn(hostile)
+    this.airWaves.update()
   }
 
   /** Each enemy destroyed counts once. */
@@ -310,9 +461,10 @@ export default class ToTriesteScene extends Scene2D {
 
   update(dt, t) {
     if (!this.running) return
-    const { blocked } = this.vehicleCollisions
-    this.player.march = blocked ? 0 : toMeters(scroll)
-    this.cameraX = Math.min(this.levelLength, this.cameraX + (blocked ? 0 : scroll * dt))
+    // a vehicle in the tank's way stops the column, and so does the loss of the tank or of a lone player's plane
+    const halted = this.vehicleCollisions.blocked || this.tank.dead || (this.flyingAlone && this.partisanPlane.dead)
+    this.tank.march = halted ? 0 : toMeters(scroll)
+    this.cameraX = Math.min(this.levelLength, this.cameraX + (halted ? 0 : scroll * dt))
     this.bounds.min = toMeters(this.cameraX)
     this.bounds.max = toMeters(this.cameraX + viewport.width * .9)
     this.airRaid()
@@ -321,11 +473,29 @@ export default class ToTriesteScene extends Scene2D {
     this.vehicleCollisions.capture(vehicles)
     super.update(dt, t)
     this.vehicleCollisions.resolve(vehicles, dt)
+    // there is no airfield on the road: a plane that touches the ground crashes
+    if (this.partisanPlane.alive && this.partisanPlane.isGrounded) this.partisanPlane.setState('dead')
     this.countKills()
     this.returnPassed()
     this.feedback.update()
-    if (this.player.dead) this.defeat(text.defeat)
-    else if (this.cameraX >= this.levelLength) this.victory(text.victory)
+    this.checkOutcome()
+  }
+
+  /** Whether one player flies the plane alone, so its loss loses the game; with two, the tank goes on without it. */
+  get flyingAlone() {
+    return this.flying && this.players === 1
+  }
+
+  /**
+   * The tank must reach Trieste. The defeat screen waits until the destroyed tank, or the wreck of a lone player's
+   * shot down plane on the ground, has been seen.
+   */
+  checkOutcome() {
+    if (this.lost) return
+    if (this.tank.dead || (this.flyingAlone && this.partisanPlane.wrecked)) {
+      this.lost = true
+      this.session.gameplay.after(deathScreenDelay, () => this.defeat(text.defeat))
+    } else if (this.cameraX >= this.levelLength) this.victory(text.victory)
   }
 
   clear() {
@@ -333,12 +503,26 @@ export default class ToTriesteScene extends Scene2D {
     this.route?.render()
   }
 
+  /** The health of a player's vehicle, and the charge of the tank's shot or the bombs left to the plane. */
+  status(body) {
+    const more = body === this.tank ? powerBar(body.forceShare) : `<div>${icons.bomb.repeat(body.bombs)}</div>`
+    return healthBar(body.health.current / body.health.maximum) + more
+  }
+
+  /** The score and the first player's vehicle top left, and with two players the second's top right. */
   sceneUI() {
+    const second = this.flying ? this.tank : this.partisanPlane
     return /* html */`
       <main class="top-left">
         Score: ${this.score}
-        ${healthBar(this.player.health.current / this.player.health.maximum)}
+        ${this.status(this.player)}
       </main>
+      ${this.players > 1 ? /* html */`<div class="top-right">${this.status(second)}</div>` : ''}
     `
+  }
+
+  end() {
+    this.controls2UI?.end()
+    super.end()
   }
 }

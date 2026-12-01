@@ -4,11 +4,16 @@ import Sound from '/core/io/audio/SoundSource.js'
 
 /** A burst is drawn this far above where it hits the ground, in pixels, so the fire stands on it. */
 const burstLift = 64
+/**
+ * The bomb's picture is this long in metres, nose to fins, in every game, so it keeps its size next to the plane that
+ * drops it: as it has been drawn in Franjo Kluz, half its 114 px at 30.8 px a metre.
+ */
+export const bombLength = 1.85
 
 /** How a bomb body looks and sounds: the bomb falling nose first along its path, and its burst and bang. */
 export default class BombSprite extends WorldPart {
   constructor(body, { projection, camera }) {
-    super('items/bomba.png', { camera, scale: .5, visible: false })
+    super('items/bomba.png', { camera, height: projection.length(bombLength), visible: false })
     this.body = body
     this.projection = projection
     this.burst = new Explosion(camera)

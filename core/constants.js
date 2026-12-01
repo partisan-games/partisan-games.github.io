@@ -21,3 +21,6 @@ export const skyGradients = {
   dusk: 'linear-gradient(to bottom, #ff8a00 0%, yellow 100%)',
   night: 'linear-gradient(to bottom, #020111 70%, #191621 100%)',
 }
+
+/** Seconds between the player's death and the defeat screen, so the player sees what was destroyed. */
+export const deathScreenDelay = 1.5

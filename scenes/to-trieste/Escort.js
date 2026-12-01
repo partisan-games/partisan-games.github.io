@@ -5,36 +5,74 @@ import { partisanArt } from '/core/actor/reinforcementArt.js'
 
 /**
  * The partisan riflemen of the Fourth Army along the road: how many hold positions at a time, how far apart, in
- * metres, and how far behind the view's left edge one is, in pixels, before he takes a new position ahead.
+ * metres, and how far behind the view's left edge one is, in pixels, before he takes a new position ahead, or a fallen
+ * one is gone; and the seconds before a reinforcement takes the place of one who fell.
  */
-export const escort = { count: 4, apart: 26, behind: 60 }
+export const escort = { count: 4, apart: 26, behind: 60, reinforce: 12 }
 
 /**
  * Three riflemen run with the tank while a machine gunner holds roadside positions. Their supporting fire
- * preserves the existing outcome rules. A passed gunner takes a position ahead; the scene owns their bodies and views.
+ * preserves the existing outcome rules. A passed gunner takes a position ahead. While the tank lives, a reinforcement
+ * comes up from behind the view for each who falls, one at a time. The scene owns their bodies and views; `allies`
+ * is its list of the partisans the enemy fires at, which the living riflemen are kept in.
  */
 export default class Escort {
-  constructor({ scene, projection, enemyInSight, z }) {
-    Object.assign(this, { scene, projection, enemyInSight })
+  constructor({ scene, projection, enemyInSight, z, allies }) {
+    Object.assign(this, { scene, projection, enemyInSight, z, allies })
     const first = (scene.cameraX + viewport.width * .6) / projection.pxPerMeter
-    this.soldiers = Array.from({ length: escort.count }, (_, i) => {
-      const role = i === 3 ? 'lmg' : 'runner'
-      const body = new SideSoldier({ kind: sideSoldiers[role], role,
-        x: i === 3 ? first : scene.player.x - 3 - i * 2, y: .9, yaw: 0, targets: scene.targets, bulletLife: 2 })
-      const view = new SideSoldierSprite(body, { art: partisanArt[role], projection, camera: scene })
-      view.position.z = z
-      return { body, view }
-    })
-    scene.add(...this.soldiers.flatMap(({ body, view }) => [body, view]))
+    this.soldiers = Array.from({ length: escort.count }, (_, i) =>
+      this.enlist(i === 3 ? 'lmg' : 'runner', i === 3 ? first : scene.tank.x - 3 - i * 2))
+    /** The fallen, who lie where they fell until the column has passed them, and the seconds to the next reinforcement. */
+    this.fallen = []
+    this.wait = escort.reinforce
+  }
+
+  /** A rifleman of `role` at `x` metres joins the column. */
+  enlist(role, x) {
+    const { scene, projection } = this
+    const body = new SideSoldier({ kind: sideSoldiers[role], role, x, y: .9, yaw: 0, targets: scene.targets, bulletLife: 2 })
+    const view = new SideSoldierSprite(body, { art: partisanArt[role], projection, camera: scene })
+    view.position.z = this.z
+    this.allies.push(body)
+    scene.add(body, view)
+    return { body, view }
+  }
+
+  /** The view's left edge in metres, less the margin behind it. */
+  get rear() {
+    return (this.scene.cameraX - escort.behind) / this.projection.pxPerMeter
+  }
+
+  /** While the tank lives, the first who fell is replaced from behind the view once the wait is over. */
+  reinforce(dt) {
+    const index = this.soldiers.findIndex(({ body }) => body.dead)
+    if (index < 0 || this.scene.tank.dead) return
+    this.wait -= dt
+    if (this.wait > 0) return
+    this.wait = escort.reinforce
+    const fallen = this.soldiers[index]
+    this.allies.splice(this.allies.indexOf(fallen.body), 1)
+    this.fallen.push(fallen)
+    this.soldiers[index] = this.enlist(fallen.body.role, this.rear)
+  }
+
+  /** The fallen the column has passed are gone. */
+  bury() {
+    for (const fallen of this.fallen.filter(({ body }) => body.x < this.rear)) {
+      this.fallen.splice(this.fallen.indexOf(fallen), 1)
+      this.scene.remove(fallen.body, fallen.view)
+    }
   }
 
   update(dt = 0) {
     const { scene, projection } = this
+    this.reinforce(dt)
+    this.bury()
     const fighting = this.enemyInSight()
     for (const [i, { body }] of this.soldiers.entries()) {
       if (body.dead) continue
       if (body.role === 'runner') {
-        const distance = scene.player.x - 3 - i * 2 - body.x
+        const distance = scene.tank.x - 3 - i * 2 - body.x
         body.yaw = distance < 0 ? Math.PI : 0
         body.speed = dt > 0 ? Math.min(body.kind.speed, Math.abs(distance) / dt) : 0
         body.setState(Math.abs(distance) > .1 ? 'move' : 'idle')

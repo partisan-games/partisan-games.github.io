@@ -163,6 +163,12 @@ Odbrana iz prvog lica u crkvenom dvorištu u Drvaru, 25. maja 1944 ([činjenice]
 
 **Okvir:** partizanski tenk napreduje prema Trstu u završnim operacijama 1945 ([polazište](ISTORIJA.md#trst-1945--polazište-za-trieste-operation)). Četiri etape redom trase: Lika, Senj i primorje, Rijeka, Trst.
 
+**Igrači:** jedan igrač bira tenk ili avion, a drugo vozilo vodi računar; dvojica dele tastaturu ([levi i desni igrač](../core/io/keys.js)), prvi u izabranom vozilu, drugi u drugom. Avion je samo pratnja: obara nemačke avione i gađa vozila ispred kolone. Igra je dobijena kad tenk sa pešadijom uđe u Trst, a izgubljena kad tenk padne; kad sam igrač leti, i kad padne njegov avion, a u igri za dvojicu tenk nastavlja bez aviona. Za dvojicu su napadi iz vazduha češći. Avion koji dotakne put se ruši, jer na putu nema aerodroma.
+
+**Talasi:** svaka etapa je teža od prethodne, kao nivoi u Visu ([talasi](../scenes/to-trieste/waves.js)). U Lici dolaze pojedinačni lovci, laka vozila i bunkeri pored puta; u Senju par lovaca pa Ju 87, oklopna kola i protivtenkovski top; u Rijeci tri Ju 87 sa lovcima pratnje, polugusenice i tenkovi; pred Trstom tri He 111 sa lovcima i Elefant. Novi talas aviona kreće kad prethodni nestane ili mu istekne vreme, posle kratkog predaha.
+
+**Pešadija:** borci Četvrte armije prate tenk i pucaju dok je neprijatelj na zemlji u kadru; neprijatelj ih gađa i mogu da poginu. Dok je tenk živ, za svakog palog stiže pojačanje odpozadi, jedno po jedno ([pratnja](../scenes/to-trieste/Escort.js)).
+
 **Sudari:** tenk gazi lakša vozila, a sudar sa drugim tenkom nanosi veliku obostranu štetu i zaustavlja preživele, po [zajedničkim pravilima mašina](STATISTIKE.md#mašine).
 
 **Pozadina:** stari slojeviti pejzaž sa naslovne, sa kućama, crkvom, drvećem, oblacima i putem ([pejzaž](../scenes/to-trieste/Route.js)).

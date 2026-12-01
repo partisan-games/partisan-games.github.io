@@ -2,6 +2,7 @@ import { keys, attackLabels, leftPlayerKeys, rightPlayerKeys } from '/core/io/ke
 import { currentStyleClasses, onStyleChange } from './styles.js'
 import { hasBlockingUi } from '/core/io/inputContext.js'
 import { uiTexts } from '/ui/texts.js'
+import { inputLayouts } from '/core/io/inputLayouts.js'
 
 const { controls: action } = uiTexts
 
@@ -43,6 +44,13 @@ export const orbitControls = {
 /** What the keys of one of the players who share a keyboard do; `actions` are the ones his game has. */
 export const playerControls = (playerKeys, actions = ['left', 'right', 'up', 'down', 'shoot']) =>
   Object.fromEntries(actions.map(name => [playerKeys[name].label, action[name]]))
+
+/** The Potez: the movement keys fly it, its attack key fires its machine gun and its bomb key drops a bomb. */
+export const potezControls = { ...baseControls, [attackLabels[inputLayouts.potez.attackKey]]: action.machineGun,
+  [inputLayouts.potez.bombKey]: action.bomb }
+
+/** What the keys of one of two players at one keyboard do in a plane that also bombs. */
+export const planePlayerControls = playerKeys => playerControls(playerKeys, ['left', 'right', 'up', 'down', 'shoot', 'bomb'])
 
 export const tankLeftControls = playerControls(leftPlayerKeys)
 export const tankRightControls = playerControls(rightPlayerKeys)

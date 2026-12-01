@@ -1,5 +1,5 @@
 import Body from '../Body.js'
-import Bomb, { bomb } from '../projectiles/Bomb.js'
+import Bomb, { bombPull, fallTime } from '../projectiles/Bomb.js'
 import { fall } from './wreck.js'
 import { toughness } from '../../durability.js'
 
@@ -75,9 +75,7 @@ export default class LevelBomber extends Body {
 
   /** Where a bomb let go now lands, its path bent by the pull bombs fall with. */
   get landing() {
-    const height = Math.max(0, this.y - this.groundAt(this.x))
-    const time = Math.sqrt(2 * height / (this.gravity * bomb.fall))
-    return this.x + this.vx * time
+    return this.x + this.vx * fallTime(this.y - this.groundAt(this.x), bombPull(this.gravity))
   }
 
   /** It can bomb a point while it has bombs left and one let go now would land near it. */

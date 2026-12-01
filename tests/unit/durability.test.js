@@ -26,7 +26,8 @@ test('explosions destroy what bullets cannot, the heavier the fewer hits', () =>
   assert.equal(hitsToDestroy('lightTank', hits.shell37), 3)
   assert.equal(hitsToDestroy('lightTank', hits.shell75), 2)
   assert.ok(hitsToDestroy('heavyTank', hits.shell75) > hitsToDestroy('mediumTank', hits.shell75))
-  assert.equal(hitsToDestroy('bunker', hits.bomb), 2)
+  assert.equal(hitsToDestroy('bunker', hits.shell75), 2, 'two tank shells break a bunker')
+  assert.equal(hitsToDestroy('bunker', hits.bomb), 1)
 })
 
 test('every toughness is on one scale, a soldier 100, and a gun deals the damage of its type', () => {
