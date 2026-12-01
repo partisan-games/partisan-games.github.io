@@ -135,7 +135,7 @@ test('the Hummel catalogue drives with the game atlas and stops on one still fra
 })
 
 test('regular 2D catalogue vehicles can switch from a burning wreck to scenery', async() => {
-  const modules = await Promise.all(['tenkici', 'franjoKluz', 'doTrsta'].map(name => import(`/catalog/stories/${name}.js`)))
+  const modules = await Promise.all(['syrmianFront', 'franjoKluz', 'trieste'].map(name => import(`/catalog/stories/${name}.js`)))
   const { default: Flame } = await import('/core/actor/Flame.js')
   const projection = sideProjection({ pxPerMeter: 40, groundY: 400 })
   for (const { id, create, way } of modules.flatMap(module => module.vehicles)) {

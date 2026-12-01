@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import Garrison from '/scenes/cannon/Garrison.js'
+import Garrison from '/scenes/jablanica/Garrison.js'
 
 test('the garrison holds at half strength and offers surrender once below half', () => {
   const crew = new Garrison(10)

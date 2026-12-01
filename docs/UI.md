@@ -36,7 +36,7 @@ Razvojne stranice, kao [pages/ui.html](../pages/ui.html) i [katalog](../pages/ca
 
 ## Naslovna i novčići
 
-- **Brzina:** sve dodato je webp do 600 px sa `width`, `height` i `loading="lazy"`, bez pomeranja rasporeda, 3D scene i teške dekoracije. Ispod naslova je animacija The Germans Advance ([Preview](../scenes/bitka/Preview.js)): do učitavanja stoji slika, svira samo dok je u kadru i kartica vidljiva, gasi se pri ulasku u igru, a pri smanjenom kretanju miruje.
+- **Brzina:** sve dodato je webp do 600 px sa `width`, `height` i `loading="lazy"`, bez pomeranja rasporeda, 3D scene i teške dekoracije. Ispod naslova je animacija The Germans Advance ([Preview](../scenes/german-advance/Preview.js)): do učitavanja stoji slika, svira samo dok je u kadru i kartica vidljiva, gasi se pri ulasku u igru, a pri smanjenom kretanju miruje.
 - **Kartica** ima naslov „Godina: Naslov”: godina u `.arcade-year`, a naslov je bitka, operacija ili mesto radnje, npr. „1941: Battle for Krupanj”. Starije ime može ostati podnaslov u `.arcade-subtitle`. Igre bez istorijske radnje nemaju godinu; žanr se ne prikazuje. Naslov važi samo za naslovnu.
 - **Grupe:** **War Games** sa ratnim igrama, 2D i 3D zajedno, po vremenu radnje, i **Others** sa svim ostalim.
 - **Džep i žetoni** (**pocket**, **tokens**): novčanik je jedna komponenta ([Arcade](../ui/Arcade.js)), svuda ista, učitana pre igara ([homeArcade](../ui/homeArcade.js)); žeton se vrti samo u njemu.

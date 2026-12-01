@@ -2,7 +2,7 @@ import { expect } from '@playwright/test'
 import { test, watchProblems, waitForScene } from './helpers.js'
 
 // 2D and 3D games with listeners, DOM controls, orbit controls and start screens of their own
-const games = ['bunker', 'crveni-krst', 'avatar', 'cannon', 'vis', 'drvar']
+const games = ['krupanj', 'crveni-krst', 'avatar', 'jablanica', 'vis', 'drvar']
 const switches = 20
 // bunker (2D) right after drvar (3D), in the third and fourth round
 const [gpuFirst, gpuLast] = [2 * games.length, 3 * games.length]

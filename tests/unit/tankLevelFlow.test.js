@@ -15,7 +15,7 @@ test('the complete level keeps scrolling through its stages, ground combat, airc
   t.mock.method(HTMLCanvasElement.prototype, 'getContext', () => ctx)
   // asset stand-ins let the real scene finish init without a browser or actual rasterization
   loadImages(t, { '/game-ready/projektili/granata.webp': [32, 8], '/plamen.gif': [75, 98], '-1945.webp': [1536, 1024] })
-  const Scene = (await import('/scenes/to-trieste/Main.js')).default
+  const Scene = (await import('/scenes/trieste/Main.js')).default
   const scene = new Scene()
   t.after(() => scene.end())
   await scene.init()
@@ -102,7 +102,7 @@ test('the road to Trieste spaces its enemies and flies its planes in metres, ali
   const ctx = new Proxy({ createLinearGradient: () => ({ addColorStop() {} }) }, { get: (o, k) => o[k] ?? (() => {}) })
   t.mock.method(HTMLCanvasElement.prototype, 'getContext', () => ctx)
   loadImages(t, { '/game-ready/projektili/granata.webp': [32, 8], '/plamen.gif': [75, 98], '-1945.webp': [1536, 1024] })
-  const { default: Scene, spacing } = await import('/scenes/to-trieste/Main.js')
+  const { default: Scene, spacing } = await import('/scenes/trieste/Main.js')
   const { canvas2d } = await import('/core/io/canvas2d.js')
   const gaps = []
   for (const width of [800, 2560]) {
@@ -129,7 +129,7 @@ test('the plane escorts the column led by the computer tank: it flies within the
   const ctx = new Proxy({ createLinearGradient: () => ({ addColorStop() {} }) }, { get: (o, k) => o[k] ?? (() => {}) })
   t.mock.method(HTMLCanvasElement.prototype, 'getContext', () => ctx)
   loadImages(t, { '/game-ready/projektili/granata.webp': [32, 8], '/plamen.gif': [75, 98], '-1945.webp': [1536, 1024] })
-  const { default: Scene } = await import('/scenes/to-trieste/Main.js')
+  const { default: Scene } = await import('/scenes/trieste/Main.js')
   const scene = new Scene()
   t.after(() => scene.end())
   await scene.init()
@@ -185,8 +185,8 @@ test('while the tank lives, a reinforcement comes up from behind for each riflem
   const ctx = new Proxy({ createLinearGradient: () => ({ addColorStop() {} }) }, { get: (o, k) => o[k] ?? (() => {}) })
   t.mock.method(HTMLCanvasElement.prototype, 'getContext', () => ctx)
   loadImages(t, { '/game-ready/projektili/granata.webp': [32, 8], '/plamen.gif': [75, 98], '-1945.webp': [1536, 1024] })
-  const { default: Scene } = await import('/scenes/to-trieste/Main.js')
-  const { escort } = await import('/scenes/to-trieste/Escort.js')
+  const { default: Scene } = await import('/scenes/trieste/Main.js')
+  const { escort } = await import('/scenes/trieste/Escort.js')
   const scene = new Scene()
   t.after(() => scene.end())
   await scene.init()
@@ -216,7 +216,7 @@ test('two players at one keyboard: the first drives the tank on the left keys, t
   const ctx = new Proxy({ createLinearGradient: () => ({ addColorStop() {} }) }, { get: (o, k) => o[k] ?? (() => {}) })
   t.mock.method(HTMLCanvasElement.prototype, 'getContext', () => ctx)
   loadImages(t, { '/game-ready/projektili/granata.webp': [32, 8], '/plamen.gif': [75, 98], '-1945.webp': [1536, 1024] })
-  const { default: Scene } = await import('/scenes/to-trieste/Main.js')
+  const { default: Scene } = await import('/scenes/trieste/Main.js')
   const scene = new Scene()
   t.after(() => scene.end())
   await scene.init()
@@ -257,7 +257,7 @@ test('two players pick their vehicles in turn, as in Vis: the game starts only o
   const ctx = new Proxy({ createLinearGradient: () => ({ addColorStop() {} }) }, { get: (o, k) => o[k] ?? (() => {}) })
   t.mock.method(HTMLCanvasElement.prototype, 'getContext', () => ctx)
   loadImages(t, { '-1945.webp': [1536, 1024] })
-  const { default: Scene } = await import('/scenes/to-trieste/Main.js')
+  const { default: Scene } = await import('/scenes/trieste/Main.js')
   const scene = new Scene()
   t.after(() => scene.end())
   await scene.init()

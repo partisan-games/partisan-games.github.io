@@ -22,7 +22,7 @@ export const keys = {
 export const defaultAttackKey = 'Enter'
 export const attackLabels = { Enter: 'Enter', Space: 'Space', pointer: 'Mouse', rightPointer: 'Right click' }
 
-/** Two players share one keyboard in tenkici, ustanak and vis; the left one also aims the ustanak cannon. */
+/** Two players share one keyboard in Syrmian Front, Uprising in Montenegro and Partisan Squadron; the left one also aims the Uprising cannon. */
 export const leftPlayerKeys = {
   left: { codes: ['KeyA'], label: 'A' },
   right: { codes: ['KeyD'], label: 'D' },

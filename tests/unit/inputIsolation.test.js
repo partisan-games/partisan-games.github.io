@@ -214,7 +214,7 @@ test('touch catalog preserves missing, empty and unknown bindings and their orde
 
 test('shooting handlers reject inactive phases and UI clicks, and aim at the triggering click', async t => {
   const { default: Neretva } = await import('/scenes/neretva/Main.js')
-  const { default: Otpisani } = await import('/scenes/otpisani/Main.js')
+  const { default: Otpisani } = await import('/scenes/belgrade/Main.js')
   const canvas = document.getElementById('canvas-2d')
   const button = document.createElement('button')
   document.body.append(button)

@@ -5,7 +5,7 @@ import { createPageElements } from './helpers/dom.js'
 let stories, addressByIds
 before(async() => {
   createPageElements()
-  ;({ soldiers: stories } = await import('/catalog/stories/otpisani.js'))
+  ;({ soldiers: stories } = await import('/catalog/stories/belgrade.js'))
   ;({ addressByIds } = await import('./helpers/catalogAddress.js'))
 })
 

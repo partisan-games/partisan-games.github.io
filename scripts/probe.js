@@ -1,7 +1,7 @@
 // Opens a game or a catalogue story in Chromium, plays a few steps and reports what it saw, on its own server that it
 // stops when done. Usage: npm run probe -- <address> [steps...] [--size=1200x800] [--no-start] [--touch]
 //   --touch  a phone: a touch screen without a mouse or keyboard
-//   address  a game, as `cannon`, a page, as `/art/#3d/nature`, or a story, as `catalog/2d/tenkovi-i-vozila/partizanski-tenk` (a look may follow by its name)
+//   address  a game, as `jablanica`, a page, as `/art/#3d/nature`, or a story, as `catalog/2d/tenkovi-i-vozila/partizanski-tenk` (a look may follow by its name)
 //   Key:ms   holds a key (Playwright's name: ArrowUp, Space, Enter, KeyA...) for that many milliseconds
 //   mouse:ms holds the left mouse button in the middle of the page
 //   click:selector, wait:ms, eval:expression (prints its result), shot or shot:name (saves test-results/probe/name.png)

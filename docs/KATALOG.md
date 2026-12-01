@@ -24,7 +24,7 @@ Isti vojnik sa oba borbena pogleda ima jednu stavku direktno na vrhu svoje frakc
 - **Nazivi su kratki,** najviše dve reči ili oznaka modela, bez prefiksa frakcije unutar njene sekcije („Zastavnik”, ne „Partizanski zastavnik”). Ime vojnika je rod iz uniforme i uloga iz oružja („Pešadijski strelac”, „SS strelac”), po standardnoj srpskohrvatskoj vojnoj terminologiji, i ne menja se kad stigne drugi vojnik iste uloge. Kad se rod i uloga poklope u istoj frakciji i dimenziji, dodaje se vidljiva oprema u zagradi („Pešadijski strelac (ranac)”). Ime ne opisuje mesto iz jedne igre („ulični”, „zaklonjeni”); redni broj samo kad je neophodan. Svaki vojnik ima frakciju; grupe „Ostali” nema.
 - **Sekcije služe snalaženju,** nezavisno od organizacije klasa i datoteka.
 - **Kandidati** mogu biti u katalogu pre izbora za nivo; panel ih označava kao kandidate, a uvrštavanje u katalog nije dozvola za dodavanje u nivo. Sezonska namena je vidljiva u panelu (`allowedSeasons`, npr. zima za šinjel).
-- **Scenografija** je složena po vrsti predmeta, ne po igrama: svaka nova ili precrtana zgrada i rekvizit dobija stavku pod **Scenografijom**, sa istim crtežom kao u igri ([priče](../catalog/stories/scenery.js)). Scenografija nema stanja; hladna olupina je stanje `wreck` u priči svog vozila. Sklop u **Sklopovima** nije raspored nivoa. Morska mina je prepreka, bez stavke.
+- **Scenografija** je složena po vrsti predmeta, ne po igrama: svaka nova ili precrtana zgrada i rekvizit dobija stavku pod **Scenografijom**, sa istim crtežom kao u igri ([priče](../catalog/stories/scenery.js)). Scenografija nema stanja; hladna olupina je stanje `wreck` u priči svog vozila. Morska mina je prepreka, bez stavke.
 
 ## Upotreba
 
@@ -43,7 +43,7 @@ Isti vojnik sa oba borbena pogleda ima jednu stavku direktno na vrhu svoje frakc
 
 ## Dodavanje priče
 
-Priče su u [catalog/stories](../catalog/stories/), po datoteka za igru, a [index.js](../catalog/stories/index.js) ih raspoređuje po vrstama. Priča ne uvozi scene igara: pravi samo objekat koji igre koriste. Oblik je `{ id, name, game, block, create(stage) }`: `block` je modul bloka, a `create` pravi blok, stavlja ga na pozornicu i vraća ga; za čisto telo stavlja telo i prikaz, a vraća telo, kao u [pričama tenkova](../catalog/stories/tenkici.js). 3D priča navodi `stage`, a njen `create` je asinhron jer učitava modele.
+Priče su u [catalog/stories](../catalog/stories/), po datoteka za igru, a [index.js](../catalog/stories/index.js) ih raspoređuje po vrstama. Priča ne uvozi scene igara: pravi samo objekat koji igre koriste. Oblik je `{ id, name, game, block, create(stage) }`: `block` je modul bloka, a `create` pravi blok, stavlja ga na pozornicu i vraća ga; za čisto telo stavlja telo i prikaz, a vraća telo, kao u [pričama tenkova](../catalog/stories/syrmianFront.js). 3D priča navodi `stage`, a njen `create` je asinhron jer učitava modele.
 
 - **Mesto u stablu:** vojnik stoji u frakciji vojske svoje uniforme (`army`); ostali i vojnik bez uniforme navode `catalogGroup`, niz grupa unutar dimenzije. Vojnik bez obojeg ruši izgradnju kataloga. Ravna slika na `Stage3D` navodi `dimension: '2d'`, jer vrsta arta nije vrsta pozornice.
 - **Modeli:** [catalogEntries](../catalog/stories/catalogEntries.js) izdvaja modele sa zajedničkom fabrikom (`modelIds`). Nova klasa ne dodaje automatski stavku: autor dodaje svaki njen tip, model i ulogu.
@@ -53,7 +53,7 @@ Priče su u [catalog/stories](../catalog/stories/), po datoteka za igru, a [inde
 Panel čita blok:
 
 - `states`, `state` i `setState(name)` daju dugmad stanja, prema [standardnim stanjima](ARHITEKTURA.md#standardna-stanja-aktera). Svako stanje se uključuje direktno, mimo toka igre: ono što mu treba postavlja pri ulasku (lovac u `extend` sam bira tačku ispred sebe), inače dugme ruši blok.
-- **Isti redosled za sve.** Dugmad stanja, radnji (`acts`) i `hit` stoje po [standardnom redosledu](../catalog/stateOrder.js): mirovanje, kretanje, stav, priprema, napad, pogodak i kraj; varijanta (`crouchAttack`, `aimWalk`, `commanderHit`) stoji odmah iza svog osnovnog imena, a sopstveno ime bloka pre `hit`.
+- **Isti redosled za sve.** Dugmad stanja, radnji (`acts`) i `hit` stoje po [standardnom redosledu](../catalog/stateOrder.js): mirovanje, kretanje, stav, priprema, napad, pogodak i kraj; složeno ime stoji odmah iza svog poslednjeg dela (`crouchAttack` iza `attack`, `aimWalk` iza `walk`), a sopstveno ime bloka pre `hit`.
 - **Jedna radnja ima jedno dugme.** Kad je `attack` jedini napad, nema dodatnog `straight`; kod više napada posebna dugmad zamenjuju opšti napad, a dupli napad iz animacija se skriva.
 - **Borbeno telo je obavezno.** Katalog služi da se isprobaju likovi igara, pa je svaki 2D vojnik, vozilo, avion, brod i artiljerija pravo telo iz igre sa zdravljem i `takeHit`, nikad samo slika ili plejer klipova ([pravilo](../catalog/combatBody.js), [provera](../tests/unit/catalogStories.test.js)). Klipovi stava, kao `crouchAttack`, vide se kroz stav i stanje tela, ne kao posebna dugmad.
 - `health` (`current`, `maximum`) i `takeHit(damage)` daju dugme `hit`, koje skida desetinu zdravlja, i traku zdravlja; skala je zajednička sa igrama ([durability](../core/gameplay/durability.js)).

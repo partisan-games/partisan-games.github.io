@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import Gunner, { gunner } from '/scenes/cannon/Gunner.js'
+import Gunner, { gunner } from '/scenes/jablanica/Gunner.js'
 
 test('a manned gunner fires after his wait and again after the next, and a silenced one never does', () => {
   const rolls = [0, .2, .5]

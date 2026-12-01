@@ -16,8 +16,8 @@ test('the distant ridges face up and the rivers stop the tank at their banks', a
     queueMicrotask(() => onLoad?.(texture))
     return texture
   })
-  const { kraljevo } = await import('/scenes/3d-tank/kraljevo.js')
-  const { valley, hillHeight, groundHeight, buildValley, models } = await import('/scenes/3d-tank/valley.js')
+  const { kraljevo } = await import('/scenes/kraljevo/kraljevo.js')
+  const { valley, hillHeight, groundHeight, buildValley, models } = await import('/scenes/kraljevo/valley.js')
   const OriginalImage = globalThis.Image
   globalThis.Image = class extends OriginalImage {
     set src(value) {
@@ -75,7 +75,7 @@ test('the distant ridges face up and the rivers stop the tank at their banks', a
 test('the approach has raised ground on both sides and matching wheel collision', async t => {
   createPageElements()
   t.mock.method(THREE.TextureLoader.prototype, 'load', () => new THREE.Texture())
-  const { buildValleyFloor, groundHeight } = await import('/scenes/3d-tank/valley.js')
+  const { buildValleyFloor, groundHeight } = await import('/scenes/kraljevo/valley.js')
   const { default: PhysicsWorld } = await import('/core3d/physics/PhysicsWorld.js')
   const { Ammo } = await import('/core3d/physics/index.js')
   const physics = new PhysicsWorld({ scene: new THREE.Scene() })

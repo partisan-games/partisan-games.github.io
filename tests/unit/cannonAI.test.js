@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import GameClock from '/core/runtime/GameClock.js'
 import CannonAI from '/core/gameplay/controllers/CannonAI.js'
 import FieldGun from '/core/gameplay/bodies/artillery/FieldGun.js'
-import Wind from '/scenes/ustanak/Wind.js'
+import Wind from '/scenes/uprising/Wind.js'
 
 for (const way of [-1, 1])
   test(`the computer compensates for headwind and tailwind facing ${way}`, () => {

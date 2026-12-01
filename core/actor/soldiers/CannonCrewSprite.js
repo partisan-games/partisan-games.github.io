@@ -1,6 +1,6 @@
 import StandingSprite from '/core/actor/StandingSprite.js'
 import Sound from '/core/io/audio/SoundSource.js'
-import ustanakArt from '/core/actor/ustanakArt.js'
+import uprisingArt from '/core/actor/uprisingArt.js'
 import ArtClip from '/core/actor/ArtClip.js'
 import { partisanCrewDeath, italianCrewDeath } from '/core/actor/actionArt.js'
 
@@ -11,7 +11,7 @@ import { partisanCrewDeath, italianCrewDeath } from '/core/actor/actionArt.js'
 export default class CannonCrewSprite extends StandingSprite {
   constructor(body, { italian = false, projection, camera }) {
     const reactions = italian ? italianCrewDeath : partisanCrewDeath
-    super(body, italian ? ustanakArt.italianCrew : ustanakArt.partisanCrew, { projection, camera, hitArt: reactions })
+    super(body, italian ? uprisingArt.italianCrew : uprisingArt.partisanCrew, { projection, camera, hitArt: reactions })
     this.loadSound = new Sound('cannon-load.mp3', { volume: .65, profile: 'cannon', spatial: { getPosition: () => this.position } })
     this.sounds.push(this.loadSound)
     this.deathArt = new ArtClip(reactions)

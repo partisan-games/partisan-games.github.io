@@ -35,7 +35,6 @@ See [PLAN](docs/PLAN.md).
 - ažurirati three.js?
 - FINALIZACIJA: final tač scena. proveriti validnost svih naslova i podnaslova na naslovnoj. sadržaj i cilj nekih igara se promenio. ažurirati sve snimke ekrana.
 - optimizacija sajta https://pagespeed.web.dev/analysis/https-partisan-games-github-io/w8u12gzqrdv4900ucve1qi?form_factor=mobile
-- azurirati u kodu kanonske nazive nivoa. nrp. 3d-tank -> kraljevo i slično. jedno po jedno predlaži mi
 
 ## Credits
 

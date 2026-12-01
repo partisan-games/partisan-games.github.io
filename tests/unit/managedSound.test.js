@@ -19,7 +19,7 @@ before(async() => {
     import('/core/gameplay/bodies/soldiers/SideSoldier.js'), import('/core/actor/soldiers/SideSoldierSprite.js'),
   ]).then(modules => modules.map(module => module.default))
   ;[Ustanak, Tank, TankSprite, vehicleArt, ShellBody, ShellSprite] = await Promise.all([
-    import('/scenes/ustanak/Main.js'), import('/core/gameplay/bodies/vehicles/Tank.js'),
+    import('/scenes/uprising/Main.js'), import('/core/gameplay/bodies/vehicles/Tank.js'),
     import('/core/actor/vehicles/TankSprite.js'), import('/core/actor/vehicleArt.js'),
     import('/core/gameplay/bodies/projectiles/Shell.js'), import('/core/actor/projectiles/ShellSprite.js'),
   ]).then(modules => modules.map(module => module.default))

@@ -27,23 +27,23 @@ const folders = {
   // the Bunker game's machine gunner lies in the window of the house bunker, whose story shows him (owner's decision)
   'core/gameplay/bodies/soldiers': ['MachineGunner.js'],
   'core/gameplay/bodies/vehicles': ['CannonVehicle.js'],
-  'scenes/to-trieste': ['Main.js', 'BattleFeedback.js', 'Route.js', 'Escort.js', 'startScreen.js', 'waves.js'],
-  'scenes/camac': [
+  'scenes/trieste': ['Main.js', 'BattleFeedback.js', 'Route.js', 'Escort.js', 'startScreen.js', 'waves.js'],
+  'scenes/solta': [
     'Main.js', 'Landing.js', 'Passengers.js', 'ShoreDefenses.js', 'SBoatEncounter.js', 'AirRaids.js', 'BoatCamera.js', 'wreckCollision.js',
     'WaterEffects.js', 'Obala.js', 'coastlines.js', 'Minefield.js',
   ],
   'core/actor/boats': ['HullSprite.js', 'BoatSprite.js', 'SBoatSprite.js', 'PatrolBoatSprite.js', 'SinkingWreck.js', 'SeaMineSprite.js', 'sBoatArt.js'],
   'core/gameplay/bodies/boats': ['SeaMine.js'],
-  'scenes/bunker': ['Main.js', 'Mina.js'],
+  'scenes/krupanj': ['Main.js', 'Mina.js'],
   'scenes/neretva': ['Main.js', 'AirAttack.js', 'Battlefield.js', 'BridgeCrossing.js'],
   // The street tank views reuse the Panzer III and T-34-85 already shown in the catalog.
-  'scenes/otpisani': ['Main.js', 'streets.js', 'Panorama.js', 'AmbushView.js', 'CrossingTank.js', 'CrossingArmoredCar.js',
+  'scenes/belgrade': ['Main.js', 'streets.js', 'Panorama.js', 'AmbushView.js', 'CrossingTank.js', 'CrossingArmoredCar.js',
     'ThrownMolotov.js', 'ReliefTank.js'],
-  'scenes/ustanak': [
+  'scenes/uprising': [
     'Main.js', 'startScreen.js', 'Turns.js', 'CrewRelief.js', 'Flyby.js', 'Battlefield.js', 'GroundLayer.js', 'Terrain.js', 'Wind.js',
     'WindEffects.js',
   ],
-  'scenes/tenkici': ['Main.js', 'startScreen.js', 'BattleBackground.js', 'renderLayers.js'],
+  'scenes/syrmian-front': ['Main.js', 'startScreen.js', 'BattleBackground.js', 'renderLayers.js'],
   'scenes/vis': [
     'Main.js', 'startScreen.js', 'settings.js', 'levels.js', 'paths.js', 'formations.js', 'Waves.js', 'Baza.js',
     'Oblak.js', 'PokretnaPozadina.js', 'Pokretno.js', 'PowerUps.js', 'HitSparks.js',
@@ -58,7 +58,7 @@ const folders = {
   // nothing stands in a level before it stands in the catalog (owner, 2026-11-28): the scenery and cover of the games
   // the list of models, and the view of a tower, seen in the tower's story
   'core3d/actor/buildings': ['buildingModels.js', 'BuildingModel.js'],
-  'scenes/3d-tank': ['Main.js', 'kraljevo.js', 'valley.js', 'groundPicture.js'],
+  'scenes/kraljevo': ['Main.js', 'kraljevo.js', 'valley.js', 'groundPicture.js'],
 }
 
 /** 3D objects that are actors: the towers that fire. */

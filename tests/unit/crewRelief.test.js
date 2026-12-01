@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import SideSoldier, { sideSoldiers } from '/core/gameplay/bodies/soldiers/SideSoldier.js'
 import CannonCrew from '/core/gameplay/bodies/soldiers/CannonCrew.js'
 import FlagBearer from '/core/gameplay/bodies/soldiers/FlagBearer.js'
-import CrewRelief from '/scenes/ustanak/CrewRelief.js'
+import CrewRelief from '/scenes/uprising/CrewRelief.js'
 
 /** The partisan side of a round: the crewman at 3 m, the skirmisher ahead of him, the flag bearer behind. */
 const side = () => {

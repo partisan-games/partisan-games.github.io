@@ -2,7 +2,7 @@ import { expect } from '@playwright/test'
 import { test, waitForScene } from './helpers.js'
 
 for (const facing of [-1, 1]) test(`Bunker keeps visible ground blood after death facing ${facing}`, async({ page }, testInfo) => {
-  await page.goto('/#bunker')
+  await page.goto('/#krupanj')
   await waitForScene(page)
   await page.evaluate(async direction => {
     const { scene } = window.sceneManager.instance

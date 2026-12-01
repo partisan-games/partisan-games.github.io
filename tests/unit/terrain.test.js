@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import Terrain, { craterProfile } from '/scenes/ustanak/Terrain.js'
+import Terrain, { craterProfile } from '/scenes/uprising/Terrain.js'
 
 const even = () => .5 // the same uneven crater every time, without ragged columns
 

@@ -41,7 +41,7 @@ Zdravlje i šteta imaju jednu skalu za sve igre i katalog: telo uzima zdravlje i
 
 Scenografija poput rova nije deo figure koju zaklanja. Oružje i stvarni delovi aktera jesu njegovi saradnici. Odvajanje koda ne dopunjava nedostajući crtež; ugovor pripreme je u [ART](ART.md).
 
-Naslovna animacija je režija postojećih aktera, kao nivo igre: raspored, kamera, zaklon i trenuci radnji ostaju u sceni. Ne praviti zasebne kopije hoda, bacanja, leta bombe, uništenja ili požara za promo. [Scena](../scenes/bitka/BattleScene.js) koristi `World`, `SideSoldier` i `SideSoldierSprite`, a [isti tenk](../core/actor/createAdvanceActor.js) koristi i katalog; šumarak je postojeći `game-ready` predmet. Zajednički efekti crtaju na platnu igre, koje preview koristi samo dok nijedna igra nije otvorena, pa gotov kadar prenosi na svoje platno.
+Naslovna animacija je režija postojećih aktera, kao nivo igre: raspored, kamera, zaklon i trenuci radnji ostaju u sceni. Ne praviti zasebne kopije hoda, bacanja, leta bombe, uništenja ili požara za promo. [Scena](../scenes/german-advance/BattleScene.js) koristi `World`, `SideSoldier` i `SideSoldierSprite`, a [isti tenk](../core/actor/createAdvanceActor.js) koristi i katalog; šumarak je postojeći `game-ready` predmet. Zajednički efekti crtaju na platnu igre, koje preview koristi samo dok nijedna igra nije otvorena, pa gotov kadar prenosi na svoje platno.
 
 ### Standardna stanja aktera
 

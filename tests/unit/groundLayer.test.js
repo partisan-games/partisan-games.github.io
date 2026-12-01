@@ -1,8 +1,8 @@
 import { test, before } from 'node:test'
 import assert from 'node:assert/strict'
 import { createPageElements } from './helpers/dom.js'
-import Terrain from '/scenes/ustanak/Terrain.js'
-import GroundLayer from '/scenes/ustanak/GroundLayer.js'
+import Terrain from '/scenes/uprising/Terrain.js'
+import GroundLayer from '/scenes/uprising/GroundLayer.js'
 
 before(createPageElements)
 

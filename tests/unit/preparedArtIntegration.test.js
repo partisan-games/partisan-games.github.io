@@ -19,7 +19,7 @@ before(async() => {
   art = await import('/core/actor/actionArt.js')
   ;({ sideProjection } = await import('/core/actor/projection.js'))
   ;({ default: spriteArt } = await import('/core/actor/spriteArt.js'))
-  ;({ italianRiflemanViews } = await import('/core/actor/ustanakArt.js'))
+  ;({ italianRiflemanViews } = await import('/core/actor/uprisingArt.js'))
 })
 
 const viewOptions = () => ({ projection: sideProjection({ pxPerMeter: 40, groundY: 400 }) })

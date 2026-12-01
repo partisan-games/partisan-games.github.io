@@ -9,7 +9,7 @@ test('presentation scene modules import without starting model fetches', async t
     requests++
     return Promise.reject(new Error('Scene import must not start a model request'))
   })
-  for (const name of ['drvar', 'locomotive'])
+  for (const name of ['drvar', 'ostrelj'])
     await import(`/scenes/${name}/Main.js`)
   assert.equal(requests, 0)
 })

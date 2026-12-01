@@ -5,23 +5,23 @@
  * (`npm run check` holds index.html to them).
  */
 export const games = {
-  ustanak: { year: '1941', title: 'Uprising in Montenegro', subtitle: 'Artillery Duel', players: 2 },
-  bunker: { year: '1941', title: 'Battle for Krupanj', subtitle: 'Destroy the Bunker' },
-  '3d-tank': { year: '1941', title: 'Siege of Kraljevo', subtitle: 'Demolish Barricades' },
+  uprising: { year: '1941', title: 'Uprising in Montenegro', subtitle: 'Artillery Duel', players: 2 },
+  krupanj: { year: '1941', title: 'Battle for Krupanj', subtitle: 'Destroy the Bunker' },
+  kraljevo: { year: '1941', title: 'Siege of Kraljevo', subtitle: 'Take the Town Square' },
   'crveni-krst': { year: '1942', title: 'Breakout from Crveni Krst', subtitle: 'Escape Concentration Camp' },
   'franjo-kluz': { year: '1942', title: 'Franjo Kluz', subtitle: 'Fly to Partisans' },
-  cannon: { year: '1943', title: 'Battle for Jablanica' },
+  jablanica: { year: '1943', title: 'Battle for Jablanica', subtitle: 'Destroy the Fortress' },
   neretva: { year: '1943', title: 'Battle of the Neretva', subtitle: 'Defend the Wounded!' },
-  'fps-airport': { year: '1943', title: 'Attack on Rajlovac Airfield' },
-  camac: { year: '1944', title: 'Assault on Šolta', subtitle: 'Partisan Navy' },
+  rajlovac: { year: '1943', title: 'Attack on Rajlovac Airfield', subtitle: 'Destroy All Aircraft' },
+  solta: { year: '1944', title: 'Assault on Šolta', subtitle: 'Reach Šolta Island' },
   vis: { year: '1944', title: 'Partisan Squadron', subtitle: 'Reach the Island of Vis', players: 2 },
   drvar: { year: '1944', title: 'Raid on Drvar', subtitle: 'Hold the Position' },
-  ratweek: { year: '1944', title: 'Operation Ratweek', subtitle: 'Warplane' },
-  otpisani: { year: '1944', title: 'Liberation of Belgrade', subtitle: 'Kill the Occupier!' },
-  tenkici: { year: '1944–1945', title: 'Syrmian Front', subtitle: 'Tank Duel', players: 2 },
-  'to-trieste': { year: '1945', title: 'Trieste Operation', subtitle: 'To Trieste!', players: 2 },
-  locomotive: { year: '1942', title: 'Partisan Railway', subtitle: 'Locomotive' },
-  'liberated-city': { year: '1942', title: 'Bihać Republic', subtitle: 'Liberated City Tour' },
+  ratweek: { year: '1944', title: 'Operation Ratweek', subtitle: 'Bomb Enemy Targets' },
+  belgrade: { year: '1944', title: 'Liberation of Belgrade', subtitle: 'Kill the Occupier!' },
+  'syrmian-front': { year: '1944', title: 'Syrmian Front', subtitle: 'Tank Duel', players: 2 },
+  trieste: { year: '1945', title: 'Trieste Operation', subtitle: 'To Trieste!', players: 2 },
+  ostrelj: { year: '1942', title: 'Partisan Railway', subtitle: 'Locomotive' },
+  bihac: { year: '1942', title: 'Bihać Republic', subtitle: 'Liberated City Tour' },
 }
 
 /** The titles of the games of these scene folders, as one line. */

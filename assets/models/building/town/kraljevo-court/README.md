@@ -1,6 +1,6 @@
 # Sud u Kraljevu
 
-Tipska adaptacija postojeće javne zgrade za Kraljevo 1941, bez italijanske pozorišne table. Nije potvrđena rekonstrukcija stvarnog suda. Kao vrsta `kraljevo-court` u [TownHouse](../../../../../core3d/actor/buildings/TownHouse.js) stoji na trgu u [sceni Kraljeva](../../../../../scenes/3d-tank/kraljevo.js).
+Tipska adaptacija postojeće javne zgrade za Kraljevo 1941, bez italijanske pozorišne table. Nije potvrđena rekonstrukcija stvarnog suda. Kao vrsta `kraljevo-court` u [TownHouse](../../../../../core3d/actor/buildings/TownHouse.js) stoji na trgu u [sceni Kraljeva](../../../../../scenes/kraljevo/kraljevo.js).
 
 - Osnova: [building](../building/), postojeći projekat; izvorni autor nije identifikovan u paketu. Kopirana je njegova [licenca](License.txt): RigModels, personal/student use; komercijalna upotreba prema uslovima izvornog paketa.
 - 607 položaja temena, 1.036 trouglova, jedan korišćeni materijal. Nema dodatnih trouglova ni materijala. Izvorna UV mapa i indeksi lica su očuvani.

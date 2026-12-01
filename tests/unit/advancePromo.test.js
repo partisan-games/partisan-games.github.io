@@ -1,15 +1,15 @@
 import { before, test } from 'node:test'
 import assert from 'node:assert/strict'
-import { cameraAt, duration, soldiers, tankAt, tanks } from '/scenes/bitka/Battle.js'
-import { promoAt, promoDuration } from '/scenes/bitka/PromoTimeline.js'
-import { ambush } from '/scenes/bitka/Ambush.js'
+import { cameraAt, duration, soldiers, tankAt, tanks } from '/scenes/german-advance/Battle.js'
+import { promoAt, promoDuration } from '/scenes/german-advance/PromoTimeline.js'
+import { ambush } from '/scenes/german-advance/Ambush.js'
 import { createPageElements } from './helpers/dom.js'
 
 let BattleView, BattleScene
 before(async() => {
   createPageElements()
-  ;({ default: BattleView } = await import('/scenes/bitka/BattleView.js'))
-  ;({ default: BattleScene } = await import('/scenes/bitka/BattleScene.js'))
+  ;({ default: BattleView } = await import('/scenes/german-advance/BattleView.js'))
+  ;({ default: BattleScene } = await import('/scenes/german-advance/BattleScene.js'))
 })
 
 test('the reaction fades to black before the logo, then the promo loops', () => {
@@ -181,7 +181,7 @@ test('a preview redraw cannot overwrite an open game', () => {
   const view = new BattleView({ getContext: () => ({ createRadialGradient: () => ({ addColorStop() {} }) }) })
   view.meadow = {}
   view.drawBattle = () => assert.fail('the preview must not render while a game is open')
-  window.history.replaceState(null, '', '/#bunker')
+  window.history.replaceState(null, '', '/#krupanj')
   try {
     view.render(21)
   } finally {

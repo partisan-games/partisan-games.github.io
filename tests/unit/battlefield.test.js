@@ -1,7 +1,7 @@
 import { test, before, mock } from 'node:test'
 import assert from 'node:assert/strict'
 import { createPageElements } from './helpers/dom.js'
-import Terrain from '/scenes/ustanak/Terrain.js'
+import Terrain from '/scenes/uprising/Terrain.js'
 
 let Battlefield, placeOrder
 const drawn = []
@@ -13,7 +13,7 @@ const context = new Proxy({ drawImage: image => drawn.push(image), createLinearG
 before(async() => {
   createPageElements()
   mock.method(HTMLCanvasElement.prototype, 'getContext', () => context)
-  ;({ default: Battlefield, placeOrder } = await import('/scenes/ustanak/Battlefield.js'))
+  ;({ default: Battlefield, placeOrder } = await import('/scenes/uprising/Battlefield.js'))
 })
 
 /** A battlefield whose pictures have loaded. */

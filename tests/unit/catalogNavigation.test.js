@@ -44,7 +44,7 @@ test('redrawn scenery has its own entries, loads the game art and fits the stage
 
 test('fallen scenery keeps one pose per faction and all battlefields link to existing props', async() => {
   const { default: sceneryArt } = await import('/core/sceneryArt.js')
-  const { battlefields } = await import('/scenes/tenkici/BattleBackground.js')
+  const { battlefields } = await import('/scenes/syrmian-front/BattleBackground.js')
   const kind = kinds.find(({ id }) => id === 'scenografija')
   const fallen = kind.stories.filter(story => groupOf(kind, story).at(-1) === 'Pali borci')
   assert.deepEqual(fallen.map(({ id }) => id),

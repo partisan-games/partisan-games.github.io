@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import Cannonball, { cannonball } from '/core/gameplay/bodies/projectiles/Cannonball.js'
-import Terrain from '/scenes/ustanak/Terrain.js'
+import Terrain from '/scenes/uprising/Terrain.js'
 
 const even = () => .5 // the same uneven crater every time, without ragged columns
 
