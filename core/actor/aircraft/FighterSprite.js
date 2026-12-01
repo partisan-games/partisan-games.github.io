@@ -1,8 +1,7 @@
 import BodySprite from '/core/actor/BodySprite.js'
 import WorldPart from '/core/actor/WorldPart.js'
-import BulletSprite from '/core/actor/projectiles/BulletSprite.js'
 import Explosion from '/core/actor/effects/Explosion.js'
-import Sound from '/core/io/audio/SoundSource.js'
+import AircraftGun from './AircraftGun.js'
 
 /**
  * The fighter is drawn as a plane, nose to the left, and its two blades, which spin by squeezing towards the hub and
@@ -26,9 +25,7 @@ export default class FighterSprite extends BodySprite {
     this.propeller = new WorldPart('game-ready/avioni/bf109-propeler.webp', { camera })
     this.burst = new Explosion(camera)
     this.children.push(this.propeller, this.burst)
-    this.gunSound = new Sound('aircraft-gun.mp3', { profile: 'rifle', spatial: { getPosition: () => this.position } })
-    this.sounds.push(this.gunSound)
-    this.shotsSeen = body.shotsFired
+    this.gun = new AircraftGun(this)
     this.crashSeen = body.crashed
     this.propellerTurn = 0
     this.propellerSpin = propeller.spin
@@ -74,11 +71,9 @@ export default class FighterSprite extends BodySprite {
   update(dt) {
     super.update(dt)
     const { body } = this
-    if (body.shotsFired > this.shotsSeen) this.gunSound.play()
-    this.shotsSeen = body.shotsFired
     if (body.crashed && !this.crashSeen) this.burst.start(this.x, this.y - burstLift)
     this.crashSeen = body.crashed
     this.spinPropeller(dt)
-    this.syncViews(body.bullets.projectiles, bullet => new BulletSprite(bullet, this.projection))
+    this.gun.update()
   }
 }

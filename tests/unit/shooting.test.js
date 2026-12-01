@@ -228,11 +228,11 @@ async function vis(t) {
 
 test('Vis: the plane fires in view at an enemy ahead and hits it', async t => {
   const scene = await vis(t)
-  const { player } = scene
+  const { body: player, view: playerView } = scene.pilots[0]
   const [{ body: target }] = scene.waves.enemies
   scene.controllers.splice(0, scene.controllers.length, ...scene.controllers.filter(({ body }) => body !== target))
   Object.assign(target, { x: player.x, z: player.z - 20, vx: 0, vz: 0 })
-  const hit = await watch(scene, { seconds: 2, shots: shotViews(scene.playerView), done: () => {
+  const hit = await watch(scene, { seconds: 2, shots: shotViews(playerView), done: () => {
     player.shoot()
     return target.hitsTaken > 0
   } })
@@ -241,7 +241,7 @@ test('Vis: the plane fires in view at an enemy ahead and hits it', async t => {
 
 test('Vis: an enemy on the screen hits the plane', async t => {
   const scene = await vis(t)
-  const { player } = scene
+  const { body: player } = scene.pilots[0]
   player.shield = 0
   const [{ body, view }] = scene.waves.enemies
   const hit = await watch(scene, { seconds: 6, shots: shotViews(view), done: () => {

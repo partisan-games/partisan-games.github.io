@@ -2,7 +2,6 @@ import { gameTitles } from '/games.js'
 import { partisanMixed, italianField } from '/core/actor/uniforms.js'
 import { separateModels } from './catalogEntries.js'
 import { playerControls } from '../playerControls.js'
-import ArtPreview2D from '../ArtPreview2D.js'
 import CannonKeys from '/core/gameplay/controllers/CannonKeys.js'
 import { leftPlayerKeys } from '/core/io/keys.js'
 import FieldGun, * as fieldGunModule from '/core/gameplay/bodies/artillery/FieldGun.js'
@@ -17,8 +16,9 @@ import CannonCrewSprite from '/core/actor/soldiers/CannonCrewSprite.js'
 import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
 import { partisanMovement } from '/core/actor/actionArt.js'
 import FlagBearerSprite from '/core/actor/soldiers/FlagBearerSprite.js'
-import Airplane, * as airplaneModule from '/core/objects/Airplane.js'
-import { yawOf } from './helpers.js'
+import * as fighterModule from '/core/gameplay/bodies/aircraft/Fighter.js'
+import PictureAircraftSprite, { aircraftPictures } from '/core/actor/aircraft/PictureAircraftSprite.js'
+import { yawOf, levelFighter } from './helpers.js'
 import ustanakArt, { italianRiflemanViews } from '/core/actor/ustanakArt.js'
 import flagBearerArt from '/core/actor/soldiers/flagBearerArt.js'
 import scales from '../scales.js'
@@ -36,17 +36,12 @@ const put = (stage, body, view) => {
   return body
 }
 
+/** The game's skirmisher standing at rest, so the catalogue shows both his postures; the level keeps him kneeling. */
 const skirmisher = (stage, way, italian = false, view = 'side') => {
   const { skirmisher: original } = sideSoldierModule.sideSoldiers
-  if (italian) {
-    const preview = new ArtPreview2D(italianRiflemanViews[view], { x: stage.width / 2, y: stage.groundY,
-      pxPerMeter: stage.projection.pxPerMeter, height: original.size.height, way })
-    stage.add(preview)
-    return preview
-  }
   const kind = { ...original, kneel: { ...original.kneel, rests: false } }
   const body = new SideSoldier({ kind, ...placed(stage, way) })
-  return put(stage, body, new SideSoldierSprite(body, { art: partisanMovement, ...views(stage) }))
+  return put(stage, body, new SideSoldierSprite(body, { art: italian ? italianRiflemanViews[view] : partisanMovement, ...views(stage) }))
 }
 
 const bearer = (stage, way, italian) => {
@@ -87,17 +82,13 @@ const armies = (partisan, italian) => [
 const game = gameTitles('ustanak')
 const mortarGame = 'Ustanak, proba sa minobacačima'
 
-const plane = src => (stage, way) => {
-  const view = new Airplane({ src, x: stage.width / 2, y: stage.groundY * .45, speed: 0, flipY: -way, flammable: false })
-  stage.add(view)
-  return view
-}
+/** An Italian fighter, ready for any level: it flies, fires its guns at the stand-in, is hit, burns and falls. */
+const plane = name => (stage, way) => levelFighter(stage, way, { kind: fighterModule.fighterKinds[name],
+  view: (body, views) => new PictureAircraftSprite(body, { picture: aircraftPictures[name], ...views }) })
 
 export const aircraft = [
-  { id: 'fiat-cr42', name: 'Fiat CR.42', game, pxPerMeter, way: -1, block: airplaneModule,
-    create: plane(airplaneModule.italianAirplanePictures.fiat) },
-  { id: 'imam-ro57', name: 'IMAM Ro.57', game, pxPerMeter, way: -1, block: airplaneModule,
-    create: plane(airplaneModule.italianAirplanePictures.imam) },
+  { id: 'fiat-cr42', name: 'Fiat CR.42', game, pxPerMeter, way: -1, block: fighterModule, create: plane('fiatCr42') },
+  { id: 'imam-ro57', name: 'IMAM Ro.57', game, pxPerMeter, way: -1, block: fighterModule, create: plane('imamRo57') },
 ]
 
 export const soldiers = [

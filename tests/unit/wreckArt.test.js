@@ -303,7 +303,7 @@ test('registered damage pictures appear before smoke, clear on repair, and retai
   }
 })
 
-test('custom vehicle and aircraft atlases show damage before their smoke without changing death or repair', async t => {
+test('custom vehicle and aircraft atlases show damage before their smoke without changing death or repair, a plane of one picture as it is', async t => {
   createPageElements()
   const { default: Body } = await import('/core/gameplay/bodies/Body.js')
   const { default: RoadVehicleSprite, roadVehicleArt } = await import('/core/actor/vehicles/RoadVehicleSprite.js')
@@ -323,10 +323,12 @@ test('custom vehicle and aircraft atlases show damage before their smoke without
     const clips = []
     t.mock.method(view.sheet, 'drawLocal', (ctx, actor, clip) => clips.push(clip))
     const smoke = view.children.find(child => child instanceof DamageSmoke)
+    // a plane drawn in one picture shows it in every pose
+    const drawn = clip => view.sheet.art.clips?.[clip] === undefined && view.sheet.art.clips?.idle ? 'idle' : clip
     for (const [amount, clip, smoking] of [[40, 'idle', false], [5, 'damaged', false], [10, 'damaged', true]]) {
       body.takeHit(amount)
       view.render(context)
-      assert.equal(clips.at(-1), clip, view.image.src)
+      assert.equal(clips.at(-1), drawn(clip), view.image.src)
       assert.equal(smoke.active, smoking)
     }
     body.health.reset()
@@ -334,7 +336,7 @@ test('custom vehicle and aircraft atlases show damage before their smoke without
     assert.equal(clips.at(-1), 'idle')
     body.takeHit(100)
     view.render(context)
-    assert.equal(clips.at(-1), 'dead')
+    assert.equal(clips.at(-1), drawn('dead'))
     assert.equal(smoke.active, false)
   }
 })

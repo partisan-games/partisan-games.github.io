@@ -6,7 +6,7 @@ import PlaneKeys from '/core/gameplay/controllers/PlaneKeys.js'
 import * as vehicleModule from '/core/gameplay/bodies/vehicles/Vehicle.js'
 import * as hummelModule from '/core/gameplay/bodies/vehicles/Hummel.js'
 import * as trainModule from '/core/gameplay/bodies/vehicles/BP42.js'
-import Fighter, * as fighterModule from '/core/gameplay/bodies/aircraft/Fighter.js'
+import * as fighterModule from '/core/gameplay/bodies/aircraft/Fighter.js'
 import DiveBomber, * as diveBomberModule from '/core/gameplay/bodies/aircraft/DiveBomber.js'
 import LevelBomber, * as levelBomberModule from '/core/gameplay/bodies/aircraft/LevelBomber.js'
 import Scout, * as scoutModule from '/core/gameplay/bodies/aircraft/Scout.js'
@@ -20,7 +20,7 @@ import PictureAircraftSprite, { aircraftPictures } from '/core/actor/aircraft/Pi
 import FlakSprite from '/core/actor/artillery/FlakSprite.js'
 import PotezSprite, { markings } from '/core/actor/aircraft/PotezSprite.js'
 import { groundUnitLooks as kinds } from '/core/actor/groundUnitLooks.js'
-import { yawOf } from './helpers.js'
+import { yawOf, levelFighter } from './helpers.js'
 import scales from '../scales.js'
 /** Where a block stands or flies on the stage, in metres: the middle of the view, `height` above the ground. */
 const middle = (stage, height = 0) => ({ x: stage.width / 2 / stage.projection.pxPerMeter, y: height })
@@ -51,12 +51,7 @@ const vehicle = kind => (stage, way) => {
 }
 
 /** The Bf 109 flies level at the height of the stand-in: left as when it comes head on, right as from behind. */
-const fighter = (stage, way) => {
-  const body = new Fighter({ ...middle(stage, stage.dummy.y), clock: stage.session.clock, targets: [stage.dummy] })
-  body.face(way)
-  body.steer(way * fighterModule.fighter.speed, 0)
-  return put(stage, body, new FighterSprite(body, views(stage)))
-}
+const fighter = (stage, way) => levelFighter(stage, way, { view: (body, views) => new FighterSprite(body, views) })
 
 /** The Ju 87 flies at its height, high enough to dive on the ground below it. */
 const diveBomber = (stage, way) => {

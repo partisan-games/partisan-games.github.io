@@ -5,6 +5,7 @@ import ProjectilePool from '../projectiles/ProjectilePool.js'
 import Bullet from '../projectiles/Bullet.js'
 import { turn } from '../../angles.js'
 import { fall } from './wreck.js'
+import { modelStatistics } from '../../modelStatistics.js'
 
 /**
  * An enemy fighter: its level speed and the most it climbs or sinks, in metres a second; how far and how far off its
@@ -18,6 +19,17 @@ export const fighter = {
 }
 
 /**
+ * The fighters seen from the side, by their box in metres (length, height in flight and wingspan as `width`) and real
+ * values. The Bf 109 keeps the box measured from its earlier pixel picture; the Italian ones have their real length and
+ * span, and the height of their drawn plane in flight.
+ */
+export const fighterKinds = {
+  bf109: { size: { length: 6.82, height: 2.23, width: 7.07 } },
+  fiatCr42: { size: { length: 8.25, height: 3.585, width: 9.7 }, physical: modelStatistics['fiat-cr42'] },
+  imamRo57: { size: { length: 8.83, height: 2.67, width: 12.5 }, physical: modelStatistics['imam-ro57'] },
+}
+
+/**
  * A fighter flies on at the velocity it is steered to, its nose along its path; set to fire, it also fires along its
  * nose as often as its guns let it; shot down, it falls and crashes.
  */
@@ -28,14 +40,15 @@ const states = {
 }
 
 /**
- * A Bf 109, facing right (yaw 0) or left (yaw π). Its bullets hit the living ones of `targets`; `clock` is the game
+ * A fighter of `kind`, a Bf 109 unless told, facing right (yaw 0) or left (yaw π). Its bullets hit the living ones of `targets`; `clock` is the game
  * clock, so reloading waits in a pause, and it fires only while `canFire()`. Its wreck crashes on `groundAt(x)` and
  * `onCrash(point)` destroys what it hits.
  */
 export default class Fighter extends Body {
-  constructor({ clock, targets = [], canFire = () => true, groundAt = () => 0, onCrash = () => {}, gun = fighter.gun,
-    random = Math.random, view = null, ...rest } = {}) {
-    super({ size: { length: 6.82, height: 2.23, width: 7.07 }, health: fighter.health, ...rest, states })
+  constructor({ kind = fighterKinds.bf109, clock, targets = [], canFire = () => true, groundAt = () => 0, onCrash = () => {},
+    gun = fighter.gun, random = Math.random, view = null, ...rest } = {}) {
+    super({ size: kind.size, health: fighter.health, ...rest, states })
+    this.physical = kind.physical
     Object.assign(this, { targets, canFire, groundAt, onCrash, gun })
     this.crashed = false
     this.reload = new Cooldown({ seconds: gun.reload, clock })
