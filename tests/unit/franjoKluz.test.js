@@ -114,12 +114,16 @@ test('the camera keeps the plane in view at every height and never shows below t
 
 test('the airfield stays at its place in the world while the plane flies on', t => {
   const scene = createScene(t)
+  // This checks world placement during a live flight; fire and collisions are covered by the combat tests.
+  t.mock.method(scene.player, 'takeHit', () => false)
+  t.mock.method(scene.player, 'checkCollisions', () => {})
   const airfieldX = scene.aerodrom.x
   for (let i = 0; i < 90 * 30; i++) {
     scene.player.y = 14.29 // it flies level
     play(scene, 1 / 30)
   }
   assert.equal(scene.aerodrom.x, airfieldX)
+  assert.equal(scene.player.alive, true)
   assert.ok(scene.cameraX > airfieldX, 'the plane has flown past it')
 })
 

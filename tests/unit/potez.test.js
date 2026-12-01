@@ -163,20 +163,23 @@ test('falling ends with ground contact and settling at 30, 60 and 144 Hz, includ
     for (let i = 0; i < fps * 5 && !body.wrecked; i++) body.update(1 / fps)
     assert.equal(body.wrecked, true)
     assert.equal(body.state, 'falling', 'impact leaves time to lower the tail')
-    assert.ok(Math.abs(body.pitch) > .1)
-    assert.ok(Math.abs(body.y - body.groundClearance - ground) < 1e-9)
+    assert.equal(body.pitch, 0, 'the wreck uses its grounded orientation')
     const { x } = body
-    const impactPitch = Math.abs(body.pitch)
-    body.update(1 / fps)
-    assert.ok(Math.abs(body.pitch) < impactPitch, 'the tail starts lowering after impact')
-    for (let i = 0; i < fps; i++) {
+    let peak = body.y
+    for (let i = 0; i < fps * 2; i++) {
       body.update(1 / fps)
-      assert.ok(Math.abs(body.y - body.groundClearance - ground) < 1e-9, 'the rotated wreck stays on the ground')
+      peak = Math.max(peak, body.y)
+      assert.ok(body.y >= ground + body.size.height / 2 - 1e-9, 'the rebounding wreck does not sink through the surface')
     }
+    assert.ok(peak > ground + body.size.height / 2 + .01, 'impact produces a small rebound')
+    assert.ok(body.x > x, 'the wreck skids before settling')
+    assert.equal(body.settled, true)
     assert.equal(body.state, 'dead')
     assert.equal(body.pitch, 0)
     assert.equal(body.y, ground + body.size.height / 2)
-    assert.equal(body.x, x)
+    const resting = [body.x, body.y]
+    body.update(1)
+    assert.deepEqual([body.x, body.y], resting)
     assert.equal(body.vx, 0)
     assert.equal(body.vy, 0)
   }

@@ -1,6 +1,6 @@
 import Body from '../Body.js'
 import Bomb from '../projectiles/Bomb.js'
-import { fall } from './wreck.js'
+import { advanceCrash, placeWreck } from './wreck.js'
 import { toughness } from '../../durability.js'
 
 /**
@@ -41,7 +41,7 @@ const states = {
  */
 export default class DiveBomber extends Body {
   constructor({ canFire = () => true, groundAt = () => 0, onImpact = () => {}, onCrash = () => {}, ...rest } = {}) {
-    super({ size: { length: 8.11, height: 3, width: 9.86 }, ...toughness('diveBomber'), ...rest, states })
+    super({ size: { length: 8.11, height: 3, width: 9.86 }, ...toughness('diveBomber'), ...rest, states, wreckState: true })
     Object.assign(this, { canFire, groundAt, onCrash })
     this.crashed = false
     this.bomb = new Bomb({ gravity: this.gravity, groundAt, onImpact })
@@ -58,7 +58,8 @@ export default class DiveBomber extends Body {
   }
 
   setState(name) {
-    if (this.dead && name !== 'dead') return
+    if (this.dead && name !== 'dead' && name !== 'wreck') return
+    if (name === 'wreck') placeWreck(this)
     super.setState(name)
   }
 
@@ -155,8 +156,8 @@ export default class DiveBomber extends Body {
 
   /** A shot down Ju 87 keeps flying on as it falls. */
   update(dt) {
-    if (this.dead) fall(this, dt)
-    super.update(dt)
+    if (this.dead) advanceCrash(this, dt, step => super.update(step))
+    else super.update(dt)
     this.bomb.update(dt)
   }
 }

@@ -6,7 +6,6 @@ import ActorAtlas from '../ActorAtlas.js'
 import { actorArt } from '../reinforcementArt.js'
 import DamageSmoke from '../effects/DamageSmoke.js'
 import AircraftGun from './AircraftGun.js'
-import { italianAirplanePictures } from '/core/objects/Airplane.js'
 import { damageVisible } from '../wreckView.js'
 
 /** A crash burst is drawn this far above the ground, in pixels, so the fire stands on it. */
@@ -16,6 +15,17 @@ const burstLift = 64
 const onePicture = (src, width, height, bounds) => ({ src, width, height, anchor: { x: width / 2, y: height / 2 }, bounds,
   facing: -1, clips: { idle: { row: 0, ms: [1000], loop: true } } })
 
+/** Shared flight, damaged-flight and ground-wreck rows of the Italian aircraft atlases. */
+const aircraftStates = (src, width, height, bounds, ground) => ({
+  ...onePicture(src, width, height, bounds), ground,
+  clips: {
+    idle: { row: 0, ms: [1000], loop: true },
+    damaged: { row: 1, ms: [1000], loop: true },
+    dead: { row: 1, ms: [1000], loop: true },
+    wreck: { row: 2, ms: [1000] },
+  },
+})
+
 /**
  * The prepared plane atlases and the way each nose points: -1 to the
  * left, 1 to the right.
@@ -23,14 +33,14 @@ const onePicture = (src, width, height, bounds) => ({ src, width, height, anchor
 export const aircraftPictures = {
   he111: actorArt.he111,
   storch: actorArt.storch,
-  fiatCr42: onePicture(italianAirplanePictures.fiat, 544, 240, [0, 2, 544, 237]),
-  imamRo57: onePicture(italianAirplanePictures.imam, 916, 262, [24, 0, 892, 262]),
+  fiatCr42: aircraftStates('game-ready/avioni/fiat-cr42-states.webp', 704, 320, [80, 42, 624, 277], 288),
+  imamRo57: aircraftStates('game-ready/avioni/imam-ro57-states.webp', 1080, 352, [106, 40, 974, 302], 320),
 }
 
 /**
  * How a plane drawn as one `picture` looks and sounds in 2D: the plane and its engine, its guns and bullets or its
- * bombs if it carries any, its fire once shot down, and the burst where its wreck crashes, after which it is gone. A
- * pose its atlas does not draw, as damaged or shot down, shows the plane as it is, with the smoke and fire. It only
+ * bombs if it carries any, its fire once shot down, and the burst where it crashes. A wreck pose, where drawn, stays
+ * on the ground; other planes disappear on impact. A pose its atlas does not draw keeps the available airframe. It only
  * reads the body.
  */
 export default class PictureAircraftSprite extends BodySprite {
@@ -53,9 +63,9 @@ export default class PictureAircraftSprite extends BodySprite {
     this.elapsed += dt
     const { body } = this
     this.engineSound.setPlaying(body.alive)
-    if (body.crashed && !this.crashSeen) this.burst.start(this.x, this.y - burstLift)
+    if (body.crashed && !this.crashSeen && body.state !== 'wreck') this.burst.start(this.x, this.y - burstLift)
     this.crashSeen = body.crashed
-    this.visible = !body.crashed
+    this.visible = true
     this.gun?.update()
   }
 
@@ -63,12 +73,15 @@ export default class PictureAircraftSprite extends BodySprite {
     if (!this.shown) return
     const damaged = damageVisible(this)
     const { clips } = this.sheet.art
-    const pose = this.body.dead ? 'dead' : damaged ? 'damaged' : this.body.state === 'attack' ? 'attack' : 'idle'
+    const grounded = this.body.crashed
+    const pose = grounded ? clips.wreck ? 'wreck' : 'dead' : this.body.dead ? 'dead' : damaged ? 'damaged' : this.body.state === 'attack' ? 'attack' : 'idle'
     const clip = clips[pose] ? pose : 'idle'
     const time = clip === 'attack' ? .79 : this.elapsed
     ctx.save()
-    ctx.translate(this.x, this.y)
-    ctx.rotate(this.angle)
+    const { bounds, ground } = this.sheet.art
+    const lift = grounded ? ((ground ?? bounds[3]) - (bounds[1] + bounds[3]) / 2) * this.height / (bounds[3] - bounds[1]) : 0
+    ctx.translate(this.x, this.y - lift)
+    ctx.rotate(grounded ? 0 : this.angle)
     ctx.scale(this.flipY, this.flipX)
     this.sheet.drawLocal(ctx, this, clip, time, { elapsed: this.elapsed })
     ctx.restore()

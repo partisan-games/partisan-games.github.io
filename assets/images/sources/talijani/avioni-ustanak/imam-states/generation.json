@@ -1,0 +1,50 @@
+{
+  "tool": "Built-in OpenAI image_gen",
+  "source": "states.png",
+  "reference": "assets/images/game-ready/avioni/imam-ro57.webp",
+  "prompt": "Use case: identity-preserve. Draw TWO additional states of EXACTLY the LEFT-FACING IMAM Ro.57 twin-engine monoplane in this accepted pixel-art reference. ONE COLUMN by TWO ROWS, two full isolated aircraft safely separated by transparent space, same physical scale and camera projection in both. Preserve the precise long slender olive-dark green fuselage, low wing with pale grey underside, ONE tail fin with the existing small white cross and colored central mark, wide WHITE rear fuselage band and red number 9 exactly, canopy with tiny seated pilot. Two radial engine nacelles: nearer silver-grey engine below/in front of wing on left half with clear dark horizontal cooling slots; far engine small projecting nose at far left above the near engine. Both have narrow edge-on propellers on their own shafts; do not invent extra engines or change into a biplane. Same natural airframe proportions, no banking. TOP ROW: battle DAMAGED BUT STILL FLYING, original level left-facing outline intact with subtle tears only, several clearly readable dark bullet holes in rear fuselage and outer wing edges, dull steel paint chips and localized black impact scars on the nearer engine cowling, small torn panel at wing trailing edge. Retain white band and red 9 visible. NO smoke or flames. BOTTOM ROW: COLD CRASHED WRECK after a heavy impact, oriented nose-left on invisible ground. Nose crumpled low, nearer engine ripped from its normal mount and collapsed low against crushed pale-grey wing, one bent propeller visible; farther engine identifiable behind mangled nose with its blade snapped. Main fuselage buckled just aft of cockpit, one wing broken and flattened lying beside it, tail with white cross and band/red9 still recognizable tilted low right, several torn metal fragments along a shallow ground strip. Keep the TOP ROW bullet scars and chips in corresponding surviving places, with further jagged torn metal and soot. Same single aircraft's amount of wreckage, no floating fragments or massive extra piles. Full nose, tail and all debris fit inside each row with generous margin. Consistent physical aircraft and native detail through both states, do not shrink wreck. Match source's serious restrained pixel game art EXACTLY: blocky flat color clusters, selective dark stepped contour, only a few muted olive and grey tones, restrained upper highlights; no fine texture noise, smooth painted illustration, 3D render, photorealism or cartoon. TRUE transparent alpha outside silhouettes, including holes between wreck parts; no clouds, white halo, floor, shadows, ground patch, explosions, fire, smoke, bullets, labels, grid or new markings. Wide landscape sprites, square or tall sheet with enough transparent gap between its TWO ROWS. Identity and camera in reference are binding.",
+  "prepare": "prepare.py",
+  "sharedPreparation": "../prepare_states.py",
+  "frame": [
+    1080,
+    352
+  ],
+  "liveOffset": [
+    82,
+    40
+  ],
+  "bounds": [
+    106,
+    40,
+    974,
+    302
+  ],
+  "ground": 320,
+  "outputs": {
+    "damaged": "assets/images/game-ready/avioni/imam-ro57-damaged.webp",
+    "atlas": "assets/images/game-ready/avioni/imam-ro57-states.webp"
+  },
+  "clips": {
+    "idle": 0,
+    "damaged": 1,
+    "dead": 1,
+    "wreck": 2
+  },
+  "consumers": {
+    "catalog": "PictureAircraftSprite: damaged in flight; wreck only after crash or cold wreck selection.",
+    "ustanak": "Legacy Airplane: damaged airframe while falling; its existing flight logic has no ground-impact wreck phase."
+  },
+  "wreckPlacement": [
+    51,
+    111,
+    1028,
+    320
+  ],
+  "wreckScale": 0.6983105390185036,
+  "sha256": {
+    "assets/images/game-ready/avioni/imam-ro57.webp": "f9a5287fffae9645c87b82f168ed36a4b1af99b227c8703986f5f500e0f100fd",
+    "states.png": "648effe8cdda95a28b385951f81c1071921f751608cae28299174ec4a7788aca",
+    "assets/images/game-ready/avioni/imam-ro57-damaged.webp": "244b77d9f22c15d57b2e6f8c08106d4041a59323427acd2e51838c53b36daed4",
+    "assets/images/game-ready/avioni/imam-ro57-states.webp": "7a46026fb01bd6c6b98b4dec656d3776b9ee240c22d79c75e6a496f08d1123a8"
+  }
+}

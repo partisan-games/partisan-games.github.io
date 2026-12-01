@@ -73,9 +73,10 @@ test('a shot down fighter keeps its speed, dives ever steeper nose first, and cr
   assert.ok(body.pitch < pitch, 'steeper')
   live(5)
   assert.equal(body.crashed, true)
-  assert.equal(body.y, 0)
+  assert.equal(body.y, -.1)
   assert.equal(crashes.length, 1)
-  assert.equal(crashes[0].x, body.x)
+  assert.ok(body.x < crashes[0].x, 'the left-facing wreck skids beyond its first contact')
+  assert.equal(body.settled, true)
 })
 
 test('an interceptor flies head on at the fighter speed, or from behind overtakes the plane, and passes beside it', () => {

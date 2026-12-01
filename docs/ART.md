@@ -88,7 +88,7 @@ Minobacač nema gorivo koje bi održavalo vatru: oštećen i uništen zadržava 
 
 Uništenje dodaje garež, ogoljen materijal i oštećenu siluetu na tragove prvog pogotka. Ispravno, pogođeno i uništeno stanje porede se bez čestica, iz istog ugla i pod istim svetlom ([faze u katalogu](KATALOG.md#obavezne-faze-unistenja)). Kopnena vozila u katalogu imaju `dead` za bitku i **Olupinu** za scenografiju, bez vatre i dima.
 
-Oboren bočni avion zadržava oštećenu sliku i posle udara gori na tlu. Avion odozgo pri pogotku dobija trajne slojeve oštećenja, ali ne zasvetli ceo; varnice na tački udara prikazuje igra, ne katalog.
+Oboren bočni avion zadržava oštećenu sliku i posle udara gori na tlu. Udar se proverava obrisom aviona, pre nego što centar stigne do tla. Olupina pri udaru kratko odskoči i prokliza prema preostaloj brzini, uz gubitak energije i trenje; tek po smirivanju ostaje na konačnom mestu, po potrebi blago uvučena u zemlju. To je reakcija tela u igri, ne pomeranje slike u katalogu; hladni `wreck` je miran. Avion odozgo pri pogotku dobija trajne slojeve oštećenja, ali ne zasvetli ceo; varnice na tački udara prikazuje igra, ne katalog.
 
 ## Pozadine i scene
 

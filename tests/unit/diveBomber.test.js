@@ -77,7 +77,10 @@ test('a shot down Ju 87 dives ever steeper and crashes where it reaches the grou
   assert.ok(body.pitch < pitch)
   live(5)
   assert.equal(body.crashed, true)
-  assert.deepEqual(crashes, [{ x: body.x, y: 0 }])
+  assert.equal(crashes.length, 1)
+  assert.equal(crashes[0].y, 0)
+  assert.ok(body.x < crashes[0].x, 'the left-facing wreck skids after first impact')
+  assert.equal(body.settled, true)
 })
 
 test('the offered dive targets the ground after cruising in either direction', () => {

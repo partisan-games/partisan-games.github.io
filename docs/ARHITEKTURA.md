@@ -58,6 +58,8 @@ Klipovi 2D crteža i 3D modela nose ista imena: `idle`, `walk`, `run`, `drive`, 
 
 Smrt ima prvenstvo: jednom prekida nove napade, upravljanje i punjenje. Pad, potonuće, već ispaljeni projektili i završni efekti mogu se dovršiti; `dead` nije isto što i uklonjen objekat. Dodatne radnje, poput nišanjenja, punjenja i reakcije na pogodak, imaju sopstveno vreme i pravila prekida. Ponavljanje istog stanja ne restartuje njegov sat.
 
+Standardna smrt 2D aviona pri udaru u tlo koristi [zajedničku fiziku](../core/gameplay/bodies/aircraft/wreck.js): pad sa preostalom brzinom, dodir obrisa s tlom, jedan događaj udara, nizak odskok, kratko klizanje i smirivanje. Tela pozivaju `advanceCrash` umesto svojih kopija postupka; razlike u veličini i osloncu dolaze iz podataka. Prikaz čita telo i zadržava olupinu posle udara ([art](ART.md#oštećenja)); hladni `wreck` je miran, bez ponavljanja pada ili efekata.
+
 Svaki akter izričito navodi podržana stanja. Nepodržana radnja odbija se bez lažne promene i animacije kada ne pripada ulozi, na primer napad nenaoružanog civila. Nedostajući kod ili art potrebne sposobnosti nije opravdanje za lažno proglašenu podršku. Podrška obuhvata stvarno ponašanje, odgovarajući prikaz i zvuk, gde ga radnja proizvodi.
 
 Sva tela koriste ova imena direktno, bez prevodioca starih imena; novo telo ih preuzima od početka.

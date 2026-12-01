@@ -77,6 +77,11 @@ test('downed side-view fighters and dive bombers keep their damaged burning airf
       const bottom = view.y + (art.bounds[3] / art.height - .5) * view.height
       assert.ok(Math.abs(bottom - projection.point(body).y) < 1e-9, 'visible airframe rests on the impact ground')
       assert.deepEqual([view.width, view.height], size)
+      for (let i = 0; i < 30 && !body.settled; i++) {
+        body.update(.1)
+        view.update(.1)
+      }
+      assert.equal(body.settled, true)
       const resting = [body.x, body.y, view.x, view.y, view.angle]
       for (let i = 0; i < 120; i++) {
         body.update(.1)

@@ -1,6 +1,6 @@
 import Body from '../Body.js'
 import Bomb, { bomb } from '../projectiles/Bomb.js'
-import { fall } from './wreck.js'
+import { advanceCrash, placeWreck } from './wreck.js'
 import { toughness } from '../../durability.js'
 
 /**
@@ -36,7 +36,7 @@ const states = {
  */
 export default class LevelBomber extends Body {
   constructor({ canFire = () => true, groundAt = () => 0, onImpact = () => {}, onCrash = () => {}, ...rest } = {}) {
-    super({ size: levelBomber.size, ...toughness('bomber'), ...rest, states })
+    super({ size: levelBomber.size, ...toughness('bomber'), ...rest, states, wreckState: true })
     Object.assign(this, { canFire, groundAt, onCrash })
     this.crashed = false
     this.bombs = Array.from({ length: levelBomber.bombs }, () => new Bomb({ gravity: this.gravity, groundAt, onImpact }))
@@ -53,7 +53,8 @@ export default class LevelBomber extends Body {
   }
 
   setState(name) {
-    if (this.dead && name !== 'dead') return
+    if (this.dead && name !== 'dead' && name !== 'wreck') return
+    if (name === 'wreck') placeWreck(this)
     super.setState(name)
   }
 
@@ -104,8 +105,8 @@ export default class LevelBomber extends Body {
 
   /** A shot down He 111 keeps flying on as it falls; its bombs in the air still burst. */
   update(dt) {
-    if (this.dead) fall(this, dt)
-    super.update(dt)
+    if (this.dead) advanceCrash(this, dt, step => super.update(step))
+    else super.update(dt)
     this.bombs.forEach(round => round.update(dt))
   }
 }

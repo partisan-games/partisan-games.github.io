@@ -1,5 +1,5 @@
 import Body from '../Body.js'
-import { fall } from './wreck.js'
+import { advanceCrash, placeWreck } from './wreck.js'
 import { toughness } from '../../durability.js'
 
 /**
@@ -21,7 +21,7 @@ const states = {
  */
 export default class Scout extends Body {
   constructor({ groundAt = () => 0, onCrash = () => {}, ...rest } = {}) {
-    super({ size: scout.size, ...toughness('lightPlane'), ...rest, states })
+    super({ size: scout.size, ...toughness('lightPlane'), ...rest, states, wreckState: true })
     Object.assign(this, { groundAt, onCrash })
     this.crashed = false
   }
@@ -36,7 +36,8 @@ export default class Scout extends Body {
   }
 
   setState(name) {
-    if (this.dead && name !== 'dead') return
+    if (this.dead && name !== 'dead' && name !== 'wreck') return
+    if (name === 'wreck') placeWreck(this)
     super.setState(name)
   }
 
@@ -49,7 +50,7 @@ export default class Scout extends Body {
 
   /** A shot down Storch keeps flying on as it falls. */
   update(dt) {
-    if (this.dead) fall(this, dt)
-    super.update(dt)
+    if (this.dead) advanceCrash(this, dt, step => super.update(step))
+    else super.update(dt)
   }
 }

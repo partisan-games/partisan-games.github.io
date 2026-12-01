@@ -1,0 +1,49 @@
+{
+  "tool": "Built-in OpenAI image_gen",
+  "source": "states.png",
+  "reference": "assets/images/game-ready/avioni/fiat-cr42.webp",
+  "prompt": "Use case: identity-preserve. Make TWO additional states of EXACTLY the LEFT-FACING Fiat CR.42 Falco biplane in this pixel-art game reference. Single column, TWO ROWS of isolated complete sprites on true transparent alpha, same airframe scale, side camera and identity in both. Reference is binding: compact tan-grey fuselage with olive blotches, open cockpit small helmeted pilot, radial engine at left, two fabric wings connected by dark interplane struts, fixed olive spatted wheel underneath, same off-white cross on tail at right and pale blue roundel on side. Preserve exact palette, markings, adult pilot proportions, crisp flat low-color pixel clusters, dark selective outline, restrained upper highlights. TOP ROW: DAMAGED BUT STILL FLYING. Same original horizontal pose and geometry, complete wings/gear/propeller, small clearly readable black bullet holes with torn pale fabric edges through upper wing and rear fuselage, chipped paint and dull exposed steel on engine cowling, a small torn fabric patch at trailing edge. All scars should read at sprite size, not be fine noise. No smoke/fire drawn. BOTTOM ROW: COLD CRASHED WRECK lying on invisible ground, same nose-left orientation and same physical aircraft scale as above. Nose crumpled and sunk low, engine cowling broken open, propeller bent and motionless, lower wheel spat crushed and wheel splayed, upper wing collapsed at a diagonal against broken struts, lower wing partly torn off lying alongside, rear fuselage buckled and tail with original cross still identifiable tilted low right. Keep top row bullet holes and chipped patches on corresponding surviving surfaces in wreck; add strong torn edges and dark localized soot. A few meaningful aircraft debris fragments beside it, one plane only, no extra aircraft, no huge pile and do not merely rotate an intact plane. Every piece rests naturally, no floating fragments. Flattened wing/engine wreck silhouette communicates a heavy crash. Two rows safely separated with generous transparent gutters; fit entire propeller and tail in each row. Background absolutely transparent, including between struts in the airborne sprite; no white haze or opaque backdrop. No scenery, ground patch, cast shadows, trails, fire, smoke, explosion, sparks, captions, grid, text or invented symbols. Not smooth painterly illustration, photorealism, modern plane or generic monoplane. Preserve the accepted reference's deliberately blocky restrained pixel art, silhouette and color language.",
+  "prepare": "prepare.py",
+  "frame": [
+    704,
+    320
+  ],
+  "liveOffset": [
+    80,
+    40
+  ],
+  "bounds": [
+    80,
+    42,
+    624,
+    277
+  ],
+  "ground": 288,
+  "outputs": {
+    "damaged": "assets/images/game-ready/avioni/fiat-cr42-damaged.webp",
+    "atlas": "assets/images/game-ready/avioni/fiat-cr42-states.webp"
+  },
+  "clips": {
+    "idle": 0,
+    "damaged": 1,
+    "dead": 1,
+    "wreck": 2
+  },
+  "consumers": {
+    "catalog": "PictureAircraftSprite: damaged in flight; wreck only after crash or cold wreck selection.",
+    "ustanak": "Legacy Airplane: damaged airframe while falling; its existing flight logic has no ground-impact wreck phase."
+  },
+  "wreckPlacement": [
+    88,
+    84,
+    615,
+    288
+  ],
+  "wreckScale": 0.44155844155844154,
+  "sha256": {
+    "assets/images/game-ready/avioni/fiat-cr42.webp": "6ee7c401bbbe9c961650cab82aec5aafd2276bb24fed690bc6aa87a3c4c2b0eb",
+    "states.png": "677000925eeb56670f4441e42ac6d489ec05d6f0833bd38790c8db3c666dc299",
+    "assets/images/game-ready/avioni/fiat-cr42-damaged.webp": "4c86d10b44095939683f6b328ba6c2e20610c4bef7c63a7ea772ab91148a86cd",
+    "assets/images/game-ready/avioni/fiat-cr42-states.webp": "cf9994a96e16bbd6b3cbafd380e2a49bce5d4760fa7fd283267b2048cb584027"
+  }
+}

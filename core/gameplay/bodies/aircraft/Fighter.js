@@ -4,7 +4,7 @@ import Cooldown from '../../Cooldown.js'
 import ProjectilePool from '../projectiles/ProjectilePool.js'
 import Bullet from '../projectiles/Bullet.js'
 import { turn } from '../../angles.js'
-import { fall } from './wreck.js'
+import { advanceCrash, placeWreck } from './wreck.js'
 import { modelStatistics } from '../../modelStatistics.js'
 
 /**
@@ -47,7 +47,7 @@ const states = {
 export default class Fighter extends Body {
   constructor({ kind = fighterKinds.bf109, clock, targets = [], canFire = () => true, groundAt = () => 0, onCrash = () => {},
     gun = fighter.gun, random = Math.random, view = null, ...rest } = {}) {
-    super({ size: kind.size, health: fighter.health, ...rest, states })
+    super({ size: kind.size, health: fighter.health, ...rest, states, wreckState: true })
     this.physical = kind.physical
     Object.assign(this, { targets, canFire, groundAt, onCrash, gun })
     this.crashed = false
@@ -61,6 +61,11 @@ export default class Fighter extends Body {
   /** The way it flies: 1 right, -1 left. */
   get forward() {
     return Math.cos(this.yaw) < 0 ? -1 : 1
+  }
+
+  setState(name) {
+    if (name === 'wreck' && this.states.includes(name)) placeWreck(this)
+    super.setState(name)
   }
 
   face(way) {
@@ -107,9 +112,11 @@ export default class Fighter extends Body {
 
   /** It flies nose first; a shot down fighter keeps flying on as it falls. */
   update(dt) {
-    if (this.dead) fall(this, dt)
-    else if (this.vx || this.vy) this.pitch = Math.atan2(this.vy, this.forward * this.vx)
-    super.update(dt)
+    if (this.dead) advanceCrash(this, dt, step => super.update(step))
+    else {
+      if (this.vx || this.vy) this.pitch = Math.atan2(this.vy, this.forward * this.vx)
+      super.update(dt)
+    }
     this.bullets.update(dt, this.targets)
   }
 }

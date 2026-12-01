@@ -37,7 +37,8 @@ test('a He 111 and a Storch shot down fall and crash where they reach the ground
     live([body], 10)
     assert.equal(body.crashed, true)
     assert.equal(crashes.length, 1)
-    assert.equal(body.y, 0)
+    assert.equal(body.y, -.1)
+    assert.equal(body.settled, true)
   }
 })
 

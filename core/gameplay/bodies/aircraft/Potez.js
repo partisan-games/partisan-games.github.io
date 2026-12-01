@@ -5,7 +5,7 @@ import ProjectilePool from '../projectiles/ProjectilePool.js'
 import Bullet from '../projectiles/Bullet.js'
 import Bomb from '../projectiles/Bomb.js'
 import { turn } from '../../angles.js'
-import { earthGravity } from '../../gravity.js'
+import { advanceCrash, placeWreck, wreckImpact } from './wreck.js'
 
 /**
  * Airspeed in metres a second: at takeoff, the slowest and fastest flight, and the change a second of full throttle.
@@ -15,13 +15,11 @@ import { earthGravity } from '../../gravity.js'
 export const airspeed = { start: 10.14, min: 6.5, max: 29.64, throttle: 4.87 }
 /**
  * How the plane handles: the push of a key across the view and up or down, in metres a second squared, and the share
- * of that speed kept each second; how much harder than its world a shot down plane dives; how fast the nose tilts as it
- * climbs or dives, and how far, in radians; how fast a shot down plane tumbles nose over tail; and the share of its
- * airspeed it keeps each second rolling on the ground, and how fast it settles flat after impact, in radians a second.
+ * of that speed kept each second; how fast the nose tilts as it climbs or dives, and how far, in radians; and the share
+ * of its airspeed it keeps each second rolling on the ground. Destruction uses the shared aircraft crash physics.
  */
 export const flight = {
-  thrust: 30.21, keep: .9 ** 30, wreckFall: 87.64 / earthGravity, tiltRate: .3, maxTilt: .066, tumbleRate: 2.5,
-  rollOut: .9 ** 30, settleRate: 4,
+  thrust: 30.21, keep: .9 ** 30, tiltRate: .3, maxTilt: .066, rollOut: .9 ** 30,
 }
 /**
  * The plane: its health, under half of which the damaged engine smokes; how high above the ground it can climb, in
@@ -56,7 +54,6 @@ const states = {
   falling: {
     enter: plane => {
       if (plane.alive) plane.health.damage(plane.health.current)
-      plane.vy = 0
     },
   },
   dead: {
@@ -81,7 +78,8 @@ export default class Potez extends Body {
   constructor({ clock, groundAt = () => 0, bounds = { min: -Infinity, max: Infinity }, targets = [], fighters = [],
     solids = [], canFire = () => true, onBombImpact = () => {}, onGround = false, sink = 0, random = Math.random, view = null,
     ...rest } = {}) {
-    super({ size: { length: 7.14, height: 3.09, width: 8.86 }, health: plane.health, ...rest, states, initial: onGround ? 'idle' : 'move' })
+    super({ size: { length: 7.14, height: 3.09, width: 8.86 }, health: plane.health, ...rest, states,
+      initial: onGround ? 'idle' : 'move', wreckState: true })
     Object.assign(this, { groundAt, bounds, targets, fighters, solids, canFire, sink })
     this.airspeed = onGround ? 0 : airspeed.start
     /** Speed across the view, on top of the airspeed the view keeps. */
@@ -93,6 +91,9 @@ export default class Potez extends Body {
     this.bombsDropped = 0
     /** Whether the shot down plane has hit the ground. */
     this.wrecked = false
+    this.crashed = false
+    // This airframe's existing view is centred half a body height above its wheel baseline.
+    this.crashContact = { size: this.size, depth: -this.size.height / 2, reaction: wreckImpact }
     /** Airspeed and sink rate when the wheels last touched the ground; null in the air. */
     this.touchdown = null
     /** Whether a key tilted the nose this step, so it does not level out. */
@@ -117,6 +118,10 @@ export default class Potez extends Body {
 
   /** Destruction starts the fall; `dead` is reached only after ground contact and settling. */
   setState(name) {
+    if (name === 'wreck') {
+      placeWreck(this)
+      this.wrecked = true
+    }
     super.setState(name === 'dead' && !this.wrecked ? 'falling' : name)
   }
 
@@ -151,7 +156,7 @@ export default class Potez extends Body {
 
   /** A damaged plane smokes and a shot down one burns. */
   get burning() {
-    return this.dead || this.damaged
+    return this.state !== 'wreck' && (this.dead || this.damaged)
   }
 
   /** Throttle up: faster through the air, and forward across the view. */
@@ -292,28 +297,12 @@ export default class Potez extends Body {
       this.touchdown ??= { airspeed: this.airspeed, sink: -this.vy }
       this.y = this.groundAt(this.x) + this.groundClearance
       if (this.vy < 0) this.vy = 0
-      if (this.dead && !this.wrecked) this.wreck()
     }
     if (this.atCeiling && this.vy > 0) {
       this.vy = 0
       // it rises no higher than its ceiling, or than it was if a damaged engine left it above its lower one
       this.y = Math.max(this.ceiling - this.size.height / 2, Math.min(this.y, before))
     }
-  }
-
-  /** The airframe hits the ground and stops travelling, but still has to settle flat. */
-  wreck() {
-    this.wrecked = true
-    this.airspeed = this.across = this.vx = this.vy = 0
-    this.pitch = turn(0, this.pitch)
-  }
-
-  /** Keeps the lowest corner on the ground as the tail lowers, ending at the wreck's level baseline. */
-  settle(dt) {
-    const step = flight.settleRate * dt
-    this.pitch = Math.abs(this.pitch) <= step ? 0 : this.pitch - Math.sign(this.pitch) * step
-    this.y = this.groundAt(this.x) + this.groundClearance
-    if (this.pitch === 0) this.setState('dead')
   }
 
   /** A live one of `solids` destroys the plane and itself; a wreck damages it once. */
@@ -345,27 +334,32 @@ export default class Potez extends Body {
   }
 
   update(dt) {
-    const wasWrecked = this.wrecked
-    if (this.dead && !this.wrecked) this.pitch -= flight.tumbleRate * dt
-    // on the ground the plane rolls out
-    if (this.isGrounded) this.airspeed *= flight.rollOut ** dt
-    // a damaged engine cannot hold its former speed: the plane slows to what it still pulls
-    else if (this.airspeed > this.topSpeed) this.airspeed = Math.max(this.topSpeed, this.airspeed - airspeed.throttle * dt)
-    this.vx = this.airspeed + this.across
-    const before = this.y
-    super.update(dt)
-    this.checkBounds(before)
-    const keep = flight.keep ** dt
-    this.vy *= keep
-    this.across *= keep
-    this.checkCollisions()
+    if (this.dead) {
+      advanceCrash(this, dt, step => super.update(step))
+      this.wrecked = this.crashed
+      if (this.wrecked) {
+        this.airspeed = this.across = 0
+        this.pitch = 0
+      }
+      if (this.settled && this.state === 'falling') this.setState('dead')
+    } else {
+      if (this.isGrounded) this.airspeed *= flight.rollOut ** dt
+      else if (this.airspeed > this.topSpeed) this.airspeed = Math.max(this.topSpeed, this.airspeed - airspeed.throttle * dt)
+      this.vx = this.airspeed + this.across
+      const before = this.y
+      super.update(dt)
+      this.checkBounds(before)
+      const keep = flight.keep ** dt
+      this.vy *= keep
+      this.across *= keep
+      this.checkCollisions()
+      if (!this.isGrounded) this.vy -= this.sink * dt
+      this.levelOut(dt)
+      this.tilted = false
+    }
     this.bullets.update(dt, this.targets)
     this.rearBullets.update(dt, this.fighters)
     for (const bomb of this.bombBay) bomb.update(dt)
-    if (!this.isGrounded) this.vy -= (this.dead ? this.gravity * flight.wreckFall : this.sink) * dt
-    this.levelOut(dt)
-    this.tilted = false
-    if (wasWrecked && this.state === 'falling') this.settle(dt)
     this.swingRearGun(dt)
     this.fireBack()
   }
