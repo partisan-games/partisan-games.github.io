@@ -25,6 +25,7 @@ Sačuvani su i odbačeni uzori i korisnikove slike bez lokalne kopije. Link je t
 | Tema / ključne reči | Izvor | Šta daje i gde je ograničen |
 |---|---|---|
 | Jugoslavija, jedinice, Prinz Eugen, Handschar, 369, 118 Jäger, 1. brdska, SS 500, oznake | [bandenkampf](https://bandenkampf.blogspot.com/2015/08/intro.html) | Foto-blog Ivana Ž. (2015–2020, 482 objave): svaka objava je arhivska fotografija sa fotografom, datumom, mestom, izvornim natpisom i arhivom. Pregledan ceo kroz Blogger feed; zadržane nemačke jedinice u Jugoslaviji i oznake, a izabrane slike sačuvane lokalno. Jedinica i datum su prema natpisu arhive; detalji odeće čitani su sa crno-belih fotografija, pa boja nije dokazana. |
+| 1. kozačka divizija, kozaci, Srem, Slavonija, Hrvatska | [kozacka-divizija-wiki](https://sh.wikipedia.org/wiki/1._koza%C4%8Dka_divizija_(Wehrmacht)) | Članak sh.wikipedia: formiranje 1943, put kroz Jugoslaviju od septembra 1943, operacije i kraj u Austriji; fotografija konjice u Hrvatskoj 1945 sačuvana lokalno. |
 | Jugoslavija, jedinice, Heer, SS | [unit-index](https://sh.wikipedia.org/wiki/Nema%C4%8Dke_jedinice_u_Jugoslaviji_u_Drugom_svetskom_ratu) | User-supplied starting index; not a uniform specification or battle-by-battle order of battle. |
 | Kraljevo, 717, 718, 117 Jäger, 118 Jäger, period | [bundesarchiv-formations](https://www.bundesarchiv.de/das-bundesarchiv/aus-unserer-archivarbeit/digitalisierte-bestaende-der-abteilung-militaerarchiv/) | 717/718 Infantry Division histories, April 1943 redesignations, Kraljevo context. Not used for disputed 704 formation date. |
 | M43, bluza, džepovi, kragna, Heer | [awm-m43-tunic](https://www.awm.gov.au/collection/C104954) | 1943 pattern infantry tunic; cut and insignia placement, no Yugoslav deployment claim. |
@@ -133,6 +134,10 @@ Sačuvani su i odbačeni uzori i korisnikove slike bez lokalne kopije. Link je t
 | Jägertruppe · predmet | [bandenkampf-bk0094](https://bandenkampf.blogspot.com/2015/11/bk0094.html) | [Slika](images/bandenkampf/oznake/bk0094.jpg) |
 | Waffen-Gebirgs-(Karstjäger-)Brigade der SS · predmet | [bandenkampf-bk0091](https://bandenkampf.blogspot.com/2015/11/bk0091.html) | [Slika](images/bandenkampf/oznake/bk0091.jpg) |
 | Deutsch-arabische Truppen · predmet | [bandenkampf-bk0100](https://bandenkampf.blogspot.com/2015/11/bk0100.html) | [Slika](images/bandenkampf/oznake/bk0100.jpg) |
+| Ulazak kozačkih jedinica u selo u Hrvatskoj · 2. februar 1945 | [commons-kozaci-hrvatska-1945](https://commons.wikimedia.org/wiki/File:Ulazak_koza%C4%8Dkih_jedinica_u_selo_u_Hrvatskoj.jpg) | [Slika](images/commons/kozaci/ulazak-u-selo-hrvatska-1945.jpg) |
+| 1. Kosaken-Division · 1943/1944 | [bandenkampf-bk0051](https://bandenkampf.blogspot.com/2015/09/bk0051.html) | [Slika](images/bandenkampf/heer/1-kozacka-divizija/bk0051.jpg) |
+| 1. Kosaken-Division · 1944 | [bandenkampf-bk0313](https://bandenkampf.blogspot.com/2018/02/bk0313.html) | [Slika](images/bandenkampf/heer/1-kozacka-divizija/bk0313.jpg) |
+| 1. Kosaken-Division · 18 March 1944 | [bandenkampf-bk0441](https://bandenkampf.blogspot.com/2019/07/bk0441.html) | [Slika](images/bandenkampf/heer/1-kozacka-divizija/bk0441.jpg) |
 
 ## Dopunjavanje
 

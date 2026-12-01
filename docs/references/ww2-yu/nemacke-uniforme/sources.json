@@ -1845,6 +1845,110 @@
       },
       "visual_description": "Ovalna tamnozelena oznaka: srebrnobela palma, žuto sunce sa zracima, bela palmina grana oko ivice, kukasti krst pri dnu.",
       "use_limitations": "Predmet iz zbirke; ne dokazuje mesto nošenja."
+    },
+    {
+      "id": "commons-kozaci-hrvatska-1945",
+      "path": "images/commons/kozaci/ulazak-u-selo-hrvatska-1945.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Ulazak_koza%C4%8Dkih_jedinica_u_selo_u_Hrvatskoj.jpg",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Ulazak_koza%C4%8Dkih_jedinica_u_selo_u_Hrvatskoj.jpg",
+      "creator": "nepoznat",
+      "title": "Ulazak kozačkih jedinica u selo u Hrvatskoj",
+      "date": "1945-02-02",
+      "license": "Public domain",
+      "credit": "Wikimedia Commons, prema znaci.org, fotografija 7594; korišćena u članku sh.wikipedia 1. kozačka divizija (Wehrmacht).",
+      "changes": "None; downloaded source bytes preserved.",
+      "use": "Uniforma 1. kozačke divizije: papahe i poljske bluze konjice u Hrvatskoj.",
+      "dimensions": [
+        1420,
+        1946
+      ],
+      "sha256": "322409c63892a546017acf69fb043b1cab1630406e05b32300fc7770d87f231d",
+      "bytes": 338144,
+      "downloaded_on": "2026-12-01"
+    },
+    {
+      "id": "bandenkampf-bk0051",
+      "path": "images/bandenkampf/heer/1-kozacka-divizija/bk0051.jpg",
+      "title": "0051 | Photo | 1. Kosaken-Division",
+      "source_page": "https://bandenkampf.blogspot.com/2015/09/bk0051.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhdGurweflSEeRsNoTAK_HdnisHstA9IVx7mtMUraq5Soruerb4kCmGyjj7JfMTrQJ1PLdtyi-PHYHrHM5_v1eTf3Cbv3oofGvxMnbEABEQSj6gkI3KTZU3sPxN32QP3vD4R4IUeVSV62I/s1600/BK0051.jpg",
+      "creator": "unknown",
+      "credit": "Österreichische Nationalbibliothek, S 324/125; tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "Siberian Cossacks (with white papakhas), members of the 2nd Regiment, 1st Cossack Division, at a train station, somewhere in Yugoslavia. On their right sleeves, they are wearing an insignia with the Russian initialism for \"Siberian Regiment\" (ПСВ, Полк Сибирского войска).",
+      "source_date": "1943/1944",
+      "location": "unknown, Yugoslavia",
+      "changes": "Bez lokalnih izmena; slika sa bloga u objavljenoj veličini",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        800,
+        561
+      ],
+      "bytes": 236985,
+      "sha256": "e4bf64fc6cd6330e9d8935159e1fe9c966da71c2b75b60ca014a170bc86616a1",
+      "classification": {
+        "uniform": "Uniforma 1. kozačke divizije",
+        "organization_branch_rank_unit": "1. Kosaken-Division",
+        "depicted_period": "1943/1944",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće prema natpisu i fotografiji"
+      },
+      "use_limitations": "Crno-bela fotografija ne dokazuje boju."
+    },
+    {
+      "id": "bandenkampf-bk0313",
+      "path": "images/bandenkampf/heer/1-kozacka-divizija/bk0313.jpg",
+      "title": "0313 | Photo | 1. Kosaken-Division",
+      "source_page": "https://bandenkampf.blogspot.com/2018/02/bk0313.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhqOtd1Hrhsdi7SRZOtY4_FdCOARmA0GYKKUTU27GY9TS1fvST1uIPztIl0ZQx45Mcy9Py-hfPtlyxLno-t93G5ADh5Atffwy_2ZsC5Rg6SxhHGJ2521stD6chKdM2mRSu7GzPP4kpmecU/s1600/BK0313.jpg",
+      "creator": "unknown",
+      "credit": "NIOD / Beeldbank WO2, 21094; tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "A smiling Kuban Cossack in German uniform, a member of the 1st Cossack Division, wipes the sweat from his forehead, steaming from his papakha (fur hat) and the spring sun. He is armed with an MG 42 machine gun, the notorious \"Hitler's buzzsaw\", and his chest is decorated with Nazi German and Fascist Croatian awards: the Wound Badge, the War Merit Cross (ribbon) and the Medal of Poglavnik Ante Pavelić for Bravery.",
+      "source_date": "1944",
+      "location": "unknown, Yugoslavia",
+      "changes": "Bez lokalnih izmena; slika sa bloga u objavljenoj veličini",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        562,
+        800
+      ],
+      "bytes": 155997,
+      "sha256": "2b6fb7c65686e3f978cddfbc4588a15be17de3a587859b41edcd9170db463995",
+      "classification": {
+        "uniform": "Uniforma 1. kozačke divizije",
+        "organization_branch_rank_unit": "1. Kosaken-Division",
+        "depicted_period": "1944",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće prema natpisu i fotografiji"
+      },
+      "use_limitations": "Crno-bela fotografija ne dokazuje boju."
+    },
+    {
+      "id": "bandenkampf-bk0441",
+      "path": "images/bandenkampf/heer/1-kozacka-divizija/bk0441.jpg",
+      "title": "0441 | Photo | 1. Kosaken-Division",
+      "source_page": "https://bandenkampf.blogspot.com/2019/07/bk0441.html",
+      "download_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgKFFRMHnrUd93kn_pmiVCEs4Kxca6BFCSFam4DwFBPEPIjETA7zTlBrGN5IKVVuJHCSahn_GiyV8169lV11j3GZc0JNlGzEPOL74jkQU5MsU0mSaXHXn_ofOzUoFKmYCNjX7-aJB6Em_E/s1600/BK0441.jpg",
+      "creator": "unknown",
+      "credit": "; tekst Ivan Ž., Bandenkampf in Jugoslawien 1941–1945",
+      "license": "Uslovi bloga: zadržati navedene izvore i autora teksta; bez političko-propagandne i komercijalne upotrebe",
+      "source_description": "Parade of the 1st Cossack Division in Zagreb. Lieutenant Colonel Paul von Wolff, commander of the 4th Kuban Cossack Regiment, salutes the division commander, Major General Helmuth von Pannwitz (wearing a grey papakha), at the end of the parade, at the Ban Jelačić Square. Standing next to von Pannwitz are Colonel Alexander von Bosse, commander of the I Cossack Brigade (wearing a white papakha), and Infantry General Edmund Glaise von Horstenau, German Plenipotentiary General in Croatia (closest to the camera). In addition to the Cossack hat (kubanka), von Wolff wears a traditional Cossack coat – cherkesska, with German medals on his chest (an Iron Cross 1st Class and a Tank Badge) and with Cossack cold weapons hanging off his belt (a kinzhal and a shashka).",
+      "source_date": "18 March 1944",
+      "location": "Zagreb, Yugoslavia",
+      "changes": "Bez lokalnih izmena; slika sa bloga u objavljenoj veličini",
+      "saved_on": "2026-12-01",
+      "dimensions": [
+        800,
+        542
+      ],
+      "bytes": 265239,
+      "sha256": "bec9f2fac338d20296c8eaae8269a7a6fd40709c6776650bacbef7e06b335c4c",
+      "classification": {
+        "uniform": "Uniforma 1. kozačke divizije",
+        "organization_branch_rank_unit": "1. Kosaken-Division",
+        "depicted_period": "18 March 1944",
+        "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće prema natpisu i fotografiji"
+      },
+      "use_limitations": "Crno-bela fotografija ne dokazuje boju."
     }
   ],
   "linked_sources": [
@@ -2456,6 +2560,19 @@
         "SS 500",
         "Drvar",
         "oznake"
+      ]
+    },
+    {
+      "id": "kozacka-divizija-wiki",
+      "url": "https://sh.wikipedia.org/wiki/1._koza%C4%8Dka_divizija_(Wehrmacht)",
+      "type": "secondary",
+      "use": "Formiranje leta 1943, u Jugoslaviji od septembra 1943. u 69. rezervnom korpusu Druge oklopne armije, Srem i Slavonija, delovi južno od Save; SS formacija od novembra 1944; 15. kozački korpus 1945. Fotografija ulaska u selo u Hrvatskoj 1945.",
+      "topics": [
+        "Jugoslavija",
+        "1. kozačka divizija",
+        "kozaci",
+        "Srem",
+        "Slavonija"
       ]
     }
   ],

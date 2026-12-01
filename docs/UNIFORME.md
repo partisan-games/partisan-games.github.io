@@ -8,23 +8,22 @@ Obavezna vizuelna referenca za nemački 2D i 3D art. Izaberi uniformu prema orga
 
 **Jedna uniforma — jedan unos, više slika.** Zajednički opis piše se jednom; numerisani prikazi nose svoja posebna zapažanja, činove, datume i izvore. Različite potvrđene krojeve ili maskirne uzorke navesti kao varijante, bez tvrdnje da su identični.
 
-**Jedino grupisanje je prema uniformi.** U istoj tabeli stoje istorijske fotografije, crteži, makete i projektni art odgovarajućeg tipa uniforme. Poreklo, organizacija, rod, jedinica, čin i pouzdanost su podaci uz prikaz, ne posebne grupe.
+**Jedino grupisanje je prema uniformi.** U istoj tabeli stoje istorijske fotografije, crteži i makete odgovarajućeg tipa uniforme; projektni art ima [svoju tabelu](#projektni-art). Poreklo, organizacija, rod, jedinica, čin i pouzdanost su podaci uz prikaz, ne posebne grupe.
 
 **Dopunjavanje.** Pre novog unosa proveriti postoji li već ista uniforma: nova slika ide u njen red, a nov red samo za drugačiju uniformu ili jasno izdvojenu varijantu, ne za drugu vojsku, jedinicu, čin ili izvor. Svaka slika dobija **opis kroja, boje i oznaka → organizaciju i rod → jedinicu ili „nepoznata” → period i područje → izvor i pouzdanost**. Uniforma određene jedinice, poput Prinz Eugena ili Handschara, dodaje se tek uz njen vizuelni izvor, ne uz sliku druge SS divizije. Mapa prikazuje nemačke uniforme; druge vojske se istražuju zasebno.
 
 **Čin je deo izbora reference.** Za osnovnu pešadiju koristiti prikaz vojnika; podoficirske, oficirske i generalske uniforme označiti kao takve. Razlike u kroju, materijalu, opremi i oznakama proveravati na konkretnom uzoru, a visoke oficire ne koristiti kao glavni prikaz običnog borca.
 
-Slike su male sličice za pregled, bez razvlačenja i uvećavanja izvornika; klik otvara punu sliku. Brojevi odgovaraju napomenama ispod tabele, u odeljku koji se otvara klikom. Sa table sa više figura sličica je isečak jedne figure, a opis navodi njen broj na tabli. Projektni art je likovni primer, a ne dokaz istorijske pripadnosti ili boje. [Indeks projektne zbirke](../assets/images/armies/index.csv) potvrđuje putanju, pogled i hash.
+Slike su male sličice za pregled, bez razvlačenja i uvećavanja izvornika; klik otvara punu sliku. Brojevi odgovaraju napomenama ispod tabele, u odeljku koji se otvara klikom. Sa table sa više figura sličica je isečak jedne figure, a opis navodi njen broj na tabli.
 
 ## Poljske jednobojne uniforme
 
 | Uniforma | Opis | Slike — klik otvara original |
 |---|---|---|
-| **Feldgrau poljska uniforma** | Sivozelena bluza sa četiri džepa, pantalone, šlem ili bočna kapa i oprema na opasaču. Prikazani su različiti krojevi i periodi; pojedinačne napomene razlikuju vojnika, podoficira i posebne oznake. | **1.** [<img src="../assets/images/armies/nemci/vojnici/vojnik-09.png" alt="Projektni art: Poljska uniforma, jednobojni komplet" width="74" height="73">](../assets/images/armies/nemci/vojnici/vojnik-09.png) **2.** [<img src="references/ww2-yu/nemacke-uniforme/images/commons/heer/pesadija/poljska-uniforma-oni-1943.jpg" alt="Feldgrau poljska uniforma" width="96" height="58">](references/ww2-yu/nemacke-uniforme/images/commons/heer/pesadija/poljska-uniforma-oni-1943.jpg) **3.** [<img src="references/ww2-yu/nemacke-uniforme/images/commons/heer/pesadija/m36-vojnik-muzej-stockholm.jpg" alt="Feldgrau poljska uniforma" width="83" height="125">](references/ww2-yu/nemacke-uniforme/images/commons/heer/pesadija/m36-vojnik-muzej-stockholm.jpg) **4.** [<img src="references/ww2-yu/nemacke-uniforme/images/commons/heer/pesadija/m43-rekonstrukcija.jpg" alt="Feldgrau poljska uniforma" width="76" height="125">](references/ww2-yu/nemacke-uniforme/images/commons/heer/pesadija/m43-rekonstrukcija.jpg) **5.** [<img src="references/ww2-yu/nemacke-uniforme/images/bandenkampf/heer/118-lovacka-divizija/bk0150.jpg" alt="118. Jäger-Division: Feldgrau poljska uniforma" width="96" height="67">](references/ww2-yu/nemacke-uniforme/images/bandenkampf/heer/118-lovacka-divizija/bk0150.jpg) |
+| **Feldgrau poljska uniforma** | Sivozelena bluza sa četiri džepa, pantalone, šlem ili bočna kapa i oprema na opasaču. Prikazani su različiti krojevi i periodi; pojedinačne napomene razlikuju vojnika, podoficira i posebne oznake. | **1.** [<img src="references/ww2-yu/nemacke-uniforme/images/commons/heer/pesadija/poljska-uniforma-oni-1943.jpg" alt="Feldgrau poljska uniforma" width="96" height="58">](references/ww2-yu/nemacke-uniforme/images/commons/heer/pesadija/poljska-uniforma-oni-1943.jpg) **2.** [<img src="references/ww2-yu/nemacke-uniforme/images/commons/heer/pesadija/m36-vojnik-muzej-stockholm.jpg" alt="Feldgrau poljska uniforma" width="83" height="125">](references/ww2-yu/nemacke-uniforme/images/commons/heer/pesadija/m36-vojnik-muzej-stockholm.jpg) **3.** [<img src="references/ww2-yu/nemacke-uniforme/images/commons/heer/pesadija/m43-rekonstrukcija.jpg" alt="Feldgrau poljska uniforma" width="76" height="125">](references/ww2-yu/nemacke-uniforme/images/commons/heer/pesadija/m43-rekonstrukcija.jpg) **4.** [<img src="references/ww2-yu/nemacke-uniforme/images/bandenkampf/heer/118-lovacka-divizija/bk0150.jpg" alt="118. Jäger-Division: Feldgrau poljska uniforma" width="96" height="67">](references/ww2-yu/nemacke-uniforme/images/bandenkampf/heer/118-lovacka-divizija/bk0150.jpg) |
 | **Poljska uniforma sa žandarmerijskim oznakama** | Osnovna poljska odeća sa službenim prsnim znakom na lancu i drugom opremom Feldgendarmerie. Dve ilustracije različitih perioda i krupan muzejski prikaz samog znaka. | **1.** [<img src="references/ww2-yu/nemacke-uniforme/images/korisnik/heer/grossdeutschland/pesadija-zandarmerija-flak-1939-1944-figura-2.jpg" alt="Großdeutschland: vojni žandarm, figura 2" width="46" height="125">](references/ww2-yu/nemacke-uniforme/images/korisnik/heer/grossdeutschland/pesadija-zandarmerija-flak-1939-1944.jpg) **2.** [<img src="references/ww2-yu/nemacke-uniforme/images/korisnik/heer/mesovite-jedinice/istocni-front-1944-1945-figura-1.jpg" alt="Kasnoratna tabla: vojna žandarmerija, figura 1" width="48" height="125">](references/ww2-yu/nemacke-uniforme/images/korisnik/heer/mesovite-jedinice/istocni-front-1944-1945.jpg) **3.** [<img src="references/ww2-yu/nemacke-uniforme/images/commons/heer/zandarmerija/prsni-znak-muzejski-predmet.jpg" alt="Poljska uniforma sa službenim oznakama žandarmerije" width="96" height="116">](references/ww2-yu/nemacke-uniforme/images/commons/heer/zandarmerija/prsni-znak-muzejski-predmet.jpg) |
 | **Kasnoratni poljski komplet** | Smeđemaslinasti prikaz protivtenkovca na tabli, figura 2 gore. Istočni front, proleće 1945, prema natpisu; nije uzor za 1941. | [<img src="references/ww2-yu/nemacke-uniforme/images/korisnik/heer/mesovite-jedinice/istocni-front-1944-1945-figura-2.jpg" alt="Kasnoratna tabla: protivtenkovac, figura 2" width="80" height="125">](references/ww2-yu/nemacke-uniforme/images/korisnik/heer/mesovite-jedinice/istocni-front-1944-1945.jpg) |
 | **Jednobojna poljska uniforma Waffen-SS** | Jednobojna SS bluza sa orlom na levom rukavu i oznakom jedinice na kragni, bočna ili brdska kapa. U Jugoslaviji je to pre svega 7. SS „Prinz Eugen”: Odal runa na kragni i manžetna traka sa imenom divizije ([oznake](#oznake-jedinica)). | **1.** [<img src="references/ww2-yu/nemacke-uniforme/images/korisnik/waffen-ss/jedinica-nepoznata/mitraljezac-bocna-kapa.jpg" alt="Waffen-SS: mitraljezac u jednobojnoj uniformi" width="68" height="125">](references/ww2-yu/nemacke-uniforme/images/korisnik/waffen-ss/jedinica-nepoznata/mitraljezac-bocna-kapa.jpg) **2.** [<img src="references/ww2-yu/nemacke-uniforme/images/bandenkampf/waffen-ss/prinz-eugen/bk0009.jpg" alt="7. SS Prinz Eugen: Jednobojna poljska uniforma Waffen-SS" width="83" height="125">](references/ww2-yu/nemacke-uniforme/images/bandenkampf/waffen-ss/prinz-eugen/bk0009.jpg) **3.** [<img src="references/ww2-yu/nemacke-uniforme/images/bandenkampf/waffen-ss/prinz-eugen/bk0240.jpg" alt="7. SS-Freiwilligen-Gebirgs-Division „Prinz Eugen”: Jednobojna poljska uniforma Waffen-SS" width="96" height="64">](references/ww2-yu/nemacke-uniforme/images/bandenkampf/waffen-ss/prinz-eugen/bk0240.jpg) |
-| **Oficirska poljska uniforma — projektni primer** | Duži gornji deo, kapa sa štitnikom, opasač i pištolj. Projektni oficirski izgled; konkretan čin i jedinica nisu istorijski potvrđeni. | [<img src="../assets/images/armies/nemci/vojnici/oficir-03.png" alt="Projektni art: Oficirski projektni prikaz" width="42" height="75">](../assets/images/armies/nemci/vojnici/oficir-03.png) |
 
 <details><summary>Feldgrau poljska uniforma: podaci, razlike i izvori po slikama</summary>
 
@@ -32,39 +31,33 @@ Slike su male sličice za pregled, bez razvlačenja i uvećavanja izvornika; kli
 
 **Feldgrau poljska uniforma — osnovni komplet i varijante.**
 
-**1.** Projektni art — **Poljska uniforma, jednobojni komplet.** Sivozelena bluza i pantalone, šlem, opasač i fišeklije; čist prikaz osnovnih masa uniforme.
+**1.** Vojnička poljska uniforma spreda i otpozadi, raspored opreme i razlika vojničke i oficirske bočne kape.
 
-**2.** Vojnička poljska uniforma spreda i otpozadi, raspored opreme i razlika vojničke i oficirske bočne kape.
+**2.** M36 vojnički komplet: tamna kragna, džepovi sa naborima, fišeklije i opasač.
 
-**3.** M36 vojnički komplet: tamna kragna, džepovi sa naborima, fišeklije i opasač.
+**3.** M43 bluza: kragna u boji bluze, džepovi bez nabora i jednostavniji poklopci; vidljivi podoficirski detalji i brdska oznaka.
 
-**4.** M43 bluza: kragna u boji bluze, džepovi bez nabora i jednostavniji poklopci; vidljivi podoficirski detalji i brdska oznaka.
-
-**5.** **Lovci 118. divizije u zarobljeništvu.** Bočne kape M43, poljske bluze sa naramenicama i džepovima; autor navodi tri hrastova lista na desnom rukavu, koja se na slici ne razaznaju.
+**4.** **Lovci 118. divizije u zarobljeništvu.** Bočne kape M43, poljske bluze sa naramenicama i džepovima; autor navodi tri hrastova lista na desnom rukavu, koja se na slici ne razaznaju.
 
 **Jedinica i čin**
 
-**1.** Pešadijski vojnički izgled; projektna nemačka zbirka, verovatno Heer. Konkretna jedinica, čin i godina nisu potvrđeni.
+**1.** Heer, pešadija; vojnik sa puškom; pojedinačna jedinica nije navedena.
 
-**2.** Heer, pešadija; vojnik sa puškom; pojedinačna jedinica nije navedena.
+**2.** Heer; vojnik, prema muzejskom opisu; konkretna jedinica nije navedena.
 
-**3.** Heer; vojnik, prema muzejskom opisu; konkretna jedinica nije navedena.
+**3.** Heer, brdska oznaka i podoficirski detalji na kragni vidljivi na rekonstrukciji; tačan čin i jedinica nepotvrđeni.
 
-**4.** Heer, brdska oznaka i podoficirski detalji na kragni vidljivi na rekonstrukciji; tačan čin i jedinica nepotvrđeni.
-
-**5.** **118. lovačka divizija, 750. puk**, prema natpisu; vojnici bez vidljivih činova.
+**4.** **118. lovačka divizija, 750. puk**, prema natpisu; vojnici bez vidljivih činova.
 
 **Period i poreklo**
 
-**1.** Projektni art. Uporediti sa ratnom tablom (slika 2). [Original](../assets/images/armies/nemci/vojnici/vojnik-09.png).
+**1.** Ratna identifikaciona tabla JAN 1, jun 1943. Natpisi razlikuju činove i delove opreme; ne kopirati sve prikazane oznake na jednog vojnika. Tabla ne dokazuje lokalni komplet u Jugoslaviji. [Izvor: Military Intelligence Division of the United States Department of War during World War II](https://commons.wikimedia.org/wiki/File:ONI_JAN_1_Uniforms_and_Insignia_Page_004_German_Army_WW2_Field_gray_uniforms_officers_and_men._Field_caps,_national_emblem,_steel_helmet,_decals,_equipment,_tornister,_infantry_rifleman._June_1943_Field_recognition._US_public_doc._No_co.jpg).
 
-**2.** Ratna identifikaciona tabla JAN 1, jun 1943. Natpisi razlikuju činove i delove opreme; ne kopirati sve prikazane oznake na jednog vojnika. Tabla ne dokazuje lokalni komplet u Jugoslaviji. [Izvor: Military Intelligence Division of the United States Department of War during World War II](https://commons.wikimedia.org/wiki/File:ONI_JAN_1_Uniforms_and_Insignia_Page_004_German_Army_WW2_Field_gray_uniforms_officers_and_men._Field_caps,_national_emblem,_steel_helmet,_decals,_equipment,_tornister,_infantry_rifleman._June_1943_Field_recognition._US_public_doc._No_co.jpg).
+**2.** M36; muzejski predmet poklonjen muzeju u Stokholmu 3. avgusta 1939; fotografija 2015. Muzejski izvor određuje vojnički komplet, ali ne potvrđuje borbenu upotrebu u Jugoslaviji. Fotografija nije kalibrisana karta boja. [Izvor: Staffan Vilcans](https://commons.wikimedia.org/wiki/File:German_uniform_m-1936.jpg).
 
-**3.** M36; muzejski predmet poklonjen muzeju u Stokholmu 3. avgusta 1939; fotografija 2015. Muzejski izvor određuje vojnički komplet, ali ne potvrđuje borbenu upotrebu u Jugoslaviji. Fotografija nije kalibrisana karta boja. [Izvor: Staffan Vilcans](https://commons.wikimedia.org/wiki/File:German_uniform_m-1936.jpg).
+**3.** M43 prema opisu; savremena rekonstrukcija 2011. Savremena rekonstrukcija, ne ratni snimak; odvojiti opšti kroj od podoficirskih i brdskih oznaka. Ne koristiti kao običnog vojnika bez prilagođavanja potvrđenih oznaka. [Izvor: original author : SuperTank17 derivative work by Omaemona1982](https://commons.wikimedia.org/wiki/File:Feldbluse_M43.jpg).
 
-**4.** M43 prema opisu; savremena rekonstrukcija 2011. Savremena rekonstrukcija, ne ratni snimak; odvojiti opšti kroj od podoficirskih i brdskih oznaka. Ne koristiti kao običnog vojnika bez prilagođavanja potvrđenih oznaka. [Izvor: original author : SuperTank17 derivative work by Omaemona1982](https://commons.wikimedia.org/wiki/File:Feldbluse_M43.jpg).
-
-**5.** April 1944, Komiža na Visu: zarobljeni posle partizanskog osvajanja Korčule. [Bandenkampf 0150](https://bandenkampf.blogspot.com/2016/03/bk0150.html) · Muzej istorije Jugoslavije / Znaci, 5322.
+**4.** April 1944, Komiža na Visu: zarobljeni posle partizanskog osvajanja Korčule. [Bandenkampf 0150](https://bandenkampf.blogspot.com/2016/03/bk0150.html) · Muzej istorije Jugoslavije / Znaci, 5322.
 
 </details>
 
@@ -139,22 +132,6 @@ Slike su male sličice za pregled, bez razvlačenja i uvećavanja izvornika; kli
 **2.** Mart 1943, Jugoslavija. [Bandenkampf 0009](https://bandenkampf.blogspot.com/2015/08/bk0009.html) · eBay.
 
 **3.** Jul 1944, okolina Andrijevice, operacija „Waghalsig”. Fotograf Ernst A. Zwilling. [Bandenkampf 0240](https://bandenkampf.blogspot.com/2017/07/bk0240.html) · ECPAD, LFT SO F2679 L33.
-
-</details>
-
-<details><summary>Oficirska poljska uniforma — projektni primer: podaci, razlike i izvori po slikama</summary>
-
-**Opis prikaza**
-
-Projektni art — **Oficirski projektni prikaz.** Kapa sa štitnikom, duža bluza sa džepovima, braon opasač i pištolj; jasno drugačija komandna silueta.
-
-**Jedinica i čin**
-
-U projektu nazvan oficir; konkretan čin, jedinica i vreme nisu potvrđeni.
-
-**Period i poreklo**
-
-Koristan za oficira, ne za osnovnu pešadijsku uniformu; boju opasača i detalje proveriti prema odabranom periodu. [Original](../assets/images/armies/nemci/vojnici/oficir-03.png).
 
 </details>
 
@@ -241,7 +218,7 @@ Koristan za oficira, ne za osnovnu pešadijsku uniformu; boju opasača i detalje
 
 | Uniforma | Opis | Slike — klik otvara original |
 |---|---|---|
-| **Maskirna navlaka preko jednobojne uniforme** | Gornji maskirni sloj preko bluze i jednobojnih pantalona. Slike prikazuju različite uzorke i pripadnosti: Totenkopf, projektni crtež, snajperista iz 1943. i Prinz Eugen u Jugoslaviji 1942. | **1.** [<img src="references/ww2-yu/nemacke-uniforme/images/korisnik/waffen-ss/totenkopf/podoficir-istocni-front-do-1943.jpg" alt="Totenkopf: podoficir u maskirnoj navlaci" width="92" height="125">](references/ww2-yu/nemacke-uniforme/images/korisnik/waffen-ss/totenkopf/podoficir-istocni-front-do-1943.jpg) **2.** [<img src="../assets/images/armies/nemci/vojnici/vojnik-10.png" alt="Projektni art: Maskirni gornji sloj, jednobojne pantalone" width="74" height="73">](../assets/images/armies/nemci/vojnici/vojnik-10.png) **3.** [<img src="references/ww2-yu/nemacke-uniforme/images/commons/heer/maskirna-odeca/snajperista-1943.jpg" alt="Maskirna navlaka preko uniforme" width="80" height="125">](references/ww2-yu/nemacke-uniforme/images/commons/heer/maskirna-odeca/snajperista-1943.jpg) **4.** [<img src="references/ww2-yu/nemacke-uniforme/images/bandenkampf/waffen-ss/prinz-eugen/bk0135.jpg" alt="SS-Freiwilligen-Division „Prinz Eugen”: Maskirna navlaka preko jednobojne uniforme" width="96" height="71">](references/ww2-yu/nemacke-uniforme/images/bandenkampf/waffen-ss/prinz-eugen/bk0135.jpg) |
+| **Maskirna navlaka preko jednobojne uniforme** | Gornji maskirni sloj preko bluze i jednobojnih pantalona. Slike prikazuju različite uzorke i pripadnosti: Totenkopf, snajperista iz 1943. i Prinz Eugen u Jugoslaviji 1942. | **1.** [<img src="references/ww2-yu/nemacke-uniforme/images/korisnik/waffen-ss/totenkopf/podoficir-istocni-front-do-1943.jpg" alt="Totenkopf: podoficir u maskirnoj navlaci" width="92" height="125">](references/ww2-yu/nemacke-uniforme/images/korisnik/waffen-ss/totenkopf/podoficir-istocni-front-do-1943.jpg) **2.** [<img src="references/ww2-yu/nemacke-uniforme/images/commons/heer/maskirna-odeca/snajperista-1943.jpg" alt="Maskirna navlaka preko uniforme" width="80" height="125">](references/ww2-yu/nemacke-uniforme/images/commons/heer/maskirna-odeca/snajperista-1943.jpg) **3.** [<img src="references/ww2-yu/nemacke-uniforme/images/bandenkampf/waffen-ss/prinz-eugen/bk0135.jpg" alt="SS-Freiwilligen-Division „Prinz Eugen”: Maskirna navlaka preko jednobojne uniforme" width="96" height="71">](references/ww2-yu/nemacke-uniforme/images/bandenkampf/waffen-ss/prinz-eugen/bk0135.jpg) |
 
 <details><summary>Maskirna navlaka preko jednobojne uniforme: podaci, razlike i izvori po slikama</summary>
 
@@ -251,31 +228,25 @@ Koristan za oficira, ne za osnovnu pešadijsku uniformu; boju opasača i detalje
 
 **1.** **Maskirna navlaka i navlaka šlema.** Bluza i jednobojne pantalone ispod maskirnog gornjeg sloja, MP40 i odgovarajuće torbice, dvogled i remenje. Posebne oznake na kragni.
 
-**2.** Projektni art — **Maskirni gornji sloj, jednobojne pantalone.** Gornji deo ima šaru, pantalone ostaju jednobojne. Koristan za razdvajanje slojeva, oružja i remenja.
+**2.** Maskirna navlaka sa kapuljačom; vidljiv kroj kapuljače, zakopčavanje i sitni potezi šare.
 
-**3.** Maskirna navlaka sa kapuljačom; vidljiv kroj kapuljače, zakopčavanje i sitni potezi šare.
-
-**4.** **Brdski vojnici u maskirnim bluzama.** Šara u mrljama, maskirne kape sa štitnikom, uže preko ramena, đonovi sa ekserima; ispod bluze jednog se vidi Odal runa na kragni.
+**3.** **Brdski vojnici u maskirnim bluzama.** Šara u mrljama, maskirne kape sa štitnikom, uže preko ramena, đonovi sa ekserima; ispod bluze jednog se vidi Odal runa na kragni.
 
 **Jedinica i čin**
 
 **1.** **SS Panzer-Grenadier Division „Totenkopf”**, podoficir *SS-Scharführer*, prema natpisu.
 
-**2.** Pešadija; Heer ili Waffen-SS i konkretna jedinica nisu pouzdano razlučivi iz ovog crteža.
+**2.** Heer prema arhivskoj klasifikaciji; snajperista; tačan čin i jedinica nisu navedeni.
 
-**3.** Heer prema arhivskoj klasifikaciji; snajperista; tačan čin i jedinica nisu navedeni.
-
-**4.** **7. SS divizija „Prinz Eugen”**; šara i oznake su vizuelna procena.
+**3.** **7. SS divizija „Prinz Eugen”**; šara i oznake su vizuelna procena.
 
 **Period i poreklo**
 
 **1.** Istorijski ili sekundarni uzor. **Istočni front, do 1943.** Ilustracija sa potpisom „VOLSTAD 97”; nije dokaz nošenja u Jugoslaviji. [Evidencija: korisnik 1](references/ww2-yu/nemacke-uniforme/sources.json).
 
-**2.** Projektni art. Tip šare i navlake potvrditi istorijskim izvorom; slika nije dokaz konkretnog maskirnog uzorka. [Original](../assets/images/armies/nemci/vojnici/vojnik-10.png).
+**2.** Zapad, 1943; arhivski snimak Kurtha, Bild 101I-297-1728-06. Ratna crno-bela fotografija potvrđuje kroj i nošenje, ne RGB boje ili primenu određene jedinice u Jugoslaviji; ne poistovećivati navlaku sa SS šarama. [Izvor: Kurth](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-297-1728-06,_Im_Westen,_Scharfsch%C3%BCtze.jpg).
 
-**3.** Zapad, 1943; arhivski snimak Kurtha, Bild 101I-297-1728-06. Ratna crno-bela fotografija potvrđuje kroj i nošenje, ne RGB boje ili primenu određene jedinice u Jugoslaviji; ne poistovećivati navlaku sa SS šarama. [Izvor: Kurth](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-297-1728-06,_Im_Westen,_Scharfsch%C3%BCtze.jpg).
-
-**4.** Novembar 1942, Jugoslavija. [Bandenkampf 0135](https://bandenkampf.blogspot.com/2016/02/bk0135.html) · NIOD / Beeldbank WO2, 623.
+**3.** Novembar 1942, Jugoslavija. [Bandenkampf 0135](https://bandenkampf.blogspot.com/2016/02/bk0135.html) · NIOD / Beeldbank WO2, 623.
 
 </details>
 
@@ -286,9 +257,7 @@ Koristan za oficira, ne za osnovnu pešadijsku uniformu; boju opasača i detalje
 | **Brdski i zimski spoljni slojevi** | Brdska vetrovka, dvostrana parka sa kapuljačom (kaki i bela strana) i beli zimski komplet: različiti slojevi preko uniforme, ne jedan komplet. | **1.** [<img src="references/ww2-yu/nemacke-uniforme/images/us-war-department-1945-plate-03-vetrovka.jpg" alt="Tabla III: brdska vetrovka" width="44" height="125">](references/ww2-yu/nemacke-uniforme/images/us-war-department-1945-plate-03.jpg) **2.** [<img src="references/ww2-yu/nemacke-uniforme/images/us-war-department-1945-plate-03-parka.jpg" alt="Tabla III: brdska parka" width="60" height="125">](references/ww2-yu/nemacke-uniforme/images/us-war-department-1945-plate-03.jpg) **3.** [<img src="references/ww2-yu/nemacke-uniforme/images/us-war-department-1945-plate-03-zimska.jpg" alt="Tabla III: dvostrana zimska uniforma" width="53" height="125">](references/ww2-yu/nemacke-uniforme/images/us-war-department-1945-plate-03.jpg) **4.** [<img src="references/ww2-yu/nemacke-uniforme/images/bandenkampf/heer/1-brdska-divizija/bk0275.jpg" alt="1. Gebirgs-Division: Brdski i zimski spoljni slojevi" width="88" height="125">](references/ww2-yu/nemacke-uniforme/images/bandenkampf/heer/1-brdska-divizija/bk0275.jpg) |
 | **Zimska odeća sa maskirnim gornjim slojem** | Maskirni gornji sloj, ponekad i maskirne pantalone, preko zimske odeće: kasnoratni grenadir na tabli i Prinz Eugen u snegu 1942. Šara pripada konkretnom komadu. | **1.** [<img src="references/ww2-yu/nemacke-uniforme/images/korisnik/heer/mesovite-jedinice/istocni-front-1944-1945-figura-3.jpg" alt="Kasnoratna tabla: oklopni grenadir, figura 3" width="65" height="125">](references/ww2-yu/nemacke-uniforme/images/korisnik/heer/mesovite-jedinice/istocni-front-1944-1945.jpg) **2.** [<img src="references/ww2-yu/nemacke-uniforme/images/bandenkampf/waffen-ss/prinz-eugen/bk0404.jpg" alt="SS-Freiwilligen-Division „Prinz Eugen”: Zimska odeća sa maskirnim gornjim slojem" width="96" height="69">](references/ww2-yu/nemacke-uniforme/images/bandenkampf/waffen-ss/prinz-eugen/bk0404.jpg) |
 | **Jednobojna zimska jakna sa kapuljačom** | Muzejski prikaz toplog kompleta i dve ratne fotografije iz januara 1944: vojnik u Sovjetskom Savezu i Brandenburg kod Jajca. Krojevi i materijali nisu potvrđeni kao identični; čin i tip izvora navedeni su uz svaku sliku. | **1.** [<img src="references/ww2-yu/nemacke-uniforme/images/commons/heer/zimske/zimski-komplet-muzej-luksemburg.jpg" alt="Zimska jakna sa kapuljačom" width="83" height="125">](references/ww2-yu/nemacke-uniforme/images/commons/heer/zimske/zimski-komplet-muzej-luksemburg.jpg) **2.** [<img src="references/ww2-yu/nemacke-uniforme/images/commons/heer/zimske/vojnik-zimska-odeca-1944.jpg" alt="Zimska jakna sa kapuljačom" width="83" height="125">](references/ww2-yu/nemacke-uniforme/images/commons/heer/zimske/vojnik-zimska-odeca-1944.jpg) **3.** [<img src="references/ww2-yu/nemacke-uniforme/images/bandenkampf/heer/brandenburg/bk0321.jpg" alt="Division „Brandenburg”: Jednobojna zimska jakna sa kapuljačom" width="96" height="69">](references/ww2-yu/nemacke-uniforme/images/bandenkampf/heer/brandenburg/bk0321.jpg) |
-| **Bela zimska navlaka** | Beli gornji sloj ili ceo beli komplet preko uniforme: projektni primeri, Prinz Eugen kod Bosanskog Grahova u martu 1943. i 1. brdska divizija u Prijepolju u decembru 1943. | **1.** [<img src="../assets/images/armies/nemci/vojnici/vojnik-20.png" alt="Projektni art: Bela zimska navlaka samo gore" width="80" height="80">](../assets/images/armies/nemci/vojnici/vojnik-20.png) **2.** [<img src="../assets/images/armies/nemci/vojnici/mitraljesci/mitraljezac-zima-01.png" alt="Projektni art: Beli zimski komplet, mitraljezac" width="75" height="75">](../assets/images/armies/nemci/vojnici/mitraljesci/mitraljezac-zima-01.png) **3.** [<img src="references/ww2-yu/nemacke-uniforme/images/bandenkampf/waffen-ss/prinz-eugen/bk0198.jpg" alt="SS-Freiwilligen-Division „Prinz Eugen”: Bela zimska navlaka" width="96" height="69">](references/ww2-yu/nemacke-uniforme/images/bandenkampf/waffen-ss/prinz-eugen/bk0198.jpg) **4.** [<img src="references/ww2-yu/nemacke-uniforme/images/bandenkampf/heer/1-brdska-divizija/bk0156.jpg" alt="1. Gebirgs-Division: Bela zimska navlaka" width="96" height="64">](references/ww2-yu/nemacke-uniforme/images/bandenkampf/heer/1-brdska-divizija/bk0156.jpg) |
-| **Zimska oprema u hodu — projektni primer** | Svetliji ogrtač ili kaput, pokrivač šlema, ranac i puška preko ramena. Tip kaputa, jedinica i čin nisu potvrđeni. | [<img src="../assets/images/armies/nemci/vojnici/pokret/pokret-zima-01.png" alt="Projektni art: Zimska oprema u hodu" width="39" height="76">](../assets/images/armies/nemci/vojnici/pokret/pokret-zima-01.png) |
-| **Dugi šinjel — projektni primer** | Tamni kaput, kapa sa štitnikom, opasač i čizme daju komandni izgled. Konkretan čin i organizacija nisu utvrđeni. | [<img src="../assets/images/armies/nemci/vojnici/pokret/pokret-zima-06.png" alt="Projektni art: Dugi šinjel sa kapom sa štitnikom" width="40" height="74">](../assets/images/armies/nemci/vojnici/pokret/pokret-zima-06.png) |
+| **Bela zimska navlaka** | Beli gornji sloj ili ceo beli komplet preko uniforme: Prinz Eugen kod Bosanskog Grahova u martu 1943. i 1. brdska divizija u Prijepolju u decembru 1943. | **1.** [<img src="references/ww2-yu/nemacke-uniforme/images/bandenkampf/waffen-ss/prinz-eugen/bk0198.jpg" alt="SS-Freiwilligen-Division „Prinz Eugen”: Bela zimska navlaka" width="96" height="69">](references/ww2-yu/nemacke-uniforme/images/bandenkampf/waffen-ss/prinz-eugen/bk0198.jpg) **2.** [<img src="references/ww2-yu/nemacke-uniforme/images/bandenkampf/heer/1-brdska-divizija/bk0156.jpg" alt="1. Gebirgs-Division: Bela zimska navlaka" width="96" height="64">](references/ww2-yu/nemacke-uniforme/images/bandenkampf/heer/1-brdska-divizija/bk0156.jpg) |
 
 <details><summary>Brdski i zimski spoljni slojevi: podaci, razlike i izvori po slikama</summary>
 
@@ -382,65 +351,21 @@ Koristan za oficira, ne za osnovnu pešadijsku uniformu; boju opasača i detalje
 
 **Bela zimska navlaka — gornji sloj ili ceo komplet.**
 
-**1.** Projektni art — **Bela zimska navlaka samo gore.** Bela navlaka šlema i gornji deo, sivkaste pantalone, čizme i oprema u odvojenim bojama.
+**1.** **Bele navlake do kolena** preko uniforme, kape sa štitnikom i ranci; kolona u snegu iza službenog automobila.
 
-**2.** Projektni art — **Beli zimski komplet, mitraljezac.** Svetla jakna i pantalone, beli pokrivač šlema, puškomitraljez i torbice za opremu; čitljiva jednobojna snežna silueta.
-
-**3.** **Bele navlake do kolena** preko uniforme, kape sa štitnikom i ranci; kolona u snegu iza službenog automobila.
-
-**4.** **Beli zimski komplet**, jakna i pantalone, kapa sa ušnim preklopima, MP 40 na ramenu; artiljerci uz protivoklopni top.
+**2.** **Beli zimski komplet**, jakna i pantalone, kapa sa ušnim preklopima, MP 40 na ramenu; artiljerci uz protivoklopni top.
 
 **Jedinica i čin**
 
-**1.** Pešadijski zimski izgled; organizacija, jedinica, čin i period nisu posebno potvrđeni.
+**1.** **7. SS divizija „Prinz Eugen”**; vojnici.
 
-**2.** Mitraljezac / pešadija; jedinica i tačan čin nisu potvrđeni.
-
-**3.** **7. SS divizija „Prinz Eugen”**; vojnici.
-
-**4.** **1. brdska divizija**, prema natpisu.
+**2.** **1. brdska divizija**, prema natpisu.
 
 **Period i poreklo**
 
-**1.** Projektni art. Primer kombinovanja zimskog sloja sa postojećom odećom; ne nazivati ceo komplet belim. [Original](../assets/images/armies/nemci/vojnici/vojnik-20.png).
+**1.** 3. mart 1943, okolina Bosanskog Grahova, operacija „Weiß”. [Bandenkampf 0198](https://bandenkampf.blogspot.com/2016/11/bk0198.html) · United States Holocaust Memorial Museum, 69859.
 
-**2.** Projektni art. Bela odeća odgovara prikazu snežnog zaklona; ne birati je za nivo bez snega po automatizmu. [Original](../assets/images/armies/nemci/vojnici/mitraljesci/mitraljezac-zima-01.png).
-
-**3.** 3. mart 1943, okolina Bosanskog Grahova, operacija „Weiß”. [Bandenkampf 0198](https://bandenkampf.blogspot.com/2016/11/bk0198.html) · United States Holocaust Memorial Museum, 69859.
-
-**4.** 4. decembar 1943, Prijepolje. Bundesarchiv, Bild 183-J16445. [Bandenkampf 0156](https://bandenkampf.blogspot.com/2016/04/bk0156.html) · Bundesarchiv, Bild 183-J16445.
-
-</details>
-
-<details><summary>Zimska oprema u hodu — projektni primer: podaci, razlike i izvori po slikama</summary>
-
-**Opis prikaza**
-
-Projektni art — **Zimska oprema u hodu.** Svetliji ogrtač ili kaput, pokrivač šlema, ranac i puška preko ramena; koristan raspored slojeva i tereta.
-
-**Jedinica i čin**
-
-Pešadijski prikaz u pokretu; konkretan tip kaputa, jedinica i čin nisu utvrđeni.
-
-**Period i poreklo**
-
-Slojeve i njihovu debljinu uzeti kao likovni primer; ne pripisivati model parki ili krznu bez potvrde. [Original](../assets/images/armies/nemci/vojnici/pokret/pokret-zima-01.png).
-
-</details>
-
-<details><summary>Dugi šinjel — projektni primer: podaci, razlike i izvori po slikama</summary>
-
-**Opis prikaza**
-
-Projektni art — **Dugi šinjel sa kapom sa štitnikom.** Dugi tamni kaput, kapa sa štitnikom, opasač i čizme; projektni primer zimske komandne siluete.
-
-**Jedinica i čin**
-
-Komandni izgled prema kapi; konkretan čin i organizacija nisu potvrđeni, naziv datoteke ih ne određuje.
-
-**Period i poreklo**
-
-Ne prikazivati kao osnovni šinjel svakog pešadinca; kroj, oznake i razlike po činu proveriti zasebno. [Original](../assets/images/armies/nemci/vojnici/pokret/pokret-zima-06.png).
+**2.** 4. decembar 1943, Prijepolje. Bundesarchiv, Bild 183-J16445. [Bandenkampf 0156](https://bandenkampf.blogspot.com/2016/04/bk0156.html) · Bundesarchiv, Bild 183-J16445.
 
 </details>
 
@@ -475,6 +400,7 @@ Uniforme vezane za jednu jedinicu u Jugoslaviji. Ne prenositi ih na druge jedini
 | **Waffen-SS uniforma sa fesom — Handschar** | Fes umesto kape uz maskirnu ili jednobojnu SS bluzu. Sivozeleni fes je poljski, crveni svečani; na rukavu hrvatski grb, na kragni handžar ili SS rune. Samo 13. i 23. SS divizija; fes ne prenositi na drugu nemačku vojsku. | **1.** [<img src="references/ww2-yu/nemacke-uniforme/images/bandenkampf/waffen-ss/handschar/bk0370.jpg" alt="13. SS-Freiwilligen b. h. Gebirgs-Division (Kroatien): Waffen-SS uniforma sa fesom — Handschar" width="96" height="71">](references/ww2-yu/nemacke-uniforme/images/bandenkampf/waffen-ss/handschar/bk0370.jpg) **2.** [<img src="references/ww2-yu/nemacke-uniforme/images/bandenkampf/waffen-ss/handschar/bk0112.jpg" alt="13. SS-Freiwilligen b. h. Gebirgs-Division (Kroatien): Waffen-SS uniforma sa fesom — Handschar" width="96" height="65">](references/ww2-yu/nemacke-uniforme/images/bandenkampf/waffen-ss/handschar/bk0112.jpg) **3.** [<img src="references/ww2-yu/nemacke-uniforme/images/bandenkampf/waffen-ss/handschar/bk0178.jpg" alt="13. SS-Freiwilligen b. h. Gebirgs-Division (Kroatien): Waffen-SS uniforma sa fesom — Handschar" width="96" height="70">](references/ww2-yu/nemacke-uniforme/images/bandenkampf/waffen-ss/handschar/bk0178.jpg) |
 | **Poljska uniforma hrvatskih legionarskih divizija** | Feldgrau uniforma Wehrmachta sa štitom šahovnice i natpisom „Hrvatska” na desnom rukavu; 369, 373. i 392. divizija. Ostalo je kao kod Heer-a. | **1.** [<img src="references/ww2-yu/nemacke-uniforme/images/bandenkampf/heer/369-divizija/bk0055.jpg" alt="369. (kroatische) Infanterie-Division: Poljska uniforma hrvatskih legionarskih divizija" width="92" height="125">](references/ww2-yu/nemacke-uniforme/images/bandenkampf/heer/369-divizija/bk0055.jpg) **2.** [<img src="references/ww2-yu/nemacke-uniforme/images/bandenkampf/heer/369-divizija/bk0265.jpg" alt="369. (kroatische) Infanterie-Division: Poljska uniforma hrvatskih legionarskih divizija" width="90" height="125">](references/ww2-yu/nemacke-uniforme/images/bandenkampf/heer/369-divizija/bk0265.jpg) **3.** [<img src="references/ww2-yu/nemacke-uniforme/images/bandenkampf/heer/369-divizija/bk0434.jpg" alt="369. (kroatische) Infanterie-Division: Poljska uniforma hrvatskih legionarskih divizija" width="96" height="67">](references/ww2-yu/nemacke-uniforme/images/bandenkampf/heer/369-divizija/bk0434.jpg) |
 | **Tropska uniforma 92. grenadirskog puka** | Svetla tropska bluza sa zakrpljenim džepovima, bočna ili tropska kapa sa štitnikom, oznaka nemačko-arapske legije na desnom rukavu. Puk je ranije bio 287. posebna jedinica. | **1.** [<img src="references/ww2-yu/nemacke-uniforme/images/bandenkampf/heer/92-grenadirski-puk/bk0201.jpg" alt="Grenadier-Regiment 92 (mot.): Tropska uniforma 92. grenadirskog puka" width="90" height="125">](references/ww2-yu/nemacke-uniforme/images/bandenkampf/heer/92-grenadirski-puk/bk0201.jpg) **2.** [<img src="references/ww2-yu/nemacke-uniforme/images/bandenkampf/heer/92-grenadirski-puk/bk0015.jpg" alt="Grenadier-Regiment 92 (mot.): Tropska uniforma 92. grenadirskog puka" width="96" height="66">](references/ww2-yu/nemacke-uniforme/images/bandenkampf/heer/92-grenadirski-puk/bk0015.jpg) |
+| **Uniforma 1. kozačke divizije** | Nemačka poljska bluza sa papahom ili kubankom umesto kape: crnom kod Kubanaca, belom kod Sibiraca. Na desnom rukavu oznaka puka; oficiri na svečanostima nose čerkesku sa kinžalom i šaškom. Od septembra 1943. u Sremu, Slavoniji, Hrvatskoj i Bosni ([istorija jedinice](https://sh.wikipedia.org/wiki/1._koza%C4%8Dka_divizija_(Wehrmacht))). Boja pantalona i štrafte nije potvrđena. | **1.** [<img src="references/ww2-yu/nemacke-uniforme/images/commons/kozaci/ulazak-u-selo-hrvatska-1945.jpg" alt="1. kozačka divizija: konjica ulazi u selo u Hrvatskoj" width="91" height="125">](references/ww2-yu/nemacke-uniforme/images/commons/kozaci/ulazak-u-selo-hrvatska-1945.jpg) **2.** [<img src="references/ww2-yu/nemacke-uniforme/images/bandenkampf/heer/1-kozacka-divizija/bk0051.jpg" alt="1. kozačka divizija: sibirski kozaci u belim papahama" width="96" height="67">](references/ww2-yu/nemacke-uniforme/images/bandenkampf/heer/1-kozacka-divizija/bk0051.jpg) **3.** [<img src="references/ww2-yu/nemacke-uniforme/images/bandenkampf/heer/1-kozacka-divizija/bk0313.jpg" alt="1. kozačka divizija: kubanski kozak sa MG 42" width="88" height="125">](references/ww2-yu/nemacke-uniforme/images/bandenkampf/heer/1-kozacka-divizija/bk0313.jpg) **4.** [<img src="references/ww2-yu/nemacke-uniforme/images/bandenkampf/heer/1-kozacka-divizija/bk0441.jpg" alt="1. kozačka divizija: smotra u Zagrebu" width="96" height="65">](references/ww2-yu/nemacke-uniforme/images/bandenkampf/heer/1-kozacka-divizija/bk0441.jpg) |
 
 <details><summary>Waffen-SS uniforma sa fesom — Handschar: podaci, razlike i izvori po slikama</summary>
 
@@ -554,6 +480,40 @@ Uniforme vezane za jednu jedinicu u Jugoslaviji. Ne prenositi ih na druge jedini
 
 </details>
 
+<details><summary>Uniforma 1. kozačke divizije: podaci, razlike i izvori po slikama</summary>
+
+**Opis prikaza**
+
+**1.** **Konjica ulazi u selo.** Papahe, poljske bluze i kaputi, puške preko ramena; kolona na konjima.
+
+**2.** **Sibirski kozaci na stanici.** Bele papahe, nemačke poljske bluze sa grudnim orlom, oznaka puka na desnom rukavu.
+
+**3.** **Kubanski kozak sa mitraljezom MG 42.** Crna papaha, nemačka poljska bluza i odlikovanja na grudima.
+
+**4.** **Smotra u Zagrebu.** Komandant puka u kubanki i čerkeski sa kinžalom i šaškom; general u sivoj papahi i nemačkom šinjelu.
+
+**Jedinica i čin**
+
+**1.** **1. kozačka divizija**, prema opisu fotografije; vojnici.
+
+**2.** **2. sibirski puk 1. kozačke divizije**, prema natpisu; vojnici.
+
+**3.** **1. kozačka divizija**, prema natpisu; vojnik.
+
+**4.** **1. kozačka divizija**: potpukovnik Paul von Wolff, komandant 4. kubanskog puka, i general-major Helmuth von Pannwitz, prema natpisu. Svečana oficirska odeća nije uzor borca.
+
+**Period i poreklo**
+
+**1.** 2. februar 1945, Hrvatska. Ratna crno-bela fotografija; ne potvrđuje boju. [Commons](https://commons.wikimedia.org/wiki/File:Ulazak_koza%C4%8Dkih_jedinica_u_selo_u_Hrvatskoj.jpg) · [znaci.org 7594](https://znaci.org/fotografija.php?br=7594).
+
+**2.** 1943–1944, Jugoslavija. [Bandenkampf 0051](https://bandenkampf.blogspot.com/2015/09/bk0051.html) · Österreichische Nationalbibliothek, S 324/125.
+
+**3.** 1944, Jugoslavija. [Bandenkampf 0313](https://bandenkampf.blogspot.com/2018/02/bk0313.html) · NIOD / Beeldbank WO2, 21094.
+
+**4.** 18. mart 1944, Zagreb, Trg bana Jelačića. [Bandenkampf 0441](https://bandenkampf.blogspot.com/2019/07/bk0441.html).
+
+</details>
+
 ## Padobranske uniforme
 
 | Uniforma | Opis | Slike — klik otvara original |
@@ -603,6 +563,24 @@ Predmeti iz zbirki, fotografisani u boji: boja je ona sa fotografije predmeta. O
 | **Hrastovo lišće — lovačke divizije** | Tri hrastova lista sa žirom, metalna na kapi i ovalna na desnom rukavu; 114, 117. i 118. lovačka divizija. Nije runolist. [Bandenkampf 0097](https://bandenkampf.blogspot.com/2015/11/bk0097.html) · War Relics Forum / Adrian Stevenson · [Bandenkampf 0094](https://bandenkampf.blogspot.com/2015/11/bk0094.html) · Wehrmacht Awards Forum / cosimo. | [<img src="references/ww2-yu/nemacke-uniforme/images/bandenkampf/oznake/bk0097.jpg" alt="Hrastovo lišće — lovačke divizije" width="96" height="72">](references/ww2-yu/nemacke-uniforme/images/bandenkampf/oznake/bk0097.jpg) [<img src="references/ww2-yu/nemacke-uniforme/images/bandenkampf/oznake/bk0094.jpg" alt="Hrastovo lišće — lovačke divizije" width="96" height="72">](references/ww2-yu/nemacke-uniforme/images/bandenkampf/oznake/bk0094.jpg) |
 | **Zvezda — SS Karstjäger** | Kragna: zvezda sa osam krakova; brdska brigada na krasu Istre i Slovenije. [Bandenkampf 0091](https://bandenkampf.blogspot.com/2015/11/bk0091.html) · Wehrmacht Awards Forum / Bob Hritz. | [<img src="references/ww2-yu/nemacke-uniforme/images/bandenkampf/oznake/bk0091.jpg" alt="Zvezda — SS Karstjäger" width="96" height="72">](references/ww2-yu/nemacke-uniforme/images/bandenkampf/oznake/bk0091.jpg) |
 | **Palma i sunce — nemačko-arapske jedinice** | Desni rukav: palma i izlazeće sunce u vencu; 287. posebna jedinica, od maja 1943. 92. grenadirski puk u Jugoslaviji. [Bandenkampf 0100](https://bandenkampf.blogspot.com/2015/11/bk0100.html) · Wehrmacht Awards Forum / mseagle. | [<img src="references/ww2-yu/nemacke-uniforme/images/bandenkampf/oznake/bk0100.jpg" alt="Palma i sunce — nemačko-arapske jedinice" width="96" height="72">](references/ww2-yu/nemacke-uniforme/images/bandenkampf/oznake/bk0100.jpg) |
+
+## Projektni art
+
+Crteži iz [projektne zbirke](../assets/images/armies/nemci/) su likovni primer, ne dokaz istorijske pripadnosti ili boje. Tabela navodi kojoj jedinici iz Jugoslavije crtež odgovara prema istorijskim uzorima iznad. [Indeks projektne zbirke](../assets/images/armies/index.csv) potvrđuje putanju, pogled i hash.
+
+| Crtež | Folder | Slaganje sa izvorima | Slike — klik otvara original |
+|---|---|---|---|
+| **Feldgrau pešadija Heer-a** | [vojnici](../assets/images/armies/nemci/vojnici/), [biciklisti](../assets/images/armies/nemci/biciklisti/), [lekari](../assets/images/armies/nemci/lekari/) | Opšta poljska uniforma; može da predstavlja bilo koju diviziju Heer-a. Šahovnica legionarskih divizija i hrastovo lišće lovaca na ovoj veličini se ne vide. Istorijski uzor: [Feldgrau poljska uniforma](#poljske-jednobojne-uniforme). | [<img src="../assets/images/armies/nemci/vojnici/vojnik-09.png" alt="Projektni art: poljska uniforma" width="74" height="73">](../assets/images/armies/nemci/vojnici/vojnik-09.png) |
+| **Oficir Heer-a** | [vojnici](../assets/images/armies/nemci/vojnici/) | Kapa sa štitnikom, duža bluza, braon opasač i pištolj. Čin i jedinica nisu određeni; nije uzor običnog pešadinca. | [<img src="../assets/images/armies/nemci/vojnici/oficir-03.png" alt="Projektni art: oficir" width="42" height="75">](../assets/images/armies/nemci/vojnici/oficir-03.png) |
+| **Maskirni gornji sloj** | [vojnici](../assets/images/armies/nemci/vojnici/) | Šarena bluza preko jednobojnih pantalona; tip šare nije određen. Istorijski uzor: [Maskirna navlaka](#maskirne-uniforme-i-navlake). | [<img src="../assets/images/armies/nemci/vojnici/vojnik-10.png" alt="Projektni art: maskirni gornji sloj" width="74" height="73">](../assets/images/armies/nemci/vojnici/vojnik-10.png) |
+| **Zimska odeća** | [vojnici](../assets/images/armies/nemci/vojnici/), [vojnici/pokret](../assets/images/armies/nemci/vojnici/pokret/), [vojnici/mitraljesci](../assets/images/armies/nemci/vojnici/mitraljesci/) | Bela navlaka samo gore, ceo beli komplet, svetli ogrtač u hodu i dugi tamni šinjel sa kapom sa štitnikom. Bela odeća samo za nivo sa snegom. Istorijski uzor: [Zimske uniforme](#zimske-uniforme-i-šinjeli). | **1.** [<img src="../assets/images/armies/nemci/vojnici/vojnik-20.png" alt="Projektni art: bela navlaka gore" width="80" height="80">](../assets/images/armies/nemci/vojnici/vojnik-20.png) **2.** [<img src="../assets/images/armies/nemci/vojnici/mitraljesci/mitraljezac-zima-01.png" alt="Projektni art: beli komplet" width="75" height="75">](../assets/images/armies/nemci/vojnici/mitraljesci/mitraljezac-zima-01.png) **3.** [<img src="../assets/images/armies/nemci/vojnici/pokret/pokret-zima-01.png" alt="Projektni art: zimska oprema u hodu" width="39" height="76">](../assets/images/armies/nemci/vojnici/pokret/pokret-zima-01.png) **4.** [<img src="../assets/images/armies/nemci/vojnici/pokret/pokret-zima-06.png" alt="Projektni art: dugi šinjel" width="40" height="74">](../assets/images/armies/nemci/vojnici/pokret/pokret-zima-06.png) |
+| **7. SS „Prinz Eugen”** | [artiljerija/posada](../assets/images/armies/nemci/artiljerija/posada/): princ-eugen-01–06, maskirna-01–07 | Odgovara fotografijama iz Jugoslavije 1942–1943: maskirna bluza, brdska kapa i runolist na rukavu. Istorijski uzor: [Maskirna navlaka](#maskirne-uniforme-i-navlake), [oznake](#oznake-jedinica). | **1.** [<img src="../assets/images/armies/nemci/artiljerija/posada/princ-eugen-01.png" alt="Projektni art: Prinz Eugen" width="55" height="53">](../assets/images/armies/nemci/artiljerija/posada/princ-eugen-01.png) **2.** [<img src="../assets/images/armies/nemci/artiljerija/posada/maskirna-01.png" alt="Projektni art: maskirna bluza i brdska kapa" width="68" height="57">](../assets/images/armies/nemci/artiljerija/posada/maskirna-01.png) |
+| **13. SS „Handschar”** | [ss/handzar-divizija](../assets/images/armies/nemci/ss/handzar-divizija/) | Sivi poljski fes (vojnik-03, vojnik-04) odgovara izvorima. Crveni fes je svečani, pa crteži sa crvenim fesom u borbi ne odgovaraju. Istorijski uzor: [uniforma sa fesom](#uniforme-pojedinih-jedinica). | **1.** [<img src="../assets/images/armies/nemci/ss/handzar-divizija/vojnik-03.png" alt="Projektni art: Handschar sa sivim fesom" width="50" height="86">](../assets/images/armies/nemci/ss/handzar-divizija/vojnik-03.png) **2.** [<img src="../assets/images/armies/nemci/ss/handzar-divizija/vojnik-04.png" alt="Projektni art: Handschar sa sivim fesom" width="58" height="74">](../assets/images/armies/nemci/ss/handzar-divizija/vojnik-04.png) |
+| **1. kozačka divizija** | [vojnici/kozaci](../assets/images/armies/nemci/vojnici/kozaci/) | Kubanka i nemačka bluza odgovaraju [fotografijama divizije](#uniforme-pojedinih-jedinica). Plave pantalone sa crvenim štraftom crno-bele fotografije ne potvrđuju. | **1.** [<img src="../assets/images/armies/nemci/vojnici/kozaci/kozak-01.png" alt="Projektni art: kozak" width="76" height="73">](../assets/images/armies/nemci/vojnici/kozaci/kozak-01.png) **2.** [<img src="../assets/images/armies/nemci/vojnici/kozaci/oficir-01.png" alt="Projektni art: kozački oficir" width="61" height="72">](../assets/images/armies/nemci/vojnici/kozaci/oficir-01.png) |
+| **Svetlomaslinasta odeća** | [pvo/posada](../assets/images/armies/nemci/pvo/posada/): posada-01–08, artiljerac-01–03 | Liči na tropsku uniformu, kakvu je nosio [92. grenadirski puk](#uniforme-pojedinih-jedinica); pripadnost posada nije potvrđena. | [<img src="../assets/images/armies/nemci/pvo/posada/posada-01.png" alt="Projektni art: svetlomaslinasta odeća" width="52" height="73">](../assets/images/armies/nemci/pvo/posada/posada-01.png) |
+| **Padobranci sa beretkom** | [padobranci](../assets/images/armies/nemci/padobranci/): vojnik-01–08 | Beretke i smeđe čizme ne odgovaraju SS bataljonu 500 u Drvaru, koji je skakao u padobranskim šlemovima. Istorijski uzor: [Padobranske uniforme](#padobranske-uniforme). | [<img src="../assets/images/armies/nemci/padobranci/vojnik-05.png" alt="Projektni art: padobranac sa beretkom" width="57" height="73">](../assets/images/armies/nemci/padobranci/vojnik-05.png) |
+
+**Nisu iz Jugoslavije:** [ss/29-ss-divizija](../assets/images/armies/nemci/ss/29-ss-divizija/) — italijanska maskirna šara, italijanski SS u Italiji; [ss/2-ss-diviziija](../assets/images/armies/nemci/ss/2-ss-diviziija/) — Das Reich, ovde samo u Aprilskom ratu 1941; [ss/general-ss](../assets/images/armies/nemci/ss/general-ss/) — crna SS uniforma, projekat je procenjuje samo za Einsatzgruppe u Srbiji 1941 ([uniforms.js](../core/actor/uniforms.js)); [stab](../assets/images/armies/nemci/stab/) — generalski štraftovi uz partijsku traku; [pvo/crnokosuljasi](../assets/images/armies/nemci/pvo/crnokosuljasi/) — italijanska fašistička milicija; [vojnici/antipartizani](../assets/images/armies/nemci/vojnici/antipartizani/) — mešana odeća, jedinica neodređena.
 
 ## Detalji, izvori i dopunjavanje
 
