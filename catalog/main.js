@@ -101,8 +101,10 @@ async function show({ restart = false } = {}) {
 const stateButtons = (legend, names, more = '', before = {}) => /* html */`
   <fieldset>
     <legend>${legend}</legend>
-    ${names.map(name => `${before[name] ?? ''}<button data-state="${name}">${name}</button>`).join('')}
-    ${more}
+    <div class="catalog-actions">
+      ${names.map(name => `${before[name] ?? ''}<button data-state="${name}">${name}</button>`).join('')}
+      ${more}
+    </div>
   </fieldset>`
 
 /** Makes the story anew; most often wanted after a block has died. */
@@ -168,7 +170,7 @@ function drawPanel() {
     ${story.weapons ? weaponButtons(kind, story, look, weapon) : ''}
     ${'way' in story ? sideButtons() : ''}
     ${block.states || states.length || controls.acts.length
-    ? stateButtons('Stanja', states, actButtons(controls.acts) + (dies ? '' : hit) + resetButton, { dead: hit })
+    ? stateButtons('Stanja i radnje', states, actButtons(controls.acts) + (dies ? '' : hit) + resetButton, { dead: hit })
     : hit + resetButton}
     ${controls.shots.length ? /* html */`
       <fieldset>

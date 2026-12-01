@@ -1,0 +1,222 @@
+{
+  "tool": "Built-in OpenAI image_gen",
+  "prompts": {
+    "side": "Supplementary animation of the EXACT same Italian rifleman in the reference. Preserve clean-shaven adult face, realistic small head/adult proportions, olive grey plain tunic/trousers, plain rounded M33 helmet and chinstrap, brown belt/pouches, olive gaiters and dark brown boots, wooden Carcano rifle. Strict accepted muted earth-tone PIXEL ART, crisp stepped contours, restrained flat clusters, no smooth illustration or photo texture. True transparent alpha, no floor or shadow, grid, text, effects. Exactly FOUR COLUMNS by TWO ROWS, eight isolated full-body cels with generous gaps and consistent native body scale. This is a historical game casualty, non-graphic, no gore or exposed anatomy. Strict SIDE view facing SCREEN RIGHT. Use reference top row as character identity. TOP ROW four STANDING nonfatal HIT reactions from low-ready rifle: 1 shoulder jolts back, 2 torso recoils and knees flex slightly, 3 braces recovering, 4 returns upright low-ready. Feet planted; clear natural shoulder/arm movement, not whole-figure translation. BOTTOM ROW four phases of fatal FALL from STANDING: 1 wound causes pronounced loss of balance while still mostly upright, 2 knees buckle and upper body tips toward ground, 3 lands on hip/forearm with limbs relaxing, 4 fully horizontal inert side/stomach body, relaxed hands and jaw, asymmetrical natural arms and legs, rifle lying alongside. Same small dark crimson wound on upper tunic persists across the four fall frames and final, with a little dark red mark below final body; non-graphic. Keep helmet and clothing identical and retain same scale even when horizontal. Final body must fit fully inside its cell including boots and rifle; no shrinking the body, cropping, excess limbs or sleeping pose. Draw each upright about 300 native pixels tall with enough width per cell for fallen body. For hit keep clean uniform no permanent wound, because it is nonfatal recovery. Landscape sheet.",
+    "front": "Supplementary animation of the EXACT same Italian rifleman in the reference. Preserve clean-shaven adult face, realistic small head/adult proportions, olive grey plain tunic/trousers, plain rounded M33 helmet and chinstrap, brown belt/pouches, olive gaiters and dark brown boots, wooden Carcano rifle. Strict accepted muted earth-tone PIXEL ART, crisp stepped contours, restrained flat clusters, no smooth illustration or photo texture. True transparent alpha, no floor or shadow, grid, text, effects. Exactly FOUR COLUMNS by TWO ROWS, eight isolated full-body cels with generous gaps and consistent native body scale. This is a historical game casualty, non-graphic, no gore or exposed anatomy. Strict FRONTAL view facing VIEWER. Use reference bottom row as character identity, never rotate into pure profile. TOP ROW four STANDING nonfatal HIT reactions from low-ready rifle: 1 shoulder jolts back, 2 torso recoils and knees flex slightly, 3 braces recovering, 4 returns upright low-ready. Feet planted; clear natural shoulder/arm movement, not whole-figure translation. BOTTOM ROW four phases of fatal FALL from STANDING: 1 wound causes pronounced loss of balance while still mostly upright, 2 knees buckle and upper body tips toward ground, 3 lands on hip/forearm with limbs relaxing, 4 fully horizontal inert side/stomach body, relaxed hands and jaw, asymmetrical natural arms and legs, rifle lying alongside. Same small dark crimson wound on upper tunic persists across the four fall frames and final, with a little dark red mark below final body; non-graphic. Keep helmet and clothing identical and retain same scale even when horizontal. Final body must fit fully inside its cell including boots and rifle; no shrinking the body, cropping, excess limbs or sleeping pose. Draw each upright about 300 native pixels tall with enough width per cell for fallen body. For hit keep clean uniform no permanent wound, because it is nonfatal recovery. Landscape sheet.",
+    "motion": "Create TWELVE newly drawn animation cels of EXACTLY the accepted Italian rifleman in attached source. FOUR COLUMNS by THREE ROWS on transparent alpha, generous separation, same character native scale throughout, each standing body about300px tall, all fully inside cells. Same clean-shaven serious small adult head, natural adult anatomy, olive grey plain tunic/trousers, M33 olive helmet/chinstrap, brown belt/cartridge pouches, olive gaiters dark brown boots, wooden Carcano rifle. EXACT accepted crisp restrained pixel art with flat earthy muted color clusters and stepped selective dark outlines. No photorealism, smooth painted textures, chibi, new badges or colors. Top TWO rows: EIGHT successive cels of ONE continuous RUN loop in strict SIDE profile facing RIGHT, rifle held steadily low in both hands, torso leans forward, pronounced knees/heels alternating, extension, airborne phases, contacting right foot then left foot, complementary counterposed legs; natural running with weight, no skating, no simple walking. Row1 cels1-4 first half, row2 cels1-4 second half of same loop completing to row1 cel1. Bottom row: FOUR phases of standing up from one knee in strict FRONT view facing VIEWER: (1) down on right knee with opposite boot planted rifle low diagonal across chest, (2) hips rise and back knee lifts, (3) extends both legs halfway, (4) fully upright low ready; same FACE, head, equipment proportions as front view source. Feet share same baseline across rows, same physical man size even when kneeling/running. No ground, drop shadow, text, grid, smoke, muzzleflash, blood or extra objects. Actual transparent background."
+  },
+  "references": [
+    "../standing/poses.png"
+  ],
+  "context": "Same accepted Italian infantryman, Montenegro July 1941, no new insignia or historical unit claims.",
+  "historicalReferences": "../generation.json",
+  "outputs": {
+    "side": "assets/images/game-ready/vojnici/italijanski-strelac-reactions.webp",
+    "front": "assets/images/game-ready/vojnici/italijanski-strelac-reactions-spreda.webp",
+    "run": "assets/images/game-ready/vojnici/italijanski-strelac-run.webp",
+    "rise": "assets/images/game-ready/vojnici/italijanski-strelac-rise-spreda.webp"
+  },
+  "cell": [
+    440,
+    400
+  ],
+  "anchor": [
+    220,
+    340
+  ],
+  "bounds": [
+    0,
+    -60,
+    440,
+    340
+  ],
+  "gutter": 4,
+  "prepare": "prepare.py",
+  "placements": {
+    "side": [
+      [
+        69,
+        45,
+        224,
+        340
+      ],
+      [
+        75,
+        56,
+        230,
+        340
+      ],
+      [
+        84,
+        46,
+        233,
+        340
+      ],
+      [
+        85,
+        45,
+        234,
+        340
+      ],
+      [
+        62,
+        59,
+        226,
+        340
+      ],
+      [
+        68,
+        114,
+        251,
+        340
+      ],
+      [
+        96,
+        174,
+        344,
+        340
+      ],
+      [
+        74,
+        262,
+        367,
+        340
+      ]
+    ],
+    "front": [
+      [
+        79,
+        44,
+        225,
+        340
+      ],
+      [
+        74,
+        55,
+        228,
+        340
+      ],
+      [
+        78,
+        52,
+        224,
+        340
+      ],
+      [
+        79,
+        45,
+        219,
+        340
+      ],
+      [
+        77,
+        64,
+        221,
+        340
+      ],
+      [
+        90,
+        115,
+        229,
+        340
+      ],
+      [
+        101,
+        198,
+        339,
+        340
+      ],
+      [
+        78,
+        262,
+        362,
+        340
+      ]
+    ],
+    "run": [
+      [
+        35,
+        69,
+        265,
+        340
+      ],
+      [
+        52,
+        68,
+        248,
+        340
+      ],
+      [
+        36,
+        72,
+        264,
+        340
+      ],
+      [
+        20,
+        94,
+        280,
+        340
+      ],
+      [
+        35,
+        72,
+        265,
+        340
+      ],
+      [
+        60,
+        75,
+        240,
+        340
+      ],
+      [
+        57,
+        76,
+        243,
+        340
+      ],
+      [
+        41,
+        73,
+        259,
+        340
+      ]
+    ],
+    "rise": [
+      [
+        70,
+        119,
+        205,
+        340
+      ],
+      [
+        68,
+        86,
+        205,
+        340
+      ],
+      [
+        69,
+        63,
+        205,
+        340
+      ],
+      [
+        70,
+        45,
+        204,
+        340
+      ]
+    ]
+  },
+  "sha256": {
+    "side.png": "ed538bfccc128ac44ef30cc6803ffc2ad94d04ae2c33b47fe6bbd75f0d52f2b5",
+    "front.png": "5e7ffa4009dce70022dc9fd7faa7b6a64b5c95bc08ff40865638abfa0e1beb50",
+    "motion.png": "3b9fa76aa6ff8065f1743320391918a078ef64c128527a26bc42f7e886d1e7f0",
+    "assets/images/game-ready/vojnici/italijanski-strelac-reactions.webp": "afb1071e745f3a3f297611d79e1ba4637f3ad3a8095bf91f39d81bc17fcd881f",
+    "assets/images/game-ready/vojnici/italijanski-strelac-reactions-spreda.webp": "62053a4b8630c2ddcf387da6a1c9615820792708b8dba63065f3baeae81d92e6",
+    "assets/images/game-ready/vojnici/italijanski-strelac-run.webp": "99c60271132d46f7061c8e07a3901fb8273ba8311a0fca55f9fea06f1e5fd7a4",
+    "assets/images/game-ready/vojnici/italijanski-strelac-rise-spreda.webp": "1e105c587c95ec282a55b00f7d6152305cce025463341190a744988056d9a579"
+  }
+}

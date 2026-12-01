@@ -32,9 +32,9 @@ Okvir, logika i izvori su u [KONTEKST](KONTEKST.md#siege-of-kraljevo), a izgled 
 
 Pregled 2D kataloga prema [standardnim stanjima](ARHITEKTURA.md#standardna-stanja-aktera): ovim akterima nedostaju nacrtani klipovi. Crteži idu po [pravilima arta](ART.md), bez improvizovanih oblika.
 
-- [ ] Italijanski strelac iz Ustanka: dodati stojeći `idle` i `attack` uz postojeće klečeće poze, u oba njegova pogleda.
 - [ ] Minobacač iz Ustanka: dodati `damaged` stanje.
 - [ ] Fiat CR.42 i IMAM Ro.57: oštećeno stanje i olupina.
+- [ ] Pregledati sve aktere u katalogu i dodati efekat pucanja svima kojima nedostaje: kratak zaseban bljesak na stvarnom vrhu cevi, usklađen sa trenutkom pucnja, pogledom i smerom. Koristiti postojeće efekte igre i zajednički kod za igru i katalog, bez ponavljanja po akterima; razlike zadavati podacima. Bljesak nije deo crteža aktera.
 
 <a id="ar-03"></a>
 ### AR-03 · Jedan model za Savu i četnika

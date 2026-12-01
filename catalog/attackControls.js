@@ -16,7 +16,8 @@ export function attackControls(block) {
   const animation = animations.includes('attack')
   const specific = !barrel && manual.length > 1
   return {
-    states: states.filter(name => !specific || name !== 'attack'),
+    states: states.filter(name => (!specific || name !== 'attack')
+      && !(name === 'move' && acts.includes('walk') && acts.includes('run'))),
     animations: animations.filter(name => name !== 'attack' || (!specific && !state)),
     acts: acts.filter(name => name !== 'attack' || (!specific && !state && !animation)),
     shots: shots.filter(name => !(barrel && aimed.includes(name)) && !(manual.length === 1 && state && name === manual[0])),

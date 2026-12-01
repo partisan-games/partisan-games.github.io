@@ -2,6 +2,7 @@ import { gameTitles } from '/games.js'
 import { partisanMixed, italianField } from '/core/actor/uniforms.js'
 import { separateModels } from './catalogEntries.js'
 import { playerControls } from '../playerControls.js'
+import ArtPreview2D from '../ArtPreview2D.js'
 import CannonKeys from '/core/gameplay/controllers/CannonKeys.js'
 import { leftPlayerKeys } from '/core/io/keys.js'
 import FieldGun, * as fieldGunModule from '/core/gameplay/bodies/artillery/FieldGun.js'
@@ -37,10 +38,15 @@ const put = (stage, body, view) => {
 
 const skirmisher = (stage, way, italian = false, view = 'side') => {
   const { skirmisher: original } = sideSoldierModule.sideSoldiers
-  // The completed partisan can preview either posture; the level retains its kneeling-at-rest kind.
-  const kind = italian ? original : { ...original, kneel: { ...original.kneel, rests: false } }
+  if (italian) {
+    const preview = new ArtPreview2D(italianRiflemanViews[view], { x: stage.width / 2, y: stage.groundY,
+      pxPerMeter: stage.projection.pxPerMeter, height: original.size.height, way })
+    stage.add(preview)
+    return preview
+  }
+  const kind = { ...original, kneel: { ...original.kneel, rests: false } }
   const body = new SideSoldier({ kind, ...placed(stage, way) })
-  return put(stage, body, new SideSoldierSprite(body, { art: italian ? italianRiflemanViews[view] : partisanMovement, ...views(stage) }))
+  return put(stage, body, new SideSoldierSprite(body, { art: partisanMovement, ...views(stage) }))
 }
 
 const bearer = (stage, way, italian) => {

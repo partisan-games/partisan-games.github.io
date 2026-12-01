@@ -151,13 +151,15 @@ test('the partisan rises before walking, kneels before firing, and uses the stan
   assert.deepEqual(ctx.draws[1].slice(1, 5), [796, 700, 256, 224])
 })
 
-test('the Italian rises, walks eight distance-paced steps and returns to his original kneeling and fallen art', () => {
+test('the Italian rises, walks, reacts upright and uses his drawn standing fall', () => {
   for (const way of [1, -1]) {
     const body = new SideSoldier({ kind: sideSoldiers.skirmisher, x: 5, yaw: way === 1 ? 0 : Math.PI })
     const view = new SideSoldierView(body, { art: italianRiflemanViews.side, ...viewOptions() })
     const [combat, walking] = view.sheets
     loadAtlas(combat, 1792, 1632)
     loadAtlas(walking, 3584, 816)
+    const reactions = view.sheetOf('hit')
+    loadAtlas(reactions, 1792, 816)
     const tick = dt => {
       body.update(dt)
       view.update(dt)
@@ -187,7 +189,7 @@ test('the Italian rises, walks eight distance-paced steps and returns to his ori
     body.takeHit(10)
     tick(.04)
     view.render(ctx)
-    assert.equal(ctx.draws.at(-1)[0], walking.image, 'a hit while walking does not swap in a kneeling body')
+    assert.equal(ctx.draws.at(-1)[0] === reactions.image, true, 'a hit while walking uses the standing reaction')
     body.setState('attack')
     assert.equal(body.state, 'kneel')
     tick(.61)
@@ -199,11 +201,11 @@ test('the Italian rises, walks eight distance-paced steps and returns to his ori
     body.takeHit(100)
     tick(.1)
     view.render(ctx)
-    assert.equal(ctx.draws.at(-1)[0], walking.image, 'the standing casualty first lowers to the existing fall')
+    assert.equal(ctx.draws.at(-1)[0] === reactions.image, true, 'the standing casualty uses the new fall immediately')
     tick(2)
     view.render(ctx)
-    assert.equal(ctx.draws.at(-1)[0], combat.image)
-    assert.deepEqual(ctx.draws.at(-1).slice(1, 5), [1348, 1228, 440, 400])
+    assert.equal(ctx.draws.at(-1)[0] === reactions.image, true)
+    assert.deepEqual(ctx.draws.at(-1).slice(1, 5), [1348, 412, 440, 400])
     const fallen = ctx.draws.at(-1)
     tick(1)
     view.render(ctx)

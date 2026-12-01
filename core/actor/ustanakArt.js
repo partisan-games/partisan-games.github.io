@@ -3,6 +3,39 @@ import { italianMovement } from './actionArt.js'
 
 const four = ms => [ms, ms, ms, ms]
 
+/** Standing supplements retain the combat atlas's scale and ground contact. */
+const standing = (view, src, muzzle) => ({
+  view, src, width: 440, height: 400, gutter: 4,
+  anchor: { x: 220, y: 340 }, bounds: [0, -60, 440, 340],
+  clips: {
+    idle: { row: 0, ms: four(700), loop: true },
+    attack: { row: 1, ms: [90, 70, 120, 120], muzzle },
+  },
+})
+const italianStanding = standing('side', 'game-ready/vojnici/italijanski-strelac-standing.webp', { x: 270, y: 100, flash: .4 })
+const italianStandingFront = standing('front', 'game-ready/vojnici/italijanski-strelac-standing-spreda.webp', { x: 125, y: 112, flash: .12 })
+
+const reactions = (view, src) => ({
+  view, src, width: 440, height: 400, gutter: 4,
+  anchor: { x: 220, y: 340 }, bounds: [0, -60, 440, 340],
+  clips: {
+    hit: { row: 0, ms: [70, 80, 90, 80] },
+    dead: { row: 1, ms: [100, 180, 220, 350] },
+  },
+})
+const italianReactions = reactions('side', 'game-ready/vojnici/italijanski-strelac-reactions.webp')
+const italianReactionsFront = reactions('front', 'game-ready/vojnici/italijanski-strelac-reactions-spreda.webp')
+const italianRun = {
+  view: 'side', src: 'game-ready/vojnici/italijanski-strelac-run.webp',
+  width: 440, height: 400, gutter: 4, anchor: { x: 220, y: 340 }, bounds: [0, -60, 440, 340],
+  clips: { run: { row: 0, ms: Array(8).fill(80), stride: 1.8, loop: true } },
+}
+const italianRiseFront = {
+  view: 'front', src: 'game-ready/vojnici/italijanski-strelac-rise-spreda.webp',
+  width: 440, height: 400, gutter: 4, anchor: { x: 220, y: 340 }, bounds: [0, -60, 440, 340],
+  clips: { standUp: { row: 0, ms: four(150) } },
+}
+
 /** The Italian rifleman shares the skirmisher's 2.2 × 2 m box; the sheet retains detail at 5×, his walk in its own. */
 const italianRifleman = {
   uniform: italianField, firearm: 'carcanoM91',
@@ -14,11 +47,13 @@ const italianRifleman = {
     crouchHit: { row: 2, ms: [70, 80, 90, 80] },
     crouchDead: { row: 3, ms: four(200) },
   },
-  parts: [italianMovement],
+  parts: [italianMovement, italianStanding, italianReactions, italianRun],
 }
 
 export const italianRiflemanFront = {
   ...italianRifleman, view: 'front', src: 'game-ready/vojnici/italijanski-strelac-spreda.webp',
+  parts: [{ ...italianMovement, clips: { walk: italianMovement.clips.walk } }, italianStandingFront,
+    italianReactionsFront, italianRun, italianRiseFront],
   clips: { ...italianRifleman.clips,
     crouchAttack: { ...italianRifleman.clips.crouchAttack, muzzle: { x: 127, y: 184, flash: .12 } } },
 }

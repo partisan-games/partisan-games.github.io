@@ -1,0 +1,98 @@
+{
+  "tool": "Built-in OpenAI image_gen",
+  "source": "poses.png",
+  "prompt": "Use case: identity-preserve. Asset type: supplementary transparent pixel-art game sprite sheet. Reference 1 is the accepted Italian rifleman's rise/walk, and reference 2 his frontal kneeling poses. Draw EXACTLY this same clean-shaven adult Italian rifleman in SIX full-body STANDING poses, THREE COLUMNS by TWO ROWS. First row strict side profile facing SCREEN RIGHT: column1 idle upright rifle held low across waist, column2 standing aimed rifle horizontally right at shoulder, column3 same aimed pose with tiny shoulder/rifle recoil. Second row strict FRONT view: column1 standing idle holding rifle diagonally across chest, column2 standing aiming straight AT VIEWER, short foreshortened barrel muzzle in front of shoulder/chest, column3 same with tiny recoil. Both legs fully extended naturally in every cell; no crouch, kneeling or walking. Maintain identical body/head/boot dimensions in all six, entire figures including rifle fit within equal invisible cells with wide transparent gaps. Preserve precise accepted costume and face: olive-grey plain tunic and trousers, rounded olive M33 helmet, narrow chinstrap, dark brown boots with olive gaiters and thin brown straps, brown waist belt and cartridge pouches, wooden Carcano rifle. No invented badges. Realistic adult proportions, small adult head, serious face, restrained hand-drawn PIXEL ART with visible stepped crisp edges, broad flat muted earth-tone clusters, 2-3 shades per material, selective dark contour, no heavy black seam bands. Match source simple pixel art exactly, not smooth illustration, photorealism, painterly texture, chibi or cartoon. True transparent background, no floor, shadows, labels, grid, muzzleflash, smoke, bullets or extra objects. Uniform lighting. Same stable planted feet and head between aim/recoil; subtle recoil limited to arms and rifle. Both arms anatomically correct supporting weapon. Source figures should be freshly drawn at least 260 pixels tall each. Landscape sheet, exactly six figures.",
+  "references": [
+    "../walk/poses.png",
+    "../front/poses.png"
+  ],
+  "historicalReferences": [
+    {
+      "url": "https://www.awm.gov.au/collection/C1147868",
+      "role": "M33 helmet shape; museum photograph viewed; not proof of a unit in Montenegro."
+    },
+    {
+      "url": "https://www.awm.gov.au/collection/C235828",
+      "role": "Carcano M91 equipment; retains accepted uniform, no new unit insignia."
+    }
+  ],
+  "context": "Italian infantry, Montenegro July 1941; generic appearance, specific unit not asserted.",
+  "prepare": "prepare.py",
+  "cell": [
+    440,
+    400
+  ],
+  "gutter": 4,
+  "anchor": [
+    220,
+    340
+  ],
+  "bounds": [
+    0,
+    -60,
+    440,
+    340
+  ],
+  "outputs": {
+    "side": "assets/images/game-ready/vojnici/italijanski-strelac-standing.webp",
+    "front": "assets/images/game-ready/vojnici/italijanski-strelac-standing-spreda.webp"
+  },
+  "placements": {
+    "side": [
+      [
+        82,
+        45,
+        240,
+        340
+      ],
+      [
+        86,
+        45,
+        271,
+        340
+      ],
+      [
+        83,
+        45,
+        264,
+        340
+      ]
+    ],
+    "front": [
+      [
+        73,
+        45,
+        202,
+        340
+      ],
+      [
+        77,
+        44,
+        174,
+        340
+      ],
+      [
+        76,
+        44,
+        173,
+        340
+      ]
+    ]
+  },
+  "muzzles": {
+    "side": [
+      270,
+      100
+    ],
+    "front": [
+      125,
+      112
+    ]
+  },
+  "sha256": {
+    "assets/images/game-ready/vojnici/italijanski-strelac-standing.webp": "01a48871730bd142a91d74649929b3c847373fef1df65f2bfa737e59a7fe4453",
+    "assets/images/game-ready/vojnici/italijanski-strelac-standing-spreda.webp": "9cee6f4e4e7e3537c558369868be92d0e0c8b7ae38c798702f61e29ba20753eb",
+    "assets/images/game-ready/vojnici/italijanski-strelac-hod.webp": "924c1bb8189af8666cae9d6ea6f326cf9d9af1d98517eaa14a350c2a2834dd0b"
+  },
+  "sourceSha256": "4cad5e361ad24890c42400b3ed19d0a9cc28f38b9104b6ea0e08c59ac022758a"
+}
