@@ -1,11 +1,15 @@
-import { test, before } from 'node:test'
+import { test, before, mock } from 'node:test'
 import assert from 'node:assert/strict'
 import { createPageElements } from './helpers/dom.js'
+
+// happy-dom has no 2D canvas; sparks draw on the shared context, which is taken when canvas2d.js loads.
+const canvasContext = { beginPath() {}, arc() {}, fill() {} }
 
 let Flame, flame
 
 before(async() => {
   createPageElements()
+  mock.method(HTMLCanvasElement.prototype, 'getContext', () => canvasContext)
   ;({ default: Flame, flame } = await import('/core/actor/Flame.js'))
 })
 
@@ -37,6 +41,24 @@ test('a spark lives as long as the flame says, and a flame that reuses its spark
       assert.ok(fire.sparks.every(spark => seen.has(spark)), 'new sparks reuse old ones')
     }
   }
+})
+
+test('a flame given its own life keeps its sparks that long', () => {
+  const smoke = new Flame(0, 0, { life: flame.life * 2 })
+  smoke.update(.1)
+  const first = [...smoke.sparks]
+  for (let time = .1; time < flame.life * 2 - .1; time += .1) smoke.update(.1)
+  assert.ok(first.every(spark => smoke.sparks.includes(spark)), 'sparks outlive the usual life')
+  smoke.update(.2)
+  assert.ok(first.every(spark => !smoke.sparks.includes(spark)), 'and go at their own')
+})
+
+test('a flame given its own size draws its sparks that big', t => {
+  const arc = t.mock.method(canvasContext, 'arc')
+  const smoke = new Flame(0, 0, { size: flame.size / 2 })
+  smoke.spawn(1 / flame.perSecond)
+  smoke.render(true)
+  assert.equal(arc.mock.calls[0].arguments[2], flame.size / 2, 'a new spark is as big as its size')
 })
 
 test('a cleared flame shows no sparks until it burns again', () => {
