@@ -10,8 +10,6 @@ Trajni spisak otvorenih poslova i ideja; završene stavke se uklanjaju, ovaj dok
 | 1 | [IG-34](#ig-34) | Napraviti vernu scenu i igru opsade Kraljeva po dogovorenom scenariju | Vlasnik, Claude, Codex | 🔄 In progress |
 | 2 | [AR-02](#ar-02) | Nacrtati standardna stanja koja nedostaju 2D akterima | Codex | 📋 TODO |
 | 3 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
-| 4 | [IG-39](#ig-39) | Partizanski Spitfire umesto Poteza u Trieste Operation | Codex, Claude | 📋 TODO |
-| 5 | [IG-40](#ig-40) | Pregledati i po potrebi dovršiti započetu standardnu smrt 2D aviona | Claude | 📋 TODO |
 
 
 ## Održavanje plana
@@ -41,25 +39,6 @@ Odloženo. Bot igra nivo stotinama puta kroz logiku igre, bez pregledača, sa dv
 
 - [ ] Napisati bota i taktike za Kraljevo, pa za ostale igre.
 - [ ] Uvesti podešavanje tri nivoa težine za sve igre: jedan modul sa tri nivoa kao množiocima štete, preciznosti i reakcije neprijatelja i zdravlja igrača, srednji je današnja igra, sačuvan u [podešavanjima](../ui/settings.js); svaka igra ga primenjuje na svoja tri-četiri mesta ([pravilo](ARHITEKTURA.md#obrasci-pri-nadogradnji)), a izbor na ekranu traži odobren tekst. Bot meri svaki nivo posebno.
-
-<a id="ig-39"></a>
-### IG-39 · Spitfire u Trieste Operation
-
-Avion u [Trieste Operation](../scenes/to-trieste/Main.js) je privremeno Potez 25 iz Franjo Kluz, koji ne pripada 1945; pravila igre su u [KONTEKST](KONTEKST.md#trieste-operation-za-trst).
-
-- [ ] Claude: Spitfire zamenjuje Potez u bočnom prikazu, sa istim upravljanjem (`PlaneKeys`), i sliku izbora na početnom ekranu; puca iz 20 mm topova (`hits.cannon20`, probijaju oklop), sa neograničenom municijom. [Telo sa pilotom](../assets/images/game-ready/avioni/spitfire-partisan.webp) i [četiri kadra odvojene elise](../assets/images/game-ready/avioni/spitfire-partisan-propeler-sprites.webp) pripremljeni su i prikazani u katalogu. [Metapodaci](../assets/images/sources/partizani/spitfire-side/generation.json): telo 411×113 px sa vidljivom dužinom 403 px za 9,12 m, središte elise na telu `(383, 64)`, atlas 104×136 px, četiri ćelije 26×136 px sa središtem `(13, 68)` i ciklusom 120 ms. Zadržati oslonac i razmeru kroz zajednički prikaz; kataloška stavka trenutno prikazuje samo art, bez borbene logike.
-
-- [ ] Claude: pri povezivanju Spitfirea upotrebiti i [oštećenu sliku](../assets/images/game-ready/avioni/spitfire-partisan-damaged.webp) i [atlas stanja](../assets/images/game-ready/avioni/spitfire-partisan-states.webp) iz [metapodataka](../assets/images/sources/partizani/avioni/spitfire-states/generation.json): tri reda 480×192 px (`idle`, trajno oštećenje, hladna olupina), ispravno telo na `(34, 40)`, linija tla 170. [Zasebna olupina](../assets/images/game-ready/avioni/spitfire-partisan-wreck.webp) koristi sidrište `(240, 170)`. Crteži su u istoj kataloškoj stavci; postojeća zajednička fizika i efekti vode pad, vatru i dim, bez ponavljanja logike po avionu.
-
-<a id="ig-40"></a>
-### IG-40 · Predaja započetog koda za smrt 2D aviona
-
-Claude preuzima postojeće izmene iz zasebnog WIP komita na `main`, radi prenosa na drugu mašinu. Pre završnih provera uskladiti lokalne komite sa novijim udaljenim `main`. Codex je zaustavio kodiranje prema [podeli uloga](../AGENTS.md); ovo je predaja postojećih izmena, bez tvrdnje da je kod završen ili da su završne provere prošle. Odobreni art Fiata CR.42 i IMAM-a Ro.57 ostaje sačuvan. Ne počinjati posao iznova: prvo utvrditi šta je već završeno i dovršiti samo ono što nedostaje.
-
-- [ ] Pregledati [zajedničku fiziku pada i udara](../core/gameplay/bodies/aircraft/wreck.js) i njenu primenu na lovce, bombardere, izviđača i Potez. Ugovor je u [arhitekturi](ARHITEKTURA.md#standardna-stanja-aktera): dodir obrisa s tlom, jedan događaj udara, nizak odskok i kratko klizanje zavisni od brzine, zatim smirivanje; hladni `wreck` miruje bez efekata.
-- [ ] Pregledati [prikaz aviona iz atlasa](../core/actor/aircraft/PictureAircraftSprite.js), zadržavanje olupine posle udara, oslonac na tlu i Potezov prelaz `falling` → `dead`; završni vizuelni pregled ostalih aviona posle uopštavanja nije urađen.
-- [ ] Proveriti pokrivenost svih 2D aviona, posebno starijeg [Airplane](../core/objects/Airplane.js) u Ustanku i pogleda odozgo; dopuniti povezivanje gde je potrebno, uz jednu zajedničku logiku i podatke za razlike.
-- [ ] Pregledati i po potrebi dopuniti [zajedničke provere pada](../tests/unit/aircraftCrash.test.js), [italijanske avione](../tests/unit/italianAircraftArt.test.js), provere pojedinačnih tela i [Franju Kluza](../tests/unit/franjoKluz.test.js). Posebno proveriti izmenu testa položaja aerodroma, koji sada izoluje borbu da bi proveravao živ let; ne predstavljati ga kao proveru preživljavanja. Izvršiti odgovarajuće provere i uskladiti dokumentaciju pre zatvaranja stavke.
 
 ## Ideje za kasnije
 

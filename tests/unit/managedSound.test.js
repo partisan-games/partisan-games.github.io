@@ -7,7 +7,7 @@ import { createPageElements } from './helpers/dom.js'
 import { fixture } from './helpers/audioBackend.js'
 
 let FieldGun, FieldGunSprite, CannonCrew, CannonCrewSprite, SideSoldier, sideSoldiers, SideSoldierSprite, sideProjection, partisanMovement
-let Wind, Airplane, GameObject2D, Ustanak, Tank, TankSprite, vehicleArt, ShellBody, ShellSprite
+let Ustanak, Tank, TankSprite, vehicleArt, ShellBody, ShellSprite
 before(async() => {
   createPageElements()
   ;({ sideProjection } = await import('/core/actor/projection.js'))
@@ -18,9 +18,8 @@ before(async() => {
     import('/core/gameplay/bodies/soldiers/CannonCrew.js'), import('/core/actor/soldiers/CannonCrewSprite.js'),
     import('/core/gameplay/bodies/soldiers/SideSoldier.js'), import('/core/actor/soldiers/SideSoldierSprite.js'),
   ]).then(modules => modules.map(module => module.default))
-  ;[Wind, Airplane, GameObject2D, Ustanak, Tank, TankSprite, vehicleArt, ShellBody, ShellSprite] = await Promise.all([
-    import('/scenes/ustanak/Wind.js'), import('/core/objects/Airplane.js'),
-    import('/core/actor/GameObject2D.js'), import('/scenes/ustanak/Main.js'), import('/core/gameplay/bodies/vehicles/Tank.js'),
+  ;[Ustanak, Tank, TankSprite, vehicleArt, ShellBody, ShellSprite] = await Promise.all([
+    import('/scenes/ustanak/Main.js'), import('/core/gameplay/bodies/vehicles/Tank.js'),
     import('/core/actor/vehicles/TankSprite.js'), import('/core/actor/vehicleArt.js'),
     import('/core/gameplay/bodies/projectiles/Shell.js'), import('/core/actor/projectiles/ShellSprite.js'),
   ]).then(modules => modules.map(module => module.default))
@@ -245,25 +244,6 @@ test('a gun sounds only its real shots, its crew loads once, and the skirmisher 
   rifle.update(.1)
   rifleView.update(.1)
   assert.equal(rifleView.shotSound.playback.voices.size, 1)
-})
-
-test('aircraft outside the image stay logical sources and wrap revisions reset their motion', async t => {
-  const { audio } = await audioFor(t)
-  const plane = new Airplane({ x: -200, y: 100, flammable: false })
-  plane.width = 100; plane.height = 30
-  audio.sync([plane], 'running')
-  plane.update(0)
-  assert.equal(plane.engineSound.desired, true)
-  const revision = plane.audioRevision ?? 0
-  plane.reset()
-  assert.ok(plane.audioRevision > revision)
-  plane.alive = false
-  plane.update(0)
-  assert.equal(plane.engineSound.desired, false)
-  const wind = new Wind()
-  const burning = new GameObject2D(null, { x: 20, y: 20, alive: false })
-  assert.equal(wind.windSound.options.profile, 'ambience')
-  assert.equal(burning.alive, false)
 })
 
 test('a tank sounds only its real shots, from its muzzle', async t => {

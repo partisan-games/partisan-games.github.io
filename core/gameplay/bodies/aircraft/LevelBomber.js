@@ -39,7 +39,7 @@ export default class LevelBomber extends Body {
     super({ size: levelBomber.size, ...toughness('bomber'), ...rest, states, wreckState: true })
     Object.assign(this, { canFire, groundAt, onCrash })
     this.crashed = false
-    this.bombs = Array.from({ length: levelBomber.bombs }, () => new Bomb({ gravity: this.gravity, groundAt, onImpact }))
+    this.bombBay = Array.from({ length: levelBomber.bombs }, () => new Bomb({ gravity: this.gravity, groundAt, onImpact }))
     this.enter()
   }
 
@@ -93,7 +93,7 @@ export default class LevelBomber extends Body {
 
   /** Lets the next bomb go, if it may and has one. */
   drop() {
-    const next = this.bombs.find(round => !round.active)
+    const next = this.bombBay.find(round => !round.active)
     if (!this.loaded || !next || !this.canFire()) return
     next.release({ x: this.x, y: this.y, z: this.z }, this)
     this.loaded--
@@ -105,6 +105,6 @@ export default class LevelBomber extends Body {
   update(dt) {
     if (this.dead) advanceCrash(this, dt, step => super.update(step))
     else super.update(dt)
-    this.bombs.forEach(round => round.update(dt))
+    this.bombBay.forEach(round => round.update(dt))
   }
 }

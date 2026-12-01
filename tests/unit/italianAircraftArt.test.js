@@ -3,12 +3,11 @@ import assert from 'node:assert/strict'
 import { createPageElements } from './helpers/dom.js'
 import { loadAtlas } from './helpers/atlas.js'
 
-let Fighter, fighterKinds, PictureAircraftSprite, aircraftPictures, Airplane, italianAirplanePictures, sideProjection
+let Fighter, fighterKinds, PictureAircraftSprite, aircraftPictures, sideProjection
 before(async() => {
   createPageElements()
   ;({ default: Fighter, fighterKinds } = await import('/core/gameplay/bodies/aircraft/Fighter.js'))
   ;({ default: PictureAircraftSprite, aircraftPictures } = await import('/core/actor/aircraft/PictureAircraftSprite.js'))
-  ;({ default: Airplane, italianAirplanePictures } = await import('/core/objects/Airplane.js'))
   ;({ sideProjection } = await import('/core/actor/projection.js'))
 })
 
@@ -70,20 +69,6 @@ for (const name of ['fiatCr42', 'imamRo57']) test(`${name} damage stays airborne
     assert.deepEqual(ctx.draws.at(-1), final)
   }
 })
-
-for (const [key, file, width, height] of [['fiat', 'fiat-cr42', 544, 240], ['imam', 'imam-ro57', 916, 262]])
-  test(`the Ustanak ${key} fly-by uses its damaged skin while falling and restores the original on reuse`, () => {
-    const plane = new Airplane({ src: italianAirplanePictures[key], x: 300, y: 100, flammable: false })
-    loadAtlas(plane, width, height)
-    const size = [plane.width, plane.height]
-    plane.die()
-    assert.equal(plane.image.src.endsWith('/' + file + '-damaged.webp'), true)
-    loadAtlas(plane, width, height)
-    assert.deepEqual([plane.width, plane.height], size)
-    plane.reset()
-    assert.equal(plane.image.src.endsWith('/' + file + '.webp'), true)
-    assert.equal(plane.alive, true)
-  })
 
 test('Italian fighters hit with their outline, rebound and skid before keeping their resting position', () => {
   for (const name of ['fiatCr42', 'imamRo57']) for (const yaw of [0, Math.PI]) for (const dt of [1 / 30, 1 / 120, .25]) {

@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import Potez, { airspeed, flight, plane, gun, rearGun } from '/core/gameplay/bodies/aircraft/Potez.js'
+import Potez, { airspeed, flight, plane, planeKinds, gun, rearGun } from '/core/gameplay/bodies/aircraft/Potez.js'
 import PlaneKeys from '/core/gameplay/controllers/PlaneKeys.js'
 import RearGunner from '/core/gameplay/controllers/RearGunner.js'
 import Body from '/core/gameplay/bodies/Body.js'
@@ -55,7 +55,7 @@ test('a damaged engine smokes and pulls less: the plane slows to a lower top spe
   input.right = true
   live(10)
   assert.equal(body.airspeed, airspeed.max)
-  body.takeHit(plane.health * .6)
+  body.takeHit(planeKinds.potez25.health * .6)
   assert.equal(body.burning, true)
   live(10)
   assert.ok(Math.abs(body.airspeed - airspeed.max * plane.damaged.speed) < 1e-9)
@@ -64,7 +64,7 @@ test('a damaged engine smokes and pulls less: the plane slows to a lower top spe
   live(60)
   assert.ok(body.y + body.size.height / 2 <= plane.ceiling * plane.damaged.ceiling + 1e-9)
   const high = planeAlone({ y: plane.ceiling * plane.damaged.ceiling + 20 })
-  high.body.takeHit(plane.health * .6)
+  high.body.takeHit(planeKinds.potez25.health * .6)
   const { y } = high.body
   high.live(1 / 30)
   assert.ok(high.body.y > y - 1, 'hit above its lower ceiling, it does not drop to it at once')
@@ -203,7 +203,7 @@ test('a live enemy it flies into destroys it and itself; a wreck only damages it
   const { body, live: fly } = planeAlone({ solids: [wreck, live] })
   fly(1 / 30)
   fly(1 / 30)
-  assert.equal(body.health.current, plane.health - plane.wreckDamage)
+  assert.equal(body.health.current, planeKinds.potez25.health - plane.wreckDamage)
   fly(2)
   assert.equal(body.state, 'falling')
   assert.equal(live.state, 'dead')
@@ -258,7 +258,7 @@ test('a game that shows less sky gives the plane a lower ceiling, which a damage
   input.up = true
   live(10)
   assert.ok(Math.abs(body.y + body.size.height / 2 - 15) < 1e-9)
-  body.takeHit(plane.health * .6)
+  body.takeHit(planeKinds.potez25.health * .6)
   assert.equal(body.ceiling, 15 * plane.damaged.ceiling)
 })
 
@@ -268,4 +268,22 @@ test('a game may give the plane unlimited rounds: its gun keeps firing', () => {
   live(60)
   assert.ok(body.shotsFired > plane.ammo)
   assert.equal(body.ammo, Infinity)
+})
+
+test('the Spitfire fires cannon rounds that pierce armour, has no observer to fire back, and its wreck rests on the ground', () => {
+  const tank = new Body({ x: 18, y: 60, size: { length: 6, height: 3, width: 3 }, bulletShare: 0, health: 1000,
+    states: { idle: {}, dead: {} } })
+  const fighter = target(4, 60)
+  const { body, live } = planeAlone({ kind: planeKinds.spitfire, targets: [tank], fighters: [fighter] })
+  body.aimBack(fighter)
+  for (let i = 0; i < 30; i++) {
+    body.shoot()
+    live(1 / 30)
+  }
+  assert.ok(tank.health.current < tank.health.maximum, 'its rounds get through the armour')
+  assert.equal(body.rearBullets.projectiles.length, 0, 'nobody fires back')
+  body.setState('dead')
+  for (let i = 0; i < 30 * 30 && body.state !== 'dead'; i++) body.update(1 / 30)
+  assert.equal(body.state, 'dead')
+  assert.ok(Math.abs(body.y - (body.groundAt(body.x) - planeKinds.spitfire.restDepth)) < 1e-9)
 })

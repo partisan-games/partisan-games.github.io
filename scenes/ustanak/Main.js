@@ -28,12 +28,11 @@ import { inputLayouts } from '/core/io/inputLayouts.js'
 import { isTouchScreen } from '/config.js'
 import Bunker from '/core/objects/Bunker.js'
 import Battlefield, { landscapeFilter } from './Battlefield.js'
-import Airplane, { italianAirplanePictures } from '/core/objects/Airplane.js'
+import Flyby from './Flyby.js'
 import Wind from './Wind.js'
 import WindEffects from './WindEffects.js'
 import Terrain, { crater } from './Terrain.js'
 import customStartScreen from './startScreen.js'
-import airTarget from './airTarget.js'
 import { randomInRange } from '/core/utils.js'
 import { texts } from '/scenes/texts.js'
 
@@ -49,13 +48,14 @@ const text = texts.ustanak
 const field = { width: 1920, height: 400, ground: .75, floor: 34.875, planes: [.4, .2] }
 const phoneField = { ...field, width: 1440 }
 /**
- * The chance each second that a plane waiting past the left edge flies over: rarely, yet they still come, each about
- * once in two and a half minutes, so one of the two a little more than once a minute (owner, 2026-11-27). The second waits there from the start; the first
+ * The chance each second that a plane away from the battle flies over: rarely, yet they still come, each about
+ * once in two and a half minutes, so one of the two a little more than once a minute (owner, 2026-11-27). The second waits from the start; the first
  * comes in once in the first half minute, `firstPass` seconds into the game.
  */
 const airplaneChance = 1 / 150
-const waiting = -10000
 const firstPass = [10, 25]
+/** The two Italian planes and their speeds in metres a second, as they crossed the screen before (240 and 320 px a second). */
+const flybyPlanes = [{ kind: 'fiatCr42', speed: 6 }, { kind: 'imamRo57', speed: 8 }]
 /** Metres above the ground from which a burst is in the air. */
 const airBurst = 3
 /** How many pixels a metre of the battle is drawn: the bodies are in metres, the field and its craters in pixels. */
@@ -112,12 +112,11 @@ export default class UstanakScene extends Scene2D {
     this.audioChildren = [this.wind, this.battlefield]
     this.bunker = new Bunker({ x: this.fieldLeft + this.field.width * .75, smoky: true, z: 1, imageFilter: landscapeFilter })
     this.bunker.onload = () => this.bunker.placeOnGround(groundLevel + 20)
-    const avion = new Airplane({ src: italianAirplanePictures.fiat, y: viewport.height * field.planes[0], scale: .85, speed: -240,
-      x: viewport.width + 240 * randomInRange(...firstPass), probability: airplaneChance })
-    const avion2 = new Airplane({ src: italianAirplanePictures.imam, y: viewport.height * field.planes[1], scale: 0.66, speed: -320,
-      x: waiting, probability: airplaneChance })
-    this.add(avion, avion2)
-    this.airplanes = [avion, avion2]
+    this.flybys = flybyPlanes.map(({ kind, speed }, i) => new Flyby({ kind, speed, chance: airplaneChance,
+      height: this.projection.toWorld({ x: 0, y: viewport.height * field.planes[i] }).y,
+      delay: i === 0 ? randomInRange(...firstPass) : undefined, right: viewport.width / pxPerMeter,
+      clock: this.session.clock, groundAt: x => this.groundAt(x), views: { projection: this.projection, camera: this },
+      show: parts => this.add(...parts), hide: parts => this.remove(...parts) }))
     this.setUpRound()
     this.setRoundScenery()
   }
@@ -147,7 +146,7 @@ export default class UstanakScene extends Scene2D {
       wind: this.wind, bounds: { min: 0, max: viewport.width / pxPerMeter }, onBlast: (x, y) => this.blast(x, y),
       canFire: () => this.canShoot(side) }))
     // a bomb bursts on an airplane it meets in flight (owner, 2026-11-27)
-    const aircraft = this.airplanes.map(plane => airTarget(plane, this.projection))
+    const aircraft = this.flybys.map(flyby => flyby.target)
     this.guns[0].targets.push(this.guns[1], ...aircraft)
     this.guns[1].targets.push(this.guns[0], ...aircraft)
     const crews = [0, 1].map(side => this.crewman(side, this.placeOf(side, places.crew[side])))
@@ -360,6 +359,7 @@ export default class UstanakScene extends Scene2D {
 
   update(dt, t) {
     this.wind.update(dt)
+    for (const flyby of this.flybys) flyby.update(dt)
     this.battlefield.update(dt)
     super.update(dt, t)
     this.watchShots()
@@ -424,6 +424,7 @@ export default class UstanakScene extends Scene2D {
     this.round++
     this.wind.nextRound()
     this.terrain.reset()
+    for (const flyby of this.flybys) flyby.restore()
     this.setUpRound()
     this.battlefield.startRound()
     this.setRoundScenery()

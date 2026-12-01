@@ -22,17 +22,30 @@ export const flight = {
   thrust: 30.21, keep: .9 ** 30, tiltRate: .3, maxTilt: .066, rollOut: .9 ** 30,
 }
 /**
- * The plane: its health, under half of which the damaged engine smokes; how high above the ground it can climb, in
+ * The plane, under half of whose health the damaged engine smokes: how high above the ground it can climb, in
  * metres; rounds of the gun, about 20 seconds of fire; bombs per flight, chosen for play; seconds between two bombs,
  * so a quick tapping cannot drop the whole load on one spot; the health a glancing blow from a falling wreck takes,
  * for play, where a live enemy destroys the plane; and the shares of its fastest airspeed and of its ceiling left to
  * its damaged engine.
  */
 export const plane = {
-  health: durability.lightPlane.health, ceiling: 180.36, ammo: 200, bombs: 4, bombInterval: 1, wreckDamage: 50, damaged: { speed: .75, ceiling: .6 },
+  ceiling: 180.36, ammo: 200, bombs: 4, bombInterval: 1, wreckDamage: 50, damaged: { speed: .75, ceiling: .6 },
 }
-/** The front machine gun: seconds between shots and bullet speed in metres a second, as the guns in Vis. */
-export const gun = { reload: .1, speed: 32.5 }
+/** The front guns' bullet speed in metres a second, as the guns in Vis. */
+export const gun = { speed: 32.5 }
+/**
+ * The planes flown this way, by their box in metres (length, height in flight and wingspan as `width`), health, front
+ * guns (seconds between shots and the `hit` of a round), whether an observer fires back, and how deep the resting body
+ * lies under the ground, negative above it, in metres: Franjo Kluz's Potez 25 with a machine gun and its observer,
+ * whose picture stands on its wheels, and the partisans' Spitfire Mk Vc of 1945, a single seat, with 20 mm cannons
+ * that pierce armour, its box measured on its picture of 403 px for 9.12 m.
+ */
+export const planeKinds = {
+  potez25: { size: { length: 7.14, height: 3.09, width: 8.86 }, health: durability.lightPlane.health,
+    gun: { reload: .1, hit: hits.machineGun }, observer: true, restDepth: -3.09 / 2 },
+  spitfire: { size: { length: 9.12, height: 2.376, width: 11.23 }, health: durability.fighter.health,
+    gun: { reload: .25, hit: hits.cannon20 }, observer: false, restDepth: .1 },
+}
 /**
  * The observer's twin gun fires back at fighters: its reach in metres, the widest angle off straight back and the
  * seconds between shots; how fast it swings back with nothing to aim at, in radians a second; its mount ahead of the
@@ -59,29 +72,29 @@ const states = {
   dead: {
     enter: plane => {
       plane.pitch = 0
-      plane.y = plane.groundAt(plane.x) + plane.size.height / 2
+      plane.y = plane.groundAt(plane.x) - plane.kind.restDepth
       plane.vx = plane.vy = plane.airspeed = plane.across = 0
     },
   },
 }
 
 /**
- * Franjo Kluz's Potez 25, flying right. Its speed is its airspeed, at which the scene's view moves on, plus its speed
+ * A plane flown from the side, flying right: of `kind`, one of `planeKinds`, Franjo Kluz's Potez 25 unless told. Its speed is its airspeed, at which the scene's view moves on, plus its speed
  * across the view, which `bounds` (the view's left and right, in metres, an object the scene moves) keeps it within.
- * It stands on `groundAt(x)` and flies up to its ceiling. Its front gun hits the living ones of `targets`; the observer
- * fires his gun on his own at the one of `fighters` he aims at, while it is within his reach and cone; flying into a living one of `solids` destroys both, into a wreck damages it once. Its bombs burst on
+ * It stands on `groundAt(x)` and flies up to its ceiling. Its front gun hits the living ones of `targets`; an observer,
+ * where it has one, fires his gun on his own at the one of `fighters` he aims at, while it is within his reach and cone; flying into a living one of `solids` destroys both, into a wreck damages it once. Its bombs burst on
  * the ground, where `onBombImpact(point)` deals the damage. `clock` is the game clock, and it fires only while
  * `canFire()`. In level flight its wings hold it up; a game that wants it to sink unless it is flown gives `sink`, in
  * metres a second squared, one that shows less sky gives a lower `ceiling`, in metres above the ground, and one that
  * arms it otherwise gives its gun's `ammo`, Infinity for no limit.
  */
 export default class Potez extends Body {
-  constructor({ clock, groundAt = () => 0, bounds = { min: -Infinity, max: Infinity }, targets = [], fighters = [],
+  constructor({ kind = planeKinds.potez25, clock, groundAt = () => 0, bounds = { min: -Infinity, max: Infinity }, targets = [], fighters = [],
     solids = [], canFire = () => true, onBombImpact = () => {}, onGround = false, sink = 0, ceiling = plane.ceiling,
     ammo = plane.ammo, random = Math.random, view = null, ...rest } = {}) {
-    super({ size: { length: 7.14, height: 3.09, width: 8.86 }, health: plane.health, ...rest, states,
+    super({ size: kind.size, health: kind.health, ...rest, states,
       initial: onGround ? 'idle' : 'move', wreckState: true })
-    Object.assign(this, { groundAt, bounds, targets, fighters, solids, canFire, sink })
+    Object.assign(this, { kind, groundAt, bounds, targets, fighters: kind.observer ? fighters : [], solids, canFire, sink })
     /** How high its engine takes it, in metres above the ground. */
     this.fullCeiling = ceiling
     this.airspeed = onGround ? 0 : airspeed.start
@@ -95,18 +108,17 @@ export default class Potez extends Body {
     /** Whether the shot down plane has hit the ground. */
     this.wrecked = false
     this.crashed = false
-    // This airframe's existing view is centred half a body height above its wheel baseline.
-    this.crashContact = { size: this.size, depth: -this.size.height / 2, reaction: wreckImpact }
+    this.crashContact = { size: this.size, depth: kind.restDepth, reaction: wreckImpact }
     /** Airspeed and sink rate when the wheels last touched the ground; null in the air. */
     this.touchdown = null
     /** Whether a key tilted the nose this step, so it does not level out. */
     this.tilted = false
     /** Wrecks it has flown into, which damage it only once. */
     this.grazed = new Set()
-    const bullet = () => new Bullet({ view, random, damage: { min: hits.machineGun.damage, max: hits.machineGun.damage } })
-    this.bullets = new ProjectilePool(bullet)
-    this.rearBullets = new ProjectilePool(bullet)
-    this.reload = new Cooldown({ seconds: gun.reload, clock })
+    const bullet = hit => () => new Bullet({ view, random, damage: { min: hit.damage, max: hit.damage }, explosive: !hit.bullet })
+    this.bullets = new ProjectilePool(bullet(kind.gun.hit))
+    this.rearBullets = new ProjectilePool(bullet(hits.machineGun))
+    this.reload = new Cooldown({ seconds: kind.gun.reload, clock })
     this.rearReload = new Cooldown({ seconds: rearGun.reload, clock })
     this.bombInterval = new Cooldown({ seconds: plane.bombInterval, clock })
     this.bombBay = Array.from({ length: plane.bombs }, () => new Bomb({ gravity: this.gravity, groundAt, onImpact: onBombImpact }))
@@ -154,7 +166,7 @@ export default class Potez extends Body {
 
   /** Its engine is damaged under half its health: it smokes, and pulls less. */
   get damaged() {
-    return this.alive && this.health.current < plane.health / 2
+    return this.alive && this.health.current < this.kind.health / 2
   }
 
   /** A damaged plane smokes and a shot down one burns. */
@@ -202,17 +214,17 @@ export default class Potez extends Body {
     return true
   }
 
-  /** Aims the observer's gun at `fighter`, or with none lets it swing back. */
+  /** Aims the observer's gun at `fighter`, or with none lets it swing back; a plane with no observer has no gun back. */
   aimBack(fighter) {
-    this.rearTarget = fighter
+    if (this.kind.observer) this.rearTarget = fighter
   }
 
   /**
-   * The shot a story can ask of the observer, as the point behind the plane and below it, inside his cone; aimed, he
-   * fires on his own.
+   * The shot a story can ask of the observer, where it has one, as the point behind the plane and below it, inside his
+   * cone; aimed, he fires on his own.
    */
   get shots() {
-    return { behind: { x: -12, y: -4, automatic: true } }
+    return this.kind.observer ? { behind: { x: -12, y: -4, automatic: true } } : {}
   }
 
   /** Aims the observer's gun at `point`, if he can fire back at it; returns whether he can. */

@@ -13,7 +13,7 @@ import { isLocalCoinHost } from '/ui/DevelopmentCoins.js'
 import { sideProjection } from '/core/actor/projection.js'
 import { screenView } from '/core/actor/worldView.js'
 import Body from '/core/gameplay/bodies/Body.js'
-import Potez, { plane } from '/core/gameplay/bodies/aircraft/Potez.js'
+import Potez from '/core/gameplay/bodies/aircraft/Potez.js'
 import DiveBomber from '/core/gameplay/bodies/aircraft/DiveBomber.js'
 import LevelBomber from '/core/gameplay/bodies/aircraft/LevelBomber.js'
 import Scout from '/core/gameplay/bodies/aircraft/Scout.js'
@@ -512,7 +512,7 @@ export default class FranjoKluzScene extends Scene2D {
     const { bombs, ammo, health } = this.player
     return /* html */`
       <div class="top-left">
-        ${healthBar(health.current / plane.health)}
+        ${healthBar(health.current / health.maximum)}
         <div>
           <img src="${assets.images}${iconImages.ammunition}" alt="Rounds" width="32" height="8"> ${ammo}
           <br>${icons.bomb.repeat(bombs)}

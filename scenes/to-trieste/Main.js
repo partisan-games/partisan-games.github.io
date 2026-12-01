@@ -3,7 +3,7 @@ import { ctx, viewport } from '/core/io/canvas2d.js'
 import Scene2D from '/core/Scene2D.js'
 import { deathScreenDelay } from '/core/constants.js'
 import { healthBar, powerBar } from '/ui/components.js'
-import Controls, { planePlayerControls, playerControls, potezControls, tankLeftControls } from '/ui/Controls.js'
+import Controls, { planePlayerControls, playerControls, spitfireControls, tankLeftControls } from '/ui/Controls.js'
 import { leftPlayerKeys, rightPlayerKeys } from '/core/io/keys.js'
 import { sharedKeys } from '/core/io/sharedKeys.js'
 import { sideProjection } from '/core/actor/projection.js'
@@ -40,10 +40,9 @@ import AirWaves, { stageEnemies } from './waves.js'
 import BattleFeedback from './BattleFeedback.js'
 import { texts } from '/scenes/texts.js'
 import { hits } from '/core/gameplay/durability.js'
-import Potez from '/core/gameplay/bodies/aircraft/Potez.js'
-import PotezSprite, { markings } from '/core/actor/aircraft/PotezSprite.js'
+import Potez, { planeKinds } from '/core/gameplay/bodies/aircraft/Potez.js'
+import PictureAircraftSprite, { aircraftPictures } from '/core/actor/aircraft/PictureAircraftSprite.js'
 import PlaneKeys from '/core/gameplay/controllers/PlaneKeys.js'
-import RearGunner from '/core/gameplay/controllers/RearGunner.js'
 import Interceptor from '/core/gameplay/controllers/Interceptor.js'
 import Input from '/core/io/Input.js'
 import { icons } from '/core/io/icons.js'
@@ -217,17 +216,15 @@ export default class ToTriesteScene extends Scene2D {
   }
 
   /**
-   * The plane flies over the column, within the view that moves on at the column's pace and no higher than its top;
-   * its observer fires back at the enemy planes behind it, and its bombs hit the enemies on the road. For now it is
-   * Franjo Kluz's Potez, until the 1945 Spitfire is drawn.
+   * The partisans' Spitfire flies over the column, within the view that moves on at the column's pace and no higher
+   * than its top; its cannons never run out, and its bombs hit the enemies on the road.
    */
   fly() {
-    this.partisanPlane = new Potez({ x: toMeters(viewport.width * .2), y: spacing.planeHeight, clock: this.session.clock,
-      bounds: this.bounds, ceiling: toMeters(this.groundLine), ammo: Infinity, targets: this.targets, fighters: this.fighters,
-      canFire: () => this.running, onBombImpact: point => this.bombEnemies(point), view: this.screenView })
-    this.partisanPlaneView = new PotezSprite(this.partisanPlane, { src: markings.partisan, ...this.views })
+    this.partisanPlane = new Potez({ kind: planeKinds.spitfire, x: toMeters(viewport.width * .2), y: spacing.planeHeight,
+      clock: this.session.clock, bounds: this.bounds, ceiling: toMeters(this.groundLine), ammo: Infinity,
+      targets: this.targets, canFire: () => this.running, onBombImpact: point => this.bombEnemies(point), view: this.screenView })
+    this.partisanPlaneView = new PictureAircraftSprite(this.partisanPlane, { picture: aircraftPictures.spitfire, ...this.views })
     this.partisanPlaneView.position.z = layers.player
-    this.controllers.push(new RearGunner(this.partisanPlane, { fighters: this.fighters }))
   }
 
   /** The player's keys on the plane, which the controls list then shows. */
@@ -236,7 +233,7 @@ export default class ToTriesteScene extends Scene2D {
     this.session.scope.add(() => input.end())
     if (this.ui.controlsUI) {
       this.ui.controlsUI.end()
-      this.ui.controlsUI = new Controls({ controlKeys: potezControls, canToggle: () => this.ui.canToggleControls() })
+      this.ui.controlsUI = new Controls({ controlKeys: spitfireControls, canToggle: () => this.ui.canToggleControls() })
     }
     return new PlaneKeys(this.partisanPlane, { input, bombKey: inputLayouts.potez.bombKey })
   }
@@ -351,7 +348,7 @@ export default class ToTriesteScene extends Scene2D {
     body.x = toMeters(this.cameraX + viewport.width) + body.size.length / 2 + 1 + ahead
     if (kind !== 'fighter') {
       body.enter()
-      const { pull } = body.bomb ?? body.bombs[0]
+      const { pull } = body.bomb ?? body.bombBay[0]
       return { sort: 'plane', kind, body, view, controllers: [new Bombardier(body, this.tank, { sees: this.sees, aim: dropLead(pull) })] }
     }
     // a fighter flies past the plane at its height and fires at it on the way

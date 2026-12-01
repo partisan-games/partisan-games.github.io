@@ -15,9 +15,9 @@ const burstLift = 64
 const onePicture = (src, width, height, bounds) => ({ src, width, height, anchor: { x: width / 2, y: height / 2 }, bounds,
   facing: -1, clips: { idle: { row: 0, ms: [1000], loop: true } } })
 
-/** Shared flight, damaged-flight and ground-wreck rows of the Italian aircraft atlases. */
-const aircraftStates = (src, width, height, bounds, ground) => ({
-  ...onePicture(src, width, height, bounds), ground,
+/** Shared flight, damaged-flight and ground-wreck rows of the prepared aircraft atlases; `more` gives the rest. */
+const aircraftStates = (src, width, height, bounds, ground, more = {}) => ({
+  ...onePicture(src, width, height, bounds), ground, ...more,
   clips: {
     idle: { row: 0, ms: [1000], loop: true },
     damaged: { row: 1, ms: [1000], loop: true },
@@ -35,6 +35,12 @@ export const aircraftPictures = {
   storch: actorArt.storch,
   fiatCr42: aircraftStates('game-ready/avioni/fiat-cr42-states.webp', 704, 320, [80, 42, 624, 277], 288),
   imamRo57: aircraftStates('game-ready/avioni/imam-ro57-states.webp', 1080, 352, [106, 40, 974, 302], 320),
+  // nose to the right; its propeller turns at the hub (383, 64) of the airframe, drawn at (34, 40) in the frame
+  spitfire: aircraftStates('game-ready/avioni/spitfire-partisan-states.webp', 480, 192, [38, 44, 441, 149], 170, {
+    facing: 1,
+    layers: [{ name: 'propeller', image: 'assets/images/game-ready/avioni/spitfire-partisan-propeler-sprites.webp',
+      frame: [26, 136], frames: 4, seconds: .12, mount: [417, 104], anchor: [13, 68], hideOn: ['wreck'] }],
+  }),
 }
 
 /**
@@ -47,7 +53,7 @@ export default class PictureAircraftSprite extends BodySprite {
   constructor(body, { picture, projection, camera }) {
     super(body, picture.src, { projection, camera, facing: picture.facing, flammable: true })
     this.burst = new Explosion(camera)
-    this.children.push(this.burst, ...(body.bombs ?? []).map(round => new BombSprite(round, { projection, camera })))
+    this.children.push(this.burst, ...(body.bombBay ?? []).map(round => new BombSprite(round, { projection, camera })))
     this.engineSound = new Sound('engine-aircraft.mp3', { loop: true, profile: 'engine', volume: .2, spatial: { getPosition: () => this.position } })
     this.sounds.push(this.engineSound)
     this.crashSeen = body.crashed

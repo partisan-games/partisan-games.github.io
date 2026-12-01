@@ -30,8 +30,6 @@ def prepare(here):
     damaged.paste(skin, target[:2])
     damaged.putalpha(original.getchannel('A'))
     atlas.paste(damaged, (x, y + height))
-    damaged_path = ROOT / data['outputs']['damaged']
-    damaged.save(damaged_path, lossless=True, exact=True, method=6)
     wreck = poses[1]
     scale = min(scale, (width - 16) / wreck.width, (data['ground'] - 16) / wreck.height)
     wreck = wreck.resize((round(wreck.width * scale), round(wreck.height * scale)), Image.Resampling.NEAREST)
@@ -43,9 +41,8 @@ def prepare(here):
         saved = saved.convert('RGBA')
         assert saved.tobytes() == atlas.tobytes()
         assert saved.crop((x, y, x + original.width, y + original.height)).tobytes() == original.tobytes()
-    with Image.open(damaged_path) as saved:
-        assert saved.size == original.size
-        assert saved.getchannel('A').tobytes() == original.getchannel('A').tobytes()
+        damaged_row = saved.crop((x, y + height, x + original.width, y + height + original.height))
+        assert damaged_row.getchannel('A').tobytes() == original.getchannel('A').tobytes()
     assert sha256(reference.read_bytes()).hexdigest() == original_hash
     data['wreckPlacement'] = [wx, wy, wx + wreck.width, wy + wreck.height]
     data['wreckScale'] = scale

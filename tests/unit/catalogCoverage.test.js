@@ -40,7 +40,7 @@ const folders = {
   'scenes/otpisani': ['Main.js', 'streets.js', 'Panorama.js', 'AmbushView.js', 'CrossingTank.js', 'CrossingArmoredCar.js',
     'ThrownGrenade.js', 'ReliefTank.js'],
   'scenes/ustanak': [
-    'Main.js', 'startScreen.js', 'Turns.js', 'CrewRelief.js', 'airTarget.js', 'Battlefield.js', 'GroundLayer.js', 'Terrain.js', 'Wind.js',
+    'Main.js', 'startScreen.js', 'Turns.js', 'CrewRelief.js', 'Flyby.js', 'Battlefield.js', 'GroundLayer.js', 'Terrain.js', 'Wind.js',
     'WindEffects.js',
   ],
   'scenes/tenkici': ['Main.js', 'startScreen.js', 'BattleBackground.js', 'renderLayers.js'],

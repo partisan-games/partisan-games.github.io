@@ -45,9 +45,13 @@ export const orbitControls = {
 export const playerControls = (playerKeys, actions = ['left', 'right', 'up', 'down', 'shoot']) =>
   Object.fromEntries(actions.map(name => [playerKeys[name].label, action[name]]))
 
-/** The Potez: the movement keys fly it, its attack key fires its machine gun and its bomb key drops a bomb. */
-export const potezControls = { ...baseControls, [attackLabels[inputLayouts.potez.attackKey]]: action.machineGun,
-  [inputLayouts.potez.bombKey]: action.bomb }
+/** A plane flown from the side: the movement keys fly it, its attack key fires its `gun` and its bomb key drops a bomb. */
+const sidePlaneControls = gun => ({ ...baseControls, [attackLabels[inputLayouts.potez.attackKey]]: gun,
+  [inputLayouts.potez.bombKey]: action.bomb })
+/** The Potez fires its machine gun. */
+export const potezControls = sidePlaneControls(action.machineGun)
+/** The Spitfire's keys: it fires its cannons, not a machine gun. */
+export const spitfireControls = sidePlaneControls(action.shoot)
 
 /** What the keys of one of two players at one keyboard do in a plane that also bombs. */
 export const planePlayerControls = playerKeys => playerControls(playerKeys, ['left', 'right', 'up', 'down', 'shoot', 'bomb'])
