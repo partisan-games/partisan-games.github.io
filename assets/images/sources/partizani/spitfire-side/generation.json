@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-01",
+  "tool": "Built-in OpenAI image_gen",
+  "scope": "IG-39: partisan Spitfire Mk Vc, side view facing right, pilot present, separate four-phase propeller. Healthy art only, not yet integrated with the game.",
+  "sources": {
+    "airframeSheet": "parts.png",
+    "propellerSheet": "propeller.png",
+    "references": [
+      "../../../armies/britanci/avioni/spitfire-01.png",
+      "../../../armies/partizani/avioni/spitfire-mkvb-realistic.png",
+      "../../../game-ready/avioni/potez-25-propeler-sprites.webp"
+    ]
+  },
+  "prompts": {
+    "airframe": "Create a production 2D pixel-art game asset sheet for the existing Partisan Games project, using the three supplied local references. Reference 1 is the TECHNICAL aircraft side silhouette, proportions, nose direction and drawing detail to preserve; reference 2 supplies ONLY the partisan color palette and blue-rimmed white circular red-star national markings (do NOT copy its top-down viewpoint); reference 3 demonstrates a SEPARATE side-view propeller animation with four phases, not the aircraft identity. Draw a NEW clean side-view partisan Supermarine Spitfire Mk Vc for 1945, strict screen RIGHT-facing profile, level flight. Transparent background. TWO clearly separated horizontal regions: TOP HALF contains EXACTLY ONE large complete airframe spanning about 90% canvas width with its full tail, tiny tailwheel, fin, low wings, low elliptical canopy, visible small pilot in flight helmet under the glass, exhausts, cockpit framing, pointed grey spinner and front intake. Maintain the elegant slender realistic aircraft shape of reference 1, not a generic fighter, not a 3D view. Keep the cockpit/pilot and slender panels legible at a final runtime fuselage length of 403 pixels; no cartoon exaggeration. Original grey/green RAF livery is replaced by the muted dark olive-green and medium desaturated grey camouflage of reference 2, pale grey-blue underside, grey spinner, restrained dark panel lines and hand-placed stepped pixel clusters. One clear blue-rimmed white circle containing a red five-point star on the rear fuselage where the source RAF roundel was. Remove ALL RAF roundels, the large UZ squadron letters, BS459 serial, yellow unit badge, lettering and numbers; no new numbers, words or emblems. NO propeller blades, motion disk or propeller streaks on the airframe: keep only its spinner and the exposed join point for the separate propeller layer. No bombs, shells, muzzle flash, flame, smoke or damage. BOTTOM HALF contains EXACTLY FOUR separate narrow upright propeller sprites in four equally spaced columns, as in reference 3: four successive rotation phases about a horizontal fore-aft shaft, viewed strictly edge-on FROM THE SIDE, all with the SAME central hub height and same full diameter in physical scale. The projected dark charcoal blades have subtle pale grey worn tips and muted metallic hub; vary the visible near-vertical blade arrangement and foreshortening through phases, with thin edge-on sweeps, NOT four identical pictures and NOT a pinwheel rotating flat in the screen plane. Each propeller is isolated and fully framed with ample clear alpha margins. The propeller sprites are separate parts with NO noses or pieces of fuselage attached. Their final physical diameter will be about 112px when the airframe is 403px long. Native crisp realistic pixel art with flat limited color clusters, no photorealism, soft painted gradients, blurred edge, shiny 3D lighting, giant black outlines or vector icon style. No labels, frames, diagram arrows, floor, shadows or background of any kind. The whole top airframe and all four bottom propeller poses must be fully inside the image, with no overlap between regions and no clipping.",
+    "propeller": "Draw ONLY a four-frame separate PROPELLER animation sheet for a Spitfire Mk Vc 2D side-view game aircraft, on genuine transparent alpha, exactly FOUR equal square cells in ONE HORIZONTAL ROW (wide landscape canvas). This Spitfire uses a THREE-BLADED propeller, not the two-bladed one in the supplied generic Potez animation reference. The attached aircraft is only a color/detail/axis reference. The aircraft faces screen RIGHT; the shaft axis is horizontal screen-left/right. View the propeller strictly edge-on from the side, so all projected blades occupy a very NARROW near-vertical strip. It must NOT be a three-arm star or pinwheel lying flat in the image plane. Each cell contains only the propeller blades and a TINY dark metal central shaft collar, no fuselage, cone spinner, detached engine or other parts. The hub is at the EXACT CENTER of each square cell and stays stationary, same physical blade radius throughout. Four phases of ONE rotating three-bladed propeller, each shifted by 30 degrees about its real fore-aft shaft. Frame 1: one blade projects a full radius upward, two foreshortened blades overlap down to about half a radius below the hub; show the two downward blades with a few pixels of lateral offset. Frame 2: two blades project to about 0.866 radii above and below, the third is almost foreshortened into the hub. Frame 3: two overlapped blades reach half a radius upward, one reaches a full radius downward. Frame 4: opposite face of frame 2, two blades project above and below, third almost vanishes at hub. These are blade projections; do not invent extra blades, resize each phase to equal visible height, move the hub vertically, or rotate a flat 2D cutout. Keep equal radius scale and perfect common hub registration. Full physical diameter occupies 75 percent of cell height, width remains under 10 percent of cell width in every phase. Slim charcoal-black blades with muted grey highlights and slightly worn pale yellow-grey tips, very small dark metal shaft collar. Restrained realistic pixel art with solid stepped clusters and crisp alpha, consistent with the supplied side aircraft; NO blur, smoke, glow, broad propeller disc, white background, lines, labels, numbered frames, arrows or shadows. All blade tips fully framed with at least 10 percent transparent margin. Four DISTINCT side projections, no pasted identical sprites."
+  },
+  "historicalContext": {
+    "placeAndPeriod": "Yugoslavia, 1945, per IG-39",
+    "primarySource": "https://www.muzejvazduhoplovstva.mod.gov.rs/eng/245/supermarin-spitfajer-spitfire-mk-vc-trop-245",
+    "supported": "The museum identifies the Mk.Vc and Yugoslav wartime use. The source is not evidence for this specific drawing's individual aircraft or markings.",
+    "visualReconstruction": "Side silhouette and scale follow the project's British reference; muted grey/olive camouflage and blue-rimmed white roundel with red star follow the project partisan top reference, as requested. No squadron letters, serial number or unit badge. Generic game depiction, not a documented individual airframe."
+  },
+  "airframe": {
+    "file": "../../../game-ready/avioni/spitfire-partisan.webp",
+    "image": [
+      411,
+      113
+    ],
+    "gutter": 4,
+    "visibleBounds": [
+      4,
+      4,
+      403,
+      105
+    ],
+    "lengthMetres": 9.12,
+    "visibleLengthPixels": 403,
+    "pixelsPerMetre": 44.188596491228076,
+    "anchor": [
+      205.5,
+      56.5
+    ],
+    "propellerHub": [
+      383,
+      64
+    ],
+    "includes": "Pilot, canopy, spinner, tiny tailwheel, camouflage and fuselage roundel",
+    "excludes": "Propeller blades, muzzle flashes, smoke, damage and wreck art"
+  },
+  "propeller": {
+    "file": "../../../game-ready/avioni/spitfire-partisan-propeler-sprites.webp",
+    "image": [
+      104,
+      136
+    ],
+    "frames": 4,
+    "paddedCell": [
+      26,
+      136
+    ],
+    "cell": [
+      18,
+      128
+    ],
+    "gutter": 4,
+    "hubInPaddedCell": [
+      13,
+      68
+    ],
+    "anchor": [
+      9,
+      64
+    ],
+    "radiusPixels": 56,
+    "frameMs": 30,
+    "loopMs": 120,
+    "geometry": "Four edge-on projections of a three-bladed propeller about the longitudinal shaft; each phase has a different projected span. All four share the same scale and hub registration; do not normalize individual visible heights."
+  },
+  "preparation": {
+    "tool": "ImageMagick 7.1.2",
+    "airframeCommand": "magick parts.png -crop 1774x444+0+0 +repage -channel A -threshold 50% +channel -trim +repage -filter point -resize 403x -bordercolor none -border 4 -define webp:lossless=true -define webp:exact=true spitfire-partisan.webp",
+    "trimmedAirframeSource": [
+      157,
+      40,
+      1459,
+      380
+    ],
+    "propellerSourceSize": [
+      2172,
+      724
+    ],
+    "propellerCrops": [
+      [
+        226,
+        40,
+        90,
+        640
+      ],
+      [
+        769,
+        40,
+        90,
+        640
+      ],
+      [
+        1312,
+        40,
+        90,
+        640
+      ],
+      [
+        1855,
+        40,
+        90,
+        640
+      ]
+    ],
+    "propellerCommandPerFrame": "magick propeller.png -crop 90x640+X+40 +repage -channel A -threshold 50% +channel -filter point -resize 20% -bordercolor none -border 4 FRAME.png",
+    "packing": "Append the four 26x136 padded frames horizontally without additional spacing; export with -define webp:lossless=true -define webp:exact=true. The unused lower propeller sketches in parts.png are not runtime assets."
+  },
+  "catalog": {
+    "address": "2d/avioni/bocno/spitfire-mk-vc-partizanski",
+    "registration": "Existing GameObject2D airframe and Sprite child; no combat body or new animation logic. Child offset relative to airframe center: (+177.5,+7.5).",
+    "verification": "Existing probe opened the story without reported page or resource errors. Inspected two screenshots at 0.25x speed showing different propeller phases, stable hub, pilot and star. Actual gameplay and weapon/death behavior are not claimed."
+  },
+  "sha256": {
+    "parts.png": "7ef2beae65ad8d3bda03bcfbe6ba9a96e5dd54f6d6a2d3f16b6fa5a3a7489931",
+    "propeller.png": "f2156bb4f24462249f3616006dec45df0187838f6e4676c0089e17b470628356",
+    "spitfire-partisan.webp": "a333b258b352641bcd5824ab0d25acc5d27bfb070fc7cd814066baf72f84bbaf",
+    "spitfire-partisan-propeler-sprites.webp": "045d095b8082fd647b1ee5e584a98888eeacd7c3b4ebf88a49cf4d29ad02e82c"
+  }
+}

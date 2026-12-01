@@ -34,7 +34,7 @@ export default [
   ].map(story => ({ ...story, view: story.art.view })) },
   { id: 'vozila', title: 'Tenkovi i vozila', stories: [...tenkici.vehicles, ...franjoKluz.vehicles, ...doTrsta.vehicles, ...characters3d.vehicles, ...advance.vehicles] },
   { id: 'avioni', title: 'Avioni', stories: [...seen('side', franjoKluz.aircraft), ...seen('side', ustanak.aircraft),
-    ...seen('top', vis.aircraft), ...seen('side', drvar.aircraft)] },
+    ...seen('top', vis.aircraft), ...seen('side', drvar.aircraft), ...seen('side', doTrsta.aircraft)] },
   { id: 'brodovi', title: 'Brodovi', stories: [...camac.boats] },
   { id: 'artiljerija', title: 'Artiljerija', stories: [...franjoKluz.artillery, ...ustanak.artillery, ...doTrsta.artillery, ...camac.artillery] },
   { id: 'scenografija', title: 'Scenografija', stories: scenery },

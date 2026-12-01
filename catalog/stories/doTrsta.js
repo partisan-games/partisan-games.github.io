@@ -11,6 +11,8 @@ import TankSprite from '/core/actor/vehicles/TankSprite.js'
 import GunCarrierSprite, { gunCarrierPictures } from '/core/actor/vehicles/GunCarrierSprite.js'
 import { somuaTank } from '/core/actor/tankLooks.js'
 import { modelPerformance } from '/core/gameplay/modelPerformance.js'
+import GameObject2D, * as pictureModule from '/core/actor/GameObject2D.js'
+import Sprite from '/core/actor/Sprite.js'
 
 import { yawOf } from './helpers.js'
 import scales from '../scales.js'
@@ -74,3 +76,17 @@ export const artillery = [
   { id: 'bunker-do-trsta', name: 'Bunker', game, pxPerMeter, way: -1, block: bunkerModule, create: bunker('pillbox') },
   { id: 'kuca-bunker', name: 'Kuća-bunker', game: gameTitles('bunker', 'ustanak', 'to-trieste'), pxPerMeter, way: -1, block: bunkerModule, create: bunker('house') },
 ]
+
+export const aircraft = [{
+  id: 'spitfire-partisan-side', name: 'Spitfire Mk Vc (partizanski)', game: 'Katalog', block: pictureModule,
+  create: stage => {
+    const x = stage.width / 2, y = stage.groundY - 180
+    const airframe = new GameObject2D('game-ready/avioni/spitfire-partisan.webp', { x, y, width: 411, height: 113 })
+    airframe.children.push(new Sprite('game-ready/avioni/spitfire-partisan-propeler-sprites.webp', {
+      x: x + 177.5, y: y + 7.5, width: 26, height: 136,
+      names: ['idle'], frameCount: 4, defaultAnimation: 'idle', animationTime: .12,
+    }))
+    stage.add(airframe)
+    return airframe
+  },
+}]
