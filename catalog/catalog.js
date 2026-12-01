@@ -49,7 +49,8 @@ export function findStory(kinds, address) {
   // the longest beginning of the address that names a story; what follows names its look, then its weapon
   let at = parts.length
   while (at > 0 && !stories.has(parts.slice(0, at).join('/'))) at--
-  const { kind, story } = stories.get(parts.slice(0, at).join('/')) ?? { kind: kinds[0], story: kinds[0].stories[0] }
+  // with none, the first entry of the list, as it shows
+  const { kind, story } = stories.get(parts.slice(0, at).join('/')) ?? placed(kinds)[0]
   const [lookName, weaponName] = at ? parts.slice(at) : []
   const named = (choices, name) => choices?.find(choice => slug(choice.name) === name)
   const look = named(story.looks, lookName) ?? story.looks?.[0]
@@ -81,19 +82,41 @@ function armyGroupOf(kind, story) {
     if (!army) throw new Error(`The soldier ${story.id} has no army: give it a uniform of one or a catalogGroup`)
     return ['Vojnici', army]
   }
-  return [{ 'letelice-3d': 'Letelice', 'artiljerija-3d': 'Artiljerija' }[kind.id] ?? kind.title]
+  return [{ 'letelice-3d': 'Avioni', 'artiljerija-3d': 'Artiljerija' }[kind.id] ?? kind.title]
 }
 
-/** Navigation owns its disclosure state; stage resets never rebuild this tree. */
-export function createCatalog(root, kinds, storage) {
-  const storageKey = 'catalog.groups'
-  let preferences = storage
-  let saved = {}
-  try {
-    preferences ??= window.localStorage
-    saved = JSON.parse(preferences.getItem(storageKey) ?? '{}') ?? {}
-    if (typeof saved !== 'object' || Array.isArray(saved)) saved = {}
-  } catch { /* Storage may be disabled. */ }
+/**
+ * The sections of the catalogue, the same in 2D and 3D, in the order they show, soldiers first and of them the
+ * partisans and the Germans (owner, 2026-11-30); each level of the tree follows it, and a name it lacks comes after.
+ */
+const sectionOrder = ['Vojnici', 'Partizani', 'Nemci', 'Četnici', 'Italijani', 'Bočno', 'Spreda', 'Odozgo',
+  'Tenkovi i vozila', 'Vozovi', 'Avioni', 'Brodovi', 'Artiljerija', 'Scenografija', 'Zgrade', 'Kuće grada',
+  'Ograde i kapije', 'Zakloni', 'Tragovi rata', 'Olupine', 'Pali borci', 'Krv', 'Predmeti', 'Drveće', 'Teren', 'Efekti']
+const rank = title => (index => index < 0 ? sectionOrder.length : index)(sectionOrder.indexOf(title))
+
+/** The stories of the `kinds` with their place in the tree, the dimension first, sorted by `sectionOrder`. */
+function placed(kinds) {
+  const rows = kinds.flatMap(kind => kind.stories.map(story =>
+    ({ kind, story, path: [dimensionOf(story).toUpperCase(), ...groupOf(kind, story)] })))
+  const order = (a, b) => {
+    for (let i = 0; i < Math.max(a.length, b.length); i++) {
+      if (a[i] === b[i]) continue
+      // a story stands in its group before the groups under it
+      if (a[i] === undefined || b[i] === undefined) return a[i] === undefined ? -1 : 1
+      return i === 0 ? a[i].localeCompare(b[i]) : rank(a[i]) - rank(b[i])
+    }
+    return 0
+  }
+  return rows.sort((a, b) => order(a.path, b.path))
+}
+
+/**
+ * Navigation owns its disclosure state; stage resets never rebuild this tree. Every group starts closed and nothing of
+ * it is remembered past the page (owner, 2026-12-01); a search opens what matches and, cleared, leaves the groups as
+ * they were opened by hand.
+ */
+export function createCatalog(root, kinds) {
+  const opened = new Set()
   const search = document.createElement('input')
   search.type = 'search'
   search.placeholder = 'Pretraži aktere'
@@ -104,13 +127,7 @@ export function createCatalog(root, kinds, storage) {
   const tree = document.createElement('div')
   root.append(search, tree, empty)
   const groups = new Map(), entries = []
-  const persist = () => {
-    try {
-      preferences.setItem(storageKey, JSON.stringify(saved))
-    } catch { /* Navigation also works without storage. */ }
-  }
-  for (const kind of kinds) for (const story of kind.stories) {
-    const path = [dimensionOf(story).toUpperCase(), ...groupOf(kind, story)]
+  for (const { kind, story, path } of placed(kinds)) {
     let parent = tree
     const ancestors = []
     path.forEach((title, index) => {
@@ -121,11 +138,10 @@ export function createCatalog(root, kinds, storage) {
         const summary = document.createElement('summary')
         summary.textContent = title
         group.append(summary)
-        group.open = saved[key] === true
         group.addEventListener('toggle', () => {
-          if (search.value.trim() || group.open === (saved[key] === true)) return
-          saved[key] = group.open
-          persist()
+          if (search.value.trim()) return
+          if (group.open) opened.add(key)
+          else opened.delete(key)
         })
         parent.append(group)
         groups.set(key, group)
@@ -141,18 +157,9 @@ export function createCatalog(root, kinds, storage) {
     else parent.append(link)
     entries.push({ link, ancestors, text: normalize([...path, story.name, story.game, ...(story.looks ?? []).map(look => look.name)].join(' ')) })
   }
+  // the dimension, its sections and their groups fold, as soldiers' armies; a deeper group, as a view, is a heading
   for (const [key, group] of groups) {
-    if (!key.endsWith('/Vojnici')) continue
-    // soldiers come first in 2D and in 3D, before vehicles (owner, 2026-11-30)
-    groups.get(key.slice(0, key.indexOf('/'))).firstElementChild.after(group)
-    const partisans = groups.get(key + '/Partizani')
-    const germans = groups.get(key + '/Nemci')
-    if (partisans) group.firstElementChild.after(partisans)
-    if (germans) (partisans ?? group.firstElementChild).after(germans)
-  }
-  // Only the first two group levels fold, regardless of their contents.
-  for (const [key, group] of groups) {
-    if (key.split('/').length <= 2) continue
+    if (key.split('/').length <= 3) continue
     const section = document.createElement('section')
     const heading = document.createElement('h3')
     heading.textContent = group.firstElementChild.textContent
@@ -166,7 +173,7 @@ export function createCatalog(root, kinds, storage) {
     for (const { link, text } of entries) link.hidden = !query.every(word => text.includes(word))
     for (const [key, group] of [...groups].reverse()) {
       group.hidden = ![...group.querySelectorAll('a')].some(link => !link.hidden)
-      if (group.tagName === 'DETAILS') group.open = query.length ? !group.hidden : saved[key] === true
+      if (group.tagName === 'DETAILS') group.open = query.length ? !group.hidden : opened.has(key)
     }
     empty.hidden = entries.some(({ link }) => !link.hidden)
   }

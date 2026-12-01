@@ -19,7 +19,7 @@ test('the rounds of a gun show where they fly, one mesh each, and hide once spen
     tower.update(.6)
     view.update(.6, i)
   }
-  const tracers = view.rounds.mesh.children
+  const tracers = view.rounds.rounds.map(({ mesh }) => mesh)
   assert.equal(view.rounds.mesh.parent, scene, 'the rounds fly in the world, not on the building')
   assert.equal(tracers.length, tower.rounds.projectiles.length)
   const [round] = tower.rounds.projectiles
@@ -31,7 +31,7 @@ test('the rounds of a gun show where they fly, one mesh each, and hide once spen
 
   const plain = new ProjectilesModel(tower)
   plain.update()
-  assert.equal(plain.mesh.children.length, tower.rounds.projectiles.length)
+  assert.equal(plain.rounds.length, tower.rounds.projectiles.length)
   view.end()
   assert.equal(view.rounds.mesh.parent, null)
 })
@@ -47,11 +47,35 @@ test('a tracer\'s trail grows from the muzzle to its full length as the round fl
   guns.firing = false
   const trail = () => {
     view.update()
-    return view.mesh.children[0].getObjectByName('trail').scale.z
+    return view.rounds[0].mesh.getObjectByName('trail').scale.z
   }
   const [round] = guns.rounds.projectiles
   const flown = Math.hypot(round.vx, round.vy, round.vz) * round.stateTime
   assert.ok(flown < trailLength && Math.abs(trail() - flown / trailLength) < 1e-6, 'it reaches back only to the muzzle')
   for (let i = 0; i < 6; i++) guns.update(1 / 30)
   assert.equal(trail(), 1)
+})
+
+test('each round flashes where it leaves the barrel, pointing the way it flies, and the flash goes out', async() => {
+  createPageElements()
+  const { Vector3 } = await import('three')
+  const { default: ProjectilesModel } = await import('/core3d/actor/ProjectilesModel.js')
+  const { default: ProjectilePool } = await import('/core/gameplay/bodies/projectiles/ProjectilePool.js')
+  const { default: Bullet } = await import('/core/gameplay/bodies/projectiles/Bullet.js')
+  const shooter = { x: 0, y: 0, z: 0, shotsFired: 0, rounds: new ProjectilePool(() => new Bullet({ life: 2 })) }
+  const view = new ProjectilesModel(shooter)
+  view.update(1 / 30)
+  assert.equal(view.flashes.length, 0, 'no flash before a shot')
+  const muzzle = new Vector3(1, 2, 3)
+  shooter.rounds.fire(muzzle, 0, 0, 100)
+  view.update(1 / 30)
+  const [flash] = view.flashes
+  assert.ok(flash.mesh.visible && flash.mesh.position.distanceTo(muzzle) < 1e-9, 'it flashes at the muzzle')
+  const [round] = shooter.rounds.projectiles
+  const along = new Vector3(round.vx, round.vy, round.vz).normalize()
+  flash.mesh.updateMatrixWorld()
+  const spark = flash.mesh.localToWorld(new Vector3().fromBufferAttribute(flash.mesh.geometry.attributes.position, 0))
+  assert.ok(spark.sub(muzzle).dot(along) > 0, 'its fire leaves along the way the round flies')
+  view.update(1)
+  assert.equal(flash.mesh.visible, false, 'it goes out')
 })

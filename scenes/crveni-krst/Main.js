@@ -209,7 +209,7 @@ export default class FpsBaseScene extends Scene3D {
       this.victory(text.victory(killed.length, this.enemies.length))
 
     if (this.player.dead)
-      this.defeat(text.defeat)
+      this.lose(text.defeat)
 
   }
 

@@ -1,7 +1,6 @@
 import { partisanTank, germanTank, somuaTank } from '/core/actor/tankLooks.js'
 import { ctx, viewport } from '/core/io/canvas2d.js'
 import Scene2D from '/core/Scene2D.js'
-import { deathScreenDelay } from '/core/constants.js'
 import { healthBar, powerBar } from '/ui/components.js'
 import Controls, { planePlayerControls, playerControls, spitfireControls, tankLeftControls } from '/ui/Controls.js'
 import { leftPlayerKeys, rightPlayerKeys } from '/core/io/keys.js'
@@ -112,8 +111,6 @@ export default class ToTriesteScene extends Scene2D {
     /** Every enemy in play: { sort, kind, body, view, controllers }, and how many vehicles each stage has sent. */
     this.hostiles = []
     this.vehiclesSent = new Map()
-    /** Whether the tank or the plane is lost, and the defeat screen is on its way. */
-    this.lost = false
     /** How many play, one or two at one keyboard, as chosen on the start screen. */
     this.players = 1
     /** The vehicles the players have picked so far, the first player's first. */
@@ -488,11 +485,9 @@ export default class ToTriesteScene extends Scene2D {
    * shot down plane on the ground, has been seen.
    */
   checkOutcome() {
-    if (this.lost) return
-    if (this.tank.dead || (this.flyingAlone && this.partisanPlane.wrecked)) {
-      this.lost = true
-      this.session.gameplay.after(deathScreenDelay, () => this.defeat(text.defeat))
-    } else if (this.cameraX >= this.levelLength) this.victory(text.victory)
+    if (this.losing) return
+    if (this.tank.dead || (this.flyingAlone && this.partisanPlane.wrecked)) this.lose(text.defeat)
+    else if (this.cameraX >= this.levelLength) this.victory(text.victory)
   }
 
   clear() {

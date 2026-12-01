@@ -110,7 +110,7 @@ test('the catalogue bombers switch paint on the same model and propellers', asyn
     assert.equal(glass?.material, originalGlass)
   }
 
-  const { story, look } = findStory(kinds, '3d/letelice/b-24-liberator')
+  const { story, look } = findStory(kinds, '3d/avioni/b-24-liberator')
   assert.equal(look.id, 'original')
   const release = []
   let liberator
@@ -179,7 +179,6 @@ test('the Renault and Hotchkiss use painted armor states and live tracks in the 
       const muzzle = gun.getObjectByName('muzzle')
       assert.equal(gun.parent, turret)
       assert.equal(muzzle.parent, gun)
-      assert.equal(view.flameMuzzle, muzzle)
       assert.ok(body.acts.includes('Spusti cev') && body.acts.includes('Podigni cev'))
       assert.ok(!body.acts.includes('Poravnaj cev'))
       const tip = () => turret.worldToLocal(muzzle.getWorldPosition(new THREE.Vector3()))
@@ -197,12 +196,11 @@ test('the Renault and Hotchkiss use painted armor states and live tracks in the 
       const ray = new THREE.Raycaster(front, inside.sub(front).normalize())
       const [cover] = ray.intersectObject(turret, false)
       assert.ok(cover && turret.worldToLocal(cover.point).z > .48, 'fixed armor covers the opening behind the lowered mantlet')
-      await import('/core3d/Particles.js')
       body.act('attack')
       body.update(.45)
       view.update(0, 0)
-      assert.ok(view.flame.mesh.visible)
-      assert.ok(view.flame.mesh.position.distanceTo(muzzle.getWorldPosition(new THREE.Vector3())) < 1e-5)
+      assert.ok(view.muzzleFlash.mesh.visible, 'the shot flashes')
+      assert.ok(view.muzzleFlash.mesh.position.distanceTo(muzzle.getWorldPosition(new THREE.Vector3())) < 1e-5)
       body.update(.4)
       view.update(0, 0)
       body.act('Podigni cev')

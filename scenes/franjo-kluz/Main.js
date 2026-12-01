@@ -1,7 +1,6 @@
 import { icons, iconImages } from '/core/io/icons.js'
 import { drawSky, viewport } from '/core/io/canvas2d.js'
 import Scene2D from '/core/Scene2D.js'
-import { deathScreenDelay } from '/core/constants.js'
 import { healthBar } from '/ui/components.js'
 import { randomInRange } from '/core/utils.js'
 import { assets } from '/config.js'
@@ -462,10 +461,7 @@ export default class FranjoKluzScene extends Scene2D {
   }
 
   checkOutcome() {
-    if (this.player.wrecked && !this.crashSeen) {
-      this.crashSeen = true
-      this.session.gameplay.after(deathScreenDelay, () => this.defeat(this.crashReason ?? text.fallen))
-    }
+    if (this.player.wrecked) this.lose(this.crashReason ?? text.fallen)
     this.checkLanding()
   }
 

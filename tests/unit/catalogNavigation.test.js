@@ -71,6 +71,17 @@ test('Drvar sprites stay under 2D despite needing a 3D stage, while real models 
   }
 })
 
+test('2D and 3D name their sections alike and show them in one order', () => {
+  const root = document.createElement('nav')
+  createCatalog(root, kinds)
+  const sections = dimension => [...[...root.querySelectorAll('details')]
+    .find(group => group.querySelector(':scope > summary').textContent === dimension)
+    .querySelectorAll(':scope > details > summary')].map(summary => summary.textContent)
+  const twoD = sections('2D'), threeD = sections('3D')
+  assert.deepEqual(twoD, ['Vojnici', 'Tenkovi i vozila', 'Avioni', 'Brodovi', 'Artiljerija', 'Scenografija'])
+  assert.deepEqual(threeD, twoD.filter(name => threeD.includes(name)), 'every 3D section is a 2D one, in the same order')
+})
+
 test('chetniks have their own army group, not the miscellaneous one', () => {
   const soldiers = kinds.find(({ id }) => id === 'vojnici')
   const chetnik = soldiers.stories.find(({ id }) => id === 'cetnik-strelac')
@@ -104,13 +115,20 @@ test('the Chetnik assault soldier has one catalogue entry with both view choices
   assert.deepEqual(groupOf(front.kind, front.story), ['Vojnici', 'Četnici'])
 })
 
+test('the catalogue without an address shows the first entry of its list', () => {
+  const root = document.createElement('nav')
+  createCatalog(root, kinds)
+  const { story } = findStory(kinds, '')
+  assert.equal(root.querySelector('a').textContent, story.name)
+})
+
 test('Partizani and Nemci are the first two army groups in both dimensions', () => {
   const root = document.createElement('nav')
   createCatalog(root, kinds)
   const soldiers = [...root.querySelectorAll('summary')].filter(heading => heading.textContent === 'Vojnici')
   assert.equal(soldiers.length, 2)
   for (const heading of soldiers) {
-    const armies = [...heading.parentElement.querySelectorAll(':scope > section > h3')]
+    const armies = [...heading.parentElement.querySelectorAll(':scope > details > summary')]
     assert.deepEqual(armies.slice(0, 2).map(army => army.textContent), ['Partizani', 'Nemci'])
   }
 })
@@ -124,9 +142,9 @@ test('models that share a factory are separate actors, each with its own address
     assert.deepEqual(resolved.map(({ id }) => id), ids)
     for (const actor of resolved) assert.equal(actor.looks, undefined)
   }
-  const lancaster = findStory(kinds, '3d/letelice/avro-lancaster')
+  const lancaster = findStory(kinds, '3d/avioni/avro-lancaster')
   assert.equal(lancaster.look.id, 'pixel-art')
-  assert.equal(findStory(kinds, '3d/letelice/avro-lancaster/osnovna').look.id, 'original')
+  assert.equal(findStory(kinds, '3d/avioni/avro-lancaster/osnovna').look.id, 'original')
 })
 
 test('the worker chooses his weapon apart from his clothes and opens with a rifle', () => {
@@ -190,14 +208,10 @@ test('Pixel art is the default look of Koča, beside Sutjeska and Maskirna', () 
   assert.equal(findStory(kinds, path).look.id, 'pixel-art')
 })
 
-test('search opens matching paths, restores disclosures and selection opens every ancestor', async() => {
+test('search opens matching paths, cleared closes them again, and selection opens every ancestor', async() => {
   const root = document.createElement('nav')
-  const storage = { value: '{"2D":false,"2D/Brodovi":false}', getItem() {
-    return this.value
-  }, setItem(key, value) {
-    this.value = value
-  } }
-  const catalog = createCatalog(root, kinds, storage)
+  const catalog = createCatalog(root, kinds)
+  assert.ok([...root.querySelectorAll('details')].every(group => !group.open), 'every group starts closed')
   const search = root.querySelector('input')
   search.value = 'mali camac'
   search.dispatchEvent(new Event('input'))
@@ -215,21 +229,16 @@ test('search opens matching paths, restores disclosures and selection opens ever
   catalog.select(kind, story)
   assert.equal(matches[0].getAttribute('aria-current'), 'true')
   assert.equal(matches[0].closest('details').open, true)
-  await new Promise(resolve => {
-    setTimeout(resolve, 10)
-  })
-  const restored = document.createElement('nav')
-  createCatalog(restored, kinds, storage)
-  assert.equal(restored.querySelector('details').open, true)
   assert.equal(matches[0].parentElement.tagName, 'DETAILS')
   for (const link of root.querySelectorAll('a')) {
     let disclosures = 0
     for (let parent = link.parentElement; parent !== root; parent = parent.parentElement)
       if (parent.tagName === 'DETAILS') disclosures++
-    assert.equal(disclosures, 2, link.textContent)
+    assert.ok(disclosures >= 2 && disclosures <= 3, link.textContent)
   }
-  const italian = [...root.querySelectorAll('h3')].find(heading => heading.textContent === 'Italijani')
-  assert.equal(italian.parentElement.tagName, 'SECTION')
+  const italian = [...root.querySelectorAll('summary')].find(heading => heading.textContent === 'Italijani')
+  assert.equal(italian.parentElement.tagName, 'DETAILS', 'an army folds as its section does')
+  assert.ok([...root.querySelectorAll('h3')].some(heading => heading.textContent === 'Bočno'), 'a view is a heading')
   search.value = 'nema-takvog-aktera'
   search.dispatchEvent(new Event('input'))
   assert.equal(root.querySelector('p').hidden, false)

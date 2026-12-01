@@ -6,6 +6,7 @@ import { audioPoint } from '/core/io/audio/audio3d.js'
 import { getSize } from '/core3d/helpers.js'
 import optionalEffect, { failOptionalEffect } from '/core/io/optionalEffect.js'
 import wreckFire from './wreckFire.js'
+import BarrelFlash, { barrelFlashes } from '/core3d/actor/BarrelFlash.js'
 
 /** The clips played once and held at their end; every other clip loops. */
 const once = ['attack', 'crouchAttack', 'attack2', 'special', 'throw', 'jump', 'hit', 'dead']
@@ -27,6 +28,47 @@ export function clipLengths(animations, animDict) {
   return lengths
 }
 
+/** How fast a quaternion `track` turns into each of its keys from the one before, in radians a second; the first is 0. */
+function turnSpeeds({ times, values }) {
+  return Array.from(times, (time, i) => {
+    if (!i) return 0
+    let dot = 0
+    for (let k = 0; k < 4; k++) dot += values[i * 4 + k] * values[(i - 1) * 4 + k]
+    return 2 * Math.acos(Math.min(1, Math.abs(dot))) / (time - times[i - 1])
+  })
+}
+
+/** An upper arm swinging faster than this, in radians a second, is raising the gun, not taking its recoil. */
+const raising = 1
+
+/**
+ * The seconds into each firing clip of `animDict` (`attack`, `attack2`) when its gun recoils, so that the shot leaves
+ * then: once the right arm that raises the gun has come to rest in the aim, the moment the right hand jerks fastest.
+ * A clip without a right hand is left out.
+ */
+export function shotMoments(animations, animDict) {
+  const moments = {}
+  for (const name of ['attack', 'attack2']) {
+    const tracks = animations.find(clip => clip.name === animDict[name])?.tracks ?? []
+    const hand = tracks.find(track => /RightHand\.quaternion$/.test(track.name))
+    if (!hand) continue
+    const arm = tracks.find(track => /RightArm\.quaternion$/.test(track.name))
+    const armSpeeds = arm ? turnSpeeds(arm) : [0]
+    const peak = armSpeeds.indexOf(Math.max(...armSpeeds))
+    // the arm comes to rest in the aim once it slows to a quarter of its swing
+    const aimed = armSpeeds[peak] > raising
+      ? arm.times[armSpeeds.findIndex((speed, i) => i > peak && speed < armSpeeds[peak] / 4)] ?? 0 : 0
+    const handSpeeds = turnSpeeds(hand)
+    let fastest = -1
+    hand.times.forEach((time, i) => {
+      if (time < aimed || handSpeeds[i] <= fastest) return
+      fastest = handSpeeds[i]
+      moments[name] = time
+    })
+  }
+  return moments
+}
+
 /** The hit box of a model as a character's body takes it: its depth is its length. */
 export function modelSize(mesh) {
   const { x, y, z } = mesh.userData.visibleSize ?? getSize(mesh)
@@ -36,13 +78,15 @@ export function modelSize(mesh) {
 /**
  * How a character on foot looks and sounds in 3D: its model, standing on the body's feet and facing its way, playing
  * the clip of what it does, with its weapon in its hands; its steps on its `ground`, gravel or snow, its blows, the
- * thud of a hit or a landing, sparks where a shot ends and the `flame` of its attack. A model whose feet sink below its
- * soles is drawn `raise` metres higher; dead, an `intact` one, as a gun whose crew has fallen, stays as it stands. It
- * only reads the body.
+ * thud of a hit or a landing, sparks where a shot ends, the `flame` of its attack and the flash of each shot at the
+ * muzzle of the gun in its hands or, for a gun's barrel, the `cannonFlash` at its `muzzle` (a point of the model) or
+ * its `muzzleNode` (a part named so). A model
+ * whose feet sink below its soles is drawn `raise` metres higher; dead, an `intact` one, as a gun whose crew has
+ * fallen, stays as it stands. It only reads the body.
  */
 export default class CharacterModel {
   constructor(body, { mesh, animations = mesh.userData.animations ?? [], animDict = {}, twoHandedWeapon,
-    rightHandWeapon, attackSound, attackProfile = 'rifle', flame = null, raise = 0, deathPose = null,
+    rightHandWeapon, attackSound, attackProfile = 'rifle', flame = null, cannonFlash = null, raise = 0, deathPose = null,
     impactAt = () => null, partMotion, ground = 'gravel' }) {
     this.body = body
     this.lastSwing = null
@@ -50,7 +94,16 @@ export default class CharacterModel {
     Object.assign(this, { raise, flameKind: flame, impactAt, deathPose })
     this.bounds = new Box3()
     this.mesh = animations.length ? clone(mesh) : mesh.clone()
-    this.flameMuzzle = flame?.muzzleNode && this.mesh.getObjectByName(flame.muzzleNode)
+    if (cannonFlash) {
+      const node = cannonFlash.muzzleNode && this.mesh.getObjectByName(cannonFlash.muzzleNode)
+      // the barrel runs from the part that holds the muzzle, or, for a point, along the model's front (-z)
+      this.cannonMuzzle = (at, way) => {
+        if (node) way.subVectors(node.getWorldPosition(at), node.parent.getWorldPosition(way))
+        else way.subVectors(this.mesh.localToWorld(at.fromArray(cannonFlash.muzzle)),
+          this.mesh.localToWorld(way.fromArray(cannonFlash.muzzle).setZ(cannonFlash.muzzle[2] + 1)))
+        way.normalize()
+      }
+    }
     this.anim = animations.length
       ? new Animator({ mesh: this.mesh, animations, animDict, twoHandedWeapon, rightHandWeapon }) : null
     this.sounds = []
@@ -64,15 +117,12 @@ export default class CharacterModel {
       this.sounds.push(this.attackSound)
     }
     if (flame) {
-      if (!flame.duration) {
-        this.fireSound = new Sound('fire.mp3', { loop: true, volume: .2, profile: 'fire', spatial: audioPoint(this) })
-        this.sounds.push(this.fireSound)
-      }
+      this.fireSound = new Sound('fire.mp3', { loop: true, volume: .2, profile: 'fire', spatial: audioPoint(this) })
+      this.sounds.push(this.fireSound)
       import('/core3d/Particles.js').then(particles => {
         if (this.ended) return
-        this.flame = flame.particles ? new particles[flame.particles]()
-          : new particles.Flame({ num: 25, size: flame.duration ? .3 : flame.weaponMuzzle ? .65 : 5,
-            minRadius: 0, maxRadius: .5, minVelocity: 2.5, maxVelocity: 5 })
+        this.flame = new particles.Flame({ num: 25, size: flame.weaponMuzzle ? .65 : 5,
+          minRadius: 0, maxRadius: .5, minVelocity: 2.5, maxVelocity: 5 })
         this.flame.mesh.material.opacity = 0
         this.flame.mesh.visible = false
       }).catch(error => failOptionalEffect(this, 'fire effect', error))
@@ -231,6 +281,7 @@ export default class CharacterModel {
     optionalEffect(this, 'footsteps', () => this.step(before))
     optionalEffect(this, 'hit particles', () => this.ricochet?.expand({ velocity: 1.2, maxRounds: 5, gravity: .02 }))
     optionalEffect(this, 'fire effect', () => this.burn(dt, t))
+    optionalEffect(this, 'muzzle flash', () => this.flashMuzzle(dt))
     Object.assign(seen, { shots: body.shotsFired, hits: body.hitsTaken, airborne: body.airborne, alive: body.alive })
   }
 
@@ -249,34 +300,27 @@ export default class CharacterModel {
   }
 
   /**
-   * Its flame, of the `particles` named or a plain one, burns while it attacks with one of the flame's `kinds`, from the
-   * start of the attack or, `fromBlow`, from the moment its blow lands; it pours ahead from its hands, or with
-   * `around`, it burns where it stands.
+   * Its flame burns while it attacks with one of the flame's `kinds`; it pours from its weapon's muzzle,
+   * `weaponMuzzle`, or else ahead from its hands.
    */
   burn(dt, t) {
     const { flame, body } = this
     if (!flame) return
-    const { kinds = ['attack', 'attack2'], fromBlow = false, around = false, duration, muzzle, weaponMuzzle } = this.flameKind
+    const { kinds = ['attack', 'attack2'], weaponMuzzle } = this.flameKind
     const { swing } = body
-    const burning = body.state === 'attack' && body.alive && kinds.includes(swing?.kind) && (!fromBlow || swing.landed)
-      && (!duration || swing.time <= swing.length / 2 + duration)
+    const burning = body.state === 'attack' && body.alive && kinds.includes(swing?.kind)
     if (burning && !this.burning) {
       this.mesh.parent?.add(flame.mesh)
-      flame.reset({ pos: this.mesh.position, unitAngle: muzzle || weaponMuzzle || this.flameMuzzle ? .12 : .5 })
+      flame.reset({ pos: this.mesh.position, unitAngle: weaponMuzzle ? .12 : .5 })
     }
     if (burning) {
       flame.mesh.position.copy(this.mesh.position)
       flame.mesh.rotation.copy(this.mesh.rotation)
       flame.mesh.rotateX(Math.PI)
-      if (this.flameMuzzle) {
-        this.flameMuzzle.getWorldPosition(flame.mesh.position)
-        this.flameMuzzle.getWorldQuaternion(flame.mesh.quaternion)
-      } else if (weaponMuzzle) {
+      if (weaponMuzzle) {
         this.anim.muzzle.getWorldPosition(flame.mesh.position)
         this.anim.twoHandedWeapon.getWorldQuaternion(flame.mesh.quaternion)
-      } else if (muzzle)
-        this.mesh.localToWorld(flame.mesh.position.fromArray(muzzle))
-      else if (!around) {
+      } else {
         flame.mesh.translateY(-1.2)
         flame.mesh.translateZ(1.75)
       }
@@ -285,6 +329,37 @@ export default class CharacterModel {
     flame.mesh.visible = burning
     if (burning) flame.update(dt, t, { max: body.reach, loop: true })
     this.fireSound?.setPlaying(burning)
+  }
+
+  /**
+   * The point `at` of its muzzle and the unit `way` out of it, a cannon's or that of the gun in its hands, whose +z
+   * runs along the barrel; false with no muzzle, as with a flamethrower, whose flame is its fire, or with empty hands.
+   */
+  muzzleAt(at, way) {
+    if (this.cannonMuzzle) {
+      this.cannonMuzzle(at, way)
+      return true
+    }
+    const muzzle = !this.flameKind && this.anim?.muzzle
+    if (!muzzle) return false
+    muzzle.getWorldPosition(at)
+    muzzle.getWorldDirection(way)
+    return true
+  }
+
+  /** Its gun's flash burns on at the muzzle, lit by each shot it fires; it shows none once the body is dead. */
+  flashMuzzle(dt) {
+    const { body } = this
+    const at = this.flashPoint ??= new Vector3(), way = this.flashWay ??= new Vector3()
+    if (!this.muzzleAt(at, way)) {
+      if (this.muzzleFlash) this.muzzleFlash.mesh.visible = false
+      return
+    }
+    const flash = this.muzzleFlash ??= new BarrelFlash(this.cannonMuzzle ? barrelFlashes.cannon : barrelFlashes.smallArm)
+    if (!flash.mesh.parent) this.mesh.parent?.add(flash.mesh)
+    // a blow or a throw is no shot
+    if (body.shotsFired > this.seen.shots && body.reach > shotReach) flash.fire(at, way)
+    flash.update(dt, { at, way, hidden: !body.alive })
   }
 
   strike() {
@@ -322,7 +397,7 @@ export default class CharacterModel {
     this.wreckMaterials?.forEach(material => material.dispose())
     this.partMotion?.dispose()
     optionalEffect(this, 'wreck fire cleanup', () => this.wreckFlames?.dispose())
-    for (const effect of [this.ricochet, this.flame]) {
+    for (const effect of [this.ricochet, this.flame, this.muzzleFlash]) {
       if (!effect) continue
       optionalEffect(effect, 'effect cleanup', () => {
         const { mesh } = effect

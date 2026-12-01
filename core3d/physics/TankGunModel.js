@@ -6,8 +6,9 @@ import { shootDecals } from '/core3d/decals.js'
 import { tracerMesh, trailLength } from '/core3d/actor/ProjectilesModel.js'
 import PowerMeter from '/ui/PowerMeter.js'
 import { tankGun } from './TankGun.js'
+import BarrelFlash from '/core3d/actor/BarrelFlash.js'
 
-const shotLook = { flash: .105, shellReveal: .024, muzzleSmoke: .58, fireball: .28, impactSmoke: 1.1, trail: 12 }
+const shotLook = { shellReveal: .024, muzzleSmoke: .58, fireball: .28, impactSmoke: 1.1, trail: 12 }
 const textureLoader = new THREE.TextureLoader()
 
 function sprite(map, color, blending = THREE.NormalBlending) {
@@ -23,7 +24,7 @@ function show(sprite, origin, size, opacity) {
   sprite.visible = true
 }
 
-/** A brief muzzle flash, a moving shell and trail, then a fireball and rising dust at the impact. */
+/** A brief muzzle flash, a gun's as every big barrel has, a moving shell and trail, then a fireball and rising dust at the impact. */
 export default class TankGunModel {
   constructor(gun) {
     this.gun = gun
@@ -38,7 +39,7 @@ export default class TankGunModel {
 
     const fire = textureLoader.load(`${assets.textures}particles/fireball.png`)
     const smoke = textureLoader.load(`${assets.textures}particles/smoke.png`)
-    this.flash = sprite(fire, 0xffd091, THREE.AdditiveBlending)
+    this.flash = new BarrelFlash()
     this.smoke = sprite(smoke, 0xa29a89)
     this.fireball = sprite(fire, 0xffa348, THREE.AdditiveBlending)
     this.dust = [sprite(smoke, 0x61564b), sprite(smoke, 0xa38c70), sprite(smoke, 0x7c6a55)]
@@ -51,7 +52,7 @@ export default class TankGunModel {
     trail.scale.set(.75, .75, 0)
     this.trail = trail
     this.shell.visible = false
-    this.mesh.add(this.shell, this.flash, this.smoke, this.fireball, ...this.dust)
+    this.mesh.add(this.shell, this.flash.mesh, this.smoke, this.fireball, ...this.dust)
     this.seen = { shot: gun.lastShot, blasts: gun.blasts }
     this.impactAge = Infinity
   }
@@ -64,13 +65,7 @@ export default class TankGunModel {
   }
 
   showShot({ from, to, way, age, duration }) {
-    const { flash, smoke, shell, trail } = this
-    flash.visible = age < shotLook.flash
-    if (flash.visible) {
-      const progress = age / shotLook.flash
-      show(flash, from, .72 + 1.05 * progress, 1 - progress ** 2)
-      flash.position.addScaledVector(way, .17 + progress * .28)
-    }
+    const { smoke, shell, trail } = this
     smoke.visible = age < shotLook.muzzleSmoke
     if (smoke.visible) {
       const progress = age / shotLook.muzzleSmoke
@@ -116,7 +111,9 @@ export default class TankGunModel {
     if (gun.lastShot !== seen.shot) {
       seen.shot = gun.lastShot
       this.shotSound.play()
+      if (gun.lastShot) this.flash.fire(gun.lastShot.from, gun.lastShot.way)
     }
+    this.flash.update(dt)
     if (gun.lastShot) this.showShot(gun.lastShot)
     this.impactAge += dt
     if (gun.blasts !== seen.blasts) {

@@ -134,4 +134,6 @@ Informativna poruka ne zaustavlja komande ni tok poteza. Dekorativna scena ne pr
 
 [Katalog](KATALOG.md) je vlasnikov katalog aktera: tip, model i uloga određuju stavku nezavisno od zajedničkog koda. Katalog je temelj igara: svaka radnja i svako stanje koje akter ima u bilo kom nivou, kao čučanj, skok, pad ili predaja, mora postojati u njegovoj priči; kad se dve priče spajaju, ono što je imala samo uklonjena dodaje se onoj koja ostaje. Blok mora moći sam na pozornicu sa svojim zavisnostima i relevantnim radnjama. Zajednička biblioteka može čuvati upotrebljive aktere i module koje nijedna trenutna igra ne koristi.
 
+Kadar 3D priče obuhvata i nevidljive delove modela: efekat od čestica ([Particles](../core3d/Particles.js)) po podrazumevanim vrednostima rasipa tačke i do stotinak metara, pa se njegove tačke postavljaju na mesto efekta već pri stvaranju, inače kamera stane daleko.
+
 Blok ima ciljane provere sa lažnim zavisnostima, a scena proverava sastavljanje i svoja pravila. Dokaz birati prema ugovoru: unit test ne potvrđuje vizuelni osećaj, native memoriju ni konačne performanse. Komande i granice provera su u [TESTING](TESTING.md).

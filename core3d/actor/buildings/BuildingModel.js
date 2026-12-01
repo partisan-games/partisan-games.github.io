@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { barrelFlashes } from '/core3d/actor/BarrelFlash.js'
 import ProjectilesModel from '../ProjectilesModel.js'
 
 const roundMesh = new THREE.Mesh(new THREE.SphereGeometry(.3), new THREE.MeshBasicMaterial({ color: 0x333333 }))
@@ -12,7 +13,7 @@ export default class BuildingModel {
   constructor(body, { mesh, chimney = null, origin = 0, smokyChance = 0, random = Math.random }) {
     this.body = body
     this.mesh = mesh.clone()
-    this.rounds = body.rounds ? new ProjectilesModel(body, { round: roundMesh }) : null
+    this.rounds = body.rounds ? new ProjectilesModel(body, { round: roundMesh, flash: barrelFlashes.cannon }) : null
     this.seenAlive = body.alive
     import('/core3d/Particles.js').then(particles => {
       this.particles = particles
@@ -33,10 +34,10 @@ export default class BuildingModel {
   }
 
   /** The rounds of the tower's gun fly in the world, beside the building. */
-  syncRounds() {
+  syncRounds(dt) {
     if (!this.rounds) return
     if (!this.rounds.mesh.parent) this.mesh.parent?.add(this.rounds.mesh)
-    this.rounds.update()
+    this.rounds.update(dt)
   }
 
   update(dt, t) {
@@ -49,7 +50,7 @@ export default class BuildingModel {
     }
     this.fire?.update(dt, t, { min: this.fireBelow, max: 0 })
     this.chimney?.update(dt, t, { min: -body.size.height, max: 0 })
-    this.syncRounds()
+    this.syncRounds(dt)
   }
 
   end() {

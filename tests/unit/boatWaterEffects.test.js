@@ -10,7 +10,7 @@ before(async() => {
 
 function setup() {
   const session = { state: 'running', clock: { now: 0 } }
-  const effects = new WaterEffects({ session, coast: {}, viewLeft: () => 0 })
+  const effects = new WaterEffects({ session, coast: {}, viewLeft: () => 0, splashWidth: 60 })
   const boat = { x: 120, y: 200, width: 100, height: 30, visible: true, dead: false }
   return { effects, session, boat }
 }
@@ -33,10 +33,14 @@ test('stationary boats emit nothing; effects pause, expire and reuse bounded sto
   assert.equal(effects.wakeIndex, 0)
   for (let i = 0; i < 100; i++) effects.hit(i, 200, i % 2 === 0)
   assert.equal(effects.hits.length, 24)
+  assert.equal(effects.splashes.length, 24, 'a hit on the water splashes, from bounded storage too')
+  assert.ok(effects.splashes.every(splash => splash.visible))
   session.state = 'paused'
   effects.update(10)
   assert.ok(effects.hits.every(hit => hit.life === .35))
+  assert.ok(effects.splashes.every(splash => splash.visible), 'a splash waits out the pause')
   session.state = 'running'
   effects.update(1)
   assert.ok(effects.hits.every(hit => hit.life === 0))
+  assert.ok(effects.splashes.every(splash => !splash.visible))
 })

@@ -32,5 +32,8 @@ export const bren = { file: 'weapon/bren/model.glb', scale: .95, angle: -Math.PI
 export const flameGun = { file: 'weapon/flame-gun/model.fbx', scale: .75,
   hold: { length: .90, grip: [.52, .68, .08], fore: [.52, .42, .64], tip: [.53, .82, 1] } }
 
-/** A pistol, held in the right hand alone as its model lies in the hand. */
-export const luger = { file: 'weapon/luger/model.fbx', scale: .18 }
+/**
+ * A pistol, held in the right hand alone as its model lies in the hand; its muzzle is the point `tip`, as fractions of
+ * its bounding box, and its barrel points along its own axis `barrel`, as measured on the model.
+ */
+export const luger = { file: 'weapon/luger/model.fbx', scale: .18, tip: [.9, 1, .51], barrel: [0, 1, 0] }

@@ -348,3 +348,74 @@ test('steps sound on the ground the character walks, each recording of it in the
   t.after(() => usual.end())
   assert.match(usual.stepSound.file, /^footstep-gravel-/)
 })
+
+test('a rifleman\'s shot flashes small at the muzzle of the gun in his hands, along its barrel; a blow does not', async() => {
+  createPageElements()
+  const { default: Character } = await import('/core/gameplay/bodies/characters/Character.js')
+  const { default: CharacterModel } = await import('/core3d/actor/characters/CharacterModel.js')
+  const { barrelFlashes } = await import('/core3d/actor/BarrelFlash.js')
+  const body = new Character({ reach: 40 })
+  const model = new CharacterModel(body, figure())
+  const scene = new THREE.Scene().add(model.mesh)
+  // the gun's barrel points along its +z, here turned to the world's +x
+  const rifle = new THREE.Object3D(), muzzle = new THREE.Object3D()
+  rifle.rotation.y = Math.PI / 2
+  muzzle.position.z = 1
+  scene.add(rifle.add(muzzle))
+  model.anim = { muzzle, update() {} }
+  body.shotsFired++
+  model.flashMuzzle(1 / 30)
+  const { muzzleFlash: flash } = model
+  assert.equal(flash.reach, barrelFlashes.smallArm.reach, 'a small arm\'s flash')
+  assert.ok(flash.mesh.visible && flash.mesh.position.distanceTo(new THREE.Vector3(1, 0, 0)) < 1e-9)
+  flash.mesh.updateMatrixWorld()
+  const spark = flash.mesh.localToWorld(new THREE.Vector3().fromBufferAttribute(flash.mesh.geometry.attributes.position, 0))
+  assert.ok(spark.x > 1, 'its fire leaves along the barrel')
+  model.seen.shots = body.shotsFired
+  model.flashMuzzle(1)
+  body.reach = 1
+  body.shotsFired++
+  model.flashMuzzle(1 / 30)
+  assert.equal(flash.mesh.visible, false, 'a blow shows no flash')
+})
+
+test('the Luger muzzle is the end of its barrel, at the top of the gun, and points along it', async() => {
+  const { readFile } = await import('node:fs/promises')
+  const { FBXLoader } = await import('three/examples/jsm/loaders/FBXLoader.js')
+  const { muzzleOf } = await import('/core3d/actor/Animator.js')
+  const { luger } = await import('/core3d/actor/weaponModels.js')
+  const file = await readFile(`assets/models/${luger.file}`)
+  const pistol = new FBXLoader().parse(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength), '')
+  const muzzle = muzzleOf(pistol, luger)
+  pistol.updateMatrixWorld(true)
+  const at = muzzle.getWorldPosition(new THREE.Vector3()), way = muzzle.getWorldDirection(new THREE.Vector3())
+  // the barrel's last ring of the model, measured on it: far along y, beside the top edge, not the grip below
+  const ring = []
+  pistol.traverse(part => {
+    if (!part.isMesh) return
+    const points = part.geometry.attributes.position
+    for (let i = 0; i < points.count; i++) {
+      const point = new THREE.Vector3().fromBufferAttribute(points, i).applyMatrix4(part.matrixWorld)
+      if (point.y > at.y - 10) ring.push(point)
+    }
+  })
+  const middle = ring.reduce((sum, point) => sum.add(point), new THREE.Vector3()).divideScalar(ring.length)
+  assert.ok(Math.hypot(at.x - middle.x, at.z - middle.z) < 6, 'the muzzle stands in the mouth of the barrel')
+  assert.ok(way.distanceTo(new THREE.Vector3(0, 1, 0)) < 1e-9, 'it points out along the barrel')
+})
+
+test('a shot leaves when the gun recoils in the firing clip, once a pistol is raised into the aim', async() => {
+  const { readFile } = await import('node:fs/promises')
+  const { FBXLoader } = await import('three/examples/jsm/loaders/FBXLoader.js')
+  const { shotMoments } = await import('/core3d/actor/characters/CharacterModel.js')
+  const clipOf = async name => {
+    const file = await readFile(`assets/models/character/soldier/animations/${name}.fbx`)
+    const [clip] = new FBXLoader().parse(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength), '').animations
+    return Object.assign(clip, { name })
+  }
+  const moments = shotMoments([await clipOf('Firing Rifle'), await clipOf('Shooting')], { attack: 'Firing Rifle', attack2: 'Shooting' })
+  // the rifle, already aimed, recoils at a fifth of a second of its 1.13
+  assert.ok(Math.abs(moments.attack - .2) < .04, moments.attack)
+  // the pistol is raised first, its hand flicking up by .27 s, and fires once the arm rests in the aim
+  assert.ok(moments.attack2 > .4 && moments.attack2 < .55, moments.attack2)
+})

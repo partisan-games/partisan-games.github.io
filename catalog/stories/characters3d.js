@@ -644,7 +644,7 @@ function barrelControls(body, gun) {
 function tankStory(id, name, game, module, { aimBarrel = false } = {}) {
   const story = character(id, name, game, module)
   return {
-    ...story, catalogGroup: ['Vozila'],
+    ...story, catalogGroup: ['Tenkovi i vozila'],
     async create(stage) {
       await requestModels(module.models)
       const { body, model } = makeCharacter(module.description, { wreckState: true })

@@ -11,7 +11,8 @@ import { rayBoxEntry } from '../../../collision/ray.js'
  * It falls `fall` times its world's gravity; `lift`, the push of a flying jump, is metres a second squared, `fallSpeed` the fastest it falls or
  * rises, and `climb` how fast it follows the ground up or down, in metres a second. It is airborne once its feet
  * are `airborne` of its height above the ground. A blow reaches `reach` metres the way it aims from `strikeHeight`
- * of its height and deals `damage`; a swing with no measured length lasts `swing` seconds and lands halfway through.
+ * of its height and deals `damage`; a swing with no measured length lasts `swing` seconds, and one lands halfway
+ * through, or `blowsAt` the seconds into it given for its kind, as a shot at its clip's recoil.
  * Crouched, it is `crouch.height` of its standing height, walks at `crouch.speed` of its pace, neither runs nor
  * jumps, and goes down or up at `crouch.pace` metres a second.
  */
@@ -73,13 +74,13 @@ export default class Character extends Body {
     speed = character.speed, run = character.run, reach = character.reach, damage = null,
     jumping = 'leap', maxLift = .28, turnWhileAttack = true, strikeHeight = character.strikeHeight, strikeAhead = 0, area = {}, solid = true,
     guarded = false, walks = true, altitude = 0, levelFlight = false, lift = character.lift, aimable = false,
-    pitchRange = { min: -Math.PI / 10, max: Math.PI / 8 }, actions = { attack: character.swing }, targets = [],
+    pitchRange = { min: -Math.PI / 10, max: Math.PI / 8 }, actions = { attack: character.swing }, blowsAt = {}, targets = [],
     groundAt: ground = () => 0, isBlocked = () => false, resolveWallStep = null, obstacleAt = () => Infinity, bounds = null, random = Math.random,
     size = { length: .5, height: 1.8, width: .5 }, crouch = null, gun = null, ...rest
   } = {}) {
     super({ size, ...rest, states })
     Object.assign(this, { speed, run, reach, damage, jumping, maxLift, turnWhileAttack, strikeHeight, strikeAhead, solid, guarded, walks, lift, pitchRange,
-      actions, targets,
+      actions, blowsAt, targets,
       isBlocked, resolveWallStep, obstacleAt, bounds, random })
     this.groundAt = ground
     this.altitude = altitude
@@ -91,7 +92,7 @@ export default class Character extends Body {
     this.aiming = false
     /** The attack under way: its kind, seconds into it and whether its blow has landed. */
     this.swing = null
-    /** An interrupted swing whose blow still waits for its original midpoint. */
+    /** An interrupted swing whose blow still waits for its original moment. */
     this.pendingBlow = null
     /** Seconds it still reels from a hit. */
     this.hurt = 0
@@ -201,7 +202,8 @@ export default class Character extends Body {
 
   newSwing(kind) {
     const lands = blows.includes(kind) || this.area.kinds.includes(kind)
-    return { kind, time: 0, length: this.actions[kind] ?? character.swing, landed: !lands }
+    const length = this.actions[kind] ?? character.swing
+    return { kind, time: 0, length, landsAt: Math.min(this.blowsAt[kind] ?? length / 2, length), landed: !lands }
   }
 
   /**
@@ -246,7 +248,7 @@ export default class Character extends Body {
     const { swing } = this
     if (!swing) return this.setState(this.moving ? 'move' : 'idle')
     swing.time += dt
-    if (!swing.landed && swing.time >= swing.length / 2) this.land()
+    if (!swing.landed && swing.time >= swing.landsAt) this.land()
     // an automatic's burst goes on at its rate while the swing lasts
     else if (swing.landed && this.gun?.automatic && this.gun.wait <= 0 && blows.includes(swing.kind)) this.land()
     if (swing.time >= swing.length) {
@@ -381,7 +383,7 @@ export default class Character extends Body {
     if (this.alive && this.pendingBlow) {
       const blow = this.pendingBlow
       blow.time += dt
-      if (blow.time >= blow.length / 2) {
+      if (blow.time >= blow.landsAt) {
         this.pendingBlow = null
         this.land(blow)
       }

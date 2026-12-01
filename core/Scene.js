@@ -8,6 +8,7 @@ import World from './World.js'
 import SceneAudio from './io/audio/SceneAudio.js'
 import { admission } from './io/admission.js'
 import runCleanups from './runtime/runCleanups.js'
+import { deathScreenDelay } from './constants.js'
 import { gameplayInputAllowed } from './io/inputContext.js'
 import { isTouchScreen } from '/config.js'
 
@@ -269,6 +270,16 @@ export default class Scene {
     if (this.ui.outro) return
     this.ui.showDefeatScreen(text)
     this.finish()
+  }
+
+  /**
+   * The player is lost: the game runs on for `deathScreenDelay`, so the wreck is seen burning, sinking or falling, and
+   * then the defeat is shown with `text`. Scenes call it every frame the player is lost; the first call stands.
+   */
+  lose(text) {
+    if (this.losing) return
+    this.losing = true
+    this.session.gameplay.after(deathScreenDelay, () => this.defeat(text))
   }
 
   victory(text, title) {

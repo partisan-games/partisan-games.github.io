@@ -395,7 +395,7 @@ export default class VisScene extends Scene2D {
     this.powerUps.update()
     this.collectHealth()
 
-    if (this.pilots.every(({ body }) => body.dead)) this.defeat()
+    if (this.pilots.every(({ body }) => body.dead)) this.lose()
 
     if (this.baza?.gone) {
       this.remove(this.baza)

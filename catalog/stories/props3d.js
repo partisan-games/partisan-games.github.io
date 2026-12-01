@@ -20,7 +20,6 @@ import Train, * as trainModule from '/core3d/actor/derived/Train.js'
 
 /** The props of a camp, each with its group by what it is, so any game can take the same one. */
 const camp = [
-  ['sklop', 'Logor', 'Sklopovi'],
   ['storehouse', 'Zidana zgrada', 'Zgrade'],
   ['watchtower', 'Stražarska kula', 'Zgrade'],
   ['fence-straight', 'Žičana ograda', 'Ograde i kapije'],
@@ -32,7 +31,7 @@ const camp = [
   id: kind, name, game: gameTitles('crveni-krst'), block: campModule, stage: Stage3D,
   catalogGroup: ['Scenografija', group],
   create: async stage => {
-    const block = kind === 'sklop' ? await campModule.createCampStudy() : await campModule.createCampProp(kind)
+    const block = await campModule.createCampProp(kind)
     stage.add(block)
     return block
   },
@@ -154,7 +153,7 @@ const town = Object.entries(townHouseModule.townHouses).map(([kind, { name }]) =
 /** What the war leaves on the ground, each alone. */
 const debris = Object.entries(warDebrisModule.warDebris).map(([kind, { name, model, game = 'Raid on Drvar (u izradi)' }]) => ({
   id: `rat-${kind}`, name, game, block: warDebrisModule, stage: Stage3D,
-  catalogGroup: model.file.startsWith('vehicle/') ? ['Vozila'] : ['Scenografija', 'Tragovi rata'],
+  catalogGroup: model.file.startsWith('vehicle/') ? ['Tenkovi i vozila'] : ['Scenografija', 'Tragovi rata'],
   create: async stage => {
     await requestModels([model])
     const block = hasTruckWreck(kind) ? new TruckDebris(kind) : new WarDebris(kind)
@@ -192,7 +191,7 @@ const trains = [
   { id: 'teretni-voz', name: 'Teretni voz', cars: undefined },
   ...Object.entries(trainModule.railwayCars).map(([kind, { name }]) => ({ id: `vagon-${kind}`, name, cars: [kind] })),
 ].map(({ id, name, cars }) => ({
-  id, name, game: gameTitles('ratweek'), block: trainModule, stage: Stage3D, catalogGroup: ['Vozila', 'Vozovi'],
+  id, name, game: gameTitles('ratweek'), block: trainModule, stage: Stage3D, catalogGroup: ['Tenkovi i vozila', 'Vozovi'],
   create: async stage => {
     await requestModels(trainModule.models)
     const block = new Train(cars)

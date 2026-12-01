@@ -132,7 +132,7 @@ export default class AvatarScene extends Scene3D {
 
     this.coins.forEach(coin => this.checkCollision(coin))
 
-    if (this.player.dead) this.defeat()
+    if (this.player.dead) this.lose()
 
     if (this.coins.length === 0) this.victory()
   }

@@ -303,3 +303,18 @@ test('an area blow hits every living target around it within reach, and it does 
   play(body, .5)
   assert.ok(body.x < -.5, 'it can step back from it')
 })
+
+test('a shot leaves at the moment given for its kind, as its clip\'s recoil, and otherwise halfway through', () => {
+  const shooter = new Character({ actions: { attack: 1.2, attack2: 1 }, blowsAt: { attack: .2 } })
+  shooter.attack('attack')
+  shooter.update(.15)
+  assert.equal(shooter.shotsFired, 0)
+  shooter.update(.1)
+  assert.equal(shooter.shotsFired, 1, 'at the recoil, long before halfway')
+  shooter.update(1)
+  shooter.attack('attack2')
+  shooter.update(.45)
+  assert.equal(shooter.shotsFired, 1)
+  shooter.update(.1)
+  assert.equal(shooter.shotsFired, 2, 'halfway with no moment given')
+})

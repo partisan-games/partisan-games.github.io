@@ -21,7 +21,7 @@ test('the meter shows the charge, then the flash, trail and impact play in order
   gun.lastShot = { from, to, way: new THREE.Vector3(0, 0, 1), age: 0, duration: .25 }
   model.update(0)
   assert.equal(model.power.element.value, 0)
-  assert.ok(model.flash.visible && model.flash.position.distanceTo(from) < .2)
+  assert.ok(model.flash.mesh.visible && model.flash.mesh.position.distanceTo(from) < .2)
   assert.ok(model.smoke.visible)
   assert.equal(model.shell.visible, false)
   assert.equal(model.fireball.visible, false)
@@ -30,7 +30,7 @@ test('the meter shows the charge, then the flash, trail and impact play in order
   model.update(.125)
   assert.ok(model.shell.visible && model.shell.position.z === 32)
   assert.ok(model.trail.scale.z > 0 && model.trail.scale.z < 1)
-  assert.equal(model.flash.visible, false)
+  assert.equal(model.flash.mesh.visible, false)
   assert.deepEqual(sounds, [])
 
   gun.lastShot.age = .25
