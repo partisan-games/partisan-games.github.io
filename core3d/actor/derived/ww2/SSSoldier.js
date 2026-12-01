@@ -1,5 +1,5 @@
 import { rifle } from '/core3d/actor/weaponModels.js'
-import { ssField } from '/core/actor/uniforms.js'
+import { germanArmbandField } from '/core/actor/uniforms.js'
 const animDict = {
   idle: 'Rifle Aiming Idle',
   walk: 'Rifle Walk',
@@ -16,5 +16,5 @@ const meshModel = { file: 'nazi/model.fbx', animDict, prefix: 'character/soldier
 export const models = [meshModel, rifle]
 
 /** How it looks, sounds and acts, for a character made of a body and its model. */
-export const description = { firearm: 'kar98k', uniform: ssField, model: meshModel, animDict, twoHandedWeapon: rifle, attackSound: 'rifle.mp3', raise: .1,
+export const description = { firearm: 'kar98k', uniform: germanArmbandField, model: meshModel, animDict, twoHandedWeapon: rifle, attackSound: 'rifle.mp3', raise: .1,
   body: { speed: 1.75 } }

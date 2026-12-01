@@ -1,5 +1,5 @@
 import { gameTitles } from '/games.js'
-import { partisanMixed, chetnikMixed, kocaUniform, savaUniform, kraljevoInfantry } from '/core/actor/uniforms.js'
+import { partisanMixed, chetnikMixed, kocaUniform, savaUniform, germanField } from '/core/actor/uniforms.js'
 import { MathUtils, NearestFilter, NearestMipmapLinearFilter } from 'three'
 import Stage3D from '../Stage3D.js'
 import dressFighter, { outfitTexture } from '/core3d/actor/characters/dressFighter.js'
@@ -371,7 +371,7 @@ const germanRifleman = {
   lookLabel: 'Varijacije',
   looks: [
     { id: 'original', name: 'Osnovna' },
-    { id: 'pixel-art', name: 'Pixel art', value: true, uniform: kraljevoInfantry },
+    { id: 'pixel-art', name: 'Pixel art', value: true, uniform: germanField },
   ],
   // he throws a stick grenade, so it is tried here before a game hands him one (owner, 2026-11-29)
   async create(stage, way, pixelArt) {
@@ -594,7 +594,8 @@ const chetnikRifleman = {
 export const ww2 = [
   germanHeavyInfantry,
   germanRifleman,
-  { ...character('nacisticki-agent-3d', 'SD agent', library, naziAgentModule) },
+  // a civilian suit names no army; the agent stays with the Germans by his role
+  { ...character('nacisticki-agent-3d', 'SD agent', library, naziAgentModule), catalogGroup: ['Vojnici', 'Nemci'] },
   { ...character('nacisticki-oficir-3d', 'SS oficir', gameTitles('3d-tank', 'fps-airport'), naziOfficerModule) },
   infantryStory('partizan-3d', 'Koča', 'Liberated City, Spomenici', partisanModule),
   savaStory(),

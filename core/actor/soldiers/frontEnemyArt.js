@@ -203,7 +203,8 @@ const frontEnemyArt = {
 }
 
 /** Both combat views retain this winter outfit and the original standing scale. */
-const sentryUniform = { ...frontEnemyArt.sentry.uniform, name: 'Zimski šinjel, šlem i šal' }
+const sentryUniform = { ...frontEnemyArt.sentry.uniform, name: 'Zimski šinjel, šlem i šal',
+  note: 'Šinjel je nacrtan smeđe, a nemački šinjel je sivozelen.' }
 const sentryWalk = {
   ...frontEnemyArt.sentry, uniform: sentryUniform, view: 'side', bounds: [144, 48, 368, 496],
   clips: { walk: frontEnemyArt.sentry.clips.walkRight },

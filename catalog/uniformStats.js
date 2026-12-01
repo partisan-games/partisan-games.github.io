@@ -16,5 +16,5 @@ export function uniformRows(story, look) {
   const uniform = selectedUniform(story, look)
   if (!uniform) return []
   return [['Uniforma', uniform.name], ['Vojska / formacija', uniform.army], ['Rod', uniform.branch],
-    ['Jedinica', uniform.unit]].filter(([, value]) => value)
+    ['Jedinica', uniform.unit], ['Moguće jedinice', uniform.candidates]].filter(([, value]) => value)
 }

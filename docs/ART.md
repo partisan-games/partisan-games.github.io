@@ -19,7 +19,7 @@ Pravila izrade arta. Mere, poreklo i priprema pojedinačnog resursa stoje uz sam
 - **Mapa uniformi.** Jedan unos po uniformi, sa više prikaza ([pravila mape](UNIFORME.md#pravila-mape)). Običan vojnik dobija vojnički komplet, bez oficirskih krojeva i oznaka.
 - **Boja i šara.** Partizanska odeća sme se kombinovati sa zaplenjenim komadima. Regularne vojske čuvaju propisanu boju i šaru potvrđenog prikaza; pixel art menja način crtanja, ne boju. Šinjel je zimska uniforma.
 - **Jednobojna tkanina** ima jednu osnovnu boju i blage nijanse uz nabore i šavove; široke fleke i jak kontrast izgledaju kao maskirna šara. U 3D glavno senčenje daje svetlo scene.
-- **Metapodaci.** Prepoznata uniforma dobija `uniform` iz [zajedničkih podataka](../core/actor/uniforms.js), prema [ugovoru kataloga](KATALOG.md#uniforma-i-pripadnost). Svaki nemački lik dobija jedinicu: potvrđenu ili najbližu po uniformi i ulozi, prvenstveno među jedinicama koje su ratovale u Jugoslaviji; procena se beleži interno, a Info je prikazuje bez ograda. Za partizane i četnike dovoljan je opšti opis mešovite odeće.
+- **Metapodaci.** Prepoznata uniforma dobija `uniform` iz [zajedničkih podataka](../core/actor/uniforms.js), prema [ugovoru kataloga](KATALOG.md#uniforma-i-pripadnost). Opis uniforme sledi ono što se na crtežu vidi; jedinica samo uz vidljive oznake ili istorijsku ličnost. Za partizane i četnike dovoljan je opšti opis mešovite odeće.
 - **Petokraka na partizanskoj kapi** stoji samo napred, na sredini prednje strane kape — na fizičkom mestu, ne na sredini obrisa u slici. Ako je perspektiva, zaklon ili razmera ne pokazuju, izostavlja se; nikad se ne premešta na bok, teme ili potiljak radi vidljivosti. Proverava se u svakoj pozi, u 2D i 3D.
 
 ## Stil

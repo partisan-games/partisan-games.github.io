@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { createPageElements } from './helpers/dom.js'
 import { selectedUniform, uniformRows } from '/catalog/uniformStats.js'
 import { infoSection } from '/catalog/infoSection.js'
-import { germanField, germanLateInfantry, germanParatrooper, partisanMixed, italianField, drvarParatrooper, germanBlueGrey, murgeInfantry, murgeMachineGunner } from '/core/actor/uniforms.js'
+import { germanField, germanLateInfantry, germanJumpHarness, partisanMixed, italianField, germanBlueGrey, murgeInfantry, murgeMachineGunner } from '/core/actor/uniforms.js'
 import { separateModels } from '/catalog/stories/catalogEntries.js'
 
 before(() => createPageElements())
@@ -11,13 +11,14 @@ const uniformStats = (story, look) => infoSection(uniformRows(story, look))
 const text = html => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
 
 test('uniform information uses the actor panel style and omits unknown unit and period', () => {
-  const html = uniformStats({ art: { uniform: germanParatrooper } })
+  const html = uniformStats({ art: { uniform: germanJumpHarness } })
   assert.match(html, /Info/)
   assert.match(html, /class="catalog-stats"/)
   assert.match(text(html), /Rod Padobranske jedinice/)
-  assert.doesNotMatch(html, /<dt>Jedinica|<dt>Period|500|Luftwaffe|Waffen/)
+  assert.doesNotMatch(html, /<dt>Jedinica<|<dt>Period|Luftwaffe|Waffen/)
+  assert.match(text(html), /Moguće jedinice SS padobranski bataljon 500/)
   assert.doesNotMatch(html, /Uzor|href=|UNIFORME.md/)
-  assert.ok(germanParatrooper.reference, 'provenance stays internal')
+  assert.ok(germanJumpHarness.reference, 'provenance stays internal')
   assert.equal(uniformStats({}), '')
   assert.equal(uniformStats({ uniform: {} }), '')
 })
@@ -66,9 +67,9 @@ test('real 2D and 3D catalogue entries expose outfit metadata outside their game
   const { ww2 } = await import('/catalog/stories/characters3d.js')
   assert.ok(ww2.some(item => selectedUniform(item) === murgeInfantry), 'Jablanica infantry carries its historical unit')
   assert.equal(selectedUniform(all.find(item => item.id === 'italijanski-strelac')), italianField)
-  assert.equal(selectedUniform(all.find(item => item.id === 'nemacki-padobranac')), drvarParatrooper)
+  assert.equal(selectedUniform(all.find(item => item.id === 'nemacki-padobranac')), germanJumpHarness)
   const { parachutistLandingArt } = await import('/core3d/actor/soldiers/ParachutistSprite.js')
-  assert.equal(parachutistLandingArt.uniform, drvarParatrooper)
+  assert.equal(parachutistLandingArt.uniform, germanJumpHarness)
   for (const id of ['partizan-3d', 'partizan-jednostavan-model-3d']) {
     const story = all.find(item => item.id === id)
     assert.ok(story.uniform.unit)
@@ -94,11 +95,11 @@ test('the Info describes the selected clothes instead of repeating the base unif
   }
   const original = outfit('nemacki-vojnik-3d', 'original')
   const pixel = outfit('nemacki-vojnik-3d', 'pixel-art')
-  assert.match(original, /Plavosiva uniforma/)
+  assert.match(original, /Plavosiva poljska uniforma/)
   assert.doesNotMatch(original, /feldgrau/)
   assert.match(pixel, /feldgrau/)
-  assert.match(original, /717/)
-  assert.match(pixel, /717/)
+  assert.match(original, /Luftwaffe/)
+  assert.doesNotMatch(pixel, /Luftwaffe/)
   assert.match(outfit('partizan-3d', 'pixel-art'), /Maskirna bluza i braon pantalone/)
   assert.match(outfit('partizan-3d', 'strelac'), /Jednobojna vunena bluza/)
   assert.match(outfit('partizan-jednostavan-model-3d', 'smedji'), /Braon bluza, tamne pantalone/)
@@ -113,17 +114,12 @@ test('the Info describes the selected clothes instead of repeating the base unif
   assert.doesNotMatch(outfit('vojnik-3d-italian-vojnik-1'), /šinjel/)
 })
 
-test('every German actor and each of its appearances has a unit, with estimates disclosed', async() => {
+test('every German actor and each of its appearances describes its clothes', async() => {
   const { default: kinds } = await import('/catalog/stories/index.js')
   const { groupOf } = await import('/catalog/catalog.js')
   const germans = kinds.flatMap(kind => kind.stories.filter(story => groupOf(kind, story)[1] === 'Nemci'))
   assert.ok(germans.length >= 17)
-  for (const story of germans) {
-    const { id } = story
-    for (const look of story.looks?.length ? story.looks : [null]) {
-      const uniform = selectedUniform(story, look)
-      assert.ok(uniform?.unit, `${id}/${look?.id ?? 'default'}`)
-      if (uniform.identification === 'estimated') assert.match(uniform.note, /Pretpostavljena pripadnost/)
-    }
-  }
+  for (const story of germans)
+    for (const look of story.looks?.length ? story.looks : [null])
+      assert.ok(selectedUniform(story, look)?.name, `${story.id}/${look?.id ?? 'default'}`)
 })

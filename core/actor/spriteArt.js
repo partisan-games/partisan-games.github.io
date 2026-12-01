@@ -1,9 +1,9 @@
-import { germanField } from './uniforms.js'
+import { germanM43 } from './uniforms.js'
 
 /** Measurements of the art, kept by hand. */
 export default {
   'rifleman': {
-    uniform: germanField, firearm: 'mp40',
+    uniform: germanM43, firearm: 'mp40',
     view: 'side', src: 'game-ready/vojnici/nemacki-strelac-sprites.webp', width: 240, height: 228, gutter: 4,
     anchor: { x: 124, y: 211 }, bounds: [62, 31, 186, 211], sound: 'rifle.mp3',
     clips: {
