@@ -30,7 +30,8 @@ Prikaz uporedi sa odgovarajućom uniformom i činom, bez korišćenja visokog of
 2. Razmeru odredi po pravilima [razmere](../../../docs/ART.md#razmera): telo je stvarne veličine, a bombarderi Ratweek-a imaju raspon krila 0,585 stvarnog.
 3. Pokretne delove, poput elisa i gusenica, poveži u zajedničkom prikazu tako da se pomeraju oko svoje ose.
 4. Model već pripremljen u metrima opiši sa `scale: 1`: bez `size` ili `scale` [učitavač](../../../core3d/loaders.js) svaki model smanjuje ili uvećava na visinu od 2 m.
-5. Posle pretvaranja FBX-a u GLB pročitati materijale u GLB-u. Blender izostavlja `metallicFactor` kad je metalnost 0 u čvoru koji nije povezan, a glTF tada podrazumeva 1, pa je model u igri crn. Uvoznik FBX-a vezuje alfu teksture u svaki materijal, pa neprozirnim materijalima alfu treba odvezati; lišće nacrtano na crnoj podlozi bez alfe dobija masku iz boje, kao [vrba](../../../assets/models/nature/trees/willow-15/README.md).
+5. Nepokretan model iz FBX-a ponekad nosi prazan kostur (`skin` sa jednim ili dva zgloba): kopija kroz `clone(true)` tada se crta uspravno ili van mesta, kao platforma voza. Ukloniti `skin` i `JOINTS_0`/`WEIGHTS_0`, pa okret koji je nosio kostur preneti na koreni čvor i izmeriti model u three.js ([platforma](../../../assets/models/vehicle/train/narrow-flatcar/README.md)). Blender to ne otkriva, jer kostur crta ispravno.
+6. Posle pretvaranja FBX-a u GLB pročitati materijale u GLB-u. Blender izostavlja `metallicFactor` kad je metalnost 0 u čvoru koji nije povezan, a glTF tada podrazumeva 1, pa je model u igri crn. Uvoznik FBX-a vezuje alfu teksture u svaki materijal, pa neprozirnim materijalima alfu treba odvezati; lišće nacrtano na crnoj podlozi bez alfe dobija masku iz boje, kao [vrba](../../../assets/models/nature/trees/willow-15/README.md).
 
 ## 3. Podaci i vrednosti igre
 

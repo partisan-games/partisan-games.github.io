@@ -10,7 +10,7 @@ Trajni spisak otvorenih poslova i ideja; završene stavke se uklanjaju, ovaj dok
 | 1 | [AR-02](#ar-02) | Nacrtati standardna stanja koja nedostaju 2D akterima | Codex | 📋 TODO |
 | 2 | [AR-04](#ar-04) | Vratiti realističan stil 2D likova, preteći izgled okupatora i istorijske uniforme | Codex | 📋 TODO |
 | 3 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
-| 4 | [IG-41](#ig-41) | Razraditi scenu Partisan Railway (Oštrelj) | Vlasnik, Claude | 🔄 In progress |
+| 4 | [IG-41](#ig-41) | Razraditi scenu Partisan Railway (Oštrelj) kao 3D animaciju | Vlasnik, Claude | 🔄 In progress |
 | 5 | [IG-42](#ig-42) | Razraditi scenu Bihać Republic | Vlasnik, Claude | 📋 TODO |
 | 6 | [IG-43](#ig-43) | Razraditi scenu Spomenici | Vlasnik, Claude | 📋 TODO |
 | 7 | [IG-44](#ig-44) | Razraditi scenu physics-vehicle | Vlasnik, Claude | 📋 TODO |
@@ -71,7 +71,9 @@ Odloženo. Bot igra nivo stotinama puta kroz logiku igre, bez pregledača, sa dv
 <a id="ig-41"></a>
 ### IG-41 · Scena Partisan Railway
 
-Scena iz grupe Others na naslovnoj ([scena](../scenes/ostrelj/), [kontekst](KONTEKST.md#partisan-railway)); obim dorade dogovara vlasnik.
+Scena iz grupe Others na naslovnoj ([scena](../scenes/ostrelj/), [kontekst](KONTEKST.md#partisan-railway)) postaje 3D animacija u petlji, poput [naslovne](ARHITEKTURA.md#gradivni-blokovi), po scenografiji iz konteksta.
+
+- [ ] Teren kao stvarni šumoviti planinski reljef oko Oštrelja (Klekovača, Grmeč): pruga vijuga dolinom među planinama pod šumom, umesto ravne čistine.
 
 <a id="ig-42"></a>
 ### IG-42 · Scena Bihać Republic

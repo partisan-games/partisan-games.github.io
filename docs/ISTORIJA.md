@@ -97,7 +97,7 @@ Polazište za [Escape Concentration Camp](KONTEKST.md#breakout-from-crveni-krst)
 
 ## Partizanska železnica, 1941–1944 — polazište za Partisan Railway
 
-[Partizanska železnica](https://sh.wikipedia.org/wiki/Partizanska_%C5%BEeljeznica) (ŽNOV) su uskotračne šumske pruge Bosanske krajine oko Drvara, Oštrelja, Srnetice, Potoka i Klekovače. Radila je u više perioda: jul–septembar 1941, od maja 1942. do nemačke ofanzive početkom 1943, od jeseni 1943. do januara 1944. na pravcima Jajce–Bugojno i Jajce–Šipovo, i septembar–novembar 1944. Godine 1942. Vrhovni štab boravi u vagonima kod Oštrelja, a pruga od jula do oktobra preveze oko 600 vagona žita. Prevozila je borce, ratni materijal i ranjenike. Poznate lokomotive su Krauss-Maffei iz 1904, Titov voz kod Oštrelja, i „Mala partizanka” (Krauss, Linc) u Jajcu.
+[Partizanska železnica](https://sh.wikipedia.org/wiki/Partizanska_%C5%BEeljeznica) (ŽNOV) su uskotračne šumske pruge Bosanske krajine oko Drvara, Oštrelja, Srnetice, Potoka i Klekovače. Radila je u više perioda: jul–septembar 1941, od maja 1942. do nemačke ofanzive početkom 1943, od jeseni 1943. do januara 1944. na pravcima Jajce–Bugojno i Jajce–Šipovo, i septembar–novembar 1944. Godine 1942. Vrhovni štab boravi u vagonima kod Oštrelja, a pruga od jula do oktobra preveze oko 600 vagona žita. Prevozila je borce, ratni materijal i ranjenike. Poznate lokomotive su Krauss-Maffei iz 1904, Titov voz kod Oštrelja, i „Mala partizanka” (Krauss, Linc) u Jajcu. Izvori i lokalna kopija članka su u [bazi teme](references/ww2-yu/partizanska-zeljeznica/README.md).
 
 ## Kozara, maj–jul 1942 — polazište za Franjo Kluz
 

@@ -18,6 +18,10 @@ Komande, pravila pisanja testova i granice onoga što provere dokazuju. Izvršav
 
 Za browser je potreban Chromium.
 
+## Trajanje provera
+
+Ceo `npm run verify` traje dva do tri minuta, a nijedna provera ne sme da traje duže od pet: posle pet minuta se obustavlja, gasi se server na portu 4173 i javlja šta je stalo, umesto da se čeka. Pre pokretanja se proverava da port 4173 nije zauzet od ranijeg prolaza. Posle pada se ponovo pokreće samo fajl koji je pao, a ceo `verify` tek jednom na kraju, kad svi popravljeni fajlovi prolaze. Test koji pukne zbog memorije (`heap out of memory`, `Array buffer allocation failed`) ili visi ne pokreće se ponovo dok se ne nađe uzrok u kodu.
+
 ## Pisanje unit testova (`tests/unit/`)
 
 - Testovi ne troše memoriju: ne crtaju cele slike nivoa niti prave velika platna, nego proveravaju ponašanje.

@@ -135,6 +135,10 @@ export const texts = {
     chooseVehicle: 'Choose your vehicle',
     playerChooses: player => `Player ${player}, choose your vehicle`,
   },
+  ostrelj: {
+    // the name board on the station cabin
+    stationSign: 'OŠTRELJ',
+  },
   avatar: {
     lava: 'Get out of the lava, you\'re burning!',
     motivation: {

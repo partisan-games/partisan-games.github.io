@@ -24,3 +24,9 @@ test('the locomotive leads its train: its small leading wheels are at its end aw
   assert.ok(at('wheel-0') < at('wheel-3'), 'the leading wheels in front')
   assert.ok(wagon.position.z > locomotive.position.z, 'the wagons behind')
 })
+
+test('a freight wagon is never an engine nor narrow-gauge, so a freight train has one locomotive and one gauge', async() => {
+  const { railwayCars, wagons } = await import('/core3d/actor/derived/Train.js')
+  assert.ok(wagons.length > 0)
+  assert.ok(wagons.every(kind => !railwayCars[kind].engine && !railwayCars[kind].narrow))
+})

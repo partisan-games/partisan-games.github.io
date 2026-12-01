@@ -69,9 +69,13 @@ test('every game entry point waits for its model modules, including scene parts 
       const path = imported.startsWith('/') ? imported
         : '/' + relative(root, resolve(dirname(file), imported)).replaceAll('\\', '/')
       if (!describes.has(path)) continue
+      // its models by their alias, or what it names in the list, as `modelsOf` some of its kinds or one kind's model
       const alias = clause.match(/models as (\w+)/)?.[1]
+      const names = [...clause.matchAll(/\b(?:as\s+)?(\w+)\b/g)].map(([, name]) => name)
+        .filter(name => !['as', 'import', 'default'].includes(name))
       const awaited = alias ? new RegExp(`\\b${alias}\\b`).test(requested)
         : /\bdescription\b|\bgrenadier\b/.test(clause) && /\bmodelsOf\(/.test(requested)
+          || names.some(name => name !== 'description' && new RegExp(`\\b${name}\\b`).test(requested))
       if (!awaited) problems.push(`${relative(root, file)} uses ${path} without requestModels`)
     }
     for (const [, path] of text.matchAll(/await import\(['`](\/core3d\/[^'`$]+(?:\$\{\w+\})?[^'`]*)['`]\)/g))

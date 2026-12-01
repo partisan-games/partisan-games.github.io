@@ -36,6 +36,13 @@ export const variants = {
   brkovi: { uniform: uniform('Radnička košulja, sive pantalone i siva kapa'), name: 'Grey cap · moustache', model: resistanceFighterModel, weapon: berthier, portrait: 'moustache', outfit: { [cap]: 0x8b9096, [trousers]: 0x858a93, [face]: moustache } },
   sivi: { uniform: uniform('Siva radnička košulja i tamne pantalone'), name: 'Grey shirt · MP40', model: resistanceFighterModel, weapon: mp40, outfit: { [shirt]: 0x89929a, [trousers]: 0x90999c } },
   oker: { uniform: uniform('Oker košulja, smeđe pantalone i kapa'), name: 'Ochre shirt · rifle', model: resistanceFighterModel, weapon: rifle, outfit: { [shirt]: 0xb29a69, [cap]: 0xa18b65, [trousers]: 0xc1af90 } },
+  // the crowd that sees the Partisan train off at Oštrelj, each in his own clothes (owner, 2026-12-01)
+  teget: { uniform: uniform('Teget košulja, smeđe pantalone i tamna kapa'), name: 'Navy shirt · rifle', model: resistanceFighterModel, weapon: rifle, outfit: { [shirt]: 0x3e4a5c, [trousers]: 0x6a5a45, [cap]: 0x34343a } },
+  lan: { uniform: uniform('Lanena košulja i tamne pantalone'), name: 'Linen shirt · Berthier', model: resistanceFighterModel, weapon: berthier, outfit: { [shirt]: 0xcdc4ae, [trousers]: 0x4a4a4c } },
+  ciglasti: { uniform: uniform('Crvenkastosmeđa košulja i sive pantalone'), name: 'Brick shirt · MP40', model: resistanceFighterModel, weapon: mp40, outfit: { [shirt]: 0x7a4334, [trousers]: 0x7e7d78 } },
+  zelenkasti: { uniform: uniform('Zelenkasta košulja, braon pantalone i kapa'), name: 'Green shirt · rifle', model: resistanceFighterModel, weapon: rifle, portrait: 'moustache', outfit: { [shirt]: 0x5c6147, [trousers]: 0x6e5a44, [cap]: 0x4f513d, [face]: moustache } },
+  sivomaslinasti: { uniform: uniform('Sivomaslinasta bluza i tamne pantalone, partizanska kapa'), name: 'Grey-olive uniform · rifle', model: lowpoly, weapon: rifle, outfit: { 'army.green': 0x5f5c4b, avocado: 0x45423a } },
+  peskasti: { uniform: uniform('Peskasta bluza i maslinaste pantalone, svetla kapa'), name: 'Sand uniform · Berthier', model: lowpoly, weapon: berthier, hatColor: 0x9a8f72, outfit: { 'army.green': 0x8f8467, avocado: 0x5a5a40 } },
 }
 
 export const infantryModels = [...new Set(Object.values(variants).flatMap(({ model, weapon }) => [model, weapon.model]))]

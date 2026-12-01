@@ -541,6 +541,9 @@ test('switching Koča variants keeps him in the same scene and pose', async t =>
   assert.deepEqual(view.mesh.position.toArray(), [2, 0, 1])
   assert.equal(view.actions.idle.time, .18)
   const { default: makeCharacter } = await import('/core3d/actor/characters/makeCharacter.js')
+  // a game's Nikoletina, who does not salute, loads the plain model
+  const { requestModels } = await import('/core3d/assets/models.js')
+  await requestModels(story.block.models)
   const runtime = makeCharacter(story.block.description)
   const runtimeSkin = runtime.model.mesh.getObjectByProperty('isSkinnedMesh', true)
   const runtimeClothes = runtimeSkin.material.find(({ name }) => name === '_1___Default')
@@ -566,7 +569,9 @@ test('the worker uses his rifle model with the pixel-art maps in the existing UV
   const stage = { add: (...items) => objects.push(...items), session: { scope: { add() {} } } }
   const body = await story.create(stage, 1, look.value, story.weapons[0].value)
   const [, view] = objects
-  const original = makeCharacter(description)
+  // the catalogue's soldier also salutes, so his model is the saluting one
+  const { saluting } = await import('/core3d/actor/characters/salute.js')
+  const original = makeCharacter(saluting(description))
   const maps = []
   view.mesh.traverse(part => {
     if (!part.isSkinnedMesh) return
@@ -850,7 +855,9 @@ test('Nikoletina keeps the same cap when switching weapons and trouser colors', 
 
   const { default: makeCharacter } = await import('/core3d/actor/characters/makeCharacter.js')
   const { loadedModel } = await import('/core3d/assets/models.js')
-  const source = loadedModel(story.block.description.model).getObjectByProperty('isSkinnedMesh', true)
+  const { saluting } = await import('/core3d/actor/characters/salute.js')
+  // the catalogue's soldier also salutes, so its model is the saluting one
+  const source = loadedModel(saluting(story.block.description).model).getObjectByProperty('isSkinnedMesh', true)
   const { geometry, material } = source
   geometry.computeBoundingBox()
   const capDrop = geometry.boundingBox.max.x - reshaped.boundingBox.max.x
@@ -865,6 +872,9 @@ test('Nikoletina keeps the same cap when switching weapons and trouser colors', 
   const brown = brownShader.uniforms.nikoletinaWool.value
   assert.ok(brown.x > brown.y && brown.y > brown.z)
 
+  // a game's Nikoletina, who does not salute, loads the plain model
+  const { requestModels } = await import('/core3d/assets/models.js')
+  await requestModels(story.block.models)
   const runtime = makeCharacter(story.block.description)
   const runtimeSkin = runtime.model.mesh.getObjectByProperty('isSkinnedMesh', true)
   assert.deepEqual(runtimeSkin.geometry.attributes.position.array, reshaped.attributes.position.array)

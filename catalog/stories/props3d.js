@@ -186,14 +186,16 @@ const ruins = Object.entries(drvarModule.drvarProps).map(([kind, { name, model }
   },
 }))
 
-/** A freight train, and each of its cars alone, as Operation Ratweek's trains are made of them. */
+/** A freight train, as Operation Ratweek's are, a Partisan forest train, and each of their cars alone. */
 const trains = [
-  { id: 'teretni-voz', name: 'Teretni voz', cars: undefined },
+  { id: 'teretni-voz', name: 'Teretni voz', cars: ['locomotive', 'boxcar', 'ore-car', 'boxcar'] },
+  { id: 'partizanski-voz', name: 'Partizanski voz', cars: ['narrow-locomotive', 'narrow-boxcar', 'narrow-boxcar', 'narrow-flatcar', 'narrow-flatcar'] },
   ...Object.entries(trainModule.railwayCars).map(([kind, { name }]) => ({ id: `vagon-${kind}`, name, cars: [kind] })),
 ].map(({ id, name, cars }) => ({
-  id, name, game: gameTitles('ratweek'), block: trainModule, stage: Stage3D, catalogGroup: ['Tenkovi i vozila', 'Vozovi'],
+  id, name, game: gameTitles(trainModule.railwayCars[cars[0]].narrow ? 'ostrelj' : 'ratweek'), block: trainModule, stage: Stage3D,
+  catalogGroup: ['Tenkovi i vozila', 'Vozovi'],
   create: async stage => {
-    await requestModels(trainModule.models)
+    await requestModels(trainModule.modelsOf(cars))
     const block = new Train(cars)
     stage.add(block)
     return block

@@ -68,6 +68,8 @@ Na početku svake runde Uprising in Montenegro i Syrmian Front kratko prikazuju 
 
 Scena je [partizanska železnica](ISTORIJA.md#partizanska-železnica-19411944--polazište-za-partisan-railway) oko Drvara i Oštrelja; godina 1942 na kartici je vreme kada je Vrhovni štab boravio u vagonima kod Oštrelja.
 
+**Scenografija:** 3D animacija u petlji, poput naslovne; šumska pruga na kamenitoj zaravni među gustim jelama, kao u Mliništu. Animacija je danju, kao na fotografijama, iako su vozovi uglavnom vozili noću. Stanica ima podignut kameni peron iste visine kao pod platformi, brvnaru i burad, a iza sporednog koloseka kamenitu kosinu sa jelama. Borci jedan po jedan izlaze iz mase na peronu i prelaze na platforme; kad se svi ukrcaju, voz napušta šumsku stanicu Oštrelj i odlazi na front, a masa ostaje i viče za njim. Svaki partizan ima svoju odeću i položaj: jedni stoje, drugi sede na sanducima ili na podu, neki leže, a gestovi (vikanje, aplauz, pesnica) dolaze retko i svakom u svoje vreme. Voz čine uskotračna lokomotiva, dva drvena zatvorena vagona i dve niske platforme sa borcima ([modeli](../core3d/actor/derived/Train.js)); na sporednom koloseku stanice stoje vagoni Vrhovnog štaba. Raspored, vožnja i kamera su u [sceni](../scenes/ostrelj/Main.js) ([fotografije](references/ww2-yu/partizanska-zeljeznica/README.md#slike-za-prizore)).
+
 ## Franjo Kluz
 
 **Okvir:** Franjo Kluz je 23. maja 1942. preleteo iz vazduhoplovstva NDH partizanima kod Prijedora ([činjenice](ISTORIJA.md#kozara-majjul-1942--polazište-za-franjo-kluz)); igra nije simulacija. Protivnici su nemačka pešadija, kamioni, tenk, oklopni voz, laka PVO i Bf 109; oklopni voz kod Kozare nije potvrđen, ali ostaje.

@@ -10,6 +10,7 @@ import { poseSurrender, surrenderArms } from '/core3d/actor/characters/surrender
 import { loadedModel, requestModels } from '/core3d/assets/models.js'
 import optimizeGeometry from '/core3d/assets/optimizeGeometry.js'
 import makeCharacter, { makeCharacterBody } from '/core3d/actor/characters/makeCharacter.js'
+import { saluting, salutingModels } from '/core3d/actor/characters/salute.js'
 import Character from '/core/gameplay/bodies/characters/Character.js'
 import CharacterModel from '/core3d/actor/characters/CharacterModel.js'
 import * as workerPipeModule from '/core3d/actor/derived/ww2/WorkerPipe.js'
@@ -115,7 +116,8 @@ const nikoletinaLook = { id: 'jugoslovenska', name: 'Jugosloven', value: { dress
 const outfitNames = {
   strelac: 'Osnovna', smedji: 'Braon bluza', mitraljezac: 'Teget pantalone', vuna: 'Vunena košulja',
   indigo: 'Plava košulja', zimski: 'Tamnomaslinasta bluza', maslinasti: 'Maslinasta bluza', brkovi: 'Siva kapa',
-  sivi: 'Siva košulja', oker: 'Oker košulja',
+  sivi: 'Siva košulja', oker: 'Oker košulja', teget: 'Teget košulja', lan: 'Lanena košulja', ciglasti: 'Crvenkasta košulja',
+  zelenkasti: 'Zelenkasta košulja', sivomaslinasti: 'Sivomaslinasta bluza', peskasti: 'Peskasta bluza',
 }
 /** The partisan infantry look `id` as the clothes alone, without the gun it was drawn with. */
 const clothesOf = (id, { outfit, hatColor, dress }) => ({ id, name: outfitNames[id], value: { outfit, hatColor, dress } })
@@ -138,9 +140,11 @@ const nikoletinaPixelLook = { id: 'pixel-art', name: 'Pixel art', uniform: nikol
 const character = (id, name, game, block, Character) => ({
   id, name, game, block, stage: Stage3D,
   create: async stage => {
-    await requestModels(block.models, { parallelAnimations: true })
+    // every soldier salutes here, though a game loads the salute only where it uses it (owner, 2026-12-01)
+    await requestModels(block.description ? salutingModels(block.models, block.description) : block.models,
+      { parallelAnimations: true })
     if (block.description) {
-      const { body, model } = makeCharacter(block.description)
+      const { body, model } = makeCharacter(saluting(block.description))
       stage.add(body, model)
       return body
     }
@@ -222,9 +226,12 @@ function infantryStory(id, name, game, block, portraitNames = {}) {
       { id: 'molotov', name: 'Molotovljev koktel', value: 'molotov' }] },
     create: async(stage, way, look, bomb = 'spoon') => {
       const grenadier = bomb === 'molotov' ? block.molotovThrower : block.grenadier
-      await requestModels([...block.models, ...look?.weapon ? [look.weapon.model] : [],
-        ...grenadier ? [grenadier.model, grenadeModels[bomb]] : []], { parallelAnimations: true })
-      const { body, model } = makeCharacter({ ...grenadier ?? block.description, dress: undefined })
+      const soldier = saluting(grenadier ?? block.description)
+      // the saluting model in place of the plain one, not beside it: each is a whole model with its clips
+      const models = grenadier ? [...block.models, soldier.model] : salutingModels(block.models, block.description)
+      await requestModels([...models, ...look?.weapon ? [look.weapon.model] : [],
+        ...grenadier ? [grenadeModels[bomb]] : []], { parallelAnimations: true })
+      const { body, model } = makeCharacter({ ...soldier, dress: undefined })
       if (grenadier) addGrenades(stage, body, model, bomb)
       stage.add(body, model)
       if ('crouched' in body) await fallFromCrouch(body, model)
@@ -347,8 +354,8 @@ const heavyPixelMaps = Object.fromEntries([
  * or, without them, in his own clothes.
  */
 async function createHeavyInfantry(stage, maps, module) {
-  await requestModels(module.models, { parallelAnimations: true })
-  const { body, model } = makeCharacter(module.description)
+  await requestModels(salutingModels(module.models, module.description), { parallelAnimations: true })
+  const { body, model } = makeCharacter(saluting(module.description))
   if (maps) {
     const textures = new Map()
     pixelOutfitLook(maps).value.dress(model.mesh, textures)
@@ -375,10 +382,11 @@ const germanRifleman = {
   ],
   // he throws a stick grenade, so it is tried here before a game hands him one (owner, 2026-11-29)
   async create(stage, way, pixelArt) {
-    const { grenadier, grenadierModel, models } = germanSoldierModule
-    await requestModels([grenadierModel, ...models.filter(model => model !== germanSoldierModule.meshModel), grenadeModels.stick],
+    const { grenadier, models } = germanSoldierModule
+    const soldier = saluting(grenadier)
+    await requestModels([soldier.model, ...models.filter(model => model !== germanSoldierModule.meshModel), grenadeModels.stick],
       { parallelAnimations: true })
-    const { body, model } = makeCharacter(grenadier)
+    const { body, model } = makeCharacter(soldier)
     addGrenades(stage, body, model, 'stick')
     const skin = model.mesh.getObjectByProperty('isSkinnedMesh', true)
     const original = skin.material
@@ -563,8 +571,8 @@ const chetnikRifleman = {
   lookLabel: 'Varijacije',
   looks: [{ id: 'original', name: 'Osnovna' }, chetnikPixelLook],
   async create(stage, way, look) {
-    await requestModels(chetnikModule.models, { parallelAnimations: true })
-    const { body, model } = makeCharacter(chetnikModule.description)
+    await requestModels(salutingModels(chetnikModule.models, chetnikModule.description), { parallelAnimations: true })
+    const { body, model } = makeCharacter(saluting(chetnikModule.description))
     const parts = model.mesh.getObjectsByProperty('isSkinnedMesh', true)
     const originals = parts.map(part => part.material)
     let dressed
@@ -614,8 +622,8 @@ export const ww2 = [
       { id: 'pixel-art', name: 'Pixel art', value: true },
     ],
     async create(stage, way, pixelArt) {
-      await requestModels(subaraModule.models, { parallelAnimations: true })
-      const { body, model } = makeCharacter({ ...subaraModule.description, dress: undefined })
+      await requestModels(salutingModels(subaraModule.models, subaraModule.description), { parallelAnimations: true })
+      const { body, model } = makeCharacter({ ...saluting(subaraModule.description), dress: undefined })
       stage.setLook = subaraModule.subaraLooks(model.mesh, stage.session.scope)
       stage.setLook(pixelArt)
       stage.add(body, model)

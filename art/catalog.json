@@ -3554,6 +3554,13 @@
        "folders": []
       },
       {
+       "name": "narrow-track",
+       "files": [
+        ["model.glb",0.2]
+       ],
+       "folders": []
+      },
+      {
        "name": "track",
        "files": [
         ["model.glb",0.9]
@@ -3788,9 +3795,37 @@
          "folders": []
         },
         {
+         "name": "narrow-boxcar",
+         "files": [
+          ["model.glb",0.4]
+         ],
+         "folders": []
+        },
+        {
+         "name": "narrow-flatcar",
+         "files": [
+          ["model.glb",0.6]
+         ],
+         "folders": []
+        },
+        {
          "name": "ore-car",
          "files": [
           ["model.glb",0.3]
+         ],
+         "folders": []
+        },
+        {
+         "name": "talyllyn",
+         "files": [
+          ["model.glb",0.5]
+         ],
+         "folders": []
+        },
+        {
+         "name": "type-159",
+         "files": [
+          ["model.glb",1.8]
          ],
          "folders": []
         }

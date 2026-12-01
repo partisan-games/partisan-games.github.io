@@ -9,8 +9,8 @@ import wreckFire from './wreckFire.js'
 import BarrelFlash, { barrelFlashes } from '/core3d/actor/BarrelFlash.js'
 
 /** The clips played once and held at their end; every other clip loops. */
-const once = ['attack', 'crouchAttack', 'attack2', 'special', 'throw', 'jump', 'hit', 'dead']
-const swings = ['attack', 'crouchAttack', 'attack2', 'special', 'throw']
+const once = ['attack', 'crouchAttack', 'attack2', 'special', 'salute', 'throw', 'jump', 'hit', 'dead']
+const swings = ['attack', 'crouchAttack', 'attack2', 'special', 'salute', 'throw']
 /** Seconds a clip takes to blend into the next. */
 const fade = .25
 /** A blow reaching farther than this, in metres, is a shot, and sparks where it ends. */
