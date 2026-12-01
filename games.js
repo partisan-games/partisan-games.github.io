@@ -4,7 +4,7 @@
  * (`npm run check` holds index.html to them).
  */
 export const games = {
-  ustanak: { year: '1941', title: '13 July Uprising', subtitle: 'Artillery Duel (2P)' },
+  ustanak: { year: '1941', title: 'Uprising in Montenegro', subtitle: 'Artillery Duel (2P)' },
   bunker: { year: '1941', title: 'Battle for Krupanj', subtitle: 'Destroy the Bunker' },
   '3d-tank': { year: '1941', title: 'Siege of Kraljevo', subtitle: 'Demolish Barricades' },
   'crveni-krst': { year: '1942', title: 'Breakout from Crveni Krst', subtitle: 'Escape Concentration Camp' },

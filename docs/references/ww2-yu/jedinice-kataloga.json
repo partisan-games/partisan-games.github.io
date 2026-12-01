@@ -1,6 +1,6 @@
 {
   "reviewed": "2026-11-29",
-  "scope": "Svi 2D i 3D likovi i njihovi izgledi. Vlasnik 2026-11-29 traži jedinicu za svakog Nemca, uključujući procenu prema uniformi i ulozi. Procene su vidljivo označene; izvor potvrđuje postojanje/ratni put jedinice, ne pripadnost generičkog modela. Ime, uniforma, jedinica, period, napomena i procena (identification) svakog lika su u kodu (katalog i core/actor/uniforms.js) i prikazuju se u Info; ovde su samo izvori o postojanju i ratnom putu jedinica i obrazloženja za likove bez utvrđene jedinice.",
+  "scope": "Svi 2D i 3D likovi i njihovi izgledi. Od 2026-12-01 opis uniforme nemačkih likova sledi ono što crtež pokazuje: jedinica se upisuje samo uz vidljive oznake ili istorijsku ličnost, a jedinice sličnog kroja sa jugoslovenskog ratišta su u polju candidates (core/actor/uniforms.js). Ovde su izvori o postojanju i ratnom putu jedinica i obrazloženja za likove bez utvrđene jedinice; ranije procene po nivou (717, 718, 117, Prinz Eugen, Einsatzgruppe) više nisu u kodu.",
   "sources": [
     {
       "url": "https://znaci.org/zb/4_4_25_2.pdf",

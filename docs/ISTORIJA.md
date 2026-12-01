@@ -65,7 +65,7 @@ Rečne teme u istoj grani uključuju Batinu, Virovitički mostobran i forsiranje
 - **Krupanj:** oslobođen je pre sredine septembra 1941; posle toga Tito dolazi u obližnje Stolice, gde je 26. septembra savetovanje glavnih štabova ([Stolice conference](https://en.wikipedia.org/wiki/Stolice_conference), [znaci.org](https://www.znaci.org/00001/53_9.pdf)).
 - **Nemačke snage u zapadnoj Srbiji:** 342. pešadijska divizija stiže iz Francuske u septembru 1941; prve operacije su joj evakuacija Šapca, čišćenje okuke Save i Drine (operacija „Mačva”) i Cera ([Bandenkampf 0359](https://bandenkampf.blogspot.com/2018/08/bk0359.html)). Objava ne pominje Krupanj.
 
-## Crna Gora, jul 1941 — polazište za 13 July Uprising
+## Crna Gora, jul 1941 — polazište za Uprising in Montenegro
 
 - **Početak i protivnik:** ustanak protiv italijanske okupacije počinje 13. jula 1941, dan posle skupštine na Cetinju koja je 12. jula pod italijanskim pokroviteljstvom proglasila „nezavisnu“ Crnu Goru ([Uprising in Montenegro (1941)](https://en.wikipedia.org/wiki/Uprising_in_Montenegro_(1941))). Brzo se diže oko 32.000 naoružanih ljudi.
 - **Tok:** ustanici oslobađaju veća mesta, među njima Berane, gde su zajedno sa komunistima učestvovale i snage Pavla Đurišića; zarobljeni italijanski vojnici drže se u logorima u Danilovgradu, Beranama, okolini Nikšića i na Brezi kod Kolašina ([Istorijski zapisi](https://istorijskizapisi.me/wp-content/uploads/2022/04/19-B-Miljic-231-253.pdf)).
