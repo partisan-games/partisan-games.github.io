@@ -84,7 +84,13 @@ Preuzeto drveće se u Blenderu sklapa iz izvornog fajla i izvozi kao GLB sa WebP
 
 Oštećenje raste redom, u 2D i 3D, u igrama i katalogu: tragovi metaka i ogoljena boja → trajni dim pri težem oštećenju → vatra i uništenje → hladna olupina. Postoji vidljiva faza oštećenja bez dima, a svaka kasnija zadržava prethodne tragove. Zajednički 2D pragovi su ispod 60% zdravlja za oštećenu sliku i ispod 50% za dim. Prašina i dim samog udara nisu trajno dimljenje.
 
-Minobacač nema gorivo koje bi održavalo vatru: oštećen i uništen zadržava nacrtane tragove, bez trajnog plamena. Uništenje bombom prikazuje prelomljenu cev, skršen dvonožac, oštećenu ploču i delove razbacane po tlu; položena cela cev nije uverljivo uništenje. `dead` dodaje blag prolazni dim koji se raziđe, a `wreck` prikazuje iste delove potpuno mirno, bez dima i plamena. Koristi se postojeći zajednički 2D prikaz dima; blag ili prolazan dim menja količinu i trajanje, ne uvodi zaseban izgled čestica. Kratak efekat udara nije požar.
+Minobacač nema gorivo koje bi održavalo vatru: oštećen i uništen zadržava nacrtane tragove, bez trajnog plamena. Uništenje bombom prikazuje prelomljenu cev, skršen dvonožac, oštećenu ploču i delove razbacane po tlu; položena cela cev nije uverljivo uništenje. `dead` dodaje blag prolazni dim koji se raziđe, a `wreck` prikazuje iste delove potpuno mirno, bez dima i plamena. Kratak efekat udara nije požar.
+
+Prolazni dim bez goriva ([FadingSmoke](../core/actor/effects/FadingSmoke.js)) koristi boju i bleđenje zajedničkog 2D dima, a menja veličinu, gustinu, pravac i trajanje čestica:
+
+- **Tok.** Izvor neko vreme ravnomerno ispušta čestice, pa prestaje, a dim se zatim polako gasi. Kad sav dim izađe odjednom, izgleda kao zbijen oblak.
+- **Pravac.** Dim se diže naviše, sporije od dima iz vatre i uz malo zanošenje u stranu. Ne širi se na sve strane kao plamen.
+- **Veličina i gustina.** Čestice su sitnije od dima iz vatre i dovoljno česte da se stapaju u trag. Retke krupne čestice izgledaju kao odvojeni krugovi, a prečeste kao gust, zbijen oblak.
 
 Uništenje dodaje garež, ogoljen materijal i oštećenu siluetu na tragove prvog pogotka. Ispravno, pogođeno i uništeno stanje porede se bez čestica, iz istog ugla i pod istim svetlom ([faze u katalogu](KATALOG.md#obavezne-faze-unistenja)). Kopnena vozila u katalogu imaju `dead` za bitku i **Olupinu** za scenografiju, bez vatre i dima.
 
