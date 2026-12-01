@@ -79,7 +79,7 @@ test('the existing bomber walks out of cover, throws once and his actual grenade
   assert.equal(scene.bomber.x, ambush.hiddenX)
   assert.equal(scene.bomber.grenades, 1)
   assert.equal(scene.bomber.grenade.bursts, 0)
-  assert.equal(scene.tanks.at(-1).actor.state, 'drive')
+  assert.equal(scene.tanks.at(-1).actor.state, 'move')
   assert.equal(scene.tanks.at(-1).actor.health.alive, true)
 })
 
@@ -94,7 +94,7 @@ test('the nearest guard reacts to the emerging bomber before the grenade is thro
   assert.equal(body, officer)
   assert.ok(body.shotsFired > 0)
   assert.equal(body.bullets, null)
-  assert.equal(body.kind.works, true)
+  assert.equal(body.kind.special, true)
   assert.equal(body.state, 'attack')
   assert.equal(body.vx, 0)
   assert.equal(body.forward, Math.sign(scene.bomber.x - body.x))
@@ -115,7 +115,7 @@ test('the tank escort turns on the bomber before the scene fades, without showin
       continue
     }
     assert.equal(body.forward, Math.sign(scene.bomber.x - body.x))
-    assert.equal(body.state, body.kind.weapon ? 'attack' : 'work')
+    assert.equal(body.state, body.kind.weapon ? 'attack' : 'special')
     assert.equal(body.vx, 0)
     assert.equal(body.bullets, null)
   }
@@ -123,6 +123,19 @@ test('the tank escort turns on the bomber before the scene fades, without showin
   scene.seek(ambush.end)
   assert.equal(scene.bomber.alive, true, 'the scene does not decide the bomber\'s fate')
   assert.equal(promoAt(ambush.end).showBattle, false)
+})
+
+test('the muzzle flash of a German is drawn at his own scale, near and far', async() => {
+  const { shot } = await import('/core/gameplay/bodies/soldiers/SideSoldier.js')
+  const { flashWidths } = await import('/core/actor/effects/MuzzleFlash.js')
+  const scene = new BattleScene()
+  for (const index of [0, 6]) {
+    const { body, view } = scene.infantry[index]
+    scene.seek(soldiers[index].phase + shot.aim + .05)
+    assert.equal(view.flash.visible, true, soldiers[index].kind)
+    const width = scene.projection(body).length(flashWidths.smallArm)
+    assert.ok(Math.abs(view.flash.width / width - 1) < .1, `${view.flash.width} px where his flash is ${width} px`)
+  }
 })
 
 test('the army advances left in world space while the camera passes through its ranks', () => {
@@ -153,14 +166,14 @@ test('the shared infantry owns its walk, kneel, fire and signal transitions', ()
     for (const { body, view } of scene.infantry) {
       seen.add(view.animation.name)
       assert.equal(body.bullets, null, 'promo gunfire plays without spawning flying bullets')
-      if (body.state === 'work') {
+      if (body.state === 'special') {
         assert.equal(body.vx, 0)
         assert.equal(body.shotsFired, 0)
       }
       if (body.state === 'kneel') assert.equal(body.vx, 0)
     }
   }
-  for (const name of ['walk', 'work', 'attack', 'kneel', 'crouchWalk', 'crouchAttack']) assert.ok(seen.has(name), name)
+  for (const name of ['walk', 'special', 'attack', 'kneel', 'crouchWalk', 'crouchAttack']) assert.ok(seen.has(name), name)
   assert.ok(scene.infantry.some(({ body }) => body.shotsFired > 0), 'the firing action still runs')
 })
 

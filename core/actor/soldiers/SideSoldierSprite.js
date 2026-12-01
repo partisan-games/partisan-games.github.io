@@ -2,7 +2,7 @@ import BodySprite from '../BodySprite.js'
 import ArtClip from '../ArtClip.js'
 import BulletSprite from '../projectiles/BulletSprite.js'
 import GrenadeSprite from '../projectiles/GrenadeSprite.js'
-import MuzzleFlash from '../effects/MuzzleFlash.js'
+import MuzzleFlash, { flashWidths } from '../effects/MuzzleFlash.js'
 import FallingBlood from '../effects/FallingBlood.js'
 import Sound from '/core/io/audio/SoundSource.js'
 
@@ -10,8 +10,6 @@ import Sound from '/core/io/audio/SoundSource.js'
 const stepEvery = .8
 /** Below this speed, in metres a second, he is not moving. */
 const still = .025
-/** How wide a muzzle flash is, in metres, unless the shot's clip says otherwise. */
-const flashWidth = .4
 /** Seconds and screen pixels a hit shakes a figure that has no hit drawn. */
 const flinch = { seconds: .32, pixels: 2 }
 const footsteps = ['footstep-gravel-02.mp3', 'footstep-gravel-03.mp3', 'footstep-gravel-04.mp3']
@@ -22,7 +20,7 @@ const footsteps = ['footstep-gravel-02.mp3', 'footstep-gravel-03.mp3', 'footstep
  * (`idle`), aiming (`aim`), walking (`walk`) or running (`run`) as far as he goes (`art.stride` metres a cycle),
  * kneeling (`kneel`) or rising (`standUp`), either played backwards for the other, firing level (`attack`) or raised
  * (`raisedAttack`) with his `art.sound` and a flash where the clip marks its `muzzle`, then aiming or at ease till the
- * next shot, or throwing his grenade for as long as his throw lasts, reloading (`reload`), working (`work`), hit
+ * next shot, or throwing his grenade for as long as his throw lasts, reloading (`reload`), doing his role's own action (`special`), hit
  * (`hit`) and fallen (`dead`), with the thud of `art.hitSound` and the blood of one who `art.bleeds`. Crouched, each
  * shows its crouching clip where one is drawn: `crouch` at ease, `crouchWalk`, `crouchAttack`, `crouchHit`,
  * `crouchDead`. In every atlas his body's box, `bounds`, is as tall as his body and stands on its bottom.
@@ -35,7 +33,7 @@ export default class SideSoldierSprite extends BodySprite {
     this.children.push(...this.sheets)
     const muzzle = this.sheetOf('attack')?.art.clips.attack.muzzle ?? this.sheetOf('crouchAttack')?.art.clips.crouchAttack.muzzle
     if (muzzle) {
-      this.flash = new MuzzleFlash(camera ?? { cameraX: 0, cameraY: 0 }, { width: projection.length(muzzle.flash ?? flashWidth) })
+      this.flash = new MuzzleFlash(camera ?? { cameraX: 0, cameraY: 0 })
       this.children.push(this.flash)
     }
     if (body.grenade) this.children.push(new GrenadeSprite(body.grenade, { projection, camera }))
@@ -120,7 +118,10 @@ export default class SideSoldierSprite extends BodySprite {
     this.syncViews(body.bullets?.projectiles ?? [], bullet => new BulletSprite(bullet, this.projection))
   }
 
-  /** The flash at the muzzle his shot's clip marks, pointing the way the barrel does. */
+  /**
+   * The flash at the muzzle his shot's clip marks, pointing the way the barrel does, as wide as the clip says in metres
+   * or a small arm's, at his scale now.
+   */
   startFlash() {
     const { muzzle } = this.sheetOf(this.attackName)?.art.clips[this.attackName] ?? {}
     if (!muzzle) return
@@ -129,7 +130,7 @@ export default class SideSoldierSprite extends BodySprite {
     const scale = this.scaleOf(art)
     const angle = muzzle.angle ?? 0
     this.flash.start({ x: x + way * (muzzle.x - art.anchor.x) * scale, y: y + (muzzle.y - art.anchor.y) * scale },
-      way > 0 ? angle : Math.PI - angle)
+      way > 0 ? angle : Math.PI - angle, this.projection.length(muzzle.flash ?? flashWidths.smallArm))
   }
 
   /** The clip `name` as he stands or crouches now: crouched, its crouching clip where one is drawn. */
@@ -163,7 +164,7 @@ export default class SideSoldierSprite extends BodySprite {
     // Keep the held/empty hand in sync with the grenade's release during a throw.
     const throwing = body.grenade && body.state === 'attack'
     if (!throwing && this.has(hit) && this.sinceHit < this.seconds(hit)) return { name: hit, time: this.sinceHit }
-    if (body.state === 'work') return { name: 'work', time: body.stateTime }
+    if (body.state === 'special') return { name: 'special', time: body.stateTime }
     if (body.state === 'standUp') return this.rising(body.stateTime)
     if (body.state === 'kneel') return this.kneeling(body.stateTime)
     if (body.state === 'reload') return this.has('reload') ? { name: 'reload', time: body.stateTime } : { name: this.attackName, time: 0 }
@@ -201,6 +202,8 @@ export default class SideSoldierSprite extends BodySprite {
       // raised, he holds the first frame of his raised shot, before its flash
       if (body.raised && this.has('raisedAttack')) return { name: this.pose('raisedAttack'), time: 0 }
       if (this.has('aim')) return { name: 'aim', time: body.stateTime }
+      // with no aim drawn, he holds the first frame of his shot, before its flash
+      if (this.has(this.attackName)) return { name: this.attackName, time: 0 }
     }
     return { name: this.pose('idle'), time: this.elapsed }
   }

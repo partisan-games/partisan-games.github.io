@@ -5,6 +5,7 @@ import { bodyImage } from '../wreckView.js'
 import ArtClip from '../ArtClip.js'
 import art from './sBoatArt.js'
 import geometry from '/core/gameplay/sBoatGeometry.js'
+import LaunchFlashes from '/core/actor/effects/LaunchFlashes.js'
 
 /**
  * How the German S-boat looks and sounds from above: its hull with its two deck guns turned to their aim, its engine
@@ -23,6 +24,7 @@ export default class SBoatSprite extends HullSprite {
     this.sinkingSound = new Sound('water-impact.mp3', { profile: 'impact', spatial: { getPosition: () => this.position } })
     this.sounds.push(this.shotSound, this.engineSound, this.sinkingSound)
     this.seen = { shots: body.shotsFired, alive: body.alive }
+    this.children.push(new LaunchFlashes(this, [body.bullets]))
     this.effects = { position: { z: -2 }, render: ctx => this.body.dead && renderSinking(ctx, this, this.body.stateTime) }
     this.children.push(this.effects)
   }

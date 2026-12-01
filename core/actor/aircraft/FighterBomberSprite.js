@@ -1,6 +1,7 @@
 import TopViewSprite from './TopViewSprite.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import AircraftPropellers from './AircraftPropellers.js'
+import { engineRunning } from '/core/gameplay/bodies/aircraft/parked.js'
 import aircraftDamage from './aircraftDamage.js'
 
 /**
@@ -49,8 +50,8 @@ export default class FighterBomberSprite extends TopViewSprite {
     super.update(dt)
     const { body, seen } = this
     this.smoky = body.alive
-    this.propellerTime += dt
-    this.propellers.update(dt, body.alive)
+    if (engineRunning(body)) this.propellerTime += dt
+    this.propellers.update(dt, engineRunning(body))
     if (body.shotsFired > seen.shots) this.gunSound.play()
     if (body.bombsDropped > seen.bombs) this.bombSound.play()
     Object.assign(seen, { shots: body.shotsFired, bombs: body.bombsDropped })

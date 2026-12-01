@@ -22,8 +22,8 @@ function createScene(t, chance) {
 }
 
 const target = () => document.createElement('div')
-/** Every grenade in flight lands now. */
-const land = scene => [...scene.thrown].forEach(grenade => grenade.update(1))
+/** Every bottle in flight lands now. */
+const land = scene => [...scene.thrown].forEach(bottle => bottle.update(1))
 /** A click at the screen point of the world point `x`, `y`. */
 const shoot = (scene, x, y) => scene.handleClick({ target: target(), pageX: x - scene.cameraX, pageY: y })
 
@@ -148,7 +148,8 @@ test('the street slides to its end; once its Germans have fallen the next street
   assert.ok(scene.ui.outro, 'the last street won is the victory')
 })
 
-test('the Panzer crosses the street, blocks bullets and stops after two bombs hit it', t => {
+test('the Panzer crosses the street, blocks bullets, and a Molotov cocktail stops it and burns it out', async t => {
+  const { burnTime } = await import('/core/actor/vehicles/CrossingVehicle.js')
   const scene = createScene(t, .9)
   scene.update(8, 0)
   assert.equal(scene.tank, null)
@@ -162,30 +163,35 @@ test('the Panzer crosses the street, blocks bullets and stops after two bombs hi
   shoot(scene, tank.x, y)
   const whole = tank.health.maximum
   assert.equal(tank.health.current, whole)
-  const throwBomb = () => scene.handleAuxClick({
-    target: target(), button: 2, pageX: tank.x - scene.cameraX, pageY: y, preventDefault() {},
-  })
-  throwBomb()
-  assert.equal(tank.health.current, whole, 'the grenade is still in the air')
-  land(scene)
-  assert.ok(tank.health.current < whole && !tank.destroyed, 'a bundle of grenades damages it')
-  assert.equal(scene.grenades, 2)
-  const grenadeButton = document.createElement('button')
-  grenadeButton.setAttribute('data-grenade', '')
-  scene.handleClick({ target: grenadeButton })
-  assert.equal(scene.grenadeArmed, true)
+  const molotovButton = document.createElement('button')
+  molotovButton.setAttribute('data-molotov', '')
+  scene.handleClick({ target: molotovButton })
+  assert.equal(scene.molotovArmed, true)
   shoot(scene, tank.x, y)
+  assert.equal(tank.burning, false, 'the bottle is still in the air')
+  const { poeni } = scene
   land(scene)
-  assert.equal(tank.destroyed, true)
-  assert.equal(scene.grenadeArmed, false)
-  assert.equal(scene.grenades, 1)
-  assert.equal(scene.fallen, 0, 'tank is outside the infantry quota')
+  assert.equal(scene.molotovArmed, false)
+  assert.equal(scene.molotovs, 2)
+  assert.equal(tank.burning, true)
+  assert.equal(tank.crewPose.crewName, 'hit', 'the commander looking out falls with it')
+  assert.equal(scene.poeni, poeni + 3)
   const stopped = tank.x
+  tank.update(burnTime / 2)
+  assert.equal(tank.x, stopped, 'set alight, it stops')
+  assert.ok(tank.health.current < whole && !tank.destroyed, 'it burns for a while')
+  scene.handleAuxClick({ target: target(), button: 2, pageX: tank.x - scene.cameraX, pageY: y, preventDefault() {} })
+  land(scene)
+  assert.equal(scene.poeni, poeni + 3, 'a burning tank scores once')
+  tank.update(burnTime / 2)
+  assert.equal(tank.destroyed, true)
+  assert.equal(tank.burning, false, 'its wreck is cold')
+  assert.equal(scene.fallen, 0, 'tank is outside the infantry quota')
   tank.update(1)
   assert.equal(tank.x, stopped)
   scene.startStage(1)
   assert.ok(!scene.children.includes(tank))
-  assert.equal(scene.grenades, 3)
+  assert.equal(scene.molotovs, 3)
 })
 
 test('a bullet in the commander looking out of the Panzer fells him as one German, and the tank drives on', async t => {
@@ -213,12 +219,12 @@ test('a bullet in the commander looking out of the Panzer fells him as one Germa
   assert.equal(tank.crewPose.crewName, 'dead')
 })
 
-test('shooting a supply crate opens it once and replenishes ammunition and grenades', t => {
+test('shooting a supply crate opens it once and replenishes ammunition and Molotov cocktails', t => {
   const scene = createScene(t, .9)
   const [crate] = scene.crates
   scene.cameraX = 20
   scene.ammunition = 5
-  scene.grenades = 0
+  scene.molotovs = 0
   shoot(scene, crate.x, crate.feet + 2)
   assert.equal(crate.state, 'closed')
   assert.equal(scene.ammunition, 4)
@@ -226,10 +232,10 @@ test('shooting a supply crate opens it once and replenishes ammunition and grena
   shoot(scene, crate.x, y)
   assert.equal(crate.state, 'open')
   assert.equal(scene.ammunition, 15)
-  assert.equal(scene.grenades, 1)
+  assert.equal(scene.molotovs, 1)
   shoot(scene, crate.x, y)
   assert.equal(scene.ammunition, 14)
-  assert.equal(scene.grenades, 1)
+  assert.equal(scene.molotovs, 1)
   scene.startStage(1)
   assert.ok(!scene.children.includes(crate))
   assert.ok(scene.crates.every(({ state }) => state === 'closed'))
@@ -249,7 +255,7 @@ test('an empty weapon reloads after a delay so the last crate cannot end the sta
   assert.equal(scene.ammunition, 24)
 })
 
-test('a grenade flies in an arc from the bottom of the screen, then fells the Germans round where it lands, behind cover too, but not those farther off', async t => {
+test('a Molotov cocktail flies in an arc from the bottom of the screen, then fells the Germans round where it lands, behind cover too, but not those farther off', async t => {
   const scene = createScene(t, .1)
   const sandbags = streets[0].spots.find(spot => spot.opening && spot.opening.top === undefined && spot.to - spot.from > 150)
   scene.cameraX = sandbags.from * scene.scale - 100
@@ -262,23 +268,24 @@ test('a grenade flies in an arc from the bottom of the screen, then fells the Ge
     && Math.abs((shown.view ?? shown).x - view.x) > 3 * metre)
   scene.handleAuxClick({ button: 2, target: target(), preventDefault() {},
     pageX: view.x + metre - scene.cameraX, pageY: near.view.opening.bottom + 5 })
-  assert.equal(near.body.alive, true, 'the grenade flies before it bursts')
-  const [grenade] = scene.thrown
-  const { flight } = await import('/scenes/otpisani/ThrownGrenade.js')
-  grenade.update(flight.duration / 2)
-  const middle = grenade.at(.5), straight = (grenade.from.y + grenade.to.y) / 2
+  assert.equal(near.body.alive, true, 'the bottle flies before it shatters')
+  const [bottle] = scene.thrown
+  const { flight } = await import('/scenes/otpisani/ThrownMolotov.js')
+  bottle.update(flight.duration / 2)
+  const middle = bottle.at(.5), straight = (bottle.from.y + bottle.to.y) / 2
   assert.ok(middle.y < straight, 'it flies in an arc above the straight way')
   assert.equal(near.body.alive, true)
-  grenade.update(flight.duration / 2)
+  bottle.update(flight.duration / 2)
   assert.equal(scene.thrown.size, 0)
   assert.equal(near.body.dead, true, 'a metre off, below the top of his cover')
   if (far) assert.equal(far.body.alive, true)
-  assert.equal(scene.grenades, 2)
+  assert.equal(scene.molotovs, 2)
   assert.equal(scene.fallen, 1)
 })
 
-test('on Terazije an armoured car and by Kalemegdan a half-track cross instead, shrug off bullets and fall to one grenade', async t => {
+test('on Terazije an armoured car and by Kalemegdan a half-track cross instead, shrug off bullets and burn out after one Molotov cocktail', async t => {
   const { default: CrossingArmoredCar } = await import('/scenes/otpisani/CrossingArmoredCar.js')
+  const { burnTime } = await import('/core/actor/vehicles/CrossingVehicle.js')
   for (const stage of [1, 2]) {
     const scene = createScene(t, .9)
     scene.startStage(stage)
@@ -293,9 +300,10 @@ test('on Terazije an armoured car and by Kalemegdan a half-track cross instead, 
     assert.equal(car.destroyed, false, 'a bullet glances off')
     scene.handleAuxClick({ target: target(), button: 2, pageX: car.x - scene.cameraX, pageY: y, preventDefault() {} })
     land(scene)
-    assert.equal(car.destroyed, true, 'one grenade wrecks it')
+    assert.equal(car.burning, true, 'one bottle sets it alight')
     const stopped = car.x
-    car.update(1)
+    car.update(burnTime)
+    assert.equal(car.destroyed, true)
     assert.equal(car.x, stopped)
   }
 })
@@ -342,12 +350,12 @@ test('every kind of German is drawn as tall as a man 1.8 m standing where he is,
   }
 })
 
-test('the music starts with the first thing the player does, a right-click grenade or the grenade button too', t => {
+test('the music starts with the first thing the player does, a right-click throw or the Molotov button too', t => {
   for (const act of [
     scene => scene.handleAuxClick({ target: target(), button: 2, pageX: 100, pageY: 100, preventDefault() {} }),
     scene => {
       const button = document.createElement('button')
-      button.setAttribute('data-grenade', '')
+      button.setAttribute('data-molotov', '')
       scene.handleClick({ target: button })
     },
   ]) {

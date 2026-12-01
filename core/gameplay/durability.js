@@ -36,8 +36,7 @@ export const durability = {
 /**
  * The damage of one hit of each kind of weapon on the same scale, and whether it is a `bullet`, which armour stops,
  * or an explosion: a rifle or machine-gun round fells a soldier in one or two hits, a stick grenade takes a fifth of a
- * light tank, a bundle of them, which partisans tied to break a tank, as much as a rocket, a 37 mm shell a third of a
- * light tank and a 75 mm shell half.
+ * light tank, a 37 mm shell a third of a light tank and a 75 mm shell half.
  */
 export const hits = {
   pistol: { damage: 40, bullet: true },
@@ -46,7 +45,6 @@ export const hits = {
   machineGun: { damage: 60, bullet: true },
   cannon20: { damage: 150, bullet: false },
   grenade: { damage: 160, bullet: false },
-  grenadeBundle: { damage: 800, bullet: false },
   shell37: { damage: 270, bullet: false },
   shell75: { damage: 400, bullet: false },
   rocket: { damage: 800, bullet: false },

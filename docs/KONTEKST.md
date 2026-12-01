@@ -145,7 +145,7 @@ Odbrana iz prvog lica u crkvenom dvorištu u Drvaru, 25. maja 1944 ([činjenice]
 
 **Igra:** pucačina po uzoru na mehaniku Operation Wolf. Prizor sam klizi kroz četiri ulice, redom borbi: Bulevar kralja Aleksandra, Terazije sa Palatom Albanijom, Kalemegdan i Savski most. Etapa traje dok igrač ne obori zadati broj Nemaca, koji izlaze na vrata, iza zaklona, u prozorima ili prelaze ulicu ([ulice](../scenes/otpisani/streets.js)). Po etapi ulicu prelazi jedno nemačko vozilo: Panzer III na Bulevaru i mostu, Sd.Kfz. 222 na Terazijama, Sd.Kfz. 251 na Kalemegdanu; puca dok je na vidiku, ali jedan prolaz ne može sam da ubije igrača. Metak u komandira koji viri iz kupole Panzera obara njega, a tenk vozi dalje.
 
-**Bombe** (desni klik ili dugme na dodir) obaraju pešake oko eksplozije, i iza zaklona, i uništavaju vozila; tenk izdrži više od oklopnog vozila ([vrednosti](../scenes/otpisani/Main.js)). Sanduci na ulici dopunjuju municiju i bombe.
+**Molotovljevi kokteli** (desni klik ili dugme na dodir) obaraju pešake oko mesta gde se flaša razbije, i iza zaklona, i pale vozilo u koje padnu: ono stane, prestane da puca i za nekoliko sekundi izgori u olupinu ([vrednosti](../core/actor/vehicles/CrossingVehicle.js)). Sanduci na ulici dopunjuju municiju i koktele.
 
 **Crvena armija:** jednom po ulici, kad nema nemačkog vozila, T-34-85 prođe u suprotnom smeru i obori nekoliko Nemaca; oni se računaju u kraj etape, ali ne u igračev rezultat.
 

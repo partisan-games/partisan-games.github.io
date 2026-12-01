@@ -1106,7 +1106,7 @@ export const actorArt = {
         ],
         'loop': false
       },
-      'work': {
+      'special': {
         'row': 5,
         'ms': [
           400.0,

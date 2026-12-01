@@ -6,6 +6,7 @@ import art from './shoreNestArt.js'
 import ShoreDestruction from './ShoreDestruction.js'
 import { nest } from '/core/gameplay/bodies/artillery/ShoreMachineGun.js'
 import { bodyImage } from '../wreckView.js'
+import LaunchFlashes from '/core/actor/effects/LaunchFlashes.js'
 
 /** How far the gun is drawn from its mount to its muzzle, in pixels, before it is scaled to its length. */
 const gunDrawn = art.gun.muzzle[0] - art.gun.anchor.x
@@ -30,6 +31,7 @@ export default class ShoreMachineGunSprite extends BodySprite {
     this.explosionSound = new Sound('explosion.mp3', { profile: 'explosion', spatial: { getPosition: () => this.position } })
     this.sounds.push(this.shotSound, this.fireSound, this.explosionSound)
     this.seen = { shots: body.shotsFired, alive: body.alive }
+    this.children.push(new LaunchFlashes(this, [body.bullets]))
   }
 
   fit() {

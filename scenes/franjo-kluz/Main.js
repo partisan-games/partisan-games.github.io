@@ -259,8 +259,9 @@ export default class FranjoKluzScene extends Scene2D {
 
   /** A gunner for an armed enemy: the flak leads the plane with its slow shell; the Ju 87s dive on it on the ground. */
   gunnerFor(body) {
-    if (body instanceof DiveBomber || body instanceof LevelBomber) return new Gunner(body, this.groundedPlane())
-    return new Gunner(body, this.player, body instanceof Flak ? lead(flak.shellSpeed) : undefined)
+    const rest = this.raiders.some(raider => raider.body === body) ? 'move' : 'idle'
+    if (body instanceof DiveBomber || body instanceof LevelBomber) return new Gunner(body, this.groundedPlane(), { rest })
+    return new Gunner(body, this.player, { rest, ...body instanceof Flak && { aim: lead(flak.shellSpeed) } })
   }
 
   /** Every living target whose body reaches into a burst at `point` is destroyed. */

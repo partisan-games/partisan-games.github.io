@@ -3,6 +3,7 @@ import Cooldown from '../../Cooldown.js'
 import ProjectilePool from '../projectiles/ProjectilePool.js'
 import Bullet from '../projectiles/Bullet.js'
 import { hits, toughness } from '../../durability.js'
+import { parked } from './parked.js'
 
 /**
  * A fighter that hunts a bomber, in the bomber's own frame, where the world flows past: it closes at `speed` metres a
@@ -22,6 +23,8 @@ export const interceptor = { speed: 45, turn: 1.2, range: 150, cone: .15, interv
 const turnToward = (from, to) => Math.atan2(Math.sin(to - from), Math.cos(to - from))
 
 const states = {
+  /** It stands parked. */
+  idle: parked,
   /** It flies straight on, wings level, holding its fire. */
   move: {
     update: (plane, dt) => plane.fly(0, dt),

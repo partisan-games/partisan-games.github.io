@@ -83,7 +83,7 @@ export default class ParachutistSprite {
 
   update(dt = 0) {
     const { body, canopy } = this
-    const airborne = body.feet > body.groundAt(body.x, body.z)
+    const airborne = !body.grounded
     canopy.visible = airborne
     canopy.position.set(body.x, body.feet, body.z)
     if (!airborne) {

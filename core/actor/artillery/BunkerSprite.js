@@ -8,6 +8,7 @@ import HitReaction from '../HitReaction.js'
 import atlasFrame from '../atlasFrame.js'
 import { actorArt } from '../reinforcementArt.js'
 import { houseBunkerPicture } from '/core/objects/Bunker.js'
+import LaunchFlashes from '/core/actor/effects/LaunchFlashes.js'
 
 /** How long the house's gunner lies, gun and all, in metres, as Za Trst draws him. */
 export const gunnerLength = 2.079
@@ -78,6 +79,7 @@ export default class BunkerSprite extends BodySprite {
     this.gunSound = new Sound('rifle.mp3', { profile: 'rifle', spatial: { getPosition: () => this.position } })
     this.sounds.push(this.gunSound)
     this.shotsSeen = body.shotsFired
+    this.children.push(new LaunchFlashes(this, [body.bullets]))
   }
 
   update(dt) {

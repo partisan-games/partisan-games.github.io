@@ -251,7 +251,7 @@ test('every registered damage picture preloads, appears only below half health, 
   }
 })
 
-test('partisan roles move, actually shoot, reject unsupported work/attack, and cannot resume after dying', () => {
+test('partisan roles move, actually shoot, reject unsupported special/attack, and cannot resume after dying', () => {
   for (const role of ['runner', 'lmg', 'rear', 'loader']) {
     const body = new SideSoldier({ kind: sideSoldiers[role], role, groundAt: () => 2 })
     assert.equal(body.y, 2.9)

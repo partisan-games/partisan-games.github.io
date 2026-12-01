@@ -19,7 +19,7 @@ export default class ReliefTank extends CrossingVehicle {
     const sprite = new AdvanceSprite('t34')
     super({ ...place, speed, length: sprite.worldWidth, gun: new VehicleGun({ first, interval, shells }) })
     this.sprite = sprite
-    this.children = [...sprite.children]
+    this.children.push(...sprite.children)
     this.shotSound = new Sound('cannon-shot.mp3', { profile: 'cannon', spatial: { getPosition: () => ({ x: this.x, y: this.feet }) } })
     this.sounds = [this.shotSound]
     this.onShot = onShot

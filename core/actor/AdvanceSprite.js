@@ -24,11 +24,22 @@ export default class AdvanceSprite {
     return width * this.height / standingPixels
   }
 
+  /**
+   * The commander's pose `sinceHit` seconds after a hit, or looking out `time` into his idle while it is null: he takes
+   * the hit, then hangs over the hatch.
+   */
+  crewPose(sinceHit, time) {
+    if (!this.crew || sinceHit === null) return { crewName: 'idle', crewTime: time }
+    const hit = this.crew.seconds('hit')
+    return sinceHit < hit ? { crewName: 'hit', crewTime: sinceHit } : { crewName: 'dead', crewTime: sinceHit - hit }
+  }
+
+  /** The hull, or its wreck in the `dead` condition, with the commander unless he is not `crewVisible`. */
   draw(ctx, { name, time, x, y, scale, flip = 1, crewName = 'idle', crewTime = time, crewVisible = true, condition }) {
     const scaleX = scale * this.height / this.sheet.art.standingPixels
     const pose = { time, x, y, scaleX, flip }
-    if (condition === 'dead') return this.damage.draw(ctx, { ...pose, name: condition })
-    this.sheet.draw(ctx, { ...pose, name })
+    if (condition === 'dead') this.damage.draw(ctx, { ...pose, name: condition })
+    else this.sheet.draw(ctx, { ...pose, name })
     if (condition === 'damaged') this.damage.draw(ctx, { ...pose, name: condition })
     if (this.crew && crewVisible) {
       const { crewAnchor, anchor } = this.sheet.art

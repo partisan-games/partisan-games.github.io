@@ -62,7 +62,7 @@ test('airfield loaders work in peace and take cover during a raid while the new 
   assert.ok(loaders.length > 0 && gunners.length > 0)
   t.mock.method(scene.guard, 'underAttack', () => false)
   play(scene, .1)
-  assert.ok(loaders.every(({ body }) => body.state === 'work' && body.shotsFired === 0))
+  assert.ok(loaders.every(({ body }) => body.state === 'special' && body.shotsFired === 0))
   t.mock.method(scene.guard, 'underAttack', () => true)
   play(scene, .1)
   assert.ok(loaders.every(({ body }) => body.state === 'idle' && body.shotsFired === 0))

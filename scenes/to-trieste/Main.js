@@ -354,7 +354,7 @@ export default class ToTriesteScene extends Scene2D {
     // a fighter flies past the plane at its height and fires at it on the way
     if (this.flying) {
       body.y = this.player.y
-      const controllers = [new Interceptor(body, { plane: this.player }), new Gunner(body, this.player, lead(fighterGun.speed))]
+      const controllers = [new Interceptor(body, { plane: this.player }), new Gunner(body, this.player, { aim: lead(fighterGun.speed), rest: 'move' })]
       return { sort: 'plane', kind, body, view, controllers }
     }
     const strafer = new Strafer(body, this.player, { sees: this.sees, viewWidth: () => toMeters(viewport.width),

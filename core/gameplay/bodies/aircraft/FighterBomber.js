@@ -5,6 +5,7 @@ import ProjectilePool from '../projectiles/ProjectilePool.js'
 import Bullet from '../projectiles/Bullet.js'
 import { hullEntry } from '../projectiles/hits.js'
 import { durability, hits, toughness } from '../../durability.js'
+import { parked } from './parked.js'
 
 /**
  * A fighter-bomber seen from above, measured from the earlier pixel plane at 10 px a metre and 60 frames a second:
@@ -31,6 +32,7 @@ export const fireLevels = [
 
 /** The plane flies as it is steered; set to attack, it also fires as often as it reloads; or it is shot down. */
 const states = {
+  idle: parked,
   move: {},
   attack: { update: plane => plane.shoot() },
   dead: {},

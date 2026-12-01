@@ -5,6 +5,8 @@ import spriteArt from '/core/actor/spriteArt.js'
 
 const art = spriteArt['muzzle-flash']
 const duration = art.clips.fire.seconds
+/** How wide a flash is, in metres: a small arm's and a gun's. */
+export const flashWidths = { smallArm: .4, cannon: .8 }
 
 /** One flash anchored at the gun's muzzle; World advances it once with its owning gun. */
 export default class MuzzleFlash extends Sprite {
@@ -24,13 +26,21 @@ export default class MuzzleFlash extends Sprite {
     return outsideView(this, this.camera)
   }
 
-  start({ x, y }, angle) {
+  /** Shows it from the start at the muzzle `x`, `y`, pointing `angle`, `width` pixels wide if given, as the gun is seen now. */
+  start({ x, y }, angle, width) {
+    if (width !== undefined) this.resize(width)
     this.setPosition(x, y)
     this.angle = angle
     this.age = 0
     this.reset()
     this.setAnimation('fire', false)
     this.show()
+  }
+
+  resize(width) {
+    this.pixelScale = width / art.frame.width
+    this.width = width
+    this.height = art.frame.height * this.pixelScale
   }
 
   update(dt) {

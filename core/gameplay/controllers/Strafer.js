@@ -12,7 +12,7 @@ export const strafe = { speed: 7.39, nearest: 7.92, farthest: 44.88, farthestVie
  * dive, firing while the target lives, the fighter `sees(target)` and its nose is on it, and level again once near it or
  * low enough. It dives on the target itself, or where `aim(target, body)` gives, such as `lead` of `Gunner`.
  * `viewWidth()` gives the width of the view in metres. The body has `x`, `y`, `forward`, `pitch`, `alive`,
- * `steer(vx, vy)`, `setState` and the states `idle` and `fire`; the target has `x`, `y` and `alive`.
+ * `steer(vx, vy)`, `setState` and the states `move` and `attack`; the target has `x`, `y` and `alive`.
  */
 export default class Strafer {
   constructor(body, target, { sees, viewWidth, groundAt = () => 0, aim = target => target }) {
@@ -42,6 +42,6 @@ export default class Strafer {
     this.pitch += Math.max(-step, Math.min(step, wanted - this.pitch))
     body.steer(body.forward * strafe.speed * Math.cos(this.pitch), strafe.speed * Math.sin(this.pitch))
     const onTarget = Math.abs(this.pitch - sight) <= strafe.aim
-    body.setState(this.phase === 'dive' && target.alive && this.sees(target) && onTarget ? 'attack' : 'idle')
+    body.setState(this.phase === 'dive' && target.alive && this.sees(target) && onTarget ? 'attack' : 'move')
   }
 }

@@ -1,18 +1,21 @@
 import { assets } from '/config.js'
-import { grenadePicture as picture } from '/core/actor/projectiles/GrenadeSprite.js'
+
+/** The lit bottle, its prepared picture in pixels, with the transparent border round it. */
+const picture = { src: 'game-ready/predmeti/molotov/lit.webp', size: 40 }
 
 /**
- * How a thrown grenade flies: `duration` seconds, its arc rising `rise` of the way's length over the straight line,
- * tumbling `tumble` turns a second, drawn `near` times its picture's size as it leaves the hand.
+ * How a thrown bottle flies: `duration` seconds, its arc rising `rise` of the way's length over the straight line,
+ * tumbling `tumble` turns a second, drawn `near` times its size where it lands as it leaves the hand, and `far` times
+ * its picture's size where it lands, about as big as a bottle beside the Germans there.
  */
-export const flight = { duration: .4, rise: .35, tumble: 2, near: 4 }
+export const flight = { duration: .4, rise: .35, tumble: 2, near: 4, far: .8 }
 
 /**
- * A hand grenade the player throws from the bottom of the screen, `from`, to where he aimed, `to`, both points of the
- * world: it flies in an arc, tumbling and shrinking with the distance to its picture's own size, and calls
- * `onLand(to)` once it lands there.
+ * A lit Molotov cocktail the player throws from the bottom of the screen, `from`, to where he aimed, `to`, both points
+ * of the world: it flies in an arc, tumbling and shrinking with the distance, and calls `onLand(to)` once it shatters
+ * there.
  */
-export default class ThrownGrenade {
+export default class ThrownMolotov {
   constructor({ from, to, onLand }) {
     Object.assign(this, { from, to, onLand })
     this.time = 0
@@ -42,14 +45,13 @@ export default class ThrownGrenade {
     if (this.landed || !this.image.naturalWidth) return
     const share = this.time / flight.duration
     const { x, y } = this.at(share)
-    const size = flight.near + (1 - flight.near) * share
+    const size = flight.far * (flight.near + (1 - flight.near) * share)
     ctx.save()
     ctx.translate(x, y)
     ctx.rotate(this.time * flight.tumble * Math.PI * 2)
     ctx.scale(size, size)
     ctx.imageSmoothingEnabled = false
-    ctx.drawImage(this.image, picture.x, picture.y, picture.width, picture.height,
-      -picture.width / 2, -picture.height / 2, picture.width, picture.height)
+    ctx.drawImage(this.image, -picture.size / 2, -picture.size / 2)
     ctx.restore()
   }
 }

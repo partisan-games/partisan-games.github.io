@@ -1,5 +1,6 @@
 import TopViewSprite from './TopViewSprite.js'
 import AircraftPropellers from './AircraftPropellers.js'
+import { engineRunning } from '/core/gameplay/bodies/aircraft/parked.js'
 import Sound from '/core/io/audio/SoundSource.js'
 
 /** The pictures each kind of attack plane is drawn as, one picked for each plane. */
@@ -33,8 +34,8 @@ export default class AttackPlaneSprite extends TopViewSprite {
   update(dt) {
     super.update(dt)
     const { body, seen } = this
-    this.propellers.update(dt, body.alive)
-    this.engineSound.setPlaying(body.alive)
+    this.propellers.update(dt, engineRunning(body))
+    this.engineSound.setPlaying(engineRunning(body))
     if (body.shotsFired > seen.shots) this.shotSound.play()
     if (seen.alive && body.dead) this.explosionSound.play()
     Object.assign(seen, { shots: body.shotsFired, alive: body.alive })

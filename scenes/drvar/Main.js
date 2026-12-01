@@ -493,7 +493,7 @@ export default class DrvarScene extends Scene3D {
    * himself, his part over, leaves the game.
    */
   landJumpers() {
-    for (const body of this.enemies.filter(enemy => enemy instanceof Parachutist && enemy.feet <= groundAt(enemy.x, enemy.z)
+    for (const body of this.enemies.filter(enemy => enemy instanceof Parachutist && enemy.grounded
       && (enemy.dead || this.views.get(enemy)?.landingFinished))) {
       this.enemies.splice(this.enemies.indexOf(body), 1)
       const jumperView = this.views.get(body)

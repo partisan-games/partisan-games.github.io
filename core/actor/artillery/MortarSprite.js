@@ -5,6 +5,7 @@ import Sound from '/core/io/audio/SoundSource.js'
 import { mortarShape } from '/core/gameplay/bodies/artillery/Mortar.js'
 import { damageVisible } from '/core/actor/wreckView.js'
 import FadingSmoke from '/core/actor/effects/FadingSmoke.js'
+import LaunchFlashes, { cannonFlash } from '/core/actor/effects/LaunchFlashes.js'
 
 const folder = 'game-ready/artiljerija/minobacac/'
 
@@ -25,6 +26,7 @@ export default class MortarSprite extends BodySprite {
     this.shotSound = new Sound('cannon-shot.mp3', { volume: .7, profile: 'cannon', spatial: { getPosition: () => this.muzzle } })
     this.sounds.push(this.shotSound)
     this.shotsSeen = body.shotsFired
+    this.children.push(new LaunchFlashes(this, [body.shells], cannonFlash))
     this.smoke = new FadingSmoke()
     this.stateSeen = null
     this.update(0)

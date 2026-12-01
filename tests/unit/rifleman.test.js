@@ -36,6 +36,30 @@ test('a soldier keeps his state: at ease he stands, set to move he walks the way
   assert.ok(Math.abs(soldier.x - (50 - sideSoldiers.rifleman.speed)) < 1e-6)
 })
 
+test('one shot stops him to aim, fires once and lets him walk on; set to attack he keeps firing', async() => {
+  const { shot } = await import('/core/gameplay/bodies/soldiers/SideSoldier.js')
+  const kind = sideSoldiers.germanInfantry
+  const { soldier, live } = soldierAlone({ kind })
+  soldier.setState('move')
+  live(.5)
+  assert.equal(soldier.fireOnce(), true)
+  assert.equal(soldier.fireOnce(), false, 'one shot at a time')
+  const { x } = soldier
+  live(shot.aim - .1)
+  assert.equal(soldier.shotsFired, 0, 'he aims first')
+  live(.2)
+  assert.equal(soldier.state, 'attack')
+  assert.equal(soldier.x, x, 'he stands to fire')
+  assert.equal(soldier.shotsFired, 1)
+  live(.2)
+  assert.equal(soldier.state, 'move')
+  soldier.setState('attack')
+  const fired = soldier.shotsFired
+  live(kind.weapon.interval * 2 + .1)
+  assert.equal(soldier.state, 'attack', 'set to attack, he does not go back')
+  assert.ok(soldier.shotsFired - fired >= 2)
+})
+
 test('a soldier aims only at a point above him, raising his rifle for a steep one, and faces it', () => {
   const { soldier } = soldierAlone()
   assert.equal(soldier.aimAt({ x: 40, y: 0 }), false, 'below him')

@@ -4,7 +4,7 @@
  * right after its standard name, a name of the block's own before the hit; names of one rank keep the block's order.
  */
 const standardOrder = ['idle', 'move', 'walk', 'run', 'drive', 'jump', 'crouch', 'kneel', 'standUp',
-  'aim', 'load', 'work', 'attack', 'attack2', 'special', 'hit', 'falling', 'dead', 'wreck']
+  'aim', 'load', 'attack', 'attack2', 'special', 'hit', 'falling', 'dead', 'wreck']
 
 const own = standardOrder.indexOf('hit') - .5
 

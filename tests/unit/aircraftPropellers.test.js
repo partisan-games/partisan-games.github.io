@@ -59,6 +59,53 @@ test('redrawn Bf 109 keeps its propeller on the registered hub and switches to a
   }
 })
 
+test('a Bf 109 shows a flash at its cowling guns on each round, ahead of the hub the way it flies, and none once shot down', async t => {
+  const { default: Fighter } = await import('/core/gameplay/bodies/aircraft/Fighter.js')
+  const { default: FighterSprite } = await import('/core/actor/aircraft/FighterSprite.js')
+  const session = new GameSession()
+  t.after(() => session.dispose())
+  for (const yaw of [0, Math.PI]) {
+    const body = new Fighter({ x: 10, y: 12, yaw, clock: session.clock })
+    const view = new FighterSprite(body, { projection: sideProjection({ pxPerMeter: 30.8, groundY: 700 }) })
+    loadAtlas(view, 404, 132)
+    view.update(.01)
+    const { flash } = view.gun
+    assert.equal(flash.visible, false)
+    body.shotsFired++
+    view.update(.01)
+    assert.equal(flash.visible, true)
+    const way = body.forward
+    assert.ok(way * (flash.x - view.x) > 0, 'on the nose')
+    assert.ok(way * (view.propeller.x - flash.x) > 0, 'behind the propeller hub')
+    assert.ok(Math.abs(Math.cos(flash.angle) - way) < 1e-8, 'pointing the way it flies')
+    body.takeHit(body.health.maximum)
+    view.update(.01)
+    assert.equal(flash.visible, false)
+  }
+})
+
+test('a plane seen from above shows a flash at each gun a round leaves, pointing its way', t => {
+  const session = new GameSession()
+  t.after(() => session.dispose())
+  const projection = topProjection({ pxPerMeter: 10 })
+  const body = new AttackPlane({ kind: attackPlaneKinds.boss, clock: session.clock, random: () => 0 })
+  const plane = new AttackPlaneSprite(body, { src: 'armies/nemci/avioni/he-111-odozgo.png', projection })
+  const flashes = plane.launchFlashes
+  flashes.update()
+  assert.equal(flashes.children.length, 0)
+  body.aim = { x: body.x + 20, z: body.z }
+  assert.ok(body.shoot())
+  plane.update(.01)
+  flashes.update()
+  const { launched } = body.bullets.projectiles[0]
+  const visible = flashes.children.filter(flash => flash.visible)
+  assert.equal(visible.length, attackPlaneKinds.boss.fire.spread.length, 'one for each round of the shot')
+  const at = projection.point(launched)
+  assert.ok(visible.every(flash => Math.hypot(flash.x - at.x, flash.y - at.y) < 1e-8))
+  flashes.update()
+  assert.equal(flashes.children.length, visible.length, 'no new flash without a new round')
+})
+
 test('both twin-engine hubs draw from the same atlas phase in the unchanged body coordinates', () => {
   for (const [src, size, hubs] of [
     ['bf-110', [354, 265], [[126.5, 29], [226.5, 29]]],

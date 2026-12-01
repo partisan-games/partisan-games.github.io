@@ -6,6 +6,7 @@ import ActorAtlas from '../ActorAtlas.js'
 import { actorArt } from '../reinforcementArt.js'
 import DamageSmoke from '../effects/DamageSmoke.js'
 import AircraftGun from './AircraftGun.js'
+import { engineRunning } from '/core/gameplay/bodies/aircraft/parked.js'
 import { damageVisible } from '../wreckView.js'
 
 /** A crash burst is drawn this far above the ground, in pixels, so the fire stands on it. */
@@ -27,17 +28,18 @@ const aircraftStates = (src, width, height, bounds, ground, more = {}) => ({
 })
 
 /**
- * The prepared plane atlases and the way each nose points: -1 to the
- * left, 1 to the right.
+ * The prepared plane atlases and the way each nose points: -1 to the left, 1 to the right; an armed one's guns fire
+ * from its `muzzle`, a point of its frame.
  */
 export const aircraftPictures = {
   he111: actorArt.he111,
   storch: actorArt.storch,
-  fiatCr42: aircraftStates('game-ready/avioni/fiat-cr42-states.webp', 704, 320, [80, 42, 624, 277], 288),
-  imamRo57: aircraftStates('game-ready/avioni/imam-ro57-states.webp', 1080, 352, [106, 40, 974, 302], 320),
+  fiatCr42: aircraftStates('game-ready/avioni/fiat-cr42-states.webp', 704, 320, [80, 42, 624, 277], 288, { muzzle: [112, 135] }),
+  imamRo57: aircraftStates('game-ready/avioni/imam-ro57-states.webp', 1080, 352, [106, 40, 974, 302], 320, { muzzle: [112, 165] }),
   // nose to the right; its propeller turns at the hub (383, 64) of the airframe, drawn at (34, 40) in the frame
   spitfire: aircraftStates('game-ready/avioni/spitfire-partisan-states.webp', 480, 192, [38, 44, 441, 149], 170, {
     facing: 1,
+    muzzle: [375, 128],
     layers: [{ name: 'propeller', image: 'assets/images/game-ready/avioni/spitfire-partisan-propeler-sprites.webp',
       frame: [26, 136], frames: 4, seconds: .12, mount: [417, 104], anchor: [13, 68], hideOn: ['wreck'] }],
   }),
@@ -60,15 +62,22 @@ export default class PictureAircraftSprite extends BodySprite {
     this.sheet = new ActorAtlas(picture)
     this.children.push(this.sheet)
     this.children.push(new DamageSmoke(this))
-    if (body.bullets) this.gun = new AircraftGun(this)
+    if (body.bullets) this.gun = new AircraftGun(this, { muzzle: picture.muzzle })
     this.elapsed = 0
+  }
+
+  /** The point `x`, `y` of its frame from the middle of the plane on the screen. */
+  artOffset(x, y) {
+    const [left, top, right, bottom] = this.sheet.art.bounds
+    return { x: (x - (left + right) / 2) * this.width / (right - left), y: (y - (top + bottom) / 2) * this.height / (bottom - top) }
   }
 
   update(dt) {
     super.update(dt)
-    this.elapsed += dt
+    // a parked plane holds its picture, its propeller still
+    if (!this.body.alive || engineRunning(this.body)) this.elapsed += dt
     const { body } = this
-    this.engineSound.setPlaying(body.alive)
+    this.engineSound.setPlaying(engineRunning(body))
     if (body.crashed && !this.crashSeen && body.state !== 'wreck') this.burst.start(this.x, this.y - burstLift)
     this.crashSeen = body.crashed
     this.visible = true

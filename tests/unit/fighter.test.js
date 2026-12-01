@@ -23,6 +23,40 @@ function fighterAlone({ way = -1, canFire = () => true, onCrash } = {}) {
   return { body, plane, live }
 }
 
+test('every plane flies in move and stands parked in idle, its engine off', async() => {
+  const { engineRunning } = await import('/core/gameplay/bodies/aircraft/parked.js')
+  const { default: AttackPlane } = await import('/core/gameplay/bodies/aircraft/AttackPlane.js')
+  const { default: DiveBomber } = await import('/core/gameplay/bodies/aircraft/DiveBomber.js')
+  const { default: LevelBomber } = await import('/core/gameplay/bodies/aircraft/LevelBomber.js')
+  const { default: Scout } = await import('/core/gameplay/bodies/aircraft/Scout.js')
+  for (const Plane of [Fighter, AttackPlane, DiveBomber, LevelBomber, Scout]) {
+    const body = new Plane({ x: 100, y: 20, clock: new GameClock() })
+    assert.equal(body.state, 'move', Plane.name)
+    assert.equal(engineRunning(body), true, Plane.name)
+    body.vx = body.vy = 10
+    body.setState('idle')
+    const { x, y } = body
+    body.update(1)
+    assert.deepEqual({ x: body.x, y: body.y }, { x, y }, `${Plane.name} parked stands still`)
+    assert.equal(engineRunning(body), false, Plane.name)
+  }
+})
+
+test('the 3D bomber and fighter park in idle too, standing still', async() => {
+  const { default: Warplane } = await import('/core/gameplay/bodies/aircraft/Warplane.js')
+  const { default: Interceptor } = await import('/core/gameplay/bodies/aircraft/Interceptor.js')
+  const bomber = new Warplane({ clock: new GameClock() })
+  const fighter3d = new Interceptor({ target: { x: 0, y: 50, z: -100 }, clock: new GameClock() })
+  assert.equal(bomber.state, 'move')
+  for (const body of [bomber, fighter3d]) {
+    body.steer?.({ across: 1, climb: 1 })
+    body.setState('idle')
+    const { x, y, z } = body
+    body.update(1)
+    assert.deepEqual({ x: body.x, y: body.y, z: body.z }, { x, y, z }, body.constructor.name)
+  }
+})
+
 test('a fighter aims only at a point within its cone ahead of its nose', () => {
   const { body } = fighterAlone()
   assert.equal(body.aimAt({ x: 80, y: 20 + 20 * Math.tan(fighter.cone * .9) }), true, 'inside the cone')

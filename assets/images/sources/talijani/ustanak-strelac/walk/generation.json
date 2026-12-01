@@ -59,7 +59,8 @@
   "history": "Uniform sources and their limits remain in ../generation.json. This adds no new historical unit attribution.",
   "sha256": {
     "poses.png": "6e7b19f8e559b2372108371eb141fee37ea7b193a465f04293336601e954c233",
-    "assets/images/game-ready/vojnici/italijanski-strelac-hod.webp": "924c1bb8189af8666cae9d6ea6f326cf9d9af1d98517eaa14a350c2a2834dd0b",
-    "assets/images/game-ready/vojnici/italijanski-strelac-sprites.webp": "0a834f418b93caac9edbc3688ac1c1f602313f77541550f0e6946b1ab56825b9"
+    "assets/images/game-ready/vojnici/italijanski-strelac-hod.webp": "e132d6f7619b9a66b4c5c811adf7d4468d1a6fa09b1fe8e85666d7da61d18fa1",
+    "assets/images/game-ready/vojnici/italijanski-strelac-sprites.webp": "63ce28e4b82f5afa8ec0334d5e28c67c2a7444098483cd273b2e79c4064398c1",
+    "assets/images/game-ready/vojnici/italijanski-strelac-standing.webp": "01a48871730bd142a91d74649929b3c847373fef1df65f2bfa737e59a7fe4453"
   }
 }

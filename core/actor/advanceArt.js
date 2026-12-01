@@ -46,7 +46,7 @@ const advanceArt = {
     clips: {
       idle: { row: 1, frameColumns: [10], ms: [1000], loop: true },
       walk: { row: 0, ms: [72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72], loop: true },
-      work: { row: 1, ms: [100, 140, 400, 400, 160, 200], loop: false },
+      special: { row: 1, ms: [100, 140, 400, 400, 160, 200], loop: false },
       hit: { row: 1, frameColumns: [6, 7, 8, 9], ms: [80, 80, 80, 100] },
       dead: { row: 2, ms: [120, 160, 200, 300] },
     },
@@ -146,7 +146,7 @@ const officerFront = {
   sound: advanceArt.officer.sound, soundVolume: advanceArt.officer.soundVolume,
   clips: {
     idle: { row: 0, frameColumns: [0, 3, 3, 0], ms: [700, 700, 700, 700], loop: true },
-    work: { row: 1, ms: [100, 240, 700, 360], loop: false },
+    special: { row: 1, ms: [100, 240, 700, 360], loop: false },
     hit: { row: 2, ms: [80, 80, 80, 100] },
     dead: { row: 3, ms: [120, 160, 200, 300] },
   },

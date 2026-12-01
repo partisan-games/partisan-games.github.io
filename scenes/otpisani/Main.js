@@ -10,9 +10,10 @@ import { showCrosshair, hideCrosshair } from '/core/io/crosshair.js'
 import { healthBar } from '/ui/components.js'
 import Health from '/core/gameplay/Health.js'
 import Explosion from '/core/actor/effects/Explosion.js'
+import { assets } from '/config.js'
+import { iconImages } from '/core/io/icons.js'
 import { gameplayInputAllowed } from '/core/io/inputContext.js'
 import { randomInRange } from '/core/utils.js'
-import { icons } from '/core/io/icons.js'
 import streets from './streets.js'
 import Panorama from './Panorama.js'
 import AmbushView from './AmbushView.js'
@@ -20,10 +21,9 @@ import CrossingTank from './CrossingTank.js'
 import CrossingArmoredCar from './CrossingArmoredCar.js'
 import SupplyCrate from '/core/objects/SupplyCrate.js'
 import { germanTrenchArt } from '/core/actor/soldiers/frontStandingArt.js'
-import ThrownGrenade from './ThrownGrenade.js'
+import ThrownMolotov from './ThrownMolotov.js'
 import ReliefTank from './ReliefTank.js'
 import { texts } from '/scenes/texts.js'
-import { hits } from '/core/gameplay/durability.js'
 import { uiTexts } from '/ui/texts.js'
 
 const text = texts.otpisani
@@ -43,9 +43,9 @@ const tankArrival = 9
  * it, a T-34 drives across the other way and fells a few of the Germans in sight.
  */
 const relief = { arrival: 24 }
-const supplies = { magazine: 24, roundsPerCrate: 12, grenades: 3, reloadTime: 1.6 }
-/** How far, in metres at each German's own distance, a hand grenade fells the men round where it bursts. */
-const grenadeReach = 2
+const supplies = { magazine: 24, roundsPerCrate: 12, molotovs: 3, reloadTime: 1.6 }
+/** How far, in metres at each German's own distance, a Molotov cocktail's fire fells the men round where it shatters. */
+const fireReach = 2
 const canShoot = ({ session, ui }) => session.state === 'running' && !ui.screen && !ui.ended && !ui.outro
 
 export default class OtpisaniScene extends Scene2D {
@@ -67,8 +67,8 @@ export default class OtpisaniScene extends Scene2D {
     this.defender = viewerTarget(this.health)
     this.audio = new Sound('otpisani.mp3', { stream: true, profile: 'music', loop: true })
     this.player.sounds.push(this.audio)
-    this.grenadeSound = new Sound('explosion.mp3')
-    this.player.sounds.push(this.grenadeSound)
+    this.fireSound = new Sound('fire-swoosh.mp3')
+    this.player.sounds.push(this.fireSound)
     this.blast = new Explosion(this, { scale: .65 })
     this.add(this.blast)
     this.spawned = 0
@@ -77,7 +77,7 @@ export default class OtpisaniScene extends Scene2D {
     /** The occupiers, `{ body, view, spot }`; a German in hiding has the spot he hides at. */
     this.occupiers = []
     this.crates = []
-    /** The grenades in flight, which burst once they land. */
+    /** The bottles in flight, which shatter in fire once they land. */
     this.thrown = new Set()
     /** How long each occupier still walking has walked, and how long he walks before he fires, in seconds. */
     this.walks = new Map()
@@ -105,10 +105,10 @@ export default class OtpisaniScene extends Scene2D {
     this.relief = null
     this.reliefTimer = 0
     this.reliefSent = false
-    this.grenades = supplies.grenades
+    this.molotovs = supplies.molotovs
     this.ammunition = supplies.magazine
     this.reloadTime = 0
-    this.grenadeArmed = false
+    this.molotovArmed = false
     this.blast.hide()
     this.stage = streets[index]
     this.stageIndex = index
@@ -301,36 +301,36 @@ export default class OtpisaniScene extends Scene2D {
     if (e.button !== 2 || !canShoot(this) || !gameplayInputAllowed(e.target)) return
     e.preventDefault()
     this.audio.setPlaying(true)
-    this.throwGrenade(e.pageX + this.cameraX, e.pageY + this.cameraY)
+    this.throwMolotov(e.pageX + this.cameraX, e.pageY + this.cameraY)
   }
 
-  /** The player throws a grenade from the bottom of the screen at `x`, `y`; it bursts once it lands. */
-  throwGrenade(x, y) {
-    if (this.grenades === 0) return
-    this.grenades--
-    this.grenadeArmed = false
-    const grenade = new ThrownGrenade({ from: { x: this.cameraX + this.width / 2, y: this.cameraY + this.height },
+  /** The player throws a Molotov cocktail from the bottom of the screen at `x`, `y`; it shatters once it lands. */
+  throwMolotov(x, y) {
+    if (this.molotovs === 0) return
+    this.molotovs--
+    this.molotovArmed = false
+    const bottle = new ThrownMolotov({ from: { x: this.cameraX + this.width / 2, y: this.cameraY + this.height },
       to: { x, y }, onLand: point => {
-        this.remove(grenade)
-        this.thrown.delete(grenade)
-        this.burstGrenade(point)
+        this.remove(bottle)
+        this.thrown.delete(bottle)
+        this.shatterMolotov(point)
       } })
-    this.thrown.add(grenade)
-    this.add(grenade)
+    this.thrown.add(bottle)
+    this.add(bottle)
   }
 
   /**
-   * A grenade bursts at `x`, `y`: it fells every German near it, behind cover too, and one thrown at a vehicle is a
-   * bundle of grenades, as the partisans tied them against tanks.
+   * A Molotov cocktail shatters in fire at `x`, `y`: it fells every German near it, behind cover too, and sets alight
+   * the vehicle it lands on, which burns out; a vehicle set alight scores as three Germans.
    */
-  burstGrenade({ x, y }) {
+  shatterMolotov({ x, y }) {
     this.blast.start(x, y)
-    this.grenadeSound.play()
-    if (this.tank?.blast(x, y, hits.grenadeBundle.damage) && this.tank.destroyed) this.poeni += 3
+    this.fireSound.play()
+    if (this.tank?.ignite(x, y)) this.poeni += 3
     for (const { body, view: shown } of this.occupiers) {
       const view = shown.view ?? shown
       const metre = view.height / body.size.height
-      if (body.alive && Math.hypot(x - view.x, y - this.middleOf(shown)) <= grenadeReach * metre) this.fell(body)
+      if (body.alive && Math.hypot(x - view.x, y - this.middleOf(shown)) <= fireReach * metre) this.fell(body)
     }
   }
 
@@ -356,15 +356,15 @@ export default class OtpisaniScene extends Scene2D {
   /** A shot hits a living German where he is seen: one in hiding only above his cover or inside his window. */
   handleClick(e) {
     if (!canShoot(this)) return
-    if (e.target.closest('[data-grenade]')) {
+    if (e.target.closest('[data-molotov]')) {
       this.audio.setPlaying(true)
-      if (this.grenades) this.grenadeArmed = !this.grenadeArmed
+      if (this.molotovs) this.molotovArmed = !this.molotovArmed
       return
     }
     if (e.target.closest('button, input, select, a, #ui, #modal, dialog')) return
     this.audio.setPlaying(true)
     const x = e.pageX + (this.cameraX ?? 0), y = e.pageY + (this.cameraY ?? 0)
-    if (this.grenadeArmed) return this.throwGrenade(x, y)
+    if (this.molotovArmed) return this.throwMolotov(x, y)
     if (this.ammunition === 0) return
     this.ammunition--
     if (this.ammunition === 0) this.reloadTime = supplies.reloadTime
@@ -373,7 +373,7 @@ export default class OtpisaniScene extends Scene2D {
     if (this.tank?.contains(x, y)) return
     if (this.crates.some(crate => crate.openAt(x, y))) {
       this.ammunition = Math.min(supplies.magazine, this.ammunition + supplies.roundsPerCrate)
-      this.grenades = Math.min(supplies.grenades, this.grenades + 1)
+      this.molotovs = Math.min(supplies.molotovs, this.molotovs + 1)
       this.reloadTime = 0
       return
     }
@@ -428,7 +428,7 @@ export default class OtpisaniScene extends Scene2D {
       <div class="top-right">
         ${healthBar(this.health.current / this.health.maximum)}
         <div>${this.reloadTime > 0 ? 'Reloading…' : `Ammo: ${this.ammunition}`}</div>
-        <button class="hud-button" data-grenade aria-label="Grenades" aria-pressed="${this.grenadeArmed}" ${this.grenades ? '' : 'disabled'}>${icons.grenade} ${this.grenades}</button>
+        <button class="hud-button" data-molotov aria-label="Molotov cocktails" aria-pressed="${this.molotovArmed}" ${this.molotovs ? '' : 'disabled'}><img src="${assets.images}${iconImages.molotov}" alt="" width="40" height="40"> ${this.molotovs}</button>
       </div>
     `
   }

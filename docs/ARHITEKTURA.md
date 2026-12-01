@@ -47,14 +47,14 @@ Naslovna animacija je režija postojećih aktera, kao nivo igre: raspored, kamer
 
 | Stanje | Ugovor |
 |---|---|
-| `idle` | Živ akter ne izvodi zadato kretanje ili napad. Ne zaustavlja automatski fiziku i inerciju. |
+| `idle` | Živ akter ne izvodi zadato kretanje ili napad. Ne zaustavlja automatski fiziku i inerciju. Avion u `idle` je parkiran: stoji, propeler miruje i motor se ne čuje; let je uvek `move`. |
 | `move` | Izvodi kretanje svoje vrste: hod, vožnju, plovidbu ili let. |
 | `attack` | Izvodi napad svoje vrste; kretanje može trajati istovremeno. |
 | `dead` | Nepovratno je borbeno onesposobljen; nova instanca ili izričit reset vraćaju život. |
 
 Kretanje, stav i radnja oružja ostaju odvojeni podaci. `walk`, `run` i `drive` opisuju klip ili vrstu pokreta, a ne paralelna osnovna stanja.
 
-Klipovi 2D crteža i 3D modela nose ista imena: `idle`, `walk`, `run`, `drive`, `attack`, `hit` i `dead`, a stav ili smer ide ispred osnovnog imena, u camelCase obliku: `crouchWalk`, `crouchAttack`, `aimWalk`, `raisedAttack`, `walkLeft`. Osnovna imena važe za stojeći stav; vojnik koji čuči ili kleči (`crouched`) dobija čučeći klip gde je nacrtan: `crouch` za mirovanje, `crouchWalk`, `crouchAttack`, `crouchHit`, `crouchDead`, a prelaz je `kneel` ili `standUp`, svaki unazad i za drugi smer. Nema starih sinonima (`move` za klip, `fire`, `death`, `pain`, `rest`) ni imena sa crticom; jedino bljesak pucnja, kao efekat a ne stanje, ima klip `fire`. Katalog na dugmadima prikazuje ova engleska imena, bez prevoda. Nišanjenje samo po sebi ne ispaljuje projektil. Završen napad vraća `move` ako se akter i dalje kreće, inače `idle`.
+Klipovi 2D crteža i 3D modela nose ista imena: `idle`, `walk`, `run`, `drive`, `attack`, `special`, `hit` i `dead`, gde je `special` posebna radnja uloge, kao utovar ili znak rukom, a stav ili smer ide ispred osnovnog imena, u camelCase obliku: `crouchWalk`, `crouchAttack`, `aimWalk`, `raisedAttack`, `walkLeft`. Osnovna imena važe za stojeći stav; vojnik koji čuči ili kleči (`crouched`) dobija čučeći klip gde je nacrtan: `crouch` za mirovanje, `crouchWalk`, `crouchAttack`, `crouchHit`, `crouchDead`, a prelaz je `kneel` ili `standUp`, svaki unazad i za drugi smer. Nema starih sinonima (`move` za klip, `fire`, `death`, `pain`, `rest`) ni imena sa crticom; jedino bljesak pucnja, kao efekat a ne stanje, ima klip `fire`. Katalog na dugmadima prikazuje ova engleska imena, bez prevoda. Nišanjenje samo po sebi ne ispaljuje projektil. Završen napad vraća `move` ako se akter i dalje kreće, inače `idle`.
 
 Smrt ima prvenstvo: jednom prekida nove napade, upravljanje i punjenje. Pad, potonuće, već ispaljeni projektili i završni efekti mogu se dovršiti; `dead` nije isto što i uklonjen objekat. Dodatne radnje, poput nišanjenja, punjenja i reakcije na pogodak, imaju sopstveno vreme i pravila prekida. Ponavljanje istog stanja ne restartuje njegov sat.
 

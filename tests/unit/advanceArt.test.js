@@ -155,7 +155,7 @@ test('the Panzer catalogue runs the commander hit and fall independently of the 
       drawImage: (image, x, y) => draws.push([image, x, y]) }
     assert.ok(actor.states.includes('commanderHit'))
     assert.equal(actor.acts, undefined)
-    actor.setState('drive')
+    actor.setState('move')
     actor.update(.11)
     actor.setState('commanderHit')
     assert.equal(actor.state, 'commanderHit')
@@ -179,6 +179,28 @@ test('the Panzer catalogue runs the commander hit and fall independently of the 
     actor.render(ctx)
     assert.deepEqual(draws.at(-1), [commander.image, 4, 4])
   }
+})
+
+test('the burning Panzer in the catalogue has its commander hanging dead over the hatch, and its cold wreck none', async t => {
+  createPageElements()
+  const { default: Flame } = await import('/core/actor/Flame.js')
+  t.mock.method(Flame.prototype, 'render', () => {})
+  const { vehicles } = await import('/catalog/stories/advance.js')
+  const story = vehicles.find(({ id }) => id === 'panzer-iii')
+  const actor = story.create({ width: 800, groundY: 500, add() {} }, 1)
+  const [, commander] = actor.children
+  for (const { image } of actor.children) Object.defineProperty(image, 'naturalWidth', { value: 672 })
+  const draws = []
+  const ctx = { save() {}, restore() {}, translate() {}, scale() {}, drawImage: (image, x, y) => draws.push([image, x, y]),
+    beginPath() {}, arc() {}, fill() {} }
+  actor.setState('dead')
+  actor.update(1)
+  actor.render(ctx)
+  assert.deepEqual(draws.filter(([image]) => image === commander.image).map(([, x, y]) => [x, y]), [[452, 276]])
+  draws.length = 0
+  actor.setState('wreck')
+  actor.render(ctx)
+  assert.equal(draws.filter(([image]) => image === commander.image).length, 0)
 })
 
 test('the Panzer catalogue fires from the existing barrel tip in both directions', async() => {
@@ -234,7 +256,7 @@ test('the T-34-85 catalogue uses the prepared drive and fire rows with a shared 
     const ctx = { save() {}, restore() {}, translate() {}, scale: flip => flips.push(flip),
       drawImage: (...args) => draws.push(args.slice(1)), fillRect: (...args) => flashes.push(args),
       createRadialGradient: () => ({ addColorStop() {} }) }
-    actor.setState('drive')
+    actor.setState('move')
     actor.update(.2)
     actor.render(ctx)
     actor.setState('attack')
@@ -272,7 +294,7 @@ test('the Panzer and T-34 catalogue use the same hull for burning and cold wreck
       drawImage(image, x, y) {
         draws.push([image, x, y])
       } }
-    actor.setState('drive')
+    actor.setState('move')
     assert.ok(actor.states.includes('wreck'))
     assert.equal(actor.takeHit(10), false)
     assert.equal(actor.health.current, 90)
@@ -290,11 +312,12 @@ test('the Panzer and T-34 catalogue use the same hull for burning and cold wreck
     assert.equal(actor.health.current, 0)
     assert.equal(actor.state, 'dead')
     actor.render(ctx)
-    actor.setState('drive')
+    actor.setState('move')
     actor.update(.5)
     actor.render(ctx)
     const wreckX = id === 'panzer-iii' ? 554 : 684
-    assert.deepEqual(draws, [[condition.image, wreckX, 4], [condition.image, wreckX, 4]])
+    assert.deepEqual(draws.filter(([image]) => image === condition.image), [[condition.image, wreckX, 4], [condition.image, wreckX, 4]])
+    if (id === 'panzer-iii') assert.ok(draws.some(([image]) => image === actor.children[1].image), 'its commander lies dead')
     assert.deepEqual(effects.splice(0), [true, false])
     actor.setState('wreck')
     actor.update(.5)
@@ -306,7 +329,7 @@ test('the Panzer and T-34 catalogue use the same hull for burning and cold wreck
 })
 
 test('the new catalog actors walk and signal from their own atlases in both directions', async() => {
-  for (const [id, kind, state, clip] of [['advance-strelac-ranac', 'backpack', 'move', 'walk'], ['advance-podoficir', 'officer', 'work', 'work']])
+  for (const [id, kind, state, clip] of [['advance-strelac-ranac', 'backpack', 'move', 'walk'], ['advance-podoficir', 'officer', 'special', 'special']])
     for (const way of [1, -1]) {
       const { body, view } = await staged(id, way)
       assert.equal(view.sheetOf(clip).art.src, art[kind].src)
@@ -334,10 +357,10 @@ test('the armed NCO shares his march between combat views and keeps his signalin
     body.setState('move')
     body.update(3)
     view.update(3)
-    body.setState('work')
+    body.setState('special')
     body.update(.8)
     view.update(.8)
-    assert.equal(view.animation.name, 'work')
+    assert.equal(view.animation.name, 'special')
     const column = combatView === 'front' ? 2 : 3
     assert.deepEqual(frame(), [column * (selected.width + 8) + 4, selected.height + 12, selected.width, selected.height])
     body.setState('move')
@@ -382,8 +405,8 @@ test('the NCO fires his rifle from the added attack atlas in both views and dire
     body.setState('move')
     view.update(0)
     assert.equal(view.animation.name, 'walk')
-    body.setState('work')
+    body.setState('special')
     view.update(0)
-    assert.equal(view.animation.name, 'work')
+    assert.equal(view.animation.name, 'special')
   }
 })

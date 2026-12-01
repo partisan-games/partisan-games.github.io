@@ -5,7 +5,7 @@ import Bombardier, { dropLead } from '/core/gameplay/controllers/Bombardier.js'
 /** A bomber that records its state and the points it sights; `ahead` is whether it can dive on them. */
 function fakeBomber({ ahead = true } = {}) {
   const bomber = {
-    alive: true, state: 'idle', aimed: [],
+    alive: true, state: 'move', aimed: [],
     aimAt(point) {
       bomber.aimed.push(point)
       return ahead
@@ -42,7 +42,7 @@ test('a bombardier flies on past a target behind, dead or out of sight', () => {
   ]) {
     bomber.state = 'attack'
     new Bombardier(bomber, target, { sees }).update()
-    assert.equal(bomber.state, 'idle', name)
+    assert.equal(bomber.state, 'move', name)
   }
 })
 
