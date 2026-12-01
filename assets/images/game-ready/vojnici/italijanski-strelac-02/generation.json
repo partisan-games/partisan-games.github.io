@@ -1,0 +1,208 @@
+{
+  "status": "catalog-candidate-art-prepared-review-pending",
+  "date": "2026-12-01",
+  "tool": "built-in image_gen",
+  "prompts": "prompts.json",
+  "sources": [
+    "combat-side-source.png",
+    "combat-front-source.png",
+    "motion-clean-source.png",
+    "crouch-clean-source.png",
+    "crouch-reactions-source.png",
+    "rise-clean-source.png"
+  ],
+  "outputs": [
+    "side.webp",
+    "front.webp",
+    "motion.webp",
+    "crouch.webp",
+    "crouchReactions.webp",
+    "rise.webp"
+  ],
+  "cell": [
+    288,
+    224
+  ],
+  "gutter": 4,
+  "anchor": [
+    144,
+    208
+  ],
+  "bounds": [
+    99,
+    28,
+    189,
+    208
+  ],
+  "standingPixels": 180,
+  "pixelsPerMetre": 100,
+  "bodyHeightMetres": 1.8,
+  "views": [
+    "side",
+    "front"
+  ],
+  "registration": "registration.json",
+  "clips": [
+    "idle",
+    "walk",
+    "run",
+    "crouch",
+    "standUp",
+    "attack",
+    "crouchAttack",
+    "hit",
+    "crouchHit",
+    "dead",
+    "crouchDead"
+  ],
+  "historicalReference": {
+    "title": "US War Department, Intelligence Bulletin, December 1942, pp.59?63",
+    "url": "https://www.bulletpicker.com/pdf/Intelligence-Bulletin-Vol-1-No-04.pdf",
+    "local": "reference.pdf",
+    "visual": "reference-uniform.png",
+    "figure": "3a left standard gray-green field uniform",
+    "army": "Regio Esercito",
+    "branch": "Infantry",
+    "period": "1941?1943",
+    "unit": null,
+    "rank": null,
+    "note": "Cut and cloth color supported; precise regimental collar insignia and national stars require further period/museum visual confirmation."
+  },
+  "styleReferences": [
+    "assets/images/armies/partizani/vojnici/partizan-14.png",
+    "assets/images/armies/nemci/vojnici/juris-01.png"
+  ],
+  "preparationPython": "from pathlib import Path\nfrom PIL import Image, ImageDraw, ImageChops\nimport json\nP=Path('assets/images/game-ready/vojnici/italijanski-strelac-02')\nW,H,G=288,224,4\nspecs={'side':('combat-side-source.png',4),'front':('combat-front-source.png',4),'crouch':('crouch-clean-source.png',4),'crouchReactions':('crouch-reactions-source.png',4),'motion':('motion-clean-source.png',4),'rise':('rise-clean-source.png',2)}\nframes={}; info={}\nfor key,(name,rows) in specs.items():\n im=Image.open(P/name).convert('RGBA'); cells=[]\n for row in range(rows):\n  for col in range(4):\n   x0=col*im.width//4+6; x1=(col+1)*im.width//4-6\n   y0=row*im.height//rows+6;y1=(row+1)*im.height//rows-6\n   death=(key in ['side','front'] and row==3) or (key=='crouchReactions' and row in [1,3])\n   if death and col>=2:\n    x0=round(im.width*(.475 if col==2 else .725));x1=round(im.width*(.725 if col==2 else 1))-2\n   f=im.crop((x0,y0,x1,y1));a=f.getchannel('A').point(lambda v:255 if v>=190 else 0)\n   # Remove isolated alpha specks and drawn cell borders, never repaint the figure.\n   aw,ah=a.size; raw=bytearray(a.tobytes())\n   # A faint generated grid intersects the last corpse cell; remove only line pixels outside the silhouette.\n   if key=='crouchReactions' and death and col==3:\n    for grid in range(1,4):\n     gx=round(grid*im.width/4)-x0\n     for xx in range(max(0,gx-3),min(aw,gx+4)):\n      for yy in range(ah):\n       left=raw[yy*aw+max(0,xx-6)];right=raw[yy*aw+min(aw-1,xx+6)]\n       if not left and not right:raw[yy*aw+xx]=0\n   pixels=raw; components=[]\n   for start in range(len(pixels)):\n    if not pixels[start]:continue\n    stack=[start];pixels[start]=0;component=[]\n    while stack:\n     z=stack.pop();component.append(z);x=z%aw\n     for nb in ([z-1] if x else [])+([z+1] if x+1<aw else [])+([z-aw] if z>=aw else [])+([z+aw] if z+aw<len(pixels) else []):\n      if pixels[nb]:pixels[nb]=0;stack.append(nb)\n    components.append(component)\n   components.sort(key=len,reverse=True); clean=bytearray(aw*ah)\n   main=components[0];mainset=set(main)\n   for component in components:\n    if len(component)<max(12,len(main)*.003):continue\n    xs=[z%aw for z in component];ys=[z//aw for z in component]\n    if max(xs)-min(xs)>aw*.9 and max(ys)-min(ys)<8:continue\n    for z in component:clean[z]=255\n   f.putalpha(Image.frombytes('L',(aw,ah),bytes(clean)));b=f.getchannel('A').getbbox()\n   cells.append((f,b,[x0,y0,x1,y1]))\n frames[key]=cells\n# Each sheet is registered by actual head size; final rising pose gives its standing height.\nbase=frames['side'][0][1];baseheight=base[3]-base[1];baseScale=180/baseheight\ndef helmet_width(cell,band):\n f,b,_=cell;hb=f.getchannel('A').crop((0,b[1],f.width,min(f.height,b[1]+band))).getbbox()\n return hb[2]-hb[0]\nbaseHead=helmet_width(frames['side'][0],round(baseheight*.16))\nscales={'side':baseScale,'front':180/(frames['front'][0][1][3]-frames['front'][0][1][1])}\nfor key in ['crouch','crouchReactions','motion']:\n scales[key]=baseScale*baseHead/helmet_width(frames[key][0],round(baseheight*.16))\nscales['rise']=180/(frames['rise'][3][1][3]-frames['rise'][3][1][1])\natlases={}; rendered={}\nfor key,cells in frames.items():\n cols=8 if key=='motion' else 4;rows=2 if key in ['motion','rise'] else 4\n atlas=Image.new('RGBA',(cols*(W+2*G),rows*(H+2*G)));poses=[];placements=[]\n for index,(f,b,sourceRect) in enumerate(cells):\n  s=scales[key]\n  # Idle frames retain one body height; other actions preserve their sheet's scale.\n  if key in ['side','front'] and index<4:s=180/(b[3]-b[1])\n  figure=f.crop(b);figure=figure.resize((round(figure.width*s),round(figure.height*s)),Image.Resampling.NEAREST)\n  death=(key in ['side','front'] and index//4==3) or (key=='crouchReactions' and index//4 in [1,3])\n  if death and index%4>=2:cx=(b[0]+b[2])/2\n  elif key=='motion':\n   hb=f.getchannel('A').crop((0,b[1],f.width,b[1]+round(baseheight*.16))).getbbox();cx=(hb[0]+hb[2])/2\n  else:\n   fb=f.getchannel('A').crop((0,b[3]-8,f.width,b[3])).getbbox();cx=(fb[0]+fb[2])/2\n  x=144-round((cx-b[0])*s);y=208-figure.height\n  assert 0<=x and x+figure.width<=W and 0<=y and y+figure.height<=H,(key,index,x,y,figure.size)\n  frame=Image.new('RGBA',(W,H));frame.paste(figure,(x,y));poses.append(frame)\n  atlas.paste(frame,((index%cols)*(W+8)+G,(index//cols)*(H+8)+G))\n  placements.append({'sourceRect':sourceRect,'sourceBounds':list(b),'scale':s,'paste':[x,y],'visible':list(frame.getchannel('A').getbbox())})\n # Keep head, boots, weapon and silhouette exactly fixed during breathing; use only generated chest pixels.\n if key in ['side','front']:\n  base=poses[0]; region=Image.new('L',(W,H));ImageDraw.Draw(region).rectangle((122,87,160,112),fill=255)\n  for index in range(1,4):\n   mask=ImageChops.multiply(region,ImageChops.multiply(base.getchannel('A'),poses[index].getchannel('A')))\n   stable=base.copy();stable.paste(poses[index],(0,0),mask)\n   protected=ImageChops.difference(stable,base);protected.putalpha(ImageChops.multiply(protected.getchannel('A'),ImageChops.invert(region)))\n   outside=ImageChops.multiply(ImageChops.difference(stable,base).convert('RGB').convert('L'),ImageChops.invert(region))\n   assert not outside.getbbox()\n   poses[index]=stable;atlas.paste(stable,(index*(W+8)+G,G))\n if key=='crouch':\n  for row in [0,2]:\n   base=poses[row*4];region=Image.new('L',(W,H));ImageDraw.Draw(region).rectangle((122,112,160,133),fill=255)\n   for col in range(1,4):\n    original=poses[row*4+col];mask=ImageChops.multiply(region,ImageChops.multiply(base.getchannel('A'),original.getchannel('A')))\n    stable=base.copy();stable.paste(original,(0,0),mask)\n    outside=ImageChops.multiply(ImageChops.difference(stable,base).convert('RGB').convert('L'),ImageChops.invert(region));assert not outside.getbbox()\n    poses[row*4+col]=stable;atlas.paste(stable,(col*(W+8)+G,row*(H+8)+G))\n out=P/(key+'.webp');atlas.save(out,lossless=True,exact=True,method=6)\n check=Image.open(out).convert('RGBA');assert check.tobytes()==atlas.tobytes()\n for row in range(rows):\n  for col in range(cols):\n   xx=col*(W+8);yy=row*(H+8);alpha=check.getchannel('A')\n   assert not any(alpha.crop(z).getbbox() for z in [(xx,yy,xx+W+8,yy+4),(xx,yy+H+4,xx+W+8,yy+H+8),(xx,yy,xx+4,yy+H+8),(xx+W+4,yy,xx+W+8,yy+H+8)])\n info[key]={'source':specs[key][0],'scale':scales[key],'atlas':[cols,rows],'placements':placements}\n rendered[key]=poses\n(P/'registration.json').write_text(json.dumps(info,indent=2)+'\\n',encoding='utf-8')\nsheet=Image.new('RGB',(1800,800),'#89887e');d=ImageDraw.Draw(sheet)\nchosen=[('side',0),('front',0),('side',4),('front',4),('crouch',0),('crouch',8),('motion',3),('motion',11),('side',15),('front',15),('crouchReactions',7),('crouchReactions',15)]\nfor n,(key,index) in enumerate(chosen):\n x=(n%6)*300;y=(n//6)*400;f=rendered[key][index];small=f;sheet.paste(small,(x,y+20),small);d.text((x+4,y+250),key+' '+str(index),fill='black')\n small=f.resize((round(W*.4),round(H*.4)),Image.Resampling.NEAREST);sheet.paste(small,(x,y+280),small)\nsheet.save(P/'comparison.png')\nprint(json.dumps({k:{'scale':v['scale'],'frames':len(v['placements'])} for k,v in info.items()}))\n",
+  "preparationUsage": "Run Python from repository root via stdin; writes only derived raster art and registration metadata.",
+  "checks": [
+    "Exact lossless RGBA roundtrip all six atlases",
+    "4px transparent gutters around every cel",
+    "Registered frames fit cell",
+    "180px standing height both views",
+    "Idle head/boots/weapon/silhouette pixels protected; only generated chest pixels vary",
+    "Comparison at gameplay and catalog scales",
+    "ESLint of registration and art data",
+    "Node import of art data: both views have all 11 clips and all image paths exist",
+    "Catalog create called for side and front; bodies and selected art views constructed successfully in Node without browser rendering"
+  ],
+  "notChecked": [
+    "Browser rendering and transitions (owner permission required)",
+    "Gameplay behavior and game tests belong to Claude"
+  ],
+  "consumers": {
+    "catalog": "catalog/stories/ustanak.js: italijanski-strelac-02",
+    "data": "catalog/stories/italianRifleman02Art.js",
+    "games": []
+  },
+  "remaining": [
+    "Browser visual review both views and directions",
+    "Claude: expose run alongside walk and verify stance-specific projectile origin (PLAN AR-04)",
+    "Confirm precise collar insignia"
+  ],
+  "rejectedAttempts": [
+    {
+      "reason": "First candidate too detailed for project style; original game actor preserved.",
+      "source": "C:/Users/Lenovo/.codex/generated_images/01a2329c-3428-7813-9536-74a24567e19a/exec-ff456821-b25d-4915-981f-64e9d25b9a4e.png"
+    },
+    {
+      "reason": "Red wound copied to healthy crouch/run; corrected with targeted imagegen edits.",
+      "sources": [
+        "crouch-source.png",
+        "motion-source.png"
+      ],
+      "corrected": [
+        "crouch-clean-source.png",
+        "motion-clean-source.png"
+      ]
+    },
+    {
+      "reason": "Blank faces in front rise poses; corrected with imagegen.",
+      "source": "rise-source.png",
+      "corrected": "rise-clean-source.png"
+    }
+  ],
+  "sha256": {
+    "combat-front-source.png": "f899210b2daaf861af54ff8266bccd679fb820c01c71aba3f15944646c4ff567",
+    "combat-side-source.png": "6ee4547a409f0af060a122ef0cb8beae2f309984b2a6482cca437bdc7672b08b",
+    "comparison.png": "03238c978f90acee1d5616a860bb1f77c805ceafd0ef8bc3fd9b420a38c19af0",
+    "crouch-clean-source.png": "fbee436e27f3d7f7d01427ab54c37273f9cf5cbb8e6e842c5fc108370553a33c",
+    "crouch-reactions-source.png": "3678d2ea8c3273759ce48faf4cab53301443c34cf8c149ae0a27abf5bca2c522",
+    "crouch-source.png": "311d29009291b01ce8ef9b4e759d0d39e33030cfa885ec0521d8f89764461e64",
+    "crouch.webp": "8d3dc6ac1950a98e98417cc53858ee394717da46bbd95a94c1ca55d61ce809c8",
+    "crouchReactions.webp": "4c7fb67326ce7d885294eaf84b37c4f0e68e1799d55b03fac4d6f45f21fea8c9",
+    "front.webp": "37521d6b0e2af1a96a70c639029fef99ab22429093d001e676c67d22acbfd383",
+    "identity.png": "1e8d4870cf37381f08c3d71af573d1b6baf77e153b89819e0b30b033a8b0413a",
+    "motion-clean-source.png": "fbf2956976b50c3a2c24fadab3bcf78b8652ddf96c5584ebce10246588d816d4",
+    "motion-source.png": "e6230c372ee630d8b4a6c11a8fa99a51c2e1ffbf144c9dded87123e6cb36fb50",
+    "motion.webp": "153e976ed267a3d9503342b8658038ee6354c099074321c247f6fb58e9a8bb01",
+    "reference-uniform.png": "95a220d3aaa77dbd846631452cbd6d9411a08862cd3a463b6a7514d294259005",
+    "reference.pdf": "259fad6454368c0deef23be5ba0489228dd16b690f28999a93d38a74efe5dd80",
+    "rise-clean-source.png": "cf0db03225ee9ec3ca0df530c9ba7c29a63676fd4d5afdb75007c68b9c372665",
+    "rise-source.png": "d86a9ab39540ade1c5a6162b75d054ac7e3e29e430a12fd9c6546a6190774788",
+    "rise.webp": "c6cff5f772a07026994dd77991acc9d1207828b066f5d197fc8cc4135a7bd5ad",
+    "side.webp": "9929f74354922a2fb3fe0149838e69b984b86c0e78f24db7dfe289216605c232"
+  },
+  "catalogSimulationWeapon": "Existing Kar98k simulation reused for catalog preview; Carcano data lack firing rate. See PLAN AR-04 for Claude.",
+  "sourceLineage": {
+    "combat-side-source.png": {
+      "prompt": "side",
+      "references": [
+        "assets/images/armies/partizani/vojnici/partizan-14.png",
+        "assets/images/armies/nemci/vojnici/juris-01.png",
+        "reference-uniform.png"
+      ]
+    },
+    "combat-front-source.png": {
+      "prompt": "front",
+      "references": [
+        "combat-side-source.png"
+      ]
+    },
+    "motion-source.png": {
+      "prompt": "motion",
+      "references": [
+        "combat-side-source.png"
+      ]
+    },
+    "motion-clean-source.png": {
+      "prompt": "motionFix",
+      "references": [
+        "motion-source.png"
+      ]
+    },
+    "crouch-source.png": {
+      "prompt": "crouch",
+      "references": [
+        "combat-side-source.png"
+      ]
+    },
+    "crouch-clean-source.png": {
+      "prompt": "crouchFix",
+      "references": [
+        "crouch-source.png"
+      ]
+    },
+    "crouch-reactions-source.png": {
+      "prompt": "crouchReactions",
+      "references": [
+        "identity.png"
+      ]
+    },
+    "rise-source.png": {
+      "prompt": "rise",
+      "references": [
+        "identity.png"
+      ]
+    },
+    "rise-clean-source.png": {
+      "prompt": "riseFix",
+      "references": [
+        "rise-source.png",
+        "combat-front-source.png"
+      ]
+    },
+    "identity.png": {
+      "preparation": "Crop first of 4 columns and first of 4 rows of combat-side-source.png, using integer floor cell boundaries."
+    }
+  }
+}
