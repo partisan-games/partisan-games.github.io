@@ -5,8 +5,7 @@ Ks 0.000000 0.000000 0.000000
 d 1.000000
 illum 2
 Ns 9.84916
-map_Kd bf109_03_H.jpg
-
+map_Kd bf109_03_H.webp
 newmtl mat_1-bf109_04_H.jpg
 Ka 0.000000 0.000000 0.000000
 Kd 0.698039 0.698039 0.698039
@@ -14,8 +13,7 @@ Ks 0.000000 0.000000 0.000000
 d 0.500000
 illum 2
 Ns 9.84916
-map_Kd bf109_04_H.jpg
-
+map_Kd bf109_04_H.webp
 newmtl mat_2-bf109_03_H.jpg
 Ka 0.000000 0.000000 0.000000
 Kd 0.698039 0.698039 0.698039
@@ -23,8 +21,7 @@ Ks 0.000000 0.000000 0.000000
 d 1.000000
 illum 2
 Ns 9.84916
-map_Kd bf109_03_H.jpg
-
+map_Kd bf109_03_H.webp
 newmtl mat_3-default-grey.jpg
 Ka 0.000000 0.000000 0.000000
 Kd 0.698039 0.698039 0.698039
@@ -32,5 +29,4 @@ Ks 0.000000 0.000000 0.000000
 d 1.000000
 illum 2
 Ns 9.84916
-map_Kd default-grey.jpg
-
+map_Kd default-grey.webp

@@ -5,8 +5,7 @@ Ks 0.000000 0.000000 0.000000
 d 1.000000
 illum 2
 Ns 9.84916
-map_Kd bypq_sl_boat01_08260933.jpg
-
+map_Kd bypq_sl_boat01_08260933.webp
 newmtl mat_1-bypq_sl_mutou01_08260933.jpg
 Ka 0.000000 0.000000 0.000000
 Kd 0.698039 0.698039 0.698039
@@ -14,8 +13,7 @@ Ks 0.000000 0.000000 0.000000
 d 1.000000
 illum 2
 Ns 9.84916
-map_Kd bypq_sl_mutou01_08260933.jpg
-
+map_Kd bypq_sl_mutou01_08260933.webp
 newmtl mat_2-default-grey.jpg
 Ka 0.000000 0.000000 0.000000
 Kd 0.698039 0.698039 0.698039

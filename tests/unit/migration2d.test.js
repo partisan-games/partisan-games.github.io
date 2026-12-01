@@ -160,7 +160,7 @@ test('neretva: the Germans hold the trenches first, the partisans cross the rive
   scene.update(1)
   assert.deepEqual([...factions()], [], 'the trenches stand empty while the partisans cross')
   assert.deepEqual(scene.battlefield.impacts, [], 'the shell marks stay on the former battlefield')
-  assert.ok(scene.background.image.src.endsWith('/neretva-late-winter-1943-pixel.png'))
+  assert.ok(scene.background.image.src.endsWith('/neretva-late-winter-1943-pixel.webp'))
   assert.equal(scene.ui.showMessage.mock.callCount(), 1)
   const held = scene.preostaloVreme
   for (let i = 0; i < 9; i++) scene.update(1)

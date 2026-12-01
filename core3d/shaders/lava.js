@@ -9,7 +9,7 @@ const loadRepeating = file => {
   return texture
 }
 const cloud = loadRepeating('/assets/images/textures/lavacloud.png')
-const tile = loadRepeating('/assets/images/textures/lavatile.jpg')
+const tile = loadRepeating('/assets/images/textures/lavatile.webp')
 
 const vertexShader = /* glsl */`
   uniform vec2 uvScale;

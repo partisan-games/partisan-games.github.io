@@ -7,7 +7,6 @@ import DrvarProp, * as drvarModule from '/core3d/actor/buildings/DrvarProp.js'
 import FacadeHouse, * as facadeModule from '/core3d/actor/buildings/FacadeHouse.js'
 import Milutin, * as monumentModule from '/core3d/actor/buildings/Milutin.js'
 import { requestModels } from '/core3d/assets/models.js'
-import { loadModel } from '/core3d/loaders.js'
 import Sandbags, * as sandbagsModule from '/core3d/actor/buildings/Sandbags.js'
 import Barricade, * as barricadeModule from '/core3d/actor/buildings/Barricade.js'
 import WireFence, * as wireModule from '/core3d/actor/buildings/WireFence.js'
@@ -139,9 +138,10 @@ const facadeHouse = {
   },
 }
 
-/** The houses and ruins of a small town, each alone. */
+/** The houses and ruins of a small town, each alone; they stand in Drvar, unless named here. */
+const townGames = { 'kraljevo-court': gameTitles('3d-tank') }
 const town = Object.entries(townHouseModule.townHouses).map(([kind, { name }]) => ({
-  id: `grad-${kind}`, name, game: gameTitles('drvar'), block: townHouseModule, stage: Stage3D,
+  id: `grad-${kind}`, name, game: townGames[kind] ?? gameTitles('drvar'), block: townHouseModule, stage: Stage3D,
   catalogGroup: ['Scenografija', 'Kuće grada'],
   create: async stage => {
     await requestModels([townHouseModule.modelOf(kind)])
@@ -201,13 +201,4 @@ const trains = [
   },
 }))
 
-export const props = [...camp, church, milutin, sandbags, barricade, wireFence, sandbagWall, concreteWall, facadeHouse, ...town, {
-  id: 'sud-kraljevo', name: 'Sud u Kraljevu', game: 'Katalog', block: townHouseModule, stage: Stage3D,
-  catalogGroup: ['Scenografija', 'Kuće grada'],
-  create: async stage => {
-    const block = { mesh: await loadModel({ file: 'building/town/kraljevo-court/kraljevo-court.obj',
-      mtl: 'building/town/kraljevo-court/kraljevo-court.mtl', size: 10, fitVisible: true, receiveShadow: true }) }
-    stage.add(block)
-    return block
-  },
-}, ...debris, ...trees, ...ruins, ...trains]
+export const props = [...camp, church, milutin, sandbags, barricade, wireFence, sandbagWall, concreteWall, facadeHouse, ...town, ...debris, ...trees, ...ruins, ...trains]

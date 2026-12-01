@@ -26,8 +26,6 @@ Ovo je spisak otvorenih poslova, bez istorije. Urađena stavka se briše, a traj
 
 Okvir, logika i izvori su u [KONTEKST](KONTEKST.md#siege-of-kraljevo), a izgled grada u [istraživanju](ISTORIJA.md#kraljevo-oktobar-1941--polazište-za-siege-of-kraljevo).
 
-- [ ] Claude: povezati [pripremljeni model suda](../assets/models/building/town/kraljevo-court/README.md) u [sceni Kraljeva](../scenes/3d-tank/kraljevo.js) umesto privremenog `courtKind = 'building'`. Art je u katalogu: uklonjeni su italijanska tabla i njeno ispupčenje, sačuvani prozori, luk, vrata, UV i razmera od 10 m visine. Registrovati novu vrstu zgrade u [TownHouse](../core3d/actor/buildings/TownHouse.js), sačuvati položaj i ugao na trgu i proveriti oslonac, sudare i izgled iz prilazne ulice; originalni model `building` ostaje za druge potrošače. Ovo je tipska adaptacija, ne dokumentovana rekonstrukcija stvarnog suda 1941.
-
 <a id="ar-02"></a>
 ### AR-02 · Standardna stanja 2D aktera
 

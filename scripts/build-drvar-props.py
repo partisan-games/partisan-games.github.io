@@ -92,7 +92,7 @@ def stone_house(collapsed=False):
     smoke = material("Smoke stained stone", (.38, .31, .25), "walls/stone-wall.jpg")
     chips = material("Shrapnel pits", (.125, .097, .072))
     timbers = material("Charred rafters", (.15, .095, .065))
-    tiles = material("Damaged clay tiles", (.47, .32, .25), ROOT / "models/building/town/ruins-building/Roof_Tiles.jpg")
+    tiles = material("Damaged clay tiles", (.47, .32, .25), ROOT / "models/building/town/ruins-building/Roof_Tiles.webp")
     for left, right in [(-3.5, -2.48), (-1.42, -.825), (.825, 1.42), (2.48, 3.5)]:
         box("Facade stone", ((left + right) / 2, -2.85, 1.8), (right - left, .36, 3.6), stone)
     for x in [-1.95, 1.95]:

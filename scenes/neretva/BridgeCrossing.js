@@ -5,7 +5,7 @@ import { partisanArt } from '/core/actor/reinforcementArt.js'
 import { sideProjection } from '/core/actor/projection.js'
 
 /** The picture's own size and scale: its stone piers say a metre is about 25 of its pixels. */
-const picture = { src: 'background/neretva-late-winter-1943-pixel.png', width: 1536, height: 1024, pxPerMeter: 25 }
+const picture = { src: 'background/neretva-late-winter-1943-pixel.webp', width: 1536, height: 1024, pxPerMeter: 25 }
 /**
  * Where the men's feet go in the picture: along the left pier, down the top of the fallen truss to its end in the
  * water, over the rocks to the right bank and on past the edge.

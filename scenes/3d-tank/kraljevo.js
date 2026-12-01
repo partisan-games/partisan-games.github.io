@@ -125,8 +125,8 @@ export function shotCover(cover) {
 
 /** The farming school: a two-storey public building of the town's kind. */
 const schoolKind = 'european-building'
-/** The court on the square: a building of the project, with an arched door, stands in until Codex reworks it (owner, 2026-11-28). */
-const courtKind = 'building'
+/** The court on the square, the town's public building adapted for 1941. */
+const courtKind = 'kraljevo-court'
 
 /**
  * A felled tree: the half-thickness of its trunk, in metres, which it lies raised by, its `scale` of its model and how

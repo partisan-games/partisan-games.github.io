@@ -53,7 +53,7 @@ test('model loaders take models from /assets/models and textures from /assets/im
   assert.deepEqual(await requestsOf(() => loaders.loadMd2({ file: 'ogro/ogro.md2', texture: 'ogro/skin.jpg' })), ['/assets/models/ogro/skin.jpg'])
 })
 
-test('a model exported with its pictures at a web address takes them from its own folder, never from that site', async t => {
+test('a model takes its pictures as WebP from its own folder, never from the site it was exported at', async t => {
   const loaders = await import('/core3d/loaders.js')
   const { FBXLoader } = await import('three/examples/jsm/loaders/FBXLoader.js')
   const { Group } = await import('three')
@@ -66,10 +66,11 @@ test('a model exported with its pictures at a web address takes them from its ow
   }
   t.mock.method(FBXLoader.prototype, 'loadAsync', loader.loadAsync)
   await loaders.loadFbx({ file: 'building/town/house/house.fbx' })
-  assert.equal(manager.resolveURL('https://example.com/3dmodels/X/Prev/house_diff.jpg'), '/assets/models/building/town/house/house_diff.jpg')
+  assert.equal(manager.resolveURL('https://example.com/3dmodels/X/Prev/house_diff.jpg'), '/assets/models/building/town/house/house_diff.webp')
   assert.equal(manager.resolveURL('/assets/models/building/town/house/https://example.com/X/Prev/house_diff.jpg'),
-    '/assets/models/building/town/house/house_diff.jpg')
-  assert.equal(manager.resolveURL('/assets/models/building/town/house/own.jpg'), '/assets/models/building/town/house/own.jpg')
+    '/assets/models/building/town/house/house_diff.webp')
+  assert.equal(manager.resolveURL('/assets/models/building/town/house/own.PNG'), '/assets/models/building/town/house/own.webp')
+  assert.equal(manager.resolveURL('blob:http://localhost/1234'), 'blob:http://localhost/1234')
 })
 
 test('a loaded model and its clones keep the address of their file', async t => {

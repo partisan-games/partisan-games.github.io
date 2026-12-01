@@ -1,5 +1,5 @@
 import { Box3, MeshLambertMaterial, RepeatWrapping, SRGBColorSpace } from 'three'
-import TownHouse from '/core3d/actor/buildings/TownHouse.js'
+import TownHouse, { modelOf } from '/core3d/actor/buildings/TownHouse.js'
 import { createTexture } from '/core3d/helpers.js'
 import { craterPlots, crossing, groundAt, river, riverBanks, roadCoordinates, surface } from './terrain.js'
 export { river }
@@ -30,6 +30,8 @@ const kinds = {
   tall: ['cornershop', 'storey-house', 'building', 'apartment', 'european-building'],
   ruin: ['ruins-building', 'ruined-building'],
 }
+/** What to load before the town is built. */
+export const models = Object.values(kinds).flat().map(modelOf)
 /** Near the churchyard most houses are ruins; farther off a few are. */
 const ruinChance = { near: .85, far: .15 }
 const tallChance = .2
