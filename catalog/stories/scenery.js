@@ -2,6 +2,7 @@ import { gameTitles } from '/games.js'
 import SceneryLayer, * as sceneryModule from '/core/SceneryLayer.js'
 import sceneryArt from '/core/sceneryArt.js'
 import GameObject2D, * as pictureModule from '/core/actor/GameObject2D.js'
+import Sprite, * as spriteModule from '/core/actor/Sprite.js'
 import Cover, * as coverModule from '/core/objects/Cover.js'
 import SupplyCrate, * as supplyCrateModule from '/core/objects/SupplyCrate.js'
 import { iconImages } from '/core/io/icons.js'
@@ -66,10 +67,34 @@ const pictures = [
   { id: 'krater-neretva', name: 'Krater', game: gameTitles('neretva'), group: 'Tragovi rata', src: 'game-ready/scenery/neretva-crater.webp' },
   { id: 'granata', name: 'Granata', game: gameTitles('franjo-kluz'), group: 'Predmeti',
     src: iconImages.ammunition, view: { scale: 4, onGround: false } },
+  { id: 'molotovljev-koktel-zuta-flasa', name: 'Molotovljev koktel (žuta flaša)', game: 'Katalog', group: 'Predmeti',
+    src: 'game-ready/predmeti/molotov/yellow-lit.webp', view: { scale: 4, onGround: false } },
 ]
 
 export const scenery = [
   ...props,
+  {
+    id: 'olupina-poljskog-topa', name: 'Olupina poljskog topa', game: 'Katalog', block: sceneryModule,
+    catalogGroup: ['Scenografija', 'Olupine'],
+    create: stage => put(stage, new SceneryLayer([{ id: 'field-gun-wreck', x: stage.width / 2, y: stage.groundY }])),
+  },
+  {
+    id: 'molotovljev-koktel', name: 'Molotovljev koktel', game: 'Katalog', block: pictureModule,
+    catalogGroup: ['Scenografija', 'Predmeti'], lookLabel: 'Stanje',
+    looks: [
+      { id: 'zapaljeno', name: 'Zapaljeno', value: 'game-ready/predmeti/molotov/lit.webp' },
+      { id: 'nezapaljeno', name: 'Nezapaljeno', value: 'game-ready/predmeti/molotov/unlit.webp' },
+    ],
+    create: (stage, _way, src = 'game-ready/predmeti/molotov/lit.webp') => picture(stage, src, { scale: 4, onGround: false }),
+  },
+  {
+    id: 'prskanje-vode', name: 'Prskanje vode', game: 'Katalog', block: spriteModule,
+    catalogGroup: ['Scenografija', 'Efekti'],
+    create: stage => put(stage, new Sprite('game-ready/effects/water-splash/splash.webp', {
+      x: stage.width / 2, y: stage.groundY - 54, width: 256, height: 256,
+      names: ['idle'], frameCount: 12, defaultAnimation: 'idle', animationTime: .96,
+    })),
+  },
   {
     id: 'sanduk-otpisani', name: 'Sanduk zaliha', game: gameTitles('otpisani'), block: supplyCrateModule,
     catalogGroup: ['Scenografija', 'Predmeti'],

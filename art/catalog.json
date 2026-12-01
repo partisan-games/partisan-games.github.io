@@ -3276,6 +3276,13 @@
          "folders": []
         },
         {
+         "name": "kraljevo-court",
+         "files": [
+          ["kraljevo-court.obj",0.1,"kraljevo-court.mtl"]
+         ],
+         "folders": []
+        },
+        {
          "name": "old-house",
          "files": [
           ["old-house.fbx",0.1]

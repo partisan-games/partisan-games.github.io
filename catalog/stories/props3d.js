@@ -7,6 +7,7 @@ import DrvarProp, * as drvarModule from '/core3d/actor/buildings/DrvarProp.js'
 import FacadeHouse, * as facadeModule from '/core3d/actor/buildings/FacadeHouse.js'
 import Milutin, * as monumentModule from '/core3d/actor/buildings/Milutin.js'
 import { requestModels } from '/core3d/assets/models.js'
+import { loadModel } from '/core3d/loaders.js'
 import Sandbags, * as sandbagsModule from '/core3d/actor/buildings/Sandbags.js'
 import Barricade, * as barricadeModule from '/core3d/actor/buildings/Barricade.js'
 import WireFence, * as wireModule from '/core3d/actor/buildings/WireFence.js'
@@ -200,4 +201,13 @@ const trains = [
   },
 }))
 
-export const props = [...camp, church, milutin, sandbags, barricade, wireFence, sandbagWall, concreteWall, facadeHouse, ...town, ...debris, ...trees, ...ruins, ...trains]
+export const props = [...camp, church, milutin, sandbags, barricade, wireFence, sandbagWall, concreteWall, facadeHouse, ...town, {
+  id: 'sud-kraljevo', name: 'Sud u Kraljevu', game: 'Katalog', block: townHouseModule, stage: Stage3D,
+  catalogGroup: ['Scenografija', 'Kuće grada'],
+  create: async stage => {
+    const block = { mesh: await loadModel({ file: 'building/town/kraljevo-court/kraljevo-court.obj',
+      mtl: 'building/town/kraljevo-court/kraljevo-court.mtl', size: 10, fitVisible: true, receiveShadow: true }) }
+    stage.add(block)
+    return block
+  },
+}, ...debris, ...trees, ...ruins, ...trains]

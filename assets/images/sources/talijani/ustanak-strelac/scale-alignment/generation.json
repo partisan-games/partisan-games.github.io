@@ -1,0 +1,239 @@
+{
+  "tool": "ImageMagick 7.1.2, existing native image preparation commands; no new drawing or generation",
+  "date": "2026-12-01",
+  "scope": "Side-view Italian rifleman crouch, crouchAttack, crouchHit, crouchDead and standUp scale alignment",
+  "sources": {
+    "crouch": "crouch-before.webp",
+    "walk": "walk-before.webp",
+    "reference": "../../../../game-ready/vojnici/italijanski-strelac-standing.webp"
+  },
+  "identity": "Existing approved drawings, palette and anatomy retained. Nearest-neighbour uniform resize per cel; no procedural redrawing.",
+  "geometry": {
+    "cell": [
+      440,
+      400
+    ],
+    "paddedCell": [
+      448,
+      408
+    ],
+    "gutter": 4,
+    "anchor": [
+      220,
+      340
+    ],
+    "registrationPivotInPaddedCell": [
+      124,
+      344
+    ],
+    "standingHelmetWidth": 59
+  },
+  "measurement": "Upright helmet outer horizontal span measured on transparent crops; rotated death helmet long-axis landmarks rounded visually to whole pixels. Scale = 59 / span. These are registration measurements, not historical dimensions.",
+  "crouchFrames": [
+    {
+      "frame": 0,
+      "helmetMajorAxis": 82,
+      "scale": 0.7195121951219512,
+      "offset": [
+        35,
+        96
+      ]
+    },
+    {
+      "frame": 1,
+      "helmetMajorAxis": 82,
+      "scale": 0.7195121951219512,
+      "offset": [
+        35,
+        96
+      ]
+    },
+    {
+      "frame": 2,
+      "helmetMajorAxis": 80,
+      "scale": 0.7375,
+      "offset": [
+        33,
+        90
+      ]
+    },
+    {
+      "frame": 3,
+      "helmetMajorAxis": 83,
+      "scale": 0.7108433734939759,
+      "offset": [
+        36,
+        99
+      ]
+    },
+    {
+      "frame": 4,
+      "helmetMajorAxis": 83,
+      "scale": 0.7108433734939759,
+      "offset": [
+        36,
+        99
+      ]
+    },
+    {
+      "frame": 5,
+      "helmetMajorAxis": 80,
+      "scale": 0.7375,
+      "offset": [
+        33,
+        90
+      ]
+    },
+    {
+      "frame": 6,
+      "helmetMajorAxis": 82,
+      "scale": 0.7195121951219512,
+      "offset": [
+        35,
+        96
+      ]
+    },
+    {
+      "frame": 7,
+      "helmetMajorAxis": 83,
+      "scale": 0.7108433734939759,
+      "offset": [
+        36,
+        99
+      ]
+    },
+    {
+      "frame": 8,
+      "helmetMajorAxis": 80,
+      "scale": 0.7375,
+      "offset": [
+        33,
+        90
+      ]
+    },
+    {
+      "frame": 9,
+      "helmetMajorAxis": 80,
+      "scale": 0.7375,
+      "offset": [
+        33,
+        90
+      ]
+    },
+    {
+      "frame": 10,
+      "helmetMajorAxis": 77,
+      "scale": 0.7662337662337663,
+      "offset": [
+        29,
+        80
+      ]
+    },
+    {
+      "frame": 11,
+      "helmetMajorAxis": 83,
+      "scale": 0.7108433734939759,
+      "offset": [
+        36,
+        99
+      ]
+    },
+    {
+      "frame": 12,
+      "helmetMajorAxis": 74,
+      "scale": 0.7972972972972973,
+      "offset": [
+        25,
+        70
+      ]
+    },
+    {
+      "frame": 13,
+      "helmetMajorAxis": 74,
+      "scale": 0.7972972972972973,
+      "offset": [
+        25,
+        70
+      ]
+    },
+    {
+      "frame": 14,
+      "helmetMajorAxis": 70,
+      "scale": 0.8428571428571429,
+      "offset": [
+        19,
+        54
+      ]
+    },
+    {
+      "frame": 15,
+      "helmetMajorAxis": 67,
+      "scale": 0.8805970149253731,
+      "offset": [
+        15,
+        41
+      ]
+    }
+  ],
+  "standUp": [
+    {
+      "frame": 0,
+      "source": "rescaled crouch frame 0, exact copy"
+    },
+    {
+      "frame": 1,
+      "helmetMajorAxis": 70,
+      "scale": 0.8428571428571429,
+      "offset": [
+        19,
+        54
+      ]
+    },
+    {
+      "frame": 2,
+      "helmetMajorAxis": 69,
+      "scale": 0.855072463768116,
+      "offset": [
+        18,
+        50
+      ]
+    },
+    {
+      "frame": 3,
+      "source": "standing idle frame 0, exact copy"
+    }
+  ],
+  "preparation": [
+    "Crop crouch-before.webp into 448x408 padded cels in row-major order. For each cel, resize uniformly using the recorded scale and ImageMagick -filter point, place onto transparent 448x408 canvas with the recorded offset. Repack 4x4 without spacing.",
+    "Native command per cel: magick -size 448x408 xc:none ( INPUT -filter point -resize SCALE_PERCENT% ) -geometry +OFFSET_X+OFFSET_Y -composite OUTPUT. Parentheses must be passed as literal arguments.",
+    "Crop walk-before.webp first four top-row cels, scale standUp frames 1 and 2 with the recorded values; replace endpoints with the exact padded crouch and standing idle cels. Preserve the entire eight-frame walk row and the unused right half of the top row pixel-for-pixel.",
+    "Export both atlases using -define webp:lossless=true -define webp:exact=true. Original preparation scripts are unchanged; Claude should incorporate this recorded postprocess into repeatable asset preparation."
+  ],
+  "verification": {
+    "atlasDimensions": "Unchanged: crouch 1792x1632, walk 3584x816; padded cels 448x408",
+    "ground": "All sixteen rescaled crouch cels retain exclusive alpha bottom y=344, matching the original ground baseline",
+    "pixelComparisons": "ImageMagick AE=0 for the complete eight-frame walk row, standUp first frame versus crouch first frame, and standUp last frame versus standing idle first frame",
+    "catalog": "Existing probe rendered idle, kneel, attack, standUp and dead in the side-view soldier story without reported page or resource errors; inspected resulting screenshots",
+    "limits": "No game logic or preparation scripts changed. Full gameplay behavior and front-view scale are outside this art adjustment. Owner visual acceptance remains separate."
+  },
+  "muzzle": {
+    "clip": "side crouchAttack",
+    "old": [
+      356,
+      175,
+      0.54
+    ],
+    "current": [
+      288,
+      223,
+      0.38
+    ]
+  },
+  "sha256": {
+    "crouch-before.webp": "0a834f418b93caac9edbc3688ac1c1f602313f77541550f0e6946b1ab56825b9",
+    "walk-before.webp": "924c1bb8189af8666cae9d6ea6f326cf9d9af1d98517eaa14a350c2a2834dd0b",
+    "italijanski-strelac-sprites.webp": "c5a7178f4eb05d5b28beb627c47b0fbad3f80b47664558308d23d17044a01564",
+    "italijanski-strelac-hod.webp": "1eb8ab10ad3b6e03dbc36690fae03b9ef02b146dc91e2e1496191d74863ed7a6",
+    "italijanski-strelac-standing.webp": "01a48871730bd142a91d74649929b3c847373fef1df65f2bfa737e59a7fe4453"
+  }
+}

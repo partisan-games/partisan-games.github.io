@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-01",
+  "kind": "User-provided 2D art import; no image generation or redrawing",
+  "sourceDirectory": "D:/Downloads/explosive-ocal",
+  "sourceFiles": {
+    "lit": "32x32/molotov_cocktail_01.png",
+    "unlit": "32x32/molotov_cocktail_02.png",
+    "yellowLit": "32x32/molotov_cocktail_03.png",
+    "credits": "explosive-OCAL.txt"
+  },
+  "provenance": {
+    "provider": "Openclipart as credited in the supplied package",
+    "sourceUrlFromCredits": "https://openclipart.org/detail/166243",
+    "yellowSourceUrlFromCredits": "https://openclipart.org/detail/4624",
+    "author": "Not identified in supplied credits",
+    "license": "Not independently verified; bundled attribution retained in credits.txt"
+  },
+  "selection": "The green bottle has lit and unlit states in one catalog entry. The yellow bottle is a different object variation with its own catalog entry, not a state of the green bottle. Original pixels preserved at the user's explicit request to use the supplied art. Small source art is not claimed as a newly drawn high-resolution sprite. Lit versions include the original static wick flame.",
+  "files": {
+    "lit": "../../../../game-ready/predmeti/molotov/lit.webp",
+    "unlit": "../../../../game-ready/predmeti/molotov/unlit.webp",
+    "yellowLit": "../../../../game-ready/predmeti/molotov/yellow-lit.webp"
+  },
+  "geometry": {
+    "source": [
+      32,
+      32
+    ],
+    "prepared": [
+      40,
+      40
+    ],
+    "sourceRectangle": [
+      4,
+      4,
+      32,
+      32
+    ],
+    "transparentBorder": 4,
+    "rotationAnchor": [
+      20,
+      20
+    ],
+    "catalogMagnification": 4
+  },
+  "preparation": {
+    "tool": "ImageMagick 7.1.2",
+    "command": "magick INPUT.png -background none -gravity center -extent 40x40 -define webp:lossless=true -define webp:exact=true OUTPUT.webp",
+    "changes": "Only four transparent pixels of padding on each side and lossless exact WebP encoding. No palette, scale or pixel changes."
+  },
+  "bytes": {
+    "sourceLit": 716,
+    "preparedLit": 614,
+    "sourceUnlit": 532,
+    "preparedUnlit": 452,
+    "sourceYellowLit": 528,
+    "preparedYellowLit": 438
+  },
+  "status": "Prepared and registered in catalog. Not yet connected to Otpisani; gameplay integration assigned to Claude in docs/PLAN.md.",
+  "verification": "ImageMagick AE=0 for both source PNGs against the corresponding 32x32 rectangle of the prepared WebPs. Catalog probe opened the bottle story without reported errors; screenshot visually inspected.",
+  "sha256": {
+    "lit.png": "80fc8ef9796baaedbe2665a53ac5bde748b26b885dcc314dec83d12f6e00e542",
+    "unlit.png": "0a9cd908e7fe04e68d9cdc4e38bc6b6c9971f24132bfc0b98ff6775805577a15",
+    "lit.webp": "b9ff90d77506ff5a7bb93dae26e1893aa4cae06c13126d855357e5373e36d465",
+    "unlit.webp": "1e7c3d7912b55fede40386eb376113ae789c9989e937f552950b336752806d09",
+    "yellow-lit.png": "8aefd43ac6137fa95d61083b1eef6eb457cc877b03edc84969a4f01483366c95",
+    "yellow-lit.webp": "c21f0e8077be36fe5c530c94a39274ec27a914714f51bd6d7bf51875169cfdfc"
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-01",
+  "tool": "Built-in OpenAI image_gen",
+  "status": "Drawn and prepared; catalog preview uses existing Sprite with no new animation logic. Gameplay integration assigned to Claude.",
+  "prompt": "Draw a production sprite sheet of ONE small WATER SPLASH animation for a realistic pixel-art 2D game, Partisan Games. Exactly FOUR equal columns by TWO equal rows, eight complete separate frames in reading order. Genuine transparent background. Each equal cell has the SAME central water-surface contact point at x=50%,y=65%; all droplets and ripples remain fully inside its own cell with at least 12% clear margin. Camera is steep three-quarter overhead, looking down at a calm river, so the surface ripple rings are shallow ellipses and the little spray rises above them; no horizon. Eight successive phases of the SAME brief small impact on the water, NOT eight different designs: 1 small puncture with a tiny tight pale rim and very short central spit; 2 a narrow uneven crown rises with several distinct droplets; 3 maximum small irregular crown and tiny thrown droplets, modest elliptical footprint; 4 water jet breaks and drops begin falling as the rim expands; 5 crown collapses, low splash and wide faint broken elliptical ripples; 6 only several falling drops and expanding thin broken ripple arcs; 7 just a few faint separated ripple fragments; 8 only two or three tiny subdued blue-grey ripple flecks, almost invisible. The size follows a physically continuous single event, with falling water returning to the same center. Pixel art treatment: visible hand-arranged stepped pixel clusters, muted blue-grey middle tones, sparse pale grey-blue foam highlights, darker desaturated teal under the crown; limited palette, crisp solid clean edges and no painted gradients, no smooth vector arcs. Irregular natural broken rings, NOT perfect concentric circles, radial stars, geometric symbols, white outlined circles, or identical repeated splash stamps. Water itself outside the small splash and ripples is fully transparent; no filled blue oval, no river background, tiles, floor, shadows, text, dividers, weapons, boats, objects, people, fire or smoke. Draw detail at native resolution for each cel to be prepared at 256x256 pixels and shown as a 32–90 pixel water impact. Avoid photorealistic mist, glossy 3D and cartoon emoji. Keep the same palette, viewpoint and central contact point throughout all eight cels. These are drawn water shapes, no procedural-looking ray spokes. No frame numbers or labels.",
+  "source": "poses.png",
+  "sourceDimensions": [
+    1774,
+    887
+  ],
+  "view": "steep three-quarter overhead water impact; not a top-down wake",
+  "style": "Muted blue-grey realistic pixel art, irregular foam crown, falling droplets and broken elliptical ripple arcs; transparent water surface outside the impact.",
+  "output": "../../../game-ready/effects/water-splash/splash.webp",
+  "atlas": {
+    "width": 3072,
+    "height": 256,
+    "columns": 12,
+    "rows": 1,
+    "cell": [
+      256,
+      256
+    ],
+    "transparentBorderAtLeast": 4,
+    "impactAnchor": [
+      128,
+      182
+    ],
+    "frameMs": 80,
+    "drawnFrames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "previewBlankFrames": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "oneShotDurationMs": 640,
+    "previewLoopDurationMs": 960
+  },
+  "preparation": {
+    "tool": "ImageMagick 7.1.2",
+    "sourceCellOrigins": [
+      [
+        0,
+        0
+      ],
+      [
+        444,
+        0
+      ],
+      [
+        887,
+        0
+      ],
+      [
+        1331,
+        0
+      ],
+      [
+        0,
+        444
+      ],
+      [
+        444,
+        444
+      ],
+      [
+        887,
+        444
+      ],
+      [
+        1331,
+        444
+      ]
+    ],
+    "steps": [
+      "Crop 444x444 at each origin in reading order; last row/column naturally clips at image bounds. Reset page, extent to 444x444 with transparent bottom/right padding.",
+      "Threshold alpha at 50% for crisp sprite edges, retain source RGB; nearest-neighbour resize 50% to 222x222.",
+      "Center each cel on a transparent 256x256 canvas (17 pixels padding on every side).",
+      "Append eight cels horizontally, followed by four fully transparent 256x256 cels for the catalog replay pause.",
+      "Export lossless exact WebP with -define webp:lossless=true -define webp:exact=true."
+    ],
+    "commandPerCel": "magick poses.png -crop 444x444+X+Y +repage -background none -gravity northwest -extent 444x444 -channel A -threshold 50% +channel -filter point -resize 50% -gravity center -extent 256x256 FRAME.png"
+  },
+  "verification": "Inspected all eight prepared cels over an opaque blue-grey background. Existing catalog probe opened #2d/scenografija/efekti/prskanje-vode without page or resource errors; inspected a visible splash and the later blank replay pause. No gameplay integration or new animation logic.",
+  "integration": "The first eight frames are a one-shot effect, followed by removal. Frames 8–11 only provide an empty pause in the existing catalog loop. Place the measured impactAnchor on the collision point; scale the whole cel uniformly. No new procedural water drawing or duplicate gameplay/catalog effect logic.",
+  "sha256": {
+    "poses.png": "b3b75d1476a3950f5d5eae62e41c8edf446b0ecde665c56238bc845cdbb5cb95",
+    "splash.webp": "eda09abeac995507c4b2811f62ed5fb8abcdbeb43616ea9a3f723b0ac0bef5c3"
+  }
+}

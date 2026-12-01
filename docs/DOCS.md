@@ -2,7 +2,11 @@
 
 Zajednička osnova za razvoj 2D i 3D igara, sa istorijski zasnovanim sadržajem. Pokretanje projekta opisuje [README](../README.md).
 
+Podela uloga i ograničenja agenata stoje u [pravilima projekta](../AGENTS.md): Codex radi art i stavlja ga u katalog, a Claude programsku logiku i povezivanje sa igrom.
+
 Browser (probe, Playwright, Chromium) agent pokreće samo uz odobrenje vlasnika. Velike testne serije, buildovi i paralelni browseri traže posebno izričito odobrenje, sa unapred navedenim obimom i opterećenjem; priprema za komit i ranija dozvola za ciljane testove ne daju ga.
+
+Lokalni Blender 4.5.1 LTS je u `C:\Program Files\Blender Foundation\Blender 4.5\blender.exe` (provereno sa `--version`). Ako ga `Get-Command` ili pretraga foldera ne pronađu, proveriti Windows registar instaliranih programa i navedenu putanju pre zaključka da alat nije dostupan.
 
 ## Gde pripada znanje
 

@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-01",
+  "tool": "Built-in OpenAI image_gen, followed by local image preparation",
+  "prompt": "Use case: precise-object-edit, texture inpainting. Edit the supplied exact 1024x1024 building facade texture. Remove ONLY the small red Italian theatre noticeboard reading TEATRINO DI PALAZZO D'ARCO on the lower-left wall, including every letter, the red wooden cabinet, paper posters, brackets, its dark outline and attached shadow. It lies approximately inside x=195..283,y=729..877. Replace that entire object with uninterrupted old beige-brown lime plaster matching the surrounding wall in color, patchy wear, fine surface texture, age, lighting and natural vertical stains. Seamless convincing plaster repair, with no rectangular ghost, lettering, emblem, plaque, poster or new sign. The facade is being reused as a generic unlabelled small Serbian public building in a 1941 game; this is NOT a claim to reconstruct a documented court. Do NOT redesign the architecture. Preserve the exact full square texture layout, all five windows and their frames, curtains, bars, dark upper middle opening, door, arch, stonework, pipes, wires, moldings, base, crop margins and white overscan pixel-for-pixel everywhere outside this small wall patch. No added text or flags. No new windows, plaques, symbols or signage. Preserve the supplied surface style and muted old plaster palette; no change to overall exposure, sharpness, resolution, composition or perspective. Return the full same 1024x1024 texture with only that single localized theatre-board area repaired, ready for the original unchanged UV mapping.",
+  "source": "facade-before.jpg",
+  "generated": "facade-edit.png",
+  "originalAsset": "../../../../models/building/town/building",
+  "runtime": "../../../../models/building/town/kraljevo-court",
+  "historicalStatus": "Generic adaptation of an existing period-looking public building, not a verified reconstruction of Kraljevo court in 1941. Project history does not establish its historic appearance. No new institution name, emblem, plaque or flag invented.",
+  "edit": "Remove the red Italian theatre noticeboard. Repaint the local lime plaster. Preserve the original architecture and the rest of the original photograph.",
+  "texturePreparation": {
+    "tool": "ImageMagick 7.1.2",
+    "sourceSize": [
+      1024,
+      1024
+    ],
+    "generatedSize": [
+      1254,
+      1254
+    ],
+    "patch": [
+      188,
+      720,
+      104,
+      160
+    ],
+    "steps": [
+      "Resize facade-edit.png to 1024x1024 using ImageMagick's default resize, then crop 104x160 at +188+720 and reset page.",
+      "Create a 104x160 black mask, fill a white rectangle from (8,8) to (95,151), then blur with sigma 3.",
+      "Use the mask as opacity for the generated patch and composite over the unchanged decoded original JPEG at +188+720.",
+      "Export facade.webp using -define webp:lossless=true -define webp:exact=true."
+    ],
+    "outsidePatch": "Decoded source pixels retained without repainting or resampling."
+  },
+  "geometryPreparation": {
+    "source": "building.obj in original asset folder",
+    "output": "kraljevo-court.obj",
+    "vertices": 607,
+    "triangles": 1036,
+    "changedVertexCount": 46,
+    "changes": [
+      "Rename mtllib reference to kraljevo-court.mtl.",
+      "For noticeboard front vertices only, move x=-0.459522 to facade x=-0.439077, and mirrored x=0.457232 to facade x=0.439078. The source OBJ uses these exact front-plane values only for noticeboard vertices; no other vertex coordinate changes.",
+      "Preserve every vt and f record and the original topology; flattening the signs retains the facade surface under their texture.",
+      "In the copied MTL, point the main map_Kd to facade.webp, retaining both original material declarations and default-grey.jpg. Only the main material is used by OBJ faces."
+    ]
+  },
+  "scale": {
+    "catalogHeightMetres": 10,
+    "fitVisible": true,
+    "receiveShadow": true
+  },
+  "sha256": {
+    "facade-before.jpg": "25cec6d0ec461a47a055d0e7b97c6634094a33d7e7479ad7b6484a354f6696f5",
+    "facade-edit.png": "6e168cd3cf0fbb1026a11077549ce306e7e730629d687fe5509388fb99172ec2",
+    "facade.webp": "3437f5a48d0c8d38f52584f065fca611a70c6c471a903d0bdba7c523ab22c623",
+    "kraljevo-court.obj": "e20575619ed9f2e4028d51959706a50cb1886077fab7002e453d31c0ae89e71d",
+    "kraljevo-court.mtl": "f6a8d48f36aa736529d741ddb539982ecb67adefef986a4fe57d23e5d2b1645e"
+  },
+  "verification": "Existing catalog probe loaded and rendered the model and texture without reported errors. Final model screenshot visually inspected. Native comparisons found no difference in OBJ records except vertex positions and mtllib. Actual Kraljevo gameplay and collisions await Claude integration.",
+  "status": "Art and catalog complete; game scene integration assigned to Claude in docs/PLAN.md."
+}

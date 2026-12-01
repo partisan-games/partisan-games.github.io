@@ -43,7 +43,7 @@ const italianRifleman = {
   width: 440, height: 400, gutter: 4, anchor: { x: 220, y: 340 }, bounds: [0, -60, 440, 340],
   clips: {
     crouch: { row: 0, ms: four(350), loop: true },
-    crouchAttack: { row: 1, ms: four(100), muzzle: { x: 356, y: 175, flash: .54 } },
+    crouchAttack: { row: 1, ms: four(100), muzzle: { x: 288, y: 223, flash: .38 } },
     crouchHit: { row: 2, ms: [70, 80, 90, 80] },
     crouchDead: { row: 3, ms: four(200) },
   },

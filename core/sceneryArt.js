@@ -1,5 +1,14 @@
 // Measurements of the art, kept by hand.
 export default {
+  'field-gun-wreck': {
+    'src': 'game-ready/wrecks/field-gun.webp',
+    'width': 500,
+    'height': 260,
+    'anchor': { 'x': 240, 'y': 212 },
+    'kind': 'wreck',
+    'faction': null,
+    'layer': 1
+  },
   'partisan-fallen-prone': {
     'src': 'game-ready/scenery/partisan-fallen-prone.webp',
     'width': 128,
