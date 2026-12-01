@@ -79,10 +79,17 @@ export const artillery = [
 
 export const aircraft = [{
   id: 'spitfire-partisan-side', name: 'Spitfire Mk Vc (partizanski)', game: 'Katalog', block: pictureModule,
-  create: stage => {
-    const x = stage.width / 2, y = stage.groundY - 180
-    const airframe = new GameObject2D('game-ready/avioni/spitfire-partisan.webp', { x, y, width: 411, height: 113 })
-    airframe.children.push(new Sprite('game-ready/avioni/spitfire-partisan-propeler-sprites.webp', {
+  lookLabel: 'Prikaz', looks: [
+    { id: 'ispravan', name: 'Ispravan', value: {} },
+    { id: 'ostecen', name: 'Oštećen', value: { src: 'game-ready/avioni/spitfire-partisan-damaged.webp' } },
+    { id: 'olupina', name: 'Olupina', value: { src: 'game-ready/avioni/spitfire-partisan-wreck.webp',
+      width: 480, height: 192, aboveGround: 74, propeller: false } },
+  ],
+  create: (stage, _way, { src = 'game-ready/avioni/spitfire-partisan.webp', width = 411, height = 113,
+    aboveGround = 180, propeller = true } = {}) => {
+    const x = stage.width / 2, y = stage.groundY - aboveGround
+    const airframe = new GameObject2D(src, { x, y, width, height })
+    if (propeller) airframe.children.push(new Sprite('game-ready/avioni/spitfire-partisan-propeler-sprites.webp', {
       x: x + 177.5, y: y + 7.5, width: 26, height: 136,
       names: ['idle'], frameCount: 4, defaultAnimation: 'idle', animationTime: .12,
     }))

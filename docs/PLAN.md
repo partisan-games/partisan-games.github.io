@@ -9,10 +9,9 @@ Trajni spisak otvorenih poslova i ideja; završene stavke se uklanjaju, ovaj dok
 | | **[TODO](#todo)** | | | |
 | 1 | [IG-34](#ig-34) | Napraviti vernu scenu i igru opsade Kraljeva po dogovorenom scenariju | Vlasnik, Claude, Codex | 🔄 In progress |
 | 2 | [AR-02](#ar-02) | Nacrtati standardna stanja koja nedostaju 2D akterima | Codex | 📋 TODO |
-| 3 | [AR-03](#ar-03) | Spojiti low-poly partizana i četnika u jedan 3D model | Codex | 📋 TODO |
-| 4 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
-| 5 | [IG-39](#ig-39) | Partizanski Spitfire umesto Poteza u Trieste Operation | Codex, Claude | 📋 TODO |
-| 6 | [IG-40](#ig-40) | Pregledati i po potrebi dovršiti započetu standardnu smrt 2D aviona | Claude | 📋 TODO |
+| 3 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
+| 4 | [IG-39](#ig-39) | Partizanski Spitfire umesto Poteza u Trieste Operation | Codex, Claude | 📋 TODO |
+| 5 | [IG-40](#ig-40) | Pregledati i po potrebi dovršiti započetu standardnu smrt 2D aviona | Claude | 📋 TODO |
 
 
 ## Održavanje plana
@@ -37,14 +36,6 @@ Pregled 2D kataloga prema [standardnim stanjima](ARHITEKTURA.md#standardna-stanj
 - [ ] Claude: u postojeću pripremu [klečanja](../assets/images/sources/talijani/ustanak-strelac/prepare.py) i [hoda](../assets/images/sources/talijani/ustanak-strelac/walk/prepare.py) uključiti završno ujednačavanje razmere iz [metapodataka](../assets/images/sources/talijani/ustanak-strelac/scale-alignment/generation.json), da ponovno pokretanje ne vrati stare prekrupne poze. Završni atlasi i tačka pucnja već su pripremljeni; proveriti očuvanje reda hoda, oslonca i identičnih krajnjih poza `crouch` → `standUp` → `idle`. Codex ne menja skripte.
 - [ ] Pregledati sve aktere u katalogu i dodati efekat pucanja svima kojima nedostaje: kratak zaseban bljesak na stvarnom vrhu cevi, usklađen sa trenutkom pucnja, pogledom i smerom. Koristiti postojeće efekte igre i zajednički kod za igru i katalog, bez ponavljanja po akterima; razlike zadavati podacima. Bljesak nije deo crteža aktera.
 
-<a id="ar-03"></a>
-### AR-03 · Jedan model za Savu i četnika
-
-[Sava](../assets/models/character/soldier/partisan-lowpoly/model.fbx) i [četnik](../assets/models/character/soldier/cetnik/model.fbx) imaju isto telo i kostur; četnik ima još šubaru sa kokardom i druge materijale.
-
-- [ ] Codex: u Blenderu napraviti jedan model sa oba pokrivala kao zasebnim delovima i materijalima oba lika, bez promene tela, kostura i UV-a, kako bi postojeće teksture i pokreti ostali ispravni.
-- [ ] Claude: oba lika učitavaju taj model, izgled uključuje svoje pokrivalo, a četnikove teksture prelaze u folder `partisan-lowpoly/` umesto foldera `cetnik/`.
-
 <a id="tz-01"></a>
 ### TZ-01 · Merenje težine nivoa botom
 
@@ -59,6 +50,8 @@ Odloženo. Bot igra nivo stotinama puta kroz logiku igre, bez pregledača, sa dv
 Avion u [Trieste Operation](../scenes/to-trieste/Main.js) je privremeno Potez 25 iz Franjo Kluz, koji ne pripada 1945; pravila igre su u [KONTEKST](KONTEKST.md#trieste-operation-za-trst).
 
 - [ ] Claude: Spitfire zamenjuje Potez u bočnom prikazu, sa istim upravljanjem (`PlaneKeys`), i sliku izbora na početnom ekranu; puca iz 20 mm topova (`hits.cannon20`, probijaju oklop), sa neograničenom municijom. [Telo sa pilotom](../assets/images/game-ready/avioni/spitfire-partisan.webp) i [četiri kadra odvojene elise](../assets/images/game-ready/avioni/spitfire-partisan-propeler-sprites.webp) pripremljeni su i prikazani u katalogu. [Metapodaci](../assets/images/sources/partizani/spitfire-side/generation.json): telo 411×113 px sa vidljivom dužinom 403 px za 9,12 m, središte elise na telu `(383, 64)`, atlas 104×136 px, četiri ćelije 26×136 px sa središtem `(13, 68)` i ciklusom 120 ms. Zadržati oslonac i razmeru kroz zajednički prikaz; kataloška stavka trenutno prikazuje samo art, bez borbene logike.
+
+- [ ] Claude: pri povezivanju Spitfirea upotrebiti i [oštećenu sliku](../assets/images/game-ready/avioni/spitfire-partisan-damaged.webp) i [atlas stanja](../assets/images/game-ready/avioni/spitfire-partisan-states.webp) iz [metapodataka](../assets/images/sources/partizani/avioni/spitfire-states/generation.json): tri reda 480×192 px (`idle`, trajno oštećenje, hladna olupina), ispravno telo na `(34, 40)`, linija tla 170. [Zasebna olupina](../assets/images/game-ready/avioni/spitfire-partisan-wreck.webp) koristi sidrište `(240, 170)`. Crteži su u istoj kataloškoj stavci; postojeća zajednička fizika i efekti vode pad, vatru i dim, bez ponavljanja logike po avionu.
 
 <a id="ig-40"></a>
 ### IG-40 · Predaja započetog koda za smrt 2D aviona

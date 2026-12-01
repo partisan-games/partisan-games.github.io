@@ -1,0 +1,48 @@
+{
+  "tool": "Built-in OpenAI image_gen",
+  "source": "states.png",
+  "reference": "assets/images/game-ready/avioni/spitfire-partisan.webp",
+  "prompt": "Use case: identity-preserve. Draw exactly TWO additional states of the supplied RIGHT-FACING partisan Spitfire Mk Vc pixel-art game aircraft. One column, TWO equal-height rows, each row contains one complete isolated side-view aircraft at EXACTLY the same physical scale and same strict profile as the reference. The reference's complete silhouette, palette and identity are binding: slender low-wing Spitfire, dark olive and desaturated grey camouflage, pale grey-blue belly, one blue-rimmed white circle with red five-point star on rear fuselage, tiny tailwheel, visible small flight-helmeted pilot in framed transparent canopy, plain grey pointed spinner at right. No letters, serials, unit badges or new markings. TOP ROW: damaged but still airborne in the exact original level pose. Preserve the original intact silhouette, tail, wing geometry, thin aerial wire and pilot. Add clearly readable permanent bullet/fragment damage without destroying the plane: a few dark irregular punctures with small exposed dull aluminium edges through mid-fuselage and outer wing, a short torn metal patch at wing trailing edge, scratched chipped engine cowling and a narrow localized dark soot streak behind exhausts. Damage in a few decisive pixel clusters, not photographic speckle. The airplane remains complete and recognizable, with no propeller blades painted on it because its propeller is a separate game part. BOTTOM ROW: cold crashed wreck of that SAME airplane, nose pointing RIGHT and tail LEFT. Same physical fuselage length as the flying reference, but crumpled and settled naturally: nose/engine crushed low against the invisible ground, spinner dented, a short broken bent propeller blade stationary beside nose, wing root folded and one torn wing panel lying flat beside it, collapsed dark canopy with no visible pilot or body, buckled rear fuselage and recognizable olive-grey tail with the fuselage red-star roundel still present, battered and partly scraped. Retain and amplify the upper row punctures and chipped paint on surviving surfaces; localized blackened torn aluminium, broken spars and three or four meaningful debris pieces resting beside the fuselage. Make the crash convincing rather than an intact airplane simply tilted. No gore, no people outside aircraft. Low broad wreck with coherent weight and ground contact; no huge heap, floating pieces or oversized debris field. Render as serious clean realistic PIXEL ART matching the reference: opaque low-color stepped clusters, selective dark contours and restrained material highlights; no smooth 3D, soft gradients, airbrush or photorealism. Transparent alpha everywhere outside both isolated sprites and between detached fragments. No fire, smoke, explosion, sparks, muzzle flash, motion blur, glow, terrain, shadow, background, writing, captions, grid or labels. Generous transparent padding and gap between rows. Every piece and the entire tail and nose must remain inside its own row.",
+  "prepare": "python -c \"import runpy; runpy.run_path('assets/images/sources/talijani/avioni-ustanak/prepare_states.py')['prepare']('assets/images/sources/partizani/avioni/spitfire-states')\"",
+  "frame": [
+    480,
+    192
+  ],
+  "liveOffset": [
+    34,
+    40
+  ],
+  "bounds": [
+    38,
+    44,
+    441,
+    149
+  ],
+  "ground": 170,
+  "outputs": {
+    "damaged": "assets/images/game-ready/avioni/spitfire-partisan-damaged.webp",
+    "atlas": "assets/images/game-ready/avioni/spitfire-partisan-states.webp"
+  },
+  "scope": "AR-02 / IG-39: permanent damage skin and cold wreck art. Existing image preparation tool used unchanged; gameplay integration remains Claude's task.",
+  "standaloneWreck": {
+    "file": "assets/images/game-ready/avioni/spitfire-partisan-wreck.webp",
+    "size": [480, 192],
+    "anchor": [240, 170],
+    "prepare": "magick assets/images/game-ready/avioni/spitfire-partisan-states.webp -crop 480x192+0+384 +repage -define webp:lossless=true -define webp:exact=true assets/images/game-ready/avioni/spitfire-partisan-wreck.webp",
+    "sha256": "39acbac22d1610b09cde85d81042c5812e1a4a898c19dd37d2b42ca4be08091d"
+  },
+  "verification": "Existing preparation checks passed: healthy source pixels unchanged, damaged alpha identical to the healthy sprite, lossless atlas round trip. Visually inspected healthy/damaged/wreck side by side and both catalog states via the existing probe, without reported page or resource errors. Propeller is visible for flight skins and absent on the cold wreck; no drawn fire or smoke. Gameplay integration is not claimed.",
+  "wreckPlacement": [
+    44,
+    37,
+    436,
+    170
+  ],
+  "wreckScale": 0.3474137931034483,
+  "sha256": {
+    "assets/images/game-ready/avioni/spitfire-partisan.webp": "a333b258b352641bcd5824ab0d25acc5d27bfb070fc7cd814066baf72f84bbaf",
+    "states.png": "aa5662c6727c55fcb7b4d064f68a2bd66e316373baf29974bd0ce1ff26793c44",
+    "assets/images/game-ready/avioni/spitfire-partisan-damaged.webp": "9b200797dcb189994534c6a0fd0e3a6a0f4bcb38b57738e701a8c8efbedcfe3b",
+    "assets/images/game-ready/avioni/spitfire-partisan-states.webp": "1de6f86841641688e13b5828b63f5ff9a34f45f6734db352c75518ece487333d"
+  }
+}
