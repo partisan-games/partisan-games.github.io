@@ -7,7 +7,7 @@ export const powerUp = { fallSpeed: 100, scale: .5 }
 export const order = ['fire', 'bomb', 'fire', 'life']
 const images = { fire: 'items/municija.png', bomb: 'items/bomba.png', life: 'items/zdravlje.png' }
 
-/** A power-up that slowly falls down the screen until the player picks it up or it is past the bottom. */
+/** A power-up that slowly falls down the screen until a pilot picks it up or it is past the bottom. */
 export class PowerUp extends GameObject2D {
   constructor(kind, { x, y }) {
     super(images[kind], { scale: powerUp.scale, shadow: true })
@@ -21,11 +21,10 @@ export class PowerUp extends GameObject2D {
   }
 }
 
-/** Drops the power-ups in their order, gives the player the ones it touches and takes out the ones that are gone. */
+/** Drops the power-ups in their order, gives a living pilot the ones his plane touches and takes out the ones that are gone. */
 export default class PowerUps {
-  constructor({ scene, player }) {
+  constructor({ scene }) {
     this.scene = scene
-    this.player = player
     this.items = []
     this.dropped = 0
   }
@@ -37,10 +36,10 @@ export default class PowerUps {
   }
 
   update() {
-    const picked = this.player.alive ? this.items.filter(item => this.scene.touches(item)) : []
-    picked.forEach(item => this.scene.powerUp(item.kind))
+    const picked = this.items.map(item => ({ item, pilot: this.scene.pilotAt(item) })).filter(({ pilot }) => pilot)
+    picked.forEach(({ item, pilot }) => this.scene.powerUp(item.kind, pilot.body))
 
-    const done = this.items.filter(item => picked.includes(item) || item.gone)
+    const done = this.items.filter(item => picked.some(taken => taken.item === item) || item.gone)
     if (!done.length) return
     this.scene.remove(...done)
     this.items = this.items.filter(item => !done.includes(item))

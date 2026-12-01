@@ -11,6 +11,7 @@ Trajni spisak otvorenih poslova i ideja; završene stavke se uklanjaju, ovaj dok
 | 2 | [AR-02](#ar-02) | Nacrtati standardna stanja koja nedostaju 2D akterima | Codex | 📋 TODO |
 | 3 | [AR-03](#ar-03) | Spojiti low-poly partizana i četnika u jedan 3D model | Codex | 📋 TODO |
 | 4 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
+| 5 | [IG-39](#ig-39) | Drugi igrač u Partisan Squadron i Trieste Operation | Claude | 🔄 In progress |
 
 
 ## Održavanje plana
@@ -51,6 +52,23 @@ Odloženo. Bot igra nivo stotinama puta kroz logiku igre, bez pregledača, sa dv
 
 - [ ] Napisati bota i taktike za Kraljevo, pa za ostale igre.
 - [ ] Uvesti podešavanje tri nivoa težine za sve igre: jedan modul sa tri nivoa kao množiocima štete, preciznosti i reakcije neprijatelja i zdravlja igrača, srednji je današnja igra, sačuvan u [podešavanjima](../ui/settings.js); svaka igra ga primenjuje na svoja tri-četiri mesta ([pravilo](ARHITEKTURA.md#obrasci-pri-nadogradnji)), a izbor na ekranu traži odobren tekst. Bot meri svaki nivo posebno.
+
+<a id="ig-39"></a>
+### IG-39 · Drugi igrač u Partisan Squadron i Trieste Operation
+
+Igre se igraju samo tastaturom, pa drugi igrač deli tastaturu po rasporedu iz Uprising in Montenegro i Syrmian Front ([levi i desni igrač](../core/io/keys.js)). Igraju zajedno, protiv računara; kartica dobija oznaku 2P u [games.js](../games.js).
+
+**Partisan Squadron** ([scena](../scenes/vis/Main.js)). Pravila: rezultat je zajednički; oboren avion ispada do sledećeg aerodroma, gde se vraća popravljen; poraz nastaje kad su oborena oba, a pobeda kad bar jedan sleti na Vis. Dva igrača postoje samo uz tastaturu, kao u Syrmian Front.
+
+- [x] Vlasnik odobrava tekst početnog ekrana: izbor „1 player” / „2 players”, pa izbor aviona za svakog igrača redom.
+- [x] Tasteri: levi igrač WASD, Space puca, Q baca bombu; desni strelice, Enter puca, desni Shift baca bombu. Bombe se dodaju u [levi i desni raspored](../core/io/keys.js), a ekran prikazuje dva bloka kontrola kao Syrmian Front.
+- [x] Scena drži spisak pilota umesto jednog `player`: telo, prikaz, upravljanje, zvuk motora i bačene bombe. Za svakog pilota rade polazak jedan pored drugog, dodaci i zdravlje koje pokupi, bomba oko onoga ko ju je bacio, sletanje, servis i štit na aerodromu. Jedan igrač je spisak sa jednim pilotom, bez posebnog puta kroz kod.
+- [x] Protivnici u [talasima](../scenes/vis/Waves.js) pogađaju svakog živog pilota i nišane najbližeg; cilj se bira u sceni, bez izmene zajedničkog nišandžije.
+- [x] HUD: zajednički rezultat, a zdravlje i bombe za svakog igrača na svojoj strani, bez preklapanja sa zdravljem glavnog protivnika gore desno.
+- [x] Težina: jedan množilac u [podešavanjima](../scenes/vis/settings.js) daje protivnicima oko 50% više zdravlja u igri za dvojicu; broj aviona, formacije i putanje ostaju isti. Vrednost se proverava probom ili botom iz [TZ-01](#tz-01).
+- [x] Kartica dobija `players: 2` u [games.js](../games.js) i pločicu 2P, a pravila idu u [KONTEKST](KONTEKST.md#partisan-squadron-vis).
+- [x] Unit test: dva aviona se upravljaju nezavisno, protivnik gađa bližeg, oboren avion se vraća na aerodromu, a poraz nastaje tek kad padnu oba.
+- [ ] Trieste Operation: dva tenka zajedno idu ka Trstu.
 
 ## Ideje za kasnije
 

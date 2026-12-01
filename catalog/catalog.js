@@ -70,7 +70,7 @@ export function groupOf(kind, story) {
 
 /** The faction of each army a uniform names, which the catalogue groups soldiers by. */
 const factions = { Partizani: 'Partizani', Četnici: 'Četnici', 'Italijanska vojska': 'Italijani', 'Nemačka kopnena vojska': 'Nemci',
-  'Nemačka vojska': 'Nemci', SS: 'Nemci', 'Waffen-SS': 'Nemci' }
+  'Nemačka vojska': 'Nemci', SS: 'Nemci', 'Waffen-SS': 'Nemci', Luftwaffe: 'Nemci' }
 
 /** A soldier sits in the faction of the army his uniform names; one with no such uniform says his own `catalogGroup`. */
 function armyGroupOf(kind, story) {

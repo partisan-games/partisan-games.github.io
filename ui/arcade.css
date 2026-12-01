@@ -128,6 +128,18 @@
   aspect-ratio: 16 / 10;
   object-fit: cover;
 }
+/* a game two can play says so in the corner of its screen */
+.arcade-players {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 4px 6px;
+  font-size: 8px;
+  line-height: 1;
+  color: #f4e3b6;
+  background: #292e2c;
+  border: 2px solid #141918;
+}
 /* the coin slot under each cabinet; the token is paid at the game's start */
 .arcade-slot {
   display: flex;

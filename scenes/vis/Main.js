@@ -3,8 +3,8 @@ import Scene2D from '/core/Scene2D.js'
 import { viewport } from '/core/io/canvas2d.js'
 import Input from '/core/io/Input.js'
 import { inputLayouts } from '/core/io/inputLayouts.js'
-import { baseControls } from '/ui/Controls.js'
-import { keys, attackLabels } from '/core/io/keys.js'
+import Controls, { baseControls, playerControls } from '/ui/Controls.js'
+import { keys, attackLabels, leftPlayerKeys, rightPlayerKeys } from '/core/io/keys.js'
 import { topProjection } from '/core/actor/projection.js'
 import { screenView } from '/core/actor/worldView.js'
 import FighterBomber from '/core/gameplay/bodies/aircraft/FighterBomber.js'
@@ -18,7 +18,7 @@ import PokretnaPozadina from './PokretnaPozadina.js'
 import Pokretno from './Pokretno.js'
 import Cloud2D from './Oblak.js'
 import Baza from './Baza.js'
-import Waves from './Waves.js'
+import Waves, { fall } from './Waves.js'
 import PowerUps from './PowerUps.js'
 import { levels } from './levels.js'
 import { healthBar } from '/ui/components.js'
@@ -37,21 +37,54 @@ const { scrollSpeed: speed, clouds, restTime, engineVolume } = settings
 /** How many pixels a metre of the sky is drawn. */
 const pxPerMeter = 14
 const distanceScale = 10 / pxPerMeter
-/** The plane fires on Space; on a phone, with its buttons. */
 /**
- * The game's rules for the player: the seconds the plane is safe as it takes off into a new stage; the share of its
+ * The game's rules for the players: the seconds a plane is safe as it takes off into a new stage; the share of its
  * energy a power-up or a health pack gives back; a bomb's blast, as a share of the shorter side of the screen, which
- * deals a bomb's damage to each plane within `bombLethal` metres of the player and less farther off; how many bursts it
- * spreads over how many seconds, and their size against their 128 px frame.
+ * deals a bomb's damage to each plane within `bombLethal` metres of the plane that dropped it and less farther off; how
+ * many bursts it spreads over how many seconds, and their size against their 128 px frame; the pixels between two
+ * planes at the start, and the metres the second stands behind the first on a runway.
  */
 export const rules = {
   shieldTime: 2, repair: .5, bombRadius: .5, bombLethal: 10, bombBursts: 12, bombSpread: .4, burstScale: 1.8,
+  pilotGap: 240, runwayGap: 10,
 }
 
+/** What each of two players at one keyboard does with his keys. */
+const planeActions = ['left', 'right', 'up', 'down', 'shoot', 'bomb']
+/** The keys of one player, who flies with the arrows or WASD. */
+const onePlayerControls = { ...baseControls, [attackLabels[inputLayouts.fighterBomber.attackKey]]: uiTexts.controls.shoot, [keys.special.label]: uiTexts.controls.bomb }
+
+/** The keys of one of two players at one keyboard, read as the input of his plane's keys. */
+const sharedKeys = (keyboard, playerKeys) => ({
+  get left() {
+    return keyboard.isDown(playerKeys.left)
+  },
+  get right() {
+    return keyboard.isDown(playerKeys.right)
+  },
+  get up() {
+    return keyboard.isDown(playerKeys.up)
+  },
+  get down() {
+    return keyboard.isDown(playerKeys.down)
+  },
+  get attack() {
+    return keyboard.isDown(playerKeys.shoot)
+  },
+  get special() {
+    return keyboard.isDown(playerKeys.bomb)
+  },
+})
+
+/**
+ * The flight to Vis, for one player or two at one keyboard who fly together. Each pilot is `{ body, view, keys,
+ * engineSound, bombsBurst }`; a downed one is out until the next airfield, the game is lost when all are down and won
+ * when the ones in the air land on Vis.
+ */
 export default class VisScene extends Scene2D {
   constructor() {
     super({
-      controlKeys: { ...baseControls, [attackLabels[inputLayouts.fighterBomber.attackKey]]: uiTexts.controls.shoot, [keys.special.label]: uiTexts.controls.bomb },
+      controlKeys: onePlayerControls,
       intro: text.intro,
       reportText: text.report,
       customStartScreen,
@@ -69,48 +102,73 @@ export default class VisScene extends Scene2D {
     this.ostrvo = new Pokretno('game-ready/scenery/vis/ostrvo.webp', { thrust: speed, scale: 2 })
     this.zdravlje = new Pokretno('items/zdravlje.png', { thrust: speed, scale: .66, faktorY: 10, shadow: true })
     this.score = 0
-    /** The enemy planes in play, which the player's guns hit and the player can crash into. */
+    /** How many fly, and the aircraft chosen so far, one for each pilot. */
+    this.players = 1
+    this.chosenAircraft = []
+    /** The enemy planes in play, which the pilots' guns hit and the pilots can crash into. */
     this.targets = []
-    this.player = this.createPlayer('spitfire')
     this.input = new Input(inputLayouts.fighterBomber)
-    this.keys = new TopDownKeys(this.player, { input: this.input })
-    this.controllers.push(this.keys)
-    this.audioPlayer = () => this.playerView
+    this.pilots = [this.createPilot(this.input)]
+    this.placeAtStart(this.pilots[0].body)
+    this.audioPlayer = () => this.pilots[0].view
     this.bursts = []
-    this.powerUps = new PowerUps({ scene: this, player: this.player })
+    this.powerUps = new PowerUps({ scene: this })
     /** The stage being flown; each has its waves in `levels`. */
     this.stage = 0
     this.waves = this.wavesOf(this.stage)
     this.landing = false
+    this.runwayLandings = null
     this.siren = { sounds: [new Sound('air-raid-siren.mp3', { profile: 'ambience' })] }
     this.audioChildren.push(this.siren)
     const okean = new PokretnaPozadina(speed, this.width, this.height)
-    this.add(okean, this.zdravlje, this.ostrvo, this.player, this.playerView, ...this.oblaci)
-    this.engineSound = new Sound('avion-mali.mp3', { volume: engineVolume, loop: true, profile: 'engine', spatial: { getPosition: () => this.playerView.position } })
-    this.playerView.sounds.push(this.engineSound)
-    this.seen = { bombs: 0 }
+    this.add(okean, this.zdravlje, this.ostrvo, ...this.pilots.flatMap(pilot => [pilot.body, pilot.view]), ...this.oblaci)
   }
 
-  /** The player plane of `aircraftId` at the bottom middle of the screen, kept within it. */
-  createPlayer(aircraftId) {
-    const { size, image } = fighterBomberPlane(aircraftId)
+  /** A pilot's plane, flown with `input`, hidden until the game starts. */
+  createPilot(input) {
+    const { size, image } = fighterBomberPlane('spitfire')
     const body = new FighterBomber({ size: { ...size }, distanceScale, clock: this.session.clock, targets: this.targets, solids: this.targets,
       canFire: () => this.session.state === 'running', view: this.screenView,
       bounds: { minX: arena.left / pxPerMeter, maxX: (arena.left + arena.width) / pxPerMeter, minZ: arena.top / pxPerMeter,
         maxZ: (arena.top + arena.height) / pxPerMeter } })
-    this.placeAtStart(body)
-    this.playerView = new FighterBomberSprite(body, { src: image, projection: this.projection, roundArt: aircraftRoundArt.player })
-    this.playerView.impacts = new HitSparks(body, this.projection)
-    this.playerView.children.push(this.playerView.impacts)
+    const view = new FighterBomberSprite(body, { src: image, projection: this.projection, roundArt: aircraftRoundArt.player })
+    view.impacts = new HitSparks(body, this.projection)
+    view.children.push(view.impacts)
     // it flies above the clouds, drawn after them
-    this.playerView.position.z = -1
-    this.playerView.hide()
-    return body
+    view.position.z = -1
+    view.hide()
+    const keys = new TopDownKeys(body, { input })
+    this.controllers.push(keys)
+    const engineSound = new Sound('avion-mali.mp3', { volume: engineVolume, loop: true, profile: 'engine', spatial: { getPosition: () => view.position } })
+    view.sounds.push(engineSound)
+    return { body, view, keys, engineSound, bombsBurst: 0 }
   }
 
-  /** The plane starts, and comes back after a lost life, at the bottom middle of the screen. */
-  placeAtStart(body) {
-    body.x = (arena.left + arena.width / 2) / pxPerMeter
+  /** A second player at the same keyboard: each flies with his own keys. */
+  addSecondPilot() {
+    const { keyboard } = this.input
+    this.pilots[0].keys.input = sharedKeys(keyboard, leftPlayerKeys)
+    const second = this.createPilot(sharedKeys(keyboard, rightPlayerKeys))
+    this.pilots.push(second)
+    this.add(second.body, second.view)
+  }
+
+  /** The keys of the chosen players: one player's, or each of two in his own corner. */
+  showControls(players) {
+    const canToggle = () => this.ui.canToggleControls()
+    this.ui.controlsUI?.end()
+    this.controls2UI?.end()
+    this.controls2UI = null
+    const first = players > 1 ? playerControls(leftPlayerKeys, planeActions) : onePlayerControls
+    this.ui.controlsUI = new Controls({ controlKeys: first, canToggle })
+    if (players > 1)
+      this.controls2UI = new Controls({ positionClass: 'bottom-right', controlKeys: playerControls(rightPlayerKeys, planeActions), canToggle })
+  }
+
+  /** The planes start, and a downed one comes back, side by side at the bottom middle of the screen. */
+  placeAtStart(body, index = 0) {
+    const across = (index - (this.pilots.length - 1) / 2) * rules.pilotGap
+    body.x = (arena.left + arena.width / 2 + across) / pxPerMeter
     body.z = (arena.top + arena.height - 127.5) / pxPerMeter
   }
 
@@ -121,51 +179,81 @@ export default class VisScene extends Scene2D {
     return this.session.state === 'running' && x >= left && x <= left + width && y >= top && y <= top + height
   }
 
-  /* the engine hums while the game runs */
-
+  /** On the start screen: one player or two, and each pilot's aircraft in turn; the last choice starts the flight. */
   handleClick(e) {
-    const id = e.target.dataset?.aircraft
-    if (planes.some(plane => plane.id === id) && this.ui.screen === 'start') this.play(id)
+    if (this.ui.screen !== 'start') return
+    const { name, value, dataset } = e.target
+    if (name === 'players') return this.chooseMode(Number(value))
+    if (!planes.some(plane => plane.id === dataset?.aircraft)) return
+    this.chosenAircraft.push(dataset.aircraft)
+    dataset.chosen = ''
+    if (this.chosenAircraft.length < this.players) this.askPilot(this.chosenAircraft.length + 1)
+    else this.play(this.chosenAircraft)
   }
 
-  /** The chosen aircraft: its picture, its size and how it flies and fights. */
-  prepare(id) {
-    const plane = fighterBomberPlane(id)
-    Object.assign(this.player.size, plane.size)
-    this.player.equip(modelPerformance[id])
-    this.placeAtStart(this.player)
-    return this.playerView.setAircraft(plane.image)
+  /** With `players` chosen, the choice of aircraft begins again, addressed to the first pilot of two by name. */
+  chooseMode(players) {
+    if (players === this.players) return
+    this.players = players
+    this.chosenAircraft = []
+    for (const picture of document.querySelectorAll('#start-screen [data-chosen]')) delete picture.dataset.chosen
+    this.showControls(players)
+    if (players > 1) this.askPilot(1)
+    else document.getElementById('aircraft-title').textContent = text.chooseAircraft
+  }
+
+  askPilot(pilot) {
+    document.getElementById('aircraft-title').textContent = text.pilotChooses(pilot)
+  }
+
+  /** The chosen aircraft, one for each player: a second one brings a second pilot. */
+  prepare(aircraftIds) {
+    if (aircraftIds.length > 1 && this.pilots.length < 2) this.addSecondPilot()
+    return Promise.all(this.pilots.map((pilot, index) => {
+      const id = aircraftIds[index]
+      const plane = fighterBomberPlane(id)
+      Object.assign(pilot.body.size, plane.size)
+      pilot.body.equip(modelPerformance[id])
+      this.placeAtStart(pilot.body, index)
+      return pilot.view.setAircraft(plane.image)
+    }))
   }
 
   start() {
-    this.playerView.show()
+    for (const { view } of this.pilots) view.show()
     super.start()
-    this.engineSound.setPlaying(true)
+    for (const { engineSound } of this.pilots) engineSound.setPlaying(true)
   }
 
-  /** Whether the player plane touches `item`, a picture on the screen. */
-  touches(item) {
-    const { x, y } = this.projection.point(this.player)
-    const halfX = this.projection.length(this.player.size.width) / 2, halfY = this.projection.length(this.player.size.length) / 2
+  /** Whether `body`, a plane, touches `item`, a picture on the screen. */
+  touches(item, body) {
+    const { x, y } = this.projection.point(body)
+    const halfX = this.projection.length(body.size.width) / 2, halfY = this.projection.length(body.size.length) / 2
     return item.visible && Math.abs(item.x - x) < halfX + item.width / 2 && Math.abs(item.y - y) < halfY + item.height / 2
   }
 
-  /** A power-up: more guns, a bomb or a life. */
-  powerUp(kind) {
-    if (kind === 'fire') this.player.fireLevel = Math.min(this.player.fireLevel + 1, 2)
-    if (kind === 'bomb') this.player.bombs++
-    if (kind === 'life') this.player.repair(rules.repair)
+  /** The living pilot whose plane touches `item`, if one does. */
+  pilotAt(item) {
+    return this.pilots.find(({ body }) => body.alive && this.touches(item, body))
+  }
+
+  /** A power-up for `body`: more guns, a bomb or a life. */
+  powerUp(kind, body) {
+    if (kind === 'fire') body.fireLevel = Math.min(body.fireLevel + 1, 2)
+    if (kind === 'bomb') body.bombs++
+    if (kind === 'life') body.repair(rules.repair)
   }
 
   collectHealth() {
-    if (!this.player.alive || !this.touches(this.zdravlje)) return
+    const pilot = this.pilotAt(this.zdravlje)
+    if (!pilot) return
     this.zdravlje.reset()
-    this.powerUp('life')
+    this.powerUp('life', pilot.body)
   }
 
   wavesOf(stage) {
     return new Waves({
-      scene: this, player: this.player, schedule: levels[stage], projection: this.projection,
+      scene: this, pilots: this.pilots, schedule: levels[stage], projection: this.projection,
       canFire: body => this.onScreen(body), onFormationDown: position => this.powerUps.drop(position),
     })
   }
@@ -182,11 +270,11 @@ export default class VisScene extends Scene2D {
   }
 
   /**
-   * A bomb is a heavy blow all around the player: the planes in its fire lose its hits and burst, the enemy rounds in it
-   * are gone, and bursts spread over it a little apart in time.
+   * A bomb is a heavy blow all around the plane that dropped it, `bomber`: the planes in its fire lose its hits and
+   * burst, the enemy rounds in it are gone, and bursts spread over it a little apart in time.
    */
-  burstBomb() {
-    const centre = this.projection.point(this.player)
+  burstBomb(bomber) {
+    const centre = this.projection.point(bomber)
     const radius = rules.bombRadius * Math.min(arena.width, arena.height)
     const reach = radius + 128 * rules.burstScale / 2
     const inBlast = body => {
@@ -194,7 +282,7 @@ export default class VisScene extends Scene2D {
       return Math.hypot(x - centre.x, y - centre.y) < reach
     }
     for (const plane of this.targets.filter(body => body.alive && inBlast(body))) {
-      plane.takeHit(blastDamage(hits.bomb.damage, Math.hypot(plane.x - this.player.x, plane.z - this.player.z), rules.bombLethal))
+      plane.takeHit(blastDamage(hits.bomb.damage, Math.hypot(plane.x - bomber.x, plane.z - bomber.z), rules.bombLethal))
       const { x, y } = this.projection.point(plane)
       this.explode(x, y)
     }
@@ -219,14 +307,21 @@ export default class VisScene extends Scene2D {
     }
   }
 
-  /** A bomb the plane drops bursts. */
-  watchPlayer() {
-    const { player, seen } = this
-    if (player.bombsDropped > seen.bombs) this.burstBomb()
-    seen.bombs = player.bombsDropped
+  /** A bomb a plane drops bursts; a downed plane burns as it falls, then bursts and is gone until the next airfield. */
+  watchPilots() {
+    for (const pilot of this.pilots) {
+      const { body, view } = pilot
+      if (body.bombsDropped > pilot.bombsBurst) this.burstBomb(body)
+      pilot.bombsBurst = body.bombsDropped
+      if (body.dead && view.visible && body.stateTime >= fall.seconds) {
+        const { x, y } = this.projection.point(body)
+        this.explode(x, y)
+        view.hide()
+      }
+    }
   }
 
-  /** After each stage the base scrolls in, where the plane lands: on Vis after the last, at an airfield on the way after the others. */
+  /** After each stage the base scrolls in, where the planes land: on Vis after the last, at an airfield on the way after the others. */
   landToBase() {
     this.landing = true
     if (this.baza) this.remove(this.baza)
@@ -236,41 +331,73 @@ export default class VisScene extends Scene2D {
   }
 
   /**
-   * The plane, out of the player's hands, lands on the runway of the base that has scrolled in: on Vis it wins; at an
-   * airfield on the way it is serviced while it rests, then it takes off on its own into the next stage.
+   * The planes still in the air, out of the players' hands, land on the runway of the base that has scrolled in, the
+   * second behind the first: on Vis the game is won once all have landed; at an airfield on the way they are serviced
+   * while they rest, then take off on their own, and once all are in the air the next stage begins.
    */
   landOnRunway() {
     const last = this.stage === levels.length - 1
     const { start, stop } = this.baza.runway
-    this.controllers.splice(this.controllers.indexOf(this.keys), 1)
-    this.player.setState('move')
-    this.runwayLanding = new RunwayLanding(this.player, {
-      runway: { start: this.projection.toWorld(start), stop: this.projection.toWorld(stop) },
-      rest: last ? Infinity : restTime, distanceScale,
-      onLanded: () => last ? this.victory(text.victory) : this.service(),
-      onRested: () => this.soundSirens(),
-      onAirborne: () => this.nextStage(),
+    const near = this.projection.toWorld(start), far = this.projection.toWorld(stop)
+    const flying = this.pilots.filter(({ body }) => body.alive)
+    const landed = new Set(), airborne = new Set()
+    this.runwayLandings = flying.map((pilot, order) => {
+      this.controllers.splice(this.controllers.indexOf(pilot.keys), 1)
+      pilot.body.setState('move')
+      const runway = { start: near, stop: { ...far, z: Math.min(near.z, far.z + order * rules.runwayGap) } }
+      return new RunwayLanding(pilot.body, { runway, rest: last ? Infinity : restTime, distanceScale,
+        onLanded: () => {
+          landed.add(pilot)
+          if (landed.size < flying.length) return
+          if (last) this.victory(text.victory)
+          else this.service()
+        },
+        onRested: () => order === 0 && this.soundSirens(),
+        onAirborne: () => {
+          airborne.add(pilot)
+          if (airborne.size === flying.length) this.nextStage()
+        },
+      })
     })
-    this.controllers.push(this.runwayLanding)
+    this.controllers.push(...this.runwayLandings)
   }
 
-  /** On an airfield the plane is repaired and its bombs are filled up to a full load; more than that it keeps. */
+  /** On an airfield the planes are repaired and their bombs are filled up to a full load; more than that they keep. */
   service() {
-    this.player.rearm()
-    this.player.repair(1)
+    for (const { body } of this.pilots) {
+      if (body.dead) continue
+      body.rearm()
+      body.repair(1)
+    }
   }
 
-  /** The sirens wail as the enemy attacks the airfield, and the plane takes off. */
+  /** The sirens wail as the enemy attacks the airfield, and the planes take off. */
   soundSirens() {
     this.siren.sounds[0].play()
     this.ui.showMessage(text.sirens)
   }
 
-  /** In the air again, the plane is the player's, safe for a while, and the next stage begins. */
+  /** A downed pilot flies a new plane of his model from the airfield, at its start, with full energy and bombs. */
+  revive({ body, view }, index) {
+    body.equip(body.performance)
+    body.fireLevel = 0
+    body.setState('move')
+    body.lift = 1
+    body.vx = body.vz = 0
+    this.placeAtStart(body, index)
+    view.show()
+  }
+
+  /** In the air again, the planes are the players', safe for a while, a downed one back with them, and the next stage begins. */
   nextStage() {
-    this.controllers.splice(this.controllers.indexOf(this.runwayLanding), 1, this.keys)
-    this.runwayLanding = null
-    this.player.shield = rules.shieldTime
+    const kept = this.controllers.filter(controller => !this.runwayLandings.includes(controller))
+    this.controllers.splice(0, this.controllers.length, ...kept)
+    this.runwayLandings = null
+    this.pilots.forEach((pilot, index) => {
+      if (pilot.body.dead) this.revive(pilot, index)
+      pilot.body.shield = rules.shieldTime
+      this.controllers.push(pilot.keys)
+    })
     this.stage++
     this.waves = this.wavesOf(this.stage)
     this.landing = false
@@ -282,16 +409,16 @@ export default class VisScene extends Scene2D {
   update(dt, t) {
     if (this.session.state === 'running') this.audioWorldOffset.y -= speed * dt
     super.update(dt, t)
-    this.engineSound.setPlaying(this.player.alive)
+    for (const { body, engineSound } of this.pilots) engineSound.setPlaying(body.alive)
     this.countKills()
     if (this.session.state !== 'running') return
 
-    this.watchPlayer()
+    this.watchPilots()
     this.waves.update(dt)
     this.powerUps.update()
     this.collectHealth()
 
-    if (this.player.dead) this.defeat()
+    if (this.pilots.every(({ body }) => body.dead)) this.defeat()
 
     if (this.baza?.gone) {
       this.remove(this.baza)
@@ -299,32 +426,38 @@ export default class VisScene extends Scene2D {
     }
     if (this.waves.finished && !this.landing)
       this.landToBase()
-    if (this.landing && !this.runwayLanding && this.baza.arrived && this.player.alive) this.landOnRunway()
+    if (this.landing && !this.runwayLandings && this.baza.arrived && this.pilots.some(({ body }) => body.alive)) this.landOnRunway()
+  }
+
+  /** A pilot's energy and bombs. */
+  pilotStatus({ body }) {
+    return `${healthBar(body.health.current / body.health.maximum)} ${icons.bomb.repeat(body.bombs)}`
   }
 
   sceneUI() {
-    const { health } = this.player
-    const bombs = icons.bomb.repeat(this.player.bombs)
+    const [first, second] = this.pilots
     return /* html */`
       <div class="top-left">
         <div>
           Score: ${this.score}
-          ${healthBar(health.current / health.maximum)}
-          ${bombs}
+          ${this.pilotStatus(first)}
         </div>
       </div>
-      ${this.bossBar()}
+      ${second ? /* html */`<div class="top-right">${this.pilotStatus(second)}</div>` : ''}
+      ${this.bossBar(second ? 'top-center' : 'top-right')}
       `
   }
 
-  bossBar() {
+  /** The boss's energy, in `place`: top right, or in the middle when the second player's stand there. */
+  bossBar(place) {
     const boss = this.waves.boss?.body
     if (!boss?.alive) return ''
-    return healthBar(boss.health.current / boss.health.maximum, 'top-right')
+    return healthBar(boss.health.current / boss.health.maximum, place)
   }
 
   end() {
     this.input?.end()
+    this.controls2UI?.end()
     super.end()
   }
 }

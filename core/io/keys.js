@@ -22,13 +22,14 @@ export const keys = {
 export const defaultAttackKey = 'Enter'
 export const attackLabels = { Enter: 'Enter', Space: 'Space', pointer: 'Mouse', rightPointer: 'Right click' }
 
-/** The two players of tenkici and ustanak share one keyboard; the left one also aims the ustanak cannon. */
+/** Two players share one keyboard in tenkici, ustanak and vis; the left one also aims the ustanak cannon. */
 export const leftPlayerKeys = {
   left: { codes: ['KeyA'], label: 'A' },
   right: { codes: ['KeyD'], label: 'D' },
   up: { codes: ['KeyW'], label: 'W' },
   down: { codes: ['KeyS'], label: 'S' },
   shoot: { codes: ['Space'], label: 'Space' },
+  bomb: { codes: ['KeyQ'], label: 'Q' },
 }
 
 export const rightPlayerKeys = {
@@ -37,4 +38,5 @@ export const rightPlayerKeys = {
   up: { codes: ['ArrowUp'], label: '↑' },
   down: { codes: ['ArrowDown'], label: '↓' },
   shoot: { codes: ['Enter'], label: 'Enter' },
+  bomb: { codes: ['ShiftRight'], label: 'Right Shift' },
 }

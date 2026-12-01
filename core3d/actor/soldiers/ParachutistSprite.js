@@ -2,7 +2,7 @@ import { billboard } from '/core3d/assets/pixelArt.js'
 import { Group } from 'three'
 import atlasFrame, { sampleArtClip } from '/core/actor/atlasFrame.js'
 import { parachutist } from '/core/gameplay/bodies/characters/Parachutist.js'
-import { drvarParatrooper } from '/core/actor/uniforms.js'
+import { germanJumpHarness } from '/core/actor/uniforms.js'
 
 export const parachuteCollapseArt = {
   picture: 'game-ready/efekti/padobran-sleganje.webp',
@@ -12,7 +12,7 @@ export const parachuteCollapseArt = {
 }
 
 export const parachutistLandingArt = {
-  uniform: drvarParatrooper, firearm: 'mp40',
+  uniform: germanJumpHarness, firearm: 'mp40',
   view: 'front', picture: 'game-ready/vojnici/drvar-padobranac-doskok.webp',
   width: 224, height: 208, gutter: 4, anchor: { x: 112, y: 196 }, pxPerMeter: 100,
   clips: {
@@ -34,7 +34,7 @@ function showPose(sprite, art, name, time) {
  * The paratrooper's helmet-to-boots span is 180 px for his 1.8 m. The bottom edge is the foot anchor.
  */
 export const parachutistArt = {
-  uniform: drvarParatrooper, firearm: 'mp40',
+  uniform: germanJumpHarness, firearm: 'mp40',
   view: 'front',
   picture: 'game-ready/vojnici/drvar-padobranac.webp',
   pxPerMeter: 100,

@@ -1,5 +1,5 @@
 import { luger } from '/core3d/actor/weaponModels.js'
-import { germanSecurityAgent } from '/core/actor/uniforms.js'
+import { civilianSuit } from '/core/actor/uniforms.js'
 const animDict = {
   idle: 'Standing Idle',
   walk: 'Standard Walk',
@@ -16,4 +16,4 @@ const meshModel = { file: 'nazi-agent/model.fbx', prefix: 'character/soldier/', 
 export const models = [meshModel, luger]
 
 /** How it looks, sounds and acts, for a character made of a body and its model. */
-export const description = { firearm: 'luger', uniform: germanSecurityAgent, model: meshModel, animDict, rightHandWeapon: luger, attackSound: 'rifle.mp3' }
+export const description = { firearm: 'luger', uniform: civilianSuit, model: meshModel, animDict, rightHandWeapon: luger, attackSound: 'rifle.mp3' }

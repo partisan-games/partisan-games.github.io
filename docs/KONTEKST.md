@@ -12,15 +12,15 @@ Partizani nose prepoznatljivu partizanku ili triglavku, ne okruglu kapu ili bere
 
 ### Sastav igara
 
-Novi akteri ulaze tek na izričit izbor vlasnika. Battle for Krupanj ne dobija nove aktere, a 13 July Uprising i Syrmian Front ostaju fino podešeni dvoboji. Nove frontalne likove vlasnik prvo bira u katalogu; frontalnu pešadiju dele Battle of the Neretva i Liberation of Belgrade, a godišnje doba ograničava izbor po nivou (šinjel je samo zimski).
+Novi akteri ulaze tek na izričit izbor vlasnika. Battle for Krupanj ne dobija nove aktere, a Uprising in Montenegro i Syrmian Front ostaju fino podešeni dvoboji. Nove frontalne likove vlasnik prvo bira u katalogu; frontalnu pešadiju dele Battle of the Neretva i Liberation of Belgrade, a godišnje doba ograničava izbor po nivou (šinjel je samo zimski).
 
 ### Najava bojišta
 
-Na početku svake runde 13 July Uprising i Syrmian Front kratko prikazuju mesto i proveren period na engleskom, u postojećem prostoru za poruke; 13 July Uprising je spaja sa najavom prvog poteza. Tekst je u [BattleBackground](../scenes/tenkici/BattleBackground.js), a [provera perioda](ISTORIJA.md#periodi-za-natpise-bojišta) prethodi svakoj izmeni. Najava prati vreme igre i miruje u pauzi. Izbor pejzaža ne tvrdi da se na tom mestu vodio prikazani dvoboj.
+Na početku svake runde Uprising in Montenegro i Syrmian Front kratko prikazuju mesto i proveren period na engleskom, u postojećem prostoru za poruke; Uprising in Montenegro je spaja sa najavom prvog poteza. Tekst je u [BattleBackground](../scenes/tenkici/BattleBackground.js), a [provera perioda](ISTORIJA.md#periodi-za-natpise-bojišta) prethodi svakoj izmeni. Najava prati vreme igre i miruje u pauzi. Izbor pejzaža ne tvrdi da se na tom mestu vodio prikazani dvoboj.
 
-## 13 July Uprising (Ustanak)
+## Uprising in Montenegro
 
-**Okvir:** Trinaestojulski ustanak u Crnoj Gori 1941. Levo su ustanici, desno italijanska vojska; konkretna bitka nije izabrana ([činjenice](ISTORIJA.md#crna-gora-jul-1941--polazište-za-13-july-uprising)). Dvoboj oruđima nije istorijski potvrđen; partizanski minobacač je pretpostavka igre, a avioni nad bojištem su italijanski.
+**Okvir:** Trinaestojulski ustanak u Crnoj Gori 1941. Levo su ustanici, desno italijanska vojska; konkretna bitka nije izabrana ([činjenice](ISTORIJA.md#crna-gora-jul-1941--polazište-za-uprising-in-montenegro)). Dvoboj oruđima nije istorijski potvrđen; partizanski minobacač je pretpostavka igre, a avioni nad bojištem su italijanski.
 
 **Oruđa:** svaka strana ima italijanski minobacač 81 mm. Nišan je strm, a mina leti visokim lukom, dovoljno brzo da let ne deluje usporeno. Nišanjenje nema tajmer: W/S menja ugao, držanje Space puni snagu, puštanje ispaljuje. Na početku se bira tempo: potezni (podrazumevan) ili real time, u kome oba oruđa pucaju istovremeno, svako čim mu padne prethodni hitac, a drugi igrač koristi strelice i Enter. U potezima igra samo aktivni igrač, a potez se menja tek posle leta, eksplozije i štete. AI koristi istu fiziku i koriguje početne promašaje. Mina koja u letu naiđe na avion obara ga, bez kratera.
 
@@ -124,6 +124,8 @@ Scena je [partizanska železnica](ISTORIJA.md#partizanska-železnica-19411944--p
 **Okvir:** Vis 1944, kada su na ostrvu Vrhovni štab i aerodrom sa britanskim i partizanskim avionima ([činjenice](ISTORIJA.md#vis-1944--polazište-za-partisan-squadron)). Vertikalna pucačina o letu do Visa, u tri etape: posle prve dve sletanje na aerodrom, posle treće na Vis.
 
 **Granice:** Spitfire sa crvenom zvezdom odgovara jugoslovenskoj eskadrili tek od leta 1944. Protivnik je Luftwaffe nad Jadranom, bez potvrde pojedinačnih tipova; nivo ne tvrdi datum koji izvori ne potvrđuju. Jak-1b i Breguet 19 su dodatni izbor igrača: vizuelne interpretacije prema maketama i fotografijama, ne tvrdnja da su leteli sa Visa 1944. Italijanski Re.2005 nije izabran, jer se igra 1944.
+
+**Dva igrača:** igraju zajedno protiv računara, na jednoj tastaturi, pa ih telefon nema. Rezultat je zajednički. Oboren avion ispada do sledećeg aerodroma, odakle poleće popravljen sa ostalima; igra je izgubljena kad padnu oba, a dobijena kad avioni u vazduhu slete na Vis. Protivnici tada imaju više zdravlja ([množilac](../scenes/vis/settings.js)).
 
 ## Raid on Drvar
 

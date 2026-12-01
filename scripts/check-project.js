@@ -144,13 +144,13 @@ for (const page of htmlPages) {
   for (const name of missing) report(join(root, page), 1, `imports "${name}" without an import map for it`)
 }
 
-// the home page's cabinets show the games of games.js, in its order and with its years, titles and subtitles
+// the home page's cabinets show the games of games.js, in its order and with its years, titles, subtitles and 2P tags
 const { games } = await import(pathToFileURL(join(root, 'games.js')).href)
-const cabinets = [...indexHtml.matchAll(/data-path="([^"]+)"[^>]*>\s*<h3><span class="arcade-year">([^<]*):<\/span>([^<]*)(?:<small class="arcade-subtitle">([^<]*)<\/small>)?<\/h3>/g)]
-  .map(([, path, year, title, subtitle]) => ({ path, year, title, subtitle }))
-const listed = Object.entries(games).map(([path, { year, title, subtitle }]) => ({ path, year, title, subtitle }))
+const cabinets = [...indexHtml.matchAll(/data-path="([^"]+)"[^>]*>\s*<h3><span class="arcade-year">([^<]*):<\/span>([^<]*)(?:<small class="arcade-subtitle">([^<]*)<\/small>)?<\/h3>\s*<div class="arcade-screen">.*?(<span class="arcade-players">2P<\/span>)?<\/div>/g)]
+  .map(([, path, year, title, subtitle, players]) => ({ path, year, title, subtitle, players: players ? 2 : undefined }))
+const listed = Object.entries(games).map(([path, { year, title, subtitle, players }]) => ({ path, year, title, subtitle, players }))
 if (JSON.stringify(cabinets) !== JSON.stringify(listed))
-  report(join(root, 'index.html'), 1, 'its game cabinets differ from games.js; write the year, title and subtitle there and here alike')
+  report(join(root, 'index.html'), 1, 'its game cabinets differ from games.js; write the year, title, subtitle and 2P tag there and here alike')
 
 // docs/*.md state present rules; dated decisions and run logs pile up there, so they may live only in docs/references/
 const diaryPatterns = [

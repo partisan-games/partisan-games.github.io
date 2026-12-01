@@ -1,9 +1,9 @@
-import { germanField } from './uniforms.js'
+import { germanM36 } from './uniforms.js'
 
 // Measurements of the art, kept by hand.
 const advanceArt = {
   rifleman: {
-    uniform: germanField, firearm: 'kar98k',
+    uniform: germanM36, firearm: 'kar98k',
     view: 'side',
     src: 'game-ready/vojnici/advance-rifleman.webp', width: 224, height: 192, gutter: 4,
     anchor: { x: 80, y: 176 }, standingPixels: 155, bounds: [41.25, 21, 118.75, 176], stride: .91,
@@ -23,7 +23,7 @@ const advanceArt = {
     },
   },
   backpack: {
-    uniform: germanField, firearm: 'kar98k',
+    uniform: germanM36, firearm: 'kar98k',
     view: 'side',
     src: 'game-ready/vojnici/advance-backpack.webp', width: 288, height: 212, gutter: 4,
     anchor: { x: 104, y: 196 }, standingPixels: 180, bounds: [59, 16, 149, 196], stride: .91,
@@ -38,7 +38,7 @@ const advanceArt = {
     },
   },
   officer: {
-    uniform: germanField, firearm: 'kar98k',
+    uniform: germanM36, firearm: 'kar98k',
     view: 'side',
     src: 'game-ready/vojnici/advance-officer.webp', width: 288, height: 212, gutter: 4,
     anchor: { x: 104, y: 196 }, standingPixels: 179, bounds: [59.25, 17, 148.75, 196], stride: .91,
@@ -52,7 +52,7 @@ const advanceArt = {
     },
   },
   gunner: {
-    uniform: germanField, firearm: 'mp40',
+    uniform: germanM36, firearm: 'mp40',
     view: 'side',
     src: 'game-ready/vojnici/advance-gunner.webp', width: 256, height: 212, gutter: 4,
     anchor: { x: 88, y: 196 }, standingPixels: 180, bounds: [43, 16, 133, 196], stride: .91,
