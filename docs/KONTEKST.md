@@ -159,7 +159,7 @@ Odbrana iz prvog lica u crkvenom dvorištu u Drvaru, 25. maja 1944 ([činjenice]
 
 **Igrači:** dvojica igraju za jednom tastaturom; uređaj bez miša nudi samo igru protiv računara.
 
-## Trieste Operation (Do Trsta)
+## Trieste Operation (Za Trst)
 
 **Okvir:** partizanski tenk napreduje prema Trstu u završnim operacijama 1945 ([polazište](ISTORIJA.md#trst-1945--polazište-za-trieste-operation)). Četiri etape redom trase: Lika, Senj i primorje, Rijeka, Trst.
 

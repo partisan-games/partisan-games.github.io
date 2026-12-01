@@ -6,8 +6,8 @@ import { yawOf } from './helpers.js'
 import scales from '../scales.js'
 
 export const soldiers = [
-  ['runner', 'partizanski-strelac-trk', 'Strelac (trk)', 'Do Trsta', scales.side],
-  ['lmg', 'partizanski-puskomitraljezac', 'Puškomitraljezac', 'Do Trsta, Franjo Kluz', scales.side],
+  ['runner', 'partizanski-strelac-trk', 'Strelac (trk)', 'Za Trst', scales.side],
+  ['lmg', 'partizanski-puskomitraljezac', 'Puškomitraljezac', 'Za Trst, Franjo Kluz', scales.side],
   ['loader', 'aerodromska-posada', 'Nosač', 'Franjo Kluz', scales.side],
 ].map(([role, id, name, game, pxPerMeter]) => ({ id, art: partisanArt[role], name, game, pxPerMeter, block: sideSoldierModule, way: 1,
   create(stage, way) {

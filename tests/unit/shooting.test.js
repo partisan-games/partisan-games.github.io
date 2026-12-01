@@ -78,7 +78,7 @@ async function alone(scene) {
   assert.ok(landed, 'the escort holds fire')
 }
 
-test('Do Trsta: far along the road, a shell of the tank flies in view all the way to a bunker it reaches level', async t => {
+test('Za Trst: far along the road, a shell of the tank flies in view all the way to a bunker it reaches level', async t => {
   const scene = await trieste(t)
   const { player } = scene
   await alone(scene)
@@ -347,7 +347,7 @@ test('Tenkići: the tank driving itself hits the player\'s tank standing in its 
   assert.ok(hit, 'the player\'s tank is hit')
 })
 
-test('Do Trsta: a bunker round that hits nothing flies across a wide screen and leaves play only past its edge', async t => {
+test('Za Trst: a bunker round that hits nothing flies across a wide screen and leaves play only past its edge', async t => {
   // as wide as a large monitor, which a round that fell out of play after a second never crossed
   const { width } = canvas2d
   canvas2d.width = 1920

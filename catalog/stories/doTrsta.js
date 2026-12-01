@@ -15,7 +15,7 @@ import { modelPerformance } from '/core/gameplay/modelPerformance.js'
 import { yawOf } from './helpers.js'
 import scales from '../scales.js'
 
-/** Do Trsta draws its road at 20 px a metre. */
+/** Za Trst draws its road at 20 px a metre. */
 const pxPerMeter = scales.side
 
 /** A block facing `way` in the middle of the stage, on the ground, its shots hitting the stand-in. */

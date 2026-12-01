@@ -23,7 +23,7 @@ const tank = (stage, way, { id, kind, art, barrel, facing = 1, rearAim = true })
 }
 
 const game = gameTitles('tenkici')
-/** The tanks as large as Do Trsta's earlier pixel tank, at 25 px a metre. */
+/** The tanks as large as Za Trst's earlier pixel tank, at 25 px a metre. */
 const pxPerMeter = scales.side
 
 export const vehicles = [

@@ -194,7 +194,7 @@ test('all four Kluz vehicles draw their own wreck on the unchanged live ground a
   }
 })
 
-test('the Do Trsta gun and both bunkers draw their own wreck at their live size', t => {
+test('the Za Trst gun and both bunkers draw their own wreck at their live size', t => {
   const session = new GameSession()
   t.after(() => session.dispose())
   const draws = []

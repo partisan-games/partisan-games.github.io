@@ -78,7 +78,7 @@ test('both twin-engine hubs draw from the same atlas phase in the unchanged body
   }
 })
 
-test('the Ju 87 of Kluz and Do Trsta and the planes of Vis turn their propellers without enlarging their size', t => {
+test('the Ju 87 of Kluz and Za Trst and the planes of Vis turn their propellers without enlarging their size', t => {
   const session = new GameSession()
   session.start()
   t.after(() => session.dispose())

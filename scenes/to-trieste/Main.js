@@ -66,7 +66,7 @@ const noBreakdown = { drive: 0, gun: 0 }
 const enemy = { tankReload: 4.5, cruise: .372 }
 /** The model of each enemy tank. */
 const tankModels = { german: 'tiger-i', somua: 'somua-s35' }
-/** A Do Trsta fighter's gun: short bursts of light, fast rounds. */
+/** A Za Trst fighter's gun: short bursts of light, fast rounds. */
 const fighterGun = { reload: .16, speed: 40.04, damage: hits.machineGun.damage, burst: 3, pause: 5 }
 /** How far from a bomb's impact the tank takes its damage, beyond its body, in metres, and the damage of a bomb. */
 const bomb = { radius: 1.76, damage: hits.bomb.damage }

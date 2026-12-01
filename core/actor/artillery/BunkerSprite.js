@@ -9,7 +9,7 @@ import atlasFrame from '../atlasFrame.js'
 import { actorArt } from '../reinforcementArt.js'
 import { houseBunkerPicture } from '/core/objects/Bunker.js'
 
-/** How long the house's gunner lies, gun and all, in metres, as Do Trsta draws him. */
+/** How long the house's gunner lies, gun and all, in metres, as Za Trst draws him. */
 export const gunnerLength = 2.079
 
 /** The picture of each kind of bunker. */

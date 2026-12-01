@@ -239,7 +239,7 @@ Drvar, Užice i Bihać nisu deo Tenkića; izvori ostaju za eventualnu drugu prim
 
 ## Trst, 1945 — polazište za Trieste Operation
 
-Polazište za dalju istorijsku razradu je nastupanje Prve tenkovske brigade u sastavu Četvrte armije prema Trstu 1945. godine ([Vojno delo, Oklopne jedinice, str. 143](https://www.vojnodelo.mod.gov.rs/multimedia/file/vojna_biblioteka/vbnp-32-1962-1_deo-1-230.pdf)). To ne potvrđuje postojeći sastav protivnika i opreme za svaku borbu; svaki izabrani deo trase proveriti prema pravilima iznad. Dogovoreni okvir igre čuva [kontekst igre](KONTEKST.md#trieste-operation-do-trsta).
+Polazište za dalju istorijsku razradu je nastupanje Prve tenkovske brigade u sastavu Četvrte armije prema Trstu 1945. godine ([Vojno delo, Oklopne jedinice, str. 143](https://www.vojnodelo.mod.gov.rs/multimedia/file/vojna_biblioteka/vbnp-32-1962-1_deo-1-230.pdf)). To ne potvrđuje postojeći sastav protivnika i opreme za svaku borbu; svaki izabrani deo trase proveriti prema pravilima iznad. Dogovoreni okvir igre čuva [kontekst igre](KONTEKST.md#trieste-operation-za-trst).
 
 **Etape igre (prema Wikipediji; tenkovsku brigadu imenom ne pominje nijedan od članaka, pa je proveriti u [Vojnom delu](https://www.vojnodelo.mod.gov.rs/multimedia/file/vojna_biblioteka/vbnp-32-1962-1_deo-1-230.pdf)):**
 

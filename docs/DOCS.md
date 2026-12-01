@@ -40,13 +40,13 @@ Vlasnikovi nazivi koji se koriste u razgovoru, a nisu očigledni iz koda.
 | Priča, pozornica | Unos u `catalog/stories/`; `Stage2D`/`Stage3D` | [KATALOG](KATALOG.md) |
 | Avionče | [FighterBomber](../core/gameplay/bodies/aircraft/FighterBomber.js) | Vis |
 | Kraljica | Boss, najjači protivnik nivoa; u Visu He 111 ([AttackPlane](../core/gameplay/bodies/aircraft/AttackPlane.js) vrste `boss`) | Vis |
-| Vojnici sa strane | Telo [SideSoldier](../core/gameplay/bodies/soldiers/SideSoldier.js) i prikaz [SideSoldierSprite](../core/actor/soldiers/SideSoldierSprite.js), zajednički za sve igre sa strane | Ustanak, Franjo Kluz, Do Trsta, Neretva, Krupanj, The Germans Advance |
+| Vojnici sa strane | Telo [SideSoldier](../core/gameplay/bodies/soldiers/SideSoldier.js) i prikaz [SideSoldierSprite](../core/actor/soldiers/SideSoldierSprite.js), zajednički za sve igre sa strane | Ustanak, Franjo Kluz, Za Trst, Neretva, Krupanj, The Germans Advance |
 | Vojnici spreda | Telo [FrontSoldier](../core/gameplay/bodies/soldiers/FrontSoldier.js) i prikaz [FrontSoldierSprite](../core/actor/soldiers/FrontSoldierSprite.js), zajednički za sve igre spreda | Neretva, Otpisani, Drvar |
-| Kuća-bunker | [Bunker](../core/objects/Bunker.js) sa [mitraljescem](../core/gameplay/bodies/soldiers/MachineGunner.js) u prozoru; betonski bunker Do Trsta je drugo telo ([Bunker](../core/gameplay/bodies/artillery/Bunker.js)) | Krupanj, Ustanak |
+| Kuća-bunker | [Bunker](../core/objects/Bunker.js) sa [mitraljescem](../core/gameplay/bodies/soldiers/MachineGunner.js) u prozoru; betonski bunker Za Trst je drugo telo ([Bunker](../core/gameplay/bodies/artillery/Bunker.js)) | Krupanj, Ustanak |
 | Minobacač | [Mortar](../core/gameplay/bodies/artillery/Mortar.js); [posada](../core/gameplay/bodies/soldiers/CannonCrew.js) je zaseban akter | Ustanak |
 | Poljski top | [FieldGun](../core/gameplay/bodies/artillery/FieldGun.js) | katalog |
 | Potez | [Potez](../core/gameplay/bodies/aircraft/Potez.js) | Franjo Kluz |
-| Tenkić | [Tank](../core/gameplay/bodies/vehicles/Tank.js), isto telo za igrača i neprijatelje | Tenkići, Do Trsta |
+| Tenkić | [Tank](../core/gameplay/bodies/vehicles/Tank.js), isto telo za igrača i neprijatelje | Tenkići, Za Trst |
 | Kamenko, Balonko, Laveni | Kože `STONE`, `DISCO` i `LAVA` u [Avatar.js](../core3d/actor/characters/Avatar.js) | Avatar |
 
 ## Kako zapisujemo znanje
