@@ -4,11 +4,13 @@ Korisnik je 22. 11. 2026. dostavio pet slika kao vizuelne reference za odeću i 
 
 | Fajl | Referentni detalji |
 |---|---|
-| `uniforme1.jpg` | Siva uniforma, titovka, opasač, puška i oznake. |
+| `uniforme1.jpg` | Siva kratka civilna bluza/kaput sa širokom kragnom i dva reda dugmadi, tamne pantalone, triglavka sa trobojkom i petokrakom, opasač i fišeklije; zasebno su nacrtani činovi i odlikovanje. |
 | `uniforme2.jpg` | Sivo-plava i oker uniforma mitraljezaca. |
 | `uniforme3.jpg` | Siva košulja, svetle pantalone, redenici i brkovi. |
 | `uniforme4.jpg` | Fotografija partizanke u tamnoj uniformi sa titovkom i opremom. |
 | `uniforme5.jpg` | Ženske maslinaste i tamnozelene uniforme, titovke, pantalone i terenska oprema. |
+
+Prva slika odgovara tabli A „Slovene Partisan, Liberation Front, 1942” u [digitalnom izdanju](https://www.39-45.org/videos/3945/WAR073.pdf#page=35). [Opis table](https://www.39-45.org/videos/3945/WAR073.pdf#page=59) vezuje trobojku sa petokrakom (4) za kapu, a oznake 7–12 za različite činove na levom rukavu; ne nose se sve zajedno. Plava oznaka 13 u [indeksu](https://www.39-45.org/videos/3945/WAR073.pdf#page=66) pripada odlikovanjima. To je ilustrovana rekonstrukcija, ne ratna fotografija; iz nje se ne izvodi čin ili jedinica našeg lika. PDF je konsultovan kroz indeksirani tekst; lokalna kopija nije sačuvana jer preuzimanje vraća HTTP 403.
 
 Fotografije partizanki 1942–1944 sa izvorima su u [partizankama](../partizanke/README.md).
 

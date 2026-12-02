@@ -6,7 +6,7 @@
   ],
   "prompt": "Paint one square flat 2D pixel-art albedo UV texture for the exact existing skinned 3D character in image 1. Image 1 is the UV template: keep all island shapes and positions locked, including the cap and little red star at the bottom center around UV (.387,.886), the diagonal head at the center, the oval eye islands at the right, both gloves-free hands at left, equipment strips, and the tall cloth islands in lower center and lower right. Image 2 is style only, our own game's chunky clean painted pixel clusters; do not copy its UVs or camouflage. Paint a visibly different Yugoslav partisan called Nikoletina. Slate blue/washed navy wool field jacket, collar, upper sleeves and cap, with low-contrast blocky blue-gray folds, simple brown wool trousers with restrained shadows, weathered dark leather boots/belts and satchel, gunmetal buckles, small red star in the cap’s existing badge position, remove the red Soviet shoulder stripes. Paint the diagonal central face texture in the exact same location and orientation, keep both eye sockets, nose, lips and both ears in their exact UV positions, with a broad adult face, angular dark auburn sideburns, clean-shaven cheeks and jaw, chestnut red-brown short hair, thick reddish eyebrows and cool gray-blue eyes. Both circular actual eye texture islands should use a dark slate-blue iris at the same center and scale. Make the skin a fair warm ochre, with 5 shades, matching the hands. Hand-painted pixel art with deliberate small angular pixel clusters and a limited historical palette, deep value separation between wool, leather, and metal, no photo grain, brush noise, gradients, outlines around UV islands, cast shadows or fake three dimensional view. Background gray, output one single square edge-to-edge atlas, no labels, frame or type.",
   "source": "atlas.png",
-  "uvDetails": "uv-details.png · lip tones and badge shape projected from the front onto the existing FBX UVs",
+  "uvDetails": "uv-details.png: lip tones and cap-star stencil projected onto existing FBX UVs; retained unchanged. See cheekCleanup for the separate misplaced under-eye feature.",
   "sideburns": "sideburns.png · auburn sideburn added to the opposite profile, aligned to the original face UVs",
   "capReference": "https://www.pb-franja.si/zbirka/osebni-predmeti/ · Caps worn by Viktor Volčjak and Ivan Goljat, PBF-827 and PBF-1067, for the restrained folded seam.",
   "optimization": "The character uses one skinned mesh, one material and 13,382 triangles. It shares the same geometry and rig as the other Nikoletina looks and samples one 1024 × 1024 lossless WebP.",
@@ -16,5 +16,183 @@
     "source": "cap-redraw.png",
     "input": "Nikoletina's own UV island at x=360–510, y=860–1018 on the 1024 × 1024 atlas, enlarged with nearest-neighbor sampling.",
     "prompt": "Edit only the original cap's cloth in place. Paint desaturated military olive wool in pixel clusters and replace the parallel lines with one subtle diagonal fold. Retain its outline, badge, and surroundings."
+  },
+  "greyVariation": {
+    "tool": "Built-in image_gen.imagegen, uniform atlas edit and local cap-emblem edit",
+    "source": "grey-uniform-source.png",
+    "capSource": "grey-cap-source.png",
+    "prompts": [
+      "Use case: precise-object-edit.\nAsset type: production 1024x1024 albedo UV texture for the EXISTING 3D partisan character.\nImage 1 is the EDIT TARGET: the already approved pixel-art atlas. Image 2 is TECHNICAL ONLY, same exact registration: cyan marks jacket/collar/sleeves, purple marks trousers, yellow marks the cap cloth. Do NOT copy those guide colors. Image 3 is a HISTORICAL CLOTHING PALETTE reference, only the grey uniform figure, NOT an alternate UV layout.\nCreate a restrained GREY WOOL uniform variation. Change ONLY the clothing surfaces marked by image 2: the blue jacket, its collar and sleeves become muted medium-light neutral/cool grey wool (main RGB around 125,128,126); the olive cap becomes matching grey wool, keeping the original small red star exactly intact; the two large brown trouser islands become dark charcoal-grey wool (main RGB around 54,54,51). Match the grey blouse and dark trousers in image 3 while retaining the EXISTING garment cut, every pocket, button and UV seam. Keep original shoulder straps, cartridge pouches and equipment dark warm brown leather, original metal buckles.\nDraw a few tasteful small angular cloth folds and thin seams in deliberate PIXEL CLUSTERS at effective 512x512 detail density enlarged to 1024: mostly solid single-color cloth, 2-3 neighboring tones, shadows no more than 15% darker and small highlights no more than 10% lighter. No broad patches, stripes, noise or camouflage. Main 3D volume will come from scene lighting, so no strong baked highlights or lighting gradients.\nCRITICAL invariants: EXACT same square canvas, UV island outlines, positions, orientations and proportions. Face, auburn hair, sideburns, eyebrows, eyes, all exposed skin and hands must remain pixel-identical in appearance. Do not redraw facial features. All belts, boots, gaiters, shoulder straps, satchels, ammo pouches and eye islands stay exactly as before. Preserve garment buttons and pocket placements. Do not add rank marks, shoulder boards, sleeve badges, medals, stars except the existing single cap star, text, logos, wireframes, outlines around islands or any props.\nOutput ONLY the flat square UV atlas, full bleed, same grey atlas background.",
+      "Use case: precise-object-edit.\nImage 1 is the edit target, an enlarged registered crop of the grey cap UV texture. Image 2 is a historical reference sheet: use ONLY symbol 4, the small white-blue-red tricolour with red star, as the emblem reference.\nChange just the small EXISTING red cap star at about (26%,32%) of image 1 into the same star ABOVE A VERY SMALL HORIZONTAL WHITE-BLUE-RED TRICOLOUR. Retain its exact position, red color and size; add only the tiny tricolour immediately underneath, centered with the star. The tricolour's width should be about 1.3 times the existing star width, and height about .65 times the star height. Horizontal stripe order top WHITE, middle BLUE, bottom RED. Match restrained pixel art, sharp small square clusters, no tiny lettering, outlines, badges elsewhere or modern emblems. This is a flat albedo UV crop, NOT a rendered cap; do not change cap silhouette, UV registration, grey wool folds, background, surrounding leather or atlas islands. Keep the exact canvas aspect and framing. Output only the edited crop."
+    ],
+    "inputs": {
+      "atlas": "assets/models/character/soldier/soviet-partisan/nikoletina-pixel-art.webp",
+      "technicalGuide": "grey-uniform-guide.png",
+      "historicalPalette": "docs/references/ww2-yu/partizanske-uniforme/uniforme1.jpg",
+      "capEditTarget": "grey-cap-input.png",
+      "capEditTargetCrop": "Intermediate grey atlas crop [350,850,530,1024], enlarged 4x NEAREST to 720x696; retained exactly as supplied to ImageGen.",
+      "atlasSha256AtGeneration": "4cfadc80ab16296c284ade7f4d91637bfe206b507940066dda4ef4935398846f"
+    },
+    "output": "assets/models/character/soldier/soviet-partisan/nikoletina-grey-pixel-art.webp",
+    "registration": "catalog/stories/characters3d.js: nikoletinaGreyLook, Siva ? Pixel art, appended to existing Nikoletina looks. Existing pixelOutfitLook with TexMap override and existing nikoletinaLook default shaping; original default and looks unchanged.",
+    "historicalReference": {
+      "localImage": "docs/references/ww2-yu/partizanske-uniforme/uniforme1.jpg",
+      "source": "https://www.39-45.org/videos/3945/WAR073.pdf#page=59",
+      "type": "Secondary illustrated reconstruction, plate A: Slovene Partisan, Liberation Front, 1942.",
+      "selected": "Grey cloth and dark trousers; small national tricolour immediately below existing red cap star. Plate commentary identifies symbol 4 as a cap badge. No rank or unit assigned.",
+      "omitted": "Symbols 7?12 are alternatives for different ranks on the left sleeve, not one complete set. The index at PDF page 66 classifies A13 among decorations; it is not treated as a generic division sleeve shield.",
+      "adaptation": "Original model collar, single-row jacket/pocket cut, boots, straps and current pixel-look cap shape retained. This is a grey outfit inspired by the reference; not an exact reconstruction of its double-breasted civilian coat or three-pointed cap.",
+      "localRecord": "docs/references/ww2-yu/partizanske-uniforme/README.md; PDF consulted via indexed text, download returned HTTP 403."
+    },
+    "preparation": {
+      "maps": "RGB, 1024x1024. Source atlas resized from generated image to 1024x1024 with Pillow NEAREST.",
+      "mask": "grey-uniform-mask.png is the exact final permitted cloth mask; grey-trousers-mask.png isolates trousers. The generator guide is the earlier approximate guide; the final mask extends to the blouse hem. The original red cap star is excluded.",
+      "initialMaskRule": "Jacket regions [25,65,315,242], [195,495,440,812], [325,410,495,570], [0,785,310,1023], [645,605,945,795]; select original B-R>=3 and B>=G, MaxFilter(7), remove warm pixels R>G*1.15 and G>B*1.12. Exclude metal rings rows20:90 cols240:305 and rows595:640 cols650:708. Cap rows860:1019 cols360:511: G>=R-5 and G-B>=10. Trousers mask follows the two TROUSER_ISLANDS of the existing preparation, UV coordinates multiplied by 1024/1000.",
+      "edgeBleed": "On resized generated RGB, seed valid neutral colors where max(RGB)-min(RGB)<20 and 55<mean(RGB)<180. Extend globally by synchronous 8-neighbor steps, order up,left,right,down,up-left,up-right,down-left,down-right; first valid neighbor wins. Each step reads previous-step validity/colors, with padded false validity and edge-repeated colors. Stop once every jacket/cap mask pixel has a neutral sample. This extends generated wool over minor island registration errors; no drawn replacement details.",
+      "woolPalette": "For jacket and cap only: L=.2126R+.7152G+.0722B after edge bleed; V=uint8(clip(round((L-116)*.4+128),112,144)); RGB=(V-1,V,V-1). This compresses generated fold contrast to keep plain wool. Generated trousers retain their charcoal colors.",
+      "composite": "Start from original nikoletina-pixel-art.webp; replace only grey-uniform-mask pixels with the prepared generated pixels. All pixels outside the union of cloth and badge masks remain identical.",
+      "capFlag": {
+        "source": "Resize grey-cap-source.png to 180x174 NEAREST, crop [41,60,52,65]: an 11x5 generated white-blue-red flag. Existing cap star is retained from baseline.",
+        "projection": "grey-cap-uv.json stores actual cap triangles with Three.js world positions in original centimetres and UVs after existing cap shaping. Rasterize each UV triangle at pixel centers (u*1024,(1-v)*1024), barycentric tolerance -1e-6; keep maximum world Z at overlaps. On the front cap surface project the flag in world X/Y using recorded bounds; x/y select clipped floor source coordinates. Paste only grey-cap-badge-mask.png pixels. This aligns stripes horizontally on the physical cap instead of rotating them with atlas axes.",
+        "sourceBox": [
+          41,
+          60,
+          52,
+          65
+        ],
+        "worldBounds": {
+          "left": -2.2617099751005534,
+          "right": 1.7880437669842535,
+          "top": 231.84629072301286,
+          "bottom": 229.77667815270766,
+          "minZ": 3.6869907046392507
+        },
+        "pixels": 78
+      },
+      "outputFormat": "RGB lossless WebP, lossless=True, exact=True, method=6.",
+      "versions": {
+        "Pillow": "12.2.0",
+        "NumPy": "2.3.3"
+      }
+    },
+    "validation": {
+      "changedPixels": 331961,
+      "protectedPixels": 716615,
+      "edgeBleedPixels": 6322,
+      "edgeBleedIterations": 5,
+      "model": "Original FBX, skeleton, UVs, animations and existing shaping implementation unchanged. Offline export evaluates all world matrices and checks height 2.4<h<2.6m to prevent wrong export axes/scale.",
+      "browser": "Not run; owner permission required by docs/DOCS.md.",
+      "catalogData": "python -B scripts/build-art-catalog.py --check passed: 2181 images, 159 models.",
+      "http": "Catalog registration and final WebP served with HTTP 200 and exact current workspace bytes on 127.0.0.1:8080; this is a resource check, not a browser/render test."
+    },
+    "optimization": {
+      "triangles": 13382,
+      "meshes": 1,
+      "materialGroups": 1,
+      "textureSize": [
+        1024,
+        1024
+      ],
+      "textureRGBABytes": 4194304,
+      "additionalDrawCalls": 0,
+      "newModelFiles": 0,
+      "decision": "One atlas replaces one atlas only when this added look is selected. Same mesh, rig and one draw; unchanged texture resolution. No geometry optimization needed for this local variation."
+    },
+    "sha256": {
+      "assets/images/sources/partizani/nikoletina-pixel-art/grey-uniform-source.png": "f8e238ce6fe82471a402b2aa03d701c298a7b1340ecce565154f3a8b03847995",
+      "assets/images/sources/partizani/nikoletina-pixel-art/grey-uniform-guide.png": "3c4f41c7d62bffc3624310cdf72b8598dfa7fbbdb0afa83f96700c4b8ba23b21",
+      "assets/images/sources/partizani/nikoletina-pixel-art/grey-uniform-mask.png": "ec8baeb6a8dad1095e3dc784c3033215709bad894ea8ba0c91d8b9200d04cc24",
+      "assets/images/sources/partizani/nikoletina-pixel-art/grey-trousers-mask.png": "47f0361da9be908af15f325ec4337acb1352d45233c082ee69478f7a24150a5a",
+      "assets/images/sources/partizani/nikoletina-pixel-art/grey-cap-source.png": "807aab9d6f9efd40c835f5dfec39a01166378d3fe18c5be8b6236afee42753d6",
+      "assets/images/sources/partizani/nikoletina-pixel-art/grey-cap-input.png": "c9391d15563e47929e7af07cc60e0e53b54f016e4d10cea629c0e34f28e7d93f",
+      "assets/images/sources/partizani/nikoletina-pixel-art/grey-cap-badge-mask.png": "e536e32ee9220cf2bf18baa4660459983a4ab904176c6f45bae85b8e0cf8c737",
+      "assets/images/sources/partizani/nikoletina-pixel-art/grey-cap-uv.json": "76810b231ab038383b0195f7e1049e32ea6160d51b5d3c7c0a9089d5cbeb6381",
+      "assets/models/character/soldier/soviet-partisan/nikoletina-pixel-art.webp": "ac9f4514122c9766ce489bb68416dcfe29c9d8dd94b2b34b11466ecfcc1844e9",
+      "assets/models/character/soldier/soviet-partisan/nikoletina-grey-pixel-art.webp": "596e04779ba692c5f2ffc0576e4c436fa7d06bbfb41198619c3c1f6e9695be25",
+      "assets/models/character/soldier/soviet-partisan/model.fbx": "ac9dc14231ed994be1f92221b71880c83847e3b0f71d338f032384347ef95c6c",
+      "core3d/actor/derived/ww2/nikoletinaLook.js": "0f10c04244e146a158983e63599485b8ea558c7a4dced4c2091f0289aeb302bd",
+      "assets/images/sources/partizani/nikoletina-pixel-art/grey-uniform-preview.webp": "a54a79455f586c5b95e23ab2f7a415e6669746f807c4c358c3086845f08987ca"
+    },
+    "preview": {
+      "file": "grey-uniform-preview.webp",
+      "tool": "Blender 4.5.1 LTS, CPU Cycles, 12 samples, 512x768 per view; nearest filtering, Standard transform. Contact sheet 1280x408.",
+      "geometry": "FBXLoader clone + existing nikoletinaLook default function, then one-mesh OBJExporter clone with evaluated world matrices. Blender OBJ import NEGATIVE_Z forward, Y up, scale .01. Height assertion 2.4<h<2.6m. No source model or runtime shaping implementation edited.",
+      "lighting": "World background (.3,.3,.3), strength 1; two area lights 500/400, size=2*h, offsets (1,-1,1.5)*h and (-1,1,1.5)*h from center. Roughness .85 in offline preview only.",
+      "camera": "Bounds height h, center c, ortho scale 1.15*h. Front offset(.12,-5,.08), left(5,.08,.08), back(-.12,5,.08), right(-5,-.08,.08). Close target=(c.x,c.y,minZ+.77*h), offset(.7,-5,.08), scale=.50*h; all aim -Z, up Y.",
+      "inspection": "Checked four sides and close front on current cap shape. Grey blouse/cap, charcoal trousers, original face/hands and leather equipment visible; no remaining blue hem or black seam gaps; flag upright beneath star. Browser animations not inspected."
+    }
+  },
+  "cheekCleanup": {
+    "tool": "Built-in image_gen.imagegen, local skin-crop edit",
+    "source": "cheek-cleanup-source.png",
+    "input": "cheek-cleanup-input.png",
+    "mask": "cheek-cleanup-mask.png",
+    "prompt": "Use case: precise-object-edit.\nImage 1 is the EDIT TARGET, a registered enlarged crop of an existing pixel-art 3D albedo UV atlas. There are two separate dark facial marks: a curved dark mark near the TOP, and a long dark brown tapered mouth-like crease across the MIDDLE-LOWER part, running from (35%,60%) toward the RIGHT edge around (95%,47%).\nREMOVE ONLY THAT LOWER LONG BROWN CREASE and its nearby dark lip-shaped tones. Replace it with ordinary continuous warm cheek skin, matching the surrounding peach/ochre skin planes and blocky tonal clusters. This misplaced painted feature maps under the character's left eye in 3D, so no tear, scar, long line, lip, mouth or brown stripe should remain there.\nKEEP the separate dark curved upper feature around (35%,15%) completely intact. Keep all gray outside-atlas padding, outline edge at right, skin elsewhere, exact canvas proportions, island registration, palette and pixel density. No new details or features. Crisp restrained pixel clusters, no blur, no smooth gradients. Output only the edited texture crop.",
+    "cause": "A mouth-like crease in the generated atlas is misregistered to the 3D skin below the left eye. Camera ray-to-UV probes place the visible streak around atlas (504..525,404..413). The separate lip stencil at (445..480,395..425) maps to the actual mouth and must stay.",
+    "outputs": [
+      "assets/models/character/soldier/soviet-partisan/nikoletina-pixel-art.webp",
+      "assets/models/character/soldier/soviet-partisan/nikoletina-grey-pixel-art.webp",
+      "assets/models/character/soldier/soviet-partisan/nikoletina-pixel-art-clean.webp"
+    ],
+    "preparation": "Crop original runtime atlas [480,375,555,435], enlarge 10x NEAREST to 750x600 as ImageGen input. Resize selected generated source to 75x60 NEAREST, place at columns480:555 rows375:435. Exact permitted mask is saved as cheek-cleanup-mask.png: original RGB in rows396:419 cols500:552 where R<195, G<140, R>G*1.25 and G>B*1.12; MaxFilter(3), restricted to the crop. Composite identical corrected skin pixels onto both runtime atlases only under that mask. RGB lossless WebP, exact=True, method=6.",
+    "canonicalSourceFix": {
+      "file": "atlas.png",
+      "mask": "cheek-cleanup-source-mask.png",
+      "registration": "cheek-cleanup-warp.json",
+      "recipe": "Use the existing preparation LANDMARKS plus its eight identity boundary anchors. mathutils.geometry.delaunay_2d_cdt with output_type=0 and epsilon=1e-9 yields 68 anchors and 126 faces, saved in the registration JSON. For each source pixel center, barycentrically interpolate target UV from each source-UV triangle. If the nearest target atlas pixel is in cheek-cleanup-mask.png, replace that source pixel from the corrected blue runtime atlas. Only saved source-mask pixels change. This also removes the misplaced feature on re-preparation without changing the script. Also include the exact source pixels sampled by the existing SIZE=512 stage: target sample UV=((floor(x/2)+.5)/512,(floor(y/2)+.5)/512), forward-barycentric map to floor(sourceUV*1254), set each source sample from its corrected runtime pixel. This covers nearest-neighbor sampling at the original preparation resolution."
+    },
+    "preserved": "Every pixel outside the 554-pixel runtime cleanup mask remains identical to each pre-cleanup atlas, including eye islands, brows, actual mouth, hair, uniform and equipment. The indexed uv-details.png stencil is byte-identical to the original; no geometry, UV, material, skeleton or animation changes.",
+    "rawSources": "Exact earlier generator outputs and guidance stay as provenance. The unused face on grey-uniform-source.png is not copied to runtime: the grey look uses the corrected blue base under its existing clothing-only mask.",
+    "scopeCheck": "The separate cetnik-subara-pixel-art.webp has a different bearded face and no matching streak; unchanged. Original non-pixel Nikoletina looks use the embedded FBX texture, not this misregistered generated feature.",
+    "validation": {
+      "nikoletina-pixel-art.webp": {
+        "beforeSha256": "4cfadc80ab16296c284ade7f4d91637bfe206b507940066dda4ef4935398846f",
+        "changedPixels": 554,
+        "outsideMaskIdentical": true
+      },
+      "nikoletina-grey-pixel-art.webp": {
+        "beforeSha256": "cf3e365a136ddc96fb7fcdd18a918b17c7520a5d43ae571034f917f5a67499b0",
+        "changedPixels": 554,
+        "outsideMaskIdentical": true
+      },
+      "atlas.png": {
+        "beforeSha256": "2d225d318c8dc71ed146573a38ec5dd2fd9cde09488fbc24bde407b9e073b887",
+        "changedPixels": 742,
+        "outsideMaskIdentical": true
+      },
+      "runtimeMaskPixels": 554,
+      "sourceMaskPixels": 742,
+      "sourcePreparationSampling": "All affected pixels map to corrected source samples at the original preparation SIZE=512; indexed mouth/cap overlay unchanged.",
+      "browser": "Not run; owner permission still required by docs/DOCS.md."
+    },
+    "prevention": "Locate a visible face defect by ray-to-UV sampling on the shaped 3D model before touching an atlas feature or overlay. A mouth-like stroke in the UV drawing may map below the eye, while the small cheek-positioned lip stencil maps to the actual mouth. Preserve correct overlays; inspect the actual mouth and both eyes together after any local facial edit.",
+    "cost": "Same one 1024x1024 atlas, one mesh, one material, 13382 triangles; no additional runtime assets or draw calls.",
+    "sha256": {
+      "assets/images/sources/partizani/nikoletina-pixel-art/cheek-cleanup-source.png": "c011af217ff7aba04ba493a422f304c73ffb26d69ce606fb678476a3cbd9f67b",
+      "assets/images/sources/partizani/nikoletina-pixel-art/cheek-cleanup-input.png": "cc15795f13a2234863c9d91788b2ea72553d85ffe725c0c4bb76fe2dfd9366aa",
+      "assets/images/sources/partizani/nikoletina-pixel-art/cheek-cleanup-mask.png": "ebba96f8e01e9b85ef06fe8d47083de16a6e8bb5cfb49a1e1614ef4fea2e77ec",
+      "assets/images/sources/partizani/nikoletina-pixel-art/cheek-cleanup-source-mask.png": "a6bea610ab7c217d5b2310c5404934159052f9280c679be6ff858566343d19f7",
+      "assets/images/sources/partizani/nikoletina-pixel-art/cheek-cleanup-warp.json": "3a0fac23f3838ed0823289e48c262ca4795efe9b061bc5dafa90dd7c2000eedb",
+      "assets/images/sources/partizani/nikoletina-pixel-art/atlas.png": "cbadb9b8b1bc5c210690b48c619220f182588e96843cd16beb790b1616811b6b",
+      "assets/images/sources/partizani/nikoletina-pixel-art/uv-details.png": "6bd05a869d8508440696b875a7ed4b3ba329bdda9ec1c4915fa3128bb4bc4cd3",
+      "assets/models/character/soldier/soviet-partisan/nikoletina-pixel-art.webp": "ac9f4514122c9766ce489bb68416dcfe29c9d8dd94b2b34b11466ecfcc1844e9",
+      "assets/models/character/soldier/soviet-partisan/nikoletina-grey-pixel-art.webp": "596e04779ba692c5f2ffc0576e4c436fa7d06bbfb41198619c3c1f6e9695be25",
+      "assets/models/character/soldier/soviet-partisan/model.fbx": "ac9dc14231ed994be1f92221b71880c83847e3b0f71d338f032384347ef95c6c",
+      "assets/images/sources/partizani/nikoletina-pixel-art/cheek-cleanup-preview.webp": "4218e1fcffc5cb2ca0e518dc232b94818bed55b36e92f75bbfd0949b8120fe59",
+      "assets/images/sources/partizani/nikoletina-pixel-art/grey-uniform-preview.webp": "a54a79455f586c5b95e23ab2f7a415e6669746f807c4c358c3086845f08987ca",
+      "assets/models/character/soldier/soviet-partisan/nikoletina-pixel-art-clean.webp": "ac9f4514122c9766ce489bb68416dcfe29c9d8dd94b2b34b11466ecfcc1844e9"
+    },
+    "preview": {
+      "file": "cheek-cleanup-preview.webp",
+      "tool": "Existing Blender 4.5.1 preview scene, CPU Cycles 12 samples, 512x768 per view; nearest image filtering. Both atlases reloaded from disk on the same shaped model and under identical lighting.",
+      "camera": "Bounds center c, height h. Close target (c.x,c.y,minZ+.84*h), camera offset (.1,-5,.08), orthographic scale .32*h. Existing grey four-side/contact-sheet views refreshed at their documented camera positions.",
+      "inspection": "Confirmed the long vertical tear/scar under the left eye is gone in both active pixel looks. The actual mouth and both eyes are intact. Browser not run."
+    },
+    "defaultCatalog": {
+      "texture": "assets/models/character/soldier/soviet-partisan/nikoletina-pixel-art-clean.webp",
+      "registration": "catalog/stories/characters3d.js: nikoletinaPixelLook remains the first/default look, with the same Pixel art name, original cap shaping and nearest filtering. It now binds the corrected atlas directly through existing pixelOutfitLook.",
+      "reason": "A fresh asset URL ensures the default catalog appearance loads the corrected blue atlas rather than reusing a cached response at the old name. The old corrected filename remains required by existing core consumers.",
+      "validation": "New and existing corrected blue WebP files are byte-identical; same model, face, uniform and one runtime map. Existing blue Blender close preview applies to both paths."
+    }
   }
 }

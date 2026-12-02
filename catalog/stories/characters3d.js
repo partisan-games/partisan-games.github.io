@@ -139,7 +139,17 @@ const guns = {
   mg: { id: 'mg42', name: 'MG 42', value: mg, firearm: mg.firearm },
   mp40: { id: 'mp40', name: 'MP40', value: mp40, firearm: mp40.firearm },
 }
-const nikoletinaPixelLook = { id: 'pixel-art', name: 'Pixel art', uniform: nikoletinaClothes, value: { dress: nikoletinaModule.dressNikoletinaPixelArt } }
+const nikoletinaPixelLook = { ...pixelOutfitLook({ TexMap: 'soviet-partisan/nikoletina-pixel-art-clean.webp' },
+  { useMapColors: true, shape: nikoletinaModule.default }), uniform: nikoletinaClothes }
+const nikoletinaGreyLook = {
+  ...pixelOutfitLook({ TexMap: 'soviet-partisan/nikoletina-grey-pixel-art.webp' },
+    { useMapColors: true, shape: nikoletinaModule.default }),
+  id: 'siva-pixel-art', name: 'Siva · Pixel art',
+  uniform: { ...partisanMixed, name: 'Siva vojnička bluza, tamne pantalone i siva kapa sa trobojkom i petokrakom',
+    note: 'Boje i oznaka kape prema ilustraciji slovenačkog partizana 1942; postojeći kroj bluze i kape je sačuvan. Bez pripisivanja čina ili jedinice.',
+    reference: { title: 'Siva partizanska odeća — ilustracija i opis oznaka', href: '../docs/references/ww2-yu/partizanske-uniforme/README.md' },
+  },
+}
 
 /**
  * A story of a 3D character, with its model and weapon as its games have them. A 3D block needs its models loaded
@@ -344,7 +354,7 @@ function infantryStory(id, name, game, block, portraitNames = {}) {
     original.looks.unshift(savoPixelLook)
     original.looks.splice(original.looks.findIndex(look => look.id === 'smedji') + 1, 0, brownSavoLook)
   }
-  if (block === sovietPartisanModule) original.looks.unshift(nikoletinaPixelLook)
+  if (block === sovietPartisanModule) original.looks.unshift(nikoletinaPixelLook, nikoletinaGreyLook)
   for (const look of original.looks) if (!Object.hasOwn(look, 'uniform')) look.uniform = uniform
   return [original, ...identities.values()]
 }
