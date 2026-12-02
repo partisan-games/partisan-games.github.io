@@ -11,7 +11,7 @@ Trajni spisak otvorenih poslova i ideja; završene stavke se uklanjaju, ovaj dok
 | 4 | [IG-44](#ig-44) | Razraditi scenu physics-vehicle | Vlasnik, Claude | 📋 TODO |
 | 5 | [AR-05](#ar-05) | Kaiš, bombe i torbica za 3D partizanke | Claude | 📋 TODO |
 | 6 | [AR-06](#ar-06) | Ranac SS vojnika za jednog 3D partizana ili partizanku | Vlasnik, Claude | 📋 TODO |
-| 7 | [AR-07](#ar-07) | Pregled nove teksture strelca bez oznaka u katalogu | Codex | 📋 TODO |
+| 7 | [AR-07](#ar-07) | Pregled teksture strelca sa ševronom u katalogu | Codex | 📋 TODO |
 
 
 ## Održavanje plana
@@ -61,8 +61,8 @@ Ranac [SS vojnika](../core3d/actor/derived/ww2/GermanMachineGunner.js) iz katalo
 - [ ] Vlasnik bira kome najviše odgovara; ranac ostaje samo kod njega.
 
 <a id="ar-07"></a>
-### AR-07 · Pregled teksture strelca bez oznaka
+### AR-07 · Pregled teksture strelca sa ševronom
 
 Nacrtana [Pixel art tekstura](../assets/models/character/soldier/german-lowpoly/pixel-art/uniform.webp) povezana je kroz postojeće mogućnosti [kataloške registracije](../catalog/stories/characters3d.js) u [Strelac · Pixel art](http://127.0.0.1:8080/pages/catalog.html#3d/vojnici/nemci/strelac/pixel-art). Izvorni izgled ostaje dostupan; [metapodaci](../assets/models/character/soldier/german-lowpoly/pixel-art/generation.json) i [Blender pregled](../assets/models/character/soldier/german-lowpoly/pixel-art/preview.webp) stoje uz art. Browser nije pokrenut: potrebna je dozvola vlasnika prema [DOCS-u](DOCS.md).
 
-- [ ] Posle dozvole pregledati isti art u katalogu spreda, sa strane i otpozadi, izbliza i u normalnoj veličini; proveriti šavove u mirovanju i pokretu, odsustvo oznaka i povratak na izvorni izgled.
+- [ ] Posle dozvole pregledati isti art u katalogu spreda, sa strane i otpozadi, izbliza i u normalnoj veličini; proveriti šavove u mirovanju i pokretu, jedan ševron samo na levoj nadlaktici i povratak na izvorni izgled.

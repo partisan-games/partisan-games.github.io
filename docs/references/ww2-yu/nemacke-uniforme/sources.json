@@ -1949,6 +1949,23 @@
         "confidence": "Jedinica, datum i mesto prema objavi; detalji odeće prema natpisu i fotografiji"
       },
       "use_limitations": "Crno-bela fotografija ne dokazuje boju."
+    },
+    {
+      "id": "us-manual-plate-05",
+      "path": "images/us-war-department-1945-plate-05.jpg",
+      "source_page": "https://www.ibiblio.org/hyperwar/Germany/HB/HB-9.html",
+      "download_url": "https://www.ibiblio.org/hyperwar/Germany/HB/img/30-451-09b-5.jpg",
+      "creator": "U.S. War Department",
+      "title": "TM-E 30-451, chapter IX, plate V: German Army insignia of rank, enlisted men",
+      "date": "1945-03-01",
+      "license": "Public domain — United States federal government work",
+      "changes": "None; downloaded source bytes preserved.",
+      "use": "Top row: infantry enlisted collar patches, white-edged shoulder straps, Gefreiter single chevron, Obergefreiter double chevron and unmarked private. Rank comparison, not proof of a named unit or Yugoslav deployment. The plate itself does not specify the sleeve side.",
+      "dimensions": [
+        1522,
+        2146
+      ],
+      "sha256": "bf5c63c5ce2efe9f44d3271448f9723004491583159ad8b5a2c113ef7e60f69d"
     }
   ],
   "linked_sources": [
