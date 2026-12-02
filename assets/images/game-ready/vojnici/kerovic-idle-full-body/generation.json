@@ -1,0 +1,198 @@
+{
+  "name": "Kerović · mirovanje celog tela",
+  "tool": "Built-in OpenAI image_gen",
+  "source": "source.png",
+  "prompt": "Create a replacement IDLE animation sprite sheet for the SAME game character shown in the TWO reference atlases. Use only their FIRST TOP LEFT standing figure as identity/appearance reference: image 1 RIGHT-FACING SIDE view, image 2 FRONT view. The character is an adult long-bearded bare-chested man with curly dark hair, brown diagonal shoulder strap, wristwatch, muted olive-grey trousers and dark boots, carrying a lowered small pistol. Match his face, physique, palette, pixel scale and realistic pixel-art exactly. This is a natural living WHOLE-BODY IDLE, not a local chest bulge: coordinated slow breathing lifts and relaxes the shoulders; head and beard gently follow the neck; relaxed arms, hands and lowered pistol follow the shoulder motion; torso and pelvis subtly counterbalance with a tiny weight transfer and soft knee response. Feet stay planted on the same ground line, no walking or sliding, no change of location. Motion should be clearly legible but restrained, about 2-3 pixels of upper-body travel at final 180px tall figure. Do NOT freeze head, arms, hands and weapon while only moving chest. Do NOT inflate a small patch of chest. Draw four coherent sequential phases around a seamless approximately 3-second cycle: relaxed exhale, rising inhale, peak inhale with gentle weight shift, settling exhale back toward start. Deliver exactly FOUR COLUMNS and TWO ROWS: row 1 side facing RIGHT, row 2 facing FRONT. Same physical body scale in all eight frames; fixed equal cells and baseline. Each sprite complete from hair to sole, generous transparent margins. Bare torso stays bare, strap stays a strap, no red fabric. Clean genuine transparent background, NO red/yellow halo or stray edge pixels. Preserve crisp deliberate pixel clusters and selective dark material-colored outlines; no smooth illustration, caricature, photorealism, text, ground, shadows, grid, attack, wounds or muzzle flash. This is a civilian-style historical game character idle study, no new insignia or uniform.",
+  "references": [
+    "../kerovic-side.webp",
+    "../kerovic-front.webp"
+  ],
+  "status": "Kandidat za vlasnikov pregled; bez browser provere.",
+  "cell": [
+    288,
+    224
+  ],
+  "gutter": 4,
+  "anchor": [
+    144,
+    208
+  ],
+  "bounds": [
+    99,
+    28,
+    189,
+    208
+  ],
+  "standingPixels": 180,
+  "ms": [
+    750,
+    750,
+    750,
+    750
+  ],
+  "preparation": "Alpha threshold 128 as existing Kerović preparation. Split source 4 columns by 2 rows with rounded boundaries. Use one scale per view based on first figure height at 180px. Keep relative horizontal displacement within cells; align soles to y208 without resizing individual frames. Nearest-neighbour resize, 4px gutters, lossless WebP exact=True.",
+  "registration": {
+    "side": {
+      "scale": 0.4699738903394256,
+      "sourcePivotX": 236.5,
+      "placements": [
+        {
+          "sourceBox": [
+            177,
+            43,
+            296,
+            426
+          ],
+          "paste": [
+            116,
+            28
+          ],
+          "size": [
+            56,
+            180
+          ]
+        },
+        {
+          "sourceBox": [
+            178,
+            40,
+            297,
+            426
+          ],
+          "paste": [
+            117,
+            27
+          ],
+          "size": [
+            56,
+            181
+          ]
+        },
+        {
+          "sourceBox": [
+            183,
+            35,
+            297,
+            426
+          ],
+          "paste": [
+            119,
+            24
+          ],
+          "size": [
+            54,
+            184
+          ]
+        },
+        {
+          "sourceBox": [
+            178,
+            43,
+            298,
+            426
+          ],
+          "paste": [
+            117,
+            28
+          ],
+          "size": [
+            56,
+            180
+          ]
+        }
+      ]
+    },
+    "front": {
+      "scale": 0.46875,
+      "sourcePivotX": 227.5,
+      "placements": [
+        {
+          "sourceBox": [
+            154,
+            43,
+            301,
+            427
+          ],
+          "paste": [
+            110,
+            28
+          ],
+          "size": [
+            69,
+            180
+          ]
+        },
+        {
+          "sourceBox": [
+            154,
+            38,
+            301,
+            427
+          ],
+          "paste": [
+            110,
+            26
+          ],
+          "size": [
+            69,
+            182
+          ]
+        },
+        {
+          "sourceBox": [
+            153,
+            35,
+            303,
+            427
+          ],
+          "paste": [
+            109,
+            24
+          ],
+          "size": [
+            70,
+            184
+          ]
+        },
+        {
+          "sourceBox": [
+            154,
+            43,
+            302,
+            427
+          ],
+          "paste": [
+            110,
+            28
+          ],
+          "size": [
+            69,
+            180
+          ]
+        }
+      ]
+    }
+  },
+  "sha256": {
+    "source.png": "e8ada3057728fe3c1f1407956de04f17df69ff0fc7ce12d851747b45e6150356",
+    "side.webp": "e52ec67a4abdafffdaf7c0f8171433a5741cde5459acc3c57e36e85445ac79bc",
+    "front.webp": "9e8d6849703833363e89d20dacabf6b0fdae1f95fa306ccefa21d3bbe73f5847"
+  },
+  "verification": {
+    "losslessRGBA": "Passed",
+    "transparentGutters": "Passed",
+    "browser": "Not run; owner will review in catalog",
+    "visualLimit": "Static frame review only; colored edge artifacts from generated source remain visible at close magnification."
+  },
+  "earlierAttempts": [
+    {
+      "prompt": "Edit the two reference game sprite atlases to make ONLY a new idle breathing animation for the SAME adult bearded bare-chested character. Reference 1 defines right-facing side view; reference 2 defines front view. Use ONLY the FIRST standing idle pose in each reference as the identity and pose target, ignore all combat, wounds and other rows. Deliver a transparent sprite sheet with EXACTLY 4 columns and 2 rows, eight complete figures. Row 1 four RIGHT-FACING SIDE idle breathing phases; row 2 four FRONT idle breathing phases. Sequence neutral, slight inhale, peak gentle inhale, slight exhale, seamless return to neutral. Keep boots and legs absolutely stationary across frames in each row; stable head position, exact same long dark beard, curly hair, face, body, brown diagonal strap, wristwatch, olive-grey trousers and dark boots. Small period pistol remains hanging down at rest, hands steady. Breathing only a 1-2 pixel expansion of chest and very slight shoulders at final 180px standing height. Realistic pixel-art matching reference exactly, crisp small pixel clusters, muted earth palette, no new style, no smoothing. Uniform equal 288x224 cells conceptually, feet at y208, top at y28 per cell, full body never clipped, plenty of transparent separation. Do not add markings, text, ground, shadows, background, attacks or effects. Preserve the original character rather than redesigning.",
+      "result": "Odbačen: obojeni rubovi i promena stopala između kadrova. Izvornik prve generacije nije zadržan u projektu."
+    },
+    {
+      "prompt": "Correct this transparent 4-column 2-row pixel-art idle sprite sheet. Keep the SAME bare-chested bearded man, exact pixel-art style, same clothing, wristwatch and lowered pistol. There are unwanted RED AND YELLOW HALOS behind the shoulders and along the silhouette: REMOVE ALL those colored artifacts and use clean transparent edges, no colored backdrop, no scarf, no red fabric. Crucial animation correction: in each row, all four frames must have PIXEL-IDENTICAL boots, legs, belt, hands, pistol, head and hair in exactly the same positions. Only the bare chest expands very slightly with breathing, at most 1 pixel at 180px body height. Four phases neutral / half inhalation / inhaled / half exhalation. First row side view facing right, second row frontal. Keep all eight figures complete, equally spaced in strict 4 by 2 grid. Preserve dimensions of the same figure in all frames, NO walking, NO head turns, NO foot shifts. Transparent background. Crisp pixels, no smoothing, no text, shadows or effects. Restore clean dark-brown/charcoal selective contours instead of red/yellow halos.",
+      "result": "Sačuvani kandidat source.png; ni ciljana dorada nije uklonila rubove i promene nepomičnih delova."
+    }
+  ],
+  "rejectedPreparation": "Chest-only deformation was rejected by owner; unused derived atlases removed."
+}

@@ -1,0 +1,1141 @@
+{
+  "name": "Strelac (šajkača, 02) · kompletan atlas",
+  "tool": "Built-in OpenAI image_gen",
+  "prompts": {
+    "side": "Create a COMPLETE replacement SIDE-VIEW pixel-art game animation atlas for the EXACT SAME rifleman in the FIRST ROW of this reference image. Preserve this new art style through EVERY action: same short dark beard and moustache, same face, dark folded sajkaca cap with small pale front badge, olive-khaki tunic/trousers, diagonal brown sling, cartridge pouches, plain black boots and long wooden Mauser-style bolt-action rifle. Lean realistic adult build, normal small head, full-length legs, no dwarf/chibi/stocky cartoon. Same crisp pixel clusters, selective thin material-colored dark outline, muted earth tones. ALL poses SIDE VIEW facing RIGHT. EXACTLY 4 COLUMNS x 6 ROWS, 24 complete full-body sprites in equal grid cells, all same physical scale. Row1: four sequential natural whole-body idle breathing phases, rifle lowered diagonally in both hands; shoulders, head and hands/gun follow respiration, tiny weight transfer, feet planted. Row2: four distinct WALK gait phases, alternating planted legs, relaxed stable carried rifle. Row3: four stable AIM poses, rifle horizontal right at shoulder, correct trigger/support grip and cheek contact, no firing. Row4: four standing rifle FIRE-cycle poses from same shoulder aim: ready aim, small recoil, recovery, ready. Rifle always points right; no baked muzzle flashes, projectiles or effects. Row5: four nonfatal HIT reaction phases, flinch/bracing then recover, keeping gun, modest small dark-red tunic impact stain. Row6: four progressively FALLEN phases: stagger, knees buckle, fall onto side/forearm, completely horizontal relaxed body on ground with rifle alongside; same modest tunic stain retained, no gore. Draw ALL rows freshly in the SAME style as idle, not borrowed older styles. Preserve face, clothes, head size and anatomy across every row. Grounded poses share the same foot baseline in their cells; airborne gait phases can lift slightly. Final lying figure remains same scale with sufficient horizontal room. Genuine clear transparent background, generous transparent gaps and margins, no ground, shadows, text, gridlines, colored halo, haze, extras or clipping. Figure detail appropriate for 180px tall final display; use a tall portrait sheet so each of 6 rows has adequate drawing resolution.",
+    "front": "Create a COMPLETE new FRONT-COMBAT pixel-art game sprite atlas of the EXACT SAME rifleman in the SECOND ROW of this reference image. Preserve this new art style through EVERY action: same face, short dark beard/moustache, dark folded SAJKACA with small pale FRONT badge, olive-khaki tunic/trousers, diagonal brown sling, belt/cartridge pouches, plain black boots and long wooden bolt-action rifle. Lean adult proportions, normal small head, full length legs, not dwarf/chibi/cartoon. Same crisp pixel clusters, thin selective material-colored dark outlines, muted earth palette. EXACTLY FOUR COLUMNS FOUR ROWS: 16 full-body figures, equal grid cells and identical physical scale. Row1: four sequential natural whole-body IDLE breathing phases FRONT facing viewer, rifle held lowered diagonally down toward viewer's right in both hands. Shoulders, head and hands/gun all follow breathing, tiny weight transfer, planted feet, no chest-only inflation. Row2: four front AIM/FIRE cycle phases. Rifle stock at shoulder, sighting directly TOWARD VIEWER with strong foreshortening, visible small circular muzzle in front, support hand holding fore-end. First frame stable aim for sustained aiming, second gentle recoil, third recovery, fourth stable aim again; keep SAME character and style, no profile aiming, no baked flashes/projectiles/effects. Row3: four front nonfatal HIT reactions: flinch, brace, recover, return toward idle, rifle held securely; a small modest dark-red impact stain on tunic. Row4: four progressive FALL phases: stagger, knees buckle, fall on side/forearm, last completely horizontal relaxed body on ground and rifle alongside, same small tunic stain persists; no gore. Same head size, cap, face, uniform and rifle identity across ALL rows; no older art borrowed for attack/hit/fall. No walk/run rows needed: shared walking artwork will be packed separately from this same character's new side atlas. All figures complete, ample transparent margins, especially the horizontal final body, never clipping or touching cells. Genuine clean transparent background, no ground/shadow, text/grid, colored fringe or haze. Grounded poses share one sole baseline; 180px tall final figure should stay clear, realistic and pixel-drawn."
+  },
+  "reference": "idle-reference.png",
+  "sources": {
+    "side": "side-source.png",
+    "front": "front-source.png"
+  },
+  "cell": [
+    288,
+    224
+  ],
+  "gutter": 4,
+  "anchor": [
+    144,
+    208
+  ],
+  "bounds": [
+    99,
+    28,
+    189,
+    208
+  ],
+  "standingPixels": 180,
+  "status": "Accepted by owner; new full atlases are the sole rifleman catalog entry. Browser checks not run.",
+  "historicalReference": "docs/references/ww2-yu/cetnicke-uniforme/README.md; postojeći identitet i komplet, bez nove tvrdnje o jedinici.",
+  "registration": {
+    "side": {
+      "scale": 0.7792207792207793,
+      "placements": [
+        {
+          "sourceRow": 0,
+          "outputRow": 0,
+          "column": 0,
+          "sourceCell": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "sourceBounds": [
+            96,
+            22,
+            205,
+            253
+          ],
+          "sourcePivotX": 135.5,
+          "paste": [
+            113,
+            28
+          ],
+          "size": [
+            85,
+            180
+          ]
+        },
+        {
+          "sourceRow": 0,
+          "outputRow": 0,
+          "column": 1,
+          "sourceCell": [
+            256,
+            0,
+            512,
+            256
+          ],
+          "sourceBounds": [
+            94,
+            19,
+            206,
+            253
+          ],
+          "sourcePivotX": 134.5,
+          "paste": [
+            112,
+            26
+          ],
+          "size": [
+            87,
+            182
+          ]
+        },
+        {
+          "sourceRow": 0,
+          "outputRow": 0,
+          "column": 2,
+          "sourceCell": [
+            512,
+            0,
+            768,
+            256
+          ],
+          "sourceBounds": [
+            97,
+            18,
+            205,
+            253
+          ],
+          "sourcePivotX": 135.0,
+          "paste": [
+            114,
+            25
+          ],
+          "size": [
+            84,
+            183
+          ]
+        },
+        {
+          "sourceRow": 0,
+          "outputRow": 0,
+          "column": 3,
+          "sourceCell": [
+            768,
+            0,
+            1024,
+            256
+          ],
+          "sourceBounds": [
+            94,
+            23,
+            203,
+            253
+          ],
+          "sourcePivotX": 134.5,
+          "paste": [
+            112,
+            29
+          ],
+          "size": [
+            85,
+            179
+          ]
+        },
+        {
+          "sourceRow": 1,
+          "outputRow": 1,
+          "column": 0,
+          "sourceCell": [
+            0,
+            256,
+            256,
+            512
+          ],
+          "sourceBounds": [
+            79,
+            19,
+            201,
+            251
+          ],
+          "sourcePivotX": 140.0,
+          "paste": [
+            96,
+            27
+          ],
+          "size": [
+            95,
+            181
+          ]
+        },
+        {
+          "sourceRow": 1,
+          "outputRow": 1,
+          "column": 1,
+          "sourceCell": [
+            256,
+            256,
+            512,
+            512
+          ],
+          "sourceBounds": [
+            80,
+            16,
+            202,
+            251
+          ],
+          "sourcePivotX": 120.0,
+          "paste": [
+            113,
+            25
+          ],
+          "size": [
+            95,
+            183
+          ]
+        },
+        {
+          "sourceRow": 1,
+          "outputRow": 1,
+          "column": 2,
+          "sourceCell": [
+            512,
+            256,
+            768,
+            512
+          ],
+          "sourceBounds": [
+            96,
+            16,
+            206,
+            251
+          ],
+          "sourcePivotX": 128.0,
+          "paste": [
+            119,
+            25
+          ],
+          "size": [
+            86,
+            183
+          ]
+        },
+        {
+          "sourceRow": 1,
+          "outputRow": 1,
+          "column": 3,
+          "sourceCell": [
+            768,
+            256,
+            1024,
+            512
+          ],
+          "sourceBounds": [
+            62,
+            20,
+            201,
+            251
+          ],
+          "sourcePivotX": 127.5,
+          "paste": [
+            93,
+            28
+          ],
+          "size": [
+            108,
+            180
+          ]
+        },
+        {
+          "sourceRow": 2,
+          "outputRow": 2,
+          "column": 0,
+          "sourceCell": [
+            0,
+            512,
+            256,
+            768
+          ],
+          "sourceBounds": [
+            67,
+            26,
+            234,
+            251
+          ],
+          "sourcePivotX": 114.5,
+          "paste": [
+            107,
+            33
+          ],
+          "size": [
+            130,
+            175
+          ]
+        },
+        {
+          "sourceRow": 2,
+          "outputRow": 2,
+          "column": 1,
+          "sourceCell": [
+            256,
+            512,
+            512,
+            768
+          ],
+          "sourceBounds": [
+            66,
+            26,
+            233,
+            251
+          ],
+          "sourcePivotX": 116.0,
+          "paste": [
+            105,
+            33
+          ],
+          "size": [
+            130,
+            175
+          ]
+        },
+        {
+          "sourceRow": 2,
+          "outputRow": 2,
+          "column": 2,
+          "sourceCell": [
+            512,
+            512,
+            768,
+            768
+          ],
+          "sourceBounds": [
+            65,
+            26,
+            232,
+            251
+          ],
+          "sourcePivotX": 110.5,
+          "paste": [
+            109,
+            33
+          ],
+          "size": [
+            130,
+            175
+          ]
+        },
+        {
+          "sourceRow": 2,
+          "outputRow": 2,
+          "column": 3,
+          "sourceCell": [
+            768,
+            512,
+            1024,
+            768
+          ],
+          "sourceBounds": [
+            64,
+            27,
+            232,
+            251
+          ],
+          "sourcePivotX": 110.5,
+          "paste": [
+            108,
+            33
+          ],
+          "size": [
+            131,
+            175
+          ]
+        },
+        {
+          "sourceRow": 3,
+          "outputRow": 3,
+          "column": 0,
+          "sourceCell": [
+            0,
+            768,
+            256,
+            1024
+          ],
+          "sourceBounds": [
+            68,
+            26,
+            233,
+            251
+          ],
+          "sourcePivotX": 113.0,
+          "paste": [
+            109,
+            33
+          ],
+          "size": [
+            129,
+            175
+          ]
+        },
+        {
+          "sourceRow": 3,
+          "outputRow": 3,
+          "column": 1,
+          "sourceCell": [
+            256,
+            768,
+            512,
+            1024
+          ],
+          "sourceBounds": [
+            61,
+            23,
+            224,
+            251
+          ],
+          "sourcePivotX": 116.0,
+          "paste": [
+            101,
+            30
+          ],
+          "size": [
+            127,
+            178
+          ]
+        },
+        {
+          "sourceRow": 3,
+          "outputRow": 3,
+          "column": 2,
+          "sourceCell": [
+            512,
+            768,
+            768,
+            1024
+          ],
+          "sourceBounds": [
+            60,
+            26,
+            225,
+            251
+          ],
+          "sourcePivotX": 115.0,
+          "paste": [
+            101,
+            33
+          ],
+          "size": [
+            129,
+            175
+          ]
+        },
+        {
+          "sourceRow": 3,
+          "outputRow": 3,
+          "column": 3,
+          "sourceCell": [
+            768,
+            768,
+            1024,
+            1024
+          ],
+          "sourceBounds": [
+            64,
+            26,
+            232,
+            251
+          ],
+          "sourcePivotX": 110.0,
+          "paste": [
+            108,
+            33
+          ],
+          "size": [
+            131,
+            175
+          ]
+        },
+        {
+          "sourceRow": 4,
+          "outputRow": 4,
+          "column": 0,
+          "sourceCell": [
+            0,
+            1024,
+            256,
+            1280
+          ],
+          "sourceBounds": [
+            96,
+            20,
+            206,
+            251
+          ],
+          "sourcePivotX": 137.0,
+          "paste": [
+            112,
+            28
+          ],
+          "size": [
+            86,
+            180
+          ]
+        },
+        {
+          "sourceRow": 4,
+          "outputRow": 4,
+          "column": 1,
+          "sourceCell": [
+            256,
+            1024,
+            512,
+            1280
+          ],
+          "sourceBounds": [
+            72,
+            27,
+            210,
+            251
+          ],
+          "sourcePivotX": 124.5,
+          "paste": [
+            103,
+            33
+          ],
+          "size": [
+            108,
+            175
+          ]
+        },
+        {
+          "sourceRow": 4,
+          "outputRow": 4,
+          "column": 2,
+          "sourceCell": [
+            512,
+            1024,
+            768,
+            1280
+          ],
+          "sourceBounds": [
+            73,
+            41,
+            206,
+            251
+          ],
+          "sourcePivotX": 122.5,
+          "paste": [
+            105,
+            44
+          ],
+          "size": [
+            104,
+            164
+          ]
+        },
+        {
+          "sourceRow": 4,
+          "outputRow": 4,
+          "column": 3,
+          "sourceCell": [
+            768,
+            1024,
+            1024,
+            1280
+          ],
+          "sourceBounds": [
+            89,
+            21,
+            205,
+            251
+          ],
+          "sourcePivotX": 132.0,
+          "paste": [
+            110,
+            29
+          ],
+          "size": [
+            90,
+            179
+          ]
+        },
+        {
+          "sourceRow": 5,
+          "outputRow": 5,
+          "column": 0,
+          "sourceCell": [
+            0,
+            1280,
+            256,
+            1536
+          ],
+          "sourceBounds": [
+            68,
+            28,
+            209,
+            235
+          ],
+          "sourcePivotX": 119.0,
+          "paste": [
+            104,
+            47
+          ],
+          "size": [
+            110,
+            161
+          ]
+        },
+        {
+          "sourceRow": 5,
+          "outputRow": 5,
+          "column": 1,
+          "sourceCell": [
+            256,
+            1280,
+            512,
+            1536
+          ],
+          "sourceBounds": [
+            51,
+            58,
+            207,
+            234
+          ],
+          "sourcePivotX": 128.0,
+          "paste": [
+            84,
+            71
+          ],
+          "size": [
+            122,
+            137
+          ]
+        },
+        {
+          "sourceRow": 5,
+          "outputRow": 5,
+          "column": 2,
+          "sourceCell": [
+            512,
+            1280,
+            736,
+            1536
+          ],
+          "sourceBounds": [
+            2,
+            125,
+            211,
+            233
+          ],
+          "sourcePivotX": 106.5,
+          "paste": [
+            63,
+            124
+          ],
+          "size": [
+            163,
+            84
+          ]
+        },
+        {
+          "sourceRow": 5,
+          "outputRow": 5,
+          "column": 3,
+          "sourceCell": [
+            736,
+            1280,
+            1024,
+            1536
+          ],
+          "sourceBounds": [
+            14,
+            172,
+            275,
+            234
+          ],
+          "sourcePivotX": 144.5,
+          "paste": [
+            42,
+            160
+          ],
+          "size": [
+            203,
+            48
+          ]
+        }
+      ]
+    },
+    "front": {
+      "scale": 0.6293706293706294,
+      "placements": [
+        {
+          "sourceRow": 0,
+          "outputRow": 0,
+          "column": 0,
+          "sourceCell": [
+            0,
+            0,
+            315,
+            312
+          ],
+          "sourceBounds": [
+            120,
+            16,
+            258,
+            302
+          ],
+          "sourcePivotX": 176.5,
+          "paste": [
+            108,
+            28
+          ],
+          "size": [
+            87,
+            180
+          ]
+        },
+        {
+          "sourceRow": 0,
+          "outputRow": 0,
+          "column": 1,
+          "sourceCell": [
+            315,
+            0,
+            630,
+            312
+          ],
+          "sourceBounds": [
+            109,
+            13,
+            248,
+            302
+          ],
+          "sourcePivotX": 165.5,
+          "paste": [
+            108,
+            26
+          ],
+          "size": [
+            87,
+            182
+          ]
+        },
+        {
+          "sourceRow": 0,
+          "outputRow": 0,
+          "column": 2,
+          "sourceCell": [
+            630,
+            0,
+            946,
+            312
+          ],
+          "sourceBounds": [
+            97,
+            12,
+            235,
+            302
+          ],
+          "sourcePivotX": 154.0,
+          "paste": [
+            108,
+            25
+          ],
+          "size": [
+            87,
+            183
+          ]
+        },
+        {
+          "sourceRow": 0,
+          "outputRow": 0,
+          "column": 3,
+          "sourceCell": [
+            946,
+            0,
+            1261,
+            312
+          ],
+          "sourceBounds": [
+            89,
+            18,
+            227,
+            302
+          ],
+          "sourcePivotX": 144.0,
+          "paste": [
+            109,
+            29
+          ],
+          "size": [
+            87,
+            179
+          ]
+        },
+        {
+          "sourceRow": 1,
+          "outputRow": 3,
+          "column": 0,
+          "sourceCell": [
+            0,
+            312,
+            315,
+            624
+          ],
+          "sourceBounds": [
+            119,
+            17,
+            231,
+            299
+          ],
+          "sourcePivotX": 185.5,
+          "paste": [
+            102,
+            31
+          ],
+          "size": [
+            70,
+            177
+          ]
+        },
+        {
+          "sourceRow": 1,
+          "outputRow": 3,
+          "column": 1,
+          "sourceCell": [
+            315,
+            312,
+            630,
+            624
+          ],
+          "sourceBounds": [
+            104,
+            15,
+            218,
+            298
+          ],
+          "sourcePivotX": 173.0,
+          "paste": [
+            101,
+            30
+          ],
+          "size": [
+            72,
+            178
+          ]
+        },
+        {
+          "sourceRow": 1,
+          "outputRow": 3,
+          "column": 2,
+          "sourceCell": [
+            630,
+            312,
+            946,
+            624
+          ],
+          "sourceBounds": [
+            96,
+            22,
+            206,
+            297
+          ],
+          "sourcePivotX": 160.5,
+          "paste": [
+            103,
+            35
+          ],
+          "size": [
+            69,
+            173
+          ]
+        },
+        {
+          "sourceRow": 1,
+          "outputRow": 3,
+          "column": 3,
+          "sourceCell": [
+            946,
+            312,
+            1261,
+            624
+          ],
+          "sourceBounds": [
+            86,
+            20,
+            195,
+            298
+          ],
+          "sourcePivotX": 149.5,
+          "paste": [
+            104,
+            33
+          ],
+          "size": [
+            69,
+            175
+          ]
+        },
+        {
+          "sourceRow": 2,
+          "outputRow": 4,
+          "column": 0,
+          "sourceCell": [
+            0,
+            624,
+            315,
+            935
+          ],
+          "sourceBounds": [
+            107,
+            19,
+            265,
+            304
+          ],
+          "sourcePivotX": 171.0,
+          "paste": [
+            104,
+            29
+          ],
+          "size": [
+            99,
+            179
+          ]
+        },
+        {
+          "sourceRow": 2,
+          "outputRow": 4,
+          "column": 1,
+          "sourceCell": [
+            315,
+            624,
+            630,
+            935
+          ],
+          "sourceBounds": [
+            97,
+            35,
+            252,
+            304
+          ],
+          "sourcePivotX": 159.0,
+          "paste": [
+            105,
+            39
+          ],
+          "size": [
+            98,
+            169
+          ]
+        },
+        {
+          "sourceRow": 2,
+          "outputRow": 4,
+          "column": 2,
+          "sourceCell": [
+            630,
+            624,
+            946,
+            935
+          ],
+          "sourceBounds": [
+            87,
+            18,
+            236,
+            304
+          ],
+          "sourcePivotX": 154.0,
+          "paste": [
+            102,
+            28
+          ],
+          "size": [
+            94,
+            180
+          ]
+        },
+        {
+          "sourceRow": 2,
+          "outputRow": 4,
+          "column": 3,
+          "sourceCell": [
+            946,
+            624,
+            1261,
+            935
+          ],
+          "sourceBounds": [
+            84,
+            15,
+            230,
+            304
+          ],
+          "sourcePivotX": 145.5,
+          "paste": [
+            105,
+            26
+          ],
+          "size": [
+            92,
+            182
+          ]
+        },
+        {
+          "sourceRow": 3,
+          "outputRow": 5,
+          "column": 0,
+          "sourceCell": [
+            0,
+            935,
+            315,
+            1247
+          ],
+          "sourceBounds": [
+            95,
+            18,
+            281,
+            287
+          ],
+          "sourcePivotX": 172.5,
+          "paste": [
+            95,
+            39
+          ],
+          "size": [
+            117,
+            169
+          ]
+        },
+        {
+          "sourceRow": 3,
+          "outputRow": 5,
+          "column": 1,
+          "sourceCell": [
+            315,
+            935,
+            630,
+            1247
+          ],
+          "sourceBounds": [
+            67,
+            50,
+            245,
+            284
+          ],
+          "sourcePivotX": 165.5,
+          "paste": [
+            82,
+            61
+          ],
+          "size": [
+            112,
+            147
+          ]
+        },
+        {
+          "sourceRow": 3,
+          "outputRow": 5,
+          "column": 2,
+          "sourceCell": [
+            630,
+            935,
+            916,
+            1247
+          ],
+          "sourceBounds": [
+            12,
+            101,
+            260,
+            287
+          ],
+          "sourcePivotX": 136.0,
+          "paste": [
+            66,
+            91
+          ],
+          "size": [
+            156,
+            117
+          ]
+        },
+        {
+          "sourceRow": 3,
+          "outputRow": 5,
+          "column": 3,
+          "sourceCell": [
+            916,
+            935,
+            1261,
+            1247
+          ],
+          "sourceBounds": [
+            16,
+            201,
+            317,
+            283
+          ],
+          "sourcePivotX": 166.5,
+          "paste": [
+            49,
+            156
+          ],
+          "size": [
+            189,
+            52
+          ]
+        }
+      ]
+    }
+  },
+  "preparation": "Alpha threshold 128. Source grid 4 columns, side 6 rows / front 4 rows. Side last-row cuts [0,256,512,736,1024], front last-row cuts [0,315,630,916,1261] preserve lying sprites. One scale per view, 180px neutral height. For each source frame, crop alpha bbox; pivot is center of alpha bbox in lowest 35 source pixels, except last two falling poses centered by full bbox. Place at x=144+round((sourceLeft-pivot)*scale), y=208-resizedHeight, with NEAREST resize, 4px gutters. Front source rows go to output [0,3,4,5]. Shared new side walk goes to front row2; horizontal mirror goes to row1. No old action pixels copied.",
+  "rows": {
+    "side": [
+      "idle",
+      "walk",
+      "aim",
+      "attack",
+      "hit",
+      "dead"
+    ],
+    "front": [
+      "idle",
+      "walkLeft",
+      "walkRight",
+      "attack (first frame is aim)",
+      "hit",
+      "dead"
+    ]
+  },
+  "verification": {
+    "losslessRGBA": "Passed",
+    "nonemptyFrames": "48 passed",
+    "transparentGutters": "Passed",
+    "browser": "Not run; owner review",
+    "sourceStyle": "All rows newly generated from same character reference; walking shared between views.",
+    "sharedWalk": "Passed: identical right-facing walk in both atlases; left-facing walk is its horizontal mirror."
+  },
+  "sha256": {
+    "side-source.png": "c04172250b55344d3671918d1c16a530d8ba041cdd05ba79ffe79b598d267d52",
+    "front-source.png": "dc0c910d28b1dfe6433dfdfa3437360f658faeb5d9dea32e810479a72352af42",
+    "side.webp": "9f69a6b1a320fbcf57806ff19807f004c425357001a55e08a1453a20f47f4f26",
+    "front.webp": "d9cd99447ad72d4814a9361ff47e684af738c603c62b25560ade46cd7601d374",
+    "idle-reference.png": "9804884b456a18f8d2ff4a48183d39c54bfcb8ed5a3e56f54ef4044c0903a8c5"
+  },
+  "ownerCorrection": "Previous candidate mixed new idle with old aiming/actions. Replace every action row in the same style; retain original catalog entry for comparison.",
+  "muzzlePixels": {
+    "side": [
+      237,
+      61
+    ],
+    "front": [
+      134,
+      65
+    ]
+  },
+  "preservedOriginals": {
+    "cetnik-strelac-bocno-matched.webp": "fbba8585766d23bb08b9c5da9ce95ce3a844079d05551dd692f6aa651f6239b8",
+    "cetnik-strelac-spreda-outline.webp": "5b35f8a581c8a5890dab28420fa3e24e0888275a5ef8749c07f7ab94d83365e9"
+  },
+  "ownerDecision": {
+    "keep": "New full atlases",
+    "remove": "Old catalog entry",
+    "task": "Closed by explicit owner instruction",
+    "catalogName": "Strelac (sajkaca)",
+    "scope": "Original image files still referenced by game art definitions; kept pending Claude integration."
+  },
+  "referencePrompt": "Edit the two reference pixel-art game atlases into a new natural WHOLE-BODY IDLE breathing animation for the EXACT SAME rifleman. Image 1 is side view, image 2 front view. Use only FIRST TOP LEFT standing figure of each as target; ignore all other actions. Preserve the existing character's identity, short dark beard/moustache, lean adult physique, small normal head, dark folded SAJKACA cap with its small pale badge, olive-khaki tunic and trousers, brown diagonal sling, belt and cartridge pouches, plain black boots, long wooden bolt-action rifle held LOWERED DIAGONALLY in BOTH HANDS. The rifle must stay lowered, never shouldered or firing. Realistic tall/slim adult anatomy with full-length thighs and shins, roughly 7.5 head heights, NOT a dwarf, stocky toy, chibi, thickset cartoon, giant head or giant boots. Match the existing muted palette, thin selective dark material contours and crisp deliberate pixel clusters; do not make a smoother or different style. Deliver EXACTLY FOUR COLUMNS and TWO ROWS, eight complete separated figures with equal cell sizes and generous transparent padding. ROW 1: SIDE facing RIGHT. ROW 2: FRONT facing viewer, gun still lowered diagonally to viewer's right as reference. Four sequential phases of seamless slow 3-second living idle: relaxed exhale, rising inhale, peak inhale, settling exhale. Whole figure participates coherently: shoulders rise, head/cap and neck gently follow, relaxed elbows/hands/rifle follow shoulders with convincing grip, trunk and pelvis counterbalance with tiny weight shift and soft knees. Do not isolate/inflate only chest. Subtle but legible about 2px upper body movement at 180px tall game display. Feet planted on same ground line, no walking or sliding, no change of position. Same proportions, gun length and person across all poses. Clean true transparent background, no ground/shadows, no colored halo, no text/gridlines, no wounds/blood, no muzzle flash/effects, no extra objects or extra insignia. All eight full bodies and entire rifles must fit comfortably in their individual cells.",
+  "referenceTool": "Built-in OpenAI image_gen"
+}

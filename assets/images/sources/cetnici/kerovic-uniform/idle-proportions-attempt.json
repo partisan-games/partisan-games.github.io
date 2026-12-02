@@ -1,0 +1,17 @@
+{
+  "name": "Kerović u uniformi · korekcija proporcija prema fotografiji",
+  "tool": "Built-in OpenAI image_gen",
+  "prompt": "Create a replacement transparent PIXEL-ART idle animation sheet of Radivoje Kerovic in his light shirt and fur cap. THREE REFERENCE IMAGES HAVE DIFFERENT ROLES. IMAGE 1 is the PRIMARY ANATOMY AND IDENTITY reference: use ONLY THE MAN IN THE CENTER holding a long light machine gun. Study his actual tall/slender adult build, long legs, narrow waist and elongated body. IMAGE 2 and IMAGE 3 are STYLE, CLOTHING AND WEAPON-HOLD references only (right-facing side and front); correct their cartoonishly short legs and oversized head instead of copying those proportions. This correction is the central requirement: draw a normally proportioned lean adult man, NOT a dwarf, stocky figurine, chibi, broad muscular cartoon or child. Natural approximately 7.5 anatomical head heights excluding fur cap; small normal head, a comparatively modest cap, visibly long thighs AND shins, narrower ribcage and pelvis, ordinary slim forearms and hands, normal boots without oversizing. Waist-to-ground should be slightly more than half total standing height. Preserve the real man's long dark beard, long face, dark fur subara with one small pale front badge, off-white open-neck collared shirt with sleeves rolled to elbows, brown diagonal strap/belt, grey-olive trousers and dark boots. Photo is black and white: palette remains restrained game reconstruction from images 2/3. Preserve the long substantial ZB-family light machine gun: long barrel, receiver, top box magazine and bipod. BOTH hands carry it comfortably across waist/lower chest pointing RIGHT in side and front idle alike. Do not miniaturize the gun or aim front pose toward viewer. Exactly FOUR COLUMNS and TWO ROWS of complete, evenly spaced full-body figures: first row SIDE facing RIGHT, second row FRONT. Four coherent sequential phases of a natural 3-second full-body idle: relaxed exhale, rising inhale, peak inhale, settling exhale returning into first. Shoulders, neck/head/cap, relaxed elbows and supported gun follow breathing together, pelvis/knees subtly counterbalance. Planted feet, fixed ground baseline, no walking, no sliding, tiny 2px upper-body travel at 198px standing display height. Same person and identical anatomical proportions across all frames and both views. Crisp realistic pixel clusters, thin selective dark material contours, no heavy black borders or smooth painted illustration; detailed enough to read at 198px height. Genuine transparent background and padding, no background color spill, no red/yellow halos, no ground, shadows, text, grid lines, effects, wounds, firing or extra figures. Generous equal cells wide enough for long gun. Prioritize PHOTO-BASED SLENDER ADULT PROPORTIONS throughout the entire sheet.",
+  "reference": "reference.jpg",
+  "otherReferences": [
+    "../../../../game-ready/vojnici/kerovic-uniform-mg-side.webp",
+    "../../../../game-ready/vojnici/kerovic-uniform-mg-front.webp"
+  ],
+  "status": "Odbijeno na ulazu; slika nije dobijena.",
+  "error": {
+    "code": "moderation_blocked",
+    "category": "violence",
+    "requestId": "d34ee785-dcdd-4d79-8ee5-8fa189077ec6"
+  },
+  "remaining": "Napraviti novo mirovanje oba pogleda prema izduženijim proporcijama osobe u sredini fotografije: duže noge, uži trup i manja glava/šubara u odnosu na telo. Sačuvati original i kandidata 02 radi poređenja."
+}

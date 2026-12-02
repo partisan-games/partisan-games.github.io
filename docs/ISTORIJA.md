@@ -142,6 +142,8 @@ Polazište za [Battle for Jablanica](KONTEKST.md#battle-for-jablanica). Izvori s
 
 **Oznake:** 259. i 260. puk nose crno–crveno–crnu [pukovsku oznaku „Murge”](https://commons.wikimedia.org/wiki/File:Mostrina_-_259%C2%B0,_260%C2%B0_%22Murge%22.png), a 154. mitraljeski bataljon crveno-belu [oznaku mitraljeskih bataljona](https://commons.wikimedia.org/wiki/File:World_War_II_-_Mostrina_-_Battaglioni_mitraglieri.png). Oznaka sledi pripadnost jedinici, ne oružje koje lik drži.
 
+Poljski komplet i granice vizuelnih izvora vodi [baza italijanskih pešadijskih uniformi](references/ww2-yu/italijanske-uniforme/README.md); oznake Murge ne prenose se automatski na druge italijanske garnizone i periode.
+
 **Fotografije** (vizuelna referenca je zbirka [Battle for Jablanica (1943) na Wikimedia Commonsu](https://commons.wikimedia.org/wiki/Category:Battle_for_Jablanica_(1943))):
 - [Razrušena stara austrijska kasarna](https://commons.wikimedia.org/wiki/File:Razru%C5%A1ena_stara_austrijska_kasarna_u_Jablanici_1943.jpg), iz Dedijerovog Dnevnika, knjiga II, str. 113: širok pojas kamenog šuta, levo zaobljen deo zida sa dva tamna otvora, desno viši zid sa otvorom kroz koji se vidi nebo i gredama iznad ruševine. Prikazuje stanje posle borbe.
 - [Dvorište uništenog italijanskog uporišta](https://commons.wikimedia.org/wiki/File:Captured_Italian_stronghold_near_Jablanica.jpg), 23. februar 1943: svetao malter, širok pravougaoni ulaz sa kamenim okvirom, manji prozor, zaprežna kola sa žbicama i naslagani drveni sanduci; merilo za dvorište i fasadu.

@@ -1,0 +1,103 @@
+{
+  "name": "Pešadijski strelac (03) · kompletan novi atlas",
+  "tool": "Built-in OpenAI image_gen",
+  "prompts": "prompts.json",
+  "cell": [
+    288,
+    224
+  ],
+  "gutter": 4,
+  "anchor": [
+    144,
+    208
+  ],
+  "bounds": [
+    99,
+    28,
+    189,
+    208
+  ],
+  "standingPixels": 180,
+  "pixelsPerMetre": 100,
+  "historicalReference": {
+    "index": "docs/references/ww2-yu/italijanske-uniforme/README.md",
+    "primaryUniform": "assets/images/game-ready/vojnici/italijanski-strelac-02/reference-uniform.png",
+    "photograph": "docs/references/ww2-yu/cetnicke-uniforme/jablanica-1943.jpg",
+    "uniform": "Grigioverde poljski komplet M40, M33, pantalone do ispod kolena, uvijače i niske crne cipele.",
+    "collar": "Crno–crveno–crne oznake Murge prema postojećem projektnom istorijskom zapisu; sitne nacionalne petokrake na krajevima kragne.",
+    "limitation": "Boje fotografije nisu potvrđene. Pojedinačni online prikaz oznake Murge nije bio dostupan; crtež sledi već dokumentovan komplet. Nije univerzalna tvrdnja o pripadnosti starog lika svim garnizonima, niti dozvola da se Murge prenese na Crnu Goru 1941."
+  },
+  "styleReference": "assets/images/game-ready/vojnici/strelac-sajkaca-full/side.webp",
+  "identity": "Odrastao obrijan italijanski vojnik sa čvrstim pogledom i vitkim proporcijama; zasebno lice, bez kopiranja identiteta stilske reference.",
+  "catalogStatus": "Registered as separate catalog candidate, both views; visual motion review remains with owner.",
+  "gameIntegration": "Nije povezan sa igrama; koristiti postojeće kataloško telo dok Claude ne dovrši podršku za Carcano i izbor oba kretanja.",
+  "registration": "registration.json",
+  "sources": [
+    "side-source.png",
+    "front-source.png",
+    "motion-source.png",
+    "crouch-side-source.png",
+    "crouch-front-source.png",
+    "rise-source.png"
+  ],
+  "outputs": [
+    "side.webp",
+    "front.webp",
+    "motion.webp",
+    "crouchSide.webp",
+    "crouchFront.webp",
+    "rise.webp"
+  ],
+  "preparation": "Source cells and placements recorded in registration.json. Alpha >=128 opaque; remove detached alpha components smaller than max(12,0.003*largest component), preserving all substantial figure/weapon parts. NEAREST resampling. Standing side/front and motion use 180/source first standing height. Kneeling sheets use shared helmet width: standing helmet width in top 12% standing-height band times standing scale, divided by kneeling helmet width in same source-pixel band. Each rise row uses 180/final-standing-height. Fall final two poses centered by bbox; motion centered by head; other poses centered by bottom 20 source-pixel contact bbox. Place feet at y208, preserve one scale across each clip, never stabilize by copying old strips. 4px gutters, exact lossless WebP. Row boundaries are measured gaps, recorded as yCuts, rather than equal-height divisions, to exclude neighboring soles. First/last frames of each rise row reuse the NEW kneeling/standing idle frames exactly; intermediate rising poses retain their single measured scale.",
+  "verification": {
+    "rgbaRoundtrip": "Passed for 6 atlases",
+    "transparentGutters": "Passed",
+    "nonemptyFrames": "88 passed",
+    "browser": "Not run; owner reviews catalog",
+    "style": "Every pose freshly drawn; no original action rows or textures reused.",
+    "riseEndpoints": "Passed: first frame identical to new crouch idle, last identical to new standing idle, both views."
+  },
+  "sha256": {
+    "side-source.png": "80d5f41eb3ef837bfc5bd0c8d0546b727c2da1efef0a306d9aabf68bac5b8a1b",
+    "front-source.png": "34dd26e287cfa5ed34805824d1acbd77ab7bb64de94b13e1ac2b28bdcb12d095",
+    "motion-source.png": "d5ee554149969e8889de67f7a5a300956b5b05165b9589c56a5112da72fa979f",
+    "crouch-side-source.png": "3c969f91cbd02ed979b0636a54ca56ea000434d75c5189c782583a0bff9e1b8b",
+    "crouch-front-source.png": "d96ebdacef49644234cffc20e691733f2d7df9c3f8633c020a415385d58e25ac",
+    "rise-source.png": "e05c1baf240ca49056baff8226fbd793208530e4b943249dab8a6a060957312b",
+    "side.webp": "5969947dbc13292a0d24d73f159e0eda0047f51bf446198355190b2e64347a53",
+    "front.webp": "1f2c7679dc50a1aadfbf5cba9b06bdac4da2b4bf1717b5db69d1a6d97f5f5ed1",
+    "motion.webp": "d23c402821edffa157273b49027d49658d892bbec7d5ad3d469c73dc4dbc134d",
+    "crouchSide.webp": "348b682292f3e77c25978b59824f059d685944bfa90a70127f006da5619e9efd",
+    "crouchFront.webp": "9d10a4c632f15c07e317ab67ed5d21ac4dd28990c42fdfe98f8be16b328c8496",
+    "rise.webp": "e098511b1016b8da38940393a267816e13393bce8084d9ce00f434b4e68c99ae"
+  },
+  "catalogArt": "catalog/stories/italianRifleman03Art.js",
+  "muzzlePixels": {
+    "sideStanding": [
+      229,
+      67
+    ],
+    "sideKneeling": [
+      219,
+      104
+    ],
+    "frontStanding": [
+      144,
+      75
+    ],
+    "frontKneeling": [
+      144,
+      111
+    ]
+  },
+  "runtimeLimitations": [
+    "Existing catalog body supports one projectile origin: standing position configured, crouching origin requires Claude adjustment.",
+    "Existing renderer chooses walk before run: both new clips prepared, pace selection requires Claude work.",
+    "Carcano M91 art/statistics; existing Kar98k simulation retained pending confirmed Carcano fire rate."
+  ],
+  "ownerDecision": {
+    "retainInProject": true,
+    "styleFeedback": "Too detailed, missing black outline, does not match established project art style. Retain despite these objections.",
+    "styleAccepted": false
+  }
+}

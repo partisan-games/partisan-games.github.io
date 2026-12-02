@@ -1,0 +1,199 @@
+{
+  "name": "Kerović u uniformi · mirovanje celog tela",
+  "tool": "Built-in OpenAI image_gen",
+  "source": "source.png",
+  "prompt": "Edit the two reference game atlases to create a NEW WHOLE-BODY IDLE BREATHING animation for the SAME bearded man in shirt and fur cap. Reference 1 defines SIDE facing RIGHT; reference 2 defines FRONT, use their FIRST TOP-LEFT idle pose only, ignore attacks, injuries and other rows. Preserve EXACT identity: long dark beard, serious adult face, dark fur subara with one small pale round front badge, off-white collared shirt open at neck with sleeves rolled to elbows, diagonal brown strap, muted olive-grey trousers, dark boots and wristwatch. He carries the SAME long heavy ZB-family light machine gun in BOTH HANDS across waist/chest, barrel pointing right, clear top box magazine, substantial receiver, long barrel and bipod. Even in FRONT view, rest pose holds gun across body as in reference, not aimed at viewer. Keep natural firm support hand under fore-end and trigger hand at grip; preserve gun proportions and both-hand contact in every frame. Whole body breathes in a coordinated natural 3-second IDLE loop: shoulders rise/settle, head and cap gently follow, relaxed elbows and gun move together with chest, pelvis and knees subtly counterbalance with tiny weight transfer. Feet remain grounded on same baseline without walking/sliding. Do NOT freeze head/arms/gun while inflating just chest. Restrained visible 2-3px upper-body travel at final 180px standing height. EXACTLY FOUR COLUMNS TWO ROWS, 8 complete full-body figures: row 1 right-facing SIDE; row 2 FRONT. Four coherent phases: relaxed exhale, rising inhale, peak inhale, settling exhale back into first frame. Same figure scale across all cells, equal grid cells, fixed foot baseline, generous transparent margins for long barrel. Crisp realistic pixel art with normal adult proportions, muted earth palette and thin selective charcoal/material contours matching references. No redesign or caricature, no soft painted illustration or photograph. Clean genuine transparency, no ground, shadows, labels, text, grid, haze, red/yellow fringe, wounds, blood, gunfire, extra objects or invented insignia. No pistol.",
+  "references": [
+    "../kerovic-uniform-mg-side.webp",
+    "../kerovic-uniform-mg-front.webp"
+  ],
+  "cell": [
+    320,
+    224
+  ],
+  "gutter": 4,
+  "anchor": [
+    144,
+    208
+  ],
+  "bounds": [
+    99,
+    28,
+    189,
+    208
+  ],
+  "standingPixels": 180,
+  "ms": [
+    750,
+    750,
+    750,
+    750
+  ],
+  "status": "Owner closed task and requested both versions retained: original preferred side, candidate 02 preferred front.",
+  "registration": {
+    "side": {
+      "sourceSha256": "2d693d31695a0bf33fbaf1a2a7ac9d0130768dbd629424038e36c79ff37ae55a",
+      "scale": 0.5038167938931297,
+      "sourceFeetCenterX": 199.5,
+      "targetFeetCenterX": 154.5,
+      "placements": [
+        {
+          "sourceBox": [
+            100,
+            33,
+            410,
+            426
+          ],
+          "paste": [
+            104,
+            10
+          ],
+          "size": [
+            156,
+            198
+          ]
+        },
+        {
+          "sourceBox": [
+            101,
+            28,
+            410,
+            426
+          ],
+          "paste": [
+            105,
+            7
+          ],
+          "size": [
+            156,
+            201
+          ]
+        },
+        {
+          "sourceBox": [
+            103,
+            24,
+            413,
+            426
+          ],
+          "paste": [
+            106,
+            5
+          ],
+          "size": [
+            156,
+            203
+          ]
+        },
+        {
+          "sourceBox": [
+            103,
+            33,
+            411,
+            426
+          ],
+          "paste": [
+            106,
+            10
+          ],
+          "size": [
+            155,
+            198
+          ]
+        }
+      ]
+    },
+    "front": {
+      "sourceSha256": "09b67363349334ccce70dd247540453c8d8ff84fe6a39a0fcbbea2acdd994468",
+      "scale": 0.5089974293059126,
+      "sourceFeetCenterX": 206.0,
+      "targetFeetCenterX": 147.5,
+      "placements": [
+        {
+          "sourceBox": [
+            101,
+            35,
+            410,
+            424
+          ],
+          "paste": [
+            94,
+            10
+          ],
+          "size": [
+            157,
+            198
+          ]
+        },
+        {
+          "sourceBox": [
+            101,
+            31,
+            409,
+            424
+          ],
+          "paste": [
+            94,
+            8
+          ],
+          "size": [
+            157,
+            200
+          ]
+        },
+        {
+          "sourceBox": [
+            101,
+            24,
+            410,
+            424
+          ],
+          "paste": [
+            94,
+            4
+          ],
+          "size": [
+            157,
+            204
+          ]
+        },
+        {
+          "sourceBox": [
+            103,
+            35,
+            411,
+            424
+          ],
+          "paste": [
+            95,
+            10
+          ],
+          "size": [
+            157,
+            198
+          ]
+        }
+      ]
+    }
+  },
+  "preparation": "Alpha >=128 opaque, lower alpha transparent. Split into four columns and two rows with rounded boundaries. One scale per view: 198 divided by first source figure height; all frames share it. Horizontal pivot is first source figure feet bbox center over last 60 source pixels; target is original first idle feet bbox center over y170:208. Paste cropped/resized NEAREST figures at x=round(target+(sourceLeft-pivot)*scale), y=208-resizedHeight inside 320x224 cells. 4px gutters; WebP lossless=True,exact=True,method=6.",
+  "verification": {
+    "losslessRGBA": "Passed",
+    "transparentGutters": "Passed",
+    "catalogBrowser": "Not run; owner requested to review personally",
+    "limitation": "Generated poses retain colored edge artifacts; motion and weapon continuity require owner review."
+  },
+  "sha256": {
+    "source.png": "97f7b9672701e02f127479ef14106f61578267070075906279869db904b41a1c",
+    "side.webp": "8ea245cf55318016ca20826f14a2a77595093fdd11b80a4b470ae8a0fb6e53f9",
+    "front.webp": "fab3eb5ad24fea1454948d6f80ec6e79d0f0afcaf7d0d1ba2deae32021fd0b92"
+  },
+  "visibleNeutralPixels": 198,
+  "scaleNote": "Existing standing figure including fur cap is 198px high at original display scale; preserve that visible height, not 180px including cap.",
+  "ownerDecision": {
+    "retainBoth": true,
+    "side": "Original Kerovic in uniform is preferred for side view.",
+    "front": "Candidate 02 is preferred for front view.",
+    "task": "Closed by explicit owner instruction. Both separate catalog entries remain available; no automatic view replacement."
+  }
+}

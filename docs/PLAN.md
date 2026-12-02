@@ -7,7 +7,7 @@ Trajni spisak otvorenih poslova i ideja; završene stavke se uklanjaju, ovaj dok
 | # | ID | Posao | Ko | Status |
 |---|---|---|---|---|
 | | **[TODO](#todo)** | | | |
-| 1 | [AR-02](#ar-02) | Nacrtati standardna stanja koja nedostaju 2D akterima | Codex | 📋 TODO |
+| 1 | [AR-02](#ar-02) | Povezati prihvaćeni atlas Strelca (šajkača) sa igrama | Claude | 📋 TODO |
 | 2 | [AR-04](#ar-04) | Vratiti realističan stil 2D likova, preteći izgled okupatora i istorijske uniforme | Codex | 📋 TODO |
 | 3 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
 | 4 | [IG-41](#ig-41) | Razraditi scenu Partisan Railway (Oštrelj) kao 3D animaciju | Vlasnik, Claude | 🔄 In progress |
@@ -24,11 +24,9 @@ Ovo je spisak otvorenih poslova, bez istorije. Urađena stavka se briše, a traj
 ## TODO
 
 <a id="ar-02"></a>
-### AR-02 · Standardna stanja 2D aktera
+### AR-02 · Preostalo povezivanje prihvaćenog arta
 
-Pregled 2D kataloga prema [standardnim stanjima](ARHITEKTURA.md#standardna-stanja-aktera): ovim akterima nedostaju nacrtani klipovi. Crteži idu po [pravilima arta](ART.md), bez improvizovanih oblika.
-
-- [ ] Codex: nacrtati idle sa disanjem i sitnim pokretima, u istoj razmeri, osloncu i stilu kao hod i pucanj istog aktera, svima koji sada imaju samo jednu nepomičnu sličicu: [Pešadijski strelac, mitraljezac, strelac sa rancem i podoficir](../core/actor/advanceArt.js) (bočno), [Kerović i Kerović u uniformi](../core/actor/soldiers/kerovicArt.js) (bočno i spreda), [Strelac (šajkača)](../core/actor/soldiers/cetnikArt.js) (bočno i spreda), [Pešadijski strelac (rov)](../core/actor/soldiers/frontStandingArt.js) (spreda), [Lovački strelac (šinjel)](../core/actor/soldiers/frontEnemyArt.js) (spreda) i [Padobranski strelac (brkovi)](../core3d/actor/soldiers/CoverSoldierSprite.js).
+Claude: za prihvaćeni novi [atlas Strelca (šajkača)](../assets/images/game-ready/vojnici/strelac-sajkaca-full/generation.json) proveriti početak bočnog projektila prema cevi 237/61, u ćeliji 288×224 sa sidrištem 144/208 i 100 px/m; katalog koristi postojeće telo. Proveriti povezivanje novog arta sa igrama i ukloniti stare atlase tek kada se njihovi potrošači prebace. Art posao je zatvoren nalogom vlasnika.
 
 <a id="ar-04"></a>
 ### AR-04 · Realistični likovi i istorijske uniforme
@@ -39,7 +37,9 @@ Vizuelni pregled povezanih 2D atlasa pokazuje neujednačen stil: deo likova ima 
 
 Nove crteže registrovati kao zasebne kandidate u katalogu; stare likove i atlase sačuvati (nalog vlasnika). [Pešadijski strelac (02)](../assets/images/game-ready/vojnici/italijanski-strelac-02/generation.json) ima zasebnu stavku sa oba pogleda i atlasima mirovanja, hoda, trčanja, čučnja, ustajanja, napada, pogotka i pada. Pre zatvaranja proveriti prikaz u katalogu i prelaze u pokretu, potvrditi istorijske detalje kragne i dovršiti predaju ispod; kandidat nije dodat u igre.
 
-- [ ] **Claude — prikaz pripremljenih radnji novog strelca:** podaci su u [italianRifleman02Art](../catalog/stories/italianRifleman02Art.js), registracija u [ustanak](../catalog/stories/ustanak.js). [SideSoldierSprite](../core/actor/soldiers/SideSoldierSprite.js) bira `walk` kad postoji, pa `run` ostaje nedostupan; omogućiti izbor oba nacrtana kretanja postojećeg borbenog tela, uz povratak na prethodno kretanje posle napada/pogotka i bez menjanja starih priča. [SideSoldier](../core/gameplay/bodies/soldiers/SideSoldier.js) koristi jednu tačku projektila za stojeći i klečeći stav; proveriti početak projektila prema tačkama cevi u art podacima (bočno: stojeći 243/75, klečeći 237/96; ćelija 288×224, sidrište 144/208, 100 px/m). Frontalni kandidat već koristi postojeću opciju bez letećih metaka. Proveriti oba pogleda i smera, hod/trčanje, čučanj i ustajanje, pucanj, pogodak, pad, pauzu i reset prema dozvolama projekta; stari lik ostaje sačuvan.
+[Pešadijski strelac (03)](../assets/images/game-ready/vojnici/italijanski-strelac-03/generation.json) ima potpuno nov komplet oba pogleda: mirovanje, ciljanje/pucanj, pogodak i pad stojeći i klečeći, ustajanje i zajednički hod/trčanje. [Izvori uniforme](references/ww2-yu/italijanske-uniforme/README.md) razdvajaju opšti poljski komplet od izabranih oznaka Murge; nije potvrda te jedinice u svim igrama starog lika. [Registracija](../catalog/stories/italianRifleman03Art.js) i zasebna stavka u [uprising](../catalog/stories/uprising.js) koriste postojeće mogućnosti kataloga. Provereni su 88 kadrova, razmera, oslonci, providni razmaci, lossless izvoz i isti novi početak/kraj ustajanja; pregled u pokretu ostaje vlasniku, browser nije pokrenut. Trčanje je pripremljeno, ali izbor hoda/trčanja i simulacija Carcana zahtevaju istu Claude-ovu doradu opisanu ispod. Za kandidata 03 proveriti novu bočnu cev: stojeći 229/67, klečeći 219/104 (ćelija 288×224, sidrište 144/208, 100 px/m); postojeće telo ima jednu tačku projektila. Stare stavke i atlasi ostaju sačuvani. Vlasnik zadržava kandidata 03 u projektu uprkos zamerkama: previše sitnih detalja, nedostaje crna kontura i stil odstupa od projektnog arta; stilska dorada ostaje otvorena.
+
+- [ ] **Claude — prikaz pripremljenih radnji novog strelca:** podaci su u [italianRifleman02Art](../catalog/stories/italianRifleman02Art.js), registracija u [uprising](../catalog/stories/uprising.js). [SideSoldierSprite](../core/actor/soldiers/SideSoldierSprite.js) bira `walk` kad postoji, pa `run` ostaje nedostupan; omogućiti izbor oba nacrtana kretanja postojećeg borbenog tela, uz povratak na prethodno kretanje posle napada/pogotka i bez menjanja starih priča. [SideSoldier](../core/gameplay/bodies/soldiers/SideSoldier.js) koristi jednu tačku projektila za stojeći i klečeći stav; proveriti početak projektila prema tačkama cevi u art podacima (bočno: stojeći 243/75, klečeći 237/96; ćelija 288×224, sidrište 144/208, 100 px/m). Frontalni kandidat već koristi postojeću opciju bez letećih metaka. Proveriti oba pogleda i smera, hod/trčanje, čučanj i ustajanje, pucanj, pogodak, pad, pauzu i reset prema dozvolama projekta; stari lik ostaje sačuvan.
 
   Carcano M91 ima kataloške podatke u [weaponStatistics](../core/gameplay/weaponStatistics.js), ali nema `rate` ni `practicalRate`; [firearmOf](../core/gameplay/Firearm.js) zato vraća `null`, pa se ne sme proslediti `sideGun` pri registraciji. Kandidat za prikaz koristi postojeće telo i simulaciju puške Kar98k, dok crtež i Info opisuju Carcano; Claude treba da dopuni potvrđen praktični tempo Carcana i tek zatim poveže njegovu simulaciju. Provera registracije mora obuhvatiti poziv `create`, jer sam uvoz art podataka ne otkriva ovu grešku.
 

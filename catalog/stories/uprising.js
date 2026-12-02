@@ -23,6 +23,7 @@ import uprisingArt, { italianRiflemanViews } from '/core/actor/uprisingArt.js'
 import flagBearerArt from '/core/actor/soldiers/flagBearerArt.js'
 import scales from '../scales.js'
 import { italianRifleman02Views } from './italianRifleman02Art.js'
+import { italianRifleman03Views } from './italianRifleman03Art.js'
 
 /** Ustanak draws its battle at 40 px a metre, where a man is 1.8 m tall. */
 const pxPerMeter = scales.side
@@ -93,6 +94,20 @@ export const aircraft = [
 ]
 
 export const soldiers = [
+  { id: 'italijanski-strelac-03', name: 'Pešadijski strelac (03)', game: 'Kandidat — kompletan novi art, oznake Murge',
+    pxPerMeter, way: 1, block: sideSoldierModule,
+    art: italianRifleman03Views.side, artViews: italianRifleman03Views, lookLabel: 'Pogled', looks: [
+      { id: 'bocno', name: 'Bočno', value: 'side' },
+      { id: 'spreda', name: 'Spreda', value: 'front' },
+    ],
+    create(stage, way, view = 'side') {
+      const kind = { ...sideSoldierModule.sideSoldiers.germanInfantry,
+        kneel: { rise: .6, pace: .5 },
+        weapon: { ...sideSoldierModule.sideSoldiers.germanInfantry.weapon, ahead: true, bullets: view === 'side',
+          muzzle: { level: { ahead: .85, above: .51 } }, shots: { straight: { x: 10, y: .51 } } } }
+      const body = new SideSoldier({ kind, ...placed(stage, way), y: kind.size.height / 2, targets: [stage.dummy] })
+      return put(stage, body, new SideSoldierSprite(body, { art: italianRifleman03Views[view], ...views(stage) }))
+    } },
   { id: 'italijanski-strelac-02', name: 'Pešadijski strelac (02)', game: 'Kandidat — novi piksel art',
     pxPerMeter, way: 1, block: sideSoldierModule,
     art: italianRifleman02Views.side, artViews: italianRifleman02Views, lookLabel: 'Pogled', looks: [

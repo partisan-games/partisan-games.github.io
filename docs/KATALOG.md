@@ -4,6 +4,10 @@
 
 Katalog je za predmete i aktere, ne za scene: pozornica prikazuje jednog aktera, a protivnika ili metu zamenjuje nevidljivi zamenik, kao lovcu Bf 109 zamenik bombardera. Više aktera koji deluju jedan na drugog uvodi se tek ako vlasnik to zatraži.
 
+## Pominjanje likova u razgovoru
+
+Pri svakom pominjanju konkretnog lika korisniku obavezno dati direktan klikabilan link do njegove stavke u katalogu, sa odgovarajućim pogledom ili izgledom kada je bitan. Sam naziv lika bez kataloškog linka nije dovoljan; pravilo važi i za najavu sledećeg posla, poređenje i izveštaj o doradi. Za lokalni katalog proveriti aktivan port pre predaje linka.
+
 ## Art katalog
 
 [Art katalog](../art/index.html), povezan sa naslovne, pokazuje izvorni art: sekcija **2D** prati strukturu `assets/images/armies`, a **3D** strukturu `assets/models`. Levo je pretraživo stablo foldera, desno galerija izabranog foldera; [catalog.js](../art/catalog.js) ih crta iz spiska [catalog.json](../art/catalog.json), a adresa imenuje folder (`#2d/ameri/diverzanti`) ili model (`#3d/folder/ime-fajla`). Slike se prikazuju u izvornim dimenzijama, sa providnošću i GIF animacijom; klik na sliku otvara original, a klik na naziv kopira putanju od korena projekta i javlja uspeh ili neuspeh. Model se učitava tek kad je izabran, u [prikazivač](../art/modelViewer.js) sa okretanjem mišem; FBX samo sa animacijom i folderi samo sa teksturama se ne prikazuju. Pripremljeni art iz `assets/images/game-ready` nije u Art katalogu.

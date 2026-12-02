@@ -4,8 +4,10 @@ import FrontSoldier, * as frontSoldierModule from '/core/gameplay/bodies/soldier
 import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
 import FrontSoldierSprite from '/core/actor/soldiers/FrontSoldierSprite.js'
 import { clipSeconds } from '/core/actor/atlasFrame.js'
-import { chetnikRiflemanViews, chetnikAssaultViews, chetnikGunnerViews } from '/core/actor/soldiers/cetnikArt.js'
-import { kerovicViews, kerovicUniformViews } from '/core/actor/soldiers/kerovicArt.js'
+import { chetnikAssaultViews, chetnikGunnerViews } from '/core/actor/soldiers/cetnikArt.js'
+import { kerovicUniformViews } from '/core/actor/soldiers/kerovicArt.js'
+import { kerovicIdleViews as kerovicViews, kerovicUniformIdleViews } from './kerovicIdleArt.js'
+import { sajkacaIdleViews } from './sajkacaIdleArt.js'
 import { yawOf } from './helpers.js'
 import scales from '../scales.js'
 
@@ -77,24 +79,8 @@ const kerovicStory = (id, name, artViews) => ({
 export const soldiers = [
   kerovicStory('kerovic', 'Kerović', kerovicViews),
   kerovicStory('kerovic-uniforma', 'Kerović u uniformi', kerovicUniformViews),
+  kerovicStory('kerovic-uniforma-02', 'Kerović u uniformi (02)', kerovicUniformIdleViews),
+  bothViews({ ...story, id: 'cetnik-strelac', name: 'Strelac (šajkača)', game: gameTitles('neretva', 'belgrade') }, sideSoldiers.chetnikRifleman, sajkacaIdleViews),
   bothViews({ ...story, id: 'cetnik-jurisnik', name: 'Jurišnik' }, sideSoldiers.chetnikAssault, chetnikAssaultViews),
   bothViews({ ...story, id: 'cetnik-mitraljezac', name: 'Puškomitraljezac' }, sideSoldiers.chetnikGunner, chetnikGunnerViews),
-  { id: 'cetnik-strelac', art: chetnikRiflemanViews.front, artViews: chetnikRiflemanViews, name: 'Strelac (šajkača)', game: gameTitles('neretva', 'belgrade'), pxPerMeter: scales.front, block: frontSoldierModule,
-    lookLabel: 'Pogled', looks: [
-      { id: 'spreda', name: 'Spreda', value: 'front' },
-      { id: 'bocno', name: 'Bočno', value: 'side', block: sideSoldierModule },
-    ],
-    create(stage, way, view = 'front') {
-      if (view === 'front') {
-        const body = new FrontSoldier({ ...frontSoldierModule.trenchSoldier, x: middle(stage),
-          y: frontSoldierModule.frontSoldier.size.height / 2, firearm: chetnikRiflemanViews.front.firearm })
-        stage.add(body, new FrontSoldierSprite(body, { art: chetnikRiflemanViews.front, ...views(stage) }))
-        return body
-      }
-      const kind = sideSoldierModule.sideSoldiers.chetnikRifleman
-      const body = new SideSoldier({ kind, x: stage.width / 2 / stage.projection.pxPerMeter, y: kind.size.height / 2,
-        yaw: yawOf(way), targets: [stage.dummy] })
-      stage.add(body, new SideSoldierSprite(body, { art: chetnikRiflemanViews.side, projection: stage.projection, camera: stage }))
-      return body
-    } },
 ]
