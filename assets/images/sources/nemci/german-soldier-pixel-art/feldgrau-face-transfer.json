@@ -1,0 +1,39 @@
+{
+  "method": "Exact local transfer of the existing corrected face, requested by owner; no new drawing.",
+  "source": "assets/models/character/soldier/german-soldier/german-soldier-pixel-art/uniform-brown-olive-stern-fixed.webp",
+  "baseline": "assets/models/character/soldier/german-soldier/german-soldier-pixel-art/uniform.webp",
+  "output": "assets/models/character/soldier/german-soldier/german-soldier-pixel-art/uniform-feldgrau-stern.webp",
+  "preparation": "Upscale original feldgrau RGB atlas to 1024x1024 NEAREST. Copy RGB pixels from corrected brown-olive atlas where face-stern-fixed-projection.npz alpha>0 OR face-stern-mouth-correction.npz alpha>0. Do not reapply opacity: copy the already finished face exactly. Save RGB lossless WebP, exact=True, method=6.",
+  "scope": "Same finished face on Feldgrau, explicitly requested by owner. Existing feldgrau cloth, cap, hair state, equipment and eye islands preserved outside the face mask.",
+  "validation": {
+    "maskPixels": 13378,
+    "changedPixels": 13224,
+    "faceIdenticalToDonor": true,
+    "outsideMaskIdenticalToBaseline": true,
+    "browser": "Not run; owner handles catalog visual review.",
+    "http": "Current map and registration verified by exact HTTP response bytes."
+  },
+  "cost": {
+    "triangles": 7436,
+    "materialSlots": 1,
+    "textureSize": [
+      1024,
+      1024
+    ],
+    "RGBABytes": 4194304,
+    "additionalDrawCalls": 0
+  },
+  "sha256": {
+    "assets/models/character/soldier/german-soldier/german-soldier-pixel-art/uniform.webp": "bd47b59f7a4981473d1b14160904849f8a69c51453438db08db0cbf156adb77e",
+    "assets/models/character/soldier/german-soldier/german-soldier-pixel-art/uniform-brown-olive-stern-fixed.webp": "780f3d79fa9fbe2f47d0e9f86de97fa52c6c2deadcf9574542e871dbac5bd96e",
+    "assets/models/character/soldier/german-soldier/german-soldier-pixel-art/uniform-feldgrau-stern.webp": "be9a9dfb71e331bc4d9cdf0f3727dfa45cc183ebf99f5079791d83f94d4680af",
+    "assets/images/sources/nemci/german-soldier-pixel-art/face-stern-fixed-projection.npz": "2cb322571a1d9728dda533604c7ae139ff8acb19a7fb3e6c7cc0963ab4c403ee",
+    "assets/images/sources/nemci/german-soldier-pixel-art/face-stern-mouth-correction.npz": "c36c52dcdf095c1d6d6834718911e97ffda6da4e65c7a8dcfa640eaea024e0fc",
+    "assets/images/sources/nemci/german-soldier-pixel-art/feldgrau-face-preview.webp": "c901286845b90d6b3bdc5f66ec41937266da25b9b3b346927c2e363a0a51cebb"
+  },
+  "preview": {
+    "file": "feldgrau-face-preview.webp",
+    "tool": "Existing Blender 4.5.1 preview scene, CPU Cycles 12 samples, nearest filtering; same frontal camera and light as corrected brown-olive face.",
+    "inspection": "Shared face checked on feldgrau clothes; cap/fabric colors remain feldgrau."
+  }
+}

@@ -15,7 +15,7 @@ Trajni spisak otvorenih poslova i ideja; završene stavke se uklanjaju, ovaj dok
 | 8 | [AR-09](#ar-09) | Dorada geometrije i mat materijala Nikoletine | Claude, Vlasnik | 🔄 In progress |
 | 9 | [AR-10](#ar-10) | Provera Mire po uzoru partizanke sa ilustracije | Vlasnik | 🔄 In progress |
 | 10 | [IG-45](#ig-45) | Partizanke u svim nivoima sa partizanima, oko 20–25% boraca | Claude | 📋 TODO |
-| 11 | [AR-11](#ar-11) | Varijacije uniformi Nemaca u raznim bojama, po istorijski mogućim | Vlasnik, Claude | 🔄 In progress |
+| 11 | [AR-11](#ar-11) | Varijacije uniformi Nemaca u raznim bojama, po istorijski mogućim | Vlasnik, Codex, Claude | 🔄 In progress |
 
 
 ## Održavanje plana
@@ -101,7 +101,9 @@ U svakom nivou u kom se bore partizani oko 20–25% boraca su žene (vlasnik, 2.
 
 Nemački likovi dobijaju varijacije uniformi u raznim bojama, ali samo one koje su istorijski moguće za svakog od njih (vlasnik, 2. 12. 2026), po [mapi uniformi](UNIFORME.md). Pešadijski strelac i SS vojnik već imaju feldgrau.
 
-- [ ] Vlasnik bira sledeće varijacije sa spiska ispod.
+- [ ] **Vlasnik:** pregledati [Smeđemaslinastu varijaciju Pešadijskog strelca](http://localhost:8080/pages/catalog.html#3d/vojnici/nemci/pesadijski-strelac/smedjemaslinasta) u katalogu. Tkanina je lokalno prebačena u smeđemaslinastu paletu, a po zahtevu vlasnika docrtana je kratka tamnosmeđa kosa koja razlikuje varijaciju prema [pravilu arta](ART.md). [Priprema boje](../assets/images/sources/nemci/german-soldier-pixel-art/brown-olive-local.json), [izvor i prompt za kosu](../assets/images/sources/nemci/german-soldier-pixel-art/hair-generation.json) i [pregled glave sa četiri strane](../assets/images/sources/nemci/german-soldier-pixel-art/hair-preview.webp) su sačuvani. Proveriti kosu uz uši, kapu i potiljak u pokretu; izvorna feldgrau tekstura je sačuvana.
+  Docrtano je i zrelije lice sa pretećim izrazom: [izvor, promptovi i projekcija](../assets/images/sources/nemci/german-soldier-pixel-art/face-stern-generation.json), [pregled spreda i sa strane](../assets/images/sources/nemci/german-soldier-pixel-art/face-stern-fixed-preview.webp). Vlasnik proverava i oči, usta i prelaz teksture ka profilima; postojeća geometrija glave ograničava oblik lica.
+- [ ] Vlasnik bira naredne varijacije sa spiska ispod.
 - [ ] Odabrane varijacije napravljene i proverene u katalogu.
 
 Predlozi, po izgledu lika u katalogu (SD agent je u civilnom odelu, pa nema varijacija); boja se menja samo na teksturi, kroj ostaje kakav je na modelu:

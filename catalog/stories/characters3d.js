@@ -476,8 +476,16 @@ const germanRifleman = {
   looks: [
     // his cloth feldgrau, the army's, not the Luftwaffe's blue grey, drawn as pixel art, the first he is seen in; his
     // tall cap with a short peak is the mountain cap (owner, 2026-12-02)
-    { id: 'feldgrau', name: 'Feldgrau', value: { map: 'german-soldier/german-soldier-pixel-art/uniform.webp', pixel: true },
+    { id: 'feldgrau', name: 'Feldgrau', value: { map: 'german-soldier/german-soldier-pixel-art/uniform-feldgrau-stern.webp', pixel: true },
       uniform: germanMountain },
+    { id: 'smedjemaslinasta', name: 'Smeđemaslinasta',
+      value: { map: 'german-soldier/german-soldier-pixel-art/uniform-brown-olive-stern-fixed.webp', pixel: true },
+      uniform: { ...germanMountain, name: 'Smeđemaslinasta poljska uniforma sa brdskom kapom',
+        period: 'Kasnoratni uzor, 1945.', candidates: undefined,
+        note: 'Smeđemaslinasta tkanina, kratka tamnosmeđa kosa i precrtano zrelije lice sa pretećim izrazom; postojeći kroj i oprema su sačuvani.',
+        reference: { title: 'Kasnoratni poljski komplet — figura 2', href: '../docs/UNIFORME.md#poljske-jednobojne-uniforme' },
+      },
+    },
     { id: 'plava', name: 'Plava' },
   ],
   // he throws a stick grenade, so it is tried here before a game hands him one (owner, 2026-11-29)

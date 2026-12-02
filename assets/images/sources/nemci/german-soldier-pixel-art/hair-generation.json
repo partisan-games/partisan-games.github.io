@@ -1,0 +1,46 @@
+{
+  "tool": "Built-in image_gen.imagegen",
+  "prompt": "Use case: precise-object-edit. A registered crop from a low-poly character's UV albedo texture, NOT a portrait.\nImage 1 is the EDIT TARGET. Image 2 is the TECHNICAL HAIR PLACEMENT GUIDE at the exact same scale. Cyan marks only scalp, back of head and small temple strips, derived from the actual 3D mesh; these distorted UV areas are NOT facial cheeks.\nPaint SHORT, NEAT DARK BROWN HAIR ONLY in the cyan guide regions. Subtle small stepped pixel clusters, matte dark walnut/chestnut around RGB(58,43,31), 3-4 neighboring tones, no pure black, no bright shine. Close-cropped practical hair, restrained tiny strand suggestions; no beard, moustache or long sideburns. Hair continues on scalp under the cap and ends at the guide's lower nape edge.\nPreserve ALL unmarked skin, face feature marks, ears, collar, neighboring leather, atlas padding, canvas aspect and exact UV registration. Do not invent a normal face or new eyes/lips. Do not move, scale or reshape any island. Keep original crisp pixel density, no blur or noise. No symbols, letters, equipment, hat or new objects. Return only the edited registered crop without cyan guide colors.",
+  "input": "hair-input.png",
+  "guide": "hair-guide.png",
+  "source": "hair-source.png",
+  "mask": "hair-mask.png",
+  "baseline": "assets/models/character/soldier/german-soldier/german-soldier-pixel-art/uniform-brown-olive-trial.webp",
+  "output": "assets/models/character/soldier/german-soldier/german-soldier-pixel-art/uniform-brown-olive-hair.webp",
+  "preparation": [
+    "Input crop [0,282,178,512] from 512x512 atlas, enlarged 3x NEAREST. Guide overlays the exact permitted hair mask in cyan.",
+    "Mask is derived from original FBX mesh UVs and Blender world-space triangle centroids, read only. Head UV centroid has x<178 and y>282 in 512 atlas coordinates. Permit world Z>2.39m, or Z>2.27m with Y>.115m (nape), or Z>2.34m with abs(X)>.09m (temples). Rasterize UV triangles at (u*512,(1-v)*512), intersect baseline skin R>100,R>G*1.15,G>B*1.12. Saved exact mask is authoritative.",
+    "Resize generated crop to 178x230 NEAREST. Hair samples satisfy R<110,G<90,B<70. Extend these samples across any small registration gaps by synchronous 8-neighbor steps (up,left,right,down,up-left,up-right,down-left,down-right; previous-step pixels, edge color padding and false validity padding), stopping when every target pixel has a hair sample. Place crop at [0,282], composite under mask only.",
+    "RGB 512x512 lossless WebP, exact=True, method=6."
+  ],
+  "appearance": "Short dark-brown hair at temples, above ears and at the nape under the existing cap. Original face/eyes/mouth and clothing remain unchanged outside the hair mask.",
+  "registration": "catalog/stories/characters3d.js: existing Smedjemaslinasta look only; Feldgrau and Plava unchanged.",
+  "cost": {
+    "triangles": 7436,
+    "materialSlots": 1,
+    "textureSize": [
+      512,
+      512
+    ],
+    "additionalDrawCalls": 0
+  },
+  "validation": {
+    "changedPixels": 10666,
+    "browser": "Not run; final catalog visual check belongs to owner."
+  },
+  "preview": {
+    "file": "hair-preview.webp",
+    "tool": "Blender 4.5.1 CPU Cycles, 12 samples, nearest filtering, same neutral preview scene as palette trial. Target (0,.06,2.29), ortho scale .67, camera offsets front(0,-5,.03), left(5,0,.03), back(0,5,.03), right(-5,0,.03).",
+    "inspection": "Short hair checked from front, both sides and nape. Face, ears and cap retained; geometry/UV unchanged."
+  },
+  "sha256": {
+    "assets/images/sources/nemci/german-soldier-pixel-art/hair-source.png": "14c88985adb6494b5260ee13c5c6b957b916d3102d06314eaba8fa17666f6a32",
+    "assets/images/sources/nemci/german-soldier-pixel-art/hair-input.png": "97f114ed03e7c886fbf09c5776e298d63a2b4d1f4978c22e3a2135319394104f",
+    "assets/images/sources/nemci/german-soldier-pixel-art/hair-guide.png": "0a1bc2a1ebf0cf39d81e71b09e6013ef61b1d350025aed5249f6d80905a7de7d",
+    "assets/images/sources/nemci/german-soldier-pixel-art/hair-mask.png": "9187214e77788516efc4be449c5716b7cedf4df9923e3aae56cb0b92c0420b21",
+    "assets/images/sources/nemci/german-soldier-pixel-art/hair-preview.webp": "d961679beac9b1dffe798fe9589ef160ce9eb8cb757104c6fb5d9aad4ef494ab",
+    "assets/models/character/soldier/german-soldier/german-soldier-pixel-art/uniform-brown-olive-trial.webp": "4bf545ceb5eb17364bd87b9240d351eef9db292589400c32a1ec82768d58209e",
+    "assets/models/character/soldier/german-soldier/german-soldier-pixel-art/uniform-brown-olive-hair.webp": "42ebc010d33f1f9e88d51bc6376c92d3a33feff0b061df953e562da46626a07e",
+    "assets/models/character/soldier/german-soldier/model.fbx": "e598a81534fa4b03317dd555277b7f7e9fd343f21fe4adb3ac4934716f9ca948"
+  }
+}

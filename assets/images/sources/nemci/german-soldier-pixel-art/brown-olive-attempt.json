@@ -1,0 +1,20 @@
+{
+  "status": "generation_rejected",
+  "tool": "built-in image_gen.imagegen",
+  "prompt": "Use case: precise-object-edit. Production pixel-art UV albedo atlas.\nImage 1 is the EDIT TARGET: a 512x512 square UV atlas for an existing WWII German rifleman. Image 2 is clothing COLOR REFERENCE only, the brown-olive late-war field uniform. Keep the existing model's garment cut and all UV island shapes/positions exactly.\nCreate a distinct BROWN-OLIVE uniform variation: change the current grey-green WOOL islands into plain muted brown-olive field wool, approximately RGB(116,111,77), with subtle short folds and seams using 3-5 nearby tones, no more than 12% value variation, mostly calm single-color cloth, matte, no mottling/camouflage/no broad stripes. Tunic, trousers and cloth cap share that muted brown-olive family. The dark cap interiors stay dark. Preserve ALL belts, cartridge pouches, satchels, boots, buckles and buttons in their existing brown leather/metal colors and positions. Keep existing marking placement; no new ranks, insignia, badges or lettering.\nALSO change the person's identity through existing skin UV islands: the large bottom-left HEAD island becomes a visibly older, paler weather-beaten adult man, less orange complexion, slightly darker shadow at jaw for short stubble, darker stern brow shading ONLY where the original face maps it. Keep exact positions of every existing face landmark; do not invent eyes/mouths on the flat face UV island or move features. Do not turn this into a portrait. Keep hand skin consistent with the new complexion. Threatening cold serious expression, not a toy or caricature.\nRegistered flat square atlas ONLY, same scale, outline, orientation, seams and background padding. No new geometry or garments, no lighting gradient or shiny highlights. Deliberate small crisp pixel clusters at the original 512 texture density; no photographic noise.",
+  "inputs": [
+    "assets/models/character/soldier/german-soldier/german-soldier-pixel-art/uniform.webp",
+    "docs/references/ww2-yu/nemacke-uniforme/images/korisnik/heer/mesovite-jedinice/istocni-front-1944-1945-figura-2.jpg"
+  ],
+  "requestId": "77f8907b-7cd4-45be-8eb0-2399a31bc5ed",
+  "error": {
+    "code": "moderation_blocked",
+    "stage": "output",
+    "message": "Your request was rejected by the safety system.",
+    "category": "other",
+    "violation": "abuse"
+  },
+  "requestedArt": "Muted brown-olive late-war field uniform and a visibly older, paler face on the existing rifleman model; preserve garment cut and equipment.",
+  "referenceScope": "User-selected illustration: Eastern Front, spring 1945 according to the plate; palette reference, not confirmation of a specific unit or an M44 garment cut.",
+  "result": "No new generated image or runtime texture. Existing model, maps and catalog registration unchanged. No automatic retry under docs/ART.md."
+}

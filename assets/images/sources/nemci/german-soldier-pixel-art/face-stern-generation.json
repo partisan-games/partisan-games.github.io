@@ -1,0 +1,68 @@
+{
+  "tool": "Built-in image_gen.imagegen, frontal face edit and pixel-art refinement",
+  "prompts": [
+    "Use case: precise-object-edit.\nEdit this EXACT registered orthographic face crop of our existing adult game character. Make the face more anatomically convincing and menacing through drawn texture details, while retaining the same outer silhouette and EXACT locations of eye openings, nose tip, nostrils, mouth center, jaw and ears. This will be projected back onto the same 3D model: no moving facial landmarks.\nA mature adult man around 40, cold stern gaze, narrowed human eyes with small dark grey irises, strong dark-brown brows pulled slightly inward, tense jaw, thin firmly pressed natural lips, weather-worn cheekbones and subtle short stubble. Slightly pale muted natural complexion, less orange, restrained shadows around eyes and nose, a trace of contempt at the mouth; serious and intimidating, no smile. Human adult proportions, no caricature, no cartoon toy face, no grotesque exaggeration.\nStyle is realistic PIXEL ART, not a photograph. Deliberate sharp small clusters and 5-7 close skin tones, simple coherent cheek planes rather than the current random triangle-like patches. Preserve the existing cap edge, hair, neck/collar and gray background. Keep exact canvas aspect/framing. Even neutral albedo lighting without strong baked cap shadow, dramatic side lighting or glossy highlights. No new symbols, text or objects. Output only the edited crop.",
+    "Refine this exact registered face image for use as a game albedo texture. Keep this SAME stern mature man, precise feature positions, cold narrowed eyes, tense thin lips and outer silhouette. Change only the rendering treatment: remove the heavy dark baked shadow under the cap and strong directional lighting; use neutral evenly lit skin. Simplify the skin into clear calm PAINTED PIXEL CLUSTERS, around 100x110 effective face pixels, with 6-8 close muted warm skin colors. Remove photographic pores, dithering, speckles, dense wrinkle hatching and triangle-like skin mottling. Keep just a few readable brow furrows, cheek planes, nostrils, subtle stubble and lip definition. Serious realistic adult proportions, no cartoon, no smile, no exaggerated villain features. Hair/cap/neck/collar and gray background stay registered and untouched. Exact same framing and aspect. Output only the refined face crop."
+  ],
+  "input": "face-stern-input.png",
+  "firstSource": "face-stern-source.png",
+  "source": "face-stern-refined.png",
+  "baseline": "assets/models/character/soldier/german-soldier/german-soldier-pixel-art/uniform-brown-olive-hair.webp",
+  "output": "assets/models/character/soldier/german-soldier/german-soldier-pixel-art/uniform-brown-olive-stern-fixed.webp",
+  "mask": "face-stern-fixed-mask.png",
+  "projection": "face-stern-fixed-projection.npz",
+  "intent": "Mature realistic pixel-art antagonist: cold narrowed gaze, tense brows and jaw, pressed thin lips, subtle short stubble. No caricature or exaggerated facial proportions.",
+  "preparation": [
+    "Upscale the 512x512 baseline to RGB 1024x1024 with NEAREST. Decode face-stern-refined.png to RGB; resize 530x540 NEAREST; MedianFilter(7); quantize 64 colors MEDIANCUT with no dithering; convert RGB.",
+    "Load face-stern-fixed-projection.npz x,y,alpha. Exact visible skin only: UV island atlas x<356 and y>=564. Original separate eye islands excluded. BVH nearest hit must match projected surface to within .00005m. World centroid 2.14<Z<2.39m, Y<.1m; front normal faces camera with dot>.15; hair/cloth masks protected.",
+    "Smooth opacity from world position: clip((.108-abs(X))/.04,0,1)*clip((Z-2.14)/.025,0,1). Source registration camera and crop are the same as the original face edit. NPZ stores all exact sample positions and alpha for reproduction.",
+    "Result = uint8(round(baseline*(1-alpha)+source[y,x]*alpha)). On alpha>.95 eroded by MinFilter(3), replace with MedianFilter(3) of that result to remove UV sampling speckles.",
+    "Preserve the original well-registered mouth from uv-reference.png, adapted to the new skin tone. Load face-stern-mouth-correction.npz: add stored RGB offset to donor and clip0..255; composite round(result*(1-mouthAlpha)+adaptedDonor*mouthAlpha). Saved mouth alpha is .9*exp(-((worldX/.048)^4+((worldZ-2.219)/.021)^4)), zero outside visible skin and below .02. Offset matches the ring where normalized mouth distance is between1 and2.",
+    "Save RGB lossless WebP, exact=True, method=6. All pixels outside the visible skin mask, including eye islands, are unchanged from the NEAREST-upscaled baseline."
+  ],
+  "limits": "Existing head, eye and jaw geometry remains unchanged. Texture drawing improves expression and skin detail; exact facial shape is still constrained by the existing coarse model.",
+  "cost": {
+    "triangles": 7436,
+    "materialSlots": 1,
+    "textureSize": [
+      1024,
+      1024
+    ],
+    "additionalDrawCalls": 0,
+    "RGBABytes": 4194304,
+    "increaseVs512Bytes": 3145728,
+    "reason": "Higher atlas resolution retains small facial details; clothing and hair are exact nearest-neighbor copies at twice the dimensions."
+  },
+  "validation": {
+    "faceMaskPixels": 13378,
+    "changedPixels": 13224,
+    "browser": "Not run; owner performs final catalog visual review.",
+    "http": "Current texture and registration served with HTTP 200 and exact workspace bytes.",
+    "eyes": "All original eye island pixels byte-identical to upscaled baseline."
+  },
+  "preview": {
+    "file": "face-stern-fixed-preview.webp",
+    "tool": "Blender 4.5.1, CPU Cycles, 12 samples, nearest image filtering, same neutral lights as previous hair preview; head front and both oblique sides. Target (0,.06,2.29), ortho scale .67; camera offsets front(0,-5,.03), left(4,-3,.03), right(-4,-3,.03).",
+    "inspection": "Both eye islands sharp and intact, cleaned mouth edge and smoother skin blending checked from front and both oblique sides. Existing angular geometry remains. Browser not run."
+  },
+  "sha256": {
+    "assets/images/sources/nemci/german-soldier-pixel-art/face-stern-input.png": "835dbe90aef7f79dcda980606e9b192b24e4416f304ec002098176297dea47cf",
+    "assets/images/sources/nemci/german-soldier-pixel-art/face-stern-source.png": "db32b1c1ac846bef68175d4ca438c9bc2546efb0f245f52596669581ca33c4a5",
+    "assets/images/sources/nemci/german-soldier-pixel-art/face-stern-refined.png": "ce8208b172aed491a7bf8450516cc632687efa6a5863f3fe372de4f7185f8584",
+    "assets/images/sources/nemci/german-soldier-pixel-art/face-stern-fixed-mask.png": "af592d84e7b50852c8d43b7744a8d4e305f478586a03216c7e586ba024e34bab",
+    "assets/images/sources/nemci/german-soldier-pixel-art/face-stern-fixed-projection.npz": "2cb322571a1d9728dda533604c7ae139ff8acb19a7fb3e6c7cc0963ab4c403ee",
+    "assets/images/sources/nemci/german-soldier-pixel-art/face-stern-mouth-mask.png": "6951c21ef836958ef6b11557566d43f844a1528a185a1926bf194c3529d5f910",
+    "assets/images/sources/nemci/german-soldier-pixel-art/face-stern-mouth-correction.npz": "c36c52dcdf095c1d6d6834718911e97ffda6da4e65c7a8dcfa640eaea024e0fc",
+    "assets/images/sources/nemci/german-soldier-pixel-art/face-stern-fixed-preview.webp": "860b76d92557181d6637f9fe40ab8b8e0cba0a777536e84b9f892222f66f5fe2",
+    "assets/images/sources/nemci/german-soldier-pixel-art/uv-reference.png": "e2779451d62df559d36fc7d431570fb8d155932bf360860e02ca9945dc2cb001",
+    "assets/models/character/soldier/german-soldier/german-soldier-pixel-art/uniform-brown-olive-hair.webp": "42ebc010d33f1f9e88d51bc6376c92d3a33feff0b061df953e562da46626a07e",
+    "assets/models/character/soldier/german-soldier/german-soldier-pixel-art/uniform-brown-olive-stern-fixed.webp": "780f3d79fa9fbe2f47d0e9f86de97fa52c6c2deadcf9574542e871dbac5bd96e",
+    "assets/models/character/soldier/german-soldier/model.fbx": "e598a81534fa4b03317dd555277b7f7e9fd343f21fe4adb3ac4934716f9ca948"
+  },
+  "repair": {
+    "cause": "Projected facial colors overwrote tiny separate eye UV islands; broad visibility tolerance and per-triangle blending also produced facial seams and noisy lip edges.",
+    "eyeHandling": "Separate eye islands restored exactly from baseline, never repainted by skin projection. Brow and skin changes stay on the actual head skin island.",
+    "mouthHandling": "Original source mouth shape restored and color-matched with a gradual blend; removes the jagged painted lip edge.",
+    "prevention": "Identify and protect separate eye UV islands before projecting a face. Use exact geometry visibility and continuous world-space blending, then inspect eyes and lips at close range in front and both profiles."
+  }
+}

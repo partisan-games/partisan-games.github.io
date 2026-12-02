@@ -1,0 +1,99 @@
+{
+  "method": "Local palette remap requested by owner; no generated redraw.",
+  "status": "Local cloth palette retained as preparation baseline; current catalog look adds drawn hair, see hair-generation.json.",
+  "baseline": "assets/models/character/soldier/german-soldier/german-soldier-pixel-art/uniform.webp",
+  "output": "assets/models/character/soldier/german-soldier/german-soldier-pixel-art/uniform-brown-olive-trial.webp",
+  "mask": "brown-olive-mask.png",
+  "oldPalette": [
+    [
+      43,
+      52,
+      44
+    ],
+    [
+      54,
+      63,
+      53
+    ],
+    [
+      65,
+      74,
+      63
+    ],
+    [
+      76,
+      85,
+      73
+    ],
+    [
+      88,
+      96,
+      83
+    ],
+    [
+      101,
+      108,
+      94
+    ]
+  ],
+  "newPalette": [
+    [
+      52,
+      51,
+      36
+    ],
+    [
+      64,
+      62,
+      44
+    ],
+    [
+      77,
+      74,
+      52
+    ],
+    [
+      90,
+      87,
+      61
+    ],
+    [
+      102,
+      99,
+      71
+    ],
+    [
+      116,
+      111,
+      81
+    ]
+  ],
+  "preparation": "Reproduce the cloth mask of existing scripts/prepare-german-field-uniforms.py from previous-uniform.webp: G>=R+2, G>=B+3,24<R<150, then Pillow MinFilter(3). Assert every masked current feldgrau pixel matches one of oldPalette exactly; replace by corresponding newPalette entry. Keep every other RGB pixel unchanged. RGB 512x512 lossless WebP, exact=True, method=6.",
+  "clothPixels": 92955,
+  "protectedPixels": 169189,
+  "preserved": "Original feldgrau map, model, face/hands, leather, metal, markings and empty atlas padding.",
+  "reference": "docs/references/ww2-yu/nemacke-uniforme/images/korisnik/heer/mesovite-jedinice/istocni-front-1944-1945-figura-2.jpg; color inspiration from the selected 1945 illustration, original model cut retained; no specific unit or M44 cut claimed.",
+  "cost": {
+    "triangles": 7436,
+    "materialSlots": 1,
+    "textureSize": [
+      512,
+      512
+    ],
+    "additionalDrawCalls": 0
+  },
+  "sha256": {
+    "assets/models/character/soldier/german-soldier/german-soldier-pixel-art/uniform.webp": "bd47b59f7a4981473d1b14160904849f8a69c51453438db08db0cbf156adb77e",
+    "assets/models/character/soldier/german-soldier/german-soldier-pixel-art/uniform-brown-olive-trial.webp": "4bf545ceb5eb17364bd87b9240d351eef9db292589400c32a1ec82768d58209e",
+    "assets/images/sources/nemci/german-soldier-pixel-art/brown-olive-mask.png": "6e2a0ac4ddeb95ff6a7f4b3e8784480b5852277833ae2fe173d3c25fa6301326",
+    "assets/models/character/soldier/german-soldier/model.fbx": "e598a81534fa4b03317dd555277b7f7e9fd343f21fe4adb3ac4934716f9ca948",
+    "assets/images/sources/nemci/german-soldier-pixel-art/brown-olive-preview.webp": "e1f5f6938147808e788fcdb098107239e7771360acf4726ead4058d34259d71a"
+  },
+  "preview": {
+    "file": "brown-olive-preview.webp",
+    "tool": "Blender 4.5.1 CPU Cycles, 12 samples, nearest texture filtering, neutral Standard view. Same model and lighting for before/after; front, side, back and close views. Offline roughness .85 for both previews; game materials unchanged.",
+    "inspection": "Local palette trial only; face unchanged. Browser visual review belongs to owner."
+  },
+  "currentHairStage": "hair-generation.json",
+  "currentFaceStage": "face-stern-generation.json"
+}
