@@ -10,8 +10,8 @@
     512
   ],
   "runtimeTexture": "uniform.webp",
-  "ownerInstruction": "bez oznaka i simbola; neprijatelji moraju imati bar blago zlokobne i krvolocne face; restore the single original Gefreiter V on the left upper sleeve; use the original pixel chevron version",
-  "appearance": "Grey-green field uniform with one pale Gefreiter chevron on the left upper sleeve. Collar, helmet, buckle and breast remain unmarked; owner-approved hostile face preserved. No unit identified.",
+  "ownerInstruction": "bez oznaka i simbola; neprijatelji moraju imati bar blago zlokobne i krvolocne face; restore the single original Gefreiter V on the left upper sleeve; use the original pixel chevron version; copy, crop and paste the locally saved oak-leaf sleeve badge; increase atlas resolution to make the oak leaves recognizable",
+  "appearance": "Grey-green light-infantry outfit: left Gefreiter chevron, right oval three-oak-leaf Jager badge. Owner-selected 118th Jager Division reconstruction; badge is not division-specific. Approved face and original material preserved.",
   "sources": {
     "model": "Owner-provided Mixamo rig; ../README.md. Embedded JPEG extracted unchanged for UV registration.",
     "style": [
@@ -28,6 +28,16 @@
       "unit": "unknown",
       "place": "No battlefield or unit asserted. General June 1943 identification chart and Stockholm museum M36 display, photographed 2015, item donated 1939.",
       "limitations": "These sources do not prove a particular uniform in Yugoslavia. Insignia deliberately omitted by owner."
+    },
+    "jaegerBadge": {
+      "reference": "docs/references/ww2-yu/nemacke-uniforme/images/bandenkampf/oznake/bk0094.jpg",
+      "register": "docs/references/ww2-yu/nemacke-uniforme/sources.json: bandenkampf-bk0094",
+      "credit": "Wehrmacht Awards Forum / cosimo; text Ivan Z., Bandenkampf in Jugoslawien 1941-1945.",
+      "rights": "Source register retains the blog conditions: preserve sources and text author; no political-propaganda or commercial use.",
+      "organization": "German army, Jager/light infantry",
+      "selectedDepiction": "118th Jager Division, owner-selected reconstruction. Three oak leaves are shared Jager insignia, not a unique divisional emblem.",
+      "dateAndPlace": "Badge photograph is undated and unlocated; no specific uniform wearer or local deployment inferred.",
+      "reconstruction": "Existing plain model plus original Gefreiter chevron and copied Jager badge. Other uniform markings remain intentionally absent."
     }
   },
   "generations": [
@@ -104,6 +114,14 @@
     {
       "requestId": "cb058646-ef9f-425a-8111-767edbfb5895",
       "result": "Earlier historical-marking version rejected by safety system; no image returned."
+    },
+    {
+      "purpose": "Pixel-art oval Jager badge with three green oak leaves for the right sleeve, following owner-approved proposal.",
+      "tool": "image_gen.imagegen",
+      "reference": "docs/references/ww2-yu/nemacke-uniforme/images/bandenkampf/oznake/bk0094.jpg",
+      "result": "Rejected by image generation safety system at output stage (moderation_blocked, category other). No image returned; badge not added.",
+      "intendedPlacement": "Right upper sleeve; left Gefreiter chevron and approved face preserved.",
+      "resolution": "Owner explicitly requested direct local copying instead; see preparation.jaegerBadge."
     }
   ],
   "preparation": {
@@ -188,6 +206,43 @@
         160
       ],
       "composite": "Alpha composite generated cutout onto the prior face-refined 512x512 RGB texture; save lossless exact WebP."
+    },
+    "jaegerBadge": {
+      "method": "Direct local copy, crop and paste, explicitly requested by owner; no generated or newly painted badge.",
+      "source": "docs/references/ww2-yu/nemacke-uniforme/images/bandenkampf/oznake/bk0094.jpg",
+      "sourceSha256": "51d6249196246a1805f6b0d13860da500dec8ad03ff269933210f1d06541a9ea",
+      "segmentation": {
+        "roi": [
+          180,
+          28,
+          620,
+          554
+        ],
+        "foreground": "For each row select x where minimum RGB channel < 140, then fill between the first and last selected x. This removes the light photographic background while retaining the whole opaque badge interior.",
+        "crop": [
+          206,
+          34,
+          597,
+          537
+        ]
+      },
+      "resize": [
+        56,
+        76
+      ],
+      "resampling": "LANCZOS",
+      "cutout": "jaeger-badge.webp",
+      "atlasTopLeft": [
+        1208,
+        616
+      ],
+      "composite": "Alpha paste full-resolution local badge cutout onto 4x nearest-upscaled atlas; save RGB lossless exact WebP. Physical badge size and UV location unchanged.",
+      "baseline": "Reproduce 512-square face-refined atlas plus original left chevron via existing preparation steps; omit low-resolution right badge.",
+      "atlasSize": [
+        2048,
+        2048
+      ],
+      "atlasResampling": "NEAREST factor 4, preserving original cloth/face/left-chevron pixel appearance."
     }
   },
   "uv": {
@@ -209,13 +264,13 @@
     "materials": 1,
     "bones": 34,
     "texture": [
-      512,
-      512
+      2048,
+      2048
     ],
-    "estimatedRGBABytes": 1048576,
+    "estimatedRGBABytes": 16777216,
     "usage": "One catalogue actor, not used by games yet.",
-    "decision": "512-square pixel atlas, 732 triangles and a single material; no geometry or draw-call additions.",
-    "runtimeTextureBytes": 114580
+    "decision": "One catalogue actor, one material, 732 triangles unchanged. Atlas increased fourfold per axis to retain identifiable oak leaves; 16 MiB uncompressed RGBA before mipmaps. No extra geometry or draw calls; cloth and face retain original drawn pixel density.",
+    "runtimeTextureBytes": 285172
   },
   "catalog": {
     "registration": "catalog/stories/characters3d.js: nemacki-strelac-lowpoly-3d",
@@ -224,15 +279,17 @@
     "default": "pixel-art"
   },
   "validation": {
-    "offline": "preview.webp: Blender 4.5.1 CPU Cycles, 12 samples, front/side/back, existing T-pose, nearest texture filtering. Visual inspection: plain cloth, no insignia, facial registration and island edges. Not a browser or animation test.",
+    "offline": "Blender 4.5.1 CPU Cycles: refreshed front, side, back and right-sleeve close view. Badge leaf detail inspected after atlas enlargement. Not a browser or animation test.",
     "catalog": "Not run: DOCS.md requires owner authorization for browser.",
     "preserved": "Original FBX, material, geometry, UV, skeleton and animations retained. Texture changes limited to documented face and sleeve masks.",
-    "assetChecks": "512x512 RGB lossless WebP; exact prior texture restored and preparation reproduced. No browser started.",
+    "assetChecks": "2048x2048 RGB lossless WebP equals prepared RGB pixels; face and left-chevron appearance equal 4x nearest-upscaled originals. Browser not run.",
     "offlinePreview": "preview.webp",
     "expression": "New expression inspected on the actual model in Blender from front and three-quarter views: sharper hostile eyes and tense asymmetric mouth, no face-island boundary change. Outside eye/brow and mouth mask, all previous runtime RGB pixels are unchanged. Browser remains unauthorized.",
     "expressionPreview": "face-preview.webp",
-    "chevron": "Only [362,160,371,170] differs from the face-refined atlas; face and other atlas pixels preserved. Full preparation reproduced from retained sources.",
-    "chevronPreview": "chevron-preview.webp: original pixel chevron restored; Blender front/side/back and close sleeve previews refreshed. Browser not run."
+    "chevron": "Left-chevron pixels remain identical to the previous 9x10 pixel version; additional right badge documented in preparation.jaegerBadge.",
+    "chevronPreview": "chevron-preview.webp: original pixel chevron restored; Blender front/side/back and close sleeve previews refreshed. Browser not run.",
+    "jaegerBadge": "Right badge [1208,616,1264,692], 56x76 texels; same physical UV extent as prior 14x19 version. Only badge adds new detail; approved face and original material preserved.",
+    "jaegerPreview": "jaeger-badge-preview.webp: higher-resolution source detail inspected on right sleeve in Blender, same camera as prior preview. Browser not run."
   },
   "sha256": {
     "../model.fbx": "2acc06e9cde380245c8dccae7072b7abd87494e10974608bf00d5627168303ff",
@@ -240,14 +297,16 @@
     "uv-layout.png": "54cf2eed3a5b05a70e5187034c777a3f9570fb8b5146d10acb84757353fc6dc7",
     "generated-source.png": "b54a70080f286b36febba0080a6848b382ed3127b1a884e8017e1dbc34e28a69",
     "cloth-source.png": "d8da631dab92be2b820bcd0e31c0d13a5d3f11cb52b9fe3aba4f4efe7ce3b798",
-    "uniform.webp": "f750610c4ae41cd392bb5600c4254867b6acf3ea6fc1f5ed9cb84a74417c369a",
-    "preview.webp": "a4cdfcb17b82b67abf377052cf3725b70dfd95b1d5c40a9fa0d3261b1e228bfd",
+    "uniform.webp": "8bd4ecaff03202b957696090df5e7fabc6105c13ec541e718d1a9956e4b76fff",
+    "preview.webp": "de60417d9f31b0b657cd4782226d95aea3632e7137c1e72ec614a5344f404f65",
     "face-expression-source.png": "e0eded121f86223d6de23c29957505e8364f11fec4dc0999aad7d56f36c92c8d",
     "face-expression-mask.png": "c322f84797167ea89fb213a616bd9b5024bc3cdd02e1a6fe08a04642f46c9629",
     "face-preview.webp": "0b046a9e5422c760d3dc89b7e9163be127f46a94430692ec67fb36d3753edde5",
     "chevron-source.png": "71e7019bcf30f2c2064646fcc8a67130a01bad7d9126b9ab4d83c38331bd26d2",
     "chevron.webp": "9b9701f390ad47c2a064a811effb69f10539d9924b7da0aa023d11ba638f6469",
-    "chevron-preview.webp": "634fd68ef8d2a620dfe4ddfb7dbcc86f0b2674d9d5f22d1f314f456063ab371e"
+    "chevron-preview.webp": "634fd68ef8d2a620dfe4ddfb7dbcc86f0b2674d9d5f22d1f314f456063ab371e",
+    "jaeger-badge.webp": "afd112f53648e63f71dcbc922c0d277a8e08132ad90d29be06900da04ae95635",
+    "jaeger-badge-preview.webp": "5b3c44674de3518783d2ef1060bdbb88a5fff1d00f4af54e65216c29e67601bc"
   },
   "ownerApproval": {
     "scope": "Facial expression: approved as a reference for enemy faces; does not constitute browser or animation verification.",

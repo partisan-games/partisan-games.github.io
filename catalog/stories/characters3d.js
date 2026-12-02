@@ -740,8 +740,9 @@ const ww2Stories = [
     lookLabel: 'Varijacije',
     looks: [
       { id: 'pixel-art', name: 'Pixel art',
-        uniform: { ...germanField, name: 'Sivozelena uniforma · Gefreiter', candidates: undefined,
-          note: 'Jednobojna bluza i pantalone, tamna kragna i šlem; jedan svetli ševron na levoj nadlaktici označava čin Gefreiter. Jedinica nije određena.' },
+        uniform: { ...germanField, name: 'Lovačka uniforma · Gefreiter', branch: 'Lovačka pešadija',
+          candidates: '118. lovačka divizija (izabrana rekonstrukcija)',
+          note: 'Leva nadlaktica: ševron Gefreitera. Desna: ovalna oznaka tri hrastova lista, zajednička lovačkim jedinicama. Izabrani prikaz 118. divizije je rekonstrukcija; oznaka sama ne određuje diviziju.' },
         value: { 'mat_0-1507eda0.jpg': 'german-lowpoly/pixel-art/uniform.webp' },
       },
       { id: 'original', name: 'Osnovna' },

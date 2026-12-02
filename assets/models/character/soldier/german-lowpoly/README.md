@@ -8,10 +8,12 @@ U katalogu: Vojnici › Nemci › Strelac; u igri još nije.
 
 ## Pixel art · Gefreiter
 
-[Tekstura](pixel-art/uniform.webp), 512 × 512, lossless WebP: sivozelena odeća sa jednim svetlim ševronom Gefreitera na levoj nadlaktici, na mestu izvornog ševrona. Kragna, grudi, šlem i kopča ostaju bez oznaka; jedinica nije određena. Podrazumevani izgled u katalogu je [Pixel art](http://127.0.0.1:8080/pages/catalog.html#3d/vojnici/nemci/strelac/pixel-art); izvorni izgled ostaje dostupan. Registracija koristi postojeću zamenu mapa u katalogu.
+[Tekstura](pixel-art/uniform.webp), 2048 × 2048, lossless WebP: sivozelena odeća sa ševronom Gefreitera na levoj nadlaktici i ovalnom lovačkom oznakom na desnoj. Kragna, grudi, šlem i kopča ostaju bez oznaka. Izabrani prikaz 118. lovačke divizije je rekonstrukcija; hrastova oznaka zajednička je lovačkim jedinicama. Podrazumevani izgled u katalogu je [Pixel art](http://127.0.0.1:8080/pages/catalog.html#3d/vojnici/nemci/strelac/pixel-art); izvorni izgled ostaje dostupan. Registracija koristi postojeću zamenu mapa u katalogu.
 
 [Poreklo, promptovi, priprema i hashovi](pixel-art/generation.json) čuvaju izvorni ugrađeni atlas i generisane izvornike. [Pregled sa tri strane](pixel-art/preview.webp) napravljen je u Blenderu; nije provera kataloga niti animacija. Geometrija, UV, kostur i pokreti su sačuvani. Model sa 732 trougla i jednim materijalom ne traži dodatno smanjenje geometrije za pojedinačni prikaz u katalogu.
 
 [Izraz lica izbliza](pixel-art/face-preview.webp): hladniji i suroviji pogled, spuštene obrve i blagi prezir u ustima. Dorada je ograničena na [masku očiju, obrva i usta](pixel-art/face-expression-mask.png); svi pikseli ostatka teksture ostaju isti.
 
-[Pregled ševrona](pixel-art/chevron-preview.webp) na levom rukavu napravljen je u Blenderu. [Isečena oznaka](pixel-art/chevron.webp) ima 9 × 10 piksela i stoji na atlasu na (362, 160); dodat je samo taj deo, uz sačuvano odobreno lice. Vrh ševrona ide niz ruku ka laktu, pa je u T-pozi na pregledu okrenut udesno.
+[Pregled ševrona](pixel-art/chevron-preview.webp) na levom rukavu napravljen je u Blenderu. [Isečena oznaka](pixel-art/chevron.webp) ima 9 × 10 izvornih piksela; na većem atlasu je uvećana tačno 4× na (1448, 640), bez zaglađivanja. Vrh ševrona ide niz ruku ka laktu, pa je u T-pozi na pregledu okrenut udesno.
+
+[Lovačka oznaka izbliza](pixel-art/jaeger-badge-preview.webp): tri hrastova lista sa žirom, na desnom rukavu. [Isečak](pixel-art/jaeger-badge.webp), 56 × 76 piksela na atlasu na (1208, 616), direktno je kopiran iz [lokalne fotografije oznake](../../../../../docs/references/ww2-yu/nemacke-uniforme/images/bandenkampf/oznake/bk0094.jpg), isečen i nalepljen po zahtevu vlasnika; nije novo precrtavanje. Položaj i veličina na rukavu su isti, a veći atlas čuva detalje listova. Odeća, lice i levi ševron uvećani su bez promene svojih crtanih piksela. Poreklo, prava izvora i ponovljiva obrada zabeleženi su u metapodacima.

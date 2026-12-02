@@ -65,4 +65,4 @@ Ranac [SS vojnika](../core3d/actor/derived/ww2/GermanMachineGunner.js) iz katalo
 
 Nacrtana [Pixel art tekstura](../assets/models/character/soldier/german-lowpoly/pixel-art/uniform.webp) povezana je kroz postojeće mogućnosti [kataloške registracije](../catalog/stories/characters3d.js) u [Strelac · Pixel art](http://127.0.0.1:8080/pages/catalog.html#3d/vojnici/nemci/strelac/pixel-art). Izvorni izgled ostaje dostupan; [metapodaci](../assets/models/character/soldier/german-lowpoly/pixel-art/generation.json) i [Blender pregled](../assets/models/character/soldier/german-lowpoly/pixel-art/preview.webp) stoje uz art. Browser nije pokrenut: potrebna je dozvola vlasnika prema [DOCS-u](DOCS.md).
 
-- [ ] Posle dozvole pregledati isti art u katalogu spreda, sa strane i otpozadi, izbliza i u normalnoj veličini; proveriti šavove u mirovanju i pokretu, jedan ševron samo na levoj nadlaktici i povratak na izvorni izgled.
+- [ ] Posle dozvole pregledati isti art u katalogu spreda, sa strane i otpozadi, izbliza i u normalnoj veličini; proveriti šavove u mirovanju i pokretu, ševron samo na levoj nadlaktici, ovalnu lovačku oznaku samo na desnoj i povratak na izvorni izgled.
