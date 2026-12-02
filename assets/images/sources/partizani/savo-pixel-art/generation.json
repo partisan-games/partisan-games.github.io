@@ -76,11 +76,10 @@
         "uniform-folds-mask.png",
         "trousers-folds-mask.png"
       ],
-      "maskRule": "Rasterize UV triangles per material. All navy.blue triangles; army.green only centroids 1.05 < world Z < 2.03. Dilate permitted mask 3 pixels, subtract protected army.green triangles dilated 2 pixels. Preserve [124,124,132,132] for collapsed back-panel UV. Composite against original maps outside masks.",
+      "maskRule": "Rasterize UV triangles per material. All navy.blue triangles; army.green only centroids 1.05 < world Z < 2.03. Dilate permitted mask 3 pixels, subtract protected army.green triangles dilated 2 pixels. The first clothing pass preserved [124,124,132,132] for the then-collapsed back UV. Current back-panel completion has its own polygon mask and recipe in backPanel; the original first-pass maps and masks stay as its reproducible baseline.",
       "format": "RGB lossless WebP, exact=True, method=6."
     },
     "preserved": "Original FBX, UVs, skeleton, face/hair maps, red star, original maps and brown look unchanged.",
-    "limitation": "Existing savoBlouse.js closes the back using triangles whose UV vertices all map to (0.5,0.5). That central panel cannot carry spatially varying folds without a UV/code change; its existing color is deliberately preserved.",
     "preview": {
       "tool": "Blender 4.5.1 CPU Cycles, nearest filtering; 12 samples, 640x800.",
       "geometry": "Existing shapeSavoBlouse applied to a transient FBXLoader clone; existing OBJExporter exports material groups for offline viewing. No model files or game logic changed.",
@@ -115,6 +114,88 @@
       "assets/models/character/soldier/partisan-lowpoly/savo-pixel-art/hair-and-leather.webp": "f8131300ee2cb576bb34570ca225ed692982c5ca567888888ec88c90d81e5509",
       "assets/images/sources/partizani/savo-pixel-art/clothing-folds-preview.webp": "c95d8cd3a6eb239b18234f152d98b141cd0fac3abb69d51c584f23da99413d82",
       "assets/images/sources/partizani/savo-pixel-art/clothing-folds-comparison.webp": "85536f1614583bdc0f241b7c3fb6d4f868d3be09c857a3fe4f592840667d7b7c"
+    }
+  },
+  "backPanel": {
+    "tool": "image_gen.imagegen (built-in), initial edit and one fold-strength refinement",
+    "prompts": [
+      "Use case: precise-object-edit.\nAsset type: cropped UV albedo atlas for an existing realistic pixel-art 3D game character.\nImage 1 is the EDIT TARGET: two registered crops side by side, each representing a 64x56 native-pixel crop enlarged 4x with nearest neighbor. LEFT olive wool uniform; RIGHT warm muted brown wool uniform.\nImage 2 is a TECHNICAL placement guide only: gold polygon outlines mark the formerly missing back cloth. Do not copy the gold lines.\nDraw the continuation of plain uniform back fabric ONLY inside each marked polygon. Add a few restrained short stepped folds falling from nape/shoulders, a subtle low collar edge near the upper apex, and mild cloth shadows. This is a small closed upper-back panel, NOT a hood. Match the existing surrounding cloth at every boundary: smooth unobtrusive join, predominantly unchanged single base color. Left base olive around RGB(83,88,52), right muted brown around RGB(102,85,65). Keep tonal contrast modest, 2-3 close shadow/highlight tones, no black creases. Match shapes and folds between palettes.\nStyle: clearly drawn pixel clusters at native 64x56 density per crop, enlarged square pixels, substantial matte wool, no photographic noise or smooth gradients. Sparse structural folds, no mottling or broad patches.\nPreserve exact canvas aspect, two equal side-by-side panel positions, scale and all existing surrounding pixels. Do not move collar or silhouette. No text, borders, guide lines, symbols, badges, pockets, epaulettes, hands, face, equipment or new garment parts.\nOutput only the edited two-panel texture crop, full bleed.",
+      "Use case: precise-object-edit.\nImage 1 is the EDIT TARGET, a two-panel cropped UV texture, olive on the LEFT and brown on the RIGHT. Image 2 is technical boundary guide only.\nKeep exactly the same two-panel canvas, registered positions, muted base colors, collar/edge outlines and all exterior pixels. Make only one improvement: the middle of the cloth back panel is still too flat. Add TWO OR THREE slim subtle VERTICAL DRAPING FOLDS WITHIN THE CENTRAL INTERIOR of each outlined polygon, not just its sides. Run these from just below the upper nape/collar down into the central/lower cloth, tapering and breaking naturally. Include one near the center and another slightly off center, not perfectly mirrored. They must be readable in the native 64x56 resolution of each crop, with narrow shadows and one adjacent subtle highlight pixel, a 2-3 pixel wide stepped cluster in that native scale. Use only colors close to the base wool: shadows at most 12-15% darker, small highlights at most 8% lighter.\nPreserve the cloth base over most of the area. No large patches, stripes, camouflage, deep black lines, new seams, new garment parts, symbols, noise or smooth gradients. Matte realistic pixel art. Match fold positions across the olive and brown versions. No gold guide lines. Output only the edited texture crop."
+    ],
+    "source": "back-panel-source.png",
+    "inputs": {
+      "editTarget": "back-panel-input.png",
+      "technicalGuide": "back-panel-guide.png",
+      "refinement": "Second prompt edits the first generated two-panel crop; only the selected final generated source is retained."
+    },
+    "bases": [
+      "uniform-folds.webp",
+      "uniform-brown.webp"
+    ],
+    "outputs": [
+      "uniform-folds-back.webp",
+      "uniform-brown-back.webp"
+    ],
+    "registration": "catalog/stories/characters3d.js: army.green map for savoPixelLook and brownSavoPixel only.",
+    "uv": {
+      "boundary": "back-panel-uv.json",
+      "coordinates": "Original blouseSeam UVs and backCenterUv from the existing, Claude-corrected core3d/actor/derived/ww2/savoBlouse.js; no geometry or UV edits in this art pass.",
+      "atlasCoordinates": "x = u * 256, y = (1-v) * 256. Approximate bounds x=18..62, y=7..41. Center UV=(.155,.89)."
+    },
+    "preparation": {
+      "inputCrop": "Crop each baseline map at Pillow box (8,0,72,56), resize to (256,224) with NEAREST, join olive left / brown right. Guide overlays the boundary polygon at the same registration.",
+      "generatedCrop": "Convert generated image to RGB; split at floor(width/2). Left box=(0,0,floor(width/2),height), right=(floor(width/2),0,width,height). Resize each to (64,56) with Pillow NEAREST, then quantize to 16 colors, MEDIANCUT, dither NONE, convert RGB.",
+      "mask": "Create L 256x256 zeros, Pillow ImageDraw.polygon on boundary vertices (u*256,(1-v)*256), fill 255. For each interior pixel center p=(row,column), d=min Euclidean distance to every exterior pixel center; d=0 outside. Float64 alpha=clip((d-1)/3,0,1). Save round(alpha*255) as back-panel-mask.png; calculate compositing alpha from distances, not from the rounded mask.",
+      "composite": "Place processed crop at atlas [rows 0:56, columns 8:72] on a copy of each baseline. uint8(round(baseline*(1-alpha)+processed*alpha)), using NumPy round. Only polygon interior can change; 1-pixel boundary is preserved, 3-pixel inward transition prevents a new texture edge.",
+      "format": "RGB 256x256 lossless WebP, exact=True, method=6.",
+      "versions": {
+        "Pillow": "12.2.0",
+        "NumPy": "2.3.3"
+      }
+    },
+    "validation": {
+      "changedPixels": {
+        "uniform-folds-back.webp": 946,
+        "uniform-brown-back.webp": 942
+      },
+      "outsideMask": "Byte-identical decoded RGB outside the exact polygon; all other atlases untouched. Lossless decoded output equals composited RGB.",
+      "model": "Original FBX, existing shaping function, UVs, skeleton, materials and animations unchanged by this pass.",
+      "catalogData": "python -B scripts/build-art-catalog.py --check passed (2181 images, 159 models).",
+      "browser": "Not run; owner permission required by docs/DOCS.md."
+    },
+    "cost": {
+      "atlasSize": [
+        256,
+        256
+      ],
+      "runtimeMapCountChange": 0,
+      "additionalDrawCalls": 0,
+      "geometryChange": 0,
+      "shapedTriangles": 5936,
+      "materialGroups": 10,
+      "decision": "Two map references replaced at unchanged resolution; extra baseline maps are kept for reproducible masked preparation, not loaded by the edited looks. No new geometry, materials or texture-memory cost per instance."
+    },
+    "sha256": {
+      "assets/images/sources/partizani/savo-pixel-art/back-panel-source.png": "cb763b7810bb1bd1c7dae1705427cafa8325d541ab7e652299e9447b7a06666b",
+      "assets/images/sources/partizani/savo-pixel-art/back-panel-input.png": "515dcc29d6f7c713cc598107246a36523a32ac9c790b43d36d3b9da999121a4c",
+      "assets/images/sources/partizani/savo-pixel-art/back-panel-guide.png": "914ac67067ecbcb9be6d2203e66aba6f0408c4d1517afe15d3c223dd7f0ad0e2",
+      "assets/images/sources/partizani/savo-pixel-art/back-panel-mask.png": "f6bca8db37104452fee03ce24347cdba5567d2299f323d46e470eadd5436a213",
+      "assets/images/sources/partizani/savo-pixel-art/back-panel-uv.json": "5401bf3ec88c283fe0edfacf23b9bde90a6af6a00305b650e773789ec93b4bb3",
+      "assets/models/character/soldier/partisan-lowpoly/savo-pixel-art/uniform-folds.webp": "08a1b3c79df5fafdc740558f17f99778d33662bdb62004d9a3278c6be61d1767",
+      "assets/models/character/soldier/partisan-lowpoly/savo-pixel-art/uniform-brown.webp": "cfea8bb2b86425fc6dfd1c056e8f15726057b51536f5423774c7c4ee83bd1e49",
+      "assets/models/character/soldier/partisan-lowpoly/savo-pixel-art/uniform-folds-back.webp": "ac047237b5428ada48c72de4e813ab113ed5a4ae141153003b6f0684ddecf988",
+      "assets/models/character/soldier/partisan-lowpoly/savo-pixel-art/uniform-brown-back.webp": "397714914eaadec73a328a98e508be1c8e48de4581f199750527e5e956d31bad",
+      "assets/models/character/soldier/partisan-lowpoly/model.fbx": "d4191c7ea3b555e44efb3e903a8aa9e412ad0e689170ce158ebdecf3d78e6f5b",
+      "core3d/actor/derived/ww2/savoBlouse.js": "205fa8a5e1d1186e70611d4c7afd98eccc47f06d6dfc54d4edb51bc44e02a673",
+      "assets/images/sources/partizani/savo-pixel-art/back-panel-preview.webp": "b525d8836bc64b8cfe75c12cc84506fd35e6e217750b09d173c49d25059d5c51"
+    },
+    "preview": {
+      "tool": "Blender 4.5.1 LTS, CPU Cycles, 12 samples, 640x800 per view, Standard transform, nearest image filtering; contact sheet is 1280x848.",
+      "geometry": "Existing FBXLoader + shapeSavoBlouse on an offline clone, existing OBJExporter per material group; Blender OBJ import NEGATIVE_Z forward, Y up, scale .01. Original FBX material colors retained. No game/model files changed.",
+      "lighting": "World (.3,.3,.3), strength .8; two area lights, energy 500/400, size=2*height, offsets (1,-1,1.5)*height and (-1,1,1.4)*height from bounds center. Preview materials roughness .85 only for neutral offline visibility; game materials untouched.",
+      "camera": "Bounds height h, center c. Orthographic full views scale 1.17*h: front c+(.25,-5,.12), side c+(5,.15,.12), back c+(-.25,5,.12). Close target=(c.x,c.y,minZ+.77*h), camera=target+(-.12,5,.10), scale=.47*h. Aim -Z, up Y.",
+      "file": "back-panel-preview.webp",
+      "inspection": "Both palettes checked from front, side, back and close back on existing shaped geometry; localized folds visible within former hood opening, edge blending preserved. Browser/animation inspection not run."
     }
   }
 }

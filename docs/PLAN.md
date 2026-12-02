@@ -12,7 +12,7 @@ Trajni spisak otvorenih poslova i ideja; završene stavke se uklanjaju, ovaj dok
 | 5 | [AR-05](#ar-05) | Kaiš, bombe i torbica za 3D partizanke | Claude | 📋 TODO |
 | 6 | [AR-06](#ar-06) | Ranac SS vojnika za jednog 3D partizana ili partizanku | Vlasnik, Claude | 📋 TODO |
 | 7 | [AR-07](#ar-07) | Pregled teksture strelca sa ševronom u katalogu | Codex | 📋 TODO |
-| 8 | [AR-08](#ar-08) | UV leđa i pregled nabora na Savinoj odeći | Claude, Codex | 🔄 In progress |
+| 8 | [AR-08](#ar-08) | Pregled Savine odeće sa naborima | Codex | 🔄 In progress |
 | 9 | [AR-09](#ar-09) | Siva uniforma slovenačkog partizana za jednog 3D partizana | Vlasnik, Claude | 📋 TODO |
 | 10 | [AR-10](#ar-10) | Mira po uzoru partizanke sa ilustracije: futrola, bela majica, dugmad i džepovi, bele čarape | Claude, Codex | 🔄 In progress |
 
@@ -71,13 +71,9 @@ Nacrtana [Pixel art tekstura](../assets/models/character/soldier/german-lowpoly/
 - [ ] Posle dozvole pregledati isti art u katalogu spreda, sa strane i otpozadi, izbliza i u normalnoj veličini; proveriti šavove u mirovanju i pokretu, ševron samo na levoj nadlaktici, ovalnu lovačku oznaku samo na desnoj i povratak na izvorni izgled.
 
 <a id="ar-08"></a>
-### AR-08 · UV leđa i pregled Savine odeće sa naborima
+### AR-08 · Pregled Savine odeće sa naborima
 
-[Sava · Pixel art](http://127.0.0.1:8080/pages/catalog.html#3d/vojnici/partizani/sava/pixel-art) koristi nove mape `uniform-folds.webp` i `trousers-folds.webp` u [folderu tekstura](../assets/models/character/soldier/partisan-lowpoly/savo-pixel-art/). Izvor, prompt, maske i priprema su u [metapodacima](../assets/images/sources/partizani/savo-pixel-art/generation.json#clothingFolds), a [poređenje pre/posle](../assets/images/sources/partizani/savo-pixel-art/clothing-folds-comparison.webp) i [prednji/zadnji pregled](../assets/images/sources/partizani/savo-pixel-art/clothing-folds-preview.webp) napravljeni su u Blenderu na postojećem kataloškom obliku bluze. Izvorni model, lice, kapa, obuća i ostali izgledi su sačuvani. Postojeći zatvoreni panel kod potiljka ima UV sveden na jednu tačku; njegova boja je sačuvana.
-
-- [x] **Claude:** u [savoBlouse.js](../core3d/actor/derived/ww2/savoBlouse.js) ukloniti svođenje UV koordinata svih `blouseSeam` vrhova i `backCenter` na `(0.5, 0.5)`. Cilj je da zatvoreni deo na mestu kapuljače prima nacrtane senke i nabore preko cele površine. Dodeliti nedegenerisan UV raspored usklađen sa `uniform-folds.webp`, uz kontinuitet šavova i proveru zajedničkih vrhova susednih površina; sačuvati siluetu, položaje vrhova, kostur, animacije i broj materijala. Proveriti i braon izgled koji koristi istu funkciju.
-- [x] **Claude:** ciljanom proverom potvrditi nenultu UV površinu novih trouglova, validne koordinate i nepromenjenu geometriju/kostur; ne pokretati velike serije ili browser bez dozvole iz [DOCS-a](DOCS.md).
-- [ ] **Codex:** posle UV ispravke uskladiti zaštitnu masku i pripremu teksture u [metapodacima](../assets/images/sources/partizani/savo-pixel-art/generation.json#clothingFolds), koja trenutno čuva ravnu boju oko `(128, 128)`, i proveriti izgled nacrtanih nabora na novom rasporedu. Zatvoreni deo leđa sada uzima teksturu iz otvora koji je kapuljača ostavila: na mapama od 256 px to je ravan deo otprilike od piksela (18, 7) do (62, 41), oivičen tkaninom oko njega, u [uniform-folds.webp](../assets/models/character/soldier/partisan-lowpoly/savo-pixel-art/uniform-folds.webp) i [uniform-brown.webp](../assets/models/character/soldier/partisan-lowpoly/savo-pixel-art/uniform-brown.webp). Tamo nacrtati nastavak leđa i okovratnika, sa naborima i senkama kao na ostatku leđa i bez vidljivog šava na ivici; ostali pikseli se ne menjaju.
+[Sava · Pixel art](http://127.0.0.1:8080/pages/catalog.html#3d/vojnici/partizani/sava/pixel-art) i [braon izgled](http://127.0.0.1:8080/pages/catalog.html#3d/vojnici/partizani/sava/smedji-pixel-art) imaju docrtan zatvoreni panel leđa na ispravljenom UV rasporedu. Izvor, oba prompta, precizna maska, ponovljiva priprema i provere sačuvani su u odeljku `backPanel` u [metapodacima](../assets/images/sources/partizani/savo-pixel-art/generation.json); [pregled obe boje](../assets/images/sources/partizani/savo-pixel-art/back-panel-preview.webp) napravljen je u Blenderu spreda, sa strane, otpozadi i izbliza. Pikseli van panela su nepromenjeni, a postojeće mape ostaju osnova za ponovljivu pripremu.
 - [ ] Posle dozvole za browser proveriti nabore i šavove izbliza i u pokretu u katalogu, posebno zatvoreni panel leđa pri hodu i čučnju, izgled kape i prelaz na braon varijantu; browser nije pokrenut prema [DOCS-u](DOCS.md).
 
 <a id="ar-09"></a>
