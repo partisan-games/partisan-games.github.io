@@ -581,6 +581,17 @@ function womanStory(id, name, block, offered = [guns.rifle, guns.berthier, guns.
   }
 }
 
+const miraArt = { ...partisanWomen.mira, looks: Object.fromEntries(
+  Object.entries(partisanWomen.mira.looks).map(([id, look]) => [id, { ...look, outfit: {
+    ...look.outfit,
+    'Model001_Material009__Alyssa_Ashcroft_2.png': `woman-suit/${id}-4-art.webp`,
+    'Model001_Material010__Alyssa_Ashcroft_2.png': `woman-suit/${id}-4-art.webp`,
+    'Model001_Material007__Alyssa_Ashcroft.png': 'woman-suit/mira-head.webp',
+    'Model001_Material016__Alyssa_Ashcroft.png': 'woman-suit/mira-head.webp',
+    'Model001_Material003__Alyssa_Ashcroft.png': 'woman-suit/mira-head.webp',
+  } }]),
+) }
+
 const women = [
   womanStory('partizanka-milka-3d', 'Milka', partisanWomen.milka),
   womanStory('partizanka-danica-3d', 'Danica', partisanWomen.danica),
@@ -589,7 +600,7 @@ const women = [
   // without the Berthier (owner, 2026-12-02)
   womanStory('partizanka-zora-3d', 'Zora', partisanWomen.zora, [guns.rifle, guns.mp40]),
   // without the Berthier (owner, 2026-12-02)
-  womanStory('partizanka-mira-3d', 'Mira', partisanWomen.mira, [guns.rifle, guns.mp40]),
+  womanStory('partizanka-mira-3d', 'Mira', miraArt, [guns.rifle, guns.mp40]),
 ]
 
 const [resistanceFighter, ...resistanceIdentities] = infantryStory(

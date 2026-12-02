@@ -1,0 +1,239 @@
+{
+  "task": "AR-10",
+  "tool": "image_gen.imagegen",
+  "model": "assets/models/character/soldier/woman-suit/model.fbx",
+  "reference": {
+    "path": "docs/references/ww2-yu/partizanske-uniforme/uniforme5.jpg",
+    "figure": "Right-hand woman, caption 3: Yugoslav Partisan",
+    "use": "Owner-provided visual reference for pocket construction and facial appearance; source/licence not identified, see reference folder README. New art drawn with imagegen, not a photograph pasted on the model.",
+    "identity": "Mira is a game character; no identification of a historical person or unit is asserted."
+  },
+  "generations": [
+    {
+      "output": "jacket-source.png",
+      "prompt": "Use case: precise-object-edit. Image 1 is an existing 1024x640 UV albedo crop of an olive double-breasted jacket. Image 2 is CLOTHING REFERENCE ONLY: the woman on the right in the illustration. Redraw ONLY the four existing jacket pockets, their flap buttons, and the six central double-breasted buttons as convincing restrained realistic PIXEL ART, aligned exactly to the existing texture. Preserve the base olive palette, folds, material lighting, lapel opening, center seam, back panel at right, silhouette, canvas aspect and ALL UV registration.\nThe existing black rectangular pocket outlines are placeholders. Replace them with sewn cloth patch pockets of the same olive wool: thin material-colored seams, slightly rounded lower corners, soft shallow folds, clearly shaped flaps with a gently pointed/scalloped lower edge and one small dark round button at each flap center. Follow the illustrated right woman's visible lower pocket design. Keep pocket positions and approximate sizes EXACTLY: upper left (82,143)-(169,210), upper right (384,143)-(471,210), lower left (44,481)-(149,615), lower right (372,481)-(477,615), measured in the original 1024x640 pixels. Redraw within those regions and a small margin only. The two upper pockets stay smaller than the two lower pockets.\nKeep the SIX central buttons at their existing positions, three rows in two columns, around (180,246),(335,246),(184,351),(339,351),(184,461),(337,461). Make them subtle but readable dark olive round buttons, a modest rim and sewing center, not bright studs. No extra button rows or relocated features.\nKeep changes local, with original adjacent olive cloth matching at the edges. No thick black rectangles, camouflage, cape, belt, holster, straps, white shirt, symbols or new objects copied from reference. No text, border, UV wireframe or rendered figure. Output just the same flat jacket texture crop. Pixel art should have deliberately shaped small clusters and stepped edges, not photographic fibers or a smooth digital painting.",
+      "editTarget": "braon-pantalone-4.jpg crop [0,0,1024,640]",
+      "referenceCrop": "uniforme5.jpg: floor([0.50*width,0.17*height,0.97*width,0.97*height])",
+      "sourceSize": [
+        1586,
+        992
+      ]
+    },
+    {
+      "output": "head-source.png",
+      "prompt": "Use case: identity-preserve and style-transfer. Image 1 is the EDIT TARGET: an unwrapped 1024x1024 face/hair/skin UV texture atlas. Image 2 is IDENTITY REFERENCE: ONLY the adult Yugoslav partisan woman on the RIGHT of the historical illustration. Image 3 is PIXEL-ART STYLE ONLY (a different man; never copy his identity or moustache).\nRedraw the main woman's facial skin, features and hair in realistic restrained pixel art, borrowing the right illustrated woman's serious adult face: light olive/warm weathered skin, firm dark eyebrows, pronounced natural cheekbones, straight nose, slightly full natural closed lips, dark brown short hair. The face is calm, alert, self-possessed and mature, not smiling or glamorous. No cosmetics, lipstick, anime proportions or caricature.\nCRITICAL: this stays an UNWRAPPED UV ATLAS, not a portrait. Preserve all feature centers, proportions and the original wide UV distortion so it wraps correctly on the existing model: eyebrow/eye centers at approximately (390,210) and (615,210), nose center (500,320), mouth center (505,393), original 1024 coordinates. Preserve ears, forehead and jaw boundary placement. Keep the eyelid openings' original grey interior shape and positions because eyeball meshes are separate. Repaint around them, never add eyes outside the existing openings.\nRepaint blonde hair to dark brown in the top hair band and both large bottom hair panels, preserving their exact footprints and thin stepped strand groups; no new haircut silhouette or geometry. Main face area roughly x65..850,y0..445. Hair panels at x0..574,y641..1024 and x703..1024,y641..1024. Keep hands at bottom center and every accessory area UNCHANGED.\nPreserve the existing white linen shirt islands across the neck/chest (roughly y447..640), top-left black shoe accessory, right-side ID/card and mouth/teeth accessory regions, eye icon, watch strip, hands, all UV boundaries, canvas size and island placement. No new symbols, clothing, cap, star, necklace, labels or objects. Use the historical reference for the face only; do not draw her cap or equipment onto this map.\nMatch the restrained pixel clusters and limited warm palette of the style reference; readable groups at an effective 256-square atlas detail density, not noisy photoreal pores or smooth gradients. Preserve neutral diffuse lighting so the 3D scene supplies highlights. Output only the flat square UV atlas in exactly the same registration as image 1.",
+      "editTarget": "braon-pantalone-2.jpg",
+      "style": "assets/models/character/soldier/partisan/sutjeska-pixel-art/face.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ]
+    }
+  ],
+  "outputs": {
+    "directory": "assets/models/character/soldier/woman-suit",
+    "files": [
+      "braon-pantalone-4-art.webp",
+      "teget-pantalone-4-art.webp",
+      "mira-head.webp"
+    ],
+    "format": "RGB lossless WebP, exact=True, method=6",
+    "size": [
+      1024,
+      1024
+    ],
+    "bytes": {
+      "mira-head.webp": 814520,
+      "braon-pantalone-4-art.webp": 522706,
+      "teget-pantalone-4-art.webp": 527430
+    }
+  },
+  "preparation": {
+    "jacket": {
+      "sourceResize": [
+        1024,
+        640
+      ],
+      "sampling": "NEAREST",
+      "base": "Matching existing braon/teget-pantalone-4.jpg, decoded RGB; originals kept.",
+      "mask": "jacket-mask.png",
+      "pocketBoxes": [
+        [
+          82,
+          143,
+          169,
+          210
+        ],
+        [
+          384,
+          143,
+          471,
+          210
+        ],
+        [
+          44,
+          481,
+          149,
+          615
+        ],
+        [
+          372,
+          481,
+          477,
+          615
+        ]
+      ],
+      "pocketMargin": 10,
+      "buttonCenters": [
+        [
+          180,
+          246
+        ],
+        [
+          335,
+          246
+        ],
+        [
+          184,
+          351
+        ],
+        [
+          339,
+          351
+        ],
+        [
+          184,
+          461
+        ],
+        [
+          337,
+          461
+        ]
+      ],
+      "buttonHalfSize": 19,
+      "maskFeather": "GaussianBlur(2)",
+      "composite": "Paste generated crop at (0,0) on original atlas, then composite only through mask. Original trousers, wool stockings, white shirt and all areas outside mask unchanged."
+    },
+    "head": {
+      "base": "head-base.webp: original embedded material 5 PNG exported by existing prepare-partisan-women.py dump, resized from 512 to 1024 using LANCZOS.",
+      "reason": "The prepared -2.jpg images have white chest inserts and are bound to shoe/chest materials; mapping them directly on the face would paint white onto the neck. Use the native embedded skin atlas as the base.",
+      "sourceResize": [
+        1024,
+        1024
+      ],
+      "sampling": "NEAREST",
+      "skinCorrection": {
+        "mask": "skin-tone-mask.png",
+        "rule": "From raw generated RGB A and original base B: A.r>120, A.r>A.g+25, A.g>A.b+15, B.r>B.g+8, B.r<B.g+40, B.g<B.b+35, B.b>60; restrict x68..850, y0..442.",
+        "feather": "GaussianBlur(2)",
+        "blend": "Blend raw generated RGB A with clip(A + [-35,22,51]) using the GaussianBlur(2) skin-tone-mask, round to uint8; preserves the drawn face and avoids warm/orange skin against the original neck.",
+        "purpose": "Match generated skin palette to original neck/hand complexion; keep the newly generated facial drawing.",
+        "channelOffsets": [
+          -35,
+          22,
+          51
+        ]
+      },
+      "palette": {
+        "colors": 128,
+        "method": "MEDIANCUT",
+        "dither": "NONE"
+      },
+      "mask": "head-mask.png",
+      "maskRectanglesInclusive": [
+        [
+          68,
+          0,
+          850,
+          435
+        ],
+        [
+          0,
+          642,
+          573,
+          1023
+        ],
+        [
+          704,
+          642,
+          1023,
+          1023
+        ]
+      ],
+      "maskFeather": "GaussianBlur(3)",
+      "hardProtectedRectanglesInclusive": [
+        [
+          0,
+          443,
+          1023,
+          640
+        ],
+        [
+          574,
+          640,
+          703,
+          1023
+        ]
+      ],
+      "composite": "Composite corrected generated head against native head-base via mask; preserve native neck, hands and accessory regions."
+    }
+  },
+  "registration": {
+    "file": "catalog/stories/characters3d.js",
+    "story": "partizanka-mira-3d",
+    "method": "Existing womanStory and outfitTexture replacement; catalogue-only miraArt data copy of existing Mira block. All model, weapon, animation and prop descriptions unchanged.",
+    "jacketMaterials": [
+      4,
+      11
+    ],
+    "headMaterials": [
+      5,
+      8,
+      10
+    ],
+    "sharedHead": "Both clothes variants point to the same mira-head.webp. Existing shoe and white chest bindings stay on their original -2.jpg images."
+  },
+  "checks": {
+    "offline": "Blender 4.5.1 CPU Cycles, 12 samples, direct original FBX body, nearest map filtering; no cap/weapon/holster attached to the offline body preview.",
+    "preservation": "Original FBX and four JPG files untouched. No script, game logic, geometry, UV, skeleton or animation changes.",
+    "runtime": "Browser/catalogue animation check not run; requires owner authorization under DOCS.md.",
+    "scriptHandoff": "Claude to remove procedural pockets and preserve authored face in prepare-partisan-women.py. New catalog maps use separate WebP names so JPG regeneration does not overwrite the completed art.",
+    "assetValidation": "Exact preparation reproduced for both jackets and shared head; decoded lossless pixels match, all pixels outside masks unchanged; native neck/hands and jacket lower atlas protected.",
+    "previewFiles": [
+      "body-preview.webp",
+      "looks-preview.webp",
+      "head-preview.webp"
+    ],
+    "inspection": "Jacket pockets/flaps and six buttons checked from front and both sides; original back unchanged; shared head and hair inspected up close, native neck and hands preserved. Both trouser variants inspected. All offline body previews, not a browser test."
+  },
+  "cost": {
+    "triangles": 6783,
+    "meshes": 1,
+    "materialSlots": 14,
+    "additionalMaterials": 0,
+    "additionalDrawCalls": 0,
+    "artMapsPerLook": 2,
+    "uncompressedArtRGBABytesPerLook": 8388608,
+    "decision": "Body geometry already adequate for single catalogue display; no geometry optimization. Two 1024-square authored maps per look, head shared between clothes variants. Runtime draw calls not measured."
+  },
+  "sha256": {
+    "assets/models/character/soldier/woman-suit/model.fbx": "9756c6ffdf7a6b53f5ec415b00c468b9ac19f152c24baccbe32393713e739350",
+    "docs/references/ww2-yu/partizanske-uniforme/uniforme5.jpg": "e2d6fdf459e23b71f24434c7abdf54445d6401f009f8499ab500318bf785f800",
+    "assets/models/character/soldier/woman-suit/braon-pantalone-2.jpg": "cc2908995d42a0e46382bc6338360797290c8b46fec61984b197cf9c44e8de56",
+    "assets/models/character/soldier/woman-suit/braon-pantalone-4.jpg": "37a640d05366fe6b144196ebc8dde5cae426d51651d8ed6ebd0f66b7e2fbf4f3",
+    "assets/models/character/soldier/woman-suit/teget-pantalone-2.jpg": "cc2908995d42a0e46382bc6338360797290c8b46fec61984b197cf9c44e8de56",
+    "assets/models/character/soldier/woman-suit/teget-pantalone-4.jpg": "1a314304ff01da555937749e00d8f57fb2b7248f3fae62fb2f160df10701b63e",
+    "assets/models/character/soldier/woman-suit/braon-pantalone-4-art.webp": "167f8049989a5e7217b04dde5d7f3e23f39a2eadd06b90e4415663af1cffd6f8",
+    "assets/models/character/soldier/woman-suit/teget-pantalone-4-art.webp": "9a8fcb968d81d899c43e6b2927f537b5c82e4e3de3012f7d6d3660aed93f62b7",
+    "assets/models/character/soldier/woman-suit/mira-head.webp": "2704a7633278bb7894962981272e3967990416e0d4d0f32b2453497d15db4495",
+    "assets/images/sources/partizani/mira-pixel-art/head-base.webp": "481ed895b92100266fd39e06916dbc4572d4358eadf4a797ce6aa0bc2b2ee476",
+    "assets/images/sources/partizani/mira-pixel-art/head-mask.png": "bda9045a1a824d3b627f8415ef12d602383d894557473cd4a950a3c9f08d974e",
+    "assets/images/sources/partizani/mira-pixel-art/head-source.png": "5ea26b890aabdc11a63abd361554266edddd37f5e4d071285c56b5fe6bc4a4ff",
+    "assets/images/sources/partizani/mira-pixel-art/jacket-mask.png": "51820df4703a30cc0e431941053ffb3157f69ca73a8d3a5f5494c07ec2dbdb6f",
+    "assets/images/sources/partizani/mira-pixel-art/jacket-source.png": "35ff429d60b7ed3dd1d7af548c64be1041b2885ab0b33fb859b57a4ec5b7d79a",
+    "assets/images/sources/partizani/mira-pixel-art/skin-tone-mask.png": "66801ad9238257d33dd0bf567f85ba7f8da6130aa64903a07dea7312c52eaad8",
+    "assets/images/sources/partizani/mira-pixel-art/body-preview.webp": "f9da915d25ffbb464c9be7d1adf5b4d43a041f582345106fc69d4849a9e988fe",
+    "assets/images/sources/partizani/mira-pixel-art/looks-preview.webp": "f4b431867c38ff4fa27efee02b290dee1596a5113f256c75c8471c1bb5c09a9f",
+    "assets/images/sources/partizani/mira-pixel-art/head-preview.webp": "2b7f8fe4f4bf50e5536a9ba139a9de5f29d972105ffaa42def7a8adf53a097a0"
+  }
+}
