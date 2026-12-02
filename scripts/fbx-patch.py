@@ -11,10 +11,12 @@ original's grey and `Shininess` come back so.
 """
 import struct
 import sys
+import zlib
 
 FIXED = {b'Y': 2, b'C': 1, b'I': 4, b'F': 4, b'D': 8, b'L': 8}
 # a node record's head: its end, property count and property length, 64-bit from FBX 7.5 on, then its name's length
 RECORD = struct.Struct('<QQQB')
+ARRAY = {b'd': 'd', b'i': 'i', b'f': 'f', b'l': 'q'}
 
 
 def read_props(data, at, count):
@@ -74,8 +76,8 @@ def write_node(node, at):
     return RECORD.pack(end, count, len(props), len(name)) + name + props + body
 
 
-def patch(path, drop=(), values=None):
-    values = values or {}
+def load(path):
+    """The top nodes of the binary FBX at `path`, and the footer after them."""
     data = open(path, 'rb').read()
     assert data.startswith(b'Kaydara FBX Binary'), 'binary FBX only'
     global RECORD
@@ -84,9 +86,49 @@ def patch(path, drop=(), values=None):
     while True:
         node, at = read_node(data, at)
         if node is None:
-            break
+            return data[:27], nodes, data[at:]
         nodes.append(node)
-    footer = data[at:]
+
+
+def save(path, head, nodes, footer):
+    """`nodes` written to `path` between the `head` and `footer` that `load` read."""
+    out, at = bytearray(head), len(head)
+    for node in nodes:
+        written = write_node(node, at)
+        out += written
+        at += len(written)
+    out += b'\0' * RECORD.size + footer
+    open(path, 'wb').write(out)
+
+
+def array(raw):
+    """The numbers of an FBX array property."""
+    kind = raw[:1]
+    length, encoding, _ = struct.unpack_from('<III', raw, 1)
+    body = raw[13:]
+    return list(struct.unpack(f'<{length}{ARRAY[kind]}', zlib.decompress(body) if encoding else body))
+
+
+def packed(kind, numbers):
+    """An FBX array property of `numbers`, uncompressed."""
+    body = struct.pack(f'<{len(numbers)}{ARRAY[kind]}', *numbers)
+    return kind + struct.pack('<III', len(numbers), 0, len(body)) + body
+
+
+def child(node, name):
+    return next(c for c in node[3] if c[0] == name)
+
+
+def set_array(node, name, kind, numbers):
+    """`node` with its child `name` holding `numbers`."""
+    i = next(i for i, c in enumerate(node[3]) if c[0] == name)
+    c = node[3][i]
+    node[3][i] = (c[0], packed(kind, numbers), 1, c[3], c[4])
+
+
+def patch(path, drop=(), values=None):
+    values = values or {}
+    head, nodes, footer = load(path)
     dropped = changed = 0
     for name, props, count, children, _ in nodes:
         if name == b'Connections':
@@ -116,13 +158,7 @@ def patch(path, drop=(), values=None):
                         group[3][i] = (p[0], b''.join(raw[:4]) + b''.join(b'D' + struct.pack('<d', v) for v in numbers),
                                        p[2], p[3], p[4])
                         changed += 1
-    out, at = bytearray(data[:27]), 27
-    for node in nodes:
-        written = write_node(node, at)
-        out += written
-        at += len(written)
-    out += b'\0' * RECORD.size + footer
-    open(path, 'wb').write(out)
+    save(path, head, nodes, footer)
     print(f'{path}: dropped {dropped} connection(s), set {changed} propert(ies)')
 
 

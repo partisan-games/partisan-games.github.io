@@ -409,15 +409,6 @@ function enableInfantryLooks(stage, { mesh, anim }) {
   }
 }
 
-const heavyPixelMaps = Object.fromEntries([
-  ['3359EFA0', 'face', [6]],
-  ['3754B440', 'trousers', [3, 10, 18]],
-  ['278A34A0', 'eyes', [15]],
-  ['3359AD00', 'canvas-bag', [2]],
-  ['37547580', 'tunic', [4, 17, 22]],
-  ['278A3DA0', 'helmet', [5, 11, 13]],
-].flatMap(([source, map, slots]) => slots.map(slot =>
-  [`mat_${slot}-${source}.jpg`, `german-machine-gunner/german-heavy-pixel-art/${map}.webp`])))
 /**
  * His tunic, trousers and the shell of his helmet feldgrau, as the Waffen-SS wore them in the field, and the party's
  * armband, a part of its own, taken off (owner, 2026-12-02); the eagle and colours of the helmet, its other faces, as
@@ -478,6 +469,9 @@ const germanRifleman = {
     // tall cap with a short peak is the mountain cap (owner, 2026-12-02)
     { id: 'feldgrau', name: 'Feldgrau', value: { map: 'german-soldier/german-soldier-pixel-art/uniform-feldgrau-stern.webp', pixel: true },
       uniform: germanMountain },
+    // the same cloth in the Wehrmacht's standard feldgrau, RAL 6006 (owner, 2026-12-03)
+    { id: 'feldgrau-dark', name: 'Feldgrau dark',
+      value: { map: 'german-soldier/german-soldier-pixel-art/uniform-dark.webp', pixel: true }, uniform: germanMountain },
     { id: 'smedjemaslinasta', name: 'Smeđemaslinasta',
       value: { map: 'german-soldier/german-soldier-pixel-art/uniform-brown-olive-stern-fixed.webp', pixel: true },
       uniform: { ...germanMountain, name: 'Smeđemaslinasta poljska uniforma sa brdskom kapom',
@@ -527,14 +521,9 @@ const germanHeavyInfantry = {
     germanMachineGunnerModule),
   lookLabel: 'Varijacije',
   looks: [
-    { id: 'pixel-art-drugo-lice', name: 'Pixel art · Drugo lice', value: {
-      ...heavyPixelMaps,
-      'mat_6-3359EFA0.jpg': 'german-machine-gunner/german-heavy-pixel-art/face-new-identity.webp',
-      'mat_15-278A34A0.jpg': 'german-machine-gunner/german-heavy-pixel-art/eyes-new-identity.webp',
-    } },
+    // his own dress, pixel art, as in the games
     { id: 'original', name: 'Osnovna' },
     { id: 'feldgrau', name: 'Feldgrau', value: heavyFeldgrauMaps, uniform: waffenSSField },
-    { id: 'pixel-art', name: 'Pixel art', value: heavyPixelMaps },
   ],
   weapons: [
     { id: 'mg42', name: 'MG 42', value: germanMachineGunnerModule, firearm: 'mg42' },
@@ -822,6 +811,9 @@ const chetnikRifleman = {
   },
 }
 
+const jaegerGefreiter = { ...germanField, name: 'Lovačka uniforma · Gefreiter', branch: 'Lovačka pešadija',
+  candidates: '118. lovačka divizija (izabrana rekonstrukcija)',
+  note: 'Leva nadlaktica: ševron Gefreitera. Desna: ovalna oznaka tri hrastova lista, zajednička lovačkim jedinicama. Izabrani prikaz 118. divizije je rekonstrukcija; oznaka sama ne određuje diviziju.' }
 const ww2Stories = [
   germanHeavyInfantry,
   germanRifleman,
@@ -829,13 +821,12 @@ const ww2Stories = [
     ...character('nemacki-strelac-lowpoly-3d', 'Strelac', library, germanLowpolyModule), catalogGroup: ['Vojnici', 'Nemci'],
     lookLabel: 'Varijacije',
     looks: [
-      { id: 'pixel-art', name: 'Pixel art',
-        uniform: { ...germanField, name: 'Lovačka uniforma · Gefreiter', branch: 'Lovačka pešadija',
-          candidates: '118. lovačka divizija (izabrana rekonstrukcija)',
-          note: 'Leva nadlaktica: ševron Gefreitera. Desna: ovalna oznaka tri hrastova lista, zajednička lovačkim jedinicama. Izabrani prikaz 118. divizije je rekonstrukcija; oznaka sama ne određuje diviziju.' },
-        value: { 'mat_0-1507eda0.jpg': 'german-lowpoly/pixel-art/uniform.webp' },
-      },
-      { id: 'original', name: 'Osnovna' },
+      // his pixel art cloth in the Wehrmacht's standard feldgrau, RAL 6006, the first he is seen in (owner, 2026-12-03)
+      { id: 'feldgrau', name: 'Feldgrau', uniform: jaegerGefreiter,
+        value: { 'mat_0-1507eda0.jpg': 'german-lowpoly/feldgrau/uniform.webp' } },
+      // his pixel art cloth as drawn, grey olive (owner, 2026-12-03)
+      { id: 'smb', name: 'SMB', uniform: jaegerGefreiter,
+        value: { 'mat_0-1507eda0.jpg': 'german-lowpoly/pixel-art/uniform.webp' } },
     ],
     create: (stage, way, maps) => createHeavyInfantry(stage, maps, germanLowpolyModule),
   },

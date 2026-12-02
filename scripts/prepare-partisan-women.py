@@ -24,10 +24,9 @@ SAVA = f'{SOLDIERS}/partisan-lowpoly/model.fbx'
 # each model's gear, cut off: loose pieces of its mesh by their place among them, largest first (holsters, pouches,
 # a watch, a cap, buckles and studs); pieces bound to the bones as the skin under them (`bind`); its legs widened
 # from the hips to the ankles by so much more of their thickness (`widen`), or to trousers that end so far down the
-# shin (`hem`); its arms so much thicker (`thicken`); and
-# its sheen, which
-# Blender's export loses (`fbx-patch.py`): every woman's `DULL`, as her clothes are wool and linen, which do not shine
-# as the Mixamo downloads did (owner, 2026-12-02)
+# shin (`hem`); its arms so much thicker (`thicken`); its shading smooth (`smooth`, `smooth-normals.py`); and its
+# sheen, which Blender's export loses (`fbx-patch.py`): every woman's `DULL`, as her clothes are wool and linen, which
+# do not shine as the Mixamo downloads did (owner, 2026-12-02)
 DULL = {'specular': .12, 'shininess': 4}
 TRIM = {
     # and her trouser legs wide, as wool trousers were, not tight as jeans (owner, 2026-12-02)
@@ -55,8 +54,10 @@ TRIM = {
     # cut (owner, 2026-12-02); her arms a little thicker (owner, 2026-12-02)
     'woman-blouse': {'pieces': [19], 'bind': [17, 18], 'thicken': .15, **DULL},
     # the simple German rifleman (GermanLowpoly.js): nothing to cut off, but most of his faces turned inside out, so
-    # that his inside showed and his outside did not; each is turned to face out of its own piece
-    'german-lowpoly': {'pieces': [], 'outward': True, 'specular': .349, 'shininess': 9.849},
+    # that his inside showed and his outside did not; each is turned to face out of its own piece; his cloth dull,
+    # without the sheen of his download, and shaded smooth but at edges sharper than `smooth` degrees (owner,
+    # 2026-12-03)
+    'german-lowpoly': {'pieces': [], 'outward': True, 'specular': 0, 'shininess': 9.849, 'smooth': 60},
 }
 
 
@@ -1043,6 +1044,9 @@ if __name__ == '__main__':
                         '--set', 'SpecularColor=' + ','.join([str(trim['specular'])] * 3),
                         '--set', f'Shininess={trim["shininess"]}', '--set', f'ShininessExponent={trim["shininess"]}'],
                        check=True)
+        if trim.get('smooth'):
+            subprocess.run([sys.executable, '-B', os.path.join(os.path.dirname(__file__), 'smooth-normals.py'), model,
+                            str(trim['smooth'])], check=True)
     for name, spec in MODELS.items():
         with tempfile.TemporaryDirectory() as source:
             in_blender('dump', os.path.abspath(f'{SOLDIERS}/{name}/model.fbx'), source)

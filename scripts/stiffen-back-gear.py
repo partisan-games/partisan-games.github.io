@@ -13,7 +13,6 @@ import importlib
 import os
 import struct
 import sys
-import zlib
 
 sys.path.insert(0, os.path.dirname(__file__))
 fbx = importlib.import_module('fbx-patch')
@@ -21,25 +20,6 @@ fbx = importlib.import_module('fbx-patch')
 # a piece wholly this far behind the middle of the body, as a share of his height, is gear on the back
 BEHIND = .02
 ARM_BONES = ('Shoulder', 'Arm', 'ForeArm', 'Hand')
-ARRAY = {b'd': 'd', b'i': 'i', b'f': 'f', b'l': 'q'}
-
-
-def array(raw):
-    """The numbers of an FBX array property."""
-    kind = raw[:1]
-    length, encoding, _ = struct.unpack_from('<III', raw, 1)
-    body = raw[13:]
-    return list(struct.unpack(f'<{length}{ARRAY[kind]}', zlib.decompress(body) if encoding else body))
-
-
-def packed(kind, numbers):
-    """An FBX array property of `numbers`, uncompressed."""
-    body = struct.pack(f'<{len(numbers)}{ARRAY[kind]}', *numbers)
-    return kind + struct.pack('<III', len(numbers), 0, len(body)) + body
-
-
-def child(node, name):
-    return next(c for c in node[3] if c[0] == name)
 
 
 def name_of(node):
@@ -48,13 +28,6 @@ def name_of(node):
 
 def id_of(node):
     return struct.unpack('<q', fbx.read_props(node[1], 0, node[2])[0][1:])[0]
-
-
-def set_array(node, name, kind, numbers):
-    """`node` with its child `name` holding `numbers`."""
-    i = next(i for i, c in enumerate(node[3]) if c[0] == name)
-    c = node[3][i]
-    node[3][i] = (c[0], packed(kind, numbers), 1, c[3], c[4])
 
 
 def pieces_of(polygons, count):
@@ -79,23 +52,14 @@ def pieces_of(polygons, count):
 
 
 def stiffen(path):
-    data = open(path, 'rb').read()
-    assert data.startswith(b'Kaydara FBX Binary'), 'binary FBX only'
-    fbx.RECORD = struct.Struct('<QQQB' if struct.unpack_from('<I', data, 23)[0] >= 7500 else '<IIIB')
-    nodes, at = [], 27
-    while True:
-        node, at = fbx.read_node(data, at)
-        if node is None:
-            break
-        nodes.append(node)
-    footer = data[at:]
+    head, nodes, footer = fbx.load(path)
     objects = next(n for n in nodes if n[0] == b'Objects')[3]
     geometry = next(n for n in objects if n[0] == b'Geometry')
-    points = array(child(geometry, b'Vertices')[1])
+    points = fbx.array(fbx.child(geometry, b'Vertices')[1])
     count = len(points) // 3
     xs, ys = points[0::3], points[1::3]
     height = max(ys) - min(ys)
-    piece = pieces_of(array(child(geometry, b'PolygonVertexIndex')[1]), count)
+    piece = pieces_of(fbx.array(fbx.child(geometry, b'PolygonVertexIndex')[1]), count)
     # his mesh stands up along its Y, his arms along its Z, his back towards its +X (the SS rifleman's, as Blender
     # reads it, his face to -Y)
     nearest = {}
@@ -112,8 +76,8 @@ def stiffen(path):
     for node in objects:
         if node[0] == b'Deformer' and fbx.read_props(node[1], 0, node[2])[2][5:] == b'Cluster':
             if any(c[0] == b'Indexes' for c in node[3]):
-                clusters[bones[links[id_of(node)]]] = (node, dict(zip(array(child(node, b'Indexes')[1]),
-                                                                      array(child(node, b'Weights')[1]))))
+                clusters[bones[links[id_of(node)]]] = (node, dict(zip(fbx.array(fbx.child(node, b'Indexes')[1]),
+                                                                      fbx.array(fbx.child(node, b'Weights')[1]))))
     arm = {bone for bone in clusters
            if any(bone.removeprefix(side).startswith(part) for side in ('Left', 'Right') for part in ARM_BONES)}
     moved = 0
@@ -129,15 +93,9 @@ def stiffen(path):
         for bone, weight in (kept.items() if total else [('Spine1', 1)]):
             clusters[bone][1][v] = weight / (total or 1)
     for node, weights in clusters.values():
-        set_array(node, b'Indexes', b'i', list(weights))
-        set_array(node, b'Weights', b'd', list(weights.values()))
-    out, at = bytearray(data[:27]), 27
-    for node in nodes:
-        written = fbx.write_node(node, at)
-        out += written
-        at += len(written)
-    out += b'\0' * fbx.RECORD.size + footer
-    open(path, 'wb').write(out)
+        fbx.set_array(node, b'Indexes', b'i', list(weights))
+        fbx.set_array(node, b'Weights', b'd', list(weights.values()))
+    fbx.save(path, head, nodes, footer)
     print(f'{path}: {len(set(piece[v] for v in behind))} piece(s) on the back, {moved} vertices moved by the trunk alone')
 
 

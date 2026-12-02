@@ -57,6 +57,20 @@ Za klasičan *Stahlhelm* sačuvaj prepoznatljivu siluetu oboda i potiljka; ne cr
 
 **Feldgrau nije jedna obavezna HEX vrednost.** Muzejski predmeti služe kao oslonac za sivu/sivozelenu porodicu tkanine; fotografija i njeno osvetljenje ne daju kalibrisanu boju. Za art izaberi prigušenu osnovu, bliske tonove nabora i odvojene kožu, metal i drvo. To je likovna interpretacija, ne merenje ratne boje. Ne pretvarati jednobojnu bluzu u maskirnu dodavanjem širokih kontrastnih fleka.
 
+Zvaničnog koda za boju sukna nema: vojska je boju sukna propisivala fizičkim uzorcima, a često navođen HEX #4D5D53 nema zvaničnu osnovu ([Feldgrau](https://en.wikipedia.org/wiki/Feldgrau), [rgb.wiki](https://rgb.wiki/feldgrau)). Model M44 prelazi na drugačiju, zelenkastosmeđu nijansu (*Feldgrau 44*), takođe bez RAL koda ([uniforme Heera](https://en.wikipedia.org/wiki/Uniforms_of_the_German_Army_(1935%E2%80%931945))). Zvanične su samo RAL boje farbe, za opremu i vozila. HEX je iz kolone HEX [spiska RAL boja](https://en.wikipedia.org/wiki/List_of_RAL_colours), čija se kolona sRGB s njom ne slaže, pa je HEX ekranski približan, a ne merenje; izvori za godine su uglavnom maketarski i razilaze se za nekoliko nedelja.
+
+| RAL | Naziv | HEX | Upotreba |
+|---|---|---|---|
+| 7009 | *Grüngrau*, „Feldgrau Nr. 2” | #5B6259 | Osnovna boja Reichsheera i Wehrmachta do 1935 ([miniatures.de](https://www.miniatures.de/colour-field-grey-no-2-RAL-7009.html)). |
+| 6006 | *Grauoliv*, „Feldgrau Nr. 3” | #40433B | Osnovna boja Wehrmachta od 1935 do kraja rata: sanduci, kutije gas-maski i druga oprema ([miniatures.de](https://www.miniatures.de/colour-field-grey-no-3-ral-6006.html)). |
+| 7021 | *Dunkelgrau* | #2E3234 | Dodata 1937 za Wehrmacht; osnovna boja oklopnih vozila do februara 1943 ([miniatures.de](https://miniatures.de/camouflage-german-wehrmacht.html)). |
+| 7028 | *Dunkelgelb* | — | Osnovna boja svih vozila od februara 1943 (HM 1943 Nr. 181), upisana kao RAL 840 R; nema je u današnjem RAL katalogu ([Tank Museum](https://tankmuseum.org/?p=48117), [Finescale](https://forum.finescale.com/t/dunkelgelb-nach-muster-ral-registered-840-r/261381)). |
+| 6003 | *Olivgrün* | #4B573E | Maskirne pruge preko RAL 7028 od 1943, koje nanose jedinice; od kraja 1944 osnovna boja vozila. |
+| 8017 | *Rotbraun* | #44322D | Maskirne pruge uz RAL 6003, od 1943. |
+| 7016 | — | #373F43 | Dodata za Wehrmacht; često se navodi za plavosivu boju Luftwaffe (*Fliegerblau*), ali to je sporno ([Britmodeller](https://britmodeller.com/forums/index.php?%2Ftopic%2F234918288-colour-for-luftwaffe-vehicles-1940%2F=)). |
+
+Feldgrau 3D likova je RAL 6006 ([prepare-german-feldgrau.py](../../../../scripts/prepare-german-feldgrau.py)): srednji ton sukna dobija tu boju, a nabori ostaju svetliji i tamniji od nje.
+
 Maskirni uzorak pripada **određenom komadu odeće**, ne automatski bluzi i pantalonama zajedno. Heer/Luftwaffe ugaone šare i različiti SS uzorci nisu proizvoljno zamenljivi. Za ugaoni *Splittertarn* proveriti i karakteristične tanke poteze, umesto nasumičnog zelenog šuma. [Pregled Splittertarnmuster](https://en.wikipedia.org/wiki/Splittertarnmuster).
 
 [AWM REL/07687, SS navlaka M42](https://www.awm.gov.au/collection/C106357) pokazuje dvostranu navlaku sa prolećnom i jesenjom stranom, različitih zelenih/smeđih tonova, sa vezivanjem i skupljenim strukom/rukavima. To nije jednako standardnoj bluzi. Predmet ne potvrđuje upotrebu tog konkretnog uzorka u pojedinoj jugoslovenskoj bici. Savremeni Flecktarn nije zamena za ratnu šaru.

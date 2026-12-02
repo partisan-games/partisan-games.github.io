@@ -9,13 +9,10 @@ Trajni spisak otvorenih poslova i ideja; završene stavke se uklanjaju, ovaj dok
 | 2 | [IG-42](#ig-42) | Razraditi scenu Bihać Republic | Vlasnik, Claude | 📋 TODO |
 | 3 | [IG-43](#ig-43) | Razraditi scenu Spomenici | Vlasnik, Claude | 📋 TODO |
 | 4 | [IG-44](#ig-44) | Razraditi scenu physics-vehicle | Vlasnik, Claude | 📋 TODO |
-| 5 | [AR-05](#ar-05) | Torbica preko ramena za 3D partizanke | Claude | 📋 TODO |
-| 6 | [AR-07](#ar-07) | Pregled teksture strelca sa ševronom u katalogu | Codex | 📋 TODO |
-| 7 | [AR-08](#ar-08) | Pregled Savine odeće sa naborima | Codex | 🔄 In progress |
-| 8 | [AR-09](#ar-09) | Dorada geometrije i mat materijala nemačkog strelca | Claude, Vlasnik | 🔄 In progress |
-| 9 | [AR-10](#ar-10) | Provera Mire po uzoru partizanke sa ilustracije | Vlasnik | 🔄 In progress |
-| 10 | [IG-45](#ig-45) | Partizanke u svim nivoima sa partizanima, oko 20–25% boraca | Claude | 📋 TODO |
-| 11 | [AR-11](#ar-11) | Varijacije uniformi Nemaca u raznim bojama, po istorijski mogućim | Vlasnik, Codex, Claude | 🔄 In progress |
+| 5 | [AR-08](#ar-08) | Pregled Savine odeće sa naborima | Codex | 🔄 In progress |
+| 6 | [AR-10](#ar-10) | Provera Mire po uzoru partizanke sa ilustracije | Vlasnik | 🔄 In progress |
+| 7 | [IG-45](#ig-45) | Partizanke u svim nivoima sa partizanima, oko 20–25% boraca | Claude | 📋 TODO |
+| 8 | [AR-11](#ar-11) | Varijacije uniformi Nemaca u raznim bojama, po istorijski mogućim | Vlasnik, Codex, Claude | 🔄 In progress |
 
 
 ## Održavanje plana
@@ -48,35 +45,12 @@ Scena iz grupe Others na naslovnoj ([scena](../scenes/spomeniks/)); obim dorade 
 
 Scena iz grupe Others na naslovnoj ([scena](../scenes/physics-vehicle/)); ime i obim dorade su otvoreni.
 
-<a id="ar-05"></a>
-### AR-05 · Torbica preko ramena za 3D partizanke
-
-[3D partizanke](../core3d/actor/derived/ww2/PartisanWomen.js) dobijaju platnenu torbicu na kaišu preko ramena, kao borkinje na [fotografiji Četvrte proleterske](references/ww2-yu/partizanke/README.md#glavni-uzor). Na teksturi ne može, jer leva i desna strana tela dele iste piksele, pa treba low poly 3D model torbice.
-
-- [ ] Torbica napravljena i proverena izbliza sa četiri strane u katalogu.
-
-<a id="ar-07"></a>
-### AR-07 · Pregled teksture strelca sa ševronom
-
-Nacrtana [Pixel art tekstura](../assets/models/character/soldier/german-lowpoly/pixel-art/uniform.webp) je u [Strelac · Pixel art](http://localhost:8080/pages/catalog.html#3d/vojnici/nemci/strelac/pixel-art); [metapodaci](../assets/models/character/soldier/german-lowpoly/pixel-art/generation.json) i [Blender pregled](../assets/models/character/soldier/german-lowpoly/pixel-art/preview.webp) stoje uz art.
-
-- [ ] Posle dozvole za browser pregledati art u katalogu spreda, sa strane i otpozadi, izbliza i u normalnoj veličini; proveriti šavove u mirovanju i pokretu, ševron samo na levoj nadlaktici, ovalnu lovačku oznaku samo na desnoj i povratak na izvorni izgled.
-
 <a id="ar-08"></a>
 ### AR-08 · Pregled Savine odeće sa naborima
 
 [Sava · Pixel art](http://localhost:8080/pages/catalog.html#3d/vojnici/partizani/sava/pixel-art) i [braon izgled](http://localhost:8080/pages/catalog.html#3d/vojnici/partizani/sava/braon-bluza-pixel-art) imaju docrtan zatvoreni panel leđa na ispravljenom UV rasporedu. Izvor, oba prompta, precizna maska, ponovljiva priprema i provere sačuvani su u odeljku `backPanel` u [metapodacima](../assets/images/sources/partizani/savo-pixel-art/generation.json); [pregled obe boje](../assets/images/sources/partizani/savo-pixel-art/back-panel-preview.webp) napravljen je u Blenderu spreda, sa strane, otpozadi i izbliza. Pikseli van panela su nepromenjeni, a postojeće mape ostaju osnova za ponovljivu pripremu.
 
 - [ ] Posle dozvole za browser proveriti nabore i šavove izbliza i u pokretu u katalogu, posebno zatvoreni panel leđa pri hodu i čučnju, izgled kape i prelaz na braon varijantu; browser nije pokrenut prema [DOCS-u](DOCS.md).
-
-<a id="ar-09"></a>
-### AR-09 · Dorada geometrije i mat materijala nemačkog strelca
-
-Vlasnikov nalaz za [Strelac · Pixel art](http://localhost:8080/pages/catalog.html#3d/vojnici/nemci/strelac/pixel-art/karabiner-98): geometrija je previše prosta, a materijal previše svetli i ne deluje mat.
-
-- [ ] **Claude:** pregledati geometriju i normale [modela](../assets/models/character/soldier/german-lowpoly/model.fbx), posebno lice i prelaze površina, i pripremiti predlog dorade koja ublažava previše grube oblike. Sačuvati UV raspored, kostur i animacije; izbor drugog modela dogovoriti sa vlasnikom.
-- [x] **Claude:** proveriti stvarni materijal [teksture](../assets/models/character/soldier/german-lowpoly/pixel-art/uniform.webp) u [registraciji kataloga](../catalog/stories/characters3d.js) i svetlu kataloga. Ispraviti preveliku svetlinu i sjaj tako da tkanina deluje mat; uporediti pre/posle pod istim svetlom i proveriti osnovni izgled istog modela.
-- [ ] **Vlasnik:** završni vizuelni pregled u katalogu, sa četiri strane i u pokretu: geometrija lica, mat izgled tkanine, šavovi, oznake i povratak na osnovni izgled.
 
 <a id="ar-10"></a>
 ### AR-10 · Provera Mire po uzoru partizanke sa ilustracije

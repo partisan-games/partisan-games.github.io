@@ -1,6 +1,6 @@
 # Nemački strelac, jednostavan
 
-[model.fbx](model.fbx): nemački pešak sa šlemom, opasačem i limenom kutijom gas-maske. Ima 732 trougla; fajl je 0,33 MB.
+[model.fbx](model.fbx): nemački pešak sa šlemom, opasačem i limenom kutijom gas-maske. Ima 732 trougla, mat je i glatko senčen osim na oštrim ivicama; fajl je 0,2 MB.
 
 Lik koji je vlasnik preuzeo i rigovao u Mixamo-u (2026-12-02), posle pripreme u Blenderu (jedan mesh, 1,7 m, licem napred, bez puške iz originala). Većina lica modela bila je okrenuta naopako, pa se videla unutrašnjost; skripta [prepare-partisan-women.py](../../../../../scripts/prepare-partisan-women.py) posle rigovanja okreće svako lice ka spolja. Animacije i puška su nemačkog pešadijskog strelca ([GermanSoldier.js](../../../../../core3d/actor/derived/ww2/GermanSoldier.js)), a opis lika je u [GermanLowpoly.js](../../../../../core3d/actor/derived/ww2/GermanLowpoly.js).
 
@@ -8,7 +8,9 @@ U katalogu: Vojnici › Nemci › Strelac; u igri još nije.
 
 ## Pixel art · Gefreiter
 
-[Tekstura](pixel-art/uniform.webp), 2048 × 2048, lossless WebP: sivozelena odeća sa ševronom Gefreitera na levoj nadlaktici i ovalnom lovačkom oznakom na desnoj. Kragna, grudi, šlem i kopča ostaju bez oznaka. Izabrani prikaz 118. lovačke divizije je rekonstrukcija; hrastova oznaka zajednička je lovačkim jedinicama. Podrazumevani izgled u katalogu je [Pixel art](http://127.0.0.1:8080/pages/catalog.html#3d/vojnici/nemci/strelac/pixel-art); izvorni izgled ostaje dostupan. Registracija koristi postojeću zamenu mapa u katalogu.
+[Tekstura](pixel-art/uniform.webp), 2048 × 2048, lossless WebP: sivozelena odeća sa ševronom Gefreitera na levoj nadlaktici i ovalnom lovačkom oznakom na desnoj. Kragna, grudi, šlem i kopča ostaju bez oznaka. Izabrani prikaz 118. lovačke divizije je rekonstrukcija; hrastova oznaka zajednička je lovačkim jedinicama. U katalogu je [SMB](http://localhost:8080/pages/catalog.html#3d/vojnici/nemci/strelac/smb) druga varijacija, posle podrazumevanog Feldgrau; izvorni izgled je uklonjen. Registracija koristi postojeću zamenu mapa u katalogu.
+
+[Feldgrau](feldgrau/uniform.webp): isto sukno u RAL 6006, sa istim naborima, oznakama, kožom, šlemom i puškom; pravi ga [prepare-german-feldgrau.py](../../../../../scripts/prepare-german-feldgrau.py). U katalogu je podrazumevani izgled: [Feldgrau](http://localhost:8080/pages/catalog.html#3d/vojnici/nemci/strelac/feldgrau).
 
 [Poreklo, promptovi, priprema i hashovi](pixel-art/generation.json) čuvaju izvorni ugrađeni atlas i generisane izvornike. [Pregled sa tri strane](pixel-art/preview.webp) napravljen je u Blenderu; nije provera kataloga niti animacija. Geometrija, UV, kostur i pokreti su sačuvani. Model sa 732 trougla i jednim materijalom ne traži dodatno smanjenje geometrije za pojedinačni prikaz u katalogu.
 

@@ -722,7 +722,7 @@ test('Sava opens in pixel art and can switch to his original materials on the sa
   assert.equal(armed.anim.grip, armed.anim.grips.get(berthier.model), 'any clothes, the chosen gun')
 })
 
-test('the heavy German infantry trial uses six pixel maps and the original MG animations', async t => {
+test('the SS gunner wears six pixel maps in the games as in the catalog, and the original MG animations', async t => {
   createPageElements()
   t.mock.method(THREE.ImageBitmapLoader.prototype, 'load', (_url, onLoad) => {
     queueMicrotask(() => onLoad({ width: 512, height: 512 }))
@@ -738,21 +738,25 @@ test('the heavy German infantry trial uses six pixel maps and the original MG an
     return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
   const { ww2 } = await import('/catalog/stories/characters3d.js')
+  const { description: gunner, models } = await import('/core3d/actor/derived/ww2/GermanMachineGunner.js')
+  const { loadedModel, requestModels } = await import('/core3d/assets/models.js')
+  const { default: makeCharacter } = await import('/core3d/actor/characters/makeCharacter.js')
   const story = ww2.find(({ id }) => id === 'nemacki-ss-vojnik-3d')
-  assert.equal(story.looks[0].id, 'pixel-art-drugo-lice')
+  assert.equal(story.looks[0].id, 'original')
   const views = []
   const cleanups = []
   const stage = { add: (body, view) => views.push(view), session: { scope: { add: cleanup => cleanups.push(cleanup) } } }
-  for (const id of ['pixel-art-drugo-lice', 'original', 'pixel-art'])
-    await story.create(stage, 1, story.looks.find(look => look.id === id).value)
-  const [newPortrait, original, pixelArt] = views
+  await story.create(stage, 1, story.looks[0].value)
+  const [pixelArt] = views
+  await requestModels(models)
+  const { model: inGame } = makeCharacter(gunner)
   const skin = view => view.mesh.getObjectByProperty('isSkinnedMesh', true)
-  assert.equal(skin(original).geometry, skin(pixelArt).geometry)
   assert.equal(skin(pixelArt).geometry.groups.length, 23)
-  assert.equal(skin(newPortrait).geometry, skin(pixelArt).geometry)
   const textures = new Set(skin(pixelArt).material.map(({ map }) => map).filter(map => map?.name.includes('/german-heavy-pixel-art/')))
   assert.equal(textures.size, 6)
-  const originalMaterials = skin(original).material
+  const pictures = view => skin(view).material.map(({ map }) => map?.name)
+  assert.deepEqual(pictures(inGame), pictures(pixelArt), 'in a game in the pictures of the catalog')
+  const originalMaterials = loadedModel(gunner.model).getObjectByProperty('isSkinnedMesh', true).material
   for (const material of skin(pixelArt).material) {
     const base = originalMaterials.find(({ name }) => name === material.name)
     assert.equal(material.color.getHex(), base.color.getHex())
@@ -763,22 +767,13 @@ test('the heavy German infantry trial uses six pixel maps and the original MG an
   }
   for (const map of textures)
     assert.equal((await readFile('.' + map.name)).toString('ascii', 8, 16), 'WEBPVP8L')
-  const changed = skin(newPortrait).material.filter((material, i) => material.map.name !== skin(pixelArt).material[i].map.name)
-  assert.deepEqual(changed.map(({ map }) => map.name.split('/').pop()),
-    ['face-new-identity.webp', 'eyes-new-identity.webp'])
-  for (const { map } of changed)
-    assert.equal((await readFile('.' + map.name)).toString('ascii', 8, 16), 'WEBPVP8L')
-  assert.equal(pixelArt.actions.walk.getClip().name, original.actions.walk.getClip().name)
-  assert.equal(pixelArt.actions.attack.getClip().name, original.actions.attack.getClip().name)
+  assert.equal(pixelArt.actions.walk.getClip().name, inGame.actions.walk.getClip().name)
+  assert.equal(pixelArt.actions.attack.getClip().name, inGame.actions.attack.getClip().name)
   assert.ok(pixelArt.anim.twoHandedWeapon.parent)
-  let disposed = 0
-  for (const map of textures) map.addEventListener('dispose', () => disposed++)
-  cleanups.forEach(cleanup => cleanup())
-  assert.equal(disposed, 6)
 
   views.length = 0
   const flameThrower = story.weapons.find(weapon => weapon.id === 'bacac-plamena').value
-  await story.create(stage, 1, story.looks.find(look => look.id === 'pixel-art').value, flameThrower)
+  await story.create(stage, 1, story.looks.find(look => look.id === 'original').value, flameThrower)
   const [burner] = views
   assert.ok(skin(burner).material.some(({ map }) => map?.name.includes('/german-heavy-pixel-art/')), 'any clothes, any weapon')
   const { flameGun } = await import('/core3d/actor/weaponModels.js')
@@ -812,8 +807,9 @@ test('the German rifleman switches texture on his existing animated catalogue mo
   })
   const { ww2 } = await import('/catalog/stories/characters3d.js')
   const story = ww2.find(({ id }) => id === 'nemacki-vojnik-3d')
-  const [feldgrau, original] = story.looks
-  assert.deepEqual(story.looks.map(({ id }) => id), ['feldgrau', 'plava'])
+  const [feldgrau] = story.looks
+  const original = story.looks.at(-1)
+  assert.deepEqual(story.looks.map(({ id }) => id), ['feldgrau', 'feldgrau-dark', 'smedjemaslinasta', 'plava'])
   // and the model of his grenade
   t.mock.method(THREE.ImageBitmapLoader.prototype, 'load', (_url, onLoad) => {
     queueMicrotask(() => onLoad({ width: 4, height: 4 }))
@@ -835,7 +831,7 @@ test('the German rifleman switches texture on his existing animated catalogue mo
   const rifle = view.anim.twoHandedWeapon
   stage.setLook(feldgrau.value)
   const dressed = skin.material
-  assert.ok(dressed.map.name.endsWith('/german-soldier-pixel-art/uniform.webp'))
+  assert.ok(dressed.map.name.endsWith('/german-soldier-pixel-art/uniform-feldgrau-stern.webp'))
   assert.equal(dressed.map.magFilter, THREE.NearestFilter)
   assert.equal(dressed.map.minFilter, THREE.NearestMipmapLinearFilter)
   const bytes = await readFile('.' + dressed.map.name)

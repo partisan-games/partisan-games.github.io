@@ -54,9 +54,9 @@ import numpy as np
 from PIL import Image, ImageDraw
 from blender_tool import blender
 
-# the green grey of the M36 tunic, as dark and grey as it looks right on the lit model (owner, 2026-12-02); the pixel
-# art rifleman's own, 76, 85, 73, looks grey there
-FELDGRAU = np.array([70, 78, 58]) / 255
+# the Wehrmacht's standard feldgrau from 1935 to the end of the war, RAL 6006 Grauoliv (owner, 2026-12-03), as the
+# HEX of docs/references/ww2-yu/nemacke-uniforme/istrazivanje.md: the colour of its paint, as its cloth had none
+FELDGRAU = np.array([0x40, 0x43, 0x3B]) / 255
 
 # each model's recoloured textures, by the name of its embedded texture: which pixels are cloth, by hue, saturation
 # and value, each 0 to 1, and place, x and y as shares of the picture; the box of each part kept as it is (`keep`), as
@@ -86,6 +86,19 @@ MODELS = {
                          # the grey of its paint, without the black between the parts of the picture
                          'cloth': lambda h, s, v, x, y: (s < .3) & (v > .06) & (v < .45), 'contrast': .55},
     },
+}
+
+# the project's own textures, by their file under SOLDIERS, recoloured as MODELS
+FILES = {
+    # the simple rifleman's pixel art cloth (owner, 2026-12-03); his chevron and oak leaves, helmet, gas-mask can,
+    # belt, puttees and rifle as they are
+    'german-lowpoly/pixel-art/uniform.webp': {
+        'out': 'german-lowpoly/feldgrau/uniform.webp',
+        # the olive of his cloth, on the islands of his tunic, sleeves and trousers, below the edge of his helmet
+        'cloth': lambda h, s, v, x, y: (h > .11) & (h < .22) & (s > .07) & (s < .4) & (v > .16) & (v < .51)
+        & ((x < .73) | ((x < .83) & (y > .251 + (x - .723) * .61) & (y < .49))) & (y < .89)
+        & ~((x > .445) & (x < .51) & (y > .49)) & ~((x > .5) & (y > .83)),
+        'contrast': 1},
 }
 
 
@@ -127,3 +140,8 @@ if __name__ == '__main__':
                 os.makedirs(os.path.dirname(out), exist_ok=True)
                 recolor(Image.open(os.path.join(source, texture + '.png')), spec, hands).save(out, lossless=True)
                 print(out)
+    for texture, spec in FILES.items():
+        out = f'{SOLDIERS}/{spec["out"]}'
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        recolor(Image.open(f'{SOLDIERS}/{texture}'), spec, {}).save(out, lossless=True)
+        print(out)
