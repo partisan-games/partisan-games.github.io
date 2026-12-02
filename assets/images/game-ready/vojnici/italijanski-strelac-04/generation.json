@@ -1,0 +1,348 @@
+{
+  "name": "Pešadijski strelac (04) · jednostavniji piksel art sa crnom konturom",
+  "tool": "Built-in OpenAI image_gen",
+  "prompts": "prompts.json",
+  "styleReference": "style-reference.png",
+  "modelStyleInputs": [
+    "assets/images/armies/partizani/vojnici/partizan-14.png",
+    "assets/images/armies/talijani/vojnici/vojnik-01.png"
+  ],
+  "historicalReference": {
+    "index": "docs/references/ww2-yu/italijanske-uniforme/README.md",
+    "illustration": "assets/images/game-ready/vojnici/italijanski-strelac-02/reference-uniform.png",
+    "scope": "Zadržan prethodno istražen sivozeleni poljski komplet sa oznakama Murge, M33, uvijačama i niskim crnim cipelama; nije univerzalna pripadnost svim garnizonima."
+  },
+  "ownerRequest": "Sačuvati verziju 03. Napraviti novog sa manje detalja, jasnom crnom ivicom i krupnijim grupama piksela kroz ceo atlas i oba pogleda.",
+  "cell": [
+    288,
+    224
+  ],
+  "gutter": 4,
+  "anchor": [
+    144,
+    208
+  ],
+  "bounds": [
+    99,
+    28,
+    189,
+    208
+  ],
+  "standingPixels": 180,
+  "pixelsPerMetre": 100,
+  "catalogStatus": "Owner accepted version04 after collar transparency repair; version03 removed at owner request.",
+  "gameIntegration": "Nije povezan sa igrama; postojeće ograničenje izbora hoda/trčanja i simulacije Carcana ostaje Claude-ov posao.",
+  "sha256": {
+    "side-source.png": "054f3557ce5b0b49b9a48e340180583821494f50b33951374dacc221431a9075",
+    "front-source.png": "b755897d5506d28c4e7ef29c7baa6c7242bd3d9fc9ad2804a0be2c480cefd689",
+    "motion-source.png": "f7fcab4d91c596b6579555eea7204030fb5c634ff42c7fa5163b5133c325f77e",
+    "crouch-side-source.png": "ec16651e96d0dbc6f5b6b40c467f88dbfdddf0e9724d5c37f8c39aafaabfea61",
+    "crouch-front-source.png": "dfbd3500ed6cf2eac8920bf92a69d19bb9a35c07ac2d41e0df7fa2f6875d45ee",
+    "rise-source.png": "c4ad36a1bca103ee012ba6c5c586904bdf2b8bca87399a6a4026a52936147d4a",
+    "style-reference.png": "67c711fb4bca1464baaf92be08cb74f6a068511ad6dbab14510f88ac9959532a",
+    "side-opaque.webp": "f7fe93d3703b68932932ba6f7b4fdb59f279ceee1cdcd3dbf9bc48c9452449c9",
+    "front-opaque.webp": "ba616724aee7696f594b0c6a34d2bdd362c530147ecf3ade53fa278dc503056f",
+    "crouchSide-opaque.webp": "d9ceb6018ac0bc5918afa7c8a50859157b40af991aa7fe939d7e407078934a8f",
+    "crouchFront-opaque.webp": "403e67197c07f4eee859fb5bdf13432df3160b5d916982527bbc4be0ad515943",
+    "rise-opaque.webp": "e6f1c56e81875afa409c779f16c9c1eda7e2525208b40b5c5e8fa0f81abef28c",
+    "motion-collar.webp": "77c656d2ba91844beae30c78011d5f0a2f5c95cf5bdb58bf162b840368b664a7"
+  },
+  "registration": "registration.json",
+  "sources": [
+    "side-source.png",
+    "front-source.png",
+    "motion-source.png",
+    "crouch-side-source.png",
+    "crouch-front-source.png",
+    "rise-source.png",
+    "style-reference.png"
+  ],
+  "outputs": [
+    "side-opaque.webp",
+    "front-opaque.webp",
+    "motion-collar.webp",
+    "crouchSide-opaque.webp",
+    "crouchFront-opaque.webp",
+    "rise-opaque.webp"
+  ],
+  "preparation": "Source rectangles, measured row gaps, pivots and per-sheet scales are recorded in registration.json. Portrait sheets: alpha threshold128. Landscape source haze: alpha>=220 and foreground color seeds maxRGB>=70, or alpha>=245 and neutral gray maxRGB>=28/channel range<=3; retain dark contour maxRGB<=14/range<=6 within a 9x9 max-filter dilation of color seeds. Only transparency changes, original RGB kept. Remove detached components smaller than max(12,0.003*largest), and detached horizontal lines wider than80px/high<=3px. NEAREST resampling; standing side/front and motion use180/source first figure height. Kneeling uses matching helmet width in top12% standing-height source band. Rising rows use180/final standing height. Final fall two poses centered by bbox; motion by head; others by lowest20 source-pixel alpha bbox. Feet y208. Rise endpoints reuse the NEW crouch/standing neutral frames exactly. 4px gutters; lossless WebP exact=True. Restore original dark-green RGB in small enclosed transparency holes (<=200 output pixels, 35<=G<70, G>=R/B and G-min(R,B)>=5); keep holes connected to cell boundary transparent. This corrects shadow shades removed by haze extraction, without repainting RGB or changing the silhouette.",
+  "verification": {
+    "rgbaRoundtrip": "6 atlases passed",
+    "transparentGutters": "88 cells passed",
+    "browser": "Not run; owner review",
+    "version03": "Removed after owner accepted version04."
+  },
+  "transparencyHoleCorrections": {
+    "side": 100,
+    "front": 9,
+    "motion": 4150,
+    "crouchSide": 4223,
+    "crouchFront": 4372,
+    "rise": 1371
+  },
+  "catalogUrl": "http://127.0.0.1:8080/pages/catalog.html#2d/vojnici/italijani/pesadijski-strelac-04/bocno",
+  "muzzlePixels": {
+    "side": [
+      224,
+      64
+    ],
+    "front": [
+      144,
+      72
+    ],
+    "crouchSide": [
+      224,
+      116
+    ],
+    "crouchFront": [
+      144,
+      132
+    ]
+  },
+  "alphaRepair": {
+    "reason": "Haze extraction also removed opaque uniform shadows; color-limited hole repair was insufficient.",
+    "method": "For each output cell, close one-pixel breaks in the alpha silhouette with 3x3 max/min filters, flood exterior from cell edges, then restore full opacity inside the closed silhouette. Keep existing exterior alpha and all original RGB unchanged. Open gaps between limbs remain exterior. No color-based opacity tests inside the figure.",
+    "restoredPixels": {
+      "side.webp": 555,
+      "front.webp": 589,
+      "motion.webp": 10166,
+      "crouchSide.webp": 10802,
+      "crouchFront.webp": 12445,
+      "rise.webp": 3746
+    },
+    "validation": "All88 frames checked; original RGB unchanged, lossless RGBA roundtrip, transparent gutters, rise endpoints. Motion16-frame magenta contact sheet reviewed.",
+    "delivery": "Distinct -opaque.webp filenames force a fresh asset URL instead of reusing pre-repair browser image cache."
+  },
+  "collarRepair": {
+    "cause": "Collar notch connected to exterior, missed by global hole filling and small contact sheet review.",
+    "method": "Restore alpha only in measured neck regions: source dark pixels maxRGB<=35, red R>1.5G/R>50, green G>=R+2/G>B+5, or maxRGB>=100. Then fill alpha between opaque extrema per scanline in lower15 rows of each neck region. Original RGB unchanged, all pixels outside recorded regions unchanged.",
+    "frames": [
+      {
+        "row": 0,
+        "column": 0,
+        "roi": [
+          132,
+          56,
+          155,
+          77
+        ],
+        "restored": 0,
+        "darkRestored": 8,
+        "extendedRestored": 0,
+        "interiorScanlineRestored": 2
+      },
+      {
+        "row": 0,
+        "column": 1,
+        "roi": [
+          131,
+          56,
+          154,
+          77
+        ],
+        "restored": 1,
+        "darkRestored": 12,
+        "extendedRestored": 5,
+        "interiorScanlineRestored": 0
+      },
+      {
+        "row": 0,
+        "column": 2,
+        "roi": [
+          131,
+          56,
+          154,
+          77
+        ],
+        "restored": 9,
+        "darkRestored": 10,
+        "extendedRestored": 1,
+        "interiorScanlineRestored": 0
+      },
+      {
+        "row": 0,
+        "column": 3,
+        "roi": [
+          131,
+          56,
+          154,
+          77
+        ],
+        "restored": 0,
+        "darkRestored": 5,
+        "extendedRestored": 1,
+        "interiorScanlineRestored": 4
+      },
+      {
+        "row": 0,
+        "column": 4,
+        "roi": [
+          131,
+          56,
+          154,
+          77
+        ],
+        "restored": 37,
+        "darkRestored": 20,
+        "extendedRestored": 9,
+        "interiorScanlineRestored": 3
+      },
+      {
+        "row": 0,
+        "column": 5,
+        "roi": [
+          131,
+          55,
+          154,
+          76
+        ],
+        "restored": 5,
+        "darkRestored": 12,
+        "extendedRestored": 3,
+        "interiorScanlineRestored": 0
+      },
+      {
+        "row": 0,
+        "column": 6,
+        "roi": [
+          132,
+          56,
+          155,
+          77
+        ],
+        "restored": 2,
+        "darkRestored": 5,
+        "extendedRestored": 0,
+        "interiorScanlineRestored": 0
+      },
+      {
+        "row": 0,
+        "column": 7,
+        "roi": [
+          132,
+          56,
+          155,
+          77
+        ],
+        "restored": 7,
+        "darkRestored": 12,
+        "extendedRestored": 0,
+        "interiorScanlineRestored": 1
+      },
+      {
+        "row": 1,
+        "column": 0,
+        "roi": [
+          131,
+          55,
+          154,
+          76
+        ],
+        "restored": 0,
+        "darkRestored": 6,
+        "extendedRestored": 0,
+        "interiorScanlineRestored": 1
+      },
+      {
+        "row": 1,
+        "column": 1,
+        "roi": [
+          131,
+          87,
+          154,
+          108
+        ],
+        "restored": 48,
+        "darkRestored": 26,
+        "extendedRestored": 6,
+        "interiorScanlineRestored": 13
+      },
+      {
+        "row": 1,
+        "column": 2,
+        "roi": [
+          131,
+          58,
+          154,
+          79
+        ],
+        "restored": 31,
+        "darkRestored": 24,
+        "extendedRestored": 7,
+        "interiorScanlineRestored": 10
+      },
+      {
+        "row": 1,
+        "column": 3,
+        "roi": [
+          133,
+          58,
+          156,
+          79
+        ],
+        "restored": 3,
+        "darkRestored": 5,
+        "extendedRestored": 0,
+        "interiorScanlineRestored": 0
+      },
+      {
+        "row": 1,
+        "column": 4,
+        "roi": [
+          131,
+          61,
+          154,
+          82
+        ],
+        "restored": 1,
+        "darkRestored": 5,
+        "extendedRestored": 0,
+        "interiorScanlineRestored": 0
+      },
+      {
+        "row": 1,
+        "column": 5,
+        "roi": [
+          131,
+          89,
+          154,
+          110
+        ],
+        "restored": 32,
+        "darkRestored": 27,
+        "extendedRestored": 0,
+        "interiorScanlineRestored": 2
+      },
+      {
+        "row": 1,
+        "column": 6,
+        "roi": [
+          130,
+          58,
+          153,
+          79
+        ],
+        "restored": 7,
+        "darkRestored": 4,
+        "extendedRestored": 0,
+        "interiorScanlineRestored": 1
+      },
+      {
+        "row": 1,
+        "column": 7,
+        "roi": [
+          131,
+          58,
+          154,
+          79
+        ],
+        "restored": 30,
+        "darkRestored": 10,
+        "extendedRestored": 10,
+        "interiorScanlineRestored": 5
+      }
+    ],
+    "verified": "All16 neck closeups reviewed at4x against magenta; no transparency through collar. Gutters and lossless RGBA verified. Fresh motion-collar.webp URL and art import collar3."
+  },
+  "ownerApproval": "Owner: konacno je dobar; delete pesadijski-strelac-03."
+}

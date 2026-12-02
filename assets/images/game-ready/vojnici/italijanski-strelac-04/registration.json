@@ -1,0 +1,2659 @@
+{
+  "side": {
+    "source": "side-source.png",
+    "output": "side-opaque.webp",
+    "yCuts": [
+      0,
+      317,
+      621,
+      938,
+      1247
+    ],
+    "scale": 0.6228373702422145,
+    "placements": [
+      {
+        "sourceRect": [
+          0,
+          0,
+          315,
+          317
+        ],
+        "sourceBounds": [
+          105,
+          15,
+          243,
+          304
+        ],
+        "scale": 0.6228373702422145,
+        "sourcePivotX": 164.0,
+        "paste": [
+          107,
+          28
+        ],
+        "outputCell": [
+          0,
+          0
+        ],
+        "visible": [
+          107,
+          28,
+          193,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          315,
+          0,
+          630,
+          317
+        ],
+        "sourceBounds": [
+          105,
+          10,
+          240,
+          304
+        ],
+        "scale": 0.6228373702422145,
+        "sourcePivotX": 164.0,
+        "paste": [
+          107,
+          25
+        ],
+        "outputCell": [
+          1,
+          0
+        ],
+        "visible": [
+          107,
+          25,
+          191,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          630,
+          0,
+          946,
+          317
+        ],
+        "sourceBounds": [
+          105,
+          8,
+          240,
+          304
+        ],
+        "scale": 0.6228373702422145,
+        "sourcePivotX": 164.5,
+        "paste": [
+          107,
+          24
+        ],
+        "outputCell": [
+          2,
+          0
+        ],
+        "visible": [
+          107,
+          24,
+          191,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          946,
+          0,
+          1261,
+          317
+        ],
+        "sourceBounds": [
+          99,
+          16,
+          239,
+          304
+        ],
+        "scale": 0.6228373702422145,
+        "sourcePivotX": 162.5,
+        "paste": [
+          104,
+          29
+        ],
+        "outputCell": [
+          3,
+          0
+        ],
+        "visible": [
+          104,
+          29,
+          191,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          0,
+          317,
+          315,
+          621
+        ],
+        "sourceBounds": [
+          98,
+          15,
+          281,
+          289
+        ],
+        "scale": 0.6228373702422145,
+        "sourcePivotX": 149.5,
+        "paste": [
+          112,
+          37
+        ],
+        "outputCell": [
+          0,
+          1
+        ],
+        "visible": [
+          112,
+          37,
+          226,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          315,
+          317,
+          630,
+          621
+        ],
+        "sourceBounds": [
+          98,
+          15,
+          276,
+          289
+        ],
+        "scale": 0.6228373702422145,
+        "sourcePivotX": 149.5,
+        "paste": [
+          112,
+          37
+        ],
+        "outputCell": [
+          1,
+          1
+        ],
+        "visible": [
+          112,
+          37,
+          223,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          630,
+          317,
+          946,
+          621
+        ],
+        "sourceBounds": [
+          99,
+          17,
+          279,
+          289
+        ],
+        "scale": 0.6228373702422145,
+        "sourcePivotX": 149.5,
+        "paste": [
+          113,
+          39
+        ],
+        "outputCell": [
+          2,
+          1
+        ],
+        "visible": [
+          113,
+          39,
+          225,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          946,
+          317,
+          1261,
+          621
+        ],
+        "sourceBounds": [
+          98,
+          15,
+          280,
+          289
+        ],
+        "scale": 0.6228373702422145,
+        "sourcePivotX": 149.5,
+        "paste": [
+          112,
+          37
+        ],
+        "outputCell": [
+          3,
+          1
+        ],
+        "visible": [
+          112,
+          37,
+          225,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          0,
+          621,
+          315,
+          938
+        ],
+        "sourceBounds": [
+          101,
+          15,
+          240,
+          304
+        ],
+        "scale": 0.6228373702422145,
+        "sourcePivotX": 164.0,
+        "paste": [
+          105,
+          28
+        ],
+        "outputCell": [
+          0,
+          2
+        ],
+        "visible": [
+          106,
+          28,
+          192,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          315,
+          621,
+          630,
+          938
+        ],
+        "sourceBounds": [
+          104,
+          22,
+          265,
+          306
+        ],
+        "scale": 0.6228373702422145,
+        "sourcePivotX": 167.0,
+        "paste": [
+          105,
+          31
+        ],
+        "outputCell": [
+          1,
+          2
+        ],
+        "visible": [
+          105,
+          31,
+          205,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          630,
+          621,
+          946,
+          938
+        ],
+        "sourceBounds": [
+          92,
+          41,
+          250,
+          306
+        ],
+        "scale": 0.6228373702422145,
+        "sourcePivotX": 162.0,
+        "paste": [
+          100,
+          43
+        ],
+        "outputCell": [
+          2,
+          2
+        ],
+        "visible": [
+          100,
+          43,
+          198,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          946,
+          621,
+          1261,
+          938
+        ],
+        "sourceBounds": [
+          96,
+          18,
+          242,
+          306
+        ],
+        "scale": 0.6228373702422145,
+        "sourcePivotX": 158.5,
+        "paste": [
+          105,
+          29
+        ],
+        "outputCell": [
+          3,
+          2
+        ],
+        "visible": [
+          105,
+          29,
+          196,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          0,
+          938,
+          315,
+          1247
+        ],
+        "sourceBounds": [
+          91,
+          10,
+          255,
+          293
+        ],
+        "scale": 0.6228373702422145,
+        "sourcePivotX": 157.5,
+        "paste": [
+          103,
+          32
+        ],
+        "outputCell": [
+          0,
+          3
+        ],
+        "visible": [
+          103,
+          32,
+          205,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          315,
+          938,
+          610,
+          1247
+        ],
+        "sourceBounds": [
+          74,
+          51,
+          251,
+          293
+        ],
+        "scale": 0.6228373702422145,
+        "sourcePivotX": 124.5,
+        "paste": [
+          113,
+          57
+        ],
+        "outputCell": [
+          1,
+          3
+        ],
+        "visible": [
+          113,
+          57,
+          223,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          610,
+          938,
+          915,
+          1247
+        ],
+        "sourceBounds": [
+          40,
+          128,
+          297,
+          284
+        ],
+        "scale": 0.6228373702422145,
+        "sourcePivotX": 168.5,
+        "paste": [
+          64,
+          111
+        ],
+        "outputCell": [
+          2,
+          3
+        ],
+        "visible": [
+          64,
+          111,
+          224,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          915,
+          938,
+          1261,
+          1247
+        ],
+        "sourceBounds": [
+          31,
+          220,
+          334,
+          284
+        ],
+        "scale": 0.6228373702422145,
+        "sourcePivotX": 182.5,
+        "paste": [
+          50,
+          168
+        ],
+        "outputCell": [
+          3,
+          3
+        ],
+        "visible": [
+          50,
+          168,
+          239,
+          208
+        ]
+      }
+    ]
+  },
+  "front": {
+    "source": "front-source.png",
+    "output": "front-opaque.webp",
+    "yCuts": [
+      0,
+      367,
+      724,
+      1093,
+      1448
+    ],
+    "scale": 0.5325443786982249,
+    "placements": [
+      {
+        "sourceRect": [
+          0,
+          0,
+          272,
+          367
+        ],
+        "sourceBounds": [
+          80,
+          16,
+          256,
+          354
+        ],
+        "scale": 0.5325443786982249,
+        "sourcePivotX": 155.0,
+        "paste": [
+          104,
+          28
+        ],
+        "outputCell": [
+          0,
+          0
+        ],
+        "visible": [
+          104,
+          28,
+          198,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          272,
+          0,
+          543,
+          367
+        ],
+        "sourceBounds": [
+          68,
+          12,
+          246,
+          354
+        ],
+        "scale": 0.5325443786982249,
+        "sourcePivotX": 142.5,
+        "paste": [
+          104,
+          26
+        ],
+        "outputCell": [
+          1,
+          0
+        ],
+        "visible": [
+          104,
+          26,
+          199,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          543,
+          0,
+          814,
+          367
+        ],
+        "sourceBounds": [
+          59,
+          12,
+          236,
+          354
+        ],
+        "scale": 0.5325443786982249,
+        "sourcePivotX": 131.0,
+        "paste": [
+          106,
+          26
+        ],
+        "outputCell": [
+          2,
+          0
+        ],
+        "visible": [
+          106,
+          26,
+          200,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          814,
+          0,
+          1086,
+          367
+        ],
+        "sourceBounds": [
+          46,
+          17,
+          219,
+          354
+        ],
+        "scale": 0.5325443786982249,
+        "sourcePivotX": 119.5,
+        "paste": [
+          105,
+          29
+        ],
+        "outputCell": [
+          3,
+          0
+        ],
+        "visible": [
+          105,
+          29,
+          197,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          0,
+          367,
+          272,
+          724
+        ],
+        "sourceBounds": [
+          84,
+          14,
+          210,
+          343
+        ],
+        "scale": 0.5325443786982249,
+        "sourcePivotX": 157.0,
+        "paste": [
+          105,
+          33
+        ],
+        "outputCell": [
+          0,
+          1
+        ],
+        "visible": [
+          105,
+          33,
+          172,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          272,
+          367,
+          543,
+          724
+        ],
+        "sourceBounds": [
+          78,
+          13,
+          198,
+          343
+        ],
+        "scale": 0.5325443786982249,
+        "sourcePivotX": 144.5,
+        "paste": [
+          109,
+          32
+        ],
+        "outputCell": [
+          1,
+          1
+        ],
+        "visible": [
+          109,
+          32,
+          173,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          543,
+          367,
+          814,
+          724
+        ],
+        "sourceBounds": [
+          59,
+          18,
+          185,
+          343
+        ],
+        "scale": 0.5325443786982249,
+        "sourcePivotX": 132.0,
+        "paste": [
+          105,
+          35
+        ],
+        "outputCell": [
+          2,
+          1
+        ],
+        "visible": [
+          105,
+          35,
+          172,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          814,
+          367,
+          1086,
+          724
+        ],
+        "sourceBounds": [
+          51,
+          19,
+          175,
+          343
+        ],
+        "scale": 0.5325443786982249,
+        "sourcePivotX": 122.0,
+        "paste": [
+          106,
+          35
+        ],
+        "outputCell": [
+          3,
+          1
+        ],
+        "visible": [
+          106,
+          35,
+          172,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          0,
+          724,
+          272,
+          1093
+        ],
+        "sourceBounds": [
+          80,
+          12,
+          253,
+          350
+        ],
+        "scale": 0.5325443786982249,
+        "sourcePivotX": 156.0,
+        "paste": [
+          104,
+          28
+        ],
+        "outputCell": [
+          0,
+          2
+        ],
+        "visible": [
+          104,
+          28,
+          196,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          272,
+          724,
+          543,
+          1093
+        ],
+        "sourceBounds": [
+          63,
+          26,
+          241,
+          350
+        ],
+        "scale": 0.5325443786982249,
+        "sourcePivotX": 144.5,
+        "paste": [
+          101,
+          35
+        ],
+        "outputCell": [
+          1,
+          2
+        ],
+        "visible": [
+          101,
+          35,
+          196,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          543,
+          724,
+          814,
+          1093
+        ],
+        "sourceBounds": [
+          48,
+          50,
+          224,
+          351
+        ],
+        "scale": 0.5325443786982249,
+        "sourcePivotX": 132.0,
+        "paste": [
+          99,
+          48
+        ],
+        "outputCell": [
+          2,
+          2
+        ],
+        "visible": [
+          99,
+          48,
+          193,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          814,
+          724,
+          1086,
+          1093
+        ],
+        "sourceBounds": [
+          40,
+          20,
+          220,
+          352
+        ],
+        "scale": 0.5325443786982249,
+        "sourcePivotX": 118.0,
+        "paste": [
+          102,
+          31
+        ],
+        "outputCell": [
+          3,
+          2
+        ],
+        "visible": [
+          102,
+          31,
+          198,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          0,
+          1093,
+          271,
+          1448
+        ],
+        "sourceBounds": [
+          66,
+          16,
+          249,
+          312
+        ],
+        "scale": 0.5325443786982249,
+        "sourcePivotX": 131.5,
+        "paste": [
+          109,
+          50
+        ],
+        "outputCell": [
+          0,
+          3
+        ],
+        "visible": [
+          109,
+          50,
+          206,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          271,
+          1093,
+          490,
+          1448
+        ],
+        "sourceBounds": [
+          8,
+          82,
+          194,
+          310
+        ],
+        "scale": 0.5325443786982249,
+        "sourcePivotX": 101.0,
+        "paste": [
+          94,
+          87
+        ],
+        "outputCell": [
+          1,
+          3
+        ],
+        "visible": [
+          94,
+          87,
+          193,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          490,
+          1093,
+          750,
+          1448
+        ],
+        "sourceBounds": [
+          13,
+          124,
+          239,
+          308
+        ],
+        "scale": 0.5325443786982249,
+        "sourcePivotX": 126.0,
+        "paste": [
+          84,
+          110
+        ],
+        "outputCell": [
+          2,
+          3
+        ],
+        "visible": [
+          84,
+          110,
+          204,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          750,
+          1093,
+          1086,
+          1448
+        ],
+        "sourceBounds": [
+          12,
+          214,
+          315,
+          300
+        ],
+        "scale": 0.5325443786982249,
+        "sourcePivotX": 163.5,
+        "paste": [
+          63,
+          162
+        ],
+        "outputCell": [
+          3,
+          3
+        ],
+        "visible": [
+          63,
+          162,
+          224,
+          208
+        ]
+      }
+    ]
+  },
+  "motion": {
+    "source": "motion-source.png",
+    "output": "motion-collar.webp",
+    "yCuts": [
+      0,
+      253,
+      509,
+      765,
+      1024
+    ],
+    "scale": 0.759493670886076,
+    "placements": [
+      {
+        "sourceRect": [
+          0,
+          0,
+          384,
+          253
+        ],
+        "sourceBounds": [
+          166,
+          8,
+          303,
+          245
+        ],
+        "scale": 0.759493670886076,
+        "sourcePivotX": 228.5,
+        "paste": [
+          97,
+          28
+        ],
+        "outputCell": [
+          0,
+          0
+        ],
+        "visible": [
+          97,
+          28,
+          201,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          384,
+          0,
+          768,
+          253
+        ],
+        "sourceBounds": [
+          148,
+          8,
+          284,
+          245
+        ],
+        "scale": 0.759493670886076,
+        "sourcePivotX": 212.0,
+        "paste": [
+          95,
+          28
+        ],
+        "outputCell": [
+          1,
+          0
+        ],
+        "visible": [
+          95,
+          28,
+          198,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          768,
+          0,
+          1152,
+          253
+        ],
+        "sourceBounds": [
+          132,
+          8,
+          259,
+          245
+        ],
+        "scale": 0.759493670886076,
+        "sourcePivotX": 183.0,
+        "paste": [
+          105,
+          28
+        ],
+        "outputCell": [
+          2,
+          0
+        ],
+        "visible": [
+          105,
+          28,
+          200,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          1152,
+          0,
+          1536,
+          253
+        ],
+        "sourceBounds": [
+          96,
+          8,
+          243,
+          245
+        ],
+        "scale": 0.759493670886076,
+        "sourcePivotX": 168.0,
+        "paste": [
+          89,
+          28
+        ],
+        "outputCell": [
+          3,
+          0
+        ],
+        "visible": [
+          89,
+          28,
+          201,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          0,
+          253,
+          384,
+          509
+        ],
+        "sourceBounds": [
+          166,
+          10,
+          303,
+          247
+        ],
+        "scale": 0.759493670886076,
+        "sourcePivotX": 228.0,
+        "paste": [
+          97,
+          28
+        ],
+        "outputCell": [
+          4,
+          0
+        ],
+        "visible": [
+          97,
+          28,
+          200,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          384,
+          253,
+          768,
+          509
+        ],
+        "sourceBounds": [
+          157,
+          10,
+          284,
+          248
+        ],
+        "scale": 0.759493670886076,
+        "sourcePivotX": 212.5,
+        "paste": [
+          102,
+          27
+        ],
+        "outputCell": [
+          5,
+          0
+        ],
+        "visible": [
+          102,
+          27,
+          198,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          768,
+          253,
+          1152,
+          509
+        ],
+        "sourceBounds": [
+          121,
+          10,
+          259,
+          247
+        ],
+        "scale": 0.759493670886076,
+        "sourcePivotX": 183.5,
+        "paste": [
+          97,
+          28
+        ],
+        "outputCell": [
+          6,
+          0
+        ],
+        "visible": [
+          97,
+          28,
+          202,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          1152,
+          253,
+          1536,
+          509
+        ],
+        "sourceBounds": [
+          93,
+          10,
+          243,
+          247
+        ],
+        "scale": 0.759493670886076,
+        "sourcePivotX": 168.5,
+        "paste": [
+          87,
+          28
+        ],
+        "outputCell": [
+          7,
+          0
+        ],
+        "visible": [
+          87,
+          28,
+          201,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          0,
+          509,
+          384,
+          765
+        ],
+        "sourceBounds": [
+          138,
+          6,
+          310,
+          244
+        ],
+        "scale": 0.759493670886076,
+        "sourcePivotX": 253.0,
+        "paste": [
+          57,
+          27
+        ],
+        "outputCell": [
+          0,
+          1
+        ],
+        "visible": [
+          57,
+          27,
+          188,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          384,
+          509,
+          768,
+          765
+        ],
+        "sourceBounds": [
+          102,
+          6,
+          302,
+          202
+        ],
+        "scale": 0.759493670886076,
+        "sourcePivotX": 230.0,
+        "paste": [
+          47,
+          59
+        ],
+        "outputCell": [
+          1,
+          1
+        ],
+        "visible": [
+          47,
+          59,
+          199,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          768,
+          509,
+          1152,
+          765
+        ],
+        "sourceBounds": [
+          91,
+          6,
+          266,
+          241
+        ],
+        "scale": 0.759493670886076,
+        "sourcePivotX": 209.5,
+        "paste": [
+          54,
+          30
+        ],
+        "outputCell": [
+          2,
+          1
+        ],
+        "visible": [
+          54,
+          30,
+          187,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          1152,
+          509,
+          1536,
+          765
+        ],
+        "sourceBounds": [
+          87,
+          9,
+          240,
+          244
+        ],
+        "scale": 0.759493670886076,
+        "sourcePivotX": 189.0,
+        "paste": [
+          67,
+          30
+        ],
+        "outputCell": [
+          3,
+          1
+        ],
+        "visible": [
+          67,
+          30,
+          183,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          0,
+          765,
+          384,
+          1024
+        ],
+        "sourceBounds": [
+          126,
+          9,
+          310,
+          240
+        ],
+        "scale": 0.759493670886076,
+        "sourcePivotX": 253.0,
+        "paste": [
+          48,
+          33
+        ],
+        "outputCell": [
+          4,
+          1
+        ],
+        "visible": [
+          48,
+          33,
+          188,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          384,
+          765,
+          768,
+          1024
+        ],
+        "sourceBounds": [
+          93,
+          9,
+          302,
+          202
+        ],
+        "scale": 0.759493670886076,
+        "sourcePivotX": 230.0,
+        "paste": [
+          40,
+          61
+        ],
+        "outputCell": [
+          5,
+          1
+        ],
+        "visible": [
+          40,
+          61,
+          199,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          768,
+          765,
+          1152,
+          1024
+        ],
+        "sourceBounds": [
+          117,
+          9,
+          265,
+          243
+        ],
+        "scale": 0.759493670886076,
+        "sourcePivotX": 210.0,
+        "paste": [
+          73,
+          30
+        ],
+        "outputCell": [
+          6,
+          1
+        ],
+        "visible": [
+          73,
+          30,
+          185,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          1152,
+          765,
+          1536,
+          1024
+        ],
+        "sourceBounds": [
+          67,
+          9,
+          243,
+          243
+        ],
+        "scale": 0.759493670886076,
+        "sourcePivotX": 191.0,
+        "paste": [
+          50,
+          30
+        ],
+        "outputCell": [
+          7,
+          1
+        ],
+        "visible": [
+          50,
+          30,
+          184,
+          208
+        ]
+      }
+    ]
+  },
+  "crouchSide": {
+    "source": "crouch-side-source.png",
+    "output": "crouchSide-opaque.webp",
+    "yCuts": [
+      0,
+      259,
+      507,
+      768,
+      1024
+    ],
+    "scale": 0.5437469105289174,
+    "placements": [
+      {
+        "sourceRect": [
+          0,
+          0,
+          384,
+          259
+        ],
+        "sourceBounds": [
+          105,
+          9,
+          288,
+          247
+        ],
+        "scale": 0.5437469105289174,
+        "sourcePivotX": 196.5,
+        "paste": [
+          94,
+          79
+        ],
+        "outputCell": [
+          0,
+          0
+        ],
+        "visible": [
+          94,
+          79,
+          194,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          384,
+          0,
+          768,
+          259
+        ],
+        "sourceBounds": [
+          106,
+          7,
+          288,
+          247
+        ],
+        "scale": 0.5437469105289174,
+        "sourcePivotX": 197.0,
+        "paste": [
+          95,
+          78
+        ],
+        "outputCell": [
+          1,
+          0
+        ],
+        "visible": [
+          95,
+          78,
+          194,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          768,
+          0,
+          1152,
+          259
+        ],
+        "sourceBounds": [
+          105,
+          15,
+          288,
+          247
+        ],
+        "scale": 0.5437469105289174,
+        "sourcePivotX": 196.5,
+        "paste": [
+          94,
+          82
+        ],
+        "outputCell": [
+          2,
+          0
+        ],
+        "visible": [
+          94,
+          82,
+          194,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          1152,
+          0,
+          1536,
+          259
+        ],
+        "sourceBounds": [
+          105,
+          13,
+          288,
+          247
+        ],
+        "scale": 0.5437469105289174,
+        "sourcePivotX": 196.5,
+        "paste": [
+          94,
+          81
+        ],
+        "outputCell": [
+          3,
+          0
+        ],
+        "visible": [
+          94,
+          81,
+          194,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          0,
+          259,
+          384,
+          507
+        ],
+        "sourceBounds": [
+          102,
+          13,
+          334,
+          238
+        ],
+        "scale": 0.5437469105289174,
+        "sourcePivotX": 185.0,
+        "paste": [
+          99,
+          86
+        ],
+        "outputCell": [
+          0,
+          1
+        ],
+        "visible": [
+          99,
+          86,
+          225,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          384,
+          259,
+          768,
+          507
+        ],
+        "sourceBounds": [
+          106,
+          11,
+          334,
+          238
+        ],
+        "scale": 0.5437469105289174,
+        "sourcePivotX": 187.0,
+        "paste": [
+          100,
+          85
+        ],
+        "outputCell": [
+          1,
+          1
+        ],
+        "visible": [
+          100,
+          85,
+          224,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          768,
+          259,
+          1152,
+          507
+        ],
+        "sourceBounds": [
+          102,
+          14,
+          333,
+          238
+        ],
+        "scale": 0.5437469105289174,
+        "sourcePivotX": 184.5,
+        "paste": [
+          99,
+          86
+        ],
+        "outputCell": [
+          2,
+          1
+        ],
+        "visible": [
+          99,
+          86,
+          225,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          1152,
+          259,
+          1536,
+          507
+        ],
+        "sourceBounds": [
+          103,
+          13,
+          334,
+          238
+        ],
+        "scale": 0.5437469105289174,
+        "sourcePivotX": 184.5,
+        "paste": [
+          100,
+          86
+        ],
+        "outputCell": [
+          3,
+          1
+        ],
+        "visible": [
+          100,
+          86,
+          226,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          0,
+          507,
+          384,
+          768
+        ],
+        "sourceBounds": [
+          106,
+          9,
+          294,
+          248
+        ],
+        "scale": 0.5437469105289174,
+        "sourcePivotX": 200.0,
+        "paste": [
+          93,
+          78
+        ],
+        "outputCell": [
+          0,
+          2
+        ],
+        "visible": [
+          93,
+          78,
+          195,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          384,
+          507,
+          768,
+          768
+        ],
+        "sourceBounds": [
+          105,
+          26,
+          289,
+          248
+        ],
+        "scale": 0.5437469105289174,
+        "sourcePivotX": 197.0,
+        "paste": [
+          94,
+          87
+        ],
+        "outputCell": [
+          1,
+          2
+        ],
+        "visible": [
+          94,
+          87,
+          194,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          768,
+          507,
+          1152,
+          768
+        ],
+        "sourceBounds": [
+          106,
+          20,
+          291,
+          248
+        ],
+        "scale": 0.5437469105289174,
+        "sourcePivotX": 198.5,
+        "paste": [
+          94,
+          84
+        ],
+        "outputCell": [
+          2,
+          2
+        ],
+        "visible": [
+          94,
+          84,
+          195,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          1152,
+          507,
+          1536,
+          768
+        ],
+        "sourceBounds": [
+          107,
+          9,
+          290,
+          248
+        ],
+        "scale": 0.5437469105289174,
+        "sourcePivotX": 198.5,
+        "paste": [
+          94,
+          78
+        ],
+        "outputCell": [
+          3,
+          2
+        ],
+        "visible": [
+          94,
+          78,
+          194,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          0,
+          768,
+          384,
+          1024
+        ],
+        "sourceBounds": [
+          96,
+          10,
+          302,
+          229
+        ],
+        "scale": 0.5437469105289174,
+        "sourcePivotX": 210.0,
+        "paste": [
+          82,
+          89
+        ],
+        "outputCell": [
+          0,
+          3
+        ],
+        "visible": [
+          82,
+          89,
+          194,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          384,
+          768,
+          760,
+          1024
+        ],
+        "sourceBounds": [
+          52,
+          31,
+          318,
+          230
+        ],
+        "scale": 0.5437469105289174,
+        "sourcePivotX": 188.5,
+        "paste": [
+          70,
+          100
+        ],
+        "outputCell": [
+          1,
+          3
+        ],
+        "visible": [
+          70,
+          100,
+          215,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          760,
+          768,
+          1120,
+          1024
+        ],
+        "sourceBounds": [
+          34,
+          74,
+          328,
+          231
+        ],
+        "scale": 0.5437469105289174,
+        "sourcePivotX": 181.0,
+        "paste": [
+          64,
+          123
+        ],
+        "outputCell": [
+          2,
+          3
+        ],
+        "visible": [
+          64,
+          123,
+          224,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          1120,
+          768,
+          1536,
+          1024
+        ],
+        "sourceBounds": [
+          16,
+          140,
+          378,
+          221
+        ],
+        "scale": 0.5437469105289174,
+        "sourcePivotX": 197.0,
+        "paste": [
+          46,
+          164
+        ],
+        "outputCell": [
+          3,
+          3
+        ],
+        "visible": [
+          46,
+          164,
+          243,
+          208
+        ]
+      }
+    ]
+  },
+  "crouchFront": {
+    "source": "crouch-front-source.png",
+    "output": "crouchFront-opaque.webp",
+    "yCuts": [
+      0,
+      260,
+      510,
+      773,
+      1024
+    ],
+    "scale": 0.4751934456076468,
+    "placements": [
+      {
+        "sourceRect": [
+          0,
+          0,
+          384,
+          260
+        ],
+        "sourceBounds": [
+          120,
+          12,
+          318,
+          251
+        ],
+        "scale": 0.4751934456076468,
+        "sourcePivotX": 227.0,
+        "paste": [
+          93,
+          94
+        ],
+        "outputCell": [
+          0,
+          0
+        ],
+        "visible": [
+          93,
+          94,
+          187,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          384,
+          0,
+          768,
+          260
+        ],
+        "sourceBounds": [
+          121,
+          6,
+          318,
+          252
+        ],
+        "scale": 0.4751934456076468,
+        "sourcePivotX": 227.0,
+        "paste": [
+          94,
+          91
+        ],
+        "outputCell": [
+          1,
+          0
+        ],
+        "visible": [
+          94,
+          91,
+          188,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          768,
+          0,
+          1152,
+          260
+        ],
+        "sourceBounds": [
+          121,
+          1,
+          318,
+          252
+        ],
+        "scale": 0.4751934456076468,
+        "sourcePivotX": 227.5,
+        "paste": [
+          93,
+          89
+        ],
+        "outputCell": [
+          2,
+          0
+        ],
+        "visible": [
+          93,
+          89,
+          187,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          1152,
+          0,
+          1536,
+          260
+        ],
+        "sourceBounds": [
+          121,
+          12,
+          317,
+          251
+        ],
+        "scale": 0.4751934456076468,
+        "sourcePivotX": 227.0,
+        "paste": [
+          94,
+          94
+        ],
+        "outputCell": [
+          3,
+          0
+        ],
+        "visible": [
+          94,
+          94,
+          187,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          0,
+          260,
+          384,
+          510
+        ],
+        "sourceBounds": [
+          128,
+          8,
+          253,
+          245
+        ],
+        "scale": 0.4751934456076468,
+        "sourcePivotX": 194.5,
+        "paste": [
+          112,
+          95
+        ],
+        "outputCell": [
+          0,
+          1
+        ],
+        "visible": [
+          112,
+          95,
+          171,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          384,
+          260,
+          768,
+          510
+        ],
+        "sourceBounds": [
+          131,
+          8,
+          253,
+          245
+        ],
+        "scale": 0.4751934456076468,
+        "sourcePivotX": 194.5,
+        "paste": [
+          114,
+          95
+        ],
+        "outputCell": [
+          1,
+          1
+        ],
+        "visible": [
+          114,
+          95,
+          172,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          768,
+          260,
+          1152,
+          510
+        ],
+        "sourceBounds": [
+          129,
+          8,
+          253,
+          245
+        ],
+        "scale": 0.4751934456076468,
+        "sourcePivotX": 194.5,
+        "paste": [
+          113,
+          95
+        ],
+        "outputCell": [
+          2,
+          1
+        ],
+        "visible": [
+          113,
+          95,
+          172,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          1152,
+          260,
+          1536,
+          510
+        ],
+        "sourceBounds": [
+          129,
+          8,
+          253,
+          245
+        ],
+        "scale": 0.4751934456076468,
+        "sourcePivotX": 194.5,
+        "paste": [
+          113,
+          95
+        ],
+        "outputCell": [
+          3,
+          1
+        ],
+        "visible": [
+          113,
+          95,
+          172,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          0,
+          510,
+          384,
+          773
+        ],
+        "sourceBounds": [
+          117,
+          4,
+          319,
+          251
+        ],
+        "scale": 0.4751934456076468,
+        "sourcePivotX": 195.0,
+        "paste": [
+          107,
+          91
+        ],
+        "outputCell": [
+          0,
+          2
+        ],
+        "visible": [
+          107,
+          91,
+          203,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          384,
+          510,
+          768,
+          773
+        ],
+        "sourceBounds": [
+          120,
+          27,
+          314,
+          251
+        ],
+        "scale": 0.4751934456076468,
+        "sourcePivotX": 195.0,
+        "paste": [
+          108,
+          102
+        ],
+        "outputCell": [
+          1,
+          2
+        ],
+        "visible": [
+          108,
+          102,
+          200,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          768,
+          510,
+          1152,
+          773
+        ],
+        "sourceBounds": [
+          120,
+          10,
+          315,
+          251
+        ],
+        "scale": 0.4751934456076468,
+        "sourcePivotX": 195.0,
+        "paste": [
+          108,
+          93
+        ],
+        "outputCell": [
+          2,
+          2
+        ],
+        "visible": [
+          108,
+          93,
+          201,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          1152,
+          510,
+          1536,
+          773
+        ],
+        "sourceBounds": [
+          123,
+          10,
+          315,
+          251
+        ],
+        "scale": 0.4751934456076468,
+        "sourcePivotX": 195.0,
+        "paste": [
+          110,
+          93
+        ],
+        "outputCell": [
+          3,
+          2
+        ],
+        "visible": [
+          110,
+          93,
+          201,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          0,
+          773,
+          384,
+          1024
+        ],
+        "sourceBounds": [
+          85,
+          10,
+          312,
+          239
+        ],
+        "scale": 0.4751934456076468,
+        "sourcePivotX": 233.0,
+        "paste": [
+          74,
+          99
+        ],
+        "outputCell": [
+          0,
+          3
+        ],
+        "visible": [
+          74,
+          99,
+          182,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          384,
+          773,
+          768,
+          1024
+        ],
+        "sourceBounds": [
+          60,
+          38,
+          331,
+          236
+        ],
+        "scale": 0.4751934456076468,
+        "sourcePivotX": 220.5,
+        "paste": [
+          68,
+          114
+        ],
+        "outputCell": [
+          1,
+          3
+        ],
+        "visible": [
+          68,
+          114,
+          197,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          768,
+          773,
+          1152,
+          1024
+        ],
+        "sourceBounds": [
+          25,
+          104,
+          350,
+          228
+        ],
+        "scale": 0.4751934456076468,
+        "sourcePivotX": 187.5,
+        "paste": [
+          67,
+          149
+        ],
+        "outputCell": [
+          2,
+          3
+        ],
+        "visible": [
+          67,
+          149,
+          221,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          1152,
+          773,
+          1536,
+          1024
+        ],
+        "sourceBounds": [
+          25,
+          124,
+          364,
+          228
+        ],
+        "scale": 0.4751934456076468,
+        "sourcePivotX": 194.5,
+        "paste": [
+          63,
+          159
+        ],
+        "outputCell": [
+          3,
+          3
+        ],
+        "visible": [
+          63,
+          159,
+          224,
+          208
+        ]
+      }
+    ]
+  },
+  "rise": {
+    "source": "rise-source.png",
+    "output": "rise-opaque.webp",
+    "yCuts": [
+      0,
+      496,
+      1024
+    ],
+    "scale": [
+      0.4017857142857143,
+      0.3964757709251101
+    ],
+    "placements": [
+      {
+        "outputCell": [
+          0,
+          0
+        ],
+        "reuseNewFrame": "crouchSide.webp row0 column0",
+        "visible": [
+          94,
+          79,
+          194,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          384,
+          0,
+          768,
+          496
+        ],
+        "sourceBounds": [
+          68,
+          62,
+          337,
+          465
+        ],
+        "scale": 0.4017857142857143,
+        "sourcePivotX": 175.0,
+        "paste": [
+          101,
+          46
+        ],
+        "outputCell": [
+          1,
+          0
+        ],
+        "visible": [
+          101,
+          46,
+          209,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          768,
+          0,
+          1152,
+          496
+        ],
+        "sourceBounds": [
+          100,
+          41,
+          326,
+          465
+        ],
+        "scale": 0.4017857142857143,
+        "sourcePivotX": 169.5,
+        "paste": [
+          116,
+          38
+        ],
+        "outputCell": [
+          2,
+          0
+        ],
+        "visible": [
+          116,
+          38,
+          207,
+          208
+        ]
+      },
+      {
+        "outputCell": [
+          3,
+          0
+        ],
+        "reuseNewFrame": "side.webp row0 column0",
+        "visible": [
+          107,
+          28,
+          193,
+          208
+        ]
+      },
+      {
+        "outputCell": [
+          0,
+          1
+        ],
+        "reuseNewFrame": "crouchFront.webp row0 column0",
+        "visible": [
+          93,
+          94,
+          187,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          384,
+          496,
+          768,
+          1024
+        ],
+        "sourceBounds": [
+          89,
+          68,
+          330,
+          483
+        ],
+        "scale": 0.3964757709251101,
+        "sourcePivotX": 169.5,
+        "paste": [
+          112,
+          43
+        ],
+        "outputCell": [
+          1,
+          1
+        ],
+        "visible": [
+          112,
+          43,
+          208,
+          208
+        ]
+      },
+      {
+        "sourceRect": [
+          768,
+          496,
+          1152,
+          1024
+        ],
+        "sourceBounds": [
+          78,
+          50,
+          322,
+          483
+        ],
+        "scale": 0.3964757709251101,
+        "sourcePivotX": 172.5,
+        "paste": [
+          107,
+          36
+        ],
+        "outputCell": [
+          2,
+          1
+        ],
+        "visible": [
+          107,
+          36,
+          204,
+          208
+        ]
+      },
+      {
+        "outputCell": [
+          3,
+          1
+        ],
+        "reuseNewFrame": "front.webp row0 column0",
+        "visible": [
+          104,
+          28,
+          198,
+          208
+        ]
+      }
+    ]
+  }
+}

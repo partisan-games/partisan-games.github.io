@@ -52,6 +52,8 @@ Igra i katalog dele jedan atlas sa dovoljno detalja za najveći uobičajeni prik
 - **Odvojeni deo** (cev, kupola) uporedi sa starim crtežom u sklopu celog aktera; ne razvlači ga nezavisno po širini i visini da popuni pravougaonik.
 - **Telo, pokretni delovi i efekti su odvojeni.** Metak i plamen izlaze iz stvarne cevi; bomba ostaje u šaci do otpuštanja; ogledanje prati ceo sklop i tačke događaja. Rov i teren nisu deo figure. Pri paljbi spreda cev gleda ka posmatraču, pa nema letećih metaka, samo bljesak i zvuk.
 - **Atlas** ima najmanje 4 providna piksela oko svake ćelije (`gutter`), da susedni rub ne izađe kao crta pri uvećanju. Alfu i rubove proveri na neprozirnoj podlozi; slab generisani veo ukloni na izvoru, ne razmerom u rendereru.
+- **Providnost unutar figure.** Uklanjanje generisanog vela prema boji može izbrisati i tamne senke uniforme (potvrđeno na atlasu italijanskog strelca 04). Sačuvaj neprozirnu unutrašnjost siluete; provera samih razmaka nije dovoljna. Pregledaj sve kadrove na jarkoj kontrastnoj podlozi, uz očuvane otvorene razmake između udova i opreme.
+- Otvor povezan sa spoljašnjom pozadinom neće otkriti popunjavanje zatvorenih rupa: na istom atlasu tako je ostala izbrisana kragna. Kragnu, šake i uske spojeve proveri i u uvećanju kroz svaki kadar; umanjeni pregled celog kompleta nije dovoljan.
 - **Tenk** ima vožnju sa gusenicama koje stoje dok stoji, prate smer i ponavljaju se bez skoka. Posada na vozilu ima prirodan odnos glave, tela i vozila, bez karikaturalnog uvećanja. Propeler menja projekciju oko osovine, ne okreće se kao ploča.
 - **Završna poza** mora reći igraču šta se desilo: rupe na zidu ostaju dok zid stoji, pogođeni komandir pada preko kupole i ostaje vidljiv.
 
