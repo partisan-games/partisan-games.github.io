@@ -17,6 +17,7 @@ Lokalni Blender 4.5.1 LTS je u `C:\Program Files\Blender Foundation\Blender 4.5\
 | Konteksti igara | [KONTEKST](KONTEKST.md) | Okvir, priča, pravila, protivnici i prihvaćeni izbori svake igre. |
 | Ugao 2D arta | [Indeks prikaza](../assets/images/armies/index.csv) | Oznake za izbor bočnih, gornjih i drugih prikaza, uz same slike. |
 | Art | [ART](ART.md) | Pravila izrade, pripreme i povezivanja arta. |
+| Dorada 3D likova | [3D-DORADA](3D-DORADA.md) | Geometrija, tekstura, pokreti koje Mixamo nema i provera rigovanih likova. |
 | Statistike modela | [STATISTIKE](STATISTIKE.md) | Stvarni podaci tenkova, vozila, aviona, brodova i topova, kao izvor vrednosti u kodu. |
 | Arhitektura | [ARHITEKTURA](ARHITEKTURA.md) | Odgovornosti zajedničkog engine-a, obrasci i ograničenja. |
 | UI | [UI](UI.md) | Odobravanje elemenata i tekstova, prozori, komande, naslovna i novčići. |

@@ -15,7 +15,6 @@ Trajni spisak otvorenih poslova i ideja; završene stavke se uklanjaju, ovaj dok
 | 8 | [AR-08](#ar-08) | UV leđa i pregled nabora na Savinoj odeći | Claude, Codex | 🔄 In progress |
 | 9 | [AR-09](#ar-09) | Siva uniforma slovenačkog partizana za jednog 3D partizana | Vlasnik, Claude | 📋 TODO |
 | 10 | [AR-10](#ar-10) | Mira po uzoru partizanke sa ilustracije: futrola, bela majica, dugmad i džepovi, bele čarape | Claude, Codex | 🔄 In progress |
-| 11 | [OR-02](#or-02) | Mirino pucanje iz MP40, napravljeno od njenog stava | Claude | 🔄 In progress |
 
 
 ## Održavanje plana
@@ -103,11 +102,3 @@ Uzor za [Miru](../core3d/actor/derived/ww2/PartisanWomen.js) je partizanka desno
 - [x] Codex precrtao [zajedničko lice i kosu](../assets/models/character/soldier/woman-suit/mira-head.webp) za oba izgleda, prema licu desne partizanke. Materijali lica i kose su 5, 8 i 10; stare mape `-2.jpg` ostaju na cipelama i beloj majici. Izvornik ugrađene mape kože čuva prirodan vrat, bez belih površina majice; poreklo, promptovi i maske su u [metapodacima](../assets/images/sources/partizani/mira-pixel-art/generation.json).
 - [ ] **Claude:** u [prepare-partisan-women.py](../scripts/prepare-partisan-women.py) ukloniti proceduralno crtanje džepova za `woman-suit` (`MODELS['woman-suit']['pockets']` / `sew_pockets`) i očuvati autorske mape `*-4-art.webp` i `mira-head.webp` pri ponovnoj pripremi. Skripta trenutno piše JPG fajlove, pa nove zasebne WebP mape ostaju zaštićene. Uskladiti povezivanje autorskog lica sa materijalima 5/8/10 ako se izgled prenosi iz kataloga u zajednički opis; koža lica nije materijal cipela 2. Proveriti ponovno pripremanje bez gubitka novog arta, bele majice, čarapa i cokula.
 - [ ] Sve provereno izbliza sa četiri strane u katalogu.
-
-<a id="or-02"></a>
-### OR-02 · Mirino pucanje iz MP40
-
-[Mira](../core3d/actor/derived/ww2/PartisanWomen.js) stoji u svom stavu `Woman Idle`, a puca pokretom puške, pa joj napad ne liči na stav. Mixamo nema pucanje iz MP40, pa se pravi kao rafal mitraljeza ([burstClip](../core3d/actor/characters/burstClip.js)): njen stav, zadržan u mestu, protresen trzajem svakog metka duž cevi.
-
-- [x] Rafal MP40 napravljen od Mirinog stava, istom tehnikom kao rafal mitraljeza, sa trzajem i brzinom paljbe MP40.
-- [ ] Provereno izbliza u katalogu, stojeći i u pokretu.
