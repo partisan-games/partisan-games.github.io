@@ -53,6 +53,18 @@ test('a submachine gun is carried as a rifle, but fires bursts by its own firear
   assert.equal(armedWith(rifleman, weapons.rifle).firearm, rifleman.firearm)
 })
 
+test('one armed already, given another gun, stands, moves and fires as his own with it, not as with the first', async() => {
+  const { description: rifleman } = await import('/core3d/actor/derived/ww2/Partisan.js')
+  const rearmed = armedWith(armedWith(rifleman, weapons.mg42), weapons.rifle)
+  assert.deepEqual(rearmed.animDict, rifleman.animDict)
+  assert.deepEqual(rearmed.model.animDict, rifleman.model.animDict)
+  assert.equal(rearmed.firearm, rifleman.firearm)
+  assert.equal(rearmed.twoHandedWeapon, weapons.rifle)
+  const { mira } = await import('/core3d/actor/derived/ww2/PartisanWomen.js')
+  assert.equal(mira.description.animDict.attack, 'Woman Idle Burst', 'she fires her MP40 as she stands with it')
+  assert.equal(armedWith(mira.description, weapons.rifle).animDict.attack, 'Firing Rifle', 'and a rifle as a rifle')
+})
+
 test('with bare hands a character stands, walks and runs with nothing in its hands', () => {
   assert.deepEqual(misfits({ animDict: bareHandClips }), [])
 })

@@ -1,43 +1,46 @@
 import * as THREE from 'three'
 
-/**
- * The clip a figure fires a burst of a machine gun by, standing as it stands with it, which Mixamo has none of: its
- * stance, `Machine Gun Idle`, held still, shaken along the gun by each recoil, which drives the gun back, while the
- * gunner pushes it forward against it (owner, 2026-12-02): the hands give most, the back bends under them, the head
- * nods, the hips hardly move. It loops while the burst lasts and fires at its first kick, as the gun is already where it fires
- * from.
- */
-export const burstName = 'Machine Gun Burst'
-const stanceName = 'Machine Gun Idle'
+/** Seconds into a burst when its first kick is strongest, when its first shot leaves, as its flash shows. */
+export const firstKick = .033
 
 /**
- * Seconds from one kick to the next, two shots of an MG 42, whose every other shot falls on a kick; the gun fires
- * faster, but a frame shows no more.
+ * Each kick of a burst, as a share of its strongest, so that the burst does not tick evenly; and how a kick goes, as
+ * when in it and how far: the recoil drives the gun back, then the shooter's push brings it forward a little past where
+ * it was, and it settles by the next.
  */
-const kickEvery = .1
-/** Seconds into the clip when its first kick is strongest, when its first shot leaves, as its flash shows. */
-export const firstKick = .033
-/**
- * Each kick, as when in it and how far, of the strongest: the recoil drives the gun back, then the gunner's push brings
- * it forward a little past where it was, and it settles.
- */
-const phases = [[0, 0], [firstKick, 1], [.066, -.4], [kickEvery, 0]]
-/** Each kick of the clip as a share of the strongest, so that the burst does not tick evenly. */
 const kicks = [1, .6, .9, .7, 1, .65]
+const phases = [[0, 0], [firstKick, 1], [.066, -.4]]
+
+/** The back bent by a kick, the same in every burst: the neck goes back, the head nods some 1°. */
+const bentBack = { Spine: [-.37, 0, .43], Spine1: [-.37, 0, .43], Spine2: [-.37, 0, .43], Neck: [.5, -.18, -.47] }
+
 /**
- * The strongest kick, as Mixamo's crouched burst moves a body (owner, 2026-12-02): the turns of the bones, in degrees
- * about each one's own axes, that bend the back so that the neck goes 1 cm straight back, nod the head 1° and take
- * both hands 2 cm back along the gun, as solved on the stance of Jela; any figure of a Mixamo rig moves alike.
+ * The clips a figure fires a burst by standing as it stands with its gun, which Mixamo has none of, each made of its
+ * stance held still and shaken along the gun by each recoil, the hands giving most, the back bending under them, the
+ * hips hardly moving (owner, 2026-12-02). A burst loops while it lasts and fires at its first kick, as the gun is
+ * already where it fires from. Each names its `stance`; `kickEvery`, the seconds from one kick to the next; `kick`, the
+ * turns of the bones at the strongest kick, in degrees about each one's own axes, as solved on the stance; `hipsBack`,
+ * how far the hips go back then, in centimetres; and `strength`, the share of it the burst shakes by.
  */
-const kick = { Spine: [-.37, 0, .43], Spine1: [-.37, 0, .43], Spine2: [-.37, 0, .43], Neck: [.5, -.18, -.47],
-  RightArm: [-.39, .05, 5.12], RightForeArm: [.21, 0, -3], LeftArm: [2.03, 1.2, .35], LeftForeArm: [1.47, 0, -.28] }
-/** How far the strongest kick takes the hips back, in centimetres: they hardly give, the back bends above them. */
-const hipsBack = .2
-/**
- * The share of `kick` the clip shakes by, so that the gun swings some 20 mm back and forth in the burst, nearer the 11
- * mm of Mixamo's crouched burst (owner, 2026-12-02).
- */
-const strength = .75
+const bursts = {
+  /**
+   * An MG 42 from the hip: every other shot falls on a kick, as the gun fires faster than a frame shows; the hands go
+   * 2 cm back along the gun at the strongest, the neck 1 cm, as solved on the stance of Jela, and the burst shakes by
+   * three quarters of it, so the gun swings some 20 mm, nearer the 11 mm of Mixamo's crouched burst.
+   */
+  'Machine Gun Burst': { stance: 'Machine Gun Idle', kickEvery: .1, hipsBack: .2, strength: .75, kick: { ...bentBack,
+    RightArm: [-.39, .05, 5.12], RightForeArm: [.21, 0, -3], LeftArm: [2.03, 1.2, .35], LeftForeArm: [1.47, 0, -.28] } },
+  /**
+   * Mira's MP40 at her stance (owner, 2026-12-02): each shot a kick, at the gun's 525 shots a minute, lighter than a
+   * machine gun's, the hands 1 cm back along the gun and the neck 0.7 cm, as solved on her stance; a pull of its trigger
+   * fires as long as the clip lasts, six shots.
+   */
+  'Woman Idle Burst': { stance: 'Woman Idle', kickEvery: 60 / 525, hipsBack: .1, strength: 1, kick: { ...bentBack,
+    RightArm: [.88, .25, 2.37], RightForeArm: [-.01, 0, -.88], LeftArm: [1.01, 1.08, -.07], LeftForeArm: [-1.48, 0, -.89] } },
+}
+
+/** Whether `name` is a burst made of its stance, which fires from where the gun already is. */
+export const isBurst = name => name in bursts
 
 const degree = Math.PI / 180
 const tilt = new THREE.Euler()
@@ -50,17 +53,17 @@ const turned = (pose, [x, y, z], share) => new THREE.Quaternion().fromArray(pose
 /** `pose`, the hips' position as an array, `back` centimetres back, as the figure faces +z. */
 const moved = ([x, y, z], back) => [x, y, z - back]
 
-/** A track of `name` whose value is `pose` at rest and `kicked(pose, share)` through each kick. */
-function shaken(track, pose, kicked) {
-  const keys = kicks.flatMap((force, i) => phases.slice(0, -1).map(([at, share]) => [i * kickEvery + at,
-    share ? kicked(pose, force * share * strength) : pose]))
-  keys.push([kicks.length * kickEvery, pose])
-  return new track.constructor(track.name, keys.map(([time]) => time), keys.flatMap(([, value]) => value))
-}
-
-/** The burst of `stance`, the clip a figure stands with its machine gun by. */
-export function burstOf(stance) {
+/** The burst `name` of `bursts`, made of `stance`, the clip it names. */
+export function burstOf(name, stance) {
+  const { kickEvery, kick, hipsBack, strength } = bursts[name]
   const duration = kicks.length * kickEvery
+  /** A track of `track`'s name whose value is `pose` at rest and `kicked(pose, share)` through each kick. */
+  const shaken = (track, pose, kicked) => {
+    const keys = kicks.flatMap((force, i) => phases.map(([at, share]) => [i * kickEvery + at,
+      share ? kicked(pose, force * share * strength) : pose]))
+    keys.push([duration, pose])
+    return new track.constructor(track.name, keys.map(([time]) => time), keys.flatMap(([, value]) => value))
+  }
   const tracks = stance.tracks.map(track => {
     const pose = Array.from(track.createInterpolant().evaluate(0))
     const [, bone, property] = track.name.match(/mixamorig(\w+)\.(\w+)$/) ?? []
@@ -68,12 +71,12 @@ export function burstOf(stance) {
     if (bone === 'Hips' && property === 'position') return shaken(track, pose, (rest, share) => moved(rest, share * hipsBack))
     return new track.constructor(track.name, [0, duration], [...pose, ...pose])
   })
-  return new THREE.AnimationClip(burstName, duration, tracks)
+  return new THREE.AnimationClip(name, duration, tracks)
 }
 
 /** The clips a model's motions name that are made of others, each the clip it is made of. */
-export const sourceOf = name => name === burstName ? stanceName : name
+export const sourceOf = name => bursts[name]?.stance ?? name
 
 /** `clips` with the ones made of them that `names` name. */
-export const withMadeClips = (clips, names) => !names.includes(burstName) ? clips
-  : [...clips, burstOf(clips.find(clip => clip.name === stanceName))]
+export const withMadeClips = (clips, names) => [...clips, ...[...new Set(names)].filter(isBurst)
+  .map(name => burstOf(name, clips.find(clip => clip.name === bursts[name].stance)))]

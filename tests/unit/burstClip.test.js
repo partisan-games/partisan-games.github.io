@@ -3,13 +3,16 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import * as THREE from 'three'
 import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js'
-import { burstName, firstKick, sourceOf, withMadeClips } from '/core3d/actor/characters/burstClip.js'
+import { firstKick, sourceOf, withMadeClips } from '/core3d/actor/characters/burstClip.js'
 import { aimedAnimations, shotMoments } from '/core3d/actor/characters/CharacterModel.js'
+import { firearmOf } from '/core/gameplay/Firearm.js'
 
-const stance = async() => {
-  const file = await readFile('assets/models/character/soldier/animations/Machine Gun Idle.fbx')
+const burstName = 'Machine Gun Burst'
+
+const stance = async(name = 'Machine Gun Idle') => {
+  const file = await readFile(`assets/models/character/soldier/animations/${name}.fbx`)
   const [clip] = new FBXLoader().parse(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength), '').animations
-  return Object.assign(clip, { name: 'Machine Gun Idle' })
+  return Object.assign(clip, { name })
 }
 
 test('a standing machine gun burst is the stance shaken back and forth by the recoil, firing at its first kick in a loop', async() => {
@@ -30,4 +33,15 @@ test('a standing machine gun burst is the stance shaken back and forth by the re
   const animDict = { attack: burstName }
   assert.equal(aimedAnimations(clips, animDict).find(clip => clip.name === burstName), burst)
   assert.equal(shotMoments(clips, animDict).attack, firstKick, 'its first shot at its first kick')
+})
+
+test('Mira fires her MP40 by her stance shaken at each shot, as long as a pull of its trigger lasts', async() => {
+  const name = 'Woman Idle Burst'
+  assert.equal(sourceOf(name), 'Woman Idle')
+  const burst = withMadeClips([await stance('Woman Idle')], ['Woman Idle', name]).find(clip => clip.name === name)
+  const angle = time => new THREE.Quaternion().fromArray(burst.tracks.find(each => each.name.endsWith('RightArm.quaternion'))
+    .createInterpolant().evaluate(time))
+  assert.ok(angle(firstKick).angleTo(angle(0)) > 0, 'her arms give to the kick')
+  const firearm = firearmOf('mp40')
+  assert.ok(Math.abs(burst.duration / firearm.repeat - 6) < 1e-6, `a kick at each of six shots: ${burst.duration}`)
 })

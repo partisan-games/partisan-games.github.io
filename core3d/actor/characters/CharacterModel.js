@@ -7,7 +7,7 @@ import { getSize } from '/core3d/helpers.js'
 import optionalEffect, { failOptionalEffect } from '/core/io/optionalEffect.js'
 import wreckFire from './wreckFire.js'
 import BarrelFlash, { barrelFlashes } from '/core3d/actor/BarrelFlash.js'
-import { burstName, firstKick } from './burstClip.js'
+import { firstKick, isBurst } from './burstClip.js'
 
 /** The clips played once and held at their end; every other clip loops. */
 const once = ['attack', 'crouchAttack', 'attack2', 'special', 'salute', 'throw', 'jump', 'hit', 'dead']
@@ -54,7 +54,7 @@ const measured = new WeakMap()
  * burst made of the stance is aimed from the start and fires at its first kick.
  */
 function firingMoments(clip) {
-  if (clip.name === burstName) return { aimed: 0, shot: firstKick }
+  if (isBurst(clip.name)) return { aimed: 0, shot: firstKick }
   if (measured.has(clip)) return measured.get(clip)
   const { tracks } = clip
   const hand = tracks.find(track => /RightHand\.quaternion$/.test(track.name))
@@ -130,7 +130,7 @@ function heldInAim(clip) {
  * fires from where the gun already is and would pause in each of its loops.
  */
 export function aimedAnimations(animations, animDict) {
-  const firing = firingStates.map(name => animDict[name]).filter(name => name !== burstName)
+  const firing = firingStates.map(name => animDict[name]).filter(name => !isBurst(name))
   return animations.map(clip => firing.includes(clip.name) ? heldInAim(clip) : clip)
 }
 

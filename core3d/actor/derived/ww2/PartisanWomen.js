@@ -153,7 +153,8 @@ export const mira = capped(wearing(carrying(holding(idling(woman('woman-suit', {
     [suitChest]: 'teget-pantalone-2.jpg', [suitTop]: 'teget-pantalone-4.jpg' } },
 }), 'Woman Idle'), [
   [rifle, { along: -.03, up: -.006, aside: .022, pitch: 3 * degree, yaw: -8 * degree }],
-  [mp40, { along: .145, up: .03, aside: .008, pitch: 4 * degree, yaw: -14 * degree }],
+  // she fires it as she stands with it, a burst shaken by its recoil (owner, 2026-12-02)
+  [{ ...mp40, clips: { attack: 'Woman Idle Burst' } }, { along: .145, up: .03, aside: .008, pitch: 4 * degree, yaw: -14 * degree }],
 ]), mp40), holsterModels, mesh => wearHolster(mesh, { around: -.7 })), {
   look: 'sutjeska', fit: 1.05, back: 0, shift: { size: .93, up: -.018, forward: .002 }, tuckHair: true,
 })

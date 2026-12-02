@@ -5,7 +5,7 @@
  * holds whose clips fit it (`carries`); a character without one has its hands `free`.
  */
 export const clipHands = Object.fromEntries(Object.entries({
-  longGun: ['Rifle Idle', 'Rifle Aiming Idle', 'Woman Idle', 'Crouching Idle', 'Rifle Walk', 'Walking', 'Rifle Run',
+  longGun: ['Rifle Idle', 'Rifle Aiming Idle', 'Woman Idle', 'Woman Idle Burst', 'Crouching Idle', 'Rifle Walk', 'Walking', 'Rifle Run',
     'Rifle Run Aim', 'Crouched Run', 'Firing Rifle', 'Fire Rifle Crouch'],
   machineGun: ['Machine Gun Idle', 'Machine Gun Walk', 'Machine Gun Burst', 'Crouch Rapid Fire'],
   pistol: ['Pistol Walk', 'Pistol Run', 'Shooting'],
