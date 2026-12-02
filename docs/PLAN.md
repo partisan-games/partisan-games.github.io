@@ -13,7 +13,7 @@ Trajni spisak otvorenih poslova i ideja; završene stavke se uklanjaju, ovaj dok
 | 6 | [AR-06](#ar-06) | Ranac SS vojnika za jednog 3D partizana ili partizanku | Vlasnik, Claude | 📋 TODO |
 | 7 | [AR-07](#ar-07) | Pregled teksture strelca sa ševronom u katalogu | Codex | 📋 TODO |
 | 8 | [AR-08](#ar-08) | Pregled Savine odeće sa naborima | Codex | 🔄 In progress |
-| 9 | [AR-09](#ar-09) | Pregled sive varijacije Nikoletine | Codex | 🔄 In progress |
+| 9 | [AR-09](#ar-09) | Dorada geometrije i mat materijala Nikoletine | Claude, Vlasnik | 🔄 In progress |
 | 10 | [AR-10](#ar-10) | Mira po uzoru partizanke sa ilustracije: futrola, bela majica, dugmad i džepovi, bele čarape | Claude, Codex | 🔄 In progress |
 
 
@@ -77,11 +77,15 @@ Nacrtana [Pixel art tekstura](../assets/models/character/soldier/german-lowpoly/
 - [ ] Posle dozvole za browser proveriti nabore i šavove izbliza i u pokretu u katalogu, posebno zatvoreni panel leđa pri hodu i čučnju, izgled kape i prelaz na braon varijantu; browser nije pokrenut prema [DOCS-u](DOCS.md).
 
 <a id="ar-09"></a>
-### AR-09 · Pregled sive varijacije Nikoletine
+### AR-09 · Dorada geometrije i mat materijala Nikoletine
 
 [Nikoletina · Siva · Pixel art](http://127.0.0.1:8080/pages/catalog.html#3d/vojnici/partizani/nikoletina/siva-pixel-art), po izboru vlasnika, dobio je novu sivu bluzu i kapu, tamne pantalone i malu trobojku ispod postojeće petokrake. Sačuvani su model, lice i postojeći kroj; to je varijacija prema bojama [uzora](references/ww2-yu/partizanske-uniforme/uniforme1.jpg), a ne novi model njegovog kaputa i triglavke. Oznake na tabli su različiti činovi i odlikovanje, pa nisu prenete kao jedan komplet ([tumačenje izvora](references/ww2-yu/partizanske-uniforme/README.md)). [Tekstura](../assets/models/character/soldier/soviet-partisan/nikoletina-grey-pixel-art.webp), izvori, promptovi i maske u odeljku `greyVariation` [metapodataka](../assets/images/sources/partizani/nikoletina-pixel-art/generation.json), i [Blender pregled](../assets/images/sources/partizani/nikoletina-pixel-art/grey-uniform-preview.webp) sa četiri strane i izbliza su pripremljeni; resursi se učitavaju preko lokalnog servera.
 
-- [ ] Posle dozvole vlasnika prema [DOCS-u](DOCS.md) proveriti sivu varijaciju u katalogu sa četiri strane i u pokretu: šavove bluze i pantalona, položaj oznake kape, lice bez crte ispod levog oka u obe pixel art varijacije, promenu oružja i povratak na prethodne izglede. Lice je provereno u [Blenderu](../assets/images/sources/partizani/nikoletina-pixel-art/cheek-cleanup-preview.webp); browser nije pokrenut.
+Vlasnikov nalaz: geometrija je previše prosta, a materijal previše svetli i ne deluje mat.
+
+- [ ] **Claude:** pregledati geometriju i normale [modela](../assets/models/character/soldier/soviet-partisan/model.fbx), posebno lice i prelaze površina, i pripremiti predlog dorade koja ublažava previše grube oblike. Sačuvati UV raspored, kostur i animacije; izbor drugog modela dogovoriti sa vlasnikom.
+- [ ] **Claude:** proveriti stvarni materijal sive varijacije u [registraciji kataloga](../catalog/stories/characters3d.js), [izgledu](../core3d/actor/derived/ww2/nikoletinaLook.js) i svetlu kataloga. Ispraviti preveliku svetlinu i sjaj tako da tkanina deluje mat; uporediti pre/posle pod istim svetlom i proveriti ostale izglede istog modela.
+- [ ] **Vlasnik:** završni vizuelni pregled u katalogu, sa četiri strane i u pokretu: geometrija lica, mat izgled tkanine, šavovi, oznaka kape, oči, promena oružja i povratak na prethodne izglede. Vlasnik preuzima vizuelne provere; Codex ne pokreće browser. Dosadašnji [Blender pregled](../assets/images/sources/partizani/nikoletina-pixel-art/cheek-cleanup-preview.webp) nije potvrda da su ovi nalazi rešeni.
 
 <a id="ar-10"></a>
 ### AR-10 · Mira po uzoru partizanke sa ilustracije
