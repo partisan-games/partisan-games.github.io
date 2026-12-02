@@ -44,5 +44,77 @@
     "triangles": 5964,
     "meshes": 2,
     "materialDrawsAfterGrouping": 10
+  },
+  "clothingFolds": {
+    "tool": "image_gen.imagegen",
+    "prompt": "Use case: style-transfer. Production diffuse/albedo clothing UV maps for a realistic pixel-art 3D partisan game character.\nImage 1 is the EDIT TARGET, two EXACT SQUARE PANELS side by side in a 2:1 canvas. LEFT panel is olive wool jacket texture; RIGHT panel is grey-brown wool trousers texture. Image 2 is a TECHNICAL UV placement guide for those exact two panels, same canvas registration; its colored islands identify garment surfaces but its wire lines and colors must NOT be copied. Image 3 is STYLE ONLY, the approved pixel-art rendering language; do not copy its camouflage, symbols, garments or UV layout.\nPaint subtle, readable small folds, soft material shadows and thin seams onto the existing nearly flat two maps. Preserve their base hues exactly: jacket muted olive around RGB 83,88,52; trousers warm grey-brown around RGB 94,91,82. Use a calm single-color wool base covering most fabric, plus 2-3 close darker/lighter tones, no more than about 10-15% luminance variation. Clear small stepped PIXEL CLUSTERS, no smooth gradients, no photographic fiber noise. Make the cloth feel worn and substantial, not glossy.\nUse the actual UV guide for all details: jacket front is upper-left broad torso island with central opening, jacket back next to it upper-center; long detached sleeves occupy right-middle/lower-right of LEFT panel. Add sparing vertical drape from shoulders and waist, small elbow folds, subtle underarm creases, modest collar and cuff edges and existing closing seam. Trousers' TWO long leg islands occupy LOWER HALF of RIGHT panel; add quiet vertical fabric drape, a few short angular knee and ankle folds and thin side seams. Leave upper half of right panel its original flat neutral base.\nPreserve every island's exact location, proportions, orientation and scale. Do not rearrange anything. Texture color continues outside UV boundaries to prevent gaps; do not turn this into cutout clothing on a dark background. Keep the clothing shapes readable through local subtle shading rather than broad diagonal stripe bands. No patches or camouflage-like mottling, no heavy black seam outlines, no dramatic baked directional lighting, no large fake shadows.\nDo not draw faces, hands, belts, hats, stars, badges, letters, logos, numbers, weapons, medals or new pockets. Do not change palette, clothing identity or canvas composition. No wireframe lines, borders, labels or text.\nOutput ONLY the two square texture maps side by side on the original 2:1 canvas, full bleed. Draw details at an effective 256x256 pixel-art density per panel, so the intended small clusters survive scaling to that size.",
+    "source": "clothing-folds-source.png",
+    "editTargets": [
+      "assets/models/character/soldier/partisan-lowpoly/savo-pixel-art/uniform.webp",
+      "assets/models/character/soldier/partisan-lowpoly/savo-pixel-art/trousers.webp"
+    ],
+    "outputs": [
+      "uniform-folds.webp",
+      "trousers-folds.webp"
+    ],
+    "registration": "catalog/stories/characters3d.js: savoPixelLook only; other looks retain original maps.",
+    "preparation": {
+      "uvTool": "Existing extract-uv.py on the original FBX; output temporary JSON.",
+      "panels": "Generated sheet split into two equal square panels: left uniform, right trousers.",
+      "size": [
+        256,
+        256
+      ],
+      "resize": "NEAREST",
+      "denoise": "MedianFilter(3)",
+      "palette": {
+        "colors": 16,
+        "method": "MEDIANCUT",
+        "dither": "NONE"
+      },
+      "masks": [
+        "uniform-folds-mask.png",
+        "trousers-folds-mask.png"
+      ],
+      "maskRule": "Rasterize UV triangles per material. All navy.blue triangles; army.green only centroids 1.05 < world Z < 2.03. Dilate permitted mask 3 pixels, subtract protected army.green triangles dilated 2 pixels. Preserve [124,124,132,132] for collapsed back-panel UV. Composite against original maps outside masks.",
+      "format": "RGB lossless WebP, exact=True, method=6."
+    },
+    "preserved": "Original FBX, UVs, skeleton, face/hair maps, red star, original maps and brown look unchanged.",
+    "limitation": "Existing savoBlouse.js closes the back using triangles whose UV vertices all map to (0.5,0.5). That central panel cannot carry spatially varying folds without a UV/code change; its existing color is deliberately preserved.",
+    "preview": {
+      "tool": "Blender 4.5.1 CPU Cycles, nearest filtering; 12 samples, 640x800.",
+      "geometry": "Existing shapeSavoBlouse applied to a transient FBXLoader clone; existing OBJExporter exports material groups for offline viewing. No model files or game logic changed.",
+      "catalog": "Browser not run; permission remains required by DOCS.md.",
+      "files": [
+        "clothing-folds-preview.webp",
+        "clothing-folds-comparison.webp"
+      ],
+      "inspection": "Front/back checked on existing catalogue-shaped geometry in Blender; folds and thin seams visible, face/cap unchanged. Left/right in comparison are before/after. Browser not run."
+    },
+    "cost": {
+      "textureSize": [
+        256,
+        256
+      ],
+      "newClothingMaps": 2,
+      "estimatedRGBABytes": 524288,
+      "geometryChanges": 0,
+      "additionalDrawCalls": 0,
+      "baseline": "Model metadata: 5964 triangles, two meshes, ten material groups. This edit adds no geometry or materials."
+    },
+    "sha256": {
+      "assets/images/sources/partizani/savo-pixel-art/clothing-folds-source.png": "79c0313003db80e9f4d30c6714c5999306438223d7824a576b64b1e1660ecb03",
+      "assets/images/sources/partizani/savo-pixel-art/uniform-folds-mask.png": "333f057bd70e2ffa66430ccd6e45784d314ddc831c8f970780bbcb88580ea372",
+      "assets/images/sources/partizani/savo-pixel-art/trousers-folds-mask.png": "3953980212f5e620aa4ea3a82b866d3d99682873f021056ff9c1c02c3b1b0551",
+      "assets/models/character/soldier/partisan-lowpoly/model.fbx": "d4191c7ea3b555e44efb3e903a8aa9e412ad0e689170ce158ebdecf3d78e6f5b",
+      "assets/models/character/soldier/partisan-lowpoly/savo-pixel-art/uniform.webp": "9094d751fe3b5ecae996a055cc199ce65bc0b882c2c71181f061c715d07570f5",
+      "assets/models/character/soldier/partisan-lowpoly/savo-pixel-art/trousers.webp": "072ca575a29d55418cef25c968b77f89e147f35c099aac91b1127eaf700ac9aa",
+      "assets/models/character/soldier/partisan-lowpoly/savo-pixel-art/uniform-folds.webp": "08a1b3c79df5fafdc740558f17f99778d33662bdb62004d9a3278c6be61d1767",
+      "assets/models/character/soldier/partisan-lowpoly/savo-pixel-art/trousers-folds.webp": "b26674c1fd5f44151ee22ca6672c5c3f6f629dbaaf1afd6bcc5d2e978848387c",
+      "assets/models/character/soldier/partisan-lowpoly/savo-pixel-art/face.webp": "979d7f0f57af39e464fab9b7b98759ce6fa7542c4d3338b040490ed241b16186",
+      "assets/models/character/soldier/partisan-lowpoly/savo-pixel-art/hair-and-leather.webp": "f8131300ee2cb576bb34570ca225ed692982c5ca567888888ec88c90d81e5509",
+      "assets/images/sources/partizani/savo-pixel-art/clothing-folds-preview.webp": "c95d8cd3a6eb239b18234f152d98b141cd0fac3abb69d51c584f23da99413d82",
+      "assets/images/sources/partizani/savo-pixel-art/clothing-folds-comparison.webp": "85536f1614583bdc0f241b7c3fb6d4f868d3be09c857a3fe4f592840667d7b7c"
+    }
   }
 }

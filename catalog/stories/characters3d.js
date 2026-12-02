@@ -91,7 +91,10 @@ const savoPixelMaps = {
   brown: 'partisan-lowpoly/savo-pixel-art/hair-and-leather.webp',
   'navy.blue': 'partisan-lowpoly/savo-pixel-art/trousers.webp',
 }
-const savoPixelLook = { ...pixelOutfitLook(savoPixelMaps, { useMapColors: true, shape: shapeSavoBlouse }), uniform: { ...savaUniform, name: 'Maslinasta bluza, sivosmeđe pantalone i partizanska kapa' } }
+const savoPixelLook = { ...pixelOutfitLook({ ...savoPixelMaps,
+  'army.green': 'partisan-lowpoly/savo-pixel-art/uniform-folds.webp',
+  'navy.blue': 'partisan-lowpoly/savo-pixel-art/trousers-folds.webp',
+}, { useMapColors: true, shape: shapeSavoBlouse }), uniform: { ...savaUniform, name: 'Maslinasta bluza, sivosmeđe pantalone i partizanska kapa' } }
 const brownSavoPixel = pixelOutfitLook({
   ...savoPixelMaps, 'army.green': 'partisan-lowpoly/savo-pixel-art/uniform-brown.webp',
 }, { useMapColors: true, shape: shapeSavoBlouse })
