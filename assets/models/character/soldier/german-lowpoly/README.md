@@ -11,3 +11,5 @@ U katalogu: Vojnici › Nemci › Strelac; u igri još nije.
 [Tekstura](pixel-art/uniform.webp), 512 × 512, lossless WebP: sivozelena odeća sa praznom kragnom, rukavima i kopčom, bez simbola i oznaka po zahtevu vlasnika. Novi crtež je zaseban izgled [Pixel art](http://127.0.0.1:8080/pages/catalog.html#3d/vojnici/nemci/strelac/pixel-art); izvorni izgled ostaje dostupan. Registracija koristi postojeću zamenu mapa u katalogu.
 
 [Poreklo, promptovi, priprema i hashovi](pixel-art/generation.json) čuvaju izvorni ugrađeni atlas i generisane izvornike. [Pregled sa tri strane](pixel-art/preview.webp) napravljen je u Blenderu; nije provera kataloga niti animacija. Geometrija, UV, kostur i pokreti su sačuvani. Model sa 732 trougla i jednim materijalom ne traži dodatno smanjenje geometrije za pojedinačni prikaz u katalogu.
+
+[Izraz lica izbliza](pixel-art/face-preview.webp): hladniji i suroviji pogled, spuštene obrve i blagi prezir u ustima. Dorada je ograničena na [masku očiju, obrva i usta](pixel-art/face-expression-mask.png); svi pikseli ostatka teksture ostaju isti.

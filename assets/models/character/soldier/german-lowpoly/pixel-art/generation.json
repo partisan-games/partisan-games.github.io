@@ -10,8 +10,8 @@
     512
   ],
   "runtimeTexture": "uniform.webp",
-  "ownerInstruction": "bez oznaka i simbola",
-  "appearance": "Plain grey-green field clothing, dark plain collar and helmet, dark leather equipment, khaki gaiters. All rank, unit, breast and collar symbols omitted at owner's explicit request. Fictional reconstruction, not a documented individual.",
+  "ownerInstruction": "bez oznaka i simbola; neprijatelji moraju imati bar blago zlokobne i krvolocne face",
+  "appearance": "Plain grey-green field clothing, dark plain collar and helmet, dark leather equipment, khaki gaiters. All rank, unit, breast and collar symbols omitted at owner's explicit request. Fictional reconstruction, not a documented individual. Face expression refined with cold hostile eyes, a hard frown and restrained contempt.",
   "sources": {
     "model": "Owner-provided Mixamo rig; ../README.md. Embedded JPEG extracted unchanged for UV registration.",
     "style": [
@@ -40,6 +40,25 @@
       "output": "cloth-source.png",
       "prompt": "Edit the attached flat pixel-art UV texture atlas. Change ONLY the grey-green uniform FABRIC islands (jacket front, jacket back, paired sleeve panels, trouser panels and lower jacket panels). All other pixels, the face, hair, hands, belt, pockets on the belt, metal pieces, helmet, shoes, gaiters, wood parts and background MUST remain exactly unchanged in size, position, color and detail. Preserve the exact canvas shape and ALL island edges and UV registration. No rearrangement, rotations or borders.\n\nThe current fabric has too many high-contrast broad diagonal zigzag folds: these create a camouflage-like striped pattern when wrapped on a 3D model. Replace those fabric interiors with CALM SOLID GREY-GREEN WOOL. Use a single base medium muted grey-green color over almost all the fabric. Only sparse, small, VERY LOW CONTRAST angular pixel folds near elbows, armpits, pocket edges and knee seams: at most about 5% luminance change. Delete the broad diagonal bands and mottled/striped shapes entirely, especially on both sleeves and the jacket back. Keep thin material-colored outlines of existing seams, jacket buttons, plain collar, pocket flaps and pleats in exactly the same places. No thick black outlines. The 3D lighting will supply the volume. Do not paint ambient occlusion gradients or lighting into the fabric.\nMaintain the current sharply drawn realistic PIXEL ART visual language; deliberate flat pixel clusters, no smooth gradients, no photoreal textures, no noise. No markings, symbols, insignia, logos, emblems, text or numbers anywhere. Output the same full-bleed flat square atlas.",
       "purpose": "Calmer wool; remove broad folds resembling camouflage on the 3D model."
+    },
+    {
+      "output": "face-expression-source.png",
+      "input": {
+        "source": "cloth-source.png",
+        "crop": [
+          0,
+          0,
+          660,
+          315
+        ]
+      },
+      "prompt": "Use case: precise-object-edit.\nThis image is a cropped FACE UV TEXTURE of an existing low-poly adult game character, not a portrait. Modify only the eyes, eyebrows and mouth EXPRESSION, keeping the same man, exact existing skin palette, pixel density, face proportions, hair, ears, neck, collar, island edges and background unchanged. Keep the exact wide unwrapped UV distortion: do not make a normal portrait and do not reposition any facial feature.\nGive this adult enemy character a SUBTLY MORE MENACING, hostile, hardhearted expression: a cold, narrowed watchful gaze, slightly lowered inner brows creating a hard frown, tightened lips with a small asymmetric hint of contempt, and a tense jaw. He should look like a dangerous antagonist who enjoys intimidating others, with restrained natural human malice. Mild but readable when wrapped onto a small 3D head. Keep the mouth closed.\nMaintain serious realistic PIXEL ART: deliberately shaped crisp pixel clusters, muted warm skin tones, no smooth gradients, no photographic detail or cartoon exaggeration. Keep the same short brown hair, brown eyes and clean-shaven adult identity. Preserve eye centers and eye-to-mouth spacing exactly for UV registration.\nNo blood, wounds, gore, teeth, fangs, grin, fantasy features, symbols, text, insignia or new objects. No change to uniform, hairline, ears, background or canvas proportions. Return the SAME flat cropped UV texture with only the facial expression altered.",
+      "purpose": "Owner requested enemies have at least a mildly sinister, bloodthirsty expression. New eye/brow and mouth pixel art only; plain uniform and insignia-free appearance retained.",
+      "preparation": "See preparation.expressionPass.",
+      "sourceSize": [
+        1816,
+        866
+      ]
     }
   ],
   "failedAttempts": [
@@ -79,10 +98,39 @@
         "method": 6
       }
     ],
-    "verification": "Decoded WebP RGB pixels equal the prepared RGB image byte for byte; FBX SHA256 matches pre-edit hash."
+    "verification": "Decoded WebP RGB pixels equal the prepared RGB image byte for byte; FBX SHA256 matches pre-edit hash.",
+    "expressionPass": {
+      "generatorInputCrop": {
+        "source": "cloth-source.png",
+        "box": [
+          0,
+          0,
+          660,
+          315
+        ]
+      },
+      "registration": "Resize generated crop back to 660x315 with nearest sampling; paste at (0,0) on the 1254x1254 cloth source; resize to 512x512 with nearest sampling.",
+      "palette": "Rebuild the prior baseline from cloth-source.png using the existing 96-color preparation. Quantize the face candidate to that baseline's palette (baseline.quantize(colors=256, MEDIANCUT, dither NONE)); no new global recoloring.",
+      "mask": "face-expression-mask.png",
+      "maskRectanglesInclusive": [
+        [
+          104,
+          25,
+          168,
+          55
+        ],
+        [
+          119,
+          69,
+          157,
+          83
+        ]
+      ],
+      "composite": "Candidate inside mask; unchanged previous runtime texture everywhere outside it. Save lossless exact WebP.",
+      "verification": "Pixel difference outside mask is empty; changed bounding box [104,25,169,84]; 93 RGB colors. Other atlas pixels preserved exactly."
+    }
   },
   "uv": {
-    "layout": "uv-layout.json",
     "preview": "uv-layout.png",
     "rangeU": [
       0.0109,
@@ -92,7 +140,8 @@
       1.0086,
       1.9908
     ],
-    "note": "V coordinates repeat in tile 1..2. Preview normalizes modulo 1; actual UV untouched."
+    "note": "V coordinates repeat in tile 1..2. Preview normalizes modulo 1; actual UV untouched.",
+    "coordinates": "Stored in ../model.fbx; no separate geometry export needed."
   },
   "cost": {
     "triangles": 732,
@@ -106,7 +155,7 @@
     "estimatedRGBABytes": 1048576,
     "usage": "One catalogue actor, not used by games yet.",
     "decision": "No geometry optimization warranted. Runtime draw calls unmeasured.",
-    "runtimeTextureBytes": 114242
+    "runtimeTextureBytes": 114344
   },
   "catalog": {
     "registration": "catalog/stories/characters3d.js: nemacki-strelac-lowpoly-3d",
@@ -118,16 +167,27 @@
     "catalog": "Not run: DOCS.md requires owner authorization for browser.",
     "preserved": "FBX, geometry, UV, skeleton and animation configuration unchanged; original embedded texture retained.",
     "assetChecks": "512x512 RGB lossless WebP verified against prepared pixels; HTTP HEAD 200 on active localhost:8080 server. Art catalogue generation/check and git diff --check pass. No browser started.",
-    "offlinePreview": "preview.webp"
+    "offlinePreview": "preview.webp",
+    "expression": "New expression inspected on the actual model in Blender from front and three-quarter views: sharper hostile eyes and tense asymmetric mouth, no face-island boundary change. Outside eye/brow and mouth mask, all previous runtime RGB pixels are unchanged. Browser remains unauthorized.",
+    "expressionPreview": "face-preview.webp"
   },
   "sha256": {
     "../model.fbx": "2acc06e9cde380245c8dccae7072b7abd87494e10974608bf00d5627168303ff",
     "original-embedded.jpg": "f0684a3ac169d8e144a809cc094adc502fb341f5cdce1599beaf4b7e3f653dc0",
-    "uv-layout.json": "544879b4eb657c0b6cb7804495a369fb7d0fd1a1a74397b87292e00623159ca7",
     "uv-layout.png": "54cf2eed3a5b05a70e5187034c777a3f9570fb8b5146d10acb84757353fc6dc7",
     "generated-source.png": "b54a70080f286b36febba0080a6848b382ed3127b1a884e8017e1dbc34e28a69",
     "cloth-source.png": "d8da631dab92be2b820bcd0e31c0d13a5d3f11cb52b9fe3aba4f4efe7ce3b798",
-    "uniform.webp": "7b9a4016ceca49ff1232b304d141450e4361f7c90d4c6785a4b20437fd398f23",
-    "preview.webp": "1dff7007bcbcc1e81dfc4f3a7ecfb1b324a456443922da3f8a01892e9dc1c5c2"
+    "uniform.webp": "9ec332a7e632e89ebcf5db3d4f540ce39ed4e96c50e7f92406c909a9d5e964a9",
+    "preview.webp": "11eb62e94db61c8559819355b8d7bf1d61c6183c2be22d7e973b104d74b0b0cd",
+    "face-expression-source.png": "e0eded121f86223d6de23c29957505e8364f11fec4dc0999aad7d56f36c92c8d",
+    "face-expression-mask.png": "c322f84797167ea89fb213a616bd9b5024bc3cdd02e1a6fe08a04642f46c9629",
+    "face-preview.webp": "0b046a9e5422c760d3dc89b7e9163be127f46a94430692ec67fb36d3753edde5"
+  },
+  "ownerApproval": {
+    "scope": "Facial expression: approved as a reference for enemy faces; does not constitute browser or animation verification.",
+    "feedback": "mnogo bolje, zapamti to",
+    "acceptedExpression": "Cold hostile gaze, lowered brows and restrained contempt; mildly sinister and bloodthirsty, natural adult face.",
+    "textureSha256": "9ec332a7e632e89ebcf5db3d4f540ce39ed4e96c50e7f92406c909a9d5e964a9",
+    "previewSha256": "0b046a9e5422c760d3dc89b7e9163be127f46a94430692ec67fb36d3753edde5"
   }
 }
