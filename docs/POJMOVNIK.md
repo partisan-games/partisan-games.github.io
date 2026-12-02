@@ -41,6 +41,7 @@ Vlasnikovi nazivi koji se koriste u razgovoru, a nisu očigledni iz koda.
 | **ART I EFEKTI** | | |
 | Atlas, sprite tabla | Slika sa mrežom poza; jedno polje je kadar animacije | [ART](ART.md#2d-akteri) |
 | Bljesak pucnja, efekat pucanja | 2D [MuzzleFlash](../core/actor/effects/MuzzleFlash.js), 3D [BarrelFlash](../core3d/actor/BarrelFlash.js) | [ART](ART.md#3d) |
+| Dorada 3D lika | Prepravka preuzetog rigovanog modela i njegove teksture skriptom, i pokreti koje Mixamo nema, napravljeni od postojećih | [3D-DORADA](3D-DORADA.md) |
 | Game-ready | Konačni pripremljeni art u [game-ready](../assets/images/game-ready/), koji igra i katalog učitavaju | [ART](ART.md#izvori-i-priprema) |
 | Kadar | Ono što kamera obuhvata na ekranu; u animaciji i jedna slika, odnosno polje atlasa | [Završna dorada](ART.md#završna-dorada-3d-scene) |
 | Kompletan lik | Lik sa svim standardnim klipovima, u pogledima svoje uloge | [Kompletan lik](ART.md#kompletan-lik-i-pogledi) |
@@ -51,6 +52,7 @@ Vlasnikovi nazivi koji se koriste u razgovoru, a nisu očigledni iz koda.
 | Precrtavanje | Nov crtež preko izvorne slike ili postojeće teksture 3D modela, u traženom stilu, bez menjanja geometrije | [Izvori i priprema](ART.md#izvori-i-priprema) |
 | Prolazni dim | [FadingSmoke](../core/actor/effects/FadingSmoke.js): dim bez goriva koji se raziđe | [Oštećenja](ART.md#oštećenja) |
 | Sidrište; linija oslonca | Tačka kadra vezana za položaj objekta; linija na kojoj čizme, točkovi ili trup naležu na tlo | [ART](ART.md#2d-akteri) |
+| Šaranje | Bočno pomeranje cevi automata dok puca: `sway` u [burstClip](../core3d/actor/characters/burstClip.js) | [Pokreti koje Mixamo nema](3D-DORADA.md#pokreti-koje-mixamo-nema) |
 | Tragovi rata, rekviziti bojišta | Olupine, poginuli i drugi nepokretni elementi ambijenta | [Pali borci i olupine](ART.md#pali-borci-i-olupine) |
 | Vidljivost, magla | [visibility](../core3d/visibility.js): ista daljina skriva prizor i ograničava pogled boraca, pa niko ne puca iz magle | [Završna dorada](ART.md#završna-dorada-3d-scene) |
 | Završna dorada, final touch | Kadar, atmosfera, tragovi razaranja i optimizacija nivoa na kraju rada; uzor je Drvar ([veština](../.agents/skills/final-touch/SKILL.md)) | [Završna dorada](ART.md#završna-dorada-3d-scene) |
@@ -63,7 +65,7 @@ Vlasnikovi nazivi koji se koriste u razgovoru, a nisu očigledni iz koda.
 | Panel kataloga | Desna kolona priče: strana, stanja i radnje, pucanja, praćenje kamerom, zdravlje i Info | [Upotreba](KATALOG.md#upotreba) |
 | Priča, pozornica | Unos u `catalog/stories/`; `Stage2D`/`Stage3D` | [KATALOG](KATALOG.md) |
 | Pucanja: down, drop, behind | Dugmad panela za pojedina oružja aktera (`shots`): svako nanišani i stavi akter u `attack` | [Dodavanje priče](KATALOG.md#dodavanje-priče) |
-| Rafal | Pucanje automatskog oružja u katalogu, koje traje dok se ne vidi više trzaja | [KATALOG](KATALOG.md) |
+| Rafal | Pucanje automatskog oružja u katalogu, koje traje dok se ne vidi više trzaja; stojeći rafal 3D lika pravi se od njegovog stava ([burstClip](../core3d/actor/characters/burstClip.js)) | [KATALOG](KATALOG.md), [3D-DORADA](3D-DORADA.md#pokreti-koje-mixamo-nema) |
 | Rod, jedinica, uniforma | Polja Info vojnika: `branch`, `unit`, `name`; ime vojnika je rod iz uniforme i uloga iz oružja, kao „Pešadijski strelac” | [Uniforma i pripadnost](KATALOG.md#uniforma-i-pripadnost) |
 | Stanja i radnje | Dugmad panela: stanja (`states`) i radnje (`acts`), uvek istim redom: mirovanje, kretanje, stav, priprema, napad, pogodak, kraj ([stateOrder](../catalog/stateOrder.js)) | [Dodavanje priče](KATALOG.md#dodavanje-priče) |
 | Zamenik | Nevidljiva meta na pozornici kataloga (`stage.target`) umesto protivnika | [Pozornica](KATALOG.md#pozornica) |

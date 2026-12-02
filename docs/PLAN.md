@@ -15,7 +15,6 @@ Trajni spisak otvorenih poslova i ideja; završene stavke se uklanjaju, ovaj dok
 | 8 | [AR-08](#ar-08) | UV leđa i pregled nabora na Savinoj odeći | Claude, Codex | 🔄 In progress |
 | 9 | [AR-09](#ar-09) | Siva uniforma slovenačkog partizana za jednog 3D partizana | Vlasnik, Claude | 📋 TODO |
 | 10 | [AR-10](#ar-10) | Mira po uzoru partizanke sa ilustracije: futrola, bela majica, dugmad i džepovi, bele čarape | Claude, Codex | 🔄 In progress |
-| 11 | [OR-02](#or-02) | Mirino pucanje iz MP40, napravljeno od njenog stava | Claude | 🔄 In progress |
 
 
 ## Održavanje plana
@@ -102,11 +101,3 @@ Uzor za [Miru](../core3d/actor/derived/ww2/PartisanWomen.js) je partizanka desno
 - [ ] Codex precrtava džepove i dugmad na teksturama sakoa ([braon](../assets/models/character/soldier/woman-suit/braon-pantalone-4.jpg), [teget](../assets/models/character/soldier/woman-suit/teget-pantalone-4.jpg)) po partizanki desno na [uzoru](references/ww2-yu/partizanske-uniforme/uniforme5.jpg); posle toga [skripta](../scripts/prepare-partisan-women.py) više ne crta svoje džepove (`pockets`), da ih ne pregazi.
 - [ ] Codex precrtava lice na teksturama lica ([braon](../assets/models/character/soldier/woman-suit/braon-pantalone-2.jpg), [teget](../assets/models/character/soldier/woman-suit/teget-pantalone-2.jpg)) po licu partizanke desno na [uzoru](references/ww2-yu/partizanske-uniforme/uniforme5.jpg), oba ista; [skripta](../scripts/prepare-partisan-women.py) ga posle toga ne sme pregaziti.
 - [ ] Sve provereno izbliza sa četiri strane u katalogu.
-
-<a id="or-02"></a>
-### OR-02 · Mirino pucanje iz MP40
-
-[Mira](../core3d/actor/derived/ww2/PartisanWomen.js) stoji u svom stavu `Woman Idle`, a puca pokretom puške, pa joj napad ne liči na stav. Mixamo nema pucanje iz MP40, pa se pravi kao rafal mitraljeza ([burstClip](../core3d/actor/characters/burstClip.js)): njen stav, zadržan u mestu, protresen trzajem svakog metka duž cevi.
-
-- [x] Rafal MP40 napravljen od Mirinog stava, istom tehnikom kao rafal mitraljeza, sa trzajem i brzinom paljbe MP40.
-- [ ] Provereno izbliza u katalogu, stojeći i u pokretu.
