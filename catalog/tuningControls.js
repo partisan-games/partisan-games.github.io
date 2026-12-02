@@ -10,9 +10,9 @@ const copyIcon = /* html */`<svg viewBox="0 0 24 24" width="16" height="16" fill
  * a double click on it sets it back to the middle, where it starts; each says what it sets by `data-tune`, or moves by
  * `data-nudge`. A button with the copy icon copies them. The section folds away, `open` or not.
  */
-export const tuningSection = (tuning, chosen, values, nameOf = part => part.name, open = true) => /* html */`
+export const tuningSection = (tuning, chosen, values, nameOf = part => part.name, open = false) => /* html */`
   <details class="catalog-fold catalog-tuning-section"${open ? ' open' : ''}>
-    <summary>Podešavanje</summary>
+    <summary>Dodaci</summary>
     <select data-tune-part aria-label="Deo koji se podešava">
       ${tuning.map(part => `<option value="${part.id}"${part === chosen ? ' selected' : ''}>${nameOf(part)}</option>`).join('')}
     </select>

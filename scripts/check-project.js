@@ -48,7 +48,7 @@ for (const file of sourceFiles)
 
     if (file.endsWith('.js'))
       for (const [, specifier] of text.matchAll(importPattern)) {
-        const target = resolveImport(specifier, file)
+        const target = resolveImport(specifier.split('?')[0], file)
         if (!target) report(file, i + 1, `unknown import "${specifier}"`)
         else if (!existsSync(target)) report(file, i + 1, `import not found "${specifier}"`)
       }

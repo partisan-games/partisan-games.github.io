@@ -65,9 +65,11 @@ async function show({ restart = false } = {}) {
   const { kind, story, look, weapon } = find(location.hash.slice(1))
   const address = addressOf(kind, story, look, weapon)
   if (location.hash.slice(1) !== address) history.replaceState(null, '', '#' + address)
-  // a look of another block is another actor, made anew
+  // a look of another block is another actor, made anew, and so is one with another gun, which brings its own clips
   const sameBlock = (previous?.look?.block ?? story.block) === (look?.block ?? story.block)
-  if (!restart && previous?.story === story && previous.look !== look && previous.weapon === weapon && sameBlock && previous.stage.setLook) {
+  const sameGun = previous?.look?.value?.weapon === look?.value?.weapon
+  if (!restart && previous?.story === story && previous.look !== look && previous.weapon === weapon && sameBlock && sameGun
+    && previous.stage.setLook) {
     previous.stage.setLook(look?.value)
     previous.look = look
     drawPanel()
@@ -162,9 +164,9 @@ const shotButtons = shots => shotNames
   .map(name => `<button class="catalog-shot" data-shot="${name}">${name}</button>`)
   .join('')
 
-/** The Info stays as the viewer left it while the panel is drawn anew. */
+/** The Info and the tuning, folded at first, stay as the viewer left them while the panel is drawn anew. */
 let infoOpen = false
-let tuningOpen = true
+let tuningOpen = false
 
 function drawPanel() {
   const { kind, story, look, weapon, block, stage } = shown

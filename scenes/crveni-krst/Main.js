@@ -100,7 +100,7 @@ export default class FpsBaseScene extends Scene3D {
       canTake: () => this.session.state === 'running', touch: input.screen, guardSounds: soldiers.map(soldier => soldier.attackSound) })
     weapons.equip(germanSoldier.twoHandedWeapon, germanSoldier.attackSound, germanSoldier.firearm)
     this.add(this.player, playerModel, new FirstPersonView(this.player, { camera: this.camera,
-      weaponSrc: () => avatar.current.pose === 'rifle' ? '/assets/images/ui/savo.png' : null, behind: 0 }),
+      weaponSrc: () => avatar.current.pose === 'longGun' ? '/assets/images/ui/savo.png' : null, behind: 0 }),
     avatar, weapons)
 
     const navigation = new CampNavigation(playerWorld.isBlocked, [.75, 1, ...prisonerLooks.map(look => look.height / 2)])
@@ -186,7 +186,7 @@ export default class FpsBaseScene extends Scene3D {
 
   render() {
     super.render()
-    if (!this.handView || this.prisonerAvatar.current.pose === 'rifle') return
+    if (!this.handView || this.prisonerAvatar.current.pose === 'longGun') return
     this.handView.fit(this.camera.aspect)
     this.handView.render(this.renderer)
   }

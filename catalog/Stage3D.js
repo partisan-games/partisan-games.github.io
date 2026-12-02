@@ -49,6 +49,20 @@ function extent(size, axis) {
   return (size.x * Math.abs(axis.x) + size.y * Math.abs(axis.y) + size.z * Math.abs(axis.z)) / 2
 }
 
+/** How much higher than its middle the view looks at a figure, so that it stands a little lower in it (owner, 2026-12-02). */
+const figureLift = .3
+
+/** Where the view looks at what of `mesh` `box` holds: its middle, or, for a figure with a head, `figureLift` higher. */
+function aimOf(mesh, box) {
+  const aim = box.getCenter(new Vector3())
+  let figure = false
+  mesh.traverse(part => {
+    figure ||= part.isBone && /head$/i.test(part.name)
+  })
+  if (figure) aim.y += figureLift
+  return aim
+}
+
 /**
  * An empty 3D world where one building block lives on its own: light, a floor and a camera that orbits the middle
  * with the mouse.
@@ -175,7 +189,7 @@ export default class Stage3D extends Scene3D {
     mesh.updateMatrixWorld(true)
     const box = new Box3().setFromObject(mesh, true)
     if (box.isEmpty()) return
-    const center = box.getCenter(new Vector3()), size = box.getSize(new Vector3())
+    const center = aimOf(mesh, box), size = box.getSize(new Vector3())
     // Reserve space beside the actor for the panels and in front of it for the nearest wing or limb.
     const distance = extent(size, viewDirection) + Math.max(extent(size, viewUp) / (.76 * slope),
       extent(size, viewRight) / (.58 * slope * this.camera.aspect))
@@ -191,7 +205,7 @@ export default class Stage3D extends Scene3D {
   follow(block = null) {
     if (block) {
       const mesh = this.meshOf(block), box = mesh && shownBox(mesh)
-      const center = box && !box.isEmpty() ? box.getCenter(new Vector3()) : new Vector3().copy(block.mesh?.position ?? block)
+      const center = box && !box.isEmpty() ? aimOf(mesh, box) : new Vector3().copy(block.mesh?.position ?? block)
       const shift = center.sub(this.controls.target)
       this.camera.position.add(shift)
       this.controls.target.add(shift)

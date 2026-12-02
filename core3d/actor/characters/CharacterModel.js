@@ -7,6 +7,7 @@ import { getSize } from '/core3d/helpers.js'
 import optionalEffect, { failOptionalEffect } from '/core/io/optionalEffect.js'
 import wreckFire from './wreckFire.js'
 import BarrelFlash, { barrelFlashes } from '/core3d/actor/BarrelFlash.js'
+import { burstName, firstKick } from './burstClip.js'
 
 /** The clips played once and held at their end; every other clip loops. */
 const once = ['attack', 'crouchAttack', 'attack2', 'special', 'salute', 'throw', 'jump', 'hit', 'dead']
@@ -21,7 +22,7 @@ const stepsRecorded = 12
 /** The seconds of each one-off clip in `animDict`, which a character's body takes as the lengths of its actions. */
 export function clipLengths(animations, animDict) {
   const lengths = {}
-  for (const name of ['attack', 'attack2', 'special', 'throw', 'jump', 'hit']) {
+  for (const name of ['attack', 'attack2', 'crouchAttack', 'special', 'throw', 'jump', 'hit']) {
     const clip = animations.find(clip => clip.name === animDict[name])
     if (clip) lengths[name] = clip.duration
   }
@@ -41,14 +42,19 @@ function turnSpeeds({ times, values }) {
 /** An upper arm swinging faster than this, in radians a second, is raising the gun, not taking its recoil. */
 const raising = 1
 
+/** The states whose clips fire: standing, a second way, and crouched, which is also an attack of its own. */
+const firingStates = ['attack', 'attack2', 'crouchAttack']
+
 /** The firing moments of clips held in their aim, which their quickened recovery would hide. */
 const measured = new WeakMap()
 
 /**
  * The seconds into a firing `clip` when its gun is aimed, once the right arm that raises it has come to rest in the
- * aim, and when it recoils, the moment the right hand jerks fastest after; none for a clip without a right hand.
+ * aim, and when it recoils, the moment the right hand jerks fastest after; none for a clip without a right hand. A
+ * burst made of the stance is aimed from the start and fires at its first kick.
  */
 function firingMoments(clip) {
+  if (clip.name === burstName) return { aimed: 0, shot: firstKick }
   if (measured.has(clip)) return measured.get(clip)
   const { tracks } = clip
   const hand = tracks.find(track => /RightHand\.quaternion$/.test(track.name))
@@ -70,12 +76,12 @@ function firingMoments(clip) {
 }
 
 /**
- * The seconds into each firing clip of `animDict` (`attack`, `attack2`) when its gun recoils, so that the shot leaves
+ * The seconds into each firing clip of `animDict` (`firingStates`) when its gun recoils, so that the shot leaves
  * then. A clip without a right hand is left out.
  */
 export function shotMoments(animations, animDict) {
   const moments = {}
-  for (const name of ['attack', 'attack2']) {
+  for (const name of firingStates) {
     const clip = animations.find(clip => clip.name === animDict[name])
     const firing = clip && firingMoments(clip)
     if (firing) moments[name] = firing.shot
@@ -119,9 +125,12 @@ function heldInAim(clip) {
   return held
 }
 
-/** `animations` with each firing clip of `animDict` (`attack`, `attack2`) `heldInAim`. */
+/**
+ * `animations` with each firing clip of `animDict` (`firingStates`) `heldInAim`, but a burst made of the stance, which
+ * fires from where the gun already is and would pause in each of its loops.
+ */
 export function aimedAnimations(animations, animDict) {
-  const firing = [animDict.attack, animDict.attack2]
+  const firing = firingStates.map(name => animDict[name]).filter(name => name !== burstName)
   return animations.map(clip => firing.includes(clip.name) ? heldInAim(clip) : clip)
 }
 
@@ -250,8 +259,10 @@ export default class CharacterModel {
       return
     }
     action.reset()
+    // a burst longer than its clip shakes on in a loop until it ends, standing or crouched (owner, 2026-12-02)
+    const burst = swings.includes(name) && this.body.swing?.length > action.getClip().duration
     // an attack of its own, as a dance move, is played once too
-    action.setLoop(once.includes(name) || name === this.body.swing?.kind ? LoopOnce : LoopRepeat, Infinity)
+    action.setLoop(!burst && (once.includes(name) || name === this.body.swing?.kind) ? LoopOnce : LoopRepeat, Infinity)
     action.clampWhenFinished = true
     // a clip keeps its own pace, as a run made of a faster walk
     action.setEffectiveTimeScale((backwards ? -1 : 1) * Math.abs(action.timeScale || 1))

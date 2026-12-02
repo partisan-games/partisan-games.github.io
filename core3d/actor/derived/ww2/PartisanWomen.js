@@ -1,8 +1,9 @@
-import drawBothSides from '/core3d/actor/characters/drawBothSides.js'
-import { berthier, mp40, rifle } from '/core3d/actor/weaponModels.js'
+import armedWith, { withGrenades } from '/core3d/actor/characters/armedWith.js'
+import { mg42, mp40, rifle } from '/core3d/actor/weaponModels.js'
 import { description as resistance } from './ResistanceFighter.js'
 import { models as capModels, wearPartisanCap } from './PartisanCap.js'
 import { models as grenadeModels, hangGrenade } from './BeltGrenade.js'
+import { models as holsterModels, wearHolster } from './PistolHolster.js'
 
 /**
  * Women of the Partisans, on models of women rigged in Mixamo (owner, 2026-12-01). Each wears the clothes of the
@@ -12,7 +13,7 @@ import { models as grenadeModels, hangGrenade } from './BeltGrenade.js'
  */
 const woman = (folder, looks, shape = {}) => {
   const model = { ...resistance.model, file: `${folder}/model.fbx`, size: 1.68, ...shape }
-  const description = { ...resistance, model, twoHandedWeapon: rifle, dress: drawBothSides }
+  const description = { ...resistance, model, twoHandedWeapon: rifle }
   const outfits = Object.fromEntries(Object.entries(looks).map(([id, { name, materials }]) => [id, {
     name, outfit: Object.fromEntries(Object.entries(materials).map(([material, file]) => [material, `${folder}/${file}`])),
   }]))
@@ -42,10 +43,12 @@ const holding = (figure, shifts) => {
     description: { ...figure.description, twoHandedWeapon: held(figure.description.twoHandedWeapon), heldGuns } }
 }
 
-/** `figure` carrying `gun` of `weaponModels`, as she holds it, which fires as `firearm` of `weaponStatistics`. */
-const carrying = (figure, gun, firearm) => {
+/** `figure` carrying `gun` of `weaponModels`, as she holds it, standing, moving and firing as it is carried (`armedWith`). */
+const carrying = (figure, gun) => {
   const held = figure.description.heldGuns?.find(({ file }) => file === gun.file) ?? gun
-  return { ...figure, models: [...figure.models, held], description: { ...figure.description, twoHandedWeapon: held, firearm } }
+  const description = armedWith(figure.description, held)
+  return { ...figure, models: [...figure.models.map(each => each === figure.description.model ? description.model : each), held],
+    description }
 }
 
 /** `figure` dressed as it is, and then also wearing, by `dress`, what it needs `models` for. */
@@ -64,29 +67,29 @@ const capped = (figure, seat = {}) => ({ ...wearing(figure, capModels, mesh => w
 
 /**
  * `figure` with `grenades` on her belt, pairs of a kind of `hangGrenade` and where it hangs, each woman's set apart
- * from the others' (owner, 2026-12-02); each hung grenade knows its `order` among them, which the catalogue tunes it by.
+ * from the others' (owner, 2026-12-02), which she throws as the first of them is thrown; each hung grenade knows its
+ * `order` among them, which the catalogue tunes it by.
  */
-const armed = (figure, grenades) => ({ ...wearing(figure, grenadeModels, mesh => grenades.forEach(([kind, place], order) => {
-  hangGrenade(mesh, kind, place).userData.order = order
-})), grenades })
+const armed = (figure, grenades) => {
+  const hung = wearing(figure, grenadeModels, mesh => grenades.forEach(([kind, place], order) => {
+    hangGrenade(mesh, kind, place).userData.order = order
+  }))
+  const description = withGrenades(hung.description, grenades[0][0])
+  return { ...hung, models: hung.models.map(each => each === hung.description.model ? description.model : each), description,
+    grenades }
+}
 
 // the materials whose textures carry the clothes
-const militia = 'mat_0-T_CH_FNPCMilitiaWoman_cm.jpg'
 const rebecca = '24_Char-REBECCA-L01-LOD1_0.1_16_16'
 const jacket = 'Material__02'
 const shirt = 'mat_0-20110809035541656244.jpg'
 const blouse = 'body_dif'
 const suit = 'Model001_Material009__Alyssa_Ashcroft_2.png'
 const suitShoes = 'Model001_Material011__Alyssa_Ashcroft.png'
-
-/** Short-haired: a shirt and wide trousers. */
-export const mara = capped(armed(woman('woman-militia', {
-  kaki: { name: 'Kaki košulja i tamne pantalone', materials: { [militia]: 'kaki-0.jpg' } },
-  vojnicka: { name: 'Vojnička košulja i braon pantalone', materials: { [militia]: 'vojnicka-0.jpg' } },
-}), [
-  // on her belt, which is lower than her waist
-  ['spoon', { around: -1.9, above: -.06 }],
-]), { look: 'osnovna', shift: { size: .98, up: .002, forward: .008 }, tuckHair: true })
+// her chest under her jacket, on the picture of her face, where her shirt is painted on her shoes' texture
+const suitChest = 'Model001_Material005__Alyssa_Ashcroft.png'
+// the top between her lapels, on the picture of her suit, where her shirt is painted
+const suitTop = 'Model001_Material010__Alyssa_Ashcroft_2.png'
 
 /** A shirt and wide trousers. */
 export const milka = capped(armed(holding(woman('woman-rebecca', {
@@ -112,16 +115,17 @@ export const danica = capped(armed(holding(woman('woman-jacket', {
 
 /**
  * Her hair let down: a man's shirt with long sleeves and trousers; Koča's partisan cap, two spoon grenades on her belt
- * on her left, away from the rifle in her right hand, and a stick grenade on her right (owner, 2026-12-02).
+ * on her left, away from the gun in her right hand; an MG 42 of her own (owner, 2026-12-02).
  */
-export const jela = capped(armed(holding(woman('woman-shirt', {
+export const jela = capped(armed(carrying(holding(woman('woman-shirt', {
   vojnicka: { name: 'Vojnička košulja i braon pantalone', materials: { [shirt]: 'vojnicka-0.jpg' } },
 }), [
   [rifle, { along: -.015, aside: .004, yaw: -10 * degree, roll: 7 * degree }],
-]), [
+  [mp40, { along: .195, up: .032, aside: -.012, yaw: -11 * degree }],
+  [mg42, { up: .01, pitch: 4 * degree, yaw: -9 * degree }],
+]), mg42), [
   ['spoon', { around: 1.15, above: .01 }],
   ['spoon', { around: 1.5, above: .01 }],
-  ['stick', { around: -1.3, above: .12 }],
 ]), { shift: { size: .97, up: -.006, forward: .004 }, tuckHair: true })
 
 /**
@@ -137,15 +141,19 @@ export const zora = capped(holding(woman('woman-blouse', {
   look: 'osnovna', fit: .97, sink: .33, back: -.1, shift: { size: .94, up: -.009, forward: -.014 }, tuckHair: true,
 })
 
-/** Short-haired: a double-breasted jacket and trousers; an MP40 of her own (owner, 2026-12-02). */
-export const mira = capped(carrying(holding(idling(woman('woman-suit', {
-  'teget-pantalone': { name: 'Teget pantalone i maslinasti sako', materials: { [suit]: 'teget-pantalone-4.jpg', [suitShoes]: 'teget-pantalone-2.jpg' } },
-  'braon-pantalone': { name: 'Braon pantalone i maslinasti sako', materials: { [suit]: 'braon-pantalone-4.jpg', [suitShoes]: 'braon-pantalone-2.jpg' } },
-  'crni-sako': { name: 'Crni sako i vojničke pantalone', materials: { [suit]: 'crni-sako-4.jpg', [suitShoes]: 'crni-sako-2.jpg' } },
+/**
+ * Short-haired: a double-breasted jacket with pockets over a white linen shirt, breeches over white wool stockings, and
+ * Koča's pistol holster at her right front, as the partisan woman on the right of `uniforme5.jpg` among the pictures
+ * of partisan uniforms in docs/references; an MP40 of her own (owner, 2026-12-02).
+ */
+export const mira = capped(wearing(carrying(holding(idling(woman('woman-suit', {
+  'braon-pantalone': { name: 'Braon pantalone i maslinasti sako', materials: { [suit]: 'braon-pantalone-4.jpg', [suitShoes]: 'braon-pantalone-2.jpg',
+    [suitChest]: 'braon-pantalone-2.jpg', [suitTop]: 'braon-pantalone-4.jpg' } },
+  'teget-pantalone': { name: 'Teget pantalone i maslinasti sako', materials: { [suit]: 'teget-pantalone-4.jpg', [suitShoes]: 'teget-pantalone-2.jpg',
+    [suitChest]: 'teget-pantalone-2.jpg', [suitTop]: 'teget-pantalone-4.jpg' } },
 }), 'Woman Idle'), [
-  [rifle, { along: -.04, aside: .034, pitch: 3 * degree, yaw: -10 * degree }],
-  [berthier, { along: -.02, up: .004, aside: .028, pitch: 5 * degree, yaw: -9 * degree }],
+  [rifle, { along: -.03, up: -.006, aside: .022, pitch: 3 * degree, yaw: -8 * degree }],
   [mp40, { along: .145, up: .03, aside: .008, pitch: 4 * degree, yaw: -14 * degree }],
-]), mp40, 'mp40'), {
+]), mp40), holsterModels, mesh => wearHolster(mesh, { around: -.7 })), {
   look: 'sutjeska', fit: 1.05, back: 0, shift: { size: .93, up: -.018, forward: .002 }, tuckHair: true,
 })

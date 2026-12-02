@@ -14,7 +14,7 @@ test('a game loads and plays only the clips it uses, and characters of one model
   const rifleman = withClips(grenadier, [...fighterClips, 'throw'])
   assert.equal(rifleman.model.animDict.throw, 'Toss Grenade')
   assert.deepEqual(rifleman.model.clipStarts, grenadier.model.clipStarts, 'the throw keeps its cut')
-  assert.ok(!('attack2' in rifleman.model.animDict))
+  assert.equal(rifleman.model.animDict.crouchAttack, 'Fire Rifle Crouch', 'he fires crouched behind cover')
 
   const models = modelsOf([guard, withClips(naziOfficer, guardClips), withClips(germanSoldier, guardClips)])
   assert.equal(models.filter(model => model === naziOfficer.rightHandWeapon).length, 1, 'a weapon once')

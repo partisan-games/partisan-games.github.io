@@ -4,7 +4,6 @@ const animDict = {
   walk: 'Rifle Walk',
   run: 'Rifle Run',
   attack: 'Firing Rifle',
-  // attack2: 'Fire Rifle Crouch',
   // jump: 'Jump Forward',
   // special: 'Toss Grenade',
   hit: 'Hit Reaction',

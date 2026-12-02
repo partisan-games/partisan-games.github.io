@@ -1,19 +1,17 @@
 import { mg42 } from '/core3d/actor/weaponModels.js'
+import wearPartyArmband from '/core3d/actor/derived/ww2/partyArmband.js'
 import { blackStriped } from '/core/actor/uniforms.js'
+import armedWith from '/core3d/actor/characters/armedWith.js'
+import { modelsOf } from '/core3d/actor/characters/withClips.js'
 
-const animDict = {
-  idle: 'Machine Gun Idle',
-  walk: 'Machine Gun Walk',
-  run: 'Rifle Run',
-  attack: 'Crouch Rapid Fire',
-  hit: 'Hit Reaction',
-  dead: 'Crouch Death',
-}
+const animDict = { hit: 'Hit Reaction', dead: 'Crouch Death' }
 
-export const meshModel = { file: 'german-machine-gunner/model.fbx', animDict, prefix: 'character/soldier/', angle: Math.PI }
-
-/** What to load; a game awaits requestModels(models) before it creates one of these. */
-export const models = [meshModel, mg42]
+/** The SS gunner as a body, carrying and firing as whatever he holds. */
+export const gunner = { uniform: blackStriped, animDict, body: { speed: 1.8 }, dress: wearPartyArmband,
+  model: { file: 'german-machine-gunner/model.fbx', animDict, prefix: 'character/soldier/', angle: Math.PI } }
 
 /** How it looks, sounds and acts, for a character made of a body and its model. */
-export const description = { firearm: 'mg42', uniform: blackStriped, model: meshModel, animDict, twoHandedWeapon: mg42, attackSound: 'rifle-burst.mp3', body: { speed: 1.8 } }
+export const description = armedWith(gunner, mg42)
+
+/** What to load; a game awaits requestModels(models) before it creates one of these. */
+export const models = modelsOf([description])

@@ -156,6 +156,12 @@ test('a gun fires no faster than it allows: a rifle waits its bolt, an automatic
   assert.equal(gunner.shotsFired, 32, 'then none while it fills')
   tryFor(gunner, 1.5)
   assert.ok(gunner.shotsFired > 32, 'and it fires again from a full one')
+
+  // a machine gun's clip a fifth of a second long, yet it fires its whole burst
+  const machineGunner = new Character({ actions: { attack: .2 }, blowsAt: { attack: .17 }, targets: [target], gun: firearmOf('mg42') })
+  machineGunner.attack()
+  play(machineGunner, 3)
+  assert.equal(machineGunner.shotsFired, machineGunner.gun.burst)
 })
 
 test('a hit that does not kill makes it reel for its pain and breaks off its swing; one that kills lays it dead', () => {

@@ -9,7 +9,6 @@ import { berthier as berthierModel, mg42, mp40 as mp40Model, rifle as rifleModel
 const size = { fitVisible: true, size: 1.74 }
 export const regular = { ...basePartisan.model, ...size, animDict: { walk: 'Rifle Walk', dead: 'Crouch Death' } }
 export const resistanceFighterModel = { ...resistance.model, ...size, animDict: {} }
-export const riflemanModel = { ...soviet.model, ...size, animDict: { attack: 'Fire Rifle Crouch', burst: 'Crouch Rapid Fire' } }
 export const lowpoly = { ...simple.model, ...size, animDict: {} }
 
 // the guns a partisan holds them as; another army's look names its own
@@ -18,6 +17,16 @@ const berthier = { model: berthierModel, rounds: 1, firearm: 'berthier' }
 const mg = { model: mg42, rounds: 3, firearm: 'mg42' }
 const mp40 = { model: mp40Model, rounds: 3, firearm: 'mp40' }
 export const infantryWeapons = { rifle, berthier, mg, mp40 }
+
+/**
+ * The clip a fighter at his post in a fort fires `weapon` of `infantryWeapons` by, always crouched: the one its gun
+ * brings, as every character's (`armedWith`), else a rifleman's.
+ */
+export const crouchAttackOf = weapon => weapon.model.clips?.crouchAttack ?? 'Fire Rifle Crouch'
+
+/** The model whose clips the fighters at their posts fire by, each gun's. */
+export const riflemanModel = { ...soviet.model, ...size,
+  animDict: Object.fromEntries(Object.entries(infantryWeapons).map(([name, weapon]) => [name, crouchAttackOf(weapon)])) }
 export const infantryBody = { animDict: basePartisan.animDict, body: basePartisan.body }
 // Material slots in the original soldier FBXs keep fabric, equipment and faces separate.
 const shirt = 'mat_15-27374EA0.jpg', trousers = 'mat_9-27375500.jpg', face = 'mat_12-27374460.jpg'

@@ -1,0 +1,72 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readdir } from 'node:fs/promises'
+import { clipHands, misfits } from '/core3d/actor/characters/clipHands.js'
+import armedWith, { bareHandClips } from '/core3d/actor/characters/armedWith.js'
+import * as weapons from '/core3d/actor/weaponModels.js'
+
+const folder = 'core3d/actor/derived/ww2'
+
+/** Every 3D character the games and the catalogue are made of, by its module and name. */
+async function characters() {
+  const found = []
+  for (const file of (await readdir(folder)).filter(name => name.endsWith('.js'))) {
+    const module = await import(`/${folder}/${file}`)
+    for (const [name, value] of Object.entries(module)) {
+      const description = value?.animDict ? value : value?.description
+      if (description?.animDict && description.model) found.push([`${file} ${name}`, description])
+    }
+  }
+  return found
+}
+
+test('every 3D character stands, moves and fires by clips that fit what it holds', async() => {
+  const wrong = (await characters()).map(([name, description]) => [name, misfits(description)])
+    .filter(([, states]) => states.length)
+  assert.deepEqual(wrong, [])
+})
+
+test('a machine gun brings its stance, walk, run and two bursts, standing and crouched, keeps his crouch, and brings its firearm and sound', async() => {
+  const { description: rifleman } = await import('/core3d/actor/derived/ww2/Partisan.js')
+  const gunner = armedWith(rifleman, weapons.mg34)
+  assert.deepEqual([gunner.animDict.idle, gunner.animDict.walk, gunner.animDict.attack, gunner.animDict.crouchAttack],
+    ['Machine Gun Idle', 'Machine Gun Walk', 'Machine Gun Burst', 'Crouch Rapid Fire'])
+  assert.equal(gunner.model.animDict.crouchAttack, 'Crouch Rapid Fire')
+  assert.equal(gunner.animDict.crouch, rifleman.animDict.crouch)
+  assert.equal(gunner.model.animDict.crouch, rifleman.model.animDict.crouch)
+  assert.equal(gunner.twoHandedWeapon, weapons.mg34)
+  assert.equal(gunner.firearm, 'mg34')
+  assert.equal(gunner.attackSound, 'rifle-burst.mp3')
+  // what is his own, his hit and fall, stays
+  assert.deepEqual([gunner.animDict.hit, gunner.animDict.dead], [rifleman.animDict.hit, rifleman.animDict.dead])
+  assert.deepEqual(misfits(gunner), [])
+})
+
+test('a submachine gun is carried as a rifle, but fires bursts by its own firearm and sound', async() => {
+  const { description: rifleman } = await import('/core3d/actor/derived/ww2/Partisan.js')
+  const armed = armedWith(rifleman, weapons.mp40)
+  assert.deepEqual(armed.animDict, rifleman.animDict)
+  assert.equal(armed.firearm, 'mp40')
+  assert.equal(armed.attackSound, 'rifle-burst.mp3')
+  assert.equal(armed.twoHandedWeapon, weapons.mp40)
+  // a rifle, whose make is the army's, fires as the character's own
+  assert.equal(armedWith(rifleman, weapons.rifle).firearm, rifleman.firearm)
+})
+
+test('with bare hands a character stands, walks and runs with nothing in its hands', () => {
+  assert.deepEqual(misfits({ animDict: bareHandClips }), [])
+})
+
+test('every weapon a character holds says which clips fit it', () => {
+  const holds = new Set(Object.values(clipHands))
+  for (const [name, weapon] of Object.entries(weapons)) {
+    assert.ok(weapon.carries?.length, name)
+    assert.ok(weapon.carries.every(hold => holds.has(hold)), name)
+  }
+})
+
+test('a fighter at his post fires crouched by the clip his gun brings, else a rifleman\'s', async() => {
+  const { crouchAttackOf, infantryWeapons } = await import('/core3d/actor/derived/ww2/partisanLooks.js')
+  assert.deepEqual(Object.values(infantryWeapons).map(crouchAttackOf),
+    ['Fire Rifle Crouch', 'Fire Rifle Crouch', 'Crouch Rapid Fire', 'Fire Rifle Crouch'])
+})

@@ -6,10 +6,10 @@ const pickupDistance = 2
 export const takeWeapon = { code: 'KeyF', label: 'F' }
 
 const equipment = {
-  'weapon/rifle.fbx': { pose: 'rifle', attack: .48 },
-  'weapon/luger/model.fbx': { pose: 'pistol', attack: .34 },
-  'weapon/mg-42/lowpoly.fbx': { pose: 'heavy', attack: .24 },
-  'weapon/flame-gun/model.fbx': { pose: 'heavy', attack: .4, reach: 7, fire: true },
+  'weapon/rifle.fbx': { attack: .48 },
+  'weapon/luger/model.fbx': { attack: .34 },
+  'weapon/mg-42/lowpoly.fbx': { attack: .24 },
+  'weapon/flame-gun/model.fbx': { attack: .4, reach: 7, fire: true },
 }
 
 /**

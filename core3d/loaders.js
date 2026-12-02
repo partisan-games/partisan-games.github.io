@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import { getHeight, centerMesh, adjustHeight } from '/core3d/helpers.js'
 import { assets } from '/config.js'
 import mergeParts from '/core3d/geometry/mergeParts.js'
+import { sourceOf, withMadeClips } from '/core3d/actor/characters/burstClip.js'
 
 const textureLoader = new THREE.TextureLoader()
 
@@ -47,6 +48,10 @@ const prepareMesh = async({ model: imported, file, size = 2, texture, angle, axi
         child.material.map = map
       }
       if (!child.geometry.attributes.normal) child.geometry.computeVertexNormals()
+      // a figure is drawn from inside too, where its clothes are open or turned inside out (owner, 2026-12-02)
+      if (child.isSkinnedMesh) [child.material].flat().forEach(material => {
+        material.side = THREE.DoubleSide
+      })
     }
   })
 
@@ -216,20 +221,22 @@ export const loadModel = async(param, { parallelAnimations = false } = {}) => {
         params.file = prefix + file
         if (animDict) {
           const local = Object.values(animDict)
-          // motions are shared by every model in the folder, so they keep apart in their own
+          // motions are shared by every model in the folder, so they keep apart in their own; a clip made of another
+          // loads that one
           const clipFolder = prefix + 'animations/'
+          const files = local.map(sourceOf)
           if (parallelAnimations) {
             // Start the body now rather than waiting for every external motion to finish downloading and parsing.
             const [mesh, animations] = await Promise.all([
               loadFbx({ ...params, animations: [] }),
-              loadFbxAnimations(local, clipFolder)
-                .then(clips => spreadTwist(startClips(clips, params.clipStarts), params.forearmTwist)),
+              loadFbxAnimations(files, clipFolder)
+                .then(clips => withMadeClips(spreadTwist(startClips(clips, params.clipStarts), params.forearmTwist), local)),
             ])
             mesh.userData.animations = [...animations, ...mesh.userData.animations]
             return mesh
           }
-          params.animations = spreadTwist(startClips(await loadFbxAnimations(local, clipFolder), params.clipStarts),
-            params.forearmTwist)
+          params.animations = withMadeClips(spreadTwist(startClips(await loadFbxAnimations(files, clipFolder),
+            params.clipStarts), params.forearmTwist), local)
         }
       }
       return loadFbx(params)

@@ -51,9 +51,9 @@ const folders = {
   // PartisanAim is the existing Partisan's aiming configuration; look libraries and mesh dressers are shown
   // through their owning character stories rather than as duplicate actors.
   // Each partisan woman is a story of her own, of a block of PartisanWomen; her belt grenades and the measures of what
-  // she wears are seen on her.
+  // she wears are seen on her, as are the holster and the party armband worn on figures.
   'core3d/actor/derived/ww2': ['PartisanAim.js', 'partisanLooks.js', 'italianLooks.js', 'shapeM33.js', 'soldierFace.js', 'savoBlouse.js',
-    'PartisanWomen.js', 'BeltGrenade.js', 'wornGear.js'],
+    'PartisanWomen.js', 'BeltGrenade.js', 'wornGear.js', 'PistolHolster.js', 'partyArmband.js'],
   'core3d/actor/derived': ['RenaultTracks.js', 'HotchkissTracks.js', 'tankCondition.js'],
   // bases of the planes, and a plane's look, seen in the planes' stories
   // the planes are looks of the Warplane body, seen in its' stories

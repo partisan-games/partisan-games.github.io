@@ -60,6 +60,7 @@ test('Zora\'s left wrist, half turned round on her rifle, is not pinched thin', 
   const mean = list => list.reduce((sum, value) => sum + value, 0) / list.length
   assert.ok(rings.wrist.length > 10 && rings.forearm.length > 10, 'her wrist and forearm are found')
   const ratio = mean(rings.wrist) / mean(rings.forearm)
-  // standing as modelled it is .62 as thick; twisted at the wrist alone, .31
-  assert.ok(ratio > .45, `her wrist is ${ratio.toFixed(2)} as thick as her forearm`)
+  // her forearms thickened and her wrists not, twisted at the wrist alone it is .28 as thick; with the forearm taking
+  // half the twist, .45
+  assert.ok(ratio > .4, `her wrist is ${ratio.toFixed(2)} as thick as her forearm`)
 })

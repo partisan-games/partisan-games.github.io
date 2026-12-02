@@ -19,19 +19,18 @@ import sys
 import tempfile
 
 SOLDIERS = 'assets/models/character/soldier'
+# Sava, whose army boots the partisan women wear
+SAVA = f'{SOLDIERS}/partisan-lowpoly/model.fbx'
 
 # each model's gear, cut off: loose pieces of its mesh by their place among them, largest first (holsters, pouches,
 # a watch, a cap, buckles and studs); pieces bound to the bones as the skin under them (`bind`); its legs widened
-# from the hips to the ankles by so much more of their thickness (`widen`); and its sheen, which
+# from the hips to the ankles by so much more of their thickness (`widen`), or to trousers that end so far down the
+# shin (`hem`); its arms so much thicker (`thicken`); and
+# its sheen, which
 # Blender's export loses (`fbx-patch.py`): every woman's `DULL`, as her clothes are wool and linen, which do not shine
 # as the Mixamo downloads did (owner, 2026-12-02)
 DULL = {'specular': .12, 'shininess': 4}
 TRIM = {
-    # and the locks of hair that hung from under her cap over her face
-    'woman-militia': {'pieces': [9, 10, 13, 14, 15, 16, 19, 22, 23, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38,
-                                 39, 40, 41, 42, 43, 44],
-                      # and her trouser legs wide (owner, 2026-12-02)
-                      'widen': (.04, .3), **DULL},
     # and her trouser legs wide, as wool trousers were, not tight as jeans (owner, 2026-12-02)
     'woman-rebecca': {'pieces': [5, 6, 7, 12, 20, 21, 24, 25, 26, 27, 32, 33, 37], 'widen': (.04, .3), **DULL},
     # and the locks of hair that hung from under her cap over her face (owner, 2026-12-02)
@@ -39,13 +38,22 @@ TRIM = {
     'woman-jacket': {'pieces': [25, 26, 27, 28, 33, 38, 39, 60, 61, 90, 91, 92, 93, 94, 95, 96], 'widen': (.04, .3),
                      **DULL},
     # her ID card on its clip
-    # and her trouser legs wide (owner, 2026-12-02)
-    'woman-suit': {'pieces': [95], 'widen': (.04, .3), **DULL},
+    # and her trousers wide breeches gathered below her knees, over white wool stockings thinner down to her ankles, as
+    # the partisan woman of docs/references/ww2-yu/partizanske-uniforme/uniforme5.jpg (owner, 2026-12-02)
+    # and her shoes Sava's army boots, as hers, reshaped, were unlike them (owner, 2026-12-02): her shoes' material, how
+    # high she raises her heels as she stands, and how high the boots stand up her legs (`sava_boots`)
+    # her breeches down to a third of her shin, so that her stockings do not reach her knees (owner, 2026-12-02), their
+    # hem just above a ring of her shin's points, so that the cloth between it and the ring above is all of her breeches
+    'woman-suit': {'pieces': [95], 'widen': (.04, .3), 'hem': .32, 'taper': (.1, .4),
+                   'boots': {'material': 2, 'drop': .03, 'top': .145},
+                   # her round stockings laid out on this empty part of her suit's texture, left, bottom, right and top
+                   'stockings': (.505, .225, .785, .375),
+                   **DULL},
     'woman-shirt': {'pieces': [], **DULL},
     # the red band round her forehead, showing her forehead under it; the bands round her wrists, which bridge her
     # forearms and hands, bound as the skin under them, as her left hand parted from its band when it bent and looked
-    # cut (owner, 2026-12-02)
-    'woman-blouse': {'pieces': [19], 'bind': [17, 18], **DULL},
+    # cut (owner, 2026-12-02); her arms a little thicker (owner, 2026-12-02)
+    'woman-blouse': {'pieces': [19], 'bind': [17, 18], 'thicken': .15, **DULL},
     # the simple German rifleman (GermanLowpoly.js): nothing to cut off, but most of his faces turned inside out, so
     # that his inside showed and his outside did not; each is turned to face out of its own piece
     'german-lowpoly': {'pieces': [], 'outward': True, 'specular': .349, 'shininess': 9.849},
@@ -86,13 +94,26 @@ def blender_trim(model, out, name):
     if spec.get('bind'):
         bind_to_skin(bm, [pieces[n] for n in spec['bind']])
     if spec.get('widen'):
-        widen_legs(bm, mesh, next(o for o in bpy.context.scene.objects if o.type == 'ARMATURE'), *spec['widen'])
+        widen_legs(bm, mesh, next(o for o in bpy.context.scene.objects if o.type == 'ARMATURE'), *spec['widen'],
+                   hem=spec.get('hem'), taper=spec.get('taper', (0, 0)))
+    if spec.get('thicken'):
+        thicken_arms(bm, mesh, next(o for o in bpy.context.scene.objects if o.type == 'ARMATURE'), spec['thicken'])
     doomed = {i for n in spec['pieces'] for i in pieces[n]}
     bmesh.ops.delete(bm, geom=[bm.faces[i] for i in sorted(doomed)], context='FACES_ONLY')
+    # after the pieces, which are found by the order of the faces
+    if spec.get('boots'):
+        sava_boots(bm, mesh, next(o for o in bpy.context.scene.objects if o.type == 'ARMATURE'), **spec['boots'])
+    stockings = []
+    if spec.get('hem'):
+        stockings = round_stockings(bm, mesh, next(o for o in bpy.context.scene.objects if o.type == 'ARMATURE'),
+                                    spec['hem'], spec['boots']['top'], spec['stockings'], spec['boots']['material'])
+        line_boots(bm, mesh, spec['boots']['material'])
     bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
     if spec.get('outward'):
         bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     bm.to_mesh(mesh.data)
+    if stockings:
+        shade_smooth(mesh, {face.index for face in stockings})
     if spec.get('outward') and mesh.data.has_custom_normals:
         with bpy.context.temp_override(object=mesh, active_object=mesh):
             bpy.ops.mesh.customdata_custom_splitnormals_clear()
@@ -139,32 +160,380 @@ def bind_to_skin(bm, pieces):
                 v[weights][group] = weight
 
 
-def widen_legs(bm, mesh, armature, top, bottom, ankle=.12):
+def leg_spread(share, z, knee, foot, top, bottom, ankle=.12, hem=None, taper=(0, 0)):
     """
-    Inside Blender: the legs of `bm`, the points its thigh and shin bones move most, drawn away from the line of those
-    bones, by `top` more of their distance from it at the hip, growing to `bottom` at the ankle and fading to nothing
-    in the last `ankle` metres above it, where the trousers meet the boots.
+    How much farther a point of a leg is drawn from the line of its bones, `share` of the way from the hip to the knee
+    and on to the ankle (0 to 2), `z` high, the knee and the ankle bone `knee` and `foot` high: `top` at the hip,
+    growing to `bottom` at the ankle and fading to nothing in the last `ankle` metres above it, where the trousers meet
+    the boots; or, with `hem`, trousers to below the knee, `hem` of the shin down it: growing to `bottom` at the knee
+    and as wide down to their hem, bunched over the stocking below it, not gathered in to it (owner, 2026-12-02), and the
+    leg in the stocking thinner than it was by `taper`, at its top, below their hem (owner, 2026-12-02), and at the
+    ankle, as a wool stocking hugs the calf down to it.
+    """
+    if hem is None:
+        return (top + (bottom - top) * share / 2) * min(max((z - foot) / ankle, 0), 1)
+    edge = knee - hem * (knee - foot)
+    if z < edge:
+        return -(taper[0] + (taper[1] - taper[0]) * min((edge - z) / (edge - foot), 1))
+    return top + (bottom - top) * min(share, 1)
+
+
+def leg_points(bm, groups, side, hem):
+    """
+    Inside Blender: the points of `bm` of the leg of `side` that its thigh and shin bones move most, and, for trousers
+    with a `hem`, also those of their cloth that its foot moves, which hang over the shoe, but not the shoe itself.
+    """
+    weights = bm.verts.layers.deform.active
+    bones = [groups[next(name for name in groups if name.endswith(f'{side}{part}'))]
+             for part in ('UpLeg', 'Leg', 'Foot', 'ToeBase')]
+    moved = lambda v, of: sum(v[weights].get(group, 0) for group in of)
+    legs = [v for v in bm.verts if moved(v, bones[:2]) >= .5]
+    if hem is None:
+        return legs
+    # the cloth of the trousers: the material most of the leg is drawn with
+    counts = {}
+    for v in legs:
+        for face in v.link_faces:
+            counts[face.material_index] = counts.get(face.material_index, 0) + 1
+    cloth = max(counts, key=counts.get)
+    return [v for v in bm.verts if moved(v, bones) >= .5 and v.link_faces
+            and all(face.material_index == cloth for face in v.link_faces)]
+
+
+def widen_legs(bm, mesh, armature, top, bottom, hem=None, taper=(0, 0)):
+    """
+    Inside Blender: the legs of `bm`, as `leg_points` finds them, drawn away from the line of their bones as
+    `leg_spread` takes them.
     """
     from mathutils.geometry import intersect_point_line
-    weights = bm.verts.layers.deform.active
     groups = {g.name.split(':')[-1]: g.index for g in mesh.vertex_groups}
     to_mesh = mesh.matrix_world.inverted() @ armature.matrix_world
     for side in ('Left', 'Right'):
         bones = [armature.data.bones[next(b.name for b in armature.data.bones if b.name.endswith(f'{side}{name}'))]
                  for name in ('UpLeg', 'Leg')]
         hip, knee, foot = (to_mesh @ point for point in (bones[0].head_local, bones[1].head_local, bones[1].tail_local))
-        leg = [groups[next(name for name in groups if name.endswith(f'{side}{part}'))] for part in ('UpLeg', 'Leg')]
-        for v in bm.verts:
-            if sum(v[weights].get(group, 0) for group in leg) < .5:
-                continue
+        for v in leg_points(bm, groups, side, hem):
             # the nearest point of the line of the leg, thigh or shin
             on, share = intersect_point_line(v.co, hip, knee)
             if share > 1:
                 on, share = intersect_point_line(v.co, knee, foot)
                 share = 1 + min(share, 1)
-            t = max(share, 0) / 2
-            fade = min(max((v.co.z - foot.z) / ankle, 0), 1)
-            v.co = on + (v.co - on) * (1 + (top + (bottom - top) * t) * fade)
+            v.co = on + (v.co - on) * (1 + leg_spread(max(share, 0), v.co.z, knee.z, foot.z, top, bottom, hem=hem, taper=taper))
+
+
+def sava_boots(bm, mesh, armature, material, drop, top, sole=.03, room=1.1, tuck=.85):
+    """
+    Inside Blender, where she faces -y: the shoes of `bm`, its faces of `material`, Sava's army boots instead
+    (`SAVA`, PartisanLowpoly.js): his black leather and the soles under it, within `sole` of his units of the ground,
+    turned along her feet, as long as her shoes and standing where they stood, their shafts drawn up to `top` metres
+    round her legs (`fit_shaft`), `room` times as wide as her leg there, so that her stockings come out of them, and
+    what of her stockings is in them `tuck` as far from the middle of her leg; moved by her bones as his by his, the
+    shaft by her shin the higher it is, and painted as her shoes were where each corner is nearest them; what was of
+    her below `top` gone. What her feet move of them lower towards the heel, `drop` metres at the back of the boot and
+    nothing at the ball, as she stands with her heels raised so much.
+    """
+    import bpy
+    import bmesh
+    from mathutils import Matrix, Vector
+    from mathutils.bvhtree import BVHTree
+    from mathutils.geometry import barycentric_transform, closest_point_on_tri
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.fbx(filepath=os.path.abspath(SAVA))
+    his_objects = [o for o in bpy.data.objects if o not in before]
+    his = max((o for o in his_objects if o.type == 'MESH'), key=lambda o: len(o.data.vertices))
+    his_armature = next(o for o in his_objects if o.type == 'ARMATURE')
+    source = bmesh.new()
+    source.from_mesh(his.data)
+    source.transform(his.matrix_world)
+    names = {g.index: g.name.split(':')[-1] for g in his.vertex_groups}
+    leather = lambda face: his.data.materials[face.material_index].name
+    boot = [face for face in source.faces if leather(face) == 'black'
+            or leather(face) == 'army.green' and max(v.co.z for v in face.verts) < sole]
+    # the corners of the boots' openings, whose tops are uneven on his low figure
+    in_boot = set(boot)
+    opening = {v for face in boot for edge in face.edges if sum(other in in_boot for other in edge.link_faces) == 1
+               for v in edge.verts}
+    groups = {g.name.split(':')[-1]: g.index for g in mesh.vertex_groups}
+    weights, his_weights = bm.verts.layers.deform.active, source.verts.layers.deform.active
+    uv = bm.loops.layers.uv.active
+    to_world, to_mesh = mesh.matrix_world, mesh.matrix_world.inverted()
+    joint = lambda figure, name: figure.matrix_world @ next(b for b in figure.data.bones if b.name.endswith(name)).head_local
+    shoes = [face for face in bm.faces if face.material_index == material]
+    for side, name in ((1, 'Left'), (-1, 'Right')):
+        on_side = lambda face, to=Matrix(): (to @ face.calc_center_median()).x * side > 0
+        hers = [face for face in shoes if on_side(face, to_world)]
+        his_ankle, his_ball = joint(his_armature, f'{name}Foot'), joint(his_armature, f'{name}ToeBase')
+        her_ankle, her_ball = joint(armature, f'{name}Foot'), joint(armature, f'{name}ToeBase')
+        # his foot turned as hers, about his ankle
+        turn = (his_ball - his_ankle).to_2d().angle_signed((her_ball - her_ankle).to_2d())
+        turned = {v: Matrix.Rotation(-turn, 3, 'Z') @ (v.co - his_ankle) + his_ankle
+                  for face in boot if on_side(face) for v in face.verts}
+        points = [to_world @ v.co for face in hers for v in face.verts]
+        her_heel, her_toe = max(p.y for p in points), min(p.y for p in points)
+        her_middle = (max(p.x for p in points) + min(p.x for p in points)) / 2
+        his_heel, his_toe = max(p.y for p in turned.values()), min(p.y for p in turned.values())
+        his_middle = (max(p.x for p in turned.values()) + min(p.x for p in turned.values())) / 2
+        scale = (her_heel - her_toe) / (his_heel - his_toe)
+        placed = {v: Vector((her_middle + (at.x - his_middle) * scale, her_heel + (at.y - his_heel) * scale, at.z * scale))
+                  for v, at in turned.items()}
+        legs = [face for face in bm.faces if face.material_index != material and on_side(face, to_world)]
+        section = leg_section(legs, to_world, top)
+        shares = fit_shaft(placed, opening, section, her_ankle.z, top, room)
+        # the hems of her stockings, in the boots, drawn in towards the middle of her leg, so that they stay in them
+        leg = sum((p.to_2d() for p in section), Vector((0, 0))) / len(section)
+        for v in {v for face in legs for v in face.verts if (to_world @ v.co).z < top}:
+            at = to_world @ v.co
+            at.xy = leg + (at.to_2d() - leg) * tuck
+            v.co = to_mesh @ at
+        # her old shoes, which the boot's corners are painted as
+        bm.verts.index_update()
+        triangles = [loops for loops in bm.calc_loop_triangles() if loops[0].face in hers]
+        nearest = BVHTree.FromPolygons([v.co.copy() for v in bm.verts],
+                                       [[loop.vert.index for loop in loops] for loops in triangles])
+        made = {}
+        for v, at in placed.items():
+            # the shaft moved by her shin, the more the higher it is, as the leg in it is
+            moved = {names[group]: weight * (1 - shares[v]) for group, weight in v[his_weights].items()}
+            moved[f'{name}Leg'] = moved.get(f'{name}Leg', 0) + shares[v]
+            heel = min(max((at.y - her_ball.y) / (her_heel - her_ball.y), 0), 1)
+            feet = sum(weight for bone, weight in moved.items() if 'Foot' in bone or 'Toe' in bone)
+            made[v] = bm.verts.new(to_mesh @ (at - Vector((0, 0, drop * heel * feet))))
+            for bone, weight in moved.items():
+                if bone in groups and weight:
+                    made[v][weights][groups[bone]] = weight
+        for face in boot:
+            if not on_side(face):
+                continue
+            new = bm.faces.new([made[v] for v in face.verts])
+            new.material_index, new.smooth = material, face.smooth
+            *_, k, _ = nearest.find_nearest(new.calc_center_median())
+            corners = [loop.vert.co for loop in triangles[k]]
+            painted = [loop[uv].uv.to_3d() for loop in triangles[k]]
+            for loop in new.loops:
+                at = closest_point_on_tri(loop.vert.co, *corners)
+                loop[uv].uv = barycentric_transform(at, *corners, *painted).to_2d()
+    # her shoes, and her feet, which the boots hide, and which bent out of them
+    hidden = [face for face in bm.faces
+              if face.material_index != material and all((to_world @ v.co).z < top for v in face.verts)]
+    bmesh.ops.delete(bm, geom=shoes + hidden, context='FACES_ONLY')
+    source.free()
+    for o in his_objects:
+        bpy.data.objects.remove(o)
+
+
+def round_stockings(bm, mesh, armature, hem, low, box, boots, around=12, rings=7, gather=1.08, cuff=1.15, fold=.03,
+                    fill=.85, narrow=.9, tuck=.7, depth=.02):
+    """
+    Inside Blender: the legs of `bm` below their last ring above the hem of her trousers, `hem` of the shin down it,
+    round, as their few long faces showed corners (owner, 2026-12-02): a smooth tube of `around` sides instead, from
+    within the trousers, as wide as they are, gathered in to their hem, `gather` as wide as the stocking there, and
+    tucked into it, as in the picture of her (owner, 2026-12-02): the stocking's top turned down over them, `fold`
+    metres deep and `cuff` as wide; and on in `rings` rings as the stocking, straight down from `narrow` as wide as the
+    leg was at its top to `fill` as wide as the tops of the boots, the faces of `boots`, `low` metres high, so that
+    it does not narrow much into them (owner, 2026-12-02), and `depth` metres into them, `tuck` as wide, moved there by
+    the shin alone, as the tops of the boots are.
+    Each corner moved by the bones as the leg nearest it; the tube laid out round and down on `box` of the texture,
+    left, bottom, right and top, where nothing else is, so that the cloth painted on it runs on unbroken. Its faces,
+    which `shade_smooth` shades.
+    """
+    import bmesh
+    import math
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+    from mathutils.geometry import closest_point_on_tri
+    from mathutils.interpolate import poly_3d_calc
+    shin = next(b for b in armature.data.bones if b.name.endswith('LeftLeg'))
+    knee, foot = ((armature.matrix_world @ point).z for point in (shin.head_local, shin.tail_local))
+    edge = knee - hem * (knee - foot)
+    to_world, to_mesh = mesh.matrix_world, mesh.matrix_world.inverted()
+    height = lambda v: (to_world @ v.co).z
+    # the cloth of the trousers, whose faces cross their hem, and its faces that reach below it
+    cloth = {face.material_index for face in bm.faces
+             if min(map(height, face.verts)) < edge <= max(map(height, face.verts))}
+    old = [face for face in bm.faces if face.material_index in cloth and min(map(height, face.verts)) < edge]
+    weights, uv = bm.verts.layers.deform.active, bm.loops.layers.uv.active
+    groups = {g.name.split(':')[-1]: g.index for g in mesh.vertex_groups}
+    shins = {1: groups['LeftLeg'], -1: groups['RightLeg']}
+    made = []
+    for side in (1, -1):
+        faces = [face for face in old if (to_world @ face.calc_center_median()).x * side > 0]
+        ring = min(height(v) for face in faces for v in face.verts if height(v) >= edge)
+
+        def across(z):
+            section = leg_section(faces, to_world, z)
+            least, most = (Vector([f(p[k] for p in section) for k in range(2)]) for f in (min, max))
+            return (least + most) / 2, (most - least) / 2
+
+        trousers = across(ring - .003)
+        # the leg at the tops of the boots and halfway up, which give the stocking's top, as wide as the leg was
+        (c0, r0), (c1, r1) = across(low + .005), across((low + edge) / 2)
+        top = c0 + (c1 - c0) * 2, (r0 + (r1 - r0) * 2) * narrow
+        rim = [to_world @ v.co for face in bm.faces if face.material_index == boots
+               and (to_world @ face.calc_center_median()).x * side > 0 for v in face.verts]
+        rim = [p.to_2d() for p in rim if p.z > max(p.z for p in rim) - .005]
+        least, most = (Vector([f(p[k] for p in rim) for k in range(2)]) for f in (min, max))
+        bottom = (least + most) / 2, (most - least) / 2 * fill
+        stocking = lambda z: (bottom[0] + (top[0] - bottom[0]) * (z - low) / (edge - low),
+                              (bottom[1] + (top[1] - bottom[1]) * max(z - low, 0) / (edge - low)) * (tuck if z < low else 1))
+        middle, reach = stocking(edge)
+        under = edge - fold - .006
+        heights = [(ring + .01, trousers[0], trousers[1] * .97), (ring - .002, *trousers),
+                   ((ring + edge) / 2, trousers[0], trousers[1] * .97), (edge + .003, middle, reach * gather),
+                   (edge - .002, middle, reach * cuff), (edge - fold, stocking(edge - fold)[0], reach * cuff)]
+        heights += [(z, *stocking(max(z, low))) for z in
+                    (under - (under - (low - depth)) * i / rings for i in range(rings + 1))]
+        triangles = [loops for loops in bm.calc_loop_triangles() if loops[0].face in faces]
+        corners = [[to_world @ loop.vert.co for loop in loops] for loops in triangles]
+        nearest = BVHTree.FromPolygons([p for points in corners for p in points],
+                                       [[3 * k, 3 * k + 1, 3 * k + 2] for k in range(len(triangles))])
+        tube = []
+        for z, middle, reach in heights:
+            circle = []
+            for j in range(around):
+                angle = 2 * math.pi * j / around
+                at = Vector((middle.x + reach.x * math.cos(angle), middle.y + reach.y * math.sin(angle), z))
+                v = bm.verts.new(to_mesh @ at)
+                *_, k, _ = nearest.find_nearest(at)
+                share = poly_3d_calc(corners[k], closest_point_on_tri(at, *corners[k]))
+                for loop, part in zip(triangles[k], share):
+                    for group, weight in loop.vert[weights].items():
+                        v[weights][group] = v[weights].get(group, 0) + weight * part
+                if z <= low:
+                    # in the boot, moved as its top, by the shin alone, so that it stays within it
+                    v[weights].clear()
+                    v[weights][shins[side]] = 1
+                circle.append(v)
+            tube.append(circle)
+        left, bottom, right, top = box
+        laid = lambda round_, down: Vector((left + (right - left) * round_, top - (top - bottom) * down))
+        down = [(heights[0][0] - z) / (heights[0][0] - heights[-1][0]) for z, *_ in heights]
+        for i, (upper, lower) in enumerate(zip(tube, tube[1:])):
+            for j in range(around):
+                face = bm.faces.new([upper[j], upper[(j + 1) % around], lower[(j + 1) % around], lower[j]][::side])
+                face.material_index, face.smooth = faces[0].material_index, True
+                spots = [laid(j / around, down[i]), laid((j + 1) / around, down[i]),
+                         laid((j + 1) / around, down[i + 1]), laid(j / around, down[i + 1])][::side]
+                for loop, spot in zip(face.loops, spots):
+                    loop[uv].uv = spot
+                made.append(face)
+    bmesh.ops.delete(bm, geom=old, context='FACES_ONLY')
+    return made
+
+
+def line_boots(bm, mesh, material, deep=.02, snug=.98):
+    """
+    Inside Blender: the openings of the boots of `bm`, its faces of `material`, which showed through to what was behind
+    them in the gap round the stocking (owner, 2026-12-02), closed by a rim of leather in to the stocking, `snug` as
+    far out as it is, and lined `deep` metres down inside, so that their tops show a clean edge. Each new corner moved
+    by the bones and painted as the corner of the opening it comes from.
+    """
+    from mathutils import Vector
+    to_world, to_mesh = mesh.matrix_world, mesh.matrix_world.inverted()
+    uv = bm.loops.layers.uv.active
+    boot = {face for face in bm.faces if face.material_index == material}
+    for side in (1, -1):
+        on_side = lambda face: (to_world @ face.calc_center_median()).x * side > 0
+        mine = {face for face in boot if on_side(face)}
+        top = max((to_world @ v.co).z for face in mine for v in face.verts)
+        opening = [edge for face in mine for edge in face.edges if sum(other in boot for other in edge.link_faces) == 1
+                   and all((to_world @ v.co).z > top - .005 for v in edge.verts)]
+        section = leg_section([face for face in bm.faces if face not in boot and on_side(face)], to_world, top - .002)
+        middle = sum((p.to_2d() for p in section), Vector((0, 0))) / len(section)
+        # how far out the stocking is the way of `way`, by the point of its section nearest that way
+        reach = lambda way: (max(section, key=lambda p: (p.to_2d() - middle).normalized().dot(way)).to_2d() - middle).length
+        lining = {}
+        for v in {v for edge in opening for v in edge.verts}:
+            at = to_world @ v.co
+            out = at.to_2d() - middle
+            inner = (middle + out.normalized() * min(reach(out.normalized()) * snug, out.length - .002)).to_3d()
+            inner.z = at.z
+            lining[v] = [bm.verts.new(to_mesh @ inner, v), bm.verts.new(to_mesh @ (inner - Vector((0, 0, deep))), v)]
+        for edge in opening:
+            face = next(other for other in edge.link_faces if other in boot)
+            loop = next(loop for loop in face.loops if loop.edge == edge)
+            a, b = loop.vert, loop.link_loop_next.vert
+            painted = {loop.vert: loop[uv].uv.copy() for loop in face.loops}
+            inward = (middle - (to_world @ a.co).to_2d()).to_3d()
+            # the rim facing up and the lining in, whichever way his faces turn
+            for corners, facing in (([b, a, lining[a][0], lining[b][0]], Vector((0, 0, 1))),
+                                    ([lining[b][0], lining[a][0], lining[a][1], lining[b][1]], inward)):
+                made = bm.faces.new(corners, face)
+                made.normal_update()
+                if (to_world.to_3x3() @ made.normal).dot(facing) < 0:
+                    made.normal_flip()
+                for corner in made.loops:
+                    corner[uv].uv = painted[next(end for end in (a, b) if corner.vert in (end, *lining[end]))]
+
+
+def shade_smooth(mesh, faces):
+    """Inside Blender: the faces of `mesh` numbered `faces` shaded smooth, whatever normals it was given."""
+    data = mesh.data
+    normals = [corner.vector.copy() for corner in data.corner_normals]
+    for face in faces:
+        for loop in data.polygons[face].loop_indices:
+            normals[loop] = data.vertices[data.loops[loop].vertex_index].normal.copy()
+    data.normals_split_custom_set(normals)
+
+
+def leg_section(faces, to_world, z):
+    """Inside Blender: where the edges of `faces`, a leg, cross the height `z`, as points of the world."""
+    edges = {edge for face in faces for edge in face.edges}
+    ends = [[to_world @ v.co for v in edge.verts] for edge in edges]
+    return [a + (b - a) * (z - a.z) / (b.z - a.z) for a, b in ends if min(a.z, b.z) < z <= max(a.z, b.z)]
+
+
+def fit_shaft(points, opening, section, ankle, top, room):
+    """
+    The shaft of a boot of `points`, what of it is above the `ankle`, drawn up to `top` metres and round the leg whose
+    `section` is at that height, the more the higher it is: at its top, all round, `room` times as far from the middle
+    of the leg as the leg is that way; the corners of its `opening` all at its top, so that its edge is straight
+    (owner, 2026-12-02). How far up the shaft each point is, from nothing at the ankle to all at its top.
+    """
+    from mathutils import Vector
+    shaft_top = max(p.z for p in points.values())
+    cuff = [p for p in points.values() if p.z > shaft_top - .015]
+    middle = sum((p.to_2d() for p in cuff), Vector((0, 0))) / len(cuff)
+    leg = sum((p.to_2d() for p in section), Vector((0, 0))) / len(section)
+    # how far out the leg is the way of `way`, by the point of its section nearest that way
+    reach = lambda way: (max(section, key=lambda p: (p.to_2d() - leg).normalized().dot(way)).to_2d() - leg).length
+    shares = {}
+    for v, p in points.items():
+        up = shares[v] = 1 if v in opening and p.z > ankle else min(max((p.z - ankle) / (shaft_top - ankle), 0), 1)
+        if up:
+            out = p.to_2d() - middle
+            way = out.normalized()
+            p.xy = middle + (leg - middle) * up + way * (out.length + (room * reach(way) - out.length) * up)
+            p.z = ankle + (top - ankle) * up
+    return shares
+
+
+def thicken_arms(bm, mesh, armature, more, wrist=.25):
+    """
+    Inside Blender: the arms of `bm` drawn away from the line of their bones by `more` of their distance from it, as
+    much as the upper arm and forearm bones move each point, so that the shoulder and armpit join the body without a
+    step; fading to nothing over the last `wrist` of the forearm, so that her hands, and the rifle in them, stay as
+    they are.
+    """
+    from mathutils.geometry import intersect_point_line
+    weights = bm.verts.layers.deform.active
+    groups = {g.name.split(':')[-1]: g.index for g in mesh.vertex_groups}
+    to_mesh = mesh.matrix_world.inverted() @ armature.matrix_world
+    for side in ('Left', 'Right'):
+        upper, fore = [next(b for b in armature.data.bones if b.name.endswith(f'{side}{name}'))
+                       for name in ('Arm', 'ForeArm')]
+        shoulder, elbow, hand = (to_mesh @ point for point in (upper.head_local, fore.head_local, fore.tail_local))
+        arm = [groups[next(name for name in groups if name.endswith(f'{side}{part}'))] for part in ('Arm', 'ForeArm')]
+        for v in bm.verts:
+            moved = sum(v[weights].get(group, 0) for group in arm)
+            if not moved:
+                continue
+            # the nearest point of the line of the arm, upper arm or forearm
+            on, share = intersect_point_line(v.co, shoulder, elbow)
+            fade = 1
+            if share > 1:
+                on, share = intersect_point_line(v.co, elbow, hand)
+                fade = min(max((1 - share) / wrist, 0), 1)
+            v.co = on + (v.co - on) * (1 + more * min(moved, 1) * fade)
 
 
 def blender_dump(model, out):
@@ -197,7 +566,12 @@ def blender_dump(model, out):
                       'uv': [list(uv[i].uv) for i in polygon.loop_indices],
                       **{axis: [at[mesh.data.loops[i].vertex_index][k] for i in polygon.loop_indices]
                          for k, axis in enumerate('xyz')}})
-    json.dump({'faces': faces, 'waist': waist, 'height': max(up) - min(up)}, open(os.path.join(out, 'faces.json'), 'w'))
+    # how high her knee and ankle are, where TRIM's `hem` ends her trousers
+    armature = next(o for o in bpy.context.scene.objects if o.type == 'ARMATURE')
+    shin = next(b for b in armature.data.bones if b.name.endswith('LeftLeg'))
+    knee, ankle = ((armature.matrix_world @ point).z for point in (shin.head_local, shin.tail_local))
+    json.dump({'faces': faces, 'waist': waist, 'height': max(up) - min(up), 'knee': knee, 'ankle': ankle},
+              open(os.path.join(out, 'faces.json'), 'w'))
 
 
 def part_of(bone):
@@ -219,8 +593,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 # the colours of the clothes of 1942: linen, khaki, olive and dark wool
 # the colours of the clothes of 1942: linen, grey, khaki and dark wool
-LINEN, KHAKI, OLIVE = 0xcfc6ae, 0xa39570, 0x66664a
-CHARCOAL, BROWN, NAVY, BLACK = 0x2f2f30, 0x3b3029, 0x2b3140, 0x1c1c1d
+LINEN, OLIVE = 0xcfc6ae, 0x66664a
+CHARCOAL, BROWN, NAVY = 0x2f2f30, 0x3b3029, 0x2b3140
 # the weave of Koča's wool uniform: a piece of its trousers on its texture, and so many pixels of it to the width of a
 # figure's texture
 WOOL = {'file': f'{SOLDIERS}/partisan/partisan-wool-uniform.webp', 'box': (220, 800, 340, 1040), 'width': 1254}
@@ -230,6 +604,10 @@ GREATCOAT, LEATHER = 0x4f5236, 0x5a3c24
 SHOE, MUD = 0x2e231b, 0x5b4a36
 # the grey steel of a buckle
 STEEL = 0x77797a
+# a white linen shirt and white wool stockings, as on docs/references/ww2-yu/partizanske-uniforme/uniforme5.jpg
+WHITE_LINEN, WHITE_WOOL = 0xe4dccb, 0xe6e0cc
+# the black leather of army boots, as on the same picture
+BOOT = 0x24211e
 # the colour of her own skin where the garment is
 SKIN = 'skin'
 SHIRT = ('upper', 'arm', 'forearm', 'neck')
@@ -239,20 +617,12 @@ TROUSERS = ('leg', 'hips')
 # (`pick`); prints smoothed away (`smooth`, a median of that size) and the shade kept within `flat`; garments whose
 # holes show skin (`mended`); a garment let down so many metres below the waist (`longer`); a belt round the waist, so
 # many metres wide (`belt`); a garment only above the top of another, what is lower of it a third (`above`); a
-# garment muddy, the more the lower (`mud`); garments on another material than the first (`on`); braces so many metres apart and wide, in a look with `straps` (`straps`); garments woven as Koča's wool, each as strongly (`grain`), on a texture made `grow` pixels
-# wide for it; and its looks
+# garment muddy, the more the lower (`mud`); garments on another material than the first (`on`), which also paints
+# the faces of other materials that show the same picture (`with`); what is lower of a garment than where TRIM's `hem`
+# ends it another (`below`); pockets with buttoned flaps (`pockets`); braces so many metres apart and wide, in a look with `straps` (`straps`); garments woven as Koča's wool, each as strongly (`grain`), on a texture made `grow` pixels
+# wide for it; a garment picked by its colour on her hands only so many metres beyond her forearms (`cuff`); and its
+# looks
 MODELS = {
-    'woman-militia': {
-        'materials': [0],
-        # her shirt down to her belt, where her hips move it, by its place on the texture (owner, 2026-12-02)
-        'garments': {'shirt': SHIRT, 'trousers': TROUSERS, 'waist': ('hips',)},
-        'pick': {'waist': lambda h, s, v: placed(v, (0, .58, .32, 1))},
-        'looks': {
-            # an army shirt instead of her linen one (owner, 2026-12-02)
-            'vojnicka': {'shirt': OLIVE, 'trousers': BROWN, 'waist': OLIVE},
-            'kaki': {'shirt': KHAKI, 'trousers': CHARCOAL, 'waist': KHAKI},
-        },
-    },
     'woman-rebecca': {
         'materials': [0],
         'garments': {'armour': ('upper', 'hips'), 'shirt': SHIRT, 'trousers': TROUSERS, 'gloves': ('hand',),
@@ -307,6 +677,8 @@ MODELS = {
                  'trousers': lambda h, s, v: (h > .45) & (h < .75) & (s > .1)},
         # the grenades of BeltGrenade.js hang from it (owner, 2026-12-02)
         'belt': .04,
+        # her cuffs, not her fingers, whose pale skin passed for white cloth (owner, 2026-12-02)
+        'cuff': .044,
         # her army shirt of rough wool cloth (owner, 2026-12-02)
         'grain': {'shirt': 1.5},
         'looks': {
@@ -316,25 +688,45 @@ MODELS = {
     # rigged as she was downloaded but for her ID card: her suit, jacket and trousers of one cloth, in the olive of an
     # army greatcoat (owner, 2026-12-02)
     'woman-suit': {
-        # her shoes are a material of their own
-        'materials': [4, 2], 'on': {'shoes': 2},
+        # her shoes are a material of their own; her chest, under her jacket, on the material of her face, but painted
+        # on the texture of her shoes, which is the same picture; and the black top between her lapels on a material of
+        # its own, painted on her suit's texture, which it shows
+        'materials': [4, 2], 'on': {'shoes': 2, 'shirt': 2}, 'with': {2: (5,), 4: (11,)},
         # her brown suit is as warm as skin, and her skin is on other materials: all of it is cloth
         # her trousers apart from her jacket, to be of another colour (owner, 2026-12-02)
         # the sides of her jacket, by their place on its part of the texture, whichever bones move them, as her hands
         # hang by them in her rest pose
-        # her shoes dark army leather (owner, 2026-12-02)
-        'garments': {'trousers': ('leg', 'hips', 'foot'), 'suit': SHIRT + TROUSERS, 'sides': SHIRT + TROUSERS + ('hand',),
-                     'shoes': ('foot',)},
-        'mended': ('suit', 'shoes'), 'smooth': {'shoes': 5}, 'flat': {'shoes': (.5, 1.2)},
-        # her trousers by their place on the texture, as the skirt of her jacket hangs on her legs too
-        'pick': {'trousers': lambda h, s, v: placed(v, (.5, .76, .92, 1)), 'sides': lambda h, s, v: placed(v, (0, 0, 1, .615))},
+        # her shoes dark army leather (owner, 2026-12-02), Sava's boots, their tops moved by her shins
+        # a white linen shirt under her jacket and white wool stockings under her breeches, as the partisan woman of
+        # docs/references/ww2-yu/partizanske-uniforme/uniforme5.jpg (owner, 2026-12-02)
+        # her cuffs, which her hands move, of her jacket too, not her skin's colour (owner, 2026-12-02)
+        'garments': {'trousers': ('leg', 'hips', 'foot'), 'suit': SHIRT + TROUSERS + ('hand',),
+                     'sides': SHIRT + TROUSERS + ('hand',), 'shoes': ('foot', 'leg'), 'shirt': ('upper',),
+                     'top': ('upper',)},
+        'below': {'stockings': 'trousers'},
+        'mended': ('suit', 'shoes', 'shirt'), 'smooth': {'shoes': 5, 'shirt': 9, 'top': 9},
+        # her stockings plain wool, laid out on a part of the texture that shows nothing of hers
+        'flat': {'shoes': (.5, 1.2), 'shirt': (.85, 1.1), 'stockings': (.95, 1.05)},
+        # breast pockets and patch pockets low on her jacket, each with a buttoned flap, as on the same picture (owner,
+        # 2026-12-02): their places, as shares of the texture, the button they copy, and her slit side pockets above
+        # them smoothed away
+        'pockets': {'material': 4, 'flap': .03, 'button': (.325, .237, .011),
+                    'boxes': [(.08, .14, .165, .205), (.375, .14, .46, .205), (.043, .47, .145, .6),
+                              (.363, .47, .465, .6)],
+                    'mend': [(.05, .355, .13, .42), (.375, .355, .455, .42)]},
+        # her trousers by their place on the texture, as the skirt of her jacket hangs on her legs too, and where her
+        # round stockings are laid out, which are of her trousers below their hem
+        'pick': {'trousers': lambda h, s, v: placed(v, (.5, .76, .92, 1))
+                 | placed(v, laid_out(TRIM['woman-suit']['stockings'])),
+                 'sides': lambda h, s, v: placed(v, (0, 0, 1, .615)),
+                 'top': lambda h, s, v: placed(v, (.77, .65, .85, .73))},
         # rough wool, not smooth cloth (owner, 2026-12-02)
-        'grain': {'suit': .9, 'trousers': .9}, 'grow': 1024,
+        'grain': {'suit': .9, 'trousers': .9, 'stockings': 1.5, 'shirt': .6}, 'grow': 1024,
         'looks': {
-            'braon-pantalone': {'suit': GREATCOAT, 'trousers': BROWN, 'sides': GREATCOAT, 'shoes': SHOE},
-            # a black jacket over army trousers (owner, 2026-12-02)
-            'crni-sako': {'suit': BLACK, 'trousers': GREATCOAT, 'sides': BLACK, 'shoes': SHOE},
-            'teget-pantalone': {'suit': GREATCOAT, 'trousers': NAVY, 'sides': GREATCOAT, 'shoes': SHOE},
+            'braon-pantalone': {'suit': GREATCOAT, 'trousers': BROWN, 'sides': GREATCOAT, 'shoes': BOOT, 'shirt': WHITE_LINEN,
+                                'top': WHITE_LINEN, 'stockings': WHITE_WOOL},
+            'teget-pantalone': {'suit': GREATCOAT, 'trousers': NAVY, 'sides': GREATCOAT, 'shoes': BOOT, 'shirt': WHITE_LINEN,
+                                'top': WHITE_LINEN, 'stockings': WHITE_WOOL},
         },
     },
     # rigged as she was downloaded: her pink checked blouse, and the purple top under it, and her jeans plain cloth; the
@@ -365,6 +757,12 @@ MODELS = {
         },
     },
 }
+
+
+def laid_out(box):
+    """A `box` of UV coordinates, left, bottom, right and top, as `placed` takes it: left, top, right and bottom."""
+    left, bottom, right, top = box
+    return left, 1 - top, right, 1 - bottom
 
 
 def placed(a, box):
@@ -399,12 +797,15 @@ def part_masks(faces, material, size):
     return {part: np.asarray(mask.filter(ImageFilter.MaxFilter(5))) > 127 for part, mask in out.items()}
 
 
-def picked_faces(faces, material, size, parts, chosen, share=.35):
-    """The faces of `material` on `parts` whose pixels are more than `share` `chosen`, as a boolean array."""
+def picked_faces(faces, material, size, parts, chosen, share=.35, keep=lambda face: True):
+    """
+    The faces of `material` on `parts` that it `keep`s whose pixels are more than `share` `chosen`, as a boolean
+    array.
+    """
     out = Image.new('L', size, 0)
     draw = ImageDraw.Draw(out)
     for face in faces:
-        if face['m'] != material or face['r'] not in parts:
+        if face['m'] != material or face['r'] not in parts or not keep(face):
             continue
         copies, hits, count = list(polygons(face, size)), 0, 0
         for points in copies:
@@ -485,10 +886,53 @@ def rgb(color):
     return np.array([(color >> 16) & 255, (color >> 8) & 255, color & 255], float) / 255
 
 
+def within_cuff(faces, cuff):
+    """
+    Whether a face is not on her hands, or on them no more than `cuff` metres farther out than her forearms reach,
+    sideways, as her arms are spread in her rest pose: her cuffs, not her fingers.
+    """
+    reach = max(abs(x) for face in faces if face['r'] == 'forearm' for x in face['x'])
+    return lambda face: face['r'] != 'hand' or abs(sum(face['x']) / len(face['x'])) <= reach + cuff
+
+
+def sew_pockets(out, pockets):
+    """
+    `pockets` sewn on `out`, a texture as an array, after its `mend` boxes are smoothed: each of its `boxes` a pocket of
+    the cloth under it, its folds kept but its seams and slits smoothed away, outlined by its seam, with a flap `flap` of the texture deep, its lower edge
+    shadowed, buttoned by a copy of the `button` on it, its middle and radius as shares of the texture.
+    """
+    rows, columns = out.shape[:2]
+    bu, bv, br = pockets['button']
+    r = max(2, round(br * columns))
+    cx, cy = round(bu * columns), round(bv * rows)
+    button = out[cy - r:cy + r + 1, cx - r:cx + r + 1].copy()
+    y, x = np.mgrid[-r:r + 1, -r:r + 1]
+    disc = (x * x + y * y) <= r * r
+    smooth = np.asarray(Image.fromarray((out * 255).astype(np.uint8)).filter(ImageFilter.MedianFilter(9)), float) / 255
+    for left, top, right, bottom in pockets.get('mend', ()):
+        x0, x1, y0, y1 = round(left * columns), round(right * columns), round(top * rows), round(bottom * rows)
+        out[y0:y1, x0:x1] = smooth[y0:y1, x0:x1]
+    for left, top, right, bottom in pockets['boxes']:
+        x0, x1, y0, y1 = round(left * columns), round(right * columns), round(top * rows), round(bottom * rows)
+        flap = y0 + round(pockets['flap'] * rows)
+        out[y0:y1, x0:x1] = smooth[y0:y1, x0:x1]
+        # its seam, a little darker, softer outwards
+        for shade, k in ((.55, 0), (.7, 1), (.88, 2)):
+            for edge in (out[y0:y1, x0 + k], out[y0:y1, x1 - 1 - k], out[y1 - 1 - k, x0:x1], out[y0 + k, x0:x1]):
+                edge *= shade
+        # its flap, a little lighter, and its shadow under it, fading
+        out[y0 + 3:flap, x0 + 3:x1 - 3] *= 1.12
+        for k, shade in enumerate((.45, .6, .75, .9)):
+            out[flap + k, x0 + 3:x1 - 3] *= shade
+        bx, by = (x0 + x1) // 2, (y0 + flap) // 2 + 1
+        out[by - r:by + r + 1, bx - r:bx + r + 1][disc] = button[disc]
+
+
 def recolor(name, spec, source):
     figure = json.load(open(f'{source}/faces.json'))
-    faces = figure['faces']
     for material in spec['materials']:
+        shared = spec.get('with', {}).get(material, ())
+        faces = [{**face, 'm': material} if face['m'] in shared else face for face in figure['faces']]
         img = Image.open(f'{source}/{material}.png').convert('RGB')
         if spec.get('size') and img.width > spec['size']:
             img = img.resize((spec['size'], spec['size']), Image.LANCZOS)
@@ -515,7 +959,8 @@ def recolor(name, spec, source):
                 area &= ~worn if garment in spec.get('mended', ()) else ~claimed
             else:
                 # a garment of its own colour has no skin on it, so its prints, of any colour, are its own
-                area = picked_faces(faces, material, img.size, on, pick(h, s, v))
+                area = picked_faces(faces, material, img.size, on, pick(h, s, v),
+                                    keep=within_cuff(faces, spec['cuff']) if spec.get('cuff') else lambda face: True)
             claimed |= area
             worn |= area
             if area.any():
@@ -529,6 +974,13 @@ def recolor(name, spec, source):
             low = garments[garment] & ~(up > np.nanmax(up[garments[edge]]))
             garments[garment] = garments[garment] & ~low
             garments[below] = garments[below] | low
+        for garment, over in spec.get('below', {}).items():
+            if over not in garments:
+                continue
+            up = heights(faces, material, img.size, spec['garments'][over])
+            edge = figure['knee'] - TRIM[name]['hem'] * (figure['knee'] - figure['ankle'])
+            garments[garment] = garments[over] & (up < edge)
+            garments[over] = garments[over] & ~garments[garment]
         if spec.get('longer'):
             # a garment let down over the hips, so many metres below the waist, along the figure as it stands: what
             # was there before is cloth of its own (`tail`), coloured as that garment, whatever it showed
@@ -567,13 +1019,17 @@ def recolor(name, spec, source):
                 blotch = np.clip((blotch - blotch.mean()) / max(blotch.std(), 1e-6) * .5 + .5, 0, 1)
                 share = np.clip(amount * (1.3 - 1.6 * rise) * (.3 + 1.4 * blotch), 0, 1)[area][:, None]
                 out[area] = out[area] * (1 - share) + rgb(MUD) * (.7 + .6 * lum[area, None]) * share
+            if spec.get('pockets', {}).get('material') == material:
+                sew_pockets(out, spec['pockets'])
             if spec.get('belt'):
                 # from her waist down, in the figure's own units for a woman of 1.68 m as in PartisanWomen.js
                 width = spec['belt'] * figure['height'] / 1.68
                 # round her trunk only, not her arms, which hang as low in her rest pose
                 up = heights(faces, material, img.size, ('upper', 'hips', 'leg'))
                 belt = (up <= figure['waist']) & (up > figure['waist'] - width)
-                out[belt] = np.clip(rgb(LEATHER) * (.85 + .3 * lum[belt] / max(np.median(lum[belt]), .05))[:, None], 0, 1)
+                # none on a material with no trunk
+                if belt.any():
+                    out[belt] = np.clip(rgb(LEATHER) * (.85 + .3 * lum[belt] / max(np.median(lum[belt]), .05))[:, None], 0, 1)
             if 'straps' in colors:
                 # braces from her waist over her shoulders, front and back, so many metres apart and wide
                 apart, width = (n * figure['height'] / 1.68 for n in spec['straps'])

@@ -104,6 +104,26 @@ test('a character with a crouch clip crouches on its button when it stands, fire
   assert.equal(body.crouched, false, 'the button gets it up again')
 })
 
+test('a burst longer than its clip shakes on in a loop, a shot as long as its clip plays once', async() => {
+  createPageElements()
+  const { default: Character } = await import('/core/gameplay/bodies/characters/Character.js')
+  const { firearmOf } = await import('/core/gameplay/Firearm.js')
+  const { default: CharacterModel, clipLengths } = await import('/core3d/actor/characters/CharacterModel.js')
+  const { mesh, animDict } = figure()
+  mesh.userData.animations.push(new THREE.AnimationClip('Rapid Fire', .5, []))
+  const dict = { ...animDict, crouchAttack: 'Rapid Fire' }
+  const body = new Character({ actions: clipLengths(mesh.userData.animations, dict), gun: firearmOf('mg42') })
+  const model = new CharacterModel(body, { mesh, animDict: dict })
+  body.attack('crouchAttack')
+  model.update(1 / 30)
+  assert.equal(model.actions.crouchAttack.loop, THREE.LoopRepeat)
+  const rifleman = new Character({ actions: clipLengths(mesh.userData.animations, dict), gun: firearmOf('mauserM24') })
+  const rifle = new CharacterModel(rifleman, { mesh: mesh.clone(), animations: mesh.userData.animations, animDict: dict })
+  rifleman.attack()
+  rifle.update(1 / 30)
+  assert.equal(rifle.actions.attack.loop, THREE.LoopOnce)
+})
+
 test('with no run clip of its own, a character runs its walk faster, and plays it back to front going back', async() => {
   createPageElements()
   const { default: Character } = await import('/core/gameplay/bodies/characters/Character.js')

@@ -13,6 +13,8 @@ Trajni spisak otvorenih poslova i ideja; završene stavke se uklanjaju, ovaj dok
 | 6 | [AR-06](#ar-06) | Ranac SS vojnika za jednog 3D partizana ili partizanku | Vlasnik, Claude | 📋 TODO |
 | 7 | [AR-07](#ar-07) | Pregled teksture strelca sa ševronom u katalogu | Codex | 📋 TODO |
 | 8 | [AR-08](#ar-08) | UV leđa i pregled nabora na Savinoj odeći | Claude, Codex | 📋 TODO |
+| 9 | [AR-09](#ar-09) | Siva uniforma slovenačkog partizana za jednog 3D partizana | Vlasnik, Claude | 📋 TODO |
+| 10 | [AR-10](#ar-10) | Mira po uzoru partizanke sa ilustracije: futrola, bela majica, dugmad i džepovi, bele čarape | Claude, Codex | 🔄 In progress |
 
 
 ## Održavanje plana
@@ -48,7 +50,7 @@ Scena iz grupe Others na naslovnoj ([scena](../scenes/physics-vehicle/)); ime i 
 <a id="ar-05"></a>
 ### AR-05 · Kaiš, bombe i torbica za 3D partizanke
 
-Završni detalj za [3D partizanke](../core3d/actor/derived/ww2/PartisanWomen.js): Mara, Milka i Danica nose bombe za kaišem ([BeltGrenade](../core3d/actor/derived/ww2/BeltGrenade.js)), raspoređene drugačije kod svake; Zora i Mira su bez njih.
+Završni detalj za [3D partizanke](../core3d/actor/derived/ww2/PartisanWomen.js): Milka, Danica i Jela nose bombe za kaišem ([BeltGrenade](../core3d/actor/derived/ww2/BeltGrenade.js)), raspoređene drugačije kod svake; Zora i Mira su bez njih.
 
 - [x] Kaiš na teksturi i bombe za kaišem, proverene izbliza sa četiri strane u katalogu.
 - [ ] Platnena torbica na kaišu preko ramena, kao kod borkinja na [fotografiji Četvrte proleterske](references/ww2-yu/partizanke/README.md#glavni-uzor): na teksturi ne može, jer leva i desna strana tela dele iste piksele, pa treba low poly 3D model torbice.
@@ -77,3 +79,25 @@ Nacrtana [Pixel art tekstura](../assets/models/character/soldier/german-lowpoly/
 - [ ] **Claude:** ciljanom proverom potvrditi nenultu UV površinu novih trouglova, validne koordinate i nepromenjenu geometriju/kostur; ne pokretati velike serije ili browser bez dozvole iz [DOCS-a](DOCS.md).
 - [ ] **Codex:** posle UV ispravke uskladiti zaštitnu masku i pripremu teksture u [metapodacima](../assets/images/sources/partizani/savo-pixel-art/generation.json#clothingFolds), koja trenutno čuva ravnu boju oko `(128, 128)`, i proveriti izgled nacrtanih nabora na novom rasporedu.
 - [ ] Posle dozvole za browser proveriti nabore i šavove izbliza i u pokretu u katalogu, posebno zatvoreni panel leđa pri hodu i čučnju, izgled kape i prelaz na braon varijantu; browser nije pokrenut prema [DOCS-u](DOCS.md).
+
+<a id="ar-09"></a>
+### AR-09 · Siva uniforma slovenačkog partizana
+
+Nijedan 3D partizan nema sivu uniformu sa [ilustracije slovenačkog partizana 1942](references/ww2-yu/partizanske-uniforme/uniforme1.jpg), pa jedan dobija celu kombinaciju: sivu bluzu sa kragnom, titovku sa crvenom zvezdom, tamne pantalone, opasač sa kožnim fišeklijama, kaiš preko ramena i duboke cipele, uz prišivke sa slike (trobojka sa zvezdom, oznake čina, plavi štitnik sa zvezdom).
+
+- [ ] Vlasnik bira lika koji je dobija.
+- [ ] Uniforma preneta na njegovu teksturu i model, proverena izbliza sa četiri strane u katalogu.
+
+<a id="ar-10"></a>
+### AR-10 · Mira po uzoru partizanke sa ilustracije
+
+Uzor za [Miru](../core3d/actor/derived/ww2/PartisanWomen.js) je partizanka desno na [ilustraciji](references/ww2-yu/partizanske-uniforme/uniforme5.jpg) (vlasnik, 2. 12. 2026).
+
+- [x] Futrola za pištolj kakvu ima Koča, kao zaseban low poly predmet koji se pomera sa kukovima ([PistolHolster](../core3d/actor/derived/ww2/PistolHolster.js)); bez opasača, koji na teksturi ružno izgleda.
+- [x] Bela lanena majica ispod sakoa umesto crne, na teksturi.
+- [x] Gornji i donji džepovi sa preklopom i dugmetom, kao na uzoru.
+- [x] Bele vunene čarape do kolena, uže pri dnu, i čakšire skupljene ispod kolena.
+- [x] Crne vojničke cokule umesto ženskih cipela.
+- [ ] Codex precrtava džepove i dugmad na teksturama sakoa ([braon](../assets/models/character/soldier/woman-suit/braon-pantalone-4.jpg), [teget](../assets/models/character/soldier/woman-suit/teget-pantalone-4.jpg)) po partizanki desno na [uzoru](references/ww2-yu/partizanske-uniforme/uniforme5.jpg); posle toga [skripta](../scripts/prepare-partisan-women.py) više ne crta svoje džepove (`pockets`), da ih ne pregazi.
+- [ ] Codex precrtava lice na teksturama lica ([braon](../assets/models/character/soldier/woman-suit/braon-pantalone-2.jpg), [teget](../assets/models/character/soldier/woman-suit/teget-pantalone-2.jpg)) po licu partizanke desno na [uzoru](references/ww2-yu/partizanske-uniforme/uniforme5.jpg), oba ista; [skripta](../scripts/prepare-partisan-women.py) ga posle toga ne sme pregaziti.
+- [ ] Sve provereno izbliza sa četiri strane u katalogu.

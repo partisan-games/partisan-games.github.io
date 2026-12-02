@@ -1,4 +1,3 @@
-import drawBothSides from '/core3d/actor/characters/drawBothSides.js'
 import { description as rifleman, models as riflemanModels, meshModel as riflemanModel } from './GermanSoldier.js'
 
 /**
@@ -10,8 +9,5 @@ export const meshModel = { ...riflemanModel, file: 'german-lowpoly/model.fbx' }
 /** What to load; a game awaits requestModels(models) before it creates one of these. */
 export const models = riflemanModels.map(model => model === riflemanModel ? meshModel : model)
 
-/**
- * How it looks, sounds and acts, for a character made of a body and its model; drawn from inside too, as his boots and
- * pouches are open and showed through (owner, 2026-12-02).
- */
-export const description = { ...rifleman, model: meshModel, dress: drawBothSides }
+/** How it looks, sounds and acts, for a character made of a body and its model. */
+export const description = { ...rifleman, model: meshModel }

@@ -4,19 +4,35 @@ import { loadedModel } from '/core3d/assets/models.js'
 import TwoHandedGrip from '/core3d/actor/characters/TwoHandedGrip.js'
 import { Flame } from '/core3d/Particles.js'
 import { model as worker } from '/core3d/actor/derived/ww2/Worker.js'
+import { flameGun, luger, mg42, rifle } from '/core3d/actor/weaponModels.js'
 
 const heldFrame = .32
 const crouchClip = 'Crouched Walking'
 const postureBlend = .16
 
-const motions = {
-  rifle: { idle: 'Rifle Aiming Idle', walk: 'Rifle Walk', attack: 'Firing Rifle' },
+/**
+ * How the prisoner stands, walks and strikes by what his hands hold (`clipHands`): a long gun aimed, a pistol held out
+ * as he stands, a machine gun or a flamethrower at the hip, fired crouched as the German flamethrower fires it; what a
+ * gun brings takes their place (`weaponModels`), as for every character (`armedWith`).
+ */
+const own = {
+  longGun: { idle: 'Rifle Aiming Idle', walk: 'Rifle Walk', attack: 'Firing Rifle' },
   pistol: { idle: 'Shooting', walk: 'Pistol Walk', attack: 'Shooting' },
-  heavy: { idle: 'Rifle Aiming Idle', walk: 'Rifle Walk', attack: 'Crouch Rapid Fire' },
+  machineGun: { idle: 'Machine Gun Idle', walk: 'Machine Gun Walk', attack: 'Crouch Rapid Fire' },
 }
+
+/** The weapons the guards of the camp carry, which the prisoner takes from them. */
+const campWeapons = [rifle, luger, mg42, flameGun]
+
+/** How the prisoner stands, walks and strikes with `gun`. */
+const motionsOf = gun => {
+  const { idle, walk, attack } = { ...own[gun.carries[0]], ...gun.clips }
+  return { idle, walk, attack }
+}
+
 const animDict = {
-  ...Object.fromEntries(Object.entries(motions).flatMap(([pose, clips]) =>
-    Object.entries(clips).map(([state, name]) => [pose + state, name]))),
+  ...Object.fromEntries(campWeapons.flatMap(gun =>
+    Object.entries(motionsOf(gun)).map(([state, name]) => [gun.file + state, name]))),
   crouchIdle: crouchClip,
   crouchWalk: crouchClip,
 }
@@ -55,24 +71,25 @@ export default class PrisonerAvatar {
     const clips = new Map(animations.map(clip => [clip.name, clip]))
     this.clips = new Map(Object.entries(animDict).map(([state, name]) =>
       [state, this.mixer.clipAction(inPlace(clips.get(name), state))]))
-    this.crouchHolds = new Map(Object.entries(motions).map(([pose, { idle }]) => {
-      const hold = clips.get(idle).clone()
+    this.crouchHolds = new Map(campWeapons.map(gun => {
+      const hold = clips.get(motionsOf(gun).idle).clone()
       hold.tracks = hold.tracks.filter(({ name }) => armTrack.test(name))
-      return [pose, this.mixer.clipAction(hold)]
+      return [gun.file, this.mixer.clipAction(hold)]
     }))
     this.attachments = new Map()
   }
 
-  equip(model, { pose, fire }) {
+  equip(model, { fire }) {
     let attachment = this.attachments.get(model.file)
     if (!attachment) {
+      const [pose] = model.carries
       if (pose === 'pistol') {
         const grip = loadedModel(model).clone(true)
         this.hand.add(grip)
         attachment = { grip, pose }
       } else {
         const support = new TwoHandedGrip(this.model, model)
-        if (pose === 'heavy') {
+        if (pose === 'machineGun') {
           support.propScale *= .78
           support.rifle.scale.multiplyScalar(.78)
         }
@@ -103,7 +120,7 @@ export default class PrisonerAvatar {
     const motion = swing ? 'attack' : body.moving ? 'walk' : 'idle'
     const crouching = body.crouched && !swing
     const creeping = crouching && Math.hypot(body.vx, body.vz) > .04
-    const action = this.clips.get(crouching ? (creeping ? 'crouchWalk' : 'crouchIdle') : current.pose + motion)
+    const action = this.clips.get(crouching ? (creeping ? 'crouchWalk' : 'crouchIdle') : current.grip.name + motion)
     if (action !== this.action) {
       const previous = this.action
       action.reset()
@@ -119,7 +136,7 @@ export default class PrisonerAvatar {
     }
     this.wasCrouching = crouching
     // The motion supplies the legs and back; the equipped weapon keeps its existing hand pose.
-    const hold = crouching ? this.crouchHolds.get(current.pose) : null
+    const hold = crouching ? this.crouchHolds.get(current.grip.name) : null
     if (hold !== this.holdAction) {
       this.holdAction?.stop()
       if (hold) {

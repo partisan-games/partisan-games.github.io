@@ -25,6 +25,7 @@ import * as germanLowpolyModule from '/core3d/actor/derived/ww2/GermanLowpoly.js
 import GrenadeHand, { grenades } from '/core/gameplay/bodies/characters/GrenadeHand.js'
 import GrenadeModel, { grenadeModels } from '/core3d/actor/GrenadeModel.js'
 import GrenadeInHand from '/core3d/actor/characters/GrenadeInHand.js'
+import armedWith, { bareHandClips } from '/core3d/actor/characters/armedWith.js'
 import * as naziAgentModule from '/core3d/actor/derived/ww2/NaziAgent.js'
 import * as naziOfficerModule from '/core3d/actor/derived/ww2/NaziOfficer.js'
 import * as partisanModule from '/core3d/actor/derived/ww2/Partisan.js'
@@ -145,11 +146,8 @@ const nikoletinaPixelLook = { id: 'pixel-art', name: 'Pixel art', uniform: nikol
  * before it is made. A character with a description is its body and model, with no controller, so a state it is set
  * to lasts until another is set; one without is still the earlier actor that the player leads.
  */
-/**
- * What a soldier does with bare hands, in the clips every 3D soldier shares, as the catalogue shows any of them so
- * (owner, 2026-12-01); a game asks for none of them.
- */
-const bareHandsClips = { idle: 'Standing Idle', walk: 'Walking', run: 'Running', dead: 'Dying', ...salute }
+// the catalogue shows any soldier with bare hands too, saluting (owner, 2026-12-01)
+const bareHandsClips = { ...bareHandClips, ...salute }
 /** The catalogue's soldier of `description`: one who salutes, and, on a stage that asks for it, has bare hands. */
 function soldierOf(stage, description) {
   const soldier = saluting(description)
@@ -161,8 +159,38 @@ function soldierOf(stage, description) {
 const soldierModels = (stage, models, description) =>
   models.map(model => model === description.model ? soldierOf(stage, description).model : model)
 
+/**
+ * The gun in a figure's hands, moved along its barrel, up and aside, and turned as a plane turns, from where its points
+ * and its own `hold.shift` put it, the hands staying where they are, to try how it is held (owner, 2026-12-02).
+ */
+const gunTuning = {
+  id: 'oruzje', name: 'Oružje',
+  // the gun it is for, as each is held its own way
+  title: ({ weapon }) => weapon ? `Oružje (${weapon.name})` : 'Oružje',
+  controls: [
+    { key: 'along', name: 'Nazad–napred', value: 0, min: -.1, max: .1, step: .005 },
+    { key: 'up', name: 'Visina', value: 0, min: -.05, max: .05, step: .002 },
+    { key: 'aside', name: 'Bočno', value: 0, min: -.05, max: .05, step: .002 },
+    // turned as a plane turns, in degrees: its muzzle up, to the left, and about its barrel, about its own axes
+    { key: 'pitch', name: 'Nagib (°)', axis: 'X', value: 0, min: -30, max: 30, step: 1 },
+    { key: 'yaw', name: 'Skretanje (°)', axis: 'Y', value: 0, min: -30, max: 30, step: 1 },
+    { key: 'roll', name: 'Valjanje (°)', axis: 'Z', value: 0, min: -45, max: 45, step: 1 },
+  ],
+  apply(stage, values) {
+    const grip = stage.children.find(child => child.anim?.grip)?.anim.grip
+    if (!grip) return
+    const held = grip.weapon.hold.shift ?? {}
+    const angle = key => (held[key] ?? 0) + values[key] * Math.PI / 180
+    const place = key => (held[key] ?? 0) + values[key]
+    grip.shift({ along: place('along'), up: place('up'), aside: place('aside'),
+      pitch: angle('pitch'), yaw: angle('yaw'), roll: angle('roll') })
+  },
+}
+
 const character = (id, name, game, block, Character) => ({
   id, name, game, block, stage: Stage3D,
+  // the gun in both hands, set by hand to try how it is held, of every soldier (owner, 2026-12-02)
+  ...block.description?.twoHandedWeapon && { tuning: [gunTuning] },
   create: async stage => {
     // every soldier salutes here, though a game loads the salute only where it uses it (owner, 2026-12-01)
     await requestModels(block.description ? soldierModels(stage, block.models, block.description) : block.models,
@@ -250,9 +278,11 @@ function infantryStory(id, name, game, block, portraitNames = {}) {
       { id: 'molotov', name: 'Molotovljev koktel', value: 'molotov' }] },
     create: async(stage, way, look, bomb = 'spoon') => {
       const grenadier = bomb === 'molotov' ? block.molotovThrower : block.grenadier
-      const soldier = soldierOf(stage, grenadier ?? block.description)
+      // he holds his look's gun, and stands, moves and fires as it brings
+      const own = grenadier ?? block.description
+      const soldier = soldierOf(stage, look?.weapon ? armedWith(own, look.weapon.model) : own)
       // the saluting model in place of the plain one, not beside it: each is a whole model with its clips
-      const models = grenadier ? [...block.models, soldier.model] : soldierModels(stage, block.models, block.description)
+      const models = [...block.models.filter(model => model !== block.description.model), soldier.model]
       await requestModels([...models, ...look?.weapon ? [look.weapon.model] : [],
         ...grenadier ? [grenadeModels[bomb]] : []], { parallelAnimations: true })
       const { body, model } = makeCharacter({ ...soldier, dress: undefined })
@@ -492,34 +522,6 @@ const capTuning = look => ({
   },
 })
 
-/**
- * The gun in a figure's hands, moved along its barrel, up and aside, and turned as a plane turns, from where its points
- * and its own `hold.shift` put it, the hands staying where they are, to try how it is held (owner, 2026-12-02).
- */
-const gunTuning = {
-  id: 'oruzje', name: 'Oružje',
-  // the gun it is for, as each is held its own way
-  title: ({ weapon }) => `Oružje (${weapon?.name ?? guns.rifle.name})`,
-  controls: [
-    { key: 'along', name: 'Nazad–napred', value: 0, min: -.1, max: .1, step: .005 },
-    { key: 'up', name: 'Visina', value: 0, min: -.05, max: .05, step: .002 },
-    { key: 'aside', name: 'Bočno', value: 0, min: -.05, max: .05, step: .002 },
-    // turned as a plane turns, in degrees: its muzzle up, to the left, and about its barrel, about its own axes
-    { key: 'pitch', name: 'Nagib (°)', axis: 'X', value: 0, min: -30, max: 30, step: 1 },
-    { key: 'yaw', name: 'Skretanje (°)', axis: 'Y', value: 0, min: -30, max: 30, step: 1 },
-    { key: 'roll', name: 'Valjanje (°)', axis: 'Z', value: 0, min: -45, max: 45, step: 1 },
-  ],
-  apply(stage, values) {
-    const grip = stage.children.find(child => child.anim?.grip)?.anim.grip
-    if (!grip) return
-    const held = grip.weapon.hold.shift ?? {}
-    const angle = key => (held[key] ?? 0) + values[key] * Math.PI / 180
-    const place = key => (held[key] ?? 0) + values[key]
-    grip.shift({ along: place('along'), up: place('up'), aside: place('aside'),
-      pitch: angle('pitch'), yaw: angle('yaw'), roll: angle('roll') })
-  },
-}
-
 const grenadeNames = { spoon: 'kašikara', stick: 'bomba s drškom' }
 
 /**
@@ -542,18 +544,17 @@ const grenadeTunings = (grenades = []) => grenades.map(([kind], order) => ({
 }))
 
 /**
- * A woman of the Partisans, `block` of `PartisanWomen`, in any of her clothes, holding any partisan gun but the
- * machine gun (owner, 2026-12-01).
+ * A woman of the Partisans, `block` of `PartisanWomen`, in any of her clothes, holding any of `offered`, by default the
+ * partisan guns but the machine gun (owner, 2026-12-01).
  */
-function womanStory(id, name, block) {
+function womanStory(id, name, block, offered = [guns.rifle, guns.berthier, guns.mp40]) {
   const looks = Object.entries(block.looks).map(([lookId, { name: clothes, outfit }]) =>
     ({ id: lookId, name: clothes.split(/,| i /)[0], uniform: { ...partisanMixed, name: clothes,
       reference: { title: 'Partizanke 1942–1944 — fotografije', href: '../docs/references/ww2-yu/partizanke/README.md' } },
     value: { outfit } }))
   // her own gun first
-  const own = [guns.rifle, guns.berthier, guns.mp40]
-    .find(({ value }) => value.model.file === block.description.twoHandedWeapon.file)
-  const weapons = [own, ...[guns.rifle, guns.berthier, guns.mp40].filter(gun => gun !== own)]
+  const own = offered.find(({ value }) => value.model.file === block.description.twoHandedWeapon.file)
+  const weapons = [own, ...offered.filter(gun => gun !== own)]
   return {
     ...character(id, name, library, block), uniform: looks[0].uniform, lookLabel: 'Varijacije', looks,
     tuning: [capTuning(block.capSeat?.look ?? 'sutjeska'), gunTuning, ...grenadeTunings(block.grenades)],
@@ -562,8 +563,14 @@ function womanStory(id, name, block) {
       // the chosen gun as she holds it, if she has her own hold of it
       const own = block.description.heldGuns?.find(({ file }) => file === gun.model?.file)
       const weapon = own ? { ...gun, model: own } : gun
-      await requestModels([...soldierModels(stage, block.models, block.description), weapon.model], { parallelAnimations: true })
-      const { body, model } = makeCharacter(soldierOf(stage, block.description))
+      // she stands, moves and fires as the gun is carried, and throws the grenades on her belt
+      const description = armedWith(block.description, weapon.model)
+      const grenade = !stage.bareHands && block.grenades?.[0][0]
+      const models = [...block.models.filter(each => each !== block.description.model), description.model, weapon.model]
+      await requestModels([...soldierModels(stage, models, description), ...grenade ? [grenadeModels[grenade]] : []],
+        { parallelAnimations: true })
+      const { body, model } = makeCharacter(soldierOf(stage, description))
+      if (grenade) addGrenades(stage, body, model, grenade)
       stage.add(body, model)
       enableInfantryLooks(stage, model)
       const { setLook } = stage
@@ -575,12 +582,14 @@ function womanStory(id, name, block) {
 }
 
 const women = [
-  womanStory('partizanka-mara-3d', 'Mara', partisanWomen.mara),
   womanStory('partizanka-milka-3d', 'Milka', partisanWomen.milka),
   womanStory('partizanka-danica-3d', 'Danica', partisanWomen.danica),
-  womanStory('partizanka-jela-3d', 'Jela', partisanWomen.jela),
-  womanStory('partizanka-zora-3d', 'Zora', partisanWomen.zora),
-  womanStory('partizanka-mira-3d', 'Mira', partisanWomen.mira),
+  // and the machine gun too (owner, 2026-12-02)
+  womanStory('partizanka-jela-3d', 'Jela', partisanWomen.jela, [guns.rifle, guns.berthier, guns.mp40, guns.mg]),
+  // without the Berthier (owner, 2026-12-02)
+  womanStory('partizanka-zora-3d', 'Zora', partisanWomen.zora, [guns.rifle, guns.mp40]),
+  // without the Berthier (owner, 2026-12-02)
+  womanStory('partizanka-mira-3d', 'Mira', partisanWomen.mira, [guns.rifle, guns.mp40]),
 ]
 
 const [resistanceFighter, ...resistanceIdentities] = infantryStory(

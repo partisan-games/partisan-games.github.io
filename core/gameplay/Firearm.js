@@ -13,15 +13,16 @@ const reloadSeconds = 3
  * cyclic rate, any other gun once a pull at its practical rate; it holds its `magazine` of rounds, then takes `reload`
  * seconds to fill, and reaches its effective range in metres, or the `assumedRange` its record gives in place of an unknown one, times the game's `scale`, or
  * `reach` where neither is known, with its bullet's `speed` at the same scale; one that fires no rounds, as a flamethrower, is null. A
- * hit deals the `damage` of its type of gun in `hits`, a bullet's, which armour stops.
+ * hit deals the `damage` of its type of gun in `hits`, a bullet's, which armour stops. A machine gun fires its `burst`
+ * of rounds a pull, its record's `assumedBurst`.
  */
 export function firearmOf(key, { scale = 1, reach } = {}) {
-  const { type, rounds, rate, practicalRate, range, assumedRange, velocity } = weaponStatistics[key]
+  const { type, rounds, rate, practicalRate, range, assumedRange, assumedBurst, velocity } = weaponStatistics[key]
   const metres = range?.[1] ?? assumedRange
   const automatic = automaticTypes.includes(type)
   const perMinute = automatic || !practicalRate ? rate && (rate[0] + rate[1]) / 2 : practicalRate
   if (!perMinute) return null
-  return { automatic, repeat: 60 / perMinute, magazine: parseInt(rounds), reload: reloadSeconds,
+  return { automatic, repeat: 60 / perMinute, magazine: parseInt(rounds), reload: reloadSeconds, burst: assumedBurst,
     reach: metres ? metres * scale : reach, speed: velocity * scale, damage: hitOfType[type].damage }
 }
 

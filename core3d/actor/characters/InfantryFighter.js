@@ -3,7 +3,7 @@ import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js'
 import { makeCharacterBody } from '/core3d/actor/characters/makeCharacter.js'
 import dressFighter from '/core3d/actor/characters/dressFighter.js'
 import { loadedModel } from '/core3d/assets/models.js'
-import { infantryBody, regular, riflemanModel } from '/core3d/actor/derived/ww2/partisanLooks.js'
+import { crouchAttackOf, infantryBody, regular, riflemanModel } from '/core3d/actor/derived/ww2/partisanLooks.js'
 import Rifleman from '/core3d/actor/artillery/Rifleman.js'
 import { poseSurrender, surrenderArms } from '/core3d/actor/characters/surrenderPose.js'
 import optimizeGeometry from '/core3d/assets/optimizeGeometry.js'
@@ -34,8 +34,7 @@ export class InfantryFighter {
     equip?.(this.figure)
     optimizeGeometry(this.figure)
     const clips = loadedModel(riflemanModel).userData.animations
-    const action = weapon.rounds > 1 ? 'burst' : 'attack'
-    const clip = clipFor(this.figure, clips.find(item => item.name === riflemanModel.animDict[action]))
+    const clip = clipFor(this.figure, clips.find(item => item.name === crouchAttackOf(weapon)))
     this.gun = new Rifleman(this.figure, clip, weapon.model)
     const death = clips.find(item => item.name === 'Crouch Death')
       ?? loadedModel(regular).userData.animations.find(item => item.name === regular.animDict.dead)

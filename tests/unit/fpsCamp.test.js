@@ -444,7 +444,7 @@ test('FPS camp initializes with real model files, ten enemies and two first aids
   firstPerson.update(0)
   assert.equal(firstPerson.renderer.showTarget, true, 'the initial rifle has a crosshair')
   assert.equal(firstPerson.renderer.weaponSrc, '/assets/images/ui/savo.png', 'the initial rifle uses the original 2D drawing')
-  assert.equal(avatar.current.pose, 'rifle')
+  assert.equal(avatar.current.pose, 'longGun')
   assert.equal(repeat.player.reach, repeat.player.gun.reach, 'the rifle reaches as far as a Kar98k')
   assert.equal(repeat.player.actions.attack, .48)
   const playerKeys = repeat.controllers.find(controller => controller.body === repeat.player && controller.input)

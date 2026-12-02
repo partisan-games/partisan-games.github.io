@@ -1,0 +1,41 @@
+/** `dict` of clips with `clips` in place of any of the same name, and without the states `clips` gives none (null). */
+const merged = (dict, clips) => Object.fromEntries(Object.entries({ ...dict, ...clips }).filter(([, clip]) => clip !== null))
+
+/** `description` whose model and its own clips both play `clips` too, in place of any of the same name. */
+export const playing = (description, clips) => ({ ...description, animDict: merged(description.animDict, clips),
+  model: { ...description.model, animDict: merged(description.model.animDict, clips) } })
+
+/**
+ * How anyone stands, walks, runs and falls with bare hands, in the clips every 3D soldier shares (owner, 2026-12-02);
+ * `Walking` walks with a rifle aimed.
+ */
+export const bareHandClips = { idle: 'Standing Idle', walk: 'Walk', run: 'Running', dead: 'Dying' }
+
+/**
+ * `description` holding `gun` of `weaponModels`: in both hands if it has a hold, else in the right. The clips the gun
+ * brings take the place of the character's own, in its model too, which loads them; the firearm and sound it brings
+ * those of the character (owner, 2026-12-02).
+ */
+export default function armedWith(description, gun) {
+  const { clips = {}, firearm = description.firearm, attackSound = description.attackSound } = gun
+  const hands = gun.hold ? 'twoHandedWeapon' : 'rightHandWeapon'
+  return { ...playing(description, clips), firearm, attackSound, [hands]: gun }
+}
+
+/**
+ * The second into the throw each kind of grenade leaves the hand from: a spoon grenade whole, its pin pulled with the
+ * teeth first; a stick grenade, which has no pin, after the hand has been at the mouth; a Molotov cocktail later still
+ * (owner, 2026-11-30).
+ */
+const throwStarts = { spoon: 0, stick: 1, molotov: 1.2 }
+
+/**
+ * `description` carrying grenades of `kind`, which it throws as its `throw`, whatever it holds (owner, 2026-12-02); a
+ * body's `GrenadeHand` lets them go.
+ */
+export function withGrenades(description, kind) {
+  const thrown = playing(description, { throw: 'Toss Grenade' })
+  const start = throwStarts[kind]
+  if (!start) return thrown
+  return { ...thrown, model: { ...thrown.model, clipStarts: { ...thrown.model.clipStarts, 'Toss Grenade': start } } }
+}

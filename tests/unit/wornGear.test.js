@@ -53,7 +53,7 @@ test('a woman wears the cap on top of her head, on her head bone, so that it fol
   assert.ok(Math.abs((box.min.x + box.max.x) / 2) < .03, 'in the middle of her head')
 })
 
-test('a woman wears two spoon grenades on her left hip and a stick grenade on her right, on her hip bone, at her waist', async t => {
+test('a woman wears two spoon grenades on her left hip and none on her right, on her hip bone, at her waist', async t => {
   modelFiles(t)
   const { jela } = await import('/core3d/actor/derived/ww2/PartisanWomen.js')
   const { clone } = await import('three/examples/jsm/utils/SkeletonUtils.js')
@@ -73,7 +73,7 @@ test('a woman wears two spoon grenades on her left hip and a stick grenade on he
   const onLeft = grenades.filter(({ middle }) => middle.x * left.x > 0 && Math.abs(middle.x) > Math.abs(left.x))
   const onRight = grenades.filter(({ middle }) => middle.x * left.x < 0 && Math.abs(middle.x) > Math.abs(left.x))
   assert.deepEqual(onLeft.map(({ length }) => length < .2), [true, true], 'two spoon grenades outside her left hip')
-  assert.deepEqual(onRight.map(({ length }) => length > .3), [true], 'a stick grenade outside her right hip')
+  assert.equal(onRight.length, 0, 'nothing on her right hip')
 })
 
 test('a belt grenade tried in the catalogue hangs again higher and farther round her waist, keeping its order', async t => {
@@ -101,12 +101,12 @@ test('a belt grenade tried in the catalogue hangs again higher and farther round
 
 test('a worn cap tried in the catalogue grows about its middle, moves by metres and takes the other look', async t => {
   modelFiles(t)
-  const { mara } = await import('/core3d/actor/derived/ww2/PartisanWomen.js')
+  const { milka } = await import('/core3d/actor/derived/ww2/PartisanWomen.js')
   const { tuneWornCap, wornCapName } = await import('/core3d/actor/derived/ww2/PartisanCap.js')
   const { clone } = await import('three/examples/jsm/utils/SkeletonUtils.js')
-  await requestModels(mara.models)
-  const mesh = clone(loadedModel(mara.description.model))
-  mara.description.dress(mesh)
+  await requestModels(milka.models)
+  const mesh = clone(loadedModel(milka.description.model))
+  milka.description.dress(mesh)
   mesh.updateMatrixWorld(true)
   const box = () => new THREE.Box3().setFromObject(mesh.getObjectByName(wornCapName))
   const before = box()
@@ -123,13 +123,13 @@ test('a worn cap tried in the catalogue grows about its middle, moves by metres 
 
 test('a worn cap tilted in the catalogue raises its front about its middle', async t => {
   modelFiles(t)
-  const { mara } = await import('/core3d/actor/derived/ww2/PartisanWomen.js')
+  const { milka } = await import('/core3d/actor/derived/ww2/PartisanWomen.js')
   const { tuneWornCap, wornCapName } = await import('/core3d/actor/derived/ww2/PartisanCap.js')
   const { boneFrame } = await import('/core3d/actor/derived/ww2/wornGear.js')
   const { clone } = await import('three/examples/jsm/utils/SkeletonUtils.js')
-  await requestModels(mara.models)
-  const mesh = clone(loadedModel(mara.description.model))
-  mara.description.dress(mesh)
+  await requestModels(milka.models)
+  const mesh = clone(loadedModel(milka.description.model))
+  milka.description.dress(mesh)
   mesh.updateMatrixWorld(true)
   const cap = mesh.getObjectByName(wornCapName)
   // its points as her head holds them: +Y up, +Z her face
@@ -176,4 +176,32 @@ test('the hair that would come out through her cap is tucked under it, and nothi
   assert.ok(moved.every(point => cap.containsPoint(point)), 'what moved is under the cap')
   assert.notEqual(skin.geometry, loadedModel(zora.description.model).getObjectByProperty('isSkinnedMesh', true).geometry,
     'her own copy, the loaded figure as it was')
+})
+
+/** Mira dressed, as the catalogue dresses her, and her skinned mesh. */
+async function dressedMira(t) {
+  modelFiles(t)
+  const { mira } = await import('/core3d/actor/derived/ww2/PartisanWomen.js')
+  const { clone } = await import('three/examples/jsm/utils/SkeletonUtils.js')
+  await requestModels(mira.models.filter(model => model.file?.endsWith('.fbx')))
+  const mesh = clone(loadedModel(mira.description.model))
+  mira.description.dress(mesh)
+  mesh.updateMatrixWorld(true)
+  return { mesh, skin: mesh.getObjectByProperty('isSkinnedMesh', true) }
+}
+
+test('Mira wears Koča\'s holster on her hip bone, at her right front, hanging from her waist', async t => {
+  const { wornHolsterName } = await import('/core3d/actor/derived/ww2/PistolHolster.js')
+  const { faceOf } = await import('/core3d/actor/derived/ww2/wornGear.js')
+  const { mesh, skin } = await dressedMira(t)
+  const holster = mesh.getObjectByName(wornHolsterName)
+  assert.equal(holster.parent.name, 'mixamorigHips', 'it follows her hips')
+  const box = new THREE.Box3().setFromObject(holster)
+  const size = box.getSize(new THREE.Vector3())
+  assert.ok(size.y > .15 && size.y < .25, `a holster's height, not a piece of his uniform: ${size.y} m`)
+  const place = name => skin.skeleton.bones.find(bone => bone.name === name).getWorldPosition(new THREE.Vector3())
+  const middle = box.getCenter(new THREE.Vector3()).sub(place('mixamorigHips'))
+  const left = place('mixamorigLeftUpLeg').sub(place('mixamorigRightUpLeg')).setY(0).normalize()
+  assert.ok(middle.dot(left) < -.05, 'on her right')
+  assert.ok(middle.dot(faceOf(skin)) > 0, 'in front')
 })

@@ -23,8 +23,11 @@ export const character = {
   crouch: { height: .7, speed: .45, pace: 3.5 },
 }
 
-/** The kinds of attack that deal a blow; another kind, as `special` or `throw`, is only shown. */
-const blows = ['attack', 'attack2']
+/**
+ * The kinds of attack that deal a blow, `crouchAttack` fired crouched whether it crouches or not; another kind, as
+ * `special` or `throw`, is only shown.
+ */
+const blows = ['attack', 'attack2', 'crouchAttack']
 
 const states = {
   idle: {},
@@ -61,7 +64,8 @@ const states = {
  *
  * Given a `gun`, a kind of `firearmOf`, its blows are shots that reach as far as the gun and come no faster than it
  * allows: after a shot it attacks
- * again only once its gun is ready, an automatic fires again each `repeat` seconds while its swing lasts, and an empty
+ * again only once its gun is ready, an automatic fires again each `repeat` seconds while its swing lasts, which lasts
+ * at least its gun's `burst` of rounds, and an empty
  * magazine takes the gun's `reload` seconds to fill; rounds never run out.
  *
  * The scene answers its questions about the world: `groundAt(x, z, y)` is the height of the ground under height `y`,
@@ -203,8 +207,11 @@ export default class Character extends Body {
 
   newSwing(kind) {
     const lands = blows.includes(kind) || this.area.kinds.includes(kind)
-    const length = this.actions[kind] ?? character.swing
-    return { kind, time: 0, length, landsAt: Math.min(this.blowsAt[kind] ?? length / 2, length), landed: !lands }
+    const clip = this.actions[kind] ?? character.swing
+    const landsAt = Math.min(this.blowsAt[kind] ?? clip / 2, clip)
+    // a machine gun's burst goes on after its clip, which holds its last pose, until all its rounds are fired
+    const burst = blows.includes(kind) && this.gun?.burst ? landsAt + (this.gun.burst - .5) * this.gun.repeat : 0
+    return { kind, time: 0, length: Math.max(clip, burst), landsAt, landed: !lands }
   }
 
   /**
