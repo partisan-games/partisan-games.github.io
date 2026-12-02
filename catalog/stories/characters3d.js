@@ -735,7 +735,19 @@ const chetnikRifleman = {
 const ww2Stories = [
   germanHeavyInfantry,
   germanRifleman,
-  { ...character('nemacki-strelac-lowpoly-3d', 'Strelac', library, germanLowpolyModule), catalogGroup: ['Vojnici', 'Nemci'] },
+  {
+    ...character('nemacki-strelac-lowpoly-3d', 'Strelac', library, germanLowpolyModule), catalogGroup: ['Vojnici', 'Nemci'],
+    lookLabel: 'Varijacije',
+    looks: [
+      { id: 'original', name: 'Osnovna' },
+      { id: 'pixel-art', name: 'Pixel art',
+        uniform: { ...germanField, name: 'Sivozelena uniforma bez oznaka', candidates: undefined,
+          note: 'Jednobojna bluza i pantalone, tamna kragna, šlem i oprema bez oznaka; jedinica nije određena.' },
+        value: { 'mat_0-1507eda0.jpg': 'german-lowpoly/pixel-art/uniform.webp' },
+      },
+    ],
+    create: (stage, way, maps) => createHeavyInfantry(stage, maps, germanLowpolyModule),
+  },
   // a civilian suit names no army; the agent stays with the Germans by his role
   { ...character('nacisticki-agent-3d', 'SD agent', library, naziAgentModule), catalogGroup: ['Vojnici', 'Nemci'] },
   { ...character('nacisticki-oficir-3d', 'SS oficir', gameTitles('kraljevo', 'rajlovac'), naziOfficerModule) },

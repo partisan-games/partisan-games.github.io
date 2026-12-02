@@ -1,0 +1,133 @@
+{
+  "status": "prepared-awaiting-catalog-review",
+  "date": "2026-12-02",
+  "tool": "image_gen.imagegen",
+  "model": "../model.fbx",
+  "material": "mat_0-1507eda0.jpg",
+  "originalTexture": "original-embedded.jpg",
+  "originalTextureSize": [
+    512,
+    512
+  ],
+  "runtimeTexture": "uniform.webp",
+  "ownerInstruction": "bez oznaka i simbola",
+  "appearance": "Plain grey-green field clothing, dark plain collar and helmet, dark leather equipment, khaki gaiters. All rank, unit, breast and collar symbols omitted at owner's explicit request. Fictional reconstruction, not a documented individual.",
+  "sources": {
+    "model": "Owner-provided Mixamo rig; ../README.md. Embedded JPEG extracted unchanged for UV registration.",
+    "style": [
+      "assets/models/character/soldier/partisan/sutjeska-pixel-art/uniform.webp",
+      "assets/images/armies/nemci/vojnici/juris-01.png"
+    ],
+    "history": {
+      "index": "docs/UNIFORME.md: Feldgrau poljska uniforma",
+      "visualsReviewed": [
+        "docs/references/ww2-yu/nemacke-uniforme/images/commons/heer/pesadija/poljska-uniforma-oni-1943.jpg",
+        "docs/references/ww2-yu/nemacke-uniforme/images/commons/heer/pesadija/m36-vojnik-muzej-stockholm.jpg"
+      ],
+      "organization": "German army infantry; catalogue role",
+      "unit": "unknown",
+      "place": "No battlefield or unit asserted. General June 1943 identification chart and Stockholm museum M36 display, photographed 2015, item donated 1939.",
+      "limitations": "These sources do not prove a particular uniform in Yugoslavia. Insignia deliberately omitted by owner."
+    }
+  },
+  "generations": [
+    {
+      "output": "generated-source.png",
+      "prompt": "Use case: style-transfer.\nAsset: 512x512 square diffuse UV texture atlas for an existing low-poly game character. Redraw image 1, the edit target, in the realistic pixel-art visual language of image 2 (style reference only). Image 3 shows the exact UV island boundaries (technical reference only, never draw the wire lines).\nThis character wears a completely PLAIN, UNMARKED field-grey-green work uniform, dark green collar, plain steel-grey helmet, dark brown-black leather belt, pouches and shoes, khaki gaiters, and an olive ribbed equipment canister. Remove ALL symbols and insignia present in the edit target: breast bird, collar bars, sleeve V, shoulder trim, belt emblems. Also do not copy the star, camouflage or any insignia from the style reference. No symbols, letters, badges, logos, flags, numbers or emblems anywhere. Shoulder boards and collar are plain fabric. Belt buckle is a plain dull rectangle.\nPreserve the exact layout, silhouettes, positions, scale, and orientation of every UV island from image 1: centered face at x135,y53 in its 512-pixel coordinate grid, hands upper center-right, tunic front left middle, tunic back next to it, paired sleeves right middle, long helmet strip upper right, thin belt at y255, lower tunic and trousers lower left, shoes bottom left, ribbed canister right at y255-320 and the existing unused wood/metal equipment pieces bottom right. Do not move, repack, rotate, add or remove any islands. Extend material colors a few pixels outside each island for texture seams. Dark background remains.\nDraw deliberate sharp PIXEL CLUSTERS and stepped edges, a restricted muted earthy palette, subtle angular folds and thin darker material-colored seams. Calm near-solid wool with 2-3 close tones; 3D scene lighting supplies volume. Clearly drawn pixel art, not photo noise, not a smooth illustration reduced to pixels. No thick black bands, no camouflage spots, no strong painted lighting or glossy highlights.\nAdult face: stern natural proportions, short dark brown hair, firm eyebrows and jaw, brown eyes, clean-shaven, no grin, no caricature, no anime or childlike face. Keep eyes, nose, mouth, ears and hairline in their original UV positions. Face and hands have warm muted skin tones in a few shaped clusters.\nReturn only the flat square texture atlas, full bleed, same registration as image 1. No perspective, rendered person, scenery, display boards, border, labels, or extra padding.",
+      "purpose": "Newly drawn plain atlas; source of face and equipment, input to cloth refinement."
+    },
+    {
+      "output": "cloth-source.png",
+      "prompt": "Edit the attached flat pixel-art UV texture atlas. Change ONLY the grey-green uniform FABRIC islands (jacket front, jacket back, paired sleeve panels, trouser panels and lower jacket panels). All other pixels, the face, hair, hands, belt, pockets on the belt, metal pieces, helmet, shoes, gaiters, wood parts and background MUST remain exactly unchanged in size, position, color and detail. Preserve the exact canvas shape and ALL island edges and UV registration. No rearrangement, rotations or borders.\n\nThe current fabric has too many high-contrast broad diagonal zigzag folds: these create a camouflage-like striped pattern when wrapped on a 3D model. Replace those fabric interiors with CALM SOLID GREY-GREEN WOOL. Use a single base medium muted grey-green color over almost all the fabric. Only sparse, small, VERY LOW CONTRAST angular pixel folds near elbows, armpits, pocket edges and knee seams: at most about 5% luminance change. Delete the broad diagonal bands and mottled/striped shapes entirely, especially on both sleeves and the jacket back. Keep thin material-colored outlines of existing seams, jacket buttons, plain collar, pocket flaps and pleats in exactly the same places. No thick black outlines. The 3D lighting will supply the volume. Do not paint ambient occlusion gradients or lighting into the fabric.\nMaintain the current sharply drawn realistic PIXEL ART visual language; deliberate flat pixel clusters, no smooth gradients, no photoreal textures, no noise. No markings, symbols, insignia, logos, emblems, text or numbers anywhere. Output the same full-bleed flat square atlas.",
+      "purpose": "Calmer wool; remove broad folds resembling camouflage on the 3D model."
+    }
+  ],
+  "failedAttempts": [
+    {
+      "requestId": "cb058646-ef9f-425a-8111-767edbfb5895",
+      "result": "Earlier historical-marking version rejected by safety system; no image returned."
+    }
+  ],
+  "preparation": {
+    "input": "cloth-source.png",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "steps": [
+      {
+        "operation": "Convert to RGB"
+      },
+      {
+        "operation": "Resize",
+        "size": [
+          512,
+          512
+        ],
+        "resample": "Pillow Image.Resampling.NEAREST"
+      },
+      {
+        "operation": "Palette reduction",
+        "maxColors": 96,
+        "method": "Pillow Image.Quantize.MEDIANCUT",
+        "dither": "Pillow Image.Dither.NONE"
+      },
+      {
+        "operation": "Convert to RGB; save WebP",
+        "lossless": true,
+        "exact": true,
+        "method": 6
+      }
+    ],
+    "verification": "Decoded WebP RGB pixels equal the prepared RGB image byte for byte; FBX SHA256 matches pre-edit hash."
+  },
+  "uv": {
+    "layout": "uv-layout.json",
+    "preview": "uv-layout.png",
+    "rangeU": [
+      0.0109,
+      0.9941
+    ],
+    "rangeV": [
+      1.0086,
+      1.9908
+    ],
+    "note": "V coordinates repeat in tile 1..2. Preview normalizes modulo 1; actual UV untouched."
+  },
+  "cost": {
+    "triangles": 732,
+    "bodyMeshes": 1,
+    "materials": 1,
+    "bones": 34,
+    "texture": [
+      512,
+      512
+    ],
+    "estimatedRGBABytes": 1048576,
+    "usage": "One catalogue actor, not used by games yet.",
+    "decision": "No geometry optimization warranted. Runtime draw calls unmeasured.",
+    "runtimeTextureBytes": 114242
+  },
+  "catalog": {
+    "registration": "catalog/stories/characters3d.js: nemacki-strelac-lowpoly-3d",
+    "url": "http://127.0.0.1:8080/pages/catalog.html#3d/vojnici/nemci/strelac/pixel-art",
+    "method": "Existing createHeavyInfantry builder and existing pixel map replacement. Original remains first look."
+  },
+  "validation": {
+    "offline": "preview.webp: Blender 4.5.1 CPU Cycles, 12 samples, front/side/back, existing T-pose, nearest texture filtering. Visual inspection: plain cloth, no insignia, facial registration and island edges. Not a browser or animation test.",
+    "catalog": "Not run: DOCS.md requires owner authorization for browser.",
+    "preserved": "FBX, geometry, UV, skeleton and animation configuration unchanged; original embedded texture retained.",
+    "assetChecks": "512x512 RGB lossless WebP verified against prepared pixels; HTTP HEAD 200 on active localhost:8080 server. Art catalogue generation/check and git diff --check pass. No browser started.",
+    "offlinePreview": "preview.webp"
+  },
+  "sha256": {
+    "../model.fbx": "2acc06e9cde380245c8dccae7072b7abd87494e10974608bf00d5627168303ff",
+    "original-embedded.jpg": "f0684a3ac169d8e144a809cc094adc502fb341f5cdce1599beaf4b7e3f653dc0",
+    "uv-layout.json": "544879b4eb657c0b6cb7804495a369fb7d0fd1a1a74397b87292e00623159ca7",
+    "uv-layout.png": "54cf2eed3a5b05a70e5187034c777a3f9570fb8b5146d10acb84757353fc6dc7",
+    "generated-source.png": "b54a70080f286b36febba0080a6848b382ed3127b1a884e8017e1dbc34e28a69",
+    "cloth-source.png": "d8da631dab92be2b820bcd0e31c0d13a5d3f11cb52b9fe3aba4f4efe7ce3b798",
+    "uniform.webp": "7b9a4016ceca49ff1232b304d141450e4361f7c90d4c6785a4b20437fd398f23",
+    "preview.webp": "1dff7007bcbcc1e81dfc4f3a7ecfb1b324a456443922da3f8a01892e9dc1c5c2"
+  }
+}

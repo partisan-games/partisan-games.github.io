@@ -5,3 +5,9 @@
 Lik koji je vlasnik preuzeo i rigovao u Mixamo-u (2026-12-02), posle pripreme u Blenderu (jedan mesh, 1,7 m, licem napred, bez puške iz originala). Većina lica modela bila je okrenuta naopako, pa se videla unutrašnjost; skripta [prepare-partisan-women.py](../../../../../scripts/prepare-partisan-women.py) posle rigovanja okreće svako lice ka spolja. Animacije i puška su nemačkog pešadijskog strelca ([GermanSoldier.js](../../../../../core3d/actor/derived/ww2/GermanSoldier.js)), a opis lika je u [GermanLowpoly.js](../../../../../core3d/actor/derived/ww2/GermanLowpoly.js).
 
 U katalogu: Vojnici › Nemci › Strelac; u igri još nije.
+
+## Pixel art bez oznaka
+
+[Tekstura](pixel-art/uniform.webp), 512 × 512, lossless WebP: sivozelena odeća sa praznom kragnom, rukavima i kopčom, bez simbola i oznaka po zahtevu vlasnika. Novi crtež je zaseban izgled [Pixel art](http://127.0.0.1:8080/pages/catalog.html#3d/vojnici/nemci/strelac/pixel-art); izvorni izgled ostaje dostupan. Registracija koristi postojeću zamenu mapa u katalogu.
+
+[Poreklo, promptovi, priprema i hashovi](pixel-art/generation.json) čuvaju izvorni ugrađeni atlas i generisane izvornike. [Pregled sa tri strane](pixel-art/preview.webp) napravljen je u Blenderu; nije provera kataloga niti animacija. Geometrija, UV, kostur i pokreti su sačuvani. Model sa 732 trougla i jednim materijalom ne traži dodatno smanjenje geometrije za pojedinačni prikaz u katalogu.
