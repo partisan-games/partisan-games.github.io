@@ -1,4 +1,4 @@
-import { Box3, LoopOnce, LoopRepeat, Vector3 } from 'three'
+import { AnimationClip, Box3, LoopOnce, LoopRepeat, Vector3 } from 'three'
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js'
 import Animator from '/core3d/actor/Animator.js'
 import Sound from '/core/io/audio/SoundSource.js'
@@ -41,32 +41,88 @@ function turnSpeeds({ times, values }) {
 /** An upper arm swinging faster than this, in radians a second, is raising the gun, not taking its recoil. */
 const raising = 1
 
+/** The firing moments of clips held in their aim, which their quickened recovery would hide. */
+const measured = new WeakMap()
+
+/**
+ * The seconds into a firing `clip` when its gun is aimed, once the right arm that raises it has come to rest in the
+ * aim, and when it recoils, the moment the right hand jerks fastest after; none for a clip without a right hand.
+ */
+function firingMoments(clip) {
+  if (measured.has(clip)) return measured.get(clip)
+  const { tracks } = clip
+  const hand = tracks.find(track => /RightHand\.quaternion$/.test(track.name))
+  if (!hand) return null
+  const arm = tracks.find(track => /RightArm\.quaternion$/.test(track.name))
+  const armSpeeds = arm ? turnSpeeds(arm) : [0]
+  const peak = armSpeeds.indexOf(Math.max(...armSpeeds))
+  // the arm comes to rest in the aim once it slows to a quarter of its swing
+  const aimed = armSpeeds[peak] > raising
+    ? arm.times[armSpeeds.findIndex((speed, i) => i > peak && speed < armSpeeds[peak] / 4)] ?? 0 : 0
+  const handSpeeds = turnSpeeds(hand)
+  let fastest = -1, shot = aimed
+  hand.times.forEach((time, i) => {
+    if (time < aimed || handSpeeds[i] <= fastest) return
+    fastest = handSpeeds[i]
+    shot = time
+  })
+  return { aimed, shot }
+}
+
 /**
  * The seconds into each firing clip of `animDict` (`attack`, `attack2`) when its gun recoils, so that the shot leaves
- * then: once the right arm that raises the gun has come to rest in the aim, the moment the right hand jerks fastest.
- * A clip without a right hand is left out.
+ * then. A clip without a right hand is left out.
  */
 export function shotMoments(animations, animDict) {
   const moments = {}
   for (const name of ['attack', 'attack2']) {
-    const tracks = animations.find(clip => clip.name === animDict[name])?.tracks ?? []
-    const hand = tracks.find(track => /RightHand\.quaternion$/.test(track.name))
-    if (!hand) continue
-    const arm = tracks.find(track => /RightArm\.quaternion$/.test(track.name))
-    const armSpeeds = arm ? turnSpeeds(arm) : [0]
-    const peak = armSpeeds.indexOf(Math.max(...armSpeeds))
-    // the arm comes to rest in the aim once it slows to a quarter of its swing
-    const aimed = armSpeeds[peak] > raising
-      ? arm.times[armSpeeds.findIndex((speed, i) => i > peak && speed < armSpeeds[peak] / 4)] ?? 0 : 0
-    const handSpeeds = turnSpeeds(hand)
-    let fastest = -1
-    hand.times.forEach((time, i) => {
-      if (time < aimed || handSpeeds[i] <= fastest) return
-      fastest = handSpeeds[i]
-      moments[name] = time
-    })
+    const clip = animations.find(clip => clip.name === animDict[name])
+    const firing = clip && firingMoments(clip)
+    if (firing) moments[name] = firing.shot
   }
   return moments
+}
+
+/** Seconds into a firing clip before which no shot leaves: the blend into it and a moment held on the aim. */
+const aimFor = .5
+const heldClips = new WeakMap()
+
+/**
+ * `clip` held in its aim until `aimFor` before it fires, its recovery after the shot as much quicker, so that it lasts
+ * as long and a shooter fires as often: a clip that fired while it was still blending in from the last showed no aim
+ * (owner, 2026-12-02). A clip whose recovery is too short to give half of itself stays as it is.
+ */
+function heldInAim(clip) {
+  if (heldClips.has(clip)) return heldClips.get(clip)
+  const firing = firingMoments(clip)
+  const { duration } = clip
+  const hold = firing ? Math.min(aimFor - firing.shot, (duration - firing.shot) / 2) : 0
+  let held = clip
+  if (hold > 0) {
+    const { aimed, shot } = firing
+    const later = time => time <= aimed ? time : time <= shot ? time + hold
+      : shot + hold + (time - shot) * (duration - shot - hold) / (duration - shot)
+    held = new AnimationClip(clip.name, duration, clip.tracks.map(track => {
+      // the aimed pose, kept from when it is reached until the hold ends
+      const pose = Array.from(track.createInterpolant().evaluate(aimed))
+      const original = Array.from(track.times, (time, i) => [time, track.values.slice(i * pose.length, (i + 1) * pose.length)])
+      const before = original.filter(([time]) => time <= aimed)
+      const after = original.filter(([time]) => time > aimed).map(([time, value]) => [later(time), value])
+      if (before.at(-1)?.[0] !== aimed) before.push([aimed, pose])
+      const keys = [...before, [aimed + hold, pose], ...after]
+      const times = keys.map(([time]) => time), values = keys.flatMap(([, value]) => Array.from(value))
+      return new track.constructor(track.name, times, values)
+    }))
+    measured.set(held, { aimed: aimed + hold, shot: shot + hold })
+  }
+  heldClips.set(clip, held)
+  return held
+}
+
+/** `animations` with each firing clip of `animDict` (`attack`, `attack2`) `heldInAim`. */
+export function aimedAnimations(animations, animDict) {
+  const firing = [animDict.attack, animDict.attack2]
+  return animations.map(clip => firing.includes(clip.name) ? heldInAim(clip) : clip)
 }
 
 /** The hit box of a model as a character's body takes it: its depth is its length. */

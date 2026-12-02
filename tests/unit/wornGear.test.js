@@ -1,0 +1,179 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import * as THREE from 'three'
+import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js'
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { loadedModel, requestModels } from '/core3d/assets/models.js'
+import PartisanCap, { models } from '/core3d/actor/derived/ww2/PartisanCap.js'
+
+/** The model's files load from disk, its pictures as blank ones. */
+function modelFiles(t) {
+  t.mock.method(THREE.TextureLoader.prototype, 'load', (url, onLoad) => {
+    const texture = new THREE.Texture({ width: 64, height: 64 })
+    queueMicrotask(() => onLoad?.(texture))
+    return texture
+  })
+  t.mock.method(FBXLoader.prototype, 'loadAsync', async url => {
+    const bytes = await readFile(decodeURI(url.slice(1)))
+    return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
+  })
+  t.mock.method(GLTFLoader.prototype, 'loadAsync', async url => {
+    const bytes = await readFile(decodeURI(url.slice(1)))
+    return new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
+  })
+}
+
+test('the partisan cap on its own is only the cap of Koča, as big as on his head, standing on the ground', async t => {
+  modelFiles(t)
+  await requestModels(models)
+  const { mesh } = new PartisanCap()
+  mesh.updateMatrixWorld(true)
+  const size = new THREE.Box3().setFromObject(mesh).getSize(new THREE.Vector3())
+  const [length, height] = [Math.max(size.x, size.z), size.y]
+  assert.ok(length > .2 && length < .35, `a cap about a head long, not his body: ${length} m`)
+  assert.ok(height > .05 && height < .15, `a cap's height: ${height} m`)
+  assert.ok(Math.abs(new THREE.Box3().setFromObject(mesh).min.y) < 1e-6, 'it stands on the ground')
+})
+
+test('a woman wears the cap on top of her head, on her head bone, so that it follows her head', async t => {
+  modelFiles(t)
+  const { jela } = await import('/core3d/actor/derived/ww2/PartisanWomen.js')
+  const { clone } = await import('three/examples/jsm/utils/SkeletonUtils.js')
+  await requestModels(jela.models)
+  const mesh = clone(loadedModel(jela.description.model))
+  jela.description.dress(mesh)
+  mesh.updateMatrixWorld(true)
+  const skin = mesh.getObjectByProperty('isSkinnedMesh', true)
+  const headBone = skin.skeleton.bones.find(({ name }) => name === 'mixamorigHead')
+  const cap = headBone.children.find(child => child.isMesh)
+  const box = new THREE.Box3().setFromObject(cap)
+  const height = new THREE.Box3().setFromObject(skin, true).max.y
+  assert.ok(box.max.y > height && box.min.y < height, `the cap ${box.min.y}–${box.max.y} m is on her head, ${height} m tall`)
+  assert.ok(Math.abs((box.min.x + box.max.x) / 2) < .03, 'in the middle of her head')
+})
+
+test('a woman wears two spoon grenades on her left hip and a stick grenade on her right, on her hip bone, at her waist', async t => {
+  modelFiles(t)
+  const { jela } = await import('/core3d/actor/derived/ww2/PartisanWomen.js')
+  const { clone } = await import('three/examples/jsm/utils/SkeletonUtils.js')
+  await requestModels(jela.models)
+  const mesh = clone(loadedModel(jela.description.model))
+  jela.description.dress(mesh)
+  mesh.updateMatrixWorld(true)
+  const skin = mesh.getObjectByProperty('isSkinnedMesh', true)
+  const hips = skin.skeleton.bones.find(({ name }) => name === 'mixamorigHips')
+  const waist = hips.getWorldPosition(new THREE.Vector3()).y
+  const left = skin.skeleton.bones.find(({ name }) => name === 'mixamorigLeftUpLeg').getWorldPosition(new THREE.Vector3())
+  const grenades = hips.children.filter(child => child.isGroup).map(grenade => {
+    const box = new THREE.Box3().setFromObject(grenade)
+    return { middle: box.getCenter(new THREE.Vector3()), length: box.getSize(new THREE.Vector3()).y }
+  })
+  for (const { middle } of grenades) assert.ok(Math.abs(middle.y - waist) < .2, `at her waist: ${middle.y} m`)
+  const onLeft = grenades.filter(({ middle }) => middle.x * left.x > 0 && Math.abs(middle.x) > Math.abs(left.x))
+  const onRight = grenades.filter(({ middle }) => middle.x * left.x < 0 && Math.abs(middle.x) > Math.abs(left.x))
+  assert.deepEqual(onLeft.map(({ length }) => length < .2), [true, true], 'two spoon grenades outside her left hip')
+  assert.deepEqual(onRight.map(({ length }) => length > .3), [true], 'a stick grenade outside her right hip')
+})
+
+test('a belt grenade tried in the catalogue hangs again higher and farther round her waist, keeping its order', async t => {
+  modelFiles(t)
+  const { jela } = await import('/core3d/actor/derived/ww2/PartisanWomen.js')
+  const { beltGrenadeName, tuneBeltGrenade } = await import('/core3d/actor/derived/ww2/BeltGrenade.js')
+  const { clone } = await import('three/examples/jsm/utils/SkeletonUtils.js')
+  await requestModels(jela.models)
+  const mesh = clone(loadedModel(jela.description.model))
+  jela.description.dress(mesh)
+  mesh.updateMatrixWorld(true)
+  const first = mesh.getObjectsByProperty('name', beltGrenadeName).find(({ userData }) => userData.order === 0)
+  const middle = grenade => {
+    grenade.updateWorldMatrix(true, true)
+    return new THREE.Box3().setFromObject(grenade).getCenter(new THREE.Vector3())
+  }
+  const before = middle(first)
+  const tuned = tuneBeltGrenade(first, { around: Math.PI / 2, above: .05 })
+  const after = middle(tuned)
+  assert.equal(first.parent, null, 'the grenade is hung only once')
+  assert.equal(tuned.userData.order, 0)
+  assert.ok(Math.abs(after.y - before.y - .05) < .005, `${.05} m higher: ${after.y - before.y}`)
+  assert.ok(before.distanceTo(after) > .1, 'a quarter round her waist away')
+})
+
+test('a worn cap tried in the catalogue grows about its middle, moves by metres and takes the other look', async t => {
+  modelFiles(t)
+  const { mara } = await import('/core3d/actor/derived/ww2/PartisanWomen.js')
+  const { tuneWornCap, wornCapName } = await import('/core3d/actor/derived/ww2/PartisanCap.js')
+  const { clone } = await import('three/examples/jsm/utils/SkeletonUtils.js')
+  await requestModels(mara.models)
+  const mesh = clone(loadedModel(mara.description.model))
+  mara.description.dress(mesh)
+  mesh.updateMatrixWorld(true)
+  const box = () => new THREE.Box3().setFromObject(mesh.getObjectByName(wornCapName))
+  const before = box()
+  const cap = tuneWornCap(mesh.getObjectByName(wornCapName), { look: 'osnovna', size: 1.2, up: .03 })
+  mesh.updateMatrixWorld(true)
+  const after = box()
+  assert.equal(cap.userData.worn.seat.look, 'osnovna')
+  assert.equal(mesh.getObjectsByProperty('name', wornCapName).length, 1, 'one cap on her head')
+  const size = b => b.getSize(new THREE.Vector3()).y
+  assert.ok(Math.abs(size(after) / size(before) - 1.2) < .01, 'a fifth bigger')
+  const middle = b => b.getCenter(new THREE.Vector3()).y
+  assert.ok(Math.abs(middle(after) - middle(before) - .03) < .002, 'three centimetres higher')
+})
+
+test('a worn cap tilted in the catalogue raises its front about its middle', async t => {
+  modelFiles(t)
+  const { mara } = await import('/core3d/actor/derived/ww2/PartisanWomen.js')
+  const { tuneWornCap, wornCapName } = await import('/core3d/actor/derived/ww2/PartisanCap.js')
+  const { boneFrame } = await import('/core3d/actor/derived/ww2/wornGear.js')
+  const { clone } = await import('three/examples/jsm/utils/SkeletonUtils.js')
+  await requestModels(mara.models)
+  const mesh = clone(loadedModel(mara.description.model))
+  mara.description.dress(mesh)
+  mesh.updateMatrixWorld(true)
+  const cap = mesh.getObjectByName(wornCapName)
+  // its points as her head holds them: +Y up, +Z her face
+  const points = () => {
+    mesh.updateMatrixWorld(true)
+    const toHead = boneFrame(cap.parent).invert().multiply(cap.matrixWorld)
+    const cloth = cap.geometry.getAttribute('position')
+    return Array.from({ length: cloth.count }, (_, i) => new THREE.Vector3().fromBufferAttribute(cloth, i).applyMatrix4(toHead))
+  }
+  // the middle of the cap's own box, where it is on her head
+  const middle = () => {
+    cap.updateMatrix()
+    return cap.geometry.boundingBox.getCenter(new THREE.Vector3()).applyMatrix4(cap.matrix)
+  }
+  const before = points(), pivot = middle()
+  // the point of it furthest forward, over her brow
+  const front = before.indexOf(before.reduce((best, point) => point.z > best.z ? point : best))
+  tuneWornCap(cap, { tilt: 10 * Math.PI / 180 })
+  const after = points()
+  const raised = after[front].y - before[front].y
+  assert.ok(raised > .005, `its front higher: ${raised} m`)
+  assert.ok(middle().distanceTo(pivot) < 1e-6, 'about its middle')
+})
+
+test('the hair that would come out through her cap is tucked under it, and nothing else of her moves', async t => {
+  modelFiles(t)
+  const { zora } = await import('/core3d/actor/derived/ww2/PartisanWomen.js')
+  const { wornCapName } = await import('/core3d/actor/derived/ww2/PartisanCap.js')
+  const { clone } = await import('three/examples/jsm/utils/SkeletonUtils.js')
+  await requestModels(zora.models)
+  const mesh = clone(loadedModel(zora.description.model))
+  const whole = mesh.getObjectByProperty('isSkinnedMesh', true).geometry.getAttribute('position').array.slice()
+  zora.description.dress(mesh)
+  mesh.updateMatrixWorld(true)
+  const skin = mesh.getObjectByProperty('isSkinnedMesh', true)
+  const position = skin.geometry.getAttribute('position')
+  const cap = new THREE.Box3().setFromObject(mesh.getObjectByName(wornCapName))
+  const moved = []
+  for (let i = 0; i < position.count; i++)
+    if ([0, 1, 2].some(k => position.array[i * 3 + k] !== whole[i * 3 + k]))
+      moved.push(skin.applyBoneTransform(i, new THREE.Vector3().fromBufferAttribute(position, i)).applyMatrix4(skin.matrixWorld))
+  assert.ok([].concat(skin.material).every(({ side }) => side === THREE.DoubleSide), 'her hair is drawn from inside too')
+  assert.ok(moved.length > 0, 'some of her hair came out through it')
+  assert.ok(moved.every(point => cap.containsPoint(point)), 'what moved is under the cap')
+  assert.notEqual(skin.geometry, loadedModel(zora.description.model).getObjectByProperty('isSkinnedMesh', true).geometry,
+    'her own copy, the loaded figure as it was')
+})

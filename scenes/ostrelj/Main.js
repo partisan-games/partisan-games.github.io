@@ -3,7 +3,8 @@ import Scene3D from '/core/Scene3D.js'
 import { dirLight, hemLight } from '/core3d/light.js'
 import { morning } from '/core3d/morning.js'
 import limitVisibility from '/core3d/visibility.js'
-import { isTouchScreen } from '/config.js'
+import { assets, isTouchScreen } from '/config.js'
+import { getHeightData } from '/core3d/terrain/heightmap.js'
 import { Smoke } from '/core3d/Particles.js'
 import { createFirTrees } from '/core3d/geometry/trees.js'
 import { createTexture } from '/core3d/helpers.js'
@@ -36,20 +37,38 @@ export const ostrelj = {
   track: { model: { file: 'railway/narrow-track/model.glb', scale: .8 }, from: -320, to: 60 },
   // the stony clearing of the station, `half` metres either side of the line, from `from` to `to`; firs beyond it
   clearing: { half: 14, from: -25, to: 40 },
-  // the firs, `slim` of the shared fir's girth, leave a strip of `aside[0]` either side of the line for the camera
-  firs: { count: 420, aside: [15, 70], from: -320, to: 70, apart: 3.5, slim: .45 },
-  // once the last fighter is aboard the train waits `wait` seconds, gathers speed for `start` seconds up to `speed` m/s,
-  // and the picture begins again once it is `gone` metres down the line, hidden in the forest and the haze
+  // the firs, `slim` of the shared fir's girth, leave a strip of `aside[0]` either side of the line for the camera and
+  // cover the mountainsides out to `aside[1]`
+  firs: { count: 1300, aside: [15, 165], from: -320, to: 70, apart: 3.5, slim: .45 },
+  // the wooded mountains round the valley, as in Klekovača and Grmeč (owner, 2026-12-01): a heightmap of the country's
+  // own relief, each pixel `cell` metres and its brightest `height` metres high, laid with its middle at `z`; the
+  // valley floor stays level and the mountains rise out of it from `left` metres to the line's left (-x) and from
+  // `right` to its right, at full height `rise` metres farther on
+  relief: { file: 'yu-crop.png', cell: 2.6, height: 75, z: -130, left: 20, right: 30, rise: 55 },
+  // the train leaves once the last fighter is aboard and the camera has seen the station off, `wait` seconds after
+  // the one or the other, gathers speed for `start` seconds up to `speed` m/s, and the picture begins again once it
+  // is `gone` metres down the line, hidden in the forest and the haze
   ride: { wait: 1.5, start: 8, speed: 9, gone: 230 },
   visibility: { metres: 170, clear: 60, color: morning.haze },
-  // the camera `stand`s on the station's far side looking at `look`; between `follow` metres of the train's way it
-  // swings round to ride `behind` it, above and to one side of its last wagon
-  camera: { stand: { x: -10.5, y: 3.2, z: 19 }, look: { x: 0, z: 5 }, follow: [18, 45], behind: { x: -3.5, y: 3.6, z: 7 } },
+  // the camera is the eyes of a fighter late for the train (owner, 2026-12-01), through his `shots`, each `[second,
+  // where his eyes are, what he looks at]`: he stands before the locomotive, to its right, as on the photograph of
+  // the first partisan locomotive at Drvar, then walks along that side and up onto the platform to the others as they begin to board, his
+  // head rising and falling `bob` metres at each of his `steps` a second. There he stops, and once the train is on
+  // its way turns after it, within its first `follow` metres
+  camera: {
+    shots: [
+      [0, [-2.2, 1.65, -24.5], [0, 1.8, -16]], [3, [-2.2, 1.65, -24.5], [0, 1.8, -16]],
+      [9, [-4.2, 1.65, -16], [-4, 1.7, -6]], [15, [-5.4, 1.65, -6.5], [-3, 2.2, 4]],
+      // up onto the platform
+      [17.5, [-5, 2.7, -2.5], [-1.5, 2.2, 7]],
+    ],
+    bob: .025, steps: 1.8, follow: 8,
+  },
   // every man his own look of the partisans' and his own `pose` of `poses`, facing his own way (owner, 2026-12-01). The riders
   // walk out of the crowd one after another, `apart` seconds apart, to their places on each flat wagon, `along` its
   // length from the front and `side` -1 left or 1 right; they set out `from` beside the wagon, as far out as the
-  // crowd stands
-  board: { apart: .9, from: [-3.6, -5.4] },
+  // crowd stands; the first sets out `begin` seconds into the picture, as the late fighter comes up to them
+  board: { begin: 12, apart: .9, from: [-3.6, -5.4] },
   // the raised platform the crowd stands on and the riders step from straight onto the wagons, as high as their floor:
   // from `edge` beside the line out to `out`, from `from` to `to` along it
   platform: { edge: -1.05, out: -8, from: -4, to: 24 },
@@ -68,7 +87,7 @@ export const ostrelj = {
   // a man lying on the bank across the line the whole time, watching the train
   watcher: { look: 'oker', x: 13, z: 14, pose: 'lie' },
   // men by the staff's wagons
-  escort: [{ look: 'brkovi', x: 2.6, z: 2, turn: -.3, pose: 'salute' }, { look: 'maslinasti', x: 2.2, z: 9, pose: 'kneel' },
+  escort: [{ look: 'brkovi', x: 2.6, z: 2, turn: -.3, pose: 'salute' }, { look: 'maslinasti', x: 2.2, z: 9, turn: .2 },
     { look: 'sivi', x: 2.8, z: 14, turn: .4 }],
   // the crowd that stays on the platform and sees them off, each with his own gesture after the train now and then,
   // `cheer` seconds apart or so, and the first within the second number of seconds of its leaving
@@ -87,7 +106,6 @@ export const poses = {
   stand: { gesture: 'yell' },
   salute: { gesture: 'salute', unarmed: true },
   wave: { gesture: 'greet', unarmed: true },
-  kneel: { rest: 'crouch' },
   sit: { rest: 'sit', gesture: 'clap', seat: .5, unarmed: true },
   sitGun: { rest: 'sitGun', gesture: 'fist', seat: .6 },
   ground: { rest: 'ground', unarmed: true },
@@ -112,6 +130,10 @@ const figureOf = (look, pose = 'stand') => ({ ...figures.get(variants[look].mode
   twoHandedWeapon: poses[pose].unarmed ? undefined : variants[look].weapon.model })
 const everyone = [...ostrelj.riders.flat(), ...ostrelj.escort, ...ostrelj.crowd, ostrelj.watcher].map(({ look }) => figureOf(look))
 const trackModel = ostrelj.track.model
+/** Where the camera stands and what it looks at, each second of its shots before the train leaves. */
+const shots = ['stand', 'look'].map((_, k) => new THREE.CubicInterpolant(ostrelj.camera.shots.map(([second]) => second),
+  ostrelj.camera.shots.flatMap(shot => shot[k + 1]), 3, new Float32Array(3)))
+const lastShot = ostrelj.camera.shots.at(-1)[0]
 
 /** How far the train has gone at `time`: it waits, then gathers speed evenly, then runs at full speed. */
 export function trainTravel(time, { wait, start, speed } = ostrelj.ride) {
@@ -128,8 +150,10 @@ export default class OstreljScene extends Scene3D {
 
   async init() {
     const cars = [...ostrelj.train, ...ostrelj.staff.cars], loads = new Set(ostrelj.load.map(([kind]) => kind))
-    await this.session.keep(requestModels([...trainModelsOf(cars), trackModel, ...modelsOf(everyone),
-      houseModel(ostrelj.house.kind), ...[...loads].map(kind => warDebris[kind].model)]))
+    const [, relief] = await this.session.keep(Promise.all([requestModels([...trainModelsOf(cars), trackModel,
+      ...modelsOf(everyone), houseModel(ostrelj.house.kind), ...[...loads].map(kind => warDebris[kind].model)]),
+    getHeightData(`${assets.images}heightmaps/${ostrelj.relief.file}`)]))
+    this.relief = relief
 
     hemLight({ ...morning.hemisphere, scene: this.scene })
     this.sun = dirLight({ scene: this.scene, target: new THREE.Object3D(), ...morning.sun, pos: [-30, 40, 20], area: 40, mapSize: 2048 })
@@ -157,21 +181,41 @@ export default class OstreljScene extends Scene3D {
       return body
     })
     this.home = this.train.mesh.position.z
-    const extent = new THREE.Box3().setFromObject(this.train.mesh)
-    this.halfLength = (extent.max.z - extent.min.z) / 2
     this.boardRiders()
     this.addSmoke()
     this.time = 0
     this.update(0)
   }
 
-  /** The meadow round the station, and its trodden stony clearing. */
+  /**
+   * How high the ground stands at `x`, `z`: the bank beyond the siding and, past the valley floor, the mountains of
+   * the heightmap, its pixels blended between their neighbours.
+   */
+  heightAt(x, z) {
+    const { cell, height, z: middle, left, right, rise } = ostrelj.relief
+    const near = x < 0 ? left : right
+    const out = THREE.MathUtils.smoothstep(Math.abs(x), near, near + rise)
+    if (!out) return this.bankAt(x)
+    const { data, width, depth } = this.relief
+    const u = THREE.MathUtils.clamp(x / cell + width / 2, 0, width - 1.001)
+    const v = THREE.MathUtils.clamp((z - middle) / cell + depth / 2, 0, depth - 1.001)
+    const i = Math.floor(u), j = Math.floor(v), fu = u - i, fv = v - j
+    const at = (a, b) => data[b * width + a]
+    const top = THREE.MathUtils.lerp(at(i, j), at(i + 1, j), fu)
+    const bottom = THREE.MathUtils.lerp(at(i, j + 1), at(i + 1, j + 1), fu)
+    // the heightmap's brightest pixel, white in all three channels, reads 765 / 12
+    return this.bankAt(x) + out * THREE.MathUtils.lerp(top, bottom, fv) * height / (765 / 12)
+  }
+
+  /** The meadow of the valley and the mountains round it, and the station's trodden stony clearing. */
   ground() {
     const group = new THREE.Group()
-    const meadow = new THREE.Mesh(new THREE.PlaneGeometry(400, 520),
+    const geometry = new THREE.PlaneGeometry(400, 520, 100, 130).rotateX(-Math.PI / 2).translate(0, 0, -130)
+    const { position } = geometry.attributes
+    for (let i = 0; i < position.count; i++) position.setY(i, this.heightAt(position.getX(i), position.getZ(i)))
+    geometry.computeVertexNormals()
+    const meadow = new THREE.Mesh(geometry,
       new THREE.MeshLambertMaterial({ map: createTexture({ file: 'terrain/meadow.jpg', repeat: 60 }), color: 0xc9cfb4 }))
-    meadow.rotation.x = -Math.PI / 2
-    meadow.position.z = -130
     const { half, from, to } = ostrelj.clearing
     const stones = new THREE.Mesh(new THREE.PlaneGeometry(half * 2, to - from),
       new THREE.MeshLambertMaterial({ map: createTexture({ file: 'terrain/rocks.jpg', repeat: 6 }), color: 0xb8b4aa }))
@@ -253,23 +297,27 @@ export default class OstreljScene extends Scene3D {
     return THREE.MathUtils.clamp((x - foot) / (top - foot), 0, 1) * rise
   }
 
-  /** The bank as a slope of stone from its foot up to its top, and level beyond, the whole length of the line. */
+  /**
+   * The bank's slope of stone from its foot up to its top, the whole length of the line, drawn over the ground that
+   * follows it.
+   */
   bank() {
     const { foot, top } = ostrelj.bank
     const { from, to } = ostrelj.firs
-    const geometry = new THREE.PlaneGeometry(1, 1, 2, 1)
-    // three columns of points across the line: the foot, the top and far beyond, the bank's level top
-    const across = [foot, top, top + 60]
+    const geometry = new THREE.PlaneGeometry(1, 1, 1, 1)
+    // two columns of points across the line: the foot and the top
+    const across = [foot, top]
     const { position } = geometry.attributes
     for (let i = 0; i < position.count; i++) {
-      const column = i % 3, row = Math.floor(i / 3)
+      const column = i % 2, row = Math.floor(i / 2)
       position.setXYZ(i, across[column], this.bankAt(across[column]), row ? to : from)
     }
     geometry.computeVertexNormals()
     const map = createTexture({ file: 'terrain/rocks.jpg', repeat: 1 })
     map.colorSpace = THREE.SRGBColorSpace
-    map.repeat.set((across[2] - foot) / 6, (to - from) / 6)
-    const bank = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ map, color: 0x9a9888, side: THREE.DoubleSide }))
+    map.repeat.set((top - foot) / 6, (to - from) / 6)
+    const bank = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ map, color: 0x9a9888, side: THREE.DoubleSide,
+      polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }))
     bank.receiveShadow = true
     return bank
   }
@@ -298,7 +346,7 @@ export default class OstreljScene extends Scene3D {
     return group
   }
 
-  /** Firs either side of the line, never on the clearing or the tracks, at least `apart` from each other. */
+  /** Firs either side of the line and up the mountains, never on the clearing or the tracks, `apart` from each other. */
   forest() {
     const { count, aside: [near, far], from, to, apart, slim } = ostrelj.firs
     const { half, from: clearFrom, to: clearTo } = ostrelj.clearing
@@ -308,7 +356,7 @@ export default class OstreljScene extends Scene3D {
       const z = THREE.MathUtils.randFloat(from, to)
       if (z > clearFrom && z < clearTo && Math.abs(x) < half + 3) continue
       if (positions.some(p => Math.hypot(p.x - x, p.z - z) < apart)) continue
-      positions.push({ x, y: this.bankAt(x), z })
+      positions.push({ x, y: this.heightAt(x, z), z })
     }
     // the shared firs are broad cones; these are drawn slimmer, their places unchanged
     const firs = createFirTrees(positions.map(({ x, y, z }) => ({ x: x / slim, y, z: z / slim })))
@@ -353,7 +401,7 @@ export default class OstreljScene extends Scene3D {
       .map(car => ({ box: new THREE.Box3().setFromObject(car), floor }))
     const groundAt = (x, z) =>
       flats.find(({ box }) => x > box.min.x && x < box.max.x && z > box.min.z && z < box.max.z)?.floor ?? this.onPlatform(x, z)
-    const { apart, from: [near, far] } = ostrelj.board
+    const { begin, apart, from: [near, far] } = ostrelj.board
     let order = 0
     this.boarders = flats.flatMap(({ box }, i) => ostrelj.riders[i].map((man, k) => {
       const place = { x: man.side * .45, z: box.min.z + (box.max.z - box.min.z) * man.along }
@@ -361,7 +409,7 @@ export default class OstreljScene extends Scene3D {
       const body = this.fighter({ ...man, ...start, groundAt, later: true }, this.train.mesh, 0)
       const yaw = (man.side > 0 ? 0 : Math.PI) + (man.turn ?? 0)
       this.seat({ ...body, x: place.x, z: place.z, yaw, groundAt }, this.train.mesh)
-      return { body, start, place, yaw, rests: !!poses[man.pose ?? 'stand'].rest, leaves: order++ * apart }
+      return { body, start, place, yaw, rests: !!poses[man.pose ?? 'stand'].rest, leaves: begin + order++ * apart }
     }))
     this.resetBoarders()
   }
@@ -430,18 +478,17 @@ export default class OstreljScene extends Scene3D {
   }
 
   /**
-   * The camera stands on the station's far side and watches the train pull out past the staff's wagons; once it is
-   * `follow` metres on its way, the camera turns into its wake and follows it from behind into the forest.
+   * The camera follows the late fighter's eyes through his shots while the train stands, his head bobbing as he
+   * walks, and from the last turns after the train, `z` down the line, as it leaves.
    */
   film(travel, z) {
-    const { stand, look, follow: [from, to], behind } = ostrelj.camera
-    const chase = THREE.MathUtils.smoothstep(travel, from, to)
-    const back = z + this.halfLength
-    this.camera.position.set(
-      THREE.MathUtils.lerp(stand.x, behind.x, chase),
-      THREE.MathUtils.lerp(stand.y, behind.y, chase),
-      THREE.MathUtils.lerp(stand.z, back + behind.z, chase))
-    this.camera.lookAt(THREE.MathUtils.lerp(look.x, 0, chase), 1.5, THREE.MathUtils.lerp(Math.min(look.z, z), z - this.halfLength - 10, chase))
+    const { bob, steps, follow } = ostrelj.camera
+    const at = time => new THREE.Vector3().fromArray(shots[0].evaluate(Math.min(time, lastShot)))
+    const [stand, look] = [at(this.time), new THREE.Vector3().fromArray(shots[1].evaluate(Math.min(this.time, lastShot)))]
+    const pace = Math.min(1, stand.distanceTo(at(this.time - .1)) / .13)
+    stand.y += Math.abs(Math.sin(this.time * steps * Math.PI)) * bob * pace
+    this.camera.position.copy(stand)
+    this.camera.lookAt(look.lerp(new THREE.Vector3(0, 1.5, z), THREE.MathUtils.smoothstep(travel, 0, follow)))
   }
 
   update(dt) {
@@ -451,10 +498,12 @@ export default class OstreljScene extends Scene3D {
     }
     super.update(dt)
     if (!this.train) return
-    // the train leaves once the last rider is aboard
-    if (this.departsAt === undefined && this.boarders.every(boarder => boarder.aboard)) this.departsAt = this.time + ostrelj.ride.wait
+    // the train leaves once the last rider is aboard and the camera has seen the station off; the crowd sees it off
+    // from the moment the last is aboard
+    if (this.departsAt === undefined && this.boarders.every(boarder => boarder.aboard))
+      this.departsAt = Math.max(this.time, lastShot) + ostrelj.ride.wait
     let travel = this.departsAt === undefined ? 0 : trainTravel(this.time, { ...ostrelj.ride, wait: this.departsAt })
-    if (travel > 0) this.cheer()
+    if (this.departsAt !== undefined) this.cheer()
     if (travel > ostrelj.ride.gone) {
       this.time = 0
       this.departsAt = undefined

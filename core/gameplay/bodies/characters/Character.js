@@ -57,7 +57,7 @@ const states = {
  * `actions.hit` seconds; a `guarded` one cannot be hurt while it attacks. One that `walks` not, as a gun on its
  * carriage, only turns; a bird or an airship keeps `altitude` metres above the ground or, in level flight, sea level.
  * Given `crouch` (`true` or its own measures), it can crouch: it has `crouched`, and its height follows it, or its
- * `crouchProgress` from 0 standing to 1 crouched while a posture change plays.
+ * `crouchProgress` from 0 standing to 1 crouched while a posture change plays; it starts down if `crouched`.
  *
  * Given a `gun`, a kind of `firearmOf`, its blows are shots that reach as far as the gun and come no faster than it
  * allows: after a shot it attacks
@@ -76,7 +76,7 @@ export default class Character extends Body {
     guarded = false, walks = true, altitude = 0, levelFlight = false, lift = character.lift, aimable = false,
     pitchRange = { min: -Math.PI / 10, max: Math.PI / 8 }, actions = { attack: character.swing }, blowsAt = {}, targets = [],
     groundAt: ground = () => 0, isBlocked = () => false, resolveWallStep = null, obstacleAt = () => Infinity, bounds = null, random = Math.random,
-    size = { length: .5, height: 1.8, width: .5 }, crouch = null, gun = null, ...rest
+    size = { length: .5, height: 1.8, width: .5 }, crouch = null, crouched = false, gun = null, ...rest
   } = {}) {
     super({ size, ...rest, states })
     Object.assign(this, { speed, run, reach, damage, jumping, maxLift, turnWhileAttack, strikeHeight, strikeAhead, solid, guarded, walks, lift, pitchRange,
@@ -107,7 +107,8 @@ export default class Character extends Body {
     if (crouch) {
       this.crouch = { ...character.crouch, ...crouch === true ? {} : crouch }
       this.standingHeight = size.height
-      this.crouched = false
+      this.crouched = crouched
+      this.followPosture(Infinity)
     }
   }
 

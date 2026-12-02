@@ -26,11 +26,14 @@ export default class TwoHandedGrip {
     const anchor = a => new THREE.Vector3().fromArray(a).multiply(size).add(bounds.min)
     const grip = anchor(mount.grip)
     this.rifle = new THREE.Group()
+    // the gun in the hands, which `shift` moves and turns about its grip while the hands keep their places
+    this.held = new THREE.Group()
     prop.position.sub(grip)
-    this.rifle.add(prop)
+    this.held.add(prop)
     this.muzzle = new THREE.Object3D()
     this.muzzle.position.copy(anchor(mount.tip)).sub(grip)
-    this.rifle.add(this.muzzle)
+    this.held.add(this.muzzle)
+    this.rifle.add(this.held)
     this.right = figure.getObjectByName('mixamorigRightHand')
     this.left = figure.getObjectByName('mixamorigLeftHand')
     figure.updateMatrixWorld(true)
@@ -50,7 +53,18 @@ export default class TwoHandedGrip {
     this.restScale = this.propScale / this.right.getWorldScale(new THREE.Vector3()).x
     this.rifle.scale.setScalar(this.restScale)
     this.leftAlone = false
+    this.shift(mount.shift)
     this.fitHands()
+  }
+
+  /**
+   * Moves the gun in the hands `along` its barrel, `up` and to its left (`aside`), by so many metres, and turns it
+   * about its grip by so many radians as a plane turns: `yaw`, its muzzle to its left, `pitch`, its muzzle up, and
+   * `roll`, about its barrel, in that order, from where its points put it; the hands keep their places.
+   */
+  shift({ along = 0, up = 0, aside = 0, yaw = 0, pitch = 0, roll = 0 } = {}) {
+    this.held.position.set(aside, up, along).divideScalar(this.propScale)
+    this.held.rotation.set(-pitch, yaw, roll, 'YXZ')
   }
 
   /** The left hand holds the gun alone, as it held it when the right let go, or both hands take it again. */

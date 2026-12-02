@@ -79,7 +79,9 @@ test('2D and 3D name their sections alike and show them in one order', () => {
     .querySelectorAll(':scope > details > summary')].map(summary => summary.textContent)
   const twoD = sections('2D'), threeD = sections('3D')
   assert.deepEqual(twoD, ['Vojnici', 'Tenkovi i vozila', 'Avioni', 'Brodovi', 'Artiljerija', 'Scenografija'])
-  assert.deepEqual(threeD, twoD.filter(name => threeD.includes(name)), 'every 3D section is a 2D one, in the same order')
+  // the guns on their own are only 3D models (owner, 2026-12-02)
+  const shared = threeD.filter(name => name !== 'Oružje')
+  assert.deepEqual(shared, twoD.filter(name => shared.includes(name)), 'every other 3D section is a 2D one, in the same order')
 })
 
 test('chetniks have their own army group, not the miscellaneous one', () => {

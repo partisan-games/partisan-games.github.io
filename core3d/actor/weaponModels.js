@@ -3,7 +3,7 @@
  * `hold.length` is its real length in metres, and `grip` (between the thumb and index of the firing hand), `fore`
  * (the same of the other hand) and `tip` (its muzzle) are points as fractions [x, y, z] of its bounding box. Any
  * character holds any of them by these points alone (`TwoHandedGrip`), so a gun fits every character without
- * adjustments of its own.
+ * adjustments of its own; a character's copy may add `hold.shift`, the gun moved in its hands (`TwoHandedGrip.shift`).
  */
 export const rifle = { file: 'weapon/rifle.fbx', scale: 1.25, angle: Math.PI,
   hold: { length: 1.04, grip: [.68, .33, .22], fore: [.70, .60, .40], tip: [.13, .78, 1] } }
@@ -29,7 +29,7 @@ export const sten = { file: 'weapon/sten/model.glb', scale: .3, angle: -Math.PI 
 export const bren = { file: 'weapon/bren/model.glb', scale: .95, angle: -Math.PI / 2,
   hold: { length: 1.16, grip: [.55, .25, .31], fore: [.55, .33, .58], tip: [.55, .42, 1] } }
 
-export const flameGun = { file: 'weapon/flame-gun/model.fbx', scale: .75,
+export const flameGun = { file: 'weapon/flame-gun/model.fbx', scale: .75, doubleSide: true,
   hold: { length: .90, grip: [.52, .68, .08], fore: [.52, .42, .64], tip: [.53, .82, 1] } }
 
 /**

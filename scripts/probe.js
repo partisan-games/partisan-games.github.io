@@ -5,6 +5,8 @@
 //   Key:ms   holds a key (Playwright's name: ArrowUp, Space, Enter, KeyA...) for that many milliseconds
 //   mouse:ms holds the left mouse button in the middle of the page
 //   click:selector, wait:ms, eval:expression (prints its result), shot or shot:name (saves test-results/probe/name.png)
+//   drag:dx,dy[,right] drags the mouse from the middle of the page by dx, dy pixels (turns a catalogue camera, or with
+//   the right button moves it); wheel:dy scrolls
 import { spawn } from 'node:child_process'
 import { createServer } from 'node:net'
 import { mkdirSync } from 'node:fs'
@@ -15,7 +17,7 @@ const args = process.argv.slice(2)
 const options = Object.fromEntries(args.filter(arg => arg.startsWith('--')).map(arg => arg.slice(2).split('=')))
 const [address, ...steps] = args.filter(arg => !arg.startsWith('--'))
 if (!address) {
-  console.log('Usage: npm run probe -- <game | /page | catalog/address> [Key:ms | mouse:ms | click:css | wait:ms | eval:js | shot[:name]]...')
+  console.log('Usage: npm run probe -- <game | /page | catalog/address> [Key:ms | mouse:ms | drag:dx,dy | wheel:dy | click:css | wait:ms | eval:js | shot[:name]]...')
   process.exit(1)
 }
 const [width, height] = (options.size ?? '1200x800').split('x').map(Number)
@@ -84,6 +86,15 @@ try {
       await page.mouse.down()
       await page.waitForTimeout(Number(value))
       await page.mouse.up()
+    } else if (name === 'drag') {
+      const [dx, dy, button = 'left'] = value.split(',')
+      await page.mouse.move(width / 2, height / 2)
+      await page.mouse.down({ button })
+      await page.mouse.move(width / 2 + Number(dx), height / 2 + Number(dy), { steps: 10 })
+      await page.mouse.up({ button })
+    } else if (name === 'wheel') {
+      await page.mouse.move(width / 2, height / 2)
+      await page.mouse.wheel(0, Number(value))
     } else {
       await page.keyboard.down(name)
       await page.waitForTimeout(Number(value) || 100)

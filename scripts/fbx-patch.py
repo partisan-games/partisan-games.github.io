@@ -1,0 +1,142 @@
+"""Patch the materials of a binary FBX, leaving the rest byte for byte.
+
+Usage: python -B scripts/fbx-patch.py <model.fbx> [--drop PROPERTY ...] [--set [MATERIAL:]PROPERTY=VALUE[,VALUE...] ...]
+
+--drop removes the connections that link a texture to a material's PROPERTY. Mixamo links a rigged model's extra
+texture, as its ambient occlusion, as `TransparencyFactor`; the FBX loader of three.js then makes the whole material
+see-through and the model is drawn invisible.
+--set gives every material's PROPERTY these numbers, or only the material named MATERIAL's. Blender's FBX exporter
+writes the material's colour as its `SpecularColor` too, which three.js draws as a bright sheen on all of it; the
+original's grey and `Shininess` come back so.
+"""
+import struct
+import sys
+
+FIXED = {b'Y': 2, b'C': 1, b'I': 4, b'F': 4, b'D': 8, b'L': 8}
+# a node record's head: its end, property count and property length, 64-bit from FBX 7.5 on, then its name's length
+RECORD = struct.Struct('<QQQB')
+
+
+def read_props(data, at, count):
+    """The raw bytes of each of `count` properties from `at`."""
+    props = []
+    for _ in range(count):
+        kind = data[at:at + 1]
+        start = at
+        at += 1
+        if kind in FIXED:
+            at += FIXED[kind]
+        elif kind in b'fdlib':
+            _, _, length = struct.unpack_from('<III', data, at)
+            at += 12 + length
+        elif kind in b'SR':
+            (length,) = struct.unpack_from('<I', data, at)
+            at += 4 + length
+        else:
+            raise ValueError(f'unknown property type {kind!r} at {start}')
+        props.append(data[start:at])
+    return props
+
+
+def read_node(data, at):
+    """
+    The node at `at` as (name, raw properties bytes, property count, children, whether a null record closes its
+    children, as it does even for an empty node), and where it ends; None at a null record.
+    """
+    end, count, length, name_length = RECORD.unpack_from(data, at)
+    if end == 0:
+        return None, at + RECORD.size
+    name = data[at + RECORD.size:at + RECORD.size + name_length]
+    props_at = at + RECORD.size + name_length
+    props = data[props_at:props_at + length]
+    children = []
+    child_at = props_at + length
+    while child_at < end:
+        child, child_at = read_node(data, child_at)
+        if child is None:
+            break
+        children.append(child)
+    return (name, props, count, children, end > props_at + length), end
+
+
+def write_node(node, at):
+    """The bytes of `node` written at offset `at`."""
+    name, props, count, children, closed = node
+    body = b''
+    child_at = at + RECORD.size + len(name) + len(props)
+    for child in children:
+        written = write_node(child, child_at)
+        body += written
+        child_at += len(written)
+    if closed:
+        body += b'\0' * RECORD.size
+    end = at + RECORD.size + len(name) + len(props) + len(body)
+    return RECORD.pack(end, count, len(props), len(name)) + name + props + body
+
+
+def patch(path, drop=(), values=None):
+    values = values or {}
+    data = open(path, 'rb').read()
+    assert data.startswith(b'Kaydara FBX Binary'), 'binary FBX only'
+    global RECORD
+    RECORD = struct.Struct('<QQQB' if struct.unpack_from('<I', data, 23)[0] >= 7500 else '<IIIB')
+    nodes, at = [], 27
+    while True:
+        node, at = read_node(data, at)
+        if node is None:
+            break
+        nodes.append(node)
+    footer = data[at:]
+    dropped = changed = 0
+    for name, props, count, children, _ in nodes:
+        if name == b'Connections':
+            kept = []
+            for child in children:
+                strings = [p[5:] for p in read_props(child[1], 0, child[2]) if p[:1] == b'S']
+                if child[0] == b'C' and strings[:1] == [b'OP'] and strings[-1] in drop:
+                    dropped += 1
+                    continue
+                kept.append(child)
+            children[:] = kept
+        if name == b'Objects':
+            for child in children:
+                if child[0] != b'Material':
+                    continue
+                material = read_props(child[1], 0, child[2])[1][5:].split(b'\x00')[0]
+                for group in child[3]:
+                    if group[0] != b'Properties70':
+                        continue
+                    for i, p in enumerate(group[3]):
+                        raw = read_props(p[1], 0, p[2])
+                        key = raw[0][5:]
+                        numbers = values.get((material, key), values.get((b'', key)))
+                        if numbers is None:
+                            continue
+                        assert len(raw) == 4 + len(numbers) and all(r[:1] == b'D' for r in raw[4:]), key
+                        group[3][i] = (p[0], b''.join(raw[:4]) + b''.join(b'D' + struct.pack('<d', v) for v in numbers),
+                                       p[2], p[3], p[4])
+                        changed += 1
+    out, at = bytearray(data[:27]), 27
+    for node in nodes:
+        written = write_node(node, at)
+        out += written
+        at += len(written)
+    out += b'\0' * RECORD.size + footer
+    open(path, 'wb').write(out)
+    print(f'{path}: dropped {dropped} connection(s), set {changed} propert(ies)')
+
+
+if __name__ == '__main__':
+    args, drop, values = sys.argv[2:], [], {}
+    while args:
+        flag, value = args[0], args[1]
+        args = args[2:]
+        if flag == '--drop':
+            drop.append(value.encode())
+        elif flag == '--set':
+            key, numbers = value.split('=')
+            material, _, key = key.rpartition(':')
+            values[material.encode(), key.encode()] = [float(n) for n in numbers.split(',')]
+        else:
+            raise SystemExit(__doc__)
+    patch(sys.argv[1], drop, values)

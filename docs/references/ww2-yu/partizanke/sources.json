@@ -1,0 +1,125 @@
+{
+  "purpose": "Research references, not game assets",
+  "images": [
+    {
+      "file": "borkinje-4-proleterske-jajce-1942.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Drugarice_borci_4._proleterske_brigade_kod_Jajca,_oktobra_1942.jpg",
+      "credit": "Unknown author",
+      "rights": "Public domain",
+      "description": "Drugarice borci 4. proleterske brigade kod Jajca, oktobra 1942.",
+      "date": "1942-10",
+      "retrieved": "2026-12-01",
+      "note": "scaled to 1600 px wide",
+      "sha256": "385507a177721aadbab4e01d3fd766f33bc195535069f0bfc1badb8ad696a5a2",
+      "bytes": 326998
+    },
+    {
+      "file": "borkinje-2-bataljona-4-proleterske-1942.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Drugarice_borci_II_bataljona_IV_proleterske_brigade,_oktobra_1942.jpg",
+      "credit": "Unknown author",
+      "rights": "Public domain",
+      "description": "Drugarice borci II bataljona IV proleterske brigade, oktobra 1942",
+      "date": "1942-10",
+      "retrieved": "2026-12-01",
+      "note": "scaled to 1600 px wide",
+      "sha256": "d7ad0fe55f2de59e0be8540e76fb22ece0132f42ef365acda8149ce2949fd4ec",
+      "bytes": 364798
+    },
+    {
+      "file": "partizanke-drvar.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Partizanke_u_Drvaru.jpg",
+      "credit": "No. 2 Army Film and Photo Section, Army Film and Photographic Unit",
+      "rights": "Public domain",
+      "description": "Three typical Partisan girls who attended the Congress in Drvar.",
+      "date": "1944-05-14",
+      "retrieved": "2026-12-01",
+      "note": "original",
+      "sha256": "b4c1b34f667b19fa888256cf457ed448271b2bbd7d156ebfdfa7cff6be9c0d81",
+      "bytes": 273313
+    },
+    {
+      "file": "partizanke-dinara-1943.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Partizanke_na_Dinari_(1943).jpg",
+      "credit": "Unknown author",
+      "rights": "Public domain",
+      "description": "Group of female Yugoslav Partisans in Mount Dinara (near the border of present-day Bosnia-Herzegovina and Croatia)",
+      "date": "1943-07",
+      "retrieved": "2026-12-01",
+      "note": "scaled to 1600 px wide",
+      "sha256": "3563559df055e86ebc7776a9348499ddb552fc7c523bb71630a04f6efaaa2522",
+      "bytes": 386163
+    },
+    {
+      "file": "partizanke-bihac-1942.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Partizanke_iz_Beograda_u_oslobo%C4%91enom_Biha%C4%87u_novembra_1942.jpg",
+      "credit": "Unknown author",
+      "rights": "CC0",
+      "description": "Partizanke iz Beograda u oslobođenom Bihaću novembra 1942. godine: 1. Olga Marasović, 2. Zina Penezić, 3. Senka Jovanović, 4. Brana Perović, 5. Milada Rajter, 6. Slavka Morić, 7. Branka Savić, 8. Zaga Jovanović, 9. Lula Planojević, 10. Duša Perović",
+      "date": "1942-11",
+      "retrieved": "2026-12-01",
+      "note": "original",
+      "sha256": "517ce4254265037f106cb1d265526e6ae2ca4c972a390d86bc5f9e7309d7e6fe",
+      "bytes": 269571
+    },
+    {
+      "file": "borkinje-2-proleterske-pljevlja-1943.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Borkinje_2._proleterske_brigade_Koviljka_Jaki%C4%87_i_Milijana_Jaki%C4%87_u_Pljevljima_1943.jpg",
+      "credit": "Unknown author",
+      "rights": "CC0",
+      "description": "Borkinje 2. proleterske brigade Koviljka Jakić i Milijana Jakić u Pljevljima 1943.",
+      "date": "1943",
+      "retrieved": "2026-12-01",
+      "note": "original",
+      "sha256": "1e3ee66ca759deb63f69a7fe33d17ff0363d369bde389b04d3f25a752a445969",
+      "bytes": 541959
+    },
+    {
+      "file": "bolnicarke-4-proleterske-1942.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Bolni%C4%8Darke_4._proleterske_brigade_kod_Vagnja,_avgusta_1942.jpg",
+      "credit": "Unknown author",
+      "rights": "CC0",
+      "description": "Bolničarke 4. proleterske brigade kod Vagnja, avgusta 1942",
+      "date": "1942-08",
+      "retrieved": "2026-12-01",
+      "note": "scaled to 1600 px wide",
+      "sha256": "677125093d033c4f7ce3a3076ccdb1fc1a2146744e7cec95bdb1c94b2d83f355",
+      "bytes": 329567
+    },
+    {
+      "file": "partizanke-4-proleterske.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Partizanke_%C4%8Cetvrte_proleterske_brigade.jpg",
+      "credit": "Unknown author",
+      "rights": "Public domain",
+      "description": "Drugarice iz 1. bataljona Četvrte proleterske brigade, na Sutjesci, leto 1942. godine.",
+      "date": "1942-07",
+      "retrieved": "2026-12-01",
+      "note": "original",
+      "sha256": "dd2b30452462933fc3bed8708436859b0f76205c69252d27a57c7d2b9b50378d",
+      "bytes": 878951
+    },
+    {
+      "file": "na-polozaju-uz-mitraljez.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Na_polo%C5%BEaju,_uz_mitraljez.jpg",
+      "credit": "Unknown author",
+      "rights": "Public domain",
+      "description": "Na položaju, uz mitraljez",
+      "date": "1943",
+      "retrieved": "2026-12-01",
+      "note": "original",
+      "sha256": "6b7fd251e27ded04551a0f73d5f2f861314724c6e757dc45b249cf3b9023abf0",
+      "bytes": 47528
+    },
+    {
+      "file": "makedonke-sa-puskom-1944.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Makedonke_sa_pu%C5%A1kom_u_ruci_Ko%C5%BEuv_1944.jpg",
+      "credit": "Unknown author",
+      "rights": "Public domain",
+      "description": "Poslednji snimak Estreje Ovađe Mare (druga s leva), Kožuv planina avgusta 1944.",
+      "date": "1944-08",
+      "retrieved": "2026-12-01",
+      "note": "scaled to 1600 px wide",
+      "sha256": "041eff36e030c44fb3a7211c3cea43209284a7aba4f993b9001a287961d76619",
+      "bytes": 520407
+    }
+  ]
+}

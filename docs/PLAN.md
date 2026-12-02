@@ -6,10 +6,11 @@ Trajni spisak otvorenih poslova i ideja; završene stavke se uklanjaju, ovaj dok
 |---|---|---|---|---|
 | | **[TODO](#todo)** | | | |
 | 1 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
-| 2 | [IG-41](#ig-41) | Razraditi scenu Partisan Railway (Oštrelj) kao 3D animaciju | Vlasnik, Claude | 🔄 In progress |
-| 3 | [IG-42](#ig-42) | Razraditi scenu Bihać Republic | Vlasnik, Claude | 📋 TODO |
-| 4 | [IG-43](#ig-43) | Razraditi scenu Spomenici | Vlasnik, Claude | 📋 TODO |
-| 5 | [IG-44](#ig-44) | Razraditi scenu physics-vehicle | Vlasnik, Claude | 📋 TODO |
+| 2 | [IG-42](#ig-42) | Razraditi scenu Bihać Republic | Vlasnik, Claude | 📋 TODO |
+| 3 | [IG-43](#ig-43) | Razraditi scenu Spomenici | Vlasnik, Claude | 📋 TODO |
+| 4 | [IG-44](#ig-44) | Razraditi scenu physics-vehicle | Vlasnik, Claude | 📋 TODO |
+| 5 | [AR-05](#ar-05) | Kaiš, bombe i torbica za 3D partizanke | Claude | 📋 TODO |
+| 6 | [AR-06](#ar-06) | Ranac SS vojnika za jednog 3D partizana ili partizanku | Vlasnik, Claude | 📋 TODO |
 
 
 ## Održavanje plana
@@ -27,13 +28,6 @@ Odloženo. Bot igra nivo stotinama puta kroz logiku igre, bez pregledača, sa dv
 - [ ] Napisati bota i taktike za Kraljevo, pa za ostale igre.
 - [ ] Uvesti podešavanje tri nivoa težine za sve igre: jedan modul sa tri nivoa kao množiocima štete, preciznosti i reakcije neprijatelja i zdravlja igrača, srednji je današnja igra, sačuvan u [podešavanjima](../ui/settings.js); svaka igra ga primenjuje na svoja tri-četiri mesta ([pravilo](ARHITEKTURA.md#obrasci-pri-nadogradnji)), a izbor na ekranu traži odobren tekst. Bot meri svaki nivo posebno.
 
-<a id="ig-41"></a>
-### IG-41 · Scena Partisan Railway
-
-Scena iz grupe Others na naslovnoj ([scena](../scenes/ostrelj/), [kontekst](KONTEKST.md#partisan-railway)) postaje 3D animacija u petlji, poput [naslovne](ARHITEKTURA.md#gradivni-blokovi), po scenografiji iz konteksta.
-
-- [ ] Teren kao stvarni šumoviti planinski reljef oko Oštrelja (Klekovača, Grmeč): pruga vijuga dolinom među planinama pod šumom, umesto ravne čistine.
-
 <a id="ig-42"></a>
 ### IG-42 · Scena Bihać Republic
 
@@ -48,3 +42,19 @@ Scena iz grupe Others na naslovnoj ([scena](../scenes/spomeniks/)); obim dorade 
 ### IG-44 · Scena physics-vehicle
 
 Scena iz grupe Others na naslovnoj ([scena](../scenes/physics-vehicle/)); ime i obim dorade su otvoreni.
+
+<a id="ar-05"></a>
+### AR-05 · Kaiš, bombe i torbica za 3D partizanke
+
+Završni detalj za [3D partizanke](../core3d/actor/derived/ww2/PartisanWomen.js): Mara, Milka i Danica nose bombe za kaišem ([BeltGrenade](../core3d/actor/derived/ww2/BeltGrenade.js)), raspoređene drugačije kod svake; Zora i Mira su bez njih.
+
+- [x] Kaiš na teksturi i bombe za kaišem, proverene izbliza sa četiri strane u katalogu.
+- [ ] Platnena torbica na kaišu preko ramena, kao kod borkinja na [fotografiji Četvrte proleterske](references/ww2-yu/partizanke/README.md#glavni-uzor): na teksturi ne može, jer leva i desna strana tela dele iste piksele, pa treba low poly 3D model torbice.
+
+<a id="ar-06"></a>
+### AR-06 · Ranac SS vojnika za 3D partizana
+
+Ranac [SS vojnika](../core3d/actor/derived/ww2/GermanMachineGunner.js) iz kataloga, sa urolanim šatorskim krilom i torbicom za hleb, kao zaplenjena oprema na leđima jednog 3D partizana ili partizanke. Izdvaja se iz njegovog modela kao zaseban low poly predmet, kao Kočina kapa ([PartisanCap](../core3d/actor/derived/ww2/PartisanCap.js)), bez nemačke kutije za gas-masku, i pomera se sa trupom.
+
+- [ ] Ranac izdvojen iz modela SS vojnika i obučen u katalogu, prvo na probu kod nekoliko partizana i partizanki.
+- [ ] Vlasnik bira kome najviše odgovara; ranac ostaje samo kod njega.

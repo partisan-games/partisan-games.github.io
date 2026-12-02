@@ -22,6 +22,14 @@ test('walking keys walk a shooter whose gun fires on its own trigger, so the att
   assert.equal(body.swing, null)
 })
 
+test('a character made crouched is down at once, its feet on the ground', () => {
+  const body = new Character({ crouch: true, crouched: true })
+  assert.equal(body.crouched, true)
+  assert.ok(body.heightSettled, 'no posture change left to play')
+  assert.ok(body.size.height < body.standingHeight)
+  assert.ok(Math.abs(body.feet) < 1e-9)
+})
+
 test('a press of crouch crouches a character and the next gets it up, the key let go between them', () => {
   const input = {}
   const body = new Character({ crouch: true })

@@ -1,6 +1,6 @@
 # Mapa uniformi
 
-Obavezna vizuelna referenca za nemački 2D i 3D art. Izaberi uniformu prema organizaciji, rodu, jedinici, mestu i datumu; otvori sliku u punoj veličini pre crtanja. Klik na sliku otvara sačuvani original. Levo/desno u opisu slike označava položaj na slici, a strana oznake na telu uvek je iz ugla vojnika.
+Obavezna vizuelna referenca za nemački i partizanski 2D i 3D art. Izaberi uniformu prema organizaciji, rodu, jedinici, mestu i datumu; otvori sliku u punoj veličini pre crtanja. Klik na sliku otvara sačuvani original. Levo/desno u opisu slike označava položaj na slici, a strana oznake na telu uvek je iz ugla vojnika.
 
 **Kako čitati mapu:** „prema natpisu” prenosi identifikaciju ilustratora; „vizuelna procena” nije potvrđena jedinica. Širi tip uniforme i dokaz njenog nošenja u konkretnoj jedinici nisu isto. Jedinice bez potvrđene veze sa prikazanim kompletom nisu dopisivane pretpostavkom.
 
@@ -10,13 +10,15 @@ Obavezna vizuelna referenca za nemački 2D i 3D art. Izaberi uniformu prema orga
 
 **Jedino grupisanje je prema uniformi.** U istoj tabeli stoje istorijske fotografije, crteži i makete odgovarajućeg tipa uniforme; projektni art ima [svoju tabelu](#projektni-art). Poreklo, organizacija, rod, jedinica, čin i pouzdanost su podaci uz prikaz, ne posebne grupe.
 
-**Dopunjavanje.** Pre novog unosa proveriti postoji li već ista uniforma: nova slika ide u njen red, a nov red samo za drugačiju uniformu ili jasno izdvojenu varijantu, ne za drugu vojsku, jedinicu, čin ili izvor. Svaka slika dobija **opis kroja, boje i oznaka → organizaciju i rod → jedinicu ili „nepoznata” → period i područje → izvor i pouzdanost**. Uniforma određene jedinice, poput Prinz Eugena ili Handschara, dodaje se tek uz njen vizuelni izvor, ne uz sliku druge SS divizije. Mapa prikazuje nemačke uniforme; druge vojske se istražuju zasebno.
+**Dopunjavanje.** Pre novog unosa proveriti postoji li već ista uniforma: nova slika ide u njen red, a nov red samo za drugačiju uniformu ili jasno izdvojenu varijantu, ne za drugu vojsku, jedinicu, čin ili izvor. Svaka slika dobija **opis kroja, boje i oznaka → organizaciju i rod → jedinicu ili „nepoznata” → period i područje → izvor i pouzdanost**. Uniforma određene jedinice, poput Prinz Eugena ili Handschara, dodaje se tek uz njen vizuelni izvor, ne uz sliku druge SS divizije. Mapa prikazuje nemačke uniforme i [partizansku odeću](#partizanska-odeća); druge vojske se istražuju zasebno.
 
 **Čin je deo izbora reference.** Za osnovnu pešadiju koristiti prikaz vojnika; podoficirske, oficirske i generalske uniforme označiti kao takve. Razlike u kroju, materijalu, opremi i oznakama proveravati na konkretnom uzoru, a visoke oficire ne koristiti kao glavni prikaz običnog borca.
 
 Slike su male sličice za pregled, bez razvlačenja i uvećavanja izvornika; klik otvara punu sliku. Brojevi odgovaraju napomenama ispod tabele, u odeljku koji se otvara klikom. Sa table sa više figura sličica je isečak jedne figure, a opis navodi njen broj na tabli.
 
-## Poljske jednobojne uniforme
+## Nemačke uniforme
+
+### Poljske jednobojne uniforme
 
 | Uniforma | Opis | Slike — klik otvara original |
 |---|---|---:|
@@ -135,7 +137,7 @@ Slike su male sličice za pregled, bez razvlačenja i uvećavanja izvornika; kli
 
 </details>
 
-## Brdske uniforme
+### Brdske uniforme
 
 | Uniforma | Opis | Slike — klik otvara original |
 |---|---|---:|
@@ -186,7 +188,7 @@ Slike su male sličice za pregled, bez razvlačenja i uvećavanja izvornika; kli
 
 </details>
 
-## Letnje uniforme
+### Letnje uniforme
 
 | Uniforma | Opis | Slike — klik otvara original |
 |---|---|---:|
@@ -214,7 +216,7 @@ Slike su male sličice za pregled, bez razvlačenja i uvećavanja izvornika; kli
 
 </details>
 
-## Maskirne uniforme i navlake
+### Maskirne uniforme i navlake
 
 | Uniforma | Opis | Slike — klik otvara original |
 |---|---|---:|
@@ -250,7 +252,7 @@ Slike su male sličice za pregled, bez razvlačenja i uvećavanja izvornika; kli
 
 </details>
 
-## Zimske uniforme i šinjeli
+### Zimske uniforme i šinjeli
 
 | Uniforma | Opis | Slike — klik otvara original |
 |---|---|---:|
@@ -369,7 +371,7 @@ Slike su male sličice za pregled, bez razvlačenja i uvećavanja izvornika; kli
 
 </details>
 
-## Tenkističke uniforme
+### Tenkističke uniforme
 
 | Uniforma | Opis | Slike — klik otvara original |
 |---|---|---:|
@@ -391,7 +393,7 @@ JAN 1, jun 1943. Za kroj i opšti odnos boja; Commons upozorava da je nacrtana l
 
 </details>
 
-## Uniforme pojedinih jedinica
+### Uniforme pojedinih jedinica
 
 Uniforme vezane za jednu jedinicu u Jugoslaviji. Ne prenositi ih na druge jedinice ni na običnu pešadiju.
 
@@ -514,7 +516,7 @@ Uniforme vezane za jednu jedinicu u Jugoslaviji. Ne prenositi ih na druge jedini
 
 </details>
 
-## Padobranske uniforme
+### Padobranske uniforme
 
 | Uniforma | Opis | Slike — klik otvara original |
 |---|---|---:|
@@ -548,7 +550,7 @@ Uniforme vezane za jednu jedinicu u Jugoslaviji. Ne prenositi ih na druge jedini
 
 </details>
 
-## Oznake jedinica
+### Oznake jedinica
 
 Predmeti iz zbirki, fotografisani u boji: boja je ona sa fotografije predmeta. Oznaka pripada jedinici, pa se crta samo uz njenu uniformu.
 
@@ -564,7 +566,7 @@ Predmeti iz zbirki, fotografisani u boji: boja je ona sa fotografije predmeta. O
 | **Zvezda — SS Karstjäger** | Kragna: zvezda sa osam krakova; brdska brigada na krasu Istre i Slovenije. [Bandenkampf 0091](https://bandenkampf.blogspot.com/2015/11/bk0091.html) · Wehrmacht Awards Forum / Bob Hritz. | [<img src="references/ww2-yu/nemacke-uniforme/images/bandenkampf/oznake/bk0091.jpg" alt="Zvezda — SS Karstjäger" width="96" height="72">](references/ww2-yu/nemacke-uniforme/images/bandenkampf/oznake/bk0091.jpg) |
 | **Palma i sunce — nemačko-arapske jedinice** | Desni rukav: palma i izlazeće sunce u vencu; 287. posebna jedinica, od maja 1943. 92. grenadirski puk u Jugoslaviji. [Bandenkampf 0100](https://bandenkampf.blogspot.com/2015/11/bk0100.html) · Wehrmacht Awards Forum / mseagle. | [<img src="references/ww2-yu/nemacke-uniforme/images/bandenkampf/oznake/bk0100.jpg" alt="Palma i sunce — nemačko-arapske jedinice" width="96" height="72">](references/ww2-yu/nemacke-uniforme/images/bandenkampf/oznake/bk0100.jpg) |
 
-## Projektni art
+### Projektni art
 
 Crteži iz [projektne zbirke](../assets/images/armies/nemci/) su likovni primer, ne dokaz istorijske pripadnosti ili boje. Tabela navodi kojoj jedinici iz Jugoslavije crtež odgovara prema istorijskim uzorima iznad. [Indeks projektne zbirke](../assets/images/armies/index.csv) potvrđuje putanju, pogled i hash.
 
@@ -581,6 +583,40 @@ Crteži iz [projektne zbirke](../assets/images/armies/nemci/) su likovni primer,
 | **Padobranci sa beretkom** | [padobranci](../assets/images/armies/nemci/padobranci/): vojnik-01–08 | Beretke i smeđe čizme ne odgovaraju SS bataljonu 500 u Drvaru, koji je skakao u padobranskim šlemovima. Istorijski uzor: [Padobranske uniforme](#padobranske-uniforme). | [<img src="../assets/images/armies/nemci/padobranci/vojnik-05.png" alt="Projektni art: padobranac sa beretkom" width="57" height="73">](../assets/images/armies/nemci/padobranci/vojnik-05.png) |
 
 **Nisu iz Jugoslavije:** [ss/29-ss-divizija](../assets/images/armies/nemci/ss/29-ss-divizija/) — italijanska maskirna šara, italijanski SS u Italiji; [ss/2-ss-diviziija](../assets/images/armies/nemci/ss/2-ss-diviziija/) — Das Reich, ovde samo u Aprilskom ratu 1941; [ss/general-ss](../assets/images/armies/nemci/ss/general-ss/) — crna SS uniforma, projekat je procenjuje samo za Einsatzgruppe u Srbiji 1941 ([uniforms.js](../core/actor/uniforms.js)); [stab](../assets/images/armies/nemci/stab/) — generalski štraftovi uz partijsku traku; [pvo/crnokosuljasi](../assets/images/armies/nemci/pvo/crnokosuljasi/) — italijanska fašistička milicija; [vojnici/antipartizani](../assets/images/armies/nemci/vojnici/antipartizani/) — mešana odeća, jedinica neodređena.
+
+## Partizanske uniforme
+
+### Partizanska odeća
+
+Partizani nisu imali jednu uniformu: nosili su civilnu odeću, delove predratne jugoslovenske i zaplenjene italijanske i nemačke uniforme, a od 1943. sve više jednobojne bluze, od 1944. i savezničku odeću. Uzor se zato bira po periodu i kraju: za 1941–1942. civilna i mešovita odeća, za kasnije godine više vojničkih delova. Fotografije su sa Commons-a, sa izvorima u [manifestu boraca](references/ww2-yu/partizanske-uniforme/commons/sources.json) i [manifestu partizanki](references/ww2-yu/partizanke/sources.json); crno-bele su, pa boja odeće nije potvrđena.
+
+| Odeća | Opis | Slike — klik otvara original |
+|---|---|---:|
+| **Civilna i mešovita odeća, 1941–1942** | Bez propisane uniforme: svetle i tamne košulje, džemperi, prsluci i sakoi, pantalone dokolenice ili jahaće, opanci, cokule i čizme. Kape se razlikuju: titovka, šajkača, kačket. Opasač sa futrolama preko odeće, preko ramena redenik ili kaiš torbice. Delovi zaplenjenih italijanskih i jugoslovenskih uniformi mešaju se sa civilnim. | <span style="white-space: nowrap">**1.** [<img src="references/ww2-yu/partizanske-uniforme/commons/borci-4-crnogorske-glamoc-1942.jpg" alt="Borci 4. crnogorske proleterske kod Glamoča, 1942" width="96" height="67">](references/ww2-yu/partizanske-uniforme/commons/borci-4-crnogorske-glamoc-1942.jpg)</span> <span style="white-space: nowrap">**2.** [<img src="references/ww2-yu/partizanske-uniforme/commons/borci-2-proleterske-polozaj-jajce-1942.jpg" alt="Borci 2. proleterske na položaju kod Jajca, 1942" width="96" height="69">](references/ww2-yu/partizanske-uniforme/commons/borci-2-proleterske-polozaj-jajce-1942.jpg)</span> <span style="white-space: nowrap">**3.** [<img src="references/ww2-yu/partizanske-uniforme/commons/borci-pozeske-cete-livno-1942.jpg" alt="Požeška četa 2. proleterske kod Livna, 1942" width="96" height="54">](references/ww2-yu/partizanske-uniforme/commons/borci-pozeske-cete-livno-1942.jpg)</span> |
+| **Titovka i petokraka** | Bočna kapa sa crvenom petokrakom spreda, od 1942. najčešći deo uniforme; ponegde šajkača ili kačket sa zvezdom. Zvezda je platnena ili metalna, crvena. | <span style="white-space: nowrap">**1.** [<img src="references/ww2-yu/partizanske-uniforme/commons/znacka-za-kapu.svg" alt="Partizanska metalna značka za kapu" width="96" height="96">](references/ww2-yu/partizanske-uniforme/commons/znacka-za-kapu.svg)</span> <span style="white-space: nowrap">**2.** [<img src="references/ww2-yu/partizanske-uniforme/uniforme1.jpg" alt="Siva uniforma i titovka" width="90" height="125">](references/ww2-yu/partizanske-uniforme/uniforme1.jpg)</span> |
+| **Kaputi i šinjeli, zima 1942** | Dugi kaputi i šinjeli, često zaplenjeni, preko civilne odeće; titovke, jahaće pantalone i čizme ili dokolenice, opasači sa municijom. | <span style="white-space: nowrap">**1.** [<img src="references/ww2-yu/partizanske-uniforme/commons/borci-4-proleterske-bosna-1942.jpg" alt="Borci Četvrte proleterske u Bosni, 1942" width="96" height="63">](references/ww2-yu/partizanske-uniforme/commons/borci-4-proleterske-bosna-1942.jpg)</span> <span style="white-space: nowrap">**2.** [<img src="references/ww2-yu/partizanske-uniforme/commons/borci-2-proleterske-zapadna-bosna-1942.jpg" alt="Borci 2. proleterske u zapadnoj Bosni, decembar 1942" width="96" height="73">](references/ww2-yu/partizanske-uniforme/commons/borci-2-proleterske-zapadna-bosna-1942.jpg)</span> |
+| **Partizanke: civilna odeća, 1942 — glavni uzor** | Muške košulje, prsluk, prugast vuneni džemper, sako; tamne široke pantalone ili suknje. Opasač sa kopčom, futrola ili čuturica, kaiš torbice preko ramena. Kosa u pletenicama ili kratka, glava uglavnom gola; ponegde kačket ili beretka. Prva slika je [glavni uzor](references/ww2-yu/partizanke/README.md#glavni-uzor) za 3D partizanke (vlasnik, 1. 12. 2026). | <span style="white-space: nowrap">**1.** [<img src="references/ww2-yu/partizanke/partizanke-4-proleterske.jpg" alt="Drugarice 1. bataljona Četvrte proleterske, Sutjeska 1942" width="96" height="106">](references/ww2-yu/partizanke/partizanke-4-proleterske.jpg)</span> <span style="white-space: nowrap">**2.** [<img src="references/ww2-yu/partizanke/borkinje-4-proleterske-jajce-1942.jpg" alt="Borkinje 4. proleterske kod Jajca, 1942" width="96" height="66">](references/ww2-yu/partizanke/borkinje-4-proleterske-jajce-1942.jpg)</span> <span style="white-space: nowrap">**3.** [<img src="references/ww2-yu/partizanke/bolnicarke-4-proleterske-1942.jpg" alt="Bolničarke 4. proleterske kod Vagnja, 1942" width="96" height="63">](references/ww2-yu/partizanke/bolnicarke-4-proleterske-1942.jpg)</span> <span style="white-space: nowrap">**4.** [<img src="references/ww2-yu/partizanke/partizanke-bihac-1942.jpg" alt="Partizanke iz Beograda u Bihaću, 1942" width="96" height="67">](references/ww2-yu/partizanke/partizanke-bihac-1942.jpg)</span> |
+| **Partizanke: vojnička bluza i jahaće pantalone, 1943–1944** | Kako snabdevanje raste: vojnička bluza sa opasačem, jahaće pantalone, čizme ili dokolenice, titovka; opremljenije figure su iz 1944. | <span style="white-space: nowrap">**1.** [<img src="references/ww2-yu/partizanke/borkinje-2-proleterske-pljevlja-1943.jpg" alt="Borkinje 2. proleterske u Pljevljima, 1943" width="85" height="125">](references/ww2-yu/partizanke/borkinje-2-proleterske-pljevlja-1943.jpg)</span> <span style="white-space: nowrap">**2.** [<img src="references/ww2-yu/partizanke/partizanke-dinara-1943.jpg" alt="Partizanke na Dinari, 1943" width="96" height="66">](references/ww2-yu/partizanke/partizanke-dinara-1943.jpg)</span> <span style="white-space: nowrap">**3.** [<img src="references/ww2-yu/partizanke/partizanke-drvar.jpg" alt="Partizanke u Drvaru, 1944" width="96" height="91">](references/ww2-yu/partizanke/partizanke-drvar.jpg)</span> <span style="white-space: nowrap">**4.** [<img src="references/ww2-yu/partizanke/makedonke-sa-puskom-1944.jpg" alt="Makedonke sa puškom, Kožuf 1944" width="96" height="69">](references/ww2-yu/partizanke/makedonke-sa-puskom-1944.jpg)</span> |
+
+**Reference bez izvora:** pet slika koje je vlasnik dostavio 22. 11. 2026 ([opis](references/ww2-yu/partizanske-uniforme/README.md)) služe kao likovni primer boja i opreme, ne kao istorijski dokaz. <span style="white-space: nowrap">**1.** [<img src="references/ww2-yu/partizanske-uniforme/uniforme1.jpg" alt="Siva uniforma i titovka" width="90" height="125">](references/ww2-yu/partizanske-uniforme/uniforme1.jpg)</span> <span style="white-space: nowrap">**2.** [<img src="references/ww2-yu/partizanske-uniforme/uniforme2.jpg" alt="Uniforme mitraljezaca" width="89" height="125">](references/ww2-yu/partizanske-uniforme/uniforme2.jpg)</span> <span style="white-space: nowrap">**3.** [<img src="references/ww2-yu/partizanske-uniforme/uniforme3.jpg" alt="Siva košulja i redenici" width="79" height="125">](references/ww2-yu/partizanske-uniforme/uniforme3.jpg)</span> <span style="white-space: nowrap">**4.** [<img src="references/ww2-yu/partizanske-uniforme/uniforme4.jpg" alt="Partizanka u tamnoj uniformi" width="85" height="125">](references/ww2-yu/partizanske-uniforme/uniforme4.jpg)</span> <span style="white-space: nowrap">**5.** [<img src="references/ww2-yu/partizanske-uniforme/uniforme5.jpg" alt="Ženske maslinaste uniforme" width="92" height="125">](references/ww2-yu/partizanske-uniforme/uniforme5.jpg)</span>
+
+### Projektni art partizana
+
+Crteži iz [projektne zbirke](../assets/images/armies/partizani/) su likovni primer, ne dokaz istorijske odeće ili boje. Tabela navodi kojem uzoru [partizanske odeće](#partizanska-odeća) crtež odgovara; [indeks projektne zbirke](../assets/images/armies/index.csv) potvrđuje putanju, pogled i hash.
+
+| Crtež | Folder | Slaganje sa izvorima | Slike — klik otvara original |
+|---|---|---|---:|
+| **Mešovita odeća sa titovkom** | [vojnici](../assets/images/armies/partizani/vojnici/): partizan-01–30, stoji-01–04, mp40-01–05, vojnik-01–04 | Bluze, kaputi i pantalone različitih boja i krojeva, titovka, puška ili MP40. Odgovara [civilnoj i mešovitoj odeći](#partizanska-odeća) i titovci; jednobojniji kompleti više liče na 1943–1944. nego na 1941–1942. | <span style="white-space: nowrap">**1.** [<img src="../assets/images/armies/partizani/vojnici/partizan-02.png" alt="Projektni art: partizan u mešovitoj odeći" width="77" height="70">](../assets/images/armies/partizani/vojnici/partizan-02.png)</span> <span style="white-space: nowrap">**2.** [<img src="../assets/images/armies/partizani/vojnici/partizan-09.png" alt="Projektni art: partizan u kaputu" width="67" height="71">](../assets/images/armies/partizani/vojnici/partizan-09.png)</span> <span style="white-space: nowrap">**3.** [<img src="../assets/images/armies/partizani/vojnici/partizan-13.png" alt="Projektni art: partizan sa titovkom" width="49" height="69">](../assets/images/armies/partizani/vojnici/partizan-13.png)</span> <span style="white-space: nowrap">**4.** [<img src="../assets/images/armies/partizani/vojnici/stoji-02.png" alt="Projektni art: partizan stoji" width="60" height="72">](../assets/images/armies/partizani/vojnici/stoji-02.png)</span> |
+| **Sten** | [vojnici](../assets/images/armies/partizani/vojnici/): sten-02–06 | Ista odeća sa savezničkim automatom Sten, koji partizani dobijaju bacanjem iz aviona od 1943; ne za 1941–1942. | [<img src="../assets/images/armies/partizani/vojnici/sten-02.png" alt="Projektni art: partizan sa Stenom" width="55" height="70">](../assets/images/armies/partizani/vojnici/sten-02.png) |
+| **Ustanici 1941** | [vojnici/ustanici](../assets/images/armies/partizani/vojnici/ustanici/) | Sivomaslinasta odeća sa šajkačom ili titovkom podseća na predratnu jugoslovensku uniformu, kakvu su nosili ustanici 1941; fotografija te uniforme još nije u mapi. | <span style="white-space: nowrap">**1.** [<img src="../assets/images/armies/partizani/vojnici/ustanici/ustanik-01.png" alt="Projektni art: ustanik" width="88" height="74">](../assets/images/armies/partizani/vojnici/ustanici/ustanik-01.png)</span> <span style="white-space: nowrap">**2.** [<img src="../assets/images/armies/partizani/vojnici/ustanici/ustanik-13.png" alt="Projektni art: ustanik u braon odeći" width="96" height="72">](../assets/images/armies/partizani/vojnici/ustanici/ustanik-13.png)</span> |
+| **Civilna odeća** | [vojnici/komunisti](../assets/images/armies/partizani/vojnici/komunisti/), [vojnici/kuriri](../assets/images/armies/partizani/vojnici/kuriri/) | Košulje, kaputi i kačketi; odgovara civilnoj odeći 1941–1942. Plave pantalone nalik farmerkama fotografije ne potvrđuju. | <span style="white-space: nowrap">**1.** [<img src="../assets/images/armies/partizani/vojnici/komunisti/komunist-03.png" alt="Projektni art: komunista u civilnoj odeći" width="60" height="69">](../assets/images/armies/partizani/vojnici/komunisti/komunist-03.png)</span> <span style="white-space: nowrap">**2.** [<img src="../assets/images/armies/partizani/vojnici/komunisti/komunist-11.png" alt="Projektni art: komunista u kaputu" width="51" height="72">](../assets/images/armies/partizani/vojnici/komunisti/komunist-11.png)</span> <span style="white-space: nowrap">**3.** [<img src="../assets/images/armies/partizani/vojnici/kuriri/kurir-03.png" alt="Projektni art: kurir" width="46" height="65">](../assets/images/armies/partizani/vojnici/kuriri/kurir-03.png)</span> |
+| **Kaputi i kapuljače** | [vojnici/zimski](../assets/images/armies/partizani/vojnici/zimski/), komesar-02 | Dugi tamni kaputi, kapuljače i šubare; odgovara [kaputima i šinjelima zime 1942](#partizanska-odeća). | <span style="white-space: nowrap">**1.** [<img src="../assets/images/armies/partizani/vojnici/zimski/zimski-01.png" alt="Projektni art: borac u zimskom kaputu" width="52" height="71">](../assets/images/armies/partizani/vojnici/zimski/zimski-01.png)</span> <span style="white-space: nowrap">**2.** [<img src="../assets/images/armies/partizani/vojnici/zimski/zimski-04.png" alt="Projektni art: borac sa kapuljačom" width="52" height="71">](../assets/images/armies/partizani/vojnici/zimski/zimski-04.png)</span> |
+| **Bela zimska odeća** | [vojnici/snezni](../assets/images/armies/partizani/vojnici/snezni/) | Bele navlake, kapuljače i skije; mapirane fotografije ih ne prikazuju, pa nisu potvrđene. | <span style="white-space: nowrap">**1.** [<img src="../assets/images/armies/partizani/vojnici/snezni/snezni-01.png" alt="Projektni art: borac u beloj navlaci" width="77" height="73">](../assets/images/armies/partizani/vojnici/snezni/snezni-01.png)</span> <span style="white-space: nowrap">**2.** [<img src="../assets/images/armies/partizani/vojnici/snezni/skije-01.png" alt="Projektni art: borac na skijama" width="47" height="75">](../assets/images/armies/partizani/vojnici/snezni/skije-01.png)</span> |
+| **Partizanke u civilnoj odeći** | [vojnici/zene](../assets/images/armies/partizani/vojnici/zene/): drugarica-01–11, mitraljezac-01 | Suknje, košulje, džemperi, beretke i marame; odgovara [glavnom uzoru 1942](#partizanska-odeća). | <span style="white-space: nowrap">**1.** [<img src="../assets/images/armies/partizani/vojnici/zene/drugarica-03.png" alt="Projektni art: drugarica u suknji" width="74" height="59">](../assets/images/armies/partizani/vojnici/zene/drugarica-03.png)</span> <span style="white-space: nowrap">**2.** [<img src="../assets/images/armies/partizani/vojnici/zene/drugarica-07.png" alt="Projektni art: drugarica sa beretkom" width="61" height="67">](../assets/images/armies/partizani/vojnici/zene/drugarica-07.png)</span> |
+| **Partizanke u vojničkoj bluzi** | [vojnici/zene](../assets/images/armies/partizani/vojnici/zene/): partizanka-01–04, ranjenica-01 | Bluza sa opasačem, pantalone i titovka; odgovara odeći 1943–1944. | <span style="white-space: nowrap">**1.** [<img src="../assets/images/armies/partizani/vojnici/zene/partizanka-01.png" alt="Projektni art: partizanka u bluzi" width="74" height="71">](../assets/images/armies/partizani/vojnici/zene/partizanka-01.png)</span> <span style="white-space: nowrap">**2.** [<img src="../assets/images/armies/partizani/vojnici/zene/partizanka-03.png" alt="Projektni art: partizanka sa titovkom" width="40" height="73">](../assets/images/armies/partizani/vojnici/zene/partizanka-03.png)</span> |
+| **Bolničarke** | [bolnicari](../assets/images/armies/partizani/bolnicari/) | Bela marama ili traka sa crvenim krstom preko civilne odeće; mapirane fotografije ih ne prikazuju izbliza. | <span style="white-space: nowrap">**1.** [<img src="../assets/images/armies/partizani/bolnicari/bolnicarka-01.png" alt="Projektni art: bolničarka" width="46" height="67">](../assets/images/armies/partizani/bolnicari/bolnicarka-01.png)</span> <span style="white-space: nowrap">**2.** [<img src="../assets/images/armies/partizani/bolnicari/bolnicarka-02.png" alt="Projektni art: bolničarka sa puškom" width="77" height="70">](../assets/images/armies/partizani/bolnicari/bolnicarka-02.png)</span> |
+
+**Nije partizanska odeća:** [vojnici/spanci](../assets/images/armies/partizani/vojnici/spanci/), spanjolka-01 i bombas-spanac — borci Španskog građanskog rata 1936–1939; [britanska-misija](../assets/images/armies/partizani/britanska-misija/) — britanski oficiri i SOE uz partizane; rus-01 i rus-02 — sovjetska odeća.
 
 ## Detalji, izvori i dopunjavanje
 

@@ -30,14 +30,14 @@ import { standingEye, yardCrouch, YardDefender } from './yardCover.js'
 import WalkKeys from '/core/gameplay/controllers/WalkKeys.js'
 import { rayBoxEntry } from '/core/collision/ray.js'
 import { createPlayerBox } from '/core3d/geometry/index.js'
-import { loadedModel, requestModels } from '/core3d/assets/models.js'
+import { requestModels } from '/core3d/assets/models.js'
 import { loadPixelArt } from '/core3d/assets/pixelArt.js'
 import { Smoke } from '/core3d/Particles.js'
 import { createRockPile, rockMaterial } from '/core3d/geometry/rocks.js'
 import { createStoneWall, stoneWallMaterial } from '/core3d/geometry/stoneWall.js'
 import { createTexture } from '/core3d/helpers.js'
 import CharacterModel from '/core3d/actor/characters/CharacterModel.js'
-import makeCharacter, { makeCharacterBody } from '/core3d/actor/characters/makeCharacter.js'
+import makeCharacter from '/core3d/actor/characters/makeCharacter.js'
 import MouseLook from '/core3d/actor/characters/MouseLook.js'
 import TouchLook from '/core3d/actor/characters/TouchLook.js'
 import FirstPersonView from '/core3d/actor/characters/FirstPersonView.js'
@@ -46,7 +46,6 @@ import CoverSoldierModel, { flash, models as coverSoldierModels } from '/core3d/
 import Ju52, { models as ju52Models } from '/core3d/actor/aircraft/Ju52.js'
 import Corpses from '/core3d/actor/Corpses.js'
 import dressFighter from '/core3d/actor/characters/dressFighter.js'
-import optimizeGeometry from '/core3d/assets/optimizeGeometry.js'
 import { description as sovietPartisan, models as sovietPartisanModels } from '/core3d/actor/derived/ww2/SovietPartisan.js'
 import { description as resistanceFighter, models as resistanceFighterModels } from '/core3d/actor/derived/ww2/ResistanceFighter.js'
 import { description as partisanLowpoly, models as partisanLowpolyModels } from '/core3d/actor/derived/ww2/PartisanLowpoly.js'
@@ -239,24 +238,26 @@ export default class DrvarScene extends Scene3D {
       readiness: () => this.trigger.firearm.readiness }))
   }
 
+  /** `figure` dressed as it is, and then in the game's `look` of it, if it has one. */
+  dressedAs(figure, look) {
+    return { ...figure, dress: mesh => {
+      figure.dress?.(mesh)
+      if (look) dressFighter(mesh, look.outfit, this.outfits, look.hatColor)
+    } }
+  }
+
   /**
    * A comrade at his post.
    */
   placeComrade(post, { figure, look }) {
     const gun = drvarGun(figure.firearm)
     const { reach, damage } = gun
-    const mesh = loadedModel(figure.model)
-    const body = makeCharacterBody(mesh, figure.animDict, figure.body, { ...postAt(post, comradeInset), yaw: post.yaw, walks: false,
-      targets: this.targets, strikeHeight, reach, damage, pitchRange: { min: -Math.PI / 6, max: Math.PI / 2.5 },
-      groundAt, obstacleAt: this.obstacleAt, crouch: yardCrouch })
+    // his gun's rounds, rate and reloads are his defender's, so his body has none
+    const { body, model } = makeCharacter(this.dressedAs(figure, look), { ...postAt(post, comradeInset), yaw: post.yaw,
+      walks: false, targets: this.targets, strikeHeight, reach, damage, pitchRange: { min: -Math.PI / 6, max: Math.PI / 2.5 },
+      groundAt, obstacleAt: this.obstacleAt, crouch: yardCrouch, crouched: true, gun: null })
     if (gun.automatic) body.actions.attack = .21
     const defender = new YardDefender(body, { enemies: this.enemies, gun, sees: this.sees })
-    const model = new CharacterModel(body, { mesh, animations: mesh.userData.animations, animDict: figure.animDict,
-      twoHandedWeapon: figure.twoHandedWeapon, attackSound: figure.attackSound })
-    figure.dress?.(model.mesh)
-    if (look) dressFighter(model.mesh, look.outfit, this.outfits, look.hatColor)
-    // once dressed, each material of the figure is drawn at once
-    optimizeGeometry(model.mesh)
     this.controllers.push(defender)
     this.add(body, model)
     return body
@@ -405,9 +406,8 @@ export default class DrvarScene extends Scene3D {
 
   sendRelief() {
     this.relief = reliefLeaders.map(({ figure, look }, i) => {
-      const { body, model } = makeCharacter(figure, { x: reliefStart - i * 1.5, z: (i - 1) * 1.5,
+      const { body, model } = makeCharacter(this.dressedAs(figure, look), { x: reliefStart - i * 1.5, z: (i - 1) * 1.5,
         yaw: 0, solid: false, groundAt })
-      dressFighter(model.mesh, look.outfit, this.outfits, look.hatColor)
       body.steer({ ahead: 1, running: true })
       this.add(body, model)
       return body

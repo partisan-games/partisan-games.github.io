@@ -1,7 +1,7 @@
 import Character from '/core/gameplay/bodies/characters/Character.js'
 import { firearmOf } from '/core/gameplay/Firearm.js'
 import { loadedModel } from '/core3d/assets/models.js'
-import CharacterModel, { clipLengths, modelSize, shotMoments } from './CharacterModel.js'
+import CharacterModel, { aimedAnimations, clipLengths, modelSize, shotMoments } from './CharacterModel.js'
 import optimizeGeometry from '/core3d/assets/optimizeGeometry.js'
 
 export function makeCharacterBody(mesh, animDict, settings, options) {
@@ -11,14 +11,14 @@ export function makeCharacterBody(mesh, animDict, settings, options) {
 
 /**
  * A character from its module's `description`, once its models are loaded: a body as big as its model, its actions
- * as long as its clips, its `firearm`'s gun, whose shots leave at its clips' recoil, and the model that shows it. `options` are the body's, as where it stands
+ * as long as its clips, its `firearm`'s gun, whose shots leave at its clips' recoil, once held in the aim, and the model that shows it. `options` are the body's, as where it stands
  * and what it hits;
  * `impactAt` is the view's query for a bullet's mark on the world, and `ground` what its steps sound on.
  */
 export default function makeCharacter({ model, animDict, firearm, twoHandedWeapon, rightHandWeapon, attackSound, attackProfile, flame, cannonFlash, raise, deathPose, dress, partMotion, body: settings },
   { impactAt, ground, ...options } = {}) {
   const mesh = loadedModel(model)
-  const animations = mesh.userData.animations ?? []
+  const animations = aimedAnimations(mesh.userData.animations ?? [], animDict)
   // one with a crouch clip can crouch
   const crouch = animations.some(clip => clip.name === animDict.crouch)
   const gun = firearm && firearmOf(firearm)

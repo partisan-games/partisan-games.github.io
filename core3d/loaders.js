@@ -164,10 +164,36 @@ const clipRate = 30
 export const startClips = (clips, starts = {}) => clips.map(clip => !starts[clip.name] ? clip
   : THREE.AnimationUtils.subclip(clip, clip.name, Math.round(starts[clip.name] * clipRate), Math.round(clip.duration * clipRate) + 1, clipRate))
 
+const along = new THREE.Vector3(0, 1, 0), turn = new THREE.Quaternion(), hand = new THREE.Quaternion()
+
+/**
+ * `clips` with each forearm of a Mixamo rig turned about its length by `share` of its hand's twist about the same, and
+ * the hand by as much less, so that the hand stays where it was: the rig twists the wrist alone, which skinning pinches
+ * to a point, while a real forearm turns along its length. A bone's length is its +Y, as in Mixamo rigs.
+ */
+export const spreadTwist = (clips, share) => !share ? clips : clips.map(clip => {
+  const tracks = clip.tracks.map(track => track.clone())
+  for (const side of ['Left', 'Right']) {
+    const arm = tracks.find(track => track.name === `mixamorig${side}ForeArm.quaternion`)
+    const wrist = tracks.find(track => track.name === `mixamorig${side}Hand.quaternion`)
+    if (!arm || !wrist || arm.times.length !== wrist.times.length) continue
+    for (let i = 0; i < wrist.times.length; i++) {
+      hand.fromArray(wrist.values, i * 4)
+      // the shorter way round, whichever sign the quaternion has
+      const sign = Math.sign(hand.w) || 1
+      turn.setFromAxisAngle(along, 2 * Math.atan2(sign * hand.y, sign * hand.w) * share)
+      new THREE.Quaternion().fromArray(arm.values, i * 4).multiply(turn).toArray(arm.values, i * 4)
+      hand.premultiply(turn.invert()).toArray(wrist.values, i * 4)
+    }
+  }
+  return new THREE.AnimationClip(clip.name, clip.duration, tracks)
+})
+
 /*
 * Handle model load and preparation (scale, rotate, etc.)
 * param object: { file, size, texture, mtl, angle, axis, shouldCenter, shouldAdjustHeight, ... }
-  * param.animDict is needed for separate fbx animations; param.clipStarts cuts some of them to begin later (`startClips`)
+  * param.animDict is needed for separate fbx animations; param.clipStarts cuts some of them to begin later (`startClips`);
+  * param.forearmTwist turns the forearms with the hands (`spreadTwist`)
   * param.size sometimes not working, so you must use 'scale'
 * returns a promise that resolves with the { mesh, animations }
 */
@@ -196,12 +222,14 @@ export const loadModel = async(param, { parallelAnimations = false } = {}) => {
             // Start the body now rather than waiting for every external motion to finish downloading and parsing.
             const [mesh, animations] = await Promise.all([
               loadFbx({ ...params, animations: [] }),
-              loadFbxAnimations(local, clipFolder).then(clips => startClips(clips, params.clipStarts)),
+              loadFbxAnimations(local, clipFolder)
+                .then(clips => spreadTwist(startClips(clips, params.clipStarts), params.forearmTwist)),
             ])
             mesh.userData.animations = [...animations, ...mesh.userData.animations]
             return mesh
           }
-          params.animations = startClips(await loadFbxAnimations(local, clipFolder), params.clipStarts)
+          params.animations = spreadTwist(startClips(await loadFbxAnimations(local, clipFolder), params.clipStarts),
+            params.forearmTwist)
         }
       }
       return loadFbx(params)

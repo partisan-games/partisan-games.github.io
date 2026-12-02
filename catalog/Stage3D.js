@@ -74,6 +74,8 @@ export default class Stage3D extends Scene3D {
     this.camera.position.set(0, 3, 6)
     this.controls = await createOrbitControls(this.camera, this.renderer.domElement)
     this.controls.minDistance = 0
+    // the catalogue's view turns all the way round, under the ground too, to see any side of a block (owner, 2026-12-02)
+    this.controls.maxPolarAngle = Math.PI
     this.controls.target.set(0, 1, 0)
     this.enableTouchpadRotation()
   }

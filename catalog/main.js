@@ -9,6 +9,7 @@ import { lookOwners, uniformRows } from './uniformStats.js'
 import { infoSection } from './infoSection.js'
 import { weaponStatistics } from '/core/gameplay/weaponStatistics.js'
 import keepStocked from './keepStocked.js'
+import { startingValues, tuningSection } from './tuningControls.js'
 import kinds from './stories/index.js'
 
 const list = document.getElementById('catalog-list')
@@ -31,6 +32,17 @@ let asked = 0
 /** The shares of real time the stage can play at, to watch a quick move slowly (owner, 2026-11-30), and the chosen one. */
 const speeds = [1, .5, .25]
 let speed = 1
+/**
+ * The values each part of each story's tuning is set to, for the weapon held, as a gun is held its own way, and the
+ * part chosen, kept while the catalogue is open.
+ */
+const tunings = new Map(), chosenParts = new Map()
+const tuningOf = (story, part, weapon) => {
+  const key = `${story.id} ${part.title?.({ weapon }) ?? part.id}`
+  if (!tunings.has(key)) tunings.set(key, startingValues(part))
+  return tunings.get(key)
+}
+const chosenPart = story => chosenParts.get(story) ?? story.tuning[0]
 
 /** Plays `stage` at the chosen speed: its loop gets that share of each frame's time. */
 function slowable(stage) {
@@ -90,6 +102,7 @@ async function show({ restart = false } = {}) {
   stage.frame?.(block)
   if (view) stage.view = view
   stage.follow(block)
+  for (const part of story.tuning ?? []) part.apply(stage, tuningOf(story, part, weapon))
   slowable(stage)
   stage.start()
   shown = { kind, story, look, weapon, stage, block, barrel }
@@ -114,6 +127,8 @@ const resetButton = '<button data-again>Reset</button>'
 
 /** A tenth of its health off a block that can be hit, to show it damaged after a few. */
 const hitShare = .1
+/** How much nearer a step of zoom brings the view: the + button and a double click on the scene; − goes back. */
+const zoomStep = 1.25
 const hitButton = block => isCombatBody(block) ? '<button data-hit>hit</button>' : ''
 /** A bar of the health a block has left. */
 const healthBar = ({ health }) => /* html */`
@@ -149,6 +164,7 @@ const shotButtons = shots => shotNames
 
 /** The Info stays as the viewer left it while the panel is drawn anew. */
 let infoOpen = false
+let tuningOpen = true
 
 function drawPanel() {
   const { kind, story, look, weapon, block, stage } = shown
@@ -163,11 +179,13 @@ function drawPanel() {
   panel.innerHTML = /* html */`
     <div class="catalog-heading">
       <h2>${story.name}</h2>
-      <button data-zoom="1.25" aria-label="Približi">+</button><button data-zoom="0.8" aria-label="Udalji">−</button><button data-reset-view aria-label="Vrati početni pogled">1:1</button>
+      <button data-zoom="${zoomStep}" aria-label="Približi">+</button><button data-zoom="${1 / zoomStep}" aria-label="Udalji">−</button><button data-reset-view aria-label="Vrati početni pogled">1:1</button>
     </div>
     ${artFile ? `<p class="catalog-file">${artFile}</p>` : ''}
     ${story.looks ? lookButtons(kind, story, look, weapon) : ''}
     ${story.weapons ? weaponButtons(kind, story, look, weapon) : ''}
+    ${story.tuning ? tuningSection(story.tuning, chosenPart(story),
+    tuningOf(story, chosenPart(story), weapon), part => part.title?.({ weapon }) ?? part.name, tuningOpen) : ''}
     ${'way' in story ? sideButtons() : ''}
     ${block.states || states.length || controls.acts.length
     ? stateButtons(buttons, hit + resetButton)
@@ -185,8 +203,8 @@ function drawPanel() {
 
 /** The real values of the gun the shown look carries: the chosen weapon's, none bare hands, or its look's or story's. */
 function shownFirearm(story, look, weapon) {
-  const key = weapon ? weapon.firearm
-    : lookOwners(story, look).map(owner => owner.firearm ?? owner.weapon?.firearm).find(Boolean)
+  const key = weapon?.firearm ?? (weapon?.value === 'unarmed' ? undefined
+    : lookOwners(story, look).map(owner => owner.firearm ?? owner.weapon?.firearm).find(Boolean))
   return weaponStatistics[key]
 }
 
@@ -196,25 +214,26 @@ function aim(block, shot) {
   block.aimAt({ x: block.x + block.forward * x, y: block.y + y, z: (block.z ?? 0) + z })
 }
 
-/** Copies the path in `line` and says so for a moment beside it; the note leaves when its fading ends. */
-async function copyPath(line) {
-  line.querySelector('.catalog-copied')?.remove()
-  await navigator.clipboard.writeText(line.textContent)
+/** Copies `text` and says so for a moment at the end of `where`; the note leaves when its fading ends. */
+async function copy(text, where) {
+  where.querySelector('.catalog-copied')?.remove()
+  await navigator.clipboard.writeText(text)
   const note = document.createElement('span')
   note.className = 'catalog-copied'
   note.textContent = 'Kopirano'
   note.addEventListener('animationend', () => note.remove())
-  line.append(note)
+  where.append(note)
 }
 
 // toggle does not bubble
 panel.addEventListener('toggle', event => {
   if (event.target.matches('.catalog-info')) infoOpen = event.target.open
+  if (event.target.matches('.catalog-tuning-section')) tuningOpen = event.target.open
 }, true)
 
 panel.addEventListener('click', event => {
   const file = event.target.closest('.catalog-file')
-  if (file) return copyPath(file)
+  if (file) return copy(file.textContent, file)
   const button = event.target.closest('button')
   if (!button || !shown) return
   if ('again' in button.dataset) {
@@ -232,6 +251,26 @@ panel.addEventListener('click', event => {
   if ('way' in button.dataset) {
     way = Number(button.dataset.way)
     return show()
+  }
+  // the tuning as set, for the owner to hand over to be written into the block (owner, 2026-12-02)
+  if ('copyTuning' in button.dataset) {
+    const part = chosenPart(shown.story)
+    return copy(`${shown.story.name}, ${part.title?.(shown) ?? part.name}: ${JSON.stringify(tuningOf(shown.story, part, shown.weapon))}`,
+      button.parentElement)
+  }
+  if ('nudge' in button.dataset) {
+    const slider = panel.querySelector(`input[data-tune="${button.dataset.nudge}"]`)
+    const by = Number(button.dataset.by) * Number(slider.step)
+    // to whole steps, so that sums of steps do not drift
+    const value = Math.round((Number(slider.value) + by) / Number(slider.step)) * Number(slider.step)
+    slider.value = String(Math.min(Number(slider.max), Math.max(Number(slider.min), value)))
+    return tuneShown(button.dataset.nudge, Number(slider.value))
+  }
+  if ('tune' in button.dataset) {
+    tuneShown(button.dataset.tune, button.dataset.value)
+    for (const other of panel.querySelectorAll(`button[data-tune="${button.dataset.tune}"]`))
+      other.setAttribute('aria-pressed', String(other === button))
+    return
   }
   if ('zoom' in button.dataset) return stage.zoomBy(Number(button.dataset.zoom))
   if ('resetView' in button.dataset) return stage.resetView(block)
@@ -262,6 +301,33 @@ panel.addEventListener('click', event => {
   if (!block.shots[shot].automatic) block.setState('attack')
 })
 
+/** Sets `key` of the chosen part of the shown story's tuning to `value` and shows its block so. */
+function tuneShown(key, value) {
+  const part = chosenPart(shown.story)
+  tuningOf(shown.story, part, shown.weapon)[key] = value
+  part.apply(shown.stage, tuningOf(shown.story, part, shown.weapon))
+}
+
+panel.addEventListener('input', event => {
+  const { tune } = event.target.dataset
+  if (tune && shown) tuneShown(tune, Number(event.target.value))
+})
+
+// a double click on a slider sets it back to the middle, where it starts
+panel.addEventListener('dblclick', event => {
+  const { tune, start } = event.target.dataset
+  if (!tune || start === undefined || !shown) return
+  event.target.value = start
+  tuneShown(tune, Number(start))
+})
+
+// another part to tune shows its own controls
+panel.addEventListener('change', event => {
+  if (!('tunePart' in event.target.dataset) || !shown) return
+  chosenParts.set(shown.story, shown.story.tuning.find(({ id }) => id === event.target.value))
+  drawPanel()
+})
+
 // the current state and health are the block's own news, read each frame without redrawing the buttons under the pointer
 const markBlock = () => {
   for (const button of panel.querySelectorAll('[data-state]'))
@@ -272,5 +338,9 @@ const markBlock = () => {
 }
 
 window.addEventListener('hashchange', show)
+// a double click on the scene, not on a list or panel over it, zooms in as the + button
+window.addEventListener('dblclick', event => {
+  if (shown && event.target instanceof HTMLCanvasElement) shown.stage.zoomBy(zoomStep)
+})
 show()
 markBlock()

@@ -419,3 +419,22 @@ test('a shot leaves when the gun recoils in the firing clip, once a pistol is ra
   // the pistol is raised first, its hand flicking up by .27 s, and fires once the arm rests in the aim
   assert.ok(moments.attack2 > .4 && moments.attack2 < .55, moments.attack2)
 })
+
+test('a rifleman holds his aim before he fires, as long as the blend into the clip and a moment more, and fires as often', async() => {
+  const { readFile } = await import('node:fs/promises')
+  const { FBXLoader } = await import('three/examples/jsm/loaders/FBXLoader.js')
+  const { aimedAnimations, shotMoments } = await import('/core3d/actor/characters/CharacterModel.js')
+  const file = await readFile('assets/models/character/soldier/animations/Firing Rifle.fbx')
+  const [clip] = new FBXLoader().parse(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength), '').animations
+  clip.name = 'Firing Rifle'
+  const animDict = { attack: 'Firing Rifle' }
+  const [held] = aimedAnimations([clip], animDict)
+  assert.equal(held.duration, clip.duration)
+  const shot = shotMoments([held], animDict).attack
+  assert.ok(shot >= .5 - 1e-6, shot)
+  const hand = clip => clip.tracks.find(track => /RightHand\.quaternion$/.test(track.name)).createInterpolant()
+  const pose = (clip, time) => new THREE.Quaternion().fromArray(hand(clip).evaluate(time))
+  // still on the aim until the shot, which jerks the hand as it did
+  assert.ok(pose(held, 0).angleTo(pose(held, shot - .2)) < 1e-6)
+  assert.ok(pose(held, shot).angleTo(pose(clip, shotMoments([clip], animDict).attack)) < 1e-3)
+})

@@ -17,6 +17,10 @@ import WarDebris, { hasTruckWreck, TruckDebris } from '/core3d/actor/buildings/W
 import * as warDebrisModule from '/core3d/actor/buildings/WarDebris.js'
 import Tree, * as treeModule from '/core3d/actor/nature/Tree.js'
 import Train, * as trainModule from '/core3d/actor/derived/Train.js'
+import PartisanCap, * as capModule from '/core3d/actor/derived/ww2/PartisanCap.js'
+import GrenadeProp, * as grenadeModule from '/core3d/actor/GrenadeProp.js'
+import WeaponProp, * as weaponPropModule from '/core3d/actor/WeaponProp.js'
+import * as weapons from '/core3d/actor/weaponModels.js'
 
 /** The props of a camp, each with its group by what it is, so any game can take the same one. */
 const camp = [
@@ -202,4 +206,55 @@ const trains = [
   },
 }))
 
-export const props = [...camp, church, milutin, sandbags, barricade, wireFence, sandbagWall, concreteWall, facadeHouse, ...town, ...debris, ...trees, ...ruins, ...trains]
+/** Koča's partisan cap on its own, as he wears it in his basic look and at Sutjeska (owner, 2026-12-02). */
+const partisanCap = {
+  id: 'partizanska-kapa', name: 'Partizanska kapa', game: 'Katalog', block: capModule, stage: Stage3D,
+  catalogGroup: ['Scenografija', 'Predmeti'], lookLabel: 'Varijacije',
+  looks: [{ id: 'osnovna', name: 'Osnovna', value: 'osnovna' }, { id: 'sutjeska', name: 'Sutjeska', value: 'sutjeska' }],
+  create: async(stage, _way, look = 'osnovna') => {
+    await requestModels(capModule.models)
+    const block = new PartisanCap(look)
+    stage.add(block)
+    return block
+  },
+}
+
+/** The guns the games' characters hold, each on its own, at its real length (owner, 2026-12-02). */
+const guns = [
+  [weapons.rifle, 'puska', 'Puška'],
+  [weapons.berthier, 'berthier', 'Berthier'],
+  [weapons.mp40, 'mp40', 'MP40'],
+  [weapons.sten, 'sten', 'Sten'],
+  [weapons.mg42, 'mg42', 'MG 42'],
+  [weapons.mg42Detailed, 'mg42-detaljan', 'MG 42 detaljan'],
+  [weapons.mg34, 'mg34', 'MG 34'],
+  [weapons.bren, 'bren', 'Bren'],
+  [weapons.flameGun, 'bacac-plamena', 'Bacač plamena'],
+  // a Luger P08 is 22 cm long
+  [weapons.luger, 'luger', 'Luger', .22],
+].map(([model, id, name, length]) => ({
+  id, name, game: 'Katalog', block: weaponPropModule, stage: Stage3D, catalogGroup: ['Oružje'],
+  create: async stage => {
+    await requestModels([model])
+    const block = new WeaponProp(model, length)
+    stage.add(block)
+    return block
+  },
+}))
+
+/** The hand grenades the games throw, each on its own. */
+const grenades = [
+  ['spoon', 'kasikara', 'Kašikara'],
+  ['stick', 'bomba-s-drskom', 'Bomba s drškom'],
+  ['molotov', 'molotovljev-koktel', 'Molotovljev koktel'],
+].map(([kind, id, name]) => ({
+  id, name, game: 'Katalog', block: grenadeModule, stage: Stage3D, catalogGroup: ['Oružje'],
+  create: async stage => {
+    await requestModels(grenadeModule.models)
+    const block = new GrenadeProp(kind)
+    stage.add(block)
+    return block
+  },
+}))
+
+export const props = [...camp, church, milutin, partisanCap, ...guns, ...grenades, sandbags, barricade, wireFence, sandbagWall, concreteWall, facadeHouse, ...town, ...debris, ...trees, ...ruins, ...trains]
