@@ -29,6 +29,7 @@ Tehnike kojima se Mixamo likovi (partizanke) svode na izgled iz 1942, i pokreti 
 - Lice drugog materijala koje prikazuje istu sliku (grudi na slici lica, majica između revera) boji se kroz `with`, a materijal u `looks` dobija isti JPG; inače ostaje originalna boja. `below` odvaja deo odeće ispod ruba čakšira (čarape). Džepove, dugmad i lice crta Codex preko teksture koju pravi skripta, u zasebne WebP fajlove (`-art.webp`), koje skripta ne prepisuje.
 - Na teksturi se ne crta ništa nesimetrično (kaiš torbice preko jednog ramena): leva i desna strana tela dele iste piksele, pa se crtež javlja na obe strane, kao slovo V. Takav rekvizit mora da bude 3D model.
 - Deo odeće koji ostane u staroj boji traži se u Blenderu, sa novom teksturom na modelu (snimak spreda, otpozadi i sa strane): lice preko šava teksture (`polygons` crta obe strane), deo koji pomeraju kosti šaka (ruke u osnovnom stavu vise uz telo) ili poseban materijal (cipele, `on`).
+- Tkanina koja blista ili deluje presvetlo prvo se proverava na materijalu modela: FBX-ovi ostalih vojnika nemaju odsjaj (`SpecularColor` 0), a nisko-poligonalni nemački strelac ga je imao (0,35), pa mu je ta vrednost u fajlu postavljena na 0.
 - Kad se varijacija ukloni, brišu se i njen JPG i stavka u `looks`, a `preview.png` i README se obnavljaju.
 
 ## U igri
