@@ -10,7 +10,6 @@ the model's folder. Blender (BLENDER, or the newest under Program Files) does it
 for each face, its UV polygon and the bone that moves it most; a garment is the faces of its part of the body, without
 the pixels of skin, or, for one told apart by its colour, the whole pieces of the cut that are mostly of that colour.
 """
-import glob
 import json
 import math
 import os
@@ -44,7 +43,8 @@ TRIM = {
     # high she raises her heels as she stands, and how high the boots stand up her legs (`sava_boots`)
     # her breeches down to a third of her shin, so that her stockings do not reach her knees (owner, 2026-12-02), their
     # hem just above a ring of her shin's points, so that the cloth between it and the ring above is all of her breeches
-    'woman-suit': {'pieces': [95], 'widen': (.04, .3), 'hem': .32, 'taper': (.1, .4),
+    # her chest and shoulders a little broader (owner, 2026-12-02)
+    'woman-suit': {'pieces': [95], 'widen': (.04, .3), 'hem': .32, 'taper': (.1, .4), 'broaden': .08,
                    'boots': {'material': 2, 'drop': .03, 'top': .145},
                    # her round stockings laid out on this empty part of her suit's texture, left, bottom, right and top
                    'stockings': (.505, .225, .785, .375),
@@ -98,6 +98,8 @@ def blender_trim(model, out, name):
                    hem=spec.get('hem'), taper=spec.get('taper', (0, 0)))
     if spec.get('thicken'):
         thicken_arms(bm, mesh, next(o for o in bpy.context.scene.objects if o.type == 'ARMATURE'), spec['thicken'])
+    if spec.get('broaden'):
+        broaden_chest(bm, mesh, next(o for o in bpy.context.scene.objects if o.type == 'ARMATURE'), spec['broaden'])
     doomed = {i for n in spec['pieces'] for i in pieces[n]}
     bmesh.ops.delete(bm, geom=[bm.faces[i] for i in sorted(doomed)], context='FACES_ONLY')
     # after the pieces, which are found by the order of the faces
@@ -536,6 +538,31 @@ def thicken_arms(bm, mesh, armature, more, wrist=.25):
             v.co = on + (v.co - on) * (1 + more * min(moved, 1) * fade)
 
 
+def broaden_chest(bm, mesh, armature, more):
+    """
+    Inside Blender: the chest and shoulders of `bm` drawn away from the line of the spine, across and front to back but
+    not up, by `more` of their distance from it, as much as the upper spine and shoulder bones move each point; the
+    lowest spine bone half as much, so that the waist joins the hips without a step; her neck and head as they are.
+    """
+    from mathutils.geometry import intersect_point_line
+    weights = bm.verts.layers.deform.active
+    group = lambda part: next(g.index for g in mesh.vertex_groups if g.name.endswith(part))
+    shares = {group(part): share for part, share in (('Spine', .5), ('Spine1', 1), ('Spine2', 1), ('LeftShoulder', 1),
+                                                    ('RightShoulder', 1))}
+    bone = lambda name: armature.matrix_world @ next(b for b in armature.data.bones if b.name.endswith(name)).head_local
+    low, high = bone('Spine'), bone('Neck')
+    to_world, to_mesh = mesh.matrix_world, mesh.matrix_world.inverted()
+    for v in bm.verts:
+        moved = min(sum(v[weights].get(g, 0) * share for g, share in shares.items()), 1)
+        if not moved:
+            continue
+        # across and front to back in the world, where z is up
+        at = to_world @ v.co
+        on, _ = intersect_point_line(at, low, high)
+        at.x, at.y = on.x + (at.x - on.x) * (1 + more * moved), on.y + (at.y - on.y) * (1 + more * moved)
+        v.co = to_mesh @ at
+
+
 def blender_dump(model, out):
     """Inside Blender: the colour textures of `model` and its faces.json into `out`."""
     import bpy
@@ -591,6 +618,7 @@ if '--' in sys.argv:
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
+from blender_tool import blender
 # the colours of the clothes of 1942: linen, khaki, olive and dark wool
 # the colours of the clothes of 1942: linen, grey, khaki and dark wool
 LINEN, OLIVE = 0xcfc6ae, 0x66664a
@@ -619,7 +647,7 @@ TROUSERS = ('leg', 'hips')
 # many metres wide (`belt`); a garment only above the top of another, what is lower of it a third (`above`); a
 # garment muddy, the more the lower (`mud`); garments on another material than the first (`on`), which also paints
 # the faces of other materials that show the same picture (`with`); what is lower of a garment than where TRIM's `hem`
-# ends it another (`below`); pockets with buttoned flaps (`pockets`); braces so many metres apart and wide, in a look with `straps` (`straps`); garments woven as Koča's wool, each as strongly (`grain`), on a texture made `grow` pixels
+# ends it another (`below`); braces so many metres apart and wide, in a look with `straps` (`straps`); garments woven as Koča's wool, each as strongly (`grain`), on a texture made `grow` pixels
 # wide for it; a garment picked by its colour on her hands only so many metres beyond her forearms (`cuff`); and its
 # looks
 MODELS = {
@@ -638,8 +666,7 @@ MODELS = {
         'flat': {'armour': (.82, 1.1), 'shirt': (.8, 1.15), 'gloves': (.85, 1.1), 'trousers': (.65, 1.3), 'shoes': (.5, 1.2)},
         'grain': {'trousers': 2},
         'looks': {
-            # both with brown leather braces (owner, 2026-12-02)
-            'maslinasta': {'shirt': OLIVE, 'armour': OLIVE, 'trousers': NAVY, 'gloves': SKIN, 'shoes': SHOE, 'straps': LEATHER},
+            # with brown leather braces (owner, 2026-12-02)
             'braon-pantalone': {'shirt': OLIVE, 'armour': OLIVE, 'trousers': BROWN, 'gloves': SKIN, 'shoes': SHOE,
                                 'straps': LEATHER},
         },
@@ -675,8 +702,6 @@ MODELS = {
         'garments': {'shirt': SHIRT + ('hips', 'hand'), 'trousers': TROUSERS + ('foot',)},
         'pick': {'shirt': lambda h, s, v: (s < .2) & (v > .55),
                  'trousers': lambda h, s, v: (h > .45) & (h < .75) & (s > .1)},
-        # the grenades of BeltGrenade.js hang from it (owner, 2026-12-02)
-        'belt': .04,
         # her cuffs, not her fingers, whose pale skin passed for white cloth (owner, 2026-12-02)
         'cuff': .044,
         # her army shirt of rough wool cloth (owner, 2026-12-02)
@@ -707,13 +732,6 @@ MODELS = {
         'mended': ('suit', 'shoes', 'shirt'), 'smooth': {'shoes': 5, 'shirt': 9, 'top': 9},
         # her stockings plain wool, laid out on a part of the texture that shows nothing of hers
         'flat': {'shoes': (.5, 1.2), 'shirt': (.85, 1.1), 'stockings': (.95, 1.05)},
-        # breast pockets and patch pockets low on her jacket, each with a buttoned flap, as on the same picture (owner,
-        # 2026-12-02): their places, as shares of the texture, the button they copy, and her slit side pockets above
-        # them smoothed away
-        'pockets': {'material': 4, 'flap': .03, 'button': (.325, .237, .011),
-                    'boxes': [(.08, .14, .165, .205), (.375, .14, .46, .205), (.043, .47, .145, .6),
-                              (.363, .47, .465, .6)],
-                    'mend': [(.05, .355, .13, .42), (.375, .355, .455, .42)]},
         # her trousers by their place on the texture, as the skirt of her jacket hangs on her legs too, and where her
         # round stockings are laid out, which are of her trousers below their hem
         'pick': {'trousers': lambda h, s, v: placed(v, (.5, .76, .92, 1))
@@ -895,39 +913,6 @@ def within_cuff(faces, cuff):
     return lambda face: face['r'] != 'hand' or abs(sum(face['x']) / len(face['x'])) <= reach + cuff
 
 
-def sew_pockets(out, pockets):
-    """
-    `pockets` sewn on `out`, a texture as an array, after its `mend` boxes are smoothed: each of its `boxes` a pocket of
-    the cloth under it, its folds kept but its seams and slits smoothed away, outlined by its seam, with a flap `flap` of the texture deep, its lower edge
-    shadowed, buttoned by a copy of the `button` on it, its middle and radius as shares of the texture.
-    """
-    rows, columns = out.shape[:2]
-    bu, bv, br = pockets['button']
-    r = max(2, round(br * columns))
-    cx, cy = round(bu * columns), round(bv * rows)
-    button = out[cy - r:cy + r + 1, cx - r:cx + r + 1].copy()
-    y, x = np.mgrid[-r:r + 1, -r:r + 1]
-    disc = (x * x + y * y) <= r * r
-    smooth = np.asarray(Image.fromarray((out * 255).astype(np.uint8)).filter(ImageFilter.MedianFilter(9)), float) / 255
-    for left, top, right, bottom in pockets.get('mend', ()):
-        x0, x1, y0, y1 = round(left * columns), round(right * columns), round(top * rows), round(bottom * rows)
-        out[y0:y1, x0:x1] = smooth[y0:y1, x0:x1]
-    for left, top, right, bottom in pockets['boxes']:
-        x0, x1, y0, y1 = round(left * columns), round(right * columns), round(top * rows), round(bottom * rows)
-        flap = y0 + round(pockets['flap'] * rows)
-        out[y0:y1, x0:x1] = smooth[y0:y1, x0:x1]
-        # its seam, a little darker, softer outwards
-        for shade, k in ((.55, 0), (.7, 1), (.88, 2)):
-            for edge in (out[y0:y1, x0 + k], out[y0:y1, x1 - 1 - k], out[y1 - 1 - k, x0:x1], out[y0 + k, x0:x1]):
-                edge *= shade
-        # its flap, a little lighter, and its shadow under it, fading
-        out[y0 + 3:flap, x0 + 3:x1 - 3] *= 1.12
-        for k, shade in enumerate((.45, .6, .75, .9)):
-            out[flap + k, x0 + 3:x1 - 3] *= shade
-        bx, by = (x0 + x1) // 2, (y0 + flap) // 2 + 1
-        out[by - r:by + r + 1, bx - r:bx + r + 1][disc] = button[disc]
-
-
 def recolor(name, spec, source):
     figure = json.load(open(f'{source}/faces.json'))
     for material in spec['materials']:
@@ -1019,8 +1004,6 @@ def recolor(name, spec, source):
                 blotch = np.clip((blotch - blotch.mean()) / max(blotch.std(), 1e-6) * .5 + .5, 0, 1)
                 share = np.clip(amount * (1.3 - 1.6 * rise) * (.3 + 1.4 * blotch), 0, 1)[area][:, None]
                 out[area] = out[area] * (1 - share) + rgb(MUD) * (.7 + .6 * lum[area, None]) * share
-            if spec.get('pockets', {}).get('material') == material:
-                sew_pockets(out, spec['pockets'])
             if spec.get('belt'):
                 # from her waist down, in the figure's own units for a woman of 1.68 m as in PartisanWomen.js
                 width = spec['belt'] * figure['height'] / 1.68
@@ -1043,12 +1026,6 @@ def recolor(name, spec, source):
                 out[strap] = np.clip(rgb(colors['straps']) * tone[strap][:, None], 0, 1)
             Image.fromarray((out * 255).round().astype(np.uint8)).save(f'{SOLDIERS}/{name}/{look}-{material}.jpg', quality=90)
         print(name, material, sorted(garments))
-
-
-def blender():
-    if os.environ.get('BLENDER'):
-        return os.environ['BLENDER']
-    return sorted(glob.glob('C:/Program Files/Blender Foundation/Blender */blender.exe'))[-1]
 
 
 def in_blender(*args):

@@ -8,8 +8,9 @@ const animDict = {
   run: 'Rifle Run Aim',
   attack: 'Firing Rifle',
   crouchAttack: 'Fire Rifle Crouch',
-  // a hit and a fall of their own, so the German rifleman does not react as every other soldier
-  hit: 'Reaction',
+  // a hit and a fall of their own, so the German rifleman does not react as every other soldier: a short flinch, his
+  // rifle kept aimed, as he fights on (owner, 2026-12-02)
+  hit: 'Rifle Hit Flinch',
   // as he waits behind cover in Drvar
   crouch: 'Crouching Idle',
   dead: 'Rifle Death',

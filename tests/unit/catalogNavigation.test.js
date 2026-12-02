@@ -170,7 +170,7 @@ test('infantry looks open the equipment of the right individual, and an unknown 
   assert.equal(nikoletina.story.name, 'Nikoletina')
   assert.deepEqual(groupOf(nikoletina.kind, nikoletina.story), ['Vojnici', 'Partizani'])
   assert.equal(nikoletina.look.name, 'Pixel art', 'Pixel art is his default look (owner, 2026-11-26)')
-  assert.deepEqual(nikoletina.story.looks.map(({ id }) => id), ['pixel-art', 'jugoslovenska', 'mitraljezac'])
+  assert.deepEqual(nikoletina.story.looks.map(({ id }) => id), ['pixel-art', 'siva-pixel-art', 'jugoslovenska', 'mitraljezac'])
   const jugoslovenska = open('sovjetski-partizan-3d/jugoslovenska')
   assert.equal(jugoslovenska.story, nikoletina.story)
   assert.equal(jugoslovenska.look.name, 'Jugosloven')

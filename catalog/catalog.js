@@ -142,6 +142,8 @@ export function createCatalog(root, kinds) {
           if (search.value.trim()) return
           if (group.open) opened.add(key)
           else opened.delete(key)
+          // a dimension opened by hand shows its first story, as the page opens on the first of 2D (owner, 2026-12-02)
+          if (group.open && !index && !group.querySelector('a[aria-current="true"]')) group.querySelector('a')?.click()
         })
         parent.append(group)
         groups.set(key, group)

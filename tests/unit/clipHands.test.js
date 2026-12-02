@@ -1,7 +1,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readdir } from 'node:fs/promises'
-import { clipHands, misfits } from '/core3d/actor/characters/clipHands.js'
+import { carriesOf, clipHands, misfits } from '/core3d/actor/characters/clipHands.js'
+import { sourceOf } from '/core3d/actor/characters/madeClips.js'
 import armedWith, { bareHandClips } from '/core3d/actor/characters/armedWith.js'
 import * as weapons from '/core3d/actor/weaponModels.js'
 
@@ -26,14 +27,21 @@ test('every 3D character stands, moves and fires by clips that fit what it holds
   assert.deepEqual(wrong, [])
 })
 
-test('a machine gun brings its stance, walk, run and two bursts, standing and crouched, keeps his crouch, and brings its firearm and sound', async() => {
+test('every machine gunner crouches as he fires crouched, so he does not drop as he fires', async() => {
+  const wrong = (await characters()).filter(([, description]) => carriesOf(description).includes('machineGun'))
+    .filter(([, { animDict }]) => sourceOf(animDict.crouch) !== animDict.crouchAttack)
+    .map(([name, { animDict }]) => [name, animDict.crouch])
+  assert.deepEqual(wrong, [])
+})
+
+test('a machine gun brings its stance, walk, run and two bursts, standing and crouched, his crouch aiming it, and brings its firearm and sound', async() => {
   const { description: rifleman } = await import('/core3d/actor/derived/ww2/Partisan.js')
   const gunner = armedWith(rifleman, weapons.mg34)
   assert.deepEqual([gunner.animDict.idle, gunner.animDict.walk, gunner.animDict.attack, gunner.animDict.crouchAttack],
     ['Machine Gun Idle', 'Machine Gun Walk', 'Machine Gun Burst', 'Crouch Rapid Fire'])
   assert.equal(gunner.model.animDict.crouchAttack, 'Crouch Rapid Fire')
-  assert.equal(gunner.animDict.crouch, rifleman.animDict.crouch)
-  assert.equal(gunner.model.animDict.crouch, rifleman.model.animDict.crouch)
+  assert.equal(gunner.animDict.crouch, 'Crouch Aim')
+  assert.equal(gunner.model.animDict.crouch, 'Crouch Aim')
   assert.equal(gunner.twoHandedWeapon, weapons.mg34)
   assert.equal(gunner.firearm, 'mg34')
   assert.equal(gunner.attackSound, 'rifle-burst.mp3')

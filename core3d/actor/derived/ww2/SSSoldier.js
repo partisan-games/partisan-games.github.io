@@ -7,7 +7,8 @@ const animDict = {
   run: 'Crouched Run',
   attack: 'Firing Rifle',
   crouchAttack: 'Fire Rifle Crouch',
-  hit: 'Hit Reaction',
+  // a short flinch, his rifle kept aimed, as he fights on (owner, 2026-12-02)
+  hit: 'Rifle Hit Flinch',
   dead: 'Death Crouching Headshot Front',
 }
 

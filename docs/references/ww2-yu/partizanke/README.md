@@ -13,6 +13,7 @@ Fotografije jugoslovenskih partizanki 1942–1944 sa [Commons-a](https://commons
 | [Borkinje 4. proleterske, Jajce, oktobar 1942](borkinje-4-proleterske-jajce-1942.jpg) | Velika grupa sedi na kamenju: civilne bluze, džemperi, suknje i pantalone, ponegde kapa | Daleko, sitni detalji |
 | [Borkinje 2. bataljona 4. proleterske, oktobar 1942](borkinje-2-bataljona-4-proleterske-1942.jpg) | Grupa pod drvećem: košulje, široke pantalone i suknje, marame i kape | Svetao, mutan snimak |
 | [Partizanke u Drvaru, 14. 5. 1944](partizanke-drvar.jpg) | Tri cele figure izbliza: titovka i kapa, vojnička bluza, jahaće pantalone, dokolenice i čizme, opasač sa torbicama, puška | Britanski snimak; 1944, opremljenije nego 1942 |
+| [Partizanka u Drvaru, 14. 5. 1944](partizanka-drvar-1944.jpg) | Isečak prethodne: jedna partizanka cela, u tamnoj uniformi sa titovkom i opremom; uzor za partizanku u uniformi (vlasnik, 2. 12. 2026) | Isto |
 | [Partizanke na Dinari, jul 1943](partizanke-dinara-1943.jpg) | Grupa sa puškama: košulje i bluze, titovke, suknje i pantalone | Srednja udaljenost |
 | [Partizanke iz Beograda u Bihaću, novembar 1942](partizanke-bihac-1942.jpg) | Grupa pred zgradom: civilna odeća, košulje i džemperi | Bez oružja i opreme |
 | [Borkinje 2. proleterske, Pljevlja 1943](borkinje-2-proleterske-pljevlja-1943.jpg) | Dve cele figure: vojničke bluze sa opasačem, jahaće pantalone, čizme i bele čarape | Gologlave |

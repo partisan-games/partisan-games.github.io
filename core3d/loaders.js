@@ -3,7 +3,7 @@ import * as THREE from 'three'
 import { getHeight, centerMesh, adjustHeight } from '/core3d/helpers.js'
 import { assets } from '/config.js'
 import mergeParts from '/core3d/geometry/mergeParts.js'
-import { sourceOf, withMadeClips } from '/core3d/actor/characters/burstClip.js'
+import { sourceOf, withMadeClips } from '/core3d/actor/characters/madeClips.js'
 
 const textureLoader = new THREE.TextureLoader()
 

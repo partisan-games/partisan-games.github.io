@@ -27,13 +27,21 @@ export const germanM43 = {
   note: 'Kapa M43 sa štitnikom, jednobojna bluza i niske cipele.',
 }
 
+/** The imported rifleman in feldgrau: his tall cap with a short peak is the mountain cap (owner, 2026-12-02). */
+export const germanMountain = {
+  ...germanField, name: 'Brdska uniforma sa brdskom kapom', branch: 'Brdske jedinice',
+  candidates: '1. i 188. brdska divizija',
+  note: 'Feldgrau bluza i pantalone, brdska kapa sa kratkim štitnikom; runolist se na ovoj veličini ne vidi.',
+  reference: { title: 'Brdske uniforme', href: '../docs/UNIFORME.md#brdske-uniforme' },
+}
+
 export const germanLateInfantry = {
   ...germanField, name: 'Jednobojna poljska uniforma sa niskim cipelama', period: 'Oko 1943–1945, prema obući i kroju.',
   candidates: '117. i 118. lovačka; 1. brdska; 41. pešadijska sa 963. tvrđavskom brigadom; 373. i 392. hrvatska; 237. pešadijska divizija',
   note: 'Bluza i pantalone iste boje, kragna bez tamnog platna, niske cipele i šlem.',
 }
 
-/** The imported rifleman's original cloth; its olive pixel repaint wears germanField. */
+/** The imported rifleman's original cloth; its feldgrau pixel repaint wears germanMountain. */
 export const germanBlueGrey = {
   name: 'Plavosiva poljska uniforma', army: 'Luftwaffe', candidates: 'Osoblje aerodroma Rajlovac',
   note: 'Plavosiva bluza sa četiri džepa; boja odgovara Luftwaffe-u, a orao i oznake roda se ne vide.',
@@ -50,6 +58,14 @@ export const germanJumpHarness = {
 export const germanArmbandField = {
   name: 'Poljska uniforma sa partijskom trakom', army: 'Nemačka vojska',
   note: 'Sivozelena bluza, crvena partijska traka na rukavu, kaplarska pruga i šlem sa orlom Wehrmachta i trobojkom. SS oznake se ne vide, a traka ne pripada borbenoj uniformi.',
+  reference: germanField.reference,
+}
+
+/** The SS machine gunner's tunic and trousers recoloured feldgrau (owner, 2026-12-02), his black SS collar patches kept. */
+export const waffenSSField = {
+  name: 'Jednobojna poljska uniforma Waffen-SS (feldgrau)', army: 'Waffen-SS',
+  candidates: '7. SS dobrovoljačka brdska divizija „Prinz Eugen”',
+  note: 'Sivozelena bluza, pantalone i šlem, sa crnim SS oznakama na kragni i bez partijske trake.',
   reference: germanField.reference,
 }
 

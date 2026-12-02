@@ -632,7 +632,8 @@ test('Sava opens in pixel art and can switch to his original materials on the sa
   const originalBrown = savo.looks.find(look => look.id === 'smedji')
   assert.equal(pixelArt.id, 'pixel-art')
   const objects = []
-  const stage = { add: (...items) => objects.push(...items), session: { scope: { add() {} } } }
+  // its views, as a stage's children, on which his pack is worn
+  const stage = { add: (...items) => objects.push(...items), children: objects, session: { scope: { add() {} } } }
   await savo.create(stage, 1, original.value)
   const [, view] = objects
   const parts = view.mesh.getObjectsByProperty('isSkinnedMesh', true)
@@ -680,7 +681,7 @@ test('Sava opens in pixel art and can switch to his original materials on the sa
     }
   }
   assert.deepEqual([...maps].map(path => path.split('/').pop()).sort(),
-    ['face.webp', 'hair-and-leather.webp', 'trousers.webp', 'uniform.webp'])
+    ['face.webp', 'hair-and-leather.webp', 'trousers-folds.webp', 'uniform-folds-back.webp'])
   for (const path of maps) {
     const bytes = await readFile('.' + path)
     assert.equal(bytes.toString('ascii', 8, 16), 'WEBPVP8L')
@@ -700,7 +701,7 @@ test('Sava opens in pixel art and can switch to his original materials on the sa
   assert.equal(material('avocado').color.getHex(), originalBrown.value.outfit.avocado)
   assert.deepEqual(['skin', 'brown', 'navy.blue'].map(name => material(name).map), shared)
   const brownUniform = material('army.green').map
-  assert.match(brownUniform.name, /\/savo-pixel-art\/uniform-brown\.webp$/)
+  assert.match(brownUniform.name, /\/savo-pixel-art\/uniform-brown-back\.webp$/)
   assert.equal((await readFile('.' + brownUniform.name)).toString('ascii', 8, 16), 'WEBPVP8L')
   assert.equal(material('army.green').color.getHex(), 0xffffff)
   stage.setLook(pixelArt.value)
@@ -782,6 +783,24 @@ test('the heavy German infantry trial uses six pixel maps and the original MG an
   assert.ok(skin(burner).material.some(({ map }) => map?.name.includes('/german-heavy-pixel-art/')), 'any clothes, any weapon')
   const { flameGun } = await import('/core3d/actor/weaponModels.js')
   assert.equal(burner.anim.grip, burner.anim.grips.get(flameGun))
+
+  // in feldgrau he wears no party armband, and with bare hands, in clips made on a shorter figure, he stands on the ground
+  views.length = 0
+  await story.create(stage, 1, story.looks.find(look => look.id === 'feldgrau').value, 'unarmed')
+  const [bare] = views
+  const armband = skin(bare).material.findIndex(({ name }) => name === 'mat_19-278A3880.jpg')
+  assert.ok(armband >= 0 && skin(bare).geometry.groups.every(({ materialIndex }) => materialIndex !== armband))
+  let lowest = Infinity
+  for (let frame = 0; frame < 20; frame++) {
+    bare.update(.05)
+    bare.mesh.updateMatrixWorld(true)
+    const box = new THREE.Box3()
+    bare.mesh.traverse(part => {
+      if (part.isSkinnedMesh) box.expandByObject(part, true)
+    })
+    lowest = Math.min(lowest, box.min.y)
+  }
+  assert.ok(Math.abs(lowest) < .02, `his soles at ${lowest}`)
 })
 
 test('the German rifleman switches texture on his existing animated catalogue model', async t => {
@@ -793,8 +812,8 @@ test('the German rifleman switches texture on his existing animated catalogue mo
   })
   const { ww2 } = await import('/catalog/stories/characters3d.js')
   const story = ww2.find(({ id }) => id === 'nemacki-vojnik-3d')
-  const [original, pixelArt] = story.looks
-  assert.deepEqual(story.looks.map(({ id }) => id), ['original', 'pixel-art'])
+  const [feldgrau, original] = story.looks
+  assert.deepEqual(story.looks.map(({ id }) => id), ['feldgrau', 'plava'])
   // and the model of his grenade
   t.mock.method(THREE.ImageBitmapLoader.prototype, 'load', (_url, onLoad) => {
     queueMicrotask(() => onLoad({ width: 4, height: 4 }))
@@ -814,7 +833,7 @@ test('the German rifleman switches texture on his existing animated catalogue mo
   const { geometry, skeleton, material } = skin
   const { actions } = view
   const rifle = view.anim.twoHandedWeapon
-  stage.setLook(pixelArt.value)
+  stage.setLook(feldgrau.value)
   const dressed = skin.material
   assert.ok(dressed.map.name.endsWith('/german-soldier-pixel-art/uniform.webp'))
   assert.equal(dressed.map.magFilter, THREE.NearestFilter)
@@ -827,7 +846,7 @@ test('the German rifleman switches texture on his existing animated catalogue mo
   assert.equal(view.anim.twoHandedWeapon, rifle)
   stage.setLook(original.value)
   assert.equal(skin.material, material)
-  stage.setLook(pixelArt.value)
+  stage.setLook(feldgrau.value)
   assert.equal(skin.material, dressed)
   for (const cleanup of cleanups) cleanup()
 })
@@ -841,7 +860,7 @@ test('Nikoletina keeps the same cap when switching weapons and trouser colors', 
   })
   const { ww2 } = await import('/catalog/stories/characters3d.js')
   const story = ww2.find(({ id }) => id === 'sovjetski-partizan-3d')
-  const [pixelArt, yugoslav, machineGunner] = story.looks
+  const [pixelArt, , yugoslav, machineGunner] = story.looks
   assert.equal(pixelArt.id, 'pixel-art', 'the default look')
   assert.equal(yugoslav.id, 'jugoslovenska')
   const objects = []
@@ -899,7 +918,7 @@ test('Nikoletina keeps the same cap when switching weapons and trouser colors', 
   const { map } = skin.material
   assert.equal(map.magFilter, THREE.NearestFilter)
   assert.equal(map.minFilter, THREE.NearestMipmapLinearFilter)
-  assert.match(map.name, /\/nikoletina-pixel-art\.webp$/)
+  assert.match(map.name, /\/nikoletina-pixel-art-clean\.webp$/)
   assert.equal((await readFile('.' + map.name)).toString('ascii', 8, 12), 'WEBP')
 
   stage.setLook(yugoslav.value)

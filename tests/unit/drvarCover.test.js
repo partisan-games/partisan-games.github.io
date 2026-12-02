@@ -125,7 +125,8 @@ test('all seven comrades keep their boots grounded and their crouching poses ins
     view.mesh.traverse(part => {
       if (part.isSkinnedMesh) skin.expandByObject(part, true)
     })
-    assert.ok(Math.abs(skin.min.y) < .05 && skin.max.y < 1.1, `${figure.model.file}: ${skin.min.y} to ${skin.max.y}`)
+    // crouched under the 1.1 m wall, but the machine gunner, who aims over it as he fires (owner, 2026-12-02)
+    assert.ok(Math.abs(skin.min.y) < .05 && skin.max.y < 1.15, `${figure.model.file}: ${skin.min.y} to ${skin.max.y}`)
     const checkWall = () => {
       view.mesh.updateMatrixWorld(true)
       const point = new Vector3()

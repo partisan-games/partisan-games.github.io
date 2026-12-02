@@ -5,7 +5,7 @@ const attacks = ['attack', 'attack2', 'special']
 
 /**
  * Leads a character from a player's input: it walks as `WalkKeys` walks it, and the attack keys swing; one that
- * crouches stands up to swing.
+ * crouches stands up to swing, but to fire crouched.
  */
 export default class CharacterKeys extends WalkKeys {
   update(dt) {
@@ -13,7 +13,8 @@ export default class CharacterKeys extends WalkKeys {
     const { body, input } = this
     if (body.dead) return
     const kind = attacks.find(name => input[name] && body.acts.includes(name))
-    if ((kind || body.swing) && 'crouched' in body) body.crouched = false
+    // fired crouched, it stays down
+    if ((kind || body.swing && body.swing.kind !== 'crouchAttack') && 'crouched' in body) body.crouched = false
     if (kind) body.attack(kind)
   }
 }

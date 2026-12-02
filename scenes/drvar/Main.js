@@ -102,7 +102,8 @@ const reliefLeaders = [
 ]
 
 export const yardDefenders = [
-  { figure: sovietPartisan, post: { x: 1, z: -.4, yaw: 0 } },
+  // his machine gun, aimed as he crouches, reaches so much further ahead, short of the wall
+  { figure: sovietPartisan, post: { x: 1, z: -.4, yaw: 0, inset: comradeInset + .4 } },
   { ...reliefLeaders[0], post: { x: 0, z: -1, yaw: Math.PI / 2 } },
   { ...reliefLeaders[1], post: { x: 0, z: 1, yaw: -Math.PI / 2 } },
   { ...reliefLeaders[2], post: { x: -1, z: .4, yaw: Math.PI } },
@@ -253,7 +254,7 @@ export default class DrvarScene extends Scene3D {
     const gun = drvarGun(figure.firearm)
     const { reach, damage } = gun
     // his gun's rounds, rate and reloads are his defender's, so his body has none
-    const { body, model } = makeCharacter(this.dressedAs(figure, look), { ...postAt(post, comradeInset), yaw: post.yaw,
+    const { body, model } = makeCharacter(this.dressedAs(figure, look), { ...postAt(post, post.inset ?? comradeInset), yaw: post.yaw,
       walks: false, targets: this.targets, strikeHeight, reach, damage, pitchRange: { min: -Math.PI / 6, max: Math.PI / 2.5 },
       groundAt, obstacleAt: this.obstacleAt, crouch: yardCrouch, crouched: true, gun: null })
     if (gun.automatic) body.actions.attack = .21

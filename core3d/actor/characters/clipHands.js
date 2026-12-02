@@ -7,7 +7,8 @@
 export const clipHands = Object.fromEntries(Object.entries({
   longGun: ['Rifle Idle', 'Rifle Aiming Idle', 'Woman Idle', 'Woman Idle Burst', 'Crouching Idle', 'Rifle Walk', 'Walking', 'Rifle Run',
     'Rifle Run Aim', 'Crouched Run', 'Firing Rifle', 'Fire Rifle Crouch'],
-  machineGun: ['Machine Gun Idle', 'Machine Gun Walk', 'Machine Gun Burst', 'Crouch Rapid Fire'],
+  machineGun: ['Machine Gun Idle', 'Machine Gun Walk', 'Machine Gun Burst', 'Machine Gun Slow Burst',
+    'Crouch Aim', 'Crouch Rapid Fire'],
   pistol: ['Pistol Walk', 'Pistol Run', 'Shooting'],
   free: ['Idle', 'Standing Idle', 'Dwarf Idle', 'Injured Idle', 'Warrior Idle', 'Crouch Idle', 'Walk', 'Standard Walk',
     'Crouched Walking', 'Running', 'One Hand Sword Combo'],

@@ -75,6 +75,15 @@ test('keys walk, run, turn and side-step a character, jump it and swing the atta
   assert.ok(body.leap > 0)
 })
 
+test('a character asked to fire crouched stays down while it fires and after', () => {
+  const input = {}
+  const body = new Character({ crouch: true, crouched: true, actions: { attack: .5, crouchAttack: .5 } })
+  const keys = new CharacterKeys(body, input)
+  body.act('crouchAttack')
+  play(1, [keys], [body])
+  assert.equal(body.crouched, true)
+})
+
 test('a wandering character chases a target it sees, swings at it in reach and leaves the dead alone', () => {
   const target = new Character({ x: 6, health: 50 })
   const body = new Character({ reach: 1.5, actions: { attack: .5 }, targets: [target], random: () => 0 })

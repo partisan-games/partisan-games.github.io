@@ -7,6 +7,7 @@ Tehnike kojima se Mixamo likovi (partizanke) svode na izgled iz 1942, i pokreti 
 - `pieces` su zasebni komadi mesha, poređani od najvećeg, po rednom broju u **Mixamo preuzimanju**. Isecaju se savremena oprema, trake i pramenovi kose koji ispod kape vise preko lica. Komad se nalazi bojenjem kandidata u Blenderu (snimak spreda i sa strane).
 - Kad preuzimanje nije pri ruci, model iz projekta se seče sam, a broj komada se prevodi u broj iz preuzimanja: preskaču se već isečeni brojevi, jer Blender čuva redosled komada.
 - Blenderov izvoz se nikad ne uvozi sa `ignore_leaf_bones=True`, ni u jednokratnoj skripti koja menja model iz projekta: krajnje kosti (glava, vrhovi prstiju, nožni prsti) tada nestaju, a lik se ne učitava. Posle svakog sečenja uporediti broj kostiju u three.js.
+- `thicken` i `broaden`: ruke se podebljavaju, a grudi i ramena šire razmicanjem tačaka od linije kostiju (ruku, odnosno kičme, samo vodoravno), srazmerno težini tih kostiju; pri šaci, struku i vratu razmicanje nestaje, pa nema stepenika, a puška u rukama i kapa ostaju gde su.
 - `bind`: traka preko zgloba (narukvica) vezuje se za kosti kao koža ispod nje, inače se pri savijanju odvaja od šake i zglob izgleda isečen.
 - `widen`: uske farmerke postaju široke vunene pantalone tako što se tačke nogu razmaknu od linije butne i potkolene kosti, sve više prema dnu (.04 do .3), a pri cokulama razmicanje nestaje; nogavice se zatim proveravaju u hodu i čučnju.
 - `hem` pravi čakšire široke do ruba, a `taper` sužava čarape ispod ruba, i još više do članka. Rub ide malo iznad prstena tačaka potkolenice: boja se deli po visini, a oblik po tačkama, pa bi lica između ruba i prstena ispod bila bela, a čarapa bi se širila ka čakširama umesto da one padaju preko nje.
@@ -25,7 +26,7 @@ Tehnike kojima se Mixamo likovi (partizanke) svode na izgled iz 1942, i pokreti 
 - `grain` daje tkanje Kočine vunene uniforme (grubo sukno); `mended` boji i rupe na odeći preko kože, ali ne i odeću pre nje.
 - `longer` spušta bluzu preko pojasa pantalona, po visini figure; `above` ostavlja odeću samo iznad vrha drugog dela; `mud` dodaje blato, najgušće pri dnu; `belt` crta kaiš oko struka; `straps` crta tregere spreda i pozadi, po bočnom razmaku od sredine kukova (dump čuva x, y i z svakog temena).
 - Boja kože se ne slika preko odeće (bretele, goli struk, izrez), jer oblik tela ostaje vidljiv: tada je potreban drugi model.
-- Lice drugog materijala koje prikazuje istu sliku (grudi na slici lica, majica između revera) boji se kroz `with`, a materijal u `looks` dobija isti JPG; inače ostaje originalna boja. `below` odvaja deo odeće ispod ruba čakšira (čarape), `pockets` crta našivene džepove sa preklopom i kopijom postojećeg dugmeta. Džep i šav se vide u katalogu tek kad je šav taman (.55), a džep ispod preklopa dvorednog sakoa se ne vidi.
+- Lice drugog materijala koje prikazuje istu sliku (grudi na slici lica, majica između revera) boji se kroz `with`, a materijal u `looks` dobija isti JPG; inače ostaje originalna boja. `below` odvaja deo odeće ispod ruba čakšira (čarape). Džepove, dugmad i lice crta Codex preko teksture koju pravi skripta, u zasebne WebP fajlove (`-art.webp`), koje skripta ne prepisuje.
 - Na teksturi se ne crta ništa nesimetrično (kaiš torbice preko jednog ramena): leva i desna strana tela dele iste piksele, pa se crtež javlja na obe strane, kao slovo V. Takav rekvizit mora da bude 3D model.
 - Deo odeće koji ostane u staroj boji traži se u Blenderu, sa novom teksturom na modelu (snimak spreda, otpozadi i sa strane): lice preko šava teksture (`polygons` crta obe strane), deo koji pomeraju kosti šaka (ruke u osnovnom stavu vise uz telo) ili poseban materijal (cipele, `on`).
 - Kad se varijacija ukloni, brišu se i njen JPG i stavka u `looks`, a `preview.png` i README se obnavljaju.
@@ -33,19 +34,23 @@ Tehnike kojima se Mixamo likovi (partizanke) svode na izgled iz 1942, i pokreti 
 ## U igri
 
 - Kosa koja probija kapu uvlači se pod nju sa `tuckHair` u položaju kape (`PartisanWomen.js`).
-- Oprema drugog lika (Kočina futrola, `PistolHolster.js`) se iseca kao najveći komad njegovog materijala sa njenog dela teksture i kači na kost kukova.
+- Oprema drugog lika se iseca iz njegovog modela i kači na kost: Kočina futrola (`PistolHolster.js`) kao najveći komad njegovog materijala sa njenog dela teksture, na kukove; ranac SS mitraljesca (`CapturedPack.js`) po materijalima ranca, na gornji deo leđa, srazmerno širini ramena i priljubljen uz leđa kao kod njega.
+- Zajednički Mixamo klip nosi visinu kukova lika na kom je snimljen, pa lik dužih nogu u njemu tone (SS mitraljezac u `Standing Idle` 8 cm). Dubina se meri privremenim unit testom (najniža tačka kože posle nekoliko `update`), a model dobija podizanje, kao `bareHandsRaise` za gole ruke.
+- Uniforma u drugoj boji ([prepare-german-feldgrau.py](../scripts/prepare-german-feldgrau.py)) prvo traži delove koji imaju svoj materijal ili geometriju: rukavice su deo materijala koji pomeraju kosti šaka, a partijska traka je zaseban prsten na rukavu, pa se uklanja (`null` u mapama izgleda), a ne boji.
 - Kad animacija okreće šaku oko podlaktice (puška: oko 150°), go zglob se sužava u tačku. `forearmTwist: .5` daje podlaktici pola okreta.
 - Vrednosti kape i oružja koje vlasnik kopira iz kataloga sabiraju se sa već upisanim `shift`. Uglovi su u stepenima i u kodu se pišu kao `n * degree`.
 
 ## Pokreti koje Mixamo nema
 
 - Pravi se od postojećeg klipa, kao [stojeći rafal](../core3d/actor/characters/burstClip.js) od `Machine Gun Idle`: poza iz prvog kadra, a pokret kao mali okreti kostiju, sa ključnim kadrovima u ritmu pokreta.
+- Mirna poza se pravi od prvog kadra klipa koji je već u njoj ([stillClip.js](../core3d/actor/characters/stillClip.js)): mitraljezac čuči i nišani kao u prvom kadru `Crouch Rapid Fire`, pre prvog trzaja.
 - Ose kostiju Mixamo kostura nisu ose sveta (okret `Spine` oko svoje X ose pomera vrat ukoso, oko Y ga uvrće). Okreti se ne pogađaju: na stvarnom modelu izmeri pomeraj šake ili vrata za mali okret oko svake ose, pa reši najmanje okrete koji daju željeni pomeraj.
 - Meru i raspored daje Mixamo klip sličnog pokreta, izmeren isto (`Crouch Rapid Fire`: cev oko 11 mm napred-nazad, leđa trećinu toga, glava klimne oko 1°, kukovi skoro miruju).
 - Trzaj prati fiziku: potisak gura cev nazad duž nje, strelac je gura napred malo preko mirne poze, sila slabi od oružja ka telu; leđa se savijaju, a ne klizi celo telo.
 - Okreti se rešavaju na stavu od kog se klip pravi: isti okreti ruku u drugom stavu pomeraju šake na drugu stranu. Rafal rešen na stavu jednog lika (Mirin `Woman Idle`) donosi samo njen primerak oružja (`heldGuns`), pa ga drugi likovi i ona sa drugim oružjem ne dobijaju.
 - Automat šara dok puca: leđa ga okreću u stranu oko svoje Y ose, svakim trzajem na drugu stranu i nejednako; najveći otklon je na prvom metku, oko 2 cm na cevi, a kasniji nisu veći, jer rafal koji se pred kraj razmahuje izgleda preterano.
 - Trzaji prate brzinu paljbe: kod MP40 svaki metak je trzaj (60/525 s). MP40 nema `assumedBurst`, pa jedno povlačenje okidača traje koliko klip, šest metaka.
+- Trzaj ne sme od mirne poze do vrha za jedan kadar (0,033 s pri 30 fps): telo tada skače bez međupoložaja i rafal seče. Kad su trzaji ređi od paljbe (Jelin MG 42: svaki 0,2 s), uspon se produži srazmerno (`rise`, dva kadra), a povratak traje do sledećeg trzaja; prvi hitac i bljesak padaju na vrh (`firstKickOf`).
 - Klip koji se vrti u petlji ne zadržava nišan pre hica (`heldInAim`), jer bi stao u svakom krugu; prvi hitac pada na vrh prvog trzaja, da bljesak prati trzaj. Napad automatskog oružja traje ceo rafal (`assumedBurst` u [statistikama](../core/gameplay/weaponStatistics.js)), a klip kraći od rafala vrti se u petlji.
 
 ## Provera

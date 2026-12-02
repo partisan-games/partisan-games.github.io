@@ -1,6 +1,6 @@
 import { gameTitles } from '/games.js'
 import { weaponStatistics } from '/core/gameplay/weaponStatistics.js'
-import { partisanMixed, chetnikMixed, kocaUniform, savaUniform, germanField } from '/core/actor/uniforms.js'
+import { partisanMixed, chetnikMixed, kocaUniform, savaUniform, germanField, germanMountain, waffenSSField } from '/core/actor/uniforms.js'
 import { MathUtils, NearestFilter, NearestMipmapLinearFilter } from 'three'
 import Stage3D from '../Stage3D.js'
 import dressFighter, { outfitTexture } from '/core3d/actor/characters/dressFighter.js'
@@ -36,6 +36,7 @@ import * as resistanceFighterModule from '/core3d/actor/derived/ww2/ResistanceFi
 import * as partisanWomen from '/core3d/actor/derived/ww2/PartisanWomen.js'
 import { tuneWornCap, wornCapName } from '/core3d/actor/derived/ww2/PartisanCap.js'
 import { beltGrenadeName, tuneBeltGrenade } from '/core3d/actor/derived/ww2/BeltGrenade.js'
+import { models as packModels, tuneWornPack, wearPack, wornPackName } from '/core3d/actor/derived/ww2/CapturedPack.js'
 import * as sSSoldierModule from '/core3d/actor/derived/ww2/SSSoldier.js'
 import * as soldierModule from '/core3d/actor/derived/ww2/Soldier.js'
 import * as sovietPartisanModule from '/core3d/actor/derived/ww2/SovietPartisan.js'
@@ -90,11 +91,11 @@ const savoPixelMaps = {
   'army.green': 'partisan-lowpoly/savo-pixel-art/uniform.webp',
   skin: 'partisan-lowpoly/savo-pixel-art/face.webp',
   brown: 'partisan-lowpoly/savo-pixel-art/hair-and-leather.webp',
-  'navy.blue': 'partisan-lowpoly/savo-pixel-art/trousers.webp',
+  // the same trousers, with their folds, under either blouse
+  'navy.blue': 'partisan-lowpoly/savo-pixel-art/trousers-folds.webp',
 }
 const savoPixelLook = { ...pixelOutfitLook({ ...savoPixelMaps,
   'army.green': 'partisan-lowpoly/savo-pixel-art/uniform-folds-back.webp',
-  'navy.blue': 'partisan-lowpoly/savo-pixel-art/trousers-folds.webp',
 }, { useMapColors: true, shape: shapeSavoBlouse }), uniform: { ...savaUniform, name: 'Maslinasta bluza, sivosmeđe pantalone i partizanska kapa' } }
 const brownSavoPixel = pixelOutfitLook({
   ...savoPixelMaps, 'army.green': 'partisan-lowpoly/savo-pixel-art/uniform-brown-back.webp',
@@ -158,11 +159,15 @@ const nikoletinaGreyLook = {
  */
 // the catalogue shows any soldier with bare hands too, saluting (owner, 2026-12-01)
 const bareHandsClips = { ...bareHandClips, ...salute }
-/** The catalogue's soldier of `description`: one who salutes, and, on a stage that asks for it, has bare hands. */
+/**
+ * The catalogue's soldier of `description`: one who salutes, and, on a stage that asks for it, has bare hands, raised
+ * as much as his figure sinks in their clips.
+ */
 function soldierOf(stage, description) {
   const soldier = saluting(description)
   if (!stage.bareHands) return soldier
   return { ...soldier, animDict: bareHandsClips, model: { ...soldier.model, animDict: bareHandsClips },
+    raise: soldier.model.bareHandsRaise ?? soldier.raise,
     firearm: undefined, twoHandedWeapon: undefined, rightHandWeapon: undefined, attackSound: undefined }
 }
 /** What to load for `models` once `description`, whose model is among them, is the catalogue's soldier on `stage`. */
@@ -414,20 +419,48 @@ const heavyPixelMaps = Object.fromEntries([
 ].flatMap(([source, map, slots]) => slots.map(slot =>
   [`mat_${slot}-${source}.jpg`, `german-machine-gunner/german-heavy-pixel-art/${map}.webp`])))
 /**
- * The SS soldier of `module`, as the machine gunners and the flamethrower share one body, in the pixel art of `maps`
- * or, without them, in his own clothes.
+ * His tunic, trousers and the shell of his helmet feldgrau, as the Waffen-SS wore them in the field, and the party's
+ * armband, a part of its own, taken off (owner, 2026-12-02); the eagle and colours of the helmet, its other faces, as
+ * they are.
+ */
+const heavyFeldgrauMaps = {
+  ...Object.fromEntries([
+    ['3754B440', 'trousers', [3, 10, 18]],
+    ['37547580', 'tunic', [4, 17, 22]],
+    ['278A3DA0', 'helmet', [13]],
+  ].flatMap(([source, map, slots]) => slots.map(slot =>
+    [`mat_${slot}-${source}.jpg`, `german-machine-gunner/feldgrau/${map}.webp`]))),
+  'mat_19-278A3880.jpg': null,
+}
+/** The figure `mesh` without the faces of the materials named `parts`, on copies of its geometries, as `scope` keeps. */
+function takeOff(mesh, parts, scope) {
+  mesh.traverse(part => {
+    if (!part.isMesh || !Array.isArray(part.material)) return
+    const off = new Set(part.material.flatMap((material, index) => parts.has(material.name) ? [index] : []))
+    if (!off.size) return
+    const geometry = part.geometry.clone()
+    geometry.groups = geometry.groups.filter(group => !off.has(group.materialIndex))
+    part.geometry = geometry
+    scope.add(() => geometry.dispose())
+  })
+}
+/**
+ * The SS soldier of `module`, as the machine gunners and the flamethrower share one body, in the pictures of `maps`,
+ * a material named there as null taken off, or, without them, in his own clothes.
  */
 async function createHeavyInfantry(stage, maps, module) {
   await requestModels(soldierModels(stage, module.models, module.description), { parallelAnimations: true })
   const { body, model } = makeCharacter(soldierOf(stage, module.description))
   if (maps) {
+    const worn = Object.fromEntries(Object.entries(maps).filter(([, file]) => file !== null))
+    takeOff(model.mesh, new Set(Object.keys(maps).filter(name => maps[name] === null)), stage.session.scope)
     const textures = new Map()
-    pixelOutfitLook(maps).value.dress(model.mesh, textures)
+    pixelOutfitLook(worn).value.dress(model.mesh, textures)
     const materials = new Set()
     model.mesh.traverse(part => {
       if (!part.isSkinnedMesh) return
       for (const material of [].concat(part.material))
-        if (Object.hasOwn(maps, material.name)) materials.add(material)
+        if (Object.hasOwn(worn, material.name)) materials.add(material)
     })
     stage.session.scope.add(() => {
       textures.forEach(texture => texture.dispose())
@@ -441,11 +474,14 @@ const germanRifleman = {
   ...character('nemacki-vojnik-3d', 'Pešadijski strelac', gameTitles('drvar', 'kraljevo', 'rajlovac', 'crveni-krst'), germanSoldierModule),
   lookLabel: 'Varijacije',
   looks: [
-    { id: 'original', name: 'Osnovna' },
-    { id: 'pixel-art', name: 'Pixel art', value: true, uniform: germanField },
+    // his cloth feldgrau, the army's, not the Luftwaffe's blue grey, drawn as pixel art, the first he is seen in; his
+    // tall cap with a short peak is the mountain cap (owner, 2026-12-02)
+    { id: 'feldgrau', name: 'Feldgrau', value: { map: 'german-soldier/german-soldier-pixel-art/uniform.webp', pixel: true },
+      uniform: germanMountain },
+    { id: 'plava', name: 'Plava' },
   ],
   // he throws a stick grenade, so it is tried here before a game hands him one (owner, 2026-11-29)
-  async create(stage, way, pixelArt) {
+  async create(stage, way, outfit) {
     const { grenadier, models } = germanSoldierModule
     const soldier = soldierOf(stage, grenadier)
     await requestModels([soldier.model, ...models.filter(model => model !== germanSoldierModule.meshModel), grenadeModels.stick],
@@ -454,21 +490,25 @@ const germanRifleman = {
     if (!stage.bareHands) addGrenades(stage, body, model, 'stick')
     const skin = model.mesh.getObjectByProperty('isSkinnedMesh', true)
     const original = skin.material
-    let pixel
-    stage.setLook = enabled => {
-      if (enabled && !pixel) {
-        pixel = original.clone()
-        pixel.map = outfitTexture('german-soldier/german-soldier-pixel-art/uniform.webp', original.map, new Map())
-        pixel.map.magFilter = NearestFilter
-        pixel.map.minFilter = NearestMipmapLinearFilter
+    // each outfit's material, made once it is first worn
+    const worn = new Map()
+    stage.setLook = look => {
+      if (look && !worn.has(look.map)) {
+        const material = original.clone()
+        material.map = outfitTexture(look.map, original.map, new Map())
+        if (look.pixel) {
+          material.map.magFilter = NearestFilter
+          material.map.minFilter = NearestMipmapLinearFilter
+        }
+        worn.set(look.map, material)
         stage.session.scope.add(() => {
-          pixel.map.dispose()
-          pixel.dispose()
+          material.map.dispose()
+          material.dispose()
         })
       }
-      skin.material = enabled ? pixel : original
+      skin.material = look ? worn.get(look.map) : original
     }
-    stage.setLook(pixelArt)
+    stage.setLook(outfit)
     stage.add(body, model)
     return body
   },
@@ -485,6 +525,7 @@ const germanHeavyInfantry = {
       'mat_15-278A34A0.jpg': 'german-machine-gunner/german-heavy-pixel-art/eyes-new-identity.webp',
     } },
     { id: 'original', name: 'Osnovna' },
+    { id: 'feldgrau', name: 'Feldgrau', value: heavyFeldgrauMaps, uniform: waffenSSField },
     { id: 'pixel-art', name: 'Pixel art', value: heavyPixelMaps },
   ],
   weapons: [
@@ -496,14 +537,32 @@ const germanHeavyInfantry = {
   create: (stage, way, maps, module = germanMachineGunnerModule) => createHeavyInfantry(stage, maps, module),
 }
 
+/** The SS gunner's pack on the back of Sava or Milka (owner, 2026-12-02), moved and sized on it, to try where it lies. */
+const packTuning = {
+  id: 'ranac', name: 'Ranac',
+  controls: [
+    { key: 'size', name: 'Veličina', value: 1, min: .7, max: 1.3, step: .01 },
+    { key: 'up', name: 'Visina', value: 0, min: -.1, max: .1, step: .002 },
+    { key: 'forward', name: 'Nazad–napred', value: 0, min: -.05, max: .05, step: .002 },
+  ],
+  apply(stage, values) {
+    const pack = stage.scene.getObjectByName(wornPackName)
+    if (pack) tuneWornPack(pack, values)
+  },
+}
+
 /** Sava holds any partisan gun in any of his clothes, so other clothes keep the gun he holds. */
 function savaStory() {
   const [sava] = infantryStory('partizan-jednostavan-model-3d', 'Sava', 'Liberated City', partisanLowpolyModule)
   return {
     ...sava,
     weapons: [guns.rifle, guns.berthier, guns.mg, guns.mp40],
+    tuning: [...sava.tuning ?? [], packTuning],
     async create(stage, way, clothes, gun = rifle) {
+      await requestModels(packModels)
       const body = await sava.create(stage, way, { ...clothes, weapon: gun })
+      // the SS gunner's pack on his back, as his spoil (owner, 2026-12-02)
+      wearPack(stage.children.find(child => child.anim).mesh)
       const { setLook } = stage
       stage.setLook = next => setLook({ ...next, weapon: gun })
       return body
@@ -567,7 +626,8 @@ function womanStory(id, name, block, offered = [guns.rifle, guns.berthier, guns.
   const weapons = [own, ...offered.filter(gun => gun !== own)]
   return {
     ...character(id, name, library, block), uniform: looks[0].uniform, lookLabel: 'Varijacije', looks,
-    tuning: [capTuning(block.capSeat?.look ?? 'sutjeska'), gunTuning, ...grenadeTunings(block.grenades)],
+    tuning: [capTuning(block.capSeat?.look ?? 'sutjeska'), gunTuning, ...grenadeTunings(block.grenades),
+      ...block.packSeat ? [packTuning] : []],
     weapons,
     async create(stage, way, clothes = looks[0].value, gun = weapons[0].value) {
       // the chosen gun as she holds it, if she has her own hold of it
@@ -591,17 +651,6 @@ function womanStory(id, name, block, offered = [guns.rifle, guns.berthier, guns.
   }
 }
 
-const miraArt = { ...partisanWomen.mira, looks: Object.fromEntries(
-  Object.entries(partisanWomen.mira.looks).map(([id, look]) => [id, { ...look, outfit: {
-    ...look.outfit,
-    'Model001_Material009__Alyssa_Ashcroft_2.png': `woman-suit/${id}-4-art.webp`,
-    'Model001_Material010__Alyssa_Ashcroft_2.png': `woman-suit/${id}-4-art.webp`,
-    'Model001_Material007__Alyssa_Ashcroft.png': 'woman-suit/mira-head.webp',
-    'Model001_Material016__Alyssa_Ashcroft.png': 'woman-suit/mira-head.webp',
-    'Model001_Material003__Alyssa_Ashcroft.png': 'woman-suit/mira-head.webp',
-  } }]),
-) }
-
 const women = [
   womanStory('partizanka-milka-3d', 'Milka', partisanWomen.milka),
   womanStory('partizanka-danica-3d', 'Danica', partisanWomen.danica),
@@ -610,7 +659,7 @@ const women = [
   // without the Berthier (owner, 2026-12-02)
   womanStory('partizanka-zora-3d', 'Zora', partisanWomen.zora, [guns.rifle, guns.mp40]),
   // without the Berthier (owner, 2026-12-02)
-  womanStory('partizanka-mira-3d', 'Mira', miraArt, [guns.rifle, guns.mp40]),
+  womanStory('partizanka-mira-3d', 'Mira', partisanWomen.mira, [guns.rifle, guns.mp40]),
 ]
 
 const [resistanceFighter, ...resistanceIdentities] = infantryStory(

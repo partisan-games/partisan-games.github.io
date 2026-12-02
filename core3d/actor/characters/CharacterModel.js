@@ -7,7 +7,7 @@ import { getSize } from '/core3d/helpers.js'
 import optionalEffect, { failOptionalEffect } from '/core/io/optionalEffect.js'
 import wreckFire from './wreckFire.js'
 import BarrelFlash, { barrelFlashes } from '/core3d/actor/BarrelFlash.js'
-import { firstKick, isBurst } from './burstClip.js'
+import { firstKickOf, isBurst } from './burstClip.js'
 
 /** The clips played once and held at their end; every other clip loops. */
 const once = ['attack', 'crouchAttack', 'attack2', 'special', 'salute', 'throw', 'jump', 'hit', 'dead']
@@ -54,7 +54,7 @@ const measured = new WeakMap()
  * burst made of the stance is aimed from the start and fires at its first kick.
  */
 function firingMoments(clip) {
-  if (isBurst(clip.name)) return { aimed: 0, shot: firstKick }
+  if (isBurst(clip.name)) return { aimed: 0, shot: firstKickOf(clip.name) }
   if (measured.has(clip)) return measured.get(clip)
   const { tracks } = clip
   const hand = tracks.find(track => /RightHand\.quaternion$/.test(track.name))

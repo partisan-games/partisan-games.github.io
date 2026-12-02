@@ -12,11 +12,12 @@
 const longGun = ['longGun']
 /**
  * How anyone carries and fires a machine gun: his stance, walk and run, and his two bursts, standing from the hip, as
- * he stands (`burstClip`), and crouched, each an attack of its own (owner, 2026-12-02); he crouches as he does
- * without it.
+ * he stands (`burstClip`), and crouched, each an attack of its own, and crouched aiming as he fires crouched, held
+ * still (`stillClip`) (owner, 2026-12-02).
  */
 const machineGun = { carries: ['machineGun', 'longGun'], attackSound: 'rifle-burst.mp3', clips: { idle: 'Machine Gun Idle',
-  walk: 'Machine Gun Walk', run: 'Rifle Run', attack: 'Machine Gun Burst', crouchAttack: 'Crouch Rapid Fire' } }
+  walk: 'Machine Gun Walk', run: 'Rifle Run', attack: 'Machine Gun Burst', crouch: 'Crouch Aim',
+  crouchAttack: 'Crouch Rapid Fire' } }
 
 export const rifle = { file: 'weapon/rifle.fbx', scale: 1.25, angle: Math.PI, carries: longGun,
   hold: { length: 1.04, grip: [.68, .33, .22], fore: [.70, .60, .40], tip: [.13, .78, 1] } }

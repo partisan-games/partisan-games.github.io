@@ -1,7 +1,7 @@
 import { Matrix4, Quaternion, Vector3 } from 'three'
 
 /**
- * The points of `skin` that its bone `name` moves most, but those drawn with the material named `without`, where they
+ * The points of `skin` that its bone `name` moves most, but those drawn with the material or materials named `without`, where they
  * are in the upright figure: as its bones hold them now, if `posed`, so that gear on that bone sits on them in any
  * pose, or as modelled.
  */
@@ -11,7 +11,7 @@ export function bonePoints(skin, name, { without, posed = false } = {}) {
   const { position, skinIndex, skinWeight } = geometry.attributes
   const skipped = new Set()
   for (const { start, count, materialIndex } of geometry.groups)
-    if ([].concat(skin.material)[materialIndex]?.name === without)
+    if ([].concat(without).includes([].concat(skin.material)[materialIndex]?.name))
       for (let i = start; i < start + count; i++) skipped.add(geometry.index ? geometry.index.getX(i) : i)
   const points = []
   for (let i = 0; i < position.count; i++)
