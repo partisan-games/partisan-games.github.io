@@ -14,6 +14,9 @@ const blouseSeam = [
 ]
 // This unused hood vertex already follows the upper spine at full weight.
 const backCenter = 12724
+// The seam keeps its own UVs, which ring the hole the hood left in the cloth's UV island; the panel's centre lies inside
+// that ring, where every triangle of the panel keeps the ring's winding (its centroid would turn one sliver over).
+const backCenterUv = [.155, .89]
 
 /** Replace the hood on the catalogue look with a closed back and low collar. */
 export default function shapeSavoBlouse(figure) {
@@ -57,8 +60,7 @@ export default function shapeSavoBlouse(figure) {
   }
   position.setXYZ(backCenter, .126, .8029, 0)
   normal.setXYZ(backCenter, .938, .347, 0)
-  for (const i of [...blouseSeam, backCenter])
-    uv.setXY(i, .5, .5)
+  uv.setXY(backCenter, ...backCenterUv)
   const panel = groups.get(cloth)
   for (const [i, vertex] of blouseSeam.entries())
     panel.push(vertex, blouseSeam[(i + 1) % blouseSeam.length], backCenter)

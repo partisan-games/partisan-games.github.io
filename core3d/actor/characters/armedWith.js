@@ -17,9 +17,14 @@ export const bareHandClips = { idle: 'Standing Idle', walk: 'Walk', run: 'Runnin
  * those of the character (owner, 2026-12-02).
  */
 export default function armedWith(description, gun) {
-  const { clips = {}, firearm = description.firearm, attackSound = description.attackSound } = gun
+  // one armed already puts down the gun he holds first, and stands, moves and fires as his own again
+  const { unarmed } = description
+  const body = unarmed ? { ...playing(description, unarmed.clips), ...unarmed.own } : description
+  const { clips = {}, firearm = body.firearm, attackSound = body.attackSound } = gun
   const hands = gun.hold ? 'twoHandedWeapon' : 'rightHandWeapon'
-  return { ...playing(description, clips), firearm, attackSound, [hands]: gun }
+  const own = Object.fromEntries(['twoHandedWeapon', 'rightHandWeapon', 'firearm', 'attackSound'].map(key => [key, body[key]]))
+  const ownClips = Object.fromEntries(Object.keys(clips).map(state => [state, body.animDict?.[state] ?? null]))
+  return { ...playing(body, clips), firearm, attackSound, [hands]: gun, unarmed: { own, clips: ownClips } }
 }
 
 /**

@@ -12,9 +12,10 @@ Trajni spisak otvorenih poslova i ideja; završene stavke se uklanjaju, ovaj dok
 | 5 | [AR-05](#ar-05) | Kaiš, bombe i torbica za 3D partizanke | Claude | 📋 TODO |
 | 6 | [AR-06](#ar-06) | Ranac SS vojnika za jednog 3D partizana ili partizanku | Vlasnik, Claude | 📋 TODO |
 | 7 | [AR-07](#ar-07) | Pregled teksture strelca sa ševronom u katalogu | Codex | 📋 TODO |
-| 8 | [AR-08](#ar-08) | UV leđa i pregled nabora na Savinoj odeći | Claude, Codex | 📋 TODO |
+| 8 | [AR-08](#ar-08) | UV leđa i pregled nabora na Savinoj odeći | Claude, Codex | 🔄 In progress |
 | 9 | [AR-09](#ar-09) | Siva uniforma slovenačkog partizana za jednog 3D partizana | Vlasnik, Claude | 📋 TODO |
 | 10 | [AR-10](#ar-10) | Mira po uzoru partizanke sa ilustracije: futrola, bela majica, dugmad i džepovi, bele čarape | Claude, Codex | 🔄 In progress |
+| 11 | [OR-02](#or-02) | Mirino pucanje iz MP40, napravljeno od njenog stava | Claude | 🔄 In progress |
 
 
 ## Održavanje plana
@@ -75,9 +76,9 @@ Nacrtana [Pixel art tekstura](../assets/models/character/soldier/german-lowpoly/
 
 [Sava · Pixel art](http://127.0.0.1:8080/pages/catalog.html#3d/vojnici/partizani/sava/pixel-art) koristi nove mape `uniform-folds.webp` i `trousers-folds.webp` u [folderu tekstura](../assets/models/character/soldier/partisan-lowpoly/savo-pixel-art/). Izvor, prompt, maske i priprema su u [metapodacima](../assets/images/sources/partizani/savo-pixel-art/generation.json#clothingFolds), a [poređenje pre/posle](../assets/images/sources/partizani/savo-pixel-art/clothing-folds-comparison.webp) i [prednji/zadnji pregled](../assets/images/sources/partizani/savo-pixel-art/clothing-folds-preview.webp) napravljeni su u Blenderu na postojećem kataloškom obliku bluze. Izvorni model, lice, kapa, obuća i ostali izgledi su sačuvani. Postojeći zatvoreni panel kod potiljka ima UV sveden na jednu tačku; njegova boja je sačuvana.
 
-- [ ] **Claude:** u [savoBlouse.js](../core3d/actor/derived/ww2/savoBlouse.js) ukloniti svođenje UV koordinata svih `blouseSeam` vrhova i `backCenter` na `(0.5, 0.5)`. Cilj je da zatvoreni deo na mestu kapuljače prima nacrtane senke i nabore preko cele površine. Dodeliti nedegenerisan UV raspored usklađen sa `uniform-folds.webp`, uz kontinuitet šavova i proveru zajedničkih vrhova susednih površina; sačuvati siluetu, položaje vrhova, kostur, animacije i broj materijala. Proveriti i braon izgled koji koristi istu funkciju.
-- [ ] **Claude:** ciljanom proverom potvrditi nenultu UV površinu novih trouglova, validne koordinate i nepromenjenu geometriju/kostur; ne pokretati velike serije ili browser bez dozvole iz [DOCS-a](DOCS.md).
-- [ ] **Codex:** posle UV ispravke uskladiti zaštitnu masku i pripremu teksture u [metapodacima](../assets/images/sources/partizani/savo-pixel-art/generation.json#clothingFolds), koja trenutno čuva ravnu boju oko `(128, 128)`, i proveriti izgled nacrtanih nabora na novom rasporedu.
+- [x] **Claude:** u [savoBlouse.js](../core3d/actor/derived/ww2/savoBlouse.js) ukloniti svođenje UV koordinata svih `blouseSeam` vrhova i `backCenter` na `(0.5, 0.5)`. Cilj je da zatvoreni deo na mestu kapuljače prima nacrtane senke i nabore preko cele površine. Dodeliti nedegenerisan UV raspored usklađen sa `uniform-folds.webp`, uz kontinuitet šavova i proveru zajedničkih vrhova susednih površina; sačuvati siluetu, položaje vrhova, kostur, animacije i broj materijala. Proveriti i braon izgled koji koristi istu funkciju.
+- [x] **Claude:** ciljanom proverom potvrditi nenultu UV površinu novih trouglova, validne koordinate i nepromenjenu geometriju/kostur; ne pokretati velike serije ili browser bez dozvole iz [DOCS-a](DOCS.md).
+- [ ] **Codex:** posle UV ispravke uskladiti zaštitnu masku i pripremu teksture u [metapodacima](../assets/images/sources/partizani/savo-pixel-art/generation.json#clothingFolds), koja trenutno čuva ravnu boju oko `(128, 128)`, i proveriti izgled nacrtanih nabora na novom rasporedu. Zatvoreni deo leđa sada uzima teksturu iz otvora koji je kapuljača ostavila: na mapama od 256 px to je ravan deo otprilike od piksela (18, 7) do (62, 41), oivičen tkaninom oko njega, u [uniform-folds.webp](../assets/models/character/soldier/partisan-lowpoly/savo-pixel-art/uniform-folds.webp) i [uniform-brown.webp](../assets/models/character/soldier/partisan-lowpoly/savo-pixel-art/uniform-brown.webp). Tamo nacrtati nastavak leđa i okovratnika, sa naborima i senkama kao na ostatku leđa i bez vidljivog šava na ivici; ostali pikseli se ne menjaju.
 - [ ] Posle dozvole za browser proveriti nabore i šavove izbliza i u pokretu u katalogu, posebno zatvoreni panel leđa pri hodu i čučnju, izgled kape i prelaz na braon varijantu; browser nije pokrenut prema [DOCS-u](DOCS.md).
 
 <a id="ar-09"></a>
@@ -102,3 +103,11 @@ Uzor za [Miru](../core3d/actor/derived/ww2/PartisanWomen.js) je partizanka desno
 - [x] Codex precrtao [zajedničko lice i kosu](../assets/models/character/soldier/woman-suit/mira-head.webp) za oba izgleda, prema licu desne partizanke. Materijali lica i kose su 5, 8 i 10; stare mape `-2.jpg` ostaju na cipelama i beloj majici. Izvornik ugrađene mape kože čuva prirodan vrat, bez belih površina majice; poreklo, promptovi i maske su u [metapodacima](../assets/images/sources/partizani/mira-pixel-art/generation.json).
 - [ ] **Claude:** u [prepare-partisan-women.py](../scripts/prepare-partisan-women.py) ukloniti proceduralno crtanje džepova za `woman-suit` (`MODELS['woman-suit']['pockets']` / `sew_pockets`) i očuvati autorske mape `*-4-art.webp` i `mira-head.webp` pri ponovnoj pripremi. Skripta trenutno piše JPG fajlove, pa nove zasebne WebP mape ostaju zaštićene. Uskladiti povezivanje autorskog lica sa materijalima 5/8/10 ako se izgled prenosi iz kataloga u zajednički opis; koža lica nije materijal cipela 2. Proveriti ponovno pripremanje bez gubitka novog arta, bele majice, čarapa i cokula.
 - [ ] Sve provereno izbliza sa četiri strane u katalogu.
+
+<a id="or-02"></a>
+### OR-02 · Mirino pucanje iz MP40
+
+[Mira](../core3d/actor/derived/ww2/PartisanWomen.js) stoji u svom stavu `Woman Idle`, a puca pokretom puške, pa joj napad ne liči na stav. Mixamo nema pucanje iz MP40, pa se pravi kao rafal mitraljeza ([burstClip](../core3d/actor/characters/burstClip.js)): njen stav, zadržan u mestu, protresen trzajem svakog metka duž cevi.
+
+- [x] Rafal MP40 napravljen od Mirinog stava, istom tehnikom kao rafal mitraljeza, sa trzajem i brzinom paljbe MP40.
+- [ ] Provereno izbliza u katalogu, stojeći i u pokretu.
