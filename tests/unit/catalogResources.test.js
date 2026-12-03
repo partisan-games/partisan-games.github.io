@@ -822,7 +822,7 @@ test('the SS gunner wears six pixel maps in the games as in the catalog, and the
   const worn = name => skin(views[0]).material.find(material => material.name === name).map.name
   assert.match(worn('mat_4-37547580.jpg'), /\/german-machine-gunner\/platanen\/tunic\.webp$/)
   assert.match(worn('mat_3-3754B440.jpg'), /\/german-machine-gunner\/feldgrau\/trousers\.webp$/)
-  assert.match(worn('mat_13-278A3DA0.jpg'), /\/german-machine-gunner\/platanen\/helmet\.webp$/)
+  assert.match(worn('mat_5-278A3DA0.jpg'), /\/german-machine-gunner\/platanen\/helmet\.webp$/)
   assert.deepEqual(badges(views[0]).map(badge => [badge.name.match(/insignia\/(.+)\.webp$/)[1], boneOf(badge)]),
     [['odal-collar-patch', 'mixamorigSpine2']], 'the smock and cover had none, the collar of his tunic out over the smock')
 

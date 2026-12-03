@@ -1,16 +1,14 @@
 import soldierDress from '/core3d/actor/characters/soldierDress.js'
 import { prinzEugen } from './ssUnits.js'
 
-/** The materials of his model that show his coat's picture: his coat, the tunic under it, gloves, belt and medals. */
-const coat = [1, 3, 4, 12, 14].map(slot => `mat_${slot}-2d1357e0.jpg`)
+/** The material of his model that shows his coat's picture: his coat, the tunic under it, gloves, belt and medals. */
+const coat = ['mat_12-2d1357e0.jpg']
 
 /**
  * His party armband and the grey patch of its decal on his right sleeve, of a uniform of the party, not the field
  * (owner, 2026-12-03).
  */
 const takenOff = ['mat_5-27d6db40.jpg', 'mat_15-color_0.467440-0.467440-0.467440.jpg']
-
-const cloth = ['mat_12-2d1357e0.jpg']
 
 /**
  * The badges of an officer of the Waffen-SS on his greatcoat (owner, 2026-12-03), each at its place, a unit's own coming
@@ -19,11 +17,11 @@ const cloth = ['mat_12-2d1357e0.jpg']
  * painted over, as measured on his model.
  */
 const insignia = [
-  { place: 'rightCollar', picture: 'insignia/ss-collar-patch.webp', on: cloth,
+  { place: 'rightCollar', picture: 'insignia/ss-collar-patch.webp', on: coat,
     at: [-.046, .81, -.17], facing: [-.595, .731, -.334], up: [0, 1, 0], width: .075, height: .055, depth: .03 },
-  { place: 'leftCollar', picture: 'insignia/officer-collar-patch.webp', on: cloth,
+  { place: 'leftCollar', picture: 'insignia/officer-collar-patch.webp', on: coat,
     at: [-.048, .816, .164], facing: [-.644, .734, .215], up: [0, 1, 0], width: .075, height: .055, depth: .03 },
-  { place: 'sleeve', picture: 'insignia/ss-sleeve-eagle.webp', on: [...cloth, 'mat_14-2d1357e0.jpg'],
+  { place: 'sleeve', picture: 'insignia/ss-sleeve-eagle.webp', on: coat,
     at: [.05, .68, .38], facing: [-.1, .33, .94], up: [0, 1, 0], width: .12, height: .06, depth: .03 },
 ]
 

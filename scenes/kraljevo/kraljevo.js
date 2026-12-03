@@ -2,7 +2,6 @@ import * as THREE from 'three'
 import { hits } from '/core/gameplay/durability.js'
 import { loadModel } from '/core3d/loaders.js'
 import groundPicture from './groundPicture.js'
-import optimizeGeometry from '/core3d/assets/optimizeGeometry.js'
 import { loadedModel } from '/core3d/assets/models.js'
 import Milutin, { models as monumentModels } from '/core3d/actor/buildings/Milutin.js'
 import Church, { models as churchModels } from '/core3d/actor/buildings/Church.js'
@@ -253,8 +252,6 @@ export async function buildKraljevo(physics) {
     const body = solid(visual, { x: 1.6, y: 1.3, z: 4 }, at)
     const damaged = loadedModel(hitModel).clone(true)
     const wreck = loadedModel(wreckModel).clone(true)
-    // the gun's model splits its few materials into hundreds of runs, each a draw of its own
-    for (const mesh of [visual, damaged, wreck]) optimizeGeometry(mesh)
     for (const mesh of [damaged, wreck]) {
       mesh.position.copy(visual.position)
       mesh.visible = false

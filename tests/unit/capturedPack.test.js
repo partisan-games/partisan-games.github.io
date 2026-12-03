@@ -24,7 +24,8 @@ test('the SS gunner\'s pack lies on the back of a partisan woman, moved by it, w
   const pack = wearPack(figure)
   assert.equal(pack.name, wornPackName)
   assert.equal(pack.parent.name, 'mixamorigSpine2', 'her upper back moves it')
-  assert.deepEqual(pack.material.map(({ name }) => name).sort(), ['mat_14-3753F6A0.jpg', 'mat_2-3359AD00.jpg', 'mat_8-3753F6A0.jpg'])
+  assert.deepEqual(pack.material.map(({ name }) => name).sort(), ['mat_2-3359AD00.jpg', 'mat_8-3753F6A0.jpg'])
+  assert.equal(pack.geometry.groups.length, 2, 'a draw for each of its cloths')
 
   figure.updateMatrixWorld(true)
   const box = new THREE.Box3().setFromObject(pack)

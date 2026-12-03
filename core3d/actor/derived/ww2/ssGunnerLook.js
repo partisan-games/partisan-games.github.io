@@ -24,9 +24,9 @@ export const gunnerFaces = { first: face(''), second: face('-new-identity') }
  */
 const pictures = (uniform, trousers = 'feldgrau') => ({ ...gunnerFaces.second, ...maps([
   ['3359AD00', 'german-heavy-pixel-art/canvas-bag', [2]],
-  ['3754B440', `${trousers}/trousers`, [3, 10, 18]],
-  ['37547580', `${uniform}/tunic`, [4, 17, 22]],
-  ['278A3DA0', `${uniform}/helmet`, [5, 13]],
+  ['3754B440', `${trousers}/trousers`, [3]],
+  ['37547580', `${uniform}/tunic`, [4]],
+  ['278A3DA0', `${uniform}/helmet`, [5]],
 ]) })
 
 /**
@@ -47,9 +47,9 @@ const insignia = [
     at: [-.146, .849, -.055], facing: [-.752, .471, -.461], up: [0, 1, 0], width: .07, height: .05, depth: .03 },
   { place: 'sleeve', picture: 'insignia/ss-sleeve-eagle.webp', on: ['mat_4-37547580.jpg'],
     at: [-.008, .627, .375], facing: [.032, .471, .881], up: [.059, .879, -.472], width: .1, height: .05, depth: .03 },
-  { place: 'helmetRight', picture: 'insignia/ss-helmet-runes.webp', on: ['mat_5-278A3DA0.jpg', 'mat_13-278A3DA0.jpg'],
+  { place: 'helmetRight', picture: 'insignia/ss-helmet-runes.webp', on: ['mat_5-278A3DA0.jpg'],
     at: [-.064, 1.108, -.126], facing: [.147, .264, -.953], up: [0, 1, 0], width: .046, height: .056, depth: .03 },
-  { place: 'helmetLeft', picture: 'insignia/party-shield.webp', on: ['mat_5-278A3DA0.jpg', 'mat_13-278A3DA0.jpg'],
+  { place: 'helmetLeft', picture: 'insignia/party-shield.webp', on: ['mat_5-278A3DA0.jpg'],
     at: [-.064, 1.108, .126], facing: [.147, .264, .953], up: [0, 1, 0], width: .046, height: .056, depth: .03 },
 ]
 

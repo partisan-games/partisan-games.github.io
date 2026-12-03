@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import { getHeight, centerMesh, adjustHeight, bodyBox } from '/core3d/helpers.js'
 import { assets } from '/config.js'
 import mergeParts from '/core3d/geometry/mergeParts.js'
+import optimizeGeometry from '/core3d/assets/optimizeGeometry.js'
 import { sourceOf, withMadeClips } from '/core3d/actor/characters/madeClips.js'
 
 const textureLoader = new THREE.TextureLoader()
@@ -54,6 +55,12 @@ const prepareMesh = async({ model: imported, file, size = 2, texture, angle, axi
       })
     }
   })
+
+  // an imported model splits a material into many runs, each a draw of its own; a figure's are regrouped once it is
+  // dressed (makeCharacter), as its dress reads them as made
+  const still = []
+  model.traverse(child => child.isMesh && !child.isSkinnedMesh && still.push(child))
+  for (const part of still) optimizeGeometry(part)
 
   // a model whose parts never move apart draws each material at once
   if (mergeStill) mergeParts(model)

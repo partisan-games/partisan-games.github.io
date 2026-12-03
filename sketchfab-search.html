@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<title>Sketchfab pretraga</title>
+<style>
+  :root { color-scheme: dark; }
+  body { font-family: system-ui, sans-serif; background:#111; color:#eee; margin:0; padding:24px; }
+  h1 { font-size:18px; font-weight:600; margin:0 0 16px; }
+  form { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:8px; }
+  input[type="text"], input[type="number"] {
+    background:#1b1b1b; border:1px solid #333; color:#eee; border-radius:6px;
+    padding:8px 10px; font-size:14px;
+  }
+  input[type="text"] { flex:1; min-width:200px; }
+  input[type="number"] { width:110px; }
+  select { background:#1b1b1b; border:1px solid #333; color:#eee; border-radius:6px; padding:8px 10px; font-size:14px; }
+  label.chk { display:flex; align-items:center; gap:6px; font-size:13px; color:#ccc; }
+  button {
+    background:#2563eb; color:#fff; border:none; border-radius:6px;
+    padding:9px 16px; font-size:14px; cursor:pointer;
+  }
+  button:hover { background:#1d4ed8; }
+  button:disabled { background:#333; cursor:default; }
+  .sub { color:#999; margin:4px 0 20px; font-size:13px; min-height:16px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(380px,1fr)); gap:20px; }
+  .card { background:#1b1b1b; border-radius:10px; overflow:hidden; text-decoration:none; color:inherit; display:block; transition:transform .15s; }
+  .card:hover { transform: translateY(-2px); }
+  .card img { width:100%; height:auto; display:block; background:#222; }
+  .meta { padding:10px 12px; }
+  .name { font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .stats { font-size:12px; color:#999; margin-top:4px; }
+  .pager { display:flex; justify-content:center; margin-top:24px; }
+</style>
+</head>
+<body>
+  <h1>Sketchfab pretraga</h1>
+  <form id="search-form">
+    <input type="text" id="query" placeholder="npr. german tank" value="tank" required>
+    <input type="number" id="maxFaces" value="4000" min="0" title="max poligona">
+    <label class="chk"><input type="checkbox" id="downloadable" checked> samo downloadable</label>
+    <select id="sort">
+      <option value="">podrazumevano</option>
+      <option value="asc">najmanje poligona</option>
+      <option value="desc">najviše poligona</option>
+    </select>
+    <button type="submit">Pretraži</button>
+  </form>
+  <div class="sub" id="status"></div>
+  <div class="grid" id="grid"></div>
+  <div class="pager"><button id="more" style="display:none">Učitaj još</button></div>
+
+<script>
+  const form = document.getElementById('search-form');
+  const grid = document.getElementById('grid');
+  const status = document.getElementById('status');
+  const moreBtn = document.getElementById('more');
+  const sortSelect = document.getElementById('sort');
+  let nextCursor = null;
+  let currentParams = null;
+  let allModels = [];
+
+  function sortedModels() {
+    const dir = sortSelect.value;
+    if (!dir) return allModels;
+    const sorted = allModels.slice();
+    sorted.sort((a, b) => (a.faceCount ?? 0) - (b.faceCount ?? 0));
+    if (dir === 'desc') sorted.reverse();
+    return sorted;
+  }
+
+  function render() {
+    grid.innerHTML = '';
+    addCards(sortedModels());
+  }
+
+  function addCards(models) {
+    for (const m of models) {
+      const thumbs = (m.thumbnails && m.thumbnails.images) || [];
+      const best = thumbs.reduce((a, b) => (b.width > (a?.width || 0) ? b : a), null);
+
+      const card = document.createElement('a');
+      card.className = 'card';
+      card.href = m.viewerUrl || m.uri || '#';
+      card.target = '_blank';
+      card.rel = 'noopener';
+
+      const img = document.createElement('img');
+      img.loading = 'lazy';
+      if (best) img.src = best.url;
+      img.alt = m.name || '';
+
+      const meta = document.createElement('div');
+      meta.className = 'meta';
+      const name = document.createElement('div');
+      name.className = 'name';
+      name.textContent = m.name || 'bez naziva';
+      const stats = document.createElement('div');
+      stats.className = 'stats';
+      const license = (m.license && m.license.label) || '';
+      stats.textContent = `${m.faceCount ?? '?'} poligona` + (license ? ` · ${license}` : '');
+
+      meta.append(name, stats);
+      card.append(img, meta);
+      grid.append(card);
+    }
+  }
+
+  async function runSearch(append) {
+    if (!append) { allModels = []; nextCursor = null; }
+    status.textContent = 'Pretražujem…';
+    moreBtn.disabled = true;
+
+    const params = new URLSearchParams({
+      type: 'models',
+      q: currentParams.query,
+      max_face_count: currentParams.maxFaces,
+    });
+    if (currentParams.downloadable) params.set('downloadable', 'true');
+    if (append && nextCursor) params.set('cursor', nextCursor);
+
+    try {
+      const resp = await fetch('https://api.sketchfab.com/v3/search?' + params.toString());
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const data = await resp.json();
+      allModels.push(...(data.results || []));
+      nextCursor = data.cursors && data.cursors.next;
+      render();
+      status.textContent = `${allModels.length} rezultata · max ${currentParams.maxFaces} poligona` +
+        (currentParams.downloadable ? ' · samo downloadable' : '');
+      moreBtn.style.display = nextCursor ? 'inline-block' : 'none';
+    } catch (err) {
+      status.textContent = 'Greška: ' + err.message;
+      moreBtn.style.display = 'none';
+    } finally {
+      moreBtn.disabled = false;
+    }
+  }
+
+  sortSelect.addEventListener('change', render);
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    currentParams = {
+      query: document.getElementById('query').value.trim(),
+      maxFaces: document.getElementById('maxFaces').value || '0',
+      downloadable: document.getElementById('downloadable').checked,
+    };
+    if (!currentParams.query) return;
+    runSearch(false);
+  });
+
+  moreBtn.addEventListener('click', () => runSearch(true));
+
+  form.requestSubmit();
+</script>
+</body>
+</html>

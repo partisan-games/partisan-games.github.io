@@ -27,9 +27,11 @@ export default function optimizeGeometry(figure) {
   figure.traverse(part => {
     if (!part.isMesh) return
     const { geometry, material } = part
-    // Opaque triangles may be regrouped by their material. Transparent draw order must remain intact.
+    // Opaque triangles may be regrouped by their material, once a material is drawn in more than one run, as pieces
+    // given one material when the model was made. Transparent draw order must remain intact.
     if (Array.isArray(material) && material.every(item => !item.transparent) &&
-      geometry.groups.length > material.length * 2 && geometry.drawRange.start === 0 && geometry.drawRange.count === Infinity)
+      new Set(geometry.groups.map(({ materialIndex }) => materialIndex)).size < geometry.groups.length &&
+      geometry.drawRange.start === 0 && geometry.drawRange.count === Infinity)
       part.geometry = groupMaterials(geometry)
   })
 }

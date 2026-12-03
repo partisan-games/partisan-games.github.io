@@ -150,7 +150,7 @@ export function italianSoldier({ face = italianFaces[0], kits = [italianKits.pou
   weapon = rifle } = {}) {
   const { jacket, trousers, helmet } = grigioverde
   const outfit = {
-    'mat_2-Chest.jpg': jacket, 'mat_7-Arms.jpg': jacket, 'mat_9-Arms.jpg': jacket,
+    'mat_2-Chest.jpg': jacket, 'mat_7-Arms.jpg': jacket,
     'mat_5-Pelvis.jpg': trousers, 'mat_11-Legs.jpg': trousers, 'mat_6-Feet.jpg': 0x655747,
     'mat_4-Helmet.jpg': helmet, 'mat_8-Helmet.jpg': helmet,
     'mat_0-Hands.jpg': skinTones[face.portrait],

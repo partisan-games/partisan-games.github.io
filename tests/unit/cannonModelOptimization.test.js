@@ -63,3 +63,41 @@ test('transparent material order and partial draw ranges are left unchanged', ()
     assert.deepEqual(mesh.geometry.groups, groups)
   }
 })
+
+test('the pieces of a German figure that no look tells apart share a material and are drawn as one', async t => {
+  t.mock.method(THREE.TextureLoader.prototype, 'load', () => new THREE.Texture())
+  for (const [file, draws] of [['nazi', 16], ['german-machine-gunner', 16], ['nazi-officer', 12], ['nazi-agent', 10]]) {
+    const bytes = await readFile(`assets/models/character/soldier/${file}/model.fbx`)
+    const figure = new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
+    const skin = figure.getObjectByProperty('isSkinnedMesh', true)
+    const faces = triangles(skin.geometry)
+    optimizeFigure(figure)
+    // of 16 to 23 materials, as made; unmerged, each draw a material of its own
+    assert.equal(skin.geometry.groups.length, draws, file)
+    assert.deepEqual(triangles(skin.geometry), faces, `${file}: every triangle keeps its material`)
+  }
+})
+
+test('a loaded vehicle draws each material of a part once, a figure keeps its runs for its dress', async t => {
+  t.mock.method(THREE.TextureLoader.prototype, 'load', () => new THREE.Texture())
+  t.mock.method(FBXLoader.prototype, 'loadAsync', async url => {
+    const bytes = await readFile(decodeURI(url.slice(1)))
+    return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
+  })
+  const { loadModel } = await import('/core3d/loaders.js')
+  const runs = mesh => {
+    let groups = 0, materials = 0
+    mesh.traverse(part => {
+      if (!part.isMesh) return
+      groups += part.geometry.groups.length
+      materials += new Set(part.geometry.groups.map(({ materialIndex }) => materialIndex)).size
+    })
+    return { groups, materials }
+  }
+  // as made, the Opel Blitz has 284 runs of its materials
+  const truck = runs(await loadModel({ file: 'vehicle/truck/opel-blitz/model.fbx' }))
+  assert.equal(truck.groups, truck.materials)
+  assert.ok(truck.groups < 30, `${truck.groups} draws`)
+  const figure = runs(await loadModel({ file: 'soldier/cetnik/model.fbx', prefix: 'character/' }))
+  assert.ok(figure.groups > 1000, 'a figure is regrouped once dressed')
+})

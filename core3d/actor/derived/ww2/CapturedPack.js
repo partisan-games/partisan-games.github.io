@@ -8,7 +8,7 @@ import { accessory } from '/core3d/actor/characters/accessories.js'
  * The pack of the SS gunner, his rolled tent quarter strapped on his rucksack, taken as a partisan's spoil (owner,
  * 2026-12-02): the materials of his model it is drawn with, without his gas mask canister below it.
  */
-const packMaterials = ['mat_2-3359AD00.jpg', 'mat_8-3753F6A0.jpg', 'mat_14-3753F6A0.jpg']
+const packMaterials = ['mat_2-3359AD00.jpg', 'mat_8-3753F6A0.jpg']
 const back = 'mixamorigSpine2'
 
 export const models = [gunner.model]
@@ -16,26 +16,28 @@ export const models = [gunner.model]
 /** The name of a worn pack, which the catalogue finds it by. */
 export const wornPackName = 'Zaplenjeni ranac'
 
-/** The triangles of `skin` drawn with `packMaterials`, as one geometry of a group each, and those materials. */
+/** The triangles of `skin` drawn with `packMaterials`, as one geometry of a group for each, and those materials. */
 function packOf(skin) {
   const { geometry } = skin
   const materials = [].concat(skin.material)
   const names = ['position', 'normal', 'uv'].filter(name => geometry.getAttribute(name))
   const values = Object.fromEntries(names.map(name => [name, []]))
   const out = new BufferGeometry()
-  const used = []
-  for (const { start, count, materialIndex } of geometry.groups) {
-    if (!packMaterials.includes(materials[materialIndex].name)) continue
-    out.addGroup(values.position.length / 3, count, used.length)
-    used.push(materials[materialIndex])
-    for (let i = start; i < start + count; i++) {
-      const corner = geometry.index ? geometry.index.getX(i) : i
-      for (const name of names) {
-        const { array, itemSize } = geometry.getAttribute(name)
-        values[name].push(...array.subarray(corner * itemSize, (corner + 1) * itemSize))
+  const used = materials.filter(({ name }) => packMaterials.includes(name))
+  used.forEach((material, slot) => {
+    const start = values.position.length / 3
+    for (const group of geometry.groups) {
+      if (materials[group.materialIndex] !== material) continue
+      for (let i = group.start; i < group.start + group.count; i++) {
+        const corner = geometry.index ? geometry.index.getX(i) : i
+        for (const name of names) {
+          const { array, itemSize } = geometry.getAttribute(name)
+          values[name].push(...array.subarray(corner * itemSize, (corner + 1) * itemSize))
+        }
       }
     }
-  }
+    out.addGroup(start, values.position.length / 3 - start, slot)
+  })
   for (const name of names) out.setAttribute(name, new Float32BufferAttribute(values[name], geometry.getAttribute(name).itemSize))
   return { geometry: out, materials: used }
 }

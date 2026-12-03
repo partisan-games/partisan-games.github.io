@@ -1,7 +1,7 @@
 import soldierDress from '/core3d/actor/characters/soldierDress.js'
 import { prinzEugen } from './ssUnits.js'
 
-const coat = ['3753F2C0', [2, 6, 10]]
+const coat = ['3753F2C0', [2]]
 
 /**
  * The SS rifleman's pictures in `uniform`, by the folder of their pictures: his helmet the SS gunner's, of the same
@@ -9,7 +9,7 @@ const coat = ['3753F2C0', [2, 6, 10]]
  */
 const pictures = uniform => Object.fromEntries([
   [...coat, `nazi/${uniform}/coat`],
-  ['278A3DA0', [3, 12], `german-machine-gunner/${uniform}/helmet`],
+  ['278A3DA0', [3], `german-machine-gunner/${uniform}/helmet`],
 ].flatMap(([source, slots, map]) => slots.map(slot => [`mat_${slot}-${source}.jpg`, `${map}.webp`])))
 
 /**
@@ -19,7 +19,7 @@ const pictures = uniform => Object.fromEntries([
 const takenOff = ['mat_19-278A3880.jpg', 'mat_0-17B14C80.jpg', 'mat_22-278A3DA0.jpg']
 
 const on = coat[1].map(slot => `mat_${slot}-${coat[0]}.jpg`)
-const helmet = ['mat_3-278A3DA0.jpg', 'mat_12-278A3DA0.jpg']
+const helmet = ['mat_3-278A3DA0.jpg']
 
 /**
  * The standard badges of the Waffen-SS on his greatcoat and helmet (owner, 2026-12-03), each at its place, a unit's own

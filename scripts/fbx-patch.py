@@ -1,6 +1,7 @@
 """Patch the materials of a binary FBX, leaving the rest byte for byte.
 
 Usage: python -B scripts/fbx-patch.py <model.fbx> [--drop PROPERTY ...] [--set [MATERIAL:]PROPERTY=VALUE[,VALUE...] ...]
+                                    [--merge MATERIAL,MATERIAL[,MATERIAL...] ...]
 
 --drop removes the connections that link a texture to a material's PROPERTY. Mixamo links a rigged model's extra
 texture, as its ambient occlusion, as `TransparencyFactor`; the FBX loader of three.js then makes the whole material
@@ -8,6 +9,9 @@ see-through and the model is drawn invisible.
 --set gives every material's PROPERTY these numbers, or only the material named MATERIAL's. Blender's FBX exporter
 writes the material's colour as its `SpecularColor` too, which three.js draws as a bright sheen on all of it; the
 original's grey and `Shininess` come back so.
+--merge gives the polygons of each listed material after the first the first's, so that parts a model draws with the
+same picture, such as the pieces of one coat, are drawn as one: Mixamo gives every piece a material of its own. Only
+materials that no look, badge or test tells apart may be merged; the others keep their materials, unused.
 """
 import struct
 import sys
@@ -126,10 +130,45 @@ def set_array(node, name, kind, numbers):
     node[3][i] = (c[0], packed(kind, numbers), 1, c[3], c[4])
 
 
-def patch(path, drop=(), values=None):
+def ids(node):
+    """The numbers of the `L` properties of `node`, as a connection's child and parent."""
+    return [struct.unpack('<q', p[1:])[0] for p in read_props(node[1], 0, node[2]) if p[:1] == b'L']
+
+
+def merge_materials(nodes, merges):
+    """The polygons of the materials named in each of `merges` after its first, given the first's; how many moved."""
+    objects = next(node for node in nodes if node[0] == b'Objects')[3]
+    materials = {ids(node)[0]: read_props(node[1], 0, node[2])[1][5:].split(b'\x00')[0]
+                 for node in objects if node[0] == b'Material'}
+    geometries = {ids(node)[0]: node for node in objects if node[0] == b'Geometry'}
+    owned, model_of = {}, {}
+    for connection in next(node for node in nodes if node[0] == b'Connections')[3]:
+        kind = read_props(connection[1], 0, connection[2])[0][5:]
+        if kind != b'OO':
+            continue
+        child_id, parent = ids(connection)
+        if child_id in materials:
+            owned.setdefault(parent, []).append(materials[child_id])
+        if child_id in geometries:
+            model_of[child_id] = parent
+    moved = 0
+    for geometry_id, geometry in geometries.items():
+        slots = {name: i for i, name in enumerate(owned.get(model_of.get(geometry_id), []))}
+        into = {slots[name]: slots[names[0]] for names in merges for name in names[1:] if name in slots}
+        if not into:
+            continue
+        layer = child(geometry, b'LayerElementMaterial')
+        numbers = array(child(layer, b'Materials')[1])
+        moved += sum(n in into for n in numbers)
+        set_array(layer, b'Materials', b'i', [into.get(n, n) for n in numbers])
+    return moved
+
+
+def patch(path, drop=(), values=None, merges=()):
     values = values or {}
     head, nodes, footer = load(path)
     dropped = changed = 0
+    moved = merge_materials(nodes, merges) if merges else 0
     for name, props, count, children, _ in nodes:
         if name == b'Connections':
             kept = []
@@ -159,11 +198,11 @@ def patch(path, drop=(), values=None):
                                        p[2], p[3], p[4])
                         changed += 1
     save(path, head, nodes, footer)
-    print(f'{path}: dropped {dropped} connection(s), set {changed} propert(ies)')
+    print(f'{path}: dropped {dropped} connection(s), set {changed} propert(ies), moved {moved} polygon(s)')
 
 
 if __name__ == '__main__':
-    args, drop, values = sys.argv[2:], [], {}
+    args, drop, values, merges = sys.argv[2:], [], {}, []
     while args:
         flag, value = args[0], args[1]
         args = args[2:]
@@ -173,6 +212,8 @@ if __name__ == '__main__':
             key, numbers = value.split('=')
             material, _, key = key.rpartition(':')
             values[material.encode(), key.encode()] = [float(n) for n in numbers.split(',')]
+        elif flag == '--merge':
+            merges.append([name.encode() for name in value.split(',')])
         else:
             raise SystemExit(__doc__)
-    patch(sys.argv[1], drop, values)
+    patch(sys.argv[1], drop, values, merges)

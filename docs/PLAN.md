@@ -17,6 +17,8 @@ Trajni spisak otvorenih poslova i ideja; završene stavke se uklanjaju, ovaj dok
 | 10 | [AR-15](#ar-15) | Jedna boja uniforme i nasumična istrošenost u igri, za sve armije | Claude | 📋 TODO |
 | 11 | [IG-47](#ig-47) | Oštrelj: posle ukrcavanja igrač je mitraljezac na vozu, do cilja | Vlasnik, Claude | 📋 TODO |
 | 12 | [AR-16](#ar-16) | 2D partizanke za igru, kao partizanski strelac | Codex | 📋 TODO |
+| 13 | [IG-48](#ig-48) | Ljudi u 3D katalogu prikazani u razmeri, po svojoj visini | Claude | 📋 TODO |
+| 14 | [IG-49](#ig-49) | Svi 3D modeli tenkova, oružja i vozila iz Drugog svetskog rata u katalogu | Claude | 📋 TODO |
 
 
 ## Održavanje plana
@@ -94,6 +96,21 @@ Ideja vlasnika (3. 12. 2026). [Oštrelj](../scenes/ostrelj/Main.js) više nije s
 
 - [ ] Odrediti cilj vožnje, na primer Bihać ili front.
 - [ ] Nivo napravljen po dogovorenom.
+
+<a id="ig-48"></a>
+### IG-48 · Ljudi u katalogu u razmeri
+
+3D katalog svaki model uvećava da ispuni pogled, pa niža Mira izgleda veća od Nikoletine. Ljudi se prikazuju u razmeri, svako po svojoj visini u igri, da mogu da se porede (vlasnik, 3. 12. 2026); vozila i predmeti mogu da ostanu kako jesu.
+
+- [ ] Pogled na čoveka u [Stage3D](../catalog/Stage3D.js) postavljen po zajedničkoj visini za sve ljude, ne po njegovoj, pa niži izgleda niže.
+
+<a id="ig-49"></a>
+### IG-49 · Svi 3D modeli iz Drugog svetskog rata u katalogu
+
+Svi 3D modeli tenkova, oružja, vozila i slični iz Drugog svetskog rata koji već postoje u projektu ulaze u [katalog](KATALOG.md), kao bazen za igre (vlasnik, 3. 12. 2026).
+
+- [ ] Popis takvih modela u `assets/models/` kojih nema u katalogu.
+- [ ] Svaki od njih u katalogu, po [standardu kataloga](KATALOG.md).
 
 <a id="ar-11"></a>
 ### AR-11 · Varijacije uniformi Nemaca
