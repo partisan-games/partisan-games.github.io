@@ -24,6 +24,8 @@ import flagBearerArt from '/core/actor/soldiers/flagBearerArt.js'
 import scales from '../scales.js'
 import { italianRifleman02Views } from './italianRifleman02Art.js'
 import { italianRifleman04Views } from './italianRifleman04Art.js?alpha=collar3'
+import partisanWoman03Art from './partisanWoman03Art.js'
+import partisanWomanCapeArt from './partisanWomanCapeArt.js'
 
 /** Ustanak draws its battle at 40 px a metre, where a man is 1.8 m tall. */
 const pxPerMeter = scales.side
@@ -123,6 +125,23 @@ export const soldiers = [
       return put(stage, body, new SideSoldierSprite(body, { art: italianRifleman02Views[view], ...views(stage) }))
     } },
   { id: 'partizanski-strelac', art: partisanMovement, name: 'Strelac', game, pxPerMeter, way: 1, block: sideSoldierModule, create: skirmisher },
+  { id: 'partizanka-03', name: 'Partizanka', game: 'Kandidat — vojnička odeća 1943–1944, puška',
+    art: partisanWoman03Art, pxPerMeter, way: 1, block: sideSoldierModule,
+    create(stage, way) {
+      const { skirmisher: original } = sideSoldierModule.sideSoldiers
+      const kind = { ...original, kneel: { ...original.kneel, rests: false } }
+      const body = new SideSoldier({ kind, ...placed(stage, way) })
+      return put(stage, body, new SideSoldierSprite(body, { art: partisanWoman03Art, ...views(stage) }))
+    } },
+  { id: 'partizanka-ogrtac', name: 'Partizanka (ogrtač)', game: 'Kandidat — maskirni ogrtač i automat prema ilustraciji',
+    art: partisanWomanCapeArt, pxPerMeter, way: 1, block: sideSoldierModule,
+    create(stage, way) {
+      const { skirmisher: original, germanGunner: gunner } = sideSoldierModule.sideSoldiers
+      const kind = { ...original, kneel: { ...original.kneel, rests: false },
+        weapon: { ...gunner.weapon, firearm: undefined, bullets: false, waits: true } }
+      const body = new SideSoldier({ kind, ...placed(stage, way) })
+      return put(stage, body, new SideSoldierSprite(body, { art: partisanWomanCapeArt, ...views(stage) }))
+    } },
   { id: 'italijanski-strelac', art: italianRiflemanViews.side, name: 'Pešadijski strelac', game, pxPerMeter, way: -1, block: sideSoldierModule,
     artViews: italianRiflemanViews, looks: [
       { id: 'bocno', name: 'Bočno', value: 'side' },

@@ -1,0 +1,643 @@
+{
+  "status": "atlas-prepared-and-catalog-registered",
+  "tool": "OpenAI built-in image_gen",
+  "date": "2026-12-03",
+  "source": "trial.png",
+  "generatedFile": "C:/Users/Lenovo/.codex/generated_images/01a23d1a-53e2-76f0-9bfb-259f1b5fe6fc/exec-c43b7b28-409b-4579-967b-0cea65efb707.png",
+  "prompt": "Use case: stylized-concept.\nCreate ONE trial full-body 2D pixel-art game sprite of an ADULT Yugoslav partisan woman, based SPECIFICALLY on figure NUMBER 3, the RIGHTMOST dark-haired woman in reference image 1 (the illustrated uniform plate). Ignore figures1 and2 entirely: they are Soviet personnel, not the requested person.\nReference image1 controls the NEW woman's distinct identity, outfit, equipment and colors. Preserve her short BLACK wavy bob with small outward curls under a GRAY-GREEN folded partisan side cap; a small RED STAR only on the cap's PHYSICAL FRONT, never on the visible broad side, top or back. Mature ordinary adult face, dark eyebrows, calm serious focused expression. Keep her recognizably different from the brown-haired woman with a bun in reference2.\nCLOTHING from the rightmost figure ONLY: dark FOREST-GREEN four-pocket field tunic with pale cream/white shirt collar visible at the neck, gray-brown belt with a small ROUND SILVERY buckle, simple subdued brown leather pouch and narrow shoulder strap; BROWN wool baggy knee-length riding breeches ending just below the knees; visible thick OFF-WHITE wool stockings over the calves; worn BROWN LACE-UP ANKLE BOOTS, NOT tall boots. An angular TAN/OLIVE/DARK-GREEN camouflage shelter cape draped over BOTH SHOULDERS and around the upper back, with an open front so the tunic and hands remain readable; a loose side/back flap reaching below the knees as on figure3. This camouflage belongs to the cape ONLY; the tunic stays plain dark green. Practical loose clothing and normal adult proportions, not tailored glamour.\nWeapon: reproduce the visible character of the compact WWII submachine gun in figure3, with dark metal, a long perforated barrel jacket, a straight box magazine and subdued brown wooden furniture. Do not replace it with the bolt-action rifle from reference2, an assault rifle or a modern firearm. Both hands naturally carry it at waist-level low ready, muzzle pointing right and slightly down, trigger hand at grip and support hand under fore-end; whole weapon visible and mechanically coherent. No firing or combat action, no cartridges or effects. Do not label an uncertain weapon model in the image.\nReference image2 is ONLY the accepted PROJECT PIXEL-ART STYLE and adult scale: deliberate crisp stepped color clusters, broad flat restrained colors, two or three shades per material, selective thin dark contour, readable hands and face, modest cloth folds. Preserve this simple game-sprite drawing style with new native pixel detail for close inspection. Do NOT copy reference2's face, bun, olive clothes, tall boots, rifle or pouch layout. Not a painted book illustration, not a photoreal person, smooth vector art, anime, childlike head or chibi anatomy.\nPOSE AND LAYOUT: exactly ONE complete woman standing in RIGHT-FACING SIDE PROFILE for the same side-view game. Head and legs face screen right; natural balanced stance with both soles on the same baseline. Keep the full cap, shoulder cape, elbows, weapon, loose cape tails, white socks and both boots inside one roomy cell whose aspect is256:224, with generous transparent padding on every side. Body about600-800px tall in the NATIVE generated source with intentional pixel clusters; preserve readable silhouette at180px catalog height and72px game height. Do not merely enlarge an old small sprite. Slightly broad cape silhouette must not conceal the distinct two arms and two legs.\nBACKGROUND: genuine fully TRANSPARENT alpha, including negative space between arm and gun, between legs and behind cape tails. No floor line, ground strip, cast shadow, backdrop, scene, labels, lettering, frame, grid, additional person, alternate pose, muzzle flash, sparks, smoke or particles. ONE isolated trial figure only.",
+  "references": [
+    {
+      "path": "docs/references/ww2-yu/partizanske-uniforme/uniforme5.jpg",
+      "role": "Figure 3 at right only: identity, clothing, equipment and illustrative palette. Figures 1 and 2 are Soviet personnel and are excluded."
+    },
+    {
+      "path": "assets/images/sources/partizani/partizanka-03-atlas/trial-poses.png",
+      "role": "Accepted project pixel-art style and adult proportions only, not this woman's identity, clothes or weapon."
+    }
+  ],
+  "provenance": "Owner-provided book illustration retained in the local reference collection; illustration is a reconstruction, not a wartime photograph. This is a newly generated drawing, not a cut-out of that illustration.",
+  "sourceReferenceRecord": "docs/references/ww2-yu/partizanske-uniforme/README.md",
+  "sourceSize": [
+    1341,
+    1173
+  ],
+  "sourceAlpha": "Original RGBA preserved; alpha spans 0–255.",
+  "identity": "Distinct adult woman, short loose black wavy hair, gray-green folded cap, dark-green tunic and cream collar, angular tan/olive/green shoulder cape, brown below-knee breeches, off-white calf stockings and brown lace-up ankle boots.",
+  "historicalLimits": "The supplied caption identifies only figure 3 as Yugoslav Partisan. No individual, unit, rank or date is inferred; garment colors follow the illustrator's reconstruction.",
+  "weapon": "Compact period submachine-gun silhouette based on visible reference features: perforated barrel jacket and box magazine. Model not confirmed; this is not recorded as an MP40 or linked to gameplay weapon statistics.",
+  "view": "side",
+  "facing": "right",
+  "pose": "Standing, both hands holding submachine gun at low ready.",
+  "preparation": {
+    "tool": "ImageMagick",
+    "sourceOpaqueBoundsAtAlpha26": [
+      349,
+      22,
+      955,
+      1152
+    ],
+    "sourceStandingHeight": 1130,
+    "sourceFootCenterX": 619.5,
+    "alpha": "Threshold only alpha at 10% for prepared trials to remove faint generated haze; do not key transparency on clothing colors.",
+    "filter": "Point (nearest neighbour)",
+    "trial180": {
+      "file": "trial-180.png",
+      "canvas": [
+        256,
+        224
+      ],
+      "resizeHeight": 180,
+      "placement": [
+        85,
+        16
+      ],
+      "anchor": [
+        128,
+        196
+      ]
+    },
+    "trial360": {
+      "file": "trial-360.png",
+      "canvas": [
+        512,
+        448
+      ],
+      "resizeHeight": 360,
+      "placement": [
+        170,
+        32
+      ]
+    },
+    "trial72": {
+      "file": "trial-72.png",
+      "source": "trial-180.png",
+      "resizePercent": 40
+    },
+    "comparison": {
+      "file": "trial-scale-preview.webp",
+      "rows": [
+        360,
+        180,
+        72
+      ],
+      "background": "#656b61",
+      "webp": "lossless=true, exact=true"
+    },
+    "recipe": [
+      "magick -size CANVAS xc:none ( trial.png -channel A -threshold 10% +channel -trim +repage -filter point -resize xHEIGHT ) -geometry PLACEMENT -compose Over -composite OUTPUT.png"
+    ]
+  },
+  "checks": {
+    "sourceAlpha": "Generated originals retained. Main connected silhouettes are extracted from thresholded alpha; each component mask is intersected with original alpha, preserving enclosed openings and excluding neighbouring poses.",
+    "nativeArtwork": "All source groups and final packed contact sheets inspected for identity, cape, stockings, feet, gun grip, cap mark, negative space and fallen anatomy.",
+    "scale": "Trial was inspected at 72,180,360px; final frames retain the same standing scale and existing 256x224 cell contract.",
+    "atlas": "44 occupied slots; primary 2112x1160, standing 1056x464; unused four slots transparent. Cell margins checked; final WebP decoded RGBA equals packed PNG pixel-for-pixel.",
+    "transitions": "Stable standing and kneeling idle slots, exact rise endpoints and shared final fall checked on decoded RGBA pixels.",
+    "masks": "All 36 silhouette masks checked: no opaque pixel is introduced into transparent source alpha, so original gaps survive component filtering.",
+    "catalog": "Registered through existing catalog actor/sprite capabilities. Catalog HTML, art-data module and both atlas files return HTTP 200 from the local server; browser playback is left to the owner.",
+    "codeChecks": "Not run; project assigns code/gameplay checks to Claude.",
+    "ownerReview": "Owner handles catalog review as stated earlier; praise of the trial and instruction to draw the atlas are not recorded as acceptance of the final atlas."
+  },
+  "outputs": {
+    "primary": "assets/images/game-ready/vojnici/partizanka-ogrtac/primary.webp",
+    "standing": "assets/images/game-ready/vojnici/partizanka-ogrtac/standing.webp",
+    "artRegistration": "catalog/stories/partisanWomanCapeArt.js",
+    "catalogRegistration": "catalog/stories/uprising.js",
+    "catalogAddress": "2d/vojnici/partizani/partizanka-ogrtac",
+    "preparation": "preparation.json",
+    "hashes": "hashes.json",
+    "atlasPreview": "atlas-preview.webp",
+    "standingPreview": "standing-preview.webp",
+    "animationPreview": "actions-preview.gif"
+  },
+  "generations": [
+    {
+      "source": "combat-poses.png",
+      "tool": "OpenAI built-in image_gen",
+      "references": [
+        "trial.png"
+      ],
+      "requestedFrames": 8,
+      "prompt": "Create new sprite animation poses of EXACTLY THE SAME ADULT YUGOSLAV PARTISAN WOMAN in the attached trial reference. Continue her identity and drawing style, do not redesign her. Preserve short loose BLACK wavy bob hair, gray-green folded side cap with tiny red star ONLY on the cap's physical FRONT, adult calm serious face and ordinary lean adult proportions; dark FOREST-GREEN four-pocket tunic with CREAM shirt collar; narrow tan shoulder strap and brown leather pouch; gray-brown belt with ROUND SILVERY buckle; BROWN loose BELOW-KNEE riding breeches; thick OFF-WHITE calf stockings and BROWN LACE-UP ANKLE BOOTS. She does NOT wear tall boots, a helmet, green trousers, a bun or a long rifle.\nKeep her TAN/OLIVE/DARK-GREEN angular camouflage shelter CAPE draped over both shoulders, open in front, with hanging side/back tails below the knees. The tunic is PLAIN dark green, not camouflage. Cape follows the body and gravity in every pose, folding naturally behind or beside limbs, never disappearing or sprouting extra limbs, not hovering independently or obscuring necessary hand grips.\nKeep the SAME compact submachine gun from the trial: dark metal, short boxy receiver and grip, perforated barrel jacket, straight box magazine. Do not replace with an MP40, rifle, drum magazine, assault rifle or modern gun. Preserve visible gun length and magazine shape across ALL poses. Both hands grip the same coherent weapon, trigger hand at grip and support hand under fore-end; any rear stock stays as in the trial, do not invent a new large wooden butt.\nSame crisp, restrained realistic PIXEL-ART STYLE with deliberately stepped edges, flat muted earth-color clusters and two or three shades per material, selective thin dark contours, readable face and hands. New native pixel detail, NOT merely upscaled small raster, not smooth vector drawing, photorealism, painting, noisy detail, anime, childlike or chibi anatomy. All figures are RIGHT-FACING side view at constant anatomical scale, head size and garment proportions, no front-facing torso or camera orbit.\nEach cell aspect256:224, whole body, entire gun, stockings, both boots and all cape tails fit safely inside, generous transparent gaps around every figure. True transparent alpha including spaces around hands, between legs and around cape folds. No floor strip, ground line, scene, background, cast shadow, labels, lettering, grid or extra objects. No muzzle flash, cartridges, smoke, projectiles or particles; game handles effects separately.\n\nEXACTLY FOUR COLUMNS and TWO ROWS, EIGHT poses in equal cells. Large wide source sheet, ideally3584x1568 with enough native detail for a600px standing figure; retain clear detail at180px catalog and72px game height.\nROW1 FOUR STANDING FIRE poses:1 aimed gun level right at chest/shoulder height, two hands, elbows comfortably braced, both boot soles planted;2 small restrained recoil in hands/forearms and upper torso;3 settle;4 return to first aiming posture. Same compact weapon as trial, no added unfolded stock. Head, cape and planted feet remain steady, muzzle tip nearly fixed.\nROW2 FOUR KNEELING FIRE poses: right knee on ground and right boot behind, LEFT foot planted forward and left knee up. Same head size and body scale as standing row, kneeling height around72% of standing height. Aim the same compact gun level right from a stable two-handed grip. Four phases:1 aim;2 slight recoil;3 settle;4 recover. Cape folds behind the bent legs, retaining its camouflage and open front; white socks and ankle boots remain distinguishable. Not a two-foot squat. Keep all head and ground contact locations registered.",
+      "toolFile": "C:/Users/Lenovo/.codex/generated_images/01a23d1a-53e2-76f0-9bfb-259f1b5fe6fc/exec-493f07bb-f25f-4b7c-9096-63d4cc07b058.png"
+    },
+    {
+      "source": "walk-poses.png",
+      "tool": "OpenAI built-in image_gen",
+      "references": [
+        "trial.png"
+      ],
+      "requestedFrames": 8,
+      "prompt": "Create new sprite animation poses of EXACTLY THE SAME ADULT YUGOSLAV PARTISAN WOMAN in the attached trial reference. Continue her identity and drawing style, do not redesign her. Preserve short loose BLACK wavy bob hair, gray-green folded side cap with tiny red star ONLY on the cap's physical FRONT, adult calm serious face and ordinary lean adult proportions; dark FOREST-GREEN four-pocket tunic with CREAM shirt collar; narrow tan shoulder strap and brown leather pouch; gray-brown belt with ROUND SILVERY buckle; BROWN loose BELOW-KNEE riding breeches; thick OFF-WHITE calf stockings and BROWN LACE-UP ANKLE BOOTS. She does NOT wear tall boots, a helmet, green trousers, a bun or a long rifle.\nKeep her TAN/OLIVE/DARK-GREEN angular camouflage shelter CAPE draped over both shoulders, open in front, with hanging side/back tails below the knees. The tunic is PLAIN dark green, not camouflage. Cape follows the body and gravity in every pose, folding naturally behind or beside limbs, never disappearing or sprouting extra limbs, not hovering independently or obscuring necessary hand grips.\nKeep the SAME compact submachine gun from the trial: dark metal, short boxy receiver and grip, perforated barrel jacket, straight box magazine. Do not replace with an MP40, rifle, drum magazine, assault rifle or modern gun. Preserve visible gun length and magazine shape across ALL poses. Both hands grip the same coherent weapon, trigger hand at grip and support hand under fore-end; any rear stock stays as in the trial, do not invent a new large wooden butt.\nSame crisp, restrained realistic PIXEL-ART STYLE with deliberately stepped edges, flat muted earth-color clusters and two or three shades per material, selective thin dark contours, readable face and hands. New native pixel detail, NOT merely upscaled small raster, not smooth vector drawing, photorealism, painting, noisy detail, anime, childlike or chibi anatomy. All figures are RIGHT-FACING side view at constant anatomical scale, head size and garment proportions, no front-facing torso or camera orbit.\nEach cell aspect256:224, whole body, entire gun, stockings, both boots and all cape tails fit safely inside, generous transparent gaps around every figure. True transparent alpha including spaces around hands, between legs and around cape folds. No floor strip, ground line, scene, background, cast shadow, labels, lettering, grid or extra objects. No muzzle flash, cartridges, smoke, projectiles or particles; game handles effects separately.\n\nEXACTLY FOUR COLUMNS and TWO ROWS, EIGHT consecutive frames of ONE complete ordinary WALK CYCLE right, read first row then second. Equal cells, ideally3584x1568 source. Same compact gun held at waist low ready, quiet stable two-hand grip. Head and torso nearly stationary within the cell, modest natural bob; cape tails sway slightly with steps and retain gravity, not identical rigid cloak or flaring wings.\n1 LEFT foot forward heel contact, right behind toe-off;2 weight moves onto planted left leg and right heel rises;3 right leg passes the planted left leg with knee gently bent;4 right foot advances while left heel lifts;5 RIGHT foot forward heel contact and left behind toe-off;6 weight onto right foot and left heel lifts;7 left leg passes planted right leg;8 left foot advances into the next LEFT contact matching frame1.\nMake near and far leg overlap and shading distinguishable: eight phases, NOT the same four poses copied twice. Both feet alternate honestly, no moonwalking, running, kicking or marching. Same ground baseline, same head and leg scale, no foot sliding in support phase. Cape must not conceal the entire far leg. All stockings, boots, cape tails and barrel fit inside each cell.",
+      "toolFile": "C:/Users/Lenovo/.codex/generated_images/01a23d1a-53e2-76f0-9bfb-259f1b5fe6fc/exec-91b479de-6921-4877-b640-89663cf6b2a3.png"
+    },
+    {
+      "source": "rise-poses.png",
+      "tool": "OpenAI built-in image_gen",
+      "references": [
+        "trial.png"
+      ],
+      "requestedFrames": 4,
+      "prompt": "Create new sprite animation poses of EXACTLY THE SAME ADULT YUGOSLAV PARTISAN WOMAN in the attached trial reference. Continue her identity and drawing style, do not redesign her. Preserve short loose BLACK wavy bob hair, gray-green folded side cap with tiny red star ONLY on the cap's physical FRONT, adult calm serious face and ordinary lean adult proportions; dark FOREST-GREEN four-pocket tunic with CREAM shirt collar; narrow tan shoulder strap and brown leather pouch; gray-brown belt with ROUND SILVERY buckle; BROWN loose BELOW-KNEE riding breeches; thick OFF-WHITE calf stockings and BROWN LACE-UP ANKLE BOOTS. She does NOT wear tall boots, a helmet, green trousers, a bun or a long rifle.\nKeep her TAN/OLIVE/DARK-GREEN angular camouflage shelter CAPE draped over both shoulders, open in front, with hanging side/back tails below the knees. The tunic is PLAIN dark green, not camouflage. Cape follows the body and gravity in every pose, folding naturally behind or beside limbs, never disappearing or sprouting extra limbs, not hovering independently or obscuring necessary hand grips.\nKeep the SAME compact submachine gun from the trial: dark metal, short boxy receiver and grip, perforated barrel jacket, straight box magazine. Do not replace with an MP40, rifle, drum magazine, assault rifle or modern gun. Preserve visible gun length and magazine shape across ALL poses. Both hands grip the same coherent weapon, trigger hand at grip and support hand under fore-end; any rear stock stays as in the trial, do not invent a new large wooden butt.\nSame crisp, restrained realistic PIXEL-ART STYLE with deliberately stepped edges, flat muted earth-color clusters and two or three shades per material, selective thin dark contours, readable face and hands. New native pixel detail, NOT merely upscaled small raster, not smooth vector drawing, photorealism, painting, noisy detail, anime, childlike or chibi anatomy. All figures are RIGHT-FACING side view at constant anatomical scale, head size and garment proportions, no front-facing torso or camera orbit.\nEach cell aspect256:224, whole body, entire gun, stockings, both boots and all cape tails fit safely inside, generous transparent gaps around every figure. True transparent alpha including spaces around hands, between legs and around cape folds. No floor strip, ground line, scene, background, cast shadow, labels, lettering, grid or extra objects. No muzzle flash, cartridges, smoke, projectiles or particles; game handles effects separately.\n\nEXACTLY TWO COLUMNS and TWO ROWS, FOUR consecutive poses rising from a ONE-KNEE kneel to the exact standing LOW-READY trial pose; read left to right then next row. Large square-ish source with600px native standing detail. Constant head size and anatomical scale.\n1 right knee down and right boot behind, LEFT foot planted ahead, gun aimed level right at chest height, around72% standing height;\n2 lower gun to waist, lean forward while left leg takes weight, begin lifting right knee;\n3 hips rise, legs extend, rear right foot comes forward to regain a balanced two-foot stance, gun secure at waist;\n4 EXACT standing trial posture with both soles down, gun low ready, same cap, black loose hair, tunic, white socks, ankle boots and cape.\nDo not shrink the kneeling figure or stretch her torso to achieve height. Keep the front support foot in place through rising; cape lifts with shoulders and slides over the back leg, never vanishes, no clipped heels or barrel.",
+      "toolFile": "C:/Users/Lenovo/.codex/generated_images/01a23d1a-53e2-76f0-9bfb-259f1b5fe6fc/exec-bf0ac7ca-7fce-49d5-981f-5bd772f75b59.png"
+    },
+    {
+      "source": "hit-poses.png",
+      "tool": "OpenAI built-in image_gen",
+      "references": [
+        "trial.png"
+      ],
+      "requestedFrames": 8,
+      "prompt": "Create new sprite animation poses of EXACTLY THE SAME ADULT YUGOSLAV PARTISAN WOMAN in the attached trial reference. Continue her identity and drawing style, do not redesign her. Preserve short loose BLACK wavy bob hair, gray-green folded side cap with tiny red star ONLY on the cap's physical FRONT, adult calm serious face and ordinary lean adult proportions; dark FOREST-GREEN four-pocket tunic with CREAM shirt collar; narrow tan shoulder strap and brown leather pouch; gray-brown belt with ROUND SILVERY buckle; BROWN loose BELOW-KNEE riding breeches; thick OFF-WHITE calf stockings and BROWN LACE-UP ANKLE BOOTS. She does NOT wear tall boots, a helmet, green trousers, a bun or a long rifle.\nKeep her TAN/OLIVE/DARK-GREEN angular camouflage shelter CAPE draped over both shoulders, open in front, with hanging side/back tails below the knees. The tunic is PLAIN dark green, not camouflage. Cape follows the body and gravity in every pose, folding naturally behind or beside limbs, never disappearing or sprouting extra limbs, not hovering independently or obscuring necessary hand grips.\nKeep the SAME compact submachine gun from the trial: dark metal, short boxy receiver and grip, perforated barrel jacket, straight box magazine. Do not replace with an MP40, rifle, drum magazine, assault rifle or modern gun. Preserve visible gun length and magazine shape across ALL poses. Both hands grip the same coherent weapon, trigger hand at grip and support hand under fore-end; any rear stock stays as in the trial, do not invent a new large wooden butt.\nSame crisp, restrained realistic PIXEL-ART STYLE with deliberately stepped edges, flat muted earth-color clusters and two or three shades per material, selective thin dark contours, readable face and hands. New native pixel detail, NOT merely upscaled small raster, not smooth vector drawing, photorealism, painting, noisy detail, anime, childlike or chibi anatomy. All figures are RIGHT-FACING side view at constant anatomical scale, head size and garment proportions, no front-facing torso or camera orbit.\nEach cell aspect256:224, whole body, entire gun, stockings, both boots and all cape tails fit safely inside, generous transparent gaps around every figure. True transparent alpha including spaces around hands, between legs and around cape folds. No floor strip, ground line, scene, background, cast shadow, labels, lettering, grid or extra objects. No muzzle flash, cartridges, smoke, projectiles or particles; game handles effects separately.\n\nEXACTLY FOUR COLUMNS and TWO ROWS, EIGHT nonfatal hit reaction poses, same adult woman and exact gun/cape. Constant anatomical scale and head size.\nROW1 FOUR STANDING HIT phases from low-ready trial posture:1 small shoulder jolt;2 knees flex modestly and torso braces backward;3 regain balance;4 recover upright at low ready. Both hands keep the same compact gun securely. Feet stay grounded.\nROW2 FOUR KNEELING HIT phases: right knee down, LEFT boot forward, compact gun aimed level right;1 shoulder jolt;2 slight bow/bracing while retaining knee support;3 recover balance;4 return to exact kneeling aim. Cape drapes naturally behind and around legs without concealing their anatomy.\nA SMALL dark crimson non-graphic mark on UPPER CHEST of the plain green tunic remains in the SAME physical place through all frames; if cape/arm hides it, leave it occluded rather than moving it onto an arm. No scattered blood that changes location, no gore, exposed anatomy, pain closeup, effects or bullets.",
+      "toolFile": "C:/Users/Lenovo/.codex/generated_images/01a23d1a-53e2-76f0-9bfb-259f1b5fe6fc/exec-5df450d5-6ece-4021-a513-a3628935ed31.png"
+    },
+    {
+      "source": "fall-poses.png",
+      "tool": "OpenAI built-in image_gen",
+      "references": [
+        "trial.png"
+      ],
+      "requestedFrames": 8,
+      "prompt": "Create new sprite animation poses of EXACTLY THE SAME ADULT YUGOSLAV PARTISAN WOMAN in the attached trial reference. Continue her identity and drawing style, do not redesign her. Preserve short loose BLACK wavy bob hair, gray-green folded side cap with tiny red star ONLY on the cap's physical FRONT, adult calm serious face and ordinary lean adult proportions; dark FOREST-GREEN four-pocket tunic with CREAM shirt collar; narrow tan shoulder strap and brown leather pouch; gray-brown belt with ROUND SILVERY buckle; BROWN loose BELOW-KNEE riding breeches; thick OFF-WHITE calf stockings and BROWN LACE-UP ANKLE BOOTS. She does NOT wear tall boots, a helmet, green trousers, a bun or a long rifle.\nKeep her TAN/OLIVE/DARK-GREEN angular camouflage shelter CAPE draped over both shoulders, open in front, with hanging side/back tails below the knees. The tunic is PLAIN dark green, not camouflage. Cape follows the body and gravity in every pose, folding naturally behind or beside limbs, never disappearing or sprouting extra limbs, not hovering independently or obscuring necessary hand grips.\nKeep the SAME compact submachine gun from the trial: dark metal, short boxy receiver and grip, perforated barrel jacket, straight box magazine. Do not replace with an MP40, rifle, drum magazine, assault rifle or modern gun. Preserve visible gun length and magazine shape across ALL poses. Both hands grip the same coherent weapon, trigger hand at grip and support hand under fore-end; any rear stock stays as in the trial, do not invent a new large wooden butt.\nSame crisp, restrained realistic PIXEL-ART STYLE with deliberately stepped edges, flat muted earth-color clusters and two or three shades per material, selective thin dark contours, readable face and hands. New native pixel detail, NOT merely upscaled small raster, not smooth vector drawing, photorealism, painting, noisy detail, anime, childlike or chibi anatomy. All figures are RIGHT-FACING side view at constant anatomical scale, head size and garment proportions, no front-facing torso or camera orbit.\nEach cell aspect256:224, whole body, entire gun, stockings, both boots and all cape tails fit safely inside, generous transparent gaps around every figure. True transparent alpha including spaces around hands, between legs and around cape folds. No floor strip, ground line, scene, background, cast shadow, labels, lettering, grid or extra objects. No muzzle flash, cartridges, smoke, projectiles or particles; game handles effects separately.\n\nEXACTLY FOUR COLUMNS and TWO ROWS, EIGHT complete non-graphic stylized game defeat poses. Same adult anatomy and constant head/limb scale, same compact gun and cape. Large wide source, generous padding so FULL HORIZONTAL ADULT BODY fits its cell without overlapping neighbours; do not shrink a lying body to fit.\nROW1 FOUR phases FALLING FROM ONE-KNEE KNEEL:1 kneeling aim posture recoils and starts losing balance;2 hip drops sideways and torso tilts, near hand attempts to brace;3 comes low onto hip and elbow, legs extend naturally;4 limp final body lying on its side with head at LEFT and boots at RIGHT.\nROW2 FOUR phases FALLING FROM STANDING:1 standing low-ready hit, torso recoils and knees soften;2 knees buckle with shoulders tilting backward;3 collapses onto hip and forearm near ground;4 EXACT SAME final side-lying body as row1 final.\nIMPORTANT FINAL POSE: head rests DIRECTLY ON GROUND, jaw slightly slack/parted, eyes closed, no smile. NOT a sleeping pose. Do NOT put a folded forearm or hand under the head as a pillow. Near arm lies loosely forward along the floor, fingers relaxed and open; other arm rests limply over waist or behind torso. Two complete anatomically coherent arms and legs only. Legs asymmetrical, one knee mildly bent, white stockings and brown ankle boots clearly readable. The camouflage cape folds against and under the shoulder/back/hips on the ground, not covering the whole body and not puffed up. Compact gun lies naturally beside the slack hands, same intact barrel and box magazine; it is not actively held.\nA small dark-crimson upper-chest tunic wound stays at the SAME physical place through the fall; slight dark-red stain in clothing and a SMALL dark-red/brown smear beneath final body. Non-graphic only, no gore, exposed anatomy, dismemberment or suffering closeup. No growing gun, extra boots, disconnected hands, shrunken head or sleeping smile.",
+      "toolFile": "C:/Users/Lenovo/.codex/generated_images/01a23d1a-53e2-76f0-9bfb-259f1b5fe6fc/exec-409c7f08-6ea6-40f2-9ec9-63b33f8ec6a3.png"
+    }
+  ],
+  "preparedAtlas": {
+    "primary": {
+      "columns": 8,
+      "rows": 5,
+      "size": [
+        2112,
+        1160
+      ],
+      "src": "assets/images/game-ready/vojnici/partizanka-ogrtac/primary.webp"
+    },
+    "standing": {
+      "columns": 4,
+      "rows": 2,
+      "size": [
+        1056,
+        464
+      ],
+      "src": "assets/images/game-ready/vojnici/partizanka-ogrtac/standing.webp"
+    },
+    "frames": 44,
+    "clips": {
+      "crouch": {
+        "sheet": "primary",
+        "row": 0,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "ms": [
+          350,
+          350,
+          350,
+          350
+        ],
+        "loop": true
+      },
+      "crouchAttack": {
+        "sheet": "primary",
+        "row": 0,
+        "columns": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "ms": [
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "standUp": {
+        "sheet": "primary",
+        "row": 1,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "ms": [
+          160,
+          140,
+          140,
+          160
+        ]
+      },
+      "crouchHit": {
+        "sheet": "primary",
+        "row": 1,
+        "columns": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "ms": [
+          80,
+          80,
+          80,
+          80
+        ]
+      },
+      "walk": {
+        "sheet": "primary",
+        "row": 2,
+        "columns": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "ms": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        "loop": true
+      },
+      "crouchDead": {
+        "sheet": "primary",
+        "row": 3,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "ms": [
+          100,
+          180,
+          200,
+          280
+        ]
+      },
+      "dead": {
+        "sheet": "primary",
+        "row": 3,
+        "columns": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "ms": [
+          100,
+          180,
+          200,
+          280
+        ]
+      },
+      "hit": {
+        "sheet": "primary",
+        "row": 4,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "ms": [
+          80,
+          80,
+          80,
+          80
+        ]
+      },
+      "idle": {
+        "sheet": "standing",
+        "row": 0,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "ms": [
+          700,
+          700,
+          700,
+          700
+        ],
+        "loop": true
+      },
+      "attack": {
+        "sheet": "standing",
+        "row": 1,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "ms": [
+          90,
+          70,
+          120,
+          120
+        ]
+      }
+    }
+  },
+  "muzzles": {
+    "standingAttack": {
+      "registered": [
+        189,
+        56
+      ],
+      "measuredFrames": [
+        [
+          189,
+          56
+        ],
+        [
+          188,
+          57
+        ],
+        [
+          189,
+          56
+        ],
+        [
+          189,
+          56
+        ]
+      ]
+    },
+    "crouchAttack": {
+      "registered": [
+        205,
+        109
+      ],
+      "measuredFrames": [
+        [
+          205,
+          109
+        ],
+        [
+          202,
+          111
+        ],
+        [
+          204,
+          109
+        ],
+        [
+          205,
+          109
+        ]
+      ]
+    }
+  },
+  "registration": {
+    "cell": [
+      256,
+      224
+    ],
+    "gutter": 4,
+    "anchor": [
+      128,
+      196
+    ],
+    "bounds": [
+      28,
+      -4,
+      228,
+      196
+    ],
+    "standingPixels": 180,
+    "idle": "Exact trial-180.png reused in four slots; kneeling idle repeats one registered kneeling aim. The atlas has 44 slots, not 44 distinct new paintings.",
+    "recoil": "Standing and kneeling firing clips use generated source columns 0,2,3,0 to keep the gun level and return exactly to the aimed pose.",
+    "transitions": "Rising begins at exact crouch idle and finishes at exact standing idle. Both falls finish in the same relaxed side-lying pose with head on the ground.",
+    "catalogSimulation": "Existing SideSoldier skirmisher body and an existing submachine-gunner firing preset are reused solely to exercise art. The firearm label is unset; no historical model or weapon statistics are asserted.",
+    "preparationFile": "preparation.json"
+  },
+  "animationPreviewSequence": [
+    {
+      "sheet": "standing",
+      "row": 0,
+      "cols": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "delays": [
+        70,
+        70,
+        70,
+        70
+      ]
+    },
+    {
+      "sheet": "standing",
+      "row": 1,
+      "cols": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "delays": [
+        9,
+        7,
+        12,
+        40
+      ]
+    },
+    {
+      "sheet": "primary",
+      "row": 1,
+      "cols": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "delays": [
+        16,
+        14,
+        14,
+        40
+      ]
+    },
+    {
+      "sheet": "primary",
+      "row": 0,
+      "cols": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "delays": [
+        35,
+        35,
+        35,
+        35
+      ]
+    },
+    {
+      "sheet": "primary",
+      "row": 0,
+      "cols": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "delays": [
+        10,
+        10,
+        10,
+        40
+      ]
+    },
+    {
+      "sheet": "primary",
+      "row": 1,
+      "cols": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "delays": [
+        8,
+        8,
+        8,
+        40
+      ]
+    },
+    {
+      "sheet": "primary",
+      "row": 1,
+      "cols": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "delays": [
+        16,
+        14,
+        14,
+        40
+      ]
+    },
+    {
+      "sheet": "primary",
+      "row": 2,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "delays": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "sheet": "primary",
+      "row": 2,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "delays": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "sheet": "primary",
+      "row": 4,
+      "cols": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "delays": [
+        8,
+        8,
+        8,
+        40
+      ]
+    },
+    {
+      "sheet": "primary",
+      "row": 3,
+      "cols": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "delays": [
+        10,
+        18,
+        20,
+        100
+      ]
+    },
+    {
+      "sheet": "primary",
+      "row": 3,
+      "cols": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "delays": [
+        10,
+        18,
+        20,
+        100
+      ]
+    }
+  ],
+  "remaining": "Owner reviews catalog playback. Historical identification of the illustrated submachine gun and game-level integration remain open; this art is not labeled MP40."
+}

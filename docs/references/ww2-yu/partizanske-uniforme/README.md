@@ -7,7 +7,7 @@ Vlasnik je 22. 11. 2026. dostavio ove crteže iz knjiga o uniformama kao referen
 | `uniforme1.jpg` | Siva kratka civilna bluza/kaput sa širokom kragnom i dva reda dugmadi, tamne pantalone, triglavka sa trobojkom i petokrakom, opasač i fišeklije; zasebno su nacrtani činovi i odlikovanje. |
 | `uniforme2.jpg` | Sivo-plava i oker uniforma mitraljezaca. |
 | `uniforme3.jpg` | Siva košulja, svetle pantalone, redenici i brkovi. |
-| `uniforme5.jpg` | Ženske maslinaste i tamnozelene uniforme, titovke, pantalone i terenska oprema. |
+| `uniforme5.jpg` | Samo figura 3 desno je jugoslovenska partizanka: kratka crna kosa, sivomaslinasta kapa sa petokrakom, tamnozelena bluza sa svetlom kragnom, maskirni ogrtač, braon pantalone ispod kolena, svetle čarape i niske cokule, automat. Figure 1 i 2 su sovjetska bolničarka i potporučnica ratnog vazduhoplovstva, prema legendi slike; njihovu odeću i oznake ne prenositi na partizanke. Model automata nije potvrđen. |
 
 Prva slika odgovara tabli A „Slovene Partisan, Liberation Front, 1942” u [digitalnom izdanju](https://www.39-45.org/videos/3945/WAR073.pdf#page=35). [Opis table](https://www.39-45.org/videos/3945/WAR073.pdf#page=59) vezuje trobojku sa petokrakom (4) za kapu, a oznake 7–12 za različite činove na levom rukavu; ne nose se sve zajedno. Plava oznaka 13 u [indeksu](https://www.39-45.org/videos/3945/WAR073.pdf#page=66) pripada odlikovanjima. To je ilustrovana rekonstrukcija, ne ratna fotografija; iz nje se ne izvodi čin ili jedinica našeg lika. PDF je konsultovan kroz indeksirani tekst; lokalna kopija nije sačuvana jer preuzimanje vraća HTTP 403.
 

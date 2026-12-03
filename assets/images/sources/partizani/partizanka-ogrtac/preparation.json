@@ -1,0 +1,1504 @@
+{
+  "tool": "ImageMagick 7",
+  "alphaThreshold": "50% (128/255)",
+  "connectivity": 8,
+  "method": "Keep the whole connected silhouette of each generated pose, intersect its component mask with the original thresholded alpha to preserve enclosed gaps, then transfer the mask to source RGBA. Discard detached stray edge fragments, not body pixels. Trim and register the complete isolated pose rather than slicing a regular grid.",
+  "methodReference": "https://imagemagick.org/connected-components/",
+  "preventiveCheck": "Generated figures can overlap cell boundaries in X or Y while remaining separate silhouettes. Fixed grid cuts truncate capes or include a neighbouring pose. Check connected-component bounds and retain original alpha holes before packing.",
+  "maskRecipe": [
+    "magick",
+    "SOURCE",
+    "-alpha",
+    "extract",
+    "-threshold",
+    "50%",
+    "(",
+    "+clone",
+    "-define",
+    "connected-components:keep-ids=ID",
+    "-define",
+    "connected-components:mean-color=true",
+    "-connected-components",
+    "8",
+    ")",
+    "-compose",
+    "Multiply",
+    "-composite",
+    "-depth",
+    "8",
+    "MASK.png"
+  ],
+  "isolateRecipe": [
+    "magick",
+    "SOURCE",
+    "-alpha",
+    "off",
+    "MASK.png",
+    "-compose",
+    "CopyOpacity",
+    "-composite",
+    "-trim",
+    "+repage",
+    "ISOLATED.png"
+  ],
+  "components": [
+    {
+      "source": "combat-poses.png",
+      "key": "combat",
+      "row": 0,
+      "col": 0,
+      "id": 1,
+      "mask": "combat-0-0.png",
+      "isolated": "combat-0-0.png"
+    },
+    {
+      "source": "combat-poses.png",
+      "key": "combat",
+      "row": 0,
+      "col": 1,
+      "id": 3,
+      "mask": "combat-0-1.png",
+      "isolated": "combat-0-1.png"
+    },
+    {
+      "source": "combat-poses.png",
+      "key": "combat",
+      "row": 0,
+      "col": 2,
+      "id": 4,
+      "mask": "combat-0-2.png",
+      "isolated": "combat-0-2.png"
+    },
+    {
+      "source": "combat-poses.png",
+      "key": "combat",
+      "row": 0,
+      "col": 3,
+      "id": 2,
+      "mask": "combat-0-3.png",
+      "isolated": "combat-0-3.png"
+    },
+    {
+      "source": "combat-poses.png",
+      "key": "combat",
+      "row": 1,
+      "col": 0,
+      "id": 8,
+      "mask": "combat-1-0.png",
+      "isolated": "combat-1-0.png"
+    },
+    {
+      "source": "combat-poses.png",
+      "key": "combat",
+      "row": 1,
+      "col": 1,
+      "id": 7,
+      "mask": "combat-1-1.png",
+      "isolated": "combat-1-1.png"
+    },
+    {
+      "source": "combat-poses.png",
+      "key": "combat",
+      "row": 1,
+      "col": 2,
+      "id": 10,
+      "mask": "combat-1-2.png",
+      "isolated": "combat-1-2.png"
+    },
+    {
+      "source": "combat-poses.png",
+      "key": "combat",
+      "row": 1,
+      "col": 3,
+      "id": 9,
+      "mask": "combat-1-3.png",
+      "isolated": "combat-1-3.png"
+    },
+    {
+      "source": "walk-poses.png",
+      "key": "walk",
+      "row": 0,
+      "col": 0,
+      "id": 1,
+      "mask": "walk-0-0.png",
+      "isolated": "walk-0-0.png"
+    },
+    {
+      "source": "walk-poses.png",
+      "key": "walk",
+      "row": 0,
+      "col": 1,
+      "id": 2,
+      "mask": "walk-0-1.png",
+      "isolated": "walk-0-1.png"
+    },
+    {
+      "source": "walk-poses.png",
+      "key": "walk",
+      "row": 0,
+      "col": 2,
+      "id": 3,
+      "mask": "walk-0-2.png",
+      "isolated": "walk-0-2.png"
+    },
+    {
+      "source": "walk-poses.png",
+      "key": "walk",
+      "row": 0,
+      "col": 3,
+      "id": 4,
+      "mask": "walk-0-3.png",
+      "isolated": "walk-0-3.png"
+    },
+    {
+      "source": "walk-poses.png",
+      "key": "walk",
+      "row": 1,
+      "col": 0,
+      "id": 6,
+      "mask": "walk-1-0.png",
+      "isolated": "walk-1-0.png"
+    },
+    {
+      "source": "walk-poses.png",
+      "key": "walk",
+      "row": 1,
+      "col": 1,
+      "id": 7,
+      "mask": "walk-1-1.png",
+      "isolated": "walk-1-1.png"
+    },
+    {
+      "source": "walk-poses.png",
+      "key": "walk",
+      "row": 1,
+      "col": 2,
+      "id": 8,
+      "mask": "walk-1-2.png",
+      "isolated": "walk-1-2.png"
+    },
+    {
+      "source": "walk-poses.png",
+      "key": "walk",
+      "row": 1,
+      "col": 3,
+      "id": 9,
+      "mask": "walk-1-3.png",
+      "isolated": "walk-1-3.png"
+    },
+    {
+      "source": "rise-poses.png",
+      "key": "rise",
+      "row": 0,
+      "col": 0,
+      "id": 2,
+      "mask": "rise-0-0.png",
+      "isolated": "rise-0-0.png"
+    },
+    {
+      "source": "rise-poses.png",
+      "key": "rise",
+      "row": 0,
+      "col": 1,
+      "id": 1,
+      "mask": "rise-0-1.png",
+      "isolated": "rise-0-1.png"
+    },
+    {
+      "source": "rise-poses.png",
+      "key": "rise",
+      "row": 1,
+      "col": 0,
+      "id": 5,
+      "mask": "rise-1-0.png",
+      "isolated": "rise-1-0.png"
+    },
+    {
+      "source": "rise-poses.png",
+      "key": "rise",
+      "row": 1,
+      "col": 1,
+      "id": 4,
+      "mask": "rise-1-1.png",
+      "isolated": "rise-1-1.png"
+    },
+    {
+      "source": "hit-poses.png",
+      "key": "hits",
+      "row": 0,
+      "col": 0,
+      "id": 1,
+      "mask": "hits-0-0.png",
+      "isolated": "hits-0-0.png"
+    },
+    {
+      "source": "hit-poses.png",
+      "key": "hits",
+      "row": 0,
+      "col": 1,
+      "id": 4,
+      "mask": "hits-0-1.png",
+      "isolated": "hits-0-1.png"
+    },
+    {
+      "source": "hit-poses.png",
+      "key": "hits",
+      "row": 0,
+      "col": 2,
+      "id": 3,
+      "mask": "hits-0-2.png",
+      "isolated": "hits-0-2.png"
+    },
+    {
+      "source": "hit-poses.png",
+      "key": "hits",
+      "row": 0,
+      "col": 3,
+      "id": 2,
+      "mask": "hits-0-3.png",
+      "isolated": "hits-0-3.png"
+    },
+    {
+      "source": "hit-poses.png",
+      "key": "hits",
+      "row": 1,
+      "col": 0,
+      "id": 7,
+      "mask": "hits-1-0.png",
+      "isolated": "hits-1-0.png"
+    },
+    {
+      "source": "hit-poses.png",
+      "key": "hits",
+      "row": 1,
+      "col": 1,
+      "id": 10,
+      "mask": "hits-1-1.png",
+      "isolated": "hits-1-1.png"
+    },
+    {
+      "source": "hit-poses.png",
+      "key": "hits",
+      "row": 1,
+      "col": 2,
+      "id": 8,
+      "mask": "hits-1-2.png",
+      "isolated": "hits-1-2.png"
+    },
+    {
+      "source": "hit-poses.png",
+      "key": "hits",
+      "row": 1,
+      "col": 3,
+      "id": 9,
+      "mask": "hits-1-3.png",
+      "isolated": "hits-1-3.png"
+    },
+    {
+      "source": "fall-poses.png",
+      "key": "falls",
+      "row": 0,
+      "col": 0,
+      "id": 1,
+      "mask": "falls-0-0.png",
+      "isolated": "falls-0-0.png"
+    },
+    {
+      "source": "fall-poses.png",
+      "key": "falls",
+      "row": 0,
+      "col": 1,
+      "id": 2,
+      "mask": "falls-0-1.png",
+      "isolated": "falls-0-1.png"
+    },
+    {
+      "source": "fall-poses.png",
+      "key": "falls",
+      "row": 0,
+      "col": 2,
+      "id": 3,
+      "mask": "falls-0-2.png",
+      "isolated": "falls-0-2.png"
+    },
+    {
+      "source": "fall-poses.png",
+      "key": "falls",
+      "row": 0,
+      "col": 3,
+      "id": 4,
+      "mask": "falls-0-3.png",
+      "isolated": "falls-0-3.png"
+    },
+    {
+      "source": "fall-poses.png",
+      "key": "falls",
+      "row": 1,
+      "col": 0,
+      "id": 8,
+      "mask": "falls-1-0.png",
+      "isolated": "falls-1-0.png"
+    },
+    {
+      "source": "fall-poses.png",
+      "key": "falls",
+      "row": 1,
+      "col": 1,
+      "id": 9,
+      "mask": "falls-1-1.png",
+      "isolated": "falls-1-1.png"
+    },
+    {
+      "source": "fall-poses.png",
+      "key": "falls",
+      "row": 1,
+      "col": 2,
+      "id": 10,
+      "mask": "falls-1-2.png",
+      "isolated": "falls-1-2.png"
+    },
+    {
+      "source": "fall-poses.png",
+      "key": "falls",
+      "row": 1,
+      "col": 3,
+      "id": 11,
+      "mask": "falls-1-3.png",
+      "isolated": "falls-1-3.png"
+    }
+  ],
+  "cell": [
+    256,
+    224
+  ],
+  "gutter": 4,
+  "anchor": [
+    128,
+    196
+  ],
+  "standingPixels": 180,
+  "frames": [
+    {
+      "sheet": "primary",
+      "row": 0,
+      "col": 0,
+      "source": "combat-poses.png",
+      "componentId": 8,
+      "sourceBounds": [
+        62,
+        529,
+        397,
+        824
+      ],
+      "sourceOpaqueArea": 46253,
+      "isolated": "combat-1-0.png",
+      "scale": 0.4406779661016949,
+      "size": [
+        148,
+        130
+      ],
+      "placement": [
+        58,
+        66
+      ],
+      "file": "primary-0-0.png",
+      "muzzle": [
+        205,
+        109
+      ]
+    },
+    {
+      "sheet": "primary",
+      "row": 0,
+      "col": 1,
+      "source": "combat-poses.png",
+      "componentId": 8,
+      "sourceBounds": [
+        62,
+        529,
+        397,
+        824
+      ],
+      "sourceOpaqueArea": 46253,
+      "isolated": "combat-1-0.png",
+      "scale": 0.4406779661016949,
+      "size": [
+        148,
+        130
+      ],
+      "placement": [
+        58,
+        66
+      ],
+      "file": "primary-0-1.png",
+      "muzzle": [
+        205,
+        109
+      ]
+    },
+    {
+      "sheet": "primary",
+      "row": 0,
+      "col": 2,
+      "source": "combat-poses.png",
+      "componentId": 8,
+      "sourceBounds": [
+        62,
+        529,
+        397,
+        824
+      ],
+      "sourceOpaqueArea": 46253,
+      "isolated": "combat-1-0.png",
+      "scale": 0.4406779661016949,
+      "size": [
+        148,
+        130
+      ],
+      "placement": [
+        58,
+        66
+      ],
+      "file": "primary-0-2.png",
+      "muzzle": [
+        205,
+        109
+      ]
+    },
+    {
+      "sheet": "primary",
+      "row": 0,
+      "col": 3,
+      "source": "combat-poses.png",
+      "componentId": 8,
+      "sourceBounds": [
+        62,
+        529,
+        397,
+        824
+      ],
+      "sourceOpaqueArea": 46253,
+      "isolated": "combat-1-0.png",
+      "scale": 0.4406779661016949,
+      "size": [
+        148,
+        130
+      ],
+      "placement": [
+        58,
+        66
+      ],
+      "file": "primary-0-3.png",
+      "muzzle": [
+        205,
+        109
+      ]
+    },
+    {
+      "sheet": "primary",
+      "row": 0,
+      "col": 4,
+      "source": "combat-poses.png",
+      "componentId": 8,
+      "sourceBounds": [
+        62,
+        529,
+        397,
+        824
+      ],
+      "sourceOpaqueArea": 46253,
+      "isolated": "combat-1-0.png",
+      "scale": 0.4406779661016949,
+      "size": [
+        148,
+        130
+      ],
+      "placement": [
+        58,
+        66
+      ],
+      "file": "primary-0-4.png",
+      "muzzle": [
+        205,
+        109
+      ]
+    },
+    {
+      "sheet": "primary",
+      "row": 0,
+      "col": 5,
+      "source": "combat-poses.png",
+      "componentId": 10,
+      "sourceBounds": [
+        1013,
+        531,
+        1335,
+        823
+      ],
+      "sourceOpaqueArea": 46411,
+      "isolated": "combat-1-2.png",
+      "scale": 0.4406779661016949,
+      "size": [
+        142,
+        129
+      ],
+      "placement": [
+        61,
+        67
+      ],
+      "file": "primary-0-5.png",
+      "muzzle": [
+        202,
+        110
+      ]
+    },
+    {
+      "sheet": "primary",
+      "row": 0,
+      "col": 6,
+      "source": "combat-poses.png",
+      "componentId": 9,
+      "sourceBounds": [
+        1486,
+        529,
+        1818,
+        824
+      ],
+      "sourceOpaqueArea": 46033,
+      "isolated": "combat-1-3.png",
+      "scale": 0.4406779661016949,
+      "size": [
+        146,
+        130
+      ],
+      "placement": [
+        59,
+        66
+      ],
+      "file": "primary-0-6.png",
+      "muzzle": [
+        204,
+        109
+      ]
+    },
+    {
+      "sheet": "primary",
+      "row": 0,
+      "col": 7,
+      "source": "combat-poses.png",
+      "componentId": 8,
+      "sourceBounds": [
+        62,
+        529,
+        397,
+        824
+      ],
+      "sourceOpaqueArea": 46253,
+      "isolated": "combat-1-0.png",
+      "scale": 0.4406779661016949,
+      "size": [
+        148,
+        130
+      ],
+      "placement": [
+        58,
+        66
+      ],
+      "file": "primary-0-7.png",
+      "muzzle": [
+        205,
+        109
+      ]
+    },
+    {
+      "sheet": "primary",
+      "row": 1,
+      "col": 0,
+      "source": "combat-poses.png",
+      "componentId": 8,
+      "sourceBounds": [
+        62,
+        529,
+        397,
+        824
+      ],
+      "sourceOpaqueArea": 46253,
+      "isolated": "combat-1-0.png",
+      "scale": 0.4406779661016949,
+      "size": [
+        148,
+        130
+      ],
+      "placement": [
+        58,
+        66
+      ],
+      "file": "primary-1-0.png",
+      "muzzle": [
+        205,
+        109
+      ]
+    },
+    {
+      "sheet": "primary",
+      "row": 1,
+      "col": 1,
+      "source": "rise-poses.png",
+      "componentId": 1,
+      "sourceBounds": [
+        716,
+        30,
+        1099,
+        551
+      ],
+      "sourceOpaqueArea": 94784,
+      "isolated": "rise-0-1.png",
+      "scale": 0.28938906752411575,
+      "size": [
+        111,
+        151
+      ],
+      "placement": [
+        81,
+        45
+      ],
+      "file": "primary-1-1.png",
+      "muzzle": null
+    },
+    {
+      "sheet": "primary",
+      "row": 1,
+      "col": 2,
+      "source": "rise-poses.png",
+      "componentId": 5,
+      "sourceBounds": [
+        168,
+        607,
+        516,
+        1224
+      ],
+      "sourceOpaqueArea": 102847,
+      "isolated": "rise-1-0.png",
+      "scale": 0.28938906752411575,
+      "size": [
+        101,
+        179
+      ],
+      "placement": [
+        82,
+        17
+      ],
+      "file": "primary-1-2.png",
+      "muzzle": null
+    },
+    {
+      "sheet": "primary",
+      "row": 1,
+      "col": 3,
+      "source": "trial-180.png",
+      "preparedReference": true,
+      "size": [
+        256,
+        224
+      ],
+      "file": "primary-1-3.png"
+    },
+    {
+      "sheet": "primary",
+      "row": 1,
+      "col": 4,
+      "source": "hit-poses.png",
+      "componentId": 7,
+      "sourceBounds": [
+        16,
+        732,
+        325,
+        1157
+      ],
+      "sourceOpaqueArea": 73261,
+      "isolated": "hits-1-0.png",
+      "scale": 0.3058823529411765,
+      "size": [
+        95,
+        130
+      ],
+      "placement": [
+        83,
+        66
+      ],
+      "file": "primary-1-4.png",
+      "muzzle": null
+    },
+    {
+      "sheet": "primary",
+      "row": 1,
+      "col": 5,
+      "source": "hit-poses.png",
+      "componentId": 10,
+      "sourceBounds": [
+        323,
+        755,
+        654,
+        1157
+      ],
+      "sourceOpaqueArea": 74347,
+      "isolated": "hits-1-1.png",
+      "scale": 0.3058823529411765,
+      "size": [
+        101,
+        123
+      ],
+      "placement": [
+        81,
+        73
+      ],
+      "file": "primary-1-5.png",
+      "muzzle": null
+    },
+    {
+      "sheet": "primary",
+      "row": 1,
+      "col": 6,
+      "source": "hit-poses.png",
+      "componentId": 8,
+      "sourceBounds": [
+        649,
+        738,
+        984,
+        1157
+      ],
+      "sourceOpaqueArea": 76295,
+      "isolated": "hits-1-2.png",
+      "scale": 0.3058823529411765,
+      "size": [
+        102,
+        128
+      ],
+      "placement": [
+        78,
+        68
+      ],
+      "file": "primary-1-6.png",
+      "muzzle": null
+    },
+    {
+      "sheet": "primary",
+      "row": 1,
+      "col": 7,
+      "source": "hit-poses.png",
+      "componentId": 9,
+      "sourceBounds": [
+        992,
+        738,
+        1323,
+        1157
+      ],
+      "sourceOpaqueArea": 75965,
+      "isolated": "hits-1-3.png",
+      "scale": 0.3058823529411765,
+      "size": [
+        101,
+        128
+      ],
+      "placement": [
+        81,
+        68
+      ],
+      "file": "primary-1-7.png",
+      "muzzle": null
+    },
+    {
+      "sheet": "primary",
+      "row": 2,
+      "col": 0,
+      "source": "walk-poses.png",
+      "componentId": 1,
+      "sourceBounds": [
+        126,
+        10,
+        370,
+        401
+      ],
+      "sourceOpaqueArea": 40832,
+      "isolated": "walk-0-0.png",
+      "scale": 0.46035805626598464,
+      "size": [
+        112,
+        180
+      ],
+      "placement": [
+        67,
+        16
+      ],
+      "file": "primary-2-0.png",
+      "muzzle": null
+    },
+    {
+      "sheet": "primary",
+      "row": 2,
+      "col": 1,
+      "source": "walk-poses.png",
+      "componentId": 2,
+      "sourceBounds": [
+        612,
+        10,
+        843,
+        399
+      ],
+      "sourceOpaqueArea": 38784,
+      "isolated": "walk-0-1.png",
+      "scale": 0.46035805626598464,
+      "size": [
+        106,
+        179
+      ],
+      "placement": [
+        72,
+        17
+      ],
+      "file": "primary-2-1.png",
+      "muzzle": null
+    },
+    {
+      "sheet": "primary",
+      "row": 2,
+      "col": 2,
+      "source": "walk-poses.png",
+      "componentId": 3,
+      "sourceBounds": [
+        1104,
+        10,
+        1317,
+        399
+      ],
+      "sourceOpaqueArea": 36706,
+      "isolated": "walk-0-2.png",
+      "scale": 0.46035805626598464,
+      "size": [
+        98,
+        179
+      ],
+      "placement": [
+        81,
+        17
+      ],
+      "file": "primary-2-2.png",
+      "muzzle": null
+    },
+    {
+      "sheet": "primary",
+      "row": 2,
+      "col": 3,
+      "source": "walk-poses.png",
+      "componentId": 4,
+      "sourceBounds": [
+        1578,
+        10,
+        1790,
+        401
+      ],
+      "sourceOpaqueArea": 37804,
+      "isolated": "walk-0-3.png",
+      "scale": 0.46035805626598464,
+      "size": [
+        98,
+        180
+      ],
+      "placement": [
+        81,
+        16
+      ],
+      "file": "primary-2-3.png",
+      "muzzle": null
+    },
+    {
+      "sheet": "primary",
+      "row": 2,
+      "col": 4,
+      "source": "walk-poses.png",
+      "componentId": 6,
+      "sourceBounds": [
+        142,
+        427,
+        370,
+        818
+      ],
+      "sourceOpaqueArea": 37973,
+      "isolated": "walk-1-0.png",
+      "scale": 0.46035805626598464,
+      "size": [
+        105,
+        180
+      ],
+      "placement": [
+        73,
+        16
+      ],
+      "file": "primary-2-4.png",
+      "muzzle": null
+    },
+    {
+      "sheet": "primary",
+      "row": 2,
+      "col": 5,
+      "source": "walk-poses.png",
+      "componentId": 7,
+      "sourceBounds": [
+        614,
+        427,
+        844,
+        817
+      ],
+      "sourceOpaqueArea": 39597,
+      "isolated": "walk-1-1.png",
+      "scale": 0.46035805626598464,
+      "size": [
+        106,
+        180
+      ],
+      "placement": [
+        73,
+        16
+      ],
+      "file": "primary-2-5.png",
+      "muzzle": null
+    },
+    {
+      "sheet": "primary",
+      "row": 2,
+      "col": 6,
+      "source": "walk-poses.png",
+      "componentId": 8,
+      "sourceBounds": [
+        1090,
+        427,
+        1317,
+        817
+      ],
+      "sourceOpaqueArea": 39034,
+      "isolated": "walk-1-2.png",
+      "scale": 0.46035805626598464,
+      "size": [
+        105,
+        180
+      ],
+      "placement": [
+        74,
+        16
+      ],
+      "file": "primary-2-6.png",
+      "muzzle": null
+    },
+    {
+      "sheet": "primary",
+      "row": 2,
+      "col": 7,
+      "source": "walk-poses.png",
+      "componentId": 9,
+      "sourceBounds": [
+        1552,
+        427,
+        1791,
+        817
+      ],
+      "sourceOpaqueArea": 40772,
+      "isolated": "walk-1-3.png",
+      "scale": 0.46035805626598464,
+      "size": [
+        110,
+        180
+      ],
+      "placement": [
+        69,
+        16
+      ],
+      "file": "primary-2-7.png",
+      "muzzle": null
+    },
+    {
+      "sheet": "primary",
+      "row": 3,
+      "col": 0,
+      "source": "combat-poses.png",
+      "componentId": 8,
+      "sourceBounds": [
+        62,
+        529,
+        397,
+        824
+      ],
+      "sourceOpaqueArea": 46253,
+      "isolated": "combat-1-0.png",
+      "scale": 0.4406779661016949,
+      "size": [
+        148,
+        130
+      ],
+      "placement": [
+        58,
+        66
+      ],
+      "file": "primary-3-0.png",
+      "muzzle": [
+        205,
+        109
+      ]
+    },
+    {
+      "sheet": "primary",
+      "row": 3,
+      "col": 1,
+      "source": "fall-poses.png",
+      "componentId": 2,
+      "sourceBounds": [
+        380,
+        64,
+        735,
+        380
+      ],
+      "sourceOpaqueArea": 56526,
+      "isolated": "falls-0-1.png",
+      "scale": 0.4017857142857143,
+      "size": [
+        143,
+        127
+      ],
+      "placement": [
+        44,
+        69
+      ],
+      "file": "primary-3-1.png",
+      "muzzle": null
+    },
+    {
+      "sheet": "primary",
+      "row": 3,
+      "col": 2,
+      "source": "fall-poses.png",
+      "componentId": 3,
+      "sourceBounds": [
+        781,
+        107,
+        1208,
+        372
+      ],
+      "sourceOpaqueArea": 54518,
+      "isolated": "falls-0-2.png",
+      "scale": 0.4017857142857143,
+      "size": [
+        172,
+        106
+      ],
+      "placement": [
+        42,
+        90
+      ],
+      "file": "primary-3-2.png",
+      "muzzle": null
+    },
+    {
+      "sheet": "primary",
+      "row": 3,
+      "col": 3,
+      "source": "fall-poses.png",
+      "componentId": 4,
+      "sourceBounds": [
+        1252,
+        210,
+        1745,
+        384
+      ],
+      "sourceOpaqueArea": 48497,
+      "isolated": "falls-0-3.png",
+      "scale": 0.4017857142857143,
+      "size": [
+        198,
+        70
+      ],
+      "placement": [
+        29,
+        126
+      ],
+      "file": "primary-3-3.png",
+      "muzzle": null
+    },
+    {
+      "sheet": "primary",
+      "row": 3,
+      "col": 4,
+      "source": "fall-poses.png",
+      "componentId": 8,
+      "sourceBounds": [
+        57,
+        422,
+        331,
+        870
+      ],
+      "sourceOpaqueArea": 59861,
+      "isolated": "falls-1-0.png",
+      "scale": 0.4017857142857143,
+      "size": [
+        110,
+        180
+      ],
+      "placement": [
+        96,
+        16
+      ],
+      "file": "primary-3-4.png",
+      "muzzle": null
+    },
+    {
+      "sheet": "primary",
+      "row": 3,
+      "col": 5,
+      "source": "fall-poses.png",
+      "componentId": 9,
+      "sourceBounds": [
+        385,
+        468,
+        670,
+        863
+      ],
+      "sourceOpaqueArea": 60908,
+      "isolated": "falls-1-1.png",
+      "scale": 0.4017857142857143,
+      "size": [
+        115,
+        159
+      ],
+      "placement": [
+        80,
+        37
+      ],
+      "file": "primary-3-5.png",
+      "muzzle": null
+    },
+    {
+      "sheet": "primary",
+      "row": 3,
+      "col": 6,
+      "source": "fall-poses.png",
+      "componentId": 10,
+      "sourceBounds": [
+        762,
+        535,
+        1208,
+        842
+      ],
+      "sourceOpaqueArea": 60992,
+      "isolated": "falls-1-2.png",
+      "scale": 0.4017857142857143,
+      "size": [
+        179,
+        123
+      ],
+      "placement": [
+        39,
+        73
+      ],
+      "file": "primary-3-6.png",
+      "muzzle": null
+    },
+    {
+      "sheet": "primary",
+      "row": 3,
+      "col": 7,
+      "source": "fall-poses.png",
+      "componentId": 4,
+      "sourceBounds": [
+        1252,
+        210,
+        1745,
+        384
+      ],
+      "sourceOpaqueArea": 48497,
+      "isolated": "falls-0-3.png",
+      "scale": 0.4017857142857143,
+      "size": [
+        198,
+        70
+      ],
+      "placement": [
+        29,
+        126
+      ],
+      "file": "primary-3-7.png",
+      "muzzle": null
+    },
+    {
+      "sheet": "primary",
+      "row": 4,
+      "col": 0,
+      "source": "hit-poses.png",
+      "componentId": 1,
+      "sourceBounds": [
+        19,
+        24,
+        321,
+        595
+      ],
+      "sourceOpaqueArea": 83302,
+      "isolated": "hits-0-0.png",
+      "scale": 0.31523642732049034,
+      "size": [
+        95,
+        180
+      ],
+      "placement": [
+        82,
+        16
+      ],
+      "file": "primary-4-0.png",
+      "muzzle": null
+    },
+    {
+      "sheet": "primary",
+      "row": 4,
+      "col": 1,
+      "source": "hit-poses.png",
+      "componentId": 4,
+      "sourceBounds": [
+        349,
+        37,
+        657,
+        597
+      ],
+      "sourceOpaqueArea": 85259,
+      "isolated": "hits-0-1.png",
+      "scale": 0.31523642732049034,
+      "size": [
+        97,
+        177
+      ],
+      "placement": [
+        81,
+        19
+      ],
+      "file": "primary-4-1.png",
+      "muzzle": null
+    },
+    {
+      "sheet": "primary",
+      "row": 4,
+      "col": 2,
+      "source": "hit-poses.png",
+      "componentId": 3,
+      "sourceBounds": [
+        683,
+        32,
+        974,
+        596
+      ],
+      "sourceOpaqueArea": 84261,
+      "isolated": "hits-0-2.png",
+      "scale": 0.31523642732049034,
+      "size": [
+        92,
+        178
+      ],
+      "placement": [
+        84,
+        18
+      ],
+      "file": "primary-4-2.png",
+      "muzzle": null
+    },
+    {
+      "sheet": "primary",
+      "row": 4,
+      "col": 3,
+      "source": "hit-poses.png",
+      "componentId": 2,
+      "sourceBounds": [
+        1016,
+        26,
+        1311,
+        595
+      ],
+      "sourceOpaqueArea": 82606,
+      "isolated": "hits-0-3.png",
+      "scale": 0.31523642732049034,
+      "size": [
+        93,
+        179
+      ],
+      "placement": [
+        84,
+        17
+      ],
+      "file": "primary-4-3.png",
+      "muzzle": null
+    },
+    {
+      "sheet": "standing",
+      "row": 0,
+      "col": 0,
+      "source": "trial-180.png",
+      "preparedReference": true,
+      "size": [
+        256,
+        224
+      ],
+      "file": "standing-0-0.png"
+    },
+    {
+      "sheet": "standing",
+      "row": 0,
+      "col": 1,
+      "source": "trial-180.png",
+      "preparedReference": true,
+      "size": [
+        256,
+        224
+      ],
+      "file": "standing-0-1.png"
+    },
+    {
+      "sheet": "standing",
+      "row": 0,
+      "col": 2,
+      "source": "trial-180.png",
+      "preparedReference": true,
+      "size": [
+        256,
+        224
+      ],
+      "file": "standing-0-2.png"
+    },
+    {
+      "sheet": "standing",
+      "row": 0,
+      "col": 3,
+      "source": "trial-180.png",
+      "preparedReference": true,
+      "size": [
+        256,
+        224
+      ],
+      "file": "standing-0-3.png"
+    },
+    {
+      "sheet": "standing",
+      "row": 1,
+      "col": 0,
+      "source": "combat-poses.png",
+      "componentId": 1,
+      "sourceBounds": [
+        107,
+        13,
+        398,
+        479
+      ],
+      "sourceOpaqueArea": 61069,
+      "isolated": "combat-0-0.png",
+      "scale": 0.38626609442060084,
+      "size": [
+        112,
+        180
+      ],
+      "placement": [
+        78,
+        16
+      ],
+      "file": "standing-1-0.png",
+      "muzzle": [
+        189,
+        56
+      ]
+    },
+    {
+      "sheet": "standing",
+      "row": 1,
+      "col": 1,
+      "source": "combat-poses.png",
+      "componentId": 4,
+      "sourceBounds": [
+        1059,
+        16,
+        1343,
+        479
+      ],
+      "sourceOpaqueArea": 60724,
+      "isolated": "combat-0-2.png",
+      "scale": 0.38626609442060084,
+      "size": [
+        110,
+        179
+      ],
+      "placement": [
+        79,
+        17
+      ],
+      "file": "standing-1-1.png",
+      "muzzle": [
+        188,
+        57
+      ]
+    },
+    {
+      "sheet": "standing",
+      "row": 1,
+      "col": 2,
+      "source": "combat-poses.png",
+      "componentId": 2,
+      "sourceBounds": [
+        1530,
+        13,
+        1820,
+        479
+      ],
+      "sourceOpaqueArea": 61055,
+      "isolated": "combat-0-3.png",
+      "scale": 0.38626609442060084,
+      "size": [
+        112,
+        180
+      ],
+      "placement": [
+        78,
+        16
+      ],
+      "file": "standing-1-2.png",
+      "muzzle": [
+        189,
+        56
+      ]
+    },
+    {
+      "sheet": "standing",
+      "row": 1,
+      "col": 3,
+      "source": "combat-poses.png",
+      "componentId": 1,
+      "sourceBounds": [
+        107,
+        13,
+        398,
+        479
+      ],
+      "sourceOpaqueArea": 61069,
+      "isolated": "combat-0-0.png",
+      "scale": 0.38626609442060084,
+      "size": [
+        112,
+        180
+      ],
+      "placement": [
+        78,
+        16
+      ],
+      "file": "standing-1-3.png",
+      "muzzle": [
+        189,
+        56
+      ]
+    }
+  ],
+  "idlePolicy": "Reuse the exact trial-180.png in all four standing idle slots; crouch idle repeats one registered kneeling aim. No source jitter is introduced into either still.",
+  "recoilPolicy": "Use generated recoil columns 0,2,3,0 in each stance: exclude the raised second source gun pose, retain a nearly level barrel and return exactly to the aimed first pose.",
+  "transitionPolicy": "Rise begins with exact kneeling still and ends with exact trial standing still. Both falls use the same final limp side-lying drawing.",
+  "packRecipe": [
+    "Add four transparent pixels to each edge of every cell; montage primary 8x5 with four empty final cells, standing 4x2; export lossless exact WebP."
+  ]
+}

@@ -1,0 +1,833 @@
+{
+  "status": "atlas-prepared-and-catalog-registered",
+  "tool": "OpenAI built-in image_gen",
+  "date": "2026-12-03",
+  "identityReference": "assets/images/armies/partizani/vojnici/zene/partizanka-03.png",
+  "styleReference": "assets/images/game-ready/vojnici/partizanski-strelac-standing.webp",
+  "historicalReference": "docs/references/ww2-yu/partizanke/partizanka-drvar-1944.jpg",
+  "historicalSourceMetadata": "docs/references/ww2-yu/partizanke/sources.json",
+  "historicalScope": "Yugoslav partisan woman in military clothing, 1943–1944; Drvar 1944 photograph supports clothing construction. Colors follow the project sketch and are not established by the monochrome photograph; no named person or unit attribution.",
+  "prompt": "Use case: stylized-concept.\nAsset type: production reference sheet for a WWII Yugoslav partisan woman side-view game sprite, TWO full-body poses of the SAME woman on real transparent alpha.\nReference image 1 is the chosen identity and clothing: partizanka-03.png, a tiny existing 40x73 pixel sketch. REDRAW her with new native pixel-art detail; do not merely enlarge the small raster. Preserve the olive folded partisan side cap, dark hair close to the nape, adult female face and lean ordinary adult anatomy, muted khaki-olive collared tunic with breast pockets, brown belt and narrow shoulder straps, gray-olive riding trousers and tall dark brown boots. Her identity must remain distinct from the man in reference 2. One long brown wooden-stock bolt-action rifle, not an MP40.\nReference image 2 is ONLY the project's accepted sprite STYLE and the two needed types of pose: restrained earth colors, deliberate sharp stepped pixel clusters, simple light and shadow, selective dark material-colored outlines, readable hands, ordinary human head-to-body proportions, not the male identity.\nReference image 3 is ONLY historical construction reference for the 1944 Yugoslav partisan uniform, trouser cut, belt and boots. It is a monochrome historical photo, NOT a reference for rendering style, likeness or known original clothing colors.\nLayout: exactly TWO columns in ONE row, separate equal cells aspect 256:224 each, landscape sheet. LEFT: entire woman standing in pure right-facing side profile, both boots on the ground line, holding the long rifle across waist at low ready with both hands, muzzle pointing right. RIGHT: the EXACT SAME woman at the exact same anatomical scale and head size, kneeling on her right knee with left foot planted ahead, right-facing side profile, firmly shouldering and aiming the SAME rifle level right. Butt against right shoulder, right hand at trigger, left hand under fore-end. Rifle is straight and plausible length, all extremities fit inside each cell with wide transparent padding. Both poses share the same ground baseline. No foreshortened front-facing torso or face.\nNative work detail: standing figure about 600 pixels tall in the source, with deliberately simple clusters that stay readable at 180px catalog height and 72px game height. Broad flat cloth colors and only 2-3 shades per material, no stippling or noisy microtexture. Newly drawn face, hands, tunic folds and boots at the source resolution, NOT smooth vector outlines, painterly rendering, airbrushed illustration, photorealism, anime, chibi, big head or doll anatomy.\nSerious calm focused expression, modest practical historical clothing. Keep hair, cap, sleeves, belt, pouches, boot height, rifle length and wood color identical between poses. If a tiny red star is visible, put it ONLY on the cap's physical FRONT facing right, never on its visible side or top; omit it if too small or occluded. No invented insignia.\nBackground: fully transparent including gaps between arms and rifle and between legs. No floor line, ground strip, cast shadow, backdrop, lettering, labels, grid, muzzle flash, smoke, projectiles or extra objects. Exactly two isolated women representing the same character, not a crowd.",
+  "source": "trial-poses.png",
+  "originalToolFile": "C:/Users/Lenovo/.codex/generated_images/01a23d1a-53e2-76f0-9bfb-259f1b5fe6fc/exec-3316c1b4-9251-46d1-a532-806ac84128b8.png",
+  "sourceSize": [
+    1895,
+    830
+  ],
+  "identityReferenceSize": [
+    40,
+    73
+  ],
+  "view": "side",
+  "facing": "right",
+  "cell": [
+    256,
+    224
+  ],
+  "gutter": 4,
+  "anchor": [
+    128,
+    196
+  ],
+  "standingPixels": 180,
+  "plannedAtlas": {
+    "primary": {
+      "columns": 8,
+      "rows": 5,
+      "size": [
+        2112,
+        1160
+      ]
+    },
+    "standing": {
+      "columns": 4,
+      "rows": 2,
+      "size": [
+        1056,
+        464
+      ]
+    },
+    "frames": 44,
+    "clips": {
+      "crouch": {
+        "sheet": "primary",
+        "row": 0,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "ms": [
+          350,
+          350,
+          350,
+          350
+        ],
+        "loop": true
+      },
+      "crouchAttack": {
+        "sheet": "primary",
+        "row": 0,
+        "columns": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "ms": [
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "standUp": {
+        "sheet": "primary",
+        "row": 1,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "ms": [
+          160,
+          140,
+          140,
+          160
+        ]
+      },
+      "crouchHit": {
+        "sheet": "primary",
+        "row": 1,
+        "columns": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "ms": [
+          80,
+          80,
+          80,
+          80
+        ]
+      },
+      "walk": {
+        "sheet": "primary",
+        "row": 2,
+        "columns": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "ms": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        "loop": true
+      },
+      "crouchDead": {
+        "sheet": "primary",
+        "row": 3,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "ms": [
+          100,
+          180,
+          200,
+          280
+        ]
+      },
+      "dead": {
+        "sheet": "primary",
+        "row": 3,
+        "columns": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "ms": [
+          100,
+          180,
+          200,
+          280
+        ]
+      },
+      "hit": {
+        "sheet": "primary",
+        "row": 4,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "ms": [
+          80,
+          80,
+          80,
+          80
+        ]
+      },
+      "idle": {
+        "sheet": "standing",
+        "row": 0,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "ms": [
+          700,
+          700,
+          700,
+          700
+        ],
+        "loop": true
+      },
+      "attack": {
+        "sheet": "standing",
+        "row": 1,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "ms": [
+          90,
+          70,
+          120,
+          120
+        ]
+      }
+    }
+  },
+  "trialPreparation": {
+    "tool": "ImageMagick",
+    "scale": 0.22641509433962265,
+    "alpha": "Source alpha preserved in trial-poses.png; trial crops threshold alpha at 10% to remove generator background haze. Inner gaps and opaque clothing inspected on contrasting ground.",
+    "standing": {
+      "sourceCrop": [
+        0,
+        0,
+        947,
+        830
+      ],
+      "opaqueBoundsAt128": [
+        288,
+        23,
+        799,
+        818
+      ],
+      "placement": [
+        94,
+        16
+      ],
+      "output": "trial-standing.png"
+    },
+    "crouch": {
+      "sourceCrop": [
+        947,
+        0,
+        1895,
+        830
+      ],
+      "opaqueBoundsAt128": [
+        98,
+        243,
+        744,
+        818
+      ],
+      "placement": [
+        79,
+        66
+      ],
+      "output": "trial-crouch.png"
+    },
+    "preview": "trial-scale-preview.png",
+    "referenceGameHeight": 72,
+    "referenceCatalogHeight": 180,
+    "closePreviewHeight": 360
+  },
+  "checks": {
+    "sourceAlpha": "RGBA originals retained; prepared alpha thresholded at 10% to remove background haze, without using clothing color as a transparency key.",
+    "scalePreview": "Trial inspected at 72, 180 and 360px standing-equivalent size; all final packed poses inspected at registered scale.",
+    "finalAnatomy": "Source groups and packed poses inspected for identity, silhouette, limbs, grips, cap marking and weapons; final fall redrawn to remove a sleeping posture.",
+    "atlas": "44 occupied slots, primary 2112x1160, standing 1056x464; four unused primary slots transparent. All margins clear; WebP decoded RGBA identical to packed PNG.",
+    "registration": "Four compatible idle slots and four crouch slots reuse registered stills, preventing jitter. Rise endpoints and shared final fall match pixel-for-pixel.",
+    "catalog": "Added through existing SideSoldier and SideSoldierSprite registration; catalog HTML, art-data module and both atlases return HTTP 200.",
+    "animationPreview": "56-frame GIF prepared from clip timing with transition holds; not a substitute for catalog playback verification.",
+    "browser": "Not run: docs/DOCS.md requires owner authorization.",
+    "codeChecks": "Not run: project assigns code checks and gameplay verification to Claude.",
+    "ownerAcceptance": "User praised the trial poses and directed continuation; final atlas acceptance is not inferred."
+  },
+  "remaining": "Catalog playback verification requires browser permission. Game-level integration is Claude's existing IG-45; the second woman with MP40 remains separate open work in AR-16.",
+  "outputs": {
+    "primary": "assets/images/game-ready/vojnici/partizanka-03/primary.webp",
+    "standing": "assets/images/game-ready/vojnici/partizanka-03/standing.webp",
+    "artRegistration": "catalog/stories/partisanWoman03Art.js",
+    "catalogRegistration": "catalog/stories/uprising.js",
+    "catalogAddress": "2d/vojnici/partizani/partizanka",
+    "preparation": "preparation.json",
+    "hashes": "hashes.json",
+    "atlasPreview": "atlas-preview.webp",
+    "standingPreview": "standing-preview.webp",
+    "animationPreview": "actions-preview.gif"
+  },
+  "generations": [
+    {
+      "source": "standing-poses.png",
+      "tool": "OpenAI built-in image_gen",
+      "references": [
+        "trial-poses.png"
+      ],
+      "toolFile": "C:/Users/Lenovo/.codex/generated_images/01a23d1a-53e2-76f0-9bfb-259f1b5fe6fc/exec-5b115284-2b8e-436a-9b52-bc459df9528c.png",
+      "requestedFrames": 8,
+      "prompt": "Draw new animation poses of EXACTLY the SAME adult Yugoslav partisan woman in the attached accepted reference sheet. This is an animation continuation, not a redesign. Preserve her exact adult female face, small dark hair bun at the nape, olive folded side cap, muted khaki-olive collared two-pocket tunic, narrow brown shoulder straps and side pouch, brown belt with rectangular buckle, gray-olive riding trousers, tall dark brown boots, and the same long brown wooden bolt-action rifle with dark metal barrel. Same ordinary lean adult human proportions and same face, hair, cap, clothes, pouch side, rifle length, shoulder and head size in EVERY frame. Right-facing side view. Match the reference's deliberate stepped pixel-art clusters, modest 2-3 shades per material, selective dark outline and muted earth palette. Keep newly drawn detail readable at 180px full standing height and 72px game height. No smooth vector contours, painting, photorealism, noisy textures, anime, childlike face, exaggerated head or chibi body.\nAll cells have identical real-world scale and generous transparent margins for the whole weapon and boots. Body camera does not orbit. No labels, letters, grid lines, floor strip, ground, background, shadows or extra objects. True transparent alpha including openings around arms and legs. Do not bake in muzzle flash, smoke or projectiles; those belong to the game. The cap star, where visible, is ONLY a tiny mark on its physical front near the nose side, never on the broad side, top or back; omit if hidden. Each pose is the same woman at a new moment, not a variation of identity.\n\nEXACTLY FOUR columns and TWO rows, eight complete figures in separate equal cells aspect256:224. High resolution wide sheet, ideally 3584x1568, standing bodies about600px tall with crisp hand-drawn pixel details.\nROW1: FOUR very subtle STANDING IDLE breathing phases copied from the LEFT reference pose, rifle held across waist at low ready. Both boot soles planted at the exact same positions, head and cap motionless, same silhouette and rifle barrel tip position, only tiny chest/forearm breathing. No foot shifting, pose drift, head bobbing or changing eyes. First and fourth are seamless loop endpoints.\nROW2: FOUR STANDING SHOULDER-AIMING FIRE phases: 1 rifle firmly shouldered and aimed level right; 2 small recoil into shoulder, arms absorb motion; 3 settling; 4 exact return to aimed starting pose. Both feet stay planted. Same body and head scale as row1. The rifle remains straight and mechanically identical, no bolt flying off, no extra hand, no muzzle flash. Keep muzzle tip nearly fixed, recoil only very slight."
+    },
+    {
+      "source": "crouch-poses.png",
+      "tool": "OpenAI built-in image_gen",
+      "references": [
+        "trial-poses.png"
+      ],
+      "toolFile": "C:/Users/Lenovo/.codex/generated_images/01a23d1a-53e2-76f0-9bfb-259f1b5fe6fc/exec-4b6d2966-4d57-4e2e-be43-cba3212b85e3.png",
+      "requestedFrames": 8,
+      "prompt": "Draw new animation poses of EXACTLY the SAME adult Yugoslav partisan woman in the attached accepted reference sheet. This is an animation continuation, not a redesign. Preserve her exact adult female face, small dark hair bun at the nape, olive folded side cap, muted khaki-olive collared two-pocket tunic, narrow brown shoulder straps and side pouch, brown belt with rectangular buckle, gray-olive riding trousers, tall dark brown boots, and the same long brown wooden bolt-action rifle with dark metal barrel. Same ordinary lean adult human proportions and same face, hair, cap, clothes, pouch side, rifle length, shoulder and head size in EVERY frame. Right-facing side view. Match the reference's deliberate stepped pixel-art clusters, modest 2-3 shades per material, selective dark outline and muted earth palette. Keep newly drawn detail readable at 180px full standing height and 72px game height. No smooth vector contours, painting, photorealism, noisy textures, anime, childlike face, exaggerated head or chibi body.\nAll cells have identical real-world scale and generous transparent margins for the whole weapon and boots. Body camera does not orbit. No labels, letters, grid lines, floor strip, ground, background, shadows or extra objects. True transparent alpha including openings around arms and legs. Do not bake in muzzle flash, smoke or projectiles; those belong to the game. The cap star, where visible, is ONLY a tiny mark on its physical front near the nose side, never on the broad side, top or back; omit if hidden. Each pose is the same woman at a new moment, not a variation of identity.\n\nEXACTLY FOUR columns and TWO rows, eight complete figures in separate equal cells aspect256:224. High resolution wide sheet, ideally3584x1568; keep enough true detail for180px standing-equivalent catalog display. SAME anatomical scale as accepted kneeling RIGHT reference: right knee down and right boot behind, left knee up and left boot forward, body shouldering the long rifle level right.\nROW1: FOUR tiny KNEELING AIMED IDLE breathing phases of the exact right reference pose. Ground contacts and head motionless; barely perceptible breathing in chest and sleeves. No body-size drift or foot shifts. First and fourth seamless.\nROW2: FOUR KNEELING FIRE cycle frames in that exact same posture:1 aim;2 slight shoulder/hand recoil;3 settle;4 return to aim. The head, kneeling legs and torso stay registered. Not standing, not squatting on two feet. No muzzle flash, smoke or particles."
+    },
+    {
+      "source": "walk-poses.png",
+      "tool": "OpenAI built-in image_gen",
+      "references": [
+        "trial-poses.png"
+      ],
+      "toolFile": "C:/Users/Lenovo/.codex/generated_images/01a23d1a-53e2-76f0-9bfb-259f1b5fe6fc/exec-73ae0ace-e7e3-4e69-b9e9-6544240f0f70.png",
+      "requestedFrames": 8,
+      "prompt": "Draw new animation poses of EXACTLY the SAME adult Yugoslav partisan woman in the attached accepted reference sheet. This is an animation continuation, not a redesign. Preserve her exact adult female face, small dark hair bun at the nape, olive folded side cap, muted khaki-olive collared two-pocket tunic, narrow brown shoulder straps and side pouch, brown belt with rectangular buckle, gray-olive riding trousers, tall dark brown boots, and the same long brown wooden bolt-action rifle with dark metal barrel. Same ordinary lean adult human proportions and same face, hair, cap, clothes, pouch side, rifle length, shoulder and head size in EVERY frame. Right-facing side view. Match the reference's deliberate stepped pixel-art clusters, modest 2-3 shades per material, selective dark outline and muted earth palette. Keep newly drawn detail readable at 180px full standing height and 72px game height. No smooth vector contours, painting, photorealism, noisy textures, anime, childlike face, exaggerated head or chibi body.\nAll cells have identical real-world scale and generous transparent margins for the whole weapon and boots. Body camera does not orbit. No labels, letters, grid lines, floor strip, ground, background, shadows or extra objects. True transparent alpha including openings around arms and legs. Do not bake in muzzle flash, smoke or projectiles; those belong to the game. The cap star, where visible, is ONLY a tiny mark on its physical front near the nose side, never on the broad side, top or back; omit if hidden. Each pose is the same woman at a new moment, not a variation of identity.\n\nEXACTLY FOUR columns and TWO rows, EIGHT consecutive phases of ONE NATURAL WALK CYCLE to screen right, read left-to-right across the first row then across the second. Equal cells aspect256:224. High resolution wide sheet ideally3584x1568, enough detail for600px high native standing figure. Whole woman with SAME long rifle carried across waist, muzzle level or gently lowered to the right, hands firmly on stock and fore-end. Rifle stays quiet, cap and face stable, modest natural body motion. Normal walking, not running, crouching, marching stiffly or tiptoeing.\nFrame1 left foot forward ground heel contact, right foot back at toe-off.\nFrame2 weight onto left foot, right heel lifted.\nFrame3 right foot passes planted left leg, right knee mildly bent.\nFrame4 right leg advances, left heel begins to lift.\nFrame5 right foot forward heel contact, left foot back toe-off.\nFrame6 weight onto right foot, left heel lifted.\nFrame7 left foot passes planted right leg, left knee mildly bent.\nFrame8 left leg advances to lead seamlessly into frame1.\nThe planted foot cannot slide; all eight cells share the SAME virtual ground baseline and camera scale. Two normal legs, two normal arms, no extra limbs; no mirror-copy shortcut that swaps clothing sides or reverses the rifle. Boots alternate clearly. Keep whole weapon and both boots inside each cell."
+    },
+    {
+      "source": "rise-hit-poses.png",
+      "tool": "OpenAI built-in image_gen",
+      "references": [
+        "trial-poses.png"
+      ],
+      "toolFile": "C:/Users/Lenovo/.codex/generated_images/01a23d1a-53e2-76f0-9bfb-259f1b5fe6fc/exec-973c2a9d-a699-4b42-9f65-e88033f3ee66.png",
+      "requestedFrames": 8,
+      "prompt": "Draw new animation poses of EXACTLY the SAME adult Yugoslav partisan woman in the attached accepted reference sheet. This is an animation continuation, not a redesign. Preserve her exact adult female face, small dark hair bun at the nape, olive folded side cap, muted khaki-olive collared two-pocket tunic, narrow brown shoulder straps and side pouch, brown belt with rectangular buckle, gray-olive riding trousers, tall dark brown boots, and the same long brown wooden bolt-action rifle with dark metal barrel. Same ordinary lean adult human proportions and same face, hair, cap, clothes, pouch side, rifle length, shoulder and head size in EVERY frame. Right-facing side view. Match the reference's deliberate stepped pixel-art clusters, modest 2-3 shades per material, selective dark outline and muted earth palette. Keep newly drawn detail readable at 180px full standing height and 72px game height. No smooth vector contours, painting, photorealism, noisy textures, anime, childlike face, exaggerated head or chibi body.\nAll cells have identical real-world scale and generous transparent margins for the whole weapon and boots. Body camera does not orbit. No labels, letters, grid lines, floor strip, ground, background, shadows or extra objects. True transparent alpha including openings around arms and legs. Do not bake in muzzle flash, smoke or projectiles; those belong to the game. The cap star, where visible, is ONLY a tiny mark on its physical front near the nose side, never on the broad side, top or back; omit if hidden. Each pose is the same woman at a new moment, not a variation of identity.\n\nEXACTLY FOUR columns and TWO rows, eight full-body poses, equal cells aspect256:224. High-resolution wide sheet ideally3584x1568, constant anatomical scale/head size. Same rifle and clothing as accepted reference.\nROW1 FOUR phases RISING FROM ONE-KNEE KNEEL:1 exactly accepted kneeling right reference aiming pose;2 lower rifle to waist, lean forward and lift right knee as left planted leg takes load;3 straighten legs and lift hips while securely holding rifle at waist;4 exactly accepted standing left reference low-ready posture. Same ground line throughout, no growing body or weapon.\nROW2 FOUR NONFATAL KNEELING HIT reactions at same kneeling height:1 small shoulder jolt;2 torso bends modestly and braces;3 regains balance;4 recovers exact accepted kneeling aiming posture. Right knee stays near ground, left foot planted. Keep same small dark crimson tunic mark near upper chest in every hit frame; tiny stylized wound only, no gore or exposed anatomy. Head/arms respond naturally; no new outfit, no disappearing rifle, no projectile or effect."
+    },
+    {
+      "source": "fall-poses.png",
+      "tool": "OpenAI built-in image_gen",
+      "references": [
+        "trial-poses.png"
+      ],
+      "toolFile": "C:/Users/Lenovo/.codex/generated_images/01a23d1a-53e2-76f0-9bfb-259f1b5fe6fc/exec-0c02d7b8-1d64-4c2b-b96a-b9ce42b57876.png",
+      "requestedFrames": 8,
+      "prompt": "Draw new animation poses of EXACTLY the SAME adult Yugoslav partisan woman in the attached accepted reference sheet. This is an animation continuation, not a redesign. Preserve her exact adult female face, small dark hair bun at the nape, olive folded side cap, muted khaki-olive collared two-pocket tunic, narrow brown shoulder straps and side pouch, brown belt with rectangular buckle, gray-olive riding trousers, tall dark brown boots, and the same long brown wooden bolt-action rifle with dark metal barrel. Same ordinary lean adult human proportions and same face, hair, cap, clothes, pouch side, rifle length, shoulder and head size in EVERY frame. Right-facing side view. Match the reference's deliberate stepped pixel-art clusters, modest 2-3 shades per material, selective dark outline and muted earth palette. Keep newly drawn detail readable at 180px full standing height and 72px game height. No smooth vector contours, painting, photorealism, noisy textures, anime, childlike face, exaggerated head or chibi body.\nAll cells have identical real-world scale and generous transparent margins for the whole weapon and boots. Body camera does not orbit. No labels, letters, grid lines, floor strip, ground, background, shadows or extra objects. True transparent alpha including openings around arms and legs. Do not bake in muzzle flash, smoke or projectiles; those belong to the game. The cap star, where visible, is ONLY a tiny mark on its physical front near the nose side, never on the broad side, top or back; omit if hidden. Each pose is the same woman at a new moment, not a variation of identity.\n\nEXACTLY FOUR columns and TWO rows, EIGHT consecutive non-graphic game defeat poses, equal cells aspect256:224. Keep same anatomical scale/head size and same full-length rifle as accepted reference; FALLEN BODY LENGTH MUST REMAIN A FULL ADULT BODY, not shrunk to fit. High resolution wide sheet ideally3584x1568 with generous horizontal space per cell. Whole body, all visible boots and entire rifle inside every cell.\nROW1 FOUR phases FALL FROM ONE-KNEE KNEEL:1 accepted kneeling posture loses balance after small chest hit, shoulders begin tilting backward;2 hip drops sideways and torso tilts low, one hand tries to brace;3 comes onto hip and elbow near ground, legs extend naturally;4 fully horizontal motionless body lying naturally on side, head rests on ground, jaw and hands relaxed, legs slightly asymmetrical, rifle on ground alongside hands. No sleeping smile or rigid pose.\nROW2 FOUR phases FALL FROM STANDING:1 standing posture hit, upper body recoils and knees soften;2 knees buckle and torso tilts visibly;3 body collapses onto hip and forearm;4 fully horizontal side-lying final body of the SAME woman at SAME anatomical scale, same final ground level. Final pose can match row1 last, not a second person.\nA small dark-red chest wound remains at the SAME physical place on tunic through EVERY frame, modest dark red staining on clothes and a small dark-red/brown ground smear only in final lying frames. Non-graphic stylized blood, no gore, exposed anatomy, detached parts or suffering closeup. Distinguish every limb clearly with plausible shoulder-to-hand and hip-to-boot connections. Rifle can lower and rest beside her but must not shrink, deform, cross through her torso or turn into a stick."
+    },
+    {
+      "source": "hit-poses.png",
+      "tool": "OpenAI built-in image_gen",
+      "references": [
+        "trial-poses.png"
+      ],
+      "toolFile": "C:/Users/Lenovo/.codex/generated_images/01a23d1a-53e2-76f0-9bfb-259f1b5fe6fc/exec-5f7c3979-b6ce-429a-9bb4-f6fade8e1f0e.png",
+      "requestedFrames": 4,
+      "prompt": "Draw new animation poses of EXACTLY the SAME adult Yugoslav partisan woman in the attached accepted reference sheet. This is an animation continuation, not a redesign. Preserve her exact adult female face, small dark hair bun at the nape, olive folded side cap, muted khaki-olive collared two-pocket tunic, narrow brown shoulder straps and side pouch, brown belt with rectangular buckle, gray-olive riding trousers, tall dark brown boots, and the same long brown wooden bolt-action rifle with dark metal barrel. Same ordinary lean adult human proportions and same face, hair, cap, clothes, pouch side, rifle length, shoulder and head size in EVERY frame. Right-facing side view. Match the reference's deliberate stepped pixel-art clusters, modest 2-3 shades per material, selective dark outline and muted earth palette. Keep newly drawn detail readable at 180px full standing height and 72px game height. No smooth vector contours, painting, photorealism, noisy textures, anime, childlike face, exaggerated head or chibi body.\nAll cells have identical real-world scale and generous transparent margins for the whole weapon and boots. Body camera does not orbit. No labels, letters, grid lines, floor strip, ground, background, shadows or extra objects. True transparent alpha including openings around arms and legs. Do not bake in muzzle flash, smoke or projectiles; those belong to the game. The cap star, where visible, is ONLY a tiny mark on its physical front near the nose side, never on the broad side, top or back; omit if hidden. Each pose is the same woman at a new moment, not a variation of identity.\n\nEXACTLY TWO columns and TWO rows, FOUR consecutive NONFATAL STANDING HIT reactions, read left to right then next row. Equal cells aspect256:224, full figure isolated, high-resolution square-ish sheet, each standing body about600px tall native, unchanged anatomical scale.\nStart from accepted LEFT standing reference low-ready rifle pose. Frame1 small shoulder recoil, head tilts slightly, rifle still gripped. Frame2 knees bend slightly to brace as torso leans back modestly, no collapsing. Frame3 regains balance, rifle returns toward low-ready. Frame4 recovers the original standing stance, boots planted and cap aligned with accepted standing reference.\nKeep both hands correctly gripping the same intact rifle, two arms and two legs, same face/hair/cap/clothes/straps/pouch/boots. A tiny dark-crimson chest spot on tunic stays at the same physical position through all four frames. Non-graphic modest stylized game wound only; no gore, bullets, sparks, smoke, flash, floating objects, extra body parts or ground."
+    },
+    {
+      "source": "final-fall.png",
+      "tool": "OpenAI built-in image_gen",
+      "references": [
+        "trial-poses.png",
+        "fall-poses.png"
+      ],
+      "toolFile": "C:/Users/Lenovo/.codex/generated_images/01a23d1a-53e2-76f0-9bfb-259f1b5fe6fc/exec-9b968a41-f533-49fd-8b5c-f763b50b1bef.png",
+      "requestedFrames": 1,
+      "prompt": "Create ONE replacement final fallen pose for the SAME ADULT WWII partisan woman in reference1. Reference1 is the accepted identity/style sheet, reference2 contains the existing fall sequence and is only a continuity reference for clothing, scale of limbs and chest stain. ONE isolated full adult body lying on the ground on its side, head at LEFT and boots at RIGHT, rifle lying naturally on the ground along the body, barrel right. This is a NON-GRAPHIC stylized game sprite of an adult soldier after defeat, not a portrait or violent scene.\nCorrect the final pose: it must read as a limp unconscious/fallen game character, NOT sleeping comfortably. Head rests directly on the ground, neck relaxed, jaw slightly slack, eyes closed, no smile; DO NOT support the head on a folded arm or hand as a pillow. Near arm extends loosely forward along the ground with relaxed open fingers; other arm rests limply over waist or behind torso with natural elbow; rifle rests next to hands, not actively held. Legs slightly asymmetrical with one knee mildly bent and the other longer, whole boots resting naturally. Keep believable complete adult anatomy, same limb lengths as reference, ordinary adult proportions, no third leg, extra hands, stretched body, missing limbs, grotesque anatomy or doll proportions. Keep her folded olive cap on her head with the tiny star only at its physical front, dark bun at nape, khaki-olive tunic with two pockets and narrow brown straps and pouch, brown belt, gray-olive riding trousers and tall dark-brown boots. A SMALL dark crimson mark on the same upper-chest location as the previous fall frames, modest dark-red clothing stain and a small subdued dark-red/brown mark under the torso. No gore, exposed anatomy, detached parts, graphic wound or pain closeup.\nSame crisp realistic pixel-art style, broad restrained earth-color clusters with 2-3 shades per material and selective thin dark outlines; newly drawn high-resolution detail but readable when whole horizontal figure is about200px wide. No painterly gradients, photorealism, smooth vector drawing, anime or cartoon proportions. Whole fallen body AND entire long wooden bolt-action rifle inside the image with transparent padding around them. Genuine transparent alpha including gaps between arms, body, rifle and boots; no floor line, cast shadow, background, scene, grid or text. ONE complete isolated horizontal figure only.",
+      "purpose": "Replace both final fall slots with a redrawn limp side-lying pose, without an arm under the head."
+    }
+  ],
+  "preparedAtlas": {
+    "primary": {
+      "columns": 8,
+      "rows": 5,
+      "size": [
+        2112,
+        1160
+      ],
+      "src": "assets/images/game-ready/vojnici/partizanka-03/primary.webp"
+    },
+    "standing": {
+      "columns": 4,
+      "rows": 2,
+      "size": [
+        1056,
+        464
+      ],
+      "src": "assets/images/game-ready/vojnici/partizanka-03/standing.webp"
+    },
+    "frames": 44,
+    "clips": {
+      "crouch": {
+        "sheet": "primary",
+        "row": 0,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "ms": [
+          350,
+          350,
+          350,
+          350
+        ],
+        "loop": true
+      },
+      "crouchAttack": {
+        "sheet": "primary",
+        "row": 0,
+        "columns": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "ms": [
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "standUp": {
+        "sheet": "primary",
+        "row": 1,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "ms": [
+          160,
+          140,
+          140,
+          160
+        ]
+      },
+      "crouchHit": {
+        "sheet": "primary",
+        "row": 1,
+        "columns": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "ms": [
+          80,
+          80,
+          80,
+          80
+        ]
+      },
+      "walk": {
+        "sheet": "primary",
+        "row": 2,
+        "columns": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "ms": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        "loop": true
+      },
+      "crouchDead": {
+        "sheet": "primary",
+        "row": 3,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "ms": [
+          100,
+          180,
+          200,
+          280
+        ]
+      },
+      "dead": {
+        "sheet": "primary",
+        "row": 3,
+        "columns": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "ms": [
+          100,
+          180,
+          200,
+          280
+        ]
+      },
+      "hit": {
+        "sheet": "primary",
+        "row": 4,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "ms": [
+          80,
+          80,
+          80,
+          80
+        ]
+      },
+      "idle": {
+        "sheet": "standing",
+        "row": 0,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "ms": [
+          700,
+          700,
+          700,
+          700
+        ],
+        "loop": true
+      },
+      "attack": {
+        "sheet": "standing",
+        "row": 1,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "ms": [
+          90,
+          70,
+          120,
+          120
+        ]
+      }
+    }
+  },
+  "muzzles": {
+    "standingAttack": {
+      "registered": [
+        215,
+        47
+      ],
+      "measuredFrames": [
+        [
+          215,
+          47.5
+        ],
+        [
+          216,
+          49
+        ],
+        [
+          216,
+          47.5
+        ],
+        [
+          215,
+          48
+        ]
+      ]
+    },
+    "crouchAttack": {
+      "registered": [
+        205,
+        97
+      ],
+      "measuredFrames": [
+        [
+          204,
+          97
+        ],
+        [
+          206,
+          97
+        ],
+        [
+          205,
+          97
+        ],
+        [
+          205,
+          97
+        ]
+      ]
+    },
+    "note": "Measured on decoded final frames; recoil tip motion is at most two pixels. Effects are not baked into the atlas."
+  },
+  "preparationNotes": [
+    "Existing ImageMagick commands perform cropping, nearest-neighbour registration, four-pixel padding and lossless exact WebP export; no new preparation script or procedural character painting.",
+    "Per-frame source crops, registration scales, destination sizes and placements are in preparation.json.",
+    "Fall source uses measured unequal cuts to avoid truncating long figures or including a neighbouring row.",
+    "Four-slot static idle is intentional. Generated drawings supply movement, recoil, rise, hit and falls.",
+    "Prepared working frames are in ignored test-results/partizanka-03-art; permanent source sheets and preparation data are retained here."
+  ],
+  "animationPreviewSequence": [
+    {
+      "sheet": "standing",
+      "row": 0,
+      "cols": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "delays": [
+        70,
+        70,
+        70,
+        70
+      ]
+    },
+    {
+      "sheet": "standing",
+      "row": 1,
+      "cols": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "delays": [
+        9,
+        7,
+        12,
+        40
+      ]
+    },
+    {
+      "sheet": "primary",
+      "row": 1,
+      "cols": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "delays": [
+        16,
+        14,
+        14,
+        40
+      ]
+    },
+    {
+      "sheet": "primary",
+      "row": 0,
+      "cols": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "delays": [
+        35,
+        35,
+        35,
+        35
+      ]
+    },
+    {
+      "sheet": "primary",
+      "row": 0,
+      "cols": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "delays": [
+        10,
+        10,
+        10,
+        40
+      ]
+    },
+    {
+      "sheet": "primary",
+      "row": 1,
+      "cols": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "delays": [
+        8,
+        8,
+        8,
+        40
+      ]
+    },
+    {
+      "sheet": "primary",
+      "row": 1,
+      "cols": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "delays": [
+        16,
+        14,
+        14,
+        40
+      ]
+    },
+    {
+      "sheet": "primary",
+      "row": 2,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "delays": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "sheet": "primary",
+      "row": 2,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "delays": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "sheet": "primary",
+      "row": 4,
+      "cols": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "delays": [
+        8,
+        8,
+        8,
+        40
+      ]
+    },
+    {
+      "sheet": "primary",
+      "row": 3,
+      "cols": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "delays": [
+        10,
+        18,
+        20,
+        100
+      ]
+    },
+    {
+      "sheet": "primary",
+      "row": 3,
+      "cols": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "delays": [
+        10,
+        18,
+        20,
+        100
+      ]
+    }
+  ]
+}
