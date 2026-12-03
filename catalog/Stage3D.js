@@ -2,7 +2,7 @@ import { Box3, Spherical, Vector2, Vector3 } from 'three'
 import Scene3D from '/core/Scene3D.js'
 import { createFloor } from '/core3d/ground.js'
 import { ambLight, dirLight } from '/core3d/light.js'
-import { createOrbitControls } from '/core3d/helpers.js'
+import { bodyBox, createOrbitControls } from '/core3d/helpers.js'
 import optimizeGeometry from '/core3d/assets/optimizeGeometry.js'
 import stageColors from './stageColors.js'
 
@@ -161,20 +161,17 @@ export default class Stage3D extends Scene3D {
   heightOf(block) {
     const mesh = this.meshOf(block)
     if (!mesh) return
-    mesh.updateMatrixWorld(true)
-    const skins = []
-    mesh.traverseVisible(child => child.isSkinnedMesh && skins.push(child))
-    if (!skins.length) {
+    const posed = bodyBox(mesh)
+    if (posed.isEmpty()) {
       const box = new Box3().setFromObject(mesh, true)
       return box.isEmpty() ? undefined : { real: box.max.y - box.min.y, nominal: box.max.y - box.min.y }
     }
-    const posed = new Box3(), made = new Box3()
-    for (const skin of skins) {
-      skin.skeleton.update()
-      posed.expandByObject(skin, true)
+    const made = new Box3()
+    mesh.traverseVisible(skin => {
+      if (!skin.isSkinnedMesh) return
       if (!skin.geometry.boundingBox) skin.geometry.computeBoundingBox()
       made.union(skin.geometry.boundingBox.clone().applyMatrix4(skin.matrixWorld))
-    }
+    })
     return { real: posed.max.y - posed.min.y, nominal: made.max.y - made.min.y }
   }
 

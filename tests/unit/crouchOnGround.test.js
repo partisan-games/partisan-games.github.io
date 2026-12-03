@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
-import { Box3, Texture, TextureLoader } from 'three'
+import { Texture, TextureLoader } from 'three'
 import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js'
 import { requestModels } from '/core3d/assets/models.js'
 import makeCharacter from '/core3d/actor/characters/makeCharacter.js'
+import { bodyBox } from '/core3d/helpers.js'
 import * as partisan from '/core3d/actor/derived/ww2/Partisan.js'
 import * as partisanLowpoly from '/core3d/actor/derived/ww2/PartisanLowpoly.js'
 import * as resistanceFighter from '/core3d/actor/derived/ww2/ResistanceFighter.js'
@@ -12,14 +13,7 @@ import * as sovietPartisan from '/core3d/actor/derived/ww2/SovietPartisan.js'
 import { createPageElements } from './helpers/dom.js'
 
 /** The lowest point of the skinned figure in its pose now, in the world. */
-function lowest(model) {
-  model.mesh.updateMatrixWorld(true)
-  const skin = new Box3()
-  model.mesh.traverse(part => {
-    if (part.isSkinnedMesh) skin.expandByObject(part, true)
-  })
-  return skin.min.y
-}
+const lowest = model => bodyBox(model.mesh).min.y
 
 test('a partisan crouching or firing from the crouch keeps his boots on the ground', async t => {
   createPageElements()

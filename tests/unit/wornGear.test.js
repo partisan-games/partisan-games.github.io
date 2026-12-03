@@ -5,6 +5,7 @@ import * as THREE from 'three'
 import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { loadedModel, requestModels } from '/core3d/assets/models.js'
+import { bodyBox } from '/core3d/helpers.js'
 import PartisanCap, { models } from '/core3d/actor/derived/ww2/PartisanCap.js'
 
 /** The model's files load from disk, its pictures as blank ones. */
@@ -253,18 +254,13 @@ test('a woman of the Partisans stands, walks and crouches on the ground in the m
     await requestModels(hers)
     for (const clip of ['idle', 'walk', 'crouch']) {
       const { model } = makeCharacter(description, { x: 0, z: 0 })
+      // the clip alone, not blended with the one she starts in
+      model.anim.mixer.stopAllAction()
       model.anim.actions[clip].play()
       model.anim.mixer.update(.3)
-      model.mesh.updateMatrixWorld(true)
-      const body = new THREE.Box3()
-      model.mesh.traverse(part => {
-        if (!part.isSkinnedMesh) return
-        part.skeleton.update()
-        body.expandByObject(part, true)
-      })
-      // crouched, her toes sink a little more than a man's, as her bones bend a little otherwise; unfitted, she floated
-      // 20 to 50 cm above the ground
-      assert.ok(Math.abs(body.min.y) < (clip === 'crouch' ? .12 : .08), `${description.model.file} ${clip}: her soles at ${body.min.y} m`)
+      const body = bodyBox(model.mesh)
+      // unfitted, she floated 20 to 50 cm above the ground, and knelt into it
+      assert.ok(Math.abs(body.min.y) < .03, `${description.model.file} ${clip}: her lowest point at ${body.min.y} m`)
     }
   }
 })

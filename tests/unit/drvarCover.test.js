@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
-import { Box3, Raycaster, Texture, TextureLoader, Vector3 } from 'three'
+import { Raycaster, Texture, TextureLoader, Vector3 } from 'three'
 import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js'
 import Body from '/core/gameplay/bodies/Body.js'
 import Character from '/core/gameplay/bodies/characters/Character.js'
@@ -10,6 +10,7 @@ import Firearm, { firearmOf } from '/core/gameplay/Firearm.js'
 import TriggerKeys from '/core/gameplay/controllers/TriggerKeys.js'
 import { createStoneWall } from '/core3d/geometry/stoneWall.js'
 import { requestModels } from '/core3d/assets/models.js'
+import { bodyBox } from '/core3d/helpers.js'
 import { models as coverSoldierModels } from '/core3d/actor/soldiers/CoverSoldierModel.js'
 import * as rifleman from '/core3d/actor/derived/ww2/ResistanceFighter.js'
 import * as partisan from '/core3d/actor/derived/ww2/PartisanLowpoly.js'
@@ -120,17 +121,11 @@ test('all seven comrades keep their boots grounded and their crouching poses ins
     const { view } = scene
     // as the game draws him: after a frame, which fits the gun in his hands to his pose, and with his bones in place
     view.update(0)
-    view.mesh.updateMatrixWorld(true)
     assert.equal(view.clip, 'crouch')
-    const skin = new Box3()
-    view.mesh.traverse(part => {
-      if (part.isSkinnedMesh) skin.expandByObject(part, true)
-    })
+    const skin = bodyBox(view.mesh)
     // crouched under the 1.1 m wall, but the machine gunner, who aims over it as he fires (owner, 2026-12-02), and is
     // a little taller than the others (owner, 2026-12-03)
-    // a woman's toes sink a little into the ground as she crouches, as her bones bend a little otherwise than a man's
-    const sinks = figure.model.motionHips ? .12 : .05
-    assert.ok(Math.abs(skin.min.y) < sinks && skin.max.y < 1.2, `${figure.model.file}: ${skin.min.y} to ${skin.max.y}`)
+    assert.ok(Math.abs(skin.min.y) < .05 && skin.max.y < 1.2, `${figure.model.file}: ${skin.min.y} to ${skin.max.y}`)
     const checkWall = () => {
       view.mesh.updateMatrixWorld(true)
       const point = new Vector3()

@@ -69,6 +69,18 @@ export const getSize = (mesh, key) => {
 
 export const getHeight = mesh => getSize(mesh, 'y')
 
+/** The box of the visible skinned body of `mesh` as posed now, in the world, without what it wears or carries rigidly. */
+export const bodyBox = mesh => {
+  mesh.updateMatrixWorld(true)
+  const box = new THREE.Box3()
+  mesh.traverseVisible(part => {
+    if (!part.isSkinnedMesh) return
+    part.skeleton.update()
+    box.expandByObject(part, true)
+  })
+  return box
+}
+
 // geometry.center() not working for groups stackoverflow.com/questions/28848863
 export const centerMesh = mesh => {
   const box = new THREE.Box3().setFromObject(mesh)

@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 
-import { getHeight, centerMesh, adjustHeight } from '/core3d/helpers.js'
+import { getHeight, centerMesh, adjustHeight, bodyBox } from '/core3d/helpers.js'
 import { assets } from '/config.js'
 import mergeParts from '/core3d/geometry/mergeParts.js'
 import { sourceOf, withMadeClips } from '/core3d/actor/characters/madeClips.js'
@@ -207,12 +207,48 @@ export const scaleHips = (clips, factor) => factor === 1 ? clips : clips.map(cli
   return scaled
 })
 
-/** `mesh` playing its folder's shared `clips` fitted to its hips, if the rig they were made for had its at `motionHips`. */
+// the moments of a clip at which a body is measured, evenly through it
+const groundSamples = 4
+
+/**
+ * `clips` of the Mixamo rig of `mesh`, each with its hips raised or lowered by as much as the clip takes the body's
+ * lowest point, at the lowest of `groundSamples` moments, from where its soles stand in the rig's own pose, so that a
+ * body of other proportions stands or kneels on the ground in each of them, never in it; stopped, the mixer puts the
+ * rig back as it was.
+ */
+const groundClips = (mesh, clips) => {
+  const hips = mesh.getObjectByName('mixamorigHips')
+  const standing = bodyBox(mesh).min.y
+  const unit = hips.parent.getWorldScale(new THREE.Vector3()).y
+  const grounded = clips.map(clip => {
+    if (!clip.tracks.some(({ name }) => name === hipsTrack)) return clip
+    const mixer = new THREE.AnimationMixer(mesh)
+    mixer.clipAction(clip).play()
+    const lowest = Math.min(...Array.from({ length: groundSamples }, (_, k) => {
+      mixer.setTime(clip.duration * k / groundSamples)
+      return bodyBox(mesh).min.y
+    }))
+    const lift = (standing - lowest) / unit
+    mixer.stopAllAction()
+    const raised = clip.clone()
+    for (const track of raised.tracks)
+      if (track.name === hipsTrack) track.values = track.values.map((value, i) => i % 3 === 1 ? value + lift : value)
+    return raised
+  })
+  mesh.updateMatrixWorld(true)
+  return grounded
+}
+
+/**
+ * `mesh` playing its folder's shared `clips` fitted to its body, if the rig they were made for had its hips at
+ * `motionHips`: its hips moved in proportion to its own (`scaleHips`), and then set so that its feet stand on the
+ * ground (`groundClips`).
+ */
 const fitHips = (mesh, clips, motionHips) => {
   if (!motionHips) return mesh
   const factor = mesh.getObjectByName('mixamorigHips').position.y / motionHips
-  const scaled = scaleHips(clips, factor)
-  const fitted = new Map(clips.map((clip, i) => [clip, scaled[i]]))
+  const fittedClips = groundClips(mesh, scaleHips(clips, factor))
+  const fitted = new Map(clips.map((clip, i) => [clip, fittedClips[i]]))
   mesh.userData.animations = mesh.userData.animations.map(clip => fitted.get(clip) ?? clip)
   return mesh
 }

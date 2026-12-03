@@ -6,6 +6,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js'
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js'
 import optimizeGeometry from '/core3d/assets/optimizeGeometry.js'
+import { bodyBox } from '/core3d/helpers.js'
 import { wreckFor } from '/core/actor/wreckView.js'
 import wreckArt from '/core/actor/wreckArt.js'
 import { createPageElements } from './helpers/dom.js'
@@ -788,12 +789,7 @@ test('the SS gunner wears six pixel maps in the games as in the catalog, and the
   let lowest = Infinity
   for (let frame = 0; frame < 20; frame++) {
     bare.update(.05)
-    bare.mesh.updateMatrixWorld(true)
-    const box = new THREE.Box3()
-    bare.mesh.traverse(part => {
-      if (part.isSkinnedMesh) box.expandByObject(part, true)
-    })
-    lowest = Math.min(lowest, box.min.y)
+    lowest = Math.min(lowest, bodyBox(bare.mesh).min.y)
   }
   assert.ok(Math.abs(lowest) < .02, `his soles at ${lowest}`)
 
