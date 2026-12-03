@@ -1,0 +1,110 @@
+{
+  "status": "preserved-concept",
+  "tool": "OpenAI built-in image_gen",
+  "date": "2026-12-03",
+  "source": "concept-original.png",
+  "generatedFile": "C:/Users/Lenovo/.codex/generated_images/01a23d1a-53e2-76f0-9bfb-259f1b5fe6fc/exec-fef64801-eadc-4bd6-8bf2-ccdbfe063f6b.png",
+  "prompt": "Use case: stylized-concept.\nCreate ONE new full-body trial 2D PIXEL-ART GAME CHARACTER based on the ADULT YUGOSLAV PARTISAN WOMAN in reference1, the cropped black-and-white Drvar photograph dated1944. Reference2 is the uncropped group photograph: use ONLY the LEFTMOST woman, who is the same person as reference1, to see her below-knee riding trousers and tightly wrapped calf puttees. Ignore the other two people. Reference3 is ONLY the already-established game PIXEL-ART DRAWING STYLE, scale and adult anatomy, NOT its woman's face, light olive outfit, tall boots, rifle or pouch layout.\nIDENTITY: preserve the photographed woman's softly rounded adult face, dark eyes and eyebrows, dark brown hair neatly kept close to the head beneath the cap with a few short locks at the nape/ears, and her quietly confident approachable expression with a small restrained smile. An ordinary adult in her twenties or thirties, not a glamorous model or a child. Different identifiable face from both women in the style image. Dark soft ANGULAR FOLDED CLOTH partisan cap tipped slightly to one side as in the photo, with a peaked folded silhouette; not a round beret, helmet or modern baseball cap. No red star is discernible on her cap in the photograph, so DO NOT invent or move a visible star to its side or top.\nCLOTHING AND EQUIPMENT: roomy DARK WOOL MILITARY TUNIC/JACKET with an open pointed shirt collar over a small pale undershirt triangle, shoulder tabs, chest pockets with curved/scalloped flaps and buttons, practical long sleeves, lower front pocket/flap shapes, and slightly loose hem around hips. TWO NARROW LEATHER STRAPS cross diagonally in an X over the chest exactly as in the photograph. Leather waist belt, a conspicuous brown rounded-flap CASE/POUCH hanging across the front-left waist with loops/cords, additional small dark rectangular ammunition pouches toward the right waist. Preserve the observed leather harness, do not simplify it to one diagonal strap or an ornamental criss-cross. Dark roomy RIDING BREECHES gather below the knees; muted gray-taupe spiral-wrapped cloth PUTTEES cover the calves as visible on the left woman in reference2. Plain dark-brown low leather lace-up ankle boots below the puttees complete the feet; boots are an artistic completion because the photograph cuts them off. No tall riding boots, white bare stockings, cape, camouflage, skirt, short sleeves, exposed midriff, backpack or invented decorations.\nCOLOR LIMIT: reference1 and2 are monochrome. Use an intentionally restrained RECONSTRUCTED palette: warm dark gray/charcoal-brown tunic, nearly black brown-gray trousers and cap, worn brown leather straps and pouches, gray-taupe puttees, dark-brown boots, natural skin. Avoid bright saturated olive, green camouflage or black shiny leather over the whole uniform. Colors are an art choice, not claimed recovered photographic colors.\nPOSE: ONE complete woman standing at ease in RIGHT-FACING three-quarter SIDE VIEW for the same side-view game. Face looks right in profile, torso turned just enough to show the observed crossed chest straps and pouches, no front-facing parade pose. Both feet grounded naturally at one baseline; one hand rests loosely on/near the front case as in the photograph, the other relaxed by the hip. Both normal adult arms and legs completely readable. No gun is clearly identifiable in the supplied crop, so do NOT invent a rifle, submachine gun, pistol, grenade or combat action. Pouch loops/straps are equipment, not detached weapons.\nSTYLE: match reference3's deliberately stepped crisp realistic pixel-art clusters, broad muted color blocks with only2-3 shades per material, selective thin dark contours, believable ordinary adult proportions and readable face/hands. Newly draw folds, leather straps and gear at source resolution; don't merely enlarge the photograph or a small raster. NOT a photoreal image, painted book illustration, smooth vector character, anime, chibi, doll-like face, giant head, noisy texture or theatrical shadow.\nLAYOUT: exactly ONE full figure inside a roomy single cell with aspect256:224. Standing body about700-900px tall in the native source; all cap folds, hands, pouch loops, hems, both puttees and boots fit inside with generous transparent margins. Keep silhouette and essential equipment readable at180px catalog height and72px game height. True TRANSPARENT alpha including gaps around hands, equipment straps and between legs. No floor line, cast ground shadow, scenery, wall, background, labels, lettering, borders, grid, alternate pose or extra person. ONE isolated trial figure only.",
+  "references": [
+    {
+      "path": "docs/references/ww2-yu/partizanke/partizanka-drvar-1944.jpg",
+      "role": "Primary photographed face, cap, tunic, crossed straps, front case and waist equipment; crop ends at upper legs."
+    },
+    {
+      "path": "docs/references/ww2-yu/partizanke/partizanke-drvar.jpg",
+      "role": "The same leftmost woman in the uncropped group image: dark below-knee breeches and wrapped calf puttees. Ignore the other two women. Feet are cut off here too."
+    },
+    {
+      "path": "assets/images/sources/partizani/partizanka-03-atlas/trial-poses.png",
+      "role": "Established project pixel-art style and ordinary adult proportions only; not the previous woman's identity, costume, rifle or tall boots."
+    }
+  ],
+  "historicalSource": {
+    "page": "https://commons.wikimedia.org/wiki/File:Partizanke_u_Drvaru.jpg",
+    "credit": "No. 2 Army Film and Photo Section, Army Film and Photographic Unit",
+    "rights": "Public domain",
+    "date": "1944-05-14",
+    "localManifest": "docs/references/ww2-yu/partizanke/sources.json",
+    "cropSha256": "ee6bef0537ae509354ca5673af4b666aa3daa72d1800220aaa96102b12a30dd5",
+    "caption": "Three typical Partisan girls who attended the Congress in Drvar.",
+    "identityLimit": "No personal name or exact unit is assigned."
+  },
+  "sourceSize": [
+    1341,
+    1173
+  ],
+  "view": "side-three-quarter",
+  "facing": "right",
+  "pose": "Standing at ease, one hand near front leather case, no invented firearm.",
+  "costume": "Dark roomy tunic, angular folded cloth cap, two crossed brown chest straps, rounded-flap front case with loops and additional waist pouches; dark below-knee breeches with gray-taupe wrapped puttees.",
+  "reconstruction": {
+    "colors": "Muted charcoal-brown uniform, dark trousers/cap, brown leather and taupe-gray puttees are an artistic reconstruction; monochrome photographs do not establish garment colors.",
+    "footwear": "Low dark-brown lace-up ankle boots complete the unseen feet; neither local photograph shows the shoes.",
+    "capMark": "No visible star is added: a cap mark cannot be identified in the source.",
+    "weapon": "No firearm model can be identified confidently in the supplied crop; none is added to this trial."
+  },
+  "preparation": {
+    "tool": "ImageMagick",
+    "sourceOpaqueBoundsAtAlpha128": [
+      460,
+      31,
+      828,
+      1148
+    ],
+    "sourceStandingHeight": 1117,
+    "sourceFootCenterX": 664.5,
+    "alpha": "Original generated RGBA retained. Prepared copies threshold alpha at 50% only; no color key is applied to dark clothing.",
+    "filter": "Point (nearest neighbour)",
+    "trial180": {
+      "file": "trial-180.png",
+      "canvas": [
+        256,
+        224
+      ],
+      "resizeHeight": 180,
+      "placement": [
+        95,
+        16
+      ],
+      "anchor": [
+        128,
+        196
+      ]
+    },
+    "trial360": {
+      "file": "trial-360.png",
+      "canvas": [
+        512,
+        448
+      ],
+      "resizeHeight": 360,
+      "placement": [
+        190,
+        32
+      ]
+    },
+    "trial72": {
+      "file": "trial-72.png",
+      "source": "trial-180.png",
+      "resizePercent": 40
+    },
+    "comparison": {
+      "file": "trial-scale-preview.webp",
+      "rows": [
+        360,
+        180,
+        72
+      ],
+      "background": "#656b61",
+      "format": "lossless exact WebP"
+    },
+    "recipe": [
+      "magick -size CANVAS xc:none ( trial.png -channel A -threshold 50% +channel -trim +repage -filter point -resize xHEIGHT ) -geometry PLACEMENT -compose Over -composite OUTPUT.png"
+    ]
+  },
+  "checks": {
+    "visual": "Generated source and 360/180/72px comparison inspected for cap shape, face, crossed straps, pouch loops, leg anatomy, readable silhouette and transparency.",
+    "preventiveCheck": "Inspect the actual crop and wider photograph before interpreting a source note such as 'whole': neither source shows shoes. Keep invisible details and monochrome color choices explicitly marked as reconstruction.",
+    "scope": "One trial standing drawing only; no animation atlas, catalog entry, browser use or gameplay changes. Owner acceptance is not inferred."
+  }
+}

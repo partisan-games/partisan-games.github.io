@@ -1,0 +1,1950 @@
+{
+  "tool": "ImageMagick 7",
+  "alphaThreshold": "50%",
+  "connectivity": 8,
+  "method": "Select whole connected figure at alpha>=128, multiply selected component with original thresholded alpha to preserve enclosed holes. CopyOpacity onto original RGB, trim, point-resize uniformly and register. No clothing color key; source combat background veil removed by alpha only.",
+  "methodReference": "https://imagemagick.org/connected-components/",
+  "acceptedConcept": "trial-light-hair.png",
+  "armedBase": "concept-armed.png",
+  "frame": {
+    "view": "side",
+    "width": 256,
+    "height": 224,
+    "gutter": 4,
+    "anchor": {
+      "x": 128,
+      "y": 196
+    },
+    "bounds": [
+      28,
+      -4,
+      228,
+      196
+    ],
+    "standingPixels": 180,
+    "pixelsPerMetre": 100
+  },
+  "components": [
+    {
+      "id": 1,
+      "w": 205,
+      "h": 425,
+      "x": 115,
+      "y": 7,
+      "area": 36633,
+      "key": "walk",
+      "row": 0,
+      "col": 0,
+      "name": "walk-00",
+      "source": "walk-armed-poses.png",
+      "resize": [
+        87,
+        180
+      ],
+      "placement": [
+        81,
+        16
+      ],
+      "scale": 0.4225352112676056
+    },
+    {
+      "id": 2,
+      "w": 181,
+      "h": 426,
+      "x": 574,
+      "y": 7,
+      "area": 35483,
+      "key": "walk",
+      "row": 0,
+      "col": 1,
+      "name": "walk-01",
+      "source": "walk-armed-poses.png",
+      "resize": [
+        76,
+        180
+      ],
+      "placement": [
+        88,
+        16
+      ],
+      "scale": 0.4225352112676056
+    },
+    {
+      "id": 3,
+      "w": 176,
+      "h": 426,
+      "x": 1033,
+      "y": 7,
+      "area": 32744,
+      "key": "walk",
+      "row": 0,
+      "col": 2,
+      "name": "walk-02",
+      "source": "walk-armed-poses.png",
+      "resize": [
+        74,
+        180
+      ],
+      "placement": [
+        94,
+        16
+      ],
+      "scale": 0.4225352112676056
+    },
+    {
+      "id": 4,
+      "w": 208,
+      "h": 423,
+      "x": 1461,
+      "y": 7,
+      "area": 36216,
+      "key": "walk",
+      "row": 0,
+      "col": 3,
+      "name": "walk-03",
+      "source": "walk-armed-poses.png",
+      "resize": [
+        88,
+        179
+      ],
+      "placement": [
+        87,
+        17
+      ],
+      "scale": 0.4225352112676056
+    },
+    {
+      "id": 5,
+      "w": 205,
+      "h": 423,
+      "x": 122,
+      "y": 452,
+      "area": 36256,
+      "key": "walk",
+      "row": 1,
+      "col": 0,
+      "name": "walk-10",
+      "source": "walk-armed-poses.png",
+      "resize": [
+        87,
+        179
+      ],
+      "placement": [
+        84,
+        17
+      ],
+      "scale": 0.4225352112676056
+    },
+    {
+      "id": 6,
+      "w": 166,
+      "h": 423,
+      "x": 587,
+      "y": 452,
+      "area": 34527,
+      "key": "walk",
+      "row": 1,
+      "col": 1,
+      "name": "walk-11",
+      "source": "walk-armed-poses.png",
+      "resize": [
+        70,
+        179
+      ],
+      "placement": [
+        93,
+        17
+      ],
+      "scale": 0.4225352112676056
+    },
+    {
+      "id": 7,
+      "w": 147,
+      "h": 424,
+      "x": 1033,
+      "y": 452,
+      "area": 35750,
+      "key": "walk",
+      "row": 1,
+      "col": 2,
+      "name": "walk-12",
+      "source": "walk-armed-poses.png",
+      "resize": [
+        62,
+        179
+      ],
+      "placement": [
+        94,
+        17
+      ],
+      "scale": 0.4225352112676056
+    },
+    {
+      "id": 8,
+      "w": 242,
+      "h": 423,
+      "x": 1444,
+      "y": 452,
+      "area": 39283,
+      "key": "walk",
+      "row": 1,
+      "col": 3,
+      "name": "walk-13",
+      "source": "walk-armed-poses.png",
+      "resize": [
+        102,
+        179
+      ],
+      "placement": [
+        80,
+        17
+      ],
+      "scale": 0.4225352112676056
+    },
+    {
+      "id": 1,
+      "w": 235,
+      "h": 610,
+      "x": 56,
+      "y": 9,
+      "area": 76913,
+      "key": "hits",
+      "row": 0,
+      "col": 0,
+      "name": "hits-00",
+      "source": "hits-armed-poses.png",
+      "resize": [
+        69,
+        180
+      ],
+      "placement": [
+        93,
+        16
+      ],
+      "scale": 0.2945990180032733
+    },
+    {
+      "id": 4,
+      "w": 268,
+      "h": 596,
+      "x": 381,
+      "y": 23,
+      "area": 78030,
+      "key": "hits",
+      "row": 0,
+      "col": 1,
+      "name": "hits-01",
+      "source": "hits-armed-poses.png",
+      "resize": [
+        79,
+        176
+      ],
+      "placement": [
+        95,
+        20
+      ],
+      "scale": 0.2945990180032733
+    },
+    {
+      "id": 3,
+      "w": 232,
+      "h": 608,
+      "x": 715,
+      "y": 12,
+      "area": 76649,
+      "key": "hits",
+      "row": 0,
+      "col": 2,
+      "name": "hits-02",
+      "source": "hits-armed-poses.png",
+      "resize": [
+        68,
+        179
+      ],
+      "placement": [
+        92,
+        17
+      ],
+      "scale": 0.2945990180032733
+    },
+    {
+      "id": 2,
+      "w": 204,
+      "h": 611,
+      "x": 1052,
+      "y": 9,
+      "area": 75360,
+      "key": "hits",
+      "row": 0,
+      "col": 3,
+      "name": "hits-03",
+      "source": "hits-armed-poses.png",
+      "resize": [
+        60,
+        180
+      ],
+      "placement": [
+        94,
+        16
+      ],
+      "scale": 0.2945990180032733
+    },
+    {
+      "id": 10,
+      "w": 280,
+      "h": 467,
+      "x": 26,
+      "y": 687,
+      "area": 71785,
+      "key": "hits",
+      "row": 1,
+      "col": 0,
+      "name": "hits-10",
+      "source": "hits-armed-poses.png",
+      "resize": [
+        82,
+        138
+      ],
+      "placement": [
+        84,
+        58
+      ],
+      "scale": 0.2945990180032733
+    },
+    {
+      "id": 13,
+      "w": 280,
+      "h": 438,
+      "x": 357,
+      "y": 716,
+      "area": 69821,
+      "key": "hits",
+      "row": 1,
+      "col": 1,
+      "name": "hits-11",
+      "source": "hits-armed-poses.png",
+      "resize": [
+        82,
+        129
+      ],
+      "placement": [
+        84,
+        67
+      ],
+      "scale": 0.2945990180032733
+    },
+    {
+      "id": 12,
+      "w": 283,
+      "h": 462,
+      "x": 693,
+      "y": 693,
+      "area": 71146,
+      "key": "hits",
+      "row": 1,
+      "col": 2,
+      "name": "hits-12",
+      "source": "hits-armed-poses.png",
+      "resize": [
+        83,
+        136
+      ],
+      "placement": [
+        84,
+        60
+      ],
+      "scale": 0.2945990180032733
+    },
+    {
+      "id": 11,
+      "w": 281,
+      "h": 466,
+      "x": 1028,
+      "y": 689,
+      "area": 70551,
+      "key": "hits",
+      "row": 1,
+      "col": 3,
+      "name": "hits-13",
+      "source": "hits-armed-poses.png",
+      "resize": [
+        83,
+        137
+      ],
+      "placement": [
+        84,
+        59
+      ],
+      "scale": 0.2945990180032733
+    },
+    {
+      "id": 1,
+      "w": 284,
+      "h": 391,
+      "x": 66,
+      "y": 17,
+      "area": 52281,
+      "key": "falls",
+      "row": 0,
+      "col": 0,
+      "name": "falls-00",
+      "source": "falls-armed-poses.png",
+      "resize": [
+        108,
+        149
+      ],
+      "placement": [
+        83,
+        47
+      ],
+      "scale": 0.38
+    },
+    {
+      "id": 2,
+      "w": 308,
+      "h": 352,
+      "x": 436,
+      "y": 55,
+      "area": 54507,
+      "key": "falls",
+      "row": 0,
+      "col": 1,
+      "name": "falls-01",
+      "source": "falls-armed-poses.png",
+      "resize": [
+        117,
+        134
+      ],
+      "placement": [
+        49,
+        62
+      ],
+      "scale": 0.38
+    },
+    {
+      "id": 3,
+      "w": 429,
+      "h": 284,
+      "x": 818,
+      "y": 114,
+      "area": 53993,
+      "key": "falls",
+      "row": 0,
+      "col": 2,
+      "name": "falls-02",
+      "source": "falls-armed-poses.png",
+      "resize": [
+        163,
+        108
+      ],
+      "placement": [
+        36,
+        88
+      ],
+      "scale": 0.38
+    },
+    {
+      "id": 4,
+      "w": 479,
+      "h": 163,
+      "x": 1279,
+      "y": 241,
+      "area": 46571,
+      "key": "falls",
+      "row": 0,
+      "col": 3,
+      "name": "falls-03",
+      "source": "falls-armed-poses.png",
+      "resize": [
+        182,
+        62
+      ],
+      "placement": [
+        30,
+        134
+      ],
+      "scale": 0.38
+    },
+    {
+      "id": 9,
+      "w": 231,
+      "h": 435,
+      "x": 93,
+      "y": 441,
+      "area": 48294,
+      "key": "falls",
+      "row": 1,
+      "col": 0,
+      "name": "falls-10",
+      "source": "falls-armed-poses.png",
+      "resize": [
+        88,
+        165
+      ],
+      "placement": [
+        87,
+        31
+      ],
+      "scale": 0.38
+    },
+    {
+      "id": 10,
+      "w": 257,
+      "h": 384,
+      "x": 459,
+      "y": 492,
+      "area": 47678,
+      "key": "falls",
+      "row": 1,
+      "col": 1,
+      "name": "falls-11",
+      "source": "falls-armed-poses.png",
+      "resize": [
+        98,
+        146
+      ],
+      "placement": [
+        84,
+        50
+      ],
+      "scale": 0.38
+    },
+    {
+      "id": 11,
+      "w": 426,
+      "h": 278,
+      "x": 814,
+      "y": 584,
+      "area": 52444,
+      "key": "falls",
+      "row": 1,
+      "col": 2,
+      "name": "falls-12",
+      "source": "falls-armed-poses.png",
+      "resize": [
+        162,
+        106
+      ],
+      "placement": [
+        36,
+        90
+      ],
+      "scale": 0.38
+    },
+    {
+      "id": 13,
+      "w": 479,
+      "h": 159,
+      "x": 1279,
+      "y": 711,
+      "area": 46227,
+      "key": "falls",
+      "row": 1,
+      "col": 3,
+      "name": "falls-13",
+      "source": "falls-armed-poses.png",
+      "resize": [
+        182,
+        60
+      ],
+      "placement": [
+        30,
+        136
+      ],
+      "scale": 0.38
+    },
+    {
+      "id": 3,
+      "w": 278,
+      "h": 547,
+      "x": 21,
+      "y": 15,
+      "area": 61526,
+      "key": "run",
+      "row": 0,
+      "col": 0,
+      "name": "run-00",
+      "source": "run-armed-poses.png",
+      "resize": [
+        91,
+        179
+      ],
+      "placement": [
+        72,
+        17
+      ],
+      "scale": 0.32667876588021777
+    },
+    {
+      "id": 4,
+      "w": 188,
+      "h": 542,
+      "x": 400,
+      "y": 20,
+      "area": 55100,
+      "key": "run",
+      "row": 0,
+      "col": 1,
+      "name": "run-01",
+      "source": "run-armed-poses.png",
+      "resize": [
+        61,
+        177
+      ],
+      "placement": [
+        85,
+        19
+      ],
+      "scale": 0.32667876588021777
+    },
+    {
+      "id": 2,
+      "w": 278,
+      "h": 544,
+      "x": 686,
+      "y": 14,
+      "area": 59911,
+      "key": "run",
+      "row": 0,
+      "col": 2,
+      "name": "run-02",
+      "source": "run-armed-poses.png",
+      "resize": [
+        91,
+        178
+      ],
+      "placement": [
+        67,
+        17
+      ],
+      "scale": 0.32667876588021777
+    },
+    {
+      "id": 1,
+      "w": 287,
+      "h": 481,
+      "x": 1021,
+      "y": 9,
+      "area": 56628,
+      "key": "run",
+      "row": 0,
+      "col": 3,
+      "name": "run-03",
+      "source": "run-armed-poses.png",
+      "resize": [
+        94,
+        157
+      ],
+      "placement": [
+        64,
+        15
+      ],
+      "scale": 0.32667876588021777
+    },
+    {
+      "id": 8,
+      "w": 296,
+      "h": 551,
+      "x": 14,
+      "y": 603,
+      "area": 61781,
+      "key": "run",
+      "row": 1,
+      "col": 0,
+      "name": "run-10",
+      "source": "run-armed-poses.png",
+      "resize": [
+        97,
+        180
+      ],
+      "placement": [
+        69,
+        16
+      ],
+      "scale": 0.32667876588021777
+    },
+    {
+      "id": 9,
+      "w": 189,
+      "h": 545,
+      "x": 398,
+      "y": 608,
+      "area": 55156,
+      "key": "run",
+      "row": 1,
+      "col": 1,
+      "name": "run-11",
+      "source": "run-armed-poses.png",
+      "resize": [
+        62,
+        178
+      ],
+      "placement": [
+        84,
+        18
+      ],
+      "scale": 0.32667876588021777
+    },
+    {
+      "id": 7,
+      "w": 276,
+      "h": 535,
+      "x": 685,
+      "y": 602,
+      "area": 57834,
+      "key": "run",
+      "row": 1,
+      "col": 2,
+      "name": "run-12",
+      "source": "run-armed-poses.png",
+      "resize": [
+        90,
+        175
+      ],
+      "placement": [
+        66,
+        16
+      ],
+      "scale": 0.32667876588021777
+    },
+    {
+      "id": 6,
+      "w": 299,
+      "h": 489,
+      "x": 1007,
+      "y": 597,
+      "area": 55378,
+      "key": "run",
+      "row": 1,
+      "col": 3,
+      "name": "run-13",
+      "source": "run-armed-poses.png",
+      "resize": [
+        98,
+        160
+      ],
+      "placement": [
+        60,
+        14
+      ],
+      "scale": 0.32667876588021777
+    },
+    {
+      "id": 2,
+      "w": 293,
+      "h": 467,
+      "x": 226,
+      "y": 72,
+      "area": 71958,
+      "key": "rise",
+      "row": 0,
+      "col": 0,
+      "name": "rise-00",
+      "source": "rise-armed-poses.png",
+      "resize": [
+        90,
+        144
+      ],
+      "placement": [
+        82,
+        52
+      ],
+      "scale": 0.3076923076923077
+    },
+    {
+      "id": 1,
+      "w": 279,
+      "h": 510,
+      "x": 822,
+      "y": 29,
+      "area": 70346,
+      "key": "rise",
+      "row": 0,
+      "col": 1,
+      "name": "rise-01",
+      "source": "rise-armed-poses.png",
+      "resize": [
+        86,
+        157
+      ],
+      "placement": [
+        83,
+        39
+      ],
+      "scale": 0.3076923076923077
+    },
+    {
+      "id": 5,
+      "w": 245,
+      "h": 574,
+      "x": 232,
+      "y": 583,
+      "area": 72960,
+      "key": "rise",
+      "row": 1,
+      "col": 0,
+      "name": "rise-10",
+      "source": "rise-armed-poses.png",
+      "resize": [
+        75,
+        177
+      ],
+      "placement": [
+        88,
+        19
+      ],
+      "scale": 0.3076923076923077
+    },
+    {
+      "id": 4,
+      "w": 202,
+      "h": 585,
+      "x": 853,
+      "y": 575,
+      "area": 72429,
+      "key": "rise",
+      "row": 1,
+      "col": 1,
+      "name": "rise-11",
+      "source": "rise-armed-poses.png",
+      "resize": [
+        62,
+        180
+      ],
+      "placement": [
+        93,
+        16
+      ],
+      "scale": 0.3076923076923077
+    },
+    {
+      "id": 1,
+      "w": 225,
+      "h": 532,
+      "x": 88,
+      "y": 20,
+      "area": 57977,
+      "key": "combat",
+      "row": 0,
+      "col": 0,
+      "name": "combat-00",
+      "source": "combat-armed-poses.png",
+      "resize": [
+        76,
+        180
+      ],
+      "placement": [
+        102,
+        16
+      ],
+      "scale": 0.3383458646616541
+    },
+    {
+      "id": 2,
+      "w": 237,
+      "h": 532,
+      "x": 444,
+      "y": 20,
+      "area": 58627,
+      "key": "combat",
+      "row": 0,
+      "col": 1,
+      "name": "combat-01",
+      "source": "combat-armed-poses.png",
+      "resize": [
+        80,
+        180
+      ],
+      "placement": [
+        104,
+        16
+      ],
+      "scale": 0.3383458646616541
+    },
+    {
+      "id": 3,
+      "w": 239,
+      "h": 529,
+      "x": 817,
+      "y": 23,
+      "area": 58343,
+      "key": "combat",
+      "row": 0,
+      "col": 2,
+      "name": "combat-02",
+      "source": "combat-armed-poses.png",
+      "resize": [
+        81,
+        179
+      ],
+      "placement": [
+        104,
+        17
+      ],
+      "scale": 0.3383458646616541
+    },
+    {
+      "id": 4,
+      "w": 237,
+      "h": 529,
+      "x": 1199,
+      "y": 23,
+      "area": 58706,
+      "key": "combat",
+      "row": 0,
+      "col": 3,
+      "name": "combat-03",
+      "source": "combat-armed-poses.png",
+      "resize": [
+        80,
+        179
+      ],
+      "placement": [
+        103,
+        17
+      ],
+      "scale": 0.3383458646616541
+    },
+    {
+      "id": 11,
+      "w": 273,
+      "h": 397,
+      "x": 41,
+      "y": 617,
+      "area": 57267,
+      "key": "combat",
+      "row": 1,
+      "col": 0,
+      "name": "combat-10",
+      "source": "combat-armed-poses.png",
+      "resize": [
+        92,
+        134
+      ],
+      "placement": [
+        88,
+        62
+      ],
+      "scale": 0.3383458646616541
+    },
+    {
+      "id": 12,
+      "w": 277,
+      "h": 397,
+      "x": 403,
+      "y": 617,
+      "area": 57115,
+      "key": "combat",
+      "row": 1,
+      "col": 1,
+      "name": "combat-11",
+      "source": "combat-armed-poses.png",
+      "resize": [
+        94,
+        134
+      ],
+      "placement": [
+        91,
+        62
+      ],
+      "scale": 0.3383458646616541
+    },
+    {
+      "id": 13,
+      "w": 280,
+      "h": 397,
+      "x": 778,
+      "y": 617,
+      "area": 58403,
+      "key": "combat",
+      "row": 1,
+      "col": 2,
+      "name": "combat-12",
+      "source": "combat-armed-poses.png",
+      "resize": [
+        95,
+        134
+      ],
+      "placement": [
+        90,
+        62
+      ],
+      "scale": 0.3383458646616541
+    },
+    {
+      "id": 14,
+      "w": 274,
+      "h": 396,
+      "x": 1168,
+      "y": 618,
+      "area": 58568,
+      "key": "combat",
+      "row": 1,
+      "col": 3,
+      "name": "combat-13",
+      "source": "combat-armed-poses.png",
+      "resize": [
+        93,
+        134
+      ],
+      "placement": [
+        93,
+        62
+      ],
+      "scale": 0.3383458646616541
+    }
+  ],
+  "idle": {
+    "name": "idle",
+    "source": "concept-armed.png",
+    "resize": [
+      62,
+      180
+    ],
+    "placement": [
+      93,
+      16
+    ],
+    "scale": 0.16071428571428573
+  },
+  "combat": {
+    "referenceFramePerRow": 0,
+    "masks": [
+      "combat-0-motion-mask.png",
+      "combat-1-motion-mask.png"
+    ],
+    "polygons": [
+      [
+        [
+          100,
+          50
+        ],
+        [
+          141,
+          50
+        ],
+        [
+          141,
+          40
+        ],
+        [
+          190,
+          40
+        ],
+        [
+          190,
+          91
+        ],
+        [
+          145,
+          91
+        ],
+        [
+          141,
+          98
+        ],
+        [
+          109,
+          98
+        ],
+        [
+          109,
+          85
+        ],
+        [
+          100,
+          85
+        ]
+      ],
+      [
+        [
+          100,
+          97
+        ],
+        [
+          141,
+          97
+        ],
+        [
+          141,
+          87
+        ],
+        [
+          190,
+          87
+        ],
+        [
+          190,
+          138
+        ],
+        [
+          145,
+          138
+        ],
+        [
+          141,
+          145
+        ],
+        [
+          109,
+          145
+        ],
+        [
+          109,
+          132
+        ],
+        [
+          100,
+          132
+        ]
+      ]
+    ],
+    "maskSpace": "256x224 registered cell",
+    "rule": "Use registered combat row's first frame for every RGBA pixel outside the corresponding allowed arm/weapon polygon. Within polygon use that generated phase's RGBA. Feet, legs, head/hair/cap and lower torso are identical across shooting cycle.",
+    "recipe": "magick BASE.png PHASE.png MASK.png -channel RGBA -fx 'u[2].r>0.5?u[1]:u[0]' +channel -depth 8 OUTPUT.png"
+  },
+  "finalFall": {
+    "source": "final-fallen.png",
+    "alpha": "Threshold50%, trim to complete silhouette including small contact stain",
+    "resizeWidth": 182,
+    "resultSize": [
+      182,
+      61
+    ],
+    "placement": [
+      30,
+      135
+    ],
+    "role": "Same final limp wounded pose for both falls; jaw slack, head on ground, hands relaxed, small contact blood/mud."
+  },
+  "maskRecipe": "magick SOURCE -alpha extract -threshold 50% ( +clone -define connected-components:keep-ids=ID -define connected-components:mean-color=true -connected-components 8 ) -compose Multiply -composite -depth 8 MASK.png",
+  "isolateRecipe": "magick SOURCE -alpha off MASK.png -compose CopyOpacity -composite -trim +repage ISOLATED.png",
+  "frameRecipe": "magick -size 256x224 xc:none ( ISOLATED.png -filter point -resize WIDTHxHEIGHT! ) -geometry +X+Y -compose Over -composite FRAME.png",
+  "scaleRule": "All resizes preserve aspect ratio, rounding each output dimension to integer. Walk/run align cap centre to x125. Run preserves per-source-row ground baseline, including flight phases. Hits/rising align foot centre to x128, y196. Falls use one uniform0.38 source scale, with final redrawn pose length182px.",
+  "layout": [
+    [
+      "idle",
+      "idle",
+      "idle",
+      "idle",
+      "rise-00",
+      "rise-00",
+      "rise-00",
+      "rise-00"
+    ],
+    [
+      "rise-00",
+      "rise-01",
+      "rise-10",
+      "idle",
+      "hits-10",
+      "hits-11",
+      "hits-12",
+      "hits-13"
+    ],
+    [
+      "walk-00",
+      "walk-01",
+      "walk-02",
+      "walk-03",
+      "walk-10",
+      "walk-11",
+      "walk-12",
+      "walk-13"
+    ],
+    [
+      "run-00",
+      "run-01",
+      "run-02",
+      "run-03",
+      "run-10",
+      "run-11",
+      "run-12",
+      "run-13"
+    ],
+    [
+      "falls-00",
+      "falls-01",
+      "falls-02",
+      "fallen",
+      "falls-10",
+      "falls-11",
+      "falls-12",
+      "fallen"
+    ],
+    [
+      "hits-00",
+      "hits-01",
+      "hits-02",
+      "hits-03",
+      "attack-00",
+      "attack-01",
+      "attack-02",
+      "attack-03"
+    ],
+    [
+      "attack-10",
+      "attack-11",
+      "attack-12",
+      "attack-13",
+      "empty",
+      "empty",
+      "empty",
+      "empty"
+    ]
+  ],
+  "clips": [
+    {
+      "name": "idle",
+      "label": "Mirovanje",
+      "row": 0,
+      "cols": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "ms": [
+        700,
+        700,
+        700,
+        700
+      ],
+      "loop": true
+    },
+    {
+      "name": "crouch",
+      "label": "Cucanj",
+      "row": 0,
+      "cols": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "ms": [
+        350,
+        350,
+        350,
+        350
+      ],
+      "loop": true
+    },
+    {
+      "name": "standUp",
+      "label": "Ustajanje",
+      "row": 1,
+      "cols": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "ms": [
+        160,
+        140,
+        140,
+        160
+      ]
+    },
+    {
+      "name": "crouchHit",
+      "label": "Pogodak u cucnju",
+      "row": 1,
+      "cols": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "ms": [
+        80,
+        80,
+        80,
+        80
+      ]
+    },
+    {
+      "name": "walk",
+      "label": "Hod",
+      "row": 2,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "ms": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "loop": true
+    },
+    {
+      "name": "run",
+      "label": "Trcanje",
+      "row": 3,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "ms": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "loop": true
+    },
+    {
+      "name": "crouchDead",
+      "label": "Pad iz cucnja",
+      "row": 4,
+      "cols": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "ms": [
+        100,
+        180,
+        200,
+        280
+      ]
+    },
+    {
+      "name": "dead",
+      "label": "Pad iz stajanja",
+      "row": 4,
+      "cols": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "ms": [
+        100,
+        180,
+        200,
+        280
+      ]
+    },
+    {
+      "name": "hit",
+      "label": "Pogodak",
+      "row": 5,
+      "cols": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "ms": [
+        80,
+        80,
+        80,
+        80
+      ]
+    },
+    {
+      "name": "attack",
+      "label": "Paljba",
+      "row": 5,
+      "cols": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "ms": [
+        90,
+        70,
+        120,
+        120
+      ],
+      "muzzle": {
+        "x": 178,
+        "y": 49,
+        "flash": 0.4
+      }
+    },
+    {
+      "name": "crouchAttack",
+      "label": "Paljba iz cucnja",
+      "row": 6,
+      "cols": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "ms": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "muzzle": {
+        "x": 180,
+        "y": 96,
+        "flash": 0.4
+      }
+    }
+  ],
+  "occupiedSlots": 52,
+  "emptySlots": 4,
+  "atlas": {
+    "source": "atlas.png",
+    "output": "assets/images/game-ready/vojnici/partizanka-drvar-1944/atlas.webp",
+    "columns": 8,
+    "rows": 7,
+    "width": 2112,
+    "height": 1624,
+    "paddedCell": [
+      264,
+      232
+    ],
+    "padding": "4px each side",
+    "encoding": "lossless exact WebP"
+  },
+  "packRecipe": "magick FRAME.png -bordercolor none -border 4 CELL.png; magick montage row-major CELL files -background none -tile 8x7 -geometry +0+0 atlas.png; magick atlas.png -define webp:lossless=true -define webp:exact=true atlas.webp",
+  "preview": {
+    "contact": "atlas-preview.webp",
+    "animated": "actions-preview.gif",
+    "sequence": [
+      {
+        "name": "idle",
+        "frame": 0,
+        "delayCs": 70
+      },
+      {
+        "name": "idle",
+        "frame": 1,
+        "delayCs": 70
+      },
+      {
+        "name": "idle",
+        "frame": 2,
+        "delayCs": 70
+      },
+      {
+        "name": "idle",
+        "frame": 3,
+        "delayCs": 70
+      },
+      {
+        "name": "walk",
+        "frame": 0,
+        "delayCs": 10
+      },
+      {
+        "name": "walk",
+        "frame": 1,
+        "delayCs": 10
+      },
+      {
+        "name": "walk",
+        "frame": 2,
+        "delayCs": 10
+      },
+      {
+        "name": "walk",
+        "frame": 3,
+        "delayCs": 10
+      },
+      {
+        "name": "walk",
+        "frame": 4,
+        "delayCs": 10
+      },
+      {
+        "name": "walk",
+        "frame": 5,
+        "delayCs": 10
+      },
+      {
+        "name": "walk",
+        "frame": 6,
+        "delayCs": 10
+      },
+      {
+        "name": "walk",
+        "frame": 7,
+        "delayCs": 10
+      },
+      {
+        "name": "walk",
+        "frame": 0,
+        "delayCs": 10
+      },
+      {
+        "name": "walk",
+        "frame": 1,
+        "delayCs": 10
+      },
+      {
+        "name": "walk",
+        "frame": 2,
+        "delayCs": 10
+      },
+      {
+        "name": "walk",
+        "frame": 3,
+        "delayCs": 10
+      },
+      {
+        "name": "walk",
+        "frame": 4,
+        "delayCs": 10
+      },
+      {
+        "name": "walk",
+        "frame": 5,
+        "delayCs": 10
+      },
+      {
+        "name": "walk",
+        "frame": 6,
+        "delayCs": 10
+      },
+      {
+        "name": "walk",
+        "frame": 7,
+        "delayCs": 10
+      },
+      {
+        "name": "walk",
+        "frame": 0,
+        "delayCs": 10
+      },
+      {
+        "name": "walk",
+        "frame": 1,
+        "delayCs": 10
+      },
+      {
+        "name": "walk",
+        "frame": 2,
+        "delayCs": 10
+      },
+      {
+        "name": "walk",
+        "frame": 3,
+        "delayCs": 10
+      },
+      {
+        "name": "walk",
+        "frame": 4,
+        "delayCs": 10
+      },
+      {
+        "name": "walk",
+        "frame": 5,
+        "delayCs": 10
+      },
+      {
+        "name": "walk",
+        "frame": 6,
+        "delayCs": 10
+      },
+      {
+        "name": "walk",
+        "frame": 7,
+        "delayCs": 10
+      },
+      {
+        "name": "run",
+        "frame": 0,
+        "delayCs": 8
+      },
+      {
+        "name": "run",
+        "frame": 1,
+        "delayCs": 8
+      },
+      {
+        "name": "run",
+        "frame": 2,
+        "delayCs": 8
+      },
+      {
+        "name": "run",
+        "frame": 3,
+        "delayCs": 8
+      },
+      {
+        "name": "run",
+        "frame": 4,
+        "delayCs": 8
+      },
+      {
+        "name": "run",
+        "frame": 5,
+        "delayCs": 8
+      },
+      {
+        "name": "run",
+        "frame": 6,
+        "delayCs": 8
+      },
+      {
+        "name": "run",
+        "frame": 7,
+        "delayCs": 8
+      },
+      {
+        "name": "run",
+        "frame": 0,
+        "delayCs": 8
+      },
+      {
+        "name": "run",
+        "frame": 1,
+        "delayCs": 8
+      },
+      {
+        "name": "run",
+        "frame": 2,
+        "delayCs": 8
+      },
+      {
+        "name": "run",
+        "frame": 3,
+        "delayCs": 8
+      },
+      {
+        "name": "run",
+        "frame": 4,
+        "delayCs": 8
+      },
+      {
+        "name": "run",
+        "frame": 5,
+        "delayCs": 8
+      },
+      {
+        "name": "run",
+        "frame": 6,
+        "delayCs": 8
+      },
+      {
+        "name": "run",
+        "frame": 7,
+        "delayCs": 8
+      },
+      {
+        "name": "run",
+        "frame": 0,
+        "delayCs": 8
+      },
+      {
+        "name": "run",
+        "frame": 1,
+        "delayCs": 8
+      },
+      {
+        "name": "run",
+        "frame": 2,
+        "delayCs": 8
+      },
+      {
+        "name": "run",
+        "frame": 3,
+        "delayCs": 8
+      },
+      {
+        "name": "run",
+        "frame": 4,
+        "delayCs": 8
+      },
+      {
+        "name": "run",
+        "frame": 5,
+        "delayCs": 8
+      },
+      {
+        "name": "run",
+        "frame": 6,
+        "delayCs": 8
+      },
+      {
+        "name": "run",
+        "frame": 7,
+        "delayCs": 8
+      },
+      {
+        "name": "attack",
+        "frame": 0,
+        "delayCs": 9
+      },
+      {
+        "name": "attack",
+        "frame": 1,
+        "delayCs": 7
+      },
+      {
+        "name": "attack",
+        "frame": 2,
+        "delayCs": 12
+      },
+      {
+        "name": "attack",
+        "frame": 3,
+        "delayCs": 12
+      },
+      {
+        "name": "attack",
+        "frame": 0,
+        "delayCs": 9
+      },
+      {
+        "name": "attack",
+        "frame": 1,
+        "delayCs": 7
+      },
+      {
+        "name": "attack",
+        "frame": 2,
+        "delayCs": 12
+      },
+      {
+        "name": "attack",
+        "frame": 3,
+        "delayCs": 12
+      },
+      {
+        "name": "attack",
+        "frame": 0,
+        "delayCs": 9
+      },
+      {
+        "name": "attack",
+        "frame": 1,
+        "delayCs": 7
+      },
+      {
+        "name": "attack",
+        "frame": 2,
+        "delayCs": 12
+      },
+      {
+        "name": "attack",
+        "frame": 3,
+        "delayCs": 12
+      },
+      {
+        "name": "crouch",
+        "frame": 0,
+        "delayCs": 35
+      },
+      {
+        "name": "crouch",
+        "frame": 1,
+        "delayCs": 35
+      },
+      {
+        "name": "crouch",
+        "frame": 2,
+        "delayCs": 35
+      },
+      {
+        "name": "crouch",
+        "frame": 3,
+        "delayCs": 35
+      },
+      {
+        "name": "crouchAttack",
+        "frame": 0,
+        "delayCs": 10
+      },
+      {
+        "name": "crouchAttack",
+        "frame": 1,
+        "delayCs": 10
+      },
+      {
+        "name": "crouchAttack",
+        "frame": 2,
+        "delayCs": 10
+      },
+      {
+        "name": "crouchAttack",
+        "frame": 3,
+        "delayCs": 10
+      },
+      {
+        "name": "crouchAttack",
+        "frame": 0,
+        "delayCs": 10
+      },
+      {
+        "name": "crouchAttack",
+        "frame": 1,
+        "delayCs": 10
+      },
+      {
+        "name": "crouchAttack",
+        "frame": 2,
+        "delayCs": 10
+      },
+      {
+        "name": "crouchAttack",
+        "frame": 3,
+        "delayCs": 10
+      },
+      {
+        "name": "crouchAttack",
+        "frame": 0,
+        "delayCs": 10
+      },
+      {
+        "name": "crouchAttack",
+        "frame": 1,
+        "delayCs": 10
+      },
+      {
+        "name": "crouchAttack",
+        "frame": 2,
+        "delayCs": 10
+      },
+      {
+        "name": "crouchAttack",
+        "frame": 3,
+        "delayCs": 10
+      },
+      {
+        "name": "standUp",
+        "frame": 0,
+        "delayCs": 16
+      },
+      {
+        "name": "standUp",
+        "frame": 1,
+        "delayCs": 14
+      },
+      {
+        "name": "standUp",
+        "frame": 2,
+        "delayCs": 14
+      },
+      {
+        "name": "standUp",
+        "frame": 3,
+        "delayCs": 16
+      },
+      {
+        "name": "hit",
+        "frame": 0,
+        "delayCs": 8
+      },
+      {
+        "name": "hit",
+        "frame": 1,
+        "delayCs": 8
+      },
+      {
+        "name": "hit",
+        "frame": 2,
+        "delayCs": 8
+      },
+      {
+        "name": "hit",
+        "frame": 3,
+        "delayCs": 8
+      },
+      {
+        "name": "dead",
+        "frame": 0,
+        "delayCs": 10
+      },
+      {
+        "name": "dead",
+        "frame": 1,
+        "delayCs": 18
+      },
+      {
+        "name": "dead",
+        "frame": 2,
+        "delayCs": 20
+      },
+      {
+        "name": "dead",
+        "frame": 3,
+        "delayCs": 28
+      },
+      {
+        "name": "dead",
+        "frame": 3,
+        "delayCs": 90
+      },
+      {
+        "name": "crouchHit",
+        "frame": 0,
+        "delayCs": 8
+      },
+      {
+        "name": "crouchHit",
+        "frame": 1,
+        "delayCs": 8
+      },
+      {
+        "name": "crouchHit",
+        "frame": 2,
+        "delayCs": 8
+      },
+      {
+        "name": "crouchHit",
+        "frame": 3,
+        "delayCs": 8
+      },
+      {
+        "name": "crouchDead",
+        "frame": 0,
+        "delayCs": 10
+      },
+      {
+        "name": "crouchDead",
+        "frame": 1,
+        "delayCs": 18
+      },
+      {
+        "name": "crouchDead",
+        "frame": 2,
+        "delayCs": 20
+      },
+      {
+        "name": "crouchDead",
+        "frame": 3,
+        "delayCs": 28
+      },
+      {
+        "name": "crouchDead",
+        "frame": 3,
+        "delayCs": 90
+      }
+    ],
+    "rule": "Same prepared frames on opaque #656b61; labels only in preview, nearest-neighbour200%, GIF repeats movement/firing3times and holds fallen endpoints. Not a runtime or browser test."
+  },
+  "runtimeLimit": "Existing SideSoldierSprite.movement prefers walk whenever present; run art is packed, mapped and included in GIF, but separate pace selection needs Claude in docs/PLAN.md#ig-45. Browser review belongs to owner."
+}

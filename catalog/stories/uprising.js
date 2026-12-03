@@ -26,6 +26,7 @@ import { italianRifleman02Views } from './italianRifleman02Art.js'
 import { italianRifleman04Views } from './italianRifleman04Art.js?alpha=collar3'
 import partisanWoman03Art from './partisanWoman03Art.js'
 import partisanWomanCapeArt from './partisanWomanCapeArt.js'
+import partisanWomanDrvarArt from './partisanWomanDrvarArt.js'
 
 /** Ustanak draws its battle at 40 px a metre, where a man is 1.8 m tall. */
 const pxPerMeter = scales.side
@@ -141,6 +142,15 @@ export const soldiers = [
         weapon: { ...gunner.weapon, firearm: undefined, bullets: false, waits: true } }
       const body = new SideSoldier({ kind, ...placed(stage, way) })
       return put(stage, body, new SideSoldierSprite(body, { art: partisanWomanCapeArt, ...views(stage) }))
+    } },
+  { id: 'partizanka-drvar', name: 'Partizanka (Drvar)', game: 'Kandidat — Drvar, 14. maj 1944; automat tipa Sten, rekonstrukcija',
+    art: partisanWomanDrvarArt, pxPerMeter, way: 1, block: sideSoldierModule,
+    create(stage, way) {
+      const { skirmisher: original } = sideSoldierModule.sideSoldiers
+      const kind = { ...original, kneel: { ...original.kneel, rests: false },
+        weapon: { ...sideSoldierModule.sideGun('sten'), bullets: false, waits: true } }
+      const body = new SideSoldier({ kind, ...placed(stage, way) })
+      return put(stage, body, new SideSoldierSprite(body, { art: partisanWomanDrvarArt, ...views(stage) }))
     } },
   { id: 'italijanski-strelac', art: italianRiflemanViews.side, name: 'Pešadijski strelac', game, pxPerMeter, way: -1, block: sideSoldierModule,
     artViews: italianRiflemanViews, looks: [

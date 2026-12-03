@@ -1,0 +1,279 @@
+{
+  "status": "hair-color-trial",
+  "tool": "OpenAI built-in image_gen, followed by ImageMagick masked RGB compositing",
+  "request": "Preserve the existing concept and try only a hair-color change to light brown, almost blonde.",
+  "preservedConcept": "concept-original.png",
+  "preservedConceptMetadata": "concept-original.json",
+  "originalTrial": "trial.png",
+  "finalVariant": "trial-light-hair.png",
+  "comparison": "hair-comparison.webp",
+  "scalePreview": "trial-light-hair-scale-preview.webp",
+  "outputs": [
+    "trial-light-hair.png",
+    "trial-light-hair-180.png",
+    "trial-light-hair-360.png",
+    "trial-light-hair-72.png",
+    "trial-light-hair-scale-preview.webp",
+    "hair-comparison.webp"
+  ],
+  "hairColor": "Natural very light brown / dark blonde, with sandy highlights and retained brown shadows.",
+  "historicalColorLimit": "This hair hue follows the owner's suggested reconstruction; the monochrome photograph alone does not establish the original hue.",
+  "generations": [
+    {
+      "source": "hair-light-generated.png",
+      "tool": "OpenAI built-in image_gen",
+      "references": [
+        "concept-original.png"
+      ],
+      "prompt": "Edit the attached exact pixel-art sprite, changing ONLY THE COLOR OF HER VISIBLE HAIR.\nThe user wants light brown hair that is almost blonde: a natural LIGHT ASH BROWN / DARK BLONDE shade, muted beige-brown midtones, slightly lighter sandy highlights, and retained soft brown shadows. Not platinum, bright yellow, orange, ginger, white, saturated gold or very dark brown.\nPreserve the EXACT existing hair shape, hairline, waves, bun/nape locks, outlines and pixel clusters; recolor the visible scalp hair under the cap and at the back of the head. This is strictly a palette edit, NOT a haircut, new hairstyle or new character. Leave EYEBROWS unchanged.\nEVERYTHING ELSE must be IDENTICAL: same face, eye color, eyebrows, nose, mouth, restrained smile, skin tone, ear, cap color and shape, tunic, crossed straps, pouches, hands, pose, breeches, puttees, boots, silhouette, lighting, shadows, contrast, outline thickness and pixel-art detail. Do not brighten the cap, face, eyebrows, collar, belt or clothes. No redesign, retouching, new lines or extra equipment.\nKeep the SAME 1341x1173 canvas and EXACT same character position, scale and framing. Preserve the original transparent alpha background and all transparent gaps. No added ground, shadows, text or labels. Do not crop, resize, shift or add any person. ONLY the existing hair becomes light brown, almost blonde.",
+      "toolFile": "C:/Users/Lenovo/.codex/generated_images/01a23d1a-53e2-76f0-9bfb-259f1b5fe6fc/exec-a4f0a0ef-e57d-4313-bafe-66be608d6b82.png",
+      "role": "Initial lighter-brown edit, used as color comparison for the refinement."
+    },
+    {
+      "source": "hair-light-refined.png",
+      "tool": "OpenAI built-in image_gen",
+      "references": [
+        "concept-original.png",
+        "hair-light-generated.png"
+      ],
+      "prompt": "Make a second precise HAIR-COLOR-ONLY edit of reference1, preserving the exact existing sprite and all its dimensions and details.\nReference1 is the original concept to preserve. Reference2 is the previous hair-color attempt; its hair is still too medium-brown. Make the original hair CLEARLY LIGHTER: natural DARK BLONDE / VERY LIGHT ASH BROWN, almost blonde as requested.\nTarget visible hair midtone approximately muted sandy beige-brown #B89F7C, pale ash-sand highlights around #CFB995, and darker warm-brown shadows around #80684D. Keep it natural and subdued, not yellow, orange, platinum, gray-white or saturated gold. Hair should read as almost-blonde light brown at small game size, with brown depth in the shadows.\nRecolor only the existing scalp hair and nape/bun under the cap. Keep EXACT original hair shape, waves, hairline, contours and pixel-art clusters. Leave eyebrows DARK and unchanged. Leave cap, skin, ear, eyes, nose, smile, face shading, uniform, straps, pouches, hands, pants, puttees, boots, pose, silhouette and ALL pixels outside hair unchanged. No haircut, hairstyle changes, makeup, retouching, new accessories or new person.\nUse the EXACT original1341x1173 canvas, placement, scale and true transparent alpha background. No crop, movement, resizing, floor, shadow, text, labels or extra objects. The only intended change from image1 is distinctly lighter almost-blonde hair.",
+      "toolFile": "C:/Users/Lenovo/.codex/generated_images/01a23d1a-53e2-76f0-9bfb-259f1b5fe6fc/exec-0086ec5e-6c0b-41c3-be50-ec11f4421966.png",
+      "role": "Final nearly-blonde color source. Only masked hair RGB is transferred to the original concept."
+    }
+  ],
+  "protection": {
+    "mask": "hair-mask.png",
+    "polygon": [
+      [
+        585,
+        126
+      ],
+      [
+        598,
+        121
+      ],
+      [
+        618,
+        115
+      ],
+      [
+        638,
+        109
+      ],
+      [
+        659,
+        104
+      ],
+      [
+        680,
+        101
+      ],
+      [
+        702,
+        99
+      ],
+      [
+        695,
+        103
+      ],
+      [
+        687,
+        113
+      ],
+      [
+        682,
+        124
+      ],
+      [
+        673,
+        136
+      ],
+      [
+        665,
+        147
+      ],
+      [
+        658,
+        152
+      ],
+      [
+        651,
+        150
+      ],
+      [
+        646,
+        145
+      ],
+      [
+        639,
+        142
+      ],
+      [
+        631,
+        143
+      ],
+      [
+        625,
+        148
+      ],
+      [
+        622,
+        157
+      ],
+      [
+        623,
+        168
+      ],
+      [
+        629,
+        175
+      ],
+      [
+        630,
+        179
+      ],
+      [
+        630,
+        185
+      ],
+      [
+        629,
+        194
+      ],
+      [
+        627,
+        204
+      ],
+      [
+        628,
+        211
+      ],
+      [
+        624,
+        214
+      ],
+      [
+        615,
+        211
+      ],
+      [
+        605,
+        206
+      ],
+      [
+        596,
+        199
+      ],
+      [
+        589,
+        190
+      ],
+      [
+        583,
+        180
+      ],
+      [
+        581,
+        168
+      ],
+      [
+        582,
+        157
+      ],
+      [
+        582,
+        149
+      ],
+      [
+        584,
+        139
+      ]
+    ],
+    "candidateFormula": "(u.r<0.43 && u.r-u.g<0.15 && u.r-u.b<0.23 && u.a>0.8)?1:0",
+    "method": "Intersect the native-coordinate hair polygon with the original hair-color/opacity candidate mask, then threshold at 50% to create a binary mask. Ear, face, eyebrows, cap and clothing remain outside the allowed region.",
+    "compositeRecipe": [
+      "magick",
+      "concept-original.png",
+      "hair-light-refined.png",
+      "hair-mask.png",
+      "-channel",
+      "RGB",
+      "-fx",
+      "u[2].r>0.5?u[1]:u[0]",
+      "+channel",
+      "-depth",
+      "8",
+      "trial-light-hair.png"
+    ],
+    "rationale": "The generator's full outputs also adjusted other source pixels. They are not used as whole replacements: a masked RGB selection keeps every original pixel outside the hair area and preserves original alpha everywhere.",
+    "preventiveCheck": "Compare all decoded RGBA pixels outside the binary mask and the complete alpha channel; either nonzero difference rejects the variant.",
+    "checks": {
+      "canvas": [
+        1341,
+        1173
+      ],
+      "changedPixels": 4930,
+      "maskPixels": 4931,
+      "changeBounds": [
+        581,
+        101,
+        683,
+        215
+      ],
+      "maskBounds": [
+        581,
+        101,
+        683,
+        215
+      ],
+      "outsideMaskChangedPixels": 0,
+      "alphaChangedPixels": 0,
+      "originalConceptPreserved": true
+    }
+  },
+  "preparation": {
+    "cell": [
+      256,
+      224
+    ],
+    "anchor": [
+      128,
+      196
+    ],
+    "standingPixels": 180,
+    "nativeOpaqueBoundsAtAlpha128": [
+      460,
+      31,
+      828,
+      1148
+    ],
+    "filter": "Point (nearest neighbour)",
+    "trial180": {
+      "file": "trial-light-hair-180.png",
+      "resizeHeight": 180,
+      "placement": [
+        95,
+        16
+      ]
+    },
+    "trial360": {
+      "file": "trial-light-hair-360.png",
+      "canvas": [
+        512,
+        448
+      ],
+      "resizeHeight": 360,
+      "placement": [
+        190,
+        32
+      ]
+    },
+    "trial72": {
+      "file": "trial-light-hair-72.png",
+      "source": "trial-light-hair-180.png",
+      "resizePercent": 40
+    },
+    "comparison": "Left: original preserved concept; right: final hair-only variant. Same crop [530,0,780,250], nearest-neighbour 200%, lossless exact WebP on #656b61."
+  },
+  "scope": "Hair-color trial only. No animation, catalog entry, browser check, gameplay change or final owner acceptance is inferred."
+}
