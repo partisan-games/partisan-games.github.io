@@ -564,7 +564,7 @@ test('the worker uses his rifle model with the pixel-art maps in the existing UV
   const { description } = await import('/core3d/actor/derived/ww2/ResistanceFighter.js')
   const story = ww2.find(({ id }) => id === 'radnik-3d')
   const look = story.looks.find(({ id }) => id === 'pixel-art')
-  assert.equal(story.weapons[0].id, 'puska')
+  assert.equal(story.weapons[0].id, 'kar98k')
   const objects = []
   const stage = { add: (...items) => objects.push(...items), session: { scope: { add() {} } } }
   const body = await story.create(stage, 1, look.value, story.weapons[0].value)
@@ -925,9 +925,11 @@ test('the German rifleman wears feldgrau and the face with hair, with the badges
     const found = []
     view.mesh.traverse(part => {
       if (part.name.startsWith('insignia ')) {
-        const { skinIndex } = part.geometry.attributes
+        const { skinIndex, skinWeight } = part.geometry.attributes
         assert.ok(skinIndex.count > 0, part.name)
-        found.push([part.name.match(/insignia\/(.+)\.webp$/)[1], part.skeleton.bones[skinIndex.getX(0)].name])
+        // the bone that moves its first corner most, as a corner may lean a little on others too
+        const most = [0, 1, 2, 3].reduce((best, slot) => skinWeight.getComponent(0, slot) > skinWeight.getComponent(0, best) ? slot : best)
+        found.push([part.name.match(/insignia\/(.+)\.webp$/)[1], part.skeleton.bones[skinIndex.getComponent(0, most)].name])
       }
     })
     return found
@@ -935,15 +937,22 @@ test('the German rifleman wears feldgrau and the face with hair, with the badges
   assert.deepEqual(badges(view).map(([name]) => name),
     ['heer-breast-eagle', 'heer-collar-litzen', 'heer-collar-litzen', 'edelweiss-sleeve', 'edelweiss-cap'])
   assert.deepEqual(badges(view).slice(3).map(([, bone]) => bone), ['mixamorigRightArm', 'mixamorigHead'])
-  // the eagle and the braids on his front, the side of his face, which his model has towards its +y, not on his back
-  const depth = (positions, from = 0, to = positions.count) => {
-    let sum = 0
-    for (let i = from; i < to; i++) sum += positions.getY(i)
-    return sum / (to - from)
+  // the eagle and the braids on his front, the side of his face, which his model has towards its +y, not on his back:
+  // ahead of the middle of his body at their height, his up being +x
+  const average = (positions, take, of) => {
+    let sum = 0, count = 0
+    for (let i = 0; i < positions.count; i++) if (take(i)) {
+      sum += of(i)
+      count++
+    }
+    return sum / count
   }
-  const chest = depth(geometry.attributes.position)
   view.mesh.traverse(part => {
-    if (/heer-(breast-eagle|collar-litzen)/.test(part.name)) assert.ok(depth(part.geometry.attributes.position) > chest, part.name)
+    if (!/heer-(breast-eagle|collar-litzen)/.test(part.name)) return
+    const badge = part.geometry.attributes.position, body = geometry.attributes.position
+    const height = average(badge, () => true, i => badge.getX(i))
+    const middle = average(body, i => Math.abs(body.getX(i) - height) < .03, i => body.getY(i))
+    assert.ok(average(badge, () => true, i => badge.getY(i)) > middle, part.name)
   })
   // of no unit, with his other face, on the same model
   objects.length = 0

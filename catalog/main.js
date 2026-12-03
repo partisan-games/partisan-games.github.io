@@ -11,6 +11,8 @@ import { weaponStatistics } from '/core/gameplay/weaponStatistics.js'
 import keepStocked from './keepStocked.js'
 import { startingValues, tuningSection } from './tuningControls.js'
 import kinds from './stories/index.js'
+import { takeOffAccessory, wearAccessory, wornAccessory } from '/core3d/actor/characters/accessories.js'
+import { requestModels } from '/core3d/assets/models.js'
 
 const list = document.getElementById('catalog-list')
 const panel = document.getElementById('catalog-panel')
@@ -42,10 +44,38 @@ const tuningOf = (story, part, weapon) => {
   if (!tunings.has(key)) tunings.set(key, startingValues(part))
   return tunings.get(key)
 }
-const chosenPart = story => chosenParts.get(story) ?? story.tuning[0]
+/** Of `parts` of a story's tuning, the one chosen last, or the first. */
+const chosenPart = (story, parts) => parts.find(part => part === chosenParts.get(story)) ?? parts[0]
+/** The part of the shown story's tuning `id`. */
+const partOf = id => shown.story.tuning.find(part => part.id === id)
 /** The choice made in each of the lists of a story's looks, `lookOptions`, kept while the catalogue is open; the first at first. */
 const chosenOptions = new Map()
 const chosenOf = option => chosenOptions.get(option) ?? option.choices[0]
+/**
+ * Whether each accessory of a story is worn, by the story and the accessory, kept while the catalogue is open; one not
+ * set yet as the block is made.
+ */
+const chosenAccessories = new Map()
+
+/** The figure of the shown block, which wears its accessories. */
+const shownFigure = () => shown.stage.children.find(child => child.body === shown.block)?.mesh
+
+/** The shown figure wearing or not each accessory of its story as chosen, its tuning set on what it wears anew. */
+async function wearChosen() {
+  const { story, stage, weapon } = shown, figure = shownFigure()
+  const chosen = chosenAccessories.get(story)
+  if (!figure || !chosen) return
+  for (const accessory of story.accessories) {
+    if (!chosen.has(accessory.id) || chosen.get(accessory.id) === wornAccessory(figure, accessory.id).length > 0) continue
+    if (!chosen.get(accessory.id)) {
+      takeOffAccessory(figure, accessory.id)
+      continue
+    }
+    await requestModels(accessory.models)
+    wearAccessory(figure, accessory)
+  }
+  for (const part of story.tuning ?? []) part.apply(stage, tuningOf(story, part, weapon))
+}
 
 /** Plays `stage` at the chosen speed: its loop gets that share of each frame's time. */
 function slowable(stage) {
@@ -112,6 +142,8 @@ async function show({ restart = false, remake = false } = {}) {
   slowable(stage)
   stage.start()
   shown = { kind, story, look, weapon, stage, block, barrel }
+  if (story.accessories) await wearChosen()
+  if (turn !== asked) return
   drawPanel()
 }
 
@@ -148,18 +180,47 @@ const healthBar = ({ health }) => /* html */`
 const lookButtons = (kind, story, current, weapon) => /* html */`
   <fieldset>
     <legend>${story.lookLabel ?? 'Izgled'}</legend>
-    ${story.looks.map(look => `<button data-look="${addressOf(kind, story, look, weapon)}" aria-pressed="${look === current}">${look.name}</button>`).join('')}
+    ${(story.looks ?? []).map(look => `<button data-look="${addressOf(kind, story, look, weapon)}" aria-pressed="${look === current}">${look.name}</button>`).join('')}
     ${(story.lookOptions ?? []).map(option => `<select class="catalog-option" data-look-option="${option.id}" aria-label="${option.name}">
         <option value="" selected disabled hidden>${option.name}</option>
         ${option.choices.map(choice => `<option value="${choice.id}">${choice === chosenOf(option) ? '●' : '○'} ${choice.name}</option>`).join('')}
       </select>`).join('')}
   </fieldset>`
 
-/** The weapons a block can hold whatever it wears, the one held pressed; each has an address. */
+/** The folds of tuning open, by name, which stay as the viewer left them while the panel is drawn anew. */
+const openFolds = new Set()
+
+/** The fold `fold` of `parts` of the shown story's tuning under `label`, if it has any. */
+function partsFold(label, fold, parts) {
+  if (!parts.length) return ''
+  const { story, weapon } = shown, chosen = chosenPart(story, parts)
+  return tuningSection(label, fold, parts, chosen, tuningOf(story, chosen, weapon), part => part.title?.({ weapon }) ?? part.name,
+    openFolds.has(fold))
+}
+
+/** The parts of the shown story's tuning that set how its gun sits in the hands, of none of its accessories. */
+const gunParts = story => (story.tuning ?? []).filter(part => !part.accessory)
+
+/**
+ * The accessories a block can wear, each put on or taken off by its button, those it wears pressed (owner, 2026-12-03);
+ * under them, where those it wears sit.
+ */
+const accessoryButtons = (story, figure) => /* html */`
+  <fieldset>
+    <legend>Dodaci</legend>
+    ${story.accessories.map(({ id, name }) => `<button data-accessory="${id}" aria-pressed="${wornAccessory(figure, id).length > 0}">${name}</button>`).join('')}
+    ${partsFold('Pozicioniranje', 'dodaci', (story.tuning ?? []).filter(part => part.accessory && wornAccessory(figure, part.accessory).length))}
+  </fieldset>`
+
+/**
+ * The weapons a block can hold whatever it wears, the one held pressed; each has an address. Under them, how the gun
+ * sits in the hands, but for bare hands.
+ */
 const weaponButtons = (kind, story, look, current) => /* html */`
   <fieldset>
     <legend>${story.weaponLabel ?? 'Oružje'}</legend>
     ${story.weapons.map(weapon => `<button data-look="${addressOf(kind, story, look, weapon)}" aria-pressed="${weapon === current}">${weapon.name}</button>`).join('')}
+    ${current?.value === 'unarmed' ? '' : partsFold('Pozicioniranje', 'oruzje', gunParts(story))}
   </fieldset>`
 
 /** The two sides a block can face, the one it faces pressed. */
@@ -176,9 +237,8 @@ const shotButtons = shots => shotNames
   .map(name => `<button class="catalog-shot" data-shot="${name}">${name}</button>`)
   .join('')
 
-/** The Info and the tuning, folded at first, stay as the viewer left them while the panel is drawn anew. */
+/** The Info, folded at first, stays as the viewer left it while the panel is drawn anew. */
 let infoOpen = false
-let tuningOpen = false
 
 function drawPanel() {
   const { kind, story, look, weapon, block, stage } = shown
@@ -196,10 +256,9 @@ function drawPanel() {
       <button data-zoom="${zoomStep}" aria-label="Približi">+</button><button data-zoom="${1 / zoomStep}" aria-label="Udalji">−</button><button data-reset-view aria-label="Vrati početni pogled">1:1</button>
     </div>
     ${artFile ? `<p class="catalog-file">${artFile}</p>` : ''}
-    ${story.looks ? lookButtons(kind, story, look, weapon) : ''}
-    ${story.weapons ? weaponButtons(kind, story, look, weapon) : ''}
-    ${story.tuning ? tuningSection(story.tuning, chosenPart(story),
-    tuningOf(story, chosenPart(story), weapon), part => part.title?.({ weapon }) ?? part.name, tuningOpen) : ''}
+    ${story.looks || story.lookOptions ? lookButtons(kind, story, look, weapon) : ''}
+    ${story.weapons ? weaponButtons(kind, story, look, weapon) : partsFold('Pozicioniranje', 'oruzje', gunParts(story))}
+    ${story.accessories && shownFigure() ? accessoryButtons(story, shownFigure()) : ''}
     ${'way' in story ? sideButtons() : ''}
     ${block.states || states.length || controls.acts.length
     ? stateButtons(buttons, hit + resetButton)
@@ -243,7 +302,8 @@ async function copy(text, where) {
 // toggle does not bubble
 panel.addEventListener('toggle', event => {
   if (event.target.matches('.catalog-info')) infoOpen = event.target.open
-  if (event.target.matches('.catalog-tuning-section')) tuningOpen = event.target.open
+  if (event.target.matches('.catalog-tuning-section'))
+    openFolds[event.target.open ? 'add' : 'delete'](event.target.dataset.fold)
 }, true)
 
 panel.addEventListener('click', event => {
@@ -262,6 +322,12 @@ panel.addEventListener('click', event => {
     location.hash = button.dataset.look
     return
   }
+  if ('accessory' in button.dataset) {
+    const { story } = shown
+    if (!chosenAccessories.has(story)) chosenAccessories.set(story, new Map())
+    chosenAccessories.get(story).set(button.dataset.accessory, button.getAttribute('aria-pressed') !== 'true')
+    return wearChosen().then(() => shown && drawPanel())
+  }
   // a block made facing the other side is the story anew
   if ('way' in button.dataset) {
     way = Number(button.dataset.way)
@@ -269,21 +335,21 @@ panel.addEventListener('click', event => {
   }
   // the tuning as set, for the owner to hand over to be written into the block (owner, 2026-12-02)
   if ('copyTuning' in button.dataset) {
-    const part = chosenPart(shown.story)
+    const part = partOf(button.closest('[data-part]').dataset.part)
     return copy(`${shown.story.name}, ${part.title?.(shown) ?? part.name}: ${JSON.stringify(tuningOf(shown.story, part, shown.weapon))}`,
       button.parentElement)
   }
   if ('nudge' in button.dataset) {
-    const slider = panel.querySelector(`input[data-tune="${button.dataset.nudge}"]`)
+    const slider = button.closest('[data-part]').querySelector(`input[data-tune="${button.dataset.nudge}"]`)
     const by = Number(button.dataset.by) * Number(slider.step)
     // to whole steps, so that sums of steps do not drift
     const value = Math.round((Number(slider.value) + by) / Number(slider.step)) * Number(slider.step)
     slider.value = String(Math.min(Number(slider.max), Math.max(Number(slider.min), value)))
-    return tuneShown(button.dataset.nudge, Number(slider.value))
+    return tuneShown(slider, button.dataset.nudge, Number(slider.value))
   }
   if ('tune' in button.dataset) {
-    tuneShown(button.dataset.tune, button.dataset.value)
-    for (const other of panel.querySelectorAll(`button[data-tune="${button.dataset.tune}"]`))
+    tuneShown(button, button.dataset.tune, button.dataset.value)
+    for (const other of button.closest('[data-part]').querySelectorAll(`button[data-tune="${button.dataset.tune}"]`))
       other.setAttribute('aria-pressed', String(other === button))
     return
   }
@@ -316,16 +382,16 @@ panel.addEventListener('click', event => {
   if (!block.shots[shot].automatic) block.setState('attack')
 })
 
-/** Sets `key` of the chosen part of the shown story's tuning to `value` and shows its block so. */
-function tuneShown(key, value) {
-  const part = chosenPart(shown.story)
+/** Sets `key` of the part of the shown story's tuning whose control is `control` to `value` and shows its block so. */
+function tuneShown(control, key, value) {
+  const part = partOf(control.closest('[data-part]').dataset.part)
   tuningOf(shown.story, part, shown.weapon)[key] = value
   part.apply(shown.stage, tuningOf(shown.story, part, shown.weapon))
 }
 
 panel.addEventListener('input', event => {
   const { tune } = event.target.dataset
-  if (tune && shown) tuneShown(tune, Number(event.target.value))
+  if (tune && shown) tuneShown(event.target, tune, Number(event.target.value))
 })
 
 // a double click on a slider sets it back to the middle, where it starts
@@ -333,7 +399,7 @@ panel.addEventListener('dblclick', event => {
   const { tune, start } = event.target.dataset
   if (!tune || start === undefined || !shown) return
   event.target.value = start
-  tuneShown(tune, Number(start))
+  tuneShown(event.target, tune, Number(start))
 })
 
 // another part to tune shows its own controls
@@ -347,7 +413,7 @@ panel.addEventListener('change', event => {
     return show({ remake: true })
   }
   if (!('tunePart' in event.target.dataset)) return
-  chosenParts.set(shown.story, shown.story.tuning.find(({ id }) => id === event.target.value))
+  chosenParts.set(shown.story, partOf(event.target.value))
   drawPanel()
 })
 

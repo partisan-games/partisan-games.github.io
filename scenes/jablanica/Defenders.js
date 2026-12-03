@@ -7,8 +7,8 @@ import { bankHeight } from './Canyon.js'
 import { clearFortPath } from './fortPath.js'
 
 const infantry = [
-  [-3.95, -2.45, italianLooks.rifle], [-.9, -3.1, italianLooks.berthier], [.65, -4.15, italianLooks.mp40],
-  [2.5, -2, italianLooks.rifleCoat], [4.15, -3.1, italianLooks.mp40Bag], [2.6, -4.15, italianLooks.berthierRoll],
+  [-3.95, -2.45, italianLooks.rifle], [-.9, -3.1, italianLooks.rifleBag], [.65, -4.15, italianLooks.mp40],
+  [2.5, -2, italianLooks.riflePouches], [4.15, -3.1, italianLooks.mp40Bag], [2.6, -4.15, italianLooks.rifleRoll],
 ]
 export const defenderModels = [...new Set(Object.values(italianLooks).flatMap(look => [look.model, look.weapon.model]))]
 const up = new THREE.Vector3(0, 1, 0)
@@ -72,7 +72,7 @@ export default class Defenders {
       member.collider = hitBody(physics, segments[0][0], segments)
       this.contacts.set(Ammo.getPointer(member.collider.userData.body), member)
     }
-    const gunners = [italianLooks.mg, italianLooks.mgCoat, italianLooks.mgRoll, italianLooks.mgBag]
+    const gunners = [italianLooks.mg, italianLooks.mgPouches, italianLooks.mgRoll, italianLooks.mgBag]
     slits.forEach((slit, index) => add(slit.position.clone(), gunners[index % gunners.length], slit))
     for (const [x, dz, look] of infantry) {
       const z = front + dz

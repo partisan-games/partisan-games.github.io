@@ -75,7 +75,10 @@ test('real 2D and 3D catalogue entries expose outfit metadata outside their game
     assert.ok(story.uniform.unit)
     for (const look of story.looks) assert.equal(selectedUniform(story, look).unit, story.uniform.unit)
   }
-  assert.equal(selectedUniform(all.find(item => item.id === 'vojnik-3d-italian-vojnik-7')), murgeMachineGunner)
+  const italian = all.find(item => item.id === 'italijanski-vojnik-3d')
+  const machineGuns = italian.lookOptions.find(({ id }) => id === 'branch').choices.find(({ id }) => id === 'mitraljeski-bataljon')
+  assert.deepEqual(Object.fromEntries(uniformRows(italian, undefined, [machineGuns])).Jedinica, murgeMachineGunner.unit,
+    'his branch names his unit')
   const brka = all.find(item => item.id === 'borac-pokreta-otpora-3d-s-brkovima')
   assert.equal(selectedUniform(brka, brka.looks.find(look => look.id === 'logoras-petar')), null)
   for (const story of all) {
@@ -101,10 +104,7 @@ test('the Info describes the selected clothes instead of repeating the base unif
   assert.match(outfit('sovjetski-partizan-3d', 'mitraljezac'), /teget pantalone/)
   assert.match(outfit('radnik-3d', 'sivi'), /Siva radnička košulja i tamne pantalone/)
   assert.match(outfit('radnik-3d', 'oker'), /Oker košulja/)
-  const coat = outfit('vojnik-3d-italian-vojnik-2')
-  assert.match(coat, /šinjel/)
-  assert.match(coat, /259/)
-  assert.doesNotMatch(outfit('vojnik-3d-italian-vojnik-1'), /šinjel/)
+  assert.match(outfit('italijanski-vojnik-3d'), /259/)
 })
 
 test('every German actor and each of its appearances describes its clothes', async() => {

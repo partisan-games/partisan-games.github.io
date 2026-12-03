@@ -5,11 +5,11 @@ import shapeM33 from './shapeM33.js'
 import soldierFace from './soldierFace.js'
 import { murgeInfantry, murgeMachineGunner } from '/core/actor/uniforms.js'
 import withDefaultLook from '/core/actor/withDefaultLook.js'
+import { accessory, wearAccessory } from '/core3d/actor/characters/accessories.js'
 
 const model = { ...soldier.model, size: 1.74, fitVisible: true, animDict: {} }
 const box = new THREE.BoxGeometry(1, 1, 1)
 const roll = new THREE.CylinderGeometry(.5, .5, 1, 12)
-const hem = new THREE.CylinderGeometry(.44, .55, 1, 12)
 const wool = new THREE.MeshLambertMaterial({ color: 0x58604f })
 const leather = new THREE.MeshLambertMaterial({ color: 0x594534 })
 const canvas = new THREE.MeshLambertMaterial({ color: 0x807b59 })
@@ -96,10 +96,6 @@ function murgeCollar(figure, machineGunner) {
   return marks
 }
 
-const winterCoat = equipment('Hips', [
-  [hem, wool, [.43, .38, .32], [0, -.085, 0]],
-  [roll, leather, [.426, .047, .314], [0, .075, 0]],
-])
 const blanket = equipment('Spine2', [
   [roll, wool, [.16, .46, .16], [0, .065, -.16], Math.PI / 2],
   ...[-.14, .14].map(x => [roll, leather, [.166, .027, .166], [x, .065, -.16], Math.PI / 2]),
@@ -111,46 +107,48 @@ const satchel = equipment('Hips', [
 const pouches = equipment('Hips', [-1, 1].flatMap(side => [0, 1].map(i =>
   [box, leather, [.078, .12, .065], [side * (.065 + i * .083), .04, .13 - i * .024]])))
 
-const uniformMaterials = new Set([
-  'mat_2-Chest.jpg', 'mat_5-Pelvis.jpg', 'mat_6-Feet.jpg',
-  'mat_7-Arms.jpg', 'mat_9-Arms.jpg', 'mat_11-Legs.jpg',
-])
+const { rifle, mp40, mg } = infantryWeapons
+/** The Italian guns of the Murge division of 1943, for which the shared models stand in. */
+const italianFirearms = new Map([[rifle, 'carcanoM91'], [mp40, 'mab38'], [mg, 'breda30']])
 
-function soilUniform(figure, { amount, seed }) {
-  figure.traverse(part => {
-    if (!part.isSkinnedMesh || !Array.isArray(part.material)) return
-    const { geometry } = part
-    const positions = geometry.attributes.position
-    let colors = geometry.attributes.color
-    if (!colors) {
-      colors = new THREE.Float32BufferAttribute(new Float32Array(positions.count * 3).fill(1), 3)
-      geometry.setAttribute('color', colors)
-    }
-    for (const group of geometry.groups) {
-      const material = part.material[group.materialIndex]
-      if (!uniformMaterials.has(material.name)) continue
-      material.vertexColors = true
-      material.needsUpdate = true
-      for (let i = group.start; i < group.start + group.count; i++) {
-        const x = positions.getX(i), y = positions.getY(i), z = positions.getZ(i)
-        const lower = 1 - THREE.MathUtils.smoothstep(y, -.55, .25)
-        const speckle = .5 + .5 * Math.sin(x * 93 + y * 57 + z * 71 + seed * 13)
-        const patch = .5 + .5 * Math.sin(x * 19 - y * 23 + z * 29 + seed * 7)
-        const mud = amount * THREE.MathUtils.clamp(.08 + lower * .62 + speckle * patch * .3, 0, 1)
-        colors.setXYZ(i, colors.getX(i) * (1 - mud * .38), colors.getY(i) * (1 - mud * .47),
-          colors.getZ(i) * (1 - mud * .58))
-      }
-    }
-  })
+/**
+ * The one colour of each part of the Murge division's uniform, worn the same by all of them (owner, 2026-12-03), as
+ * multipliers of the model's own textures: the middle of the shades its ten soldiers had each.
+ */
+const grigioverde = { jacket: 0x899280, trousers: 0x788072, helmet: 0x6e7767 }
+
+/** The faces of the Italian soldiers: a painted portrait each, and the shape of the head under it. */
+export const italianFaces = [
+  { portrait: 0, jaw: .23, nose: -.007, chin: -.004 }, { portrait: 1, jaw: -.18, nose: .016, chin: .009 },
+  { portrait: 2, jaw: .1, nose: .014, chin: .004 }, { portrait: 3, jaw: -.22, nose: -.008, chin: .012 },
+  { portrait: 4, jaw: .25, nose: .008, chin: .008 }, { portrait: 5, jaw: -.12, nose: .01, chin: -.007 },
+  { portrait: 6, jaw: .26, nose: .018, chin: -.005 }, { portrait: 7, jaw: -.17, nose: .006, chin: .014 },
+  { portrait: 8, jaw: .13, nose: -.012, chin: -.009 }, { portrait: 9, jaw: -.06, nose: .017, chin: .007 },
+]
+
+/** The accessories an Italian soldier carries over his uniform; his greatcoat looked bad (owner, 2026-12-03). */
+export const italianKits = {
+  pouches: accessory('torbice', 'Torbice', [], pouches),
+  satchel: accessory('torba', 'Torba', [], satchel),
+  blanket: accessory('cebe', 'Ćebe', [], blanket),
 }
 
-const { rifle, berthier, mp40, mg } = infantryWeapons
-/** The Italian guns of the Murge division of 1943, for which the shared models stand in. */
-const italianFirearms = new Map([[rifle, 'carcanoM91'], [berthier, 'carcanoM91'], [mp40, 'mab38'], [mg, 'breda30']])
+/** The branches of the Murge division, each with its own collar patches. */
+export const italianBranches = {
+  infantry: { uniform: murgeInfantry, machineGunner: false },
+  machineGuns: { uniform: murgeMachineGunner, machineGunner: true },
+}
 
-function look(name, weapon, jacket, trousers, helmet, equip, face, wear, machineGunner = false) {
-  const baseUniform = machineGunner ? murgeMachineGunner : murgeInfantry
-  const uniform = equip === winterCoat ? { ...baseUniform, name: 'Sivozeleni šinjel preko poljske uniforme' } : baseUniform
+/** The guns an Italian soldier can hold. */
+export const italianWeapons = { rifle, mp40, mg }
+
+/**
+ * An Italian soldier of the Murge division, of his `face`, `branch` and `weapon` and the `kits` he carries, each chosen
+ * on its own.
+ */
+export function italianSoldier({ face = italianFaces[0], kits = [italianKits.pouches], branch = italianBranches.infantry,
+  weapon = rifle } = {}) {
+  const { jacket, trousers, helmet } = grigioverde
   const outfit = {
     'mat_2-Chest.jpg': jacket, 'mat_7-Arms.jpg': jacket, 'mat_9-Arms.jpg': jacket,
     'mat_5-Pelvis.jpg': trousers, 'mat_11-Legs.jpg': trousers, 'mat_6-Feet.jpg': 0x655747,
@@ -158,27 +156,31 @@ function look(name, weapon, jacket, trousers, helmet, equip, face, wear, machine
     'mat_0-Hands.jpg': skinTones[face.portrait],
     'mat_10-Face.jpg': 0xffffff, 'mat_12-Eyes.jpg': 0xffffff,
   }
-  return { name, uniform, model, weapon, firearm: italianFirearms.get(weapon), outfit, portrait: face.portrait, equip(figure) {
-    shapeM33(figure)
-    soldierFace(figure, face)
-    if (wear) soilUniform(figure, wear)
-    const kit = equip(figure), collar = murgeCollar(figure, machineGunner)
-    return { removeFromParent() {
-      kit.removeFromParent(); collar.removeFromParent()
+  return { uniform: branch.uniform, model, weapon, firearm: italianFirearms.get(weapon), outfit,
+    portrait: face.portrait, equip(figure) {
+      shapeM33(figure)
+      soldierFace(figure, face)
+      const worn = [...kits.flatMap(kit => wearAccessory(figure, kit)), murgeCollar(figure, branch.machineGunner)]
+      return { removeFromParent() {
+        for (const object of worn) object.removeFromParent()
+      } }
     } }
-  } }
 }
 
-// a look a game asks for that is no longer here is the default, the first
+const named = (face, kit, branch, weapon) => italianSoldier({ face: italianFaces[face], kits: [italianKits[kit]],
+  branch: italianBranches[branch], weapon })
+
+// the soldiers of Jablanica and of the mortar crew, by name; a look a game asks for that is no longer here is the
+// default, the first
 export const italianLooks = withDefaultLook({
-  rifle: look('Italian rifleman · field pouches', rifle, 0x8b9383, 0x808778, 0x626b56, pouches, { portrait: 0, jaw: .23, nose: -.007, chin: -.004 }),
-  rifleCoat: look('Italian rifleman · winter coat', rifle, 0x768071, 0x717969, 0x899080, winterCoat, { portrait: 1, jaw: -.18, nose: .016, chin: .009 }, { amount: .28, seed: 1 }),
-  berthier: look('Italian Berthier rifleman · haversack', berthier, 0x87907e, 0x757d70, 0x717a66, satchel, { portrait: 2, jaw: .1, nose: .014, chin: .004 }),
-  berthierRoll: look('Italian Berthier rifleman · blanket roll', berthier, 0x959a8c, 0x71796c, 0x505a53, blanket, { portrait: 3, jaw: -.22, nose: -.008, chin: .012 }, { amount: .18, seed: 3 }),
-  mp40: look('Italian submachine gunner · winter coat', mp40, 0x788171, 0x858b7e, 0x6b745f, winterCoat, { portrait: 4, jaw: .25, nose: .008, chin: .008 }),
-  mp40Bag: look('Italian submachine gunner · haversack', mp40, 0x919887, 0x777f72, 0x808775, satchel, { portrait: 5, jaw: -.12, nose: .01, chin: -.007 }, { amount: .34, seed: 5 }),
-  mg: look('Italian machine gunner · field pouches', mg, 0x828b79, 0x808779, 0x535e4e, pouches, { portrait: 6, jaw: .26, nose: .018, chin: -.005 }, undefined, true),
-  mgRoll: look('Italian machine gunner · blanket roll', mg, 0x949a8c, 0x70796c, 0x737c69, blanket, { portrait: 7, jaw: -.17, nose: .006, chin: .014 }, undefined, true),
-  mgCoat: look('Italian machine gunner · winter coat', mg, 0x6e786a, 0x798273, 0x677368, winterCoat, { portrait: 8, jaw: .13, nose: -.012, chin: -.009 }, { amount: .24, seed: 8 }, true),
-  mgBag: look('Italian machine gunner · haversack', mg, 0x8d9485, 0x798174, 0x909684, satchel, { portrait: 9, jaw: -.06, nose: .017, chin: .007 }, { amount: .14, seed: 9 }, true),
+  rifle: named(0, 'pouches', 'infantry', rifle),
+  riflePouches: named(1, 'pouches', 'infantry', rifle),
+  rifleBag: named(2, 'satchel', 'infantry', rifle),
+  rifleRoll: named(3, 'blanket', 'infantry', rifle),
+  mp40: named(4, 'pouches', 'infantry', mp40),
+  mp40Bag: named(5, 'satchel', 'infantry', mp40),
+  mg: named(6, 'pouches', 'machineGuns', mg),
+  mgRoll: named(7, 'blanket', 'machineGuns', mg),
+  mgPouches: named(8, 'pouches', 'machineGuns', mg),
+  mgBag: named(9, 'satchel', 'machineGuns', mg),
 }, 'rifle')

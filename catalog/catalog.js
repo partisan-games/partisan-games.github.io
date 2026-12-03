@@ -46,12 +46,13 @@ function storiesByAddress(kinds) {
 export function findStory(kinds, address) {
   const parts = address.split('/')
   const stories = storiesByAddress(kinds)
-  // the longest beginning of the address that names a story; what follows names its look, then its weapon
+  // the longest beginning of the address that names a story; what follows names its look, then its weapon, or its
+  // weapon alone if it has no looks
   let at = parts.length
   while (at > 0 && !stories.has(parts.slice(0, at).join('/'))) at--
   // with none, the first entry of the list, as it shows
   const { kind, story } = stories.get(parts.slice(0, at).join('/')) ?? placed(kinds)[0]
-  const [lookName, weaponName] = at ? parts.slice(at) : []
+  const [lookName, weaponName] = !at ? [] : story.looks ? parts.slice(at) : [undefined, ...parts.slice(at)]
   const named = (choices, name) => choices?.find(choice => slug(choice.name) === name)
   const look = named(story.looks, lookName) ?? story.looks?.[0]
   const weapon = named(story.weapons, weaponName) ?? look?.weapon ?? story.weapons?.[0]

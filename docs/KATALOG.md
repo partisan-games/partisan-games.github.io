@@ -25,6 +25,7 @@ Isti vojnik sa oba borbena pogleda ima jednu stavku direktno na vrhu svoje frakc
 - **Jedan tip i model vozila je jedna stavka.** Mali čamac, patrolni brod, desantna teglenica i različiti modeli tenkova imaju zasebne stavke, i kad koriste istu klasu; različiti modeli se ne skrivaju pod „Izgled”.
 - **Jedan vojnik ima jedno mesto.** Isti lik sa svojim licem ostaje jedna stavka, a različiti ljudi zasebne, i kad dele 3D model tela. Isti akter okrenut na drugu stranu nije posebna stavka.
 - **Izgled i oružje su izbori unutar stavke.** Boje, oznake, odeća i lik biraju se kroz „Izgled” ili „Varijacije”; ime varijacije opisuje samo odeću ili lik. Oružje nije varijacija: akter sa više oružja ima odeljak „Oružje” koji radi sa svakom varijacijom, kao [Radnik](../pages/catalog.html#3d/vojnici/partizani/radnik) ili Sava sa puškom, Berthierom, mitraljezom i MP40. Akter sa jednim izgledom nema odeljak varijacija. Svaki 3D vojnik ima i izbor „Goloruk” (vlasnik, 1. 12. 2026): tada stoji, hoda i trči bez oružja, u zajedničkim pokretima vojnika koje igre ne učitavaju; vojnik sa jednim oružjem ga ima pod imenom tog oružja. Zajednički kod nije osnov da se različiti akteri spoje kroz izgled.
+- **Dodaci se stavljaju i skidaju.** Ono što lik nosi preko odeće, kao ranac, kapa, bombe za kaišem, futrola, torba ili ćebe, je dodatak ([accessories.js](../core3d/actor/characters/accessories.js)) (vlasnik, 3. 12. 2026); u panelu je odeljak „Dodaci”. Igra liku daje dodatke koje u nivou nosi.
 - **Igre nose podrazumevani izgled.** Lik u igri izgleda kao prvi izgled svoje stavke u katalogu. Kad se varijacija ukloni iz kataloga, igra koja je i dalje traži dobija podrazumevanu varijaciju, po zajedničkom pravilu u [withDefaultLook](../core/actor/withDefaultLook.js) (vlasnik, 3. 12. 2026).
 - **Nazivi su kratki,** najviše dve reči ili oznaka modela, bez prefiksa frakcije unutar njene sekcije („Zastavnik”, ne „Partizanski zastavnik”). Ime vojnika je rod iz uniforme i uloga iz oružja („Pešadijski strelac”, „SS strelac”), po standardnoj srpskohrvatskoj vojnoj terminologiji, i ne menja se kad stigne drugi vojnik iste uloge. Kad se rod i uloga poklope u istoj frakciji i dimenziji, dodaje se vidljiva oprema u zagradi („Pešadijski strelac (ranac)”). Ime ne opisuje mesto iz jedne igre („ulični”, „zaklonjeni”); redni broj samo kad je neophodan. Svaki vojnik ima frakciju; grupe „Ostali” nema.
 - **Sekcije služe snalaženju,** nezavisno od organizacije klasa i datoteka.
@@ -35,10 +36,34 @@ Isti vojnik sa oba borbena pogleda ima jednu stavku direktno na vrhu svoje frakc
 
 - Levo je sklopivo stablo **2D / 3D → vrsta → podvrsta**. Sklapaju se prva tri nivoa (dimenzija, sekcija i njene grupe, kao vojske); dublji, kao pogled, imaju stalno vidljiv naslov. 2D i 3D imaju iste nazive sekcija i grupa u istom [redosledu](../catalog/catalog.js) (Vojnici, Tenkovi i vozila, Avioni, Brodovi, Artiljerija, Scenografija); nova grupa dobija postojeći naziv ili mesto u tom spisku. Grupe rade mišem i tastaturom i ništa se ne pamti posle stranice: svaki ulazak počinje zatvoren, a bez adrese otvara prvu stavku spiska. Pretraga po nazivu, igri ili izgledu otvara put do rezultata i skriva prazne grupe; brisanje pretrage vraća grupe kako su bile otvorene rukom. Direktan link otvara grupe izabranog aktera.
 - **Adresa** priče je njeno mesto u stablu i naziv, malim slovima bez dijakritika, reči spojene crticom: `#3d/vojnici/nemci/pesadijski-strelac`; izgled i oružje dodaju svoje nazive (`.../pixel-art`). Promena naziva menja adresu; starih adresa nema. Dve priče ili dva izgleda sa istom adresom ruše izgradnju kataloga.
-- **Panel** desno ima izbor strane („Nalevo”, „Nadesno”), dugmad „Stanja i radnje” (stanja, radnje i animacije 3D modela) sa `hit` ispred `dead` i „Reset” na kraju, zatim pucanja pod svojim imenima (`down`, `drop`, `behind`), „Prati kamerom” i traku zdravlja. Panel nema podešavanja ni pasuse sa opisima: ime stavke navodi model, kao „Bombarder Avro Lancaster”.
+- **Panel** desno ima isti raspored za svaku stavku, po [standardu panela](#panel).
 - **Upravljanje.** Akter kojim igrač upravlja u svojoj igri vodi se istim kontrolama igre, tastaturom i strelicama na ekranu ([kontrole igrača](../catalog/playerControls.js), [rasporedi unosa](../core/io/inputLayouts.js)); panel tada nema dugmad koja ponavljaju kontrole, već samo ono što kontrole ne mogu, kao meta ili sletanje. Svaki drugi akter dobija [standardne kontrole](../catalog/standardControls.js): hod i okret gde može, cev gore-dole tasterima ↑ i ↓, napad tasterom igre; na ekranu su uvek sve četiri strelice. Posebnih probnih komandi nema.
 - Svaka priča stavlja blok na sredinu pozornice. „Prati kamerom” je uključeno pri otvaranju i resetu svakog aktera, na jednom mestu u [main.js](../catalog/main.js).
 - **Reset** ponovo pravi priču, isto kao klik na nju u spisku: vraća mrtav blok, onaj koji je odleteo ili se odvezao, i kadrira početni položaj. Promena izgleda, oružja i strane zadržava ugao i zum kamere.
+
+<a id="panel"></a>
+## Panel
+
+Panel je isti za sve stavke kataloga i ovo je jedino mesto njegovih pravila (vlasnik, 3. 12. 2026). Pojedinačna priča ne uvodi svoje nazive, odeljke, liste ni redosled; nov element UI-ja dolazi samo uz odobrenje vlasnika i upisuje se ovde. Crta ga [main.js](../catalog/main.js), stil je u [catalog.html](../pages/catalog.html).
+
+Odeljci, odozgo, a bitno ide pre ukrasa (vlasnik, 3. 12. 2026):
+
+| Odeljak | Sadržaj |
+|---|---|
+| Naslov | Ime stavke, dugmad +, − i 1:1 za zum; ispod putanja fajla arta, koja se kopira klikom. |
+| Varijacije (ili „Izgled”) | Dugme za svaku varijaciju, pritisnuto izabrano; ispod padajuće liste izbora koji važe za svaku varijaciju, uvek ovim redom: „Oznake”, pa „Lice”. Zatvorena lista pokazuje svoje ime, otvorena izbore sa kružićem, punim kod izabranog. |
+| Oružje | Dugme za svako oružje, pa „Goloruk”; ispod preklopni deo „Pozicioniranje” puške u šakama, koga nema kod „Goloruk”. |
+| Dodaci | Dugme za svaki dodatak lika, pritisnuto dok ga nosi; izbor ostaje dok je katalog otvoren. Ispod preklopni deo „Pozicioniranje” za dodatke koje nosi. |
+| Strana | „Nalevo”, „Nadesno”. |
+| Stanja i radnje | Stanja, radnje i animacije 3D modela po [standardnom redosledu](../catalog/stateOrder.js), `hit` ispred `dead`, „Reset” na kraju. |
+| Pucanje | Pucanja pod svojim imenima (`down`, `drop`, `behind`). |
+| Animacija | Brzine i „Prati kamerom”. |
+| Zdravlje | Traka zdravlja. |
+| Info | Preklopni deo sa performansama i [uniformom](#uniforma-i-pripadnost), zatvoren na početku. |
+
+- **Preklopni deo unutar odeljka** („Pozicioniranje”) otvara se u njemu, bez svog okvira i razmaka (vlasnik, 3. 12. 2026). Lista delova u njemu postoji samo kad ih ima više od jednog. Preklopni delovi ostaju otvoreni ili zatvoreni kako ih je gledalac ostavio dok je katalog otvoren.
+- **Bez opisa.** Panel nema pasuse sa opisima: ime stavke navodi model, kao „Bombarder Avro Lancaster”.
+- **Bez dupliranja kontrola.** Akter kojim igrač upravlja nema dugmad koja ponavljaju njegove [kontrole](#upotreba).
 
 ## Pozornica
 
@@ -52,7 +77,7 @@ Priče su u [catalog/stories](../catalog/stories/), po datoteka za igru, a [inde
 
 - **Mesto u stablu:** vojnik stoji u frakciji vojske svoje uniforme (`army`); ostali i vojnik bez uniforme navode `catalogGroup`, niz grupa unutar dimenzije. Vojnik bez obojeg ruši izgradnju kataloga. Ravna slika na `Stage3D` navodi `dimension: '2d'`, jer vrsta arta nije vrsta pozornice.
 - **Modeli:** [catalogEntries](../catalog/stories/catalogEntries.js) izdvaja modele sa zajedničkom fabrikom (`modelIds`). Nova klasa ne dodaje automatski stavku: autor dodaje svaki njen tip, model i ulogu.
-- **Strana i izgled:** bočna priča navodi `way` (1 desno, -1 levo), stranu na koju akter gleda u svojoj igri, a `create(stage, way, look, weapon)` pravi telo okrenuto na izabranu stranu, u izabranom izgledu (`looks`: `id`, ime, vrednost) i sa izabranim oružjem (`weapons`). Prikaz sam ogleda sliku po pravcu tela. Izbor koji važi za svaki izgled, kao jedinica i lice vojnika, je padajuća lista u sekciji izgleda (`lookOptions`: `id`, ime, na primer „Oznake”, koje zatvorena lista uvek pokazuje, i izbori sa vrednošću i izmenom `uniform` za Info, svaki sa kružićem, punim kod izabranog); `create` dobija izabrane vrednosti kao peti argument, a bez njega uzima prve.
+- **Strana i izgled:** bočna priča navodi `way` (1 desno, -1 levo), stranu na koju akter gleda u svojoj igri, a `create(stage, way, look, weapon)` pravi telo okrenuto na izabranu stranu, u izabranom izgledu (`looks`: `id`, ime, vrednost) i sa izabranim oružjem (`weapons`). Prikaz sam ogleda sliku po pravcu tela. Izbor koji važi za svaki izgled, kao jedinica i lice vojnika, je padajuća lista u sekciji izgleda (`lookOptions`: `id`, ime po [standardu panela](#panel) i izbori sa vrednošću i izmenom `uniform` za Info); `create` dobija izabrane vrednosti kao peti argument, a bez njega uzima prve. Dodaci lika su `accessories`, a delovi podešavanja (`tuning`) sa `accessory` pripadaju svom dodatku, ostali puški.
 - Blok koji ne može da se napravi samo sa opcijama pozornice još nije nezavisan; prvo se refaktoriše po [pravilima](ARHITEKTURA.md#gradivni-blokovi). Svaka dopuna arta dostupna je u priči aktera, sa istim objektom i artom kao u igri ([završetak posla](ART.md#završetak-posla)).
 
 Panel čita blok:

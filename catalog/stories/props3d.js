@@ -221,7 +221,7 @@ const partisanCap = {
 
 /** The guns the games' characters hold, each on its own, at its real length (owner, 2026-12-02). */
 const guns = [
-  [weapons.rifle, 'puska', 'Puška'],
+  [weapons.rifle, 'kar98k', 'Kar98k'],
   [weapons.berthier, 'berthier', 'Berthier'],
   [weapons.mp40, 'mp40', 'MP40'],
   [weapons.sten, 'sten', 'Sten'],

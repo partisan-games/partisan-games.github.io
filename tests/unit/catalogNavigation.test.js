@@ -154,7 +154,7 @@ test('the worker chooses his weapon apart from his clothes and opens with a rifl
   const worker = at('radnik-3d')
   assert.equal(worker.story.name, 'Radnik')
   assert.equal(worker.look.id, 'osnovna')
-  assert.equal(worker.weapon.id, 'puska')
+  assert.equal(worker.weapon.id, 'kar98k')
   assert.equal(at('radnik-3d/logoras-ilija/mp40').weapon.id, 'mp40', 'any clothes, any weapon')
   assert.equal(at('radnik-3d/osnovna/cev').weapon.value, 'pipe')
   assert.equal(at('radnik-3d/osnovna/goloruk').weapon.value, 'unarmed')

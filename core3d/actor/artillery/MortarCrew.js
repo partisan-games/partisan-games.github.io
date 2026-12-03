@@ -11,7 +11,7 @@ import { makeMortar, makeRound, models as mortarModels } from './mortarModel.js'
 import { durability } from '/core/gameplay/durability.js'
 import BarrelFlash from '/core3d/actor/BarrelFlash.js'
 
-const looks = [italianLooks.rifle, italianLooks.berthier]
+const looks = [italianLooks.rifle, italianLooks.rifleBag]
 export const models = [...mortarModels, ...looks.map(look => look.model), regular]
 const point = (x, y, z) => new THREE.Vector3(x, y, z)
 const up = point(0, 1, 0)

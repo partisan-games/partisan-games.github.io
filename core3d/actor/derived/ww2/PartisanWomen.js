@@ -4,7 +4,8 @@ import { description as resistance } from './ResistanceFighter.js'
 import { models as capModels, wearPartisanCap } from './PartisanCap.js'
 import { models as grenadeModels, hangGrenade } from './BeltGrenade.js'
 import { models as holsterModels, wearHolster } from './PistolHolster.js'
-import { models as packModels, wearPack } from './CapturedPack.js'
+import { packOn } from './CapturedPack.js'
+import { accessory, wearAccessory } from '/core3d/actor/characters/accessories.js'
 
 /**
  * Women of the Partisans, on models of women rigged in Mixamo (owner, 2026-12-01). Each wears the clothes of the
@@ -51,11 +52,12 @@ const carrying = (figure, gun) => {
     description }
 }
 
-/** `figure` dressed as it is, and then also wearing, by `dress`, what it needs `models` for. */
-const wearing = (figure, models, dress) => ({
-  ...figure, models: [...figure.models, ...models], description: { ...figure.description, dress(mesh) {
+/** `figure` dressed as it is, and then also wearing `worn`, an accessory, among its `accessories`. */
+const wearing = (figure, worn) => ({
+  ...figure, models: [...figure.models, ...worn.models], accessories: [...figure.accessories ?? [], worn],
+  description: { ...figure.description, dress(mesh) {
     figure.description.dress?.(mesh)
-    dress(mesh)
+    wearAccessory(mesh, worn)
   } },
 })
 
@@ -63,7 +65,8 @@ const wearing = (figure, models, dress) => ({
  * `figure` in Koča's partisan cap, set on her hair by `seat`, as `wearPartisanCap` takes it, which the catalogue starts
  * its tuning from (owner, 2026-12-02).
  */
-const capped = (figure, seat = {}) => ({ ...wearing(figure, capModels, mesh => wearPartisanCap(mesh, seat)), capSeat: seat })
+const capped = (figure, seat = {}) => ({
+  ...wearing(figure, accessory('kapa', 'Kapa', capModels, mesh => wearPartisanCap(mesh, seat))), capSeat: seat })
 
 /**
  * `figure` with `grenades` on her belt, pairs of a kind of `hangGrenade` and where it hangs, each woman's set apart
@@ -71,16 +74,19 @@ const capped = (figure, seat = {}) => ({ ...wearing(figure, capModels, mesh => w
  * `order` among them, which the catalogue tunes it by.
  */
 const armed = (figure, grenades) => {
-  const hung = wearing(figure, grenadeModels, mesh => grenades.forEach(([kind, place], order) => {
-    hangGrenade(mesh, kind, place).userData.order = order
-  }))
+  const hung = wearing(figure, accessory('bombe', 'Bombe', grenadeModels, mesh => grenades.map(([kind, place], order) => {
+    const grenade = hangGrenade(mesh, kind, place)
+    grenade.userData.order = order
+    return grenade
+  })))
   const description = withGrenades(hung.description, grenades[0][0])
   return { ...hung, models: hung.models.map(each => each === hung.description.model ? description.model : each), description,
     grenades }
 }
 
 /** `figure` with the SS gunner's pack on her back, moved on it by `seat`, as `tunePack` takes it (owner, 2026-12-02). */
-const packed = (figure, seat = {}) => ({ ...wearing(figure, packModels, mesh => wearPack(mesh, seat)), packSeat: seat })
+const packed = (figure, seat = {}) => ({
+  ...wearing(figure, packOn(seat)), packSeat: seat })
 
 // the materials whose textures carry the clothes
 const rebecca = '24_Char-REBECCA-L01-LOD1_0.1_16_16'
@@ -171,6 +177,6 @@ export const mira = capped(wearing(carrying(holding(playingAs(woman('woman-suit'
   [rifle, { along: -.03, up: -.006, aside: .022, pitch: 3 * degree, yaw: -8 * degree }],
   // she fires it as she stands with it, a burst shaken by its recoil (owner, 2026-12-02)
   [{ ...mp40, clips: { attack: 'Woman Idle Burst' } }, { along: .145, up: .03, aside: .008, pitch: 4 * degree, yaw: -14 * degree }],
-]), mp40), holsterModels, mesh => wearHolster(mesh, { around: -.7 })), {
+]), mp40), accessory('futrola', 'Futrola', holsterModels, mesh => wearHolster(mesh, { around: -.7 }))), {
   look: 'sutjeska', fit: 1.05, back: 0, shift: { size: .93, up: -.018, forward: .002 }, tuckHair: true,
 })

@@ -2,6 +2,7 @@ import { BufferGeometry, Float32BufferAttribute, Matrix4, Mesh, Vector3 } from '
 import { loadedModel } from '/core3d/assets/models.js'
 import { gunner } from './GermanMachineGunner.js'
 import { boneFrame, bonePoints, wear } from './wornGear.js'
+import { accessory } from '/core3d/actor/characters/accessories.js'
 
 /**
  * The pack of the SS gunner, his rolled tent quarter strapped on his rucksack, taken as a partisan's spoil (owner,
@@ -96,3 +97,6 @@ export function tuneWornPack(pack, { size = 1, up = 0, forward = 0 }) {
   const { size: fitted = 1, up: raised = 0, forward: ahead = 0 } = pack.userData.worn.seat
   tunePack(pack, { size: fitted * size, up: raised + up, forward: ahead + forward })
 }
+
+/** The pack as an accessory, laid on the back by `seat`, as `wearPack` takes it. */
+export const packOn = (seat = {}) => accessory('ranac', 'Ranac', models, mesh => wearPack(mesh, seat))

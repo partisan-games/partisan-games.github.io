@@ -75,6 +75,8 @@
     .catalog-fold { margin: 0 0 12px; padding: 8px; border: 1px solid #666; }
     .catalog-fold summary { color: #bbb; cursor: pointer; }
     .catalog-fold summary:focus-visible { outline: 2px solid #e4c86c; outline-offset: 3px; }
+    /* a fold within a section opens in it, without a frame of its own (owner, 2026-12-03) */
+    .catalog-panel fieldset .catalog-fold { margin: 6px 0 0; padding: 0; border: 0; }
     .catalog-panel button {
       margin: 2px; padding: 4px 8px; border: 1px solid #888; background: #333; font: 13px/1.3 system-ui, sans-serif;
       text-shadow: none; cursor: pointer;

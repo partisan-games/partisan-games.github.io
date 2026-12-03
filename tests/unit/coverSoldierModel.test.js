@@ -97,6 +97,6 @@ test('the 3D soldier fighting from cover wears the feldgrau of the German riflem
   await requestModels(models)
   const view = new CoverSoldierModel(new FrontSoldier({ y: .9 }), { flashPicture: flashPicture() })
   const { map } = view.model.getObjectByProperty('isSkinnedMesh', true).material
-  assert.ok(map.name.endsWith('/german-soldier-pixel-art/uniform-feldgrau.webp'))
+  assert.ok(map.name.endsWith('/german-soldier-pixel-art/uniform-feldgrau-hair.webp'))
   assert.equal(map.magFilter, THREE.NearestFilter)
 })

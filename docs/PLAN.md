@@ -12,6 +12,10 @@ Trajni spisak otvorenih poslova i ideja; završene stavke se uklanjaju, ovaj dok
 | 5 | [AR-08](#ar-08) | Pregled Savine odeće sa naborima | Codex | 🔄 In progress |
 | 6 | [IG-45](#ig-45) | Partizanke u svim nivoima sa partizanima, oko 20–25% boraca | Claude | 📋 TODO |
 | 7 | [AR-11](#ar-11) | Varijacije uniformi Nemaca u raznim bojama, po istorijski mogućim | Codex, Claude | 🔄 In progress |
+| 8 | [IG-46](#ig-46) | Strelac (lovac) umesto udaljenih vojnika u nekim nivoima | Claude | 📋 TODO |
+| 9 | [AR-14](#ar-14) | Isti izbor za partizane, pod nadzorom vlasnika | Claude | 📋 TODO |
+| 10 | [AR-12](#ar-12) | Istorijske oznake svake varijacije | Claude | 📋 TODO |
+| 11 | [AR-15](#ar-15) | Jedna boja uniforme i nasumična istrošenost u igri, za sve armije | Claude | 📋 TODO |
 
 
 ## Održavanje plana
@@ -86,23 +90,12 @@ Predlozi, po izgledu lika u katalogu (SD agent je u civilnom odelu, pa nema vari
 | SS oficir | feldgrau oficirski šinjel sa oznakama „Prinz Eugena” i crni kožni mantil, kapa sa štitnikom | Sivozeleni kožni mantil izvori vezuju uglavnom za policiju, pa nije predlog. |
 | SS strelac | feldgrau dugi šinjel sa oznakama „Prinz Eugena” i šlem; šinjel i navlaka šlema u Platanen šari; bela zimska navlaka preko šinjela i šlema | — |
 
-<a id="ar-13"></a>
-### AR-13 · Objedinjen izbor Italijana u katalogu
-
-Italijani se u katalogu biraju kroz lice, uniformu i oružje, a ne kao zasebna stavka za svaku varijaciju (vlasnik, 3. 12. 2026). Sada je svaki od deset vojnika „Murge” zasebna stavka, sa jednim licem, jednom odećom i jednim oružjem ([italianNames](../catalog/stories/characters3d.js)).
-
-Vojnik se sastavlja od četiri nezavisna izbora (vlasnik, 3. 12. 2026). To su lice (jedan od deset portreta), oprema (torbice, šinjel, torba ili ćebe), rod sa oznakama na kragni i oružje. Rod je pešadija ili mitraljeski bataljon i zapisan je kao jedinica, kao [„Prinz Eugen”](../core3d/actor/derived/ww2/ssUnits.js). Sada sve to vezuje jedan paket u [italianLooks](../core3d/actor/derived/ww2/italianLooks.js). Igra mora da nastavi da radi kao do sada (vlasnik, 3. 12. 2026): [Jablanica](../scenes/jablanica/Defenders.js) i [minobacačka posada](../core3d/actor/artillery/MortarCrew.js) zadržavaju svoje vojnike kao imenovane kombinacije tih izbora.
-
-- [ ] Italijanski izgled razložen na lice, opremu, rod i oružje, a postojeći vojnici zadržani kao imenovane kombinacije; Jablanica i minobacačka posada izgledaju i rade kao pre.
-- [ ] Italijanski vojnici objedinjeni u jednu stavku kataloga sa izborom lica, opreme, roda i oružja, kao kod SS mitraljesca.
-
 <a id="ar-14"></a>
-### AR-14 · Isti izbor za partizane i ostale likove
+### AR-14 · Isti izbor za partizane
 
-Partizani i ostali likovi standardizuju se isto kao Italijani u [AR-13](#ar-13) (vlasnik, 3. 12. 2026). Svaki lik se sastavlja od nezavisnih izbora lica, odeće, jedinice sa oznakama i oružja. Stavke kataloga spajaju se u jednu sa tim izborima samo uz potvrdu vlasnika za svako spajanje (vlasnik, 3. 12. 2026). Igre i dalje rade kao do sada, a postojeći likovi u nivoima ostaju kao imenovane kombinacije.
+Partizani se standardizuju isto kao [italijanski vojnik](http://localhost:8080/pages/catalog.html#3d/vojnici/italijani/vojnik) (vlasnik, 3. 12. 2026). Svaki lik se sastavlja od nezavisnih izbora lica, odeće, jedinice sa oznakama i oružja. Stavke kataloga spajaju se u jednu sa tim izborima samo uz potvrdu vlasnika za svako spajanje (vlasnik, 3. 12. 2026). Igre i dalje rade kao do sada, a postojeći likovi u nivoima ostaju kao imenovane kombinacije. Ostali likovi već prate taj standard. Partizani se rade samo pod nadzorom vlasnika, kad on to zada (vlasnik, 3. 12. 2026).
 
 - [ ] Partizani razloženi na izbore; njihove stavke kataloga spojene tamo gde vlasnik potvrdi.
-- [ ] Ostali likovi razloženi na izbore; njihove stavke kataloga spojene tamo gde vlasnik potvrdi.
 
 <a id="ar-12"></a>
 ### AR-12 · Istorijske oznake svake varijacije
@@ -121,3 +114,12 @@ SS mitraljezac, Strelac (lovac) i Pešadijski strelac u maskirnoj bluzi istorijs
 
 - [ ] Proveriti petokrake partizana, kokarde četnika i mostrine Italijana na svim varijacijama.
 - [ ] Dodati oznake iz tabele.
+
+<a id="ar-15"></a>
+### AR-15 · Jedna boja uniforme i nasumična istrošenost
+
+Ista uniforma ima uvek istu, istorijsku boju, iz jednog izvora, kod svih vojnika i u svim armijama (vlasnik, 3. 12. 2026). Istrošenost nije zasebna varijacija nego stanje svake (vlasnik, 3. 12. 2026): skript za svaku teksturu uniforme pravi tri stepena istrošenosti, izbledelu boju na ramenima i leđima i blato na nogavicama i kolenima, a svaki vojnik u nivou nasumično dobija jedan od njih. Katalog pokazuje novu uniformu, bez izbora istrošenosti, a igra ništa ne boji dok traje (vlasnik, 3. 12. 2026).
+
+- [ ] Nasumične nijanse i blato po vojniku uklonjeni, a svaka uniforma ima jednu boju.
+- [ ] Skript pravi tri stepena istrošenosti za svaku teksturu uniforme.
+- [ ] Vojnici u nivoima nasumično dobijaju stepen istrošenosti; katalog ostaje na novoj uniformi.
