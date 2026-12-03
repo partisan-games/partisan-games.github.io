@@ -9,8 +9,8 @@ const glass = new MeshPhongMaterial({ color: 0x465d60, transparent: true, opacit
 
 const truckLooks = {
   truck: {
-    forward: -1, wheels: /^Cube00[1237]$/,
-    engine: [0, 1.46, -2.08], wreckFile: 'vehicle/truck/opel-blitz/wreck.webp',
+    forward: -1, wheels: /^Wheel_/,
+    engine: [0, 1.27, -2.22], wreckFile: 'vehicle/truck/opel-blitz/wreck.webp',
   },
   'army-truck': {
     forward: 1, wheels: /^Wheel_/,
@@ -41,29 +41,21 @@ function truckWheels(mesh, names) {
  * or abandoned. One not yet in a game names the catalogue's shared library as its `game`.
  */
 export const warDebris = {
-  truck: { name: 'Opel Blitz', model: { file: 'vehicle/truck/opel-blitz/model.fbx', size: 2.6, fitVisible: true } },
+  // its size, more than its real height, gives it its real length and width
+  truck: { name: 'Opel Blitz', model: { file: 'vehicle/truck/opel-blitz/model.glb', size: 2.802, angle: Math.PI, fitVisible: true } },
   'army-truck': { name: 'Nemački kamion', model: { file: 'vehicle/truck/army-truck/model.fbx', size: 3, fitVisible: true } },
   barrel: { name: 'Bure', model: { file: 'item/barrel/model.fbx', size: .9, fitVisible: true } },
   'ammunition-box': { name: 'Sanduk municije', model: { file: 'item/ammunition-box/scene.gltf', size: .4, fitVisible: true } },
   // the Italian armoured car of the Great War, still with Italian units in Yugoslavia in 1941-1943
   'lancia-1zm': { name: 'Lancia 1ZM', game: 'Zajednička biblioteka',
-    model: { file: 'vehicle/armored-car/lancia-1ZM/lancia.fbx', size: 2.8, fitVisible: true }, prepare: linearAndOpen },
+    model: { file: 'vehicle/armored-car/lancia-1ZM/lancia.fbx', size: 2.8, fitVisible: true }, prepare: open },
 }
 
-/**
- * A model whose file gives its colours already linear, which loading takes for sRGB and darkens again, and some of
- * whose faces are turned inwards, so it shows through from one side: its own copies of its materials, with the
- * colours as written and both sides drawn (Lancia 1ZM, 2026-11-30).
- */
-function linearAndOpen(mesh) {
+/** A model some of whose faces are turned inwards, so it shows through from one side: its own copies of its materials, both sides drawn. */
+function open(mesh) {
   const copies = new Map()
   const copy = material => {
-    if (!copies.has(material)) {
-      const fixed = material.clone()
-      fixed.color?.convertLinearToSRGB()
-      fixed.side = DoubleSide
-      copies.set(material, fixed)
-    }
+    if (!copies.has(material)) copies.set(material, Object.assign(material.clone(), { side: DoubleSide }))
     return copies.get(material)
   }
   mesh.traverse(part => {

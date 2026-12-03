@@ -3,12 +3,23 @@ import assert from 'node:assert/strict'
 import { createPageElements } from './helpers/dom.js'
 import { loadImages } from './helpers/images.js'
 
-let kinds, createCatalog, findStory, groupOf, addressByIds
+let kinds, createCatalog, findStory, groupOf, withSubgroups, addressByIds
 before(async() => {
   createPageElements()
   ;({ default: kinds } = await import('/catalog/stories/index.js'))
-  ;({ createCatalog, findStory, groupOf } = await import('/catalog/catalog.js'))
+  ;({ createCatalog, findStory, groupOf, withSubgroups } = await import('/catalog/catalog.js'))
   ;({ addressByIds } = await import('./helpers/catalogAddress.js'))
+})
+
+test('stories of one sort get a section of their own once there are five of them', () => {
+  const tanks = count => Array.from({ length: count }, (_, i) => ({ id: `tenk-${i}`, name: `Tenk ${i}`, subgroup: 'Tenkovi' }))
+  const groupsOf = stories => {
+    const [kind] = withSubgroups([{ id: 'vozila', title: 'Vozila', stories }])
+    return stories.map(story => groupOf(kind, story).join('/'))
+  }
+  const car = { id: 'auto', name: 'Auto', subgroup: 'Automobili' }
+  assert.deepEqual(new Set(groupsOf([...tanks(4), car])), new Set(['Vozila']))
+  assert.deepEqual(groupsOf([...tanks(5), car]), [...Array(5).fill('Tenkovi'), 'Vozila'])
 })
 
 test('redrawn scenery has its own entries, loads the game art and fits the stage', async t => {
@@ -71,6 +82,30 @@ test('Drvar sprites stay under 2D despite needing a 3D stage, while real models 
   }
 })
 
+test('the partisan women stand together after the men, set apart by a line', () => {
+  const root = document.createElement('nav')
+  createCatalog(root, kinds)
+  const partisans = [...root.querySelectorAll('summary')].find(summary => summary.textContent === 'Partizani'
+    && summary.closest('details').parentElement.closest('details').parentElement.closest('details')
+      .querySelector(':scope > summary').textContent === '3D').parentElement
+  const links = [...partisans.querySelectorAll(':scope > a')]
+  const women = links.map(link => link.classList.contains('catalog-woman'))
+  assert.ok(women.includes(true) && women.includes(false))
+  assert.deepEqual(women, [...women].sort((a, b) => a - b), 'no man after a woman')
+})
+
+test('in every group the names go in the alphabet, the men and the women each', () => {
+  const root = document.createElement('nav')
+  createCatalog(root, kinds)
+  for (const group of root.querySelectorAll('details')) {
+    const links = [...group.querySelectorAll(':scope > a')]
+    for (const woman of [false, true]) {
+      const names = links.filter(link => link.classList.contains('catalog-woman') === woman).map(link => link.textContent)
+      assert.deepEqual(names, [...names].sort((a, b) => a.localeCompare(b, 'sr')), group.querySelector(':scope > summary').textContent)
+    }
+  }
+})
+
 test('2D and 3D name their sections alike and show them in one order', () => {
   const root = document.createElement('nav')
   createCatalog(root, kinds)
@@ -78,9 +113,10 @@ test('2D and 3D name their sections alike and show them in one order', () => {
     .find(group => group.querySelector(':scope > summary').textContent === dimension)
     .querySelectorAll(':scope > details > summary')].map(summary => summary.textContent)
   const twoD = sections('2D'), threeD = sections('3D')
-  assert.deepEqual(twoD, ['Vojnici', 'Tenkovi i vozila', 'Avioni', 'Brodovi', 'Artiljerija', 'Scenografija'])
-  // the guns on their own are only 3D models (owner, 2026-12-02)
-  const shared = threeD.filter(name => name !== 'Oružje')
+  assert.deepEqual(twoD, ['Vojnici', 'Tenkovi', 'Vozila', 'Avioni', 'Brodovi', 'Artiljerija', 'Scenografija'])
+  // the guns on their own are only 3D models (owner, 2026-12-02), and so are enough trains, armoured cars and trucks for a
+  // section
+  const shared = threeD.filter(name => !['Oružje', 'Vozovi', 'Oklopna vozila', 'Kamioni'].includes(name))
   assert.deepEqual(shared, twoD.filter(name => shared.includes(name)), 'every other 3D section is a 2D one, in the same order')
 })
 

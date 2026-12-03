@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises'
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 
-test('the locomotive leads its train: its small leading wheels are at its end away from the wagons', async t => {
+test('the BR 52 leads its train, its tender behind it and the wagons behind that', async t => {
   t.mock.method(THREE.ImageBitmapLoader.prototype, 'load', (_url, onLoad) => {
     queueMicrotask(() => onLoad({ width: 4, height: 4 }))
     return {}
@@ -18,11 +18,13 @@ test('the locomotive leads its train: its small leading wheels are at its end aw
   await requestModels(models)
   const train = new Train()
   train.mesh.updateMatrixWorld(true)
-  const [locomotive, wagon] = train.mesh.children
-  const at = name => locomotive.getObjectByName(name).getWorldPosition(new THREE.Vector3()).z
-  // wheel-0 leads, wheel-3 is the last driving wheel
-  assert.ok(at('wheel-0') < at('wheel-3'), 'the leading wheels in front')
-  assert.ok(wagon.position.z > locomotive.position.z, 'the wagons behind')
+  const [br52, wagon] = train.mesh.children
+  const z = part => new THREE.Box3().setFromObject(br52.getObjectByName(part), true).getCenter(new THREE.Vector3()).z
+  assert.ok(z('BR52_Material_0') < z('Tender_Material001_0'), 'its tender behind it')
+  assert.ok(wagon.position.z > br52.position.z, 'the wagons behind')
+  // it stands as wide as the track's loading gauge allows
+  const size = new THREE.Box3().setFromObject(br52, true).getSize(new THREE.Vector3())
+  assert.ok(Math.abs(size.x - 3.15) < .1, `${size.x} m wide`)
 })
 
 test('a freight wagon is never an engine nor narrow-gauge, so a freight train has one locomotive and one gauge', async() => {

@@ -84,7 +84,7 @@ test('the German rifleman fires his MP 40 and falls through his atlas', async({ 
 })
 
 test('Hummel actual fire control uses the new attack, a shell, then the existing wreck', async({ page }, info) => {
-  await page.goto('/pages/catalog.html#2d/tenkovi-i-vozila/hummel')
+  await page.goto('/pages/catalog.html#2d/tenkovi/hummel')
   await state(page, 'attack')
   await drawn(page, '/hummel-fire-sprites.webp')
   // the shell flies only a moment: look for it before a slow screenshot lets it land

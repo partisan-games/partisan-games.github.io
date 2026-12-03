@@ -93,10 +93,10 @@ export const soldiers = [
 ]
 
 export const vehicles = [
-  { id: 'hummel', name: 'Hummel', game, pxPerMeter, way: kinds.tank.facing, block: hummelModule, create: vehicle('tank') },
-  { id: 'opel-blitz', name: 'Opel Blitz', game, pxPerMeter, way: kinds.truck.facing, block: vehicleModule, create: vehicle('truck') },
-  { id: 'opel-blitz-legija', name: 'Opel (legija)', game, pxPerMeter, way: kinds.legionTruck.facing, block: vehicleModule, create: vehicle('legionTruck') },
-  { id: 'bp42', name: 'Oklopni voz', game, pxPerMeter, way: kinds.train.facing, block: trainModule, create: vehicle('train') },
+  { id: 'hummel', name: 'Hummel', subgroup: 'Tenkovi', game, pxPerMeter, way: kinds.tank.facing, block: hummelModule, create: vehicle('tank') },
+  { id: 'opel-blitz', name: 'Opel Blitz', subgroup: 'Kamioni', game, pxPerMeter, way: kinds.truck.facing, block: vehicleModule, create: vehicle('truck') },
+  { id: 'opel-blitz-legija', name: 'Opel (legija)', subgroup: 'Kamioni', game, pxPerMeter, way: kinds.legionTruck.facing, block: vehicleModule, create: vehicle('legionTruck') },
+  { id: 'bp42', name: 'Oklopni voz', subgroup: 'Vozovi', game, pxPerMeter, way: kinds.train.facing, block: trainModule, create: vehicle('train') },
 ]
 
 export const aircraft = [

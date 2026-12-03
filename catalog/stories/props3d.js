@@ -17,9 +17,12 @@ import WarDebris, { hasTruckWreck, TruckDebris } from '/core3d/actor/buildings/W
 import * as warDebrisModule from '/core3d/actor/buildings/WarDebris.js'
 import Tree, * as treeModule from '/core3d/actor/nature/Tree.js'
 import Train, * as trainModule from '/core3d/actor/derived/Train.js'
+import Ship, * as shipModule from '/core3d/actor/derived/ww2Ships.js'
 import PartisanCap, * as capModule from '/core3d/actor/derived/ww2/PartisanCap.js'
 import GrenadeProp, * as grenadeModule from '/core3d/actor/GrenadeProp.js'
+import { grenadeModels } from '/core3d/actor/GrenadeModel.js'
 import WeaponProp, * as weaponPropModule from '/core3d/actor/WeaponProp.js'
+import Gun, * as gunModule from '/core3d/actor/derived/ww2Guns.js'
 import * as weapons from '/core3d/actor/weaponModels.js'
 
 /** The props of a camp, each with its group by what it is, so any game can take the same one. */
@@ -154,10 +157,13 @@ const town = Object.entries(townHouseModule.townHouses).map(([kind, { name }]) =
   },
 }))
 
+const debrisSubgroups = { truck: 'Kamioni', 'army-truck': 'Kamioni', 'lancia-1zm': 'Oklopna vozila' }
+
 /** What the war leaves on the ground, each alone. */
 const debris = Object.entries(warDebrisModule.warDebris).map(([kind, { name, model, game = 'Raid on Drvar (u izradi)' }]) => ({
   id: `rat-${kind}`, name, game, block: warDebrisModule, stage: Stage3D,
-  catalogGroup: model.file.startsWith('vehicle/') ? ['Tenkovi i vozila'] : ['Scenografija', 'Tragovi rata'],
+  catalogGroup: model.file.startsWith('vehicle/') ? ['Vozila'] : ['Scenografija', 'Tragovi rata'],
+  subgroup: debrisSubgroups[kind],
   create: async stage => {
     await requestModels([model])
     const block = hasTruckWreck(kind) ? new TruckDebris(kind) : new WarDebris(kind)
@@ -190,17 +196,34 @@ const ruins = Object.entries(drvarModule.drvarProps).map(([kind, { name, model }
   },
 }))
 
-/** A freight train, as Operation Ratweek's are, a Partisan forest train, and each of their cars alone. */
-const trains = [
-  { id: 'teretni-voz', name: 'Teretni voz', cars: ['locomotive', 'boxcar', 'ore-car', 'boxcar'] },
-  { id: 'partizanski-voz', name: 'Partizanski voz', cars: ['narrow-locomotive', 'narrow-boxcar', 'narrow-boxcar', 'narrow-flatcar', 'narrow-flatcar'] },
-  ...Object.entries(trainModule.railwayCars).map(([kind, { name }]) => ({ id: `vagon-${kind}`, name, cars: [kind] })),
-].map(({ id, name, cars }) => ({
-  id, name, game: gameTitles(trainModule.railwayCars[cars[0]].narrow ? 'ostrelj' : 'ratweek'), block: trainModule, stage: Stage3D,
-  catalogGroup: ['Tenkovi i vozila', 'Vozovi'],
+/** Each railway car alone; a whole train is put together in its game. */
+const trains = Object.entries(trainModule.railwayCars).map(([kind, { name, narrow }]) => ({
+  id: `vagon-${kind}`, name, game: gameTitles(narrow ? 'ostrelj' : 'ratweek'), block: trainModule, stage: Stage3D,
+  catalogGroup: ['Vozila'], subgroup: 'Vozovi',
   create: async stage => {
-    await requestModels(trainModule.modelsOf(cars))
-    const block = new Train(cars)
+    await requestModels(trainModule.modelsOf([kind]))
+    const block = new Train([kind])
+    stage.add(block)
+    return block
+  },
+}))
+
+/** The ships of the war, each on the ground that stands for the water. */
+const guns3d = Object.entries(gunModule.guns).map(([id, { name, model }]) => ({
+  id, name, game: 'Katalog', block: gunModule, stage: Stage3D, catalogGroup: ['Artiljerija'],
+  create: async stage => {
+    await requestModels([model])
+    const block = new Gun(model)
+    stage.add(block)
+    return block
+  },
+}))
+
+const ships = Object.entries(shipModule.ships).map(([id, { name, model }]) => ({
+  id, name, game: 'Katalog', block: shipModule, stage: Stage3D, catalogGroup: ['Brodovi'],
+  create: async stage => {
+    await requestModels([model])
+    const block = new Ship(model)
     stage.add(block)
     return block
   },
@@ -219,11 +242,19 @@ const partisanCap = {
   },
 }
 
+/**
+ * Other models of guns and grenades the games have, each an item of its own (owner, 2026-12-03); no character holds them.
+ * The PS1 MP40 lies on its side, its barrel along +x and its magazine down along +z.
+ */
+const mp40Ps1 = { file: 'weapon/mp40-ps1/model.glb', scale: 1, barrel: [1, 0, 0], tip: [1, .5, .105] }
+const stickPbr = { file: 'weapon/stick-grenade-pbr/model.glb', size: .365, shouldCenter: true }
+
 /** The guns the games' characters hold, each on its own, at its real length (owner, 2026-12-02). */
 const guns = [
   [weapons.rifle, 'kar98k', 'Kar98k'],
   [weapons.berthier, 'berthier', 'Berthier'],
   [weapons.mp40, 'mp40', 'MP40'],
+  [mp40Ps1, 'mp40-ps1', 'MP40 PS1', weapons.mp40.hold.length],
   [weapons.sten, 'sten', 'Sten'],
   [weapons.mg42, 'mg42', 'MG 42'],
   [weapons.mg42Detailed, 'mg42-detaljan', 'MG 42 detaljan'],
@@ -232,6 +263,7 @@ const guns = [
   [weapons.flameGun, 'bacac-plamena', 'Bacač plamena'],
   // a Luger P08 is 22 cm long
   [weapons.luger, 'luger', 'Luger', .22],
+  [weapons.revolver, 'revolver', 'Revolver', .235],
 ].map(([model, id, name, length]) => ({
   id, name, game: 'Katalog', block: weaponPropModule, stage: Stage3D, catalogGroup: ['Oružje'],
   create: async stage => {
@@ -244,17 +276,18 @@ const guns = [
 
 /** The hand grenades the games throw, each on its own. */
 const grenades = [
-  ['spoon', 'kasikara', 'Kašikara'],
-  ['stick', 'bomba-s-drskom', 'Bomba s drškom'],
-  ['molotov', 'molotovljev-koktel', 'Molotovljev koktel'],
-].map(([kind, id, name]) => ({
+  [grenadeModels.spoon, 'kasikara', 'Kašikara'],
+  [grenadeModels.stick, 'bomba-s-drskom', 'Bomba s drškom'],
+  [stickPbr, 'bomba-s-drskom-pbr', 'Bomba s drškom PBR'],
+  [grenadeModels.molotov, 'molotovljev-koktel', 'Molotovljev koktel'],
+].map(([model, id, name]) => ({
   id, name, game: 'Katalog', block: grenadeModule, stage: Stage3D, catalogGroup: ['Oružje'],
   create: async stage => {
-    await requestModels(grenadeModule.models)
-    const block = new GrenadeProp(kind)
+    await requestModels([model])
+    const block = new GrenadeProp(model)
     stage.add(block)
     return block
   },
 }))
 
-export const props = [...camp, church, milutin, partisanCap, ...guns, ...grenades, sandbags, barricade, wireFence, sandbagWall, concreteWall, facadeHouse, ...town, ...debris, ...trees, ...ruins, ...trains]
+export const props = [...camp, church, milutin, partisanCap, ...guns, ...grenades, sandbags, barricade, wireFence, sandbagWall, concreteWall, facadeHouse, ...town, ...debris, ...trees, ...ruins, ...trains, ...ships, ...guns3d]

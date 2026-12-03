@@ -554,6 +554,8 @@ Uniforme vezane za jednu jedinicu u Jugoslaviji. Ne prenositi ih na druge jedini
 
 Predmeti iz zbirki, fotografisani u boji: boja je ona sa fotografije predmeta. Oznaka pripada jedinici, pa se crta samo uz njenu uniformu.
 
+Svaka varijacija uniforme nosi istorijske oznake svoje vojske. Oznake jedinice su podesive: jedinica je zapis svojih oznaka po mestima uniforme, podrazumevano [„Prinz Eugen”](../core3d/actor/derived/ww2/ssUnits.js), a nivo može da zada drugu. Maskirne bluze SS mitraljesca, Strelca (lovca) i Pešadijskog strelca istorijski su bez oznaka.
+
 | Oznaka | Gde se nosi | Slike — klik otvara original |
 |---|---|---:|
 | **Odal runa — 7. SS „Prinz Eugen”** | Kragna: bela vezena runa na crnoj podlozi. Runa u krugu je divizijski znak, retko na levom rukavu, a vidi se i na vozilima. Uz to manžetna traka „Prinz Eugen” na levom podlaktu. [Bandenkampf 0088](https://bandenkampf.blogspot.com/2015/11/bk0088.html) · Wehrmacht Awards Forum / chahler. | [<img src="references/ww2-yu/nemacke-uniforme/images/bandenkampf/oznake/bk0088.jpg" alt="Odal runa — 7. SS „Prinz Eugen”" width="96" height="72">](references/ww2-yu/nemacke-uniforme/images/bandenkampf/oznake/bk0088.jpg) |

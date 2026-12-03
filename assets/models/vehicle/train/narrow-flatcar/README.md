@@ -6,4 +6,4 @@ Izvor: „Train_vagon_platforma”, autor Leafia dev., [Sketchfab](https://sketc
 
 Napravljena je za normalni kolosek, pa je u [Train](../../../../../core3d/actor/derived/Train.js) umanjena na 0,6: 7,19 × 1,89 m, kao drveni vagon uz uskotračnu lokomotivu. Predstavlja platforme na kojima borci idu na front ([fotografije](../../../../../docs/references/ww2-yu/partizanska-zeljeznica/README.md#slike-za-prizore)).
 
-U katalogu: Tenkovi i vozila › Vozovi; u igri još nije.
+U katalogu: Vozovi; u igri još nije.

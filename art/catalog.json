@@ -3044,14 +3044,6 @@
        "folders": []
       },
       {
-       "name": "boeing-b-17-flying-fortress",
-       "files": [
-        ["model.glb",5.8],
-        ["optimized.glb",3.6]
-       ],
-       "folders": []
-      },
-      {
        "name": "bomber-lancaster",
        "files": [
         ["model.glb",0.7]
@@ -3074,9 +3066,37 @@
        "folders": []
       },
       {
+       "name": "f4u-1a-corsair",
+       "files": [
+        ["model.glb",1.7]
+       ],
+       "folders": []
+      },
+      {
        "name": "f4u-corsair",
        "files": [
         ["model.glb",1.0]
+       ],
+       "folders": []
+      },
+      {
+       "name": "fieseler-fi-156-storch",
+       "files": [
+        ["model.glb",1.6]
+       ],
+       "folders": []
+      },
+      {
+       "name": "focke-wulf-fw-190",
+       "files": [
+        ["model.glb",0.1]
+       ],
+       "folders": []
+      },
+      {
+       "name": "grumman-f4f-wildcat",
+       "files": [
+        ["model.glb",0.7]
        ],
        "folders": []
       },
@@ -3088,9 +3108,37 @@
        "folders": []
       },
       {
+       "name": "heinkel-he-111-lowpoly",
+       "files": [
+        ["model.glb",2.1]
+       ],
+       "folders": []
+      },
+      {
+       "name": "heinkel-he-70",
+       "files": [
+        ["model.glb",0.9]
+       ],
+       "folders": []
+      },
+      {
+       "name": "henschel-hs-129",
+       "files": [
+        ["model.glb",1.2]
+       ],
+       "folders": []
+      },
+      {
        "name": "ju52",
        "files": [
         ["model.glb",3.5]
+       ],
+       "folders": []
+      },
+      {
+       "name": "junkers-ju-87-lowpoly",
+       "files": [
+        ["model.glb",0.1]
        ],
        "folders": []
       },
@@ -3123,9 +3171,30 @@
        "folders": []
       },
       {
+       "name": "messerschmitt-bf-109-lowpoly",
+       "files": [
+        ["model.glb",0.3]
+       ],
+       "folders": []
+      },
+      {
+       "name": "messerschmitt-bf-110",
+       "files": [
+        ["model.glb",1.8]
+       ],
+       "folders": []
+      },
+      {
        "name": "north-american-b-25-mitchell",
        "files": [
         ["model.glb",1.1]
+       ],
+       "folders": []
+      },
+      {
+       "name": "north-american-b-25-mitchell-lowpoly",
+       "files": [
+        ["model.glb",0.5]
        ],
        "folders": []
       },
@@ -3140,6 +3209,27 @@
        "name": "supermarine-spitfire",
        "files": [
         ["model.glb",1.7]
+       ],
+       "folders": []
+      },
+      {
+       "name": "supermarine-spitfire-graphix",
+       "files": [
+        ["model.glb",1.0]
+       ],
+       "folders": []
+      },
+      {
+       "name": "supermarine-spitfire-lowpoly",
+       "files": [
+        ["model.glb",0.3]
+       ],
+       "folders": []
+      },
+      {
+       "name": "yakovlev-yak-9",
+       "files": [
+        ["model.glb",1.0]
        ],
        "folders": []
       }
@@ -3380,7 +3470,7 @@
         {
          "name": "german-soldier",
          "files": [
-          ["model.fbx",1.4]
+          ["model.fbx",1.9]
          ],
          "folders": []
         },
@@ -3628,6 +3718,13 @@
         ["model.fbx",0.7]
        ],
        "folders": []
+      },
+      {
+       "name": "u-boot-xxix-h",
+       "files": [
+        ["model.glb",0.4]
+       ],
+       "folders": []
       }
      ]
     },
@@ -3635,12 +3732,8 @@
      "name": "tank",
      "files": [
       ["hotchkiss-h35.glb",0.7],
-      ["italian-M13-40.fbx",0.1],
       ["panzer-III.fbx",0.2],
-      ["renault-ft.fbx",0.0],
-      ["t-26-double.fbx",0.2],
-      ["t-26.fbx",0.2],
-      ["t-34.fbx",0.3]
+      ["renault-ft.fbx",0.0]
      ],
      "folders": [
       {
@@ -3651,9 +3744,9 @@
        "folders": []
       },
       {
-       "name": "m4a3-sherman",
+       "name": "m4-sherman-lowpoly",
        "files": [
-        ["model.glb",0.5]
+        ["model.glb",0.2]
        ],
        "folders": []
       },
@@ -3672,9 +3765,16 @@
        "folders": []
       },
       {
-       "name": "panzer-III-highpoly",
+       "name": "panzer-38t",
        "files": [
-        ["model.fbx",1.1]
+        ["model.glb",0.2]
+       ],
+       "folders": []
+      },
+      {
+       "name": "panzer-III-detailed",
+       "files": [
+        ["model.glb",1.3]
        ],
        "folders": []
       },
@@ -3686,9 +3786,23 @@
        "folders": []
       },
       {
-       "name": "su-122",
+       "name": "sherman-us",
        "files": [
-        ["model.fbx",0.7]
+        ["model.glb",0.8]
+       ],
+       "folders": []
+      },
+      {
+       "name": "sherman-v",
+       "files": [
+        ["model.glb",1.0]
+       ],
+       "folders": []
+      },
+      {
+       "name": "su-85",
+       "files": [
+        ["model.glb",0.7]
        ],
        "folders": []
       },
@@ -3700,9 +3814,23 @@
        "folders": []
       },
       {
-       "name": "t-50",
+       "name": "t-26",
        "files": [
-        ["model.fbx",0.3]
+        ["model.glb",0.5]
+       ],
+       "folders": []
+      },
+      {
+       "name": "t-34-85",
+       "files": [
+        ["model.glb",0.3]
+       ],
+       "folders": []
+      },
+      {
+       "name": "t-34-85-zis-s-53",
+       "files": [
+        ["model.glb",1.4]
        ],
        "folders": []
       },
@@ -3718,7 +3846,6 @@
     {
      "name": "vehicle",
      "files": [
-      ["kubelwagen-color.fbx",0.1],
       ["kubelwagen.fbx",0.2]
      ],
      "folders": [
@@ -3726,6 +3853,13 @@
        "name": "armored-car",
        "files": [],
        "folders": [
+        {
+         "name": "ba-64",
+         "files": [
+          ["model.glb",1.6]
+         ],
+         "folders": []
+        },
         {
          "name": "ehrhardt-e-v4",
          "files": [
@@ -3741,30 +3875,23 @@
          "folders": []
         },
         {
+         "name": "panhard-178",
+         "files": [
+          ["model.glb",0.8]
+         ],
+         "folders": []
+        },
+        {
          "name": "sdkfz-222",
          "files": [
-          ["sdkfz-222.fbx",0.4]
+          ["model.glb",1.0]
          ],
          "folders": []
         },
         {
-         "name": "sdkfz-233",
+         "name": "sdkfz-231",
          "files": [
-          ["model.glb",0.3]
-         ],
-         "folders": []
-        },
-        {
-         "name": "sdkfz-234-lowpoly",
-         "files": [
-          ["model.fbx",0.1]
-         ],
-         "folders": []
-        },
-        {
-         "name": "sdkfz-234-puma",
-         "files": [
-          ["model.fbx",0.8]
+          ["model.glb",1.3]
          ],
          "folders": []
         }
@@ -3775,9 +3902,9 @@
        "files": [],
        "folders": [
         {
-         "name": "chevrolet-1936",
+         "name": "ford-model-a",
          "files": [
-          ["model.fbx",1.0]
+          ["model.glb",0.5]
          ],
          "folders": []
         },
@@ -3798,6 +3925,13 @@
        ]
       },
       {
+       "name": "goliath",
+       "files": [
+        ["model.glb",0.5]
+       ],
+       "folders": []
+      },
+      {
        "name": "ready",
        "files": [],
        "folders": [
@@ -3816,6 +3950,13 @@
        "files": [],
        "folders": [
         {
+         "name": "bogie-boxcar",
+         "files": [
+          ["model.glb",0.4]
+         ],
+         "folders": []
+        },
+        {
          "name": "boxcar",
          "files": [
           ["model.glb",0.3]
@@ -3823,16 +3964,9 @@
          "folders": []
         },
         {
-         "name": "high-boxcar",
+         "name": "br52",
          "files": [
-          ["model.glb",0.3]
-         ],
-         "folders": []
-        },
-        {
-         "name": "locomotive",
-         "files": [
-          ["locomotive.glb",0.8]
+          ["model.glb",0.6]
          ],
          "folders": []
         },
@@ -3890,14 +4024,21 @@
         {
          "name": "opel-blitz",
          "files": [
-          ["model.fbx",0.2]
+          ["model.glb",2.1]
          ],
          "folders": []
         },
         {
-         "name": "zis-5b",
+         "name": "opel-blitz-ambulance",
          "files": [
-          ["model.fbx",0.5]
+          ["model.glb",1.0]
+         ],
+         "folders": []
+        },
+        {
+         "name": "zis-5",
+         "files": [
+          ["model.glb",0.8]
          ],
          "folders": []
         }
@@ -3935,7 +4076,15 @@
         ["field-gun-75.glb",0.2],
         ["ww2-gun.fbx",0.9]
        ],
-       "folders": []
+       "folders": [
+        {
+         "name": "flak-18",
+         "files": [
+          ["model.glb",2.0]
+         ],
+         "folders": []
+        }
+       ]
       },
       {
        "name": "flame-gun",
@@ -3989,6 +4138,13 @@
        "folders": []
       },
       {
+       "name": "mp40-ps1",
+       "files": [
+        ["model.glb",0.1]
+       ],
+       "folders": []
+      },
+      {
        "name": "revolver",
        "files": [
         ["model.fbx",0.1]
@@ -4013,6 +4169,13 @@
        "name": "stick-grenade",
        "files": [
         ["model.glb",0.1]
+       ],
+       "folders": []
+      },
+      {
+       "name": "stick-grenade-pbr",
+       "files": [
+        ["model.glb",0.5]
        ],
        "folders": []
       }

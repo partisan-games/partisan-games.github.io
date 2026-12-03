@@ -8,6 +8,8 @@ export const dimensionOf = story => story.dimension ?? (!story.stage || story.st
 export const soldierPreviewScale = (kind, story) =>
   kind.id === 'vojnici' && dimensionOf(story) === '2d' ? scales.soldierPreview : undefined
 
+export const soldierFrameHeight = kind => kind.id === 'drugi-svetski-rat-3d' ? scales.soldierFrame3D : undefined
+
 const normalize = text => text.toLocaleLowerCase('sr-Latn').normalize('NFD').replace(/\p{Diacritic}/gu, '').replaceAll('đ', 'dj')
 
 /** A name as a part of an address: lower case, without diacritics, words joined by hyphens. */
@@ -62,8 +64,34 @@ export function findStory(kinds, address) {
 /** The views of 2D soldiers and planes, each a pool that every game of that view can use (owner, 2026-11-29). */
 const views = { side: 'Bočno', front: 'Spreda', top: 'Odozgo' }
 
-/** Partisans and multi-view soldiers sit directly in their army; other single-view art sits under its view. */
+/** Where a story of a `subgroup` would stand apart, in its dimension, group and view. */
+const subgroupKey = (story, group) => story.subgroup && [dimensionOf(story), ...group, story.subgroup].join('/')
+
+/**
+ * Partisans and multi-view soldiers sit directly in their army; other single-view art sits under its view. A story of a
+ * `subgroup`, as a tank among vehicles, leaves its section for a section of its own once there are enough of them, so
+ * the tree stays shallow (owner, 2026-12-03).
+ */
 export function groupOf(kind, story) {
+  const group = viewGroupOf(kind, story)
+  return kind.subgroups?.has(subgroupKey(story, group)) ? [story.subgroup, ...group.slice(1)] : group
+}
+
+/** How many stories of one subgroup a group gathers before they stand apart (owner, 2026-12-03). */
+const subgroupSize = 5
+
+/** The `kinds`, each knowing which subgroups have gathered `subgroupSize` stories, so that `groupOf` shows them. */
+export function withSubgroups(kinds) {
+  const counts = new Map()
+  for (const kind of kinds) for (const story of kind.stories) {
+    const key = subgroupKey(story, viewGroupOf(kind, story))
+    if (key) counts.set(key, (counts.get(key) ?? 0) + 1)
+  }
+  const subgroups = new Set([...counts].filter(([, count]) => count >= subgroupSize).map(([key]) => key))
+  return kinds.map(kind => ({ ...kind, subgroups }))
+}
+
+function viewGroupOf(kind, story) {
   const group = armyGroupOf(kind, story)
   if (group[0] === 'Vojnici' && group[1] === 'Partizani') return group
   if (story.artViews && dimensionOf(story) === '2d') return group
@@ -91,11 +119,14 @@ function armyGroupOf(kind, story) {
  * partisans and the Germans (owner, 2026-11-30); each level of the tree follows it, and a name it lacks comes after.
  */
 const sectionOrder = ['Vojnici', 'Partizani', 'Nemci', 'Četnici', 'Italijani', 'Bočno', 'Spreda', 'Odozgo',
-  'Tenkovi i vozila', 'Vozovi', 'Avioni', 'Brodovi', 'Artiljerija', 'Oružje', 'Scenografija', 'Zgrade', 'Kuće grada',
+  'Tenkovi', 'Oklopna vozila', 'Vozila', 'Kamioni', 'Automobili', 'Motocikli', 'Vozovi', 'Avioni', 'Brodovi', 'Artiljerija', 'Oružje', 'Scenografija', 'Zgrade', 'Kuće grada',
   'Ograde i kapije', 'Zakloni', 'Tragovi rata', 'Olupine', 'Pali borci', 'Krv', 'Predmeti', 'Drveće', 'Teren', 'Efekti']
 const rank = title => (index => index < 0 ? sectionOrder.length : index)(sectionOrder.indexOf(title))
 
-/** The stories of the `kinds` with their place in the tree, the dimension first, sorted by `sectionOrder`. */
+/**
+ * The stories of the `kinds` with their place in the tree, the dimension first, sorted by `sectionOrder`; in a group
+ * the women stand after the men (owner, 2026-12-03), and each by name in the alphabet (owner, 2026-12-04).
+ */
 function placed(kinds) {
   const rows = kinds.flatMap(kind => kind.stories.map(story =>
     ({ kind, story, path: [dimensionOf(story).toUpperCase(), ...groupOf(kind, story)] })))
@@ -108,7 +139,8 @@ function placed(kinds) {
     }
     return 0
   }
-  return rows.sort((a, b) => order(a.path, b.path))
+  return rows.sort((a, b) => order(a.path, b.path) || Boolean(a.story.woman) - Boolean(b.story.woman)
+    || a.story.name.localeCompare(b.story.name, 'sr'))
 }
 
 /**
@@ -156,6 +188,7 @@ export function createCatalog(root, kinds) {
     link.href = `#${addressOf(kind, story)}`
     link.textContent = story.name
     link.setAttribute('aria-current', 'false')
+    if (story.woman) link.classList.add('catalog-woman')
     if (story.artViews) parent.insertBefore(link, parent.querySelector(':scope > details'))
     else parent.append(link)
     entries.push({ link, ancestors, text: normalize([...path, story.name, story.game, ...(story.looks ?? []).map(look => look.name)].join(' ')) })

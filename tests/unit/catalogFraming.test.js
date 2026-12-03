@@ -95,3 +95,47 @@ test('the 3D catalog zooms closer than the old distance limits with the wheel an
   Stage3D.prototype.zoomBy.call(stage, .8)
   assert.ok(distance() > close)
 })
+
+test('people share one frame, so a shorter one shows shorter, whatever he carries', async() => {
+  createPageElements()
+  const { default: Stage3D } = await import('/catalog/Stage3D.js')
+  const person = (height, rifle) => {
+    const geometry = new BufferGeometry()
+    geometry.setAttribute('position', new Float32BufferAttribute([-.3, 0, 0, .3, 0, 0, 0, height, 0], 3))
+    geometry.setAttribute('skinIndex', new Uint16BufferAttribute(new Uint16Array(12), 4))
+    geometry.setAttribute('skinWeight', new Float32BufferAttribute([1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0], 4))
+    const skin = new SkinnedMesh(geometry), head = new Bone()
+    head.name = 'mixamorigHead'
+    skin.add(head)
+    skin.bind(new Skeleton([head]))
+    const mesh = new Group().add(skin)
+    if (rifle) mesh.add(new Mesh(new BoxGeometry(1.3, .1, .1)).translateX(.6).translateY(1.2))
+    return { mesh, top: new Vector3(0, height, 0) }
+  }
+  const view = ({ mesh, top }) => {
+    const target = new Vector3(), camera = new PerspectiveCamera(75, 16 / 9)
+    const stage = { camera, controls: { target, update() {
+      camera.lookAt(target)
+      camera.updateMatrixWorld()
+    } }, figureHeight: 2, children: [], meshOf: Stage3D.prototype.meshOf, track: Stage3D.prototype.track,
+    frameBillboard: Stage3D.prototype.frameBillboard }
+    Stage3D.prototype.frame.call(stage, { mesh })
+    Stage3D.prototype.follow.call(stage, { mesh })
+    return { camera: camera.position.clone(), top: top.clone().project(camera).y }
+  }
+  const short = view(person(1.6)), tall = view(person(1.9)), armed = view(person(1.9, true))
+  assert.ok(short.camera.distanceTo(tall.camera) < 1e-9 && tall.camera.distanceTo(armed.camera) < 1e-9)
+  assert.ok(short.top < tall.top - .1, 'the shorter one\'s head stands lower')
+})
+
+test('the stage counts the triangles a block is drawn with: its visible meshes, each instance of a repeated one', async() => {
+  createPageElements()
+  const { default: Stage3D } = await import('/catalog/Stage3D.js')
+  const { InstancedMesh } = await import('three')
+  const box = new BoxGeometry()
+  const hidden = new Mesh(box)
+  hidden.visible = false
+  const mesh = new Group().add(new Mesh(box), new InstancedMesh(box, undefined, 3), hidden)
+  const stage = { children: [], meshOf: Stage3D.prototype.meshOf }
+  assert.equal(Stage3D.prototype.trianglesOf.call(stage, { mesh }), 12 * 4)
+})

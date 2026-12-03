@@ -636,7 +636,7 @@ function womanStory(id, name, block, offered = [guns.rifle, guns.berthier, guns.
   const own = offered.find(({ value }) => value.model.file === block.description.twoHandedWeapon.file)
   const weapons = [own, ...offered.filter(gun => gun !== own)]
   return {
-    ...character(id, name, library, block), uniform: looks[0].uniform, looks,
+    ...character(id, name, library, block), woman: true, uniform: looks[0].uniform, looks,
     tuning: [capTuning(block.capSeat?.look ?? 'sutjeska'), gunTuning, ...grenadeTunings(block.grenades),
       ...block.packSeat ? [packTuning] : []],
     accessories: block.accessories,
@@ -987,7 +987,7 @@ function barrelControls(body, gun) {
 function tankStory(id, name, game, module, { aimBarrel = false } = {}) {
   const story = character(id, name, game, module)
   return {
-    ...story, catalogGroup: ['Tenkovi i vozila'],
+    ...story, catalogGroup: ['Vozila'], subgroup: 'Tenkovi',
     async create(stage) {
       await requestModels(module.models)
       const { body, model } = makeCharacter(module.description, { wreckState: true })

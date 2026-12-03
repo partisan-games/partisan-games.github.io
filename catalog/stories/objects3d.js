@@ -4,13 +4,13 @@ import Stage3D from '../Stage3D.js'
 import Dummy from '../Dummy.js'
 import { playerControls } from '../playerControls.js'
 import * as bomberModule from '/core3d/aircraft/derived/Bomber.js'
-import * as flyingFortressModule from '/core3d/aircraft/derived/FlyingFortress.js'
 import * as liberatorModule from '/core3d/aircraft/derived/Liberator.js'
 import * as mitchellModule from '/core3d/aircraft/derived/Mitchell.js'
 import { lancasterLooks, mitchellLooks } from '/core3d/actor/aircraft/bomberLooks.js'
 import { liberatorLooks } from '/core3d/actor/aircraft/liberatorLooks.js'
 import * as spitfireModule from '/core3d/aircraft/derived/Spitfire.js'
 import * as messerschmittModule from '/core3d/aircraft/derived/Messerschmitt.js'
+import { aircraft as aircraftPool } from '/core3d/aircraft/derived/ww2Aircraft.js'
 import * as towerModule from '/core/gameplay/bodies/buildings/Tower.js'
 import * as warplaneModule from '/core/gameplay/bodies/aircraft/Warplane.js'
 import * as interceptorModule from '/core/gameplay/bodies/aircraft/Interceptor.js'
@@ -87,6 +87,8 @@ const fighter = plane => async stage => {
   const { body, model, guns } = makeInterceptor(plane.description,
     { target: standIn, clock: stage.session.clock, ...place, y: 20 })
   stage.add(body, model, guns)
+  // it holds its fire until told, by Space or its attack button
+  body.setState('move')
   stage.controllers.push({ update: () => Object.assign(body, place) })
   // the game's keys fly it as the warplanes are flown, and Space fires its guns
   playerControls(stage, input => new WarplaneKeys(body, input, { attack: () => body.fire() }), inputLayouts.warplane)
@@ -134,8 +136,6 @@ export const aircraft = [
   { id: 'bombarder-3d', name: 'Avro Lancaster', game: gameTitles('ratweek'), block: warplaneModule,
     stage: Stage3D, looks: [{ id: 'pixel-art', name: 'Pixel art', value: true }, { id: 'original', name: 'Osnovna' }],
     create: bomber(bomberModule, lancasterLooks) },
-  { id: 'bombarder-b-17-3d', name: 'B-17 Fortress', game: gameTitles('ratweek'), block: warplaneModule, stage: Stage3D,
-    create: bomber(flyingFortressModule) },
   { id: 'bombarder-b-24-3d', name: 'B-24 Liberator', game: gameTitles('ratweek'), block: warplaneModule, stage: Stage3D,
     looks: [{ id: 'original', name: 'Osnovna' }, { id: 'pixel-art', name: 'Pixel art', value: true }],
     create: bomber(liberatorModule, liberatorLooks) },
@@ -147,6 +147,9 @@ export const aircraft = [
     create: fighter(messerschmittModule) },
   { id: 'lovac-spitfire-3d', name: 'Spitfire', game: 'Zajednička biblioteka', block: interceptorModule,
     stage: Stage3D, create: fighter(spitfireModule) },
+  // the planes of the pool no game flies yet (owner, 2026-12-03)
+  ...Object.entries(aircraftPool).map(([id, plane]) => ({ id: `${id}-3d`, name: plane.name, game: 'Zajednička biblioteka',
+    block: interceptorModule, stage: Stage3D, create: fighter(plane) })),
 ]
 
 const germanCrewman = { ...germanRifleman.model, animDict: { dead: 'Crouch Death' } }

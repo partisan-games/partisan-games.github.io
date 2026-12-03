@@ -6,4 +6,4 @@ Izvor: „Type 159 Narrow-gauge Locomotive”, autor frantommor, [Sketchfab](htt
 
 U [Train](../../../../../core3d/actor/derived/Train.js) je visok 2,7 m (4,98 × 1,84 m), podignut na šine i okrenut dimnjakom napred. Predstavlja lokomotive partizanske šumske pruge, kao Proleterku sa Oštrelja ([fotografije](../../../../../docs/references/ww2-yu/partizanska-zeljeznica/README.md#slike-za-prizore)). Iz blizine se vide greške generisanja: šiljci na kotlu, razmazan donji stroj; tirkizna kabina nije istorijska.
 
-U katalogu: Tenkovi i vozila › Vozovi; u igri još nije.
+U katalogu: Vozovi; u igri još nije.

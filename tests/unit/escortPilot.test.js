@@ -7,12 +7,23 @@ import GameClock from '/core/runtime/GameClock.js'
 
 const ceiling = 17
 
+/** The same row of numbers from 0 to 1 on every run, so the pilot's choices, and the test, never change by chance. */
+function seeded(seed) {
+  let state = seed >>> 0
+  return () => {
+    state = (state + 0x6D2B79F5) >>> 0
+    let x = Math.imul(state ^ state >>> 15, 1 | state)
+    x ^= x + Math.imul(x ^ x >>> 7, 61 | x)
+    return ((x ^ x >>> 14) >>> 0) / 4294967296
+  }
+}
+
 /** The plane flown by the computer in a view 60 m wide that moves on at its airspeed, against `fighters` and `ground`. */
 function escort({ y = 10, fighters = [], ground = [] } = {}) {
   const clock = new GameClock()
   const bounds = { min: 0, max: 60 }
   const plane = new Potez({ x: 10, y, clock, bounds, ceiling })
-  const pilot = new EscortPilot(plane, { fighters, ground: () => ground })
+  const pilot = new EscortPilot(plane, { fighters, ground: () => ground, random: seeded(1) })
   const live = (seconds, each = () => {}) => {
     for (let i = 0; i < seconds * 30; i++) {
       clock.advance(1 / 30)

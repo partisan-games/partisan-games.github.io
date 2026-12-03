@@ -399,29 +399,31 @@ test('a rifleman\'s shot flashes small at the muzzle of the gun in his hands, al
   assert.equal(flash.mesh.visible, false, 'a blow shows no flash')
 })
 
-test('the Luger muzzle is the end of its barrel, at the top of the gun, and points along it', async() => {
+test('a pistol muzzle is the end of its barrel, at the top of the gun, and points along it', async() => {
   const { readFile } = await import('node:fs/promises')
   const { FBXLoader } = await import('three/examples/jsm/loaders/FBXLoader.js')
   const { muzzleOf } = await import('/core3d/actor/Animator.js')
-  const { luger } = await import('/core3d/actor/weaponModels.js')
-  const file = await readFile(`assets/models/${luger.file}`)
-  const pistol = new FBXLoader().parse(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength), '')
-  const muzzle = muzzleOf(pistol, luger)
-  pistol.updateMatrixWorld(true)
-  const at = muzzle.getWorldPosition(new THREE.Vector3()), way = muzzle.getWorldDirection(new THREE.Vector3())
-  // the barrel's last ring of the model, measured on it: far along y, beside the top edge, not the grip below
-  const ring = []
-  pistol.traverse(part => {
-    if (!part.isMesh) return
-    const points = part.geometry.attributes.position
-    for (let i = 0; i < points.count; i++) {
-      const point = new THREE.Vector3().fromBufferAttribute(points, i).applyMatrix4(part.matrixWorld)
-      if (point.y > at.y - 10) ring.push(point)
-    }
-  })
-  const middle = ring.reduce((sum, point) => sum.add(point), new THREE.Vector3()).divideScalar(ring.length)
-  assert.ok(Math.hypot(at.x - middle.x, at.z - middle.z) < 6, 'the muzzle stands in the mouth of the barrel')
-  assert.ok(way.distanceTo(new THREE.Vector3(0, 1, 0)) < 1e-9, 'it points out along the barrel')
+  const { luger, revolver } = await import('/core3d/actor/weaponModels.js')
+  for (const gun of [luger, revolver]) {
+    const file = await readFile(`assets/models/${gun.file}`)
+    const pistol = new FBXLoader().parse(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength), '')
+    const muzzle = muzzleOf(pistol, gun)
+    pistol.updateMatrixWorld(true)
+    const at = muzzle.getWorldPosition(new THREE.Vector3()), way = muzzle.getWorldDirection(new THREE.Vector3())
+    // the barrel's last ring of the model, measured on it: far along y, beside the top edge, not the grip below
+    const ring = []
+    pistol.traverse(part => {
+      if (!part.isMesh) return
+      const points = part.geometry.attributes.position
+      for (let i = 0; i < points.count; i++) {
+        const point = new THREE.Vector3().fromBufferAttribute(points, i).applyMatrix4(part.matrixWorld)
+        if (point.y > at.y - 10) ring.push(point)
+      }
+    })
+    const middle = ring.reduce((sum, point) => sum.add(point), new THREE.Vector3()).divideScalar(ring.length)
+    assert.ok(Math.hypot(at.x - middle.x, at.z - middle.z) < 6, `the muzzle of ${gun.file} stands in the mouth of the barrel`)
+    assert.ok(way.distanceTo(new THREE.Vector3(0, 1, 0)) < 1e-9, 'it points out along the barrel')
+  }
 })
 
 test('a shot leaves when the gun recoils in the firing clip, once a pistol is raised into the aim', async() => {

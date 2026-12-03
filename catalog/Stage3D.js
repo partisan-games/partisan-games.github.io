@@ -64,13 +64,27 @@ function aimOf(mesh, box) {
 }
 
 /**
+ * The box a figure is viewed by when people share one `height`: that tall and half as broad, standing where its body
+ * stands, whatever it carries, so that a shorter one shows shorter in the same frame; none without a body or `height`.
+ */
+function figureBox(mesh, height) {
+  if (!height) return
+  const body = bodyBox(mesh)
+  if (body.isEmpty()) return
+  const center = body.getCenter(new Vector3())
+  center.y = body.min.y + height / 2
+  return new Box3().setFromCenterAndSize(center, new Vector3(height / 2, height, height / 2))
+}
+
+/**
  * An empty 3D world where one building block lives on its own: light, a floor and a camera that orbits the middle
  * with the mouse.
  */
 export default class Stage3D extends Scene3D {
-  constructor({ previewPixelsPerMeter } = {}) {
+  constructor({ previewPixelsPerMeter, figureHeight } = {}) {
     super({ disableEvents: true, showControls: false })
     this.previewPixelsPerMeter = previewPixelsPerMeter
+    this.figureHeight = figureHeight
   }
 
   handleResize() {
@@ -175,6 +189,17 @@ export default class Stage3D extends Scene3D {
     return { real: posed.max.y - posed.min.y, nominal: made.max.y - made.min.y }
   }
 
+  /** How many triangles draw `block` as it is shown now: those of every visible mesh of it, each instance counted. */
+  trianglesOf(block) {
+    let triangles = 0
+    this.meshOf(block)?.traverseVisible(part => {
+      if (!part.isMesh) return
+      const { index, attributes: { position } } = part.geometry
+      triangles += Math.floor((index ?? position).count / 3) * (part.count ?? 1)
+    })
+    return triangles
+  }
+
   /** What shows `block`: its own mesh, or its view's. */
   meshOf(block) {
     return block.mesh ?? this.children.find(child => child.body === block)?.mesh
@@ -209,7 +234,7 @@ export default class Stage3D extends Scene3D {
     optimizeGeometry(mesh)
     // The first rendered frame normally updates these, including each skinned mesh's inverse bind matrix.
     mesh.updateMatrixWorld(true)
-    const box = new Box3().setFromObject(mesh, true)
+    const box = figureBox(mesh, this.figureHeight) ?? new Box3().setFromObject(mesh, true)
     if (box.isEmpty()) return
     const center = aimOf(mesh, box), size = box.getSize(new Vector3())
     // Reserve space beside the actor for the panels and in front of it for the nearest wing or limb.
@@ -226,7 +251,7 @@ export default class Stage3D extends Scene3D {
    */
   follow(block = null) {
     if (block) {
-      const mesh = this.meshOf(block), box = mesh && shownBox(mesh)
+      const mesh = this.meshOf(block), box = mesh && (figureBox(mesh, this.figureHeight) ?? shownBox(mesh))
       const center = box && !box.isEmpty() ? aimOf(mesh, box) : new Vector3().copy(block.mesh?.position ?? block)
       const shift = center.sub(this.controls.target)
       this.camera.position.add(shift)

@@ -1,4 +1,4 @@
-import { addressOf, createCatalog, dimensionOf, findStory, soldierPreviewScale } from './catalog.js'
+import { addressOf, createCatalog, dimensionOf, findStory, soldierFrameHeight, soldierPreviewScale } from './catalog.js'
 import Stage2D from './Stage2D.js'
 import { attackControls } from './attackControls.js'
 import { inStandardOrder } from './stateOrder.js'
@@ -125,7 +125,8 @@ async function show({ restart = false, remake = false } = {}) {
     panel.append(title, message)
     return
   }
-  const stage = new Stage({ pxPerMeter: story.pxPerMeter, previewPixelsPerMeter: soldierPreviewScale(kind, story) })
+  const stage = new Stage({ pxPerMeter: story.pxPerMeter, previewPixelsPerMeter: soldierPreviewScale(kind, story),
+    figureHeight: soldierFrameHeight(kind) })
   // a 3D block waits for its models
   await stage.init()
   const block = await story.create(stage, way, look?.value, weapon?.value,
@@ -255,7 +256,10 @@ function drawPanel() {
       <h2>${story.name}</h2>
       <button data-zoom="${zoomStep}" aria-label="Približi">+</button><button data-zoom="${1 / zoomStep}" aria-label="Udalji">−</button><button data-reset-view aria-label="Vrati početni pogled">1:1</button>
     </div>
-    ${artFile ? `<p class="catalog-file">${artFile}</p>` : ''}
+    ${artFile || stage.trianglesOf ? /* html */`<p class="catalog-file-row">
+      ${artFile ? `<span class="catalog-file" data-path="${artFile}">${artFile.replace(/^assets\//, '').replace(/\/model\.\w+$/, '')}</span>` : ''}
+      ${stage.trianglesOf ? `<span class="catalog-triangles" title="Trouglovi">${number(stage.trianglesOf(block), 0)}</span>` : ''}
+    </p>` : ''}
     ${story.looks || story.lookOptions ? lookButtons(kind, story, look, weapon) : ''}
     ${story.weapons ? weaponButtons(kind, story, look, weapon) : partsFold('Pozicioniranje', 'oruzje', gunParts(story))}
     ${story.accessories && shownFigure() ? accessoryButtons(story, shownFigure()) : ''}
@@ -315,7 +319,7 @@ panel.addEventListener('toggle', event => {
 
 panel.addEventListener('click', event => {
   const file = event.target.closest('.catalog-file')
-  if (file) return copy(file.textContent, file)
+  if (file) return copy(file.dataset.path, file)
   const button = event.target.closest('button')
   if (!button || !shown) return
   if ('again' in button.dataset) {

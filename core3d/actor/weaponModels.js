@@ -56,3 +56,6 @@ export const flameGun = { file: 'weapon/flame-gun/model.fbx', scale: .75, double
  */
 export const luger = { file: 'weapon/luger/model.fbx', scale: .18, carries: ['pistol', 'free'], firearm: 'luger',
   clips: { run: 'Pistol Run', attack: 'Shooting' }, tip: [.9, 1, .51], barrel: [0, 1, 0] }
+
+// laid in its file as the Luger lies in the hand, its barrel on the Luger's line, and as long as a Nagant, 235 mm
+export const revolver = { ...luger, file: 'weapon/revolver/model.fbx', scale: .19, firearm: 'nagant', tip: [.88, 1, .51] }

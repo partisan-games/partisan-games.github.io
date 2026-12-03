@@ -180,7 +180,7 @@ export function landmarks(streetLayout) {
     things.push({ kind: 'station', u: middle, x: stationX(middle), width: 9, depth: 30, height: 7 })
     for (let i = 0; i < town.trains; i++) {
       const u = yard.from + 40 + (yard.to - yard.from - 80) * random()
-      const cars = ['locomotive', ...Array.from({ length: 2 + Math.floor(random() * 3) }, () => wagons[Math.floor(random() * wagons.length)])]
+      const cars = ['br52', ...Array.from({ length: 2 + Math.floor(random() * 3) }, () => wagons[Math.floor(random() * wagons.length)])]
       things.push({ kind: 'train', u, x: railwayAt(u) + side * sidingGap * (1 + i % town.sidings), cars })
     }
     for (let i = 0; i < town.factories; i++) {

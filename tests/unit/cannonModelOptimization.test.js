@@ -94,8 +94,8 @@ test('a loaded vehicle draws each material of a part once, a figure keeps its ru
     })
     return { groups, materials }
   }
-  // as made, the Opel Blitz has 284 runs of its materials
-  const truck = runs(await loadModel({ file: 'vehicle/truck/opel-blitz/model.fbx' }))
+  // as made, the GAZ-AAA has 95 runs of its materials
+  const truck = runs(await loadModel({ file: 'vehicle/truck/GAZ-AAA.fbx' }))
   assert.equal(truck.groups, truck.materials)
   assert.ok(truck.groups < 30, `${truck.groups} draws`)
   const figure = runs(await loadModel({ file: 'soldier/cetnik/model.fbx', prefix: 'character/' }))

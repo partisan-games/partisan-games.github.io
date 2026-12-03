@@ -20,6 +20,38 @@ Dokaz upotrebe proveravati u pouzdanom izvoru za konkretan kontekst, prvenstveno
 
 Brzina, šteta, učestalost pojavljivanja i druga podešavanja igre vode se kao balans, odvojeno od istorijskih karakteristika. Novi zapis dodati po predmetu ili jedinici kada postoji dovoljno podataka; izvorne zbirke ispod ostaju dokazni materijal, bez prepisivanja svih podataka u više kataloga.
 
+## Tenkovi na jugoslovenskom ratištu
+
+Tenkovi, tankete i samohodni topovi koji su od aprila 1941. do maja 1945. bili na tlu Jugoslavije, kod bilo koje vojske; samo oni mogu u nivoe, i po ovom spisku se proverava svaki novi model ([uvoz](../.agents/skills/game-asset-import/SKILL.md)). Tipovi na fotografijama sa [znaci.org](https://znaci.org/odrednica.php?slug=tenkovi-u-jugoslaviji-u-drugom-svetskom-ratu) prepoznati su po izgledu, jer potpisi tip ne navode.
+
+| Vojska | Tipovi | Gde i kada | Izvor |
+|---|---|---|---|
+| Kraljevska vojska | Renault FT, Renault R35, tanketa Škoda T-32 | Aprilski rat 1941; FT posle toga kod NDH i na oklopnim vozovima | [Kraljevina Jugoslavija](https://tanks-encyclopedia.com/ww2/yugoslavia/) |
+| Nemci | Panzer III, Panzer IV | Aprilski rat 1941, oko 400 tenkova | [Kraljevina Jugoslavija](https://tanks-encyclopedia.com/ww2/yugoslavia/) |
+| Nemci | Panzer II, Panzer III | Oklopna kolona Grupe armija E, septembar 1944, iz Grčke preko Makedonije i Srbije ka Sremskom frontu ([foto](https://commons.wikimedia.org/wiki/File:Breakthrough_of_Army_Group_E_from_Greece.jpg), Karl Rauscher) | [Commons](https://commons.wikimedia.org/wiki/File:Breakthrough_of_Army_Group_E_from_Greece.jpg) |
+| Nemci | Zaplenjeni francuski Hotchkiss H35/H39, Renault R35, Somua S35 | Protiv ustanika od 1941; 202. oklopni bataljon do 1944; 7. SS divizija na Neretvi 1943 (Hotchkiss, [foto](https://znaci.org/fotografija.php?br=14461)); R35 uništen kod Konjica 1943 ([foto](https://znaci.org/fotografija.php?br=16310)) | [Pokret otpora](https://tanks-encyclopedia.com/ww2/yugoslav-resistance/) |
+| Nemci | Zaplenjeni italijanski M15/42, Semovente 75/18 | Srbija, Srem, Beograd i Bosna 1944–1945 (202. i 12. oklopni bataljon) | [M15/42](https://tanks-encyclopedia.com/panzerkampfwagen-m15-42-738i/) |
+| Nemci | Panzer 38(t), StuG III, Jagdpanzer 38(t) | 38(t) uglavnom uz oklopne vozove; Jagdpanzer 38(t) malo, kraj rata | [M15/42](https://tanks-encyclopedia.com/panzerkampfwagen-m15-42-738i/), [nemački plen partizana](https://tanks-encyclopedia.com/category/ww2-yugoslav-partisan-armor-of-german-origin/) |
+| Nemci | Zaplenjeni sovjetski T-34-76 | 10. SS policijski puk, Ilirska Bistrica i Bazovica, april 1945 | [T-34 kod partizana](https://tanks-encyclopedia.com/t-34-76-and-t-34-85-in-yugoslav-partisan-service/) |
+| Italijani | Tanketa L3 (CV.33/35), L6/40, Semovente L40 da 47/32 | Okupacija 1941–1943: Crna Gora, Hercegovina, Lika, Dalmacija, Slovenija; parada u Gospiću 1943 ([foto](https://znaci.org/fotografija.php?br=11505)); uništene L3 divizije Murge na Neretvi ([foto](https://znaci.org/fotografija.php?br=8157)) | [Pokret otpora](https://tanks-encyclopedia.com/ww2/yugoslav-resistance/), [znaci.org](https://znaci.org/odrednica.php?slug=tenkovi-u-jugoslaviji-u-drugom-svetskom-ratu) |
+| Italijani | M13/40 | Samo Aprilski rat, divizija Littorio kod Rijeke | [Pokret otpora](https://tanks-encyclopedia.com/ww2/yugoslav-resistance/) |
+| NDH | Renault FT i R35, L3, Panzer I, poljska tanketa TK3, mađarska tanketa 35M, L6/40, Semovente L40, Hotchkiss H39 | 1941–1945; L3 Crne legije kod Donjeg Vakufa 1942 ([foto](https://znaci.org/fotografija.php?br=16291)), L3 sa Nemcima između Gornjeg Vakufa i Jajca 1942 ([foto](https://znaci.org/fotografija.php?br=15086)) | [NDH](https://tanks-encyclopedia.com/ww2/croatia/) |
+| Bugari | Panzer IV, StuG III, Panzer 35(t), Panzer 38(t) | Niška, kosovska i kumanovska operacija, oktobar–novembar 1944 | [Niška operacija](https://en.wikipedia.org/wiki/Ni%C5%A1_operation), [Bugarska](https://tanks-encyclopedia.com/ww2/bulgaria/) |
+| Sovjeti | T-34-76, T-34-85 | 4. gardijski mehanizovani korpus: Kruševac i Beograd, oktobar 1944 | [T-34 kod partizana](https://tanks-encyclopedia.com/t-34-76-and-t-34-85-in-yugoslav-partisan-service/) |
+| Partizani | Zaplenjeni Hotchkiss, R35, Somua S35 | Zapadna Srbija i Kraljevo 1941 ([foto](https://znaci.org/fotografija.php?br=14659)); četnici su dobili dva | [znaci.org](https://znaci.org/odrednica.php?slug=tenkovi-u-jugoslaviji-u-drugom-svetskom-ratu), [Pokret otpora](https://tanks-encyclopedia.com/ww2/yugoslav-resistance/) |
+| Partizani | Zaplenjene L3, L6/40, Semovente L40 da 47/32 | Od 1941, a najviše posle kapitulacije Italije 1943: tenkovski bataljon u Otočcu ([foto](https://znaci.org/fotografija.php?br=16316)), 1. proleterska divizija kod Livna ([foto](https://znaci.org/fotografija.php?br=5145)) i Kupresa ([foto](https://znaci.org/fotografija.php?br=9049)) | [italijanski plen partizana](https://tanks-encyclopedia.com/category/ww2-yugoslav-partisan-armor-of-italian-origin/) |
+| Partizani | M3A1/M3A3 Stuart, i sa topom PaK 40; Somua S35 sa topom od 6 funti | 1. tenkovska brigada 1944–1945, do Trsta | [Pokret otpora](https://tanks-encyclopedia.com/ww2/yugoslav-resistance/) |
+| Partizani | M7 Priest, M8 HMC | Proleće 1945; partizani su M7 zvali „Šerman” | [Pokret otpora](https://tanks-encyclopedia.com/ww2/yugoslav-resistance/) |
+| Partizani | T-34-85, zaplenjeni T-34-76 | 2. tenkovska brigada od marta 1945: Sremski front, Slavonija, Zagreb, Ljubljana, Trst; T-34-76 zaplenjeni kod Ilirske Bistrice, april 1945 | [T-34 kod partizana](https://tanks-encyclopedia.com/t-34-76-and-t-34-85-in-yugoslav-partisan-service/) |
+| Partizani | Zaplenjeni M15/42, Jagdpanzer 38(t), StuG III | M15/42 kod Niša 1944. i u Sloveniji 1945; Jagdpanzer 38(t) 16. vojvođanske divizije u Baranji | [M15/42](https://tanks-encyclopedia.com/panzerkampfwagen-m15-42-738i/), [Pokret otpora](https://tanks-encyclopedia.com/ww2/yugoslav-resistance/) |
+| Novozelanđani | Sherman | 19. oklopni puk u Trstu, 2. maj 1945 | [DigitalNZ](https://digitalnz.org/records/22317247), [Race for Trieste](https://en.wikipedia.org/wiki/Race_for_Trieste) |
+
+**Nije bilo:** T-50, BT-7, T-26 (vlasnik ga ipak zadržava u projektu), M11/39, M14/41, Šermana Jumbo ni američkih Šermana van Trsta.
+
+**Neutvrđeno, ali teoretski moguće:** Tiger i Panther. Grupe armija E i F prošle su 1944. kroz Makedoniju, Kosovo, Srbiju i Bosnu ([Army Group E](https://en.wikipedia.org/wiki/Army_Group_E), [Army Group F](https://en.wikipedia.org/wiki/Army_Group_F)), ali nijedan izvor ne navodi njihovu jedinicu sa takvim tenkovima; partizani su „Tigrom” i „Panterom” zvali svaki veći nemački tenk, a priče o hrvatskim „Tigrovima” izvori smatraju preteranim ([Pokret otpora](https://tanks-encyclopedia.com/ww2/yugoslav-resistance/), [NDH](https://tanks-encyclopedia.com/ww2/croatia/)).
+
+**Neutvrđeno:** sovjetski SU-76 i SU-85 u Beogradskoj operaciji, Panzer III i IV kod NDH krajem 1944. i tip mađarskih tenkova u Bačkoj 1941.
+
 ## Glavni izvori za bitke i kontekst nivoa
 
 Sledeće stranice su glavne polazne reference za istorijsko istraživanje nivoa:

@@ -1,0 +1,506 @@
+"""Paint untextured vehicle models in their historical colours, with their parts in materials of their own.
+
+The Kubelwagen gets a Dunkelgrau (RAL 7021) body, rubber tyres on its five wheels, and a black MG 34, steering wheel,
+seats and folded top; the Panzer III Dunkelgrau, with steel tracks and rubber tyres. They start from the exports as they
+came, kept in git at ORIGINAL, so the script can run again. The other vehicles only get their colours set: the GAZ-AAA
+4BO, and the Lancia 1ZM its author's colours as sRGB, since Blender wrote it linear; the glTF SU-85 its hull 4BO and its
+tracks steel, and the Ford Model A black, but for its hubcaps and chrome, its tyres reaching in to its hubcaps. The
+historical paints are a little lighter, as seen from afar (`from_afar`). Models with pictures lose the white sheen that
+made their pictures look like bare metal, and the Panzer 38(t) and Fw 190 have their pictures as their paint, not as a
+glow over black; the T-34-85 shows its wheels, pictures on squares, without the corners that stuck out of its tracks,
+the T-26 its red streaks in 4BO, all but its star, and the BA-64 its snow. The SketchUp export, the ammunition box,
+loses the lines their author drew over every edge.
+
+python -B scripts/paint-vehicles.py   (rewrites the vehicle models in place)
+"""
+import copy
+import importlib.util
+import io
+import json
+import struct
+import subprocess
+
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+
+ORIGINAL = '5c85b7d4'
+KUBELWAGEN = 'assets/models/vehicle/kubelwagen.fbx'
+GLOWING = ['assets/models/tank/panzer-38t/model.glb', 'assets/models/aircraft/focke-wulf-fw-190/model.glb']
+AMMUNITION_BOX = 'assets/models/item/ammunition-box/scene.gltf'
+PANZER_III = 'assets/models/tank/panzer-III.fbx'
+
+spec = importlib.util.spec_from_file_location('fbx_patch', 'scripts/fbx-patch.py')
+fp = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(fp)
+
+# Dunkelgrau (RAL 7021), German until February 1943, and the Soviet protective green 4BO, which has no official value
+GREY, GREEN_4BO = [.180, .196, .204], [.33, .36, .22]
+
+
+def from_afar(srgb):
+    """
+    A paint as a vehicle looks from afar, lighter in haze and the light the ground throws back, which the scene
+    lacks, so its shape shows instead of a dark blot: the scale effect of model makers (owner, 2026-12-03).
+    """
+    return [c + .07 * (1 - c) for c in srgb]
+RUBBER, SHEEN = [.12, .12, .11], [.1] * 3
+# bare steel of tracks, dark with oil and dirt
+TRACK = [.23, .21, .19]
+
+
+def original(path):
+    return subprocess.run(['git', 'show', f'{ORIGINAL}:{path}'], capture_output=True, check=True).stdout
+
+
+def linear(srgb):
+    """A glTF colour factor, which is linear, from an sRGB colour."""
+    return [round(c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4, 4) for c in srgb]
+
+
+def tyre(radii, rim, tread):
+    """A face of a tyre: tread, sidewalls and the ring in to the rim, not the rim and hub."""
+    return min(radii) > rim and max(radii) > tread
+
+
+def axis_distance(points):
+    """How far each point of a wheel is from its axis, the direction it is thinnest in."""
+    centre = (points.min(0) + points.max(0)) / 2
+    axis = np.linalg.eigh(np.cov((points - centre).T))[1][:, 0]
+    d = points - centre
+    return np.linalg.norm(d - np.outer(d @ axis, axis), axis=1)
+
+
+# FBX models: three.js reads their colours as sRGB
+
+def S(text):
+    return b'S' + struct.pack('<I', len(text)) + text
+
+
+def L(number):
+    return b'L' + struct.pack('<q', number)
+
+
+def name(node):
+    return fp.read_props(node[1], 0, node[2])[1][5:].split(b'\x00')[0]
+
+
+def colour(material, diffuse):
+    for group in material[3]:
+        if group[0] != b'Properties70':
+            continue
+        for i, p in enumerate(group[3]):
+            raw = fp.read_props(p[1], 0, p[2])
+            new = {b'DiffuseColor': diffuse, b'Diffuse': diffuse, b'SpecularColor': SHEEN, b'Specular': SHEEN}.get(raw[0][5:])
+            if new is not None:
+                group[3][i] = (p[0], b''.join(raw[:4]) + b''.join(b'D' + struct.pack('<d', v) for v in new), p[2], p[3],
+                               p[4])
+
+
+class Fbx:
+    """A model as it came, its one material repainted, with materials of its own for the parts named."""
+
+    def __init__(self, path, base_colour):
+        self.path = path
+        open(path, 'wb').write(original(path))
+        self.head, self.nodes, self.footer = fp.load(path)
+        self.objects = next(n for n in self.nodes if n[0] == b'Objects')[3]
+        self.connections = next(n for n in self.nodes if n[0] == b'Connections')[3]
+        self.base = next(n for n in self.objects if n[0] == b'Material')
+        self.base_id = self.made = fp.ids(self.base)[0]
+        colour(self.base, base_colour)
+        self.models = {name(n): fp.ids(n)[0] for n in self.objects if n[0] == b'Model'}
+        geometries = {fp.ids(n)[0]: n for n in self.objects if n[0] == b'Geometry'}
+        self.geometry_of = {}
+        for c in self.connections:
+            child, parent = fp.ids(c)
+            if child in geometries:
+                self.geometry_of[parent] = geometries[child]
+
+    def material(self, material_name, diffuse):
+        self.made += 1
+        props = fp.read_props(self.base[1], 0, self.base[2])
+        made = (self.base[0], L(self.made) + S(material_name + b'\x00\x01Material') + b''.join(props[2:]), self.base[2],
+                copy.deepcopy(self.base[3]), self.base[4])
+        colour(made, diffuse)
+        self.objects.insert(self.objects.index(self.base) + 1, made)
+        return self.made
+
+    def whole(self, model, material):
+        """`model` drawn all in `material` instead of the base one."""
+        for i, c in enumerate(self.connections):
+            if fp.ids(c) == [self.base_id, self.models[model]]:
+                kind = fp.read_props(c[1], 0, c[2])[0]
+                self.connections[i] = (c[0], kind + L(material) + L(self.models[model]), c[2], c[3], c[4])
+
+    def parts(self, model, materials, slot_of):
+        """`model` drawn with the base material and `materials`, each polygon in the slot `slot_of` gives it."""
+        for material in materials:
+            self.connections.append((b'C', S(b'OO') + L(material) + L(self.models[model]), 3, [], False))
+        geometry = self.geometry_of[self.models[model]]
+        points = np.array(fp.array(fp.child(geometry, b'Vertices')[1])).reshape(-1, 3)
+        polygons, current = [], []
+        for i in fp.array(fp.child(geometry, b'PolygonVertexIndex')[1]):
+            current.append(i if i >= 0 else ~i)
+            if i < 0:
+                polygons.append(current)
+                current = []
+        layer = fp.child(geometry, b'LayerElementMaterial')
+        for j, c in enumerate(layer[3]):
+            if c[0] == b'MappingInformationType':
+                layer[3][j] = (c[0], S(b'ByPolygon'), 1, c[3], c[4])
+        fp.set_array(layer, b'Materials', b'i', slot_of(points, polygons))
+
+    def save(self):
+        fp.save(self.path, self.head, self.nodes, self.footer)
+
+
+def pieces(points, polygons, weld=False):
+    """
+    The piece of each polygon and the corners of each piece: polygons that share a corner, or with `weld` a corner's
+    place, are one piece.
+    """
+    parent = list(range(len(points)))
+
+    def root(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for p in polygons:
+        for q in p[1:]:
+            parent[root(q)] = root(p[0])
+    if weld:
+        seen = {}
+        for i, place in enumerate(map(tuple, points.round(3))):
+            parent[root(i)] = root(seen.setdefault(place, i))
+    piece = [root(p[0]) for p in polygons]
+    corners = {}
+    for p, k in zip(polygons, piece):
+        corners.setdefault(k, set()).update(p)
+    return piece, {k: sorted(c) for k, c in corners.items()}
+
+
+# the steering wheel with its spokes, the two front seats, the rear bench and the folded top with its straps
+BLACK_PARTS = [([2049, 10, -132.5], [2083.5, 44.5, -114.5]), ([1984.5, -29, -186], [2030, 42, -135]),
+               ([2045, -29, -186], [2090.5, 42, -135]), ([1978.5, -38.5, -284], [2096.5, 39, -218.5]),
+               ([1983, 41, -358], [2091, 61.5, -329]), ([1981.5, 41.5, -344.5], [1988, 57.5, -291.5]),
+               ([2086, 41.5, -344.5], [2092, 57.5, -291.5])]
+
+
+def paint_kubelwagen():
+    car = Fbx(KUBELWAGEN, from_afar(GREY))
+    rubber = car.material(b'Guma', RUBBER)
+    black = car.material(b'Metal', [.06, .06, .06])
+    car.whole(b'MG34:MG34.004', black)
+    for wheel in (m for m in car.models if m.startswith(b'Wheel_')):
+        car.parts(wheel, [rubber], lambda points, polygons: [int(tyre(axis_distance(points)[p], 22, 31)) for p in polygons])
+
+    def black_parts(points, polygons):
+        piece, corners = pieces(points, polygons)
+        inside = {k: any(np.all(points[c] >= low) and np.all(points[c] <= high) for low, high in BLACK_PARTS)
+                  for k, c in corners.items()}
+        return [int(inside[k]) for k in piece]
+
+    car.parts(b'Kubelwagen.001', [black], black_parts)
+    car.save()
+
+
+def paint_panzer_iii():
+    """Its tracks pieces of the hull mesh, each road wheel and return roller a mesh of its own turning about x."""
+    tank = Fbx(PANZER_III, from_afar(GREY))
+    steel = tank.material(b'Gusenica', [.23, .21, .19])
+    rubber = tank.material(b'Guma', RUBBER)
+
+    def tracks(points, polygons):
+        piece, corners = pieces(points, polygons, weld=True)
+        track = {k for k, c in corners.items() if points[c].min(0)[1] < 3 and np.ptp(points[c][:, 2]) > 400}
+        return [int(k in track) for k in piece]
+
+    def tyres(rim, tread):
+        def slots(points, polygons):
+            middle = (points.min(0) + points.max(0)) / 2
+            radius = np.hypot(*(points[:, 1:] - middle[1:]).T)
+            return [int(tyre(radius[p], rim, tread)) for p in polygons]
+        return slots
+
+    tank.parts(b'PZ3_Casco', [steel], tracks)
+    for wheel in tank.models:
+        if wheel.startswith(b'Wheel'):
+            tank.parts(wheel, [rubber], tyres(20, 27.5))
+        elif wheel.startswith(b'Return_Roller'):
+            tank.parts(wheel, [rubber], tyres(10.5, 17))
+    tank.save()
+
+
+# glTF models exported from SketchUp: their meshes, and lines the author drew over every edge
+
+def read_glb(data):
+    length = struct.unpack_from('<I', data, 12)[0]
+    gltf = json.loads(data[20:20 + length])
+    return gltf, data[28 + length:28 + length + struct.unpack_from('<I', data, 20 + length)[0]]
+
+
+def accessor(gltf, binary, index):
+    a = gltf['accessors'][index]
+    view = gltf['bufferViews'][a['bufferView']]
+    width = {'SCALAR': 1, 'VEC3': 3}[a['type']]
+    kind = {5126: '<f4', 5125: '<u4'}[a['componentType']]
+    start = view.get('byteOffset', 0) + a.get('byteOffset', 0)
+    return np.frombuffer(binary, kind, a['count'] * width, start).reshape(-1, width) if width > 1 else \
+        np.frombuffer(binary, kind, a['count'], start)
+
+
+def write_glb(path, gltf, binary):
+    text = json.dumps(gltf, separators=(',', ':')).encode()
+    text += b' ' * (-len(text) % 4)
+    binary += b'\0' * (-len(binary) % 4)
+    chunk = lambda data, kind: struct.pack('<II', len(data), kind) + data
+    body = chunk(text, 0x4E4F534A) + chunk(binary, 0x004E4942)
+    open(path, 'wb').write(b'glTF' + struct.pack('<II', 2, 12 + len(body)) + body)
+
+
+def without_lines(gltf, binary):
+    """The model without its line meshes, and without the accessors, materials and bytes only they used."""
+    lines = {i for i, mesh in enumerate(gltf['meshes']) if all(p.get('mode', 4) == 1 for p in mesh['primitives'])}
+    meshes = [i for i in range(len(gltf['meshes'])) if i not in lines]
+    for node in gltf['nodes']:
+        if node.get('mesh') in lines:
+            del node['mesh']
+        elif 'mesh' in node:
+            node['mesh'] = meshes.index(node['mesh'])
+    gltf['meshes'] = [gltf['meshes'][i] for i in meshes]
+    primitives = [p for mesh in gltf['meshes'] for p in mesh['primitives']]
+    used = sorted({p['material'] for p in primitives})
+    gltf['materials'] = [gltf['materials'][i] for i in used]
+    kept = sorted({a for p in primitives for a in [*p['attributes'].values(), p['indices']]})
+    for p in primitives:
+        p['material'] = used.index(p['material'])
+        p['attributes'] = {k: kept.index(a) for k, a in p['attributes'].items()}
+        p['indices'] = kept.index(p['indices'])
+    gltf['accessors'] = [gltf['accessors'][i] for i in kept]
+    packed, size = b'', {5126: 4, 5125: 4, 5123: 2, 5121: 1}
+    for v, view in enumerate(gltf['bufferViews']):
+        start, data = len(packed), b''
+        if any(image.get('bufferView') == v for image in gltf.get('images', [])):
+            data = binary[view.get('byteOffset', 0):view.get('byteOffset', 0) + view['byteLength']]
+        for a in sorted((a for a in gltf['accessors'] if a['bufferView'] == v), key=lambda a: a.get('byteOffset', 0)):
+            length = a['count'] * size[a['componentType']] * {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}[a['type']]
+            assert view.get('byteStride', length // a['count']) == length // a['count'], 'interleaved'
+            offset = view.get('byteOffset', 0) + a.get('byteOffset', 0)
+            a['byteOffset'] = len(data)
+            data += binary[offset:offset + length]
+        view.update(byteOffset=start, byteLength=len(data))
+        packed += data + b'\0' * (-len(data) % 4)
+    gltf['buffers'][0]['byteLength'] = len(packed)
+    return gltf, packed
+
+
+def ammunition_box_without_lines():
+    gltf = json.loads(original(AMMUNITION_BOX))
+    bin_path = AMMUNITION_BOX.rsplit('/', 1)[0] + '/' + gltf['buffers'][0]['uri']
+    gltf, binary = without_lines(gltf, original(bin_path))
+    open(bin_path, 'wb').write(binary)
+    open(AMMUNITION_BOX, 'w', encoding='utf-8', newline='\n').write(json.dumps(gltf, indent=2))
+
+
+def lit_pictures():
+    """Pictures exported as the glow of a black paint, which the scene's light never reaches, as the paint itself."""
+    for path in GLOWING:
+        gltf, binary = read_glb(open(path, 'rb').read())
+        for material in gltf['materials']:
+            if 'emissiveTexture' in material and 'baseColorTexture' not in material['pbrMetallicRoughness']:
+                material['pbrMetallicRoughness'].update(baseColorTexture=material.pop('emissiveTexture'),
+                                                        baseColorFactor=[1, 1, 1, 1])
+                del material['emissiveFactor']
+        write_glb(path, gltf, binary)
+
+
+# wheels drawn as pictures on squares: whatever their pictures show outside the wheel stuck out of the tracks
+ROUND_WHEELS = {'assets/models/tank/t-34-85/model.glb': ['wheel_metal_masked_T34wheel', 'wheel_metal_masked_T34wheelb']}
+
+
+def round_picture(data):
+    """A square picture of a wheel as a PNG, clear outside the circle it fills."""
+    picture = Image.open(io.BytesIO(data)).convert('RGBA')
+    width, height = picture.size
+    y, x = np.mgrid[:height, :width]
+    inside = np.hypot((x + .5) / width - .5, (y + .5) / height - .5) <= .495
+    picture.putalpha(Image.fromarray(np.where(inside, 255, 0).astype(np.uint8)))
+    out = io.BytesIO()
+    picture.save(out, 'PNG', optimize=True)
+    return out.getvalue()
+
+
+def round_wheels():
+    """Each wheel's material drawn only where its picture is opaque, once: a masked material is left as it is."""
+    for path, names in ROUND_WHEELS.items():
+        gltf, binary = read_glb(open(path, 'rb').read())
+        wheels = [m for m in gltf['materials'] if m['name'] in names and m.get('alphaMode') != 'MASK']
+        if not wheels:
+            continue
+        pictures = {}
+        for material in wheels:
+            material.update(alphaMode='MASK', alphaCutoff=.5)
+            texture = gltf['textures'][material['pbrMetallicRoughness']['baseColorTexture']['index']]
+            image = gltf['images'][texture['source']]
+            image['mimeType'] = 'image/png'
+            pictures[image['bufferView']] = None
+        write_glb(path, gltf, with_pictures(gltf, binary, {view: round_picture for view in pictures}))
+
+
+def with_pictures(gltf, binary, changes):
+    """The model's bytes with the buffer views `changes` names redrawn by their functions, the views moved to fit."""
+    rebuilt = b''
+    for index, view in sorted(enumerate(gltf['bufferViews']), key=lambda item: item[1].get('byteOffset', 0)):
+        start = view.get('byteOffset', 0)
+        data = binary[start:start + view['byteLength']]
+        if index in changes:
+            data = changes[index](data)
+        rebuilt += b'\0' * (-len(rebuilt) % 4)
+        view.update(byteOffset=len(rebuilt), byteLength=len(data))
+        rebuilt += data
+    gltf['buffers'][0]['byteLength'] = len(rebuilt)
+    return rebuilt
+
+
+T_26 = 'assets/models/tank/t-26/model.glb'
+# the red star on the turret side, in pixels of the 512 px picture
+STAR = (slice(310, 340), slice(112, 144))
+WEIGHTS = np.array([.299, .587, .114])
+
+
+def picture(gltf, binary, image):
+    """An image of the model as floats, RGB."""
+    view = gltf['bufferViews'][gltf['images'][image]['bufferView']]
+    start = view.get('byteOffset', 0)
+    return np.asarray(Image.open(io.BytesIO(binary[start:start + view['byteLength']])).convert('RGB')).astype(float)
+
+
+def png(pixels):
+    out = io.BytesIO()
+    Image.fromarray(pixels.round().astype(np.uint8)).save(out, 'PNG', optimize=True)
+    return out.getvalue()
+
+
+def t26_without_red():
+    """The T-26's picture with its red streaks 4BO of the same lightness, the star kept."""
+    gltf, binary = read_glb(open(T_26, 'rb').read())
+    pixels = picture(gltf, binary, 0)
+    # a fade into the green would leave pixels a little red, which another run would paint again
+    red = pixels[..., 0] - pixels[..., 1:].max(-1) > 30
+    red[STAR] = 0
+    if not red.any():
+        return
+    green = np.array(GREEN_4BO) / (np.array(GREEN_4BO) @ WEIGHTS) * (pixels @ WEIGHTS)[..., None]
+    redrawn = png(np.where(red[..., None], np.clip(green, 0, 255), pixels))
+    write_glb(T_26, gltf, with_pictures(gltf, binary, {gltf['images'][0]['bufferView']: lambda _: redrawn}))
+
+
+BA_64 = 'assets/models/vehicle/armored-car/ba-64/model.glb'
+
+
+def snow(pixels):
+    """Snow in a picture: lighter and greyer than the green paint and the dark rubber, which stay."""
+    value = pixels.max(-1)
+    return (value > 72) & ((value - pixels.min(-1)) / np.maximum(value, 1) < .3)
+
+
+def filled(pixels, holes):
+    """The picture with its holes in the colours around them, from near to far, till none is left."""
+    pixels = pixels.copy()
+    while holes.any():
+        left, kept = holes.copy(), (~holes).astype(float)
+        for sigma in (1.5, 3, 6, 12, 24, 48):
+            weight = ndimage.gaussian_filter(kept, sigma)
+            mean = np.stack([ndimage.gaussian_filter(pixels[..., c] * kept, sigma) for c in range(3)], -1)
+            now = left & (weight > .2)
+            pixels[now] = (mean[now] / weight[now][:, None]).round()
+            left &= ~now
+        # a mean of green and black can come out grey enough to be taken for snow again; rounded as the PNG keeps it
+        holes = snow(pixels) & holes
+    return pixels
+
+
+def ba64_without_snow():
+    """The BA-64's hull and wheels without the snow painted on them."""
+    gltf, binary = read_glb(open(BA_64, 'rb').read())
+    changes = {}
+    for material in gltf['materials']:
+        if material['name'] in ('Body', 'Wheels'):
+            image = gltf['textures'][material['pbrMetallicRoughness']['baseColorTexture']['index']]['source']
+            pixels = picture(gltf, binary, image)
+            if snow(pixels).any():
+                redrawn = png(filled(pixels, snow(pixels)))
+                changes[gltf['images'][image]['bufferView']] = lambda _, redrawn=redrawn: redrawn
+    if changes:
+        write_glb(BA_64, gltf, with_pictures(gltf, binary, changes))
+
+
+COLOURS = {
+    'assets/models/vehicle/truck/GAZ-AAA.fbx': {b'green': from_afar(GREEN_4BO), b'black': [.2] * 3,
+                                                b'wood': [.45, .33, .19],
+                                                b'white': [.906] * 3},
+    'assets/models/vehicle/armored-car/lancia-1ZM/lancia.fbx': {b'green': [.214, .289, .078], b'black': [0] * 3},
+    'assets/models/vehicle/car/volkswagen-typ-82e/model.fbx': {b'edge_color000255': [0, 0, 0]},
+}
+# the textured ones keep the sheen of their glass
+SHEEN_ONLY = {'assets/models/vehicle/car/volkswagen-typ-82e/model.fbx': [b'ColormapGloss1', b'edge_color000255']}
+
+
+# glTF models without pictures: the sRGB colour of each material named, which the file keeps linear
+FORD_MODEL_A = 'assets/models/vehicle/car/ford-model-a/model.glb'
+# the outer ring of each of its wheel rims, around the disc of its hubcap
+FORD_RIM_RINGS = [f'pCylinder{n}_A_Paint_Light_0' for n in (188, 309, 483, 492)]
+
+
+def ford_wider_tyres():
+    """The Ford Model A's tyres reaching in to its hubcaps: the rings of its rims get the material of its tyres."""
+    gltf, binary = read_glb(open(FORD_MODEL_A, 'rb').read())
+    tyre = next(i for i, material in enumerate(gltf['materials']) if material['name'] == 'Dark_Mat')
+    for node in gltf['nodes']:
+        if node.get('name') in FORD_RIM_RINGS:
+            for primitive in gltf['meshes'][node['mesh']]['primitives']:
+                primitive['material'] = tyre
+    write_glb(FORD_MODEL_A, gltf, binary)
+
+
+GLB_COLOURS = {
+    # its tracks are one material, with its spare links on its front
+    'assets/models/tank/su-85/model.glb': {'material': from_afar(GREEN_4BO), 'material_5': TRACK},
+    # black all over, as the official cars of ministers and clerks before and during the war (owner, 2026-12-03); its
+    # tyres share their material with its chassis
+    'assets/models/vehicle/car/ford-model-a/model.glb': {'Dark_Mat': [.2] * 3, 'A_Body_Paint': [.2] * 3,
+                                                          'A_Paint_Darker': [.2] * 3},
+}
+
+
+def set_glb_colours():
+    for path, colours in GLB_COLOURS.items():
+        gltf, binary = read_glb(open(path, 'rb').read())
+        for material in gltf['materials']:
+            if material['name'] in colours:
+                material['pbrMetallicRoughness']['baseColorFactor'] = linear(colours[material['name']]) + [1]
+        write_glb(path, gltf, binary)
+
+
+def set_colours():
+    for path, colours in COLOURS.items():
+        values = {(material, b'DiffuseColor'): colour for material, colour in colours.items()}
+        for material in SHEEN_ONLY.get(path, list(colours)):
+            values[material, b'SpecularColor'] = SHEEN
+        fp.patch(path, values=values)
+
+
+if __name__ == '__main__':
+    paint_kubelwagen()
+    ammunition_box_without_lines()
+    lit_pictures()
+    round_wheels()
+    t26_without_red()
+    ba64_without_snow()
+    ford_wider_tyres()
+    paint_panzer_iii()
+    set_colours()
+    set_glb_colours()

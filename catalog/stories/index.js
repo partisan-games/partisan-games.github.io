@@ -15,6 +15,8 @@ import * as partisans from './partisans.js'
 import * as props3d from './props3d.js'
 import * as drvar from './drvar.js'
 import * as advance from './advance.js'
+import * as vehicles3d from './vehicles3d.js'
+import { withSubgroups } from '../catalog.js'
 
 /**
  * The 2D soldiers and planes of a game, drawn from the `view` all games of that view share: from the side, from the
@@ -25,14 +27,15 @@ const seen = (view, stories) => stories.map(story => ({ view, ...story }))
 /**
  * The kinds of blocks, each with its stories. A story is one block alone on the stage: `create(stage)` puts it there
  * and gives it back; `block` is the module it comes from; `game` is where the world uses it; `stage` is the stage
- * class it needs, the 2D one by default, and `pxPerMeter` how large it draws a block in metres: the natural scale of its view, from `scales.js`.
+ * class it needs, the 2D one by default, and `pxPerMeter` how large it draws a block in metres: the natural scale of its view, from `scales.js`. Its `subgroup`
+ * names its sort within its group, as tanks among vehicles.
  */
-export default [
+export default withSubgroups([
   { id: 'vojnici', title: 'Vojnici', stories: [
     ...franjoKluz.soldiers, ...uprising.soldiers, ...krupanj.soldiers, ...neretva.soldiers, ...cetnici.soldiers,
     ...belgrade.soldiers, ...partisans.soldiers, ...drvar.soldiers, ...advance.soldiers,
   ].map(story => ({ ...story, view: story.art.view })) },
-  { id: 'vozila', title: 'Tenkovi i vozila', stories: [...syrmianFront.vehicles, ...franjoKluz.vehicles, ...trieste.vehicles, ...characters3d.vehicles, ...advance.vehicles] },
+  { id: 'vozila', title: 'Vozila', stories: [...syrmianFront.vehicles, ...franjoKluz.vehicles, ...trieste.vehicles, ...characters3d.vehicles, ...advance.vehicles, ...vehicles3d.vehicles] },
   { id: 'avioni', title: 'Avioni', stories: [...seen('side', franjoKluz.aircraft), ...seen('side', uprising.aircraft),
     ...seen('top', vis.aircraft), ...seen('side', drvar.aircraft), ...seen('side', trieste.aircraft)] },
   { id: 'brodovi', title: 'Brodovi', stories: [...solta.boats] },
@@ -42,4 +45,4 @@ export default [
   { id: 'letelice-3d', title: '3D letelice', stories: [...objects3d.aircraft, ...drvar.aircraft3d] },
   { id: 'artiljerija-3d', title: '3D artiljerija', stories: objects3d.artillery },
   { id: 'scenografija-3d', title: '3D scenografija', stories: [...props3d.props, ...objects3d.towers] },
-]
+])

@@ -73,6 +73,53 @@ test('a model takes its pictures as WebP from its own folder, never from the sit
   assert.equal(manager.resolveURL('blob:http://localhost/1234'), 'blob:http://localhost/1234')
 })
 
+test('every picture a model file names and the project has lies where the model looks for it, not in a folder of its own', async() => {
+  const { readdir, readFile } = await import('node:fs/promises')
+  const { FBXLoader } = await import('three/examples/jsm/loaders/FBXLoader.js')
+  const { LoadingManager } = await import('three')
+  const { sep } = await import('node:path')
+  const files = (await readdir('assets/models', { recursive: true })).map(file => file.split(sep).join('/'))
+  const misplaced = []
+  for (const model of files.filter(file => /\.fbx$/i.test(file))) {
+    const folder = model.slice(0, model.lastIndexOf('/') + 1), named = []
+    const manager = new LoadingManager()
+    manager.setURLModifier(url => (named.push(url), 'data:,'))
+    const data = await readFile(`assets/models/${model}`)
+    new FBXLoader(manager).parse(data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength), '')
+    for (const url of named.filter(url => !url.startsWith('blob:'))) {
+      const picture = url.split('/').pop().replace(/\.(jpe?g|png|tga)$/i, '.webp')
+      const kept = files.filter(file => file.startsWith(folder) && file.endsWith(`/${picture}`))
+      if (kept.length && !kept.includes(folder + picture)) misplaced.push(`${model}: ${kept[0]}`)
+    }
+  }
+  assert.deepEqual(misplaced, [])
+})
+
+test('no glTF model shows its picture only as a glow over a black paint, which the light of a scene never reaches', async() => {
+  const { readdir, readFile } = await import('node:fs/promises')
+  const glowing = []
+  for (const file of (await readdir('assets/models', { recursive: true })).filter(file => /\.gl(b|tf)$/.test(file))) {
+    const bytes = await readFile(`assets/models/${file}`)
+    const json = file.endsWith('.gltf') ? bytes.toString() : bytes.subarray(20, 20 + bytes.readUInt32LE(12)).toString()
+    for (const material of JSON.parse(json).materials ?? [])
+      if (material.emissiveTexture && !material.pbrMetallicRoughness?.baseColorTexture) glowing.push(`${file}: ${material.name}`)
+  }
+  assert.deepEqual(glowing, [])
+})
+
+test('every picture inside a GLB model has its bytes, so no part of the model is drawn white', async() => {
+  const { readdir, readFile } = await import('node:fs/promises')
+  const empty = []
+  for (const file of (await readdir('assets/models', { recursive: true })).filter(file => file.endsWith('.glb'))) {
+    const bytes = await readFile(`assets/models/${file}`)
+    const { images = [], bufferViews } = JSON.parse(bytes.subarray(20, 20 + bytes.readUInt32LE(12)).toString())
+    images.forEach((image, i) => {
+      if ('bufferView' in image && !bufferViews[image.bufferView].byteLength) empty.push(`${file}: ${i}`)
+    })
+  }
+  assert.deepEqual(empty, [])
+})
+
 test('a loaded model and its clones keep the address of their file', async t => {
   const loaders = await import('/core3d/loaders.js')
   const { FBXLoader } = await import('three/examples/jsm/loaders/FBXLoader.js')
@@ -81,6 +128,18 @@ test('a loaded model and its clones keep the address of their file', async t => 
   const mesh = await loaders.loadModel({ file: 'tank.fbx', prefix: 'tank/' })
   assert.equal(mesh.userData.file, '/assets/models/tank/tank.fbx')
   assert.equal(mesh.clone().userData.file, '/assets/models/tank/tank.fbx')
+})
+
+test('a model turned round and centred stands in the middle, not off it by twice its own offset', async t => {
+  const loaders = await import('/core3d/loaders.js')
+  const { FBXLoader } = await import('three/examples/jsm/loaders/FBXLoader.js')
+  const { Box3, BoxGeometry, Group, Mesh, Vector3 } = await import('three')
+  // a hull of 4 by 2 by 6 drawn a metre to the side of its origin and two ahead
+  t.mock.method(FBXLoader.prototype, 'loadAsync', async() => new Group().add(new Mesh(new BoxGeometry(4, 2, 6)).translateX(1).translateZ(2)))
+  const mesh = await loaders.loadModel({ file: 'hull.fbx', scale: 1, angle: Math.PI, shouldCenter: true, shouldAdjustHeight: true })
+  const box = new Box3().setFromObject(mesh)
+  assert.ok(box.getCenter(new Vector3()).setY(0).length() < 1e-9, 'its middle over the origin')
+  assert.ok(Math.abs(box.min.y) < 1e-9, 'on the ground')
 })
 
 test('textured shapes take their textures from /assets/images/textures', async() => {

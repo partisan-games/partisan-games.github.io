@@ -96,7 +96,7 @@ test('the bombers and the Spitfire turn each of their propellers about its own s
     })
     return sum.divideScalar(count)
   }
-  for (const [name, count] of [['Liberator', 4], ['FlyingFortress', 4], ['Mitchell', 2], ['Bomber', 4], ['Spitfire', 1]]) {
+  for (const [name, count] of [['Liberator', 4], ['Mitchell', 2], ['Bomber', 4], ['Spitfire', 1]]) {
     const plane = await import(`/core3d/aircraft/derived/${name}.js`)
     await requestModels(plane.models)
     const { model } = makeWarplane(plane.description, { clock: new GameClock() })

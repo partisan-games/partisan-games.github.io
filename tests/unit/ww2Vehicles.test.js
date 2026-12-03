@@ -1,0 +1,154 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import * as THREE from 'three'
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js'
+import { createPageElements } from './helpers/dom.js'
+
+test('a pool vehicle has the health of its class, and only one with a gun fires it from its muzzle', async() => {
+  createPageElements()
+  const { vehicles, descriptionOf } = await import('/core3d/actor/derived/ww2Vehicles.js')
+  const { toughness } = await import('/core/gameplay/durability.js')
+  for (const [id, { kind, shell, muzzle }] of Object.entries(vehicles)) {
+    const { body, cannonFlash } = descriptionOf(id)
+    assert.equal(body.health, toughness(kind).health, id)
+    assert.equal(Boolean(body.damage), Boolean(shell), id)
+    assert.deepEqual(cannonFlash?.muzzle, shell ? muzzle : undefined, id)
+    if (shell) assert.equal(body.strikeAhead, -muzzle[2], id)
+  }
+})
+
+test('a pool tank stands on the ground at its real height, its gun ahead along -z', async t => {
+  createPageElements()
+  t.mock.method(THREE.ImageBitmapLoader.prototype, 'load', (_url, onLoad) => {
+    queueMicrotask(() => onLoad({ width: 512, height: 512 }))
+    return {}
+  })
+  t.mock.method(GLTFLoader.prototype, 'loadAsync', async url => {
+    const bytes = await readFile('.' + url)
+    return new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
+  })
+  const { vehicles } = await import('/core3d/actor/derived/ww2Vehicles.js')
+  const { loadedModel, requestModels } = await import('/core3d/assets/models.js')
+  const look = vehicles['t-34-85']
+  await requestModels([look.model])
+  const mesh = loadedModel(look.model), box = new THREE.Box3().setFromObject(mesh, true)
+  assert.ok(Math.abs(box.max.y - box.min.y - look.model.size) < .01, 'its real height')
+  assert.ok(Math.abs(box.min.y) < .01, 'on the ground')
+  // what reaches farthest ahead is its barrel, high on the turret, and its flash comes from there
+  const front = new THREE.Box3()
+  mesh.traverse(part => {
+    if (!part.isMesh) return
+    const { position } = part.geometry.attributes
+    for (let i = 0; i < position.count; i++) {
+      const point = new THREE.Vector3().fromBufferAttribute(position, i).applyMatrix4(part.matrixWorld)
+      if (point.z < box.min.z + .05) front.expandByPoint(point)
+    }
+  })
+  assert.ok(front.min.y > .7 * look.model.size, 'nothing but the barrel reaches so far')
+  assert.ok(front.distanceToPoint(new THREE.Vector3(...look.muzzle)) < .05, 'its flash at the barrel')
+})
+
+test('every pool gun flashes at the mouth of its barrel, a small ring, not on a broad front of the hull', async t => {
+  createPageElements()
+  t.mock.method(THREE.ImageBitmapLoader.prototype, 'load', (_url, onLoad) => {
+    queueMicrotask(() => onLoad({ width: 512, height: 512 }))
+    return {}
+  })
+  t.mock.method(THREE.TextureLoader.prototype, 'load', () => new THREE.Texture())
+  for (const Loader of [GLTFLoader, FBXLoader])
+    t.mock.method(Loader.prototype, 'loadAsync', async url => {
+      const bytes = await readFile('.' + url), buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength)
+      return Loader === GLTFLoader ? new GLTFLoader().parseAsync(buffer, '') : new FBXLoader().parse(buffer, '')
+    })
+  const { vehicles } = await import('/core3d/actor/derived/ww2Vehicles.js')
+  const { loadedModel, requestModels } = await import('/core3d/assets/models.js')
+  for (const [id, { model, muzzle }] of Object.entries(vehicles).filter(([, { shell }]) => shell)) {
+    await requestModels([model])
+    const mesh = loadedModel(model), mouth = new THREE.Box3()
+    mesh.updateMatrixWorld(true)
+    // what of the model stands in the muzzle's plane or ahead of it, around it
+    mesh.traverse(part => {
+      if (!part.isMesh) return
+      const { position } = part.geometry.attributes
+      for (let i = 0; i < position.count; i++) {
+        const point = new THREE.Vector3().fromBufferAttribute(position, i).applyMatrix4(part.matrixWorld)
+        if (point.z < muzzle[2] + .03 && Math.abs(point.x - muzzle[0]) < .4 && Math.abs(point.y - muzzle[1]) < .2)
+          mouth.expandByPoint(point)
+      }
+    })
+    // a muzzle brake of a long gun is a quarter of a metre across; a hull is metres
+    const size = mouth.getSize(new THREE.Vector3())
+    assert.ok(!mouth.isEmpty() && size.x < .3 && size.y < .3, `${id} ${model.file}: ${size.x.toFixed(2)} × ${size.y.toFixed(2)} m`)
+  }
+})
+
+test('no pool vehicle is painted near black: its paint, over its whole surface, is seen in light', async t => {
+  createPageElements()
+  t.mock.method(THREE.ImageBitmapLoader.prototype, 'load', (_url, onLoad) => {
+    queueMicrotask(() => onLoad({ width: 512, height: 512 }))
+    return {}
+  })
+  t.mock.method(THREE.TextureLoader.prototype, 'load', () => new THREE.Texture())
+  for (const Loader of [GLTFLoader, FBXLoader])
+    t.mock.method(Loader.prototype, 'loadAsync', async url => {
+      const bytes = await readFile('.' + url), buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength)
+      return Loader === GLTFLoader ? new GLTFLoader().parseAsync(buffer, '') : new FBXLoader().parse(buffer, '')
+    })
+  const { models } = await import('/core3d/actor/derived/ww2Vehicles.js')
+  const { loadedModel, requestModels } = await import('/core3d/assets/models.js')
+  const dark = []
+  for (const model of models) {
+    await requestModels([model])
+    const mesh = loadedModel(model), triangle = new THREE.Triangle()
+    mesh.updateMatrixWorld(true)
+    let area = 0, light = 0
+    mesh.traverse(part => {
+      if (!part.isMesh) return
+      const materials = [part.material].flat(), { index, attributes: { position } } = part.geometry
+      const groups = part.geometry.groups.length ? part.geometry.groups
+        : [{ start: 0, count: index?.count ?? position.count, materialIndex: 0 }]
+      const corner = (point, at) => point.fromBufferAttribute(position, index ? index.getX(at) : at).applyMatrix4(part.matrixWorld)
+      for (const { start, count, materialIndex } of groups) {
+        const material = materials[materialIndex] ?? materials[0]
+        // a picture paints it; one that only glows of itself, over a black paint, is not lit by the scene
+        if (material.map) continue
+        const { l } = material.color.getHSL({}, THREE.SRGBColorSpace)
+        for (let i = start; i < start + count; i += 3) {
+          corner(triangle.a, i), corner(triangle.b, i + 1), corner(triangle.c, i + 2)
+          const size = triangle.getArea()
+          area += size
+          light += size * l
+        }
+      }
+    })
+    // a model whose colours were linear, read as sRGB, came at a twentieth
+    if (area && light / area < .1) dark.push(`${model.file}: ${(light / area).toFixed(3)}`)
+  }
+  assert.deepEqual(dark, [])
+})
+
+test('a tank whose wheels are pictures on squares draws them without the corners, which stuck out of its tracks', async t => {
+  createPageElements()
+  t.mock.method(THREE.ImageBitmapLoader.prototype, 'load', (_url, onLoad) => {
+    queueMicrotask(() => onLoad({ width: 256, height: 256 }))
+    return {}
+  })
+  t.mock.method(THREE.TextureLoader.prototype, 'load', () => new THREE.Texture())
+  for (const Loader of [GLTFLoader, FBXLoader])
+    t.mock.method(Loader.prototype, 'loadAsync', async url => {
+      const bytes = await readFile('.' + url), buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength)
+      return Loader === GLTFLoader ? new GLTFLoader().parseAsync(buffer, '') : new FBXLoader().parse(buffer, '')
+    })
+  const { vehicles } = await import('/core3d/actor/derived/ww2Vehicles.js')
+  const { loadedModel, requestModels } = await import('/core3d/assets/models.js')
+  for (const [id, wheel] of [['panther', /SprW/], ['t-34-85', /wheel/]]) {
+    const { model } = vehicles[id]
+    await requestModels([model])
+    const wheels = []
+    loadedModel(model).traverse(part => part.isMesh && wheels.push(...[part.material].flat().filter(({ name }) => wheel.test(name))))
+    assert.ok(wheels.length, id)
+    assert.ok(wheels.every(({ alphaTest }) => alphaTest > 0), id)
+  }
+})

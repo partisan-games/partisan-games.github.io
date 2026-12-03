@@ -111,7 +111,7 @@ test('the catalogue bombers switch paint on the same model and propellers', asyn
     assert.equal(glass?.material, originalGlass)
   }
 
-  const { story, look } = findStory(kinds, '3d/avioni/b-24-liberator')
+  const { story, look } = findStory(kinds, addressByIds(kinds, 'letelice-3d/bombarder-b-24-3d'))
   assert.equal(look.id, 'original')
   const release = []
   let liberator
@@ -303,6 +303,14 @@ test('the catalogue trucks roll on their axles, keep painted wrecks and use dark
     const bytes = await readFile('.' + decodeURI(url))
     return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
+  t.mock.method(THREE.ImageBitmapLoader.prototype, 'load', (_url, onLoad) => {
+    queueMicrotask(() => onLoad({ width: 512, height: 512 }))
+    return {}
+  })
+  t.mock.method(GLTFLoader.prototype, 'loadAsync', async url => {
+    const bytes = await readFile('.' + url)
+    return new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
+  })
   const { props } = await import('/catalog/stories/props3d.js')
   const { default: WarDebris } = await import('/core3d/actor/buildings/WarDebris.js')
   for (const [id, folder, front] of [['truck', 'opel-blitz', -1], ['army-truck', 'army-truck', 1]]) {
@@ -330,7 +338,7 @@ test('the catalogue trucks roll on their axles, keep painted wrecks and use dark
     assert.equal(truck.wreckFlames, undefined)
     const wheels = []
     truck.mesh.traverse(wheel => {
-      if (!(id === 'truck' ? /^Cube00[1237]$/ : /^Wheel_/).test(wheel.name)) return
+      if (!/^Wheel_/.test(wheel.name)) return
       const box = new THREE.Box3().setFromObject(wheel, true)
       const center = box.getCenter(new THREE.Vector3())
       wheels.push({

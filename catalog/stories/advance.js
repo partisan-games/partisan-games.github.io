@@ -8,7 +8,7 @@ import scales from '../scales.js'
 const pxPerMeter = scales.side
 
 function story(kind, id, name, game = 'The Germans Advance') {
-  return { id, name, art: advanceArt.default[kind], game, pxPerMeter, way: 1, block: advanceArt,
+  return { id, name, art: advanceArt.default[kind], game, pxPerMeter, way: 1, block: advanceArt, subgroup: 'Tenkovi',
     create(stage, way) {
       const actor = createAdvanceActor(kind, { x: stage.width / 2,
         get feet() {

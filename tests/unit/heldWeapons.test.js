@@ -176,3 +176,13 @@ test('a flying grenade keeps the turn, centre and scale its model was loaded wit
   assert.ok(model.quaternion.equals(loaded.quaternion) && model.position.equals(loaded.position) && model.scale.equals(loaded.scale))
   assert.ok(view.shell.position.distanceTo(new THREE.Vector3(grenade.x, grenade.y, grenade.z)) < 1e-9, 'where it flies')
 })
+
+test('a gun with parts facing inward, the flame gun, is drawn from both sides, not with holes', async t => {
+  modelFiles(t)
+  const { flameGun } = await import('/core3d/actor/weaponModels.js')
+  const { loadedModel, requestModels } = await import('/core3d/assets/models.js')
+  await requestModels([flameGun])
+  const materials = []
+  loadedModel(flameGun).traverse(part => part.isMesh && materials.push(...[part.material].flat()))
+  assert.ok(materials.length && materials.every(material => material.side === THREE.DoubleSide))
+})

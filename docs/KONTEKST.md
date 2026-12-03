@@ -135,7 +135,7 @@ Odbrana iz prvog lica u crkvenom dvorištu u Drvaru, 25. maja 1944 ([činjenice]
 
 ## Operation Ratweek
 
-**Okvir:** savezničko vazduhoplovstvo i partizani zajedno napadaju nemačke saobraćajnice u septembru 1944 ([činjenice](ISTORIJA.md#dolina-morave-septembar-1944--polazište-za-operation-ratweek)). Igrač bira samo bombarder: B-24, B-17 i B-25, koji su leteli nad Jugoslavijom 1944, i Lancaster. Nemački lovac Bf 109 je izbor igre.
+**Okvir:** savezničko vazduhoplovstvo i partizani zajedno napadaju nemačke saobraćajnice u septembru 1944 ([činjenice](ISTORIJA.md#dolina-morave-septembar-1944--polazište-za-operation-ratweek)). Igrač bira samo bombarder: B-24 i B-25, koji su leteli nad Jugoslavijom 1944, i Lancaster. Nemački lovac Bf 109 je izbor igre.
 
 **Teren:** let prati prugu Beograd–Solun dolinom Južne Morave, istu u svakoj igri: reljef, reka, pruga sa mostovima, gradovi sa stanicama i fabrike. Poen donose srušena fabrika, most i voz; srušena kuća oduzima poen, a stanica i kula se ne računaju.
 

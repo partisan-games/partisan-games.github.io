@@ -6,4 +6,4 @@ Izvor: „Box wagon”, autor Jktrain1400, [Sketchfab](https://sketchfab.com/3d-
 
 U [Train](../../../../../core3d/actor/derived/Train.js) je umanjen na 0,9, da mu točkovi stoje kao lokomotivini na koloseku od 760 mm: 7,26 × 1,86 m. Predstavlja zatvorene vagone partizanske šumske pruge ([fotografije](../../../../../docs/references/ww2-yu/partizanska-zeljeznica/README.md#slike-za-prizore)); narandžasta boja nije istorijska.
 
-U katalogu: Tenkovi i vozila › Vozovi; u igri još nije.
+U katalogu: Vozovi; u igri još nije.

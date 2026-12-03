@@ -34,6 +34,8 @@ const prepareMesh = async({ model: imported, file, size = 2, texture, angle, axi
     model.position.set(-center.x, -box.min.y, -center.z).multiplyScalar(factor)
     model = createGroup(model)
   } else model.scale.set(scale, scale, scale)
+  // turned first, so that it is centred and set on the ground as it stands
+  if (angle) model.rotateOnWorldAxis(new THREE.Vector3(...axis), angle)
   // https://stackoverflow.com/questions/28848863/
   if (shouldCenter) centerMesh(model)
   if (shouldAdjustHeight) adjustHeight(model)
@@ -64,8 +66,6 @@ const prepareMesh = async({ model: imported, file, size = 2, texture, angle, axi
 
   // a model whose parts never move apart draws each material at once
   if (mergeStill) mergeParts(model)
-
-  if (angle) model.rotateOnWorldAxis(new THREE.Vector3(...axis), angle)
 
   const mesh = createGroup(model)
   if (fitVisible) {
@@ -137,7 +137,7 @@ const fromOwnFolder = folder => url => {
 export async function loadFbx(params) {
   const { FBXLoader } = await import('three/examples/jsm/loaders/FBXLoader.js')
 
-  const { file = 'model.fbx', doubleSide } = params
+  const { file = 'model.fbx', doubleSide, alphaTest } = params
   const manager = new THREE.LoadingManager()
   manager.setURLModifier(params.texture
     ? url => /\.(jpe?g|png|tga)$/i.test(url) ? assets.textures + params.texture : url
@@ -145,9 +145,18 @@ export async function loadFbx(params) {
   const loader = new FBXLoader(manager)
   const model = await loader.loadAsync(`${assets.models}${file}`)
 
-  // fix holes in model
+  // fix holes in model, in every material of a part that has several
   if (doubleSide) model.traverse(child => {
-    if (child.isMesh) child.material.side = THREE.DoubleSide
+    if (child.isMesh) [child.material].flat().forEach(material => {
+      material.side = THREE.DoubleSide
+    })
+  })
+
+  // a part drawn as a picture on a square, as a wheel, shows only the picture, not its transparent corners
+  if (alphaTest) model.traverse(child => {
+    if (child.isMesh) [child.material].flat().forEach(material => {
+      material.alphaTest = alphaTest
+    })
   })
 
   if (!params.animations && model.animations.length)

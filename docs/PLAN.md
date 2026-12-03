@@ -9,15 +9,16 @@ Trajni spisak otvorenih poslova i ideja; završene stavke se uklanjaju, ovaj dok
 | 2 | [IG-42](#ig-42) | Razraditi scenu Bihać Republic | Vlasnik, Claude | 📋 TODO |
 | 3 | [IG-43](#ig-43) | Razraditi scenu Spomenici | Vlasnik, Claude | 📋 TODO |
 | 4 | [IG-44](#ig-44) | Razraditi scenu physics-vehicle | Vlasnik, Claude | 📋 TODO |
-| 5 | [AR-08](#ar-08) | Pregled Savine odeće sa naborima | Codex | 🔄 In progress |
-| 6 | [IG-45](#ig-45) | Partizanke u svim nivoima sa partizanima, oko 20–25% boraca | Claude | 📋 TODO |
-| 7 | [AR-11](#ar-11) | Varijacije uniformi Nemaca u raznim bojama, po istorijski mogućim | Codex, Claude | 🔄 In progress |
-| 8 | [IG-46](#ig-46) | Strelac (lovac) umesto udaljenih vojnika u nekim nivoima | Claude | 📋 TODO |
-| 9 | [AR-12](#ar-12) | Istorijske oznake svake varijacije | Claude | 📋 TODO |
-| 10 | [AR-15](#ar-15) | Jedna boja uniforme i nasumična istrošenost u igri, za sve armije | Claude | 📋 TODO |
-| 11 | [IG-47](#ig-47) | Oštrelj: posle ukrcavanja igrač je mitraljezac na vozu, do cilja | Vlasnik, Claude | 📋 TODO |
-| 12 | [IG-48](#ig-48) | Ljudi u 3D katalogu prikazani u razmeri, po svojoj visini | Claude | 📋 TODO |
-| 13 | [IG-49](#ig-49) | Svi 3D modeli tenkova, oružja i vozila iz Drugog svetskog rata u katalogu | Claude | 📋 TODO |
+| 5 | [IG-45](#ig-45) | Partizanke u svim nivoima sa partizanima, oko 20–25% boraca | Claude | 📋 TODO |
+| 6 | [IG-46](#ig-46) | Strelac (lovac) umesto udaljenih vojnika u nekim nivoima | Claude | 📋 TODO |
+| 7 | [AR-15](#ar-15) | Jedna boja uniforme i nasumična istrošenost u igri, za sve armije | Claude | 📋 TODO |
+| 8 | [IG-47](#ig-47) | Oštrelj: posle ukrcavanja igrač je mitraljezac na vozu, do cilja | Vlasnik, Claude | 📋 TODO |
+| 9 | [AR-25](#ar-25) | Senke u uglovima upečene u boje temena svih 3D modela bez slika | Claude | 📋 TODO |
+| 10 | [AR-26](#ar-26) | Oznake na 3D vozilima: krst, broj na kupoli, crvena zvezda | Claude | 📋 TODO |
+| 11 | [AR-27](#ar-27) | Bolja slika Panzera III: Dunkelgrau, a nova tekstura ako ne bude dovoljno | Claude, Codex | 📋 TODO |
+| 12 | [AR-28](#ar-28) | Istorijske boje sporednih delova SU-85 | Claude | 📋 TODO |
+| 13 | [AR-29](#ar-29) | Manje crtanja: spajanje delova sa više materijala i atlasi slika tenkova | Claude | 📋 TODO |
+| 14 | [AR-30](#ar-30) | Neiskorišćeni tenkovi A7V, Mark I i T-18 | Claude | 📋 TODO |
 
 
 ## Održavanje plana
@@ -49,13 +50,6 @@ Scena iz grupe Others na naslovnoj ([scena](../scenes/spomeniks/)); obim dorade 
 ### IG-44 · Scena physics-vehicle
 
 Scena iz grupe Others na naslovnoj ([scena](../scenes/physics-vehicle/)); ime i obim dorade su otvoreni.
-
-<a id="ar-08"></a>
-### AR-08 · Pregled Savine odeće sa naborima
-
-[Sava · Maslinasta](http://localhost:8080/pages/catalog.html#3d/vojnici/partizani/sava/maslinasta) i [braon izgled](http://localhost:8080/pages/catalog.html#3d/vojnici/partizani/sava/braon) imaju docrtan zatvoreni panel leđa na ispravljenom UV rasporedu. Izvor, oba prompta, precizna maska, ponovljiva priprema i provere sačuvani su u odeljku `backPanel` u [metapodacima](../assets/images/sources/partizani/savo-pixel-art/generation.json); [pregled obe boje](../assets/images/sources/partizani/savo-pixel-art/back-panel-preview.webp) napravljen je u Blenderu spreda, sa strane, otpozadi i izbliza. Pikseli van panela su nepromenjeni, a postojeće mape ostaju osnova za ponovljivu pripremu.
-
-- [ ] Posle dozvole za browser proveriti nabore i šavove izbliza i u pokretu u katalogu, posebno zatvoreni panel leđa pri hodu i čučnju, izgled kape i prelaz na braon varijantu; browser nije pokrenut prema [DOCS-u](DOCS.md).
 
 <a id="ig-45"></a>
 ### IG-45 · Partizanke u nivoima
@@ -89,58 +83,6 @@ Ideja vlasnika (3. 12. 2026). [Oštrelj](../scenes/ostrelj/Main.js) više nije s
 - [ ] Odrediti cilj vožnje, na primer Bihać ili front.
 - [ ] Nivo napravljen po dogovorenom.
 
-<a id="ig-48"></a>
-### IG-48 · Ljudi u katalogu u razmeri
-
-3D katalog svaki model uvećava da ispuni pogled, pa niža Mira izgleda veća od Nikoletine. Ljudi se prikazuju u razmeri, svako po svojoj visini u igri, da mogu da se porede (vlasnik, 3. 12. 2026); vozila i predmeti mogu da ostanu kako jesu.
-
-- [ ] Pogled na čoveka u [Stage3D](../catalog/Stage3D.js) postavljen po zajedničkoj visini za sve ljude, ne po njegovoj, pa niži izgleda niže.
-
-<a id="ig-49"></a>
-### IG-49 · Svi 3D modeli iz Drugog svetskog rata u katalogu
-
-Svi 3D modeli tenkova, oružja, vozila i slični iz Drugog svetskog rata koji već postoje u projektu ulaze u [katalog](KATALOG.md), kao bazen za igre (vlasnik, 3. 12. 2026).
-
-- [ ] Popis takvih modela u `assets/models/` kojih nema u katalogu.
-- [ ] Svaki od njih u katalogu, po [standardu kataloga](KATALOG.md).
-
-<a id="ar-11"></a>
-### AR-11 · Varijacije uniformi Nemaca
-
-Nemački likovi dobijaju varijacije uniformi u raznim bojama, ali samo one koje su istorijski moguće za svakog od njih (vlasnik, 2. 12. 2026), po [mapi uniformi](UNIFORME.md). Pešadijski strelac, Strelac (lovac), SS mitraljezac, SS strelac i SS oficir već imaju feldgrau.
-
-Cilj je da svaki nemački lik ima standardnu varijaciju, feldgrau, a neki i maskirnu (vlasnik, 3. 12. 2026). SD agent je u civilnom odelu, pa ga cilj ne obuhvata.
-
-- [ ] Maskirna varijacija za likove za koje je istorijski moguća; SS mitraljezac, SS strelac, Strelac (lovac) i Pešadijski strelac je već imaju.
-
-Predlozi, po izgledu lika u katalogu (SD agent je u civilnom odelu, pa nema varijacija); boja se menja samo na teksturi, kroj ostaje kakav je na modelu:
-
-| Lik | Sada | Istorijski moguće varijacije |
-|---|---|---|
-| Pešadijski strelac | feldgrau, maskirna bluza u Splittertarn šari i svetla [tropska](UNIFORME.md#uniforme-pojedinih-jedinica), kao 92. grenadirski puk u Jugoslaviji; brdska kapa, izbor lica sa kosom | — |
-| SS mitraljezac | feldgrau sa oznakama „Prinz Eugena” i maskirna bluza i navlaka šlema u Platanen šari uz feldgrau pantalone; [bela zimska navlaka](UNIFORME.md#zimske-uniforme-i-šinjeli) preko cele uniforme i šlema | — |
-| Strelac (lovac) | feldgrau, lovačka oznaka; maskirna bluza u Splittertarn šari preko feldgrau pantalona; bela zimska navlaka preko bluze i pantalona | — |
-| SS oficir | feldgrau oficirski šinjel sa oznakama „Prinz Eugena” i crni kožni mantil, kapa sa štitnikom | Sivozeleni kožni mantil izvori vezuju uglavnom za policiju, pa nije predlog. |
-| SS strelac | feldgrau dugi šinjel sa oznakama „Prinz Eugena” i šlem; šinjel i navlaka šlema u Platanen šari; bela zimska navlaka preko šinjela i šlema | — |
-
-<a id="ar-12"></a>
-### AR-12 · Istorijske oznake svake varijacije
-
-Svaka varijacija uniforme nosi istorijske oznake svoje vojske (vlasnik, 3. 12. 2026), po [oznakama jedinica](UNIFORME.md#oznake-jedinica). Nemci dobijaju standardne uniforme, feldgrau i maskirnu, i po potrebi još neku, a oznake jedinice se dodaju kad ih zatraži igra ili nivo i moraju biti podesive (vlasnik, 3. 12. 2026): jedinica je zapis svojih oznaka po mestima uniforme, podrazumevano [„Prinz Eugen”](../core3d/actor/derived/ww2/ssUnits.js), a nivo može da zada drugu, na obe varijacije. Spisak je po teksturama u katalogu:
-
-| Lik · varijacija | Sada ima | Nedostaje |
-|---|---|---|
-| Pešadijski strelac · feldgrau | orao na grudima, trake na kragni; izbor Brdske jedinice (runolist na kapi i desnom rukavu) ili Kopnena vojska | ništa |
-| Strelac (lovac) · feldgrau | ševron Gefreitera, orao na grudima, trake na kragni; izbor Lovačke jedinice (hrastovo lišće na desnom rukavu), Brdske jedinice (runolist) ili Kopnena vojska | ništa |
-| SS mitraljezac · feldgrau | Odal runa na desnoj kragni, SS orao na levoj nadlaktici, SS rune i štit stranke na šlemu | čin na levoj kragni |
-| SS strelac · feldgrau i maskirna | Odal runa na desnoj kragni; u feldgrau i SS orao na levoj nadlaktici, SS rune i štit stranke na šlemu | čin na levoj kragni |
-| SS oficir · feldgrau | Odal runa na desnoj i oznaka SS-Untersturmführera na levoj kragni, SS orao na levom rukavu | ništa |
-
-SS mitraljezac, Strelac (lovac) i Pešadijski strelac u maskirnoj bluzi istorijski su bez oznaka na bluzi.
-
-- [ ] Proveriti petokrake partizana, kokarde četnika i mostrine Italijana na svim varijacijama.
-- [ ] Dodati oznake iz tabele.
-
 <a id="ar-15"></a>
 ### AR-15 · Jedna boja uniforme i nasumična istrošenost
 
@@ -149,3 +91,50 @@ Ista uniforma ima uvek istu, istorijsku boju, iz jednog izvora, kod svih vojnika
 - [ ] Nasumične nijanse i blato po vojniku uklonjeni, a svaka uniforma ima jednu boju.
 - [ ] Skript pravi tri stepena istrošenosti za svaku teksturu uniforme.
 - [ ] Vojnici u nivoima nasumično dobijaju stepen istrošenosti; katalog ostaje na novoj uniformi.
+
+<a id="ar-25"></a>
+### AR-25 · Upečene senke na 3D modelima bez slika
+
+Modeli obojeni samo bojom materijala, kao [SU-85](../assets/models/tank/su-85/README.md), izgledaju ravno. Uglovi, procepi, prostor oko točkova i ispod nadgradnje dobijaju tamniju boju temena, izračunatu jednom u [skripti za farbanje](../scripts/paint-vehicles.py) (vlasnik, 3. 12. 2026). Broj trouglova i zajednički kod igara se ne menjaju.
+
+- [ ] Skript računa zaklonjenost svakog temena i upisuje je kao boju temena (`COLOR_0` u GLB, `LayerElementColor` u FBX), na jednom vozilu za probu.
+- [ ] Svi 3D modeli bez slika u katalogu imaju upečene senke.
+
+<a id="ar-26"></a>
+### AR-26 · Oznake na 3D vozilima
+
+Uz istorijsku boju i [upečene senke](#ar-25), vozila dobijaju oznake kao male nalepnice preko modela: nemački krst, broj na kupoli ili crvenu zvezdu, svaka kao jedna mala slika na nekoliko trouglova (vlasnik, 3. 12. 2026). Slika preko celog modela, sa prljavštinom i ogrebotinama, traži posebno razvijanje svakog modela za teksturu, pa ostaje van ove stavke.
+
+- [ ] Istorijske oznake po vojsci i periodu, kao male slike, i način da se nalepe na vozilo u fajlu modela, na jednom vozilu za probu.
+- [ ] Sva 3D vozila u katalogu imaju oznake svoje vojske.
+- [ ] [Panhard 178](../assets/models/vehicle/armored-car/panhard-178/README.md) ima nemačke oznake, jer su zaplenjeni služili Nemcima (vlasnik, 3. 12. 2026).
+
+<a id="ar-27"></a>
+### AR-27 · Slika Panzera III
+
+[Panzer III](../assets/models/tank/panzer-III-detailed/README.md) ima svetlosivu sliku umesto Dunkelgrau, a gusenice su na njoj razmazane pruge (vlasnik, 3. 12. 2026).
+
+- [ ] Postojeća slika prebojena u Dunkelgrau, viđenu izdaleka (`from_afar`), [skriptom za farbanje](../scripts/paint-vehicles.py).
+- [ ] Ako tenk i dalje izgleda slabo, nova slika od Codexa, po postojećem razvijanju modela.
+
+<a id="ar-28"></a>
+### AR-28 · Sporedne boje SU-85
+
+Predlog iz pregleda tenkova: trup je u 4BO, ali ostali delovi nose autorove boje, a sanduci su svetlobež. Nisu iz istorijskih izvora, a odudaraju od zelenog trupa.
+
+- [ ] Sanduci u 4BO, ostali delovi u čelik ili gumu, u [skripti za farbanje](../scripts/paint-vehicles.py).
+
+<a id="ar-29"></a>
+### AR-29 · Manje crtanja tenkova
+
+Predlog iz pregleda tenkova: svaki materijal dela je jedno crtanje. Tenkovi iz [bazena](../core3d/actor/derived/ww2Vehicles.js) sada spajaju delove istog materijala (`mergeStill`), ali [spajanje](../core3d/geometry/mergeParts.js) preskače delove sa više materijala, pa Panzer III teški ostaje na 39 crtanja (točkovi sa gumom). M4 Sherman lowpoly ima 12, a Panther 7 materijala, svaki sa svojom slikom.
+
+- [ ] Spajanje deli deo sa više materijala po materijalu pre spajanja, sa testom, jer je kod zajednički.
+- [ ] Slike Shermana lowpoly i Panthera u po jednom atlasu, ako to smanji crtanja bez gubitka oštrine.
+
+<a id="ar-30"></a>
+### AR-30 · Neiskorišćeni tenkovi
+
+U [tank](../assets/models/tank) stoje modeli koje ne koristi nijedna igra ni katalog: A7V i Mark I iz Prvog svetskog rata, i sovjetski T-18 (MS-1) iz 1928, sa skoro crnim bojama. Predlog: A7V i Mark I obrisati, jer katalog drži samo Drugi svetski rat, a T-18 obrisati ili uvesti u bazen sa istorijskom bojom.
+
+- [ ] A7V i Mark I obrisani, a T-18 obrisan ili uveden u bazen.

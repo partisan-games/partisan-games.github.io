@@ -68,18 +68,21 @@ const bunker = kind => (stage, way) => {
 
 const game = gameTitles('trieste')
 
+const roadVehicleSubgroups = { 'zundapp-k600': 'Motocikli', 'bmw-r12': 'Motocikli', 'sdkfz-231': 'Oklopna vozila',
+  'pzkpf-612': 'Oklopna vozila', 'mercedes-830bl': 'Automobili', 'marder-ii': 'Tenkovi', elefant: 'Tenkovi' }
+
 export const vehicles = [
   ...Object.entries(roadVehicleModule.roadVehicleKinds).map(([id, kind]) => ({
-    id, name: kind.name, game, pxPerMeter, way: -1, block: roadVehicleModule,
+    id, name: kind.name, subgroup: roadVehicleSubgroups[id], game, pxPerMeter, way: -1, block: roadVehicleModule,
     create: (stage, way) => {
       const body = new RoadVehicle({ ...placed(stage, kind.size, way), kind, wreckState: true })
       return put(stage, body, new RoadVehicleSprite(body, { id, ...views(stage) }))
     },
   })),
-  { id: 'somua-s35', name: 'Somua S35', game, pxPerMeter, way: -1, block: tankModule, create: somua },
-  { id: 'motociklista', name: 'Motociklista', game, pxPerMeter, way: -1, block: gunCarrierModule, create: gunCarrier('motorcycle') },
-  { id: 'sdkfz-251', name: 'Sd.Kfz. 251', game, pxPerMeter, way: -1, block: gunCarrierModule, create: gunCarrier('halftrack') },
-  { id: 'sdkfz-222', name: 'Sd.Kfz. 222', game, pxPerMeter, way: -1, block: gunCarrierModule, create: gunCarrier('armoredCar') },
+  { id: 'somua-s35', name: 'Somua S35', subgroup: 'Tenkovi', game, pxPerMeter, way: -1, block: tankModule, create: somua },
+  { id: 'motociklista', name: 'Motociklista', subgroup: 'Motocikli', game, pxPerMeter, way: -1, block: gunCarrierModule, create: gunCarrier('motorcycle') },
+  { id: 'sdkfz-251', name: 'Sd.Kfz. 251', subgroup: 'Oklopna vozila', game, pxPerMeter, way: -1, block: gunCarrierModule, create: gunCarrier('halftrack') },
+  { id: 'sdkfz-222', name: 'Sd.Kfz. 222', subgroup: 'Oklopna vozila', game, pxPerMeter, way: -1, block: gunCarrierModule, create: gunCarrier('armoredCar') },
 ]
 
 export const artillery = [
