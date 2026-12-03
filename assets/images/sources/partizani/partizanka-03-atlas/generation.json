@@ -281,7 +281,7 @@
     "codeChecks": "Not run: project assigns code checks and gameplay verification to Claude.",
     "ownerAcceptance": "User praised the trial poses and directed continuation; final atlas acceptance is not inferred."
   },
-  "remaining": "Catalog playback verification requires browser permission. Game-level integration is Claude's existing IG-45; the second woman with MP40 remains separate open work in AR-16.",
+  "remaining": "Browser review belongs to the owner. Game-level integration and movement selection remain Claude's IG-45 in docs/PLAN.md. Owner explicitly closed the art task; no MP40 identification is inferred.",
   "outputs": {
     "primary": "assets/images/game-ready/vojnici/partizanka-03/primary.webp",
     "standing": "assets/images/game-ready/vojnici/partizanka-03/standing.webp",
