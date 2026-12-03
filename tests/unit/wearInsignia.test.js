@@ -65,3 +65,14 @@ test('a badge lies on the cloth it faces, moves with its bones and is made once 
   assert.equal(other.children[1].geometry, layer.geometry)
   assert.equal(other.children[1].material, layer.material)
 })
+
+test('a badge lies on a figure of one material, whose geometry has no groups', t => {
+  t.mock.method(THREE.TextureLoader.prototype, 'load', url => Object.assign(new THREE.Texture(), { name: url }))
+  const mesh = figure()
+  const skin = mesh.children[0]
+  skin.geometry.clearGroups()
+  skin.material = skin.material[0]
+  wearInsignia(mesh, [badge])
+  const { position } = mesh.children[1].geometry.attributes
+  assert.equal(position.count, 6, 'the front square under it, not the wall behind')
+})

@@ -10,9 +10,8 @@ Trajni spisak otvorenih poslova i ideja; završene stavke se uklanjaju, ovaj dok
 | 3 | [IG-43](#ig-43) | Razraditi scenu Spomenici | Vlasnik, Claude | 📋 TODO |
 | 4 | [IG-44](#ig-44) | Razraditi scenu physics-vehicle | Vlasnik, Claude | 📋 TODO |
 | 5 | [AR-08](#ar-08) | Pregled Savine odeće sa naborima | Codex | 🔄 In progress |
-| 6 | [AR-10](#ar-10) | Provera Mire po uzoru partizanke sa ilustracije | Vlasnik | 🔄 In progress |
-| 7 | [IG-45](#ig-45) | Partizanke u svim nivoima sa partizanima, oko 20–25% boraca | Claude | 📋 TODO |
-| 8 | [AR-11](#ar-11) | Varijacije uniformi Nemaca u raznim bojama, po istorijski mogućim | Vlasnik, Codex, Claude | 🔄 In progress |
+| 6 | [IG-45](#ig-45) | Partizanke u svim nivoima sa partizanima, oko 20–25% boraca | Claude | 📋 TODO |
+| 7 | [AR-11](#ar-11) | Varijacije uniformi Nemaca u raznim bojama, po istorijski mogućim | Codex, Claude | 🔄 In progress |
 
 
 ## Održavanje plana
@@ -52,14 +51,6 @@ Scena iz grupe Others na naslovnoj ([scena](../scenes/physics-vehicle/)); ime i 
 
 - [ ] Posle dozvole za browser proveriti nabore i šavove izbliza i u pokretu u katalogu, posebno zatvoreni panel leđa pri hodu i čučnju, izgled kape i prelaz na braon varijantu; browser nije pokrenut prema [DOCS-u](DOCS.md).
 
-<a id="ar-10"></a>
-### AR-10 · Provera Mire po uzoru partizanke sa ilustracije
-
-[Mira](http://localhost:8080/pages/catalog.html#3d/vojnici/partizani/mira) je urađena po partizanki desno na [ilustraciji](references/ww2-yu/partizanske-uniforme/uniforme5.jpg) (vlasnik, 2. 12. 2026): futrola, bela majica, džepovi i dugmad, bele čarape, cokule i lice.
-
-- [ ] Vlasnik proverava novi pogodak (`Rifle Hit Flinch`), jer je stari sa MP40 delovao neprirodno.
-- [ ] Sve provereno izbliza sa četiri strane u katalogu.
-
 <a id="ig-45"></a>
 ### IG-45 · Partizanke u nivoima
 
@@ -68,30 +59,32 @@ U svakom nivou u kom se bore partizani oko 20–25% boraca su žene (vlasnik, 2.
 - [ ] Popisati nivoe sa partizanima i koliko boraca ima svaki.
 - [ ] Partizanke uvedene u svaki od njih, sa oružjem koje nose njihovi drugovi u tom nivou.
 
+<a id="ig-46"></a>
+### IG-46 · Strelac (lovac) kao udaljeni vojnik
+
+[Strelac (lovac)](../core3d/actor/derived/ww2/GermanLowpoly.js), model od oko sedamsto trouglova, zamenjuje udaljene nemačke vojnike u nekim nivoima, radi brzine igre (vlasnik, 3. 12. 2026).
+
+- [ ] Popisati 3D nivoe u kojima se Nemci vide izdaleka, i koji modeli sada stoje tamo.
+- [ ] Strelac (lovac) uveden u nivoe koje vlasnik izabere, a igra radi i izgleda kao pre.
+
 <a id="ar-11"></a>
 ### AR-11 · Varijacije uniformi Nemaca
 
-Nemački likovi dobijaju varijacije uniformi u raznim bojama, ali samo one koje su istorijski moguće za svakog od njih (vlasnik, 2. 12. 2026), po [mapi uniformi](UNIFORME.md). Pešadijski strelac, Strelac (lovac), SS mitraljezac i SS strelac već imaju feldgrau.
+Nemački likovi dobijaju varijacije uniformi u raznim bojama, ali samo one koje su istorijski moguće za svakog od njih (vlasnik, 2. 12. 2026), po [mapi uniformi](UNIFORME.md). Pešadijski strelac, Strelac (lovac), SS mitraljezac, SS strelac i SS oficir već imaju feldgrau.
 
 Cilj je da svaki nemački lik ima standardnu varijaciju, feldgrau, a neki i maskirnu (vlasnik, 3. 12. 2026). SD agent je u civilnom odelu, pa ga cilj ne obuhvata.
 
-- [ ] Standardna feldgrau varijacija za SS oficira, jedinog bez nje: sada nosi crni kožni mantil sa partijskom trakom.
-- [ ] Maskirna varijacija za likove za koje je istorijski moguća; SS mitraljezac i SS strelac je već imaju.
-
-- [ ] **Vlasnik:** pregledati [SMB varijaciju Pešadijskog strelca](http://localhost:8080/pages/catalog.html#3d/vojnici/nemci/pesadijski-strelac/smb) u katalogu. Tkanina je u SMB boji projekta iz [uniform_colors.py](../scripts/uniform_colors.py), a po zahtevu vlasnika docrtana je kratka tamnosmeđa kosa koja razlikuje varijaciju prema [pravilu arta](ART.md). [Priprema boje](../assets/images/sources/nemci/german-soldier-pixel-art/brown-olive-local.json), [izvor i prompt za kosu](../assets/images/sources/nemci/german-soldier-pixel-art/hair-generation.json) i [pregled glave sa četiri strane](../assets/images/sources/nemci/german-soldier-pixel-art/hair-preview.webp) su sačuvani. Proveriti kosu uz uši, kapu i potiljak u pokretu; izvorna feldgrau tekstura je sačuvana.
-  Docrtano je i zrelije lice sa pretećim izrazom: [izvor, promptovi i projekcija](../assets/images/sources/nemci/german-soldier-pixel-art/face-stern-generation.json), [pregled spreda i sa strane](../assets/images/sources/nemci/german-soldier-pixel-art/face-stern-fixed-preview.webp). Vlasnik proverava i oči, usta i prelaz teksture ka profilima; postojeća geometrija glave ograničava oblik lica.
-- [ ] Vlasnik bira naredne varijacije sa spiska ispod.
-- [ ] Odabrane varijacije napravljene i proverene u katalogu.
+- [ ] Maskirna varijacija za likove za koje je istorijski moguća; SS mitraljezac, SS strelac, Strelac (lovac) i Pešadijski strelac je već imaju.
 
 Predlozi, po izgledu lika u katalogu (SD agent je u civilnom odelu, pa nema varijacija); boja se menja samo na teksturi, kroj ostaje kakav je na modelu:
 
 | Lik | Sada | Istorijski moguće varijacije |
 |---|---|---|
-| Pešadijski strelac | feldgrau i SMB, brdska kapa | 1. Svetla [tropska](UNIFORME.md#uniforme-pojedinih-jedinica), kao 92. grenadirski puk u Jugoslaviji. |
-| SS mitraljezac | feldgrau sa oznakama „Prinz Eugena” i maskirna bluza i navlaka šlema u Platanen šari uz feldgrau pantalone | 1. [Bela zimska navlaka](UNIFORME.md#zimske-uniforme-i-šinjeli), samo za nivo sa snegom. |
-| Strelac (lovac) | feldgrau, lovačka oznaka | 1. [Letnji komplet lovaca](UNIFORME.md#letnje-uniforme), svetliji, kao 118. lovačka divizija u Kotoru 1943. 2. Maskirna bluza preko feldgrau pantalona. 3. [Bela zimska navlaka](UNIFORME.md#zimske-uniforme-i-šinjeli), samo za nivo sa snegom. |
-| SS oficir | crni kožni mantil, kapa sa štitnikom | 1. Feldgrau šinjel oficira Waffen-SS. 2. Sivozeleni kožni mantil, kakve su oficiri nosili uz crne. |
-| SS strelac | feldgrau dugi šinjel sa oznakama „Prinz Eugena” i šlem; šinjel i navlaka šlema u Platanen šari | 1. [Bela zimska navlaka](UNIFORME.md#zimske-uniforme-i-šinjeli) preko šinjela, samo za nivo sa snegom. |
+| Pešadijski strelac | feldgrau, maskirna bluza u Splittertarn šari i svetla [tropska](UNIFORME.md#uniforme-pojedinih-jedinica), kao 92. grenadirski puk u Jugoslaviji; brdska kapa, izbor lica sa kosom | — |
+| SS mitraljezac | feldgrau sa oznakama „Prinz Eugena” i maskirna bluza i navlaka šlema u Platanen šari uz feldgrau pantalone; [bela zimska navlaka](UNIFORME.md#zimske-uniforme-i-šinjeli) preko cele uniforme i šlema | — |
+| Strelac (lovac) | feldgrau, lovačka oznaka; maskirna bluza u Splittertarn šari preko feldgrau pantalona; bela zimska navlaka preko bluze i pantalona | — |
+| SS oficir | feldgrau oficirski šinjel sa oznakama „Prinz Eugena” i crni kožni mantil, kapa sa štitnikom | Sivozeleni kožni mantil izvori vezuju uglavnom za policiju, pa nije predlog. |
+| SS strelac | feldgrau dugi šinjel sa oznakama „Prinz Eugena” i šlem; šinjel i navlaka šlema u Platanen šari; bela zimska navlaka preko šinjela i šlema | — |
 
 <a id="ar-13"></a>
 ### AR-13 · Objedinjen izbor Italijana u katalogu
@@ -118,12 +111,13 @@ Svaka varijacija uniforme nosi istorijske oznake svoje vojske (vlasnik, 3. 12. 2
 
 | Lik · varijacija | Sada ima | Nedostaje |
 |---|---|---|
-| Pešadijski strelac · feldgrau i SMB | ništa | runolist na kapi i desnom rukavu, orao na grudima, trake na kragni |
-| Strelac (lovac) · feldgrau i SMB | ševron Gefreitera, hrastovo lišće | orao na grudima, trake na kragni |
+| Pešadijski strelac · feldgrau | orao na grudima, trake na kragni; izbor Brdske jedinice (runolist na kapi i desnom rukavu) ili Kopnena vojska | ništa |
+| Strelac (lovac) · feldgrau | ševron Gefreitera, orao na grudima, trake na kragni; izbor Lovačke jedinice (hrastovo lišće na desnom rukavu), Brdske jedinice (runolist) ili Kopnena vojska | ništa |
 | SS mitraljezac · feldgrau | Odal runa na desnoj kragni, SS orao na levoj nadlaktici, SS rune i štit stranke na šlemu | čin na levoj kragni |
 | SS strelac · feldgrau i maskirna | Odal runa na desnoj kragni; u feldgrau i SS orao na levoj nadlaktici, SS rune i štit stranke na šlemu | čin na levoj kragni |
+| SS oficir · feldgrau | Odal runa na desnoj i oznaka SS-Untersturmführera na levoj kragni, SS orao na levom rukavu | ništa |
 
-SS mitraljezac u maskirnoj bluzi istorijski je bez oznaka, a SS oficir već ima svoje.
+SS mitraljezac, Strelac (lovac) i Pešadijski strelac u maskirnoj bluzi istorijski su bez oznaka na bluzi.
 
 - [ ] Proveriti petokrake partizana, kokarde četnika i mostrine Italijana na svim varijacijama.
 - [ ] Dodati oznake iz tabele.

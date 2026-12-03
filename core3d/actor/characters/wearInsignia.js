@@ -33,7 +33,10 @@ function badgeGeometry(source, onMaterials, badge) {
   const { position, normal, skinIndex, skinWeight } = source.attributes
   const corners = []
   const offset = new THREE.Vector3(), turned = new THREE.Vector3()
-  for (const group of source.groups) {
+  // a figure of one material has no groups: all of its triangles are of that material
+  const groups = source.groups.length ? source.groups
+    : [{ start: 0, count: (source.index ?? source.attributes.position).count, materialIndex: 0 }]
+  for (const group of groups) {
     if (!onMaterials.has(group.materialIndex)) continue
     for (let i = group.start; i < group.start + group.count; i += 3) {
       const triangle = [i, i + 1, i + 2].map(n => source.index ? source.index.getX(n) : n)

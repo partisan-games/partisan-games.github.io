@@ -28,6 +28,10 @@
   "disposition": "Retained as the only Pixel art look by owner; replaces the previous Pixel art texture.",
   "feldgrauOutput": "assets/models/character/soldier/german-soldier/german-soldier-pixel-art/uniform-feldgrau.webp",
   "feldgrauOutputSha256": "e2c7136b68ac0377b59d91639dce100bcbc537b9a22a28a49319fbdc22e56efb",
-  "smbOutput": "assets/models/character/soldier/german-soldier/german-soldier-pixel-art/uniform-smb.webp",
-  "smbOutputSha256": "a7e48f7c14f62dfc47607f5564a73fc6850a695305725a94f9de862b8a7df4ed"
+  "hairOutput": "assets/models/character/soldier/german-soldier/german-soldier-pixel-art/uniform-feldgrau-hair.webp",
+  "hairOutputSha256": "f72c991b749e4960777295f67eb3b770d71e362e6065ff94164c75533c3cce6e",
+  "tropicalOutputs": [
+    "assets/models/character/soldier/german-soldier/german-soldier-pixel-art/uniform-tropical.webp",
+    "assets/models/character/soldier/german-soldier/german-soldier-pixel-art/uniform-tropical-hair.webp"
+  ]
 }

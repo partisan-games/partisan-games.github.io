@@ -56,3 +56,9 @@ export default dressSSRiflemanOf({ unit: prinzEugen })
  */
 export const dressSSRiflemanCamouflageOf = soldierDress(pictures('platanen'), {
   insignia: insignia.filter(({ place }) => place.endsWith('Collar')), takenOff })
+
+/**
+ * His figure in the white winter cover over his greatcoat and helmet, for levels with snow (owner, 2026-12-03): without
+ * badges, as the cover had none.
+ */
+export const dressSSRiflemanSnowOf = soldierDress(pictures('snow'), { takenOff })

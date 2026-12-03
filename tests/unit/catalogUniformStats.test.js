@@ -93,10 +93,7 @@ test('the Info describes the selected clothes instead of repeating the base unif
     assert.ok(!lookId || look, `${id}/${lookId}`)
     return text(uniformStats(story, look))
   }
-  const smb = outfit('nemacki-vojnik-3d', 'smb')
   assert.match(outfit('nemacki-vojnik-3d', 'feldgrau'), /Brdska uniforma/)
-  assert.match(smb, /Sivomaslinasta poljska uniforma/)
-  assert.doesNotMatch(smb, /Brdska uniforma/)
   assert.match(outfit('partizan-3d', 'pixel-art'), /Maskirna bluza i braon pantalone/)
   assert.match(outfit('partizan-3d', 'strelac'), /Jednobojna vunena bluza/)
   assert.match(outfit('partizan-jednostavan-model-3d', 'smedji'), /Braon bluza, sivosmeđe pantalone/)

@@ -843,7 +843,44 @@ test('the SS gunner wears six pixel maps in the games as in the catalog, and the
   assert.equal(badges(views[0])[0].name, 'insignia insignia/ss-collar-patch.webp', 'the standard runes of no unit')
 })
 
-test('the German rifleman wears feldgrau in the games as in the catalog, and switches texture on the same model', async t => {
+test('the SS officer wears the feldgrau greatcoat with the badges of his unit in the games as in the catalog', async t => {
+  createPageElements()
+  t.mock.method(THREE.TextureLoader.prototype, 'load', url => Object.assign(new THREE.Texture(), { name: url }))
+  t.mock.method(FBXLoader.prototype, 'loadAsync', async url => {
+    const bytes = await readFile('.' + decodeURI(url))
+    return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
+  })
+  const { ww2 } = await import('/catalog/stories/characters3d.js')
+  const { description: officer } = await import('/core3d/actor/derived/ww2/NaziOfficer.js')
+  const { dressSSOfficerOf } = await import('/core3d/actor/derived/ww2/ssOfficerLook.js')
+  const story = ww2.find(({ id }) => id === 'nacisticki-oficir-3d')
+  assert.equal(story.looks[0].value.dressOf, dressSSOfficerOf)
+  assert.equal(officer.dress, dressSSOfficerOf({ unit: story.lookOptions[0].choices[0].value }), 'in the games as first in the catalog')
+  const views = []
+  const stage = { add: (body, view) => views.push(view), session: { scope: { add() {} } } }
+  const dressed = async(look, choices) => {
+    views.length = 0
+    await story.create(stage, 1, story.looks.find(({ id }) => id === look).value, undefined, choices)
+    const skin = views[0].mesh.getObjectByProperty('isSkinnedMesh', true)
+    const badges = []
+    views[0].mesh.traverse(part => part.name.startsWith('insignia ') && badges.push(part.name.match(/insignia\/(.+)\.webp$/)[1]))
+    const shown = name => skin.geometry.groups.some(({ materialIndex }) => skin.material[materialIndex].name === name)
+    return { coat: skin.material.find(({ name }) => name === 'mat_12-2d1357e0.jpg').map.name, badges,
+      armband: shown('mat_5-27d6db40.jpg') }
+  }
+  const greatcoat = await dressed('feldgrau')
+  assert.match(greatcoat.coat, /\/nazi-officer\/feldgrau\/coat\.webp$/)
+  assert.deepEqual(greatcoat.badges, ['odal-collar-patch', 'officer-collar-patch', 'ss-sleeve-eagle'])
+  assert.equal(greatcoat.armband, false, 'no party armband in the field')
+  const standard = await dressed('feldgrau', { unit: story.lookOptions[0].choices.find(({ id }) => id === 'standardne-ss').value })
+  assert.deepEqual(standard.badges, ['ss-collar-patch', 'officer-collar-patch', 'ss-sleeve-eagle'])
+  const leather = await dressed('kozni-mantil')
+  assert.doesNotMatch(leather.coat, /feldgrau/)
+  assert.deepEqual(leather.badges, [])
+  assert.equal(leather.armband, true)
+})
+
+test('the German rifleman wears feldgrau and the face with hair, with the badges of his unit, in the games as in the catalog, and his other face', async t => {
   createPageElements()
   t.mock.method(THREE.TextureLoader.prototype, 'load', url => Object.assign(new THREE.Texture(), { name: url }))
   t.mock.method(FBXLoader.prototype, 'loadAsync', async url => {
@@ -852,8 +889,9 @@ test('the German rifleman wears feldgrau in the games as in the catalog, and swi
   })
   const { ww2 } = await import('/catalog/stories/characters3d.js')
   const story = ww2.find(({ id }) => id === 'nemacki-vojnik-3d')
-  const [feldgrau, smb] = story.looks
-  assert.deepEqual(story.looks.map(({ id }) => id), ['feldgrau', 'smb'])
+  const [feldgrau, splinter, tropical] = story.looks
+  assert.deepEqual(story.looks.map(({ id }) => id), ['feldgrau', 'maskirna', 'tropska'])
+  const [units, faces] = story.lookOptions
   // and the model of his grenade
   t.mock.method(THREE.ImageBitmapLoader.prototype, 'load', (_url, onLoad) => {
     queueMicrotask(() => onLoad({ width: 4, height: 4 }))
@@ -871,7 +909,7 @@ test('the German rifleman wears feldgrau in the games as in the catalog, and swi
   const view = objects.find(object => object.body === body)
   const skin = view.mesh.getObjectByProperty('isSkinnedMesh', true)
   const { geometry, skeleton, material } = skin
-  assert.ok(material.map.name.endsWith('/german-soldier-pixel-art/uniform-feldgrau.webp'))
+  assert.ok(material.map.name.endsWith('/german-soldier-pixel-art/uniform-feldgrau-hair.webp'))
   assert.equal(material.map.magFilter, THREE.NearestFilter)
   assert.equal(material.map.minFilter, THREE.NearestMipmapLinearFilter)
   assert.equal((await readFile('.' + material.map.name)).toString('ascii', 8, 12), 'WEBP')
@@ -881,21 +919,106 @@ test('the German rifleman wears feldgrau in the games as in the catalog, and swi
   await requestModels(models)
   const { model: inGame } = makeCharacter(description)
   assert.equal(inGame.mesh.getObjectByProperty('isSkinnedMesh', true).material.map.name, material.map.name, 'in a game as in the catalog')
-  const { actions } = view
-  const rifle = view.anim.twoHandedWeapon
-  stage.setLook(smb.value)
-  const dressed = skin.material
-  assert.ok(dressed.map.name.endsWith('/german-soldier-pixel-art/uniform-smb.webp'))
-  assert.equal(dressed.map.magFilter, THREE.NearestFilter)
-  assert.equal(skin.geometry, geometry)
-  assert.equal(skin.skeleton, skeleton)
-  assert.equal(view.actions, actions)
-  assert.equal(view.anim.twoHandedWeapon, rifle)
-  stage.setLook(feldgrau.value)
-  assert.equal(skin.material, material)
-  stage.setLook(smb.value)
-  assert.equal(skin.material, dressed)
+  // the army's eagle and collar braids, and the edelweiss of the mountain troops on his right sleeve and cap, each moving
+  // with his body, arm or head
+  const badges = view => {
+    const found = []
+    view.mesh.traverse(part => {
+      if (part.name.startsWith('insignia ')) {
+        const { skinIndex } = part.geometry.attributes
+        assert.ok(skinIndex.count > 0, part.name)
+        found.push([part.name.match(/insignia\/(.+)\.webp$/)[1], part.skeleton.bones[skinIndex.getX(0)].name])
+      }
+    })
+    return found
+  }
+  assert.deepEqual(badges(view).map(([name]) => name),
+    ['heer-breast-eagle', 'heer-collar-litzen', 'heer-collar-litzen', 'edelweiss-sleeve', 'edelweiss-cap'])
+  assert.deepEqual(badges(view).slice(3).map(([, bone]) => bone), ['mixamorigRightArm', 'mixamorigHead'])
+  // the eagle and the braids on his front, the side of his face, which his model has towards its +y, not on his back
+  const depth = (positions, from = 0, to = positions.count) => {
+    let sum = 0
+    for (let i = from; i < to; i++) sum += positions.getY(i)
+    return sum / (to - from)
+  }
+  const chest = depth(geometry.attributes.position)
+  view.mesh.traverse(part => {
+    if (/heer-(breast-eagle|collar-litzen)/.test(part.name)) assert.ok(depth(part.geometry.attributes.position) > chest, part.name)
+  })
+  // of no unit, with his other face, on the same model
+  objects.length = 0
+  const standard = await story.create(stage, 1, feldgrau.value, undefined, {
+    unit: units.choices.find(({ id }) => id === 'kopnena-vojska').value, face: faces.choices.find(({ id }) => id === 'novo').value })
+  const other = objects.find(object => object.body === standard)
+  const otherSkin = other.mesh.getObjectByProperty('isSkinnedMesh', true)
+  assert.ok(otherSkin.material.map.name.endsWith('/german-soldier-pixel-art/uniform-feldgrau.webp'))
+  assert.equal(otherSkin.skeleton.bones.length, skeleton.bones.length)
+  assert.equal(otherSkin.geometry.attributes.position, geometry.attributes.position)
+  assert.deepEqual(badges(other).map(([name]) => name), ['heer-breast-eagle', 'heer-collar-litzen', 'heer-collar-litzen'])
+  // in a smock of the splinter pattern, which bore no badges, his mountain cap with its edelweiss
+  objects.length = 0
+  const smocked = await story.create(stage, 1, splinter.value)
+  const inSmock = objects.find(object => object.body === smocked)
+  assert.ok(inSmock.mesh.getObjectByProperty('isSkinnedMesh', true).material.map.name
+    .endsWith('/german-soldier-pixel-art/uniform-splittertarn-hair.webp'))
+  assert.deepEqual(badges(inSmock).map(([name]) => name), ['edelweiss-cap'])
+  // in the army's tropical drill, its badges in their tropical colours
+  objects.length = 0
+  const drilled = await story.create(stage, 1, tropical.value)
+  const inDrill = objects.find(object => object.body === drilled)
+  assert.ok(inDrill.mesh.getObjectByProperty('isSkinnedMesh', true).material.map.name
+    .endsWith('/german-soldier-pixel-art/uniform-tropical-hair.webp'))
+  assert.deepEqual(badges(inDrill).map(([name]) => name), ['heer-breast-eagle-tropical', 'heer-collar-litzen-tropical',
+    'heer-collar-litzen-tropical', 'edelweiss-sleeve', 'edelweiss-cap'])
   for (const cleanup of cleanups) cleanup()
+})
+
+test('the Jäger wears the army\'s eagle and collar braids and his unit\'s badge on his sleeve on feldgrau, and none on his smock', async t => {
+  createPageElements()
+  t.mock.method(THREE.TextureLoader.prototype, 'load', url => Object.assign(new THREE.Texture(), { name: url }))
+  t.mock.method(FBXLoader.prototype, 'loadAsync', async url => {
+    const bytes = await readFile('.' + decodeURI(url))
+    return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
+  })
+  const { ww2 } = await import('/catalog/stories/characters3d.js')
+  const story = ww2.find(({ id }) => id === 'nemacki-strelac-lowpoly-3d')
+  // and the model of his rifle
+  t.mock.method(THREE.ImageBitmapLoader.prototype, 'load', (_url, onLoad) => {
+    queueMicrotask(() => onLoad({ width: 4, height: 4 }))
+    return {}
+  })
+  t.mock.method(GLTFLoader.prototype, 'loadAsync', async url => {
+    const bytes = await readFile('.' + decodeURI(url))
+    return new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
+  })
+  const objects = []
+  const stage = { add: (...items) => objects.push(...items), session: { scope: { add() {} } } }
+  const badges = async(look, unit) => {
+    objects.length = 0
+    const body = await story.create(stage, 1, story.looks.find(({ id }) => id === look).value, undefined,
+      unit && { unit: story.lookOptions[0].choices.find(({ id }) => id === unit).value })
+    const { mesh } = objects.find(object => object.body === body)
+    const skin = mesh.getObjectByProperty('isSkinnedMesh', true)
+    assert.ok(skin.material.map.name.endsWith(`/german-lowpoly/${look === 'feldgrau' ? 'feldgrau' : 'splittertarn'}/uniform.webp`))
+    const found = []
+    mesh.traverse(part => {
+      if (!part.name.startsWith('insignia ')) return
+      const { skinIndex, skinWeight } = part.geometry.attributes
+      const bones = new Map()
+      for (let i = 0; i < skinIndex.count; i++) for (let k = 0; k < 4; k++) {
+        const bone = part.skeleton.bones[skinIndex.getComponent(i, k)].name
+        bones.set(bone, (bones.get(bone) ?? 0) + skinWeight.getComponent(i, k))
+      }
+      found.push([part.name.match(/([^/]+)\.webp$/)[1], [...bones].sort((a, b) => b[1] - a[1])[0][0]])
+    })
+    return found
+  }
+  const army = [['heer-breast-eagle', 'mixamorigSpine2'], ['heer-collar-litzen', 'mixamorigSpine2'],
+    ['heer-collar-litzen', 'mixamorigSpine2']]
+  assert.deepEqual(await badges('feldgrau'), [...army, ['jaeger-badge', 'mixamorigRightArm']])
+  assert.deepEqual(await badges('feldgrau', 'brdske-jedinice'), [...army, ['edelweiss-sleeve', 'mixamorigRightArm']])
+  assert.deepEqual(await badges('feldgrau', 'kopnena-vojska'), army)
+  assert.deepEqual(await badges('maskirna'), [])
 })
 
 test('Nikoletina keeps the same cap when switching weapons and trouser colors', async t => {

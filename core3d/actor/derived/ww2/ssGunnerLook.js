@@ -19,12 +19,12 @@ export const gunnerFaces = { first: face(''), second: face('-new-identity') }
 
 /**
  * His pictures, by the materials that show them: his second face and his bag redrawn as pixel art (owner, 2026-12-03),
- * and his tunic, trousers and helmet in `uniform`, by the folder of its pictures; the decals of the helmet, faces of its
- * shell, painted over with it.
+ * and his tunic and helmet in `uniform` and his trousers in `trousers`, by the folders of their pictures; the decals of
+ * the helmet, faces of its shell, painted over with it.
  */
-const pictures = uniform => ({ ...gunnerFaces.second, ...maps([
+const pictures = (uniform, trousers = 'feldgrau') => ({ ...gunnerFaces.second, ...maps([
   ['3359AD00', 'german-heavy-pixel-art/canvas-bag', [2]],
-  ['3754B440', 'feldgrau/trousers', [3, 10, 18]],
+  ['3754B440', `${trousers}/trousers`, [3, 10, 18]],
   ['37547580', `${uniform}/tunic`, [4, 17, 22]],
   ['278A3DA0', `${uniform}/helmet`, [5, 13]],
 ]) })
@@ -72,3 +72,9 @@ export default dressSSGunnerOf({ unit: prinzEugen })
  */
 export const dressSSGunnerCamouflageOf = soldierDress(pictures('platanen'), {
   insignia: insignia.filter(({ place }) => place === 'rightCollar'), takenOff })
+
+/**
+ * His figure in the white winter cover over his whole uniform and helmet, for levels with snow (owner, 2026-12-03), by
+ * his face: without badges, as the cover had none.
+ */
+export const dressSSGunnerSnowOf = soldierDress(pictures('snow', 'snow'), { takenOff })

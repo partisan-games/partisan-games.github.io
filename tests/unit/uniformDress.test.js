@@ -48,13 +48,15 @@ test('a uniform dresses a figure in its pictures and badges, without the parts i
   assert.equal(second.skin.geometry, first.skin.geometry, 'the bare geometry made once')
 })
 
-test('a soldier wears the badges of his unit at its places, the standard ones elsewhere, and his face, one dress for each', t => {
+test('a soldier wears the badges of his unit at its places, the standard ones elsewhere, none where neither has one, and his face, one dress for each', t => {
   t.mock.method(THREE.TextureLoader.prototype, 'load', url => Object.assign(new THREE.Texture(), { name: url }))
   const at = x => ({ on: ['coat'], at: [x, .5, 0], facing: [0, 0, 1], up: [0, 1, 0], width: .4, height: .4, depth: .1 })
   const dressOf = soldierDress({ coat: 'coat.webp', skin: 'face.webp' }, {
-    insignia: [{ place: 'collar', picture: 'runes.webp', ...at(.25) }, { place: 'sleeve', picture: 'eagle.webp', ...at(.75) }],
+    insignia: [{ place: 'collar', picture: 'runes.webp', ...at(.25) }, { place: 'sleeve', picture: 'eagle.webp', ...at(.75) },
+      { place: 'cap', ...at(.5) }],
   })
   const unit = { insignia: { collar: 'odal.webp' } }
+  const mountain = { insignia: { cap: 'edelweiss.webp' } }
   const face = { skin: 'second.webp' }
   const worn = dress => {
     const { mesh, skin } = figure(figureGeometry())
@@ -65,6 +67,8 @@ test('a soldier wears the badges of his unit at its places, the standard ones el
   assert.deepEqual(worn(dressOf({ unit })), ['face.webp', 'insignia odal.webp', 'insignia eagle.webp'])
   assert.deepEqual(worn(dressOf()), ['face.webp', 'insignia runes.webp', 'insignia eagle.webp'])
   assert.deepEqual(worn(dressOf({ unit, face })), ['second.webp', 'insignia odal.webp', 'insignia eagle.webp'])
+  assert.deepEqual(worn(dressOf({ unit: mountain })), ['face.webp', 'insignia runes.webp', 'insignia eagle.webp', 'insignia edelweiss.webp'],
+    'a badge only a unit has, on its place')
   assert.equal(dressOf({ unit, face }), dressOf({ unit, face }))
   assert.equal(dressOf(), dressOf())
 })

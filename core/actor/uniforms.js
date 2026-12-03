@@ -31,7 +31,7 @@ export const germanM43 = {
 export const germanMountain = {
   ...germanField, name: 'Brdska uniforma sa brdskom kapom', branch: 'Brdske jedinice',
   candidates: '1. i 188. brdska divizija',
-  note: 'Feldgrau bluza i pantalone, brdska kapa sa kratkim štitnikom; runolist se na ovoj veličini ne vidi.',
+  note: 'Feldgrau bluza i pantalone, brdska kapa sa kratkim štitnikom, runolist na kapi i desnom rukavu.',
   reference: { title: 'Brdske uniforme', href: '../docs/UNIFORME.md#brdske-uniforme' },
 }
 
@@ -84,9 +84,24 @@ export const waffenSSCamouflage = {
   reference: { title: 'Maskirne uniforme i navlake', href: '../docs/UNIFORME.md#maskirne-uniforme-i-navlake' },
 }
 
+/** The white winter cover of the Waffen-SS over the whole uniform and helmet, for levels with snow (owner, 2026-12-03). */
+export const waffenSSSnow = {
+  name: 'Bela zimska navlaka Waffen-SS', army: 'Waffen-SS', unit: '7. SS dobrovoljačka brdska divizija „Prinz Eugen”',
+  note: 'Bela navlaka preko cele uniforme i šlema, bez oznaka, samo za nivo sa snegom; Prinz Eugen kod Bosanskog Grahova u martu 1943.',
+  reference: { title: 'Zimske uniforme i šinjeli', href: '../docs/UNIFORME.md#zimske-uniforme-i-šinjeli' },
+}
+
+/** The SS officer's greatcoat in feldgrau wool with the badges of Prinz Eugen (owner, 2026-12-03). */
+export const waffenSSOfficerGreatcoat = {
+  name: 'Oficirski šinjel Waffen-SS (feldgrau)', army: 'Waffen-SS', unit: '7. SS dobrovoljačka brdska divizija „Prinz Eugen”',
+  note: 'Feldgrau vuneni šinjel kroja kožnog mantila i kapa sa štitnikom, Odal runa na desnoj i oznaka SS-Untersturmführera na levoj kragni, SS orao na levom rukavu, bez partijske trake; kožni mantil oficiri su kupovali sami. Oznake druge jedinice zadaje nivo.',
+  reference: { title: 'Oznake jedinica', href: '../docs/UNIFORME.md#oznake-jedinica' },
+}
+
+/** The SS officer's black leather coat with the party's armband, as his model was made. */
 export const blackSS = {
-  name: 'Crna uniforma sa partijskom trakom', army: 'SS',
-  note: 'Crna bluza, crvena partijska traka i kapa sa orlom; liči na crnu paradnu SS uniformu, ne na borbenu odeću. Oznake jedinice se ne vide.',
+  name: 'Crni kožni mantil sa partijskom trakom', army: 'SS',
+  note: 'Crni kožni mantil, kakav su SS oficiri kupovali sami, crvena partijska traka i kapa sa orlom. Traka ne pripada borbenoj odeći, a oznake jedinice se ne vide.',
   reference: { title: 'Mapa uniformi i oznaka', href: '../docs/UNIFORME.md' },
 }
 

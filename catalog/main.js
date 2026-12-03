@@ -142,16 +142,17 @@ const healthBar = ({ health }) => /* html */`
 
 /**
  * The looks of a block drawn in several ways, as the markings of a plane, the one shown pressed; each has an address.
- * Under them a list for each choice its every look has, as a soldier's unit and face, the one chosen selected.
+ * Under them a list for each choice its every look has, as a soldier's unit and face, closed showing what it asks
+ * (its `name`), open its choices, each with a round mark, full of the one chosen, so that they stand in one line.
  */
 const lookButtons = (kind, story, current, weapon) => /* html */`
   <fieldset>
     <legend>${story.lookLabel ?? 'Izgled'}</legend>
     ${story.looks.map(look => `<button data-look="${addressOf(kind, story, look, weapon)}" aria-pressed="${look === current}">${look.name}</button>`).join('')}
-    ${(story.lookOptions ?? []).map(option => `<label class="catalog-option">${option.name}
-      <select data-look-option="${option.id}">
-        ${option.choices.map(choice => `<option value="${choice.id}"${choice === chosenOf(option) ? ' selected' : ''}>${choice.name}</option>`).join('')}
-      </select></label>`).join('')}
+    ${(story.lookOptions ?? []).map(option => `<select class="catalog-option" data-look-option="${option.id}" aria-label="${option.name}">
+        <option value="" selected disabled hidden>${option.name}</option>
+        ${option.choices.map(choice => `<option value="${choice.id}">${choice === chosenOf(option) ? '●' : '○'} ${choice.name}</option>`).join('')}
+      </select>`).join('')}
   </fieldset>`
 
 /** The weapons a block can hold whatever it wears, the one held pressed; each has an address. */

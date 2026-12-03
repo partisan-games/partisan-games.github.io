@@ -58,16 +58,20 @@ import uniform_colors
 
 FELDGRAU, SMB, SNOW, BROWN = (np.array(colour) / 255 for colour in (
     uniform_colors.FELDGRAU, uniform_colors.SMB, uniform_colors.SNOW, uniform_colors.BROWN))
+# its hue and saturation, as a picture recoloured feldgrau keeps them on its cloth
+FELDGRAU_HUE, FELDGRAU_SATURATION, _ = (np.array(Image.new('RGB', (1, 1), uniform_colors.FELDGRAU).convert('HSV')
+                                                 .getpixel((0, 0))) / 255)
 
 
 
-def camouflage(swatch, metres, density):
+def camouflage(swatch, metres, density, box=None):
     """
-    The colours, red, green and blue of 0 to 1, of a picture of cloth printed as the picture `swatch`, `metres` wide:
-    a function of the picture's height and width, `density` its pixels a metre on the model. The swatch's four colours
-    as flat ones, pixel art, its tiles shifted in each row and turned at random so that they do not repeat in a grid.
+    The colours, red, green and blue of 0 to 1, of a picture of cloth printed as the picture `swatch`, or its `box`,
+    `metres` wide: a function of the picture's height and width, `density` its pixels a metre on the model. The
+    swatch's four colours as flat ones, pixel art, its tiles shifted in each row and turned at random so that they do
+    not repeat in a grid.
     """
-    rgb = np.asarray(Image.open(swatch).convert('RGB'), float) / 255
+    rgb = np.asarray(Image.open(swatch).convert('RGB').crop(box), float) / 255
     pixels = rgb.reshape(-1, 3)
     colours = pixels[np.random.default_rng(0).choice(len(pixels), 4, replace=False)]
     for _ in range(30):
@@ -92,6 +96,9 @@ def camouflage(swatch, metres, density):
 
 # the summer side of the SS plane tree pattern, Platanenmuster, 20 cm of it by its 98 dots an inch
 PLATANEN = 'assets/images/sources/nemci/platanen-camouflage/summer.jpg', .2
+# the army's splinter pattern, Splittertarn, above the caption of its picture, taken as 44 cm wide, the repeat of the
+# rollers that printed the army's patterns
+SPLINTER = 'assets/images/sources/nemci/splittertarn-camouflage/splinter.jpg', .44
 
 # each model's recoloured textures, by the file they are written to, from its embedded `texture`, in `colour` or
 # feldgrau, or a colour for each pixel, a function of the picture's height and width: which pixels are cloth, by hue,
@@ -181,6 +188,21 @@ MODELS = {
                                  'contrast': 1}
            for look, colour in (('feldgrau', FELDGRAU), ('platanen', camouflage(*PLATANEN, 160)))},
     },
+    # the SS officer's black leather coat as the feldgrau wool greatcoat of an officer of the Waffen-SS, of its cut
+    # (owner, 2026-12-03), and the tunic under it, its leather's shine kept as folds of half their strength; his gloves,
+    # belt and buckle, the cross at his throat and his shoulder boards as they are
+    'nazi-officer': {
+        'feldgrau/coat.webp': {'texture': '2d1357e0.jpg', 'cloth': lambda h, s, v, x, y: (s < .35) & (v < .55),
+                               'gloves': 'mat_1-2d1357e0.jpg',
+                               'keep': [(.71, .905, .79, 1)],
+                               # the army's gold eagle on his right breast and left sleeve, and the white mark on
+                               # both points of his collar, in the cloth's middle light: the badges of the Waffen-SS
+                               # are sewn on over them
+                               'cover': [(lambda h, s, v, x, y: (x < .075) & (y > .05) & (y < .23), None),
+                                         (lambda h, s, v, x, y: grown((x > .44) & (x < .51) & (y < .06) & (v > .3), 1),
+                                          None)],
+                               'contrast': .5},
+    },
 }
 
 # each model's badges, by the file they are written to, made of photos and of its embedded textures, given by their name
@@ -203,21 +225,105 @@ BADGES = {
         'insignia/ss-collar-patch.webp': lambda picture: collar_patch(COLLAR_PATCH, True),
         'insignia/plain-collar-patch.webp': lambda picture: collar_patch(COLLAR_PATCH, False),
         'insignia/odal-collar-patch.webp': lambda picture: collar_patch(ODAL_PATCH, True),
+        'insignia/officer-collar-patch.webp': lambda picture: officer_patch(COLLAR_PATCH),
     },
 }
 
+# the badges of the army's mountain troops, by the file under SOLDIERS they are written to, made of photos alone
+# (owner, 2026-12-03): the breast eagle on its dark green backing, the double braids of the collar patches of 1940, the
+# edelweiss of the right sleeve on its oval and that of the left side of the mountain cap, in metal; each all of its
+# photo but its plain `background`, by hue, saturation and value, each 0 to 1, or within its `outline`, as pixel art of
+# `size` pixels
+HEER = 'assets/images/sources/nemci/heer-insignia'
+OZNAKE = 'docs/references/ww2-yu/nemacke-uniforme/images/bandenkampf/oznake'
+PHOTO_BADGES = {
+    'insignia/heer-breast-eagle.webp': {
+        'photo': f'{HEER}/breast-eagle.jpg', 'size': (30, 18),
+        # the edge of its backing, traced on the photo, as the eagle's grey is that of the cloth around it
+        'outline': [(25, 100), (800, 110), (805, 140), (700, 300), (480, 300), (440, 340), (445, 450), (400, 560),
+                    (300, 605), (215, 565), (175, 480), (165, 400), (150, 340), (80, 300), (30, 260)]},
+    'insignia/heer-collar-litzen.webp': {
+        'photo': f'{HEER}/litzen-1940.png', 'size': (16, 8)},
+    'insignia/edelweiss-sleeve.webp': {
+        'photo': f'{OZNAKE}/bk0093.jpg', 'box': (0, 0, 800, 560), 'size': (16, 20),
+        'background': lambda h, s, v: (s < .12) & (v > .7)},
+    'insignia/edelweiss-cap.webp': {
+        'photo': f'{OZNAKE}/bk0096.jpg', 'box': (0, 0, 800, 560), 'size': (18, 13),
+        'background': lambda h, s, v: (s < .12) & (v > .78)},
+}
+
+# the army's badges on its tropical uniform, by the file under SOLDIERS they are written to, of the badge on its field
+# uniform and the lightness below which a pixel of it is its backing (owner, 2026-12-03): the eagle and the braids
+# woven in light blue grey on a rust brown backing, which shows between the braids too
+TROPICAL_BADGES = {'insignia/heer-breast-eagle-tropical.webp': ('insignia/heer-breast-eagle.webp', .35),
+                   'insignia/heer-collar-litzen-tropical.webp': ('insignia/heer-collar-litzen.webp', .45)}
+TROPICAL_BACKING, TROPICAL_WEAVE = np.array((0x86, 0x5E, 0x3C)) / 255, np.array((0x9C, 0xA8, 0xAC)) / 255
+
+
+def tropical_badge(file, dark):
+    """
+    The badge `file` in the colours of the tropical uniform: its backing, darker than `dark`, rust brown, its weave blue
+    grey, each pixel as light against the rest of its part as it was.
+    """
+    rgba = np.asarray(Image.open(f'{SOLDIERS}/{file}').convert('RGBA'), float) / 255
+    shown = rgba[..., 3] > .5
+    light = rgba[..., :3].mean(axis=2)
+    backing = shown & (light < dark)
+    for part, colour in ((backing, TROPICAL_BACKING), (shown & ~backing, TROPICAL_WEAVE)):
+        rgba[part, :3] = np.clip(colour * (light[part] / np.median(light[part]))[:, None], 0, 1)
+    return Image.fromarray((rgba * 255).round().astype(np.uint8))
+
+
 # the project's own textures, by the file under SOLDIERS they are written to, recoloured as MODELS from `source`
 FILES = {
-    # the simple rifleman's pixel art cloth in feldgrau and in SMB (owner, 2026-12-03); his chevron and oak leaves,
-    # helmet, gas-mask can, belt, puttees and rifle as they are
-    **{f'german-lowpoly/{look}/uniform.webp': {
-        'source': 'german-lowpoly/pixel-art/uniform.webp', 'colour': colour,
+    # the simple rifleman's pixel art cloth in feldgrau (owner, 2026-12-03); his chevron, helmet, gas-mask can, belt,
+    # puttees and rifle as they are, the oak leaves on his right sleeve covered, as a unit's badge his dress sews on
+    'german-lowpoly/feldgrau/uniform.webp': {
+        'source': 'german-lowpoly/pixel-art/uniform.webp',
         # the olive of his cloth, on the islands of his tunic, sleeves and trousers, below the edge of his helmet
         'cloth': lambda h, s, v, x, y: (h > .11) & (h < .22) & (s > .07) & (s < .4) & (v > .16) & (v < .51)
         & ((x < .73) | ((x < .83) & (y > .251 + (x - .723) * .61) & (y < .49))) & (y < .89)
         & ~((x > .445) & (x < .51) & (y > .49)) & ~((x > .5) & (y > .83)),
+        'cover': [(lambda h, s, v, x, y: (x > .585) & (x < .622) & (y > .295) & (y < .345), None)],
+        'contrast': 1},
+    # his tunic as a smock in the army's splinter pattern over his feldgrau trousers (owner, 2026-12-03), at the some
+    # 270 pixels a metre his tunic's picture has on him: of his feldgrau picture, its cloth there, his tunic, sleeves,
+    # collar and skirt, the chevron on his sleeve under the smock
+    'german-lowpoly/splittertarn/uniform.webp': {
+        'source': 'german-lowpoly/feldgrau/uniform.webp', 'colour': camouflage(*SPLINTER, 270, (0, 0, 787, 1060)),
+        'cloth': lambda h, s, v, x, y: (abs(h - FELDGRAU_HUE) < .03) & (abs(s - FELDGRAU_SATURATION) < .06) & (
+            ((x < .488) & (y > .23) & (y < .474)) | ((x > .508) & (x < .815) & (y > .244) & (y < .488))
+            | ((x < .516) & (y > .156) & (y < .203)) | ((x < .45) & (y > .522) & (y < .621))),
+        'cover': [(lambda h, s, v, x, y: (x > .7) & (x < .725) & (y > .308) & (y < .335), None)],
+        'contrast': 1},
+    # the German rifleman's tunic as a smock in the army's splinter pattern over his feldgrau trousers (owner,
+    # 2026-12-03), with each of his faces, at the some 420 pixels a metre his tunic's picture has on him: of his feldgrau
+    # picture, its cloth on his tunic's front, back, sides, sleeves and collar
+    **{f'german-soldier/german-soldier-pixel-art/uniform-splittertarn{face}.webp': {
+        'source': f'german-soldier/german-soldier-pixel-art/uniform-feldgrau{face}.webp',
+        'colour': camouflage(*SPLINTER, 420, (0, 0, 787, 1060)),
+        'cloth': lambda h, s, v, x, y: (abs(h - FELDGRAU_HUE) < .03) & (abs(s - FELDGRAU_SATURATION) < .06) & (
+            ((x < .196) & (y > .307) & (y < .567)) | ((x > .19) & (x < .333) & (y > .278) & (y < .562))
+            | ((x > .662) & (x < .904) & (y > .405) & (y < .66)) | ((x > .659) & (x < .85) & (y > .747))
+            | ((x > .664) & (x < .748) & (y > .044) & (y < .235)) | ((x > .845) & (x < .933) & (y > .044) & (y < .415))
+            | ((x > .84) & (x < .938) & (y > .82)) | ((x > .146) & (x < .337) & (y > .18) & (y < .278))),
         'contrast': 1}
-       for look, colour in (('feldgrau', FELDGRAU), ('smb', SMB))},
+       for face in ('', '-hair')},
+    # the white winter cover over the whole uniform, for levels with snow (owner, 2026-12-03): the feldgrau cloth of the
+    # SS gunner's tunic, trousers and helmet, of the SS rifleman's greatcoat and of the simple rifleman's tunic and
+    # trousers snow white, its folds at half their strength, as Sava's; their belts and boots as they are, the medals on
+    # the gunner's tunic and the chevron on the rifleman's sleeve under the cover, each with the light of the cloth a
+    # share of the picture's width beside it
+    **{f'{model}/snow/{part}.webp': {
+        'source': f'{model}/feldgrau/{part}.webp', 'colour': SNOW, 'contrast': .5,
+        'cloth': lambda h, s, v, x, y: (abs(h - FELDGRAU_HUE) < .03) & (abs(s - FELDGRAU_SATURATION) < .06),
+        'cover': [(lambda h, s, v, x, y, box=box: (x > box[0]) & (y > box[1]) & (x < box[2]) & (y < box[3]), share)
+                  for box, share in under]}
+       for model, part, under in (
+           ('german-machine-gunner', 'tunic', [((.22, .365, .305, .555), .1), ((.69, .44, .8, .555), .12),
+                                                ((.8, .26, .88, .335), -.1)]),
+           ('german-machine-gunner', 'trousers', []), ('german-machine-gunner', 'helmet', []), ('nazi', 'coat', []),
+           ('german-lowpoly', 'uniform', [((.7, .308, .725, .335), None)]))},
     # Sava's pixel art blouse, with his cap, all of its picture cloth, in SMB, in brown and in snow white, and his
     # trousers in snow white too (owner, 2026-12-03); on the white its folds at half their strength, as at full they
     # look dirty
@@ -252,6 +358,57 @@ def collar_patch(insignia, rune):
     if rune:
         out[(small(shape) > .5) & (small(shape & (value > .6)) > .35)] = [.85, .85, .82, 1]
     return with_border(Image.fromarray((out * 255).round().astype(np.uint8)))
+
+
+def officer_patch(insignia):
+    """
+    The left collar patch of an SS-Untersturmführer, as the officer of Prinz Eugen in docs/UNIFORME.md: the black patch
+    of the photo of `insignia` as pixel art, edged with an officer's silver cord, three silver pips across it.
+    """
+    out = np.asarray(collar_patch(insignia, False), float) / 255
+    shape = out[..., 3] > .5
+    silver = [.85, .85, .82, 1]
+    out[shape & ~ndimage.binary_erosion(shape)] = silver
+    # rising from its lower left to its upper right, within the cord
+    inside = ndimage.binary_erosion(shape, iterations=2)
+    rows = np.where(inside.any(axis=1))[0]
+    for share in (.15, .5, .85):
+        y = rows.min() + round((1 - share) * (len(rows) - 2))
+        columns = np.where(inside[y] & inside[y + 1])[0]
+        x = columns.min() + round(share * (len(columns) - 2))
+        out[y:y + 2, x:x + 2] = silver
+    return Image.fromarray((out * 255).round().astype(np.uint8))
+
+
+def photo_badge(badge):
+    """
+    The badge of the photo of `badge`, or its `box`, as pixel art of its `size`: the largest part of the photo that is
+    not its background, with the holes in it, or within its `outline`, or else the photo's own opaque pixels; each
+    pixel the mean colour of the badge under it, clear where the badge covers less than half of it.
+    """
+    photo = Image.open(badge['photo']).convert('RGBA')
+    if 'box' in badge:
+        photo = photo.crop(badge['box'])
+    rgba = np.asarray(photo, float) / 255
+    h, s, v = np.moveaxis(np.asarray(photo.convert('RGB').convert('HSV'), float) / 255, 2, 0)
+    if 'background' in badge:
+        shape = ndimage.binary_fill_holes(largest(~largest(badge['background'](h, s, v))))
+    elif 'outline' in badge:
+        traced = Image.new('1', photo.size)
+        ImageDraw.Draw(traced).polygon(badge['outline'], fill=1)
+        shape = np.asarray(traced)
+    else:
+        shape = rgba[..., 3] > .5
+    rows, columns = np.where(shape.any(axis=1))[0], np.where(shape.any(axis=0))[0]
+    box = slice(rows.min(), rows.max() + 1), slice(columns.min(), columns.max() + 1)
+    shape, rgb = shape[box], rgba[box][..., :3]
+    small = lambda channel: np.asarray(Image.fromarray(channel.astype(np.float32), 'F').resize(badge['size'], Image.BOX))
+    cover = small(shape.astype(float))
+    out = np.zeros((*badge['size'][::-1], 4))
+    for channel in range(3):
+        out[..., channel] = small(rgb[..., channel] * shape) / np.maximum(cover, 1e-6)
+    out[..., 3] = cover > .5
+    return with_border(Image.fromarray((np.clip(out, 0, 1) * 255).round().astype(np.uint8)))
 
 
 def clear_patch(rgb, box):
@@ -403,6 +560,12 @@ if __name__ == '__main__':
                 os.makedirs(os.path.dirname(out), exist_ok=True)
                 make(lambda texture: Image.open(os.path.join(source, texture + '.png'))).save(out, lossless=True)
                 print(out)
+    for file, badge in PHOTO_BADGES.items():
+        photo_badge(badge).save(f'{SOLDIERS}/{file}', lossless=True)
+        print(f'{SOLDIERS}/{file}')
+    for file, badge in TROPICAL_BADGES.items():
+        tropical_badge(*badge).save(f'{SOLDIERS}/{file}', lossless=True)
+        print(f'{SOLDIERS}/{file}')
     for file, spec in FILES.items():
         out = f'{SOLDIERS}/{file}'
         os.makedirs(os.path.dirname(out), exist_ok=True)

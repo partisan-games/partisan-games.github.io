@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / 'assets/images/sources/nemci'
 MODELS = ROOT / 'assets/models/character/soldier/german-soldier'
 sys.path.insert(0, str(ROOT / 'scripts'))
-from uniform_colors import FELDGRAU, SMB
+from uniform_colors import FELDGRAU, TROPICAL
 
 
 def digest(path):
@@ -72,15 +72,19 @@ def main():
         output = MODELS / folder / name
         Image.fromarray(picture).save(output, lossless=True, exact=True, method=6)
         return output
-    # his canonical feldgrau on the stern face of his default look, and the project's SMB on the face and hair of his
-    # brown olive look (owner, 2026-12-03)
+    # his canonical feldgrau on the stern face of his default look, and on the same face with the short dark hair of
+    # his brown olive look, a face to choose (owner, 2026-12-03)
     feldgrau_output = repainted('uniform-feldgrau-stern.webp', palette, FELDGRAU, 'uniform-feldgrau.webp')
     brown_olive = json.loads((SOURCES / folder / 'brown-olive-local.json').read_text(encoding='utf-8'))['newPalette']
-    smb_output = repainted('uniform-brown-olive-stern-fixed.webp', brown_olive, SMB, 'uniform-smb.webp')
+    hair_output = repainted('uniform-brown-olive-stern-fixed.webp', brown_olive, FELDGRAU, 'uniform-feldgrau-hair.webp')
+    # the same in the army's tropical drill, with each face (owner, 2026-12-03)
+    tropical_outputs = [repainted('uniform-feldgrau-stern.webp', palette, TROPICAL, 'uniform-tropical.webp'),
+                        repainted('uniform-brown-olive-stern-fixed.webp', brown_olive, TROPICAL, 'uniform-tropical-hair.webp')]
     result = dressed(palette)
     finish(folder, 'field-uniform', result, {
         'feldgrauOutput': feldgrau_output.relative_to(ROOT).as_posix(), 'feldgrauOutputSha256': digest(feldgrau_output),
-        'smbOutput': smb_output.relative_to(ROOT).as_posix(), 'smbOutputSha256': digest(smb_output),
+        'hairOutput': hair_output.relative_to(ROOT).as_posix(), 'hairOutputSha256': digest(hair_output),
+        'tropicalOutputs': [output.relative_to(ROOT).as_posix() for output in tropical_outputs],
         'protectedPixels': int((~wool).sum()), 'woolPixels': int(wool.sum()),
         'referenceTextureSha256': digest(SOURCES / folder / 'previous-uniform.webp'),
         'preparationNotes': 'Six close-value wool colors inside eroded original cloth mask; every other pixel preserved.',

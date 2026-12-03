@@ -9,6 +9,11 @@ textures in it are made again by
 # HEX of docs/references/ww2-yu/nemacke-uniforme/istrazivanje.md: the colour of its paint, as its cloth had none
 FELDGRAU = (0x40, 0x43, 0x3B)
 
+# the army's tropical cotton drill as issued, olive khaki, worn in Yugoslavia by the 92nd Grenadier Regiment (owner,
+# 2026-12-03): Vallejo Khaki 70.988, the paint the Artizan Designs guide to the Afrika Korps gives for the new uniform,
+# a modeller's match, as no colour of the cloth is known
+TROPICAL = (0x8B, 0x7D, 0x5B)
+
 # the grey olive of the JNA, SMB, which has no official colour: the project's own, the middle tone of the simple German
 # rifleman's pixel art cloth as drawn (owner, 2026-12-03); the grey olive of the Royal Yugoslav Army's M1922, as worn
 # by the chetniks, is the same (owner, 2026-12-03)

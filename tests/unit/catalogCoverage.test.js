@@ -55,7 +55,7 @@ const folders = {
   // units are their stories' looks.
   'core3d/actor/derived/ww2': ['PartisanAim.js', 'partisanLooks.js', 'italianLooks.js', 'shapeM33.js', 'soldierFace.js', 'savoBlouse.js',
     'PartisanWomen.js', 'BeltGrenade.js', 'wornGear.js', 'PistolHolster.js', 'CapturedPack.js', 'partyArmband.js',
-    'ssGunnerLook.js', 'ssRiflemanLook.js', 'ssUnits.js'],
+    'ssGunnerLook.js', 'ssRiflemanLook.js', 'ssOfficerLook.js', 'ssUnits.js', 'heerUnits.js'],
   'core3d/actor/derived': ['RenaultTracks.js', 'HotchkissTracks.js', 'tankCondition.js'],
   // bases of the planes, and a plane's look, seen in the planes' stories
   // the planes are looks of the Warplane body, seen in its' stories
