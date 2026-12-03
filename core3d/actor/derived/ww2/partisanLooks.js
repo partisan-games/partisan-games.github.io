@@ -34,6 +34,8 @@ const shirt = 'mat_15-27374EA0.jpg', trousers = 'mat_9-27375500.jpg', face = 'ma
 const cap = 'mat_11-27373E00.jpg'
 const indigo = 'resistance-fighter/indigo-work-shirt.jpg', wool = 'resistance-fighter/brown-wool-shirt.jpg', moustache = 'resistance-fighter/partisan-moustache.jpg'
 const uniform = name => ({ ...partisanMixed, name })
+/** The material of a worker's face, and the moustache a face of his can have on it. */
+export const workerFace = { slot: face, moustache }
 
 // a look a game asks for that is no longer here is the default, the first
 export const variants = withDefaultLook({

@@ -112,7 +112,6 @@ test('the Chetnik assault soldier has one catalogue entry with both view choices
   const front = findStory(kinds, '2d/vojnici/cetnici/jurisnik/spreda')
   const side = findStory(kinds, '2d/vojnici/cetnici/jurisnik/bocno')
   assert.equal(front.story, side.story)
-  assert.equal(front.story.lookLabel, 'Pogled')
   assert.deepEqual(front.story.looks.map(look => look.name), ['Bočno', 'Spreda'])
   assert.deepEqual(groupOf(front.kind, front.story), ['Vojnici', 'Četnici'])
 })
@@ -155,7 +154,7 @@ test('the worker chooses his weapon apart from his clothes and opens with a rifl
   assert.equal(worker.story.name, 'Radnik')
   assert.equal(worker.look.id, 'osnovna')
   assert.equal(worker.weapon.id, 'kar98k')
-  assert.equal(at('radnik-3d/logoras-ilija/mp40').weapon.id, 'mp40', 'any clothes, any weapon')
+  assert.equal(at('radnik-3d/sivi/mp40').weapon.id, 'mp40', 'any clothes, any weapon')
   assert.equal(at('radnik-3d/osnovna/cev').weapon.value, 'pipe')
   assert.equal(at('radnik-3d/osnovna/goloruk').weapon.value, 'unarmed')
 })
@@ -196,16 +195,13 @@ test('renaming a story changes its address, and two stories at one address are a
   assert.throws(() => findStory(twins, ''), /Two stories at the catalogue address/)
 })
 
-test('Pixel art is the default look of Koča, beside Sutjeska and Maskirna', () => {
+test('Pixel art is the default look of Koča, beside Sutjeska', () => {
   const path = '3d/vojnici/partizani/koca'
-  const original = findStory(kinds, `${path}/maskirna`)
   const candidate = findStory(kinds, `${path}/sutjeska`)
-  assert.equal(candidate.story, original.story)
   assert.equal(candidate.story.name, 'Koča')
   assert.equal(candidate.look.id, 'sutjeska')
   assert.equal(candidate.look.name, 'Sutjeska')
   assert.ok(candidate.story.looks.includes(candidate.look))
-  assert.equal(original.look.name, 'Maskirna')
   assert.equal(findStory(kinds, path).look.id, 'pixel-art')
 })
 

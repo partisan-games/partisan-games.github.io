@@ -22,10 +22,10 @@ Isti vojnik sa oba borbena pogleda ima jednu stavku direktno na vrhu svoje frakc
 
 ## Stavke kataloga i varijante
 
-- **Jedan tip i model vozila je jedna stavka.** Mali čamac, patrolni brod, desantna teglenica i različiti modeli tenkova imaju zasebne stavke, i kad koriste istu klasu; različiti modeli se ne skrivaju pod „Izgled”.
-- **Jedan vojnik ima jedno mesto.** Isti lik sa svojim licem ostaje jedna stavka, a različiti ljudi zasebne, i kad dele 3D model tela. Isti akter okrenut na drugu stranu nije posebna stavka.
-- **Izgled i oružje su izbori unutar stavke.** Boje, oznake, odeća i lik biraju se kroz „Izgled” ili „Varijacije”; ime varijacije opisuje samo odeću ili lik. Oružje nije varijacija: akter sa više oružja ima odeljak „Oružje” koji radi sa svakom varijacijom, kao [Radnik](../pages/catalog.html#3d/vojnici/partizani/radnik) ili Sava sa puškom, Berthierom, mitraljezom i MP40. Akter sa jednim izgledom nema odeljak varijacija. Svaki 3D vojnik ima i izbor „Goloruk” (vlasnik, 1. 12. 2026): tada stoji, hoda i trči bez oružja, u zajedničkim pokretima vojnika koje igre ne učitavaju; vojnik sa jednim oružjem ga ima pod imenom tog oružja. Zajednički kod nije osnov da se različiti akteri spoje kroz izgled.
-- **Dodaci se stavljaju i skidaju.** Ono što lik nosi preko odeće, kao ranac, kapa, bombe za kaišem, futrola, torba ili ćebe, je dodatak ([accessories.js](../core3d/actor/characters/accessories.js)) (vlasnik, 3. 12. 2026); u panelu je odeljak „Dodaci”. Igra liku daje dodatke koje u nivou nosi.
+- **Jedan tip i model vozila je jedna stavka.** Mali čamac, patrolni brod, desantna teglenica i različiti modeli tenkova imaju zasebne stavke, i kad koriste istu klasu; različiti modeli se ne skrivaju pod „Varijacije”.
+- **Jedan vojnik ima jedno mesto.** Isti lik sa svojim licem ostaje jedna stavka, a različiti ljudi zasebne, i kad dele 3D model tela. Izuzetak su stavke koje je vlasnik spojio u jednu sa izborom „Lik”, kao [italijanski vojnik](../pages/catalog.html#3d/vojnici/italijani/vojnik) i Radnik sa licima Brke i logoraša (vlasnik, 3. 12. 2026). Lik menja samo lice, ne visinu modela (vlasnik, 3. 12. 2026). Isti akter okrenut na drugu stranu nije posebna stavka.
+- **Izgled i oružje su izbori unutar stavke.** Boje, oznake, odeća i lik biraju se kroz „Varijacije”; ime varijacije opisuje samo odeću ili lik. Oružje nije varijacija: akter sa više oružja ima odeljak „Oružje” koji radi sa svakom varijacijom, kao [Radnik](../pages/catalog.html#3d/vojnici/partizani/radnik) ili Sava sa puškom, Berthierom, mitraljezom i MP40. Akter sa jednim izgledom nema odeljak varijacija. Svaki 3D vojnik ima i izbor „Goloruk” (vlasnik, 1. 12. 2026): tada stoji, hoda i trči bez oružja, u zajedničkim pokretima vojnika koje igre ne učitavaju; vojnik sa jednim oružjem ga ima pod imenom tog oružja. Zajednički kod nije osnov da se različiti akteri spoje kroz izgled.
+- **Dodaci se stavljaju i skidaju.** Ono što lik nosi preko odeće, kao ranac, kapa, futrola, torba ili ćebe, je dodatak; svaka bomba za kaišem je dodatak za sebe, koji se stavlja i pozicionira zasebno (vlasnik, 3. 12. 2026) ([accessories.js](../core3d/actor/characters/accessories.js)) (vlasnik, 3. 12. 2026); u panelu je odeljak „Dodaci”. Igra liku daje dodatke koje u nivou nosi.
 - **Igre nose podrazumevani izgled.** Lik u igri izgleda kao prvi izgled svoje stavke u katalogu. Kad se varijacija ukloni iz kataloga, igra koja je i dalje traži dobija podrazumevanu varijaciju, po zajedničkom pravilu u [withDefaultLook](../core/actor/withDefaultLook.js) (vlasnik, 3. 12. 2026).
 - **Nazivi su kratki,** najviše dve reči ili oznaka modela, bez prefiksa frakcije unutar njene sekcije („Zastavnik”, ne „Partizanski zastavnik”). Ime vojnika je rod iz uniforme i uloga iz oružja („Pešadijski strelac”, „SS strelac”), po standardnoj srpskohrvatskoj vojnoj terminologiji, i ne menja se kad stigne drugi vojnik iste uloge. Kad se rod i uloga poklope u istoj frakciji i dimenziji, dodaje se vidljiva oprema u zagradi („Pešadijski strelac (ranac)”). Ime ne opisuje mesto iz jedne igre („ulični”, „zaklonjeni”); redni broj samo kad je neophodan. Svaki vojnik ima frakciju; grupe „Ostali” nema.
 - **Sekcije služe snalaženju,** nezavisno od organizacije klasa i datoteka.
@@ -44,14 +44,14 @@ Isti vojnik sa oba borbena pogleda ima jednu stavku direktno na vrhu svoje frakc
 <a id="panel"></a>
 ## Panel
 
-Panel je isti za sve stavke kataloga i ovo je jedino mesto njegovih pravila (vlasnik, 3. 12. 2026). Pojedinačna priča ne uvodi svoje nazive, odeljke, liste ni redosled; nov element UI-ja dolazi samo uz odobrenje vlasnika i upisuje se ovde. Crta ga [main.js](../catalog/main.js), stil je u [catalog.html](../pages/catalog.html).
+Panel je isti za sve stavke kataloga i ovo je jedino mesto njegovih pravila (vlasnik, 3. 12. 2026). Pojedinačna priča ne uvodi svoje nazive, odeljke, liste ni redosled: nazive odeljaka određuje samo prozor (vlasnik, 3. 12. 2026); nov element UI-ja dolazi samo uz odobrenje vlasnika i upisuje se ovde. Crta ga [main.js](../catalog/main.js), stil je u [catalog.html](../pages/catalog.html).
 
 Odeljci, odozgo, a bitno ide pre ukrasa (vlasnik, 3. 12. 2026):
 
 | Odeljak | Sadržaj |
 |---|---|
 | Naslov | Ime stavke, dugmad +, − i 1:1 za zum; ispod putanja fajla arta, koja se kopira klikom. |
-| Varijacije (ili „Izgled”) | Dugme za svaku varijaciju, pritisnuto izabrano; ispod padajuće liste izbora koji važe za svaku varijaciju, uvek ovim redom: „Oznake”, pa „Lice”. Zatvorena lista pokazuje svoje ime, otvorena izbore sa kružićem, punim kod izabranog. |
+| Varijacije (kod 2D vojnika sa dva pogleda „Pogled”) | Dugme za svaku varijaciju, pritisnuto izabrano; ispod padajuće liste izbora koji važe za svaku varijaciju, uvek ovim redom: „Oznake”, pa „Lik”. Zatvorena lista pokazuje svoje ime, otvorena izbore sa kružićem, punim kod izabranog. |
 | Oružje | Dugme za svako oružje, pa „Goloruk”; ispod preklopni deo „Pozicioniranje” puške u šakama, koga nema kod „Goloruk”. |
 | Dodaci | Dugme za svaki dodatak lika, pritisnuto dok ga nosi; izbor ostaje dok je katalog otvoren. Ispod preklopni deo „Pozicioniranje” za dodatke koje nosi. |
 | Strana | „Nalevo”, „Nadesno”. |
@@ -61,7 +61,7 @@ Odeljci, odozgo, a bitno ide pre ukrasa (vlasnik, 3. 12. 2026):
 | Zdravlje | Traka zdravlja. |
 | Info | Preklopni deo sa performansama i [uniformom](#uniforma-i-pripadnost), zatvoren na početku. |
 
-- **Preklopni deo unutar odeljka** („Pozicioniranje”) otvara se u njemu, bez svog okvira i razmaka (vlasnik, 3. 12. 2026). Lista delova u njemu postoji samo kad ih ima više od jednog. Preklopni delovi ostaju otvoreni ili zatvoreni kako ih je gledalac ostavio dok je katalog otvoren.
+- **Preklopni deo unutar odeljka** („Pozicioniranje”) otvara se u njemu, bez svog okvira i razmaka (vlasnik, 3. 12. 2026). Lista delova u njemu postoji samo kad ih ima više od jednog. Ispod klizača dole levo je dugme „Vrati sve”, koje sve klizače dela vraća na početak, a dole desno „Kopiraj”. Preklopni delovi ostaju otvoreni ili zatvoreni kako ih je gledalac ostavio dok je katalog otvoren.
 - **Bez opisa.** Panel nema pasuse sa opisima: ime stavke navodi model, kao „Bombarder Avro Lancaster”.
 - **Bez dupliranja kontrola.** Akter kojim igrač upravlja nema dugmad koja ponavljaju njegove [kontrole](#upotreba).
 

@@ -126,7 +126,7 @@ const concreteWall = {
 
 const facadeHouse = {
   id: 'kuca-sa-fasadom', name: 'Kuća (fasada)', game: gameTitles('kraljevo'), block: facadeModule, stage: Stage3D,
-  catalogGroup: ['Scenografija', 'Kuće grada'], lookLabel: 'Fasada',
+  catalogGroup: ['Scenografija', 'Kuće grada'],
   // a picture, a front or the back, on every wall, so each shows from any side
   looks: [
     ...Object.entries(facadeModule.facades).map(([id, { name }]) => ({ id, name, value: { facade: id, side: 4 } })),
@@ -209,7 +209,7 @@ const trains = [
 /** Koča's partisan cap on its own, as he wears it in his basic look and at Sutjeska (owner, 2026-12-02). */
 const partisanCap = {
   id: 'partizanska-kapa', name: 'Partizanska kapa', game: 'Katalog', block: capModule, stage: Stage3D,
-  catalogGroup: ['Scenografija', 'Predmeti'], lookLabel: 'Varijacije',
+  catalogGroup: ['Scenografija', 'Predmeti'],
   looks: [{ id: 'osnovna', name: 'Osnovna', value: 'osnovna' }, { id: 'sutjeska', name: 'Sutjeska', value: 'sutjeska' }],
   create: async(stage, _way, look = 'osnovna') => {
     await requestModels(capModule.models)

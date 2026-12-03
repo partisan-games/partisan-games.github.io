@@ -9,7 +9,7 @@ const game = gameTitles('neretva', 'belgrade')
 
 export const soldiers = [
   { id: 'nemac-u-rovu', art: germanTrenchViews.front, artViews: germanTrenchViews, name: 'Pešadijski strelac (rov)', game, pxPerMeter: scales.front, block: sideSoldierModule,
-    lookLabel: 'Pogled', looks: [
+    looks: [
       { id: 'spreda', name: 'Spreda', value: 'front' },
       { id: 'bocno', name: 'Bočno', value: 'side' },
     ],

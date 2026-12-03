@@ -179,7 +179,7 @@ const healthBar = ({ health }) => /* html */`
  */
 const lookButtons = (kind, story, current, weapon) => /* html */`
   <fieldset>
-    <legend>${story.lookLabel ?? 'Izgled'}</legend>
+    <legend>${story.artViews ? 'Pogled' : 'Varijacije'}</legend>
     ${(story.looks ?? []).map(look => `<button data-look="${addressOf(kind, story, look, weapon)}" aria-pressed="${look === current}">${look.name}</button>`).join('')}
     ${(story.lookOptions ?? []).map(option => `<select class="catalog-option" data-look-option="${option.id}" aria-label="${option.name}">
         <option value="" selected disabled hidden>${option.name}</option>
@@ -218,7 +218,7 @@ const accessoryButtons = (story, figure) => /* html */`
  */
 const weaponButtons = (kind, story, look, current) => /* html */`
   <fieldset>
-    <legend>${story.weaponLabel ?? 'Oružje'}</legend>
+    <legend>Oružje</legend>
     ${story.weapons.map(weapon => `<button data-look="${addressOf(kind, story, look, weapon)}" aria-pressed="${weapon === current}">${weapon.name}</button>`).join('')}
     ${current?.value === 'unarmed' ? '' : partsFold('Pozicioniranje', 'oruzje', gunParts(story))}
   </fieldset>`
@@ -338,6 +338,16 @@ panel.addEventListener('click', event => {
     const part = partOf(button.closest('[data-part]').dataset.part)
     return copy(`${shown.story.name}, ${part.title?.(shown) ?? part.name}: ${JSON.stringify(tuningOf(shown.story, part, shown.weapon))}`,
       button.parentElement)
+  }
+  if ('resetTuning' in button.dataset) {
+    const section = button.closest('[data-part]')
+    const part = partOf(section.dataset.part)
+    const values = tuningOf(shown.story, part, shown.weapon)
+    for (const slider of section.querySelectorAll('input[data-tune]')) {
+      slider.value = slider.dataset.start
+      values[slider.dataset.tune] = Number(slider.dataset.start)
+    }
+    return part.apply(stage, values)
   }
   if ('nudge' in button.dataset) {
     const slider = button.closest('[data-part]').querySelector(`input[data-tune="${button.dataset.nudge}"]`)

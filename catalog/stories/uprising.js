@@ -96,7 +96,7 @@ export const aircraft = [
 export const soldiers = [
   { id: 'italijanski-strelac-04', name: 'Pešadijski strelac (04)', game: 'Kandidat — jednostavniji piksel art sa crnom konturom',
     pxPerMeter, way: 1, block: sideSoldierModule,
-    art: italianRifleman04Views.side, artViews: italianRifleman04Views, lookLabel: 'Pogled', looks: [
+    art: italianRifleman04Views.side, artViews: italianRifleman04Views, looks: [
       { id: 'bocno', name: 'Bočno', value: 'side' },
       { id: 'spreda', name: 'Spreda', value: 'front' },
     ],
@@ -110,7 +110,7 @@ export const soldiers = [
     } },
   { id: 'italijanski-strelac-02', name: 'Pešadijski strelac (02)', game: 'Kandidat — novi piksel art',
     pxPerMeter, way: 1, block: sideSoldierModule,
-    art: italianRifleman02Views.side, artViews: italianRifleman02Views, lookLabel: 'Pogled', looks: [
+    art: italianRifleman02Views.side, artViews: italianRifleman02Views, looks: [
       { id: 'bocno', name: 'Bočno', value: 'side' },
       { id: 'spreda', name: 'Spreda', value: 'front' },
     ],
@@ -124,7 +124,7 @@ export const soldiers = [
     } },
   { id: 'partizanski-strelac', art: partisanMovement, name: 'Strelac', game, pxPerMeter, way: 1, block: sideSoldierModule, create: skirmisher },
   { id: 'italijanski-strelac', art: italianRiflemanViews.side, name: 'Pešadijski strelac', game, pxPerMeter, way: -1, block: sideSoldierModule,
-    artViews: italianRiflemanViews, lookLabel: 'Pogled', looks: [
+    artViews: italianRiflemanViews, looks: [
       { id: 'bocno', name: 'Bočno', value: 'side' },
       { id: 'spreda', name: 'Spreda', value: 'front' },
     ],

@@ -79,8 +79,6 @@ test('real 2D and 3D catalogue entries expose outfit metadata outside their game
   const machineGuns = italian.lookOptions.find(({ id }) => id === 'branch').choices.find(({ id }) => id === 'mitraljeski-bataljon')
   assert.deepEqual(Object.fromEntries(uniformRows(italian, undefined, [machineGuns])).Jedinica, murgeMachineGunner.unit,
     'his branch names his unit')
-  const brka = all.find(item => item.id === 'borac-pokreta-otpora-3d-s-brkovima')
-  assert.equal(selectedUniform(brka, brka.looks.find(look => look.id === 'logoras-petar')), null)
   for (const story of all) {
     assert.doesNotMatch(uniformStats(story), /<dt>Uzor/)
     for (const look of story.looks ?? []) assert.doesNotMatch(uniformStats(story, look), /<dt>Uzor/)

@@ -20,7 +20,7 @@ class AutomaticInfantryPreview extends SideSoldier {
 function infantryWithViews(id, name, artViews, Soldier = SideSoldier) {
   return {
     id, name, art: artViews.front, artViews,
-    game: gameTitles('belgrade'), way: 1, block: sideSoldierModule, pxPerMeter: scales.front, lookLabel: 'Pogled',
+    game: gameTitles('belgrade'), way: 1, block: sideSoldierModule, pxPerMeter: scales.front,
     looks: [
       { id: 'spreda', name: 'Spreda', value: 'front' },
       { id: 'bocno', name: 'Bočno', value: 'side' },

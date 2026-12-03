@@ -23,7 +23,7 @@ function story(kind, id, name, game = 'The Germans Advance') {
 /** A German of `kind` from the advance, a soldier like any other of his view; his bullets hit the stand-in. */
 const soldier = (art, kind, id, name, artViews) => ({ id, name, art, pxPerMeter, way: 1,
   block: sideSoldierModule,
-  ...artViews && { artViews, lookLabel: 'Pogled', looks: [
+  ...artViews && { artViews, looks: [
     { id: 'bocno', name: 'Bočno', value: 'side' },
     { id: 'spreda', name: 'Spreda', value: 'front' },
   ] },

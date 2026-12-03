@@ -78,7 +78,8 @@ before(async() => {
 
 test('every actor in the covered folders has a story', async() => {
   const shown = new Set(kinds.flatMap(kind => kind.stories.flatMap(story => [story.block,
-    ...[...story.looks ?? [], ...story.weapons ?? []].filter(choice => choice.block).map(choice => choice.block),
+    ...[...story.looks ?? [], ...story.weapons ?? [], ...(story.lookOptions ?? []).flatMap(option => option.choices)]
+      .filter(choice => choice.block).map(choice => choice.block),
   ])))
   for (const [folder, without] of Object.entries(folders))
     for (const file of readdirSync(folder).filter(name => name.endsWith('.js') && !without.includes(name)))

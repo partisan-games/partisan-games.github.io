@@ -33,5 +33,3 @@ export const description = { firearm: 'mauserM24', ...partisanTraits, model: mes
 
 /** The same partisan with spoon grenades. */
 export const grenadier = withGrenades(description, 'spoon')
-/** The same partisan with Molotov cocktails. */
-export const molotovThrower = withGrenades(description, 'molotov')

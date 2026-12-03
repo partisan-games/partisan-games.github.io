@@ -13,9 +13,8 @@ Trajni spisak otvorenih poslova i ideja; završene stavke se uklanjaju, ovaj dok
 | 6 | [IG-45](#ig-45) | Partizanke u svim nivoima sa partizanima, oko 20–25% boraca | Claude | 📋 TODO |
 | 7 | [AR-11](#ar-11) | Varijacije uniformi Nemaca u raznim bojama, po istorijski mogućim | Codex, Claude | 🔄 In progress |
 | 8 | [IG-46](#ig-46) | Strelac (lovac) umesto udaljenih vojnika u nekim nivoima | Claude | 📋 TODO |
-| 9 | [AR-14](#ar-14) | Isti izbor za partizane, pod nadzorom vlasnika | Claude | 📋 TODO |
-| 10 | [AR-12](#ar-12) | Istorijske oznake svake varijacije | Claude | 📋 TODO |
-| 11 | [AR-15](#ar-15) | Jedna boja uniforme i nasumična istrošenost u igri, za sve armije | Claude | 📋 TODO |
+| 9 | [AR-12](#ar-12) | Istorijske oznake svake varijacije | Claude | 📋 TODO |
+| 10 | [AR-15](#ar-15) | Jedna boja uniforme i nasumična istrošenost u igri, za sve armije | Claude | 📋 TODO |
 
 
 ## Održavanje plana
@@ -89,13 +88,6 @@ Predlozi, po izgledu lika u katalogu (SD agent je u civilnom odelu, pa nema vari
 | Strelac (lovac) | feldgrau, lovačka oznaka; maskirna bluza u Splittertarn šari preko feldgrau pantalona; bela zimska navlaka preko bluze i pantalona | — |
 | SS oficir | feldgrau oficirski šinjel sa oznakama „Prinz Eugena” i crni kožni mantil, kapa sa štitnikom | Sivozeleni kožni mantil izvori vezuju uglavnom za policiju, pa nije predlog. |
 | SS strelac | feldgrau dugi šinjel sa oznakama „Prinz Eugena” i šlem; šinjel i navlaka šlema u Platanen šari; bela zimska navlaka preko šinjela i šlema | — |
-
-<a id="ar-14"></a>
-### AR-14 · Isti izbor za partizane
-
-Partizani se standardizuju isto kao [italijanski vojnik](http://localhost:8080/pages/catalog.html#3d/vojnici/italijani/vojnik) (vlasnik, 3. 12. 2026). Svaki lik se sastavlja od nezavisnih izbora lica, odeće, jedinice sa oznakama i oružja. Stavke kataloga spajaju se u jednu sa tim izborima samo uz potvrdu vlasnika za svako spajanje (vlasnik, 3. 12. 2026). Igre i dalje rade kao do sada, a postojeći likovi u nivoima ostaju kao imenovane kombinacije. Ostali likovi već prate taj standard. Partizani se rade samo pod nadzorom vlasnika, kad on to zada (vlasnik, 3. 12. 2026).
-
-- [ ] Partizani razloženi na izbore; njihove stavke kataloga spojene tamo gde vlasnik potvrdi.
 
 <a id="ar-12"></a>
 ### AR-12 · Istorijske oznake svake varijacije

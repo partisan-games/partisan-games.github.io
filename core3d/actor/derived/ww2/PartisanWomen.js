@@ -2,7 +2,7 @@ import armedWith, { playing, withGrenades } from '/core3d/actor/characters/armed
 import { mg42, mp40, rifle } from '/core3d/actor/weaponModels.js'
 import { description as resistance } from './ResistanceFighter.js'
 import { models as capModels, wearPartisanCap } from './PartisanCap.js'
-import { models as grenadeModels, hangGrenade } from './BeltGrenade.js'
+import { beltGrenades } from './BeltGrenade.js'
 import { models as holsterModels, wearHolster } from './PistolHolster.js'
 import { packOn } from './CapturedPack.js'
 import { accessory, wearAccessory } from '/core3d/actor/characters/accessories.js'
@@ -69,16 +69,11 @@ const capped = (figure, seat = {}) => ({
   ...wearing(figure, accessory('kapa', 'Kapa', capModels, mesh => wearPartisanCap(mesh, seat))), capSeat: seat })
 
 /**
- * `figure` with `grenades` on her belt, pairs of a kind of `hangGrenade` and where it hangs, each woman's set apart
- * from the others' (owner, 2026-12-02), which she throws as the first of them is thrown; each hung grenade knows its
- * `order` among them, which the catalogue tunes it by.
+ * `figure` with `grenades` on her belt, as `beltGrenades` takes them, each woman's set apart from the others' (owner,
+ * 2026-12-02), which she throws as the first of them is thrown.
  */
 const armed = (figure, grenades) => {
-  const hung = wearing(figure, accessory('bombe', 'Bombe', grenadeModels, mesh => grenades.map(([kind, place], order) => {
-    const grenade = hangGrenade(mesh, kind, place)
-    grenade.userData.order = order
-    return grenade
-  })))
+  const hung = beltGrenades(grenades).reduce(wearing, figure)
   const description = withGrenades(hung.description, grenades[0][0])
   return { ...hung, models: hung.models.map(each => each === hung.description.model ? description.model : each), description,
     grenades }

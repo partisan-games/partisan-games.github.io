@@ -469,15 +469,13 @@ test('switching Koča variants keeps him in the same scene and pose', async t =>
   const { findStory } = await import('/catalog/catalog.js')
   const { addressByIds } = await import('./helpers/catalogAddress.js')
   const story = ww2.find(({ id }) => id === 'partizan-3d')
-  const original = story.looks.find(({ id }) => id === 'original')
   const basic = story.looks.find(({ id }) => id === 'strelac')
   const sutjeska = story.looks.find(({ id }) => id === 'sutjeska')
   const pixelArt = story.looks.find(({ id }) => id === 'pixel-art')
-  const portrait1943 = story.looks.find(({ id }) => id === 'portret-1943')
+  const portrait1943 = story.lookOptions.find(({ id }) => id === 'face').choices.find(({ id }) => id === 'portret-1943')
   const kind = { id: 'drugi-svetski-rat-3d', stories: [story] }
   const address = addressByIds([kind], `${kind.id}/${story.id}`)
   assert.equal(findStory([kind], address).look, pixelArt)
-  assert.equal(findStory([kind], addressByIds([kind], `${kind.id}/${story.id}/portret-1943`)).look, portrait1943)
   assert.equal(findStory([kind], addressByIds([kind], `${kind.id}/${story.id}/sutjeska`)).look, sutjeska)
   const objects = []
   const stage = { add: (...items) => objects.push(...items), session: { scope: { add() {} } } }
@@ -519,23 +517,6 @@ test('switching Koča variants keeps him in the same scene and pose', async t =>
     assert.equal(bytes.toString('ascii', 8, 12), 'WEBP')
   }
 
-  const mapFor = name => skin.material.find(material => material.name === name).map
-  const baseMaps = ['_1___Default', 'Tex_0532_0_dds', 'Tex_0534_0_dds'].map(mapFor)
-  stage.setLook(portrait1943.value)
-  assert.equal(skin.geometry, originalGeometry)
-  assert.equal(mapFor('_1___Default'), baseMaps[0])
-  const trialEyes = mapFor('Tex_0532_0_dds')
-  assert.match(trialEyes.name, /\/sutjeska-pixel-art\/eyes-koca-1943\.webp$/)
-  assert.equal((await readFile('.' + trialEyes.name)).toString('ascii', 8, 16), 'WEBPVP8L')
-  const portraitMap = mapFor('Tex_0534_0_dds')
-  assert.match(portraitMap.name, /\/sutjeska-pixel-art\/face-koca-1943\.webp$/)
-  assert.equal((await readFile('.' + portraitMap.name)).toString('ascii', 8, 16), 'WEBPVP8L')
-  stage.setLook(pixelArt.value)
-  assert.equal(mapFor('Tex_0532_0_dds'), baseMaps[1])
-  assert.equal(mapFor('Tex_0534_0_dds'), baseMaps[2])
-
-  stage.setLook(original.value)
-  assert.equal(skin.geometry, originalGeometry)
   assert.ok(objects.includes(body))
   assert.deepEqual(objects, before)
   assert.deepEqual(view.mesh.position.toArray(), [2, 0, 1])
@@ -550,6 +531,19 @@ test('switching Koča variants keeps him in the same scene and pose', async t =>
   assert.notEqual(runtimeSkin.geometry, originalGeometry)
   assert.ok(runtimeClothes.uniforms.sutjeskaTrousers.value.isTexture)
   assert.deepEqual(runtime.body.size, body.size)
+
+  // his portrait of 1943 on his pixel art clothes, and on every other look he is set to
+  objects.length = 0
+  const portrayed = await story.create(stage, 1, pixelArt.value, undefined, { face: portrait1943.value })
+  const portraitSkin = objects.find(object => object.body === portrayed).mesh.getObjectByProperty('isSkinnedMesh', true)
+  const mapFor = name => portraitSkin.material.find(material => material.name === name).map
+  for (const look of [pixelArt, basic]) {
+    stage.setLook(look.value)
+    assert.match(mapFor('Tex_0532_0_dds').name, /\/sutjeska-pixel-art\/eyes-koca-1943\.webp$/)
+    assert.match(mapFor('Tex_0534_0_dds').name, /\/sutjeska-pixel-art\/face-koca-1943\.webp$/)
+  }
+  assert.doesNotMatch(mapFor('_1___Default')?.name ?? '', /sutjeska-pixel-art\/uniform/, 'the face alone, not his pixel art clothes')
+  assert.equal((await readFile('.' + mapFor('Tex_0534_0_dds').name)).toString('ascii', 8, 16), 'WEBPVP8L')
 })
 
 test('the worker uses his rifle model with the pixel-art maps in the existing UV slots', async t => {
@@ -590,7 +584,7 @@ test('the worker uses his rifle model with the pixel-art maps in the existing UV
   assert.ok(view.actions.walk && view.actions.attack && view.anim.twoHandedWeapon.parent)
 })
 
-test('Brka wears his pixel-art face and clothing maps on the same model', async t => {
+test('the worker with Brka\'s face wears his moustache, and his pixel-art face in pixel-art clothes, on the same model', async t => {
   createPageElements()
   t.mock.method(THREE.TextureLoader.prototype, 'load', url => Object.assign(new THREE.Texture(), { name: url }))
   t.mock.method(FBXLoader.prototype, 'loadAsync', async url => {
@@ -598,19 +592,21 @@ test('Brka wears his pixel-art face and clothing maps on the same model', async 
     return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
   const { ww2 } = await import('/catalog/stories/characters3d.js')
-  const brka = ww2.find(({ id }) => id === 'borac-pokreta-otpora-3d-s-brkovima')
-  const original = brka.looks.find(({ id }) => id === 'brkovi')
-  const pixelArt = brka.looks.find(({ id }) => id === 'pixel-art')
-  // each look is Brka made anew in it, with the rifle chosen apart
+  const worker = ww2.find(({ id }) => id === 'radnik-3d')
+  const original = worker.looks.find(({ id }) => id === 'brkovi')
+  const pixelArt = worker.looks.find(({ id }) => id === 'braon-pixel-art')
+  const brka = worker.lookOptions.find(({ id }) => id === 'face').choices.find(({ id }) => id === 'brka')
+  // each look is the worker made anew in it, with Brka's face and the rifle chosen apart
   const made = async look => {
     const objects = []
     const stage = { add: (...items) => objects.push(...items), session: { scope: { add() {} } } }
-    await brka.create(stage, 1, look.value, brka.weapons[0].value)
+    await worker.create(stage, 1, look.value, worker.weapons[0].value, { face: brka.value })
     const [, view] = objects
     return view.mesh.getObjectsByProperty('isSkinnedMesh', true).find(part => part.material.name === 'mat_12-27374460.jpg')
   }
   const face = await made(original), pixel = await made(pixelArt)
   assert.notEqual(pixel.material, face.material)
+  assert.ok(face.material.map.name.endsWith('/partisan-moustache.jpg'))
   assert.ok(pixel.material.map.name.endsWith('/brka-pixel-art/face.webp'))
   assert.equal((await readFile('.' + pixel.material.map.name)).toString('ascii', 8, 12), 'WEBP')
   assert.equal(pixel.material.map.magFilter, THREE.NearestFilter)

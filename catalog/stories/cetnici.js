@@ -30,7 +30,7 @@ const frontChetnik = art => (stage, way) => {
 }
 
 /** A Chetnik drawn in both views, chosen as a look of one story. */
-const bothViews = (story, kind, artViews) => ({ ...story, art: artViews.side, artViews, lookLabel: 'Pogled',
+const bothViews = (story, kind, artViews) => ({ ...story, art: artViews.side, artViews,
   looks: [
     { id: 'bocno', name: 'Bočno', value: 'side' },
     { id: 'spreda', name: 'Spreda', value: 'front', block: frontSoldierModule },
@@ -52,7 +52,7 @@ class KerovicPreviewSprite extends SideSoldierSprite {
 }
 
 const kerovicStory = (id, name, artViews) => ({
-  ...story, id, name, art: artViews.side, artViews, lookLabel: 'Pogled',
+  ...story, id, name, art: artViews.side, artViews,
   looks: [
     { id: 'bocno', name: 'Bočno', value: 'side' }, { id: 'spreda', name: 'Spreda', value: 'front' },
   ],

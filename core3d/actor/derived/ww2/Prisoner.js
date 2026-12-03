@@ -4,6 +4,7 @@ import CharacterModel from '/core3d/actor/characters/CharacterModel.js'
 import dressFighter from '/core3d/actor/characters/dressFighter.js'
 import { mountMetalPipe, smoothPipeSwing, pipeSwingName } from './WorkerPipe.js'
 import { description as worker } from './Worker.js'
+import { variants, workerFace } from './partisanLooks.js'
 
 /** Ways to stand and wait, one for each companion in turn, so they do not all move alike; one stretches. */
 export const standingIdles = ['Idle', 'Dwarf Idle', worker.animDict.idle]
@@ -22,17 +23,18 @@ export const models = [description.model]
 
 const toe = new Vector3()
 
-const shirt = 'mat_15-27374EA0.jpg', trousers = 'mat_9-27375500.jpg'
-const cap = 'mat_11-27373E00.jpg', face = 'mat_12-27374460.jpg'
+/** `man`'s face over `clothes` of the worker's variations, his own clothes if none. */
+const prisonerOutfit = (man, clothes = {}) =>
+  ({ ...clothes, [workerFace.slot]: `resistance-fighter/prisoners-pixel-art/${man}.webp` })
 
-/** The three men who break out with the player, in their own civilian clothes and proportions. */
+/**
+ * The three men who break out with the player, each with his own face and proportions, in clothes of the worker's
+ * variations (owner, 2026-12-03): Ilija in the wool shirt, Petar in the blue one, Jovan in the worker's own.
+ */
 export const prisonerLooks = [
-  { name: 'Ilija', height: 1.70, breadth: 1.09, outfit: { [shirt]: 'resistance-fighter/brown-wool-shirt.jpg', [trousers]: 0xa08c72,
-    [cap]: 0x87766a, [face]: 'resistance-fighter/prisoners-pixel-art/ilija.webp' } },
-  { name: 'Petar', height: 1.82, breadth: .94, outfit: { [shirt]: 'resistance-fighter/indigo-work-shirt.jpg', [trousers]: 0x777d7f,
-    [cap]: 0x535965, [face]: 'resistance-fighter/prisoners-pixel-art/petar.webp' } },
-  { name: 'Jovan', height: 1.76, breadth: 1, outfit: { [shirt]: 'resistance-fighter/brka-pixel-art/shirt.webp', [trousers]: 0xa89775,
-    [cap]: 0xc0a987, [face]: 'resistance-fighter/prisoners-pixel-art/jovan.webp' } },
+  { name: 'Ilija', height: 1.70, breadth: 1.09, outfit: prisonerOutfit('ilija', variants.vuna.outfit) },
+  { name: 'Petar', height: 1.82, breadth: .94, outfit: prisonerOutfit('petar', variants.indigo.outfit) },
+  { name: 'Jovan', height: 1.76, breadth: 1, outfit: prisonerOutfit('jovan') },
 ]
 
 /** Keep every crouching recording on the same horizontal origin; the controller moves the body. */
@@ -66,11 +68,13 @@ export class PrisonerFootsteps extends CharacterModel {
 }
 
 /**
- * A prisoner as `prisonerLooks[index]`, with a metal pipe: his crouching rests start at different moments and tempos
+ * A prisoner as `prisonerLooks[index]`, with a metal pipe, of a `build`, his height and breadth, by default his own, and
+ * dressed by `dress` of his mesh, by default in his own clothes with his `textures`: his crouching rests start at different moments and tempos
  * from the others', getting up or down follows his `posture`, and wounded he stands as one.
  */
 export default class PrisonerModel extends PrisonerFootsteps {
-  constructor(body, { index, textures, ...options }) {
+  constructor(body, { index, textures, build = prisonerLooks[index],
+    dress = mesh => dressFighter(mesh, prisonerLooks[index].outfit, textures), ...options }) {
     const mesh = loadedModel(description.model)
     const { animDict } = description
     const source = mesh.userData.animations
@@ -94,10 +98,9 @@ export default class PrisonerModel extends PrisonerFootsteps {
     if (hit) body.actions.hit = hit.duration
     super(body, { mesh, animations,
       animDict: { ...animDict, idle: standingIdles[index % standingIdles.length] }, ...options })
-    const look = prisonerLooks[index]
-    this.mesh.scale.multiplyScalar(look.height / 1.8)
-    this.mesh.scale.x *= look.breadth
-    dressFighter(this.mesh, look.outfit, textures)
+    this.mesh.scale.multiplyScalar(build.height / 1.8)
+    this.mesh.scale.x *= build.breadth
+    dress(this.mesh)
     mountMetalPipe(this.mesh, { tipLength: .32 })
     this.recorded = { crouchUp: recordedStand, crouchDown: recordedCrouch }
     this.toes = ['Left', 'Right'].map(side => this.mesh.getObjectByName(`mixamorig${side}ToeBase`))

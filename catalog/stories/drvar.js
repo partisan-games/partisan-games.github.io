@@ -46,7 +46,7 @@ export const soldiers = [
   },
   {
     id: 'nemacki-vojnik-spreda', art: coverSoldierArt, name: 'Padobranski strelac (brkovi)', game, block: frontSoldierModule, stage: Stage3D, dimension: '2d',
-    artViews: coverSoldierViews, lookLabel: 'Pogled', looks: [
+    artViews: coverSoldierViews, looks: [
       { id: 'spreda', name: 'Spreda', value: 'front' },
       { id: 'bocno', name: 'Bočno', value: 'side' },
     ],

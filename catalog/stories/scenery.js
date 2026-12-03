@@ -80,7 +80,7 @@ export const scenery = [
   },
   {
     id: 'molotovljev-koktel', name: 'Molotovljev koktel', game: 'Katalog', block: pictureModule,
-    catalogGroup: ['Scenografija', 'Predmeti'], lookLabel: 'Stanje',
+    catalogGroup: ['Scenografija', 'Predmeti'],
     looks: [
       { id: 'zapaljeno', name: 'Zapaljeno', value: 'game-ready/predmeti/molotov/lit.webp' },
       { id: 'nezapaljeno', name: 'Nezapaljeno', value: 'game-ready/predmeti/molotov/unlit.webp' },

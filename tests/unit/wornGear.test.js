@@ -97,6 +97,10 @@ test('a belt grenade tried in the catalogue hangs again higher and farther round
   assert.equal(tuned.userData.order, 0)
   assert.ok(Math.abs(after.y - before.y - .05) < .005, `${.05} m higher: ${after.y - before.y}`)
   assert.ok(before.distanceTo(after) > .1, 'a quarter round her waist away')
+  // tuning is always counted from where the grenade is written, as the catalogue's sliders are
+  const away = middle(tuneBeltGrenade(tuned, { around: Math.PI / 2, above: .05, away: .03 }))
+  assert.ok(Math.abs(away.distanceTo(after) - .03) < .005, `${.03} m farther from her waist: ${away.distanceTo(after)}`)
+  assert.ok(Math.abs(away.y - after.y) < .001, 'at the same height')
 })
 
 test('a worn cap tried in the catalogue grows about its middle, moves by metres and takes the other look', async t => {
@@ -204,4 +208,20 @@ test('Mira wears Koča\'s holster on her hip bone, at her right front, hanging f
   const left = place('mixamorigLeftUpLeg').sub(place('mixamorigRightUpLeg')).setY(0).normalize()
   assert.ok(middle.dot(left) < -.05, 'on her right')
   assert.ok(middle.dot(faceOf(skin)) > 0, 'in front')
+})
+
+test('each belt grenade is an accessory of its own on any figure, Koča too, on his hips and knowing its order', async t => {
+  modelFiles(t)
+  const { beltGrenades, beltGrenadeName } = await import('/core3d/actor/derived/ww2/BeltGrenade.js')
+  const { wearAccessory, wornAccessory } = await import('/core3d/actor/characters/accessories.js')
+  const { description } = await import('/core3d/actor/derived/ww2/Partisan.js')
+  const { clone } = await import('three/examples/jsm/utils/SkeletonUtils.js')
+  const grenades = beltGrenades([['spoon', { around: 1.2, above: 0 }], ['spoon', { around: -1.2, above: 0 }]])
+  await requestModels([description.model, ...grenades[0].models])
+  const mesh = clone(loadedModel(description.model))
+  for (const grenade of grenades) wearAccessory(mesh, grenade)
+  assert.deepEqual(grenades.map(({ id }) => id), ['bomba-1', 'bomba-2'])
+  const worn = grenades.flatMap(({ id }) => wornAccessory(mesh, id))
+  assert.deepEqual(worn.map(({ name, userData }) => [name, userData.order]), [[beltGrenadeName, 0], [beltGrenadeName, 1]])
+  for (const grenade of worn) assert.equal(grenade.parent.name, 'mixamorigHips')
 })
