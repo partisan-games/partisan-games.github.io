@@ -6,7 +6,7 @@ import { billboard, showFrame } from '/core3d/assets/pixelArt.js'
 import spriteArt from '/core/actor/spriteArt.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import { audioPoint } from '/core/io/audio/audio3d.js'
-import { coverClips as animDict, coverModel } from '/core3d/actor/derived/ww2/GermanSoldier.js'
+import { coverClips as animDict, coverModel, dress } from '/core3d/actor/derived/ww2/GermanSoldier.js'
 import { rifle as rifleModel } from '/core3d/actor/weaponModels.js'
 
 /** What to load: the German rifleman of `GermanSoldier` with only the clips of his fight from cover. */
@@ -35,6 +35,7 @@ export default class CoverSoldierModel {
     Object.assign(this, { body, front, viewer })
     const mesh = loadedModel(coverModel)
     this.model = clone(mesh)
+    dress(this.model)
     this.anim = new Animator({ mesh: this.model, animations: mesh.userData.animations, animDict, twoHandedWeapon: rifleModel })
     // the flash is its own object in the scene, at its own size, not scaled with the model's bones
     this.flash = billboard(flashPicture, { pxPerMeter: flashArt.frame.width / flash.size, columns: flashArt.columns })

@@ -1,7 +1,6 @@
 """Prepare generated AR-P21 clothing trials without changing meshes or source looks."""
 from pathlib import Path
 import hashlib
-import importlib
 import json
 import sys
 import numpy as np
@@ -11,8 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / 'assets/images/sources/nemci'
 MODELS = ROOT / 'assets/models/character/soldier/german-soldier'
 sys.path.insert(0, str(ROOT / 'scripts'))
-# the dark feldgrau of the German soldiers' textures, RAL 6006 (owner, 2026-12-03)
-DARK = importlib.import_module('prepare-german-feldgrau').FELDGRAU * 255
+from uniform_colors import FELDGRAU, SMB
 
 
 def digest(path):
@@ -45,8 +43,11 @@ def main():
     wool = np.asarray(Image.fromarray(wool.astype('uint8') * 255).filter(ImageFilter.MinFilter(3))) > 0
     palette = np.array([[43, 52, 44], [54, 63, 53], [65, 74, 63],
                         [76, 85, 73], [88, 96, 83], [101, 108, 94]], dtype=np.int16)
-    # the same six shades about the dark feldgrau, the fourth, which most of the cloth wears, that feldgrau itself
-    dark = np.rint(np.clip(DARK * (palette.mean(axis=1) / palette[3].mean())[:, None], 0, 255)).astype(np.int16)
+
+    def about(colour):
+        """The six shades of the cloth about `colour`: the fourth, which most of the cloth wears, `colour` itself."""
+        return np.rint(np.clip(np.array(colour) * (palette.mean(axis=1) / palette[3].mean())[:, None], 0, 255)
+                       ).astype(np.int16)
     luminance = painted.mean(axis=2)
     low, high = np.percentile(luminance[wool], [2, 98])
     indices = np.rint(np.clip((luminance - low) / (high - low), 0, 1) * 5).astype(int)
@@ -56,11 +57,30 @@ def main():
         result[wool] = shades[indices[wool]]
         assert np.array_equal(result[~wool], old.astype('uint8')[~wool])
         return Image.fromarray(result)
-    dark_output = MODELS / folder / 'uniform-dark.webp'
-    dressed(dark).save(dark_output, lossless=True, exact=True, method=6)
+
+    def repainted(file, cloth_shades, colour, name):
+        """
+        The texture `file`, drawn on the same cloth at a larger size, each of its six `cloth_shades` for the one about
+        `colour`, saved as `name`.
+        """
+        picture = np.asarray(Image.open(MODELS / folder / file).convert('RGB')).copy()
+        scale = picture.shape[0] // old.shape[0]
+        cloth = np.kron(wool, np.ones((scale, scale), bool))
+        shades = (picture[..., None, :] == cloth_shades).all(axis=3)
+        assert np.array_equal(shades.any(axis=2), cloth)
+        picture[cloth] = about(colour)[shades[cloth].argmax(axis=1)]
+        output = MODELS / folder / name
+        Image.fromarray(picture).save(output, lossless=True, exact=True, method=6)
+        return output
+    # his canonical feldgrau on the stern face of his default look, and the project's SMB on the face and hair of his
+    # brown olive look (owner, 2026-12-03)
+    feldgrau_output = repainted('uniform-feldgrau-stern.webp', palette, FELDGRAU, 'uniform-feldgrau.webp')
+    brown_olive = json.loads((SOURCES / folder / 'brown-olive-local.json').read_text(encoding='utf-8'))['newPalette']
+    smb_output = repainted('uniform-brown-olive-stern-fixed.webp', brown_olive, SMB, 'uniform-smb.webp')
     result = dressed(palette)
     finish(folder, 'field-uniform', result, {
-        'darkOutput': dark_output.relative_to(ROOT).as_posix(), 'darkOutputSha256': digest(dark_output),
+        'feldgrauOutput': feldgrau_output.relative_to(ROOT).as_posix(), 'feldgrauOutputSha256': digest(feldgrau_output),
+        'smbOutput': smb_output.relative_to(ROOT).as_posix(), 'smbOutputSha256': digest(smb_output),
         'protectedPixels': int((~wool).sum()), 'woolPixels': int(wool.sum()),
         'referenceTextureSha256': digest(SOURCES / folder / 'previous-uniform.webp'),
         'preparationNotes': 'Six close-value wool colors inside eroded original cloth mask; every other pixel preserved.',

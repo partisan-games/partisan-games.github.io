@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { createPageElements } from './helpers/dom.js'
 import { selectedUniform, uniformRows } from '/catalog/uniformStats.js'
 import { infoSection } from '/catalog/infoSection.js'
-import { germanField, germanLateInfantry, germanJumpHarness, partisanMixed, italianField, germanBlueGrey, murgeInfantry, murgeMachineGunner } from '/core/actor/uniforms.js'
+import { germanField, germanLateInfantry, germanJumpHarness, partisanMixed, italianField, germanMountain, murgeInfantry, murgeMachineGunner } from '/core/actor/uniforms.js'
 import { separateModels } from '/catalog/stories/catalogEntries.js'
 
 before(() => createPageElements())
@@ -63,7 +63,7 @@ test('real 2D and 3D catalogue entries expose outfit metadata outside their game
   const { default: german } = await import('/core/actor/soldiers/frontEnemyArt.js')
   assert.equal(german.rifleman.uniform, germanLateInfantry)
   const { description } = await import('/core3d/actor/derived/ww2/GermanSoldier.js')
-  assert.equal(selectedUniform({ block: { description } }), germanBlueGrey)
+  assert.equal(selectedUniform({ block: { description } }), germanMountain)
   const { ww2 } = await import('/catalog/stories/characters3d.js')
   assert.ok(ww2.some(item => selectedUniform(item) === murgeInfantry), 'Jablanica infantry carries its historical unit')
   assert.equal(selectedUniform(all.find(item => item.id === 'italijanski-strelac')), italianField)
@@ -93,17 +93,13 @@ test('the Info describes the selected clothes instead of repeating the base unif
     assert.ok(!lookId || look, `${id}/${lookId}`)
     return text(uniformStats(story, look))
   }
-  const original = outfit('nemacki-vojnik-3d', 'plava')
-  const feldgrau = outfit('nemacki-vojnik-3d', 'feldgrau')
-  assert.match(original, /Plavosiva poljska uniforma/)
-  assert.doesNotMatch(original, /Brdska uniforma/)
-  assert.match(feldgrau, /Brdska uniforma/)
-  assert.match(original, /Luftwaffe/)
-  assert.doesNotMatch(feldgrau, /Luftwaffe/)
+  const smb = outfit('nemacki-vojnik-3d', 'smb')
+  assert.match(outfit('nemacki-vojnik-3d', 'feldgrau'), /Brdska uniforma/)
+  assert.match(smb, /Sivomaslinasta poljska uniforma/)
+  assert.doesNotMatch(smb, /Brdska uniforma/)
   assert.match(outfit('partizan-3d', 'pixel-art'), /Maskirna bluza i braon pantalone/)
   assert.match(outfit('partizan-3d', 'strelac'), /Jednobojna vunena bluza/)
-  assert.match(outfit('partizan-jednostavan-model-3d', 'smedji'), /Braon bluza, tamne pantalone/)
-  assert.match(outfit('partizan-jednostavan-model-3d', 'zimski'), /Tamnomaslinasta bluza/)
+  assert.match(outfit('partizan-jednostavan-model-3d', 'smedji'), /Braon bluza, sivosmeđe pantalone/)
   assert.match(outfit('sovjetski-partizan-3d', 'jugoslovenska'), /braon pantalone/)
   assert.match(outfit('sovjetski-partizan-3d', 'mitraljezac'), /teget pantalone/)
   assert.match(outfit('radnik-3d', 'sivi'), /Siva radnička košulja i tamne pantalone/)

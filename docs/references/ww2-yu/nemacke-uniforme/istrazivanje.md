@@ -69,7 +69,7 @@ Zvaničnog koda za boju sukna nema: vojska je boju sukna propisivala fizičkim u
 | 8017 | *Rotbraun* | #44322D | Maskirne pruge uz RAL 6003, od 1943. |
 | 7016 | — | #373F43 | Dodata za Wehrmacht; često se navodi za plavosivu boju Luftwaffe (*Fliegerblau*), ali to je sporno ([Britmodeller](https://britmodeller.com/forums/index.php?%2Ftopic%2F234918288-colour-for-luftwaffe-vehicles-1940%2F=)). |
 
-Feldgrau 3D likova je RAL 6006 ([prepare-german-feldgrau.py](../../../../scripts/prepare-german-feldgrau.py)): srednji ton sukna dobija tu boju, a nabori ostaju svetliji i tamniji od nje.
+Feldgrau 3D likova je RAL 6006, zadat u [uniform_colors.py](../../../../scripts/uniform_colors.py), a teksture pravi [prepare-german-feldgrau.py](../../../../scripts/prepare-german-feldgrau.py): srednji ton sukna dobija tu boju, a nabori ostaju svetliji i tamniji od nje.
 
 Maskirni uzorak pripada **određenom komadu odeće**, ne automatski bluzi i pantalonama zajedno. Heer/Luftwaffe ugaone šare i različiti SS uzorci nisu proizvoljno zamenljivi. Za ugaoni *Splittertarn* proveriti i karakteristične tanke poteze, umesto nasumičnog zelenog šuma. [Pregled Splittertarnmuster](https://en.wikipedia.org/wiki/Splittertarnmuster).
 

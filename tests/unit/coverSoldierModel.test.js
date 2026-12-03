@@ -8,10 +8,10 @@ import Body from '/core/gameplay/bodies/Body.js'
 import { requestModels } from '/core3d/assets/models.js'
 import CoverSoldierModel, { far, flash, models } from '/core3d/actor/soldiers/CoverSoldierModel.js'
 
-/** The model's files load from disk, its pictures as blank ones. */
+/** The model's files load from disk, its pictures as blank ones named by their files. */
 function modelFiles(t) {
   t.mock.method(THREE.TextureLoader.prototype, 'load', (url, onLoad) => {
-    const texture = new THREE.Texture({ width: 64, height: 64 })
+    const texture = Object.assign(new THREE.Texture({ width: 64, height: 64 }), { name: url })
     queueMicrotask(() => onLoad?.(texture))
     return texture
   })
@@ -90,4 +90,13 @@ test('a soldier far from the viewer casts no shadow and moves his bones less oft
   const still = updates.mock.callCount()
   run(body, view, 1)
   assert.equal(updates.mock.callCount(), still)
+})
+
+test('the 3D soldier fighting from cover wears the feldgrau of the German rifleman, his catalog default', async t => {
+  modelFiles(t)
+  await requestModels(models)
+  const view = new CoverSoldierModel(new FrontSoldier({ y: .9 }), { flashPicture: flashPicture() })
+  const { map } = view.model.getObjectByProperty('isSkinnedMesh', true).material
+  assert.ok(map.name.endsWith('/german-soldier-pixel-art/uniform-feldgrau.webp'))
+  assert.equal(map.magFilter, THREE.NearestFilter)
 })

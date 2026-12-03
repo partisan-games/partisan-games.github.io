@@ -26,6 +26,8 @@
   "catalogLook": "drugi-svetski-rat-3d/nemacki-vojnik-3d/pixel-art",
   "referenceTexture": "assets/images/sources/nemci/german-soldier-pixel-art/previous-uniform.webp",
   "disposition": "Retained as the only Pixel art look by owner; replaces the previous Pixel art texture.",
-  "darkOutput": "assets/models/character/soldier/german-soldier/german-soldier-pixel-art/uniform-dark.webp",
-  "darkOutputSha256": "1e125f6d1811b49d81e7205d71b91edaf32e0353cf19b59561082ba765cf3609"
+  "feldgrauOutput": "assets/models/character/soldier/german-soldier/german-soldier-pixel-art/uniform-feldgrau.webp",
+  "feldgrauOutputSha256": "e2c7136b68ac0377b59d91639dce100bcbc537b9a22a28a49319fbdc22e56efb",
+  "smbOutput": "assets/models/character/soldier/german-soldier/german-soldier-pixel-art/uniform-smb.webp",
+  "smbOutputSha256": "a7e48f7c14f62dfc47607f5564a73fc6850a695305725a94f9de862b8a7df4ed"
 }

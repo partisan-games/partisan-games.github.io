@@ -42,7 +42,7 @@ Vlasnikovi nazivi koji se koriste u razgovoru, a nisu očigledni iz koda.
 | Atlas, sprite tabla | Slika sa mrežom poza; jedno polje je kadar animacije | [ART](ART.md#2d-akteri) |
 | Bljesak pucnja, efekat pucanja | 2D [MuzzleFlash](../core/actor/effects/MuzzleFlash.js), 3D [BarrelFlash](../core3d/actor/BarrelFlash.js) | [ART](ART.md#3d) |
 | Dorada 3D lika | Prepravka preuzetog rigovanog modela i njegove teksture skriptom, i pokreti koje Mixamo nema, napravljeni od postojećih | [3D-DORADA](3D-DORADA.md) |
-| Feldgrau | „Poljska siva”: sivozelena boja nemačkih uniformi 1907–1945; u projektu RAL 6006, standardni feldgrau Wehrmachta od 1935, u [prepare-german-feldgrau.py](../scripts/prepare-german-feldgrau.py) | [Boje nemačkih uniformi](references/ww2-yu/nemacke-uniforme/istrazivanje.md#boje-i-maskirne-šare) |
+| Feldgrau | „Poljska siva”: sivozelena boja nemačkih uniformi 1907–1945; u projektu RAL 6006, standardni feldgrau Wehrmachta od 1935, zadat u [uniform_colors.py](../scripts/uniform_colors.py) | [Boje nemačkih uniformi](references/ww2-yu/nemacke-uniforme/istrazivanje.md#boje-i-maskirne-šare) |
 | Game-ready | Konačni pripremljeni art u [game-ready](../assets/images/game-ready/), koji igra i katalog učitavaju | [ART](ART.md#izvori-i-priprema) |
 | Kadar | Ono što kamera obuhvata na ekranu; u animaciji i jedna slika, odnosno polje atlasa | [Završna dorada](ART.md#završna-dorada-3d-scene) |
 | Kompletan lik | Lik sa svim standardnim klipovima, u pogledima svoje uloge | [Kompletan lik](ART.md#kompletan-lik-i-pogledi) |
@@ -53,7 +53,7 @@ Vlasnikovi nazivi koji se koriste u razgovoru, a nisu očigledni iz koda.
 | Precrtavanje | Nov crtež preko izvorne slike ili postojeće teksture 3D modela, u traženom stilu, bez menjanja geometrije | [Izvori i priprema](ART.md#izvori-i-priprema) |
 | Prolazni dim | [FadingSmoke](../core/actor/effects/FadingSmoke.js): dim bez goriva koji se raziđe | [Oštećenja](ART.md#oštećenja) |
 | Sidrište; linija oslonca | Tačka kadra vezana za položaj objekta; linija na kojoj čizme, točkovi ili trup naležu na tlo | [ART](ART.md#2d-akteri) |
-| SMB | Sivomaslinasta boja, boja uniformi JNA, bez zvaničnog koda boje; maketari je uz originalne uniforme porede sa RAL 7003 i malo crne za 1950–1960-e, a sa RAL 6013 za 1970–1980-e; u katalogu varijacija `smb` nemačkog strelca, njegovo sivomaslinasto pixel art sukno, uz podrazumevani feldgrau | [Strelac](../assets/models/character/soldier/german-lowpoly/README.md) |
+| SMB | Sivomaslinasta boja, boja uniformi JNA, bez zvaničnog koda boje. SMB projekta, zadat u [uniform_colors.py](../scripts/uniform_colors.py), je srednji ton nacrtanog pixel art sukna nemačkog strelca; u katalogu ga nose varijacije `smb` strelca, Pešadijskog strelca, SS strelca i Save. Alternativni SMB, malo svetliji, je 0x5f5c4b, boja nekadašnje Savine SMB bluze | [Strelac](../assets/models/character/soldier/german-lowpoly/README.md) |
 | Šaranje | Bočno pomeranje cevi automata dok puca: `sway` u [burstClip](../core3d/actor/characters/burstClip.js) | [Pokreti koje Mixamo nema](3D-DORADA.md#pokreti-koje-mixamo-nema) |
 | Tragovi rata, rekviziti bojišta | Olupine, poginuli i drugi nepokretni elementi ambijenta | [Pali borci i olupine](ART.md#pali-borci-i-olupine) |
 | Vidljivost, magla | [visibility](../core3d/visibility.js): ista daljina skriva prizor i ograničava pogled boraca, pa niko ne puca iz magle | [Završna dorada](ART.md#završna-dorada-3d-scene) |

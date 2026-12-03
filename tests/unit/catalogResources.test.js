@@ -617,7 +617,7 @@ test('Brka wears his pixel-art face and clothing maps on the same model', async 
   assert.equal(pixel.geometry.attributes.position.count, face.geometry.attributes.position.count)
 })
 
-test('Sava opens in pixel art and can switch to his original materials on the same mesh', async t => {
+test('Sava opens in his olive pixel art, switches looks on the same mesh and back to its own materials', async t => {
   createPageElements()
   t.mock.method(THREE.TextureLoader.prototype, 'load', url => Object.assign(new THREE.Texture(), { name: url }))
   t.mock.method(FBXLoader.prototype, 'loadAsync', async url => {
@@ -626,22 +626,23 @@ test('Sava opens in pixel art and can switch to his original materials on the sa
   })
   const { ww2 } = await import('/catalog/stories/characters3d.js')
   const savo = ww2.find(({ id }) => id === 'partizan-jednostavan-model-3d')
-  const [pixelArt] = savo.looks
-  const original = savo.looks.find(look => look.id === 'original')
-  const brown = savo.looks.find(look => look.id === 'smedji-pixel-art')
-  const originalBrown = savo.looks.find(look => look.id === 'smedji')
-  assert.equal(pixelArt.id, 'pixel-art')
+  const [olive] = savo.looks
+  const brown = savo.looks.find(look => look.id === 'smedji')
+  assert.equal(olive.id, 'maslinasta')
+  assert.ok(!savo.looks.some(look => ['original', 'zimski', 'maslinasti'].includes(look.id)),
+    'without his own clothes, nor the dark olive and olive blouses (owner, 2026-12-03)')
+  const { variants } = await import('/core3d/actor/derived/ww2/partisanLooks.js')
   const objects = []
   // its views, as a stage's children, on which his pack is worn
   const stage = { add: (...items) => objects.push(...items), children: objects, session: { scope: { add() {} } } }
-  await savo.create(stage, 1, original.value)
+  await savo.create(stage, 1)
   const [, view] = objects
   const parts = view.mesh.getObjectsByProperty('isSkinnedMesh', true)
   assert.ok(parts.some(part => part.name === 'brkovi'))
   const before = parts.map(({ geometry, skeleton, material }) => ({ geometry, skeleton, material }))
   const { actions } = view
   const rifle = view.anim.twoHandedWeapon
-  stage.setLook(pixelArt.value)
+  stage.setLook(olive.value)
   const maps = new Set()
   for (const [i, part] of parts.entries()) {
     if (part.name === 'Partisan') {
@@ -676,6 +677,7 @@ test('Sava opens in pixel art and can switch to his original materials on the sa
     for (const material of [].concat(part.material)) {
       if (!material.map?.name.includes('/savo-pixel-art/')) continue
       assert.equal(material.color.getHex(), 0xffffff)
+      assert.equal(material.side, THREE.DoubleSide, 'seen from both sides, where a sleeve opens in a step')
       assert.equal(material.map.magFilter, THREE.NearestFilter)
       maps.add(material.map.name)
     }
@@ -692,22 +694,22 @@ test('Sava opens in pixel art and can switch to his original materials on the sa
   const torso = parts.find(part => part.name === 'Partisan')
   const material = name => torso.material.find(item => item.name === name)
   const shared = ['skin', 'brown', 'navy.blue'].map(name => material(name).map)
-  const olive = material('army.green').map
+  const oliveMap = material('army.green').map
   const blouseIndices = torso.geometry.index.count
   stage.setLook(brown.value)
   assert.equal(brown.value.weapon, undefined, 'clothes hold no gun; the gun is chosen apart')
   assert.equal(view.anim.twoHandedWeapon, rifle)
   assert.equal(torso.geometry.index.count, blouseIndices)
-  assert.equal(material('avocado').color.getHex(), originalBrown.value.outfit.avocado)
+  assert.equal(material('avocado').color.getHex(), variants.smedji.outfit.avocado)
   assert.deepEqual(['skin', 'brown', 'navy.blue'].map(name => material(name).map), shared)
   const brownUniform = material('army.green').map
   assert.match(brownUniform.name, /\/savo-pixel-art\/uniform-brown-back\.webp$/)
   assert.equal((await readFile('.' + brownUniform.name)).toString('ascii', 8, 16), 'WEBPVP8L')
   assert.equal(material('army.green').color.getHex(), 0xffffff)
-  stage.setLook(pixelArt.value)
-  assert.equal(material('army.green').map, olive)
+  stage.setLook(olive.value)
+  assert.equal(material('army.green').map, oliveMap)
   assert.equal(view.anim.twoHandedWeapon, rifle)
-  stage.setLook(original.value)
+  stage.setLook(undefined)
   for (const [i, part] of parts.entries()) {
     assert.equal(part.material, before[i].material)
     assert.equal(part.geometry, before[i].geometry)
@@ -718,7 +720,7 @@ test('Sava opens in pixel art and can switch to his original materials on the sa
   objects.length = 0
   await savo.create(stage, 1, brown.value, berthier)
   const [, armed] = objects
-  stage.setLook(original.value)
+  stage.setLook(undefined)
   assert.equal(armed.anim.grip, armed.anim.grips.get(berthier.model), 'any clothes, the chosen gun')
 })
 
@@ -798,7 +800,7 @@ test('the SS gunner wears six pixel maps in the games as in the catalog, and the
   assert.ok(Math.abs(lowest) < .02, `his soles at ${lowest}`)
 })
 
-test('the German rifleman switches texture on his existing animated catalogue model', async t => {
+test('the German rifleman wears feldgrau in the games as in the catalog, and switches texture on the same model', async t => {
   createPageElements()
   t.mock.method(THREE.TextureLoader.prototype, 'load', url => Object.assign(new THREE.Texture(), { name: url }))
   t.mock.method(FBXLoader.prototype, 'loadAsync', async url => {
@@ -807,9 +809,8 @@ test('the German rifleman switches texture on his existing animated catalogue mo
   })
   const { ww2 } = await import('/catalog/stories/characters3d.js')
   const story = ww2.find(({ id }) => id === 'nemacki-vojnik-3d')
-  const [feldgrau] = story.looks
-  const original = story.looks.at(-1)
-  assert.deepEqual(story.looks.map(({ id }) => id), ['feldgrau', 'feldgrau-dark', 'smedjemaslinasta', 'plava'])
+  const [feldgrau, smb] = story.looks
+  assert.deepEqual(story.looks.map(({ id }) => id), ['feldgrau', 'smb'])
   // and the model of his grenade
   t.mock.method(THREE.ImageBitmapLoader.prototype, 'load', (_url, onLoad) => {
     queueMicrotask(() => onLoad({ width: 4, height: 4 }))
@@ -822,27 +823,34 @@ test('the German rifleman switches texture on his existing animated catalogue mo
   const objects = []
   const cleanups = []
   const stage = { add: (...items) => objects.push(...items), session: { scope: { add: cleanup => cleanups.push(cleanup) } } }
-  const body = await story.create(stage, 1, original.value)
+  const body = await story.create(stage, 1, feldgrau.value)
   // his grenades are on the stage before him
   const view = objects.find(object => object.body === body)
   const skin = view.mesh.getObjectByProperty('isSkinnedMesh', true)
   const { geometry, skeleton, material } = skin
+  assert.ok(material.map.name.endsWith('/german-soldier-pixel-art/uniform-feldgrau.webp'))
+  assert.equal(material.map.magFilter, THREE.NearestFilter)
+  assert.equal(material.map.minFilter, THREE.NearestMipmapLinearFilter)
+  assert.equal((await readFile('.' + material.map.name)).toString('ascii', 8, 12), 'WEBP')
+  const { description, models } = await import('/core3d/actor/derived/ww2/GermanSoldier.js')
+  const { requestModels } = await import('/core3d/assets/models.js')
+  const { default: makeCharacter } = await import('/core3d/actor/characters/makeCharacter.js')
+  await requestModels(models)
+  const { model: inGame } = makeCharacter(description)
+  assert.equal(inGame.mesh.getObjectByProperty('isSkinnedMesh', true).material.map.name, material.map.name, 'in a game as in the catalog')
   const { actions } = view
   const rifle = view.anim.twoHandedWeapon
-  stage.setLook(feldgrau.value)
+  stage.setLook(smb.value)
   const dressed = skin.material
-  assert.ok(dressed.map.name.endsWith('/german-soldier-pixel-art/uniform-feldgrau-stern.webp'))
+  assert.ok(dressed.map.name.endsWith('/german-soldier-pixel-art/uniform-smb.webp'))
   assert.equal(dressed.map.magFilter, THREE.NearestFilter)
-  assert.equal(dressed.map.minFilter, THREE.NearestMipmapLinearFilter)
-  const bytes = await readFile('.' + dressed.map.name)
-  assert.equal(bytes.toString('ascii', 8, 12), 'WEBP')
   assert.equal(skin.geometry, geometry)
   assert.equal(skin.skeleton, skeleton)
   assert.equal(view.actions, actions)
   assert.equal(view.anim.twoHandedWeapon, rifle)
-  stage.setLook(original.value)
-  assert.equal(skin.material, material)
   stage.setLook(feldgrau.value)
+  assert.equal(skin.material, material)
+  stage.setLook(smb.value)
   assert.equal(skin.material, dressed)
   for (const cleanup of cleanups) cleanup()
 })

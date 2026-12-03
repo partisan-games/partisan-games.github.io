@@ -93,7 +93,7 @@ export const ostrelj = {
   // `cheer` seconds apart or so, and the first within the second number of seconds of its leaving
   crowd: [{ look: 'teget', x: -4, z: 1, pose: 'wave' }, { look: 'lan', x: -5.5, z: 4, turn: .3, pose: 'sit' },
     { look: 'ciglasti', x: -3.8, z: 8, turn: -.2 }, { look: 'zelenkasti', x: -6, z: 11, pose: 'sitGun' },
-    { look: 'sivomaslinasti', x: -4.5, z: 15, turn: .4, pose: 'ground' }, { look: 'peskasti', x: -6.2, z: 19, turn: -.3, pose: 'salute' }],
+    { look: 'smb', x: -4.5, z: 15, turn: .4, pose: 'ground' }, { look: 'snezna', x: -6.2, z: 19, turn: -.3, pose: 'salute' }],
   cheer: [5, 11],
 }
 

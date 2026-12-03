@@ -41,13 +41,6 @@ export const germanLateInfantry = {
   note: 'Bluza i pantalone iste boje, kragna bez tamnog platna, niske cipele i šlem.',
 }
 
-/** The imported rifleman's original cloth; its feldgrau pixel repaint wears germanMountain. */
-export const germanBlueGrey = {
-  name: 'Plavosiva poljska uniforma', army: 'Luftwaffe', candidates: 'Osoblje aerodroma Rajlovac',
-  note: 'Plavosiva bluza sa četiri džepa; boja odgovara Luftwaffe-u, a orao i oznake roda se ne vide.',
-  reference: germanField.reference,
-}
-
 export const germanJumpHarness = {
   ...germanField, name: 'Poljska uniforma sa padobranskim uprtačima', army: 'Nemačka vojska', branch: 'Padobranske jedinice',
   candidates: 'SS padobranski bataljon 500',

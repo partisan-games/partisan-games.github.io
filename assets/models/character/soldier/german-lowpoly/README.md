@@ -8,7 +8,7 @@ U katalogu: Vojnici › Nemci › Strelac; u igri još nije.
 
 ## Pixel art · Gefreiter
 
-[Tekstura](pixel-art/uniform.webp), 2048 × 2048, lossless WebP: sivozelena odeća sa ševronom Gefreitera na levoj nadlaktici i ovalnom lovačkom oznakom na desnoj. Kragna, grudi, šlem i kopča ostaju bez oznaka. Izabrani prikaz 118. lovačke divizije je rekonstrukcija; hrastova oznaka zajednička je lovačkim jedinicama. U katalogu je [SMB](http://localhost:8080/pages/catalog.html#3d/vojnici/nemci/strelac/smb) druga varijacija, posle podrazumevanog Feldgrau; izvorni izgled je uklonjen. Registracija koristi postojeću zamenu mapa u katalogu.
+[Tekstura](pixel-art/uniform.webp), 2048 × 2048, lossless WebP: sivozelena odeća sa ševronom Gefreitera na levoj nadlaktici i ovalnom lovačkom oznakom na desnoj. Kragna, grudi, šlem i kopča ostaju bez oznaka. Izabrani prikaz 118. lovačke divizije je rekonstrukcija; hrastova oznaka zajednička je lovačkim jedinicama. U katalogu je [SMB](http://localhost:8080/pages/catalog.html#3d/vojnici/nemci/strelac/smb) druga varijacija, posle podrazumevanog Feldgrau: [isto sukno](smb/uniform.webp) u SMB boji projekta iz [uniform_colors.py](../../../../../scripts/uniform_colors.py), čiji je srednji ton nacrtanog; izvorni izgled je uklonjen. Registracija koristi postojeću zamenu mapa u katalogu.
 
 [Feldgrau](feldgrau/uniform.webp): isto sukno u RAL 6006, sa istim naborima, oznakama, kožom, šlemom i puškom; pravi ga [prepare-german-feldgrau.py](../../../../../scripts/prepare-german-feldgrau.py). U katalogu je podrazumevani izgled: [Feldgrau](http://localhost:8080/pages/catalog.html#3d/vojnici/nemci/strelac/feldgrau).
 

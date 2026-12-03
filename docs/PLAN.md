@@ -48,7 +48,7 @@ Scena iz grupe Others na naslovnoj ([scena](../scenes/physics-vehicle/)); ime i 
 <a id="ar-08"></a>
 ### AR-08 · Pregled Savine odeće sa naborima
 
-[Sava · Pixel art](http://localhost:8080/pages/catalog.html#3d/vojnici/partizani/sava/pixel-art) i [braon izgled](http://localhost:8080/pages/catalog.html#3d/vojnici/partizani/sava/braon-bluza-pixel-art) imaju docrtan zatvoreni panel leđa na ispravljenom UV rasporedu. Izvor, oba prompta, precizna maska, ponovljiva priprema i provere sačuvani su u odeljku `backPanel` u [metapodacima](../assets/images/sources/partizani/savo-pixel-art/generation.json); [pregled obe boje](../assets/images/sources/partizani/savo-pixel-art/back-panel-preview.webp) napravljen je u Blenderu spreda, sa strane, otpozadi i izbliza. Pikseli van panela su nepromenjeni, a postojeće mape ostaju osnova za ponovljivu pripremu.
+[Sava · Maslinasta](http://localhost:8080/pages/catalog.html#3d/vojnici/partizani/sava/maslinasta) i [braon izgled](http://localhost:8080/pages/catalog.html#3d/vojnici/partizani/sava/braon) imaju docrtan zatvoreni panel leđa na ispravljenom UV rasporedu. Izvor, oba prompta, precizna maska, ponovljiva priprema i provere sačuvani su u odeljku `backPanel` u [metapodacima](../assets/images/sources/partizani/savo-pixel-art/generation.json); [pregled obe boje](../assets/images/sources/partizani/savo-pixel-art/back-panel-preview.webp) napravljen je u Blenderu spreda, sa strane, otpozadi i izbliza. Pikseli van panela su nepromenjeni, a postojeće mape ostaju osnova za ponovljivu pripremu.
 
 - [ ] Posle dozvole za browser proveriti nabore i šavove izbliza i u pokretu u katalogu, posebno zatvoreni panel leđa pri hodu i čučnju, izgled kape i prelaz na braon varijantu; browser nije pokrenut prema [DOCS-u](DOCS.md).
 
@@ -71,9 +71,9 @@ U svakom nivou u kom se bore partizani oko 20–25% boraca su žene (vlasnik, 2.
 <a id="ar-11"></a>
 ### AR-11 · Varijacije uniformi Nemaca
 
-Nemački likovi dobijaju varijacije uniformi u raznim bojama, ali samo one koje su istorijski moguće za svakog od njih (vlasnik, 2. 12. 2026), po [mapi uniformi](UNIFORME.md). Pešadijski strelac i SS vojnik već imaju feldgrau.
+Nemački likovi dobijaju varijacije uniformi u raznim bojama, ali samo one koje su istorijski moguće za svakog od njih (vlasnik, 2. 12. 2026), po [mapi uniformi](UNIFORME.md). Pešadijski strelac, SS vojnik i SS strelac već imaju feldgrau.
 
-- [ ] **Vlasnik:** pregledati [Smeđemaslinastu varijaciju Pešadijskog strelca](http://localhost:8080/pages/catalog.html#3d/vojnici/nemci/pesadijski-strelac/smedjemaslinasta) u katalogu. Tkanina je lokalno prebačena u smeđemaslinastu paletu, a po zahtevu vlasnika docrtana je kratka tamnosmeđa kosa koja razlikuje varijaciju prema [pravilu arta](ART.md). [Priprema boje](../assets/images/sources/nemci/german-soldier-pixel-art/brown-olive-local.json), [izvor i prompt za kosu](../assets/images/sources/nemci/german-soldier-pixel-art/hair-generation.json) i [pregled glave sa četiri strane](../assets/images/sources/nemci/german-soldier-pixel-art/hair-preview.webp) su sačuvani. Proveriti kosu uz uši, kapu i potiljak u pokretu; izvorna feldgrau tekstura je sačuvana.
+- [ ] **Vlasnik:** pregledati [SMB varijaciju Pešadijskog strelca](http://localhost:8080/pages/catalog.html#3d/vojnici/nemci/pesadijski-strelac/smb) u katalogu. Tkanina je u SMB boji projekta iz [uniform_colors.py](../scripts/uniform_colors.py), a po zahtevu vlasnika docrtana je kratka tamnosmeđa kosa koja razlikuje varijaciju prema [pravilu arta](ART.md). [Priprema boje](../assets/images/sources/nemci/german-soldier-pixel-art/brown-olive-local.json), [izvor i prompt za kosu](../assets/images/sources/nemci/german-soldier-pixel-art/hair-generation.json) i [pregled glave sa četiri strane](../assets/images/sources/nemci/german-soldier-pixel-art/hair-preview.webp) su sačuvani. Proveriti kosu uz uši, kapu i potiljak u pokretu; izvorna feldgrau tekstura je sačuvana.
   Docrtano je i zrelije lice sa pretećim izrazom: [izvor, promptovi i projekcija](../assets/images/sources/nemci/german-soldier-pixel-art/face-stern-generation.json), [pregled spreda i sa strane](../assets/images/sources/nemci/german-soldier-pixel-art/face-stern-fixed-preview.webp). Vlasnik proverava i oči, usta i prelaz teksture ka profilima; postojeća geometrija glave ograničava oblik lica.
 - [ ] Vlasnik bira naredne varijacije sa spiska ispod.
 - [ ] Odabrane varijacije napravljene i proverene u katalogu.
@@ -82,8 +82,8 @@ Predlozi, po izgledu lika u katalogu (SD agent je u civilnom odelu, pa nema vari
 
 | Lik | Sada | Istorijski moguće varijacije |
 |---|---|---|
-| Pešadijski strelac | feldgrau i plava, brdska kapa | 1. Kasnoratna smeđemaslinasta (1944–1945). 2. Svetla [tropska](UNIFORME.md#uniforme-pojedinih-jedinica), kao 92. grenadirski puk u Jugoslaviji. |
+| Pešadijski strelac | feldgrau i SMB, brdska kapa | 1. Svetla [tropska](UNIFORME.md#uniforme-pojedinih-jedinica), kao 92. grenadirski puk u Jugoslaviji. |
 | SS vojnik (mitraljezac) | crna i feldgrau, SS rune | 1. [Maskirna bluza](UNIFORME.md#maskirne-uniforme-i-navlake) preko feldgrau pantalona, kao Prinz Eugen 1942–1943. 2. [Bela zimska navlaka](UNIFORME.md#zimske-uniforme-i-šinjeli), samo za nivo sa snegom. |
 | Strelac (lovac) | feldgrau, lovačka oznaka | 1. [Letnji komplet lovaca](UNIFORME.md#letnje-uniforme), svetliji, kao 118. lovačka divizija u Kotoru 1943. 2. Maskirna bluza preko feldgrau pantalona. 3. [Bela zimska navlaka](UNIFORME.md#zimske-uniforme-i-šinjeli), samo za nivo sa snegom. |
 | SS oficir | crni kožni mantil, kapa sa štitnikom | 1. Feldgrau šinjel oficira Waffen-SS. 2. Sivozeleni kožni mantil, kakve su oficiri nosili uz crne. |
-| SS strelac | sivi dugi šinjel, šlem | 1. Feldgrau šinjel, zeleniji od sadašnjeg. 2. [Bela zimska navlaka](UNIFORME.md#zimske-uniforme-i-šinjeli) preko šinjela, samo za nivo sa snegom. |
+| SS strelac | sivi, feldgrau i SMB dugi šinjel, šlem | 1. [Bela zimska navlaka](UNIFORME.md#zimske-uniforme-i-šinjeli) preko šinjela, samo za nivo sa snegom. |

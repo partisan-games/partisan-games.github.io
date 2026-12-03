@@ -1,5 +1,6 @@
 import { rifle } from '/core3d/actor/weaponModels.js'
-import { germanBlueGrey } from '/core/actor/uniforms.js'
+import { germanMountain } from '/core/actor/uniforms.js'
+import pixelDress from '/core3d/actor/characters/pixelDress.js'
 import { withGrenades } from '/core3d/actor/characters/armedWith.js'
 
 const animDict = {
@@ -25,11 +26,17 @@ export const meshModel = { ...file, animDict }
 /** The same rifleman with only the clips of his fight from cover. */
 export const coverModel = { ...file, animDict: coverClips }
 
+/**
+ * His pixel art cloth in the canonical feldgrau, with his mountain cap, the first look of the catalog and so his in the
+ * games (owner, 2026-12-03).
+ */
+export const dress = pixelDress({ TexMap: 'german-soldier/german-soldier-pixel-art/uniform-feldgrau.webp' })
+
 /** What to load; a game awaits requestModels(models) before it creates one of these. */
 export const models = [meshModel, rifle]
 
 /** How it looks, sounds and acts, for a character made of a body and its model. */
-export const description = { firearm: 'kar98k', uniform: germanBlueGrey, model: meshModel, animDict, twoHandedWeapon: rifle, attackSound: 'rifle.mp3' }
+export const description = { firearm: 'kar98k', uniform: germanMountain, model: meshModel, animDict, twoHandedWeapon: rifle, attackSound: 'rifle.mp3', dress }
 
 /** The same rifleman with stick grenades. */
 export const grenadier = withGrenades(description, 'stick')

@@ -1,7 +1,7 @@
 import { gameTitles } from '/games.js'
 import { weaponStatistics } from '/core/gameplay/weaponStatistics.js'
 import { partisanMixed, chetnikMixed, kocaUniform, savaUniform, germanField, germanMountain, waffenSSField } from '/core/actor/uniforms.js'
-import { MathUtils, NearestFilter, NearestMipmapLinearFilter } from 'three'
+import { DoubleSide, MathUtils, NearestFilter, NearestMipmapLinearFilter } from 'three'
 import Stage3D from '../Stage3D.js'
 import dressFighter, { outfitTexture } from '/core3d/actor/characters/dressFighter.js'
 import { variants, regular, infantryWeapons } from '/core3d/actor/derived/ww2/partisanLooks.js'
@@ -50,7 +50,6 @@ import * as hotchkissModule from '/core3d/actor/derived/Hotchkiss.js'
 /** A character no game uses yet stays in the shared library, ready for one. */
 const library = 'Zajednička biblioteka'
 const kocaCamouflage = { ...kocaUniform, name: 'Maskirna bluza i braon pantalone, partizanska kapa' }
-const savaClothes = { ...savaUniform, name: 'Vojnička bluza, tamne pantalone i partizanska kapa' }
 const nikoletinaClothes = { ...partisanMixed, name: 'Maslinasta bluza, braon pantalone i partizanska kapa' }
 const workerClothes = { ...partisanMixed, name: 'Svetla radnička košulja, maslinaste pantalone i braon kapa' }
 const { italianLooks } = italianLooksModule
@@ -61,13 +60,16 @@ const sutjeskaPixelMaps = {
   Tex_0534_0_dds: 'partisan/sutjeska-pixel-art/face.webp',
   Tex_0532_0_dds: 'partisan/sutjeska-pixel-art/eyes.webp',
 }
-const pixelOutfitLook = (maps, { useMapColors = false, shape } = {}) => ({ id: 'pixel-art', name: 'Pixel art', value: { dress(mesh, textures) {
+const pixelOutfitLook = (maps, { useMapColors = false, bothSides = false, shape } = {}) => ({ id: 'pixel-art', name: 'Pixel art', value: { dress(mesh, textures) {
   shape?.(mesh)
   dressFighter(mesh, maps, textures)
-  if (useMapColors) mesh.traverse(part => {
+  if (useMapColors || bothSides) mesh.traverse(part => {
     if (!part.isMesh) return
-    for (const material of [].concat(part.material))
-      if (Object.hasOwn(maps, material.name)) material.color.setHex(0xffffff)
+    for (const material of [].concat(part.material)) {
+      if (!Object.hasOwn(maps, material.name)) continue
+      if (useMapColors) material.color.setHex(0xffffff)
+      if (bothSides) material.side = DoubleSide
+    }
   })
   for (const file of Object.values(maps)) {
     const map = textures.get(file)
@@ -94,16 +96,33 @@ const savoPixelMaps = {
   // the same trousers, with their folds, under either blouse
   'navy.blue': 'partisan-lowpoly/savo-pixel-art/trousers-folds.webp',
 }
-const savoPixelLook = { ...pixelOutfitLook({ ...savoPixelMaps,
-  'army.green': 'partisan-lowpoly/savo-pixel-art/uniform-folds-back.webp',
-}, { useMapColors: true, shape: shapeSavoBlouse }), uniform: { ...savaUniform, name: 'Maslinasta bluza, sivosmeđe pantalone i partizanska kapa' } }
-const brownSavoPixel = pixelOutfitLook({
-  ...savoPixelMaps, 'army.green': 'partisan-lowpoly/savo-pixel-art/uniform-brown-back.webp',
-}, { useMapColors: true, shape: shapeSavoBlouse })
+/**
+ * Sava's pixel art clothes, `clothes` the maps by material in place of his olive ones: his blouse closed at the back,
+ * and his clothes seen from both sides, as his sleeves open in a step (owner, 2026-12-03).
+ */
+const savaPixel = clothes => pixelOutfitLook({ ...savoPixelMaps, ...clothes },
+  { useMapColors: true, bothSides: true, shape: shapeSavoBlouse }).value
+const savoPixelLook = {
+  id: 'maslinasta', name: 'Maslinasta', uniform: { ...savaUniform, name: 'Maslinasta bluza, sivosmeđe pantalone i partizanska kapa' },
+  value: savaPixel({ 'army.green': 'partisan-lowpoly/savo-pixel-art/uniform-folds-back.webp' }),
+}
 const brownSavoLook = {
-  id: 'smedji-pixel-art', name: 'Braon bluza · Pixel art',
+  id: 'smedji', name: 'Braon',
   uniform: { ...savaUniform, name: 'Braon bluza, sivosmeđe pantalone i partizanska kapa' },
-  value: { ...brownSavoPixel.value, outfit: { avocado: variants.smedji.outfit.avocado } },
+  value: { ...savaPixel({ 'army.green': 'partisan-lowpoly/savo-pixel-art/uniform-brown-back.webp' }),
+    outfit: { avocado: variants.smedji.outfit.avocado } },
+}
+// his pixel art blouse in the project's SMB, of scripts/uniform_colors.py (owner, 2026-12-03)
+const smbSavoLook = {
+  id: 'smb', name: 'SMB', uniform: { ...savaUniform, name: 'SMB bluza, sivosmeđe pantalone i partizanska kapa' },
+  value: savaPixel({ 'army.green': 'partisan-lowpoly/savo-pixel-art/uniform-smb-back.webp' }),
+}
+// his pixel art blouse, cap and trousers, with their folds, in the snow white of scripts/uniform_colors.py (owner,
+// 2026-12-03)
+const snowSavoLook = {
+  id: 'snezna', name: 'Snežna', uniform: { ...savaUniform, name: 'Snežna uniforma: svetla bluza, pantalone i kapa iste boje' },
+  value: { ...savaPixel({ 'army.green': 'partisan-lowpoly/savo-pixel-art/uniform-snow-back.webp',
+    'navy.blue': 'partisan-lowpoly/savo-pixel-art/trousers-snow.webp' }), outfit: { avocado: variants.snezna.outfit.avocado } },
 }
 const crniPixelLook = pixelOutfitLook({
   'mat_11-27373E00.jpg': 'resistance-fighter/worker-cap-star/pixel-art.webp',
@@ -125,9 +144,9 @@ const nikoletinaLook = { id: 'jugoslovenska', name: 'Jugosloven', value: { dress
 /** The partisan infantry looks by their clothes alone, as the gun is chosen apart from them. */
 const outfitNames = {
   strelac: 'Osnovna', smedji: 'Braon bluza', mitraljezac: 'Teget pantalone', vuna: 'Vunena košulja',
-  indigo: 'Plava košulja', zimski: 'Tamnomaslinasta bluza', maslinasti: 'Maslinasta bluza', brkovi: 'Siva kapa',
+  indigo: 'Plava košulja', brkovi: 'Siva kapa',
   sivi: 'Siva košulja', oker: 'Oker košulja', teget: 'Teget košulja', lan: 'Lanena košulja', ciglasti: 'Crvenkasta košulja',
-  zelenkasti: 'Zelenkasta košulja', sivomaslinasti: 'Sivomaslinasta bluza', peskasti: 'Peskasta bluza',
+  zelenkasti: 'Zelenkasta košulja', snezna: 'Snežna',
 }
 /** The partisan infantry look `id` as the clothes alone, without the gun it was drawn with. */
 const clothesOf = (id, { outfit, hatColor, dress }) => ({ id, name: outfitNames[id], value: { outfit, hatColor, dress } })
@@ -330,10 +349,10 @@ function infantryStory(id, name, game, block, portraitNames = {}) {
     },
   }
   const baseLook = block === sovietPartisanModule ? nikoletinaLook
-    : { id: 'original', name: block === partisanLowpolyModule ? 'Osnovna' : 'Maskirna',
-      uniform: block === partisanLowpolyModule ? savaClothes : block === partisanModule
-        ? { ...kocaUniform, name: 'Maskirno odelo i partizanska kapa' } : workerClothes }
-  const original = { ...story, looks: [baseLook] }
+    : { id: 'original', name: 'Maskirna', uniform: block === partisanModule
+      ? { ...kocaUniform, name: 'Maskirno odelo i partizanska kapa' } : workerClothes }
+  // Sava is seen only in his pixel art clothes, not his own nor his own brown blouse (owner, 2026-12-03)
+  const original = { ...story, looks: block === partisanLowpolyModule ? [] : [baseLook] }
   const identities = new Map()
   for (const look of looks) {
     if (look.id.startsWith('italian-')) {
@@ -357,7 +376,8 @@ function infantryStory(id, name, game, block, portraitNames = {}) {
   if (block === partisanModule) original.looks.unshift(sutjeskaPixelLook, kocaPortraitLook, sutjeskaLook)
   if (block === partisanLowpolyModule) {
     original.looks.unshift(savoPixelLook)
-    original.looks.splice(original.looks.findIndex(look => look.id === 'smedji') + 1, 0, brownSavoLook)
+    original.looks.splice(original.looks.findIndex(look => look.id === 'smedji'), 1, brownSavoLook, smbSavoLook)
+    original.looks.splice(original.looks.findIndex(look => look.id === 'snezna'), 1, snowSavoLook)
   }
   if (block === sovietPartisanModule) original.looks.unshift(nikoletinaPixelLook, nikoletinaGreyLook)
   for (const look of original.looks) if (!Object.hasOwn(look, 'uniform')) look.uniform = uniform
@@ -465,22 +485,17 @@ const germanRifleman = {
   ...character('nemacki-vojnik-3d', 'Pešadijski strelac', gameTitles('drvar', 'kraljevo', 'rajlovac', 'crveni-krst'), germanSoldierModule),
   lookLabel: 'Varijacije',
   looks: [
-    // his cloth feldgrau, the army's, not the Luftwaffe's blue grey, drawn as pixel art, the first he is seen in; his
-    // tall cap with a short peak is the mountain cap (owner, 2026-12-02)
-    { id: 'feldgrau', name: 'Feldgrau', value: { map: 'german-soldier/german-soldier-pixel-art/uniform-feldgrau-stern.webp', pixel: true },
-      uniform: germanMountain },
-    // the same cloth in the Wehrmacht's standard feldgrau, RAL 6006 (owner, 2026-12-03)
-    { id: 'feldgrau-dark', name: 'Feldgrau dark',
-      value: { map: 'german-soldier/german-soldier-pixel-art/uniform-dark.webp', pixel: true }, uniform: germanMountain },
-    { id: 'smedjemaslinasta', name: 'Smeđemaslinasta',
-      value: { map: 'german-soldier/german-soldier-pixel-art/uniform-brown-olive-stern-fixed.webp', pixel: true },
-      uniform: { ...germanMountain, name: 'Smeđemaslinasta poljska uniforma sa brdskom kapom',
+    // his own dress, as in the games: his cloth in feldgrau, drawn as pixel art, with the mountain cap (owner, 2026-12-02)
+    { id: 'feldgrau', name: 'Feldgrau', uniform: germanMountain },
+    // the cloth of his late war look in the project's SMB, of scripts/uniform_colors.py (owner, 2026-12-03)
+    { id: 'smb', name: 'SMB',
+      value: { map: 'german-soldier/german-soldier-pixel-art/uniform-smb.webp', pixel: true },
+      uniform: { ...germanMountain, name: 'Sivomaslinasta poljska uniforma sa brdskom kapom',
         period: 'Kasnoratni uzor, 1945.', candidates: undefined,
-        note: 'Smeđemaslinasta tkanina, kratka tamnosmeđa kosa i precrtano zrelije lice sa pretećim izrazom; postojeći kroj i oprema su sačuvani.',
+        note: 'Sivomaslinasta tkanina u SMB boji projekta, kratka tamnosmeđa kosa i precrtano zrelije lice sa pretećim izrazom; postojeći kroj i oprema su sačuvani.',
         reference: { title: 'Kasnoratni poljski komplet — figura 2', href: '../docs/UNIFORME.md#poljske-jednobojne-uniforme' },
       },
     },
-    { id: 'plava', name: 'Plava' },
   ],
   // he throws a stick grenade, so it is tried here before a game hands him one (owner, 2026-11-29)
   async create(stage, way, outfit) {
@@ -824,9 +839,9 @@ const ww2Stories = [
       // his pixel art cloth in the Wehrmacht's standard feldgrau, RAL 6006, the first he is seen in (owner, 2026-12-03)
       { id: 'feldgrau', name: 'Feldgrau', uniform: jaegerGefreiter,
         value: { 'mat_0-1507eda0.jpg': 'german-lowpoly/feldgrau/uniform.webp' } },
-      // his pixel art cloth as drawn, grey olive (owner, 2026-12-03)
+      // his pixel art cloth in the project's SMB, of scripts/uniform_colors.py, the middle tone of it as drawn (owner, 2026-12-03)
       { id: 'smb', name: 'SMB', uniform: jaegerGefreiter,
-        value: { 'mat_0-1507eda0.jpg': 'german-lowpoly/pixel-art/uniform.webp' } },
+        value: { 'mat_0-1507eda0.jpg': 'german-lowpoly/smb/uniform.webp' } },
     ],
     create: (stage, way, maps) => createHeavyInfantry(stage, maps, germanLowpolyModule),
   },
@@ -838,7 +853,17 @@ const ww2Stories = [
   workerFighter,
   ...resistanceIdentities,
   ...women,
-  { ...character('ss-vojnik-3d', 'SS strelac', gameTitles('kraljevo', 'rajlovac'), sSSoldierModule) },
+  {
+    ...character('ss-vojnik-3d', 'SS strelac', gameTitles('kraljevo', 'rajlovac'), sSSoldierModule),
+    lookLabel: 'Varijacije',
+    // his grey greatcoat, and the same in feldgrau and in the project's SMB (owner, 2026-12-03)
+    looks: [
+      { id: 'original', name: 'Osnovna' },
+      ...[['feldgrau', 'Feldgrau'], ['smb', 'SMB']].map(([id, name]) => ({ id, name,
+        value: Object.fromEntries([2, 6, 10].map(slot => [`mat_${slot}-3753F2C0.jpg`, `nazi/${id}/coat.webp`])) })),
+    ],
+    create: (stage, way, maps) => createHeavyInfantry(stage, maps, sSSoldierModule),
+  },
   // the bare model belongs to no known army (owner, 2026-11-29); only the Italians dressed on it are shown
   ...infantryStory('vojnik-3d', 'Vojnik', library, soldierModule).slice(1),
   infantryStory('sovjetski-partizan-3d', 'Nikoletina', 'Liberated City', sovietPartisanModule),

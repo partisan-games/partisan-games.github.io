@@ -4,6 +4,7 @@ import { description as soldier } from './Soldier.js'
 import shapeM33 from './shapeM33.js'
 import soldierFace from './soldierFace.js'
 import { murgeInfantry, murgeMachineGunner } from '/core/actor/uniforms.js'
+import withDefaultLook from '/core/actor/withDefaultLook.js'
 
 const model = { ...soldier.model, size: 1.74, fitVisible: true, animDict: {} }
 const box = new THREE.BoxGeometry(1, 1, 1)
@@ -168,7 +169,8 @@ function look(name, weapon, jacket, trousers, helmet, equip, face, wear, machine
   } }
 }
 
-export const italianLooks = {
+// a look a game asks for that is no longer here is the default, the first
+export const italianLooks = withDefaultLook({
   rifle: look('Italian rifleman · field pouches', rifle, 0x8b9383, 0x808778, 0x626b56, pouches, { portrait: 0, jaw: .23, nose: -.007, chin: -.004 }),
   rifleCoat: look('Italian rifleman · winter coat', rifle, 0x768071, 0x717969, 0x899080, winterCoat, { portrait: 1, jaw: -.18, nose: .016, chin: .009 }, { amount: .28, seed: 1 }),
   berthier: look('Italian Berthier rifleman · haversack', berthier, 0x87907e, 0x757d70, 0x717a66, satchel, { portrait: 2, jaw: .1, nose: .014, chin: .004 }),
@@ -179,4 +181,4 @@ export const italianLooks = {
   mgRoll: look('Italian machine gunner · blanket roll', mg, 0x949a8c, 0x70796c, 0x737c69, blanket, { portrait: 7, jaw: -.17, nose: .006, chin: .014 }, undefined, true),
   mgCoat: look('Italian machine gunner · winter coat', mg, 0x6e786a, 0x798273, 0x677368, winterCoat, { portrait: 8, jaw: .13, nose: -.012, chin: -.009 }, { amount: .24, seed: 8 }, true),
   mgBag: look('Italian machine gunner · haversack', mg, 0x8d9485, 0x798174, 0x909684, satchel, { portrait: 9, jaw: -.06, nose: .017, chin: .007 }, { amount: .14, seed: 9 }, true),
-}
+}, 'rifle')
