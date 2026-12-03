@@ -36,6 +36,7 @@ import { description as partisanLowpolyFull } from '/core3d/actor/derived/ww2/Pa
 import { description as resistanceFighterFull } from '/core3d/actor/derived/ww2/ResistanceFighter.js'
 import { description as chetnikFull } from '/core3d/actor/derived/ww2/Chetnik.js'
 import { description as chetnikSubaraFull } from '/core3d/actor/derived/ww2/ChetnikSubara.js'
+import { danica, wornModels, zora } from '/core3d/actor/derived/ww2/PartisanWomen.js'
 import { durability } from '/core/gameplay/durability.js'
 import { texts } from '/scenes/texts.js'
 import { uiTexts } from '/ui/texts.js'
@@ -48,6 +49,9 @@ const [partisan, partisanLowpoly, resistanceFighter, chetnik, chetnikSubara, ger
   [partisanFull, partisanLowpolyFull, resistanceFighterFull, chetnikFull, chetnikSubaraFull, germanMachineGunnerFull, ssSoldierFull,
     naziOfficerFull].map(description => withClips(description, fighterClips))
 const germanRifleman = withClips(germanGrenadier, [...fighterClips, 'throw'])
+// two of the six partisans are women (owner, 2026-12-02)
+const women = [danica, zora]
+const [danicaFighter, zoraFighter] = women.map(({ description }) => withClips(description, fighterClips))
 
 /** The insurgents behind their parapet as the attack begins, either side of the tank. */
 const formation = [
@@ -56,9 +60,9 @@ const formation = [
   { description: resistanceFighter, x: 5.5, z: -40 },
   { description: chetnik, x: -5.5, z: -40 },
   { description: chetnikSubara, x: 2.5, z: -41 },
-  { description: partisan, x: -2.5, z: -41 },
+  { description: danicaFighter, x: -2.5, z: -41 },
   { description: partisanLowpoly, x: 8, z: -40 },
-  { description: resistanceFighter, x: 10.5, z: -40 },
+  { description: zoraFighter, x: 10.5, z: -40 },
   { description: chetnik, x: -8, z: -40 },
   { description: chetnikSubara, x: -10.5, z: -40 },
 ]
@@ -79,7 +83,7 @@ export default class Tank3DScene extends Scene3D {
   }
 
   async init() {
-    await requestModels([...tankModels, ...modelsOf(characters), ...kraljevoModels, ...valleyModels, grenadeModels.stick])
+    await requestModels([...tankModels, ...modelsOf(characters), ...wornModels(women), ...kraljevoModels, ...valleyModels, grenadeModels.stick])
     hemLight({ ...morning.hemisphere, scene: this.scene })
     // the sun follows the tank, so its shadows fall round it; a phone draws none (owner, 2026-11-30)
     this.sun = dirLight({ scene: this.scene, target: new Object3D(), ...morning.sun, area: kraljevo.sun.shadows, mapSize: 2048 })

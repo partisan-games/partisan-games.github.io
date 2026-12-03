@@ -5,6 +5,7 @@ import { infantryWeapons, riflemanModel, variants } from '/core3d/actor/derived/
 import dressNikoletina from '/core3d/actor/derived/ww2/nikoletinaLook.js'
 import dressSutjeska from '/core3d/actor/derived/ww2/sutjeskaLook.js'
 import makeInfantryFighter from '/core3d/actor/characters/InfantryFighter.js'
+import { danica, milka, zora } from '/core3d/actor/derived/ww2/PartisanWomen.js'
 
 const gunfireProfile = {
   nearDistance: 4, fadeStart: 25, maxDistance: 40, farCutoff: 1100,
@@ -20,14 +21,23 @@ export const allyFire = { slit: .006, open: .03 }
 /** How likely a burst that sweeps the flank brings down the fighter it is aimed at, by his cover. */
 export const exposure = { logs: .3, stone: .3, open: .7 }
 
+/** A woman of the Partisans at her post, with her rifle as she holds it and what she wears. */
+const womanAtPost = ({ description }) => ({ model: description.model, dress: description.dress,
+  weapon: { ...infantryWeapons.rifle, model: description.twoHandedWeapon } })
+
+// three of the eleven are women (owner, 2026-12-02)
+const women = [danica, zora, milka]
+/** What the women at their posts need loaded. */
+export const models = women.flatMap(woman => woman.models)
+
 const positions = [
   { x: -7.5, z: .4, cover: 'logs', fighters: [
     { model: variants.strelac.model, weapon: variants.strelac.weapon, dress: dressSutjeska },
-    variants.smedji,
+    womanAtPost(danica),
   ] },
   { x: 7.1, z: .15, cover: 'stone', fighters: [
     variants.mitraljezac,
-    variants.vuna,
+    womanAtPost(zora),
   ] },
   { x: -6.5, z: -1.8, cover: 'stone', fighters: [
     variants.indigo,
@@ -39,7 +49,7 @@ const positions = [
   ] },
   { x: -4.45, z: -2.85, cover: 'logs', fighters: [
     variants.sivi,
-    variants.oker,
+    womanAtPost(milka),
   ] },
   // a rifleman beside the gun, in the open
   { x: -2.25, z: -.35, fighters: [{ model: riflemanModel, weapon: infantryWeapons.rifle, dress: dressNikoletina }] },

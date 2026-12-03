@@ -20,6 +20,7 @@ import { description as resistanceFighter } from '/core3d/actor/derived/ww2/Resi
 import { description as partisanLowpoly } from '/core3d/actor/derived/ww2/PartisanLowpoly.js'
 import { description as sovietPartisan } from '/core3d/actor/derived/ww2/SovietPartisan.js'
 import { variants } from '/core3d/actor/derived/ww2/partisanLooks.js'
+import { danica, jela, mira, wornModels, zora } from '/core3d/actor/derived/ww2/PartisanWomen.js'
 import TownHouse, { modelOf as houseModel } from '/core3d/actor/buildings/TownHouse.js'
 import { warDebris } from '/core3d/actor/buildings/WarDebris.js'
 import { texts } from '/scenes/texts.js'
@@ -81,18 +82,18 @@ export const ostrelj = {
   bank: { foot: 9, top: 32, rise: 5 },
   riders: [
     [{ look: 'strelac', along: .15, side: -1 }, { look: 'vuna', along: .35, side: 1, pose: 'sit' },
-      { look: 'smedji', along: .6, side: -1, turn: .5 }, { look: 'indigo', along: .85, side: 1, turn: -.4, pose: 'ground' }],
+      { woman: 'zora', along: .6, side: -1, turn: .5 }, { look: 'indigo', along: .85, side: 1, turn: -.4, pose: 'ground' }],
     [{ look: 'zimski', along: .2, side: 1, pose: 'sitGun' }, { look: 'mitraljezac', along: .55, side: -1, turn: .3 }],
   ],
   // a man lying on the bank across the line the whole time, watching the train
   watcher: { look: 'oker', x: 13, z: 14, pose: 'lie' },
   // men by the staff's wagons
-  escort: [{ look: 'brkovi', x: 2.6, z: 2, turn: -.3, pose: 'salute' }, { look: 'maslinasti', x: 2.2, z: 9, turn: .2 },
+  escort: [{ look: 'brkovi', x: 2.6, z: 2, turn: -.3, pose: 'salute' }, { woman: 'mira', x: 2.2, z: 9, turn: .2 },
     { look: 'sivi', x: 2.8, z: 14, turn: .4 }],
   // the crowd that stays on the platform and sees them off, each with his own gesture after the train now and then,
   // `cheer` seconds apart or so, and the first within the second number of seconds of its leaving
-  crowd: [{ look: 'teget', x: -4, z: 1, pose: 'wave' }, { look: 'lan', x: -5.5, z: 4, turn: .3, pose: 'sit' },
-    { look: 'ciglasti', x: -3.8, z: 8, turn: -.2 }, { look: 'zelenkasti', x: -6, z: 11, pose: 'sitGun' },
+  crowd: [{ woman: 'jela', x: -4, z: 1, pose: 'wave' }, { look: 'lan', x: -5.5, z: 4, turn: .3, pose: 'sit' },
+    { woman: 'danica', x: -3.8, z: 8, turn: -.2 }, { look: 'zelenkasti', x: -6, z: 11, pose: 'sitGun' },
     { look: 'smb', x: -4.5, z: 15, turn: .4, pose: 'ground' }, { look: 'snezna', x: -6.2, z: 19, turn: -.3, pose: 'salute' }],
   cheer: [5, 11],
 }
@@ -120,15 +121,23 @@ const posing = description => {
   const animDict = { ...description.animDict, ...poseClips }
   return { ...description, animDict, model: { ...description.model, animDict } }
 }
+const clipNames = ['idle', 'crouch', 'walk', ...Object.keys(poseClips)]
 /**
  * Each look's man, by the model the look dresses, with the clips the scene plays, each model loaded once with all of
- * them; and the look's gun, unless his pose has put it down.
+ * them; and the look's gun, unless his pose has put it down. A `woman` of the Partisans, a fifth to a quarter of them
+ * (owner, 2026-12-02), is in her own clothes, with her own gun.
  */
 const figures = new Map([partisan, resistanceFighter, partisanLowpoly, sovietPartisan].map(description =>
-  [description.model.file, withClips(posing(description), ['idle', 'crouch', 'walk', ...Object.keys(poseClips)])]))
-const figureOf = (look, pose = 'stand') => ({ ...figures.get(variants[look].model.file),
-  twoHandedWeapon: poses[pose].unarmed ? undefined : variants[look].weapon.model })
-const everyone = [...ostrelj.riders.flat(), ...ostrelj.escort, ...ostrelj.crowd, ostrelj.watcher].map(({ look }) => figureOf(look))
+  [description.model.file, withClips(posing(description), clipNames)]))
+const women = Object.fromEntries(Object.entries({ danica, jela, mira, zora }).map(([name, { description }]) =>
+  [name, withClips(posing(description), clipNames)]))
+const figureOf = ({ look, woman }, pose = 'stand') => {
+  const figure = woman ? women[woman] : figures.get(variants[look].model.file)
+  const gun = woman ? figure.twoHandedWeapon : variants[look].weapon.model
+  return { ...figure, twoHandedWeapon: poses[pose].unarmed ? undefined : gun }
+}
+const womenWear = wornModels([danica, jela, mira, zora])
+const everyone = [...ostrelj.riders.flat(), ...ostrelj.escort, ...ostrelj.crowd, ostrelj.watcher].map(man => figureOf(man))
 const trackModel = ostrelj.track.model
 /** Where the camera stands and what it looks at, each second of its shots before the train leaves. */
 const shots = ['stand', 'look'].map((_, k) => new THREE.CubicInterpolant(ostrelj.camera.shots.map(([second]) => second),
@@ -151,7 +160,7 @@ export default class OstreljScene extends Scene3D {
   async init() {
     const cars = [...ostrelj.train, ...ostrelj.staff.cars], loads = new Set(ostrelj.load.map(([kind]) => kind))
     const [, relief] = await this.session.keep(Promise.all([requestModels([...trainModelsOf(cars), trackModel,
-      ...modelsOf(everyone), houseModel(ostrelj.house.kind), ...[...loads].map(kind => warDebris[kind].model)]),
+      ...modelsOf(everyone), ...womenWear, houseModel(ostrelj.house.kind), ...[...loads].map(kind => warDebris[kind].model)]),
     getHeightData(`${assets.images}heightmaps/${ostrelj.relief.file}`)]))
     this.relief = relief
 
@@ -365,13 +374,13 @@ export default class OstreljScene extends Scene3D {
   }
 
   /**
-   * A partisan in his `look` at `x`, `z` of `parent` on the ground it gives, facing `yaw` turned by his own `turn`, in
+   * A partisan in his `look`, or a `woman` in her own clothes, at `x`, `z` of `parent` on the ground it gives, facing `yaw` turned by his own `turn`, in
    * his `pose`, which he takes at once unless `later`: its resting clip plays as his crouch and its gesture as his
    * special. His clips start at their own moments, so no two breathe together.
    */
-  fighter({ look, x, z, groundAt = () => 0, pose = 'stand', turn = 0, later = false }, parent, yaw) {
+  fighter({ look, woman, x, z, groundAt = () => 0, pose = 'stand', turn = 0, later = false }, parent, yaw) {
     const { rest, gesture } = poses[pose]
-    const { body, model } = makeCharacter(figureOf(look, pose), { x, z, groundAt })
+    const { body, model } = makeCharacter(figureOf({ look, woman }, pose), { x, z, groundAt })
     const { actions } = model.anim
     if (rest) actions.crouch = actions[rest]
     if (gesture) {
@@ -381,9 +390,11 @@ export default class OstreljScene extends Scene3D {
     body.yaw = yaw + turn
     body.pose = pose
     if (rest && !later) body.crouched = true
-    const { outfit, hatColor, dress } = variants[look]
-    dressFighter(model.mesh, outfit, this.outfits, hatColor)
-    dress?.(model.mesh)
+    if (look) {
+      const { outfit, hatColor, dress } = variants[look]
+      dressFighter(model.mesh, outfit, this.outfits, hatColor)
+      dress?.(model.mesh)
+    }
     this.add(body, model)
     model.anim?.mixer.setTime(Math.random() * 3)
     parent.add(model.mesh)

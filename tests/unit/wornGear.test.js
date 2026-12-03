@@ -225,3 +225,46 @@ test('each belt grenade is an accessory of its own on any figure, Koča too, on 
   assert.deepEqual(worn.map(({ name, userData }) => [name, userData.order]), [[beltGrenadeName, 0], [beltGrenadeName, 1]])
   for (const grenade of worn) assert.equal(grenade.parent.name, 'mixamorigHips')
 })
+
+test('a woman of the Partisans is dressed by her description in her first clothes, as a game shows her', async t => {
+  modelFiles(t)
+  const { clone } = await import('three/examples/jsm/utils/SkeletonUtils.js')
+  const { partisanWomen, wornModels } = await import('/core3d/actor/derived/ww2/PartisanWomen.js')
+  // each picture named by its file, to see which she wears
+  THREE.TextureLoader.prototype.load.mock.mockImplementation(url => Object.assign(new THREE.Texture(), { name: url }))
+  for (const woman of partisanWomen) {
+    await requestModels(woman.models)
+    const mesh = clone(loadedModel(woman.description.model))
+    woman.description.dress(mesh)
+    const [first] = Object.values(woman.looks)
+    const maps = []
+    mesh.traverse(part => part.isMesh && [part.material].flat().forEach(({ map }) => map && maps.push(map.name)))
+    for (const file of new Set(Object.values(first.outfit)))
+      assert.ok(maps.some(name => name?.endsWith(file)), `${woman.description.model.file} wears ${file}`)
+    assert.ok(wornModels([woman]).length > 0, 'what she wears is loaded with her')
+  }
+})
+
+test('a woman of the Partisans stands, walks and crouches on the ground in the men\'s motions, not above it', async t => {
+  modelFiles(t)
+  const { default: makeCharacter } = await import('/core3d/actor/characters/makeCharacter.js')
+  const { partisanWomen } = await import('/core3d/actor/derived/ww2/PartisanWomen.js')
+  for (const { description, models: hers } of partisanWomen) {
+    await requestModels(hers)
+    for (const clip of ['idle', 'walk', 'crouch']) {
+      const { model } = makeCharacter(description, { x: 0, z: 0 })
+      model.anim.actions[clip].play()
+      model.anim.mixer.update(.3)
+      model.mesh.updateMatrixWorld(true)
+      const body = new THREE.Box3()
+      model.mesh.traverse(part => {
+        if (!part.isSkinnedMesh) return
+        part.skeleton.update()
+        body.expandByObject(part, true)
+      })
+      // crouched, her toes sink a little more than a man's, as her bones bend a little otherwise; unfitted, she floated
+      // 20 to 50 cm above the ground
+      assert.ok(Math.abs(body.min.y) < (clip === 'crouch' ? .12 : .08), `${description.model.file} ${clip}: her soles at ${body.min.y} m`)
+    }
+  }
+})

@@ -194,11 +194,35 @@ export const spreadTwist = (clips, share) => !share ? clips : clips.map(clip => 
   return new THREE.AnimationClip(clip.name, clip.duration, tracks)
 })
 
+const hipsTrack = 'mixamorigHips.position'
+
+/**
+ * `clips` of a Mixamo rig with its hips moved `factor` times as far, for a body whose hips stand that many times as high
+ * as those of the rig the clips were made for, so that its feet stay on the ground; the clips as they are at 1.
+ */
+export const scaleHips = (clips, factor) => factor === 1 ? clips : clips.map(clip => {
+  if (!clip.tracks.some(({ name }) => name === hipsTrack)) return clip
+  const scaled = clip.clone()
+  for (const track of scaled.tracks) if (track.name === hipsTrack) track.values = track.values.map(value => value * factor)
+  return scaled
+})
+
+/** `mesh` playing its folder's shared `clips` fitted to its hips, if the rig they were made for had its at `motionHips`. */
+const fitHips = (mesh, clips, motionHips) => {
+  if (!motionHips) return mesh
+  const factor = mesh.getObjectByName('mixamorigHips').position.y / motionHips
+  const scaled = scaleHips(clips, factor)
+  const fitted = new Map(clips.map((clip, i) => [clip, scaled[i]]))
+  mesh.userData.animations = mesh.userData.animations.map(clip => fitted.get(clip) ?? clip)
+  return mesh
+}
+
 /*
 * Handle model load and preparation (scale, rotate, etc.)
 * param object: { file, size, texture, mtl, angle, axis, shouldCenter, shouldAdjustHeight, ... }
   * param.animDict is needed for separate fbx animations; param.clipStarts cuts some of them to begin later (`startClips`);
-  * param.forearmTwist turns the forearms with the hands (`spreadTwist`)
+  * param.forearmTwist turns the forearms with the hands (`spreadTwist`); param.motionHips, the height of the hips of
+  * the rig the shared motions were made for, in its own units, fits them to a body of other proportions (`scaleHips`)
   * param.size sometimes not working, so you must use 'scale'
 * returns a promise that resolves with the { mesh, animations }
 */
@@ -233,10 +257,11 @@ export const loadModel = async(param, { parallelAnimations = false } = {}) => {
                 .then(clips => withMadeClips(spreadTwist(startClips(clips, params.clipStarts), params.forearmTwist), local)),
             ])
             mesh.userData.animations = [...animations, ...mesh.userData.animations]
-            return mesh
+            return fitHips(mesh, animations, params.motionHips)
           }
           params.animations = withMadeClips(spreadTwist(startClips(await loadFbxAnimations(files, clipFolder),
             params.clipStarts), params.forearmTwist), local)
+          return fitHips(await loadFbx(params), params.animations, params.motionHips)
         }
       }
       return loadFbx(params)

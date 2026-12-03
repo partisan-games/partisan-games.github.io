@@ -15,6 +15,8 @@ Trajni spisak otvorenih poslova i ideja; završene stavke se uklanjaju, ovaj dok
 | 8 | [IG-46](#ig-46) | Strelac (lovac) umesto udaljenih vojnika u nekim nivoima | Claude | 📋 TODO |
 | 9 | [AR-12](#ar-12) | Istorijske oznake svake varijacije | Claude | 📋 TODO |
 | 10 | [AR-15](#ar-15) | Jedna boja uniforme i nasumična istrošenost u igri, za sve armije | Claude | 📋 TODO |
+| 11 | [IG-47](#ig-47) | Oštrelj: posle ukrcavanja igrač je mitraljezac na vozu, do cilja | Vlasnik, Claude | 📋 TODO |
+| 12 | [AR-16](#ar-16) | 2D partizanke za igru, kao partizanski strelac | Codex | 📋 TODO |
 
 
 ## Održavanje plana
@@ -59,8 +61,23 @@ Scena iz grupe Others na naslovnoj ([scena](../scenes/physics-vehicle/)); ime i 
 
 U svakom nivou u kom se bore partizani oko 20–25% boraca su žene (vlasnik, 2. 12. 2026); u 3D nivoima to su [3D partizanke](../core3d/actor/derived/ww2/PartisanWomen.js).
 
-- [ ] Popisati nivoe sa partizanima i koliko boraca ima svaki.
-- [ ] Partizanke uvedene u svaki od njih, sa oružjem koje nose njihovi drugovi u tom nivou.
+- [x] Popis 3D nivoa i koliko partizanki ide u svaki (20–25% boraca):
+  - [Bihać](../scenes/bihac/Main.js): 10 drugova lutaju ulicama, od njih 2–3 partizanke;
+  - [Drvar](../scenes/drvar/Main.js): 7 drugova na položajima, od njih 2;
+  - [Jablanica](../scenes/jablanica/Infantry.js): 11 boraca, od njih 2–3;
+  - [Kraljevo](../scenes/kraljevo/Main.js): 6 partizana, od njih 1–2;
+  - [Oštrelj](../scenes/ostrelj/Main.js): oko 20 boraca u vozu, pratnji i masi na peronu, od njih 4–5;
+  - [Spomenici](../scenes/spomeniks/Main.js) imaju samo igrača, a [Crveni krst](../scenes/crveni-krst/Main.js) imenovane logoraše, pa ostaju bez izmene.
+- [x] Partizanke uvedene u svaki od tih nivoa, u podrazumevanoj odeći iz kataloga, sa svojim oružjem i opremom.
+- [ ] 2D nivoi sa partizanima: gotovih 2D partizanki za igru nema, nego samo sirovi crteži u [zene](../assets/images/armies/partizani/vojnici/zene/).
+
+<a id="ar-16"></a>
+### AR-16 · 2D partizanke
+
+Za [IG-45](#ig-45) u 2D nivoima sa partizanima trebaju partizanke spremne za igru. Sirovi crteži su u [zene](../assets/images/armies/partizani/vojnici/zene/), a odeća je kao na [fotografijama partizanki](references/ww2-yu/partizanke/README.md).
+
+- [ ] Nacrtati partizanku istog oblika kao [partizanski strelac](../core/actor/actionArt.js) (`partisanMovement` i `partisanStanding`): pogled sa strane, isti okvir, sidro i visina u pikselima, sa istim redovima i brojem sličica (čučanj i pucanje iz čučnja, ustajanje i pogodak u čučnju, hod, smrt iz čučnja i stojeći, pogodak, a u delu za stajanje mirovanje i pucanje).
+- [ ] Bar dve partizanke različite odeće i oružja (puška, MP40), sačuvane u `assets/images/game-ready/vojnici/` uz izvor i prompt u `assets/images/sources/`.
 
 <a id="ig-46"></a>
 ### IG-46 · Strelac (lovac) kao udaljeni vojnik
@@ -69,6 +86,14 @@ U svakom nivou u kom se bore partizani oko 20–25% boraca su žene (vlasnik, 2.
 
 - [ ] Popisati 3D nivoe u kojima se Nemci vide izdaleka, i koji modeli sada stoje tamo.
 - [ ] Strelac (lovac) uveden u nivoe koje vlasnik izabere, a igra radi i izgleda kao pre.
+
+<a id="ig-47"></a>
+### IG-47 · Oštrelj: odbrana voza
+
+Ideja vlasnika (3. 12. 2026). [Oštrelj](../scenes/ostrelj/Main.js) više nije samo uvod: kad se borci ukrcaju, kamera ne gleda voz kako odlazi, nego počinje nivo. Igrač je mitraljezac na vagonu, a neprijatelji iskaču sa svih strana pruge, kao u [Oslobođenju Beograda](KONTEKST.md#liberation-of-belgrade-otpisani), samo u 3D. Pobeda je kad voz stigne na cilj.
+
+- [ ] Odrediti cilj vožnje, na primer Bihać ili front.
+- [ ] Nivo napravljen po dogovorenom.
 
 <a id="ar-11"></a>
 ### AR-11 · Varijacije uniformi Nemaca

@@ -50,6 +50,7 @@ import { description as sovietPartisan, models as sovietPartisanModels } from '/
 import { description as resistanceFighter, models as resistanceFighterModels } from '/core3d/actor/derived/ww2/ResistanceFighter.js'
 import { description as partisanLowpoly, models as partisanLowpolyModels } from '/core3d/actor/derived/ww2/PartisanLowpoly.js'
 import { variants } from '/core3d/actor/derived/ww2/partisanLooks.js'
+import { danica, milka } from '/core3d/actor/derived/ww2/PartisanWomen.js'
 import Church, { models as churchModels } from '/core3d/actor/buildings/Church.js'
 import Sandbags, { models as sandbagsModels } from '/core3d/actor/buildings/Sandbags.js'
 import { models as drvarPropModels } from '/core3d/actor/buildings/DrvarProp.js'
@@ -107,9 +108,11 @@ export const yardDefenders = [
   { ...reliefLeaders[0], post: { x: 0, z: -1, yaw: Math.PI / 2 } },
   { ...reliefLeaders[1], post: { x: 0, z: 1, yaw: -Math.PI / 2 } },
   { ...reliefLeaders[2], post: { x: -1, z: .4, yaw: Math.PI } },
-  { figure: resistanceFighter, look: variants.oker, post: { x: 1, z: .68, yaw: 0 } },
+  // two of the seven are women (owner, 2026-12-02)
+  // a woman's rifle reaches a little further ahead than a man's, so she kneels a little further from the wall
+  { figure: milka.description, post: { x: 1, z: .68, yaw: 0, inset: comradeInset + .1 } },
   { figure: resistanceFighter, look: variants.indigo, post: { x: .66, z: -1, yaw: Math.PI / 2 } },
-  { figure: partisanLowpoly, look: variants.maslinasti, post: { x: -1, z: -.62, yaw: Math.PI } },
+  { figure: danica.description, post: { x: -1, z: -.62, yaw: Math.PI, inset: comradeInset + .1 } },
 ]
 
 /**
@@ -131,7 +134,7 @@ export default class DrvarScene extends Scene3D {
     const pictures = [parachutistArt.picture, parachuteCollapseArt.picture, parachutistLandingArt.picture, flash.picture]
     const [textures] = await Promise.all([
       Promise.all(pictures.map(loadPixelArt)).then(loaded => new Map(pictures.map((src, i) => [src, loaded[i]]))),
-      requestModels([...sovietPartisanModels, ...resistanceFighterModels, ...partisanLowpolyModels, ...churchModels, ...sandbagsModels, ...ju52Models,
+      requestModels([...sovietPartisanModels, ...resistanceFighterModels, ...partisanLowpolyModels, ...milka.models, ...danica.models, ...churchModels, ...sandbagsModels, ...ju52Models,
         ...coverSoldierModels, ...townHouseModels, ...warTraceModels, ...drvarPropModels, ...treeModels]),
     ])
     // a newer start ended this scene while its pictures loaded: they are its alone, so it frees them

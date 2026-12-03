@@ -10,6 +10,7 @@ import { description as partisan } from '/core3d/actor/derived/ww2/Partisan.js'
 import { description as partisanAim } from '/core3d/actor/derived/ww2/PartisanAim.js'
 import { description as partisanLowpoly } from '/core3d/actor/derived/ww2/PartisanLowpoly.js'
 import { description as sovietPartisan } from '/core3d/actor/derived/ww2/SovietPartisan.js'
+import { partisanWomen, wornModels } from '/core3d/actor/derived/ww2/PartisanWomen.js'
 import withClips, { modelsOf } from '/core3d/actor/characters/withClips.js'
 import { sample } from '/core3d/helpers.js'
 import { requestModels } from '/core3d/assets/models.js'
@@ -66,8 +67,10 @@ const posters = [
 
 const textures = ['ruin-01.jpg', 'ruin-02.jpg', 'ruin-03.jpg', 'ruin-04.jpg', 'ruin-back.jpg', 'warehouse.jpg']
 
-/** The comrades, who only stand and wander the streets. */
+/** The comrades, who only stand and wander the streets, and the women among them, three of the ten. */
 const comrades = [partisan, partisanAim, partisanLowpoly, sovietPartisan].map(description => withClips(description, ['idle', 'walk', 'run']))
+const women = partisanWomen.slice(0, 3)
+const womenComrades = women.map(({ description }) => withClips(description, ['idle', 'walk', 'run']))
 
 export default class LiberatedCityScene extends Scene3D {
   constructor() {
@@ -75,7 +78,7 @@ export default class LiberatedCityScene extends Scene3D {
   }
 
   async init() {
-    await requestModels([...resistanceFighterModels, ...modelsOf(comrades)])
+    await requestModels([...resistanceFighterModels, ...modelsOf([...comrades, ...womenComrades]), ...wornModels(women)])
     const floor = createFloor({ file: 'terrain/ground.jpg' })
     this.addMesh(floor)
     this.addMesh(createSun({ pos: [50, 100, 50], intensity: 2 * Math.PI }))
@@ -95,7 +98,7 @@ export default class LiberatedCityScene extends Scene3D {
     // comrades wander the streets
     for (let i = 0; i < 10; i++) {
       const { x, z } = coords.pop()
-      const comrade = makeCharacter(sample(comrades), { x, z, ...world })
+      const comrade = makeCharacter(womenComrades[i] ?? sample(comrades), { x, z, ...world })
       this.controllers.push(new CharacterAI(comrade.body, { way: 'wander' }))
       this.add(comrade.body, comrade.model)
     }

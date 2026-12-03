@@ -26,7 +26,7 @@ import Defenders, { defenderModels } from './Defenders.js'
 import { gunner } from './Gunner.js'
 import Crew, { memberHealth, models as crewModels, stations } from '/core3d/actor/artillery/Crew.js'
 import GunHit from '/core3d/actor/artillery/GunHit.js'
-import Infantry, { allyFire, exposure } from './Infantry.js'
+import Infantry, { allyFire, exposure, models as womenModels } from './Infantry.js'
 import { infantryModels } from '/core3d/actor/derived/ww2/partisanLooks.js'
 import Tracers from './Tracers.js'
 import SurrenderChoice from './SurrenderChoice.js'
@@ -71,7 +71,7 @@ export default class CannonScene extends Scene3D {
   }
 
   async init() {
-    await requestModels([...new Set([...cannonModels, ...crewModels, ...infantryModels, ...defenderModels])], { parallelAnimations: true })
+    await requestModels([...new Set([...cannonModels, ...crewModels, ...infantryModels, ...womenModels, ...defenderModels])], { parallelAnimations: true })
     // the keyboard also tracks a held pointer, which charges the shot on touch screens too; the fire button there
     // stands for Space, held to charge and let go to fire
     // it faces the fort, down -z

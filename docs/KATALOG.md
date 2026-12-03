@@ -59,7 +59,7 @@ Odeljci, odozgo, a bitno ide pre ukrasa (vlasnik, 3. 12. 2026):
 | Pucanje | Pucanja pod svojim imenima (`down`, `drop`, `behind`). |
 | Animacija | Brzine i „Prati kamerom”. |
 | Zdravlje | Traka zdravlja. |
-| Info | Preklopni deo sa performansama i [uniformom](#uniforma-i-pripadnost), zatvoren na početku. |
+| Info | Preklopni deo, zatvoren na početku: kod svakog 3D objekta obavezno prvo „Visina”, izmerena na modelu kakav stoji u igri (kod lika samo telo, bez opreme), a kad je poza menja, iza nje nominalna visina modela, „1,76 m (nom. 1,80)”, pa performanse i [uniforma](#uniforma-i-pripadnost). |
 
 - **Preklopni deo unutar odeljka** („Pozicioniranje”) otvara se u njemu, bez svog okvira i razmaka (vlasnik, 3. 12. 2026). Lista delova u njemu postoji samo kad ih ima više od jednog. Ispod klizača dole levo je dugme „Vrati sve”, koje sve klizače dela vraća na početak, a dole desno „Kopiraj”. Preklopni delovi ostaju otvoreni ili zatvoreni kako ih je gledalac ostavio dok je katalog otvoren.
 - **Bez opisa.** Panel nema pasuse sa opisima: ime stavke navodi model, kao „Bombarder Avro Lancaster”.

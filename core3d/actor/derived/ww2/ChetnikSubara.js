@@ -5,7 +5,7 @@ import { outfitTexture } from '/core3d/actor/characters/dressFighter.js'
 import { mg34 } from '/core3d/actor/weaponModels.js'
 import armedWith from '/core3d/actor/characters/armedWith.js'
 import { modelsOf } from '/core3d/actor/characters/withClips.js'
-import { nikoletina } from './SovietPartisan.js'
+import { nikoletina, sovietPartisanModel } from './SovietPartisan.js'
 
 // Rings are in the source FBX's coordinates: height, forward, across.
 const furRings = [
@@ -170,7 +170,7 @@ export function subaraLooks(figure, scope) {
   }
 }
 
-export const description = armedWith({ ...nikoletina, dress: dressWithSubara }, mg34)
+export const description = armedWith({ ...nikoletina, model: sovietPartisanModel, dress: dressWithSubara }, mg34)
 
 /** Nikoletina with the older MG 34 in place of his MG 42. */
 export const models = modelsOf([description])

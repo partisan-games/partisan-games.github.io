@@ -6,19 +6,29 @@ import { beltGrenades } from './BeltGrenade.js'
 import { models as holsterModels, wearHolster } from './PistolHolster.js'
 import { packOn } from './CapturedPack.js'
 import { accessory, wearAccessory } from '/core3d/actor/characters/accessories.js'
+import dressFighter from '/core3d/actor/characters/dressFighter.js'
+
+/**
+ * How high the hips of the men's rig stand, for which the shared motions were made, in its own units, as those of
+ * `resistance-fighter/model.fbx`; a woman's lower hips move by the motions in proportion, or she would float above the
+ * ground.
+ */
+const motionHips = 140.67
 
 /**
  * Women of the Partisans, on models of women rigged in Mixamo (owner, 2026-12-01). Each wears the clothes of the
  * photograph of the women of the Fourth Proletarian Brigade, summer 1942: men's shirts, a waistcoat or a jacket over
  * them and dark trousers, in the colours of `docs/references/ww2-yu/partizanke`. The clothes are the model's own,
- * recoloured on its texture; a look names, for each recoloured material, its texture; `shape` adds to its model.
+ * recoloured on its texture; a look names, for each recoloured material, its texture; `shape` adds to its model. She
+ * is dressed in her first look, as a game shows her, the catalogue's default.
  */
 const woman = (folder, looks, shape = {}) => {
-  const model = { ...resistance.model, file: `${folder}/model.fbx`, size: 1.68, ...shape }
-  const description = { ...resistance, model, twoHandedWeapon: rifle }
+  const model = { ...resistance.model, file: `${folder}/model.fbx`, size: 1.68, motionHips, ...shape }
   const outfits = Object.fromEntries(Object.entries(looks).map(([id, { name, materials }]) => [id, {
     name, outfit: Object.fromEntries(Object.entries(materials).map(([material, file]) => [material, `${folder}/${file}`])),
   }]))
+  const [first] = Object.values(outfits)
+  const description = { ...resistance, model, twoHandedWeapon: rifle, dress: mesh => dressFighter(mesh, first.outfit) }
   return { models: [model, rifle], description, looks: outfits }
 }
 
@@ -175,3 +185,12 @@ export const mira = capped(wearing(carrying(holding(playingAs(woman('woman-suit'
 ]), mp40), accessory('futrola', 'Futrola', holsterModels, mesh => wearHolster(mesh, { around: -.7 }))), {
   look: 'sutjeska', fit: 1.05, back: 0, shift: { size: .93, up: -.018, forward: .002 }, tuckHair: true,
 })
+
+/**
+ * The women among the fighters of every level in which the Partisans fight, a fifth to a quarter of them (owner,
+ * 2026-12-02), each as a game shows her.
+ */
+export const partisanWomen = [milka, danica, jela, zora, mira]
+
+/** What a game loads besides the models of `women`'s descriptions: what they wear. */
+export const wornModels = women => [...new Set(women.flatMap(({ accessories = [] }) => accessories.flatMap(({ models }) => models)))]

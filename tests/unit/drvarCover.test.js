@@ -103,7 +103,8 @@ test('all seven comrades keep their boots grounded and their crouching poses ins
     return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
   const { default: DrvarScene, yardDefenders } = await import('/scenes/drvar/Main.js')
-  await requestModels([...coverSoldierModels, ...rifleman.models, ...partisan.models, ...gunner.models])
+  const { danica, milka } = await import('/core3d/actor/derived/ww2/PartisanWomen.js')
+  await requestModels([...coverSoldierModels, ...rifleman.models, ...partisan.models, ...gunner.models, ...milka.models, ...danica.models])
   assert.equal(yardDefenders.length, 7)
   const positions = []
   for (const defender of yardDefenders) {
@@ -125,8 +126,11 @@ test('all seven comrades keep their boots grounded and their crouching poses ins
     view.mesh.traverse(part => {
       if (part.isSkinnedMesh) skin.expandByObject(part, true)
     })
-    // crouched under the 1.1 m wall, but the machine gunner, who aims over it as he fires (owner, 2026-12-02)
-    assert.ok(Math.abs(skin.min.y) < .05 && skin.max.y < 1.15, `${figure.model.file}: ${skin.min.y} to ${skin.max.y}`)
+    // crouched under the 1.1 m wall, but the machine gunner, who aims over it as he fires (owner, 2026-12-02), and is
+    // a little taller than the others (owner, 2026-12-03)
+    // a woman's toes sink a little into the ground as she crouches, as her bones bend a little otherwise than a man's
+    const sinks = figure.model.motionHips ? .12 : .05
+    assert.ok(Math.abs(skin.min.y) < sinks && skin.max.y < 1.2, `${figure.model.file}: ${skin.min.y} to ${skin.max.y}`)
     const checkWall = () => {
       view.mesh.updateMatrixWorld(true)
       const point = new Vector3()

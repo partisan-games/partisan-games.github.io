@@ -5,9 +5,15 @@ import dressNikoletina from './nikoletinaLook.js'
 
 const animDict = { hit: 'Hit Reaction', dead: 'Dying' }
 
-/** Nikoletina as a body, carrying and firing as whatever he holds. */
-export const nikoletina = { animDict, dress: dressNikoletina,
-  model: { file: 'soviet-partisan/model.fbx', prefix: 'character/soldier/', animDict, angle: Math.PI, size: 1.8 } }
+/** His model as the other men's, 1.8 m before any pose. */
+export const sovietPartisanModel = { file: 'soviet-partisan/model.fbx', prefix: 'character/soldier/', animDict, angle: Math.PI,
+  size: 1.8 }
+
+/**
+ * Nikoletina as a body, carrying and firing as whatever he holds; a machine gunner, a little taller than the average
+ * man (owner, 2026-12-03), about 1.82 m as he stands.
+ */
+export const nikoletina = { animDict, dress: dressNikoletina, model: { ...sovietPartisanModel, size: 1.86 } }
 
 const degree = Math.PI / 180
 

@@ -270,9 +270,16 @@ function drawPanel() {
       </fieldset>` : ''}
     ${animationButtons(stage)}
     ${isCombatBody(block) ? healthBar(block) : ''}
-    ${infoSection([...blockStats(block, shownFirearm(story, look, weapon)),
+    ${infoSection([...stage.heightOf ? [['Visina', heightText(stage.heightOf(block))]] : [],
+    ...blockStats(block, shownFirearm(story, look, weapon)),
     ...uniformRows(story, look, story.lookOptions?.map(chosenOf))], infoOpen)}
   `
+}
+
+/** A block's height as it stands, with its model's own after it where its pose makes them differ (owner, 2026-12-03). */
+function heightText({ real, nominal } = { real: 0, nominal: 0 }) {
+  const metres = value => number(value, 2)
+  return metres(real) === metres(nominal) ? `${metres(real)} m` : `${metres(real)} m (nom. ${metres(nominal)})`
 }
 
 /** The real values of the gun the shown look carries: the chosen weapon's, none bare hands, or its look's or story's. */

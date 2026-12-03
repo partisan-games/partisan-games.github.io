@@ -153,6 +153,31 @@ export default class Stage3D extends Scene3D {
     }
   }
 
+  /**
+   * How tall `block` is, in metres, measured on its visible mesh: a figure's own skinned body, not what it carries or
+   * wears over it, `real` as it stands in the game and `nominal` as its model is made, before any pose; anything else
+   * the whole of it, both the same.
+   */
+  heightOf(block) {
+    const mesh = this.meshOf(block)
+    if (!mesh) return
+    mesh.updateMatrixWorld(true)
+    const skins = []
+    mesh.traverseVisible(child => child.isSkinnedMesh && skins.push(child))
+    if (!skins.length) {
+      const box = new Box3().setFromObject(mesh, true)
+      return box.isEmpty() ? undefined : { real: box.max.y - box.min.y, nominal: box.max.y - box.min.y }
+    }
+    const posed = new Box3(), made = new Box3()
+    for (const skin of skins) {
+      skin.skeleton.update()
+      posed.expandByObject(skin, true)
+      if (!skin.geometry.boundingBox) skin.geometry.computeBoundingBox()
+      made.union(skin.geometry.boundingBox.clone().applyMatrix4(skin.matrixWorld))
+    }
+    return { real: posed.max.y - posed.min.y, nominal: made.max.y - made.min.y }
+  }
+
   /** What shows `block`: its own mesh, or its view's. */
   meshOf(block) {
     return block.mesh ?? this.children.find(child => child.body === block)?.mesh
