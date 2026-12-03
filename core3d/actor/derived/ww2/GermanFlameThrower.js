@@ -1,5 +1,5 @@
 import { flameGun } from '/core3d/actor/weaponModels.js'
-import { blackStriped } from '/core/actor/uniforms.js'
+import { waffenSSField } from '/core/actor/uniforms.js'
 import { gunner } from './GermanMachineGunner.js'
 
 const animDict = {
@@ -19,6 +19,6 @@ const meshModel = { ...gunner.model, animDict }
 export const models = [meshModel, flameGun]
 
 /** How it looks, sounds and acts, for a character made of a body and its model; it does not turn while it burns. */
-export const description = { firearm: 'flammenwerfer35', uniform: blackStriped, model: meshModel, animDict, twoHandedWeapon: flameGun, attackSound: 'fire-swoosh.mp3',
+export const description = { firearm: 'flammenwerfer35', uniform: waffenSSField, model: meshModel, animDict, twoHandedWeapon: flameGun, attackSound: 'fire-swoosh.mp3',
   flame: { weaponMuzzle: true }, dress: gunner.dress,
   body: { speed: 1.8, reach: 7, turnWhileAttack: false } }

@@ -43,6 +43,9 @@ const tuningOf = (story, part, weapon) => {
   return tunings.get(key)
 }
 const chosenPart = story => chosenParts.get(story) ?? story.tuning[0]
+/** The choice made in each of the lists of a story's looks, `lookOptions`, kept while the catalogue is open; the first at first. */
+const chosenOptions = new Map()
+const chosenOf = option => chosenOptions.get(option) ?? option.choices[0]
 
 /** Plays `stage` at the chosen speed: its loop gets that share of each frame's time. */
 function slowable(stage) {
@@ -59,7 +62,7 @@ const animationButtons = stage => /* html */`
   </fieldset>`
 
 /** Makes the story in the address anew; another story than the one shown starts facing its own way. */
-async function show({ restart = false } = {}) {
+async function show({ restart = false, remake = false } = {}) {
   const turn = ++asked
   const previous = shown
   const { kind, story, look, weapon } = find(location.hash.slice(1))
@@ -68,7 +71,7 @@ async function show({ restart = false } = {}) {
   // a look of another block is another actor, made anew, and so is one with another gun, which brings its own clips
   const sameBlock = (previous?.look?.block ?? story.block) === (look?.block ?? story.block)
   const sameGun = previous?.look?.value?.weapon === look?.value?.weapon
-  if (!restart && previous?.story === story && previous.look !== look && previous.weapon === weapon && sameBlock && sameGun
+  if (!restart && !remake && previous?.story === story && previous.look !== look && previous.weapon === weapon && sameBlock && sameGun
     && previous.stage.setLook) {
     previous.stage.setLook(look?.value)
     previous.look = look
@@ -95,7 +98,8 @@ async function show({ restart = false } = {}) {
   const stage = new Stage({ pxPerMeter: story.pxPerMeter, previewPixelsPerMeter: soldierPreviewScale(kind, story) })
   // a 3D block waits for its models
   await stage.init()
-  const block = await story.create(stage, way, look?.value, weapon?.value)
+  const block = await story.create(stage, way, look?.value, weapon?.value,
+    Object.fromEntries(story.lookOptions?.map(option => [option.id, chosenOf(option).value]) ?? []))
   if (stage instanceof Stage2D) await stage.imagesLoaded()
   if (turn !== asked) return stage.end()
   // a block with none of its game's controls gets the standard ones
@@ -136,11 +140,18 @@ const hitButton = block => isCombatBody(block) ? '<button data-hit>hit</button>'
 const healthBar = ({ health }) => /* html */`
   <label class="catalog-health">Zdravlje: ${number(health.maximum, 1)} <progress data-health max="${health.maximum}" value="${health.current}"></progress></label>`
 
-/** The looks of a block drawn in several ways, as the markings of a plane, the one shown pressed; each has an address. */
+/**
+ * The looks of a block drawn in several ways, as the markings of a plane, the one shown pressed; each has an address.
+ * Under them a list for each choice its every look has, as a soldier's unit and face, the one chosen selected.
+ */
 const lookButtons = (kind, story, current, weapon) => /* html */`
   <fieldset>
     <legend>${story.lookLabel ?? 'Izgled'}</legend>
     ${story.looks.map(look => `<button data-look="${addressOf(kind, story, look, weapon)}" aria-pressed="${look === current}">${look.name}</button>`).join('')}
+    ${(story.lookOptions ?? []).map(option => `<label class="catalog-option">${option.name}
+      <select data-look-option="${option.id}">
+        ${option.choices.map(choice => `<option value="${choice.id}"${choice === chosenOf(option) ? ' selected' : ''}>${choice.name}</option>`).join('')}
+      </select></label>`).join('')}
   </fieldset>`
 
 /** The weapons a block can hold whatever it wears, the one held pressed; each has an address. */
@@ -199,7 +210,8 @@ function drawPanel() {
       </fieldset>` : ''}
     ${animationButtons(stage)}
     ${isCombatBody(block) ? healthBar(block) : ''}
-    ${infoSection([...blockStats(block, shownFirearm(story, look, weapon)), ...uniformRows(story, look)], infoOpen)}
+    ${infoSection([...blockStats(block, shownFirearm(story, look, weapon)),
+    ...uniformRows(story, look, story.lookOptions?.map(chosenOf))], infoOpen)}
   `
 }
 
@@ -325,7 +337,15 @@ panel.addEventListener('dblclick', event => {
 
 // another part to tune shows its own controls
 panel.addEventListener('change', event => {
-  if (!('tunePart' in event.target.dataset) || !shown) return
+  if (!shown) return
+  // another choice of a look's list dresses the block anew, seen as it was
+  const { lookOption } = event.target.dataset
+  if (lookOption) {
+    const option = shown.story.lookOptions.find(({ id }) => id === lookOption)
+    chosenOptions.set(option, option.choices.find(({ id }) => id === event.target.value))
+    return show({ remake: true })
+  }
+  if (!('tunePart' in event.target.dataset)) return
   chosenParts.set(shown.story, shown.story.tuning.find(({ id }) => id === event.target.value))
   drawPanel()
 })

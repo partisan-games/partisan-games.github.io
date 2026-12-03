@@ -10,9 +10,22 @@ textures in it are made again by
 FELDGRAU = (0x40, 0x43, 0x3B)
 
 # the grey olive of the JNA, SMB, which has no official colour: the project's own, the middle tone of the simple German
-# rifleman's pixel art cloth as drawn (owner, 2026-12-03)
+# rifleman's pixel art cloth as drawn (owner, 2026-12-03); the grey olive of the Royal Yugoslav Army's M1922, as worn
+# by the chetniks, is the same (owner, 2026-12-03)
 SMB = (0x57, 0x56, 0x44)
 # its alternative, a little lighter, 0x5f5c4b, the colour of Sava's former SMB blouse
 
+# the grey green of the Royal Italian Army's field uniform in Europe, grigioverde (owner, 2026-12-03), as Olive Grey,
+# FS 34096, of the uniform table of https://paolomarcucci.com/2023/06/regio-esercito-colors-in-wwii: a modeller's
+# match, as the army had no colour chart
+GRIGIOVERDE = (0x3F, 0x56, 0x4D)
+
 # a cold light grey white, of the partisans' winter whites, Sava's snow look (owner, 2026-12-03)
 SNOW = (0xCF, 0xD1, 0xCB)
+
+# the olive of Sava's pixel art blouse, the middle tone of its cloth as drawn (owner, 2026-12-03): his own picture
+# keeps it, as no texture is made from it
+OLIVE = (0x50, 0x53, 0x2D)
+
+# the brown of Sava's brown look, as the flat brown of his blouse, smedji of core3d/actor/derived/ww2/partisanLooks.js
+BROWN = (0x66, 0x55, 0x41)

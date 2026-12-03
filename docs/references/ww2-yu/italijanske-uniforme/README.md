@@ -2,6 +2,8 @@
 
 Za novi art koristi se sivozeleni poljski komplet običnog vojnika, ne tropski komplet, oficirska uniforma, Alpini ili Bersaglieri. Za opštu siluetu šlema pregledana je [fotografija iz Jablanice](../cetnicke-uniforme/jablanica-1943.jpg): Italijani su u prednjem redu. Crno-bela fotografija ne potvrđuje boju.
 
+Vojska nije imala kartu boja, pa je sivozelena (*grigioverde*) u [uniform_colors.py](../../../../scripts/uniform_colors.py) zadata kao #3F564D, „Olive Grey” FS 34096 iz [modelarske tabele](https://paolomarcucci.com/2023/06/regio-esercito-colors-in-wwii) za uniforme u Evropi; „Grigio Verde” iste tabele je boja vozila.
+
 ## Izvori i granice dokaza
 
 | Izvor | Šta potvrđuje | Ograničenje i lokalna kopija |

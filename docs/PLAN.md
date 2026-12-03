@@ -71,7 +71,12 @@ U svakom nivou u kom se bore partizani oko 20–25% boraca su žene (vlasnik, 2.
 <a id="ar-11"></a>
 ### AR-11 · Varijacije uniformi Nemaca
 
-Nemački likovi dobijaju varijacije uniformi u raznim bojama, ali samo one koje su istorijski moguće za svakog od njih (vlasnik, 2. 12. 2026), po [mapi uniformi](UNIFORME.md). Pešadijski strelac, SS vojnik i SS strelac već imaju feldgrau.
+Nemački likovi dobijaju varijacije uniformi u raznim bojama, ali samo one koje su istorijski moguće za svakog od njih (vlasnik, 2. 12. 2026), po [mapi uniformi](UNIFORME.md). Pešadijski strelac, Strelac (lovac), SS mitraljezac i SS strelac već imaju feldgrau.
+
+Cilj je da svaki nemački lik ima standardnu varijaciju, feldgrau, a neki i maskirnu (vlasnik, 3. 12. 2026). SD agent je u civilnom odelu, pa ga cilj ne obuhvata.
+
+- [ ] Standardna feldgrau varijacija za SS oficira, jedinog bez nje: sada nosi crni kožni mantil sa partijskom trakom.
+- [ ] Maskirna varijacija za likove za koje je istorijski moguća; SS mitraljezac i SS strelac je već imaju.
 
 - [ ] **Vlasnik:** pregledati [SMB varijaciju Pešadijskog strelca](http://localhost:8080/pages/catalog.html#3d/vojnici/nemci/pesadijski-strelac/smb) u katalogu. Tkanina je u SMB boji projekta iz [uniform_colors.py](../scripts/uniform_colors.py), a po zahtevu vlasnika docrtana je kratka tamnosmeđa kosa koja razlikuje varijaciju prema [pravilu arta](ART.md). [Priprema boje](../assets/images/sources/nemci/german-soldier-pixel-art/brown-olive-local.json), [izvor i prompt za kosu](../assets/images/sources/nemci/german-soldier-pixel-art/hair-generation.json) i [pregled glave sa četiri strane](../assets/images/sources/nemci/german-soldier-pixel-art/hair-preview.webp) su sačuvani. Proveriti kosu uz uši, kapu i potiljak u pokretu; izvorna feldgrau tekstura je sačuvana.
   Docrtano je i zrelije lice sa pretećim izrazom: [izvor, promptovi i projekcija](../assets/images/sources/nemci/german-soldier-pixel-art/face-stern-generation.json), [pregled spreda i sa strane](../assets/images/sources/nemci/german-soldier-pixel-art/face-stern-fixed-preview.webp). Vlasnik proverava i oči, usta i prelaz teksture ka profilima; postojeća geometrija glave ograničava oblik lica.
@@ -83,7 +88,42 @@ Predlozi, po izgledu lika u katalogu (SD agent je u civilnom odelu, pa nema vari
 | Lik | Sada | Istorijski moguće varijacije |
 |---|---|---|
 | Pešadijski strelac | feldgrau i SMB, brdska kapa | 1. Svetla [tropska](UNIFORME.md#uniforme-pojedinih-jedinica), kao 92. grenadirski puk u Jugoslaviji. |
-| SS vojnik (mitraljezac) | crna i feldgrau, SS rune | 1. [Maskirna bluza](UNIFORME.md#maskirne-uniforme-i-navlake) preko feldgrau pantalona, kao Prinz Eugen 1942–1943. 2. [Bela zimska navlaka](UNIFORME.md#zimske-uniforme-i-šinjeli), samo za nivo sa snegom. |
+| SS mitraljezac | feldgrau sa oznakama „Prinz Eugena” i maskirna bluza i navlaka šlema u Platanen šari uz feldgrau pantalone | 1. [Bela zimska navlaka](UNIFORME.md#zimske-uniforme-i-šinjeli), samo za nivo sa snegom. |
 | Strelac (lovac) | feldgrau, lovačka oznaka | 1. [Letnji komplet lovaca](UNIFORME.md#letnje-uniforme), svetliji, kao 118. lovačka divizija u Kotoru 1943. 2. Maskirna bluza preko feldgrau pantalona. 3. [Bela zimska navlaka](UNIFORME.md#zimske-uniforme-i-šinjeli), samo za nivo sa snegom. |
 | SS oficir | crni kožni mantil, kapa sa štitnikom | 1. Feldgrau šinjel oficira Waffen-SS. 2. Sivozeleni kožni mantil, kakve su oficiri nosili uz crne. |
-| SS strelac | sivi, feldgrau i SMB dugi šinjel, šlem | 1. [Bela zimska navlaka](UNIFORME.md#zimske-uniforme-i-šinjeli) preko šinjela, samo za nivo sa snegom. |
+| SS strelac | feldgrau dugi šinjel sa oznakama „Prinz Eugena” i šlem; šinjel i navlaka šlema u Platanen šari | 1. [Bela zimska navlaka](UNIFORME.md#zimske-uniforme-i-šinjeli) preko šinjela, samo za nivo sa snegom. |
+
+<a id="ar-13"></a>
+### AR-13 · Objedinjen izbor Italijana u katalogu
+
+Italijani se u katalogu biraju kroz lice, uniformu i oružje, a ne kao zasebna stavka za svaku varijaciju (vlasnik, 3. 12. 2026). Sada je svaki od deset vojnika „Murge” zasebna stavka, sa jednim licem, jednom odećom i jednim oružjem ([italianNames](../catalog/stories/characters3d.js)).
+
+Vojnik se sastavlja od četiri nezavisna izbora (vlasnik, 3. 12. 2026). To su lice (jedan od deset portreta), oprema (torbice, šinjel, torba ili ćebe), rod sa oznakama na kragni i oružje. Rod je pešadija ili mitraljeski bataljon i zapisan je kao jedinica, kao [„Prinz Eugen”](../core3d/actor/derived/ww2/ssUnits.js). Sada sve to vezuje jedan paket u [italianLooks](../core3d/actor/derived/ww2/italianLooks.js). Igra mora da nastavi da radi kao do sada (vlasnik, 3. 12. 2026): [Jablanica](../scenes/jablanica/Defenders.js) i [minobacačka posada](../core3d/actor/artillery/MortarCrew.js) zadržavaju svoje vojnike kao imenovane kombinacije tih izbora.
+
+- [ ] Italijanski izgled razložen na lice, opremu, rod i oružje, a postojeći vojnici zadržani kao imenovane kombinacije; Jablanica i minobacačka posada izgledaju i rade kao pre.
+- [ ] Italijanski vojnici objedinjeni u jednu stavku kataloga sa izborom lica, opreme, roda i oružja, kao kod SS mitraljesca.
+
+<a id="ar-14"></a>
+### AR-14 · Isti izbor za partizane i ostale likove
+
+Partizani i ostali likovi standardizuju se isto kao Italijani u [AR-13](#ar-13) (vlasnik, 3. 12. 2026). Svaki lik se sastavlja od nezavisnih izbora lica, odeće, jedinice sa oznakama i oružja. Stavke kataloga spajaju se u jednu sa tim izborima samo uz potvrdu vlasnika za svako spajanje (vlasnik, 3. 12. 2026). Igre i dalje rade kao do sada, a postojeći likovi u nivoima ostaju kao imenovane kombinacije.
+
+- [ ] Partizani razloženi na izbore; njihove stavke kataloga spojene tamo gde vlasnik potvrdi.
+- [ ] Ostali likovi razloženi na izbore; njihove stavke kataloga spojene tamo gde vlasnik potvrdi.
+
+<a id="ar-12"></a>
+### AR-12 · Istorijske oznake svake varijacije
+
+Svaka varijacija uniforme nosi istorijske oznake svoje vojske (vlasnik, 3. 12. 2026), po [oznakama jedinica](UNIFORME.md#oznake-jedinica). Nemci dobijaju standardne uniforme, feldgrau i maskirnu, i po potrebi još neku, a oznake jedinice se dodaju kad ih zatraži igra ili nivo i moraju biti podesive (vlasnik, 3. 12. 2026): jedinica je zapis svojih oznaka po mestima uniforme, podrazumevano [„Prinz Eugen”](../core3d/actor/derived/ww2/ssUnits.js), a nivo može da zada drugu, na obe varijacije. Spisak je po teksturama u katalogu:
+
+| Lik · varijacija | Sada ima | Nedostaje |
+|---|---|---|
+| Pešadijski strelac · feldgrau i SMB | ništa | runolist na kapi i desnom rukavu, orao na grudima, trake na kragni |
+| Strelac (lovac) · feldgrau i SMB | ševron Gefreitera, hrastovo lišće | orao na grudima, trake na kragni |
+| SS mitraljezac · feldgrau | Odal runa na desnoj kragni, SS orao na levoj nadlaktici, SS rune i štit stranke na šlemu | čin na levoj kragni |
+| SS strelac · feldgrau i maskirna | Odal runa na desnoj kragni; u feldgrau i SS orao na levoj nadlaktici, SS rune i štit stranke na šlemu | čin na levoj kragni |
+
+SS mitraljezac u maskirnoj bluzi istorijski je bez oznaka, a SS oficir već ima svoje.
+
+- [ ] Proveriti petokrake partizana, kokarde četnika i mostrine Italijana na svim varijacijama.
+- [ ] Dodati oznake iz tabele.

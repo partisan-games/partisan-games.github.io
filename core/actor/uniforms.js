@@ -48,29 +48,46 @@ export const germanJumpHarness = {
   reference: { title: 'Padobranske uniforme', href: '../docs/UNIFORME.md#padobranske-uniforme' },
 }
 
-export const germanArmbandField = {
-  name: 'Poljska uniforma sa partijskom trakom', army: 'Nemačka vojska',
-  note: 'Sivozelena bluza, crvena partijska traka na rukavu, kaplarska pruga i šlem sa orlom Wehrmachta i trobojkom. SS oznake se ne vide, a traka ne pripada borbenoj uniformi.',
-  reference: germanField.reference,
+/** The SS rifleman's greatcoat in feldgrau with the badges of Prinz Eugen (owner, 2026-12-03). */
+export const waffenSSGreatcoat = {
+  name: 'Šinjel Waffen-SS (feldgrau)', army: 'Waffen-SS', unit: '7. SS dobrovoljačka brdska divizija „Prinz Eugen”',
+  note: 'Feldgrau šinjel i šlem, Odal runa na desnoj kragni, SS orao na levom rukavu, SS rune i štit stranke na šlemu; oznake druge jedinice zadaje nivo.',
+  reference: { title: 'Oznake jedinica', href: '../docs/UNIFORME.md#oznake-jedinica' },
 }
 
-/** The SS machine gunner's tunic and trousers recoloured feldgrau (owner, 2026-12-02), his black SS collar patches kept. */
+/** The SS rifleman's greatcoat and helmet cover in the plane tree pattern, with the badges of Prinz Eugen (owner, 2026-12-03). */
+export const waffenSSGreatcoatCamouflage = {
+  name: 'Šinjel i navlaka šlema Waffen-SS (Platanen)', army: 'Waffen-SS', unit: '7. SS dobrovoljačka brdska divizija „Prinz Eugen”',
+  note: 'Šinjel i navlaka šlema u letnjoj Platanen šari, Odal runa na desnoj i prazna oznaka vojnika na levoj kragni; oznake druge jedinice zadaje nivo.',
+  reference: { title: 'Maskirne uniforme i navlake', href: '../docs/UNIFORME.md#maskirne-uniforme-i-navlake' },
+}
+
+/**
+ * The SS machine gunner's tunic and trousers recoloured feldgrau (owner, 2026-12-02), with the badges of Prinz Eugen
+ * (owner, 2026-12-03).
+ */
 export const waffenSSField = {
   name: 'Jednobojna poljska uniforma Waffen-SS (feldgrau)', army: 'Waffen-SS',
-  candidates: '7. SS dobrovoljačka brdska divizija „Prinz Eugen”',
-  note: 'Sivozelena bluza, pantalone i šlem, sa crnim SS oznakama na kragni i bez partijske trake.',
-  reference: germanField.reference,
+  unit: '7. SS dobrovoljačka brdska divizija „Prinz Eugen”',
+  note: 'Sivozelena bluza, pantalone i šlem, Odal runa na desnoj kragni, SS orao na levom rukavu, SS rune na desnoj i štit stranke na levoj strani šlema, bez partijske trake; oznake druge jedinice zadaje nivo.',
+  reference: { title: 'Oznake jedinica', href: '../docs/UNIFORME.md#oznake-jedinica' },
+}
+
+/**
+ * The SS machine gunner in the Waffen-SS smock of the summer plane tree pattern over feldgrau trousers (owner,
+ * 2026-12-03).
+ */
+export const waffenSSCamouflage = {
+  name: 'Maskirna bluza i navlaka šlema Waffen-SS (Platanen) uz feldgrau pantalone', army: 'Waffen-SS',
+  unit: '7. SS dobrovoljačka brdska divizija „Prinz Eugen”',
+  note: 'Bluza i navlaka šlema u letnjoj Platanen šari, feldgrau pantalone, kragna bluze sa Odal runom na desnoj strani preko maskirne bluze, bez partijske trake; oznake druge jedinice zadaje nivo.',
+  reference: { title: 'Maskirne uniforme i navlake', href: '../docs/UNIFORME.md#maskirne-uniforme-i-navlake' },
 }
 
 export const blackSS = {
   name: 'Crna uniforma sa partijskom trakom', army: 'SS',
   note: 'Crna bluza, crvena partijska traka i kapa sa orlom; liči na crnu paradnu SS uniformu, ne na borbenu odeću. Oznake jedinice se ne vide.',
   reference: { title: 'Mapa uniformi i oznaka', href: '../docs/UNIFORME.md' },
-}
-
-export const blackStriped = {
-  ...blackSS, name: 'Crna uniforma sa trakom i crvenim štraftom',
-  note: 'Crna bluza sa partijskom trakom i odlikovanjima, a na pantalonama crveni generalski štraft: izmišljena kombinacija, bez istorijskog uzora.',
 }
 
 export const civilianSuit = {

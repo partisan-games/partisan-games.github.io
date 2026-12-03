@@ -11,10 +11,14 @@ export function selectedUniform(story, look) {
   return owner ? owner.uniform : null
 }
 
-/** The rows of the catalog's Info about the clothes of the shown look, after those of its body. */
-export function uniformRows(story, look) {
-  const uniform = selectedUniform(story, look)
-  if (!uniform) return []
+/**
+ * The rows of the catalog's Info about the clothes of the shown look, after those of its body, as the `choices` made
+ * in the lists of its looks change them, each by its `uniform`.
+ */
+export function uniformRows(story, look, choices = []) {
+  const chosen = selectedUniform(story, look)
+  if (!chosen) return []
+  const uniform = Object.assign({}, chosen, ...choices.map(choice => choice.uniform))
   return [['Uniforma', uniform.name], ['Vojska / formacija', uniform.army], ['Rod', uniform.branch],
     ['Jedinica', uniform.unit], ['Moguće jedinice', uniform.candidates]].filter(([, value]) => value)
 }

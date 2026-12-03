@@ -54,7 +54,7 @@ test('unit data is escaped while notes, period and source stay internal', () => 
 test('real 2D and 3D catalogue entries expose outfit metadata outside their gameplay bodies', async() => {
   const { default: kinds } = await import('/catalog/stories/index.js')
   const all = kinds.flatMap(kind => kind.stories)
-  for (const id of ['nemacki-padobranac', 'nemacki-vojnik-3d', 'nemacki-ss-vojnik-3d', 'bombas', 'bombas-2']) {
+  for (const id of ['nemacki-padobranac', 'nemacki-vojnik-3d', 'nemacki-ss-mitraljezac-3d', 'bombas', 'bombas-2']) {
     const story = all.find(item => item.id === id)
     assert.ok(story, id)
     assert.ok(selectedUniform(story), id)
