@@ -53,7 +53,10 @@ export default class Animator {
     return this.grip?.muzzle ?? this.pistolMuzzle ?? null
   }
 
-  /** Takes `weapon` in both hands instead of the gun it holds, or with null puts it away; a gun taken again is the same. */
+  /**
+   * Takes `weapon` in both hands instead of the gun it holds, or with null puts it away; a gun taken again is the same,
+   * at its size in the hands wherever it was put down.
+   */
   hold(weapon) {
     this.grip?.holdLeft(false)
     this.grip?.rifle.removeFromParent()
@@ -61,6 +64,8 @@ export default class Animator {
     this.grip = weapon ? this.grips.get(weapon) : null
     if (!this.grip) return
     this.grip.right.add(this.grip.rifle)
+    // one put down somewhere took that place's scale with it
+    this.grip.rifle.scale.setScalar(this.grip.restScale)
     this.grip.fitHands()
   }
 

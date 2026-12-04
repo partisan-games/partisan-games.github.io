@@ -150,6 +150,7 @@ export const texts = {
     overheated: 'The barrels are too hot. Let them cool!',
     loaderDown: 'Your loader has fallen. You change the magazines alone.',
     miner: 'A miner by the line! Shoot him, or the train stops.',
+    tree: 'A felled tree on the line! Cover your comrades while they push it off.',
     water: 'The train stops for water. Hold the enemy back!',
   },
   avatar: {

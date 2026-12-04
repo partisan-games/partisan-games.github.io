@@ -78,7 +78,7 @@ test('the line climbs steadily up the plateau and runs on at its height', () => 
 /** The station's part of the scene, the train standing at the water, its enemies stood in by bodies. */
 function station() {
   const scene = Object.assign(Object.create(OstreljScene.prototype), { speed: 0, travel: defence.water.at - .5,
-    station: { next: 0, lull: 0, enemies: [] }, calls: [], ui: { showMessage: () => {} }, engage: () => {} })
+    station: { next: 0, lull: 0, enemies: [] }, tree: { done: true }, calls: [], ui: { showMessage: () => {} }, engage: () => {} })
   scene.enemyAt = (man, at) => ({ man, at, body: { alive: true } })
   return scene
 }

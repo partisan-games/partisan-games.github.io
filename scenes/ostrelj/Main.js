@@ -6,8 +6,8 @@ import limitVisibility from '/core3d/visibility.js'
 import { assets, isTouchScreen } from '/config.js'
 import { getHeightData } from '/core3d/terrain/heightmap.js'
 import { Smoke } from '/core3d/Particles.js'
-import { createFirTrees } from '/core3d/geometry/trees.js'
-import { createTexture } from '/core3d/helpers.js'
+import { createFirTree, createFirTrees } from '/core3d/geometry/trees.js'
+import { bodyBox, createTexture } from '/core3d/helpers.js'
 import { createCrate, createPlayerBox } from '/core3d/geometry/index.js'
 import { salute } from '/core3d/actor/characters/salute.js'
 import { loadedModel, requestModels } from '/core3d/assets/models.js'
@@ -55,6 +55,8 @@ import EnemyMarks from './EnemyMarks.js'
 import { cutAt, defence, gradeAt, liftAt, menOf, nextSpeed, slopeAt, stretchAt, trackHeight } from './defence.js'
 
 const messages = texts.ostrelj
+/** Where the fight begins, metres down the line, given in the address as `?at=` to try a part of it. */
+const startAt = Number(new URLSearchParams(location.search).get('at')) || 0
 /** A `Box3` as a block that a round may enter. */
 const blockOf = ({ min, max }) => ({ x: (min.x + max.x) / 2, y: (min.y + max.y) / 2, z: (min.z + max.z) / 2,
   size: { length: max.x - min.x, height: max.y - min.y, width: max.z - min.z } })
@@ -209,12 +211,15 @@ export const poses = {
 const poseClips = { yell: 'Yelling', sit: 'Sitting Idle', sitGun: 'Sitting Gun Motion', ground: 'Sitting On Ground Idle',
   lie: 'Lying Idle', clap: 'Sitting Clap', fist: 'Sitting Fist Pump', greet: 'Standing Greeting', ...salute }
 
-/** A description that also has the clips of every pose, under their pose names. */
+/** The clips of the riders' work at the felled fir, by their animation files: pushing it, and climbing back aboard. */
+const workClips = { push: 'Pushing', climb: 'Climbing Up Wall' }
+
+/** A description that also has the clips of every pose and of the work, under their names. */
 const posing = description => {
-  const animDict = { ...description.animDict, ...poseClips }
+  const animDict = { ...description.animDict, ...poseClips, ...workClips }
   return { ...description, animDict, model: { ...description.model, animDict } }
 }
-const clipNames = ['idle', 'crouch', 'walk', 'attack', 'hit', 'dead', ...Object.keys(poseClips)]
+const clipNames = ['idle', 'crouch', 'walk', 'attack', 'hit', 'dead', ...Object.keys(poseClips), ...Object.keys(workClips)]
 /**
  * Each look's man, by the model the look dresses, with the clips the scene plays, each model loaded once with all of
  * them; and the look's gun, unless his pose has put it down. A `woman` of the Partisans, a fifth to a quarter of them
@@ -300,6 +305,8 @@ export default class OstreljScene extends Scene3D {
     this.placeTrain(0)
     /** The cars from the locomotive back, before riders, smoke and the gun join them in the train's group. */
     this.cars = [...this.train.mesh.children]
+    /** How far ahead of its origin the train's locomotive reaches, along its own -z. */
+    this.front = new THREE.Box3().setFromObject(this.cars[0]).min.z
     this.addMesh(this.train.mesh)
     this.addMesh(this.platform(), this.station())
     // the crowd faces the train
@@ -319,7 +326,7 @@ export default class OstreljScene extends Scene3D {
     this.woodBlocks = []
     /** Where each man of the ambushes has his cover, a box in the world. */
     this.coverOf = new Map()
-    this.addMesh(this.hamlet(), this.covers(), this.waterStation())
+    this.addMesh(this.hamlet(), this.covers(), this.waterStation(), this.felledFir())
     /** The enemies in the scene, each with his body, the parts the scene shows, his controllers and where he stands. */
     this.enemies = []
     /** The enemies a round can hit now: the living, and of those behind cover only the ones up to fire. */
@@ -392,7 +399,16 @@ export default class OstreljScene extends Scene3D {
   start() {
     super.start()
     this.gameLoop.unpause()
+    if (startAt > this.travel) this.moveOn(startAt)
     this.startFight()
+  }
+
+  /** The train moved on to `travel`, under way, the ambushes it would have met before there left out. */
+  moveOn(travel) {
+    this.travel = travel
+    this.speed = stretchAt(travel).speed
+    this.placeTrain(travel)
+    for (const ambush of this.ambushes) if (ambush.group.at < travel) Object.assign(ambush, { enemies: [], opened: true })
   }
 
   /**
@@ -581,11 +597,19 @@ export default class OstreljScene extends Scene3D {
     return bank
   }
 
-  /** How high the flat wagons' floor is: the top of their bed, the part with the dirt picture. */
+  /**
+   * How high the flat wagons' floor is in the train's own coordinates, wherever it runs: the top of their bed, the
+   * part with the dirt picture.
+   */
   floorHeight() {
+    const { mesh } = this.train
+    mesh.updateMatrixWorld(true)
+    const toTrain = mesh.matrixWorld.clone().invert()
     let floor = 0
-    this.train.mesh.traverse(part => {
-      if (part.isMesh && /grnd/.test(part.material.name)) floor = new THREE.Box3().setFromObject(part).max.y
+    mesh.traverse(part => {
+      if (!part.isMesh || !/grnd/.test(part.material.name)) return
+      part.geometry.computeBoundingBox()
+      floor = part.geometry.boundingBox.clone().applyMatrix4(toTrain.clone().multiply(part.matrixWorld)).max.y
     })
     return floor
   }
@@ -690,7 +714,8 @@ export default class OstreljScene extends Scene3D {
     const flats = this.cars.filter((_, i) => ostrelj.train[i] === 'narrow-flatcar')
       .map(car => ({ box: new THREE.Box3().setFromObject(car), floor }))
     const groundAt = (x, z) =>
-      flats.find(({ box }) => x > box.min.x && x < box.max.x && z > box.min.z && z < box.max.z)?.floor ?? this.onPlatform(x, z)
+      flats.find(({ box }) => x > box.min.x && x < box.max.x && z > box.min.z && z < box.max.z)?.floor
+        ?? (this.fighting ? this.groundAboard(x, z) : this.onPlatform(x, z))
     const { begin, apart, from: [near, far] } = ostrelj.board
     let order = 0
     this.boarders = flats.flatMap(({ box }, i) => ostrelj.riders[i].map((man, k) => {
@@ -780,8 +805,8 @@ export default class OstreljScene extends Scene3D {
     body.actions.special = actions.special.getClip().duration
   }
 
-  /** A man puts the gun in his hands down on the ground at his side, lying on its flattest side. */
-  putDownGun(body) {
+  /** A man puts the gun in his hands down on the ground of `parent` at his side, lying on its flattest side. */
+  putDownGun(body, parent = this.scene) {
     const { anim } = this.models.get(body)
     const gun = anim?.twoHandedWeapon
     if (!gun) return
@@ -799,7 +824,7 @@ export default class OstreljScene extends Scene3D {
     gun.position.set(x, 0, z)
     const box = new THREE.Box3().setFromObject(gun)
     gun.position.y = body.groundAt(x, z) - box.min.y
-    this.scene.add(gun)
+    parent.add(gun)
   }
 
   /**
@@ -952,9 +977,10 @@ export default class OstreljScene extends Scene3D {
     /** The enemies a round can hit now, as the train sees them. */
     this.targetsAboard = []
     this.seenAboard = new Map()
-    for (const { body, man, loader } of this.boarders) {
+    for (const boarder of this.boarders) {
+      const { body, loader } = boarder
       if (loader) continue
-      this.takeCover(body, man)
+      this.takeCover(boarder)
       const cars = this.ownCars.filter(car => Math.abs(body.z - car.z) > car.size.width / 2)
       body.targets = this.targetsAboard
       body.obstacleAt = (from, direction, reach) => this.obstacleAt(
@@ -971,20 +997,23 @@ export default class OstreljScene extends Scene3D {
       body.arm(null)
       Object.assign(body, { reach: gun.reach, damage: [gun.damage, gun.damage] })
       if (gun.automatic) body.actions.attack = .21
-      this.controllers.push(new Defender(body, { enemies: this.targetsAboard, gun, sees, rises: false }))
+      boarder.defender = new Defender(body, { enemies: this.targetsAboard, gun, sees, rises: false })
+      this.controllers.push(boarder.defender)
     }
   }
 
   /** A rider takes up his gun, if he had put it down, and the pose he ducks into between shots. */
-  takeCover(body, man) {
+  takeCover(boarder) {
+    const { body, man } = boarder
     const model = this.models.get(body), { actions } = model.anim
     if (!model.anim.weapon) model.anim.hold(figureOf(man).twoHandedWeapon)
     const { duck } = poses[man.pose ?? 'stand']
     const ducking = duck ? actions[duck] : this.crouches.get(body)
-    if (!ducking || ducking === actions.crouch) return
-    const resting = actions.crouch
-    actions.crouch = ducking
-    if (model.clip === 'crouch') ducking.reset().play().crossFadeFrom(resting, .25)
+    if (ducking && ducking !== actions.crouch) {
+      const resting = actions.crouch
+      actions.crouch = ducking
+      if (model.clip === 'crouch') ducking.reset().play().crossFadeFrom(resting, .25)
+    }
   }
 
   /** How far a round travels before the ground, a cover that stops it, a house or the train's own `cars` stop it. */
@@ -1225,7 +1254,198 @@ export default class OstreljScene extends Scene3D {
     const stops = [length]
     if (!this.watered || !this.stationCleared) stops.push(water.at)
     if (this.miner?.body.alive) stops.push(this.miner.at - minerShort)
+    if (!this.tree.done) stops.push(this.treeStop)
     return stops
+  }
+
+  /** Where the train stands before the felled fir, its locomotive `short` of it. */
+  get treeStop() {
+    const { at, short } = defence.tree
+    return at + this.front - short
+  }
+
+  /** Whether the train stands before the felled fir. */
+  get atTree() {
+    return this.speed === 0 && Math.abs(this.travel - this.treeStop) <= 1
+  }
+
+  /**
+   * The young fir felled across the line, lying on its branches, its butt to its `side`, pushed `progress` of the way
+   * off the line by the riders, as far as `clear` of it on the other side; the work at it: its `crew`, whether it is
+   * `cleared` and, with them back aboard, `done`. They walk `beside` the line, past the widest car, and climb up from
+   * `below` the flat wagons' side.
+   */
+  felledFir() {
+    const { at, side, size } = defence.tree
+    const scale = size / 10, { slim } = ostrelj.firs
+    const mesh = createFirTree({ size })
+    mesh.scale.set(scale * slim, scale, scale * slim)
+    // its top away from its butt, across the line
+    mesh.rotation.set(0, 0, side * Math.PI / 2)
+    const half = car => new THREE.Box3().setFromObject(car).max.x
+    const widest = Math.max(...this.cars.map(half))
+    const flat = half(this.cars[ostrelj.train.indexOf('narrow-flatcar')])
+    this.tree = { mesh, z: lineZ(at), progress: 0, crew: [], called: false, cleared: false, done: false,
+      clear: widest + .3, beside: widest + .5, below: flat + .25 }
+    this.layTree()
+    return mesh
+  }
+
+  /** The felled fir as far off the line as it has been pushed, its branches on the ground. */
+  layTree() {
+    const { mesh, z, progress, clear } = this.tree
+    const { side, butt } = defence.tree
+    const x = side * (butt - (butt + clear) * progress)
+    mesh.position.set(x, this.heightAt(x, z) + .6, z)
+  }
+
+  /** How high the ground stands under `x`, `z` of the train, in its own coordinates, as a rider off it finds it. */
+  groundAboard(x, z) {
+    const at = new THREE.Vector3(x, 0, z).applyMatrix4(this.aboard)
+    at.y = this.heightAt(at.x, at.z)
+    return at.applyMatrix4(this.ashore).y
+  }
+
+  /**
+   * The felled fir: called out once it comes out of the haze; with the train standing before it, the two foremost
+   * riders get down and push it off the line, another taking the place of one who falls, the loader last. It moves as
+   * fast as those pushing it, and the train stands until they are back aboard.
+   */
+  clearTree(dt) {
+    const { tree } = this
+    if (tree.done) return
+    if (!tree.called && defence.tree.at - this.travel < ostrelj.visibility.clear) {
+      tree.called = true
+      this.ui.showMessage(messages.tree)
+    }
+    if (!this.atTree) return
+    // where the fir lies, in the train's own coordinates, which stay as it stands
+    tree.local ??= new THREE.Vector3(0, 0, tree.z).applyMatrix4(this.ashore).z
+    const working = () => tree.crew.filter(hand => hand.body.alive && hand.task !== 'aboard').length
+    while (!tree.cleared && working() < 2) {
+      const boarder = this.nextPusher()
+      if (!boarder) break
+      tree.crew.push(this.getDown(boarder))
+    }
+    for (const hand of tree.crew) if (hand.body.alive) this.work(hand, dt)
+    tree.done = tree.cleared && !working()
+  }
+
+  /** The rider to go to the fir next: the foremost of the living still aboard, the loader only when none else is. */
+  nextPusher() {
+    const free = this.boarders.filter(boarder => boarder.body.alive && !this.tree.crew.some(hand => hand.boarder === boarder))
+    return free.filter(({ loader }) => !loader).sort((a, b) => a.body.z - b.body.z)[0] ?? free[0]
+  }
+
+  /**
+   * A rider stops firing, puts his gun down on the wagon, and sets out for the fir: off the wagon on his side, along
+   * the train, round the locomotive's front and to the fir's butt, where he stands beside the other.
+   */
+  getDown(boarder) {
+    const { body, man } = boarder
+    const at = this.controllers.indexOf(boarder.defender)
+    if (at >= 0) this.controllers.splice(at, 1)
+    const { crouched } = body
+    body.crouched = false
+    const { anim } = this.models.get(body), { weapon } = anim
+    this.putDownGun(body, this.train.mesh)
+    const { side, butt } = defence.tree, { local: z, beside } = this.tree
+    const path = [{ x: man.side * beside, z: body.z }, { x: man.side * beside, z: z + 2.5 }, { x: side * (butt + 1), z: z + 1.5 },
+      { x: side * (butt + .5), z: z + (this.tree.crew.length % 2 ? .35 : -.35) }]
+    return { boarder, body, weapon, crouched, duck: anim.actions.crouch, task: 'out', path }
+  }
+
+  /**
+   * A rider's work at the fir: on his way out; pushing it, its butt before him, as it moves; on his way back, once it
+   * is off the line; climbing up onto his wagon; and back at his place, his gun in his hands, he fights on.
+   */
+  work(hand, dt) {
+    const { body, boarder } = hand
+    const { anim } = this.models.get(body)
+    const { side, seconds } = defence.tree
+    const { tree } = this
+    const own = boarder.man.side, { place } = boarder
+    if (hand.task === 'out') {
+      if (!this.walkAlong(body, hand.path)) return
+      hand.task = 'push'
+      // he faces the fir across the line, his push his crouch
+      body.yaw = side > 0 ? Math.PI : 0
+      anim.actions.crouch = anim.actions.push
+      body.crouched = true
+    } else if (hand.task === 'push') {
+      if (!tree.cleared) {
+        tree.progress = Math.min(1, tree.progress + dt / seconds / 2)
+        tree.cleared = tree.progress === 1
+        this.layTree()
+      }
+      body.x = tree.mesh.position.x + side * .5
+      if (!tree.cleared) return
+      hand.task = 'back'
+      body.crouched = false
+      hand.path = [{ x: own * tree.beside, z: tree.local + 2.5 }, { x: own * tree.beside, z: place.z },
+        { x: own * tree.below, z: place.z }]
+    } else if (hand.task === 'back') {
+      if (!this.walkAlong(body, hand.path)) return
+      hand.task = 'climb'
+      body.yaw = own > 0 ? Math.PI : 0
+      this.fitClimb(body, this.floorHeight() - body.groundAt(body.x, body.z))
+    } else if (hand.task === 'climb') {
+      // a wound puts his climb off
+      if (!hand.climbing) {
+        body.attack('climb')
+        hand.climbing = body.swing?.kind === 'climb'
+        return
+      }
+      if (body.swing) return
+      body.x = own * .75
+      body.y = body.groundAt(body.x, body.z) + body.size.height / 2
+      hand.task = 'home'
+      hand.path = [{ x: place.x, z: place.z }]
+    } else if (hand.task === 'home' && this.walkAlong(body, hand.path)) {
+      hand.task = 'aboard'
+      anim.hold(hand.weapon)
+      anim.actions.crouch = hand.duck
+      body.yaw = boarder.yaw
+      body.crouched = hand.crouched
+      // the loader goes back to the gun, the others to the fight
+      if (boarder.defender) this.controllers.push(boarder.defender)
+    }
+  }
+
+  /** Walks `body` through the points of `path`, dropping each he reaches; whether he has reached the last. */
+  walkAlong(body, path) {
+    while (path.length && Math.hypot(path[0].x - body.x, path[0].z - body.z) < .15) path.shift()
+    if (!path.length) {
+      body.steer({})
+      return true
+    }
+    body.face(path[0])
+    body.steer({ ahead: 1 })
+    return false
+  }
+
+  /**
+   * His climb fitted to take his feet `rise` metres up, onto his wagon's floor, from the height the clip's wall would
+   * take them.
+   */
+  fitClimb(body, rise) {
+    const { anim, mesh } = this.models.get(body)
+    const clip = anim.actions.climb.getClip()
+    const probe = new THREE.AnimationMixer(anim.mixer.getRoot())
+    probe.clipAction(clip).setLoop(THREE.LoopOnce, 1).play()
+    const feetAt = time => {
+      probe.setTime(time)
+      return bodyBox(mesh).min.y
+    }
+    const climbs = feetAt(clip.duration - 1e-3) - feetAt(0)
+    probe.stopAllAction()
+    probe.uncacheRoot(probe.getRoot())
+    const fitted = clip.clone()
+    const hips = fitted.tracks.find(({ name }) => name.endsWith('Hips.position'))
+    const start = hips.values[1], share = rise / climbs
+    hips.values = hips.values.map((value, i) => i % 3 === 1 ? start + (value - start) * share : value)
+    anim.actions.climb = anim.mixer.clipAction(fitted)
+    body.actions.climb = fitted.duration
   }
 
   /** What a grenade comes down on at `x`, `z`: a car of the train where it runs, or else the ground. */
@@ -1299,6 +1519,7 @@ export default class OstreljScene extends Scene3D {
   fight(dt) {
     this.ambush()
     this.holdStation(dt)
+    this.clearTree(dt)
     this.callOut()
     this.findTargets()
     for (const enemy of this.enemies) if (!enemy.body.alive && !enemy.fallen) {

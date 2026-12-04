@@ -7,7 +7,8 @@ const { smoothstep } = MathUtils
  * the line, each `from` and `to` metres the train has travelled from the station, which it runs at its own `speed` in
  * metres a second, slowest up the stony plateau. It gathers speed by `accel` and brakes by `brake` metres a second
  * squared; it stops at the water station until it has taken water for `water.seconds` and the station's ambush has
- * fallen, and `minerShort` metres short of a living miner by the line, until he falls. The fight is won as it leaves
+ * fallen, `minerShort` metres short of a living miner by the line, until he falls, and before the fir felled across
+ * the line, until its riders have pushed it off and are back aboard (`tree`). The fight is won as it leaves
  * the water station, on the way to the front; the line runs on to `length`.
  */
 export const defence = {
@@ -21,6 +22,14 @@ export const defence = {
   accel: 1.1, brake: 1.5,
   water: { at: 1300, seconds: 20 },
   minerShort: 45,
+  /**
+   * The fir the enemy has felled across the line in the forest (owner), `at` metres down it: the train stands with its
+   * locomotive `short` of it, and two riders get down, put their guns down on the wagon, and push it lengthwise off
+   * the line by its butt, which lies `butt` metres `side` of the line, -1 left or 1 right, till it is clear of the
+   * train on the other side, in `seconds` if both push, under the fire of the ambush there. It is a young fir,
+   * `size` of the shared fir's.
+   */
+  tree: { at: 370, short: 6, side: 1, butt: 1.6, seconds: 25, size: 2 },
   // a group opens fire together as the train comes within `open` metres of its first man, and each man still alive
   // is out of the fight once it is `behind` metres past him, a machine gunner only farther, as he fires on at its back
   open: 70, behind: 20, nestBehind: 45,
@@ -33,10 +42,10 @@ export const defence = {
    * before, and the hamlet is calm before the station's waves.
    */
   groups: [
-    // the forest: two Germans left, then three right, at the edge of the firs 13-25 m from the line: every ambush is
-    // close to it (owner)
+    // the forest: two Germans left, then three by the felled fir, on both sides of the train as it stands before it,
+    // at the edge of the firs 13-25 m from the line: every ambush is close to it (owner)
     { at: 100, men: [{ along: 0, x: -13, cover: 'logs' }, { along: 20, x: -17, cover: 'stump' }] },
-    { at: 335, men: [{ along: 0, x: 14, cover: 'logs' }, { along: 12, x: 19, cover: 'stump' }, { along: 25, x: 25, cover: 'logs' }] },
+    { at: 335, men: [{ along: 0, x: 14, cover: 'logs' }, { along: 12, x: -16, cover: 'stump' }, { along: 25, x: 25, cover: 'logs' }] },
     // the plateau: riflemen behind dry walls on the left, then a machine gun nest on the rise to the right, with riflemen
     { at: 530, men: [{ along: 0, x: -12, cover: 'wall' }, { along: 8, x: -14, cover: 'wall' }, { along: 15, x: -13, cover: 'rocks' },
       { along: 20, x: -16, cover: 'wall' }] },

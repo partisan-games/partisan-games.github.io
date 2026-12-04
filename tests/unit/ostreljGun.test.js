@@ -34,7 +34,7 @@ async function gunScene(t) {
   await requestModels([...modelsOf(ostrelj.train), guns['flakvierling-38'].model])
   const train = new Train(ostrelj.train)
   const scene = Object.assign(Object.create(OstreljScene.prototype),
-    { train, cars: [...train.mesh.children], shotBlocks: [], targets: [],
+    { train, cars: [...train.mesh.children], shotBlocks: [], targets: [], tree: { done: true },
       relief: { data: new Float32Array(4), width: 2, depth: 2 }, inHaze: () => true })
   // as the level does it: the train at its home, and the smoke joins its group before the gun
   scene.trainMiddle = new THREE.Box3().setFromObject(train.mesh).getCenter(new THREE.Vector3()).z
@@ -105,6 +105,15 @@ test('a grenade falling on the running train lands on a flat wagon\'s floor, bes
   const floor = new THREE.Vector3(flat.x, scene.floorHeight(), flat.z).applyMatrix4(scene.aboard)
   assert.ok(Math.abs(scene.landOn(floor.x, floor.z) - floor.y) < .01)
   assert.equal(scene.landOn(floor.x + 4, floor.z), scene.heightAt(floor.x + 4, floor.z))
+})
+
+test('riders climbing back onto the flat wagons before the felled fir find the floor where it stands in the train', async t => {
+  const scene = await gunScene(t)
+  const home = scene.floorHeight()
+  // the train stands on the embankment there, higher than at the station, as each frame's drawing places it
+  scene.placeTrain(defence.tree.at)
+  scene.train.mesh.updateMatrixWorld(true)
+  assert.ok(Math.abs(scene.floorHeight() - home) < .01, `${scene.floorHeight()} ${home}`)
 })
 
 test('a rider crouched on a flat wagon fells an exposed enemy 80 metres off the running train, never rising', async t => {
