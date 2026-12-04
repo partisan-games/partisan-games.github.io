@@ -1,23 +1,14 @@
 #!/bin/sh
-# The 2D side atlases of the 3D soldiers (game-ready/vojnici/*-iz-3d): Blender frames, pixel art, atlas.
-# Run from the project root with Blender 4.5; the frames go to $1 (a temporary folder).
+# The 2D side atlas of a 3D soldier of the catalogue, as the catalogue builds him: his poses from the game's code,
+# drawn by Blender 4.5 with black lines, made pixel art and packed in game-ready/vojnici/<name>/side.webp.
+# Run from the project root: run.sh <temporary folder> <name> <story> <look> <weapon>, as
+# run.sh /tmp/x nemac-strelac nemacki-vojnik-3d feldgrau karabiner-98
 set -e
-T="${1:?a temporary folder}"; B="${BLENDER:-/c/Program Files/Blender Foundation/Blender 4.5/blender.exe}"; H="$(pwd -W 2>/dev/null || pwd)"
-M="$H/assets/models/character/soldier"; R="$H/assets/models/weapon/rifle.fbx"; D="$H/scripts/sprites-from-3d"
+T="${1:?a temporary folder}"; NAME="${2:?a name}"; B="${BLENDER:-/c/Program Files/Blender Foundation/Blender 4.5/blender.exe}"
+D="scripts/sprites-from-3d"
 mkdir -p "$T/raw"
-# soldier | model | picture | standing height and ground in Blender units, from measuring the model
-for spec in "nemac|german-soldier/model.fbx|german-soldier/german-soldier-pixel-art/uniform-feldgrau-hair.webp|2.4697|0.0421" \
-  "nikoletina|soviet-partisan/model.fbx|soviet-partisan/nikoletina-pixel-art.webp|2.4926|0.0231" "cetnik|cetnik/model.fbx|-|2.4863|0.0001"; do
-  IFS='|' read n f p t g <<EOT
-$spec
-EOT
-  [ "$p" != "-" ] && p="$M/$p"
-  for c in "idle|Rifle Idle|4|1" "walk|Rifle Walk|8|1" "run|Rifle Run|8|1" "attack|Firing Rifle|4|0" "hit|Rifle Hit Flinch|4|0" "dead|Rifle Death|4|0"; do
-    IFS='|' read k clip cnt loc <<EOT
-$c
-EOT
-    "$B" -b -P "$D/render.py" -- "$M/$f" "$p" "$M/animations/$clip.fbx" "$R" "$T/raw/${n}_${k}" "$cnt" "$t" "$g" "$loc" >/dev/null
-  done
-done
+echo '{"idle":[4,true],"walk":[8,true],"run":[8,true],"attack":[4,false],"hit":[4,false],"dead":[4,false]}' > "$T/clips.json"
+node --disable-warning=ExperimentalWarning --import ./tests/unit/setup/register.js "$D/poses.js" "$3" "$4" "$5" "$T/clips.json" "$T/$NAME.json"
+"$B" -b -P "$D/draw.py" -- "$T/$NAME.json" "$T/raw/$NAME" >/dev/null 2>&1
 python "$D/ink.py" "$T/raw" "$T/px" 32
-python "$D/pack.py" "$T/px" "$H/assets/images/game-ready/vojnici"
+python "$D/pack.py" "$T/px" "$T/raw" assets/images/game-ready/vojnici "$NAME"

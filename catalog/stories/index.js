@@ -16,6 +16,7 @@ import * as props3d from './props3d.js'
 import * as drvar from './drvar.js'
 import * as advance from './advance.js'
 import * as vehicles3d from './vehicles3d.js'
+import * as renderedSoldiers from './renderedSoldiers.js'
 import { withSubgroups } from '../catalog.js'
 
 /**
@@ -33,7 +34,7 @@ const seen = (view, stories) => stories.map(story => ({ view, ...story }))
 export default withSubgroups([
   { id: 'vojnici', title: 'Vojnici', stories: [
     ...franjoKluz.soldiers, ...uprising.soldiers, ...krupanj.soldiers, ...neretva.soldiers, ...cetnici.soldiers,
-    ...belgrade.soldiers, ...partisans.soldiers, ...drvar.soldiers, ...advance.soldiers,
+    ...belgrade.soldiers, ...partisans.soldiers, ...drvar.soldiers, ...advance.soldiers, ...renderedSoldiers.soldiers,
   ].map(story => ({ ...story, view: story.art.view })) },
   { id: 'vozila', title: 'Vozila', stories: [...syrmianFront.vehicles, ...franjoKluz.vehicles, ...trieste.vehicles, ...characters3d.vehicles, ...advance.vehicles, ...vehicles3d.vehicles] },
   { id: 'avioni', title: 'Avioni', stories: [...seen('side', franjoKluz.aircraft), ...seen('side', uprising.aircraft),
