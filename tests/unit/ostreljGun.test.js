@@ -9,7 +9,7 @@ import { firearmOf } from '/core/gameplay/Firearm.js'
 import Flakvierling from '/core/gameplay/Flakvierling.js'
 import TriggerKeys from '/core/gameplay/controllers/TriggerKeys.js'
 import { defence, menOf } from '/scenes/ostrelj/defence.js'
-import { figureOf, lineZ, ostrelj } from '/scenes/ostrelj/Main.js'
+import { figureOf, lineZ, ostrelj, poses } from '/scenes/ostrelj/Main.js'
 import { clipLengths } from '/core3d/actor/characters/CharacterModel.js'
 import { flakSeat } from '/core3d/actor/flak/FlakGunner.js'
 import { guns } from '/core3d/actor/derived/ww2Guns.js'
@@ -47,7 +47,7 @@ async function gunScene(t) {
 
 test('the gun on the last flat wagon fires past the cars ahead and fells the miner the train stops for', async t => {
   const scene = await gunScene(t)
-  const last = new THREE.Box3().setFromObject(scene.cars.at(-1))
+  const last = new THREE.Box3().setFromObject(scene.cars[ostrelj.train.lastIndexOf('narrow-flatcar')])
   assert.ok(scene.gun.position.z > last.min.z && scene.gun.position.z < last.max.z, 'on the last flat wagon')
 
   const { player } = scene
@@ -83,7 +83,8 @@ test('the gun on the last flat wagon fires past the cars ahead and fells the min
 test('an enemy fires only at what he sees: not through the cars or over the rim of the cut', async t => {
   const scene = await gunScene(t)
   const rifleman = (x, z) => new FrontSoldier({ x, z, groundAt: (px, pz) => scene.heightAt(px, pz) })
-  const rider = { x: .45, y: scene.floorHeight() + .9, z: new THREE.Box3().setFromObject(scene.cars[3]).getCenter(new THREE.Vector3()).z }
+  const flat = scene.cars[ostrelj.train.indexOf('narrow-flatcar')]
+  const rider = { x: .45, y: scene.floorHeight() + .9, z: new THREE.Box3().setFromObject(flat).getCenter(new THREE.Vector3()).z }
   // in the open, to the side of the train, he sees the rider and the player at the gun
   assert.ok(scene.sees(rifleman(-30, rider.z), rider))
   assert.ok(scene.sees(rifleman(-30, scene.player.z), scene.player))
@@ -100,32 +101,38 @@ test('an enemy fires only at what he sees: not through the cars or over the rim 
 test('a grenade falling on the running train lands on a flat wagon\'s floor, beside it on the ground', async t => {
   const scene = await gunScene(t)
   scene.placeTrain(500)
-  const flat = new THREE.Box3().setFromObject(scene.cars.at(-1)).getCenter(new THREE.Vector3())
+  const flat = new THREE.Box3().setFromObject(scene.cars[ostrelj.train.indexOf('narrow-flatcar')]).getCenter(new THREE.Vector3())
   const floor = new THREE.Vector3(flat.x, scene.floorHeight(), flat.z).applyMatrix4(scene.aboard)
   assert.ok(Math.abs(scene.landOn(floor.x, floor.z) - floor.y) < .01)
   assert.equal(scene.landOn(floor.x + 4, floor.z), scene.heightAt(floor.x + 4, floor.z))
 })
 
-test('a rider standing on a flat wagon fells an exposed enemy 80 metres off the running train', async t => {
+test('a rider crouched on a flat wagon fells an exposed enemy 80 metres off the running train, never rising', async t => {
   const scene = await gunScene(t)
   // he aims true, as every pause is the same
   t.mock.method(Math, 'random', () => .5)
   const floor = scene.floorHeight()
-  const flat = new THREE.Box3().setFromObject(scene.cars[3]).getCenter(new THREE.Vector3())
-  const rider = new Character({ x: -.45, z: flat.z, groundAt: () => floor, gun: firearmOf('mauserM24'), actions: { attack: .5 } })
-  Object.assign(scene, { boarders: [{ body: rider, fires: true }], world: { controllers: [] }, enemies: [], woodBlocks: [] })
+  const flat = new THREE.Box3().setFromObject(scene.cars[ostrelj.train.indexOf('narrow-flatcar')]).getCenter(new THREE.Vector3())
+  const rider = new Character({ x: -.45, z: flat.z, groundAt: () => floor, gun: firearmOf('mauserM24'), actions: { attack: .5 },
+    crouch: true })
+  const model = { anim: { weapon: {}, actions: {} } }
+  Object.assign(scene, { boarders: [{ body: rider, man: { look: 'strelac' } }], models: new Map([[rider, model]]),
+    crouches: new Map(), world: { controllers: [] }, enemies: [], woodBlocks: [] })
   Object.defineProperty(scene, 'controllers', { get: () => scene.world.controllers })
   scene.armRiders()
   scene.placeTrain(500)
   const at = new THREE.Vector3(rider.x, rider.y, rider.z).applyMatrix4(scene.aboard)
   const enemy = new FrontSoldier({ x: at.x - 80, z: at.z, groundAt: (x, z) => scene.heightAt(x, z) })
   scene.enemies.push({ body: enemy })
+  let rose = false
   for (let time = 0; time < 15 && enemy.alive; time += dt) {
     scene.findTargets()
     scene.controllers.forEach(controller => controller.update(dt))
     rider.update(dt)
+    rose ||= !rider.crouched
   }
   assert.equal(enemy.alive, false, `${rider.shotsFired} shots`)
+  assert.ok(!rose, 'he fires crouched over the low side of the wagon')
 })
 
 test('a skipped picture ends on the next frame, the train under way, the start screen over the view from the gun', async t => {
@@ -164,7 +171,8 @@ test('as the train sets out, everyone staying at the station salutes it, each at
     const body = new Character({ x: 3, z: 4, groundAt: () => .5, actions: clipLengths(clips, animDict) })
     body.pose = pose
     const mixer = new THREE.AnimationMixer(new THREE.Object3D())
-    models.set(body, { anim: { twoHandedWeapon: gun, actions: { salute: mixer.clipAction(clips.find(({ name }) => name === 'Salute')) },
+    const action = name => mixer.clipAction(clips.find(clip => clip.name === name))
+    models.set(body, { anim: { twoHandedWeapon: gun, actions: { salute: action('Salute'), yell: action('Yelling') },
       hold(weapon) {
         gun?.removeFromParent()
         this.twoHandedWeapon = weapon
@@ -196,6 +204,7 @@ test('as the train sets out, everyone staying at the station salutes it, each at
   const seen = [...starts.values()]
   assert.ok(new Set(seen.map(({ at }) => at.toFixed(3))).size > 1, 'not all together')
   assert.equal(new Set(seen.map(({ length }) => length.toFixed(3))).size, crowd.length, 'each as long as he holds it')
+  assert.ok(crowd.every(body => !body.crouched && !poses[body.pose].rest), 'all stay standing')
   assert.equal(models.get(armed).anim.twoHandedWeapon, null)
   assert.equal(gun.parent, scene.scene)
   const box = new THREE.Box3().setFromObject(gun)

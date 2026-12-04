@@ -29,6 +29,7 @@ import { inputLayouts } from '/core/io/inputLayouts.js'
 import { attackLabels } from '/core/io/keys.js'
 import { uiTexts } from '/ui/texts.js'
 import { currentStyleClasses } from '/ui/styles.js'
+import { readSetting, saveSetting } from '/ui/settings.js'
 import { icons } from '/core/io/icons.js'
 import TriggerKeys from '/core/gameplay/controllers/TriggerKeys.js'
 import CoverFighter, { machineGunNest } from '/core/gameplay/controllers/CoverFighter.js'
@@ -99,18 +100,19 @@ const seenThrough = (body, matrix) => {
 /**
  * Partisan Railway: a train of fighters leaves the forest station of Oštrelj for the front on a day of 1942, past the
  * Supreme Staff's wagons on the siding (owner, 2026-12-01), and the player defends it on its way from the
- * anti-aircraft gun on its last wagon, through the stretches of `defence`. The main line runs along z, the train
+ * anti-aircraft gun on its last flat wagon, through the stretches of `defence`. The main line runs along z, the train
  * leading towards -z, so it has travelled as many metres as it is short of its home; distances are in metres and
  * chosen for the picture.
  */
 export const ostrelj = {
-  train: ['narrow-locomotive', 'narrow-boxcar', 'narrow-boxcar', 'narrow-flatcar', 'narrow-flatcar'],
+  // the flat wagons of the fighters right behind the locomotive (owner)
+  train: ['narrow-locomotive', 'narrow-flatcar', 'narrow-flatcar', 'narrow-boxcar', 'narrow-boxcar'],
   // the Supreme Staff's wagons stand on the siding, `x` from the main line, from `z`
-  staff: { x: 4.5, z: 6, cars: ['narrow-boxcar', 'narrow-boxcar'] },
+  staff: { x: 4.5, z: -8.5, cars: ['narrow-boxcar', 'narrow-boxcar'] },
   // the 760 mm track, its model scaled to the wheels of the cars, laid from `from` to `to` along z
   track: { model: { file: 'railway/narrow-track/model.glb', scale: .8 }, from: -1600, to: 60 },
   // the stony clearing of the station, `half` metres either side of the line, from `from` to `to`; firs beyond it
-  clearing: { half: 14, from: -25, to: 40 },
+  clearing: { half: 14, from: -40, to: 26 },
   // the firs, `slim` of the shared fir's girth, leave a strip of `aside[0]` either side of the line for the camera and
   // cover the mountainsides out to `aside[1]`, `perMetre` of the line in the forest and the share of that in each
   // other stretch, as `thinned`
@@ -127,15 +129,16 @@ export const ostrelj = {
   visibility: { metres: 170, clear: 60, color: morning.haze },
   // the camera is the eyes of a fighter late for the train (owner, 2026-12-01), through his `shots`, each `[second,
   // where his eyes are, what he looks at]`: he stands before the locomotive, to its right, as on the photograph of
-  // the first partisan locomotive at Drvar, then walks along that side and up onto the platform to the others as they begin to board, his
-  // head rising and falling `bob` metres at each of his `steps` a second. There he stops and, once the train is on its
-  // way, turns after it within its first `turn` metres; when it is `cut` metres down the line, he is at the gun
+  // the first partisan locomotive at Drvar, then walks up onto the platform beside it to the others as they begin to
+  // board the flat wagons behind it, his head rising and falling `bob` metres at each of his `steps` a second. There
+  // he stops and, once the train is on its way, turns after it within its first `turn` metres; when it is `cut`
+  // metres down the line, he is at the gun
   camera: {
     shots: [
       [0, [-2.2, 1.65, -24.5], [0, 1.8, -16]], [3, [-2.2, 1.65, -24.5], [0, 1.8, -16]],
-      [9, [-4.2, 1.65, -16], [-4, 1.7, -6]], [15, [-5.4, 1.65, -6.5], [-3, 2.2, 4]],
+      [6.5, [-4.2, 1.65, -21.5], [-4, 1.7, -12]],
       // up onto the platform
-      [17.5, [-5, 2.7, -2.5], [-1.5, 2.2, 7]],
+      [9, [-5, 2.7, -17], [-1.5, 2.2, -7.5]],
     ],
     bob: .025, steps: 1.8, turn: 8, cut: 35,
   },
@@ -143,26 +146,28 @@ export const ostrelj = {
   // walk out of the crowd one after another, `apart` seconds apart, to their places on each flat wagon, `along` its
   // length from the front and `side` -1 left or 1 right; they set out `from` beside the wagon, as far out as the
   // crowd stands; the first sets out `begin` seconds into the picture, as the late fighter comes up to them
-  board: { begin: 12, apart: .9, from: [-3.6, -5.4] },
+  board: { begin: 8, apart: .9, from: [-3.6, -5.4] },
   // the raised platform the crowd stands on and the riders step from straight onto the wagons, as high as their floor:
-  // from `edge` beside the line out to `out`, from `from` to `to` along it
-  platform: { edge: -1.05, out: -8, from: -4, to: 24 },
+  // from `edge` beside the line out to `out`, from `from` to `to` along it, beside the locomotive and the flat wagons
+  // behind it as the train stands at the station (owner)
+  platform: { edge: -1.05, out: -8, from: -18.5, to: 9.5 },
   // the station as the photographs of Mlinište and Oštrelj show it: a log cabin past the platform's front end, facing
   // the line, the platform's load of barrels along its back, and beyond the siding a stony bank
   // rising `rise` metres from `foot` to `top` across the line, with firs on it
-  house: { kind: 'cabin', x: -12, z: -9, turn: Math.PI / 2 },
-  load: [['barrel', -7.3, -2.6], ['barrel', -7.5, -1.8, .4], ['barrel', -6.8, -2.2, 1], ['barrel', -7.4, 6.5],
-    ['barrel', -7.6, 7.3, .7]],
+  house: { kind: 'cabin', x: -12, z: -23.5, turn: Math.PI / 2 },
+  load: [['barrel', -7.3, -17.1], ['barrel', -7.5, -16.3, .4], ['barrel', -6.8, -16.7, 1], ['barrel', -7.4, -8],
+    ['barrel', -7.6, -7.2, .7]],
   bank: { foot: 9, top: 32, rise: 5 },
   riders: [
     [{ look: 'strelac', along: .15, side: -1 }, { look: 'vuna', along: .35, side: 1, pose: 'sit' },
       { woman: 'zora', along: .6, side: -1, turn: .5 }, { look: 'indigo', along: .85, side: 1, turn: -.4, pose: 'ground' }],
-    // the last wagon's men: one rides by the gun, the other is its `loader`
-    [{ look: 'smedji', along: .12, side: 1, pose: 'sitGun' }, { look: 'mitraljezac', along: .32, side: -1, turn: .3, loader: true }],
+    // the last wagon's men, behind the gun, out of its fire: one rides at the back, the other is its `loader`
+    [{ look: 'smedji', along: .88, side: 1, pose: 'sitGun' }, { look: 'mitraljezac', along: .68, side: -1, turn: -.3, loader: true }],
   ],
-  // the Flakvierling stands `along` the last wagon, the player at it, who takes it turned to `yaw`, ahead and to the
-  // left, past the cars, which stop its fire; it reaches down to `pitch.min` and up to `pitch.max`
-  gun: { along: .7, yaw: Math.PI * .8, pitch: { min: -Math.PI / 18, max: Math.PI * .45 } },
+  // the Flakvierling stands `along` the last wagon, at its front, so it fires past the wagon's men (owner); the player
+  // at it takes it turned to `yaw`, ahead and to the left, past the cars, which stop its fire; it reaches down to
+  // `pitch.min` and up to `pitch.max`
+  gun: { along: .3, yaw: Math.PI * .8, pitch: { min: -Math.PI / 18, max: Math.PI * .45 } },
   // the enemies and the riders fire at each other from `enemyRange` metres; a man behind cover kneels `beyondCover`
   // metres beyond it, away from the line; a round striking within `pin` metres of him pins him down; a grenade's
   // burst reaches the men within `blast.reach` metres of it
@@ -170,15 +175,15 @@ export const ostrelj = {
   // the water station's tank, `aside` of the line, `high` on its posts, `radius` wide and `deep`, and its barrels
   water: { aside: -3.4, high: 3.4, radius: 1.5, deep: 2, barrels: [[-1.2, 3, .3], [-.4, 3.6, 1.1], [-1.6, -3.2, 0]] },
   // a man lying on the bank across the line the whole time, watching the train
-  watcher: { look: 'oker', x: 13, z: 14, pose: 'lie' },
+  watcher: { look: 'oker', x: 13, z: -.5, pose: 'lie' },
   // men by the staff's wagons
-  escort: [{ look: 'brkovi', x: 2.6, z: 2, turn: -.3, pose: 'salute' }, { woman: 'mira', x: 2.2, z: 9, turn: .2 },
-    { look: 'sivi', x: 2.8, z: 14, turn: .4 }],
+  escort: [{ look: 'brkovi', x: 2.6, z: -12.5, turn: -.3, pose: 'salute' }, { woman: 'mira', x: 2.2, z: -5.5, turn: .2 },
+    { look: 'sivi', x: 2.8, z: -.5, turn: .4 }],
   // the crowd that stays on the platform and sees them off, each with his own gesture after the train now and then,
   // `cheer` seconds apart or so, and the first within the second number of seconds of its leaving
-  crowd: [{ woman: 'jela', x: -4, z: 1, pose: 'wave' }, { look: 'lan', x: -5.5, z: 4, turn: .3, pose: 'sit' },
-    { woman: 'danica', x: -3.8, z: 8, turn: -.2 }, { look: 'zelenkasti', x: -6, z: 11, pose: 'sitGun' },
-    { look: 'teget', x: -4.5, z: 15, turn: .4, pose: 'ground' }, { look: 'snezna', x: -6.2, z: 19, turn: -.3, pose: 'salute' }],
+  crowd: [{ woman: 'jela', x: -4, z: -13.5, pose: 'wave' }, { look: 'lan', x: -5.5, z: -10.5, turn: .3, pose: 'sit' },
+    { woman: 'danica', x: -3.8, z: -6.5, turn: -.2 }, { look: 'zelenkasti', x: -6, z: -3.5, pose: 'sitGun' },
+    { look: 'teget', x: -4.5, z: .5, turn: .4, pose: 'ground' }, { look: 'snezna', x: -6.2, z: 4.5, turn: -.3, pose: 'salute' }],
   cheer: [5, 11],
   // as the train sets out they salute it, each within `within` seconds of its leaving, at his own `pace` of the clip,
   // holding it for a `held` share of it, so no two salute alike (IG-50)
@@ -188,14 +193,15 @@ export const ostrelj = {
 /**
  * How a man stands, sits or lies, each a clip of his model's: the one he keeps (`rest`, played as his crouch), the
  * gesture he makes now and then after the train (`gesture`, played as his special), a crate `seat` of that height
- * under him, and whether he has put his gun down. A standing man rests as he stands and shouts.
+ * under him, and whether he has put his gun down. A standing man rests as he stands and shouts. A rider sitting on his
+ * crate stays on it in the fight, his gun in his hands (`duck`); any other crouches.
  */
 export const poses = {
   stand: { gesture: 'yell' },
   salute: { gesture: 'salute', unarmed: true },
   wave: { gesture: 'greet', unarmed: true },
-  sit: { rest: 'sit', gesture: 'clap', seat: .5, unarmed: true },
-  sitGun: { rest: 'sitGun', gesture: 'fist', seat: .6 },
+  sit: { rest: 'sit', gesture: 'clap', seat: .5, unarmed: true, duck: 'sitGun' },
+  sitGun: { rest: 'sitGun', gesture: 'fist', seat: .6, duck: 'sitGun' },
   ground: { rest: 'ground', unarmed: true },
   lie: { rest: 'lie', unarmed: true },
 }
@@ -248,8 +254,8 @@ const shelterOf = kind => Math.max(0, ...lineCovers[kind].parts.filter(({ stops 
 const shots = ['stand', 'look'].map((_, k) => new THREE.CubicInterpolant(ostrelj.camera.shots.map(([second]) => second),
   ostrelj.camera.shots.flatMap(shot => shot[k + 1]), 3, new Float32Array(3)))
 const lastShot = ostrelj.camera.shots.at(-1)[0]
-/** Whether the player has seen the picture of the station since the page opened, and so may skip it. */
-let filmSeen = false
+/** The saved setting that the player has watched the picture of the station to its end once, and so may skip it. */
+const filmSeen = 'ostreljIntroSeen'
 
 export default class OstreljScene extends Scene3D {
   constructor() {
@@ -274,7 +280,7 @@ export default class OstreljScene extends Scene3D {
     /** Whether one sees another through the haze. */
     this.inHaze = limitVisibility({ scene: this.scene, camera: this.camera, ...ostrelj.visibility })
 
-    this.addMesh(this.ground(), this.bank(), this.tracks(0), this.tracks(ostrelj.staff.x, -40, 40), this.forest())
+    this.addMesh(this.ground(), this.bank(), this.tracks(0), this.tracks(ostrelj.staff.x, -55, 26), this.forest())
 
     const staff = new Train(ostrelj.staff.cars)
     staff.mesh.position.set(ostrelj.staff.x, 0, ostrelj.staff.z)
@@ -282,6 +288,8 @@ export default class OstreljScene extends Scene3D {
     this.outfits = new Map()
     /** Each man's model, by his body. */
     this.models = new Map()
+    /** The crouch of each man whose pose's clip plays as it, which he takes in the fight. */
+    this.crouches = new Map()
     this.escort = ostrelj.escort.map(man => this.fighter(man, this.scene, Math.PI / 2))
     // he faces the line, across the bank's foot
     this.watcher = this.fighter({ ...ostrelj.watcher, groundAt: x => this.bankAt(x) }, this.scene, Math.PI)
@@ -334,12 +342,11 @@ export default class OstreljScene extends Scene3D {
 
   /**
    * The game begins with its picture of the station, and its start screen comes as the picture ends, before the
-   * fight; one who has seen the picture may skip it.
+   * fight; one who has once watched it to its end, on this browser, may skip it (owner).
    */
   introduce() {
     this.gameLoop.start()
-    if (filmSeen) this.offerSkip()
-    filmSeen = true
+    if (readSetting(filmSeen)) this.offerSkip()
   }
 
   /** A button that skips the picture, until it ends. */
@@ -375,6 +382,7 @@ export default class OstreljScene extends Scene3D {
    */
   endFilm() {
     this.skipButton?.remove()
+    saveSetting(filmSeen, true)
     this.takeGun()
     this.gameLoop.pause()
     this.ui.renderStartScreen()
@@ -653,7 +661,10 @@ export default class OstreljScene extends Scene3D {
   fighter({ look, woman, x, z, groundAt = () => 0, pose = 'stand', turn = 0, later = false }, parent, yaw) {
     const { rest } = poses[pose]
     const { body, model } = makeCharacter(figureOf({ look, woman }, pose), { x, z, groundAt })
-    if (rest) model.anim.actions.crouch = model.anim.actions[rest]
+    if (rest) {
+      this.crouches.set(body, model.anim.actions.crouch)
+      model.anim.actions.crouch = model.anim.actions[rest]
+    }
     body.yaw = yaw + turn
     body.pose = pose
     if (rest && !later) body.crouched = true
@@ -688,10 +699,9 @@ export default class OstreljScene extends Scene3D {
       const body = this.fighter({ ...man, ...start, groundAt, later: true }, this.train.mesh, 0)
       const yaw = (man.side > 0 ? 0 : Math.PI) + (man.turn ?? 0)
       this.seat({ ...body, x: place.x, z: place.z, yaw, groundAt }, this.train.mesh)
-      const { rest, unarmed } = poses[man.pose ?? 'stand']
-      // who stands with his gun fires from the wagon; the loader is busy at the gun
-      return { body, start, place, yaw, rests: Boolean(rest), leaves: begin + order++ * apart, loader: Boolean(man.loader),
-        fires: !rest && !unarmed && !man.loader }
+      const { rest } = poses[man.pose ?? 'stand']
+      // the loader is busy at the gun
+      return { body, man, start, place, yaw, rests: Boolean(rest), leaves: begin + order++ * apart, loader: Boolean(man.loader) }
     }))
     this.resetBoarders()
   }
@@ -753,7 +763,21 @@ export default class OstreljScene extends Scene3D {
       clip.setEffectiveTimeScale(pace)
       body.actions.salute = clip.getClip().duration / pace * randFloat(shortest, longest)
       body.attack('salute')
+      this.standUp(body)
     }
+  }
+
+  /**
+   * One who sat or lay stays standing after his salute while the train leaves (owner), and cheers it standing, with
+   * a standing man's shout.
+   */
+  standUp(body) {
+    if (!poses[body.pose].rest) return
+    const { actions } = this.models.get(body).anim
+    body.crouched = false
+    body.pose = 'stand'
+    actions.special = actions[poses.stand.gesture]
+    body.actions.special = actions.special.getClip().duration
   }
 
   /** A man puts the gun in his hands down on the ground at his side, lying on its flattest side. */
@@ -829,18 +853,18 @@ export default class OstreljScene extends Scene3D {
   }
 
   /**
-   * The Flakvierling on the last wagon, `along` it from its front, its barrels to the rear while the train stands. The
-   * cars before it stop its rounds, each as high as it stands, a block in the train's own coordinates.
+   * The Flakvierling on the last flat wagon, `along` it from its front, its barrels to the rear while the train stands.
+   * The other cars stop its rounds, each as high as it stands, a block in the train's own coordinates.
    */
   mountGun() {
-    this.ownCars = this.cars.slice(0, -1).map(car => blockOf(new THREE.Box3().setFromObject(car)))
+    const car = this.cars[ostrelj.train.lastIndexOf('narrow-flatcar')]
+    this.ownCars = this.cars.filter(other => other !== car).map(other => blockOf(new THREE.Box3().setFromObject(other)))
     /** What a grenade falling on the train lands on, in its own coordinates: a flat wagon's floor, or a car's roof. */
     const floor = this.floorHeight()
     this.decks = this.cars.map((car, i) => {
       const box = new THREE.Box3().setFromObject(car)
       return { box, top: ostrelj.train[i] === 'narrow-flatcar' ? floor : box.max.y }
     })
-    const car = this.cars.at(-1)
     const box = new THREE.Box3().setFromObject(car)
     this.gun = loadedModel(guns[flak].model).clone(true)
     this.gunEye = gunnerEye(this.gun)
@@ -901,12 +925,11 @@ export default class OstreljScene extends Scene3D {
   }
 
   /**
-   * The fight begins at the gun: he is told what lies ahead, and the mouse turns the gun and fires it. The enemies fire
+   * The fight begins at the gun, with no message after the task window (owner): the mouse turns the gun and fires it. The enemies fire
    * at him and at the riders, and the riders fire back.
    */
   startFight() {
     this.fighting = true
-    this.ui.showMessage(messages.ambush)
     const input = new Input(inputLayouts.firstPerson)
     this.trigger = new TriggerKeys(this.player, input, this.firearm)
     this.controllers.push(new MouseLook(this.player), new TouchLook(this.player), this.trigger)
@@ -920,24 +943,48 @@ export default class OstreljScene extends Scene3D {
   }
 
   /**
-   * The riders who stand with their guns fire at the enemies they can hit now, each every few seconds: they aim in the
-   * train's own coordinates, where they ride, at the enemies as the train sees them, and their rounds fly in the
+   * Every rider but the loader fights as the comrades behind the wall at Drvar, but stays down behind the wagon's low
+   * side, firing from there a shot or a burst at an enemy he sees, one who had put his gun down taking it up. They aim
+   * in the train's own coordinates, where they ride, at the enemies as the train sees them, and their rounds fly in the
    * world, past every car but their own.
    */
   armRiders() {
     /** The enemies a round can hit now, as the train sees them. */
     this.targetsAboard = []
     this.seenAboard = new Map()
-    for (const { body, fires } of this.boarders) {
-      if (!fires) continue
+    for (const { body, man, loader } of this.boarders) {
+      if (loader) continue
+      this.takeCover(body, man)
       const cars = this.ownCars.filter(car => Math.abs(body.z - car.z) > car.size.width / 2)
-      body.reach = ostrelj.enemyRange
       body.targets = this.targetsAboard
       body.obstacleAt = (from, direction, reach) => this.obstacleAt(
         new THREE.Vector3(from.x, from.y, from.z).applyMatrix4(this.aboard),
         new THREE.Vector3(direction.x, direction.y, direction.z).transformDirection(this.aboard), reach, cars)
-      this.controllers.push(new Defender(body, { enemies: this.targetsAboard }))
+      const sees = (eye, target) => {
+        const way = { x: target.x - eye.x, y: target.y - eye.y, z: target.z - eye.z }
+        const distance = Math.hypot(way.x, way.y, way.z)
+        const direction = { x: way.x / distance, y: way.y / distance, z: way.z / distance }
+        return body.obstacleAt(eye, direction, distance) >= distance
+      }
+      // his gun's rounds, rate and reloads are his defender's, so his body has none
+      const gun = { ...body.gun, reach: ostrelj.enemyRange }
+      body.arm(null)
+      Object.assign(body, { reach: gun.reach, damage: [gun.damage, gun.damage] })
+      if (gun.automatic) body.actions.attack = .21
+      this.controllers.push(new Defender(body, { enemies: this.targetsAboard, gun, sees, rises: false }))
     }
+  }
+
+  /** A rider takes up his gun, if he had put it down, and the pose he ducks into between shots. */
+  takeCover(body, man) {
+    const model = this.models.get(body), { actions } = model.anim
+    if (!model.anim.weapon) model.anim.hold(figureOf(man).twoHandedWeapon)
+    const { duck } = poses[man.pose ?? 'stand']
+    const ducking = duck ? actions[duck] : this.crouches.get(body)
+    if (!ducking || ducking === actions.crouch) return
+    const resting = actions.crouch
+    actions.crouch = ducking
+    if (model.clip === 'crouch') ducking.reset().play().crossFadeFrom(resting, .25)
   }
 
   /** How far a round travels before the ground, a cover that stops it, a house or the train's own `cars` stop it. */
