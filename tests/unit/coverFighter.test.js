@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import CoverFighter, { coverFighter } from '/core/gameplay/controllers/CoverFighter.js'
+import CoverFighter, { coverFighter, machineGunNest } from '/core/gameplay/controllers/CoverFighter.js'
 import FrontSoldier, { frontSoldier } from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
 import Body from '/core/gameplay/bodies/Body.js'
 
@@ -51,4 +51,42 @@ test('he fires only at a target he sees', () => {
   const fighter = new CoverFighter(soldier, { targets: [hidden], sees: () => false, random: () => 0 })
   fighter.update(1 / 30)
   assert.equal(soldier.state, 'idle')
+})
+
+test('a round into his cover ducks him, and pinned he does not rise until his time is out', () => {
+  const soldier = new FrontSoldier()
+  const fighter = new CoverFighter(soldier, { targets: [new Body({ health: 1000 })], random: () => 0 })
+  fighter.update(1 / 30)
+  assert.equal(soldier.state, 'aim')
+  fighter.pin()
+  assert.equal(soldier.state, 'idle', 'he ducks')
+  play(soldier, fighter, coverFighter.pinned - .1)
+  assert.equal(soldier.state, 'idle', 'he stays down while pinned')
+  play(soldier, fighter, .2)
+  assert.equal(soldier.state, 'aim', 'then he rises again')
+})
+
+test('a burst of a machine gun nest at 100 m does several times the harm a rifleman does', () => {
+  /** The harm one burst of a soldier with `firearm` and of `burst` seconds does to a man 100 m away. */
+  const harm = ({ firearm, burst }) => {
+    const target = new Body({ x: 100, health: 1e6 })
+    const soldier = new FrontSoldier({ firearm })
+    const fighter = new CoverFighter(soldier, { targets: [target], burst, random: () => 0 })
+    play(soldier, fighter, frontSoldier.aimTime + burst + .5)
+    return 1e6 - target.health.current
+  }
+  const rifleman = harm({ burst: coverFighter.burst })
+  assert.ok(rifleman > 0)
+  assert.ok(harm(machineGunNest) > 4 * rifleman)
+})
+
+test('told to open fire, as his group does together, he rises at once, unless pinned', () => {
+  const soldier = new FrontSoldier()
+  const fighter = new CoverFighter(soldier, { targets: [new Body({ health: 1000 })], random: () => .99 })
+  fighter.pin()
+  fighter.openFire()
+  assert.equal(soldier.state, 'idle')
+  fighter.pinned = 0
+  fighter.openFire()
+  assert.equal(soldier.state, 'aim')
 })

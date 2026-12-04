@@ -3,7 +3,6 @@ import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
 import { Raycaster, Texture, TextureLoader, Vector3 } from 'three'
 import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js'
-import Body from '/core/gameplay/bodies/Body.js'
 import Character from '/core/gameplay/bodies/characters/Character.js'
 import FrontSoldier from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
 import Firearm, { firearmOf } from '/core/gameplay/Firearm.js'
@@ -15,7 +14,7 @@ import { models as coverSoldierModels } from '/core3d/actor/soldiers/CoverSoldie
 import * as rifleman from '/core3d/actor/derived/ww2/ResistanceFighter.js'
 import * as partisan from '/core3d/actor/derived/ww2/PartisanLowpoly.js'
 import * as gunner from '/core3d/actor/derived/ww2/SovietPartisan.js'
-import { yardCrouch, YardDefender } from '/scenes/drvar/yardCover.js'
+import { yardCrouch } from '/scenes/drvar/yardCover.js'
 import WalkKeys from '/core/gameplay/controllers/WalkKeys.js'
 import CoverFighter from '/core/gameplay/controllers/CoverFighter.js'
 import { createPageElements } from './helpers/dom.js'
@@ -74,26 +73,6 @@ test('crouching keeps feet on the ground, slows movement, and uses a real stone 
     assert.equal(player.crouched, manual)
     assert.equal(seen(), !manual)
   }
-})
-
-test('a comrade pops up for the last shot, then reloads below the wall before standing again', () => {
-  const enemy = new Body({ x: 20, y: 1.4, size: { length: 1, height: 1.6, width: 1 }, health: 1000 })
-  const body = new Character({ strikeHeight: .82, targets: [enemy], reach: 60, actions: { attack: .1 }, crouch: yardCrouch })
-  const gun = { ...firearmOf('mauserM24'), magazine: 1 }
-  const defender = new YardDefender(body, { enemies: [enemy], gun, sees: () => true, random: () => .5 })
-  const step = () => {
-    defender.update(.025)
-    body.update(.025)
-  }
-  assert.equal(body.crouched, true)
-  for (let i = 0; i < 80; i++) step()
-  assert.equal(body.shotsFired, 1)
-  assert.ok(defender.reload > 0 && body.size.height < 1.05)
-  for (let i = 0; i < 45; i++) step()
-  assert.equal(body.shotsFired, 1)
-  assert.equal(body.crouched, true)
-  for (let i = 0; i < 100; i++) step()
-  assert.equal(body.shotsFired, 2)
 })
 
 test('all seven comrades keep their boots grounded and their crouching poses inside the churchyard', async t => {

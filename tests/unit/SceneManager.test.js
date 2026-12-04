@@ -105,7 +105,7 @@ test('waits for the background image and reports a failed image without starting
   }
 })
 
-test('draws the complete scene before showing its start menu and hiding the spinner', async() => {
+test('introduces a scene with a start screen once its pictures are ready, then hides the spinner', async() => {
   const calls = []
   let finishImages
   const ready = new Promise(resolve => {
@@ -116,14 +116,12 @@ test('draws the complete scene before showing its start menu and hiding the spin
     constructor() {
       super()
       this.hasStartScreen = true
-      this.ui = { renderStartScreen: () => calls.push('menu') }
     }
     imagesLoaded() {
       return ready
     }
-    // the frame behind the menu is drawn as every frame is, at the screen's scale
-    draw() {
-      calls.push('frame')
+    introduce() {
+      calls.push('introduce')
     }
   } })
   const starting = createManager().start('game')
@@ -133,7 +131,7 @@ test('draws the complete scene before showing its start menu and hiding the spin
   assert.equal(log[0].session.state, 'loading')
   finishImages()
   await starting
-  assert.deepEqual(calls, ['frame', 'menu'])
+  assert.deepEqual(calls, ['introduce'])
   assert.equal(log[0].session.state, 'ready')
   assert.equal(log[0].started, 0)
   assert.equal(spinner.visible, false)

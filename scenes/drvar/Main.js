@@ -26,7 +26,8 @@ import Streets from './Streets.js'
 import ReliefColumn, { columnDepth } from './ReliefColumn.js'
 import WeaponView from './WeaponView.js'
 import { keys } from '/core/io/keys.js'
-import { standingEye, yardCrouch, YardDefender } from './yardCover.js'
+import Defender, { standingEye } from '/core/gameplay/controllers/Defender.js'
+import { yardCrouch } from './yardCover.js'
 import WalkKeys from '/core/gameplay/controllers/WalkKeys.js'
 import { rayBoxEntry } from '/core/collision/ray.js'
 import { createPlayerBox } from '/core3d/geometry/index.js'
@@ -258,7 +259,7 @@ export default class DrvarScene extends Scene3D {
       walks: false, targets: this.targets, strikeHeight, reach, damage: [damage, damage], pitchRange: { min: -Math.PI / 6, max: Math.PI / 2.5 },
       groundAt, obstacleAt: this.obstacleAt, crouch: yardCrouch, crouched: true, gun: null })
     if (gun.automatic) body.actions.attack = .21
-    const defender = new YardDefender(body, { enemies: this.enemies, gun, sees: this.sees })
+    const defender = new Defender(body, { enemies: this.enemies, gun, sees: this.sees })
     this.controllers.push(defender)
     this.add(body, model)
     return body

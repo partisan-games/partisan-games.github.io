@@ -21,7 +21,7 @@ Ova veština važi samo za projekat Partisan Games. Spoji crtež, radnju i prika
 ## Ugovor crteža
 
 - Cilj dopune je [kompletan vojnik sa oba pogleda](../../../docs/ART.md#kompletan-lik-i-pogledi), a ne niz odvojenih kataloških likova. Pre crtanja proveri stvarni borbeni pogled i potrošače; za FPS pucanj cev ide ka kameri. Novi pogled nacrtaj kao zaseban atlas iste osobe, uz očuvan prethodni atlas i njegove potrošače.
-- Razlikuj lagani korak (`move`) i trčanje (`run`). Oba klipa su zajednička svim podržanim borbenim pogledima; ne precrtavaj ih samo zbog novog pogleda i ne tretiraj stare nazive `walk` i `move` kao dokaz istog pokreta.
+- Razlikuj lagani korak (`walk`) i trčanje (`run`). Oba klipa su zajednička svim podržanim borbenim pogledima; ne precrtavaj ih samo zbog novog pogleda.
 - Isti lik sa više pogleda ima jednu stavku, izbor „Pogled” i mesto direktno u svojoj frakciji, na vrhu pre podgrupa „Bočno”/„Spreda”, prema [pravilima kataloga](../../../docs/KATALOG.md#2d-katalog-kao-bazen-predmeta). Očuvaj stare linkove kao izbore istog lika.
 - Proveri oba kretanja u oba pogleda, jednaku vidljivu visinu i oslonac pri promeni atlasa, kao i povratak na baš izabrano kretanje posle napada ili pogotka. Jedna funkcionalna poza, prisutna oznaka `view` ili prolazak tehničkog testa nisu potvrda kompletnosti ni vlasnikovog vizuelnog odobrenja.
 
@@ -49,4 +49,4 @@ Za generisanje ili vizuelnu izmenu rastera koristi raspoloživi alat i pravila z
 - Pregledaj prelaze i završetak u veličini igre. Provera samo prvog kadra, izabranog naziva klipa ili prisustva fajla ne dokazuje radnju. Ciljana automatizovana provera treba da potvrdi stvarni događaj/ponašanje; stub koji prihvati svaki napad ne dokazuje da zahtev nije izgubljen dok je akter zauzet.
 - Biraj provere prema promeni: zaštita piksela i geometrije za atlase, stvarno telo/animator za prelaze, dogovoreni runtime za učitavanje i prikaz. Koristi postojeće dozvole za izvršavanje i ne dodaj punu testnu seriju ili skupe generacije po automatizmu.
 - Odvojeno navedi pripremljeno, povezano, stvarno provereno i vlasnikovo prihvatanje. Daj upotrebljiv link do pregleda prema pravilima projekta; prolazak testa ne zamenjuje vizuelni pregled niti dokazuje da ga je vlasnik odobrio.
-- Za automatsko oružje proveri [kataloški rafal](../../../docs/KATALOG.md) i posle prvog bljeska, sa ponavljanjem trzaja, prestankom paljbe i prelaskom u pad. Proveri aktivni lokalni port pre predaje linka.
+- Za automatsko oružje proveri [kataloški rafal](../../../docs/KATALOG.md) i posle prvog bljeska, sa ponavljanjem trzaja, prestankom paljbe i prelaskom u pad.

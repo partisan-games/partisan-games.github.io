@@ -6,18 +6,50 @@ import { billboard, showFrame } from '/core3d/assets/pixelArt.js'
 import spriteArt from '/core/actor/spriteArt.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import { audioPoint } from '/core/io/audio/audio3d.js'
-import { coverClips as animDict, coverModel, dress } from '/core3d/actor/derived/ww2/GermanSoldier.js'
-import { rifle as rifleModel } from '/core3d/actor/weaponModels.js'
+import { dress as dressGerman, meshModel as germanModel } from '/core3d/actor/derived/ww2/GermanSoldier.js'
+import { description as chetnik } from '/core3d/actor/derived/ww2/Chetnik.js'
+import { description as germanGunner } from '/core3d/actor/derived/ww2/GermanMachineGunnerMG34.js'
+import { description as chetnikGunner } from '/core3d/actor/derived/ww2/ChetnikSubara.js'
+import { mg34, rifle as rifleModel } from '/core3d/actor/weaponModels.js'
+import TracerRounds from '/core3d/actor/TracerRounds.js'
 
-/** What to load: the German rifleman of `GermanSoldier` with only the clips of his fight from cover. */
-export const models = [coverModel, rifleModel]
+/** The clips of a rifleman fighting from cover, the same for each who does, as Drvar's view of him plays them. */
+const animDict = { run: 'Rifle Run', crouch: 'Crouching Idle', aim: 'Rifle Aiming Idle', attack: 'Firing Rifle',
+  // a short flinch, his rifle kept aimed, as he fights on
+  hit: 'Rifle Hit Flinch', dead: 'Dying' }
+/** The clips of a machine gunner in his nest: he rises to fire from the hip over his cover. */
+const gunnerClips = { ...animDict, crouch: 'Crouching Idle', aim: 'Machine Gun Idle', attack: 'Machine Gun Burst',
+  hit: 'Hit Reaction' }
+const fromCover = ({ file, angle, prefix, size = 1.8 }, clips = animDict) => ({ file, angle, prefix, size, animDict: clips })
+/** A machine gunner's every `tracers`th round glows, and his burst sounds his gun's. */
+const nest = { weapon: mg34, sound: mg34.attackSound, tracers: 4 }
+
+/**
+ * The soldiers who fight from cover, each his `model` with only the clips of that fight, his `weapon` and how he is
+ * dressed: the riflemen, German of `GermanSoldier` and Chetnik, and the machine gunners of their nests, the German
+ * with the MG 34 and the Chetnik in his šubara.
+ */
+export const coverSoldiers = {
+  german: { model: fromCover(germanModel), weapon: rifleModel, dress: dressGerman },
+  chetnik: { model: fromCover(chetnik.model), weapon: chetnik.twoHandedWeapon },
+  germanNest: { ...nest, model: fromCover(germanGunner.model, gunnerClips), dress: germanGunner.dress },
+  chetnikNest: { ...nest, model: fromCover(chetnikGunner.model, gunnerClips), dress: chetnikGunner.dress },
+}
+
+/** What to load for a soldier of `coverSoldiers`. */
+export const modelsOf = soldier => [soldier.model, soldier.weapon]
+/** What to load for the German, whom a view shows unless told otherwise. */
+export const models = modelsOf(coverSoldiers.german)
 
 /** The flash of a shot, drawn for the 2D games: one of its frames shows `flash.seconds` at the muzzle, `flash.size` metres across. */
 const flashArt = spriteArt['muzzle-flash']
 export const flash = { picture: flashArt.src, size: .45, seconds: flashArt.clips.fire.seconds / flashArt.columns }
 
-/** Seconds one clip blends into the next. */
+/** Seconds one clip blends into the next, and that a hit makes him flinch. */
 const fade = .25
+const flinch = .45
+/** How fast a tracer flies, in metres a second, and how far either way of his target it goes, as most rounds miss. */
+const tracer = { speed: 400, spread: 2.5 }
 /**
  * Many of them fill a scene, so one farther than `distance` metres from the viewer, where the difference does not
  * show, casts no shadow and moves his bones only every `frames` frames.
@@ -25,18 +57,22 @@ const fade = .25
 export const far = { distance: 50, frames: 3 }
 
 /**
- * A `CoverSoldier` as the 3D German rifleman fighting from cover, who faces where he runs, then his target, and otherwise the `front`
+ * A `CoverSoldier` as a 3D rifleman of `coverSoldiers`, the German unless told otherwise, fighting from cover, who faces where he runs, then his target, and otherwise the `front`
  * `{ x, z }` he holds. In the open he stands aiming; behind cover he crouches until he rises to aim and fire, and he
- * falls where he is shot, and lies still. His burst sounds from where he is, and each of its shots flashes at his
- * muzzle, from the `flashPicture` texture of `flash.picture`. A `viewer` `{ x, z }` lets a far one cost less.
+ * flinches at a hit that does not fell him, falls where he is shot, and lies still. His burst sounds from where he is, and each of its shots flashes at his
+ * muzzle, from the `flashPicture` texture of `flash.picture`, its sound carrying as far as its audio `profile`
+ * lets it. A `viewer` `{ x, z }` lets a far one cost less.
  */
 export default class CoverSoldierModel {
-  constructor(body, { flashPicture, front = { x: 0, z: 0 }, viewer = null }) {
+  constructor(body, { flashPicture, front = { x: 0, z: 0 }, viewer = null, profile = 'rifle', soldier = coverSoldiers.german }) {
     Object.assign(this, { body, front, viewer })
-    const mesh = loadedModel(coverModel)
+    const mesh = loadedModel(soldier.model)
     this.model = clone(mesh)
-    dress(this.model)
-    this.anim = new Animator({ mesh: this.model, animations: mesh.userData.animations, animDict, twoHandedWeapon: rifleModel })
+    soldier.dress?.(this.model)
+    this.anim = new Animator({ mesh: this.model, animations: mesh.userData.animations, animDict: soldier.model.animDict,
+      twoHandedWeapon: soldier.weapon })
+    this.tracers = soldier.tracers
+    if (this.tracers) this.rounds = new TracerRounds({ speed: tracer.speed })
     // the flash is its own object in the scene, at its own size, not scaled with the model's bones
     this.flash = billboard(flashPicture, { pxPerMeter: flashArt.frame.width / flash.size, columns: flashArt.columns })
     this.flash.center.set(.5, .5)
@@ -44,7 +80,9 @@ export default class CoverSoldierModel {
     this.mesh = new Group().add(this.model, this.flash)
     this.flashing = 0
     this.shots = body.shotsFired
-    this.burstSound = new Sound('rafal.mp3', { loop: true, profile: 'rifle', spatial: audioPoint(this) })
+    this.hits = body.hitsTaken
+    this.flinching = 0
+    this.burstSound = new Sound(soldier.sound ?? 'rafal.mp3', { loop: true, profile, spatial: audioPoint(this) })
     this.sounds = [this.burstSound]
     this.clip = null
     this.yaw = 0
@@ -58,6 +96,7 @@ export default class CoverSoldierModel {
   get chosenClip() {
     const { state, inCover } = this.body
     if (state === 'dead') return 'dead'
+    if (this.flinching > 0) return 'hit'
     if (state === 'move') return 'run'
     if (state === 'attack') return 'attack'
     return inCover && state !== 'aim' ? 'crouch' : 'aim'
@@ -93,6 +132,8 @@ export default class CoverSoldierModel {
     // the model faces -z, the body +x at yaw 0
     mesh.rotation.set(0, this.yaw - Math.PI / 2, 0)
     this.burstSound.setPlaying(body.state === 'attack')
+    this.flinching = body.hitsTaken > this.hits ? flinch : Math.max(0, this.flinching - dt)
+    this.hits = body.hitsTaken
     this.play(this.chosenClip)
     this.animate(dt)
     this.showFlash(dt)
@@ -102,15 +143,39 @@ export default class CoverSoldierModel {
   showFlash(dt) {
     const { body, flash: picture } = this
     this.flashing = Math.max(0, this.flashing - dt)
-    if (body.shotsFired > this.shots) {
+    const fired = body.shotsFired > this.shots
+    if (fired) {
       this.flashing = flash.seconds
       showFrame(picture, Math.floor(Math.random() * flashArt.columns))
     }
+    if (this.rounds) this.showTracers(dt, fired)
     this.shots = body.shotsFired
     picture.visible = this.flashing > 0
     if (!picture.visible) return
     this.mesh.updateMatrixWorld(true)
     picture.position.copy(this.mesh.worldToLocal(this.anim.muzzle.getWorldPosition(new Vector3())))
+  }
+
+  /**
+   * His every `tracers`th round flies glowing from his muzzle past his target, near or wide of it as his rounds go;
+   * the rounds fly in the world, beside his group.
+   */
+  showTracers(dt, fired) {
+    const { body, rounds } = this
+    if (!rounds.mesh.parent) this.mesh.parent?.add(rounds.mesh)
+    const { target } = body
+    if (fired && target && 'x' in target && Math.floor(body.shotsFired / this.tracers) > Math.floor(this.shots / this.tracers)) {
+      this.mesh.updateMatrixWorld(true)
+      const off = () => (Math.random() - .5) * 2 * tracer.spread
+      rounds.fire(this.anim.muzzle.getWorldPosition(new Vector3()),
+        { x: target.x + off(), y: target.y + off() / 2, z: target.z + off() })
+    }
+    rounds.update(dt)
+  }
+
+  end() {
+    this.rounds?.end()
+    this.rounds?.mesh.removeFromParent()
   }
 
   get lying() {

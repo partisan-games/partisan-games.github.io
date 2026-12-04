@@ -22,10 +22,13 @@ export default class HeatedFirearm extends Firearm {
     this.overheated = false
   }
 
-  /** How far it is from firing again: cooling once too hot, or else working its bolt or reloading. */
+  /**
+   * How far it is from firing again: cooling once too hot, or else reloading. Between two rounds of its fast fire it
+   * counts as ready, so a bar of it stays dark through a burst.
+   */
   get readiness() {
     if (this.overheated) return Math.min(1, (1 - this.heat) / (1 - this.resume))
-    return super.readiness
+    return this.reloading ? super.readiness : 1
   }
 
   pull(held, dt) {

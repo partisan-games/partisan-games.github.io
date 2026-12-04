@@ -167,7 +167,23 @@ export async function loadFbx(params) {
   return await prepareMesh({ model, animations, ...params })
 }
 
-/* @param names: array or dict object */
+const hipsTrack = 'mixamorigHips.position'
+
+/**
+ * `clips` of a Mixamo rig with its hips moved `factor` times as far, for a body whose hips stand that many times as high
+ * as those of the rig the clips were made for, so that its feet stay on the ground; the clips as they are at 1.
+ */
+export const scaleHips = (clips, factor) => factor === 1 ? clips : clips.map(clip => {
+  if (!clip.tracks.some(({ name }) => name === hipsTrack)) return clip
+  const scaled = clip.clone()
+  for (const track of scaled.tracks) if (track.name === hipsTrack) track.values = track.values.map(value => value * factor)
+  return scaled
+})
+
+/**
+ * The clips of Mixamo motion files `names` (an array or a dict object), each with its hips moved in the centimetres
+ * the shared motions are made in: a file saved in metres (its `unitScaleFactor` 100) has them a hundred times nearer.
+ */
 export async function loadFbxAnimations(names, prefix = '') {
   const uniques = Array.isArray(names)
     ? Array.from(new Set(names))
@@ -175,7 +191,7 @@ export async function loadFbxAnimations(names, prefix = '') {
 
   const promises = uniques.map(name => loadFbx({ name, file: prefix + name + '.fbx' }))
   const responses = await Promise.all(promises)
-  return responses.map(res => res.children[0].animations[0])
+  return responses.map(({ children: [motion] }) => scaleHips([motion.animations[0]], motion.userData.unitScaleFactor ?? 1)[0])
 }
 
 /** The frames a second at which a clip is cut. */
@@ -208,19 +224,6 @@ export const spreadTwist = (clips, share) => !share ? clips : clips.map(clip => 
     }
   }
   return new THREE.AnimationClip(clip.name, clip.duration, tracks)
-})
-
-const hipsTrack = 'mixamorigHips.position'
-
-/**
- * `clips` of a Mixamo rig with its hips moved `factor` times as far, for a body whose hips stand that many times as high
- * as those of the rig the clips were made for, so that its feet stay on the ground; the clips as they are at 1.
- */
-export const scaleHips = (clips, factor) => factor === 1 ? clips : clips.map(clip => {
-  if (!clip.tracks.some(({ name }) => name === hipsTrack)) return clip
-  const scaled = clip.clone()
-  for (const track of scaled.tracks) if (track.name === hipsTrack) track.values = track.values.map(value => value * factor)
-  return scaled
 })
 
 // the moments of a clip at which a body is measured, evenly through it

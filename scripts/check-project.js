@@ -152,20 +152,24 @@ const listed = Object.entries(games).map(([path, { year, title, subtitle, player
 if (JSON.stringify(cabinets) !== JSON.stringify(listed))
   report(join(root, 'index.html'), 1, 'its game cabinets differ from games.js; write the year, title, subtitle and 2P tag there and here alike')
 
-// docs/*.md state present rules; dated decisions and run logs pile up there, so they may live only in docs/references/
+// docs/*.md and the project's skills state present rules; dated decisions and run logs pile up there, so they may live
+// only in docs/references/
 const diaryPatterns = [
-  [/\b20\d\d-[01]\d-[0-3]\d\b/, 'a dated entry'],
+  [/\b20\d\d-[01]\d-[0-3]\d\b|\b\d{1,2}\. ?(?:\d{1,2}\.|[a-zčćšžđ]+) ?20\d\d\b/i, 'a dated entry'],
   [/\bprošl[aoi]\s+(?:je\s+|su\s+)?(?:svih\s+)?\d+\s+(?:\S+\s+)?(?:test|provera)/i, 'a test run log'],
 ]
-for (const name of readdirSync(join(root, 'docs')).filter(name => name.endsWith('.md'))) {
-  const file = join(root, 'docs', name)
+const skillsDir = join(root, '.agents', 'skills')
+const ruleFiles = [
+  ...readdirSync(join(root, 'docs')).filter(name => name.endsWith('.md')).map(name => join(root, 'docs', name)),
+  ...readdirSync(skillsDir).map(name => join(skillsDir, name, 'SKILL.md')).filter(file => existsSync(file)),
+]
+for (const file of ruleFiles)
   readFileSync(file, 'utf8').split('\n').forEach((line, index) => {
     const prose = line.replace(/\]\([^)]*\)/g, ']')
     for (const [pattern, what] of diaryPatterns)
       if (pattern.test(prose))
         report(file, index + 1, `${what}: write the rule without a date or run result; dated evidence goes in docs/references/`)
   })
-}
 
 if (problems.length) {
   console.error(problems.join('\n'))

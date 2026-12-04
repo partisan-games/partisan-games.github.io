@@ -83,3 +83,28 @@ test('a Molotov cocktail bursts where it first meets the ground, not after a fus
   assert.equal(bursts.length, 1)
   assert.ok(Math.abs(bursts[0].x - 10) < .5 && bursts[0].y === 0, `on the ground where it was thrown: ${JSON.stringify(bursts[0])}`)
 })
+
+test('a bomber on the rim of a cut throws ahead of a wagon passing at 6 m/s, after holding his grenade up, and it bursts on its floor by the man aboard', () => {
+  const floor = 1.1, speed = 6
+  // a man riding a flat wagon along -z, the wagon's floor 2.4 m wide and 10 m long under him
+  const rider = { x: 0, y: floor + .9, z: 20, alive: true }
+  const onWagon = (x, z) => Math.abs(x) < 1.2 && Math.abs(z - rider.z) < 5
+  const body = new Character({ x: 11, z: 0, y: 6.9, actions: { attack: .5, throw: 3 }, groundAt: () => 6 })
+  const hand = new GrenadeHand(body, { groundAt: (x, z) => onWagon(x, z) ? floor : 0, cooked: true })
+  const bursts = []
+  hand.grenade.onBurst = point => bursts.push({ ...point, rider: { ...rider } })
+  const controller = new Grenadier(hand, [rider], { windup: 1, lead: true })
+  const dt = 1 / 30
+  let thrownAfter = null
+  for (let t = 0; t < 8 && !bursts.length; t += dt) {
+    rider.z -= speed * dt
+    controller.update(dt)
+    for (const part of [hand, body, hand.grenade]) part.update(dt)
+    if (thrownAfter === null && body.swing?.kind === 'throw') thrownAfter = t
+  }
+  assert.ok(thrownAfter >= 1 - 1e-9, `he holds it up a second first: ${thrownAfter}`)
+  assert.equal(bursts.length, 1)
+  const [{ x, y, z, rider: aboard }] = bursts
+  assert.ok(Math.hypot(x - aboard.x, z - aboard.z) < 2, `by the rider: ${(Math.hypot(x - aboard.x, z - aboard.z)).toFixed(2)} m`)
+  assert.ok(Math.abs(y - floor) < .2, `on the floor of the wagon: ${y.toFixed(2)}`)
+})

@@ -66,6 +66,10 @@ const folders = {
   // the list of models, and the view of a tower, seen in the tower's story
   'core3d/actor/buildings': ['buildingModels.js', 'BuildingModel.js'],
   'scenes/kraljevo': ['Main.js', 'kraljevo.js', 'valley.js', 'groundPicture.js'],
+  // the gun and its tracers are seen from the seat of the Flakvierling's gunner
+  'core3d/actor/flak': ['FlakView.js', 'StrikeTracers.js'],
+  // the 2D soldiers seen from the front and the paratroopers are Drvar's, in their own stories
+  'core3d/actor/soldiers': ['CoverSoldierSprite.js', 'ParachutistSprite.js'],
 }
 
 /** 3D objects that are actors: the towers that fire. */

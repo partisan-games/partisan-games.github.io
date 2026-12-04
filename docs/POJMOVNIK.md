@@ -28,10 +28,10 @@ Vlasnikovi nazivi koji se koriste u razgovoru, a nisu očigledni iz koda.
 | **IGRANJE** | | |
 | Nivo; etapa, misija, runda | „Nivo” u razgovoru je cela igra; etapa, misija i runda su isto, deo unutar nje, a meč je niz rundi do pobede u dvoboju; kad razlika utiče na posao, razjasniti je | [KONTEKST](KONTEKST.md) |
 | Poraz posle pogibije | `lose` u [Scene](../core/Scene.js): igra teče još malo da se vidi olupina, pa ekran poraza | sve igre |
-| Saborac | Borac na strani igrača kog vodi računar; u kodu `comrades` | Kraljevo, Crveni krst, Jablanica, Drvar |
+| Saborac | Borac na strani igrača kog vodi računar; u kodu `comrades` | Kraljevo, Crveni krst, Jablanica, Drvar, Lokomotiva |
 | Statistike modela, balans | Stvarni podaci u [modelStatistics](../core/gameplay/modelStatistics.js), vrednosti igre u [modelPerformance](../core/gameplay/modelPerformance.js) | [STATISTIKE](STATISTIKE.md) |
 | Sudar vozila, gaženje | [VehicleCollisions](../core/gameplay/VehicleCollisions.js): vozilo višeg ranga, po konstrukciji i masi, pregazi znatno slabije, a slična oba zastanu i trpe štetu | [Mašine](STATISTIKE.md#mašine) |
-| Talas | Nailazak neprijatelja unutar etape | Drvar, Za Trst, Vis |
+| Talas | Nailazak neprijatelja unutar etape | Drvar, Za Trst, Vis, Lokomotiva |
 | Zdravlje i šteta | Jedna skala za sve igre: `toughness` i `hits` u [durability](../core/gameplay/durability.js) | [STATISTIKE](STATISTIKE.md#zdravlje-i-šteta) |
 | **STANJA** | | |
 | Osnovna stanja | `idle`, `move`, `attack`, `dead` | [Standardna stanja](ARHITEKTURA.md#standardna-stanja-aktera) |
@@ -42,10 +42,10 @@ Vlasnikovi nazivi koji se koriste u razgovoru, a nisu očigledni iz koda.
 | **ART I EFEKTI** | | |
 | Atlas, sprite tabla | Slika sa mrežom poza; jedno polje je kadar animacije | [ART](ART.md#2d-akteri) |
 | Bljesak pucnja, efekat pucanja | 2D [MuzzleFlash](../core/actor/effects/MuzzleFlash.js), 3D [BarrelFlash](../core3d/actor/BarrelFlash.js) | [ART](ART.md#3d) |
-| Dorada 3D lika | Prepravka preuzetog rigovanog modela i njegove teksture skriptom, i pokreti koje Mixamo nema, napravljeni od postojećih | [3D-DORADA](3D-DORADA.md) |
+| Dorada 3D lika | Prepravka preuzetog rigovanog modela i njegove teksture skriptom, i pokreti koje Mixamo nema, napravljeni od postojećih | [OBRADA-3D](OBRADA-3D.md#rigovani-likovi) |
 | Feldgrau | „Poljska siva”: sivozelena boja nemačkih uniformi 1907–1945; u projektu RAL 6006, standardni feldgrau Wehrmachta od 1935, zadat u [uniform_colors.py](../scripts/uniform_colors.py) | [Boje nemačkih uniformi](references/ww2-yu/nemacke-uniforme/istrazivanje.md#boje-i-maskirne-šare) |
 | Game-ready | Konačni pripremljeni art u [game-ready](../assets/images/game-ready/), koji igra i katalog učitavaju | [ART](ART.md#izvori-i-priprema) |
-| Grigioverde | Sivozelena boja italijanske poljske uniforme u Evropi; u projektu #3F564D, modelarska procena „Olive Grey” FS 34096, zadata u [uniform_colors.py](../scripts/uniform_colors.py), jer italijanska vojska nije imala kartu boja | [Italijanske uniforme](references/ww2-yu/italijanske-uniforme/README.md) |
+| Grigioverde | Sivozelena boja italijanske poljske uniforme u Evropi; u projektu modelarska procena „Olive Grey” FS 34096, zadata u [uniform_colors.py](../scripts/uniform_colors.py), jer italijanska vojska nije imala kartu boja | [Italijanske uniforme](references/ww2-yu/italijanske-uniforme/README.md) |
 | Kadar | Ono što kamera obuhvata na ekranu; u animaciji i jedna slika, odnosno polje atlasa | [Završna dorada](ART.md#završna-dorada-3d-scene) |
 | Kompletan lik | Lik sa svim standardnim klipovima, u pogledima svoje uloge | [Kompletan lik](ART.md#kompletan-lik-i-pogledi) |
 | Leševi | [Corpses](../core3d/actor/Corpses.js): zamrznuti pali vojnici, crtani zajedno po parčetu terena | 3D igre |
@@ -57,8 +57,8 @@ Vlasnikovi nazivi koji se koriste u razgovoru, a nisu očigledni iz koda.
 | Precrtavanje | Nov crtež preko izvorne slike ili postojeće teksture 3D modela, u traženom stilu, bez menjanja geometrije | [Izvori i priprema](ART.md#izvori-i-priprema) |
 | Prolazni dim | [FadingSmoke](../core/actor/effects/FadingSmoke.js): dim bez goriva koji se raziđe | [Oštećenja](ART.md#oštećenja) |
 | Sidrište; linija oslonca | Tačka kadra vezana za položaj objekta; linija na kojoj čizme, točkovi ili trup naležu na tlo | [ART](ART.md#2d-akteri) |
-| SMB | Sivomaslinasta boja, boja uniformi JNA i predratne jugoslovenske M1922 koju nose četnici, bez zvaničnog koda boje. SMB projekta, zadat u [uniform_colors.py](../scripts/uniform_colors.py), je srednji ton nacrtanog pixel art sukna nemačkog strelca; u katalogu ga nosi Savina varijacija `smb`. Alternativni SMB, malo svetliji, je 0x5f5c4b, boja nekadašnje Savine SMB bluze | [uniform_colors.py](../scripts/uniform_colors.py) |
-| Šaranje | Bočno pomeranje cevi automata dok puca: `sway` u [burstClip](../core3d/actor/characters/burstClip.js) | [Pokreti koje Mixamo nema](3D-DORADA.md#pokreti-koje-mixamo-nema) |
+| SMB | Sivomaslinasta boja, boja uniformi JNA i predratne jugoslovenske M1922 koju nose četnici, bez zvaničnog koda boje. SMB projekta, zadat u [uniform_colors.py](../scripts/uniform_colors.py), je srednji ton nacrtanog pixel art sukna nemačkog strelca; u katalogu ga nosi Savina varijacija `smb` | [uniform_colors.py](../scripts/uniform_colors.py) |
+| Šaranje | Bočno pomeranje cevi automata dok puca: `sway` u [burstClip](../core3d/actor/characters/burstClip.js) | [Pokreti koje Mixamo nema](OBRADA-3D.md#pokreti-koje-mixamo-nema) |
 | Tragovi rata, rekviziti bojišta | Olupine, poginuli i drugi nepokretni elementi ambijenta | [Pali borci i olupine](ART.md#pali-borci-i-olupine) |
 | Vidljivost, magla | [visibility](../core3d/visibility.js): ista daljina skriva prizor i ograničava pogled boraca, pa niko ne puca iz magle | [Završna dorada](ART.md#završna-dorada-3d-scene) |
 | Završna dorada, final touch | Kadar, atmosfera, tragovi razaranja i optimizacija nivoa na kraju rada; uzor je Drvar ([veština](../.agents/skills/final-touch/SKILL.md)) | [Završna dorada](ART.md#završna-dorada-3d-scene) |
@@ -67,11 +67,11 @@ Vlasnikovi nazivi koji se koriste u razgovoru, a nisu očigledni iz koda.
 | Frakcija, vojska | Sekcija kataloga po vojsci uniforme (`army`): Partizani, Nemci, Četnici, Italijani | [Uniforma i pripadnost](KATALOG.md#uniforma-i-pripadnost) |
 | Izgled, varijacija; oružje | Izbori unutar stavke kataloga, `looks` i `weapons` priče; varijacija je samo izgled: uniforma, boja, lice | [Stavke kataloga](KATALOG.md#stavke-kataloga-i-varijante) |
 | Kandidat | Akter u katalogu pre izbora za nivo | [Stavke kataloga](KATALOG.md#stavke-kataloga-i-varijante) |
-| Katalog | [pages/catalog.html](../pages/catalog.html) i `catalog/`, ranije Storybook | [KATALOG](KATALOG.md) |
+| Katalog | [pages/catalog.html](../pages/catalog.html) i `catalog/` | [KATALOG](KATALOG.md) |
 | Panel kataloga | Desna kolona priče: strana, stanja i radnje, pucanja, praćenje kamerom, zdravlje i Info | [Upotreba](KATALOG.md#upotreba) |
 | Priča, pozornica | Unos u `catalog/stories/`; `Stage2D`/`Stage3D` | [KATALOG](KATALOG.md) |
 | Pucanja: down, drop, behind | Dugmad panela za pojedina oružja aktera (`shots`): svako nanišani i stavi akter u `attack` | [Dodavanje priče](KATALOG.md#dodavanje-priče) |
-| Rafal | Pucanje automatskog oružja u katalogu, koje traje dok se ne vidi više trzaja; stojeći rafal 3D lika pravi se od njegovog stava ([burstClip](../core3d/actor/characters/burstClip.js)) | [KATALOG](KATALOG.md), [3D-DORADA](3D-DORADA.md#pokreti-koje-mixamo-nema) |
+| Rafal | Pucanje automatskog oružja u katalogu, koje traje dok se ne vidi više trzaja; stojeći rafal 3D lika pravi se od njegovog stava ([burstClip](../core3d/actor/characters/burstClip.js)) | [KATALOG](KATALOG.md), [OBRADA-3D](OBRADA-3D.md#pokreti-koje-mixamo-nema) |
 | Rod, jedinica, uniforma | Polja Info vojnika: `branch`, `unit`, `name`; ime vojnika je rod iz uniforme i uloga iz oružja, kao „Pešadijski strelac” | [Uniforma i pripadnost](KATALOG.md#uniforma-i-pripadnost) |
 | Stanja i radnje | Dugmad panela: stanja (`states`) i radnje (`acts`), uvek istim redom: mirovanje, kretanje, stav, priprema, napad, pogodak, kraj ([stateOrder](../catalog/stateOrder.js)) | [Dodavanje priče](KATALOG.md#dodavanje-priče) |
 | Zamenik | Nevidljiva meta na pozornici kataloga (`stage.target`) umesto protivnika | [Pozornica](KATALOG.md#pozornica) |

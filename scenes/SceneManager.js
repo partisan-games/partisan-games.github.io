@@ -24,9 +24,7 @@ class SceneManager {
       await scene.play()
       if (scene.session.state !== 'ready' || this.scene !== scene) return
     }
-    // drawn as every frame is, at the scale of the screen
-    scene.draw()
-    scene.ui.renderStartScreen()
+    scene.introduce()
   }
 
   initSpinner() {

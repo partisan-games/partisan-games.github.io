@@ -119,9 +119,13 @@ Rečne teme u istoj grani uključuju Batinu, Virovitički mostobran i forsiranje
 
 ## Crveni krst, 12. februar 1942.
 
-Polazište za [Escape Concentration Camp](KONTEKST.md#breakout-from-crveni-krst). [Narodni muzej Niš](https://narodnimuzejnis.rs/RS/o-muzeju/objekti/memorijalni-kompleks-12-februar/) potvrđuje datum proboja i navodi 147 učesnika, od kojih je 105 pobeglo; broj učesnika nije jednako naveden u svim izvorima.
+Polazište za [Breakout from Crveni Krst](KONTEKST.md#breakout-from-crveni-krst). [Narodni muzej Niš](https://narodnimuzejnis.rs/RS/o-muzeju/objekti/memorijalni-kompleks-12-februar/) potvrđuje datum proboja i navodi 147 učesnika, od kojih je 105 pobeglo; broj učesnika nije jednako naveden u svim izvorima.
 
-[Ivana Gruden, muzejska publikacija](https://narodnimuzejnis.rs/wp-content/uploads/2017/04/stradanje-slovenaca.pdf#page=29), štampana str. 29: glavni objekat je nekadašnji vojni magacin sa prizemljem, spratom i potkrovljem; dvorište ima apel plac i manji istočni prostor. Ograda je dvostruka, sa približno dva metra razmaka i koturima žice između; unutrašnja je niža. Opisane su dve kule sa mitraljezima i reflektorima, bez potvrđenog rasporeda u četiri ugla. Današnji pomoćni objekti građeni su posle proboja. Str. 34 pominje mraz i sneg u tom periodu; intenzitet sneženja tog dana nije utvrđen. Str. 39 navodi izlazak oko 19.30 i bekstvo preko žice iza zgrade prema Viniku; pominje i jednog poginulog nemačkog stražara. Noć ima oslonac u ovom izvoru; Suva planina ostaje cilj igre, ne potvrđeni neposredni smer bekstva.
+[Ivana Gruden, muzejska publikacija](https://narodnimuzejnis.rs/wp-content/uploads/2017/04/stradanje-slovenaca.pdf#page=29):
+
+- **Logor (str. 29).** Glavni objekat je nekadašnji vojni magacin sa prizemljem, spratom i potkrovljem; dvorište ima apel plac i manji istočni prostor. Ograda je dvostruka, sa približno dva metra razmaka i koturima žice između; unutrašnja je niža. Opisane su dve kule sa mitraljezima i reflektorima, bez potvrđenog rasporeda u četiri ugla. Današnji pomoćni objekti građeni su posle proboja.
+- **Vreme (str. 34).** Pominje mraz i sneg u tom periodu; intenzitet sneženja tog dana nije utvrđen.
+- **Proboj (str. 39).** Izlazak oko 19.30 i bekstvo preko žice iza zgrade prema Viniku; pominje i jednog poginulog nemačkog stražara. Noć ima oslonac u ovom izvoru; Suva planina ostaje cilj igre, ne potvrđeni neposredni smer bekstva.
 
 [CPI fotografska arhiva](https://holocaust.rs/en/crveni-krst-archive/) prenosi prikaze iz Milovanovićeve knjige iz 1983: dugu zgradu sa pravilnim prozorima, kosim krovom i dimnjacima, drvenu konstrukciju kule i žičanu ogradu. To su vizuelni oslonci, bez potvrde datuma pojedinačnih snimaka; prikaz celog kompleksa deluje kao maketa. [Sačuvane reference i poreklo](references/ww2-yu/crveni-krst/README.md).
 
@@ -129,7 +133,13 @@ Polazište za [Escape Concentration Camp](KONTEKST.md#breakout-from-crveni-krst)
 
 ## Partizanska železnica, 1941–1944 — polazište za Partisan Railway
 
-[Partizanska železnica](https://sh.wikipedia.org/wiki/Partizanska_%C5%BEeljeznica) (ŽNOV) su uskotračne šumske pruge Bosanske krajine oko Drvara, Oštrelja, Srnetice, Potoka i Klekovače. Radila je u više perioda: jul–septembar 1941, od maja 1942. do nemačke ofanzive početkom 1943, od jeseni 1943. do januara 1944. na pravcima Jajce–Bugojno i Jajce–Šipovo, i septembar–novembar 1944. Godine 1942. Vrhovni štab boravi u vagonima kod Oštrelja, a pruga od jula do oktobra preveze oko 600 vagona žita. Prevozila je borce, ratni materijal i ranjenike. Poznate lokomotive su Krauss-Maffei iz 1904, Titov voz kod Oštrelja, i „Mala partizanka” (Krauss, Linc) u Jajcu. Izvori i lokalna kopija članka su u [bazi teme](references/ww2-yu/partizanska-zeljeznica/README.md).
+[Partizanska železnica](https://sh.wikipedia.org/wiki/Partizanska_%C5%BEeljeznica) (ŽNOV) su uskotračne šumske pruge Bosanske krajine oko Drvara, Oštrelja, Srnetice, Potoka i Klekovače.
+
+- **Periodi rada:** jul–septembar 1941, od maja 1942. do nemačke ofanzive početkom 1943, od jeseni 1943. do januara 1944. na pravcima Jajce–Bugojno i Jajce–Šipovo, i septembar–novembar 1944.
+- **Promet.** Godine 1942. Vrhovni štab boravi u vagonima kod Oštrelja, a pruga od jula do oktobra preveze oko 600 vagona žita. Prevozila je borce, ratni materijal i ranjenike.
+- **Lokomotive.** Poznate su Krauss-Maffei iz 1904, Titov voz kod Oštrelja, i „Mala partizanka” (Krauss, Linc) u Jajcu.
+
+Izvori i lokalna kopija članka su u [bazi teme](references/ww2-yu/partizanska-zeljeznica/README.md).
 
 ## Kozara, maj–jul 1942 — polazište za Franjo Kluz
 
@@ -253,7 +263,7 @@ Nemačko naređenje od 23. maja imenuje SS padobranski bataljon 500 ([dokument](
 |---|---|
 | Srem, jesen 1944. | M15/42 u nemačkoj službi. Fotografija MRPNR NS 3772/3022 prikazuje dva uništena M15 kod Belegiša 8. oktobra. Monografija beleži dolazak 202. bataljona u Srem tokom oktobra. [Dimitrijević i Savić, *Oklopne jedinice na jugoslovenskom ratištu 1941–1945*](https://www.scribd.com/document/424490401/266555562-651-pdf-pdf) |
 | Batina, novembar 1944. | Dokumentovan je divizion jurišnih topova 7. SS divizije 17. novembra. U igri ga predstavlja StuG III sa čvrstom nadgradnjom. Tačna verzija pojedinačnog vozila u Batini ostaje nepoznata. [Zapis o divizionu kod Batine](https://znaci.org/00001/200_17.pdf) |
-| Srem, proleće 1945. | M15/42 predstavlja dokumentovanu nemačku tehniku tog fronta. Poznati su snimci kod Rume i Šarengrada iz januara i februara (VM 13840 i 2970). Fotografija olupine kod Tovarnika potvrđuje nemački tenk na mestu proboja, bez tipa u potpisu. [Monografija](https://www.scribd.com/document/424490401/266555562-651-pdf-pdf) · [Ratna fotografija iz Tovarnika](https://znaci.org/fotogalerija/fotogalerija11.html) |
+| Srem, proleće 1945. | Dokumentovana nemačka tehnika tog fronta je M15/42; u igri proboj ipak vodi Tigar I, koji ovde nije potvrđen. Poznati su snimci kod Rume i Šarengrada iz januara i februara (VM 13840 i 2970). Fotografija olupine kod Tovarnika potvrđuje nemački tenk na mestu proboja, bez tipa u potpisu. [Monografija](https://www.scribd.com/document/424490401/266555562-651-pdf-pdf) · [Ratna fotografija iz Tovarnika](https://znaci.org/fotogalerija/fotogalerija11.html) |
 
 ### Periodi za natpise bojišta
 

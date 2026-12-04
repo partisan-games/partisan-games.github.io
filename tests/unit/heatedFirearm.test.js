@@ -50,3 +50,30 @@ test('too hot, it does not fire until cooled, and its readiness fills as it cool
   assert.ok(cooled > 5 && cooled < 15, `${cooled.toFixed(1)} s to cool`)
   assert.equal(gun.pull(true, dt), true, 'cooled, it fires again')
 })
+
+test('through a burst its readiness stays full, and it empties only to reload or to cool', () => {
+  const gun = new HeatedFirearm(flak)
+  for (let shots = 0; shots < flak.magazine - 1;) {
+    if (gun.pull(true, dt)) shots++
+    assert.equal(gun.readiness, 1)
+  }
+  while (!gun.reloading) gun.pull(true, dt)
+  assert.ok(gun.readiness < 1, 'reloading')
+})
+
+test('once the loader of the Flakvierling falls, the gunner changes its magazines alone, in twice the time', async() => {
+  const { default: Flakvierling } = await import('/core/gameplay/Flakvierling.js')
+  /** The seconds from its last round to its first after the change of magazines. */
+  const change = gun => {
+    while (!gun.reloading) gun.pull(true, dt)
+    let seconds = 0
+    while (!gun.pull(true, dt)) seconds += dt
+    return seconds
+  }
+  const gun = new Flakvierling()
+  const withLoader = change(gun)
+  gun.loaderDown = true
+  assert.ok(Math.abs(change(gun) - 2 * withLoader) <= 2 * dt)
+  gun.loaderDown = false
+  assert.ok(Math.abs(change(gun) - withLoader) <= 2 * dt)
+})

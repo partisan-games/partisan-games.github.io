@@ -6,8 +6,8 @@ import limitVisibility from '/core3d/visibility.js'
 import { assets, isTouchScreen } from '/config.js'
 import { getHeightData } from '/core3d/terrain/heightmap.js'
 import { Smoke } from '/core3d/Particles.js'
-import { createFirTrees } from '/core3d/geometry/trees.js'
-import { createTexture } from '/core3d/helpers.js'
+import { createFirTree, createFirTrees } from '/core3d/geometry/trees.js'
+import { bodyBox, createTexture } from '/core3d/helpers.js'
 import { createCrate, createPlayerBox } from '/core3d/geometry/index.js'
 import { salute } from '/core3d/actor/characters/salute.js'
 import { loadedModel, requestModels } from '/core3d/assets/models.js'
@@ -28,47 +28,93 @@ import Input from '/core/io/Input.js'
 import { inputLayouts } from '/core/io/inputLayouts.js'
 import { attackLabels } from '/core/io/keys.js'
 import { uiTexts } from '/ui/texts.js'
-import { firearmOf } from '/core/gameplay/Firearm.js'
-import HeatedFirearm from '/core/gameplay/HeatedFirearm.js'
+import { currentStyleClasses } from '/ui/styles.js'
+import { readSetting, saveSetting } from '/ui/settings.js'
+import { icons } from '/core/io/icons.js'
 import TriggerKeys from '/core/gameplay/controllers/TriggerKeys.js'
-import CoverFighter from '/core/gameplay/controllers/CoverFighter.js'
-import Character from '/core/gameplay/bodies/characters/Character.js'
+import CoverFighter, { machineGunNest } from '/core/gameplay/controllers/CoverFighter.js'
+import Defender from '/core/gameplay/controllers/Defender.js'
 import FrontSoldier from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
 import { rayBoxEntry } from '/core/collision/ray.js'
 import CharacterModel from '/core3d/actor/characters/CharacterModel.js'
 import MouseLook from '/core3d/actor/characters/MouseLook.js'
 import TouchLook from '/core3d/actor/characters/TouchLook.js'
-import FirstPersonView from '/core3d/actor/characters/FirstPersonView.js'
-import CoverSoldierModel, { flash, models as coverSoldierModels } from '/core3d/actor/soldiers/CoverSoldierModel.js'
+import CoverSoldierModel, { coverSoldiers, flash, modelsOf as soldierModels } from '/core3d/actor/soldiers/CoverSoldierModel.js'
+import makeBomber, { bombers, modelsOf as bomberModels } from '/core3d/actor/soldiers/Bomber.js'
+import makeMiner, { modelsOf as minerModels } from '/core3d/actor/soldiers/Miner.js'
+import { dressRiflemanOf, dressRiflemanSplinterOf, riflemanFaces } from '/core3d/actor/derived/ww2/GermanSoldier.js'
+import { mountainTroops } from '/core3d/actor/derived/ww2/heerUnits.js'
 import { loadPixelArt } from '/core3d/assets/pixelArt.js'
-import { createRockPile, rockMaterial } from '/core3d/geometry/rocks.js'
-import { createStoneWall, stoneWallMaterial } from '/core3d/geometry/stoneWall.js'
-import Sandbags, { models as sandbagsModels } from '/core3d/actor/buildings/Sandbags.js'
+import LineCover, { lineCovers, models as coverModels } from '/core3d/actor/buildings/LineCover.js'
+import { hits } from '/core/gameplay/durability.js'
 import { guns } from '/core3d/actor/derived/ww2Guns.js'
-import FlakView, { gunnerEye } from './FlakView.js'
-import { covers, defence, nextSpeed, stretchAt } from './defence.js'
+import { gunnerEye } from '/core3d/actor/flak/FlakView.js'
+import flakGunner, { feetFor, flakSeat } from '/core3d/actor/flak/FlakGunner.js'
+import Impacts from './Impacts.js'
+import EnemyMarks from './EnemyMarks.js'
+import { cutAt, defence, gradeAt, liftAt, menOf, nextSpeed, slopeAt, stretchAt, trackHeight } from './defence.js'
 
 const messages = texts.ostrelj
+/** Where the fight begins, metres down the line, given in the address as `?at=` to try a part of it. */
+const startAt = Number(new URLSearchParams(location.search).get('at')) || 0
 /** A `Box3` as a block that a round may enter. */
 const blockOf = ({ min, max }) => ({ x: (min.x + max.x) / 2, y: (min.y + max.y) / 2, z: (min.z + max.z) / 2,
   size: { length: max.x - min.x, height: max.y - min.y, width: max.z - min.z } })
 const flak = 'flakvierling-38'
+/** Where the train stands at the station, at z 0, as `Train` builds it; down the line z falls as it travels. */
+const home = 0
+/** The z of the line `travel` metres down it, and how far down the line `z` is. */
+export const lineZ = travel => home - travel
+const travelOf = z => home - z
+
+/**
+ * `body` as seen in other coordinates, which `matrix` turns its own into as it moves: where it is, its box, whether it
+ * lives and is exposed, and the hits it takes, as a rider in the world or an enemy from the train.
+ */
+const seenThrough = (body, matrix) => {
+  const at = () => new THREE.Vector3(body.x, body.y, body.z).applyMatrix4(matrix)
+  return {
+    get x() {
+      return at().x
+    },
+    get y() {
+      return at().y
+    },
+    get z() {
+      return at().z
+    },
+    get size() {
+      return body.size
+    },
+    get alive() {
+      return body.alive
+    },
+    get dead() {
+      return body.dead
+    },
+    get exposed() {
+      return body.exposed
+    },
+    takeHit: (damage, source) => body.takeHit(damage, source),
+  }
+}
 
 /**
  * Partisan Railway: a train of fighters leaves the forest station of Oštrelj for the front on a day of 1942, past the
  * Supreme Staff's wagons on the siding (owner, 2026-12-01), and the player defends it on its way from the
- * anti-aircraft gun on its last wagon, through the stretches of `defence`. The main line runs along z, the train
+ * anti-aircraft gun on its last flat wagon, through the stretches of `defence`. The main line runs along z, the train
  * leading towards -z, so it has travelled as many metres as it is short of its home; distances are in metres and
  * chosen for the picture.
  */
 export const ostrelj = {
-  train: ['narrow-locomotive', 'narrow-boxcar', 'narrow-boxcar', 'narrow-flatcar', 'narrow-flatcar'],
+  // the flat wagons of the fighters right behind the locomotive (owner)
+  train: ['narrow-locomotive', 'narrow-flatcar', 'narrow-flatcar', 'narrow-boxcar', 'narrow-boxcar'],
   // the Supreme Staff's wagons stand on the siding, `x` from the main line, from `z`
-  staff: { x: 4.5, z: 6, cars: ['narrow-boxcar', 'narrow-boxcar'] },
+  staff: { x: 4.5, z: -8.5, cars: ['narrow-boxcar', 'narrow-boxcar'] },
   // the 760 mm track, its model scaled to the wheels of the cars, laid from `from` to `to` along z
   track: { model: { file: 'railway/narrow-track/model.glb', scale: .8 }, from: -1600, to: 60 },
   // the stony clearing of the station, `half` metres either side of the line, from `from` to `to`; firs beyond it
-  clearing: { half: 14, from: -25, to: 40 },
+  clearing: { half: 14, from: -40, to: 26 },
   // the firs, `slim` of the shared fir's girth, leave a strip of `aside[0]` either side of the line for the camera and
   // cover the mountainsides out to `aside[1]`, `perMetre` of the line in the forest and the share of that in each
   // other stretch, as `thinned`
@@ -85,15 +131,16 @@ export const ostrelj = {
   visibility: { metres: 170, clear: 60, color: morning.haze },
   // the camera is the eyes of a fighter late for the train (owner, 2026-12-01), through his `shots`, each `[second,
   // where his eyes are, what he looks at]`: he stands before the locomotive, to its right, as on the photograph of
-  // the first partisan locomotive at Drvar, then walks along that side and up onto the platform to the others as they begin to board, his
-  // head rising and falling `bob` metres at each of his `steps` a second. There he stops and, once the train is on its
-  // way, turns after it within its first `turn` metres; when it is `cut` metres down the line, he is at the gun
+  // the first partisan locomotive at Drvar, then walks up onto the platform beside it to the others as they begin to
+  // board the flat wagons behind it, his head rising and falling `bob` metres at each of his `steps` a second. There
+  // he stops and, once the train is on its way, turns after it within its first `turn` metres; when it is `cut`
+  // metres down the line, he is at the gun
   camera: {
     shots: [
       [0, [-2.2, 1.65, -24.5], [0, 1.8, -16]], [3, [-2.2, 1.65, -24.5], [0, 1.8, -16]],
-      [9, [-4.2, 1.65, -16], [-4, 1.7, -6]], [15, [-5.4, 1.65, -6.5], [-3, 2.2, 4]],
+      [6.5, [-4.2, 1.65, -21.5], [-4, 1.7, -12]],
       // up onto the platform
-      [17.5, [-5, 2.7, -2.5], [-1.5, 2.2, 7]],
+      [9, [-5, 2.7, -17], [-1.5, 2.2, -7.5]],
     ],
     bob: .025, steps: 1.8, turn: 8, cut: 35,
   },
@@ -101,52 +148,62 @@ export const ostrelj = {
   // walk out of the crowd one after another, `apart` seconds apart, to their places on each flat wagon, `along` its
   // length from the front and `side` -1 left or 1 right; they set out `from` beside the wagon, as far out as the
   // crowd stands; the first sets out `begin` seconds into the picture, as the late fighter comes up to them
-  board: { begin: 12, apart: .9, from: [-3.6, -5.4] },
+  board: { begin: 8, apart: .9, from: [-3.6, -5.4] },
   // the raised platform the crowd stands on and the riders step from straight onto the wagons, as high as their floor:
-  // from `edge` beside the line out to `out`, from `from` to `to` along it
-  platform: { edge: -1.05, out: -8, from: -4, to: 24 },
+  // from `edge` beside the line out to `out`, from `from` to `to` along it, beside the locomotive and the flat wagons
+  // behind it as the train stands at the station (owner)
+  platform: { edge: -1.05, out: -8, from: -18.5, to: 9.5 },
   // the station as the photographs of Mlinište and Oštrelj show it: a log cabin past the platform's front end, facing
   // the line, the platform's load of barrels along its back, and beyond the siding a stony bank
   // rising `rise` metres from `foot` to `top` across the line, with firs on it
-  house: { kind: 'cabin', x: -12, z: -9, turn: Math.PI / 2 },
-  load: [['barrel', -7.3, -2.6], ['barrel', -7.5, -1.8, .4], ['barrel', -6.8, -2.2, 1], ['barrel', -7.4, 6.5],
-    ['barrel', -7.6, 7.3, .7]],
+  house: { kind: 'cabin', x: -12, z: -23.5, turn: Math.PI / 2 },
+  load: [['barrel', -7.3, -17.1], ['barrel', -7.5, -16.3, .4], ['barrel', -6.8, -16.7, 1], ['barrel', -7.4, -8],
+    ['barrel', -7.6, -7.2, .7]],
   bank: { foot: 9, top: 32, rise: 5 },
   riders: [
     [{ look: 'strelac', along: .15, side: -1 }, { look: 'vuna', along: .35, side: 1, pose: 'sit' },
       { woman: 'zora', along: .6, side: -1, turn: .5 }, { look: 'indigo', along: .85, side: 1, turn: -.4, pose: 'ground' }],
-    // the last wagon's men: one rides by the gun, the other is its `loader`
-    [{ look: 'zimski', along: .12, side: 1, pose: 'sitGun' }, { look: 'mitraljezac', along: .32, side: -1, turn: .3, loader: true }],
+    // the last wagon's men, behind the gun, out of its fire: one rides at the back, the other is its `loader`
+    [{ look: 'smedji', along: .88, side: 1, pose: 'sitGun' }, { look: 'mitraljezac', along: .68, side: -1, turn: -.3, loader: true }],
   ],
-  // the Flakvierling stands `along` the last wagon, the player at it, who takes it turned to `yaw`, ahead and to the
-  // left, past the cars, which stop its fire; it reaches down to `pitch.min` and up to `pitch.max`
-  gun: { along: .7, yaw: Math.PI * .8, pitch: { min: -Math.PI / 18, max: Math.PI * .45 } },
-  // the enemies fire at the train from `range` metres
-  enemyRange: 140,
+  // the Flakvierling stands `along` the last wagon, at its front, so it fires past the wagon's men (owner); the player
+  // at it takes it turned to `yaw`, ahead and to the left, past the cars, which stop its fire; it reaches down to
+  // `pitch.min` and up to `pitch.max`
+  gun: { along: .3, yaw: Math.PI * .8, pitch: { min: -Math.PI / 18, max: Math.PI * .45 } },
+  // the enemies and the riders fire at each other from `enemyRange` metres; a man behind cover kneels `beyondCover`
+  // metres beyond it, away from the line; a round striking within `pin` metres of him pins him down; a grenade's
+  // burst reaches the men within `blast.reach` metres of it
+  enemyRange: 140, beyondCover: .6, pin: 2.5, blast: { reach: 3, damage: hits.grenade.damage },
+  // the water station's tank, `aside` of the line, `high` on its posts, `radius` wide and `deep`, and its barrels
+  water: { aside: -3.4, high: 3.4, radius: 1.5, deep: 2, barrels: [[-1.2, 3, .3], [-.4, 3.6, 1.1], [-1.6, -3.2, 0]] },
   // a man lying on the bank across the line the whole time, watching the train
-  watcher: { look: 'oker', x: 13, z: 14, pose: 'lie' },
+  watcher: { look: 'oker', x: 13, z: -.5, pose: 'lie' },
   // men by the staff's wagons
-  escort: [{ look: 'brkovi', x: 2.6, z: 2, turn: -.3, pose: 'salute' }, { woman: 'mira', x: 2.2, z: 9, turn: .2 },
-    { look: 'sivi', x: 2.8, z: 14, turn: .4 }],
+  escort: [{ look: 'brkovi', x: 2.6, z: -12.5, turn: -.3, pose: 'salute' }, { woman: 'mira', x: 2.2, z: -5.5, turn: .2 },
+    { look: 'sivi', x: 2.8, z: -.5, turn: .4 }],
   // the crowd that stays on the platform and sees them off, each with his own gesture after the train now and then,
   // `cheer` seconds apart or so, and the first within the second number of seconds of its leaving
-  crowd: [{ woman: 'jela', x: -4, z: 1, pose: 'wave' }, { look: 'lan', x: -5.5, z: 4, turn: .3, pose: 'sit' },
-    { woman: 'danica', x: -3.8, z: 8, turn: -.2 }, { look: 'zelenkasti', x: -6, z: 11, pose: 'sitGun' },
-    { look: 'smb', x: -4.5, z: 15, turn: .4, pose: 'ground' }, { look: 'snezna', x: -6.2, z: 19, turn: -.3, pose: 'salute' }],
+  crowd: [{ woman: 'jela', x: -4, z: -13.5, pose: 'wave' }, { look: 'lan', x: -5.5, z: -10.5, turn: .3, pose: 'sit' },
+    { woman: 'danica', x: -3.8, z: -6.5, turn: -.2 }, { look: 'zelenkasti', x: -6, z: -3.5, pose: 'sitGun' },
+    { look: 'teget', x: -4.5, z: .5, turn: .4, pose: 'ground' }, { look: 'snezna', x: -6.2, z: 4.5, turn: -.3, pose: 'salute' }],
   cheer: [5, 11],
+  // as the train sets out they salute it, each within `within` seconds of its leaving, at his own `pace` of the clip,
+  // holding it for a `held` share of it, so no two salute alike (IG-50)
+  salute: { within: 1.5, pace: [.8, 1.2], held: [.7, 1] },
 }
 
 /**
  * How a man stands, sits or lies, each a clip of his model's: the one he keeps (`rest`, played as his crouch), the
  * gesture he makes now and then after the train (`gesture`, played as his special), a crate `seat` of that height
- * under him, and whether he has put his gun down. A standing man rests as he stands and shouts.
+ * under him, and whether he has put his gun down. A standing man rests as he stands and shouts. A rider sitting on his
+ * crate stays on it in the fight, his gun in his hands (`duck`); any other crouches.
  */
 export const poses = {
   stand: { gesture: 'yell' },
   salute: { gesture: 'salute', unarmed: true },
   wave: { gesture: 'greet', unarmed: true },
-  sit: { rest: 'sit', gesture: 'clap', seat: .5, unarmed: true },
-  sitGun: { rest: 'sitGun', gesture: 'fist', seat: .6 },
+  sit: { rest: 'sit', gesture: 'clap', seat: .5, unarmed: true, duck: 'sitGun' },
+  sitGun: { rest: 'sitGun', gesture: 'fist', seat: .6, duck: 'sitGun' },
   ground: { rest: 'ground', unarmed: true },
   lie: { rest: 'lie', unarmed: true },
 }
@@ -154,12 +211,15 @@ export const poses = {
 const poseClips = { yell: 'Yelling', sit: 'Sitting Idle', sitGun: 'Sitting Gun Motion', ground: 'Sitting On Ground Idle',
   lie: 'Lying Idle', clap: 'Sitting Clap', fist: 'Sitting Fist Pump', greet: 'Standing Greeting', ...salute }
 
-/** A description that also has the clips of every pose, under their pose names. */
+/** The clips of the riders' work at the felled fir, by their animation files: pushing it, and climbing back aboard. */
+const workClips = { push: 'Pushing', climb: 'Climbing Up Wall' }
+
+/** A description that also has the clips of every pose and of the work, under their names. */
 const posing = description => {
-  const animDict = { ...description.animDict, ...poseClips }
+  const animDict = { ...description.animDict, ...poseClips, ...workClips }
   return { ...description, animDict, model: { ...description.model, animDict } }
 }
-const clipNames = ['idle', 'crouch', 'walk', 'hit', 'dead', ...Object.keys(poseClips)]
+const clipNames = ['idle', 'crouch', 'walk', 'attack', 'hit', 'dead', ...Object.keys(poseClips), ...Object.keys(workClips)]
 /**
  * Each look's man, by the model the look dresses, with the clips the scene plays, each model loaded once with all of
  * them; and the look's gun, unless his pose has put it down. A `woman` of the Partisans, a fifth to a quarter of them
@@ -169,18 +229,38 @@ const figures = new Map([partisan, resistanceFighter, partisanLowpoly, sovietPar
   [description.model.file, withClips(posing(description), clipNames)]))
 const women = Object.fromEntries(Object.entries({ danica, jela, mira, zora }).map(([name, { description }]) =>
   [name, withClips(posing(description), clipNames)]))
-const figureOf = ({ look, woman }, pose = 'stand') => {
+export const figureOf = ({ look, woman }, pose = 'stand') => {
   const figure = woman ? women[woman] : figures.get(variants[look].model.file)
   const gun = woman ? figure.twoHandedWeapon : variants[look].weapon.model
-  return { ...figure, twoHandedWeapon: poses[pose].unarmed ? undefined : gun }
+  const { gesture, unarmed } = poses[pose]
+  // his gesture is his special, its clip one of those his model loads
+  const animDict = gesture ? { ...figure.animDict, special: poseClips[gesture] } : figure.animDict
+  return { ...figure, animDict, twoHandedWeapon: unarmed ? undefined : gun }
 }
 const womenWear = wornModels([danica, jela, mira, zora])
 const everyone = [...ostrelj.riders.flat(), ...ostrelj.escort, ...ostrelj.crowd, ostrelj.watcher].map(man => figureOf(man))
 const trackModel = ostrelj.track.model
+/** What to load for the enemies: every soldier who fights from cover, the bombers and the miner's charge. */
+const enemyModels = [...Object.values(coverSoldiers).flatMap(soldierModels), ...Object.values(bombers).flatMap(bomberModels),
+  ...minerModels(coverSoldiers.german)]
+/**
+ * The German riflemen of the ambushes are mountain troops, each in turn in his field uniform or his splinter smock,
+ * stern or with his hair showing, so no two neighbours look alike; made when first needed.
+ */
+let germanDresses
+const germanDressOf = index => {
+  germanDresses ??= [dressRiflemanOf, dressRiflemanSplinterOf].flatMap(dress =>
+    Object.values(riflemanFaces).map(face => dress({ unit: mountainTroops, face })))
+  return germanDresses[index % germanDresses.length]
+}
+/** How high the part of a cover of `kind` that stops a round reaches, which a man crouched behind it is hidden by. */
+const shelterOf = kind => Math.max(0, ...lineCovers[kind].parts.filter(({ stops }) => stops).map(({ top }) => top * lineCovers[kind].high))
 /** Where the camera stands and what it looks at, each second of its shots before the train leaves. */
 const shots = ['stand', 'look'].map((_, k) => new THREE.CubicInterpolant(ostrelj.camera.shots.map(([second]) => second),
   ostrelj.camera.shots.flatMap(shot => shot[k + 1]), 3, new Float32Array(3)))
 const lastShot = ostrelj.camera.shots.at(-1)[0]
+/** The saved setting that the player has watched the picture of the station to its end once, and so may skip it. */
+const filmSeen = 'ostreljIntroSeen'
 
 export default class OstreljScene extends Scene3D {
   constructor() {
@@ -193,7 +273,7 @@ export default class OstreljScene extends Scene3D {
     const houseKinds = new Set([ostrelj.house.kind, ...defence.houses.map(({ kind }) => kind)])
     const [, relief, flashPicture] = await this.session.keep(Promise.all([requestModels([...trainModelsOf(cars), trackModel,
       ...modelsOf(everyone), ...womenWear, ...[...houseKinds].map(houseModel), ...[...loads].map(kind => warDebris[kind].model),
-      guns[flak].model, ...coverSoldierModels, ...sandbagsModels]),
+      guns[flak].model, ...enemyModels, ...coverModels]),
     getHeightData(`${assets.images}heightmaps/${ostrelj.relief.file}`), loadPixelArt(flash.picture)]))
     this.relief = relief
     this.flashPicture = flashPicture
@@ -202,21 +282,31 @@ export default class OstreljScene extends Scene3D {
     this.sun = dirLight({ scene: this.scene, target: new THREE.Object3D(), ...morning.sun, pos: [-30, 40, 20], area: 40, mapSize: 2048 })
     this.sun.castShadow = !isTouchScreen
     this.scene.add(this.sun.target)
-    limitVisibility({ scene: this.scene, camera: this.camera, ...ostrelj.visibility })
+    /** Whether one sees another through the haze. */
+    this.inHaze = limitVisibility({ scene: this.scene, camera: this.camera, ...ostrelj.visibility })
 
-    this.addMesh(this.ground(), this.bank(), this.tracks(0), this.tracks(ostrelj.staff.x, -40, 40), this.forest())
+    this.addMesh(this.ground(), this.bank(), this.tracks(0), this.tracks(ostrelj.staff.x, -55, 26), this.forest())
 
     const staff = new Train(ostrelj.staff.cars)
     staff.mesh.position.set(ostrelj.staff.x, 0, ostrelj.staff.z)
     this.addMesh(staff.mesh)
     this.outfits = new Map()
+    /** Each man's model, by his body. */
+    this.models = new Map()
+    /** The crouch of each man whose pose's clip plays as it, which he takes in the fight. */
+    this.crouches = new Map()
     this.escort = ostrelj.escort.map(man => this.fighter(man, this.scene, Math.PI / 2))
     // he faces the line, across the bank's foot
-    this.fighter({ ...ostrelj.watcher, groundAt: x => this.bankAt(x) }, this.scene, Math.PI)
+    this.watcher = this.fighter({ ...ostrelj.watcher, groundAt: x => this.bankAt(x) }, this.scene, Math.PI)
 
     this.train = new Train(ostrelj.train)
+    /** How far along the train its middle is from its origin, which stands at its home. */
+    this.trainMiddle = new THREE.Box3().setFromObject(this.train.mesh).getCenter(new THREE.Vector3()).z
+    this.placeTrain(0)
     /** The cars from the locomotive back, before riders, smoke and the gun join them in the train's group. */
     this.cars = [...this.train.mesh.children]
+    /** How far ahead of its origin the train's locomotive reaches, along its own -z. */
+    this.front = new THREE.Box3().setFromObject(this.cars[0]).min.z
     this.addMesh(this.train.mesh)
     this.addMesh(this.platform(), this.station())
     // the crowd faces the train
@@ -225,20 +315,32 @@ export default class OstreljScene extends Scene3D {
       this.seat(body, this.scene)
       return body
     })
-    this.home = this.train.mesh.position.z
     this.boardRiders()
     this.addSmoke()
     this.mountGun()
-    /** What stops a round besides the train: the covers that do and the hamlet's houses, each a box. */
+    /**
+     * What stops a round besides the train and the ground: the covers that do and the hamlet's houses, each a box of
+     * the `surface` a round strikes, of the kinds of `Impacts`; and the wooden covers rounds pass through.
+     */
     this.shotBlocks = []
-    this.addMesh(this.hamlet(), this.covers())
+    this.woodBlocks = []
+    /** Where each man of the ambushes has his cover, a box in the world. */
+    this.coverOf = new Map()
+    this.addMesh(this.hamlet(), this.covers(), this.waterStation(), this.felledFir())
+    /** The enemies in the scene, each with his body, the parts the scene shows, his controllers and where he stands. */
     this.enemies = []
-    /** The view and controller of each enemy, which leave with him. */
-    this.enemyParts = new Map()
     /** The enemies a round can hit now: the living, and of those behind cover only the ones up to fire. */
     this.targets = []
     this.placePlayer()
-    this.ambushes = defence.ambushes.map(ambush => ({ ...ambush, soldier: null }))
+    /** The groups of the ambushes as they come: their men once the train nears, and whether they have opened fire. */
+    this.ambushes = defence.groups.map(group => ({ group, enemies: null, opened: false }))
+    /** The station's waves: the next to come, the seconds until it does once the last has fallen, and the last's men. */
+    this.station = { next: 0, lull: 0, enemies: [] }
+    this.germans = 0
+    /** How many enemies have fallen. */
+    this.felled = 0
+    /** The groups that have opened fire, whose side a rider has yet to call out. */
+    this.calls = []
     this.time = 0
     this.travel = 0
     this.speed = 0
@@ -246,14 +348,82 @@ export default class OstreljScene extends Scene3D {
   }
 
   /**
-   * How high the ground stands at `x`, `z`: the bank beyond the siding and, past the valley floor, the mountains of
-   * the heightmap, its pixels blended between their neighbours.
+   * The game begins with its picture of the station, and its start screen comes as the picture ends, before the
+   * fight; one who has once watched it to its end, on this browser, may skip it (owner).
+   */
+  introduce() {
+    this.gameLoop.start()
+    if (readSetting(filmSeen)) this.offerSkip()
+  }
+
+  /** A button that skips the picture, until it ends. */
+  offerSkip() {
+    const { button } = currentStyleClasses()
+    this.skipButton = Object.assign(document.createElement('button'), {
+      className: `${button} bottom-right`, innerHTML: `<span class="icon">${icons.continue}</span> ${uiTexts.skipIntro}`,
+    })
+    this.skipButton.addEventListener('click', () => this.skipFilm())
+    document.body.append(this.skipButton)
+    this.session.scope.add(() => this.skipButton.remove())
+  }
+
+  /** The picture skipped: the riders aboard and the train under way, reaching the fight on the next frame. */
+  skipFilm() {
+    this.skipButton.remove()
+    for (const boarder of this.boarders) {
+      const { body, place, yaw, rests } = boarder
+      Object.assign(body, { x: place.x, z: place.z, yaw, crouched: rests })
+      body.y = body.groundAt(place.x, place.z) + body.size.height / 2
+      boarder.aboard = true
+    }
+    this.time = Math.max(this.time, lastShot)
+    this.travel = ostrelj.camera.cut
+    this.speed = stretchAt(this.travel).speed
+    this.departsAt = 0
+    this.placeTrain(this.travel)
+  }
+
+  /**
+   * The picture ends as the train reaches the fight: the view cuts to the player at the gun, and the train stands still
+   * under the start screen, seen from it (owner, 2026-12-04).
+   */
+  endFilm() {
+    this.skipButton?.remove()
+    saveSetting(filmSeen, true)
+    this.takeGun()
+    this.gameLoop.pause()
+    this.ui.renderStartScreen()
+  }
+
+  /** The fight begins as the player starts the game, from where the picture ended. */
+  start() {
+    super.start()
+    this.gameLoop.unpause()
+    if (startAt > this.travel) this.moveOn(startAt)
+    this.startFight()
+  }
+
+  /** The train moved on to `travel`, under way, the ambushes it would have met before there left out. */
+  moveOn(travel) {
+    this.travel = travel
+    this.speed = stretchAt(travel).speed
+    this.placeTrain(travel)
+    for (const ambush of this.ambushes) if (ambush.group.at < travel) Object.assign(ambush, { enemies: [], opened: true })
+  }
+
+  /**
+   * How high the ground stands at `x`, `z`: the country up the plateau's grade, the line's embankments, falling away
+   * from its bed, and its cuts, the bank beyond the siding and, past the valley floor, the mountains of the heightmap,
+   * its pixels blended between their neighbours.
    */
   heightAt(x, z) {
+    const travel = travelOf(z)
+    const line = gradeAt(travel) + liftAt(travel) * (1 - THREE.MathUtils.smoothstep(Math.abs(x), 2.5, 8))
+      + cutAt(x, travel) + this.bankAt(x)
     const { cell, height, z: middle, left, right, rise } = ostrelj.relief
     const near = x < 0 ? left : right
     const out = THREE.MathUtils.smoothstep(Math.abs(x), near, near + rise)
-    if (!out) return this.bankAt(x) + this.cutAt(x, z)
+    if (!out) return line
     const { data, width, depth } = this.relief
     const u = THREE.MathUtils.clamp(x / cell + width / 2, 0, width - 1.001)
     // down the long line the heightmap repeats, each repeat mirrored, so its edges meet
@@ -264,16 +434,7 @@ export default class OstreljScene extends Scene3D {
     const top = THREE.MathUtils.lerp(at(i, j), at(i + 1, j), fu)
     const bottom = THREE.MathUtils.lerp(at(i, j + 1), at(i + 1, j + 1), fu)
     // the heightmap's brightest pixel, white in all three channels, reads 765 / 12
-    return this.bankAt(x) + this.cutAt(x, z) + out * THREE.MathUtils.lerp(top, bottom, fv) * height / (765 / 12)
-  }
-
-  /** How high the walls of the cut stand at `x`, `z`, rising from their foot to their rim, and easing in at its ends. */
-  cutAt(x, z) {
-    const { from, to } = defence.stretches.find(({ name }) => name === 'cut')
-    const { foot, rim, height } = defence.cut
-    const travel = this.home - z
-    const ends = THREE.MathUtils.smoothstep(travel, from, from + 30) * (1 - THREE.MathUtils.smoothstep(travel, to - 30, to))
-    return ends * THREE.MathUtils.smoothstep(Math.abs(x), foot, rim) * height
+    return line + out * THREE.MathUtils.lerp(top, bottom, fv) * height / (765 / 12)
   }
 
   /** The meadow of the valley and the mountains round it, and the station's trodden stony clearing. */
@@ -339,6 +500,46 @@ export default class OstreljScene extends Scene3D {
   }
 
   /**
+   * The water station down the line, where the train stops `defence.water.at` metres from Oštrelj: a wooden tank on
+   * its posts `aside` of the line, beside where its locomotive stands, its spout over the line, and its `barrels`,
+   * each `[x, along, turn]` from the tank.
+   */
+  waterStation() {
+    const { aside, high, radius, deep, barrels } = ostrelj.water
+    const locomotive = new THREE.Box3().setFromObject(this.cars[0])
+    const z = lineZ(defence.water.at) + (locomotive.min.z + locomotive.max.z) / 2
+    const ground = this.heightAt(aside, z)
+    const wood = new THREE.MeshLambertMaterial({ color: 0x6e5238 })
+    const group = new THREE.Group()
+    const tank = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, deep, 16), wood)
+    tank.position.set(aside, ground + high + deep / 2, z)
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(radius * 1.1, .8, 16), new THREE.MeshLambertMaterial({ color: 0x4a4440 }))
+    roof.position.set(aside, ground + high + deep + .4, z)
+    group.add(tank, roof)
+    for (const [x, along] of [[-1, -1], [-1, 1], [1, -1], [1, 1]]) {
+      const post = new THREE.Mesh(new THREE.BoxGeometry(.22, high, .22), wood)
+      post.position.set(aside + x * radius * .7, ground + high / 2, z + along * radius * .7)
+      group.add(post)
+    }
+    // the spout reaches from the tank over the line, its end at the locomotive's tender
+    const spout = new THREE.Mesh(new THREE.CylinderGeometry(.12, .12, Math.abs(aside)).rotateZ(Math.PI / 2),
+      new THREE.MeshLambertMaterial({ color: 0x333333 }))
+    spout.position.set(aside / 2, ground + high + .3, z)
+    group.add(spout)
+    for (const [x, along, turn] of barrels) {
+      const barrel = loadedModel(warDebris.barrel.model).clone(true)
+      barrel.position.set(aside + x, this.heightAt(aside + x, z + along), z + along)
+      barrel.rotation.y = turn
+      group.add(barrel)
+    }
+    group.traverse(part => {
+      if (part.isMesh) part.castShadow = part.receiveShadow = true
+    })
+    this.shotBlocks.push({ ...blockOf(new THREE.Box3().setFromObject(tank)), surface: 'wood' })
+    return group
+  }
+
+  /**
    * The station's name board, dark letters painted on a pale plank, nailed high on the wall of the cabin, whose `box`
    * it is, that looks down the platform.
    */
@@ -396,11 +597,19 @@ export default class OstreljScene extends Scene3D {
     return bank
   }
 
-  /** How high the flat wagons' floor is: the top of their bed, the part with the dirt picture. */
+  /**
+   * How high the flat wagons' floor is in the train's own coordinates, wherever it runs: the top of their bed, the
+   * part with the dirt picture.
+   */
   floorHeight() {
+    const { mesh } = this.train
+    mesh.updateMatrixWorld(true)
+    const toTrain = mesh.matrixWorld.clone().invert()
     let floor = 0
-    this.train.mesh.traverse(part => {
-      if (part.isMesh && /grnd/.test(part.material.name)) floor = new THREE.Box3().setFromObject(part).max.y
+    mesh.traverse(part => {
+      if (!part.isMesh || !/grnd/.test(part.material.name)) return
+      part.geometry.computeBoundingBox()
+      floor = part.geometry.boundingBox.clone().applyMatrix4(toTrain.clone().multiply(part.matrixWorld)).max.y
     })
     return floor
   }
@@ -414,10 +623,29 @@ export default class OstreljScene extends Scene3D {
       const segment = piece.clone(true)
       // the model runs along x
       segment.rotation.y = Math.PI / 2
-      segment.position.set(x, 0, z)
-      group.add(segment)
+      // each piece on its bed, tilted up or down the grade
+      const laid = new THREE.Group().add(segment)
+      laid.position.set(x, trackHeight(travelOf(z)), z)
+      laid.rotation.x = Math.atan(slopeAt(travelOf(z)))
+      group.add(laid)
     }
     return group
+  }
+
+  /**
+   * The train `travel` metres down the line, on its rails up and down the grade, tilted as they are under its middle;
+   * `aboard` turns its own coordinates into the world's, and `ashore` the world's into its own.
+   */
+  placeTrain(travel) {
+    const { mesh } = this.train
+    const middle = travel - this.trainMiddle
+    const tilt = Math.atan(slopeAt(middle))
+    mesh.rotation.x = tilt
+    // its middle on the rails, as it lies `trainMiddle` along it from its origin
+    mesh.position.set(0, trackHeight(middle) + this.trainMiddle * Math.sin(tilt), lineZ(travel))
+    mesh.updateMatrix()
+    this.aboard = mesh.matrix
+    this.ashore = (this.ashore ?? new THREE.Matrix4()).copy(mesh.matrix).invert()
   }
 
   /**
@@ -436,7 +664,7 @@ export default class OstreljScene extends Scene3D {
       const x = (Math.random() < .5 ? -1 : 1) * THREE.MathUtils.randFloat(near, far)
       const z = THREE.MathUtils.randFloat(from, to)
       if (z > clearFrom && z < clearTo && Math.abs(x) < half + 3) continue
-      if (Math.random() > thinned[stretchAt(this.home - z).name]) continue
+      if (Math.random() > thinned[stretchAt(travelOf(z)).name]) continue
       if (near10(z).some(p => Math.hypot(p.x - x, p.z - z) < apart)) continue
       const fir = { x, y: this.heightAt(x, z), z }
       positions.push(fir)
@@ -455,13 +683,11 @@ export default class OstreljScene extends Scene3D {
    * special. His clips start at their own moments, so no two breathe together.
    */
   fighter({ look, woman, x, z, groundAt = () => 0, pose = 'stand', turn = 0, later = false }, parent, yaw) {
-    const { rest, gesture } = poses[pose]
+    const { rest } = poses[pose]
     const { body, model } = makeCharacter(figureOf({ look, woman }, pose), { x, z, groundAt })
-    const { actions } = model.anim
-    if (rest) actions.crouch = actions[rest]
-    if (gesture) {
-      actions.special = actions[gesture]
-      body.actions.special = body.actions[gesture]
+    if (rest) {
+      this.crouches.set(body, model.anim.actions.crouch)
+      model.anim.actions.crouch = model.anim.actions[rest]
     }
     body.yaw = yaw + turn
     body.pose = pose
@@ -472,6 +698,7 @@ export default class OstreljScene extends Scene3D {
       dress?.(model.mesh)
     }
     this.add(body, model)
+    this.models.set(body, model)
     model.anim?.mixer.setTime(Math.random() * 3)
     parent.add(model.mesh)
     return body
@@ -487,7 +714,8 @@ export default class OstreljScene extends Scene3D {
     const flats = this.cars.filter((_, i) => ostrelj.train[i] === 'narrow-flatcar')
       .map(car => ({ box: new THREE.Box3().setFromObject(car), floor }))
     const groundAt = (x, z) =>
-      flats.find(({ box }) => x > box.min.x && x < box.max.x && z > box.min.z && z < box.max.z)?.floor ?? this.onPlatform(x, z)
+      flats.find(({ box }) => x > box.min.x && x < box.max.x && z > box.min.z && z < box.max.z)?.floor
+        ?? (this.fighting ? this.groundAboard(x, z) : this.onPlatform(x, z))
     const { begin, apart, from: [near, far] } = ostrelj.board
     let order = 0
     this.boarders = flats.flatMap(({ box }, i) => ostrelj.riders[i].map((man, k) => {
@@ -496,8 +724,9 @@ export default class OstreljScene extends Scene3D {
       const body = this.fighter({ ...man, ...start, groundAt, later: true }, this.train.mesh, 0)
       const yaw = (man.side > 0 ? 0 : Math.PI) + (man.turn ?? 0)
       this.seat({ ...body, x: place.x, z: place.z, yaw, groundAt }, this.train.mesh)
-      return { body, start, place, yaw, rests: !!poses[man.pose ?? 'stand'].rest, leaves: begin + order++ * apart,
-        loader: Boolean(man.loader) }
+      const { rest } = poses[man.pose ?? 'stand']
+      // the loader is busy at the gun
+      return { body, man, start, place, yaw, rests: Boolean(rest), leaves: begin + order++ * apart, loader: Boolean(man.loader) }
     }))
     this.resetBoarders()
   }
@@ -528,6 +757,74 @@ export default class OstreljScene extends Scene3D {
       body.face(place)
       body.steer({ ahead: 1 })
     }
+  }
+
+  /**
+   * As the train sets out, everyone staying at the station is to salute it, each at his own time, and to make his
+   * gestures after it only later, so none is in a gesture as his salute comes.
+   */
+  seeOff() {
+    const { randFloat } = THREE.MathUtils
+    const [least, most] = ostrelj.cheer
+    for (const body of [...this.crowd, ...this.escort, this.watcher]) {
+      body.saluteAt = this.time + randFloat(0, ostrelj.salute.within)
+      body.shoutAt = body.saluteAt + randFloat(least, most)
+    }
+  }
+
+  /**
+   * Each man staying at the station salutes the train at his time, standing up to it, one with a gun in his hands
+   * putting it down first, at his own pace and as long as he holds it.
+   */
+  salute() {
+    const { randFloat } = THREE.MathUtils
+    const { pace: [slow, fast], held: [shortest, longest] } = ostrelj.salute
+    for (const body of [...this.crowd, ...this.escort, this.watcher]) {
+      if (body.saluteAt === undefined || this.time < body.saluteAt) continue
+      body.saluteAt = undefined
+      this.putDownGun(body)
+      const clip = this.models.get(body).anim.actions.salute
+      const pace = randFloat(slow, fast)
+      clip.setEffectiveTimeScale(pace)
+      body.actions.salute = clip.getClip().duration / pace * randFloat(shortest, longest)
+      body.attack('salute')
+      this.standUp(body)
+    }
+  }
+
+  /**
+   * One who sat or lay stays standing after his salute while the train leaves (owner), and cheers it standing, with
+   * a standing man's shout.
+   */
+  standUp(body) {
+    if (!poses[body.pose].rest) return
+    const { actions } = this.models.get(body).anim
+    body.crouched = false
+    body.pose = 'stand'
+    actions.special = actions[poses.stand.gesture]
+    body.actions.special = actions.special.getClip().duration
+  }
+
+  /** A man puts the gun in his hands down on the ground of `parent` at his side, lying on its flattest side. */
+  putDownGun(body, parent = this.scene) {
+    const { anim } = this.models.get(body)
+    const gun = anim?.twoHandedWeapon
+    if (!gun) return
+    const size = gun.getWorldScale(new THREE.Vector3())
+    anim.hold(null)
+    gun.position.set(0, 0, 0)
+    gun.quaternion.identity()
+    gun.scale.copy(size)
+    // its thinnest side down, turned with him
+    const sides = new THREE.Box3().setFromObject(gun).getSize(new THREE.Vector3()).toArray()
+    const thinnest = sides.indexOf(Math.min(...sides))
+    const flat = new THREE.Euler(thinnest === 2 ? Math.PI / 2 : 0, 0, thinnest === 0 ? Math.PI / 2 : 0)
+    gun.quaternion.setFromAxisAngle(new THREE.Vector3(0, 1, 0), body.yaw).multiply(new THREE.Quaternion().setFromEuler(flat))
+    const side = .5, x = body.x + Math.sin(body.yaw) * side, z = body.z + Math.cos(body.yaw) * side
+    gun.position.set(x, 0, z)
+    const box = new THREE.Box3().setFromObject(gun)
+    gun.position.y = body.groundAt(x, z) - box.min.y
+    parent.add(gun)
   }
 
   /**
@@ -581,12 +878,18 @@ export default class OstreljScene extends Scene3D {
   }
 
   /**
-   * The Flakvierling on the last wagon, `along` it from its front, its barrels to the rear while the train stands. The
-   * cars before it stop its rounds, each as high as it stands, a block in the train's own coordinates.
+   * The Flakvierling on the last flat wagon, `along` it from its front, its barrels to the rear while the train stands.
+   * The other cars stop its rounds, each as high as it stands, a block in the train's own coordinates.
    */
   mountGun() {
-    this.ownCars = this.cars.slice(0, -1).map(car => blockOf(new THREE.Box3().setFromObject(car)))
-    const car = this.cars.at(-1)
+    const car = this.cars[ostrelj.train.lastIndexOf('narrow-flatcar')]
+    this.ownCars = this.cars.filter(other => other !== car).map(other => blockOf(new THREE.Box3().setFromObject(other)))
+    /** What a grenade falling on the train lands on, in its own coordinates: a flat wagon's floor, or a car's roof. */
+    const floor = this.floorHeight()
+    this.decks = this.cars.map((car, i) => {
+      const box = new THREE.Box3().setFromObject(car)
+      return { box, top: ostrelj.train[i] === 'narrow-flatcar' ? floor : box.max.y }
+    })
     const box = new THREE.Box3().setFromObject(car)
     this.gun = loadedModel(guns[flak].model).clone(true)
     this.gunEye = gunnerEye(this.gun)
@@ -602,86 +905,161 @@ export default class OstreljScene extends Scene3D {
    * sees through the gun's sight.
    */
   placePlayer() {
-    const height = 1.8, strikeHeight = .9
-    this.player = new Character({ size: { length: .4, height, width: .4 }, strikeHeight, walks: false,
-      // a round a frame: the swing of a shot is over within the frame it is fired
-      actions: { attack: 1 / 60 }, yaw: -Math.PI / 2, pitchRange: ostrelj.gun.pitch, targets: this.targets,
+    const yaw = -Math.PI / 2
+    this.eye = this.eyeAt(yaw)
+    this.player = flakGunner({ yaw, pitchRange: ostrelj.gun.pitch, targets: this.targets,
       obstacleAt: (from, direction, reach) => this.obstacleAt(from, direction, reach),
-      groundAt: () => this.train.mesh.position.y + this.gun.position.y + this.gunEye.y - height * strikeHeight })
+      groundAt: () => feetFor(this.eye.y) })
     this.atGun()
   }
 
-  /** Where the gunner's eyes are over the ground, as the gun is turned to the player's look. */
-  eyeAt() {
-    const { gun, gunEye, train } = this
-    const turn = this.player.yaw + Math.PI / 2
+  /** Where the gunner's eyes are in the world, as the gun is turned to the player's look, `yaw`. */
+  eyeAt(yaw = this.player.yaw) {
+    const { gun, gunEye } = this
+    const turn = yaw + Math.PI / 2
     const cos = Math.cos(turn), sin = Math.sin(turn)
-    return { x: train.mesh.position.x + gun.position.x + gunEye.x * cos + gunEye.z * sin,
-      z: train.mesh.position.z + gun.position.z - gunEye.x * sin + gunEye.z * cos }
+    return new THREE.Vector3(gun.position.x + gunEye.x * cos + gunEye.z * sin, gun.position.y + gunEye.y,
+      gun.position.z - gunEye.x * sin + gunEye.z * cos).applyMatrix4(this.aboard)
   }
 
   /** The player, and the gun turned his way, where the moving train has carried them. */
   atGun() {
-    const { x, z } = this.eyeAt()
+    this.eye = this.eyeAt()
+    const { x, z } = this.eye
     Object.assign(this.player, { x, z })
     this.player.y = this.player.supportHeight + this.player.size.height / 2
     this.gun.rotation.y = this.player.yaw + Math.PI / 2
   }
 
   /**
-   * Once the train is on its way the late fighter is at the gun and the fight begins: he is told what lies ahead, and
-   * the mouse turns the gun and fires it. The gun of the world is hidden; he sees his own, over the world. The enemies
-   * fire at him and at the riders.
+   * Once the train is on its way the late fighter is at the gun, turned its way at the start of the fight: the gun of
+   * the world is hidden, and he sees his own over the world, through its sight.
    */
-  startFight() {
-    this.fighting = true
+  takeGun() {
     this.player.yaw = ostrelj.gun.yaw
     this.atGun()
-    this.ui.showMessage(messages.ambush)
-    const input = new Input(inputLayouts.firstPerson)
-    this.firearm = new HeatedFirearm(firearmOf('flakvierling38'))
-    this.trigger = new TriggerKeys(this.player, input, this.firearm)
-    this.flakView = new FlakView(this.player, guns[flak].model)
-    this.session.scope.add(() => this.disposeScene(this.flakView.overlay.scene))
-    this.controllers.push(new MouseLook(this.player), new TouchLook(this.player), this.trigger)
+    const { firearm, gun, views } = flakSeat(this.player, guns[flak].model, this.camera)
+    this.firearm = firearm
+    this.flakView = gun
+    this.session.scope.add(() => this.disposeScene(gun.overlay.scene))
     const playerModel = new CharacterModel(this.player, { mesh: createPlayerBox({ visible: false }),
       attackSound: 'aircraft-gun.mp3', attackProfile: 'cannon' })
     this.audioPlayer = () => playerModel
-    this.add(this.player, playerModel, new FirstPersonView(this.player, { camera: this.camera, weaponSrc: null, behind: 0,
-      readiness: () => this.firearm.readiness }))
+    this.add(this.player, playerModel, ...views)
     this.gun.visible = false
-    /** Whom the enemies fire at: the player and the riders, whose bodies ride the train in its own coordinates. */
-    this.defenders = [this.player, ...this.boarders.map(({ body }) => this.riderInWorld(body))]
   }
 
-  /** A rider as the enemies see him: where the train has carried him, falling as his body does. */
-  riderInWorld(body) {
-    const { position } = this.train.mesh
-    return {
-      get x() {
-        return position.x + body.x
-      },
-      get y() {
-        return position.y + body.y
-      },
-      get z() {
-        return position.z + body.z
-      },
-      get alive() {
-        return body.alive
-      },
-      takeHit: (damage, source) => body.takeHit(damage, source),
+  /**
+   * The fight begins at the gun, with no message after the task window (owner): the mouse turns the gun and fires it. The enemies fire
+   * at him and at the riders, and the riders fire back.
+   */
+  startFight() {
+    this.fighting = true
+    const input = new Input(inputLayouts.firstPerson)
+    this.trigger = new TriggerKeys(this.player, input, this.firearm)
+    this.controllers.push(new MouseLook(this.player), new TouchLook(this.player), this.trigger)
+    this.impacts = new Impacts(this.scene)
+    this.marks = new EnemyMarks()
+    this.session.scope.add(() => this.marks.end())
+    this.shotsSeen = this.player.shotsFired
+    /** Whom the enemies fire at: the player and the riders, whose bodies ride the train in its own coordinates. */
+    this.defenders = [this.player, ...this.boarders.map(({ body }) => seenThrough(body, this.aboard))]
+    this.armRiders()
+  }
+
+  /**
+   * Every rider but the loader fights as the comrades behind the wall at Drvar, but stays down behind the wagon's low
+   * side, firing from there a shot or a burst at an enemy he sees, one who had put his gun down taking it up. They aim
+   * in the train's own coordinates, where they ride, at the enemies as the train sees them, and their rounds fly in the
+   * world, past every car but their own.
+   */
+  armRiders() {
+    /** The enemies a round can hit now, as the train sees them. */
+    this.targetsAboard = []
+    this.seenAboard = new Map()
+    for (const boarder of this.boarders) {
+      const { body, loader } = boarder
+      if (loader) continue
+      this.takeCover(boarder)
+      const cars = this.ownCars.filter(car => Math.abs(body.z - car.z) > car.size.width / 2)
+      body.targets = this.targetsAboard
+      body.obstacleAt = (from, direction, reach) => this.obstacleAt(
+        new THREE.Vector3(from.x, from.y, from.z).applyMatrix4(this.aboard),
+        new THREE.Vector3(direction.x, direction.y, direction.z).transformDirection(this.aboard), reach, cars)
+      const sees = (eye, target) => {
+        const way = { x: target.x - eye.x, y: target.y - eye.y, z: target.z - eye.z }
+        const distance = Math.hypot(way.x, way.y, way.z)
+        const direction = { x: way.x / distance, y: way.y / distance, z: way.z / distance }
+        return body.obstacleAt(eye, direction, distance) >= distance
+      }
+      // his gun's rounds, rate and reloads are his defender's, so his body has none
+      const gun = { ...body.gun, reach: ostrelj.enemyRange }
+      body.arm(null)
+      Object.assign(body, { reach: gun.reach, damage: [gun.damage, gun.damage] })
+      if (gun.automatic) body.actions.attack = .21
+      boarder.defender = new Defender(body, { enemies: this.targetsAboard, gun, sees, rises: false })
+      this.controllers.push(boarder.defender)
     }
   }
 
-  /** How far a round travels before a cover that stops it, a house or the train's own cars stop it. */
-  obstacleAt(from, direction, reach) {
-    let distance = reach
+  /** A rider takes up his gun, if he had put it down, and the pose he ducks into between shots. */
+  takeCover(boarder) {
+    const { body, man } = boarder
+    const model = this.models.get(body), { actions } = model.anim
+    if (!model.anim.weapon) model.anim.hold(figureOf(man).twoHandedWeapon)
+    const { duck } = poses[man.pose ?? 'stand']
+    const ducking = duck ? actions[duck] : this.crouches.get(body)
+    if (ducking && ducking !== actions.crouch) {
+      const resting = actions.crouch
+      actions.crouch = ducking
+      if (model.clip === 'crouch') ducking.reset().play().crossFadeFrom(resting, .25)
+    }
+  }
+
+  /** How far a round travels before the ground, a cover that stops it, a house or the train's own `cars` stop it. */
+  obstacleAt(from, direction, reach, cars = this.ownCars) {
+    let distance = this.groundAlong(from, direction, reach)
     for (const block of this.shotBlocks) distance = Math.min(distance, rayBoxEntry(from, direction, block) ?? Infinity)
-    const { position } = this.train.mesh
-    const aboard = { x: from.x - position.x, y: from.y - position.y, z: from.z - position.z }
-    for (const car of this.ownCars) distance = Math.min(distance, rayBoxEntry(aboard, direction, car) ?? Infinity)
+    // the cars in the train's own coordinates
+    const start = new THREE.Vector3(from.x, from.y, from.z).applyMatrix4(this.ashore)
+    const way = new THREE.Vector3(direction.x, direction.y, direction.z).transformDirection(this.ashore)
+    for (const car of cars) distance = Math.min(distance, rayBoxEntry(start, way, car) ?? Infinity)
     return distance
+  }
+
+  /**
+   * How far a ray goes before it runs into the ground, the walls of the cut and the mountains, looked at every `step`
+   * metres up to the haze, beyond which no one is seen; `reach` if it never does.
+   */
+  groundAlong(from, direction, reach, step = 2) {
+    const far = Math.min(reach, ostrelj.visibility.metres)
+    const under = d => from.y + direction.y * d < this.heightAt(from.x + direction.x * d, from.z + direction.z * d)
+    for (let d = step; d < far; d += step) {
+      if (!under(d)) continue
+      // where between the last two looks it goes in, to a tenth of a step
+      let [above, below] = [d - step, d]
+      while (below - above > step / 10) {
+        const middle = (above + below) / 2
+        if (under(middle)) below = middle
+        else above = middle
+      }
+      return below
+    }
+    return reach
+  }
+
+  /** Whether an enemy `body` up from his cover has `target` in his shot: nothing between his eyes and it stops a round. */
+  clearShot(body, target) {
+    const from = { x: body.x, y: body.y + body.size.height * .4, z: body.z }
+    const way = { x: target.x - from.x, y: target.y - from.y, z: target.z - from.z }
+    const distance = Math.hypot(way.x, way.y, way.z)
+    const direction = { x: way.x / distance, y: way.y / distance, z: way.z / distance }
+    return this.obstacleAt(from, direction, distance) >= distance
+  }
+
+  /** Whether an enemy `body` sees `target`: through the haze, with nothing between them. */
+  sees(body, target) {
+    return this.inHaze(body, target) && this.clearShot(body, target)
   }
 
   /** The houses of the hamlet by the line, each a block that stops a round. */
@@ -689,128 +1067,400 @@ export default class OstreljScene extends Scene3D {
     const group = new THREE.Group()
     for (const { at, x, kind } of defence.houses) {
       const house = new TownHouse(kind).mesh
-      const z = this.home - at
+      const z = lineZ(at)
       house.position.set(x, this.heightAt(x, z), z)
       // its front, +z, to the line
       house.rotation.y = x < 0 ? Math.PI / 2 : -Math.PI / 2
       group.add(house)
-      this.shotBlocks.push(blockOf(new THREE.Box3().setFromObject(house)))
+      this.shotBlocks.push({ ...blockOf(new THREE.Box3().setFromObject(house)), surface: kind === 'cabin' ? 'wood' : 'stone' })
     }
     group.traverse(part => {
       if (part.isMesh) part.castShadow = part.receiveShadow = true
     })
     return group
-  }
-
-  /** The cover of each enemy of the ambushes, between him and the line, `across` its line of fire. */
-  covers() {
-    const group = new THREE.Group()
-    const map = createTexture({ file: 'terrain/rocks.jpg', repeat: 1 })
-    map.colorSpace = THREE.SRGBColorSpace
-    const materials = { rocks: rockMaterial(map), wall: stoneWallMaterial() }
-    for (const { at, x, cover } of defence.ambushes) {
-      const z = this.home - at
-      const mesh = this.coverOf(cover, materials)
-      mesh.position.set(x, this.heightAt(x, z), z)
-      group.add(mesh)
-      if (covers[cover].stops) this.shotBlocks.push(blockOf(new THREE.Box3().setFromObject(mesh)))
-    }
-    group.traverse(part => {
-      if (part.isMesh) part.castShadow = part.receiveShadow = true
-    })
-    return group
-  }
-
-  /** A cover of `kind`, its length along the line. */
-  coverOf(kind, materials) {
-    const { across } = covers[kind]
-    if (kind === 'rocks') return createRockPile({ width: across, height: covers.rocks.high, material: materials.rocks })
-    if (kind === 'wall') {
-      const wall = createStoneWall({ length: across, height: covers.wall.high, material: materials.wall })
-      wall.rotation.y = Math.PI / 2
-      return wall
-    }
-    if (kind === 'sandbags') {
-      const bags = new Sandbags().mesh
-      bags.rotation.y = Math.PI / 2
-      return bags
-    }
-    const crates = new THREE.Group()
-    for (const along of [-.42, .42]) {
-      const crate = createCrate({ width: .8, height: covers.crates.high, depth: .8 })
-      crate.position.z = along
-      crates.add(crate)
-    }
-    return crates
   }
 
   /**
-   * An enemy of an ambush comes up as the train nears, crouched a pace behind his cover, and rises now and then to
-   * fire at the train; one the train has left far behind is out of the fight. A cover that does not stop a round does
-   * not hide him.
+   * The covers of the ambushes, of the groups' men and of the station's waves, laid with the country, each across the
+   * line of fire of the man behind it: those that stop a round among the blocks, the others among the wooden ones.
+   */
+  covers() {
+    const group = new THREE.Group()
+    const { water, station } = defence
+    const men = [...defence.groups.flatMap(menOf), ...station.waves.flat().map(man => ({ man, at: water.at + man.along }))]
+    for (const { man, at } of men) {
+      if (!man.cover) continue
+      const cover = new LineCover(man.cover)
+      const z = lineZ(at)
+      cover.mesh.position.set(man.x, this.heightAt(man.x, z), z)
+      // its width along the line
+      cover.mesh.rotation.y = Math.PI / 2
+      group.add(cover.mesh)
+      for (const { stops, surface, ...box } of cover.blocks())
+        (stops ? this.shotBlocks : this.woodBlocks).push({ ...blockOf(box), surface })
+      this.coverOf.set(man, new THREE.Box3().setFromObject(cover.mesh))
+    }
+    return group
+  }
+
+  /**
+   * An enemy `man` of the ambushes `at` metres down the line, as the train nears: a bomber crouched on the rim of the
+   * cut; the miner kneeling by the rail; or a rifleman or machine gunner crouched a pace beyond his cover, who rises
+   * now and then to fire at the train once his group opens fire. A cover that does not stop a round does not hide him.
+   */
+  enemyAt(man, at) {
+    const z = lineZ(at), side = Math.sign(man.x)
+    const groundAt = (x, z) => this.heightAt(x, z)
+    const looks = { flashPicture: this.flashPicture, front: { x: 0, z }, viewer: this.player, profile: 'distantFire' }
+    const enemy = { man, at, parts: [], controllers: [] }
+    if (man.bomber) {
+      const { body, controller, parts } = makeBomber(man.bomber, { x: man.x, z, groundAt, yaw: side < 0 ? 0 : Math.PI,
+        targets: this.defenders, onBurst: point => this.blast(point), landOn: (x, z) => this.landOn(x, z) })
+      Object.assign(enemy, { body, parts, controllers: [controller] })
+    } else if (man.miner) {
+      const { body, view } = makeMiner({ x: man.x, z, groundAt, ...looks })
+      Object.assign(enemy, { body, parts: [view] })
+      this.miner = enemy
+    } else {
+      const box = this.coverOf.get(man)
+      const x = (side > 0 ? box.max.x : box.min.x) + side * ostrelj.beyondCover
+      const nest = Boolean(man.soldier?.endsWith('Nest'))
+      const { firearm, ...fight } = nest ? machineGunNest : {}
+      const body = new FrontSoldier({ x, z, groundAt, firearm })
+      body.goal = { x, z, cover: shelterOf(man.cover) }
+      body.inCover = true
+      const soldier = man.soldier ? coverSoldiers[man.soldier]
+        : { ...coverSoldiers.german, dress: germanDressOf(this.germans++) }
+      const fighter = new CoverFighter(body, { targets: this.defenders, range: ostrelj.enemyRange, ...fight,
+        sees: (body, target) => this.sees(body, target), clearShot: (body, target) => this.clearShot(body, target) })
+      Object.assign(enemy, { body, parts: [new CoverSoldierModel(body, { ...looks, soldier })], controllers: [fighter],
+        fighter, nest })
+    }
+    this.add(enemy.body, ...enemy.parts)
+    this.enemies.push(enemy)
+    return enemy
+  }
+
+  /** An enemy opens fire, a rifleman or machine gunner at once, as all his group does. */
+  engage(enemy) {
+    enemy.engaged = true
+    this.controllers.push(...enemy.controllers)
+    enemy.fighter?.openFire()
+  }
+
+  /**
+   * A rider calls out where the fire of each group that has opened it comes from, once its first round has flown and
+   * the last message is gone: from behind the train if most of its men are, or else the side most of them are on,
+   * right of it (+x) as it runs (-z), or left.
+   */
+  callOut() {
+    if (this.ui.message || this.boarders.every(({ body }) => body.dead)) return
+    const at = this.calls.findIndex(enemies => enemies.some(({ body }) => body.shotsFired > 0))
+    if (at < 0) return
+    const [enemies] = this.calls.splice(at, 1)
+    const most = count => count * 2 > enemies.length
+    const { fireFrom } = messages
+    if (most(enemies.filter(({ at }) => at < this.travel).length)) return this.ui.showMessage(fireFrom.behind)
+    this.ui.showMessage(most(enemies.filter(({ man }) => man.x > 0).length) ? fireFrom.right : fireFrom.left)
+  }
+
+  /** An enemy the train has left behind is out of the fight. */
+  standDown(enemy) {
+    enemy.engaged = false
+    for (const controller of enemy.controllers) {
+      const at = this.controllers.indexOf(controller)
+      if (at >= 0) this.controllers.splice(at, 1)
+    }
+  }
+
+  /** An enemy beyond the haze behind the train leaves the scene, with all his parts. */
+  dismiss(enemy) {
+    this.standDown(enemy)
+    this.remove(enemy.body, ...enemy.parts)
+    enemy.parts.forEach(part => part.end?.())
+    this.seenAboard.delete(enemy.body)
+    this.enemies.splice(this.enemies.indexOf(enemy), 1)
+  }
+
+  /**
+   * The groups of the ambushes as the train comes (Left 4 Dead): each comes up once its first man is within the haze's
+   * reach, and opens fire together as the train comes within `defence.open` of him; each man still alive is out of
+   * the fight once the train is `behind` past him, a machine gunner `nestBehind`, as he fires on at its back, and gone
+   * beyond the haze. The miner is called out once he comes out of the haze, if still alive.
    */
   ambush() {
+    const { open, behind, nestBehind } = defence
+    const sight = ostrelj.visibility.metres
     for (const ambush of this.ambushes) {
-      if (!ambush.soldier && !ambush.over && ambush.at - this.travel < defence.ahead) ambush.soldier = this.enemyAt(ambush)
-      if (ambush.soldier && this.travel - ambush.at > defence.behind) {
-        this.withdraw(ambush.soldier)
-        ambush.soldier = null
-        ambush.over = true
+      const { group } = ambush
+      if (!ambush.enemies && group.at - this.travel < sight)
+        ambush.enemies = menOf(group).map(({ man, at }) => this.enemyAt(man, at))
+      if (ambush.enemies && !ambush.opened && this.travel >= group.at - open) {
+        ambush.opened = true
+        ambush.enemies.forEach(enemy => this.engage(enemy))
+        this.calls.push(ambush.enemies)
       }
     }
-    const { miner } = defence
-    if (!this.miner && miner.at - this.travel < defence.ahead) this.miner = this.enemyAt({ at: miner.at, x: miner.x, cover: null })
-    // he is called out once he comes out of the haze, if still alive
-    if (this.miner?.alive && !this.minerCalled && miner.at - this.travel < ostrelj.visibility.clear) {
+    for (const enemy of [...this.enemies]) {
+      const past = this.travel - enemy.at
+      if (enemy.engaged && !this.station.enemies.includes(enemy) && past > (enemy.nest ? nestBehind : behind))
+        this.standDown(enemy)
+      if (past > sight) this.dismiss(enemy)
+    }
+    const { miner } = this
+    if (miner?.body.alive && !this.minerCalled && miner.at - this.travel < ostrelj.visibility.clear) {
       this.minerCalled = true
       this.ui.showMessage(messages.miner)
     }
   }
 
-  /** An enemy at `at` down the line and `x` aside, behind his `cover`, or, with none, kneeling in the open. */
-  enemyAt({ at, x, cover }) {
-    const z = this.home - at
-    const behind = cover ? Math.sign(x) * .8 : 0
-    const soldier = new FrontSoldier({ x: x + behind, z, groundAt: (px, pz) => this.heightAt(px, pz) })
-    soldier.goal = { x: soldier.x, z, cover: cover && covers[cover].stops ? covers[cover].high : 0 }
-    soldier.inCover = true
-    const view = new CoverSoldierModel(soldier, { flashPicture: this.flashPicture, front: { x: 0, z }, viewer: this.player })
-    this.add(soldier, view)
-    // a miner lays his charge and does not fire
-    const fighter = cover && new CoverFighter(soldier, { targets: this.defenders, range: ostrelj.enemyRange })
-    if (fighter) this.controllers.push(fighter)
-    this.enemies.push(soldier)
-    this.enemyParts.set(soldier, { view, fighter })
-    return soldier
+  /** Whether the train stands at the water station. */
+  get atWater() {
+    return this.speed === 0 && Math.abs(this.travel - defence.water.at) <= 1
   }
 
-  withdraw(soldier) {
-    const { view, fighter } = this.enemyParts.get(soldier)
-    this.remove(soldier, view)
-    if (fighter) this.controllers.splice(this.controllers.indexOf(fighter), 1)
-    this.enemies.splice(this.enemies.indexOf(soldier), 1)
-    this.enemyParts.delete(soldier)
+  /** Whether the station's waves have all come and fallen. */
+  get stationCleared() {
+    const { next, enemies } = this.station
+    return next === defence.station.waves.length && enemies.every(enemy => !enemy.body.alive)
   }
 
   /**
-   * Where the train must stop down the line: at the water station until it has taken water, before a living miner, and
-   * at the end of the fight, where it has broken through.
+   * At the water station the train takes water for its seconds, while the station's ambush comes at it in waves: the
+   * first as it stands, each next `lull` seconds after the last has fallen.
+   */
+  holdStation(dt) {
+    const { water, station: { waves, lull } } = defence
+    if (!this.atWater) return
+    if (this.watering === undefined) this.ui.showMessage(messages.water)
+    this.watering = (this.watering ?? 0) + dt
+    if (this.watering >= water.seconds) this.watered = true
+    const { station } = this
+    if (station.next === waves.length || station.enemies.some(enemy => enemy.body.alive)) return
+    station.lull -= dt
+    if (station.lull > 0) return
+    station.enemies = waves[station.next++].map(man => this.enemyAt(man, water.at + man.along))
+    station.enemies.forEach(enemy => this.engage(enemy))
+    this.calls.push(station.enemies)
+    station.lull = lull
+  }
+
+  /**
+   * Where the train must stop down the line: at the water station until it has taken water and the station's ambush
+   * has fallen, before a living miner, and at the end of the fight, where it has broken through.
    */
   stops() {
-    const { water, miner, length } = defence
+    const { water, minerShort, length } = defence
     const stops = [length]
-    if (!this.watered) stops.push(water.at)
-    if (this.miner?.alive) stops.push(miner.at - miner.short)
+    if (!this.watered || !this.stationCleared) stops.push(water.at)
+    if (this.miner?.body.alive) stops.push(this.miner.at - minerShort)
+    if (!this.tree.done) stops.push(this.treeStop)
     return stops
   }
 
-  /** The train takes water for its seconds once it stands at the station. */
-  takeWater(dt) {
-    const { water } = defence
-    if (this.watered || this.speed > 0 || Math.abs(this.travel - water.at) > 1) return
-    if (!this.watering) this.ui.showMessage(messages.water)
-    this.watering = (this.watering ?? 0) + dt
-    if (this.watering >= water.seconds) this.watered = true
+  /** Where the train stands before the felled fir, its locomotive `short` of it. */
+  get treeStop() {
+    const { at, short } = defence.tree
+    return at + this.front - short
+  }
+
+  /** Whether the train stands before the felled fir. */
+  get atTree() {
+    return this.speed === 0 && Math.abs(this.travel - this.treeStop) <= 1
+  }
+
+  /**
+   * The young fir felled across the line, lying on its branches, its butt to its `side`, pushed `progress` of the way
+   * off the line by the riders, as far as `clear` of it on the other side; the work at it: its `crew`, whether it is
+   * `cleared` and, with them back aboard, `done`. They walk `beside` the line, past the widest car, and climb up from
+   * `below` the flat wagons' side.
+   */
+  felledFir() {
+    const { at, side, size } = defence.tree
+    const scale = size / 10, { slim } = ostrelj.firs
+    const mesh = createFirTree({ size })
+    mesh.scale.set(scale * slim, scale, scale * slim)
+    // its top away from its butt, across the line
+    mesh.rotation.set(0, 0, side * Math.PI / 2)
+    const half = car => new THREE.Box3().setFromObject(car).max.x
+    const widest = Math.max(...this.cars.map(half))
+    const flat = half(this.cars[ostrelj.train.indexOf('narrow-flatcar')])
+    this.tree = { mesh, z: lineZ(at), progress: 0, crew: [], called: false, cleared: false, done: false,
+      clear: widest + .3, beside: widest + .5, below: flat + .25 }
+    this.layTree()
+    return mesh
+  }
+
+  /** The felled fir as far off the line as it has been pushed, its branches on the ground. */
+  layTree() {
+    const { mesh, z, progress, clear } = this.tree
+    const { side, butt } = defence.tree
+    const x = side * (butt - (butt + clear) * progress)
+    mesh.position.set(x, this.heightAt(x, z) + .6, z)
+  }
+
+  /** How high the ground stands under `x`, `z` of the train, in its own coordinates, as a rider off it finds it. */
+  groundAboard(x, z) {
+    const at = new THREE.Vector3(x, 0, z).applyMatrix4(this.aboard)
+    at.y = this.heightAt(at.x, at.z)
+    return at.applyMatrix4(this.ashore).y
+  }
+
+  /**
+   * The felled fir: called out once it comes out of the haze; with the train standing before it, the two foremost
+   * riders get down and push it off the line, another taking the place of one who falls, the loader last. It moves as
+   * fast as those pushing it, and the train stands until they are back aboard.
+   */
+  clearTree(dt) {
+    const { tree } = this
+    if (tree.done) return
+    if (!tree.called && defence.tree.at - this.travel < ostrelj.visibility.clear) {
+      tree.called = true
+      this.ui.showMessage(messages.tree)
+    }
+    if (!this.atTree) return
+    // where the fir lies, in the train's own coordinates, which stay as it stands
+    tree.local ??= new THREE.Vector3(0, 0, tree.z).applyMatrix4(this.ashore).z
+    const working = () => tree.crew.filter(hand => hand.body.alive && hand.task !== 'aboard').length
+    while (!tree.cleared && working() < 2) {
+      const boarder = this.nextPusher()
+      if (!boarder) break
+      tree.crew.push(this.getDown(boarder))
+    }
+    for (const hand of tree.crew) if (hand.body.alive) this.work(hand, dt)
+    tree.done = tree.cleared && !working()
+  }
+
+  /** The rider to go to the fir next: the foremost of the living still aboard, the loader only when none else is. */
+  nextPusher() {
+    const free = this.boarders.filter(boarder => boarder.body.alive && !this.tree.crew.some(hand => hand.boarder === boarder))
+    return free.filter(({ loader }) => !loader).sort((a, b) => a.body.z - b.body.z)[0] ?? free[0]
+  }
+
+  /**
+   * A rider stops firing, puts his gun down on the wagon, and sets out for the fir: off the wagon on his side, along
+   * the train, round the locomotive's front and to the fir's butt, where he stands beside the other.
+   */
+  getDown(boarder) {
+    const { body, man } = boarder
+    const at = this.controllers.indexOf(boarder.defender)
+    if (at >= 0) this.controllers.splice(at, 1)
+    const { crouched } = body
+    body.crouched = false
+    const { anim } = this.models.get(body), { weapon } = anim
+    this.putDownGun(body, this.train.mesh)
+    const { side, butt } = defence.tree, { local: z, beside } = this.tree
+    const path = [{ x: man.side * beside, z: body.z }, { x: man.side * beside, z: z + 2.5 }, { x: side * (butt + 1), z: z + 1.5 },
+      { x: side * (butt + .5), z: z + (this.tree.crew.length % 2 ? .35 : -.35) }]
+    return { boarder, body, weapon, crouched, duck: anim.actions.crouch, task: 'out', path }
+  }
+
+  /**
+   * A rider's work at the fir: on his way out; pushing it, its butt before him, as it moves; on his way back, once it
+   * is off the line; climbing up onto his wagon; and back at his place, his gun in his hands, he fights on.
+   */
+  work(hand, dt) {
+    const { body, boarder } = hand
+    const { anim } = this.models.get(body)
+    const { side, seconds } = defence.tree
+    const { tree } = this
+    const own = boarder.man.side, { place } = boarder
+    if (hand.task === 'out') {
+      if (!this.walkAlong(body, hand.path)) return
+      hand.task = 'push'
+      // he faces the fir across the line, his push his crouch
+      body.yaw = side > 0 ? Math.PI : 0
+      anim.actions.crouch = anim.actions.push
+      body.crouched = true
+    } else if (hand.task === 'push') {
+      if (!tree.cleared) {
+        tree.progress = Math.min(1, tree.progress + dt / seconds / 2)
+        tree.cleared = tree.progress === 1
+        this.layTree()
+      }
+      body.x = tree.mesh.position.x + side * .5
+      if (!tree.cleared) return
+      hand.task = 'back'
+      body.crouched = false
+      hand.path = [{ x: own * tree.beside, z: tree.local + 2.5 }, { x: own * tree.beside, z: place.z },
+        { x: own * tree.below, z: place.z }]
+    } else if (hand.task === 'back') {
+      if (!this.walkAlong(body, hand.path)) return
+      hand.task = 'climb'
+      body.yaw = own > 0 ? Math.PI : 0
+      this.fitClimb(body, this.floorHeight() - body.groundAt(body.x, body.z))
+    } else if (hand.task === 'climb') {
+      // a wound puts his climb off
+      if (!hand.climbing) {
+        body.attack('climb')
+        hand.climbing = body.swing?.kind === 'climb'
+        return
+      }
+      if (body.swing) return
+      body.x = own * .75
+      body.y = body.groundAt(body.x, body.z) + body.size.height / 2
+      hand.task = 'home'
+      hand.path = [{ x: place.x, z: place.z }]
+    } else if (hand.task === 'home' && this.walkAlong(body, hand.path)) {
+      hand.task = 'aboard'
+      anim.hold(hand.weapon)
+      anim.actions.crouch = hand.duck
+      body.yaw = boarder.yaw
+      body.crouched = hand.crouched
+      // the loader goes back to the gun, the others to the fight
+      if (boarder.defender) this.controllers.push(boarder.defender)
+    }
+  }
+
+  /** Walks `body` through the points of `path`, dropping each he reaches; whether he has reached the last. */
+  walkAlong(body, path) {
+    while (path.length && Math.hypot(path[0].x - body.x, path[0].z - body.z) < .15) path.shift()
+    if (!path.length) {
+      body.steer({})
+      return true
+    }
+    body.face(path[0])
+    body.steer({ ahead: 1 })
+    return false
+  }
+
+  /**
+   * His climb fitted to take his feet `rise` metres up, onto his wagon's floor, from the height the clip's wall would
+   * take them.
+   */
+  fitClimb(body, rise) {
+    const { anim, mesh } = this.models.get(body)
+    const clip = anim.actions.climb.getClip()
+    const probe = new THREE.AnimationMixer(anim.mixer.getRoot())
+    probe.clipAction(clip).setLoop(THREE.LoopOnce, 1).play()
+    const feetAt = time => {
+      probe.setTime(time)
+      return bodyBox(mesh).min.y
+    }
+    const climbs = feetAt(clip.duration - 1e-3) - feetAt(0)
+    probe.stopAllAction()
+    probe.uncacheRoot(probe.getRoot())
+    const fitted = clip.clone()
+    const hips = fitted.tracks.find(({ name }) => name.endsWith('Hips.position'))
+    const start = hips.values[1], share = rise / climbs
+    hips.values = hips.values.map((value, i) => i % 3 === 1 ? start + (value - start) * share : value)
+    anim.actions.climb = anim.mixer.clipAction(fitted)
+    body.actions.climb = fitted.duration
+  }
+
+  /** What a grenade comes down on at `x`, `z`: a car of the train where it runs, or else the ground. */
+  landOn(x, z) {
+    const ground = this.heightAt(x, z)
+    const local = new THREE.Vector3(x, ground, z).applyMatrix4(this.ashore)
+    const deck = this.decks.find(({ box: { min, max } }) => local.x > min.x && local.x < max.x && local.z > min.z && local.z < max.z)
+    return deck ? new THREE.Vector3(local.x, deck.top, local.z).applyMatrix4(this.aboard).y : ground
+  }
+
+  /** A grenade bursts at `point`: it wounds or fells the player and the riders within its reach. */
+  blast(point) {
+    const { reach, damage } = ostrelj.blast
+    for (const defender of this.defenders)
+      if (defender.alive && Math.hypot(defender.x - point.x, defender.z - point.z) <= reach) defender.takeHit(damage)
   }
 
   /**
@@ -822,25 +1472,76 @@ export default class OstreljScene extends Scene3D {
     if (firearm.overheated && !this.warnedHot) this.ui.showMessage(messages.overheated)
     this.warnedHot = firearm.overheated
     const loader = this.boarders.find(boarder => boarder.loader)
-    if (loader?.body.dead && !this.loaderDown) {
-      this.loaderDown = true
-      firearm.reload *= 2
+    if (loader?.body.dead && !firearm.loaderDown) {
+      firearm.loaderDown = true
       this.ui.showMessage(messages.loaderDown)
     }
   }
 
-  /** The fight on the way: ambushes come and go, and the train breaks through, or the player or all riders fall. */
+  /**
+   * Each round of the gun splinters the wooden covers it passes through and, short of its reach and of a man, throws
+   * up what stopped it: the ground, a cover or a house, or a car of the train's own; and it pins down the fighters it
+   * strikes near.
+   */
+  showStrikes() {
+    const { player } = this
+    if (player.shotsFired === this.shotsSeen || !player.strike) return
+    this.shotsSeen = player.shotsFired
+    const { from, to, target } = player.strike
+    for (const { fighter, body } of this.enemies)
+      if (fighter && body.alive && Math.hypot(body.x - to.x, body.z - to.z) <= ostrelj.pin) fighter.pin()
+    const way = { x: to.x - from.x, y: to.y - from.y, z: to.z - from.z }
+    const length = Math.hypot(way.x, way.y, way.z)
+    const direction = { x: way.x / length, y: way.y / length, z: way.z / length }
+    const along = d => ({ x: from.x + direction.x * d, y: from.y + direction.y * d, z: from.z + direction.z * d })
+    for (const block of this.woodBlocks) {
+      const entry = rayBoxEntry(from, direction, block)
+      if (entry !== null && entry < length) this.impacts.burst(along(entry), 'wood')
+    }
+    if (target || length >= player.reach - .01) return
+    const struck = this.shotBlocks.find(block => Math.abs((rayBoxEntry(from, direction, block) ?? Infinity) - length) < .01)
+    const ground = to.y - this.heightAt(to.x, to.z) < .3
+    this.impacts.burst(to, struck?.surface ?? (ground ? 'ground' : 'wood'))
+  }
+
+  /** The enemies a round can hit now, as the world and as the train sees them. */
+  findTargets() {
+    this.targets.length = 0
+    this.targets.push(...this.enemies.map(({ body }) => body).filter(body => body.alive && body.exposed !== false))
+    this.targetsAboard.length = 0
+    for (const body of this.targets) {
+      if (!this.seenAboard.has(body)) this.seenAboard.set(body, seenThrough(body, this.ashore))
+      this.targetsAboard.push(this.seenAboard.get(body))
+    }
+  }
+
+  /** The fight on the way: ambushes come and go, the station holds the train, and the train breaks through, or the player or all riders fall. */
   fight(dt) {
     this.ambush()
-    this.takeWater(dt)
-    this.targets.length = 0
-    this.targets.push(...this.enemies.filter(enemy => enemy.alive && enemy.exposed !== false))
-    this.flakView.update(dt)
+    this.holdStation(dt)
+    this.clearTree(dt)
+    this.callOut()
+    this.findTargets()
+    for (const enemy of this.enemies) if (!enemy.body.alive && !enemy.fallen) {
+      enemy.fallen = true
+      this.felled++
+    }
+    this.showStrikes()
+    this.impacts.update(dt)
+    // the enemies firing at the train are marked while the fight goes on
+    this.marks.draw(this.camera, this.session.state === 'running'
+      ? this.enemies.filter(enemy => enemy.engaged && enemy.body.alive).map(({ body }) => body) : [])
     if (this.player.dead) return this.lose(messages.defeat)
     if (this.session.state !== 'running') return
     this.watchGun()
-    if (this.boarders.every(({ body }) => body.dead)) return this.defeat(messages.comradesLost)
-    if (this.travel >= defence.length - 1) this.victory(messages.victory)
+    const living = this.boarders.filter(({ body }) => body.alive).length
+    if (!living) return this.defeat(messages.comradesLost)
+    if (this.watered && this.stationCleared) this.victory(messages.victory(living, this.felled))
+  }
+
+  sceneUI() {
+    if (!this.fighting) return ''
+    return this.ui.scoreUI(messages.comrades, this.boarders.filter(({ body }) => body.alive).length)
   }
 
   update(dt) {
@@ -854,30 +1555,35 @@ export default class OstreljScene extends Scene3D {
     if (!this.train) return
     this.smoke.update(dt, this.time)
     if (this.fighting) this.fight(dt)
-    else this.film()
+    // once he is at the gun, it is his eyes that see
+    else if (!this.flakView) this.film()
     this.sun.position.set(this.camera.position.x - 30, 40, this.camera.position.z + 20)
     this.sun.target.position.set(0, 0, this.camera.position.z - 10)
   }
 
   /**
-   * The train leaves once the last rider is aboard and the camera has seen the station off, the crowd seeing it off
-   * from the moment the last is aboard; then it runs down the line as its stretches and stops allow.
+   * The train leaves once the last rider is aboard and the camera has seen the station off, the station saluting it
+   * and seeing it off; then it runs down the line as its stretches and stops allow.
    */
   move(dt) {
     if (this.departsAt === undefined && this.boarders.every(boarder => boarder.aboard))
       this.departsAt = Math.max(this.time, lastShot) + ostrelj.ride.wait
-    if (this.departsAt === undefined) return
+    if (this.departsAt === undefined || this.time < this.departsAt) return
+    if (!this.departed) {
+      this.departed = true
+      this.seeOff()
+    }
+    this.salute()
     this.cheer()
-    if (this.time < this.departsAt) return
     this.speed = nextSpeed(this.speed, this.travel, dt, this.stops())
     this.travel += this.speed * dt
-    this.train.mesh.position.z = this.home - this.travel
-    if (!this.fighting && this.travel >= ostrelj.camera.cut) this.startFight()
+    this.placeTrain(this.travel)
+    if (!this.fighting && this.travel >= ostrelj.camera.cut) this.endFilm()
   }
 
   render() {
     super.render()
-    if (this.fighting && this.player.alive) this.flakView.render(this.renderer, this.camera.aspect)
+    this.flakView?.renderOver(this.renderer, this.camera.aspect)
   }
 }
 

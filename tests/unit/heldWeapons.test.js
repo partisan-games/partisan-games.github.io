@@ -64,6 +64,13 @@ test('any character holds any gun in both hands at its real length, and takes an
     anim.hold(null)
     assert.equal(anim.twoHandedWeapon, null)
     assert.equal(rifle.parent, null, 'a gun put away leaves the hand')
+    // put down on the ground at its size in the world, then taken up again
+    rifle.scale.setScalar(1)
+    anim.hold(weapons.rifle)
+    anim.update(.1)
+    const length = new THREE.Box3().setFromObject(loadedModel(weapons.rifle)).getSize(new THREE.Vector3()).z
+      * rifle.getWorldScale(new THREE.Vector3()).x
+    assert.ok(Math.abs(length - weapons.rifle.hold.length) < .01, `${model.file}: the rifle taken up again is ${length} m long`)
   }
 })
 

@@ -25,6 +25,12 @@ test('each spatial profile has a controlled near/middle/far example with monoton
   }
 })
 
+test('fire from afar is heard to the edge of the haze, as loud at 140 m as a rifle at 10 m, while a rifle is silent past 25 m', () => {
+  const { distantFire, rifle } = audioProfiles
+  assert.ok(distanceGain(140, distantFire) >= distanceGain(10, rifle))
+  assert.equal(distanceGain(26, rifle), 0)
+})
+
 test('new profiles remain data; invalid group, filter, pitch and variation values are rejected', () => {
   const profile = resolveAudioProfile({ ...audioProfiles.engine, nearDistance: 3, trim: .6 })
   assert.equal(profile.nearDistance, 3)

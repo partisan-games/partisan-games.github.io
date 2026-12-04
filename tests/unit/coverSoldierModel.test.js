@@ -3,10 +3,11 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import * as THREE from 'three'
 import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js'
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import FrontSoldier, { frontSoldier } from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
 import Body from '/core/gameplay/bodies/Body.js'
 import { requestModels } from '/core3d/assets/models.js'
-import CoverSoldierModel, { far, flash, models } from '/core3d/actor/soldiers/CoverSoldierModel.js'
+import CoverSoldierModel, { coverSoldiers, far, flash, models, modelsOf } from '/core3d/actor/soldiers/CoverSoldierModel.js'
 
 /** The model's files load from disk, its pictures as blank ones named by their files. */
 function modelFiles(t) {
@@ -18,6 +19,16 @@ function modelFiles(t) {
   t.mock.method(FBXLoader.prototype, 'loadAsync', async url => {
     const bytes = await readFile(decodeURI(url.slice(1)))
     return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
+  })
+  t.mock.method(THREE.ImageBitmapLoader.prototype, 'load', (_url, onLoad) => {
+    queueMicrotask(() => onLoad({ width: 4, height: 4 }))
+    return {}
+  })
+  t.mock.method(GLTFLoader.prototype, 'loadAsync', async url => {
+    const bytes = await readFile(decodeURI(url.slice(1)))
+    // its other files lie beside it
+    return new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
+      url.slice(0, url.lastIndexOf('/') + 1))
   })
 }
 
@@ -99,4 +110,41 @@ test('the 3D soldier fighting from cover wears the feldgrau of the German riflem
   const { map } = view.model.getObjectByProperty('isSkinnedMesh', true).material
   assert.ok(map.name.endsWith('/german-soldier-pixel-art/uniform-feldgrau-hair.webp'))
   assert.equal(map.magFilter, THREE.NearestFilter)
+})
+
+test('every soldier who fights from cover has each move of that fight, moving his own bones, and flinches at a hit', async t => {
+  modelFiles(t)
+  for (const [name, soldier] of Object.entries(coverSoldiers)) {
+    await requestModels(modelsOf(soldier))
+    const body = new FrontSoldier({ y: .9, health: 1000 })
+    const view = new CoverSoldierModel(body, { flashPicture: flashPicture(), soldier })
+    for (const move of ['run', 'crouch', 'aim', 'attack', 'hit', 'dead']) {
+      const clip = view.anim.actions[move]?.getClip()
+      assert.ok(clip?.duration > 0, `${name} ${move}`)
+      assert.ok(clip.tracks.some(track => view.model.getObjectByName(track.name.split('.')[0])), `${name} ${move} moves his bones`)
+    }
+    body.takeHit(1)
+    view.update(1 / 30)
+    assert.equal(view.clip, 'hit', name)
+    run(body, view, 1)
+    assert.notEqual(view.clip, 'hit', `${name} fights on`)
+  }
+})
+
+test('a miner kneels by the line with his charge before him, his hit box as tall as he kneels', async t => {
+  modelFiles(t)
+  t.mock.method(THREE.FileLoader.prototype, 'load', (url, onLoad) => {
+    readFile(decodeURI(url.replace(/^\//, ''))).then(bytes => onLoad(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength)))
+  })
+  const { default: makeMiner, modelsOf: minerModels } = await import('/core3d/actor/soldiers/Miner.js')
+  await requestModels(minerModels(coverSoldiers.german))
+  const { body, view } = makeMiner({ x: 6, z: 0, groundAt: () => 0, front: { x: 0, z: 0 }, flashPicture: flashPicture() })
+  run(body, view, 1)
+  assert.equal(view.clip, 'crouch')
+  view.mesh.updateMatrixWorld(true)
+  view.model.traverse(part => part.skeleton?.update())
+  const figure = new THREE.Box3().setFromObject(view.model, true)
+  const kneeling = figure.max.y - figure.min.y
+  assert.ok(Math.abs(body.size.height - kneeling) < .2, `hit box ${body.size.height} m, kneeling ${kneeling.toFixed(2)} m`)
+  assert.ok(Math.abs(body.y - body.size.height / 2) < 1e-9, 'his box stands on the ground')
 })

@@ -111,6 +111,15 @@ export default class Scene {
     return Promise.resolve()
   }
 
+  /**
+   * Shows what the game begins with, before the player starts it: its start screen over its first frame, drawn as
+   * every frame is, at the scale of the screen. A game that plays a picture first shows the start screen at its end.
+   */
+  introduce() {
+    this.draw()
+    this.ui.renderStartScreen()
+  }
+
   /** Gets ready what the player chose on the start screen, such as a plane to load; a game with choices overrides it. */
   async prepare() {}
 
@@ -205,7 +214,8 @@ export default class Scene {
   }
 
   pause() {
-    if (this.ui.outro || !this.gameLoop.isRunning) return
+    // a picture played before the start may pause, but not its start screen, which waits for Start
+    if (this.ui.outro || this.ui.screen === 'start' || !this.gameLoop.isRunning) return
 
     this.gameLoop.pause()
     this.session.pause()

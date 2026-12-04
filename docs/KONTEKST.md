@@ -10,7 +10,7 @@ Sav postojeći art u `assets` je istorijski prihvaćen: ne tražiti ponovnu isto
 
 Partizani nose prepoznatljivu partizanku ili triglavku, ne okruglu kapu ili beretku. Odozgo se kapa čita kao izdužena maslinastozelena kapa po sredini glave, sa suženim krajevima, pregibom i kosom sa obe strane; zvezda se iz tog ugla ne vidi. To je izbor grafike projekta, ne tvrdnja da su svi partizani nosili istu kapu.
 
-U svakom nivou u kom se bore partizani oko 20–25% boraca su žene (vlasnik, 2. 12. 2026), u 3D nivoima [3D partizanke](../core3d/actor/derived/ww2/PartisanWomen.js), a u 2D [zajednički art](../core/actor/soldiers/partisanWomenArt.js). Bez partizanki ostaju Ustanak, jer strelac koji zauzme mesto palog posluge dobija crtež muške posluge, i Šolta, jer partizanke nemaju crtež odozgo (vlasnik, 4. 12. 2026).
+U svakom nivou u kom se bore partizani oko 20–25% boraca su žene (vlasnik), u 3D nivoima [3D partizanke](../core3d/actor/derived/ww2/PartisanWomen.js), a u 2D [zajednički art](../core/actor/soldiers/partisanWomenArt.js). Bez partizanki ostaju Ustanak, jer strelac koji zauzme mesto palog posluge dobija crtež muške posluge, i Šolta, jer partizanke nemaju crtež odozgo (vlasnik).
 
 ### Sastav igara
 
@@ -28,7 +28,12 @@ Na početku svake runde Uprising in Montenegro i Syrmian Front kratko prikazuju 
 
 **Okvir:** Trinaestojulski ustanak u Crnoj Gori 1941. Levo su ustanici, desno italijanska vojska; konkretna bitka nije izabrana ([činjenice](ISTORIJA.md#crna-gora-jul-1941--polazište-za-uprising-in-montenegro)). Dvoboj oruđima nije istorijski potvrđen; partizanski minobacač je pretpostavka igre, a avioni nad bojištem su italijanski.
 
-**Oruđa:** svaka strana ima italijanski minobacač 81 mm. Nišan je strm, a mina leti visokim lukom, dovoljno brzo da let ne deluje usporeno. Nišanjenje nema tajmer: W/S menja ugao, držanje Space puni snagu, puštanje ispaljuje. Na početku se bira tempo: potezni (podrazumevan) ili real time, u kome oba oruđa pucaju istovremeno, svako čim mu padne prethodni hitac, a drugi igrač koristi strelice i Enter. U potezima igra samo aktivni igrač, a potez se menja tek posle leta, eksplozije i štete. AI koristi istu fiziku i koriguje početne promašaje. Mina koja u letu naiđe na avion obara ga, bez kratera; oboreni avion pada, a olupina mu ostaje na polju do sledeće runde, i dotle on više ne preleće.
+**Oruđa:** svaka strana ima italijanski minobacač 81 mm.
+
+- **Hitac.** Nišan je strm, a mina leti visokim lukom, dovoljno brzo da let ne deluje usporeno. Nišanjenje nema tajmer: W/S menja ugao, držanje Space puni snagu, puštanje ispaljuje.
+- **Tempo** se bira na početku: potezni (podrazumevan) ili real time, u kome oba oruđa pucaju istovremeno, svako čim mu padne prethodni hitac, a drugi igrač koristi strelice i Enter. U potezima igra samo aktivni igrač, a potez se menja tek posle leta, eksplozije i štete.
+- **AI** koristi istu fiziku i koriguje početne promašaje.
+- **Avioni.** Mina koja u letu naiđe na avion obara ga, bez kratera; oboreni avion pada, a olupina mu ostaje na polju do sledeće runde, i dotle on više ne preleće.
 
 **Ljudi i poraz:** svaka strana ima poslužioca, strelca i zastavnika. Strelac kleči dovoljno daleko ispred minobacača da ga ni najniži hitac ne zakači; puca ka drugoj strani bez štete i uticaja na poteze. Minobacač izdrži jednu direktnu minu, a mina ubija svakog čoveka koga pogodi, i saborca. Kad poslužilac pogine, prvi preživeli, redom strelac pa zastavnik, odlazi do minobacača i postaje poslužilac; dok ne stigne, minobacač ne puca. Strana gubi rundu kad joj je minobacač uništen ili padnu svi ljudi. Nema trake zdravlja ni poruka o pogotku, jer se ishod vidi na terenu.
 
@@ -60,7 +65,12 @@ Na početku svake runde Uprising in Montenegro i Syrmian Front kratko prikazuju 
 
 **Okvir:** proboj iz nemačkog logora Crveni krst u Nišu, 12. februara 1942 ([činjenice](ISTORIJA.md#crveni-krst-12-februar-1942)). Igrač je logoraš koji se probija do partizana; neprijatelji su Nemci. Lavirint, puška, prva pomoć i borba sa stražom su arkadna sloboda, a partizani na Suvoj planini cilj igre.
 
-**Raspored:** lavirint sa grananjem, slepim prolazima i traženjem izlaza. Putanje deluju kao smisleni prolazi između objekata i dvorišta, po uzoru na naselja u Witcher 1 (organizacija prostora, ne arhitektura ni stil); oblikuju ih žičane pregrade, neprohodni delovi zidane zgrade i poneki drveni zaklon. Jedno otvoreno dvorište i pogled na kule služe orijentaciji. Žica blokira prolaz, a propušta pogled i metke; zgrada i puni zakloni zaklanjaju i zaustavljaju metke. Unutrašnje pregrade nisu istorijski tlocrt, a arhitektura i paleta [modela logora](../assets/models/building/crveni-krst/README.md) zasnovane su na ovom logoru, ne na nizu generičkih baraka.
+**Raspored:** lavirint sa grananjem, slepim prolazima i traženjem izlaza.
+
+- **Putanje** deluju kao smisleni prolazi između objekata i dvorišta, po uzoru na naselja u Witcher 1 (organizacija prostora, ne arhitektura ni stil); oblikuju ih žičane pregrade, neprohodni delovi zidane zgrade i poneki drveni zaklon.
+- **Orijentacija.** Jedno otvoreno dvorište i pogled na kule služe orijentaciji.
+- **Prepreke.** Žica blokira prolaz, a propušta pogled i metke; zgrada i puni zakloni zaklanjaju i zaustavljaju metke.
+- **Izgled.** Unutrašnje pregrade nisu istorijski tlocrt, a arhitektura i paleta [modela logora](../assets/models/building/crveni-krst/README.md) zasnovane su na ovom logoru, ne na nizu generičkih baraka.
 
 **Saborci** hrabro napadaju sve bliske pretnje cevima, i plamenobacača: prilaze do dometa udarca, a udaljena vatra ih ne prekida. Zaklon služi zaštiti od udaljene paljbe, ne izbegavanju bliske borbe.
 
@@ -74,25 +84,53 @@ Na početku svake runde Uprising in Montenegro i Syrmian Front kratko prikazuju 
 
 Scena je [partizanska železnica](ISTORIJA.md#partizanska-železnica-19411944--polazište-za-partisan-railway) oko Drvara i Oštrelja; godina 1942 na kartici je vreme kada je Vrhovni štab boravio u vagonima kod Oštrelja.
 
-**Scenografija:** 3D uvod u nivo; šumska pruga na kamenitoj zaravni među gustim jelama, kao u Mliništu. Animacija je danju, kao na fotografijama, iako su vozovi uglavnom vozili noću. Stanica ima podignut kameni peron iste visine kao pod platformi, brvnaru i burad, a iza sporednog koloseka kamenitu kosinu sa jelama. Borci jedan po jedan izlaze iz mase na peronu i prelaze na platforme; kad se svi ukrcaju, voz napušta šumsku stanicu Oštrelj i odlazi na front, a masa ostaje i viče za njim. Svaki partizan ima svoju odeću i položaj: jedni stoje, drugi sede na sanducima ili na podu, neki leže, a gestovi (vikanje, aplauz, pesnica) dolaze retko i svakom u svoje vreme. Voz čine uskotračna lokomotiva, dva drvena zatvorena vagona i dve niske platforme sa borcima ([modeli](../core3d/actor/derived/Train.js)); na sporednom koloseku stanice stoje vagoni Vrhovnog štaba. Kamera su oči borca koji kasni: stoji ispred lokomotive, desno od nje, kao na fotografiji prve partizanske lokomotive, pa istom stranom prilazi drugovima koji počinju ukrcavanje; tu staje i okreće se za vozom koji odlazi, a masa maše; posle nekoliko desetina metara slika prelazi na njega za topom na zadnjoj platformi, okrenutim napred levo, uz poruku o zasedama na pruzi. Raspored, vožnja i kamera su u [sceni](../scenes/ostrelj/Main.js) ([fotografije](references/ww2-yu/partizanska-zeljeznica/README.md#slike-za-prizore)).
+**Uvod** je 3D animacija pred nivo:
 
-**Igra (u razradi, [IG-47](PLAN.md#ig-47)):** kad se borci ukrcaju, počinje nivo: voz vozi sam, a igrač brani ga iz prvog lica, za zaplenjenim četvorocevnim protivavionskim topom [Flakvierling 38](../assets/models/weapon/cannon/flakvierling-38) na zadnjoj platformi, kao u protivavionskom gnezdu. Cevi i štit su pred kamerom; top se okreće levo, desno i nazad i podiže do neba, a napred ga zaklanjaju vagoni i lokomotiva, kroz koje ne puca. Rafal je jak i raznosi i zaklon od dasaka, ali greje cevi: dug rafal ih usija i top stane dok se ne ohlade, pa se puca kratko. Uz top su punilac, koji menja okvire, i nekoliko boraca sa puškama na platformama i u vratima vagona, među njima partizanke; oni sami gađaju sporije i mogu da padnu.
+- **Mesto i vreme.** Šumska pruga na kamenitoj zaravni među gustim jelama, kao u Mliništu. Animacija je danju, kao na fotografijama, iako su vozovi uglavnom vozili noću.
+- **Stanica** ima podignut kameni peron iste visine kao pod platformi, brvnaru i burad, a iza sporednog koloseka kamenitu kosinu sa jelama; na sporednom koloseku stoje vagoni Vrhovnog štaba.
+- **Voz** čine uskotračna lokomotiva, dva drvena zatvorena vagona i dve niske platforme sa borcima ([modeli](../core3d/actor/derived/Train.js)).
+- **Masa.** Svaki partizan ima svoju odeću i položaj: jedni stoje, drugi sede na sanducima ili na podu, neki leže, a gestovi (vikanje, aplauz, pesnica) dolaze retko i svakom u svoje vreme.
+- **Ukrcavanje.** Borci jedan po jedan izlaze iz mase na peronu i prelaze na platforme; kad se svi ukrcaju, voz napušta šumsku stanicu Oštrelj i odlazi na front.
+- **Pozdrav.** Kad voz krene, svi koji ostaju na stanici ustaju i salutiraju mu, svako u svoj trenutak i svojim tempom, neko kraće ([IG-50](PLAN.md#ig-50)). Ko drži pušku, prvo je spusti na zemlju kraj sebe, jer pokreta za stavljanje puške na leđa nema. Posle pozdrava svi ostaju da stoje dok voz odlazi i viču za njim (vlasnik).
+- **Kamera** su oči borca koji kasni: stoji ispred lokomotive, desno od nje, kao na fotografiji prve partizanske lokomotive, pa se istom stranom penje na peron, koji počinje uz lokomotivu, do drugova koji počinju ukrcavanje na platforme odmah iza nje. Tu staje i okreće se za vozom koji odlazi, a masa maše; posle nekoliko desetina metara slika prelazi na njega za topom na zadnjoj platformi, okrenutim napred levo.
+- **Uvod i zadatak.** Prozor sa zadatkom dolazi na kraju uvoda, preko tog pogleda iz voza, a posle njega borba počinje odmah, bez poruke (vlasnik); ko je uvod jednom odgledao do kraja može ga posle preskočiti dugmetom, i posle zatvaranja stranice, jer se to pamti u pregledaču (vlasnik).
 
-**Pruga u četiri deonice**, svaka sa svojom zasedom, ukupno pet-šest minuta; neprijatelji su Nemci i četnici, a zasede menjaju stranu pruge, pa se igrač stalno okreće:
-1. *Jelova šuma posle Oštrelja:* pruga ide nasipom i plitkim usecima; pojedinačni neprijatelji izviruju iza jela, panjeva i složenih trupaca, 40–120 m od pruge. Uvod: laka zaseda, da igrač nauči top.
+Raspored, vožnja i kamera su u [sceni](../scenes/ostrelj/Main.js) ([fotografije](references/ww2-yu/partizanska-zeljeznica/README.md#slike-za-prizore)).
+
+**Igra:** kad se borci ukrcaju, počinje nivo: voz vozi sam, a igrač ga brani iz prvog lica.
+
+- **Top.** Igrač je za zaplenjenim četvorocevnim protivavionskim topom [Flakvierling 38](../assets/models/weapon/cannon/flakvierling-38) na prednjem kraju zadnje platforme, da ne puca preko svojih boraca koji su iza njega (vlasnik), kao u protivavionskom gnezdu. Cevi i štit su pred kamerom; top se okreće levo, desno i nazad i podiže do neba. Platforme sa borcima su odmah iza lokomotive, a drveni vagoni na kraju voza (vlasnik); napred top zaklanjaju prva platforma i lokomotiva, a nazad drveni vagoni, kroz koje ne puca. Igrač nišani prstenom nišana na topu, bez drugog nišana preko njega.
+- **Toplota.** Rafal je jak i raznosi i zaklon od dasaka, ali greje cevi: dug rafal ih usija i top stane dok se ne ohlade, pa se puca kratko.
+- **Posada.** Uz top je punilac, koji menja okvire; kad padne, igrač sam menja okvire, sporije.
+- **Saborci.** Na platformama je nekoliko boraca, među njima partizanke; u borbi se svi osim punioca zaista bore, kao drugovi iza zida u Drvaru, ali od početka borbe sve vreme čuče iza niske stranice vagona i odatle pucaju ili daju kratak rafal na neprijatelja kog vide; ko sedi na sanduku, ostaje na njemu sa puškom u rukama (vlasnik). Svaki može da padne. Gore stoji broj živih saboraca, a kad grupa otvori vatru, saborac viče odakle („Levo!“, „Desno!“, „Iza nas!“).
+- **Znaci.** Svaki neprijatelj koji puca na voz ima crveni znak iznad sebe, vidljiv kroz izmaglicu i zaklon; kad je van pogleda, strelica na ivici ekrana pokazuje put do njega.
+
+**Pruga u četiri deonice**, ukupno nekoliko minuta; neprijatelji su Nemci i četnici, i sve zasede su blizu pruge (vlasnik). Zasede dolaze u grupama koje zajedno otvore vatru kad voz naiđe, sa kratkim predahom između ([raspored](../scenes/ostrelj/defence.js)), a prva odmah posle prelaza za top; grupe menjaju stranu pruge, pa se igrač stalno okreće, a neprijatelja u minuti ima sve više do useka. Svaka nova pretnja se najavi pre nego što pogodi (Left 4 Dead, Time Crisis II):
+1. *Jelova šuma posle Oštrelja:* pruga ide nasipom i plitkim usecima; pojedinačni neprijatelji izviruju iza jela, panjeva i složenih trupaca, blizu pruge. Uvod: laka zaseda, da igrač nauči top. Na kraju šume neprijatelj je oborio mladu jelu preko pruge (vlasnik): voz staje pred njom, dva najisturenija borca spuste puške na platformu, siđu, gurnu je uzduž s pruge i popnu se nazad, a igrač ih brani od zasede kraj nje; voz kreće tek kad su opet na mestima, a palog gurača zameni sledeći.
 2. *Kamenita zaravan:* krš sa stenama, suhozidima i niskom borovinom; voz sporo ide uz uspon. Nemci pucaju iza stena i zidova, kroz koje top ne probija, pa ih treba gađati kad izvire; mitraljesko gnezdo na uzvišici gađa platformu dok ga igrač ne ućutka.
 3. *Usek i drveni most preko potoka:* neprijatelji su na ivicama useka, iznad voza, i bacaju bombe na platforme; bombaša treba oboriti pre nego što baci. Pre mosta miner postavlja eksploziv kraj pruge, vidljiv ukoso napred: ako ga igrač ne obori na vreme, voz se zaustavi i zaseda puca sa svih strana dok ne pokrene ponovo.
 4. *Zaselak i stanica za vodu:* voz staje da uzme vodu; četnici napadaju iz kuća, iza plotova, plastova sena i štala, sa obe strane, poslednjim i najjačim talasom. Kad zaseda padne, voz kreće i nivo je dobijen.
 
-**Zakloni:** jele, panjevi, složeni trupci, stene, suhozid, plotovi, plastovi sena, štale i prozori kuća. Neprijatelj puca izvirući iza zaklona i vraća se; rafal topa prolazi kroz plot, seno i dasku, ali ne kroz kamen.
+**Zakloni:** panjevi, složeni trupci, stene, suhozid, džakovi, plotovi, plastovi sena, štale i kuće ([zakloni](../core3d/actor/buildings/LineCover.js)). Neprijatelj puca izvirući iza zaklona i vraća se; rafal koji udari kraj njega drži ga dole nekoliko sekundi. Rafal topa prolazi kroz plot, seno, trupce i daske štale, ali ne kroz kamen, džakove i kamenu podlogu štale; deo metaka je svetleći, promašaj diže prašinu, varnice ili iverje, a neprijateljska paljba se čuje do kraja dometa.
 
-**Pretnje i ishod:** puškari slabo nagrizaju zdravlje igrača i boraca, mitraljesko gnezdo jako, a bomba pala na platformu ranjava sve oko nje. Igrač gubi kad padne on ili svi borci, a pobeđuje kad voz prođe sve četiri deonice. Na usponu, pred mostom i na stanici voz usporava ili staje, pa su tu zasede najjače. Možda i nemački avion iz [3D bazena](../core3d/aircraft/derived/ww2Aircraft.js) nadleće voz i napada ga, a top, protivavionski, može da ga obori. Nivo je leti, danju, sa izmaglicom kao u uvodu; u nivou se nijedno lice ne ponavlja, a iste pokrete likovi ne počinju zajedno ([IG-50](PLAN.md#ig-50)).
+**Pretnje i ishod:**
+
+- **Šteta.** Puškari slabo nagrizaju zdravlje igrača i boraca, mitraljesko gnezdo jako, a bomba pala na platformu ranjava sve oko nje.
+- **Najjače zasede** su na usponu, pred mostom i na stanici, gde voz usporava ili staje.
+- **Ishod.** Igrač gubi kad padne on ili svi borci, a pobeđuje kad na stanici padnu svi talasi i voz krene. Pobeda kaže koliko je boraca stiglo i koliko je neprijatelja palo, bez bodova.
+- **Prizor.** Nivo je leti, danju, sa izmaglicom kao u uvodu; u nivou se nijedno lice ne ponavlja, a iste pokrete likovi ne počinju zajedno ([IG-50](PLAN.md#ig-50)).
 
 ## Franjo Kluz
 
 **Okvir:** Franjo Kluz je 23. maja 1942. preleteo iz vazduhoplovstva NDH partizanima kod Prijedora ([činjenice](ISTORIJA.md#kozara-majjul-1942--polazište-za-franjo-kluz)); igra nije simulacija. Protivnici su nemačka pešadija, kamioni, tenk, oklopni voz, laka PVO i Bf 109; oklopni voz kod Kozare nije potvrđen, ali ostaje.
 
-**Igra:** horizontalna pucačina u Potezu 25, koji leti samo napred i napada mitraljezom i bombama. Misija se završava sletanjem; promašena pista gubi misiju, a sletanje je namerno lako. Municija je ograničena za ceo let, bez goriva. Oklop izdrži više metaka, a bomba uništava svaki cilj; oboren lovac pada goreći i na tlu uništava sve u krugu bombe. Lovci prolaze iznad ili ispod aviona; sudar sa živim neprijateljem ruši oba, a olupina samo teško ošteti Potez. Osmatrač sam gađa lovce iza aviona, a igrač puca iz prednjeg mitraljeza. Misije idu redom bez ekrana izbora, sledeća ne troši žeton, a nova igra počinje prvom ([Potez](../core/gameplay/bodies/aircraft/Potez.js), [scena](../scenes/franjo-kluz/Main.js), [misije](../scenes/franjo-kluz/missions.js)).
+**Igra:** horizontalna pucačina u Potezu 25, koji leti samo napred i napada mitraljezom i bombama.
+
+- **Sletanje** završava misiju; promašena pista gubi misiju, a sletanje je namerno lako.
+- **Municija** je ograničena za ceo let, bez goriva.
+- **Šteta.** Oklop izdrži više metaka, a bomba uništava svaki cilj; oboren lovac pada goreći i na tlu uništava sve u krugu bombe.
+- **Lovci** prolaze iznad ili ispod aviona; sudar sa živim neprijateljem ruši oba, a olupina samo teško ošteti Potez. Osmatrač sam gađa lovce iza aviona, a igrač puca iz prednjeg mitraljeza.
+- **Redosled.** Misije idu redom bez ekrana izbora, sledeća ne troši žeton, a nova igra počinje prvom ([Potez](../core/gameplay/bodies/aircraft/Potez.js), [scena](../scenes/franjo-kluz/Main.js), [misije](../scenes/franjo-kluz/missions.js)).
 
 **Misije:**
 1. **Prelazak:** Potez u oznakama NDH (šahovnica umesto zvezde i trobojke) probija se do partizanskog aerodroma. Protivnici vide svoj avion i do pola puta ne pucaju prvi; ako ih napadne, uzvraćaju svi koji to vide, a kad je oko njih mirno, opet ćute. Na pola puta diže se uzbuna i svi otvaraju vatru. Posle sletanja partizani mu menjaju oznake.
@@ -163,7 +201,11 @@ Odbrana iz prvog lica u crkvenom dvorištu u Drvaru, 25. maja 1944 ([činjenice]
 
 **Okvir:** „Povratak otpisanih”: ilegalci u Beogradu 1944, u borbama za oslobođenje grada ([činjenice](ISTORIJA.md#beograd-oktobar-1944--polazište-za-liberation-of-belgrade)). Serija je igrani film, a uloga ilegalaca umetnički okvir, ne istorijska tvrdnja. Muzika iz serije je neprostorni sloj.
 
-**Igra:** pucačina po uzoru na mehaniku Operation Wolf. Prizor sam klizi kroz četiri ulice, redom borbi: Bulevar kralja Aleksandra, Terazije sa Palatom Albanijom, Kalemegdan i Savski most. Etapa traje dok igrač ne obori zadati broj Nemaca, koji izlaze na vrata, iza zaklona, u prozorima ili prelaze ulicu ([ulice](../scenes/belgrade/streets.js)). Po etapi ulicu prelazi jedno nemačko vozilo: Panzer III na Bulevaru i mostu, Sd.Kfz. 222 na Terazijama, Sd.Kfz. 251 na Kalemegdanu; puca dok je na vidiku, ali jedan prolaz ne može sam da ubije igrača. Metak u komandira koji viri iz kupole Panzera obara njega, a tenk vozi dalje.
+**Igra:** pucačina po uzoru na mehaniku Operation Wolf.
+
+- **Ulice.** Prizor sam klizi kroz četiri ulice, redom borbi: Bulevar kralja Aleksandra, Terazije sa Palatom Albanijom, Kalemegdan i Savski most.
+- **Etapa** traje dok igrač ne obori zadati broj Nemaca, koji izlaze na vrata, iza zaklona, u prozorima ili prelaze ulicu ([ulice](../scenes/belgrade/streets.js)).
+- **Vozila.** Po etapi ulicu prelazi jedno nemačko vozilo: Panzer III na Bulevaru i mostu, Sd.Kfz. 222 na Terazijama, Sd.Kfz. 251 na Kalemegdanu; puca dok je na vidiku, ali jedan prolaz ne može sam da ubije igrača. Metak u komandira koji viri iz kupole Panzera obara njega, a tenk vozi dalje.
 
 **Molotovljevi kokteli** (desni klik ili dugme na dodir) obaraju pešake oko mesta gde se flaša razbije, i iza zaklona, i pale vozilo u koje padnu: ono stane, prestane da puca i za nekoliko sekundi izgori u olupinu ([vrednosti](../core/actor/vehicles/CrossingVehicle.js)). Sanduci na ulici dopunjuju municiju i koktele.
 
@@ -183,11 +225,14 @@ Odbrana iz prvog lica u crkvenom dvorištu u Drvaru, 25. maja 1944 ([činjenice]
 
 **Okvir:** partizanski tenk napreduje prema Trstu u završnim operacijama 1945 ([polazište](ISTORIJA.md#trst-1945--polazište-za-trieste-operation)). Četiri etape redom trase: Lika, Senj i primorje, Rijeka, Trst.
 
-**Igrači:** jedan igrač bira tenk ili avion, a drugo vozilo vodi računar; dvojica dele tastaturu ([levi i desni igrač](../core/io/keys.js)), prvi u izabranom vozilu, drugi u drugom. Avion je partizanski Spitfire Mk Vc, samo pratnja: obara nemačke avione i gađa vozila ispred kolone topovima od 20 mm, koji probijaju oklop i ne ostaju bez municije, i bombama; nema zadnjeg strelca. Igra je dobijena kad tenk sa pešadijom uđe u Trst, a izgubljena kad tenk padne; kad sam igrač leti, i kad padne njegov avion, a u igri za dvojicu tenk nastavlja bez aviona. Za dvojicu su napadi iz vazduha češći. Avion koji dotakne put se ruši, jer na putu nema aerodroma.
+**Igrači:** jedan igrač bira tenk ili avion, a drugo vozilo vodi računar; dvojica dele tastaturu ([levi i desni igrač](../core/io/keys.js)), prvi u izabranom vozilu, drugi u drugom. Za dvojicu su napadi iz vazduha češći.
+
+- **Avion** je partizanski Spitfire Mk Vc, samo pratnja: obara nemačke avione i gađa vozila ispred kolone topovima od 20 mm, koji probijaju oklop i ne ostaju bez municije, i bombama; nema zadnjeg strelca. Avion koji dotakne put se ruši, jer na putu nema aerodroma.
+- **Ishod.** Igra je dobijena kad tenk sa pešadijom uđe u Trst, a izgubljena kad tenk padne; kad sam igrač leti, i kad padne njegov avion, a u igri za dvojicu tenk nastavlja bez aviona.
 
 **Talasi:** svaka etapa je teža od prethodne, kao nivoi u Visu ([talasi](../scenes/trieste/waves.js)). U Lici dolaze pojedinačni lovci, laka vozila i bunkeri pored puta; u Senju par lovaca pa Ju 87, oklopna kola i protivtenkovski top; u Rijeci tri Ju 87 sa lovcima pratnje, polugusenice i tenkovi; pred Trstom tri He 111 sa lovcima i Elefant. Novi talas aviona kreće kad prethodni nestane ili mu istekne vreme, posle kratkog predaha.
 
-**Pešadija:** borci Četvrte armije prate tenk i pucaju dok je neprijatelj na zemlji u kadru; neprijatelj ih gađa i mogu da poginu. Dok je tenk živ, za svakog palog stiže pojačanje odpozadi, jedno po jedno ([pratnja](../scenes/trieste/Escort.js)). Jedna od četiri je partizanka sa Stenom, koja puca brzinom automata, jače od pušaka.
+**Pešadija:** borci Četvrte armije prate tenk i pucaju dok je neprijatelj na zemlji u kadru; neprijatelj ih gađa i mogu da poginu. Dok je tenk živ, za svakog palog stiže pojačanje odpozadi, jedno po jedno ([pratnja](../scenes/trieste/Escort.js)). Jedna iz pratnje je partizanka sa Stenom, koja puca brzinom automata, jače od pušaka.
 
 **Sudari:** tenk gazi lakša vozila, a sudar sa drugim tenkom nanosi veliku obostranu štetu i zaustavlja preživele, po [zajedničkim pravilima mašina](STATISTIKE.md#mašine).
 

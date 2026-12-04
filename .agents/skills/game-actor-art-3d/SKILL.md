@@ -13,7 +13,7 @@ Za svaki nemački art obavezno prvo pročitaj [bazu nemačkih uniformi u Jugosla
 
 Odaberi komplet odgovarajućeg čina: generalske i oficirske detalje ne prenosi na običnog vojnika. Mapa ima jedan unos po uniformi sa više slika prema [pravilima mape](../../../docs/UNIFORME.md#pravila-mape); nova tekstura ili drugi izvor nisu zasebna grupa. Potvrđene krojeve, boje i oznake razlikuj od stilskog uzora i proveri [prateće istraživanje](../../../docs/references/ww2-yu/nemacke-uniforme/istrazivanje.md) kada treba razjasniti period, rod ili jedinicu.
 
-**Precrtavanje 3D modela radi se samo na postojećim teksturama i maskama.** Zabranjeno je dodavati geometriju, preoblikovati postojeću ili zamenjivati delove geometrijom drugog modela. Detalje poput kape, kose i brade nacrtaj na postojećoj UV mapi.
+**Precrtavanje 3D modela radi se samo na postojećim teksturama i maskama.** Pri precrtavanju se ne dodaje geometrija, ne preoblikuje postojeća i ne zamenjuju delovi geometrijom drugog modela; oblik se menja samo na vlasnikov nalog, kao poseban zadatak, po [doradi 3D likova](../../../docs/OBRADA-3D.md#rigovani-likovi). Detalje poput kape, kose i brade nacrtaj na postojećoj UV mapi.
 
 Kad precrtavaš generičke vojnike, napravi novu varijaciju sa prepoznatljivo drugačijim licem, kosom ili obrvama. Kod regularnih vojski sačuvaj istorijski potvrđenu propisanu boju, šaru i oznake za jedinicu i period; postojeći art nije dokaz njihove tačnosti. Za imenovane likove prati odobreni identitet, a partizansku odeću prilagodi dogovorenom izgledu.
 
@@ -25,7 +25,7 @@ Kad precrtavaš generičke vojnike, napravi novu varijaciju sa prepoznatljivo dr
 
 Pri svakom precrtavanju obavezno proceni trošak modela u sceni koja ga koristi. Proveri broj trouglova, materijala i poziva za iscrtavanje, veličinu tekstura i koliko se primeraka vidi odjednom. Razmotri spajanje kompatibilnih delova, uklanjanje duplikata, ponovnu upotrebu materijala, lakše teksture ili jednostavniji prikaz na udaljenosti. Izaberi samo mere koje rešavaju utvrđeni trošak.
 
-Procena optimizacije je deo precrtavanja. Zahvate u geometriji izdvoji kao zaseban zadatak. Ako optimizuješ, uporedi stanje pre i posle istom merom u uporedivom prikazu. Sačuvaj izvorni model i proveri UV šavove, siluetu, providne i pokretne delove, kostur i animacije. Ako model već odgovara svojoj upotrebi, ukratko zabeleži razlog.
+Procena optimizacije je deo precrtavanja. Zahvate u geometriji predloži kao zaseban zadatak. Ako optimizuješ, uporedi stanje pre i posle istom merom u uporedivom prikazu. Sačuvaj izvorni model i proveri UV šavove, siluetu, providne i pokretne delove, kostur i animacije. Ako model već odgovara svojoj upotrebi, ukratko zabeleži razlog.
 
 ## Katalog i provera
 

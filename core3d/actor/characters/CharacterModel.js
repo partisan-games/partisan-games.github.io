@@ -22,7 +22,7 @@ const stepsRecorded = 12
 /** The seconds of each one-off clip in `animDict`, which a character's body takes as the lengths of its actions. */
 export function clipLengths(animations, animDict) {
   const lengths = {}
-  for (const name of ['attack', 'attack2', 'crouchAttack', 'special', 'throw', 'jump', 'hit']) {
+  for (const name of [...swings, 'jump', 'hit']) {
     const clip = animations.find(clip => clip.name === animDict[name])
     if (clip) lengths[name] = clip.duration
   }

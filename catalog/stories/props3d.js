@@ -8,6 +8,7 @@ import FacadeHouse, * as facadeModule from '/core3d/actor/buildings/FacadeHouse.
 import Milutin, * as monumentModule from '/core3d/actor/buildings/Milutin.js'
 import { requestModels } from '/core3d/assets/models.js'
 import Sandbags, * as sandbagsModule from '/core3d/actor/buildings/Sandbags.js'
+import LineCover, * as lineCoverModule from '/core3d/actor/buildings/LineCover.js'
 import Barricade, * as barricadeModule from '/core3d/actor/buildings/Barricade.js'
 import WireFence, * as wireModule from '/core3d/actor/buildings/WireFence.js'
 import ConcreteBlock, * as concreteModule from '/core3d/actor/buildings/ConcreteBlock.js'
@@ -76,6 +77,21 @@ const sandbags = {
     return block
   },
 }
+
+/**
+ * The covers by the line at Oštrelj, each on its own, as a man fights from it there: stone and sandbags stop a burst,
+ * wood and hay let it through, and a barn its plank walls over its stone footing.
+ */
+const lineCovers = Object.entries(lineCoverModule.lineCovers).map(([kind, { name }]) => ({
+  id: `zaklon-${kind}`, name, game: gameTitles('ostrelj'), block: lineCoverModule, stage: Stage3D,
+  catalogGroup: ['Scenografija', 'Zakloni'],
+  create: async stage => {
+    await requestModels(lineCoverModule.models)
+    const block = new LineCover(kind)
+    stage.add(block)
+    return block
+  },
+}))
 
 const barricade = {
   id: 'barikada-dzakovi', name: 'Barikada džakova', game: gameTitles('kraljevo'), block: barricadeModule, stage: Stage3D,
@@ -295,4 +311,4 @@ const grenades = [
   },
 }))
 
-export const props = [...camp, church, milutin, partisanCap, ...guns, ...grenades, sandbags, barricade, wireFence, sandbagWall, concreteWall, facadeHouse, ...town, ...debris, ...trees, ...ruins, ...trains, ...ships, ...guns3d]
+export const props = [...camp, church, milutin, partisanCap, ...guns, ...grenades, sandbags, ...lineCovers, barricade, wireFence, sandbagWall, concreteWall, facadeHouse, ...town, ...debris, ...trees, ...ruins, ...trains, ...ships, ...guns3d]
