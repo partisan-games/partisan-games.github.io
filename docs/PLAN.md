@@ -6,21 +6,22 @@ Trajni spisak otvorenih poslova i ideja, bez istorije: urađena stavka se briše
 |---|---|---|---|---|
 | | **[TODO](#todo)** | | | |
 | 1 | [AR-27](#ar-27) | Nova slika Panzera III, ako Dunkelgrau ne bude dovoljan | Codex, Claude | 📋 TODO |
-| 2 | [AR-26](#ar-26) | Oznake na teksturama Panthera i Renaulta FT; nemački i ustanički Hotchkiss | Codex, Claude | 📋 TODO |
-| 3 | [IG-47](#ig-47) | Oštrelj: posle ukrcavanja igrač brani voz za protivavionskim topom | Vlasnik, Claude | 🔄 U toku |
+| 2 | [AR-26](#ar-26) | Ustanički Hotchkiss u Kraljevu i provera oznaka tenkova | Claude | 📋 TODO |
+| 3 | [IG-47](#ig-47) | Oštrelj: posle ukrcavanja igrač brani voz za protivavionskim topom | Vlasnik, Claude | 🔄 In progress |
 | 4 | [IG-42](#ig-42) | Razraditi scenu Bihać Republic | Vlasnik, Claude | 📋 TODO |
 | 5 | [IG-43](#ig-43) | Razraditi scenu Spomenici | Vlasnik, Claude | 📋 TODO |
 | 6 | [IG-44](#ig-44) | Razraditi scenu physics-vehicle | Vlasnik, Claude | 📋 TODO |
 | 7 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
-| 8 | [AR-31](#ar-31) | Pop Vlado precrtan po uzoru, Vladi Zečeviću | Codex, Claude | 🔄 In progress |
+| 8 | [AR-31](#ar-31) | Pop Vlado: podrazumevani art i preostale provere | Claude | 📋 TODO |
 | 9 | [AR-32](#ar-32) | Ju 88 precrtan, oštrije slike | Codex, Claude | 📋 TODO |
 | 10 | [AR-33](#ar-33) | Bar dva lica za svakog 3D vojnika | Codex, Claude | 📋 TODO |
 | 11 | [AR-35](#ar-35) | Možda: maršal Tito kao varijacija SS oficira | Codex, Claude | 📋 TODO |
 | 12 | [IG-50](#ig-50) | Prirodni nivoi: lica se ne ponavljaju, iste animacije ne kreću zajedno | Claude | 📋 TODO |
-| 13 | [AR-36](#ar-36) | Igrač sa puškom u Crvenom krstu precrtan | Codex, Claude | 🔄 In progress |
+| 13 | [AR-36](#ar-36) | Preostale provere novog FPS kadra | Claude | 📋 TODO |
 | 14 | [IG-51](#ig-51) | Izbaciti mine iz nivoa Crveni krst | Claude | 📋 TODO |
 | 15 | [IG-52](#ig-52) | Puškom uništavati reflektore u Crvenom krstu | Claude | 📋 TODO |
 | 16 | [IG-53](#ig-53) | Zajednički nišan i indikator punjenja u svim FPS igrama | Claude | 📋 TODO |
+| 17 | [AR-37](#ar-37) | Nova nemačka varijacija Panharda 178 po sačuvanim uzorima | Codex, Claude | 📋 TODO |
 
 <a id="todo"></a>
 ## TODO
@@ -35,10 +36,9 @@ Trajni spisak otvorenih poslova i ideja, bez istorije: urađena stavka se briše
 <a id="ar-26"></a>
 ### AR-26 · Oznake na 3D vozilima
 
-Vozila nose oznake vojske po [pravilu oznaka](ART.md#3d); GLB oklopna vozila ih već imaju.
-
-- [ ] Codex crta oznake vojske i perioda pravo na teksturu [Panthera](../assets/models/tank/panther-a/model.fbx) (deo slike tela u `panther-atlas.webp`, mesto na delu boka koji je poseban za levu i desnu stranu, oko 70%) i [Renaulta FT](../assets/models/tank/renault-ft/README.md) ([renault-ft-base.webp](../assets/images/textures/vehicles/renault-ft-base.webp)) (vlasnik, 4. 12. 2026).
-- [ ] Codex crta dve nove teksture [Hotchkissa H35](../assets/models/tank/hotchkiss-h35.glb), umesto francuskih oznaka (zastava i broj 40144 spreda, broj 30 na kupoli): nemačku, kakav su ga Nemci koristili u Jugoslaviji, i ustaničku, odnosno partizansku, za tenk ustanika u [Kraljevu](KONTEKST.md#siege-of-kraljevo), po [fotografijama ustaničkog tenka](references/ww2-yu/ustanicki-tenk/README.md): jednobojan, bez kamuflaže i jasnih oznaka (vlasnik, 4. 12. 2026). Obe idu u katalog kao izgledi tenka, a ustanička u Kraljevo.
+- [ ] Claude povezuje [ustanički izgled](../assets/models/tank/hotchkiss-h35/README.md) sa [Kraljevom](../scenes/kraljevo/Main.js): u [opisu tenka](../core3d/actor/derived/Hotchkiss.js) koristi `tank/hotchkiss-h35/ustanicki-dunkelgrau.glb`, koji nasleđuje i [fizički tenk](../core3d/physics/Tank.js). Sačuvati razmeru, centriranje, nišanjenje, `gun`/`muzzle`, pokret gusenica i zvuk; proveriti učitavanje svih relativnih WebP mapa. Geometrija i UV podaci varijanti jednaki su izvorniku.
+- [ ] Claude proverava tri izgleda u [kataloškoj registraciji](../catalog/stories/characters3d.js): Ustanički, Nemački i Francuski. Prebacivanje mora vratiti odgovarajuće teksture, zadržati isti model, kadriranje i postojeće komande. Nemački i ustanički dele potpuno isti jednobojni Dunkelgrau RAL 7021 oklop, bez maskirnih šara; nemački nosi krstove, a ustanički petokraku na jednom i srpsku trobojku (crveno, plavo, belo), bez grba, na drugom boku, po zahtevu vlasnika. Pregledati spreda, oba boka i pozadi, pri uobičajenoj veličini i izbliza, uključujući UV šavove, pokret topa i gusenica; zatim Pogođen, aktivno uništenje i Olupinu, po [pravilima kataloga](KATALOG.md#obavezne-faze-unistenja). Browser i testovi nisu pokretani; pratiti [dozvole za provere](DOCS.md).
+- [ ] Claude proverava bočne oznake [Panthera](../assets/models/tank/panther-a/README.md) i [Renaulta FT](../assets/models/tank/renault-ft/README.md) u katalogu, kao i FT u Rajlovcu: bez razvlačenja, preslikavanja na gusenice i nestajanja ispod završnog oklopa. Renaultova oznaka je na vidljivom `renault-ft-plates.webp`, jer postojeći sloj prekriva osnovu i osnovni UV prostor se ponavlja; posle ponovnog generisanja atlasa vratiti sačuvani sloj oznake. Proveriti i stanja oštećenja, bez menjanja istorijskih ograničenja iz [izvora](references/ww2-yu/oznake-tenkova/README.md).
 
 <a id="ig-47"></a>
 ### IG-47 · Oštrelj: odbrana voza
@@ -200,13 +200,10 @@ Odloženo. Bot igra nivo stotinama puta kroz logiku igre, bez pregledača, sa dv
 - [ ] Uvesti podešavanje tri nivoa težine za sve igre: jedan modul sa tri nivoa kao množiocima štete, preciznosti i reakcije neprijatelja i zdravlja igrača, srednji je današnja igra, sačuvan u [podešavanjima](../ui/settings.js); svaka igra ga primenjuje na svoja tri-četiri mesta ([pravilo](ARHITEKTURA.md#obrasci-pri-nadogradnji)), a izbor na ekranu traži odobren tekst. Bot meri svaki nivo posebno.
 
 <a id="ar-31"></a>
-### AR-31 · Pop Vlado po uzoru
+### AR-31 · Pop Vlado: podrazumevani art i provere
 
-[Pop Vlado](../assets/models/character/soldier/winston/README.md) je planinar iz igre prebojen u partizana; uzor mu je Vlado Zečević, pravoslavni sveštenik u partizanima ([fotografije](https://commons.wikimedia.org/wiki/Category:Vlado_Ze%C4%8Devi%C4%87)) (vlasnik, 4. 12. 2026).
-
-- [x] Codex: nacrtano pet `-art.webp` tekstura lica, kose i brade, bluze i pantalona, ranca i ćebeta, i posebne kape sa krstom iznad petokrake, u [folderu modela](../assets/models/character/soldier/winston/); [izvori, promptovi i priprema](../assets/images/sources/partizani/pop-vlado-pixel-art/generation.json). Dodata [Pixel art varijacija u katalogu](../pages/catalog.html#3d/vojnici/partizani/pop-vlado/pixel-art), uz isti model, kostur i animacije, i zasebna varijacija [Partizanska kapa › Pop Vlado](../pages/catalog.html#3d/scenografija/predmeti/partizanska-kapa/pop-vlado) sa istom teksturom. Krst je prenet na stvarni UV prednje strane postojeće kape, a crveni pikseli petokrake ostali isti. Pročitane stvarne UV mape i popunjeni rubovi gde je crtež ostavio prazninu; pregled izbliza sa četiri strane u pregledaču nije rađen.
-- [x] Codex, po nalogu vlasnika: lična kapa vezana za sam dodatak kroz izgled `pop-vlado` u [PartisanCap](../core3d/actor/derived/ww2/PartisanCap.js) i [PopVlado](../core3d/actor/derived/ww2/PopVlado.js), isti kao kod zasebnog predmeta; sačuvana oznaka dodatka pri promeni kape. [Test](../tests/unit/wornGear.test.js) istog arta na liku i predmetu, podešavanja i ponovnog stavljanja prošao je u pripremi komita, zajedno sa [navigacijom kataloga](../tests/unit/catalogNavigation.test.js): 29/29.
-- [ ] Claude: u [PopVlado.js](../core3d/actor/derived/ww2/PopVlado.js) povezati iste teksture tela kao u Pixel art izgledu [kataloga](../catalog/stories/characters3d.js): `mat_0-winston_backpack.jpg` → `winston/maslinasta-bluza-0-art.webp`, `mat_2-winston_face.jpg` → `winston/winston-face-art.webp`, `mat_3-winston_body.jpg` → `winston/maslinasta-bluza-3-art.webp`, `mat_5-winston_hair.jpg` → `winston/winston-hair-art.webp`, sa oštrim pikselima i bojom same mape. Lična kapa je već povezana kroz dodatak; zadržati njen oblik i položaj, oči, zube, geometriju, kostur i animacije. Proveriti lice, bradu, kapu i položaj oznaka, kragnu, džepove i šavove izbliza sa četiri strane i u pokretu, promenu izgleda i povratak izvornog prikaza, po [dozvolama](DOCS.md).
+- [ ] Claude: u [PopVlado.js](../core3d/actor/derived/ww2/PopVlado.js) postaviti precrtane teksture lica, kose i brade, odeće i ranca kao podrazumevane, prema Pixel art mapi u [kataloškim podacima](../catalog/stories/characters3d.js), sa oštrim pikselima i bojom same mape.
+- [ ] Claude: proveriti lice, bradu, kapu i položaj oznaka, kragnu, džepove i šavove izbliza sa četiri strane i u pokretu, promenu izgleda i povratak izvornog prikaza, po [dozvolama](DOCS.md).
 
 <a id="ar-32"></a>
 ### AR-32 · Ju 88 precrtan
@@ -230,6 +227,8 @@ Svaki 3D vojnik treba da ima bar dva lica, kao nemački strelac ([lica](../core3
 
 Maršal Tito kao varijacija 3D modela SS oficira, prebojenog u Titovu uniformu, na primer za zadatak u Bihaću iz [IG-42](#ig-42).
 
+[Sačuvani uzori](references/ww2-yu/tito/README.md): ratni snimak sa Visa u junu 1944, krupniji prikaz lica i šapke iz DEPO priloga i muzejska uniforma modela 1944. Pre primene u ranijem periodu razjasniti godinu prikaza; odvojiti ratni izgled od muzejskih boja i izloženih odlikovanja.
+
 - [ ] Codex crta Titovu uniformu i lice preko slike SS oficira.
 - [ ] Varijacija uvedena u katalog i proverena izbliza.
 
@@ -243,14 +242,9 @@ U nivou se nijedno lice ne ponavlja, a likovi ne izvode iste pokrete u isto vrem
 - [ ] Iste animacije likova pokretati u različitim trenucima, na zajedničkom mestu za sve igre.
 
 <a id="ar-36"></a>
-### AR-36 · Igrač sa puškom u Crvenom krstu
+### AR-36 · Preostale provere FPS kadra
 
-Precrtava se gotov kadar ruku i puške [savo.png](../assets/images/ui/savo.png), koji [Crveni krst](../scenes/crveni-krst/Main.js) prikazuje preko ekrana kroz [FPSRenderer](../core3d/actor/FPSRenderer.js). Zamena tog kadra ne traži precrtavanje UV tekstura 3D tela.
-
-- [x] Codex: novi [kadar ruku i puške](../assets/images/ui/savo.png), 576 × 280 px, providna pozadina, postavljen na postojeću putanju igre. Po nalogu vlasnika zadržana je samo završna slika; stvarni prompt, poreklo i hash ostaju u [metapodacima](../assets/images/sources/partizani/first-person-rifle/generation.json).
-- [x] Codex, po nalogu vlasnika: [FPSRenderer](../core3d/actor/FPSRenderer.js) drži pušku malo ispod slobodnog nišana; iz geometrijski poravnatog položaja pomera je ulevo za četvrtinu bočnog odstupanja prednjeg nišana radi prirodnijeg utiska. Veličina prati visinu prozora, sa rukavom preko donje ivice. Dodat [test poravnanja](../tests/unit/fpsRenderer.test.js) za računar, položeni i uspravni telefon, veliki ekran, mirovanje i kretanje; test nije pokrenut prema [dozvolama](DOCS.md).
-- [ ] Claude: prvo razrešiti prijavljeni prekid učitavanja `TypeError: ColorManagement.colorSpaceToWorking is not a function` u [MTLLoader-u](../libs/three/examples/jsm/loaders/MTLLoader.js), pri kreiranju OBJ materijala kroz [loadObj](../core3d/loaders.js). Trenutni [Three core](../libs/three/build/three.core.min.js) r180 sadrži tu funkciju; direktni HTTP zahtevi na portu 8080 vraćaju core, modul i MTLLoader sa očekivanim sadržajem. Keširana starija verzija u pregledaču je pretpostavka, ne potvrđen uzrok: proveriti verziju i `ColorManagement` stvarno učitane sesije, import mapu [početne stranice](../index.html) i keš pre izmene biblioteke. Potvrditi da se OBJ/MTL model učitava i da Crveni krst stiže do prikaza novog kadra; izvršne provere po [dozvolama](DOCS.md).
-- [ ] Claude: proveriti novi kadar u [Crvenom krstu](../scenes/crveni-krst/Main.js) i [Rajlovcu](../scenes/rajlovac/Main.js): položaj i providne ivice na telefonu i računaru, nišan, postojeće kretanje i paljbu, kao i skrivanje pri izboru drugog oružja; omogućiti pregled stvarnog kadra u katalogu. Pregledač i testovi nisu pokretani; slediti [dozvole za provere](DOCS.md).
+- [ ] Claude: pokrenuti [test poravnanja](../tests/unit/fpsRenderer.test.js) i proveriti novi kadar u [Crvenom krstu](../scenes/crveni-krst/Main.js) i [Rajlovcu](../scenes/rajlovac/Main.js): položaj i providne ivice na telefonu i računaru, nišan, kretanje, paljbu i skrivanje pri izboru drugog oružja; po [dozvolama za provere](DOCS.md).
 
 <a id="ig-51"></a>
 ### IG-51 · Crveni krst bez mina
@@ -267,3 +261,9 @@ Precrtava se gotov kadar ruku i puške [savo.png](../assets/images/ui/savo.png),
 
 - [ ] Claude: u [Crvenom krstu](../scenes/crveni-krst/Main.js) i svim ostalim FPS igrama uvesti isti standardni nišan sa indikatorom stvarnog punjenja/spremnosti oružja, kroz zajedničke [FirstPersonView](../core3d/actor/characters/FirstPersonView.js) i [FPSRenderer](../core3d/actor/FPSRenderer.js). Proveriti u svakoj FPS igri da nišan ostaje u centru i da indikator prati punjenje korišćenog oružja.
 - [ ] Možda ponovo iskoristiti postojeće rešenje iz [Drvara](../scenes/drvar/Main.js), koje prosleđuje `firearm.readiness` zajedničkom prikazu.
+
+<a id="ar-37"></a>
+### AR-37 · Nemački Panhard 178
+
+- [ ] Codex: nacrtati novu nemačku varijaciju [postojećeg modela](../assets/models/vehicle/armored-car/panhard-178/README.md) po [sačuvanoj fotografiji i galeriji ICM 35374](references/ww2-yu/panhard-178/README.md), uz očuvan postojeći izgled. Novi crtež praviti na čistom UV šablonu, bez prenošenja stare francuske šare; periodsku boju uzeti iz projektne baze, a krstove poravnati prema izabranom uzoru. Ne pripisivati nepotvrđenu jedinicu, mesto ili broj; geometriju ne menjati. Sačuvati poreklo i dodati izgled u postojeću stavku kataloga.
+- [ ] Claude: ako nova varijacija traži dopunu logike izbora u [katalogu vozila](../catalog/stories/vehicles3d.js) ili [bazenu](../core3d/actor/derived/ww2Vehicles.js), povezati novi art bez promene postojećeg izgleda. Proveriti promenu varijacije, povratak prethodnog prikaza, oznake i UV šavove iz više uglova, pokretne delove i faze oštećenja, po postojećim dozvolama za provere.

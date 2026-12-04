@@ -1,0 +1,57 @@
+{
+  "saved": "2026-12-04",
+  "purpose": "Owner-provided AR-35 visual references, not generated artwork",
+  "images": [
+    {
+      "file": "tito-vis-1944.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Mar%C5%A1al_Tito_u_pratnji_Josipa_%C4%8Cernog,_komandanta_Mornarice_NOVJ_i_Arsa_Jovanovi%C4%87a,_na%C4%8Delnika_Vrhovnog_%C5%A1taba,_silazi_sa_broda_u_vi%C5%A1koj_luci,_juna_1944.jpg",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/6/62/Mar%C5%A1al_Tito_u_pratnji_Josipa_%C4%8Cernog%2C_komandanta_Mornarice_NOVJ_i_Arsa_Jovanovi%C4%87a%2C_na%C4%8Delnika_Vrhovnog_%C5%A1taba%2C_silazi_sa_broda_u_vi%C5%A1koj_luci%2C_juna_1944.jpg",
+      "width": 1499,
+      "height": 1022,
+      "bytes": 930456,
+      "sha256": "fbb5493231b718513400ad4f7f8c36b9f56132a6f1f212ba4ae997f2648e5eb6",
+      "photographDate": "1944-06",
+      "place": "Vis",
+      "author": "Unknown photographer",
+      "commonsSource": "https://znaci.org/fotogalerija.php",
+      "license": "PD-Yugoslavia, public-domain designation on the Commons file page",
+      "limitations": "Printed black-and-white reproduction; no calibrated clothing colors; not evidence of an earlier uniform"
+    },
+    {
+      "file": "tito-vis-depo.jpg",
+      "page": "https://depo.ba/clanak/36402/kako-je-marsal-tito-nadmudrio-generala-drazu",
+      "imageURL": "https://depo.ba/media/pictures/2011/03/23/84131fd26702534a58dc7b1e667c63e6.jpg",
+      "imageCaption": "Tito na Visu",
+      "width": 601,
+      "height": 434,
+      "bytes": 33656,
+      "sha256": "4513ce32f3e1255b872906f1d202620f699c40b3636a1503a7a233b2102c1c4e",
+      "license": "Not established; news article reproduction"
+    },
+    {
+      "file": "tito-uniforma-muzej-2019.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Uniforms_of_Josip_Broz_Tito._Central_Museum_of_the_Great_Patriotic_War_Wikitrip.jpg",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/5/50/Uniforms_of_Josip_Broz_Tito._Central_Museum_of_the_Great_Patriotic_War_Wikitrip.jpg",
+      "width": 4000,
+      "height": 3000,
+      "bytes": 2824656,
+      "sha256": "17cda9d10ac7514cfe97608d694df12c05fb08bb45d0e777a1fd62695269572e",
+      "photographDate": "2019-08-03",
+      "subjectPeriod": "Uniform model of 1944, according to Commons description",
+      "place": "Central Museum of the Great Patriotic War",
+      "author": "Niklitov",
+      "authorURL": "https://commons.wikimedia.org/wiki/User:Niklitov",
+      "license": "CC BY-SA 4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Niklitov / Wikimedia Commons / CC BY-SA 4.0; image unchanged",
+      "limitations": "Museum exhibit behind reflective glass, not a calibrated wartime color sample; displayed decorations and unseen trousers/footwear require separate confirmation"
+    }
+  ],
+  "depoArticle": {
+    "url": "https://depo.ba/clanak/36402/kako-je-marsal-tito-nadmudrio-generala-drazu",
+    "description": "https://depo.ba, vijesti iz BiH i regije",
+    "og:title": "Kako je maršal Tito nadmudrio generala Dražu",
+    "og:image": "https://depo.ba/media/pictures/2011/03/23/thumbs/84131fd26702534a58dc7b1e667c63e6-preview.jpg"
+  },
+  "imageEdits": "None; downloaded original bytes retained, including EXIF orientation"
+}

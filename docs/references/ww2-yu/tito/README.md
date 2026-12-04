@@ -1,0 +1,27 @@
+# Uzori za AR-35
+
+Tri slike koje je vlasnik dostavio za [AR-35](../../../PLAN.md#ar-35), uniformu i lice maršala Tita na postojećem 3D modelu. Slike su sačuvane neizmenjene; adrese, dimenzije i SHA-256 otisci nalaze se u [metapodacima](sources.json).
+
+## Vis, jun 1944 — ratni snimak
+
+[Lokalna fotografija](tito-vis-1944.jpg), 1499 × 1022 px. [Commons stranica](https://commons.wikimedia.org/wiki/File:Mar%C5%A1al_Tito_u_pratnji_Josipa_%C4%8Cernog,_komandanta_Mornarice_NOVJ_i_Arsa_Jovanovi%C4%87a,_na%C4%8Delnika_Vrhovnog_%C5%A1taba,_silazi_sa_broda_u_vi%C5%A1koj_luci,_juna_1944.jpg) navodi dolazak na Vis u junu 1944, sa Josipom Černim i Arsom Jovanovićem, i prenosi sliku iz [zbirke znaci.org](https://znaci.org/fotogalerija.php). Fotograf nije poznat; Commons označava delo kao javno dobro, PD-Yugoslavia.
+
+Uzor za celokupnu figuru: šapka, vojnička bluza, raspored džepova, opasač sa dijagonalnim kaišem, pantalone, visoke čizme i držanje pri hodu. Štampani raster i crno-bela reprodukcija ograničavaju čitanje sitnih oznaka i boje; boju tkanine ne određivati po sivom tonu snimka.
+
+## DEPO — lice i detalji šapke
+
+[Lokalna fotografija](tito-vis-depo.jpg), 601 × 434 px, iz dostavljenog [članka „Kako je maršal Tito nadmudrio generala Dražu”](https://depo.ba/clanak/36402/kako-je-marsal-tito-nadmudrio-generala-drazu). Prilog je označava kao „Tito na Visu”; precizan datum fotografisanja, fotograf i licenca fotografije nisu utvrđeni. Datum novinskog priloga ili putanje slike nije datum ratnog snimka.
+
+Krupniji uzor za lice, obrve, izraz, oblik šapke, ukras na njenom obodu, oznake kragne i gornji deo bluze. Fotografija je crno-bela, figura sedi za stolom i noge nisu prikazane; nije potpun uzor za proporcije odeće celog tela.
+
+## Muzejska uniforma modela 1944 — fotografisana 2019
+
+[Lokalna fotografija](tito-uniforma-muzej-2019.jpg), originalni JPEG sa EXIF orijentacijom. [Commons opis](https://commons.wikimedia.org/wiki/File:Uniforms_of_Josip_Broz_Tito._Central_Museum_of_the_Great_Patriotic_War_Wikitrip.jpg) navodi maršalsku uniformu NOVJ modela 1944, fotografisanu u Centralnom muzeju Velikog otadžbinskog rata 3. avgusta 2019. Fotograf: [Niklitov](https://commons.wikimedia.org/wiki/User:Niklitov). Licenca: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); atribucija Niklitov / Wikimedia Commons / CC BY-SA 4.0, bez izmena slike.
+
+Uzor za kroj bluze i džepova, crvene oznake kragne i obod šapke, zlatne detalje, dugmad i epolete. Izloženo platno deluje sivo-maslinasto, ali refleksije stakla, osvetljenje i stanje muzejskog predmeta nisu kalibrisani uzor ratne boje. Odlikovanja iz izložbe ne prepisivati sva na određeni ratni komplet bez poređenja sa ratnom fotografijom; u kadru nisu pantalone i obuća.
+
+## Primena
+
+Ratni snimak sa Visa i opis muzejskog kompleta odnose se na 1944. Pre primene u ranijem periodu iz AR-35, kao što je mogući zadatak u Bihaću, razjasniti vremenski okvir; ove slike same ne potvrđuju izgled u ranijoj godini. Uniformu i oznake prilagoditi izabranom periodu, bez prenošenja nemačkih simbola sa polaznog 3D modela.
+
+Ključne reči: Tito, maršalska uniforma, NOVJ, Vis 1944, šapka, kragna, epolete, opasač, muzejski predmet. Slike su vizuelne reference trećih lica, ne gotovi resursi igre; novo crtanje i katalog ostaju otvoreni u AR-35.

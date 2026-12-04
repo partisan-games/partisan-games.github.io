@@ -1020,7 +1020,22 @@ function tankStory(id, name, game, module, { aimBarrel = false } = {}) {
   }
 }
 
+const hotchkissPaint = [
+  { id: 'ustanicki', name: 'Ustanički', file: 'tank/hotchkiss-h35/ustanicki-dunkelgrau.glb' },
+  { id: 'nemacki', name: 'Nemački', file: 'tank/hotchkiss-h35/nemacki-dunkelgrau.glb' },
+  { id: 'francuski', name: 'Francuski', file: 'tank/hotchkiss-h35.glb' },
+].map(({ file, ...look }) => {
+  const model = { ...hotchkissModule.description.model, file }
+  return { ...look, value: tankStory('hotchkiss-h35-3d', 'Hotchkiss H35', 'Siege of Kraljevo', {
+    models: [model], description: { ...hotchkissModule.description, model },
+  }, { aimBarrel: true }) }
+})
+
 export const vehicles = [
   tankStory('tenk-3d', 'Renault FT', 'FPS Airport', tankModule),
-  tankStory('hotchkiss-h35-3d', 'Hotchkiss H35', 'Siege of Kraljevo', hotchkissModule, { aimBarrel: true }),
+  {
+    ...tankStory('hotchkiss-h35-3d', 'Hotchkiss H35', 'Siege of Kraljevo', hotchkissModule, { aimBarrel: true }),
+    looks: hotchkissPaint,
+    create: (stage, _way, look = hotchkissPaint[0].value) => look.create(stage),
+  },
 ]

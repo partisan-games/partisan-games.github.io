@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-04",
+  "source": "Existing project Balkenkreuz from scripts/glb-decals.py picture(None), top-left 128x128 tile",
+  "preparation": "UV image rasterization with interpolate from assets/images/sources/partizani/savo-pixel-art/prepare.py, then alpha composite. Existing helpers used without modification. No geometry/UV/material-group changes.",
+  "outputEncoding": "lossless WebP, exact alpha",
+  "visualReview": "Browser not started. Multi-angle and damage-state review remains in PLAN AR-26.",
+  "original": "markings-source.webp",
+  "layer": "markings-layer.png",
+  "output": "panther-atlas.webp",
+  "size": [
+    1032,
+    1296
+  ],
+  "model": "model.fbx",
+  "projection": {
+    "coordinateSystem": "Blender world coordinates, Z up, imported FBX",
+    "centerYZ": [
+      -0.15,
+      0.5
+    ],
+    "width": 0.11,
+    "minAbsX": 0.35,
+    "minAbsNormalX": 0.65,
+    "minTriangleArea": 0.02,
+    "normalZ": ">=0",
+    "outwardNormal": "normalX * meanX > 0",
+    "palette": {
+      "dark": [
+        28,
+        28,
+        28
+      ],
+      "light": "194 + 0.15 * mean original RGB, clamped to [194,227]"
+    }
+  },
+  "optimization": {
+    "triangles": 4923,
+    "meshes": 1,
+    "materials": 1,
+    "rgbaWithMipsMiB": 6.8,
+    "geometryChanged": false
+  }
+}

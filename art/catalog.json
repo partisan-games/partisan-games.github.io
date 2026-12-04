@@ -3744,6 +3744,14 @@
      ],
      "folders": [
       {
+       "name": "hotchkiss-h35",
+       "files": [
+        ["nemacki-dunkelgrau.glb",0.2],
+        ["ustanicki-dunkelgrau.glb",0.2]
+       ],
+       "folders": []
+      },
+      {
        "name": "m4-sherman-lowpoly",
        "files": [
         ["model.glb",0.2]
