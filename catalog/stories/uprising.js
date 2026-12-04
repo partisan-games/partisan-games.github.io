@@ -31,6 +31,8 @@ const pxPerMeter = scales.side
 
 /** The middle of the stage in metres, facing `way`, and what the views draw with. */
 const placed = (stage, way) => ({ x: stage.width / 2 / stage.projection.pxPerMeter, yaw: yawOf(way) })
+/** The middle of the stage, facing `way`, with a soldier of `kind` standing on the ground. */
+const standing = (stage, way, kind) => ({ ...placed(stage, way), y: kind.size.height / 2 })
 const views = stage => ({ projection: stage.projection, camera: stage })
 
 /** Puts `body` and its view on the stage and gives the body back. */
@@ -43,7 +45,7 @@ const put = (stage, body, view) => {
 const skirmisher = (stage, way, italian = false, view = 'side') => {
   const { skirmisher: original } = sideSoldierModule.sideSoldiers
   const kind = { ...original, kneel: { ...original.kneel, rests: false } }
-  const body = new SideSoldier({ kind, ...placed(stage, way) })
+  const body = new SideSoldier({ kind, ...standing(stage, way, kind) })
   return put(stage, body, new SideSoldierSprite(body, { art: italian ? italianRiflemanViews[view] : partisanMovement, ...views(stage) }))
 }
 
@@ -129,7 +131,7 @@ export const soldiers = [
     create(stage, way) {
       const { skirmisher: original } = sideSoldierModule.sideSoldiers
       const kind = { ...original, kneel: { ...original.kneel, rests: false } }
-      const body = new SideSoldier({ kind, ...placed(stage, way) })
+      const body = new SideSoldier({ kind, ...standing(stage, way, kind) })
       return put(stage, body, new SideSoldierSprite(body, { art: partisanWomanRifle, ...views(stage) }))
     } },
   { id: 'partizanka-ogrtac', name: 'Partizanka (ogrtač)', game: 'Kandidat — maskirni ogrtač i automat prema ilustraciji',
@@ -138,7 +140,7 @@ export const soldiers = [
       const { skirmisher: original, germanGunner: gunner } = sideSoldierModule.sideSoldiers
       const kind = { ...original, kneel: { ...original.kneel, rests: false },
         weapon: { ...gunner.weapon, firearm: undefined, bullets: false, waits: true } }
-      const body = new SideSoldier({ kind, ...placed(stage, way) })
+      const body = new SideSoldier({ kind, ...standing(stage, way, kind) })
       return put(stage, body, new SideSoldierSprite(body, { art: partisanWomanCape, ...views(stage) }))
     } },
   { id: 'partizanka-drvar', name: 'Partizanka (Drvar)', game: gameTitles('neretva', 'trieste'),
@@ -147,7 +149,7 @@ export const soldiers = [
       const { skirmisher: original } = sideSoldierModule.sideSoldiers
       const kind = { ...original, kneel: { ...original.kneel, rests: false },
         weapon: { ...sideSoldierModule.sideGun('sten'), bullets: false, waits: true } }
-      const body = new SideSoldier({ kind, ...placed(stage, way) })
+      const body = new SideSoldier({ kind, ...standing(stage, way, kind) })
       walksAndRuns(body, { walk: kind.speed, run: 3.5 })
       return put(stage, body, new SideSoldierSprite(body, { art: partisanWomanDrvar, ...views(stage) }))
     } },
@@ -157,9 +159,7 @@ export const soldiers = [
       { id: 'spreda', name: 'Spreda', value: 'front' },
     ],
     create(stage, way, view = 'side') {
-      const body = skirmisher(stage, way, true, view)
-      body.y = body.kind.size.height / 2
-      return body
+      return skirmisher(stage, way, true, view)
     } },
   { id: 'zastavnik', art: flagBearerArt.partisan, name: 'Zastavnik', game, pxPerMeter, way: 1, looks: armies('partizanski', 'italijanski'), block: bearerModule, create: bearer,
     modelNames: { partizanski: 'Zastavnik', italijanski: 'Pešadijski zastavnik' } },

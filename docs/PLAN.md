@@ -15,9 +15,8 @@ Trajni spisak otvorenih poslova i ideja, bez istorije: urađena stavka se briše
 | 8 | [AR-31](#ar-31) | Pop Vlado precrtan po uzoru, Vladi Zečeviću | Codex, Claude | 📋 TODO |
 | 9 | [AR-32](#ar-32) | Ju 88 precrtan, oštrije slike | Codex, Claude | 📋 TODO |
 | 10 | [AR-33](#ar-33) | Bar dva lica za svakog 3D vojnika | Codex, Claude | 📋 TODO |
-| 11 | [AR-34](#ar-34) | Probni 2D sprajtovi od 3D vojnika | Claude | 📋 TODO |
-| 12 | [AR-35](#ar-35) | Možda: maršal Tito kao varijacija SS oficira | Codex, Claude | 📋 TODO |
-| 13 | [IG-50](#ig-50) | Prirodni nivoi: lica se ne ponavljaju, iste animacije ne kreću zajedno | Claude | 📋 TODO |
+| 11 | [AR-35](#ar-35) | Možda: maršal Tito kao varijacija SS oficira | Codex, Claude | 📋 TODO |
+| 12 | [IG-50](#ig-50) | Prirodni nivoi: lica se ne ponavljaju, iste animacije ne kreću zajedno | Claude | 📋 TODO |
 
 <a id="todo"></a>
 ## TODO
@@ -94,13 +93,6 @@ Svaki 3D vojnik treba da ima bar dva lica, kao nemački strelac ([lica](../core3
 - [ ] Naći 3D vojnike koji imaju samo jedno lice.
 - [ ] Codex crta drugo lice za svakog od njih, preko postojeće slike.
 - [ ] Lica uvesti kao izbor za nivoe i katalog i proveriti izbliza.
-
-<a id="ar-34"></a>
-### AR-34 · 2D sprajtovi od 3D vojnika
-
-Kako bi izgledali 2D sprajtovi napravljeni od 3D vojnika.
-
-- [ ] Nekoliko 3D vojnika snimiti odozgo i sa strane, u nekoliko faza hoda i pucanja, kao proba van igre.
 
 <a id="ar-35"></a>
 ### AR-35 · Maršal Tito

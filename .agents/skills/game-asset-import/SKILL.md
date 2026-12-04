@@ -41,6 +41,7 @@ Prikaz uporedi sa odgovarajućom uniformom i činom, bez korišćenja visokog of
 
    Trouglovi preuzetog modela se ne smanjuju (vidi [3D avione](../../../docs/ART.md#avioni)); pretežak model zameni lakšim. Trošak (trouglovi, materijali, crtanja i slike) izmeri pre i posle istom merom i upiši u README.
 5. I 2D slika se optimizuje, takođe bez menjanja izgleda. Čuva se kao lossless WebP ([pravilo](../../../docs/ART.md#izvori-i-priprema)). Razlučivost odgovara izvornoj razmeri njene grupe igara: nije veća nego što ijedna igra crta, a ni manja od toga ([razmera](../../../docs/ART.md#razmera)). Prazne ivice se seku samo uz očuvanje sidrišta, oslonca i mera tela. Kadrovi istog aktera idu u jedan atlas, sa providnim razmakom oko ćelija. Veličinu fajla pre i posle uporedi i upiši uz izvor.
+6. 2D vojnik iz 3D lika ([skripte](../../../scripts/sprites-from-3d/run.sh)) renderuje se u Blenderu sa strane, ortografski, sa animacijama igre i puškom između šaka, pa se pretvara u naš pixel art: Freestyle crta crne linije debljine 1 px po obrisu i granicama delova (pregibi samo šare lice i pušku), ivica je tvrda (alfa 0 ili 255), sve slike jednog vojnika dele paletu od 32 boje bez treperenja, a oko obrisa ide tamna linija od 1 px. Bez toga izgleda kao umanjen 3D snimak, mutan i bez oštrih crnih linija našeg stila.
 
 ## 2. Merenje i razmera
 

@@ -139,6 +139,14 @@ function staged(t, story, look = story.looks?.[0]) {
   return { stage, block, live }
 }
 
+test('every 2D soldier seen from the side or front stands with his feet on the ground', t => {
+  for (const story of kinds.find(({ id }) => id === 'vojnici').stories) {
+    const { block, stage } = staged(t, story)
+    if (!stage.groundY || !block?.size || block.constructor.name === 'Parachutist') continue
+    assert.ok(Math.abs(block.y - block.size.height / 2) < 1e-9, `${story.id} stands at ${block.y - block.size.height / 2} m`)
+  }
+})
+
 test('the Chetniks are real side and front soldiers drawn by the shared views, both views one story', async t => {
   const { soldiers } = await import('/catalog/stories/cetnici.js')
   const { findStory, groupOf } = await import('/catalog/catalog.js')
