@@ -42,6 +42,7 @@ import * as partisanLowpolyModule from '/core3d/actor/derived/ww2/PartisanLowpol
 import shapeSavoBlouse from '/core3d/actor/derived/ww2/savoBlouse.js'
 import * as resistanceFighterModule from '/core3d/actor/derived/ww2/ResistanceFighter.js'
 import * as partisanWomen from '/core3d/actor/derived/ww2/PartisanWomen.js'
+import { popVlado } from '/core3d/actor/derived/ww2/PopVlado.js'
 import { tuneWornCap, wornCapName } from '/core3d/actor/derived/ww2/PartisanCap.js'
 import { beltGrenadeName, beltGrenades, tuneBeltGrenade } from '/core3d/actor/derived/ww2/BeltGrenade.js'
 import { packOn, tuneWornPack, wornPackName } from '/core3d/actor/derived/ww2/CapturedPack.js'
@@ -603,7 +604,7 @@ function savaStory() {
 }
 
 /**
- * Koča's cap on a woman's head, in either of his looks, from the one she wears, `look`, moved and sized by hand to try
+ * Koča's cap on a partisan's head, in either of his looks, from the one worn, `look`, moved and sized by hand to try
  * how it sits (owner, 2026-12-02).
  */
 const capTuning = look => ({
@@ -624,28 +625,27 @@ const capTuning = look => ({
 })
 
 /**
- * A woman of the Partisans, `block` of `PartisanWomen`, in any of her clothes, holding any of `offered`, by default the
- * partisan guns but the machine gun (owner, 2026-12-01).
+ * A partisan, `block` of `partisanFigure`, in any of the clothes of its looks, as `reference` shows them, holding any of
+ * `offered`, by default the partisan guns but the machine gun (owner, 2026-12-01).
  */
-function womanStory(id, name, block, offered = [guns.rifle, guns.berthier, guns.mp40]) {
+function figureStory(id, name, block, offered = [guns.rifle, guns.berthier, guns.mp40], reference) {
   const looks = Object.entries(block.looks).map(([lookId, { name: clothes, outfit }]) =>
-    ({ id: lookId, name: clothes.split(/,| i /)[0], uniform: { ...partisanMixed, name: clothes,
-      reference: { title: 'Partizanke 1942–1944 — fotografije', href: '../docs/references/ww2-yu/partizanke/README.md' } },
-    value: { outfit } }))
-  // her own gun first
+    ({ id: lookId, name: clothes.split(/,| i /)[0], uniform: { ...partisanMixed, name: clothes, ...reference && { reference } },
+      value: { outfit } }))
+  // the figure's own gun first
   const own = offered.find(({ value }) => value.model.file === block.description.twoHandedWeapon.file)
   const weapons = [own, ...offered.filter(gun => gun !== own)]
   return {
-    ...character(id, name, library, block), woman: true, uniform: looks[0].uniform, looks,
+    ...character(id, name, library, block), uniform: looks[0].uniform, looks,
     tuning: [capTuning(block.capSeat?.look ?? 'sutjeska'), gunTuning, ...grenadeTunings(block.grenades),
       ...block.packSeat ? [packTuning] : []],
     accessories: block.accessories,
     weapons,
     async create(stage, way, clothes = looks[0].value, gun = weapons[0].value) {
-      // the chosen gun as she holds it, if she has her own hold of it
+      // the chosen gun as the figure holds it, if it has its own hold of it
       const own = block.description.heldGuns?.find(({ file }) => file === gun.model?.file)
       const weapon = own ? { ...gun, model: own } : gun
-      // she stands, moves and fires as the gun is carried, and throws the grenades on her belt
+      // standing, moving and firing as the gun is carried, and throwing the grenades on the belt
       const description = armedWith(block.description, weapon.model)
       const grenade = !stage.bareHands && block.grenades?.[0][0]
       const models = [...block.models.filter(each => each !== block.description.model), description.model, weapon.model]
@@ -663,6 +663,10 @@ function womanStory(id, name, block, offered = [guns.rifle, guns.berthier, guns.
   }
 }
 
+/** A woman of the Partisans, `block` of `PartisanWomen`, after the photographs of partisan women. */
+const womanStory = (id, name, block, offered) => ({ ...figureStory(id, name, block, offered,
+  { title: 'Partizanke 1942–1944 — fotografije', href: '../docs/references/ww2-yu/partizanke/README.md' }), woman: true })
+
 const women = [
   womanStory('partizanka-milka-3d', 'Milka', partisanWomen.milka),
   womanStory('partizanka-danica-3d', 'Danica', partisanWomen.danica),
@@ -673,6 +677,8 @@ const women = [
   // without the Berthier (owner, 2026-12-02)
   womanStory('partizanka-mira-3d', 'Mira', partisanWomen.mira, [guns.rifle, guns.mp40]),
 ]
+
+const vlado = figureStory('pop-vlado-3d', 'Pop Vlado', popVlado)
 
 const resistanceFighter = infantryStory('borac-pokreta-otpora-3d', 'Radnik', 'Liberated City', resistanceFighterModule)
 
@@ -912,6 +918,7 @@ const ww2Stories = [
   infantryStory('partizan-3d', 'Koča', 'Liberated City, Spomenici', partisanModule),
   savaStory(),
   workerFighter,
+  vlado,
   ...women,
   {
     ...character('ss-vojnik-3d', 'SS strelac', gameTitles('kraljevo', 'rajlovac'), sSSoldierModule),

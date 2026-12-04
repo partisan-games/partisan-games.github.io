@@ -1,7 +1,7 @@
 """Patch the materials of a binary FBX, leaving the rest byte for byte.
 
 Usage: python -B scripts/fbx-patch.py <model.fbx> [--drop PROPERTY ...] [--set [MATERIAL:]PROPERTY=VALUE[,VALUE...] ...]
-                                    [--merge MATERIAL,MATERIAL[,MATERIAL...] ...]
+                                    [--merge MATERIAL,MATERIAL[,MATERIAL...] ...] [--atlas PICTURE]
 
 --drop removes the connections that link a texture to a material's PROPERTY. Mixamo links a rigged model's extra
 texture, as its ambient occlusion, as `TransparencyFactor`; the FBX loader of three.js then makes the whole material
@@ -12,11 +12,21 @@ original's grey and `Shininess` come back so.
 --merge gives the polygons of each listed material after the first the first's, so that parts a model draws with the
 same picture, such as the pieces of one coat, are drawn as one: Mixamo gives every piece a material of its own. Only
 materials that no look, badge or test tells apart may be merged; the others keep their materials, unused.
+--atlas packs the WebP pictures of every material a one-part model draws, from its folder, into PICTURE there, moves each
+material's UVs into its picture's place and leaves the model the one material that draws it all, so it is one draw. Only
+a model whose UVs cover each picture once, from 0 to 1, can be packed; one that repeats a picture cannot.
 """
+import os
 import struct
 import sys
 import zlib
 
+import numpy as np
+from PIL import Image
+
+# the pixels around each picture in an atlas, its own edge repeated, so a picture drawn small does not take its
+# neighbour's colour
+GUTTER = 4
 FIXED = {b'Y': 2, b'C': 1, b'I': 4, b'F': 4, b'D': 8, b'L': 8}
 # a node record's head: its end, property count and property length, 64-bit from FBX 7.5 on, then its name's length
 RECORD = struct.Struct('<QQQB')
@@ -114,9 +124,9 @@ def array(raw):
 
 
 def packed(kind, numbers):
-    """An FBX array property of `numbers`, uncompressed."""
-    body = struct.pack(f'<{len(numbers)}{ARRAY[kind]}', *numbers)
-    return kind + struct.pack('<III', len(numbers), 0, len(body)) + body
+    """An FBX array property of `numbers`, compressed, as exporters write them."""
+    body = zlib.compress(struct.pack(f'<{len(numbers)}{ARRAY[kind]}', *numbers), 9)
+    return kind + struct.pack('<III', len(numbers), 1, len(body)) + body
 
 
 def child(node, name):
@@ -164,11 +174,105 @@ def merge_materials(nodes, merges):
     return moved
 
 
-def patch(path, drop=(), values=None, merges=()):
+def string(text):
+    """An FBX string property of `text`."""
+    return b'S' + struct.pack('<I', len(text)) + text
+
+
+def renamed(node, old, new):
+    """`node` and its children with `old` written as `new` in each of their string properties."""
+    props = b''.join(string(p[5:].replace(old, new)) if p[:1] == b'S' else p for p in read_props(node[1], 0, node[2]))
+    return node[0], props, node[2], [renamed(c, old, new) for c in node[3]], node[4]
+
+
+def places_of(sizes):
+    """Where the top left of each picture of `sizes` goes in an atlas, tallest first, in rows as wide as the widest
+    with its gutter; and the atlas's size."""
+    width = max(w for w, _ in sizes) + 2 * GUTTER
+    places, x, y, row = [None] * len(sizes), 0, 0, 0
+    for i in sorted(range(len(sizes)), key=lambda i: -sizes[i][1]):
+        w, h = sizes[i][0] + 2 * GUTTER, sizes[i][1] + 2 * GUTTER
+        if x + w > width:
+            x, y, row = 0, y + row, 0
+        places[i] = (x + GUTTER, y + GUTTER)
+        x, row = x + w, max(row, h)
+    return places, (width, y + row)
+
+
+def atlas(path, nodes, picture):
+    """The model's pictures packed into `picture` beside it, its UVs moved there and its materials left one; how many
+    pictures and the atlas's size."""
+    objects = next(node for node in nodes if node[0] == b'Objects')[3]
+    connections = next(node for node in nodes if node[0] == b'Connections')[3]
+    links = [(read_props(c[1], 0, c[2])[0][5:], *ids(c)) for c in connections]
+    node_of = {ids(node)[0]: node for node in objects}
+    kind = {id_: node[0] for id_, node in node_of.items()}
+    geometries = [node for node in objects if node[0] == b'Geometry']
+    assert len(geometries) == 1, 'one-part models only'
+    geometry = geometries[0]
+    owner = next(parent for _, child_id, parent in links if child_id == ids(geometry)[0])
+    slots = [child_id for link, child_id, parent in links
+             if link == b'OO' and parent == owner and kind.get(child_id) == b'Material']
+    texture_of = {parent: child_id for link, child_id, parent in links if link == b'OP' and parent in slots}
+    video_of = {parent: child_id for link, child_id, parent in links if link == b'OO' and kind.get(child_id) == b'Video'}
+
+    def file_of(slot):
+        name = child(node_of[texture_of[slots[slot]]], b'RelativeFilename')
+        return read_props(name[1], 0, name[2])[0][5:]
+
+    layer = child(geometry, b'LayerElementMaterial')
+    polygon_material = np.array(array(child(layer, b'Materials')[1]))
+    used = sorted(set(polygon_material.tolist()))
+    folder = os.path.dirname(path)
+    images = [Image.open(os.path.join(folder, os.path.splitext(file_of(slot).decode())[0] + '.webp')) for slot in used]
+    mode = 'RGBA' if any(image.convert('RGBA').getextrema()[3][0] < 255 for image in images) else 'RGB'
+    images = [np.asarray(image.convert(mode)) for image in images]
+    places, (width, height) = places_of([(image.shape[1], image.shape[0]) for image in images])
+    sheet = np.zeros((height, width, len(mode)), np.uint8)
+    for image, (x, y) in zip(images, places):
+        h, w = image.shape[:2]
+        sheet[y - GUTTER:y + h + GUTTER, x - GUTTER:x + w + GUTTER] = np.pad(image, ((GUTTER,) * 2,) * 2 + ((0, 0),), 'edge')
+    Image.fromarray(sheet, mode).save(os.path.join(folder, picture), 'WEBP', quality=90, alpha_quality=100, exact=True,
+                                      method=6)
+
+    uv_layer = child(geometry, b'LayerElementUV')
+    uv = np.array(array(child(uv_layer, b'UV')[1])).reshape(-1, 2)
+    uv_index = np.array(array(child(uv_layer, b'UVIndex')[1]))
+    ends = np.array(array(child(geometry, b'PolygonVertexIndex')[1])) < 0
+    material = polygon_material[np.concatenate(([0], np.cumsum(ends)[:-1]))]
+    # a UV two materials share gets a place in each one's picture
+    pairs, index = np.unique(np.stack([uv_index, material]), axis=1, return_inverse=True)
+    moved = uv[pairs[0]]
+    assert moved.min() > -.001 and moved.max() < 1.001, 'a picture repeats, so it cannot be packed'
+    for slot, image, (x, y) in zip(used, images, places):
+        h, w = image.shape[:2]
+        mine = pairs[1] == slot
+        moved[mine, 0] = (x + moved[mine, 0] * w) / width
+        moved[mine, 1] = 1 - (y + (1 - moved[mine, 1]) * h) / height
+    set_array(uv_layer, b'UV', b'd', moved.ravel().tolist())
+    set_array(uv_layer, b'UVIndex', b'i', index.ravel().tolist())
+    set_array(layer, b'Materials', b'i', [0] * len(polygon_material))
+
+    kept = slots[used[0]]
+    gone = {texture_of.get(m) for m in slots if m != kept} | {m for m in slots if m != kept}
+    gone |= {video_of.get(t) for t in gone}
+    connections[:] = [c for c, (_, child_id, parent) in zip(connections, links) if not {child_id, parent} & gone]
+    old, new = os.path.splitext(file_of(used[0]))[0], os.path.splitext(picture.encode())[0]
+    extension = os.path.splitext(file_of(used[0]))[1]
+    named = {kept, texture_of[kept], video_of[texture_of[kept]]}
+    objects[:] = [renamed(renamed(node, old + extension, picture.encode()), old, new) if ids(node)[0] in named else node
+                  for node in objects if ids(node)[0] not in gone]
+    return len(images), (width, height)
+
+
+def patch(path, drop=(), values=None, merges=(), picture=None):
     values = values or {}
     head, nodes, footer = load(path)
     dropped = changed = 0
     moved = merge_materials(nodes, merges) if merges else 0
+    if picture:
+        count, (width, height) = atlas(path, nodes, picture)
+        print(f'{path}: {count} picture(s) packed into {picture}, {width}x{height}')
     for name, props, count, children, _ in nodes:
         if name == b'Connections':
             kept = []
@@ -202,7 +306,7 @@ def patch(path, drop=(), values=None, merges=()):
 
 
 if __name__ == '__main__':
-    args, drop, values, merges = sys.argv[2:], [], {}, []
+    args, drop, values, merges, picture = sys.argv[2:], [], {}, [], None
     while args:
         flag, value = args[0], args[1]
         args = args[2:]
@@ -214,6 +318,8 @@ if __name__ == '__main__':
             values[material.encode(), key.encode()] = [float(n) for n in numbers.split(',')]
         elif flag == '--merge':
             merges.append([name.encode() for name in value.split(',')])
+        elif flag == '--atlas':
+            picture = value
         else:
             raise SystemExit(__doc__)
-    patch(sys.argv[1], drop, values, merges)
+    patch(sys.argv[1], drop, values, merges, picture)

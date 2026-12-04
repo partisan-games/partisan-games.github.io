@@ -85,6 +85,8 @@ test('the complete level keeps scrolling through its stages, ground combat, airc
   assert.ok(arts.every(art => [...Object.values(partisanArt), partisanWomanDrvar].includes(art)),
     'the level uses the shared prepared partisan art')
   assert.equal(arts.filter(art => art === partisanWomanDrvar).length, 1, 'one of the four is a woman')
+  assert.ok(scene.escort.soldiers.every(({ body, view }) => (body.kind.weapon.firearm === 'sten') === (view.art === partisanWomanDrvar)),
+    'she fires her Sten, the men their rifles and machine gun')
   for (const { body } of scene.escort.soldiers)
     if (body.role === 'runner' && body.alive) assert.ok(Math.abs(body.x - scene.player.x) < 10, 'the living runners keep up with the tank')
   assert.deepEqual(stagesSeen, ['lika', 'senj', 'rijeka', 'trst'], 'the road runs through its stages in order, to Trieste')

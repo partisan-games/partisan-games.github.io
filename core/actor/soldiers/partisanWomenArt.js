@@ -81,7 +81,8 @@ export const partisanWomanDrvar = {
     note: 'Drvar, 14. maj 1944. Svetlosmeđa kosa je izbor vlasnika; boje i odsečena obuća su rekonstrukcija. Automat tipa Sten Mk II je likovna rekonstrukcija: tačna oznaka oružja na fotografiji nije potvrđena. Ime i jedinica nisu poznati.',
     reference: { title: 'Partizanke — fotografija iz Drvara i ograničenja izvora', href: '/docs/references/ww2-yu/partizanke/README.md' },
   },
-  stride: 1, sound: 'rifle.mp3', soundVolume: .25,
+  // her Sten fires bursts, one sound for every five shots, as a machine gun's
+  stride: 1, sound: 'rafal.mp3', soundVolume: .25, shotsPerSound: 5,
   clips: {
     idle: { row: 0, ms: [700, 700, 700, 700], loop: true },
     crouch: { row: 0, frameColumns: [4, 5, 6, 7], ms: [350, 350, 350, 350], loop: true },

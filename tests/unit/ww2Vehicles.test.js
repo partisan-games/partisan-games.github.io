@@ -146,7 +146,7 @@ test('a tank whose wheels are pictures on squares draws them without the corners
     })
   const { vehicles } = await import('/core3d/actor/derived/ww2Vehicles.js')
   const { loadedModel, requestModels } = await import('/core3d/assets/models.js')
-  for (const [id, wheel] of [['panther', /SprW/], ['t-34-85', /wheel/]]) {
+  for (const [id, wheel] of [['panther', /atlas/], ['t-34-85', /wheel/]]) {
     const { model } = vehicles[id]
     await requestModels([model])
     const wheels = []

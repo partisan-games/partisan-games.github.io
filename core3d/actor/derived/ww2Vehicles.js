@@ -57,6 +57,13 @@ export const vehicles = {
   // it and the two trucks after the GAZ-AAA reach their real length and width
   'sdkfz-231': { name: 'Sd.Kfz. 231', kind: 'armoredCar', shell: 'cannon20',
     ...model('vehicle/armored-car/sdkfz-231/model.glb', 2.321, right, [.018, 2.059, -2.655]) },
+  // its 5 cm gun fires the lighter shell; its size gives it its real length and width
+  'sdkfz-234-puma': { name: 'Puma', kind: 'armoredCar', shell: 'shell37',
+    ...model('vehicle/armored-car/sdkfz-234-puma/model.glb', 2.243, 0, [.017, 1.87, -3.426]) },
+  // Hungarian, at the invasion of Yugoslavia in April 1941; it fires its 20 mm anti-tank rifle, not the machine gun
+  // beside it, and its size gives it its real length and width
+  'csaba-39m': { name: 'Csaba', kind: 'armoredCar', shell: 'cannon20',
+    ...model('vehicle/armored-car/csaba-39m/model.glb', 2.374, right, [-.216, 1.973, -1.908]) },
   // its turret carries a machine gun, which the pool does not fire
   // French, of 1937, also taken over by the Germans; its aerials reach above the turret
   'panhard-178': { name: 'Panhard 178', kind: 'armoredCar', shell: 'shell37',

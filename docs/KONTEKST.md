@@ -10,6 +10,8 @@ Sav postojeći art u `assets` je istorijski prihvaćen: ne tražiti ponovnu isto
 
 Partizani nose prepoznatljivu partizanku ili triglavku, ne okruglu kapu ili beretku. Odozgo se kapa čita kao izdužena maslinastozelena kapa po sredini glave, sa suženim krajevima, pregibom i kosom sa obe strane; zvezda se iz tog ugla ne vidi. To je izbor grafike projekta, ne tvrdnja da su svi partizani nosili istu kapu.
 
+U svakom nivou u kom se bore partizani oko 20–25% boraca su žene (vlasnik, 2. 12. 2026), u 3D nivoima [3D partizanke](../core3d/actor/derived/ww2/PartisanWomen.js), a u 2D [zajednički art](../core/actor/soldiers/partisanWomenArt.js). Bez partizanki ostaju Ustanak, jer strelac koji zauzme mesto palog posluge dobija crtež muške posluge, i Šolta, jer partizanke nemaju crtež odozgo (vlasnik, 4. 12. 2026).
+
 ### Sastav igara
 
 Novi akteri ulaze tek na izričit izbor vlasnika. Battle for Krupanj ne dobija nove aktere, a Uprising in Montenegro i Syrmian Front ostaju fino podešeni dvoboji. Nove frontalne likove vlasnik prvo bira u katalogu; frontalnu pešadiju dele Battle of the Neretva i Liberation of Belgrade, a godišnje doba ograničava izbor po nivou (šinjel je samo zimski).
@@ -169,7 +171,7 @@ Odbrana iz prvog lica u crkvenom dvorištu u Drvaru, 25. maja 1944 ([činjenice]
 
 **Talasi:** svaka etapa je teža od prethodne, kao nivoi u Visu ([talasi](../scenes/trieste/waves.js)). U Lici dolaze pojedinačni lovci, laka vozila i bunkeri pored puta; u Senju par lovaca pa Ju 87, oklopna kola i protivtenkovski top; u Rijeci tri Ju 87 sa lovcima pratnje, polugusenice i tenkovi; pred Trstom tri He 111 sa lovcima i Elefant. Novi talas aviona kreće kad prethodni nestane ili mu istekne vreme, posle kratkog predaha.
 
-**Pešadija:** borci Četvrte armije prate tenk i pucaju dok je neprijatelj na zemlji u kadru; neprijatelj ih gađa i mogu da poginu. Dok je tenk živ, za svakog palog stiže pojačanje odpozadi, jedno po jedno ([pratnja](../scenes/trieste/Escort.js)).
+**Pešadija:** borci Četvrte armije prate tenk i pucaju dok je neprijatelj na zemlji u kadru; neprijatelj ih gađa i mogu da poginu. Dok je tenk živ, za svakog palog stiže pojačanje odpozadi, jedno po jedno ([pratnja](../scenes/trieste/Escort.js)). Jedna od četiri je partizanka sa Stenom, koja puca brzinom automata, jače od pušaka.
 
 **Sudari:** tenk gazi lakša vozila, a sudar sa drugim tenkom nanosi veliku obostranu štetu i zaustavlja preživele, po [zajedničkim pravilima mašina](STATISTIKE.md#mašine).
 

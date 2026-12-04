@@ -1,5 +1,5 @@
 import { viewport } from '/core/io/canvas2d.js'
-import SideSoldier, { sideSoldiers } from '/core/gameplay/bodies/soldiers/SideSoldier.js'
+import SideSoldier, { sideGun, sideSoldiers } from '/core/gameplay/bodies/soldiers/SideSoldier.js'
 import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
 import { partisanArt } from '/core/actor/reinforcementArt.js'
 import { partisanWomanDrvar } from '/core/actor/soldiers/partisanWomenArt.js'
@@ -16,6 +16,11 @@ export const escort = { count: 4, apart: 26, behind: 60, reinforce: 12 }
  * quarter of the partisans are women (owner, 2026-12-02).
  */
 const womanPlace = 1
+
+/**
+ * She runs as a rifleman but fires her Sten at its own rate, a stronger support than a rifle's (owner, 2026-12-04).
+ */
+const womanRunner = { ...sideSoldiers.runner, weapon: { ...sideSoldiers.runner.weapon, ...sideGun('sten') } }
 
 /**
  * Three riflemen run with the tank while a machine gunner holds roadside positions. Their supporting fire
@@ -37,8 +42,10 @@ export default class Escort {
   /** A rifleman of `role` at `x` metres takes the `place` in the column. */
   enlist(role, x, place) {
     const { scene, projection } = this
-    const body = new SideSoldier({ kind: sideSoldiers[role], role, x, y: .9, yaw: 0, targets: scene.targets, bulletLife: 2 })
-    const art = place === womanPlace ? partisanWomanDrvar : partisanArt[role]
+    const woman = place === womanPlace
+    const kind = woman ? womanRunner : sideSoldiers[role]
+    const body = new SideSoldier({ kind, role, x, y: .9, yaw: 0, targets: scene.targets, bulletLife: 2 })
+    const art = woman ? partisanWomanDrvar : partisanArt[role]
     const view = new SideSoldierSprite(body, { art, projection, camera: scene })
     view.position.z = this.z
     this.allies.push(body)

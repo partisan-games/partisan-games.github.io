@@ -3538,6 +3538,13 @@
          "folders": []
         },
         {
+         "name": "winston",
+         "files": [
+          ["model.fbx",1.1]
+         ],
+         "folders": []
+        },
+        {
          "name": "woman-blouse",
          "files": [
           ["model.fbx",0.6]
@@ -3847,9 +3854,9 @@
          "folders": []
         },
         {
-         "name": "ehrhardt-e-v4",
+         "name": "csaba-39m",
          "files": [
-          ["model.fbx",0.5]
+          ["model.glb",0.5]
          ],
          "folders": []
         },
@@ -3878,6 +3885,13 @@
          "name": "sdkfz-231",
          "files": [
           ["model.glb",0.8]
+         ],
+         "folders": []
+        },
+        {
+         "name": "sdkfz-234-puma",
+         "files": [
+          ["model.glb",0.5]
          ],
          "folders": []
         }

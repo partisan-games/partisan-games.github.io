@@ -4,7 +4,7 @@ Proletarian Brigade, 1942 (docs/references/ww2-yu/partizanke): their modern gear
 on each model's own texture, each garment keeping its folds and seams, the skin, hair and face as they are.
 
 Usage, from the repository root:
-  python -B scripts/prepare-partisan-women.py [--trim <folder of the Mixamo downloads>]
+  python -B scripts/prepare-partisan-women.py [--trim <folder of the Mixamo downloads>] [--only <model folder>]
 --trim first cuts each model's gear off its Mixamo download (`TRIM`, named as the model's folder without `woman-`) into
 the model's folder. Blender (BLENDER, or the newest under Program Files) does it, as it reads each model's textures and,
 for each face, its UV polygon and the bone that moves it most; a garment is the faces of its part of the body, without
@@ -58,6 +58,9 @@ TRIM = {
     # without the sheen of his download, and shaded smooth but at edges sharper than `smooth` degrees (owner,
     # 2026-12-03)
     'german-lowpoly': {'pieces': [], 'outward': True, 'specular': 0, 'shininess': 9.849, 'smooth': 60},
+    # Pop Vlado (PopVlado.js), a hiker in a hoodie and jeans: his tufts of hair, cards drawn on black whose
+    # alpha Mixamo lost, which stood up black from under his cap; his jeans wide wool trousers
+    'winston': {'pieces': [30, 34, 35, 36, 37, 38, 43, 44, 51, 52, 53], 'widen': (.04, .3), **DULL},
 }
 
 
@@ -631,6 +634,8 @@ WOOL = {'file': f'{SOLDIERS}/partisan/partisan-wool-uniform.webp', 'box': (220, 
 GREATCOAT, LEATHER = 0x4f5236, 0x5a3c24
 # the dark leather of a shoe, the brass of a cartridge and dried mud
 SHOE, MUD = 0x2e231b, 0x5b4a36
+# a grey-brown army wool blanket
+BLANKET = 0x5f574a
 # the grey steel of a buckle
 STEEL = 0x77797a
 # a white linen shirt and white wool stockings, as on docs/references/ww2-yu/partizanske-uniforme/uniforme5.jpg
@@ -773,6 +778,24 @@ MODELS = {
         'grain': {'trousers': 2, 'hem': 2},
         'looks': {
             'vojnicka': {'top': LINEN, 'shirt': OLIVE, 'trousers': BROWN, 'hem': BROWN, 'shoes': SHOE, 'bands': SKIN},
+        },
+    },
+    # his hoodie an olive army blouse: its body painted over the pale drawstrings, which pass for skin, and let down to
+    # a level hem; its sleeves rolled up, his forearms bare; his jeans brown wool, his shoes dark leather; the blue mat
+    # rolled on his pack a grey-brown army blanket, told apart by its blue
+    'winston': {
+        'materials': [3, 0], 'on': {'roll': 0},
+        'garments': {'blouse': ('upper',), 'sleeves': ('arm', 'forearm', 'neck'), 'trousers': TROUSERS,
+                     'shoes': ('foot',), 'roll': ('upper', 'hips', 'arm')},
+        'pick': {'roll': lambda h, s, v: (h > .5) & (h < .7) & (s > .15)},
+        'mended': ('blouse', 'trousers'), 'longer': ('blouse', .06),
+        'smooth': {'blouse': 11, 'sleeves': 11, 'trousers': 5, 'shoes': 5, 'roll': 7, 'tail': 25},
+        'flat': {'blouse': (.75, 1.2), 'sleeves': (.75, 1.2), 'trousers': (.65, 1.3), 'shoes': (.5, 1.2),
+                 'roll': (.75, 1.2), 'tail': (.85, 1.1)},
+        'grain': {'blouse': 1.5, 'sleeves': 1.5, 'tail': 1.5, 'trousers': 2, 'roll': 2},
+        'looks': {
+            'maslinasta-bluza': {'blouse': GREATCOAT, 'sleeves': GREATCOAT, 'trousers': BROWN, 'shoes': SHOE,
+                                 'roll': BLANKET},
         },
     },
 }
@@ -967,10 +990,12 @@ def recolor(name, spec, source):
             edge = figure['knee'] - TRIM[name]['hem'] * (figure['knee'] - figure['ankle'])
             garments[garment] = garments[over] & (up < edge)
             garments[over] = garments[over] & ~garments[garment]
-        if spec.get('longer'):
+        # on the material that shows the garment let down
+        longer = spec.get('longer') if spec.get('longer', ('',))[0] in garments else None
+        if longer:
             # a garment let down over the hips, so many metres below the waist, along the figure as it stands: what
             # was there before is cloth of its own (`tail`), coloured as that garment, whatever it showed
-            garment, below = spec['longer']
+            garment, below = longer
             up = heights(faces, material, img.size, TROUSERS)
             # all of the hips there, brown patches that pass for skin too, as no skin shows under a garment let down
             down = (up > figure['waist'] - below * figure['height'] / 1.68) & ~garments.get(garment, False)
@@ -979,8 +1004,8 @@ def recolor(name, spec, source):
             garments['tail'] = down
         for look, colors in spec['looks'].items():
             out = a.copy()
-            if spec.get('longer'):
-                colors = {**colors, 'tail': colors[spec['longer'][0]]}
+            if longer:
+                colors = {**colors, 'tail': colors[longer[0]]}
             for garment, area in garments.items():
                 shade = lum
                 if garment in spec.get('smooth', {}):
@@ -1036,7 +1061,10 @@ def in_blender(*args):
 
 if __name__ == '__main__':
     downloads = sys.argv[sys.argv.index('--trim') + 1] if '--trim' in sys.argv else None
+    only = sys.argv[sys.argv.index('--only') + 1] if '--only' in sys.argv else None
     for name, trim in TRIM.items() if downloads else ():
+        if only and name != only:
+            continue
         model = os.path.abspath(f'{SOLDIERS}/{name}/model.fbx')
         in_blender('trim', os.path.abspath(f'{downloads}/{name.removeprefix("woman-")}.fbx'), model, name)
         subprocess.run([sys.executable, '-B', os.path.join(os.path.dirname(__file__), 'fbx-patch.py'), model,
@@ -1048,6 +1076,8 @@ if __name__ == '__main__':
             subprocess.run([sys.executable, '-B', os.path.join(os.path.dirname(__file__), 'smooth-normals.py'), model,
                             str(trim['smooth'])], check=True)
     for name, spec in MODELS.items():
+        if only and name != only:
+            continue
         with tempfile.TemporaryDirectory() as source:
             in_blender('dump', os.path.abspath(f'{SOLDIERS}/{name}/model.fbx'), source)
             recolor(name, spec, source)
