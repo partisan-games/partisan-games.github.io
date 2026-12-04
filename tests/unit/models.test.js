@@ -76,7 +76,9 @@ test('every game entry point waits for its model modules, including scene parts 
       const awaited = alias ? new RegExp(`\\b${alias}\\b`).test(requested)
         : /\bdescription\b|\bgrenadier\b/.test(clause) && /\bmodelsOf\(/.test(requested)
           || names.some(name => name !== 'description' && new RegExp(`\\b${name}\\b`).test(requested))
-      if (!awaited) problems.push(`${relative(root, file)} uses ${path} without requestModels`)
+      // what only dresses a figure loaded through another's description, or picks its face, loads no model of its own
+      const dresses = names.every(name => /^dress|Faces$/.test(name))
+      if (!awaited && !dresses) problems.push(`${relative(root, file)} uses ${path} without requestModels`)
     }
     for (const [, path] of text.matchAll(/await import\(['`](\/core3d\/[^'`$]+(?:\$\{\w+\})?[^'`]*)['`]\)/g))
       if ([...describes].some(known => new RegExp('^' + path.replace(/\$\{\w+\}/, '\\w+') + '$').test(known))

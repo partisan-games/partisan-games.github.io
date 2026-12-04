@@ -97,6 +97,27 @@ test('a hit marks the way it came from at the edge of the screen, and the mark f
   assert.equal(arcs.length, 0, 'then they fade away')
 })
 
+test('the bar under the crosshair shows the gun readying while it cannot fire, and else the heat of its barrels', async t => {
+  const { default: FirstPersonView } = await import('/core3d/actor/characters/FirstPersonView.js')
+  const { default: Character } = await import('/core/gameplay/bodies/characters/Character.js')
+  const { PerspectiveCamera } = await import('three')
+  const gun = { readiness: 1, heat: 0 }
+  const view = new FirstPersonView(new Character({ x: 0, z: 0 }), { camera: new PerspectiveCamera(), weaponSrc: null,
+    readiness: () => gun.readiness, heat: () => gun.heat })
+  t.after(() => view.end())
+  const bars = []
+  t.mock.method(view.renderer, 'render', () => {})
+  t.mock.method(view.renderer, 'drawCharge', (share, color) => bars.push({ share, heated: Boolean(color) }))
+  view.update(.1)
+  assert.deepEqual(bars, [], 'ready and cold, no bar')
+  gun.heat = .4
+  view.update(.1)
+  assert.deepEqual(bars.pop(), { share: .4, heated: true })
+  gun.readiness = .25
+  view.update(.1)
+  assert.deepEqual(bars.pop(), { share: .25, heated: false })
+})
+
 test('a blow tells its target who struck it', async() => {
   const { default: Character } = await import('/core/gameplay/bodies/characters/Character.js')
   const target = new Character({ x: 1, health: 1000 })

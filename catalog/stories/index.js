@@ -13,6 +13,7 @@ import * as characters3d from './characters3d.js'
 import * as objects3d from './objects3d.js'
 import * as partisans from './partisans.js'
 import * as props3d from './props3d.js'
+import * as ostrelj from './ostrelj.js'
 import * as drvar from './drvar.js'
 import * as advance from './advance.js'
 import * as vehicles3d from './vehicles3d.js'
@@ -42,8 +43,8 @@ export default withSubgroups([
   { id: 'brodovi', title: 'Brodovi', stories: [...solta.boats] },
   { id: 'artiljerija', title: 'Artiljerija', stories: [...franjoKluz.artillery, ...uprising.artillery, ...trieste.artillery, ...solta.artillery] },
   { id: 'scenografija', title: 'Scenografija', stories: scenery },
-  { id: 'drugi-svetski-rat-3d', title: '3D Drugi svetski rat', stories: characters3d.ww2 },
+  { id: 'drugi-svetski-rat-3d', title: '3D Drugi svetski rat', stories: [...characters3d.ww2, ...ostrelj.soldiers] },
   { id: 'letelice-3d', title: '3D letelice', stories: [...objects3d.aircraft, ...drvar.aircraft3d] },
-  { id: 'artiljerija-3d', title: '3D artiljerija', stories: objects3d.artillery },
+  { id: 'artiljerija-3d', title: '3D artiljerija', stories: [...objects3d.artillery, ...ostrelj.artillery] },
   { id: 'scenografija-3d', title: '3D scenografija', stories: [...props3d.props, ...objects3d.towers] },
 ])

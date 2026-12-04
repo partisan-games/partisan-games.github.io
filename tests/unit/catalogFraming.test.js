@@ -96,6 +96,19 @@ test('the 3D catalog zooms closer than the old distance limits with the wheel an
   assert.ok(distance() > close)
 })
 
+/** The camera of a stage that frames and follows `mesh` by the shared `frame`, as the catalogue shows it first. */
+function framed(Stage3D, mesh, frame) {
+  const target = new Vector3(), camera = new PerspectiveCamera(75, 16 / 9)
+  const stage = { camera, controls: { target, update() {
+    camera.lookAt(target)
+    camera.updateMatrixWorld()
+  } }, frameSize: frame, children: [], meshOf: Stage3D.prototype.meshOf, track: Stage3D.prototype.track,
+  frameBillboard: Stage3D.prototype.frameBillboard }
+  Stage3D.prototype.frame.call(stage, { mesh })
+  Stage3D.prototype.follow.call(stage, { mesh })
+  return { camera }
+}
+
 test('people share one frame, so a shorter one shows shorter, whatever he carries', async() => {
   createPageElements()
   const { default: Stage3D } = await import('/catalog/Stage3D.js')
@@ -112,15 +125,9 @@ test('people share one frame, so a shorter one shows shorter, whatever he carrie
     if (rifle) mesh.add(new Mesh(new BoxGeometry(1.3, .1, .1)).translateX(.6).translateY(1.2))
     return { mesh, top: new Vector3(0, height, 0) }
   }
+  const { default: scales } = await import('/catalog/scales.js')
   const view = ({ mesh, top }) => {
-    const target = new Vector3(), camera = new PerspectiveCamera(75, 16 / 9)
-    const stage = { camera, controls: { target, update() {
-      camera.lookAt(target)
-      camera.updateMatrixWorld()
-    } }, figureHeight: 2, children: [], meshOf: Stage3D.prototype.meshOf, track: Stage3D.prototype.track,
-    frameBillboard: Stage3D.prototype.frameBillboard }
-    Stage3D.prototype.frame.call(stage, { mesh })
-    Stage3D.prototype.follow.call(stage, { mesh })
+    const { camera } = framed(Stage3D, mesh, scales.frames3D.soldier)
     return { camera: camera.position.clone(), top: top.clone().project(camera).y }
   }
   const short = view(person(1.6)), tall = view(person(1.9)), armed = view(person(1.9, true))
@@ -138,4 +145,20 @@ test('the stage counts the triangles a block is drawn with: its visible meshes, 
   const mesh = new Group().add(new Mesh(box), new InstancedMesh(box, undefined, 3), hidden)
   const stage = { children: [], meshOf: Stage3D.prototype.meshOf }
   assert.equal(Stage3D.prototype.trianglesOf.call(stage, { mesh }), 12 * 4)
+})
+
+test('vehicles share one frame, so a smaller one shows smaller', async() => {
+  createPageElements()
+  const { default: Stage3D } = await import('/catalog/Stage3D.js')
+  const { default: scales } = await import('/catalog/scales.js')
+  // hulls in metres, their front to -z as the pool's tanks: a light tank and a heavy one
+  const tank = (length, width, height) => new Group().add(new Mesh(new BoxGeometry(width, height, length)).translateY(height / 2))
+  const view = length => {
+    const { camera } = framed(Stage3D, tank(length, length * .4, length * .35), scales.frames3D.vehicle)
+    const front = new Vector3(0, 0, -length / 2).project(camera), back = new Vector3(0, 0, length / 2).project(camera)
+    return { camera: camera.position.clone(), shown: front.distanceTo(back) }
+  }
+  const light = view(4.6), heavy = view(8.5)
+  assert.ok(light.camera.distanceTo(heavy.camera) < 1e-6, 'both are seen from the same place')
+  assert.ok(light.shown < heavy.shown * .7, 'the light tank shows shorter')
 })

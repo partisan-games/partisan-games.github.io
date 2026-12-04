@@ -3,11 +3,12 @@ import assert from 'node:assert/strict'
 import { createPageElements } from './helpers/dom.js'
 import { loadImages } from './helpers/images.js'
 
-let kinds, createCatalog, findStory, groupOf, withSubgroups, addressByIds
+let kinds, createCatalog, findStory, frameOf, groupOf, withSubgroups, addressByIds, scales
 before(async() => {
   createPageElements()
   ;({ default: kinds } = await import('/catalog/stories/index.js'))
-  ;({ createCatalog, findStory, groupOf, withSubgroups } = await import('/catalog/catalog.js'))
+  ;({ createCatalog, findStory, frameOf, groupOf, withSubgroups } = await import('/catalog/catalog.js'))
+  ;({ default: scales } = await import('/catalog/scales.js'))
   ;({ addressByIds } = await import('./helpers/catalogAddress.js'))
 })
 
@@ -275,4 +276,19 @@ test('search opens matching paths, cleared closes them again, and selection open
   search.value = 'nema-takvog-aktera'
   search.dispatchEvent(new Event('input'))
   assert.equal(root.querySelector('p').hidden, false)
+})
+
+test('3D blocks of a sort share one frame, so they compare; 2D ones keep their scale, and trains are too unlike', () => {
+  const { soldier, vehicle, artillery, fighter, bomber } = scales.frames3D
+  const frame = id => {
+    const kind = kinds.find(({ stories }) => stories.some(story => story.id === id))
+    return frameOf(kind, kind.stories.find(story => story.id === id))
+  }
+  const expected = { 'tiger-i-3d': vehicle, 'goliath-3d': vehicle, 'opel-blitz-sanitet-3d': vehicle, 'hotchkiss-h35-3d': vehicle,
+    'flak-18': artillery, 'minobacac-81-3d': artillery, 'bf-110-3d': fighter, 'il-2-3d': fighter, 'lovac-bf-109-3d': fighter,
+    'ju-88-3d': bomber, 'ju-87-lowpoly-3d': bomber, 'bombarder-b-24-3d': bomber, 'junkers-ju-52-model': bomber,
+    'vagon-br52': undefined, 'partizanski-tenk': undefined }
+  for (const [id, box] of Object.entries(expected)) assert.equal(frame(id), box, id)
+  const soldiers = kinds.find(kind => kind.id === 'drugi-svetski-rat-3d')
+  assert.ok(soldiers.stories.every(story => story.catalogGroup?.[0] === 'Vozila' || frameOf(soldiers, story) === soldier))
 })

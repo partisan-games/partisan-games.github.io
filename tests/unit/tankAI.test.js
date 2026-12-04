@@ -25,20 +25,21 @@ test('the AI tank fires first after its wait of game time, however long the game
   assert.equal(tank.shotsFired, 1)
 })
 
-test('the AI aims at the nearest living target and holds fire with none', () => {
+test('the AI aims at the nearest living target and holds fire with none', t => {
   const { clock, tank, ai, targets } = selfDriven()
   const near = enemy(40), far = enemy(5)
-  const aimed = []
-  tank.aimAt = target => aimed.push(target)
+  // the tank still aims as it does, its aims only recorded
+  const aimAt = t.mock.method(tank, 'aimAt')
+  const aimed = () => aimAt.mock.calls.map(({ arguments: [target] }) => target)
   targets.push(far, near)
   clock.advance(tankAI.fireWait)
   ai.update(1 / 30)
-  assert.deepEqual(aimed, [near])
+  assert.deepEqual(aimed(), [near])
   near.setState('dead')
   far.setState('dead')
   clock.advance(tankAI.fireWait)
   ai.update(1 / 30)
-  assert.equal(aimed.length, 1)
+  assert.equal(aimed().length, 1)
   assert.equal(tank.shotsFired, 1, 'only the shot at the living target')
 })
 

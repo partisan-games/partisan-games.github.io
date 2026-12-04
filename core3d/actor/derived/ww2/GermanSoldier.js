@@ -18,14 +18,9 @@ const animDict = {
   dead: 'Rifle Death',
 }
 
-/** The clips of the same rifleman fighting from cover, as Drvar's view of him plays them. */
-export const coverClips = { run: 'Rifle Run', crouch: animDict.crouch, aim: animDict.idle, attack: animDict.attack, dead: 'Dying' }
-
 const file = { file: 'german-soldier/model.fbx', angle: Math.PI, prefix: 'character/soldier/', size: 1.8 }
 /** The German rifleman with his clips as a character; a game loads only the clips it plays. */
 export const meshModel = { ...file, animDict }
-/** The same rifleman with only the clips of his fight from cover. */
-export const coverModel = { ...file, animDict: coverClips }
 
 /** His whole picture in his `cloth` with his `face`, of the pixel art of his folder: cloth, face and gear are one. */
 const picture = (cloth, face) => ({ TexMap: `german-soldier/german-soldier-pixel-art/uniform-${cloth}${face}.webp` })

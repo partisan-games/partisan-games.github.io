@@ -66,16 +66,18 @@ function aimOf(mesh, box) {
 }
 
 /**
- * The box a figure is viewed by when people share one `height`: that tall and half as broad, standing where its body
- * stands, whatever it carries, so that a shorter one shows shorter in the same frame; none without a body or `height`.
+ * The box a block is viewed by when all of its sort share one `frame`: its `width`, `height` and `length`, standing
+ * where the block stands, so that a smaller one shows smaller in the same view. A frame of a `body` places a figure
+ * by its body, whatever it carries, and others by all that is shown, as a gun with its crew; none without a `frame`.
  */
-function figureBox(mesh, height) {
-  if (!height) return
-  const body = bodyBox(mesh)
+function frameBox(mesh, frame) {
+  if (!frame) return
+  let body = frame.body ? bodyBox(mesh) : new Box3()
+  if (body.isEmpty()) body = shownBox(mesh)
   if (body.isEmpty()) return
   const center = body.getCenter(new Vector3())
-  center.y = body.min.y + height / 2
-  return new Box3().setFromCenterAndSize(center, new Vector3(height / 2, height, height / 2))
+  center.y = body.min.y + frame.height / 2
+  return new Box3().setFromCenterAndSize(center, new Vector3(frame.width, frame.height, frame.length))
 }
 
 /**
@@ -83,10 +85,10 @@ function figureBox(mesh, height) {
  * with the mouse.
  */
 export default class Stage3D extends Scene3D {
-  constructor({ previewPixelsPerMeter, figureHeight } = {}) {
+  constructor({ previewPixelsPerMeter, frame } = {}) {
     super({ disableEvents: true, showControls: false })
     this.previewPixelsPerMeter = previewPixelsPerMeter
-    this.figureHeight = figureHeight
+    this.frameSize = frame
   }
 
   handleResize() {
@@ -240,7 +242,7 @@ export default class Stage3D extends Scene3D {
     optimizeGeometry(mesh)
     // The first rendered frame normally updates these, including each skinned mesh's inverse bind matrix.
     mesh.updateMatrixWorld(true)
-    const box = figureBox(mesh, this.figureHeight) ?? new Box3().setFromObject(mesh, true)
+    const box = frameBox(mesh, this.frameSize) ?? new Box3().setFromObject(mesh, true)
     if (box.isEmpty()) return
     const center = aimOf(mesh, box), size = box.getSize(new Vector3())
     // Reserve space beside the actor for the panels and in front of it for the nearest wing or limb.
@@ -257,7 +259,7 @@ export default class Stage3D extends Scene3D {
    */
   follow(block = null) {
     if (block) {
-      const mesh = this.meshOf(block), box = mesh && (figureBox(mesh, this.figureHeight) ?? shownBox(mesh))
+      const mesh = this.meshOf(block), box = mesh && (frameBox(mesh, this.frameSize) ?? shownBox(mesh))
       const center = box && !box.isEmpty() ? aimOf(mesh, box) : new Vector3().copy(block.mesh?.position ?? block)
       const shift = center.sub(this.controls.target)
       this.camera.position.add(shift)
@@ -271,6 +273,12 @@ export default class Stage3D extends Scene3D {
   track(block = null) {
     this.followed = block
     if (block) this.lastPosition = new Vector3().copy(block.mesh?.position ?? block)
+  }
+
+  /** The stage, and over it what a block draws in front of everything, as a gun seen from its seat. */
+  render() {
+    super.render()
+    for (const child of this.children) child.renderOver?.(this.renderer, this.camera.aspect)
   }
 
   update(dt, t) {

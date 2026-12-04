@@ -23,3 +23,12 @@ test('a salute is a gesture: it plays once and harms no one, even beside a targe
   assert.equal(soldier.swing, null)
   assert.equal(target.alive, true)
 })
+
+test('a character with the salute among its clips salutes for as long as the clip lasts', async() => {
+  const { AnimationClip } = await import('three')
+  const { clipLengths } = await import('/core3d/actor/characters/CharacterModel.js')
+  const actions = clipLengths([new AnimationClip('Salute', 2.4, [])], { salute: 'Salute' })
+  const soldier = new Character({ actions })
+  soldier.attack('salute')
+  assert.equal(soldier.swing?.length, 2.4)
+})

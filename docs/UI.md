@@ -4,40 +4,37 @@ Kako UI izgleda pokazuje [pages/ui.html](../pages/ui.html); ovde su pravila koja
 
 ## Odobravanje UI elemenata
 
-Svaki nov UI element — brojač, tekst, indikator, dugme, obaveštenje, checkbox — traži prethodno izričito odobrenje vlasnika. Nalog za izmenu gameplay-a, završetak plana ili planirana opcija to ne odobravaju; do odobrenja se priprema samo logika, a vlasniku se pokazuje konkretan predlog.
-
-Isto važi za izmenu postojećih tekstova: uvoda, poruka, ishoda, natpisa dugmadi i opisa kontrola. Izuzetak je usklađivanje teksta sa promenjenim gameplay-om bez novih termina (npr. uklonjen tenk iz uvoda): radi se odmah i javlja vlasniku. Netačne i nedostajuće opise postojećih komandi agent ispravlja sam prema kodu, a za drugi taster iste radnje pita.
-
-Tekstovi igara stoje u [scenes/texts.js](../scenes/texts.js), tekstovi zajedničkog UI-ja u [ui/texts.js](../ui/texts.js) (UI ne sme da uvozi igre), a [stranica tekstova](../pages/texts.html) ih prikazuje po igrama. Odobrene poruke džepa su „Allow this site to save data to use arcade tokens.” i „The machine swallowed your token. Try giving it a kick.”
-
-Razvojne stranice, kao [pages/ui.html](../pages/ui.html) i [katalog](../pages/catalog.html), nisu igra: njihove kontrole i tekstove agent bira sam, a vlasnik ih pregleda gotove. Vide se samo na lokalnom serveru (`data-dev`), kao i probni nivoi.
+- **Nov element.** Svaki nov UI element — brojač, tekst, indikator, dugme, obaveštenje, checkbox — traži prethodno izričito odobrenje vlasnika. Nalog za izmenu gameplay-a, završetak plana ili planirana opcija to ne odobravaju; do odobrenja se priprema samo logika, a vlasniku se pokazuje konkretan predlog.
+- **Izmena teksta.** Isto važi za izmenu postojećih tekstova: uvoda, poruka, ishoda, natpisa dugmadi i opisa kontrola. Izuzetak je usklađivanje teksta sa promenjenim gameplay-om bez novih termina (npr. uklonjen tenk iz uvoda): radi se odmah i javlja vlasniku. Netačne i nedostajuće opise postojećih komandi agent ispravlja sam prema kodu, a za drugi taster iste radnje pita.
+- **Gde su tekstovi.** Tekstovi igara stoje u [scenes/texts.js](../scenes/texts.js), tekstovi zajedničkog UI-ja u [ui/texts.js](../ui/texts.js) (UI ne sme da uvozi igre), a [stranica tekstova](../pages/texts.html) ih prikazuje po igrama. Odobrene poruke džepa su „Allow this site to save data to use arcade tokens.” i „The machine swallowed your token. Try giving it a kick.”
+- **Razvojne stranice**, kao [pages/ui.html](../pages/ui.html) i [katalog](../pages/catalog.html), nisu igra: njihove kontrole i tekstove agent bira sam, a vlasnik ih pregleda gotove. Vide se samo na lokalnom serveru (`data-dev`), kao i probni nivoi.
 
 ## Osnova i stilovi
 
-- Scena poseduje fazu i pravila; UI samo prikazuje stanje i prosleđuje akcije. Pauza, nastavak i ishod idu kroz scenu, ne kroz prikaz prozora.
-- Nedoslednost zajedničkog elementa rešava se u njegovom stilu, ne kopijom za jednu igru.
-- Svaki DOM element i slušalac ima vlasnika koji ga uklanja pri gašenju.
-- Podrazumevana tema je `ww2`: White dugmad i maslinasta ivica glavnih prozora; naslovna i novčanik uvek imaju ivicu WW2. Settings ima Volume i **UI style** (**Predefined, White, WW2**); Predefined prati temu igre, a izbor se pamti i odmah menja otvorene prozore i HUD.
+- **Scena vodi, UI prikazuje.** Scena poseduje fazu i pravila; UI samo prikazuje stanje i prosleđuje akcije. Pauza, nastavak i ishod idu kroz scenu, ne kroz prikaz prozora.
+- **Jedan stil.** Nedoslednost zajedničkog elementa rešava se u njegovom stilu, ne kopijom za jednu igru.
+- **Vlasnik elementa.** Svaki DOM element i slušalac ima vlasnika koji ga uklanja pri gašenju.
+- **Tema.** Podrazumevana tema je `ww2`: White dugmad i maslinasta ivica glavnih prozora; naslovna i novčanik uvek imaju ivicu WW2. Settings ima Volume i **UI style** (**Predefined, White, WW2**); Predefined prati temu igre, a izbor se pamti i odmah menja otvorene prozore i HUD.
 
 ## Prozori
 
 - **Izveštaj** pre igre (`reportText`, kucan kao na pisaćoj mašini) ima zaglavlje sa mestom i datumom, prazan red i oko dve kratke rečenice na engleskom, u sadašnjem vremenu i aktivu, koje postavljaju scenu i uvode u radnju („Tonight the prisoners break out.”), a ne pričaju kako se bitka završila. Datum je samo u zaglavlju. Zadatak nije u izveštaju nego u uvodu, a poruke tokom igre su uputstva.
 - **Uvod** je kratko vojno naređenje: mesto i godina, pa zadatak vojnim izrazima, sa ciljem napada i objašnjenjem mesta koje igrač ne zna. Uzor: „Island of Vis, 1944. Your mission is to carry out a night amphibious assault on German positions on the island of Šolta and return safely to base.” Početni prozor ima samo Start, osim igara sa izborom režima ili aktera.
 - **Pauza:** Main menu, Settings, Continue, Play again. **Ishod:** Main menu, Play again. **Greška:** samo meni. Gornje dugme vraća na glavni meni (zajednički `mainMenuButton` iz [UI](../ui/UI.js)), a donje potvrđuje ili nastavlja.
-- Centralni prozor dobija fokus i zadržava Tab; Start i Continue vraćaju fokus platnu. Esc tokom igre pauzira, a u prozorima ne radi ništa. Poruka se ne prikazuje dok je otvoren centralni prozor.
-- Ista radnja ima isti simbol u dugmetu i HUD-u ([icons](../core/io/icons.js)): pucanje 💥, udarac 👊, magija ✨, ručna bomba kašikara, avionska bomba svoja slika, municija slika metka.
+- **Fokus i Esc.** Centralni prozor dobija fokus i zadržava Tab; Start i Continue vraćaju fokus platnu. Esc tokom igre pauzira, a u prozorima ne radi ništa. Poruka se ne prikazuje dok je otvoren centralni prozor.
+- **Simboli.** Ista radnja ima isti simbol u dugmetu i HUD-u ([icons](../core/io/icons.js)): pucanje 💥, udarac 👊, magija ✨, ručna bomba kašikara, avionska bomba svoja slika, municija slika metka.
 
 ## Komande, tastatura i touch
 
-- Jedna radnja je jedan red u Controls sa kratkim imenom i javnim tasterima; Esc se ne navodi. Ime radnje je jedno za sve igre, malim slovima, iz `uiTexts.controls` u [ui/texts.js](../ui/texts.js), a taster iz [keys.js](../core/io/keys.js); igra ne piše svoje ime radnje ni tastera.
-- Space je skok kad lik skače, inače pucanje; izuzeci su npr. kočnica 3D tenka i desni igrač za dvoje (Enter).
-- Trčanje je javno CapsLock, a levi Shift skrivena prečica; bočno kretanje je javno Q/E, a PageUp/PageDown skriveni. Skrivene tastere ne otkrivati.
-- Igre su pre svega za desktop. Na dodirnom ekranu igra koja se pauzira ima dugme pauze gore na sredini; ostala touch dugmad samo kad ih igra zatraži.
-- Na telefonu se igra položeno. Dok je telefon uspravan, poruka prekriva celu igru; uspravljanje pauzira igru, a polaganje je samo nastavlja, bez dugmeta.
+- **Controls.** Jedna radnja je jedan red u Controls sa kratkim imenom i javnim tasterima; Esc se ne navodi. Ime radnje je jedno za sve igre, malim slovima, iz `uiTexts.controls` u [ui/texts.js](../ui/texts.js), a taster iz [keys.js](../core/io/keys.js); igra ne piše svoje ime radnje ni tastera.
+- **Space** je skok kad lik skače, inače pucanje; izuzeci su npr. kočnica 3D tenka i desni igrač za dvoje (Enter).
+- **Skriveni tasteri.** Trčanje je javno CapsLock, a levi Shift skrivena prečica; bočno kretanje je javno Q/E, a PageUp/PageDown skriveni. Skrivene tastere ne otkrivati.
+- **Dodir.** Igre su pre svega za desktop. Na dodirnom ekranu igra koja se pauzira ima dugme pauze gore na sredini; ostala touch dugmad samo kad ih igra zatraži.
+- **Položen telefon.** Na telefonu se igra položeno. Dok je telefon uspravan, poruka prekriva celu igru; uspravljanje pauzira igru, a polaganje je samo nastavlja, bez dugmeta.
 
 ## Naslovna i novčići
 
-- **Brzina:** sve dodato je webp do 600 px sa `width`, `height` i `loading="lazy"`, bez pomeranja rasporeda, 3D scene i teške dekoracije. Ispod naslova je animacija The Germans Advance ([Preview](../scenes/german-advance/Preview.js)): do učitavanja stoji slika, svira samo dok je u kadru i kartica vidljiva, gasi se pri ulasku u igru, a pri smanjenom kretanju miruje.
+- **Brzina:** svaka slika dodata naslovnoj je webp do 600 px sa `width`, `height` i `loading="lazy"`, bez pomeranja rasporeda, 3D scene i teške dekoracije. Ispod naslova je animacija The Germans Advance ([Preview](../scenes/german-advance/Preview.js)): do učitavanja stoji slika, svira samo dok je u kadru i kartica vidljiva, gasi se pri ulasku u igru, a pri smanjenom kretanju miruje.
 - **Kartica** ima naslov „Godina: Naslov”: godina u `.arcade-year`, a naslov je bitka, operacija ili mesto radnje, npr. „1941: Battle for Krupanj”. Starije ime može ostati podnaslov u `.arcade-subtitle`. Igre bez istorijske radnje nemaju godinu; žanr se ne prikazuje. Naslov važi samo za naslovnu.
 - **Grupe:** **War Games** sa ratnim igrama, 2D i 3D zajedno, po vremenu radnje, i **Others** sa svim ostalim.
 - **Džep i žetoni** (**pocket**, **tokens**): novčanik je jedna komponenta ([Arcade](../ui/Arcade.js)), svuda ista, učitana pre igara ([homeArcade](../ui/homeArcade.js)); žeton se vrti samo u njemu.

@@ -1,9 +1,14 @@
+import { MathUtils } from 'three'
+
+const { smoothstep } = MathUtils
+
 /**
  * The defence of the train beyond Oštrelj ([KONTEKST](../../docs/KONTEKST.md#partisan-railway)): four stretches of
  * the line, each `from` and `to` metres the train has travelled from the station, which it runs at its own `speed` in
  * metres a second, slowest up the stony plateau. It gathers speed by `accel` and brakes by `brake` metres a second
- * squared; it stops `water.seconds` at the water station, and before a living miner by the line, `miner.short` metres
- * short of him, until he falls. The fight is won once it has travelled `length`.
+ * squared; it stops at the water station until it has taken water for `water.seconds` and the station's ambush has
+ * fallen, and `minerShort` metres short of a living miner by the line, until he falls. The fight is won as it leaves
+ * the water station, on the way to the front; the line runs on to `length`.
  */
 export const defence = {
   stretches: [
@@ -15,41 +20,89 @@ export const defence = {
   length: 1500,
   accel: 1.1, brake: 1.5,
   water: { at: 1300, seconds: 20 },
-  // at the foot of the cut, far enough aside that the gunner sees him past the cars ahead
-  miner: { at: 1010, x: 6, short: 45 },
-  // the enemies come up `ahead` metres before the train reaches them, and those still alive leave `behind` metres
-  // after it has passed, out of the fight
-  ahead: 170, behind: 90,
-  // each enemy `at` metres down the line, `x` metres to its side, behind his `cover`, of `covers`
-  ambushes: [
-    { at: 150, x: -24, cover: 'rocks' }, { at: 165, x: -30, cover: 'rocks' }, { at: 230, x: 26, cover: 'rocks' },
-    { at: 300, x: -20, cover: 'rocks' }, { at: 340, x: 22, cover: 'rocks' }, { at: 360, x: 30, cover: 'rocks' },
-    { at: 470, x: -22, cover: 'wall' }, { at: 480, x: -26, cover: 'wall' }, { at: 540, x: 24, cover: 'sandbags' },
-    { at: 600, x: -30, cover: 'wall' }, { at: 650, x: 20, cover: 'wall' }, { at: 700, x: -24, cover: 'sandbags' },
-    { at: 720, x: 28, cover: 'wall' },
-    { at: 830, x: -11, cover: 'rocks' }, { at: 870, x: 11, cover: 'rocks' }, { at: 900, x: -12, cover: 'rocks' },
-    { at: 950, x: 12, cover: 'rocks' }, { at: 990, x: -11, cover: 'rocks' },
-    { at: 1150, x: -18, cover: 'crates' }, { at: 1200, x: 20, cover: 'wall' }, { at: 1260, x: -22, cover: 'crates' },
-    { at: 1290, x: 18, cover: 'crates' }, { at: 1310, x: -20, cover: 'wall' }, { at: 1330, x: 24, cover: 'wall' },
-    { at: 1380, x: -18, cover: 'crates' },
+  minerShort: 45,
+  // a group opens fire together as the train comes within `open` metres of its first man, and each man still alive
+  // is out of the fight once it is `behind` metres past him, a machine gunner only farther, as he fires on at its back
+  open: 70, behind: 20, nestBehind: 45,
+  /**
+   * The ambushes on the way, a wave each, with a lull between them (Left 4 Dead): each group `at` metres down the line,
+   * each of its men `along` the line from there and `x` metres to its side, behind his `cover` of `lineCovers`. A man
+   * is a German rifleman unless he is another `soldier` of `coverSoldiers`, a `bomber` of `bombers` crouched on the rim
+   * of the cut with no cover, or the `miner`, kneeling by the rail, whom a comrade calls out. The sides change from
+   * group to group, so the gunner keeps turning; up to the cut each stretch has more of them a minute than the one
+   * before, and the hamlet is calm before the station's waves.
+   */
+  groups: [
+    // the forest: two Germans left, then three right, at the edge of the firs 13-25 m from the line: every ambush is
+    // close to it (owner)
+    { at: 100, men: [{ along: 0, x: -13, cover: 'logs' }, { along: 20, x: -17, cover: 'stump' }] },
+    { at: 335, men: [{ along: 0, x: 14, cover: 'logs' }, { along: 12, x: 19, cover: 'stump' }, { along: 25, x: 25, cover: 'logs' }] },
+    // the plateau: riflemen behind dry walls on the left, then a machine gun nest on the rise to the right, with riflemen
+    { at: 530, men: [{ along: 0, x: -12, cover: 'wall' }, { along: 8, x: -14, cover: 'wall' }, { along: 15, x: -13, cover: 'rocks' },
+      { along: 20, x: -16, cover: 'wall' }] },
+    { at: 695, men: [{ along: 0, x: 18, cover: 'sandbags', soldier: 'germanNest' }, { along: 5, x: 12, cover: 'wall' },
+      { along: 10, x: 14, cover: 'rocks' }, { along: 15, x: 15, cover: 'wall' }, { along: 15, x: -13, cover: 'rocks' }] },
+    // the cut: bombers on its rims over the train, riflemen there, and the miner before the bridge
+    { at: 865, men: [{ along: 0, x: -11, bomber: 'german' }, { along: 15, x: 12, cover: 'rocks' }, { along: 40, x: 11, bomber: 'german' },
+      { along: 60, x: -12, cover: 'rocks' }, { along: 85, x: -11, bomber: 'german' }, { along: 100, x: 12, cover: 'rocks' },
+      { along: 135, x: -12, cover: 'rocks' }, { along: 140, x: 12, cover: 'rocks' }, { along: 145, x: 6, miner: true }] },
+    // the hamlet: Chetniks behind its fences and hay
+    { at: 1180, men: [{ along: 0, x: 8, cover: 'fence', soldier: 'chetnik' }, { along: 10, x: 11, cover: 'hay', soldier: 'chetnik' },
+      { along: 18, x: -9, cover: 'fence', soldier: 'chetnik' }, { along: 26, x: -12, cover: 'hay', soldier: 'chetnik' },
+      { along: 35, x: 10, cover: 'logs', soldier: 'chetnik' }] },
   ],
-  // the walls of the cut rise `height` metres from `foot` to `rim` either side of the line
-  cut: { foot: 5, rim: 10, height: 6 },
-  // the hamlet's houses, `at` down the line and `x` aside, each of a `kind` of the town houses, its front to the line
+  /**
+   * The ambush at the water station, `waves` of Chetniks from both sides, each man `along` the line from it and `x`
+   * aside, as a group's: the first as the train stands, each next `lull` seconds after the last has fallen; the last
+   * with a machine gun in the barn.
+   */
+  station: {
+    lull: 6,
+    waves: [
+      [{ along: -20, x: 9, cover: 'fence' }, { along: -10, x: -10, cover: 'hay' }, { along: 10, x: 12, cover: 'logs' },
+        { along: 25, x: -8, cover: 'fence' }],
+      [{ along: -30, x: -13, cover: 'hay' }, { along: -15, x: 15, cover: 'fence' }, { along: 0, x: -11, cover: 'fence' },
+        { along: 18, x: 10, cover: 'hay' }, { along: 30, x: -14, cover: 'logs' }],
+      [{ along: 5, x: 15, cover: 'barn', soldier: 'chetnikNest' }, { along: -25, x: 9, cover: 'fence' },
+        { along: -12, x: -12, cover: 'hay' }, { along: 15, x: -9, cover: 'fence' }, { along: 25, x: 11, cover: 'logs' },
+        { along: 35, x: -13, cover: 'hay' }],
+    ].map(wave => wave.map(man => ({ soldier: 'chetnik', ...man }))),
+  },
+  // the line climbs the plateau `rise` metres, and the country round it with it, so it runs on at that height
+  grade: { rise: 12 },
+  // where the line runs on an embankment `lift` metres over the valley floor, which falls away from its bed
+  embankments: [{ from: 30, to: 150, lift: 1.5 }, { from: 300, to: 390, lift: 1.2 }],
+  // where it runs through a cut, its walls rising `height` metres from `foot` to `rim` either side of the line: two
+  // shallow cuts in the forest and the deep cut before the bridge, its stretch
+  cuts: [{ from: 170, to: 270, foot: 3, rim: 8, height: 2.2 }, { from: 780, to: 1080, foot: 5, rim: 10, height: 6 }],
+  // an embankment or a cut eases in and out over its first and last `ends` metres
+  ends: 30,
+  // the hamlet's houses, `at` down the line and `x` aside, each of a `kind` of the town houses, its front to the line;
+  // the cabin by the water station stands behind the station's men
   houses: [{ at: 1140, x: -30, kind: 'old-house' }, { at: 1230, x: 34, kind: 'rock-house' },
-    { at: 1290, x: -14, kind: 'cabin' }, { at: 1350, x: 32, kind: 'simple-house' }, { at: 1420, x: -32, kind: 'old-house' }],
+    { at: 1290, x: -24, kind: 'cabin' }, { at: 1350, x: 32, kind: 'simple-house' }, { at: 1420, x: -32, kind: 'old-house' }],
 }
 
-/**
- * What each cover is: how `high` it stands, how wide `across` the line of fire, and whether it `stops` a shot. Wood
- * and planks let rounds through; stone and sandbags do not.
- */
-export const covers = {
-  rocks: { high: 1.2, across: 2.5, stops: true },
-  wall: { high: 1.1, across: 4, stops: true },
-  sandbags: { high: 1.1, across: 2.6, stops: true },
-  crates: { high: .8, across: 1.6, stops: false },
+const ease = (travel, { from, to }) => smoothstep(travel, from, from + defence.ends) * (1 - smoothstep(travel, to - defence.ends, to))
+
+/** How high the country lies `travel` metres down the line, up the plateau's grade. */
+export function gradeAt(travel) {
+  const { from, to } = defence.stretches.find(({ name }) => name === 'plateau')
+  return smoothstep(travel, from, to) * defence.grade.rise
 }
+
+/** How far over the country the line's bed is raised `travel` metres down the line, on an embankment. */
+export const liftAt = travel => defence.embankments.reduce((most, bank) => Math.max(most, ease(travel, bank) * bank.lift), 0)
+
+/** How high the rails are `travel` metres down the line. */
+export const trackHeight = travel => gradeAt(travel) + liftAt(travel)
+
+/** How steeply the rails climb `travel` metres down the line, metres up a metre along it. */
+export const slopeAt = travel => (trackHeight(travel + 1) - trackHeight(travel - 1)) / 2
+
+/** How high the walls of a cut stand `aside` metres from the line, `travel` metres down it. */
+export const cutAt = (aside, travel) => defence.cuts.reduce((most, cut) =>
+  Math.max(most, ease(travel, cut) * smoothstep(Math.abs(aside), cut.foot, cut.rim) * cut.height), 0)
 
 /** The stretch of the line the train is on, `travel` metres from the station. */
 export const stretchAt = travel => defence.stretches.find(({ to }) => travel < to) ?? defence.stretches.at(-1)
@@ -65,3 +118,6 @@ export function nextSpeed(speed, travel, dt, stops = [], { accel, brake } = defe
   if (speed < wanted) return Math.min(wanted, speed + accel * dt)
   return Math.max(wanted, speed - brake * dt)
 }
+
+/** Where each man of `group` stands down the line, `{ man, at }`. */
+export const menOf = group => group.men.map(man => ({ man, at: group.at + man.along }))

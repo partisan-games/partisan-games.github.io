@@ -3,6 +3,8 @@ import FPSRenderer from '/core3d/actor/FPSRenderer.js'
 /** Seconds the screen stays red after a hit, and a mark at its edge shows the way the hit came from. */
 const painTime = .3
 const markTime = 1.5
+/** The colour of the bar of a gun's heat. */
+const heatColor = 'rgba(255, 90, 40, 0.9)'
 /** How far the weapon's sway jumps at a shot, in its seconds. */
 const recoil = 5
 
@@ -10,12 +12,14 @@ const recoil = 5
  * What a first-person player sees through the character's eyes: the camera at its eye height, a little behind its
  * middle, turned the way it looks; its weapon swaying as it walks and kicking at each shot, the screen red for a
  * moment after a hit and for good once it is dead. A bar under the crosshair fills as its gun's `readiness()`, from 0
- * to 1, while it cannot fire.
+ * to 1, while it cannot fire, and otherwise, in red, as the `heat()` of its barrels, from cold 0 to too hot 1.
  */
 export default class FirstPersonView {
-  constructor(body, { camera, weaponSrc, behind = body.size.height / 4, showTarget = () => true, readiness = () => 1 }) {
+  constructor(body, { camera, weaponSrc, behind = body.size.height / 4, showTarget = () => true, readiness = () => 1,
+    heat = () => 0 }) {
     this.body = body
     this.readiness = readiness
+    this.heat = heat
     this.camera = camera
     this.behind = behind
     this.showTarget = showTarget
@@ -60,8 +64,9 @@ export default class FirstPersonView {
       this.sway += body.running ? dt * body.run : dt
       renderer.render(this.sway)
     }
-    const readiness = this.readiness()
+    const readiness = this.readiness(), heat = this.heat()
     if (body.alive && readiness < 1) renderer.drawCharge(readiness)
+    else if (body.alive && heat > 0) renderer.drawCharge(heat, heatColor)
     if (this.pain > 0 || body.dead) renderer.drawPain()
     if (body.alive) for (const { angle, strength } of this.hitMarks) renderer.drawHitFrom(angle, strength)
   }

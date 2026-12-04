@@ -8,7 +8,18 @@ export const dimensionOf = story => story.dimension ?? (!story.stage || story.st
 export const soldierPreviewScale = (kind, story) =>
   kind.id === 'vojnici' && dimensionOf(story) === '2d' ? scales.soldierPreview : undefined
 
-export const soldierFrameHeight = kind => kind.id === 'drugi-svetski-rat-3d' ? scales.soldierFrame3D : undefined
+/**
+ * The box a 3D block is framed by, shared by all of its sort so that they compare: soldiers, road vehicles, guns,
+ * fighters and bombers; none for trains and the rest, too unlike in size.
+ */
+export function frameOf(kind, story) {
+  if (dimensionOf(story) !== '3d') return
+  const { frames3D: frames } = scales
+  const [section] = armyGroupOf(kind, story)
+  if (section === 'Avioni') return story.bomber ? frames.bomber : frames.fighter
+  if (section === 'Vozila') return story.subgroup === 'Vozovi' ? undefined : frames.vehicle
+  return { Vojnici: frames.soldier, Artiljerija: frames.artillery }[section]
+}
 
 const normalize = text => text.toLocaleLowerCase('sr-Latn').normalize('NFD').replace(/\p{Diacritic}/gu, '').replaceAll('đ', 'dj')
 

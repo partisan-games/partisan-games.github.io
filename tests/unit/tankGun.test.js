@@ -51,18 +51,17 @@ test('a shell bursts on the barricade ahead, throws its crate and hurts a soldie
   world.dispose()
 })
 
-test('a shell that strikes the body of a gun destroys the gun, though its middle lies behind the face struck', () => {
-  const { world, gun } = range({ x: 30, z: 0 })
+test('a shell that strikes the body of a gun bursts on it with all its force, though its middle lies behind the face struck', async() => {
+  const { default: EnemyGun, enemyGun: settings } = await import('/core3d/actor/artillery/EnemyGun.js')
+  const { world, gun, soldier, clock } = range({ x: 30, z: 0 })
   const body = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.3, 4))
   body.position.set(0, .65, 12)
   world.add(body, 0)
-  const enemyGun = { x: 0, y: 1.2, z: 12, mesh: body, alive: true, takeHit(damage) {
-    this.alive = damage < 100
-  } }
+  const enemyGun = new EnemyGun({ x: 0, z: 12, target: soldier, world, mesh: body, clock })
   gun.targets.push(enemyGun)
   gun.fire()
   gun.update(gun.lastShot.duration)
-  assert.equal(enemyGun.alive, false)
+  assert.equal(enemyGun.health.current, settings.health - tankGun.damage)
   world.dispose()
 })
 

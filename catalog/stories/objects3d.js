@@ -149,16 +149,19 @@ const gunTower = async stage => {
   return body
 }
 
+/** The bombers of the pool, the dive and fast ones too, which the catalogue compares with bombers, not fighters. */
+const pooledBombers = new Set(['ju-88', 'b-25-lowpoly', 'he-111-lowpoly', 'ju-87-lowpoly', 'he-70'])
+
 export const aircraft = [
   { id: 'bombarder-3d', name: 'Avro Lancaster', game: gameTitles('ratweek'), block: warplaneModule,
     stage: Stage3D, looks: [{ id: 'pixel-art', name: 'Pixel art', value: true }, { id: 'original', name: 'Osnovna' }],
-    create: bomber(bomberModule, lancasterLooks) },
+    create: bomber(bomberModule, lancasterLooks), bomber: true },
   { id: 'bombarder-b-24-3d', name: 'B-24 Liberator', game: gameTitles('ratweek'), block: warplaneModule, stage: Stage3D,
     looks: [{ id: 'original', name: 'Osnovna' }, { id: 'pixel-art', name: 'Pixel art', value: true }],
-    create: bomber(liberatorModule, liberatorLooks) },
+    create: bomber(liberatorModule, liberatorLooks), bomber: true },
   { id: 'bombarder-b-25-3d', name: 'B-25 Mitchell', game: gameTitles('ratweek'), block: warplaneModule, stage: Stage3D,
     looks: [{ id: 'pixel-art', name: 'Pixel art', value: true }, { id: 'original', name: 'Osnovna' }],
-    create: bomber(mitchellModule, mitchellLooks) },
+    create: bomber(mitchellModule, mitchellLooks), bomber: true },
   { id: 'lovac-bf-109-3d', name: 'Bf 109',
     game: gameTitles('ratweek'), block: interceptorModule, stage: Stage3D,
     create: fighter(messerschmittModule) },
@@ -166,7 +169,7 @@ export const aircraft = [
     stage: Stage3D, create: fighter(spitfireModule) },
   // the planes of the pool no game flies yet (owner, 2026-12-03)
   ...Object.entries(aircraftPool).map(([id, plane]) => ({ id: `${id}-3d`, name: plane.name, game: 'Zajednička biblioteka',
-    block: interceptorModule, stage: Stage3D, create: fighter(plane) })),
+    block: interceptorModule, stage: Stage3D, create: fighter(plane), bomber: pooledBombers.has(id) })),
 ]
 
 const germanCrewman = { ...germanRifleman.model, animDict: { dead: 'Crouch Death' } }

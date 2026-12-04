@@ -42,6 +42,9 @@ const defaults = {
 const definitions = {
   effects: {},
   rifle: { nearDistance: 1, fadeStart: 18, maxDistance: 25, pitchRange: [.98, 1.02], volumeRange: [.95, 1], maxVoices: 6 },
+  // fire from as far as one sees on an open, hazy field, muffled with distance
+  distantFire: { nearDistance: 25, fadeStart: 120, maxDistance: 170, farCutoff: 1500, pitchRange: [.98, 1.02],
+    volumeRange: [.95, 1], maxVoices: 6 },
   footstep: { nearDistance: .7, fadeStart: 6, maxDistance: 12, priority: 20, maxVoices: 4 },
   impact: { nearDistance: 1, fadeStart: 8, maxDistance: 14, priority: 35, maxVoices: 4 },
   cannon: { nearDistance: 2, fadeStart: 50, maxDistance: 70, farCutoff: 700, volumeRange: [.95, 1], maxVoices: 4 },

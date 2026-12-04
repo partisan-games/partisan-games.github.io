@@ -244,6 +244,28 @@ test('pause is ignored once the game is over', () => {
   scene.end()
 })
 
+test('a scene introduces itself with its start screen over its first frame', t => {
+  const scene = createScene()
+  t.after(() => scene.end())
+  const draw = t.mock.method(scene, 'draw', () => assert.equal(scene.ui.screen, null))
+  scene.introduce()
+  assert.equal(draw.mock.callCount(), 1)
+  assert.equal(scene.ui.screen, 'start')
+})
+
+test('a picture played before the start pauses, but its start screen is not replaced by the pause', t => {
+  installFakeFrames()
+  const scene = createScene()
+  t.after(() => scene.end())
+  scene.gameLoop.start()
+  scene.pause()
+  assert.equal(scene.ui.screen, 'pause')
+  scene.unpause()
+  scene.ui.renderStartScreen()
+  scene.pause()
+  assert.equal(scene.ui.screen, 'start')
+})
+
 test('the first result stands: a later victory does not replace a defeat', () => {
   const frames = installFakeFrames()
   const scene = createScene()

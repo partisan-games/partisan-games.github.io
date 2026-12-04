@@ -1,4 +1,4 @@
-import { addressOf, createCatalog, dimensionOf, findStory, soldierFrameHeight, soldierPreviewScale } from './catalog.js'
+import { addressOf, createCatalog, dimensionOf, findStory, frameOf, soldierPreviewScale } from './catalog.js'
 import Stage2D from './Stage2D.js'
 import { attackControls } from './attackControls.js'
 import { inStandardOrder } from './stateOrder.js'
@@ -126,7 +126,7 @@ async function show({ restart = false, remake = false } = {}) {
     return
   }
   const stage = new Stage({ pxPerMeter: story.pxPerMeter, previewPixelsPerMeter: soldierPreviewScale(kind, story),
-    figureHeight: soldierFrameHeight(kind) })
+    frame: frameOf(kind, story) })
   // a 3D block waits for its models
   await stage.init()
   const block = await story.create(stage, way, look?.value, weapon?.value,

@@ -10,7 +10,7 @@ Komande, pravila pisanja testova i granice onoga što provere dokazuju. Izvršav
 | `node --import ./tests/unit/setup/register.js --test <test>` | Ciljana Node provera. |
 | `npm test` | Cela unit serija. |
 | `npm run check` | Importi i izvezena imena, literalne putanje resursa, scene kartica i slaganje kartica na početnoj sa [games.js](../games.js). |
-| `npm run verify` | Lint sa ispravkama, unit serija, provera projekta i smoke; provera pred svaki commit. |
+| `npm run verify` | Lint sa ispravkama, unit serija, provera projekta i smoke; pred komit kad ga vlasnik traži ([DOCS](DOCS.md#rad-agenata)). |
 | `npm run smoke` | Chromium specifikacije iz [tests/smoke](../tests/smoke/). |
 | `npm run probe -- <adresa> [koraci]` | Jedna igra ili priča, stvarni ulaz, `eval:` i `shot`; alat pokreće i gasi svoj server. `--touch` glumi telefon, `--size=390x844` njegov ekran. |
 | `npm run mobile-check -- [igre]` | Igre sa početne kao na položenom telefonu (dodir, sporiji procesor): greške, elementi van ekrana ili preklopljeni, dugmad bez dejstva, vreme kadra i, za 3D, pozivi za crtanje i trouglovi. Vreme kadra bez grafičke kartice je grubo; brojevi su tačni. |
@@ -20,25 +20,42 @@ Za browser je potreban Chromium.
 
 ## Trajanje provera
 
-Ceo `npm run verify` traje dva do tri minuta, a nijedna provera ne sme da traje duže od pet: posle pet minuta se obustavlja, gasi se server na portu 4173 i javlja šta je stalo, umesto da se čeka. Pre pokretanja se proverava da port 4173 nije zauzet od ranijeg prolaza. Posle pada se ponovo pokreće samo fajl koji je pao, a ceo `verify` tek jednom na kraju, kad svi popravljeni fajlovi prolaze. Test koji pukne zbog memorije (`heap out of memory`, `Array buffer allocation failed`) ili visi ne pokreće se ponovo dok se ne nađe uzrok u kodu. Fajl koji je pao čita se iz `location:` u TAP izlazu; `--test-name-pattern` preko cele serije i dalje učitava sve testove i traje koliko `npm test`.
+- **Granica.** Ceo `npm run verify` traje dva do tri minuta, a nijedna provera ne sme da traje duže od pet: posle pet minuta se obustavlja, gasi se server na portu 4173 i javlja šta je stalo, umesto da se čeka.
+- **Port.** Pre pokretanja se proverava da port 4173 nije zauzet od ranijeg prolaza.
+- **Posle pada** se ponovo pokreće samo fajl koji je pao, a ceo `verify` tek jednom na kraju, kad svi popravljeni fajlovi prolaze. Fajl koji je pao čita se iz `location:` u TAP izlazu; `--test-name-pattern` preko cele serije i dalje učitava sve testove i traje koliko `npm test`.
+- **Memorija ili visi.** Test koji pukne zbog memorije (`heap out of memory`, `Array buffer allocation failed`) ili visi ne pokreće se ponovo dok se ne nađe uzrok u kodu.
 
 ## Pisanje unit testova (`tests/unit/`)
 
-- Testovi ne troše memoriju: ne crtaju cele slike nivoa niti prave velika platna, nego proveravaju ponašanje.
-- Čista logika i runtime proveravaju se bez DOM-a; prikazi koriste [testno okruženje](../tests/unit/setup/register.js) i [DOM pomoćnike](../tests/unit/helpers/dom.js). Module koji čitaju stranicu učitati tek posle `createPageElements()`; pomoćni modul testa zato ne uvozi statički module kataloga ili scene, nego ih test uvozi sa `await import` posle pripreme.
-- Na deo koji objekat sam učitava preko `import()` čekati dok ne postoji; `await import` istog modula u testu ne garantuje redosled, jer okruženje razrešava module van glavne niti.
-- Koristiti stvarno telo i relevantan lanac saradnika; stub koji uvek prihvata napad ne dokazuje red, prekid ili odloženi udar. Blok proverava svoje sposobnosti, scena sastavljanje i pravila nivoa.
-- Test sam postavlja mere i simulira učitavanje slika; lažna slika ne dokazuje rasterizaciju. GLB sa WebP teksturom ne učitava se u unit testu (happy-dom ne dekodira sliku), pa testovi rasporeda koriste zamenski model. Ammo se učitava preko [adaptera](../tests/unit/setup/ammo-node.js), bez provere WebGL prikaza.
-- Vreme pokreće sat sesije ili aktera, ne mock browserovih tajmera. Proveriti pauzu, velike korake, 30 i 120 FPS, reset i ponovnu upotrebu.
-- Pozu 3D lika meriti kako je igra crta: posle `update` modela (oružje se u šake namešta posle miksera) i `mesh.updateMatrixWorld(true)`, inače `Box3` i `getVertexPosition` čitaju početnu pozu.
-- Kad test isprazni scenu, i projektili u letu moraju nestati, inače pogode ono što test posle postavi.
-- Test koji može da padne pre `scene.end()` gasi scenu u `t.after`, inače scena koja i dalje radi troši memoriju do kraja serije.
-- Lint i testovi blokova ne dokazuju da nivo radi. Izmena nivoa dobija test koji sa pravim modulima i modelima prolazi njegove ključne puteve: hitac igrača od tastera do štete na meti, mesto montiranih delova u okviru roditelja i dolazak do svakog zaustavljanja i ishoda. Scena se pravi kao `Object.create(Scena.prototype)` sa potrebnim poljima, kao u [ostreljGun](../tests/unit/ostreljGun.test.js); geometrija se pre toga meri skriptom iz scratchpada, pokrenutom sa `node --import ./tests/unit/setup/register.js`.
-- Tvrdnja ne poredi ceo prikaz, telo ili sliku, nego istinitost ili broj: pri padu Node ispisuje ceo objekat sa slikama i pada sa `Array buffer allocation failed` umesto sa porukom.
-- Gašenje proverava stvarne dispose događaje i život kasnih rezultata; uklonjen mesh nije oslobođen GPU resurs. Test čisti ulaz, sesije i tajmere koje napravi.
-- Happy DOM ne završava sve browser animacije; zamena samo na granici potrebnoj testu.
-- Nijedan test ne sme povremeno da pada. Uzrok nestabilnog testa traži se čitanjem koda, ne vrtenjem testa desetinama puta ni zamenom mock-a za mock-om; posle popravke fajl se pokreće jednom.
-- `todo` beleži otvoren problem, ne dokaz ispravnosti.
+### Pravi delovi umesto lažnih
+
+- **Stvarno telo i saradnici.** Test koristi stvarno telo i relevantan lanac saradnika; stub koji uvek prihvata napad ne dokazuje red, prekid ili odloženi udar. Blok proverava svoje sposobnosti, scena sastavljanje, a nivo svoja pravila.
+- **Zamenjuje se samo skupo ili nedostupno:** fajlovi modela, WebGL, slike i zvuk. Telo lika pravi se kao u igri, a dužine poteza računa `clipLengths` iz opisa lika, sa lažnim snimcima pokreta istih imena, kao u [ostreljLooks](../tests/unit/ostreljLooks.test.js).
+- **Zamena ne prihvata više od pravog dela.** Lažno telo koje prihvata svaki potez sakrilo je da pravo telo odbija pozdrav za koji ne zna dužinu.
+- **Nivo.** Lint i testovi blokova ne dokazuju da nivo radi. Izmena nivoa dobija test koji sa pravim modulima i modelima prolazi njegove ključne puteve: hitac igrača od tastera do štete na meti, mesto montiranih delova u okviru roditelja i dolazak do svakog zaustavljanja i ishoda. Scena se pravi kao `Object.create(Scena.prototype)` sa potrebnim poljima, kao u [ostreljGun](../tests/unit/ostreljGun.test.js); geometrija se pre toga meri skriptom iz scratchpada, pokrenutom sa `node --import ./tests/unit/setup/register.js`.
+- **Slike i fizika.** Test sam postavlja mere i simulira učitavanje slika; lažna slika ne dokazuje rasterizaciju. GLB sa WebP teksturom ne učitava se u unit testu (happy-dom ne dekodira sliku), pa testovi rasporeda koriste zamenski model. Ammo se učitava preko [adaptera](../tests/unit/setup/ammo-node.js), bez provere WebGL prikaza.
+- **Happy DOM** ne završava sve browser animacije; zamenjuje se samo ono što je na granici potrebnoj testu.
+
+### Stranica i moduli
+
+- **Bez DOM-a** se proveravaju čista logika i runtime; prikazi koriste [testno okruženje](../tests/unit/setup/register.js) i [DOM pomoćnike](../tests/unit/helpers/dom.js).
+- **Redosled učitavanja.** Moduli koji čitaju stranicu učitavaju se tek posle `createPageElements()`; pomoćni modul testa zato ne uvozi statički module kataloga ili scene, nego ih test uvozi sa `await import` posle pripreme.
+- **Kasni `import()`.** Na deo koji objekat sam učitava preko `import()` čeka se dok ne postoji; `await import` istog modula u testu ne garantuje redosled, jer okruženje razrešava module van glavne niti.
+
+### Vreme, poza i slučajnost
+
+- **Vreme** pokreće sat sesije ili aktera, ne mock browserovih tajmera. Proverava se pauza, veliki koraci, 30 i 120 FPS, reset i ponovna upotreba.
+- **Poza 3D lika** meri se kako je igra crta: posle `update` modela (oružje se u šake namešta posle miksera) i `mesh.updateMatrixWorld(true)`, inače `Box3` i `getVertexPosition` čitaju početnu pozu.
+- **Slučajno ponašanje**, kao vremena i tempo likova, test zadaje `Math.random` nizom koji izaziva grešku, pa bez popravke pada svaki put, ne povremeno ([ostreljGun](../tests/unit/ostreljGun.test.js), pozdrav na stanici).
+- **Nijedan test ne sme povremeno da pada.** Uzrok nestabilnog testa traži se čitanjem koda, ne vrtenjem testa desetinama puta ni zamenom mock-a za mock-om; posle popravke fajl se pokreće jednom.
+
+### Memorija i gašenje
+
+- **Malo memorije.** Testovi ne crtaju cele slike nivoa niti prave velika platna, nego proveravaju ponašanje.
+- **Tvrdnja poredi istinitost ili broj**, ne ceo prikaz, telo ili sliku: pri padu Node ispisuje ceo objekat sa slikama i pada sa `Array buffer allocation failed` umesto sa porukom.
+- **Gašenje scene.** Test koji može da padne pre `scene.end()` gasi scenu u `t.after`, inače scena koja i dalje radi troši memoriju do kraja serije. Kad test isprazni scenu, nestaju i projektili u letu, inače pogode ono što test posle postavi.
+- **Oslobađanje.** Gašenje proverava stvarne dispose događaje i život kasnih rezultata; uklonjen mesh nije oslobođen GPU resurs. Test čisti ulaz, sesije i tajmere koje napravi.
+- **`todo`** beleži otvoren problem, ne dokaz ispravnosti.
 
 ## Smoke i probe
 
@@ -63,6 +80,6 @@ Datirani dokazi svog obuhvata, ne tvrdnja da je sve danas provereno.
 
 | Oblast | Dokaz / obuhvat |
 |---|---|
-| Animacije u katalogu | [Podaci](references/katalog-animacije.json) iz pregleda 22. novembra 2026; čitati rezultat po konkretnom izgledu i komandi. |
+| Animacije u katalogu | [Podaci](references/katalog-animacije.json) jednog pregleda; čitati rezultat po konkretnom izgledu i komandi. |
 | Izvorni i pripremljeni snimci | [Izvornici](references/audio/zv06-2026-11-19.json), [pripremljeni snimci](references/audio/zv06-prepared-2026-11-19.json) i [obrada](../assets/sounds/PROCESSING.json); nisu dokaz miksa ili performansi igre. |
 | Ammo merenja | [Fixture i rezultati](../tests/unit/fixtures/ammo-measurement.json), bez zaključka o GPU prikazu. |

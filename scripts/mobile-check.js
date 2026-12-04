@@ -171,6 +171,9 @@ const frameCost = async(page, cdp) => {
 }
 
 const startGame = async page => {
+  // a game that begins with a picture shows its start screen as the picture ends
+  await page.waitForFunction(() => document.querySelector('#start-screen')
+    || window.sceneManager.instance.scene?.session?.state === 'running', null, { timeout: 90_000 })
   const choice = page.locator('#start-screen button, #start-screen input[type=image]').first()
   if (await choice.count()) await choice.tap()
   await page.waitForFunction(() => window.sceneManager.instance.scene.session?.state === 'running', null, { timeout: 30_000 })
