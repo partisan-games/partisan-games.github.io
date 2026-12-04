@@ -23,8 +23,8 @@ function fighterAlone({ way = -1, canFire = () => true, onCrash } = {}) {
   return { body, plane, live }
 }
 
-test('every plane flies in move and stands parked in idle, its engine off', async() => {
-  const { engineRunning } = await import('/core/gameplay/bodies/aircraft/parked.js')
+test('every plane flies in move and in idle and stands parked, its engine off', async() => {
+  const { engineRunning } = await import('/core/gameplay/bodies/aircraft/planeStates.js')
   const { default: AttackPlane } = await import('/core/gameplay/bodies/aircraft/AttackPlane.js')
   const { default: DiveBomber } = await import('/core/gameplay/bodies/aircraft/DiveBomber.js')
   const { default: LevelBomber } = await import('/core/gameplay/bodies/aircraft/LevelBomber.js')
@@ -34,15 +34,19 @@ test('every plane flies in move and stands parked in idle, its engine off', asyn
     assert.equal(body.state, 'move', Plane.name)
     assert.equal(engineRunning(body), true, Plane.name)
     body.vx = body.vy = 10
-    body.setState('idle')
+    body.setState('parked')
     const { x, y } = body
     body.update(1)
     assert.deepEqual({ x: body.x, y: body.y }, { x, y }, `${Plane.name} parked stands still`)
     assert.equal(engineRunning(body), false, Plane.name)
+    // its rest is flight, its propeller turning
+    body.setState('idle')
+    assert.equal(engineRunning(body), true, Plane.name)
   }
 })
 
-test('the 3D bomber and fighter park in idle too, standing still', async() => {
+test('the 3D bomber and fighter park too, standing still, and fly on at rest', async() => {
+  const { engineRunning } = await import('/core/gameplay/bodies/aircraft/planeStates.js')
   const { default: Warplane } = await import('/core/gameplay/bodies/aircraft/Warplane.js')
   const { default: Interceptor } = await import('/core/gameplay/bodies/aircraft/Interceptor.js')
   const bomber = new Warplane({ clock: new GameClock() })
@@ -50,10 +54,54 @@ test('the 3D bomber and fighter park in idle too, standing still', async() => {
   assert.equal(bomber.state, 'move')
   for (const body of [bomber, fighter3d]) {
     body.steer?.({ across: 1, climb: 1 })
-    body.setState('idle')
+    body.setState('parked')
     const { x, y, z } = body
     body.update(1)
     assert.deepEqual({ x: body.x, y: body.y, z: body.z }, { x, y, z }, body.constructor.name)
+    body.setState('idle')
+    assert.equal(engineRunning(body), true, body.constructor.name)
+  }
+  bomber.setState('attack')
+  bomber.update(.1)
+  assert.equal(bomber.bombsDropped, 1, 'attacking, the bomber drops its bombs')
+})
+
+test('every plane lands: it comes down to the ground, rolls to a stop and does not take off again', async() => {
+  const { default: AttackPlane } = await import('/core/gameplay/bodies/aircraft/AttackPlane.js')
+  const { default: FighterBomber } = await import('/core/gameplay/bodies/aircraft/FighterBomber.js')
+  const { default: DiveBomber } = await import('/core/gameplay/bodies/aircraft/DiveBomber.js')
+  const { default: LevelBomber } = await import('/core/gameplay/bodies/aircraft/LevelBomber.js')
+  const { default: Scout } = await import('/core/gameplay/bodies/aircraft/Scout.js')
+  const { default: Transport } = await import('/core/gameplay/bodies/aircraft/Transport.js')
+  const { default: Potez } = await import('/core/gameplay/bodies/aircraft/Potez.js')
+  const fly = (body, seconds) => {
+    for (let i = 0; i < seconds * 30; i++) body.update(1 / 30)
+  }
+  for (const Plane of [Fighter, DiveBomber, LevelBomber, Scout, Transport, Potez, AttackPlane, FighterBomber]) {
+    const body = new Plane({ x: 100, y: 20, clock: new GameClock() })
+    body.setState('idle')
+    body.setState('land')
+    fly(body, 1)
+    const fromAbove = 'lift' in body
+    if (!fromAbove) assert.ok(body.y < 20, `${Plane.name} comes down`)
+    // it stops soon enough to be seen stopping
+    fly(body, 11)
+    if (fromAbove) assert.equal(body.lift, 0, Plane.name)
+    else assert.ok(Math.abs(body.y - body.size.height / 2) < .2, `${Plane.name} on the ground at ${body.y}`)
+    const { x, y } = body
+    body.setState('move')
+    fly(body, 1)
+    assert.equal(body.state, 'land', Plane.name)
+    assert.deepEqual({ x: body.x, y: body.y }, { x, y }, `${Plane.name} stands still`)
+    body.setState('dead')
+    assert.equal(body.dead, true, `${Plane.name} can still be shot down`)
+  }
+  const { default: Warplane } = await import('/core/gameplay/bodies/aircraft/Warplane.js')
+  const { default: Interceptor } = await import('/core/gameplay/bodies/aircraft/Interceptor.js')
+  for (const body of [new Warplane({ clock: new GameClock() }), new Interceptor({ target: { x: 0, y: 50, z: -100 }, y: 20, clock: new GameClock() })]) {
+    body.setState('land')
+    fly(body, 11)
+    assert.equal(body.speed, 0, `${body.constructor.name} stops`)
   }
 })
 

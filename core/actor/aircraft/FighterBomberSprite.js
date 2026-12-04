@@ -1,7 +1,7 @@
 import TopViewSprite from './TopViewSprite.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import AircraftPropellers from './AircraftPropellers.js'
-import { engineRunning } from '/core/gameplay/bodies/aircraft/parked.js'
+import { engineRunning } from '/core/gameplay/bodies/aircraft/planeStates.js'
 import aircraftDamage from './aircraftDamage.js'
 
 /**

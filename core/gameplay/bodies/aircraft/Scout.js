@@ -1,7 +1,7 @@
 import Body from '../Body.js'
 import { advanceCrash, placeWreck } from './wreck.js'
 import { toughness } from '../../durability.js'
-import { parked } from './parked.js'
+import { landing, mayEnter, parked } from './planeStates.js'
 
 /**
  * A Fieseler Storch: its slow level speed in metres a second; it is as tough as a light plane of `durability`.
@@ -9,10 +9,14 @@ import { parked } from './parked.js'
  */
 export const scout = { speed: 7.3, size: { length: 7.2, height: 2.8, width: 7.2 } }
 
-/** The spotter flies level where it is put; shot down, it falls and crashes. */
+/** The spotter flies level where it is put; set to land, it glides down and rolls to a stop; shot down, it falls and crashes. */
+const cruising = { update: plane => plane.cruise() }
+
 const states = {
-  idle: parked,
-  move: { update: plane => plane.cruise() },
+  idle: cruising,
+  move: cruising,
+  parked,
+  land: landing(() => scout.speed),
   dead: {},
 }
 
@@ -37,7 +41,7 @@ export default class Scout extends Body {
   }
 
   setState(name) {
-    if (this.dead && name !== 'dead' && name !== 'wreck') return
+    if (!mayEnter(this, name)) return
     if (name === 'wreck') placeWreck(this)
     super.setState(name)
   }

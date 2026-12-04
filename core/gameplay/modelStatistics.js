@@ -137,5 +137,9 @@ export const modelStatistics = {
     source: wiki + 'Canon_de_155_L_mod%C3%A8le_1918_Schneider' },
   'skoda-149': { name: 'Škoda 15 cm M 14/16', group: 'gun', caliberMm: 149, massKg: 2765, source: wiki + '15_cm_schwere_Feldhaubitze_M_14',
     note: 'Model je naslovljen samo „Škoda 149 mm”; tip je prepoznat po sanduku lafeta i kratkoj cevi.' },
+  'm1a1-howitzer': { name: 'M1A1 75 mm', group: 'gun', caliberMm: 75, massKg: 653, source: wiki + 'M116_howitzer',
+    note: 'Saveznici su je od 1944. slali partizanima.' },
+  'flakvierling-38': { name: '2 cm Flakvierling 38', group: 'gun', caliberMm: 20, massKg: 1520, source: wiki + '2_cm_Flak_30/38/Flakvierling' },
+  'flak-88': { name: 'Flak 36', group: 'gun', caliberMm: 88, massKg: 7407, basis: 'firing position', source: wiki + '8.8_cm_Flak_18/36/37/41' },
   'field-gun-75': { name: 'Poljski top 75 mm', group: 'gun', caliberMm: 75, crew: '2', note: 'Model iz Jablanice nije prepoznat, pa nema izvora.' },
 }

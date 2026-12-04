@@ -1,4 +1,4 @@
-import { Box3, Spherical, Vector2, Vector3 } from 'three'
+import { Box3, GridHelper, Spherical, Vector2, Vector3 } from 'three'
 import Scene3D from '/core/Scene3D.js'
 import { createFloor } from '/core3d/ground.js'
 import { ambLight, dirLight } from '/core3d/light.js'
@@ -6,8 +6,10 @@ import { bodyBox, createOrbitControls } from '/core3d/helpers.js'
 import optimizeGeometry from '/core3d/assets/optimizeGeometry.js'
 import stageColors from './stageColors.js'
 
-/** How far the floor reaches each way from the middle, in metres. */
-const floorSize = 50
+/** How far the floor reaches each way from the middle, in metres: far enough to see a plane fly on, land and stop. */
+const floorSize = 500
+/** The metres between the lines on the floor, which show a block move. */
+const gridStep = 10
 const viewDirection = new Vector3(1, .24, .72).normalize()
 const viewRight = new Vector3().crossVectors(new Vector3(0, 1, 0), viewDirection).normalize()
 const viewUp = new Vector3().crossVectors(viewDirection, viewRight)
@@ -99,6 +101,10 @@ export default class Stage3D extends Scene3D {
     ambLight({ scene: this.scene, intensity: Math.PI * .6 })
     dirLight({ scene: this.scene })
     this.addMesh(createFloor({ size: floorSize * 2, color: stageColors.ground }))
+    const grid = new GridHelper(floorSize * 2, floorSize * 2 / gridStep, stageColors.grid, stageColors.grid)
+    // just above the floor, so the two do not flicker
+    grid.position.y = .01
+    this.addMesh(grid)
     this.camera.position.set(0, 3, 6)
     this.controls = await createOrbitControls(this.camera, this.renderer.domElement)
     this.controls.minDistance = 0

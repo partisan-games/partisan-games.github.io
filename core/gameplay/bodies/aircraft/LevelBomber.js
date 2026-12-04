@@ -2,7 +2,7 @@ import Body from '../Body.js'
 import Bomb, { bombPull, fallTime } from '../projectiles/Bomb.js'
 import { advanceCrash, placeWreck } from './wreck.js'
 import { toughness } from '../../durability.js'
-import { parked } from './parked.js'
+import { landing, mayEnter, parked } from './planeStates.js'
 
 /**
  * A He 111: its level speed in metres a second; how many bombs a pass drops, one each `interval` seconds; how far
@@ -15,11 +15,15 @@ export const levelBomber = {
 
 /**
  * The bomber flies level at its height; set to fire, it lets its bombs go one after another while they would land
- * near the aimed point; shot down, it falls and crashes.
+ * near the aimed point; set to land, it glides down and rolls to a stop; shot down, it falls and crashes.
  */
+const cruising = { update: plane => plane.cruise() }
+
 const states = {
-  idle: parked,
-  move: { update: plane => plane.cruise() },
+  idle: cruising,
+  move: cruising,
+  parked,
+  land: landing(() => levelBomber.speed),
   attack: {
     update: (plane, dt) => {
       plane.cruise()
@@ -54,7 +58,7 @@ export default class LevelBomber extends Body {
   }
 
   setState(name) {
-    if (this.dead && name !== 'dead' && name !== 'wreck') return
+    if (!mayEnter(this, name)) return
     if (name === 'wreck') placeWreck(this)
     super.setState(name)
   }

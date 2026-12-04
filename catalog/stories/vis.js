@@ -12,6 +12,7 @@ import { topProjection } from '/core/actor/projection.js'
 import { fighterBomberPlane, enemyAircraftSize } from '/core/actor/aircraft/fighterBomberPlanes.js'
 import { modelPerformance } from '/core/gameplay/modelPerformance.js'
 import scales from '../scales.js'
+import { flightInPlace } from './helpers.js'
 
 /** Vis is seen from above at 10 px a metre: the stage draws its blocks so, x across and z down the view. */
 const pxPerMeter = scales.top
@@ -29,6 +30,8 @@ const put = (stage, body, view) => {
 const player = aircraftId => stage => {
   const { size, image } = fighterBomberPlane(aircraftId)
   const body = new FighterBomber({ size, performance: modelPerformance[aircraftId], ...at(stage, .5), clock: stage.session.clock })
+  body.setState('idle')
+  flightInPlace(stage, body, { move: () => fighterBomberModule.fighterBomber.cruise })
   playerControls(stage, input => new TopDownKeys(body, { input }), inputLayouts.fighterBomber)
   return put(stage, body, new FighterBomberSprite(body, { src: image, ...fromAbove(stage), roundArt: aircraftRoundArt.player }))
 }
@@ -37,6 +40,8 @@ const player = aircraftId => stage => {
 const enemyPlane = type => (stage, way, src = attackPlaneImages[type][0]) => {
   const body = new AttackPlane({ kind: { ...attackPlaneModule.attackPlaneKinds[type], size: enemyAircraftSize(src) },
     ...at(stage, .5), clock: stage.session.clock })
+  body.setState('idle')
+  flightInPlace(stage, body, { move: () => body.kind.speed })
   return put(stage, body, new AttackPlaneSprite(body, { src, ...fromAbove(stage), roundArt: aircraftRoundArt.enemy }))
 }
 

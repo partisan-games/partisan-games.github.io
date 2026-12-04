@@ -17,7 +17,7 @@ import PlaneKeys from '/core/gameplay/controllers/PlaneKeys.js'
 import { inputLayouts } from '/core/io/inputLayouts.js'
 import { playerControls } from '../playerControls.js'
 
-import { yawOf } from './helpers.js'
+import { yawOf, flightInPlace } from './helpers.js'
 import scales from '../scales.js'
 
 /** Za Trst draws its road at 20 px a metre. */
@@ -33,10 +33,12 @@ const put = (stage, body, view) => {
   return body
 }
 
-/** The partisans' Spitfire flies on at its airspeed, so the view follows it from the start; it flies on the game's controls. */
+/** The partisans' Spitfire flies on the game's controls; the view follows it from the start. */
 const spitfire = stage => {
   const body = new Potez({ kind: potezModule.planeKinds.spitfire, x: stage.width / 2 / stage.projection.pxPerMeter,
     y: stage.dummy.y, clock: stage.session.clock })
+  body.setState('idle')
+  flightInPlace(stage, body)
   playerControls(stage, input => new PlaneKeys(body, { input, bombKey: inputLayouts.potez.bombKey }), inputLayouts.potez)
   return put(stage, body, new PictureAircraftSprite(body, { picture: aircraftPictures.spitfire, ...views(stage) }))
 }

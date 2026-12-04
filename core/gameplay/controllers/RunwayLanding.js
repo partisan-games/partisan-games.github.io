@@ -1,9 +1,11 @@
+import { touchdown } from '../bodies/aircraft/planeStates.js'
+
 /**
  * A landing seen from above, in metres a second: how fast the plane flies to the near end of the runway, how fast it
  * touches down there, and how fast it climbs away, gaining speed each second; and the share of its height it loses or
- * gains each second.
+ * gains each second, as every plane's landing seen from above.
  */
-export const landing = { approach: 15, touchdown: 10, climb: 5, liftRate: .7 }
+export const landing = { approach: 15, touchdown: 10, climb: 5, liftRate: touchdown.liftRate }
 
 /**
  * Lands a plane seen from above on a runway that runs up the view (towards a smaller z), lets it stand and takes it off

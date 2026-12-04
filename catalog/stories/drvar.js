@@ -10,6 +10,7 @@ import TransportSprite, { transportArt } from '/core3d/actor/aircraft/TransportS
 import { loadPixelArt } from '/core3d/assets/pixelArt.js'
 import { requestModels } from '/core3d/assets/models.js'
 import Ju52, * as ju52Module from '/core3d/actor/aircraft/Ju52.js'
+import { flightInPlace } from './helpers.js'
 
 const game = gameTitles('drvar')
 
@@ -68,8 +69,9 @@ export const aircraft3d = [
     id: 'junkers-ju-52-model', name: 'Ju 52', game, block: ju52Module, stage: Stage3D,
     create: async stage => {
       await requestModels(ju52Module.models)
-      const body = new Transport({ y: 20 })
+      const body = new Transport({ y: 20, initial: 'idle' })
       stage.add(body, new Ju52(body))
+      flightInPlace(stage, body)
       return body
     },
   },
@@ -79,7 +81,8 @@ export const aircraft = [
   {
     id: 'junkers-ju-52', name: 'Ju 52', game, block: transportModule, stage: Stage3D, dimension: '2d',
     create: async stage => {
-      const body = new Transport({ x: -40, y: 20 })
+      const body = new Transport({ x: -40, y: 20, initial: 'idle' })
+      flightInPlace(stage, body)
       stage.add(body, new TransportSprite(body, { texture: await loadPixelArt(transportArt.picture), camera: stage.camera }))
       return body
     },

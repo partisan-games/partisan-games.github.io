@@ -6,7 +6,7 @@ import ActorAtlas from '../ActorAtlas.js'
 import { actorArt } from '../reinforcementArt.js'
 import DamageSmoke from '../effects/DamageSmoke.js'
 import AircraftGun from './AircraftGun.js'
-import { engineRunning } from '/core/gameplay/bodies/aircraft/parked.js'
+import { engineRunning } from '/core/gameplay/bodies/aircraft/planeStates.js'
 import { damageVisible } from '../wreckView.js'
 
 /** A crash burst is drawn this far above the ground, in pixels, so the fire stands on it. */

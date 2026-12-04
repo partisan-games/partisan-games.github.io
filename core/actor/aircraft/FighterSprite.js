@@ -2,7 +2,7 @@ import BodySprite from '/core/actor/BodySprite.js'
 import WorldPart from '/core/actor/WorldPart.js'
 import Explosion from '/core/actor/effects/Explosion.js'
 import AircraftGun from './AircraftGun.js'
-import { engineRunning } from '/core/gameplay/bodies/aircraft/parked.js'
+import { engineRunning } from '/core/gameplay/bodies/aircraft/planeStates.js'
 
 /**
  * The fighter is drawn as a plane, nose to the left, and its two blades, which spin by squeezing towards the hub and

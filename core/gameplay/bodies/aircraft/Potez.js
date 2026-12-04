@@ -6,6 +6,7 @@ import Bullet from '../projectiles/Bullet.js'
 import Bomb from '../projectiles/Bomb.js'
 import { turn } from '../../angles.js'
 import { advanceCrash, placeWreck, wreckImpact } from './wreck.js'
+import { mayEnter, touchdown } from './planeStates.js'
 
 /**
  * Airspeed in metres a second: at takeoff, the slowest and fastest flight, and the change a second of full throttle.
@@ -55,14 +56,26 @@ export const planeKinds = {
 export const rearGun = { reach: 19.5, cone: Math.PI / 3, reload: .2, swing: 4, mount: { ahead: .18, above: .61 }, length: .68 }
 
 /**
- * The plane stands on the ground (`idle`) until it takes off, flies (`move`), flies firing its front gun as it reloads
- * (`attack`), falls shot down and settles after impact (`falling`), then lies wrecked (`dead`). Firing and bombing
+ * The plane stands on the ground (`parked`) until it takes off, flies (`idle` or `move`), flies firing its front gun as it
+ * reloads (`attack`), glides down to the ground and rolls out there, for good (`land`), falls shot down and settles
+ * after impact (`falling`), then lies wrecked (`dead`). Firing and bombing
  * are also commands that go with flight. A falling plane has no health and cannot be controlled.
  */
 const states = {
   idle: {},
   move: {},
+  parked: {},
   attack: { update: plane => plane.shoot() },
+  land: {
+    update: (plane, dt) => {
+      if (!plane.isGrounded) plane.vy = -plane.airspeed * touchdown.glide
+      else {
+        plane.airspeed = Math.max(0, plane.airspeed - touchdown.brake * dt)
+        plane.vx = plane.airspeed
+        plane.across = 0
+      }
+    },
+  },
   // it keeps its airspeed as it starts to fall
   falling: {
     enter: plane => {
@@ -93,7 +106,7 @@ export default class Potez extends Body {
     solids = [], canFire = () => true, onBombImpact = () => {}, onGround = false, sink = 0, ceiling = plane.ceiling,
     ammo = plane.ammo, random = Math.random, view = null, ...rest } = {}) {
     super({ size: kind.size, health: kind.health, ...rest, states,
-      initial: onGround ? 'idle' : 'move', wreckState: true })
+      initial: onGround ? 'parked' : 'move', wreckState: true })
     Object.assign(this, { kind, groundAt, bounds, targets, fighters: kind.observer ? fighters : [], solids, canFire, sink })
     /** How high its engine takes it, in metres above the ground. */
     this.fullCeiling = ceiling
@@ -133,6 +146,7 @@ export default class Potez extends Body {
 
   /** Destruction starts the fall; `dead` is reached only after ground contact and settling. */
   setState(name) {
+    if (!mayEnter(this, name)) return
     if (name === 'wreck') {
       placeWreck(this)
       this.wrecked = true
@@ -189,9 +203,9 @@ export default class Potez extends Body {
 
   /** Climbs, nose up, below the ceiling; on the ground it takes off at takeoff speed. */
   climb(dt) {
-    if (this.atCeiling || this.dead) return
+    if (this.atCeiling || this.dead || this.state === 'land') return
     if (this.isGrounded) this.airspeed = Math.max(this.airspeed, airspeed.start)
-    if (this.state === 'idle') this.setState('move')
+    if (this.state === 'parked') this.setState('move')
     this.vy += flight.thrust * dt
     if (this.pitch >= 0 && this.pitch <= flight.maxTilt) this.pitch += flight.tiltRate * dt
     this.tilted = true

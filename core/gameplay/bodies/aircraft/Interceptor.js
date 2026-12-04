@@ -3,7 +3,7 @@ import Cooldown from '../../Cooldown.js'
 import ProjectilePool from '../projectiles/ProjectilePool.js'
 import Bullet from '../projectiles/Bullet.js'
 import { hits, toughness } from '../../durability.js'
-import { parked } from './parked.js'
+import { mayEnter, parked, touchdown } from './planeStates.js'
 
 /**
  * A fighter that hunts a bomber, in the bomber's own frame, where the world flows past: it closes at `speed` metres a
@@ -12,27 +12,28 @@ import { parked } from './parked.js'
  * `damage`; it is as tough as a fighter of `durability`.
  * Nearer than `breakAway` it pulls away, and comes round again once `reach` metres off; it keeps between `floor` and
  * `ceiling` metres above the ground. Shot down, it dives at `fall` metres a second, rolling `crashRoll` a second; set to
- * land, it glides down `glide` radians nose down and on the ground slows by `brake` metres a second each second.
+ * land, it glides down `glide` radians nose down and on the ground brakes as every plane does.
  * Flown by a player, it climbs or dives at up to `climb` radians.
  */
 export const interceptor = { speed: 45, turn: 1.2, range: 150, cone: .15, interval: .15, bulletSpeed: 160, life: 1.5,
   damage: { min: hits.machineGun.damage, max: hits.machineGun.damage }, breakAway: 30, reach: 220, floor: 12, ceiling: 140, fall: 18, crashRoll: 2,
-  glide: .15, brake: 6, climb: .5 }
+  glide: .15, climb: .5 }
 
 /** The rate at which a heading turns toward `to` from `from`, both in radians, the short way round. */
 const turnToward = (from, to) => Math.atan2(Math.sin(to - from), Math.cos(to - from))
 
+/** It flies straight on, wings level, holding its fire. */
+const straight = { update: (plane, dt) => plane.fly(0, dt) }
+
 const states = {
+  idle: straight,
+  move: straight,
   /** It stands parked. */
-  idle: parked,
-  /** It flies straight on, wings level, holding its fire. */
-  move: {
-    update: (plane, dt) => plane.fly(0, dt),
-  },
+  parked,
   /** It glides down to the ground and rolls to a stop, for good. */
   land: {
     update: (plane, dt) => {
-      if (!plane.airborne) plane.speed = Math.max(0, plane.speed - interceptor.brake * dt)
+      if (!plane.airborne) plane.speed = Math.max(0, plane.speed - touchdown.brake * dt)
       plane.fly(plane.airborne ? -interceptor.glide : 0, dt)
     },
   },
@@ -157,7 +158,7 @@ export default class Interceptor extends Body {
 
   /** Landing or shot down, it does not take off again; a landing plane can still be shot down. */
   setState(name) {
-    if (name === 'dead' || (this.alive && !this.landing)) super.setState(name)
+    if (mayEnter(this, name)) super.setState(name)
   }
 
   /** Fires a round along its nose if it has reloaded. */

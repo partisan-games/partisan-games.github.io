@@ -47,10 +47,14 @@ Naslovna animacija je režija postojećih aktera, kao nivo igre: raspored, kamer
 
 | Stanje | Ugovor |
 |---|---|
-| `idle` | Živ akter ne izvodi zadato kretanje ili napad. Ne zaustavlja automatski fiziku i inerciju. Avion u `idle` je parkiran: stoji, propeler miruje i motor se ne čuje; let je uvek `move`. |
+| `idle` | Živ akter ne izvodi zadato kretanje ili napad. Ne zaustavlja automatski fiziku i inerciju. Avion u `idle` leti pravo, bez manevra, a elisa mu se okreće; u katalogu leti u mestu, a u `move` preleće scenu (vlasnik, 4. 12. 2026). |
 | `move` | Izvodi kretanje svoje vrste: hod, vožnju, plovidbu ili let. |
 | `attack` | Izvodi napad svoje vrste; kretanje može trajati istovremeno. |
+| `parked` | Samo avion: stoji na zemlji, elisa miruje i motor se ne čuje. |
+| `land` | Samo avion: spušta se na zemlju i zaustavlja; posle toga ne poleće, ali može biti oboren. |
 | `dead` | Nepovratno je borbeno onesposobljen; nova instanca ili izričit reset vraćaju život. |
+
+Svi avioni imaju ista stanja i dugmad u katalogu: `idle`, `move`, `parked`, `land`, `attack` (samo naoružani) i `dead`, sa zajedničkim delom u [planeStates](../core/gameplay/bodies/aircraft/planeStates.js); stanja kroz koja avion prolazi sam (`extend`, `flown`, `falling`) nemaju dugme.
 
 Kretanje, stav i radnja oružja ostaju odvojeni podaci. `walk`, `run` i `drive` opisuju klip ili vrstu pokreta, a ne paralelna osnovna stanja.
 

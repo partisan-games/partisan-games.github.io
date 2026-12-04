@@ -31,3 +31,8 @@ test('a barrel that aims straight and up keeps its attack and its other shots, w
 test('an actor without an attack state retains its shot control', () => {
   assert.deepEqual(attackControls({ states: ['idle'], shots: { up: {} } }).shots, ['up'])
 })
+
+test('a plane shows the standard states, not those it passes through on its own', () => {
+  const controls = attackControls({ states: ['idle', 'move', 'parked', 'land', 'attack', 'extend', 'flown', 'falling', 'dead'] })
+  assert.deepEqual(controls.states, ['idle', 'move', 'parked', 'land', 'attack', 'dead'])
+})

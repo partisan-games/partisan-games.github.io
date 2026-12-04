@@ -208,7 +208,7 @@ const trains = Object.entries(trainModule.railwayCars).map(([kind, { name, narro
   },
 }))
 
-/** The ships of the war, each on the ground that stands for the water. */
+/** The guns of the war, each without its crew. */
 const guns3d = Object.entries(gunModule.guns).map(([id, { name, model }]) => ({
   id, name, game: 'Katalog', block: gunModule, stage: Stage3D, catalogGroup: ['Artiljerija'],
   create: async stage => {
@@ -219,6 +219,7 @@ const guns3d = Object.entries(gunModule.guns).map(([id, { name, model }]) => ({
   },
 }))
 
+/** The ships of the war, each on the ground that stands for the water. */
 const ships = Object.entries(shipModule.ships).map(([id, { name, model }]) => ({
   id, name, game: 'Katalog', block: shipModule, stage: Stage3D, catalogGroup: ['Brodovi'],
   create: async stage => {

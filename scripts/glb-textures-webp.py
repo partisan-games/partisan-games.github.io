@@ -1,8 +1,8 @@
 """Turn the pictures inside a GLB into WebP, read through EXT_texture_webp, which three.js loads by itself.
 
 A photo goes lossy at quality 90, its transparency kept whole; a picture of 256 colours or fewer, as pixel art, stays
-lossless. A picture WebP would not make smaller stays as it is. Run it last: the scripts that paint or shrink pictures
-write PNG again.
+lossless. A picture WebP would not make smaller stays as it is, and so does a file. Run it last: the scripts that
+paint or shrink pictures write PNG again.
 
 python -B scripts/glb-textures-webp.py model.glb [...]   (rewrites the files in place)
 """
@@ -66,6 +66,12 @@ if __name__ == '__main__':
         before = path.stat().st_size
         gltf, binary = glb.read(path)
         binary, count = converted(gltf, binary)
-        if count:
-            glb.write(path, gltf, weld.compacted(gltf, binary))
+        if not count:
+            continue
+        out = path.with_suffix('.webp.glb')
+        glb.write(out, gltf, weld.compacted(gltf, binary))
+        if out.stat().st_size < before:
+            out.replace(path)
             print(f'{name}: {count} pictures, {before} -> {path.stat().st_size}')
+        else:
+            out.unlink()

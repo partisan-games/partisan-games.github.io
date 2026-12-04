@@ -1,6 +1,6 @@
 import TopViewSprite from './TopViewSprite.js'
 import AircraftPropellers from './AircraftPropellers.js'
-import { engineRunning } from '/core/gameplay/bodies/aircraft/parked.js'
+import { engineRunning } from '/core/gameplay/bodies/aircraft/planeStates.js'
 import Sound from '/core/io/audio/SoundSource.js'
 
 /** The pictures each kind of attack plane is drawn as, one picked for each plane. */

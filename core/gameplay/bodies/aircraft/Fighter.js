@@ -6,7 +6,7 @@ import Bullet from '../projectiles/Bullet.js'
 import { turn } from '../../angles.js'
 import { advanceCrash, placeWreck } from './wreck.js'
 import { modelStatistics } from '../../modelStatistics.js'
-import { parked } from './parked.js'
+import { landing, mayEnter, parked } from './planeStates.js'
 
 /**
  * An enemy fighter: its level speed and the most it climbs or sinks, in metres a second; how far and how far off its
@@ -32,11 +32,13 @@ export const fighterKinds = {
 
 /**
  * A fighter flies on at the velocity it is steered to, its nose along its path; set to fire, it also fires along its
- * nose as often as its guns let it; shot down, it falls and crashes.
+ * nose as often as its guns let it; set to land, it glides down and rolls to a stop; shot down, it falls and crashes.
  */
 const states = {
-  idle: parked,
+  idle: {},
   move: {},
+  parked,
+  land: landing(() => fighter.speed),
   attack: { update: plane => plane.shoot() },
   dead: {},
 }
@@ -66,6 +68,7 @@ export default class Fighter extends Body {
   }
 
   setState(name) {
+    if (!mayEnter(this, name)) return
     if (name === 'wreck' && this.states.includes(name)) placeWreck(this)
     super.setState(name)
   }

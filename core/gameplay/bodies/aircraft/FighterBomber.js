@@ -5,17 +5,18 @@ import ProjectilePool from '../projectiles/ProjectilePool.js'
 import Bullet from '../projectiles/Bullet.js'
 import { hullEntry } from '../projectiles/hits.js'
 import { durability, hits, toughness } from '../../durability.js'
-import { parked } from './parked.js'
+import { landingFromAbove, mayEnter, parked } from './planeStates.js'
 
 /**
  * A fighter-bomber seen from above, measured from the earlier pixel plane at 10 px a metre and 60 frames a second:
  * the push of a key in metres a second squared and the share of that speed kept each second; seconds between shots
  * and the bullet speed; the bombs it starts with; the damage flying into a plane deals to each of them, a third of a
  * fighter's health, and the seconds it is safe after that. It is as tough as a fighter of `durability`, and each of its
- * bullets deals a machine-gun round's damage times its model's firepower.
+ * bullets deals a machine-gun round's damage times its model's firepower. It flies on at `cruise` metres a second, as
+ * fast as Vis moves the world past it: 150 px a second at its 14 px a metre.
  */
 export const fighterBomber = {
-  thrust: 186, keep: .9 ** 60, reload: .1, bulletSpeed: 100, bombs: 3,
+  cruise: 150 / 14, thrust: 186, keep: .9 ** 60, reload: .1, bulletSpeed: 100, bombs: 3,
   crash: { damage: durability.fighter.health / 3, shield: 1 },
 }
 /**
@@ -30,10 +31,15 @@ export const fireLevels = [
   [{ across: 0, angle: -.33 }, { across: 0, angle: 0 }, { across: 0, angle: .33 }],
 ]
 
-/** The plane flies as it is steered; set to attack, it also fires as often as it reloads; or it is shot down. */
+/**
+ * The plane flies as it is steered; set to attack, it also fires as often as it reloads; set to land, it sinks to the
+ * ground where it is, its way the world's; or it is shot down.
+ */
 const states = {
-  idle: parked,
+  idle: {},
   move: {},
+  parked,
+  land: landingFromAbove(() => 0),
   attack: { update: plane => plane.shoot() },
   dead: {},
 }
@@ -74,6 +80,10 @@ export default class FighterBomber extends Body {
   /** It faces up the view. */
   get forward() {
     return 1
+  }
+
+  setState(name) {
+    if (mayEnter(this, name)) super.setState(name)
   }
 
   /** Under half its energy it smokes. */

@@ -20,7 +20,7 @@ import PictureAircraftSprite, { aircraftPictures } from '/core/actor/aircraft/Pi
 import FlakSprite from '/core/actor/artillery/FlakSprite.js'
 import PotezSprite, { markings } from '/core/actor/aircraft/PotezSprite.js'
 import { groundUnitLooks as kinds } from '/core/actor/groundUnitLooks.js'
-import { yawOf, levelFighter } from './helpers.js'
+import { yawOf, levelFighter, flightInPlace } from './helpers.js'
 import scales from '../scales.js'
 /** Where a block stands or flies on the stage, in metres: the middle of the view, `height` above the ground. */
 const middle = (stage, height = 0) => ({ x: stage.width / 2 / stage.projection.pxPerMeter, y: height })
@@ -55,25 +55,30 @@ const fighter = (stage, way) => levelFighter(stage, way, { view: (body, views) =
 
 /** The Ju 87 flies at its height, high enough to dive on the ground below it. */
 const diveBomber = (stage, way) => {
-  const body = new DiveBomber({ ...middle(stage, 12.86), yaw: yawOf(way) })
+  const body = new DiveBomber({ ...middle(stage, 12.86), yaw: yawOf(way), initial: 'idle' })
+  flightInPlace(stage, body)
   return put(stage, body, new DiveBomberSprite(body, views(stage)))
 }
 
 /** The He 111 flies level high above the ground, where its bombs fall on the stand-in when it is set to fire. */
 const levelBomber = (stage, way) => {
-  const body = new LevelBomber({ ...middle(stage, 20), yaw: yawOf(way) })
+  const body = new LevelBomber({ ...middle(stage, 20), yaw: yawOf(way), initial: 'idle' })
+  flightInPlace(stage, body)
   return put(stage, body, new PictureAircraftSprite(body, { picture: aircraftPictures.he111, ...views(stage) }))
 }
 
 /** The Storch flies low and slow. */
 const scout = (stage, way) => {
-  const body = new Scout({ ...middle(stage, 9), yaw: yawOf(way) })
+  const body = new Scout({ ...middle(stage, 9), yaw: yawOf(way), initial: 'idle' })
+  flightInPlace(stage, body)
   return put(stage, body, new PictureAircraftSprite(body, { picture: aircraftPictures.storch, ...views(stage) }))
 }
 
-/** The plane flies on at its airspeed, so the view follows it from the start; it flies on the game's controls. */
+/** The plane flies on the game's controls; the view follows it from the start. */
 const plane = (stage, way, src) => {
   const body = new Potez({ ...middle(stage, stage.dummy.y), clock: stage.session.clock })
+  body.setState('idle')
+  flightInPlace(stage, body)
   playerControls(stage, input => new PlaneKeys(body, { input, bombKey: inputLayouts.potez.bombKey }), inputLayouts.potez)
   return put(stage, body, new PotezSprite(body, { src, ...views(stage) }))
 }

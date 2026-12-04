@@ -1,7 +1,13 @@
+import { fighterBomber } from '/core/gameplay/bodies/aircraft/FighterBomber.js'
 import { viewport } from '/core/io/canvas2d.js'
+/** How many pixels a metre of the sky is drawn. */
+const pxPerMeter = 14
+
 /** The numbers of the vis game, its waves and its enemy kinds; each block keeps its own in its module. */
 export const settings = {
-  scrollSpeed: 150, // px per second: the sea, the island and the base
+  pxPerMeter,
+  // px per second: the sea, the island and the base flow past the planes as they fly on
+  scrollSpeed: fighterBomber.cruise * pxPerMeter,
   clouds: 3,
   restTime: 4, // seconds the plane stands on an airfield on the way before it takes off
   engineVolume: .3, // of the game volume, a hum under the guns

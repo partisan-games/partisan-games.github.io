@@ -4,26 +4,28 @@ import ProjectilePool from '../projectiles/ProjectilePool.js'
 import FallingBomb, { fallingBomb } from '../projectiles/FallingBomb.js'
 import { bombPull } from '../projectiles/Bomb.js'
 import { toughness } from '../../durability.js'
-import { parked } from './parked.js'
+import { mayEnter, parked, touchdown } from './planeStates.js'
 
 /**
  * Measured from the earlier warplane, which flew on into the screen while the world came at it: its `speed` in
  * metres a second, its cruising `height` and the seconds between bombs. Steered, it takes up its new
  * speed across or up by `steering`, and down to none by `braking`, each a second; it banks as it moves across, up to
- * `maxRoll`, by `banking` a second. Landing, it sinks at `sink` of its speed and brakes `brake` metres a second each
- * second on the ground; shot down, it rolls over by `crashRoll` a second.
+ * `maxRoll`, by `banking` a second. Landing, it sinks at `sink` of its speed and brakes on the ground as every plane
+ * does; shot down, it rolls over by `crashRoll` a second.
  */
 export const warplane = { speed: 40, height: 60, reload: .5, steering: 12, braking: 18, banking: 6,
-  maxRoll: Math.PI / 6, sink: .5, brake: 3, crashRoll: .375 }
+  maxRoll: Math.PI / 6, sink: .5, crashRoll: .375 }
 
 /** A model as the plain warplane, a bomber: its speed, firepower and rate of bombs as shares, and its toughness. */
 const plainPerformance = { speed: 1, ...toughness('bomber'), firepower: 1, bombRate: 1 }
 
-/** It stands parked, flies, comes down to land, or is shot down. */
+/** It flies, stands parked, comes down to land, drops its bombs as fast as it reloads, or is shot down. */
 const states = {
-  idle: parked,
+  idle: {},
   move: {},
+  parked,
   land: {},
+  attack: { update: plane => plane.dropBomb() },
   dead: {},
 }
 
@@ -55,7 +57,7 @@ export default class Warplane extends Body {
 
   /** Landing or shot down, it does not take off again; a landing plane can still be shot down. */
   setState(name) {
-    if (name === 'dead' || (this.alive && !this.landing)) super.setState(name)
+    if (mayEnter(this, name)) super.setState(name)
   }
 
   /** Moves across (1 to its right) and up (1) until steered again. */
@@ -113,8 +115,8 @@ export default class Warplane extends Body {
       if (this.airborne) {
         this.y = Math.max(this.groundAt(this.x, this.z) + this.size.height * 2 / 3, this.y - this.speed * warplane.sink * dt)
         if (this.dead) this.roll -= warplane.crashRoll * dt
-      } else this.speed = Math.max(0, this.speed - warplane.brake * dt)
-    } else if (this.state !== 'idle') {
+      } else this.speed = Math.max(0, this.speed - touchdown.brake * dt)
+    } else if (this.state !== 'parked') {
       // its right, flying into the screen, is +x
       this.move('x', this.steering.across * this.speed, dt, -this.limit, this.limit)
       this.move('y', this.steering.climb * this.speed * .5, dt, this.heights.min, this.heights.max)

@@ -4078,6 +4078,27 @@
          "folders": []
         },
         {
+         "name": "flak-88",
+         "files": [
+          ["model.glb",0.1]
+         ],
+         "folders": []
+        },
+        {
+         "name": "flakvierling-38",
+         "files": [
+          ["model.glb",0.2]
+         ],
+         "folders": []
+        },
+        {
+         "name": "m116-howitzer",
+         "files": [
+          ["model.glb",0.4]
+         ],
+         "folders": []
+        },
+        {
          "name": "skoda-149",
          "files": [
           ["model.glb",0.8]

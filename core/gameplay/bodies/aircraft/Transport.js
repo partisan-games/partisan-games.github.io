@@ -1,5 +1,6 @@
 import Body from '../Body.js'
 import { modelStatistics } from '../../modelStatistics.js'
+import { landing, mayEnter, parked } from './planeStates.js'
 
 /**
  * The Ju 52 of the drop: about 180 km/h over the drop zone, in metres a second, and its length, height and span in
@@ -7,7 +8,8 @@ import { modelStatistics } from '../../modelStatistics.js'
  */
 export const transport = { speed: 50, size: { length: 18.9, height: 5.8, width: 29.25 } }
 
-const states = { idle: {}, move: {}, dead: {} }
+/** It flies on, stands parked, glides down to land and rolls to a stop, or is shot down and falls. */
+const states = { idle: {}, move: {}, parked, land: landing(plane => plane.speed), dead: {} }
 
 /**
  * A transport plane flying straight and level the way its `yaw` points. Over the drop zone, from `drop.from` to
@@ -31,8 +33,7 @@ export default class Transport extends Body {
   }
 
   setState(name) {
-    if (this.dead && name !== 'dead') return
-    super.setState(name)
+    if (mayEnter(this, name)) super.setState(name)
   }
 
   update(dt) {
@@ -51,7 +52,11 @@ export default class Transport extends Body {
       }
       return
     }
-    if (this.state === 'idle') {
+    if (this.state === 'land') {
+      super.update(dt)
+      return
+    }
+    if (this.state === 'parked') {
       this.vx = this.vy = this.vz = 0
       super.update(dt)
       return

@@ -35,8 +35,7 @@ import { uiTexts } from '/ui/texts.js'
 const text = texts.vis
 
 const { scrollSpeed: speed, clouds, restTime, engineVolume } = settings
-/** How many pixels a metre of the sky is drawn. */
-const pxPerMeter = 14
+const { pxPerMeter } = settings
 const distanceScale = 10 / pxPerMeter
 /**
  * The game's rules for the players: the seconds a plane is safe as it takes off into a new stage; the share of its

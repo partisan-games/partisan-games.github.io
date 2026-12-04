@@ -1,6 +1,7 @@
 import { loadedModel } from '/core3d/assets/models.js'
 import { Group, Vector3 } from 'three'
 import { Smoke } from '/core3d/Particles.js'
+import { engineRunning } from '/core/gameplay/bodies/aircraft/planeStates.js'
 
 export const ju52Model = {
   file: 'aircraft/ju52/model.glb',
@@ -46,7 +47,7 @@ export default class Ju52 {
   update(dt, t) {
     const { body } = this
     this.place()
-    if (body.alive && body.state !== 'idle')
+    if (engineRunning(body))
       this.propellers.forEach(pivot => pivot.rotateX(-30 * dt))
     if ((body.hitsTaken || body.dead) && !this.smoke) {
       this.smoke = new Smoke({ num: 120, size: .65 })

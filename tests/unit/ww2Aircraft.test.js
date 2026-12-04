@@ -26,7 +26,7 @@ test('every pool plane is flown in the catalogue, holding its fire, its propelle
     const stage = { controllers: [], session: { clock: new GameClock(), scope: { add: fn => cleanup.push(fn) } }, add() {} }
     const body = await aircraft.find(story => story.id === id).create(stage)
     assert.ok(body.states.includes('attack'), id)
-    assert.equal(body.state, 'move', `${id} holds its fire until told`)
+    assert.equal(body.state, 'idle', `${id} flies on at rest, holding its fire until told`)
     const mesh = loadedModel(description.model), box = new THREE.Box3().setFromObject(mesh, true)
     for (const name of description.propellerNames) {
       const propeller = new THREE.Box3().setFromObject(mesh.getObjectByName(name), true)

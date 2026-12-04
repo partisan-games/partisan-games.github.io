@@ -33,6 +33,7 @@ import GunHit from '/core3d/actor/artillery/GunHit.js'
 import FieldGunDamage from '/core3d/actor/artillery/FieldGunDamage.js'
 import EnemyGun, * as enemyGunModule from '/core3d/actor/artillery/EnemyGun.js'
 import EnemyGunModel from '/core3d/actor/artillery/EnemyGunModel.js'
+import { flightInPlace } from './helpers.js'
 
 /** Seconds the loaded field gun waits before it recoils. */
 const firingPause = 1
@@ -42,12 +43,24 @@ const firingPause = 1
  */
 const circling = { turn: .4, ahead: 40, above: 25, across: 15 }
 
+/** A gun's crew shown or not, a look of the gun (owner, 2026-12-04). */
+const crewLooks = [{ id: 'sa-posadom', name: 'Sa posadom', value: true }, { id: 'bez-posade', name: 'Bez posade', value: false }]
+
+/** Shows the crew `members` as the look `shown` says, and again on each other look, on the same gun. */
+function optionalCrew(stage, members, shown) {
+  const show = value => {
+    for (const { mesh } of members) mesh.visible = value !== false
+  }
+  show(shown)
+  stage.setLook = show
+}
+
 /**
  * The field gun of Battle for Jablanica with its crew, facing the camera's right; it does not fire a shell here. Here
  * its health is the gun's own, not its crew's as in the game: destroyed, it lies broken and charred, and its crew,
  * whom only a hit on the crew brings down, kneels on beside the wreck.
  */
-const fieldGun = async stage => {
+const fieldGun = async(stage, _way, crewShown) => {
   await requestModels([...cannonModule.models, ...crewModels], { parallelAnimations: true })
   const { body, model } = makeCharacter(cannonModule.description, { yaw: Math.PI / 2 })
   const hit = new GunHit(body, model.mesh, { detailed: true })
@@ -72,13 +85,14 @@ const fieldGun = async stage => {
   // added with the gun, as a stage given only objects without a mesh hands three.js nothing to add; the drill goes
   // before the gun's model, so the crew is off a destroyed gun before the model draws it as a wreck
   stage.add(body, drill, model, hit, { update: dt => damage.update(dt), end: () => damage.end() })
+  optionalCrew(stage, drill.crew.members, crewShown)
   return body
 }
 
 /**
  * A fighter of `plane`'s module flying on in place, as the bombers do, at an unseen stand-in for the bomber ahead of it and off to its side:
- * attacking, it turns at the stand-in and fires when it has it in its sights; pulling away or moving, it flies on;
- * landing, it glides down and rolls to a stop; shot down, it falls.
+ * attacking, it turns at the stand-in and fires when it has it in its sights, pulling away or flown it stays in place;
+ * moving, it flies on across the stage; landing, it glides down and rolls to a stop; shot down, it falls.
  */
 const fighter = plane => async stage => {
   await requestModels(plane.models, { parallelAnimations: true })
@@ -87,9 +101,14 @@ const fighter = plane => async stage => {
   const { body, model, guns } = makeInterceptor(plane.description,
     { target: standIn, clock: stage.session.clock, ...place, y: 20 })
   stage.add(body, model, guns)
-  // it holds its fire until told, by Space or its attack button
-  body.setState('move')
-  stage.controllers.push({ update: () => Object.assign(body, place) })
+  // at rest it flies on, holding its fire until told, by Space or its attack button
+  body.setState('idle')
+  flightInPlace(stage, body)
+  let held = null
+  stage.add({ update: () => {
+    if (['attack', 'extend', 'flown'].includes(body.state)) Object.assign(body, held ??= { x: body.x, z: body.z })
+    else held = null
+  } })
   // the game's keys fly it as the warplanes are flown, and Space fires its guns
   playerControls(stage, input => new WarplaneKeys(body, input, { attack: () => body.fire() }), inputLayouts.warplane)
   return body
@@ -103,6 +122,9 @@ const fighter = plane => async stage => {
 const bomber = (plane, looks) => async(stage, _way, look) => {
   await requestModels(plane.models, { parallelAnimations: true })
   const { body, model } = makeWarplane(plane.description, { clock: stage.session.clock, height: 20, limit: 10, z: -12 })
+  body.setState('idle')
+  // its game moves the world past it
+  flightInPlace(stage, body, { move: () => body.speed, land: () => body.speed })
   if (looks) {
     stage.setLook = await looks(model.mesh, stage.session.scope)
     stage.setLook(look)
@@ -155,7 +177,7 @@ export const aircraft = [
 const germanCrewman = { ...germanRifleman.model, animDict: { dead: 'Crouch Death' } }
 
 /** The crew demonstrates the drill in the catalog. The gun's target stays outside the preview. */
-const germanGun = async stage => {
+const germanGun = async(stage, _way, crewShown) => {
   await requestModels([...cannonModule.models, cannonModule.hitModel, cannonModule.wreckModel, germanCrewman], { parallelAnimations: true })
   const visual = loadedModel(cannonModule.models[0]).clone(true)
   const damaged = loadedModel(cannonModule.hitModel).clone(true)
@@ -186,20 +208,22 @@ const germanGun = async stage => {
   } }
   drill.update(0)
   stage.add(gun, model, drill)
+  optionalCrew(stage, crew.members, crewShown)
   return gun
 }
 
 export const artillery = [
   { id: 'poljski-top-3d', name: 'Poljski top', game: gameTitles('jablanica'), block: cannonModule, stage: Stage3D,
-    create: fieldGun },
+    looks: crewLooks, create: fieldGun },
   { id: 'nemacki-top-kraljevo', name: 'Nemački top', game: gameTitles('kraljevo'), block: enemyGunModule, stage: Stage3D,
-    create: germanGun },
+    looks: crewLooks, create: germanGun },
   { id: 'minobacac-81-3d', name: 'Italijanski minobacač', game: gameTitles('jablanica'),
-    block: mortarModule, stage: Stage3D, create: async stage => {
+    block: mortarModule, stage: Stage3D, looks: crewLooks, create: async(stage, _way, crewShown) => {
       await requestModels(mortarModule.models, { parallelAnimations: true })
       const block = new mortarModule.default()
       block.mesh.rotation.y = .95
       stage.add(block)
+      optionalCrew(stage, block.members, crewShown)
       return block
     } },
 ]

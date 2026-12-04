@@ -4,7 +4,7 @@ import ProjectilePool from '../projectiles/ProjectilePool.js'
 import Bullet from '../projectiles/Bullet.js'
 import { hullEntry } from '../projectiles/hits.js'
 import { hits, toughness } from '../../durability.js'
-import { parked } from './parked.js'
+import { landingFromAbove, mayEnter, parked } from './planeStates.js'
 
 /** Its bullets' speed in metres a second. */
 export const attackPlane = { bulletSpeed: 35 }
@@ -24,12 +24,14 @@ export const attackPlaneKinds = {
 }
 
 /**
- * The plane flies where it is put; set to fire, it also fires where it aims as often as its guns reload; shot down, it
- * flies on straight ahead.
+ * The plane flies where it is put; set to fire, it also fires where it aims as often as its guns reload; set to land, it
+ * sinks to the ground and rolls to a stop; shot down, it flies on straight ahead.
  */
 const states = {
-  idle: parked,
+  idle: {},
   move: {},
+  parked,
+  land: landingFromAbove(plane => plane.kind.speed),
   attack: { update: plane => plane.shoot() },
   dead: {
     enter: plane => {
@@ -58,6 +60,10 @@ export default class AttackPlane extends Body {
 
   get forward() {
     return 1
+  }
+
+  setState(name) {
+    if (mayEnter(this, name)) super.setState(name)
   }
 
   /** Turns its nose to `yaw`; the boss keeps its nose down. */

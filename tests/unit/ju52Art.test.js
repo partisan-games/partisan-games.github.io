@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import Body from '/core/gameplay/bodies/Body.js'
 import Transport from '/core/gameplay/bodies/aircraft/Transport.js'
 import Parachutist from '/core/gameplay/bodies/characters/Parachutist.js'
 import { createPageElements } from './helpers/dom.js'
@@ -58,11 +59,11 @@ test('the catalog transport rotates three shafts and shows damage without spawni
   } }
   const body = await aircraft3d[0].create(stage)
   assert.ok(body instanceof Transport)
-  assert.deepEqual(body.states, ['idle', 'move', 'dead'])
+  assert.deepEqual(body.states, ['idle', 'move', 'parked', 'land', 'dead'])
   const model = objects.find(object => object instanceof Ju52)
   assert.equal(model.propellers.length, 3)
   const shafts = model.propellers.map(pivot => pivot.getWorldPosition(new THREE.Vector3()))
-  body.setState('idle')
+  body.setState('parked')
   model.update(.1)
   assert.ok(model.propellers.every(pivot => pivot.rotation.x === 0))
   body.setState('move')
@@ -80,7 +81,7 @@ test('the catalog transport rotates three shafts and shows damage without spawni
   assert.ok(other.propellers.every(pivot => pivot.rotation.x === 0))
   for (let i = 0; i < 120; i++) objects.forEach(object => object.update?.(1 / 30, i / 30))
   assert.equal(objects.filter(object => object instanceof Parachutist).length, 0)
-  assert.equal(objects.length, 2, 'only the plane body and its view belong on this stage')
+  assert.equal(objects.filter(object => object instanceof Body || object.mesh).length, 2, 'only the plane body and its view belong on this stage')
   body.takeHit(10)
   model.update(.1)
   assert.ok(model.smoke)

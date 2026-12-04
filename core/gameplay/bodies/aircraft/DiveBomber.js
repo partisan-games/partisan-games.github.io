@@ -2,7 +2,7 @@ import Body from '../Body.js'
 import Bomb from '../projectiles/Bomb.js'
 import { advanceCrash, placeWreck } from './wreck.js'
 import { toughness } from '../../durability.js'
-import { parked } from './parked.js'
+import { landing, mayEnter, parked } from './planeStates.js'
 
 /**
  * A Ju 87: its level speed, faster than a plane takes off, and its speed straight down, in metres a second; how fast
@@ -21,11 +21,16 @@ const speedAt = pitch => diveBomber.speed + (diveBomber.diveSpeed - diveBomber.s
 
 /**
  * A Ju 87 flies level at its height; set to fire, it dives on the point it aims at, lets its one bomb go as soon as
- * it would fall there, pulls up and climbs back; shot down, it falls and crashes.
+ * it would fall there, pulls up and climbs back; set to land, it glides down and rolls to a stop; shot down, it falls
+ * and crashes.
  */
+const cruising = { update: (plane, dt) => plane.cruise(dt) }
+
 const states = {
-  idle: parked,
-  move: { update: (plane, dt) => plane.cruise(dt) },
+  idle: cruising,
+  move: cruising,
+  parked,
+  land: landing(() => diveBomber.speed),
   attack: {
     update: (plane, dt) => {
       if (plane.loaded && plane.aim) plane.dive(dt)
@@ -59,7 +64,7 @@ export default class DiveBomber extends Body {
   }
 
   setState(name) {
-    if (this.dead && name !== 'dead' && name !== 'wreck') return
+    if (!mayEnter(this, name)) return
     if (name === 'wreck') placeWreck(this)
     super.setState(name)
   }
