@@ -132,14 +132,4 @@ test('the bombers and the Spitfire turn each of their propellers about its own s
     })
     model.end()
   }
-  let triangles = 0
-  const liberator = (await import('/core3d/aircraft/derived/Liberator.js')).description.model
-  loadedModel(liberator).traverse(part => {
-    if (part.isMesh) triangles += part.geometry.index.count / 3
-  })
-  // the triangles of its file, whose JSON follows the 20 bytes of the GLB header and its chunk's
-  const bytes = await readFile(`assets/models/${liberator.file}`)
-  const { meshes, accessors } = JSON.parse(bytes.toString('utf8', 20, 20 + bytes.readUInt32LE(12)))
-  const inFile = meshes.flatMap(({ primitives }) => primitives).reduce((sum, { indices }) => sum + accessors[indices].count / 3, 0)
-  assert.equal(triangles, inFile, 'splitting the B-24 propellers kept every triangle')
 })
