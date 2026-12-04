@@ -53,7 +53,7 @@ test('the catalog transport rotates three shafts and shows damage without spawni
   const { aircraft3d } = await import('/catalog/stories/drvar.js')
   const { default: Ju52 } = await import('/core3d/actor/aircraft/Ju52.js')
   const scene = new THREE.Scene(), objects = []
-  const stage = { add(...added) {
+  const stage = { addBehind() {}, add(...added) {
     objects.push(...added)
     added.forEach(object => object.mesh && scene.add(object.mesh))
   } }

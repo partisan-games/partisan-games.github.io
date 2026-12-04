@@ -26,19 +26,27 @@ export function levelFighter(stage, way, { kind, view }) {
 /**
  * A plane in the catalogue flies on in place at rest (`idle`), its propeller turning, and across the stage as it moves
  * (owner, 2026-12-04). One whose game moves the world past it instead flies on its way at `ways[state]()` metres a
- * second in the states `ways` names.
+ * second in the states `ways` names; in the states `still` names it stays wholly where it entered them.
  */
-export function flightInPlace(stage, body, ways = {}) {
-  let held = null
-  stage.add({
+export function flightInPlace(stage, body, ways = {}, still = []) {
+  let held = null, heldIn = null
+  // it runs before the plane moves, taking back the step the plane is about to make, so no model ever draws that step
+  stage.addBehind({
     update(dt) {
       const heading = { x: Math.cos(body.yaw), z: -Math.sin(body.yaw) }
-      if (body.state === 'idle') {
+      const step = { x: (body.vx ?? 0) * dt, z: (body.vz ?? 0) * dt }
+      if (heldIn !== body.state) held = null
+      heldIn = body.state
+      if (still.includes(body.state)) {
         held ??= { x: body.x, z: body.z }
-        const ahead = (body.x - held.x) * heading.x + (body.z - held.z) * heading.z
+        body.x = held.x - step.x
+        body.z = held.z - step.z
+      } else if (body.state === 'idle') {
+        held ??= { x: body.x, z: body.z }
+        const ahead = (body.x + step.x - held.x) * heading.x + (body.z + step.z - held.z) * heading.z
         body.x -= heading.x * ahead
         body.z -= heading.z * ahead
-      } else held = null
+      }
       const speed = ways[body.state]?.() ?? 0
       body.x += heading.x * speed * dt
       body.z += heading.z * speed * dt

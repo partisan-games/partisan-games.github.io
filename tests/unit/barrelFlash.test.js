@@ -5,7 +5,7 @@ import { createPageElements } from './helpers/dom.js'
 
 test('a big barrel flashes out of its muzzle along the barrel from the frame of its shot, follows it and goes out', async() => {
   createPageElements()
-  const { default: BarrelFlash, flashTime } = await import('/core3d/actor/BarrelFlash.js')
+  const { default: BarrelFlash, flashTime, barrelFlashes } = await import('/core3d/actor/BarrelFlash.js')
   const flash = new BarrelFlash()
   flash.update(1 / 30)
   assert.equal(flash.mesh.visible, false, 'no flash before a shot')
@@ -21,7 +21,9 @@ test('a big barrel flashes out of its muzzle along the barrel from the frame of 
   const { position } = flash.mesh.geometry.attributes
   for (let i = 0; i < position.count; i++) {
     const fire = flash.mesh.localToWorld(new THREE.Vector3().fromBufferAttribute(position, i)).sub(muzzle)
-    assert.ok(fire.x > 0 && Math.hypot(fire.y, fire.z) < fire.x, 'the fire leaves ahead along the barrel, not around it')
+    // at the muzzle it is as wide as its mouth, and it widens no faster than it reaches ahead
+    assert.ok(fire.x > 0 && Math.hypot(fire.y, fire.z) < fire.x + barrelFlashes.cannon.spread / 2,
+      'the fire leaves ahead along the barrel, not around it')
   }
 
   const moved = new THREE.Vector3(1, 2, 4)

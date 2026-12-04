@@ -25,7 +25,7 @@ test('the Bf 109 in the catalogue shows its states and is flown and fired with t
   const { aircraft } = await import('/catalog/stories/objects3d.js')
   const { default: GameClock } = await import('/core/runtime/GameClock.js')
   const clock = new GameClock(), cleanup = []
-  const stage = { controllers: [], session: { clock, scope: { add: fn => cleanup.push(fn) } }, add() {} }
+  const stage = { controllers: [], session: { clock, scope: { add: fn => cleanup.push(fn) } }, add() {}, addBehind() {} }
   t.after(() => cleanup.reverse().forEach(fn => fn()))
   const story = aircraft.find(({ id }) => id === 'lovac-bf-109-3d')
   assert.equal(story.name, 'Bf 109')
@@ -73,7 +73,7 @@ test('the catalogue bombers switch paint on the same model and propellers', asyn
     assert.equal(look.id, first)
     const cleanup = []
     let view
-    const stage = { controllers: [], session: { clock: new GameClock(), scope: { add: fn => cleanup.push(fn) } },
+    const stage = { controllers: [], session: { clock: new GameClock(), scope: { add: fn => cleanup.push(fn) } }, addBehind() {},
       add(_body, model) {
         view = model
       } }
@@ -115,7 +115,7 @@ test('the catalogue bombers switch paint on the same model and propellers', asyn
   assert.equal(look.id, 'original')
   const release = []
   let liberator
-  const stage = { controllers: [], session: { clock: new GameClock(), scope: { add: fn => release.push(fn) } },
+  const stage = { controllers: [], session: { clock: new GameClock(), scope: { add: fn => release.push(fn) } }, addBehind() {},
     add(_body, model) {
       liberator = model
     } }

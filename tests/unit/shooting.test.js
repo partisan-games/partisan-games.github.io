@@ -324,6 +324,8 @@ test('Bunker: a grenade destroys a mine its burst reaches, which then no longer 
   gunner.canFire = () => false
   const [mina] = scene.mine.splice(0)
   scene.mine.push(mina)
+  // laid at random, it could lie under him from the start
+  Object.assign(mina, { x: -1000, y: -1000 })
   await play(scene, .1)
   Object.assign(player, { vx: 0, vz: 0, yaw: 0 })
   // the mine lies where the grenade will land

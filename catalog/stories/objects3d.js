@@ -103,12 +103,7 @@ const fighter = plane => async stage => {
   stage.add(body, model, guns)
   // at rest it flies on, holding its fire until told, by Space or its attack button
   body.setState('idle')
-  flightInPlace(stage, body)
-  let held = null
-  stage.add({ update: () => {
-    if (['attack', 'extend', 'flown'].includes(body.state)) Object.assign(body, held ??= { x: body.x, z: body.z })
-    else held = null
-  } })
+  flightInPlace(stage, body, {}, ['attack', 'extend', 'flown'])
   // the game's keys fly it as the warplanes are flown, and Space fires its guns
   playerControls(stage, input => new WarplaneKeys(body, input, { attack: () => body.fire() }), inputLayouts.warplane)
   return body

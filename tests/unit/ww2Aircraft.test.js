@@ -23,7 +23,7 @@ test('every pool plane is flown in the catalogue, holding its fire, its propelle
   t.after(() => cleanup.reverse().forEach(fn => fn()))
   for (const [id, plane] of Object.entries(pool).map(([id, plane]) => [`${id}-3d`, plane])) {
     const { description } = plane
-    const stage = { controllers: [], session: { clock: new GameClock(), scope: { add: fn => cleanup.push(fn) } }, add() {} }
+    const stage = { controllers: [], session: { clock: new GameClock(), scope: { add: fn => cleanup.push(fn) } }, add() {}, addBehind() {} }
     const body = await aircraft.find(story => story.id === id).create(stage)
     assert.ok(body.states.includes('attack'), id)
     assert.equal(body.state, 'idle', `${id} flies on at rest, holding its fire until told`)

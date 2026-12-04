@@ -7,8 +7,22 @@ import GameClock from '/core/runtime/GameClock.js'
 /** A catalogue stage with nothing but its updates. */
 const stageOf = () => {
   const objects = []
-  return { add: (...added) => objects.push(...added), update: dt => objects.forEach(object => object.update(dt)) }
+  return { add: (...added) => objects.push(...added), addBehind: (...added) => objects.unshift(...added),
+    update: dt => objects.forEach(object => object.update(dt)) }
 }
+
+test('a plane flying on in place shows still to the model drawn after it, frames long or short', () => {
+  const stage = stageOf()
+  const body = new Fighter({ x: 10, y: 20, clock: new GameClock() })
+  body.steer(15, 0)
+  body.setState('idle')
+  const seen = []
+  stage.add(body, { update: () => seen.push(body.x) })
+  flightInPlace(stage, body)
+  for (let i = 0; i < 30; i++) stage.update(i % 2 ? 1 / 20 : 1 / 60)
+  const shown = seen.slice(1)
+  assert.ok(Math.max(...shown) - Math.min(...shown) < 1e-6, `it shakes by ${Math.max(...shown) - Math.min(...shown)} m`)
+})
 
 test('a plane in the catalogue flies on in place at rest and across the stage as it moves', () => {
   const stage = stageOf()
