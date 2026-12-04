@@ -8,7 +8,7 @@ import { chetnikAssaultViews, chetnikGunnerViews } from '/core/actor/soldiers/ce
 import { kerovicUniformViews } from '/core/actor/soldiers/kerovicArt.js'
 import { kerovicIdleViews as kerovicViews, kerovicUniformIdleViews } from './kerovicIdleArt.js'
 import { sajkacaIdleViews } from './sajkacaIdleArt.js'
-import { yawOf } from './helpers.js'
+import { walksAndRuns, yawOf } from './helpers.js'
 import scales from '../scales.js'
 
 const { sideSoldiers } = sideSoldierModule
@@ -41,16 +41,6 @@ const bothViews = (story, kind, artViews) => ({ ...story, art: artViews.side, ar
 
 const story = { game: 'Katalog', block: sideSoldierModule, pxPerMeter: scales.side, way: 1 }
 
-/** The catalogue's explicit pace choice survives a hit and later movement commands. */
-class KerovicPreviewSprite extends SideSoldierSprite {
-  get movement() {
-    if (this.body.state !== 'move') return super.movement
-    const name = this.body.pace ?? 'walk'
-    const stride = name === 'run' ? 1.6 : this.art.stride
-    return { name, time: this.walked / stride * this.seconds(name) }
-  }
-}
-
 const kerovicStory = (id, name, artViews) => ({
   ...story, id, name, art: artViews.side, artViews,
   looks: [
@@ -64,14 +54,8 @@ const kerovicStory = (id, name, artViews) => ({
         muzzle: { level: { ahead: (muzzle.x - art.anchor.x) / 100, above: (art.anchor.y - muzzle.y) / 100 - .9 } },
         shots: { straight: { x: 10, y: 0 } } } }
     const body = new SideSoldier({ kind, x: middle(stage), y: .9, yaw: yawOf(way), targets: [stage.dummy] })
-    body.acts = ['walk', 'run']
-    body.act = name => {
-      if (!body.alive || !body.acts.includes(name)) return
-      body.pace = name
-      body.speed = name === 'run' ? 4 : 1.4
-      body.setState('move')
-    }
-    stage.add(body, new KerovicPreviewSprite(body, { art, ...views(stage) }))
+    walksAndRuns(body, { walk: kind.speed, run: 4 })
+    stage.add(body, new SideSoldierSprite(body, { art, ...views(stage) }))
     return body
   },
 })

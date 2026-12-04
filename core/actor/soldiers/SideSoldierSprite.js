@@ -10,6 +10,8 @@ import Sound from '/core/io/audio/SoundSource.js'
 const stepEvery = .8
 /** Below this speed, in metres a second, he is not moving. */
 const still = .025
+/** From this speed, in metres a second, one drawn both walking and running runs: where people break into a run. */
+const runFrom = 2
 /** Seconds and screen pixels a hit shakes a figure that has no hit drawn. */
 const flinch = { seconds: .32, pixels: 2 }
 const footsteps = ['footstep-gravel-02.mp3', 'footstep-gravel-03.mp3', 'footstep-gravel-04.mp3']
@@ -17,13 +19,14 @@ const footsteps = ['footstep-gravel-02.mp3', 'footstep-gravel-03.mp3', 'footstep
 /**
  * How a soldier seen from the side looks and sounds, from his atlas `art` of standard clips, the same in every game of
  * that view and upright also in a game seen from above; clips drawn in other atlases come from `art.parts`. At ease
- * (`idle`), aiming (`aim`), walking (`walk`) or running (`run`) as far as he goes (`art.stride` metres a cycle),
- * kneeling (`kneel`) or rising (`standUp`), either played backwards for the other, firing level (`attack`) or raised
- * (`raisedAttack`) with his `art.sound` and a flash where the clip marks its `muzzle`, then aiming or at ease till the
- * next shot, or throwing his grenade for as long as his throw lasts, reloading (`reload`), doing his role's own action (`special`), hit
- * (`hit`) and fallen (`dead`), with the thud of `art.hitSound` and the blood of one who `art.bleeds`. Crouched, each
- * shows its crouching clip where one is drawn: `crouch` at ease, `crouchWalk`, `crouchAttack`, `crouchHit`,
- * `crouchDead`. In every atlas his body's box, `bounds`, is as tall as his body and stands on its bottom.
+ * (`idle`), aiming (`aim`), walking (`walk`) or running (`run`), the one he is drawn in, or both and running from
+ * `runFrom`, as far as he goes (a clip's own `stride` metres a cycle, or `art.stride`), kneeling (`kneel`) or rising
+ * (`standUp`), either played backwards for the other, firing level (`attack`) or raised (`raisedAttack`) with his
+ * `art.sound` and a flash where the clip marks its `muzzle`, then aiming or at ease till the next shot, or throwing his
+ * grenade for as long as his throw lasts, reloading (`reload`), doing his role's own action (`special`), hit (`hit`)
+ * and fallen (`dead`), with the thud of `art.hitSound` and the blood of one who `art.bleeds`. Crouched, each shows its
+ * crouching clip where one is drawn: `crouch` at ease, `crouchWalk`, `crouchAttack`, `crouchHit`, `crouchDead`. In
+ * every atlas his body's box, `bounds`, is as tall as his body and stands on its bottom.
  */
 export default class SideSoldierSprite extends BodySprite {
   constructor(body, { art, projection, camera, z }) {
@@ -193,9 +196,11 @@ export default class SideSoldierSprite extends BodySprite {
 
   /** Walking or running as far as he goes, or else aiming, level or with his rifle raised to the sky, or at ease. */
   get movement() {
-    const { body, art: { stride } } = this
+    const { body } = this
     if (body.state === 'move' || this.movementSpeed > still) {
-      const name = this.pose(this.has('walk') ? 'walk' : 'run')
+      const walks = this.has('walk') && (!this.has('run') || this.movementSpeed < runFrom)
+      const name = this.pose(walks ? 'walk' : 'run')
+      const { stride = this.art.stride } = this.sheetOf(name).art.clips[name]
       return { name, time: stride ? this.walked / stride * this.seconds(name) : this.elapsed }
     }
     if (['aim', 'attack'].includes(body.state) || body.aiming) {

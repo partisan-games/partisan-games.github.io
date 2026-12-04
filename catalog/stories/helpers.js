@@ -26,3 +26,13 @@ export const put = (stage, block) => {
   stage.add(block)
   return block
 }
+
+/** A soldier drawn both walking and running walks or runs at the catalogue's command, at `speeds` metres a second. */
+export const walksAndRuns = (body, speeds) => {
+  body.acts = ['walk', 'run']
+  body.act = name => {
+    if (!body.alive || !body.acts.includes(name)) return
+    body.speed = speeds[name]
+    body.setState('move')
+  }
+}

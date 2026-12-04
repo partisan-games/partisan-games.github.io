@@ -7,4 +7,19 @@ GlobalRegistrator.register({ url: 'http://localhost/' })
 if (!screen.orientation)
   Object.defineProperty(screen, 'orientation', { value: new EventTarget() })
 
+// happy-dom loads no pictures, and three.js's GLTFLoader waits for a 1 px WebP to load before it reads WebP textures
+const src = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src')
+Object.defineProperty(HTMLImageElement.prototype, 'src', {
+  ...src,
+  set(value) {
+    src.set.call(this, value)
+    if (!String(value).startsWith('data:image/webp')) return
+    this.width = this.height = 1
+    queueMicrotask(() => {
+      this.onload?.()
+      this.dispatchEvent(new Event('load'))
+    })
+  },
+})
+
 register('./resolve.js', import.meta.url)

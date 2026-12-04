@@ -6,4 +6,4 @@
 python -B scripts/glb-pieces-apart.py assets/models/aircraft/heinkel-he-111-lowpoly/model.glb Propeller -420,190,185:-100,475,265 100,190,185:420,475,265
 ```
 
-Ima 15543 trouglova, materijala 2, slika 3; fajl 2,13 MB. U katalogu je zasebna stavka „He 111 lowpoly” iz [bazena](../../../../core3d/aircraft/derived/ww2Aircraft.js), a nije u nivoima. Autor [pasquill](https://sketchfab.com/pasquill), [izvorna stranica](https://sketchfab.com/3d-models/he111-low-poly-7fde0575493d41df913eff0cfc6ae74a).
+Ima 15543 trouglova, materijala 2, slika 3; fajl 1,64 MB. U katalogu je zasebna stavka „He 111 lowpoly” iz [bazena](../../../../core3d/aircraft/derived/ww2Aircraft.js), a nije u nivoima. Autor [pasquill](https://sketchfab.com/pasquill), [izvorna stranica](https://sketchfab.com/3d-models/he111-low-poly-7fde0575493d41df913eff0cfc6ae74a).

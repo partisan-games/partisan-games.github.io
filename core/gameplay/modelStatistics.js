@@ -108,6 +108,10 @@ export const modelStatistics = {
   'he-70': { size: { length: 11.7, height: 3.1, width: 14.8 }, sizeSource: wiki + 'Heinkel_He_70_Blitz',
     name: 'He 70 F-2', group: 'aircraft', unladenMassKg: 2360, speedKmh: 360, powerHp: 740,
     armament: '1 × 7,92 mm MG 15 nazad; 300 kg bombi', crew: '3', source: wiki + 'Heinkel_He_70_Blitz' },
+  'bf-109-e3': { name: 'Bf 109 E-3', group: 'aircraft', speedKmh: 560, powerHp: 1175, armament: '2 × 7,92 mm MG 17, 2 × 20 mm MG FF',
+    crew: '1', source: 'https://battleofbritain1940.com/messerschmitt-bf-109/' },
+  'g-50': { name: 'Fiat G.50 bis', group: 'aircraft', crew: '1', source: wiki + 'Fiat_G.50_Freccia',
+    note: 'NDH je 1942. dobila devet G.50 bis ([izvor](https://plane-encyclopedia.com/ww2/fiat-g-50-in-independent-state-of-croatia-service/)).' },
   lancaster: { name: 'Lancaster I', group: 'aircraft', massKg: 16738, speedKmh: 454, powerHp: 1280, engines: 4,
     armament: '8 × 7,7 mm Browning; 6.400 kg bombi', crew: '7', structure: 'aircraft', basis: 'Lancaster I, empty weight',
     source: wiki + 'Avro_Lancaster' },
@@ -131,5 +135,7 @@ export const modelStatistics = {
     armament: '50 mm Pak 38', structure: 'towed', basis: 'firing configuration', source: wiki + '5_cm_Pak_38' },
   'schneider-155': { name: 'Schneider 155 L', group: 'gun', caliberMm: 155, massKg: 5050, velocity: [561, 561],
     source: wiki + 'Canon_de_155_L_mod%C3%A8le_1918_Schneider' },
+  'skoda-149': { name: 'Škoda 15 cm M 14/16', group: 'gun', caliberMm: 149, massKg: 2765, source: wiki + '15_cm_schwere_Feldhaubitze_M_14',
+    note: 'Model je naslovljen samo „Škoda 149 mm”; tip je prepoznat po sanduku lafeta i kratkoj cevi.' },
   'field-gun-75': { name: 'Poljski top 75 mm', group: 'gun', caliberMm: 75, crew: '2', note: 'Model iz Jablanice nije prepoznat, pa nema izvora.' },
 }

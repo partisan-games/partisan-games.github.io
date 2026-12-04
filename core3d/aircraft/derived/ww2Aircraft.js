@@ -16,20 +16,17 @@ function plane(name, file, size, angle, propellerNames = [], physical) {
 
 /**
  * The warplanes of the Second World War the project has models of and no game flies yet: a pool for games, each flown
- * as a fighter is; another model of a type the project has is a plane of its own (owner, 2026-12-03). The Ju 88, the
- * P-38 and the small Spitfire turn no propellers, as theirs are not parts of their own.
+ * as a fighter is; another model of a type the project has is a plane of its own (owner, 2026-12-03). The small
+ * Spitfire and the Bf 109 E-3 turn no propellers, as theirs are not parts of their own.
  */
 export const aircraft = {
   'fw-190': plane('Fw 190', 'aircraft/focke-wulf-fw-190/model.glb', 2.273, nose.ahead, ['Plane007_0', 'Circle002_0'],
     modelStatistics['fw-190']),
   'p-51': plane('P-51 Mustang', 'aircraft/north-american-p-51-mustang/model.glb', 3.274, nose.ahead, ['Nose_6']),
-  'p-38': plane('P-38 Lightning', 'aircraft/lockheed-p-38-lightning/model.glb', 3.005, nose.left),
-  corsair: plane('F4U Corsair', 'aircraft/f4u-corsair/model.glb', 4.355, nose.right, ['Object_10', 'Object_11', 'Object_12']),
+  'p-38': plane('P-38 Lightning', 'aircraft/lockheed-p-38-lightning/model.glb', 3.005, nose.left, propellers(2)),
   'yak-9': plane('Jak-9', 'aircraft/yakovlev-yak-9/model.glb', 2.797, nose.right, ['Yak-9_Propellor_0']),
-  'f4f': plane('F4F Wildcat', 'aircraft/grumman-f4f-wildcat/model.glb', 3.453, nose.right, ['F4F_Propellor_0']),
-  'ju-88': plane('Ju 88', 'aircraft/junkers-ju-88/model.glb', 4.611, nose.ahead),
+  'ju-88': plane('Ju 88', 'aircraft/junkers-ju-88/model.glb', 4.611, nose.ahead, propellers(2)),
   'spitfire-lowpoly': plane('Spitfire lowpoly', 'aircraft/supermarine-spitfire-lowpoly/model.glb', 2.303, nose.right),
-  'f4u-1a': plane('F4U-1A Corsair', 'aircraft/f4u-1a-corsair/model.glb', 4.445, nose.ahead, ['ProBlades']),
   'b-25-lowpoly': plane('B-25 lowpoly', 'aircraft/north-american-b-25-mitchell-lowpoly/model.glb', 4.799, nose.right, propellers(2),
     modelStatistics['b-25']),
   'bf-110': plane('Bf 110', 'aircraft/messerschmitt-bf-110/model.glb', 4.165, nose.ahead, propellers(2), modelStatistics['bf-110']),
@@ -43,4 +40,9 @@ export const aircraft = {
   storch: plane('Fieseler Storch', 'aircraft/fieseler-fi-156-storch/model.glb', 3.756, 0, propellers(1)),
   'spitfire-graphix': plane('Spitfire 1.0', 'aircraft/supermarine-spitfire-graphix/model.glb', 2.61, nose.ahead, propellers(1)),
   'ju-87-lowpoly': plane('Ju 87 lowpoly', 'aircraft/junkers-ju-87-lowpoly/model.glb', 4.177, nose.ahead, ['Cylinder']),
+  'bf-109-e3': plane('Bf 109 E-3', 'aircraft/messerschmitt-bf-109-e3/model.glb', 2.078, nose.ahead, [], modelStatistics['bf-109-e3']),
+  'g-50': plane('Fiat G.50', 'aircraft/fiat-g-50/model.glb', 3.372, 0, ['Propeller'], modelStatistics['g-50']),
+  'il-2': plane('Il-2', 'aircraft/ilyushin-il-2/model.glb', 3.857, nose.ahead, propellers(1), modelStatistics.il2),
+  'il-2-rockets': plane('Il-2 sa raketama', 'aircraft/ilyushin-il-2-sturmovik/model.glb', 4.097, nose.right,
+    ['propeller_propeller001_17'], modelStatistics.il2),
 }

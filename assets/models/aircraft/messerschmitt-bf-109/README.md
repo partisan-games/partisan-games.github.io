@@ -1,6 +1,6 @@
 # Messerschmitt Bf 109
 
-[model.glb](model.glb) je Bf 109 K-4 u Ratweeku, Franji Kluzu i oba prikaza lovca u katalogu. Ima 1.886 trouglova: trup 1.664 i propeler 222, dve ugrađene slike (512 i 64 px), fajl 0,29 MB. [Pregled](preview.png) prikazuje pripremljen model.
+[model.glb](model.glb) je Bf 109 K-4 u Ratweeku, Franji Kluzu i oba prikaza lovca u katalogu. Ima 1.886 trouglova: trup 1.664 i propeler 222, dve ugrađene slike (512 i 64 px), fajl 0,13 MB. [Pregled](preview.png) prikazuje pripremljen model.
 
 Vlasnik je preuzeo četiri modela (2026-11-28); izabran je „messerschmitt_bf-109_k4_low_poly” zbog najboljeg odnosa kvaliteta i trouglova: oštre teksture sa kamuflažom i oznakama, odvojen propeler i uvučen stajni trap, kao u letu. G-6 (3.022 trougla) nije imao lopatice propelera, a dva detaljnija (oko 7.100 i 7.900) su četiri puta teža za sličan izgled iz kamere. Autor i izvorna stranica nisu bili u metapodacima.
 

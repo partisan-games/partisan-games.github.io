@@ -37,6 +37,10 @@ export const vehicles = {
   // it has an aerial above the turret, so its size reaches its tip and its hull stands 3 m wide
   't-34-85-zis-s-53': { name: 'T-34-85 ZiS-S-53', kind: 'mediumTank', shell: 'shell75',
     ...model('tank/t-34-85-zis-s-53/model.glb', 4.004, right, [.02, 2.01, -4.093]) },
+  // its gun sits right of the middle, as on the real one; its aerials reach above it, so its size gives it its real length
+  // and width
+  'stug-iii': { name: 'StuG III', kind: 'mediumTank', shell: 'shell75',
+    ...model('tank/stug-iii/model.glb', 3.53, right, [.113, 1.456, -3.418]) },
   // lower than the real one, so its size gives it its real length
   'su-85': { name: 'SU-85', kind: 'mediumTank', shell: 'shell75', ...model('tank/su-85/model.glb', 1.962, 0, [.262, 1.374, -4.075]) },
   't-26': { name: 'T-26', kind: 'lightTank', shell: 'shell37', ...model('tank/t-26/model.glb', 2.18, right, [-.174, 1.739, -2.328]) },
@@ -62,6 +66,8 @@ export const vehicles = {
   'volkswagen-82e': { name: 'Volkswagen 82E', kind: 'car', ...model('vehicle/car/volkswagen-typ-82e/model.fbx', 1.448) },
   // its size gives it the real wheelbase, 2.63 m
   'ford-model-a': { name: 'Ford Model A', kind: 'car', ...model('vehicle/car/ford-model-a/model.glb', 1.866, ahead) },
+  // a sedan, its size giving it the real wheelbase, 2.63 m
+  'ford-model-a-sedan': { name: 'Ford A limuzina', kind: 'car', ...model('vehicle/car/ford-model-a-sedan/model.glb', 1.827, ahead) },
   'gaz-aaa': { name: 'GAZ-AAA', kind: 'truck', ...model('vehicle/truck/GAZ-AAA.fbx', 2.004, ahead) },
   'opel-blitz-sanitet': { name: 'Sanitetski Blitz', kind: 'truck', ...model('vehicle/truck/opel-blitz-ambulance/model.glb', 3.122, right) },
   'zis-5': { name: 'ZIS-5', kind: 'truck', ...model('vehicle/truck/zis-5/model.glb', 2.907, right) },

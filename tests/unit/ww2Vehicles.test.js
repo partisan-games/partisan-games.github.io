@@ -84,7 +84,7 @@ test('every pool gun flashes at the mouth of its barrel, a small ring, not on a 
   }
 })
 
-test('no pool vehicle is painted near black: its paint, over its whole surface, is seen in light', async t => {
+test('no pool vehicle is painted near black: its paint, over its whole surface, is seen in light, and its baked shade only where it is', async t => {
   createPageElements()
   t.mock.method(THREE.ImageBitmapLoader.prototype, 'load', (_url, onLoad) => {
     queueMicrotask(() => onLoad({ width: 512, height: 512 }))
@@ -98,7 +98,7 @@ test('no pool vehicle is painted near black: its paint, over its whole surface, 
     })
   const { models } = await import('/core3d/actor/derived/ww2Vehicles.js')
   const { loadedModel, requestModels } = await import('/core3d/assets/models.js')
-  const dark = []
+  const dark = [], unshaded = []
   for (const model of models) {
     await requestModels([model])
     const mesh = loadedModel(model), triangle = new THREE.Triangle()
@@ -112,6 +112,8 @@ test('no pool vehicle is painted near black: its paint, over its whole surface, 
       const corner = (point, at) => point.fromBufferAttribute(position, index ? index.getX(at) : at).applyMatrix4(part.matrixWorld)
       for (const { start, count, materialIndex } of groups) {
         const material = materials[materialIndex] ?? materials[0]
+        // a part painted by the shade of its corners without one is drawn black
+        if (material.vertexColors && !part.geometry.attributes.color) unshaded.push(`${model.file}: ${part.name}`)
         // a picture paints it; one that only glows of itself, over a black paint, is not lit by the scene
         if (material.map) continue
         const { l } = material.color.getHSL({}, THREE.SRGBColorSpace)
@@ -127,6 +129,7 @@ test('no pool vehicle is painted near black: its paint, over its whole surface, 
     if (area && light / area < .1) dark.push(`${model.file}: ${(light / area).toFixed(3)}`)
   }
   assert.deepEqual(dark, [])
+  assert.deepEqual(unshaded, [])
 })
 
 test('a tank whose wheels are pictures on squares draws them without the corners, which stuck out of its tracks', async t => {

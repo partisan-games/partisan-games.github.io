@@ -62,9 +62,11 @@ def pruned(gltf, binary):
     for slot in slots:
         slot['index'] = textures.index(slot['index'])
     gltf['textures'] = [gltf['textures'][i] for i in textures]
-    images = sorted({texture['source'] for texture in gltf['textures']})
-    for texture in gltf['textures']:
-        texture['source'] = images.index(texture['source'])
+    # a WebP picture is named in the texture's EXT_texture_webp
+    sources = [texture.get('extensions', {}).get('EXT_texture_webp', texture) for texture in gltf['textures']]
+    images = sorted({source['source'] for source in sources})
+    for source in sources:
+        source['source'] = images.index(source['source'])
     gltf['images'] = [gltf['images'][i] for i in images]
     holders = gltf['images'] + gltf.get('accessors', [])
     views = sorted({holder['bufferView'] for holder in holders if 'bufferView' in holder})

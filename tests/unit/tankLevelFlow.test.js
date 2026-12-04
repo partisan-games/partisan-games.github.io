@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import { createPageElements } from './helpers/dom.js'
 import { loadImages } from './helpers/images.js'
 import Health from '/core/gameplay/Health.js'
+import { partisanArt } from '/core/actor/reinforcementArt.js'
+import { partisanWomanDrvar } from '/core/actor/soldiers/partisanWomenArt.js'
 
 test('the complete level keeps scrolling through its stages, ground combat, aircraft passes, pause and the finish, the tank in front', async t => {
   createPageElements()
@@ -79,10 +81,12 @@ test('the complete level keeps scrolling through its stages, ground combat, airc
   assert.ok(['lika', 'senj', 'rijeka'].every(stage => !kindsByStage[stage]?.has('bomber')), 'and they come only there')
   assert.equal(scene.cameraX, scene.levelLength)
   assert.deepEqual([...firing].sort(), ['lmg', 'runner'], 'the escort gives supporting fire during the crossing')
-  for (const { body, view } of scene.escort.soldiers) {
-    assert.ok(view.art.src.includes('partisan-'), 'the level uses the shared prepared partisan art')
+  const arts = scene.escort.soldiers.map(({ view }) => view.art)
+  assert.ok(arts.every(art => [...Object.values(partisanArt), partisanWomanDrvar].includes(art)),
+    'the level uses the shared prepared partisan art')
+  assert.equal(arts.filter(art => art === partisanWomanDrvar).length, 1, 'one of the four is a woman')
+  for (const { body } of scene.escort.soldiers)
     if (body.role === 'runner' && body.alive) assert.ok(Math.abs(body.x - scene.player.x) < 10, 'the living runners keep up with the tank')
-  }
   assert.deepEqual(stagesSeen, ['lika', 'senj', 'rijeka', 'trst'], 'the road runs through its stages in order, to Trieste')
   assert.equal(scene.session.state, 'finished')
   assert.match(scene.ui.outro, /The breakthrough succeeded/)

@@ -2,12 +2,18 @@ import SideSoldier, { sideSoldiers } from '/core/gameplay/bodies/soldiers/SideSo
 import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
 import { partisanArt } from '/core/actor/reinforcementArt.js'
 import { partisanMovement } from '/core/actor/actionArt.js'
+import { partisanWomanRifle } from '/core/actor/soldiers/partisanWomenArt.js'
 
 /**
  * Where the guards of a partisan airfield stand, in pixels from the middle of its building: beside the runway ahead
  * of where the plane waits, and past the runway's end.
  */
 export const guardPosts = [760, 820, 2420]
+/**
+ * The post a woman guards at every airfield: one of its six guards, as a fifth to a quarter of the partisans are women
+ * (owner, 2026-12-02).
+ */
+const womanPost = 820
 
 /**
  * Partisan riflemen guarding the airfields: they stand by, and kneel and fire at the sky while `underAttack()`. Their
@@ -19,7 +25,8 @@ export default class AirfieldGuard {
     this.underAttack = underAttack
     this.guards = airfields.flatMap(airfield => guardPosts.map(offset => {
       const body = new SideSoldier({ kind: sideSoldiers.skirmisher, x: (airfield.x + offset) / pxPerMeter, groundAt, yaw: 0 })
-      return { body, view: new SideSoldierSprite(body, { art: partisanMovement, ...views }) }
+      const art = offset === womanPost ? partisanWomanRifle : partisanMovement
+      return { body, view: new SideSoldierSprite(body, { art, ...views }) }
     }))
     for (const airfield of airfields)
       for (const [role, offset] of [['loader', 220], ['loader', 350], ['lmg', 940]]) {

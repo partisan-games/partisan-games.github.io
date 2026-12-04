@@ -8,6 +8,9 @@ import { loadedModel } from '/core3d/assets/models.js'
 export const guns = {
   'flak-18': { name: 'Flak 18', model: { file: 'weapon/cannon/flak-18/model.glb', size: 2.504, angle: Math.PI / 2, fitVisible: true,
     mergeStill: true } },
+  // its barrel, 2.12 m long, gives its size; its file has the barrel along -x
+  'skoda-149': { name: 'Škoda 149 mm', model: { file: 'weapon/cannon/skoda-149/model.glb', size: 1.66, angle: -Math.PI / 2,
+    fitVisible: true, mergeStill: true } },
 }
 
 export const models = Object.values(guns).map(({ model }) => model)

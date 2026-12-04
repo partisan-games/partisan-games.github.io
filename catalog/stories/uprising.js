@@ -18,15 +18,13 @@ import { partisanMovement } from '/core/actor/actionArt.js'
 import FlagBearerSprite from '/core/actor/soldiers/FlagBearerSprite.js'
 import * as fighterModule from '/core/gameplay/bodies/aircraft/Fighter.js'
 import PictureAircraftSprite, { aircraftPictures } from '/core/actor/aircraft/PictureAircraftSprite.js'
-import { yawOf, levelFighter } from './helpers.js'
+import { yawOf, levelFighter, walksAndRuns } from './helpers.js'
 import uprisingArt, { italianRiflemanViews } from '/core/actor/uprisingArt.js'
 import flagBearerArt from '/core/actor/soldiers/flagBearerArt.js'
 import scales from '../scales.js'
 import { italianRifleman02Views } from './italianRifleman02Art.js'
 import { italianRifleman04Views } from './italianRifleman04Art.js?alpha=collar3'
-import partisanWoman03Art from './partisanWoman03Art.js'
-import partisanWomanCapeArt from './partisanWomanCapeArt.js'
-import partisanWomanDrvarArt from './partisanWomanDrvarArt.js'
+import { partisanWomanRifle, partisanWomanCape, partisanWomanDrvar } from '/core/actor/soldiers/partisanWomenArt.js'
 
 /** Ustanak draws its battle at 40 px a metre, where a man is 1.8 m tall. */
 const pxPerMeter = scales.side
@@ -126,31 +124,32 @@ export const soldiers = [
       return put(stage, body, new SideSoldierSprite(body, { art: italianRifleman02Views[view], ...views(stage) }))
     } },
   { id: 'partizanski-strelac', art: partisanMovement, name: 'Strelac', game, pxPerMeter, way: 1, block: sideSoldierModule, create: skirmisher },
-  { id: 'partizanka-03', name: 'Partizanka', game: 'Kandidat — vojnička odeća 1943–1944, puška',
-    art: partisanWoman03Art, pxPerMeter, way: 1, block: sideSoldierModule,
+  { id: 'partizanka-03', name: 'Partizanka', game: gameTitles('franjo-kluz'),
+    art: partisanWomanRifle, pxPerMeter, way: 1, block: sideSoldierModule,
     create(stage, way) {
       const { skirmisher: original } = sideSoldierModule.sideSoldiers
       const kind = { ...original, kneel: { ...original.kneel, rests: false } }
       const body = new SideSoldier({ kind, ...placed(stage, way) })
-      return put(stage, body, new SideSoldierSprite(body, { art: partisanWoman03Art, ...views(stage) }))
+      return put(stage, body, new SideSoldierSprite(body, { art: partisanWomanRifle, ...views(stage) }))
     } },
   { id: 'partizanka-ogrtac', name: 'Partizanka (ogrtač)', game: 'Kandidat — maskirni ogrtač i automat prema ilustraciji',
-    art: partisanWomanCapeArt, pxPerMeter, way: 1, block: sideSoldierModule,
+    art: partisanWomanCape, pxPerMeter, way: 1, block: sideSoldierModule,
     create(stage, way) {
       const { skirmisher: original, germanGunner: gunner } = sideSoldierModule.sideSoldiers
       const kind = { ...original, kneel: { ...original.kneel, rests: false },
         weapon: { ...gunner.weapon, firearm: undefined, bullets: false, waits: true } }
       const body = new SideSoldier({ kind, ...placed(stage, way) })
-      return put(stage, body, new SideSoldierSprite(body, { art: partisanWomanCapeArt, ...views(stage) }))
+      return put(stage, body, new SideSoldierSprite(body, { art: partisanWomanCape, ...views(stage) }))
     } },
-  { id: 'partizanka-drvar', name: 'Partizanka (Drvar)', game: 'Kandidat — Drvar, 14. maj 1944; automat tipa Sten, rekonstrukcija',
-    art: partisanWomanDrvarArt, pxPerMeter, way: 1, block: sideSoldierModule,
+  { id: 'partizanka-drvar', name: 'Partizanka (Drvar)', game: gameTitles('neretva', 'trieste'),
+    art: partisanWomanDrvar, pxPerMeter, way: 1, block: sideSoldierModule,
     create(stage, way) {
       const { skirmisher: original } = sideSoldierModule.sideSoldiers
       const kind = { ...original, kneel: { ...original.kneel, rests: false },
         weapon: { ...sideSoldierModule.sideGun('sten'), bullets: false, waits: true } }
       const body = new SideSoldier({ kind, ...placed(stage, way) })
-      return put(stage, body, new SideSoldierSprite(body, { art: partisanWomanDrvarArt, ...views(stage) }))
+      walksAndRuns(body, { walk: kind.speed, run: 3.5 })
+      return put(stage, body, new SideSoldierSprite(body, { art: partisanWomanDrvar, ...views(stage) }))
     } },
   { id: 'italijanski-strelac', art: italianRiflemanViews.side, name: 'Pešadijski strelac', game, pxPerMeter, way: -1, block: sideSoldierModule,
     artViews: italianRiflemanViews, looks: [

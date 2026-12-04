@@ -15,7 +15,7 @@ function art(view, muzzle) {
     clips: {
       idle: { row: 0, frameColumns: [0], ms: [1000], loop: true },
       walk: { row: 1, ms: [180, 180, 180, 180], loop: true },
-      run: { row: 2, ms: [100, 100, 100, 100], loop: true },
+      run: { row: 2, ms: [100, 100, 100, 100], loop: true, stride: 1.6 },
       aim: { row: 3, frameColumns: [0], ms: [1000], loop: true },
       attack: { row: 3, ms: [70, 70, 90, 130], muzzle },
       hit: { row: 4, ms: [80, 90, 100, 130] },

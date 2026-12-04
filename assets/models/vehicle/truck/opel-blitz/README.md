@@ -8,4 +8,4 @@ python -B scripts/glb-pieces-apart.py assets/models/vehicle/truck/opel-blitz/mod
 
 [wreck.webp](wreck.webp) je oslikana olupina, iz [prepare.py](../../../../images/sources/vehicles/3d-truck-wrecks/prepare.py).
 
-Ima 5241 trouglova, materijala 3, slika 9; fajl 2,1 MB. U katalogu je stavka „Opel Blitz” iz [WarDebris.js](../../../../../core3d/actor/buildings/WarDebris.js), a u nivou Kraljevo leži kao olupina na putu. Autor [Ravrt](https://sketchfab.com/brzozaaa), [izvorna stranica](https://sketchfab.com/3d-models/free-low-poly-opel-blitz-74f021f18d9045fba476372bc9e18081).
+Ima 5241 trouglova, materijala 3, slika 9; fajl 0,9 MB. U katalogu je stavka „Opel Blitz” iz [WarDebris.js](../../../../../core3d/actor/buildings/WarDebris.js), a u nivou Kraljevo leži kao olupina na putu. Autor [Ravrt](https://sketchfab.com/brzozaaa), [izvorna stranica](https://sketchfab.com/3d-models/free-low-poly-opel-blitz-74f021f18d9045fba476372bc9e18081).

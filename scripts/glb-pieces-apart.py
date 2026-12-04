@@ -55,8 +55,11 @@ def apart(gltf, binary, name, boxes):
             elif moved:
                 mesh['primitives'] = [primitive for primitive in mesh['primitives'] if primitive not in moved]
         assert taken, f'{name}_{number}: no piece inside its box'
-        assert len({i for i, *_ in taken}) == 1, f'{name}_{number}: its pieces are under several nodes'
+        # pieces of several nodes become one when the nodes stand in one place, as a SketchUp export's node per material
+        sources = {i for i, *_ in taken}
         source = taken[0][0]
+        assert all(parents.get(i) == parents.get(source) and np.allclose(skin.local(nodes[i]), skin.local(nodes[source]))
+                   for i in sources), f'{name}_{number}: its pieces are under nodes placed apart'
         gltf['meshes'].append({'name': f'{name}_{number}', 'primitives': [own for _, own, _ in taken]})
         place = {key: nodes[source][key] for key in ('matrix', 'translation', 'rotation', 'scale') if key in nodes[source]}
         nodes.append({'name': f'{name}_{number}', 'mesh': len(gltf['meshes']) - 1, **place})

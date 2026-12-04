@@ -1,0 +1,244 @@
+"""Put the markings of its army on a vehicle's GLB model, each a small picture lying on its armour: the German cross
+and a turret number, the red star, or the white star of the western Allies. The pictures share one image in the model,
+drawn here to their standard shapes, and one material, so all of a vehicle's markings are one draw. A marking lies
+where a ray from its `start` along its `towards` first meets the model, facing out of the armour under it and upright,
+`width` wide in the model's own units, cut into squares laid onto the armour, so it follows a bent plate. Run again, it
+puts them anew.
+
+python -B scripts/glb-decals.py   (rewrites the models in MARKINGS in place)
+"""
+import importlib.util
+import io
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+spec = importlib.util.spec_from_file_location('without_pieces', Path(__file__).with_name('glb-without-pieces.py'))
+pieces = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(pieces)
+skin = pieces.skin
+parts = skin.parts
+
+NAME = 'Markings'
+# where each picture lies in the image, as left, top, right, bottom in pixels of the 512 by 256 image
+REGIONS = {'cross': (0, 0, 128, 128), 'red star': (128, 0, 256, 128), 'white star': (256, 0, 384, 128),
+           'number': (0, 128, 256, 256)}
+WIDE, HIGH = 512, 256
+# how far above the armour a marking lies, of the model's largest size, so the plate does not show through it
+LIFT = .002
+# how many squares a marking is cut into, across and down, to follow a bent plate
+STEPS = 6
+
+MARKINGS = {
+    # Panzer III, 1941: the cross on each side of the hull and the turret number on each side of the turret
+    'assets/models/tank/panzer-III-detailed/model.glb': {'number': '421', 'marks': [
+        ('cross', (3, .45, -.35), (-1, 0, 0), .2), ('cross', (-3, .45, -.35), (1, 0, 0), .2),
+        ('number', (3, .72, .35), (-1, 0, 0), .32), ('number', (-3, .72, .35), (1, 0, 0), .32),
+    ]},
+    # the Panhard 178 the Germans took from the French: a cross where each French roundel was, on the hull's sides and
+    # the back of the turret (scripts/paint-vehicles.py paints the roundels over)
+    'assets/models/vehicle/armored-car/panhard-178/model.glb': {'marks': [
+        ('cross', (6.1, 22.6, -60), (0, 0, 1), 10), ('cross', (3.2, 24.8, 60), (0, 0, -1), 10),
+        ('cross', (-40, 42.5, .24), (1, 0, 0), 5),
+    ]},
+    # the Red Army's: the red star on each side of the turret, or of the casemate, or of the hull
+    'assets/models/tank/su-85/model.glb': {'marks': [
+        ('red star', (8, 2.92, -3.2), (-1, 0, 0), .75), ('red star', (-8, 2.92, -3.2), (1, 0, 0), .75),
+    ]},
+    'assets/models/tank/t-34-85/model.glb': {'marks': [
+        ('red star', (800, 72, -20), (-1, 0, 0), 40), ('red star', (-800, 72, -20), (1, 0, 0), 40),
+    ]},
+    'assets/models/tank/t-34-85-zis-s-53/model.glb': {'marks': [
+        ('red star', (.5, 2, 8), (0, 0, -1), .4), ('red star', (.5, 2, -8), (0, 0, 1), .4),
+    ]},
+    'assets/models/vehicle/armored-car/ba-64/model.glb': {'marks': [
+        ('red star', (100, -18, -4), (-1, 0, 0), 8), ('red star', (-100, -18, -4), (1, 0, 0), 8),
+    ]},
+    # the western Allies': the white star on each side of the hull
+    'assets/models/tank/sherman-v/model.glb': {'marks': [
+        ('white star', (5, 1.5, -.4), (-1, 0, 0), .38), ('white star', (-5, 1.5, -.4), (1, 0, 0), .38),
+    ]},
+    'assets/models/tank/m4-sherman-lowpoly/model.glb': {'marks': [
+        ('white star', (5, 1.75, .3), (-1, 0, 0), .5), ('white star', (-5, 1.75, .3), (1, 0, 0), .5),
+    ]},
+}
+
+
+def star(draw, box, fill, edge):
+    """A five-pointed star upright in `box`, filled with `fill` and edged with `edge`, if any."""
+    left, top, right, bottom = box
+    x, y, reach = (left + right) / 2, (top + bottom) / 2 + (bottom - top) * .03, (right - left) * .47
+    points = [(x + reach * (1 if k % 2 == 0 else .382) * np.sin(k * np.pi / 5),
+               y - reach * (1 if k % 2 == 0 else .382) * np.cos(k * np.pi / 5)) for k in range(10)]
+    draw.polygon(points, fill=fill, outline=edge, width=5 if edge else 0)
+
+
+def picture(number):
+    """
+    The image of the markings: the Balkenkreuz of 1940 to 1943, a black cross edged in white, its arms reaching its
+    ends black; the red star of the Red Army and the partisans, edged in white; the white star of the western Allies;
+    and the turret number in red edged in white.
+    """
+    image = Image.new('RGBA', (WIDE, HIGH), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    left, top, right, bottom = REGIONS['cross']
+    size = right - left
+    middle, reach = size / 2, size * .46
+
+    def arms(thickness, colour):
+        half = size * thickness / 2
+        draw.rectangle((left + middle - reach, top + middle - half, left + middle + reach, top + middle + half), colour)
+        draw.rectangle((left + middle - half, top + middle - reach, left + middle + half, top + middle + reach), colour)
+    arms(.34, (255, 255, 255, 255))
+    # the white edges stop short of the black ends of the arms
+    for x0, y0, x1, y1 in ((0, 0, .08, 1), (.92, 0, 1, 1), (0, 0, 1, .08), (0, .92, 1, 1)):
+        draw.rectangle((left + x0 * size, top + y0 * size, left + x1 * size, top + y1 * size), (0, 0, 0, 0))
+    arms(.2, (20, 20, 20, 255))
+    star(draw, REGIONS['red star'], (180, 25, 25, 255), (235, 235, 230, 255))
+    star(draw, REGIONS['white star'], (235, 235, 230, 255), None)
+    if number:
+        left, top, right, bottom = REGIONS['number']
+        font = ImageFont.truetype('arialbd.ttf', int((bottom - top) * .86))
+        draw.text(((left + right) / 2, (top + bottom) / 2), number, font=font, anchor='mm', fill=(170, 30, 25, 255),
+                  stroke_width=6, stroke_fill=(235, 235, 230, 255))
+    out = io.BytesIO()
+    image.save(out, 'PNG', optimize=True)
+    return out.getvalue()
+
+
+def first_hit(faces, start, towards):
+    """Where a ray from `start` along `towards` first meets one of `faces`, and the face's normal against the ray."""
+    a, b, c = faces[:, 0], faces[:, 1], faces[:, 2]
+    e1, e2 = b - a, c - a
+    p = np.cross(towards, e2)
+    det = (e1 * p).sum(1)
+    ok = np.abs(det) > 1e-12
+    det = np.where(ok, det, 1)
+    s = start - a
+    u = (s * p).sum(1) / det
+    q = np.cross(s, e1)
+    v = (towards * q).sum(1) / det
+    t = (e2 * q).sum(1) / det
+    hit = ok & (u >= 0) & (v >= 0) & (u + v <= 1) & (t > 0)
+    assert hit.any(), f'no part of the model on the ray from {start}'
+    k = np.where(hit, t, np.inf).argmin()
+    normal = np.cross(e1[k], e2[k])
+    normal /= np.linalg.norm(normal)
+    return start + towards * t[k], normal if normal @ towards < 0 else -normal
+
+
+def frame(point, normal, width, region):
+    """The corner a marking `width` wide upright on its plate at `point` starts from, and its steps across and down."""
+    left, top, right, bottom = region
+    height = width * (bottom - top) / (right - left)
+    up = np.array([0, 1, 0]) - normal * normal[1]
+    up /= np.linalg.norm(up)
+    across = np.cross(-normal, up) * width
+    return point - across / 2 + up * height / 2, across, -up * height
+
+
+def fitted(faces, point, normal, width, region):
+    """
+    The plane a marking faces out of, on a plate not quite flat, as a turret's side bent over facets or a cast turret:
+    the one that fits the armour under its whole face.
+    """
+    for _ in range(2):
+        corner, across, down = frame(point, normal, width, region)
+        spots = [corner + across * a + down * b for a in np.linspace(0, 1, 5) for b in np.linspace(0, 1, 5)]
+        under = np.array([first_hit(faces, spot + normal * width, -normal)[0] for spot in spots])
+        point = under.mean(0)
+        plane = np.linalg.svd(under - point)[2][2]
+        normal = plane if plane @ normal > 0 else -plane
+    return point, normal
+
+
+def laid(faces, point, normal, width, region, lift):
+    """
+    A marking as a grid of STEPS by STEPS squares, each corner laid onto the armour under it and `lift` above it, so it
+    follows a bent plate, its picture coordinates, and its triangles. A corner over a gap, as past the edge of a plate,
+    stays in the plane of the marking.
+    """
+    corner, across, down = frame(point, normal, width, region)
+    left, top, right, bottom = region
+    positions, normals, uvs = [], [], []
+    for b in np.linspace(0, 1, STEPS + 1):
+        for a in np.linspace(0, 1, STEPS + 1):
+            spot = corner + across * a + down * b
+            under, facing = first_hit(faces, spot + normal * width, -normal)
+            if abs((under - spot) @ normal) > width / 4:
+                under, facing = spot, normal
+            positions.append(under + facing * lift)
+            normals.append(facing)
+            uvs.append(((left + (right - left) * a) / WIDE, (top + (bottom - top) * b) / HIGH))
+    row = STEPS + 1
+    triangles = [[k, k + row, k + 1, k + 1, k + row, k + row + 1]
+                 for k in (b * row + a for b in range(STEPS) for a in range(STEPS))]
+    return np.array(positions), np.array(normals), np.array(uvs), np.array(triangles).reshape(-1)
+
+
+def marked(gltf, binary, number, marks):
+    """The model's bytes with its `marks` laid on it as one mesh of its own, under a node named NAME."""
+    # markings laid before give way to the new ones, in the same node
+    holder = next((i for i, node in enumerate(gltf['nodes']) if node.get('name') == NAME), None)
+    if holder is not None:
+        gltf['nodes'][holder].pop('mesh', None)
+    world = skin.worlds(gltf)
+    faces = []
+    for i, node in enumerate(gltf['nodes']):
+        if 'mesh' in node and i in world:
+            for primitive in gltf['meshes'][node['mesh']]['primitives']:
+                local = skin.accessor(gltf, binary, primitive['attributes']['POSITION'])
+                points = (np.c_[local, np.ones(len(local))] @ world[i].T)[:, :3]
+                triangles = skin.accessor(gltf, binary, primitive['indices']).astype(np.int64).reshape(-1, 3)
+                faces.append(points[triangles])
+    faces = np.concatenate(faces)
+    lift = LIFT * (faces.reshape(-1, 3).max(0) - faces.reshape(-1, 3).min(0)).max()
+    positions, normals, uvs, indices = [], [], [], []
+    for kind, start, towards, width in marks:
+        point, normal = fitted(faces, *first_hit(faces, np.array(start, float), np.array(towards, float)), width,
+                               REGIONS[kind])
+        *data, triangles = laid(faces, point, normal, width, REGIONS[kind], lift)
+        indices.append(triangles + sum(len(values) for values in positions))
+        for into, values in zip((positions, normals, uvs), data):
+            into.append(values)
+    positions, normals, uvs = (np.concatenate(values).astype(np.float32) for values in (positions, normals, uvs))
+    indices = np.concatenate(indices).astype(np.uint32)
+    image = picture(number)
+    binary += b'\0' * (-len(binary) % 4)
+    image_view = {'bufferView': len(gltf['bufferViews']), 'mimeType': 'image/png', 'name': NAME}
+    gltf.setdefault('images', []).append(image_view)
+    gltf['bufferViews'].append({'buffer': 0, 'byteOffset': len(binary), 'byteLength': len(image)})
+    binary += image
+    gltf['buffers'][0]['byteLength'] = len(binary)
+    sampler = {'magFilter': 9729, 'minFilter': 9987, 'wrapS': 33071, 'wrapT': 33071}
+    samplers = gltf.setdefault('samplers', [])
+    if sampler not in samplers:
+        samplers.append(sampler)
+    gltf.setdefault('textures', []).append({'source': len(gltf['images']) - 1, 'sampler': samplers.index(sampler)})
+    paint = {'baseColorTexture': {'index': len(gltf['textures']) - 1}, 'metallicFactor': 0, 'roughnessFactor': .9}
+    gltf.setdefault('materials', []).append({'name': NAME, 'alphaMode': 'MASK', 'alphaCutoff': .5,
+                                             'pbrMetallicRoughness': paint})
+    attributes = {}
+    for name, data, kind in (('POSITION', positions, 'VEC3'), ('NORMAL', normals, 'VEC3'), ('TEXCOORD_0', uvs, 'VEC2')):
+        accessor = {'componentType': 5126, 'count': len(data), 'type': kind}
+        if name == 'POSITION':
+            accessor.update(min=data.min(0).tolist(), max=data.max(0).tolist())
+        binary, attributes[name] = pieces.appended(gltf, binary, data.tobytes(), accessor, 34962)
+    binary, index = pieces.appended(gltf, binary, indices.tobytes(),
+                                    {'componentType': 5125, 'count': len(indices), 'type': 'SCALAR'}, 34963)
+    gltf['meshes'].append({'name': NAME, 'primitives': [
+        {'attributes': attributes, 'indices': index, 'material': len(gltf['materials']) - 1}]})
+    if holder is None:
+        gltf['nodes'].append({'name': NAME})
+        gltf['scenes'][gltf.get('scene', 0)]['nodes'].append(len(gltf['nodes']) - 1)
+        holder = len(gltf['nodes']) - 1
+    gltf['nodes'][holder]['mesh'] = len(gltf['meshes']) - 1
+    return binary
+
+
+if __name__ == '__main__':
+    for path, markings in MARKINGS.items():
+        gltf, binary = skin.glb.read(Path(path))
+        binary = marked(gltf, binary, markings.get('number'), markings['marks'])
+        parts.save(Path(path), gltf, binary)

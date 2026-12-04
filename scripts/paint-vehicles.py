@@ -1,15 +1,18 @@
 """Paint untextured vehicle models in their historical colours, with their parts in materials of their own.
 
 The Kubelwagen gets a Dunkelgrau (RAL 7021) body, rubber tyres on its five wheels, and a black MG 34, steering wheel,
-seats and folded top; the Panzer III Dunkelgrau, with steel tracks and rubber tyres. They start from the exports as they
-came, kept in git at ORIGINAL, so the script can run again. The other vehicles only get their colours set: the GAZ-AAA
-4BO, and the Lancia 1ZM its author's colours as sRGB, since Blender wrote it linear; the glTF SU-85 its hull 4BO and its
-tracks steel, and the Ford Model A black, but for its hubcaps and chrome, its tyres reaching in to its hubcaps. The
-historical paints are a little lighter, as seen from afar (`from_afar`). Models with pictures lose the white sheen that
-made their pictures look like bare metal, and the Panzer 38(t) and Fw 190 have their pictures as their paint, not as a
-glow over black; the T-34-85 shows its wheels, pictures on squares, without the corners that stuck out of its tracks,
-the T-26 its red streaks in 4BO, all but its star, and the BA-64 its snow. The SketchUp export, the ammunition box,
-loses the lines their author drew over every edge.
+seats and folded top; the Panzer III Dunkelgrau, with steel tracks and rubber tyres. They start from the exports as
+they came, kept in git at ORIGINAL, so the script can run again. The other vehicles only get their colours set: the
+GAZ-AAA 4BO, and the Lancia 1ZM its author's colours as sRGB, since Blender wrote it linear; the glTF SU-85 its hull
+and tool box 4BO, its tracks steel, its tyres rubber and its log wood, and the Ford Model A black, but for its hubcaps
+and chrome, its tyres reaching in to its hubcaps. The historical paints are a little lighter, as seen from afar
+(`from_afar`). Models with pictures lose the white sheen that made their pictures look like bare metal, and the Panzer
+38(t) and Fw 190 have their pictures as their paint, not as a glow over black; the T-34-85 shows its wheels, pictures
+on squares, without the corners that stuck out of its tracks, the T-26 its red streaks in 4BO, all but its star, the
+BA-64 its snow, and the detailed Panzer III a Dunkelgrau picture. The SketchUp export, the ammunition box, loses the
+lines their author drew over every edge. The Kubelwagen and the Panzer III, painted anew from the exports, get the
+shade of their corners baked anew (scripts/fbx-bake-occlusion.py), and the detailed Panzer III its markings
+(scripts/glb-decals.py), as does the Panhard 178, which loses its French roundels for the German crosses.
 
 python -B scripts/paint-vehicles.py   (rewrites the vehicle models in place)
 """
@@ -19,6 +22,7 @@ import io
 import json
 import struct
 import subprocess
+import sys
 
 import numpy as np
 from PIL import Image
@@ -47,10 +51,11 @@ def from_afar(srgb):
 RUBBER, SHEEN = [.12, .12, .11], [.1] * 3
 # bare steel of tracks, dark with oil and dirt
 TRACK = [.23, .21, .19]
+WOOD = [.45, .33, .19]
 
 
-def original(path):
-    return subprocess.run(['git', 'show', f'{ORIGINAL}:{path}'], capture_output=True, check=True).stdout
+def original(path, commit=ORIGINAL):
+    return subprocess.run(['git', 'show', f'{commit}:{path}'], capture_output=True, check=True).stdout
 
 
 def linear(srgb):
@@ -398,6 +403,30 @@ def t26_without_red():
     write_glb(T_26, gltf, with_pictures(gltf, binary, {gltf['images'][0]['bufferView']: lambda _: redrawn}))
 
 
+PANZER_III_DETAILED = 'assets/models/tank/panzer-III-detailed/model.glb'
+# the commit the model came in with its light grey picture
+PANZER_III_DETAILED_ORIGINAL = '766e32b7'
+
+
+def panzer_iii_detailed_dunkelgrau():
+    """
+    The light grey picture of the detailed Panzer III in Dunkelgrau, its tracks, hatches and gaps steel, each pixel as
+    light against its own kind as it was, so the drawing of plates and wheels stays; from the picture as it came.
+    """
+    gltf, binary = read_glb(original(PANZER_III_DETAILED, PANZER_III_DETAILED_ORIGINAL))
+    image = gltf['textures'][gltf['materials'][0]['pbrMetallicRoughness']['baseColorTexture']['index']]['source']
+    pixels = picture(gltf, binary, image)
+    lightness = pixels @ WEIGHTS
+    # the picture has two kinds of pixels, the paint around 118 and the dark steel around 45, with few between; the
+    # steel a little darker than the bare steel of tracks, as it lies in the shadow of the fenders
+    paint = np.clip((lightness - 64) / 32, 0, 1)[..., None]
+    painted = np.array(from_afar(GREY)) * 255 * (lightness / 118)[..., None]
+    steel = np.array(TRACK) * 255 * (lightness / 60)[..., None]
+    redrawn = png(np.clip(paint * painted + (1 - paint) * steel, 0, 255))
+    write_glb(PANZER_III_DETAILED, gltf,
+              with_pictures(gltf, binary, {gltf['images'][image]['bufferView']: lambda _: redrawn}))
+
+
 BA_64 = 'assets/models/vehicle/armored-car/ba-64/model.glb'
 
 
@@ -408,16 +437,22 @@ def snow(pixels):
 
 
 def filled(pixels, holes):
-    """The picture with its holes in the colours around them, from near to far, till none is left."""
+    """The picture with its holes in the colours around them, from near to far."""
     pixels = pixels.copy()
+    left, kept = holes.copy(), (~holes).astype(float)
+    for sigma in (1.5, 3, 6, 12, 24, 48):
+        weight = ndimage.gaussian_filter(kept, sigma)
+        mean = np.stack([ndimage.gaussian_filter(pixels[..., c] * kept, sigma) for c in range(3)], -1)
+        now = left & (weight > .2)
+        pixels[now] = (mean[now] / weight[now][:, None]).round()
+        left &= ~now
+    return pixels
+
+
+def without_snow(pixels):
+    holes = snow(pixels)
     while holes.any():
-        left, kept = holes.copy(), (~holes).astype(float)
-        for sigma in (1.5, 3, 6, 12, 24, 48):
-            weight = ndimage.gaussian_filter(kept, sigma)
-            mean = np.stack([ndimage.gaussian_filter(pixels[..., c] * kept, sigma) for c in range(3)], -1)
-            now = left & (weight > .2)
-            pixels[now] = (mean[now] / weight[now][:, None]).round()
-            left &= ~now
+        pixels = filled(pixels, holes)
         # a mean of green and black can come out grey enough to be taken for snow again; rounded as the PNG keeps it
         holes = snow(pixels) & holes
     return pixels
@@ -432,15 +467,50 @@ def ba64_without_snow():
             image = gltf['textures'][material['pbrMetallicRoughness']['baseColorTexture']['index']]['source']
             pixels = picture(gltf, binary, image)
             if snow(pixels).any():
-                redrawn = png(filled(pixels, snow(pixels)))
+                redrawn = png(without_snow(pixels))
                 changes[gltf['images'][image]['bufferView']] = lambda _, redrawn=redrawn: redrawn
     if changes:
         write_glb(BA_64, gltf, with_pictures(gltf, binary, changes))
 
 
+PANHARD_178 = 'assets/models/vehicle/armored-car/panhard-178/model.glb'
+# the commit the model came in with its French roundels
+PANHARD_178_ORIGINAL = '766e32b7'
+
+
+def roundels(pixels):
+    """
+    The French roundels painted on a picture, found by their blue middles, each as far round it as its red ring
+    reaches: three and a half times the half width of its middle, at its widest.
+    """
+    red, green, blue = pixels[..., 0], pixels[..., 1], pixels[..., 2]
+    middles, _ = ndimage.label((blue > red + 10) & (blue > green + 25))
+    rows, columns = np.mgrid[:pixels.shape[0], :pixels.shape[1]]
+    out = np.zeros(pixels.shape[:2], bool)
+    for k, (down, across) in enumerate(ndimage.find_objects(middles), 1):
+        if (middles[down, across] == k).sum() < 10:
+            continue
+        y, x = ndimage.center_of_mass(middles == k)
+        reach = 3.6 * (max(down.stop - down.start, across.stop - across.start) / 2 + .5)
+        out |= (rows - y) ** 2 + (columns - x) ** 2 <= reach ** 2
+    return out
+
+
+def panhard_without_roundels():
+    """
+    The Panhard 178 as the Germans used the ones they took: its French roundels painted over in the colours around
+    them, for its German crosses (scripts/glb-decals.py); from the picture as it came.
+    """
+    gltf, binary = read_glb(original(PANHARD_178, PANHARD_178_ORIGINAL))
+    image = gltf['textures'][gltf['materials'][0]['pbrMetallicRoughness']['baseColorTexture']['index']]['source']
+    pixels = picture(gltf, binary, image)
+    redrawn = png(filled(pixels, roundels(pixels)))
+    write_glb(PANHARD_178, gltf, with_pictures(gltf, binary, {gltf['images'][image]['bufferView']: lambda _: redrawn}))
+
+
 COLOURS = {
     'assets/models/vehicle/truck/GAZ-AAA.fbx': {b'green': from_afar(GREEN_4BO), b'black': [.2] * 3,
-                                                b'wood': [.45, .33, .19],
+                                                b'wood': WOOD,
                                                 b'white': [.906] * 3},
     'assets/models/vehicle/armored-car/lancia-1ZM/lancia.fbx': {b'green': [.214, .289, .078], b'black': [0] * 3},
     'assets/models/vehicle/car/volkswagen-typ-82e/model.fbx': {b'edge_color000255': [0, 0, 0]},
@@ -467,8 +537,12 @@ def ford_wider_tyres():
 
 
 GLB_COLOURS = {
-    # its tracks are one material, with its spare links on its front
-    'assets/models/tank/su-85/model.glb': {'material': from_afar(GREEN_4BO), 'material_5': TRACK},
+    # its tracks are one material, with its spare links on its front; its tool box 4BO as its hull, its road wheel tyres
+    # (sharing their material with its engine grilles) rubber, the straps of the box and the deck slats steel, and its
+    # unditching log wood
+    'assets/models/tank/su-85/model.glb': {'material': from_afar(GREEN_4BO), 'material_1': RUBBER,
+                                           'material_2': TRACK, 'material_3': from_afar(GREEN_4BO),
+                                           'material_4': WOOD, 'material_5': TRACK},
     # black all over, as the official cars of ministers and clerks before and during the war (owner, 2026-12-03); its
     # tyres share their material with its chassis
     'assets/models/vehicle/car/ford-model-a/model.glb': {'Dark_Mat': [.2] * 3, 'A_Body_Paint': [.2] * 3,
@@ -500,7 +574,13 @@ if __name__ == '__main__':
     round_wheels()
     t26_without_red()
     ba64_without_snow()
+    panzer_iii_detailed_dunkelgrau()
+    panhard_without_roundels()
     ford_wider_tyres()
     paint_panzer_iii()
     set_colours()
     set_glb_colours()
+    # the two painted from the files as they came lose the shade of their corners, which is baked anew
+    subprocess.run([sys.executable, '-B', 'scripts/fbx-bake-occlusion.py', KUBELWAGEN, PANZER_III], check=True)
+    # the detailed Panzer III and the Panhard, painted from their pictures as they came, get their markings anew
+    subprocess.run([sys.executable, '-B', 'scripts/glb-decals.py'], check=True)

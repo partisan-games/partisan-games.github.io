@@ -2,6 +2,7 @@ import { viewport } from '/core/io/canvas2d.js'
 import SideSoldier, { sideSoldiers } from '/core/gameplay/bodies/soldiers/SideSoldier.js'
 import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
 import { partisanArt } from '/core/actor/reinforcementArt.js'
+import { partisanWomanDrvar } from '/core/actor/soldiers/partisanWomenArt.js'
 
 /**
  * The partisan riflemen of the Fourth Army along the road: how many hold positions at a time, how far apart, in
@@ -9,6 +10,12 @@ import { partisanArt } from '/core/actor/reinforcementArt.js'
  * one is gone; and the seconds before a reinforcement takes the place of one who fell.
  */
 export const escort = { count: 4, apart: 26, behind: 60, reinforce: 12 }
+
+/**
+ * The place in the column a woman holds, also the one who takes it when she falls: one of the four, as a fifth to a
+ * quarter of the partisans are women (owner, 2026-12-02).
+ */
+const womanPlace = 1
 
 /**
  * Three riflemen run with the tank while a machine gunner holds roadside positions. Their supporting fire
@@ -21,17 +28,18 @@ export default class Escort {
     Object.assign(this, { scene, projection, enemyInSight, z, allies })
     const first = (scene.cameraX + viewport.width * .6) / projection.pxPerMeter
     this.soldiers = Array.from({ length: escort.count }, (_, i) =>
-      this.enlist(i === 3 ? 'lmg' : 'runner', i === 3 ? first : scene.tank.x - 3 - i * 2))
+      this.enlist(i === 3 ? 'lmg' : 'runner', i === 3 ? first : scene.tank.x - 3 - i * 2, i))
     /** The fallen, who lie where they fell until the column has passed them, and the seconds to the next reinforcement. */
     this.fallen = []
     this.wait = escort.reinforce
   }
 
-  /** A rifleman of `role` at `x` metres joins the column. */
-  enlist(role, x) {
+  /** A rifleman of `role` at `x` metres takes the `place` in the column. */
+  enlist(role, x, place) {
     const { scene, projection } = this
     const body = new SideSoldier({ kind: sideSoldiers[role], role, x, y: .9, yaw: 0, targets: scene.targets, bulletLife: 2 })
-    const view = new SideSoldierSprite(body, { art: partisanArt[role], projection, camera: scene })
+    const art = place === womanPlace ? partisanWomanDrvar : partisanArt[role]
+    const view = new SideSoldierSprite(body, { art, projection, camera: scene })
     view.position.z = this.z
     this.allies.push(body)
     scene.add(body, view)
@@ -53,7 +61,7 @@ export default class Escort {
     const fallen = this.soldiers[index]
     this.allies.splice(this.allies.indexOf(fallen.body), 1)
     this.fallen.push(fallen)
-    this.soldiers[index] = this.enlist(fallen.body.role, this.rear)
+    this.soldiers[index] = this.enlist(fallen.body.role, this.rear, index)
   }
 
   /** The fallen the column has passed are gone. */

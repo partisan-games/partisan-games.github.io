@@ -8,4 +8,4 @@ python -B scripts/glb-without-pieces.py assets/models/tank/t-26/model.glb 1.6,-0
 
 Crvene pruge u slici prebojene su u zaštitnu zelenu 4BO iste svetline, osim zvezde na kupoli ([paint-vehicles.py](../../../../scripts/paint-vehicles.py)).
 
-Ima 2492 trougla, materijala 1, slika 1; fajl 0,51 MB. U katalogu je zasebna stavka „T-26” iz [bazena](../../../../core3d/actor/derived/ww2Vehicles.js), a nije u nivoima. Autor [Jorma Rysky](https://sketchfab.com/Rysky), [izvorna stranica](https://sketchfab.com/3d-models/t-26-soviet-tank-83a73cfe272747bfbb6447f3fbd9b76d).
+Ima 2492 trougla, materijala 1, slika 1; fajl 0,22 MB. U katalogu je zasebna stavka „T-26” iz [bazena](../../../../core3d/actor/derived/ww2Vehicles.js), a nije u nivoima. Autor [Jorma Rysky](https://sketchfab.com/Rysky), [izvorna stranica](https://sketchfab.com/3d-models/t-26-soviet-tank-83a73cfe272747bfbb6447f3fbd9b76d).

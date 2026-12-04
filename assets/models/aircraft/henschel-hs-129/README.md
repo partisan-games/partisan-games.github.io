@@ -9,6 +9,8 @@ python -B scripts/glb-group-nodes.py assets/models/aircraft/henschel-hs-129/mode
 python -B scripts/glb-group-nodes.py assets/models/aircraft/henschel-hs-129/model.glb Propeller_2 Blades_2 Spinner_2
 ```
 
+Materijal `heengine`, oko pola modela (motori i delovi trupa), imao je za boju fotografiju neba za odsjaj, pa je avion bio bled: sada ima tamni ton svoje kamuflaže, izmeren na slici trupa (sRGB 89, 94, 90), a filter je izgubio slučajno svetljenje (`emissiveTexture`).
+
 Dužina u igri je 10,9 m, a ne 9,75, jer top viri ispred nosa.
 
-Ima 12564 trouglova, materijala 12, slika 6; fajl 1,15 MB. U katalogu je zasebna stavka „Hs 129” iz [bazena](../../../../core3d/aircraft/derived/ww2Aircraft.js), a nije u nivoima. Autor [mudroljub](https://sketchfab.com/mudroljub), [izvorna stranica](https://sketchfab.com/3d-models/german-ww2-bomber-henschel-2ab32e5ad85d4bcdb32ee6e3ad793d9f).
+Ima 12564 trouglova, materijala 12, slika 6; fajl 0,85 MB. U katalogu je zasebna stavka „Hs 129” iz [bazena](../../../../core3d/aircraft/derived/ww2Aircraft.js), a nije u nivoima. Autor [mudroljub](https://sketchfab.com/mudroljub), [izvorna stranica](https://sketchfab.com/3d-models/german-ww2-bomber-henschel-2ab32e5ad85d4bcdb32ee6e3ad793d9f).

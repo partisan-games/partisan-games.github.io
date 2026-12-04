@@ -1,12 +1,73 @@
 import * as THREE from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 
+/** The triangles one group of a geometry draws, with only the vertices they use, their data copied as stored. */
+function groupGeometry(geometry, { start, count }) {
+  const used = new Map(), index = []
+  for (let i = start; i < start + count; i++) {
+    const vertex = geometry.index ? geometry.index.getX(i) : i
+    if (!used.has(vertex)) used.set(vertex, used.size)
+    index.push(used.get(vertex))
+  }
+  const piece = new THREE.BufferGeometry()
+  for (const [name, attribute] of Object.entries(geometry.attributes)) {
+    const { itemSize, normalized } = attribute
+    const source = attribute.isInterleavedBufferAttribute ? attribute.data.array : attribute.array
+    const stride = attribute.isInterleavedBufferAttribute ? attribute.data.stride : itemSize
+    const offset = attribute.isInterleavedBufferAttribute ? attribute.offset : 0
+    const array = new source.constructor(used.size * itemSize)
+    for (const [vertex, at] of used)
+      for (let k = 0; k < itemSize; k++) array[at * itemSize + k] = source[vertex * stride + offset + k]
+    piece.setAttribute(name, new THREE.BufferAttribute(array, itemSize, normalized))
+  }
+  piece.setIndex(index)
+  return piece
+}
+
+/**
+ * A part of several materials as one part per material, in a group where it stood, which also holds what hung on it, as
+ * a turret on its hull: as many draws as before, each piece able to join the parts of its material.
+ */
+function splitByMaterial(part) {
+  const { geometry, material } = part
+  const holder = new THREE.Group()
+  holder.name = part.name
+  holder.position.copy(part.position)
+  holder.quaternion.copy(part.quaternion)
+  holder.scale.copy(part.scale)
+  const materials = new Map()
+  for (const group of geometry.groups) {
+    if (!materials.has(group.materialIndex)) materials.set(group.materialIndex, [])
+    materials.get(group.materialIndex).push(group)
+  }
+  for (const [materialIndex, groups] of materials) {
+    const pieces = groups.map(group => groupGeometry(geometry, group))
+    const piece = new THREE.Mesh(pieces.length > 1 ? mergeGeometries(pieces) : pieces[0], material[materialIndex])
+    piece.name = part.name
+    piece.castShadow = part.castShadow
+    piece.receiveShadow = part.receiveShadow
+    holder.add(piece)
+  }
+  holder.add(...part.children)
+  part.parent.add(holder)
+  part.removeFromParent()
+}
+
+const splittable = part => Array.isArray(part.material) && part.geometry.groups.length &&
+  !Object.keys(part.geometry.morphAttributes).length &&
+  part.geometry.drawRange.start === 0 && part.geometry.drawRange.count === Infinity
+
 /**
  * Makes the parts of a model that never move apart, as a tree's leaf cards, one mesh per material: each part is a
- * draw of its own, as the linden's 58 cards of one leaf. Only a model whose parts no game moves, hides or swaps may be
- * merged; skinned parts and parts of several materials stay as they are.
+ * draw of its own, as the linden's 58 cards of one leaf. A part of several materials, as a road wheel with its rubber,
+ * is first cut into one part per material. Only a model whose parts no game moves, hides or swaps may be merged;
+ * skinned parts stay as they are.
  */
 export default function mergeParts(model) {
+  const several = []
+  model.traverse(part => part.isMesh && !part.isSkinnedMesh && splittable(part) && several.push(part))
+  several.forEach(splitByMaterial)
+
   model.updateMatrixWorld(true)
   const toModel = model.matrixWorld.clone().invert()
   const byMaterial = new Map()
@@ -17,8 +78,13 @@ export default function mergeParts(model) {
   })
   for (const [material, parts] of byMaterial) {
     if (parts.length < 2) continue
-    const merged = mergeGeometries(parts.map(part =>
-      part.geometry.clone().applyMatrix4(new THREE.Matrix4().multiplyMatrices(toModel, part.matrixWorld))))
+    // a part listing its triangles' corners joins parts with an index once it lists them by an index of its own
+    const indexed = parts.some(part => part.geometry.index)
+    const merged = mergeGeometries(parts.map(part => {
+      const geometry = part.geometry.clone().applyMatrix4(new THREE.Matrix4().multiplyMatrices(toModel, part.matrixWorld))
+      if (indexed && !geometry.index) geometry.setIndex([...Array(geometry.attributes.position.count).keys()])
+      return geometry
+    }))
     // parts whose vertices carry different data cannot be one geometry
     if (!merged) continue
     const mesh = new THREE.Mesh(merged, material)

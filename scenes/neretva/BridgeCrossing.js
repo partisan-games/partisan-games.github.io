@@ -2,6 +2,7 @@ import Background from '/core/objects/Background.js'
 import SideSoldier, { sideSoldiers } from '/core/gameplay/bodies/soldiers/SideSoldier.js'
 import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
 import { partisanArt } from '/core/actor/reinforcementArt.js'
+import { partisanWomanDrvar } from '/core/actor/soldiers/partisanWomenArt.js'
 import { sideProjection } from '/core/actor/projection.js'
 
 /** The picture's own size and scale: its stone piers say a metre is about 25 of its pixels. */
@@ -14,6 +15,11 @@ const path = [[-200, 405], [350, 405], [370, 410], [550, 535], [700, 615], [810,
   [1200, 685], [1250, 680], [1800, 680]]
 /** How many men cross, metres apart, how fast, and for how many seconds the crossing is shown. */
 const column = { count: 7, apart: 1.8, speed: 3.5, duration: 10 }
+/**
+ * The places in the column women run in: two of the seven, as a fifth to a quarter of the partisans are women
+ * (owner, 2026-12-02).
+ */
+const womenPlaces = [2, 5]
 
 /** Partisans file over the wreck of the Jablanica bridge, between the German and the Chetnik stages. */
 export default class BridgeCrossing {
@@ -34,7 +40,8 @@ export default class BridgeCrossing {
       const body = new SideSoldier({ kind: sideSoldiers.runner, role: 'runner', x: start - i * column.apart, groundAt, yaw: 0 })
       body.speed = column.speed
       body.setState('move')
-      return { body, view: new SideSoldierSprite(body, { art: partisanArt.runner, projection }) }
+      const art = womenPlaces.includes(i) ? partisanWomanDrvar : partisanArt.runner
+      return { body, view: new SideSoldierSprite(body, { art, projection }) }
     })
     this.drawables = this.men.flatMap(({ body, view }) => [body, view])
     this.elapsed = 0
