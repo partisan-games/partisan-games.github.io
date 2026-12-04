@@ -1,0 +1,247 @@
+{
+  "task": "AR-31",
+  "tool": "built-in image_gen",
+  "model": "assets/models/character/soldier/winston/model.fbx",
+  "modelSha256": "902637e7987641feb4cd19306ca6d43be7b228baa144bb71678721a409a26dff",
+  "historicalReferences": [
+    {
+      "file": "vlado-bosna-1942.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Vlado_Ze%C4%8Devi%C4%87_1942.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Vlado_Ze%C4%8Devi%C4%87_1942.jpg",
+      "date": "1942",
+      "place": "Bosnia",
+      "archive": "HPM/MRNH N-2601 film 91 negative 6a, via znaci.org",
+      "author": "Unknown",
+      "license": "Public domain, PD-Yugoslavia",
+      "use": "Main facial identity, field-blouse construction and the cap cross above its star."
+    },
+    {
+      "file": "vlado-mliniste-1942.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Vlado_Ze%C4%8Devi%C4%87.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Vlado_Ze%C4%8Devi%C4%87.jpg",
+      "date": "September 1942",
+      "place": "Bivouac near Mliniste",
+      "archive": "Vladimir Dedijer, Dnevnik, I, p.333, Belgrade 1945; Savo Orovic wartime diary, Belgrade 1972",
+      "author": "Savo Orovic",
+      "license": "Public domain, PD-Yugoslavia / PD-Serbia",
+      "use": "Supporting full-figure period clothing and beard reference."
+    }
+  ],
+  "reconstruction": "Skin and eye colours, olive blouse, brown trousers, backpack and blanket retain the project palette; monochrome/sepia photographs do not establish exact historical colours. The existing cap keeps its geometry; a personal texture adds the pale cross above the red star as seen in the 1942 reference. Exact pale-metal colour is a game reconstruction.",
+  "generations": [
+    {
+      "source": "head-source.png",
+      "reference": "head-reference.png",
+      "photo": "vlado-bosna-1942.jpg",
+      "style": "assets/models/character/soldier/partisan/sutjeska-pixel-art/face-koca-1943.webp",
+      "prompt": "Use case: identity-preserve / style-transfer. Asset type: two precisely registered UV albedo textures for an EXISTING rigged low-poly WWII game character, Pop Vlado, inspired by the real Vlado Zecevic in 1942. Image 1 is the rigid technical EDIT TARGET, a 2:1 landscape sheet of TWO EXACTLY EQUAL SQUARE MAPS: original head/hands UV on the left and original scalp/beard-hair UV on the right. Image 2 is a historical facial identity reference ONLY, Vlado Zecevic with Partisans in Bosnia, 1942. Image 3 is the project's approved pixel-art STYLE reference only. Repaint image 1 in place, preserving every UV island, empty margin, face orientation, eye socket, nostril, lip aperture, ear, neck, finger, hair outline and seam position at the identical normalized coordinates. Do not turn this into a portrait or standing person. On the LEFT tile keep the exact unwrapped head and hands: redraw the face to suggest the photograph's recognizable broad strong dark eyebrows, serious deep-set gaze, weathered adult forehead, pronounced straight nose, full dense very dark brown-black beard and moustache. He is about 39 here, not elderly. The photograph has a long dark priest's beard: retain the fullest beard area allowed by the existing UV, connect sideburns, moustache and chin beard coherently, and remove the source's grey-flecked fashion stubble. Keep the original eye holes and mouth opening exactly registered; no extra painted eyeballs over the holes, no large white smile or new anatomy. Retain existing hairline locations and short dark hair at the temples. Preserve the detached unwrapped hands and the small skin islands at the bottom: mature natural tan hands, same silhouette and every fingertip, consistent skin palette with the face. On the RIGHT tile redraw the existing hair-and-beard map as coherent near-black dark brown hair in restrained connected stepped pixel clusters, a few muted dark-brown directional locks; no silvery-grey streaks or thin black spaghetti strokes. The lower pointed hair island belongs to his beard, not to an invented haircut. Keep every existing hair and skin island and matching padding. Color all skin and hair margins to match the neighbouring material, avoiding pale halos at seams. Skin color and dark hair are a restrained game reconstruction, not an assertion of color from the sepia photo. Use deliberately hand-drawn realistic PIXEL ART, like image 3: adult normal anatomy, hard-edged square shade clusters, roughly 4-6 tones per material, effective detail density around a 256-square head texture within the larger source map. No photo pores, granular noise, smooth painting, cartoon proportions, exaggerated hostile face, dither or heavy black contours. Neutral diffuse texture lighting so the game supplies volume. Do not copy the portrait's cap, star or cross into a head texture: the existing cap is a separate model and is not part of this sheet. Preserve the exact full 2:1 canvas and equal tile border, no reframing, no enlargement of any island, no text, numbers, watermark, borders, background scenery, new geometry or symbols. Output only the two texture maps side by side, ideally 2048x1024."
+    },
+    {
+      "source": "clothes-source.png",
+      "reference": "clothes-reference.png",
+      "photo": "vlado-bosna-1942.jpg",
+      "style": "assets/models/character/soldier/partisan/sutjeska-pixel-art/uniform.webp",
+      "initialPrompt": "Use case: style-transfer. Asset type: production albedo UV textures for existing rigged low-poly WWII Yugoslav Partisan Pop Vlado. Edit image 1 IN PLACE as a rigid 2:1 sheet of two equal square maps. LEFT tile: the EXISTING olive field blouse with rolled sleeves, brown wool trousers, leather shoes, and bare forearm UVs. RIGHT tile: the EXISTING backpack, straps and rolled grey-brown army blanket UVs. Image 2 is a 1942 photographic CLOTHING REFERENCE ONLY, showing field blouse collar, front buttons and flap chest pockets; its cap, cross, star, people and background must not appear in this atlas. Image 3 is the project's approved realistic PIXEL ART STYLE only, not UV layout or camouflage reference. Preserve every original UV island, silhouette, orientation, canvas border, rolled cuff, forearm strip, trouser leg, shoe and backpack panel at its EXACT normalized coordinate. In the LEFT tile the large torso at TOP RIGHT is the BACK: keep it plain olive with modest seams, no buttons or pockets there. The large torso at BOTTOM RIGHT is the FRONT: paint a modest turned-down military shirt collar below its existing neckline, a narrow straight button placket with small matte buttons and two realistic same-color flap chest pockets like the photograph, in correct symmetric positions on that front panel. These are painted surface details only; do not move islands or change neckline geometry. Keep a clean straight olive blouse hem rather than a modern dark elastic hoodie waistband; preserve the UV edge. Original exposed forearm areas in the upper-left sleeve islands must remain skin, warm medium tan coherent with the bearded man's head, NOT uniform cloth. Keep rolled sleeve boundaries exactly where they are. Trousers stay brown, with quiet pockets, seams and muted worn hems; shoes dark warm matte leather, subtly lighter soles, without bright orange boot tread. In the RIGHT tile keep the canvas backpack muted olive khaki, leather straps dull brown, blanket grey-brown; eliminate the source's blue padding around blanket islands by extending nearby grey-brown wool beyond the island edges. Keep all roll circular ends, side panels, straps, buckles and openings in their exact original positions, no new bag or pouches. Every fabric should have ONE calm base color with only very low contrast stepped folds and narrow seam accents. NO camouflage, broad stripe-like contrasting folds, woven photographic noise, black crack lines, torn areas or dirt patches. Use coherent deliberate square-pixel shade clusters with restrained 4-6-color material palettes at an effective roughly 256-square detail density per atlas, like image 3; adult realistic look, no smooth painting, cartoon, photoreal texture noise or dither. Strong light and volume come from the 3D scene, not from baked dark stripes. No cap or symbols on a sleeve, rank marks, text, brand logo, frames, numbers, watermark, new geometry, perspective view or standing person. The exact existing olive, brown and grey-brown palette is a game reconstruction because the photo is sepia. Output only the precisely registered two square UV maps on one complete 2:1 canvas, ideally 2048x1024. Keep original map layout, not the photo's composition.",
+      "correctionPrompt": "Precisely correct image 1, the existing two-tile 2:1 game UV sheet. Image 2 is the ORIGINAL UV LAYOUT guide only: every panel and every neckline must remain registered to it. Keep exactly the same two equal square tile positions, all UV island sizes, outlines and current pocket/collar/button/strap construction. Change ONLY the painted material surfaces, not the layout. The cloth currently has broad darker diagonal stripes, mottled swirling squiggles and heavy fold patches that look like camouflage. Remove ALL of that busy surface treatment. LEFT tile: olive blouse and sleeves should be a practically UNIFORM muted olive material with a calm base color, and brown wool trousers similarly a practically UNIFORM medium-dark warm brown. RIGHT tile: canvas backpack should be practically UNIFORM muted olive khaki, wool blanket practically UNIFORM grey brown, straps matte dark brown. Use at most very subtle short tone-on-tone stepped edge folds, roughly +/-5 RGB around base shades on main panels. Preserve the newly drawn front blouse's collar, five small buttons, straight placket, two sewn flap chest pockets, trouser pocket seams, rolled sleeve edges, backpack seams and brown straps, quietly darker/lighter in the same material, no thick black outlines. Keep the TOP RIGHT torso of the left tile a plain BACK without pockets; the BOTTOM RIGHT torso retains the front's pockets and button placket. Bare forearms stay warm human skin with their existing anatomy. Leather shoes remain matte dark brown; do not add orange treads. Dark padding stays dark, but extend nearby material colors a few pixels over actual UV edges to avoid seams. Restore any small outline drift against image 2, especially the little collar/neck islands and all sleeve boundaries, without altering coordinates or inventing geometry. Maintain deliberately crisp connected PIXEL ART clusters and hard stepped details; no photoreal grain, dither, smooth gradients, procedural-looking noise, extra texture weave, colorful patches, new accessories, symbols, ranks, text or borders. Let the game's 3D lights provide the volume. Output only this corrected precisely registered 2:1 two-texture sheet; preserve the original complete framing.",
+      "correction": "Removed broad painted fold stripes while keeping new collar, buttons and chest pockets; rejected intermediate sheet not retained."
+    },
+    {
+      "source": "cap-cross-source.png",
+      "details": "cap-generation.json",
+      "reference": "vlado-bosna-1942.jpg"
+    }
+  ],
+  "outputs": {
+    "folder": "assets/models/character/soldier/winston",
+    "format": "RGB lossless WebP, exact=True, method=6",
+    "maps": [
+      {
+        "material": "mat_2-winston_face.jpg",
+        "file": "winston-face-art.webp",
+        "source": "head-source.png",
+        "column": 0,
+        "size": [
+          1024,
+          1024
+        ],
+        "sha256": "28b46f88ea1b6ef920076ab492545da134798de71b6b86282923fa6043ebeeca",
+        "bytes": 782798
+      },
+      {
+        "material": "mat_5-winston_hair.jpg",
+        "file": "winston-hair-art.webp",
+        "source": "head-source.png",
+        "column": 1,
+        "size": [
+          512,
+          512
+        ],
+        "sha256": "fcdd000d14e59977b481e19a674c1d11eee9085c3bda5e1f1082146e6ae8d035",
+        "bytes": 187500
+      },
+      {
+        "material": "mat_3-winston_body.jpg",
+        "file": "maslinasta-bluza-3-art.webp",
+        "source": "clothes-source.png",
+        "column": 0,
+        "size": [
+          1024,
+          1024
+        ],
+        "sha256": "c5998d87c2c4b698b0e761ec2a34ffaf02ab71b6285925fd1291c2605485689c",
+        "bytes": 733376
+      },
+      {
+        "material": "mat_0-winston_backpack.jpg",
+        "file": "maslinasta-bluza-0-art.webp",
+        "source": "clothes-source.png",
+        "column": 1,
+        "size": [
+          512,
+          512
+        ],
+        "sha256": "c9f5d75d1ed8d11530d2a586c8366cc89d62e4a7be25cd44686f3c198b2f9d1b",
+        "bytes": 238050
+      },
+      {
+        "material": "_1___Default",
+        "file": "pop-vlado-cap-art.webp",
+        "source": "cap-cross-source.png",
+        "preparation": "cap-generation.json",
+        "size": [
+          768,
+          768
+        ],
+        "sha256": "4b643c5d3867e48168dd6506e65b867d99d773381e1893851912d2024b1c6c00",
+        "bytes": 57270
+      }
+    ]
+  },
+  "preparation": {
+    "cropCommand": "python -B -c \"from pathlib import Path; from PIL import Image; source=Path('assets/images/sources/partizani/pop-vlado-pixel-art'); target=Path('assets/models/character/soldier/winston'); maps=[('head-source.png',0,'winston-face-art.webp',1024),('head-source.png',1,'winston-hair-art.webp',512),('clothes-source.png',0,'maslinasta-bluza-3-art.webp',1024),('clothes-source.png',1,'maslinasta-bluza-0-art.webp',512)]; images={name:Image.open(source/name).convert('RGB') for name in set(m[0] for m in maps)}; [images[src].crop((column*images[src].height,0,(column+1)*images[src].height,images[src].height)).resize((size,size),Image.Resampling.NEAREST).save(target/name,lossless=True,exact=True,method=6) for src,column,name,size in maps]\"",
+    "bleedCommand": "python -B -c \"import runpy; import numpy as np; from pathlib import Path; from PIL import Image; pad=runpy.run_path('assets/images/sources/partizani/savo-pixel-art/prepare.py')['pad_edges']; folder=Path('assets/models/character/soldier/winston'); source=Path('assets/images/sources/partizani/pop-vlado-pixel-art'); pairs=[('maslinasta-bluza-3-art.webp','body-uv-bleed-mask.png'),('maslinasta-bluza-0-art.webp','pack-uv-bleed-mask.png')]; data=[(name,np.array(Image.open(folder/name).convert('RGB')),np.asarray(Image.open(source/mask).convert('L'))>0) for name,mask in pairs]; patches=[(name,colors,bad,colors.copy(),colors.max(axis=2)>=24) for name,colors,bad in data]; [(pad.__globals__.__setitem__('SIZE',colors.shape[0]),[pad(bleed,used) for _ in range(8)]) for name,colors,bad,bleed,used in patches]; assert all(not (bad&~used).any() for name,colors,bad,bleed,used in patches); [(colors.__setitem__(bad,bleed[bad]),Image.fromarray(colors).save(folder/name,lossless=True,exact=True,method=6)) for name,colors,bad,bleed,used in patches]\"",
+    "newScripts": false,
+    "bodyLayout": "Actual model UVs identify the lower-right torso panel as front and the upper-right as back.",
+    "edgePadding": {
+      "bodyMask": "body-uv-bleed-mask.png",
+      "packMask": "pack-uv-bleed-mask.png",
+      "bodyPixels": 9384,
+      "packPixels": 133,
+      "remainingFlaggedPixels": 0,
+      "method": "Masks cover UV surface/padding pixels with original mean RGB >40 and generated maximum RGB <24. Extend nearest neighbouring painted colours using existing savo prepare.pad_edges, 8 × 5 iterations; composite only masked pixels. Other painted pixels are preserved.",
+      "maskSource": "Existing scripts/prepare-partisan-women.py Blender dump and part_masks, without changing scripts."
+    }
+  },
+  "optimization": {
+    "triangles": 6258,
+    "meshCount": 1,
+    "materialSlots": 7,
+    "usedMaterialSlots": 6,
+    "newMaterialSlots": 0,
+    "changedGeometry": false,
+    "changedUV": false,
+    "changedRig": false,
+    "newDecodedTextureBytes": 12845056,
+    "catalogCopies": 1,
+    "gameConsumers": 0,
+    "drawCalls": "Runtime not measured; six occupied body material groups remain six. Existing cap and weapon unchanged.",
+    "decision": "Existing body geometry, rig and animations retained; cap uses its existing 356 triangles and one material with a personal 768x768 map. No new geometry, material slots or draw calls. Shared eyes, teeth and other characters cap maps remain reused.",
+    "newEncodedTextureBytes": 1998994,
+    "capTriangles": 356,
+    "capNewDrawCalls": 0,
+    "bodyTextureSizesMatchOriginal": true
+  },
+  "verification": {
+    "art": "Inspected generated texture sheets; fabric correction removes broad contrasting folds.",
+    "UV": "Read actual FBX UVs/materials and corrected flagged blank pixels under body/backpack UV masks. This does not establish visual seam quality from four views.",
+    "lossless": "All four WebP maps decode and preserve their prepared RGB pixels.",
+    "catalog": "Pixel art look registered beside original look with the existing helper and original model/animations; HTTP availability checked separately.",
+    "browser": "Not run under docs/DOCS.md; four-side and movement visual review pending in PLAN.",
+    "codeTests": "29/29 passed: node --disable-warning=ExperimentalWarning --import ./tests/unit/setup/register.js --test --test-concurrency=1 tests/unit/wornGear.test.js tests/unit/catalogNavigation.test.js",
+    "defaultLook": "Body default remains unchanged; personal cap is now selected by PopVlado.capSeat and constructed by the shared PartisanCap pop-vlado variant.",
+    "cap": "Personal texture is owned by the cap accessory, not the body look, and is the same as the standalone prop. Red star pixels preserved. See cap-generation.json.",
+    "projectCheck": "node scripts/check-project.js passed: 646 files, 21 scenes. Catalogue photo attribution points to the existing model README, whose source record links to the historical photo."
+  },
+  "sourceFiles": [
+    {
+      "file": "head-reference.png",
+      "sha256": "5bb2a227c46c555184374da007956d526b82852e90db897039f48c01bbeecbdf",
+      "size": [
+        2048,
+        1024
+      ]
+    },
+    {
+      "file": "clothes-reference.png",
+      "sha256": "0b05c5db365c36cb84614f521fae3362b83c9f78c38465fea682ddea52e00e82",
+      "size": [
+        2048,
+        1024
+      ]
+    },
+    {
+      "file": "head-source.png",
+      "sha256": "8a76ed7322c3d69f0a941f3317153476645978288acaf69cb241a186f60c1630",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "clothes-source.png",
+      "sha256": "4abe48b1d2dabd48a1f44d4ab11df2b85822b4709cb0f00d8f495a6d8bdea57b",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "vlado-bosna-1942.jpg",
+      "sha256": "508d1d0872823b7ee08a474fb9e95f99579f940e6b60816cb2412f02e5b51dbe",
+      "size": [
+        650,
+        925
+      ]
+    },
+    {
+      "file": "vlado-mliniste-1942.jpg",
+      "sha256": "166303ab3a49d2b696fac0e34c62f450ab395e3ef508863af94094cca36ceff3",
+      "size": [
+        832,
+        995
+      ]
+    },
+    {
+      "file": "body-uv-bleed-mask.png",
+      "sha256": "6efa91e85638022899cf902038a7f603fcc4591f4b16f45c8f57b08c853f1a0b",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "pack-uv-bleed-mask.png",
+      "sha256": "06ce51b1ae6c4bd98fe038f31aadb1c348780400b09819bd95be35f8589ac375",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "cap-cross-source.png",
+      "sha256": "8fcf9fbd705f78559914d8145ab3043a87fcd6827f211cb20911bb1ca49f705c"
+    },
+    {
+      "file": "cap-cross-cutout.png",
+      "sha256": "cb9852a9f2b55d57e6f6ed349ce967356b97ae4b7402addc867b33143882b17b"
+    },
+    {
+      "file": "cap-cross-projection.png",
+      "sha256": "5f4ee70863138c22371722a285a86973aa5f4e4ca7ae4ded82f9f3209b2a203b"
+    },
+    {
+      "file": "cap-uv.json",
+      "sha256": "1d92decdff39ee9517bef423e6d787504ac9fa0d86378c93b1229648c4ffdc42"
+    }
+  ]
+}

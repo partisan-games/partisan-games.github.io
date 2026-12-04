@@ -2,6 +2,7 @@ import { Box3, BufferGeometry, DoubleSide, Float32BufferAttribute, Group, Matrix
 import { loadedModel } from '/core3d/assets/models.js'
 import { partisanModel } from './Partisan.js'
 import dressFighter from '/core3d/actor/characters/dressFighter.js'
+import pixelDress from '/core3d/actor/characters/pixelDress.js'
 import dressSutjeska, { enlargePartisanCapBadge, partisanOutfits } from './sutjeskaLook.js'
 import { boneFrame, bonePoints, wear } from './wornGear.js'
 
@@ -44,8 +45,8 @@ function measure(points) {
 }
 
 /**
- * Koča's figure dressed in his `look`, as at Sutjeska or in his wool uniform (`osnovna`), as the catalogue shows him;
- * its skinned mesh; and its cap, still in his own points.
+ * The cap of Koča's figure, as at Sutjeska or in his wool uniform (`osnovna`), or with Pop Vlado's personal texture;
+ * its source figure and skinned mesh, and its cap still in his own points.
  */
 function partisanCap(look) {
   const figure = loadedModel(partisanModel).clone(true)
@@ -61,6 +62,10 @@ function partisanCap(look) {
   material.side = DoubleSide
   // the star is drawn where the cap's own points are, so the cap keeps them and is only moved as a whole
   const cap = new Mesh(capOf(skin.geometry, skin.material), material)
+  if (look === 'pop-vlado') {
+    pixelDress({ [capMaterial]: 'winston/pop-vlado-cap-art.webp' })(cap)
+    cap.material.color.setHex(0xffffff)
+  }
   cap.geometry.computeBoundingBox()
   cap.castShadow = true
   return { figure, skin, cap }
@@ -192,6 +197,7 @@ export function tuneWornCap(cap, { look, size = 1, up = 0, forward = 0, aside = 
     const { mesh, seat } = cap.userData.worn
     cap.removeFromParent()
     worn = wearPartisanCap(mesh, { ...seat, look })
+    worn.userData.accessory = cap.userData.accessory
   }
   const { size: fitted = 1, up: raised = 0, forward: ahead = 0, aside: beside = 0, tilt: tilted = 0 } =
     worn.userData.worn.seat.shift ?? {}
@@ -201,8 +207,7 @@ export function tuneWornCap(cap, { look, size = 1, up = 0, forward = 0, aside = 
 }
 
 /**
- * Koča's partisan cap on its own, as he wears it in his `look`, `osnovna` or `sutjeska` (owner, 2026-12-02), standing
- * still.
+ * The partisan cap on its own in `look`: `osnovna`, `sutjeska`, or `pop-vlado`, with his cross above the star.
  */
 export default class PartisanCap {
   constructor(look = 'osnovna') {

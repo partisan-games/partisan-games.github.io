@@ -610,7 +610,8 @@ function savaStory() {
 const capTuning = look => ({
   id: 'kapa', name: 'Kapa', accessory: 'kapa',
   controls: [
-    { key: 'look', value: look, options: [{ value: 'osnovna', name: 'Osnovna' }, { value: 'sutjeska', name: 'Sutjeska' }] },
+    { key: 'look', value: look, options: [{ value: 'osnovna', name: 'Osnovna' }, { value: 'sutjeska', name: 'Sutjeska' },
+      ...look === 'pop-vlado' ? [{ value: 'pop-vlado', name: 'Pop Vlado' }] : []] },
     { key: 'size', name: 'Veličina', value: 1, min: .7, max: 1.3, step: .01 },
     { key: 'up', name: 'Visina', value: 0, min: -.05, max: .05, step: .002 },
     { key: 'forward', name: 'Nazad–napred', value: 0, min: -.05, max: .05, step: .002 },
@@ -679,6 +680,14 @@ const women = [
 ]
 
 const vlado = figureStory('pop-vlado-3d', 'Pop Vlado', popVlado)
+vlado.looks.push({ ...pixelOutfitLook({
+  'mat_0-winston_backpack.jpg': 'winston/maslinasta-bluza-0-art.webp',
+  'mat_2-winston_face.jpg': 'winston/winston-face-art.webp',
+  'mat_3-winston_body.jpg': 'winston/maslinasta-bluza-3-art.webp',
+  'mat_5-winston_hair.jpg': 'winston/winston-hair-art.webp',
+}, { useMapColors: true }), uniform: { ...vlado.uniform,
+  reference: { title: 'Vlado Zečević, Bosna, 1942', href: '../assets/models/character/soldier/winston/README.md' },
+} })
 
 const resistanceFighter = infantryStory('borac-pokreta-otpora-3d', 'Radnik', 'Liberated City', resistanceFighterModule)
 

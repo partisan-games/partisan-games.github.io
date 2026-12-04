@@ -34,6 +34,7 @@ Isti vojnik sa oba borbena pogleda ima jednu stavku direktno na vrhu svoje frakc
 
 ## Upotreba
 
+- **Lični izgled dodatka** pravi sam dodatak pri svakom stavljanju, kao kapa sa krstom kroz [PartisanCap](../core3d/actor/derived/ww2/PartisanCap.js). Samo zamena mape kroz izgled tela nije dovoljna: treba sačuvati varijantu i oznaku dodatka pri promeni izgleda, podešavanju, skidanju i vraćanju.
 - Levo je sklopivo stablo **2D / 3D → vrsta → podvrsta**. Sklapaju se prva tri nivoa (dimenzija, sekcija i njene grupe, kao vojske); dublji, kao pogled, imaju stalno vidljiv naslov. 2D i 3D imaju iste nazive sekcija i grupa u istom [redosledu](../catalog/catalog.js) (Vojnici, Tenkovi, Vozila, Avioni, Brodovi, Artiljerija, Scenografija); nova grupa dobija postojeći naziv ili mesto u tom spisku. Grupe rade mišem i tastaturom i ništa se ne pamti posle stranice: svaki ulazak počinje zatvoren, a bez adrese otvara prvu stavku spiska. Pretraga po nazivu, igri ili izgledu otvara put do rezultata i skriva prazne grupe; brisanje pretrage vraća grupe kako su bile otvorene rukom. Direktan link otvara grupe izabranog aktera.
 - **Adresa** priče je njeno mesto u stablu i naziv, malim slovima bez dijakritika, reči spojene crticom: `#3d/vojnici/nemci/pesadijski-strelac`; izgled i oružje dodaju svoje nazive (`.../pixel-art`). Promena naziva menja adresu; starih adresa nema. Dve priče ili dva izgleda sa istom adresom ruše izgradnju kataloga.
 - **Panel** desno ima isti raspored za svaku stavku, po [standardu panela](#panel).

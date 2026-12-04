@@ -1,0 +1,83 @@
+{
+  "prompt": "Use case: precise-object-edit / background-extraction. Asset type: one small historical cap-cross raster motif to bake onto an existing 3D character's UV texture. From image 1, isolate and REDRAW ONLY the small light-coloured plain cross pinned to Vlado Zecevic's cap ABOVE the star. Image 2 is PIXEL ART STYLE ONLY. Deliver a single clean upright front-facing flat cross on a truly transparent background, centred with generous transparent margins. Match the photo's simple narrow cross: one vertical stem and ONE short horizontal bar above its midpoint, short upper arm, longer lower arm, plain square ends, pale warm silver/off-white, only a very restrained grey edge and two or three stepped shades. The pale colour is a game reconstruction from the sepia reference, not gold. Do NOT draw a three-bar Russian cross, slanted extra bar, crucifix figure, ring, halo, jewels, chain, red star, cap, fabric, face, portrait, backdrop, ground shadow, letters, watermark or border. Remove the photo's perspective tilt so the cross is upright and symmetrical; its orientation on the existing cap will be handled by UV projection. Render as deliberate crisp realistic pixel art, no smooth vector-like gradients, chrome glare, speckle, dither or rounded cartoon contours. At source resolution use connected hard square-pixel clusters; the motif must remain legible when reduced to roughly 10-20 pixels high on a cap texture. Avoid a thick dark outline; the outline should be just enough muted grey to distinguish a pale pin from khaki wool. Portrait/square canvas is fine. The output must contain ONLY this one isolated pale cross with actual alpha transparency everywhere else.",
+  "projectionCommand": "python -B -c \"from pathlib import Path; import json,runpy; import numpy as np; from PIL import Image; source=Path('assets/images/sources/partizani/pop-vlado-pixel-art'); base=Image.open('assets/models/character/soldier/partisan/sutjeska-pixel-art/uniform.webp').convert('RGBA'); art=np.array(Image.open(source/'cap-cross-source.png').convert('RGBA')); art[:,:,3][art[:,:,3]<=64]=0; box=Image.fromarray(art[:,:,3]).getbbox(); cut=Image.fromarray(art).crop(box); cut.save(source/'cap-cross-cutout.png'); funcs=runpy.run_path('assets/images/sources/partizani/savo-pixel-art/prepare.py'); interpolate=funcs['interpolate']; interpolate.__globals__['SIZE']=base.width; faces=json.loads((source/'cap-uv.json').read_text())['faces']; chosen=[f for f in faces if f['normal'][2]>.15 and min(p[2] for p in f['position'])>.178]; samples=[interpolate([(*uv,*point) for uv,point in zip(f['uv'],f['position'])]) for f in chosen]; samples=[s for s in samples if s is not None]; position=np.concatenate([s[2] for s in samples]); px=np.concatenate([s[0] for s in samples]); py=np.concatenate([s[1] for s in samples]); left,right,bottom,top=-.014,.006,2.426,2.460; u=(position[:,0]-left)/(right-left); v=(top-position[:,1])/(top-bottom); inside=(u>=0)&(u<1)&(v>=0)&(v<1)&(position[:,2]>.178); decal=np.zeros((base.height,base.width,4),np.uint8); raw=np.array(cut); decal[py[inside],px[inside]]=raw[np.minimum((v[inside]*cut.height).astype(int),cut.height-1),np.minimum((u[inside]*cut.width).astype(int),cut.width-1)]; used=np.zeros((base.height,base.width),bool); used[py,px]=True; pad=funcs['pad_edges']; pad.__globals__['SIZE']=base.width; pad(decal,used); overlay=Image.fromarray(decal); overlay.save(source/'cap-cross-projection.png'); Image.alpha_composite(base,overlay).convert('RGB').save('assets/models/character/soldier/winston/pop-vlado-cap-art.webp',lossless=True,exact=True,method=6)\"",
+  "source": "cap-cross-source.png",
+  "cleaned": "cap-cross-cutout.png",
+  "overlay": "cap-cross-projection.png",
+  "uv": "cap-uv.json",
+  "base": "assets/models/character/soldier/partisan/sutjeska-pixel-art/uniform.webp",
+  "crossSourceBox": [
+    500,
+    439,
+    755,
+    876
+  ],
+  "physicalBounds": {
+    "x": [
+      -0.014,
+      0.006
+    ],
+    "y": [
+      2.426,
+      2.46
+    ],
+    "frontZMin": 0.178,
+    "normalZMin": 0.15
+  },
+  "capTriangles": 356,
+  "projectionTriangles": 80,
+  "paintedPixelsBeforePadding": 82,
+  "paintedPixelsWithPadding": 92,
+  "originalRedPixelsUnchanged": true,
+  "textureSize": [
+    768,
+    768
+  ],
+  "geometryChange": false,
+  "newDrawCalls": 0,
+  "decodedTextureBytes": 2359296,
+  "task": "AR-31",
+  "tool": "built-in image_gen",
+  "reference": "vlado-bosna-1942.jpg",
+  "referencePage": "https://commons.wikimedia.org/wiki/File:Vlado_Ze%C4%8Devi%C4%87_1942.jpg",
+  "capModel": "assets/models/character/soldier/partisan/model.fbx",
+  "material": "_1___Default",
+  "output": "assets/models/character/soldier/winston/pop-vlado-cap-art.webp",
+  "alphaCleanup": "Set generated alpha <=64 to zero to remove low-opacity background mist, preserve higher alpha and crop to remaining alpha bounds.",
+  "modelSha256": "1d6398972fb742186f8919fc592f47685b687517a70f3ae0e539c27f4d311355",
+  "outputSha256": "4b643c5d3867e48168dd6506e65b867d99d773381e1893851912d2024b1c6c00",
+  "baseSha256": "5cdd9254e1d01585ab87f4c7ca62ce198d76e4fe220e15c091e9c67c57be1ef0",
+  "sourceFiles": [
+    {
+      "file": "cap-cross-source.png",
+      "sha256": "8fcf9fbd705f78559914d8145ab3043a87fcd6827f211cb20911bb1ca49f705c"
+    },
+    {
+      "file": "cap-cross-cutout.png",
+      "sha256": "cb9852a9f2b55d57e6f6ed349ce967356b97ae4b7402addc867b33143882b17b"
+    },
+    {
+      "file": "cap-cross-projection.png",
+      "sha256": "5f4ee70863138c22371722a285a86973aa5f4e4ca7ae4ded82f9f3209b2a203b"
+    },
+    {
+      "file": "cap-uv.json",
+      "sha256": "1d92decdff39ee9517bef423e6d787504ac9fa0d86378c93b1229648c4ffdc42"
+    }
+  ],
+  "verification": {
+    "projection": "Orthographic local front XY artwork projected barycentrically into the existing cap UV triangles; model-local height above the physical original star, front z only. No new geometry or UV changes.",
+    "star": "All red source-map pixels remain byte-identical.",
+    "format": "RGB lossless WebP at 768x768; decoded bytes checked against composite.",
+    "catalog": "Passed wornGear.test.js: personal texture on standalone and worn cap, accessory identity after retuning, removal and reattachment, common-cap texture preserved. Together with catalogue navigation, 29/29 tests passed in commit preparation.",
+    "browser": "Not run under docs/DOCS.md; visual review from four sides and accessory reattachment pending in PLAN."
+  },
+  "catalog": {
+    "actor": "3d/vojnici/partizani/pop-vlado/pixel-art",
+    "standalone": "3d/scenografija/predmeti/partizanska-kapa/pop-vlado",
+    "registration": "core3d/actor/derived/ww2/PartisanCap.js",
+    "baseLook": "pop-vlado",
+    "texture": "assets/models/character/soldier/winston/pop-vlado-cap-art.webp",
+    "method": "The same PartisanCap pop-vlado variant makes the standalone prop and the worn accessory. PopVlado.capSeat selects it by default; cap tuning includes the personal option. Accessory identity is retained when the cap is recreated."
+  }
+}

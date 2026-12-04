@@ -12,6 +12,7 @@ import PartisanCap, { models } from '/core3d/actor/derived/ww2/PartisanCap.js'
 function modelFiles(t) {
   t.mock.method(THREE.TextureLoader.prototype, 'load', (url, onLoad) => {
     const texture = new THREE.Texture({ width: 64, height: 64 })
+    texture.userData.url = url
     queueMicrotask(() => onLoad?.(texture))
     return texture
   })
@@ -35,6 +36,40 @@ test('the partisan cap on its own is only the cap of Koča, as big as on his hea
   assert.ok(length > .2 && length < .35, `a cap about a head long, not his body: ${length} m`)
   assert.ok(height > .05 && height < .15, `a cap's height: ${height} m`)
   assert.ok(Math.abs(new THREE.Box3().setFromObject(mesh).min.y) < 1e-6, 'it stands on the ground')
+})
+
+test('Pop Vlado wears the same personal cap as the standalone prop, including after retuning and putting it back on', async t => {
+  modelFiles(t)
+  const { popVlado } = await import('/core3d/actor/derived/ww2/PopVlado.js')
+  const { tuneWornCap } = await import('/core3d/actor/derived/ww2/PartisanCap.js')
+  const { clone } = await import('three/examples/jsm/utils/SkeletonUtils.js')
+  const { takeOffAccessory, wearAccessory, wornAccessory } = await import('/core3d/actor/characters/accessories.js')
+  await requestModels(popVlado.models)
+  const expected = '/assets/models/character/soldier/winston/pop-vlado-cap-art.webp'
+  const separate = new PartisanCap('pop-vlado').mesh.getObjectByProperty('isMesh', true)
+  assert.equal(separate.material.map.userData.url, expected)
+  assert.equal(separate.material.map.magFilter, THREE.NearestFilter)
+
+  const mesh = clone(loadedModel(popVlado.description.model))
+  popVlado.description.dress(mesh)
+  const [cap] = wornAccessory(mesh, 'kapa')
+  assert.equal(cap.material.map.userData.url, expected, 'his own accessory starts with the personal texture')
+  assert.equal(cap.userData.worn.seat.look, 'pop-vlado')
+  const basic = tuneWornCap(cap, { look: 'osnovna' })
+  assert.equal(wornAccessory(mesh, 'kapa')[0], basic, 'changing the look preserves the accessory identity')
+  assert.notEqual(basic.material.map.userData.url, expected)
+  const personal = tuneWornCap(basic, { look: 'pop-vlado' })
+  assert.equal(personal.material.map.userData.url, expected)
+  assert.equal(wornAccessory(mesh, 'kapa')[0], personal)
+
+  takeOffAccessory(mesh, 'kapa')
+  assert.equal(wornAccessory(mesh, 'kapa').length, 0)
+  wearAccessory(mesh, popVlado.accessories.find(({ id }) => id === 'kapa'))
+  const [putBack] = wornAccessory(mesh, 'kapa')
+  assert.equal(putBack.material.map.userData.url, expected, 'putting his cap back on restores the same art')
+  assert.equal(putBack.parent.name, 'mixamorigHead')
+  assert.notEqual(new PartisanCap('osnovna').mesh.getObjectByProperty('isMesh', true).material.map.userData.url, expected,
+    'the common cap keeps its original texture')
 })
 
 test('a woman wears the cap on top of her head, on her head bone, so that it follows her head', async t => {

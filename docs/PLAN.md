@@ -12,7 +12,7 @@ Trajni spisak otvorenih poslova i ideja, bez istorije: urađena stavka se briše
 | 5 | [IG-43](#ig-43) | Razraditi scenu Spomenici | Vlasnik, Claude | 📋 TODO |
 | 6 | [IG-44](#ig-44) | Razraditi scenu physics-vehicle | Vlasnik, Claude | 📋 TODO |
 | 7 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
-| 8 | [AR-31](#ar-31) | Pop Vlado precrtan po uzoru, Vladi Zečeviću | Codex, Claude | 📋 TODO |
+| 8 | [AR-31](#ar-31) | Pop Vlado precrtan po uzoru, Vladi Zečeviću | Codex, Claude | 🔄 In progress |
 | 9 | [AR-32](#ar-32) | Ju 88 precrtan, oštrije slike | Codex, Claude | 📋 TODO |
 | 10 | [AR-33](#ar-33) | Bar dva lica za svakog 3D vojnika | Codex, Claude | 📋 TODO |
 | 11 | [AR-35](#ar-35) | Možda: maršal Tito kao varijacija SS oficira | Codex, Claude | 📋 TODO |
@@ -204,8 +204,9 @@ Odloženo. Bot igra nivo stotinama puta kroz logiku igre, bez pregledača, sa dv
 
 [Pop Vlado](../assets/models/character/soldier/winston/README.md) je planinar iz igre prebojen u partizana; uzor mu je Vlado Zečević, pravoslavni sveštenik u partizanima ([fotografije](https://commons.wikimedia.org/wiki/Category:Vlado_Ze%C4%8Devi%C4%87)) (vlasnik, 4. 12. 2026).
 
-- [ ] Codex precrtava teksture lica i odeće po fotografijama uzora, preko tekstura koje pravi [skripta](../scripts/prepare-partisan-women.py), u zasebne WebP fajlove (`-art.webp`), kao Mirin sako.
-- [ ] Nove teksture uvezati u izgled lika ([PopVlado.js](../core3d/actor/derived/ww2/PopVlado.js)) i proveriti izbliza sa četiri strane.
+- [x] Codex: nacrtano pet `-art.webp` tekstura lica, kose i brade, bluze i pantalona, ranca i ćebeta, i posebne kape sa krstom iznad petokrake, u [folderu modela](../assets/models/character/soldier/winston/); [izvori, promptovi i priprema](../assets/images/sources/partizani/pop-vlado-pixel-art/generation.json). Dodata [Pixel art varijacija u katalogu](../pages/catalog.html#3d/vojnici/partizani/pop-vlado/pixel-art), uz isti model, kostur i animacije, i zasebna varijacija [Partizanska kapa › Pop Vlado](../pages/catalog.html#3d/scenografija/predmeti/partizanska-kapa/pop-vlado) sa istom teksturom. Krst je prenet na stvarni UV prednje strane postojeće kape, a crveni pikseli petokrake ostali isti. Pročitane stvarne UV mape i popunjeni rubovi gde je crtež ostavio prazninu; pregled izbliza sa četiri strane u pregledaču nije rađen.
+- [x] Codex, po nalogu vlasnika: lična kapa vezana za sam dodatak kroz izgled `pop-vlado` u [PartisanCap](../core3d/actor/derived/ww2/PartisanCap.js) i [PopVlado](../core3d/actor/derived/ww2/PopVlado.js), isti kao kod zasebnog predmeta; sačuvana oznaka dodatka pri promeni kape. [Test](../tests/unit/wornGear.test.js) istog arta na liku i predmetu, podešavanja i ponovnog stavljanja prošao je u pripremi komita, zajedno sa [navigacijom kataloga](../tests/unit/catalogNavigation.test.js): 29/29.
+- [ ] Claude: u [PopVlado.js](../core3d/actor/derived/ww2/PopVlado.js) povezati iste teksture tela kao u Pixel art izgledu [kataloga](../catalog/stories/characters3d.js): `mat_0-winston_backpack.jpg` → `winston/maslinasta-bluza-0-art.webp`, `mat_2-winston_face.jpg` → `winston/winston-face-art.webp`, `mat_3-winston_body.jpg` → `winston/maslinasta-bluza-3-art.webp`, `mat_5-winston_hair.jpg` → `winston/winston-hair-art.webp`, sa oštrim pikselima i bojom same mape. Lična kapa je već povezana kroz dodatak; zadržati njen oblik i položaj, oči, zube, geometriju, kostur i animacije. Proveriti lice, bradu, kapu i položaj oznaka, kragnu, džepove i šavove izbliza sa četiri strane i u pokretu, promenu izgleda i povratak izvornog prikaza, po [dozvolama](DOCS.md).
 
 <a id="ar-32"></a>
 ### AR-32 · Ju 88 precrtan

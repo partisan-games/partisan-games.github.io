@@ -230,11 +230,15 @@ const ships = Object.entries(shipModule.ships).map(([id, { name, model }]) => ({
   },
 }))
 
-/** Koča's partisan cap on its own, as he wears it in his basic look and at Sutjeska (owner, 2026-12-02). */
+/** The partisan cap on its own, in its common looks or Pop Vlado's personal one. */
 const partisanCap = {
   id: 'partizanska-kapa', name: 'Partizanska kapa', game: 'Katalog', block: capModule, stage: Stage3D,
   catalogGroup: ['Scenografija', 'Predmeti'],
-  looks: [{ id: 'osnovna', name: 'Osnovna', value: 'osnovna' }, { id: 'sutjeska', name: 'Sutjeska', value: 'sutjeska' }],
+  looks: [
+    { id: 'osnovna', name: 'Osnovna', value: 'osnovna' },
+    { id: 'sutjeska', name: 'Sutjeska', value: 'sutjeska' },
+    { id: 'pop-vlado', name: 'Pop Vlado', value: 'pop-vlado' },
+  ],
   create: async(stage, _way, look = 'osnovna') => {
     await requestModels(capModule.models)
     const block = new PartisanCap(look)

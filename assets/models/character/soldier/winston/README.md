@@ -8,4 +8,10 @@ Lik iz igre preuzet sa RigModels-a (`35TAI5Y8ES7NVE5KOE1DAOX3N`, Winston), koji 
 
 Varijacija: maslinasta bluza i braon pantalone (`maslinasta-bluza-3.jpg`, 1024 px; ćebe na rancu `maslinasta-bluza-0.jpg`, 512 px).
 
-U katalogu: Vojnici › Partizani › Pop Vlado; u igri još nije.
+Pixel art: [lice i šake](winston-face-art.webp), [kosa i brada](winston-hair-art.webp), [bluza i pantalone](maslinasta-bluza-3-art.webp) i [ranac sa ćebetom](maslinasta-bluza-0-art.webp). Lice, tamna puna brada, kragna, dugmad i preklopi džepova nacrtani su prema fotografijama iz 1942; boje odeće su projektna rekonstrukcija. Izvorni model, UV, kostur i animacije ostaju isti; šest popunjenih materijalnih mesta i rezolucije mapa nisu povećani. [Poreklo, stvarni promptovi i priprema](../../../../images/sources/partizani/pop-vlado-pixel-art/generation.json).
+
+Njegova [kapa sa krstom](pop-vlado-cap-art.webp) zadržava postojeći oblik i petokraku, a svetli krst je nacrtan iznad petokrake prema [fotografiji iz Bosne, 1942](https://commons.wikimedia.org/wiki/File:Vlado_Ze%C4%8Devi%C4%87_1942.jpg). Motiv je prenet po stvarnim koordinatama prednje strane kape na postojeći UV, preko odobrene pixel art teksture; mapa je 768 × 768 px. [PartisanCap](../../../../../core3d/actor/derived/ww2/PartisanCap.js) pravi izgled `pop-vlado` sa ovom mapom materijala `_1___Default`, a [PopVlado](../../../../../core3d/actor/derived/ww2/PopVlado.js) ga zadaje svom dodatku. Tako lična mapa pripada samoj kapi i ostaje pri ponovnom stavljanju, nezavisno od izgleda tela; ostali likovi zadržavaju svoje zajedničke kape.
+
+Ista mapa dostupna je zasebno kao [Partizanska kapa › Pop Vlado](../../../../../pages/catalog.html#3d/scenografija/predmeti/partizanska-kapa/pop-vlado), uz postojeće varijacije „Osnovna” i „Sutjeska”.
+
+U katalogu: Vojnici › Partizani › [Pop Vlado · Pixel art](../../../../../pages/catalog.html#3d/vojnici/partizani/pop-vlado/pixel-art), kao dodatni izgled uz izvornu bluzu; u igri još nije. [Pregled modela](preview.png) iznad prikazuje izvorni izgled, pre ovog precrtavanja.
