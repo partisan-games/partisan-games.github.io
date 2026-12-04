@@ -17,7 +17,10 @@ Trajni spisak otvorenih poslova i ideja, bez istorije: urađena stavka se briše
 | 10 | [AR-33](#ar-33) | Bar dva lica za svakog 3D vojnika | Codex, Claude | 📋 TODO |
 | 11 | [AR-35](#ar-35) | Možda: maršal Tito kao varijacija SS oficira | Codex, Claude | 📋 TODO |
 | 12 | [IG-50](#ig-50) | Prirodni nivoi: lica se ne ponavljaju, iste animacije ne kreću zajedno | Claude | 📋 TODO |
-| 13 | [AR-36](#ar-36) | Igrač sa puškom u Crvenom krstu precrtan | Codex, Claude | 📋 TODO |
+| 13 | [AR-36](#ar-36) | Igrač sa puškom u Crvenom krstu precrtan | Codex, Claude | 🔄 In progress |
+| 14 | [IG-51](#ig-51) | Izbaciti mine iz nivoa Crveni krst | Claude | 📋 TODO |
+| 15 | [IG-52](#ig-52) | Puškom uništavati reflektore u Crvenom krstu | Claude | 📋 TODO |
+| 16 | [IG-53](#ig-53) | Zajednički nišan i indikator punjenja u svim FPS igrama | Claude | 📋 TODO |
 
 <a id="todo"></a>
 ## TODO
@@ -241,7 +244,25 @@ U nivou se nijedno lice ne ponavlja, a likovi ne izvode iste pokrete u isto vrem
 <a id="ar-36"></a>
 ### AR-36 · Igrač sa puškom u Crvenom krstu
 
-U [Crvenom krstu](../scenes/crveni-krst/Main.js) igrač iz prvog lica vidi sebe kao radnika ([model](../assets/models/character/soldier/resistance-fighter/model.fbx), [Worker.js](../core3d/actor/derived/ww2/Worker.js)) sa puškom ([model](../assets/models/weapon/rifle.fbx)), kroz [PrisonerAvatar](../scenes/crveni-krst/PrisonerAvatar.js).
+Precrtava se gotov kadar ruku i puške [savo.png](../assets/images/ui/savo.png), koji [Crveni krst](../scenes/crveni-krst/Main.js) prikazuje preko ekrana kroz [FPSRenderer](../core3d/actor/FPSRenderer.js). Zamena tog kadra ne traži precrtavanje UV tekstura 3D tela.
 
-- [ ] Codex precrtava igrača sa puškom.
-- [ ] Nove slike uvezati u igru i proveriti izbliza, iz prvog lica.
+- [x] Codex: novi [kadar ruku i puške](../assets/images/ui/savo.png), 576 × 280 px, providna pozadina, postavljen na postojeću putanju igre. Po nalogu vlasnika zadržana je samo završna slika; stvarni prompt, poreklo i hash ostaju u [metapodacima](../assets/images/sources/partizani/first-person-rifle/generation.json).
+- [x] Codex, po nalogu vlasnika: [FPSRenderer](../core3d/actor/FPSRenderer.js) drži pušku malo ispod slobodnog nišana; iz geometrijski poravnatog položaja pomera je ulevo za četvrtinu bočnog odstupanja prednjeg nišana radi prirodnijeg utiska. Veličina prati visinu prozora, sa rukavom preko donje ivice. Dodat [test poravnanja](../tests/unit/fpsRenderer.test.js) za računar, položeni i uspravni telefon, veliki ekran, mirovanje i kretanje; test nije pokrenut prema [dozvolama](DOCS.md).
+- [ ] Claude: prvo razrešiti prijavljeni prekid učitavanja `TypeError: ColorManagement.colorSpaceToWorking is not a function` u [MTLLoader-u](../libs/three/examples/jsm/loaders/MTLLoader.js), pri kreiranju OBJ materijala kroz [loadObj](../core3d/loaders.js). Trenutni [Three core](../libs/three/build/three.core.min.js) r180 sadrži tu funkciju; direktni HTTP zahtevi na portu 8080 vraćaju core, modul i MTLLoader sa očekivanim sadržajem. Keširana starija verzija u pregledaču je pretpostavka, ne potvrđen uzrok: proveriti verziju i `ColorManagement` stvarno učitane sesije, import mapu [početne stranice](../index.html) i keš pre izmene biblioteke. Potvrditi da se OBJ/MTL model učitava i da Crveni krst stiže do prikaza novog kadra; izvršne provere po [dozvolama](DOCS.md).
+- [ ] Claude: proveriti novi kadar u [Crvenom krstu](../scenes/crveni-krst/Main.js) i [Rajlovcu](../scenes/rajlovac/Main.js): položaj i providne ivice na telefonu i računaru, nišan, postojeće kretanje i paljbu, kao i skrivanje pri izboru drugog oružja; omogućiti pregled stvarnog kadra u katalogu. Pregledač i testovi nisu pokretani; slediti [dozvole za provere](DOCS.md).
+
+<a id="ig-51"></a>
+### IG-51 · Crveni krst bez mina
+
+- [ ] Claude: izbaciti mine iz [nivoa Crveni krst](../scenes/crveni-krst/Main.js) i proveriti da se nivo igra bez njih; ostale nivoe ne menjati.
+
+<a id="ig-52"></a>
+### IG-52 · Uništivi reflektori
+
+- [ ] Claude: omogućiti da igrač puškom uništi reflektore u [Crvenom krstu](../scenes/crveni-krst/Main.js), postavljene kroz [CampEnvironment](../scenes/crveni-krst/CampEnvironment.js). Proveriti da pogođeni reflektor trajno prestane da svetli, a ostali nastave da rade.
+
+<a id="ig-53"></a>
+### IG-53 · Standardni FPS nišan i punjenje
+
+- [ ] Claude: u [Crvenom krstu](../scenes/crveni-krst/Main.js) i svim ostalim FPS igrama uvesti isti standardni nišan sa indikatorom stvarnog punjenja/spremnosti oružja, kroz zajedničke [FirstPersonView](../core3d/actor/characters/FirstPersonView.js) i [FPSRenderer](../core3d/actor/FPSRenderer.js). Proveriti u svakoj FPS igri da nišan ostaje u centru i da indikator prati punjenje korišćenog oružja.
+- [ ] Možda ponovo iskoristiti postojeće rešenje iz [Drvara](../scenes/drvar/Main.js), koje prosleđuje `firearm.readiness` zajedničkom prikazu.

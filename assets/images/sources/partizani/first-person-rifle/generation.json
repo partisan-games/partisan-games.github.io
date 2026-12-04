@@ -1,0 +1,74 @@
+{
+  "tool": "built-in image_gen",
+  "prompt": "Use case: style-transfer. Asset type: one finished transparent first-person rifle overlay sprite for a WWII game, NOT UV textures, NOT an atlas. Edit image 1: it is the exact first-person camera frame to redraw. Image 2 is an approved pixel-art STYLE reference only; never copy its UV layout, camouflage, stars or outfit. Redraw the exact original composition, perspective and silhouette of image 1 as crisp realistic pixel art: a long bolt-action rifle pointing away from the player toward the front sight near the upper middle, a large foreshortened rear receiver/bolt assembly filling the right foreground, the exposed supporting left hand wrapping under the fore-end around the middle left, and the muted olive-khaki work sleeve coming from the lower left. Keep the front sight, barrel tip, bolt handle, receiver, support hand, cuff button and sleeve at exactly the same normalized coordinates as image 1. Preserve the crop at bottom and right, the exact camera angle, gun orientation, anatomy, hand grip, relative sizes, outline and native 576x280 framing aspect. Do not add another visible hand, modern parts, scope, new anatomy, insignia, finger on trigger, facial elements, scenery or accessories. The gun's metal is dark blued steel with restrained cool grey edge highlights; visible wood is dark muted walnut; cloth is plain muted olive khaki with its original round cuff button, modest stepped folds without a camouflage pattern; adult human skin is natural warm tan with readable knuckles and fingers, no gloves. Use serious realistic adult proportions, clean connected square pixel clusters, stepped contour edges, 4-6 coherent tones per material, deliberate moderate pixel detail visible at native game size. No photorealistic surface noise, soft airbrush, gradients, smooth vector art, cartoon or thick black outlines. Clean the ragged stray translucent strokes above and beside the original: ONLY the true connected silhouette of sleeve, hand and rifle must remain. All surrounding negative space must be truly transparent, including between the rifle outline and left sleeve where it is open in the reference. No background fill, black matte, white matte, checkerboard drawing, shadow on an invisible ground, border, captions or watermark. Output one image only, landscape at exactly twice the source size if possible, 1152x560, without adding or removing any framing margin; preserve all original frame positions. No muzzle flash, recoil, casings, projectiles or motion blur: this is the same steady held-rifle frame.",
+  "reference": {
+    "sha256": "6409143561bd09ba951bcac4280cf6976f87f89c5395f336173fcf9d98d93d2a",
+    "size": [
+      576,
+      280
+    ],
+    "bytes": 128213,
+    "origin": "Original assets/images/ui/savo.png before redraw; prior image remains in Git history."
+  },
+  "styleReference": "assets/models/character/soldier/partisan/sutjeska-pixel-art/uniform.webp",
+  "output": {
+    "path": "assets/images/ui/savo.png",
+    "sha256": "13346b1f716eb7e5c1fdc3f90670e38425a879e019648773c86738f3afccf64b",
+    "size": [
+      576,
+      280
+    ],
+    "bytes": 118300,
+    "format": "PNG",
+    "lossless": true
+  },
+  "frame": {
+    "width": 576,
+    "height": 280,
+    "view": "first-person",
+    "state": "idle",
+    "frames": 1,
+    "alpha": "Preserved generated RGBA, including soft edge alpha; surrounding empty space transparent.",
+    "crop": "Whole generated canvas resized to native source frame; no independent part movement.",
+    "sight": [274, 16],
+    "receiver": [430, 192],
+    "inwardFraction": 0.25,
+    "anchor": "FPSRenderer keeps the whole frame 16 px below the crosshair's lower edge, with the existing 1 px idle / 6 px walking sway. Starting from the barrel axis aimed through the screen centre, it moves the drawing left by one quarter of the front sight's sideways offset for visual balance. Uniform scale fills down to 10 px below the screen bottom; nearest-neighbour sampling preserves sharp pixels."
+  },
+  "preparation": {
+    "generatedSize": [
+      1800,
+      874
+    ],
+    "resampling": "nearest",
+    "finalSize": [
+      576,
+      280
+    ],
+    "format": "RGBA PNG, optimize=True",
+    "note": "Owner requested retaining only the final image; original backup, generated working image, duplicate WebP and unrelated 3D drafts removed."
+  },
+  "consumers": [
+    {
+      "path": "scenes/crveni-krst/Main.js",
+      "role": "Long-gun overlay now loads the new drawing through the existing assets/images/ui/savo.png path."
+    },
+    {
+      "path": "core3d/actor/FPSRenderer.js",
+      "role": "Default overlay now loads the same new drawing, including Rajlovac."
+    }
+  ],
+  "verification": {
+    "size": [
+      576,
+      280
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "sha256": "13346b1f716eb7e5c1fdc3f90670e38425a879e019648773c86738f3afccf64b",
+    "runtimePixels": "Decoded runtime PNG RGBA is byte-identical to ready WebP; 576x280 dimensions and transparency preserved.",
+    "browser": "Not run under docs/DOCS.md."
+  }
+}

@@ -2,6 +2,9 @@ import { iconImages } from '/core/io/icons.js'
 import { assets } from '/config.js'
 
 const targetSrc = `${assets.images}${iconImages.sight}`
+// The front sight in the 576 × 280 held-rifle drawing, as fractions of its frame.
+const rifleSight = { x: 274 / 576, y: 16 / 280 }
+const rifleReceiver = { x: 430 / 576, y: 192 / 280 }
 
 const style = `
   background-color: transparent;
@@ -92,8 +95,22 @@ export default class FPSRenderer extends HTMLCanvasElement {
     }
   }
 
-  drawWeaponOnLoad(elapsedTime) {
-    this.drawShake(this.weaponImg, elapsedTime, 0.51)
+  drawWeaponOnLoad(elapsedTime = 1) {
+    const { weaponImg: img, ctx, width, height } = this
+    const sightX = img.width * rifleSight.x, sightY = img.height * rifleSight.y
+    const axisX = img.width * (rifleReceiver.x - rifleSight.x)
+    const axisY = img.height * (rifleReceiver.y - rifleSight.y)
+    // Leave the crosshair clear even during sway; geometric aim is the starting position.
+    const clearance = (this.targetImg.height || 48) / 2 + 16
+    const scale = (height / 2 - clearance + 10) / img.height
+    const below = clearance + sightY * scale
+    const shaking = this.moving ? 6 : 1
+    // Bring the front sight a quarter closer to the screen's centre for visual balance.
+    const sideways = below * axisX / axisY * .75
+    const x = width / 2 + sideways - sightX * scale + Math.cos(elapsedTime * 2) * shaking
+    const y = height / 2 + clearance + Math.sin(elapsedTime * 4) * shaking
+    ctx.imageSmoothingEnabled = false
+    ctx.drawImage(img, x, y, img.width * scale, img.height * scale)
   }
 
   /** The crosshair stays still in the middle of the screen, where the shots go. */
@@ -101,20 +118,6 @@ export default class FPSRenderer extends HTMLCanvasElement {
     if (!this.showTarget) return
     const { targetImg: img } = this
     this.ctx.drawImage(img, (window.innerWidth - img.width) / 2, (window.innerHeight - img.height) / 2)
-  }
-
-  drawShake(img, elapsedTime = 1, xAlign = 0.5, yAlign = 1) {
-    const shaking = this.moving ? 6 : 1
-    const shakeX = Math.cos(elapsedTime * 2) * shaking
-    const shakeY = Math.sin(elapsedTime * 4) * shaking
-
-    this.draw(img, xAlign, yAlign, shakeX, shakeY)
-  }
-
-  draw(img, xAlign = 0.5, yAlign = 1, shakeX = 0, shakeY = 0) {
-    const x = window.innerWidth * xAlign - img.width * 0.5 + shakeX
-    const y = window.innerHeight * yAlign - img.height + shakeY + 10 // korekcija
-    this.ctx.drawImage(img, x, y)
   }
 
   render(elapsedTime = time += .016) {

@@ -1,6 +1,58 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
+test('the rifle sits slightly inward from geometric aim, keeping the crosshair clear after resizing and while moving', async t => {
+  const { default: FPSRenderer } = await import('/core3d/actor/FPSRenderer.js')
+  const dimensions = ['innerWidth', 'innerHeight'].map(key => [key, Object.getOwnPropertyDescriptor(window, key)])
+  const renderer = new FPSRenderer()
+  t.after(() => {
+    renderer.remove()
+    for (const [key, descriptor] of dimensions)
+      if (descriptor) Object.defineProperty(window, key, descriptor)
+      else delete window[key]
+  })
+  const drawn = []
+  const ctx = { clearRect() {}, drawImage: (...args) => drawn.push(args) }
+  Object.defineProperty(renderer, 'ctx', { value: ctx })
+  renderer.weaponImg = { complete: true, naturalWidth: 576, width: 576, height: 280 }
+  renderer.targetImg = { complete: true, naturalWidth: 48, width: 48, height: 48 }
+
+  for (const [width, height] of [[1536, 704], [640, 360], [390, 844], [3840, 2160]]) {
+    Object.defineProperties(window, {
+      innerWidth: { value: width, configurable: true },
+      innerHeight: { value: height, configurable: true },
+    })
+    renderer.handleResize()
+    for (const moving of [false, true]) {
+      renderer.moving = moving
+      for (const time of [0, .41, Math.PI / 4, 2.3]) {
+        drawn.length = 0
+        renderer.render(time)
+        assert.equal(drawn.length, 2)
+        const [gun, target] = drawn
+        const [, x, y, w, h] = gun
+        const centreX = target[1] + renderer.targetImg.width / 2
+        const centreY = target[2] + renderer.targetImg.height / 2
+        const front = { x: x + 274 * w / 576, y: y + 16 * h / 280 }
+        const receiver = { x: x + 430 * w / 576, y: y + 192 * h / 280 }
+        const slope = (receiver.x - front.x) / (receiver.y - front.y)
+        const aimedX = front.x + (centreY - front.y) * slope
+        const inwardShift = (front.y - centreY) * slope / 4
+        const tolerance = (moving ? 6 : 1) * (1 + Math.abs(slope)) + 1e-8
+        assert.equal(gun[0], renderer.weaponImg)
+        assert.ok(y > target[2] + renderer.targetImg.height, 'the whole weapon stays below the crosshair')
+        assert.ok(Math.abs(aimedX - (centreX - inwardShift)) <= tolerance,
+          'the visual shift removes one quarter of the geometric sideways offset')
+        assert.ok(Math.abs(aimedX - centreX) <= renderer.targetImg.width / 2 + tolerance,
+          'the barrel still points close to the crosshair')
+        assert.ok(y + h >= height, 'cropped sleeve stays against the bottom, including when swaying')
+        assert.ok(Math.abs(w / h - 576 / 280) < 1e-8, 'the drawing keeps its proportions')
+        assert.equal(ctx.imageSmoothingEnabled, false, 'pixel art stays sharp when scaled')
+      }
+    }
+  }
+})
+
 test('the crosshair is centred on the screen, where the shots go, however long the player has been moving', async t => {
   const { default: FPSRenderer } = await import('/core3d/actor/FPSRenderer.js')
   const renderer = new FPSRenderer({ weaponSrc: null })

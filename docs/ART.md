@@ -52,6 +52,7 @@ Igra i katalog dele jedan atlas sa dovoljno detalja za najveći uobičajeni prik
 
 ### Crtež i animacija
 
+- **Kadar iz prvog lica:** pre crtanja proveri da li se vide 3D ruke i oružje ili gotova 2D slika preko ekrana. Za zamenu 2D kadra (kao `savo.png` u [FPSRenderer](../core3d/actor/FPSRenderer.js)) nacrtaj celu istu perspektivu ruku i puške, uz postojeću veličinu, sidrište i providnost; UV teksture 3D modela ne zamenjuju taj kadar. Prednji nišan i tačku na osi sanduka zabeleži uz art: polazište je produžena osa usmerena ka centru ekrana; dogovoreni mali optički pomak vodi se uz art kao deo bočnog odstupanja, da prati razmeru prikaza. Cela puška ostaje malo ispod slobodnog nišana na ekranu i pri kretanju, a odsečeni rukav uz donju ivicu, uz očuvane proporcije i oštre piksele.
 - Pre izmene utvrdi identitet, pogled, smer, razmeru, sidrište, oslonac i šta sme da se menja. Sačuvaj prihvaćene delove: za ograničen pokret proveri piksele van dozvoljene maske. Nova poza ne menja razmeru postojećih kadrova; poze jednog lika dele razmeru i registraciju.
 - **Mirovanje** ne sme da se trese: kroz ceo `idle` uporedi čizme, vrh glave, ramena i oružje. Dovoljan je jedan registrovan kadar sa diskretnim disanjem. Pri stabilizovanju ne prelepljuj trake preko ruku i oružja — lomi ih.
 - **Hod** prati pređeni put i smer na ekranu, uz smenu oslonca i mirno oružje.
