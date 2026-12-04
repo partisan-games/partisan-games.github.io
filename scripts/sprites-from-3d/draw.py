@@ -10,9 +10,9 @@ from mathutils import Vector
 source, out = sys.argv[sys.argv.index('--') + 1:]
 # he stands at column 80: forward of him is room for his gun and for falling on his face, which reaches 2 m
 W, H, GROUND, PPM, FEET = 288, 224, 208, 100, 80
-# an even light of 1.4 and a sun from three.js (20, 50, 20), the 3D catalogue's: at its .6 the pictures, darker than
+# an even light of 1.2 and a sun from three.js (20, 50, 20), the 3D catalogue's: at its .6 the pictures, darker than
 # the project's 2D art, come out darker still
-AMBIENT = 1.4
+AMBIENT = 1.2
 data = json.load(open(source))
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -127,10 +127,10 @@ fs = scene.view_layers[0].freestyle_settings
 lineset = fs.linesets[0] if len(fs.linesets) else fs.linesets.new('lines')
 if lineset.linestyle is None:
     lineset.linestyle = bpy.data.linestyles.new('ink')
-# only his outline and where a part of him passes before another: lines along every border of his parts made a
-# fifth of him black and darkened him
+# his outline, where a part of him passes before another, and where one material meets another; lines along every
+# border of his parts made a fifth of him black and darkened him
 lineset.select_silhouette = lineset.select_border = lineset.select_crease = False
-lineset.select_external_contour = lineset.select_contour = True
+lineset.select_external_contour = lineset.select_contour = lineset.select_material_boundary = True
 lineset.linestyle.color = (0, 0, 0)
 lineset.linestyle.thickness = 1
 
