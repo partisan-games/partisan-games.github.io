@@ -87,10 +87,7 @@ const comradeInset = yard.inside + .75
  * A partisan's gun by its `weaponStatistics` key, at its real rate, magazine and range in the yard's true metres (300
  * where the table has no range), each hit dealing the damage of its type of gun.
  */
-const drvarGun = key => {
-  const gun = firearmOf(key, { reach: 300 })
-  return { ...gun, damage: [gun.damage, gun.damage] }
-}
+const drvarGun = key => firearmOf(key, { reach: 300 })
 
 /** A house or the church as a box a shot can strike, from the ground it covers and its `height`. */
 const blockOf = ({ min, max, height, base = 0 }) => ({ x: (min.x + max.x) / 2, y: base + height / 2, z: (min.z + max.z) / 2,
@@ -258,7 +255,7 @@ export default class DrvarScene extends Scene3D {
     const { reach, damage } = gun
     // his gun's rounds, rate and reloads are his defender's, so his body has none
     const { body, model } = makeCharacter(this.dressedAs(figure, look), { ...postAt(post, post.inset ?? comradeInset), yaw: post.yaw,
-      walks: false, targets: this.targets, strikeHeight, reach, damage, pitchRange: { min: -Math.PI / 6, max: Math.PI / 2.5 },
+      walks: false, targets: this.targets, strikeHeight, reach, damage: [damage, damage], pitchRange: { min: -Math.PI / 6, max: Math.PI / 2.5 },
       groundAt, obstacleAt: this.obstacleAt, crouch: yardCrouch, crouched: true, gun: null })
     if (gun.automatic) body.actions.attack = .21
     const defender = new YardDefender(body, { enemies: this.enemies, gun, sees: this.sees })

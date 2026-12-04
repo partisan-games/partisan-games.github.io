@@ -2,7 +2,7 @@
 
 [pages/catalog.html](../pages/catalog.html) je vlasnikov katalog aktera: svaki igrač, neprijatelj i predmet može se pojedinačno pregledati i isprobati na praznoj pozornici. Otvara se na istom serveru kao igre; nije deo igre, pa ne troši novčiće i nije u meniju. Njegove kontrole bira agent, a vlasnik ih pregleda ([pravilo](UI.md#odobravanje-ui-elemenata)). Pravila samih blokova su u [arhitekturi](ARHITEKTURA.md#gradivni-blokovi).
 
-Katalog je za predmete i aktere, ne za scene: pozornica prikazuje jednog aktera, a protivnika ili metu zamenjuje nevidljivi zamenik, kao lovcu Bf 109 zamenik bombardera. Više aktera koji deluju jedan na drugog uvodi se tek ako vlasnik to zatraži.
+Katalog je za predmete i aktere, ne za scene: pozornica prikazuje jednog aktera, a protivnika ili metu zamenjuje nevidljivi zamenik, kao lovcu Bf 109 zamenik bombardera. Više aktera koji deluju jedan na drugog uvodi se tek ako vlasnik to zatraži. U katalogu su samo akteri iz Drugog svetskog rata, i kad ih igre koriste (Humvee i lopta avatara nisu). Akter koga igra vozi kroz fiziku prikazuje se izgledom i animacijama, bez fizike.
 
 ## Pominjanje likova u razgovoru
 
@@ -27,7 +27,7 @@ Isti vojnik sa oba borbena pogleda ima jednu stavku direktno na vrhu svoje frakc
 - **Izgled i oružje su izbori unutar stavke.** Boje, oznake, odeća i lik biraju se kroz „Varijacije”; ime varijacije opisuje samo odeću ili lik. Oružje nije varijacija: akter sa više oružja ima odeljak „Oružje” koji radi sa svakom varijacijom, kao [Radnik](../pages/catalog.html#3d/vojnici/partizani/radnik) ili Sava sa puškom, Berthierom, mitraljezom i MP40. Akter sa jednim izgledom nema odeljak varijacija. Svaki 3D vojnik ima i izbor „Goloruk” (vlasnik, 1. 12. 2026): tada stoji, hoda i trči bez oružja, u zajedničkim pokretima vojnika koje igre ne učitavaju; vojnik sa jednim oružjem ga ima pod imenom tog oružja. Zajednički kod nije osnov da se različiti akteri spoje kroz izgled.
 - **Dodaci se stavljaju i skidaju.** Ono što lik nosi preko odeće, kao ranac, kapa, futrola, torba ili ćebe, je dodatak; svaka bomba za kaišem je dodatak za sebe, koji se stavlja i pozicionira zasebno (vlasnik, 3. 12. 2026) ([accessories.js](../core3d/actor/characters/accessories.js)) (vlasnik, 3. 12. 2026); u panelu je odeljak „Dodaci”. Igra liku daje dodatke koje u nivou nosi.
 - **Igre nose podrazumevani izgled.** Lik u igri izgleda kao prvi izgled svoje stavke u katalogu. Kad se varijacija ukloni iz kataloga, igra koja je i dalje traži dobija podrazumevanu varijaciju, po zajedničkom pravilu u [withDefaultLook](../core/actor/withDefaultLook.js) (vlasnik, 3. 12. 2026).
-- **Nazivi su kratki,** najviše dve reči ili oznaka modela, bez prefiksa frakcije unutar njene sekcije („Zastavnik”, ne „Partizanski zastavnik”). Ime vojnika je rod iz uniforme i uloga iz oružja („Pešadijski strelac”, „SS strelac”), po standardnoj srpskohrvatskoj vojnoj terminologiji, i ne menja se kad stigne drugi vojnik iste uloge. Kad se rod i uloga poklope u istoj frakciji i dimenziji, dodaje se vidljiva oprema u zagradi („Pešadijski strelac (ranac)”). Ime ne opisuje mesto iz jedne igre („ulični”, „zaklonjeni”); redni broj samo kad je neophodan. Svaki vojnik ima frakciju; grupe „Ostali” nema.
+- **Nazivi su kratki,** najviše dve reči ili oznaka modela, bez prefiksa frakcije unutar njene sekcije („Zastavnik”, ne „Partizanski zastavnik”). Ime vojnika je rod iz uniforme i uloga iz oružja („Pešadijski strelac”, „SS strelac”), po standardnoj srpskohrvatskoj vojnoj terminologiji (vojnik sa automatom ili mitraljezom je mitraljezac, sa puškomitraljezom puškomitraljezac; „automatičar” nije standardan izraz), i ne menja se kad stigne drugi vojnik iste uloge. Kad se rod i uloga poklope u istoj frakciji i dimenziji, dodaje se vidljiva oprema u zagradi („Pešadijski strelac (ranac)”). Ime ne opisuje mesto iz jedne igre („ulični”, „zaklonjeni”); redni broj samo kad je neophodan. Svaki vojnik ima frakciju; grupe „Ostali” nema.
 - **Sekcije služe snalaženju,** nezavisno od organizacije klasa i datoteka.
 - **Kandidati** mogu biti u katalogu pre izbora za nivo; panel ih označava kao kandidate, a uvrštavanje u katalog nije dozvola za dodavanje u nivo. Sezonska namena je vidljiva u panelu (`allowedSeasons`, npr. zima za šinjel).
 - **Scenografija** je složena po vrsti predmeta, ne po igrama: svaka nova ili precrtana zgrada i rekvizit dobija stavku pod **Scenografijom**, sa istim crtežom kao u igri ([priče](../catalog/stories/scenery.js)). Scenografija nema stanja; hladna olupina je stanje `wreck` u priči svog vozila. Morska mina je prepreka, bez stavke.
@@ -44,7 +44,7 @@ Isti vojnik sa oba borbena pogleda ima jednu stavku direktno na vrhu svoje frakc
 <a id="panel"></a>
 ## Panel
 
-Panel je isti za sve stavke kataloga i ovo je jedino mesto njegovih pravila (vlasnik, 3. 12. 2026). Pojedinačna priča ne uvodi svoje nazive, odeljke, liste ni redosled: nazive odeljaka određuje samo prozor (vlasnik, 3. 12. 2026); nov element UI-ja dolazi samo uz odobrenje vlasnika i upisuje se ovde. Crta ga [main.js](../catalog/main.js), stil je u [catalog.html](../pages/catalog.html).
+Panel je isti za sve stavke kataloga i ovo je jedino mesto njegovih pravila (vlasnik, 3. 12. 2026). Pojedinačna priča ne uvodi svoje nazive, odeljke, liste ni redosled: nazive odeljaka određuje samo prozor (vlasnik, 3. 12. 2026); nov element UI-ja dolazi samo uz odobrenje vlasnika i upisuje se ovde. Izmena panela koju vlasnik naloži važi za sve stavke odjednom. Crta ga [main.js](../catalog/main.js), stil je u [catalog.html](../pages/catalog.html).
 
 Odeljci, odozgo, a bitno ide pre ukrasa (vlasnik, 3. 12. 2026):
 
@@ -108,7 +108,7 @@ Proveri direktan izbor `dead` i `wreck`, dugme `hit` i **Reset**, zdravlje na 60
 
 ## Provere
 
-[catalogStories](../tests/unit/catalogStories.test.js) pravi svaku priču, prolazi kroz sva stanja i proverava da svako pucanje ispali metak. [catalogCoverage](../tests/unit/catalogCoverage.test.js) traži priču za svakog aktera i varijantu, [catalogNavigation](../tests/unit/catalogNavigation.test.js) stvarne 2D/3D grupe, adrese, redosled sekcija i pretragu, a [catalogStage2D](../tests/unit/catalogStage2D.test.js) pozornicu, praćenje kamerom i gašenje bez ostataka na stranici. 3D lik se ne može napraviti u unit testu bez modela, a izgled se proverava okom.
+[catalogStories](../tests/unit/catalogStories.test.js) pravi svaku priču, prolazi kroz sva stanja i proverava da svako pucanje ispali metak. [catalogCoverage](../tests/unit/catalogCoverage.test.js) traži priču za svakog aktera i varijantu iz foldera sa svog spiska, pa nova vrsta bloka van njih dodaje svoj folder u spisak, [catalogNavigation](../tests/unit/catalogNavigation.test.js) stvarne 2D/3D grupe, adrese, redosled sekcija i pretragu, a [catalogStage2D](../tests/unit/catalogStage2D.test.js) pozornicu, praćenje kamerom i gašenje bez ostataka na stranici. 3D lik se ne može napraviti u unit testu bez modela, a izgled se proverava okom.
 
 Sklopive sekcije koriste native `details`/`summary`; `summary` mora biti UI cilj u [inputContext](../core/io/inputContext.js), da tastatura igre ne presretne Space i Enter.
 

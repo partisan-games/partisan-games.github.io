@@ -20,7 +20,7 @@ Za browser je potreban Chromium.
 
 ## Trajanje provera
 
-Ceo `npm run verify` traje dva do tri minuta, a nijedna provera ne sme da traje duže od pet: posle pet minuta se obustavlja, gasi se server na portu 4173 i javlja šta je stalo, umesto da se čeka. Pre pokretanja se proverava da port 4173 nije zauzet od ranijeg prolaza. Posle pada se ponovo pokreće samo fajl koji je pao, a ceo `verify` tek jednom na kraju, kad svi popravljeni fajlovi prolaze. Test koji pukne zbog memorije (`heap out of memory`, `Array buffer allocation failed`) ili visi ne pokreće se ponovo dok se ne nađe uzrok u kodu.
+Ceo `npm run verify` traje dva do tri minuta, a nijedna provera ne sme da traje duže od pet: posle pet minuta se obustavlja, gasi se server na portu 4173 i javlja šta je stalo, umesto da se čeka. Pre pokretanja se proverava da port 4173 nije zauzet od ranijeg prolaza. Posle pada se ponovo pokreće samo fajl koji je pao, a ceo `verify` tek jednom na kraju, kad svi popravljeni fajlovi prolaze. Test koji pukne zbog memorije (`heap out of memory`, `Array buffer allocation failed`) ili visi ne pokreće se ponovo dok se ne nađe uzrok u kodu. Fajl koji je pao čita se iz `location:` u TAP izlazu; `--test-name-pattern` preko cele serije i dalje učitava sve testove i traje koliko `npm test`.
 
 ## Pisanje unit testova (`tests/unit/`)
 
@@ -32,10 +32,12 @@ Ceo `npm run verify` traje dva do tri minuta, a nijedna provera ne sme da traje 
 - Vreme pokreće sat sesije ili aktera, ne mock browserovih tajmera. Proveriti pauzu, velike korake, 30 i 120 FPS, reset i ponovnu upotrebu.
 - Pozu 3D lika meriti kako je igra crta: posle `update` modela (oružje se u šake namešta posle miksera) i `mesh.updateMatrixWorld(true)`, inače `Box3` i `getVertexPosition` čitaju početnu pozu.
 - Kad test isprazni scenu, i projektili u letu moraju nestati, inače pogode ono što test posle postavi.
+- Test koji može da padne pre `scene.end()` gasi scenu u `t.after`, inače scena koja i dalje radi troši memoriju do kraja serije.
+- Lint i testovi blokova ne dokazuju da nivo radi. Izmena nivoa dobija test koji sa pravim modulima i modelima prolazi njegove ključne puteve: hitac igrača od tastera do štete na meti, mesto montiranih delova u okviru roditelja i dolazak do svakog zaustavljanja i ishoda. Scena se pravi kao `Object.create(Scena.prototype)` sa potrebnim poljima, kao u [ostreljGun](../tests/unit/ostreljGun.test.js); geometrija se pre toga meri skriptom iz scratchpada, pokrenutom sa `node --import ./tests/unit/setup/register.js`.
 - Tvrdnja ne poredi ceo prikaz, telo ili sliku, nego istinitost ili broj: pri padu Node ispisuje ceo objekat sa slikama i pada sa `Array buffer allocation failed` umesto sa porukom.
 - Gašenje proverava stvarne dispose događaje i život kasnih rezultata; uklonjen mesh nije oslobođen GPU resurs. Test čisti ulaz, sesije i tajmere koje napravi.
 - Happy DOM ne završava sve browser animacije; zamena samo na granici potrebnoj testu.
-- Nijedan test ne sme povremeno da pada: nestabilan test se popravlja do uzroka. Pad se hvata ponavljanjem samog testa (npr. 30 puta) uz ispis stanja pri padu, a popravku potvrđuje isto toliko čistih ponavljanja i tri čista `npm run verify`.
+- Nijedan test ne sme povremeno da pada. Uzrok nestabilnog testa traži se čitanjem koda, ne vrtenjem testa desetinama puta ni zamenom mock-a za mock-om; posle popravke fajl se pokreće jednom.
 - `todo` beleži otvoren problem, ne dokaz ispravnosti.
 
 ## Smoke i probe
@@ -53,6 +55,7 @@ Broj šejdera nije mera curenja: deljeni renderer ih čuva i prevodi materijal t
 - **UI:** DOM provere ne potvrđuju native tastaturu, fokus, fizički touch, pointer lock ni vidljivu geometriju. Vidljivost se proverava na stvarnoj kontroli; pri izmeni naplate proveriti najduži natpis, sve teme, stanja dugmeta i smanjeno kretanje.
 - **Zvuk:** uspešno dekodiranje ne dokazuje čujnost: prvo potvrditi da se izvor čuje u igri, pa ocenjivati udaljenost, smer, petlju i performanse. [Kontrolisano opterećenje](../tests/fixtures/audioWorkload.js) poredi isti prizor sa zvukom i bez njega; zabeležiti uređaj, browser i keš. JS vreme ne meri native DSP, a CPU emulacija nije stvaran spor uređaj.
 - **Igra:** test koji igraču obnavlja zdravlje ne dokazuje težinu nivoa.
+- **Stara stranica:** kad vlasnik javi da se izmena od malopre ne vidi u igri, a kod i testovi pokazuju da radi, prvo pitati da li je stranica osvežena (Ctrl+F5), jer otvoren tab čuva ES module; kod se ne menja dok se greška ne potvrdi.
 
 ## Sačuvani dokazni izvori
 

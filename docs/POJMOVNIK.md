@@ -9,6 +9,7 @@ Vlasnikovi nazivi koji se koriste u razgovoru, a nisu očigledni iz koda.
 | Lokomotiva, Partisan Railway | igra `ostrelj`, po vagonima Vrhovnog štaba kod Oštrelja 1942, adresa `#ostrelj` | [Kontekst igre](KONTEKST.md#partisan-railway) |
 | Naslovna animacija, The Germans Advance, nemačko napredovanje | [scenes/german-advance](../scenes/german-advance/), bez adrese | [Arhitektura](ARHITEKTURA.md#gradivni-blokovi) |
 | Otpisani, Liberation of Belgrade | igra `belgrade`, adresa `#belgrade` | [Kontekst igre](KONTEKST.md#liberation-of-belgrade-otpisani) |
+| Ratweek, Operation Ratweek | igra `ratweek`; „Warplane” je samo zajedničko telo bombardera i njegove komande (`Warplane.js`, `WarplaneKeys`), ne nivo | [Kontekst igre](KONTEKST.md#operation-ratweek) |
 | Tenkići, Sremski front, Syrmian Front | igra `syrmian-front`, adresa `#syrmian-front` | [Kontekst igre](KONTEKST.md#syrmian-front-tenkići) |
 | Ustanak, Uprising in Montenegro | igra `uprising`, adresa `#uprising` | [Kontekst igre](KONTEKST.md#uprising-in-montenegro) |
 | Za Trst, Trieste Operation | igra `trieste`, adresa `#trieste` | [Kontekst igre](KONTEKST.md#trieste-operation-za-trst) |

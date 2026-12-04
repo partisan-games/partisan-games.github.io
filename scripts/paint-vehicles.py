@@ -537,6 +537,9 @@ def ford_wider_tyres():
 
 
 GLB_COLOURS = {
+    # the German field gun in Dunkelgrau, the muzzle and the hubs of its wheels bare steel
+    'assets/models/weapon/cannon/fk-96/model.glb': {'Metal': from_afar(GREY), 'Metal.001': from_afar(GREY),
+                                                    'Material.003': TRACK},
     # its tracks are one material, with its spare links on its front; its tool box 4BO as its hull, its road wheel tyres
     # (sharing their material with its engine grilles) rubber, the straps of the box and the deck slats steel, and its
     # unditching log wood

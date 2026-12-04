@@ -3068,7 +3068,7 @@
       {
        "name": "fiat-g-50",
        "files": [
-        ["model.glb",0.5]
+        ["model.glb",0.3]
        ],
        "folders": []
       },
@@ -3875,6 +3875,13 @@
          "folders": []
         },
         {
+         "name": "panzerwerfer-42",
+         "files": [
+          ["model.glb",0.3]
+         ],
+         "folders": []
+        },
+        {
          "name": "sdkfz-222",
          "files": [
           ["model.glb",0.3]
@@ -4029,6 +4036,13 @@
          "folders": []
         },
         {
+         "name": "fiat-618",
+         "files": [
+          ["model.glb",0.5]
+         ],
+         "folders": []
+        },
+        {
          "name": "opel-blitz",
          "files": [
           ["model.glb",0.9]
@@ -4084,6 +4098,13 @@
         ["ww2-gun.fbx",0.9]
        ],
        "folders": [
+        {
+         "name": "fk-96",
+         "files": [
+          ["model.glb",0.1]
+         ],
+         "folders": []
+        },
         {
          "name": "flak-18",
          "files": [

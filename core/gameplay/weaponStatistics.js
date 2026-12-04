@@ -56,6 +56,10 @@ export const weaponStatistics = {
     practicalRate: 153, velocity: 740,
     source: 'https://en.wikipedia.org/wiki/MG_42', assumedRange: 1000, assumedBurst: 20,
     note: 'Infoboks u polju dometa navodi opseg nišana (200–2000 m), ne efikasan domet, pa domet nije prenet; igre uzimaju 1000 m sa dvonošca, kao puškomitraljez ZB vz.26 istog metka.' },
+  // four guns of one mount, each with its own magazine of 20 rounds, which its loaders change together
+  flakvierling38: { name: 'Flakvierling 38', type: 'Protivavionski top', caliber: '20x138B', rounds: '80 (4x20)',
+    rate: [1800, 1800], practicalRate: 800, velocity: 900, range: [2200, 2200],
+    source: 'https://en.wikipedia.org/wiki/2_cm_Flak_30/38/Flakvierling' },
   flammenwerfer35: { name: 'Flammenwerfer 35', type: 'Plamenobacač', range: [25, 25],
     source: 'https://en.wikipedia.org/wiki/Flammenwerfer_35' },
 }

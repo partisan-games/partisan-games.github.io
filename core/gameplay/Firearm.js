@@ -1,10 +1,10 @@
 import { weaponStatistics } from './weaponStatistics.js'
 import { hits } from './durability.js'
 
-const automaticTypes = ['Automat', 'Puškomitraljez', 'Univerzalni mitraljez']
+const automaticTypes = ['Automat', 'Puškomitraljez', 'Univerzalni mitraljez', 'Protivavionski top']
 /** The kind of hit of each type of gun in `hits`. */
 const hitOfType = { Pištolj: hits.pistol, Automat: hits.submachineGun, Puška: hits.rifle, Puškomitraljez: hits.machineGun,
-  'Univerzalni mitraljez': hits.machineGun }
+  'Univerzalni mitraljez': hits.machineGun, 'Protivavionski top': hits.cannon20 }
 /** Seconds to fill a gun again, which no source gives; the same for every gun until one does. */
 const reloadSeconds = 3
 

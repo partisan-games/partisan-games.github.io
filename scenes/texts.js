@@ -138,6 +138,16 @@ export const texts = {
   ostrelj: {
     // the name board on the station cabin
     stationSign: 'OŠTRELJ',
+    report: 'Bosnian Krajina, summer 1942\n\nThe Partisan train leaves Oštrelj for the front through ground the enemy holds. Your task is to defend it from the captured anti-aircraft gun on the last wagon.',
+    intro: 'Shoot the enemy by the line before he hits the train. Fire in short bursts, or the barrels overheat.',
+    defeat: 'You are dead. Mission failed.',
+    comradesLost: 'All your comrades on the train have fallen. Mission failed.',
+    victory: 'The train has broken through to the front.',
+    ambush: 'The enemy waits in ambush along the line. Keep the train and your comrades alive until the front!',
+    overheated: 'The barrels are too hot. Let them cool!',
+    loaderDown: 'Your loader has fallen. You change the magazines alone.',
+    miner: 'A miner by the line! Shoot him, or the train stops.',
+    water: 'The train stops for water. Hold the enemy back!',
   },
   avatar: {
     lava: 'Get out of the lava, you\'re burning!',

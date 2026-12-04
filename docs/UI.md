@@ -21,6 +21,7 @@ Razvojne stranice, kao [pages/ui.html](../pages/ui.html) i [katalog](../pages/ca
 
 ## Prozori
 
+- **Izveštaj** pre igre (`reportText`, kucan kao na pisaćoj mašini) ima zaglavlje sa mestom i datumom, prazan red i oko dve kratke rečenice na engleskom, u sadašnjem vremenu i aktivu, koje postavljaju scenu i uvode u radnju („Tonight the prisoners break out.”), a ne pričaju kako se bitka završila. Datum je samo u zaglavlju. Zadatak nije u izveštaju nego u uvodu, a poruke tokom igre su uputstva.
 - **Uvod** je kratko vojno naređenje: mesto i godina, pa zadatak vojnim izrazima, sa ciljem napada i objašnjenjem mesta koje igrač ne zna. Uzor: „Island of Vis, 1944. Your mission is to carry out a night amphibious assault on German positions on the island of Šolta and return safely to base.” Početni prozor ima samo Start, osim igara sa izborom režima ili aktera.
 - **Pauza:** Main menu, Settings, Continue, Play again. **Ishod:** Main menu, Play again. **Greška:** samo meni. Gornje dugme vraća na glavni meni (zajednički `mainMenuButton` iz [UI](../ui/UI.js)), a donje potvrđuje ili nastavlja.
 - Centralni prozor dobija fokus i zadržava Tab; Start i Continue vraćaju fokus platnu. Esc tokom igre pauzira, a u prozorima ne radi ništa. Poruka se ne prikazuje dok je otvoren centralni prozor.

@@ -72,5 +72,5 @@ const table = (columns, records) => `<table>
 export default function renderStatistics(root) {
   const machines = Object.entries(machineColumns).map(([group, columns]) => `<h2>${machineTitles[group]}</h2>${
     table(columns, Object.values(modelStatistics).filter(record => record.group === group))}`)
-  root.innerHTML = [`<h2>Pešadijsko naoružanje</h2>${table(weaponColumns, Object.values(weaponStatistics))}`, ...machines].join('')
+  root.innerHTML = [`<h2>Pešadijsko i protivavionsko naoružanje</h2>${table(weaponColumns, Object.values(weaponStatistics))}`, ...machines].join('')
 }

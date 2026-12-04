@@ -5,8 +5,8 @@ import TriggerKeys from '/core/gameplay/controllers/TriggerKeys.js'
 import Character from '/core/gameplay/bodies/characters/Character.js'
 
 const dt = 1 / 30
-const rifle = { ...firearmOf('mauserM24'), damage: [80, 120] }
-const machineGun = { ...firearmOf('mg42', { reach: 300 }), damage: [40, 60] }
+const rifle = firearmOf('mauserM24')
+const machineGun = firearmOf('mg42', { reach: 300 })
 
 /** Shots fired over `seconds` with the trigger held, or pulled anew each frame it is `clicking`. */
 const shots = (gun, seconds, clicking = false) => {
@@ -75,7 +75,17 @@ test('the player fires his gun the moment it allows, and takes up another one', 
   assert.equal(body.state, 'attack')
   assert.equal(body.reach, rifle.reach)
   keys.equip(new Firearm(machineGun))
-  assert.deepEqual(body.damage, machineGun.damage)
+  assert.deepEqual(body.damage, [machineGun.damage, machineGun.damage])
+})
+
+test('a shot of the player from a gun of the weapon table strikes its target for the damage of the gun', () => {
+  const gun = firearmOf('flakvierling38')
+  const target = new Character({ walks: false, x: 10, health: gun.damage * 2 })
+  const body = new Character({ walks: false, actions: { attack: .1 }, targets: [target] })
+  const keys = new TriggerKeys(body, { attack: true }, new Firearm(gun))
+  keys.update(dt)
+  for (let t = 0; t < 1 && target.health.current === target.health.maximum; t += dt) body.update(dt)
+  assert.equal(target.health.maximum - target.health.current, gun.damage)
 })
 
 test('its readiness fills from a shot to the next, and through a reload', () => {

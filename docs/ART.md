@@ -36,11 +36,17 @@ Ceo projekat ima jedan stil, realističan piksel art: ozbiljna odrasla lica i uv
 - **Varijacije menjaju i lik.** Svaka nova varijacija uniforme dobija i prepoznatljivo drugačije lice, kosu ili obrve; sama promena boje odeće nije dovoljna. Novi izgled lica zadržava se kroz sve radnje i poglede te varijacije, u istom realističnom pixel art stilu.
 - **Izgled neprijatelja.** Neprijatelji u ovoj ratnoj igri treba da deluju ozbiljno, zlokobno i preteće, sa bar blago krvoločnim izrazom lica: odrasle proporcije, hladan i surov pogled, napeta vilica i uverljiv borbeni stav. Izbegavati detinjasta okrugla lica, bezazlen izraz, šake kao rukavice i izgled simpatične igračke. Pretnju postići ljudskim izrazom i držanjem, uz očuvan identitet svakog lika, bez groteske, stalnog kezanja i karikaturalno uvećanih crta; isti realističan stil važi za sve frakcije. Prihvaćen uzor jačine izraza je [Strelac](../pages/catalog.html#3d/vojnici/nemci/strelac/feldgrau), sa [pregledom lica izbliza](../assets/models/character/soldier/german-lowpoly/pixel-art/face-preview.webp): hladan, surov pogled i blagi prezir. Taj izraz primeniti na različita neprijateljska lica uz očuvan identitet svakog lika.
 
+**Bez improvizovanog arta.** Oblici nacrtani kodom, kao elipsa umesto kratera, i improvizovana animacija, kao trzaj iz koda, pozajmljen red ili pomeren blesak, nisu art, ni za probu. Prvo se traži postojeći crtež iste stvari u `assets/images` i drugim igrama; kad ga nema, igra zadržava ono što je imala, a u PLAN ide zahtev za pravi art. Dok Codexov crtež ne stigne, sme se koristiti izvorni crtež iz `assets/images/armies`. Improvizacija je dozvoljena samo kad je vlasnik za tu stvar izričito zatraži.
+
+**Igra ne menja izgled aktera.** Akter u igri izgleda kao u katalogu: bez prebojavanja, zamene palete, uniformi u više boja i nasumične veličine u radu; raznolikost daju prave varijante arta. Filter cele scene, kao sepija bunkera u Ustanku, nije izmena aktera i ostaje.
+
 ## 2D akteri
 
 ### Razmera
 
 Telo ima mere u metrima. U [katalogu](../catalog/scales.js) svi 2D vojnici su na 100 px/m, pa stojeća figura od 1,8 m ima 180 px; visina se meri po vidljivoj figuri, bez margina. Osnovne projekcije priča su 40 px/m za profil i pogled odozgo i 100 px/m spreda. Razmeru zadaje projekcija cele figure, a prikaz čita `pixelsPerMetre` iz metapodataka resursa, ne fiksnu vrednost. Delovi koje sprite crta uz telo dobijaju veličinu u metrima kroz projekciju, ne u pikselima.
+
+Čovek je visok oko 1,8 m i to je mera svake igre; odozgo se meri širina ramena, oko 0,55 m, ne dužina sprite-a. `pxPerMeter` igre bira se tako da joj ljudi imaju 1,8 m, a sve metarske vrednosti (veličine, pomaci, brzine) dele se istim faktorom, bez posebnog odnosa za jednu daljinu. Art nacrtan van stvarne veličine uz ljude (Somua, PaK, avioni Visa, mine Bunkera, S-čamac Čamca) zadržava nacrtanu veličinu. Slika se nikad ne smanjuje ispod px/m kojim je crta ijedna igra: osnovna razmera je bar najveća od njih, sa zumom.
 
 Igra i katalog dele jedan atlas sa dovoljno detalja za najveći uobičajeni prikaz i čitljivom siluetom pri najmanjem. Probnu pozu proveri na oba kraja raspona pre animiranja; tek ako mala veličina izgubi čitljivost, isti akter dobija pojednostavljen prikaz sa istom logikom i stanjima. Veći izvori se pripremaju bez uvećavanja sitnog rastera; posle promene atlasa obnoviti priključke i manje kopije.
 
@@ -72,6 +78,7 @@ Svaki atlas nosi `view`: `side`, `front` ili `rear`, smer crteža u borbi nezavi
 
 ## 3D
 
+- **Low poly, bolji izgled.** 3D ostaje low poly; realističnost daju boje, mat i sjajni materijali i teksture, ne teži modeli. Pre ulaska u katalog ili igru trouglovi modela se porede sa istom vrstom u upotrebi (tenk 1–9 hiljada, poljski top oko 4,8 hiljada, pištolj oko 140): znatno teži model ne ulazi, a zamena se predlaže samo low poly modelom.
 - **Pixel art tekstura.** Uzor je [Koča · Pixel art](../pages/catalog.html#3d/vojnici/partizani/koca/pixel-art): nove teksture u paleti 2D arta, oštri pikseli, postojeći UV, geometrija, kostur i pokreti. Proveri teksturu izbliza i u pokretu, i šavove na modelu: boju tkanine produži preko ruba UV ostrva da prazan atlas ne uđe u šav. Postupak vodi [veština za 3D pixel art](../.agents/skills/game-actor-art-3d/SKILL.md). Uzor za Kočino lice je [portret iz Drvara, 1943.](../assets/images/sources/partizani/sutjeska-pixel-art/koca-popovic-drvar-1943.jpg)
 - **Rekviziti** su u metrima, sa osloncem na Y=0 i dokumentovanim priključcima; statični sklopovi su GLB bez kostiju i skrivenih delova. Pre izvoza proveri visinu vrata prema čoveku i dodir sa tlom. Arhivske slike nisu runtime teksture.
 - **Slike modela** su WebP u izvornoj rezoluciji: fotografija sa gubitkom (kvalitet 90), jer je lossless višestruko teži bez vidljive razlike, a pixel art bez gubitka. Pravi ih [priprema](../scripts/model-textures-webp.py); FBX zadržava svoja imena slika, a [učitavač](../core3d/loaders.js) traži WebP. Slike ugrađene u GLB postaju WebP u samom fajlu ([skript](../scripts/glb-textures-webp.py)); slika koju WebP ne bi smanjio ostaje kakva je.
@@ -85,9 +92,10 @@ Svaki atlas nosi `view`: `side`, `front` ili `rear`, smer crteža u borbi nezavi
 ### Avioni
 
 Preuzeti modeli su u [aircraft](../assets/models/aircraft), po folder za avion sa README-om i pregledom; posle izmene obnoviti [art katalog](KATALOG.md#art-katalog), a uvoz vodi [veština za uvoz](../.agents/skills/game-asset-import/SKILL.md).
-- Trouglovi se ne smanjuju, jer automatsko smanjenje u Blenderu lomi modele u igri. Smanjuju se samo ugrađene slike, na najviše 512 px ([priprema](../scripts/shrink-glb-textures.py)); pretežak model vlasnik menja lakšim.
+- Trouglovi se ne smanjuju automatski, jer smanjenje bez provere lomi modele u igri: decimaciju pojedinog modela agent predlaže sa ciljnim brojem trouglova i radi je tek uz vlasnikovo odobrenje, po [veštini za uvoz](../.agents/skills/game-asset-import/SKILL.md). Smanjuju se ugrađene slike, na najviše 512 px ([priprema](../scripts/shrink-glb-textures.py)); pretežak model vlasnik menja lakšim.
 - Smer nosa i veličina mere se u three.js, kako ih igra učitava: Blender je visinu B-25 izmerio bez diska elise. Bombarderi imaju 0,585 stvarnog raspona krila; lovci su stvarne veličine.
 - Elisa se okreće oko ose najbliže liniji leta ([prikaz](../core3d/actor/aircraft/WarplaneModel.js)), a svaka instanca samo svoju. Providne diskove umesto lopatica prikaz sakriva i vrti [elisu B-24](../assets/models/aircraft/consolidated-b-24-liberator/propeller.glb). Izdvajanje elise čuva sve trouglove i UV.
+- Poglede odozgo šest aviona Visa (Spitfire, Hurricane, Bf 109, Fw 190, Bf 110, He 111) slikaju [skripte](../scripts/vis-aircraft/) iz nacrta sa Wikimedije, čije su adrese u [sources.txt](../scripts/vis-aircraft/sources.txt) i koji se preuzimaju u `ref/` radnog foldera: `render.cjs` crta SVG u PNG u jednom pregledaču (uz odobrenje), `prep.py` iseca pogled odozgo, nosom gore, bez elise, a `planes.py` i `spitfire_png.py` ga boje kao maketu, preko `model.py`. SVG bez `viewBox` crta se odsečen, pa ga `render.cjs` dodaje; nacrt Bf 110 ima tanke pomoćne linije koje zatvaraju lažne površine i brišu se; nacrti Bf 109 i Bf 110 imaju elisu preko nosa; JPG Bf 109 ima otvoren levi vrh krila, pa se preslikava desni. Slike su dvostruke veličine prikaza i crtaju se sa `scale: .5`.
 
 ### Drveće
 

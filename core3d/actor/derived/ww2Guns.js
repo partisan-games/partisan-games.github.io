@@ -11,6 +11,10 @@ export const guns = {
   // its barrel, 2.12 m long, gives its size; its file has the barrel along -x
   'skoda-149': { name: 'Škoda 149 mm', model: { file: 'weapon/cannon/skoda-149/model.glb', size: 1.66, angle: -Math.PI / 2,
     fitVisible: true, mergeStill: true } },
+  // the German field gun of 1896, rebuilt in 1904, which Bulgaria still had; its barrel, 2.08 m long, gives its size, and
+  // its file has the barrel along +z
+  'fk-96': { name: '7,7 cm FK 96', model: { file: 'weapon/cannon/fk-96/model.glb', size: 1.79, angle: Math.PI, fitVisible: true,
+    mergeStill: true } },
   // the M1A1 pack howitzer on its M8 carriage, 3.68 m long, which the file names by its later name, M116
   'm1a1-howitzer': { name: 'M1A1 haubica', model: { file: 'weapon/cannon/m116-howitzer/model.glb', size: .986, fitVisible: true,
     mergeStill: true } },

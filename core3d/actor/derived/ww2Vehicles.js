@@ -68,6 +68,9 @@ export const vehicles = {
   // French, of 1937, also taken over by the Germans; its aerials reach above the turret
   'panhard-178': { name: 'Panhard 178', kind: 'armoredCar', shell: 'shell37',
     ...model('vehicle/armored-car/panhard-178/model.glb', 2.777, right, [.002, 1.775, -2.229]) },
+  // an armoured half-track with ten rocket tubes, which the pool does not fire; its use in Yugoslavia is unconfirmed
+  'panzerwerfer-42': { name: 'Panzerwerfer 42', kind: 'armoredCar',
+    ...model('vehicle/armored-car/panzerwerfer-42/model.glb', 2.5, right) },
   'ba-64': { name: 'BA-64', kind: 'armoredCar', ...model('vehicle/armored-car/ba-64/model.glb', 1.9) },
   kubelwagen: { name: 'Kübelwagen', kind: 'car', ...model('vehicle/kubelwagen.fbx', 1.676) },
   'volkswagen-82e': { name: 'Volkswagen 82E', kind: 'car', ...model('vehicle/car/volkswagen-typ-82e/model.fbx', 1.448) },
@@ -78,6 +81,8 @@ export const vehicles = {
   'gaz-aaa': { name: 'GAZ-AAA', kind: 'truck', ...model('vehicle/truck/GAZ-AAA.fbx', 2.004, ahead) },
   'opel-blitz-sanitet': { name: 'Sanitetski Blitz', kind: 'truck', ...model('vehicle/truck/opel-blitz-ambulance/model.glb', 3.122, right) },
   'zis-5': { name: 'ZIS-5', kind: 'truck', ...model('vehicle/truck/zis-5/model.glb', 2.907, right) },
+  // the light lorry of the Italian army; its size gives it the real wheelbase, 3.05 m
+  'fiat-618': { name: 'Fiat 618', kind: 'truck', ...model('vehicle/truck/fiat-618/model.glb', 1.93, right) },
   goliath: { name: 'Goliath', kind: 'mine', ...model('vehicle/goliath/model.glb', .535, right) },
 }
 
