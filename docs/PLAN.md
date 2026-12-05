@@ -11,7 +11,7 @@ Trajni spisak otvorenih poslova i ideja, bez istorije: urađena stavka se briše
 | 4 | [IG-44](#ig-44) | Razraditi scenu physics-vehicle | Vlasnik, Claude | 📋 TODO |
 | 5 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
 | 6 | [AR-31](#ar-31) | Pop Vlado precrtan po uzoru, Vladi Zečeviću | Vlasnik | 🔄 In progress |
-| 7 | [AR-33](#ar-33) | Bar dva lica za svakog 3D vojnika; prvo nemački neprijatelji | Codex, Claude | 🔄 In progress |
+| 7 | [AR-33](#ar-33) | Povezati gotova lica sa igrama i proveriti izbor | Claude | 🔄 In progress |
 | 8 | [AR-35](#ar-35) | Možda: maršal Tito kao varijacija SS oficira | Codex, Claude | 📋 TODO |
 | 9 | [IG-50](#ig-50) | Prirodni nivoi: sva lica pre ponavljanja, iste animacije ne kreću zajedno | Claude | 🔄 In progress |
 | 10 | [AR-37](#ar-37) | Nova nemačka varijacija Panharda 178 po sačuvanim uzorima | Codex, Claude | 📋 TODO |
@@ -80,17 +80,12 @@ Odloženo. Bot igra nivo stotinama puta kroz logiku igre, bez pregledača, sa dv
 - [ ] Vlasnik: izbliza sa četiri strane i u pokretu proveriti lice, bradu, kapu i položaj oznaka, kragnu, džepove i šavove, i promenu izgleda u katalogu.
 
 <a id="ar-33"></a>
-### AR-33 · Lica 3D vojnika
+### AR-33 · Povezivanje gotovih lica
 
-Svaki 3D vojnik treba da ima bar dva lica; prioritet su SS strelac i SS mitraljezac, kao dva najčešća neprijatelja (vlasnik). Obojici je dodat [po treći lik](../assets/images/sources/nemci/ss-faces-03/README.md), `Stariji` strelcu i `Mlađi` mitraljescu; strelcu zatim i [četvrti lik `Mlađi`](../assets/images/sources/nemci/ss-rifleman-face-04/README.md), kroz postojeći izbor `Lik`. Nova lica obavezno crtati prema konkretnoj fotografiji i potkrepljenim bojama po [trajnom pravilu arta](ART.md); [sačuvani fotografski uzori](references/ww2-yu/nemacka-lica/README.md).
+Obim je korišćenje već nacrtanih lica iz [kataloga](../catalog/stories/characters3d.js), bez novog crtanja. Neprihvaćeno [lice oficira sa brkovima](../assets/images/sources/nemci/ss-officer-face-02/README.md) ostaje sačuvano, ali se ne koristi u igrama kao odobren izgled.
 
-- [ ] Preostali modeli iz biblioteke i druge vojske nisu trenutni prioritet; nastaviti po narednom nalogu vlasnika, uz iste modele i uniforme.
-- [ ] Sačuvani popis za kasniji rad: sovjetski partizan, partizan (nišandžija i lowpoly), izgledi `strelac`, `smedji`, `mitraljezac` i `snezna` iz [partisanLooks](../core3d/actor/derived/ww2/partisanLooks.js), kao i agent. Koča i radnik imaju dodatna lica samo u katalogu. Pre crtanja proveriti stvarni izbor lica na modelu, da se ne ponavlja već urađen art; raspodelu lica u nivoima povezati sa [IG-50](#ig-50).
-- [ ] Četnički mitraljezac: [dva nova lica](../assets/images/sources/cetnici/cetnik-subara-faces-02-03/README.md), `Lik → Prvobitno/Oštrije lice/Punije lice`, u obe varijacije, u katalogu i u igrama ([ChetnikSubara.js](../core3d/actor/derived/ww2/ChetnikSubara.js)); prikaz čeka vlasnikov pregled.
-- [ ] Četnički strelac: [dva ponovo nacrtana lica](../assets/images/sources/cetnici/cetnik-strelac-faces-02-03/redraw-02/README.md), `Lik → Prvobitno/Mlađi/Mršaviji`, sa paletom usklađenom sa prvobitnom glavom,, u katalogu uz `Osnovna` i `Pixel art` i u igrama ([Chetnik.js](../core3d/actor/derived/ww2/Chetnik.js)); prikaz čeka vlasnikov pregled.
-- [ ] Codex: proveriti u katalogu novo [lice Strelca](../assets/images/sources/nemci/german-lowpoly-face-02/README.md), `Lik → Prvobitno/Mlađi`, uz sve tri uniforme i postojeće izbore oznaka. Izvor je [fotografija iz 1943](references/ww2-yu/nemacka-lica/README.md); slika je dobijena tekstualnim zahtevom bez priloga i upisana maskom samo lica, uz sačuvane ostale piksele. Proveriti vraćanje prvobitnog izgleda i iste uniforme i oznake kroz promenu lica, po dozvolama za pregled u pregledaču; provera u pokretu ostaje Claude-u.
-- [ ] Pregled kataloga radi vlasnik, po svom izričitom nalogu: SS strelac `Prvobitno/Obrijan/Stariji/Mlađi`, SS mitraljezac `Novo/Prvobitno/Mlađi`; oba uz tri uniforme i postojeće izbore oznaka, mitraljezac i uz svoja oružja. Codex odgovara za povezivanje svakog novog lica u postojeći izbor `Lik`.
-- [ ] SS oficir: odloženo na vlasnikov nalog. [Lice sa brkovima](../assets/images/sources/nemci/ss-officer-face-02/README.md) nije prihvaćeno; ne povezivati ga sa igrama kao odobren izgled.
+- [ ] Claude: dovršiti korišćenje gotovih lica u igrama, uključujući dodatna lica koja su još samo u katalogu; raspodelu sprovesti kroz [IG-50](#ig-50). Za izbor i mape polaziti od postojećih kataloških podataka, [partisanLooks](../core3d/actor/derived/ww2/partisanLooks.js), [Chetnik](../core3d/actor/derived/ww2/Chetnik.js), [ChetnikSubara](../core3d/actor/derived/ww2/ChetnikSubara.js), [ssRiflemanLook](../core3d/actor/derived/ww2/ssRiflemanLook.js), [ssGunnerLook](../core3d/actor/derived/ww2/ssGunnerLook.js) i [GermanLowpoly](../core3d/actor/derived/ww2/GermanLowpoly.js). Već povezano ne prepravljati bez potrebe.
+- [ ] Claude: proveriti izbor svih pripremljenih lica i vraćanje prvobitnog kroz postojeće uniforme, oznake i oružja, učitavanje mapa i pokret glave. Sačuvati istu odeću, šubare i kape, opremu, modele, kosture i klipove; provere prema [dozvolama](DOCS.md).
 
 <a id="ar-35"></a>
 ### AR-35 · Maršal Tito
