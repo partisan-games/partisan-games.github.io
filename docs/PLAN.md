@@ -12,7 +12,7 @@ Trajni spisak otvorenih poslova i ideja, bez istorije: urađena stavka se briše
 | 5 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
 | 6 | [AR-31](#ar-31) | Pop Vlado precrtan po uzoru, Vladi Zečeviću | Vlasnik | 🔄 In progress |
 | 7 | [AR-33](#ar-33) | Povezati gotova lica sa igrama i proveriti izbor | Claude | 🔄 In progress |
-| 8 | [AR-35](#ar-35) | Možda: maršal Tito kao varijacija SS oficira | Codex, Claude | 📋 TODO |
+| 8 | [AR-35](#ar-35) | Maršal Tito: uskladiti primenu sa godinom nivoa | Claude | 📋 TODO |
 | 9 | [IG-50](#ig-50) | Prirodni nivoi: sva lica pre ponavljanja, iste animacije ne kreću zajedno | Claude | 🔄 In progress |
 | 10 | [AR-37](#ar-37) | Proveriti novu nemačku varijaciju Panharda 178 | Claude | 🔄 In progress |
 | 11 | [EN-02](#en-02) | Animacije se učitavaju po potrebi, nekoliko sekundi pre upotrebe, i na sporoj vezi | Claude | 📋 TODO |
@@ -90,12 +90,9 @@ Obim je korišćenje već nacrtanih lica iz [kataloga](../catalog/stories/charac
 <a id="ar-35"></a>
 ### AR-35 · Maršal Tito
 
-Maršal Tito kao varijacija 3D modela SS oficira, prebojenog u Titovu uniformu, na primer za zadatak u Bihaću iz [IG-42](#ig-42).
+[Odvojeni crteži odeće, oznaka i lica](../assets/images/sources/partizani/tito-1944/README.md) povezani su i pregledani u katalogu. Ograničenja kroja i istorijskih uzora zabeležena su uz art.
 
-[Sačuvani uzori](references/ww2-yu/tito/README.md): ratni snimak sa Visa u junu 1944, krupniji prikaz lica i šapke iz DEPO priloga i muzejska uniforma modela 1944. Pre primene u ranijem periodu razjasniti godinu prikaza; odvojiti ratni izgled od muzejskih boja i izloženih odlikovanja.
-
-- [ ] Codex crta Titovu uniformu i lice preko slike SS oficira.
-- [ ] Varijacija uvedena u katalog i proverena izbliza.
+- [ ] Claude: pre primene u nivou uskladiti godinu prikaza sa [uzorima iz 1944](references/ww2-yu/tito/README.md); pripremljenu maršalsku kombinaciju iz [kataloga](../catalog/stories/characters3d.js) ne prenositi u raniji Bihać bez rešavanja vremenskog okvira.
 
 <a id="ig-50"></a>
 ### IG-50 · Prirodni nivoi

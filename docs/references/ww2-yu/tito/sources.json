@@ -53,5 +53,13 @@
     "og:title": "Kako je maršal Tito nadmudrio generala Dražu",
     "og:image": "https://depo.ba/media/pictures/2011/03/23/thumbs/84131fd26702534a58dc7b1e667c63e6-preview.jpg"
   },
-  "imageEdits": "None; downloaded original bytes retained, including EXIF orientation"
+  "imageEdits": "None; downloaded original bytes retained, including EXIF orientation",
+  "additionalResearch": [
+    {
+      "url": "https://muzej-jugoslavije.org/art/marsalska-uniforma/",
+      "publisher": "Muzej Jugoslavije",
+      "subject": "Official collection entry for marshal uniforms",
+      "supports": "Marshal title29November1943; collection context. Does not date a particular collar/cap or validate a generated badge."
+    }
+  ]
 }

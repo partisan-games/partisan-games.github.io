@@ -1,0 +1,217 @@
+{
+  "tool": "image_gen.imagegen",
+  "task": "AR-35",
+  "period": "Vis 1944",
+  "model": "assets/models/character/soldier/nazi-officer/model.fbx",
+  "modelSha256": "829a25a2348311761ff4d45866f5b3b46743fafa3d460eee8fa363399565ff00",
+  "references": "docs/references/ww2-yu/tito/sources.json",
+  "catalogue": "http://localhost:8080/pages/catalog.html#3d/vojnici/nemci/ss-oficir/marsalska/goloruk",
+  "historicalPhotographsSent": false,
+  "ownerAccepted": true,
+  "limitations": "Existing long-coat geometry differs from the photographed short tunic. Gold and red ranks are a stylized1944 reconstruction from retained photos, not an exact museum replica. Iris hue unestablished. Generated ribbon bars and initial wheat crest are not used. No wartime medal entitlement inferred from museum display.",
+  "prompts": {
+    "titoModularCapPrompt": "Use case: precise-object-edit. Existing 256px square 3D cap UV texture atlas. Remove ONLY all GOLD LAUREL, the central gold wreath and red star insignia from the UPPER HORIZONTAL BAND. The entire band must be plain deep RED CLOTH with subtle pixel seams. Keep the large plain grey-olive circular cap crown, black visor on right, thin gold visor piping, and all island positions and edges exactly unchanged. No insignia on any part of this base cap texture. Insignia will be independently applied runtime decals. Crisp pixel art, matte texture, no person, no perspective illustration, no symbols, no text. Output square UV atlas.",
+    "titoModularBadgesPrompt": "Use case: historical-scene game art assets. Create SIX SEPARATE FLAT EMBROIDERED INSIGNIA TILES for Josip Broz Tito's NOVJ marshal uniform model1944, based on this TEXT DESCRIPTION of retained wartime and museum photographs. A regular atlas of THREE EQUAL COLUMNS by TWO EQUAL ROWS, each tile centered entirely inside its own cell with generous TRANSPARENT padding. No text or frames. Top left: one RED rectangular collar patch with a single diagonal GOLD LAUREL SPRIG of about six paired leaves, thin dark edge; no star or sword on this collar. Top middle: one elongated GOLD woven shoulder board with narrow RED edging, a small gold button at its rounded end, ONE restrained five-pointed marshal star towards center; no German braid, runes or eagle. Top right: a GOLD OVAL WREATH badge with a small RED FIVE-POINTED STAR above/inside upper wreath, red inner field and fine gold stalks, no letters. Bottom left: a WIDE HORIZONTAL GOLD LAUREL BRANCH PAIR extending left and right with branches crossing in center, fully isolated on TRANSPARENT background, for the RED cap band which already exists separately; no star in this tile. Bottom middle: cuff embroidery of TWO UPWARD CURVING GOLD LAUREL BRANCHES edged thin RED meeting below one FIVE-POINTED STAR edged RED; no surrounding fabric or border. Bottom right: THREE SMALL RECTANGULAR RIBBON BARS, red-white-red and dark-blue-white-red muted cloth, arranged as a compact two-row group; this is a separately optional MUSEUM EXHIBIT detail, not claimed as wartime decorations. Restrained realistic PIXEL ART, crisp square clusters, strong readable red/gold, effective128 pixels per tile, no photo grain, no gradients. Each tile only its isolated insignia, no cap, uniform, head, people or scene, no shadows outside embroidery. Exact regular3x2 layout. Authenticity: description derived from retained museum1944 uniform and Vis1944 photo; NO SS/German symbols or cross-shaped awards.",
+    "titoCapPlainPrompt": "Technical edit of this square cap UV atlas ONLY: replace the ENTIRE upper horizontal RED region, from top edge down to y.275, by the SAME PLAIN GREY-OLIVE WOOL as the circular crown below. The WHOLE texture must have NO red regions or badges. Keep black visor, thin gold visor piping, grey-olive circular crown and island boundaries unchanged. This is the undecorated base texture; a separate red-and-gold band will be added later. Same square UV layout. Output only edited square atlas, crisp muted pixel art.",
+    "titoCapBadgePrompt": "A single small flat embroidered peaked-cap badge for a historical Yugoslav marshal game asset,1944. An UPRIGHT RED FIVE-POINTED STAR outlined in gold, centrally enclosed in a narrow GOLD OVAL LAUREL WREATH of paired leaves. The star fills the inner oval; NO wheat, grain, torches, flames, shield, letters, numbers or any other interior symbols. Exactly one badge, face-on, centered, fully visible, transparent background with generous padding. Crisp restrained realistic pixel art, effective96px, muted old gold and deep red, simple readable clusters, no cloth rectangle, no cap or portrait, no shadows outside the badge. Text description interpreted from a retained historical cap photograph; stylized reconstruction.",
+    "titoPocketlessPrompt": "Technical UV clothing texture edit. Remove ALL FOUR PAINTED POCKETS (the two chest pockets and two lower pockets) from this square olive coat atlas. Replace their flaps, seams, buttons and outlines by continuous PLAIN OLIVE WOOL matching the surrounding panel. Keep the exact UV panel edges, collar, sleeves, brown horizontal belt, black tie, dark glove and all other details in their original positions. The model has its own sculpted pockets and shares its painted fabric across front and back, so these extra painted pockets must not remain. No new insignia or decoration. Output ONLY the same square atlas with unmarked wool panels, realistic restrained pixel art."
+  },
+  "sources": {
+    "coat-plain-generated.png": "exec-eb7b4d79-93fe-458e-be79-dbeca15f0475.png",
+    "cap-base-red-generated.png": "exec-b42d2dbd-095e-499d-b162-21b290c81b41.png",
+    "cap-base-generated.png": "exec-f0d06bf3-9353-45d7-bc23-6811983f466c.png",
+    "insignia-generated.png": "exec-0d4f2c14-cbef-4c03-bd70-8e1ce3ba8b41.png",
+    "cap-badge-generated.png": "exec-fc515956-e4ec-462a-b6cd-5bec75959050.png"
+  },
+  "head": {
+    "source": "head-v2-generated.png",
+    "method": "Entire UV head newly generated; zero old head RGB copied; piecewise nearest x/y registration",
+    "targetX": [
+      0,
+      48,
+      80,
+      113,
+      130,
+      153,
+      178,
+      208,
+      255
+    ],
+    "sourceX": [
+      0,
+      24,
+      66,
+      98,
+      128,
+      157,
+      188,
+      231,
+      255
+    ],
+    "targetY": [
+      0,
+      40,
+      75,
+      106,
+      140,
+      162,
+      191,
+      225,
+      255
+    ],
+    "sourceY": [
+      0,
+      27,
+      55,
+      112,
+      148,
+      173,
+      209,
+      238,
+      255
+    ],
+    "sha256": "2cd92fe3b226c74ac932b3b7bb6b9a40ac4f97911accddebba612df3f93b3bac",
+    "prompt": "Create a COMPLETE NEW256x256-effective UNWRAPPED HEAD UV ATLAS for Josip Broz Tito circa1944, NOT a portrait. Flat square texture sheet fills canvas. Front face occupies center x64..192 and y65..204; left and right edge regions carry matching lateral head/ear/neck skin. Hair covers TOP y0..65 plus upper outer sides, short combed-back medium grey-brown hair with receding temples; NO white wig. Ears centered x48 and208,y130. Facial landmarks MUST be at: eyebrows x111 and153,y94; narrow eye apertures x113 and153,y106; nose tip x130,y140; thin closed lips center128,y162; broad angular chin center128,y190. Tiny circular eye swatch bottom-left center18,y238 radius13 in grey-brown neutral; remaining bottom is neck skin. No clothing, cap, emblems or scene.\nObserved features from saved Vis1944 photograph described only in text: Tito aged52, broad square face, pronounced cheekbones, fairly straight strong nose with broad tip, heavy fairly straight brows, deep-set narrow eyes, firm small thin-lipped mouth, clean shaven, no beard/moustache, serious calm expression. Fair muted warm skin RGB around177,142,119. Exact iris hue unestablished; keep shaded neutral and do not invent vivid eyes. Hair pigmentation is an adaptation, not proven by B&W photo.\nPaint EVERY pixel anew, all front and side facial regions as ONE coherent identity, no patch pasted on another face, no duplicated eyes or mouth. Realistic restrained pixel art, crisp cohesive square clusters at256 resolution, about16 skin/hair shades, low contrast neutral albedo, no photo pores, grain, dither, blur or airbrush. Front view UV face center and both matching flattened side regions, never three separate portrait panels. Output ONLY the entire square head UV atlas.\n"
+  },
+  "coatPreparation": {
+    "source": "coat-plain-generated.png",
+    "resize": [
+      512,
+      512
+    ],
+    "sampling": "nearest",
+    "palette": "64 colors without dither",
+    "woolSourceCrop": [
+      270,
+      1050,
+      400,
+      1150
+    ],
+    "packWoolIntoMeasuredUVRectangles": [
+      [
+        356,
+        462,
+        414,
+        512
+      ],
+      [
+        0,
+        28,
+        48,
+        116
+      ],
+      [
+        468,
+        444,
+        508,
+        512
+      ]
+    ],
+    "reason": "Actual mesh has separate ornament triangles sampling small cloth-atlas islands; dark glove pixels otherwise make a cross-shaped patch even when no cross is painted. Generated wool is packed over those measured islands.",
+    "paintedPockets": "Removed because front and back share painted fabric UV; sculpted flaps remain."
+  },
+  "capPreparation": {
+    "source": "cap-base-generated.png",
+    "resize": [
+      256,
+      256
+    ],
+    "sampling": "nearest",
+    "palette": "64 colors without dither"
+  },
+  "badgePreparation": {
+    "atlas": "insignia-generated.png",
+    "grid": [
+      3,
+      2
+    ],
+    "cell": [
+      512,
+      512
+    ],
+    "alpha": ">=128 normalized to255; below128 to0",
+    "cropBBoxes": {
+      "collar": [
+        38,
+        152,
+        491,
+        429
+      ],
+      "shoulder": [
+        137,
+        16,
+        374,
+        493
+      ],
+      "capLaurel": [
+        19,
+        158,
+        493,
+        351
+      ],
+      "cuff": [
+        30,
+        100,
+        483,
+        416
+      ]
+    },
+    "output": [
+      128,
+      128
+    ],
+    "padding": 4,
+    "leftCollar": "horizontal mirror of collar",
+    "capLaurel": "Generated plain red cap cloth crop(130,90,1200,330) resized256x64, generated gold laurel resized244x56 and alpha-composited at6,4; kept as separate badge layer.",
+    "capBadge": "Separate generated cap-badge atlas cropped to alpha bbox408,120,1123,922 and fitted120x120 plus4px transparent padding.",
+    "unusedCells": [
+      "initial wheat crest",
+      "ribbon bars"
+    ]
+  },
+  "defaults": "Prema uniformi selects Prinz Eugen/original face for Feldgrau, marshal ranks/Tito face for Marsalska. Explicit unit and face choices override independently.",
+  "registration": "Only catalogue art registration, using existing soldierDress and wearInsignia; no runtime logic or game actor modules changed.",
+  "geometry": {
+    "sourceTriangles": 9548,
+    "baseDrawnTriangles": 8806,
+    "badgeTriangles": 361,
+    "totalDrawnTriangles": 9167,
+    "baseGroups": 8,
+    "badgeLayers": 11,
+    "draws": 19,
+    "sourceModelChanged": false,
+    "assessment": "One named actor; small shared badge maps, no heavier replacement model. Decals use existing catalogue mechanism; no further geometry optimization needed for current scope."
+  },
+  "activeOutputHashes": {
+    "coat-base.webp": "be00a8928403832214a4708662a05f4dc46f687d5d64aa6d340727d344be3369",
+    "cap-base.webp": "1bcbee8797c0f5b1dc2e8da474c32b2d642c09272683a6e7d96e7511d95bb6ba",
+    "cloth.webp": "33ebcaee66bf379c50626f8abab6db491feb4b4bf1052e63236c9413b8b85344",
+    "head-v2.webp": "2cd92fe3b226c74ac932b3b7bb6b9a40ac4f97911accddebba612df3f93b3bac",
+    "collar.webp": "ad3694c660e67ced802e6adc87c76851dc3ba5e3b5c59523d39d7773010058a8",
+    "collar-left.webp": "96d656f3ed772ae34579a6ad74eef38a54e6f12042dff6932330e6f9495c9b9b",
+    "shoulder.webp": "3c6a0c5a3ca4567c4eda6cdb7d56c5cf1f187b044ed405e13f7db6c44ea959e6",
+    "cap-laurel.webp": "d7b311321c312dbb3b231397cb057fd34003814b854b9f4c01eaedcbf7ff9ce5",
+    "cap-red-band.webp": "71d2798d416315be80cfe9cf4aa32162112738fe1a5f27232eccbad546fc215a",
+    "cap-badge.webp": "0a3b64c732f5300af110f25438103e4439624a409433ee0e557cffc44ce5566d",
+    "cuff.webp": "f1ac5a4e61db6932d34b714be30d57a185ac225c1f1d9c199e075687e485c4d6",
+    "no-badge.webp": "d2b96c3aa94deed280e8de13d4c05f3a71879cac2790c1e78efecf7a8562a254"
+  },
+  "activeOutputBytes": 472540,
+  "verification": {
+    "sourceModelUnchanged": true,
+    "webpDecode": true,
+    "httpBytesMatch": true,
+    "targetedEslint": true,
+    "browserOpened": true,
+    "blenderRenderMade": false,
+    "screenshot": "modular-front.png",
+    "visualPass": true,
+    "side": "modular-side.png",
+    "back": "modular-back.png",
+    "motion": "modular-salute.png",
+    "independentFaceChoicesVerified": true,
+    "independentInsigniaChoicesVerified": true,
+    "defaultMarshalFaceAndInsigniaVerified": true,
+    "testsRun": false
+  }
+}

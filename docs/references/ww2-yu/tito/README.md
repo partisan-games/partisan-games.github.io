@@ -22,6 +22,8 @@ Uzor za kroj bluze i džepova, crvene oznake kragne i obod šapke, zlatne detalj
 
 ## Primena
 
+[Muzej Jugoslavije — Maršalska uniforma](https://muzej-jugoslavije.org/art/marsalska-uniforma/) daje zvaničan kontekst zbirke i zvanja maršala. Stranica sama ne utvrđuje datum pojedinačne šapke ili detaljan raspored ratnih oznaka; za crtanje tih detalja ostaju merodavni gornji fotografski uzori.
+
 Ratni snimak sa Visa i opis muzejskog kompleta odnose se na 1944. Pre primene u ranijem periodu iz AR-35, kao što je mogući zadatak u Bihaću, razjasniti vremenski okvir; ove slike same ne potvrđuju izgled u ranijoj godini. Uniformu i oznake prilagoditi izabranom periodu, bez prenošenja nemačkih simbola sa polaznog 3D modela.
 
 Ključne reči: Tito, maršalska uniforma, NOVJ, Vis 1944, šapka, kragna, epolete, opasač, muzejski predmet. Slike su vizuelne reference trećih lica, ne gotovi resursi igre; novo crtanje i katalog ostaju otvoreni u AR-35.
