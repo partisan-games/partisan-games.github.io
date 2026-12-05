@@ -8,6 +8,7 @@ import Posture from '/core/gameplay/bodies/characters/Posture.js'
 import { requestModels } from '/core3d/assets/models.js'
 import PrisonerModel, { models } from '/core3d/actor/derived/ww2/Prisoner.js'
 import { createPageElements } from './helpers/dom.js'
+import { motionFilesFromDisk } from './helpers/motions.js'
 
 /**
  * How far a foot may sink into the snow or rise off it, and how far in one frame the foot he stands on may slide, in
@@ -23,6 +24,7 @@ test('a prisoner crouching down and getting up keeps his feet on the ground, and
     const bytes = await readFile(decodeURI(url.slice(1)))
     return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
+  motionFilesFromDisk(t)
   await requestModels(models, { parallelAnimations: true })
   for (let index = 0; index < 3; index++) {
     const body = new Character({ crouch: true, actions: { attack: 1 } })

@@ -9,8 +9,8 @@ import { loadedModel } from '/core3d/assets/models.js'
 export const railwayCars = {
   // the German war locomotive, with its tender, leading towards -x
   br52: { name: 'BR 52', engine: true, model: { file: 'vehicle/train/br52/model.glb', size: 4.55, angle: -Math.PI / 2 } },
-  // a red star on its smokebox door, as on the first Partisan locomotive at Drvar in 1942
-  'narrow-locomotive': { name: 'Uskotračna lokomotiva', engine: true, narrow: true, star: { height: 1.45, inset: .3, radius: .3 }, model: { file: 'vehicle/train/type-159/model.glb', size: 2.7, angle: -Math.PI / 2, shouldAdjustHeight: true } },
+  // Proleterka of Oštrelj, with a red star on its smokebox door, as on the first Partisan locomotive at Drvar in 1942
+  'narrow-locomotive': { name: 'Uskotračna lokomotiva', engine: true, narrow: true, star: { height: 1.72, inset: .2, radius: .3 }, model: { file: 'vehicle/train/proleterka/model.glb', scale: 1 } },
   boxcar: { name: 'Teretni vagon', model: { file: 'vehicle/train/boxcar/model.glb', scale: 1 } },
   'ore-car': { name: 'Rudni vagon', model: { file: 'vehicle/train/ore-car/model.glb', scale: 1 } },
   // its size gives it the width of a real wagon, 3 m

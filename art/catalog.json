@@ -4014,6 +4014,13 @@
          "folders": []
         },
         {
+         "name": "proleterka",
+         "files": [
+          ["model.glb",0.3]
+         ],
+         "folders": []
+        },
+        {
          "name": "talyllyn",
          "files": [
           ["model.glb",0.5]

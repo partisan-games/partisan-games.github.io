@@ -5,6 +5,7 @@ import * as THREE from 'three'
 import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js'
 import { loadedModel, requestModels } from '/core3d/assets/models.js'
 import { popVlado } from '/core3d/actor/derived/ww2/PopVlado.js'
+import { motionFilesFromDisk } from './helpers/motions.js'
 
 test('Pop Vlado stands on the ground as he idles, his clothes on materials of his model', async t => {
   t.mock.method(THREE.TextureLoader.prototype, 'load', (url, onLoad) => {
@@ -16,6 +17,7 @@ test('Pop Vlado stands on the ground as he idles, his clothes on materials of hi
     const bytes = await readFile(decodeURI(url.slice(1)))
     return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
+  motionFilesFromDisk(t)
   const { model } = popVlado.description
   await requestModels([model])
   const figure = loadedModel(model)

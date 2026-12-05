@@ -18,6 +18,7 @@ import { yardCrouch } from '/scenes/drvar/yardCover.js'
 import WalkKeys from '/core/gameplay/controllers/WalkKeys.js'
 import CoverFighter from '/core/gameplay/controllers/CoverFighter.js'
 import { createPageElements } from './helpers/dom.js'
+import { motionFilesFromDisk } from './helpers/motions.js'
 
 test('crouching keeps feet on the ground, slows movement, and uses a real stone wall as cover', () => {
   const player = new Character({ x: -.55, strikeHeight: .82, crouch: yardCrouch })
@@ -82,6 +83,7 @@ test('all seven comrades keep their boots grounded and their crouching poses ins
     const bytes = await readFile(decodeURI(url.slice(1)))
     return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
+  motionFilesFromDisk(t)
   const { default: DrvarScene, yardDefenders } = await import('/scenes/drvar/Main.js')
   const { danica, milka } = await import('/core3d/actor/derived/ww2/PartisanWomen.js')
   await requestModels([...coverSoldierModels, ...rifleman.models, ...partisan.models, ...gunner.models, ...milka.models, ...danica.models])

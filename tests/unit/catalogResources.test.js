@@ -11,6 +11,7 @@ import { wreckFor } from '/core/actor/wreckView.js'
 import wreckArt from '/core/actor/wreckArt.js'
 import { createPageElements } from './helpers/dom.js'
 import { loadImages } from './helpers/images.js'
+import { motionClip, motionFilesFromDisk } from './helpers/motions.js'
 
 test('the Bf 109 in the catalogue shows its states and is flown and fired with the game keys', async t => {
   createPageElements()
@@ -303,6 +304,7 @@ test('the catalogue trucks roll on their axles, keep painted wrecks and use dark
     const bytes = await readFile('.' + decodeURI(url))
     return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
+  motionFilesFromDisk(t)
   t.mock.method(THREE.ImageBitmapLoader.prototype, 'load', (_url, onLoad) => {
     queueMicrotask(() => onLoad({ width: 512, height: 512 }))
     return {}
@@ -453,7 +455,7 @@ test('Sutjeska dresses the existing catalogue mesh and keeps the original animat
   assert.ok(noseReceded)
 
   for (const name of ['Rifle Idle', 'Rifle Walk', 'Firing Rifle', 'Dying']) {
-    const [clip] = (await load(`animations/${name}`)).animations
+    const clip = await motionClip(name)
     const mixer = new THREE.AnimationMixer(candidate)
     mixer.clipAction(clip).play()
     mixer.update(0)
@@ -474,6 +476,7 @@ test('switching Koča variants keeps him in the same scene and pose', async t =>
     const bytes = await readFile('.' + decodeURI(url))
     return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
+  motionFilesFromDisk(t)
   const { ww2 } = await import('/catalog/stories/characters3d.js')
   const { findStory } = await import('/catalog/catalog.js')
   const { addressByIds } = await import('./helpers/catalogAddress.js')
@@ -562,6 +565,7 @@ test('the worker uses his rifle model with the pixel-art maps in the existing UV
     const bytes = await readFile('.' + decodeURI(url))
     return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
+  motionFilesFromDisk(t)
   const { ww2 } = await import('/catalog/stories/characters3d.js')
   const { default: makeCharacter } = await import('/core3d/actor/characters/makeCharacter.js')
   const { description } = await import('/core3d/actor/derived/ww2/ResistanceFighter.js')
@@ -600,6 +604,7 @@ test('the worker with Brka\'s face wears his moustache, and his pixel-art face i
     const bytes = await readFile('.' + decodeURI(url))
     return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
+  motionFilesFromDisk(t)
   const { ww2 } = await import('/catalog/stories/characters3d.js')
   const worker = ww2.find(({ id }) => id === 'radnik-3d')
   const original = worker.looks.find(({ id }) => id === 'brkovi')
@@ -629,6 +634,7 @@ test('Sava opens in his olive pixel art, switches looks on the same mesh and bac
     const bytes = await readFile('.' + decodeURI(url))
     return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
+  motionFilesFromDisk(t)
   const { ww2 } = await import('/catalog/stories/characters3d.js')
   const savo = ww2.find(({ id }) => id === 'partizan-jednostavan-model-3d')
   const [olive] = savo.looks
@@ -744,6 +750,7 @@ test('the SS gunner wears six pixel maps in the games as in the catalog, and the
     const bytes = await readFile('.' + decodeURI(url))
     return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
+  motionFilesFromDisk(t)
   const { ww2 } = await import('/catalog/stories/characters3d.js')
   const { description: gunner, models } = await import('/core3d/actor/derived/ww2/GermanMachineGunner.js')
   const { loadedModel, requestModels } = await import('/core3d/assets/models.js')
@@ -850,6 +857,7 @@ test('the SS officer wears the feldgrau greatcoat with the badges of his unit in
     const bytes = await readFile('.' + decodeURI(url))
     return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
+  motionFilesFromDisk(t)
   const { ww2 } = await import('/catalog/stories/characters3d.js')
   const { description: officer } = await import('/core3d/actor/derived/ww2/NaziOfficer.js')
   const { dressSSOfficerOf } = await import('/core3d/actor/derived/ww2/ssOfficerLook.js')
@@ -887,6 +895,7 @@ test('the German rifleman wears feldgrau and the face with hair, with the badges
     const bytes = await readFile('.' + decodeURI(url))
     return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
+  motionFilesFromDisk(t)
   const { ww2 } = await import('/catalog/stories/characters3d.js')
   const story = ww2.find(({ id }) => id === 'nemacki-vojnik-3d')
   const [feldgrau, splinter, tropical] = story.looks
@@ -989,6 +998,7 @@ test('the Jäger wears the army\'s eagle and collar braids and his unit\'s badge
     const bytes = await readFile('.' + decodeURI(url))
     return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
+  motionFilesFromDisk(t)
   const { ww2 } = await import('/catalog/stories/characters3d.js')
   const story = ww2.find(({ id }) => id === 'nemacki-strelac-lowpoly-3d')
   // and the model of his rifle
@@ -1037,6 +1047,7 @@ test('Nikoletina keeps the same cap when switching weapons and trouser colors', 
     const bytes = await readFile('.' + decodeURI(url))
     return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
+  motionFilesFromDisk(t)
   const { ww2 } = await import('/catalog/stories/characters3d.js')
   const story = ww2.find(({ id }) => id === 'sovjetski-partizan-3d')
   const [pixelArt, , yugoslav, machineGunner] = story.looks
@@ -1117,6 +1128,7 @@ test('the 3D Chetnik uses the rifle animations and the reshaped cap follows the 
     const bytes = await readFile('.' + decodeURI(url))
     return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
+  motionFilesFromDisk(t)
   const { ww2 } = await import('/catalog/stories/characters3d.js')
   const story = ww2.find(({ id }) => id === 'cetnik-strelac-3d')
   const objects = []
@@ -1203,6 +1215,7 @@ test('the second Chetnik wears a fur cap and uses hair and beard textures on the
     const bytes = await readFile('.' + decodeURI(url))
     return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
+  motionFilesFromDisk(t)
   const { ww2 } = await import('/catalog/stories/characters3d.js')
   const story = ww2.find(({ id }) => id === 'cetnik-subara-3d')
   const objects = []

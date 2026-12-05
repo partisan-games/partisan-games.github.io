@@ -137,8 +137,8 @@ export const ostrelj = {
   // metres down the line, he is at the gun
   camera: {
     shots: [
-      [0, [-2.2, 1.65, -24.5], [0, 1.8, -16]], [3, [-2.2, 1.65, -24.5], [0, 1.8, -16]],
-      [6.5, [-4.2, 1.65, -21.5], [-4, 1.7, -12]],
+      [0, [-2.2, 1.65, -25.75], [0, 1.8, -17.25]], [3, [-2.2, 1.65, -25.75], [0, 1.8, -17.25]],
+      [6.5, [-4.2, 1.65, -22.25], [-4, 1.7, -12.75]],
       // up onto the platform
       [9, [-5, 2.7, -17], [-1.5, 2.2, -7.5]],
     ],
@@ -857,7 +857,7 @@ export default class OstreljScene extends Scene3D {
     const locomotive = this.cars[ostrelj.train.indexOf('narrow-locomotive')]
     const box = new THREE.Box3().setFromObject(locomotive)
     this.smoke = new Smoke({ num: 24, size: 1.4, maxRadius: .3, minVelocity: 1.5, maxVelocity: 3 })
-    this.smoke.mesh.position.set(0, box.max.y, box.min.z + .8)
+    this.smoke.mesh.position.set(0, box.max.y, box.min.z + .6)
     this.train.mesh.add(this.smoke.mesh)
   }
 

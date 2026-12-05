@@ -53,7 +53,7 @@ test('the narrow-gauge engine carries a red star on its smokebox door, ahead, as
   const at = star.getWorldPosition(new THREE.Vector3())
   assert.ok(Math.abs(at.x - (box.min.x + box.max.x) / 2) < .01, 'in the middle of its width')
   assert.ok(at.z > box.min.z && at.z < box.min.z + .5, 'at its front')
-  assert.ok(at.y - box.min.y > 1.2 && at.y - box.min.y < 1.7, 'on the boiler')
+  assert.ok(at.y - box.min.y > 1.2 && at.y - box.min.y < 2.2, 'on the boiler')
   assert.ok(new THREE.Vector3(0, 0, 1).transformDirection(star.matrixWorld).z < -.99, 'facing ahead')
   assert.ok(Math.abs(new THREE.Box3().setFromObject(star).getSize(new THREE.Vector3()).y - .54) < .02, 'about half a metre tall, as on the photograph')
 })

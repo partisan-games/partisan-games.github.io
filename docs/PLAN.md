@@ -17,8 +17,9 @@ Trajni spisak otvorenih poslova i ideja, bez istorije: urađena stavka se briše
 | 10 | [AR-37](#ar-37) | Nova nemačka varijacija Panharda 178 po sačuvanim uzorima | Codex, Claude | 📋 TODO |
 | 11 | [EN-02](#en-02) | Animacije se učitavaju po potrebi, nekoliko sekundi pre upotrebe, i na sporoj vezi | Claude | 📋 TODO |
 | 12 | [EN-03](#en-03) | Sve 3D scene se učitavaju brže: manji modeli i teksture, modeli i animacije po potrebi | Claude | 📋 TODO |
+| 13 | [AR-38](#ar-38) | Vagoni sa manje trouglova | Claude | 📋 TODO |
 | | **[Mobilno testiranje](#mobilno)** | | | |
-| 13 | [MO-09](#mo-09) | Kraljevo i Crveni krst: brži početak na sporoj vezi | Claude | 📋 TODO |
+| 14 | [MO-09](#mo-09) | Kraljevo i Crveni krst: brži početak na sporoj vezi | Claude | 📋 TODO |
 
 <a id="todo"></a>
 ## TODO
@@ -119,14 +120,20 @@ Animacije lika se sada učitavaju zajedno sa njegovim modelom ([withClips](../co
 
 Sve 3D scene se predugo učitavaju, a na sporoj vezi igrač odustaje pre Starta (vlasnik). Konkretni slučajevi su Kraljevo i Crveni krst ([MO-09](#mo-09)); animacije po potrebi vodi [EN-02](#en-02).
 
-Izmereno (`npm run load-size`, [TESTING](TESTING.md)), MB pre Starta: Kraljevo 39,7 (modeli 21, animacije 10,5), Oštrelj 33,9 (modeli 15,7, animacije 14), Drvar 31,9 (modeli 16,2, teksture modela 6,9, animacije 6,3), Crveni krst 27,2 (animacije 14,1, modeli 8,1), Jablanica 18, Rajlovac 17,2, Bihać 14,9, Spomenici 9; 2D igre do 11,6. Na vezi od 1,6 Mbit/s Crveni krst ni posle 50 s ne prikaže Start. Animacije u FBX su oko sedam puta veće od istih ključeva u GLB (54 deljene animacije: 25,9 MB prema oko 3,7 MB), a modeli prelaskom u GLB ne dobijaju ništa (5,7 prema 6 MB za četiri najveća).
+Izmereno (`npm run load-size`, [TESTING](TESTING.md)), MB pre Starta, posle prelaska zajedničkih animacija u GLB ([OBRADA-3D](OBRADA-3D.md#novi-mixamo-pokret)): Kraljevo 31,3 (modeli 20,6, teksture modela 4,7), Drvar 26 (modeli 15,8, teksture modela 6,9), Oštrelj 23 (modeli 16,2), Crveni krst 15,5 (modeli 8,1, teksture modela 3), Jablanica 13,3, Bihać 11,1, Rajlovac 10,8, Spomenici 4,9; 2D igre do 11,6. Najveći deo su sada modeli. Modeli prelaskom iz FBX u GLB ne dobijaju ništa (5,7 prema 6 MB za četiri najveća).
 
-- [ ] Vlasnik odlučuje o predlogu: deljene animacije iz [foldera animacija](../assets/models/character/soldier/animations/) jednom prevesti iz FBX u GLB, skriptom koja čuva iste ključeve i imena, a [loaders](../core3d/loaders.js) ih čita iz GLB; pre Starta Crveni krst i Oštrelj učitavaju oko 12 MB manje, Kraljevo oko 9, a ostale 3D scene 4 do 6.
 - [ ] Claude: smanjiti modele i teksture: manje rezolucije tekstura po veličini na ekranu, uklanjanje nekorišćenih delova, manje trouglova gde se ne vidi razlika; izgled prihvaćenog arta ostaje isti ([ART](ART.md)).
 - [ ] Claude: dinamičko učitavanje modela u scenu: pre Starta samo ono što se vidi u prvom kadru, ostalo u igri pre nego što uđe u vidno polje, sa prostim zamenskim oblikom dok ne stigne; neuspelo učitavanje se pokušava ponovo, ne ruši nivo. Zajednički kod dobija unit test.
 - [ ] Claude: dinamičko učitavanje animacija u sam model, po [EN-02](#en-02).
-- [ ] Claude: istražiti ostale tehnike i za svaku proceniti dobitak prema ceni za ovaj projekt bez build koraka: na primer sažimanje geometrije (Draco, meshopt), sažete GPU teksture (KTX2/Basis), FBX u GLB, nivoe detalja (LOD), deljenje i keširanje istih modela i tekstura, keš pregledača i service worker za ponovne posete, učitavanje u pozadini dok je otvoren uvodni prozor. Predlog sa izmerenim dobicima ide vlasniku pre izrade.
+- [ ] Claude: istražiti ostale tehnike i za svaku proceniti dobitak prema ceni za ovaj projekt bez build koraka: na primer sažimanje geometrije (Draco, meshopt), sažete GPU teksture (KTX2/Basis), nivoe detalja (LOD), deljenje i keširanje istih modela i tekstura, keš pregledača i service worker za ponovne posete, učitavanje u pozadini dok je otvoren uvodni prozor. Predlog sa izmerenim dobicima ide vlasniku pre izrade.
 - [ ] Gotovo kad: merenje pokazuje kraće čekanje do Starta u svakoj 3D sceni sa naslovne, a scene i dalje izgledaju isto.
+
+<a id="ar-38"></a>
+### AR-38 · Lakši vagoni
+
+Vagoni imaju previše trouglova za svoj izgled (vlasnik): Teretni vagon 7.689, Drveni vagon 7.632, Rudni vagon 6.178 i Četvoroosovinski 4.330, a cela [Proleterka](../assets/models/vehicle/train/proleterka/README.md) 2.866; Niska platforma ima 1.814.
+
+- [ ] Claude: redom, svakom obrisati strane koje se ne vide (kao u [slici modela napravljenog u Blenderu](OBRADA-3D.md#slika-modela-napravljenog-u-blenderu)), pa ga smanjiti na najviše 2.500 trouglova [decimacijom](OBRADA-3D.md#smanjenje-trouglova); izgled se poredi snimcima pre i posle, a trouglovi i veličina upisuju u README modela.
 
 <a id="mobilno"></a>
 ## Mobilno testiranje
@@ -138,7 +145,7 @@ Nalazi vlasnika sa telefona, posle igranja sa naslovne. Zajednički kod (`core/`
 
 [Kraljevo](../scenes/kraljevo/Main.js) i [Crveni krst](../scenes/crveni-krst/Main.js) se predugo učitavaju na sporoj vezi, pa igrač odustaje; udaljeni objekti treba da se učitavaju u igri, kako ulaze u vidno polje (vlasnik).
 
-Merenje je u [EN-03](#en-03): Kraljevo 39,7 MB, Crveni krst 27,2 MB.
+Merenje je u [EN-03](#en-03): Kraljevo 31,3 MB, Crveni krst 15,5 MB.
 
 - [ ] Claude: odrediti šta je u obe igre potrebno od prvog kadra.
 - [ ] Claude: pre Starta učitati samo blisko okruženje i likove prvog kadra; udaljene zgrade i objekte učitavati u igri pre nego što uđu u vidno polje, sa prostim zamenskim oblikom dok ne stignu. Animacije idu po istom pravilu kroz [EN-02](#en-02).

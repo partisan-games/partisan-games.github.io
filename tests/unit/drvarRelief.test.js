@@ -10,6 +10,7 @@ import { variants } from '/core3d/actor/derived/ww2/partisanLooks.js'
 import ReliefColumn, { columnDepth, columnSize } from '/scenes/drvar/ReliefColumn.js'
 import { formationFor, waves } from '/scenes/drvar/assault.js'
 import { createPageElements } from './helpers/dom.js'
+import { motionFilesFromDisk } from './helpers/motions.js'
 
 test('Drvar advances with game time and wins when the Ličani reach the churchyard', async() => {
   createPageElements()
@@ -105,6 +106,7 @@ test('the moving reserve draws the real riflemen as shared geometry within the w
     const bytes = await readFile(decodeURI(url.slice(1)))
     return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
+  motionFilesFromDisk(t)
   await requestModels(models)
   const column = new ReliefColumn(description, variants.smedji.outfit, new Map())
   t.after(() => column.end())

@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises'
 import * as THREE from 'three'
 import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js'
 import { createPageElements } from './helpers/dom.js'
+import { motionFilesFromDisk } from './helpers/motions.js'
 
 test('a prisoner in the catalog, his face on the worker, crouches, rests and peers as in his level in any clothes, and gets up before he swings', async t => {
   createPageElements()
@@ -12,6 +13,7 @@ test('a prisoner in the catalog, his face on the worker, crouches, rests and pee
     const bytes = await readFile('.' + decodeURI(url))
     return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
+  motionFilesFromDisk(t)
   const { ww2 } = await import('/catalog/stories/characters3d.js')
   // the camp's prisoners are faces of the worker, their clothes his variations
   const worker = ww2.find(({ id }) => id === 'radnik-3d')

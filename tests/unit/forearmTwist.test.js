@@ -6,6 +6,7 @@ import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js'
 import { loadedModel, requestModels } from '/core3d/assets/models.js'
 import { spreadTwist } from '/core3d/loaders.js'
 import { zora } from '/core3d/actor/derived/ww2/PartisanWomen.js'
+import { motionFilesFromDisk } from './helpers/motions.js'
 
 test('a forearm takes its share of its hand\'s twist about its length, and the hand stays where it was', () => {
   const twist = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), 2.6)
@@ -31,6 +32,7 @@ test('Zora\'s left wrist, half turned round on her rifle, is not pinched thin', 
     const bytes = await readFile(decodeURI(url.slice(1)))
     return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
+  motionFilesFromDisk(t)
   const model = zora.models[0]
   await requestModels([model])
   const figure = loadedModel(model)

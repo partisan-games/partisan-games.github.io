@@ -68,8 +68,9 @@ const folders = {
   'scenes/kraljevo': ['Main.js', 'kraljevo.js', 'valley.js', 'groundPicture.js'],
   // the gun and its tracers are seen from the seat of the Flakvierling's gunner
   'core3d/actor/flak': ['FlakView.js', 'StrikeTracers.js'],
-  // the 2D soldiers seen from the front and the paratroopers are Drvar's, in their own stories
-  'core3d/actor/soldiers': ['CoverSoldierSprite.js', 'ParachutistSprite.js'],
+  // the 2D soldiers seen from the front and the paratroopers are Drvar's, in their own stories; Oštrelj's miner is the
+  // German soldier of the catalog kneeling, a variation of a model, not an item of his own (owner)
+  'core3d/actor/soldiers': ['CoverSoldierSprite.js', 'ParachutistSprite.js', 'Miner.js'],
 }
 
 /** 3D objects that are actors: the towers that fire. */

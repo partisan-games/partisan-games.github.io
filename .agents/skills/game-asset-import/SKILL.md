@@ -41,6 +41,7 @@ Prikaz uporedi sa odgovarajućom uniformom i činom, bez korišćenja visokog of
 3. Pokretne delove, poput elisa i gusenica, poveži u zajedničkom prikazu tako da se pomeraju oko svoje ose.
 4. Model već pripremljen u metrima opiši sa `scale: 1`: bez `size` ili `scale` [učitavač](../../../core3d/loaders.js) svaki model smanjuje ili uvećava na visinu od 2 m.
 5. Lik za rigovanje u Mixamo-u pripremi po [obradi 3D modela](../../../docs/OBRADA-3D.md#priprema-za-mixamo).
+6. Nov zajednički pokret preuzet sa Mixamo-a kao FBX prevedi u GLB i FBX obriši, po [novom Mixamo pokretu](../../../docs/OBRADA-3D.md#novi-mixamo-pokret): igra pokrete učitava samo kao GLB.
 
 ## 3. Podaci i vrednosti igre
 

@@ -11,6 +11,7 @@ import { MTLLoader } from 'three/examples/jsm/loaders/MTLLoader.js'
 import Assault from '/core/gameplay/controllers/Assault.js'
 import GameClock from '/core/runtime/GameClock.js'
 import { createPageElements } from './helpers/dom.js'
+import { motionFilesFromDisk } from './helpers/motions.js'
 
 register('./setup/ammo-node.js', import.meta.url)
 
@@ -28,6 +29,7 @@ test('the Kraljevo scene fields ten insurgents behind their parapet against thir
   t.mock.method(GLTFLoader.prototype, 'loadAsync', async() => ({
     scene: new THREE.Mesh(new THREE.BoxGeometry(2, 2, 4)), animations: [],
   }))
+  motionFilesFromDisk(t)
   t.mock.method(OBJLoader.prototype, 'loadAsync', async() => new THREE.Mesh(new THREE.BoxGeometry(2, 2, 4)))
   t.mock.method(MTLLoader.prototype, 'loadAsync', async() => new MTLLoader().parse('', ''))
   const { default: Kraljevo } = await import('/scenes/kraljevo/Main.js')

@@ -181,17 +181,17 @@ export const scaleHips = (clips, factor) => factor === 1 ? clips : clips.map(cli
 })
 
 /**
- * The clips of Mixamo motion files `names` (an array or a dict object), each with its hips moved in the centimetres
- * the shared motions are made in: a file saved in metres (its `unitScaleFactor` 100) has them a hundred times nearer.
+ * The clips of the motion files `names` (an array or a dict object) in the folder `prefix`, each named after its file:
+ * GLB files of Mixamo clips alone, their hips in the centimetres of the shared motions (`scripts/fbx-motions-glb.js`).
  */
-export async function loadFbxAnimations(names, prefix = '') {
-  const uniques = Array.isArray(names)
-    ? Array.from(new Set(names))
-    : Array.from(new Set(Object.values(names)))
-
-  const promises = uniques.map(name => loadFbx({ name, file: prefix + name + '.fbx' }))
-  const responses = await Promise.all(promises)
-  return responses.map(({ children: [motion] }) => scaleHips([motion.animations[0]], motion.userData.unitScaleFactor ?? 1)[0])
+export async function loadMotions(names, prefix = '') {
+  const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js')
+  const loader = new GLTFLoader()
+  const uniques = Array.from(new Set(Array.isArray(names) ? names : Object.values(names)))
+  return Promise.all(uniques.map(async name => {
+    const { animations: [clip] } = await loader.loadAsync(`${assets.models}${prefix}${name}.glb`)
+    return Object.assign(clip, { name })
+  }))
 }
 
 /** The frames a second at which a clip is cut. */
@@ -280,7 +280,7 @@ const fitHips = (mesh, clips, motionHips) => {
  * that one.
  */
 export const sharedClips = ({ prefix, clipStarts, forearmTwist }, names) =>
-  loadFbxAnimations(names.map(sourceOf), prefix + 'animations/')
+  loadMotions(names.map(sourceOf), prefix + 'animations/')
     .then(clips => withMadeClips(spreadTwist(startClips(clips, clipStarts), forearmTwist), names))
 
 /*

@@ -7,6 +7,7 @@ import Character from '/core/gameplay/bodies/characters/Character.js'
 import { requestModels } from '/core3d/assets/models.js'
 import PrisonerModel, { models } from '/core3d/actor/derived/ww2/Prisoner.js'
 import { createPageElements } from './helpers/dom.js'
+import { motionFilesFromDisk } from './helpers/motions.js'
 
 test('a prisoner who survives a hit standing flinches, and crouched keeps his pose', async t => {
   createPageElements()
@@ -15,6 +16,7 @@ test('a prisoner who survives a hit standing flinches, and crouched keeps his po
     const bytes = await readFile(decodeURI(url.slice(1)))
     return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
+  motionFilesFromDisk(t)
   await requestModels(models, { parallelAnimations: true })
   const body = new Character({ crouch: true, actions: { attack: 1 } })
   const model = new PrisonerModel(body, { index: 0, textures: new Map() })

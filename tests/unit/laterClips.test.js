@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import * as THREE from 'three'
 import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js'
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { createPageElements } from './helpers/dom.js'
 import { requestModels } from '/core3d/assets/models.js'
 import withClips, { guardClips, modelsOf } from '/core3d/actor/characters/withClips.js'
@@ -18,17 +19,19 @@ function modelFiles(t, fails = new Set()) {
     queueMicrotask(() => onLoad?.(texture))
     return texture
   })
-  t.mock.method(FBXLoader.prototype, 'loadAsync', async url => {
+  // models are FBX, their motions GLB
+  for (const Loader of [FBXLoader, GLTFLoader]) t.mock.method(Loader.prototype, 'loadAsync', async url => {
     const file = decodeURI(url.slice(1))
     asked.set(file, (asked.get(file) ?? 0) + 1)
     if (fails.delete(file)) throw new Error(`${file} did not come`)
     const bytes = await readFile(file)
-    return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
+    const data = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength)
+    return file.endsWith('.glb') ? new GLTFLoader().parseAsync(data, '') : new FBXLoader().parse(data, '')
   })
   return asked
 }
 
-const saluteFile = 'assets/models/character/soldier/animations/Salute.fbx'
+const saluteFile = 'assets/models/character/soldier/animations/Salute.glb'
 
 test('a move loaded in the middle of a game, once for the page, is learned by a character already in it, who then plays it', async t => {
   createPageElements()
