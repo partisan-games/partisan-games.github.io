@@ -59,6 +59,7 @@ export default class Animator {
    */
   hold(weapon) {
     this.grip?.holdLeft(false)
+    this.grip?.holdUpright(false)
     this.grip?.rifle.removeFromParent()
     if (weapon && !this.grips.has(weapon)) this.grips.set(weapon, new TwoHandedGrip(this.mesh, weapon))
     this.grip = weapon ? this.grips.get(weapon) : null

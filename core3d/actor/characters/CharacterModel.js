@@ -337,8 +337,9 @@ export default class CharacterModel {
     this.partMotion?.update()
     this.sinceSwing += dt
     this.play(this.chooseClip())
-    // the right hand lets go of the gun to throw a grenade and the left holds it
+    // the right hand lets go of the gun to throw a grenade, or to salute, and the left holds it
     this.anim?.grip?.holdLeft(this.clip === 'throw')
+    this.anim?.grip?.holdUpright(this.clip === 'salute')
     this.anim?.update(dt)
     if (body.dead) {
       this.showDeath(dt)

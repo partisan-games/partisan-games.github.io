@@ -151,8 +151,8 @@ const workerPixelLooks = [
 /** The partisan infantry looks by their clothes alone, as the gun is chosen apart from them. */
 const outfitNames = {
   strelac: 'Braon', smedji: 'Braon bluza', mitraljezac: 'Teget pantalone', vuna: 'Vunena košulja',
-  indigo: 'Plava košulja', brkovi: 'Siva kapa',
-  sivi: 'Siva košulja', oker: 'Oker košulja', teget: 'Teget košulja', lan: 'Lanena košulja', ciglasti: 'Crvenkasta košulja',
+  osnovna: 'Osnovna', indigo: 'Plava košulja',
+  oker: 'Oker košulja', teget: 'Teget košulja', ciglasti: 'Crvenkasta košulja',
   zelenkasti: 'Zelenkasta košulja', snezna: 'Snežna',
 }
 /** `outfit` without a worker's face, which is chosen apart. */
@@ -188,6 +188,9 @@ const nikoletinaGreyLook = {
  */
 // the catalogue shows any soldier with bare hands too, saluting (owner, 2026-12-01)
 const bareHandsClips = { ...bareHandClips, ...salute }
+/** `description` standing at rest in the clip `idle`. */
+const restingIn = (description, idle) => ({ ...description, animDict: { ...description.animDict, idle },
+  model: { ...description.model, animDict: { ...description.model.animDict, idle } } })
 /**
  * The catalogue's soldier of `description`: one who salutes, and, on a stage that asks for it, has bare hands, raised
  * as much as his figure sinks in their clips.
@@ -195,7 +198,8 @@ const bareHandsClips = { ...bareHandClips, ...salute }
 function soldierOf(stage, description) {
   const soldier = saluting(description)
   if (!stage.bareHands) return soldier
-  return { ...soldier, animDict: bareHandsClips, model: { ...soldier.model, animDict: bareHandsClips },
+  const clips = { ...bareHandsClips, idle: stage.idle ?? bareHandsClips.idle }
+  return { ...soldier, animDict: clips, model: { ...soldier.model, animDict: clips },
     raise: soldier.model.bareHandsRaise ?? soldier.raise,
     firearm: undefined, twoHandedWeapon: undefined, rightHandWeapon: undefined, attackSound: undefined }
 }
@@ -262,11 +266,15 @@ const worker = {
   },
 }
 
-/** The worker on the stage with his bare hands (`unarmed`) or a metal pipe (`pipe`), each with its own clips. */
-async function makeWorker(stage, equipment) {
+/**
+ * The worker on the stage with his bare hands (`unarmed`), standing at rest in the clip `idle` or his own, or a metal
+ * pipe (`pipe`), each with its own clips.
+ */
+async function makeWorker(stage, equipment, idle = workerModule.description.animDict.idle) {
   if (equipment === 'unarmed') {
-    await requestModels(workerModule.models, { parallelAnimations: true })
-    const { body, model } = makeCharacter(workerModule.description)
+    const description = restingIn(workerModule.description, idle)
+    await requestModels([description.model], { parallelAnimations: true })
+    const { body, model } = makeCharacter(description)
     stage.add(body, model)
     return { body, view: model }
   }
@@ -842,6 +850,13 @@ const resistanceFighter = infantryStory('borac-pokreta-otpora-3d', 'Radnik', 'Li
 
 /** What a worker of the resistance holds besides a partisan gun, whatever he wears. */
 const bareHands = { id: 'goloruk', name: 'Goloruk', value: 'unarmed' }
+/**
+ * The clips a soldier with bare hands can stand at rest in, his own `own` first, offered only while he has bare hands
+ * (owner).
+ */
+const idleOption = own => ({ id: 'idle', name: 'Mirovanje', weapon: bareHands.value,
+  choices: [...new Set([own, 'Standing Idle', 'Neutral Idle', 'Breathing Idle'])]
+    .map(clip => ({ id: clip.toLowerCase().replace(' ', '-'), name: clip.replace(' Idle', ''), value: clip })) })
 const pipe = { id: 'cev', name: 'Cev', value: 'pipe', block: workerPipeModule }
 
 /**
@@ -876,11 +891,11 @@ function dressWorker(stage, mesh, clothes) {
  * A worker of the resistance in `clothes`, with his `face`, holding `weapon`: bare hands, the pipe or a partisan gun.
  * One with a prisoner's face and the pipe moves as that man in his level.
  */
-async function createWorker(stage, way, clothes = {}, weapon = rifle, { face } = firstChoices([workerFaces])) {
+async function createWorker(stage, way, clothes = {}, weapon = rifle, { face, idle } = firstChoices([workerFaces])) {
   const dressed = withFace(clothes, face)
   if (face.prisoner !== undefined && weapon === 'pipe') return createPrisoner(stage, face.prisoner, dressed)
   if (weapon === 'unarmed' || weapon === 'pipe') {
-    const { body, view } = await makeWorker(stage, weapon)
+    const { body, view } = await makeWorker(stage, weapon, idle)
     dressWorker(stage, view.mesh, dressed)
     return body
   }
@@ -897,13 +912,10 @@ async function createWorker(stage, way, clothes = {}, weapon = rifle, { face } =
 const workerFighter = {
   ...worker, name: resistanceFighter.name, game: resistanceFighter.game,
   catalogGroup: resistanceFighter.catalogGroup,
-  looks: [
-    { id: 'osnovna', name: 'Osnovna', value: {}, block: resistanceFighter.block,
-      uniform: workerClothes },
-    ...resistanceFighter.looks.slice(1),
-    ...workerPixelLooks.map(look => ({ ...look, block: resistanceFighter.block })),
-  ],
-  lookOptions: [workerFaces],
+  // pixel art first, as his default look (owner)
+  looks: (([pixelArt, ...pixelLooks]) => [pixelArt, ...resistanceFighter.looks.slice(1), ...pixelLooks])(
+    workerPixelLooks.map(look => ({ ...look, block: resistanceFighter.block }))),
+  lookOptions: [workerFaces, idleOption(workerModule.description.animDict.idle)],
   weapons: [guns.rifle, guns.berthier, guns.mp40, pipe, bareHands],
   create: createWorker,
 }
@@ -1188,14 +1200,22 @@ function withBareHands(story) {
   const name = weaponStatistics[firearm]?.name ?? 'Oružje'
   const weapons = story.weapons ?? [{ id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), name, firearm }]
   return {
-    ...story, weapons: [...weapons, bareHands],
+    ...story, weapons: [...weapons, bareHands], lookOptions: [...story.lookOptions ?? [], idleOption(bareHandClips.idle)],
+    // the choices as they came, as a story without them makes its own first ones
     create(stage, way, look, weapon, ...choices) {
       stage.bareHands = weapon === bareHands.value
+      stage.idle = choices[0]?.idle
       return story.create(stage, way, look, stage.bareHands ? undefined : weapon, ...choices)
     },
   }
 }
-export const ww2 = ww2Stories.map(withBareHands)
+/**
+ * `story` with the standard setting of the gun in the hands if any gun of its own choice is held in both, as the worker's
+ * guns, which are not his model's.
+ */
+const withGunTuning = story => story.tuning?.includes(gunTuning) || !story.weapons?.some(({ value }) => value?.model?.hold)
+  ? story : { ...story, tuning: [...story.tuning ?? [], gunTuning] }
+export const ww2 = ww2Stories.map(withGunTuning).map(withBareHands)
 
 /** Preview the Hotchkiss barrel above and below its level position. */
 function barrelControls(body, gun) {

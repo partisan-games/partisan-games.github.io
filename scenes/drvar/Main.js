@@ -98,7 +98,7 @@ const blockOf = ({ min, max, height, base = 0 }) => ({ x: (min.x + max.x) / 2, y
 const reliefLeaders = [
   { figure: resistanceFighter, look: variants.vuna },
   { figure: partisanLowpoly, look: variants.smedji },
-  { figure: resistanceFighter, look: variants.brkovi },
+  { figure: resistanceFighter, look: variants.osnovna },
 ]
 
 export const yardDefenders = [

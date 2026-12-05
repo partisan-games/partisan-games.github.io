@@ -12,7 +12,7 @@ import dressFighter from '/core3d/actor/characters/dressFighter.js'
  * `resistance-fighter/model.fbx`; a figure's other hips move by the motions in proportion, or it would float above the
  * ground or sink into it.
  */
-const motionHips = 140.67
+export const motionHips = 140.67
 
 /**
  * A partisan on a model rigged in Mixamo, in `folder` of the soldiers' models, `size` metres tall. The clothes are the

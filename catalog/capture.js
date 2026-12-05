@@ -3,9 +3,19 @@ function save(url, name) {
   Object.assign(document.createElement('a'), { href: url, download: name }).click()
 }
 
-/** Saves a PNG of the stage's view as it is now, without the windows beside it. */
-export function savePicture(stage, name) {
-  save(stage.snapshot(), `${name}.png`)
+/**
+ * Saves a PNG of the stage's view as it is now, only its middle between the windows beside it, from `left` to `right`
+ * on the page, where the block stands (owner); the whole view if they leave no room between them.
+ */
+export function savePicture(stage, name, { left, right }) {
+  const view = stage.snapshot(), place = stage.canvas.getBoundingClientRect()
+  const scale = view.width / place.width
+  const from = Math.max(0, Math.round((left - place.left) * scale))
+  const to = Math.min(view.width, Math.round((right - place.left) * scale))
+  if (to <= from) return save(view.toDataURL('image/png'), `${name}.png`)
+  const picture = Object.assign(document.createElement('canvas'), { width: to - from, height: view.height })
+  picture.getContext('2d').drawImage(view, from, 0, to - from, view.height, 0, 0, to - from, view.height)
+  save(picture.toDataURL('image/png'), `${name}.png`)
 }
 
 let recorder = null

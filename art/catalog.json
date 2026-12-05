@@ -3255,7 +3255,7 @@
         ["fence-straight.glb",0.0],
         ["fence-terminal.glb",0.0],
         ["gate.glb",0.1],
-        ["storehouse.glb",0.2],
+        ["storehouse.glb",0.3],
         ["timber-screen.glb",0.1],
         ["watchtower.glb",0.1]
        ],
@@ -3644,7 +3644,7 @@
         {
          "name": "partisan",
          "files": [
-          ["model.fbx",0.4]
+          ["model.fbx",0.3]
          ],
          "folders": []
         },
@@ -3665,7 +3665,7 @@
         {
          "name": "resistance-fighter",
          "files": [
-          ["model.fbx",0.6]
+          ["model.fbx",0.5]
          ],
          "folders": []
         },
@@ -3679,7 +3679,7 @@
         {
          "name": "soviet-partisan",
          "files": [
-          ["model.fbx",0.4]
+          ["model.fbx",0.3]
          ],
          "folders": []
         },
@@ -4259,7 +4259,7 @@
        "name": "cannon",
        "files": [
         ["civil-war-cannon.fbx",0.4],
-        ["field-gun-75-hit.glb",0.1],
+        ["field-gun-75-hit.glb",0.0],
         ["field-gun-75-wreck.glb",0.1],
         ["field-gun-75.glb",0.0],
         ["ww2-gun.fbx",0.6]

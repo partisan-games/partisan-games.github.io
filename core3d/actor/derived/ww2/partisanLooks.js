@@ -42,14 +42,12 @@ export const variants = withDefaultLook({
   strelac: { uniform: uniform('Jednobojna vunena bluza i braon pantalone, partizanska kapa'), name: 'Osnovna', model: regular, weapon: rifle, outfit: partisanOutfits.wool },
   smedji: { uniform: uniform('Braon bluza, tamne pantalone i partizanska kapa'), name: 'Brown uniform · Berthier', model: lowpoly, weapon: berthier, outfit: { 'army.green': 0x665541, avocado: 0x40372f } },
   mitraljezac: { uniform: uniform('Maslinasta bluza, teget pantalone i partizanska kapa'), name: 'Machine gunner', model: riflemanModel, weapon: mg, dress: dressNikoletinaNavy },
+  osnovna: { uniform: uniform('Svetla radnička košulja, maslinaste pantalone i braon kapa'), name: 'Worker · Berthier', model: resistanceFighterModel, weapon: berthier },
   vuna: { uniform: uniform('Braon vunena košulja i svetle pantalone'), name: 'Wool shirt · rifle', model: resistanceFighterModel, weapon: rifle, outfit: { [shirt]: wool, [trousers]: 0xc7ac82 } },
   indigo: { uniform: uniform('Plava košulja i radničke pantalone'), name: 'Blue shirt · moustache', model: resistanceFighterModel, weapon: berthier, portrait: 'moustache', outfit: { [shirt]: indigo, [face]: moustache } },
-  brkovi: { uniform: uniform('Radnička košulja, sive pantalone i siva kapa'), name: 'Grey cap · moustache', model: resistanceFighterModel, weapon: berthier, portrait: 'moustache', outfit: { [cap]: 0x8b9096, [trousers]: 0x858a93, [face]: moustache } },
-  sivi: { uniform: uniform('Siva radnička košulja i tamne pantalone'), name: 'Grey shirt · MP40', model: resistanceFighterModel, weapon: mp40, outfit: { [shirt]: 0x89929a, [trousers]: 0x90999c } },
   oker: { uniform: uniform('Oker košulja, smeđe pantalone i kapa'), name: 'Ochre shirt · rifle', model: resistanceFighterModel, weapon: rifle, outfit: { [shirt]: 0xb29a69, [cap]: 0xa18b65, [trousers]: 0xc1af90 } },
-  // the crowd that sees the Partisan train off at Oštrelj, each in his own clothes (owner, 2026-12-01)
+  // the crowd that sees the Partisan train off at Oštrelj
   teget: { uniform: uniform('Teget košulja, smeđe pantalone i tamna kapa'), name: 'Navy shirt · rifle', model: resistanceFighterModel, weapon: rifle, outfit: { [shirt]: 0x3e4a5c, [trousers]: 0x6a5a45, [cap]: 0x34343a } },
-  lan: { uniform: uniform('Lanena košulja i tamne pantalone'), name: 'Linen shirt · Berthier', model: resistanceFighterModel, weapon: berthier, outfit: { [shirt]: 0xcdc4ae, [trousers]: 0x4a4a4c } },
   ciglasti: { uniform: uniform('Crvenkastosmeđa košulja i sive pantalone'), name: 'Brick shirt · MP40', model: resistanceFighterModel, weapon: mp40, outfit: { [shirt]: 0x7a4334, [trousers]: 0x7e7d78 } },
   zelenkasti: { uniform: uniform('Zelenkasta košulja, braon pantalone i kapa'), name: 'Green shirt · rifle', model: resistanceFighterModel, weapon: rifle, portrait: 'moustache', outfit: { [shirt]: 0x5c6147, [trousers]: 0x6e5a44, [cap]: 0x4f513d, [face]: moustache } },
   // the blouse, trousers and cap of one cold light grey white, as winter whites (owner, 2026-12-03); the cap is of the

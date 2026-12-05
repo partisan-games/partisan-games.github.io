@@ -186,11 +186,11 @@ export const ostrelj = {
   // a man lying on the bank across the line the whole time, watching the train
   watcher: { look: 'oker', x: 13, z: -.5, pose: 'lie' },
   // men by the staff's wagons
-  escort: [{ look: 'brkovi', x: 2.6, z: -12.5, turn: -.3, pose: 'salute' }, { woman: 'mira', x: 2.2, z: -5.5, turn: .2 },
-    { look: 'sivi', x: 2.8, z: -.5, turn: .4 }],
+  escort: [{ look: 'osnovna', x: 2.6, z: -12.5, turn: -.3, pose: 'salute' }, { woman: 'mira', x: 2.2, z: -5.5, turn: .2 },
+    { look: 'osnovna', x: 2.8, z: -.5, turn: .4 }],
   // the crowd that stays on the platform and sees them off, each with his own gesture after the train now and then,
   // `cheer` seconds apart or so, and the first within the second number of seconds of its leaving
-  crowd: [{ woman: 'jela', x: -4, z: -13.5, pose: 'wave' }, { look: 'lan', x: -5.5, z: -10.5, turn: .3, pose: 'sit' },
+  crowd: [{ woman: 'jela', x: -4, z: -13.5, pose: 'wave' }, { look: 'osnovna', x: -5.5, z: -10.5, turn: .3, pose: 'sit' },
     { woman: 'danica', x: -3.8, z: -6.5, turn: -.2 }, { look: 'zelenkasti', x: -6, z: -3.5, pose: 'sitGun' },
     { look: 'teget', x: -4.5, z: .5, turn: .4, pose: 'ground' }, { look: 'snezna', x: -6.2, z: 4.5, turn: -.3, pose: 'salute' }],
   cheer: [5, 11],

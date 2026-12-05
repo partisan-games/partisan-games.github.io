@@ -605,7 +605,7 @@ test('the worker with Brka\'s face wears his moustache, and his pixel-art face i
   motionFilesFromDisk(t)
   const { ww2 } = await import('/catalog/stories/characters3d.js')
   const worker = ww2.find(({ id }) => id === 'radnik-3d')
-  const original = worker.looks.find(({ id }) => id === 'brkovi')
+  const original = worker.looks.find(({ id }) => id === 'osnovna')
   const pixelArt = worker.looks.find(({ id }) => id === 'braon-pixel-art')
   const brka = worker.lookOptions.find(({ id }) => id === 'face').choices.find(({ id }) => id === 'brka')
   // each look is the worker made anew in it, with Brka's face and the rifle chosen apart

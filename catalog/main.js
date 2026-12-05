@@ -10,7 +10,7 @@ import { lookOwners, uniformRows } from './uniformStats.js'
 import { infoSection } from './infoSection.js'
 import { weaponStatistics } from '/core/gameplay/weaponStatistics.js'
 import keepStocked from './keepStocked.js'
-import { startingValues, tuningSection } from './tuningControls.js'
+import { copyIcon, startingValues, tuningSection } from './tuningControls.js'
 import kinds from './stories/index.js'
 import { takeOffAccessory, wearAccessory, wornAccessory } from '/core3d/actor/characters/accessories.js'
 import { requestModels } from '/core3d/assets/models.js'
@@ -55,6 +55,8 @@ const partOf = id => shown.story.tuning.find(part => part.id === id)
 /** The choice made in each of the lists of a story's looks, `lookOptions`, kept while the catalogue is open; the first at first. */
 const chosenOptions = new Map()
 const chosenOf = option => chosenOptions.get(option) ?? option.choices[0]
+/** The lists of a story's looks offered with `weapon`, as one for bare hands only with them. */
+const optionsWith = (story, weapon) => (story.lookOptions ?? []).filter(option => !option.weapon || option.weapon === weapon?.value)
 /**
  * Whether each accessory of a story is worn, by the story and the accessory, kept while the catalogue is open; one not
  * set yet as the block is made.
@@ -184,7 +186,7 @@ const lookButtons = (kind, story, current, weapon) => /* html */`
   <fieldset>
     <legend>${story.artViews ? 'Pogled' : 'Varijacije'}</legend>
     ${(story.looks ?? []).map(look => `<button data-look="${addressOf(kind, story, look, weapon)}" aria-pressed="${look === current}">${look.name}</button>`).join('')}
-    ${(story.lookOptions ?? []).map(option => `<select class="catalog-option" data-look-option="${option.id}" aria-label="${option.name}">
+    ${optionsWith(story, weapon).map(option => `<select class="catalog-option" data-look-option="${option.id}" aria-label="${option.name}">
         <option value="" selected disabled hidden>${option.name}</option>
         ${option.choices.map(choice => `<option value="${choice.id}">${choice === chosenOf(option) ? '●' : '○'} ${choice.name}</option>`).join('')}
       </select>`).join('')}
@@ -264,8 +266,9 @@ function drawPanel() {
     </p>` : ''}
     <div class="catalog-actions catalog-capture">
       <button data-picture title="Sačuvaj sliku prikaza (PNG)">SLIKA</button><button data-video aria-pressed="${isRecording()}" title="Snimi video prikaza (WebM); drugi klik ga čuva">VIDEO</button>
+      ${story.weapons || story.lookOptions || story.tuning ? `<button data-copy-character title="Kopiraj podešavanje lika" aria-label="Kopiraj podešavanje lika">${copyIcon}</button>` : ''}
     </div>
-    ${story.looks || story.lookOptions ? lookButtons(kind, story, look, weapon) : ''}
+    ${story.looks || optionsWith(story, weapon).length ? lookButtons(kind, story, look, weapon) : ''}
     ${story.weapons ? weaponButtons(kind, story, look, weapon) : partsFold('Pozicioniranje', 'oruzje', gunParts(story))}
     ${story.accessories && shownFigure() ? accessoryButtons(story, shownFigure()) : ''}
     ${'way' in story ? sideButtons() : ''}
@@ -302,6 +305,22 @@ function shownFirearm(story, look, weapon) {
 function aim(block, shot) {
   const { x, y, z = 0 } = block.shots[shot]
   block.aimAt({ x: block.x + block.forward * x, y: block.y + y, z: (block.z ?? 0) + z })
+}
+
+/**
+ * Everything the shown character is set to, by the ids its story knows them by: its look, weapon, choices, the
+ * accessories it wears and the tuning of its gun and of what it wears, for the owner to hand over whole (owner).
+ */
+function characterSettings() {
+  const { kind, story, look, weapon } = shown, figure = shownFigure()
+  const worn = (story.accessories ?? []).filter(({ id }) => figure && wornAccessory(figure, id).length).map(({ id }) => id)
+  const parts = (story.tuning ?? []).filter(part => !part.accessory || worn.includes(part.accessory))
+  return `${story.name}: ${JSON.stringify({
+    address: addressOf(kind, story, look, weapon), look: look?.id, weapon: weapon?.id,
+    options: Object.fromEntries(optionsWith(story, weapon).map(option => [option.id, chosenOf(option).id])),
+    accessories: story.accessories ? worn : undefined,
+    tuning: Object.fromEntries(parts.map(part => [part.title?.({ weapon }) ?? part.name, tuningOf(story, part, weapon)])),
+  })}`
 }
 
 /** Copies `text` and says so for a moment at the end of `where`; the note leaves when its fading ends. */
@@ -350,6 +369,7 @@ panel.addEventListener('click', event => {
     return show()
   }
   // the tuning as set, for the owner to hand over to be written into the block (owner, 2026-12-02)
+  if ('copyCharacter' in button.dataset) return copy(characterSettings(), button.parentElement)
   if ('copyTuning' in button.dataset) {
     const part = partOf(button.closest('[data-part]').dataset.part)
     return copy(`${shown.story.name}, ${part.title?.(shown) ?? part.name}: ${JSON.stringify(tuningOf(shown.story, part, shown.weapon))}`,
@@ -381,7 +401,8 @@ panel.addEventListener('click', event => {
   }
   if ('zoom' in button.dataset) return stage.zoomBy(Number(button.dataset.zoom))
   if ('resetView' in button.dataset) return stage.resetView(block)
-  if ('picture' in button.dataset) return savePicture(stage, fileName())
+  if ('picture' in button.dataset)
+    return savePicture(stage, fileName(), { left: list.getBoundingClientRect().right, right: panel.getBoundingClientRect().left })
   if ('video' in button.dataset) {
     toggleVideo(stage, fileName())
     return button.setAttribute('aria-pressed', String(isRecording()))

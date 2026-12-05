@@ -85,6 +85,10 @@ function frameBox(mesh, frame) {
  * An empty 3D world where one building block lives on its own: light, a floor and a camera that orbits the middle
  * with the mouse.
  */
+/** The colours of a CSS gradient from top to bottom, each with where it stands, as a share of the height. */
+export const gradientStops = css => [...css.matchAll(/(rgba?\([^)]*\)|#[\da-f]{3,8}|[a-z]+)\s+([\d.]+)%/gi)]
+  .map(([, color, percent]) => [color, Number(percent) / 100])
+
 export default class Stage3D extends Scene3D {
   constructor({ previewPixelsPerMeter, frame } = {}) {
     super({ disableEvents: true, showControls: false })
@@ -278,9 +282,18 @@ export default class Stage3D extends Scene3D {
   }
 
   /** A PNG of the view, drawn anew just before, as WebGL clears its picture once a frame is shown. */
+  /** A canvas of the view with the sky behind it, which is the stage canvas's background, not drawn in it. */
   snapshot() {
     this.render()
-    return this.canvas.toDataURL('image/png')
+    const { width, height } = this.canvas
+    const picture = Object.assign(document.createElement('canvas'), { width, height })
+    const context = picture.getContext('2d')
+    const sky = context.createLinearGradient(0, 0, 0, height)
+    for (const [color, at] of gradientStops(getComputedStyle(this.canvas).backgroundImage)) sky.addColorStop(at, color)
+    context.fillStyle = sky
+    context.fillRect(0, 0, width, height)
+    context.drawImage(this.canvas, 0, 0)
+    return picture
   }
 
   /** The stage, and over it what a block draws in front of everything, as a gun seen from its seat. */

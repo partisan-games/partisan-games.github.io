@@ -2,4 +2,4 @@
 
 [model.glb](model.glb) je vlasnikov `skoda_149-mm_howitzer.glb` (4. 12. 2026), sa slikama smanjenim na najviše 512 px i metalnošću 0, jer je izvoz ostavio podrazumevanu 1. Teška haubica, po kratkoj cevi i sanduku lafeta Škoda 15 cm M 14/16; Italijani su je koristili kao Obice da 149/12. Razmera je po cevi od 2,12 m.
 
-Ima 8155 trouglova, materijala 1, slika 3; fajl 0,79 MB. U katalogu je zasebna stavka „Škoda 149 mm” u artiljeriji, iz [bazena](../../../../../core3d/actor/derived/ww2Guns.js), a nije u nivoima. Autor [Yevhenii_D](https://sketchfab.com/YevheniiDubiaha), [izvorna stranica](https://sketchfab.com/3d-models/skoda-149-mm-howitzer-8b619e8bffc1417bb49644813ccdbd96).
+Ima 6148 trouglova, materijala 1, slika 3; fajl 0,19 MB. U katalogu je zasebna stavka „Škoda 149 mm” u artiljeriji, iz [bazena](../../../../../core3d/actor/derived/ww2Guns.js), a nije u nivoima. Autor [Yevhenii_D](https://sketchfab.com/YevheniiDubiaha), [izvorna stranica](https://sketchfab.com/3d-models/skoda-149-mm-howitzer-8b619e8bffc1417bb49644813ccdbd96).
