@@ -29,7 +29,7 @@ test('redrawn scenery has its own entries, loads the game art and fits the stage
     ['kamena-kuca-do-trsta', 'Zgrade', 'scenery/do-trsta/kuca-04.webp', [163, 148]],
     ['kuca-sa-dimnjakom-do-trsta', 'Zgrade', 'scenery/do-trsta/kuca-07.webp', [113, 135]],
     ['aerodrom-franjo-kluz', 'Zgrade', 'scenery/franjo-kluz/aerodrom.webp', [780, 600]],
-    ['rusevina-franjo-kluz', 'Zgrade', 'scenery/franjo-kluz/ruina.webp', [740, 276]],
+    ['rusevina-franjo-kluz', 'Ruine', 'scenery/franjo-kluz/ruina.webp', [740, 276]],
     ['baza-vis', 'Zgrade', 'scenery/vis/baza.webp', [1536, 1024]],
     ['ostrvo-vis', 'Teren', 'scenery/vis/ostrvo.webp', [62, 63]],
     ['sumarak', 'Teren', 'scenery/shumarak.webp', [202, 88]],

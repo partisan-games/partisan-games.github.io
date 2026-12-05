@@ -152,3 +152,22 @@ test('sounds come from /assets/sounds', async() => {
   const engine = new AudioEngine()
   assert.equal(pathOf(engine.url('rafal.mp3')), '/assets/sounds/rafal.mp3')
 })
+
+test('a model given a texture of its own is still drawn from both sides when asked', async t => {
+  const loaders = await import('/core3d/loaders.js')
+  const { FBXLoader } = await import('three/examples/jsm/loaders/FBXLoader.js')
+  const THREE = await import('three')
+  t.mock.method(FBXLoader.prototype, 'loadAsync', async() => {
+    const group = new THREE.Group()
+    group.add(new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshPhongMaterial()))
+    return group
+  })
+  t.mock.method(THREE.TextureLoader.prototype, 'loadAsync', async() => new THREE.Texture())
+  const model = await loaders.loadFbx({ file: 'building/monument/m.fbx', texture: 'terrain/beton.gif', doubleSide: true })
+  let material
+  model.traverse(part => {
+    if (part.isMesh) ({ material } = part)
+  })
+  assert.ok(material.map, 'its own texture')
+  assert.equal(material.side, THREE.DoubleSide)
+})

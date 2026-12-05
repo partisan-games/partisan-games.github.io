@@ -10,6 +10,7 @@ import worldQueries from '/core3d/actor/characters/worldQueries.js'
 import { icons } from '/core/io/icons.js'
 import { thirdPersonControls } from '/ui/Controls.js'
 import { requestModels } from '/core3d/assets/models.js'
+import { spomenici } from '/core3d/actor/buildings/Spomenik.js'
 
 export default class SpomeniciScene extends Scene3D {
   constructor() {
@@ -22,13 +23,8 @@ export default class SpomeniciScene extends Scene3D {
 
     const terrain = await terrainFromHeightmap({ file: 'yu-crop.png', heightFactor: 3, snow: false })
 
-    const [kosmaj, kosovskaMitrovica, podgaric, kadinjaca, ilirskaBistrica] = await Promise.all([
-      await loadModel({ file: 'building/monument/kosmaj.fbx', size: 30, texture: 'terrain/beton.gif' }),
-      await loadModel({ file: 'building/monument/kosovska-mitrovica.fbx', size: 19, texture: 'walls/concrete_wall_2b.jpg' }),
-      await loadModel({ file: 'building/monument/podgaric.fbx', size: 10, texture: 'terrain/concrete.jpg' }),
-      await loadModel({ file: 'building/monument/kadinjaca.fbx', size: 15, texture: 'terrain/beton.gif' }),
-      await loadModel({ file: 'building/monument/ilirska-bistrica.fbx', size: 8, texture: 'terrain/beton.gif' }),
-    ])
+    const [kosmaj, kosovskaMitrovica, podgaric, kadinjaca, ilirskaBistrica] = await Promise.all(
+      ['kosmaj', 'kosovska-mitrovica', 'podgaric', 'kadinjaca', 'ilirska-bistrica'].map(kind => loadModel(spomenici[kind].model)))
 
     kosovskaMitrovica.position.set(-50, 6, -100)
     kosovskaMitrovica.rotateY(-Math.PI * .125)

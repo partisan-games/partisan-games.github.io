@@ -57,7 +57,7 @@ const pictures = [
     src: 'game-ready/scenery/do-trsta/kuca-07.webp' },
   { id: 'aerodrom-franjo-kluz', name: 'Zgrada aerodroma', game: gameTitles('franjo-kluz'), group: 'Zgrade',
     src: 'game-ready/scenery/franjo-kluz/aerodrom.webp' },
-  { id: 'rusevina-franjo-kluz', name: 'Ruševina', game: gameTitles('franjo-kluz'), group: 'Zgrade',
+  { id: 'rusevina-franjo-kluz', name: 'Ruševina', game: gameTitles('franjo-kluz'), group: 'Ruine',
     src: 'game-ready/scenery/franjo-kluz/ruina.webp' },
   { id: 'baza-vis', name: 'Viška baza', game: gameTitles('vis'), group: 'Zgrade',
     src: 'game-ready/scenery/vis/baza.webp', view: { onGround: false } },

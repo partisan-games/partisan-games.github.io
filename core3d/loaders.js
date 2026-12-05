@@ -46,10 +46,8 @@ const prepareMesh = async({ model: imported, file, size = 2, texture, angle, axi
     if (child.isMesh) {
       child.castShadow = castShadow
       child.receiveShadow = receiveShadow
-      if (map) {
-        child.material = new THREE.MeshLambertMaterial()
-        child.material.map = map
-      }
+      // the model's own texture in a material of its own, drawn from the sides the old one was (`doubleSide`)
+      if (map) child.material = new THREE.MeshLambertMaterial({ map, side: [child.material].flat()[0].side })
       if (!child.geometry.attributes.normal) child.geometry.computeVertexNormals()
       // a figure is drawn from inside too, where its clothes are open or turned inside out (owner, 2026-12-02)
       if (child.isSkinnedMesh) [child.material].flat().forEach(material => {

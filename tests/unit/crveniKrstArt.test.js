@@ -33,12 +33,12 @@ test('snow compaction follows open camp links and foundations on the existing fl
 
 function textures(t) {
   t.mock.method(THREE.ImageBitmapLoader.prototype, 'load', (url, onLoad) => {
-    assert.ok(url.endsWith('/materials.png'), 'every bitmap uses the same real atlas')
+    assert.ok(url.endsWith('/materials.webp'), 'every bitmap uses the same real atlas')
     queueMicrotask(() => onLoad({ width: 1254, height: 1254 }))
     return {}
   })
   t.mock.method(THREE.TextureLoader.prototype, 'load', (url, onLoad) => {
-    assert.ok(url.endsWith('/materials.png'), 'every asset uses the same real atlas')
+    assert.ok(url.endsWith('/materials.webp'), 'every asset uses the same real atlas')
     const texture = new THREE.Texture()
     texture.image = { width: 1254, height: 1254 }
     queueMicrotask(() => onLoad(texture))
@@ -62,7 +62,7 @@ test('all seven camp models have real triangles, bounded geometry and the shared
     const bytes = await readFile(directory + file)
     const document = JSON.parse(bytes.subarray(20, 20 + bytes.readUInt32LE(12)))
     assert.equal(bytes.readUInt32LE(8), bytes.length)
-    for (const image of document.images ?? []) assert.equal(image.uri, 'materials.png')
+    for (const image of document.images ?? []) assert.equal(image.uri, 'materials.webp')
     assert.equal(document.animations, undefined)
     assert.equal(document.skins, undefined)
     const { scene } = await new GLTFLoader().parseAsync(bufferOf(bytes), '/assets/models/building/crveni-krst/')

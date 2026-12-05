@@ -86,7 +86,7 @@ def clear():
     bpy.ops.object.delete(use_global=False)
 
 
-def stone_house(collapsed=False):
+def stone_house():
     stone = material("Rough limestone", (.63, .57, .48), "walls/stone-wall.jpg")
     burnt = material("Scorched stone", (.19, .15, .12), "walls/stone-wall.jpg")
     smoke = material("Smoke stained stone", (.38, .31, .25), "walls/stone-wall.jpg")
@@ -108,8 +108,6 @@ def stone_house(collapsed=False):
     box("Lintel above entry", (0, -2.85, 3.13), (1.65, .36, .94), stone)
     outline = [(3.55, 3.6), (2.26, 4.42), (1.08, 5.18), (0, 5.9), (-1.15, 5.15),
                (-2.35, 4.37), (-3.55, 3.6), (0, 3.6)]
-    if collapsed:
-        outline[:3] = [(3.42, 3.6), (2.19, 3.93), (1.18, 4.7)]
     ring = []
     for radius in [0, .47]:
         for x, z in outline:
@@ -122,23 +120,17 @@ def stone_house(collapsed=False):
     thickness.thickness = .34
     thickness.offset = 0
     for side, lengths in [(-1, [3.5, 2.75, 2.05, 1.2, .75]), (1, [3.4, 2.9, 1.85, 1.5, .95])]:
-        if collapsed and side == 1:
-            lengths = [2.85, 1.25, .62, .35, .28]
         for i, height in enumerate(lengths):
             box("Broken side wall", (side * 3.34, -2.18 + i * 1.12, height / 2), (.36, 1.12, height), stone)
     box("Standing chimney", (-2.5, 1.45, 2.65), (.82, .83, 5.3), stone)
     box("Chimney cap", (-2.5, 1.45, 5.34), (.96, .97, .16), burnt)
     beam("Broken rafter", (-3.35, -2.05, 3.6), (.18, -1.8, 5.77), .18, timbers)
     beam("Fallen rafter", (-.45, .45, .23), (2.27, 1.8, 1.55), .19, timbers)
-    if collapsed:
-        slab = [(1.3, -.8, .56), (2.9, -.63, .32), (3.15, 1.12, .25), (2.5, 1.52, .46),
-                (2.21, 1.26, .65), (1.78, 1.56, .92), (1.18, .66, 1.03)]
-    else:
-        slab = [(-3.55, -2.99, 3.66), (-.08, -2.99, 5.86), (-.08, -1.61, 5.86), (-.76, -1.80, 5.43),
-                (-1.24, -1.18, 5.12), (-1.84, -1.49, 4.74), (-2.31, -.78, 4.44), (-3.55, -.97, 3.66)]
+    slab = [(-3.55, -2.99, 3.66), (-.08, -2.99, 5.86), (-.08, -1.61, 5.86), (-.76, -1.80, 5.43),
+            (-1.24, -1.18, 5.12), (-1.84, -1.49, 4.74), (-2.31, -.78, 4.44), (-3.55, -.97, 3.66)]
     roof = shape("Broken clay tile roof", slab, [tuple(range(len(slab)))], tiles)
     roof.modifiers.new("Tile and lath thickness", "SOLIDIFY").thickness = .08
-    rng = Random(72 if collapsed else 25)
+    rng = Random(25)
     for center in [-2.83, 2.83]:
         for _ in range(15):
             x = center + rng.uniform(-.46, .46)
@@ -160,11 +152,10 @@ def stone_house(collapsed=False):
             for index in face.loop_indices:
                 point = obj.matrix_world @ data.vertices[data.loops[index].vertex_index].co
                 uv[index].uv = (point[u] / 2.5, point[v] / 2.5)
-    name = "drvar-collapsed-house" if collapsed else "drvar-stone-house"
-    export(f"building/ruins/{name}.glb")
+    export("building/ruins/drvar-stone-house.glb")
 
 
 if __name__ == "__main__":
-    for build in [stone_house, lambda: stone_house(collapsed=True)]:
+    for build in [stone_house]:
         clear()
         build()
