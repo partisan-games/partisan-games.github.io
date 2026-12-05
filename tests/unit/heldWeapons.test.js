@@ -193,3 +193,10 @@ test('a gun with parts facing inward, the flame gun, is drawn from both sides, n
   loadedModel(flameGun).traverse(part => part.isMesh && materials.push(...[part.material].flat()))
   assert.ok(materials.length && materials.every(material => material.side === THREE.DoubleSide))
 })
+
+test('the Chetnik gunner made on Nikoletina holds his MG 34 as Nikoletina holds his MG 42', async() => {
+  const { description: nikoletina } = await import('/core3d/actor/derived/ww2/SovietPartisan.js')
+  const { description: chetnik } = await import('/core3d/actor/derived/ww2/ChetnikSubara.js')
+  assert.equal(chetnik.twoHandedWeapon.firearm, 'mg34')
+  assert.deepEqual(chetnik.twoHandedWeapon.hold.shift, nikoletina.twoHandedWeapon.hold.shift)
+})

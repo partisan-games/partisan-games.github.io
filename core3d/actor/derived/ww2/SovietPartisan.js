@@ -17,8 +17,13 @@ export const nikoletina = { animDict, dress: dressNikoletina, model: { ...soviet
 
 const degree = Math.PI / 180
 
-/** His MG 42, moved in his hands so, as `TwoHandedGrip.shift` takes it, as the owner set it in the catalogue (2026-12-02). */
-const mg42 = { ...mg42Detailed, hold: { ...mg42Detailed.hold, shift: { aside: .032, yaw: -16 * degree } } }
+/**
+ * How he holds a machine gun, moved in his hands so, as `TwoHandedGrip.shift` takes it, as the owner set it in the
+ * catalogue for his MG 42 (2026-12-02); the Chetnik made on him holds his MG 34 so too (owner, 2026-12-05).
+ */
+export const machineGunShift = { aside: .032, yaw: -16 * degree }
+
+const mg42 = { ...mg42Detailed, hold: { ...mg42Detailed.hold, shift: machineGunShift } }
 
 /** How it looks, sounds and acts, for a character made of a body and its model. */
 export const description = armedWith(nikoletina, mg42)

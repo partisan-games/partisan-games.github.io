@@ -131,7 +131,18 @@ Izmereno (`npm run load-size`, [TESTING](TESTING.md)), MB pre Starta, posle prel
 - [ ] Claude: smanjiti modele i teksture: manje rezolucije tekstura po veličini na ekranu, uklanjanje nekorišćenih delova, manje trouglova gde se ne vidi razlika; izgled prihvaćenog arta ostaje isti ([ART](ART.md)).
 - [ ] Claude: dinamičko učitavanje modela u scenu: pre Starta samo ono što se vidi u prvom kadru, ostalo u igri pre nego što uđe u vidno polje, sa prostim zamenskim oblikom dok ne stigne; neuspelo učitavanje se pokušava ponovo, ne ruši nivo. Zajednički kod dobija unit test.
 - [ ] Claude: dinamičko učitavanje animacija u sam model, po [EN-02](#en-02).
-- [ ] Claude: istražiti ostale tehnike i za svaku proceniti dobitak prema ceni za ovaj projekt bez build koraka: na primer sažimanje geometrije (Draco, meshopt), sažete GPU teksture (KTX2/Basis), nivoe detalja (LOD), deljenje i keširanje istih modela i tekstura, keš pregledača i service worker za ponovne posete, učitavanje u pozadini dok je otvoren uvodni prozor. Predlog sa izmerenim dobicima ide vlasniku pre izrade.
+Istraženo: GitHub Pages šalje fajlove sabijene samo gzip-om, drži ih u kešu pregledača 10 minuta (`max-age=600`), a svako objavljivanje menja oznaku svih fajlova, pa ih igrač tada preuzima ponovo. Nijedan od 164 GLB modela nije sabijen (meshopt, Draco, KTX2). Kraljevo pre Starta učitava 164 JS modula (2,9 MB) u lancu do 8 nivoa, a [ammo.js](../libs/ammo.js) (1,9 MB) se uvozi odmah preko [fizike](../core3d/physics/index.js). Redom po dobitku prema ceni, svaka mera se meri pre i posle:
+
+- [ ] Claude: `load-size` meri i bajtove koje igrač stvarno preuzme, sabijene gzip-om (StuG: 2,26 MB na disku, 0,65 MB preko mreže); sve procene ispod se računaju po njima.
+- [ ] Claude: modele sabiti meshopt-om (`EXT_meshopt_compression`) jednom, ručno, alatom [gltf-transform](https://gltf-transform.dev/cli) (`optimize --compress meshopt`, uz `prune`, `dedup`, `resize`), bez build koraka; u učitavanju GLB-a samo `GLTFLoader.setMeshoptDecoder` iz `libs/three` (oko 20 KB, bez WASM-a). Sabija i animacije, što Draco ne radi. Očekivano 30–60% manje od samog gzip-a; izgled se proverava u katalogu.
+- [ ] Claude: service worker koji `/assets/` i `/libs/` drži u kešu po spisku hash-eva fajlova, koji skripta pravi pre komita: ponovna poseta i poseta posle objavljivanja ne preuzimaju ponovo 15–31 MB. Rizik su zastareli fajlovi, pa nova verzija spiska mora pouzdano da zameni staru.
+- [ ] Claude: `modulepreload` spisak po sceni, napravljen skriptom iz grafa uvoza: moduli se traže paralelno umesto u lancu od 8 nivoa (na mobilnoj vezi oko 1–2 s).
+- [ ] Claude: [ammo.js](../libs/ammo.js) učitati dinamičkim `import()` tek kad scena pokrene fiziku, ne odmah sa njenim kodom.
+- [ ] Možda: KTX2/Basis teksture (`KTX2Loader`, `toktx`) samo ako telefoni ostaju bez memorije ili seckaju: smanjuju memoriju grafičke kartice 4–8 puta prema WebP-u, ali preuzimanje obično nije manje.
+- [ ] Možda: `THREE.LOD` za daleke zgrade i avione, gde dodatni prosti modeli vrede svoj trud.
+
+Ne isplati se sada: Draco (sporije raspakivanje, ne sabija animacije), esbuild samo za objavljivanje (JS je oko 1 MB od 15–31 MB, a objavljeno bi se razlikovalo od testiranog), WebGPU (još eksperimentalan), Brotli (Pages ga ne nudi).
+
 - [ ] Gotovo kad: merenje pokazuje kraće čekanje do Starta u svakoj 3D sceni sa naslovne, a scene i dalje izgledaju isto.
 
 <a id="kt-02"></a>
