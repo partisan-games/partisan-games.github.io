@@ -428,6 +428,56 @@ test('the mortars stand as far apart on a narrow, a wide and a tall screen, clos
   }
 })
 
+test('on a phone lying sideways the crews stand above the touch controls and the lowest shot still rises over its own men', async t => {
+  const { canvas2d, viewport } = await import('/core/io/canvas2d.js')
+  const { width, height } = canvas2d
+  t.after(() => Object.assign(canvas2d, { width, height }))
+  // the arrows' two rows of buttons, at most 60 px each with 4 px between, 16 px from the bottom edge of the screen
+  const controlsHeight = 16 + 2 * 60 + 4
+  for (const [screenWidth, screenHeight] of [[844, 390], [740, 360], [915, 412]]) {
+    Object.assign(canvas2d, { width: screenWidth, height: screenHeight })
+    for (const side of [0, 1]) for (const strength of ['minForce', 'maxForce']) {
+      const scene = createScene(t)
+      const controlsTop = viewport.height - controlsHeight / viewport.scale
+      const feet = scene.projection.point(scene.crewOf(side)).y
+      assert.ok(feet < controlsTop, `${screenWidth}×${screenHeight}: feet at ${feet.toFixed(0)}, controls from ${controlsTop.toFixed(0)}`)
+      scene.turns.active = side
+      const gun = scene.guns[side]
+      gun.elevation = mortar.lowest
+      gun.force = gun.settings[strength]
+      assert.ok(gun.launch())
+      for (let i = 0; i < 30 && gun.hasActiveShot; i++) scene.update(1 / 30, 0)
+      assert.ok(scene.crewOf(side).alive && scene.skirmishers[side].alive, `side ${side}, ${strength}`)
+    }
+  }
+})
+
+test('on a phone a shot that hits the enemy flies above the screen, shown by an arrow at the top edge under it', async t => {
+  const { canvas2d } = await import('/core/io/canvas2d.js')
+  const { default: ShellMarkers } = await import('/scenes/uprising/ShellMarkers.js')
+  const { width, height } = canvas2d
+  t.after(() => Object.assign(canvas2d, { width, height }))
+  Object.assign(canvas2d, { width: 844, height: 390 })
+  const scene = createScene(t)
+  scene.wind.enabled = false
+  const [gun, enemy] = scene.guns
+  const markers = scene.children.find(child => child instanceof ShellMarkers)
+  gun.force = gun.forceFor(enemy)
+  assert.ok(gun.force >= gun.settings.minForce && gun.force <= gun.settings.maxForce, 'the hit is within the force')
+  const health = enemy.health.current
+  assert.ok(gun.launch())
+  let marked = false
+  for (let i = 0; i < 150 && gun.hasActiveShot; i++) {
+    scene.update(1 / 30, 0)
+    const [shell] = gun.shells.projectiles
+    if (shell.active && scene.projection.point(shell).y < 0)
+      marked ||= markers.places.some(x => Math.abs(x - scene.projection.point(shell).x) < 1e-9)
+  }
+  assert.ok(marked, 'an arrow stood under the shell above the screen')
+  assert.ok(enemy.health.current < health, 'the shot hit')
+  assert.equal(markers.places.length, 0, 'no arrow once the shell is down')
+})
+
 test('a bomb that meets an airplane bursts on it in the air and fells it, digging no crater', t => {
   const scene = createScene(t)
   const [flyby] = scene.flybys

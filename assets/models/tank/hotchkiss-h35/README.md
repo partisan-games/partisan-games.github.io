@@ -24,4 +24,4 @@ Geometrija, accessor podaci, UV koordinate, hijerarhija, `gun`/`muzzle`, gusenic
 
 4.916 trouglova, šest mesh delova, pet materijala i šest osnovnih poziva za iscrtavanje ostaju isti. Jedan izgled čita tri albeda i tri AO mape od 1024 × 1024 i gusenicu 32 × 64, oko 32 MiB RGBA sa mip nivoima. Dva nova izgleda dele sve mape osim tela sa oznakama; ukupno imaju četiri albeda. U Kraljevu je jedan tenk; zahvat u geometriji nije potreban.
 
-Pregledane su nove slike boje i senki, proverene relativne putanje i nepromenjenost geometrije. Browser nije pokretan. Pregled tri varijacije iz više uglova, pokret kupole i gusenica, Pogođen, aktivno uništenje i Olupina, kao i povezivanje sa Kraljevom, ostaju u [AR-26](../../../../docs/PLAN.md#ar-26).
+Pregledane su nove slike boje i senki, proverene relativne putanje i nepromenjenost geometrije. U katalogu su sva tri izgleda pregledana iz više uglova, sa stanjima Pogođen, uništenje i Olupina; [Kraljevo](../../../../scenes/kraljevo/Main.js) vozi ustanički izgled.

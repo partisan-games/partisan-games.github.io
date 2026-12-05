@@ -950,11 +950,11 @@ export default class OstreljScene extends Scene3D {
 
   /**
    * The fight begins at the gun, with no message after the task window (owner): the mouse turns the gun and fires it. The enemies fire
-   * at him and at the riders, and the riders fire back.
+   * at him and at the riders, and the riders fire back. A finger turns it on a touch screen, which shows no arrows, as he does not walk.
    */
   startFight() {
     this.fighting = true
-    const input = new Input(inputLayouts.firstPerson)
+    const input = new Input({ ...inputLayouts.firstPerson, useJoystick: false })
     this.trigger = new TriggerKeys(this.player, input, this.firearm)
     this.controllers.push(new MouseLook(this.player), new TouchLook(this.player), this.trigger)
     this.impacts = new Impacts(this.scene)

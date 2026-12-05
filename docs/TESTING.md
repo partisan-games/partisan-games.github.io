@@ -12,8 +12,9 @@ Komande, pravila pisanja testova i granice onoga što provere dokazuju. Izvršav
 | `npm run check` | Importi i izvezena imena, literalne putanje resursa, scene kartica i slaganje kartica na početnoj sa [games.js](../games.js). |
 | `npm run verify` | Lint sa ispravkama, unit serija, provera projekta i smoke; pred komit kad ga vlasnik traži ([DOCS](DOCS.md#rad-agenata)). |
 | `npm run smoke` | Chromium specifikacije iz [tests/smoke](../tests/smoke/). |
-| `npm run probe -- <adresa> [koraci]` | Jedna igra ili priča, stvarni ulaz, `eval:` i `shot`; alat pokreće i gasi svoj server. `--touch` glumi telefon, `--size=390x844` njegov ekran. |
+| `npm run probe -- <adresa> [koraci]` | Jedna igra ili priča, stvarni ulaz, `eval:` i `shot`; alat pokreće i gasi svoj server. `--touch` glumi telefon, `--size=390x844` njegov ekran, `--slow=1600` sporu vezu u kilobitima u sekundi. |
 | `npm run mobile-check -- [igre]` | Igre sa početne kao na položenom telefonu (dodir, sporiji procesor): greške, elementi van ekrana ili preklopljeni, dugmad bez dejstva, vreme kadra i, za 3D, pozivi za crtanje i trouglovi. Vreme kadra bez grafičke kartice je grubo; brojevi su tačni. |
+| `npm run load-size -- [igre]` | Megabajti koje igra sa početne učitava pre Starta, po vrsti (modeli, animacije, teksture, kod), svaki fajl jednom, kao kad server dozvoli keš; `LOAD_SIZE_FILES=20` dodaje najveće fajlove. Lokalni server ne šalje zaglavlja za keš, pa pregledač isti fajl koji traži više puta odjednom zaista i preuzima više puta. |
 | `python -B scripts/build-art-catalog.py --check` | Spisak [Art kataloga](KATALOG.md#art-katalog) odgovara folderima. |
 
 Za browser je potreban Chromium.
@@ -40,6 +41,7 @@ Za browser je potreban Chromium.
 
 - **Bez DOM-a** se proveravaju čista logika i runtime; prikazi koriste [testno okruženje](../tests/unit/setup/register.js) i [DOM pomoćnike](../tests/unit/helpers/dom.js).
 - **Redosled učitavanja.** Moduli koji čitaju stranicu učitavaju se tek posle `createPageElements()`; pomoćni modul testa zato ne uvozi statički module kataloga ili scene, nego ih test uvozi sa `await import` posle pripreme.
+- **Dodirni ekran.** `isTouchScreen` iz [config.js](../config.js) se čita jednom, pri uvozu; test telefona je zaseban fajl koji postavi `navigator.maxTouchPoints` pre prvog uvoza, a scenu uvozi sa `await import`, kao [ostreljTouch](../tests/unit/ostreljTouch.test.js).
 - **Kasni `import()`.** Na deo koji objekat sam učitava preko `import()` čeka se dok ne postoji; `await import` istog modula u testu ne garantuje redosled, jer okruženje razrešava module van glavne niti.
 
 ### Vreme, poza i slučajnost
