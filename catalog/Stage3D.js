@@ -5,6 +5,7 @@ import { ambLight, dirLight } from '/core3d/light.js'
 import { bodyBox, createOrbitControls } from '/core3d/helpers.js'
 import optimizeGeometry from '/core3d/assets/optimizeGeometry.js'
 import stageColors from './stageColors.js'
+import { zoomStep } from './scales.js'
 
 /** How far the floor reaches each way from the middle, in metres: far enough to see a plane fly on, land and stop. */
 const floorSize = 500
@@ -230,27 +231,28 @@ export default class Stage3D extends Scene3D {
     return true
   }
 
-  /** Frame the actor itself, including the initial altitude of birds and airships. */
+  /** Frame the actor itself, including the initial altitude of birds and airships, and come one zoom step nearer. */
   frame(block) {
     const mesh = this.meshOf(block)
     if (!mesh) return
     const slope = Math.tan(this.camera.fov * Math.PI / 360)
-    if (this.frameBillboard(mesh, slope)) {
-      this.controls.update()
-      return
-    }
+    if (this.frameBillboard(mesh, slope) || this.frameWhole(mesh, slope)) this.zoomBy(zoomStep)
+  }
+
+  /** Aims the camera at all of `mesh`, or at its sort's shared frame, from where it just fits; false when it is empty. */
+  frameWhole(mesh, slope) {
     optimizeGeometry(mesh)
     // The first rendered frame normally updates these, including each skinned mesh's inverse bind matrix.
     mesh.updateMatrixWorld(true)
     const box = frameBox(mesh, this.frameSize) ?? new Box3().setFromObject(mesh, true)
-    if (box.isEmpty()) return
+    if (box.isEmpty()) return false
     const center = aimOf(mesh, box), size = box.getSize(new Vector3())
     // Reserve space beside the actor for the panels and in front of it for the nearest wing or limb.
     const distance = extent(size, viewDirection) + Math.max(extent(size, viewUp) / (.76 * slope),
       extent(size, viewRight) / (.58 * slope * this.camera.aspect))
     this.controls.target.copy(center)
     this.camera.position.copy(center).addScaledVector(viewDirection, Math.max(this.camera.near * 2, distance))
-    this.controls.update()
+    return true
   }
 
   /**

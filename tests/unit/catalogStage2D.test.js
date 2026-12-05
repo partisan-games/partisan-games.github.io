@@ -2,11 +2,12 @@ import { test, before } from 'node:test'
 import assert from 'node:assert/strict'
 import { createPageElements } from './helpers/dom.js'
 
-let Stage2D, SideSoldier, sideSoldiers, SideSoldierSprite, kinds
+let Stage2D, zoomStep, SideSoldier, sideSoldiers, SideSoldierSprite, kinds
 
 before(async() => {
   createPageElements()
   ;({ default: Stage2D } = await import('/catalog/Stage2D.js'))
+  ;({ zoomStep } = await import('/catalog/scales.js'))
   ;({ default: SideSoldier, sideSoldiers } = await import('/core/gameplay/bodies/soldiers/SideSoldier.js'))
   SideSoldierSprite = (await import('/core/actor/soldiers/SideSoldierSprite.js')).default
   ;({ groundUnitLooks: kinds } = await import('/core/actor/groundUnitLooks.js'))
@@ -113,16 +114,16 @@ test('the zoom buttons draw the blocks around the middle of the ground line beyo
   const scales = []
   // the page of the tests has no drawing context
   stage.renderer.ctx = { save() {}, restore() {}, translate() {}, scale: (x, y) => scales.push([x, y]) }
-  stage.zoomBy(1.25)
+  stage.zoomBy(2)
   stage.render()
-  assert.deepEqual(scales.at(-1), [1.25, 1.25])
+  assert.deepEqual(scales.at(-1), [2 * zoomStep, 2 * zoomStep])
   for (let i = 0; i < 40; i++) stage.zoomBy(.8)
   assert.ok(stage.zoom < .25)
   stage.resetView()
   for (let i = 0; i < 40; i++) stage.zoomBy(1.25)
   assert.ok(stage.zoom > 8)
   stage.resetView()
-  assert.equal(stage.zoom, 1, 'the reset shows the natural size again')
+  assert.equal(stage.zoom, zoomStep, 'the reset shows the opening view again, one step nearer than the natural size')
 })
 
 test('the catalog keeps a block stocked: the Ju 87 dives and bombs again each time it is set to attack', async t => {

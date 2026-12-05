@@ -686,7 +686,7 @@ function figureStory(id, name, block, offered = [guns.rifle, guns.berthier, guns
 
 /** A woman of the Partisans, `block` of `PartisanWomen`, after the photographs of partisan women. */
 const womanStory = (id, name, block, offered) => ({ ...figureStory(id, name, block, offered,
-  { title: 'Partizanke 1942–1944 — fotografije', href: '../docs/references/ww2-yu/partizanke/README.md' }), woman: true })
+  { title: 'Partizanke 1942–1944 — fotografije', href: '../docs/references/ww2-yu/partizanke/README.md' }), secondBand: true })
 
 const women = [
   womanStory('partizanka-milka-3d', 'Milka', partisanWomen.milka),

@@ -3974,28 +3974,42 @@
         {
          "name": "bogie-boxcar",
          "files": [
-          ["model.glb",0.4]
+          ["model.glb",0.3]
          ],
          "folders": []
         },
         {
          "name": "boxcar",
          "files": [
-          ["model.glb",0.3]
+          ["model.glb",0.1]
          ],
          "folders": []
         },
         {
          "name": "br52",
          "files": [
-          ["model.glb",0.4]
+          ["model.glb",0.3]
+         ],
+         "folders": []
+        },
+        {
+         "name": "br52-tender",
+         "files": [
+          ["model.glb",0.1]
          ],
          "folders": []
         },
         {
          "name": "narrow-boxcar",
          "files": [
-          ["model.glb",0.5]
+          ["model.glb",0.2]
+         ],
+         "folders": []
+        },
+        {
+         "name": "narrow-boxcar-lowpoly",
+         "files": [
+          ["model.glb",0.2]
          ],
          "folders": []
         },
@@ -4016,7 +4030,7 @@
         {
          "name": "proleterka",
          "files": [
-          ["model.glb",0.3]
+          ["model.glb",0.4]
          ],
          "folders": []
         },

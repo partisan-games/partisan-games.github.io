@@ -8,6 +8,7 @@ Zajednička osnova za razvoj 2D i 3D igara, sa istorijski zasnovanim sadržajem.
 |---|---|---|
 | Istorija | [Istorijski izvori](ISTORIJA.md) | Činjenice sa izvorima: vojske, periodi, područja, jedinice, vozila, avioni i oružje. Slike i poreklo su u [references/ww2-yu](references/ww2-yu/). |
 | Uniforme | [Mapa uniformi](UNIFORME.md) | Obavezna vizuelna referenca za nemački i partizanski 2D i 3D art, jedan unos po uniformi. |
+| Oznake | [Oznake](OZNAKE.md) | Oznake i zastave: nemačke oznake jedinica sa predmeta iz zbirki, zastave brigada i zastave i znaci zaraćenih strana. |
 | Konteksti igara | [KONTEKST](KONTEKST.md) | Okvir, priča, pravila, protivnici i prihvaćeni izbori svake igre. |
 | Ugao 2D arta | [Indeks prikaza](../assets/images/armies/index.csv) | Oznake za izbor bočnih, gornjih i drugih prikaza, uz same slike. |
 | Art | [ART](ART.md) | Pravila izrade, pripreme i povezivanja arta. |

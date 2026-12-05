@@ -86,8 +86,11 @@ def with_indices(gltf, binary, primitive, triangles):
             points = skin.accessor(gltf, binary, index)[used]
             accessor.update(min=points.min(axis=0).tolist(), max=points.max(axis=0).tolist())
         binary, primitive['attributes'][name] = appended(gltf, binary, data, accessor, 34962)
-    binary, primitive['indices'] = appended(gltf, binary, triangles.astype(np.uint32).tobytes(),
-                                            {'componentType': 5125, 'count': triangles.size, 'type': 'SCALAR'}, 34963)
+    # two bytes an index while the corners fit in them, as models mostly come
+    small = len(used) < 65535
+    binary, primitive['indices'] = appended(gltf, binary, triangles.astype(np.uint16 if small else np.uint32).tobytes(),
+                                            {'componentType': 5123 if small else 5125, 'count': triangles.size,
+                                             'type': 'SCALAR'}, 34963)
     return binary
 
 

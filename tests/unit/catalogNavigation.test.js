@@ -83,25 +83,27 @@ test('Drvar sprites stay under 2D despite needing a 3D stage, while real models 
   }
 })
 
-test('the partisan women stand together after the men, set apart by a line', () => {
+test('the partisan women stand after the men and the wagons after the locomotives, set apart by a line', () => {
   const root = document.createElement('nav')
   createCatalog(root, kinds)
-  const partisans = [...root.querySelectorAll('summary')].find(summary => summary.textContent === 'Partizani'
-    && summary.closest('details').parentElement.closest('details').parentElement.closest('details')
-      .querySelector(':scope > summary').textContent === '3D').parentElement
-  const links = [...partisans.querySelectorAll(':scope > a')]
-  const women = links.map(link => link.classList.contains('catalog-woman'))
-  assert.ok(women.includes(true) && women.includes(false))
-  assert.deepEqual(women, [...women].sort((a, b) => a - b), 'no man after a woman')
+  const dimension3d = [...root.querySelectorAll('summary')].find(summary => summary.textContent === '3D').parentElement
+  const group3d = title => [...dimension3d.querySelectorAll('summary')].find(summary => summary.textContent === title).parentElement
+  for (const [title, second] of [['Partizani', 'Milka'], ['Vozovi', 'Drveni vagon']]) {
+    const links = [...group3d(title).querySelectorAll(':scope > a')]
+    const band = links.map(link => link.classList.contains('catalog-second-band'))
+    assert.ok(band.includes(false), `${title}: a first band`)
+    assert.deepEqual(band, [...band].sort((a, b) => a - b), `${title}: the second band last`)
+    assert.ok(band[links.findIndex(link => link.textContent === second)], `${title}: ${second} in the second band`)
+  }
 })
 
-test('in every group the names go in the alphabet, the men and the women each', () => {
+test('in every group the names go in the alphabet, each band apart', () => {
   const root = document.createElement('nav')
   createCatalog(root, kinds)
   for (const group of root.querySelectorAll('details')) {
     const links = [...group.querySelectorAll(':scope > a')]
-    for (const woman of [false, true]) {
-      const names = links.filter(link => link.classList.contains('catalog-woman') === woman).map(link => link.textContent)
+    for (const second of [false, true]) {
+      const names = links.filter(link => link.classList.contains('catalog-second-band') === second).map(link => link.textContent)
       assert.deepEqual(names, [...names].sort((a, b) => a.localeCompare(b, 'sr')), group.querySelector(':scope > summary').textContent)
     }
   }
@@ -278,8 +280,8 @@ test('search opens matching paths, cleared closes them again, and selection open
   assert.equal(root.querySelector('p').hidden, false)
 })
 
-test('3D blocks of a sort share one frame, so they compare; 2D ones keep their scale, and trains are too unlike', () => {
-  const { soldier, vehicle, artillery, fighter, bomber } = scales.frames3D
+test('3D blocks of a sort share one frame, so they compare; 2D ones keep their scale, and the rest are too unlike', () => {
+  const { soldier, vehicle, train, artillery, fighter, bomber } = scales.frames3D
   const frame = id => {
     const kind = kinds.find(({ stories }) => stories.some(story => story.id === id))
     return frameOf(kind, kind.stories.find(story => story.id === id))
@@ -287,7 +289,7 @@ test('3D blocks of a sort share one frame, so they compare; 2D ones keep their s
   const expected = { 'tiger-i-3d': vehicle, 'goliath-3d': vehicle, 'opel-blitz-sanitet-3d': vehicle, 'hotchkiss-h35-3d': vehicle,
     'flak-18': artillery, 'minobacac-81-3d': artillery, 'bf-110-3d': fighter, 'il-2-3d': fighter, 'lovac-bf-109-3d': fighter,
     'ju-88-3d': bomber, 'ju-87-lowpoly-3d': bomber, 'bombarder-b-24-3d': bomber, 'junkers-ju-52-model': bomber,
-    'vagon-br52': undefined, 'partizanski-tenk': undefined }
+    'vagon-br52': train, 'vagon-narrow-boxcar': train, 'partizanski-tenk': undefined }
   for (const [id, box] of Object.entries(expected)) assert.equal(frame(id), box, id)
   const soldiers = kinds.find(kind => kind.id === 'drugi-svetski-rat-3d')
   assert.ok(soldiers.stories.every(story => story.catalogGroup?.[0] === 'Vozila' || frameOf(soldiers, story) === soldier))

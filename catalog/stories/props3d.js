@@ -212,13 +212,15 @@ const ruins = Object.entries(drvarModule.drvarProps).map(([kind, { name, model }
   },
 }))
 
-/** Each railway car alone; a whole train is put together in its game. */
-const trains = Object.entries(trainModule.railwayCars).map(([kind, { name, narrow }]) => ({
+/** Each railway car alone, the wagons after the locomotives; a whole train is put together in its game. */
+const trains = Object.entries(trainModule.railwayCars).map(([kind, { name, narrow, engine }]) => ({
   id: `vagon-${kind}`, name, game: gameTitles(narrow ? 'ostrelj' : 'ratweek'), block: trainModule, stage: Stage3D,
-  catalogGroup: ['Vozila'], subgroup: 'Vozovi',
+  catalogGroup: ['Vozila'], subgroup: 'Vozovi', secondBand: !engine,
   create: async stage => {
     await requestModels(trainModule.modelsOf([kind]))
     const block = new Train([kind])
+    // a locomotive shows its front, the other way from the wagons (owner, 2026-12-05)
+    if (engine) block.mesh.rotation.y = Math.PI
     stage.add(block)
     return block
   },

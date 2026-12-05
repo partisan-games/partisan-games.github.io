@@ -17,7 +17,7 @@ Trajni spisak otvorenih poslova i ideja, bez istorije: urađena stavka se briše
 | 10 | [AR-37](#ar-37) | Nova nemačka varijacija Panharda 178 po sačuvanim uzorima | Codex, Claude | 📋 TODO |
 | 11 | [EN-02](#en-02) | Animacije se učitavaju po potrebi, nekoliko sekundi pre upotrebe, i na sporoj vezi | Claude | 📋 TODO |
 | 12 | [EN-03](#en-03) | Sve 3D scene se učitavaju brže: manji modeli i teksture, modeli i animacije po potrebi | Claude | 📋 TODO |
-| 13 | [AR-38](#ar-38) | Vagoni sa manje trouglova | Claude | 📋 TODO |
+| 13 | [KT-02](#kt-02) | Katalog: snimak modela bez bočnih prozora, možda i video | Claude | 📋 TODO |
 | | **[Mobilno testiranje](#mobilno)** | | | |
 | 14 | [MO-09](#mo-09) | Kraljevo i Crveni krst: brži početak na sporoj vezi | Claude | 📋 TODO |
 
@@ -134,12 +134,13 @@ Izmereno (`npm run load-size`, [TESTING](TESTING.md)), MB pre Starta, posle prel
 - [ ] Claude: istražiti ostale tehnike i za svaku proceniti dobitak prema ceni za ovaj projekt bez build koraka: na primer sažimanje geometrije (Draco, meshopt), sažete GPU teksture (KTX2/Basis), nivoe detalja (LOD), deljenje i keširanje istih modela i tekstura, keš pregledača i service worker za ponovne posete, učitavanje u pozadini dok je otvoren uvodni prozor. Predlog sa izmerenim dobicima ide vlasniku pre izrade.
 - [ ] Gotovo kad: merenje pokazuje kraće čekanje do Starta u svakoj 3D sceni sa naslovne, a scene i dalje izgledaju isto.
 
-<a id="ar-38"></a>
-### AR-38 · Lakši vagoni
+<a id="kt-02"></a>
+### KT-02 · Snimak modela iz kataloga
 
-Vagoni imaju previše trouglova za svoj izgled (vlasnik): Teretni vagon 7.689, Drveni vagon 7.632, Rudni vagon 6.178 i Četvoroosovinski 4.330, a cela [Proleterka](../assets/models/vehicle/train/proleterka/README.md) 2.866; Niska platforma ima 1.814.
+Katalog dobija alat za slikanje modela: snimak samo središnjeg prikaza, bez prozora sa strane (vlasnik).
 
-- [ ] Claude: redom, svakom obrisati strane koje se ne vide (kao u [slici modela napravljenog u Blenderu](OBRADA-3D.md#slika-modela-napravljenog-u-blenderu)), pa ga smanjiti na najviše 2.500 trouglova [decimacijom](OBRADA-3D.md#smanjenje-trouglova); izgled se poredi snimcima pre i posle, a trouglovi i veličina upisuju u README modela.
+- [ ] Claude: dugme u [katalogu](../pages/catalog.html) koje čuva PNG trenutnog kadra, u veličini prikaza; slika se uzima odmah posle crtanja kadra, jer WebGL posle njega briše sliku. Zajednički kod dobija unit test.
+- [ ] Možda, ako je prosto: snimanje videa istog prikaza (`canvas.captureStream` i `MediaRecorder`, WebM), start i stop jednim dugmetom.
 
 <a id="mobilno"></a>
 ## Mobilno testiranje

@@ -22,6 +22,9 @@ Svaki uvezen model ih prolazi ovim redom; nijedna ne menja oblik ni izgled.
 
 Decimacija se radi samo na modelu koji je vlasnik odobrio, [skriptom](../scripts/glb-decimate.py) u Blenderu, koja menja samo geometriju; čvorovi, imena, materijali i slike ostaju.
 
+- **Prvo skrivene strane** ([skript](../scripts/glb-without-hidden.py)): trougao iz čije nijedne tačke zrak ne izlazi iz modela leži u drugom delu ili na njemu, pa odlazi bez promene izgleda. Kod preuzetih vagona to je bilo 3–20 % trouglova.
+- **Granice decimacije** mere najgore uglove: pomeranje slike na malim delovima, kao postoljima vagona, odbija ceo model. Tada se probaju labavije (`--texels 1 --shading 3 --tolerance .004`), a odlučuju snimci pre i posle iz kataloga, izbliza: kod Drvenog vagona su pokidale okvir vrata i daske, pa je ostala stroga decimacija; Rudnom vagonu razvukle su sliku preko jednog kraja, a kod Četvoroosovinskog trouglovi prelaze preko šavova slike, pa njih dvoje nisu decimirani. Model se zato gleda sa svih strana, ne samo sa jedne.
+
 - Svaki deo se probno smanjuje, od ciljnog udela ka celom, i prihvata se prvi korak kod kog oblik, slika i normala na skoro svakom originalnom uglu ostaju u granicama koje skript drži, bez trougla razvučenog preko šava slike.
 - Staklo (`alphaMode: BLEND`) i sasvim mali delovi ostaju celi.
 - Labavije granice daju vidljive greške: tačkice gde staklo leži preko okvira, iskrivljene oznake na slici i odsjaje na ivicama krila.
@@ -123,6 +126,7 @@ Model koji pravimo skriptom u Blenderu, kao [Proleterku](../scripts/build-prolet
 - **Boja iz OSL programa** u Cycles-u, pečena kao `EMIT`: ulazi su boja materijala, `Ambient Occlusion` (sa privremenim tlom, da i donja strana bude u senci) i `Bevel` normala za ivice. Zakivci su redovi upisani u program kao koordinate ploča, a natpisi slike koje `blf.bind_imbuf` crta bez ekrana.
 - **Reljef** je druga pečena slika (`NORMAL`, tangentni prostor): `Bevel` normala zaobljava ivice, a visina iz istog programa daje talase limova, ulubljenja i ispupčene zakivke, bez novih trouglova.
 - **Zakivci traže oko pet piksela po glavi**: na 1024 px (oko 100 px po metru) red zakivaka je brljav, pa je slika boje 2048 px. Duž svake ivice ide jedan jasan, taman red sa svojim razmakom, a na spoju dve ploče red crta samo jedna od njih; dva bliska reda izgledaju brljavo. Prljavština i rđa po limovima izgledale su preterano (vlasnik), pa ih nema.
+- **Daske preuzetog modela u sliku** ([skript](../scripts/bake-narrow-boxcar.py)): strane čija je sredina na zidovima peku se (`selected to active`, kavez 8 cm) na nekoliko ravnih strana, a ostalo ostaje. Boja uvezenog glTF materijala nije u `Base Color`, nego u čvoru koji je množi bojom temena, pa se peče izlaz tog čvora; delovi koji se peku dobijaju kopije materijala, inače zadržani delovi izvezu prepravljen, crn materijal. Lica dasaka su ravna, pa normal map iz geometrije nema reljefa: reljef se računa iz pečene senke procepa (`ShaderNodeAmbientOcclusion` sa `only_local`, da novi zidovi ne zaklanjaju).
 
 ### Oznake vojske
 

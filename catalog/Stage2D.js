@@ -4,7 +4,7 @@ import Target from './Target.js'
 import Dummy from './Dummy.js'
 import Body from '/core/gameplay/bodies/Body.js'
 import { sideProjection } from '/core/actor/projection.js'
-import scales from './scales.js'
+import scales, { zoomStep } from './scales.js'
 import stageColors from './stageColors.js'
 
 /** The share of the view's height above the ground line, so the ground under the blocks is seen. */
@@ -26,8 +26,8 @@ export default class Stage2D extends Scene2D {
     this.target = new Target({ x: this.width / 2, y: this.groundY - 300 })
     // the target hears what the block does, as the player does in a game
     this.audioPlayer = () => this.target
-    /** Preview magnification around the middle of the ground line. */
-    this.defaultZoom = previewPixelsPerMeter / pxPerMeter
+    /** Preview magnification around the middle of the ground line, one zoom step nearer than the preview scale. */
+    this.defaultZoom = zoomStep * previewPixelsPerMeter / pxPerMeter
     this.resetView()
   }
 

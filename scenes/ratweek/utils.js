@@ -7,13 +7,13 @@ import BuildingModel from '/core3d/actor/buildings/BuildingModel.js'
 import { towerModel, factoryModel, factoryChimney } from '/core3d/actor/buildings/buildingModels.js'
 import { facades } from '/core3d/actor/buildings/FacadeHouse.js'
 import { modelSize } from '/core3d/actor/characters/CharacterModel.js'
-import Train, { modelsOf as trainModelsOf, wagons } from '/core3d/actor/derived/Train.js'
+import Train, { freightEngine, modelsOf as trainModelsOf, wagons } from '/core3d/actor/derived/Train.js'
 import { assets } from '/config.js'
 import { railway, railwayAt } from './route.js'
 
 export const bridgeModel = { file: 'railway/bridge/model.glb', scale: 1 }
 /** What the route's landmarks are drawn with, to load before the flight. */
-export const landmarkModels = [factoryModel, towerModel, bridgeModel, ...trainModelsOf(['br52', ...wagons])]
+export const landmarkModels = [factoryModel, towerModel, bridgeModel, ...trainModelsOf([...freightEngine, ...wagons])]
 
 /** The bridge's rails are `deck` metres above its foot, the track's `rails` above the ground. */
 const heights = { deck: 7.24, rails: .77 }

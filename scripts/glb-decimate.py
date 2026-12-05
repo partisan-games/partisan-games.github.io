@@ -5,6 +5,10 @@ change visibly, or that would stretch a triangle across a texture seam, give up 
 the owner approved; compare renders before and after.
 
 blender -b --factory-startup -P scripts/glb-decimate.py -- model.glb TRIANGLES [out.glb] [--keep 64] [--tolerance .002]
+    [--texels .003] [--shading .15]
+
+The limits measure the worst corners, so a model whose picture slides only on small parts seen from afar, as the
+bogies of a wagon, may take looser ones (`--texels 1 --shading 3`); then the renders decide.
 """
 import importlib.util
 import sys
@@ -227,14 +231,16 @@ if __name__ == '__main__':
     # at nearly every corner: the shape may move 0.002 of the model's size, the picture slide 0.003 of its width, three
     # pixels of a 1024 one, and the normal turn 0.15, about 9 degrees
     keep, tolerance, texels, shading = 64, .002, .003, .15
-    if '--tolerance' in args:
-        at = args.index('--tolerance')
-        tolerance = float(args[at + 1])
+    def option(name, default, kind=float):
+        if name not in args:
+            return default
+        at = args.index(name)
+        value = kind(args[at + 1])
         del args[at:at + 2]
-    if '--keep' in args:
-        at = args.index('--keep')
-        keep = int(args[at + 1])
-        del args[at:at + 2]
+        return value
+
+    tolerance, keep = option('--tolerance', tolerance), option('--keep', keep, int)
+    texels, shading = option('--texels', texels), option('--shading', shading)
     source, target = Path(args[0]), int(args[1])
     out = Path(args[2]) if len(args) > 2 else source
     gltf, binary = skin.glb.read(source)

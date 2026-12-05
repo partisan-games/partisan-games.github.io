@@ -3,19 +3,25 @@ import { loadedModel } from '/core3d/assets/models.js'
 
 /**
  * The rolling stock of a train, each its model in metres along z, from buffer to buffer; an `engine` pulls, turned to
- * lead towards -z, away from its train. The `narrow` ones run on the 760 mm forest railways, as the Partisan railway: a
+ * lead towards -z, away from its train; a car that `overlaps` reaches so many metres under the car ahead, as a tender
+ * under its locomotive's cab. The `narrow` ones run on the 760 mm forest railways, as the Partisan railway: a
  * small tank engine, a wooden van and a low flat wagon, the wagons scaled from their models to the engine's wheels.
  */
 export const railwayCars = {
-  // the German war locomotive, with its tender, leading towards -x
+  // the German war locomotive and its tender, cut from one model leading towards -x: the tender at the locomotive's
+  // scale, its height of 4.55 m over the model's .8653, and as far under the cab as it was in it
   br52: { name: 'BR 52', engine: true, model: { file: 'vehicle/train/br52/model.glb', size: 4.55, angle: -Math.PI / 2 } },
-  // Proleterka of Oštrelj, with a red star on its smokebox door, as on the first Partisan locomotive at Drvar in 1942
-  'narrow-locomotive': { name: 'Uskotračna lokomotiva', engine: true, narrow: true, star: { height: 1.72, inset: .2, radius: .3 }, model: { file: 'vehicle/train/proleterka/model.glb', scale: 1 } },
+  'br52-tender': { name: 'Tender BR 52', overlaps: .74, model: { file: 'vehicle/train/br52-tender/model.glb', scale: 4.55 / .8653, angle: -Math.PI / 2 } },
+  // Proleterka of Oštrelj, with a red star on its smokebox door, as on the first Partisan locomotive at Drvar in 1942;
+  // the door is .33 m behind the buffers
+  'narrow-locomotive': { name: 'Proleterka', engine: true, narrow: true, star: { height: 1.72, inset: .33, radius: .3 }, model: { file: 'vehicle/train/proleterka/model.glb', scale: 1 } },
   boxcar: { name: 'Teretni vagon', model: { file: 'vehicle/train/boxcar/model.glb', scale: 1 } },
   'ore-car': { name: 'Rudni vagon', model: { file: 'vehicle/train/ore-car/model.glb', scale: 1 } },
   // its size gives it the width of a real wagon, 3 m
   'bogie-boxcar': { name: 'Četvoroosovinski vagon', model: { file: 'vehicle/train/bogie-boxcar/model.glb', size: 2.902, fitVisible: true } },
   'narrow-boxcar': { name: 'Drveni vagon', narrow: true, model: { file: 'vehicle/train/narrow-boxcar/model.glb', scale: .9 } },
+  // the same wagon with its plank walls baked into a picture on flat faces, for a lighter train
+  'narrow-boxcar-lowpoly': { name: 'Drveni vagon (lowpoly)', narrow: true, model: { file: 'vehicle/train/narrow-boxcar-lowpoly/model.glb', scale: .9 } },
   'narrow-flatcar': { name: 'Niska platforma', narrow: true, model: { file: 'vehicle/train/narrow-flatcar/model.glb', scale: .6 } },
 }
 
@@ -55,22 +61,26 @@ export const models = modelsOf(Object.keys(railwayCars))
  */
 export const wagons = ['boxcar', 'ore-car']
 
+/** The locomotive and its tender, which lead a standard-gauge freight train. */
+export const freightEngine = ['br52', 'br52-tender']
+
 /**
  * A train of `cars`, kinds of `railwayCars` from the front, the locomotive first: the cars one behind the other along
  * +z, coupled buffer to buffer, as long as their models are (owner, 2026-11-30), the whole train centred on its middle.
  */
 export default class Train {
-  constructor(cars = ['br52', 'boxcar', 'ore-car', 'boxcar']) {
+  constructor(cars = [...freightEngine, 'boxcar', 'ore-car', 'boxcar']) {
     this.mesh = new THREE.Group()
     this.mesh.name = 'Train'
     let back = 0
     for (const kind of cars) {
       const car = loadedModel(railwayCars[kind].model).clone(true)
       const { min, max } = new THREE.Box3().setFromObject(car)
+      const { star, overlaps = 0 } = railwayCars[kind]
+      back -= overlaps
       car.position.z += back - min.z
       back += max.z - min.z
       this.mesh.add(car)
-      const { star } = railwayCars[kind]
       if (star) addStar(car, star)
     }
     for (const car of this.mesh.children) car.position.z -= back / 2

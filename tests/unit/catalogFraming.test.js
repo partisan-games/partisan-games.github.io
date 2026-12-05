@@ -7,6 +7,7 @@ import { createPageElements } from './helpers/dom.js'
 test('the stage frames the scaled, posed skin before its first render', async() => {
   createPageElements()
   const { default: Stage3D } = await import('/catalog/Stage3D.js')
+  const { zoomStep } = await import('/catalog/scales.js')
   const geometry = new BufferGeometry()
   geometry.setAttribute('position', new Float32BufferAttribute([-50, 0, 0, 50, 0, 0, 0, 200, 0], 3))
   geometry.setAttribute('skinIndex', new Uint16BufferAttribute(new Uint16Array(12), 4))
@@ -24,14 +25,18 @@ test('the stage frames the scaled, posed skin before its first render', async() 
       camera.lookAt(target)
       camera.updateMatrixWorld()
     } }
-    Stage3D.prototype.frame.call({ camera, controls, track() {}, meshOf: Stage3D.prototype.meshOf,
-      frameBillboard: Stage3D.prototype.frameBillboard }, { mesh })
+    const stage = Object.assign(Object.create(Stage3D.prototype), { camera, controls })
+    stage.frameWhole(mesh, Math.tan(camera.fov * Math.PI / 360))
+    controls.update()
     assert.ok(Math.abs(target.y - 4) < .001, 'the five-metre posed mesh begins 1.5 m above the origin')
-    assert.ok(camera.position.distanceTo(target) < 10, 'the camera fits the actor at world scale')
+    const fits = camera.position.distanceTo(target)
+    assert.ok(fits < 10, 'the camera fits the actor at world scale')
     for (let i = 0; i < geometry.attributes.position.count; i++) {
       const vertex = skin.localToWorld(skin.getVertexPosition(i, new Vector3())).project(camera)
       assert.ok(Math.abs(vertex.x) <= .58 && Math.abs(vertex.y) <= .76, 'the posed skin fits between the panels')
     }
+    stage.frame({ mesh })
+    assert.ok(Math.abs(camera.position.distanceTo(target) * zoomStep - fits) < 1e-9, 'it opens one zoom step nearer')
   }
 })
 
@@ -99,13 +104,12 @@ test('the 3D catalog zooms closer than the old distance limits with the wheel an
 /** The camera of a stage that frames and follows `mesh` by the shared `frame`, as the catalogue shows it first. */
 function framed(Stage3D, mesh, frame) {
   const target = new Vector3(), camera = new PerspectiveCamera(75, 16 / 9)
-  const stage = { camera, controls: { target, update() {
+  const stage = Object.assign(Object.create(Stage3D.prototype), { camera, controls: { target, update() {
     camera.lookAt(target)
     camera.updateMatrixWorld()
-  } }, frameSize: frame, children: [], meshOf: Stage3D.prototype.meshOf, track: Stage3D.prototype.track,
-  frameBillboard: Stage3D.prototype.frameBillboard }
-  Stage3D.prototype.frame.call(stage, { mesh })
-  Stage3D.prototype.follow.call(stage, { mesh })
+  } }, frameSize: frame })
+  stage.frame({ mesh })
+  stage.follow({ mesh })
   return { camera }
 }
 
