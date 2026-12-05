@@ -1,0 +1,38 @@
+{
+  "status": "pending-Claude-implementation",
+  "storyId": "cetnik-subara-3d",
+  "catalogue": "3d/vojnici/cetnici/mitraljezac/pixel-art",
+  "lookId": "pixel-art",
+  "option": {
+    "id": "face",
+    "name": "Lik",
+    "choices": [
+      {
+        "id": "prvobitno",
+        "name": "Prvobitno",
+        "atlas": "soviet-partisan/cetnik-subara-pixel-art.webp"
+      },
+      {
+        "id": "ostrije",
+        "name": "Oštrije lice",
+        "atlas": "soviet-partisan/cetnik-faces/face-angular.webp"
+      },
+      {
+        "id": "punije",
+        "name": "Punije lice",
+        "atlas": "soviet-partisan/cetnik-faces/face-full.webp"
+      }
+    ]
+  },
+  "material": "TexMap",
+  "existingCode": [
+    "core3d/actor/derived/ww2/ChetnikSubara.js:subaraLooks",
+    "catalog/stories/characters3d.js:cetnik-subara-3d"
+  ],
+  "constraints": [
+    "Preserve existing fur hat, cockade, beard, mesh/rig/clips and MG34.",
+    "Pixel atlases differ from existing pixel atlas only in saved atlas-mask.png.",
+    "Do not replace Osnovna uniform with a whole Pixel art atlas when changing face. Preserve original appearance; decide explicit face availability per look in UI.",
+    "Existing subaraLooks currently only accepts a boolean and hardcodes one map. No working choice has been registered by Codex; this JSON is handoff data, not a live catalogue import."
+  ]
+}

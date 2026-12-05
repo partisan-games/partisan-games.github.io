@@ -550,6 +550,7 @@ const ssRiflemanFaceOption = { id: 'face', name: 'Lik', choices: [
   { id: 'prvobitno', name: 'Prvobitno' },
   { id: 'obrijan', name: 'Obrijan', value: { 'mat_17-322DF360.jpg': 'nazi/faces/clean-shaven.webp' } },
   { id: 'stariji', name: 'Stariji', value: { 'mat_17-322DF360.jpg': 'nazi/faces/face-mature.webp' } },
+  { id: 'mladji', name: 'Mlađi', value: { 'mat_17-322DF360.jpg': 'nazi/faces/face-young.webp' } },
 ] }
 
 const ssOfficerMoustacheMaps = { 'mat_16-2d135560.jpg': 'nazi-officer/faces/dark-hair-moustache.webp' }
@@ -827,36 +828,21 @@ const chetnikPixelMaps = {
   lips: 'cetnik/cetnik-strelac-pixel-art/lips.webp',
 }
 const chetnikPixelLook = pixelOutfitLook(chetnikPixelMaps, { useMapColors: true })
+const chetnikFaces = { id: 'face', name: 'Lik', choices: [
+  { id: 'prvobitno', name: 'Prvobitno' },
+  { id: 'mladji', name: 'Mlađi', value: pixelOutfitLook({
+    skin: 'cetnik/cetnik-strelac-pixel-art/face-young-v2.webp',
+  }, { useMapColors: true }).value.dress },
+  { id: 'mrsaviji', name: 'Mršaviji', value: pixelOutfitLook({
+    skin: 'cetnik/cetnik-strelac-pixel-art/face-lean-v2.webp',
+  }, { useMapColors: true }).value.dress },
+] }
 const chetnikRifleman = {
-  ...character('cetnik-strelac-3d', 'Strelac (šubara)', gameTitles('kraljevo'), chetnikModule), uniform: { ...chetnikMixed, name: 'Braon vojnička bluza, kaki pantalone i šubara' },
+  ...infantryStory('cetnik-strelac-3d', 'Strelac (šubara)', gameTitles('kraljevo'), chetnikModule),
+  game: gameTitles('kraljevo'),
+  uniform: { ...chetnikMixed, name: 'Braon vojnička bluza, kaki pantalone i šubara' },
   looks: [{ id: 'original', name: 'Osnovna' }, chetnikPixelLook],
-  async create(stage, way, look) {
-    await requestModels(soldierModels(stage, chetnikModule.models, chetnikModule.description), { parallelAnimations: true })
-    const { body, model } = makeCharacter(soldierOf(stage, chetnikModule.description))
-    const parts = model.mesh.getObjectsByProperty('isSkinnedMesh', true)
-    const originals = parts.map(part => part.material)
-    let dressed
-    stage.setLook = candidate => {
-      if (candidate && !dressed) {
-        const textures = new Map()
-        candidate.dress(model.mesh, textures)
-        dressed = parts.map(part => part.material)
-        stage.session.scope.add(() => {
-          textures.forEach(texture => texture.dispose())
-          parts.forEach((part, i) => dressed[i].forEach((material, j) => {
-            if (material !== originals[i][j]) material.dispose()
-          }))
-        })
-      }
-      const materials = candidate ? dressed : originals
-      parts.forEach((part, i) => {
-        part.material = materials[i]
-      })
-    }
-    stage.setLook(look)
-    stage.add(body, model)
-    return body
-  },
+  lookOptions: [chetnikFaces],
 }
 
 const jaegerGefreiter = { ...germanField, name: 'Lovačka uniforma · Gefreiter', branch: 'Lovačka pešadija',

@@ -1,0 +1,56 @@
+{
+  "rasterizer": "assets/images/sources/cetnici/cetnik-strelac-3d-pixel-art/prepare.py:rasterize (same AST function executed without unrelated scipy import)",
+  "extractor": "assets/images/sources/partizani/savo-pixel-art/extract-uv.py",
+  "atlasSize": [
+    256,
+    256
+  ],
+  "skinHeadTriangles": "skin-head-uv.json",
+  "depth": "For each skin texel, keep minimum(worldY - (worldZ>2.065)); exclude any texel also used by worldZ<2.07.",
+  "mask": "product of clip((-y-.095)/.060),clip((.108-abs(x))/.016),clip((z-2.20)/.025),clip((2.382-z)/.018); clip each to [0,1]; remove eye ellipses centers (+/-.043,2.302), radii(.025,.0055); round255.",
+  "targetX": [
+    -0.115,
+    -0.045,
+    0,
+    0.045,
+    0.115
+  ],
+  "sourceX": [
+    0,
+    0.28,
+    0.5,
+    0.72,
+    1
+  ],
+  "worldZ": [
+    2.13,
+    2.15,
+    2.212,
+    2.253,
+    2.302,
+    2.323,
+    2.385
+  ],
+  "sourceY": {
+    "mladji": [
+      1,
+      0.95,
+      0.755,
+      0.59,
+      0.31,
+      0.23,
+      0
+    ],
+    "mrsaviji": [
+      1,
+      0.95,
+      0.775,
+      0.61,
+      0.29,
+      0.22,
+      0
+    ]
+  },
+  "sourcePixelPreparation": "Resize to128x128 nearest; PIL Color saturation .62; RGB scales[.94,.97,1]; roundclip. Nearest sample with floor(interp(worldCoordinate,targetAxis,sourceAxis)*128), clip0..127.",
+  "blend": "PIL Image.composite(sampled atlas,baseline,face-mask.png); no changes outside mask. Save lossless exact WebP method6."
+}

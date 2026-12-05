@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-05",
+  "task": "AR-33",
+  "tool": "image_gen.imagegen",
+  "attachedImageCount": 0,
+  "photographsSent": false,
+  "status": "rejected-by-owner-skin-color-mask",
+  "model": "assets/models/character/soldier/cetnik/model.fbx",
+  "baseline": "assets/models/character/soldier/cetnik/cetnik-strelac-pixel-art/face.webp",
+  "material": "skin",
+  "historicalScope": "Only exposed facial skin and eyebrows; hair, existing beard/moustache, eyes, lips, headgear and uniform are preserved. Two observed faces from an original 1913 autochrome. No WWII service, army affiliation or named identity is attributed to the photographed men; ages are visual estimates and exact iris hues unestablished.",
+  "faces": [
+    {
+      "id": "mladji",
+      "name": "Mlađi",
+      "photoPerson": "Left-hand man",
+      "source": "young-generated.png",
+      "prompt": "Use case: historical-scene. Production game asset: ONE square flat frontal facial-skin texture patch for an existing low-poly head. No full head silhouette, no ears, neck, hair, hat, clothing, equipment, background, emblems, text or labels. Facial skin fills ALL square edges, cropped forehead flush to top. Only exposed facial skin and eyebrows, no beard or moustache because those exist separately on the model and are preserved. Not a portrait of a named person.\nThe observed face comes from Auguste Leon's original AUTOCHROME 'Trois serbes', Prizren, 7 May 1913, Albert-Kahn collection A1914, viewed by the artist but not attached. This is a generic historical facial variation, not a claim of that person's military service. Use the visible fair/light muted neutral beige-pink skin, brown brows, subdued shaded eyes. Precise iris hue is not visible: do not invent conspicuous colored irises. No sun-bronze tan, orange skin, ethnicity caricature, glossy makeup or fantasy.\nSTYLE: realistic restrained pixel art matching an older low-poly historical game, effective 96x96 texels enlarged in crisp square clusters, about12 matte skin tones, no pores, photo grain, dithering or airbrushed gradients. Flat neutral albedo lighting. Preserve natural asymmetry subtly, front view, serious closed neutral mouth. Eyes x=.32 and.68 y=.30; brow line y=.23; nose tip y=.55; mouth center y=.70; chin y=.91.\nTHIS VARIANT: description observed from the LEFT-HAND man in that photograph. Younger adult, visual estimate 25–35, broad compact face with relatively full smooth cheeks, straighter fairly low medium-brown brows, shaded fairly narrow eyes, a short-to-medium straight nose with broader rounded tip, firmer broad cheek planes, few wrinkles. Thin closed modest lips. Keep a calm, attentive slightly firm expression, not scowling or smiling. No beard/stubble painted in the patch. Output only the face-skin tile.",
+      "output": "assets/images/sources/cetnici/cetnik-strelac-faces-02-03/rejected-face-young.webp",
+      "generatedSha256": "b62917df7e80049804d6de8f556870e8a52fbbf6426ea04bd2ed0dffeb9b40e1",
+      "outputSha256": "3ea478b6ecc61f75fd279fe993d4fecbb87d868aaca08cb5c89d07ce7d934b81",
+      "bytes": 7038,
+      "changedTexels": 3803,
+      "outsideMaskIdentical": true,
+      "previousRuntimeOutput": "assets/models/character/soldier/cetnik/cetnik-strelac-pixel-art/face-young.webp"
+    },
+    {
+      "id": "mrsaviji",
+      "name": "Mršaviji",
+      "photoPerson": "Central man",
+      "source": "lean-generated.png",
+      "prompt": "Use case: historical-scene. Production game asset: ONE square flat frontal facial-skin texture patch for an existing low-poly head. No full head silhouette, no ears, neck, hair, hat, clothing, equipment, background, emblems, text or labels. Facial skin fills ALL square edges, cropped forehead flush to top. Only exposed facial skin and eyebrows, no beard or moustache because those exist separately on the model and are preserved. Not a portrait of a named person.\nThe observed face comes from Auguste Leon's original AUTOCHROME 'Trois serbes', Prizren, 7 May 1913, Albert-Kahn collection A1914, viewed by the artist but not attached. This is a generic historical facial variation, not a claim of that person's military service. Use the visible fair/light muted neutral beige-pink skin, brown brows, subdued shaded eyes. Precise iris hue is not visible: do not invent conspicuous colored irises. No sun-bronze tan, orange skin, ethnicity caricature, glossy makeup or fantasy.\nSTYLE: realistic restrained pixel art matching an older low-poly historical game, effective 96x96 texels enlarged in crisp square clusters, about12 matte skin tones, no pores, photo grain, dithering or airbrushed gradients. Flat neutral albedo lighting. Preserve natural asymmetry subtly, front view, serious closed neutral mouth. Eyes x=.32 and.68 y=.30; brow line y=.23; nose tip y=.55; mouth center y=.70; chin y=.91.\nTHIS VARIANT: description observed from the CENTRAL man in that photograph. Mature adult, visual age estimate45–55, visibly long lean face, prominent straight long narrow nose and bony bridge, high cheekbones with slightly hollow lower cheeks, thin natural brown brows, low upper eyelids and narrow tired eyes, subtle crow's-feet and nasolabial creases, fine short forehead lines, thin pale lips. The flesh is fair/light muted neutral beige with some weathered pinkness, not dark bronze. Serious composed expression, no caricature. This patch must be clearly more angular, lean and weathered than a young broad-faced man's patch. Do not paint the photographed man's moustache: beard and moustache are existing separate geometry retained on the game model. Output only the exposed facial-skin tile.",
+      "output": "assets/images/sources/cetnici/cetnik-strelac-faces-02-03/rejected-face-lean.webp",
+      "generatedSha256": "f68156b825b740656bbbb765d781615ab5cc172a14782185f4616c70aa6f05f6",
+      "outputSha256": "3cf533b99911d2db03c33dfeb1ee920f4993a2454ae717eb67118489c745a7af",
+      "bytes": 7466,
+      "changedTexels": 3796,
+      "outsideMaskIdentical": true,
+      "previousRuntimeOutput": "assets/models/character/soldier/cetnik/cetnik-strelac-pixel-art/face-lean.webp"
+    }
+  ],
+  "modelSha256": "962c3e9624df815ded25a6da8dd058b0b38fe8c817d448d54a6c2fd66e9adc09",
+  "baselineSha256": "3979a5b58510c2dc77c230b9f788176abbc4d6e77b316bc6eebe08e4044d5760",
+  "triangles": 6210,
+  "sourceDrawGroups": 10,
+  "newDrawGroups": 0,
+  "verification": {
+    "webpDecode": true,
+    "outsideMaskIdentical": true,
+    "modelEqualsGitHEAD": true,
+    "targetedEslintPassed": true,
+    "gitDiffCheckPassed": true,
+    "httpAssetBytesEqualDisk": true,
+    "browserOpened": false,
+    "blenderRenderMade": false,
+    "catalogueVisualReview": "owner pending"
+  },
+  "supersededBy": "redraw-02/generation.json",
+  "rejectionReason": "Visible pale grey face patch did not match surrounding skin; owner requested both faces redrawn."
+}

@@ -1,0 +1,115 @@
+{
+  "source": "generated.png",
+  "baseline": "assets/models/character/soldier/nazi/faces/clean-shaven.webp",
+  "output": "assets/models/character/soldier/nazi/faces/face-young.webp",
+  "sourceSize": [
+    1254,
+    1254
+  ],
+  "crop": [
+    64,
+    52,
+    192,
+    184
+  ],
+  "targetY": [
+    0,
+    0.18,
+    0.273,
+    0.523,
+    0.636,
+    0.864,
+    1
+  ],
+  "sourceY": [
+    0,
+    0.208,
+    0.28,
+    0.55,
+    0.685,
+    0.94,
+    1
+  ],
+  "targetX": [
+    0,
+    0.32,
+    0.7,
+    1
+  ],
+  "sourceX": [
+    0,
+    0.3,
+    0.7,
+    1
+  ],
+  "method": "Per-axis nearest sampling: floor(interp((index+.5)/targetSize,targetAxis,sourceAxis)*sourceSize). PIL Color saturation .78, multiply RGB by [.94,.97,1], round and clip. Composite within blurred polygon; protected eye apertures are zero alpha. Lossless exact WebP method6.",
+  "saturation": 0.78,
+  "rgbScale": [
+    0.94,
+    0.97,
+    1
+  ],
+  "polygon": [
+    [
+      26,
+      2
+    ],
+    [
+      104,
+      2
+    ],
+    [
+      112,
+      25
+    ],
+    [
+      115,
+      55
+    ],
+    [
+      110,
+      81
+    ],
+    [
+      98,
+      106
+    ],
+    [
+      64,
+      122
+    ],
+    [
+      30,
+      106
+    ],
+    [
+      18,
+      81
+    ],
+    [
+      13,
+      55
+    ],
+    [
+      16,
+      25
+    ]
+  ],
+  "radius": 2.2,
+  "eyeHoles": [
+    [
+      98,
+      85,
+      111,
+      90
+    ],
+    [
+      147,
+      85,
+      160,
+      90
+    ]
+  ],
+  "mask": "mask.png",
+  "patch": "patch.webp"
+}

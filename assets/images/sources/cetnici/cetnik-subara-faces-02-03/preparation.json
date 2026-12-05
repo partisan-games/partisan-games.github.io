@@ -1,0 +1,173 @@
+{
+  "baseline": "assets/models/character/soldier/soviet-partisan/cetnik-subara-pixel-art.webp",
+  "faceBox": [
+    310,
+    285,
+    590,
+    555
+  ],
+  "uvTriangles": "head-uv.json",
+  "extractor": "assets/images/sources/partizani/savo-pixel-art/extract-uv.py",
+  "rasterizer": "assets/images/sources/cetnici/cetnik-strelac-3d-pixel-art/prepare.py:rasterize, SIZE1024, used unchanged via AST",
+  "depth": "Keep minimum worldY per face texel among triangles with z>2.05. World coordinates are Blender world from existing extractor.",
+  "targetX": [
+    -0.13,
+    -0.047,
+    0,
+    0.05,
+    0.13
+  ],
+  "sourceX": [
+    0,
+    0.28,
+    0.5,
+    0.72,
+    1
+  ],
+  "worldZ": [
+    2.08,
+    2.14,
+    2.2,
+    2.28,
+    2.296,
+    2.34
+  ],
+  "sourceY": {
+    "ostrije": [
+      0.95,
+      0.78,
+      0.615,
+      0.265,
+      0.2,
+      0
+    ],
+    "punije": [
+      0.95,
+      0.76,
+      0.6,
+      0.31,
+      0.23,
+      0
+    ]
+  },
+  "maskConfidence": "clip((r-115)/20)*clip((r-g-9)/12)*clip((g-b-6)/10); brow confidence1 where .018<abs(x)<.080,2.286<z<2.298,y<.06,r>60,r>g+4,g>b+3",
+  "maskFrame": "clip((.105-abs(x))/.025)*clip((.085-y)/.045)*clip((z-2.18)/.035)*clip((2.302-z)/.012), each clip0..1",
+  "protectedCheekFold": [
+    [
+      217.5,
+      102
+    ],
+    [
+      225.5,
+      112.5
+    ],
+    [
+      214.5,
+      127
+    ],
+    [
+      191,
+      134.5
+    ],
+    [
+      180.5,
+      125
+    ],
+    [
+      187,
+      111
+    ],
+    [
+      204,
+      100
+    ]
+  ],
+  "protectedEyeHoles": "maxRGB<35 dilated PIL MaxFilter3",
+  "maskMethod": "round255(confidence*frame), clear noUV/fold/holes; multiply by GaussianBlur(radius1)/255, round and clear fold/holes again",
+  "sourceSize": [
+    128,
+    128
+  ],
+  "paletteQuantiles": [
+    0.0,
+    0.02,
+    0.06,
+    0.12,
+    0.22,
+    0.36,
+    0.5,
+    0.64,
+    0.78,
+    0.9,
+    0.98,
+    1.0
+  ],
+  "targetPalette": [
+    [
+      61,
+      41,
+      31
+    ],
+    [
+      130,
+      86,
+      60
+    ],
+    [
+      136,
+      88,
+      58
+    ],
+    [
+      142,
+      91,
+      61
+    ],
+    [
+      146,
+      97,
+      66
+    ],
+    [
+      150,
+      100,
+      68
+    ],
+    [
+      153,
+      101,
+      69
+    ],
+    [
+      159,
+      105,
+      72
+    ],
+    [
+      165,
+      110,
+      75
+    ],
+    [
+      169,
+      112,
+      76
+    ],
+    [
+      172,
+      114,
+      77
+    ],
+    [
+      166,
+      131,
+      104
+    ]
+  ],
+  "luminanceWeights": [
+    0.2126,
+    0.7152,
+    0.0722
+  ],
+  "paletteMethod": "Nearest resize128; sample floor(interp(worldX/Z,targetAxis,sourceAxis)*128), clip0..127. Source luminance quantiles at mask>150 mapped to baseline palette luminances and snapped to nearest entry. Composite through mask; RGB lossless exact WebP method6."
+}

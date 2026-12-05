@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-05",
+  "task": "AR-33",
+  "tool": "image_gen.imagegen",
+  "attachedImageCount": 0,
+  "photographsSent": false,
+  "status": "art-prepared-catalogue-integration-requires-Claude",
+  "model": "assets/models/character/soldier/soviet-partisan/model.fbx",
+  "baseline": "assets/models/character/soldier/soviet-partisan/cetnik-subara-pixel-art.webp",
+  "material": "TexMap",
+  "catalogue": "http://localhost:8080/pages/catalog.html#3d/vojnici/cetnici/mitraljezac/pixel-art",
+  "catalogueBlocker": "ChetnikSubara.subaraLooks accepts only a boolean and hardcodes the existing pixel atlas. Its hat preparation and custom material shader require preserving the existing helper; the current catalogue create does not consume face choices. New functionality is Claude's role under AGENTS.md.",
+  "faces": [
+    {
+      "id": "ostrije",
+      "name": "Oštrije lice",
+      "source": "angular-generated.png",
+      "prompt": "Use case: historical-scene. Production pixel-art facial-skin tile for an existing low-poly bearded game head. ONE SQUARE flat frontal texture; skin fills the edges, forehead cropped at the top, chin at bottom. No head silhouette or background. NO ears, hair, beard, moustache, cap, clothing, symbols, props, writing or borders. These features are separate parts of the existing texture and will be preserved with a mask.\nCRITICAL: match the current asset's measured skin palette: base RGB(146,97,66), middle tones(151,100,68),(135,89,62), low contrast highlights(166,109,74), dark eyebrow and nostril creases around(85,59,41). Use restrained warm muted earthy skin albedo. No pale grey/ivory/pink mask, shiny lighting or airbrushed contours. This palette is a rendering-continuity constraint, not a factual claim of pigment on a black-and-white reference. Exact iris hue is unknown, so no conspicuously colored irises; model's eye openings will be preserved.\nSTYLE: realistic illustrated pixel-art with crisp cohesive square clusters at effective128x128, approximately10–14 shades, no photo grain, pores, dithering, smooth gradients or comic outline. Flat neutral albedo lighting. Clearly readable brows, nose and cheek planes, restrained thin closed lips. Neutral serious attentive expression. Eyes at x=.30/.70, y=.30; brows y=.23, nose tip y=.56, mouth y=.72, chin y=.93.\nFacial features derive from a specific archived historical photo examined by the artist. No image is attached, only the observed description. Generic unnamed variation; no claim of individual identity or military service of the game character.\nVARIANT A: based on the prominent man on the LEFT in the photograph titled Italijanski oficir u drustvu cetnika,1942, supplied by the owner. He is under a very tall fur hat (DO NOT DRAW HAT). Adult approximately30–40 as visual estimate, long angular face, fairly long strong straight nose with a defined narrow bridge and wider modest tip, prominent cheekbones, deeply set shaded eyes, heavier medium-thick low-set mostly straight brows, a slight central brow crease, stern composed expression. Keep the long angular exposed upper face distinctive. The photo has a full beard but it must NOT be painted in this tile: existing beard remains intact. Only exposed facial skin and eyebrows.",
+      "output": "assets/models/character/soldier/soviet-partisan/cetnik-faces/face-angular.webp",
+      "photograph": "docs/references/ww2-yu/cetnicke-uniforme/italijanski-oficir-i-cetnici-1942.jpg",
+      "photoPerson": "Prominent left foreground man in tall fur hat, excluding partial men at left edge",
+      "photoPage": "https://commons.wikimedia.org/wiki/File:Italijanski_oficir_u_dru%C5%A1tvu_%C4%8Detnika.jpg",
+      "photoDate": "1942 per Commons; exact location unknown",
+      "bytes": 283016,
+      "generatedSha256": "89ffed7b2ba14fb29302745d4facda646730e066c5dfd3dbd9c5d2ccb694a837",
+      "outputSha256": "b16e5211a22cce9f466732d6a094ca966a32a845309dff521064d51b0cac6226",
+      "photoSha256": "948fe7e823e4f8b38270cb98a34cbbe382758ce3568037dcc25db75226c55c04",
+      "metrics": {
+        "meanColorDeltaRGB": [
+          -0.497,
+          -0.227,
+          -0.364
+        ],
+        "medianColorDeltaRGB": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outsideMaskIdentical": true,
+        "eyeHolesIdentical": true,
+        "cheekFoldIdentical": true,
+        "changedTexels": 7131
+      }
+    },
+    {
+      "id": "punije",
+      "name": "Punije lice",
+      "source": "full-generated.png",
+      "prompt": "Use case: historical-scene. Production pixel-art facial-skin tile for an existing low-poly bearded game head. ONE SQUARE flat frontal texture; skin fills the edges, forehead cropped at the top, chin at bottom. No head silhouette or background. NO ears, hair, beard, moustache, cap, clothing, symbols, props, writing or borders. These features are separate parts of the existing texture and will be preserved with a mask.\nCRITICAL: match the current asset's measured skin palette: base RGB(146,97,66), middle tones(151,100,68),(135,89,62), low contrast highlights(166,109,74), dark eyebrow and nostril creases around(85,59,41). Use restrained warm muted earthy skin albedo. No pale grey/ivory/pink mask, shiny lighting or airbrushed contours. This palette is a rendering-continuity constraint, not a factual claim of pigment on a black-and-white reference. Exact iris hue is unknown, so no conspicuously colored irises; model's eye openings will be preserved.\nSTYLE: realistic illustrated pixel-art with crisp cohesive square clusters at effective128x128, approximately10–14 shades, no photo grain, pores, dithering, smooth gradients or comic outline. Flat neutral albedo lighting. Clearly readable brows, nose and cheek planes, restrained thin closed lips. Neutral serious attentive expression. Eyes at x=.30/.70, y=.30; brows y=.23, nose tip y=.56, mouth y=.72, chin y=.93.\nFacial features derive from a specific archived historical photo examined by the artist. No image is attached, only the observed description. Generic unnamed variation; no claim of individual identity or military service of the game character.\nVARIANT B: based on the RIGHT-HAND foreground man wearing crossed ammunition belts on the photograph of Baja Stanisic's detachment at Niksic railway station,28 January1943, supplied by the owner. Adult approximately30–40 visual estimate. A more compact fuller upper face, broad cheeks, more gently rounded cheekbones, shorter straight-to-slightly-convex nose with a rounder broader tip, thick natural softly arched eyebrows, slightly less deeply set eyes and softer brow expression than the long angular man. Adapt the photographed slight smile into a calm closed neutral mouth. Beard and hair are not painted: they remain from the existing model. Give the exposed skin planes a recognizably different softer identity; SAME base skin RGB(146,97,66) and matching low contrast ramp. Output only the facial-skin texture.",
+      "output": "assets/models/character/soldier/soviet-partisan/cetnik-faces/face-full.webp",
+      "photograph": "docs/references/ww2-yu/cetnicke-uniforme/niksic-stanica-1943-01-28.jpg",
+      "photoPerson": "Right foreground man wearing crossed ammunition belts",
+      "photoPage": "https://commons.wikimedia.org/wiki/File:%C4%8Cetnici_odreda_Baja_Stani%C5%A1i%C4%87a_na_%C5%BEelezni%C4%8Dkoj_stanici_u_Nik%C5%A1i%C4%87u,_prilikom_odlaska_na_Neretvu,_krajem_januara_1943.jpg",
+      "photoDate": "1943-01-28 per Commons; Niksic railway station",
+      "bytes": 282880,
+      "generatedSha256": "2953e01b08728397916f81ce1f5e35722f1be9772ae25be9ea28e3f33313660d",
+      "outputSha256": "6ad66a85019e7b058d35289ac87f89d552a1148edc21dc9d07845333701176aa",
+      "photoSha256": "41a5f0fa595f962117e67ab92d136b730603bffc0eec46ce8c0784f14d154d3a",
+      "metrics": {
+        "meanColorDeltaRGB": [
+          -0.209,
+          -0.009,
+          -0.188
+        ],
+        "medianColorDeltaRGB": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outsideMaskIdentical": true,
+        "eyeHolesIdentical": true,
+        "cheekFoldIdentical": true,
+        "changedTexels": 7129
+      }
+    }
+  ],
+  "historicalScope": "Observed facial proportions only. B&W sources do not establish skin, eye or hair colors. Existing asset skin palette is retained for continuity per owner; not a new historical pigment claim. Ages are visual estimates. Identity, rank and unit of individuals are not inferred. Existing beard, hair, eye holes and clothing remain intact.",
+  "baselineSha256": "51054a7b6dc6e6ccb3c5db5d9976d829487555882778d9024a7d403ecafdb6d7",
+  "modelSha256": "6a2371f430b26a80972536a56e2ec4e22a8b8c4b3f948192de88671a8d0e5a95",
+  "sourceTriangles": 13382,
+  "sourceDrawGroups": 1,
+  "existingHatMeshPreserved": true,
+  "newDrawGroups": 0,
+  "browserOpened": false,
+  "blenderRenderMade": false
+}

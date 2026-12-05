@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-05",
+  "task": "AR-33",
+  "tool": "image_gen.imagegen",
+  "attachedImageCount": 0,
+  "photographsSent": false,
+  "status": "redrawn-registered-owner-visual-review-pending",
+  "reason": "Owner rejected previous two faces: visibly different pale grey skin looked like a mask. New independent drawings use measured baseline palette and registered palette matching; not a recolor of rejected drawings.",
+  "model": "assets/models/character/soldier/cetnik/model.fbx",
+  "baseline": "assets/models/character/soldier/cetnik/cetnik-strelac-pixel-art/face.webp",
+  "material": "skin",
+  "photoSource": "../photo-source.json",
+  "faces": [
+    {
+      "id": "mladji",
+      "name": "Mlađi",
+      "source": "young-generated.png",
+      "prompt": "Use case: historical-scene. ONE flat frontal facial-skin color texture tile for an existing low-poly game character. This is freshly painted replacement art. Full-bleed square, cropped forehead to chin, no background or complete head outline. NO hair, ears, beard, moustache, cap, neck, uniform, symbols, props or labels: those are separate existing model parts and must not be redrawn.\nCRITICAL COLOR CONSTRAINT: the surrounding existing skin atlas uses this measured muted warm earthy palette: base RGB(147,93,63), skin shadows(132,81,54), midlight(156,99,69), small highlights(168,111,78), eyebrow dark(90,63,42). Use precisely THIS restrained brown-peach albedo palette, not pale pink, grey beige, ivory, white makeup or desaturated pink. Color matching is an asset-integration constraint, not a claim about an identified person's pigment. Uniform flat albedo lighting, no light skin rectangle, no rim light. Broad skin planes low contrast; most skin within a few steps of the base tone. Only brows, eyelid edges and nostril creases may be dark.\nSTYLE: authentic restrained realistic PIXEL ART at effective96x96 texels, crisp square clusters, simple readable face planes, 8–12 colors from the above ramp, no realistic pores, grain, dither, gradient, airbrush or tiny high contrast wrinkles.\nPhotographic facial proportion reference, described ONLY IN TEXT: Auguste Leon's original-color autochrome Trois serbes, Prizren7 May1913, Albert-Kahn inventoryA1914. Artist has examined the photograph; no image is attached and no named person's likeness or military affiliation is asserted. Exact eye color not established: small neutral shaded eye openings only. Existing eyes and beard on model will remain intact.\nTile layout: front view, eye centers x=.30 and.70 y=.30; brows y=.23; nose tip y=.56; mouth y=.72; chin y=.93; forehead cropped at top. Neutral closed mouth and calm firm expression.\nVARIANT A, observed from the LEFT-HAND man: younger adult, visual estimate25–35, compact broad face, full youthful cheeks, few wrinkles, straight medium brows set fairly low, shaded eyes, relatively short straight nose with wider rounded tip, thin modest lips. Distinct broad cheekbone planes but no harsh contour makeup. Do not paint stubble or beard. Keep skin-tone boundaries subtle and use generous uninterrupted base skin areas at tile edges.",
+      "output": "assets/models/character/soldier/cetnik/cetnik-strelac-pixel-art/face-young-v2.webp",
+      "generatedSha256": "0a29d2188f1abbde26c66981fdd06661ae9004a2624a69168e1087cd1ba35ae8",
+      "outputSha256": "3cd24f28d2e72166b91a72afa2bf421b849d73fe3f1ac4e94f5709ca616979bd",
+      "bytes": 3882,
+      "metrics": {
+        "meanColorDeltaRGB": [
+          0.38,
+          -0.351,
+          0.365
+        ],
+        "medianColorDeltaRGB": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outerBlendRingMaxChannelDelta": 4,
+        "outsideMaskIdentical": true,
+        "sourceLuminanceQuantiles": [
+          65.2726,
+          70.673676,
+          76.8972,
+          86.528088,
+          98.44039999999998,
+          102.79339999999999,
+          104.79339999999999,
+          107.00599999999999,
+          109.1464,
+          111.9246,
+          114.58637199999998,
+          120.42719999999998
+        ]
+      }
+    },
+    {
+      "id": "mrsaviji",
+      "name": "Mršaviji",
+      "source": "lean-generated.png",
+      "prompt": "Use case: historical-scene. ONE flat frontal facial-skin color texture tile for an existing low-poly game character. This is freshly painted replacement art. Full-bleed square, cropped forehead to chin, no background or complete head outline. NO hair, ears, beard, moustache, cap, neck, uniform, symbols, props or labels: those are separate existing model parts and must not be redrawn.\nCRITICAL COLOR CONSTRAINT: the surrounding existing skin atlas uses this measured muted warm earthy palette: base RGB(147,93,63), skin shadows(132,81,54), midlight(156,99,69), small highlights(168,111,78), eyebrow dark(90,63,42). Use precisely THIS restrained brown-peach albedo palette, not pale pink, grey beige, ivory, white makeup or desaturated pink. Color matching is an asset-integration constraint, not a claim about an identified person's pigment. Uniform flat albedo lighting, no light skin rectangle, no rim light. Broad skin planes low contrast; most skin within a few steps of the base tone. Only brows, eyelid edges and nostril creases may be dark.\nSTYLE: authentic restrained realistic PIXEL ART at effective96x96 texels, crisp square clusters, simple readable face planes, 8–12 colors from the above ramp, no realistic pores, grain, dither, gradient, airbrush or tiny high contrast wrinkles.\nPhotographic facial proportion reference, described ONLY IN TEXT: Auguste Leon's original-color autochrome Trois serbes, Prizren7 May1913, Albert-Kahn inventoryA1914. Artist has examined the photograph; no image is attached and no named person's likeness or military affiliation is asserted. Exact eye color not established: small neutral shaded eye openings only. Existing eyes and beard on model will remain intact.\nTile layout: front view, eye centers x=.30 and.70 y=.30; brows y=.23; nose tip y=.56; mouth y=.72; chin y=.93; forehead cropped at top. Neutral closed mouth and calm firm expression.\nVARIANT B, observed from the CENTRAL man: mature adult visual estimate45–55, long narrow lean face, long prominent straight thin nose with bony bridge, high cheekbones and hollow lower cheeks, thinner medium brown eyebrows, low upper eyelids and slightly tired narrow eyes, fine forehead lines and small crow's feet. A few restrained nasolabial planes. Serious composed expression, thin closed pale-brown lips. Clearly different from young broad-faced variant: leaner and more weathered, but SAME BASE SKIN PALETTE RGB(147,93,63), no washed out grey skin, no dark contour stripes. The photographed man's moustache is not drawn: existing beard and moustache remain on the model. Only facial skin tile.",
+      "output": "assets/models/character/soldier/cetnik/cetnik-strelac-pixel-art/face-lean-v2.webp",
+      "generatedSha256": "15b82bd64d8382ea8700c50ff858c71f030c98f5eabc6024dea3e7e13633684f",
+      "outputSha256": "b2b260bba3c0c19f3cfbc3248864eb3bfabd4f4bb27980eb1f155ae43f1479f0",
+      "bytes": 3976,
+      "metrics": {
+        "meanColorDeltaRGB": [
+          0.566,
+          -0.372,
+          0.379
+        ],
+        "medianColorDeltaRGB": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outerBlendRingMaxChannelDelta": 7,
+        "outsideMaskIdentical": true,
+        "sourceLuminanceQuantiles": [
+          63.6978,
+          73.3316,
+          80.193884,
+          88.531,
+          94.0966,
+          98.8748,
+          102.8026,
+          105.4404,
+          108.36819999999999,
+          111.5086,
+          116.649,
+          129.002
+        ]
+      }
+    }
+  ],
+  "historicalScope": "Facial features remain based on the two men in autochrome A1914; no WWII service or military identity asserted. The measured existing game skin palette is retained for continuity with unchanged ears/neck/hands, per owner correction; it is an art constraint, not a newly established historical skin color. Existing hair, beard, eyes, lips, headgear and clothing remain unchanged.",
+  "modelSha256": "962c3e9624df815ded25a6da8dd058b0b38fe8c817d448d54a6c2fd66e9adc09",
+  "baselineSha256": "3979a5b58510c2dc77c230b9f788176abbc4d6e77b316bc6eebe08e4044d5760",
+  "triangles": 6210,
+  "sourceDrawGroups": 10,
+  "newDrawGroups": 0,
+  "browserOpened": false,
+  "blenderRenderMade": false
+}

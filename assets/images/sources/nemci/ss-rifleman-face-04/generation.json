@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-05",
+  "task": "AR-33",
+  "tool": "image_gen.imagegen",
+  "attachedImageCount": 0,
+  "photographsSent": false,
+  "prompt": "Use case: historical-scene, production pixel-art facial-skin texture.\nGenerate a single square full-bleed flat FRONT facial skin tile for mapping onto an existing 3D game head. It is an isolated painted texture, NOT a complete head or portrait. Only skin from forehead to chin, no hair, ears, neck, clothing, cap, props or symbols. No labels, borders, watermarks or background.\nThe face is a new unnamed young adult man approximately 25–30. Its observed features come from a historical 1943 color-slide photo in the Ian Spring / PixPast collection, described here in words only: fair light skin with subdued neutral pink/peach undertone, youthful slim oval face and smooth cheeks, narrow straight long nose with a modest rounded tip, medium fairly straight brown eyebrows, narrowly shaded eyes, thin low-volume lips, alert serious neutral expression. NO beard, mustache or stubble. Exact iris color is not established by the reference; keep eyes subdued with no conspicuous colored iris. Not a likeness of an identified individual and not an assertion of his military affiliation. Adapt only the observed facial features.\nPaint in restrained realistic PIXEL ART, about 128x132 effective texels enlarged as crisp square clusters: 12–16 muted skin shades, readable planes, minimal fine creases, no photographic pores, grain, dithering, smooth airbrush gradients or painted hair. Thin closed pale lips, no glossy saturated lips. Even neutral light from upper front, no deep side lighting. Keep skin at the square edges so this tile can blend into existing surrounding skin.\nLayout is important: face centered x=0.5; eyebrow line y=0.20, eyes centers x=0.32 and x=0.69 at y=0.273; nose tip y=0.523; closed mouth center y=0.636; chin y=0.864. Forehead cropped flush to top, broad facial skin continues to tile edges. No complete oval head silhouette or empty background. Only one front facing face tile.",
+  "source": "generated.png",
+  "preparation": "preparation.json",
+  "status": "prepared-and-registered-owner-checks-catalogue",
+  "actor": "SS strelac",
+  "choice": "Lik → Mlađi",
+  "catalogue": "http://localhost:8080/pages/catalog.html#3d/vojnici/nemci/ss-strelac/feldgrau",
+  "photographicBasis": "../../../../../docs/references/ww2-yu/nemacka-lica/pixpast-funker-1943.jpg",
+  "photoPage": "https://pixpast.com/product/portrait-of-a-german-wehrmacht-funker-in-artillery-unit-uniform-1943/",
+  "historicalScope": "1943 per collection; place, individual, photographer and exact iris hue unknown. Adult age 25–30 is a visual estimate. Only observed facial proportions and fair muted skin were used. Hair and eyes are retained from the existing atlas; uniform, rank and organization of the photographed artillery radio operator were not transferred. The unnamed game character is not an assertion that this man served in the SS or Yugoslavia.",
+  "material": "mat_17-322DF360.jpg",
+  "model": "assets/models/character/soldier/nazi/model.fbx",
+  "baseline": "assets/models/character/soldier/nazi/faces/clean-shaven.webp",
+  "output": "assets/models/character/soldier/nazi/faces/face-young.webp",
+  "triangles": 11266,
+  "sourceDrawGroups": 23,
+  "newDrawGroups": 0,
+  "textureSize": [
+    256,
+    256
+  ],
+  "modelSha256": "5e5f3eadb1f6da6a25a49d6eb9768c6760ec84dbeacc0cdc7ea25491ea175022",
+  "baselineSha256": "2fa6273f0e1c9c6b1ed766df9629b706bb033d441f4a999a49f4d27f60644b39",
+  "outputSha256": "87c34f8a390176d72d17150d4ecaf44054cd4f83affb93a58d30a9a9136cfef8",
+  "generatedSha256": "5fb76be5c0f69da4143ed83f69d3f71f9952bdcbb7fe8f67384fb7483b7e1235",
+  "photoSha256": "e58b2f5e233d5adeec47fb3669801debddac123cf7ccd8d1e39cfdbbaffa71a0"
+}
