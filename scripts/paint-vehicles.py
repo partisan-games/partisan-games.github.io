@@ -10,7 +10,7 @@ and chrome, its tyres reaching in to its hubcaps. The historical paints are a li
 38(t) and Fw 190 have their pictures as their paint, not as a glow over black; the T-34-85 shows its wheels, pictures
 on squares, without the corners that stuck out of its tracks, the T-26 its red streaks in 4BO, all but its star, the
 narrow-gauge locomotive its turquoise cab in the green of the museum's Proleterka, the
-BA-64 its snow, and the detailed Panzer III a Dunkelgrau picture. The SketchUp export, the ammunition box, loses the
+BA-64 its snow, the wooden wagon weathered brown boards, and the detailed Panzer III a Dunkelgrau picture. The SketchUp export, the ammunition box, loses the
 lines their author drew over every edge. The Kubelwagen and the Panzer III, painted anew from the exports, get the
 shade of their corners baked anew (scripts/fbx-bake-occlusion.py), and the detailed Panzer III its markings
 (scripts/glb-decals.py), as does the Panhard 178, which loses its French roundels for the German crosses.
@@ -572,6 +572,9 @@ GLB_COLOURS = {
     # tyres share their material with its chassis
     'assets/models/vehicle/car/ford-model-a/model.glb': {'Dark_Mat': [.2] * 3, 'A_Body_Paint': [.2] * 3,
                                                           'A_Paint_Darker': [.2] * 3},
+    # the wooden wagon of the narrow gauge in weathered brown boards, not its author's bright orange, its irons dark
+    'assets/models/vehicle/train/narrow-boxcar/model.glb': {'LightWood': [.49, .38, .27], 'DarkWood': [.36, .27, .19],
+                                                            'Grey': [.21, .2, .19]},
 }
 
 

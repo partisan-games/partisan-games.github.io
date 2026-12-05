@@ -47,7 +47,7 @@ test('soldier atlases and supplementary poses declare their own view outside the
 
 test('2D soldiers share the catalogue scale across views and reset to it after zooming', async t => {
   const { dimensionOf, soldierPreviewScale } = await import('/catalog/catalog.js')
-  const { default: scales } = await import('/catalog/scales.js')
+  const { default: scales, zoomStep } = await import('/catalog/scales.js')
   for (const { kind, story } of stories()) {
     const expected = kind.id === 'vojnici' && dimensionOf(story) === '2d' ? 100 : undefined
     assert.equal(soldierPreviewScale(kind, story), expected, story.id)
@@ -58,11 +58,12 @@ test('2D soldiers share the catalogue scale across views and reset to it after z
     t.after(() => stage.end())
     const figureHeight = stage.projection.length(1.8)
     assert.equal(figureHeight, 1.8 * pxPerMeter)
-    assert.equal(figureHeight * stage.zoom, 180)
+    // a man 1.8 m tall is 180 pixels at the preview scale, and opens one zoom step nearer
+    assert.equal(figureHeight * stage.zoom, 180 * zoomStep)
     stage.zoomBy(2)
-    assert.equal(figureHeight * stage.zoom, 360)
+    assert.equal(figureHeight * stage.zoom, 360 * zoomStep)
     stage.resetView()
-    assert.equal(figureHeight * stage.zoom, 180)
+    assert.equal(figureHeight * stage.zoom, 180 * zoomStep)
   }
 })
 

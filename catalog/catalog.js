@@ -9,15 +9,15 @@ export const soldierPreviewScale = (kind, story) =>
   kind.id === 'vojnici' && dimensionOf(story) === '2d' ? scales.soldierPreview : undefined
 
 /**
- * The box a 3D block is framed by, shared by all of its sort so that they compare: soldiers, road vehicles, guns,
- * fighters and bombers; none for trains and the rest, too unlike in size.
+ * The box a 3D block is framed by, shared by all of its sort so that they compare: soldiers, road vehicles, railway
+ * cars, guns, fighters and bombers; none for the rest, too unlike in size.
  */
 export function frameOf(kind, story) {
   if (dimensionOf(story) !== '3d') return
   const { frames3D: frames } = scales
   const [section] = armyGroupOf(kind, story)
   if (section === 'Avioni') return story.bomber ? frames.bomber : frames.fighter
-  if (section === 'Vozila') return story.subgroup === 'Vozovi' ? undefined : frames.vehicle
+  if (section === 'Vozila') return story.subgroup === 'Vozovi' ? frames.train : frames.vehicle
   return { Vojnici: frames.soldier, Artiljerija: frames.artillery }[section]
 }
 
@@ -136,7 +136,8 @@ const rank = title => (index => index < 0 ? sectionOrder.length : index)(section
 
 /**
  * The stories of the `kinds` with their place in the tree, the dimension first, sorted by `sectionOrder`; in a group
- * the women stand after the men (owner, 2026-12-03), and each by name in the alphabet (owner, 2026-12-04).
+ * those of its `secondBand` stand after the rest, as the women after the men (owner, 2026-12-03) and the wagons after
+ * the locomotives (owner, 2026-12-05), and each band by name in the alphabet (owner, 2026-12-04).
  */
 function placed(kinds) {
   const rows = kinds.flatMap(kind => kind.stories.map(story =>
@@ -150,7 +151,7 @@ function placed(kinds) {
     }
     return 0
   }
-  return rows.sort((a, b) => order(a.path, b.path) || Boolean(a.story.woman) - Boolean(b.story.woman)
+  return rows.sort((a, b) => order(a.path, b.path) || Boolean(a.story.secondBand) - Boolean(b.story.secondBand)
     || a.story.name.localeCompare(b.story.name, 'sr'))
 }
 
@@ -199,7 +200,7 @@ export function createCatalog(root, kinds) {
     link.href = `#${addressOf(kind, story)}`
     link.textContent = story.name
     link.setAttribute('aria-current', 'false')
-    if (story.woman) link.classList.add('catalog-woman')
+    if (story.secondBand) link.classList.add('catalog-second-band')
     if (story.artViews) parent.insertBefore(link, parent.querySelector(':scope > details'))
     else parent.append(link)
     entries.push({ link, ancestors, text: normalize([...path, story.name, story.game, ...(story.looks ?? []).map(look => look.name)].join(' ')) })

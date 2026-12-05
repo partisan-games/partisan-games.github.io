@@ -20,23 +20,37 @@ async function loadedTrain(t) {
   return Train
 }
 
-test('the BR 52 leads its train, its tender behind it and the wagons behind that', async t => {
+test('the BR 52 leads its train, its tender under its cab as in the model they were cut from, the wagons behind', async t => {
   const Train = await loadedTrain(t)
   const train = new Train()
   train.mesh.updateMatrixWorld(true)
-  const [br52, wagon] = train.mesh.children
-  const z = part => new THREE.Box3().setFromObject(br52.getObjectByName(part), true).getCenter(new THREE.Vector3()).z
-  assert.ok(z('BR52_Material_0') < z('Tender_Material001_0'), 'its tender behind it')
-  assert.ok(wagon.position.z > br52.position.z, 'the wagons behind')
-  // it stands as wide as the track's loading gauge allows
-  const size = new THREE.Box3().setFromObject(br52, true).getSize(new THREE.Vector3())
-  assert.ok(Math.abs(size.x - 3.15) < .1, `${size.x} m wide`)
+  const [br52, tender, wagon] = train.mesh.children.map(car => new THREE.Box3().setFromObject(car, true))
+  assert.ok(Math.abs(tender.min.z - br52.max.z + .74) < .01, `the tender ${(br52.max.z - tender.min.z).toFixed(2)} m under the cab`)
+  assert.ok(Math.abs(wagon.min.z - tender.max.z) < .01, 'the wagons buffer to buffer behind it')
+  // the locomotive at its height, and the tender at its scale, both as wide as the track's loading gauge allows
+  assert.ok(Math.abs(br52.max.y - br52.min.y - 4.55) < .01)
+  for (const car of [br52, tender]) assert.ok(Math.abs(car.max.x - car.min.x - 3.15) < .1, `${car.max.x - car.min.x} m wide`)
 })
 
 test('a freight wagon is never an engine nor narrow-gauge, so a freight train has one locomotive and one gauge', async() => {
   const { railwayCars, wagons } = await import('/core3d/actor/derived/Train.js')
   assert.ok(wagons.length > 0)
   assert.ok(wagons.every(kind => !railwayCars[kind].engine && !railwayCars[kind].narrow))
+})
+
+test('the vents of the light wooden wagon stand on its roof, none hangs over it', async t => {
+  const Train = await loadedTrain(t)
+  const train = new Train(['narrow-boxcar-lowpoly'])
+  train.mesh.updateMatrixWorld(true)
+  const meshes = []
+  train.mesh.traverse(part => part.isMesh && meshes.push(part))
+  const ridge = new THREE.Box3().setFromObject(meshes.find(part => part.material.name === 'Walls')).max.y
+  const above = meshes.flatMap(part => {
+    const place = part.geometry.attributes.position
+    return Array.from({ length: place.count }, (_, i) => new THREE.Vector3().fromBufferAttribute(place, i).applyMatrix4(part.matrixWorld).y)
+  }).filter(y => y > ridge + .001)
+  assert.ok(above.length > 0, 'vents above the ridge')
+  assert.ok(Math.min(...above) - ridge < .02, `their lowest point ${(Math.min(...above) - ridge).toFixed(3)} m over the ridge`)
 })
 
 test('the narrow-gauge engine carries a red star on its smokebox door, ahead, as part of the engine', async t => {
@@ -56,4 +70,8 @@ test('the narrow-gauge engine carries a red star on its smokebox door, ahead, as
   assert.ok(at.y - box.min.y > 1.2 && at.y - box.min.y < 2.2, 'on the boiler')
   assert.ok(new THREE.Vector3(0, 0, 1).transformDirection(star.matrixWorld).z < -.99, 'facing ahead')
   assert.ok(Math.abs(new THREE.Box3().setFromObject(star).getSize(new THREE.Vector3()).y - .54) < .02, 'about half a metre tall, as on the photograph')
+  // the door behind it, a ray from its middle backwards finds the engine's surface right there
+  const behind = new THREE.Raycaster(at, new THREE.Vector3(0, 0, 1).transformDirection(engine.matrixWorld))
+  const [door] = behind.intersectObject(engine, true).filter(hit => hit.object !== star)
+  assert.ok(door && door.distance < .02, `on the door, ${door?.distance.toFixed(3)} m before it`)
 })

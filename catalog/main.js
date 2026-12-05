@@ -1,5 +1,6 @@
 import { addressOf, createCatalog, dimensionOf, findStory, frameOf, soldierPreviewScale } from './catalog.js'
 import Stage2D from './Stage2D.js'
+import { zoomStep } from './scales.js'
 import { attackControls } from './attackControls.js'
 import { inStandardOrder } from './stateOrder.js'
 import { isCombatBody } from './combatBody.js'
@@ -166,8 +167,6 @@ const resetButton = '<button data-again>Reset</button>'
 
 /** A tenth of its health off a block that can be hit, to show it damaged after a few. */
 const hitShare = .1
-/** How much nearer a step of zoom brings the view: the + button and a double click on the scene; − goes back. */
-const zoomStep = 1.25
 const hitButton = block => isCombatBody(block) ? '<button data-hit>hit</button>' : ''
 /** A bar of the health a block has left. */
 const healthBar = ({ health }) => /* html */`

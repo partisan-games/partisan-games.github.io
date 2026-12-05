@@ -8,9 +8,10 @@ with a red star on each side of the cab. The model is in metres, its wheels on t
 
 blender --background --python scripts/build-proleterka.py   (run from the repository root; writes model.glb)
 """
+import importlib.util
 import shutil
 import tempfile
-from math import cos, pi, radians, sin, sqrt
+from math import cos, pi, radians, sin
 from pathlib import Path
 
 import bpy
@@ -284,33 +285,17 @@ box((-.85, .85), (BACK + .25, CAB[0] - .05), (1.72, 1.8), BLACK)
 
 
 
-def hidden(face, tree, directions):
-    """Whether no point of `face` sees out of the model in any direction over it: a face inside another box or pressed
-    on one, which no camera sees."""
-    face.normal_update()
-    normal = face.normal
-    tangent = normal.orthogonal().normalized()
-    frame = Matrix((tangent, normal.cross(tangent), normal)).transposed()
-    corners = [v.co for v in face.verts]
-    middle = face.calc_center_median()
-    # the middle, and points on the way to every corner and edge middle
-    edges = [a.lerp(b, .5) for a, b in zip(corners, corners[1:] + corners[:1])]
-    points = [middle] + [middle.lerp(c, t) for c in corners + edges for t in (.45, .9)]
-    for point in points:
-        start = point + normal * 1e-4
-        for direction in directions:
-            if tree.ray_cast(start, frame @ direction)[0] is None:
-                return False
-    return True
-
-
 def without_hidden_faces():
+    """Without the faces no camera sees, inside another box or pressed on one (scripts/glb-without-hidden.py)."""
     from mathutils.bvhtree import BVHTree
-    tree = BVHTree.FromBMesh(mesh)
-    count = 40
-    directions = [Vector((sqrt((i + .5) / count) * cos(i * 2.39996), sqrt((i + .5) / count) * sin(i * 2.39996),
-                          sqrt(1 - (i + .5) / count))) for i in range(count)]
-    gone = [face for face in mesh.faces if hidden(face, tree, directions)]
+    spec = importlib.util.spec_from_file_location('hidden', Path(__file__).with_name('glb-without-hidden.py'))
+    hidden = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(hidden)
+    tree, directions = BVHTree.FromBMesh(mesh), hidden.hemisphere()
+    for face in mesh.faces:
+        face.normal_update()
+    gone = [face for face in mesh.faces
+            if not hidden.sees_out([v.co.copy() for v in face.verts], face.normal.copy(), tree, directions)]
     bmesh.ops.delete(mesh, geom=gone, context='FACES')
 
 
@@ -502,7 +487,11 @@ shader paint(color Base = .5, float Occlusion = 1, normal Rounded = N, int Kind 
     // plates are never flat: broad waves, and dents low down where things knock them
     float waves = noise("uperlin", p * .9) * .5 + noise("uperlin", p * 3.7) * .3;
     float dents = smoothstep(.7, .9, noise("uperlin", p * 2.1)) * (.5 + low);
-    float h = waves - dents;
+    // corners knocked in here and there, and thin rust where the paint is worn off the edges
+    float knocks = edge * smoothstep(.6, .85, noise("uperlin", p * 9));
+    color rusty = mix(color(.05, .02, .01), color(.2, .07, .02), noise("uperlin", p * 23));
+    float edge_rust = edge * smoothstep(.5, .75, noise("uperlin", p * 14));
+    float h = waves - dents - knocks;
     color c = Base;
     if (Kind == 0) {{
         // faded green paint, the plates' rivets, lettering, chipped edges
@@ -521,10 +510,12 @@ shader paint(color Base = .5, float Occlusion = 1, normal Rounded = N, int Kind 
         c *= rivet;
         h += (1 - rivet) * 1.4;
         c = mix(c, color(.06, .05, .045), edge * smoothstep(.55, .75, chips) * .9);
+        c = mix(c, rusty, edge_rust * .75);
     }} else if (Kind == 1) {{
         // black boiler, frame and fittings, worn grey where hands and weather rub
         c *= .75 + tone * .55;
         c = mix(c, color(.12, .12, .11), edge * .6);
+        c = mix(c, rusty * .8, edge_rust * .5);
     }} else if (Kind == 2) {{
         // the rusty smokebox
         c = mix(color(.06, .025, .015), color(.2, .08, .03), noise("uperlin", p * 7) * .7 + noise("uperlin", p * 29) * .3);
