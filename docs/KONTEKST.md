@@ -119,7 +119,7 @@ Raspored, vožnja i kamera su u [sceni](../scenes/ostrelj/Main.js) ([fotografije
 - **Šteta.** Puškari slabo nagrizaju zdravlje igrača i boraca, mitraljesko gnezdo jako, a bomba pala na platformu ranjava sve oko nje.
 - **Najjače zasede** su na usponu, pred mostom i na stanici, gde voz usporava ili staje.
 - **Ishod.** Igrač gubi kad padne on ili svi borci, a pobeđuje kad na stanici padnu svi talasi i voz krene. Pobeda kaže koliko je boraca stiglo i koliko je neprijatelja palo, bez bodova.
-- **Prizor.** Nivo je leti, danju, sa izmaglicom kao u uvodu; u nivou se nijedno lice ne ponavlja, a iste pokrete likovi ne počinju zajedno ([IG-50](PLAN.md#ig-50)).
+- **Prizor.** Nivo je leti, danju, sa izmaglicom kao u uvodu; u nivou likovi istog modela nose sva njegova lica pre nego što se neko ponovi, a iste pokrete likovi ne počinju zajedno ([IG-50](PLAN.md#ig-50)).
 
 ## Franjo Kluz
 

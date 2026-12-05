@@ -9,6 +9,9 @@ import { createCampGround } from './campTerrain.js'
 import limitVisibility from '/core3d/visibility.js'
 import { description as germanMachineGunner } from '/core3d/actor/derived/ww2/GermanMachineGunner.js'
 import { description as ssSoldier } from '/core3d/actor/derived/ww2/SSSoldier.js'
+import facesInTurn from '/core3d/actor/characters/facesInTurn.js'
+import { ssGunnerDresses } from '/core3d/actor/derived/ww2/ssGunnerLook.js'
+import { ssRiflemanDresses } from '/core3d/actor/derived/ww2/ssRiflemanLook.js'
 import { description as naziOfficer } from '/core3d/actor/derived/ww2/NaziOfficer.js'
 import { description as germanSoldier } from '/core3d/actor/derived/ww2/GermanSoldier.js'
 import withClips, { guardClips, modelsOf } from '/core3d/actor/characters/withClips.js'
@@ -111,10 +114,11 @@ export default class FpsBaseScene extends Scene3D {
     const sees = (guard, prisoner) => throughMist(guard.eye, prisoner.eye) && enemyWorld.sees(guard.eye, prisoner.eye)
     const litAt = point => this.camp.litAt(point, enemyWorld.sees)
     this.prisoners = [this.player]
+    const faced = facesInTurn(new Map([[ssSoldier, ssRiflemanDresses], [germanMachineGunner, ssGunnerDresses]]))
     this.enemies = Array.from({ length: 10 }, () => {
       const index = coords.findIndex(point => Math.hypot(point.x - this.player.x, point.z - this.player.z) > 12)
       const { x, z } = coords.splice(index, 1)[0]
-      const soldier = sample(soldiers)
+      const soldier = faced(sample(soldiers))
       const { body, model } = makeCharacter(soldier, { x, z, targets: [this.player], ground: footing,
         ...enemyWorld })
       weapons.register(body, model, soldier)

@@ -1,5 +1,5 @@
 import { capped, figure } from './partisanFigure.js'
-import pixelDress from '/core3d/actor/characters/pixelDress.js'
+import untintedPixelDress from '/core3d/actor/characters/untintedPixelDress.js'
 
 // the materials whose textures carry his clothes and the blanket on his pack
 const body = 'mat_3-winston_body.jpg'
@@ -12,17 +12,8 @@ export const pixelArtMaps = {
   [body]: 'winston/maslinasta-bluza-3-art.webp',
   'mat_5-winston_hair.jpg': 'winston/winston-hair-art.webp',
 }
-const pixelArt = pixelDress(pixelArtMaps)
-
 /** He is shown in his pixel art, sharp and in the colours of its pictures, untinted by the materials (owner). */
-const dressPixelArt = mesh => {
-  pixelArt(mesh)
-  mesh.traverse(part => {
-    if (!part.isMesh) return
-    for (const material of [].concat(part.material))
-      if (Object.hasOwn(pixelArtMaps, material.name)) material.color.setHex(0xffffff)
-  })
-}
+const dressPixelArt = untintedPixelDress(pixelArtMaps)
 
 const hiker = figure('winston', 1.8, {
   'maslinasta-bluza': { name: 'Maslinasta bluza i braon pantalone',

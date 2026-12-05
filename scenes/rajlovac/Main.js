@@ -9,6 +9,9 @@ import { loadModel } from '/core3d/loaders.js'
 import { description as tank, models as tankModels } from '/core3d/actor/derived/Tank.js'
 import { description as germanMachineGunner } from '/core3d/actor/derived/ww2/GermanMachineGunner.js'
 import { description as ssSoldier } from '/core3d/actor/derived/ww2/SSSoldier.js'
+import facesInTurn from '/core3d/actor/characters/facesInTurn.js'
+import { ssGunnerDresses } from '/core3d/actor/derived/ww2/ssGunnerLook.js'
+import { ssRiflemanDresses } from '/core3d/actor/derived/ww2/ssRiflemanLook.js'
 import { description as naziOfficer } from '/core3d/actor/derived/ww2/NaziOfficer.js'
 import { description as germanSoldier } from '/core3d/actor/derived/ww2/GermanSoldier.js'
 import withClips, { guardClips, modelsOf } from '/core3d/actor/characters/withClips.js'
@@ -127,9 +130,11 @@ export default class FpsAirportScene extends Scene3D {
     const half = mapSize / 2
     const bounds = { min: { x: -half, z: -half }, max: { x: half, z: half } }
 
+    const [gunner, rifleman] = guards
+    const faced = facesInTurn(new Map([[rifleman, ssRiflemanDresses], [gunner, ssGunnerDresses]]))
     for (let i = 0; i < 10; i++) {
       const { x, z } = coords.pop()
-      const { body, model } = makeCharacter(sample(guards),
+      const { body, model } = makeCharacter(faced(sample(guards)),
         { x, z, bounds, targets: [this.player], ...world })
       this.controllers.push(new CharacterAI(body, { target: this.player, way: 'wander', sees: world.sees }))
       this.add(body, model)

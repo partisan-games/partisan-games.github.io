@@ -1,8 +1,8 @@
 # Dva dodatna lica četničkog mitraljesca
 
-Pripremljeni su [Oštrije lice](../../../../models/character/soldier/soviet-partisan/cetnik-faces/face-angular.webp) i [Punije lice](../../../../models/character/soldier/soviet-partisan/cetnik-faces/face-full.webp): dve RGB lossless WebP teksture 1024 × 1024. Menjana je samo izložena koža gornjeg lica i obrve preko [postojećeg pixel art atlasa](../../../../models/character/soldier/soviet-partisan/cetnik-subara-pixel-art.webp). Brada, kosa, uši, vrat, ruke, odeća i oprema ostaju prethodni. Atlas i materijal se zamenjuju jedan za drugi, bez novih materijala ili mreža.
+Nacrtani su [Oštrije lice](atlas-angular.webp) i [Punije lice](atlas-full.webp): dve RGB lossless WebP teksture 1024 × 1024. Menjana je samo izložena koža gornjeg lica i obrve preko [postojećeg pixel art atlasa](../../../../models/character/soldier/soviet-partisan/cetnik-subara-pixel-art.webp). Brada, kosa, uši, vrat, ruke, odeća i oprema ostaju prethodni. Atlas i materijal se zamenjuju jedan za drugi, bez novih materijala ili mreža.
 
-**Izbor u katalogu još nije povezan.** Postojeći `subaraLooks` u [ChetnikSubara](../../../../../core3d/actor/derived/ww2/ChetnikSubara.js) prima samo `true/false` i učitava jednu fiksnu pixel mapu. Uz to priprema posebnu šubaru, kokardu i shader uniforme; zamena generičkim prikazom izgubila bi te delove. Potrebna nova funkcionalnost pripada Claude-u prema [AGENTS](../../../../../AGENTS.md). [Tačni podaci za registraciju](catalogue-registration.json) i posao za povezivanje nalaze se u [AR-33](../../../../../docs/PLAN.md#ar-33). Ne tvrdi se da nova lica već mogu da se biraju.
+Igra ne koristi cele atlase, nego iz njih isečene [zakrpe lica](../../../../models/character/soldier/soviet-partisan/cetnik-faces/README.md) ([cut-patches.py](cut-patches.py)), koje crta preko lica u obe varijacije, ispod brade.
 
 ## Fotografski uzori
 
@@ -19,4 +19,4 @@ Postojeći [izvoz UV koordinata](../../../../../assets/images/sources/partizani/
 
 [Maska celog atlasa](atlas-mask.png) ograničava izmenu, a [maska samog lica](face-mask.png) čuva crne očne otvore i poznati UV pregib obraza iz prvobitne pripreme. Koža novih crteža uklopljena je u paletu osnove: medijana RGB aktivnog dela odgovara osnovi, prosečna razlika je ispod jednog nivoa po kanalu. Svi pikseli van maske ostali su identični, uključujući ostalu odeću i kosu. [Poravnata oštrija zakrpa](ostrije-registered.webp), [punija zakrpa](punije-registered.webp), [isečak oštrijeg lica](angular-face.webp) i [isečak punijeg lica](full-face.webp) služe pripremi teksture; nisu pregledi modela.
 
-FBX ima 13.382 izvorna trougla i jedan izvorni materijal; postojeća dodatna šubara ostaje ista. Dve pune mape zajedno zauzimaju približno 554 KiB na disku i koriste postojeći atlas umesto njega. Nisu menjani model, geometrija, rig, animacije, uniforma ili oružje. Pregledač, Blender render i testovi igre nisu pokretani; pregled na modelu i vraćanje prvobitnog izgleda ostaju obavezni pri Claude-ovom povezivanju.
+FBX ima 13.382 izvorna trougla i jedan izvorni materijal; postojeća dodatna šubara ostaje ista.  Nisu menjani model, geometrija, rig, animacije, uniforma ili oružje. 

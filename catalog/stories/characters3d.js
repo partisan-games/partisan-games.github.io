@@ -28,7 +28,7 @@ import * as germanLowpolyModule from '/core3d/actor/derived/ww2/GermanLowpoly.js
 import { dressSSGunnerCamouflageOf, dressSSGunnerOf, dressSSGunnerSnowOf, gunnerFaces } from '/core3d/actor/derived/ww2/ssGunnerLook.js'
 import { prinzEugen } from '/core3d/actor/derived/ww2/ssUnits.js'
 import { mountainTroops, jaegerTroops } from '/core3d/actor/derived/ww2/heerUnits.js'
-import { dressSSRiflemanCamouflageOf, dressSSRiflemanOf, dressSSRiflemanSnowOf } from '/core3d/actor/derived/ww2/ssRiflemanLook.js'
+import { dressSSRiflemanCamouflageOf, dressSSRiflemanOf, dressSSRiflemanSnowOf, ssRiflemanFaces } from '/core3d/actor/derived/ww2/ssRiflemanLook.js'
 import { dressSSOfficerOf } from '/core3d/actor/derived/ww2/ssOfficerLook.js'
 import GrenadeHand, { grenades } from '/core/gameplay/bodies/characters/GrenadeHand.js'
 import GrenadeModel, { grenadeModels } from '/core3d/actor/GrenadeModel.js'
@@ -539,18 +539,16 @@ const ssUnits = { id: 'unit', name: 'Oznake', choices: [
 const gunnerFaceOption = { id: 'face', name: 'Lik', choices: [
   { id: 'novo', name: 'Novo' },
   { id: 'prvobitno', name: 'Prvobitno', value: gunnerFaces.first },
-  { id: 'mladji', name: 'Mlađi', value: {
-    'mat_6-3359EFA0.jpg': 'german-machine-gunner/german-heavy-pixel-art/face-young.webp',
-  } },
+  { id: 'mladji', name: 'Mlađi', value: gunnerFaces.young },
 ] }
 
 const gunnerOptions = [ssUnits, gunnerFaceOption]
 
 const ssRiflemanFaceOption = { id: 'face', name: 'Lik', choices: [
   { id: 'prvobitno', name: 'Prvobitno' },
-  { id: 'obrijan', name: 'Obrijan', value: { 'mat_17-322DF360.jpg': 'nazi/faces/clean-shaven.webp' } },
-  { id: 'stariji', name: 'Stariji', value: { 'mat_17-322DF360.jpg': 'nazi/faces/face-mature.webp' } },
-  { id: 'mladji', name: 'Mlađi', value: { 'mat_17-322DF360.jpg': 'nazi/faces/face-young.webp' } },
+  { id: 'obrijan', name: 'Obrijan', value: ssRiflemanFaces.cleanShaven },
+  { id: 'stariji', name: 'Stariji', value: ssRiflemanFaces.mature },
+  { id: 'mladji', name: 'Mlađi', value: ssRiflemanFaces.young },
 ] }
 
 const ssOfficerMoustacheMaps = { 'mat_16-2d135560.jpg': 'nazi-officer/faces/dark-hair-moustache.webp' }
@@ -828,14 +826,17 @@ const chetnikPixelMaps = {
   lips: 'cetnik/cetnik-strelac-pixel-art/lips.webp',
 }
 const chetnikPixelLook = pixelOutfitLook(chetnikPixelMaps, { useMapColors: true })
+/** The Chetnik rifleman's faces, on either of his clothes, as the levels give them. */
 const chetnikFaces = { id: 'face', name: 'Lik', choices: [
   { id: 'prvobitno', name: 'Prvobitno' },
-  { id: 'mladji', name: 'Mlađi', value: pixelOutfitLook({
-    skin: 'cetnik/cetnik-strelac-pixel-art/face-young-v2.webp',
-  }, { useMapColors: true }).value.dress },
-  { id: 'mrsaviji', name: 'Mršaviji', value: pixelOutfitLook({
-    skin: 'cetnik/cetnik-strelac-pixel-art/face-lean-v2.webp',
-  }, { useMapColors: true }).value.dress },
+  { id: 'mladji', name: 'Mlađi', value: chetnikModule.chetnikFaces.young },
+  { id: 'mrsaviji', name: 'Mršaviji', value: chetnikModule.chetnikFaces.lean },
+] }
+/** The Chetnik gunner's faces, on either of his looks, as the levels give them. */
+const subaraFaceOption = { id: 'face', name: 'Lik', choices: [
+  { id: 'prvobitno', name: 'Prvobitno' },
+  { id: 'ostrije', name: 'Oštrije lice', value: subaraModule.subaraFaces.angular },
+  { id: 'punije', name: 'Punije lice', value: subaraModule.subaraFaces.full },
 ] }
 const chetnikRifleman = {
   ...infantryStory('cetnik-strelac-3d', 'Strelac (šubara)', gameTitles('kraljevo'), chetnikModule),
@@ -974,10 +975,11 @@ const ww2Stories = [
       { id: 'original', name: 'Osnovna' },
       { id: 'pixel-art', name: 'Pixel art', value: true },
     ],
-    async create(stage, way, pixelArt) {
+    lookOptions: [subaraFaceOption],
+    async create(stage, way, pixelArt, weapon, { face } = {}) {
       await requestModels(soldierModels(stage, subaraModule.models, subaraModule.description), { parallelAnimations: true })
       const { body, model } = makeCharacter({ ...soldierOf(stage, subaraModule.description), dress: undefined })
-      stage.setLook = subaraModule.subaraLooks(model.mesh, stage.session.scope)
+      stage.setLook = subaraModule.subaraLooks(model.mesh, stage.session.scope, face)
       stage.setLook(pixelArt)
       stage.add(body, model)
       return body

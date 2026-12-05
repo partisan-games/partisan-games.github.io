@@ -13,7 +13,7 @@ Trajni spisak otvorenih poslova i ideja, bez istorije: urađena stavka se briše
 | 6 | [AR-31](#ar-31) | Pop Vlado precrtan po uzoru, Vladi Zečeviću | Vlasnik | 🔄 In progress |
 | 7 | [AR-33](#ar-33) | Bar dva lica za svakog 3D vojnika; prvo nemački neprijatelji | Codex, Claude | 🔄 In progress |
 | 8 | [AR-35](#ar-35) | Možda: maršal Tito kao varijacija SS oficira | Codex, Claude | 📋 TODO |
-| 9 | [IG-50](#ig-50) | Prirodni nivoi: lica se ne ponavljaju, iste animacije ne kreću zajedno | Claude | 🔄 In progress |
+| 9 | [IG-50](#ig-50) | Prirodni nivoi: sva lica pre ponavljanja, iste animacije ne kreću zajedno | Claude | 🔄 In progress |
 | 10 | [AR-37](#ar-37) | Nova nemačka varijacija Panharda 178 po sačuvanim uzorima | Codex, Claude | 📋 TODO |
 | 11 | [EN-02](#en-02) | Animacije se učitavaju po potrebi, nekoliko sekundi pre upotrebe, i na sporoj vezi | Claude | 📋 TODO |
 | 12 | [EN-03](#en-03) | Sve 3D scene se učitavaju brže: manji modeli i teksture, modeli i animacije po potrebi | Claude | 📋 TODO |
@@ -57,6 +57,8 @@ Scena iz grupe Others na naslovnoj ([scena](../scenes/bihac/), [kontekst](KONTEK
 
 Scena iz grupe Others na naslovnoj ([scena](../scenes/spomeniks/)); obim dorade dogovara vlasnik.
 
+- [ ] Ideja (vlasnik): klizač za doba dana i vreme, jer betonski spomenici menjaju karakter sa svetlom: zlatni sat sa dugim senkama po betonu, gusta magla iz koje spomenik izranja, noć sa reflektorom odozdo i zvezdama.
+
 <a id="ig-44"></a>
 ### IG-44 · Scena physics-vehicle
 
@@ -84,12 +86,11 @@ Svaki 3D vojnik treba da ima bar dva lica; prioritet su SS strelac i SS mitralje
 
 - [ ] Preostali modeli iz biblioteke i druge vojske nisu trenutni prioritet; nastaviti po narednom nalogu vlasnika, uz iste modele i uniforme.
 - [ ] Sačuvani popis za kasniji rad: sovjetski partizan, partizan (nišandžija i lowpoly), izgledi `strelac`, `smedji`, `mitraljezac` i `snezna` iz [partisanLooks](../core3d/actor/derived/ww2/partisanLooks.js), kao i agent. Koča i radnik imaju dodatna lica samo u katalogu. Pre crtanja proveriti stvarni izbor lica na modelu, da se ne ponavlja već urađen art; raspodelu lica u nivoima povezati sa [IG-50](#ig-50).
-- [ ] Claude: povezati [dva nacrtana lica četničkog mitraljesca](../assets/images/sources/cetnici/cetnik-subara-faces-02-03/README.md). [Podaci za izbor](../assets/images/sources/cetnici/cetnik-subara-faces-02-03/catalogue-registration.json): `Lik → Prvobitno/Oštrije lice/Punije lice`; mape `soviet-partisan/cetnik-faces/face-angular.webp` i `face-full.webp`, materijal `TexMap`. [ChetnikSubara.js](../core3d/actor/derived/ww2/ChetnikSubara.js) trenutno u `subaraLooks` prima samo boolean i učitava jednu mapu; proširiti izbor i proslediti ga iz stavke `cetnik-subara-3d` u [katalogu](../catalog/stories/characters3d.js). Sačuvati pripremu šubare i kokarde, bradu, shader uniforme, MG34, rig i klipove; promena lica ne sme menjati odeću. Pune nove mape su za Pixel art; sačuvati Osnovna izgled i jasno rešiti dostupnost novih lica uz njega. Proveriti sva tri lica na modelu, vraćanje prethodnog, prelazak između izgleda i pokret glave prema [dozvolama](DOCS.md), pa povezati raspodelu u igrama sa [IG-50](#ig-50). Codex je pripremio art; izbor još nije dostupan u katalogu.
-- [ ] Četnički strelac: [dva ponovo nacrtana lica](../assets/images/sources/cetnici/cetnik-strelac-faces-02-03/redraw-02/README.md), `Lik → Prvobitno/Mlađi/Mršaviji`, sa paletom usklađenom sa prvobitnom glavom, upisana u postojeći katalog uz `Osnovna` i `Pixel art`; prikaz čeka vlasnikov pregled. Claude: povezati `cetnik/cetnik-strelac-pixel-art/face-young-v2.webp` i `face-lean-v2.webp` na materijal `skin` kroz [Chetnik.js](../core3d/actor/derived/ww2/Chetnik.js), pa raspodeliti lica u Oštrelju i Kraljevu prema [IG-50](#ig-50). Sačuvati bradu, šubaru, oči, uniformu i animacije; proveriti učitavanje, vraćanje prvobitnog lica i pokret prema [dozvolama](DOCS.md).
+- [ ] Četnički mitraljezac: [dva nova lica](../assets/images/sources/cetnici/cetnik-subara-faces-02-03/README.md), `Lik → Prvobitno/Oštrije lice/Punije lice`, u obe varijacije, u katalogu i u igrama ([ChetnikSubara.js](../core3d/actor/derived/ww2/ChetnikSubara.js)); prikaz čeka vlasnikov pregled.
+- [ ] Četnički strelac: [dva ponovo nacrtana lica](../assets/images/sources/cetnici/cetnik-strelac-faces-02-03/redraw-02/README.md), `Lik → Prvobitno/Mlađi/Mršaviji`, sa paletom usklađenom sa prvobitnom glavom,, u katalogu uz `Osnovna` i `Pixel art` i u igrama ([Chetnik.js](../core3d/actor/derived/ww2/Chetnik.js)); prikaz čeka vlasnikov pregled.
 - [ ] Codex: proveriti u katalogu novo [lice Strelca](../assets/images/sources/nemci/german-lowpoly-face-02/README.md), `Lik → Prvobitno/Mlađi`, uz sve tri uniforme i postojeće izbore oznaka. Izvor je [fotografija iz 1943](references/ww2-yu/nemacka-lica/README.md); slika je dobijena tekstualnim zahtevom bez priloga i upisana maskom samo lica, uz sačuvane ostale piksele. Proveriti vraćanje prvobitnog izgleda i iste uniforme i oznake kroz promenu lica, po dozvolama za pregled u pregledaču; provera u pokretu ostaje Claude-u.
 - [ ] Pregled kataloga radi vlasnik, po svom izričitom nalogu: SS strelac `Prvobitno/Obrijan/Stariji/Mlađi`, SS mitraljezac `Novo/Prvobitno/Mlađi`; oba uz tri uniforme i postojeće izbore oznaka, mitraljezac i uz svoja oružja. Codex odgovara za povezivanje svakog novog lica u postojeći izbor `Lik`.
 - [ ] SS oficir: odloženo na vlasnikov nalog. [Lice sa brkovima](../assets/images/sources/nemci/ss-officer-face-02/README.md) nije prihvaćeno; ne povezivati ga sa igrama kao odobren izgled.
-- [ ] Claude: omogućiti korišćenje četiri lica SS strelca i tri lica SS mitraljesca u igrama kroz [SSSoldier.js](../core3d/actor/derived/ww2/SSSoldier.js), [ssRiflemanLook.js](../core3d/actor/derived/ww2/ssRiflemanLook.js) i [ssGunnerLook.js](../core3d/actor/derived/ww2/ssGunnerLook.js), uz raspodelu u [Kraljevu](../scenes/kraljevo/Main.js), [Rajlovcu](../scenes/rajlovac/Main.js) i [Crvenom krstu](../scenes/crveni-krst/Main.js). Strelac: `nazi/faces/clean-shaven.webp`, `nazi/faces/face-mature.webp` i `nazi/faces/face-young.webp` na `mat_17-322DF360.jpg`; mitraljezac: `german-machine-gunner/german-heavy-pixel-art/face-young.webp` na `mat_6-3359EFA0.jpg`, uz postojeće prve dve mape lica i očiju. Katalog već prosleđuje nove mape kroz `face`. Sačuvati propisane uniforme, oznake, kostur i klipove; proveriti izbor svih lica, vraćanje izvornog, pokret vrata i učitavanje WebP, prema [dozvolama](DOCS.md).
 
 <a id="ar-35"></a>
 ### AR-35 · Maršal Tito
@@ -104,9 +105,9 @@ Maršal Tito kao varijacija 3D modela SS oficira, prebojenog u Titovu uniformu, 
 <a id="ig-50"></a>
 ### IG-50 · Prirodni nivoi
 
-U nivou se nijedno lice ne ponavlja ([ART](ART.md#3d)), a likovi ne izvode iste pokrete u isto vreme ([ARHITEKTURA](ARHITEKTURA.md#standardna-stanja-aktera)). Različita lica sada dodeljuju samo Oštrelj (nemačkim strelcima) i Jablanica (Italijanima).
+U nivou likovi istog modela nose sva njegova lica pre nego što se neko ponovi ([ART](ART.md#3d)), a likovi ne izvode iste pokrete u isto vreme ([ARHITEKTURA](ARHITEKTURA.md#standardna-stanja-aktera)). Različita lica sada dodeljuju Oštrelj (nemačkim strelcima i četnicima), Kraljevo (četnicima) i Jablanica (Italijanima).
 
-- [ ] Claude: kako [AR-33](#ar-33) daje lica, dodeliti različita lica gde se ponavljaju: Drvar (branioci dvorišta i kolona; padobrancima se lica samo smenjuju, jer se vide izdaleka), Oštrelj (18 nemačkih strelaca na četiri kombinacije, 20 četnika, osam boraca na dva lica), Crveni krst i Rajlovac (po deset stražara nasumično od četiri–pet modela), Kraljevo (25 nemačkih strelaca istog modela, po dva četnika), Bihać (sedam nasumičnih od četiri partizana) i Jablanica (partizani; dvaput lice sa brkovima).
+- [ ] Claude: kako [AR-33](#ar-33) daje lica, rasporediti lica redom gde se modeli ponavljaju: Drvar (branioci dvorišta i kolona, padobranci), Oštrelj (18 nemačkih strelaca na četiri kombinacije, osam boraca na dva lica), Crveni krst i Rajlovac (po deset stražara nasumično od četiri–pet modela), Kraljevo (25 nemačkih strelaca istog modela), Bihać (sedam nasumičnih od četiri partizana) i Jablanica (partizani; dvaput lice sa brkovima).
 
 <a id="ar-37"></a>
 ### AR-37 · Nemački Panhard 178
@@ -128,9 +129,55 @@ Sve 3D scene se predugo učitavaju, a na sporoj vezi igrač odustaje pre Starta 
 
 Izmereno (`npm run load-size`, [TESTING](TESTING.md)), MB pre Starta, posle prelaska zajedničkih animacija u GLB ([OBRADA-3D](OBRADA-3D.md#novi-mixamo-pokret)): Kraljevo 31,3 (modeli 20,6, teksture modela 4,7), Drvar 26 (modeli 15,8, teksture modela 6,9), Oštrelj 23 (modeli 16,2), Crveni krst 15,5 (modeli 8,1, teksture modela 3), Jablanica 13,3, Bihać 11,1, Rajlovac 10,8, Spomenici 4,9; 2D igre do 11,6. Najveći deo su sada modeli. Modeli prelaskom iz FBX u GLB ne dobijaju ništa (5,7 prema 6 MB za četiri najveća).
 
+Najteži modeli i njihove slike pre Starta, u svim 3D scenama (`LOAD_SIZE_FILES=60 npm run load-size`, MB na disku). Vojnici su najveći deo i dele ih mnoge scene, pa svako smanjenje vojnika skraćuje čekanje u većini njih:
+
+| MB | Model | Scene |
+|---:|---|---|
+| 2,9 | [Crveni krst, slika materijala](../assets/models/building/crveni-krst/materials.png) (PNG) | Kraljevo, Crveni krst |
+| 1,8 | [Nemački vojnik](../assets/models/character/soldier/german-soldier/model.fbx) | Kraljevo, Crveni krst, Rajlovac, Drvar, Oštrelj |
+| 1,7 | [Danica](../assets/models/character/soldier/woman-jacket/model.fbx) | Kraljevo, Jablanica, Drvar, Oštrelj, Bihać |
+| 1,7 | [Radnik](../assets/models/character/soldier/resistance-fighter/model.fbx) | Kraljevo, Crveni krst, Jablanica, Drvar, Oštrelj |
+| 1,4 | [Nikoletina](../assets/models/character/soldier/soviet-partisan/model.fbx) | Kraljevo, Jablanica, Drvar, Oštrelj, Bihać |
+| 1,4 | [SS vojnik](../assets/models/character/soldier/nazi/model.fbx) | Kraljevo, Crveni krst, Rajlovac |
+| 1,4 | [Koča](../assets/models/character/soldier/partisan/model.fbx) | Kraljevo, Jablanica, Drvar, Oštrelj, Bihać, Spomenici |
+| 1,3 | [Spratna kuća, tekstura](../assets/models/building/town/storey-house/texture.webp) | Drvar |
+| 1,2 | [Ju 52](../assets/models/aircraft/ju52/model.glb) | Drvar |
+| 1,1 | [SS mitraljezac](../assets/models/character/soldier/german-machine-gunner/model.fbx) | Kraljevo, Crveni krst, Jablanica, Rajlovac, Drvar, Oštrelj, Bihać |
+| 1,1 | [Vojni kamion](../assets/models/vehicle/truck/army-truck/model.fbx) | Kraljevo |
+| 1,1 | [Milka](../assets/models/character/soldier/woman-rebecca/model.fbx) | Jablanica, Drvar, Bihać |
+| 1,0 | [Nacistički oficir](../assets/models/character/soldier/nazi-officer/model.fbx) | Kraljevo, Crveni krst, Rajlovac |
+| 1,0 | [Ruševna zgrada](../assets/models/building/town/ruins-building/ruins-building.fbx) | Drvar |
+| 0,8 | [Opel Blitz](../assets/models/vehicle/truck/opel-blitz/model.glb) | Kraljevo |
+| 0,8 | [Stara kuća, tekstura](../assets/models/building/town/old-house/66.webp) | Drvar, Oštrelj |
+| 0,7 | [Četnik](../assets/models/character/soldier/cetnik/model.fbx) | Kraljevo, Oštrelj |
+
+Modeli sa najviše trouglova, u svim 3D scenama, po modelu (lik ili predmet se u sceni crta onoliko puta koliko ga ima). Sanduk municije i MG 42 imaju više trouglova od većine vojnika:
+
+| Trouglova | Model | Scene |
+|---:|---|---|
+| 13.959 | [Ruševna zgrada](../assets/models/building/town/ruins-building/ruins-building.fbx) | Drvar |
+| 13.382 | [Nikoletina i četnički mitraljezac](../assets/models/character/soldier/soviet-partisan/model.fbx) | Kraljevo, Jablanica, Drvar, Oštrelj, Bihać |
+| 12.390 | [Danica](../assets/models/character/soldier/woman-jacket/model.fbx) | Kraljevo, Jablanica, Drvar, Oštrelj, Bihać |
+| 11.266 | [SS vojnik](../assets/models/character/soldier/nazi/model.fbx) | Kraljevo, Crveni krst, Rajlovac |
+| 10.281 | [SS mitraljezac](../assets/models/character/soldier/german-machine-gunner/model.fbx) | Kraljevo, Crveni krst, Jablanica, Rajlovac, Drvar, Oštrelj |
+| 9.921 | [Radnik](../assets/models/character/soldier/resistance-fighter/model.fbx) | Kraljevo, Crveni krst, Jablanica, Drvar, Oštrelj, Bihać |
+| 9.704 | [Koča](../assets/models/character/soldier/partisan/model.fbx) | Kraljevo, Jablanica, Drvar, Oštrelj, Bihać, Spomenici |
+| 9.548 | [Nacistički oficir](../assets/models/character/soldier/nazi-officer/model.fbx) | Kraljevo, Crveni krst, Rajlovac |
+| 9.061 | [Ju 52](../assets/models/aircraft/ju52/model.glb) | Drvar |
+| 8.490 | [MG 42](../assets/models/weapon/mg-42/model.fbx) | Drvar, Bihać |
+| 8.207 | [He 111](../assets/models/aircraft/heinkel-he-111/model.fbx) | Rajlovac |
+| 8.182 | [Vojni kamion](../assets/models/vehicle/truck/army-truck/model.fbx) | Kraljevo |
+| 8.132 | [Sanduk municije](../assets/models/item/ammunition-box/scene.gltf) | Kraljevo, Drvar, Oštrelj |
+| 7.436 | [Nemački vojnik](../assets/models/character/soldier/german-soldier/model.fbx) | Kraljevo, Crveni krst, Rajlovac, Drvar, Oštrelj |
+| 6.907 | [Brvnara](../assets/models/building/town/cabin/cabin.fbx) | Drvar, Oštrelj |
+| 6.783 | [Mira](../assets/models/character/soldier/woman-suit/model.fbx) | Oštrelj |
+| 6.206 | [Četnik](../assets/models/character/soldier/cetnik/model.fbx) | Kraljevo, Oštrelj |
+| 6.034 | [Magacin Crvenog krsta](../assets/models/building/crveni-krst/storehouse.glb) | Crveni krst |
+
 - [ ] Claude: smanjiti modele i teksture: manje rezolucije tekstura po veličini na ekranu, uklanjanje nekorišćenih delova, manje trouglova gde se ne vidi razlika; izgled prihvaćenog arta ostaje isti ([ART](ART.md)).
 - [ ] Claude: dinamičko učitavanje modela u scenu: pre Starta samo ono što se vidi u prvom kadru, ostalo u igri pre nego što uđe u vidno polje, sa prostim zamenskim oblikom dok ne stigne; neuspelo učitavanje se pokušava ponovo, ne ruši nivo. Zajednički kod dobija unit test.
 - [ ] Claude: dinamičko učitavanje animacija u sam model, po [EN-02](#en-02).
+
 Istraženo: GitHub Pages šalje fajlove sabijene samo gzip-om, drži ih u kešu pregledača 10 minuta (`max-age=600`), a svako objavljivanje menja oznaku svih fajlova, pa ih igrač tada preuzima ponovo. Nijedan od 164 GLB modela nije sabijen (meshopt, Draco, KTX2). Kraljevo pre Starta učitava 164 JS modula (2,9 MB) u lancu do 8 nivoa, a [ammo.js](../libs/ammo.js) (1,9 MB) se uvozi odmah preko [fizike](../core3d/physics/index.js). Redom po dobitku prema ceni, svaka mera se meri pre i posle:
 
 - [ ] Claude: `load-size` meri i bajtove koje igrač stvarno preuzme, sabijene gzip-om (StuG: 2,26 MB na disku, 0,65 MB preko mreže); sve procene ispod se računaju po njima.

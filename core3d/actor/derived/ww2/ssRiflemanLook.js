@@ -49,6 +49,13 @@ export const dressSSRiflemanOf = soldierDress(pictures('feldgrau'), { insignia, 
  */
 export default dressSSRiflemanOf({ unit: prinzEugen })
 
+/** His faces besides his model's own, drawn over its face, of any uniform (owner, 2026-12-03). */
+export const ssRiflemanFaces = Object.fromEntries([['cleanShaven', 'clean-shaven'], ['mature', 'face-mature'],
+  ['young', 'face-young']].map(([name, picture]) => [name, { 'mat_17-322DF360.jpg': `nazi/faces/${picture}.webp` }]))
+
+/** His dress of the games with each of his faces, his own first, for a level to give in turn. */
+export const ssRiflemanDresses = [undefined, ...Object.values(ssRiflemanFaces)].map(face => dressSSRiflemanOf({ unit: prinzEugen, face }))
+
 /**
  * The SS rifleman's figure in the same greatcoat and his helmet's cover in the SS plane tree pattern, Platanen, as the
  * gunner's smock (owner, 2026-12-03), with the badges of a unit, by the unit: but for those of his collar none, as the

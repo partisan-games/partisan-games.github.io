@@ -43,6 +43,7 @@ import CoverSoldierModel, { coverSoldiers, flash, modelsOf as soldierModels } fr
 import makeBomber, { bombers, modelsOf as bomberModels } from '/core3d/actor/soldiers/Bomber.js'
 import makeMiner, { modelsOf as minerModels } from '/core3d/actor/soldiers/Miner.js'
 import { dressRiflemanOf, dressRiflemanSplinterOf, riflemanFaces } from '/core3d/actor/derived/ww2/GermanSoldier.js'
+import { chetnikFaces } from '/core3d/actor/derived/ww2/Chetnik.js'
 import { mountainTroops } from '/core3d/actor/derived/ww2/heerUnits.js'
 import { loadPixelArt } from '/core3d/assets/pixelArt.js'
 import LineCover, { lineCovers, models as coverModels } from '/core3d/actor/buildings/LineCover.js'
@@ -253,6 +254,8 @@ const germanDressOf = index => {
     Object.values(riflemanFaces).map(face => dress({ unit: mountainTroops, face })))
   return germanDresses[index % germanDresses.length]
 }
+/** The Chetniks of the ambushes, each in turn with his own face, the younger or the leaner, so no two neighbours look alike. */
+const chetnikDresses = [undefined, chetnikFaces.young, chetnikFaces.lean]
 /** How high the part of a cover of `kind` that stops a round reaches, which a man crouched behind it is hidden by. */
 const shelterOf = kind => Math.max(0, ...lineCovers[kind].parts.filter(({ stops }) => stops).map(({ top }) => top * lineCovers[kind].high))
 /** Where the camera stands and what it looks at, each second of its shots before the train leaves. */
@@ -337,6 +340,7 @@ export default class OstreljScene extends Scene3D {
     /** The station's waves: the next to come, the seconds until it does once the last has fallen, and the last's men. */
     this.station = { next: 0, lull: 0, enemies: [] }
     this.germans = 0
+    this.chetniks = 0
     /** How many enemies have fallen. */
     this.felled = 0
     /** The groups that have opened fire, whose side a rider has yet to call out. */
@@ -1128,8 +1132,9 @@ export default class OstreljScene extends Scene3D {
       const body = new FrontSoldier({ x, z, groundAt, firearm })
       body.goal = { x, z, cover: shelterOf(man.cover) }
       body.inCover = true
-      const soldier = man.soldier ? coverSoldiers[man.soldier]
-        : { ...coverSoldiers.german, dress: germanDressOf(this.germans++) }
+      const soldier = man.soldier === 'chetnik'
+        ? { ...coverSoldiers.chetnik, dress: chetnikDresses[this.chetniks++ % chetnikDresses.length] }
+        : man.soldier ? coverSoldiers[man.soldier] : { ...coverSoldiers.german, dress: germanDressOf(this.germans++) }
       const fighter = new CoverFighter(body, { targets: this.defenders, range: ostrelj.enemyRange, ...fight,
         sees: (body, target) => this.sees(body, target), clearShot: (body, target) => this.clearShot(body, target) })
       Object.assign(enemy, { body, parts: [new CoverSoldierModel(body, { ...looks, soldier })], controllers: [fighter],

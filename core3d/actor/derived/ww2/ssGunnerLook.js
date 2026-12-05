@@ -12,10 +12,11 @@ const face = name => maps([
 ])
 
 /**
- * The faces a level can give him (owner, 2026-12-03): his first, of his model's own, and his second, which he has unless
- * a level gives him another.
+ * The faces a level can give him (owner, 2026-12-03): his first, of his model's own, his second, which he has unless
+ * a level gives him another, and the younger third, with the second's eyes, as his pictures have them.
  */
-export const gunnerFaces = { first: face(''), second: face('-new-identity') }
+export const gunnerFaces = { first: face(''), second: face('-new-identity'),
+  young: maps([['3359EFA0', 'german-heavy-pixel-art/face-young', [6]]]) }
 
 /**
  * His pictures, by the materials that show them: his second face and his bag redrawn as pixel art (owner, 2026-12-03),
@@ -64,6 +65,10 @@ export const dressSSGunnerOf = soldierDress(pictures('feldgrau'), { insignia, ta
  * unless a level or a look of the catalog dresses him otherwise.
  */
 export default dressSSGunnerOf({ unit: prinzEugen })
+
+/** His dress of the games with each of his faces, his second first, for a level to give in turn. */
+export const ssGunnerDresses = [undefined, gunnerFaces.first, gunnerFaces.young]
+  .map(face => dressSSGunnerOf({ unit: prinzEugen, face }))
 
 /**
  * The SS gunner's figure in his smock and helmet cover in the SS plane tree pattern, Platanen, over his feldgrau

@@ -95,25 +95,55 @@ function paintCockade(material) {
   }
 }
 
-let faceMap
-function paintFace(material) {
-  if (!faceMap) {
-    faceMap = new TextureLoader().load(assets.models + 'character/soldier/soviet-partisan/chetnik-face.svg')
-    faceMap.colorSpace = SRGBColorSpace
+/** The pictures painted over his face, each loaded once: sharp, as pixel art, or smooth. */
+const paintings = new Map()
+function painting(file, sharp = false) {
+  if (!paintings.has(file)) {
+    const map = new TextureLoader().load(assets.models + 'character/soldier/soviet-partisan/' + file)
+    map.colorSpace = SRGBColorSpace
+    if (sharp) {
+      map.magFilter = NearestFilter
+      map.minFilter = NearestMipmapLinearFilter
+    }
+    paintings.set(file, map)
   }
+  return paintings.get(file)
+}
+
+/** His other faces, drawn in pixel art over the skin of his face, on either of his looks; a level gives them in turn. */
+export const subaraFaces = { angular: 'cetnik-faces/face-angular.webp', full: 'cetnik-faces/face-full.webp' }
+
+/**
+ * Paints the face rectangle of his atlas over: with `face`, one of `subaraFaces`, if he has another, and over it with
+ * his `hair` and beard, which his own atlas has not and his pixel art has drawn in.
+ */
+function paintFace(material, { face, hair = true } = {}) {
   const paintUniform = material.onBeforeCompile
   material.onBeforeCompile = shader => {
     paintUniform(shader)
-    shader.uniforms.chetnikFace = { value: faceMap }
-    shader.fragmentShader = 'uniform sampler2D chetnikFace;\n' + shader.fragmentShader.replace('diffuseColor *= sampledDiffuseColor;', /* glsl */ `
+    const hairMap = painting('chetnik-face.svg')
+    // one program for every figure: what each shows is in its uniforms
+    Object.assign(shader.uniforms, {
+      chetnikHair: { value: hairMap }, chetnikHairShown: { value: hair },
+      chetnikFace: { value: face ? painting(face, true) : hairMap }, chetnikFaceShown: { value: Boolean(face) },
+    })
+    shader.fragmentShader = `uniform sampler2D chetnikHair;
+uniform bool chetnikHairShown;
+uniform sampler2D chetnikFace;
+uniform bool chetnikFaceShown;
+` + shader.fragmentShader.replace('diffuseColor *= sampledDiffuseColor;', /* glsl */ `
       vec2 atlasPixel = atlas * 2048.0;
       vec2 face = atlasPixel - vec2(620.0, 570.0);
       vec2 nape = atlasPixel - vec2(1400.0, 34.0);
       bool onFace = all(greaterThanEqual(face, vec2(0.0))) && all(lessThan(face, vec2(560.0, 540.0)));
       bool onNape = all(greaterThanEqual(nape, vec2(0.0))) && all(lessThan(nape, vec2(190.0, 135.0)));
-      if (onFace || onNape) {
+      if (chetnikFaceShown && onFace) {
+        vec4 skin = texture2D(chetnikFace, vec2(face.x / 560.0, 1.0 - face.y / 540.0));
+        sampledDiffuseColor.rgb = mix(sampledDiffuseColor.rgb, skin.rgb, skin.a);
+      }
+      if (chetnikHairShown && (onFace || onNape)) {
         vec2 paintedUv = (onNape ? nape + vec2(0.0, 540.0) : face) / vec2(560.0, 675.0);
-        vec4 hair = texture2D(chetnikFace, vec2(paintedUv.x, 1.0 - paintedUv.y));
+        vec4 hair = texture2D(chetnikHair, vec2(paintedUv.x, 1.0 - paintedUv.y));
         sampledDiffuseColor.rgb = mix(sampledDiffuseColor.rgb, hair.rgb, hair.a);
       }
       diffuseColor *= sampledDiffuseColor;
@@ -144,20 +174,21 @@ function prepareSubara(figure) {
   return skin
 }
 
-function dressWithSubara(figure) {
-  paintFace(prepareSubara(figure).material)
-}
+/** His dress in his šubara, with `face`, one of `subaraFaces`, or his own. */
+export const dressSubaraOf = face => figure => paintFace(prepareSubara(figure).material, { face })
 
-export function subaraLooks(figure, scope) {
+/** His looks, his own or his pixel art as `enabled` asks, both with `face`, one of `subaraFaces`, or his own. */
+export function subaraLooks(figure, scope, face) {
   const skin = prepareSubara(figure)
   const original = skin.material
   const paintUniform = original.onBeforeCompile
-  paintFace(original)
+  paintFace(original, { face })
   let pixel
   return enabled => {
     if (enabled && !pixel) {
       pixel = original.clone()
       pixel.onBeforeCompile = paintUniform
+      paintFace(pixel, { face, hair: false })
       pixel.map = outfitTexture('soviet-partisan/cetnik-subara-pixel-art.webp', original.map, new Map())
       pixel.map.magFilter = NearestFilter
       pixel.map.minFilter = NearestMipmapLinearFilter
@@ -173,6 +204,6 @@ export function subaraLooks(figure, scope) {
 const heldMG34 = { ...mg34, hold: { ...mg34.hold, shift: machineGunShift } }
 
 /** Nikoletina with the older MG 34 in place of his MG 42, held as he holds his. */
-export const description = armedWith({ ...nikoletina, model: sovietPartisanModel, dress: dressWithSubara }, heldMG34)
+export const description = armedWith({ ...nikoletina, model: sovietPartisanModel, dress: dressSubaraOf() }, heldMG34)
 
 export const models = modelsOf([description])

@@ -1244,8 +1244,9 @@ test('the second Chetnik wears a fur cap and uses hair and beard textures on the
   assert.match(hatShader.fragmentShader, /if \(vCockadeFront > 0\.0 &&/)
   const shader = { ...THREE.ShaderLib.phong, uniforms: {} }
   skin.material.onBeforeCompile(shader)
-  assert.match(shader.uniforms.chetnikFace.value.name, /chetnik-face\.svg$/)
-  assert.match(shader.fragmentShader, /if \(onFace \|\| onNape\)/)
+  assert.match(shader.uniforms.chetnikHair.value.name, /chetnik-face\.svg$/)
+  assert.equal(shader.uniforms.chetnikHairShown.value, true)
+  assert.equal(shader.uniforms.chetnikFaceShown.value, false, 'his own face')
   assert.match(shader.fragmentShader, /mix\(sampledDiffuseColor\.rgb, hair\.rgb, hair\.a\)/)
   const original = skin.material
   const { geometry, skeleton } = skin
@@ -1261,7 +1262,7 @@ test('the second Chetnik wears a fur cap and uses hair and beard textures on the
   const pixelShader = { ...THREE.ShaderLib.phong, uniforms: {} }
   pixel.onBeforeCompile(pixelShader)
   assert.deepEqual(pixelShader.uniforms.nikoletinaWool, shader.uniforms.nikoletinaWool)
-  assert.equal(pixelShader.uniforms.chetnikFace, undefined)
+  assert.equal(pixelShader.uniforms.chetnikHairShown.value, false, 'his pixel art has his hair and beard drawn in')
   stage.setLook(story.looks[0].value)
   assert.equal(skin.material, original)
   assert.equal(cleanups.length, 1)
