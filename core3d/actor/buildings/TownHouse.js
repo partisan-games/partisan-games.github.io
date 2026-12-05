@@ -2,7 +2,8 @@ import { loadedModel } from '/core3d/assets/models.js'
 
 /**
  * The houses and ruins of a small town of the 1940s, each `height` metres from its ground to its ridge or broken top;
- * the models come all of one size, so this gives them theirs. One `obj` comes with its materials beside it.
+ * the models come all of one size, so this gives them theirs. One `obj` comes with its materials beside it; one with
+ * `alphaTest` has parts drawn as a picture on a card, as the ruin's balcony rail, shown only where the picture is.
  */
 export const townHouses = {
   'rock-house': { name: 'Kamena kuća', height: 5.5 },
@@ -17,15 +18,16 @@ export const townHouses = {
   apartment: { name: 'Stambena zgrada', height: 13 },
   'european-building': { name: 'Gradska zgrada', height: 13 },
   cabin: { name: 'Brvnara', height: 5 },
-  'ruins-building': { name: 'Ruševina zgrade', height: 9 },
+  'ruins-building': { name: 'Ruševina zgrade', height: 9, alphaTest: .5 },
   'ruined-building': { name: 'Porušena kuća', height: 6 },
 }
 
 /** What to load for one `kind` of `townHouses`. */
 export function modelOf(kind) {
-  const { height, obj } = townHouses[kind]
+  const { height, obj, alphaTest } = townHouses[kind]
   const path = `building/town/${kind}/${kind}`
-  const model = { file: `${path}.${obj ? 'obj' : 'fbx'}`, size: height, fitVisible: true, receiveShadow: true }
+  const model = { file: `${path}.${obj ? 'obj' : 'fbx'}`, size: height, fitVisible: true, receiveShadow: true,
+    ...alphaTest && { alphaTest } }
   return obj ? { ...model, mtl: `${path}.mtl` } : model
 }
 

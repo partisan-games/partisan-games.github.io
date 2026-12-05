@@ -130,7 +130,7 @@ function armyGroupOf(kind, story) {
  * partisans and the Germans (owner, 2026-11-30); each level of the tree follows it, and a name it lacks comes after.
  */
 const sectionOrder = ['Vojnici', 'Partizani', 'Nemci', 'Četnici', 'Italijani', 'Bočno', 'Spreda', 'Odozgo',
-  'Tenkovi', 'Oklopna vozila', 'Vozila', 'Kamioni', 'Automobili', 'Motocikli', 'Vozovi', 'Avioni', 'Brodovi', 'Artiljerija', 'Oružje', 'Scenografija', 'Zgrade', 'Kuće grada',
+  'Tenkovi', 'Oklopna vozila', 'Vozila', 'Kamioni', 'Automobili', 'Motocikli', 'Vozovi', 'Avioni', 'Brodovi', 'Artiljerija', 'Oružje', 'Scenografija', 'Zgrade', 'Kuće grada', 'Ruine', 'Spomenici',
   'Ograde i kapije', 'Zakloni', 'Tragovi rata', 'Olupine', 'Pali borci', 'Krv', 'Predmeti', 'Drveće', 'Teren', 'Efekti']
 const rank = title => (index => index < 0 ? sectionOrder.length : index)(sectionOrder.indexOf(title))
 

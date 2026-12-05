@@ -10,8 +10,7 @@ and chrome, its tyres reaching in to its hubcaps. The historical paints are a li
 38(t) and Fw 190 have their pictures as their paint, not as a glow over black; the T-34-85 shows its wheels, pictures
 on squares, without the corners that stuck out of its tracks, the T-26 its red streaks in 4BO, all but its star, the
 narrow-gauge locomotive its turquoise cab in the green of the museum's Proleterka, the
-BA-64 its snow, the wooden wagon weathered brown boards, and the detailed Panzer III a Dunkelgrau picture. The SketchUp export, the ammunition box, loses the
-lines their author drew over every edge. The Kubelwagen and the Panzer III, painted anew from the exports, get the
+BA-64 its snow, the wooden wagon weathered brown boards, and the detailed Panzer III a Dunkelgrau picture. The Kubelwagen and the Panzer III, painted anew from the exports, get the
 shade of their corners baked anew (scripts/fbx-bake-occlusion.py), and the detailed Panzer III its markings
 (scripts/glb-decals.py), as does the Panhard 178, which loses its French roundels for the German crosses.
 
@@ -32,7 +31,6 @@ from scipy import ndimage
 ORIGINAL = '5c85b7d4'
 KUBELWAGEN = 'assets/models/vehicle/kubelwagen.fbx'
 GLOWING = ['assets/models/tank/panzer-38t/model.glb', 'assets/models/aircraft/focke-wulf-fw-190/model.glb']
-AMMUNITION_BOX = 'assets/models/item/ammunition-box/scene.gltf'
 PANZER_III = 'assets/models/tank/panzer-III.fbx'
 
 spec = importlib.util.spec_from_file_location('fbx_patch', 'scripts/fbx-patch.py')
@@ -243,8 +241,6 @@ def paint_panzer_iii():
     tank.save()
 
 
-# glTF models exported from SketchUp: their meshes, and lines the author drew over every edge
-
 def read_glb(data):
     length = struct.unpack_from('<I', data, 12)[0]
     gltf = json.loads(data[20:20 + length])
@@ -268,50 +264,6 @@ def write_glb(path, gltf, binary):
     chunk = lambda data, kind: struct.pack('<II', len(data), kind) + data
     body = chunk(text, 0x4E4F534A) + chunk(binary, 0x004E4942)
     open(path, 'wb').write(b'glTF' + struct.pack('<II', 2, 12 + len(body)) + body)
-
-
-def without_lines(gltf, binary):
-    """The model without its line meshes, and without the accessors, materials and bytes only they used."""
-    lines = {i for i, mesh in enumerate(gltf['meshes']) if all(p.get('mode', 4) == 1 for p in mesh['primitives'])}
-    meshes = [i for i in range(len(gltf['meshes'])) if i not in lines]
-    for node in gltf['nodes']:
-        if node.get('mesh') in lines:
-            del node['mesh']
-        elif 'mesh' in node:
-            node['mesh'] = meshes.index(node['mesh'])
-    gltf['meshes'] = [gltf['meshes'][i] for i in meshes]
-    primitives = [p for mesh in gltf['meshes'] for p in mesh['primitives']]
-    used = sorted({p['material'] for p in primitives})
-    gltf['materials'] = [gltf['materials'][i] for i in used]
-    kept = sorted({a for p in primitives for a in [*p['attributes'].values(), p['indices']]})
-    for p in primitives:
-        p['material'] = used.index(p['material'])
-        p['attributes'] = {k: kept.index(a) for k, a in p['attributes'].items()}
-        p['indices'] = kept.index(p['indices'])
-    gltf['accessors'] = [gltf['accessors'][i] for i in kept]
-    packed, size = b'', {5126: 4, 5125: 4, 5123: 2, 5121: 1}
-    for v, view in enumerate(gltf['bufferViews']):
-        start, data = len(packed), b''
-        if any(image.get('bufferView') == v for image in gltf.get('images', [])):
-            data = binary[view.get('byteOffset', 0):view.get('byteOffset', 0) + view['byteLength']]
-        for a in sorted((a for a in gltf['accessors'] if a['bufferView'] == v), key=lambda a: a.get('byteOffset', 0)):
-            length = a['count'] * size[a['componentType']] * {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}[a['type']]
-            assert view.get('byteStride', length // a['count']) == length // a['count'], 'interleaved'
-            offset = view.get('byteOffset', 0) + a.get('byteOffset', 0)
-            a['byteOffset'] = len(data)
-            data += binary[offset:offset + length]
-        view.update(byteOffset=start, byteLength=len(data))
-        packed += data + b'\0' * (-len(data) % 4)
-    gltf['buffers'][0]['byteLength'] = len(packed)
-    return gltf, packed
-
-
-def ammunition_box_without_lines():
-    gltf = json.loads(original(AMMUNITION_BOX))
-    bin_path = AMMUNITION_BOX.rsplit('/', 1)[0] + '/' + gltf['buffers'][0]['uri']
-    gltf, binary = without_lines(gltf, original(bin_path))
-    open(bin_path, 'wb').write(binary)
-    open(AMMUNITION_BOX, 'w', encoding='utf-8', newline='\n').write(json.dumps(gltf, indent=2))
 
 
 def lit_pictures():
@@ -597,7 +549,6 @@ def set_colours():
 
 if __name__ == '__main__':
     paint_kubelwagen()
-    ammunition_box_without_lines()
     lit_pictures()
     round_wheels()
     t26_without_red()

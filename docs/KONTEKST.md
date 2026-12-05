@@ -16,6 +16,8 @@ U svakom nivou u kom se bore partizani oko 20–25% boraca su žene (vlasnik), u
 
 Novi akteri ulaze tek na izričit izbor vlasnika. Battle for Krupanj ne dobija nove aktere, a Uprising in Montenegro i Syrmian Front ostaju fino podešeni dvoboji. Nove frontalne likove vlasnik prvo bira u katalogu; frontalnu pešadiju dele Battle of the Neretva i Liberation of Belgrade, a godišnje doba ograničava izbor po nivou (šinjel je samo zimski).
 
+**Redosled na naslovnoj.** War Games idu hronološki, po godini i mesecu događaja iz [ISTORIJA](ISTORIJA.md) (vlasnik); igra bez potvrđenog meseca stoji gde joj okvir to dopušta, dok ga ne dobije ([UI-03](PLAN.md#ui-03)).
+
 ### Istorija u igri
 
 Istorija je izvor ideja i ukus igre, ne presudno merilo izbora. Oružje koje su imali Nemci mogli su imati i partizani, kao plen; takav izbor se ne naziva anahronizmom ni slobodom igre, a mesto i vreme nivoa ne pomeraju se da bi neprijatelji ili oružje odgovarali zapisu. Realnija mogućnost ulazi u PLAN kao otvorena ideja. Izgled i boje i dalje prate istoriju.

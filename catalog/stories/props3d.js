@@ -4,6 +4,8 @@ import Stage3D from '../Stage3D.js'
 import * as campModule from '/core3d/actor/buildings/CampProp.js'
 import Church, * as churchModule from '/core3d/actor/buildings/Church.js'
 import DrvarProp, * as drvarModule from '/core3d/actor/buildings/DrvarProp.js'
+import Ruin, * as ruinModule from '/core3d/actor/buildings/Ruin.js'
+import Spomenik, * as spomenikModule from '/core3d/actor/buildings/Spomenik.js'
 import FacadeHouse, * as facadeModule from '/core3d/actor/buildings/FacadeHouse.js'
 import Milutin, * as monumentModule from '/core3d/actor/buildings/Milutin.js'
 import { requestModels } from '/core3d/assets/models.js'
@@ -58,7 +60,7 @@ const church = {
 
 const milutin = {
   id: 'kraljevo-milutin', name: 'Spomenik ratnicima', game: gameTitles('kraljevo'), block: monumentModule, stage: Stage3D,
-  catalogGroup: ['Scenografija', 'Zgrade'],
+  catalogGroup: ['Scenografija', 'Spomenici'],
   create: async stage => {
     await requestModels(monumentModule.models)
     const block = new Milutin()
@@ -162,9 +164,10 @@ const facadeHouse = {
 
 /** The houses and ruins of a small town, each alone; they stand in Drvar, unless named here. */
 const townGames = { 'kraljevo-court': gameTitles('kraljevo') }
+const townRuins = ['ruins-building', 'ruined-building']
 const town = Object.entries(townHouseModule.townHouses).map(([kind, { name }]) => ({
   id: `grad-${kind}`, name, game: townGames[kind] ?? gameTitles('drvar'), block: townHouseModule, stage: Stage3D,
-  catalogGroup: ['Scenografija', 'Kuće grada'],
+  catalogGroup: ['Scenografija', townRuins.includes(kind) ? 'Ruine' : 'Kuće grada'],
   create: async stage => {
     await requestModels([townHouseModule.modelOf(kind)])
     const block = new TownHouse(kind)
@@ -203,10 +206,34 @@ const trees = Object.entries(treeModule.trees).map(([kind, { name, model }]) => 
 
 const ruins = Object.entries(drvarModule.drvarProps).map(([kind, { name, model }]) => ({
   id: `drvar-${kind}`, name, game: gameTitles('drvar'), block: drvarModule, stage: Stage3D,
-  catalogGroup: ['Scenografija', 'Tragovi rata'],
+  catalogGroup: ['Scenografija', 'Ruine'],
   create: async stage => {
     await requestModels([model])
     const block = new DrvarProp(kind)
+    stage.add(block)
+    return block
+  },
+}))
+
+/** The monuments of the monuments tour, each alone. */
+const spomenici = Object.entries(spomenikModule.spomenici).map(([kind, { name, model }]) => ({
+  id: `spomenik-${kind}`, name, game: 'Yugoslav Spomeniks Tour', block: spomenikModule, stage: Stage3D,
+  catalogGroup: ['Scenografija', 'Spomenici'],
+  create: async stage => {
+    await requestModels([model])
+    const block = new Spomenik(kind)
+    stage.add(block)
+    return block
+  },
+}))
+
+/** The ruins in reserve, each alone. */
+const reserveRuins = Object.entries(ruinModule.ruins).map(([kind, { name, model }]) => ({
+  id: `ruina-${kind}`, name, game: 'Zajednička biblioteka', block: ruinModule, stage: Stage3D,
+  catalogGroup: ['Scenografija', 'Ruine'],
+  create: async stage => {
+    await requestModels([model])
+    const block = new Ruin(kind)
     stage.add(block)
     return block
   },
@@ -313,4 +340,4 @@ const grenades = [
   },
 }))
 
-export const props = [...camp, church, milutin, partisanCap, ...guns, ...grenades, sandbags, ...lineCovers, barricade, wireFence, sandbagWall, concreteWall, facadeHouse, ...town, ...debris, ...trees, ...ruins, ...trains, ...ships, ...guns3d]
+export const props = [...camp, church, milutin, partisanCap, ...guns, ...grenades, sandbags, ...lineCovers, barricade, wireFence, sandbagWall, concreteWall, facadeHouse, ...town, ...debris, ...trees, ...ruins, ...reserveRuins, ...spomenici, ...trains, ...ships, ...guns3d]

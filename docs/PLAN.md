@@ -7,7 +7,7 @@ Trajni spisak otvorenih poslova i ideja, bez istorije: urađena stavka se briše
 | | **[TODO](#todo)** | | | |
 | 1 | [IG-47](#ig-47) | Oštrelj: posle ukrcavanja igrač brani voz za protivavionskim topom | Claude, Codex | 🔄 In progress |
 | 2 | [IG-42](#ig-42) | Razraditi scenu Bihać Republic | Vlasnik, Claude | 📋 TODO |
-| 3 | [IG-43](#ig-43) | Razraditi scenu Spomenici | Vlasnik, Claude | 📋 TODO |
+| 3 | [IG-43](#ig-43) | Spomenici kao virtuelni muzej na otvorenom: raspored, novi spomenici, kretanje i pasoš posetioca | Vlasnik, Claude | 📋 TODO |
 | 4 | [IG-44](#ig-44) | Razraditi scenu physics-vehicle | Vlasnik, Claude | 📋 TODO |
 | 5 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
 | 6 | [AR-31](#ar-31) | Pop Vlado precrtan po uzoru, Vladi Zečeviću | Vlasnik | 🔄 In progress |
@@ -18,8 +18,12 @@ Trajni spisak otvorenih poslova i ideja, bez istorije: urađena stavka se briše
 | 11 | [EN-02](#en-02) | Animacije se učitavaju po potrebi, nekoliko sekundi pre upotrebe, i na sporoj vezi | Claude | 📋 TODO |
 | 12 | [EN-03](#en-03) | Sve 3D scene se učitavaju brže: manji modeli i teksture, modeli i animacije po potrebi | Claude | 📋 TODO |
 | 13 | [KT-02](#kt-02) | Katalog: snimak modela bez bočnih prozora, možda i video | Claude | 📋 TODO |
+| 14 | [UI-02](#ui-02) | Naslovna: oznaka 2D ili 3D za svaku igru, kao oznaka 2P | Claude | 📋 TODO |
+| 15 | [UI-03](#ui-03) | Naslovna: mesec događaja za četiri igre bez njega | Vlasnik, Claude | 📋 TODO |
+| 16 | [KT-03](#kt-03) | Katalog: MG 42 detaljan se briše, svuda se koristi obični MG 42 | Claude | 📋 TODO |
+| 17 | [KT-04](#kt-04) | Katalog: rangiran spisak modela koji nisu potrebni za Drugi svetski rat u Jugoslaviji | Claude | 📋 TODO |
 | | **[Mobilno testiranje](#mobilno)** | | | |
-| 14 | [MO-09](#mo-09) | Kraljevo i Crveni krst: brži početak na sporoj vezi | Claude | 📋 TODO |
+| 18 | [MO-09](#mo-09) | Kraljevo i Crveni krst: brži početak na sporoj vezi | Claude | 📋 TODO |
 
 <a id="todo"></a>
 ## TODO
@@ -55,7 +59,37 @@ Scena iz grupe Others na naslovnoj ([scena](../scenes/bihac/), [kontekst](KONTEK
 <a id="ig-43"></a>
 ### IG-43 · Scena Spomenici
 
-Scena iz grupe Others na naslovnoj ([scena](../scenes/spomeniks/)); obim dorade dogovara vlasnik.
+Scena iz grupe Others na naslovnoj ([scena](../scenes/spomeniks/)) postaje virtuelni muzej na otvorenom, u kom posetilac obilazi najpoznatije jugoslovenske spomenike (vlasnik). Ispod je predlog; spomenici, tekstovi koje igrač čita i elementi igre čekaju vlasnikovu odluku.
+
+**Prostor.** Scena već stoji na reljefu Jugoslavije ([yu-crop](../assets/images/heightmaps/yu-crop.png)), pa svaki spomenik stoji na svom približnom geografskom mestu, a razmak se sabija toliko da hod od jednog do drugog traje 20–40 s. Svaki spomenik ima svoj uređen plato sa ambijentom svog kraja; između njih vodi staza (pojas tla druge boje), sa putokazima i daljinom do sledećeg.
+
+**Spomenici.** Već ih imamo pet ([Spomenik.js](../core3d/actor/buildings/Spomenik.js)); predlog za nove ide redom, od najprostijeg za izradu:
+
+| Spomenik | Mesto i godina | Ambijent platoa | Izrada |
+|---|---|---|---|
+| Kosmaj (imamo) | Kosmaj, 1971 | proplanak u listopadnoj šumi | — |
+| Kadinjača (imamo) | kod Užica, 1979 | kamenita kosa, borovi | — |
+| Podgarić (imamo) | Moslavačka gora, 1967 | livada na blagom brdu | — |
+| Ilirska Bistrica (imamo) | Slovenija, 1965 | kraški kamen, suva trava | — |
+| Kosovska Mitrovica (imamo) | Kosovo, 1973 | brdo iznad grada | — |
+| Tjentište | dolina Sutjeske, 1971 | kanjon, Maglić u pozadini, bukova šuma | dva rasečena kamena bloka: prost model iz Blender skripta |
+| Kozara (Mrakovica) | Kozara, 1972 | krug proplanka u gustoj šumi | prsten uspravnih stubova sa prorezima: prost |
+| Kameni cvet | Jasenovac, 1966 | ravna livada uz Savu, vrbe, staza od železničkih pragova | ljuska cveta: srednje teško |
+| Makedonium | Kruševo, 1974 | brdo iznad varoši | kupola sa staklenim „očima”: srednje |
+| Petrova gora | Kordun, 1981 | vrh šumovite gore, magla | zakrivljena zgrada obložena limom: srednje |
+| Bubanj | Niš, 1963 | park sa stazom | tri pesnice: teško, možda kasnije |
+
+**Kretanje.** Hod iz trećeg lica, kao sada, i trk; mapa muzeja (dugme) sa stanicama, na koju se klikne i posetilac se prebaci do platoa. Kada posetilac stigne na plato, kamera jednom kratko obiđe spomenik, pa vraća kontrolu.
+
+**Elementi igre.** Pasoš posetioca: pečat za svaki obiđen spomenik (zadrška na platou), brojač „3/11” i završni ekran kad su svi obiđeni. Kartica na platou: ime, mesto, godina, autor i događaj kome je posvećen, iz [texts.js](../scenes/texts.js). Foto režim: bez interfejsa, slobodna kamera.
+
+**Animacije i ambijent.** Zastave već vijore; dodati ptice nad šumom, oblake koji se kreću, maglu u dolinama, počasnu stražu na ulazu (postojeći pozdrav) i klizač za doba dana ispod.
+
+- [ ] Vlasnik: izbor novih spomenika i redosled izrade; tekstovi kartica i pečata pre ulaska u igru.
+- [ ] Claude: podaci spomenika na jednom mestu (mesto na reljefu, plato, ambijent) u [Spomenik.js](../core3d/actor/buildings/Spomenik.js), raspored platoa i staza na reljefu, putokazi.
+- [ ] Claude: novi spomenici redom iz tabele, svaki kao model sa README-om i pričom u katalogu ([Spomenici](http://localhost:8080/pages/catalog.html#3d/scenografija/spomenici/spomenik-na-kosmaju)).
+- [ ] Claude: mapa muzeja sa prelaskom do stanice, kratak obilazak kamerom, pasoš sa pečatima i završni ekran.
+- [ ] Claude: ambijent svakog platoa (drveće, kamen, trava, magla) i animacije (ptice, oblaci, straža).
 
 - [ ] Ideja (vlasnik): klizač za doba dana i vreme, jer betonski spomenici menjaju karakter sa svetlom: zlatni sat sa dugim senkama po betonu, gusta magla iz koje spomenik izranja, noć sa reflektorom odozdo i zvezdama.
 
@@ -120,52 +154,47 @@ Animacije lika se sada učitavaju zajedno sa njegovim modelom ([withClips](../co
 
 Sve 3D scene se predugo učitavaju, a na sporoj vezi igrač odustaje pre Starta (vlasnik). Konkretni slučajevi su Kraljevo i Crveni krst ([MO-09](#mo-09)); animacije po potrebi vodi [EN-02](#en-02).
 
-Izmereno (`npm run load-size`, [TESTING](TESTING.md)), MB pre Starta, posle prelaska zajedničkih animacija u GLB ([OBRADA-3D](OBRADA-3D.md#novi-mixamo-pokret)): Kraljevo 31,3 (modeli 20,6, teksture modela 4,7), Drvar 26 (modeli 15,8, teksture modela 6,9), Oštrelj 23 (modeli 16,2), Crveni krst 15,5 (modeli 8,1, teksture modela 3), Jablanica 13,3, Bihać 11,1, Rajlovac 10,8, Spomenici 4,9; 2D igre do 11,6. Najveći deo su sada modeli. Modeli prelaskom iz FBX u GLB ne dobijaju ništa (5,7 prema 6 MB za četiri najveća).
+Izmereno (`npm run load-size`, [TESTING](TESTING.md)), MB pre Starta, posle olakšanja FBX modela, slika zgrada, skrivenih strana i decimacije Nikoletine ([OBRADA-3D](OBRADA-3D.md#obavezne-optimizacije)): Kraljevo 22,3 (bilo 31,3), Oštrelj 14,7 (23), Drvar 13,7 (26), Crveni krst 10,3 (15,5), Jablanica 9,6 (13,3), Rajlovac 8,5 (10,8), Bihać 8,4 (11,1), Spomenici 4,7 (4,9); 2D igre do 11,6. Jablanica i Bihać sada učitavaju i Radnika, Partizana lowpoly i Danicu, pa su teže nego pri prošlom merenju (7,4). Najveći deo su i dalje modeli likova.
 
-Najteži modeli i njihove slike pre Starta, u svim 3D scenama (`LOAD_SIZE_FILES=60 npm run load-size`, MB na disku). Vojnici su najveći deo i dele ih mnoge scene, pa svako smanjenje vojnika skraćuje čekanje u većini njih:
+Najteži modeli pre Starta, u svim 3D scenama (`LOAD_SIZE_FILES=40 npm run load-size`, MB na disku, posle olakšanja). Vojnici su najveći deo i dele ih mnoge scene:
 
 | MB | Model | Scene |
 |---:|---|---|
-| 2,9 | [Crveni krst, slika materijala](../assets/models/building/crveni-krst/materials.png) (PNG) | Kraljevo, Crveni krst |
-| 1,8 | [Nemački vojnik](../assets/models/character/soldier/german-soldier/model.fbx) | Kraljevo, Crveni krst, Rajlovac, Drvar, Oštrelj |
-| 1,7 | [Danica](../assets/models/character/soldier/woman-jacket/model.fbx) | Kraljevo, Jablanica, Drvar, Oštrelj, Bihać |
-| 1,7 | [Radnik](../assets/models/character/soldier/resistance-fighter/model.fbx) | Kraljevo, Crveni krst, Jablanica, Drvar, Oštrelj |
-| 1,4 | [Nikoletina](../assets/models/character/soldier/soviet-partisan/model.fbx) | Kraljevo, Jablanica, Drvar, Oštrelj, Bihać |
-| 1,4 | [SS vojnik](../assets/models/character/soldier/nazi/model.fbx) | Kraljevo, Crveni krst, Rajlovac |
-| 1,4 | [Koča](../assets/models/character/soldier/partisan/model.fbx) | Kraljevo, Jablanica, Drvar, Oštrelj, Bihać, Spomenici |
-| 1,3 | [Spratna kuća, tekstura](../assets/models/building/town/storey-house/texture.webp) | Drvar |
-| 1,2 | [Ju 52](../assets/models/aircraft/ju52/model.glb) | Drvar |
-| 1,1 | [SS mitraljezac](../assets/models/character/soldier/german-machine-gunner/model.fbx) | Kraljevo, Crveni krst, Jablanica, Rajlovac, Drvar, Oštrelj, Bihać |
-| 1,1 | [Vojni kamion](../assets/models/vehicle/truck/army-truck/model.fbx) | Kraljevo |
-| 1,1 | [Milka](../assets/models/character/soldier/woman-rebecca/model.fbx) | Jablanica, Drvar, Bihać |
-| 1,0 | [Nacistički oficir](../assets/models/character/soldier/nazi-officer/model.fbx) | Kraljevo, Crveni krst, Rajlovac |
-| 1,0 | [Ruševna zgrada](../assets/models/building/town/ruins-building/ruins-building.fbx) | Drvar |
+| 1,3 | [Radnik](../assets/models/character/soldier/resistance-fighter/model.fbx) | Kraljevo, Crveni krst, Oštrelj, Jablanica, Drvar, Bihać |
+| 1,0 | [Ju 52](../assets/models/aircraft/ju52/model.glb) | Drvar |
 | 0,8 | [Opel Blitz](../assets/models/vehicle/truck/opel-blitz/model.glb) | Kraljevo |
-| 0,8 | [Stara kuća, tekstura](../assets/models/building/town/old-house/66.webp) | Drvar, Oštrelj |
-| 0,7 | [Četnik](../assets/models/character/soldier/cetnik/model.fbx) | Kraljevo, Oštrelj |
+| 0,8 | [SS vojnik](../assets/models/character/soldier/nazi/model.fbx) | Kraljevo, Crveni krst, Rajlovac |
+| 0,7 | [SS mitraljezac](../assets/models/character/soldier/german-machine-gunner/model.fbx) | Kraljevo, Crveni krst, Oštrelj, Jablanica, Rajlovac, Drvar, Bihać |
+| 0,7 | [Nacistički oficir](../assets/models/character/soldier/nazi-officer/model.fbx) | Kraljevo, Crveni krst, Rajlovac |
+| 0,7 | [Koča](../assets/models/character/soldier/partisan/model.fbx) | Kraljevo, Oštrelj, Jablanica, Drvar, Bihać, Spomenici |
+| 0,6 | [Nikoletina](../assets/models/character/soldier/soviet-partisan/model.fbx) | Kraljevo, Oštrelj, Drvar |
+| 0,6 | [Nemački vojnik](../assets/models/character/soldier/german-soldier/model.fbx) | Kraljevo, Crveni krst, Oštrelj, Rajlovac |
+| 0,6 | [Četnik](../assets/models/character/soldier/cetnik/model.fbx) | Kraljevo, Oštrelj |
+| 0,6 | [Partizan lowpoly](../assets/models/character/soldier/partisan-lowpoly/model.fbx) | Kraljevo, Oštrelj, Jablanica, Drvar, Bihać |
+| 0,5 | [Danica](../assets/models/character/soldier/woman-jacket/model.fbx) | Kraljevo, Oštrelj, Jablanica, Drvar, Bihać |
+| 0,5 | [Spomenik ratnicima](../assets/models/building/monument/milutin.glb) | Kraljevo |
+| 0,5 | [Crkva u Drvaru](../assets/models/building/drvar-church/church.glb) | Kraljevo, Drvar |
 
-Modeli sa najviše trouglova, u svim 3D scenama, po modelu (lik ili predmet se u sceni crta onoliko puta koliko ga ima). Sanduk municije i MG 42 imaju više trouglova od većine vojnika:
+Modeli sa najviše trouglova, u svim 3D scenama, po modelu (lik ili predmet se u sceni crta onoliko puta koliko ga ima). MG 42 ima više trouglova od većine vojnika:
 
 | Trouglova | Model | Scene |
 |---:|---|---|
-| 13.959 | [Ruševna zgrada](../assets/models/building/town/ruins-building/ruins-building.fbx) | Drvar |
-| 13.382 | [Nikoletina i četnički mitraljezac](../assets/models/character/soldier/soviet-partisan/model.fbx) | Kraljevo, Jablanica, Drvar, Oštrelj, Bihać |
 | 12.390 | [Danica](../assets/models/character/soldier/woman-jacket/model.fbx) | Kraljevo, Jablanica, Drvar, Oštrelj, Bihać |
 | 11.266 | [SS vojnik](../assets/models/character/soldier/nazi/model.fbx) | Kraljevo, Crveni krst, Rajlovac |
 | 10.281 | [SS mitraljezac](../assets/models/character/soldier/german-machine-gunner/model.fbx) | Kraljevo, Crveni krst, Jablanica, Rajlovac, Drvar, Oštrelj |
 | 9.921 | [Radnik](../assets/models/character/soldier/resistance-fighter/model.fbx) | Kraljevo, Crveni krst, Jablanica, Drvar, Oštrelj, Bihać |
 | 9.704 | [Koča](../assets/models/character/soldier/partisan/model.fbx) | Kraljevo, Jablanica, Drvar, Oštrelj, Bihać, Spomenici |
 | 9.548 | [Nacistički oficir](../assets/models/character/soldier/nazi-officer/model.fbx) | Kraljevo, Crveni krst, Rajlovac |
-| 9.061 | [Ju 52](../assets/models/aircraft/ju52/model.glb) | Drvar |
+| 8.485 | [Ruševna zgrada](../assets/models/building/town/ruins-building/ruins-building.fbx) | Drvar |
 | 8.490 | [MG 42](../assets/models/weapon/mg-42/model.fbx) | Drvar, Bihać |
 | 8.207 | [He 111](../assets/models/aircraft/heinkel-he-111/model.fbx) | Rajlovac |
 | 8.182 | [Vojni kamion](../assets/models/vehicle/truck/army-truck/model.fbx) | Kraljevo |
-| 8.132 | [Sanduk municije](../assets/models/item/ammunition-box/scene.gltf) | Kraljevo, Drvar, Oštrelj |
 | 7.436 | [Nemački vojnik](../assets/models/character/soldier/german-soldier/model.fbx) | Kraljevo, Crveni krst, Rajlovac, Drvar, Oštrelj |
+| 6.999 | [Nikoletina i četnički mitraljezac](../assets/models/character/soldier/soviet-partisan/model.fbx) | Kraljevo, Jablanica, Drvar, Oštrelj, Bihać |
 | 6.907 | [Brvnara](../assets/models/building/town/cabin/cabin.fbx) | Drvar, Oštrelj |
 | 6.783 | [Mira](../assets/models/character/soldier/woman-suit/model.fbx) | Oštrelj |
+| 6.245 | [Ju 52](../assets/models/aircraft/ju52/model.glb) | Drvar |
 | 6.206 | [Četnik](../assets/models/character/soldier/cetnik/model.fbx) | Kraljevo, Oštrelj |
-| 6.034 | [Magacin Crvenog krsta](../assets/models/building/crveni-krst/storehouse.glb) | Crveni krst |
 
 - [ ] Claude: smanjiti modele i teksture: manje rezolucije tekstura po veličini na ekranu, uklanjanje nekorišćenih delova, manje trouglova gde se ne vidi razlika; izgled prihvaćenog arta ostaje isti ([ART](ART.md)).
 - [ ] Claude: dinamičko učitavanje modela u scenu: pre Starta samo ono što se vidi u prvom kadru, ostalo u igri pre nego što uđe u vidno polje, sa prostim zamenskim oblikom dok ne stigne; neuspelo učitavanje se pokušava ponovo, ne ruši nivo. Zajednički kod dobija unit test.
@@ -192,6 +221,37 @@ Katalog dobija alat za slikanje modela: snimak samo središnjeg prikaza, bez pro
 
 - [ ] Claude: dugme u [katalogu](../pages/catalog.html) koje čuva PNG trenutnog kadra, u veličini prikaza; slika se uzima odmah posle crtanja kadra, jer WebGL posle njega briše sliku. Zajednički kod dobija unit test.
 - [ ] Možda, ako je prosto: snimanje videa istog prikaza (`canvas.captureStream` i `MediaRecorder`, WebM), start i stop jednim dugmetom.
+
+<a id="ui-02"></a>
+### UI-02 · Oznaka 2D ili 3D na naslovnoj
+
+Svaka igra na [naslovnoj](../index.html) dobija oznaku 2D ili 3D na slici, kao postojeća oznaka `2P` (`arcade-players`) (vlasnik).
+
+- [ ] Claude: oznaka na svakoj kartici, u stilu i na mestu uz `2P`, tako da se obe vide kad ih igra ima.
+
+<a id="ui-03"></a>
+### UI-03 · Mesec događaja na naslovnoj
+
+War Games na naslovnoj idu po godini i mesecu ([KONTEKST](KONTEKST.md#sastav-igara)). Četiri igre imaju samo godinu, jer im okvir obuhvata više meseci ili nije vezan za jedan događaj:
+
+- [ ] Partisan Railway, 1942: pruga radi od maja 1942, a mesec boravka Vrhovnog štaba u vagonima kod Oštrelja nije utvrđen ([ISTORIJA](ISTORIJA.md#partizanska-železnica-19411944--polazište-za-partisan-railway)); sada stoji posle Franje Kluza.
+- [ ] Partisan Squadron, 1944: Vrhovni štab je na Visu od 7. juna, eskadrila od oktobra 1944 ([ISTORIJA](ISTORIJA.md#vis-1944--polazište-za-partisan-squadron)); sada stoji posle Drvara (25. maj).
+- [ ] Syrmian Front, 1944: bojišta su od jeseni 1944. do proboja 12. aprila 1945 ([ISTORIJA](ISTORIJA.md#sremski-front-19441945--polazište-za-syrmian-front)); sada je poslednja igra 1944.
+- [ ] Trieste Operation, 1945: etape idu od Like (20. mart) do Trsta (početak maja) ([ISTORIJA](ISTORIJA.md#trst-1945--polazište-za-trieste-operation)).
+
+<a id="kt-03"></a>
+### KT-03 · Jedan MG 42
+
+[MG 42 detaljan](http://localhost:8080/pages/catalog.html#3d/oruzje/mg-42-detaljan) se briše, a svuda se koristi [MG 42](http://localhost:8080/pages/catalog.html#3d/oruzje/mg-42) (vlasnik). Detaljni model ([weapon/mg-42](../assets/models/weapon/mg-42/model.fbx), 8.490 trouglova) nosi Nikoletina ([SovietPartisan.js](../core3d/actor/derived/ww2/SovietPartisan.js)), pa i četnici napravljeni na njemu.
+
+- [ ] Claude: Nikoletina i svi drugi korisnici `mg42Detailed` ([weaponModels.js](../core3d/actor/weaponModels.js)) dobijaju obični MG 42, sa držanjem proverenim u katalogu; brišu se priča u [katalogu](../catalog/stories/props3d.js), `mg42Detailed` i model sa folderom, ako ga niko drugi ne koristi.
+
+<a id="kt-04"></a>
+### KT-04 · Modeli van rata u Jugoslaviji
+
+Spisak svih modela u katalogu koji nisu potrebni za Drugi svetski rat u Jugoslaviji, rangiran (vlasnik).
+
+- [ ] Claude: spisak sa razlogom za svaki model, poređan od najmanje potrebnog, uz napomenu koje ga igre ili priče koriste; ništa se ne briše bez vlasnikove odluke.
 
 <a id="mobilno"></a>
 ## Mobilno testiranje
