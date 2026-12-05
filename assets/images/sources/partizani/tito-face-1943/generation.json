@@ -1,9 +1,11 @@
 {
   "tool": "image_gen.imagegen",
+  "hairRepairPrompt": "Technical localized hair repair to the attached256x256 head UV texture for an existing historical low-poly game character. Preserve center face, eyes, nose, mouth, cheeks, forehead, the recently repaired SMALL ears, neck and existing crown hair. Add the MISSING BACK-OF-HEAD HAIR in the OUTERMOST UV strips only. In this unwrapped head layout, the back scalp wraps across the canvas seam: LEFT outer strip x0..39 and RIGHT outer strip x216..255. Extend the current swept-back brown-grey hair down these strips through y90..133, with a naturally tapering short nape near y132..138. These two opposite edges join behind the head and MUST match in color and strand direction. Hair must continue BEHIND the ears, NOT cover them. Keep the narrow actual ear regions x41..58,y98..139 and x198..215,y98..139 completely skin, unchanged. No ear drawing or hair inside these ear regions. No bare horizontal scalp band at the back. Hairstyle observed from a1942 profile photograph: dense wavy hair combed backward from temples, visible thick coverage around and behind upper ears, gently tapering down behind ear lobes to a neat SHORT natural neckline; no bald rear patches and no long hair, no shaved fade. Use the current atlas crown's muted dark brown-grey palette, restrained low-contrast hair clusters, effective256px PIXEL ART; no photoreal grain, no broad smooth stripes or noisy hairs. This is an albedo texture, not a rendered portrait. The existing front face must remain identical; only missing rear hair is added. Exact photo color is unconfirmed in monochrome reference, so the existing approved game palette is retained. Output ONLY the same square UV atlas, no person scene, no cap, no new face.",
+  "earRepairPrompt": "Precise local repair of the attached256x256 head UV atlas for an existing3D character. Do not redesign the face. The current large illustrated ears are misplaced and stretch across the back of the3D head. REPLACE both large ear drawings with continuous low-contrast skin matching the surrounding temple/neck, then add only VERY SMALL SUBTLE ear interiors at these exact256-grid UV coordinates: left ear center(49,111), vertical extent y98..134, horizontal extent x41..57; right ear center(206,111), vertical extent y98..134, horizontal extent x198..214. These UV ear shapes are NARROW VERTICAL SLIVERS, not wide pictorial side views. No big outlined C-shaped ears. Let the actual model supply the outer ear rim and folds; just a modest slightly darker inner bowl and muted warm skin. All surrounding areas on the outer flanks x0..38 and x219..255,y90..156 must be PLAIN UNMARKED skin, with no folds resembling an extra ear and no directional streaks. Preserve exact low-contrast muted warm skin palette and sharp small pixel clusters. Entire center face, eyes, nose, mouth, jaw, forehead and hair MUST remain exactly the same design and placement. No new ear above or behind these positions. Output ONLY the same square UV atlas. Changes are restricted to the two side ear regions; all other content unchanged. No photos, no portrait view, no cap or clothes.",
   "source": "generated.png",
-  "output": "assets/models/character/soldier/nazi-officer/tito-1944/head-1943.webp",
-  "sha256": "fba4bfa7da13415d818069263094f01fe48b459b7517f642605de338712ab386",
-  "bytes": 58662,
+  "output": "assets/models/character/soldier/marsal-tito/textures/head-1943.webp",
+  "sha256": "cb16a9f0d6606459d770bd16428c4911ed7fda81ea61440ecc17dbb9377b944a",
+  "bytes": 62510,
   "references": "docs/references/ww2-yu/tito/sources.json",
   "historicalPhotographsSent": false,
   "technicalImagesSent": false,
@@ -93,5 +95,152 @@
     "extraTriangles": 0,
     "reason": "One alternative map on the existing head material, loaded only when selected."
   },
-  "sourceSha256": "7953f008b5050711352284ad35c2d687ea25330fc8c3847c02a7ea55ca44a3d7"
+  "sourceSha256": "7953f008b5050711352284ad35c2d687ea25330fc8c3847c02a7ea55ca44a3d7",
+  "earRepair": {
+    "source": "ears-generated.png",
+    "base": "head-before-ear-repair.webp",
+    "mask": "ears-mask.png",
+    "resize": "256x256 nearest",
+    "regions": [
+      [
+        0,
+        95,
+        66,
+        160
+      ],
+      [
+        190,
+        95,
+        256,
+        160
+      ]
+    ],
+    "featherRadius": 2,
+    "hardClipRegions": [
+      [
+        0,
+        91,
+        70,
+        164
+      ],
+      [
+        186,
+        91,
+        256,
+        164
+      ]
+    ],
+    "preserveHair": "Original R<112 and y<110 excluded",
+    "paletteOffsets": [
+      [
+        -10.566810344827587,
+        -3.4375,
+        0.17241379310344485
+      ],
+      [
+        -9.961206896551715,
+        -2.6271551724137936,
+        1.0021551724137936
+      ]
+    ],
+    "blend": "round(old*(1-mask/255)+new*mask/255)",
+    "centralFaceByteIdentical": true,
+    "modelUnchanged": true,
+    "verification": {
+      "browserErrors": [],
+      "bothUniformsChecked": true,
+      "views": [
+        "ears-front.png",
+        "ears-side.png",
+        "ears-rear.png",
+        "ears-back.png",
+        "ears-other-side-commander.png"
+      ],
+      "testsRun": false,
+      "ownerAccepted": false
+    },
+    "sourceSha256": "5d53d5953137a41ddf3abc5e79a024389cd228d0c48152172fce3ebbe6a3714b",
+    "maskSha256": "89d21287639fe303be42fc41f6c5d3427b6b479b3016dd8c94b1a87c2d2e15d3",
+    "baseSha256": "fba4bfa7da13415d818069263094f01fe48b459b7517f642605de338712ab386"
+  },
+  "hairRepair": {
+    "source": "hair-generated.png",
+    "base": "head-before-hair-repair.webp",
+    "mask": "hair-mask.png",
+    "resize": "256x256 nearest",
+    "paletteOffset": [
+      -2.665734265734258,
+      -2.6475524475524423,
+      -2.008391608391605
+    ],
+    "seam": "Equal2px edge strips from mean of both generated outer edges",
+    "geometryMask": {
+      "backAxis": "localX",
+      "backSmoothstep": [
+        0.015,
+        0.06
+      ],
+      "hairlineY": 0.975,
+      "hairlineSideRise": 0.018,
+      "sideScale": 0.12,
+      "hairlineFeather": 0.006,
+      "UVBoundingRegions": [
+        [
+          0,
+          76,
+          44,
+          149
+        ],
+        [
+          212,
+          76,
+          256,
+          149
+        ]
+      ],
+      "topSmoothstep": [
+        76,
+        84
+      ],
+      "blur": 0.6,
+      "earExclusions": [
+        [
+          39,
+          94,
+          61,
+          140
+        ],
+        [
+          195,
+          94,
+          217,
+          140
+        ]
+      ]
+    },
+    "faceAndEarPixelsUnchanged": true,
+    "modelUnchanged": true,
+    "reference": "docs/references/ww2-yu/tito/tito-bihac-1942.jpg",
+    "verification": {
+      "browserErrors": [],
+      "bothUniformsChecked": true,
+      "faceAndEarsUnchanged": true,
+      "views": [
+        "hair-marshal-rear.png",
+        "hair-marshal-back.png",
+        "hair-marshal-side.png",
+        "hair-front.png",
+        "hair-commander-rear.png",
+        "hair-commander-back.png",
+        "hair-commander-side.png"
+      ],
+      "testsRun": false,
+      "ownerAccepted": false
+    },
+    "hashes": {
+      "hair-generated.png": "d0390f0d471f1d9136509bb0f700b90be4aa0cc163b6e807ca018c74b42186cd",
+      "head-before-hair-repair.webp": "345baf4ac1e88436033e1cfb7b6d7d380b700bbd02146e100ae226ceb9f80278",
+      "hair-mask.png": "040aa368098574e5091db1d1e0e883b2da6ed064bdda6847c1e6261bd9215c4d"
+    }
+  }
 }

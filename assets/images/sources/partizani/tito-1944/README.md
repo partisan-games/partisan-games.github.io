@@ -2,7 +2,7 @@
 
 Zaseban dodatni izbor **Maršal Tito · portret 1943** ima [svoj izvor, uzore i pripremu](../tito-face-1943/README.md); postojeće lice i mape uniforme ostaju sačuvani.
 
-U [katalogu SS oficira](http://localhost:8080/pages/catalog.html#3d/vojnici/nemci/ss-oficir/marsalska/goloruk) tri dela se biraju nezavisno: **Maršalska** odeća, **Maršalske · NOVJ 1944** oznake i **Maršal Tito · 1944** lice. „Prema uniformi“ daje Titovo lice i maršalske oznake uz maršalsku odeću, a raniji nemački izgled uz Feldgrau. Izbor „bez oznaka“ nije zasebna varijacija odeće.
+U [zasebnom katalogu Maršala Tita](http://localhost:8080/pages/catalog.html#3d/vojnici/partizani/drug-tito/marsalska-1944/goloruk) odvojeni su **Maršalska 1944** odeća, **Maršalske · NOVJ 1944** oznake i izbor dva lica. Ranija maršalska kombinacija uklonjena je iz SS oficira, a aktivne teksture premeštene uz Titov model.
 
 [Glava](head-v2-generated.png) je zaseban ceo atlas; [odeća](coat-plain-generated.png) i [kapa](cap-base-generated.png) nemaju ugrađene oznake čina. [Oznake](insignia-generated.png) su zasebni crteži kragne, epoleta, oboda šapke i rukava, uz [posebnu petokraku sa vencem](cap-badge-generated.png). Grb sa klasjem i trake odlikovanja iz atlasa nisu upotrebljeni. [Metapodaci](generation.json) čuvaju stvarne promptove, potrebne izvornike, isečke, pripremu i hashove aktivnih mapa; fotografije nisu slane generatoru.
 
@@ -12,4 +12,4 @@ U [katalogu SS oficira](http://localhost:8080/pages/catalog.html#3d/vojnici/nemc
 
 Pregledani su [prednji](modular-front.png), [bočni](modular-side.png) i [zadnji pogled](modular-back.png), kao i [salutiranje](modular-salute.png), uz vlasnikovu dozvolu za pregled tokom izrade. Potvrđene su zamena lica brkovima i vraćanje Tita, promena oznaka na Odal i vraćanje maršalskih, početna maršalska kombinacija i povratak Feldgrau odeće. Nema vidljivog nemačkog krsta ili orlova u maršalskoj kombinaciji. Vlasnik je prihvatio izgled; testna serija nije pokretana.
 
-Podrazumevani prikaz ima 9.167 iscrtanih trouglova i 19 grupa za iscrtavanje, uključujući 11 malih slojeva oznaka; njegove aktivne mape ukupno imaju 472.540 bajtova. U pitanju je jedan imenovani lik, bez novog težeg modela; dalje menjanje geometrije nije potrebno za ovu katalošku primenu. [Aktivne mape](../../../../models/character/soldier/nazi-officer/tito-1944/README.md).
+Sačuvani snimci iznad prikazuju prvobitnu primenu na oficirskom modelu; sadašnji [zaseban model i pregledi](../../../../models/character/soldier/marsal-tito/README.md) imaju 4.492 trougla sa oznakama i 18 grupa za iscrtavanje. [Aktivne mape](../../../../models/character/soldier/marsal-tito/textures/README.md).

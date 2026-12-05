@@ -135,8 +135,8 @@
     {
       "material": 16,
       "before": 2422,
-      "target": 780,
-      "after": 779
+      "target": 2422,
+      "after": 2422
     },
     {
       "material": 17,
@@ -160,10 +160,10 @@
   "rigBones": 52,
   "UVChanged": "V reduced by1, identical periodic layout; existing bitmaps reused",
   "originalActorChanged": false,
-  "triangles": 2676,
-  "points": 1957,
-  "bytes": 483594,
-  "outputSha256": "867e1e8642f7907f512b4c1bcea97ad002b75ce862c6184081bd89e51e56a108",
+  "triangles": 4319,
+  "points": 2795,
+  "bytes": 531206,
+  "outputSha256": "468c5fcd4ca62ce31c15500f8e0b9c8963a0010ecde44c2ec7aeba4cd04d2ade",
   "embeddedSourcePicturesRemoved": true,
   "materials": [
     0,
@@ -198,25 +198,25 @@
   },
   "authoringSource": "source.blend",
   "authoringTriangles": 8010,
-  "authoringSha256": "a5c2e3f60dbd3e6f4030ec7684af5bea86534882e69d3813c57965120c68c2e3",
+  "authoringSha256": "dbd4ba0a9fbf11ad2909ae789b9b13b8cd1f134ac46111fa07883ed5a7d14f0e",
   "references": "docs/references/ww2-yu/tito/sources.json",
-  "catalogue": "http://localhost:8080/pages/catalog.html#3d/vojnici/partizani/marsal-tito/marsalska-1944/goloruk",
+  "catalogue": "http://localhost:8080/pages/catalog.html#3d/vojnici/partizani/drug-tito/marsalska-1944/goloruk",
   "textureFiles": {
-    "mat_0-2cefef40.jpg": "assets/models/character/soldier/nazi-officer/tito-1944/cap-base.webp",
-    "mat_7-2cefef40.jpg": "assets/models/character/soldier/nazi-officer/tito-1944/cap-base.webp",
-    "mat_13-2cefef40.jpg": "assets/models/character/soldier/nazi-officer/tito-1944/cap-base.webp",
-    "mat_1-2d1357e0.jpg": "assets/models/character/soldier/nazi-officer/tito-1944/coat-base.webp",
-    "mat_3-2d1357e0.jpg": "assets/models/character/soldier/nazi-officer/tito-1944/coat-base.webp",
-    "mat_4-2d1357e0.jpg": "assets/models/character/soldier/nazi-officer/tito-1944/coat-base.webp",
-    "mat_12-2d1357e0.jpg": "assets/models/character/soldier/nazi-officer/tito-1944/coat-base.webp",
-    "mat_14-2d1357e0.jpg": "assets/models/character/soldier/nazi-officer/tito-1944/coat-base.webp",
-    "mat_16-2d135560.jpg": "assets/models/character/soldier/nazi-officer/tito-1944/head-1943.webp",
-    "mat_11-color_0.467440-0.467440-0.467440.jpg": "assets/models/character/soldier/nazi-officer/tito-1944/cloth.webp",
+    "mat_0-2cefef40.jpg": "assets/models/character/soldier/marsal-tito/textures/cap-base.webp",
+    "mat_7-2cefef40.jpg": "assets/models/character/soldier/marsal-tito/textures/cap-base.webp",
+    "mat_13-2cefef40.jpg": "assets/models/character/soldier/marsal-tito/textures/cap-base.webp",
+    "mat_1-2d1357e0.jpg": "assets/models/character/soldier/marsal-tito/textures/coat-base.webp",
+    "mat_3-2d1357e0.jpg": "assets/models/character/soldier/marsal-tito/textures/coat-base.webp",
+    "mat_4-2d1357e0.jpg": "assets/models/character/soldier/marsal-tito/textures/coat-base.webp",
+    "mat_12-2d1357e0.jpg": "assets/models/character/soldier/marsal-tito/textures/coat-base.webp",
+    "mat_14-2d1357e0.jpg": "assets/models/character/soldier/marsal-tito/textures/coat-base.webp",
+    "mat_16-2d135560.jpg": "assets/models/character/soldier/marsal-tito/textures/head-1943.webp",
+    "mat_11-color_0.467440-0.467440-0.467440.jpg": "assets/models/character/soldier/marsal-tito/textures/cloth.webp",
     "mat_2-33911f20.jpg": "assets/models/character/soldier/nazi-officer/33911f20.webp",
     "mat_9-2cf00a20.jpg": "assets/models/character/soldier/nazi-officer/2cf00a20.webp",
     "mat_17-27d6dde0.jpg": "assets/models/character/soldier/nazi-officer/27d6dde0.webp"
   },
-  "renderedTriangles": 2849,
+  "renderedTriangles": 4492,
   "renderedDraws": 18,
   "rankLayers": 11,
   "geometryOnlyDraws": 7,
@@ -233,7 +233,7 @@
       "walk-preview.png",
       "salute-preview.png"
     ],
-    "ownerAccepted": false,
+    "ownerAccepted": true,
     "testsRun": false,
     "soleMeasurementsMetres": {
       "idle": {
@@ -263,6 +263,60 @@
       "hit",
       "dead"
     ],
-    "faceChoicesChecked": true
+    "faceChoicesChecked": true,
+    "soleMeasurementsNominalModelHeightMetres": 2
+  },
+  "headDetailRevision": {
+    "previousHeadTriangles": 779,
+    "headTriangles": 2422,
+    "source": "source.blend, original detailed sculpt, material 16",
+    "bodyTriangles": 1897,
+    "bodyPositionsUVAndSkinWeightsUnchanged": true,
+    "method": "Replace only decimated head with full authored head; existing body, cap, textures and rig retained.",
+    "UVPeriodCorrection": -1,
+    "browserChecked": [
+      "front",
+      "profile",
+      "back",
+      "face closeup",
+      "walk",
+      "salute"
+    ],
+    "renderedTriangles": 4492,
+    "renderedDraws": 18,
+    "ownerApproval": {
+      "date": "2026-12-05",
+      "scope": "Polygon detail level: detailed face and simple body accepted as optimal for the game.",
+      "guideline": "docs/ART.md#3d"
+    }
+  },
+  "textureRelocation": {
+    "from": "assets/models/character/soldier/nazi-officer/tito-1944",
+    "to": "assets/models/character/soldier/marsal-tito/textures",
+    "bytesChanged": false,
+    "ssOfficerMarshalChoicesRemoved": true,
+    "verification": {
+      "allTextureBytesMatchPreviousLocation": true,
+      "titoBothFacesLoaded": true,
+      "ssOfficerOnlyGermanChoices": true,
+      "browserErrors": [],
+      "sourceBlendImagesResolved": true,
+      "cataloguePreview": "catalog-preview.png"
+    }
+  },
+  "catalogueScale": {
+    "heightMetres": 1.8,
+    "previousInheritedHeightMetres": 2,
+    "comparison": {
+      "koca": 1.8,
+      "popVlado": 1.8
+    },
+    "posedHeightMetres": 1.803686929042745,
+    "sharedSoldierFrameMetres": {
+      "height": 2,
+      "width": 1,
+      "length": 1
+    },
+    "historicalHeightClaim": false
   }
 }

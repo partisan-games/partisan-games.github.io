@@ -43,7 +43,7 @@ import shapeSavoBlouse from '/core3d/actor/derived/ww2/savoBlouse.js'
 import * as resistanceFighterModule from '/core3d/actor/derived/ww2/ResistanceFighter.js'
 import * as partisanWomen from '/core3d/actor/derived/ww2/PartisanWomen.js'
 import { pixelArtMaps as vladoPixelArt, popVladoRecoloured } from '/core3d/actor/derived/ww2/PopVlado.js'
-import { tuneWornCap, wornCapName } from '/core3d/actor/derived/ww2/PartisanCap.js'
+import { models as partisanCapModels, tuneWornCap, wearPartisanCap, wornCapName } from '/core3d/actor/derived/ww2/PartisanCap.js'
 import { beltGrenadeName, beltGrenades, tuneBeltGrenade } from '/core3d/actor/derived/ww2/BeltGrenade.js'
 import { packOn, tuneWornPack, wornPackName } from '/core3d/actor/derived/ww2/CapturedPack.js'
 import { wearAccessory } from '/core3d/actor/characters/accessories.js'
@@ -552,86 +552,49 @@ const ssRiflemanFaceOption = { id: 'face', name: 'Lik', choices: [
 ] }
 
 const ssOfficerMoustacheMaps = { 'mat_16-2d135560.jpg': 'nazi-officer/faces/dark-hair-moustache.webp' }
-const tito1944Face = { 'mat_16-2d135560.jpg': 'nazi-officer/tito-1944/head-v2.webp' }
-const tito1943Face = { 'mat_16-2d135560.jpg': 'nazi-officer/tito-1944/head-1943.webp' }
 const ssOfficerFaceOption = { id: 'face', name: 'Lik', choices: [
   { id: 'prema-uniformi', name: 'Prema uniformi' },
   { id: 'prvobitno', name: 'Prvobitno', value: {} },
   { id: 'brkovi', name: 'Brkovi', value: ssOfficerMoustacheMaps },
-  { id: 'tito-1944', name: 'Maršal Tito · 1944', value: tito1944Face },
-  { id: 'tito-portret-1943', name: 'Maršal Tito · portret 1943', value: tito1943Face },
 ] }
-const marshal1944 = { insignia: {
-  rightCollar: 'nazi-officer/tito-1944/collar.webp',
-  leftCollar: 'nazi-officer/tito-1944/collar-left.webp',
-  sleeve: 'nazi-officer/tito-1944/no-badge.webp',
-  leftShoulder: 'nazi-officer/tito-1944/shoulder.webp',
-  rightShoulder: 'nazi-officer/tito-1944/shoulder.webp',
-  capBand: 'nazi-officer/tito-1944/cap-laurel.webp',
-  capBandSide: 'nazi-officer/tito-1944/cap-red-band.webp',
-  capBadge: 'nazi-officer/tito-1944/cap-badge.webp',
-  leftCuff: 'nazi-officer/tito-1944/cuff.webp',
-  rightCuff: 'nazi-officer/tito-1944/cuff.webp',
-} }
 const ssOfficerUnits = { ...ssUnits, choices: [
   { id: 'prema-uniformi', name: 'Prema uniformi' },
   ssUnits.choices[0],
   { ...ssUnits.choices[1], value: { insignia: {} } },
-  { id: 'marsalske-1944', name: 'Maršalske · NOVJ 1944', value: marshal1944,
-    uniform: { army: 'Partizani', branch: 'NOVJ', unit: undefined } },
 ] }
 const ssOfficerOptions = [ssOfficerUnits, ssOfficerFaceOption]
-const tito1944Maps = {
-  'mat_0-2cefef40.jpg': 'nazi-officer/tito-1944/cap-base.webp',
-  'mat_7-2cefef40.jpg': 'nazi-officer/tito-1944/cap-base.webp',
-  'mat_13-2cefef40.jpg': 'nazi-officer/tito-1944/cap-base.webp',
-  'mat_1-2d1357e0.jpg': 'nazi-officer/tito-1944/coat-base.webp',
-  'mat_3-2d1357e0.jpg': 'nazi-officer/tito-1944/coat-base.webp',
-  'mat_4-2d1357e0.jpg': 'nazi-officer/tito-1944/coat-base.webp',
-  'mat_14-2d1357e0.jpg': 'nazi-officer/tito-1944/coat-base.webp',
-  'mat_12-2d1357e0.jpg': 'nazi-officer/tito-1944/coat-base.webp',
-  'mat_11-color_0.467440-0.467440-0.467440.jpg': 'nazi-officer/tito-1944/cloth.webp',
-}
-const marshalCoat = ['mat_12-2d1357e0.jpg']
-const marshalCap = ['mat_0-2cefef40.jpg']
-const tito1944DressOf = soldierDress(tito1944Maps, {
-  takenOff: ['mat_5-27d6db40.jpg', 'mat_6-27d6d780.jpg', 'mat_10-2899ca00.jpg',
-    'mat_15-color_0.467440-0.467440-0.467440.jpg'],
-  insignia: [
-    { place: 'rightCollar', on: marshalCoat,
-      at: [-.046, .81, -.17], facing: [-.595, .731, -.334], up: [0, 1, 0], width: .075, height: .055, depth: .03 },
-    { place: 'leftCollar', on: marshalCoat,
-      at: [-.048, .816, .164], facing: [-.644, .734, .215], up: [0, 1, 0], width: .075, height: .055, depth: .03 },
-    { place: 'leftShoulder', on: marshalCoat,
-      at: [.048, .83, .265], facing: [0, 1, 0], up: [0, 0, 1], width: .06, height: .14, depth: .04 },
-    { place: 'rightShoulder', on: marshalCoat,
-      at: [.048, .83, -.265], facing: [0, 1, 0], up: [0, 0, -1], width: .06, height: .14, depth: .04 },
-    { place: 'capBand', on: marshalCap,
-      at: [-.11, 1.098, 0], facing: [-1, .1, 0], up: [0, 1, 0], width: .23, height: .075, depth: .055 },
-    { place: 'capBandSide', on: marshalCap,
-      at: [0, 1.095, .105], facing: [0, 0, 1], up: [0, 1, 0], width: .24, height: .06, depth: .035 },
-    { place: 'capBandSide', on: marshalCap,
-      at: [0, 1.095, -.105], facing: [0, 0, -1], up: [0, 1, 0], width: .24, height: .06, depth: .035 },
-    { place: 'capBandSide', on: marshalCap,
-      at: [.13, 1.095, 0], facing: [1, 0, 0], up: [0, 1, 0], width: .21, height: .06, depth: .035 },
-    { place: 'capBadge', on: marshalCap,
-      at: [-.14, 1.19, 0], facing: [-1, 0, 0], up: [0, 1, 0], width: .095, height: .09, depth: .035 },
-    { place: 'leftCuff', on: marshalCoat,
-      at: [-.13, .14, .51], facing: [-1, 0, 0], up: [0, .6, -1], width: .095, height: .1, depth: .055 },
-    { place: 'rightCuff', on: marshalCoat,
-      at: [-.13, .14, -.51], facing: [-1, 0, 0], up: [0, .6, 1], width: .095, height: .1, depth: .055 },
-  ],
-})
 const ssOfficerLeatherDressOf = soldierDress({ 'mat_5-27d6db40.jpg': 'nazi/armband.webp' }, {
   takenOff: ['mat_15-color_0.467440-0.467440-0.467440.jpg'],
 })
 
-const marshalLowpolyDressOf = soldierDress({
-  ...tito1944Maps,
-  'mat_2-33911f20.jpg': 'nazi-officer/33911f20.webp',
-  'mat_9-2cf00a20.jpg': 'nazi-officer/2cf00a20.webp',
-  'mat_17-27d6dde0.jpg': 'nazi-officer/27d6dde0.webp',
-}, { insignia: [
+const tito1944Face = { 'mat_16-2d135560.jpg': 'marsal-tito/textures/head-v2.webp' }
+const tito1943Face = { 'mat_16-2d135560.jpg': 'marsal-tito/textures/head-1943.webp' }
+const marshal1944 = { insignia: {
+  rightCollar: 'marsal-tito/textures/collar.webp',
+  leftCollar: 'marsal-tito/textures/collar-left.webp',
+  sleeve: 'marsal-tito/textures/no-badge.webp',
+  leftShoulder: 'marsal-tito/textures/shoulder.webp',
+  rightShoulder: 'marsal-tito/textures/shoulder.webp',
+  capBand: 'marsal-tito/textures/cap-laurel.webp',
+  capBandSide: 'marsal-tito/textures/cap-red-band.webp',
+  capBadge: 'marsal-tito/textures/cap-badge.webp',
+  leftCuff: 'marsal-tito/textures/cuff.webp',
+  rightCuff: 'marsal-tito/textures/cuff.webp',
+} }
+const tito1944Maps = {
+  'mat_0-2cefef40.jpg': 'marsal-tito/textures/cap-base.webp',
+  'mat_7-2cefef40.jpg': 'marsal-tito/textures/cap-base.webp',
+  'mat_13-2cefef40.jpg': 'marsal-tito/textures/cap-base.webp',
+  'mat_1-2d1357e0.jpg': 'marsal-tito/textures/coat-base.webp',
+  'mat_3-2d1357e0.jpg': 'marsal-tito/textures/coat-base.webp',
+  'mat_4-2d1357e0.jpg': 'marsal-tito/textures/coat-base.webp',
+  'mat_14-2d1357e0.jpg': 'marsal-tito/textures/coat-base.webp',
+  'mat_12-2d1357e0.jpg': 'marsal-tito/textures/coat-base.webp',
+  'mat_11-color_0.467440-0.467440-0.467440.jpg': 'marsal-tito/textures/cloth.webp',
+}
+const marshalCoat = ['mat_12-2d1357e0.jpg']
+const marshalCap = ['mat_0-2cefef40.jpg']
+const marshalInsignia = [
   { place: 'rightCollar', on: marshalCoat,
     at: [-.046, .81, -.17], facing: [-.595, .731, -.334], up: [0, 1, 0], width: .075, height: .055, depth: .03 },
   { place: 'leftCollar', on: marshalCoat,
@@ -654,15 +617,45 @@ const marshalLowpolyDressOf = soldierDress({
     at: [-.13, .14, .51], facing: [-1, 0, 0], up: [0, .6, -1], width: .095, height: .1, depth: .055 },
   { place: 'rightCuff', on: marshalCoat,
     at: [-.13, .14, -.51], facing: [-1, 0, 0], up: [0, .6, 1], width: .095, height: .1, depth: .055 },
-] })
+]
+const marshalLowpolyDressOf = soldierDress({
+  ...tito1944Maps,
+  'mat_2-33911f20.jpg': 'nazi-officer/33911f20.webp',
+  'mat_9-2cf00a20.jpg': 'nazi-officer/2cf00a20.webp',
+  'mat_17-27d6dde0.jpg': 'nazi-officer/27d6dde0.webp',
+}, { insignia: marshalInsignia })
+const commander1942 = { insignia: {} }
+const commanderMaps = {
+  ...tito1944Maps,
+  ...Object.fromEntries(Object.keys(tito1944Maps).filter(name => name.includes('2d1357e0')).map(name =>
+    [name, 'marsal-tito/commander-1942/coat.webp'])),
+  'mat_11-color_0.467440-0.467440-0.467440.jpg': 'marsal-tito/commander-1942/cloth.webp',
+  'mat_2-33911f20.jpg': 'nazi-officer/33911f20.webp',
+  'mat_9-2cf00a20.jpg': 'nazi-officer/2cf00a20.webp',
+  'mat_17-27d6dde0.jpg': 'nazi-officer/27d6dde0.webp',
+}
+const commanderClothesOf = soldierDress(commanderMaps, {
+  insignia: marshalInsignia.filter(({ on }) => on === marshalCoat), takenOff: marshalCap,
+})
+const commanderCapSeat = { look: 'osnovna', fit: .95, sink: .08, shift: { size: 1, up: -.075 } }
+const commanderDressOf = ({ unit = commander1942, face = tito1943Face } = {}) => {
+  const clothes = commanderClothesOf({ unit, face })
+  return mesh => {
+    clothes(mesh)
+    wearPartisanCap(mesh, commanderCapSeat)
+  }
+}
+const commanderUniform = { name: 'Komandantska bluza i partizanska kapa · 1942', army: 'Partizani', branch: 'Vrhovni štab',
+  period: '1942', note: 'Prema Jajcu i Foči 1942; sivomaslinasto-smeđa boja je rekonstrukcija prema crno-belim uzorima. Kroj prilagođen postojećem modelu; bez kasnijih maršalskih oznaka.',
+  reference: { title: 'Jajce i Foča 1942', href: '../docs/references/ww2-yu/tito/README.md#komandant-1942' } }
 const marshalLowpolyClips = { ...bareHandsClips, hit: 'Hit Reaction' }
 const marshalLowpolyModel = { ...naziOfficerModule.description.model,
-  file: 'marsal-tito/model.fbx', animDict: marshalLowpolyClips, motionHips: 140.67 }
+  file: 'marsal-tito/model.fbx', size: 1.8, animDict: marshalLowpolyClips, motionHips: 140.67 }
 const marshalLowpolyUniform = { name: 'Maršalska bluza · 1944', army: 'Partizani', branch: 'NOVJ', period: '1944',
   note: 'Stilizovan nizakopoligonalni model prema portretima i muzejskoj uniformi; nasleđeni detalji kroja su prilagođeni.',
   reference: { title: 'Portreti i uniforma', href: '../docs/references/ww2-yu/tito/README.md' } }
 const marshalLowpolyModule = {
-  models: [marshalLowpolyModel],
+  models: [marshalLowpolyModel, ...partisanCapModels],
   description: { ...naziOfficerModule.description, model: marshalLowpolyModel, animDict: marshalLowpolyClips,
     uniform: marshalLowpolyUniform, firearm: undefined, rightHandWeapon: undefined, twoHandedWeapon: undefined,
     attackSound: undefined, unarmed: undefined,
@@ -1052,27 +1045,24 @@ const ww2Stories = [
         dressOf: ({ unit = prinzEugen, face }) => dressSSOfficerOf({ unit, face }),
       }, uniform: waffenSSOfficerGreatcoat },
       { id: 'kozni-mantil', name: 'Kožni mantil', value: { dressOf: ssOfficerLeatherDressOf }, uniform: blackSS },
-      { id: 'marsalska', name: 'Maršalska', value: {
-        dressOf: ({ unit = marshal1944, face = tito1944Face }) => tito1944DressOf({ unit, face }),
-      },
-      uniform: { name: 'Maršalska uniforma · Vis 1944', army: 'Partizani', branch: 'NOVJ', period: '1944',
-        note: 'Prilagođeno postojećem modelu dužeg mantila; kroj odstupa od ratne bluze.',
-        reference: { title: 'Uzor Vis 1944', href: '../docs/references/ww2-yu/tito/README.md' } } },
     ],
     lookOptions: ssOfficerOptions,
     create: (stage, way, look, weapon, choices = firstChoices(ssOfficerOptions)) =>
       createHeavyInfantry(stage, look, naziOfficerModule, choices),
   },
   {
-    ...character('marsal-tito-3d', 'Maršal Tito', library, marshalLowpolyModule),
+    ...character('marsal-tito-3d', 'Drug Tito', library, marshalLowpolyModule),
     catalogGroup: ['Vojnici', 'Partizani'], uniform: marshalLowpolyUniform,
     looks: [{ id: 'marsalska-1944', name: 'Maršalska 1944', value: {
       dressOf: ({ unit = marshal1944, face = tito1943Face }) => marshalLowpolyDressOf({ unit, face }),
-    }, uniform: marshalLowpolyUniform }],
+    }, uniform: marshalLowpolyUniform },
+    { id: 'komandant', name: 'Komandant', value: { dressOf: commanderDressOf }, uniform: commanderUniform }],
     weapons: [bareHands],
     lookOptions: [
       { id: 'unit', name: 'Oznake', choices: [
+        { id: 'prema-uniformi', name: 'Prema uniformi' },
         { id: 'marsalske-1944', name: 'Maršalske · NOVJ 1944', value: marshal1944 },
+        { id: 'komandantske-1942', name: 'Komandantske · 1942', value: commander1942 },
       ] },
       { id: 'face', name: 'Lik', choices: [
         { id: 'portret-1943', name: 'Portret 1943', value: tito1943Face },

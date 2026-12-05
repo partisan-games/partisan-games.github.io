@@ -5,7 +5,7 @@
   "model": "assets/models/character/soldier/nazi-officer/model.fbx",
   "modelSha256": "829a25a2348311761ff4d45866f5b3b46743fafa3d460eee8fa363399565ff00",
   "references": "docs/references/ww2-yu/tito/sources.json",
-  "catalogue": "http://localhost:8080/pages/catalog.html#3d/vojnici/nemci/ss-oficir/marsalska/goloruk",
+  "catalogue": "http://localhost:8080/pages/catalog.html#3d/vojnici/partizani/drug-tito/marsalska-1944/goloruk",
   "historicalPhotographsSent": false,
   "ownerAccepted": true,
   "limitations": "Existing long-coat geometry differs from the photographed short tunic. Gold and red ranks are a stylized1944 reconstruction from retained photos, not an exact museum replica. Iris hue unestablished. Generated ribbon bars and initial wheat crest are not used. No wartime medal entitlement inferred from museum display.",

@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-05",
+  "tool": "image_gen.imagegen",
+  "prompt": "Precise technical UV atlas edit of the attached image. Keep all UV island boundaries, all outlines, all seam and belt positions EXACTLY unchanged. Change ONLY garment wool from olive to darker muted GREY-BROWN (#535247 with subtle #666458 fold planes). Keep the existing black tie black, keep leather belt and dark glove unchanged. IMPORTANT: do not add a light shirt, do not add white/grey collar triangles, keep the ENTIRE existing lapels and collar panels the same grey-brown wool as the tunic. No new design elements at all. No painted pockets, diagonal straps, insignia, embroidery, decorations, shoulder stripes or cuff stripes. All panels must be plain wool, no camouflage. Restrained realistic pixel-art texture, distinct pixel clusters not grain. Output the exact same square atlas composition with only this fabric color and subtle fold rendering changed. This is an undecorated1942 commander uniform; named person's face and cap are separate and not part of this image.",
+  "referencesSentToGenerator": [
+    "assets/models/character/soldier/marsal-tito/textures/coat-base.webp"
+  ],
+  "historicalPhotosSentToGenerator": false,
+  "source": "coat-generated.png",
+  "generatorFile": "exec-66752473-d830-4326-bb08-400464c6885a.png",
+  "preparation": {
+    "coat": "Full atlas resized to512x512 nearest-neighbour, RGB lossless WebP, no repainting or old-coat RGB composited",
+    "cloth": "1x1 RGB wool sampled from generated atlas at normalized(0.15,0.70)",
+    "cap": "Reuse existing partisan cap via wearPartisanCap; no new geometry authored"
+  },
+  "catalogue": "http://localhost:8080/pages/catalog.html#3d/vojnici/partizani/drug-tito/komandant/goloruk",
+  "clothRGB": [
+    59,
+    56,
+    47
+  ],
+  "sha256": {
+    "assets\\images\\sources\\partizani\\tito-commander-1942\\coat-generated.png": "11255622fbb1e2246440cf56157fd2cdf5118a1e660231c35b44dc6d78bf7ea8",
+    "assets\\models\\character\\soldier\\marsal-tito\\commander-1942\\coat.webp": "8417e6dab514499d160feb2fde2a89f49bb561f96343d43a9b9942d54ea52ac9",
+    "assets\\models\\character\\soldier\\marsal-tito\\commander-1942\\cloth.webp": "220fb4d626bd5b1be1565aa009f9e0bb59168875184fbb558048c5eefbc76b7e"
+  },
+  "sourceImages": "docs/references/ww2-yu/tito/sources.json",
+  "geometry": {
+    "baseModelUnchanged": true,
+    "bodyAndHeadTriangles": 4319,
+    "originalCapTrianglesHidden": 140,
+    "reusedPartisanCapTriangles": 356,
+    "visibleTriangles": 4535,
+    "catalogueCounterIncludesHiddenTriangles": 4675,
+    "draws": 7
+  },
+  "capSeat": {
+    "look": "osnovna",
+    "fit": 0.95,
+    "sink": 0.08,
+    "shift": {
+      "size": 1,
+      "up": -0.075
+    }
+  },
+  "verification": {
+    "views": [
+      "front.png",
+      "face.png",
+      "side.png",
+      "back.png",
+      "walk.png",
+      "salute.png",
+      "catalog-preview.png"
+    ],
+    "testsRun": false,
+    "ownerAccepted": false,
+    "bothFacesChecked": true,
+    "marshalAndCommanderRestored": true,
+    "partisanCapOnlyOnCommander": true,
+    "browserErrors": [],
+    "targetedEslintPassed": true
+  },
+  "assetBytes": {
+    "assets\\models\\character\\soldier\\marsal-tito\\commander-1942\\cloth.webp": 38,
+    "assets\\models\\character\\soldier\\marsal-tito\\commander-1942\\coat.webp": 240846
+  }
+}

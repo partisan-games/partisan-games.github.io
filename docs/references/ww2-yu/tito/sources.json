@@ -101,6 +101,50 @@
       "sha256": "59f722adc6c90a6cf3ae539cef71c79730ab4bc70e85a4f83dd7293c43605919",
       "supports": "Between Mrkonjic Grad and Glamoc per Commons; close view supports brow furrow, full cheeks and mouth.",
       "limitations": "Black-and-white reproduction; cannot establish exact skin, hair or iris hue. Reference only, not sent to generator."
+    },
+    {
+      "file": "tito-pliva-jajce-1942.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Drug_Tito_na_vodopadu_Plive_u_Jajcu_1942.jpg",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Drug_Tito_na_vodopadu_Plive_u_Jajcu_1942.jpg",
+      "author": "Savo Orovic",
+      "photographDate": "1942-09-29",
+      "place": "Jajce, Pliva waterfall",
+      "license": "Public domain; Commons PD-Serbia designation",
+      "width": 2539,
+      "height": 1711,
+      "bytes": 3253114,
+      "sha256": "69f1199b9c6f252218c6344509c977010096b6fadb18c3a17da8b79971e30849",
+      "limitations": "Black-and-white references: tonal values do not establish exact fabric color. Two different1942 outfits; commander variant uses Jajce lapelled tunic as primary, not a composite of all cut details."
+    },
+    {
+      "file": "tito-mosa-foca-1942.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Tito_and_Mo%C5%A1a_Pijade_1942.jpg",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/7/71/Tito_and_Mo%C5%A1a_Pijade_1942.jpg",
+      "author": "Unknown photographer",
+      "photographDate": "1942",
+      "place": "Foca",
+      "license": "PD-Slovenia",
+      "width": 640,
+      "height": 450,
+      "bytes": 87506,
+      "sha256": "7b862f02b8983ac03e38f93e301c65bc83c384cb8ba798b0bd438f9619e5d5c6",
+      "limitations": "Black-and-white references: tonal values do not establish exact fabric color. Two different1942 outfits; commander variant uses Jajce lapelled tunic as primary, not a composite of all cut details."
+    },
+    {
+      "file": "tito-bihac-1942.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Josip_Broz_Tito_Biha%C4%87_1942.jpg",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Josip_Broz_Tito_Biha%C4%87_1942.jpg",
+      "bytes": 89938,
+      "width": 412,
+      "height": 538,
+      "sha256": "e878fc5ac2e58a62ae1b576445dd2d4aebf247a33334061fbb200c1d6f664110",
+      "photographDate": "1942",
+      "place": "Bihac",
+      "author": "Unknown photographer",
+      "commonsSource": "Marxists Internet Archive",
+      "license": "Attribution-only permission stated on Commons: reuse for any purpose with attribution to Marxists Internet Archive",
+      "attribution": "Marxists Internet Archive / Wikimedia Commons; downloaded image unchanged",
+      "limitations": "Front/three-quarter B&W portrait establishes hair continuing down sides behind ears, not exact rear neckline or calibrated hair color."
     }
   ],
   "depoArticle": {

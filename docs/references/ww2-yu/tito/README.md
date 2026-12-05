@@ -1,5 +1,19 @@
 # Uzori za AR-35
 
+## Bihać 1942 — kosa iza uha
+
+[Sačuvan portret](tito-bihac-1942.jpg), 412 × 538 px, sa [Commons stranice](https://commons.wikimedia.org/wiki/File:Josip_Broz_Tito_Biha%C4%87_1942.jpg). Nepoznat fotograf; izvor i obavezna atribucija: **Marxists Internet Archive**. Commons prenosi dozvolu za korišćenje u sve svrhe uz navođenje tog izvora; preuzeta slika je neizmenjena, sa adresom i SHA-256 u [metapodacima](sources.json).
+
+Profil jasno pokazuje gustu kosu češljanu unazad i iza uha, koja se skraćuje prema vratu; potiljak ispod kape ne treba ostaviti ćelav. Tačan obris sredine zadnje linije i boja kose nisu potvrđeni ovim crno-belim profilom. Za [dopunu teksture](../../../../assets/images/sources/partizani/tito-face-1943/README.md) zadržana je postojeća prigušena paleta i rekonstruisan kontinuitet zadnjeg dela frizure; lice i uši nisu precrtavani.
+
+## Komandant 1942
+
+[Jajce, vodopad Plive](tito-pliva-jajce-1942.jpg), fotografija Save Orovića od 29. septembra 1942, prema [Commons stranici](https://commons.wikimedia.org/wiki/File:Drug_Tito_na_vodopadu_Plive_u_Jajcu_1942.jpg): jednostavna bluza sa reverima, košulja i kravata, džepovi, opasač i dijagonalni kaiš sa dvogledom, partizanska kapa. Izvor je Orovićev album iz 1952; Commons označava fotografiju kao javno dobro, PD-Serbia. Ovo je glavni uzor kroja nove varijacije.
+
+[Tito i Moša Pijade u Foči](tito-mosa-foca-1942.jpg), [Commons stranica](https://commons.wikimedia.org/wiki/File:Tito_and_Mo%C5%A1a_Pijade_1942.jpg), 1942, nepoznat fotograf, zbirka Digitalne biblioteke Slovenije ZY3HRA87, PD-Slovenia. Tito je levo: vidi se partizanska kapa, zatvorenija bluza sa velikom kragnom, prsni džepovi i široki kožni opasač. To je drugi komplet odeće; ne mešati sve detalje njegovog kroja sa reverima iz Jajca.
+
+Obe slike su crno-bele: ne potvrđuju tačnu boju tkanine niti sitne oznake. [Komandant u katalogu](../../../../pages/catalog.html#3d/vojnici/partizani/drug-tito/komandant/goloruk) zato koristi prigušenu sivosmeđu rekonstrukciju, postojeću partizansku kapu i običnu odeću bez kasnijih maršalskih vezova. Model ne prikazuje dvogled i dijagonalni kaiš iz Jajca; rukavice i čizme su nasleđene iz odobrene osnove, nisu potvrđene ovim kadrovima. Izvornici slika sačuvani su neizmenjeni, sa otiscima u [metapodacima](sources.json).
+
 Slike koje je vlasnik dostavio za [AR-35](../../../PLAN.md#ar-35), uniformu i lica maršala Tita na postojećem 3D modelu. Slike su sačuvane neizmenjene; adrese, dimenzije i SHA-256 otisci nalaze se u [metapodacima](sources.json).
 
 ## Vis, jun 1944 — ratni snimak
