@@ -10,7 +10,6 @@ import limitVisibility from '/core3d/visibility.js'
 import { description as germanMachineGunner } from '/core3d/actor/derived/ww2/GermanMachineGunner.js'
 import { description as ssSoldier } from '/core3d/actor/derived/ww2/SSSoldier.js'
 import { description as naziOfficer } from '/core3d/actor/derived/ww2/NaziOfficer.js'
-import { description as germanFlameThrower } from '/core3d/actor/derived/ww2/GermanFlameThrower.js'
 import { description as germanSoldier } from '/core3d/actor/derived/ww2/GermanSoldier.js'
 import withClips, { guardClips, modelsOf } from '/core3d/actor/characters/withClips.js'
 import FirstAid, { models as firstAidModels } from '/core3d/objects/FirstAid.js'
@@ -40,8 +39,8 @@ import { uiTexts } from '/ui/texts.js'
 
 const text = texts['crveni-krst']
 
-/** The guards, who only patrol, chase and fire. */
-const soldiers = [germanMachineGunner, ssSoldier, naziOfficer, germanFlameThrower, germanSoldier]
+/** The guards, who only patrol, chase and fire, with guns alone: no flamethrower, whose burst of fire looks like a blast (owner). */
+const soldiers = [germanMachineGunner, ssSoldier, naziOfficer, germanSoldier]
   .map(description => withClips(description, guardClips))
 const halt = 'halt.mp3'
 /** Everyone in the camp walks on snow. */
@@ -198,6 +197,7 @@ export default class FpsBaseScene extends Scene3D {
 
   update(dt, t) {
     super.update(dt, t)
+    this.breakLamps()
     this.snow.update(dt, t)
     this.fire.update(dt, t)
     this.healPlayer()
@@ -211,6 +211,14 @@ export default class FpsBaseScene extends Scene3D {
     if (this.player.dead)
       this.lose(text.defeat)
 
+  }
+
+  /** Each shot of the player that hits no one may break a searchlight it passes through. */
+  breakLamps() {
+    const { player } = this
+    if (player.shotsFired === this.shotsSeen) return
+    this.shotsSeen = player.shotsFired
+    if (player.strike && !player.strike.target) this.camp.shootOut(player.strike)
   }
 
   /** A first aid kit the hurt player stands by gives him a point of health a frame until it is used up. */

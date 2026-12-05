@@ -12,10 +12,11 @@ const recoil = 5
  * What a first-person player sees through the character's eyes: the camera at its eye height, a little behind its
  * middle, turned the way it looks; its weapon swaying as it walks and kicking at each shot, the screen red for a
  * moment after a hit and for good once it is dead. A bar under the crosshair fills as its gun's `readiness()`, from 0
- * to 1, while it cannot fire, and otherwise, in red, as the `heat()` of its barrels, from cold 0 to too hot 1.
+ * to 1, while it cannot fire, and otherwise, in red, as the `heat()` of its barrels, from cold 0 to too hot 1; with no
+ * other gun given, the one the body carries, so every first-person game shows the same sight and bar.
  */
 export default class FirstPersonView {
-  constructor(body, { camera, weaponSrc, behind = body.size.height / 4, showTarget = () => true, readiness = () => 1,
+  constructor(body, { camera, weaponSrc, behind = body.size.height / 4, showTarget = () => true, readiness = () => body.readiness ?? 1,
     heat = () => 0 }) {
     this.body = body
     this.readiness = readiness

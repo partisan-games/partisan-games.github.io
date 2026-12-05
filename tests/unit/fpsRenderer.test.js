@@ -118,6 +118,33 @@ test('the bar under the crosshair shows the gun readying while it cannot fire, a
   assert.deepEqual(bars.pop(), { share: .25, heated: false })
 })
 
+test('with no gun given, the bar under the crosshair shows the gun the player carries working its bolt after a shot', async t => {
+  const { default: FirstPersonView } = await import('/core3d/actor/characters/FirstPersonView.js')
+  const { default: Character } = await import('/core/gameplay/bodies/characters/Character.js')
+  const { firearmOf } = await import('/core/gameplay/Firearm.js')
+  const { PerspectiveCamera } = await import('three')
+  const player = new Character({ x: 0, z: 0, gun: firearmOf('mauserM24'), actions: { attack: .1 } })
+  const view = new FirstPersonView(player, { camera: new PerspectiveCamera(), weaponSrc: null })
+  t.after(() => view.end())
+  const bars = []
+  t.mock.method(view.renderer, 'render', () => {})
+  t.mock.method(view.renderer, 'drawCharge', share => bars.push(share))
+  view.update(.01)
+  assert.deepEqual(bars, [], 'loaded, no bar')
+  player.attack()
+  for (let i = 0; i < 30 && !(player.gun.wait > 0); i++) player.update(.01)
+  view.update(.01)
+  assert.ok(bars.at(-1) < .2, `just fired: ${bars.at(-1)}`)
+  for (let i = 0; i < 1000 && player.gun.wait > 0; i++) {
+    player.update(.01)
+    view.update(.01)
+  }
+  assert.ok(bars.every((share, i) => !i || share >= bars[i - 1]), 'it fills')
+  const drawn = bars.length
+  view.update(.01)
+  assert.equal(bars.length, drawn, 'ready again, no bar')
+})
+
 test('a blow tells its target who struck it', async() => {
   const { default: Character } = await import('/core/gameplay/bodies/characters/Character.js')
   const target = new Character({ x: 1, health: 1000 })

@@ -470,3 +470,25 @@ test('on a phone a 2D scene shows its smaller phone view, drawn bigger', async t
   assert.equal(viewport.onPhone, false)
   assert.equal(viewport.scale, 1)
 })
+
+test('a touch screen held upright is measured as lying sideways, as it is played, so a game laid out then fits it once turned', async t => {
+  const { default: Scene2D } = await import('/core/Scene2D.js')
+  createPageElements()
+  const { canvas2d, viewport } = await import('/core/io/canvas2d.js')
+  t.mock.method(canvas2d, 'getContext', () => new Proxy({}, { get: (o, k) => o[k] ?? (() => {}) }))
+  const { sideways } = viewport
+  t.after(() => {
+    viewport.sideways = sideways
+  })
+  const scene = new Scene2D({ view: { width: 1920, height: 400 }, phoneView: { width: 1280, height: 267 } })
+  t.after(() => scene.end())
+  const measured = () => [viewport.onPhone, viewport.scale, viewport.width, viewport.height]
+  Object.assign(canvas2d, { width: 844, height: 390 })
+  const turned = measured()
+  viewport.sideways = true
+  Object.assign(canvas2d, { width: 390, height: 844 })
+  assert.deepEqual(measured(), turned)
+  viewport.sideways = false
+  assert.equal(viewport.width, 1920, 'a screen not played sideways, as a tall window, is measured as it stands')
+  assert.ok(viewport.height > 4000)
+})

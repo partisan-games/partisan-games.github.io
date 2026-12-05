@@ -680,7 +680,7 @@ export default class OstreljScene extends Scene3D {
   /**
    * A partisan in his `look`, or a `woman` in her own clothes, at `x`, `z` of `parent` on the ground it gives, facing `yaw` turned by his own `turn`, in
    * his `pose`, which he takes at once unless `later`: its resting clip plays as his crouch and its gesture as his
-   * special. His clips start at their own moments, so no two breathe together.
+   * special.
    */
   fighter({ look, woman, x, z, groundAt = () => 0, pose = 'stand', turn = 0, later = false }, parent, yaw) {
     const { rest } = poses[pose]
@@ -699,7 +699,6 @@ export default class OstreljScene extends Scene3D {
     }
     this.add(body, model)
     this.models.set(body, model)
-    model.anim?.mixer.setTime(Math.random() * 3)
     parent.add(model.mesh)
     return body
   }

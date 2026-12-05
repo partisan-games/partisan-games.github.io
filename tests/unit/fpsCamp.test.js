@@ -52,7 +52,7 @@ test('camp weapon shots play with active 3D audio at the moving player eye posit
   const player = new Character({ crouch: true, x: -35, z: -35 })
   const audio = new SceneAudio({ engine, coordinates: { dimensions: 3, unitsPerAudioUnit: 1 },
     getListener: () => ({ position: player.eye, forward: player.aim, up: { x: 0, y: 1, z: 0 } }) })
-  const weapons = new CampWeapons({ player, guardSounds: ['rifle.mp3', 'rifle-burst.mp3', 'fire-swoosh.mp3'] })
+  const weapons = new CampWeapons({ player, guardSounds: ['rifle.mp3', 'rifle-burst.mp3'] })
   t.after(async() => {
     weapons.end()
     audio.end()
@@ -250,6 +250,8 @@ test('FPS camp initializes with real model files, ten enemies and two first aids
   const { default: FpsBaseScene } = await import('/scenes/crveni-krst/Main.js')
   const { default: FPSRenderer } = await import('/core3d/actor/FPSRenderer.js')
   t.mock.method(FPSRenderer.prototype, 'render', () => {})
+  // the bar under the crosshair, as the rifle works its bolt after a shot, is drawn apart from the rest
+  t.mock.method(FPSRenderer.prototype, 'drawCharge', () => {})
   const games = []
   const preloaded = [], shouted = []
   const fresh = () => {

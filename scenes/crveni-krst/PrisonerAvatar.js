@@ -2,9 +2,8 @@ import { AnimationMixer, LoopOnce, Vector3 } from 'three'
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js'
 import { loadedModel } from '/core3d/assets/models.js'
 import TwoHandedGrip from '/core3d/actor/characters/TwoHandedGrip.js'
-import { Flame } from '/core3d/Particles.js'
 import { model as worker } from '/core3d/actor/derived/ww2/Worker.js'
-import { flameGun, luger, mg42, rifle } from '/core3d/actor/weaponModels.js'
+import { luger, mg42, rifle } from '/core3d/actor/weaponModels.js'
 
 const heldFrame = .32
 const crouchClip = 'Crouched Walking'
@@ -12,8 +11,7 @@ const postureBlend = .16
 
 /**
  * How the prisoner stands, walks and strikes by what his hands hold (`clipHands`): a long gun aimed, a pistol held out
- * as he stands, a machine gun or a flamethrower at the hip, fired crouched as the German flamethrower fires it; what a
- * gun brings takes their place (`weaponModels`), as for every character (`armedWith`).
+ * as he stands, a machine gun at the hip, fired crouched; what a gun brings takes their place (`weaponModels`), as for every character (`armedWith`).
  */
 const own = {
   longGun: { idle: 'Rifle Aiming Idle', walk: 'Rifle Walk', attack: 'Firing Rifle' },
@@ -22,7 +20,7 @@ const own = {
 }
 
 /** The weapons the guards of the camp carry, which the prisoner takes from them. */
-const campWeapons = [rifle, luger, mg42, flameGun]
+const campWeapons = [rifle, luger, mg42]
 
 /** How the prisoner stands, walks and strikes with `gun`. */
 const motionsOf = gun => {
@@ -79,7 +77,7 @@ export default class PrisonerAvatar {
     this.attachments = new Map()
   }
 
-  equip(model, { fire }) {
+  equip(model) {
     let attachment = this.attachments.get(model.file)
     if (!attachment) {
       const [pose] = model.carries
@@ -94,13 +92,6 @@ export default class PrisonerAvatar {
           support.rifle.scale.multiplyScalar(.78)
         }
         attachment = { grip: support.rifle, support, pose }
-        if (fire) {
-          const flame = attachment.flame = new Flame({ num: 26, size: .38, minRadius: 0, maxRadius: .09, unitAngle: .08 })
-          flame.mesh.visible = false
-          flame.mesh.frustumCulled = false
-          support.muzzle.add(flame.mesh)
-          flame.mesh.scale.setScalar(1 / support.muzzle.getWorldScale(new Vector3()).x)
-        }
       }
       attachment.grip.name = model.file
       this.attachments.set(model.file, attachment)
@@ -111,7 +102,7 @@ export default class PrisonerAvatar {
     this.update(0)
   }
 
-  update(dt, time) {
+  update(dt) {
     const { body, current } = this
     this.model.visible = body.alive
     if (!body.alive) return
@@ -150,13 +141,6 @@ export default class PrisonerAvatar {
     this.mixer.update(dt)
     this.model.updateMatrixWorld(true)
     current.support?.fitHands()
-    if (current.flame) {
-      const { flame } = current
-      const firing = Boolean(swing?.landed)
-      if (firing && !flame.mesh.visible) flame.reset({ unitAngle: .08 })
-      flame.mesh.visible = firing
-      flame.update(dt, time, { max: 7, loop: true })
-    }
 
     this.head.getWorldPosition(this.headPosition)
     this.camera.position.copy(this.headPosition)

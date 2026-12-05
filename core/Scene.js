@@ -11,6 +11,7 @@ import runCleanups from './runtime/runCleanups.js'
 import { deathScreenDelay } from './constants.js'
 import { gameplayInputAllowed } from './io/inputContext.js'
 import { isTouchScreen } from '/config.js'
+import { fillScreen } from './io/fullScreen.js'
 
 // the scene that last showed each shared canvas; a scene ended late must not hide or wipe the next scene's drawing
 const canvasOwners = new WeakMap()
@@ -132,6 +133,8 @@ export default class Scene {
     // a game that has begun, or is beginning, is not started again
     if (this.starting || !['loading', 'ready'].includes(this.session.state) || this.ui.ended) return
     this.starting = true
+    // still in the tap that chose it
+    fillScreen()
     // the next mission of a game already paid for starts without a token
     const paid = this.hasStartScreen && !this.free && !this.prepaid
     try {

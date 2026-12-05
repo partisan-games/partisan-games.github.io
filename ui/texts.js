@@ -1,7 +1,11 @@
 /** The texts the UI of every game shows the player; `scenes/texts.js` lists them with the games' own. */
 export const uiTexts = {
-  // any game, on a phone held upright: every game is played lying sideways (owner, 2026-11-30)
-  turnPhone: 'Turn your phone sideways.',
+  // any game, on a phone held upright: every game is played lying sideways (owner, 2026-11-30), with a way back to
+  // the menu without turning it (owner)
+  turnPhone: 'Change your device orientation.',
+  back: 'Back',
+  // a paid game's window once the day's tokens are spent: its buttons are greyed out
+  noCoins: 'No coins left today. New ones come tomorrow.',
   // the button that skips the picture a game begins with, for one who has seen it
   skipIntro: 'Skip intro',
   // what each key does, in the controls list of every game, one wording for one action (owner, 2026-11-30)

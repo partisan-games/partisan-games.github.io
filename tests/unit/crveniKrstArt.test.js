@@ -134,6 +134,33 @@ test('gates pivot horizontally and reflector copies keep an independent target a
   assert.equal(tower.lights[0].castShadow, false)
 })
 
+test('a shot through a searchlight lamp puts that searchlight out for good, one past it leaves it lit', async t => {
+  modelLoading(t)
+  const { default: CampEnvironment } = await import('/scenes/crveni-krst/CampEnvironment.js')
+  const tower = await createCampProp('watchtower'), other = await createCampProp('watchtower')
+  other.mesh.position.x = 20
+  for (const prop of [tower, other]) {
+    prop.setState('sweeping')
+    prop.mesh.updateMatrixWorld(true)
+  }
+  const camp = { props: [tower, other] }
+  const [lamp] = tower.lamps
+  lamp.geometry.computeBoundingSphere()
+  const { center } = lamp.geometry.boundingSphere.clone().applyMatrix4(lamp.matrixWorld)
+  const from = { x: center.x - 15, y: 1.6, z: center.z - 6 }
+  const beyond = (point, by) => ({ x: point.x + (point.x - from.x) * by, y: point.y + (point.y - from.y) * by,
+    z: point.z + (point.z - from.z) * by })
+  // aimed two metres over it
+  assert.equal(CampEnvironment.prototype.shootOut.call(camp, { from, to: beyond({ ...center, y: center.y + 2 }, .1) }), false)
+  assert.equal(tower.lights[0].visible, true)
+  // stopped on the lamp's housing
+  assert.equal(CampEnvironment.prototype.shootOut.call(camp, { from, to: center }), true)
+  assert.equal(tower.lights[0].visible, false)
+  assert.equal(tower.lenses[0].emissiveIntensity, 0)
+  assert.equal(other.lights[0].visible, true, 'the other tower still sweeps')
+  assert.equal(CampEnvironment.prototype.shootOut.call(camp, { from, to: center }), false, 'out for good')
+})
+
 test('each camp catalog entry creates its real prop and every state it offers runs', async t => {
   createPageElements()
   modelLoading(t)

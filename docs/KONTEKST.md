@@ -70,11 +70,12 @@ Na početku svake runde Uprising in Montenegro i Syrmian Front kratko prikazuju 
 - **Putanje** deluju kao smisleni prolazi između objekata i dvorišta, po uzoru na naselja u Witcher 1 (organizacija prostora, ne arhitektura ni stil); oblikuju ih žičane pregrade, neprohodni delovi zidane zgrade i poneki drveni zaklon.
 - **Orijentacija.** Jedno otvoreno dvorište i pogled na kule služe orijentaciji.
 - **Prepreke.** Žica blokira prolaz, a propušta pogled i metke; zgrada i puni zakloni zaklanjaju i zaustavljaju metke.
+- **Reflektori** na kulama otkrivaju logoraša stražarima i na daljinu; metak kroz lampu gasi taj reflektor zauvek, a drugi i dalje kruži (vlasnik).
 - **Izgled.** Unutrašnje pregrade nisu istorijski tlocrt, a arhitektura i paleta [modela logora](../assets/models/building/crveni-krst/README.md) zasnovane su na ovom logoru, ne na nizu generičkih baraka.
 
-**Saborci** hrabro napadaju sve bliske pretnje cevima, i plamenobacača: prilaze do dometa udarca, a udaljena vatra ih ne prekida. Zaklon služi zaštiti od udaljene paljbe, ne izbegavanju bliske borbe.
+**Saborci** hrabro napadaju sve bliske pretnje cevima: prilaze do dometa udarca, a udaljena vatra ih ne prekida. Zaklon služi zaštiti od udaljene paljbe, ne izbegavanju bliske borbe.
 
-**Stražari** pamte poslednje viđeno mesto, traže kroz stvarne prolaze, proveravaju okolinu i odustaju od neuspešne potrage; skrivenog protivnika ne prate po trenutnim koordinatama. Zakloni, grupna taktika i složeno planiranje nisu deo njihovog ponašanja.
+**Stražari** pamte poslednje viđeno mesto, traže kroz stvarne prolaze, proveravaju okolinu i odustaju od neuspešne potrage; skrivenog protivnika ne prate po trenutnim koordinatama. Nose samo puške, pištolje i mitraljeze, bez bacača plamena i bombi, jer plamen izgleda kao eksplozija (vlasnik). Zakloni, grupna taktika i složeno planiranje nisu deo njihovog ponašanja.
 
 **Ishod:** pobeda je dolazak do izlaza, čija je kapija otvorena ([provera](../scenes/crveni-krst/Main.js)); nije potrebno ubiti stražare.
 

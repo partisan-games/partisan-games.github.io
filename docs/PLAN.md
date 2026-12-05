@@ -11,28 +11,19 @@ Trajni spisak otvorenih poslova i ideja, bez istorije: urađena stavka se briše
 | 4 | [IG-43](#ig-43) | Razraditi scenu Spomenici | Vlasnik, Claude | 📋 TODO |
 | 5 | [IG-44](#ig-44) | Razraditi scenu physics-vehicle | Vlasnik, Claude | 📋 TODO |
 | 6 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
-| 7 | [AR-31](#ar-31) | Pop Vlado: podrazumevani art i preostale provere | Claude | 📋 TODO |
+| 7 | [AR-31](#ar-31) | Pop Vlado precrtan po uzoru, Vladi Zečeviću | Vlasnik | 🔄 In progress |
 | 8 | [AR-33](#ar-33) | Bar dva lica za svakog 3D vojnika | Codex, Claude | 📋 TODO |
 | 9 | [AR-35](#ar-35) | Možda: maršal Tito kao varijacija SS oficira | Codex, Claude | 📋 TODO |
-| 10 | [IG-50](#ig-50) | Prirodni nivoi: lica se ne ponavljaju, iste animacije ne kreću zajedno | Claude | 📋 TODO |
+| 10 | [IG-50](#ig-50) | Prirodni nivoi: lica se ne ponavljaju, iste animacije ne kreću zajedno | Claude | 🔄 In progress |
 | 11 | [AR-36](#ar-36) | Preostale provere novog FPS kadra | Claude | 📋 TODO |
-| 12 | [IG-51](#ig-51) | Izbaciti mine iz nivoa Crveni krst | Claude | 📋 TODO |
-| 13 | [IG-52](#ig-52) | Puškom uništavati reflektore u Crvenom krstu | Claude | 📋 TODO |
-| 14 | [IG-53](#ig-53) | Zajednički nišan i indikator punjenja u svim FPS igrama | Claude | 📋 TODO |
-| 15 | [AR-37](#ar-37) | Nova nemačka varijacija Panharda 178 po sačuvanim uzorima | Codex, Claude | 📋 TODO |
-| 16 | [EN-02](#en-02) | Animacije se učitavaju po potrebi, nekoliko sekundi pre upotrebe, i na sporoj vezi | Claude | 📋 TODO |
-| 17 | [EN-03](#en-03) | Sve 3D scene se učitavaju brže: manji modeli i teksture, modeli i animacije po potrebi | Claude | 📋 TODO |
+| 12 | [AR-37](#ar-37) | Nova nemačka varijacija Panharda 178 po sačuvanim uzorima | Codex, Claude | 📋 TODO |
+| 13 | [EN-02](#en-02) | Animacije se učitavaju po potrebi, nekoliko sekundi pre upotrebe, i na sporoj vezi | Claude | 📋 TODO |
+| 14 | [EN-03](#en-03) | Sve 3D scene se učitavaju brže: manji modeli i teksture, modeli i animacije po potrebi | Claude | 📋 TODO |
 | | **[Mobilno testiranje](#mobilno)** | | | |
-| 18 | [MO-01](#mo-01) | Naslovna: dugme animacije tek kad animacija krene, samo ikonica | Claude | 📋 TODO |
-| 19 | [MO-02](#mo-02) | Poruka za okretanje: „Change your device orientation.” i dugme nazad | Claude | 📋 TODO |
-| 20 | [MO-03](#mo-03) | Dugme pauze se ne vidi dok je otvoren uvodni ili prozor pauze | Claude | 📋 TODO |
-| 21 | [MO-04](#mo-04) | Igre na celom ekranu telefona, naslovna ne | Claude | 📋 TODO |
-| 22 | [MO-05](#mo-05) | Ustanak: kontrole ne pokrivaju minobacače | Claude | 📋 TODO |
-| 23 | [MO-06](#mo-06) | Ustanak i Krupanj: krupniji prikaz na telefonu | Claude | 📋 TODO |
-| 24 | [MO-07](#mo-07) | Krupanj: bunker postoji i kad je igra otvorena uspravnim telefonom | Claude | 📋 TODO |
-| 25 | [MO-08](#mo-08) | Franjo Kluz: avion nije prilepljen uz vrh ekrana | Claude | 📋 TODO |
-| 26 | [MO-09](#mo-09) | Kraljevo i Crveni krst: brži početak na sporoj vezi | Claude | 📋 TODO |
-| 27 | [MO-10](#mo-10) | Start bez žetona kaže igraču zašto igra ne kreće | Claude | 📋 TODO |
+| 15 | [MO-05](#mo-05) | Ustanak: kontrole ne pokrivaju minobacače | Claude | 📋 TODO |
+| 16 | [MO-06](#mo-06) | Ustanak i Krupanj: krupniji prikaz na telefonu | Claude | 📋 TODO |
+| 17 | [MO-09](#mo-09) | Kraljevo i Crveni krst: brži početak na sporoj vezi | Claude | 📋 TODO |
+| 18 | [MO-10](#mo-10) | Start bez žetona kaže igraču zašto igra ne kreće | Claude | 📋 TODO |
 
 <a id="todo"></a>
 ## TODO
@@ -55,7 +46,7 @@ Trajni spisak otvorenih poslova i ideja, bez istorije: urađena stavka se briše
   - Izvori: imamo [vetar](../assets/sounds/wind.mp3) i [korake po šljunku](../assets/sounds/footstep-gravel-01.mp3); ostalo Claude sam bira i preuzima kao CC0 snimke sa Wikimedia Commons i OpenGameArt, ili umanjen MP3 pregled sa Freesounda, jer original traži nalog (vlasnik); priprema i poreklo idu u [SOURCES](../assets/sounds/SOURCES.md).
   - Zamke: uvod ide pre Starta, a [AudioSession](../core/io/audio/AudioSession.js) pre Starta pušta samo neprostorne zvukove menija (`beforeStart`), pa zvuk uvoda traži izmenu zajedničkog zvuka, uz jedinični test.
 - [ ] **Igrivo na dodirnom ekranu** (Claude)
-  - Šta: osmisliti kako se na telefonu nišani topom, puca i prati pregrevanje, tako da prst ne zaklanja cilj i da se brzi neprijatelji sa obe strane pruge stignu (vlasnik); polazi se od dodirnih kontrola koje `startFight` već dodaje (`TouchLook`, `TriggerKeys`), proverenih na položenom telefonu ([MO-04](#mo-04), [MO-02](#mo-02)).
+  - Šta: osmisliti kako se na telefonu nišani topom, puca i prati pregrevanje, tako da prst ne zaklanja cilj i da se brzi neprijatelji sa obe strane pruge stignu (vlasnik); polazi se od dodirnih kontrola koje `startFight` već dodaje (`TouchLook`, `TriggerKeys`), proverenih na položenom telefonu, na celom ekranu.
   - Gotovo kad: vlasnik je prihvatio predlog, a izrada je upisana kao sledeći korak.
 - [ ] **Možda: puškomitraljez umesto Flakvierlinga** (Claude)
   - Šta: igrač brani voz puškomitraljezom na platformi, kao [puškomitraljezac na kuli u Jajcu 1943](https://sh.wikipedia.org/wiki/Datoteka:Puskomitraljezac_na_kuli_Jajce_1943.jpg). Njegov metak ne obara čoveka kao metak od 20 mm (60 prema 150 štete, na 100 zdravlja), a okvir mu je manji, pa je borba teža i rafal kraći; protiv aviona je slabiji. Pogled iz prvog lica sa mitraljezom postoji u [Drvaru](../scenes/drvar/WeaponView.js).
@@ -91,18 +82,18 @@ Odloženo. Bot igra nivo stotinama puta kroz logiku igre, bez pregledača, sa dv
 - [ ] Uvesti podešavanje tri nivoa težine za sve igre: jedan modul sa tri nivoa kao množiocima štete, preciznosti i reakcije neprijatelja i zdravlja igrača, srednji je današnja igra, sačuvan u [podešavanjima](../ui/settings.js); svaka igra ga primenjuje na svoja tri-četiri mesta ([pravilo](ARHITEKTURA.md#obrasci-pri-nadogradnji)), a izbor na ekranu traži odobren tekst. Bot meri svaki nivo posebno.
 
 <a id="ar-31"></a>
-### AR-31 · Pop Vlado: podrazumevani art i provere
+### AR-31 · Pop Vlado po uzoru
 
-- [ ] Claude: u [PopVlado.js](../core3d/actor/derived/ww2/PopVlado.js) postaviti precrtane teksture lica, kose i brade, odeće i ranca kao podrazumevane, prema Pixel art mapi u [kataloškim podacima](../catalog/stories/characters3d.js), sa oštrim pikselima i bojom same mape.
-- [ ] Claude: proveriti lice, bradu, kapu i položaj oznaka, kragnu, džepove i šavove izbliza sa četiri strane i u pokretu, promenu izgleda i povratak izvornog prikaza, po [dozvolama](DOCS.md).
+[Pop Vlado](../assets/models/character/soldier/winston/README.md) je planinar iz igre prebojen u partizana; uzor mu je Vlado Zečević, pravoslavni sveštenik u partizanima ([fotografije](https://commons.wikimedia.org/wiki/Category:Vlado_Ze%C4%8Devi%C4%87)) (vlasnik). Igra ga prikazuje u pixel art teksturama ([PopVlado.js](../core3d/actor/derived/ww2/PopVlado.js)), sa ličnom kapom; prebojen planinar ostaje izgled u [katalogu](../catalog/stories/characters3d.js).
+
+- [ ] Vlasnik: izbliza sa četiri strane i u pokretu proveriti lice, bradu, kapu i položaj oznaka, kragnu, džepove i šavove, i promenu izgleda u katalogu.
 
 <a id="ar-33"></a>
 ### AR-33 · Lica 3D vojnika
 
-Svaki 3D vojnik treba da ima bar dva lica, kao nemački strelac ([lica](../core3d/actor/derived/ww2/GermanSoldier.js)) (vlasnik).
+Svaki 3D vojnik treba da ima bar dva lica, kao nemački strelac ([lica](../core3d/actor/derived/ww2/GermanSoldier.js)) (vlasnik). Samo jedno lice imaju četnik i četnik sa šubarom, sovjetski partizan, partizan (i nišandžija i lowpoly), izgledi `strelac`, `smedji`, `mitraljezac` i `snezna` iz [partisanLooks](../core3d/actor/derived/ww2/partisanLooks.js), nemački vojnik, SS vojnik, nacistički oficir i agent, bacač plamena i nemački lowpoly. Mitraljezac ([ssGunnerLook](../core3d/actor/derived/ww2/ssGunnerLook.js)) ima dva lica, ali igre uvek prikazuju drugo; Koča i radnik imaju još lica samo u katalogu.
 
-- [ ] Naći 3D vojnike koji imaju samo jedno lice.
-- [ ] Codex crta drugo lice za svakog od njih, preko postojeće slike.
+- [ ] Codex crta drugo lice za svakog od njih, preko postojeće slike; prvo za one kojih nivo ima najviše ([IG-50](#ig-50)): četnik, nemački vojnik i stražari Crvenog krsta i Rajlovca.
 - [ ] Lica uvesti kao izbor za nivoe i katalog i proveriti izbliza.
 
 <a id="ar-35"></a>
@@ -118,32 +109,14 @@ Maršal Tito kao varijacija 3D modela SS oficira, prebojenog u Titovu uniformu, 
 <a id="ig-50"></a>
 ### IG-50 · Prirodni nivoi
 
-U nivou se nijedno lice ne ponavlja, a likovi ne izvode iste pokrete u isto vreme; ako koriste iste pokrete, ne počinju ih zajedno.
+U nivou se nijedno lice ne ponavlja ([ART](ART.md#3d)), a likovi ne izvode iste pokrete u isto vreme ([ARHITEKTURA](ARHITEKTURA.md#standardna-stanja-aktera)). Različita lica sada dodeljuju samo Oštrelj (nemačkim strelcima) i Jablanica (Italijanima).
 
-- [ ] Pravilo o licima upisati u [ART](ART.md#3d); pravilo o pokretima već stoji u [ARHITEKTURI](ARHITEKTURA.md#standardna-stanja-aktera).
-- [ ] Svaki nivo proveriti: gde lica nema dovoljno, upisati u TODO potrebne varijacije (uz [AR-33](#ar-33)).
-- [ ] Iste animacije likova pokretati u različitim trenucima, svojim tempom i trajanjem, na zajedničkom mestu za sve igre, po uzoru na pozdrav u Oštrelju ([ARHITEKTURA](ARHITEKTURA.md#standardna-stanja-aktera)).
+- [ ] Claude: kako [AR-33](#ar-33) daje lica, dodeliti različita lica gde se ponavljaju: Drvar (branioci dvorišta i kolona; padobrancima se lica samo smenjuju, jer se vide izdaleka), Oštrelj (18 nemačkih strelaca na četiri kombinacije, 20 četnika, osam boraca na dva lica), Crveni krst i Rajlovac (po deset stražara nasumično od četiri–pet modela), Kraljevo (25 nemačkih strelaca istog modela, po dva četnika), Bihać (sedam nasumičnih od četiri partizana) i Jablanica (partizani; dvaput lice sa brkovima).
 
 <a id="ar-36"></a>
 ### AR-36 · Preostale provere FPS kadra
 
 - [ ] Claude: pokrenuti [test poravnanja](../tests/unit/fpsRenderer.test.js) i proveriti novi kadar u [Crvenom krstu](../scenes/crveni-krst/Main.js) i [Rajlovcu](../scenes/rajlovac/Main.js): položaj i providne ivice na telefonu i računaru, nišan, kretanje, paljbu i skrivanje pri izboru drugog oružja; po [dozvolama za provere](DOCS.md).
-
-<a id="ig-51"></a>
-### IG-51 · Crveni krst bez mina
-
-- [ ] Claude: izbaciti mine iz [nivoa Crveni krst](../scenes/crveni-krst/Main.js) i proveriti da se nivo igra bez njih; ostale nivoe ne menjati.
-
-<a id="ig-52"></a>
-### IG-52 · Uništivi reflektori
-
-- [ ] Claude: omogućiti da igrač puškom uništi reflektore u [Crvenom krstu](../scenes/crveni-krst/Main.js), postavljene kroz [CampEnvironment](../scenes/crveni-krst/CampEnvironment.js). Proveriti da pogođeni reflektor trajno prestane da svetli, a ostali nastave da rade.
-
-<a id="ig-53"></a>
-### IG-53 · Standardni FPS nišan i punjenje
-
-- [ ] Claude: u [Crvenom krstu](../scenes/crveni-krst/Main.js) i svim ostalim FPS igrama uvesti isti standardni nišan sa indikatorom stvarnog punjenja/spremnosti oružja, kroz zajedničke [FirstPersonView](../core3d/actor/characters/FirstPersonView.js) i [FPSRenderer](../core3d/actor/FPSRenderer.js). Proveriti u svakoj FPS igri da nišan ostaje u centru i da indikator prati punjenje korišćenog oružja.
-- [ ] Možda ponovo iskoristiti postojeće rešenje iz [Drvara](../scenes/drvar/Main.js), koje prosleđuje `firearm.readiness` zajedničkom prikazu.
 
 <a id="ar-37"></a>
 ### AR-37 · Nemački Panhard 178
@@ -154,9 +127,8 @@ U nivou se nijedno lice ne ponavlja, a likovi ne izvode iste pokrete u isto vrem
 <a id="en-02"></a>
 ### EN-02 · Animacije po potrebi
 
-Animacije lika se sada učitavaju zajedno sa njegovim modelom ([withClips](../core3d/actor/characters/withClips.js), [models](../core3d/assets/models.js)), pa nivo na početku čeka i one koje pušta tek kasnije ili nikad, a liku u igri ne može da se doda nova (vlasnik).
+Animacije lika se sada učitavaju zajedno sa njegovim modelom ([withClips](../core3d/actor/characters/withClips.js), [models](../core3d/assets/models.js)), pa nivo na početku čeka i one koje pušta tek kasnije ili nikad (vlasnik). Pokret se već može učitati sam i dodati likovima u igri ([ARHITEKTURA](ARHITEKTURA.md#standardna-stanja-aktera)).
 
-- [ ] Claude: dinamičko učitavanje dodatne animacije: jedan pokret se učitava sam, bez modela, jednom za celu stranicu, i dodaje se likovima koji su već u igri; dok ne stigne, lik nastavlja ono što radi, a neuspelo učitavanje se pokušava ponovo, ne ruši nivo. Zajednički kod dobija unit test.
 - [ ] Claude: nivoi na početku učitavaju samo animacije potrebne od prvog kadra, a ostale po potrebi, ne tek kad treba da se puste, nego nekoliko sekundi ranije, kada nivo zna da dolaze (na primer kad se zaseda ili prepreka pojavi na vidiku). Rok se računa za sporu vezu, pa se animacija traži dovoljno rano da stigne i tada (vlasnik).
 
 <a id="en-03"></a>
@@ -176,40 +148,6 @@ Sve 3D scene se predugo učitavaju, a na sporoj vezi igrač odustaje pre Starta 
 
 Nalazi vlasnika sa telefona, posle igranja sa naslovne. Zajednički kod (`core/`, `ui/`) dobija unit test, a ispravljen kvar test koji bez ispravke pada. Za proveru na položenom telefonu postoji `npm run mobile-check -- <igra>` ([TESTING](TESTING.md)), uz odobrenje vlasnika jer otvara pregledač.
 
-<a id="mo-01"></a>
-### MO-01 · Dugme animacije na naslovnoj
-
-Dugme „Pause animation” se pojavi pre nego što animacija krene, a na telefonu zaklanja velik deo nje (vlasnik). [Preview.js](../scenes/german-advance/Preview.js) ga prikazuje odmah pri pokretanju, pre učitavanja `BattleView`.
-
-- [ ] Claude: dugme se prikazuje tek kad se platno prvi put iscrta (uz `canvas.hidden = false`), a ostaje skriveno ako učitavanje ne uspe.
-- [ ] Claude: umesto teksta samo ikonica pauze, odnosno puštanja, iz zajedničkih ikonica igara, sa `aria-label` „Pause animation” ili „Play animation”; stil `.battle-preview > button` u [arcade.css](../ui/arcade.css) svesti na malo kvadratno dugme u uglu.
-- [ ] Gotovo kad: test u [battlePreview.test.js](../tests/unit/battlePreview.test.js) pokazuje da je dugme skriveno dok se pregled učitava i vidljivo posle prvog crtanja.
-
-<a id="mo-02"></a>
-### MO-02 · Poruka za okretanje ekrana
-
-- [ ] Claude: tekst `turnPhone` u [ui/texts.js](../ui/texts.js) postaje „Change your device orientation.” (vlasnik).
-- [ ] Claude: `askForLandscape` u [UI.js](../ui/UI.js) uz poruku dodaje dugme nazad na naslovnu, isto kao „Main menu” u prozorima igre (`mainMenuButton`), da igrač ne mora da okreće telefon samo da bi izašao (vlasnik).
-- [ ] Gotovo kad: test u [UI.test.js](../tests/unit/UI.test.js): poruka ima dugme koje vodi na naslovnu i uklanja se sa igrom.
-
-<a id="mo-03"></a>
-### MO-03 · Dugme pauze uz otvoren prozor
-
-Dugme pauze se vidi i dok je otvoren uvodni prozor ili prozor pauze, iako je igra tada pauzirana (vlasnik). [UI.js](../ui/UI.js) ga sakriva atributom `hidden` u `showScreen`, ali `.pause-button` u [style.css](../ui/style.css) ima `display: flex`, koji poništava skrivanje; to je verovatan uzrok, potvrditi pre ispravke.
-
-- [ ] Claude: `.pause-button[hidden] { display: none }` u [style.css](../ui/style.css), i proveriti ostala dugmad istog fajla koja imaju `display` a skrivaju se sa `hidden`.
-- [ ] Gotovo kad: test koji bez ispravke pada: dok je prikazan prozor `start` ili `pause`, dugme pauze se ne vidi.
-
-<a id="mo-04"></a>
-### MO-04 · Ceo ekran za igre
-
-Telefoni su mali, pa igra treba da zauzme ceo ekran, podrazumevano za igre, ne za naslovnu (vlasnik).
-
-- [ ] Claude: na dodirnom ekranu, Start traži `requestFullscreen` odmah u obradi dodira, pre prvog `await` u `play` ([Scene.js](../core/Scene.js)), jer pregledač dozvoljava ceo ekran samo kao neposredan odgovor na dodir; povratak na naslovnu izlazi iz celog ekrana.
-- [ ] Claude: kad je ceo ekran odobren, `screen.orientation.lock` drži telefon položenim (Android), pa se poruka za okretanje retko vidi.
-- [ ] Claude: gde ceo ekran ne postoji (iPhone Safari ga ne daje stranici), igra radi kao danas, bez greške i bez dugmeta koje ne radi.
-- [ ] Gotovo kad: unit test: Start na dodirnom ekranu traži ceo ekran jednom, izlazak iz igre ga napušta, a odbijen zahtev ne zaustavlja igru.
-
 <a id="mo-05"></a>
 ### MO-05 · Ustanak: kontrole preko minobacača
 
@@ -222,29 +160,9 @@ Na telefonu je [Ustanak](../scenes/uprising/Main.js) neigriv, jer dodirne kontro
 <a id="mo-06"></a>
 ### MO-06 · Ustanak i Krupanj: krupniji prikaz
 
-Na telefonu je sve sitno: granata u [Ustanku](../scenes/uprising/Main.js) se jedva vidi, a [Krupanj](../scenes/krupanj/Main.js) se ne može igrati (vlasnik). Obe igre crtaju stalnih 40 piksela po metru (`pxPerMeter`), bez obzira na veličinu ekrana.
+Na telefonu [Ustanak](../scenes/uprising/Main.js) i [Krupanj](../scenes/krupanj/Main.js) prikazuju pola širine sveta (960 px), pa je sve dvostruko krupnije nego kad bi stao ceo kadar računara.
 
-- [ ] Claude: predložiti vlasniku jedno pravilo uvećanja za male ekrane (na primer razmera po visini ekrana, sa donjom granicom), jer zajedničku razmeru 2D igara drži [katalog](../catalog/scales.js); posle odobrenja primeniti ga u obe igre.
-- [ ] Claude: u Krupnju veličinu polja (`fieldSize`) i broj prepreka prilagoditi uvećanju, da igrač i bunker i dalje stanu na ekran.
-- [ ] Gotovo kad: na snimku 844 × 390 granata i vojnik su bar dvostruko veći nego danas, a cela igra staje na ekran.
-
-<a id="mo-07"></a>
-### MO-07 · Krupanj bez bunkera
-
-Igra izabrana sa naslovne na uspravnom telefonu traži okretanje; posle okretanja i Starta bunkera nema (vlasnik). [Krupanj](../scenes/krupanj/Main.js) raspoređuje igrača, bunker i mine po `viewport.width` i `viewport.height` pri pokretanju, dakle po uspravnom ekranu, pa bunker posle okretanja ostaje van vidnog polja; verovatan uzrok, potvrditi.
-
-- [ ] Claude: raspored polja ne zavisi od orijentacije pri pokretanju: računa se po položenom ekranu (duža strana kao širina) ili tek na Start.
-- [ ] Claude: proveriti ostale 2D igre sa naslovne koje pri pokretanju čitaju veličinu ekrana.
-- [ ] Gotovo kad: test koji bez ispravke pada: igra pokrenuta na uspravnom ekranu, pa okrenuta, ima bunker u vidnom polju.
-
-<a id="mo-08"></a>
-### MO-08 · Franjo Kluz: avion uz vrh ekrana
-
-Na telefonu je avion u [Franji Kluzu](../scenes/franjo-kluz/Main.js) prilepljen uz vrh ekrana i igra je neigriva (vlasnik).
-
-- [ ] Claude: snimkom položenog telefona utvrditi zašto avion stoji uz vrh: granica leta, razmera ili položaj po visini ekrana.
-- [ ] Claude: avion počinje i leti u sredini visine ekrana, sa dovoljno prostora iznad i ispod na niskom položenom ekranu.
-- [ ] Gotovo kad: test ili snimak 844 × 390: avion na početku stoji u srednjoj trećini visine, a kontrole ga ne zaklanjaju.
+- [ ] Claude: na snimku 844 × 390 (`npm run mobile-check`) proveriti da se granata i vojnik jasno vide i da kontrole ne zaklanjaju igru, po [dozvolama](DOCS.md).
 
 <a id="mo-09"></a>
 ### MO-09 · Brži početak na sporoj vezi
@@ -258,8 +176,6 @@ Na telefonu je avion u [Franji Kluzu](../scenes/franjo-kluz/Main.js) prilepljen 
 <a id="mo-10"></a>
 ### MO-10 · Start bez žetona ćuti
 
-U [Jablanici](../scenes/jablanica/Main.js) i [Crvenom krstu](../scenes/crveni-krst/Main.js) Start nije pokrenuo igru; u Jablanici su žetoni bili potrošeni, ali igraču to nije bilo očigledno (vlasnik). `play` u [Scene.js](../core/Scene.js) tada samo izlazi (`if (!receipt) return`), bez poruke.
+U [Jablanici](../scenes/jablanica/Main.js) i [Crvenom krstu](../scenes/crveni-krst/Main.js) Start nije pokrenuo igru; u Jablanici su žetoni bili potrošeni (vlasnik). Start prozor sada kaže kad žetona nema i kada stižu novi.
 
-- [ ] Claude: kad žetona nema, start prozor kaže zašto i kada stižu novi (`showStartNotice`, tekst u [ui/texts.js](../ui/texts.js)), a Start je vidno označen kao nedostupan.
-- [ ] Claude: proveriti da li je i u Crvenom krstu uzrok bio nestanak žetona.
-- [ ] Gotovo kad: test koji bez ispravke pada: Start bez žetona prikazuje poruku i ne pokreće igru.
+- [ ] Claude: u pregledaču proveriti da li je i Crveni krst stao zbog žetona, po [dozvolama](DOCS.md).

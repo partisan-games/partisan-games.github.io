@@ -419,7 +419,7 @@ test('a hill rises between the mortars, which stand on level ground', async t =>
 
 test('the mortars stand as far apart on a narrow, a wide and a tall screen, closer on a phone, the field shown whole', async t => {
   const { canvas2d, viewport } = await import('/core/io/canvas2d.js')
-  for (const [width, height, field] of [[1024, 768, 48], [3440, 1440, 48], [844, 390, 36]]) {
+  for (const [width, height, field] of [[1024, 768, 48], [3440, 1440, 48], [844, 390, 24]]) {
     Object.assign(canvas2d, { width, height })
     const scene = createScene(t)
     const [left, right] = scene.guns

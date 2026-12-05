@@ -60,6 +60,11 @@
   box-sizing: border-box;
 }
 
+/* what is hidden stays hidden, whatever display its class gives it */
+[hidden] {
+  display: none !important;
+}
+
 html {
   overscroll-behavior: none;
 }
@@ -387,6 +392,19 @@ button {
     background: var(--black);
     z-index: calc(var(--z-top) + 1);
   }
+
+  /* the request over the way back to the menu */
+  .turn-phone > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--padding);
+    text-align: center;
+  }
+
+  .turn-phone p {
+    margin: 0;
+  }
 }
 
 /* on a touch screen, in the free middle of the top edge, out of the thumbs' way */
@@ -644,7 +662,8 @@ button.paid {
 }
 
 
-.start-notice {
+.start-notice,
+.no-coins {
   color: #ff9b8e;
 }
 

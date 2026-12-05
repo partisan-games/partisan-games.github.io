@@ -43,10 +43,10 @@ const text = texts.uprising
  * a wider or taller one with more of the land and sky round it, so the duel is alike on each (owner, 2026-11-28); a
  * window 1920 px wide shows it as before, at its natural size. Its far edge is `ground` of what the screen shows down
  * from the top, the line the wheels and the feet stand on `floor` pixels lower, and the planes fly at `planes` of it.
- * On a phone the sides stand closer, on a field 36 m wide, so they are drawn bigger (owner, 2026-11-28).
+ * On a phone the sides stand closer, on a field half as wide, 24 m, so they are drawn twice as big (owner).
  */
 const field = { width: 1920, height: 400, ground: .75, floor: 34.875, planes: [.4, .2] }
-const phoneField = { ...field, width: 1440 }
+const phoneField = { ...field, width: 960 }
 /**
  * The chance each second that a plane away from the battle flies over: rarely, yet they still come, each about
  * once in two and a half minutes, so one of the two a little more than once a minute (owner, 2026-11-27). The second waits from the start; the first

@@ -9,7 +9,6 @@ const equipment = {
   'weapon/rifle.fbx': { attack: .48 },
   'weapon/luger/model.fbx': { attack: .34 },
   'weapon/mg-42/lowpoly.fbx': { attack: .24 },
-  'weapon/flame-gun/model.fbx': { attack: .4, reach: 7, fire: true },
 }
 
 /**
@@ -22,7 +21,7 @@ export default class CampWeapons {
     Object.assign(this, { player, playerView, avatar, queries, canTake, touch })
     this.guards = []
     this.attackSounds = new Map([...new Set(guardSounds)].map(file =>
-      [file, new Sound(file, { profile: file === 'fire-swoosh.mp3' ? 'fire' : 'rifle', spatial: { getPosition: () => player.eye } })]))
+      [file, new Sound(file, { profile: 'rifle', spatial: { getPosition: () => player.eye } })]))
     this.sounds = [...this.attackSounds.values()]
     document.addEventListener('keydown', this.onKey)
   }
@@ -72,8 +71,7 @@ export default class CampWeapons {
 
   equip(model, sound, firearm) {
     const settings = equipment[model.file]
-    this.avatar.equip(model, settings)
-    if (settings.reach) this.player.reach = settings.reach
+    this.avatar.equip(model)
     this.player.actions.attack = settings.attack
     this.player.arm(firearm && firearmOf(firearm))
     this.playerView.attackSound = this.attackSounds.get(sound)

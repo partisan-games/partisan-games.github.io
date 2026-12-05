@@ -72,6 +72,32 @@ test('Pop Vlado wears the same personal cap as the standalone prop, including af
     'the common cap keeps its original texture')
 })
 
+test('a game shows Pop Vlado in his pixel art, sharp and untinted, and the catalogue still has his recoloured clothes', async t => {
+  modelFiles(t)
+  const { pixelArtMaps, popVlado, popVladoRecoloured } = await import('/core3d/actor/derived/ww2/PopVlado.js')
+  const { clone } = await import('three/examples/jsm/utils/SkeletonUtils.js')
+  await requestModels(popVlado.models)
+  const materials = dress => {
+    const mesh = clone(loadedModel(popVlado.description.model))
+    dress(mesh)
+    const found = new Map()
+    mesh.traverse(part => {
+      if (part.isMesh) for (const material of [].concat(part.material)) found.set(material.name, material)
+    })
+    return found
+  }
+  const pixelArt = materials(popVlado.description.dress)
+  for (const [name, file] of Object.entries(pixelArtMaps)) {
+    const material = pixelArt.get(name)
+    assert.ok(material, name)
+    assert.equal(material.map.userData.url, `/assets/models/character/soldier/${file}`)
+    assert.equal(material.map.magFilter, THREE.NearestFilter)
+    assert.equal(material.color.getHex(), 0xffffff)
+  }
+  const recoloured = materials(popVladoRecoloured.description.dress)
+  assert.match(recoloured.get('mat_3-winston_body.jpg').map.userData.url, /maslinasta-bluza-3\.jpg$/)
+})
+
 test('a woman wears the cap on top of her head, on her head bone, so that it follows her head', async t => {
   modelFiles(t)
   const { jela } = await import('/core3d/actor/derived/ww2/PartisanWomen.js')

@@ -1,3 +1,5 @@
+import { isTouchScreen } from '/config.js'
+
 export const canvas2d = document.getElementById('canvas-2d')
 export const ctx = canvas2d.getContext('2d')
 
@@ -24,23 +26,33 @@ const phoneHeight = 500
 export const viewport = {
   required: null,
   phone: null,
+  /**
+   * Whether games are played on this screen only lying sideways, as on a touch screen, where one held upright is asked
+   * to turn: it is then measured as turned already, so a game laid out before the turn fits the screen after it.
+   */
+  sideways: isTouchScreen,
+  /** The screen's size in its pixels, as the game is played on it. */
+  get screen() {
+    const { width, height } = canvas2d
+    return this.sideways && height > width ? { width: height, height: width } : { width, height }
+  },
   /** Whether the screen is a phone's and the scene shows a smaller part there. */
   get onPhone() {
-    return Boolean(this.phone) && canvas2d.height < phoneHeight
+    return Boolean(this.phone) && this.screen.height < phoneHeight
   },
   /** The part of the world the screen must show now. */
   get shown() {
     return this.onPhone ? this.phone : this.required
   },
   get scale() {
-    const { shown } = this
-    return shown ? Math.min(canvas2d.width / shown.width, canvas2d.height / shown.height) : 1
+    const { shown, screen } = this
+    return shown ? Math.min(screen.width / shown.width, screen.height / shown.height) : 1
   },
   get width() {
-    return canvas2d.width / this.scale
+    return this.screen.width / this.scale
   },
   get height() {
-    return canvas2d.height / this.scale
+    return this.screen.height / this.scale
   },
 }
 
