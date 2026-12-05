@@ -312,6 +312,31 @@ test('Bunker: the attack key held to full strength and let go throws a grenade i
   assert.match(scene.ui.outro, /bunker has been destroyed/)
 })
 
+test('Bunker: on a phone, held upright as the game begins and turned sideways to play, a smaller yard drawn twice as big is all on the screen', async t => {
+  loadImages(t)
+  const { default: Scene } = await import('/scenes/krupanj/Main.js')
+  const { canvas2d: canvas, viewport } = await import('/core/io/canvas2d.js')
+  const [width, height, { sideways }] = [canvas.width, canvas.height, viewport]
+  t.after(() => {
+    Object.assign(canvas, { width, height })
+    viewport.sideways = sideways
+  })
+  viewport.sideways = true
+  // the field is laid out at random, so several times
+  for (let i = 0; i < 5; i++) {
+    Object.assign(canvas, { width: 390, height: 844 })
+    const scene = new Scene()
+    scene.init()
+    Object.assign(canvas, { width: 844, height: 390 })
+    const { bunker, mine } = scene
+    scene.end()
+    assert.ok(viewport.scale > .85, `drawn twice as big as the whole yard would be: ${viewport.scale}`)
+    for (const { x, y } of [bunker, ...mine])
+      assert.ok(x > 0 && x < viewport.width && y > 0 && y < viewport.height, `${x}, ${y}`)
+    assert.equal(mine.length, 9, 'a quarter of the smaller yard, bar the two places of the grenadier and the bunker')
+  }
+})
+
 test('Bunker: a grenade destroys a mine its burst reaches, which then no longer goes off under the grenadier', async t => {
   loadImages(t)
   const { default: Scene } = await import('/scenes/krupanj/Main.js')

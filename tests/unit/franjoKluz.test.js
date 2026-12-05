@@ -100,7 +100,7 @@ test('the camera keeps the plane in view at every height and never shows below t
       scene.update(1 / 30, i / 30)
       const { x, y } = screenOf(scene)
       assert.ok(x > 0 && x < scene.width && y > 0 && y < scene.height, `plane at ${x}, ${y}`)
-      assert.ok(scene.cameraY <= 0)
+      assert.ok(scene.cameraY <= scene.groundLevel - scene.height)
     }
   }
   fly(5, dt => scene.player.speedUp(dt))
@@ -110,6 +110,19 @@ test('the camera keeps the plane in view at every height and never shows below t
   scene.player.y = 2.14
   fly(1 / 30)
   assert.equal(scene.cameraY, 0, 'near the ground the view rests on it')
+})
+
+test('begun on a phone held upright and turned sideways to play, the plane flies in view over the ground at the bottom', async t => {
+  const { canvas2d: screen } = await import('/core/io/canvas2d.js')
+  const [width, height] = [screen.width, screen.height]
+  t.after(() => Object.assign(screen, { width, height }))
+  Object.assign(screen, { width: 390, height: 844 })
+  const scene = createScene(t)
+  Object.assign(screen, { width: 844, height: 390 })
+  scene.update(1 / 30, 0)
+  const { y } = screenOf(scene)
+  assert.ok(y > 0 && y < scene.height, `plane at ${y}`)
+  assert.ok(scene.groundLevel - scene.cameraY >= scene.height, 'nothing under the ground')
 })
 
 test('the airfield stays at its place in the world while the plane flies on', t => {
@@ -601,14 +614,29 @@ test('the far clouds are drawn behind the groves and the plane, so they never hi
   assert.ok(clouds.position.z > scene.playerView.position.z)
 })
 
-test('a mission in the air starts as high above the ground on a low and a tall screen', async t => {
-  const screen = (await import('/core/io/canvas2d.js')).default
-  const heights = []
-  for (const height of [600, 1440]) {
-    Object.assign(screen, { width: 1920, height })
+test('a mission in the air starts 750 px above the ground on a screen 1000 px tall or taller, lower on a lower one, the ground in view', async t => {
+  const { canvas2d: screen, viewport } = await import('/core/io/canvas2d.js')
+  const [width, height, { sideways }] = [screen.width, screen.height, viewport]
+  t.after(() => {
+    Object.assign(screen, { width, height })
+    viewport.sideways = sideways
+  })
+  viewport.sideways = true
+  const started = ([width, height]) => {
+    Object.assign(screen, { width, height })
     const scene = createScene(t)
     assert.equal(scene.mission.takeoff, false, 'the first mission starts in the air')
-    heights.push(scene.player.y)
+    scene.update(1 / 30, 0)
+    const above = scene.groundLevel - screenOf(scene).y - scene.cameraY
+    assert.ok(scene.cameraY + scene.height >= scene.groundLevel - 1, `${width}×${height}: the ground in view`)
+    return above / scene.height
   }
-  assert.equal(heights[0], heights[1])
+  const [low, phone, upright] = [[1920, 600], [844, 390], [390, 844]].map(started)
+  assert.ok(Math.abs(low - 3 / 4) < .02 && Math.abs(phone - 3 / 4) < .02, `${low}, ${phone}`)
+  assert.ok(Math.abs(upright - phone) < 1e-9, 'a phone held upright as it begins starts as one lying sideways')
+  for (const tall of [[1920, 1000], [1920, 1440]]) {
+    Object.assign(screen, { width: tall[0], height: tall[1] })
+    const scene = createScene(t)
+    assert.ok(Math.abs(scene.groundLevel - scene.projection.point(scene.player).y - 750) < 1, `${tall}`)
+  }
 })

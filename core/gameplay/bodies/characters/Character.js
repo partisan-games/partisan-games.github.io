@@ -311,8 +311,15 @@ export default class Character extends Body {
   /** After a shot its gun waits for the next round, or fills its emptied magazine. */
   loadNext() {
     const { gun } = this
-    gun.wait = Math.min(0, gun.wait) + (--gun.rounds > 0 ? gun.repeat : gun.reload)
+    gun.waited = --gun.rounds > 0 ? gun.repeat : gun.reload
+    gun.wait = Math.min(0, gun.wait) + gun.waited
     if (gun.rounds === 0) gun.rounds = gun.magazine
+  }
+
+  /** How far its gun is through its next round or its reload, from 0 just after a shot to 1 when it can fire; 1 with none. */
+  get readiness() {
+    const { gun } = this
+    return gun?.wait > 0 ? 1 - gun.wait / gun.waited : 1
   }
 
   /** The blow lands on every living target within the reach of its area blow around it. */

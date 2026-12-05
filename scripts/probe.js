@@ -1,6 +1,7 @@
 // Opens a game or a catalogue story in Chromium, plays a few steps and reports what it saw, on its own server that it
-// stops when done. Usage: npm run probe -- <address> [steps...] [--size=1200x800] [--no-start] [--touch]
+// stops when done. Usage: npm run probe -- <address> [steps...] [--size=1200x800] [--no-start] [--touch] [--slow=kbit]
 //   --touch  a phone: a touch screen without a mouse or keyboard
+//   --slow   a slow connection, as a phone's on the road: this many kilobits a second down, 150 ms each way
 //   address  a game, as `jablanica`, a page, as `/art/#3d/nature`, or a story, as `catalog/2d/tenkovi/partizanski-tenk` (a look may follow by its name)
 //   Key:ms   holds a key (Playwright's name: ArrowUp, Space, Enter, KeyA...) for that many milliseconds
 //   mouse:ms holds the left mouse button in the middle of the page
@@ -40,6 +41,11 @@ const browser = await chromium.launch()
 const problems = []
 try {
   const page = await browser.newPage({ viewport: { width, height }, ...'touch' in options && { hasTouch: true, isMobile: true } })
+  if (options.slow) {
+    const throughput = Number(options.slow) * 1024 / 8
+    await (await page.context().newCDPSession(page)).send('Network.emulateNetworkConditions',
+      { offline: false, latency: 150, downloadThroughput: throughput, uploadThroughput: throughput })
+  }
   page.on('pageerror', error => problems.push(`pageerror: ${error.message}`))
   page.on('console', message => {
     if (message.type() === 'error' && !message.text().startsWith('Failed to load resource')) problems.push(`console: ${message.text()}`)

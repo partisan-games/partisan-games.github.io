@@ -114,6 +114,16 @@ Model bez slika dobija senke u uglovima, upisane u boju temena ([GLB](../scripts
 - Model koji dolazi sa svojim bojama temena ostaje kakav je.
 - Numba keš se ne koristi, jer ne podnosi skript učitan kao modul.
 
+### Slika modela napravljenog u Blenderu
+
+Model koji pravimo skriptom u Blenderu, kao [Proleterku](../scripts/build-proleterka.py), dobija upečenu sliku boje (senke u uglovima, izlizane ivice, zakivke i natpise) i reljef, da oštre ivice i ravni limovi ne izgledaju presavršeno.
+
+- **Skrivene strane se brišu pre UV-a**: strana iz čije nijedne tačke zrak ne izlazi iz modela leži u drugoj kutiji ili na njoj. Bez toga je pola slike otišlo na strane koje niko ne vidi.
+- **Gustina slike po važnosti.** Spoljne ploče sa zakivcima i natpisom i svaki materijal razmotavaju se zasebno i smanjuju po važnosti, pa se sve pakuje zajedno; spoljne ploče dobijaju najviše piksela po metru.
+- **Boja iz OSL programa** u Cycles-u, pečena kao `EMIT`: ulazi su boja materijala, `Ambient Occlusion` (sa privremenim tlom, da i donja strana bude u senci) i `Bevel` normala za ivice. Zakivci su redovi upisani u program kao koordinate ploča, a natpisi slike koje `blf.bind_imbuf` crta bez ekrana.
+- **Reljef** je druga pečena slika (`NORMAL`, tangentni prostor): `Bevel` normala zaobljava ivice, a visina iz istog programa daje talase limova, ulubljenja i ispupčene zakivke, bez novih trouglova.
+- **Zakivci traže oko pet piksela po glavi**: na 1024 px (oko 100 px po metru) red zakivaka je brljav, pa je slika boje 2048 px. Duž svake ivice ide jedan jasan, taman red sa svojim razmakom, a na spoju dve ploče red crta samo jedna od njih; dva bliska reda izgledaju brljavo. Prljavština i rđa po limovima izgledale su preterano (vlasnik), pa ih nema.
+
 ### Oznake vojske
 
 - **Jedno crtanje.** Krst, broj kupole i zvezda idu u GLB kao nalepnice ([skript](../scripts/glb-decals.py)); sve oznake jednog vozila su na jednoj slici, sa jednim materijalom (`MASK`).
@@ -194,6 +204,10 @@ Posle rigovanja:
 - **Uniforma u drugoj boji** ([prepare-german-feldgrau.py](../scripts/prepare-german-feldgrau.py)) prvo traži delove koji imaju svoj materijal ili geometriju: rukavice su deo materijala koji pomeraju kosti šaka, a partijska traka je zaseban prsten na rukavu, pa se uklanja (`null` u mapama izgleda), a ne boji.
 - **Uzak zglob.** Kad animacija okreće šaku oko podlaktice (puška: oko 150°), go zglob se sužava u tačku; `forearmTwist` daje deo okreta podlaktici.
 - **Pomeraji iz kataloga.** Pomeraj kape ili oružja koji vlasnik kopira iz kataloga dodaje se na već upisan `shift`, ne zamenjuje ga. Uglovi su u stepenima i u kodu se pišu kao `n * degree`.
+
+### Novi Mixamo pokret
+
+Zajednički pokreti su u [folderu animacija](../assets/models/character/soldier/animations/) kao GLB samog klipa, sedam puta manji od FBX-a. Pokret preuzet sa Mixamo-a kao FBX stavlja se u taj folder, prevodi sa `node --import ./tests/unit/setup/register.js scripts/fbx-motions-glb.js assets/models/character/soldier/animations "<ime>"` ([skripta](../scripts/fbx-motions-glb.js) kukove fajla u metrima svodi na centimetre i staje ako se ijedan broj razlikuje od FBX-a), a FBX se briše.
 
 ### Pokreti koje Mixamo nema
 

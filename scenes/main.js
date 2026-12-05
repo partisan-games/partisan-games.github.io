@@ -3,6 +3,7 @@ import { arcade } from '/ui/homeArcade.js'
 import { mainMenuButton } from '/ui/UI.js'
 import { currentStyleClasses } from '/ui/styles.js'
 import { admission } from '/core/io/admission.js'
+import { leaveFullScreen } from '/core/io/fullScreen.js'
 import audioEngine from '/core/io/audio/AudioEngine.js'
 
 const manager = new SceneManager()
@@ -57,6 +58,7 @@ arcade.onChange = () => manager.scene?.ui.markPaid()
 const showMenu = () => {
   manager.leave()
   if (document.pointerLockElement) document.exitPointerLock()
+  leaveFullScreen()
   delete document.body.dataset.loadedGame
   modalElement.innerHTML = ''
   elementUI.replaceChildren(homepage)

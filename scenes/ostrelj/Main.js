@@ -137,8 +137,8 @@ export const ostrelj = {
   // metres down the line, he is at the gun
   camera: {
     shots: [
-      [0, [-2.2, 1.65, -24.5], [0, 1.8, -16]], [3, [-2.2, 1.65, -24.5], [0, 1.8, -16]],
-      [6.5, [-4.2, 1.65, -21.5], [-4, 1.7, -12]],
+      [0, [-2.2, 1.65, -25.75], [0, 1.8, -17.25]], [3, [-2.2, 1.65, -25.75], [0, 1.8, -17.25]],
+      [6.5, [-4.2, 1.65, -22.25], [-4, 1.7, -12.75]],
       // up onto the platform
       [9, [-5, 2.7, -17], [-1.5, 2.2, -7.5]],
     ],
@@ -680,7 +680,7 @@ export default class OstreljScene extends Scene3D {
   /**
    * A partisan in his `look`, or a `woman` in her own clothes, at `x`, `z` of `parent` on the ground it gives, facing `yaw` turned by his own `turn`, in
    * his `pose`, which he takes at once unless `later`: its resting clip plays as his crouch and its gesture as his
-   * special. His clips start at their own moments, so no two breathe together.
+   * special.
    */
   fighter({ look, woman, x, z, groundAt = () => 0, pose = 'stand', turn = 0, later = false }, parent, yaw) {
     const { rest } = poses[pose]
@@ -699,7 +699,6 @@ export default class OstreljScene extends Scene3D {
     }
     this.add(body, model)
     this.models.set(body, model)
-    model.anim?.mixer.setTime(Math.random() * 3)
     parent.add(model.mesh)
     return body
   }
@@ -858,7 +857,7 @@ export default class OstreljScene extends Scene3D {
     const locomotive = this.cars[ostrelj.train.indexOf('narrow-locomotive')]
     const box = new THREE.Box3().setFromObject(locomotive)
     this.smoke = new Smoke({ num: 24, size: 1.4, maxRadius: .3, minVelocity: 1.5, maxVelocity: 3 })
-    this.smoke.mesh.position.set(0, box.max.y, box.min.z + .8)
+    this.smoke.mesh.position.set(0, box.max.y, box.min.z + .6)
     this.train.mesh.add(this.smoke.mesh)
   }
 
@@ -951,11 +950,11 @@ export default class OstreljScene extends Scene3D {
 
   /**
    * The fight begins at the gun, with no message after the task window (owner): the mouse turns the gun and fires it. The enemies fire
-   * at him and at the riders, and the riders fire back.
+   * at him and at the riders, and the riders fire back. A finger turns it on a touch screen, which shows no arrows, as he does not walk.
    */
   startFight() {
     this.fighting = true
-    const input = new Input(inputLayouts.firstPerson)
+    const input = new Input({ ...inputLayouts.firstPerson, useJoystick: false })
     this.trigger = new TriggerKeys(this.player, input, this.firearm)
     this.controllers.push(new MouseLook(this.player), new TouchLook(this.player), this.trigger)
     this.impacts = new Impacts(this.scene)

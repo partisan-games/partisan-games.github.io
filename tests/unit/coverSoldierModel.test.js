@@ -78,6 +78,24 @@ test('the 3D soldier runs to cover facing his way, crouches there, rises to fire
   assert.equal(view.clip, 'dead')
 })
 
+test('soldiers of one model wait in their aim each from his own point of the clip, and fire from its beginning', async t => {
+  modelFiles(t)
+  await requestModels(models)
+  const [first, second] = [.25, .75].map(draw => {
+    const random = t.mock.method(Math, 'random', () => draw)
+    const view = new CoverSoldierModel(new FrontSoldier({ y: .9 }), { flashPicture: flashPicture() })
+    random.mock.restore()
+    return view
+  })
+  const { aim } = first.anim.actions, length = aim.getClip().duration
+  assert.equal(first.clip, 'aim')
+  assert.ok(Math.abs(aim.time - length / 4) < 1e-6 && Math.abs(second.anim.actions.aim.time - length * 3 / 4) < 1e-6,
+    `${aim.time}, ${second.anim.actions.aim.time} of ${length}`)
+  first.body.fireAt(new Body({ x: 0, z: -10 }))
+  for (let i = 0; i < 300 && first.clip !== 'attack'; i++) run(first.body, first, 1 / 30)
+  assert.ok(first.anim.actions.attack.time < .05, `${first.anim.actions.attack.time}`)
+})
+
 test('a soldier far from the viewer casts no shadow and moves his bones less often, and a fallen one lies still', async t => {
   modelFiles(t)
   await requestModels(models)

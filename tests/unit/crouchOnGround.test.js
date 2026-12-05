@@ -11,6 +11,7 @@ import * as partisanLowpoly from '/core3d/actor/derived/ww2/PartisanLowpoly.js'
 import * as resistanceFighter from '/core3d/actor/derived/ww2/ResistanceFighter.js'
 import * as sovietPartisan from '/core3d/actor/derived/ww2/SovietPartisan.js'
 import { createPageElements } from './helpers/dom.js'
+import { motionFilesFromDisk } from './helpers/motions.js'
 
 /** The lowest point of the skinned figure in its pose now, in the world. */
 const lowest = model => bodyBox(model.mesh).min.y
@@ -22,6 +23,7 @@ test('a partisan crouching or firing from the crouch keeps his boots on the grou
     const bytes = await readFile(decodeURI(url.slice(1)))
     return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
+  motionFilesFromDisk(t)
   const figures = { partisan, partisanLowpoly, resistanceFighter, sovietPartisan }
   await requestModels(Object.values(figures).flatMap(figure => figure.models))
   for (const [name, figure] of Object.entries(figures)) {

@@ -11,6 +11,7 @@ export const texts = {
   uprising: {
     report: 'Montenegro, 13 July 1941\n\nThe people of Montenegro rise against the Italian occupiers. You are ordered to destroy the Italian garrison at Grahovo.',
     howToPlay: 'Destroy the enemy mortar. Hold Space to charge, release to fire.',
+    howToPlayTouch: 'Destroy the enemy mortar. Hold the fire button to charge, release to fire.',
     secondPlayer: ' Player 2: ↑ ↓ to aim, hold Enter to charge.',
     yourTurn: 'Your turn',
     computerTurn: 'Computer\'s turn',

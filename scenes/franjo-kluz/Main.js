@@ -60,8 +60,11 @@ const toMeters = pixels => pixels / pxPerMeter
 const ruinX = 1200
 const departureX = -200
 const takeoffX = departureX + 600
-/** A mission in the air starts at `x`, `height` pixels above the ground: as before on a 950 px high window, on any. */
-const flightStart = { x: 200, height: 750 }
+/**
+ * A mission in the air starts at `x`, `highest` pixels above the ground, or on a lower screen, as a phone's, a `share`
+ * of what it shows: no higher than the camera keeps the plane (`followPlane`), so the ground is in view (owner).
+ */
+const flightStart = { x: 200, share: 3 / 4, highest: 750 }
 /** Where the scene is found, to start it again for the next mission. */
 const scenePath = 'franjo-kluz'
 /** Seconds the story of a won mission shows before the next one: as long as the UI shows a message. */
@@ -141,7 +144,8 @@ export default class FranjoKluzScene extends Scene2D {
     this.solids = []
     /** The view's left and right in metres, which keep the plane in it. */
     this.bounds = { min: 0, max: toMeters(viewport.width) }
-    const start = { x: departure ? takeoffX : flightStart.x, y: this.groundLevel - (departure ? 0 : flightStart.height) }
+    const above = Math.min(flightStart.highest, flightStart.share * viewport.height)
+    const start = { x: departure ? takeoffX : flightStart.x, y: this.groundLevel - (departure ? 0 : above) }
     this.player = new Potez({
       x: toMeters(start.x), y: toMeters(this.groundLevel - start.y), onGround: Boolean(departure),
       clock: this.session.clock, groundAt: x => this.groundAt(x), bounds: this.bounds, canFire: () => this.running,
@@ -179,7 +183,7 @@ export default class FranjoKluzScene extends Scene2D {
       new ParallaxLayer({ src: 'nature/oblak.gif', count: 3, depth: .1, drift: -32, z: 3, camera,
         place: () => randomInRange(0, this.groundLevel) }),
       new ParallaxLayer({ src: 'nature/zbun.png', count: 10, depth: 1, z: -2, camera,
-        place: height => randomInRange(this.groundLevel - height / 2, viewport.height) }),
+        place: height => randomInRange(this.groundLevel - height / 2, this.groundLevel) }),
     ]
 
     // partisan riflemen guard the airfields and fire at the raiders over them
@@ -412,12 +416,13 @@ export default class FranjoKluzScene extends Scene2D {
   }
 
   /**
-   * The view moves on at the plane's airspeed and rises with it above a quarter of the screen's height, never sinking under the ground; the
-   * plane keeps within it.
+   * The view moves on at the plane's airspeed and rises with it above a quarter of the screen's height, never sinking
+   * under the ground, which stays at its bottom also on a screen turned since the ground was laid; the plane keeps
+   * within it.
    */
   followPlane(dt) {
     this.cameraX += this.player.airspeed * pxPerMeter * dt
-    this.cameraY = Math.min(0, this.projection.point(this.player).y - viewport.height / 4)
+    this.cameraY = Math.min(this.groundLevel - viewport.height, this.projection.point(this.player).y - viewport.height / 4)
     this.bounds.min = toMeters(this.cameraX)
     this.bounds.max = toMeters(this.cameraX + viewport.width)
   }

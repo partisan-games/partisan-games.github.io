@@ -7,6 +7,7 @@ import Character from '/core/gameplay/bodies/characters/Character.js'
 import { requestModels } from '/core3d/assets/models.js'
 import PrisonerModel, { models, prisonerLooks } from '/core3d/actor/derived/ww2/Prisoner.js'
 import { createPageElements } from './helpers/dom.js'
+import { motionFilesFromDisk } from './helpers/motions.js'
 
 /** How far a toe may go into the ground or rise off it while he stands or crouches at rest, in metres. */
 const allowed = { sink: .02, rise: .1 }
@@ -18,6 +19,7 @@ test('each prisoner stands and crouches at rest with his toes on the ground', as
     const bytes = await readFile(decodeURI(url.slice(1)))
     return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
+  motionFilesFromDisk(t)
   await requestModels(models, { parallelAnimations: true })
   const found = []
   for (const [index, { name, height }] of prisonerLooks.entries()) {

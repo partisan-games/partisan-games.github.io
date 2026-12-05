@@ -1,5 +1,6 @@
 import { test, before } from 'node:test'
 import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
 import { createPageElements } from './helpers/dom.js'
 import GameClock from '/core/runtime/GameClock.js'
 import ResourceScope from '/core/runtime/ResourceScope.js'
@@ -53,6 +54,21 @@ test('several paid pictures to choose from share one token by the title; each pa
   ui.markPaid()
   assert.equal(document.querySelectorAll('#modal button .price').length, 2)
   assert.equal(document.querySelectorAll('#modal h2 .price').length, 0)
+  ui.end()
+})
+
+test('a start screen with no token left says why Start cannot be pressed, and stops saying it once one comes', async t => {
+  const { admission } = await import('/core/io/admission.js')
+  const { uiTexts } = await import('/ui/texts.js')
+  let left = 0
+  t.mock.method(admission, 'remaining', () => left)
+  const ui = new UI(fakeScene)
+  ui.renderStartScreen()
+  assert.ok(document.querySelector('#start').disabled)
+  assert.equal(document.querySelector('#modal .no-coins').textContent, uiTexts.noCoins)
+  left = 3
+  ui.markPaid()
+  assert.equal(document.querySelector('#modal .no-coins'), null)
   ui.end()
 })
 
@@ -269,13 +285,28 @@ test('on a touch screen the pause button pauses the game, hides under a screen a
   assert.equal(document.querySelector('.pause-button'), null)
 })
 
+test('the pause button hidden under a window is not drawn, though its style lays it out', async t => {
+  const style = document.createElement('style')
+  style.textContent = await readFile('ui/style.css', 'utf8')
+  document.head.append(style)
+  t.after(() => style.remove())
+  const ui = new UI(fakeScene, { showPauseButton: true, onContinue: () => {} })
+  const button = document.querySelector('.pause-button')
+  assert.equal(getComputedStyle(button).display, 'flex')
+  ui.renderStartScreen()
+  assert.equal(getComputedStyle(button).display, 'none')
+  ui.end()
+})
+
 test('a game that needs a wide view asks to turn the phone, once, and takes the request away when it ends', async() => {
   const { uiTexts } = await import('/ui/texts.js')
   const ui = new UI(fakeScene)
   ui.askForLandscape()
   ui.askForLandscape()
   const asked = [...document.querySelectorAll('.turn-phone')]
-  assert.deepEqual(asked.map(element => element.textContent), [uiTexts.turnPhone])
+  assert.deepEqual(asked.map(element => element.querySelector('p').textContent), [uiTexts.turnPhone])
+  // the menu button of the game's windows, which the page takes back to the menu
+  assert.equal(asked[0].querySelector('button').id, 'menu')
   ui.end()
   assert.equal(document.querySelectorAll('.turn-phone').length, 0)
 })

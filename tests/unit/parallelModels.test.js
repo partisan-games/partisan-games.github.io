@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import * as THREE from 'three'
 import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js'
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { requestModel, loadedModel } from '/core3d/assets/models.js'
 
 const deferred = () => {
@@ -23,7 +24,8 @@ function figure(animated = false) {
 test('parallel loading starts the body and motion together, waits for both and keeps the prepared-model cache', { timeout: 3000 }, async t => {
   const body = deferred(), motion = deferred(), bothStarted = deferred()
   const starts = []
-  t.mock.method(FBXLoader.prototype, 'loadAsync', url => {
+  // the body is an FBX model, its motion a GLB of the clip alone
+  for (const Loader of [FBXLoader, GLTFLoader]) t.mock.method(Loader.prototype, 'loadAsync', url => {
     starts.push(url)
     if (starts.length === 2) bothStarted.resolve()
     return url.endsWith('model.fbx') ? body.promise : motion.promise
@@ -32,7 +34,7 @@ test('parallel loading starts the body and motion together, waits for both and k
   const loading = requestModel(descriptor, { parallelAnimations: true })
   assert.equal(requestModel({ ...descriptor }), loading, 'strategy never duplicates or changes the prepared-model identity')
   await bothStarted.promise
-  assert.deepEqual(new Set(starts), new Set(['/assets/models/parallel-test/model.fbx', '/assets/models/parallel-test/animations/Fall.fbx']))
+  assert.deepEqual(new Set(starts), new Set(['/assets/models/parallel-test/model.fbx', '/assets/models/parallel-test/animations/Fall.glb']))
   let ready = false
   loading.then(() => {
     ready = true
@@ -54,9 +56,9 @@ test('parallel loading starts the body and motion together, waits for both and k
 test('without the opt-in, animations still finish before the body starts', { timeout: 3000 }, async t => {
   const motion = deferred(), motionStarted = deferred()
   const starts = []
-  t.mock.method(FBXLoader.prototype, 'loadAsync', url => {
+  for (const Loader of [FBXLoader, GLTFLoader]) t.mock.method(Loader.prototype, 'loadAsync', url => {
     starts.push(url)
-    if (url.endsWith('Fall.fbx')) {
+    if (url.endsWith('Fall.glb')) {
       motionStarted.resolve()
       return motion.promise
     }
@@ -64,7 +66,7 @@ test('without the opt-in, animations still finish before the body starts', { tim
   })
   const loading = requestModel({ prefix: 'serial-test/', file: 'model.fbx', animDict: { dead: 'Fall' } })
   await motionStarted.promise
-  assert.deepEqual(starts, ['/assets/models/serial-test/animations/Fall.fbx'])
+  assert.deepEqual(starts, ['/assets/models/serial-test/animations/Fall.glb'])
   motion.resolve(figure(true))
   const prepared = await loading
   assert.equal(starts[1], '/assets/models/serial-test/model.fbx')
@@ -73,8 +75,8 @@ test('without the opt-in, animations still finish before the body starts', { tim
 
 test('a failed parallel motion load stays unusable and can be retried without stale animations', async t => {
   let failing = true, attempts = 0
-  t.mock.method(FBXLoader.prototype, 'loadAsync', async url => {
-    if (!url.endsWith('Fall.fbx')) return figure()
+  for (const Loader of [FBXLoader, GLTFLoader]) t.mock.method(Loader.prototype, 'loadAsync', async url => {
+    if (!url.endsWith('Fall.glb')) return figure()
     attempts++
     if (failing) throw new Error('motion unavailable')
     return figure(true)

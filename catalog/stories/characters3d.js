@@ -42,7 +42,7 @@ import * as partisanLowpolyModule from '/core3d/actor/derived/ww2/PartisanLowpol
 import shapeSavoBlouse from '/core3d/actor/derived/ww2/savoBlouse.js'
 import * as resistanceFighterModule from '/core3d/actor/derived/ww2/ResistanceFighter.js'
 import * as partisanWomen from '/core3d/actor/derived/ww2/PartisanWomen.js'
-import { popVlado } from '/core3d/actor/derived/ww2/PopVlado.js'
+import { pixelArtMaps as vladoPixelArt, popVladoRecoloured } from '/core3d/actor/derived/ww2/PopVlado.js'
 import { tuneWornCap, wornCapName } from '/core3d/actor/derived/ww2/PartisanCap.js'
 import { beltGrenadeName, beltGrenades, tuneBeltGrenade } from '/core3d/actor/derived/ww2/BeltGrenade.js'
 import { packOn, tuneWornPack, wornPackName } from '/core3d/actor/derived/ww2/CapturedPack.js'
@@ -698,15 +698,12 @@ const women = [
   womanStory('partizanka-mira-3d', 'Mira', partisanWomen.mira, [guns.rifle, guns.mp40]),
 ]
 
-const vlado = figureStory('pop-vlado-3d', 'Pop Vlado', popVlado)
-vlado.looks.push({ ...pixelOutfitLook({
-  'mat_0-winston_backpack.jpg': 'winston/maslinasta-bluza-0-art.webp',
-  'mat_2-winston_face.jpg': 'winston/winston-face-art.webp',
-  'mat_3-winston_body.jpg': 'winston/maslinasta-bluza-3-art.webp',
-  'mat_5-winston_hair.jpg': 'winston/winston-hair-art.webp',
-}, { useMapColors: true }), uniform: { ...vlado.uniform,
+const vlado = figureStory('pop-vlado-3d', 'Pop Vlado', popVladoRecoloured)
+// first his pixel art, as the games show him
+vlado.looks.unshift({ ...pixelOutfitLook(vladoPixelArt, { useMapColors: true }), uniform: { ...vlado.uniform,
   reference: { title: 'Vlado Zečević, Bosna, 1942', href: '../assets/models/character/soldier/winston/README.md' },
 } })
+vlado.uniform = vlado.looks[0].uniform
 
 const resistanceFighter = infantryStory('borac-pokreta-otpora-3d', 'Radnik', 'Liberated City', resistanceFighterModule)
 

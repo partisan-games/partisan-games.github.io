@@ -29,6 +29,7 @@ import { isTouchScreen } from '/config.js'
 import Bunker from '/core/objects/Bunker.js'
 import Battlefield, { landscapeFilter } from './Battlefield.js'
 import Flyby from './Flyby.js'
+import ShellMarkers from './ShellMarkers.js'
 import Wind from './Wind.js'
 import WindEffects from './WindEffects.js'
 import Terrain, { crater } from './Terrain.js'
@@ -43,10 +44,17 @@ const text = texts.uprising
  * a wider or taller one with more of the land and sky round it, so the duel is alike on each (owner, 2026-11-28); a
  * window 1920 px wide shows it as before, at its natural size. Its far edge is `ground` of what the screen shows down
  * from the top, the line the wheels and the feet stand on `floor` pixels lower, and the planes fly at `planes` of it.
- * On a phone the sides stand closer, on a field 36 m wide, so they are drawn bigger (owner, 2026-11-28).
+ * On a phone the sides stand closer, on a field half as wide, 24 m, so they are drawn twice as big (owner), and the
+ * ground lies halfway down, so the crews stand above the touch controls in the bottom corners, with the planes higher.
  */
 const field = { width: 1920, height: 400, ground: .75, floor: 34.875, planes: [.4, .2] }
-const phoneField = { ...field, width: 1440 }
+const phoneField = { ...field, width: 960, ground: .5, planes: [.2, .1] }
+/**
+ * On the half as wide field of a phone a mortar throws with 1/√2 of its force, charged as fast to the full, so each
+ * shot flies half as far and half as high as the same one on a computer, and the duel is the same at half the size (owner).
+ */
+const phoneMortar = { ...mortar, ...Object.fromEntries(['minForce', 'maxForce', 'chargeRate']
+  .map(setting => [setting, mortar[setting] * Math.SQRT1_2])) }
 /**
  * The chance each second that a plane away from the battle flies over: rarely, yet they still come, each about
  * once in two and a half minutes, so one of the two a little more than once a minute (owner, 2026-11-27). The second waits from the start; the first
@@ -103,8 +111,8 @@ export default class UstanakScene extends Scene2D {
     this.field = viewport.onPhone ? phoneField : field
     /** The field's left edge on the screen, and its far edge and floor, in pixels. */
     this.fieldLeft = (viewport.width - this.field.width) / 2
-    const groundLevel = viewport.height * field.ground
-    this.floorY = groundLevel + field.floor
+    const groundLevel = viewport.height * this.field.ground
+    this.floorY = groundLevel + this.field.floor
     this.terrain = new Terrain({ floorY: this.floorY, width: viewport.width, bottom: viewport.height - 8, hill: {
       middle: viewport.width / 2, width: this.field.width * hill.width, height: hill.height * pxPerMeter } })
     this.projection = sideProjection({ pxPerMeter, groundY: this.floorY })
@@ -113,10 +121,11 @@ export default class UstanakScene extends Scene2D {
     this.bunker = new Bunker({ x: this.fieldLeft + this.field.width * .75, smoky: true, z: 1, imageFilter: landscapeFilter })
     this.bunker.onload = () => this.bunker.placeOnGround(groundLevel + 20)
     this.flybys = flybyPlanes.map(({ kind, speed }, i) => new Flyby({ kind, speed, chance: airplaneChance,
-      height: this.projection.toWorld({ x: 0, y: viewport.height * field.planes[i] }).y,
+      height: this.projection.toWorld({ x: 0, y: viewport.height * this.field.planes[i] }).y,
       delay: i === 0 ? randomInRange(...firstPass) : undefined, right: viewport.width / pxPerMeter,
       clock: this.session.clock, groundAt: x => this.groundAt(x), views: { projection: this.projection, camera: this },
       show: parts => this.add(...parts), hide: parts => this.remove(...parts) }))
+    this.add(new ShellMarkers({ shells: () => this.guns.flatMap(gun => gun.shells.projectiles), projection: this.projection }))
     this.setUpRound()
     this.setRoundScenery()
   }
@@ -142,7 +151,8 @@ export default class UstanakScene extends Scene2D {
     const views = { projection: this.projection, camera: this }
     this.views = views
     const flagTime = () => this.battlefield.time
-    this.guns = [0, 1].map(side => new Mortar({ x: this.placeOf(side, places.gun), yaw: side * Math.PI, groundAt,
+    const settings = viewport.onPhone ? phoneMortar : mortar
+    this.guns = [0, 1].map(side => new Mortar({ x: this.placeOf(side, places.gun), yaw: side * Math.PI, groundAt, settings,
       wind: this.wind, bounds: { min: 0, max: viewport.width / pxPerMeter }, onBlast: (x, y) => this.blast(x, y),
       canFire: () => this.canShoot(side) }))
     // a bomb bursts on an airplane it meets in flight (owner, 2026-11-27)
@@ -297,7 +307,7 @@ export default class UstanakScene extends Scene2D {
     const showInstructions = !this.instructionsShown && (!this.vsComputer || this.realTime || this.turns.active === 0)
     if (showInstructions) {
       const instructions = document.createElement('p')
-      instructions.textContent = text.howToPlay
+      instructions.textContent = isTouchScreen ? text.howToPlayTouch : text.howToPlay
       if (this.realTime && !this.vsComputer) instructions.textContent += text.secondPlayer
       screen.append(instructions)
       this.instructionsShown = true
@@ -451,11 +461,11 @@ export default class UstanakScene extends Scene2D {
     return /* html */`
     <div aria-label="Round score" class="top-center">${this.score.join(' : ')}</div>
     <div class='top-left'>
-      ${powerBar(this.guns[0].force / mortar.maxForce)}
+      ${powerBar(this.guns[0].force / this.guns[0].settings.maxForce)}
     </div>
 
     <div class='top-right'>
-      ${this.vsComputer ? '' : powerBar(this.guns[1].force / mortar.maxForce)}
+      ${this.vsComputer ? '' : powerBar(this.guns[1].force / this.guns[1].settings.maxForce)}
     </div>
     `
   }

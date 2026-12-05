@@ -4,9 +4,10 @@ import { hits, toughness } from '/core/gameplay/durability.js'
 
 /**
  * The Hotchkiss H35, one of the two tanks the partisans took at Kraljevo in 1941, at its real size: the model is in
- * metres, 2.09 m high, its gun ahead along +z. Its turret is the part named `turret`.
+ * metres, 2.09 m high, its gun ahead along +z. Its turret is the part named `turret`. It wears the insurgents' paint:
+ * plain Dunkelgrau with a red star on one side and the Serbian tricolour on the other (owner).
  */
-const meshModel = { file: 'tank/hotchkiss-h35.glb', size: 2.09 }
+const meshModel = { file: 'tank/hotchkiss-h35/ustanicki-dunkelgrau.glb', size: 2.09 }
 
 /** What to load; a game awaits requestModels(models) before it creates one of these. */
 export const models = [meshModel]

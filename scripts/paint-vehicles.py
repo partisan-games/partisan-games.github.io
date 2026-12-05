@@ -9,6 +9,7 @@ and chrome, its tyres reaching in to its hubcaps. The historical paints are a li
 (`from_afar`). Models with pictures lose the white sheen that made their pictures look like bare metal, and the Panzer
 38(t) and Fw 190 have their pictures as their paint, not as a glow over black; the T-34-85 shows its wheels, pictures
 on squares, without the corners that stuck out of its tracks, the T-26 its red streaks in 4BO, all but its star, the
+narrow-gauge locomotive its turquoise cab in the green of the museum's Proleterka, the
 BA-64 its snow, and the detailed Panzer III a Dunkelgrau picture. The SketchUp export, the ammunition box, loses the
 lines their author drew over every edge. The Kubelwagen and the Panzer III, painted anew from the exports, get the
 shade of their corners baked anew (scripts/fbx-bake-occlusion.py), and the detailed Panzer III its markings
@@ -37,6 +38,9 @@ PANZER_III = 'assets/models/tank/panzer-III.fbx'
 spec = importlib.util.spec_from_file_location('fbx_patch', 'scripts/fbx-patch.py')
 fp = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(fp)
+spec = importlib.util.spec_from_file_location('glb_textures_webp', 'scripts/glb-textures-webp.py')
+gw = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(gw)
 
 # Dunkelgrau (RAL 7021), German until February 1943, and the Soviet protective green 4BO, which has no official value
 GREY, GREEN_4BO = [.180, .196, .204], [.33, .36, .22]
@@ -403,6 +407,24 @@ def t26_without_red():
     write_glb(T_26, gltf, with_pictures(gltf, binary, {gltf['images'][0]['bufferView']: lambda _: redrawn}))
 
 
+TYPE_159 = 'assets/models/vehicle/train/type-159/model.glb'
+# the light green of the side tanks of Proleterka, the partisan locomotive kept at Oštrelj, measured on its photograph
+# (docs/references/ww2-yu/partizanska-zeljeznica/proleterka-ostrelj-2022.jpg); its colours in 1942 are not known
+PROLETERKA_GREEN = [93 / 255, 134 / 255, 75 / 255]
+
+
+def type159_museum_green():
+    """The narrow-gauge locomotive's turquoise cab in the green of the museum's Proleterka, of the same lightness."""
+    gltf, binary = read_glb(open(TYPE_159, 'rb').read())
+    pixels = picture(gltf, binary, 0)
+    turquoise = (pixels[..., 1:] - pixels[..., :1] > 25).all(-1)
+    if not turquoise.any():
+        return
+    green = np.array(PROLETERKA_GREEN) / (np.array(PROLETERKA_GREEN) @ WEIGHTS) * (pixels @ WEIGHTS)[..., None]
+    redrawn = gw.webp(png(np.where(turquoise[..., None], np.clip(green, 0, 255), pixels)))
+    write_glb(TYPE_159, gltf, with_pictures(gltf, binary, {gltf['images'][0]['bufferView']: lambda _: redrawn}))
+
+
 PANZER_III_DETAILED = 'assets/models/tank/panzer-III-detailed/model.glb'
 # the commit the model came in with its light grey picture
 PANZER_III_DETAILED_ORIGINAL = '766e32b7'
@@ -576,6 +598,7 @@ if __name__ == '__main__':
     lit_pictures()
     round_wheels()
     t26_without_red()
+    type159_museum_green()
     ba64_without_snow()
     panzer_iii_detailed_dunkelgrau()
     panhard_without_roundels()

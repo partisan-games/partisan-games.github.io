@@ -1,8 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
 import * as THREE from 'three'
-import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js'
+import { motionClip } from './helpers/motions.js'
 import { firstKickOf } from '/core3d/actor/characters/burstClip.js'
 import { sourceOf, withMadeClips } from '/core3d/actor/characters/madeClips.js'
 import { aimedAnimations, shotMoments } from '/core3d/actor/characters/CharacterModel.js'
@@ -10,15 +9,9 @@ import { firearmOf } from '/core/gameplay/Firearm.js'
 
 const burstName = 'Machine Gun Burst'
 
-const stance = async(name = 'Machine Gun Idle') => {
-  const file = await readFile(`assets/models/character/soldier/animations/${name}.fbx`)
-  const [clip] = new FBXLoader().parse(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength), '').animations
-  return Object.assign(clip, { name })
-}
-
 test('a standing machine gun burst is the stance shaken back and forth by the recoil, firing at its first kick in a loop', async() => {
   assert.equal(sourceOf(burstName), 'Machine Gun Idle', 'it loads the stance it is made of')
-  const clips = withMadeClips([await stance()], ['Machine Gun Idle', burstName])
+  const clips = withMadeClips([await motionClip('Machine Gun Idle')], ['Machine Gun Idle', burstName])
   const burst = clips.find(clip => clip.name === burstName)
   const value = (name, time) => burst.tracks.find(each => each.name.endsWith(name)).createInterpolant().evaluate(time)
   const angle = (name, time) => new THREE.Quaternion().fromArray(value(`${name}.quaternion`, time))
@@ -39,7 +32,7 @@ test('a standing machine gun burst is the stance shaken back and forth by the re
 test('Mira fires her MP40 by her stance shaken at each shot, as long as a pull of its trigger lasts', async() => {
   const name = 'Woman Idle Burst'
   assert.equal(sourceOf(name), 'Woman Idle')
-  const burst = withMadeClips([await stance('Woman Idle')], ['Woman Idle', name]).find(clip => clip.name === name)
+  const burst = withMadeClips([await motionClip('Woman Idle')], ['Woman Idle', name]).find(clip => clip.name === name)
   const angle = time => new THREE.Quaternion().fromArray(burst.tracks.find(each => each.name.endsWith('RightArm.quaternion'))
     .createInterpolant().evaluate(time))
   assert.ok(angle(firstKickOf(name)).angleTo(angle(0)) > 0, 'her arms give to the kick')
@@ -50,7 +43,7 @@ test('Mira fires her MP40 by her stance shaken at each shot, as long as a pull o
 test('a machine gunner crouches aiming as he fires crouched, held still at its first frame', async() => {
   const name = 'Crouch Aim'
   assert.equal(sourceOf(name), 'Crouch Rapid Fire', 'it loads the clip it is made of')
-  const fire = await stance('Crouch Rapid Fire')
+  const fire = await motionClip('Crouch Rapid Fire')
   const still = withMadeClips([fire], [name]).find(clip => clip.name === name)
   const hand = clip => time => new THREE.Quaternion().fromArray(clip.tracks.find(each => each.name.endsWith('RightHand.quaternion'))
     .createInterpolant().evaluate(time))

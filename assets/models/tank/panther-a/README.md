@@ -6,4 +6,4 @@ Krst je postojeći projektni Balkenkreuz iz `scripts/glb-decals.py`, preslikan k
 
 [Arhivska fotografija Panthera A](../../../../docs/references/ww2-yu/oznake-tenkova/README.md) potvrđuje nemački krst na boku u 1944. To nije dokaz upotrebe Panthera u Jugoslaviji niti identiteta jedinice: [lokalna upotreba ostaje nepotvrđena](../../../../docs/ISTORIJA.md). Crtež je generički nemački izgled perioda. [Licenca izvornog modela](License.txt) ostaje nepromenjena.
 
-Model ima 4.923 trougla, jedan mesh i jedan materijal. Atlas ostaje 1032 × 1296, oko 6,8 MiB RGBA sa mip nivoima. Lossless izvoz povećava fajl jer čuva i ranije kompresovane piksele izvora; memorija teksture i broj poziva za iscrtavanje se ne menjaju. Pregled bokova i stanja oštećenja u katalogu ostaje u [AR-26](../../../../docs/PLAN.md#ar-26).
+Model ima 4.923 trougla, jedan mesh i jedan materijal. Atlas ostaje 1032 × 1296, oko 6,8 MiB RGBA sa mip nivoima. Lossless izvoz povećava fajl jer čuva i ranije kompresovane piksele izvora; memorija teksture i broj poziva za iscrtavanje se ne menjaju. U katalogu se krst vidi na oba boka; na levom ga odozgo delimično zaklanja šina sa alatom.

@@ -22,14 +22,17 @@
   position: absolute;
   right: 12px;
   bottom: 12px;
-  min-height: 44px;
-  padding: 0 12px;
-  color: #f4e3b6;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border: 1px solid #8f8772;
   border-radius: var(--radius);
   background: #171c1cee;
-  font: 14px/1.4 system-ui, sans-serif;
 }
+.battle-preview > button .icon-art { width: 28px; height: 28px; }
 .battle-preview > button:focus-visible { outline: 2px solid #ffe08b; }
 .arcade-wallet {
   display: none;
@@ -102,7 +105,6 @@
   column-gap: 8px;
   font-size: 12px;
   line-height: 1.6;
-  color: #f4e3b6;
   background: repeating-linear-gradient(0deg, #0000 0 2px, #0002 2px 4px), #292e2c;
   border-bottom: 2px solid #141918;
 }
@@ -136,7 +138,6 @@
   padding: 4px 6px;
   font-size: 8px;
   line-height: 1;
-  color: #f4e3b6;
   background: #292e2c;
   border: 2px solid #141918;
 }

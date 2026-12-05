@@ -17,6 +17,8 @@ export default class CampProp {
     this.aims = []
     this.lights = []
     this.lenses = []
+    /** The meshes of its searchlights' lamps, which a shot can break. */
+    this.lamps = []
     this.mesh.traverse(part => {
       if (part.name === 'GateLeft' || part.name === 'GateRight') this.gates.push(part)
       if (part.name === 'SearchlightAim') this.aims.push(part)
@@ -32,6 +34,7 @@ export default class CampProp {
         // The prepared model and other towers retain their own on/off appearance.
         part.material = part.material.clone()
         this.lenses.push(part.material)
+        this.lamps.push(part)
       }
     })
     this.gateOpen = false

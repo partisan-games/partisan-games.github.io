@@ -181,17 +181,17 @@ export const scaleHips = (clips, factor) => factor === 1 ? clips : clips.map(cli
 })
 
 /**
- * The clips of Mixamo motion files `names` (an array or a dict object), each with its hips moved in the centimetres
- * the shared motions are made in: a file saved in metres (its `unitScaleFactor` 100) has them a hundred times nearer.
+ * The clips of the motion files `names` (an array or a dict object) in the folder `prefix`, each named after its file:
+ * GLB files of Mixamo clips alone, their hips in the centimetres of the shared motions (`scripts/fbx-motions-glb.js`).
  */
-export async function loadFbxAnimations(names, prefix = '') {
-  const uniques = Array.isArray(names)
-    ? Array.from(new Set(names))
-    : Array.from(new Set(Object.values(names)))
-
-  const promises = uniques.map(name => loadFbx({ name, file: prefix + name + '.fbx' }))
-  const responses = await Promise.all(promises)
-  return responses.map(({ children: [motion] }) => scaleHips([motion.animations[0]], motion.userData.unitScaleFactor ?? 1)[0])
+export async function loadMotions(names, prefix = '') {
+  const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js')
+  const loader = new GLTFLoader()
+  const uniques = Array.from(new Set(Array.isArray(names) ? names : Object.values(names)))
+  return Promise.all(uniques.map(async name => {
+    const { animations: [clip] } = await loader.loadAsync(`${assets.models}${prefix}${name}.glb`)
+    return Object.assign(clip, { name })
+  }))
 }
 
 /** The frames a second at which a clip is cut. */
@@ -259,18 +259,29 @@ const groundClips = (mesh, clips) => {
 }
 
 /**
- * `mesh` playing its folder's shared `clips` fitted to its body, if the rig they were made for had its hips at
- * `motionHips`: its hips moved in proportion to its own (`scaleHips`), and then set so that its feet stand on the
- * ground (`groundClips`).
+ * Its folder's shared `clips` fitted to the body of `mesh`, if the rig they were made for had its hips at `motionHips`:
+ * its hips moved in proportion to its own (`scaleHips`), and then set so that its feet stand on the ground
+ * (`groundClips`); without `motionHips`, the clips as they are.
  */
+export const fittedClips = (mesh, clips, motionHips) => !motionHips ? clips
+  : groundClips(mesh, scaleHips(clips, mesh.getObjectByName('mixamorigHips').position.y / motionHips))
+
+/** `mesh` playing its folder's shared `clips` fitted to its body (`fittedClips`). */
 const fitHips = (mesh, clips, motionHips) => {
   if (!motionHips) return mesh
-  const factor = mesh.getObjectByName('mixamorigHips').position.y / motionHips
-  const fittedClips = groundClips(mesh, scaleHips(clips, factor))
-  const fitted = new Map(clips.map((clip, i) => [clip, fittedClips[i]]))
+  const fitted = new Map(fittedClips(mesh, clips, motionHips).map((clip, i) => [clips[i], clip]))
   mesh.userData.animations = mesh.userData.animations.map(clip => fitted.get(clip) ?? clip)
   return mesh
 }
+
+/**
+ * The clips `names` of the motions shared by the models of the folder `prefix`, which keep apart in its own
+ * `animations/` folder, as a model of it with `clipStarts` and `forearmTwist` plays them; a clip made of another loads
+ * that one.
+ */
+export const sharedClips = ({ prefix, clipStarts, forearmTwist }, names) =>
+  loadMotions(names.map(sourceOf), prefix + 'animations/')
+    .then(clips => withMadeClips(spreadTwist(startClips(clips, clipStarts), forearmTwist), names))
 
 /*
 * Handle model load and preparation (scale, rotate, etc.)
@@ -300,22 +311,13 @@ export const loadModel = async(param, { parallelAnimations = false } = {}) => {
         params.file = prefix + file
         if (animDict) {
           const local = Object.values(animDict)
-          // motions are shared by every model in the folder, so they keep apart in their own; a clip made of another
-          // loads that one
-          const clipFolder = prefix + 'animations/'
-          const files = local.map(sourceOf)
           if (parallelAnimations) {
             // Start the body now rather than waiting for every external motion to finish downloading and parsing.
-            const [mesh, animations] = await Promise.all([
-              loadFbx({ ...params, animations: [] }),
-              loadFbxAnimations(files, clipFolder)
-                .then(clips => withMadeClips(spreadTwist(startClips(clips, params.clipStarts), params.forearmTwist), local)),
-            ])
+            const [mesh, animations] = await Promise.all([loadFbx({ ...params, animations: [] }), sharedClips(params, local)])
             mesh.userData.animations = [...animations, ...mesh.userData.animations]
             return fitHips(mesh, animations, params.motionHips)
           }
-          params.animations = withMadeClips(spreadTwist(startClips(await loadFbxAnimations(files, clipFolder),
-            params.clipStarts), params.forearmTwist), local)
+          params.animations = await sharedClips(params, local)
           return fitHips(await loadFbx(params), params.animations, params.motionHips)
         }
       }

@@ -192,13 +192,19 @@ export default class UI {
     ;(controls[next] || modalElement).focus({ preventScroll: true })
   }
 
-  /** While the phone is held upright, covers the whole game with the request to turn it sideways, so it cannot be played. */
+  /**
+   * While the phone is held upright, covers the whole game with the request to turn it sideways, so it cannot be
+   * played, and a way back to the menu, as the menu button of the game's windows leads.
+   */
   askForLandscape() {
     if (!this.turnPhone) {
+      const { container, button } = currentStyleClasses()
       this.turnPhone = Object.assign(document.createElement('div'), { className: 'turn-phone' })
-      this.turnPhone.append(Object.assign(document.createElement('p'), {
-        className: currentStyleClasses().container, textContent: uiTexts.turnPhone,
-      }))
+      const box = Object.assign(document.createElement('div'), { className: container })
+      box.append(Object.assign(document.createElement('p'), { textContent: uiTexts.turnPhone }),
+        Object.assign(document.createElement('button'), { className: button, id: 'menu',
+          innerHTML: `<span class="icon">${icons.back}</span> ${uiTexts.back}` }))
+      this.turnPhone.append(box)
     }
     this.messageElement.after(this.turnPhone)
   }
@@ -272,12 +278,20 @@ export default class UI {
     if (this.pauseButton) this.pauseButton.hidden = true
   }
 
-  /** Marks the paid controls of the open screen and shows the pocket; called again when the pocket changes. */
+  /**
+   * Marks the paid controls of the open screen and shows the pocket, and says why they cannot be pressed once no token
+   * is left, as a greyed button says nothing by itself (owner); called again when the pocket changes.
+   */
   markPaid() {
     if (this.ended || drawnBy.get(modalElement) !== this) return
     const left = modalElement.querySelector('[data-paid]') ? admission.remaining() : null
     // the pocket shows how many tokens are left while a screen asks for one
     document.body.classList.toggle('paid-screen', markPaid(modalElement, left))
+    modalElement.querySelector('.no-coins')?.remove()
+    if (left !== 0) return
+    const notice = Object.assign(document.createElement('p'), { className: 'no-coins', textContent: uiTexts.noCoins })
+    notice.setAttribute('role', 'alert')
+    modalElement.firstElementChild?.append(notice)
   }
 
   /** A word in the open start screen, such as why the game could not start. */

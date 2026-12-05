@@ -13,9 +13,8 @@ import CoverFighter, { machineGunNest } from '/core/gameplay/controllers/CoverFi
 import CoverSoldierModel, * as coverSoldierModule from '/core3d/actor/soldiers/CoverSoldierModel.js'
 import Sandbags, { models as sandbagsModels } from '/core3d/actor/buildings/Sandbags.js'
 import makeBomber, * as bomberModule from '/core3d/actor/soldiers/Bomber.js'
-import makeMiner, * as minerModule from '/core3d/actor/soldiers/Miner.js'
 import { loadPixelArt } from '/core3d/assets/pixelArt.js'
-import { chetnikField, germanMountain, waffenSSField } from '/core/actor/uniforms.js'
+import { chetnikField } from '/core/actor/uniforms.js'
 
 const flak = guns['flakvierling-38']
 /** How fast the arrows turn the gun, in radians a second. */
@@ -124,26 +123,11 @@ const bomberStory = kind => async stage => {
   return body
 }
 
-/** The miner before the bridge at Oštrelj, kneeling by the rail with his charge before him; shot, he falls. */
-const minerStory = async stage => {
-  const soldier = coverSoldierModule.coverSoldiers.german
-  const [, flashPicture] = await Promise.all([requestModels(minerModule.modelsOf(soldier)),
-    loadPixelArt(coverSoldierModule.flash.picture)])
-  const { body, view } = makeMiner({ x: 0, z: 0, front: { x: -6, z: 0 }, soldier, flashPicture })
-  stage.add(body, view)
-  return body
-}
-
 const game = gameTitles('ostrelj')
 export const soldiers = [
-  { id: 'nemacki-puskar-iz-zaklona', name: 'Nemački puškar iz zaklona', uniform: germanMountain, create: coverFighterStory('german') },
   { id: 'cetnicki-puskar-iz-zaklona', name: 'Četnički puškar iz zaklona', uniform: chetnikField, create: coverFighterStory('chetnik') },
-  { id: 'nemacko-mitraljesko-gnezdo', name: 'Nemačko mitraljesko gnezdo', uniform: waffenSSField,
-    create: coverFighterStory('germanNest', machineGunNest) },
   { id: 'cetnicko-mitraljesko-gnezdo', name: 'Četničko mitraljesko gnezdo', uniform: chetnikField,
     create: coverFighterStory('chetnikNest', machineGunNest) },
-  { id: 'nemacki-bombas', name: 'Nemački bombaš', uniform: germanMountain, block: bomberModule, create: bomberStory('german') },
-  { id: 'miner', name: 'Miner kraj pruge', uniform: germanMountain, block: minerModule, create: minerStory },
   { id: 'cetnicki-bombas', name: 'Četnički bombaš', uniform: chetnikField, block: bomberModule, create: bomberStory('chetnik') },
-].map(story => ({ game, block: coverSoldierModule, stage: Stage3D, ...![bomberModule, minerModule].includes(story.block) && { tuning: [pinTuning] },
+].map(story => ({ game, block: coverSoldierModule, stage: Stage3D, ...story.block !== bomberModule && { tuning: [pinTuning] },
   ...story }))

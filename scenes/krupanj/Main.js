@@ -1,6 +1,6 @@
-import { viewport } from '/core/io/canvas2d.js'
 import { getRandomCoords, findFarthestPoints } from '/core/utils.js'
 import Scene2D from '/core/Scene2D.js'
+import { viewport } from '/core/io/canvas2d.js'
 import Input from '/core/io/Input.js'
 import { inputLayouts } from '/core/io/inputLayouts.js'
 import { attackLabels } from '/core/io/keys.js'
@@ -30,11 +30,12 @@ const GRENADES = 3
 const fieldSize = 100
 /**
  * The yard every screen shows whole, in pixels: a window 1920 px wide shows it as before, at its natural size, a
- * narrower one smaller (owner, 2026-11-28); a quarter of its squares of `fieldSize` hold an obstacle, as many on every
- * screen.
+ * narrower one smaller (owner, 2026-11-28); a phone shows a yard half as wide and high, drawn twice as big (owner).
  */
 const view = { width: 1920, height: 900 }
-const BROJ_PREPREKA = Math.round((view.width / fieldSize) * (view.height / fieldSize) / 4)
+const phoneView = { width: 960, height: 450 }
+/** A quarter of the squares of `fieldSize` of a `yard` hold an obstacle. */
+const obstaclesIn = yard => Math.round((yard.width / fieldSize) * (yard.height / fieldSize) / 4)
 /** How many pixels a metre of the field is drawn. */
 const pxPerMeter = 40
 
@@ -42,7 +43,7 @@ export default class BunkerScene extends Scene2D {
   constructor() {
     super({ intro: text.intro,
       reportText: text.report,
-      view,
+      view, phoneView,
       controlKeys: { ...baseControls, [attackLabels.Space]: uiTexts.controls.grenade } })
   }
 
@@ -51,7 +52,9 @@ export default class BunkerScene extends Scene2D {
     this.projection = topProjection({ pxPerMeter })
     /** What the screen shows, where rounds leave play. */
     this.screenView = screenView(this.projection, this)
-    const pozicije = getRandomCoords({ n: BROJ_PREPREKA, fieldSize, margin: 40, width: viewport.width, height: viewport.height })
+    // in the part every screen shows, whichever way the phone was held as the game began
+    const yard = viewport.onPhone ? phoneView : view
+    const pozicije = getRandomCoords({ n: obstaclesIn(yard), fieldSize, margin: 40, width: yard.width, height: yard.height })
     const najdaljeTacke = findFarthestPoints(pozicije)
 
     this.player = new SideSoldier({ kind: sideSoldiers.grenadier, ...this.projection.toWorld(najdaljeTacke[0]), grenades: GRENADES, onBurst: point => this.blast(point) })

@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import * as THREE from 'three'
 import { createPageElements } from './helpers/dom.js'
+import { motionClip } from './helpers/motions.js'
 import worldQueries from '/core3d/actor/characters/worldQueries.js'
 
 /** A model 1.8 m tall with a clip for standing, walking, one attack and dying. */
@@ -122,6 +123,33 @@ test('a burst longer than its clip shakes on in a loop, a shot as long as its cl
   rifleman.attack()
   rifle.update(1 / 30)
   assert.equal(rifle.actions.attack.loop, THREE.LoopOnce)
+})
+
+test('figures of one model go through their standing and walking clips each from its own point, at ease at its own pace; a blow starts at its beginning', async t => {
+  createPageElements()
+  const { default: Character } = await import('/core/gameplay/bodies/characters/Character.js')
+  const { default: CharacterModel, clipLengths } = await import('/core3d/actor/characters/CharacterModel.js')
+  const [first, second] = [.25, .75].map(draw => {
+    const { mesh, animDict } = figure()
+    const body = new Character({ actions: clipLengths(mesh.userData.animations, animDict) })
+    const random = t.mock.method(Math, 'random', () => draw)
+    const model = new CharacterModel(body, { mesh, animDict })
+    random.mock.restore()
+    return { body, model }
+  })
+  const near = (a, b) => Math.abs(a - b) < 1e-9
+  assert.ok(near(first.model.actions.idle.time, .5) && near(second.model.actions.idle.time, 1.5),
+    'each stands from his own point of the 2 s clip')
+  assert.notEqual(first.model.actions.idle.getEffectiveTimeScale(), second.model.actions.idle.getEffectiveTimeScale())
+  for (const { body, model } of [first, second]) {
+    body.steer({ ahead: 1 })
+    body.update(1 / 30)
+    model.update(0)
+  }
+  assert.ok(near(first.model.actions.walk.time, .25) && near(second.model.actions.walk.time, .75), 'and walks so')
+  first.body.attack()
+  first.model.update(0)
+  assert.equal(first.model.actions.attack.time, 0)
 })
 
 test('with no run clip of its own, a character runs its walk faster, and plays it back to front going back', async() => {
@@ -427,15 +455,8 @@ test('a pistol muzzle is the end of its barrel, at the top of the gun, and point
 })
 
 test('a shot leaves when the gun recoils in the firing clip, once a pistol is raised into the aim', async() => {
-  const { readFile } = await import('node:fs/promises')
-  const { FBXLoader } = await import('three/examples/jsm/loaders/FBXLoader.js')
   const { shotMoments } = await import('/core3d/actor/characters/CharacterModel.js')
-  const clipOf = async name => {
-    const file = await readFile(`assets/models/character/soldier/animations/${name}.fbx`)
-    const [clip] = new FBXLoader().parse(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength), '').animations
-    return Object.assign(clip, { name })
-  }
-  const moments = shotMoments([await clipOf('Firing Rifle'), await clipOf('Shooting')], { attack: 'Firing Rifle', attack2: 'Shooting' })
+  const moments = shotMoments([await motionClip('Firing Rifle'), await motionClip('Shooting')], { attack: 'Firing Rifle', attack2: 'Shooting' })
   // the rifle, already aimed, recoils at a fifth of a second of its 1.13
   assert.ok(Math.abs(moments.attack - .2) < .04, moments.attack)
   // the pistol is raised first, its hand flicking up by .27 s, and fires once the arm rests in the aim
@@ -443,12 +464,8 @@ test('a shot leaves when the gun recoils in the firing clip, once a pistol is ra
 })
 
 test('a rifleman holds his aim before he fires, as long as the blend into the clip and a moment more, and fires as often', async() => {
-  const { readFile } = await import('node:fs/promises')
-  const { FBXLoader } = await import('three/examples/jsm/loaders/FBXLoader.js')
   const { aimedAnimations, shotMoments } = await import('/core3d/actor/characters/CharacterModel.js')
-  const file = await readFile('assets/models/character/soldier/animations/Firing Rifle.fbx')
-  const [clip] = new FBXLoader().parse(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength), '').animations
-  clip.name = 'Firing Rifle'
+  const clip = await motionClip('Firing Rifle')
   const animDict = { attack: 'Firing Rifle' }
   const [held] = aimedAnimations([clip], animDict)
   assert.equal(held.duration, clip.duration)

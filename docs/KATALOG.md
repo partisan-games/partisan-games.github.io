@@ -14,7 +14,7 @@ Kad agent pominje konkretnog lika, uz ime daje klikabilan link do njegove stavke
 
 - **Raspored.** Sekcija **2D** prati strukturu `assets/images/armies`, a **3D** strukturu `assets/models`. Levo je pretraživo stablo foldera, desno galerija izabranog foldera; [catalog.js](../art/catalog.js) ih crta iz spiska [catalog.json](../art/catalog.json). Adresa imenuje folder (`#2d/ameri/diverzanti`) ili model (`#3d/folder/ime-fajla`).
 - **Slike** se prikazuju u izvornim dimenzijama, sa providnošću i GIF animacijom. Klik na sliku otvara original, a klik na naziv kopira putanju od korena projekta i javlja uspeh ili neuspeh.
-- **Modeli** se učitavaju tek kad su izabrani, u [prikazivač](../art/modelViewer.js) sa okretanjem mišem. FBX samo sa animacijom i folderi samo sa teksturama se ne prikazuju.
+- **Modeli** se učitavaju tek kad su izabrani, u [prikazivač](../art/modelViewer.js) sa okretanjem mišem. Fajlovi samo sa animacijom i folderi samo sa teksturama se ne prikazuju.
 - **Spisak.** Posle dodavanja ili uklanjanja slika, modela ili foldera pokrenuti `python -B scripts/build-art-catalog.py`; `--check` proverava da je spisak ažuran.
 
 ## 2D katalog kao bazen predmeta

@@ -1,4 +1,4 @@
-import { BoxGeometry, Group, InstancedMesh, Matrix4, MeshBasicMaterial, Vector3 } from 'three'
+import { BoxGeometry, Group, InstancedMesh, Line3, Matrix4, MeshBasicMaterial, Sphere, Vector3 } from 'three'
 import { loadedModel } from '/core3d/assets/models.js'
 import CampProp, { campModels } from '/core3d/actor/buildings/CampProp.js'
 import worldQueries from '/core3d/actor/characters/worldQueries.js'
@@ -8,6 +8,8 @@ export const models = ['storehouse', 'fence-straight', 'fence-terminal', 'gate',
   .map(kind => campModels[kind]).concat(sandbagModels)
 /** The side of a searchlight's shadow map, in pixels: two towers, sharp enough at their 24 m reach. */
 const searchlightShadow = 1024
+/** How far past a searchlight's lamp a shot still breaks it, in metres, as a shot stops on its housing. */
+const lampMargin = .1
 
 /** Scene-owned assembly: visual fence strands never become solid sight or projectile walls. */
 export default class CampEnvironment {
@@ -124,6 +126,26 @@ export default class CampEnvironment {
     const walk = worldQueries(this.walkSolids), opaque = worldQueries(this.opaqueSolids)
     return { ...opaque, groundAt: () => 0,
       isBlocked: (from, direction, distance) => walk.isBlocked({ ...from, y: Math.max(.1, from.y - .65) }, direction, distance) }
+  }
+
+  /**
+   * A shot along `strike`, from where it was fired to where it stopped, that passes through a searchlight's lamp puts
+   * that searchlight out for good, its beam no longer lighting anyone for the guards (owner); whether it did.
+   */
+  shootOut({ from, to }) {
+    const line = new Line3(new Vector3(from.x, from.y, from.z), new Vector3(to.x, to.y, to.z))
+    const lamp = new Sphere(), nearest = new Vector3()
+    for (const prop of this.props) {
+      if (!prop.lights.some(light => light.visible)) continue
+      for (const part of prop.lamps) {
+        part.geometry.computeBoundingSphere()
+        lamp.copy(part.geometry.boundingSphere).applyMatrix4(part.matrixWorld)
+        if (line.closestPointToPoint(lamp.center, true, nearest).distanceTo(lamp.center) > lamp.radius + lampMargin) continue
+        prop.setState('off')
+        return true
+      }
+    }
+    return false
   }
 
   litAt(point, clear) {

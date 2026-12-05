@@ -47,6 +47,8 @@ export const flash = { picture: flashArt.src, size: .45, seconds: flashArt.clips
 
 /** Seconds one clip blends into the next, and that a hit makes him flinch. */
 const fade = .25
+/** The clips he holds as long as he waits or runs, which each soldier goes through from his own point of them. */
+const unhurried = ['crouch', 'aim', 'run']
 const flinch = .45
 /** How fast a tracer flies, in metres a second, and how far either way of his target it goes, as most rounds miss. */
 const tracer = { speed: 400, spread: 2.5 }
@@ -66,6 +68,8 @@ export const far = { distance: 50, frames: 3 }
 export default class CoverSoldierModel {
   constructor(body, { flashPicture, front = { x: 0, z: 0 }, viewer = null, profile = 'rifle', soldier = coverSoldiers.german }) {
     Object.assign(this, { body, front, viewer })
+    // so that a line of the same soldier never crouches or aims as one (owner)
+    this.phase = Math.random()
     const mesh = loadedModel(soldier.model)
     this.model = clone(mesh)
     soldier.dress?.(this.model)
@@ -118,6 +122,7 @@ export default class CoverSoldierModel {
     action.reset()
     action.setLoop(name === 'dead' ? LoopOnce : LoopRepeat, Infinity)
     action.clampWhenFinished = true
+    if (unhurried.includes(name)) action.time = this.phase * action.getClip().duration
     if (previous) action.crossFadeFrom(previous, fade)
     action.play()
   }

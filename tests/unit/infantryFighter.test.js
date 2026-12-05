@@ -7,6 +7,7 @@ import { requestModels } from '/core3d/assets/models.js'
 import makeInfantryFighter from '/core3d/actor/characters/InfantryFighter.js'
 import { infantryModels, variants } from '/core3d/actor/derived/ww2/partisanLooks.js'
 import { createPageElements } from './helpers/dom.js'
+import { motionFilesFromDisk } from './helpers/motions.js'
 
 test('a fighter in a fort is reached by a blast at his limbs, not through a wall, and his limbs go where he walks', async t => {
   createPageElements()
@@ -15,6 +16,7 @@ test('a fighter in a fort is reached by a blast at his limbs, not through a wall
     const bytes = await readFile(decodeURI(url.slice(1)))
     return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
+  motionFilesFromDisk(t)
   await requestModels(infantryModels, { parallelAnimations: true })
   const fighter = makeInfantryFighter(variants.strelac, [{ position: new Vector3(0, 1, 20) }], new Map())
   fighter.place(new Vector3(), () => 0)

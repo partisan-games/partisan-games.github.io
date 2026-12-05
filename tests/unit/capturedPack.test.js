@@ -7,6 +7,7 @@ import { loadedModel, requestModels } from '/core3d/assets/models.js'
 import { models, wearPack, wornPackName } from '/core3d/actor/derived/ww2/CapturedPack.js'
 import { mira } from '/core3d/actor/derived/ww2/PartisanWomen.js'
 import { faceOf } from '/core3d/actor/derived/ww2/wornGear.js'
+import { motionFilesFromDisk } from './helpers/motions.js'
 
 test('the SS gunner\'s pack lies on the back of a partisan woman, moved by it, without his gas mask canister', async t => {
   t.mock.method(THREE.TextureLoader.prototype, 'load', (url, onLoad) => {
@@ -18,6 +19,7 @@ test('the SS gunner\'s pack lies on the back of a partisan woman, moved by it, w
     const bytes = await readFile(decodeURI(url.slice(1)))
     return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
+  motionFilesFromDisk(t)
   const her = mira.description.model
   await requestModels([her, ...models])
   const figure = loadedModel(her)

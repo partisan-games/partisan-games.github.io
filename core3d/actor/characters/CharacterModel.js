@@ -14,6 +14,8 @@ const once = ['attack', 'crouchAttack', 'attack2', 'special', 'salute', 'throw',
 const swings = ['attack', 'crouchAttack', 'attack2', 'special', 'salute', 'throw']
 /** Seconds a clip takes to blend into the next. */
 const fade = .25
+/** How much faster or slower than recorded each character stands at ease, so that a crowd does not breathe as one. */
+const idlePaceSpread = .1
 /** A blow reaching farther than this, in metres, is a shot, and sparks where it ends. */
 const shotReach = 9
 /** How many recorded steps each ground has, `footstep-<ground>-01.mp3` onwards. */
@@ -193,6 +195,10 @@ export default class CharacterModel {
       }).catch(error => failOptionalEffect(this, 'fire effect', error))
     }
     this.clip = null
+    // each figure goes through a repeating clip from its own point of it, at ease at its own pace, so that a crowd
+    // of the same model never moves as one (owner)
+    this.phase = Math.random()
+    this.actions.idle?.setEffectiveTimeScale(1 + (2 * Math.random() - 1) * idlePaceSpread)
     this.walked = 0
     this.seen = { shots: body.shotsFired, hits: body.hitsTaken, airborne: body.airborne, alive: body.alive }
     this.place()
@@ -262,11 +268,13 @@ export default class CharacterModel {
     // a burst longer than its clip shakes on in a loop until it ends, standing or crouched (owner, 2026-12-02)
     const burst = swings.includes(name) && this.body.swing?.length > action.getClip().duration
     // an attack of its own, as a dance move, is played once too
-    action.setLoop(!burst && (once.includes(name) || name === this.body.swing?.kind) ? LoopOnce : LoopRepeat, Infinity)
+    const playedOnce = !burst && (once.includes(name) || name === this.body.swing?.kind)
+    action.setLoop(playedOnce ? LoopOnce : LoopRepeat, Infinity)
     action.clampWhenFinished = true
     // a clip keeps its own pace, as a run made of a faster walk
     action.setEffectiveTimeScale((backwards ? -1 : 1) * Math.abs(action.timeScale || 1))
-    if (backwards) action.time = action.getClip().duration
+    if (!playedOnce && !swings.includes(name)) action.time = this.phase * action.getClip().duration
+    else if (backwards) action.time = action.getClip().duration
     if (again) {
       previous?.stop()
       action.setEffectiveWeight(1)

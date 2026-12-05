@@ -20,8 +20,13 @@ SECTIONS = [
 
 
 def shows_something(path):
-    """An FBX of motion alone, which characters load beside their model, has no mesh to show."""
-    if path.suffix.lower() != '.fbx':
+    """A file of motion alone, which characters load beside their model, has no mesh to show."""
+    suffix = path.suffix.lower()
+    if suffix == '.glb':
+        # the JSON chunk follows the 12-byte header and its own length and type
+        data = path.read_bytes()
+        return bool(json.loads(data[20:20 + int.from_bytes(data[12:16], 'little')]).get('meshes'))
+    if suffix != '.fbx':
         return True
     data = path.read_bytes()
     return b'Geometry' in data and b'Vertices' in data

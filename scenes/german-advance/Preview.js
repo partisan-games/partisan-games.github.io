@@ -1,3 +1,5 @@
+import { icons } from '/core/io/icons.js'
+
 /**
  * Plays the battle on the home page while it is in view, not paused and no game is open; the menu is kept while a
  * game runs, so the preview lives as long as the page and only stops then.
@@ -8,7 +10,7 @@ export default function showBattlePreview(preview) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
   let paused = reducedMotion.matches
   let visible = false
-  let view, loading, request, previous
+  let view, loading, request, previous, failed = false
   let elapsed = .4
 
   function resize() {
@@ -28,7 +30,11 @@ export default function showBattlePreview(preview) {
   }
 
   function update() {
-    button.textContent = paused ? 'Play animation' : 'Pause animation'
+    // only its icon, so that on a phone it covers little of the battle (owner)
+    button.innerHTML = paused ? icons.start : icons.pause
+    button.ariaLabel = button.title = paused ? 'Play animation' : 'Pause animation'
+    // nothing to pause before the battle is drawn; one who paused it before, as reduced motion does, can play it
+    button.hidden = failed || (!view && !paused)
     if (!visible || paused || document.hidden || !preview.isConnected || location.hash) {
       cancelAnimationFrame(request)
       request = previous = undefined
@@ -49,6 +55,7 @@ export default function showBattlePreview(preview) {
       canvas.hidden = false
       update()
     }).catch(() => {
+      failed = true
       button.hidden = true
     })
   }
@@ -60,7 +67,6 @@ export default function showBattlePreview(preview) {
   const size = new ResizeObserver(resize)
   intersection.observe(preview)
   size.observe(preview)
-  button.hidden = false
   button.addEventListener('click', () => {
     paused = !paused
     update()
