@@ -662,6 +662,40 @@ const marshalLowpolyModule = {
     dress: marshalLowpolyDressOf({ unit: marshal1944, face: tito1943Face }) },
 }
 
+const pekoFace = { 'mat_16-2d135560.jpg': 'peko-dapcevic/head.webp' }
+const peko1944 = { insignia: {
+  rightCollar: 'peko-dapcevic/collar.webp', leftCollar: 'peko-dapcevic/collar.webp',
+  capBadge: 'peko-dapcevic/cap-badge.webp',
+} }
+const pekoDressOf = soldierDress({
+  'mat_0-2cefef40.jpg': 'peko-dapcevic/cap.webp',
+  'mat_1-2d1357e0.jpg': 'peko-dapcevic/coat.webp',
+  'mat_3-2d1357e0.jpg': 'peko-dapcevic/coat.webp',
+  'mat_4-2d1357e0.jpg': 'peko-dapcevic/coat.webp',
+  'mat_12-2d1357e0.jpg': 'peko-dapcevic/coat.webp',
+  'mat_14-2d1357e0.jpg': 'peko-dapcevic/coat.webp',
+  'mat_11-color_0.467440-0.467440-0.467440.jpg': 'peko-dapcevic/cloth.webp',
+  'mat_2-33911f20.jpg': 'nazi-officer/33911f20.webp',
+  'mat_9-2cf00a20.jpg': 'nazi-officer/2cf00a20.webp',
+  'mat_17-27d6dde0.jpg': 'nazi-officer/27d6dde0.webp',
+}, { insignia: [
+  { place: 'rightCollar', on: marshalCoat,
+    at: [-.046, .81, -.17], facing: [-.595, .731, -.334], up: [0, 1, 0], width: .027, height: .055, depth: .03 },
+  { place: 'leftCollar', on: marshalCoat,
+    at: [-.048, .816, .164], facing: [-.644, .734, .215], up: [0, 1, 0], width: .027, height: .055, depth: .03 },
+  { place: 'capBadge', on: marshalCap,
+    at: [-.12, 1.17, 0], facing: [-1, 0, 0], up: [0, 1, 0], width: .032, height: .045, depth: .065 },
+] })
+const pekoUniform = { name: 'Komandantska bluza i partizanska kapa · 1944', army: 'Partizani', branch: 'NOVJ',
+  period: '1944',
+  note: 'Prema ratnim portretima Peka; kroj prilagođen postojećoj osnovi, sivomaslinasta boja je rekonstrukcija prema crno-belim snimcima.',
+  reference: { title: 'Peko · uzori 1944', href: '../docs/references/ww2-yu/peko-dapcevic/README.md' } }
+const pekoModel = { ...marshalLowpolyModel, file: 'peko-dapcevic/model.fbx' }
+const pekoModule = { models: [pekoModel], description: {
+  ...marshalLowpolyModule.description, model: pekoModel, uniform: pekoUniform,
+  dress: pekoDressOf({ unit: peko1944, face: pekoFace }),
+} }
+
 /**
  * The SS soldier: his variations are his clothes, each of any unit and face, his weapons a machine gun of either year
  * or a flamethrower.
@@ -1070,6 +1104,23 @@ const ww2Stories = [
       ] },
     ],
     create: (stage, way, look, weapon, choices) => createHeavyInfantry(stage, look, marshalLowpolyModule, choices),
+  },
+  {
+    ...character('peko-dapcevic-3d', 'Peko', library, pekoModule),
+    catalogGroup: ['Vojnici', 'Partizani'], uniform: pekoUniform,
+    looks: [{ id: 'bluza-1944', name: 'Bluza 1944', uniform: pekoUniform, value: {
+      dressOf: ({ unit = peko1944, face = pekoFace }) => pekoDressOf({ unit, face }),
+    } }],
+    weapons: [bareHands],
+    lookOptions: [
+      { id: 'unit', name: 'Oznake', choices: [
+        { id: 'novj-1944', name: 'NOVJ · 1944', value: peko1944 },
+      ] },
+      { id: 'face', name: 'Lik', choices: [
+        { id: 'peko-1944', name: 'Peko · 1944', value: pekoFace },
+      ] },
+    ],
+    create: (stage, way, look, weapon, choices) => createHeavyInfantry(stage, look, pekoModule, choices),
   },
   infantryStory('partizan-3d', 'Koča', 'Liberated City, Spomenici', partisanModule),
   savaStory(),

@@ -3551,6 +3551,13 @@
          "folders": []
         },
         {
+         "name": "peko-dapcevic",
+         "files": [
+          ["model.fbx",0.5]
+         ],
+         "folders": []
+        },
+        {
          "name": "resistance-fighter",
          "files": [
           ["model.fbx",1.3]

@@ -1,0 +1,7 @@
+# Peko · izvornici arta
+
+[Peko u katalogu](http://localhost:8080/pages/catalog.html#3d/vojnici/partizani/peko/bluza-1944/goloruk), prema [sačuvanim fotografijama iz 1944](../../../../../docs/references/ww2-yu/peko-dapcevic/README.md). [Lice](head-generated.png), [bluza](coat-generated.png), [kapa](cap-generated.png), [kokarda](cap-badge-generated.png) i [generalski romb za kragnu](collar-generated.png) nacrtani su odvojeno. Fotografije nisu slane generatoru; za lice je korišćen samo detaljan opis crta. Tehnički ulazi odeće i kape služe UV rasporedu, ne kao istorijski uzor.
+
+[Priprema mapa](preparation.json) čuva uparene UV koordinate lica, isečak postojeće kape, mere i pripremu providnih oznaka. [Aktivni resursi i model](../../../../models/character/soldier/peko-dapcevic/README.md) zadržavaju detaljnu glavu i jednostavno telo. Boje su prigušena projektna rekonstrukcija prema crno-belim izvorima; portretna sličnost je približna. Generalski romb je oznaka kategorije, a broj sitnih rukavnih oznaka nije izmišljen iz mutnih fotografija.
+
+[Stvarni promptovi i poreklo](generation.json) beleže svaki izlaz generatora odvojeno. Uz vlasnikovo odobrenje pregledani su [lice i sve strane modela](../../../../models/character/soldier/peko-dapcevic/README.md), hod, salutiranje, pogodak i smrt; učitavanje je prošlo bez grešaka. Testna serija nije pokretana, a vlasnikovo prihvatanje izgleda još nije zabeleženo.

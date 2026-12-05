@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-05",
+  "tool": "image_gen.imagegen",
+  "historicalPhotosSentToGenerator": false,
+  "references": "docs/references/ww2-yu/peko-dapcevic/sources.json",
+  "prompts": {
+    "head": "Historical named-character game art: PEKO DAPCEVIC, Yugoslav partisan commander in1944, aged31, recognizable likeness from these TEXTUAL observations of retained wartime photos, NOT Tito and NOT an invented generic officer. Long rather lean angular face, high broad forehead with slightly receding squared temples, short dark hair brushed straight back neatly and continuing behind ears to a short natural nape, moderately heavy almost straight brows with a slight arch, deep-set medium eyes, prominent long straight narrow-bridged nose with a defined rounded-point tip, relatively thin cheeks and cheekbone planes, firm fairly narrow jaw, strong slightly long chin, medium-wide small CLOSED mouth with thin straight lips, clean-shaven. Neutral serious composed expression, no smile, no angry scowl. Very modest nasolabial creases appropriate to31, not elderly wrinkles, no moustache, no hollow undead eyes. Must differ strongly from older broad-cheeked Tito. Existing-game muted light warm beige skin palette approx RGB185,151,130; subdued dark-brown/grey hair, inconspicuous grey-brown iris convention; B&W references do NOT establish exact colors, so these are palette conventions, not claims. Realistic restrained PIXEL ART, effective256x256px, sharp compact clusters, subdued albedo with little painted lighting, no grain or photographic skin, no baked shiny highlights.\nTECHNICAL: output a complete SQUARE UNWRAPPED HEAD UV SKIN TEXTURE, NOT a portrait head silhouette. Front face fills central zone of256grid: eye centers(103,106),(153,106), nose tip(130,140), closed lip seam(130,157), chin(130,191), hairline near y45..55. The SMALL NARROW actual ear UV slivers are centered(49,111),(206,111), extend y98..134, only x41..57 and198..214; keep their interior subtle and low contrast, no big C-shaped painted ear drawn across scalp. Crown hair across top; back scalp wraps across left/right image edges, so outer strips x0..38 and217..255 contain matching brushed-back hair DOWN TO y130..137, then taper into neck skin. No bald band behind ears. Outer left/right edges match where they join behind the head. Forehead, eyes, nose and mouth need EXACT stated positions for the existing UV; continuous skin sheet fills whole square, hair above and on outer flanks, neck below. No neck silhouette, ears cutouts, background, cap, uniform, symbols, text or scene. Output ONLY full square albedo atlas. Historical photographs are not provided to the generator.",
+    "coat": "Technical clothing UV atlas edit for a1944 Yugoslav partisan commander low-poly game actor. Preserve EXACT square atlas layout of attached clothing texture: all panel outlines, seam locations, cuffs, collar islands, belt and glove positions MUST stay fixed. Repaint all tunic fabric in muted GREY-OLIVE WOOL (#686956, lighter fold planes #777862), consistent with the plain side-cap fabric. This is Peko Dapcevic's military field tunic from a1944 photograph: practical fitted blouse, plain epaulettes, modest collar, not a marshal's dress uniform. No red or gold embroidery, no cuff stripes, no awards, no printed German symbols. Collar tabs and cap badge are separate assets later. Keep lapel/collar panels in exactly the same grey-olive wool, no light shirt triangles. Replace the large BLACK TIE island with plain DARK GREY-OLIVE CLOTH, a subdued inner tunic/shirt panel, no visible civilian tie. Preserve the existing BROWN LEATHER BELT and DARK GLOVE exactly. Do NOT paint any pockets or diagonal straps because this model has sculpted pockets and shared front/back UV. No new buttons or belt buckles painted outside existing islands. Restrained serious realistic PIXEL ART, crisp compact clusters effective512px, minimal fabric grain and modest fold shading; NOT camouflage, no mottled patches, no photorealism. Grey-olive color is an explicitly documented reconstruction; the1944 source images are monochrome. Output only the square UV atlas, no figure, face, cap, text or mockup.",
+    "cap": "Technical edit of a cropped historical3D game CAP UV atlas. Preserve EXACT panel silhouettes and UV layout of the input. Repaint all cap fabric in muted GREY-OLIVE WOOL approx#686956, understated realistic PIXEL ART clusters, subtle folds and seam lines only, not grain, not shiny, not camouflage. The long oval panel across top and the large oval middle panel with its narrow slit must retain EXACT shape and placement. Important: REMOVE the entire red star/sickle-and-hammer emblem near the lower right, replace by continuous plain wool/background matching its surroundings. NO badges, no symbols, no text, no embroidery or colored stripe anywhere; all insignia will be a separate layer later. Keep subdued dark backing around UV islands. No new features or rearrangement. Output only the same square cropped UV sheet. This is plain1944 partisan side-cap fabric for a new character, not a peaked marshal cap.",
+    "capBadge": "One small1944 Yugoslav NOVJ officer SIDE-CAP COCKADE, isolated straight-on, transparent background. Historical oval pressed silver-grey metal badge, height3 units,width2 units, a narrow finely ridged metallic oval rim, with a RED FIVE-POINTED STAR at upper center and a tiny horizontal BLUE-WHITE-RED Yugoslav tricolor triangle below it. Dark recessed backing inside rim. Matte slightly worn zinc/silver, subtle red enamel, no gold laurel branches, no marshal decorations, no crest or crown, no sickle-and-hammer, no text. This is the small oval cap insignia seen on Peko Dapcevic's late1944 wartime side cap, reconstructed with the documented1944 NOVJ oval cockade design. Restrained realistic PIXEL ART, effective64x96 crisp pixel clusters, clean flat albedo with very mild edge contrast. Center one complete badge with generous fully transparent padding. NO cap, face, figure, cloth rectangle, cast shadow or scene. Output only isolated upright oval badge with alpha.",
+    "collar": "A single1943-1944 NOVJ GENERAL'S COLLAR SIGN, isolated flat and face-on with a fully transparent background. One narrow elongated SILVER RHOMBUS, diamond-shaped solid silver-grey embroidery with FOUR straight edges and a THIN MUTED RED border. Height twice its width. Plain silver textured interior, no letters, no stars, no laurel, no eagle, no crown, no extra bars, no marshal's gold design. This is the general-category silver rhombus outlined red described for the1943 NOVJ collar system; detailed sleeve rank is not depicted. Restrained realistic PIXEL ART effective32x64px, subdued metal/thread highlights and crisp compact pixel clusters. Exactly one complete upright elongated diamond, centered with transparent padding. NO rectangular cloth patch, no collar, person, cast shadow, glow, background color or scene. Output the isolated small badge only with alpha."
+  },
+  "technicalReferences": {
+    "head": [],
+    "coat": [
+      "assets/models/character/soldier/marsal-tito/commander-1942/coat.webp"
+    ],
+    "cap": [
+      "cap-template.png"
+    ],
+    "capBadge": [],
+    "collar": []
+  },
+  "generatorFiles": {
+    "head-generated.png": "exec-ad86dac8-6ae8-43d0-ab2c-490065881112.png",
+    "cap-generated.png": "exec-7176d185-ceac-47de-8cec-27a9ade87a42.png",
+    "coat-generated.png": "exec-393936df-f0f6-473b-a195-e05dbc177f35.png",
+    "cap-badge-generated.png": "exec-269f47c8-ad95-49a6-b3b2-01ce87fc29b4.png",
+    "collar-generated.png": "exec-d8d14311-9377-41e0-8880-737e479c5741.png"
+  },
+  "preparation": "preparation.json",
+  "palette": "Existing game palette; exact pigmentation and textile hue unconfirmed from monochrome photographs.",
+  "limitations": "Adapted base mesh, approximate portrait and tunic cut, no copied marshal insignia. General-category collar rhombus is documented; exact sleeve rank not reconstructed from blurred references.",
+  "verification": {
+    "catalogueRegistered": true,
+    "targetedEslintPassed": true,
+    "browserReviewed": true,
+    "browserPermissionPending": false,
+    "ownerAccepted": false,
+    "testsRun": false,
+    "browserPermission": "Owner answered yes to reviewing Peko and as many screenshots as needed",
+    "browserErrors": [],
+    "actionsReviewed": [
+      "walk",
+      "salute",
+      "hit",
+      "dead"
+    ]
+  },
+  "runtimeFiles": {
+    "assets\\models\\character\\soldier\\peko-dapcevic\\cap-badge.webp": {
+      "width": 72,
+      "height": 104,
+      "bytes": 10604,
+      "sha256": "c63a5b50ed46cd475e129573e7fe8e100931de1e70862c0fb553a89894de5279"
+    },
+    "assets\\models\\character\\soldier\\peko-dapcevic\\cap.webp": {
+      "width": 256,
+      "height": 256,
+      "bytes": 77850,
+      "sha256": "89022fe73b2f17087c739d4a2701e82041911887a046963cdb9bf80e936fdf1e"
+    },
+    "assets\\models\\character\\soldier\\peko-dapcevic\\cloth.webp": {
+      "width": 1,
+      "height": 1,
+      "bytes": 38,
+      "sha256": "8002dd3e126e4fc69d523406df45eb4f2199dda6f880e582f1529695550cfbda"
+    },
+    "assets\\models\\character\\soldier\\peko-dapcevic\\coat.webp": {
+      "width": 512,
+      "height": 512,
+      "bytes": 274780,
+      "sha256": "07eb0b2bae5638b0e10ba3b084904ce16ccbc15f9b74ea9325402bc9ef2dddba"
+    },
+    "assets\\models\\character\\soldier\\peko-dapcevic\\collar.webp": {
+      "width": 56,
+      "height": 104,
+      "bytes": 4680,
+      "sha256": "95237a6342feed39cae0d452b4077aeb67f387a12069a73887013ef2793cf7eb"
+    },
+    "assets\\models\\character\\soldier\\peko-dapcevic\\head.webp": {
+      "width": 256,
+      "height": 256,
+      "bytes": 65414,
+      "sha256": "60e570dc78cdc2aaf0eb8871e9b035e6a0ea98c4441543e3e9e1a9cc3293654a"
+    }
+  },
+  "sourceHashes": {
+    "cap-badge-generated.png": "590129c0c07d01e9e3b88994894caf661c4033089d07415a7e66db89655047fa",
+    "cap-generated.png": "e44745759c15e184072aae1c4a3e1428ee704a5569dc5122bcaadb56cd723d42",
+    "coat-generated.png": "b3b5d8f07618311f03f56582c9bc4000d3e5d302be12650e846ce9a13e428b36",
+    "collar-generated.png": "269f3f6d08181c626115b150c453d2b26b5b3d23e4e974102bd34060fc62bd3a",
+    "head-generated.png": "f6050ba913df56860859f2bf36a80e10fb014ec89f5094a09142855ae22e8942"
+  },
+  "runtimeTextureBytes": 433366
+}

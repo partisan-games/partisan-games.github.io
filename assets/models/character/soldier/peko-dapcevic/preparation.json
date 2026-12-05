@@ -1,0 +1,66 @@
+{
+  "source": "assets\\models\\character\\soldier\\marsal-tito\\model.fbx",
+  "sourceSha256": "468c5fcd4ca62ce31c15500f8e0b9c8963a0010ecde44c2ec7aeba4cd04d2ade",
+  "sourceTriangles": 4319,
+  "triangles": 4535,
+  "headTriangles": 2422,
+  "bodyWithoutCapTriangles": 1757,
+  "capTriangles": 356,
+  "rigClusters": 52,
+  "maxSkinWeights": 4,
+  "headMorph": {
+    "baseWidthReduction": 0.055,
+    "cheekReduction": 0.045,
+    "noseProjection": 0.014,
+    "chinProjection": 0.004,
+    "normals": "Area-weighted smooth head normals welded at1e-6, UV unchanged",
+    "recipe": [
+      "face=smoothstep(.05,-.07,oldX); above=smoothstep(.85,.97,Y)",
+      "Z*=1-.055*above-.045*face*exp(-((Y-.98)/.065)^2)",
+      "X-=.014*exp(-((Y-.982)/.027)^2-(Z/.029)^2)*face",
+      "X-=.004*exp(-((Y-.886)/.028)^2-(Z/.04)^2)*face"
+    ]
+  },
+  "capFit": {
+    "x": "-.97*sourceZ+.085",
+    "y": "(sourceY-2.36241794)*1.15+1.10",
+    "z": "sourceX*1.05",
+    "headCluster": 0,
+    "uv": "U=(sourceU*1254-402)/263; V=1-((1-sourceV)*1254-26)/310"
+  },
+  "capSource": "assets/models/character/soldier/partisan/model.fbx",
+  "bytes": 536064,
+  "sha256": "b25495d2d0d057a729d782387ccf12fe37a5cd7ab164ae880ce0dd1e262295aa",
+  "historicalReference": "docs/references/ww2-yu/peko-dapcevic/sources.json",
+  "authoringSource": "source.blend",
+  "authoringSha256": "d912f6c27e381df1e9294ade2b0687fc27ac6a23ce5cfbebe0534368c33ca367",
+  "catalogue": "http://localhost:8080/pages/catalog.html#3d/vojnici/partizani/peko/bluza-1944/goloruk",
+  "renderedTriangles": 4586,
+  "renderedDraws": 10,
+  "catalogueHeightMetres": 1.8,
+  "verification": {
+    "browserApprovedByOwner": true,
+    "browserErrors": [],
+    "views": [
+      "preview.png",
+      "face-preview.png",
+      "side-preview.png",
+      "back-preview.png",
+      "catalog-preview.png"
+    ],
+    "actions": [
+      "walk",
+      "salute",
+      "hit",
+      "dead"
+    ],
+    "staticPoseFractions": {
+      "salute": 0.5,
+      "dead": 0.98
+    },
+    "ownerAccepted": false,
+    "testsRun": false,
+    "saluteMinYAtPreviewMetres": -0.0006527235672647569,
+    "deadMinYAtPreviewMetres": 7.886147290747658e-11
+  }
+}
