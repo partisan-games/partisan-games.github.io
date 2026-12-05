@@ -5,46 +5,37 @@ Trajni spisak otvorenih poslova i ideja, bez istorije: urađena stavka se briše
 | # | ID | Posao | Ko | Status |
 |---|---|---|---|---|
 | | **[TODO](#todo)** | | | |
-| 1 | [AR-27](#ar-27) | Nova slika Panzera III, ako Dunkelgrau ne bude dovoljan | Codex, Claude | 📋 TODO |
-| 2 | [AR-26](#ar-26) | Ustanički Hotchkiss u Kraljevu i provera oznaka tenkova | Claude | 📋 TODO |
-| 3 | [IG-47](#ig-47) | Oštrelj: posle ukrcavanja igrač brani voz za protivavionskim topom | Claude, Codex | 🔄 In progress |
-| 4 | [IG-42](#ig-42) | Razraditi scenu Bihać Republic | Vlasnik, Claude | 📋 TODO |
-| 5 | [IG-43](#ig-43) | Razraditi scenu Spomenici | Vlasnik, Claude | 📋 TODO |
-| 6 | [IG-44](#ig-44) | Razraditi scenu physics-vehicle | Vlasnik, Claude | 📋 TODO |
-| 7 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
-| 8 | [AR-31](#ar-31) | Pop Vlado: podrazumevani art i preostale provere | Claude | 📋 TODO |
-| 9 | [AR-32](#ar-32) | Ju 88 precrtan, oštrije slike | Codex, Claude | 📋 TODO |
-| 10 | [AR-33](#ar-33) | Bar dva lica za svakog 3D vojnika | Codex, Claude | 📋 TODO |
-| 11 | [AR-35](#ar-35) | Možda: maršal Tito kao varijacija SS oficira | Codex, Claude | 📋 TODO |
-| 12 | [IG-50](#ig-50) | Prirodni nivoi: lica se ne ponavljaju, iste animacije ne kreću zajedno | Claude | 📋 TODO |
-| 13 | [AR-36](#ar-36) | Preostale provere novog FPS kadra | Claude | 📋 TODO |
-| 14 | [IG-51](#ig-51) | Izbaciti mine iz nivoa Crveni krst | Claude | 📋 TODO |
-| 15 | [IG-52](#ig-52) | Puškom uništavati reflektore u Crvenom krstu | Claude | 📋 TODO |
-| 16 | [IG-53](#ig-53) | Zajednički nišan i indikator punjenja u svim FPS igrama | Claude | 📋 TODO |
-| 17 | [AR-37](#ar-37) | Nova nemačka varijacija Panharda 178 po sačuvanim uzorima | Codex, Claude | 📋 TODO |
-| 18 | [EN-02](#en-02) | Animacije se učitavaju po potrebi, nekoliko sekundi pre upotrebe, i na sporoj vezi | Claude | 📋 TODO |
-| 19 | [EN-03](#en-03) | Sve 3D scene se učitavaju brže: manji modeli i teksture, modeli i animacije po potrebi | Claude | 📋 TODO |
+| 1 | [AR-26](#ar-26) | Ustanički Hotchkiss u Kraljevu i provera oznaka tenkova | Claude | 📋 TODO |
+| 2 | [IG-47](#ig-47) | Oštrelj: posle ukrcavanja igrač brani voz za protivavionskim topom | Claude, Codex | 🔄 In progress |
+| 3 | [IG-42](#ig-42) | Razraditi scenu Bihać Republic | Vlasnik, Claude | 📋 TODO |
+| 4 | [IG-43](#ig-43) | Razraditi scenu Spomenici | Vlasnik, Claude | 📋 TODO |
+| 5 | [IG-44](#ig-44) | Razraditi scenu physics-vehicle | Vlasnik, Claude | 📋 TODO |
+| 6 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
+| 7 | [AR-31](#ar-31) | Pop Vlado: podrazumevani art i preostale provere | Claude | 📋 TODO |
+| 8 | [AR-33](#ar-33) | Bar dva lica za svakog 3D vojnika | Codex, Claude | 📋 TODO |
+| 9 | [AR-35](#ar-35) | Možda: maršal Tito kao varijacija SS oficira | Codex, Claude | 📋 TODO |
+| 10 | [IG-50](#ig-50) | Prirodni nivoi: lica se ne ponavljaju, iste animacije ne kreću zajedno | Claude | 📋 TODO |
+| 11 | [AR-36](#ar-36) | Preostale provere novog FPS kadra | Claude | 📋 TODO |
+| 12 | [IG-51](#ig-51) | Izbaciti mine iz nivoa Crveni krst | Claude | 📋 TODO |
+| 13 | [IG-52](#ig-52) | Puškom uništavati reflektore u Crvenom krstu | Claude | 📋 TODO |
+| 14 | [IG-53](#ig-53) | Zajednički nišan i indikator punjenja u svim FPS igrama | Claude | 📋 TODO |
+| 15 | [AR-37](#ar-37) | Nova nemačka varijacija Panharda 178 po sačuvanim uzorima | Codex, Claude | 📋 TODO |
+| 16 | [EN-02](#en-02) | Animacije se učitavaju po potrebi, nekoliko sekundi pre upotrebe, i na sporoj vezi | Claude | 📋 TODO |
+| 17 | [EN-03](#en-03) | Sve 3D scene se učitavaju brže: manji modeli i teksture, modeli i animacije po potrebi | Claude | 📋 TODO |
 | | **[Mobilno testiranje](#mobilno)** | | | |
-| 20 | [MO-01](#mo-01) | Naslovna: dugme animacije tek kad animacija krene, samo ikonica | Claude | 📋 TODO |
-| 21 | [MO-02](#mo-02) | Poruka za okretanje: „Change your device orientation.” i dugme nazad | Claude | 📋 TODO |
-| 22 | [MO-03](#mo-03) | Dugme pauze se ne vidi dok je otvoren uvodni ili prozor pauze | Claude | 📋 TODO |
-| 23 | [MO-04](#mo-04) | Igre na celom ekranu telefona, naslovna ne | Claude | 📋 TODO |
-| 24 | [MO-05](#mo-05) | Ustanak: kontrole ne pokrivaju minobacače | Claude | 📋 TODO |
-| 25 | [MO-06](#mo-06) | Ustanak i Krupanj: krupniji prikaz na telefonu | Claude | 📋 TODO |
-| 26 | [MO-07](#mo-07) | Krupanj: bunker postoji i kad je igra otvorena uspravnim telefonom | Claude | 📋 TODO |
-| 27 | [MO-08](#mo-08) | Franjo Kluz: avion nije prilepljen uz vrh ekrana | Claude | 📋 TODO |
-| 28 | [MO-09](#mo-09) | Kraljevo i Crveni krst: brži početak na sporoj vezi | Claude | 📋 TODO |
-| 29 | [MO-10](#mo-10) | Start bez žetona kaže igraču zašto igra ne kreće | Claude | 📋 TODO |
+| 18 | [MO-01](#mo-01) | Naslovna: dugme animacije tek kad animacija krene, samo ikonica | Claude | 📋 TODO |
+| 19 | [MO-02](#mo-02) | Poruka za okretanje: „Change your device orientation.” i dugme nazad | Claude | 📋 TODO |
+| 20 | [MO-03](#mo-03) | Dugme pauze se ne vidi dok je otvoren uvodni ili prozor pauze | Claude | 📋 TODO |
+| 21 | [MO-04](#mo-04) | Igre na celom ekranu telefona, naslovna ne | Claude | 📋 TODO |
+| 22 | [MO-05](#mo-05) | Ustanak: kontrole ne pokrivaju minobacače | Claude | 📋 TODO |
+| 23 | [MO-06](#mo-06) | Ustanak i Krupanj: krupniji prikaz na telefonu | Claude | 📋 TODO |
+| 24 | [MO-07](#mo-07) | Krupanj: bunker postoji i kad je igra otvorena uspravnim telefonom | Claude | 📋 TODO |
+| 25 | [MO-08](#mo-08) | Franjo Kluz: avion nije prilepljen uz vrh ekrana | Claude | 📋 TODO |
+| 26 | [MO-09](#mo-09) | Kraljevo i Crveni krst: brži početak na sporoj vezi | Claude | 📋 TODO |
+| 27 | [MO-10](#mo-10) | Start bez žetona kaže igraču zašto igra ne kreće | Claude | 📋 TODO |
 
 <a id="todo"></a>
 ## TODO
-
-<a id="ar-27"></a>
-### AR-27 · Slika Panzera III
-
-[Panzer III](../assets/models/tank/panzer-III-detailed/README.md) je prebojen u Dunkelgrau ([skripta za farbanje](../scripts/paint-vehicles.py)), ali su mu gusenice i dalje razmazane pruge, jer je njihov deo slike razvučen po razvijanju modela (vlasnik).
-
-- [ ] Ako tenk i dalje izgleda slabo, nova slika od Codexa, po postojećem razvijanju modela.
 
 <a id="ar-26"></a>
 ### AR-26 · Oznake na 3D vozilima
@@ -104,14 +95,6 @@ Odloženo. Bot igra nivo stotinama puta kroz logiku igre, bez pregledača, sa dv
 
 - [ ] Claude: u [PopVlado.js](../core3d/actor/derived/ww2/PopVlado.js) postaviti precrtane teksture lica, kose i brade, odeće i ranca kao podrazumevane, prema Pixel art mapi u [kataloškim podacima](../catalog/stories/characters3d.js), sa oštrim pikselima i bojom same mape.
 - [ ] Claude: proveriti lice, bradu, kapu i položaj oznaka, kragnu, džepove i šavove izbliza sa četiri strane i u pokretu, promenu izgleda i povratak izvornog prikaza, po [dozvolama](DOCS.md).
-
-<a id="ar-32"></a>
-### AR-32 · Ju 88 precrtan
-
-[Ju 88](../assets/models/aircraft/junkers-ju-88/README.md) ima najređe slike u katalogu: oko 35 piksela po metru, prema 60–90 kod ostalih aviona sa crtanim slikama, jer su mu ugrađene slike smanjene na 512 px.
-
-- [ ] Codex precrtava slike oštrije, po postojećem razvijanju modela, u bojama Luftwaffe za period (vlasnik).
-- [ ] Nove slike ugraditi u model i proveriti izbliza sa četiri strane.
 
 <a id="ar-33"></a>
 ### AR-33 · Lica 3D vojnika

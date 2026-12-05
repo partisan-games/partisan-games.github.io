@@ -35,6 +35,9 @@ See [PLAN](docs/PLAN.md).
 - FINALIZACIJA: final tač scena. proveriti validnost svih naslova i podnaslova na naslovnoj. sadržaj i cilj nekih igara se promenio. ažurirati sve snimke ekrana.
 - optimizacija sajta https://pagespeed.web.dev/analysis/https-partisan-games-github-io/w8u12gzqrdv4900ucve1qi?form_factor=mobile
 
+https://sketchfab.com/3d-models/airplane-b-17-heavy-bomber-f41848d4f88740e0a3a7560b9e4c2f96
+https://sketchfab.com/3d-models/autoblinda-bd0c0b8c274b447b89ead76517e40b7e
+
 ## Credits
 
 - [JuniorGeneral](https://www.juniorgeneral.org/) - pixel art soldiers and ideas 

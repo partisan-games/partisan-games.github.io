@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-05",
+  "status": "technical-recolor-accepted-by-owner",
+  "ownerAcceptance": {"date": "2026-12-05", "closedTask": "AR-32"},
+  "tool": "image_gen.imagegen",
+  "prompt": "Edit target: the first image is the existing 512x512 UV base-color texture atlas for the two engines of our low-poly Junkers Ju 88. This is a surgical COLOR CHANGE, not a redraw. Recolor ONLY the yellow/tan/beige painted metal into muted dark olive green matching the lighter green in the second image (existing fuselage atlas, approximately RGB 105,110,74). Preserve EVERY UV island, exact placement, panel shading, seams, grey mechanical parts, grey propeller blades, little red warning triangles and all small details. Keep the entire atlas layout absolutely unchanged; no rearranging, adding detail, lettering, lighting or geometry. The output must be the edited FIRST texture atlas only, square. The third image is a visual reference for the olive cowls, not a texture to copy. Do not put blue underside on this atlas yet; that will be precisely masked in UV space separately. All yellow/tan painted regions should become olive green with the original highlights/shadows preserved; all neutral grey areas stay identical.",
+  "inputs": [
+    {
+      "path": "../../../models/aircraft/junkers-ju-88/model.glb",
+      "embeddedImage": 15,
+      "material": "Engine"
+    },
+    {
+      "path": "../../../models/aircraft/junkers-ju-88/model.glb",
+      "embeddedImage": 12,
+      "material": "Main_Plane_Body"
+    },
+    {
+      "path": "../../../../docs/references/ww2-yu/ju-88/owner-worthpoint.jpg",
+      "role": "color reference"
+    }
+  ],
+  "error": {
+    "type": "moderation_blocked",
+    "stage": "output",
+    "requestId": "3a4e3c67-5911-4613-bbc8-81b5280fa214"
+  },
+  "output": null,
+  "technicalEdit": {
+    "authorizedByOwner": true,
+    "method": "masked RGB palette scaling on original pixels; no redraw",
+    "formula": "round(originalRGB * targetRGB / referenceRGB), clamp 0..255; outside mask exact original",
+    "model": "../../../models/aircraft/junkers-ju-88/model.glb",
+    "modelBeforeSha256": "3be9d042f9de8f19ccfcd7e61adc9c9e29d72ff8aaad56dd92ea1fbe59db1241",
+    "modelAfterSha256": "ad91773d683f2f300d84cc149ec9bb8f99b9177ed49e7cc34cac8235c7728a9b",
+    "geometryUVNodesMaterialsUnchanged": true,
+    "unchangedImages": 14,
+    "maps": [
+      {
+        "image": 3,
+        "operation": "underside-grey-blue",
+        "original": "original-3.webp",
+        "mask": "mask-3.png",
+        "referenceRGB": [
+          117,
+          173,
+          191
+        ],
+        "targetRGB": [
+          160,
+          184,
+          190
+        ],
+        "maskedPixels": 74823,
+        "originalPixelSha256": "935fd83b38011298df8c9768156fec9e90c46c8bdfa23353d6442a4731b2571c",
+        "finalPixelSha256": "15867b525feb93948131e673c3a6964bb90a02f321b2ed8cafae0b56401a3a2c"
+      },
+      {
+        "image": 9,
+        "operation": "underside-grey-blue",
+        "original": "original-9.webp",
+        "mask": "mask-9.png",
+        "referenceRGB": [
+          117,
+          173,
+          191
+        ],
+        "targetRGB": [
+          160,
+          184,
+          190
+        ],
+        "maskedPixels": 98265,
+        "originalPixelSha256": "d22589ec4e51b0d4cd236207adb48407b29c5dcbb42fc6e7dce721d86438b2ef",
+        "finalPixelSha256": "d1379172ac2a8b65c105b0d2786209b34da00ad78769e8e94d1be38a35816ddc"
+      },
+      {
+        "image": 12,
+        "operation": "underside-grey-blue",
+        "original": "original-12.webp",
+        "mask": "mask-12.png",
+        "referenceRGB": [
+          117,
+          173,
+          191
+        ],
+        "targetRGB": [
+          160,
+          184,
+          190
+        ],
+        "maskedPixels": 58171,
+        "originalPixelSha256": "5d7cffe611fd1ee563c3524528ee882a60b186b9f2e90e83d71529dba1338afd",
+        "finalPixelSha256": "fbaa9a6aeb12db9689ffe195724270b57ff26d7772f6c97f1613df06af3bbddc"
+      },
+      {
+        "image": 15,
+        "operation": "engine-olive",
+        "original": "original-15.webp",
+        "mask": "mask-15.png",
+        "referenceRGB": [
+          211,
+          195,
+          124
+        ],
+        "targetRGB": [
+          105,
+          110,
+          74
+        ],
+        "maskedPixels": 145799,
+        "originalPixelSha256": "a8474702770301483de28372d703d3fbfd79bf84e000acd02af0261076b0394b",
+        "finalPixelSha256": "f509bf157b388da0cdc2bfe3d37080f7a78bbe5ede7517969dc836a40239a623"
+      }
+    ]
+  }
+}
