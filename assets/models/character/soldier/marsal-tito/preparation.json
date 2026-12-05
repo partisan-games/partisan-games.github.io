@@ -1,0 +1,268 @@
+{
+  "source": "assets/models/character/soldier/nazi-officer/model.fbx",
+  "sourceSha256": "e767535a71b7c7f373a78626c38649a0b46b746f1dec2ca05be305fd573d2df3",
+  "sourceTriangles": 9548,
+  "sculptedTriangles": 8010,
+  "removedComponents": [
+    {
+      "material": 0,
+      "triangles": 76,
+      "bounds": [
+        [
+          -0.14346300065517426,
+          1.1697880029678345,
+          -0.048587001860141754
+        ],
+        [
+          -0.13621899485588074,
+          1.2120139598846436,
+          0.048587001860141754
+        ]
+      ]
+    },
+    {
+      "material": 12,
+      "triangles": 58,
+      "bounds": [
+        [
+          -0.13356900215148926,
+          0.7287989854812622,
+          -0.03816299885511398
+        ],
+        [
+          -0.0835689976811409,
+          0.8012369871139526,
+          0.04363999888300896
+        ]
+      ]
+    },
+    {
+      "material": 12,
+      "triangles": 76,
+      "bounds": [
+        [
+          -0.18321600556373596,
+          0.5685510039329529,
+          -0.1840990036725998
+        ],
+        [
+          -0.1367489993572235,
+          0.636925995349884,
+          -0.051589999347925186
+        ]
+      ]
+    },
+    {
+      "material": 12,
+      "triangles": 76,
+      "bounds": [
+        [
+          -0.009011000394821167,
+          0.6408129930496216,
+          0.35724401473999023
+        ],
+        [
+          0.11643099784851074,
+          0.699999988079071,
+          0.3992930054664612
+        ]
+      ]
+    },
+    {
+      "material": 12,
+      "triangles": 22,
+      "bounds": [
+        [
+          0.025442000478506088,
+          0.8024740219116211,
+          0.20212000608444214
+        ],
+        [
+          0.07102499902248383,
+          0.8551239967346191,
+          0.33038899302482605
+        ]
+      ]
+    },
+    {
+      "material": 12,
+      "triangles": 22,
+      "bounds": [
+        [
+          0.024204999208450317,
+          0.8024740219116211,
+          -0.3284449875354767
+        ],
+        [
+          0.07067099958658218,
+          0.8485869765281677,
+          -0.2081270068883896
+        ]
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "material": 0,
+      "before": 306,
+      "target": 140,
+      "after": 140
+    },
+    {
+      "material": 2,
+      "before": 100,
+      "target": 48,
+      "after": 48
+    },
+    {
+      "material": 9,
+      "before": 156,
+      "target": 70,
+      "after": 70
+    },
+    {
+      "material": 11,
+      "before": 768,
+      "target": 260,
+      "after": 259
+    },
+    {
+      "material": 12,
+      "before": 3498,
+      "target": 1100,
+      "after": 1100
+    },
+    {
+      "material": 16,
+      "before": 2422,
+      "target": 780,
+      "after": 779
+    },
+    {
+      "material": 17,
+      "before": 760,
+      "target": 280,
+      "after": 280
+    }
+  ],
+  "sculpt": {
+    "face": "Fuller cheeks and jaw, shorter/blunter nose, softened brow, slightly shorter chin, closer lips; head normals smoothed",
+    "cheekAmplitude": 0.016,
+    "jawAmplitude": 0.013,
+    "noseRetraction": 0.03,
+    "chinLift": 0.008,
+    "lowerCoatCompression": 0.23,
+    "lowerCoatDepthTaper": 0.18,
+    "lowerCoatWidthTaper": 0.24,
+    "capCrownCompression": 0.55,
+    "visorProjectionCompression": 0.65
+  },
+  "rigBones": 52,
+  "UVChanged": "V reduced by1, identical periodic layout; existing bitmaps reused",
+  "originalActorChanged": false,
+  "triangles": 2676,
+  "points": 1957,
+  "bytes": 483594,
+  "outputSha256": "867e1e8642f7907f512b4c1bcea97ad002b75ce862c6184081bd89e51e56a108",
+  "embeddedSourcePicturesRemoved": true,
+  "materials": [
+    0,
+    2,
+    9,
+    11,
+    12,
+    16,
+    17
+  ],
+  "decimator": "Unmodified scripts/fbx-decimate.py blender_collapse, separately per material to preserve assignments; original FBX rig data retained",
+  "skinWeightLimit": 4,
+  "maxDiscardedSkinWeight": 0.061464786529541016,
+  "meanDiscardedSkinWeight": 0.0002873578341677785,
+  "shortTunicSkinning": {
+    "bone": "mixamorigHips",
+    "sourcePoints": 394,
+    "originalYBelow": 0.22,
+    "bodyCoreHalfWidth": 0.36,
+    "outsideCoreArmWeightBelow": 0.1,
+    "belowLowestArmsY": -0.15,
+    "reason": "Body garment including erroneously arm-weighted original coat tips follows hips; real sleeve/hand vertices outside body core keep original shape and weights."
+  },
+  "legSkinning": {
+    "localYBelow": -0.2,
+    "sideDeadZone": 0.02,
+    "method": "Transfer opposite-side UpLeg/Leg/Foot/ToeBase weights to same-side matching bone; retain hip/spine weights and normalize.",
+    "changedInfluences": {
+      "sculpted.fbx": 154,
+      "model.fbx": 60
+    }
+  },
+  "authoringSource": "source.blend",
+  "authoringTriangles": 8010,
+  "authoringSha256": "a5c2e3f60dbd3e6f4030ec7684af5bea86534882e69d3813c57965120c68c2e3",
+  "references": "docs/references/ww2-yu/tito/sources.json",
+  "catalogue": "http://localhost:8080/pages/catalog.html#3d/vojnici/partizani/marsal-tito/marsalska-1944/goloruk",
+  "textureFiles": {
+    "mat_0-2cefef40.jpg": "assets/models/character/soldier/nazi-officer/tito-1944/cap-base.webp",
+    "mat_7-2cefef40.jpg": "assets/models/character/soldier/nazi-officer/tito-1944/cap-base.webp",
+    "mat_13-2cefef40.jpg": "assets/models/character/soldier/nazi-officer/tito-1944/cap-base.webp",
+    "mat_1-2d1357e0.jpg": "assets/models/character/soldier/nazi-officer/tito-1944/coat-base.webp",
+    "mat_3-2d1357e0.jpg": "assets/models/character/soldier/nazi-officer/tito-1944/coat-base.webp",
+    "mat_4-2d1357e0.jpg": "assets/models/character/soldier/nazi-officer/tito-1944/coat-base.webp",
+    "mat_12-2d1357e0.jpg": "assets/models/character/soldier/nazi-officer/tito-1944/coat-base.webp",
+    "mat_14-2d1357e0.jpg": "assets/models/character/soldier/nazi-officer/tito-1944/coat-base.webp",
+    "mat_16-2d135560.jpg": "assets/models/character/soldier/nazi-officer/tito-1944/head-1943.webp",
+    "mat_11-color_0.467440-0.467440-0.467440.jpg": "assets/models/character/soldier/nazi-officer/tito-1944/cloth.webp",
+    "mat_2-33911f20.jpg": "assets/models/character/soldier/nazi-officer/33911f20.webp",
+    "mat_9-2cf00a20.jpg": "assets/models/character/soldier/nazi-officer/2cf00a20.webp",
+    "mat_17-27d6dde0.jpg": "assets/models/character/soldier/nazi-officer/27d6dde0.webp"
+  },
+  "renderedTriangles": 2849,
+  "renderedDraws": 18,
+  "rankLayers": 11,
+  "geometryOnlyDraws": 7,
+  "sourceApplication": "Blender4.5.1 LTS; existing FBX helpers",
+  "originalAuthor": "Not recorded alongside existing source FBX; derivative of project actor, not claimed as a new original base mesh",
+  "verification": {
+    "browserAngles": [
+      "preview.png",
+      "side-preview.png",
+      "back-preview.png",
+      "face-preview.png"
+    ],
+    "motionViews": [
+      "walk-preview.png",
+      "salute-preview.png"
+    ],
+    "ownerAccepted": false,
+    "testsRun": false,
+    "soleMeasurementsMetres": {
+      "idle": {
+        "min": -0.0011094006623248998,
+        "max": 0.0003336199291317232
+      },
+      "walk": {
+        "min": -0.009915678316757548,
+        "max": 0.019216935197346463
+      },
+      "run": {
+        "min": -0.023215503948006644,
+        "max": 0.12458693554456557
+      },
+      "salute": {
+        "min": -0.0009998882240362938,
+        "max": -0.0006783591109054132
+      },
+      "hit": {
+        "min": -0.005418029120334067,
+        "max": 0.012790890872026006
+      }
+    },
+    "actions": [
+      "walk",
+      "salute",
+      "hit",
+      "dead"
+    ],
+    "faceChoicesChecked": true
+  }
+}

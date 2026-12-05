@@ -1,6 +1,6 @@
 # Uzori za AR-35
 
-Tri slike koje je vlasnik dostavio za [AR-35](../../../PLAN.md#ar-35), uniformu i lice maršala Tita na postojećem 3D modelu. Slike su sačuvane neizmenjene; adrese, dimenzije i SHA-256 otisci nalaze se u [metapodacima](sources.json).
+Slike koje je vlasnik dostavio za [AR-35](../../../PLAN.md#ar-35), uniformu i lica maršala Tita na postojećem 3D modelu. Slike su sačuvane neizmenjene; adrese, dimenzije i SHA-256 otisci nalaze se u [metapodacima](sources.json).
 
 ## Vis, jun 1944 — ratni snimak
 
@@ -19,6 +19,15 @@ Krupniji uzor za lice, obrve, izraz, oblik šapke, ukras na njenom obodu, oznake
 [Lokalna fotografija](tito-uniforma-muzej-2019.jpg), originalni JPEG sa EXIF orijentacijom. [Commons opis](https://commons.wikimedia.org/wiki/File:Uniforms_of_Josip_Broz_Tito._Central_Museum_of_the_Great_Patriotic_War_Wikitrip.jpg) navodi maršalsku uniformu NOVJ modela 1944, fotografisanu u Centralnom muzeju Velikog otadžbinskog rata 3. avgusta 2019. Fotograf: [Niklitov](https://commons.wikimedia.org/wiki/User:Niklitov). Licenca: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); atribucija Niklitov / Wikimedia Commons / CC BY-SA 4.0, bez izmena slike.
 
 Uzor za kroj bluze i džepova, crvene oznake kragne i obod šapke, zlatne detalje, dugmad i epolete. Izloženo platno deluje sivo-maslinasto, ali refleksije stakla, osvetljenje i stanje muzejskog predmeta nisu kalibrisani uzor ratne boje. Odlikovanja iz izložbe ne prepisivati sva na određeni ratni komplet bez poređenja sa ratnom fotografijom; u kadru nisu pantalone i obuća.
+
+## Dopunski portreti za zasebno lice
+
+- [Jajce 1943](tito-jajce-1943-portret.jpg): glavni uzor za punoću lica, nos, usta i začešljanu kosu; Commons pripisuje fotografiju Hugu Fischeru Ribariću.
+- [Vrhovni komandant, Jajce 1943](tito-vrhovni-komandant-1943.jpg): nos, vilica i uho iz donjeg ugla; perspektiva menja prividne proporcije.
+- [Portret sa poternice, 1942](tito-poternica-1942.jpg): obrazi, usne i kosa; autor nije poznat. Priča o fotografu-agentu nije nezavisno proverena.
+- [Žorž Skrigin, septembar 1942](tito-skrigin-1942.jpg): krupniji uzor za obrve, brazdu između njih, pune obraze i usta.
+
+Adrese Commons stranica, atribucije, oznake javnog dobra i otisci kopija su u [metapodacima](sources.json). Ovo su crno-bele fotografije: potvrđuju crte i tonske odnose, ali ne tačnu boju kože, kose ili dužice. Generatoru se prenosi opis, bez fotografija; postojeća uniforma i oznake ne precrtavaju se zbog nove varijante lica.
 
 ## Primena
 

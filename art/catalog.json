@@ -3509,6 +3509,13 @@
          "folders": []
         },
         {
+         "name": "marsal-tito",
+         "files": [
+          ["model.fbx",0.5]
+         ],
+         "folders": []
+        },
+        {
          "name": "nazi",
          "files": [
           ["model.fbx",0.8]

@@ -12,7 +12,7 @@ Trajni spisak otvorenih poslova i ideja, bez istorije: urađena stavka se briše
 | 5 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
 | 6 | [AR-31](#ar-31) | Pop Vlado precrtan po uzoru, Vladi Zečeviću | Vlasnik | 🔄 In progress |
 | 7 | [AR-33](#ar-33) | Povezati gotova lica sa igrama i proveriti izbor | Claude | 🔄 In progress |
-| 8 | [AR-35](#ar-35) | Maršal Tito: uskladiti primenu sa godinom nivoa | Claude | 📋 TODO |
+| 8 | [AR-35](#ar-35) | Maršal Tito: oslonac stopala i godina primene | Claude | 📋 TODO |
 | 9 | [IG-50](#ig-50) | Prirodni nivoi: sva lica pre ponavljanja, iste animacije ne kreću zajedno | Claude | 🔄 In progress |
 | 10 | [AR-37](#ar-37) | Proveriti novu nemačku varijaciju Panharda 178 | Claude | 🔄 In progress |
 | 11 | [EN-02](#en-02) | Animacije se učitavaju po potrebi, nekoliko sekundi pre upotrebe, i na sporoj vezi | Claude | 📋 TODO |
@@ -126,6 +126,11 @@ Obim je korišćenje već nacrtanih lica iz [kataloga](../catalog/stories/charac
 
 [Odvojeni crteži odeće, oznaka i lica](../assets/images/sources/partizani/tito-1944/README.md) povezani su i pregledani u katalogu. Ograničenja kroja i istorijskih uzora zabeležena su uz art.
 
+Pripremljen je i zaseban [nizakopoligonalni model](../assets/models/character/soldier/marsal-tito/README.md), sa istim teksturama, promenjenom glavom i kratkom bluzom. Njegov opis u katalogu koristi postojeće prilagođavanje zajedničkih klipova kosturu.
+
+Claude treba da proveri i oslonac ove izvedenice kroz prelaze: sa postojećim `motionHips` prilagođavanjem izmereno je najmanje Y ≈ −0,0011 m u stajanju, −0,0099 m u hodu i −0,0232 m u trčanju; salutiranje ostaje oko −0,001 m. Merenja su sačuvana u pripremi modela; doterivanje zajedničkog prilagođavanja klipova ostaje deo zadatka ispod.
+
+- [ ] Claude: prilagoditi zajedničke animacije modelu [NaziOfficer](../core3d/actor/derived/ww2/NaziOfficer.js), koji koriste i SS oficir i maršalska varijacija. Izmereni đonovi u početnoj pozi su na Y ≈ 0,00014 m, ali `Standing Idle` ih spušta na −0,073 m, `Dwarf Idle` na −0,110 m; `Walk` doseže −0,027 m, `Pistol Walk` −0,104 m, `Running` −0,019 m, `Pistol Run` −0,094 m, `Salute` −0,020 m. Telo i koren prikaza ostaju na Y=0, bez podizanja. Proveriti razliku kostura i podešavanje `motionHips` kroz postojeće `fittedClips/groundClips` u [učitavaču](../core3d/loaders.js); model trenutno nema to prilagođavanje. Ne rešavati jednim proizvoljnim podizanjem za sve klipove. Proveriti stvarne deformisane đonove kroz ceo ciklus golorukog i naoružanog stajanja, hoda, trčanja i salutiranja, uključujući prelaze; sačuvati oslonac posle smrti i obe uniforme. Dijagnoza je izmerena na modelu u pregledaču, bez menjanja arta ili koda.
 - [ ] Claude: pre primene u nivou uskladiti godinu prikaza sa [uzorima iz 1944](references/ww2-yu/tito/README.md); pripremljenu maršalsku kombinaciju iz [kataloga](../catalog/stories/characters3d.js) ne prenositi u raniji Bihać bez rešavanja vremenskog okvira.
 
 <a id="ig-50"></a>

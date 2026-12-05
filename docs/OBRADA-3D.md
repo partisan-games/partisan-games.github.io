@@ -174,6 +174,9 @@ Posle rigovanja:
 
 ### Geometrija (`TRIM`)
 
+- **Skraćivanje mantila u bluzu.** Izbor donje odeće proveri i po kostima i po položaju: isti materijal može da sadrži telo, rukave i šake. Ne pomeraj rukav u visinu struka. Novi rub bluze veži za kukove umesto za stare uticaje nogu; pogrešni uticaji ruku mogu postojati i na samom mantilu. Proveri hod i salutiranje, jer mirna poza ne otkriva razvlačenje.
+- **Težine leve i desne noge.** Kad se u hodu izvlači dug trougao iz nogavice ili čizme, izmeri uticaje njegovih tačaka i pripadnost strani tela. Uticaj suprotne noge ispravi na odgovarajuću kost iste strane, uz očuvanje prelaza u preponama i normalizovane težine; samo zaglađivanje ili dodatni poligoni ne popravljaju takvo vezivanje.
+
 - **Kosa na crnoj podlozi.** Pramenovi kao kartice nacrtane na crnoj podlozi (slika `hairalpha`) posle Mixamo-a nemaju providnost i štrče crni; pod kapom se isecaju kao `pieces` (Pop Vlado).
 - **Sečenje komada (`pieces`).** Komadi su zasebni delovi mesha, poređani od najvećeg, po rednom broju u **Mixamo preuzimanju**. Isecaju se savremena oprema, trake i pramenovi koji ispod kape vise preko lica. Komad se nalazi bojenjem kandidata u Blenderu (snimak spreda i sa strane). Kad preuzimanje nije pri ruci, seče se model iz projekta, a broj komada se prevodi u broj iz preuzimanja: preskaču se već isečeni brojevi, jer Blender čuva redosled komada.
 - **Deblje ruke, šira ramena** (`thicken`, `broaden`): tačke se razmiču od linije kostiju (ruku, odnosno kičme, samo vodoravno), srazmerno težini tih kostiju. Pri šaci, struku i vratu razmicanje nestaje, pa nema stepenika, a puška u rukama i kapa ostaju gde su.

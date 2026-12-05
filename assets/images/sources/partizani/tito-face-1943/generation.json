@@ -1,0 +1,97 @@
+{
+  "tool": "image_gen.imagegen",
+  "source": "generated.png",
+  "output": "assets/models/character/soldier/nazi-officer/tito-1944/head-1943.webp",
+  "sha256": "fba4bfa7da13415d818069263094f01fe48b459b7517f642605de338712ab386",
+  "bytes": 58662,
+  "references": "docs/references/ww2-yu/tito/sources.json",
+  "historicalPhotographsSent": false,
+  "technicalImagesSent": false,
+  "targetX": [
+    0,
+    50,
+    80,
+    103,
+    130,
+    153,
+    178,
+    207,
+    255
+  ],
+  "sourceX": [
+    0,
+    19,
+    61,
+    96,
+    130,
+    159,
+    198,
+    240,
+    255
+  ],
+  "targetY": [
+    0,
+    40,
+    55,
+    94,
+    107,
+    140,
+    153,
+    157,
+    164,
+    191,
+    225,
+    255
+  ],
+  "sourceY": [
+    0,
+    34,
+    55,
+    100,
+    112,
+    144,
+    170,
+    174,
+    180,
+    206,
+    235,
+    255
+  ],
+  "sampling": "Source resized256x256 nearest; paired-axis piecewise registration, floor indices, nearest RGB sample. Entire head newly painted, no old-head pixels copied.",
+  "palette": "Existing muted game palette. Monochrome photos do not establish precise skin/hair/iris hues.",
+  "scope": "Additional selectable face, not replacement. Existing face, clothes, badges, source mesh, UV and animation unchanged.",
+  "verification": {
+    "browserReviewed": true,
+    "ownerAccepted": false,
+    "testsRun": false,
+    "views": [
+      "front.png",
+      "three-quarter.png"
+    ],
+    "previousFaceRestored": true,
+    "outfitMapsUnchanged": true
+  },
+  "prompt": "Historical game art: faithful recognizable likeness of JOSIP BROZ TITO in the1943 Jajce portrait, aged51, drawn as a COMPLETE256x256-effective UNWRAPPED HEAD SKIN UV texture. NOT an unnamed general. Reference observations, text only: Tito has a high broad forehead, backward-brushed wavy hair, fairly level moderately thick eyebrows and one small vertical crease between them, calm hooded eyes with a direct steady gaze, broad cheekbones with full smoothly rounded cheeks, a prominent straight nose with a blunt rounded tip and modest nostrils, a characteristically small firmly CLOSED mouth with THIN compressed lips and subtly raised upper-lip center, a firm broad rounded chin and strong jaw. Clean-shaven. Gentle nasolabial creases, NOT a deeply wrinkled or scowling face. No angry V eyebrows, no pouting oversized lips, no old-man hollow cheeks. The face must have Tito's specific familiar proportions and calm serious expression, not caricature. Match the late1942/1943 public portraits, not an elderly1970s Tito.\nTechnical: flat continuous head UV skin sheet. Front face in center, hair on top, matching flattened ears/temples to either side and neck below. On256grid: eye centers(103,106) and(153,106); nose tip(130,140); CLOSED lip seam(130,157); chin(130,191); ears(50,125) and(207,125); forehead/hair boundary near y50. Paint the skin across the whole canvas, no head silhouette or separate profile portraits. Effective256px realistic restrained PIXEL ART, cohesive small square clusters. Matte neutral ALBEDO: muted light warm skin RGB around185,151,130, very LOW-CONTRAST shading and subtle facial creases; light must come from the3D scene. Muted brown-grey hair and neutral shaded grey-brown eye openings are palette conventions, not colors established by B&W references. No glossy highlights, pronounced brown diagonal cheek stripes, dark eye circles, photo grain, dithering, smooth airbrush, beard, moustache, clothes, hat, text or scene. Entire new coherent head texture, no pasted face. Output ONLY the square UV texture.",
+  "earRegistration": {
+    "sourceYShift": 2,
+    "targetCentersX": [
+      50,
+      207
+    ],
+    "xRadius": 30,
+    "targetCenterY": 125,
+    "yRadius": 40,
+    "method": "triangular falloff in x and y, nearest source sample"
+  },
+  "limitations": "Existing officer head geometry, nose profile and jaw silhouette are unchanged and limit exact portrait likeness. All four references are B&W; exact pigmentation is not established.",
+  "optimization": {
+    "textureSize": [
+      256,
+      256
+    ],
+    "extraDrawCalls": 0,
+    "extraTriangles": 0,
+    "reason": "One alternative map on the existing head material, loaded only when selected."
+  },
+  "sourceSha256": "7953f008b5050711352284ad35c2d687ea25330fc8c3847c02a7ea55ca44a3d7"
+}

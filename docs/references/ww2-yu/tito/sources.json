@@ -45,6 +45,62 @@
       "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
       "attribution": "Niklitov / Wikimedia Commons / CC BY-SA 4.0; image unchanged",
       "limitations": "Museum exhibit behind reflective glass, not a calibrated wartime color sample; displayed decorations and unseen trousers/footwear require separate confirmation"
+    },
+    {
+      "file": "tito-jajce-1943-portret.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Tito_portret_AVNOJ_Jajce_1943_3.jpg",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/b/be/Tito_portret_AVNOJ_Jajce_1943_3.jpg",
+      "photographDate": "1943",
+      "author": "Hugo Fischer Ribaric (Commons attribution)",
+      "license": "PD-Yugoslavia",
+      "width": 1366,
+      "height": 965,
+      "bytes": 273669,
+      "sha256": "4814180237088c0b775c9ea56948d1cd3bc5ca8fb158547ded82be0a8c64fb09",
+      "supports": "Posing for Bozidar Jakac during AVNOJ in Jajce; main reference for full face, nose, mouth and swept-back hair.",
+      "limitations": "Black-and-white reproduction; cannot establish exact skin, hair or iris hue. Reference only, not sent to generator."
+    },
+    {
+      "file": "tito-vrhovni-komandant-1943.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Vrhovni_komandant_Tito_1943.jpg",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Vrhovni_komandant_Tito_1943.jpg",
+      "photographDate": "1943-11-29",
+      "author": "Unknown photographer; Muzej II zasjedanja AVNOJ-a",
+      "license": "PD-Yugoslavia",
+      "width": 701,
+      "height": 600,
+      "bytes": 33444,
+      "sha256": "048ad187b0b89c3bfde6bb4c81ef8dae252a370f22fbc55f21dabeb3e50aee65",
+      "supports": "Low-angle Jajce portrait; supports nose profile, jaw and ear; perspective changes apparent proportions.",
+      "limitations": "Black-and-white reproduction; cannot establish exact skin, hair or iris hue. Reference only, not sent to generator."
+    },
+    {
+      "file": "tito-poternica-1942.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Tito_sa_poternice.jpg",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/1/12/Tito_sa_poternice.jpg",
+      "photographDate": "1942",
+      "author": "Unknown photographer",
+      "license": "PD-Yugoslavia",
+      "width": 522,
+      "height": 766,
+      "bytes": 256558,
+      "sha256": "96605c64758307c77c1a6a3fec721f62c223ba466b83fb7fc851a7885613f620",
+      "supports": "Wanted-poster portrait; supports cheeks, lips and swept-back hair. FoCa/agent story is a secondary caption, not independently verified.",
+      "limitations": "Black-and-white reproduction; cannot establish exact skin, hair or iris hue. Reference only, not sent to generator."
+    },
+    {
+      "file": "tito-skrigin-1942.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Josip_Broz_Tito_in_1942.jpg",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/7/76/Josip_Broz_Tito_in_1942.jpg",
+      "photographDate": "1942-09",
+      "author": "Zorz Skrigin (Commons attribution)",
+      "license": "PD-Serbia",
+      "width": 1000,
+      "height": 1333,
+      "bytes": 148441,
+      "sha256": "59f722adc6c90a6cf3ae539cef71c79730ab4bc70e85a4f83dd7293c43605919",
+      "supports": "Between Mrkonjic Grad and Glamoc per Commons; close view supports brow furrow, full cheeks and mouth.",
+      "limitations": "Black-and-white reproduction; cannot establish exact skin, hair or iris hue. Reference only, not sent to generator."
     }
   ],
   "depoArticle": {
