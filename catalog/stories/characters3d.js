@@ -6,6 +6,7 @@ import { partisanMixed, chetnikMixed, kocaUniform, savaUniform, germanField, ger
 import { DoubleSide, MathUtils, NearestFilter, NearestMipmapLinearFilter } from 'three'
 import Stage3D from '../Stage3D.js'
 import dressFighter from '/core3d/actor/characters/dressFighter.js'
+import soldierDress from '/core3d/actor/characters/soldierDress.js'
 import { variants, regular, infantryWeapons, workerFace } from '/core3d/actor/derived/ww2/partisanLooks.js'
 import { clipFor } from '/core3d/actor/characters/fall.js'
 import { italianBranches, italianFaces, italianKits, italianSoldier, italianWeapons } from '/core3d/actor/derived/ww2/italianLooks.js'
@@ -29,7 +30,6 @@ import { prinzEugen } from '/core3d/actor/derived/ww2/ssUnits.js'
 import { mountainTroops, jaegerTroops } from '/core3d/actor/derived/ww2/heerUnits.js'
 import { dressSSRiflemanCamouflageOf, dressSSRiflemanOf, dressSSRiflemanSnowOf } from '/core3d/actor/derived/ww2/ssRiflemanLook.js'
 import { dressSSOfficerOf } from '/core3d/actor/derived/ww2/ssOfficerLook.js'
-import wearPartyArmband from '/core3d/actor/derived/ww2/partyArmband.js'
 import GrenadeHand, { grenades } from '/core/gameplay/bodies/characters/GrenadeHand.js'
 import GrenadeModel, { grenadeModels } from '/core3d/actor/GrenadeModel.js'
 import GrenadeInHand from '/core3d/actor/characters/GrenadeInHand.js'
@@ -535,13 +535,32 @@ const ssUnits = { id: 'unit', name: 'Oznake', choices: [
   { id: 'standardne-ss', name: 'Standardne SS', uniform: { unit: undefined } },
 ] }
 
-/** The SS gunner's faces, his second as in the games or his first (owner, 2026-12-03). */
+/** The gunner's existing two faces and the younger third face; the game's default remains unchanged. */
 const gunnerFaceOption = { id: 'face', name: 'Lik', choices: [
   { id: 'novo', name: 'Novo' },
   { id: 'prvobitno', name: 'Prvobitno', value: gunnerFaces.first },
+  { id: 'mladji', name: 'Mlađi', value: {
+    'mat_6-3359EFA0.jpg': 'german-machine-gunner/german-heavy-pixel-art/face-young.webp',
+  } },
 ] }
 
 const gunnerOptions = [ssUnits, gunnerFaceOption]
+
+const ssRiflemanFaceOption = { id: 'face', name: 'Lik', choices: [
+  { id: 'prvobitno', name: 'Prvobitno' },
+  { id: 'obrijan', name: 'Obrijan', value: { 'mat_17-322DF360.jpg': 'nazi/faces/clean-shaven.webp' } },
+  { id: 'stariji', name: 'Stariji', value: { 'mat_17-322DF360.jpg': 'nazi/faces/face-mature.webp' } },
+] }
+
+const ssOfficerMoustacheMaps = { 'mat_16-2d135560.jpg': 'nazi-officer/faces/dark-hair-moustache.webp' }
+const ssOfficerFaceOption = { id: 'face', name: 'Lik', choices: [
+  { id: 'prvobitno', name: 'Prvobitno' },
+  { id: 'brkovi', name: 'Brkovi', value: ssOfficerMoustacheMaps },
+] }
+const ssOfficerOptions = [ssUnits, ssOfficerFaceOption]
+const ssOfficerLeatherDressOf = soldierDress({ 'mat_5-27d6db40.jpg': 'nazi/armband.webp' }, {
+  takenOff: ['mat_15-color_0.467440-0.467440-0.467440.jpg'],
+})
 
 /**
  * The SS soldier: his variations are his clothes, each of any unit and face, his weapons a machine gun of either year
@@ -895,6 +914,19 @@ const italianSoldierStory = {
 const jaegerSnow = { ...jaegerGefreiter, name: 'Bela zimska navlaka kopnene vojske',
   note: 'Bela navlaka preko bluze i pantalona, bez oznaka, samo za nivo sa snegom; šlem ostaje feldgrau.',
   reference: { title: 'Zimske uniforme i šinjeli', href: '../docs/UNIFORME.md#zimske-uniforme-i-šinjeli' } }
+const lowpolyFaceOptions = [jaegerUnits, { id: 'face', name: 'Lik', choices: [
+  { id: 'prvobitno', name: 'Prvobitno' },
+  { id: 'mladji', name: 'Mlađi', value: true },
+] }]
+const lowpolyPhotoMaps = {
+  feldgrau: { 'mat_0-1507eda0.jpg': 'german-lowpoly/feldgrau/uniform-face-1943.webp' },
+  splittertarn: { 'mat_0-1507eda0.jpg': 'german-lowpoly/splittertarn/uniform-face-1943.webp' },
+  snow: { 'mat_0-1507eda0.jpg': 'german-lowpoly/snow/uniform-face-1943.webp' },
+}
+const lowpolyPhotoDresses = {
+  splittertarn: soldierDress(lowpolyPhotoMaps.splittertarn)(),
+  snow: soldierDress(lowpolyPhotoMaps.snow)(),
+}
 const ww2Stories = [
   germanHeavyInfantry,
   germanRifleman,
@@ -902,12 +934,19 @@ const ww2Stories = [
     ...character('nemacki-strelac-lowpoly-3d', 'Strelac', library, germanLowpolyModule), catalogGroup: ['Vojnici', 'Nemci'],
     looks: [
       // his pixel art cloth in the Wehrmacht's standard feldgrau, RAL 6006, the first he is seen in (owner, 2026-12-03)
-      { id: 'feldgrau', name: 'Feldgrau', uniform: jaegerGefreiter, value: { dressOf: germanLowpolyModule.dressOf } },
-      { id: 'maskirna', name: 'Maskirna', uniform: jaegerSplinter, value: { dress: germanLowpolyModule.splinterDress } },
-      { id: 'zimska', name: 'Zimska', uniform: jaegerSnow, value: { dress: germanLowpolyModule.snowDress } },
+      { id: 'feldgrau', name: 'Feldgrau', uniform: jaegerGefreiter, value: {
+        dressOf: ({ face, ...choices }) => germanLowpolyModule.dressOf({ ...choices,
+          face: face ? lowpolyPhotoMaps.feldgrau : undefined }),
+      } },
+      { id: 'maskirna', name: 'Maskirna', uniform: jaegerSplinter, value: {
+        dressOf: ({ face }) => face ? lowpolyPhotoDresses.splittertarn : germanLowpolyModule.splinterDress,
+      } },
+      { id: 'zimska', name: 'Zimska', uniform: jaegerSnow, value: {
+        dressOf: ({ face }) => face ? lowpolyPhotoDresses.snow : germanLowpolyModule.snowDress,
+      } },
     ],
-    lookOptions: [jaegerUnits],
-    create: (stage, way, look, weapon, choices = firstChoices([jaegerUnits])) =>
+    lookOptions: lowpolyFaceOptions,
+    create: (stage, way, look, weapon, choices = firstChoices(lowpolyFaceOptions)) =>
       createHeavyInfantry(stage, look, germanLowpolyModule, choices),
   },
   // a civilian suit names no army; the agent stays with the Germans by his role
@@ -918,10 +957,10 @@ const ww2Stories = [
     // Eugen (owner, 2026-12-03); and the black leather coat with the party's armband his model was made in
     looks: [
       { id: 'feldgrau', name: 'Feldgrau', value: { dressOf: dressSSOfficerOf }, uniform: waffenSSOfficerGreatcoat },
-      { id: 'kozni-mantil', name: 'Kožni mantil', value: { dress: wearPartyArmband }, uniform: blackSS },
+      { id: 'kozni-mantil', name: 'Kožni mantil', value: { dressOf: ssOfficerLeatherDressOf }, uniform: blackSS },
     ],
-    lookOptions: [ssUnits],
-    create: (stage, way, look, weapon, choices = firstChoices([ssUnits])) =>
+    lookOptions: ssOfficerOptions,
+    create: (stage, way, look, weapon, choices = firstChoices(ssOfficerOptions)) =>
       createHeavyInfantry(stage, look, naziOfficerModule, choices),
   },
   infantryStory('partizan-3d', 'Koča', 'Liberated City, Spomenici', partisanModule),
@@ -938,9 +977,9 @@ const ww2Stories = [
       { id: 'maskirna', name: 'Maskirna', value: { dressOf: dressSSRiflemanCamouflageOf }, uniform: waffenSSGreatcoatCamouflage },
       { id: 'zimska', name: 'Zimska', value: { dressOf: dressSSRiflemanSnowOf }, uniform: waffenSSSnow },
     ],
-    // of any unit; he has a face only of his own
-    lookOptions: [ssUnits],
-    create: (stage, way, look, weapon, choices = firstChoices([ssUnits])) => createHeavyInfantry(stage, look, sSSoldierModule, choices),
+    lookOptions: [ssUnits, ssRiflemanFaceOption],
+    create: (stage, way, look, weapon, choices = firstChoices([ssUnits, ssRiflemanFaceOption])) =>
+      createHeavyInfantry(stage, look, sSSoldierModule, choices),
   },
   // the bare model belongs to no known army (owner, 2026-11-29); only the Italians dressed on it are shown
   italianSoldierStory,

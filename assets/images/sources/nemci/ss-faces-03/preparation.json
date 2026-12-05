@@ -1,0 +1,188 @@
+{
+  "source": "generated.png",
+  "settings": [
+    {
+      "actor": "rifleman",
+      "panel": 0,
+      "base": "assets/models/character/soldier/nazi/faces/clean-shaven.webp",
+      "output": "assets/models/character/soldier/nazi/faces/face-mature.webp",
+      "crop": [
+        64,
+        52,
+        192,
+        184
+      ],
+      "targetY": [
+        0,
+        0.18,
+        0.273,
+        0.523,
+        0.636,
+        0.864,
+        1
+      ],
+      "sourceY": [
+        0,
+        0.18,
+        0.31,
+        0.62,
+        0.76,
+        0.94,
+        1
+      ],
+      "polygon": [
+        [
+          26,
+          2
+        ],
+        [
+          104,
+          2
+        ],
+        [
+          112,
+          25
+        ],
+        [
+          115,
+          55
+        ],
+        [
+          110,
+          81
+        ],
+        [
+          98,
+          106
+        ],
+        [
+          64,
+          122
+        ],
+        [
+          30,
+          106
+        ],
+        [
+          18,
+          81
+        ],
+        [
+          13,
+          55
+        ],
+        [
+          16,
+          25
+        ]
+      ],
+      "radius": 2.2,
+      "eyeHoles": [
+        [
+          98,
+          85,
+          111,
+          90
+        ],
+        [
+          147,
+          85,
+          160,
+          90
+        ]
+      ]
+    },
+    {
+      "actor": "gunner",
+      "panel": 1,
+      "base": "assets/models/character/soldier/german-machine-gunner/german-heavy-pixel-art/face-new-identity.webp",
+      "output": "assets/models/character/soldier/german-machine-gunner/german-heavy-pixel-art/face-young.webp",
+      "crop": [
+        32,
+        18,
+        96,
+        100
+      ],
+      "targetY": [
+        0,
+        0.18,
+        0.28,
+        0.512,
+        0.732,
+        0.915,
+        1
+      ],
+      "sourceY": [
+        0,
+        0.18,
+        0.33,
+        0.63,
+        0.77,
+        0.94,
+        1
+      ],
+      "polygon": [
+        [
+          10,
+          2
+        ],
+        [
+          54,
+          2
+        ],
+        [
+          59,
+          18
+        ],
+        [
+          60,
+          38
+        ],
+        [
+          57,
+          55
+        ],
+        [
+          49,
+          71
+        ],
+        [
+          32,
+          79
+        ],
+        [
+          15,
+          71
+        ],
+        [
+          7,
+          55
+        ],
+        [
+          4,
+          38
+        ],
+        [
+          5,
+          18
+        ]
+      ],
+      "radius": 1.3,
+      "eyeHoles": [
+        [
+          53,
+          39,
+          61,
+          43
+        ],
+        [
+          69,
+          39,
+          77,
+          43
+        ]
+      ]
+    }
+  ],
+  "method": "Split at width//2; per-row nearest UV registration; polygon mask blurred at given radius; protect exact original eye swatches; composite only within mask; lossless exact WebP method6."
+}

@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-05",
+  "task": "AR-33",
+  "status": "owner-reports-face-choice-missing-requires-catalogue-verification",
+  "tool": "image_gen.imagegen",
+  "prompt": "Create ONLY a flat rectangular facial-skin texture patch for an existing low-resolution 3D game head, about252x176 effective pixels, aspect ratio1.43:1. No whole head or body. Appearance is based on a documented1943 original-color photographic reference that is NOT attached: an adult man roughly25-30, fair/light skin with a muted pale neutral-pink base and slight pink at the cheekbones, no added orange tan; clean-shaven, no moustache or beard; an oval/slightly narrow face, lean cheeks, modest cheekbones, a long straight slim nose with a softly rounded tip, medium straight natural brown eyebrows, narrow eyes in shade, thin-to-medium pale muted pink lips, and a small firm rounded chin. Do not invent an iris color: the source's eyes are narrowed and shaded, so show dark narrow eye openings with no conspicuous colored iris. Give him a serious focused closed-mouth expression, slightly tense eyebrows, adult proportions; no theatrical scowl, smile or caricature. This is a FRONT-FACING flattened face patch, no perspective or photographic lighting. TECHNICAL LANDMARKS: forehead cropped at the top; brow ridge at23% height; eye centers at36% and64% width,29% height; nose tip at50% width,48% height; mouth center at50% width,63% height; chin at50% width,85% height. Face skin fills the patch, with cheeks tapering toward the lower corners. DO NOT draw hair, ears, hats, neck, clothing, equipment, emblems, text or any scene. Existing hair, cap, clothes and model geometry will be kept unchanged; ONLY central face pixels from this output will be applied through a mask. REALISTIC PIXEL ART: crisp deliberate groups of square pixels, clear stepped edges, restrained palette of about12-16 natural skin tones, moderate close-value shading at nose/eyes/lips, no blur, smooth photo gradients, glossy skin or noisy pores. Draw facial features large and clear enough to read at252x176. Output only the flat color face-skin patch.",
+  "attachedImageCount": 0,
+  "source": "face-text-generated.png",
+  "photographicBasis": "../../../../../docs/references/ww2-yu/nemacka-lica/pixpast-funker-1943.jpg",
+  "photographSentToGenerator": false,
+  "photoPage": "https://pixpast.com/product/portrait-of-a-german-wehrmacht-funker-in-artillery-unit-uniform-1943/",
+  "faceDescriptionBasis": "Visible light skin, clean-shaven youthful adult face, narrow eyes in shade. Iris hue not established; no conspicuous invented colored iris. Photograph retained as research; text description only sent.",
+  "scope": "Central face only; hat, hair, ears, neck, uniform, equipment, model, UVs and skeleton kept unchanged outside the saved mask.",
+  "preparation": "face-preparation.json",
+  "finalPatch": "face-final-patch.webp",
+  "mask": "face-mask.png",
+  "atlasRectangle": [
+    292,
+    94,
+    796,
+    446
+  ],
+  "model": "../../../../models/character/soldier/german-lowpoly/model.fbx",
+  "outputs": [
+    "../../../../models/character/soldier/german-lowpoly/feldgrau/uniform-face-1943.webp",
+    "../../../../models/character/soldier/german-lowpoly/splittertarn/uniform-face-1943.webp",
+    "../../../../models/character/soldier/german-lowpoly/snow/uniform-face-1943.webp"
+  ],
+  "catalogue": {
+    "address": "3d/vojnici/nemci/strelac/feldgrau",
+    "option": "Lik",
+    "choices": [
+      "Prvobitno",
+      "Mlađi"
+    ],
+    "uniforms": [
+      "Feldgrau",
+      "Maskirna",
+      "Zimska"
+    ],
+    "defaultChanged": false,
+    "note": "Existing lookOptions and soldierDress used in catalogue registration; feldgrau unit badges applied after alternate atlas selection; no game module or new UI capability."
+  },
+  "verification": {
+    "outsideMaskPixelsIdentical": true,
+    "modelModified": false,
+    "browserRun": false,
+    "animationsRun": false,
+    "eslint": "passed: catalog/stories/characters3d.js",
+    "offline": "Blender4.5, CPU Cycles12 samples, original/new face front and side, diffuse preview",
+    "http": "all three runtime atlases returned byte-identical by localhost:8080",
+    "losslessReconstructionExact": true,
+    "servedRegistration": "localhost and127.0.0.1:8080 serve exact workspace characters3d.js containing lookOptions: lowpolyFaceOptions; does not prove rendered UI",
+    "catalogueDisplayVerified": false
+  },
+  "optimization": {
+    "triangles": 732,
+    "materials": 1,
+    "newDrawCalls": 0,
+    "atlasSize": [
+      2048,
+      2048
+    ],
+    "note": "Atlas resolution required by the existing sleeve insignia retained. Three outfit-specific copies are needed because face and clothing share one material; no geometry changes or extra face material."
+  },
+  "ownerAccepted": false,
+  "sourceSha256": "0521bc4a8a0a900f188f0649572f197f65371e5cb009b2e96c40d2f91665a07d",
+  "photographicBasisSha256": "e58b2f5e233d5adeec47fb3669801debddac123cf7ccd8d1e39cfdbbaffa71a0",
+  "preparationSha256": "90973257d2c7e37a6523fa901610320a2f5848ac0141fd600ae134de6f36f6fe",
+  "finalPatchSha256": "2b37f463549b8af59af8c9e2394393db499bfd967a9ef298650d539038f0c701",
+  "maskSha256": "a9275fca5b96c0ffc9da23a5b1d3ae83acd2dbf596b1267aa1660a994f6f98bd",
+  "modelSha256": "429d8a9705a4aa8f8ff4d2a88e34789ac2bf18c0283cb76c3fdc3b9e5d9688e4",
+  "outputRecords": [
+    {
+      "path": "../../../../models/character/soldier/german-lowpoly/feldgrau/uniform-face-1943.webp",
+      "sha256": "4ae55692a92c13449390d2e9d34f7bbd2e2eedd202299607970d0b3ddd9e66c8",
+      "baselineSha256": "8f5d4b81e48c9abf615a86d83c7aab6932a103b6a677d3d8b15fe14d27cb38cc",
+      "bytes": 260334,
+      "outsideMaskIdentical": true
+    },
+    {
+      "path": "../../../../models/character/soldier/german-lowpoly/splittertarn/uniform-face-1943.webp",
+      "sha256": "a49d309e07f91974ded52b7eb70b745e6792a631967bdcd7ccf132751c492c05",
+      "baselineSha256": "8d6f22820637e188a9d7e5574e424f96fa1cc50eb69fc383aa72b93d97d800fc",
+      "bytes": 403912,
+      "outsideMaskIdentical": true
+    },
+    {
+      "path": "../../../../models/character/soldier/german-lowpoly/snow/uniform-face-1943.webp",
+      "sha256": "0a0f5cf49d0770b7444f3b3a7340b93efc8546fd35dd31d036da740b3f8f65e2",
+      "baselineSha256": "22a7e14a80caa0e752291ece89343f25c00fc54fb54612c49dff8730f53a6646",
+      "bytes": 251828,
+      "outsideMaskIdentical": true
+    }
+  ],
+  "comparison": "comparison.webp"
+}

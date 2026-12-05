@@ -14,6 +14,8 @@ U katalogu: Vojnici › Nemci › Strelac; u igri još nije.
 
 [Maskirna](splittertarn/uniform.webp): bluza sa kragnom i skutom u [Splittertarn šari](../../../../images/sources/nemci/splittertarn-camouflage/README.md) Heer-a, preko feldgrau pantalona; ševron je ispod nje. Pravi je ista skripta iz feldgrau teksture. U katalogu: [Maskirna](http://localhost:8080/pages/catalog.html#3d/vojnici/nemci/strelac/maskirna).
 
+[Drugo lice](../../../../images/sources/nemci/german-lowpoly-face-02/README.md), `Lik → Mlađi`, zasnovano je na fotografskom uzoru iz 1943. Generatoru je poslat samo detaljan tekstualni opis, bez slika; nacrtano je samo lice. Nova mapa za svako od tri odela menja samo sačuvanu masku lica: kapa, kosa, uniforma, oznake i oprema imaju potpuno iste piksele izvan maske. Prvobitno lice ostaje podrazumevano. Poređenje u Blenderu i izvorni prompt su sačuvani uz art; pregled kataloga i animacija nije pokretan.
+
 [Poreklo, promptovi, priprema i hashovi](pixel-art/generation.json) čuvaju izvorni ugrađeni atlas i generisane izvornike. [Pregled sa tri strane](pixel-art/preview.webp) napravljen je u Blenderu; nije provera kataloga niti animacija. Geometrija, UV, kostur i pokreti su sačuvani. Model sa 732 trougla i jednim materijalom ne traži dodatno smanjenje geometrije za pojedinačni prikaz u katalogu.
 
 [Izraz lica izbliza](pixel-art/face-preview.webp): hladniji i suroviji pogled, spuštene obrve i blagi prezir u ustima. Dorada je ograničena na [masku očiju, obrva i usta](pixel-art/face-expression-mask.png); svi pikseli ostatka teksture ostaju isti.

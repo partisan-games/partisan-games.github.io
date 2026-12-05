@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-05",
+  "task": "AR-33",
+  "status": "prepared-and-registered-awaiting-catalog-review",
+  "tool": "image_gen.imagegen",
+  "prompt": "Edit target: image 1 is the unwrapped head texture atlas of a generic adult male game character. Create a distinctly DIFFERENT adult male identity on this exact UV layout, in realistic low-resolution pixel art. The new man is clean-shaven with NO beard or moustache, short ash-brown hair, thicker straighter angular eyebrows, a leaner face, slightly weathered cheeks and a cold stern expression with closed thin lips. He is an ordinary unnamed man, not a celebrity. Preserve the positions and sizes of the central front face, both mirrored side faces, ears, hairline, neck, and the single circular eye swatch in the bottom-left. The second image is ONLY a pixel-art rendering-language reference: restrained skin tones, crisp intentional pixel clusters, adult proportions, no caricature, no smooth photo illustration. Do NOT copy its particular face or broad square cheeks. Leave the neutral grey empty bottom-right background exactly as in the first image. Do not introduce clothing, accessories, emblems, labels or a portrait frame. Output ONLY the square flat UV HEAD TEXTURE, same composition as image1, high registration fidelity. Match facial features between front and sides so the existing 3D head can wrap without visible seams. The actual runtime map is 256x256; use purposeful coherent pixel clusters readable at that resolution, not tiny photographic texture.",
+  "source": "generated.png",
+  "model": "../../../../models/character/soldier/nazi/model.fbx",
+  "uvReference": "../ss-soldier-pixel-art/original-10.jpg",
+  "styleReference": "../../../../models/character/soldier/german-machine-gunner/german-heavy-pixel-art/face-new-identity.webp",
+  "output": "../../../../models/character/soldier/nazi/faces/clean-shaven.webp",
+  "outputSize": [
+    256,
+    256
+  ],
+  "identity": "unnamed adult male, clean-shaven, short ash-brown hair, angular eyebrows, leaner cheeks, stern expression",
+  "historicalScope": {
+    "organization": "Waffen-SS — existing catalogue uniform, unchanged",
+    "unit": "No new attribution; existing catalogue choices retained",
+    "periodAndPlace": "Existing catalogue context only; face is a fictional reconstruction",
+    "role": "rifleman",
+    "uniformReference": "../../../../../docs/UNIFORME.md",
+    "visualReference": "../../../../../docs/references/ww2-yu/nemacke-uniforme/images/us-war-department-1945-plate-03-zimska.jpg",
+    "referenceLimit": "Winter-overlayer reference only, not proof of this head or unchanged model's exact greatcoat; no clothing, badges or rank were drawn.",
+    "additionalVisualReference": "../../../../../docs/references/ww2-yu/nemacke-uniforme/images/bandenkampf/waffen-ss/prinz-eugen/bk0404.jpg"
+  },
+  "preparation": {
+    "resize": "Generated RGB head atlas resized to 256x256 with NEAREST; existing central facial landmark placement retained",
+    "protectedRectangle": [
+      0,
+      201,
+      65,
+      256
+    ],
+    "protectedPixels": "bottom-left eye swatch copied unchanged from original-10.jpg",
+    "save": {
+      "format": "WEBP",
+      "lossless": true,
+      "exact": true,
+      "method": 6
+    }
+  },
+  "materialMap": {
+    "mat_17-322DF360.jpg": "nazi/faces/clean-shaven.webp"
+  },
+  "catalogue": {
+    "path": "3d/vojnici/nemci/ss-strelac/feldgrau",
+    "option": "Lik",
+    "choice": "Obrijan",
+    "uniforms": [
+      "Feldgrau",
+      "Maskirna",
+      "Zimska"
+    ],
+    "defaultFaceChanged": false
+  },
+  "verification": {
+    "offline": "Blender 4.5, Cycles CPU, 16 samples, diffuse art lighting; original/new head comparisons, front/side/back",
+    "browserRun": false,
+    "animationsRun": false,
+    "modelFileModified": false,
+    "geometryUVSkeletonUnchanged": true,
+    "eslint": "passed: catalog/stories/characters3d.js"
+  },
+  "optimization": {
+    "triangles": 11266,
+    "sourceDrawGroups": 23,
+    "newMaterials": 0,
+    "newDrawGroups": 0,
+    "newTextureMaps": 1,
+    "maximumNewTextureSize": [
+      256,
+      256
+    ],
+    "note": "No geometry edit; only an alternate small head map, shared across uniforms. Group merging would be separate work because material names drive existing looks and badges."
+  },
+  "ownerAccepted": false,
+  "sourceSha256": "e3c7f7ab070f5f7f08c25ab09a0072f0820222ec968261419abe77f068fd2b8c",
+  "modelSha256": "5e5f3eadb1f6da6a25a49d6eb9768c6760ec84dbeacc0cdc7ea25491ea175022",
+  "uvReferenceSha256": "000a350b97c4c6ebed946cbd6aa7d3ed9a3657620487f3d548854ce4f583fc77",
+  "styleReferenceSha256": "97aaafdc099929356f9f3db0f7525fcc477b8fa2ac8ea96f0486f0659beac988",
+  "outputSha256": "2fa6273f0e1c9c6b1ed766df9629b706bb033d441f4a999a49f4d27f60644b39",
+  "outputBytes": 71030,
+  "comparison": "comparison.webp"
+}

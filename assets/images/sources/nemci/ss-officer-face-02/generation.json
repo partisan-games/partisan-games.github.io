@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-05",
+  "task": "AR-33",
+  "status": "deferred-by-owner-not-accepted",
+  "tool": "image_gen.imagegen",
+  "prompt": "Edit target: image1 is the existing 256x256 unwrapped head UV texture of a generic elderly white-haired male character. Create a clearly DIFFERENT unnamed adult male identity on EXACTLY this first image's UV layout, in restrained realistic pixel art. New identity: a man about 40 with short DARK BROWN hair, a neat narrow dark-brown moustache above the upper lip (no beard), lean cheeks, heavier straight eyebrows, cold focused eyes and a stern closed mouth with slight contempt, NOT a friendly smile. Serious adult proportions, human, no caricature or grotesque features, no celebrity likeness. Preserve the precise positions, sizes, orientations and boundaries of the front face, BOTH side faces, ears, forehead hairline, neck and the little circular eye swatch at BOTTOM LEFT. The skin, ear and hair UV islands MUST remain in their original places. Image2 is ONLY a pixel-art STYLE reference: purposeful crisp pixel clusters and restrained natural skin colors. Do NOT copy its face, hairstyle, jaw or UV layout, and do not use smooth photo rendering, blur or tiny speckled photographic noise. This texture will be read at256x256, so favor readable pixel groups. Keep the original head silhouette and anatomical feature registration of image1: this is a new skin on an existing 3D mesh. Do not include clothes, caps, badges, text, symbols, a portrait panel or any scene. Output ONLY a square flat UV head atlas with exactly the composition of image1.",
+  "source": "generated.png",
+  "model": "../../../../models/character/soldier/nazi-officer/model.fbx",
+  "uvReference": "embedded-10.jpg",
+  "styleReference": "../../../../models/character/soldier/nazi/faces/clean-shaven.webp",
+  "output": "../../../../models/character/soldier/nazi-officer/faces/dark-hair-moustache.webp",
+  "registration": "registration.json",
+  "outputSize": [
+    256,
+    256
+  ],
+  "identity": "fictional unnamed man about40, dark-brown hair, narrow dark moustache, no beard, angular brows, stern expression",
+  "materialMap": {
+    "mat_16-2d135560.jpg": "nazi-officer/faces/dark-hair-moustache.webp"
+  },
+  "historicalScope": {
+    "organization": "Waffen-SS, existing catalogue identification unchanged",
+    "unit": "No new attribution; existing unit selection retained",
+    "placeAndPeriod": "No identity or period inferred from new face; existing level/catalogue context only",
+    "role": "officer",
+    "uniformReference": "../../../../../docs/UNIFORME.md",
+    "visualReference": "../../../../../docs/references/ww2-yu/nemacke-uniforme/images/bandenkampf/waffen-ss/prinz-eugen/bk0009.jpg",
+    "referenceLimit": "Officer reference identified in project uniform map, March1943 Yugoslavia; no facial likeness copied, no uniform/rank/insignia change and no claim that existing model reproduces that officer."
+  },
+  "preparation": {
+    "helper": "assets/images/sources/partizani/savo-pixel-art/prepare.py:interpolate",
+    "registrationReason": "Generated eyes, nose and lips were too high on the UV map; brought to existing head landmarks with nearest-sampled piecewise affine grid",
+    "recipe": "See registration.json; source NEAREST to256; split each grid cell into2 triangles, barycentric source coordinates, floor and clamp, then restore original eye/mouth rectangles",
+    "save": {
+      "format": "WEBP",
+      "lossless": true,
+      "exact": true,
+      "method": 6
+    }
+  },
+  "catalogue": {
+    "story": "3d/vojnici/nemci/ss-oficir",
+    "looks": [
+      "Feldgrau",
+      "Kožni mantil"
+    ],
+    "option": "Lik",
+    "choices": [
+      "Prvobitno",
+      "Brkovi"
+    ],
+    "defaultChanged": false,
+    "implementation": "Static face choices and soldierDress registration for both existing outfits; no new catalogue function. Leather outfit keeps the original armband map and removes the same right-arm decal."
+  },
+  "verification": {
+    "offline": "Blender4.5, Cycles CPU16 samples, head comparison front/side/back, diffuse preview",
+    "browserRun": false,
+    "animationsRun": false,
+    "modelFileModified": false,
+    "modelMatchesHEAD": true,
+    "eslint": "passed: catalog/stories/characters3d.js",
+    "http": "localhost:8080 returns exact new WebP bytes",
+    "rightArmPatch": {
+      "vertices": 12,
+      "allBoundToRightArm": true
+    }
+  },
+  "optimization": {
+    "triangles": 9548,
+    "nonemptyMaterialGroups": 12,
+    "newMaterials": 0,
+    "newDrawGroups": 0,
+    "newMaps": 1,
+    "newTextureSize": [
+      256,
+      256
+    ],
+    "note": "One shared256px alternate head map for both outfits; no geometry or skeleton change. Source material names are used by clothing, badges and existing appearance choices, so no unsolicited merging."
+  },
+  "ownerAccepted": false,
+  "sourceSha256": "b141f93a8aaca0ae37e6d9d733462667d4affcc0fa6612d8899161e6fe3d2122",
+  "modelSha256": "829a25a2348311761ff4d45866f5b3b46743fafa3d460eee8fa363399565ff00",
+  "uvReferenceSha256": "329d118dcdff98401e7d42ab3dc6f225899b0997b4d733fa901bcb9d44617605",
+  "styleReferenceSha256": "2fa6273f0e1c9c6b1ed766df9629b706bb033d441f4a999a49f4d27f60644b39",
+  "outputSha256": "856b34c26300247c7dcca17f699db9c7e7fcb237c39347b640b1a3fc0ba3d5c5",
+  "registrationSha256": "4dc6b678e7d70492953521dee973b0d967b2c233535e30e2c04e58bd0331bb62",
+  "comparison": "comparison.webp",
+  "outputBytes": 76548,
+  "ownerFeedback": {
+    "date": "2026-12-05",
+    "appearance": "Skin and dark moustache do not match intended appearance; photo-based historical appearance now mandatory.",
+    "disposition": "Officer deprioritized at owner request; do not treat as accepted or integrate into games."
+  }
+}

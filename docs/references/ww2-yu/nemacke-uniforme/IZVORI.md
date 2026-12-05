@@ -8,6 +8,7 @@ Sačuvani su i odbačeni uzori i korisnikove slike bez lokalne kopije. Link je t
 
 | Traženi detalj | Polazni izvori |
 |---|---|
+| Stvarna lica i istorijske boje kože, očiju i kose | [Fotografski uzori lica](../nemacka-lica/README.md): originalni kolor snimci PixPast, sa poreklom i ograničenjima; [pravilo arta](../../../ART.md). Ne izmišljati nevidljivu boju šarenice. |
 | Kroj bluze, džepovi, dugmad, M36–M44 | [awm-m43-tunic](https://www.awm.gov.au/collection/C104954) · [tunic-chronology](https://en.wikipedia.org/wiki/Uniforms_of_the_German_Army_(1935%E2%80%931945)) · [ru-heer-uniforms-article](https://ru.wikipedia.org/wiki/Униформа_сухопутных_войск_Вермахта) |
 | Šlem, kapa, obuća i raspored opreme | [awm-helmet](https://www.awm.gov.au/collection/C1036245) · [us-manual-1945-ch9](https://www.ibiblio.org/hyperwar/Germany/HB/HB-9.html) · [commons-handbook-1943](https://commons.wikimedia.org/wiki/Category:Handbook_on_German_Army_Identification_(1943)) |
 | Čin, kragna, naramenice i orao | [us-manual-1945-ch9-heeres-insignia](https://www.lonesentry.com/manuals/tme30/ch9sec2.html) · [awm-ss-tunic](https://www.awm.gov.au/collection/C110179) · [commons-heer-uniforms](https://commons.wikimedia.org/wiki/Category:Heer_uniforms_(Wehrmacht)) |

@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-05",
+  "task": "AR-33",
+  "status": "blocked-by-image-generator-no-new-art",
+  "tool": "image_gen.imagegen",
+  "prompt": "Use reference1, the documented original wartime color photograph of a young adult soldier (PixPast collection, artillery radio operator,1943), as the MANDATORY REAL HUMAN APPEARANCE reference. This task is a historically grounded alternative HEAD TEXTURE, NOT an invented generic AI man. Preserve the visible light skin, clean-shaven face, slim nose, natural eyebrow shape, visible short ash-brown temple hair, and youthful adult proportions from reference1. Do not add a tan, orange/brown skin, a moustache or beard. The eyes in the photo are narrowed in shade and their iris hue is NOT established; render a similar narrow focused gaze without inventing a bright colored iris. You may adapt the expression to serious and cold, with closed lips and slightly tense brows, and modestly vary facial proportions to fit the existing mesh. Reference2 is the EDIT TARGET: a wide unwrapped low-poly head UV atlas, with the front face centered, ears left/right, mirrored side head and hair, a dark background and pieces of grey-green cloth at the bottom. Keep EVERY UV island outline, neck boundary, facial landmark and their relative positions exactly as in reference2. Repaint ONLY the human skin, eyebrows and head hair to the photo-referenced new identity; grey-green cloth, dark padding and all small mechanical pieces remain unchanged. Do not introduce any clothing, cap, medals or badges from the photograph into the head UV map. The rendering style must remain realistic PIXEL ART like reference2: crisp intentional clusters, limited natural tones, clear stepped pixels, adult proportions, no smooth photoreal rendering or noisy skin pores. At runtime this cropped head is only about272x132 effective pixels, so draw readable clusters rather than fine illustration. Output ONLY the flat wide head UV atlas in exactly the same approximate2.06:1 composition as reference2, no scene or labels.",
+  "actor": "3d/vojnici/nemci/strelac",
+  "model": "../../../../models/character/soldier/german-lowpoly/model.fbx",
+  "baselineAtlas": "../../../../models/character/soldier/german-lowpoly/feldgrau/uniform.webp",
+  "uvReference": "head-layout.png",
+  "photographicReference": "../../../../../docs/references/ww2-yu/nemacka-lica/pixpast-funker-1943.jpg",
+  "photoPage": "https://pixpast.com/product/portrait-of-a-german-wehrmacht-funker-in-artillery-unit-uniform-1943/",
+  "photoUse": "Photographed skin/hair and facial appearance only, no transfer of artillery uniform, rank or unit. Narrow shaded eyes; iris hue not established and must not be invented.",
+  "preparation": "Crop original2048 atlas [0,0,1088,528], NEAREST resize to544x264 for UV layout reference; no runtime asset change.",
+  "error": {
+    "type": "moderation_blocked",
+    "stage": "output",
+    "requestId": "fe5422c0-3ac3-420f-9948-86fc10fa3c2a",
+    "category": "other"
+  },
+  "output": null,
+  "modelModified": false,
+  "catalogueModifiedForThisActor": false,
+  "ownerAccepted": false,
+  "modelSha256": "429d8a9705a4aa8f8ff4d2a88e34789ac2bf18c0283cb76c3fdc3b9e5d9688e4",
+  "baselineAtlasSha256": "8f5d4b81e48c9abf615a86d83c7aab6932a103b6a677d3d8b15fe14d27cb38cc",
+  "uvReferenceSha256": "58878799c31f0878002a949dcd5bac9693efb7533c889ca43ed079acb988c35a",
+  "photographicReferenceSha256": "e58b2f5e233d5adeec47fb3669801debddac123cf7ccd8d1e39cfdbbaffa71a0"
+}

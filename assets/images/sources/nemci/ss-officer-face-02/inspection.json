@@ -1,0 +1,306 @@
+{
+  "materials": [
+    {
+      "material": "mat_0-2cefef40.jpg",
+      "min": [
+        -0.15036626160144806,
+        -0.22720880806446075,
+        2.275259256362915
+      ],
+      "max": [
+        0.1503746062517166,
+        0.1712011694908142,
+        2.5001704692840576
+      ],
+      "triangles": 382,
+      "images": [
+        0
+      ]
+    },
+    {
+      "material": "mat_2-33911f20.jpg",
+      "min": [
+        -0.28272855281829834,
+        -0.2170807421207428,
+        1.2908062934875488
+      ],
+      "max": [
+        -0.07254213839769363,
+        -0.0263583492487669,
+        1.6044102907180786
+      ],
+      "triangles": 100,
+      "images": [
+        1
+      ]
+    },
+    {
+      "material": "mat_5-27d6db40.jpg",
+      "min": [
+        -0.4612869620323181,
+        -0.057956475764513016,
+        1.679322361946106
+      ],
+      "max": [
+        -0.2548929750919342,
+        0.1841118186712265,
+        1.8948702812194824
+      ],
+      "triangles": 26,
+      "images": [
+        2
+      ]
+    },
+    {
+      "material": "mat_6-27d6d780.jpg",
+      "min": [
+        -0.06207355856895447,
+        -0.12087216228246689,
+        2.2749054431915283
+      ],
+      "max": [
+        0.06195443123579025,
+        -0.10473611950874329,
+        2.3143043518066406
+      ],
+      "triangles": 264,
+      "images": [
+        3
+      ]
+    },
+    {
+      "material": "mat_8-2535cd60.jpg",
+      "min": [
+        -0.04281175136566162,
+        -0.13109461963176727,
+        2.172255277633667
+      ],
+      "max": [
+        0.04270023852586746,
+        -0.04239709675312042,
+        2.2222554683685303
+      ],
+      "triangles": 466,
+      "images": [
+        4
+      ]
+    },
+    {
+      "material": "mat_9-2cf00a20.jpg",
+      "min": [
+        0.061912160366773605,
+        -0.20993782579898834,
+        1.4347991943359375
+      ],
+      "max": [
+        0.27048465609550476,
+        0.08855601400136948,
+        1.5952231884002686
+      ],
+      "triangles": 156,
+      "images": [
+        5
+      ]
+    },
+    {
+      "material": "mat_10-2899ca00.jpg",
+      "min": [
+        -0.11964615434408188,
+        -0.27915605902671814,
+        1.747697353363037
+      ],
+      "max": [
+        0.12048669159412384,
+        -0.013890150003135204,
+        2.092043399810791
+      ],
+      "triangles": 440,
+      "images": [
+        6
+      ]
+    },
+    {
+      "material": "mat_11-color_0.467440-0.467440-0.467440.jpg",
+      "min": [
+        -0.36077845096588135,
+        -0.18253253400325775,
+        0.5208411812782288
+      ],
+      "max": [
+        0.3609524667263031,
+        0.14944523572921753,
+        1.4270251989364624
+      ],
+      "triangles": 768,
+      "images": [
+        7
+      ]
+    },
+    {
+      "material": "mat_12-2d1357e0.jpg",
+      "min": [
+        -0.6783026456832886,
+        -0.23680467903614044,
+        0.3660711348056793
+      ],
+      "max": [
+        0.6782357096672058,
+        0.2792530953884125,
+        2.174905300140381
+      ],
+      "triangles": 3752,
+      "images": [
+        8
+      ]
+    },
+    {
+      "material": "mat_15-color_0.467440-0.467440-0.467440.jpg",
+      "min": [
+        -0.45437100529670715,
+        0.006234855856746435,
+        1.7752584218978882
+      ],
+      "max": [
+        -0.39999642968177795,
+        0.11330556869506836,
+        1.8738453388214111
+      ],
+      "triangles": 12,
+      "images": [
+        9
+      ]
+    },
+    {
+      "material": "mat_16-2d135560.jpg",
+      "min": [
+        -0.12188578397035599,
+        -0.17385201156139374,
+        1.975082278251648
+      ],
+      "max": [
+        0.12193020433187485,
+        0.12597216665744781,
+        2.4549403190612793
+      ],
+      "triangles": 2422,
+      "images": [
+        10
+      ]
+    },
+    {
+      "material": "mat_17-27d6dde0.jpg",
+      "min": [
+        -0.43453553318977356,
+        -0.2671532928943634,
+        0.0001700462307780981
+      ],
+      "max": [
+        0.4354284107685089,
+        0.14875537157058716,
+        0.5494632124900818
+      ],
+      "triangles": 760,
+      "images": [
+        11
+      ]
+    }
+  ],
+  "images": [
+    {
+      "name": "2cefef40.jpg",
+      "size": [
+        256,
+        256
+      ],
+      "path": "C:\\Users\\Lenovo\\Documents\\GitHub\\partisan-games.github.io\\assets\\models\\character\\soldier\\nazi-officer\\..\\..\\..\\..\\home\\app\\mixamo-mini\\tmp\\skins_6db9da30-341a-4c7f-80a2-b440b0db7db9.fbm\\2cefef40.jpg"
+    },
+    {
+      "name": "33911f20.jpg",
+      "size": [
+        128,
+        128
+      ],
+      "path": "C:\\Users\\Lenovo\\Documents\\GitHub\\partisan-games.github.io\\assets\\models\\character\\soldier\\nazi-officer\\..\\..\\..\\..\\home\\app\\mixamo-mini\\tmp\\skins_6db9da30-341a-4c7f-80a2-b440b0db7db9.fbm\\33911f20.jpg"
+    },
+    {
+      "name": "27d6db40.jpg",
+      "size": [
+        128,
+        128
+      ],
+      "path": "C:\\Users\\Lenovo\\Documents\\GitHub\\partisan-games.github.io\\assets\\models\\character\\soldier\\nazi-officer\\..\\..\\..\\..\\home\\app\\mixamo-mini\\tmp\\skins_6db9da30-341a-4c7f-80a2-b440b0db7db9.fbm\\27d6db40.jpg"
+    },
+    {
+      "name": "27d6d780.jpg",
+      "size": [
+        128,
+        128
+      ],
+      "path": "C:\\Users\\Lenovo\\Documents\\GitHub\\partisan-games.github.io\\assets\\models\\character\\soldier\\nazi-officer\\..\\..\\..\\..\\home\\app\\mixamo-mini\\tmp\\skins_6db9da30-341a-4c7f-80a2-b440b0db7db9.fbm\\27d6d780.jpg"
+    },
+    {
+      "name": "2535cd60.jpg",
+      "size": [
+        128,
+        128
+      ],
+      "path": "C:\\Users\\Lenovo\\Documents\\GitHub\\partisan-games.github.io\\assets\\models\\character\\soldier\\nazi-officer\\..\\..\\..\\..\\home\\app\\mixamo-mini\\tmp\\skins_6db9da30-341a-4c7f-80a2-b440b0db7db9.fbm\\2535cd60.jpg"
+    },
+    {
+      "name": "2cf00a20.jpg",
+      "size": [
+        128,
+        128
+      ],
+      "path": "C:\\Users\\Lenovo\\Documents\\GitHub\\partisan-games.github.io\\assets\\models\\character\\soldier\\nazi-officer\\..\\..\\..\\..\\home\\app\\mixamo-mini\\tmp\\skins_6db9da30-341a-4c7f-80a2-b440b0db7db9.fbm\\2cf00a20.jpg"
+    },
+    {
+      "name": "2899ca00.jpg",
+      "size": [
+        128,
+        128
+      ],
+      "path": "C:\\Users\\Lenovo\\Documents\\GitHub\\partisan-games.github.io\\assets\\models\\character\\soldier\\nazi-officer\\..\\..\\..\\..\\home\\app\\mixamo-mini\\tmp\\skins_6db9da30-341a-4c7f-80a2-b440b0db7db9.fbm\\2899ca00.jpg"
+    },
+    {
+      "name": "color_0.467440-0.467440-0.467440.jpg",
+      "size": [
+        16,
+        16
+      ],
+      "path": "C:\\Users\\Lenovo\\Documents\\GitHub\\partisan-games.github.io\\assets\\models\\character\\soldier\\nazi-officer\\..\\..\\..\\..\\home\\app\\mixamo-mini\\tmp\\skins_6db9da30-341a-4c7f-80a2-b440b0db7db9.fbm\\color_0.467440-0.467440-0.467440.jpg"
+    },
+    {
+      "name": "base_color_texture",
+      "size": [
+        0,
+        0
+      ],
+      "path": "C:\\Users\\Lenovo\\Documents\\GitHub\\partisan-games.github.io\\assets\\models\\character\\soldier\\nazi-officer\\skins_6db9da30-341a-4c7f-80a2-b440b0db7db9.fbm\\2d1357e0.jpg"
+    },
+    {
+      "name": "base_color_texture.002",
+      "size": [
+        0,
+        0
+      ],
+      "path": "C:\\Users\\Lenovo\\Documents\\GitHub\\partisan-games.github.io\\assets\\models\\character\\soldier\\nazi-officer\\skins_6db9da30-341a-4c7f-80a2-b440b0db7db9.fbm\\color_0.467440-0.467440-0.467440.jpg"
+    },
+    {
+      "name": "2d135560.jpg",
+      "size": [
+        256,
+        256
+      ],
+      "path": "C:\\Users\\Lenovo\\Documents\\GitHub\\partisan-games.github.io\\assets\\models\\character\\soldier\\nazi-officer\\..\\..\\..\\..\\home\\app\\mixamo-mini\\tmp\\skins_6db9da30-341a-4c7f-80a2-b440b0db7db9.fbm\\2d135560.jpg"
+    },
+    {
+      "name": "27d6dde0.jpg",
+      "size": [
+        256,
+        256
+      ],
+      "path": "C:\\Users\\Lenovo\\Documents\\GitHub\\partisan-games.github.io\\assets\\models\\character\\soldier\\nazi-officer\\..\\..\\..\\..\\home\\app\\mixamo-mini\\tmp\\skins_6db9da30-341a-4c7f-80a2-b440b0db7db9.fbm\\27d6dde0.jpg"
+    }
+  ]
+}

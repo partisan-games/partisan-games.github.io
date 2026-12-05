@@ -1,0 +1,202 @@
+{
+  "generated": "face-text-generated.png",
+  "resize": [
+    252,
+    176
+  ],
+  "registrationTargetY": [
+    0,
+    25,
+    36,
+    46,
+    64,
+    80,
+    108,
+    132,
+    156,
+    176
+  ],
+  "registrationSourceY": [
+    0,
+    17,
+    26,
+    39,
+    66,
+    92,
+    128,
+    154,
+    170,
+    176
+  ],
+  "sampling": "source row floor(interpolated target y+.5); NEAREST, then126x88 NEAREST and back252x176",
+  "maskPolygon": [
+    [
+      55,
+      2
+    ],
+    [
+      196,
+      2
+    ],
+    [
+      209,
+      22
+    ],
+    [
+      216,
+      45
+    ],
+    [
+      224,
+      66
+    ],
+    [
+      231,
+      89
+    ],
+    [
+      216,
+      112
+    ],
+    [
+      191,
+      127
+    ],
+    [
+      159,
+      139
+    ],
+    [
+      126,
+      145
+    ],
+    [
+      94,
+      139
+    ],
+    [
+      60,
+      126
+    ],
+    [
+      34,
+      111
+    ],
+    [
+      20,
+      88
+    ],
+    [
+      27,
+      65
+    ],
+    [
+      34,
+      44
+    ],
+    [
+      42,
+      22
+    ]
+  ],
+  "maskFeatherRadius": 14,
+  "alphaLevels": "0..255, preserving smooth transition of original skin color at jaw boundary",
+  "protection": "y<32 and original R<150; x<28 or x>224 while y<80; all y>=146",
+  "atlasPlacement": [
+    292,
+    94,
+    796,
+    446
+  ],
+  "outputs": [
+    {
+      "cloth": "feldgrau",
+      "baseline": "assets\\models\\character\\soldier\\german-lowpoly\\feldgrau\\uniform.webp",
+      "output": "assets\\models\\character\\soldier\\german-lowpoly\\feldgrau\\uniform-face-1943.webp",
+      "outsideMaskIdentical": true,
+      "changedPixels": 101016
+    },
+    {
+      "cloth": "splittertarn",
+      "baseline": "assets\\models\\character\\soldier\\german-lowpoly\\splittertarn\\uniform.webp",
+      "output": "assets\\models\\character\\soldier\\german-lowpoly\\splittertarn\\uniform-face-1943.webp",
+      "outsideMaskIdentical": true,
+      "changedPixels": 101016
+    },
+    {
+      "cloth": "snow",
+      "baseline": "assets\\models\\character\\soldier\\german-lowpoly\\snow\\uniform.webp",
+      "output": "assets\\models\\character\\soldier\\german-lowpoly\\snow\\uniform-face-1943.webp",
+      "outsideMaskIdentical": true,
+      "changedPixels": 101016
+    }
+  ],
+  "refinement": {
+    "input": "face-registered.webp",
+    "output": "face-final-patch.webp",
+    "mouthTargetX": [
+      0,
+      60,
+      92,
+      100,
+      126,
+      152,
+      160,
+      192,
+      252
+    ],
+    "mouthSourceX": [
+      0,
+      50,
+      75,
+      85,
+      126,
+      167,
+      177,
+      202,
+      252
+    ],
+    "horizontalWarpWeightY": [
+      0,
+      85,
+      98,
+      108,
+      118,
+      130,
+      176
+    ],
+    "horizontalWarpWeight": [
+      0,
+      0,
+      0.7,
+      1,
+      0.7,
+      0,
+      0
+    ],
+    "targetY": [
+      0,
+      90,
+      98,
+      103,
+      108,
+      113,
+      118,
+      128,
+      176
+    ],
+    "sourceY": [
+      0,
+      90,
+      95,
+      101,
+      108,
+      115,
+      121,
+      128,
+      176
+    ],
+    "why": "Narrow and shorten the mouth to the existing UV landmarks; no manually drawn face pixels."
+  },
+  "chinFade": "alpha *= clamp((146-y)/60,0,1)"
+}

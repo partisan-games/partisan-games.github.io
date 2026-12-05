@@ -12,7 +12,7 @@ Trajni spisak otvorenih poslova i ideja, bez istorije: urađena stavka se briše
 | 5 | [IG-44](#ig-44) | Razraditi scenu physics-vehicle | Vlasnik, Claude | 📋 TODO |
 | 6 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
 | 7 | [AR-31](#ar-31) | Pop Vlado: podrazumevani art i preostale provere | Claude | 📋 TODO |
-| 8 | [AR-33](#ar-33) | Bar dva lica za svakog 3D vojnika | Codex, Claude | 📋 TODO |
+| 8 | [AR-33](#ar-33) | Bar dva lica za svakog 3D vojnika; prvo nemački neprijatelji | Codex, Claude | 🔄 In progress |
 | 9 | [AR-35](#ar-35) | Možda: maršal Tito kao varijacija SS oficira | Codex, Claude | 📋 TODO |
 | 10 | [IG-50](#ig-50) | Prirodni nivoi: lica se ne ponavljaju, iste animacije ne kreću zajedno | Claude | 📋 TODO |
 | 11 | [AR-36](#ar-36) | Preostale provere novog FPS kadra | Claude | 📋 TODO |
@@ -99,11 +99,13 @@ Odloženo. Bot igra nivo stotinama puta kroz logiku igre, bez pregledača, sa dv
 <a id="ar-33"></a>
 ### AR-33 · Lica 3D vojnika
 
-Svaki 3D vojnik treba da ima bar dva lica, kao nemački strelac ([lica](../core3d/actor/derived/ww2/GermanSoldier.js)) (vlasnik).
+Svaki 3D vojnik treba da ima bar dva lica; prioritet su SS strelac i SS mitraljezac, kao dva najčešća neprijatelja (vlasnik). Obojici je dodat [po treći lik](../assets/images/sources/nemci/ss-faces-03/README.md), `Stariji` strelcu i `Mlađi` mitraljescu, kroz postojeći izbor `Lik`. Nova lica obavezno crtati prema konkretnoj fotografiji i potkrepljenim bojama po [trajnom pravilu arta](ART.md); [sačuvani fotografski uzori](references/ww2-yu/nemacka-lica/README.md).
 
-- [ ] Naći 3D vojnike koji imaju samo jedno lice.
-- [ ] Codex crta drugo lice za svakog od njih, preko postojeće slike.
-- [ ] Lica uvesti kao izbor za nivoe i katalog i proveriti izbliza.
+- [ ] Preostali modeli iz biblioteke i druge vojske nisu trenutni prioritet; nastaviti po narednom nalogu vlasnika, uz iste modele i uniforme.
+- [ ] Codex: proveriti u katalogu novo [lice Strelca](../assets/images/sources/nemci/german-lowpoly-face-02/README.md), `Lik → Prvobitno/Mlađi`, uz sve tri uniforme i postojeće izbore oznaka. Izvor je [fotografija iz 1943](references/ww2-yu/nemacka-lica/README.md); slika je dobijena tekstualnim zahtevom bez priloga i upisana maskom samo lica, uz sačuvane ostale piksele. Proveriti vraćanje prvobitnog izgleda i iste uniforme i oznake kroz promenu lica, po dozvolama za pregled u pregledaču; provera u pokretu ostaje Claude-u.
+- [ ] Pregled kataloga radi vlasnik, po svom izričitom nalogu: SS strelac `Prvobitno/Obrijan/Stariji`, SS mitraljezac `Novo/Prvobitno/Mlađi`; oba uz tri uniforme i postojeće izbore oznaka, mitraljezac i uz svoja oružja. Codex odgovara za povezivanje svakog novog lica u postojeći izbor `Lik`.
+- [ ] SS oficir: odloženo na vlasnikov nalog. [Lice sa brkovima](../assets/images/sources/nemci/ss-officer-face-02/README.md) nije prihvaćeno; ne povezivati ga sa igrama kao odobren izgled.
+- [ ] Claude: omogućiti korišćenje sva tri lica SS strelca i SS mitraljesca u igrama kroz [SSSoldier.js](../core3d/actor/derived/ww2/SSSoldier.js), [ssRiflemanLook.js](../core3d/actor/derived/ww2/ssRiflemanLook.js) i [ssGunnerLook.js](../core3d/actor/derived/ww2/ssGunnerLook.js), uz raspodelu u [Kraljevu](../scenes/kraljevo/Main.js), [Rajlovcu](../scenes/rajlovac/Main.js) i [Crvenom krstu](../scenes/crveni-krst/Main.js). Strelac: `nazi/faces/clean-shaven.webp` i `nazi/faces/face-mature.webp` na `mat_17-322DF360.jpg`; mitraljezac: `german-machine-gunner/german-heavy-pixel-art/face-young.webp` na `mat_6-3359EFA0.jpg`, uz postojeće prve dve mape lica i očiju. Katalog već prosleđuje nove mape kroz `face`. Sačuvati propisane uniforme, oznake, kostur i klipove; proveriti izbor sva tri lica, vraćanje izvornog, pokret vrata i učitavanje WebP, prema [dozvolama](DOCS.md).
 
 <a id="ar-35"></a>
 ### AR-35 · Maršal Tito

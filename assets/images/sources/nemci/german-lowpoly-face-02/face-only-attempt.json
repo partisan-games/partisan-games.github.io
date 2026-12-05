@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-05",
+  "status": "generation-rejected-no-output",
+  "userInstruction": "Draw only the face; do not redraw the hat or uniform.",
+  "tool": "image_gen.imagegen",
+  "prompt": "Edit ONLY the facial skin in image1, a cropped252x176 pixel-art FACE texture from an existing game model. This small patch is the entire requested output. Keep its exact layout: forehead at top, eyes, nose, closed mouth, cheeks and chin at the same pixel positions. Draw the face using the real photographed man in image2 as the mandatory appearance reference: the same visible light skin tone, clean-shaven cheeks, narrow nose and natural eyebrows. Retain the photograph's narrow shadowed eye opening; its precise iris hue is not discernible, so do not invent blue or green irises. You may adapt the facial expression to serious and focused, but do not invent a different pigmentation. Do NOT redraw or add hair, a hat, neck, clothing, emblems or the whole character. Keep the existing upper/outer hair pixels and the edges of this patch unchanged; only the central face is edited. The existing model and all its clothing will remain exactly as they are; this image will be composited through a face-only mask. Match image1's realistic pixel-art language: crisp purposeful pixel clusters, simple restrained skin shading, no caricature, no smooth photo filtering, no skin pores. Output ONLY the edited flat rectangular FACE PATCH, same approximately1.43:1 composition as image1, no captions or other elements.",
+  "target": "face-only-input.png",
+  "targetDerivation": {
+    "source": "head-layout.png",
+    "crop": [
+      146,
+      47,
+      398,
+      223
+    ],
+    "size": [
+      252,
+      176
+    ]
+  },
+  "reference": "../../../../../docs/references/ww2-yu/nemacka-lica/pixpast-funker-1943.jpg",
+  "scope": "Facial skin, eyes, nose, mouth and cheeks only. Existing hair, hat, uniform, equipment and all outside-mask pixels to remain unchanged.",
+  "error": {
+    "type": "moderation_blocked",
+    "stage": "output",
+    "requestId": "8d861fa3-c855-4a4e-b633-565992ca76a3",
+    "category": "other"
+  },
+  "output": null,
+  "runtimeModified": false,
+  "catalogueModified": false,
+  "targetSha256": "696b1f8c18bc0568ad621fee1d4be196f146788b3872b90a84a7a5fda5ff7250",
+  "referenceSha256": "e58b2f5e233d5adeec47fb3669801debddac123cf7ccd8d1e39cfdbbaffa71a0"
+}
