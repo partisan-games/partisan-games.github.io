@@ -10,9 +10,14 @@ const subgroups = { lightTank: 'Tenkovi', mediumTank: 'Tenkovi', heavyTank: 'Ten
 export const vehicles = Object.entries(pool.vehicles).map(([id, { name, kind, model: made }]) => ({
   id: `${id}-3d`, name, game: 'Zajednička biblioteka', block: pool, stage: Stage3D, catalogGroup: ['Vozila'],
   subgroup: subgroups[kind],
-  async create(stage) {
-    await requestModels([made])
-    const { body, model } = makeCharacter(pool.descriptionOf(id), { wreckState: true })
+  ...id === 'panhard-178' && { looks: [
+    { id: 'dunkelgrau', name: 'Dunkelgrau',
+      value: { ...made, file: 'vehicle/armored-car/panhard-178/german-dunkelgrau.glb' } },
+    { id: 'maskirna', name: 'Maskirna', value: made },
+  ] },
+  async create(stage, way, shown = made) {
+    await requestModels([shown])
+    const { body, model } = makeCharacter({ ...pool.descriptionOf(id), model: shown }, { wreckState: true })
     stage.add(body, model)
     stage.controllers.push({
       update() {

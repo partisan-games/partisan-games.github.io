@@ -1,0 +1,20 @@
+{
+  "body": "Resize body-generated.png512x512 nearest; add channel-wise offset [61,64,66]-median(entire generated resized image), round and clip; no old texture RGB copied.",
+  "bodyGeneratedMedian": [
+    59.0,
+    63.0,
+    66.0
+  ],
+  "bodyRgbShift": [
+    2.0,
+    1.0,
+    0.0
+  ],
+  "wheel": "Resize wheels-generated.png256x256 nearest. Where original sampled meanRGB>44, replace technical guide borders by [32,32,30]: radial distance within1.5 of radius61 around(64,192), or radius60 around(194,192), plus top/left/right/bottom edges of tread rectangle x0..219,y0..124 within1.5pixel. Other texels unchanged.",
+  "pack": "Copy source GLB data; append fresh lossless WebP images, rebind body/wheel image views0/1; compact with existing scripts/glb-weld.py:compacted; write through its existing glb.write. Preserve image2 markings and all geometry/material/node data.",
+  "uvGuides": "Body: count undirected quantized UV edges per existing triangle, draw count1 only over clean [61,64,66]. Wheels: clean [34,34,32], layout zones from existing UV coordinates; no old RGB reused.",
+  "lossless": true,
+  "exact": true,
+  "method": 6,
+  "palette": "After all registration/color changes, quantize each texture to48 colors with PIL MEDIANCUT, ditherNONE, convertRGB; then lossless exact WebP method6."
+}

@@ -1,0 +1,10 @@
+{
+  "source": "assets/models/vehicle/armored-car/panhard-178/model.glb",
+  "triangles": 5321,
+  "materials": [
+    "antenn1body.mtl.001",
+    "wheell1wheels.mtl.001",
+    "Markings"
+  ],
+  "uvGuideMethod": "Body boundaries from existing TEXCOORD_0 and indices on clean grey. Wheels use only measured UV layout zones on clean charcoal. No old painted RGB copied."
+}

@@ -14,7 +14,7 @@ Trajni spisak otvorenih poslova i ideja, bez istorije: urađena stavka se briše
 | 7 | [AR-33](#ar-33) | Povezati gotova lica sa igrama i proveriti izbor | Claude | 🔄 In progress |
 | 8 | [AR-35](#ar-35) | Možda: maršal Tito kao varijacija SS oficira | Codex, Claude | 📋 TODO |
 | 9 | [IG-50](#ig-50) | Prirodni nivoi: sva lica pre ponavljanja, iste animacije ne kreću zajedno | Claude | 🔄 In progress |
-| 10 | [AR-37](#ar-37) | Nova nemačka varijacija Panharda 178 po sačuvanim uzorima | Codex, Claude | 📋 TODO |
+| 10 | [AR-37](#ar-37) | Proveriti novu nemačku varijaciju Panharda 178 | Claude | 🔄 In progress |
 | 11 | [EN-02](#en-02) | Animacije se učitavaju po potrebi, nekoliko sekundi pre upotrebe, i na sporoj vezi | Claude | 📋 TODO |
 | 12 | [EN-03](#en-03) | Sve 3D scene se učitavaju brže: manji modeli i teksture, modeli i animacije po potrebi | Claude | 📋 TODO |
 | 13 | [KT-02](#kt-02) | Katalog: snimak modela bez bočnih prozora, možda i video | Claude | 📋 TODO |
@@ -107,8 +107,9 @@ U nivou likovi istog modela nose sva njegova lica pre nego što se neko ponovi (
 <a id="ar-37"></a>
 ### AR-37 · Nemački Panhard 178
 
-- [ ] Codex: nacrtati novu nemačku varijaciju [postojećeg modela](../assets/models/vehicle/armored-car/panhard-178/README.md) po [sačuvanoj fotografiji i galeriji ICM 35374](references/ww2-yu/panhard-178/README.md), uz očuvan postojeći izgled. Novi crtež praviti na čistom UV šablonu, bez prenošenja stare francuske šare; periodsku boju uzeti iz projektne baze, a krstove poravnati prema izabranom uzoru. Ne pripisivati nepotvrđenu jedinicu, mesto ili broj; geometriju ne menjati. Sačuvati poreklo i dodati izgled u postojeću stavku kataloga.
-- [ ] Claude: ako nova varijacija traži dopunu logike izbora u [katalogu vozila](../catalog/stories/vehicles3d.js) ili [bazenu](../core3d/actor/derived/ww2Vehicles.js), povezati novi art bez promene postojećeg izgleda. Proveriti promenu varijacije, povratak prethodnog prikaza, oznake i UV šavove iz više uglova, pokretne delove i faze oštećenja, po postojećim dozvolama za provere.
+[Nova varijacija](../assets/models/vehicle/armored-car/panhard-178/german-dunkelgrau.glb) i [poreklo crteža](../assets/images/sources/vehicles/panhard-178-german/README.md): izbori u katalogu su `Dunkelgrau` (podrazumevani) i `Maskirna`. Nove teksture nacrtane su iz čistih UV šablona, bez stare francuske šare; geometrija i postojeći odvojeni krstovi sačuvani su. Nisu pripisani jedinica, tačno mesto ili datum; oznaka na zadnjoj strani kupole ostaje postojeća projektna rekonstrukcija.
+
+- [ ] Claude: proveriti promenu između oba izgleda i povratak prethodnog prikaza u [katalogu vozila](../catalog/stories/vehicles3d.js), oznake i UV šavove iz više uglova, pokretne delove i postojeće faze `hit/dead/wreck`, po [dozvolama](DOCS.md). Modeli imaju istu geometriju i materijale; pregled na modelu nije pokretan.
 
 <a id="en-02"></a>
 ### EN-02 · Animacije po potrebi

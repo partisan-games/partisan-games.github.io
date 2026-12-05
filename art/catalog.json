@@ -3878,6 +3878,7 @@
         {
          "name": "panhard-178",
          "files": [
+          ["german-dunkelgrau.glb",0.5],
           ["model.glb",0.4]
          ],
          "folders": []
