@@ -1,9 +1,11 @@
 // What each game of the home page loads before its Start can be pressed, all of which a player on a slow connection waits for:
 // one line per game with the megabytes of each kind of file, each file counted once, as a server that lets the browser
-// keep it sends it once. Usage: npm run load-size -- [game...]
+// keep it sends it once, and how much of it goes over the network, squeezed by gzip as GitHub Pages sends it. Usage:
+// npm run load-size -- [game...]
 import { spawn } from 'node:child_process'
 import { createServer } from 'node:net'
 import { readFileSync } from 'node:fs'
+import { gzipSync } from 'node:zlib'
 import { chromium } from '@playwright/test'
 
 const chosen = process.argv.slice(2)
@@ -35,13 +37,16 @@ const browser = await chromium.launch()
 try {
   for (const game of games) {
     const page = await browser.newPage()
-    const sizes = new Map()
+    const sizes = new Map(), sent = new Map()
     page.on('response', async response => {
       // a picture a model carries inside it is read again from memory, not sent
       if (!response.url().startsWith('http')) return
       const { pathname } = new URL(response.url())
       const body = await response.body().catch(() => null)
-      if (body) sizes.set(decodeURIComponent(pathname), body.length)
+      if (!body) return
+      sizes.set(decodeURIComponent(pathname), body.length)
+      // a picture or sound already squeezed comes no smaller
+      sent.set(decodeURIComponent(pathname), Math.min(body.length, gzipSync(body).length))
     })
     const line = [`${game}:`]
     try {
@@ -52,8 +57,8 @@ try {
       await page.waitForFunction(() => ['ready', 'running'].includes(window.sceneManager?.instance?.scene?.session?.state), null, { timeout: 120_000 })
       const kinds = {}
       for (const [path, bytes] of sizes) kinds[kindOf(path)] = (kinds[kindOf(path)] ?? 0) + bytes
-      const total = [...sizes.values()].reduce((sum, bytes) => sum + bytes, 0)
-      line.push(`${megabytes(total)} MB in ${sizes.size} files`, ...Object.entries(kinds).sort(([, a], [, b]) => b - a)
+      const sum = files => [...files.values()].reduce((all, bytes) => all + bytes, 0)
+      line.push(`${megabytes(sum(sizes))} MB in ${sizes.size} files, ${megabytes(sum(sent))} MB over the network`, ...Object.entries(kinds).sort(([, a], [, b]) => b - a)
         .filter(([, bytes]) => bytes >= 52429).map(([kind, bytes]) => `${kind} ${megabytes(bytes)}`))
       if (process.env.LOAD_SIZE_FILES) for (const [path, bytes] of [...sizes].sort(([, a], [, b]) => b - a).slice(0, Number(process.env.LOAD_SIZE_FILES)))
         line.push(`

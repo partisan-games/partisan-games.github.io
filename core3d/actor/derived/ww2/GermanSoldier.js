@@ -81,6 +81,9 @@ export const dressRiflemanTropicalOf = riflemanDress('tropical',
  */
 export const dress = dressRiflemanOf({ unit: mountainTroops, face: riflemanFaces.hair })
 
+/** His figures with each of his faces, his own first, for a level to give in turn. */
+export const dressesOfRiflemen = [dress, dressRiflemanOf({ unit: mountainTroops, face: riflemanFaces.stern })]
+
 /** What to load; a game awaits requestModels(models) before it creates one of these. */
 export const models = [meshModel, rifle]
 

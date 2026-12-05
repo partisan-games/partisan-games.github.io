@@ -1,9 +1,7 @@
-# Consolidated B-24 Liberator, rezerva
+# Consolidated B-24 Liberator
 
-[Model](model.glb) je kopija vlasnikovog `b-24_liberator.glb`, sačuvana 2026-11-26. Ima 23.605 trouglova.
+[Model](model.glb) je vlasnikov `b-24_liberator.glb` (26. 11. 2026), bombarder Ratweek-a i kataloga. Ima 8.917 trouglova i 0,53 MB: 13 meševa i deset materijala bez slika, a pixel art mu daje [izgled](../../../../core3d/actor/aircraft/liberatorLooks.js) iz tri nacrtana pogleda.
 
-Ima 13 meševa i deset materijala bez tekstura, tamno zelene boje, Pre ugradnje treba mu manje trouglova.
+Prost model ne treba više od 9.000 trouglova (vlasnik), pa je sa 25.971 [decimiran](../../../../scripts/glb-decimate.py) uz labave granice (`--texels 1 --shading 3 --tolerance .01`), jer nema slika koje bi klizile; snimci u katalogu pre i posle su isti. Uklonjene su UV koordinate, koje bez slika ništa ne čita, a ista temena su spojena ([zavarivanje](../../../../scripts/glb-weld.py)).
 
-Trouglovi su smanjeni [decimacijom](../../../../scripts/glb-decimate.py) sa 25.971, a četiri elise su [pripremom](../../../../scripts/split-b24-propellers.py) izdvojene u čvorove `Propeller1` do `Propeller4`, svaka oko svoje osovine, da se okreću u letu. Jedna od njih je [izdvojena](../../../../scripts/extract-b24-propeller.py) u [propeller.glb](propeller.glb), prečnika jednog metra, za B-17, B-25 i Lancaster, koji su leteli sa istom trokrakom elisom Hamilton Standard, Lancaster sa licencnom de Havilland. [Pregled](preview.png) prikazuje model.
-
-Ugrađeni metapodaci navode autora [zdw930](https://sketchfab.com/zdw930), [izvornu stranicu](https://sketchfab.com/3d-models/b-24-liberator-c69974aed6f4420891d1f3daa7f977dc) i licencu CC BY 4.0. Rezerva nije povezana sa katalogom ni sa igrama.
+Četiri elise su [pripremom](../../../../scripts/split-b24-propellers.py) izdvojene u čvorove `Propeller1` do `Propeller4`, svaka oko svoje osovine, da se okreću u letu. Jedna od njih je [izdvojena](../../../../scripts/extract-b24-propeller.py) u [propeller.glb](propeller.glb), prečnika jednog metra, za B-25, koji je leteo sa istom trokrakom elisom Hamilton Standard. [Pregled](preview.png) prikazuje model.

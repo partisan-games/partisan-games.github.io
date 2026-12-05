@@ -161,20 +161,17 @@ export default class FranjoKluzScene extends Scene2D {
     /** How many shots and bombs the plane has let go, which give away a disguised plane to the enemy who sees them. */
     this.attacksSeen = 0
 
-    this.enemies = this.mission.enemies.map(({ kind, x }) => this.createEnemy(kind, x))
-    this.targets.push(...this.enemies.map(({ body }) => body))
-    this.solids.push(...this.enemies.filter(({ body }) => body instanceof Vehicle).map(({ body }) => body))
+    /** The enemies on the ground and the raiders, who come at the start, so their pictures do not delay it. */
+    this.enemies = []
+    this.raiders = []
     // in the first missions the plane can crash into the ruin; later it is only scenery
     this.ruinBody = new Body({ states: { idle: {}, dead: {} } })
     if (this.mission.solidRuin) this.solids.push(this.ruinBody)
-    this.raiders = this.mission.raids.map(({ kind }) => this.createRaider(kind))
     /** How many raiders have come so far, and those now in the air over the view. */
     this.raidersSent = 0
     this.inPlay = new Set()
     /** Those who know the plane is hostile; their gunners fire at it, and the soldiers among them keep watch no more. */
     this.alerted = new Set()
-    // calm soldiers keep watch: they stand and walk their patrol in turn until they fire
-    this.controllers.push(...this.enemies.filter(({ body }) => body.kind === sideSoldiers.rifleman).map(({ body }) => new Sentry(body)))
     this.followPlane(0)
 
     this.scenery = [
@@ -189,9 +186,23 @@ export default class FranjoKluzScene extends Scene2D {
     // partisan riflemen guard the airfields and fire at the raiders over them
     this.guard = new AirfieldGuard({ airfields: this.airfields, groundAt: x => this.groundAt(x), pxPerMeter, views: this.views,
       underAttack: () => this.raiders.some(({ body }) => body.alive && this.inPlay.has(body) && this.inView(body)) })
+    this.add(...this.airfields, ...this.guard.drawables, this.ruina, this.player, this.playerView, ...this.scenery)
+  }
+
+  /**
+   * The enemies of the mission take their places, out of the first frame's view: made at the start, their pictures load
+   * while the plane sets off, not before the start screen.
+   */
+  deploy() {
+    this.enemies = this.mission.enemies.map(({ kind, x }) => this.createEnemy(kind, x))
+    this.targets.push(...this.enemies.map(({ body }) => body))
+    this.solids.push(...this.enemies.filter(({ body }) => body instanceof Vehicle).map(({ body }) => body))
+    this.raiders = this.mission.raids.map(({ kind }) => this.createRaider(kind))
+    // calm soldiers keep watch: they stand and walk their patrol in turn until they fire
+    this.controllers.push(...this.enemies.filter(({ body }) => body.kind === sideSoldiers.rifleman).map(({ body }) => new Sentry(body)))
     // The plane is drawn in front of the buildings and the enemies, so a crash into them is seen burning and falling.
-    this.add(...this.airfields, ...this.guard.drawables, this.ruina, ...this.enemies.flatMap(({ body, view }) => [body, view]), this.player,
-      this.playerView, ...this.scenery)
+    this.world.objects.splice(this.world.objects.indexOf(this.player), 0, ...this.enemies.flatMap(({ body, view }) => [body, view]))
+    this.syncSounds()
     if (this.alarm.raised) this.openFire(this.armed)
   }
 
@@ -206,6 +217,7 @@ export default class FranjoKluzScene extends Scene2D {
 
   /** The task of the mission flashes up as the plane sets off; the start screen has the game's general orders. */
   start() {
+    this.deploy()
     super.start()
     // the sizes of the airfields and the ruin are known only once their pictures have loaded
     this.ruina.x = this.clearOfAirfields(this.ruina.x)

@@ -16,7 +16,7 @@ U svakom nivou u kom se bore partizani oko 20–25% boraca su žene (vlasnik), u
 
 Novi akteri ulaze tek na izričit izbor vlasnika. Battle for Krupanj ne dobija nove aktere, a Uprising in Montenegro i Syrmian Front ostaju fino podešeni dvoboji. Nove frontalne likove vlasnik prvo bira u katalogu; frontalnu pešadiju dele Battle of the Neretva i Liberation of Belgrade, a godišnje doba ograničava izbor po nivou (šinjel je samo zimski).
 
-**Redosled na naslovnoj.** War Games idu hronološki, po godini i mesecu događaja iz [ISTORIJA](ISTORIJA.md) (vlasnik); igra bez potvrđenog meseca stoji gde joj okvir to dopušta, dok ga ne dobije ([UI-03](PLAN.md#ui-03)).
+**Redosled na naslovnoj.** War Games idu hronološki, po godini i mesecu događaja iz [ISTORIJA](ISTORIJA.md) (vlasnik); mesec se ne prikazuje. Igre bez jednog datuma dobijaju mesec kad počinju (vlasnik): Partisan Railway oktobar 1942, kad Vrhovni štab stiže u vagone na Oštrelju; Partisan Squadron oktobar 1944, kad eskadrila počinje, odmah posle Operation Ratweek; Syrmian Front oktobar 1944; Trieste Operation mart 1945, iz Like 20. marta.
 
 ### Istorija u igri
 
@@ -85,7 +85,7 @@ Na početku svake runde Uprising in Montenegro i Syrmian Front kratko prikazuju 
 
 ## Partisan Railway
 
-Scena je [partizanska železnica](ISTORIJA.md#partizanska-železnica-19411944--polazište-za-partisan-railway) oko Drvara i Oštrelja; godina 1942 na kartici je vreme kada je Vrhovni štab boravio u vagonima kod Oštrelja.
+Scena je [partizanska železnica](ISTORIJA.md#partizanska-železnica-19411944--polazište-za-partisan-railway) oko Drvara i Oštrelja; godina 1942 na kartici je vreme kada je Vrhovni štab boravio u vagonima kod Oštrelja, od oktobra. Voz vozi borce na front kod Bihaća, u Bihaćku operaciju (novembar 1942), a posle nje igrač ulazi u oslobođeni grad u [Bihać Republic](#bihać-republic) (vlasnik).
 
 **Uvod** je 3D animacija pred nivo:
 
@@ -120,7 +120,10 @@ Raspored, vožnja i kamera su u [sceni](../scenes/ostrelj/Main.js) ([fotografije
 
 - **Šteta.** Puškari slabo nagrizaju zdravlje igrača i boraca, mitraljesko gnezdo jako, a bomba pala na platformu ranjava sve oko nje.
 - **Najjače zasede** su na usponu, pred mostom i na stanici, gde voz usporava ili staje.
-- **Ishod.** Igrač gubi kad padne on ili svi borci, a pobeđuje kad na stanici padnu svi talasi i voz krene. Pobeda kaže koliko je boraca stiglo i koliko je neprijatelja palo, bez bodova.
+- **Zvuk.** U uvodu vetar kroz jele, ptice, koraci borca koji kasni po šljunku, a na polasku pištaljka (jedan dug i dva kratka), bez klicanja dok ne postoji snimak na srpskohrvatskom (vlasnik); para dahće i točkovi kloparaju na sastavima šina sve brže kako voz ubrzava, a u borbi se čuju tiše, sa topa na kraju voza ([zvuci voza](../scenes/ostrelj/TrainSounds.js)).
+- **Potok.** Posle dubokog useka pruga prelazi potok preko drvenog mosta na kozlovima, sa vodom u jarku ispod.
+- **Avion.** Kad voz krene sa stanice za vodu, nemački Bf 109 E-3 dolazi niz prugu i mitraljira platforme, prolaz za prolazom, dok ga igrač ne obori ili voz ne stigne na front (vlasnik); oboren se dimi, pada i gori ([napad](../scenes/ostrelj/AirAttack.js)). Pogađa ga samo top, ne borci. Puca iz dva mitraljeza MG 17 i dva topa MG FF, pravom brzinom i sa pravom municijom ([naoružanje](NAORUZANJE-AVIONA.md)); od metaka koji pogode voz, jedan od pedeset pogodi borca na otvorenoj platformi, pa padne otprilike jedan borac po prolazu (procena).
+- **Ishod.** Igrač gubi kad padne on ili svi borci, a pobeđuje kad voz stigne na front kod Bihaća, usred Bihaćke operacije (novembar 1942), nezavisno od igre Bihać (vlasnik). Pobeda kaže koliko je boraca stiglo i koliko je neprijatelja palo, bez bodova.
 - **Prizor.** Nivo je leti, danju, sa izmaglicom kao u uvodu; u nivou likovi istog modela nose sva njegova lica pre nego što se neko ponovi, a iste pokrete likovi ne počinju zajedno ([IG-50](PLAN.md#ig-50)).
 
 ## Franjo Kluz
@@ -194,7 +197,7 @@ Odbrana iz prvog lica u crkvenom dvorištu u Drvaru, 25. maja 1944 ([činjenice]
 
 ## Operation Ratweek
 
-**Okvir:** savezničko vazduhoplovstvo i partizani zajedno napadaju nemačke saobraćajnice u septembru 1944 ([činjenice](ISTORIJA.md#dolina-morave-septembar-1944--polazište-za-operation-ratweek)). Igrač bira samo bombarder: B-24 i B-25, koji su leteli nad Jugoslavijom 1944, i Lancaster. Nemački lovac Bf 109 je izbor igre.
+**Okvir:** savezničko vazduhoplovstvo i partizani zajedno napadaju nemačke saobraćajnice u septembru 1944 ([činjenice](ISTORIJA.md#dolina-morave-septembar-1944--polazište-za-operation-ratweek)). Igrač bira samo bombarder: B-24 ili B-25, koji su leteli nad Jugoslavijom 1944; Lancaster nije, jer nad Jugoslavijom nije leteo (vlasnik). Nemački lovac Bf 109 je izbor igre.
 
 **Teren:** let prati prugu Beograd–Solun dolinom Južne Morave, istu u svakoj igri: reljef, reka, pruga sa mostovima, gradovi sa stanicama i fabrike. Poen donose srušena fabrika, most i voz; srušena kuća oduzima poen, a stanica i kula se ne računaju.
 

@@ -122,7 +122,8 @@ test('Battle for Jablanica initializes its actual model and puts the camera clos
   const shell = game.shells[0]
   assert.ok(shell.mesh.position.distanceTo(opening) < 1e-5)
   assert.ok(shell.way.dot(bore) > .99999)
-  assert.ok(Math.abs(shell.mesh.scale.x * .078 - innerRadius) < 1e-5)
+  // within a tenth of a millimetre, as Draco keeps the ring's points to a 65,536th of the gun's size
+  assert.ok(Math.abs(shell.mesh.scale.x * .078 - innerRadius) < 1e-4)
   const { round } = game.crew.loader
   game.crew.update(reload.align, 0, true)
   assert.ok(round.visible)

@@ -1,10 +1,12 @@
 import { weaponStatistics } from './weaponStatistics.js'
 import { hits } from './durability.js'
 
-const automaticTypes = ['Automat', 'Puškomitraljez', 'Univerzalni mitraljez', 'Protivavionski top']
+const aircraftGuns = { 'Avionski mitraljez': hits.machineGun, 'Teški avionski mitraljez': hits.heavyMachineGun, 'Avionski top': hits.cannon20,
+  'Teški avionski top': hits.shell37 }
+const automaticTypes = ['Automat', 'Puškomitraljez', 'Univerzalni mitraljez', 'Protivavionski top', ...Object.keys(aircraftGuns)]
 /** The kind of hit of each type of gun in `hits`. */
 const hitOfType = { Pištolj: hits.pistol, Automat: hits.submachineGun, Puška: hits.rifle, Puškomitraljez: hits.machineGun,
-  'Univerzalni mitraljez': hits.machineGun, 'Protivavionski top': hits.cannon20 }
+  'Univerzalni mitraljez': hits.machineGun, 'Protivavionski top': hits.cannon20, ...aircraftGuns }
 /** Seconds to fill a gun again, which no source gives; the same for every gun until one does. */
 const reloadSeconds = 3
 
@@ -14,7 +16,7 @@ const reloadSeconds = 3
  * seconds to fill, and reaches its effective range in metres, or the `assumedRange` its record gives in place of an unknown one, times the game's `scale`, or
  * `reach` where neither is known, with its bullet's `speed` at the same scale; one that fires no rounds, as a flamethrower, is null. A
  * hit deals the `damage` of its type of gun in `hits`, a bullet's, which armour stops. A machine gun fires its `burst`
- * of rounds a pull, its record's `assumedBurst`.
+ * of rounds a pull, its record's `assumedBurst`. A round that is not a bullet, as a cannon's shell, is `explosive`: armour does not stop it.
  */
 export function firearmOf(key, { scale = 1, reach } = {}) {
   const { type, rounds, rate, practicalRate, range, assumedRange, assumedBurst, velocity } = weaponStatistics[key]
@@ -22,8 +24,8 @@ export function firearmOf(key, { scale = 1, reach } = {}) {
   const automatic = automaticTypes.includes(type)
   const perMinute = automatic || !practicalRate ? rate && (rate[0] + rate[1]) / 2 : practicalRate
   if (!perMinute) return null
-  return { automatic, repeat: 60 / perMinute, magazine: parseInt(rounds), reload: reloadSeconds, burst: assumedBurst,
-    reach: metres ? metres * scale : reach, speed: velocity * scale, damage: hitOfType[type].damage }
+  return { automatic, repeat: 60 / perMinute, magazine: rounds && parseInt(rounds), reload: reloadSeconds, burst: assumedBurst,
+    reach: metres ? metres * scale : reach, speed: velocity * scale, damage: hitOfType[type].damage, explosive: !hitOfType[type].bullet }
 }
 
 /**

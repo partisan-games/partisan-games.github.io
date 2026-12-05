@@ -7,6 +7,9 @@ import { audioGroups, resolveAudioProfile, sampleAudioRange } from './audioProfi
 import { automate } from './VoiceOutput.js'
 import AmbientEmitter from './AmbientEmitter.js'
 
+/** The mix groups whose nonspatial sounds may play before the start when they ask to. */
+const beforeStartGroups = new Set(['ui', 'ambience'])
+
 /** A scene's output and playback handles, independent of its drawable object tree. */
 export default class AudioSession {
   constructor(engine, { getListener = null, coordinates = null } = {}) {
@@ -125,7 +128,7 @@ export default class AudioSession {
     if (options.loop || options.stream) throw new TypeError('Audio events must be short one-shot recordings')
     if (this.disposed) return null
     const profile = resolveAudioProfile(options.profile)
-    if (!this.allows(options.afterFinish, options.beforeStart && !options.spatial && profile.group === 'ui')) return null
+    if (!this.allows(options.afterFinish, options.beforeStart && !options.spatial && beforeStartGroups.has(profile.group))) return null
     if (this.engine.context?.state !== 'running') return null
     let spatial = options.spatial ?? null
     let sample = null
@@ -168,14 +171,17 @@ export default class AudioSession {
       && (!this.events.has(playback) || this.engine.context?.state === 'running')
   }
 
-  /** Before start only nonspatial UI may play; after the result only sounds meant for it. */
+  /**
+   * Before start only nonspatial UI and ambience meant for it may play, as a menu's or a game's opening picture's;
+   * after the result only sounds meant for it.
+   */
   allows(afterFinish, beforeStart) {
     return !this.disposed && (this.state === 'running' || (this.state === 'finished' && Boolean(afterFinish))
       || (this.state === 'ready' && Boolean(beforeStart)))
   }
 
   canPlay(playback) {
-    return this.allows(playback.afterFinish, playback.beforeStart && !playback.spatialModel && playback.profile.group === 'ui')
+    return this.allows(playback.afterFinish, playback.beforeStart && !playback.spatialModel && beforeStartGroups.has(playback.profile.group))
   }
 
   setState(state) {

@@ -113,7 +113,7 @@ export default [{
     }],
 
     'prefer-spread': 'error',
-    quotes: ['warn', 'single'],
+    quotes: ['warn', 'single', { avoidEscape: true }],
 
     semi: ['warn', 'never', {
       beforeStatementContinuationChars: 'always',

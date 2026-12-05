@@ -277,6 +277,12 @@ export default class Stage3D extends Scene3D {
     if (block) this.lastPosition = new Vector3().copy(block.mesh?.position ?? block)
   }
 
+  /** A PNG of the view, drawn anew just before, as WebGL clears its picture once a frame is shown. */
+  snapshot() {
+    this.render()
+    return this.canvas.toDataURL('image/png')
+  }
+
   /** The stage, and over it what a block draws in front of everything, as a gun seen from its seat. */
   render() {
     super.render()

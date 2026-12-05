@@ -14,6 +14,7 @@ import { startingValues, tuningSection } from './tuningControls.js'
 import kinds from './stories/index.js'
 import { takeOffAccessory, wearAccessory, wornAccessory } from '/core3d/actor/characters/accessories.js'
 import { requestModels } from '/core3d/assets/models.js'
+import { isRecording, savePicture, toggleVideo } from './capture.js'
 
 const list = document.getElementById('catalog-list')
 const panel = document.getElementById('catalog-panel')
@@ -23,6 +24,8 @@ const shotNames = ['up', 'straight', 'down', 'drop', 'behind']
 
 const catalog = createCatalog(list, kinds)
 const find = address => findStory(kinds, address)
+// a picture or video of the shown story is named by its address
+const fileName = () => location.hash.slice(1).replaceAll('/', '-')
 
 /** The story on the stage, once its block is made. */
 let shown
@@ -259,6 +262,9 @@ function drawPanel() {
       ${artFile ? `<span class="catalog-file" data-path="${artFile}">${artFile.replace(/^assets\//, '').replace(/\/model\.\w+$/, '')}</span>` : ''}
       ${stage.trianglesOf ? `<span class="catalog-triangles" title="Trouglovi">${number(stage.trianglesOf(block), 0)}</span>` : ''}
     </p>` : ''}
+    <div class="catalog-actions catalog-capture">
+      <button data-picture title="Sačuvaj sliku prikaza (PNG)">SLIKA</button><button data-video aria-pressed="${isRecording()}" title="Snimi video prikaza (WebM); drugi klik ga čuva">VIDEO</button>
+    </div>
     ${story.looks || story.lookOptions ? lookButtons(kind, story, look, weapon) : ''}
     ${story.weapons ? weaponButtons(kind, story, look, weapon) : partsFold('Pozicioniranje', 'oruzje', gunParts(story))}
     ${story.accessories && shownFigure() ? accessoryButtons(story, shownFigure()) : ''}
@@ -375,6 +381,11 @@ panel.addEventListener('click', event => {
   }
   if ('zoom' in button.dataset) return stage.zoomBy(Number(button.dataset.zoom))
   if ('resetView' in button.dataset) return stage.resetView(block)
+  if ('picture' in button.dataset) return savePicture(stage, fileName())
+  if ('video' in button.dataset) {
+    toggleVideo(stage, fileName())
+    return button.setAttribute('aria-pressed', String(isRecording()))
+  }
   if ('speed' in button.dataset) {
     speed = Number(button.dataset.speed)
     for (const other of panel.querySelectorAll('[data-speed]')) other.setAttribute('aria-pressed', String(other === button))

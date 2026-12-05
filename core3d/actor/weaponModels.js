@@ -28,9 +28,6 @@ export const berthier = { file: 'weapon/rifle-berthier/model.fbx', scale: .6, an
 export const mg42 = { file: 'weapon/mg-42/lowpoly.fbx', scale: 1.4, ...machineGun, firearm: 'mg42',
   hold: { length: 1.19, grip: [.50, .545, .233], fore: [.51, .707, .47], tip: [.50, .76, 1] } }
 
-export const mg42Detailed = { file: 'weapon/mg-42/model.fbx', scale: .4, ...machineGun, firearm: 'mg42',
-  hold: { length: 1.19, grip: [.33, .40, .25], fore: [.33, .55, .47], tip: [.33, .70, 1] } }
-
 export const mg34 = { file: 'weapon/mg-34/model.glb', scale: 1, angle: Math.PI / 2, ...machineGun, firearm: 'mg34',
   hold: { length: 1.22, grip: [.52, .44, .205], fore: [.52, .60, .46], tip: [.52, .66, 1] } }
 

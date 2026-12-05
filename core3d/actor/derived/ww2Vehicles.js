@@ -65,14 +65,14 @@ export const vehicles = {
   'csaba-39m': { name: 'Csaba', kind: 'armoredCar', shell: 'cannon20',
     ...model('vehicle/armored-car/csaba-39m/model.glb', 2.374, right, [-.216, 1.973, -1.908]) },
   // its turret carries a machine gun, which the pool does not fire
-  // French, of 1937, also taken over by the Germans; its aerials reach above the turret
+  // French, of 1937, also taken over by the Germans, in their dark grey; its aerials reach above the turret
   'panhard-178': { name: 'Panhard 178', kind: 'armoredCar', shell: 'shell37',
-    ...model('vehicle/armored-car/panhard-178/model.glb', 2.777, right, [.002, 1.775, -2.229]) },
+    ...model('vehicle/armored-car/panhard-178/german-dunkelgrau.glb', 2.777, right, [.002, 1.775, -2.229]) },
   // an armoured half-track with ten rocket tubes, which the pool does not fire; its use in Yugoslavia is unconfirmed
   'panzerwerfer-42': { name: 'Panzerwerfer 42', kind: 'armoredCar',
     ...model('vehicle/armored-car/panzerwerfer-42/model.glb', 2.5, right) },
   'ba-64': { name: 'BA-64', kind: 'armoredCar', ...model('vehicle/armored-car/ba-64/model.glb', 1.9) },
-  kubelwagen: { name: 'Kübelwagen', kind: 'car', ...model('vehicle/kubelwagen.fbx', 1.676) },
+  kubelwagen: { name: 'Kübelwagen', kind: 'car', ...model('vehicle/car/kubelwagen/model.fbx', 1.676) },
   'volkswagen-82e': { name: 'Volkswagen 82E', kind: 'car', ...model('vehicle/car/volkswagen-typ-82e/model.fbx', 1.448) },
   // its size gives it the real wheelbase, 2.63 m
   'ford-model-a': { name: 'Ford Model A', kind: 'car', ...model('vehicle/car/ford-model-a/model.glb', 1.866, ahead) },

@@ -77,7 +77,8 @@ function onShaft(part) {
  * its propellers turning as fast as it flies, its own ones named in `propellerNames` and the `propeller` given, set at
  * `propellerPlace`, or the blades of `discPropellers` over the discs its model has for them, smoke trailing from the first hit on, its engine while it flies and, when it comes down shot, the
  * blast and crash of its fall, its wreck burning and the scorch on the ground under it, which `impactAt(from, direction, far)` finds, as `worldQueries` gives; its bombs,
- * if it drops them, and the blast and bang where each one bursts. It only reads the body.
+ * if it drops them, and the blast and bang where each one bursts; the bombs its model carries outside, its parts named
+ * Bomb_1, Bomb_2…, are gone from it one by one as it drops its first. It only reads the body.
  */
 export default class WarplaneModel {
   constructor(body, { mesh, propeller, propellerPlace = [0, .63, -.5], propellerNames = [], discPropellers, impactAt }) {
@@ -108,6 +109,11 @@ export default class WarplaneModel {
         .reduce((best, axis) => along(axis) > along(best) ? axis : best)
     })
     this.bombs = []
+    this.carried = []
+    this.mesh.traverse(part => {
+      if (/^Bomb_\d+$/.test(part.name)) this.carried.push(part)
+    })
+    this.carried.sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }))
     this.bursts = new Map()
     this.engineSound = new Sound('engine-aircraft.mp3', { volume: .25, loop: true, profile: 'engine', spatial: audioPoint(this) })
     this.crashSound = new Sound('metal-impact.mp3', { profile: 'impact', spatial: audioPoint(this) })
@@ -127,8 +133,12 @@ export default class WarplaneModel {
     mesh.rotation.set(body.pitch, body.yaw - Math.PI / 2, body.roll)
   }
 
-  /** A model for each bomb of the pool, if it drops bombs, made the first time the pool has it. */
+  /** A model for each bomb of the pool, if it drops bombs, made the first time the pool has it; a bomb it carried, gone. */
   syncBombs() {
+    const dropped = this.body.bombs?.launches ?? 0
+    this.carried.forEach((bomb, i) => {
+      bomb.visible = i >= dropped
+    })
     for (const bomb of (this.body.bombs?.projectiles ?? []).slice(this.bombs.length)) {
       this.look ??= bombLook()
       const model = new BombModel(bomb, this.look.clone())

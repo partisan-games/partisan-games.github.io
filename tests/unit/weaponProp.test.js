@@ -36,7 +36,7 @@ test('a gun on its own is as long as it really is, its barrel across the view an
   assert.ok(muzzleEnd.min.y > box.getCenter(new THREE.Vector3()).y, 'its barrel above its grip')
 })
 
-test('another model of a gun or a grenade lies as the first: the PS1 MP40 as long, its barrel across, its magazine down', async t => {
+test('another model of a gun lies as the first: the PS1 MP40 as long, its barrel across, its magazine down', async t => {
   t.mock.method(THREE.ImageBitmapLoader.prototype, 'load', (_url, onLoad) => {
     queueMicrotask(() => onLoad({ width: 64, height: 64 }))
     return {}
@@ -48,19 +48,14 @@ test('another model of a gun or a grenade lies as the first: the PS1 MP40 as lon
   const { createPageElements } = await import('./helpers/dom.js')
   createPageElements()
   const { props } = await import('/catalog/stories/props3d.js')
-  for (const id of ['mp40-ps1', 'bomba-s-drskom-pbr']) {
-    const story = props.find(story => story.id === id)
-    const added = []
-    const { mesh } = await story.create({ add: block => added.push(block) })
-    mesh.updateMatrixWorld(true)
-    const box = new THREE.Box3().setFromObject(mesh), size = box.getSize(new THREE.Vector3())
-    assert.ok(Math.abs(box.min.y) < 1e-6, `${id}: on the ground`)
-    if (id === 'mp40-ps1') {
-      assert.ok(Math.abs(size.x - .66) < .01, `${id}: ${size.x} m along x`)
-      const muzzleEnd = new THREE.Box3().setFromPoints([...pointsOf(mesh)].filter(point => point.x > box.max.x - .01))
-      assert.ok(muzzleEnd.min.y > box.getCenter(new THREE.Vector3()).y, `${id}: its barrel above its magazine`)
-    } else assert.ok(Math.abs(Math.max(size.x, size.y, size.z) - .365) < .01, `${id}: ${size.y} m tall`)
-  }
+  const story = props.find(story => story.id === 'mp40-ps1')
+  const { mesh } = await story.create({ add: () => {} })
+  mesh.updateMatrixWorld(true)
+  const box = new THREE.Box3().setFromObject(mesh), size = box.getSize(new THREE.Vector3())
+  assert.ok(Math.abs(box.min.y) < 1e-6, 'on the ground')
+  assert.ok(Math.abs(size.x - .66) < .01, `${size.x} m along x`)
+  const muzzleEnd = new THREE.Box3().setFromPoints([...pointsOf(mesh)].filter(point => point.x > box.max.x - .01))
+  assert.ok(muzzleEnd.min.y > box.getCenter(new THREE.Vector3()).y, 'its barrel above its magazine')
 })
 
 function* pointsOf(object) {

@@ -43,7 +43,8 @@ import MouseLook from '/core3d/actor/characters/MouseLook.js'
 import TouchLook from '/core3d/actor/characters/TouchLook.js'
 import FirstPersonView from '/core3d/actor/characters/FirstPersonView.js'
 import ParachutistSprite, { parachutistArt, parachuteCollapseArt, parachutistLandingArt } from '/core3d/actor/soldiers/ParachutistSprite.js'
-import CoverSoldierModel, { flash, models as coverSoldierModels } from '/core3d/actor/soldiers/CoverSoldierModel.js'
+import CoverSoldierModel, { coverSoldiers, flash, models as coverSoldierModels } from '/core3d/actor/soldiers/CoverSoldierModel.js'
+import { dressesOfRiflemen } from '/core3d/actor/derived/ww2/GermanSoldier.js'
 import Ju52, { models as ju52Models } from '/core3d/actor/aircraft/Ju52.js'
 import Corpses from '/core3d/actor/Corpses.js'
 import dressFighter from '/core3d/actor/characters/dressFighter.js'
@@ -203,6 +204,7 @@ export default class DrvarScene extends Scene3D {
     this.views = new Map()
     /** The soldiers on foot still standing or falling; one who has come to lie joins the `corpses`. */
     this.soldierViews = new Set()
+    this.landed = 0
     this.landedCanopies = new Set()
     this.corpses = new Corpses()
     this.addMesh(this.corpses.mesh)
@@ -507,7 +509,10 @@ export default class DrvarScene extends Scene3D {
       const { x, z } = this.besideHouse(body.x, body.z)
       const soldier = landedSoldier(body, { x, z, groundAt })
       this.enemies.push(soldier)
-      const view = new CoverSoldierModel(soldier, { flashPicture: this.textures.get(flash.picture), front: this.player, viewer: this.player })
+      // each with the next of the rifleman's faces, so no two neighbours look alike
+      const dress = dressesOfRiflemen[this.landed++ % dressesOfRiflemen.length]
+      const view = new CoverSoldierModel(soldier, { flashPicture: this.textures.get(flash.picture), front: this.player,
+        viewer: this.player, soldier: { ...coverSoldiers.german, dress } })
       this.soldierViews.add(view)
       this.add(soldier, view)
       if (body.dead) continue

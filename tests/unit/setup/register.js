@@ -23,3 +23,6 @@ Object.defineProperty(HTMLImageElement.prototype, 'src', {
 })
 
 register('./resolve.js', import.meta.url)
+
+// after the resolver, which maps three.js imports to libs/
+await import('./draco.js')

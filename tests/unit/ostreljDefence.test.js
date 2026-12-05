@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { defence, gradeAt, menOf, nextSpeed, stretchAt } from '/scenes/ostrelj/defence.js'
+import { creekAt, defence, gradeAt, menOf, nextSpeed, stretchAt } from '/scenes/ostrelj/defence.js'
 import OstreljScene, { ostrelj } from '/scenes/ostrelj/Main.js'
 
 const dt = 1 / 30
@@ -103,4 +103,12 @@ test('the train holds at the water until it is watered and every wave of the sta
     }
   }
   assert.equal(scene.stops().includes(water.at), false, 'it leaves once all have fallen')
+})
+
+test('the creek runs under the bridge only, its bed as deep as the bridge stands over it', () => {
+  const { at, depth, outer } = defence.creek
+  assert.equal(creekAt(at), depth)
+  assert.equal(creekAt(at - outer), 0)
+  assert.equal(creekAt(at + outer), 0)
+  for (const { from, to } of defence.cuts) assert.ok(at - outer > to || at + outer < from, 'the creek is out of the cuts')
 })

@@ -13,7 +13,7 @@ import facesInTurn from '/core3d/actor/characters/facesInTurn.js'
 import { ssGunnerDresses } from '/core3d/actor/derived/ww2/ssGunnerLook.js'
 import { ssRiflemanDresses } from '/core3d/actor/derived/ww2/ssRiflemanLook.js'
 import { description as naziOfficer } from '/core3d/actor/derived/ww2/NaziOfficer.js'
-import { description as germanSoldier } from '/core3d/actor/derived/ww2/GermanSoldier.js'
+import { description as germanSoldier, dressesOfRiflemen } from '/core3d/actor/derived/ww2/GermanSoldier.js'
 import withClips, { guardClips, modelsOf } from '/core3d/actor/characters/withClips.js'
 import { requestModels, loadedModel } from '/core3d/assets/models.js'
 import { createPlayerBox } from '/core3d/geometry/index.js'
@@ -130,8 +130,8 @@ export default class FpsAirportScene extends Scene3D {
     const half = mapSize / 2
     const bounds = { min: { x: -half, z: -half }, max: { x: half, z: half } }
 
-    const [gunner, rifleman] = guards
-    const faced = facesInTurn(new Map([[rifleman, ssRiflemanDresses], [gunner, ssGunnerDresses]]))
+    const [gunner, rifleman, , german] = guards
+    const faced = facesInTurn(new Map([[rifleman, ssRiflemanDresses], [gunner, ssGunnerDresses], [german, dressesOfRiflemen]]))
     for (let i = 0; i < 10; i++) {
       const { x, z } = coords.pop()
       const { body, model } = makeCharacter(faced(sample(guards)),

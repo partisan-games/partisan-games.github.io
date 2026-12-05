@@ -10,7 +10,7 @@ Vrednosti, izvor i napomena svakog tenka, vozila, aviona, broda i topa su u njeg
 
 [Zajedničko pravilo sudara](../core/gameplay/VehicleCollisions.js) iz konstrukcije i mase izvodi rang vozila; rang i šteta su balans igre, ne istorijske činjenice. Šteta raste sa kvadratom relativne brzine i udelom mase protivnika, a laka prepreka prenosi manje štete. Teško vozilo pri udaru gazi znatno lakše neoklopljeno ili lako vozilo. Preživeli kontakti zaustavljaju vozila, uz jedan obračun štete do razdvajanja. Mrtve olupine nisu nove prepreke. Igra Trst koristi ovo pravilo na putu i zaustavlja kameru pred preživelim vozilom; ostale igre imaju zajedničke podatke, ali im pravilo kontakta nije automatski uključeno.
 
-Bombarderi Ratweek-a imaju [vrednosti igre](../core/gameplay/modelPerformance.js) u odnosu na B-24. Vatrena moć prati broj i kalibar mitraljeza: Lancaster ima osam pušaka kalibra 7,7 mm. Brzina bombardovanja prati nosivost bombi: Lancaster nosi 6.400 kg, a B-25 1.360 kg. Laki B-25 brže skreće.
+Bombarderi Ratweek-a imaju [vrednosti igre](../core/gameplay/modelPerformance.js) u odnosu na B-24. Vatrena moć prati broj i kalibar mitraljeza, a brzina bombardovanja nosivost bombi: B-24 nosi 3.600 kg, a B-25 1.360 kg. Laki B-25 brže skreće.
 
 ### Mere tela u Visu
 

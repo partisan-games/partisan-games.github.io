@@ -72,6 +72,7 @@ class SceneManager {
       await scene.imagesLoaded()
       if (!isCurrent() || this.scene !== scene) return
       scene.session.ready()
+      scene.ui.loaded()
       scene.syncSounds?.()
 
       await this.handleIntro()

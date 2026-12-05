@@ -3,22 +3,33 @@ import { loadedModel } from '/core3d/assets/models.js'
 import { modelSize } from '/core3d/actor/characters/CharacterModel.js'
 import WarplaneModel from './WarplaneModel.js'
 import ProjectilesModel from '../ProjectilesModel.js'
+import { createPropeller } from '/core3d/geometry/propeller.js'
 
 /**
  * An enemy fighter from a plane module's `description`, once its models are loaded: a body as big as its model, square
  * in plan so a round from any side meets it, the model that shows it and the tracers and rattle of its guns.
  * `options` are the body's, as its target and clock; `impactAt` finds the ground its wreck scorches, as the model
- * takes it.
+ * takes it. A model whose propeller is grown into it has one drawn on its nose, `drawnPropeller`: its blades, how far
+ * across they reach and where its middle is in the model, `at`.
  */
-export default function makeInterceptor({ model, propeller, propellerNames, physical }, options = {}, { impactAt } = {}) {
+export default function makeInterceptor({ model, propeller, propellerNames, drawnPropeller, guns, bombs, physical }, options = {},
+  { impactAt } = {}) {
   const mesh = loadedModel(model)
   const size = modelSize(mesh)
   const span = Math.max(size.length, size.width)
-  const body = new Interceptor({ size: { ...size, length: span, width: span }, ...options })
+  const body = new Interceptor({ size: { ...size, length: span, width: span }, guns, bombs, ...options })
   body.physical = physical
   return {
     body,
-    model: new WarplaneModel(body, { mesh, propeller: propeller && loadedModel(propeller), propellerNames, impactAt }),
+    model: new WarplaneModel(body, { mesh, propellerNames, impactAt, ...propellerOf(body, { propeller, drawnPropeller }) }),
     guns: new ProjectilesModel(body, { shotSound: 'aircraft-gun.mp3' }),
   }
+}
+
+/** The propeller a plane's model turns: its own model's, or one drawn where its nose is, if any. */
+export function propellerOf(body, { propeller, drawnPropeller }) {
+  if (propeller) return { propeller: loadedModel(propeller) }
+  if (!drawnPropeller) return {}
+  const [x, y, z] = drawnPropeller.at
+  return { propeller: createPropeller(drawnPropeller), propellerPlace: [x, y, z / body.size.length] }
 }

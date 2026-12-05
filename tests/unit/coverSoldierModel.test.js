@@ -166,3 +166,16 @@ test('a miner kneels by the line with his charge before him, his hit box as tall
   assert.ok(Math.abs(body.size.height - kneeling) < .2, `hit box ${body.size.height} m, kneeling ${kneeling.toFixed(2)} m`)
   assert.ok(Math.abs(body.y - body.size.height / 2) < 1e-9, 'his box stands on the ground')
 })
+
+test('every soldier behind cover is drawn in one run per material, each of his triangles kept', async t => {
+  modelFiles(t)
+  await requestModels(models)
+  for (const [kind, soldier] of Object.entries(coverSoldiers)) {
+    const view = new CoverSoldierModel(new FrontSoldier({ y: .9 }), { flashPicture: flashPicture(), soldier })
+    view.model.traverse(part => {
+      if (!part.isSkinnedMesh || !Array.isArray(part.material)) return
+      const { groups } = part.geometry
+      assert.equal(new Set(groups.map(({ materialIndex }) => materialIndex)).size, groups.length, kind)
+    })
+  }
+})

@@ -24,7 +24,7 @@ import facesInTurn from '/core3d/actor/characters/facesInTurn.js'
 import { ssGunnerDresses } from '/core3d/actor/derived/ww2/ssGunnerLook.js'
 import { ssRiflemanDresses } from '/core3d/actor/derived/ww2/ssRiflemanLook.js'
 import { description as naziOfficerFull } from '/core3d/actor/derived/ww2/NaziOfficer.js'
-import { grenadier as germanGrenadier } from '/core3d/actor/derived/ww2/GermanSoldier.js'
+import { grenadier as germanGrenadier, dressesOfRiflemen } from '/core3d/actor/derived/ww2/GermanSoldier.js'
 import withClips, { fighterClips, modelsOf } from '/core3d/actor/characters/withClips.js'
 import GrenadeHand from '/core/gameplay/bodies/characters/GrenadeHand.js'
 import Grenadier from '/core/gameplay/controllers/Grenadier.js'
@@ -158,7 +158,8 @@ export default class Tank3DScene extends Scene3D {
     // each holds his post behind his cover, facing down the road (-z), and fights as the insurgents do, from where he
     // stands: a squad with no line to take
     const holding = new Squad({ lines: [], spots: [] })
-    const faced = facesInTurn(new Map([[ssSoldier, ssRiflemanDresses], [germanMachineGunner, ssGunnerDresses]]))
+    const faced = facesInTurn(new Map([[ssSoldier, ssRiflemanDresses], [germanMachineGunner, ssGunnerDresses],
+      [germanRifleman, dressesOfRiflemen]]))
     lines.forEach((line, i) => {
       for (const { arm, kind = arm, ...post } of line) {
         const { body, model } = makeCharacter(faced(defenders[kind]),

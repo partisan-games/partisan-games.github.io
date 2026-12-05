@@ -24,14 +24,13 @@ export const modelsOf = ({ description, grenade }) => [...figureModels([descript
 export const windup = 1
 
 /**
- * A bomber of `bombers` by its `kind`, crouched where `options` put him, as his body's, who rises, holds his grenade up
- * for `windup` seconds and throws it where the nearest of `targets` in his throw will be when it comes down, a train
- * passing below or a man walking: his fuse burnt down in his hand, it bursts as it lands, on `landOn(x, z)`, the ground
- * or a wagon's floor, calling `onBurst(point)`. Gives his body, the controller that throws, and the parts the scene
- * adds: his model, his hand and its grenade, and their views.
+ * A `bomber`, one of `bombers` or a level's own of their shape, crouched where `options` put him, as his body's, who
+ * rises, holds his grenade up for `windup` seconds and throws it where the nearest of `targets` in his throw will be
+ * when it comes down, a train passing below or a man walking: his fuse burnt down in his hand, it bursts as it lands,
+ * on `landOn(x, z)`, the ground or a wagon's floor, calling `onBurst(point)`. Gives his body, the controller that
+ * throws, and the parts the scene adds: his model, his hand and its grenade, and their views.
  */
-export default function makeBomber(kind, { targets, onBurst, landOn, ...options }) {
-  const { description, grenade } = bombers[kind]
+export default function makeBomber({ description, grenade }, { targets, onBurst, landOn, ...options }) {
   const { body, model } = makeCharacter(description, options)
   body.crouched = true
   const hand = new GrenadeHand(body, { kind: grenades[grenade], onBurst, groundAt: landOn, cooked: true })

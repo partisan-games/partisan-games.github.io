@@ -1,7 +1,7 @@
 import { modelStatistics } from '/core/gameplay/modelStatistics.js'
 import { modelPerformance } from '/core/gameplay/modelPerformance.js'
 
-// its height makes its wingspan 0.585 of the real one, as the Lancaster's of Bomber.js
+// its height makes its wingspan 0.585 of the real one, as Mitchell.js's
 const body = { file: 'aircraft/consolidated-b-24-liberator/model.glb', size: 3.3 }
 
 /** What to load; the game awaits requestModels(models) before it creates the plane. */

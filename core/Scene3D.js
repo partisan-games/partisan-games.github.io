@@ -73,7 +73,8 @@ export default class Scene3D extends Scene {
     this.camera.position.set(0, 5, 30)
     this.canvasBackground = canvasBackground
 
-    this.renderer = rendererFor(this.canvas)
+    // the canvas's own renderer, which an outline effect wraps without passing on compileAsync
+    this.webglRenderer = this.renderer = rendererFor(this.canvas)
     this.renderer.setSize(canvasWidth, canvasHeight)
     this.renderer.setPixelRatio(drawnPixelRatio(isTouchScreen, window.devicePixelRatio))
     this.renderer.shadowMap.enabled = true
@@ -105,6 +106,12 @@ export default class Scene3D extends Scene {
     this.renderer.setSize(window.innerWidth, window.innerHeight)
     this.camera.aspect = window.innerWidth / window.innerHeight
     this.camera.updateProjectionMatrix()
+  }
+
+  /** Compiles the shaders of all the scene holds before the start, so a model first seen in play does not stall it. */
+  async imagesLoaded() {
+    await super.imagesLoaded()
+    await this.webglRenderer.compileAsync(this.scene, this.camera)
   }
 
   async createToonRenderer(options = {}) {

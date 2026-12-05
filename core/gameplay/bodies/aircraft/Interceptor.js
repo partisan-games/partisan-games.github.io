@@ -2,22 +2,37 @@ import Body from '../Body.js'
 import Cooldown from '../../Cooldown.js'
 import ProjectilePool from '../projectiles/ProjectilePool.js'
 import Bullet from '../projectiles/Bullet.js'
+import FallingBomb from '../projectiles/FallingBomb.js'
 import { hits, toughness } from '../../durability.js'
+import { firearmOf } from '../../Firearm.js'
 import { mayEnter, parked, touchdown } from './planeStates.js'
 
 /**
  * A fighter that hunts a bomber, in the bomber's own frame, where the world flows past: it closes at `speed` metres a
- * second, turns `turn` radians a second, and fires bursts at it when it is within `range` metres and `cone` radians
- * of its nose, a round every `interval` seconds, flying at `bulletSpeed` for `life` seconds with a machine gun's
- * `damage`; it is as tough as a fighter of `durability`.
+ * second, turns `turn` radians a second, and fires at it when it is within `range` metres and `cone` radians of its
+ * nose, its rounds flying for `life` seconds at `pace` of their real speed, as the game flies at a fraction of the real
+ * one; only `hitShare` of them fly true, as some two in a hundred of the Luftwaffe pilots' rounds hit a bomber (TWZ,
+ * "This Is What It Took To Defend A B-17 Bomber"), and the rest pass it by; a plane whose guns are not known fires a machine gun's round every `interval` seconds at `bulletSpeed`. It is
+ * as tough as a fighter of `durability`, and drops a bomb at most every `bombReload` seconds.
  * Nearer than `breakAway` it pulls away, and comes round again once `reach` metres off; it keeps between `floor` and
  * `ceiling` metres above the ground. Shot down, it dives at `fall` metres a second, rolling `crashRoll` a second; set to
  * land, it glides down `glide` radians nose down and on the ground brakes as every plane does.
  * Flown by a player, it climbs or dives at up to `climb` radians.
  */
 export const interceptor = { speed: 45, turn: 1.2, range: 150, cone: .15, interval: .15, bulletSpeed: 160, life: 1.5,
-  damage: { min: hits.machineGun.damage, max: hits.machineGun.damage }, breakAway: 30, reach: 220, floor: 12, ceiling: 140, fall: 18, crashRoll: 2,
-  glide: .15, climb: .5 }
+  pace: .2, hitShare: .02, breakAway: 30, reach: 220, floor: 12, ceiling: 140, fall: 18, crashRoll: 2,
+  glide: .15, climb: .5, bombReload: .5 }
+
+/**
+ * A gun of a plane as it fires: the rounds of its kind, from `weaponStatistics` by its `gun` key, or a machine gun's
+ * where none is given, each as often as it fires, as fast as it flies in the game and dealing its damage.
+ */
+function mounted({ gun, rounds = Infinity, at }, clock) {
+  const kind = gun ? firearmOf(gun, { scale: interceptor.pace })
+    : { repeat: interceptor.interval, speed: interceptor.bulletSpeed, damage: hits.machineGun.damage, explosive: false }
+  const { repeat, speed, damage, explosive } = kind
+  return { at, rounds, speed, damage, explosive, reload: new Cooldown({ seconds: repeat, clock }) }
+}
 
 /** The rate at which a heading turns toward `to` from `from`, both in radians, the short way round. */
 const turnToward = (from, to) => Math.atan2(Math.sin(to - from), Math.cos(to - from))
@@ -72,18 +87,26 @@ const states = {
 
 /**
  * An enemy fighter, which makes pass after pass at `target`, a body, firing at it; `groundAt(x, z)` is the ground under
- * it and `clock` the game clock. Shot down, it falls to the ground and lies there.
+ * it and `clock` the game clock. Its `guns` fire together, each `gun` of `weaponStatistics` at its own rate, with the
+ * damage of its kind, from each of its muzzles `at`, `ahead` of the plane's middle, `up` and to its `side`, in
+ * metres, until its `rounds` a muzzle are spent; with none given it has a machine gun in its nose, and with none at all
+ * no guns that fire ahead. It carries `bombs`, as many as it did, and drops them one by one.
+ * Shot down, it falls to the ground and lies there.
  */
 export default class Interceptor extends Body {
-  constructor({ target, clock, groundAt = () => 0, size = { length: 4, height: 1.5, width: 4 }, ...rest } = {}) {
+  constructor({ target, clock, groundAt = () => 0, size = { length: 4, height: 1.5, width: 4 }, guns, bombs = 0,
+    hitShare = interceptor.hitShare, random = Math.random, ...rest } = {}) {
     super({ size, ...toughness('fighter'), ...rest, states, initial: 'attack' })
-    Object.assign(this, { target, groundAt, speed: interceptor.speed })
+    Object.assign(this, { target, groundAt, hitShare, random, speed: interceptor.speed })
+    this.guns = (guns ?? [{ at: [{ ahead: size.length / 2, up: 0, side: 0 }] }]).map(gun => mounted(gun, clock))
     this.roll = 0
     /** What a player tells it, each from -1 to 1: right or left, and up or down. */
     this.command = { across: 0, climb: 0 }
     this.goal = null
-    this.reload = new Cooldown({ seconds: interceptor.interval, clock })
-    this.rounds = new ProjectilePool(() => new Bullet({ life: interceptor.life, damage: interceptor.damage }))
+    this.rounds = new ProjectilePool(() => new Bullet({ life: interceptor.life }))
+    this.bombsLeft = bombs
+    this.bombs = bombs ? new ProjectilePool(() => new FallingBomb({ groundAt })) : null
+    this.bombReload = new Cooldown({ seconds: interceptor.bombReload, clock })
     this.aim()
   }
 
@@ -161,12 +184,51 @@ export default class Interceptor extends Body {
     if (mayEnter(this, name)) super.setState(name)
   }
 
-  /** Fires a round along its nose if it has reloaded. */
+  /** Where a muzzle of its guns is, where it flies now. */
+  muzzleAt({ ahead, up, side }) {
+    const point = this.ahead(ahead, up)
+    return { x: point.x + Math.sin(this.yaw) * side, y: point.y, z: point.z + Math.cos(this.yaw) * side }
+  }
+
+  /**
+   * Where a round flies: along its nose if it flies true, as `hitShare` of them do, by default a fighter's against a
+   * bomber, or else off it by just enough to pass its target by, which way
+   * round `random` picks, so its tracer is seen to miss.
+   */
+  aimOf() {
+    const { yaw, pitch, target } = this
+    if (this.random() < this.hitShare) return { yaw, pitch }
+    const { length = 4, height = 4, width = 4 } = target.size ?? {}
+    const clear = Math.atan2(Math.hypot(length, height, width) / 2, Math.max(1, this.distance)) * (1.2 + this.random())
+    const way = this.random() * Math.PI * 2
+    return { yaw: yaw + Math.cos(way) * clear, pitch: pitch + Math.sin(way) * clear }
+  }
+
+  /** Fires every gun that has reloaded and has rounds left, from all its muzzles, along its nose. */
   fire() {
-    if (!this.reload.ready) return
-    this.rounds.fire(this.ahead(this.size.length / 2), this.yaw, this.pitch, interceptor.bulletSpeed)
-    this.shotsFired++
-    this.reload.start()
+    let fired = false
+    for (const gun of this.guns) {
+      if (!gun.rounds || !gun.reload.ready) continue
+      for (const muzzle of gun.at) {
+        const { yaw, pitch } = this.aimOf()
+        const round = this.rounds.fire(this.muzzleAt(muzzle), yaw, pitch, gun.speed)
+        Object.assign(round, { damage: gun.damage, explosive: gun.explosive })
+      }
+      gun.rounds--
+      gun.reload.start()
+      fired = true
+    }
+    if (fired) this.shotsFired++
+  }
+
+  /** Drops one of its bombs, if it has any left and has reloaded; it falls on as the plane flew. Returns whether. */
+  dropBomb() {
+    if (this.dead || !this.bombsLeft || !this.bombReload.ready) return false
+    const bomb = this.bombs.fire({ x: this.x, y: this.y - this.size.height / 2, z: this.z }, this.yaw, 0, 0)
+    Object.assign(bomb, { vx: this.vx, vy: this.vy, vz: this.vz })
+    this.bombsLeft--
+    this.bombReload.start()
+    return true
   }
 
   update(dt) {
@@ -182,5 +244,6 @@ export default class Interceptor extends Body {
       this.y = this.groundAt(this.x, this.z) + this.size.height / 2
     }
     this.rounds.update(dt, [this.target])
+    this.bombs?.update(dt, [this.target])
   }
 }

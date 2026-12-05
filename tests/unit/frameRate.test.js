@@ -22,6 +22,7 @@ async function createFranjoKluz(t) {
   const { default: FranjoKluz } = await import('/scenes/franjo-kluz/Main.js')
   const scene = new FranjoKluz()
   scene.init()
+  scene.deploy() // as start() does
   scene.input.end()
   const keys = scene.controllers.find(controller => controller.input === scene.input)
   scene.input = keys.input = new Input({ useKeyboard: true, useJoystick: false })

@@ -68,7 +68,6 @@ test('the catalogue bombers switch paint on the same model and propellers', asyn
   const kinds = [{ id: 'letelice-3d', stories: aircraft }]
   for (const [id, first, propellerCount, material, skin, mapCount] of [
     ['bombarder-b-25-3d', 'pixel-art', 2, 'S_22-FACES', 'fuselage', 8],
-    ['bombarder-3d', 'pixel-art', 4, 'VMtl44', 'fuselage-a', 17],
   ]) {
     const { story, look } = findStory(kinds, addressByIds(kinds, 'letelice-3d/' + id))
     assert.equal(look.id, first)
@@ -112,8 +111,7 @@ test('the catalogue bombers switch paint on the same model and propellers', asyn
     assert.equal(glass?.material, originalGlass)
   }
 
-  const { story, look } = findStory(kinds, addressByIds(kinds, 'letelice-3d/bombarder-b-24-3d'))
-  assert.equal(look.id, 'original')
+  const { story, look } = findStory(kinds, addressByIds(kinds, 'letelice-3d/bombarder-b-24-3d/original'))
   const release = []
   let liberator
   const stage = { controllers: [], session: { clock: new GameClock(), scope: { add: fn => release.push(fn) } }, addBehind() {},
@@ -1040,7 +1038,7 @@ test('the Jäger wears the army\'s eagle and collar braids and his unit\'s badge
   assert.deepEqual(await badges('maskirna'), [])
 })
 
-test('Nikoletina keeps the same cap when switching weapons and trouser colors', async t => {
+test('Nikoletina keeps the same cap when his trouser colors and pixel art change', async t => {
   createPageElements()
   t.mock.method(THREE.TextureLoader.prototype, 'load', url => Object.assign(new THREE.Texture(), { name: url }))
   t.mock.method(FBXLoader.prototype, 'loadAsync', async url => {
@@ -1050,9 +1048,12 @@ test('Nikoletina keeps the same cap when switching weapons and trouser colors', 
   motionFilesFromDisk(t)
   const { ww2 } = await import('/catalog/stories/characters3d.js')
   const story = ww2.find(({ id }) => id === 'sovjetski-partizan-3d')
-  const [pixelArt, , yugoslav, machineGunner] = story.looks
+  const [pixelArt] = story.looks
   assert.equal(pixelArt.id, 'pixel-art', 'the default look')
-  assert.equal(yugoslav.id, 'jugoslovenska')
+  // his own brown trousers and the navy ones of the games' machine gunner, which the catalogue no longer shows
+  const { dressNikoletinaNavy } = await import('/core3d/actor/derived/ww2/nikoletinaLook.js')
+  const yugoslav = { value: { dress: story.block.description.dress } }
+  const machineGunner = { value: { dress: dressNikoletinaNavy } }
   const objects = []
   const stage = { add: (...items) => objects.push(...items), session: { scope: { add() {} } } }
   await story.create(stage, 1, yugoslav.value)
@@ -1304,7 +1305,6 @@ test('a picture finds its wreck from its full address as from its path, and they
 test('other catalog FBX models keep every triangle, material, vertex attribute and skeleton after regrouping', async t => {
   t.mock.method(THREE.TextureLoader.prototype, 'load', () => new THREE.Texture())
   const candidates = [
-    ['weapon/mg-42/model.fbx', 68, 11],
     ['weapon/rifle.fbx', 5, 2],
   ]
   const faces = geometry => geometry.groups.flatMap(group => {

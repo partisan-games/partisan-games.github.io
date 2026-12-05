@@ -102,6 +102,7 @@ async function kluz(t) {
   const scene = new Scene({})
   t.after(() => scene.end())
   scene.init()
+  scene.deploy() // as start() does
   scene.session.start()
   // far along the valley, the plane flying on its own above the ruins it could crash into
   scene.player.y = 40

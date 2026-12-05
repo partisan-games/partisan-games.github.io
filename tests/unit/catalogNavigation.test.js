@@ -182,9 +182,9 @@ test('models that share a factory are separate actors, each with its own address
     assert.deepEqual(resolved.map(({ id }) => id), ids)
     for (const actor of resolved) assert.equal(actor.looks, undefined)
   }
-  const lancaster = findStory(kinds, '3d/avioni/avro-lancaster')
-  assert.equal(lancaster.look.id, 'pixel-art')
-  assert.equal(findStory(kinds, '3d/avioni/avro-lancaster/osnovna').look.id, 'original')
+  const liberator = findStory(kinds, '3d/avioni/b-24-liberator')
+  assert.equal(liberator.look.id, 'pixel-art')
+  assert.equal(findStory(kinds, '3d/avioni/b-24-liberator/osnovna').look.id, 'original')
 })
 
 test('the worker chooses his weapon apart from his clothes and opens with a rifle', () => {
@@ -207,10 +207,9 @@ test('infantry looks open the equipment of the right individual, and an unknown 
   assert.equal(nikoletina.story.name, 'Nikoletina')
   assert.deepEqual(groupOf(nikoletina.kind, nikoletina.story), ['Vojnici', 'Partizani'])
   assert.equal(nikoletina.look.name, 'Pixel art', 'Pixel art is his default look (owner, 2026-11-26)')
-  assert.deepEqual(nikoletina.story.looks.map(({ id }) => id), ['pixel-art', 'siva-pixel-art', 'jugoslovenska', 'mitraljezac'])
-  const jugoslovenska = open('sovjetski-partizan-3d/jugoslovenska')
-  assert.equal(jugoslovenska.story, nikoletina.story)
-  assert.equal(jugoslovenska.look.name, 'Jugosloven')
+  assert.deepEqual(nikoletina.story.looks.map(({ id }) => id), ['pixel-art', 'siva-pixel-art'])
+  const grey = open('sovjetski-partizan-3d/siva-pixel-art')
+  assert.equal(grey.story, nikoletina.story)
   const address = addressByIds(kinds, 'drugi-svetski-rat-3d/sovjetski-partizan-3d')
   assert.equal(findStory(kinds, `${address}/nepoznat`).look, nikoletina.look, 'an unknown look opens the default')
 
@@ -286,7 +285,7 @@ test('3D blocks of a sort share one frame, so they compare; 2D ones keep their s
     const kind = kinds.find(({ stories }) => stories.some(story => story.id === id))
     return frameOf(kind, kind.stories.find(story => story.id === id))
   }
-  const expected = { 'tiger-i-3d': vehicle, 'goliath-3d': vehicle, 'opel-blitz-sanitet-3d': vehicle, 'hotchkiss-h35-3d': vehicle,
+  const expected = { 'opel-blitz-sanitet-3d': vehicle, 'hotchkiss-h35-3d': vehicle,
     'flak-18': artillery, 'minobacac-81-3d': artillery, 'bf-110-3d': fighter, 'il-2-3d': fighter, 'lovac-bf-109-3d': fighter,
     'ju-88-3d': bomber, 'ju-87-lowpoly-3d': bomber, 'bombarder-b-24-3d': bomber, 'junkers-ju-52-model': bomber,
     'vagon-br52': train, 'vagon-narrow-boxcar': train, 'partizanski-tenk': undefined }

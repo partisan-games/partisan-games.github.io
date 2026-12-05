@@ -22,16 +22,16 @@ const drawnBy = new Map([[elementUI, null], [modalElement, null]])
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
 
-/** The token a paid start costs, turning while one is available; how many are left shows in the pocket. */
+/** The one token a paid start costs, written out by its picture, turning while one is available. */
 const priceTag = available => {
   const image = available && !reducedMotion.matches ? iconImages.coin : iconImages.coinStill
-  return `<span class="price" role="img" aria-label="costs 1 token"><img src="${assets.images}${image}" alt="" width="24" height="24"></span>`
+  return `<span class="price" role="img" aria-label="costs 1 token"><span aria-hidden="true">1 ×</span><img src="${assets.images}${image}" alt="" width="24" height="24"></span>`
 }
 
 /**
  * Shows the token of a paid game on each button in `screen` that starts it (`data-paid`); several pictures to choose
  * from, which are not buttons, share one token by the screen's title. With `left` none, they are disabled; an unknown
- * pocket, `null`, leaves them working, as it is not empty. Returns whether the screen asks for a token.
+ * pocket, `null`, leaves them working, as it is not empty.
  */
 export function markPaid(screen, left) {
   const paid = [...screen.querySelectorAll('[data-paid]')]
@@ -46,7 +46,6 @@ export function markPaid(screen, left) {
     const control = element.matches('button, input') ? element : element.querySelector('button, input')
     if (control) control.disabled = left === 0
   }
-  return paid.length > 0
 }
 
 /** The window a game starts with: its one-sentence task and the Start button. */
@@ -117,9 +116,9 @@ export const scoreBoard = ({ score }, { text = 'Score', points = 0, subtext, sub
   </div>
 `
 
-/** The button a touch screen has for Esc; its two bars are drawn by the page's style. */
+/** The button a touch screen has for Esc: a gear, as it opens the window with the settings (owner). */
 export const pauseButton = () => Object.assign(document.createElement('button'), {
-  className: 'pause-button', title: 'Pause', ariaLabel: 'Pause', innerHTML: icons.pause,
+  className: 'pause-button', title: 'Pause', ariaLabel: 'Pause', innerHTML: icons.settings,
 })
 
 const draw = (element, ui, html) => {
@@ -165,6 +164,8 @@ export default class UI {
     if (showPauseButton && onContinue) {
       this.pauseButton = pauseButton()
       this.pauseButton.addEventListener('click', () => this.scene.pause())
+      // not over the loading picture: it comes once the game has loaded
+      this.pauseButton.hidden = true
       this.messageElement.after(this.pauseButton)
     }
 
@@ -279,14 +280,13 @@ export default class UI {
   }
 
   /**
-   * Marks the paid controls of the open screen and shows the pocket, and says why they cannot be pressed once no token
+   * Marks the paid controls of the open screen with their price, and says why they cannot be pressed once no token
    * is left, as a greyed button says nothing by itself (owner); called again when the pocket changes.
    */
   markPaid() {
     if (this.ended || drawnBy.get(modalElement) !== this) return
     const left = modalElement.querySelector('[data-paid]') ? admission.remaining() : null
-    // the pocket shows how many tokens are left while a screen asks for one
-    document.body.classList.toggle('paid-screen', markPaid(modalElement, left))
+    markPaid(modalElement, left)
     modalElement.querySelector('.no-coins')?.remove()
     if (left !== 0) return
     const notice = Object.assign(document.createElement('p'), { className: 'no-coins', textContent: uiTexts.noCoins })
@@ -306,7 +306,6 @@ export default class UI {
 
   hideScreen() {
     this.screen = null
-    if (drawnBy.get(modalElement) === this) document.body.classList.remove('paid-screen')
     if (drawnBy.get(modalElement) === this) {
       // a closed window that kept the focus would keep game keys away from the game
       if (document.activeElement === modalElement) modalElement.blur()
@@ -317,7 +316,13 @@ export default class UI {
     }
     erase(modalElement, this)
     this.messageElement.hidden = false
-    if (this.pauseButton) this.pauseButton.hidden = false
+    if (this.pauseButton) this.pauseButton.hidden = !this.isLoaded
+  }
+
+  /** The game has loaded: the pause button of a touch screen shows, unless a screen covers it. */
+  loaded() {
+    this.isLoaded = true
+    if (this.pauseButton) this.pauseButton.hidden = Boolean(this.screen)
   }
 
   startScreen() {

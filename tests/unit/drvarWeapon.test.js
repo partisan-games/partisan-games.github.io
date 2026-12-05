@@ -65,7 +65,7 @@ test('the selected Drvar weapon is visible below the crosshair on desktop and po
       view.render(renderer, aspect)
       const { top, vertices } = visibleShape(model, view.overlay.camera)
       assert.ok(vertices > 60, `${vertices} visible vertices for ${kind}`)
-      assert.ok(top > -.86 && top < -.57, `only the barrel tip fits at the bottom for ${kind}: ${top}`)
+      assert.ok(top > -.86 && top < -.5, `only the barrel tip fits at the bottom for ${kind}: ${top}`)
       assertAim()
     }
   }

@@ -39,8 +39,8 @@ test('an SS figure wears its swastika in black on its armband, without the decal
   const skin = skinOf(soldier)
   const armband = skin.material.find(material => material.name === 'mat_19-278A3880.jpg')
   assert.match(armband.map.name, /nazi\/armband\.webp$/)
-  // the decal on the right sleeve, twelve triangles
-  assert.equal(before - skin.geometry.groups.reduce((sum, group) => sum + group.count, 0), 36)
+  // the decal on the right sleeve, nine triangles since the figure was decimated
+  assert.equal(before - skin.geometry.groups.reduce((sum, group) => sum + group.count, 0), 27)
   // the officer's decal lost even its picture, a grey patch of twelve triangles
   const officer = await figure(t, 'nazi-officer/model.fbx')
   const patch = skinOf(officer).material.findIndex(material => material.name === 'mat_15-color_0.467440-0.467440-0.467440.jpg')

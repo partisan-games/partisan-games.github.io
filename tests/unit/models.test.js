@@ -37,7 +37,7 @@ test('one file prepared at two sizes is two models', async() => {
 
 test('every aircraft module loads nothing when imported and names the models it needs', async() => {
   const { default: makeWarplane } = await import('/core3d/actor/aircraft/makeWarplane.js')
-  for (const name of ['Bomber', 'Liberator', 'Mitchell', 'Messerschmitt', 'Spitfire']) {
+  for (const name of ['Liberator', 'Mitchell', 'Messerschmitt', 'Spitfire']) {
     const { models, description } = await import(`/core3d/aircraft/derived/${name}.js`)
     assert.ok(models.length >= 1, name)
     assert.throws(() => makeWarplane(description), /before it has loaded/, name)
@@ -64,11 +64,17 @@ test('every game entry point waits for its model modules, including scene parts 
     const text = readFileSync(file, 'utf8')
     // what its preloads list; a character of a module may come in through `modelsOf` its trimmed description
     const requested = [...text.matchAll(/requestModels\(\[([\s\S]*?)\]\s*[,)]/g)].map(([, list]) => list).join(' ')
-    for (const [, clause, imported] of text.matchAll(/^import (.+?) from '([^']+)'/gm)) {
-      if (!imported.startsWith('/') && !imported.startsWith('.')) continue
-      const path = imported.startsWith('/') ? imported
-        : '/' + relative(root, resolve(dirname(file), imported)).replaceAll('\\', '/')
-      if (!describes.has(path)) continue
+    const imports = [...text.matchAll(/^import (.+?) from '([^']+)'/gm)]
+      .filter(([, , imported]) => imported.startsWith('/') || imported.startsWith('.'))
+      .map(([, clause, imported]) => [clause, imported.startsWith('/') ? imported
+        : '/' + relative(root, resolve(dirname(file), imported)).replaceAll('\\', '/')])
+    // a scene part whose awaited `models` gather those of the modules it imports, as the enemies of a level
+    const gathered = new Set(imports.filter(([clause, path]) => path.startsWith('/scenes/')
+      && new RegExp(`\\b${clause.match(/models as (\w+)/)?.[1]}\\b`).test(requested))
+      .flatMap(([, path]) => [...readFileSync(join(root, path), 'utf8').matchAll(/^import .+? from '(\/core3d\/[^']+)'/gm)])
+      .map(([, path]) => path))
+    for (const [clause, path] of imports) {
+      if (!describes.has(path) || gathered.has(path)) continue
       // its models by their alias, or what it names in the list, as `modelsOf` some of its kinds or one kind's model
       const alias = clause.match(/models as (\w+)/)?.[1]
       const names = [...clause.matchAll(/\b(?:as\s+)?(\w+)\b/g)].map(([, name]) => name)

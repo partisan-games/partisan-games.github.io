@@ -8,16 +8,6 @@ const mitchellMaps = {
   'Line13-FACES': 'left-fin', 'Line15-FACES': 'right-fin',
   'NOS-FACES': 'nose', 'S_22-FACES': 'fuselage',
 }
-const lancasterMaps = {
-  VMtl09: 'nacelle-a', VMtl15: 'nacelle-a', VMtl28: 'nacelle-a', VMtl51: 'nacelle-a',
-  VMtl10: 'nacelle-b', VMtl19: 'nacelle-b', VMtl27: 'nacelle-b', VMtl50: 'nacelle-b',
-  VMtl18: 'nose-glass', VMtl20: 'cockpit-glass', VMtl29: 'tail-glass', VMtl36: 'upper-glass',
-  VMtl21: 'wing-top-a', VMtl22: 'wing-bottom-a',
-  VMtl31: 'fin', VMtl32: 'fin', VMtl33: 'intake-a',
-  VMtl37: 'tailplane-a', VMtl38: 'tailplane-b', VMtl39: 'intake-b',
-  VMtl42: 'wing-top-b', VMtl43: 'wing-bottom-b',
-  VMtl44: 'fuselage-a', VMtl45: 'fuselage-b',
-}
 
 /** Replace this instance's materials while keeping its UVs, props and flight state. */
 async function bomberLooks(mesh, scope, folder, maps, glazing = []) {
@@ -71,4 +61,3 @@ async function bomberLooks(mesh, scope, folder, maps, glazing = []) {
 
 export const mitchellLooks = (mesh, scope) => bomberLooks(mesh, scope, 'north-american-b-25-mitchell', mitchellMaps,
   ['Sphere02-FACES', 'TUREL-FACES', 'TUREL01-FACES'])
-export const lancasterLooks = (mesh, scope) => bomberLooks(mesh, scope, 'bomber-lancaster', lancasterMaps)

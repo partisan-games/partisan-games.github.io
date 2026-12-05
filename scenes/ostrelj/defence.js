@@ -8,8 +8,8 @@ const { smoothstep } = MathUtils
  * metres a second, slowest up the stony plateau. It gathers speed by `accel` and brakes by `brake` metres a second
  * squared; it stops at the water station until it has taken water for `water.seconds` and the station's ambush has
  * fallen, `minerShort` metres short of a living miner by the line, until he falls, and before the fir felled across
- * the line, until its riders have pushed it off and are back aboard (`tree`). The fight is won as it leaves
- * the water station, on the way to the front; the line runs on to `length`.
+ * the line, until its riders have pushed it off and are back aboard (`tree`). Past the water station a plane
+ * attacks it ([AirAttack](AirAttack.js)) until the train reaches the front at Bihać, at `length`, where the fight is won.
  */
 export const defence = {
   stretches: [
@@ -86,6 +86,10 @@ export const defence = {
   cuts: [{ from: 170, to: 270, foot: 3, rim: 8, height: 2.2 }, { from: 780, to: 1080, foot: 5, rim: 10, height: 6 }],
   // an embankment or a cut eases in and out over its first and last `ends` metres
   ends: 30,
+  // past the deep cut a creek crosses the line `at` metres down it, `depth` metres under its bed and as deep for
+  // `inner` metres either side of its middle, the banks rising to the line's height `outer` metres from it; the line
+  // crosses it on a wooden trestle bridge
+  creek: { at: 1100, depth: 5.5, inner: 2, outer: 8.5 },
   // the hamlet's houses, `at` down the line and `x` aside, each of a `kind` of the town houses, its front to the line;
   // the cabin by the water station stands behind the station's men
   houses: [{ at: 1140, x: -30, kind: 'old-house' }, { at: 1230, x: 34, kind: 'rock-house' },
@@ -112,6 +116,12 @@ export const slopeAt = travel => (trackHeight(travel + 1) - trackHeight(travel -
 /** How high the walls of a cut stand `aside` metres from the line, `travel` metres down it. */
 export const cutAt = (aside, travel) => defence.cuts.reduce((most, cut) =>
   Math.max(most, ease(travel, cut) * smoothstep(Math.abs(aside), cut.foot, cut.rim) * cut.height), 0)
+
+/** How far the creek's bed lies under the line's `travel` metres down it, the whole valley across. */
+export const creekAt = travel => {
+  const { at, depth, inner, outer } = defence.creek
+  return depth * (1 - smoothstep(Math.abs(travel - at), inner, outer))
+}
 
 /** The stretch of the line the train is on, `travel` metres from the station. */
 export const stretchAt = travel => defence.stretches.find(({ to }) => travel < to) ?? defence.stretches.at(-1)

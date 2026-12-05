@@ -22,8 +22,9 @@ const folders = {
     'partisanWomenArt.js'],
   'core/actor/vehicles': ['TankSprite.js', 'VehicleSprite.js', 'GunCarrierSprite.js', 'RoadVehicleSprite.js', 'roadVehicleArt.js',
     'CrossingVehicle.js'],
-  // a bomber's guns are seen in the story of the fighter they fire at
-  'core/gameplay/bodies/aircraft': ['wreck.js', 'GunTurrets.js', 'planeStates.js'],
+  // a bomber's guns are seen in the story of the fighter they fire at; what a plane strafes is a level's target, not
+  // an atom with a look (owner)
+  'core/gameplay/bodies/aircraft': ['wreck.js', 'GunTurrets.js', 'planeStates.js', 'StrafedTarget.js'],
   'core/gameplay/bodies/artillery': ['ArtilleryPiece.js', 'CrewHealth.js'],
   // the Bunker game's machine gunner lies in the window of the house bunker, whose story shows him (owner's decision)
   'core/gameplay/bodies/soldiers': ['MachineGunner.js'],
@@ -57,10 +58,11 @@ const folders = {
   'core3d/actor/derived/ww2': ['PartisanAim.js', 'partisanLooks.js', 'italianLooks.js', 'shapeM33.js', 'soldierFace.js', 'savoBlouse.js',
     'PartisanWomen.js', 'PopVlado.js', 'partisanFigure.js', 'BeltGrenade.js', 'wornGear.js', 'PistolHolster.js', 'CapturedPack.js', 'partyArmband.js',
     'ssGunnerLook.js', 'ssRiflemanLook.js', 'ssOfficerLook.js', 'ssUnits.js', 'heerUnits.js'],
-  'core3d/actor/derived': ['RenaultTracks.js', 'HotchkissTracks.js', 'tankCondition.js'],
+  // the ships' pool holds only the U-boot, which the catalogue leaves out with the models out of the war (KT-04)
+  'core3d/actor/derived': ['RenaultTracks.js', 'HotchkissTracks.js', 'tankCondition.js', 'ww2Ships.js'],
   // bases of the planes, and a plane's look, seen in the planes' stories
   // the planes are looks of the Warplane body, seen in its' stories, and the pool's planes fly in theirs as interceptors
-  'core3d/aircraft/derived': ['Bomber.js', 'Liberator.js', 'Messerschmitt.js', 'Mitchell.js', 'Spitfire.js',
+  'core3d/aircraft/derived': ['Liberator.js', 'Messerschmitt.js', 'Mitchell.js', 'Spitfire.js',
     'ww2Aircraft.js'],
   // nothing stands in a level before it stands in the catalog (owner, 2026-11-28): the scenery and cover of the games
   // the list of models, and the view of a tower, seen in the tower's story

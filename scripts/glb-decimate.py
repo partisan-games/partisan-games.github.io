@@ -1,8 +1,8 @@
 """Decimate a GLB's static meshes to about `triangles` in all, in Blender, changing nothing but their geometry: nodes,
 names, materials and pictures stay as they are. Blender's collapse keeps each corner attribute of a triangle as a UV
 map, so it keeps seams. Parts of fewer than `keep` triangles, glass, and parts whose shape, picture or shading would
-change visibly, or that would stretch a triangle across a texture seam, give up less or stay whole. Only for a model
-the owner approved; compare renders before and after.
+change visibly, or that would stretch a triangle across a texture seam, give up less or stay whole. Compare renders
+before and after: the model must look the same.
 
 blender -b --factory-startup -P scripts/glb-decimate.py -- model.glb TRIANGLES [out.glb] [--keep 64] [--tolerance .002]
     [--texels .003] [--shading .15]

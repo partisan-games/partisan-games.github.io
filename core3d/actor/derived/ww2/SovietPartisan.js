@@ -1,4 +1,4 @@
-import { mg42Detailed } from '/core3d/actor/weaponModels.js'
+import { mg42 as plainMg42 } from '/core3d/actor/weaponModels.js'
 import armedWith from '/core3d/actor/characters/armedWith.js'
 import { modelsOf } from '/core3d/actor/characters/withClips.js'
 import dressNikoletina from './nikoletinaLook.js'
@@ -23,7 +23,7 @@ const degree = Math.PI / 180
  */
 export const machineGunShift = { aside: .032, yaw: -16 * degree }
 
-const mg42 = { ...mg42Detailed, hold: { ...mg42Detailed.hold, shift: machineGunShift } }
+const mg42 = { ...plainMg42, hold: { ...plainMg42.hold, shift: machineGunShift } }
 
 /** How it looks, sounds and acts, for a character made of a body and its model. */
 export const description = armedWith(nikoletina, mg42)

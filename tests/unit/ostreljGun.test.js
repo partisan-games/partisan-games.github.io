@@ -31,11 +31,14 @@ async function gunScene(t) {
   const { default: Train, modelsOf } = await import('/core3d/actor/derived/Train.js')
   const { guns } = await import('/core3d/actor/derived/ww2Guns.js')
   const { default: OstreljScene } = await import('/scenes/ostrelj/Main.js')
+  const { default: TrainSounds } = await import('/scenes/ostrelj/TrainSounds.js')
   await requestModels([...modelsOf(ostrelj.train), guns['flakvierling-38'].model])
   const train = new Train(ostrelj.train)
   const scene = Object.assign(Object.create(OstreljScene.prototype),
     { train, cars: [...train.mesh.children], shotBlocks: [], targets: [], tree: { done: true },
-      relief: { data: new Float32Array(4), width: 2, depth: 2 }, inHaze: () => true })
+      relief: { data: new Float32Array(4), width: 2, depth: 2 }, inHaze: () => true,
+      // silent, with no page to play on
+      sounds: new TrainSounds({ emit: () => {}, rail: 12 }), birds: { stop() {} } })
   // as the level does it: the train at its home, and the smoke joins its group before the gun
   scene.trainMiddle = new THREE.Box3().setFromObject(train.mesh).getCenter(new THREE.Vector3()).z
   scene.placeTrain(0)

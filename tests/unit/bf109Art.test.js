@@ -96,7 +96,7 @@ test('the bombers and the Spitfire turn each of their propellers about its own s
     })
     return sum.divideScalar(count)
   }
-  for (const [name, count] of [['Liberator', 4], ['Mitchell', 2], ['Bomber', 4], ['Spitfire', 1]]) {
+  for (const [name, count] of [['Liberator', 4], ['Mitchell', 2], ['Spitfire', 1]]) {
     const plane = await import(`/core3d/aircraft/derived/${name}.js`)
     await requestModels(plane.models)
     const { model } = makeWarplane(plane.description, { clock: new GameClock() })
@@ -127,7 +127,7 @@ test('the bombers and the Spitfire turn each of their propellers about its own s
     model.propellers.forEach((propeller, i) => {
       const now = tips[i]()
       assert.ok(now.distanceTo(was[i]) > .05, `${name} propeller ${i + 1} turns`)
-      assert.ok(Math.abs(now.distanceTo(before[i]) / was[i].distanceTo(before[i]) - 1) < .01, `${name} propeller ${i + 1} keeps its shape`)
+      assert.ok(Math.abs(now.distanceTo(local(middle(propeller))) / was[i].distanceTo(before[i]) - 1) < .01, `${name} propeller ${i + 1} keeps its shape`)
       assert.ok(local(middle(propeller)).distanceTo(before[i]) < .05, `${name} propeller ${i + 1} wobbles off its shaft`)
     })
     model.end()

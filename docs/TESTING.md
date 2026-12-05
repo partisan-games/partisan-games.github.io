@@ -14,7 +14,7 @@ Komande, pravila pisanja testova i granice onoga što provere dokazuju. Izvršav
 | `npm run smoke` | Chromium specifikacije iz [tests/smoke](../tests/smoke/). |
 | `npm run probe -- <adresa> [koraci]` | Jedna igra ili priča, stvarni ulaz, `eval:` i `shot`; alat pokreće i gasi svoj server. `--touch` glumi telefon, `--size=390x844` njegov ekran, `--slow=1600` sporu vezu u kilobitima u sekundi. |
 | `npm run mobile-check -- [igre]` | Igre sa početne kao na položenom telefonu (dodir, sporiji procesor): greške, elementi van ekrana ili preklopljeni, dugmad bez dejstva, vreme kadra i, za 3D, pozivi za crtanje i trouglovi. Vreme kadra bez grafičke kartice je grubo; brojevi su tačni. |
-| `npm run load-size -- [igre]` | Megabajti koje igra sa početne učitava pre Starta, po vrsti (modeli, animacije, teksture, kod), svaki fajl jednom, kao kad server dozvoli keš; `LOAD_SIZE_FILES=20` dodaje najveće fajlove. Lokalni server ne šalje zaglavlja za keš, pa pregledač isti fajl koji traži više puta odjednom zaista i preuzima više puta. |
+| `npm run load-size -- [igre]` | Megabajti koje igra sa početne učitava pre Starta, ukupno i preko mreže, sabijeno gzip-om kao što šalje GitHub Pages, po vrsti (modeli, animacije, teksture, kod), svaki fajl jednom, kao kad server dozvoli keš; `LOAD_SIZE_FILES=20` dodaje najveće fajlove. Lokalni server ne šalje zaglavlja za keš, pa pregledač isti fajl koji traži više puta odjednom zaista i preuzima više puta. |
 | `python -B scripts/build-art-catalog.py --check` | Spisak [Art kataloga](KATALOG.md#art-katalog) odgovara folderima. |
 
 Za browser je potreban Chromium.
@@ -65,7 +65,7 @@ Za browser je potreban Chromium.
 
 Broj šejdera nije mera curenja: deljeni renderer ih čuva i prevodi materijal tek kad model prvi put uđe u kadar. Curenje pokazuju teksture i baferi.
 
-[Probe](../scripts/probe.js) meri 3D nivo preko `renderer.info.render` posle jednog `render`: pozive za crtanje i trouglove, a čiji su, pokazuje razlika kad se grupa sakrije. Kasna faza igre dostiže se pozivanjem `session.update` i `update` scene u petlji, uz neranjivog igrača. Sačekati stvarnu posledicu držanog tastera, jer je softverski 3D spor; `waitForFunction` ima sinhron predikat. Headless Escape ne dokazuje oslobađanje pointer lock-a, a pravi touch zahteva držanje i nezavisne pokazivače, ne samo `tap`.
+[Probe](../scripts/probe.js) meri 3D nivo preko `renderer.info.render` posle jednog `render`: pozive za crtanje i trouglove, a čiji su, pokazuje razlika kad se grupa sakrije. Kasna faza igre dostiže se pozivanjem `session.update` i `update` scene u petlji, uz neranjivog igrača. Sačekati stvarnu posledicu držanog tastera, jer je softverski 3D spor; `waitForFunction` ima sinhron predikat. Adresa stranice sa parametrom, kao `/?at=1295#ostrelj`, otvara igru bez `window.sceneManager`, pa ga prvi `eval:` uzima sam: `import('/scenes/SceneManager.js').then(m => (window.S = m.default.instance.scene, 1))`. Ime priče u adresi kataloga ide kroz `slug`, pa „E-3” postaje `e-3`. Headless Escape ne dokazuje oslobađanje pointer lock-a, a pravi touch zahteva držanje i nezavisne pokazivače, ne samo `tap`.
 
 ## Granice provera
 

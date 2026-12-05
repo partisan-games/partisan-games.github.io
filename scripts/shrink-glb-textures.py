@@ -1,7 +1,9 @@
-"""Shrink the images embedded in a GLB to at most `size` px a side, leaving everything else as it is.
+"""Shrink the images embedded in a GLB to at most `size` px a side, each in its own format, leaving everything else as
+it is.
 
 python -B scripts/shrink-glb-textures.py model.glb [size]   (512 by default; rewrites the file in place)
 """
+import importlib.util
 import io
 import json
 import struct
@@ -9,6 +11,10 @@ import sys
 from pathlib import Path
 
 from PIL import Image
+
+spec = importlib.util.spec_from_file_location('webp', Path(__file__).with_name('glb-textures-webp.py'))
+textures_webp = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(textures_webp)
 
 
 def shrink(path, size=512):
@@ -33,6 +39,9 @@ def shrink(path, size=512):
                 out = io.BytesIO()
                 if images[index]['mimeType'] == 'image/jpeg':
                     picture.convert('RGB').save(out, 'JPEG', quality=88)
+                elif images[index]['mimeType'] == 'image/webp':
+                    picture.save(out, 'PNG')
+                    out = io.BytesIO(textures_webp.webp(out.getvalue()))
                 else:
                     picture.save(out, 'PNG', optimize=True)
                 chunk = out.getvalue()
