@@ -15,7 +15,9 @@ export default class Battlefield {
     this.ctx = canvas.getContext('2d')
     this.wind = wind
     this.time = 0
-    this.places = placeOrder.map(id => new BattleBackground(canvas, battlefields[id], { groundY, pictureFilter: landscapeFilter }))
+    this.groundY = groundY
+    /** The places made so far, in their order: each round makes the next, so its pictures load while this one is fought. */
+    this.places = []
     this.audioChildren = this.places
     /** Every match, a new battlefield, begins at Grahovo, as its report says, and each round moves on to the next place. */
     this.nextPlace = 0
@@ -25,9 +27,16 @@ export default class Battlefield {
     this.showNextPlace()
   }
 
+  /** The place of round `index` in the sequence, made the first time it is asked for. */
+  placeAt(index) {
+    this.places[index] ??= new BattleBackground(this.canvas, battlefields[placeOrder[index]],
+      { groundY: this.groundY, pictureFilter: landscapeFilter })
+    return this.places[index]
+  }
+
   /** The start screen previews the next place without advancing the sequence. */
   showNextPlace() {
-    const next = this.places[this.nextPlace]
+    const next = this.placeAt(this.nextPlace)
     if (this.place === next) return
     this.place = next
     this.pictureReady = false
@@ -38,11 +47,13 @@ export default class Battlefield {
   /** Only a round that actually starts takes its place in the sequence. */
   startRound() {
     this.showNextPlace()
-    this.nextPlace = (this.nextPlace + 1) % this.places.length
+    this.nextPlace = (this.nextPlace + 1) % placeOrder.length
+    this.placeAt(this.nextPlace)
   }
 
+  /** The pictures of the place shown and of the ground; the next places load in play. */
   loaded() {
-    return Promise.all([...this.places.map(place => imageReady(place.image, place.imageLoaded)), this.ground.loaded()])
+    return Promise.all([imageReady(this.place.image, this.place.imageLoaded), this.ground.loaded()])
   }
 
   update(dt) {

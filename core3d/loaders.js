@@ -93,11 +93,20 @@ export const loadObj = async params => {
   return await prepareMesh({ model, ...params })
 }
 
-export async function loadGlb(params) {
-  const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js')
+const dracoDecoder = '/libs/three/examples/jsm/libs/draco/'
+let dracoLoader
 
-  const gtflLoader = new GLTFLoader()
-  const { scene, animations } = await gtflLoader.loadAsync(`${assets.models}${params.file}`)
+/** A GLTF loader that also reads Draco-compressed geometry, its decoder shared and fetched only by a model that has it. */
+async function gltfLoader() {
+  const [{ GLTFLoader }, { DRACOLoader }] = await Promise.all([import('three/examples/jsm/loaders/GLTFLoader.js'),
+    import('three/examples/jsm/loaders/DRACOLoader.js')])
+  dracoLoader ??= new DRACOLoader().setDecoderPath(dracoDecoder)
+  return new GLTFLoader().setDRACOLoader(dracoLoader)
+}
+
+export async function loadGlb(params) {
+  const loader = await gltfLoader()
+  const { scene, animations } = await loader.loadAsync(`${assets.models}${params.file}`)
   return await prepareMesh({ model: scene, animations, ...params })
 }
 
@@ -183,8 +192,7 @@ export const scaleHips = (clips, factor) => factor === 1 ? clips : clips.map(cli
  * GLB files of Mixamo clips alone, their hips in the centimetres of the shared motions (`scripts/fbx-motions-glb.js`).
  */
 export async function loadMotions(names, prefix = '') {
-  const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js')
-  const loader = new GLTFLoader()
+  const loader = await gltfLoader()
   const uniques = Array.from(new Set(Array.isArray(names) ? names : Object.values(names)))
   return Promise.all(uniques.map(async name => {
     const { animations: [clip] } = await loader.loadAsync(`${assets.models}${prefix}${name}.glb`)
@@ -209,10 +217,19 @@ const along = new THREE.Vector3(0, 1, 0), turn = new THREE.Quaternion(), hand = 
 export const spreadTwist = (clips, share) => !share ? clips : clips.map(clip => {
   const tracks = clip.tracks.map(track => track.clone())
   for (const side of ['Left', 'Right']) {
-    const arm = tracks.find(track => track.name === `mixamorig${side}ForeArm.quaternion`)
-    const wrist = tracks.find(track => track.name === `mixamorig${side}Hand.quaternion`)
-    if (!arm || !wrist || arm.times.length !== wrist.times.length) continue
-    for (let i = 0; i < wrist.times.length; i++) {
+    const at = name => tracks.findIndex(track => track.name === `mixamorig${side}${name}.quaternion`)
+    const [armAt, wristAt] = [at('ForeArm'), at('Hand')]
+    if (armAt < 0 || wristAt < 0) continue
+    // both at the keys of either, as a clip without its redundant keys keeps different ones for each
+    const times = Float32Array.from(new Set([...tracks[armAt].times, ...tracks[wristAt].times])).sort()
+    const [arm, wrist] = [armAt, wristAt].map(index => {
+      const track = tracks[index], interpolant = track.createInterpolant()
+      const values = new Float32Array(times.length * 4)
+      times.forEach((time, i) => values.set(interpolant.evaluate(time), i * 4))
+      tracks[index] = new THREE.QuaternionKeyframeTrack(track.name, times, values)
+      return tracks[index]
+    })
+    for (let i = 0; i < times.length; i++) {
       hand.fromArray(wrist.values, i * 4)
       // the shorter way round, whichever sign the quaternion has
       const sign = Math.sign(hand.w) || 1

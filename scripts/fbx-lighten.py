@@ -7,7 +7,7 @@ lossy at quality 90, a picture of 256 colours or fewer, as pixel art, lossless. 
 name, which the FBX loader of three.js finds in the model's folder and core3d/loaders.js asks for as WebP; embedded, the
 loader would decode it from the model instead. Its points, normals, UVs, colours and skin weights become 32-bit floats,
 the precision the graphics card draws them in; its list of edges, which three.js does not read, goes; and every array is
-compressed with zlib, as exporters write them. A script that reads a model's embedded pictures takes the model as it
+compressed with zlib, as exporters write them. A take that only holds the bind pose goes too. A script that reads a model's embedded pictures takes the model as it
 was before, from Git history.
 """
 import importlib.util
@@ -113,6 +113,24 @@ def named(node, written):
     return node[0], node[1], node[2], [renamed(c, NAMES[b'Texture']) for c in node[3]], node[4]
 
 
+ANIMATION = {b'AnimationStack', b'AnimationLayer', b'AnimationCurveNode', b'AnimationCurve'}
+
+
+def without_still_take(nodes):
+    """`nodes` without their take if it only holds a pose, two keys a curve at most, as Mixamo exports a model in its bind
+    pose: the model loads its motions from their own files, and the pose is the one it has without the take."""
+    objects = next(n for n in nodes if n[0] == b'Objects')
+    curves = [c for c in objects[3] if c[0] == b'AnimationCurve']
+    if not curves or any(len(patch.array(patch.child(c, b'KeyTime')[1])) > 2 for c in curves):
+        return nodes
+    gone = {patch.ids(c)[0] for c in objects[3] if c[0] in ANIMATION}
+    kept = [c for c in objects[3] if c[0] not in ANIMATION]
+    links = next(n for n in nodes if n[0] == b'Connections')
+    linked = [c for c in links[3] if not gone.intersection(patch.ids(c)[:2])]
+    return [(*n[:3], kept, n[4]) if n is objects else (*n[:3], linked, n[4]) if n is links
+            else (*n[:3], [], n[4]) if n[0] == b'Takes' else n for n in nodes]
+
+
 def lighten(path):
     head, nodes, footer = patch.load(path)
     folder, written = Path(path).parent, set()
@@ -120,6 +138,7 @@ def lighten(path):
     children = [unembedded(c, folder, written) for c in objects[3]]
     children = [named(c, written) for c in children]
     nodes = [(*n[:3], children, n[4]) if n is objects else n for n in nodes]
+    nodes = without_still_take(nodes)
     before = os.path.getsize(path)
     patch.save(path, head, [compressed(n) for n in nodes], footer)
     print(f'{path}: {before} -> {os.path.getsize(path)} bytes, pictures {sorted(written)}')

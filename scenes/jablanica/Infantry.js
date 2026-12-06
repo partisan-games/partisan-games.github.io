@@ -45,10 +45,10 @@ const positions = [
   ] },
   { x: 4.8, z: -2.6, cover: 'logs', fighters: [
     variants.maslinasti,
-    variants.brkovi,
+    variants.osnovna,
   ] },
   { x: -4.45, z: -2.85, cover: 'logs', fighters: [
-    variants.sivi,
+    variants.osnovna,
     womanAtPost(milka),
   ] },
   // a rifleman beside the gun, in the open

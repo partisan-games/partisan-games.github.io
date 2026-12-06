@@ -47,7 +47,11 @@ test('the actual field gun progresses through damage to separate grounded wreck 
     assert.ok(damage.assemblies.leftWheel.position.x < -1.3)
     assert.ok(damage.assemblies.barrel.position.y < .4)
     const total = damage.parts.reduce((sum, { mesh }) => sum + mesh.geometry.attributes.position.count / 3, 0)
-    assert.equal(total, 4768, 'all original triangles remain in the broken assemblies')
+    let triangles = 0
+    source.traverse(part => {
+      if (part.isMesh) triangles += (part.geometry.index ?? part.geometry.attributes.position).count / 3
+    })
+    assert.equal(total, triangles, 'all original triangles remain in the broken assemblies')
     gun.updateMatrixWorld(true)
     for (const part of Object.values(damage.assemblies)) {
       const bounds = new THREE.Box3().setFromObject(part, true)

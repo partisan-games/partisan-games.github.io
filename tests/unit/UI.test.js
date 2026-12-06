@@ -57,7 +57,7 @@ test('several paid pictures to choose from share one token by the title; each pa
   ui.end()
 })
 
-test('a start screen with no token left says why Start cannot be pressed, and stops saying it once one comes', async t => {
+test('a start screen with no token left still shows the price, says why Start cannot be pressed, and stops saying it once one comes', async t => {
   const { admission } = await import('/core/io/admission.js')
   const { uiTexts } = await import('/ui/texts.js')
   let left = 0
@@ -65,6 +65,7 @@ test('a start screen with no token left says why Start cannot be pressed, and st
   const ui = new UI(fakeScene)
   ui.renderStartScreen()
   assert.ok(document.querySelector('#start').disabled)
+  assert.match(document.querySelector('#start .price').textContent, /^1 ×$/)
   assert.equal(document.querySelector('#modal .no-coins').textContent, uiTexts.noCoins)
   left = 3
   ui.markPaid()
@@ -270,10 +271,13 @@ test('a closed result window gives the focus back, so game keys reach the game a
   ui.end()
 })
 
-test('on a touch screen the pause button pauses the game, hides under a screen and goes with the game', () => {
+test('on a touch screen the pause button waits for the game to load, pauses it, hides under a screen and goes with the game', () => {
   let paused = 0
   const ui = new UI({ ...fakeScene, pause: () => paused++ }, { showPauseButton: true, onContinue: () => {} })
   const button = document.querySelector('.pause-button')
+  assert.ok(button.hidden)
+  ui.loaded()
+  assert.ok(!button.hidden)
   assert.equal(button.ariaLabel, 'Pause')
   button.click()
   assert.equal(paused, 1)
@@ -292,6 +296,7 @@ test('the pause button hidden under a window is not drawn, though its style lays
   t.after(() => style.remove())
   const ui = new UI(fakeScene, { showPauseButton: true, onContinue: () => {} })
   const button = document.querySelector('.pause-button')
+  ui.loaded()
   assert.equal(getComputedStyle(button).display, 'flex')
   ui.renderStartScreen()
   assert.equal(getComputedStyle(button).display, 'none')

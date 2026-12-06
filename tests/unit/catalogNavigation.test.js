@@ -182,18 +182,18 @@ test('models that share a factory are separate actors, each with its own address
     assert.deepEqual(resolved.map(({ id }) => id), ids)
     for (const actor of resolved) assert.equal(actor.looks, undefined)
   }
-  const lancaster = findStory(kinds, '3d/avioni/avro-lancaster')
-  assert.equal(lancaster.look.id, 'pixel-art')
-  assert.equal(findStory(kinds, '3d/avioni/avro-lancaster/osnovna').look.id, 'original')
+  const liberator = findStory(kinds, '3d/avioni/b-24-liberator')
+  assert.equal(liberator.look.id, 'pixel-art')
+  assert.equal(findStory(kinds, '3d/avioni/b-24-liberator/osnovna').look.id, 'original')
 })
 
 test('the worker chooses his weapon apart from his clothes and opens with a rifle', () => {
   const at = path => findStory(kinds, addressByIds(kinds, `drugi-svetski-rat-3d/${path}`))
   const worker = at('radnik-3d')
   assert.equal(worker.story.name, 'Radnik')
-  assert.equal(worker.look.id, 'osnovna')
+  assert.equal(worker.look.id, 'pixel-art', 'pixel art is his default look (owner)')
   assert.equal(worker.weapon.id, 'kar98k')
-  assert.equal(at('radnik-3d/sivi/mp40').weapon.id, 'mp40', 'any clothes, any weapon')
+  assert.equal(at('radnik-3d/osnovna/mp40').weapon.id, 'mp40', 'any clothes, any weapon')
   assert.equal(at('radnik-3d/osnovna/cev').weapon.value, 'pipe')
   assert.equal(at('radnik-3d/osnovna/goloruk').weapon.value, 'unarmed')
 })
@@ -207,10 +207,9 @@ test('infantry looks open the equipment of the right individual, and an unknown 
   assert.equal(nikoletina.story.name, 'Nikoletina')
   assert.deepEqual(groupOf(nikoletina.kind, nikoletina.story), ['Vojnici', 'Partizani'])
   assert.equal(nikoletina.look.name, 'Pixel art', 'Pixel art is his default look (owner, 2026-11-26)')
-  assert.deepEqual(nikoletina.story.looks.map(({ id }) => id), ['pixel-art', 'siva-pixel-art', 'jugoslovenska', 'mitraljezac'])
-  const jugoslovenska = open('sovjetski-partizan-3d/jugoslovenska')
-  assert.equal(jugoslovenska.story, nikoletina.story)
-  assert.equal(jugoslovenska.look.name, 'Jugosloven')
+  assert.deepEqual(nikoletina.story.looks.map(({ id }) => id), ['pixel-art', 'siva-pixel-art'])
+  const grey = open('sovjetski-partizan-3d/siva-pixel-art')
+  assert.equal(grey.story, nikoletina.story)
   const address = addressByIds(kinds, 'drugi-svetski-rat-3d/sovjetski-partizan-3d')
   assert.equal(findStory(kinds, `${address}/nepoznat`).look, nikoletina.look, 'an unknown look opens the default')
 
@@ -286,11 +285,20 @@ test('3D blocks of a sort share one frame, so they compare; 2D ones keep their s
     const kind = kinds.find(({ stories }) => stories.some(story => story.id === id))
     return frameOf(kind, kind.stories.find(story => story.id === id))
   }
-  const expected = { 'tiger-i-3d': vehicle, 'goliath-3d': vehicle, 'opel-blitz-sanitet-3d': vehicle, 'hotchkiss-h35-3d': vehicle,
+  const expected = { 'opel-blitz-sanitet-3d': vehicle, 'hotchkiss-h35-3d': vehicle,
     'flak-18': artillery, 'minobacac-81-3d': artillery, 'bf-110-3d': fighter, 'il-2-3d': fighter, 'lovac-bf-109-3d': fighter,
     'ju-88-3d': bomber, 'ju-87-lowpoly-3d': bomber, 'bombarder-b-24-3d': bomber, 'junkers-ju-52-model': bomber,
     'vagon-br52': train, 'vagon-narrow-boxcar': train, 'partizanski-tenk': undefined }
   for (const [id, box] of Object.entries(expected)) assert.equal(frame(id), box, id)
   const soldiers = kinds.find(kind => kind.id === 'drugi-svetski-rat-3d')
   assert.ok(soldiers.stories.every(story => story.catalogGroup?.[0] === 'Vozila' || frameOf(soldiers, story) === soldier))
+})
+
+test('every soldier who can hold a gun in both hands has the same gun setting, the worker too', async() => {
+  const { ww2 } = await import('/catalog/stories/characters3d.js')
+  const armed = ww2.filter(story => story.block?.description?.twoHandedWeapon || story.weapons?.some(({ value }) => value?.model?.hold))
+  const settings = new Set(armed.map(story => story.tuning?.find(({ id }) => id === 'oruzje')))
+  assert.ok(armed.some(({ name }) => name === 'Radnik'))
+  assert.equal(settings.size, 1)
+  assert.ok(!settings.has(undefined))
 })

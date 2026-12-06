@@ -4,6 +4,8 @@
 
 Katalog je za predmete i aktere, ne za scene: pozornica prikazuje jednog aktera, a protivnika ili metu zamenjuje nevidljivi zamenik, kao lovcu Bf 109 zamenik bombardera. Više aktera koji deluju jedan na drugog uvodi se tek ako vlasnik to zatraži. U katalogu su samo akteri iz Drugog svetskog rata; drugi, kao Humvee i lopta avatara, nisu ni kad ih igre koriste. Akter koga igra vozi kroz fiziku prikazuje se izgledom i animacijama, bez fizike.
 
+Model koji nije potreban za Drugi svetski rat u Jugoslaviji, ili rezervni model aviona koji drugi model zamenjuje, uklanja se samo iz kataloga, preko [spiska](../catalog/outOfWar.js), a ostaje u bazenu i u `assets/` (vlasnik).
+
 ## Pominjanje likova u razgovoru
 
 Kad agent pominje konkretnog lika, uz ime daje klikabilan link do njegove stavke u katalogu, sa pogledom ili izgledom kad je bitan. Pravilo važi i za najavu sledećeg posla, poređenje i izveštaj o doradi. Link vodi na vlasnikov server, `http://localhost:8080` (`npm start`), a adresu stavke računa `addressOf` iz [catalog.js](../catalog/catalog.js).
@@ -68,7 +70,7 @@ Odeljci, odozgo, a bitno ide pre ukrasa (vlasnik):
 | Info | Preklopni deo, zatvoren na početku: kod svakog 3D objekta obavezno prvo „Visina”, izmerena na modelu kakav stoji u igri (kod lika samo telo, bez opreme), a kad je poza menja, iza nje nominalna visina modela, „1,76 m (nom. 1,80)”, pa performanse i [uniforma](#uniforma-i-pripadnost). |
 
 - **Preklopni deo unutar odeljka** („Pozicioniranje”) otvara se u njemu, bez svog okvira i razmaka (vlasnik). Lista delova u njemu postoji samo kad ih ima više od jednog. Ispod klizača dole levo je dugme „Vrati sve”, koje sve klizače dela vraća na početak, a dole desno „Kopiraj”. Preklopni delovi ostaju otvoreni ili zatvoreni kako ih je gledalac ostavio dok je katalog otvoren.
-- **Bez opisa.** Panel nema pasuse sa opisima: ime stavke navodi model, kao „Bombarder Avro Lancaster”.
+- **Bez opisa.** Panel nema pasuse sa opisima: ime stavke navodi model, kao „B-24 Liberator”.
 - **Bez dupliranja kontrola.** Akter kojim igrač upravlja nema dugmad koja ponavljaju njegove [kontrole](#upotreba).
 
 ## Pozornica

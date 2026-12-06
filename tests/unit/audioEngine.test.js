@@ -1212,7 +1212,7 @@ test('ending a not-yet-unlocked session cancels its warm-up queue without creati
   assert.equal(stats.fetches, 0)
 })
 
-test('only an explicitly allowed nonspatial UI sound may play in the ready phase', async t => {
+test('only an explicitly allowed nonspatial UI or ambience sound may play in the ready phase', async t => {
   const { engine } = fixture()
   t.after(() => engine.dispose())
   await engine.unlock()
@@ -1220,6 +1220,11 @@ test('only an explicitly allowed nonspatial UI sound may play in the ready phase
   session.setState('ready')
   assert.equal(session.emit('forbidden.ogg', { beforeStart: true, profile: 'rifle' }), null)
   assert.equal(session.emit('forbidden-spatial.ogg', { beforeStart: true, profile: 'rifle', spatial: { position: { x: 0, y: 0 } } }), null)
+  assert.equal(session.emit('unasked-ambience.ogg', { profile: 'ambience' }), null)
+  assert.equal(session.emit('spatial-ambience.ogg', { beforeStart: true, profile: 'fire', spatial: { position: { x: 0, y: 0 } } }), null)
+  const wind = session.emit('ready-ambience.ogg', { beforeStart: true, profile: 'ambience' })
+  await wind.started
+  assert.equal(wind.paused, false)
   const cue = session.emit('ready-ui.ogg', { beforeStart: true, profile: 'ui' })
   await cue.started
   assert.equal(cue.paused, false)

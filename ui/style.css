@@ -407,12 +407,14 @@ button {
   }
 }
 
-/* on a touch screen, in the free middle of the top edge, out of the thumbs' way */
+/*
+ * on a touch screen, out of the thumbs' way and of the aim's (owner): in the top right corner, in the left one when the
+ * game's HUD takes the right, and in the middle of the top edge only when it takes both
+ */
 .pause-button {
   position: fixed;
   top: var(--spacing);
-  left: 50%;
-  transform: translateX(-50%);
+  right: var(--spacing);
   width: var(--pause-size);
   height: var(--pause-size);
   padding: 0;
@@ -462,8 +464,18 @@ button {
   transform: translateX(-50%);
 }
 
-/* the pause button of a touch screen takes the middle of the top edge */
-body:has(.pause-button:not([hidden])) .top-center {
+body:has(#ui .top-right) .pause-button {
+  right: auto;
+  left: var(--spacing);
+}
+
+body:has(#ui .top-right):has(#ui .top-left) .pause-button {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* the pause button of a touch screen in the middle of the top edge moves what the HUD has there below it */
+body:has(#ui .top-right):has(#ui .top-left):has(.pause-button:not([hidden])) .top-center {
   top: calc(var(--spacing) * 2 + var(--pause-size));
 }
 

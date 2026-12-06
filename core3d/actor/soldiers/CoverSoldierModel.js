@@ -2,6 +2,7 @@ import { Group, LoopOnce, LoopRepeat, Vector3 } from 'three'
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js'
 import Animator from '/core3d/actor/Animator.js'
 import { loadedModel } from '/core3d/assets/models.js'
+import optimizeGeometry from '/core3d/assets/optimizeGeometry.js'
 import { billboard, showFrame } from '/core3d/assets/pixelArt.js'
 import spriteArt from '/core/actor/spriteArt.js'
 import Sound from '/core/io/audio/SoundSource.js'
@@ -73,6 +74,8 @@ export default class CoverSoldierModel {
     const mesh = loadedModel(soldier.model)
     this.model = clone(mesh)
     soldier.dress?.(this.model)
+    // an imported figure splits a material into hundreds of runs, each a draw of its own
+    optimizeGeometry(this.model)
     this.anim = new Animator({ mesh: this.model, animations: mesh.userData.animations, animDict: soldier.model.animDict,
       twoHandedWeapon: soldier.weapon })
     this.tracers = soldier.tracers

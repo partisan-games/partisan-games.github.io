@@ -2,19 +2,22 @@ import * as THREE from 'three'
 import { loadedModel } from '/core3d/assets/models.js'
 
 const up = new THREE.Vector3(0, 1, 0), origin = new THREE.Vector3()
+const forward = new THREE.Vector3(), side = new THREE.Vector3(), back = new THREE.Vector3(), basis = new THREE.Matrix4()
+const place = new THREE.Vector3(), ground = new THREE.Vector3()
 
 /** The point between the thumb and index of `hand`, in its own coordinates, where it is whatever the fingers do. */
-export function palmOf(figure, hand, side) {
+export function palmOf(figure, hand, side, finger = 'Index1') {
   const joint = name => hand.worldToLocal((figure.getObjectByName(`mixamorig${side}Hand${name}`) ?? hand)
     .getWorldPosition(new THREE.Vector3()))
-  return joint('Thumb1').lerp(joint('Index1'), .5)
+  return joint('Thumb1').lerp(joint(finger), .5)
 }
 
 /**
  * A gun of `weaponModels` in both hands of a Mixamo `figure`: its grip between the thumb and index of the right hand,
  * pointed at the left hand, whose fingers its fore-end meets as far along it as the hands are apart, at its real
  * length whatever the figure's scale. `fitHands` keeps it so after the figure's bones move, unless the left hand holds
- * it alone (`holdLeft`), as while the right throws a grenade.
+ * it alone (`holdLeft`), as while the right throws a grenade, or upright at its side (`holdUpright`), as while the right
+ * salutes.
  */
 export default class TwoHandedGrip {
   constructor(figure, weapon) {
@@ -34,14 +37,19 @@ export default class TwoHandedGrip {
     this.muzzle.position.copy(anchor(mount.tip)).sub(grip)
     this.held.add(this.muzzle)
     this.rifle.add(this.held)
+    this.figure = figure
     this.right = figure.getObjectByName('mixamorigRightHand')
     this.left = figure.getObjectByName('mixamorigLeftHand')
     figure.updateMatrixWorld(true)
     this.rightAnchor = palmOf(figure, this.right, 'Right')
     this.leftAnchor = palmOf(figure, this.left, 'Left')
+    // deeper in the hand, as its fingers close round a gun it holds alone
+    this.leftFist = palmOf(figure, this.left, 'Left', 'Middle1')
     this.right.add(this.rifle)
     this.propScale = mount.length / size.z
     this.fore = anchor(mount.fore).sub(grip)
+    // how far behind its grip its butt ends
+    this.butt = grip.z - bounds.min.z
     // the other hand slides along the barrel, which every model of weaponModels points along +z
     this.rail = new THREE.Vector3(0, 0, 1)
     this.rightPosition = new THREE.Vector3()
@@ -53,6 +61,7 @@ export default class TwoHandedGrip {
     this.restScale = this.propScale / this.right.getWorldScale(new THREE.Vector3()).x
     this.rifle.scale.setScalar(this.restScale)
     this.leftAlone = false
+    this.upright = false
     this.shift(mount.shift)
     this.fitHands()
   }
@@ -77,8 +86,21 @@ export default class TwoHandedGrip {
     this.fitHands()
   }
 
+  /**
+   * The left hand holds the gun alone, upright at its side with its butt on the ground, muzzle up and its belly
+   * forward, as while the right salutes, or both hands take it again.
+   */
+  holdUpright(upright) {
+    if (upright === this.upright) return
+    this.upright = upright
+    ;(upright ? this.left : this.right).add(this.rifle)
+    this.rifle.scale.setScalar(this.restScale)
+    this.fitHands()
+  }
+
   fitHands() {
     if (this.leftAlone) return
+    if (this.upright) return this.standUpright()
     this.right.localToWorld(this.rightPosition.copy(this.rightAnchor))
     this.left.localToWorld(this.leftPosition.copy(this.leftAnchor))
     const span = this.leftPosition.distanceTo(this.rightPosition) / this.propScale
@@ -90,5 +112,19 @@ export default class TwoHandedGrip {
     this.rifle.position.copy(this.rightAnchor)
     this.rifle.quaternion.setFromRotationMatrix(this.frame.lookAt(this.leftPosition, this.rightPosition, up))
       .multiply(this.orientation).premultiply(this.right.getWorldQuaternion(this.parentRotation).invert())
+  }
+
+  standUpright() {
+    // its barrel, +z, up, and its sights, +y, to the figure's back
+    this.figure.getWorldDirection(forward).projectOnPlane(up).normalize()
+    back.copy(forward).negate()
+    side.crossVectors(back, up)
+    this.rifle.quaternion.setFromRotationMatrix(basis.makeBasis(side, back, up))
+      .premultiply(this.left.getWorldQuaternion(this.parentRotation).invert())
+    // the hand round its fore-end where the hand is, its butt on the figure's ground
+    this.left.localToWorld(place.copy(this.leftFist))
+      .addScaledVector(side, -this.fore.x * this.propScale).addScaledVector(back, -this.fore.y * this.propScale)
+    place.y = this.figure.getWorldPosition(ground).y + this.butt * this.propScale
+    this.rifle.position.copy(this.left.worldToLocal(place))
   }
 }

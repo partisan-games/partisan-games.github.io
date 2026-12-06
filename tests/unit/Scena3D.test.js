@@ -109,3 +109,11 @@ test('a game drawn in outlines draws them, but not on a phone, where they would 
   assert.equal(drawsOutlines('soft', true), false)
   assert.equal(drawsOutlines(false, false), false)
 })
+
+test('a 3D game compiles the shaders of all it holds before the start, also when drawn in outlines', async() => {
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera()
+  const compiled = []
+  const webglRenderer = { compileAsync: async(...args) => compiled.push(args) }
+  await Scene3D.prototype.imagesLoaded.call({ webglRenderer, renderer: {}, scene, camera })
+  assert.deepEqual(compiled, [[scene, camera]])
+})

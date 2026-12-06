@@ -13,7 +13,7 @@ import facesInTurn from '/core3d/actor/characters/facesInTurn.js'
 import { ssGunnerDresses } from '/core3d/actor/derived/ww2/ssGunnerLook.js'
 import { ssRiflemanDresses } from '/core3d/actor/derived/ww2/ssRiflemanLook.js'
 import { description as naziOfficer } from '/core3d/actor/derived/ww2/NaziOfficer.js'
-import { description as germanSoldier } from '/core3d/actor/derived/ww2/GermanSoldier.js'
+import { description as germanSoldier, dressesOfRiflemen } from '/core3d/actor/derived/ww2/GermanSoldier.js'
 import withClips, { guardClips, modelsOf } from '/core3d/actor/characters/withClips.js'
 import FirstAid, { models as firstAidModels } from '/core3d/objects/FirstAid.js'
 import { fpsControls } from '/ui/Controls.js'
@@ -114,7 +114,8 @@ export default class FpsBaseScene extends Scene3D {
     const sees = (guard, prisoner) => throughMist(guard.eye, prisoner.eye) && enemyWorld.sees(guard.eye, prisoner.eye)
     const litAt = point => this.camp.litAt(point, enemyWorld.sees)
     this.prisoners = [this.player]
-    const faced = facesInTurn(new Map([[ssSoldier, ssRiflemanDresses], [germanMachineGunner, ssGunnerDresses]]))
+    const faced = facesInTurn(new Map([[ssSoldier, ssRiflemanDresses], [germanMachineGunner, ssGunnerDresses],
+      [germanSoldier, dressesOfRiflemen]]))
     this.enemies = Array.from({ length: 10 }, () => {
       const index = coords.findIndex(point => Math.hypot(point.x - this.player.x, point.z - this.player.z) > 12)
       const { x, z } = coords.splice(index, 1)[0]

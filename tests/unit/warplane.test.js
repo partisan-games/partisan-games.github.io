@@ -219,7 +219,7 @@ test('with no fighter in range, the held guns fire straight ahead of the bomber'
 })
 
 test('the turret facing a target fires at it from its muzzle: the nose ahead, the top turret above, the tail behind', async() => {
-  const { description: { turrets } } = await import('/core3d/aircraft/derived/Bomber.js')
+  const { description: { turrets } } = await import('/core3d/aircraft/derived/Liberator.js')
   for (const [ahead, above, turret] of [[40, 0, 0], [0, 30, 1], [-40, 0, 2]]) {
     const clock = new GameClock(), bomber = new Warplane({ clock })
     const target = new Interceptor({ target: bomber, clock, ...bomber.ahead(ahead, above) })

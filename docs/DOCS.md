@@ -13,6 +13,8 @@ Zajednička osnova za razvoj 2D i 3D igara, sa istorijski zasnovanim sadržajem.
 | Ugao 2D arta | [Indeks prikaza](../assets/images/armies/index.csv) | Oznake za izbor bočnih, gornjih i drugih prikaza, uz same slike. |
 | Art | [ART](ART.md) | Pravila izrade, pripreme i povezivanja arta. |
 | Obrada 3D | [OBRADA-3D](OBRADA-3D.md) | Optimizacija i ispravke preuzetih modela, drveće, dorada rigovanih likova i pokreti koje Mixamo nema. |
+| Optimizacija | [OPTIMIZACIJA](OPTIMIZACIJA.md) | Pravila za brže učitavanje i crtanje 3D scena, sa izvorima i načinom merenja. |
+| Naoružanje aviona | [NAORUZANJE-AVIONA](NAORUZANJE-AVIONA.md) | Oružje koje puca napred, municija i bombe svakog 3D aviona, sa izvorima i procenama. |
 | Statistike modela | [STATISTIKE](STATISTIKE.md) | Stvarni podaci tenkova, vozila, aviona, brodova i topova, kao izvor vrednosti u kodu. |
 | Arhitektura | [ARHITEKTURA](ARHITEKTURA.md) | Odgovornosti zajedničkog engine-a, obrasci i ograničenja. |
 | UI | [UI](UI.md) | Odobravanje elemenata i tekstova, prozori, komande, naslovna i novčići. |
@@ -46,8 +48,12 @@ Zajednička osnova za razvoj 2D i 3D igara, sa istorijski zasnovanim sadržajem.
 
 ## Rad agenata
 
+- **Odgovor** vlasniku ima najviše dve rečenice, oko 280 znakova, i jednu stvar: jedan nalaz, predlog ili pitanje; duže poruke ne čita, ni završni izveštaj posle dugog rada. Detalji idu u plan ili dokument, uz link.
+- **Pitanja.** Ne pita se ono što prati postojeći pristup projekta ili izvor, kao rasturanje metaka po istorijskom procentu pogodaka, ni ono na šta je vlasnik već odgovorio; kad nešto proglasi nebitnim, to se odmah uklanja. Autor, izvor i licenca modela su nebitni, jer je deo modela vlasnik sam pravio.
+- **Istorija.** Istorijski detalji (naoružanje, mesta oružja, bombe, uniforme, oznake) uzimaju se iz izvora i navode u kodu ili dokumentu; u nedoumici se traže podaci, a gde ih nema, procena se označava kao procena. Ponašanje prati stvarno, na primer sva oružja aviona pucaju zajedno.
+- **Pouke** agent upisuje samo u javne dokumente projekta i skilove, ne u svoju privatnu memoriju (vlasnik).
 - **Sam i redom.** Agent radi sam: pozadinske agente, paralelne recenzente i dodatne krugove provere pokreće samo kad ih vlasnik zatraži, a inače ih predlaže sa okvirnom cenom. Prednost imaju ciljana pretraga, delimično čitanje i najjeftinija provera koja rešava pitanje.
-- **Browser** (probe, Playwright, Chromium) agent pokreće samo uz vlasnikovo odobrenje. Velike testne serije, buildovi i paralelni browseri traže posebno izričito odobrenje, sa unapred navedenim obimom i opterećenjem; priprema za komit i ranija dozvola za ciljane testove ne daju ga.
+- **Browser** (probe, Playwright, Chromium) agent pokreće samo uz vlasnikovo odobrenje. „Da” na pitanje o proveri u pregledaču odobrava proveru, ne pokretanje odmah: dok vlasnik razgovara, čeka se njegovo „pokreni”. Velike testne serije, buildovi i paralelni browseri traže posebno izričito odobrenje, sa unapred navedenim obimom i opterećenjem; priprema za komit i ranija dozvola za ciljane testove ne daju ga.
 - **Snimci.** Snimke ekrana i rendere iz Blendera koje bi sam gledao agent pravi samo uz vlasnikovo odobrenje, jer svaka slika košta hiljade tokena. Vizuelno pitanje prvo rešava unit test koji meri prave modele (kosti, okvire, razmake); ono što samo oko može da proceni ostaje vlasniku, osim kad odobri snimak.
 - **Testovi** se ne pokreću dok traje rad, ni ciljani: agent piše test koji izmena traži i javlja da nije pokrenut, a ESLint na izmenjenim fajlovima je dozvoljen. Testovi, dokaz da test pada bez ispravke i skripte koje igraju nivoe, kao bot težine, pokreću se tek u pripremi komita ili uz vlasnikovo odobrenje. U pripremi se cela serija pokreće jednom, a posle samo fajlovi koji su pali ([trajanje provera](TESTING.md#trajanje-provera)).
 - **Komit** se pravi samo na vlasnikov izričit zahtev, i samo ono što je tražio; plan, spremnost ili ranije odobrenje nisu zahtev. „Uradi komit” znači `git add -A` i komit odmah, bez provera; `npm run verify` prethodi komitu kad vlasnik to kaže („pusti verify pa komituj”). Komit obuhvata sve izmene radnog stabla, i vlasnikove sopstvene, kao beleške u README-u. Pre komita se u `git status` proverava da svaki nov fajl stoji kao `??`: `M` na fajlu koji je trebalo da bude nov znači da je prepisan postojeći.

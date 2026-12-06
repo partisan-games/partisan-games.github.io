@@ -16,7 +16,6 @@ export const modelPerformance = {
   // quicker to steer
   'b-24': { speed: 1, ...toughness('bomber'), firepower: 1, bombRate: 1 },
   'b-25': { speed: 1.15, ...toughness('bomber'), firepower: 1.2, bombRate: .6 },
-  lancaster: { speed: .95, ...toughness('bomber'), firepower: .6, bombRate: 1.6 },
   partisanTank: { speed: 1.05, ...toughness('mediumTank'), firepower: 1.1, physical: modelStatistics.partisanTank },
   'stug-iii': { speed: .95, ...toughness('mediumTank'), firepower: 1.1, physical: modelStatistics['stug-iii'] },
   'm15-42': { speed: .9, ...toughness('mediumTank'), firepower: .8, physical: modelStatistics['m15-42'] },

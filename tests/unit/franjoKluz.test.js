@@ -28,6 +28,7 @@ function createScene(t, { mission = 0, manager = {} } = {}) {
   continueWithMission(mission)
   const scene = new FranjoKluzScene({ manager })
   scene.init()
+  scene.deploy() // as start() does
   scene.clear = () => {}
   scene.session.start()
   t.after(() => scene.end())
@@ -156,6 +157,18 @@ test('right moves the plane forward across the screen and speeds the flight up; 
   hold(dt => scene.player.slowDown(dt), 1)
   assert.ok(screenOf(scene).x < forwardX - 100, 'back')
   assert.ok(scene.player.airspeed < fastSpeed - 2.86, 'slower')
+})
+
+test('the enemies take their places at the start, so their pictures do not load before the start screen', t => {
+  continueWithMission(0)
+  const scene = new FranjoKluzScene({})
+  scene.clear = () => {} // happy-dom has no 2D canvas to clear
+  t.after(() => scene.end())
+  scene.init()
+  assert.deepEqual([scene.enemies, scene.raiders], [[], []])
+  scene.deploy()
+  assert.equal(scene.enemies.length, layout.length)
+  assert.equal(scene.raiders.length, raids.length)
 })
 
 test('the plane is drawn in front of the buildings, the enemies and the raiders it can crash into', t => {

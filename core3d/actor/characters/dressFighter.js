@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { assets } from '/config.js'
+import optimizeGeometry from '/core3d/assets/optimizeGeometry.js'
 
 export function outfitTexture(swatch, original, textures) {
   if (!textures.has(swatch)) {
@@ -33,7 +34,11 @@ export default function dressFighter(figure, outfit, textures = new Map(), hatCo
     if (part.isMesh)
       part.material = Array.isArray(part.material) ? part.material.map(replace) : replace(part.material)
   })
-  if (hatColor !== undefined) colorHat(figure, hatColor)
+  if (hatColor !== undefined) {
+    colorHat(figure, hatColor)
+    // the hat cuts its material into a run per few triangles, each a draw of its own
+    optimizeGeometry(figure)
+  }
 }
 
 function colorHat(figure, color) {

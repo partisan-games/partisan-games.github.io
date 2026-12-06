@@ -146,7 +146,7 @@ test('neretva: the Germans hold the trenches first, the partisans cross the rive
   const factions = () => new Set(scene.sveSvabe.map(({ view }) => factionOf.get(view.art)))
   t.mock.method(scene.ui, 'showMessage')
   assert.deepEqual([...factions()], ['nemci'])
-  assert.ok(scene.background.image.src.endsWith('/neretva-1943-nemci.png'))
+  assert.ok(scene.background.image.src.endsWith('/neretva-1943-nemci.webp'))
   // a bomb that bursts along the line far from the player only wounds him
   const impact = { x: scene.width * .1, y: scene.height * .85 }
   scene.airAttack.onBomb(scene.airAttack.projection.toWorld(impact))
@@ -164,7 +164,7 @@ test('neretva: the Germans hold the trenches first, the partisans cross the rive
   assert.deepEqual([...factions()], [])
   scene.update(1)
   assert.deepEqual([...factions()], ['cetnici'])
-  assert.ok(scene.background.image.src.endsWith('/neretva-1943-cetnici.png'))
+  assert.ok(scene.background.image.src.endsWith('/neretva-1943-cetnici.webp'))
   assert.equal(scene.ui.showMessage.mock.calls[1].arguments[0], 'Chetniks are next')
   assert.ok(!scene.ui.outro, 'not won yet')
   scene.update(1)

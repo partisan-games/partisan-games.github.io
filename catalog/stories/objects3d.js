@@ -3,13 +3,13 @@ import { Group } from 'three'
 import Stage3D from '../Stage3D.js'
 import Dummy from '../Dummy.js'
 import { playerControls } from '../playerControls.js'
-import * as bomberModule from '/core3d/aircraft/derived/Bomber.js'
 import * as liberatorModule from '/core3d/aircraft/derived/Liberator.js'
 import * as mitchellModule from '/core3d/aircraft/derived/Mitchell.js'
-import { lancasterLooks, mitchellLooks } from '/core3d/actor/aircraft/bomberLooks.js'
+import { mitchellLooks } from '/core3d/actor/aircraft/bomberLooks.js'
 import { liberatorLooks } from '/core3d/actor/aircraft/liberatorLooks.js'
 import * as spitfireModule from '/core3d/aircraft/derived/Spitfire.js'
 import * as messerschmittModule from '/core3d/aircraft/derived/Messerschmitt.js'
+import { inCatalog } from '../outOfWar.js'
 import { aircraft as aircraftPool } from '/core3d/aircraft/derived/ww2Aircraft.js'
 import * as towerModule from '/core/gameplay/bodies/buildings/Tower.js'
 import * as warplaneModule from '/core/gameplay/bodies/aircraft/Warplane.js'
@@ -104,8 +104,14 @@ const fighter = plane => async stage => {
   // at rest it flies on, holding its fire until told, by Space or its attack button
   body.setState('idle')
   flightInPlace(stage, body, {}, ['attack', 'extend', 'flown'])
-  // the game's keys fly it as the warplanes are flown, and Space fires its guns
-  playerControls(stage, input => new WarplaneKeys(body, input, { attack: () => body.fire() }), inputLayouts.warplane)
+  // the game's keys fly it as the warplanes are flown: Space fires its guns, or, if it carried bombs, drops one, and
+  // its guns fire on the second attack, as a bomber's
+  const bombsFirst = body.bombs && { set firing(on) {
+    if (on) body.fire()
+  } }
+  playerControls(stage, input => new WarplaneKeys(body, input, { attack: () => body.bombs ? body.dropBomb() : body.fire(),
+    guns: bombsFirst }),
+  inputLayouts.warplane)
   return body
 }
 
@@ -153,11 +159,8 @@ const gunTower = async stage => {
 const pooledBombers = new Set(['ju-88', 'b-25-lowpoly', 'he-111-lowpoly', 'ju-87-lowpoly', 'he-70'])
 
 export const aircraft = [
-  { id: 'bombarder-3d', name: 'Avro Lancaster', game: gameTitles('ratweek'), block: warplaneModule,
-    stage: Stage3D, looks: [{ id: 'pixel-art', name: 'Pixel art', value: true }, { id: 'original', name: 'Osnovna' }],
-    create: bomber(bomberModule, lancasterLooks), bomber: true },
   { id: 'bombarder-b-24-3d', name: 'B-24 Liberator', game: gameTitles('ratweek'), block: warplaneModule, stage: Stage3D,
-    looks: [{ id: 'original', name: 'Osnovna' }, { id: 'pixel-art', name: 'Pixel art', value: true }],
+    looks: [{ id: 'pixel-art', name: 'Pixel art', value: true }, { id: 'original', name: 'Osnovna' }],
     create: bomber(liberatorModule, liberatorLooks), bomber: true },
   { id: 'bombarder-b-25-3d', name: 'B-25 Mitchell', game: gameTitles('ratweek'), block: warplaneModule, stage: Stage3D,
     looks: [{ id: 'pixel-art', name: 'Pixel art', value: true }, { id: 'original', name: 'Osnovna' }],
@@ -168,7 +171,7 @@ export const aircraft = [
   { id: 'lovac-spitfire-3d', name: 'Spitfire', game: 'Zajednička biblioteka', block: interceptorModule,
     stage: Stage3D, create: fighter(spitfireModule) },
   // the planes of the pool no game flies yet (owner, 2026-12-03)
-  ...Object.entries(aircraftPool).map(([id, plane]) => ({ id: `${id}-3d`, name: plane.name, game: 'Zajednička biblioteka',
+  ...Object.entries(aircraftPool).filter(inCatalog).map(([id, plane]) => ({ id: `${id}-3d`, name: plane.name, game: 'Zajednička biblioteka',
     block: interceptorModule, stage: Stage3D, create: fighter(plane), bomber: pooledBombers.has(id) })),
 ]
 

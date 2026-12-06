@@ -2,7 +2,7 @@ import { modelStatistics } from '/core/gameplay/modelStatistics.js'
 import { modelPerformance } from '/core/gameplay/modelPerformance.js'
 
 // the model has its nose along x; turned, it faces ahead, as the game flies it; its height, with its propeller discs,
-// makes its wingspan 0.585 of the real one, as the Lancaster's of Bomber.js
+// makes its wingspan 0.585 of the real one, as Liberator.js's
 const body = { file: 'aircraft/north-american-b-25-mitchell/model.glb', size: 3.02, angle: -Math.PI / 2 }
 
 /**

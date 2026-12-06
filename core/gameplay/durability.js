@@ -43,6 +43,8 @@ export const hits = {
   submachineGun: { damage: 45, bullet: true },
   rifle: { damage: 60, bullet: true },
   machineGun: { damage: 60, bullet: true },
+  // a 12.7 or 13 mm round, which no source puts on this scale: between a rifle round and a 20 mm shell (estimate)
+  heavyMachineGun: { damage: 100, bullet: true },
   cannon20: { damage: 150, bullet: false },
   grenade: { damage: 160, bullet: false },
   shell37: { damage: 270, bullet: false },

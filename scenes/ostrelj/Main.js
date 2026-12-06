@@ -39,21 +39,25 @@ import { rayBoxEntry } from '/core/collision/ray.js'
 import CharacterModel from '/core3d/actor/characters/CharacterModel.js'
 import MouseLook from '/core3d/actor/characters/MouseLook.js'
 import TouchLook from '/core3d/actor/characters/TouchLook.js'
-import CoverSoldierModel, { coverSoldiers, flash, modelsOf as soldierModels } from '/core3d/actor/soldiers/CoverSoldierModel.js'
-import makeBomber, { bombers, modelsOf as bomberModels } from '/core3d/actor/soldiers/Bomber.js'
-import makeMiner, { modelsOf as minerModels } from '/core3d/actor/soldiers/Miner.js'
-import { dressRiflemanOf, dressRiflemanSplinterOf, riflemanFaces } from '/core3d/actor/derived/ww2/GermanSoldier.js'
-import { chetnikFaces } from '/core3d/actor/derived/ww2/Chetnik.js'
-import { mountainTroops } from '/core3d/actor/derived/ww2/heerUnits.js'
+import CoverSoldierModel, { flash } from '/core3d/actor/soldiers/CoverSoldierModel.js'
+import makeBomber from '/core3d/actor/soldiers/Bomber.js'
+import makeMiner from '/core3d/actor/soldiers/Miner.js'
+import { bombers, germanDressOf, models as enemyModels, soldiers } from './enemies.js'
 import { loadPixelArt } from '/core3d/assets/pixelArt.js'
 import LineCover, { lineCovers, models as coverModels } from '/core3d/actor/buildings/LineCover.js'
+import Rural, { rurals } from '/core3d/actor/buildings/Rural.js'
 import { hits } from '/core/gameplay/durability.js'
 import { guns } from '/core3d/actor/derived/ww2Guns.js'
 import { gunnerEye } from '/core3d/actor/flak/FlakView.js'
 import flakGunner, { feetFor, flakSeat } from '/core3d/actor/flak/FlakGunner.js'
 import Impacts from './Impacts.js'
 import EnemyMarks from './EnemyMarks.js'
-import { cutAt, defence, gradeAt, liftAt, menOf, nextSpeed, slopeAt, stretchAt, trackHeight } from './defence.js'
+import { airAttack } from './AirAttack.js'
+import TrainSounds, { trainSounds } from './TrainSounds.js'
+import Sound from '/core/io/audio/SoundSource.js'
+import StrafedTarget from '/core/gameplay/bodies/aircraft/StrafedTarget.js'
+import makeInterceptor from '/core3d/actor/aircraft/makeInterceptor.js'
+import { creekAt, cutAt, defence, gradeAt, liftAt, menOf, nextSpeed, slopeAt, stretchAt, trackHeight } from './defence.js'
 
 const messages = texts.ostrelj
 /** Where the fight begins, metres down the line, given in the address as `?at=` to try a part of it. */
@@ -116,10 +120,12 @@ export const ostrelj = {
   track: { model: { file: 'railway/narrow-track/model.glb', scale: .8 }, from: -1600, to: 60 },
   // the stony clearing of the station, `half` metres either side of the line, from `from` to `to`; firs beyond it
   clearing: { half: 14, from: -40, to: 26 },
+  // the land, `width` metres across the line, its points `cell` metres apart, drawn in squares of `piece` metres
+  land: { width: 400, cell: 4, piece: 50 },
   // the firs, `slim` of the shared fir's girth, leave a strip of `aside[0]` either side of the line for the camera and
   // cover the mountainsides out to `aside[1]`, `perMetre` of the line in the forest and the share of that in each
-  // other stretch, as `thinned`
-  firs: { perMetre: 3.3, aside: [15, 165], from: -1600, to: 70, apart: 3.5, slim: .45,
+  // other stretch, as `thinned`; they are drawn in squares of `piece` metres
+  firs: { perMetre: 3.3, aside: [15, 165], from: -1600, to: 70, apart: 3.5, slim: .45, piece: 60,
     thinned: { forest: 1, plateau: .15, cut: .5, hamlet: .2 } },
   // the wooded mountains round the valley, as in Klekovača and Grmeč (owner, 2026-12-01): a heightmap of the country's
   // own relief, each pixel `cell` metres and its brightest `height` metres high, laid with its middle at `z`; the
@@ -175,16 +181,16 @@ export const ostrelj = {
   // metres beyond it, away from the line; a round striking within `pin` metres of him pins him down; a grenade's
   // burst reaches the men within `blast.reach` metres of it
   enemyRange: 140, beyondCover: .6, pin: 2.5, blast: { reach: 3, damage: hits.grenade.damage },
-  // the water station's tank, `aside` of the line, `high` on its posts, `radius` wide and `deep`, and its barrels
-  water: { aside: -3.4, high: 3.4, radius: 1.5, deep: 2, barrels: [[-1.2, 3, .3], [-.4, 3.6, 1.1], [-1.6, -3.2, 0]] },
+  // the water station's tower, its tank `aside` of the line, turned `facing` so its spout reaches over it, and its barrels
+  water: { aside: -3.4, facing: 0, barrels: [[-1.2, 3, .3], [-.4, 3.6, 1.1], [-1.6, -3.2, 0]] },
   // a man lying on the bank across the line the whole time, watching the train
   watcher: { look: 'oker', x: 13, z: -.5, pose: 'lie' },
   // men by the staff's wagons
-  escort: [{ look: 'brkovi', x: 2.6, z: -12.5, turn: -.3, pose: 'salute' }, { woman: 'mira', x: 2.2, z: -5.5, turn: .2 },
-    { look: 'sivi', x: 2.8, z: -.5, turn: .4 }],
+  escort: [{ look: 'osnovna', x: 2.6, z: -12.5, turn: -.3, pose: 'salute' }, { woman: 'mira', x: 2.2, z: -5.5, turn: .2 },
+    { look: 'osnovna', x: 2.8, z: -.5, turn: .4 }],
   // the crowd that stays on the platform and sees them off, each with his own gesture after the train now and then,
   // `cheer` seconds apart or so, and the first within the second number of seconds of its leaving
-  crowd: [{ woman: 'jela', x: -4, z: -13.5, pose: 'wave' }, { look: 'lan', x: -5.5, z: -10.5, turn: .3, pose: 'sit' },
+  crowd: [{ woman: 'jela', x: -4, z: -13.5, pose: 'wave' }, { look: 'osnovna', x: -5.5, z: -10.5, turn: .3, pose: 'sit' },
     { woman: 'danica', x: -3.8, z: -6.5, turn: -.2 }, { look: 'zelenkasti', x: -6, z: -3.5, pose: 'sitGun' },
     { look: 'teget', x: -4.5, z: .5, turn: .4, pose: 'ground' }, { look: 'snezna', x: -6.2, z: 4.5, turn: -.3, pose: 'salute' }],
   cheer: [5, 11],
@@ -241,21 +247,11 @@ export const figureOf = ({ look, woman }, pose = 'stand') => {
 const womenWear = wornModels([danica, jela, mira, zora])
 const everyone = [...ostrelj.riders.flat(), ...ostrelj.escort, ...ostrelj.crowd, ostrelj.watcher].map(man => figureOf(man))
 const trackModel = ostrelj.track.model
-/** What to load for the enemies: every soldier who fights from cover, the bombers and the miner's charge. */
-const enemyModels = [...Object.values(coverSoldiers).flatMap(soldierModels), ...Object.values(bombers).flatMap(bomberModels),
-  ...minerModels(coverSoldiers.german)]
-/**
- * The German riflemen of the ambushes are mountain troops, each in turn in his field uniform or his splinter smock,
- * stern or with his hair showing, so no two neighbours look alike; made when first needed.
- */
-let germanDresses
-const germanDressOf = index => {
-  germanDresses ??= [dressRiflemanOf, dressRiflemanSplinterOf].flatMap(dress =>
-    Object.values(riflemanFaces).map(face => dress({ unit: mountainTroops, face })))
-  return germanDresses[index % germanDresses.length]
-}
-/** The Chetniks of the ambushes, each in turn with his own face, the younger or the leaner, so no two neighbours look alike. */
-const chetnikDresses = [undefined, chetnikFaces.young, chetnikFaces.lean]
+/** The part of the trestle bridge's model that is its deck, and the colour of the creek's water under it. */
+const bridgeDeck = 'path_path_0'
+const creekWater = 0x4f6b6e
+/** How far up the water tower its tank begins, of its height. */
+const tankFrom = .45
 /** How high the part of a cover of `kind` that stops a round reaches, which a man crouched behind it is hidden by. */
 const shelterOf = kind => Math.max(0, ...lineCovers[kind].parts.filter(({ stops }) => stops).map(({ top }) => top * lineCovers[kind].high))
 /** Where the camera stands and what it looks at, each second of its shots before the train leaves. */
@@ -276,7 +272,7 @@ export default class OstreljScene extends Scene3D {
     const houseKinds = new Set([ostrelj.house.kind, ...defence.houses.map(({ kind }) => kind)])
     const [, relief, flashPicture] = await this.session.keep(Promise.all([requestModels([...trainModelsOf(cars), trackModel,
       ...modelsOf(everyone), ...womenWear, ...[...houseKinds].map(houseModel), ...[...loads].map(kind => warDebris[kind].model),
-      guns[flak].model, ...enemyModels, ...coverModels]),
+      guns[flak].model, ...airAttack.plane.models, ...enemyModels, ...coverModels, rurals['water-tower'].model, rurals['trestle-bridge'].model]),
     getHeightData(`${assets.images}heightmaps/${ostrelj.relief.file}`), loadPixelArt(flash.picture)]))
     this.relief = relief
     this.flashPicture = flashPicture
@@ -293,6 +289,10 @@ export default class OstreljScene extends Scene3D {
     const staff = new Train(ostrelj.staff.cars)
     staff.mesh.position.set(ostrelj.staff.x, 0, ostrelj.staff.z)
     this.addMesh(staff.mesh)
+    this.sounds = new TrainSounds({ emit: (file, options) => this.sceneAudio.emit(file, options), rail: this.rail })
+    const loop = file => new Sound(file, { profile: 'ambience', loop: true, autoplay: true, beforeStart: true })
+    this.birds = loop(trainSounds.birds)
+    this.audioChildren.push({ sounds: [loop(trainSounds.wind), this.birds] })
     this.outfits = new Map()
     /** Each man's model, by his body. */
     this.models = new Map()
@@ -329,7 +329,7 @@ export default class OstreljScene extends Scene3D {
     this.woodBlocks = []
     /** Where each man of the ambushes has his cover, a box in the world. */
     this.coverOf = new Map()
-    this.addMesh(this.hamlet(), this.covers(), this.waterStation(), this.felledFir())
+    this.addMesh(this.hamlet(), this.covers(), this.waterStation(), this.felledFir(), this.creek())
     /** The enemies in the scene, each with his body, the parts the scene shows, his controllers and where he stands. */
     this.enemies = []
     /** The enemies a round can hit now: the living, and of those behind cover only the ones up to fire. */
@@ -340,7 +340,6 @@ export default class OstreljScene extends Scene3D {
     /** The station's waves: the next to come, the seconds until it does once the last has fallen, and the last's men. */
     this.station = { next: 0, lull: 0, enemies: [] }
     this.germans = 0
-    this.chetniks = 0
     /** How many enemies have fallen. */
     this.felled = 0
     /** The groups that have opened fire, whose side a rider has yet to call out. */
@@ -423,7 +422,7 @@ export default class OstreljScene extends Scene3D {
   heightAt(x, z) {
     const travel = travelOf(z)
     const line = gradeAt(travel) + liftAt(travel) * (1 - THREE.MathUtils.smoothstep(Math.abs(x), 2.5, 8))
-      + cutAt(x, travel) + this.bankAt(x)
+      + cutAt(x, travel) + this.bankAt(x) - creekAt(travel)
     const { cell, height, z: middle, left, right, rise } = ostrelj.relief
     const near = x < 0 ? left : right
     const out = THREE.MathUtils.smoothstep(Math.abs(x), near, near + rise)
@@ -444,27 +443,42 @@ export default class OstreljScene extends Scene3D {
   /** The meadow of the valley and the mountains round it, and the station's trodden stony clearing. */
   ground() {
     const group = new THREE.Group()
+    const { width, cell, piece } = ostrelj.land
     const { from: start, to: end } = ostrelj.firs
-    const length = end - start + 100
-    const geometry = new THREE.PlaneGeometry(400, length, 100, Math.round(length / 4))
-      .rotateX(-Math.PI / 2).translate(0, 0, (start + end) / 2)
-    const { position } = geometry.attributes
-    for (let i = 0; i < position.count; i++) position.setY(i, this.heightAt(position.getX(i), position.getZ(i)))
-    geometry.computeVertexNormals()
+    const middle = (start + end) / 2, length = Math.ceil((end - start + 100) / piece) * piece
     const grass = createTexture({ file: 'terrain/meadow.jpg', repeat: 60 })
     // the grass keeps its size down the long line
-    grass.repeat.y = 60 * length / 400
-    const meadow = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ map: grass, color: 0xc9cfb4 }))
+    grass.repeat.y = 60 * length / width
+    const material = new THREE.MeshLambertMaterial({ map: grass, color: 0xc9cfb4 })
+    const slope = new THREE.Vector3()
+    // in square pieces, so the camera skips those beyond the haze, behind it or aside; their normals come from the
+    // heights themselves, not from each piece's triangles, so no seam shows where two meet
+    for (let near = middle - length / 2; near < middle + length / 2; near += piece)
+      for (let left = -width / 2; left < width / 2; left += piece) {
+        const geometry = new THREE.PlaneGeometry(piece, piece, piece / cell, piece / cell)
+          .rotateX(-Math.PI / 2).translate(left + piece / 2, 0, near + piece / 2)
+        const { position, normal, uv } = geometry.attributes
+        for (let i = 0; i < position.count; i++) {
+          const x = position.getX(i), z = position.getZ(i)
+          position.setY(i, this.heightAt(x, z))
+          slope.set(this.heightAt(x - cell, z) - this.heightAt(x + cell, z), 2 * cell,
+            this.heightAt(x, z - cell) - this.heightAt(x, z + cell)).normalize()
+          normal.setXYZ(i, slope.x, slope.y, slope.z)
+          uv.setXY(i, x / width + .5, (middle - z) / length + .5)
+        }
+        const meadow = new THREE.Mesh(geometry, material)
+        meadow.receiveShadow = true
+        group.add(meadow)
+      }
+    grass.colorSpace = THREE.SRGBColorSpace
     const { half, from, to } = ostrelj.clearing
     const stones = new THREE.Mesh(new THREE.PlaneGeometry(half * 2, to - from),
       new THREE.MeshLambertMaterial({ map: createTexture({ file: 'terrain/rocks.jpg', repeat: 6 }), color: 0xb8b4aa }))
     stones.rotation.x = -Math.PI / 2
     stones.position.set(0, .01, (from + to) / 2)
-    for (const mesh of [meadow, stones]) {
-      mesh.receiveShadow = true
-      mesh.material.map.colorSpace = THREE.SRGBColorSpace
-      group.add(mesh)
-    }
+    stones.receiveShadow = true
+    stones.material.map.colorSpace = THREE.SRGBColorSpace
+    group.add(stones)
     return group
   }
 
@@ -504,32 +518,20 @@ export default class OstreljScene extends Scene3D {
   }
 
   /**
-   * The water station down the line, where the train stops `defence.water.at` metres from Oštrelj: a wooden tank on
-   * its posts `aside` of the line, beside where its locomotive stands, its spout over the line, and its `barrels`,
-   * each `[x, along, turn]` from the tank.
+   * The water station down the line, where the train stops `defence.water.at` metres from Oštrelj: the wooden tower
+   * of the village models `aside` of the line, beside where its locomotive stands, its spout over the line, and its
+   * `barrels`, each `[x, along, turn]` from the tower.
    */
   waterStation() {
-    const { aside, high, radius, deep, barrels } = ostrelj.water
+    const { aside, facing, barrels } = ostrelj.water
     const locomotive = new THREE.Box3().setFromObject(this.cars[0])
     const z = lineZ(defence.water.at) + (locomotive.min.z + locomotive.max.z) / 2
     const ground = this.heightAt(aside, z)
-    const wood = new THREE.MeshLambertMaterial({ color: 0x6e5238 })
     const group = new THREE.Group()
-    const tank = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, deep, 16), wood)
-    tank.position.set(aside, ground + high + deep / 2, z)
-    const roof = new THREE.Mesh(new THREE.ConeGeometry(radius * 1.1, .8, 16), new THREE.MeshLambertMaterial({ color: 0x4a4440 }))
-    roof.position.set(aside, ground + high + deep + .4, z)
-    group.add(tank, roof)
-    for (const [x, along] of [[-1, -1], [-1, 1], [1, -1], [1, 1]]) {
-      const post = new THREE.Mesh(new THREE.BoxGeometry(.22, high, .22), wood)
-      post.position.set(aside + x * radius * .7, ground + high / 2, z + along * radius * .7)
-      group.add(post)
-    }
-    // the spout reaches from the tank over the line, its end at the locomotive's tender
-    const spout = new THREE.Mesh(new THREE.CylinderGeometry(.12, .12, Math.abs(aside)).rotateZ(Math.PI / 2),
-      new THREE.MeshLambertMaterial({ color: 0x333333 }))
-    spout.position.set(aside / 2, ground + high + .3, z)
-    group.add(spout)
+    const tower = new Rural('water-tower').mesh
+    tower.position.set(aside, ground, z)
+    tower.rotation.y = facing
+    group.add(tower)
     for (const [x, along, turn] of barrels) {
       const barrel = loadedModel(warDebris.barrel.model).clone(true)
       barrel.position.set(aside + x, this.heightAt(aside + x, z + along), z + along)
@@ -539,8 +541,32 @@ export default class OstreljScene extends Scene3D {
     group.traverse(part => {
       if (part.isMesh) part.castShadow = part.receiveShadow = true
     })
-    this.shotBlocks.push({ ...blockOf(new THREE.Box3().setFromObject(tank)), surface: 'wood' })
+    // its tank stops a round, over the open posts that carry it
+    const tank = new THREE.Box3().setFromObject(tower)
+    tank.min.y += (tank.max.y - tank.min.y) * tankFrom
+    this.shotBlocks.push({ ...blockOf(tank), surface: 'wood' })
     return group
+  }
+
+  /**
+   * The creek past the deep cut, its water across the valley at the bottom of its bed, and the wooden trestle bridge
+   * that carries the line over it, its deck under the rails.
+   */
+  creek() {
+    const { at, depth, inner } = defence.creek
+    const z = lineZ(at), rails = trackHeight(at)
+    const group = new THREE.Group()
+    const bridge = new Rural('trestle-bridge').mesh
+    const deck = new THREE.Box3().setFromObject(bridge.getObjectByName(bridgeDeck)).max.y
+    bridge.position.set(0, rails - deck, z)
+    bridge.traverse(part => {
+      if (part.isMesh) part.castShadow = true
+    })
+    const water = new THREE.Mesh(new THREE.PlaneGeometry(ostrelj.land.width, inner * 2 + 2),
+      new THREE.MeshLambertMaterial({ color: creekWater }))
+    water.rotation.x = -Math.PI / 2
+    water.position.set(0, rails - depth + .4, z)
+    return group.add(bridge, water)
   }
 
   /**
@@ -622,6 +648,8 @@ export default class OstreljScene extends Scene3D {
   tracks(x, from = ostrelj.track.from, to = ostrelj.track.to) {
     const piece = loadedModel(trackModel)
     const length = new THREE.Box3().setFromObject(piece).getSize(new THREE.Vector3()).x
+    /** How long a rail is, between the joints the wheels clack over. */
+    this.rail = length
     const group = new THREE.Group()
     for (let z = from + length / 2; z - length / 2 < to; z += length) {
       const segment = piece.clone(true)
@@ -657,7 +685,7 @@ export default class OstreljScene extends Scene3D {
    * thinner on the stretches out of the forest.
    */
   forest() {
-    const { perMetre, aside: [near, far], from, to, apart, slim, thinned } = ostrelj.firs
+    const { perMetre, aside: [near, far], from, to, apart, slim, piece, thinned } = ostrelj.firs
     const { half, from: clearFrom, to: clearTo } = ostrelj.clearing
     const count = Math.round(perMetre * (to - from))
     const positions = []
@@ -676,8 +704,12 @@ export default class OstreljScene extends Scene3D {
       placed.set(cell, [...placed.get(cell) ?? [], fir])
     }
     // the shared firs are broad cones; these are drawn slimmer, their places unchanged
-    const firs = createFirTrees(positions.map(({ x, y, z }) => ({ x: x / slim, y, z: z / slim })))
+    const firs = new THREE.Group()
     firs.scale.set(slim, 1, slim)
+    // in square pieces, so the camera skips those beyond the haze or behind it instead of drawing every fir each frame
+    const pieces = Map.groupBy(positions, ({ x, z }) => `${Math.floor(x / piece)} ${Math.floor(z / piece)}`)
+    for (const piece of pieces.values())
+      firs.add(createFirTrees(piece.map(({ x, y, z }) => ({ x: x / slim, y, z: z / slim }))))
     return firs
   }
 
@@ -875,6 +907,10 @@ export default class OstreljScene extends Scene3D {
     const [stand, look] = [at(this.time), new THREE.Vector3().fromArray(shots[1].evaluate(Math.min(this.time, lastShot)))]
     const pace = Math.min(1, stand.distanceTo(at(this.time - .1)) / .13)
     stand.y += Math.abs(Math.sin(this.time * steps * Math.PI)) * bob * pace
+    // a step on the gravel each time his head is lowest
+    const step = Math.floor(this.time * steps)
+    if (pace > .3 && step !== this.lastStep) this.sounds.step()
+    this.lastStep = step
     this.camera.position.copy(stand)
     this.camera.lookAt(look.lerp(new THREE.Vector3(0, 1.5, this.train.mesh.position.z),
       THREE.MathUtils.smoothstep(this.travel, 0, turn)))
@@ -948,6 +984,8 @@ export default class OstreljScene extends Scene3D {
     const playerModel = new CharacterModel(this.player, { mesh: createPlayerBox({ visible: false }),
       attackSound: 'aircraft-gun.mp3', attackProfile: 'cannon' })
     this.audioPlayer = () => playerModel
+    this.birds.stop()
+    this.sounds.atGun()
     this.add(this.player, playerModel, ...views)
     this.gun.visible = false
   }
@@ -1117,11 +1155,11 @@ export default class OstreljScene extends Scene3D {
     const looks = { flashPicture: this.flashPicture, front: { x: 0, z }, viewer: this.player, profile: 'distantFire' }
     const enemy = { man, at, parts: [], controllers: [] }
     if (man.bomber) {
-      const { body, controller, parts } = makeBomber(man.bomber, { x: man.x, z, groundAt, yaw: side < 0 ? 0 : Math.PI,
+      const { body, controller, parts } = makeBomber(bombers[man.bomber], { x: man.x, z, groundAt, yaw: side < 0 ? 0 : Math.PI,
         targets: this.defenders, onBurst: point => this.blast(point), landOn: (x, z) => this.landOn(x, z) })
       Object.assign(enemy, { body, parts, controllers: [controller] })
     } else if (man.miner) {
-      const { body, view } = makeMiner({ x: man.x, z, groundAt, ...looks })
+      const { body, view } = makeMiner({ x: man.x, z, groundAt, soldier: soldiers.german, ...looks })
       Object.assign(enemy, { body, parts: [view] })
       this.miner = enemy
     } else {
@@ -1132,9 +1170,7 @@ export default class OstreljScene extends Scene3D {
       const body = new FrontSoldier({ x, z, groundAt, firearm })
       body.goal = { x, z, cover: shelterOf(man.cover) }
       body.inCover = true
-      const soldier = man.soldier === 'chetnik'
-        ? { ...coverSoldiers.chetnik, dress: chetnikDresses[this.chetniks++ % chetnikDresses.length] }
-        : man.soldier ? coverSoldiers[man.soldier] : { ...coverSoldiers.german, dress: germanDressOf(this.germans++) }
+      const soldier = man.soldier ? soldiers[man.soldier] : { ...soldiers.german, dress: germanDressOf(this.germans++) }
       const fighter = new CoverFighter(body, { targets: this.defenders, range: ostrelj.enemyRange, ...fight,
         sees: (body, target) => this.sees(body, target), clearShot: (body, target) => this.clearShot(body, target) })
       Object.assign(enemy, { body, parts: [new CoverSoldierModel(body, { ...looks, soldier })], controllers: [fighter],
@@ -1260,6 +1296,11 @@ export default class OstreljScene extends Scene3D {
     if (this.miner?.body.alive) stops.push(this.miner.at - minerShort)
     if (!this.tree.done) stops.push(this.treeStop)
     return stops
+  }
+
+  /** Whether the train has stopped at the end of the line, at the front. */
+  get atFront() {
+    return this.speed === 0 && Math.abs(this.travel - defence.length) <= 1
   }
 
   /** Where the train stands before the felled fir, its locomotive `short` of it. */
@@ -1517,9 +1558,14 @@ export default class OstreljScene extends Scene3D {
       if (!this.seenAboard.has(body)) this.seenAboard.set(body, seenThrough(body, this.ashore))
       this.targetsAboard.push(this.seenAboard.get(body))
     }
+    // the plane is the gun's, out of the riders' reach
+    if (this.plane?.alive) this.targets.push(this.plane)
   }
 
-  /** The fight on the way: ambushes come and go, the station holds the train, and the train breaks through, or the player or all riders fall. */
+  /**
+   * The fight on the way: ambushes come and go, the station holds the train, a plane strafes it after the station and
+   * the fight is won when it falls, or lost when the player or all riders fall.
+   */
   fight(dt) {
     this.ambush()
     this.holdStation(dt)
@@ -1534,13 +1580,42 @@ export default class OstreljScene extends Scene3D {
     this.impacts.update(dt)
     // the enemies firing at the train are marked while the fight goes on
     this.marks.draw(this.camera, this.session.state === 'running'
-      ? this.enemies.filter(enemy => enemy.engaged && enemy.body.alive).map(({ body }) => body) : [])
+      ? [...this.enemies.filter(enemy => enemy.engaged && enemy.body.alive).map(({ body }) => body),
+        ...this.plane?.alive ? [this.plane] : []] : [])
     if (this.player.dead) return this.lose(messages.defeat)
     if (this.session.state !== 'running') return
     this.watchGun()
     const living = this.boarders.filter(({ body }) => body.alive).length
     if (!living) return this.defeat(messages.comradesLost)
-    if (this.watered && this.stationCleared) this.victory(messages.victory(living, this.felled))
+    if (this.watered && this.stationCleared && !this.plane) this.launchPlane()
+    if (this.atFront) this.victory(messages.victory(living, this.felled))
+  }
+
+  /**
+   * Once the train has left the water station a plane comes in down the line and strafes it, pass after pass, until
+   * the player brings it down; it aims at the train's cars, whose box in the train's own coordinates `strafed` keeps.
+   */
+  launchPlane() {
+    const box = new THREE.Box3()
+    for (const car of this.cars) box.expandByObject(car)
+    box.applyMatrix4(this.ashore)
+    const size = box.getSize(new THREE.Vector3())
+    this.strafed = { middle: box.getCenter(new THREE.Vector3()), size: { length: size.x, height: size.y, width: size.z } }
+    this.strafedTrain = new StrafedTarget({ men: this.boarders.map(({ body }) => body), share: airAttack.share })
+    this.placeStrafed()
+    const x = airAttack.aside, z = lineZ(this.travel) - airAttack.ahead
+    const { body, model, guns } = makeInterceptor(airAttack.plane.description, { target: this.strafedTrain,
+      clock: this.session.clock, groundAt: (x, z) => this.heightAt(x, z), x, y: this.heightAt(x, z) + airAttack.height, z,
+      hitShare: airAttack.hitShare })
+    this.plane = body
+    this.add(body, model, guns)
+    this.ui.showMessage(messages.plane)
+  }
+
+  /** The train's cars as the plane strafes them, where the moving train has carried them. */
+  placeStrafed() {
+    const { x, y, z } = this.strafed.middle.clone().applyMatrix4(this.aboard)
+    this.strafedTrain.place({ x, y, z, size: this.strafed.size })
   }
 
   sceneUI() {
@@ -1553,7 +1628,9 @@ export default class OstreljScene extends Scene3D {
       this.time += dt
       this.walkBoarders()
       this.move(dt)
+      this.sounds.update(dt, this.travel)
       if (this.fighting) this.atGun()
+      if (this.strafedTrain) this.placeStrafed()
     }
     super.update(dt)
     if (!this.train) return
@@ -1575,6 +1652,7 @@ export default class OstreljScene extends Scene3D {
     if (this.departsAt === undefined || this.time < this.departsAt) return
     if (!this.departed) {
       this.departed = true
+      this.sounds.depart()
       this.seeOff()
     }
     this.salute()

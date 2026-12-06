@@ -22,6 +22,18 @@ test('a forearm takes its share of its hand\'s twist about its length, and the h
   assert.deepEqual([...clip.tracks[0].values], [...new Float32Array(arm.toArray())], 'the loaded clip is not changed')
 })
 
+test('a forearm takes its share of the twist when its keys and its hand\'s are not the same', () => {
+  const twist = angle => new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), angle)
+  const arm = new THREE.QuaternionKeyframeTrack('mixamorigLeftForeArm.quaternion', [0, 1], [...twist(0).toArray(), ...twist(0).toArray()])
+  const hand = new THREE.QuaternionKeyframeTrack('mixamorigLeftHand.quaternion', [0, .5, 1],
+    [...twist(0).toArray(), ...twist(2).toArray(), ...twist(0).toArray()])
+  const [spread] = spreadTwist([new THREE.AnimationClip('Rifle Idle', 1, [arm, hand])], .5)
+  const at = (track, time) => new THREE.Quaternion().fromArray(track.createInterpolant().evaluate(time))
+  const [newArm, newHand] = spread.tracks
+  assert.ok(Math.abs(at(newArm, .5).angleTo(twist(0)) - 1) < 1e-3, 'the forearm turns half the twist at its hand\'s key')
+  assert.ok(at(newArm, .5).multiply(at(newHand, .5)).angleTo(twist(2)) < 1e-3, 'the hand turns as before')
+})
+
 test('Zora\'s left wrist, half turned round on her rifle, is not pinched thin', async t => {
   t.mock.method(THREE.TextureLoader.prototype, 'load', (url, onLoad) => {
     const texture = new THREE.Texture({ width: 64, height: 64 })

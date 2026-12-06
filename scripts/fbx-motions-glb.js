@@ -1,5 +1,5 @@
 // Turns Mixamo motion files (FBX) into GLB files of the same clips, a seventh of the size, beside them: each clip as the
-// game read it from the FBX, its hips already in the centimetres of the shared motions, on bare nodes named as its
+// game read it from the FBX, its hips moved as on the rig of the shared motions, on bare nodes named as its
 // bones, without the skin. It reads every GLB back and stops at the first number that differs from the FBX.
 // Usage: node --import ./tests/unit/setup/register.js scripts/fbx-motions-glb.js <folder> [name...]
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs'
@@ -8,6 +8,7 @@ import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js'
 import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { scaleHips } from '/core3d/loaders.js'
+import { motionHips } from '/core3d/actor/derived/ww2/partisanFigure.js'
 
 const [folder, ...chosen] = process.argv.slice(2)
 const names = chosen.length ? chosen
@@ -16,12 +17,12 @@ const names = chosen.length ? chosen
 const arrayBuffer = bytes => bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength)
 
 /**
- * The first clip of a motion file, its hips moved in the centimetres of the shared motions: a file saved in metres (its
- * `unitScaleFactor` 100) has them a hundred times nearer.
+ * The first clip of a motion file, its hips moved as on the rig of the shared motions: one saved in metres, or on a
+ * character of other height, has them as much nearer as its own hips stand lower.
  */
 const fbxClip = name => {
   const motion = new FBXLoader().parse(arrayBuffer(readFileSync(`${folder}/${name}.fbx`)), '')
-  return scaleHips([motion.animations[0]], motion.userData.unitScaleFactor ?? 1)[0]
+  return scaleHips([motion.animations[0]], motionHips / motion.getObjectByName('mixamorigHips').position.y)[0]
 }
 
 /** A GLB of `clip` alone, on a node for each bone its tracks move. */

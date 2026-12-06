@@ -139,20 +139,21 @@ export const texts = {
   ostrelj: {
     // the name board on the station cabin
     stationSign: 'OŠTRELJ',
-    report: 'Bosnian Krajina, summer 1942\n\nThe Partisan train leaves Oštrelj for the front through ground the enemy holds. Your task is to defend it from the captured anti-aircraft gun on the last wagon.',
+    report: 'Bosnian Krajina, autumn 1942\n\nThe Partisan train leaves Oštrelj carrying fighters toward the front at Bihać, through ground the enemy holds. Your task is to defend it from the captured anti-aircraft gun on the last wagon.',
     intro: 'Shoot the enemy by the line before he hits the train. Fire in short bursts, or the barrels overheat.',
     defeat: 'You are dead. Mission failed.',
     comradesLost: 'All your comrades on the train have fallen. Mission failed.',
     // how many of the riders reached the front, and how many enemies fell on the way
-    victory: (arrived, felled) => `The train has broken through to the front. Comrades who reached it alive: ${arrived}. Enemies fallen on the way: ${felled}.`,
+    victory: (arrived, felled) => `The train has reached the front at Bihać, where the Bihać operation is under way. Comrades who reached it alive: ${arrived}. Enemies fallen on the way: ${felled}.`,
     comrades: 'Comrades',
     // a rider calls out where the fire comes from
     fireFrom: { left: 'Left!', right: 'Right!', behind: 'Behind us!' },
-    overheated: 'The barrels are too hot. Let them cool!',
+    overheated: 'The gun has overheated. Pause between bursts!',
     loaderDown: 'Your loader has fallen. You change the magazines alone.',
     miner: 'A miner by the line! Shoot him, or the train stops.',
     tree: 'A felled tree on the line! Cover your comrades while they push it off.',
     water: 'The train stops for water. Hold the enemy back!',
+    plane: 'An enemy plane! Shoot it down before it strafes the train.',
   },
   avatar: {
     lava: 'Get out of the lava, you\'re burning!',

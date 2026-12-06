@@ -77,6 +77,11 @@ export default class Stage2D extends Scene2D {
     ctx.fillRect(0, ground, this.width, this.height - ground)
   }
 
+  /** A canvas of the view. */
+  snapshot() {
+    return this.canvas
+  }
+
   render() {
     this.renderer.cameraX = this.cameraX
     this.renderer.cameraY = this.cameraY

@@ -83,8 +83,8 @@ export default class OtpisaniScene extends Scene2D {
     this.walks = new Map()
     /** How long each German out of hiding has been out, when he fires and when he hides again. */
     this.ambushes = new Map()
-    // every street loads at the start, so the next one is there the moment it begins
-    this.panoramas = streets.map(({ image }) => new Panorama(image, this))
+    // only the first street before the start; each next one loads while the one before it is fought (update)
+    this.panoramas = []
     this.startStage(0)
     showCrosshair()
   }
@@ -113,7 +113,7 @@ export default class OtpisaniScene extends Scene2D {
     this.stage = streets[index]
     this.stageIndex = index
     this.fallen = 0
-    this.background = this.panoramas[index]
+    this.background = this.panoramas[index] ??= new Panorama(streets[index].image, this)
     this.cameraX = 0
     this.crates = this.stage.supplies.map(([x, feet]) => new SupplyCrate({ x, feet, scale: () => this.scale }))
     this.add(...this.crates)
@@ -395,6 +395,9 @@ export default class OtpisaniScene extends Scene2D {
   /** The street slides on to its end; once enough Germans have fallen the next street begins, after the last the win. */
   update(dt, t) {
     if (this.ui.outro) return
+    // the next street loads now, so it is there the moment it begins
+    const next = this.stageIndex + 1
+    if (next < streets.length) this.panoramas[next] ??= new Panorama(streets[next].image, this)
     this.cameraX = Math.min(this.background.length, this.cameraX + pace.slide * this.height * dt)
     this.player.position.x = this.cameraX + this.width * .5
     super.update(dt, t)

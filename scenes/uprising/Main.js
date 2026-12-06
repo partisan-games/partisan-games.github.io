@@ -8,7 +8,6 @@ import SideSoldier, { sideSoldiers } from '/core/gameplay/bodies/soldiers/SideSo
 import FlagBearer, { bearerKinds } from '/core/gameplay/bodies/soldiers/FlagBearer.js'
 import MortarSprite from '/core/actor/artillery/MortarSprite.js'
 import { wreckFor } from '/core/actor/wreckView.js'
-import imageReady from '/core/io/imageReady.js'
 import MortarCrewSprite from '/core/actor/soldiers/MortarCrewSprite.js'
 import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
 import { partisanMovement } from '/core/actor/actionArt.js'
@@ -277,6 +276,8 @@ export default class UstanakScene extends Scene2D {
 
   start() {
     this.battlefield.startRound()
+    // the bunker's wreck loads in play: until it has, a destroyed bunker is drawn as it stood
+    wreckFor(this.bunker.image.src)
     super.start()
     this.turns.waitForRelease = this.firstFireHeld
     // the report has told where the match begins, so the opening message is only the turn and how to play
@@ -364,7 +365,7 @@ export default class UstanakScene extends Scene2D {
   }
 
   imagesLoaded() {
-    return Promise.all([super.imagesLoaded(), this.battlefield.loaded(), imageReady(wreckFor(this.bunker.image.src))])
+    return Promise.all([super.imagesLoaded(), this.battlefield.loaded()])
   }
 
   update(dt, t) {

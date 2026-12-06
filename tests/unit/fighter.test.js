@@ -176,3 +176,46 @@ test('an interceptor passes above the plane when there is no room below it', () 
   plane.y = interceptor.passOffset
   assert.equal(new Interceptor(body, { plane, random: () => 0 }).passSide, 1)
 })
+
+test('a 3D fighter fires each of its guns from where its model has it, at its own real rate, until its rounds are spent', async() => {
+  const { default: Interceptor } = await import('/core/gameplay/bodies/aircraft/Interceptor.js')
+  const { firearmOf } = await import('/core/gameplay/Firearm.js')
+  const { description } = await import('/core3d/aircraft/derived/Messerschmitt.js')
+  const clock = new GameClock()
+  const plane = new Interceptor({ target: { x: 100, y: 0, z: 0, alive: true }, clock, guns: description.guns })
+  Object.assign(plane, { yaw: 0, pitch: 0 })
+  const fired = () => plane.rounds.projectiles.filter(round => round.active)
+  plane.fire()
+  // the cowling pair, the hub cannon and the two in gondolas out on the wings fire their first rounds together
+  assert.equal(fired().length, 5)
+  assert.ok(fired().filter(round => Math.abs(round.launched.z) > 1.5).length === 2, 'two out on the wings')
+  const hub = fired().find(round => round.explosive && round.damage === firearmOf('mk108').damage)
+  assert.ok(hub, 'the 30 mm shell of the hub cannon explodes')
+  // over a second each gun fires as often as its real rate lets it, the 900 a minute of the MG 131 most often
+  for (let i = 0; i < 30; i++) {
+    clock.advance(1 / 30)
+    plane.fire()
+  }
+  const [cowling, hubGun] = plane.guns
+  assert.ok(Math.abs(300 - cowling.rounds - 900 / 60) <= 2, 'the MG 131 at 900 a minute')
+  assert.ok(65 - hubGun.rounds < 300 - cowling.rounds, 'the slower MK 108')
+  for (let i = 0; i < 30 * 30; i++) {
+    clock.advance(1 / 30)
+    plane.fire()
+  }
+  assert.equal(hubGun.rounds, 0, 'its 65 shells spent')
+})
+
+test('a 3D fighter with no forward guns holds its fire, and one that carried bombs drops them one by one', async() => {
+  const { default: Interceptor } = await import('/core/gameplay/bodies/aircraft/Interceptor.js')
+  const clock = new GameClock()
+  const plane = new Interceptor({ target: { x: 100, y: 0, z: 0, alive: true }, clock, guns: [], bombs: 2, y: 50 })
+  plane.fire()
+  assert.equal(plane.rounds.projectiles.length, 0)
+  for (let i = 0; i < 3; i++) {
+    plane.dropBomb()
+    clock.advance(1)
+  }
+  assert.equal(plane.bombs.projectiles.filter(bomb => bomb.active).length, 2)
+  assert.equal(plane.bombsLeft, 0)
+})

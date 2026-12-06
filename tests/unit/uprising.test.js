@@ -7,11 +7,12 @@ import { crater } from '/scenes/uprising/Terrain.js'
 import { loadAtlas } from './helpers/atlas.js'
 import { hits } from '/core/gameplay/durability.js'
 
-let Scene
+let Scene, placeOrder
 
 before(async() => {
   createPageElements()
   Scene = (await import('/scenes/uprising/Main.js')).default
+  ;({ placeOrder } = await import('/scenes/uprising/Battlefield.js'))
 })
 
 /**
@@ -67,6 +68,7 @@ test('the round composes the still backdrop once and keeps drawing the live wind
   battlefield.picture.getContext = () => ({ createLinearGradient: () => ({ addColorStop() {} }), fillRect() {} })
   battlefield.ctx = { save() {}, restore() {}, drawImage() {} }
   battlefield.ground.render = () => {}
+  placeOrder.forEach((id, index) => battlefield.placeAt(index))
   for (const place of battlefield.places) {
     for (const image of place.scenery.images.values())
       Object.defineProperties(image, { complete: { value: true }, naturalWidth: { value: 1 } })

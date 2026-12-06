@@ -146,11 +146,19 @@ for (const page of htmlPages) {
 
 // the home page's cabinets show the games of games.js, in its order and with its years, titles, subtitles and 2P tags
 const { games } = await import(pathToFileURL(join(root, 'games.js')).href)
-const cabinets = [...indexHtml.matchAll(/data-path="([^"]+)"[^>]*>\s*<h3><span class="arcade-year">([^<]*):<\/span>([^<]*)(?:<small class="arcade-subtitle">([^<]*)<\/small>)?<\/h3>\s*<div class="arcade-screen">.*?(<span class="arcade-players">2P<\/span>)?<\/div>/g)]
+const cabinets = [...indexHtml.matchAll(/data-path="([^"]+)"[^>]*>\s*<h3><span class="arcade-year">([^<]*):<\/span>([^<]*)(?:<small class="arcade-subtitle">([^<]*)<\/small>)?<\/h3>\s*<div class="arcade-screen">.*?(<span class="arcade-players">2P<\/span>)?<\/span><\/div>/g)]
   .map(([, path, year, title, subtitle, players]) => ({ path, year, title, subtitle, players: players ? 2 : undefined }))
 const listed = Object.entries(games).map(([path, { year, title, subtitle, players }]) => ({ path, year, title, subtitle, players }))
 if (JSON.stringify(cabinets) !== JSON.stringify(listed))
   report(join(root, 'index.html'), 1, 'its game cabinets differ from games.js; write the year, title, subtitle and 2P tag there and here alike')
+
+// each cabinet's 2D or 3D tag says what its scene is drawn as
+for (const [, path, view] of indexHtml.matchAll(/data-path="([^"]+)".*?<span class="arcade-view">(\w+)<\/span>/gs)) {
+  const drawn = readFileSync(join(root, 'scenes', path, 'Main.js'), 'utf8').match(/extends Scene(2D|3D)\b/)?.[1]
+  if (view !== drawn) report(join(root, 'index.html'), 1, `the cabinet of ${path} is tagged ${view}, but its scene is ${drawn ?? 'neither 2D nor 3D'}`)
+}
+if ((indexHtml.match(/data-path="/g) ?? []).length !== (indexHtml.match(/class="arcade-view"/g) ?? []).length)
+  report(join(root, 'index.html'), 1, 'every game cabinet needs its 2D or 3D tag')
 
 // docs/*.md and the project's skills state present rules; dated decisions and run logs pile up there, so they may live
 // only in docs/references/

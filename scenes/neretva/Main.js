@@ -91,7 +91,7 @@ export default class NeretvaScene extends Scene2D {
     const { kind, ...army } = armies[faction]
     return {
       ...army,
-      background: new Background(`background/neretva-1943-${faction}.png`),
+      background: new Background(`background/neretva-1943-${faction}.webp`),
       near: this.praviSvabe(8, sideProjection({ pxPerMeter, groundY: viewport.height * view.rows.near }), { scale: 1, faction, kind }),
       far: this.praviSvabe(12, sideProjection({ pxPerMeter: pxPerMeter / 2, groundY: viewport.height * view.rows.far }),
         { scale: .5, faction, kind }),

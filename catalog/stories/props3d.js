@@ -5,6 +5,7 @@ import * as campModule from '/core3d/actor/buildings/CampProp.js'
 import Church, * as churchModule from '/core3d/actor/buildings/Church.js'
 import DrvarProp, * as drvarModule from '/core3d/actor/buildings/DrvarProp.js'
 import Ruin, * as ruinModule from '/core3d/actor/buildings/Ruin.js'
+import Rural, * as ruralModule from '/core3d/actor/buildings/Rural.js'
 import Spomenik, * as spomenikModule from '/core3d/actor/buildings/Spomenik.js'
 import FacadeHouse, * as facadeModule from '/core3d/actor/buildings/FacadeHouse.js'
 import Milutin, * as monumentModule from '/core3d/actor/buildings/Milutin.js'
@@ -27,6 +28,7 @@ import { grenadeModels } from '/core3d/actor/GrenadeModel.js'
 import WeaponProp, * as weaponPropModule from '/core3d/actor/WeaponProp.js'
 import Gun, * as gunModule from '/core3d/actor/derived/ww2Guns.js'
 import * as weapons from '/core3d/actor/weaponModels.js'
+import { inCatalog } from '../outOfWar.js'
 
 /** The props of a camp, each with its group by what it is, so any game can take the same one. */
 const camp = [
@@ -239,6 +241,18 @@ const reserveRuins = Object.entries(ruinModule.ruins).map(([kind, { name, model 
   },
 }))
 
+/** The things of a village and a country railway in reserve, each alone. */
+const village = Object.entries(ruralModule.rurals).map(([kind, { name, model }]) => ({
+  id: `selo-${kind}`, name, game: 'Zajednička biblioteka', block: ruralModule, stage: Stage3D,
+  catalogGroup: ['Scenografija', 'Selo'],
+  create: async stage => {
+    await requestModels([model])
+    const block = new Rural(kind)
+    stage.add(block)
+    return block
+  },
+}))
+
 /** Each railway car alone, the wagons after the locomotives; a whole train is put together in its game. */
 const trains = Object.entries(trainModule.railwayCars).map(([kind, { name, narrow, engine }]) => ({
   id: `vagon-${kind}`, name, game: gameTitles(narrow ? 'ostrelj' : 'ratweek'), block: trainModule, stage: Stage3D,
@@ -265,7 +279,7 @@ const guns3d = Object.entries(gunModule.guns).map(([id, { name, model }]) => ({
 }))
 
 /** The ships of the war, each on the ground that stands for the water. */
-const ships = Object.entries(shipModule.ships).map(([id, { name, model }]) => ({
+const ships = Object.entries(shipModule.ships).filter(inCatalog).map(([id, { name, model }]) => ({
   id, name, game: 'Katalog', block: shipModule, stage: Stage3D, catalogGroup: ['Brodovi'],
   create: async stage => {
     await requestModels([model])
@@ -297,7 +311,6 @@ const partisanCap = {
  * The PS1 MP40 lies on its side, its barrel along +x and its magazine down along +z.
  */
 const mp40Ps1 = { file: 'weapon/mp40-ps1/model.glb', scale: 1, barrel: [1, 0, 0], tip: [1, .5, .105] }
-const stickPbr = { file: 'weapon/stick-grenade-pbr/model.glb', size: .365, shouldCenter: true }
 
 /** The guns the games' characters hold, each on its own, at its real length (owner, 2026-12-02). */
 const guns = [
@@ -307,7 +320,6 @@ const guns = [
   [mp40Ps1, 'mp40-ps1', 'MP40 PS1', weapons.mp40.hold.length],
   [weapons.sten, 'sten', 'Sten'],
   [weapons.mg42, 'mg42', 'MG 42'],
-  [weapons.mg42Detailed, 'mg42-detaljan', 'MG 42 detaljan'],
   [weapons.mg34, 'mg34', 'MG 34'],
   [weapons.bren, 'bren', 'Bren'],
   [weapons.flameGun, 'bacac-plamena', 'Bacač plamena'],
@@ -328,7 +340,6 @@ const guns = [
 const grenades = [
   [grenadeModels.spoon, 'kasikara', 'Kašikara'],
   [grenadeModels.stick, 'bomba-s-drskom', 'Bomba s drškom'],
-  [stickPbr, 'bomba-s-drskom-pbr', 'Bomba s drškom PBR'],
   [grenadeModels.molotov, 'molotovljev-koktel', 'Molotovljev koktel'],
 ].map(([model, id, name]) => ({
   id, name, game: 'Katalog', block: grenadeModule, stage: Stage3D, catalogGroup: ['Oružje'],
@@ -340,4 +351,4 @@ const grenades = [
   },
 }))
 
-export const props = [...camp, church, milutin, partisanCap, ...guns, ...grenades, sandbags, ...lineCovers, barricade, wireFence, sandbagWall, concreteWall, facadeHouse, ...town, ...debris, ...trees, ...ruins, ...reserveRuins, ...spomenici, ...trains, ...ships, ...guns3d]
+export const props = [...camp, church, milutin, partisanCap, ...guns, ...grenades, sandbags, ...lineCovers, barricade, wireFence, sandbagWall, concreteWall, facadeHouse, ...town, ...debris, ...trees, ...ruins, ...reserveRuins, ...spomenici, ...village, ...trains, ...ships, ...guns3d]

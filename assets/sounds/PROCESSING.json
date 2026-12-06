@@ -869,6 +869,108 @@
       "review": "Measured after processing; not auditioned, checked in a browser, or verified in a full game mix",
       "prepared_sha256": "07281e5971f696b664cbab59853661c79e307794a718f659776978fcd2184727",
       "bytes": 125826
+    },
+    {
+      "file": "birds-forest.mp3",
+      "source": "https://freesound.org/people/AudioPapkin/sounds/813278/",
+      "license": "CC0-1.0",
+      "input": "public HQ MP3 preview https://cdn.freesound.org/previews/813/813278_8698658-hq.mp3",
+      "original_sha256": "2bcc7829cf31ff0ca3eb9a967c5236a5f1f4a12752890cba0b351ce749ec2d62",
+      "loop_processing": {
+        "start_s": 43.0,
+        "source_duration_s": 15.25,
+        "output_duration_s": 15.0,
+        "crossfade_s": 0.25,
+        "channels": "stereo",
+        "curve": "linear tail/head crossfade"
+      },
+      "calibration": {
+        "gain_db": -3.2,
+        "method": "integrated_lufs",
+        "target": -30,
+        "input_value": -26.8,
+        "output_value": -30.3,
+        "output_true_peak_dbtp": -17.2
+      },
+      "review": "Measured after processing; not auditioned, checked in a browser, or verified in a full game mix",
+      "prepared_sha256": "afab60a9179a48e787bafe698f3c7a9fcf808597efc12858ddc144099e6d3479",
+      "bytes": 361196
+    },
+    {
+      "file": "steam-whistle.mp3",
+      "source": "https://freesound.org/people/Bidone/sounds/71778/",
+      "license": "CC0-1.0",
+      "input": "public HQ MP3 preview https://cdn.freesound.org/previews/71/71778_706955-hq.mp3",
+      "original_sha256": "42c528eda2c2038fa3dce9ae32c430acce64dec23bc58886307a333c597d8d8c",
+      "excerpt": {
+        "start_s": 0.33,
+        "duration_s": 2.85,
+        "fade_in_s": 0.03,
+        "fade_out_s": 0.15,
+        "channels": "mono"
+      },
+      "calibration": {
+        "gain_db": -2.1,
+        "method": "integrated_lufs",
+        "target": -22,
+        "input_value": -19.9,
+        "output_value": -22.0,
+        "output_true_peak_dbtp": -10.7
+      },
+      "review": "Measured after processing; not auditioned, checked in a browser, or verified in a full game mix",
+      "prepared_sha256": "089a81aa9fdee54949864d4164798558887d21974b2de5776174c811c6fff721",
+      "bytes": 31373
+    },
+    {
+      "file": "steam-chuff.mp3",
+      "source": "https://freesound.org/people/birdOfTheNorth/sounds/623817/",
+      "license": "CC0-1.0",
+      "input": "public HQ MP3 preview https://cdn.freesound.org/previews/623/623817_12923717-hq.mp3",
+      "original_sha256": "35d320af6aa34c36f0e03554124cf28a666633ebcfc64afaef231ab9dc706ee7",
+      "derived_from": "https://freesound.org/people/keithpeter/sounds/125211/ (CC0-1.0), one chuff extracted by the uploader",
+      "excerpt": {
+        "start_s": 0.0,
+        "duration_s": 0.55,
+        "fade_in_s": 0.005,
+        "fade_out_s": 0.1,
+        "channels": "mono"
+      },
+      "calibration": {
+        "gain_db": -8.2,
+        "method": "integrated_lufs",
+        "target": -24,
+        "input_value": -15.8,
+        "output_value": -24.0,
+        "output_true_peak_dbtp": -9.3
+      },
+      "review": "Measured after processing; not auditioned, checked in a browser, or verified in a full game mix",
+      "prepared_sha256": "d765adb6488cca3b789f73a4bea96b315deaa30eb4b622b3b64a6edaaea7bef1",
+      "bytes": 6747
+    },
+    {
+      "file": "train-wheels.mp3",
+      "source": "https://freesound.org/people/JPGLS/sounds/699759/",
+      "license": "CC0-1.0",
+      "input": "public HQ MP3 preview https://cdn.freesound.org/previews/699/699759_5366272-hq.mp3",
+      "original_sha256": "b4b89878c3a7b6355e18e2d88a4f9b968ef243fdf0f3f0875ee6522e6caf749b",
+      "excerpt": {
+        "start_s": 2.88,
+        "duration_s": 0.5,
+        "fade_in_s": 0.01,
+        "fade_out_s": 0.1,
+        "channels": "mono"
+      },
+      "calibration": {
+        "gain_db": -8.2,
+        "method": "integrated_lufs",
+        "target": -24,
+        "input_value": -15.8,
+        "output_value": -24.0,
+        "output_true_peak_dbtp": -5.9
+      },
+      "review": "Measured after processing; not auditioned, checked in a browser, or verified in a full game mix",
+      "prepared_sha256": "7bf02adee6f8f7fc5bae5814ac00298ca1cbcfa13cde99e0ac8856f8e179c437",
+      "bytes": 6884
     }
   ],
   "post_processing_measurement": "../../docs/references/audio/zv06-prepared-2026-11-19.json"

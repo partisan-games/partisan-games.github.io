@@ -68,8 +68,12 @@ try {
       window.sceneManager = module.default
     }))
     await page.goto(`http://localhost:${port}/#${address}`)
-    await page.waitForFunction(() => window.sceneManager?.instance?.scene, null, { timeout: 90_000 })
-    await page.waitForTimeout(1500)
+    // a game shows its start screen only after its intro picture, if it has one; one without starts itself
+    await page.waitForFunction(() => {
+      const scene = window.sceneManager?.instance?.scene
+      return scene?.ui?.screen === 'start' || ['running', 'finished'].includes(scene?.session?.state)
+    }, null, { timeout: 90_000 })
+    await page.waitForTimeout(500)
     if (!('no-start' in options) && await page.locator('#start').count()) {
       await page.locator('#start').click().catch(() => {})
       await page.waitForTimeout(500)

@@ -9,7 +9,7 @@ export function createSceneClass({ init = () => {}, background, log = [] } = {})
       this.background = background
       this.hasStartScreen = false
       // the router redraws the paid buttons of the open game when the pocket changes
-      this.ui = { markPaid() {} }
+      this.ui = { markPaid() {}, loaded() {} }
       log.push(this)
       this.ended = 0
       this.started = 0

@@ -117,7 +117,7 @@ const bomberStory = kind => async stage => {
     wagon.z -= passing.speed * dt
     if (wagon.z < -passing.span) wagon.z = passing.span
   } })
-  const { body, controller, parts } = makeBomber(kind, { targets: [wagon], yaw: Math.PI })
+  const { body, controller, parts } = makeBomber(bomberModule.bombers[kind], { targets: [wagon], yaw: Math.PI })
   stage.controllers.push(controller)
   stage.add(body, ...parts)
   return body

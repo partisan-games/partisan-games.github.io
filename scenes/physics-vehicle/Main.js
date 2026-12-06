@@ -5,7 +5,7 @@ import PhysicsWorld from '/core3d/physics/PhysicsWorld.js'
 import { getHeightData } from '/core3d/terrain/heightmap.js'
 import { createTerrain } from '/core3d/physics/index.js'
 import { createSphere, createTremplin } from '/core3d/geometry/index.js'
-import Humvee, { models as humveeModels } from '/core3d/physics/Humvee.js'
+import Kubelwagen, { models as carModels } from '/core3d/physics/Kubelwagen.js'
 import { requestModels } from '/core3d/assets/models.js'
 import { keys } from '/core/io/keys.js'
 import { baseControls } from '/ui/Controls.js'
@@ -21,7 +21,7 @@ export default class PhysicsVehicleScene extends Scene3D {
   }
 
   async init() {
-    await requestModels([...humveeModels])
+    await requestModels([...carModels])
     this.physics = new PhysicsWorld({ scene: this.scene })
     this.session.scope.add(() => this.physics.dispose())
 
@@ -41,7 +41,7 @@ export default class PhysicsVehicleScene extends Scene3D {
       this.physics.add(ball, 800)
     }
 
-    this.vehicle = new Humvee({ camera: this.camera, world: this.physics })
+    this.vehicle = new Kubelwagen({ camera: this.camera, world: this.physics })
     this.audioPlayer = () => this.vehicle
     this.add(this.vehicle)
     this.addMesh(...this.vehicle.wheelMeshes)

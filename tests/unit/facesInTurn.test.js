@@ -20,3 +20,9 @@ test('the SS rifleman has four faces and the SS gunner three in the games, the f
     assert.equal(dresses[0], own)
   }
 })
+
+test('the German rifleman has two faces in the games, his own with hair first', async() => {
+  const { dress, dressesOfRiflemen } = await import('/core3d/actor/derived/ww2/GermanSoldier.js')
+  assert.equal(new Set(dressesOfRiflemen).size, 2)
+  assert.equal(dressesOfRiflemen[0], dress)
+})
