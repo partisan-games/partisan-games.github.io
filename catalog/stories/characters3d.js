@@ -674,7 +674,7 @@ const peko1944 = { insignia: {
   rightCollar: 'peko-dapcevic/collar.webp', leftCollar: 'peko-dapcevic/collar.webp',
   capBadge: 'peko-dapcevic/cap-badge.webp',
 } }
-const pekoDressOf = soldierDress({
+const pekoMaps = {
   'mat_0-2cefef40.jpg': 'peko-dapcevic/cap.webp',
   'mat_1-2d1357e0.jpg': 'peko-dapcevic/coat.webp',
   'mat_3-2d1357e0.jpg': 'peko-dapcevic/coat.webp',
@@ -685,14 +685,23 @@ const pekoDressOf = soldierDress({
   'mat_2-33911f20.jpg': 'nazi-officer/33911f20.webp',
   'mat_9-2cf00a20.jpg': 'nazi-officer/2cf00a20.webp',
   'mat_17-27d6dde0.jpg': 'nazi-officer/27d6dde0.webp',
-}, { insignia: [
+}
+const pekoInsignia = [
   { place: 'rightCollar', on: marshalCoat,
     at: [-.046, .81, -.17], facing: [-.595, .731, -.334], up: [0, 1, 0], width: .027, height: .055, depth: .03 },
   { place: 'leftCollar', on: marshalCoat,
     at: [-.048, .816, .164], facing: [-.644, .734, .215], up: [0, 1, 0], width: .027, height: .055, depth: .03 },
   { place: 'capBadge', on: marshalCap,
     at: [-.12, 1.17, 0], facing: [-1, 0, 0], up: [0, 1, 0], width: .032, height: .045, depth: .065 },
-] })
+]
+const pekoDressOf = soldierDress(pekoMaps, { insignia: pekoInsignia })
+const pekoPixelFace = { 'mat_16-2d135560.jpg': 'peko-dapcevic/pixel-art/head.webp' }
+const pekoPixel1944 = { insignia: {
+  rightCollar: 'peko-dapcevic/pixel-art/collar.webp', leftCollar: 'peko-dapcevic/pixel-art/collar.webp',
+  capBadge: 'peko-dapcevic/pixel-art/cap-badge.webp',
+} }
+const pekoPixelDressOf = soldierDress(Object.fromEntries(Object.entries(pekoMaps).map(([material, file]) =>
+  [material, `peko-dapcevic/pixel-art/${file.split('/').at(-1)}`])), { insignia: pekoInsignia })
 const pekoUniform = { name: 'Komandantska bluza i partizanska kapa · 1944', army: 'Partizani', branch: 'NOVJ',
   period: '1944',
   note: 'Prema ratnim portretima Peka; kroj prilagođen postojećoj osnovi, sivomaslinasta boja je rekonstrukcija prema crno-belim snimcima.',
@@ -1121,14 +1130,20 @@ const ww2Stories = [
     catalogGroup: ['Vojnici', 'Partizani'], uniform: pekoUniform,
     looks: [{ id: 'bluza-1944', name: 'Bluza 1944', uniform: pekoUniform, value: {
       dressOf: ({ unit = peko1944, face = pekoFace }) => pekoDressOf({ unit, face }),
+    } }, { id: 'pixel-art', name: 'Pixel art', uniform: pekoUniform, value: {
+      dressOf: ({ unit = pekoPixel1944, face = pekoPixelFace }) => pekoPixelDressOf({ unit, face }),
     } }],
     weapons: [bareHands],
     lookOptions: [
       { id: 'unit', name: 'Oznake', choices: [
+        { id: 'prema-izgledu', name: 'Prema izgledu', value: undefined },
         { id: 'novj-1944', name: 'NOVJ · 1944', value: peko1944 },
+        { id: 'novj-pixel-art', name: 'NOVJ · Pixel art', value: pekoPixel1944 },
       ] },
       { id: 'face', name: 'Lik', choices: [
+        { id: 'prema-izgledu', name: 'Prema izgledu', value: undefined },
         { id: 'peko-1944', name: 'Peko · 1944', value: pekoFace },
+        { id: 'peko-pixel-art', name: 'Peko · Pixel art', value: pekoPixelFace },
       ] },
     ],
     create: (stage, way, look, weapon, choices) => createHeavyInfantry(stage, look, pekoModule, choices),

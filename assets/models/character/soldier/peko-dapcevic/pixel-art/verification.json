@@ -1,0 +1,115 @@
+{
+  "errors": [],
+  "pixel": {
+    "triangles": 4586,
+    "draws": 10,
+    "maps": [
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/pixel-art/cap.webp",
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/pixel-art/coat.webp",
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/pixel-art/33911f20.webp",
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/pixel-art/coat.webp",
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/pixel-art/coat.webp",
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/pixel-art/2cf00a20.webp",
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/pixel-art/cloth.webp",
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/pixel-art/coat.webp",
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/pixel-art/coat.webp",
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/pixel-art/head.webp",
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/pixel-art/27d6dde0.webp",
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/pixel-art/collar.webp",
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/pixel-art/collar.webp",
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/pixel-art/cap-badge.webp"
+    ],
+    "clips": [
+      "idle",
+      "walk",
+      "run",
+      "dead",
+      "salute",
+      "hit"
+    ]
+  },
+  "original": {
+    "triangles": 4586,
+    "draws": 10,
+    "maps": [
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/cap.webp",
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/coat.webp",
+      "http://localhost:8080/assets/models/character/soldier/nazi-officer/33911f20.webp",
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/coat.webp",
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/coat.webp",
+      "http://localhost:8080/assets/models/character/soldier/nazi-officer/2cf00a20.webp",
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/cloth.webp",
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/coat.webp",
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/coat.webp",
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/head.webp",
+      "http://localhost:8080/assets/models/character/soldier/nazi-officer/27d6dde0.webp",
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/collar.webp",
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/collar.webp",
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/cap-badge.webp"
+    ],
+    "clips": [
+      "idle",
+      "walk",
+      "run",
+      "dead",
+      "salute",
+      "hit"
+    ]
+  },
+  "restored": {
+    "triangles": 4586,
+    "draws": 10,
+    "maps": [
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/pixel-art/cap.webp",
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/pixel-art/coat.webp",
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/pixel-art/33911f20.webp",
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/pixel-art/coat.webp",
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/pixel-art/coat.webp",
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/pixel-art/2cf00a20.webp",
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/pixel-art/cloth.webp",
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/pixel-art/coat.webp",
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/pixel-art/coat.webp",
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/pixel-art/head.webp",
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/pixel-art/27d6dde0.webp",
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/pixel-art/collar.webp",
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/pixel-art/collar.webp",
+      "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/pixel-art/cap-badge.webp"
+    ],
+    "clips": [
+      "idle",
+      "walk",
+      "run",
+      "dead",
+      "salute",
+      "hit"
+    ]
+  },
+  "faceOverride": [
+    "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/head.webp"
+  ],
+  "badgeOverride": [
+    "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/collar.webp",
+    "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/collar.webp",
+    "http://localhost:8080/assets/models/character/soldier/peko-dapcevic/cap-badge.webp"
+  ],
+  "motionViews": [
+    "walk",
+    "salute",
+    "hit",
+    "dead"
+  ],
+  "coatOnlyRevision": {
+    "errors": [],
+    "views": [
+      "front",
+      "close",
+      "side",
+      "back",
+      "walk",
+      "salute",
+      "hit",
+      "dead"
+    ],
+    "otherMapsUnchanged": true
+  }
+}

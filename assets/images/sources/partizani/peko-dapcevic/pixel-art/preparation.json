@@ -1,0 +1,209 @@
+{
+  "format": "lossless WebP, exact=True",
+  "sampling": "Pillow NEAREST, palette quantization with Dither.NONE",
+  "head": {
+    "input": "head-generated.png",
+    "resize": [
+      128,
+      128
+    ],
+    "colors": 16
+  },
+  "coat": {
+    "input": "coat-plain-generated.png",
+    "logicalSize": [
+      128,
+      128
+    ],
+    "storageSize": [
+      256,
+      256
+    ],
+    "colors": 3,
+    "uvMask": "coat-before-plain.webp: r>=48,g>.80*r,r-g<18,b<.92*g; exclude glove x>=204,y>=162; belt x7..178,y109..124; dark shirt118<x<147,24<y<80,g<65",
+    "previousInput": "coat-generated.png",
+    "palette": [
+      [
+        98,
+        99,
+        79
+      ],
+      [
+        104,
+        105,
+        86
+      ],
+      [
+        110,
+        111,
+        91
+      ]
+    ],
+    "preservation": "Non-cloth pixels copied byte-for-byte from coat-before-plain.webp; all other runtime maps unchanged.",
+    "beforeSha256": "e55ee26c68da3279b35b38d3789f2c4e073d3ed1064576b760bd31d50af17062"
+  },
+  "cap": {
+    "input": "cap-generated.png",
+    "resize": [
+      128,
+      128
+    ],
+    "colors": 6
+  },
+  "gear": {
+    "input": "gear-generated.png",
+    "template": "gear-template.png",
+    "tiles": [
+      "33911f20",
+      "2cf00a20",
+      "27d6dde0"
+    ],
+    "crop": "three equal full-height tiles using round(i*width/3)",
+    "resizeEach": [
+      64,
+      64
+    ],
+    "colorsEach": 8
+  },
+  "insignia": {
+    "source": "existing separate Peko insignia; design unchanged",
+    "collar": [
+      14,
+      26
+    ],
+    "cap-badge": [
+      18,
+      26
+    ],
+    "resize": "NEAREST RGBA preserving alpha"
+  },
+  "cloth": "byte-identical copy of existing one-color cloth.webp",
+  "modelGeometry": "unchanged",
+  "baseModelSha256": "6291c131f97a39c56a1941f1bb12ae4e3dc3425bd9bb5f75de00ab68f119ac2a",
+  "blenderSourceSha256": "f34b4f4fa7bd40448a18db58fea23358087dbb8e379cc1ec6b642a7ba32fa79e",
+  "runtime": {
+    "27d6dde0.webp": {
+      "size": [
+        64,
+        64
+      ],
+      "bytes": 882,
+      "sha256": "79327dcf709dc656e1d2004b3f896b9db930b440379ea5db1cd15bc896eb8961"
+    },
+    "2cf00a20.webp": {
+      "size": [
+        64,
+        64
+      ],
+      "bytes": 826,
+      "sha256": "0d1881287758f237319985c20a9b72307d66cb6a0c40e2bfc69af10c00340d09"
+    },
+    "33911f20.webp": {
+      "size": [
+        64,
+        64
+      ],
+      "bytes": 946,
+      "sha256": "92b1c0fbe52d8b60d5582d56e2bb15c840780b433f203e4191fd092a98eb2660"
+    },
+    "cap-badge.webp": {
+      "size": [
+        18,
+        26
+      ],
+      "bytes": 844,
+      "sha256": "f7d072defaff4901a3652a36270c7f582d100a7759d6064e31ea3f85f114b80f"
+    },
+    "cap.webp": {
+      "size": [
+        128,
+        128
+      ],
+      "bytes": 2406,
+      "sha256": "9b26d470afb7a3670ee11ffad06f53a487dc0beba98d4e0aa05f62746f2c4110"
+    },
+    "cloth.webp": {
+      "size": [
+        1,
+        1
+      ],
+      "bytes": 38,
+      "sha256": "8002dd3e126e4fc69d523406df45eb4f2199dda6f880e582f1529695550cfbda"
+    },
+    "coat.webp": {
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 3064,
+      "sha256": "84cc65defaada9913b6119a531dca4e4cb1f9f8bf3ab31855dcbbddb0694d574"
+    },
+    "collar.webp": {
+      "size": [
+        14,
+        26
+      ],
+      "bytes": 430,
+      "sha256": "199d829d20856a877872cf0d1bb4e0626be8561f3bcb29c767e28d4354bf2a06"
+    },
+    "head.webp": {
+      "size": [
+        128,
+        128
+      ],
+      "bytes": 4806,
+      "sha256": "d0236ff34e1d66ea6490955b1e8edbf00eabc5b11b0371b9c0d8a3877322693f"
+    }
+  },
+  "source": {
+    "cap-generated.png": {
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "809f9acdd01e985d9193624d8285463629fd3514019700abe2e75ef7a760d20f"
+    },
+    "coat-generated.png": {
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "60ae915c209f2ca9f12acd7696579d1224afd4c08621fc4632e7a5fd7a4fb744"
+    },
+    "gear-generated.png": {
+      "size": [
+        2172,
+        724
+      ],
+      "sha256": "09401ae547da1e1390d43ff0c155e920bbe78e2bd5c8f3a2cfa3127d0ee28960"
+    },
+    "gear-template.png": {
+      "size": [
+        768,
+        256
+      ],
+      "sha256": "7c153475be44173a501432ef54bfc8abd62d40ffa4f505e71d12af844ec33a74"
+    },
+    "head-generated.png": {
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "47562018fc8aa553991ab41ee98d2c241ab4c3417801e2add782e7dea3ffeb05"
+    },
+    "coat-plain-generated.png": {
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "6e86bfb36fd2cd3d16328b8cfd78dc79e4a88207f8009df276f4cd104166cb2e"
+    },
+    "coat-before-plain.webp": {
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "e55ee26c68da3279b35b38d3789f2c4e073d3ed1064576b760bd31d50af17062"
+    }
+  }
+}
