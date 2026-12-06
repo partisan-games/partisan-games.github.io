@@ -28,7 +28,6 @@ Izmereno stanje po scenama, proverene mere i ono što se ne isplati su u [OPTIMI
 
 **Crtanje**, od najtežeg kadra:
 
-- [ ] Claude: Oštrelj je na telefonu ispod granice (86.000–98.000, neprijatelji su već lowpoly), a na računaru sa senkama crtao je oko 270.000; voz sada umesto senke od 65.000 trouglova leži na tamnoj mrlji (vlasnik), a ostaju borci na vozu, teren ređi u daljini i daleke jele kao slike.
 - [ ] Claude: vozila do 10.000 trouglova (vlasnik), bez skrivenih strana pa decimacijom do granice oblika ([OBRADA-3D](OBRADA-3D.md#smanjenje-trouglova)); iznad su oklopna BR 57 (40.000), T3, Sd.Kfz. 232 i 263 (po 20.000), Kettenkrad (18.000), Panzer IV, Semovente M42 i Toldi (po 15.000) i Somua S35 (12.000); za sve njih decimacija gotovog modela niže vidno menja oblik (README svakog).
 - [ ] Claude: tehnike za daleke modele koje industrija koristi, uz 2D u 3D (vlasnik), popisane su i ocenjene u [Daleki modeli](OPTIMIZACIJA.md#daleki-modeli); ostaje da se za svaku primenjenu izmeri dobitak u trouglovima i uporede snimci, a mere upišu tamo. Stavke ispod su njeni prvi slučajevi.
 - [ ] Claude: daleki likovi kao 2D slike okrenute ka kameri, kao padobranci u [Drvaru](../core3d/actor/soldiers/ParachutistSprite.js), a 3D model tek izbliza; slike se ne crtaju ručno, nego snimaju iz samog 3D modela iz nekoliko uglova, a prikazuje se ona najbliža uglu pod kojim ga igrač gleda (vlasnik); može biti najveća ušteda u scenama sa mnogo ljudi.
