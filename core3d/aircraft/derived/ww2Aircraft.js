@@ -44,6 +44,11 @@ export const aircraft = {
     propellerNames: ['Nose_6'], bombs: 2,
     guns: [pair('m2Browning', 380, { ahead: 2.2, up: -.9, side: 2.25 }), pair('m2Browning', 270, { ahead: 2.2, up: -.9, side: 2.5 }),
       pair('m2Browning', 270, { ahead: 1.9, up: -.9, side: 2.75 })] }),
+  // its nose at its origin, its propeller a grey disc there, as if turning; its guns, four in each wing at its leading
+  // edge, where they were on the real plane
+  'p-47': plane('P-47 Thunderbolt', 'aircraft/republic-p-47-thunderbolt/model.glb', 3.597, nose.left, {
+    physical: modelStatistics['p-47'], bombs: 3,
+    guns: [2.5, 2.8, 3.1, 3.4].map(side => pair('m2Browning', 425, { ahead: -1.6, up: 1.13, side })) }),
   'p-38': plane('P-38 Lightning', 'aircraft/lockheed-p-38-lightning/model.glb', 3.005, nose.left, {
     propellerNames: propellers(2), bombs: 2,
     guns: [pair('m2Browning', 500, { ahead: 5.6, up: .1, side: .12 }), pair('m2Browning', 500, { ahead: 5.6, up: -.05, side: .12 }),
@@ -55,6 +60,15 @@ export const aircraft = {
   'ju-88': plane('Ju 88', 'aircraft/junkers-ju-88/model.glb', 4.611, nose.ahead, {
     propellerNames: propellers(2), bombs: 4,
     guns: [single('mg81', 1000, { ahead: 5.2, up: 2, side: .1 }), single('mg81', 1000, { ahead: 5.5, up: .3, side: 0 })] }),
+  // its file has it turned 120° off its nose and its middle off its origin; its forward guns are its crew's, in the
+  // windscreen and the glazed nose, fired ahead
+  'do-17': plane('Do 17', 'aircraft/dornier-do-17/model.glb', 4.15, -2.094, {
+    propellerNames: ['Cylinder63', 'Cylinder51'], physical: modelStatistics['do-17'], bombs: 4,
+    guns: [single('mg15', 375, { ahead: 6.2, up: 2.8, side: 1.82 }), single('mg15', 375, { ahead: 7, up: 2.3, side: 1.82 })] }),
+  // the transport that flew the wounded out of Bosnia and supplies in to the Partisans; its file has it turned 129° off its
+  // nose; it had no gun and carried no bombs
+  'c-47': plane('C-47 Skytrain', 'aircraft/douglas-c-47/model.glb', 6.561, -2.257, {
+    propellerNames: propellers(2), physical: modelStatistics['c-47'] }),
   // its nose is at its origin, the rest of it behind
   'spitfire-lowpoly': plane('Spitfire lowpoly', 'aircraft/supermarine-spitfire-lowpoly/model.glb', 2.303, nose.right,
     spitfireVc({ ahead: -1.32, up: .48, side: 2.1 }, { ahead: -2.2, up: .5 })),
@@ -78,6 +92,14 @@ export const aircraft = {
   'bf-109-lowpoly': plane('Bf 109 lowpoly', 'aircraft/messerschmitt-bf-109-lowpoly/model.glb', 3.447, nose.ahead, {
     propellerNames: ['Propeller'], physical: modelStatistics['bf-109'], bombs: 1,
     guns: [pair('mg131', 300, { ahead: 3.37, up: .45, side: .15 }), single('mg151', 200, { ahead: 4.45, up: .07, side: 0 })] }),
+  // the ground-attack biplane of the invasion of Yugoslavia in April 1941, from a print STL; its two-bladed propeller
+  // is set apart in its file
+  'hs-123': plane('Hs 123', 'aircraft/henschel-hs-123/model.glb', 3.598, nose.ahead, {
+    propellerNames: propellers(1), bombs: 4, guns: [pair('mg17', 500, { ahead: 2.5, up: .9, side: .12 })] }),
+  // the Yugoslav biplane, built under licence by Ikarus, flown against the Partisans by the Croatian air force, from a
+  // print STL; its two-bladed propeller is set apart in its file
+  'potez-25': plane('Potez 25', 'aircraft/potez-25/model.glb', 3.66, nose.ahead, {
+    propellerNames: propellers(1), bombs: 4, guns: [pair('vickers', 500, { ahead: 2.6, up: 1.5, side: .15 })] }),
   // no gun of it fired ahead, and it carried no bombs
   storch: plane('Fieseler Storch', 'aircraft/fieseler-fi-156-storch/model.glb', 3.756, 0, { propellerNames: propellers(1) }),
   'spitfire-graphix': plane('Spitfire 1.0', 'aircraft/supermarine-spitfire-graphix/model.glb', 2.61, nose.ahead, {

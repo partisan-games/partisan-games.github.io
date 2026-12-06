@@ -2,12 +2,12 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import * as THREE from 'three'
-import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js'
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 
 test('the Lancia 1ZM shows its green as its file writes it, light, not darkened or washed out, and has no open side, without changing the loaded model', async t => {
-  t.mock.method(FBXLoader.prototype, 'loadAsync', async url => {
+  t.mock.method(GLTFLoader.prototype, 'loadAsync', async url => {
     const bytes = await readFile('.' + decodeURI(url))
-    return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
+    return new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
   const { requestModel, loadedModel } = await import('/core3d/assets/models.js')
   const { default: WarDebris, warDebris } = await import('/core3d/actor/buildings/WarDebris.js')

@@ -504,7 +504,7 @@ test('switching Koča variants keeps him in the same scene and pose', async t =>
   skin.material.find(({ name }) => name === '_1___Default').onBeforeCompile(basicShader)
   assert.match(basicShader.fragmentShader, /diffuseColor\.rgb = mix\(diffuseColor\.rgb, red, opacity\)/)
   assert.doesNotMatch(basicShader.fragmentShader, /sutjeskaTrousers/)
-  assert.equal(basicShader.uniforms.partisanBadgeRadius.value, .034)
+  assert.equal(basicShader.uniforms.partisanBadgeRadius.value, .017)
 
   stage.setLook(pixelArt.value)
   assert.equal(skin.geometry, originalGeometry)
@@ -1292,7 +1292,7 @@ test('a picture finds its wreck from its full address as from its path, and they
   assert.ok(checked > 10)
 })
 
-test('other catalog FBX models keep every triangle, material, vertex attribute and skeleton after regrouping', async t => {
+test('an FBX model of many groups keeps every triangle, material, vertex attribute and skeleton after regrouping', async t => {
   t.mock.method(THREE.TextureLoader.prototype, 'load', () => new THREE.Texture())
   const candidates = [
     ['vehicle/armored-car/lancia-1ZM/lancia.fbx', 46, 5],

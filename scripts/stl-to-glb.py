@@ -2,14 +2,19 @@
 
 blender -b --factory-startup -P scripts/stl-to-glb.py -- model.stl model.glb TRIANGLES [UP] [ROTATION] [--part ...]
 
-A model printed in parts is given as `a.stl;b.stl@0,0,-664.5`, each part moved by its offset in the STL's units
-before they are joined into one; parts exported from one assembly need none. UP is the STL's up axis (Y by
+A model printed in parts is given as `a.stl;b.stl@0,0,-664.5#steel`, each part moved by its offset in the STL's
+units before they are joined into one, and in its own material after `#` (`paint` without one); parts exported from
+one assembly need no offset. A part printed in another pose is first turned by degrees about the STL's x, y and z,
+given after its offset (`turret.stl@24.62,9,45,0,180,0`). UP is the STL's up axis (Y by
 default); ROTATION is degrees about x,y,z applied after import, such as 90,0,0 for an STL that lies on its side.
 
-Every triangle is in the material `paint`, but those whose middle lies in a `--part`, given in the GLB's own axes
-(y up) and units after centring: `--part track=box:X0,Y0,Z0:X1,Y1,Z1`, or `--part tyre=ring:Z,Y,INNER,OUTER,X`
+Every triangle is in the material of its file, but what lies in a `--part` is in that part's, cut out of the simplified
+model along its shape so the edge is a clean line (the cut adds about half as many triangles again), given in the GLB's
+own axes (y up) and units after centring: `--part track=box:X0,Y0,Z0:X1,Y1,Z1`, or `--part tyre=ring:Z,Y,INNER,OUTER,X`
 for a wheel turning about the x axis through Z,Y, between the radii INNER and OUTER, on both sides at least X from
-the middle. The colours of the materials are set by scripts/paint-vehicles.py (GLB_COLOURS). Compress the result
+the middle. A part the cut would break, such as a thin barrel on an open print, is picked instead of cut with
+`--part gun=pick:X0,Y0,Z0:X1,Y1,Z1:THIN`: the triangles whose middle lies in the box and which are narrower than THIN
+across y and z take its material, after all cuts. The colours of the materials are set by scripts/paint-vehicles.py (GLB_COLOURS). Compress the result
 with `node scripts/glb-draco.mjs`.
 """
 import math
@@ -17,7 +22,7 @@ import sys
 
 import bmesh
 import bpy
-from mathutils import Matrix
+from mathutils import Euler, Matrix
 from mathutils.bvhtree import BVHTree
 
 argv = sys.argv[sys.argv.index('--') + 1:]
@@ -26,13 +31,31 @@ argv = [word for i, word in enumerate(argv) if word != '--part' and (i == 0 or a
 source, target, triangles = argv[0], argv[1], int(argv[2])
 up = argv[3] if len(argv) > 3 else 'Y'
 bpy.ops.wm.read_factory_settings(use_empty=True)
+paints = {}
+
+
+def paint(name):
+    """The material `name`, made once."""
+    if name not in paints:
+        made = paints[name] = bpy.data.materials.new(name)
+        made.use_nodes = True
+        surface = made.node_tree.nodes['Principled BSDF']
+        surface.inputs['Roughness'].default_value = 0.85
+        surface.inputs['Metallic'].default_value = 0
+    return paints[name]
+
+
 parts = []
 for part in source.split(';'):
+    part, _, name = part.partition('#')
     path, _, offset = part.partition('@')
     bpy.ops.wm.stl_import(filepath=path, up_axis='Z', forward_axis='Y')
     piece = bpy.context.selected_objects[0]
     if offset:
-        piece.data.transform(Matrix.Translation([float(axis) for axis in offset.split(',')]))
+        numbers = [float(number) for number in offset.split(',')]
+        turn = Euler([math.radians(angle) for angle in numbers[3:]] or [0, 0, 0]).to_matrix().to_4x4()
+        piece.data.transform(Matrix.Translation(numbers[:3]) @ turn)
+    piece.data.materials.append(paint(name or 'paint'))
     parts.append(piece)
 bpy.ops.object.select_all(action='DESELECT')
 for piece in parts:
@@ -112,23 +135,12 @@ def uncapped(target, solid):
     mesh.free()
 
 
-def material(name):
-    made = bpy.data.materials.new(name)
-    made.use_nodes = True
-    surface = made.node_tree.nodes['Principled BSDF']
-    surface.inputs['Roughness'].default_value = 0.85
-    surface.inputs['Metallic'].default_value = 0
-    return made
-
-
 # a part is cut out of the simplified model along its box or ring, so its edge is a clean line, not the triangles
 # that reach across it; a later part takes its place from an earlier one
-paints = {'paint': material('paint')}
-hull.data.materials.append(paints['paint'])
 pieces = []
-for option in reversed(options):
+picks = [option for option in options if option.partition('=')[2].startswith('pick:')]
+for option in reversed([option for option in options if option not in picks]):
     name, _, shape = option.partition('=')
-    paints.setdefault(name, material(name))
     for solid in cutters(shape):
         piece = hull.copy()
         piece.data = hull.data.copy()
@@ -139,7 +151,9 @@ for option in reversed(options):
         uncapped(hull, solid)
         bpy.data.objects.remove(solid)
         piece.data.materials.clear()
-        piece.data.materials.append(paints[name])
+        piece.data.materials.append(paint(name))
+        for face in piece.data.polygons:
+            face.material_index = 0
         pieces.append(piece)
 bpy.ops.object.select_all(action='DESELECT')
 for piece in pieces:
@@ -148,6 +162,29 @@ hull.select_set(True)
 bpy.context.view_layer.objects.active = hull
 if pieces:
     bpy.ops.object.join()
+    # the cut splits the triangles it crosses into slivers in their own plane: merged back, only its line stays
+    mesh = bmesh.new()
+    mesh.from_mesh(hull.data)
+    bmesh.ops.remove_doubles(mesh, verts=mesh.verts, dist=1e-4)
+    bmesh.ops.dissolve_limit(mesh, angle_limit=math.radians(1), verts=mesh.verts, edges=mesh.edges,
+                             delimit={'MATERIAL'})
+    bmesh.ops.triangulate(mesh, faces=mesh.faces)
+    mesh.to_mesh(hull.data)
+    mesh.free()
+for option in picks:
+    name, _, shape = option.partition('=')
+    *corners, thin = shape.split(':')[1:]
+    low, high = ([float(n) for n in corner.split(',')] for corner in corners)
+    if paint(name).name not in hull.data.materials:
+        hull.data.materials.append(paint(name))
+    index = list(hull.data.materials).index(paint(name))
+    for face in hull.data.polygons:
+        # the GLB's x, y, z are Blender's x, z, -y
+        points = [(corner.x, corner.z, -corner.y) for corner in (hull.data.vertices[i].co for i in face.vertices)]
+        middle = [sum(point[axis] for point in points) / len(points) for axis in range(3)]
+        narrow = all(max(p[axis] for p in points) - min(p[axis] for p in points) < float(thin) for axis in (1, 2))
+        if narrow and all(low[axis] <= middle[axis] <= high[axis] for axis in range(3)):
+            face.material_index = index
 bpy.ops.object.shade_auto_smooth(angle=math.radians(30))
 for modifier in list(hull.modifiers):
     bpy.ops.object.modifier_apply(modifier=modifier.name)

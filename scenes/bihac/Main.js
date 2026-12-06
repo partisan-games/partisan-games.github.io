@@ -6,15 +6,15 @@ import { thirdPersonControls } from '/ui/Controls.js'
 import Maze from '/core3d/mazes/Maze.js'
 import { truePrims } from '/core3d/mazes/algorithms.js'
 import { createFloor } from '/core3d/ground.js'
-import { description as partisan } from '/core3d/actor/derived/ww2/Partisan.js'
+import { description as partisan, kocaFacesOf } from '/core3d/actor/derived/ww2/Partisan.js'
 import { description as partisanAim } from '/core3d/actor/derived/ww2/PartisanAim.js'
 import { description as partisanLowpoly } from '/core3d/actor/derived/ww2/PartisanLowpoly.js'
 import { description as sovietPartisan } from '/core3d/actor/derived/ww2/SovietPartisan.js'
 import { partisanWomen, wornModels } from '/core3d/actor/derived/ww2/PartisanWomen.js'
 import withClips, { modelsOf } from '/core3d/actor/characters/withClips.js'
-import { sample } from '/core3d/helpers.js'
 import { requestModels } from '/core3d/assets/models.js'
 import makeCharacter from '/core3d/actor/characters/makeCharacter.js'
+import facesInTurn from '/core3d/actor/characters/facesInTurn.js'
 import leadCharacter from '/core3d/actor/characters/leadCharacter.js'
 import worldQueries from '/core3d/actor/characters/worldQueries.js'
 import CharacterAI from '/core/gameplay/controllers/CharacterAI.js'
@@ -71,6 +71,14 @@ const textures = ['ruin-01.jpg', 'ruin-02.jpg', 'ruin-03.jpg', 'ruin-04.jpg', 'r
 const comrades = [partisan, partisanAim, partisanLowpoly, sovietPartisan].map(description => withClips(description, ['idle', 'walk', 'run']))
 const women = partisanWomen.slice(0, 3)
 const womenComrades = women.map(({ description }) => withClips(description, ['idle', 'walk', 'run']))
+/** Koča's two faces for the two comrades of his model, the second starting with the other, so both come before one again (IG-50). */
+const [koca, kocaAiming] = comrades
+const comradeFaces = new Map([[koca, kocaFacesOf(koca)], [kocaAiming, kocaFacesOf(kocaAiming).reverse()]])
+/** The `count` men who wander the streets, each of the four in turn, so none comes twice before all have come. */
+export function menComrades(count) {
+  const faced = facesInTurn(comradeFaces)
+  return Array.from({ length: count }, (_, k) => faced(comrades[k % comrades.length]))
+}
 
 export default class LiberatedCityScene extends Scene3D {
   constructor() {
@@ -95,10 +103,11 @@ export default class LiberatedCityScene extends Scene3D {
       input: { buttonDict: { attack: icons.shoot } }, view: { showHealthBar: false, distance: 1.5 } })
     body.face({ x: 0, z: 0 })
 
-    // comrades wander the streets
+    // ten comrades wander the streets, the women first
+    const men = menComrades(10 - womenComrades.length)
     for (let i = 0; i < 10; i++) {
       const { x, z } = coords.pop()
-      const comrade = makeCharacter(womenComrades[i] ?? sample(comrades), { x, z, ...world })
+      const comrade = makeCharacter(womenComrades[i] ?? men[i - womenComrades.length], { x, z, ...world })
       this.controllers.push(new CharacterAI(comrade.body, { way: 'wander' }))
       this.add(comrade.body, comrade.model)
     }

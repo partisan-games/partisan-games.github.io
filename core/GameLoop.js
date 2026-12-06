@@ -1,6 +1,11 @@
+/** How much sooner than its time a frame of a capped loop may come, as the screen's frames do not come exactly. */
+const frameJitter = 1000 / 120
+
 export default class GameLoop {
-  constructor(sceneLoop) {
+  /** `sceneLoop` runs every frame of the screen, or at most `maxFps` times a second, skipping the frames between. */
+  constructor(sceneLoop, { maxFps = Infinity } = {}) {
     this.sceneLoop = sceneLoop
+    this.minFrameMs = 1000 / maxFps - frameJitter
     this.lastTimestamp = 0
     this.time = 0
     this.loopId = null
@@ -55,6 +60,7 @@ export default class GameLoop {
   tick(timestamp) {
     if (this.lastTimestamp === 0)
       this.lastTimestamp = timestamp
+    else if (timestamp - this.lastTimestamp < this.minFrameMs) return
 
     const deltaTime = timestamp - this.lastTimestamp
 

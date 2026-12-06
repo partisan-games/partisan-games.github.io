@@ -66,13 +66,15 @@ const folders = {
     'ww2Aircraft.js'],
   // nothing stands in a level before it stands in the catalog (owner, 2026-11-28): the scenery and cover of the games
   // the list of models, and the view of a tower, seen in the tower's story
-  'core3d/actor/buildings': ['buildingModels.js', 'BuildingModel.js'],
+  // and Kraljevo's sandbag wall, the catalog's sandbags with a body for the tank to push (owner, 2026-12-06)
+  'core3d/actor/buildings': ['buildingModels.js', 'BuildingModel.js', 'SandbagWall.js'],
   'scenes/kraljevo': ['Main.js', 'kraljevo.js', 'valley.js', 'groundPicture.js'],
-  // the gun and its tracers are seen from the seat of the Flakvierling's gunner
-  'core3d/actor/flak': ['FlakView.js', 'StrikeTracers.js'],
+  // the gunner's seat of Oštrelj's Flakvierling is a view of the level, not an item (owner): the gun is in the catalog
+  'core3d/actor/flak': ['FlakGunner.js', 'FlakView.js', 'StrikeTracers.js'],
   // the 2D soldiers seen from the front and the paratroopers are Drvar's, in their own stories; Oštrelj's miner is the
   // German soldier of the catalog kneeling, a variation of a model, not an item of his own (owner)
-  'core3d/actor/soldiers': ['CoverSoldierSprite.js', 'ParachutistSprite.js', 'Miner.js'],
+  // and the soldiers of Oštrelj fighting from cover or throwing bombs are the catalog's soldiers, as the catalog shows no fights (owner)
+  'core3d/actor/soldiers': ['CoverSoldierSprite.js', 'ParachutistSprite.js', 'Miner.js', 'CoverSoldierModel.js', 'Bomber.js'],
 }
 
 /** 3D objects that are actors: the towers that fire. */

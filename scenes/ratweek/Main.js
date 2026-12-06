@@ -16,7 +16,7 @@ import ChaseCamera from '/core3d/actor/ChaseCamera.js'
 import Cooldown from '/core/gameplay/Cooldown.js'
 import { requestModels } from '/core3d/assets/models.js'
 import { createLandmark, landmarkModels } from './utils.js'
-import { createLandPiece, trackModel } from './landscape.js'
+import { createLandPiece, showTracks, trackModel } from './landscape.js'
 import { landmarks } from './route.js'
 import customStartScreen, { planes } from './startScreen.js'
 import { texts } from '/scenes/texts.js'
@@ -94,6 +94,14 @@ export default class WarplaneScene extends Scene3D {
     await requestModels([trackModel])
     if (this.ui.ended) return
     this.extendLand()
+    this.scene.updateMatrixWorld()
+    this.showTracks()
+  }
+
+  /** The track of each piece of land only as deep as the camera sees it, from the choice of the plane on. */
+  showTracks() {
+    this.camera.updateMatrixWorld()
+    for (const { tracks } of this.landPieces) showTracks(tracks, this.camera, this.scene.fog)
   }
 
   /** Lays the land of the route ahead of the plane, piece by piece, to `land.ahead` metres. */
@@ -270,6 +278,7 @@ export default class WarplaneScene extends Scene3D {
     this.moveBuildings(deltaSpeed)
     this.moveFighters(deltaSpeed)
     super.update(delta, time)
+    this.showTracks()
     this.countDestroyed()
 
     if (this.player.dead)

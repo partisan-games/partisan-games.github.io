@@ -325,3 +325,45 @@ test('a woman of the Partisans stands, walks and crouches on the ground in the m
     }
   }
 })
+
+test('Peko wears the common cap in his own look, in either of his clothes, his modelled cap taken off', async t => {
+  modelFiles(t)
+  const { ww2 } = await import('/catalog/stories/characters3d.js')
+  const { wornAccessory } = await import('/core3d/actor/characters/accessories.js')
+  const { clone } = await import('three/examples/jsm/utils/SkeletonUtils.js')
+  const peko = ww2.find(({ id }) => id === 'peko-dapcevic-3d')
+  await requestModels(peko.block.models)
+  for (const [look, picture] of [['bluza-1944', 'cap-art.webp'], ['pixel-art', 'pixel-art/cap-art.webp']]) {
+    const mesh = clone(loadedModel(peko.block.description.model))
+    peko.looks.find(({ id }) => id === look).value.dressOf({})(mesh)
+    const [cap] = wornAccessory(mesh, 'kapa')
+    assert.equal(cap.parent.name, 'mixamorigHead', look)
+    assert.equal(cap.material.map.userData.url, `/assets/models/character/soldier/peko-dapcevic/${picture}`, look)
+    const skin = mesh.getObjectByProperty('isSkinnedMesh', true)
+    const modelled = skin.material.findIndex(({ name }) => name === 'mat_0-2cefef40.jpg')
+    assert.ok(!skin.geometry.groups.some(({ materialIndex }) => materialIndex === modelled), `${look}: his own cap is off`)
+  }
+})
+
+test('the SS gunner\'s own pack comes off his back, sits where it was and moves when tuned', async t => {
+  modelFiles(t)
+  const { tuneWornPack, wearOwnPack } = await import('/core3d/actor/derived/ww2/CapturedPack.js')
+  const { gunner } = await import('/core3d/actor/derived/ww2/GermanMachineGunner.js')
+  const { clone } = await import('three/examples/jsm/utils/SkeletonUtils.js')
+  await requestModels([gunner.model])
+  const mesh = clone(loadedModel(gunner.model))
+  mesh.updateMatrixWorld(true)
+  const skin = mesh.getObjectByProperty('isSkinnedMesh', true)
+  const packIndices = skin.material.flatMap(({ name }, index) => ['mat_2-3359AD00.jpg', 'mat_8-3753F6A0.jpg'].includes(name) ? [index] : [])
+  const bodyBack = new THREE.Box3().setFromObject(skin, true)
+
+  const pack = wearOwnPack(mesh)
+  assert.equal(pack.parent.name, 'mixamorigSpine2')
+  assert.ok(!skin.geometry.groups.some(({ materialIndex }) => packIndices.includes(materialIndex)), 'his back is without it')
+  mesh.updateMatrixWorld(true)
+  const box = new THREE.Box3().setFromObject(pack, true)
+  assert.ok(bodyBack.containsBox(box.clone().expandByScalar(-.01)), 'it sits where it was, within him as he was')
+  tuneWornPack(pack, { up: .05 })
+  mesh.updateMatrixWorld(true)
+  assert.ok(Math.abs(new THREE.Box3().setFromObject(pack, true).min.y - box.min.y - .05) < .005, 'raised 5 cm')
+})

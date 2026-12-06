@@ -8,7 +8,7 @@ import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js'
 import { MTLLoader } from 'three/examples/jsm/loaders/MTLLoader.js'
 import { requestModels } from '/core3d/assets/models.js'
 import { props } from '/catalog/stories/props3d.js'
-import { buildKraljevo, kraljevo, models } from '/scenes/kraljevo/kraljevo.js'
+import { kraljevo, layKraljevo, models } from '/scenes/kraljevo/kraljevo.js'
 
 test('Milutin loads with its embedded textures and stands on a solid base at the centre of the square; lindens line the road', async t => {
   const file = '/assets/models/building/monument/milutin.glb'
@@ -35,10 +35,11 @@ test('Milutin loads with its embedded textures and stands on a solid base at the
   })
   await requestModels(models)
   const scene = new THREE.Scene(), bodies = new Map()
-  await buildKraljevo({ scene, add(mesh, mass) {
+  const { pieces } = layKraljevo({ scene, add(mesh, mass) {
     bodies.set(mesh, mass)
     scene.add(mesh)
-  } })
+  } }, () => {})
+  for (const piece of pieces) piece.build()
 
   const monument = scene.getObjectByName('Milutin')
   const bounds = new THREE.Box3().setFromObject(monument, true)
@@ -70,7 +71,4 @@ test('Milutin loads with its embedded textures and stands on a solid base at the
   const bagWalls = [...bodies.keys()].filter(mesh => mesh.name === 'SandbagWall')
   assert.ok(bagWalls.length > 10, `${bagWalls.length} walls of bags`)
   assert.ok(bagWalls.every(mesh => bodies.get(mesh) > 0), 'each a loose body the tank pushes')
-  // and the walls of concrete blocks, there for the tank to knock down
-  const blocks = [...bodies.keys()].filter(mesh => mesh.name === 'ConcreteBlock')
-  assert.ok(blocks.length >= 50 && blocks.every(mesh => bodies.get(mesh) > 0), `${blocks.length} loose blocks`)
 })

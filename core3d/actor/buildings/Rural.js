@@ -3,8 +3,8 @@ import { loadedModel } from '/core3d/assets/models.js'
 const rural = (folder, size) => ({ file: `building/rural/${folder}/model.glb`, size, fitVisible: true, receiveShadow: true })
 
 /**
- * The things of a village and a country railway in reserve, for the covers by the line at Oštrelj, each `size` metres
- * from its ground to its top.
+ * The things of a village and a country railway in reserve, for the covers by the line at Oštrelj, and its houses, each
+ * `size` metres from its ground to its top.
  */
 export const rurals = {
   'log-pile': { name: 'Složeni trupci', model: rural('log-pile', .9) },
@@ -20,6 +20,10 @@ export const rurals = {
   'trestle-bridge': { name: 'Drveni most', model: rural('trestle-bridge', 6) },
   'arched-footbridge': { name: 'Lučni pešački most', model: rural('arched-footbridge', 2.5) },
   'water-tower': { name: 'Vodotoranj', model: rural('water-tower', 9) },
+  'snowy-cabin': { name: 'Brvnara pod snegom', model: rural('snowy-cabin', 5.03) },
+  'wooden-house': { name: 'Drvena kuća', model: rural('wooden-house', 6.85) },
+  'log-cabin': { name: 'Brvnara sa tremom', model: rural('log-cabin', 4.79) },
+  'brick-house': { name: 'Kuća od cigle', model: rural('brick-house', 10.89) },
 }
 
 /** A thing of `kind`, one of `rurals`, standing on the ground at its middle. */

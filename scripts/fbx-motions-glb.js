@@ -7,8 +7,7 @@ import * as THREE from 'three'
 import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js'
 import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
-import { scaleHips } from '/core3d/loaders.js'
-import { motionHips } from '/core3d/actor/derived/ww2/partisanFigure.js'
+import { motionHips, scaleHips } from '/core3d/loaders.js'
 
 const [folder, ...chosen] = process.argv.slice(2)
 const names = chosen.length ? chosen

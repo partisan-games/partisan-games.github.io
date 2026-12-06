@@ -14,6 +14,8 @@ const once = ['attack', 'crouchAttack', 'attack2', 'special', 'salute', 'throw',
 const swings = ['attack', 'crouchAttack', 'attack2', 'special', 'salute', 'throw']
 /** Seconds a clip takes to blend into the next. */
 const fade = .25
+/** The clips of going on foot, from one of which into another the stride goes on, only faster or slower. */
+const gaits = ['walk', 'run', 'aimWalk', 'aimRun']
 /** How much faster or slower than recorded each character stands at ease, so that a crowd does not breathe as one. */
 const idlePaceSpread = .1
 /** A blow reaching farther than this, in metres, is a shot, and sparks where it ends. */
@@ -253,6 +255,9 @@ export default class CharacterModel {
     // a swing begun again as soon as the last one ended, as held fire does, goes on as one clip in a loop: no blend
     // back through the pose between, which a clip shorter than the blend would never leave
     const again = name === this.lastSwing && this.sinceSwing < fade
+    // a walk breaking into a run, or a run slowing to a walk, takes the step it is at and quickens or slows it (owner,
+    // 2026-12-06), not a step from its own start, which jerks the legs
+    const stride = gaits.includes(this.clip) && gaits.includes(name) && previous?.isRunning() ? previous : null
     this.clip = name
     this.backwards = backwards
     const action = this.actions[name]
@@ -273,12 +278,13 @@ export default class CharacterModel {
     action.clampWhenFinished = true
     // a clip keeps its own pace, as a run made of a faster walk
     action.setEffectiveTimeScale((backwards ? -1 : 1) * Math.abs(action.timeScale || 1))
-    if (!playedOnce && !swings.includes(name)) action.time = this.phase * action.getClip().duration
+    const phase = stride && stride !== action ? stride.time / stride.getClip().duration : this.phase
+    if (!playedOnce && !swings.includes(name)) action.time = phase * action.getClip().duration
     else if (backwards) action.time = action.getClip().duration
     if (again) {
       previous?.stop()
       action.setEffectiveWeight(1)
-    } else if (previous && previous !== action) action.crossFadeFrom(previous, fade)
+    } else if (previous && previous !== action) action.crossFadeFrom(previous, fade, Boolean(stride))
     action.play()
   }
 

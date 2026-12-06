@@ -19,7 +19,9 @@ import { description as partisan } from '/core3d/actor/derived/ww2/Partisan.js'
 import { description as resistanceFighter } from '/core3d/actor/derived/ww2/ResistanceFighter.js'
 import { description as partisanLowpoly } from '/core3d/actor/derived/ww2/PartisanLowpoly.js'
 import { description as sovietPartisan } from '/core3d/actor/derived/ww2/SovietPartisan.js'
-import { variants } from '/core3d/actor/derived/ww2/partisanLooks.js'
+import { resistanceFighterModel, variants, workerFace } from '/core3d/actor/derived/ww2/partisanLooks.js'
+import { prisonerFaces } from '/core3d/actor/derived/ww2/Prisoner.js'
+import facesInTurn from '/core3d/actor/characters/facesInTurn.js'
 import { danica, jela, mira, wornModels, zora } from '/core3d/actor/derived/ww2/PartisanWomen.js'
 import TownHouse, { modelOf as houseModel } from '/core3d/actor/buildings/TownHouse.js'
 import { warDebris } from '/core3d/actor/buildings/WarDebris.js'
@@ -245,7 +247,27 @@ export const figureOf = ({ look, woman }, pose = 'stand') => {
   return { ...figure, animDict, twoHandedWeapon: unarmed ? undefined : gun }
 }
 const womenWear = wornModels([danica, jela, mira, zora])
-const everyone = [...ostrelj.riders.flat(), ...ostrelj.escort, ...ostrelj.crowd, ostrelj.watcher].map(man => figureOf(man))
+/** The worker's faces: his own, which his model has, Brka's moustache and the camp prisoners'. */
+const workerFaces = [undefined, workerFace.moustache, ...prisonerFaces]
+/**
+ * The face each man of `men` in the worker's clothes wears in turn, all of the worker's faces before one comes again
+ * (IG-50), by the man.
+ */
+export function workerFacesOf(men) {
+  const next = facesInTurn(new Map([[resistanceFighterModel, workerFaces]]))
+  return new Map(men.filter(({ look }) => variants[look]?.model === resistanceFighterModel)
+    .map(man => [man, next(resistanceFighterModel).dress]))
+}
+/** `outfit` with `face` of the worker's faces over its own, or with none, so his model's own shows. */
+function withWorkerFace(outfit = {}, face) {
+  const clothes = { ...outfit }
+  delete clothes[workerFace.slot]
+  return face ? { ...clothes, [workerFace.slot]: face } : clothes
+}
+/** The men of the station, the riders first. */
+const men = [...ostrelj.riders.flat(), ...ostrelj.escort, ...ostrelj.crowd, ostrelj.watcher]
+const facesOfMen = workerFacesOf(men)
+const everyone = men.map(man => figureOf(man))
 const trackModel = ostrelj.track.model
 /** The part of the trestle bridge's model that is its deck, and the colour of the creek's water under it. */
 const bridgeDeck = 'path_path_0'
@@ -298,9 +320,10 @@ export default class OstreljScene extends Scene3D {
     this.models = new Map()
     /** The crouch of each man whose pose's clip plays as it, which he takes in the fight. */
     this.crouches = new Map()
-    this.escort = ostrelj.escort.map(man => this.fighter(man, this.scene, Math.PI / 2))
+    this.escort = ostrelj.escort.map(man => this.fighter({ ...man, face: facesOfMen.get(man) }, this.scene, Math.PI / 2))
     // he faces the line, across the bank's foot
-    this.watcher = this.fighter({ ...ostrelj.watcher, groundAt: x => this.bankAt(x) }, this.scene, Math.PI)
+    this.watcher = this.fighter({ ...ostrelj.watcher, face: facesOfMen.get(ostrelj.watcher), groundAt: x => this.bankAt(x) },
+      this.scene, Math.PI)
 
     this.train = new Train(ostrelj.train)
     /** How far along the train its middle is from its origin, which stands at its home. */
@@ -314,7 +337,7 @@ export default class OstreljScene extends Scene3D {
     this.addMesh(this.platform(), this.station())
     // the crowd faces the train
     this.crowd = ostrelj.crowd.map(man => {
-      const body = this.fighter({ ...man, groundAt: this.onPlatform }, this.scene, 0)
+      const body = this.fighter({ ...man, face: facesOfMen.get(man), groundAt: this.onPlatform }, this.scene, 0)
       this.seat(body, this.scene)
       return body
     })
@@ -714,11 +737,11 @@ export default class OstreljScene extends Scene3D {
   }
 
   /**
-   * A partisan in his `look`, or a `woman` in her own clothes, at `x`, `z` of `parent` on the ground it gives, facing `yaw` turned by his own `turn`, in
+   * A partisan in his `look`, with his `face` of the worker's if in the worker's clothes, or a `woman` in her own clothes, at `x`, `z` of `parent` on the ground it gives, facing `yaw` turned by his own `turn`, in
    * his `pose`, which he takes at once unless `later`: its resting clip plays as his crouch and its gesture as his
    * special.
    */
-  fighter({ look, woman, x, z, groundAt = () => 0, pose = 'stand', turn = 0, later = false }, parent, yaw) {
+  fighter({ look, woman, face, x, z, groundAt = () => 0, pose = 'stand', turn = 0, later = false }, parent, yaw) {
     const { rest } = poses[pose]
     const { body, model } = makeCharacter(figureOf({ look, woman }, pose), { x, z, groundAt })
     if (rest) {
@@ -729,8 +752,8 @@ export default class OstreljScene extends Scene3D {
     body.pose = pose
     if (rest && !later) body.crouched = true
     if (look) {
-      const { outfit, hatColor, dress } = variants[look]
-      dressFighter(model.mesh, outfit, this.outfits, hatColor)
+      const { outfit, hatColor, dress, model: dressed } = variants[look]
+      dressFighter(model.mesh, dressed === resistanceFighterModel ? withWorkerFace(outfit, face) : outfit, this.outfits, hatColor)
       dress?.(model.mesh)
     }
     this.add(body, model)
@@ -756,7 +779,7 @@ export default class OstreljScene extends Scene3D {
     this.boarders = flats.flatMap(({ box }, i) => ostrelj.riders[i].map((man, k) => {
       const place = { x: man.side * .45, z: box.min.z + (box.max.z - box.min.z) * man.along }
       const start = { x: k % 2 ? near : far, z: place.z + (k % 2 ? 1.2 : -1.2) }
-      const body = this.fighter({ ...man, ...start, groundAt, later: true }, this.train.mesh, 0)
+      const body = this.fighter({ ...man, ...start, face: facesOfMen.get(man), groundAt, later: true }, this.train.mesh, 0)
       const yaw = (man.side > 0 ? 0 : Math.PI) + (man.turn ?? 0)
       this.seat({ ...body, x: place.x, z: place.z, yaw, groundAt }, this.train.mesh)
       const { rest } = poses[man.pose ?? 'stand']

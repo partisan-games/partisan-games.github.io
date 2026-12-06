@@ -5,6 +5,9 @@
  */
 export const FPS = 30
 
+/** The frames a second a phone or a tablet draws at most, enough for the games and lighter (owner, 2026-12-06). */
+export const HANDHELD_FPS = 30
+
 /** How many frames at `fps` a frame of length dt is worth. */
 export const frames = (dt, fps = FPS) => dt * fps
 

@@ -1,0 +1,5 @@
+# Sd.Kfz. 263 (6-Rad)
+
+[model.glb](model.glb) je nemački šestotočkaš za vezu Sd.Kfz. 263, sa nepokretnom nadgradnjom i ramnom antenom. Izvor su delovi za štampu iz [3d-assets-history](https://github.com/mudroljub/3d-assets-history/tree/main/ww2/armored%20cars/German%20armored%20cars) (`sdkfz263`: `sdkfz_263_hull`, `sdkfz_263_radio_`, `sdkfz_263_rear_radio`). Točkovi su uzeti od [Sd.Kfz. 232](../sdkfz-232-6rad/README.md) podeljeni na gumu i felnu i postavljeni na isti način, jer oba vozila imaju istu šasiju. Model je napravljen sa `20000 Y` i delom `--part gun=pick:-22.5,18.4,-2.1:-19.3,19.75,-1:1.3`, prednjim mitraljezom, izabranim kao top na 232. Boje su iste kao na 232: trup *Dunkelgrau*, gume crne, felne u boji trupa, mitraljez crn, krstovi na bokovima.
+
+Ima 20.144 trougla (od 73.190, sa krstovima), bez slike; fajl 224 KB. Napred je −x. U [bazenu vozila](../../../../../core3d/actor/derived/ww2Vehicles.js) dobija pravu dužinu, 5,57 m, pa je sa antenom visok 2,80 m. Ne puca, jer bazen ne gađa iz mitraljeza. U katalogu je među oklopnim vozilima.

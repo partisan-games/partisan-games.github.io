@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import groundPicture from './groundPicture.js'
-import Tree, { trees, willows } from '/core3d/actor/nature/Tree.js'
+import Tree, { trees } from '/core3d/actor/nature/Tree.js'
 import { Ammo, createRigidBody } from '/core3d/physics/index.js'
 
 /**
@@ -20,8 +20,11 @@ export const valley = {
   willows: { gap: [32, 65], off: [3, 20] },
 }
 
-/** What to load before the valley is built. */
-export const models = [...willows, 'oak'].map(kind => trees[kind].model)
+/** The bank's one willow, the lightest, varied tree by tree so that no two stand alike. */
+const willow = 'willow-15'
+const willowModel = trees[willow].model, treeModel = trees.broadleaf.model
+/** Every model of the valley; each of its trees loads its own. */
+export const models = [willowModel, treeModel]
 
 const palette = { water: 0x497e7e, bank: 0xb3aa8c, hill: 0x6f7f55 }
 /** How high a riverbank stops the tank, in metres. */
@@ -206,8 +209,11 @@ function strip({ x, z }, map, y) {
   return mesh
 }
 
-/** Builds the valley on `physics`: the hills, and the rivers with their banks, which the tank cannot cross. */
-export function buildValley(physics) {
+/**
+ * Lays out the valley on `physics`: builds the hills and the rivers with their banks, which the tank cannot cross, and
+ * gives the trees as pieces to build as their models arrive ([piecesOnDemand](../../core3d/assets/piecesOnDemand.js)).
+ */
+export function layValley(physics) {
   const { morava, ibar, bank } = valley
   const water = material('water512.jpg', palette.water, 12)
   const sand = material('terrain/sand.jpg', palette.bank, 8)
@@ -229,38 +235,46 @@ export function buildValley(physics) {
   }
   wall({ x: [morava.x[0] - bank, morava.x[0]], z: [morava.z[0], ibar.z[0] - bank] })
   wall({ x: [ibar.x[0], morava.x[0]], z: [ibar.z[0] - bank, ibar.z[0]] })
-  scene.add(plantWillows(), plantOaks(physics))
+  const willows = new THREE.Group(), terraceTrees = new THREE.Group()
+  willows.name = 'Riverbank willows'
+  terraceTrees.name = 'Terrace trees'
+  scene.add(willows, terraceTrees)
+  return [...plantWillows(willows), ...plantTrees(physics, terraceTrees)]
 }
 
-/** Small groups alternate with stretches of open bank. */
-function plantWillows() {
+/** The willows of the banks in `group`, as pieces: small groups alternate with stretches of open bank. */
+function plantWillows(group) {
   const { morava, ibar, bank, willows: row } = valley
   const { randInt, randFloat } = THREE.MathUtils
-  const group = new THREE.Group()
-  group.name = 'Riverbank willows'
+  const pieces = []
   const plantBank = (from, to, position) => {
     for (let along = from; along < to - 10; along += randFloat(...row.gap)) {
       const count = randInt(1, 3)
       for (let i = 0, offset = 0; i < count && along + offset < to; i++, offset += randFloat(5, 9)) {
-        const { mesh } = new Tree(willows[randInt(0, willows.length - 1)])
-        mesh.position.set(...position(along + offset, randFloat(...row.off)))
-        mesh.rotation.y = randFloat(0, Math.PI * 2)
-        mesh.scale.multiplyScalar(randFloat(.74, 1.15))
-        group.add(mesh)
+        const [x, y, z] = position(along + offset, randFloat(...row.off))
+        // leaning a little towards the water or away, taller or wider, each its own
+        const lean = [randFloat(-.07, .07), randFloat(0, Math.PI * 2), randFloat(-.07, .07)]
+        const size = randFloat(.74, 1.15), spread = randFloat(.8, 1.25)
+        pieces.push({ at: { x, z }, models: [willowModel], build: () => {
+          const { mesh } = new Tree(willow)
+          mesh.position.set(x, y, z)
+          mesh.rotation.set(...lean, 'YXZ')
+          mesh.scale.multiply(new THREE.Vector3(size * spread, size / spread ** .5, size * spread))
+          group.add(mesh)
+        } })
       }
     }
   }
   plantBank(...morava.z, (z, off) => [morava.x[1] + bank + off, 0, z])
   plantBank(ibar.x[0], morava.x[0] - bank, (x, off) => [x, 0, ibar.z[1] + bank + off])
-  return group
+  return pieces
 }
 
-/** Loose clumps on the grassy terraces, with the trunks grounded and solid. */
-function plantOaks(physics) {
+/** Loose clumps in `group` on the grassy terraces, with the trunks grounded and solid, as pieces. */
+function plantTrees(physics, group) {
   const { randInt, randFloat } = THREE.MathUtils
-  const group = new THREE.Group()
-  group.name = 'Terrace oaks'
   const trunkGeometry = new THREE.BoxGeometry(.65, 3, .65)
+  const pieces = []
   for (const terrace of terraces) {
     const count = randInt(2, 3), phase = randFloat(0, Math.PI * 2)
     for (let i = 0; i < count; i++) {
@@ -268,17 +282,20 @@ function plantOaks(physics) {
       const x = terrace.x + Math.cos(angle) * randFloat(4, terrace.width * .48)
       const z = terrace.z + Math.sin(angle) * randFloat(5, terrace.length * .38)
       const y = groundHeight(x, z)
-      const { mesh } = new Tree('oak')
-      mesh.position.set(x, y, z)
-      mesh.rotation.y = randFloat(0, Math.PI * 2)
-      mesh.scale.multiplyScalar(randFloat(.62, 1.08))
-      group.add(mesh)
+      const turn = randFloat(0, Math.PI * 2), scale = randFloat(.62, 1.08)
+      pieces.push({ at: { x, z }, models: [treeModel], build: () => {
+        const { mesh } = new Tree('broadleaf')
+        mesh.position.set(x, y, z)
+        mesh.rotation.y = turn
+        mesh.scale.multiplyScalar(scale)
+        group.add(mesh)
 
-      const trunk = new THREE.Mesh(trunkGeometry)
-      trunk.position.set(x, y + 1.5, z)
-      trunk.visible = false
-      physics.add(trunk, 0)
+        const trunk = new THREE.Mesh(trunkGeometry)
+        trunk.position.set(x, y + 1.5, z)
+        trunk.visible = false
+        physics.add(trunk, 0)
+      } })
     }
   }
-  return group
+  return pieces
 }

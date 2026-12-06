@@ -17,7 +17,7 @@ test('the distant ridges face up and the rivers stop the tank at their banks', a
     return texture
   })
   const { kraljevo } = await import('/scenes/kraljevo/kraljevo.js')
-  const { valley, hillHeight, groundHeight, buildValley, models } = await import('/scenes/kraljevo/valley.js')
+  const { valley, hillHeight, groundHeight, layValley, models } = await import('/scenes/kraljevo/valley.js')
   const OriginalImage = globalThis.Image
   globalThis.Image = class extends OriginalImage {
     set src(value) {
@@ -49,7 +49,7 @@ test('the distant ridges face up and the rivers stop the tank at their banks', a
   assert.ok(valley.ibar.z[0] > square.z + square.radius + 20)
 
   const solids = [], scene = new THREE.Scene()
-  buildValley({ scene, add: (mesh, mass) => solids.push({ mesh, mass }) })
+  for (const piece of layValley({ scene, add: (mesh, mass) => solids.push({ mesh, mass }) })) piece.build()
   const ridges = scene.children[0]
   const { normal } = ridges.geometry.attributes
   for (let i = 0; i < normal.count; i++) assert.ok(normal.getY(i) > 0)
@@ -57,9 +57,9 @@ test('the distant ridges face up and the rivers stop the tank at their banks', a
   assert.ok(willows.length >= 18, `${willows.length} willows`)
   for (const { position: { x, z } } of willows)
     assert.ok(x > valley.morava.x[1] || z > valley.ibar.z[1], 'willows stand on the far banks, off the way of the tank')
-  const oaks = scene.getObjectByName('Terrace oaks').children
-  assert.ok(oaks.length >= 10)
-  for (const { position: { x, y, z } } of oaks) {
+  const terraceTrees = scene.getObjectByName('Terrace trees').children
+  assert.ok(terraceTrees.length >= 10)
+  for (const { position: { x, y, z } } of terraceTrees) {
     assert.ok(Math.abs(x) > trench.half - 12 && y > 0)
     assert.equal(y, groundHeight(x, z))
     assert.ok(solids.some(({ mesh }) => mesh.position.x === x && mesh.position.z === z && !mesh.visible))

@@ -12,6 +12,7 @@ Zajednička osnova za razvoj 2D i 3D igara, sa istorijski zasnovanim sadržajem.
 | Konteksti igara | [KONTEKST](KONTEKST.md) | Okvir, priča, pravila, protivnici i prihvaćeni izbori svake igre. |
 | Ugao 2D arta | [Indeks prikaza](../assets/images/armies/index.csv) | Oznake za izbor bočnih, gornjih i drugih prikaza, uz same slike. |
 | Art | [ART](ART.md) | Pravila izrade, pripreme i povezivanja arta. |
+| Izvor 3D modela | [3d-assets-history](references/3d-assets-history.md) | Bitan izvor (vlasnik): istorijski tačni modeli za štampu, prvo mesto za traženje novog vozila, oružja ili aviona; spisak pregledanog, upotreba u Jugoslaviji i stanje uvoza. |
 | Obrada 3D | [OBRADA-3D](OBRADA-3D.md) | Optimizacija i ispravke preuzetih modela, drveće, dorada rigovanih likova i pokreti koje Mixamo nema. |
 | Optimizacija | [OPTIMIZACIJA](OPTIMIZACIJA.md) | Pravila za brže učitavanje i crtanje 3D scena, sa izvorima i načinom merenja. |
 | Naoružanje aviona | [NAORUZANJE-AVIONA](NAORUZANJE-AVIONA.md) | Oružje koje puca napred, municija i bombe svakog 3D aviona, sa izvorima i procenama. |

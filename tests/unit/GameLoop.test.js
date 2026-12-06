@@ -72,3 +72,12 @@ test('a scene that stops the loop during its frame schedules nothing more', () =
 
   assert.equal(frames.pending, 0)
 })
+
+test('a loop capped at 30 frames a second runs every other frame of a 60 Hz screen, with the time between', () => {
+  const capped = new GameLoop((dt, t) => calls.push({ dt, t }), { maxFps: 30 })
+  capped.start()
+  for (let i = 0; i < 7; i++) frames.step(1000 / 60)
+  capped.stop()
+  assert.equal(calls.length, 4)
+  assert.ok(calls.slice(1).every(({ dt }) => Math.abs(dt - 1 / 30) < 1e-9))
+})

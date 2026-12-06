@@ -36,6 +36,8 @@ export const prisonerLooks = [
   { name: 'Petar', height: 1.82, breadth: .94, outfit: prisonerOutfit('petar', variants.indigo.outfit) },
   { name: 'Jovan', height: 1.76, breadth: 1, outfit: prisonerOutfit('jovan') },
 ]
+/** The prisoners' faces, which other men in the worker's clothes can wear too. */
+export const prisonerFaces = prisonerLooks.map(({ outfit }) => outfit[workerFace.slot])
 
 /** Keep every crouching recording on the same horizontal origin; the controller moves the body. */
 function alignCrouch(clip, idle, inPlace = false) {

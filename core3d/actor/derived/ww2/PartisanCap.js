@@ -3,7 +3,7 @@ import { loadedModel } from '/core3d/assets/models.js'
 import { partisanModel } from './Partisan.js'
 import dressFighter from '/core3d/actor/characters/dressFighter.js'
 import pixelDress from '/core3d/actor/characters/pixelDress.js'
-import dressSutjeska, { enlargePartisanCapBadge, partisanOutfits } from './sutjeskaLook.js'
+import dressSutjeska, { drawPartisanCapStar, partisanOutfits } from './sutjeskaLook.js'
 import { boneFrame, bonePoints, wear } from './wornGear.js'
 
 // the cap is the part of the uniform's material above his brow, in the model's own units
@@ -12,6 +12,17 @@ const brow = 2.355
 const head = 'mixamorigHead'
 
 export const models = [partisanModel]
+
+/**
+ * The caps of their own some wear, each its own picture of the cap over its points, in pixel art or not, under the
+ * common red star: Pop Vlado's with his cross above it, Peko's in his cloth with the oval of his cockade round it
+ * (owner, 2026-12-06), and the same in pixel art.
+ */
+export const personalCaps = {
+  'pop-vlado': { picture: 'winston/pop-vlado-cap-art.webp', pixelArt: true },
+  peko: { picture: 'peko-dapcevic/cap-art.webp' },
+  'peko-pixel-art': { picture: 'peko-dapcevic/pixel-art/cap-art.webp', pixelArt: true },
+}
 
 /** The triangles of `geometry`'s group drawn with `material` whose corners are all above the brow, as a geometry. */
 function capOf(geometry, materials) {
@@ -45,16 +56,17 @@ function measure(points) {
 }
 
 /**
- * The cap of Koča's figure, as at Sutjeska or in his wool uniform (`osnovna`), or with Pop Vlado's personal texture;
+ * The cap of Koča's figure, as at Sutjeska or in his wool uniform (`osnovna`), or with a personal texture of `personalCaps`;
  * its source figure and skinned mesh, and its cap still in his own points.
  */
 function partisanCap(look) {
   const figure = loadedModel(partisanModel).clone(true)
   // his wool uniform is put on him as modelled, not on him as at Sutjeska, whose shading darkens his cap, as the
   // catalogue's looks of him do
-  if (look === 'osnovna') {
-    dressFighter(figure, partisanOutfits.wool)
-    enlargePartisanCapBadge(figure)
+  const personal = personalCaps[look]
+  if (look === 'osnovna' || personal && !personal.pixelArt) {
+    dressFighter(figure, personal ? { [capMaterial]: personal.picture } : partisanOutfits.wool)
+    drawPartisanCapStar(figure)
   } else dressSutjeska(figure)
   const skin = figure.getObjectByProperty('isSkinnedMesh', true)
   // the figure's own copy of the cloth, drawn inside too, as the cap is a shell with nothing under it
@@ -62,9 +74,10 @@ function partisanCap(look) {
   material.side = DoubleSide
   // the star is drawn where the cap's own points are, so the cap keeps them and is only moved as a whole
   const cap = new Mesh(capOf(skin.geometry, skin.material), material)
-  if (look === 'pop-vlado') {
-    pixelDress({ [capMaterial]: 'winston/pop-vlado-cap-art.webp' })(cap)
+  if (personal?.pixelArt) {
+    pixelDress({ [capMaterial]: personal.picture })(cap)
     cap.material.color.setHex(0xffffff)
+    drawPartisanCapStar(cap)
   }
   cap.geometry.computeBoundingBox()
   cap.castShadow = true
@@ -207,7 +220,7 @@ export function tuneWornCap(cap, { look, size = 1, up = 0, forward = 0, aside = 
 }
 
 /**
- * The partisan cap on its own in `look`: `osnovna`, `sutjeska`, or `pop-vlado`, with his cross above the star.
+ * The partisan cap on its own in `look`: `osnovna`, `sutjeska`, or one of `personalCaps`.
  */
 export default class PartisanCap {
   constructor(look = 'osnovna') {

@@ -140,7 +140,8 @@ const play = (clock, bodies, seconds) => {
 
 test('an enemy fighter makes pass after pass at the bomber, firing when it has it in its sights', () => {
   const clock = new GameClock(), bomber = new Warplane({ clock })
-  const fighter = new Interceptor({ target: bomber, clock, x: 20, y: bomber.y + 10, z: -200 })
+  // every round it fires goes where it aims, so whether a burst hits does not hang on chance
+  const fighter = new Interceptor({ target: bomber, clock, x: 20, y: bomber.y + 10, z: -200, random: () => 0 })
   const distances = [], states = new Set()
   for (let i = 0; i < 30 * 20; i++) {
     play(clock, [bomber, fighter], 1 / 30)

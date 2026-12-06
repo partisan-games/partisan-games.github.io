@@ -117,9 +117,9 @@ test('2D and 3D name their sections alike and show them in one order', () => {
     .querySelectorAll(':scope > details > summary')].map(summary => summary.textContent)
   const twoD = sections('2D'), threeD = sections('3D')
   assert.deepEqual(twoD, ['Vojnici', 'Tenkovi', 'Vozila', 'Avioni', 'Brodovi', 'Artiljerija', 'Scenografija'])
-  // the guns on their own are only 3D models (owner, 2026-12-02), and so are enough trains, armoured cars and trucks for a
-  // section
-  const shared = threeD.filter(name => !['Oružje', 'Vozovi', 'Oklopna vozila', 'Kamioni'].includes(name))
+  // the guns on their own are only 3D models (owner, 2026-12-02), and so are enough trains, armoured cars, trucks and
+  // cars for a section
+  const shared = threeD.filter(name => !['Oružje', 'Vozovi', 'Oklopna vozila', 'Kamioni', 'Automobili'].includes(name))
   assert.deepEqual(shared, twoD.filter(name => shared.includes(name)), 'every other 3D section is a 2D one, in the same order')
 })
 

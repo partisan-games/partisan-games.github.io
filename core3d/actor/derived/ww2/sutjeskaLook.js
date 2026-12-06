@@ -9,7 +9,7 @@ const faceMaterial = 'Tex_0534_0_dds'
 const eyeMaterial = 'Tex_0532_0_dds'
 const texturesByOutfit = new Map()
 
-function uniformDetails(material, { trousersMap, badgeRadius = .039 } = {}) {
+function uniformDetails(material, { trousersMap, badgeRadius = .017 } = {}) {
   if (trousersMap) material.uniforms = { sutjeskaTrousers: { value: trousersMap } }
   const wool = trousersMap ? /* glsl */ `
     // The atlas shares the trousers' material with the jacket and equipment. Isolate the trouser UVs.
@@ -34,9 +34,10 @@ function uniformDetails(material, { trousersMap, badgeRadius = .039 } = {}) {
         if (oldBadge) sampledDiffuseColor.rgb = capFabric;
         diffuseColor *= sampledDiffuseColor;
 
-        // Project an upright star on the front of the existing cap in bind space.
-        vec2 badge = (vUniformPosition.xy - vec2(-0.003, 2.410)) / partisanBadgeRadius;
-        if (vUniformPosition.z > 0.178 && abs(badge.x) < 1.10 && abs(badge.y) < 1.10) {
+        // Project an upright star on the front of the existing cap in bind space, over the cap's raised star and the
+        // cloth over it, not on the cloth farther back, where it would show again under it.
+        vec2 badge = (vUniformPosition.xy - vec2(-0.0045, 2.3992)) / partisanBadgeRadius;
+        if (vUniformPosition.z > 0.212 && abs(badge.x) < 1.10 && abs(badge.y) < 1.10) {
           const float halfSector = 0.62831853;
           const float inner = 0.455;
           float angle = abs(mod(atan(badge.x, badge.y + 0.00001) + halfSector, 2.0 * halfSector) - halfSector);
@@ -51,10 +52,14 @@ function uniformDetails(material, { trousersMap, badgeRadius = .039 } = {}) {
   material.customProgramCacheKey = () => trousersMap ? 'partisan cap badge and wool trousers' : 'partisan cap badge'
 }
 
-/** Apply the cap badge to the material already cloned for the wool outfit. */
-export function enlargePartisanCapBadge(figure) {
-  const { material } = figure.getObjectByProperty('isSkinnedMesh', true)
-  uniformDetails(material.find(({ name }) => partisanOutfits.wool[name]), { badgeRadius: .034 })
+/**
+ * Draws the red star over the raised star of the cap of Koča's figure `figure`, or of the cap on its own, on the
+ * materials of the wool outfit, already its own copies.
+ */
+export function drawPartisanCapStar(figure) {
+  figure.traverse(part => {
+    if (part.isMesh) for (const material of [].concat(part.material)) if (partisanOutfits.wool[material.name]) uniformDetails(material)
+  })
 }
 
 function replaceDiffuse(material, code) {

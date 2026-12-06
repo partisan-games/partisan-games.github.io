@@ -26,6 +26,17 @@ test('an attacker closes on a line that holds in bounds, firing from each stop, 
   assert.ok(enemy.hitsTaken >= 2, `firing on his way: ${enemy.hitsTaken} hits`)
 })
 
+test('a cover spot added once the fight has begun, as when its model arrives, is taken like the rest', () => {
+  const enemy = new Character({ z: 50, health: 1e6 })
+  const body = new Character({ gun: firearmOf('kar98k'), targets: [enemy] })
+  const squad = new Squad({ lines: [[enemy]], spots: [spotAt(0, 5)] })
+  const attacker = new Assault(body, { squad, enemies: [enemy], random: () => .5 })
+  play(1, [attacker], [body, enemy])
+  squad.addSpot(spotAt(0, 30))
+  play(20, [attacker], [body, enemy])
+  assert.ok(Math.abs(body.z - (30 - behind)) < assault.arrive, `behind the late cover: ${body.z}`)
+})
+
 test('once the line falls, attackers go forward in bounds, cover to cover, one to a spot, and never fall back', () => {
   const near = new Character({ z: 40, health: 1 }), far = new Character({ z: 60, health: 1e6 })
   const first = new Character({ gun: firearmOf('kar98k'), targets: [] })

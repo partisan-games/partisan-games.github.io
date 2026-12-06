@@ -1,0 +1,5 @@
+# Douglas C-47 Skytrain
+
+[model.glb](model.glb) je vlasnikov `c47.glb` (6. 12. 2026), transportni avion kojim su saveznici 1944. iz Bosne izvlačili ranjenike i spuštali pomoć partizanima. Iz fajla je izbačeno pet delova koji su stajali dvaput na istom mestu, delovi su spojeni u trup i dve elise (`Propeller_1`, `Propeller_2`: po tri kraka i kapa glavčine, svaka sa središtem na osovini), a avion, nagnut 5,6° na krilo, ispravljen i spušten na tlo. Jednobojne boje temena prešle su u materijale ([skript](../../../../scripts/glb-constant-colours.py)), isti materijali su spojeni, a [decimacija](../../../../scripts/glb-decimate.py) uz `--texels .01 --shading 1 --tolerance .005` smanjila ga je sa 18.740 na 13.922 trougla (snimci u katalogu pre i posle isti; jače smanjenje kvari motore). Slike su najviše 512 px u WebP-u, geometrija sabijena Dracom. Fajl ga drži okrenutog 129° od nosa, pa ga `angle` ispravlja.
+
+U katalogu je stavka „C-47 Skytrain” iz [bazena](../../../../core3d/aircraft/derived/ww2Aircraft.js); naoružanja i bombi nije imao. Nije u nivoima.

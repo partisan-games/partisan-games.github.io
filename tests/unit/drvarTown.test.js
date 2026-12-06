@@ -94,7 +94,7 @@ test('the traces of the bombing lie round the churchyard, the same each game, of
   }
 })
 
-test('separate ruins and real oaks frame the west approach without blocking the road', async t => {
+test('separate ruins and real trees frame the west approach without blocking the road', async t => {
   modelFiles(t)
   await requestModels([...models, ...ruinModels, ...treeModels, ...churchModels])
   const ruins = placeRuins()
@@ -164,8 +164,8 @@ test('separate ruins and real oaks frame the west approach without blocking the 
   assert.equal(line.intersectObjects(town.houses.map(house => house.mesh)).length, 0, 'the cave is visible from the east wall')
   const distantTrees = ridgeTrees()
   t.after(() => distantTrees.forEach(mesh => mesh.dispose()))
-  assert.equal(distantTrees.length, 2)
-  assert.ok(distantTrees.every(mesh => mesh.count >= 20 && !mesh.castShadow), 'distant oaks share two batches')
+  assert.equal(distantTrees.length, 1)
+  assert.ok(distantTrees.every(mesh => mesh.count >= 20 && !mesh.castShadow), 'distant trees share their batches')
 })
 
 test('the Unac runs below the crossing, craters cut into the rendered ground, and the landmarks sit above it', async t => {

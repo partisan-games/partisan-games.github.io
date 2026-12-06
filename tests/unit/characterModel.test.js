@@ -152,6 +152,29 @@ test('figures of one model go through their standing and walking clips each from
   assert.equal(first.model.actions.attack.time, 0)
 })
 
+test('a walk breaking into a run goes on from the step it is at, quickening, and so does the run slowing to a walk', async() => {
+  createPageElements()
+  const { default: Character } = await import('/core/gameplay/bodies/characters/Character.js')
+  const { default: CharacterModel } = await import('/core3d/actor/characters/CharacterModel.js')
+  const { mesh, animDict } = figure()
+  mesh.userData.animations.push(new THREE.AnimationClip('Run', .6, []))
+  const body = new Character()
+  const model = new CharacterModel(body, { mesh, animDict: { ...animDict, run: 'Run' } })
+  body.steer({ ahead: 1 })
+  model.update(1 / 30)
+  model.anim.mixer.update(.3)
+  const walked = model.actions.walk.time / 1
+  body.steer({ ahead: 1, running: true })
+  model.update(0)
+  assert.equal(model.clip, 'run')
+  assert.ok(Math.abs(model.actions.run.time / .6 - walked) < 1e-6, 'the run takes the step of the walk')
+  model.anim.mixer.update(.1)
+  const ran = model.actions.run.time / .6
+  body.steer({ ahead: 1 })
+  model.update(0)
+  assert.ok(Math.abs(model.actions.walk.time / 1 - ran) < 1e-6, 'and the walk that of the run')
+})
+
 test('with no run clip of its own, a character runs its walk faster, and plays it back to front going back', async() => {
   createPageElements()
   const { default: Character } = await import('/core/gameplay/bodies/characters/Character.js')

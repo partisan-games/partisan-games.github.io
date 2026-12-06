@@ -15,3 +15,6 @@ export const isDev = false // location.hostname === 'localhost' || location.host
 export const isTouchScreen = 'ontouchstart' in window || navigator.maxTouchPoints > 0
 
 export const hasMouse = window.matchMedia('(any-hover: hover) and (any-pointer: fine)').matches
+
+/** A phone or a tablet: a touch screen without a mouse, which games draw lighter (owner, 2026-12-06). */
+export const isHandheld = isTouchScreen && !hasMouse

@@ -46,8 +46,8 @@ import * as partisanWomen from '/core3d/actor/derived/ww2/PartisanWomen.js'
 import { pixelArtMaps as vladoPixelArt, popVladoRecoloured } from '/core3d/actor/derived/ww2/PopVlado.js'
 import { models as partisanCapModels, tuneWornCap, wearPartisanCap, wornCapName } from '/core3d/actor/derived/ww2/PartisanCap.js'
 import { beltGrenadeName, beltGrenades, tuneBeltGrenade } from '/core3d/actor/derived/ww2/BeltGrenade.js'
-import { packOn, tuneWornPack, wornPackName } from '/core3d/actor/derived/ww2/CapturedPack.js'
-import { wearAccessory } from '/core3d/actor/characters/accessories.js'
+import { packOn, tuneWornPack, wearOwnPack, wornPackName } from '/core3d/actor/derived/ww2/CapturedPack.js'
+import { accessory, wearAccessory } from '/core3d/actor/characters/accessories.js'
 import * as sSSoldierModule from '/core3d/actor/derived/ww2/SSSoldier.js'
 import * as soldierModule from '/core3d/actor/derived/ww2/Soldier.js'
 import * as sovietPartisanModule from '/core3d/actor/derived/ww2/SovietPartisan.js'
@@ -93,10 +93,7 @@ const faceOption = choices => ({ id: 'face', name: 'Lice', choices })
 /** Koča's faces, on any of his clothes (owner, 2026-12-03): his own, or his pixel art portrait of 1943. */
 const kocaFaces = faceOption([
   { id: 'osnovno', name: 'Osnovno' },
-  { id: 'portret-1943', name: 'Portret 1943', value: pixelOutfitLook({
-    Tex_0534_0_dds: 'partisan/sutjeska-pixel-art/face-koca-1943.webp',
-    Tex_0532_0_dds: 'partisan/sutjeska-pixel-art/eyes-koca-1943.webp',
-  }).value.dress },
+  { id: 'portret-1943', name: 'Portret 1943', value: partisanModule.kocaPortrait },
 ])
 const savoPixelMaps = {
   'army.green': 'partisan-lowpoly/savo-pixel-art/uniform.webp',
@@ -442,7 +439,7 @@ function enableInfantryLooks(stage, { mesh, anim }) {
     }
     look?.dress?.(mesh, textures)
     dressFighter(mesh, look?.outfit, textures, look?.hatColor)
-    if (look?.outfit === variants.strelac.outfit) sutjeskaModule.enlargePartisanCapBadge(mesh)
+    if (look?.outfit === variants.strelac.outfit) sutjeskaModule.drawPartisanCapStar(mesh)
     equipment = look?.equip?.(mesh)
     anim.hold(stage.bareHands ? null : look?.weapon?.model ?? originalWeapon)
     optimizeGeometry(mesh)
@@ -658,7 +655,7 @@ const commanderUniform = { name: 'Komandantska bluza i partizanska kapa · 1942'
   reference: { title: 'Jajce i Foča 1942', href: '../docs/references/ww2-yu/tito/README.md#komandant-1942' } }
 const marshalLowpolyClips = { ...bareHandsClips, hit: 'Hit Reaction' }
 const marshalLowpolyModel = { ...naziOfficerModule.description.model,
-  file: 'marsal-tito/model.fbx', size: 1.8, animDict: marshalLowpolyClips, motionHips: 140.67 }
+  file: 'marsal-tito/model.fbx', size: 1.8, animDict: marshalLowpolyClips }
 const marshalLowpolyUniform = { name: 'Maršalska bluza · 1944', army: 'Partizani', branch: 'NOVJ', period: '1944',
   note: 'Stilizovan nizakopoligonalni model prema portretima i muzejskoj uniformi; nasleđeni detalji kroja su prilagođeni.',
   reference: { title: 'Portreti i uniforma', href: '../docs/references/ww2-yu/tito/README.md' } }
@@ -673,10 +670,8 @@ const marshalLowpolyModule = {
 const pekoFace = { 'mat_16-2d135560.jpg': 'peko-dapcevic/head.webp' }
 const peko1944 = { insignia: {
   rightCollar: 'peko-dapcevic/collar.webp', leftCollar: 'peko-dapcevic/collar.webp',
-  capBadge: 'peko-dapcevic/cap-badge.webp',
 } }
 const pekoMaps = {
-  'mat_0-2cefef40.jpg': 'peko-dapcevic/cap.webp',
   'mat_1-2d1357e0.jpg': 'peko-dapcevic/coat.webp',
   'mat_3-2d1357e0.jpg': 'peko-dapcevic/coat.webp',
   'mat_4-2d1357e0.jpg': 'peko-dapcevic/coat.webp',
@@ -692,26 +687,65 @@ const pekoInsignia = [
     at: [-.046, .81, -.17], facing: [-.595, .731, -.334], up: [0, 1, 0], width: .027, height: .055, depth: .03 },
   { place: 'leftCollar', on: marshalCoat,
     at: [-.048, .816, .164], facing: [-.644, .734, .215], up: [0, 1, 0], width: .027, height: .055, depth: .03 },
-  { place: 'capBadge', on: marshalCap,
-    at: [-.12, 1.17, 0], facing: [-1, 0, 0], up: [0, 1, 0], width: .032, height: .045, depth: .065 },
 ]
-const pekoDressOf = soldierDress(pekoMaps, { insignia: pekoInsignia })
+/** The dress of `dressOf` the choices, and `worn`, an accessory, over it. */
+const wearingToo = (dressOf, worn) => choices => {
+  const dress = dressOf(choices)
+  return (mesh, ...rest) => {
+    dress(mesh, ...rest)
+    wearAccessory(mesh, worn)
+  }
+}
+/**
+ * Peko's cap, the common partisan cap in his own look, as the look of his clothes names it (`userData.capLook`), set on
+ * his head as the commander's cap is on Tito's, the same figure, his modelled cap taken off (owner, 2026-12-06).
+ */
+const pekoCap = accessory('kapa', 'Kapa', partisanCapModels, mesh =>
+  wearPartisanCap(mesh, { ...commanderCapSeat, look: mesh.userData.capLook ?? 'peko' }))
+/** The dress of `dressOf` the choices, without his modelled cap, and his cap in `capLook` over it. */
+const pekoCapped = (dressOf, capLook) => wearingToo(choices => {
+  const dress = dressOf(choices)
+  return (mesh, ...rest) => {
+    mesh.userData.capLook = capLook
+    dress(mesh, ...rest)
+  }
+}, pekoCap)
+const pekoDressOf = pekoCapped(soldierDress(pekoMaps, { insignia: pekoInsignia, takenOff: marshalCap }), 'peko')
 const pekoPixelFace = { 'mat_16-2d135560.jpg': 'peko-dapcevic/pixel-art/head.webp' }
 const pekoPixel1944 = { insignia: {
   rightCollar: 'peko-dapcevic/pixel-art/collar.webp', leftCollar: 'peko-dapcevic/pixel-art/collar.webp',
-  capBadge: 'peko-dapcevic/pixel-art/cap-badge.webp',
 } }
-const pekoPixelDressOf = soldierDress(Object.fromEntries(Object.entries(pekoMaps).map(([material, file]) =>
-  [material, `peko-dapcevic/pixel-art/${file.split('/').at(-1)}`])), { insignia: pekoInsignia })
+const pekoPixelDressOf = pekoCapped(soldierDress(Object.fromEntries(Object.entries(pekoMaps).map(([material, file]) =>
+  [material, `peko-dapcevic/pixel-art/${file.split('/').at(-1)}`])), { insignia: pekoInsignia, takenOff: marshalCap }),
+'peko-pixel-art')
 const pekoUniform = { name: 'Komandantska bluza i partizanska kapa · 1944', army: 'Partizani', branch: 'NOVJ',
   period: '1944',
   note: 'Prema ratnim portretima Peka; kroj prilagođen postojećoj osnovi, sivomaslinasta boja je rekonstrukcija prema crno-belim snimcima.',
   reference: { title: 'Peko · uzori 1944', href: '../docs/references/ww2-yu/peko-dapcevic/README.md' } }
 const pekoModel = { ...marshalLowpolyModel, file: 'peko-dapcevic/model.fbx' }
-const pekoModule = { models: [pekoModel], description: {
+const pekoModule = { models: [pekoModel, ...partisanCapModels], description: {
   ...marshalLowpolyModule.description, model: pekoModel, uniform: pekoUniform,
   dress: pekoDressOf({ unit: peko1944, face: pekoFace }),
 } }
+
+/**
+ * The SS gunner's pack, on his back or on Sava's or Milka's (owner, 2026-12-02), moved and sized on it, to try where it
+ * lies.
+ */
+const packTuning = {
+  id: 'ranac', name: 'Ranac', accessory: 'ranac',
+  controls: [
+    { key: 'size', name: 'Veličina', value: 1, min: .7, max: 1.3, step: .01 },
+    { key: 'up', name: 'Visina', value: 0, min: -.1, max: .1, step: .002 },
+    { key: 'forward', name: 'Nazad–napred', value: 0, min: -.05, max: .05, step: .002 },
+  ],
+  apply(stage, values) {
+    const pack = stage.scene.getObjectByName(wornPackName)
+    if (pack) tuneWornPack(pack, values)
+  },
+}
+
+const ssGunnerPack = accessory('ranac', 'Ranac', [], wearOwnPack)
 
 /**
  * The SS soldier: his variations are his clothes, each of any unit and face, his weapons a machine gun of either year
@@ -733,22 +767,11 @@ const germanHeavyInfantry = {
     { id: 'bacac-plamena', name: 'Bacač plamena', value: germanFlameThrowerModule, block: germanFlameThrowerModule,
       firearm: 'flammenwerfer35' },
   ],
+  // his own pack, put on and off and moved as the partisans' spoil is (owner, 2026-12-06)
+  accessories: [ssGunnerPack],
+  tuning: [gunTuning, packTuning],
   create: (stage, way, look, module = germanMachineGunnerModule, choices = firstChoices(gunnerOptions)) =>
-    createHeavyInfantry(stage, look, module, choices),
-}
-
-/** The SS gunner's pack on the back of Sava or Milka (owner, 2026-12-02), moved and sized on it, to try where it lies. */
-const packTuning = {
-  id: 'ranac', name: 'Ranac', accessory: 'ranac',
-  controls: [
-    { key: 'size', name: 'Veličina', value: 1, min: .7, max: 1.3, step: .01 },
-    { key: 'up', name: 'Visina', value: 0, min: -.1, max: .1, step: .002 },
-    { key: 'forward', name: 'Nazad–napred', value: 0, min: -.05, max: .05, step: .002 },
-  ],
-  apply(stage, values) {
-    const pack = stage.scene.getObjectByName(wornPackName)
-    if (pack) tuneWornPack(pack, values)
-  },
+    createHeavyInfantry(stage, look && { ...look, dressOf: wearingToo(look.dressOf, ssGunnerPack) }, module, choices),
 }
 
 const savaPack = packOn()
@@ -772,14 +795,14 @@ function savaStory() {
 }
 
 /**
- * Koča's cap on a partisan's head, in either of his looks, from the one worn, `look`, moved and sized by hand to try
- * how it sits (owner, 2026-12-02).
+ * Koča's cap on a partisan's head, in either of his looks, from the one worn, `look`, or a figure's own cap, without
+ * one, moved and sized by hand to try how it sits (owner, 2026-12-02).
  */
 const capTuning = look => ({
   id: 'kapa', name: 'Kapa', accessory: 'kapa',
   controls: [
-    { key: 'look', value: look, options: [{ value: 'osnovna', name: 'Osnovna' }, { value: 'sutjeska', name: 'Sutjeska' },
-      ...look === 'pop-vlado' ? [{ value: 'pop-vlado', name: 'Pop Vlado' }] : []] },
+    ...look ? [{ key: 'look', value: look, options: [{ value: 'osnovna', name: 'Osnovna' },
+      { value: 'sutjeska', name: 'Sutjeska' }, ...look === 'pop-vlado' ? [{ value: 'pop-vlado', name: 'Pop Vlado' }] : []] }] : [],
     { key: 'size', name: 'Veličina', value: 1, min: .7, max: 1.3, step: .01 },
     { key: 'up', name: 'Visina', value: 0, min: -.05, max: .05, step: .002 },
     { key: 'forward', name: 'Nazad–napred', value: 0, min: -.05, max: .05, step: .002 },
@@ -1133,6 +1156,8 @@ const ww2Stories = [
       dressOf: ({ unit = peko1944, face = pekoFace }) => pekoDressOf({ unit, face }),
     } }],
     weapons: [bareHands],
+    accessories: [pekoCap],
+    tuning: [capTuning()],
     lookOptions: [
       { id: 'unit', name: 'Oznake', choices: [
         { id: 'prema-izgledu', name: 'Prema izgledu', value: undefined },

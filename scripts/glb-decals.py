@@ -5,10 +5,12 @@ where a ray from its `start` along its `towards` first meets the model, facing o
 `width` wide in the model's own units, cut into squares laid onto the armour, so it follows a bent plate. Run again, it
 puts them anew.
 
-python -B scripts/glb-decals.py   (rewrites the models in MARKINGS in place)
+python -B scripts/glb-decals.py [model.glb ...]   (rewrites the models in MARKINGS, or those named of them, in place;
+                                                  a model under Draco first goes through scripts/glb-draco.mjs --undo)
 """
 import importlib.util
 import io
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -36,18 +38,69 @@ MARKINGS = {
         ('cross', (3, .45, -.35), (-1, 0, 0), .2), ('cross', (-3, .45, -.35), (1, 0, 0), .2),
         ('number', (3, .72, .35), (-1, 0, 0), .32), ('number', (-3, .72, .35), (1, 0, 0), .32),
     ]},
+    # the heavier low-poly Panzer III, in metres with its gun along +z (scripts/fbx-to-glb.py): the cross on each side of
+    # its superstructure, under the turret (owner)
+    'assets/models/tank/panzer-III-heavy/model.glb': {'marks': [
+        ('cross', (3, 1.48, .6), (-1, 0, 0), .24), ('cross', (-3, 1.48, .6), (1, 0, 0), .24),
+    ]},
     # the Panhard 178 the Germans took from the French: a cross where each French roundel was, on the hull's sides and
     # the back of the turret (scripts/paint-vehicles.py paints the roundels over)
     'assets/models/vehicle/armored-car/panhard-178/model.glb': {'marks': [
         ('cross', (6.1, 22.6, -60), (0, 0, 1), 10), ('cross', (3.2, 24.8, 60), (0, 0, -1), 10),
         ('cross', (-40, 42.5, .24), (1, 0, 0), 5),
     ]},
-    # the half-tracks made from print STLs, in millimetres: the cross on each side of the troop compartment
+    # the armoured BR 57 from print STLs, in millimetres with its chimney along +z: the cross on each side of its cab,
+    # as on the tank-afv.com drawing (docs/references/ww2-yu/oklopni-voz-br57, owner)
+    'assets/models/vehicle/train/br57-armored/model.glb': {'marks': [
+        ('cross', (60, 26, -69), (-1, 0, 0), 8.5), ('cross', (-60, 26, -69), (1, 0, 0), 8.5),
+    ]},
+    # the half-tracks made from print STLs, in millimetres: the cross on each side of the troop compartment, in its middle
     'assets/models/vehicle/armored-car/sdkfz-250/model.glb': {'marks': [
-        ('cross', (30, 11, -12), (-1, 0, 0), 3), ('cross', (-30, 11, -12), (1, 0, 0), 3),
+        ('cross', (30, 11, -4), (-1, 0, 0), 3), ('cross', (-30, 11, -4), (1, 0, 0), 3),
     ]},
     'assets/models/vehicle/armored-car/sdkfz-251/model.glb': {'marks': [
         ('cross', (30, 11, -9), (-1, 0, 0), 3), ('cross', (-30, 11, -9), (1, 0, 0), 3),
+    ]},
+    # the Panzer IV G from print STLs, in millimetres: the cross on each side of its superstructure, under the front of
+    # the turret, ahead of the spare wheels on its right (owner)
+    'assets/models/tank/panzer-iv/model.glb': {'marks': [
+        ('cross', (30, 14.5, -12), (-1, 0, 0), 2.6), ('cross', (-30, 14.5, -12), (1, 0, 0), 2.6),
+    ]},
+    # the Somua S35 the Germans took over, from print STLs in millimetres with its front along +z: the cross on its left
+    # side above the track skirts, which are too low for it, none on its right (owner)
+    'assets/models/tank/somua-s35/model.glb': {'marks': [
+        ('cross', (30, 12.5, -4), (-1, 0, 0), 2.2),
+    ]},
+    # and one the Partisans took from them in western Serbia in 1941: the red star where the cross is (owner)
+    'assets/models/tank/somua-s35-partisan/model.glb': {'marks': [
+        ('red star', (30, 12.5, -4), (-1, 0, 0), 3.2),
+    ]},
+    # the Renault R35, as the Somua, with its length along x: the cross on each side of its turret, as its hull sides
+    # above the tracks are too low for one
+    'assets/models/tank/renault-r35/model.glb': {'marks': [
+        ('cross', (2, 17, 30), (0, 0, -1), 2.4), ('cross', (2, 17, -30), (0, 0, 1), 2.4),
+    ]},
+    # the Partisan Stuart with the Pak 40, from print STLs with its length along x: the red star on each side of its hull,
+    # behind the gun shield
+    'assets/models/tank/m3a3-stuart-pak40/model.glb': {'marks': [
+        ('red star', (8, 14, 30), (0, 0, -1), 3.5), ('red star', (8, 14, -30), (0, 0, 1), 3.5),
+    ]},
+    # and the one with the Flakvierling, in millimetres along z: the red star on each side of its sponsons
+    'assets/models/tank/m3a3-stuart-flak/model.glb': {'marks': [
+        ('red star', (30, 23, 12), (-1, 0, 0), 4.5), ('red star', (-30, 23, 12), (1, 0, 0), 4.5),
+    ]},
+    # the six-wheeled radio cars from print STLs, with their length along x: the cross on each side of the upper hull
+    # plate, behind the middle, above the mudguards, which a ray lower down meets first
+    'assets/models/vehicle/armored-car/sdkfz-232-6rad/model.glb': {'marks': [
+        ('cross', (4, 15, 30), (0, 0, -1), 2.4), ('cross', (4, 15, -30), (0, 0, 1), 2.4),
+    ]},
+    'assets/models/vehicle/armored-car/sdkfz-263-6rad/model.glb': {'marks': [
+        ('cross', (4, 15, 30), (0, 0, -1), 2.4), ('cross', (4, 15, -30), (0, 0, 1), 2.4),
+    ]},
+    # the Hs 123 from a print STL, in metres with its nose along +z: the cross on each side of its fuselage, behind the
+    # cockpit
+    'assets/models/aircraft/henschel-hs-123/model.glb': {'marks': [
+        ('cross', (10, 1, -.9), (-1, 0, 0), .35), ('cross', (-10, 1, -.9), (1, 0, 0), .35),
     ]},
     # the Red Army's: the red star on each side of the turret, or of the casemate, or of the hull
     'assets/models/tank/su-85/model.glb': {'marks': [
@@ -245,7 +298,8 @@ def marked(gltf, binary, number, marks):
 
 
 if __name__ == '__main__':
-    for path, markings in MARKINGS.items():
+    for path in sys.argv[1:] or MARKINGS:
+        markings = MARKINGS[Path(path).as_posix()]
         gltf, binary = skin.glb.read(Path(path))
         binary = marked(gltf, binary, markings.get('number'), markings['marks'])
         parts.save(Path(path), gltf, binary)

@@ -10,8 +10,6 @@
 
 Pregled u katalogu i kroz igranje radi vlasnik.
 
-## Oznake nemačkog korisnika
+## Bez oznaka
 
-[Vidljivi atlas oklopa](../../../images/textures/vehicles/renault-ft-plates.webp) nosi mali Balkenkreuz na boku za nemački tenk u Rajlovcu. [Istorijski izvori i ograničenja](../../../../docs/references/ww2-yu/oznake-tenkova/README.md) ne određuju konkretan primerak ni njegov taktički broj. Postojeća tamnozelena boja ostaje ista.
-
-Oznaka je na projekcionom atlasu, umesto na osnovnom albedu: postojeći prikaz oklopa prekriva osnovu, a osnovni UV prostor se ponavlja. Isti bočni panel pravilno se projektuje na obe strane kroz postojeći shader. [Izvor bez oznake](plates-unmarked.webp), [providni sloj](markings-layer.png) i [parametri pripreme](markings.json) čuvaju izvoz: alpha-kompozicija izvora i sloja, pa lossless WebP. Posle ponovnog pokretanja `prepare-plates.py` treba ponovo dodati sačuvani sloj oznake; skripta nije menjana. Geometrija, dimenzije, animacija i potrošnja mapa ostaju iste; runtime FBX ima 864 trougla i jedan izvorni materijal pre postojećeg odvajanja pokretnih gusenica.
+Tenk je bez oznaka (vlasnik). Krst na boku je skinut iz [atlasa oklopa](../../../images/textures/vehicles/renault-ft-plates.webp) dopunom iz okolnih piksela; [izvor bez oznake](plates-unmarked.webp) je isti atlas. [Sloj krsta](markings-layer.png) i [njegovi parametri](markings.json) ostaju kao zapis ranijeg izvoza.

@@ -8,9 +8,10 @@ const subgroups = { lightTank: 'Tenkovi', mediumTank: 'Tenkovi', heavyTank: 'Ten
   car: 'Automobili', truck: 'Kamioni', mine: 'Tenkovi' }
 
 /** The vehicles of the pool, each a body of a game no game uses yet (owner, 2026-12-03). */
-export const vehicles = Object.entries(pool.vehicles).filter(inCatalog).map(([id, { name, kind, model: made }]) => ({
+export const vehicles = Object.entries(pool.vehicles).filter(inCatalog).map(([id, { name, kind, model: made, looks }]) => ({
   id: `${id}-3d`, name, game: 'Zajednička biblioteka', block: pool, stage: Stage3D, catalogGroup: ['Vozila'],
   subgroup: subgroups[kind],
+  looks: looks?.map(({ id: look, name: lookName, model: other }) => ({ id: look, name: lookName, value: other ?? made })),
   async create(stage, way, shown = made) {
     await requestModels([shown])
     const { body, model } = makeCharacter({ ...pool.descriptionOf(id), model: shown }, { wreckState: true })

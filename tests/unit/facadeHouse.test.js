@@ -9,7 +9,7 @@ import { MTLLoader } from 'three/examples/jsm/loaders/MTLLoader.js'
 import { requestModels } from '/core3d/assets/models.js'
 import FacadeHouse, { facades } from '/core3d/actor/buildings/FacadeHouse.js'
 import { createRuin } from '/core3d/city.js'
-import { buildKraljevo, kraljevo, models } from '/scenes/kraljevo/kraljevo.js'
+import { kraljevo, layKraljevo, models } from '/scenes/kraljevo/kraljevo.js'
 
 test('Kraljevo uses the pixel facade maps and Warplane shares the ruined front', async t => {
   t.mock.method(THREE.TextureLoader.prototype, 'load', url => Object.assign(new THREE.Texture(), { name: url }))
@@ -44,7 +44,7 @@ test('the houses of Kraljevo stand on the ground with their facades to the stree
   t.mock.method(MTLLoader.prototype, 'loadAsync', async() => new MTLLoader().parse('', ''))
   await requestModels(models)
   const scene = new THREE.Scene()
-  await buildKraljevo({ scene, add: mesh => scene.add(mesh) })
+  for (const piece of layKraljevo({ scene, add: mesh => scene.add(mesh) }, () => {}).pieces) piece.build()
 
   const fronts = Object.values(facades).map(({ file }) => file)
   const houses = scene.children.filter(mesh => Array.isArray(mesh.material))

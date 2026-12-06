@@ -155,8 +155,11 @@ const gunTower = async stage => {
   return body
 }
 
-/** The bombers of the pool, the dive and fast ones too, which the catalogue compares with bombers, not fighters. */
-const pooledBombers = new Set(['ju-88', 'b-25-lowpoly', 'he-111-lowpoly', 'ju-87-lowpoly', 'he-70'])
+/**
+ * The bombers of the pool, the dive and fast ones too, and the transport, which the catalogue compares with bombers, not
+ * fighters.
+ */
+const pooledBombers = new Set(['ju-88', 'b-25-lowpoly', 'he-111-lowpoly', 'ju-87-lowpoly', 'he-70', 'do-17', 'c-47'])
 
 export const aircraft = [
   { id: 'bombarder-b-24-3d', name: 'B-24 Liberator', game: gameTitles('ratweek'), block: warplaneModule, stage: Stage3D,

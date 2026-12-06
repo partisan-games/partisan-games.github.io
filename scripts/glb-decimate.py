@@ -44,6 +44,14 @@ def decimable(gltf, primitive):
         not any(name.startswith(('JOINTS_', 'WEIGHTS_')) for name in primitive['attributes'])
 
 
+def pictured(gltf, primitive):
+    """Whether the primitive's material shows a picture through its TEXCOORD_0, so a slid or torn UV would show."""
+    material = gltf['materials'][primitive['material']] if 'material' in primitive else {}
+    textures = [key for part in (material, material.get('pbrMetallicRoughness', {})) for key in part
+                if key.endswith('Texture')]
+    return 'TEXCOORD_0' in primitive['attributes'] and bool(textures)
+
+
 def collapsed(positions, corners, triangles, ratio, watched=()):
     """
     The triangles left after Blender collapses them by `ratio`: their corners' places and attribute rows, how far the
@@ -184,16 +192,17 @@ def decimated(gltf, binary, target, keep, tolerance, texels, shading):
         offsets = np.cumsum([0] + [skin.WIDTH[gltf['accessors'][p['attributes'][n]]['type']] for n in names])
         uv = offsets[names.index('TEXCOORD_0')] if 'TEXCOORD_0' in names else 0
         normal = offsets[names.index('NORMAL')] if 'NORMAL' in names else None
-        watched = [(uv, 2, False) if 'TEXCOORD_0' in names else (0, 0, False),
+        shown = pictured(gltf, p)
+        watched = [(uv, 2, False) if shown else (0, 0, False),
                    (normal, 3, True) if normal is not None else (0, 0, False)]
-        reach = stretch(positions[triangles.ravel()], corners[triangles.ravel(), uv:uv + 2]).max() if 'TEXCOORD_0' in names else 0
+        reach = stretch(positions[triangles.ravel()], corners[triangles.ravel(), uv:uv + 2]).max() if shown else 0
         # a part that would change too much, as a turret whose shell sinks into its guns, gives up less or nothing
         for share in (ratio, (2 * ratio + 1) / 3, (ratio + 2) / 3, 1):
             if share == 1:
                 break
             places, attributes, error, (slide, turn) = collapsed(positions, corners, triangles, share, watched)
             # a triangle stretched far across the picture, spanning a seam, shows as a stray streak
-            torn = 'TEXCOORD_0' in names and stretch(places, attributes[:, uv:uv + 2]).max() > 2 * reach
+            torn = shown and stretch(places, attributes[:, uv:uv + 2]).max() > 2 * reach
             if error <= tolerance * span and slide <= texels and turn <= shading and not torn:
                 break
         if share == 1:

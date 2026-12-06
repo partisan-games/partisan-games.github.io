@@ -6,7 +6,6 @@ import { isTouchScreen } from '/config.js'
 import { Object3D } from 'three'
 import limitVisibility from '/core3d/visibility.js'
 import TrackMarks from '/core3d/physics/TrackMarks.js'
-import InstancedParts from '/core3d/assets/InstancedParts.js'
 import Tank, { models as tankModels } from '/core3d/physics/Tank.js'
 import TankGun from '/core3d/physics/TankGun.js'
 import TankGunModel from '/core3d/physics/TankGunModel.js'
@@ -16,8 +15,8 @@ import Health from '/core/gameplay/Health.js'
 import { healthBar } from '/ui/components.js'
 import { baseControls } from '/ui/Controls.js'
 import { BigSmoke, Fire } from '/core3d/Particles.js'
-import { buildKraljevo, kraljevo, lines, shotCover, townTaken, models as kraljevoModels } from './kraljevo.js'
-import { buildValley, buildValleyFloor, groundHeight, models as valleyModels } from './valley.js'
+import { gunModels, kraljevo, layKraljevo, lines, shotCover, townTaken } from './kraljevo.js'
+import { buildValleyFloor, groundHeight, layValley } from './valley.js'
 import { description as germanMachineGunnerFull } from '/core3d/actor/derived/ww2/GermanMachineGunnerMG34.js'
 import { description as ssSoldierFull } from '/core3d/actor/derived/ww2/SSSoldier.js'
 import facesInTurn from '/core3d/actor/characters/facesInTurn.js'
@@ -31,6 +30,7 @@ import Grenadier from '/core/gameplay/controllers/Grenadier.js'
 import GrenadeModel, { grenadeModels } from '/core3d/actor/GrenadeModel.js'
 import GrenadeInHand from '/core3d/actor/characters/GrenadeInHand.js'
 import { requestModels } from '/core3d/assets/models.js'
+import { buildNear, buildRest } from '/core3d/assets/piecesOnDemand.js'
 import makeCharacter from '/core3d/actor/characters/makeCharacter.js'
 import meshTarget from '/core3d/actor/characters/meshTarget.js'
 import Assault, { Squad } from '/core/gameplay/controllers/Assault.js'
@@ -87,7 +87,9 @@ export default class Tank3DScene extends Scene3D {
   }
 
   async init() {
-    await requestModels([...tankModels, ...modelsOf(characters), ...wornModels(women), ...kraljevoModels, ...valleyModels, grenadeModels.stick])
+    // the tank, every man and the German guns fight from the start; the way in loads piece by piece
+    await requestModels([...tankModels, ...modelsOf(characters), ...wornModels(women), ...gunModels, grenadeModels.stick])
+    if (this.ui.ended) return
     hemLight({ ...morning.hemisphere, scene: this.scene })
     // the sun follows the tank, so its shadows fall round it; a phone draws none (owner, 2026-11-30)
     this.sun = dirLight({ scene: this.scene, target: new Object3D(), ...morning.sun, area: kraljevo.sun.shadows, mapSize: 2048 })
@@ -106,16 +108,20 @@ export default class Tank3DScene extends Scene3D {
     this.trackMarks = new TrackMarks({ scene: this.scene })
     this.session.scope.add(() => this.trackMarks.end())
 
-    const { gunVisuals, cover, spots, wrecks, blocks } = await buildKraljevo(this.physics)
-    const blockView = new InstancedParts({ parts: blocks, scene: this.scene })
-    this.session.scope.add(this.physics.afterStep(() => blockView.update()))
+    const lineBodies = lines.map(() => [])
+    // the insurgents take each cover as soon as it stands
+    const squad = new Squad({ lines: lineBodies, spots: [] })
+    const { gunVisuals, cover, wrecks, pieces } = layKraljevo(this.physics, spot => squad.addSpot(spot))
     this.session.scope.add(() => wrecks.forEach(wreck => wreck.end()))
-    // a shot stops at the first bag, wall or house in its way
+    // a shot stops at the first bag, barricade or house in its way
     const obstacleAt = shotCover(cover)
-    buildValley(this.physics)
+    pieces.push(...layValley(this.physics))
+    // what the tank sees from its start loads before the Start, the rest after it (start())
+    this.distantPieces = await buildNear(pieces, { from: kraljevo.start, within: kraljevo.nearby, scope: this.session.scope })
+    if (this.ui.ended) return
 
     // a tank has no jump, so it fires on Space and brakes by driving back
-    this.player = new Tank({ world: this.physics, camera: this.camera, pos: { x: 0, y: 1, z: -40 }, attackKey: 'Space' })
+    this.player = new Tank({ world: this.physics, camera: this.camera, pos: { ...kraljevo.start, y: 1 }, attackKey: 'Space' })
     this.add(this.player)
 
     // a house in the street burns at its door
@@ -142,8 +148,6 @@ export default class Tank3DScene extends Scene3D {
       return gun
     })
     this.enemies = []
-    const lineBodies = lines.map(() => [])
-    const squad = new Squad({ lines: lineBodies, spots })
     // they fight on their own, line after line, and go no faster than the ground they clear lets them
     const attackers = formation.map(({ description, x, z }) => {
       // they run 6 m/s, as fast as a man can
@@ -177,6 +181,12 @@ export default class Tank3DScene extends Scene3D {
     const gun = new TankGun({ tank: this.player, world: this.physics, targets: [...this.enemies, ...this.guns], clock: this.session.clock,
       groundAt: groundHeight })
     this.add(gun, new TankGunModel(gun))
+  }
+
+  /** The rest of the way in loads once the game runs, the pieces nearest the tank first, wherever it has gone. */
+  start() {
+    super.start()
+    buildRest(this.distantPieces, { from: () => this.player.mesh.position, scope: this.session.presentation })
   }
 
   /**

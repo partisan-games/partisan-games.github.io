@@ -21,6 +21,18 @@ export const guns = {
   // modelled in metres, as the next one
   'flakvierling-38': { name: 'Flakvierling 38', model: { file: 'weapon/cannon/flakvierling-38/model.glb', size: 2.426,
     fitVisible: true, mergeStill: true } },
+  // the German light field howitzer of 1942, 1.82 m tall (quartermastersection.com), from a print STL with its barrel
+  // along +z
+  'lefh-18-40': { name: '10,5 cm leFH 18/40', model: { file: 'weapon/cannon/lefh-18-40/model.glb', size: 1.82,
+    angle: Math.PI, fitVisible: true, mergeStill: true } },
+  // the Soviet 50 mm company mortar, a print STL in millimetres whose barrel, 0.78 m, gives its scale; it fires
+  // towards +z of its file
+  'rm-38': { name: '50 mm minobacač RM-38', model: { file: 'weapon/mortar-rm-38/model.glb', scale: .047, angle: Math.PI,
+    mergeStill: true } },
+  // the Italian 65 mm mountain gun of 1913, the infantry gun of Italian divisions, from a print STL at 1:56,
+  // whose scale gives its height; its file has the barrel along -x
+  'cannone-65-17': { name: '65/17 brdski top', model: { file: 'weapon/cannon/cannone-65-17/model.glb', size: 1.12,
+    angle: -Math.PI / 2, fitVisible: true, mergeStill: true } },
   // its file has the barrel along +z
   'flak-88': { name: 'Flak 88', model: { file: 'weapon/cannon/flak-88/model.glb', size: 2.305, angle: Math.PI, fitVisible: true,
     mergeStill: true } },

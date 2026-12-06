@@ -42,7 +42,7 @@ Kada su sve dorade nivoa gotove, optimizuj nivo kao poslednji korak. Pregledaj s
 
 Kreni od najvećeg utvrđenog troška, bilo da su to senke, efekti, ponovljeni modeli ili obrada aktera. `npm run mobile-check -- <igra>` daje broj crtanja i trouglova na telefonu. Provereni lekovi: lik se posle svog izgleda provlači kroz `optimizeGeometry`, nepokretan model dobija `mergeStill`, a magla skraćuje daljinu crtanja.
 
-- **Isti delovi jednim crtanjem.** Mnogo pokretnih delova istog oblika i materijala, kao kamenje tvrđave u Jablanici ili betonski blokovi u Kraljevu, crta [InstancedParts](../../../core3d/assets/InstancedParts.js) jednim crtanjem, a svaki deo ostaje svoje telo fizike. Delovi moraju deliti isti primerak oblika (`geometry`), inače svaki dobija svoje crtanje.
+- **Isti delovi jednim crtanjem.** Mnogo pokretnih delova istog oblika i materijala, kao kamenje tvrđave u Jablanici, crta [InstancedParts](../../../core3d/assets/InstancedParts.js) jednim crtanjem, a svaki deo ostaje svoje telo fizike. Delovi moraju deliti isti primerak oblika (`geometry`), inače svaki dobija svoje crtanje.
 - **Merenje po grupi.** Raspodelu po grupama meri proba: sakrij grupu, ponovo nacrtaj i uporedi `renderer.info.render.calls`. Ukupan broj iz `mobile-check` zavisi od trenutka partije, pa za poređenje pre i posle služi broj crtanja izmenjene grupe.
 - **Redosled tačaka.** Učitani model se ne menja pre izgleda koji računaju na redosled njegovih tačaka ([obrada 3D modela](../../../docs/OBRADA-3D.md#drveće)).
 - **Posle izmene.** Primeni promene koje čuvaju odobreni izgled i ponašanje nivoa, pa ponovo proveri mesto na kome si merio i prizore koje izmena dotiče. Zabeleži šta je optimizovano, merljivu korist gde je dostupna i šta još traži proveru vlasnika u igri.

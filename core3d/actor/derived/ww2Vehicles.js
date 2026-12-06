@@ -16,15 +16,59 @@ const ahead = Math.PI, right = Math.PI / 2
 /**
  * The vehicles of the Second World War the project has models of and no game uses yet: a pool for games. Each is one
  * model, with its toughness class and the shell of its gun, if it has one; another model of the same type is a vehicle
- * of its own (owner, 2026-12-03).
+ * of its own (owner, 2026-12-03), but the same model in other markings is a look of it (`looks`, the first its own
+ * model, each other with its `model`).
  */
 export const vehicles = {
   'panzer-38t': { name: 'Panzer 38(t)', kind: 'lightTank', shell: 'shell37',
     ...model('tank/panzer-38t/model.glb', 2.25, ahead, [0, 1.701, -2.139]) },
   'panzer-iii': { name: 'Panzer III', kind: 'mediumTank', shell: 'shell37',
     ...model('tank/panzer-III-detailed/model.glb', 2.5, ahead, [.01, 1.96, -2.86]) },
-  'panzer-iii-fbx': { name: 'Panzer III teški', kind: 'mediumTank', shell: 'shell37',
-    ...model('tank/panzer-III.fbx', 2.5, ahead, [-.059, 1.919, -2.825]) },
+  // the heavier low-poly one, from its FBX (scripts/fbx-to-glb.py), with the crosses of glb-decals.py
+  'panzer-iii-heavy': { name: 'Panzer III teški', kind: 'mediumTank', shell: 'shell37',
+    ...model('tank/panzer-III-heavy/model.glb', 2.5, ahead, [-.059, 1.919, -2.825]) },
+  // the Ausf. G with the 7.5 cm L/43, 2.68 m tall, from print STLs
+  'panzer-iv': { name: 'Panzer IV', kind: 'mediumTank', shell: 'shell75',
+    ...model('tank/panzer-iv/model.glb', 2.68, 0, [0, 2.036, -3.403]) },
+  // the French Somua S35 with the cupola the Germans gave it, 2.62 m tall, from print STLs; also as the Partisans took
+  // it from them, with red stars in place of the crosses (owner)
+  'somua-s35': { name: 'Somua S35', kind: 'mediumTank', shell: 'shell37',
+    ...model('tank/somua-s35/model.glb', 2.62, ahead, [.152, 1.977, -2.406]),
+    looks: [{ id: 'nemacki', name: 'Nemački' },
+      { id: 'partizanski', name: 'Partizanski', model: model('tank/somua-s35-partisan/model.glb', 2.62, ahead).model }] },
+  // the French Renault R35, of which the Yugoslav army had 54 in 1941, 2.13 m tall, from print STLs
+  // the Panzer I the NDH got from the Germans in 1942 against the Partisans, 1.72 m tall, from a print STL; its two
+  // machine guns do not fire, as the pool fires no machine guns
+  'panzer-i': { name: 'Panzer I', kind: 'lightTank', ...model('tank/panzer-i/model.glb', 1.72, -right) },
+  'renault-r35': { name: 'Renault R35', kind: 'lightTank', shell: 'shell37',
+    ...model('tank/renault-r35/model.glb', 2.13, -right, [.052, 1.597, -.762]) },
+  // the Hungarian Toldi I with its 20 mm gun, which went into the Bačka in April 1941, from print STLs; its size gives it
+  // the real length of its hull, 4.75 m
+  toldi: { name: 'Toldi', kind: 'lightTank', shell: 'cannon20',
+    ...model('tank/toldi/model.glb', 2.21, ahead, [0, 1.773, -2.186]) },
+  // the Italian L3 tankette with a long 20 mm gun in its casemate, 1.28 m tall, rebuilt from a Sketchfab model
+  l3: { name: 'L3', kind: 'lightTank', shell: 'cannon20',
+    ...model('tank/l3/model.glb', 1.28, ahead, [-.352, .859, -1.965]) },
+  // the Italian Semovente L40 da 47/32, which the Germans also took over in the Balkans in 1943, 1.63 m tall, from print
+  // STLs
+  'semovente-l40': { name: 'Semovente L40', kind: 'lightTank', shell: 'shell37',
+    ...model('tank/semovente-l40/model.glb', 1.63, ahead, [-.364, 1.555, -1.807]) },
+  // the Italian Semovente M42 da 75/34, which the Germans took over in 1943 and led in the Balkans, 1.85 m tall, from
+  // print STLs
+  'semovente-m42': { name: 'Semovente M42', kind: 'mediumTank', shell: 'shell75',
+    ...model('tank/semovente-m42/model.glb', 1.85, ahead, [.086, 1.434, -2.657]) },
+  // the Hungarian Zrínyi II assault gun with its 10.5 cm howitzer, 1.9 m tall, from a print STL; the pool's largest
+  // shell stands for its own
+  'zrinyi-ii': { name: 'Zrínyi II', kind: 'mediumTank', shell: 'shell75',
+    ...model('tank/zrinyi-ii/model.glb', 1.9, ahead, [-.129, 1.405, -2.959]) },
+  // the M3A3 Stuart of the Partisan 1st Tank Brigade with a captured German 7.5 cm Pak 40 in place of its turret, from
+  // print STLs; its size gives it the real length of its hull, 4.53 m
+  'm3a3-stuart-pak40': { name: 'Stuart sa Pak 40', kind: 'lightTank', shell: 'shell75',
+    ...model('tank/m3a3-stuart-pak40/model.glb', 2.831, -right, [-.004, 2.553, -2.791]) },
+  // the same brigade's Stuart with a captured German 2 cm Flakvierling, flashing at the mouth of its lower left barrel;
+  // its size gives it the real length, 4.53 m
+  'm3a3-stuart-flak': { name: 'Stuart sa flakom', kind: 'lightTank', shell: 'cannon20',
+    ...model('tank/m3a3-stuart-flak/model.glb', 3.074, 0, [-.324, 1.998, -1.578]) },
   // this one and the T-34-85, the small Sherman and the T-26 are longer and wider than their height gives, so their size
   // gives them their real length and width
   'tiger-i': { name: 'Tiger I', kind: 'heavyTank', shell: 'shell75',
@@ -73,8 +117,18 @@ export const vehicles = {
     ...model('vehicle/armored-car/panzerwerfer-42/model.glb', 2.5, right) },
   'sdkfz-250': { name: 'Sd.Kfz. 250', kind: 'armoredCar', ...model('vehicle/armored-car/sdkfz-250/model.glb', 2.02, ahead) },
   'sdkfz-251': { name: 'Sd.Kfz. 251', kind: 'armoredCar', ...model('vehicle/armored-car/sdkfz-251/model.glb', 2.141, ahead) },
+  // the six-wheeled radio cars of 1932, with frame aerials, from print STLs; their size gives them the real length,
+  // 5.57 m: the 232 with its 2 cm gun, the 263 with a fixed superstructure and a machine gun the pool does not fire
+  'sdkfz-232-6rad': { name: 'Sd.Kfz. 232 (6-Rad)', kind: 'armoredCar', shell: 'cannon20',
+    ...model('vehicle/armored-car/sdkfz-232-6rad/model.glb', 2.89, -right, [.067, 1.906, -2.215]) },
+  'sdkfz-263-6rad': { name: 'Sd.Kfz. 263 (6-Rad)', kind: 'armoredCar',
+    ...model('vehicle/armored-car/sdkfz-263-6rad/model.glb', 2.798, -right) },
   'ba-64': { name: 'BA-64', kind: 'armoredCar', ...model('vehicle/armored-car/ba-64/model.glb', 1.9) },
+  // the tracked motorcycle, without its driver, from a print STL; its size gives it the real length, 3 m
+  kettenkrad: { name: 'Kettenkrad', kind: 'car', ...model('vehicle/kettenkrad/model.glb', 1.236, -right) },
   kubelwagen: { name: 'Kübelwagen', kind: 'car', ...model('vehicle/car/kubelwagen/model.fbx', 1.676) },
+  // the amphibious Volkswagen Typ 166; its size gives it the real length, 3.83 m
+  schwimmwagen: { name: 'Schwimmwagen', kind: 'car', ...model('vehicle/car/schwimmwagen/model.glb', 1.47, ahead) },
   'volkswagen-82e': { name: 'Volkswagen 82E', kind: 'car', ...model('vehicle/car/volkswagen-typ-82e/model.fbx', 1.448) },
   // its size gives it the real wheelbase, 2.63 m
   'ford-model-a': { name: 'Ford Model A', kind: 'car', ...model('vehicle/car/ford-model-a/model.glb', 1.866, ahead) },
@@ -83,6 +137,8 @@ export const vehicles = {
   'gaz-aaa': { name: 'GAZ-AAA', kind: 'truck', ...model('vehicle/truck/GAZ-AAA.fbx', 2.004, ahead) },
   'opel-blitz-sanitet': { name: 'Sanitetski Blitz', kind: 'truck', ...model('vehicle/truck/opel-blitz-ambulance/model.glb', 3.122, right) },
   'zis-5': { name: 'ZIS-5', kind: 'truck', ...model('vehicle/truck/zis-5/model.glb', 2.907, right) },
+  // the BM-13 rocket launcher on a ZIS-6, its size giving the truck its real length, 6.06 m; the pool fires no rockets
+  katyusha: { name: 'Katjuša', kind: 'truck', ...model('vehicle/truck/katyusha/model.glb', 2.52, ahead) },
   // the light lorry of the Italian army; its size gives it the real wheelbase, 3.05 m
   'fiat-618': { name: 'Fiat 618', kind: 'truck', ...model('vehicle/truck/fiat-618/model.glb', 1.93, right) },
   goliath: { name: 'Goliath', kind: 'mine', ...model('vehicle/goliath/model.glb', .535, right) },
@@ -103,4 +159,5 @@ export function descriptionOf(id) {
 }
 
 /** Every model the pool loads. */
-export const models = Object.values(vehicles).map(({ model: made }) => made)
+export const models = Object.values(vehicles)
+  .flatMap(({ model: made, looks = [] }) => [made, ...looks.flatMap(look => look.model ?? [])])

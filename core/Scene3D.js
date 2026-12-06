@@ -3,7 +3,7 @@ import Scene from './Scene.js'
 import { audioListener } from '/core/io/audio/audio3d.js'
 import { hasBlockingUi } from '/core/io/inputContext.js'
 import runCleanups from './runtime/runCleanups.js'
-import { isTouchScreen } from '/config.js'
+import { isHandheld, isTouchScreen } from '/config.js'
 import { skyGradients } from '/core/constants.js'
 
 // One renderer per canvas for the whole site: games draw on the same canvas, and a new renderer
@@ -35,8 +35,9 @@ const freeTexture = texture => {
   texture.dispose()
   texture.onUpdate = () => revived.add(texture)
 }
+// a phone's dense screen hides the jagged edges that smoothing them would cost it dearly to hide (owner, 2026-12-06)
 const rendererFor = canvas => {
-  if (!renderers.has(canvas)) renderers.set(canvas, new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true }))
+  if (!renderers.has(canvas)) renderers.set(canvas, new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !isHandheld }))
   return renderers.get(canvas)
 }
 

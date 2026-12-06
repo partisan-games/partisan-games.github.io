@@ -10,6 +10,11 @@ export const models = ['storehouse', 'fence-straight', 'fence-terminal', 'gate',
 const searchlightShadow = 1024
 /** How far past a searchlight's lamp a shot still breaks it, in metres, as a shot stops on its housing. */
 const lampMargin = .1
+/**
+ * The side of a square of the camp whose fence is drawn as one, in metres, three by three about its middle: the camera
+ * skips the squares outside its view, which a single draw over the whole camp never lets it do.
+ */
+export const fenceTile = 30
 
 /** Scene-owned assembly: visual fence strands never become solid sight or projectile walls. */
 export default class CampEnvironment {
@@ -40,7 +45,7 @@ export default class CampEnvironment {
           const material = part.material.clone()
           surfaces.set(part.material, material)
         }
-        const key = part.geometry.uuid
+        const key = `${part.geometry.uuid} ${Math.round(x / fenceTile)} ${Math.round(z / fenceTile)}`
         if (!batches.has(key)) batches.set(key, { geometry: part.geometry, material: surfaces.get(part.material), transforms: [], shadow: part.castShadow })
         batches.get(key).transforms.push(placement.clone().multiply(part.matrixWorld))
       })

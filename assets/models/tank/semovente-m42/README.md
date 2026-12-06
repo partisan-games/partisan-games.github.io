@@ -1,0 +1,9 @@
+# Semovente M42
+
+[model.glb](model.glb) je italijanska samohotka Semovente M42 da 75/34, STL za štampu u razmeri 1:56 (`Wargame3D Semovente M42M da 75-34`: `Hull`, `Barrel`, `Left track`, `Right track`). Nemci su je posle kapitulacije Italije 1943. preuzeli kao *Sturmgeschütz M42 mit 75/34 851(i)* i vodili u Italiji i na Balkanu ([Wikipedia](https://en.wikipedia.org/wiki/Semovente_da_75/34), [warhistory](https://warhistory.org/2018/03/17/the-semovente-in-german-hands/)). Isti model u razmeri 1:100 (`by McTrK`) ima gusenice od 730.000 trouglova u hiljadu delova, koje se ne daju smanjiti bez mrvljenja.
+
+Delovi su prvo smanjeni svaki za sebe: trup na 25.000 trouglova, svaka gusenica na 5.000, top na 300. Blatobrani i njihovi nosači su odliveni zajedno sa gusenicama, pa su od njih odvojeni po mestu: u boju trupa ide sve što je više od 0,9 iznad donje strane gornjeg kraka gusenice (visina očitana duž tenka sa bočnog profila) i sve spolja od gaznog dela (dalje od 19,6 od sredine). Zatim su spojeni [skriptom](../../../../scripts/stl-to-glb.py) sa `999999 Z`, gusenice bez blatobrana u svom materijalu, pa je model smanjen [skriptom](../../../../scripts/glb-decimate.py) sa `15000 --keep 150 --texels 1 --shading 3 --tolerance .02`; trup smanjen odjednom na 7.000 dobija pruge preko ploča, a gotov model smanjen na 12.500 i 9.800 gubi zakivke.
+
+Trup je u peščanoj osnovi, preko koje su Nemci nanosili maskirne šare ([Tamiya](https://www.tamiya.com/products/37029_painting/index.html)), bez šara; gusenice sa točkovima su u čeliku ([paint-vehicles.py](../../../../scripts/paint-vehicles.py)). Oznaka nema. Posle boja su upečene senke u uglovima, pa je model sabijen Dracom.
+
+Ima 14.998 trouglova (od 1.279.774), materijala 2, bez slike; fajl 171 KB. Napred je +z. U [bazenu vozila](../../../../core3d/actor/derived/ww2Vehicles.js) je visok 1,85 m, sa granatom 7,5 cm.

@@ -3108,6 +3108,13 @@
        "folders": []
       },
       {
+       "name": "henschel-hs-123",
+       "files": [
+        ["model.glb",0.1]
+       ],
+       "folders": []
+      },
+      {
        "name": "henschel-hs-129",
        "files": [
         ["model.glb",0.3]
@@ -3209,6 +3216,13 @@
        "name": "north-american-p-51-mustang",
        "files": [
         ["model.glb",0.5]
+       ],
+       "folders": []
+      },
+      {
+       "name": "potez-25",
+       "files": [
+        ["model.glb",0.1]
        ],
        "folders": []
       },
@@ -3609,7 +3623,7 @@
         {
          "name": "german-soldier",
          "files": [
-          ["model.fbx",0.4]
+          ["model.fbx",0.3]
          ],
          "folders": []
         },
@@ -3783,6 +3797,69 @@
        ],
        "folders": [
         {
+         "name": "broadleaf",
+         "files": [
+          ["model.glb",0.1]
+         ],
+         "folders": []
+        },
+        {
+         "name": "conifer",
+         "files": [
+          ["model.glb",0.1]
+         ],
+         "folders": []
+        },
+        {
+         "name": "dark-conifer",
+         "files": [
+          ["model.glb",0.1]
+         ],
+         "folders": []
+        },
+        {
+         "name": "lowpoly-crowns",
+         "files": [
+          ["model.glb",0.0]
+         ],
+         "folders": []
+        },
+        {
+         "name": "lowpoly-dead",
+         "files": [
+          ["model.glb",0.0]
+         ],
+         "folders": []
+        },
+        {
+         "name": "lowpoly-fir",
+         "files": [
+          ["model.glb",0.0]
+         ],
+         "folders": []
+        },
+        {
+         "name": "lowpoly-round",
+         "files": [
+          ["model.glb",0.0]
+         ],
+         "folders": []
+        },
+        {
+         "name": "painted-broadleaf",
+         "files": [
+          ["model.glb",0.1]
+         ],
+         "folders": []
+        },
+        {
+         "name": "painted-pine",
+         "files": [
+          ["model.glb",0.1]
+         ],
+         "folders": []
+        },
+        {
          "name": "willow-04",
          "files": [
           ["model.glb",0.1]
@@ -3809,8 +3886,29 @@
           ["model.glb",0.1]
          ],
          "folders": []
+        },
+        {
+         "name": "young-broadleaf",
+         "files": [
+          ["model.glb",0.0]
+         ],
+         "folders": []
         }
        ]
+      },
+      {
+       "name": "wiki-terrain",
+       "files": [
+        ["model.glb",0.1]
+       ],
+       "folders": []
+      },
+      {
+       "name": "yu-crop-terrain",
+       "files": [
+        ["model.glb",0.1]
+       ],
+       "folders": []
       }
      ]
     },
@@ -3898,6 +3996,27 @@
        "folders": []
       },
       {
+       "name": "l3",
+       "files": [
+        ["model.glb",0.1]
+       ],
+       "folders": []
+      },
+      {
+       "name": "m3a3-stuart-flak",
+       "files": [
+        ["model.glb",0.1]
+       ],
+       "folders": []
+      },
+      {
+       "name": "m3a3-stuart-pak40",
+       "files": [
+        ["model.glb",0.1]
+       ],
+       "folders": []
+      },
+      {
        "name": "m4-sherman-lowpoly",
        "files": [
         ["model.glb",0.1]
@@ -3919,6 +4038,13 @@
        "folders": []
       },
       {
+       "name": "panzer-i",
+       "files": [
+        ["model.glb",0.1]
+       ],
+       "folders": []
+      },
+      {
        "name": "panzer-III-detailed",
        "files": [
         ["model.glb",0.3]
@@ -3926,9 +4052,37 @@
        "folders": []
       },
       {
+       "name": "panzer-iv",
+       "files": [
+        ["model.glb",0.2]
+       ],
+       "folders": []
+      },
+      {
        "name": "renault-ft",
        "files": [
         ["textured.fbx",0.0]
+       ],
+       "folders": []
+      },
+      {
+       "name": "renault-r35",
+       "files": [
+        ["model.glb",0.1]
+       ],
+       "folders": []
+      },
+      {
+       "name": "semovente-l40",
+       "files": [
+        ["model.glb",0.1]
+       ],
+       "folders": []
+      },
+      {
+       "name": "semovente-m42",
+       "files": [
+        ["model.glb",0.2]
        ],
        "folders": []
       },
@@ -3943,6 +4097,13 @@
        "name": "sherman-v",
        "files": [
         ["model.glb",0.3]
+       ],
+       "folders": []
+      },
+      {
+       "name": "somua-s35",
+       "files": [
+        ["model.glb",0.1]
        ],
        "folders": []
       },
@@ -3987,6 +4148,13 @@
         ["model.fbx",0.1]
        ],
        "folders": []
+      },
+      {
+       "name": "toldi",
+       "files": [
+        ["model.glb",0.2]
+       ],
+       "folders": []
       }
      ]
     },
@@ -4015,7 +4183,8 @@
         {
          "name": "lancia-1ZM",
          "files": [
-          ["lancia.fbx",0.2]
+          ["lancia.fbx",0.2],
+          ["model.glb",0.1]
          ],
          "folders": []
         },
@@ -4049,9 +4218,37 @@
          "folders": []
         },
         {
+         "name": "sdkfz-232-6rad",
+         "files": [
+          ["model.glb",0.2]
+         ],
+         "folders": []
+        },
+        {
          "name": "sdkfz-234-puma",
          "files": [
           ["model.glb",0.1]
+         ],
+         "folders": []
+        },
+        {
+         "name": "sdkfz-250",
+         "files": [
+          ["model.glb",0.1]
+         ],
+         "folders": []
+        },
+        {
+         "name": "sdkfz-251",
+         "files": [
+          ["model.glb",0.1]
+         ],
+         "folders": []
+        },
+        {
+         "name": "sdkfz-263-6rad",
+         "files": [
+          ["model.glb",0.2]
          ],
          "folders": []
         }
@@ -4083,6 +4280,13 @@
          "folders": []
         },
         {
+         "name": "schwimmwagen",
+         "files": [
+          ["model.glb",0.1]
+         ],
+         "folders": []
+        },
+        {
          "name": "volkswagen-beetle-old",
          "files": [
           ["model.fbx",0.1]
@@ -4106,9 +4310,23 @@
        "folders": []
       },
       {
+       "name": "kettenkrad",
+       "files": [
+        ["model.glb",0.2]
+       ],
+       "folders": []
+      },
+      {
        "name": "train",
        "files": [],
        "folders": [
+        {
+         "name": "armored-wagon",
+         "files": [
+          ["model.glb",0.1]
+         ],
+         "folders": []
+        },
         {
          "name": "bogie-boxcar",
          "files": [
@@ -4134,6 +4352,20 @@
          "name": "br52-tender",
          "files": [
           ["model.glb",0.0]
+         ],
+         "folders": []
+        },
+        {
+         "name": "br57-armored",
+         "files": [
+          ["model.glb",0.3]
+         ],
+         "folders": []
+        },
+        {
+         "name": "br57-armored-tender",
+         "files": [
+          ["model.glb",0.1]
          ],
          "folders": []
         },
@@ -4173,9 +4405,23 @@
          "folders": []
         },
         {
+         "name": "t3",
+         "files": [
+          ["model.glb",0.2]
+         ],
+         "folders": []
+        },
+        {
          "name": "talyllyn",
          "files": [
           ["model.glb",0.1]
+         ],
+         "folders": []
+        },
+        {
+         "name": "tank-locomotive",
+         "files": [
+          ["model.glb",0.4]
          ],
          "folders": []
         },
@@ -4206,6 +4452,13 @@
          "name": "fiat-618",
          "files": [
           ["model.glb",0.2]
+         ],
+         "folders": []
+        },
+        {
+         "name": "katyusha",
+         "files": [
+          ["model.glb",0.1]
          ],
          "folders": []
         },
@@ -4259,12 +4512,19 @@
        "name": "cannon",
        "files": [
         ["civil-war-cannon.fbx",0.4],
-        ["field-gun-75-hit.glb",0.0],
+        ["field-gun-75-hit.glb",0.1],
         ["field-gun-75-wreck.glb",0.1],
         ["field-gun-75.glb",0.0],
         ["ww2-gun.fbx",0.6]
        ],
        "folders": [
+        {
+         "name": "cannone-65-17",
+         "files": [
+          ["model.glb",0.1]
+         ],
+         "folders": []
+        },
         {
          "name": "fk-96",
          "files": [
@@ -4290,6 +4550,13 @@
          "name": "flakvierling-38",
          "files": [
           ["model.glb",0.1]
+         ],
+         "folders": []
+        },
+        {
+         "name": "lefh-18-40",
+         "files": [
+          ["model.glb",0.2]
          ],
          "folders": []
         },
@@ -4356,6 +4623,13 @@
        "files": [
         ["model.glb",0.0],
         ["round.glb",0.0]
+       ],
+       "folders": []
+      },
+      {
+       "name": "mortar-rm-38",
+       "files": [
+        ["model.glb",0.1]
        ],
        "folders": []
       },

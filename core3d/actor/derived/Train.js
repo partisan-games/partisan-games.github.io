@@ -3,19 +3,22 @@ import { loadedModel } from '/core3d/assets/models.js'
 
 /**
  * The rolling stock of a train, each its model in metres along z, from buffer to buffer; an `engine` pulls, turned to
- * lead towards -z, away from its train; a car that `overlaps` reaches so many metres under the car ahead, as a tender
+ * lead towards -z, away from its train, its `tender` the car right behind it; a car that `overlaps` reaches so many metres under the car ahead, as a tender
  * under its locomotive's cab. The `narrow` ones run on the 760 mm forest railways, as the Partisan railway: a
  * small tank engine, a wooden van and a low flat wagon, the wagons scaled from their models to the engine's wheels.
  */
 export const railwayCars = {
   // the German war locomotive and its tender, cut from one model leading towards -x: the tender at the locomotive's
   // scale, its height of 4.55 m over the model's .8653, and as far under the cab as it was in it
-  br52: { name: 'BR 52', engine: true, model: { file: 'vehicle/train/br52/model.glb', size: 4.55, angle: -Math.PI / 2 } },
+  br52: { name: 'BR 52', engine: true, tender: 'br52-tender', model: { file: 'vehicle/train/br52/model.glb', size: 4.55, angle: -Math.PI / 2 } },
   'br52-tender': { name: 'Tender BR 52', overlaps: .74, model: { file: 'vehicle/train/br52-tender/model.glb', scale: 4.55 / .8653, angle: -Math.PI / 2 } },
   // the armoured war locomotive of the German armoured trains and its tender, printed at 1:72 and leading towards +z
-  'br57-armored': { name: 'Oklopna lokomotiva BR 57', engine: true, model: { file: 'vehicle/train/br57-armored/model.glb', scale: .072, angle: Math.PI } },
+  'br57-armored': { name: 'Oklopna lokomotiva BR 57', engine: true, tender: 'br57-armored-tender', model: { file: 'vehicle/train/br57-armored/model.glb', scale: .072, angle: Math.PI } },
   'br57-armored-tender': { name: 'Oklopni tender BR 57', overlaps: .92, model: { file: 'vehicle/train/br57-armored-tender/model.glb', scale: .072, angle: Math.PI } },
-  'armored-wagon': { name: 'Oklopni vagon', model: { file: 'vehicle/train/armored-wagon/model.glb', scale: .072 } },
+  // the gun of its front turret reaches .9 m over the car ahead
+  'armored-wagon': { name: 'Oklopni vagon', overlaps: .9, model: { file: 'vehicle/train/armored-wagon/model.glb', scale: .072 } },
+  // the Prussian tank engine T3, without a tender, from a print STL leading towards +z, 4 m high from its 1.1 m wheels
+  t3: { name: 'Lokomotiva T3', engine: true, model: { file: 'vehicle/train/t3/model.glb', size: 4, angle: Math.PI } },
   // Proleterka of Oštrelj, with a red star on its smokebox door, as on the first Partisan locomotive at Drvar in 1942;
   // the door is .33 m behind the buffers
   'narrow-locomotive': { name: 'Proleterka', engine: true, narrow: true, star: { height: 1.72, inset: .33, radius: .3 }, model: { file: 'vehicle/train/proleterka/model.glb', scale: 1 } },
@@ -66,7 +69,7 @@ export const models = modelsOf(Object.keys(railwayCars))
 export const wagons = ['boxcar', 'ore-car']
 
 /** The locomotive and its tender, which lead a standard-gauge freight train. */
-export const freightEngine = ['br52', 'br52-tender']
+export const freightEngine = ['br52', railwayCars.br52.tender]
 
 /**
  * A train of `cars`, kinds of `railwayCars` from the front, the locomotive first: the cars one behind the other along

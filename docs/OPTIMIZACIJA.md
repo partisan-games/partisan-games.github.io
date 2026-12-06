@@ -2,7 +2,7 @@
 
 Pravila za brže učitavanje i crtanje Three.js scena ovog projekta: bez build koraka, sa [libs/three](../libs/three/), i za mobilne telefone. Ciljevi su u [EN-03](PLAN.md#en-03): najviše 5 MB pre Starta i 100.000 trouglova po kadru na telefonu. Obrada pojedinačnih modela (teksture, decimacija, skriveni delovi) je u [OBRADA-3D](OBRADA-3D.md).
 
-Izvori, po brojevima u zagradama: [1] [Utsubo, 100 saveta](https://www.utsubo.com/blog/threejs-best-practices-100-tips), [2] [ThreeJS-Optimization-List](https://github.com/sboez/ThreeJS-Optimization-List), [3] [dev.to, 4 tehnike](https://dev.to/didof/optimizing-threejs-4-key-techniques-4lad), [5] [threejsresources](https://threejsresources.com/guides/performance-optimization), [6] [Codrops](https://tympanus.net/codrops/2025/02/11/building-efficient-three-js-scenes-optimize-performance-while-maintaining-quality/), [8] [Abratabia](https://www.abratabia.com/threejs/performance.php), [9] [MDN, WebGL best practices](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices), [10] [Discover three.js, saveti](https://discoverthreejs.com/tips-and-tricks/), [11] [three.js forum, stotine likova sa kostima](https://discourse.threejs.org/t/optimization-of-large-amounts-100-1000-of-skinned-meshes-cpu-bottlenecks/58196), [12] [NotBlox, PERFORMANCE](https://github.com/iErcann/NotBlox/blob/main/PERFORMANCE.md), [13] [PlayCanvas, smernice](https://developer.playcanvas.com/user-manual/optimization/guidelines/), [14] [gltfpack](https://github.com/zeux/meshoptimizer/blob/master/gltf/README.md), [15] [gltf-transform CLI](https://gltf-transform.dev/cli), [16] [jvinhit, sabijanje glTF-a](https://jvinhit.github.io/blog/threejs-16-gltf-compression-draco-meshopt-ktx2/), [17] [Needle, optimizacija](https://engine.needle.tools/docs/how-to-guides/optimization/). Nedostupni automatskom čitanju: dva članka sa Medium-a (Kazuki Miyazaki, Akshay Pachouri) traže prijavu, hyperyond se ne razrešava (DNS), a priručnik three.js crta tekst tek skriptom.
+Izvori, po brojevima u zagradama: [1] [Utsubo, 100 saveta](https://www.utsubo.com/blog/threejs-best-practices-100-tips), [2] [ThreeJS-Optimization-List](https://github.com/sboez/ThreeJS-Optimization-List), [3] [dev.to, 4 tehnike](https://dev.to/didof/optimizing-threejs-4-key-techniques-4lad), [5] [threejsresources](https://threejsresources.com/guides/performance-optimization), [6] [Codrops](https://tympanus.net/codrops/2025/02/11/building-efficient-three-js-scenes-optimize-performance-while-maintaining-quality/), [8] [Abratabia](https://www.abratabia.com/threejs/performance.php), [9] [MDN, WebGL best practices](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices), [10] [Discover three.js, saveti](https://discoverthreejs.com/tips-and-tricks/), [11] [three.js forum, stotine likova sa kostima](https://discourse.threejs.org/t/optimization-of-large-amounts-100-1000-of-skinned-meshes-cpu-bottlenecks/58196), [12] [NotBlox, PERFORMANCE](https://github.com/iErcann/NotBlox/blob/main/PERFORMANCE.md), [13] [PlayCanvas, smernice](https://developer.playcanvas.com/user-manual/optimization/guidelines/), [14] [gltfpack](https://github.com/zeux/meshoptimizer/blob/master/gltf/README.md), [15] [gltf-transform CLI](https://gltf-transform.dev/cli), [16] [jvinhit, sabijanje glTF-a](https://jvinhit.github.io/blog/threejs-16-gltf-compression-draco-meshopt-ktx2/), [17] [Needle, optimizacija](https://engine.needle.tools/docs/how-to-guides/optimization/), [18] [three.js forum, šuma oktaedarskih impostora](https://discourse.threejs.org/t/a-forest-of-octahedral-impostors/85735), [19] [Unreal, HLOD](https://dev.epicgames.com/documentation/en-us/unreal-engine/world-partition---hierarchical-level-of-detail-in-unreal-engine), [20] [GPU Gems 3, gomile likova](https://developer.nvidia.com/gpugems/GPUGems3/gpugems3_ch02.html), [21] [Dobbyn i dr., Geopostors](https://ics-websites.science.uu.nl/docs/vakken/mcrws/papers_new/Dobbyn%20et%20al%20-%202005%20-%20Geopostors.pdf), [22] [Cesium, prelaz LOD-a treperenjem](https://cesium.com/blog/2022/10/20/smoother-lod-transitions-in-cesium-for-unreal/), [23] [three.js forum, meshoptimizer u pregledaču](https://discourse.threejs.org/t/mesh-simplification-using-meshoptimizer/63002), [24] [three.js forum, LOD i instance](https://discourse.threejs.org/t/lod-instancing/20524). Nedostupni automatskom čitanju: dva članka sa Medium-a (Kazuki Miyazaki, Akshay Pachouri) traže prijavu, hyperyond se ne razrešava (DNS), a priručnik three.js crta tekst tek skriptom.
 
 Redosled rada: prvo ono što najviše smanjuje bajtove i trouglove (modeli, pa sabijanje, pa učitavanje po potrebi), a sitne mere kasnije.
 
@@ -36,7 +36,7 @@ Telefon češće pada zbog memorije nego zbog sporog crtanja [5].
 
 - **Budžet za telefon**: oko 100 poziva za crtanje i 100.000 trouglova po kadru [1, 5]; izvori se razlikuju, pa [6] dozvoljava i nekoliko stotina poziva, a [12, 13] 100–200 za slabe telefone.
 - **Sakrivanje umesto uklanjanja**: `visible = false` ili `Layers` za grupe, jer dodavanje i uklanjanje iz scene košta više [10].
-- **InstancedMesh** za isti oblik i materijal ponovljen mnogo puta [1, 5, 6, 8]; ovde jele u [trees.js](../core3d/geometry/trees.js) i delovi u [InstancedParts](../core3d/assets/InstancedParts.js). Smanjuje pozive, ne trouglove, i ne radi za lik sa kostima. Posle pomeranja kopija ide `instanceMatrix.needsUpdate` i `computeBoundingSphere()`.
+- **InstancedMesh** za isti oblik i materijal ponovljen mnogo puta [1, 5, 6, 8]; ovde jele u [trees.js](../core3d/geometry/trees.js) i delovi u [InstancedParts](../core3d/assets/InstancedParts.js). Smanjuje pozive, ne trouglove, i ne radi za lik sa kostima. Posle pomeranja kopija ide `instanceMatrix.needsUpdate` i `computeBoundingSphere()`. Kamera odseca celu grupu kopija ili nijednu, pa se kopije rasute po velikom prostoru dele po kvadratima: ograda logora Crvenog krsta u kvadratima od 30 m spustila je kadar na telefonu sa 137.000 na 120.000 trouglova.
 - **Spajanje statične geometrije** po delu scene i materijalu, nikad cele scene u jedan komad, jer se tada ne odseca ništa izvan kadra [1, 5, 6, 8]; ovde je teren Oštrelja jedan komad, a šuma ima sve jele u kadru ([EN-03](PLAN.md#en-03)).
 - **Odsecanje izvan kadra** ostaje uključeno (`frustumCulled`); liku koji ivicom ekrana nestaje pre vremena povećava se sfera granica [1, 5, 6, 8].
 - **LOD** daljinom: svaki nivo 50–80% manje trouglova; smanjuje trouglove, ne pozive, pa ide uz InstancedMesh [1, 5, 6, 8]. Daleki likovi kao slike su vrsta LOD-a ([EN-03](PLAN.md#en-03)).
@@ -50,6 +50,31 @@ Telefon češće pada zbog memorije nego zbog sporog crtanja [5].
 - **Zajednički kostur po pokretu** za mnogo istih likova u istom pokretu: jedan kostur po klipu umesto po liku [11]; daleki likovi kao slike su jeftinija zamena ([EN-03](PLAN.md#en-03)).
 - **Granice lika** se ne računaju u svakom kadru; dovoljna je stalna, nešto veća sfera [13, 17].
 
+## Daleki modeli
+
+Sve tehnike kojima industrija crta daleke predmete jeftinije; ocena važi za ovaj projekat (WebGL, bez build koraka, telefon).
+
+- **LOD od istog modela**: `THREE.LOD` sa prostijom geometrijom na daljini [1, 5, 6, 8]. Prostija verzija nastaje unapred skriptom (bolje, jer se ne preuzima ni ne računa u igri [23]) ili u pregledaču, [SimplifyModifier](../libs/three/examples/jsm/modifiers/SimplifyModifier.js) ili meshoptimizer-om; SimplifyModifier je slab na gustim mrežama, meshoptimizer nije [23]. LOD meri daljinu svakog predmeta u svakom kadru [24], pa se isplati za teže predmete, ne za sitnice.
+- **Prelaz između nivoa**: naglo menjanje se vidi kao iskakanje; skriva se pragom iza magle, kratkim pretapanjem ili treperenjem kroz masku (*dithering*), koje je jeftinije od providnosti [22].
+- **Spojeni posrednik (HLOD)**: grupa dalekih predmeta, npr. svi džakovi jednog zaklona ili kuće jedne ulice, zamenjuje se jednim prostim spojenim modelom sa jednim materijalom; smanjuje i trouglove i pozive [19].
+- **Slika okrenuta ka kameri (billboard)**: jedna slika za simetrične predmete; ovde već drveće i padobranci.
+- **Impostor iz više uglova**: model snimljen unapred iz mnogo pravaca u atlas (boja, normala, dubina), a šejder bira najbliži ugao; oktaedarski raspored pokriva i pogled odozgo, piše dubinu pa baca senku, i retko traži pretapanje [18]. Šuma od 200.000 stabala radi i na telefonu [18]. Mana: memorija atlasa i preklapanje providnih piksela [18].
+- **Dinamički impostor**: slika dalekog predmeta snima se u igri i obnavlja kad se ugao dovoljno promeni; ne traži pripremu, ali troši crtanje u teksturu.
+- **Animirani impostor za likove**: niz sličica pokreta po uglu; memorija raste sa brojem uglova puta sličica [21], pa se ograničava na nekoliko pokreta (hod, stajanje, pad). Mešavina: model izbliza, impostor daleko [21].
+- **Animacija u teksturi (VAT, kosti u teksturi)**: položaji kostiju ili temena svih sličica u teksturi, a likovi iste vrste kao instance u jednom pozivu [20]; skida kosti sa procesora, koji ovde koči [11].
+- **LOD kostura i animacije**: daleki lik sa manje kostiju, ređim osvežavanjem miksera ili zajedničkim kosturom po pokretu (vidi Likovi sa kostima) [11].
+- **Instance po nivou**: isti predmeti po nivou u jednom `InstancedMesh`, pa jedan poziv po nivou [20, 24].
+- **Prostiji materijal na daljini**: bez mape normala i senki, `MeshLambertMaterial` ili osnovni; daleki predmeti samo primaju senku [12].
+- **Odsecanje**: magla i `camera.far`, granica crtanja po vrsti predmeta (sitnice bliže), zaklanjanje drugim predmetima (*occlusion culling*), u WebGL-u skupo i retko isplativo bez upita kartici [1, 5].
+- **Pozadina umesto geometrije**: panorama horizonta, naslikane planine na valjku ili kupoli, slojevi sa paralaksom; teren u daljini kao prosta mreža sa upečenom bojom.
+- **Detalj upečen u teksturu**: sitan oblik kao mapa normala ili paralakse umesto trouglova.
+- **Teren po daljini**: geomipmapping, clipmap ili CDLOD, mreža ređa što je dalje; ovde sažet model terena (Izmereno u scenama).
+- **Učitavanje po delovima sveta**: daleki delovi kao posrednici dok se ne učitaju [19]; vodi [MO-09](PLAN.md#mo-09).
+- **Virtuelna geometrija (Nanite, mesh shaderi)**: mreža u grozdovima koje kartica sama bira po daljini; traži WebGPU i compute, pa za WebGL ovog projekta otpada.
+- **Tačke i Gaussian splatting**: daleki predmet kao oblak tačaka; za snimljene prostore, ne za naše modele.
+
+Za ovaj projekat redom isplativosti: impostori iz više uglova za daleke likove (Kraljevo, Crveni krst), spojeni posrednik ili LOD za ponovljene predmete kao džakovi, pa animacija u teksturi ako i dalje koče kosti.
+
 ## Materijali i teksture
 
 - **Veličina teksture po veličini na ekranu**: 512 za male predmete, 1024 za ostalo, 2048 samo za glavni model; 2048 sa mipmapama zauzima oko 22 MB memorije [1, 5, 8]. Ovde 256 i 512, po [OBRADA-3D](OBRADA-3D.md#obavezne-optimizacije).
@@ -60,7 +85,7 @@ Telefon češće pada zbog memorije nego zbog sporog crtanja [5].
 ## Crtanje
 
 - **Gustina piksela** ograničena: ovde 2, a na dodirnom ekranu 1,5 ([Scene3D](../core/Scene3D.js)) [1, 5, 6, 8].
-- **Antialiasing** se gasi kad je gustina piksela veća od 1 [1, 2, 5]; [10] ipak nalazi da je ugrađeni MSAA jeftin i na slabim telefonima, a FXAA i SMAA skuplji. Ovde je uvek uključen, pa je provera na telefonu stavka u [EN-03](PLAN.md#en-03).
+- **Antialiasing** se gasi kad je gustina piksela veća od 1 [1, 2, 5]; [10] ipak nalazi da je ugrađeni MSAA jeftin i na slabim telefonima, a FXAA i SMAA skuplji. Ovde je isključen na telefonima i tabletima (dodirni ekran bez miša, `isHandheld` u [config.js](../config.js)), a oni crtaju i najviše 30 sličica u sekundi ([GameLoop](../core/GameLoop.js)); vlasnik ih je uveo bez merenja.
 - **Svetla**: što manje, hemisferno i jedno usmereno [1, 2, 6].
 - **Senke** samo na važnim predmetima, mapa 512–1024 na telefonu, uzak okvir kamere senke; statične senke sa `shadowMap.autoUpdate = false` i `needsUpdate` samo kad se nešto pomeri [1, 5, 6, 12]. Svaki predmet koji baca senku crta se još jednom za usmereno svetlo, a za tačkasto šest puta [10, 12, 13]; zato senku bacaju bliski likovi, a daleki je samo primaju. Ovde je mapa 512 ([light.js](../core3d/light.js)).
 - **Obrisi i drugi prolazi preko celog ekrana** koštaju svaki piksel; na telefonu ih nema ([drawsOutlines](../core/Scene3D.js)) [1, 5, 6, 8].
@@ -70,3 +95,37 @@ Telefon češće pada zbog memorije nego zbog sporog crtanja [5].
 ## Memorija
 
 - `dispose()` geometrija, materijala, tekstura i render targeta kad se uklone, jer uklanjanje iz scene ne oslobađa grafičku memoriju; deljeno se oslobađa tek kad ga niko ne koristi [1, 3, 5, 6, 8]. Ovde to radi `disposeScene` u [Scene3D](../core/Scene3D.js) na kraju igre.
+
+## Izmereno u scenama
+
+Stanje na koje se oslanjaju preostali poslovi [EN-03](PLAN.md#en-03); posle svake mere se meri ponovo i ovde zamenjuje.
+
+**Pre Starta** (`npm run load-size`), MB na disku i preko mreže sa gzip-om: Kraljevo 15,2 / 9,7, Drvar 12,5 / 9,2, Oštrelj 11,0 / 7,4, Crveni krst 7,5 / 4,1, Rajlovac 6,7 / 3,9, Jablanica 6,0 / 2,4, Bihać 5,3 / 3,2, Spomenici 4,1 / 2,5; od 2D igara Franjo Kluz 7,0 / 6,5 i Uprising in Montenegro 5,8 / 5,3, čije se slike sabijanjem ne smanjuju. Najveći deo 3D scena su modeli likova; u Kraljevu oko 4,5 MB FBX-a, a [ammo.js](../libs/ammo.js) 1,9 MB. Merenje se razlikuje i do 3 MB od pokretanja do pokretanja, jer scene nasumično biraju likove (Oštrelj 9,1–11,8 MB), pa se mera proverava na pojedinačnim fajlovima.
+
+**Mreža**: GitHub Pages šalje samo gzip, keš pregledača je 10 minuta (`max-age=600`), a svako objavljivanje menja oznaku svih fajlova, pa ih igrač tada preuzima ponovo. Kraljevo pre Starta učitava 164 JS modula (2,9 MB) u lancu do 8 nivoa. `modulepreload` spisak na lokalnom serveru (HTTP/1.1, 6 veza, 150 ms kašnjenja) nije skratio ni Kraljevo (16,8 s bez spiska, 17,2 s sa njim) ni Krupanj, jer usko grlo nije dubina uvoza nego broj veza; na HTTP/2 nije izmeren.
+
+**Kadar na telefonu** (mobile-check ili probe sa `--touch`, bez senki), trouglova:
+
+| Scena | Kadar | Najveći delovi |
+|---|---|---|
+| Kraljevo | 223.000–228.000 | nemački vojnici 54.000 (puške 9.000), džakovi 37.000 (37 zidova po 1.000; zid je posle smanjen na 300, pa računski 11.100 i kadar oko 197.000–202.000, nemereno), mitraljesci 12.000, burad 8.300, vrbe 7.300; ranije 306.000, pre zamene lipa i vrba |
+| Ratweek | 154.000 izbor aviona, 174.000 u letu | pruga, teren 41.000 |
+| Physics-vehicle | 81.000 | teren 70.000, nacrtan kao sažet model ([README](../assets/models/nature/wiki-terrain/README.md)); ranije 138.000–144.000 |
+| Crveni krst | 120.000 | likovi, 5.100–7.900 po liku sa oružjem |
+| Oštrelj, u borbi | 86.000–98.000 | jele 41.000, voz sa borcima 39.000 |
+| Jablanica | 95.000–97.000 | |
+| Drvar | 94.000 | |
+| Bihać | 66.000 | |
+| Spomenici | 64.000 | |
+| Rajlovac | 58.000 | |
+
+Oštrelj na računaru, sa senkama, crta oko 270.000 trouglova u 560 poziva: senka sunca (mapa 2048) oko 135.000, od toga voz 65.000, a borci na vozu oko 46.000, od toga oružje 10.000.
+
+**Proverene mere u scenama:**
+
+- Kamera ne crta dalje od magle (`camera.far`), pa Oštrelj ne crta ništa iza 170 m.
+- Ratweek ne crta komad pruge čiji je najbliži ugao kutije dublje od magle, a pričvršćenja šina samo do 150 m ([landscape.js](../scenes/ratweek/landscape.js)); dubina linearne magle je dubina duž pogleda, ne udaljenost. Kadar u letu je pao sa 257.000 na 176.000, a snimak se razlikuje 11 piksela. Dalje od 150 m šine i pragovi su traka od dva trougla sa njihovom slikom odozgo ([README](../assets/models/railway/track/README.md)), umesto 1.088 trouglova po komadu; slika bez mipmapa svetluca kao same šine, a sa njima je pruga u daljini glatka siva. Isti kadar u letu pao je sa 194.000 na 174.000, uz 110 drugačijih piksela, a izbor aviona, gde se dubina pruge ranije nije gledala, sa 237.000 na 154.000. Samo sakriti daleke šine i pragove vidno gasi svetlu šaru pruge.
+- Drvo kao dve ukrštene fotografije sa izrezom lišća ima 16–24 trougla umesto 700–1.400 i izgleda fotografski kao modeli sa kartama lišća; ne može da leži, pa oboreno drvo ostaje model ([Tree](../core3d/actor/nature/Tree.js)).
+- Teren iz mape visina kao sažet model: [skript](../scripts/heightmap-terrain.mjs) pravi istu mrežu kao `PlaneGeometry`, sa istim UV-om, i sažima je meshoptimizer-om do zadate greške, uz zaključanu ivicu. Spomenicima je teren pao sa 130.050 na 50.302 trougla, najviše 13 cm od pune mreže ([README](../assets/models/nature/yu-crop-terrain/README.md)), a kadar sa 143.000 na 64.000. Ne važi za teren po kome fizika vozi, jer bi sažeta mreža lebdela iznad točkova ili tonula; tamo se sažima samo nacrtani, kao u Physics-vehicle, do 8 cm od fizičkog.
+
+**Ne isplati se sada**: kasnije učitavanje modela likova koji su na bojištu od početka, kao Nemaca u Kraljevu: to je kvazi-optimizacija, jer se igra bez njih ne može igrati, pa se ne radi (vlasnik); esbuild samo za objavljivanje (JS je oko 1 MB od 15–31 MB, a objavljeno bi se razlikovalo od testiranog), WebGPU (eksperimentalan), Brotli (Pages ga ne nudi) i lenji uvoz ammo.js-a, jer ga učitavaju samo Kraljevo, Jablanica i Physics Vehicle, a sve tri prave fiziku pre Starta. Chromium bez ekrana crta Oštrelj i Kraljevo za 3 ms po kadru i sa antialiasingom i bez njega.

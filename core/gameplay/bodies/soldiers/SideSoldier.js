@@ -32,7 +32,7 @@ const steep = .6
  * the gentlest throw to `ahead` for the strongest, which a player gets by holding the throw `charge` seconds. Where
  * his `hand` lets go, ahead of his middle and above that ground, is measured from the picture of his throw.
  */
-export const grenadeThrow = { duration: .5, release: .25, flight: .5, short: 2.5, ahead: 5, feet: .85, charge: .5,
+export const grenadeThrow = { duration: .5, release: .25, flight: .5, short: 2.5, ahead: 5, feet: .9, charge: .5,
   hand: { ahead: .375, up: 1.675 } }
 
 const lineRifle = (name, key) => ({ ...sideGun(key), ahead: true, muzzle: { level: geometry[name] } })

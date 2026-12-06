@@ -1,21 +1,20 @@
 import { gameTitles } from '/games.js'
-import * as THREE from 'three'
 import Stage3D from '../Stage3D.js'
 import * as campModule from '/core3d/actor/buildings/CampProp.js'
 import Church, * as churchModule from '/core3d/actor/buildings/Church.js'
 import DrvarProp, * as drvarModule from '/core3d/actor/buildings/DrvarProp.js'
 import Ruin, * as ruinModule from '/core3d/actor/buildings/Ruin.js'
 import Rural, * as ruralModule from '/core3d/actor/buildings/Rural.js'
+import Barrier, * as barrierModule from '/core3d/actor/buildings/Barriers.js'
 import Spomenik, * as spomenikModule from '/core3d/actor/buildings/Spomenik.js'
 import FacadeHouse, * as facadeModule from '/core3d/actor/buildings/FacadeHouse.js'
 import Milutin, * as monumentModule from '/core3d/actor/buildings/Milutin.js'
 import { requestModels } from '/core3d/assets/models.js'
 import Sandbags, * as sandbagsModule from '/core3d/actor/buildings/Sandbags.js'
+import SandbagWalls, * as sandbagWallsModule from '/core3d/actor/buildings/SandbagWalls.js'
 import LineCover, * as lineCoverModule from '/core3d/actor/buildings/LineCover.js'
 import Barricade, * as barricadeModule from '/core3d/actor/buildings/Barricade.js'
 import WireFence, * as wireModule from '/core3d/actor/buildings/WireFence.js'
-import ConcreteBlock, * as concreteModule from '/core3d/actor/buildings/ConcreteBlock.js'
-import SandbagWall, * as sandbagWallModule from '/core3d/actor/buildings/SandbagWall.js'
 import TownHouse, * as townHouseModule from '/core3d/actor/buildings/TownHouse.js'
 import WarDebris, { hasTruckWreck, TruckDebris } from '/core3d/actor/buildings/WarDebris.js'
 import * as warDebrisModule from '/core3d/actor/buildings/WarDebris.js'
@@ -72,7 +71,7 @@ const milutin = {
 }
 
 const sandbags = {
-  id: 'sandbags', name: 'Džakovi peska', game: gameTitles('crveni-krst'), block: sandbagsModule, stage: Stage3D,
+  id: 'sandbags', name: 'Džakovi peska', game: gameTitles('crveni-krst', 'kraljevo', 'ostrelj'), block: sandbagsModule, stage: Stage3D,
   catalogGroup: ['Scenografija', 'Zakloni'],
   create: async stage => {
     await requestModels(sandbagsModule.models)
@@ -82,11 +81,23 @@ const sandbags = {
   },
 }
 
+/** The sandbag walls of one supplied set (owner, 2026-12-06), each a model and an item of its own. */
+const sandbagWalls = Object.entries(sandbagWallsModule.sandbagWalls).map(([kind, { name, model }]) => ({
+  id: `dzakovi-${kind}`, name, block: sandbagWallsModule, stage: Stage3D, catalogGroup: ['Scenografija', 'Zakloni'],
+  create: async stage => {
+    await requestModels([model])
+    const block = new SandbagWalls(kind)
+    stage.add(block)
+    return block
+  },
+}))
+
 /**
  * The covers by the line at Oštrelj, each on its own, as a man fights from it there: stone and sandbags stop a burst,
- * wood and hay let it through, and a barn its plank walls over its stone footing.
+ * wood and hay let it through, and a barn its plank walls over its stone footing. Its sandbags are the catalog's
+ * sandbags, shown once (owner, 2026-12-06).
  */
-const lineCovers = Object.entries(lineCoverModule.lineCovers).map(([kind, { name }]) => ({
+const lineCovers = Object.entries(lineCoverModule.lineCovers).filter(([kind]) => kind !== 'sandbags').map(([kind, { name }]) => ({
   id: `zaklon-${kind}`, name, game: gameTitles('ostrelj'), block: lineCoverModule, stage: Stage3D,
   catalogGroup: ['Scenografija', 'Zakloni'],
   create: async stage => {
@@ -116,34 +127,6 @@ const wireFence = {
     const block = new WireFence()
     stage.add(block)
     return block
-  },
-}
-
-const sandbagWall = {
-  id: 'zid-od-dzakova-rov', name: 'Zid džakova', game: gameTitles('kraljevo'), block: sandbagWallModule,
-  stage: Stage3D, catalogGroup: ['Scenografija', 'Zakloni'],
-  create: async stage => {
-    await requestModels(sandbagWallModule.models)
-    const block = new SandbagWall()
-    stage.add(block)
-    return block
-  },
-}
-
-const concreteWall = {
-  id: 'zid-od-betonskih-blokova', name: 'Betonski zid', game: gameTitles('kraljevo'), block: concreteModule,
-  stage: Stage3D, catalogGroup: ['Scenografija', 'Zakloni'],
-  create: stage => {
-    const material = concreteModule.concreteMaterial()
-    const mesh = new THREE.Group()
-    for (const { x, y } of concreteModule.wallCourses(4, 3)) {
-      const block = new ConcreteBlock(material).mesh
-      block.position.set(x, y, 0)
-      mesh.add(block)
-    }
-    const wall = { mesh }
-    stage.add(wall)
-    return wall
   },
 }
 
@@ -193,9 +176,13 @@ const debris = Object.entries(warDebrisModule.warDebris).map(([kind, { name, mod
   },
 }))
 
+/** The games each tree grows in; one in none is the catalogue's. */
+const treeGames = { linden: ['kraljevo'], oak: ['kraljevo'], 'burnt-oak': ['kraljevo', 'drvar'], broadleaf: ['kraljevo', 'drvar'],
+  'young-broadleaf': ['kraljevo'], 'willow-15': ['kraljevo'] }
+
 /** The trees of the countryside, each alone. */
 const trees = Object.entries(treeModule.trees).map(([kind, { name, model }]) => ({
-  id: `drvo-${kind}`, name, game: kind === 'linden' || treeModule.willows.includes(kind) ? 'Siege of Kraljevo' : 'Raid on Drvar (u izradi)', block: treeModule,
+  id: `drvo-${kind}`, name, game: treeGames[kind] ? gameTitles(...treeGames[kind]) : 'Katalog', block: treeModule,
   stage: Stage3D,
   catalogGroup: ['Scenografija', 'Drveće'],
   create: async stage => {
@@ -241,6 +228,18 @@ const reserveRuins = Object.entries(ruinModule.ruins).map(([kind, { name, model 
   },
 }))
 
+/** The concrete road barriers, each alone (owner, 2026-12-06). */
+const barriers = Object.entries(barrierModule.barriers).map(([kind, { name, model }]) => ({
+  id: `barijera-${kind}`, name, game: 'Zajednička biblioteka', block: barrierModule, stage: Stage3D,
+  catalogGroup: ['Scenografija', 'Zakloni'],
+  create: async stage => {
+    await requestModels([model])
+    const block = new Barrier(kind)
+    stage.add(block)
+    return block
+  },
+}))
+
 /** The things of a village and a country railway in reserve, each alone. */
 const village = Object.entries(ruralModule.rurals).map(([kind, { name, model }]) => ({
   id: `selo-${kind}`, name, game: 'Zajednička biblioteka', block: ruralModule, stage: Stage3D,
@@ -253,13 +252,18 @@ const village = Object.entries(ruralModule.rurals).map(([kind, { name, model }])
   },
 }))
 
-/** Each railway car alone, the wagons after the locomotives; a whole train is put together in its game. */
-const trains = Object.entries(trainModule.railwayCars).map(([kind, { name, narrow, engine }]) => ({
+/**
+ * Each railway car alone, a locomotive with its tender (owner, 2026-12-06), the wagons after the locomotives; a whole
+ * train is put together in its game.
+ */
+const tenders = Object.values(trainModule.railwayCars).map(({ tender }) => tender).filter(Boolean)
+const trains = Object.entries(trainModule.railwayCars).filter(([kind]) => !tenders.includes(kind)).map(([kind, { name, narrow, engine, tender }]) => ({
   id: `vagon-${kind}`, name, game: gameTitles(narrow ? 'ostrelj' : 'ratweek'), block: trainModule, stage: Stage3D,
   catalogGroup: ['Vozila'], subgroup: 'Vozovi', secondBand: !engine,
   create: async stage => {
-    await requestModels(trainModule.modelsOf([kind]))
-    const block = new Train([kind])
+    const cars = tender ? [kind, tender] : [kind]
+    await requestModels(trainModule.modelsOf(cars))
+    const block = new Train(cars)
     // a locomotive shows its front, the other way from the wagons (owner, 2026-12-05)
     if (engine) block.mesh.rotation.y = Math.PI
     stage.add(block)
@@ -289,7 +293,7 @@ const ships = Object.entries(shipModule.ships).filter(inCatalog).map(([id, { nam
   },
 }))
 
-/** The partisan cap on its own, in its common looks or Pop Vlado's personal one. */
+/** The partisan cap on its own, in its common looks or the personal ones of Pop Vlado and Peko. */
 const partisanCap = {
   id: 'partizanska-kapa', name: 'Partizanska kapa', game: 'Katalog', block: capModule, stage: Stage3D,
   catalogGroup: ['Scenografija', 'Predmeti'],
@@ -297,6 +301,8 @@ const partisanCap = {
     { id: 'osnovna', name: 'Osnovna', value: 'osnovna' },
     { id: 'sutjeska', name: 'Sutjeska', value: 'sutjeska' },
     { id: 'pop-vlado', name: 'Pop Vlado', value: 'pop-vlado' },
+    { id: 'peko', name: 'Peko', value: 'peko' },
+    { id: 'peko-pixel-art', name: 'Peko · Pixel art', value: 'peko-pixel-art' },
   ],
   create: async(stage, _way, look = 'osnovna') => {
     await requestModels(capModule.models)
@@ -311,11 +317,15 @@ const partisanCap = {
  * The PS1 MP40 lies on its side, its barrel along +x and its magazine down along +z.
  */
 const mp40Ps1 = { file: 'weapon/mp40-ps1/model.glb', scale: 1, barrel: [1, 0, 0], tip: [1, .5, .105] }
+// the lowpoly Mosin-Nagant M1891/30 lies with its barrel along +x, its bolt handle along +z
+const mosin = { file: 'weapon/mosin-nagant/model.glb', scale: 1, barrel: [1, 0, 0], tip: [1, .856, .22] }
 
 /** The guns the games' characters hold, each on its own, at its real length (owner, 2026-12-02). */
 const guns = [
   [weapons.rifle, 'kar98k', 'Kar98k'],
   [weapons.berthier, 'berthier', 'Berthier'],
+  // an M1891/30 is 1,232 mm long
+  [mosin, 'mosin-nagant', 'Mosin-Nagant', 1.232],
   [weapons.mp40, 'mp40', 'MP40'],
   [mp40Ps1, 'mp40-ps1', 'MP40 PS1', weapons.mp40.hold.length],
   [weapons.sten, 'sten', 'Sten'],
@@ -351,4 +361,4 @@ const grenades = [
   },
 }))
 
-export const props = [...camp, church, milutin, partisanCap, ...guns, ...grenades, sandbags, ...lineCovers, barricade, wireFence, sandbagWall, concreteWall, facadeHouse, ...town, ...debris, ...trees, ...ruins, ...reserveRuins, ...spomenici, ...village, ...trains, ...ships, ...guns3d]
+export const props = [...camp, church, milutin, partisanCap, ...guns, ...grenades, sandbags, ...sandbagWalls, ...lineCovers, barricade, ...barriers, wireFence, facadeHouse, ...town, ...debris, ...trees, ...ruins, ...reserveRuins, ...spomenici, ...village, ...trains, ...ships, ...guns3d]

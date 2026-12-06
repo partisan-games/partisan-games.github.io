@@ -7,7 +7,7 @@ import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js'
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js'
 import { MTLLoader } from 'three/examples/jsm/loaders/MTLLoader.js'
 import campLayout from '/scenes/crveni-krst/campLayout.js'
-import CampEnvironment, { models } from '/scenes/crveni-krst/CampEnvironment.js'
+import CampEnvironment, { fenceTile, models } from '/scenes/crveni-krst/CampEnvironment.js'
 import { requestModels } from '/core3d/assets/models.js'
 import { createPageElements } from './helpers/dom.js'
 import GameSession from '/core/runtime/GameSession.js'
@@ -111,7 +111,7 @@ test('real camp assembly blocks exactly the closed maze edges and lets the open 
   const queries = camp.queries()
   const { default: CampNavigation } = await import('/scenes/crveni-krst/CampNavigation.js')
   const navigation = new CampNavigation(queries.isBlocked)
-  assert.equal(navigation.clear({ x: -7.5116, z: 10.6565 }, { x: -7.5, z: 11.2 }), false,
+  assert.equal(navigation.clear({ x: -7.6, z: 10.3 }, { x: -7.5884, z: 10.8435 }), false,
     'a route must not clip the wider part of a sandbag above the crouching foot ray')
   for (const cell of layout.rooms) {
     const from = { ...layout.maze.tilePosition(cell.row * 2 + 1, cell.column * 2 + 1), y: .89 }
@@ -150,7 +150,11 @@ test('real camp assembly blocks exactly the closed maze edges and lets the open 
   assert.equal(camp.props.filter(prop => prop.lights.length).length, 2)
   assert.ok(camp.props.flatMap(prop => prop.lights).every(light => light.castShadow && light.shadow.mapSize.x <= 1024
     && light.shadow.camera.far === light.distance), 'the beams stop at walls on screen, with small shadow maps')
-  assert.equal(camp.mesh.children.filter(child => child.name === 'CampFence').length, 3, 'all wire and posts use three instanced draws')
+  const fence = camp.mesh.children.filter(child => child.name === 'CampFence')
+  assert.ok(fence.length > 3 && fence.every(mesh => {
+    mesh.computeBoundingSphere()
+    return mesh.boundingSphere.radius < fenceTile
+  }), 'the camera skips the fence squares outside its view')
   const crate = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial())
   crate.position.set(-35, .5, -35)
   crate.updateMatrixWorld(true)
@@ -166,8 +170,8 @@ test('real camp assembly blocks exactly the closed maze edges and lets the open 
   })
   camp.end()
   camp.end()
-  assert.equal(released.length, 4)
-  assert.equal(new Set(released).size, 4, 'each owned instance buffer is released once')
+  assert.equal(released.length, fence.length + 1)
+  assert.equal(new Set(released).size, released.length, 'each owned instance buffer is released once')
 })
 
 test('camp crouch slows the prisoner, keeps his feet planted and suppresses sprint and jump', async() => {

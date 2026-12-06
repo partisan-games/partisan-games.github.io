@@ -1,0 +1,7 @@
+# Kettenkrad
+
+[model.glb](model.glb) je nemački motocikl na gusenicama Sd.Kfz. 2 Kettenkrad. Izvor je STL za štampu `Kettenkrad+driver.stl` iz [3d-assets-history](https://github.com/mudroljub/3d-assets-history/tree/main/ww2/armored%20cars/German%20armored%20cars), koji ima i vozača. Vozač je uklonjen pre uvoza: obrisano je 53 odvojena dela, sa 25.213 trouglova, koji u celini leže u kutiji iznad sedišta, od x −14 do 3, od y −8,2 do 7,6 i od z 10,5 do 45. Ostatak je podeljen po odvojenim komadima: telo (najveći komad i dve unutrašnje bočne ploče), gusenice sa točkovima (svi ostali komadi, svi na |y| ≥ 5,5) i guma prednjeg točka (trouglovi tela sa sredinom do 1,6 od sredine po y i između 4,8 i 7,05 od osovine u x −21,9, z 6,9), pa ga je [skript](../../../../scripts/stl-to-glb.py) napravio od ta tri fajla (`hull.stl;track.stl#track;tyre.stl#tyre`) sa `18000 Z`, bez reza. Ispod te granice točkovi postaju uglasti i nestaje šara gume, i kad se smanjuje gotov model [skriptom](../../../../scripts/glb-decimate.py), na 14.000 i 9.800.
+
+Telo je *Dunkelgrau*, gusenice sa točkovima čelične, a guma prednjeg točka gumena; naplatak ostaje u boji tela ([paint-vehicles.py](../../../../scripts/paint-vehicles.py)). Rez po kutiji ovde ne uspeva: boji točkove umesto gusenica. Posle bojenja dodaju se senke u uglovima i Draco.
+
+Model ima 17.999 trouglova (od 74.585), bez slike; fajl 222 KB. Napred, gde je točak motocikla, je −x. U [bazenu vozila](../../../../core3d/actor/derived/ww2Vehicles.js) dobija pravu dužinu, 3 m. U katalogu je među automobilima.

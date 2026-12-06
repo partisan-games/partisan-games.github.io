@@ -1,8 +1,9 @@
-import { BufferGeometry, Float32BufferAttribute, Matrix4, Mesh, Vector3 } from 'three'
+import { Box3, BufferGeometry, Float32BufferAttribute, Matrix4, Mesh, Vector3 } from 'three'
 import { loadedModel } from '/core3d/assets/models.js'
 import { gunner } from './GermanMachineGunner.js'
 import { boneFrame, bonePoints, wear } from './wornGear.js'
 import { accessory } from '/core3d/actor/characters/accessories.js'
+import takeOff from '/core3d/actor/characters/takeOff.js'
 
 /**
  * The pack of the SS gunner, his rolled tent quarter strapped on his rucksack, taken as a partisan's spoil (owner,
@@ -102,3 +103,46 @@ export function tuneWornPack(pack, { size = 1, up = 0, forward = 0 }) {
 
 /** The pack as an accessory, laid on the back by `seat`, as `wearPack` takes it. */
 export const packOn = (seat = {}) => accessory('ranac', 'Ranac', models, mesh => wearPack(mesh, seat))
+
+const own = new WeakMap()
+
+/**
+ * The SS gunner's own pack, taken off the back of his figure `mesh` and worn on his upper back where it was, so that it
+ * is put on and off and moved as the partisans' spoil is (owner, 2026-12-06): `tuneWornPack` moves it. Put back on, it
+ * is the same pack where it was left.
+ */
+export function wearOwnPack(mesh) {
+  const skin = mesh.getObjectByProperty('isSkinnedMesh', true)
+  const bone = skin.skeleton.bones.find(({ name }) => name === back)
+  if (own.has(skin)) {
+    bone.add(own.get(skin))
+    return own.get(skin)
+  }
+  const { geometry } = skin
+  const pack = new BufferGeometry()
+  pack.setIndex(geometry.index)
+  for (const [name, attribute] of Object.entries(geometry.attributes)) pack.setAttribute(name, attribute)
+  const middle = new Box3(), point = new Vector3()
+  for (const group of geometry.groups) {
+    if (!packMaterials.includes(skin.material[group.materialIndex].name)) continue
+    pack.addGroup(group.start, group.count, group.materialIndex)
+    for (let i = group.start; i < group.start + group.count; i++)
+      middle.expandByPoint(point.fromBufferAttribute(geometry.attributes.position, geometry.index ? geometry.index.getX(i) : i))
+  }
+  pack.boundingSphere = geometry.boundingSphere
+  const worn = new Mesh(pack, skin.material)
+  worn.castShadow = skin.castShadow
+  worn.name = wornPackName
+  // off his back before it is on it, which takeOff would bare too
+  takeOff(mesh, packMaterials)
+  // where its points are drawn now, as his upper back moves them, as all of the pack's points are on it
+  mesh.updateMatrixWorld(true)
+  const inverse = skin.skeleton.boneInverses[skin.skeleton.bones.indexOf(bone)]
+  wear(skin, back, worn, new Matrix4().multiplyMatrices(skin.matrixWorld, skin.bindMatrixInverse)
+    .multiply(bone.matrixWorld).multiply(inverse).multiply(skin.bindMatrix))
+  worn.updateMatrix()
+  worn.userData.worn = { seat: {}, position: worn.position.clone(), scale: worn.scale.clone(),
+    center: middle.getCenter(new Vector3()).applyMatrix4(worn.matrix) }
+  own.set(skin, worn)
+  return worn
+}

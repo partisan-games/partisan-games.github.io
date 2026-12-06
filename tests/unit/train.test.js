@@ -32,6 +32,29 @@ test('the BR 52 leads its train, its tender under its cab as in the model they w
   for (const car of [br52, tender]) assert.ok(Math.abs(car.max.x - car.min.x - 3.15) < .1, `${car.max.x - car.min.x} m wide`)
 })
 
+test('the armoured wagon buffers up to the armoured tender, the gun of its front turret over the tender', async t => {
+  const Train = await loadedTrain(t)
+  const train = new Train(['br57-armored-tender', 'armored-wagon'])
+  train.mesh.updateMatrixWorld(true)
+  // the buffers are the ends of what lies below half the car's height, the gun above it
+  const ends = car => {
+    const box = new THREE.Box3().setFromObject(car, true)
+    const low = []
+    car.traverse(part => {
+      if (!part.isMesh) return
+      const place = part.geometry.attributes.position
+      for (let i = 0; i < place.count; i++) {
+        const point = new THREE.Vector3().fromBufferAttribute(place, i).applyMatrix4(part.matrixWorld)
+        if (point.y < box.min.y + (box.max.y - box.min.y) * .45) low.push(point.z)
+      }
+    })
+    return { min: Math.min(...low), max: Math.max(...low), reach: box.min.z }
+  }
+  const [tender, wagon] = train.mesh.children.map(ends)
+  assert.ok(Math.abs(wagon.min - tender.max) < .05, `${(wagon.min - tender.max).toFixed(2)} m between the buffers`)
+  assert.ok(wagon.reach < tender.max - .5, 'the gun over the tender')
+})
+
 test('a freight wagon is never an engine nor narrow-gauge, so a freight train has one locomotive and one gauge', async() => {
   const { railwayCars, wagons } = await import('/core3d/actor/derived/Train.js')
   assert.ok(wagons.length > 0)

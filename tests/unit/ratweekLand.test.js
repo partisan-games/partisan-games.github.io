@@ -6,7 +6,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { requestModels } from '/core3d/assets/models.js'
 import worldQueries from '/core3d/actor/characters/worldQueries.js'
 import GameSession from '/core/runtime/GameSession.js'
-import { trackModel } from '/scenes/ratweek/landscape.js'
+import { showTracks, trackDetail, trackModel } from '/scenes/ratweek/landscape.js'
 import { groundPaint, heightAt, landmarks, towns } from '/scenes/ratweek/route.js'
 import { createPageElements } from './helpers/dom.js'
 
@@ -97,6 +97,25 @@ test('fir trees draw in four batches per piece and keep their shared resources w
   assert.equal(disposeBatch.mock.callCount(), 1)
   assert.equal(disposeGeometry.mock.callCount(), 0)
   assert.equal(disposeMaterial.mock.callCount(), 0)
+})
+
+test('the track is drawn only as deep as it shows: none in the full fog, its rails only near, a strip farther', async t => {
+  const scene = await standIn(t)
+  scene.extendLand()
+  const camera = new THREE.PerspectiveCamera()
+  camera.position.set(0, 60, 0)
+  camera.lookAt(0, 0, -100)
+  camera.updateMatrixWorld()
+  const fog = new THREE.Fog(0, 200, 320)
+  const shown = scene.landPieces.map(({ group, tracks }) => {
+    group.updateMatrixWorld(true)
+    showTracks(tracks, camera, fog)
+    const [near, far] = [trackDetail.near[0], trackDetail.far.name].map(name => tracks.getObjectByName(name).visible)
+    return [group.position.z, tracks.visible, near, far]
+  })
+  assert.deepEqual(shown.find(([z]) => z === 60), [60, true, true, false], 'the piece under the plane is whole')
+  assert.ok(shown.some(([, visible, near, far]) => visible && !near && far), 'a farther piece is its strip')
+  assert.ok(shown.some(([, visible]) => !visible), 'the last piece is in the full fog')
 })
 
 test('reading the height on the grid matches a vertical ray against the terrain', async t => {

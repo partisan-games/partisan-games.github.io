@@ -21,8 +21,9 @@ test('a gun stands on the ground at its real size, its barrel along z', async t 
     await requestModels([model])
     const { mesh } = new Gun(model), box = new THREE.Box3().setFromObject(mesh, true)
     assert.ok(Math.abs(box.min.y) < .01, `${model.file}: on the ground`)
-    // the cross mount is square, so only the barrel makes it longer one way
+    // the cross mount is square, so only the barrel makes it longer one way, if only a little on the short barrel of
+    // the mortar, whose bipod is almost as wide as it is long
     const size = box.getSize(new THREE.Vector3())
-    assert.ok(size.z > size.x + 1, `${model.file}: barrel along z`)
+    assert.ok(size.z > size.x, `${model.file}: barrel along z`)
   }
 })

@@ -274,6 +274,13 @@ const groundClips = (mesh, clips) => {
 }
 
 /**
+ * How high the hips of the men's rig stand, for which the shared motions were made, in its own units, as those of
+ * `resistance-fighter/model.fbx`; a figure's other hips move by the motions in proportion, or it would float above the
+ * ground or sink into it.
+ */
+export const motionHips = 140.67
+
+/**
  * Its folder's shared `clips` fitted to the body of `mesh`, if the rig they were made for had its hips at `motionHips`:
  * its hips moved in proportion to its own (`scaleHips`), and then set so that its feet stand on the ground
  * (`groundClips`); without `motionHips`, the clips as they are.

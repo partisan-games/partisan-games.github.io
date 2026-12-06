@@ -11,8 +11,8 @@ and chrome, its tyres reaching in to its hubcaps. The historical paints are a li
 on squares, without the corners that stuck out of its tracks, the T-26 its red streaks in 4BO, all but its star, the
 narrow-gauge locomotive its turquoise cab in the green of the museum's Proleterka, the
 BA-64 its snow, the wooden wagon weathered brown boards, and the detailed Panzer III a Dunkelgrau picture. The Kubelwagen and the Panzer III, painted anew from the exports, get the
-shade of their corners baked anew (scripts/fbx-bake-occlusion.py), and the detailed Panzer III its markings
-(scripts/glb-decals.py), as does the Panhard 178, which loses its French roundels for the German crosses.
+shade of their corners baked anew (scripts/fbx-bake-occlusion.py); the Panzer III then goes into a GLB
+(scripts/fbx-to-glb.py). It and the detailed Panzer III get their markings (scripts/glb-decals.py), as does the Panhard 178, which loses its French roundels for the German crosses.
 
 python -B scripts/paint-vehicles.py   (rewrites the vehicle models in place)
 """
@@ -32,6 +32,7 @@ ORIGINAL = '5c85b7d4'
 KUBELWAGEN = 'assets/models/vehicle/kubelwagen.fbx'
 GLOWING = ['assets/models/tank/panzer-38t/model.glb', 'assets/models/aircraft/focke-wulf-fw-190/model.glb']
 PANZER_III = 'assets/models/tank/panzer-III.fbx'
+PANZER_III_GLB = 'assets/models/tank/panzer-III-heavy/model.glb'
 
 spec = importlib.util.spec_from_file_location('fbx_patch', 'scripts/fbx-patch.py')
 fp = importlib.util.module_from_spec(spec)
@@ -45,6 +46,27 @@ GREY, GREEN_4BO = [.180, .196, .204], [.33, .36, .22]
 # Dunkelgelb (RAL 7028), German from February 1943: no original sample survives (panzerbaer.de), so this is the
 # sand yellow model makers paint it, an approximation
 DUNKELGELB = [.71, .62, .43]
+# US Olive Drab, in which the Stuarts of the Partisan 1st Tank Brigade came from the British in 1944 (tanks-encyclopedia.com);
+# the shade model makers paint it, an approximation
+OLIVE_DRAB = [.30, .31, .20]
+# the black of steam locomotives, of the German and the Yugoslav railways alike
+LOCOMOTIVE_BLACK = [.12, .12, .12]
+# the red of German locomotive frames and wheels until 1950, RAL 3000 Feuerrot (finescale.com, rmweb.co.uk)
+LOCOMOTIVE_RED = [.655, .161, .125]
+# RLM 71 Dunkelgrün, the upper green of German aircraft in April 1941, the shade model makers paint it, an approximation
+RLM_71 = [.28, .31, .22]
+# the khaki green of the Potez 25 of the Yugoslav air force, which no source found gives: after the French kaki of
+# the type, until a source is found (owner), an approximation
+KAKI = [.36, .36, .25]
+# the dark green base of the Hungarian three-tone camouflage of 1941, the shade model makers paint it, an approximation
+HUNGARIAN_GREEN = [.27, .30, .20]
+# the grey-green of Italian armour in the Balkans in 1941, the shade model makers paint it, an approximation
+ITALIAN_GREY_GREEN = [.38, .40, .33]
+# the sand yellow base of the Semovente M42 in German hands, over which its camouflage came (Tamiya's painting guide,
+# tamiya.com/products/37029_painting), the shade model makers paint it, an approximation
+ITALIAN_SAND = [.70, .60, .42]
+# the black of weapons and small fittings
+BLACK = [.06, .06, .06]
 
 
 def from_afar(srgb):
@@ -202,7 +224,7 @@ BLACK_PARTS = [([2049, 10, -132.5], [2083.5, 44.5, -114.5]), ([1984.5, -29, -186
 def paint_kubelwagen():
     car = Fbx(KUBELWAGEN, from_afar(GREY))
     rubber = car.material(b'Guma', RUBBER)
-    black = car.material(b'Metal', [.06, .06, .06])
+    black = car.material(b'Metal', BLACK)
     car.whole(b'MG34:MG34.004', black)
     for wheel in (m for m in car.models if m.startswith(b'Wheel_')):
         car.parts(wheel, [rubber], lambda points, polygons: [int(tyre(axis_distance(points)[p], 22, 31)) for p in polygons])
@@ -527,12 +549,75 @@ GLB_COLOURS = {
     # tyres share their material with its chassis
     'assets/models/vehicle/car/ford-model-a/model.glb': {'Dark_Mat': [.2] * 3, 'A_Body_Paint': [.2] * 3,
                                                           'A_Paint_Darker': [.2] * 3},
+    # the Lancia 1ZM exported from its FBX, in its green: its tyres rubber, its machine guns black
+    'assets/models/vehicle/armored-car/lancia-1ZM/model.glb': {'green': [.214, .289, .078], 'black': RUBBER,
+                                                               'gun': BLACK},
     # the half-tracks made from print STLs (scripts/stl-to-glb.py), the Sd.Kfz. 251 Ausf. D and the 250 neu of 1943
-    # in Dunkelgelb: their tracks and drive sprockets steel, the tyres of their front wheels rubber
+    # in Dunkelgelb: their tracks with sprocket and idler steel, the tyres of their wheels rubber, the machine gun of
+    # the 250 black
     'assets/models/vehicle/armored-car/sdkfz-250/model.glb': {'paint': from_afar(DUNKELGELB), 'track': TRACK,
-                                                              'tyre': RUBBER},
+                                                              'tyre': RUBBER, 'gun': BLACK},
     'assets/models/vehicle/armored-car/sdkfz-251/model.glb': {'paint': from_afar(DUNKELGELB), 'track': TRACK,
-                                                              'tyre': RUBBER},
+                                                              'tyre': RUBBER, 'gun': BLACK},
+    # the armoured train of BP 42/44 build, factory painted in Dunkelgelb from 1943 (tank-afv.com/armored-trains);
+    # its chassis, wheels and bogies steel; the engine and its tender carry the camouflage over it in a picture
+    # (scripts/glb-camouflage.py)
+    'assets/models/vehicle/train/armored-wagon/model.glb': {'paint': from_afar(DUNKELGELB), 'steel': TRACK},
+    **{f'assets/models/vehicle/train/{car}/model.glb': {'steel': TRACK} for car in ('br57-armored', 'br57-armored-tender')},
+    # the Hungarian Toldi I from print STLs, of the April war of 1941, in the green base of its camouflage without
+    # the brown and ochre patches: its tracks steel, the tyres of its road wheels rubber
+    'assets/models/tank/toldi/model.glb': {'paint': from_afar(HUNGARIAN_GREEN), 'track': TRACK, 'tyre': RUBBER,
+                                           'gun': BLACK},
+    # the Hungarian Zrínyi II assault gun of 1943–44 from a print STL, in the same green base: its tracks with their
+    # wheels steel, its 10.5 cm howitzer painted as the hull, as the part of the STL taken for it also holds pieces of
+    # the mantlet (owner)
+    'assets/models/tank/zrinyi-ii/model.glb': {'paint': from_afar(HUNGARIAN_GREEN), 'track': TRACK,
+                                               'gun': from_afar(HUNGARIAN_GREEN)},
+    # the Italian L3 tankette, a Sketchfab model rebuilt as an STL (scripts/stl-to-glb.py), in grey-green: its tracks and
+    # running gear steel, its gun black
+    'assets/models/tank/l3/model.glb': {'paint': from_afar(ITALIAN_GREY_GREEN), 'track': TRACK, 'gun': BLACK},
+    # the Italian Semovente L40 da 47/32 from print STLs, in the grey-green of the L3: its tracks and running gear steel
+    'assets/models/tank/semovente-l40/model.glb': {'paint': from_afar(ITALIAN_GREY_GREEN), 'track': TRACK},
+    # the Semovente M42 da 75/34 from print STLs, in its sand base, without the camouflage over it: its tracks and
+    # running gear steel
+    'assets/models/tank/semovente-m42/model.glb': {'paint': from_afar(ITALIAN_SAND), 'track': TRACK},
+    # the Panzer IV G from print STLs, in Dunkelgelb, as made from 1943: its tracks and
+    # running gear steel
+    'assets/models/tank/panzer-iv/model.glb': {'paint': from_afar(DUNKELGELB), 'track': TRACK},
+    # the Somua S35 with its German cupola and the Renault R35, in Dunkelgrau as the Germans fielded the captured French
+    # tanks against the Partisans from 1941: their tracks steel
+    'assets/models/tank/somua-s35/model.glb': {'paint': from_afar(GREY), 'track': TRACK},
+    'assets/models/tank/renault-r35/model.glb': {'paint': from_afar(GREY), 'track': TRACK},
+    # the Panzer I the NDH got from the Germans in 1942, from a print STL, in Dunkelgrau: its tracks and running gear steel
+    'assets/models/tank/panzer-i/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'gun': BLACK},
+    # the Partisan M3A3 Stuarts with a German 7.5 cm Pak 40 and with a German 2 cm Flakvierling in place of their
+    # turrets, in Olive Drab: their tracks steel
+    'assets/models/tank/m3a3-stuart-pak40/model.glb': {'paint': from_afar(OLIVE_DRAB), 'track': TRACK},
+    'assets/models/tank/m3a3-stuart-flak/model.glb': {'paint': from_afar(OLIVE_DRAB), 'track': TRACK},
+    # the two tank engines from print STLs, one material each
+    'assets/models/vehicle/train/t3/model.glb': {'paint': from_afar(LOCOMOTIVE_BLACK)},
+    'assets/models/vehicle/train/tank-locomotive/model.glb': {'paint': from_afar(LOCOMOTIVE_BLACK),
+                                                              'wheel': from_afar(LOCOMOTIVE_RED)},
+    # the Hs 123 from a print STL, one material, in its upper green all over
+    'assets/models/aircraft/henschel-hs-123/model.glb': {'paint': from_afar(RLM_71)},
+    # the Potez 25 from a print STL, one material, khaki all over
+    'assets/models/aircraft/potez-25/model.glb': {'paint': from_afar(KAKI)},
+    # the Kettenkrad from a print STL, in Dunkelgrau as fielded against the Partisans before 1943, its running gear steel
+    # and its front tyre rubber
+    'assets/models/vehicle/kettenkrad/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'tyre': RUBBER},
+    # the six-wheeled radio cars Sd.Kfz. 232 and 263 from print STLs, in Dunkelgrau: their tyres rubber, their rims as
+    # the hull, their guns black
+    'assets/models/vehicle/armored-car/sdkfz-232-6rad/model.glb': {'paint': from_afar(GREY), 'tyre': RUBBER,
+                                                                   'gun': BLACK},
+    'assets/models/vehicle/armored-car/sdkfz-263-6rad/model.glb': {'paint': from_afar(GREY), 'tyre': RUBBER,
+                                                                   'gun': BLACK},
+    # the Italian 65/17 mountain gun from a print STL, one material, in the grey-green of Italian armour
+    'assets/models/weapon/cannon/cannone-65-17/model.glb': {'paint': from_afar(ITALIAN_GREY_GREEN)},
+    # the German light field howitzer of 1942, in Dunkelgelb as made from 1943, and the Soviet 50 mm company mortar
+    # in 4BO; both one material, as their print STLs are not closed for cutting out the tyres
+    'assets/models/weapon/cannon/lefh-18-40/model.glb': {'paint': from_afar(DUNKELGELB)},
+    'assets/models/weapon/mortar-rm-38/model.glb': {'paint': from_afar(GREEN_4BO)},
+    'assets/models/vehicle/truck/katyusha/model.glb': {'paint': from_afar(GREEN_4BO), 'tyre': RUBBER},
     # the wooden wagon of the narrow gauge in weathered brown boards, not its author's bright orange, its irons dark
     'assets/models/vehicle/train/narrow-boxcar/model.glb': {'LightWood': [.49, .38, .27], 'DarkWood': [.36, .27, .19],
                                                             'Grey': [.21, .2, .19]},
@@ -571,5 +656,7 @@ if __name__ == '__main__':
     set_glb_colours()
     # the two painted from the files as they came lose the shade of their corners, which is baked anew
     subprocess.run([sys.executable, '-B', 'scripts/fbx-bake-occlusion.py', KUBELWAGEN, PANZER_III], check=True)
+    # the Panzer III as a GLB, which the games load, so that it gets its markings below
+    subprocess.run([sys.executable, '-B', 'scripts/fbx-to-glb.py', PANZER_III, PANZER_III_GLB], check=True)
     # the detailed Panzer III and the Panhard, painted from their pictures as they came, get their markings anew
     subprocess.run([sys.executable, '-B', 'scripts/glb-decals.py'], check=True)

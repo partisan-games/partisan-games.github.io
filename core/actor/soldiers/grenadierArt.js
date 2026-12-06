@@ -8,7 +8,7 @@ const throwScale = grenadeThrow.duration * 1000 / throwFrames.reduce((sum, ms) =
 
 const hitArt = {
   view: 'side', src: 'game-ready/vojnici/bombas-original-hit.webp',
-  width: 256, height: 256, gutter: 4, anchor: { x: 128, y: 128 }, bounds: [45.5, 38, 210.5, 218], standingPixels: 180,
+  width: 256, height: 256, gutter: 4, anchor: { x: 128, y: 128 }, bounds: [45.5, 33, 210.5, 213], standingPixels: 180,
   clips: { hit: { row: 0, ms: [70, 80, 80, 90] } },
 }
 
@@ -16,7 +16,7 @@ const hitArt = {
 export const grenadierArt = {
   uniform: partisanMixed,
   view: 'side', src: 'game-ready/vojnici/bombas-original-dorada.webp',
-  width: 256, height: 256, gutter: 4, anchor: { x: 128, y: 128 }, bounds: [45.5, 38, 210.5, 218], standingPixels: 180,
+  width: 256, height: 256, gutter: 4, anchor: { x: 128, y: 128 }, bounds: [45.5, 33, 210.5, 213], standingPixels: 180,
   stride: 3.2, sound: 'grenade-throw.mp3', soundVolume: .65, stepVolume: 1, hitSound: 'body-impact-01.mp3', bleeds: true,
   releaseHand: { x: 165.5, y: 45.5 },
   parts: [hitArt],

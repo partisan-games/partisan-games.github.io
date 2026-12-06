@@ -4,4 +4,4 @@
 
 Vlasnik ju je preuzeo kao FBX „Weeping Willow Tree-06” (2026-11-28), jednu od četiri vrbe različitih oblika; autor i izvorna stranica nisu bili u metapodacima. Priprema je ista kao kod [vitke vrbe](../willow-15/README.md): maska lišća iz boje podloge, lišće kao alfa izrez (`MASK`), kora neprozirna, metalnost 0. Ima 4.100 trouglova i tri PNG slike smanjene sa 2048 na 1024 px.
 
-U igri: naizmenično sa ostalim vrbama uz daleke obale Morave i Ibra u [Kraljevu](../../../../../scenes/kraljevo/valley.js), preko [Tree](../../../../../core3d/actor/nature/Tree.js); u katalogu pod Scenografija › Drveće.
+Nije u igrama: Kraljevo sadi samo [vitku vrbu](../willow-15/README.md), jer je najlakša (vlasnik); u katalogu pod Scenografija › Drveće.

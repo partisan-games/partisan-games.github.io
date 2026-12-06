@@ -27,8 +27,14 @@ const middle = bodies => ({
 export class Squad {
   constructor({ lines, spots }) {
     this.lines = lines
-    this.spots = spots.map(spot => ({ ...spot, holder: null }))
+    this.spots = []
+    spots.forEach(spot => this.addSpot(spot))
     this.members = []
+  }
+
+  /** Adds a cover `spot`, such as one whose model has just loaded. */
+  addSpot(spot) {
+    this.spots.push({ ...spot, holder: null })
   }
 
   /** Takes in `member`, an attacker, in the half after the last one's. */

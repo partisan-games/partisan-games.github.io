@@ -6,13 +6,7 @@ import { beltGrenades } from './BeltGrenade.js'
 import { packOn } from './CapturedPack.js'
 import { accessory, wearAccessory } from '/core3d/actor/characters/accessories.js'
 import dressFighter from '/core3d/actor/characters/dressFighter.js'
-
-/**
- * How high the hips of the men's rig stand, for which the shared motions were made, in its own units, as those of
- * `resistance-fighter/model.fbx`; a figure's other hips move by the motions in proportion, or it would float above the
- * ground or sink into it.
- */
-export const motionHips = 140.67
+import { motionHips } from '/core3d/loaders.js'
 
 /**
  * A partisan on a model rigged in Mixamo, in `folder` of the soldiers' models, `size` metres tall. The clothes are the

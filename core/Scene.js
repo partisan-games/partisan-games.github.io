@@ -8,9 +8,9 @@ import World from './World.js'
 import SceneAudio from './io/audio/SceneAudio.js'
 import { admission } from './io/admission.js'
 import runCleanups from './runtime/runCleanups.js'
-import { deathScreenDelay } from './constants.js'
+import { HANDHELD_FPS, deathScreenDelay } from './constants.js'
 import { gameplayInputAllowed } from './io/inputContext.js'
-import { isTouchScreen } from '/config.js'
+import { isHandheld, isTouchScreen } from '/config.js'
 import { fillScreen } from './io/fullScreen.js'
 
 // the scene that last showed each shared canvas; a scene ended late must not hide or wipe the next scene's drawing
@@ -23,7 +23,7 @@ export default class Scene {
     this.usePointerLock = usePointerLock
     this.disableEvents = disableEvents
     this.session = new GameSession()
-    this.gameLoop = new GameLoop(this.loop)
+    this.gameLoop = new GameLoop(this.loop, { maxFps: isHandheld ? HANDHELD_FPS : Infinity })
     this.ui = new UI(this, {
       reportText, intro, customStartScreen, startButtonText, showControls, controlKeys, uiStyle,
       ...disableEvents ? {} : { onStart: () => this.play(), onContinue: () => this.unpause() },

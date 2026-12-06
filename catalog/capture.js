@@ -24,20 +24,30 @@ let savedVideo = null
 
 export const isRecording = () => Boolean(recorder)
 
-/** Starts recording the stage's view as WebM, or stops and saves the recording. */
+// MP4 with H.264 first, as X (Twitter) takes no WebM; WebM where the browser records no MP4 (owner)
+const videoFormats = [
+  { mimeType: 'video/mp4;codecs=avc1.42E01E', extension: 'mp4' },
+  { mimeType: 'video/mp4', extension: 'mp4' },
+  { mimeType: 'video/webm', extension: 'webm' },
+]
+
+/** The first video format the browser records, by `isSupported` (MediaRecorder.isTypeSupported). */
+export const videoFormat = isSupported => videoFormats.find(format => isSupported(format.mimeType)) ?? videoFormats.at(-1)
+
+/** Starts recording the stage's view, as MP4 where the browser can, or stops and saves the recording. */
 export function toggleVideo(stage, name) {
   if (recorder) {
     recorder.stop()
     recorder = null
     return
   }
-  const parts = []
-  recorder = new MediaRecorder(stage.canvas.captureStream(30), { mimeType: 'video/webm' })
+  const parts = [], { mimeType, extension } = videoFormat(type => MediaRecorder.isTypeSupported(type))
+  recorder = new MediaRecorder(stage.canvas.captureStream(30), { mimeType })
   recorder.ondataavailable = event => parts.push(event.data)
   recorder.onstop = () => {
     if (savedVideo) URL.revokeObjectURL(savedVideo)
-    savedVideo = URL.createObjectURL(new Blob(parts, { type: 'video/webm' }))
-    save(savedVideo, `${name}.webm`)
+    savedVideo = URL.createObjectURL(new Blob(parts, { type: mimeType }))
+    save(savedVideo, `${name}.${extension}`)
   }
   recorder.start()
 }

@@ -5,6 +5,16 @@ import { loadedModel } from '/core3d/assets/models.js'
 import { bridges, groundPaint, heightAt, onFloor, railway, railwayAt, river, riverAt, seeded, sidingGap, towns, townSide, valleyAt } from './route.js'
 
 export const trackModel = { file: 'railway/track/model.glb', scale: 1 }
+/**
+ * How deep along the view the `near` parts of the track model, its rails, sleepers and fastenings, nine tenths of its
+ * triangles, are drawn; farther a strip with their picture from above, `far`, lies on the ballast in their place. The
+ * strip covers the sleepers, `from` and `to` across the track, just above their top, `height`.
+ */
+export const trackDetail = {
+  depth: 150,
+  near: ['Box020_Rail_mount_0', 'Box020_Railway_high_0', 'Box020_Rail_low_0'],
+  far: { name: 'far', image: 'railway/track/top.webp', from: -1.13, to: 1.31, height: .68 },
+}
 
 /** Metres between the points of the ground. */
 const landStep = 6
@@ -14,6 +24,7 @@ const landStep = 6
  */
 const water = { level: -.3, step: 4 }
 let materials = null
+let farTrack = null
 /** The materials all pieces of land share, made once. */
 function sharedMaterials() {
   if (!materials) {
@@ -30,6 +41,28 @@ function sharedMaterials() {
     })
   }
   return materials
+}
+
+/**
+ * The strip of the far track, a piece long, and its material, like those of the track model, which all have the same
+ * roughness, but with the picture from above; made once.
+ */
+function farTrackPart(model) {
+  if (!farTrack) {
+    const { image, from, to, height } = trackDetail.far
+    const geometry = new THREE.PlaneGeometry(to - from, railway.piece)
+    geometry.rotateX(-Math.PI / 2)
+    geometry.translate((from + to) / 2, height, 0)
+    const material = model.getObjectByProperty('isMesh', true).material.clone()
+    material.map = new THREE.TextureLoader().load(assets.models + image, map => {
+      map.colorSpace = THREE.SRGBColorSpace
+      // unblended, so the sleepers glint through the distance as the rails and sleepers themselves do
+      map.minFilter = THREE.NearestFilter
+      map.needsUpdate = true
+    })
+    farTrack = { geometry, material }
+  }
+  return farTrack
 }
 
 /** The ground from `from` to `to` in the same painted space, `from` at local z 0. */
@@ -117,10 +150,17 @@ function createTracks(from, to) {
   model.traverse(part => {
     if (!part.isMesh) return
     const instances = new THREE.InstancedMesh(part.geometry, part.material, placements.length)
+    instances.name = part.name
     placements.forEach((placement, i) => instances.setMatrixAt(i, placement.clone().multiply(part.matrixWorld)))
     instances.receiveShadow = true
     tracks.add(instances)
   })
+  const { geometry, material } = farTrackPart(model)
+  const far = new THREE.InstancedMesh(geometry, material, placements.length)
+  far.name = trackDetail.far.name
+  placements.forEach((placement, i) => far.setMatrixAt(i, placement))
+  far.receiveShadow = true
+  tracks.add(far)
   return tracks
 }
 
@@ -146,10 +186,12 @@ export function createLandPiece(from, to) {
   const group = new THREE.Group()
   const ground = createGround(from, to)
   const sampleGround = groundSampler(ground.geometry)
-  group.add(ground, createWater(from, to), createTracks(from, to), createTrees(from, to, 14))
+  const tracks = createTracks(from, to)
+  group.add(ground, createWater(from, to), tracks, createTrees(from, to, 14))
   return {
     group,
     ground,
+    tracks,
     heightAt: (x, z) => sampleGround(x, z - group.position.z),
     /** Frees what is its own: tracks and firs share geometry and materials between pieces. */
     dispose() {
@@ -162,4 +204,30 @@ export function createLandPiece(from, to) {
       })
     },
   }
+}
+
+const corner = new THREE.Vector3(), box = new THREE.Box3()
+
+/** How deep along `camera`'s view the nearest of `object` lies, in metres: the fog thickens with it, not with distance. */
+function nearestDepth(object, camera) {
+  if (box.setFromObject(object, false).isEmpty()) return Infinity
+  let nearest = Infinity
+  for (let i = 0; i < 8; i++) {
+    corner.set(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z)
+    nearest = Math.min(nearest, -corner.applyMatrix4(camera.matrixWorldInverse).z)
+  }
+  return nearest
+}
+
+/**
+ * The track as deep as it is seen: none past the end of the `fog`, where it would be drawn in the fog's colour alone on
+ * ground already of it, and its rails, sleepers and fastenings only as near as `trackDetail.depth`, past which they
+ * are less than a pixel wide and their picture on a strip shows them alike.
+ */
+export function showTracks(tracks, camera, fog) {
+  const depth = nearestDepth(tracks, camera)
+  tracks.visible = depth < fog.far
+  const near = depth < trackDetail.depth
+  for (const part of tracks.children)
+    part.visible = part.name === trackDetail.far.name ? !near : !trackDetail.near.includes(part.name) || near
 }

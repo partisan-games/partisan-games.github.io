@@ -1,7 +1,7 @@
 import Scene3D from '/core/Scene3D.js'
 import { createSun } from '/core3d/light.js'
 import { loadModel } from '/core3d/loaders.js'
-import { terrainFromHeightmap } from '/core3d/terrain/heightmap.js'
+import { terrainFromModel } from '/core3d/terrain/heightmap.js'
 import { createFlag } from '/core3d/geometry/index.js'
 import { wave } from '/core3d/ground.js'
 import { description as partisan, models as partisanModels } from '/core3d/actor/derived/ww2/Partisan.js'
@@ -21,7 +21,7 @@ export default class SpomeniciScene extends Scene3D {
     await requestModels([...partisanModels])
     this.addMesh(createSun({ intensity: 2 * Math.PI }))
 
-    const terrain = await terrainFromHeightmap({ file: 'yu-crop.png', heightFactor: 3, snow: false })
+    const terrain = await terrainFromModel({ file: 'nature/yu-crop-terrain/model.glb', heightmap: 'yu-crop.png', snow: false })
 
     const [kosmaj, kosovskaMitrovica, podgaric, kadinjaca, ilirskaBistrica] = await Promise.all(
       ['kosmaj', 'kosovska-mitrovica', 'podgaric', 'kadinjaca', 'ilirska-bistrica'].map(kind => loadModel(spomenici[kind].model)))
@@ -51,7 +51,8 @@ export default class SpomeniciScene extends Scene3D {
     // the partisan walks .7 m above the heightmap, as he always has
     const groundAt = (x, z, y) => world.groundAt(x, z, y) + .7
     this.addMesh(...solids)
-    leadCharacter(this, partisan, { z: 2, ...world, groundAt,
+    // born on the ground, as the body looks for it down from where it stands
+    leadCharacter(this, partisan, { z: 2, y: groundAt(0, 2), ...world, groundAt,
       input: { buttonDict: { attack: icons.shoot, jump: '' } }, view: { height: 1.6 } })
   }
 

@@ -4,7 +4,7 @@ import Tree, { trees } from '/core3d/actor/nature/Tree.js'
 import { overlap } from './town.js'
 import { groundAt } from './terrain.js'
 
-export const treeModels = [trees.oak.model, trees['burnt-oak'].model]
+export const treeModels = [trees.broadleaf.model, trees['burnt-oak'].model]
 export const openingPost = { x: .69, z: -.08, yaw: .22, pitch: .1 }
 
 // The western walls frame the relief column. The gable is the first landmark from the eastern wall.
@@ -16,9 +16,9 @@ const ruinSites = [
   { kind: 'stone-house', x: 19, z: 14, yaw: -1.02 },
 ]
 
-const yardOaks = [
-  { kind: 'oak', x: -8.8, z: -7.1, yaw: .7 },
-  { kind: 'oak', x: 8.5, z: 7.2, yaw: 2.4 },
+const yardTrees = [
+  { kind: 'broadleaf', x: -8.8, z: -7.1, yaw: .7 },
+  { kind: 'broadleaf', x: 8.5, z: 7.2, yaw: 2.4 },
 ]
 
 const burntOaks = [
@@ -47,22 +47,22 @@ export function placeRuins() {
 /** Keep trunks out of paths. The crowns can overhang the road and the player can walk under them. */
 export function placeTrees(taken, church) {
   const trees = []
-  for (const [sites, blocked] of [[yardOaks, [church]], [burntOaks, taken]])
+  for (const [sites, blocked] of [[yardTrees, [church]], [burntOaks, taken]])
     for (const site of sites) {
       const { x, z } = site
-      const radius = site.kind === 'oak' ? .55 : .4
+      const radius = site.kind === 'broadleaf' ? .55 : .4
       const trunk = { min: { x: x - radius, z: z - radius }, max: { x: x + radius, z: z + radius }, height: 3.2,
         base: groundAt(x, z) }
       if (blocked.some(plot => overlap(plot, trunk))) continue
-      trees.push({ mesh: place(new Tree(site.kind).mesh, site), footprint: trunk, inside: sites === yardOaks })
+      trees.push({ mesh: place(new Tree(site.kind).mesh, site), footprint: trunk, inside: sites === yardTrees })
     }
 
   return trees
 }
 
-/** Distant slopes use two shared batches, one for foliage and one for trunks. */
+/** Distant slopes share one batch for each part of the tree. */
 export function ridgeTrees() {
-  const source = new Tree('oak').mesh
+  const source = new Tree('broadleaf').mesh
   source.updateMatrixWorld(true)
   const transforms = [], colors = []
   const site = new Object3D()
