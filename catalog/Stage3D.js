@@ -5,6 +5,7 @@ import { ambLight, dirLight } from '/core3d/light.js'
 import { bodyBox, createOrbitControls } from '/core3d/helpers.js'
 import optimizeGeometry from '/core3d/assets/optimizeGeometry.js'
 import stageColors from './stageColors.js'
+import { giveMaps, takeMaps } from './untextured.js'
 import { zoomStep } from './scales.js'
 
 /** How far the floor reaches each way from the middle, in metres: far enough to see a plane fly on, land and stop. */
@@ -94,6 +95,17 @@ export default class Stage3D extends Scene3D {
     super({ disableEvents: true, showControls: false })
     this.previewPixelsPerMeter = previewPixelsPerMeter
     this.frameSize = frame
+    this.takenMaps = new Map()
+  }
+
+  /** Whether the models are seen without their pictures, in their materials' colours. */
+  get untextured() {
+    return Boolean(this.bare)
+  }
+
+  set untextured(bare) {
+    this.bare = bare
+    if (!bare) giveMaps(this.takenMaps)
   }
 
   handleResize() {
@@ -298,6 +310,7 @@ export default class Stage3D extends Scene3D {
 
   /** The stage, and over it what a block draws in front of everything, as a gun seen from its seat. */
   render() {
+    if (this.bare) takeMaps(this.scene, this.takenMaps)
     super.render()
     for (const child of this.children) child.renderOver?.(this.renderer, this.camera.aspect)
   }

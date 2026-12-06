@@ -98,7 +98,7 @@ const blockOf = ({ min, max, height, base = 0 }) => ({ x: (min.x + max.x) / 2, y
 const reliefLeaders = [
   { figure: resistanceFighter, look: variants.vuna },
   { figure: partisanLowpoly, look: variants.smedji },
-  { figure: resistanceFighter, look: variants.osnovna },
+  { figure: resistanceFighter, look: variants.smedja },
 ]
 
 export const yardDefenders = [
@@ -110,7 +110,7 @@ export const yardDefenders = [
   // two of the seven are women (owner, 2026-12-02)
   // a woman's rifle reaches a little further ahead than a man's, so she kneels a little further from the wall
   { figure: milka.description, post: { x: 1, z: .68, yaw: 0, inset: comradeInset + .1 } },
-  { figure: resistanceFighter, look: variants.indigo, post: { x: .66, z: -1, yaw: Math.PI / 2 } },
+  { figure: resistanceFighter, look: variants.crna, post: { x: .66, z: -1, yaw: Math.PI / 2 } },
   { figure: danica.description, post: { x: -1, z: -.62, yaw: Math.PI, inset: comradeInset + .1 } },
 ]
 
@@ -247,6 +247,7 @@ export default class DrvarScene extends Scene3D {
     return { ...figure, dress: mesh => {
       figure.dress?.(mesh)
       if (look) dressFighter(mesh, look.outfit, this.outfits, look.hatColor)
+      look?.dress?.(mesh)
     } }
   }
 

@@ -57,6 +57,8 @@ const partOf = id => shown.story.tuning.find(part => part.id === id)
  * older link names, and the weapon of the look chosen.
  */
 const chosenLooks = new Map(), chosenWeapons = new Map()
+/** Whether the 3D models are seen without their pictures: the look shown, clicked again, takes them off, as the weapon held is put down (owner). */
+let untextured = false
 function chosenAt(address) {
   const { kind, story, look, weapon } = find(address)
   if (address !== addressOf(kind, story)) {
@@ -133,7 +135,10 @@ async function show({ restart = false } = {}) {
   }
   // the same story made anew, for another look or weapon, keeps the view it had, so the actor does not jump
   const view = !restart && previous?.story === story ? previous.stage.view : null
-  if (story !== previous?.story) way = story.way ?? 1
+  if (story !== previous?.story) {
+    way = story.way ?? 1
+    untextured = false
+  }
   catalog.select(kind, story)
   const Stage = story.stage ?? Stage2D
   if (story.unavailable) {
@@ -152,6 +157,7 @@ async function show({ restart = false } = {}) {
     frame: frameOf(kind, story) })
   // a 3D block waits for its models
   await stage.init()
+  stage.untextured = untextured
   const block = await story.create(stage, way, look?.value, weapon?.value,
     Object.fromEntries(story.lookOptions?.map(option => [option.id, chosenOf(option).value]) ?? []))
   if (stage instanceof Stage2D) await stage.imagesLoaded()
@@ -205,7 +211,7 @@ const healthBar = ({ health }) => /* html */`
 const lookButtons = (story, current, weapon) => /* html */`
   <fieldset>
     <legend>${story.artViews ? 'Pogled' : 'Varijacije'}</legend>
-    ${(story.looks ?? []).map((look, index) => `<button data-look="${index}" aria-pressed="${look === current}">${look.name}</button>`).join('')}
+    ${(story.looks ?? []).map((look, index) => `<button data-look="${index}" aria-pressed="${look === current && !untextured}">${look.name}</button>`).join('')}
     ${optionsWith(story, weapon).map(option => `<select class="catalog-option" data-look-option="${option.id}" aria-label="${option.name}">
         <option value="" selected disabled hidden>${option.name}</option>
         ${option.choices.map(choice => `<option value="${choice.id}">${choice === chosenOf(option) ? '●' : '○'} ${choice.name}</option>`).join('')}
@@ -378,7 +384,14 @@ panel.addEventListener('click', event => {
   if ('hit' in button.dataset) return block.takeHit(block.health.maximum * hitShare)
   // another look or weapon is chosen on the story shown, at its own address
   if ('look' in button.dataset) {
-    chosenLooks.set(shown.story, shown.story.looks[button.dataset.look])
+    const look = shown.story.looks[button.dataset.look]
+    const bare = 'untextured' in shown.stage && look === shown.look && !untextured
+    if (untextured !== bare) {
+      untextured = bare
+      shown.stage.untextured = bare
+    }
+    if (look === shown.look) return drawPanel()
+    chosenLooks.set(shown.story, look)
     return show()
   }
   if ('weapon' in button.dataset) {

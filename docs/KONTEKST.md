@@ -94,7 +94,7 @@ Scena je [partizanska železnica](ISTORIJA.md#partizanska-železnica-19411944--p
 - **Voz** čine uskotračna lokomotiva, dva drvena zatvorena vagona i dve niske platforme sa borcima ([modeli](../core3d/actor/derived/Train.js)).
 - **Masa.** Svaki partizan ima svoju odeću i položaj: jedni stoje, drugi sede na sanducima ili na podu, neki leže, a gestovi (vikanje, aplauz, pesnica) dolaze retko i svakom u svoje vreme.
 - **Ukrcavanje.** Borci jedan po jedan izlaze iz mase na peronu i prelaze na platforme; kad se svi ukrcaju, voz napušta šumsku stanicu Oštrelj i odlazi na front.
-- **Pozdrav.** Kad voz krene, svi koji ostaju na stanici ustaju i salutiraju mu, svako u svoj trenutak i svojim tempom, neko kraće ([IG-50](PLAN.md#ig-50)). Ko drži pušku, prvo je spusti na zemlju kraj sebe, jer pokreta za stavljanje puške na leđa nema. Posle pozdrava svi ostaju da stoje dok voz odlazi i viču za njim (vlasnik).
+- **Pozdrav.** Kad voz krene, svi koji ostaju na stanici ustaju i salutiraju mu, svako u svoj trenutak i svojim tempom, neko kraće. Ko drži pušku, prvo je spusti na zemlju kraj sebe, jer pokreta za stavljanje puške na leđa nema. Posle pozdrava svi ostaju da stoje dok voz odlazi i viču za njim (vlasnik).
 - **Kamera** su oči borca koji kasni: stoji ispred lokomotive, desno od nje, kao na fotografiji prve partizanske lokomotive, pa se istom stranom penje na peron, koji počinje uz lokomotivu, do drugova koji počinju ukrcavanje na platforme odmah iza nje. Tu staje i okreće se za vozom koji odlazi, a masa maše; posle nekoliko desetina metara slika prelazi na njega za topom na zadnjoj platformi, okrenutim napred levo.
 - **Uvod i zadatak.** Prozor sa zadatkom dolazi na kraju uvoda, preko tog pogleda iz voza, a posle njega borba počinje odmah, bez poruke (vlasnik); ko je uvod jednom odgledao do kraja može ga posle preskočiti dugmetom, i posle zatvaranja stranice, jer se to pamti u pregledaču (vlasnik).
 
@@ -124,7 +124,7 @@ Raspored, vožnja i kamera su u [sceni](../scenes/ostrelj/Main.js) ([fotografije
 - **Potok.** Posle dubokog useka pruga prelazi potok preko drvenog mosta na kozlovima, sa vodom u jarku ispod.
 - **Avion.** Kad voz krene sa stanice za vodu, nemački Bf 109 E-3 dolazi niz prugu i mitraljira platforme, prolaz za prolazom, dok ga igrač ne obori ili voz ne stigne na front (vlasnik); oboren se dimi, pada i gori ([napad](../scenes/ostrelj/AirAttack.js)). Pogađa ga samo top, ne borci. Puca iz dva mitraljeza MG 17 i dva topa MG FF, pravom brzinom i sa pravom municijom ([naoružanje](NAORUZANJE-AVIONA.md)); od metaka koji pogode voz, jedan od pedeset pogodi borca na otvorenoj platformi, pa padne otprilike jedan borac po prolazu (procena).
 - **Ishod.** Igrač gubi kad padne on ili svi borci, a pobeđuje kad voz stigne na front kod Bihaća, usred Bihaćke operacije (novembar 1942), nezavisno od igre Bihać (vlasnik). Pobeda kaže koliko je boraca stiglo i koliko je neprijatelja palo, bez bodova.
-- **Prizor.** Nivo je leti, danju, sa izmaglicom kao u uvodu; u nivou likovi istog modela nose sva njegova lica pre nego što se neko ponovi, a iste pokrete likovi ne počinju zajedno ([IG-50](PLAN.md#ig-50)).
+- **Prizor.** Nivo je leti, danju, sa izmaglicom kao u uvodu; u nivou likovi istog modela nose sva njegova lica pre nego što se neko ponovi, a iste pokrete likovi ne počinju zajedno.
 
 ## Franjo Kluz
 

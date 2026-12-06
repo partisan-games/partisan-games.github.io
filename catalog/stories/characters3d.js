@@ -130,34 +130,18 @@ const snowSavoLook = {
   value: { ...savaPixel({ 'army.green': 'partisan-lowpoly/savo-pixel-art/uniform-snow-back.webp',
     'navy.blue': 'partisan-lowpoly/savo-pixel-art/trousers-snow.webp' }), outfit: { avocado: variants.snezna.outfit.avocado } },
 }
-/** The worker's pixel art clothes, the maps of his materials but his face, which is chosen apart (owner, 2026-12-03). */
-const workerPixelLooks = [
-  { id: 'pixel-art', name: 'Pixel art', uniform: workerClothes, value: { pixelMaps: {
-    'mat_11-27373E00.jpg': 'resistance-fighter/worker-cap-star/pixel-art.webp',
-    'mat_14-color_0.467440-0.467440-0.467440.jpg': 'resistance-fighter/crni-pixel-art/nape.webp',
-    'mat_15-27374EA0.jpg': 'resistance-fighter/crni-pixel-art/shirt.webp',
-    'mat_9-27375500.jpg': 'resistance-fighter/crni-pixel-art/trousers.webp',
-  } } },
-  { id: 'braon-pixel-art', name: 'Braon · Pixel art', uniform: { ...partisanMixed, name: 'Braon košulja, tamne pantalone i radnička kapa' },
-    value: { pixelMaps: {
-      'mat_11-27373E00.jpg': 'resistance-fighter/brka-pixel-art/cap.webp',
-      'mat_14-color_0.467440-0.467440-0.467440.jpg': 'resistance-fighter/crni-pixel-art/nape.webp',
-      'mat_15-27374EA0.jpg': 'resistance-fighter/brka-pixel-art/shirt.webp',
-      'mat_9-27375500.jpg': 'resistance-fighter/brka-pixel-art/trousers.webp',
-    } } },
-]
 /** The partisan infantry looks by their clothes alone, as the gun is chosen apart from them. */
 const outfitNames = {
-  strelac: 'Braon', smedji: 'Braon bluza', mitraljezac: 'Teget pantalone', vuna: 'Vunena košulja',
-  osnovna: 'Osnovna', indigo: 'Plava košulja',
-  oker: 'Oker košulja', teget: 'Teget košulja', ciglasti: 'Crvenkasta košulja',
-  zelenkasti: 'Zelenkasta košulja', snezna: 'Snežna',
+  strelac: 'Braon', smedji: 'Braon bluza', mitraljezac: 'Teget pantalone', vuna: 'Braon',
+  crna: 'Pixel art', smedja: 'Smeđa · Pixel art',
+  oker: 'Oker', teget: 'Teget', ciglasti: 'Crvenkasta',
+  zelenkasti: 'Zelenkasta', snezna: 'Snežna',
 }
 /** `outfit` without a worker's face, which is chosen apart. */
 const withoutFace = outfit => Object.fromEntries(Object.entries(outfit).filter(([slot]) => slot !== workerFace.slot))
 /** The partisan infantry look `id` as the clothes alone, without the gun it was drawn with nor a worker's face. */
-const clothesOf = (id, { outfit, hatColor, dress }) => ({ id, name: outfitNames[id],
-  value: { outfit: outfit && workerFace.slot in outfit ? withoutFace(outfit) : outfit, hatColor, dress } })
+const clothesOf = (id, { outfit, hatColor, dress, pixelMaps }) => ({ id, name: outfitNames[id],
+  value: { outfit: outfit && workerFace.slot in outfit ? withoutFace(outfit) : outfit, hatColor, dress, pixelMaps } })
 
 const { rifle, berthier, mg, mp40 } = infantryWeapons
 /** The guns a partisan holds in any of his clothes, each named for the gun. */
@@ -943,9 +927,8 @@ async function createWorker(stage, way, clothes = {}, weapon = rifle, { face, id
 const workerFighter = {
   ...worker, name: resistanceFighter.name, game: resistanceFighter.game,
   catalogGroup: resistanceFighter.catalogGroup,
-  // pixel art first, as his default look (owner)
-  looks: (([pixelArt, ...pixelLooks]) => [pixelArt, ...resistanceFighter.looks.slice(1), ...pixelLooks])(
-    workerPixelLooks.map(look => ({ ...look, block: resistanceFighter.block }))),
+  // pixel art first, as his default look, and his own camouflage left out (owner)
+  looks: resistanceFighter.looks.slice(1).map(look => ({ ...look, block: resistanceFighter.block })),
   lookOptions: [workerFaces, idleOption(workerModule.description.animDict.idle)],
   weapons: [guns.rifle, guns.berthier, guns.mp40, pipe, bareHands],
   create: createWorker,

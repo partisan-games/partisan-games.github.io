@@ -69,7 +69,7 @@ Sve tehnike kojima industrija crta daleke predmete jeftinije; ocena važi za ova
 - **Pozadina umesto geometrije**: panorama horizonta, naslikane planine na valjku ili kupoli, slojevi sa paralaksom; teren u daljini kao prosta mreža sa upečenom bojom.
 - **Detalj upečen u teksturu**: sitan oblik kao mapa normala ili paralakse umesto trouglova.
 - **Teren po daljini**: geomipmapping, clipmap ili CDLOD, mreža ređa što je dalje; ovde sažet model terena (Izmereno u scenama).
-- **Učitavanje po delovima sveta**: daleki delovi kao posrednici dok se ne učitaju [19]; vodi [MO-09](PLAN.md#mo-09).
+- **Učitavanje po delovima sveta**: daleki delovi kao posrednici dok se ne učitaju [19]; u [Kraljevu](../scenes/kraljevo/Main.js) modeli pre Starta padaju sa 9,4 MB na 8,0–8,6 MB, jer likovi sa animacijama (6,3 MB) i dalje dolaze pre Starta; ostale igre vodi [EN-02](PLAN.md#en-02).
 - **Virtuelna geometrija (Nanite, mesh shaderi)**: mreža u grozdovima koje kartica sama bira po daljini; traži WebGPU i compute, pa za WebGL ovog projekta otpada.
 - **Tačke i Gaussian splatting**: daleki predmet kao oblak tačaka; za snimljene prostore, ne za naše modele.
 

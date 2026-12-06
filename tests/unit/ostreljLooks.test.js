@@ -13,7 +13,7 @@ test('every man at Oštrelj wears a look of the partisans', () => {
 
 test('a man at Oštrelj makes his gesture, and salutes, for as long as its clip lasts', () => {
   for (const [pose, { gesture }] of Object.entries(poses)) {
-    const { animDict } = figureOf({ look: 'osnovna' }, pose)
+    const { animDict } = figureOf({ look: 'smedja' }, pose)
     const clips = [...new Set(Object.values(animDict))].map(name => new AnimationClip(name, 2.5, []))
     const lengths = clipLengths(clips, animDict)
     assert.equal(lengths.salute, 2.5, pose)

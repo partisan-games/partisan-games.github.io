@@ -19,19 +19,19 @@ test('a prisoner in the catalog, his face on the worker, crouches, rests and pee
   const worker = ww2.find(({ id }) => id === 'radnik-3d')
   const faces = worker.lookOptions.find(({ id }) => id === 'face').choices
   assert.deepEqual(faces.map(({ name }) => name), ['Osnovno', 'Brka', 'Ilija', 'Petar', 'Jovan'])
-  const clothes = worker.looks.find(({ id }) => id === 'indigo')
+  const clothes = worker.looks.find(({ id }) => id === 'vuna')
 
   const objects = [], controllers = []
   const stage = { add: (...items) => objects.push(...items), controllers, session: { scope: { add() {} } } }
   const body = await worker.create(stage, 1, clothes.value, 'pipe', { face: faces[2].value })
   const [, view] = objects
-  // Ilija, in the blue shirt Petar wears in his level
+  // Ilija, in the wool shirt he wears in his level
   const maps = new Map()
   view.mesh.traverse(part => {
     if (part.isSkinnedMesh) maps.set(part.material.name, part.material.map?.name)
   })
   assert.ok(maps.get('mat_12-27374460.jpg').endsWith('/prisoners-pixel-art/ilija.webp'))
-  assert.ok(maps.get('mat_15-27374EA0.jpg').endsWith('/indigo-work-shirt.jpg'))
+  assert.ok(maps.get('mat_15-27374EA0.jpg').endsWith('/brown-wool-shirt.jpg'))
   assert.equal(body.size.height, 1.8, 'of the worker\'s build, as a face changes only the face')
   assert.equal(view.mesh.scale.y, view.mesh.scale.x)
   const live = seconds => {

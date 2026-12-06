@@ -29,11 +29,12 @@ const prisonerOutfit = (man, clothes = {}) =>
 
 /**
  * The three men who break out with the player, each with his own face and proportions, in clothes of the worker's
- * variations (owner, 2026-12-03): Ilija in the wool shirt, Petar in the blue one, Jovan in the worker's own.
+ * variations (owner, 2026-12-03): Ilija in the wool shirt, Petar in the worker's
+ * pixel art one, as the blue one is no more (owner, 2026-12-06), Jovan in the worker's own.
  */
 export const prisonerLooks = [
   { name: 'Ilija', height: 1.70, breadth: 1.09, outfit: prisonerOutfit('ilija', variants.vuna.outfit) },
-  { name: 'Petar', height: 1.82, breadth: .94, outfit: prisonerOutfit('petar', variants.indigo.outfit) },
+  { name: 'Petar', height: 1.82, breadth: .94, outfit: prisonerOutfit('petar', variants.crna.pixelMaps) },
   { name: 'Jovan', height: 1.76, breadth: 1, outfit: prisonerOutfit('jovan') },
 ]
 /** The prisoners' faces, which other men in the worker's clothes can wear too. */

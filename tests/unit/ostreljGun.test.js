@@ -178,7 +178,7 @@ test('as the train sets out, everyone staying at the station salutes it, each at
   const starts = new Map()
   // a body as the scene makes it, its actions as long as its clips; only the clips are stand-ins
   const man = (pose, gun = null) => {
-    const { animDict } = figureOf({ look: 'osnovna' }, pose)
+    const { animDict } = figureOf({ look: 'smedja' }, pose)
     const clips = [...new Set(Object.values(animDict))].map(name => new THREE.AnimationClip(name, 2, []))
     const body = new Character({ x: 3, z: 4, groundAt: () => .5, actions: clipLengths(clips, animDict) })
     body.pose = pose
