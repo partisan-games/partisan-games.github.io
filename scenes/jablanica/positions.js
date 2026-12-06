@@ -25,7 +25,7 @@ export const positions = [
     womanAtPost(zora),
   ] },
   { x: -6.5, z: -1.8, cover: 'stone', fighters: [
-    variants.crna,
+    variants.plava,
     variants.strelac,
   ] },
   { x: 4.8, z: -2.6, cover: 'logs', fighters: [

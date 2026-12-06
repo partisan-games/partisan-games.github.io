@@ -34,7 +34,7 @@ const prisonerOutfit = (man, clothes = {}) =>
  */
 export const prisonerLooks = [
   { name: 'Ilija', height: 1.70, breadth: 1.09, outfit: prisonerOutfit('ilija', variants.vuna.outfit) },
-  { name: 'Petar', height: 1.82, breadth: .94, outfit: prisonerOutfit('petar', variants.crna.pixelMaps) },
+  { name: 'Petar', height: 1.82, breadth: .94, outfit: prisonerOutfit('petar', variants.plava.pixelMaps) },
   { name: 'Jovan', height: 1.76, breadth: 1, outfit: prisonerOutfit('jovan') },
 ]
 /** The prisoners' faces, which other men in the worker's clothes can wear too. */

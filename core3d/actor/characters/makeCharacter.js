@@ -15,7 +15,7 @@ export function makeCharacterBody(mesh, animDict, settings, options) {
  * and what it hits;
  * `impactAt` is the view's query for a bullet's mark on the world, and `ground` what its steps sound on.
  */
-export default function makeCharacter({ model, animDict, firearm, twoHandedWeapon, rightHandWeapon, attackSound, attackProfile, flame, cannonFlash, raise, deathPose, dress, partMotion, body: settings },
+export default function makeCharacter({ model, animDict, firearm, twoHandedWeapon, rightHandWeapon, attackSound, attackProfile, flame, cannonFlash, raise, clipRaise, deathPose, dress, partMotion, body: settings },
   { impactAt, ground, ...options } = {}) {
   const mesh = loadedModel(model)
   const animations = aimedAnimations(mesh.userData.animations ?? [], animDict)
@@ -24,7 +24,7 @@ export default function makeCharacter({ model, animDict, firearm, twoHandedWeapo
   const gun = firearm && firearmOf(firearm)
   const body = makeCharacterBody(mesh, animDict, settings,
     { ...crouch && { crouch: true }, ...gun && { gun, blowsAt: shotMoments(animations, animDict) }, ...options })
-  const view = new CharacterModel(body, { mesh, animations, animDict, attackSound, attackProfile, flame, cannonFlash, raise, deathPose, impactAt, partMotion, ground,
+  const view = new CharacterModel(body, { mesh, animations, animDict, attackSound, attackProfile, flame, cannonFlash, raise, clipRaise, deathPose, impactAt, partMotion, ground,
     twoHandedWeapon, rightHandWeapon })
   dress?.(view.mesh)
   // an imported figure splits a material into hundreds of runs, each a draw of its own

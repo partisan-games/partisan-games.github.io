@@ -559,7 +559,7 @@ test('the worker uses his rifle model with the pixel-art maps in the existing UV
   const { default: makeCharacter } = await import('/core3d/actor/characters/makeCharacter.js')
   const { description } = await import('/core3d/actor/derived/ww2/ResistanceFighter.js')
   const story = ww2.find(({ id }) => id === 'radnik-3d')
-  const look = story.looks.find(({ id }) => id === 'crna')
+  const look = story.looks.find(({ id }) => id === 'plava')
   assert.equal(story.weapons[0].id, 'kar98k')
   const objects = []
   const stage = { add: (...items) => objects.push(...items), session: { scope: { add() {} } } }

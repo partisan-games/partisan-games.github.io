@@ -7,7 +7,8 @@ import { DoubleSide, MathUtils, NearestFilter, NearestMipmapLinearFilter } from 
 import Stage3D from '../Stage3D.js'
 import dressFighter from '/core3d/actor/characters/dressFighter.js'
 import soldierDress from '/core3d/actor/characters/soldierDress.js'
-import { variants, regular, infantryWeapons, workerFace } from '/core3d/actor/derived/ww2/partisanLooks.js'
+import { variants, regular, infantryWeapons, workerFace, workerCapSlot, workerCaps } from '/core3d/actor/derived/ww2/partisanLooks.js'
+import { dressWorkerCap } from '/core3d/actor/derived/ww2/WorkerCap.js'
 import { clipFor } from '/core3d/actor/characters/fall.js'
 import { italianBranches, italianFaces, italianKits, italianSoldier, italianWeapons } from '/core3d/actor/derived/ww2/italianLooks.js'
 import { poseSurrender, surrenderArms } from '/core3d/actor/characters/surrenderPose.js'
@@ -133,15 +134,16 @@ const snowSavoLook = {
 /** The partisan infantry looks by their clothes alone, as the gun is chosen apart from them. */
 const outfitNames = {
   strelac: 'Braon', smedji: 'Braon bluza', mitraljezac: 'Teget pantalone', vuna: 'Braon',
-  crna: 'Pixel art', smedja: 'Smeđa · Pixel art',
+  plava: 'Pixel plava', smedja: 'Pixel smeđa',
   oker: 'Oker', teget: 'Teget', ciglasti: 'Crvenkasta',
   zelenkasti: 'Zelenkasta', snezna: 'Snežna',
 }
-/** `outfit` without a worker's face, which is chosen apart. */
-const withoutFace = outfit => Object.fromEntries(Object.entries(outfit).filter(([slot]) => slot !== workerFace.slot))
-/** The partisan infantry look `id` as the clothes alone, without the gun it was drawn with nor a worker's face. */
+/** `maps` without a worker's face and cap, which are chosen apart; the same maps if they have neither, as a look is known by them. */
+const withoutHead = maps => !maps || !(workerFace.slot in maps || workerCapSlot in maps) ? maps
+  : Object.fromEntries(Object.entries(maps).filter(([slot]) => slot !== workerFace.slot && slot !== workerCapSlot))
+/** The partisan infantry look `id` as the clothes alone, without the gun it was drawn with nor a worker's face and cap. */
 const clothesOf = (id, { outfit, hatColor, dress, pixelMaps }) => ({ id, name: outfitNames[id],
-  value: { outfit: outfit && workerFace.slot in outfit ? withoutFace(outfit) : outfit, hatColor, dress, pixelMaps } })
+  value: { outfit: withoutHead(outfit), hatColor, dress, pixelMaps: withoutHead(pixelMaps) } })
 
 const { rifle, berthier, mg, mp40 } = infantryWeapons
 /** The guns a partisan holds in any of his clothes, each named for the gun. */
@@ -888,6 +890,31 @@ const workerFaces = faceOption([
   }),
 ])
 
+/** The looks of the worker's cap, chosen apart from his clothes, as his face is (owner, 2026-12-06). */
+const workerCapOption = { id: 'cap', name: 'Kapa',
+  choices: Object.entries(workerCaps).map(([id, { name }]) => ({ id, name, value: id })) }
+/**
+ * The worker's cap, a part of his model, as an accessory: taken off, it is put back where it was.
+ */
+const workerCapAccessory = accessory('kapa', 'Kapa', [], mesh => {
+  if (!mesh.userData.cap) {
+    let cap
+    mesh.traverse(part => {
+      if (part.isMesh && part.material.name === workerCapSlot) cap = part
+    })
+    mesh.userData.cap = { cap, parent: cap.parent }
+  }
+  const { cap, parent } = mesh.userData.cap
+  parent.add(cap)
+  return cap
+})
+/** The worker's `clothes` in his cap of `workerCaps`, which he wears as an accessory. */
+const withCap = (clothes, cap) => ({ ...clothes, dress(mesh, textures) {
+  clothes.dress?.(mesh, textures)
+  dressWorkerCap(mesh, cap, textures)
+  wearAccessory(mesh, workerCapAccessory)
+} })
+
 /** The worker's `clothes` with his `face` of `workerFaces`. */
 function withFace(clothes, face) {
   if (clothes.pixelMaps) return pixelOutfitLook({ ...clothes.pixelMaps, [workerFace.slot]: face.pixel }).value
@@ -906,8 +933,9 @@ function dressWorker(stage, mesh, clothes) {
  * A worker of the resistance in `clothes`, with his `face`, holding `weapon`: bare hands, the pipe or a partisan gun.
  * One with a prisoner's face and the pipe moves as that man in his level.
  */
-async function createWorker(stage, way, clothes = {}, weapon = rifle, { face, idle } = firstChoices([workerFaces])) {
-  const dressed = withFace(clothes, face)
+async function createWorker(stage, way, clothes = {}, weapon = rifle,
+  { face, idle, cap } = firstChoices([workerFaces, workerCapOption])) {
+  const dressed = withCap(withFace(clothes, face), cap)
   if (face.prisoner !== undefined && weapon === 'pipe') return createPrisoner(stage, face.prisoner, dressed)
   if (weapon === 'unarmed' || weapon === 'pipe') {
     const { body, view } = await makeWorker(stage, weapon, idle)
@@ -929,7 +957,8 @@ const workerFighter = {
   catalogGroup: resistanceFighter.catalogGroup,
   // pixel art first, as his default look, and his own camouflage left out (owner)
   looks: resistanceFighter.looks.slice(1).map(look => ({ ...look, block: resistanceFighter.block })),
-  lookOptions: [workerFaces, idleOption(workerModule.description.animDict.idle)],
+  lookOptions: [workerFaces, workerCapOption, idleOption(workerModule.description.animDict.idle)],
+  accessories: [workerCapAccessory],
   weapons: [guns.rifle, guns.berthier, guns.mp40, pipe, bareHands],
   create: createWorker,
 }
@@ -1062,15 +1091,6 @@ const lowpolyFaceOptions = [jaegerUnits, faceOption([
   { id: 'prvobitno', name: 'Prvobitno' },
   { id: 'mladji', name: 'Mlađi', value: true },
 ])]
-const lowpolyPhotoMaps = {
-  feldgrau: { 'mat_0-1507eda0.jpg': 'german-lowpoly/feldgrau/uniform-face-1943.webp' },
-  splittertarn: { 'mat_0-1507eda0.jpg': 'german-lowpoly/splittertarn/uniform-face-1943.webp' },
-  snow: { 'mat_0-1507eda0.jpg': 'german-lowpoly/snow/uniform-face-1943.webp' },
-}
-const lowpolyPhotoDresses = {
-  splittertarn: soldierDress(lowpolyPhotoMaps.splittertarn)(),
-  snow: soldierDress(lowpolyPhotoMaps.snow)(),
-}
 const ww2Stories = [
   germanHeavyInfantry,
   germanRifleman,
@@ -1080,13 +1100,13 @@ const ww2Stories = [
       // his pixel art cloth in the Wehrmacht's standard feldgrau, RAL 6006, the first he is seen in (owner, 2026-12-03)
       { id: 'feldgrau', name: 'Feldgrau', uniform: jaegerGefreiter, value: {
         dressOf: ({ face, ...choices }) => germanLowpolyModule.dressOf({ ...choices,
-          face: face ? lowpolyPhotoMaps.feldgrau : undefined }),
+          face: face ? germanLowpolyModule.youngFaces.feldgrau : undefined }),
       } },
       { id: 'maskirna', name: 'Maskirna', uniform: jaegerSplinter, value: {
-        dressOf: ({ face }) => face ? lowpolyPhotoDresses.splittertarn : germanLowpolyModule.splinterDress,
+        dressOf: ({ face }) => face ? germanLowpolyModule.youngSplinterDress : germanLowpolyModule.splinterDress,
       } },
       { id: 'zimska', name: 'Zimska', uniform: jaegerSnow, value: {
-        dressOf: ({ face }) => face ? lowpolyPhotoDresses.snow : germanLowpolyModule.snowDress,
+        dressOf: ({ face }) => face ? germanLowpolyModule.youngSnowDress : germanLowpolyModule.snowDress,
       } },
     ],
     lookOptions: lowpolyFaceOptions,

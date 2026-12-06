@@ -171,7 +171,7 @@ export const ostrelj = {
   bank: { foot: 9, top: 32, rise: 5 },
   riders: [
     [{ look: 'strelac', along: .15, side: -1 }, { look: 'vuna', along: .35, side: 1, pose: 'sit' },
-      { woman: 'zora', along: .6, side: -1, turn: .5 }, { look: 'crna', along: .85, side: 1, turn: -.4, pose: 'ground' }],
+      { woman: 'zora', along: .6, side: -1, turn: .5 }, { look: 'plava', along: .85, side: 1, turn: -.4, pose: 'ground' }],
     // the last wagon's men, behind the gun, out of its fire: one rides at the back, the other is its `loader`
     [{ look: 'smedji', along: .88, side: 1, pose: 'sitGun' }, { look: 'mitraljezac', along: .68, side: -1, turn: -.3, loader: true }],
   ],

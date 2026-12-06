@@ -22,6 +22,8 @@ import Tree, * as treeModule from '/core3d/actor/nature/Tree.js'
 import Train, * as trainModule from '/core3d/actor/derived/Train.js'
 import Ship, * as shipModule from '/core3d/actor/derived/ww2Ships.js'
 import PartisanCap, * as capModule from '/core3d/actor/derived/ww2/PartisanCap.js'
+import WorkerCap, * as workerCapModule from '/core3d/actor/derived/ww2/WorkerCap.js'
+import { workerCaps } from '/core3d/actor/derived/ww2/partisanLooks.js'
 import GrenadeProp, * as grenadeModule from '/core3d/actor/GrenadeProp.js'
 import { grenadeModels } from '/core3d/actor/GrenadeModel.js'
 import WeaponProp, * as weaponPropModule from '/core3d/actor/WeaponProp.js'
@@ -312,6 +314,20 @@ const partisanCap = {
   },
 }
 
+/** The worker's cap on its own, in every look of it his variations wear (owner, 2026-12-06). */
+const workerCap = {
+  id: 'radnicka-kapa', name: 'Radnička kapa', game: 'Katalog', block: workerCapModule, stage: Stage3D,
+  catalogGroup: ['Scenografija', 'Predmeti'],
+  // pixel art first, the default (owner)
+  looks: Object.entries(workerCaps).map(([id, { name }]) => ({ id, name, value: id })),
+  create: async(stage, _way, look = 'pixel-art') => {
+    await requestModels(workerCapModule.models)
+    const block = new WorkerCap(look)
+    stage.add(block)
+    return block
+  },
+}
+
 /**
  * Other models of guns and grenades the games have, each an item of its own (owner, 2026-12-03); no character holds them.
  * The PS1 MP40 lies on its side, its barrel along +x and its magazine down along +z.
@@ -361,4 +377,4 @@ const grenades = [
   },
 }))
 
-export const props = [...camp, church, milutin, partisanCap, ...guns, ...grenades, sandbags, ...sandbagWalls, ...lineCovers, barricade, ...barriers, wireFence, facadeHouse, ...town, ...debris, ...trees, ...ruins, ...reserveRuins, ...spomenici, ...village, ...trains, ...ships, ...guns3d]
+export const props = [...camp, church, milutin, partisanCap, workerCap, ...guns, ...grenades, sandbags, ...sandbagWalls, ...lineCovers, barricade, ...barriers, wireFence, facadeHouse, ...town, ...debris, ...trees, ...ruins, ...reserveRuins, ...spomenici, ...village, ...trains, ...ships, ...guns3d]

@@ -150,17 +150,19 @@ export function modelSize(mesh) {
  * thud of a hit or a landing, sparks where a shot ends, the `flame` of its attack and the flash of each shot at the
  * muzzle of the gun in its hands or, for a gun's barrel, the `cannonFlash` at its `muzzle` (a point of the model) or
  * its `muzzleNode` (a part named so). A model
- * whose feet sink below its soles is drawn `raise` metres higher; dead, an `intact` one, as a gun whose crew has
+ * whose feet sink below its soles is drawn `raise` metres higher, or, in a clip of `clipRaise` (by its key of
+ * `animDict`), so many metres, the clips playing blended by their weights; dead, an `intact` one, as a gun whose crew has
  * fallen, stays as it stands. It only reads the body.
  */
 export default class CharacterModel {
   constructor(body, { mesh, animations = mesh.userData.animations ?? [], animDict = {}, twoHandedWeapon,
-    rightHandWeapon, attackSound, attackProfile = 'rifle', flame = null, cannonFlash = null, raise = 0, deathPose = null,
+    rightHandWeapon, attackSound, attackProfile = 'rifle', flame = null, cannonFlash = null, raise = 0, clipRaise = {},
+    deathPose = null,
     impactAt = () => null, partMotion, ground = 'gravel' }) {
     this.body = body
     this.lastSwing = null
     this.sinceSwing = Infinity
-    Object.assign(this, { raise, flameKind: flame, impactAt, deathPose })
+    Object.assign(this, { raise, clipRaise, flameKind: flame, impactAt, deathPose })
     this.bounds = new Box3()
     this.mesh = animations.length ? clone(mesh) : mesh.clone()
     if (cannonFlash) {
@@ -215,9 +217,20 @@ export default class CharacterModel {
 
   place() {
     const { body, mesh } = this
-    mesh.position.set(body.x, body.feet + this.raise, body.z)
+    mesh.position.set(body.x, body.feet + this.lift(), body.z)
     // the model faces -z, the body +x at yaw 0
     mesh.rotation.set(0, body.yaw - Math.PI / 2, 0, 'YXZ')
+  }
+
+  /** How much higher than the body's feet the model is drawn now, by the clips playing. */
+  lift() {
+    let lift = 0, weights = 0
+    for (const [key, action] of Object.entries(this.actions)) {
+      const weight = action.isRunning?.() ? action.getEffectiveWeight() : 0
+      lift += weight * (this.clipRaise[key] ?? this.raise)
+      weights += weight
+    }
+    return weights ? lift / weights : this.raise
   }
 
   /** The clip of what the body does now, or the one playing when it has none for that. */

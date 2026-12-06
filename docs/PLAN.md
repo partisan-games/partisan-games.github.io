@@ -60,7 +60,6 @@ Pre novih igara, posle olakšanja i učitavanja po potrebi, jer ti poslovi menja
 
 - [ ] Claude: pregledati zajednički kod (`core/`, `core3d/`, `ui/`, `catalog/`) prema [ARHITEKTURA](ARHITEKTURA.md): da li se dokument i kod slažu, dupliran kod na tri i više mesta, mrtav kod, delovi koji rade dva posla, preskočeni ili zastareli testovi, izuzeci u ESLint-u.
 - [x] Claude: likovi koji nose istu kapu nose je kao zajednički dodatak (vlasnik), kao Peko i pop Vlado partizansku kapu u svojoj varijaciji, a ne kao deo svog modela.
-- [ ] Claude: kapa Radnika kao poseban predmet (vlasnik): njeni trouglovi (materijal `mat_11-27373E00.jpg` u [modelu](../assets/models/character/soldier/resistance-fighter/model.fbx)) izdvajaju se u zaseban model koji Radnik nosi kao zajednički dodatak, kao [partizansku kapu](../core3d/actor/derived/ww2/PartisanCap.js), sa svim izgledima kape koje njegove varijacije koriste ([partisanLooks](../core3d/actor/derived/ww2/partisanLooks.js)): osnovnom, pixel art sa zvezdom, smeđom i obojenim kapama; u katalogu kao predmet sa tim varijacijama. Gotovo kad kapa u svakom pokretu sedi kao pre, na snimcima iz kataloga pre i posle.
 - [ ] Claude: ono što jasno proizlazi iz pravila ispraviti odmah, sa testovima po [TESTING](TESTING.md); veće prepravke upisati kao zasebne stavke ovog plana, sa razlogom i cenom.
 - [ ] Gotovo kad: ARHITEKTURA opisuje stvarni kod, `npm run verify` prolazi, a spisak preostalog duga je u planu.
 
@@ -69,7 +68,6 @@ Pre novih igara, posle olakšanja i učitavanja po potrebi, jer ti poslovi menja
 
 Obim je korišćenje već nacrtanih lica iz [kataloga](../catalog/stories/characters3d.js), bez novog crtanja. Neprihvaćeno [lice oficira sa brkovima](../assets/images/sources/nemci/ss-officer-face-02/README.md) ostaje sačuvano, ali se ne koristi u igrama kao odobren izgled.
 
-- [ ] Claude: dovršiti korišćenje gotovih lica u igrama, uključujući dodatna lica koja su još samo u katalogu; raspodelu sprovesti redom, sva lica modela pre ponavljanja ([ART](ART.md#3d)). Za izbor i mape polaziti od postojećih kataloških podataka, [partisanLooks](../core3d/actor/derived/ww2/partisanLooks.js), [Chetnik](../core3d/actor/derived/ww2/Chetnik.js), [ChetnikSubara](../core3d/actor/derived/ww2/ChetnikSubara.js), [ssRiflemanLook](../core3d/actor/derived/ww2/ssRiflemanLook.js), [ssGunnerLook](../core3d/actor/derived/ww2/ssGunnerLook.js) i [GermanLowpoly](../core3d/actor/derived/ww2/GermanLowpoly.js). Već povezano ne prepravljati bez potrebe.
 - [ ] Claude: proveriti izbor svih pripremljenih lica i vraćanje prvobitnog kroz postojeće uniforme, oznake i oružja, učitavanje mapa i pokret glave. Sačuvati istu odeću, šubare i kape, opremu, modele, kosture i klipove; provere prema [dozvolama](DOCS.md).
 
 <a id="ig-42"></a>

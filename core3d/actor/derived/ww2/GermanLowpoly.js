@@ -43,5 +43,13 @@ export const splinterDress = uniformDress(picture('splittertarn'))
 /** His figure in the white winter cover over his whole uniform, without badges, for levels with snow (owner, 2026-12-03). */
 export const snowDress = uniformDress(picture('snow'))
 
+/** His younger face, after a photograph of 1943, in each of his whole pictures, by their `folder`. */
+const youngPicture = folder => ({ 'mat_0-1507eda0.jpg': `german-lowpoly/${folder}/uniform-face-1943.webp` })
+export const youngFaces = { feldgrau: youngPicture('feldgrau'), splittertarn: youngPicture('splittertarn'), snow: youngPicture('snow') }
+
+/** His figure with his younger face in the splinter smock, and in the winter cover. */
+export const youngSplinterDress = soldierDress(youngFaces.splittertarn)()
+export const youngSnowDress = soldierDress(youngFaces.snow)()
+
 /** How it looks, sounds and acts, for a character made of a body and its model. */
 export const description = { ...rifleman, model: meshModel, dress }

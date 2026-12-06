@@ -20,7 +20,8 @@ export const figure = (folder, size, looks, shape = {}) => {
     name, outfit: Object.fromEntries(Object.entries(materials).map(([material, file]) => [material, `${folder}/${file}`])),
   }]))
   const [first] = Object.values(outfits)
-  const description = { ...resistance, model, twoHandedWeapon: rifle, dress: mesh => dressFighter(mesh, first.outfit) }
+  // her own legs stand in the clips, as his do not
+  const description = { ...resistance, raise: 0, clipRaise: {}, model, twoHandedWeapon: rifle, dress: mesh => dressFighter(mesh, first.outfit) }
   return { models: [model, rifle], description, looks: outfits }
 }
 

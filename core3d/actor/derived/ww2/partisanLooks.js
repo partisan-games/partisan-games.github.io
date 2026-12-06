@@ -36,22 +36,41 @@ const cap = 'mat_11-27373E00.jpg'
 const wool = 'resistance-fighter/brown-wool-shirt.jpg', moustache = 'resistance-fighter/partisan-moustache.jpg'
 const uniform = name => ({ ...partisanMixed, name })
 const nape = 'mat_14-color_0.467440-0.467440-0.467440.jpg'
-// the worker's own clothes in pixel art, his cap with the star, his face chosen apart (owner, 2026-12-03)
+/**
+ * The looks of the worker's cap, the cap item's and his variations', by name (owner, 2026-12-06): a picture in `pixel`
+ * art, a colour (`swatch`), or his own.
+ */
+export const workerCaps = {
+  'pixel-art': { name: 'Pixel art', pixel: 'resistance-fighter/worker-cap-star/pixel-art.webp' },
+  'pixel-prazna': { name: 'Pixel prazna', pixel: 'resistance-fighter/brka-pixel-art/cap.webp' },
+  osnovna: { name: 'Osnovna' },
+  braon: { name: 'Braon', swatch: 0xa18b65 },
+  crna: { name: 'Crna', swatch: 0x34343a },
+  tamna: { name: 'Tamna', swatch: 0x4f513d },
+}
+/** The worker's variation `look` in his cap `look.cap` of `workerCaps`, his own if none. */
+function inWorkerCap(look) {
+  const { pixel, swatch } = workerCaps[look.cap ?? 'osnovna']
+  const pixelMaps = look.pixelMaps && { ...look.pixelMaps, ...pixel && { [cap]: pixel } }
+  return { ...look, model: resistanceFighterModel, ...pixelMaps && { pixelMaps, dress: pixelDress(pixelMaps) },
+    ...swatch !== undefined && { outfit: { ...look.outfit, [cap]: swatch } } }
+}
+// the worker's own clothes in pixel art, his face chosen apart (owner, 2026-12-03)
 const workerPixelMaps = {
-  [cap]: 'resistance-fighter/worker-cap-star/pixel-art.webp',
   [nape]: 'resistance-fighter/crni-pixel-art/nape.webp',
   [shirt]: 'resistance-fighter/crni-pixel-art/shirt.webp',
   [trousers]: 'resistance-fighter/crni-pixel-art/trousers.webp',
 }
-// the worker's brown shirt, dark trousers and cap in pixel art, his face chosen apart
+// the worker's brown shirt and dark trousers in pixel art, his face chosen apart
 const brownPixelMaps = {
-  [cap]: 'resistance-fighter/brka-pixel-art/cap.webp',
   [nape]: 'resistance-fighter/crni-pixel-art/nape.webp',
   [shirt]: 'resistance-fighter/brka-pixel-art/shirt.webp',
   [trousers]: 'resistance-fighter/brka-pixel-art/trousers.webp',
 }
 /** The material of a worker's face, and the moustache a face of his can have on it. */
 export const workerFace = { slot: face, moustache }
+/** The material of a worker's cap, a part of his own. */
+export const workerCapSlot = cap
 
 // a look a game asks for that is no longer here is the default, the first
 export const variants = withDefaultLook({
@@ -59,15 +78,15 @@ export const variants = withDefaultLook({
   smedji: { uniform: uniform('Braon bluza, tamne pantalone i partizanska kapa'), name: 'Brown uniform · Berthier', model: lowpoly, weapon: berthier, outfit: { 'army.green': 0x665541, avocado: 0x40372f } },
   mitraljezac: { uniform: uniform('Maslinasta bluza, teget pantalone i partizanska kapa'), name: 'Machine gunner', model: riflemanModel, weapon: mg, dress: dressNikoletinaNavy },
   // his default look, and in place of his blue shirt in the games (owner, 2026-12-06)
-  crna: { uniform: uniform('Svetla radnička košulja, maslinaste pantalone i braon kapa'), name: 'Pixel art · Berthier', model: resistanceFighterModel, weapon: berthier, pixelMaps: workerPixelMaps, dress: pixelDress(workerPixelMaps) },
+  plava: inWorkerCap({ uniform: uniform('Svetla radnička košulja, maslinaste pantalone i braon kapa'), name: 'Pixel art · Berthier', weapon: berthier, pixelMaps: workerPixelMaps, cap: 'pixel-art' }),
   // in place of his plain worker's clothes (owner, 2026-12-06)
-  smedja: { uniform: uniform('Smeđa košulja, tamne pantalone i radnička kapa'), name: 'Brown pixel art · Berthier', model: resistanceFighterModel, weapon: berthier, pixelMaps: brownPixelMaps, dress: pixelDress(brownPixelMaps) },
-  vuna: { uniform: uniform('Braon vunena košulja i svetle pantalone'), name: 'Wool shirt · rifle', model: resistanceFighterModel, weapon: rifle, outfit: { [shirt]: wool, [trousers]: 0xc7ac82 } },
-  oker: { uniform: uniform('Oker košulja, smeđe pantalone i kapa'), name: 'Ochre shirt · rifle', model: resistanceFighterModel, weapon: rifle, outfit: { [shirt]: 0xb29a69, [cap]: 0xa18b65, [trousers]: 0xc1af90 } },
+  smedja: inWorkerCap({ uniform: uniform('Smeđa košulja, tamne pantalone i radnička kapa'), name: 'Brown pixel art · Berthier', weapon: berthier, pixelMaps: brownPixelMaps, cap: 'pixel-prazna' }),
+  vuna: inWorkerCap({ uniform: uniform('Braon vunena košulja i svetle pantalone'), name: 'Wool shirt · rifle', weapon: rifle, outfit: { [shirt]: wool, [trousers]: 0xc7ac82 } }),
+  oker: inWorkerCap({ uniform: uniform('Oker košulja, smeđe pantalone i kapa'), name: 'Ochre shirt · rifle', weapon: rifle, outfit: { [shirt]: 0xb29a69, [trousers]: 0xc1af90 }, cap: 'braon' }),
   // the crowd that sees the Partisan train off at Oštrelj
-  teget: { uniform: uniform('Teget košulja, smeđe pantalone i tamna kapa'), name: 'Navy shirt · rifle', model: resistanceFighterModel, weapon: rifle, outfit: { [shirt]: 0x3e4a5c, [trousers]: 0x6a5a45, [cap]: 0x34343a } },
-  ciglasti: { uniform: uniform('Crvenkastosmeđa košulja i sive pantalone'), name: 'Brick shirt · MP40', model: resistanceFighterModel, weapon: mp40, outfit: { [shirt]: 0x7a4334, [trousers]: 0x7e7d78 } },
-  zelenkasti: { uniform: uniform('Zelenkasta košulja, braon pantalone i kapa'), name: 'Green shirt · rifle', model: resistanceFighterModel, weapon: rifle, portrait: 'moustache', outfit: { [shirt]: 0x5c6147, [trousers]: 0x6e5a44, [cap]: 0x4f513d, [face]: moustache } },
+  teget: inWorkerCap({ uniform: uniform('Teget košulja, smeđe pantalone i tamna kapa'), name: 'Navy shirt · rifle', weapon: rifle, outfit: { [shirt]: 0x3e4a5c, [trousers]: 0x6a5a45 }, cap: 'crna' }),
+  ciglasti: inWorkerCap({ uniform: uniform('Crvenkastosmeđa košulja i sive pantalone'), name: 'Brick shirt · MP40', weapon: mp40, outfit: { [shirt]: 0x7a4334, [trousers]: 0x7e7d78 } }),
+  zelenkasti: inWorkerCap({ uniform: uniform('Zelenkasta košulja, braon pantalone i kapa'), name: 'Green shirt · rifle', weapon: rifle, portrait: 'moustache', outfit: { [shirt]: 0x5c6147, [trousers]: 0x6e5a44, [face]: moustache }, cap: 'tamna' }),
   // the blouse, trousers and cap of one cold light grey white, as winter whites (owner, 2026-12-03); the cap is of the
   // blouse's material
   snezna: { uniform: uniform('Snežna uniforma: svetla bluza, pantalone i kapa iste boje'), name: 'Snow uniform · Berthier', model: lowpoly, weapon: berthier, outfit: { 'army.green': 0xcfd1cb, 'navy.blue': 0xcfd1cb, avocado: 0x5a5a40 } },

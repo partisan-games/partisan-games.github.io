@@ -1,7 +1,7 @@
 import { coverSoldiers, modelsOf as soldierModels } from '/core3d/actor/soldiers/CoverSoldierModel.js'
 import { bombers as bomberKinds, modelsOf as bomberModels } from '/core3d/actor/soldiers/Bomber.js'
 import { modelsOf as minerModels } from '/core3d/actor/soldiers/Miner.js'
-import { meshModel as lowpoly, dressOf, splinterDress } from '/core3d/actor/derived/ww2/GermanLowpoly.js'
+import { meshModel as lowpoly, dressOf, splinterDress, youngFaces, youngSplinterDress } from '/core3d/actor/derived/ww2/GermanLowpoly.js'
 import { meshModel as simpleChetnik, subaraModel } from '/core3d/actor/derived/ww2/ChetnikLowpoly.js'
 import { mountainTroops } from '/core3d/actor/derived/ww2/heerUnits.js'
 
@@ -36,7 +36,7 @@ export const models = [...new Set([...Object.values(soldiers).flatMap(soldierMod
 
 /**
  * The German riflemen of the ambushes are mountain troops, each in turn in his field uniform or his splinter smock,
- * so no two neighbours look alike.
+ * and with his own face or his younger one, both faces before one comes again, so no two neighbours look alike.
  */
-const germanDresses = [fieldDress, splinterDress]
+const germanDresses = [fieldDress, youngSplinterDress, dressOf({ unit: mountainTroops, face: youngFaces.feldgrau }), splinterDress]
 export const germanDressOf = index => germanDresses[index % germanDresses.length]
