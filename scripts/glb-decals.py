@@ -42,6 +42,13 @@ MARKINGS = {
         ('cross', (6.1, 22.6, -60), (0, 0, 1), 10), ('cross', (3.2, 24.8, 60), (0, 0, -1), 10),
         ('cross', (-40, 42.5, .24), (1, 0, 0), 5),
     ]},
+    # the half-tracks made from print STLs, in millimetres: the cross on each side of the troop compartment
+    'assets/models/vehicle/armored-car/sdkfz-250/model.glb': {'marks': [
+        ('cross', (30, 11, -12), (-1, 0, 0), 3), ('cross', (-30, 11, -12), (1, 0, 0), 3),
+    ]},
+    'assets/models/vehicle/armored-car/sdkfz-251/model.glb': {'marks': [
+        ('cross', (30, 11, -9), (-1, 0, 0), 3), ('cross', (-30, 11, -9), (1, 0, 0), 3),
+    ]},
     # the Red Army's: the red star on each side of the turret, or of the casemate, or of the hull
     'assets/models/tank/su-85/model.glb': {'marks': [
         ('red star', (8, 2.92, -3.2), (-1, 0, 0), .75), ('red star', (-8, 2.92, -3.2), (1, 0, 0), .75),

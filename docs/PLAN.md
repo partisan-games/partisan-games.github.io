@@ -7,16 +7,17 @@ Redosled: prvo ono od čega drugo zavisi ili što menja iste fajlove, da se svak
 | # | ID | Posao | Ko | Status |
 |---|---|---|---|---|
 | 1 | [EN-03](#en-03) | Brže učitavanje: modeli olakšani i sabijeni, kadar najviše 100.000 trouglova, keš | Claude | 🔄 In progress |
-| 2 | [MO-09](#mo-09) | Modeli po potrebi: pre Starta samo prvi kadar, prvo Kraljevo i Crveni krst | Claude | 📋 TODO |
-| 3 | [EN-02](#en-02) | Animacije se učitavaju po potrebi, nekoliko sekundi pre upotrebe, i na sporoj vezi | Claude | 📋 TODO |
-| 4 | [CK-08](#ck-08) | Provera stanja arhitekture i tehničkog duga | Claude | 📋 TODO |
-| 5 | [AR-33](#ar-33) | Povezati gotova lica sa igrama i proveriti izbor | Claude | 🔄 In progress |
-| 6 | [IG-50](#ig-50) | Prirodni nivoi: sva lica pre ponavljanja, iste animacije ne kreću zajedno | Claude | 🔄 In progress |
-| 7 | [AR-35](#ar-35) | Maršal Tito: oslonac stopala i godina primene | Claude | 📋 TODO |
-| 8 | [IG-42](#ig-42) | Bihać Republic: avantura, igrač traži zasedanje AVNOJ-a, usput sreće Tita, završava u rekonstruisanoj dvorani | Claude | 📋 TODO |
-| 9 | [IG-44](#ig-44) | Physics-vehicle postaje „Zaplenjeni Kübelwagen”: zaseda, pa poruka štabu pre isteka vremena | Claude | 📋 TODO |
-| 10 | [IG-43](#ig-43) | Spomenici kao virtuelni muzej na otvorenom: raspored, novi spomenici, kretanje i pasoš posetioca | Claude | 📋 TODO |
-| 11 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
+| 2 | [MO-11](#mo-11) | Izabrani STL modeli iz 3d-assets-history: uvoz do kraja, kad je izbor gotov | Claude | 🔄 In progress |
+| 3 | [MO-09](#mo-09) | Modeli po potrebi: pre Starta samo prvi kadar, prvo Kraljevo i Crveni krst | Claude | 📋 TODO |
+| 4 | [EN-02](#en-02) | Animacije se učitavaju po potrebi, nekoliko sekundi pre upotrebe, i na sporoj vezi | Claude | 📋 TODO |
+| 5 | [CK-08](#ck-08) | Provera stanja arhitekture i tehničkog duga | Claude | 📋 TODO |
+| 6 | [AR-33](#ar-33) | Povezati gotova lica sa igrama i proveriti izbor | Claude | 🔄 In progress |
+| 7 | [IG-50](#ig-50) | Prirodni nivoi: sva lica pre ponavljanja, iste animacije ne kreću zajedno | Claude | 🔄 In progress |
+| 8 | [AR-35](#ar-35) | Maršal Tito: oslonac stopala i godina primene | Claude | 📋 TODO |
+| 9 | [IG-42](#ig-42) | Bihać Republic: avantura, igrač traži zasedanje AVNOJ-a, usput sreće Tita, završava u rekonstruisanoj dvorani | Claude | 📋 TODO |
+| 10 | [IG-44](#ig-44) | Physics-vehicle postaje „Zaplenjeni Kübelwagen”: zaseda, pa poruka štabu pre isteka vremena | Claude | 📋 TODO |
+| 11 | [IG-43](#ig-43) | Spomenici kao virtuelni muzej na otvorenom: raspored, novi spomenici, kretanje i pasoš posetioca | Claude | 📋 TODO |
+| 12 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
 
 <a id="todo"></a>
 ## TODO
@@ -32,7 +33,11 @@ Istraženo: GitHub Pages šalje fajlove sabijene samo gzip-om, drži ih u kešu 
 
 **Crtanje**, od najtežeg kadra:
 
-- [ ] Claude: Oštrelj se na telefonu učitava predugo i zatim koči. Kadar u borbi (probe, desktop, sa senkama) crta oko 270.000 trouglova u 560 poziva. Ostaje: senka sunca (mapa 2048, oko 135.000 trouglova, od toga voz 65.000), borci na vozu (oko 46.000, a oružje 10.000), teren ređi u daljini, daleke jele kao slike, lowpoly četnici iz [AR-39](../assets/models/character/soldier/chetnik-lowpoly/README.md); zatim isto merenje u ostalim 3D scenama. Na telefonu (bez senki) kadar u borbi ima oko 115.000 trouglova: jele 41.000, voz sa borcima 39.000 (lokomotiva 3.000, likovi od 5.500 do 7.000), a kamera već ne crta dalje od magle (170 m). [Pruga](../assets/models/railway/narrow-track/README.md) je decimirana (šine sa 864 na 368 trouglova po komadu), a Koča i Nikoletina sa 7.000 na 3.500 i Radnik na 5.000 trouglova ([OBRADA-3D](OBRADA-3D.md)), pa kadar u borbi na telefonu ima 96.000–98.000. Ostaje isto merenje u ostalim 3D scenama.
+- [ ] Claude: Oštrelj se na telefonu učitava predugo i zatim koči. Kadar u borbi (probe, desktop, sa senkama) crta oko 270.000 trouglova u 560 poziva. Ostaje: senka sunca (mapa 2048, oko 135.000 trouglova, od toga voz 65.000), borci na vozu (oko 46.000, a oružje 10.000), teren ređi u daljini, daleke jele kao slike, lowpoly četnici iz [AR-39](../assets/models/character/soldier/chetnik-lowpoly/README.md); zatim isto merenje u ostalim 3D scenama. Na telefonu (bez senki) kadar u borbi ima oko 115.000 trouglova: jele 41.000, voz sa borcima 39.000 (lokomotiva 3.000, likovi od 5.500 do 7.000), a kamera već ne crta dalje od magle (170 m). [Pruga](../assets/models/railway/narrow-track/README.md) je decimirana (šine sa 864 na 368 trouglova po komadu), a Koča i Nikoletina sa 7.000 na 3.500 i Radnik na 5.000 trouglova ([OBRADA-3D](OBRADA-3D.md)), pa kadar u borbi na telefonu ima 98.000–101.000.
+- [ ] Claude: Kraljevo na telefonu crta 350.000–380.000 trouglova po kadru. Najviše daju zakloni od džakova (bilo je 81.000; [džakovi](../assets/models/props/sandbags/README.md) su smanjeni sa 2.324 na 1.000 trouglova, oko 46.000 manje), nemački vojnici (77.000; [model](../assets/models/character/soldier/german-soldier/) ima oko 7.400 trouglova), lipe (36.000) i vrbe (16.000). Ostaje: smanjiti nemačkog vojnika i mitraljesca [skriptom za FBX likove](../scripts/fbx-decimate.py), daleke vojnike kao slike (stavka ispod) i lipe. Vrbe su samo ukras scene (vlasnik): ako i dalje smetaju, ukloniti ih ili zameniti lakšim drvetom, jer se ne daju smanjiti bez vidljive promene.
+- [ ] Claude: Spomenici (138.000) i Physics-vehicle (138.000–144.000) crtaju teren od 130.000–140.000 trouglova, jer se pravi u punoj rezoluciji mape visina (`terrainFromHeightmap`, `createTerrain`); ređa mreža u daljini ili manja rezolucija, uz poređenje snimaka.
+- [ ] Claude: Crveni krst crta 115.000–125.000, od toga logor oko 70.000 i nemački vojnik i mitraljezac po 17.000; smanjiti logor i iste likove kao u Kraljevu.
+- [ ] Claude: Ratweek (276.000) izmeriti ponovo posle Starta, jer merenje nije uhvatilo igru u toku. Bihać (66.000), Drvar (94.000), Jablanica (95.000–97.000) i Rajlovac (58.000) su ispod granice.
 - [ ] Claude: daleki likovi kao 2D slike okrenute ka kameri, kao padobranci u [Drvaru](../core3d/actor/soldiers/ParachutistSprite.js), a 3D model tek izbliza; može biti najveća ušteda u scenama sa mnogo ljudi.
 - [ ] Claude: `THREE.LOD` za daleke zgrade, vozila i avione gde kadar i dalje prelazi 100.000 trouglova, sa prostijim modelom ili slikom u daljini.
 - [ ] Claude: na dodirnom ekranu ispitati gašenje antialiasinga, jer se crta sa gustinom piksela 1,5 ([OPTIMIZACIJA](OPTIMIZACIJA.md#crtanje)), i da li na sporim uređajima vredi crtati 30 umesto 60 sličica u sekundi; izgled se poredi snimcima, a dobitak merenjem kadra. Probe to ne može da pokaže: Chromium bez ekrana crta Oštrelj i Kraljevo za 3 ms po kadru i sa antialiasingom i bez njega, pa merenje čeka pravi telefon.
@@ -45,6 +50,20 @@ Istraženo: GitHub Pages šalje fajlove sabijene samo gzip-om, drži ih u kešu 
 Ne isplati se sada: esbuild samo za objavljivanje (JS je oko 1 MB od 15–31 MB, a objavljeno bi se razlikovalo od testiranog), WebGPU (još eksperimentalan), Brotli (Pages ga ne nudi). Ni lenji uvoz [ammo.js](../libs/ammo.js): učitavaju ga samo Kraljevo, Jablanica i Physics Vehicle, a sve tri prave fiziku već u pripremi nivoa, pre Starta.
 
 - [ ] Gotovo kad: `npm run load-size` pokazuje najviše 5 MB pre Starta za svaku igru sa naslovne, probe pokazuje najviše 100.000 trouglova u najtežem kadru svake 3D igre sa `--touch`, a scene i dalje izgledaju isto.
+
+<a id="mo-11"></a>
+### MO-11 · Modeli iz 3d-assets-history
+
+Vlasnik prvo bira šta treba iz [3d-assets-history](https://github.com/mudroljub/3d-assets-history), pa se izabrano uvozi i sređuje u jednom prolazu, po [OBRADA-3D](OBRADA-3D.md#smanjenje-trouglova) (STL za štampu). U istom prolazu se do kraja sređuju i već uvezeni (Sd.Kfz. 250 i 251, oklopni voz).
+
+- [ ] Claude: Sd.Kfz. 250 i 251 su smanjeni, obojeni (Dunkelgelb) i označeni. Ostaje čisto bojenje guma i gusenica: [stl-to-glb.py](../scripts/stl-to-glb.py) sad seče model po kutiji i prstenu posle smanjenja, ivice su čiste, ali broj trouglova raste sa 7.500 na oko 13.500; smanjiti ga, pa model ponovo provući kroz boje, senke, krstove i Draco i ažurirati README-e.
+- [ ] Claude: oklopni voz (lokomotiva BR 57, tender, vagon) je sklopljen i smanjen ([Train](../core3d/actor/derived/Train.js)); ostaju boja, senke u uglovima, oznake i provera voza u celini.
+- [ ] Claude: uvesti leFH 18/40 (105 mm) i sovjetski minobacač RM-38 (50 mm) iz `ww2/artillery`.
+- [ ] Claude: uvesti iz `ww2/tanks` partizanske prerade M3A3 Stuarta (`Yugoslav tanks`: sa Pak 40 i sa četvorocevnim flakom od 20 mm), Somua S35 sa nemačkom kupolom (`French tanks/SOMUA S35`, 1:100), R35 i Panzer IV.
+- [ ] Claude: uvesti iz korena repozitorijuma dve parne tenk-lokomotive bez tendera, `locomotive T3 scale 0.stl` (pruska T3, 43k trouglova) i `locomotive.stl` (veća, 98k), kao lokomotive za obične vozove.
+- [ ] Claude: uvesti iz `ww1 between ww2/aircraft` jurišni dvokrilac Henschel Hs 123 (Aprilski rat 1941), od dve verzije u korenu (`Hs_123A1.stl`, `hs_123a.stl`) bolju.
+- [ ] Claude: uvesti iz `ww2/armored cars/German armored cars` Kettenkrad (`Kettenkrad+driver.stl`, bez vozača) i radio-kola Sd.Kfz. 232 (`sdkfz232 Pusher-rad`) i Sd.Kfz. 263 (`sdkfz263`).
+- [ ] Gotovo kad: svaki izabrani model je u katalogu, smanjen do granice oblika, obojen po istorijskom izvoru, sa README-om.
 
 <a id="mo-09"></a>
 ### MO-09 · Modeli po potrebi
@@ -83,7 +102,7 @@ Obim je korišćenje već nacrtanih lica iz [kataloga](../catalog/stories/charac
 <a id="ig-50"></a>
 ### IG-50 · Prirodni nivoi
 
-U nivou likovi istog modela nose sva njegova lica pre nego što se neko ponovi ([ART](ART.md#3d)), a likovi ne izvode iste pokrete u isto vreme ([ARHITEKTURA](ARHITEKTURA.md#standardna-stanja-aktera)). Različita lica sada dodeljuju Kraljevo (četnicima), Kraljevo, Crveni krst i Rajlovac (SS strelcima, SS mitraljescima i nemačkim strelcima, redom), Drvar (padobrancima, oba lica nemačkog strelca) i Jablanica (Italijanima); u Oštrelju su svi neprijatelji lowpoly, nemački strelci naizmence u dve uniforme, a četnici sa jednim licem.
+U nivou likovi istog modela nose sva njegova lica pre nego što se neko ponovi ([ART](ART.md#3d)), a likovi ne izvode iste pokrete u isto vreme ([ARHITEKTURA](ARHITEKTURA.md#standardna-stanja-aktera)). Različita lica sada dodeljuju Kraljevo (četnicima), Kraljevo, Crveni krst i Rajlovac (SS strelcima, SS mitraljescima i nemačkim strelcima, redom), Drvar (padobrancima, oba lica nemačkog strelca) i Jablanica (Italijanima); u Oštrelju su svi neprijatelji lowpoly, nemački strelci naizmence u dve uniforme, a četnici sa jednim licem. Partizani u Oštrelju smeju po dvojica da nose istu odeću, jer ih je mnogo (vlasnik).
 
 - [ ] Claude: kako [AR-33](#ar-33) daje lica, rasporediti lica redom gde se modeli ponavljaju: Drvar (kolona; branioci dvorišta već nose sedam različitih izgleda), Oštrelj (osam boraca na dva lica), Crveni krst i Rajlovac (oficir je još jedini sa jednim licem, jer lice sa brkovima nije odobreno), Bihać (sedam nasumičnih od četiri partizana) i Jablanica (partizani; dvaput lice sa brkovima).
 

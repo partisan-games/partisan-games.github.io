@@ -64,7 +64,6 @@ const kocaCamouflage = { ...kocaUniform, name: 'Maskirna bluza i braon pantalone
 const nikoletinaClothes = { ...partisanMixed, name: 'Maslinasta bluza, braon pantalone i partizanska kapa' }
 const workerClothes = { ...partisanMixed, name: 'Svetla radnička košulja, maslinaste pantalone i braon kapa' }
 const { mountMetalPipe, pipeSwingModel, smoothPipeSwing } = workerPipeModule
-const sutjeskaLook = { id: 'sutjeska', name: 'Sutjeska', uniform: kocaCamouflage, value: { dress: sutjeskaModule.default }, block: sutjeskaModule }
 const sutjeskaPixelMaps = {
   '_1___Default': 'partisan/sutjeska-pixel-art/uniform.webp',
   Tex_0534_0_dds: 'partisan/sutjeska-pixel-art/face.webp',
@@ -89,14 +88,16 @@ const pixelOutfitLook = (maps, { useMapColors = false, bothSides = false, shape 
   }
 } } })
 const sutjeskaPixelLook = { ...pixelOutfitLook(sutjeskaPixelMaps), uniform: kocaCamouflage }
+/** A list of a soldier's faces, `choices`, to wear on any of his looks. */
+const faceOption = choices => ({ id: 'face', name: 'Lice', choices })
 /** Koča's faces, on any of his clothes (owner, 2026-12-03): his own, or his pixel art portrait of 1943. */
-const kocaFaces = { id: 'face', name: 'Lik', choices: [
+const kocaFaces = faceOption([
   { id: 'osnovno', name: 'Osnovno' },
   { id: 'portret-1943', name: 'Portret 1943', value: pixelOutfitLook({
     Tex_0534_0_dds: 'partisan/sutjeska-pixel-art/face-koca-1943.webp',
     Tex_0532_0_dds: 'partisan/sutjeska-pixel-art/eyes-koca-1943.webp',
   }).value.dress },
-] }
+])
 const savoPixelMaps = {
   'army.green': 'partisan-lowpoly/savo-pixel-art/uniform.webp',
   skin: 'partisan-lowpoly/savo-pixel-art/face.webp',
@@ -398,7 +399,7 @@ function infantryStory(id, name, game, block) {
       block.grenadier ? { bomb: 'spoon', worn: kocaGrenades, face } : { face }),
   }
   story.looks.sort((a, b) => Number(b.id === 'strelac') - Number(a.id === 'strelac'))
-  if (block === partisanModule) story.looks.unshift(sutjeskaPixelLook, sutjeskaLook)
+  if (block === partisanModule) story.looks.unshift(sutjeskaPixelLook)
   if (block === partisanLowpolyModule) {
     story.looks.unshift(savoPixelLook)
     story.looks.splice(story.looks.findIndex(look => look.id === 'smedji'), 1, brownSavoLook, smbSavoLook)
@@ -493,10 +494,10 @@ const heerUnits = { id: 'unit', name: 'Oznake', choices: [
 ] }
 
 /** The German rifleman's faces: his stern one, as in the games, or the same with short dark hair (owner, 2026-12-03). */
-const riflemanFaces = { id: 'face', name: 'Lik', choices: [
+const riflemanFaces = faceOption([
   { id: 'sa-kosom', name: 'Sa kosom', value: germanSoldierModule.riflemanFaces.hair },
   { id: 'novo', name: 'Novo', value: germanSoldierModule.riflemanFaces.stern },
-] }
+])
 
 const riflemanOptions = [heerUnits, riflemanFaces]
 
@@ -543,27 +544,27 @@ const ssUnits = { id: 'unit', name: 'Oznake', choices: [
 ] }
 
 /** The gunner's existing two faces and the younger third face; the game's default remains unchanged. */
-const gunnerFaceOption = { id: 'face', name: 'Lik', choices: [
+const gunnerFaceOption = faceOption([
   { id: 'novo', name: 'Novo' },
   { id: 'prvobitno', name: 'Prvobitno', value: gunnerFaces.first },
   { id: 'mladji', name: 'Mlađi', value: gunnerFaces.young },
-] }
+])
 
 const gunnerOptions = [ssUnits, gunnerFaceOption]
 
-const ssRiflemanFaceOption = { id: 'face', name: 'Lik', choices: [
+const ssRiflemanFaceOption = faceOption([
   { id: 'prvobitno', name: 'Prvobitno' },
   { id: 'obrijan', name: 'Obrijan', value: ssRiflemanFaces.cleanShaven },
   { id: 'stariji', name: 'Stariji', value: ssRiflemanFaces.mature },
   { id: 'mladji', name: 'Mlađi', value: ssRiflemanFaces.young },
-] }
+])
 
 const ssOfficerMoustacheMaps = { 'mat_16-2d135560.jpg': 'nazi-officer/faces/dark-hair-moustache.webp' }
-const ssOfficerFaceOption = { id: 'face', name: 'Lik', choices: [
+const ssOfficerFaceOption = faceOption([
   { id: 'prema-uniformi', name: 'Prema uniformi' },
   { id: 'prvobitno', name: 'Prvobitno', value: {} },
   { id: 'brkovi', name: 'Brkovi', value: ssOfficerMoustacheMaps },
-] }
+])
 const ssOfficerUnits = { ...ssUnits, choices: [
   { id: 'prema-uniformi', name: 'Prema uniformi' },
   ssUnits.choices[0],
@@ -760,11 +761,9 @@ function savaStory() {
     weapons: [guns.rifle, guns.berthier, guns.mg, guns.mp40],
     tuning: [...sava.tuning ?? [], packTuning],
     accessories: [savaPack],
+    // the SS gunner's pack, his spoil (owner, 2026-12-02), only as one puts it on him: he starts without it (owner)
     async create(stage, way, clothes, gun = rifle) {
-      await requestModels(savaPack.models)
       const body = await sava.create(stage, way, { ...clothes, weapon: gun })
-      // the SS gunner's pack on his back, as his spoil (owner, 2026-12-02)
-      wearAccessory(stage.children.find(child => child.anim).mesh, savaPack)
       const { setLook } = stage
       stage.setLook = next => setLook({ ...next, weapon: gun })
       return body
@@ -873,14 +872,14 @@ const pipe = { id: 'cev', name: 'Cev', value: 'pipe', block: workerPipeModule }
  * pixel art too, or one of the camp's prisoners, who with the pipe moves as the man of his level. A face changes only
  * the face: every one is of the worker's build, the prisoners' own heights staying with their level (owner, 2026-12-03).
  */
-const workerFaces = { id: 'face', name: 'Lik', choices: [
+const workerFaces = faceOption([
   { id: 'osnovno', name: 'Osnovno', value: { pixel: 'resistance-fighter/crni-pixel-art/face.webp' } },
   { id: 'brka', name: 'Brka', value: { file: workerFace.moustache, pixel: 'resistance-fighter/brka-pixel-art/face.webp' } },
   ...prisonerModule.prisonerLooks.map(({ name, outfit }, prisoner) => {
     const file = outfit[workerFace.slot]
     return { id: name.toLowerCase(), name, value: { file, pixel: file, prisoner }, block: prisonerModule }
   }),
-] }
+])
 
 /** The worker's `clothes` with his `face` of `workerFaces`. */
 function withFace(clothes, face) {
@@ -982,17 +981,17 @@ const chetnikPixelMaps = {
 }
 const chetnikPixelLook = pixelOutfitLook(chetnikPixelMaps, { useMapColors: true })
 /** The Chetnik rifleman's faces, on either of his clothes, as the levels give them. */
-const chetnikFaces = { id: 'face', name: 'Lik', choices: [
+const chetnikFaces = faceOption([
   { id: 'prvobitno', name: 'Prvobitno' },
   { id: 'mladji', name: 'Mlađi', value: chetnikModule.chetnikFaces.young },
   { id: 'mrsaviji', name: 'Mršaviji', value: chetnikModule.chetnikFaces.lean },
-] }
+])
 /** The Chetnik gunner's faces, on either of his looks, as the levels give them. */
-const subaraFaceOption = { id: 'face', name: 'Lik', choices: [
+const subaraFaceOption = faceOption([
   { id: 'prvobitno', name: 'Prvobitno' },
   { id: 'ostrije', name: 'Oštrije lice', value: subaraModule.subaraFaces.angular },
   { id: 'punije', name: 'Punije lice', value: subaraModule.subaraFaces.full },
-] }
+])
 const chetnikRifleman = {
   ...infantryStory('cetnik-strelac-3d', 'Strelac (šubara)', gameTitles('kraljevo'), chetnikModule),
   game: gameTitles('kraljevo'),
@@ -1019,8 +1018,8 @@ const jaegerSplinter = { ...jaegerGefreiter, name: 'Maskirna bluza kopnene vojsk
   note: 'Bluza u šari Splittertarn preko feldgrau pantalona; ševron i lovačka oznaka su na bluzi ispod nje.',
   reference: { title: 'Maskirne uniforme i navlake', href: '../docs/UNIFORME.md#maskirne-uniforme-i-navlake' } }
 /** The faces of the Italian soldier, his ten painted portraits. */
-const italianFaceOption = { id: 'face', name: 'Lik', choices: italianFaces.map((face, index) =>
-  ({ id: `lik-${index + 1}`, name: `Lik ${index + 1}`, value: face })) }
+const italianFaceOption = faceOption(italianFaces.map((face, index) =>
+  ({ id: `lik-${index + 1}`, name: `Lice ${index + 1}`, value: face })))
 
 /** His branch, by the patches on his collar: the Murge regiments' infantry or its machine gun battalion. */
 const italianBranchOption = { id: 'branch', name: 'Oznake', choices: [
@@ -1053,10 +1052,10 @@ const italianSoldierStory = {
 const jaegerSnow = { ...jaegerGefreiter, name: 'Bela zimska navlaka kopnene vojske',
   note: 'Bela navlaka preko bluze i pantalona, bez oznaka, samo za nivo sa snegom; šlem ostaje feldgrau.',
   reference: { title: 'Zimske uniforme i šinjeli', href: '../docs/UNIFORME.md#zimske-uniforme-i-šinjeli' } }
-const lowpolyFaceOptions = [jaegerUnits, { id: 'face', name: 'Lik', choices: [
+const lowpolyFaceOptions = [jaegerUnits, faceOption([
   { id: 'prvobitno', name: 'Prvobitno' },
   { id: 'mladji', name: 'Mlađi', value: true },
-] }]
+])]
 const lowpolyPhotoMaps = {
   feldgrau: { 'mat_0-1507eda0.jpg': 'german-lowpoly/feldgrau/uniform-face-1943.webp' },
   splittertarn: { 'mat_0-1507eda0.jpg': 'german-lowpoly/splittertarn/uniform-face-1943.webp' },
@@ -1118,10 +1117,10 @@ const ww2Stories = [
         { id: 'marsalske-1944', name: 'Maršalske · NOVJ 1944', value: marshal1944 },
         { id: 'komandantske-1942', name: 'Komandantske · 1942', value: commander1942 },
       ] },
-      { id: 'face', name: 'Lik', choices: [
+      faceOption([
         { id: 'portret-1943', name: 'Portret 1943', value: tito1943Face },
         { id: 'lice-1944', name: 'Prethodno lice', value: tito1944Face },
-      ] },
+      ]),
     ],
     create: (stage, way, look, weapon, choices) => createHeavyInfantry(stage, look, marshalLowpolyModule, choices),
   },
@@ -1140,11 +1139,11 @@ const ww2Stories = [
         { id: 'novj-1944', name: 'NOVJ · 1944', value: peko1944 },
         { id: 'novj-pixel-art', name: 'NOVJ · Pixel art', value: pekoPixel1944 },
       ] },
-      { id: 'face', name: 'Lik', choices: [
+      faceOption([
         { id: 'prema-izgledu', name: 'Prema izgledu', value: undefined },
         { id: 'peko-1944', name: 'Peko · 1944', value: pekoFace },
         { id: 'peko-pixel-art', name: 'Peko · Pixel art', value: pekoPixelFace },
-      ] },
+      ]),
     ],
     create: (stage, way, look, weapon, choices) => createHeavyInfantry(stage, look, pekoModule, choices),
   },

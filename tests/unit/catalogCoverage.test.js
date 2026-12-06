@@ -57,7 +57,7 @@ const folders = {
   // units are their stories' looks.
   'core3d/actor/derived/ww2': ['PartisanAim.js', 'partisanLooks.js', 'italianLooks.js', 'shapeM33.js', 'soldierFace.js', 'savoBlouse.js',
     'PartisanWomen.js', 'PopVlado.js', 'partisanFigure.js', 'BeltGrenade.js', 'wornGear.js', 'PistolHolster.js', 'CapturedPack.js', 'partyArmband.js',
-    'ssGunnerLook.js', 'ssRiflemanLook.js', 'ssOfficerLook.js', 'ssUnits.js', 'heerUnits.js'],
+    'sutjeskaLook.js', 'ssGunnerLook.js', 'ssRiflemanLook.js', 'ssOfficerLook.js', 'ssUnits.js', 'heerUnits.js'],
   // the ships' pool holds only the U-boot, which the catalogue leaves out with the models out of the war (KT-04)
   'core3d/actor/derived': ['RenaultTracks.js', 'HotchkissTracks.js', 'tankCondition.js', 'ww2Ships.js'],
   // bases of the planes, and a plane's look, seen in the planes' stories

@@ -1,0 +1,5 @@
+# Sd.Kfz. 251
+
+[model.glb](model.glb) je STL za štampu u razmeri 1:100 iz [3d-assets-history](https://github.com/mudroljub/3d-assets-history/tree/main/ww2/armored%20cars/German%20armored%20cars/Sdkfz-251) (`1-100-Sdkfz251-D1`). Napravljen je [skriptom](../../../../../scripts/stl-to-glb.py) sa `7500` i delovima `--part track=box:7,0,-21:99,1.4,15.5 --part track=box:-99,0,-21:-7,1.4,15.5 --part track=box:7,7,-21:99,8.6,15.5 --part track=box:-99,7,-21:-7,8.6,15.5 --part track=ring:11.9,5.2,0,3.6,6 --part track=ring:-17.6,4.9,2.6,3.9,6 --part tyre=ring:24,4.1,2.6,4.4,6`. Trup je u boji *Dunkelgelb* (vozilo iz 1943), gusenice i pogonski zupčanici u čeliku, a gume prednjih točkova u gumi; boje su iz [paint-vehicles.py](../../../../../scripts/paint-vehicles.py) (`GLB_COLOURS`), a krstovi iz [glb-decals.py](../../../../../scripts/glb-decals.py); posle njih su upečene senke u uglovima, pa je model sabijen Dracom. Na 6700 trouglova nestaju linije poklopca motora.
+
+Ima 7642 trougla (od 56.700, sa krstovima), materijala 4, bez slike; fajl 96 KB. U katalogu je zasebna stavka „Sd.Kfz. 251” iz [bazena](../../../../../core3d/actor/derived/ww2Vehicles.js), a nije u nivoima.

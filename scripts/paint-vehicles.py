@@ -42,6 +42,9 @@ spec.loader.exec_module(gw)
 
 # Dunkelgrau (RAL 7021), German until February 1943, and the Soviet protective green 4BO, which has no official value
 GREY, GREEN_4BO = [.180, .196, .204], [.33, .36, .22]
+# Dunkelgelb (RAL 7028), German from February 1943: no original sample survives (panzerbaer.de), so this is the
+# sand yellow model makers paint it, an approximation
+DUNKELGELB = [.71, .62, .43]
 
 
 def from_afar(srgb):
@@ -524,6 +527,12 @@ GLB_COLOURS = {
     # tyres share their material with its chassis
     'assets/models/vehicle/car/ford-model-a/model.glb': {'Dark_Mat': [.2] * 3, 'A_Body_Paint': [.2] * 3,
                                                           'A_Paint_Darker': [.2] * 3},
+    # the half-tracks made from print STLs (scripts/stl-to-glb.py), the Sd.Kfz. 251 Ausf. D and the 250 neu of 1943
+    # in Dunkelgelb: their tracks and drive sprockets steel, the tyres of their front wheels rubber
+    'assets/models/vehicle/armored-car/sdkfz-250/model.glb': {'paint': from_afar(DUNKELGELB), 'track': TRACK,
+                                                              'tyre': RUBBER},
+    'assets/models/vehicle/armored-car/sdkfz-251/model.glb': {'paint': from_afar(DUNKELGELB), 'track': TRACK,
+                                                              'tyre': RUBBER},
     # the wooden wagon of the narrow gauge in weathered brown boards, not its author's bright orange, its irons dark
     'assets/models/vehicle/train/narrow-boxcar/model.glb': {'LightWood': [.49, .38, .27], 'DarkWood': [.36, .27, .19],
                                                             'Grey': [.21, .2, .19]},

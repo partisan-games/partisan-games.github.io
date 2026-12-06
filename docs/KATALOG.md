@@ -8,7 +8,7 @@ Model koji nije potreban za Drugi svetski rat u Jugoslaviji, ili rezervni model 
 
 ## Pominjanje likova u razgovoru
 
-Kad agent pominje konkretnog lika, uz ime daje klikabilan link do njegove stavke u katalogu, sa pogledom ili izgledom kad je bitan. Pravilo važi i za najavu sledećeg posla, poređenje i izveštaj o doradi. Link vodi na vlasnikov server, `http://localhost:8080` (`npm start`), a adresu stavke računa `addressOf` iz [catalog.js](../catalog/catalog.js).
+Kad agent pominje konkretnog lika, uz ime daje klikabilan link do njegove stavke u katalogu. Pravilo važi i za najavu sledećeg posla, poređenje i izveštaj o doradi. Link vodi na vlasnikov server, `http://localhost:8080` (`npm start`), a adresu stavke računa `addressOf` iz [catalog.js](../catalog/catalog.js).
 
 ## Art katalog
 
@@ -43,7 +43,7 @@ Isti vojnik sa oba borbena pogleda ima jednu stavku direktno na vrhu svoje frakc
 - **Stablo** levo je sklopivo: **2D / 3D → vrsta → podvrsta**. Sklapaju se prva tri nivoa (dimenzija, sekcija i njene grupe, kao vojske); dublji, kao pogled, imaju stalno vidljiv naslov. 2D i 3D imaju iste nazive sekcija i grupa u istom [redosledu](../catalog/catalog.js) (Vojnici, Tenkovi, Vozila, Avioni, Brodovi, Artiljerija, Scenografija); nova grupa dobija postojeći naziv ili mesto u tom spisku.
 - **Otvaranje grupa.** Grupe rade mišem i tastaturom i ništa se ne pamti posle stranice: svaki ulazak počinje zatvoren, a bez adrese otvara prvu stavku spiska. Direktan link otvara grupe izabranog aktera.
 - **Pretraga** po nazivu, igri ili izgledu otvara put do rezultata i skriva prazne grupe; brisanje pretrage vraća grupe kako su bile otvorene rukom.
-- **Adresa** priče je njeno mesto u stablu i naziv, malim slovima bez dijakritika, reči spojene crticom: `#3d/vojnici/nemci/pesadijski-strelac`; izgled i oružje dodaju svoje nazive (`.../pixel-art`). Promena naziva menja adresu; starih adresa nema. Dve priče ili dva izgleda sa istom adresom ruše izgradnju kataloga.
+- **Adresa** priče je njeno mesto u stablu i naziv, malim slovima bez dijakritika, reči spojene crticom: `#3d/vojnici/nemci/pesadijski-strelac`. Varijacije nemaju adresu: izgled, oružje, lice i mirovanje biraju se na prikazanoj stavci, pamte se dok je katalog otvoren, a stari prikaz ostaje na ekranu dok se novi ne napravi. Stariji link sa nazivom izgleda i oružja posle stavke otvara taj izbor i skraćuje se na adresu stavke. Promena naziva menja adresu. Dve priče ili dva izgleda sa istom adresom ruše izgradnju kataloga.
 - **Panel** desno ima isti raspored za svaku stavku, po [standardu panela](#panel).
 - **Upravljanje.** Akter kojim igrač upravlja u svojoj igri vodi se istim kontrolama igre, tastaturom i strelicama na ekranu ([kontrole igrača](../catalog/playerControls.js), [rasporedi unosa](../core/io/inputLayouts.js)); panel tada nema dugmad koja ponavljaju kontrole, već samo ono što kontrole ne mogu, kao meta ili sletanje. Svaki drugi akter dobija [standardne kontrole](../catalog/standardControls.js): hod i okret gde može, cev gore-dole tasterima ↑ i ↓, napad tasterom igre; na ekranu su uvek sve četiri strelice. Posebnih probnih komandi nema.
 - **Sredina i kamera.** Svaka priča stavlja blok na sredinu pozornice. „Prati kamerom” je uključeno pri otvaranju i resetu svakog aktera, na jednom mestu u [main.js](../catalog/main.js).

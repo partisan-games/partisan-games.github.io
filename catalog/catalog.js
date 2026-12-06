@@ -27,11 +27,10 @@ const normalize = text => text.toLocaleLowerCase('sr-Latn').normalize('NFD').rep
 export const slug = name => normalize(name).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
 /**
- * The address of a story: its place in the catalogue's tree and its name, so renaming a story, its group or its look
- * changes its address (owner, 2026-11-30); a look and a weapon chosen apart from it follow by their names.
+ * The address of a story: its place in the catalogue's tree and its name, so renaming a story or its group changes its
+ * address (owner, 2026-11-30). Its looks and weapons have none: they are chosen on the shown story (owner).
  */
-export const addressOf = (kind, story, look, weapon) =>
-  [dimensionOf(story), ...groupOf(kind, story), story.name, look?.name, weapon?.name].filter(Boolean).map(slug).join('/')
+export const addressOf = (kind, story) => [dimensionOf(story), ...groupOf(kind, story), story.name].filter(Boolean).map(slug).join('/')
 
 /** Every story by its address; two stories at one address, or two looks or weapons of one by one name, are an error. */
 const addresses = new WeakMap()
@@ -53,8 +52,8 @@ function storiesByAddress(kinds) {
 }
 
 /**
- * The story at `address`, with its look and, for a story whose weapons are chosen apart from its looks, its weapon;
- * an unknown address leads to the first story.
+ * The story at `address`, with its look and, for a story whose weapons are chosen apart from its looks, its weapon: the
+ * first, or those an older link names after the story; an unknown address leads to the first story.
  */
 export function findStory(kinds, address) {
   const parts = address.split('/')

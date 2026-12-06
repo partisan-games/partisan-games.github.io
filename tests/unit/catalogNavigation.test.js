@@ -233,14 +233,11 @@ test('renaming a story changes its address, and two stories at one address are a
   assert.throws(() => findStory(twins, ''), /Two stories at the catalogue address/)
 })
 
-test('Pixel art is the default look of Koča, beside Sutjeska', () => {
-  const path = '3d/vojnici/partizani/koca'
-  const candidate = findStory(kinds, `${path}/sutjeska`)
+test('Pixel art is the default look of Koča', () => {
+  const candidate = findStory(kinds, '3d/vojnici/partizani/koca')
   assert.equal(candidate.story.name, 'Koča')
-  assert.equal(candidate.look.id, 'sutjeska')
-  assert.equal(candidate.look.name, 'Sutjeska')
-  assert.ok(candidate.story.looks.includes(candidate.look))
-  assert.equal(findStory(kinds, path).look.id, 'pixel-art')
+  assert.equal(candidate.look.id, 'pixel-art')
+  assert.ok(!candidate.story.looks.some(({ id }) => id === 'sutjeska'))
 })
 
 test('search opens matching paths, cleared closes them again, and selection opens every ancestor', async() => {

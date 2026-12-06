@@ -2,10 +2,11 @@
 each triangle's material and skin weights back into the file: bones, animations, materials and pictures stay byte for
 byte, since Blender's own FBX export changes some models' shading and colour. Blender's collapse carries each corner's
 UV and normal as UV maps, so seams and hard edges stay, each triangle's material as its material index, and each
-point's weights as vertex groups. The model must look the same: compare
+point's weights as vertex groups; the head stays whole, as its face spoils first. The model must look the same: compare
 catalogue shots before and after, near and in motion, and the looks made on the model, as the Chetnik on Nikoletina.
 
-python -B scripts/fbx-decimate.py model.fbx TRIANGLES [out.fbx]
+python -B scripts/fbx-decimate.py model.fbx TRIANGLES [out.fbx] [--island N]
+--island: a UV island of at most N triangles stays whole (12; 0 keeps none), as a prop whose patches are its shape.
 Blender (BLENDER, or the newest under Program Files) collapses the mesh.
 """
 import os
@@ -268,11 +269,27 @@ def small_islands(mesh):
     return keep
 
 
-def collapsed(geometry, clusters, triangles, folder):
-    """The mesh of `geometry` collapsed in Blender to about `triangles`, its small UV islands whole."""
+def bones_of(nodes, clusters):
+    """The name of the bone each cluster belongs to, which the cluster itself may leave empty."""
+    names = {fp.ids(n)[0]: fp.read_props(n[1], 0, n[2])[1][5:].split(b'\x00')[0] for n in objects_of(nodes, b'Model')}
+    links = [fp.ids(c)[:2] for c in next(n for n in nodes if n[0] == b'Connections')[3]]
+    bone_of = {parent: names[child] for child, parent in links if child in names}
+    return [bone_of.get(fp.ids(cluster)[0], b'') for cluster in clusters]
+
+
+def head(mesh, bones):
+    """Each point the head bone moves most, as the face, which a collapse spoils before anything else."""
+    moved = [bone.endswith(b':Head') for bone in bones]
+    if not any(moved):
+        return np.zeros(len(mesh['points']), bool)
+    return mesh['weights'][:, np.flatnonzero(moved)].sum(axis=1) > .5
+
+
+def collapsed(geometry, clusters, bones, triangles, folder):
+    """The mesh of `geometry` collapsed in Blender to about `triangles`, its small UV islands and its head whole."""
     source, out = os.path.join(folder, 'source.npz'), os.path.join(folder, 'collapsed.npz')
     mesh = read(geometry, clusters)
-    np.savez(source, **mesh, keep=small_islands(mesh))
+    np.savez(source, **mesh, keep=small_islands(mesh) | head(mesh, bones))
     subprocess.run([blender(), '-b', '--factory-startup', '-P', os.path.abspath(__file__), '--', source, out,
                     str(triangles)], check=True, capture_output=True)
     mesh = dict(np.load(out))
@@ -297,7 +314,7 @@ def decimate(path, triangles, out=None):
                 total += size
                 continue
             clusters = clusters_of(nodes, geometry) if len(geometries) > 1 else objects_of(nodes, b'Deformer', b'Cluster')
-            mesh = collapsed(geometry, clusters, round(size * share), folder)
+            mesh = collapsed(geometry, clusters, bones_of(nodes, clusters), round(size * share), folder)
             written(geometry, clusters, mesh)
             total += len(mesh['triangles'])
     fp.save(out or path, head, nodes, footer)
@@ -305,4 +322,9 @@ def decimate(path, triangles, out=None):
 
 
 if __name__ == '__main__':
-    decimate(sys.argv[1], int(sys.argv[2]), *sys.argv[3:])
+    given = sys.argv[1:]
+    if '--island' in given:
+        at = given.index('--island')
+        ISLAND = int(given[at + 1])
+        del given[at:at + 2]
+    decimate(given[0], int(given[1]), *given[2:])

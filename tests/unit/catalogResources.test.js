@@ -480,13 +480,11 @@ test('switching Koča variants keeps him in the same scene and pose', async t =>
   const { addressByIds } = await import('./helpers/catalogAddress.js')
   const story = ww2.find(({ id }) => id === 'partizan-3d')
   const basic = story.looks.find(({ id }) => id === 'strelac')
-  const sutjeska = story.looks.find(({ id }) => id === 'sutjeska')
   const pixelArt = story.looks.find(({ id }) => id === 'pixel-art')
   const portrait1943 = story.lookOptions.find(({ id }) => id === 'face').choices.find(({ id }) => id === 'portret-1943')
   const kind = { id: 'drugi-svetski-rat-3d', stories: [story] }
   const address = addressByIds([kind], `${kind.id}/${story.id}`)
   assert.equal(findStory([kind], address).look, pixelArt)
-  assert.equal(findStory([kind], addressByIds([kind], `${kind.id}/${story.id}/sutjeska`)).look, sutjeska)
   const objects = []
   const stage = { add: (...items) => objects.push(...items), session: { scope: { add() {} } } }
   const body = await story.create(stage, 1, findStory([kind], address).look.value)
@@ -500,20 +498,13 @@ test('switching Koča variants keeps him in the same scene and pose', async t =>
   view.actions.idle.time = .18
   const before = [...objects]
 
-  stage.setLook(sutjeska.value)
-  assert.notEqual(skin.geometry, originalGeometry)
-  assert.equal(view.anim.twoHandedWeapon, weapon)
-  const uniform = () => skin.material.find(({ name }) => name === '_1___Default')
-  const shader = { ...THREE.ShaderLib.phong, uniforms: {} }
-  uniform().onBeforeCompile(shader)
   stage.setLook(basic.value)
-  assert.equal(uniform().map, shader.uniforms.sutjeskaTrousers.value)
+  assert.equal(view.anim.twoHandedWeapon, weapon)
   const basicShader = { ...THREE.ShaderLib.phong, uniforms: {} }
-  uniform().onBeforeCompile(basicShader)
+  skin.material.find(({ name }) => name === '_1___Default').onBeforeCompile(basicShader)
   assert.match(basicShader.fragmentShader, /diffuseColor\.rgb = mix\(diffuseColor\.rgb, red, opacity\)/)
   assert.doesNotMatch(basicShader.fragmentShader, /sutjeskaTrousers/)
   assert.equal(basicShader.uniforms.partisanBadgeRadius.value, .034)
-  assert.equal(shader.uniforms.partisanBadgeRadius.value, .039)
 
   stage.setLook(pixelArt.value)
   assert.equal(skin.geometry, originalGeometry)
@@ -642,7 +633,7 @@ test('Sava opens in his olive pixel art, switches looks on the same mesh and bac
     'without his own clothes, nor the dark olive and olive blouses (owner, 2026-12-03)')
   const { variants } = await import('/core3d/actor/derived/ww2/partisanLooks.js')
   const objects = []
-  // its views, as a stage's children, on which his pack is worn
+  // its views, as a stage's children
   const stage = { add: (...items) => objects.push(...items), children: objects, session: { scope: { add() {} } } }
   await savo.create(stage, 1)
   const [, view] = objects
@@ -858,10 +849,9 @@ test('the SS officer wears the feldgrau greatcoat with the badges of his unit in
   motionFilesFromDisk(t)
   const { ww2 } = await import('/catalog/stories/characters3d.js')
   const { description: officer } = await import('/core3d/actor/derived/ww2/NaziOfficer.js')
-  const { dressSSOfficerOf } = await import('/core3d/actor/derived/ww2/ssOfficerLook.js')
   const story = ww2.find(({ id }) => id === 'nacisticki-oficir-3d')
-  assert.equal(story.looks[0].value.dressOf, dressSSOfficerOf)
-  assert.equal(officer.dress, dressSSOfficerOf({ unit: story.lookOptions[0].choices[0].value }), 'in the games as first in the catalog')
+  assert.equal(story.looks[0].value.dressOf({ unit: story.lookOptions[0].choices[0].value }), officer.dress,
+    'in the games as first in the catalog')
   const views = []
   const stage = { add: (body, view) => views.push(view), session: { scope: { add() {} } } }
   const dressed = async(look, choices) => {
@@ -1305,7 +1295,7 @@ test('a picture finds its wreck from its full address as from its path, and they
 test('other catalog FBX models keep every triangle, material, vertex attribute and skeleton after regrouping', async t => {
   t.mock.method(THREE.TextureLoader.prototype, 'load', () => new THREE.Texture())
   const candidates = [
-    ['weapon/rifle.fbx', 5, 2],
+    ['vehicle/armored-car/lancia-1ZM/lancia.fbx', 46, 5],
   ]
   const faces = geometry => geometry.groups.flatMap(group => {
     const result = []

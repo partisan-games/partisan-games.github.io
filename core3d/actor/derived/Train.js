@@ -12,6 +12,10 @@ export const railwayCars = {
   // scale, its height of 4.55 m over the model's .8653, and as far under the cab as it was in it
   br52: { name: 'BR 52', engine: true, model: { file: 'vehicle/train/br52/model.glb', size: 4.55, angle: -Math.PI / 2 } },
   'br52-tender': { name: 'Tender BR 52', overlaps: .74, model: { file: 'vehicle/train/br52-tender/model.glb', scale: 4.55 / .8653, angle: -Math.PI / 2 } },
+  // the armoured war locomotive of the German armoured trains and its tender, printed at 1:72 and leading towards +z
+  'br57-armored': { name: 'Oklopna lokomotiva BR 57', engine: true, model: { file: 'vehicle/train/br57-armored/model.glb', scale: .072, angle: Math.PI } },
+  'br57-armored-tender': { name: 'Oklopni tender BR 57', overlaps: .92, model: { file: 'vehicle/train/br57-armored-tender/model.glb', scale: .072, angle: Math.PI } },
+  'armored-wagon': { name: 'Oklopni vagon', model: { file: 'vehicle/train/armored-wagon/model.glb', scale: .072 } },
   // Proleterka of Oštrelj, with a red star on its smokebox door, as on the first Partisan locomotive at Drvar in 1942;
   // the door is .33 m behind the buffers
   'narrow-locomotive': { name: 'Proleterka', engine: true, narrow: true, star: { height: 1.72, inset: .33, radius: .3 }, model: { file: 'vehicle/train/proleterka/model.glb', scale: 1 } },

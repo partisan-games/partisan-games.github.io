@@ -71,6 +71,8 @@ export const vehicles = {
   // an armoured half-track with ten rocket tubes, which the pool does not fire; its use in Yugoslavia is unconfirmed
   'panzerwerfer-42': { name: 'Panzerwerfer 42', kind: 'armoredCar',
     ...model('vehicle/armored-car/panzerwerfer-42/model.glb', 2.5, right) },
+  'sdkfz-250': { name: 'Sd.Kfz. 250', kind: 'armoredCar', ...model('vehicle/armored-car/sdkfz-250/model.glb', 2.02, ahead) },
+  'sdkfz-251': { name: 'Sd.Kfz. 251', kind: 'armoredCar', ...model('vehicle/armored-car/sdkfz-251/model.glb', 2.141, ahead) },
   'ba-64': { name: 'BA-64', kind: 'armoredCar', ...model('vehicle/armored-car/ba-64/model.glb', 1.9) },
   kubelwagen: { name: 'Kübelwagen', kind: 'car', ...model('vehicle/car/kubelwagen/model.fbx', 1.676) },
   'volkswagen-82e': { name: 'Volkswagen 82E', kind: 'car', ...model('vehicle/car/volkswagen-typ-82e/model.fbx', 1.448) },

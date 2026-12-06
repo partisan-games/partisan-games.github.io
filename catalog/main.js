@@ -1,4 +1,4 @@
-import { addressOf, createCatalog, dimensionOf, findStory, frameOf, soldierPreviewScale } from './catalog.js'
+import { addressOf, createCatalog, dimensionOf, findStory, frameOf, slug, soldierPreviewScale } from './catalog.js'
 import Stage2D from './Stage2D.js'
 import { zoomStep } from './scales.js'
 import { attackControls } from './attackControls.js'
@@ -24,11 +24,11 @@ const shotNames = ['up', 'straight', 'down', 'drop', 'behind']
 
 const catalog = createCatalog(list, kinds)
 const find = address => findStory(kinds, address)
-// a picture or video of the shown story is named by its address
-const fileName = () => location.hash.slice(1).replaceAll('/', '-')
 
 /** The story on the stage, once its block is made. */
 let shown
+// a picture or video of the shown story is named by its address, its look and its weapon
+const fileName = () => [location.hash.slice(1), shown.look?.name, shown.weapon?.name].filter(Boolean).map(slug).join('-')
 /** The way a story that can face either side shows its block: 1 right, -1 left; each story starts from its own. */
 let way = 1
 
@@ -52,6 +52,20 @@ const tuningOf = (story, part, weapon) => {
 const chosenPart = (story, parts) => parts.find(part => part === chosenParts.get(story)) ?? parts[0]
 /** The part of the shown story's tuning `id`. */
 const partOf = id => shown.story.tuning.find(part => part.id === id)
+/**
+ * The look and the weapon chosen for each story, kept while the catalogue is open; none chosen, its first, or those an
+ * older link names, and the weapon of the look chosen.
+ */
+const chosenLooks = new Map(), chosenWeapons = new Map()
+function chosenAt(address) {
+  const { kind, story, look, weapon } = find(address)
+  if (address !== addressOf(kind, story)) {
+    if (look) chosenLooks.set(story, look)
+    if (weapon) chosenWeapons.set(story, weapon)
+  }
+  const chosenLook = chosenLooks.get(story) ?? look
+  return { kind, story, look: chosenLook, weapon: chosenWeapons.get(story) ?? chosenLook?.weapon ?? story.weapons?.[0] }
+}
 /** The choice made in each of the lists of a story's looks, `lookOptions`, kept while the catalogue is open; the first at first. */
 const chosenOptions = new Map()
 const chosenOf = option => chosenOptions.get(option) ?? option.choices[0]
@@ -97,33 +111,36 @@ const animationButtons = stage => /* html */`
     <button data-follow aria-pressed="${Boolean(stage.followed)}">Prati kamerom</button>
   </fieldset>`
 
-/** Makes the story in the address anew; another story than the one shown starts facing its own way. */
-async function show({ restart = false, remake = false } = {}) {
+/**
+ * Makes the story in the address, with its chosen look and weapon, anew; another story than the one shown starts facing
+ * its own way. The one shown stays on the screen until the new one is made.
+ */
+async function show({ restart = false } = {}) {
   const turn = ++asked
   const previous = shown
-  const { kind, story, look, weapon } = find(location.hash.slice(1))
-  const address = addressOf(kind, story, look, weapon)
+  const { kind, story, look, weapon } = chosenAt(location.hash.slice(1))
+  const address = addressOf(kind, story)
   if (location.hash.slice(1) !== address) history.replaceState(null, '', '#' + address)
   // a look of another block is another actor, made anew, and so is one with another gun, which brings its own clips
   const sameBlock = (previous?.look?.block ?? story.block) === (look?.block ?? story.block)
   const sameGun = previous?.look?.value?.weapon === look?.value?.weapon
-  if (!restart && !remake && previous?.story === story && previous.look !== look && previous.weapon === weapon && sameBlock && sameGun
+  if (!restart && previous?.story === story && previous.look !== look && previous.weapon === weapon && sameBlock && sameGun
     && previous.stage.setLook) {
     previous.stage.setLook(look?.value)
     previous.look = look
     drawPanel()
     return
   }
-  shown = null
   // the same story made anew, for another look or weapon, keeps the view it had, so the actor does not jump
   const view = !restart && previous?.story === story ? previous.stage.view : null
-  previous?.stage.end()
   if (story !== previous?.story) way = story.way ?? 1
   catalog.select(kind, story)
-  panel.replaceChildren()
   const Stage = story.stage ?? Stage2D
-  document.body.dataset.stage = story.unavailable ? 'unavailable' : dimensionOf(story)
   if (story.unavailable) {
+    shown = null
+    previous?.stage.end()
+    document.body.dataset.stage = 'unavailable'
+    panel.replaceChildren()
     const title = document.createElement('h2'), message = document.createElement('p')
     title.textContent = story.name
     message.textContent = story.unavailable
@@ -139,17 +156,20 @@ async function show({ restart = false, remake = false } = {}) {
     Object.fromEntries(story.lookOptions?.map(option => [option.id, chosenOf(option).value]) ?? []))
   if (stage instanceof Stage2D) await stage.imagesLoaded()
   if (turn !== asked) return stage.end()
+  shown?.stage.end()
+  document.body.dataset.stage = dimensionOf(story)
   // a block with none of its game's controls gets the standard ones
   const barrel = stage.controllers.length ? null : standardControls(stage, block)
   stage.controllers.push(keepStocked(block))
   stage.frame?.(block)
   if (view) stage.view = view
   stage.follow(block)
-  for (const part of story.tuning ?? []) part.apply(stage, tuningOf(story, part, weapon))
   slowable(stage)
-  stage.start()
   shown = { kind, story, look, weapon, stage, block, barrel }
+  for (const part of story.tuning ?? []) part.apply(stage, tuningOf(story, part, weapon))
+  // dressed before it starts, so it is not seen without what it wears
   if (story.accessories) await wearChosen()
+  stage.start()
   if (turn !== asked) return
   drawPanel()
 }
@@ -178,14 +198,14 @@ const healthBar = ({ health }) => /* html */`
   <label class="catalog-health">Zdravlje: ${number(health.maximum, 1)} <progress data-health max="${health.maximum}" value="${health.current}"></progress></label>`
 
 /**
- * The looks of a block drawn in several ways, as the markings of a plane, the one shown pressed; each has an address.
+ * The looks of a block drawn in several ways, as the markings of a plane, the one shown pressed.
  * Under them a list for each choice its every look has, as a soldier's unit and face, closed showing what it asks
  * (its `name`), open its choices, each with a round mark, full of the one chosen, so that they stand in one line.
  */
-const lookButtons = (kind, story, current, weapon) => /* html */`
+const lookButtons = (story, current, weapon) => /* html */`
   <fieldset>
     <legend>${story.artViews ? 'Pogled' : 'Varijacije'}</legend>
-    ${(story.looks ?? []).map(look => `<button data-look="${addressOf(kind, story, look, weapon)}" aria-pressed="${look === current}">${look.name}</button>`).join('')}
+    ${(story.looks ?? []).map((look, index) => `<button data-look="${index}" aria-pressed="${look === current}">${look.name}</button>`).join('')}
     ${optionsWith(story, weapon).map(option => `<select class="catalog-option" data-look-option="${option.id}" aria-label="${option.name}">
         <option value="" selected disabled hidden>${option.name}</option>
         ${option.choices.map(choice => `<option value="${choice.id}">${choice === chosenOf(option) ? '●' : '○'} ${choice.name}</option>`).join('')}
@@ -218,15 +238,19 @@ const accessoryButtons = (story, figure) => /* html */`
   </fieldset>`
 
 /**
- * The weapons a block can hold whatever it wears, the one held pressed; each has an address. Under them, how the gun
- * sits in the hands, but for bare hands.
+ * The weapons a block can hold whatever it wears, the one held pressed. Bare hands have no button:
+ * the weapon held, clicked again, is put down, as an accessory is taken off (owner). Under them, how the gun sits in
+ * the hands, but for bare hands.
  */
-const weaponButtons = (kind, story, look, current) => /* html */`
+const weaponButtons = (story, current) => {
+  const bare = story.weapons.find(({ value }) => value === 'unarmed')
+  return /* html */`
   <fieldset>
     <legend>Oružje</legend>
-    ${story.weapons.map(weapon => `<button data-look="${addressOf(kind, story, look, weapon)}" aria-pressed="${weapon === current}">${weapon.name}</button>`).join('')}
-    ${current?.value === 'unarmed' ? '' : partsFold('Pozicioniranje', 'oruzje', gunParts(story))}
+    ${story.weapons.map((weapon, index) => weapon === bare ? '' : `<button data-weapon="${weapon === current && bare ? story.weapons.indexOf(bare) : index}" aria-pressed="${weapon === current}">${weapon.name}</button>`).join('')}
+    ${bare && current === bare ? '' : partsFold('Pozicioniranje', 'oruzje', gunParts(story))}
   </fieldset>`
+}
 
 /** The two sides a block can face, the one it faces pressed. */
 const sideButtons = () => /* html */`
@@ -246,7 +270,7 @@ const shotButtons = shots => shotNames
 let infoOpen = false
 
 function drawPanel() {
-  const { kind, story, look, weapon, block, stage } = shown
+  const { story, look, weapon, block, stage } = shown
   const controls = attackControls(block)
   // a hit stands among the states of a block that can die, or else before Reset
   const dies = block.states?.includes('dead'), hit = dies ? '' : hitButton(block)
@@ -268,8 +292,8 @@ function drawPanel() {
       <button data-picture title="Sačuvaj sliku prikaza (PNG)">SLIKA</button><button data-video aria-pressed="${isRecording()}" title="Snimi video prikaza (WebM); drugi klik ga čuva">VIDEO</button>
       ${story.weapons || story.lookOptions || story.tuning ? `<button data-copy-character title="Kopiraj podešavanje lika" aria-label="Kopiraj podešavanje lika">${copyIcon}</button>` : ''}
     </div>
-    ${story.looks || optionsWith(story, weapon).length ? lookButtons(kind, story, look, weapon) : ''}
-    ${story.weapons ? weaponButtons(kind, story, look, weapon) : partsFold('Pozicioniranje', 'oruzje', gunParts(story))}
+    ${story.looks || optionsWith(story, weapon).length ? lookButtons(story, look, weapon) : ''}
+    ${story.weapons ? weaponButtons(story, weapon) : partsFold('Pozicioniranje', 'oruzje', gunParts(story))}
     ${story.accessories && shownFigure() ? accessoryButtons(story, shownFigure()) : ''}
     ${'way' in story ? sideButtons() : ''}
     ${block.states || states.length || controls.acts.length
@@ -316,7 +340,7 @@ function characterSettings() {
   const worn = (story.accessories ?? []).filter(({ id }) => figure && wornAccessory(figure, id).length).map(({ id }) => id)
   const parts = (story.tuning ?? []).filter(part => !part.accessory || worn.includes(part.accessory))
   return `${story.name}: ${JSON.stringify({
-    address: addressOf(kind, story, look, weapon), look: look?.id, weapon: weapon?.id,
+    address: addressOf(kind, story), look: look?.id, weapon: weapon?.id,
     options: Object.fromEntries(optionsWith(story, weapon).map(option => [option.id, chosenOf(option).id])),
     accessories: story.accessories ? worn : undefined,
     tuning: Object.fromEntries(parts.map(part => [part.title?.({ weapon }) ?? part.name, tuningOf(story, part, weapon)])),
@@ -352,10 +376,14 @@ panel.addEventListener('click', event => {
   }
   const { block, stage } = shown
   if ('hit' in button.dataset) return block.takeHit(block.health.maximum * hitShare)
-  // another look is the story at its own address
+  // another look or weapon is chosen on the story shown, at its own address
   if ('look' in button.dataset) {
-    location.hash = button.dataset.look
-    return
+    chosenLooks.set(shown.story, shown.story.looks[button.dataset.look])
+    return show()
+  }
+  if ('weapon' in button.dataset) {
+    chosenWeapons.set(shown.story, shown.story.weapons[button.dataset.weapon])
+    return show()
   }
   if ('accessory' in button.dataset) {
     const { story } = shown
@@ -462,7 +490,7 @@ panel.addEventListener('change', event => {
   if (lookOption) {
     const option = shown.story.lookOptions.find(({ id }) => id === lookOption)
     chosenOptions.set(option, option.choices.find(({ id }) => id === event.target.value))
-    return show({ remake: true })
+    return show()
   }
   if (!('tunePart' in event.target.dataset)) return
   chosenParts.set(shown.story, partOf(event.target.value))
