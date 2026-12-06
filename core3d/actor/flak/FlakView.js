@@ -1,15 +1,14 @@
-import { Box3, DirectionalLight, Group, HemisphereLight, MathUtils, PerspectiveCamera, Vector3 } from 'three'
+import { Box3, MathUtils, Vector3 } from 'three'
+import { assets } from '/config.js'
 import { loadedModel } from '/core3d/assets/models.js'
-import OverlayView from '/core3d/OverlayView.js'
-import { Smoke } from '/core3d/Particles.js'
 
 /**
- * How far above his seat and behind its middle the gunner has his eyes, in metres: there the ring of the sight is
- * round the middle of his view, measured on the model.
+ * How far above his seat and behind its middle the gunner has his eyes, in metres: there the cross of the sight is
+ * in the middle of his view, where the rounds go, measured on the picture of the model.
  */
-const sighting = { up: 1.03, back: .15 }
-/** The barrels smoke from `heat` on, and thickest when too hot. */
-const smoking = { heat: .5 }
+const sighting = { up: 1.005, back: .15 }
+/** The barrels smoke from `heat` on, and thickest when too hot, each puff rising for `seconds`. */
+const smoking = { heat: .5, seconds: 1 }
 
 /** Where the gunner of the Flakvierling `model` has his eyes, in its own metres: behind its ring sight. */
 export function gunnerEye(model) {
@@ -35,48 +34,77 @@ function muzzlesOf(model) {
 }
 
 /**
- * The Flakvierling seen from its gunner's seat, drawn over the world, so the train and the trees do not cut into it:
- * its four barrels ahead of him, turning and rising with his look, kicking back a little at each round, and smoking
- * as the `firearm`'s barrels grow hot. `muzzle` is where its rounds leave, as a camera at the gunner's eyes sees it:
- * x to the right, y up and -z ahead.
+ * The picture of the Flakvierling from its gunner's seat (owner: a picture, not a model, so its ring sight is always
+ * whole and where the rounds go), drawn from the model at a screen `height` of pixels with the view's `fov` in
+ * degrees; `middle` is the screen's middle in it, where the cross of its ring sight is. Its across line is drawn as
+ * thin as the upright one, which the model draws thinner (owner).
+ */
+export const flakPicture = { src: `${assets.images}ui/flakvierling-sight.webp`, height: 1080, middle: { x: 738, y: 269 }, fov: 60 }
+const slope = Math.tan(MathUtils.degToRad(flakPicture.fov / 2))
+
+const style = 'position: absolute; left: 0; top: 0; pointer-events: none; display: block;'
+
+/**
+ * The Flakvierling seen from its gunner's seat, a picture over the world as big as the screen is high: its four
+ * barrels ahead of him, still as his look turns them with him, the mount shaking a little at each round, and smoke
+ * rising from the muzzles as the `firearm`'s barrels grow hot. `muzzle` is where its rounds leave, as a camera at the
+ * gunner's eyes sees it: x to the right, y up and -z ahead.
  */
 export default class FlakView {
   constructor(player, description, firearm) {
     Object.assign(this, { player, firearm })
     this.shots = player.shotsFired
     this.kick = 0
-    this.overlay = new OverlayView(new PerspectiveCamera(60, 1, .05, 10))
+    this.puffs = []
     const model = loadedModel(description).clone(true)
     const eye = gunnerEye(model)
-    model.position.copy(eye).negate()
     // its barrels lie along +z, and the view looks along -z
-    this.gun = new Group().add(model)
-    this.gun.rotation.y = Math.PI
     this.muzzle = muzzlesOf(model).sub(eye).applyAxisAngle(new Vector3(0, 1, 0), Math.PI)
-    this.smoke = new Smoke({ num: 16, size: .35, maxRadius: .08, minVelocity: .4, maxVelocity: 1, min: -1.2 })
-    this.smoke.mesh.position.copy(this.muzzle)
-    this.smoke.mesh.visible = false
-    const light = new DirectionalLight(0xffe8c8, 2.2)
-    light.position.set(-1, 2, 1)
-    this.overlay.scene.add(this.gun, this.smoke.mesh, new HemisphereLight(0xfff5e3, 0xa69a8a, 1.8), light)
+    this.picture = new Image()
+    this.picture.src = flakPicture.src
+    this.canvas = document.createElement('canvas')
+    this.canvas.style.cssText = style
+    document.body.appendChild(this.canvas)
   }
 
   update(dt) {
     const fired = this.player.shotsFired > this.shots
     this.shots = this.player.shotsFired
     this.kick = fired ? 1 : Math.max(0, this.kick - 14 * dt)
-    // the rounds shake the whole mount, the gunner with it
-    this.gun.position.set((Math.random() - .5) * .004 * this.kick, (Math.random() - .5) * .004 * this.kick, .02 * this.kick)
     const haze = MathUtils.smoothstep(this.firearm.heat, smoking.heat, 1)
-    this.smoke.mesh.visible = haze > 0
-    this.smoke.mesh.material.opacity = haze
-    if (haze > 0) this.smoke.update(dt)
+    if (haze > 0 && Math.random() < dt * 16) this.puffs.push({ age: 0, x: (Math.random() - .5) * .02 })
+    for (const puff of this.puffs) puff.age += dt
+    this.puffs = this.puffs.filter(({ age }) => age < smoking.seconds)
+    this.draw(haze)
   }
 
-  /** Draws the gun over the world `renderer` has drawn this frame, seen as wide as the screen's `aspect`. */
-  renderOver(renderer, aspect) {
-    if (!this.player.alive) return
-    this.overlay.fit(aspect)
-    this.overlay.render(renderer)
+  draw(haze) {
+    const { canvas, picture } = this
+    const width = window.innerWidth, height = window.innerHeight
+    if (canvas.width !== width || canvas.height !== height) Object.assign(canvas, { width, height })
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return
+    ctx.clearRect(0, 0, width, height)
+    if (!this.player.alive || !picture.complete || !picture.naturalWidth) return
+    // the rounds shake the whole mount, the gunner with it
+    const scale = height / flakPicture.height, shake = 2.5 * this.kick * scale
+    const x = width / 2 - flakPicture.middle.x * scale + (Math.random() - .5) * shake
+    const y = height / 2 - flakPicture.middle.y * scale + (Math.random() - .5) * shake + 8 * this.kick * scale
+    ctx.drawImage(picture, x, y, picture.naturalWidth * scale, picture.naturalHeight * scale)
+    if (!this.puffs.length) return
+    const { x: mx, y: my, z: mz } = this.muzzle
+    const pixels = height / 2 / slope
+    const sx = width / 2 + mx / -mz * pixels, sy = height / 2 - my / -mz * pixels
+    for (const { age, x: drift } of this.puffs) {
+      const share = age / smoking.seconds
+      ctx.fillStyle = `rgba(200, 200, 200, ${haze * .35 * (1 - share)})`
+      ctx.beginPath()
+      ctx.arc(sx + drift * pixels, sy - share * .25 * pixels / -mz, (.02 + share * .06) * pixels / -mz, 0, Math.PI * 2)
+      ctx.fill()
+    }
+  }
+
+  end() {
+    this.canvas.remove()
   }
 }

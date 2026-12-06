@@ -42,6 +42,7 @@ Telefon češće pada zbog memorije nego zbog sporog crtanja [5].
 - **LOD** daljinom: svaki nivo 50–80% manje trouglova; smanjuje trouglove, ne pozive, pa ide uz InstancedMesh [1, 5, 6, 8]. Daleki likovi kao slike su vrsta LOD-a ([EN-03](PLAN.md#en-03)).
 - **Statični predmeti**: `matrixAutoUpdate = false` posle jednog `updateMatrix()` [1, 5], kao [Corpses](../core3d/actor/Corpses.js).
 - **Pogađanje (raycast)** samo na malom spisku ili prostijim oblicima [1, 5, 8].
+- **2D slika umesto modela koji stoji uz kameru** (vlasnik): ono što se ne pomera prema oku, kao oružje igrača u prvom licu, snima se jednom iz igre na providnoj pozadini, na visini ekrana od 1.080 piksela i istim uglom vida, pa se crta kao slika srazmerna visini ekrana, oko tačke koja je bila sredina ekrana. Nestaju trouglovi, svetlo i poseban prolaz crtanja, a slika se može doraditi (izjednačena debljina krsta nišana). Trzaj i dim se crtaju u 2D. Krst nišana mora biti na sredini, gde idu meci, što se meri na slici. Ovde [nišan Flakvierlinga](../core3d/actor/flak/FlakView.js) u Oštrelju: model od 2.259 trouglova postao je slika od 29 KB.
 
 ## Likovi sa kostima
 

@@ -1136,7 +1136,6 @@ export default class OstreljScene extends Scene3D {
     const { firearm, gun, views } = flakSeat(this.player, guns[flak].model, this.camera)
     this.firearm = firearm
     this.flakView = gun
-    this.session.scope.add(() => this.disposeScene(gun.overlay.scene))
     const playerModel = new CharacterModel(this.player, { mesh: createPlayerBox({ visible: false }),
       attackSound: 'aircraft-gun.mp3', attackProfile: 'cannon' })
     this.audioPlayer = () => playerModel
@@ -1837,11 +1836,6 @@ export default class OstreljScene extends Scene3D {
     this.travel += this.speed * dt
     this.placeTrain(this.travel)
     if (!this.fighting && this.travel >= ostrelj.camera.cut) this.endFilm()
-  }
-
-  render() {
-    super.render()
-    this.flakView?.renderOver(this.renderer, this.camera.aspect)
   }
 }
 
