@@ -1128,10 +1128,10 @@ const ww2Stories = [
   {
     ...character('peko-dapcevic-3d', 'Peko', library, pekoModule),
     catalogGroup: ['Vojnici', 'Partizani'], uniform: pekoUniform,
-    looks: [{ id: 'bluza-1944', name: 'Bluza 1944', uniform: pekoUniform, value: {
-      dressOf: ({ unit = peko1944, face = pekoFace }) => pekoDressOf({ unit, face }),
-    } }, { id: 'pixel-art', name: 'Pixel art', uniform: pekoUniform, value: {
+    looks: [{ id: 'pixel-art', name: 'Pixel art', uniform: pekoUniform, value: {
       dressOf: ({ unit = pekoPixel1944, face = pekoPixelFace }) => pekoPixelDressOf({ unit, face }),
+    } }, { id: 'bluza-1944', name: 'Bluza 1944', uniform: pekoUniform, value: {
+      dressOf: ({ unit = peko1944, face = pekoFace }) => pekoDressOf({ unit, face }),
     } }],
     weapons: [bareHands],
     lookOptions: [
