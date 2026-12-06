@@ -26,10 +26,10 @@ const windows = [
   ['Izbor aviona (Vis)', visStart],
   ['Izbor bombardera (Ratweek)', ratweekStart],
   ['Izbor avatara', avatarStart],
-  ['Pauza', classes => pauseScreen(classes, { costsToken: true })],
+  ['Pauza', classes => pauseScreen(classes)],
   ['Podešavanja', settingsScreen],
-  ['Pobeda', classes => endScreen(classes, { outcome: victoryOutcome('All the factories are destroyed.'), costsToken: true })],
-  ['Poraz', classes => endScreen(classes, { outcome: defeatOutcome('Your plane is down.'), costsToken: true })],
+  ['Pobeda', classes => endScreen(classes, { outcome: victoryOutcome('All the factories are destroyed.') })],
+  ['Poraz', classes => endScreen(classes, { outcome: defeatOutcome('Your plane is down.') })],
   ['Poruka', () => messageScreen('Destroy the factories')],
 ]
 

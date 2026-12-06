@@ -27,6 +27,7 @@ import { workerCaps } from '/core3d/actor/derived/ww2/partisanLooks.js'
 import GrenadeProp, * as grenadeModule from '/core3d/actor/GrenadeProp.js'
 import { grenadeModels } from '/core3d/actor/GrenadeModel.js'
 import WeaponProp, * as weaponPropModule from '/core3d/actor/WeaponProp.js'
+import { weaponStatistics } from '/core/gameplay/weaponStatistics.js'
 import Gun, * as gunModule from '/core3d/actor/derived/ww2Guns.js'
 import * as weapons from '/core3d/actor/weaponModels.js'
 import { inCatalog } from '../outOfWar.js'
@@ -179,17 +180,31 @@ const debris = Object.entries(warDebrisModule.warDebris).map(([kind, { name, mod
 }))
 
 /** The games each tree grows in; one in none is the catalogue's. */
-const treeGames = { linden: ['kraljevo'], oak: ['kraljevo'], 'burnt-oak': ['kraljevo', 'drvar'], broadleaf: ['kraljevo', 'drvar'],
+const treeGames = { 'lowpoly-fir': ['ostrelj'], linden: ['kraljevo'], oak: ['kraljevo'], 'burnt-oak': ['kraljevo', 'drvar'], broadleaf: ['kraljevo', 'drvar'],
   'young-broadleaf': ['kraljevo'], 'willow-15': ['kraljevo'] }
+
+/** The conifers among them, listed after the broadleaf trees under a line (owner, 2026-12-06). */
+const conifers = new Set(['lowpoly-fir', 'painted-pine'])
+
+/** The shades a low poly fir is tried in (owner), from the ends and middle of `firShades`; its own colours first. */
+const { hue, lightness } = treeModule.firShades
+const middleOf = ([low, high]) => (low + high) / 2
+const firShade = { id: 'shade', name: 'Nijansa', choices: [
+  { id: 'izvorna', name: 'Izvorna' },
+  ...[['tamna', 'Tamna', middleOf(hue), lightness[0]], ['svetla', 'Svetla', middleOf(hue), lightness[1]],
+    ['zuckasta', 'Žućkasta', hue[0], middleOf(lightness)], ['plavicasta', 'Plavičasta', hue[1], middleOf(lightness)]]
+    .map(([id, name, h, l]) => ({ id, name, value: treeModule.shadeOf(h, l) })),
+] }
 
 /** The trees of the countryside, each alone. */
 const trees = Object.entries(treeModule.trees).map(([kind, { name, model }]) => ({
   id: `drvo-${kind}`, name, game: treeGames[kind] ? gameTitles(...treeGames[kind]) : 'Katalog', block: treeModule,
-  stage: Stage3D,
+  stage: Stage3D, secondBand: conifers.has(kind),
   catalogGroup: ['Scenografija', 'Drveće'],
-  create: async stage => {
+  ...kind === 'lowpoly-fir' && { lookOptions: [firShade] },
+  create: async(stage, way, look, weapon, { shade } = {}) => {
     await requestModels([model])
-    const block = new Tree(kind)
+    const block = new Tree(kind, { shade })
     stage.add(block)
     return block
   },
@@ -333,27 +348,27 @@ const workerCap = {
  * The PS1 MP40 lies on its side, its barrel along +x and its magazine down along +z.
  */
 const mp40Ps1 = { file: 'weapon/mp40-ps1/model.glb', scale: 1, barrel: [1, 0, 0], tip: [1, .5, .105] }
-// the lowpoly Mosin-Nagant M1891/30 lies with its barrel along +x, its bolt handle along +z
-const mosin = { file: 'weapon/mosin-nagant/model.glb', scale: 1, barrel: [1, 0, 0], tip: [1, .856, .22] }
 
-/** The guns the games' characters hold, each on its own, at its real length (owner, 2026-12-02). */
+/**
+ * The guns the games' characters hold, each on its own, at its real length (owner, 2026-12-02), with the real values
+ * of its `firearm` of `weaponStatistics` in the Info, its own or the one its model fires by, under its description.
+ */
 const guns = [
-  [weapons.rifle, 'kar98k', 'Kar98k'],
+  [weapons.rifle, 'kar98k', 'Kar98k', undefined, 'kar98k'],
   [weapons.berthier, 'berthier', 'Berthier'],
-  // an M1891/30 is 1,232 mm long
-  [mosin, 'mosin-nagant', 'Mosin-Nagant', 1.232],
+  [weapons.mosinNagant, 'mosin-nagant', 'Mosin-Nagant'],
   [weapons.mp40, 'mp40', 'MP40'],
-  [mp40Ps1, 'mp40-ps1', 'MP40 PS1', weapons.mp40.hold.length],
+  [mp40Ps1, 'mp40-ps1', 'MP40 PS1', weapons.mp40.hold.length, 'mp40'],
   [weapons.sten, 'sten', 'Sten'],
   [weapons.mg42, 'mg42', 'MG 42'],
   [weapons.mg34, 'mg34', 'MG 34'],
   [weapons.bren, 'bren', 'Bren'],
-  [weapons.flameGun, 'bacac-plamena', 'Bacač plamena'],
+  [weapons.flameGun, 'bacac-plamena', 'Bacač plamena', undefined, 'flammenwerfer35'],
   // a Luger P08 is 22 cm long
   [weapons.luger, 'luger', 'Luger', .22],
   [weapons.revolver, 'revolver', 'Revolver', .235],
-].map(([model, id, name, length]) => ({
-  id, name, game: 'Katalog', block: weaponPropModule, stage: Stage3D, catalogGroup: ['Oružje'],
+].map(([model, id, name, length, firearm = model.firearm]) => ({
+  id, name, firearm, intro: weaponStatistics[firearm].description, game: 'Katalog', block: weaponPropModule, stage: Stage3D, catalogGroup: ['Oružje'],
   create: async stage => {
     await requestModels([model])
     const block = new WeaponProp(model, length)

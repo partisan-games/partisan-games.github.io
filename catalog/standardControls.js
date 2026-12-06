@@ -10,14 +10,13 @@ const turnSpeed = .7
  * 2026-11-29): a 3D character walks, turns and attacks as `CharacterKeys` lead it; a block seen from the side walks left
  * and right with the arrows if it can, turns its barrel or rifle up and down between its level shot (`straight`) and
  * its raised one (`up`) if it has both, and attacks on the attack key where it points. The screen always shows all four
- * arrows, as a standard joystick (owner, 2026-11-29). The stage runs the controls, and the story's end takes them off
- * the page. Gives its barrel, or null.
+ * arrows, as a standard joystick (owner, 2026-11-29). The stage runs the controls, and ending them, as the stage's end
+ * does, takes them off the page. Gives its barrel, or null.
  */
 export default function standardControls(stage, block) {
   if (typeof block.steer === 'function' && block.acts) {
     const input = new Input({ useJoystick: true })
     stage.controllers.push(new CharacterKeys(block, input))
-    stage.session.scope.add(() => input.end())
     return null
   }
   const walks = typeof block.face === 'function' && Boolean(block.states?.includes('move'))
@@ -48,8 +47,8 @@ export default function standardControls(stage, block) {
         block.setState('attack')
       }
     },
+    end: () => input.end(),
   })
-  stage.session.scope.add(() => input.end())
   return barrel
 }
 

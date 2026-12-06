@@ -7,6 +7,7 @@ import optimizeGeometry from '/core3d/assets/optimizeGeometry.js'
 import stageColors from './stageColors.js'
 import { giveMaps, takeMaps } from './untextured.js'
 import { zoomStep } from './scales.js'
+import runCleanups from '/core/runtime/runCleanups.js'
 
 /** How far the floor reaches each way from the middle, in metres: far enough to see a plane fly on, land and stop. */
 const floorSize = 500
@@ -124,6 +125,8 @@ export default class Stage3D extends Scene3D {
     // just above the floor, so the two do not flicker
     grid.position.y = .01
     this.addMesh(grid)
+    // what stays when a block is made anew in it
+    this.setting = new Set(this.scene.children)
     this.camera.position.set(0, 3, 6)
     this.controls = await createOrbitControls(this.camera, this.renderer.domElement)
     this.controls.minDistance = 0
@@ -156,6 +159,27 @@ export default class Stage3D extends Scene3D {
     }
     canvas.addEventListener('wheel', rotate, { capture: true, passive: false })
     this.session.scope.add(() => canvas.removeEventListener('wheel', rotate, true))
+  }
+
+  /**
+   * Makes a block anew in this stage by `make`, as for another weapon, and takes off the one shown, with what it
+   * brought, only once the new one is made, so the view never stands empty; gives the new block.
+   */
+  async swap(make) {
+    const old = { objects: [...this.children], controllers: [...this.controllers],
+      meshes: this.scene.children.filter(mesh => !this.setting.has(mesh)) }
+    // what a story sets on its stage for its block, made anew with it
+    delete this.setLook
+    delete this.bareHands
+    delete this.idle
+    const block = await make()
+    this.remove(...old.objects)
+    this.scene.remove(...old.meshes)
+    this.world.controllers = this.controllers.filter(controller => !old.controllers.includes(controller))
+    runCleanups([...old.controllers, ...old.objects].map(owner => () => owner.end?.()))
+    // a figure's bones are its own, while its shapes and pictures are shared with the new one through the model cache
+    for (const mesh of old.meshes) mesh.traverse(part => part.isSkinnedMesh && part.skeleton.dispose())
+    return block
   }
 
   /** Moves the camera nearer the middle it orbits, or farther with a `factor` below 1. */

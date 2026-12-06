@@ -48,11 +48,13 @@ import { dressesOfRiflemen } from '/core3d/actor/derived/ww2/GermanSoldier.js'
 import Ju52, { models as ju52Models } from '/core3d/actor/aircraft/Ju52.js'
 import Corpses from '/core3d/actor/Corpses.js'
 import dressFighter from '/core3d/actor/characters/dressFighter.js'
-import { description as sovietPartisan, models as sovietPartisanModels } from '/core3d/actor/derived/ww2/SovietPartisan.js'
-import { description as resistanceFighter, models as resistanceFighterModels } from '/core3d/actor/derived/ww2/ResistanceFighter.js'
-import { description as partisanLowpoly, models as partisanLowpolyModels } from '/core3d/actor/derived/ww2/PartisanLowpoly.js'
+import { description as sovietPartisan } from '/core3d/actor/derived/ww2/SovietPartisan.js'
+import { description as resistanceFighter } from '/core3d/actor/derived/ww2/ResistanceFighter.js'
+import { description as partisanLowpoly } from '/core3d/actor/derived/ww2/PartisanLowpoly.js'
 import { variants } from '/core3d/actor/derived/ww2/partisanLooks.js'
-import { danica, milka } from '/core3d/actor/derived/ww2/PartisanWomen.js'
+import { danica, milka, wornModels } from '/core3d/actor/derived/ww2/PartisanWomen.js'
+import withClips, { modelsOf } from '/core3d/actor/characters/withClips.js'
+import { learnClip, requestClip } from '/core3d/actor/characters/laterClips.js'
 import Church, { models as churchModels } from '/core3d/actor/buildings/Church.js'
 import Sandbags, { models as sandbagsModels } from '/core3d/actor/buildings/Sandbags.js'
 import { models as drvarPropModels } from '/core3d/actor/buildings/DrvarProp.js'
@@ -95,23 +97,36 @@ const drvarGun = key => firearmOf(key, { reach: 300 })
 const blockOf = ({ min, max, height, base = 0 }) => ({ x: (min.x + max.x) / 2, y: base + height / 2, z: (min.z + max.z) / 2,
   size: { length: max.x - min.x, height, width: max.z - min.z } })
 
+/**
+ * The clips the yard's men play from the start: none of them walks, and no woman throws, as the yard has no grenades.
+ * They are hit and fall only once a German fights on foot, so those clips load after the start, with him (owner).
+ */
+const yardClips = ['idle', 'run', 'attack', 'crouch', 'crouchAttack']
+export const clipsOnFoot = ['hit', 'dead']
+/** Each figure of the yard's men, with only the clips it plays from the start. */
+const inYard = new Map([sovietPartisan, resistanceFighter, partisanLowpoly, milka.description, danica.description]
+  .map(figure => [figure, withClips(figure, yardClips)]))
+const yardFigure = figure => inYard.get(figure)
+const yardFigures = [...inYard.values()]
+const yardWomen = [milka, danica]
+
 const reliefLeaders = [
-  { figure: resistanceFighter, look: variants.vuna },
-  { figure: partisanLowpoly, look: variants.smedji },
-  { figure: resistanceFighter, look: variants.smedja },
+  { figure: yardFigure(resistanceFighter), look: variants.vuna },
+  { figure: yardFigure(partisanLowpoly), look: variants.smedji },
+  { figure: yardFigure(resistanceFighter), look: variants.smedja },
 ]
 
 export const yardDefenders = [
   // his machine gun, aimed as he crouches, reaches so much further ahead, short of the wall
-  { figure: sovietPartisan, post: { x: 1, z: -.4, yaw: 0, inset: comradeInset + .4 } },
+  { figure: yardFigure(sovietPartisan), post: { x: 1, z: -.4, yaw: 0, inset: comradeInset + .4 } },
   { ...reliefLeaders[0], post: { x: 0, z: -1, yaw: Math.PI / 2 } },
   { ...reliefLeaders[1], post: { x: 0, z: 1, yaw: -Math.PI / 2 } },
   { ...reliefLeaders[2], post: { x: -1, z: .4, yaw: Math.PI } },
   // two of the seven are women (owner, 2026-12-02)
   // a woman's rifle reaches a little further ahead than a man's, so she kneels a little further from the wall
-  { figure: milka.description, post: { x: 1, z: .68, yaw: 0, inset: comradeInset + .1 } },
-  { figure: resistanceFighter, look: variants.plava, post: { x: .66, z: -1, yaw: Math.PI / 2 } },
-  { figure: danica.description, post: { x: -1, z: -.62, yaw: Math.PI, inset: comradeInset + .1 } },
+  { figure: yardFigure(milka.description), post: { x: 1, z: .68, yaw: 0, inset: comradeInset + .1 } },
+  { figure: yardFigure(resistanceFighter), look: variants.plava, post: { x: .66, z: -1, yaw: Math.PI / 2 } },
+  { figure: yardFigure(danica.description), post: { x: -1, z: -.62, yaw: Math.PI, inset: comradeInset + .1 } },
 ]
 
 /**
@@ -133,8 +148,9 @@ export default class DrvarScene extends Scene3D {
     const pictures = [parachutistArt.picture, parachuteCollapseArt.picture, parachutistLandingArt.picture, flash.picture]
     const [textures] = await Promise.all([
       Promise.all(pictures.map(loadPixelArt)).then(loaded => new Map(pictures.map((src, i) => [src, loaded[i]]))),
-      requestModels([...sovietPartisanModels, ...resistanceFighterModels, ...partisanLowpolyModels, ...milka.models, ...danica.models, ...churchModels, ...sandbagsModels, ...ju52Models,
-        ...coverSoldierModels, ...townHouseModels, ...warTraceModels, ...drvarPropModels, ...treeModels]),
+      // what the Germans on foot bring loads after it (`loadOnFoot`)
+      requestModels([...modelsOf(yardFigures), ...wornModels(yardWomen), ...churchModels, ...sandbagsModels, ...ju52Models, ...townHouseModels, ...warTraceModels,
+        ...drvarPropModels, ...treeModels]),
     ])
     // a newer start ended this scene while its pictures loaded: they are its alone, so it frees them
     if (!this.session.active) return textures.forEach(texture => texture.dispose())
@@ -194,8 +210,12 @@ export default class DrvarScene extends Scene3D {
     this.streets = new Streets([...this.footprints, yardBlock])
     this.placePlayer(churchBox, yardTrunks)
     this.outfits = new Map()
+    /** The yard's men, each `{ body, model }`, who learn to be hit and fall as their clips come. */
+    this.fallers = []
+    this.onFoot = null
+    this.loadOnFoot()
     this.comrades = yardDefenders.map(defender => this.placeComrade(defender.post, defender))
-    this.reliefColumn = new ReliefColumn(partisanLowpoly, variants.smedji.outfit, this.outfits)
+    this.reliefColumn = new ReliefColumn(yardFigure(partisanLowpoly), variants.smedji.outfit, this.outfits)
     this.addMesh(this.reliefColumn.mesh)
     this.session.scope.add(() => this.reliefColumn.end())
     this.partisans = [this.player, ...this.comrades]
@@ -265,7 +285,39 @@ export default class DrvarScene extends Scene3D {
     const defender = new Defender(body, { enemies: this.enemies, gun, sees: this.sees })
     this.controllers.push(defender)
     this.add(body, model)
+    this.learnFalling({ body, model, figure })
     return body
+  }
+
+  /**
+   * Loads in the background, from the start screen on, what only the Germans on foot bring: the German himself, and the
+   * clips of the yard's men being hit and falling, as none is hit before a German fires. The paratroopers wait on the
+   * ground until it has come; a failed load is tried again.
+   */
+  loadOnFoot() {
+    if (this.onFoot || this.onFootLoad) return
+    const figures = [...inYard]
+    // the clip of each move by the name the whole figure gives it, fitted to the figure of the yard, which has loaded
+    const clipsOf = ([whole, figure]) => Promise.all(clipsOnFoot.map(state => requestClip(figure.model, whole.model.animDict[state])))
+    this.onFootLoad = Promise.all([requestModels([...coverSoldierModels]), Promise.all(figures.map(clipsOf))])
+      .then(([, clips]) => {
+        if (!this.session.active) return
+        this.onFoot = new Map(figures.map(([, figure], i) => [figure, clips[i]]))
+        this.fallers.forEach(faller => this.teachFalling(faller))
+      }, () => {
+        this.onFootLoad = null
+      })
+  }
+
+  /** Teaches one of the yard's men, `{ body, model }` of his yard `figure`, to be hit and fall, now or as the clips come. */
+  learnFalling(faller) {
+    this.fallers.push(faller)
+    if (this.onFoot) this.teachFalling(faller)
+  }
+
+  teachFalling({ body, model, figure }) {
+    const clips = this.onFoot.get(figure)
+    clipsOnFoot.forEach((state, i) => learnClip({ body, model }, state, clips[i]))
   }
 
   /** The churchyard's wall of old stone all round, broken only by the gate in its west side, which sandbags bar. */
@@ -415,6 +467,7 @@ export default class DrvarScene extends Scene3D {
         yaw: 0, solid: false, groundAt })
       body.steer({ ahead: 1, running: true })
       this.add(body, model)
+      this.learnFalling({ body, model, figure })
       return body
     })
     this.reliefColumn.follow(this.relief[0])
@@ -498,6 +551,7 @@ export default class DrvarScene extends Scene3D {
    * himself, his part over, leaves the game.
    */
   landJumpers() {
+    if (!this.onFoot) return this.loadOnFoot()
     for (const body of this.enemies.filter(enemy => enemy instanceof Parachutist && enemy.grounded
       && (enemy.dead || this.views.get(enemy)?.landingFinished))) {
       this.enemies.splice(this.enemies.indexOf(body), 1)

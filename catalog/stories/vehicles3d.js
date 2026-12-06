@@ -3,6 +3,7 @@ import { requestModels } from '/core3d/assets/models.js'
 import makeCharacter from '/core3d/actor/characters/makeCharacter.js'
 import * as pool from '/core3d/actor/derived/ww2Vehicles.js'
 import { inCatalog } from '../outOfWar.js'
+import { modelStatistics } from '/core/gameplay/modelStatistics.js'
 
 const subgroups = { lightTank: 'Tenkovi', mediumTank: 'Tenkovi', heavyTank: 'Tenkovi', armoredCar: 'Oklopna vozila',
   car: 'Automobili', truck: 'Kamioni', mine: 'Tenkovi' }
@@ -15,6 +16,7 @@ export const vehicles = Object.entries(pool.vehicles).filter(inCatalog).map(([id
   async create(stage, way, shown = made) {
     await requestModels([shown])
     const { body, model } = makeCharacter({ ...pool.descriptionOf(id), model: shown }, { wreckState: true })
+    body.physical = modelStatistics[id]
     stage.add(body, model)
     stage.controllers.push({
       update() {

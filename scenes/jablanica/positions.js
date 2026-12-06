@@ -5,14 +5,18 @@ import dressNikoletina from '/core3d/actor/derived/ww2/nikoletinaLook.js'
 import dressSutjeska from '/core3d/actor/derived/ww2/sutjeskaLook.js'
 import { danica, milka, zora } from '/core3d/actor/derived/ww2/PartisanWomen.js'
 
+// a fighter at a post fires and falls by the rifleman's clips (InfantryFighter), so a woman's own never load
+const withoutClips = model => ({ ...model, animDict: {} })
+
 /** A woman of the Partisans at her post, with her rifle as she holds it and what she wears. */
-const womanAtPost = ({ description }) => ({ model: description.model, dress: description.dress,
+const womanAtPost = ({ description }) => ({ model: withoutClips(description.model), dress: description.dress,
   weapon: { ...infantryWeapons.rifle, model: description.twoHandedWeapon } })
 
 // three of the eleven are women (owner, 2026-12-02)
 const women = [danica, zora, milka]
 /** What the women at their posts need loaded. */
-export const models = women.flatMap(woman => woman.models)
+export const models = women.flatMap(({ models, description }) =>
+  models.map(model => model === description.model ? withoutClips(model) : model))
 
 // the men of one model each with another face (owner, 2026-12-05): Koča's portrait of 1943, a prisoner's face
 export const positions = [

@@ -144,6 +144,19 @@ export default class Scene3D extends Scene {
     this.controls?.update(dt)
   }
 
+  /**
+   * Wipes the shared canvas, which a game that ends does, so the next does not show this one's last frame while it
+   * loads.
+   */
+  clear() {
+    this.webglRenderer.clear()
+  }
+
+  /** Draws the frame, which the renderer clears itself. */
+  draw() {
+    this.render()
+  }
+
   render() {
     this.renderer.render(this.scene, this.camera)
   }

@@ -9,7 +9,7 @@ import { firearmOf } from '/core/gameplay/Firearm.js'
 import Flakvierling from '/core/gameplay/Flakvierling.js'
 import TriggerKeys from '/core/gameplay/controllers/TriggerKeys.js'
 import { defence, menOf } from '/scenes/ostrelj/defence.js'
-import { figureOf, lineZ, ostrelj, poses } from '/scenes/ostrelj/Main.js'
+import { figureOf, later, lineZ, ostrelj, poses } from '/scenes/ostrelj/Main.js'
 import { clipLengths } from '/core3d/actor/characters/CharacterModel.js'
 import { flakSeat } from '/core3d/actor/flak/FlakGunner.js'
 import { guns } from '/core3d/actor/derived/ww2Guns.js'
@@ -151,7 +151,7 @@ test('a skipped picture ends on the next frame, the train under way, the start s
   const scene = await gunScene(t)
   let shown = 0
   const watcher = { attack() {} }, added = []
-  Object.assign(scene, { boarders: [], time: 0, skipButton: { remove() {} }, gameLoop: { pause() {} },
+  Object.assign(scene, { boarders: [], time: 0, learned: { farewell: new Map() }, skipButton: { remove() {} }, gameLoop: { pause() {} },
     ui: { renderStartScreen: () => shown++ }, crowd: [], escort: [], watcher, models: new Map([[watcher, {}]]),
     camera: new THREE.PerspectiveCamera(), session: { scope: { add() {} } }, add: (...items) => added.push(...items) })
   scene.skipFilm()
@@ -174,29 +174,35 @@ test('the gunner aims by the ring sight of the gun, with no second sight drawn o
 
 test('as the train sets out, everyone staying at the station salutes it, each at his own time and pace, one with a gun putting it down first', async t => {
   const scene = await gunScene(t)
-  const models = new Map()
+  const models = new Map(), figures = new Map()
   const starts = new Map()
-  // a body as the scene makes it, its actions as long as its clips; only the clips are stand-ins
+  // a body as the scene makes it, its actions as long as its clips, which learns the farewell's once they have come;
+  // only the clips are stand-ins
   const man = (pose, gun = null) => {
     const { animDict } = figureOf({ look: 'smedja' }, pose)
     const clips = [...new Set(Object.values(animDict))].map(name => new THREE.AnimationClip(name, 2, []))
     const body = new Character({ x: 3, z: 4, groundAt: () => .5, actions: clipLengths(clips, animDict) })
     body.pose = pose
     const mixer = new THREE.AnimationMixer(new THREE.Object3D())
-    const action = name => mixer.clipAction(clips.find(clip => clip.name === name))
-    models.set(body, { anim: { twoHandedWeapon: gun, actions: { salute: action('Salute'), yell: action('Yelling') },
+    models.set(body, { anim: { twoHandedWeapon: gun, actions: {},
+      addAction(state, clip) {
+        this.actions[state] = mixer.clipAction(clip)
+      },
       hold(weapon) {
         gun?.removeFromParent()
         this.twoHandedWeapon = weapon
       } } })
+    figures.set(body, 'smedja')
     return body
   }
   const gun = new THREE.Mesh(new THREE.BoxGeometry(.05, .2, 1.1))
   new THREE.Group().add(gun)
   const armed = man('stand', gun)
   const crowd = [man('sit'), armed, man('salute'), man('lie')]
-  Object.assign(scene, { boarders: [], time: 0, station: { next: 0, enemies: [] }, scene: new THREE.Scene(), models,
-    crowd: crowd.slice(0, 2), escort: [crowd[2]], watcher: crowd[3] })
+  const farewell = later.farewell.clips.map(state => new THREE.AnimationClip(state, 2, []))
+  Object.assign(scene, { boarders: [], time: 0, learned: { farewell: new Map([['smedja', farewell]]) }, station: { next: 0, enemies: [] },
+    scene: new THREE.Scene(), models, figures, crowd: crowd.slice(0, 2), escort: [crowd[2]], watcher: crowd[3] })
+  crowd.forEach(body => scene.teach(body, 'farewell'))
   scene.move(dt)
   assert.ok(crowd.every(body => !body.swing), 'not before it leaves')
   // the first draws late salutes, the rest early times and varied paces, as would put a gesture before a salute

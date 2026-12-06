@@ -99,9 +99,10 @@ export const aircraft = {
   // the Yugoslav biplane, built under licence by Ikarus, flown against the Partisans by the Croatian air force, from a
   // print STL; its two-bladed propeller is set apart in its file
   'potez-25': plane('Potez 25', 'aircraft/potez-25/model.glb', 3.66, nose.ahead, {
-    propellerNames: propellers(1), bombs: 4, guns: [pair('vickers', 500, { ahead: 2.6, up: 1.5, side: .15 })] }),
+    propellerNames: propellers(1), physical: modelStatistics.potez, bombs: 4, guns: [pair('vickers', 500, { ahead: 2.6, up: 1.5, side: .15 })] }),
   // no gun of it fired ahead, and it carried no bombs
-  storch: plane('Fieseler Storch', 'aircraft/fieseler-fi-156-storch/model.glb', 3.756, 0, { propellerNames: propellers(1) }),
+  storch: plane('Fieseler Storch', 'aircraft/fieseler-fi-156-storch/model.glb', 3.756, 0, { propellerNames: propellers(1),
+    physical: modelStatistics.storch }),
   'spitfire-graphix': plane('Spitfire 1.0', 'aircraft/supermarine-spitfire-graphix/model.glb', 2.61, nose.ahead, {
     propellerNames: propellers(1), ...spitfireVc({ ahead: 2.35, up: -.47, side: 2 }, { ahead: 1.58, up: -.35 }) }),
   'ju-87-lowpoly': plane('Ju 87 lowpoly', 'aircraft/junkers-ju-87-lowpoly/model.glb', 4.177, nose.ahead, {

@@ -1,5 +1,5 @@
-# Low poly jela
+# Jela low poly
 
-[model.glb](model.glb) je `low_poly_tree_concept.glb` sa Sketchfab-a, koji je vlasnik preuzeo 2026-12-06: 105 trouglova, slike smanjene na 512 px i pretvorene u WebP. U igri je visoko 12 m.
+[model.glb](model.glb) je `low_poly_tree_concept.glb` sa Sketchfab-a, koji je vlasnik preuzeo 2026-12-06: 105 trouglova. Umesto slike (vlasnik) svako teme nosi boju sa nje (srednju boju okoline svog UV-a, u bajtima), pa se jela crta jednim materijalom, bez teksture, sa istim prelazom tamne krošnje u svetlije dno; fajl je sa 14 KB pao na 9 KB. U igri je visoko 12 m.
 
-Samo u katalogu (vlasnik): crtano je u stilu niskog broja trouglova, a scene koriste [fotografsko drveće](../broadleaf/README.md).
+Jele uz prugu u Oštrelju (vlasnik), visoke 6–22 m; ostale scene koriste [fotografsko drveće](../broadleaf/README.md).

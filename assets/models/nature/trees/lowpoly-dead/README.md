@@ -1,4 +1,4 @@
-# Low poly suvo drvo
+# Suvo drvo low poly
 
 [model.glb](model.glb) je `low_poly_dead_tree.glb` sa Sketchfab-a, koji je vlasnik preuzeo 2026-12-06: 472 trouglova, slike smanjene na 512 px i pretvorene u WebP. U igri je visoko 8 m.
 

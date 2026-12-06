@@ -7,12 +7,14 @@ Redosled: prvo ono od čega drugo zavisi ili što menja iste fajlove, da se svak
 | # | ID | Posao | Ko | Status |
 |---|---|---|---|---|
 | 1 | [EN-03](#en-03) | Brže učitavanje: modeli olakšani i sabijeni, kadar najviše 100.000 trouglova, keš | Claude | 🔄 In progress |
-| 2 | [EN-02](#en-02) | Animacije, pa modeli ostalih 3D igara, učitavaju se po potrebi, i na sporoj vezi | Claude | 📋 TODO |
+| 2 | [EN-02](#en-02) | Modeli ostalih 3D igara iznad 5 MB učitavaju se po potrebi, i na sporoj vezi | Claude | 📋 TODO |
 | 3 | [CK-08](#ck-08) | Provera stanja arhitekture i tehničkog duga | Claude | 📋 TODO |
 | 4 | [IG-42](#ig-42) | Bihać Republic: avantura, igrač traži zasedanje AVNOJ-a, usput sreće Tita, završava u rekonstruisanoj dvorani | Claude | 📋 TODO |
 | 5 | [IG-44](#ig-44) | Physics-vehicle postaje „Zaplenjeni Kübelwagen”: zaseda, pa poruka štabu pre isteka vremena | Claude | 📋 TODO |
 | 6 | [IG-43](#ig-43) | Spomenici kao virtuelni muzej na otvorenom: raspored, novi spomenici, kretanje i pasoš posetioca | Claude | 📋 TODO |
-| 7 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
+| 7 | [IG-54](#ig-54) | Opis porekla na jugoslovenskom ratištu za modele u katalogu koji ga nemaju | Claude | 📋 TODO |
+| 8 | [IG-55](#ig-55) | Kraljevo: tenk gura olupine kamiona | Claude | 📋 TODO |
+| 9 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
 
 <a id="todo"></a>
 ## TODO
@@ -20,15 +22,13 @@ Redosled: prvo ono od čega drugo zavisi ili što menja iste fajlove, da se svak
 <a id="en-03"></a>
 ### EN-03 · Brže učitavanje 3D scena
 
-Sve 3D scene se predugo učitavaju, a na sporoj vezi igrač odustaje pre Starta. Cilj: svaka igra pre Starta učitava najviše 5 MB, a sve preko toga dinamički, u igri. Nijedan lik nema više od 10.000 trouglova, a cilj je i manje. Nijedan kadar ne sme da crta više od 100.000 trouglova odjednom, bar na mobilnim uređajima. Animacije i modele po potrebi vodi [EN-02](#en-02).
+Sve 3D scene se predugo učitavaju, a na sporoj vezi igrač odustaje pre Starta. Cilj: svaka igra pre Starta učitava najviše 5 MB, a sve preko toga dinamički, u igri. Nijedan lik nema više od 10.000 trouglova, a cilj je i manje. Nijedan kadar ne sme da crta više od 100.000 trouglova odjednom, bar na mobilnim uređajima. Modele po potrebi vodi [EN-02](#en-02). [Crveni krst](../scenes/crveni-krst/Main.js) se ne optimizuje ni ovde ni u EN-02 (vlasnik).
 
 Izmereno stanje po scenama, proverene mere i ono što se ne isplati su u [OPTIMIZACIJA](OPTIMIZACIJA.md#izmereno-u-scenama); svaka mera se meri pre i posle.
 
 **Crtanje**, od najtežeg kadra:
 
-- [ ] Claude: Kraljevo (223.000 na telefonu, od toga nemački vojnici 54.000 i džakovi 37.000, sada smanjeni na 11.100, [OPTIMIZACIJA](OPTIMIZACIJA.md#izmereno-u-scenama)): daleke nemačke vojnike crtati kao slike (stavka ispod), a 37 zidova od džakova na daljini prostije, bez novih fajlova: prostija geometrija se pravi u pregledaču od istog modela (vlasnik), ili se džakovi jednog zaklona spajaju u jedan komad ([Daleki modeli](OPTIMIZACIJA.md#daleki-modeli)).
-- [ ] Claude: Crveni krst (120.000): SS strelac i SS oficir se ne daju decimirati ([OBRADA-3D](OBRADA-3D.md#smanjenje-trouglova)), pa ostaju daleki likovi kao slike.
-- [ ] Claude: Oštrelj je na telefonu ispod granice (86.000–98.000, neprijatelji su već lowpoly), a na računaru sa senkama crta oko 270.000: senka sunca (voz baca 65.000), borci na vozu, teren ređi u daljini, daleke jele kao slike.
+- [ ] Claude: Oštrelj je na telefonu ispod granice (86.000–98.000, neprijatelji su već lowpoly), a na računaru sa senkama crtao je oko 270.000; voz sada umesto senke od 65.000 trouglova leži na tamnoj mrlji (vlasnik), a ostaju borci na vozu, teren ređi u daljini i daleke jele kao slike.
 - [ ] Claude: vozila do 10.000 trouglova (vlasnik), bez skrivenih strana pa decimacijom do granice oblika ([OBRADA-3D](OBRADA-3D.md#smanjenje-trouglova)); iznad su oklopna BR 57 (40.000), T3, Sd.Kfz. 232 i 263 (po 20.000), Kettenkrad (18.000), Panzer IV, Semovente M42 i Toldi (po 15.000) i Somua S35 (12.000); za sve njih decimacija gotovog modela niže vidno menja oblik (README svakog).
 - [ ] Claude: tehnike za daleke modele koje industrija koristi, uz 2D u 3D (vlasnik), popisane su i ocenjene u [Daleki modeli](OPTIMIZACIJA.md#daleki-modeli); ostaje da se za svaku primenjenu izmeri dobitak u trouglovima i uporede snimci, a mere upišu tamo. Stavke ispod su njeni prvi slučajevi.
 - [ ] Claude: daleki likovi kao 2D slike okrenute ka kameri, kao padobranci u [Drvaru](../core3d/actor/soldiers/ParachutistSprite.js), a 3D model tek izbliza; slike se ne crtaju ručno, nego snimaju iz samog 3D modela iz nekoliko uglova, a prikazuje se ona najbliža uglu pod kojim ga igrač gleda (vlasnik); može biti najveća ušteda u scenama sa mnogo ljudi.
@@ -39,15 +39,14 @@ Izmereno stanje po scenama, proverene mere i ono što se ne isplati su u [OPTIMI
 - [ ] Claude, ako se dobitak izmeri na HTTP/2, kao na GitHub Pages: `modulepreload` spisak po sceni, napravljen skriptom iz grafa uvoza; na HTTP/1.1 nije pomogao.
 - [ ] Claude, ako merenje na telefonu pokaže manjak memorije ili seckanje: KTX2/Basis teksture (`KTX2Loader`, `toktx`), koje smanjuju memoriju grafičke kartice 4–8 puta, ali ne i preuzimanje.
 
-- [ ] Gotovo kad: `npm run load-size` pokazuje najviše 5 MB pre Starta za svaku igru sa naslovne, probe pokazuje najviše 100.000 trouglova u najtežem kadru svake 3D igre sa `--touch`, a scene i dalje izgledaju isto.
+- [ ] Gotovo kad: `npm run load-size` pokazuje najviše 5 MB pre Starta za svaku igru sa naslovne osim Crvenog krsta, probe pokazuje najviše 100.000 trouglova u najtežem kadru svake 3D igre sa `--touch`, a scene i dalje izgledaju isto.
 
 <a id="en-02"></a>
-### EN-02 · Animacije i modeli po potrebi
+### EN-02 · Modeli po potrebi
 
-Animacije lika se sada učitavaju zajedno sa njegovim modelom ([withClips](../core3d/actor/characters/withClips.js), [models](../core3d/assets/models.js)), pa nivo na početku čeka i one koje pušta tek kasnije ili nikad. Pokret se već može učitati sam i dodati likovima u igri ([ARHITEKTURA](ARHITEKTURA.md#standardna-stanja-aktera)).
+Igre iznad 5 MB pre Starta čekaju i modele koji se vide tek kasnije. Animacije se ne odlažu dalje: posle Drvara, Oštrelja i Kraljeva ostale su samo male uštede (vlasnik).
 
-- [ ] Claude: nivoi na početku učitavaju samo animacije potrebne od prvog kadra, a ostale po potrebi, ne tek kad treba da se puste, nego nekoliko sekundi ranije, kada nivo zna da dolaze (na primer kad se zaseda ili prepreka pojavi na vidiku). Rok se računa za sporu vezu, pa se animacija traži dovoljno rano da stigne i tada. Zavisi od spiska mera: trajanje radnje i trenutak pucnja tela sada se čitaju iz klipova.
-- [ ] Claude: posle animacija, modeli po potrebi kroz [zajedničke delove](../core3d/assets/piecesOnDemand.js), kao u [Kraljevu](../scenes/kraljevo/Main.js), za ostale 3D igre iznad 5 MB, po pravilu vlasnika: pre Starta samo ono što je u magli vidljivo sa početnog mesta (u igri bez magle, u prvom kadru) i likovi i vozila koji su u borbi od početka, bez obzira na to da li objekat ima sudar, jer mu se sudar dodaje kad mu stigne model; odmah posle Starta ostatak u pozadini, od najbližeg igraču ka najdaljem, bez merenja brzine veze i bez zamenskog oblika. [Crveni krst](../scenes/crveni-krst/Main.js) ostaje kakav je: skoro svi modeli su mu unutar 50 m od starta, pa bi ušteda bila samo 0,1–0,26 MB (vlasnik).
+- [ ] Claude: modeli po potrebi kroz [zajedničke delove](../core3d/assets/piecesOnDemand.js), kao u [Kraljevu](../scenes/kraljevo/Main.js), za ostale 3D igre iznad 5 MB, po pravilu vlasnika: pre Starta samo ono što je u magli vidljivo sa početnog mesta (u igri bez magle, u prvom kadru) i likovi i vozila koji su u borbi od početka, bez obzira na to da li objekat ima sudar, jer mu se sudar dodaje kad mu stigne model; odmah posle Starta ostatak u pozadini, od najbližeg igraču ka najdaljem, bez merenja brzine veze i bez zamenskog oblika.
 - [ ] Gotovo kad: merenje pokazuje koliko je bajtova manje pre Starta u svakoj igri, a igra se igra dok ostatak stiže.
 
 <a id="ck-08"></a>
@@ -114,6 +113,26 @@ Scena iz grupe Others na naslovnoj ([scena](../scenes/spomeniks/)) postaje virtu
 - [ ] Claude: mapa muzeja sa prelaskom do stanice, kratak obilazak kamerom, pasoš sa pečatima i završni ekran.
 - [ ] Claude: ambijent svakog platoa (drveće, kamen, trava, magla) i animacije (ptice, oblaci, straža).
 - [ ] Claude: dugme koje menja dan i noć; noću spomenike osvetljavaju reflektori odozdo, a nebo ima zvezde.
+
+<a id="ig-54"></a>
+### IG-54 · Opisi modela bez zapisa
+
+Info u katalogu prikazuje uvod iz `description` zapisa u [modelStatistics](../core/gameplay/modelStatistics.js); ovi modeli zapis nemaju ili ga ne koriste, pa nemaju ni opis.
+
+- [ ] Claude: zapis sa opisom porekla za 3D vozila iz [ww2Vehicles](../core3d/actor/derived/ww2Vehicles.js): Panzer 38(t), Panzer III, Panzer III teški, Panzer IV, Panzer I, Renault R35, Toldi, L3, Semovente L40, Semovente M42, Zrínyi II, oba Stuarta, oba T-34-85, Panhard 178, Sd.Kfz. 250, 232 i 263, BA-64, Kettenkrad, Kübelwagen, Schwimmwagen, VW 82E, oba Forda, GAZ-AAA, Sanitetski Blitz, ZIS-5 i Katjuša.
+- [ ] Claude: zapis sa opisom za 3D avione iz [ww2Aircraft](../core3d/aircraft/derived/ww2Aircraft.js): P-51, P-38, Jak-9, Ju 88 i Hs 123.
+- [ ] Claude: zapis sa opisom za 2D: Bf 109 iz [Fighter](../core/gameplay/bodies/aircraft/Fighter.js), [AttackPlane](../core/gameplay/bodies/aircraft/AttackPlane.js), legionTruck, tank i voz iz [Vehicle](../core/gameplay/bodies/vehicles/Vehicle.js).
+- [ ] Claude: povezati postojeće zapise: Spitfire, Hurricane, Breguet, Jak-1b i Il-2 u Visu ([FighterBomber](../core/gameplay/bodies/aircraft/FighterBomber.js) ne čuva `physical`), Potez i Spitfire iz [Potez](../core/gameplay/bodies/aircraft/Potez.js), Storch iz [Scout](../core/gameplay/bodies/aircraft/Scout.js), 3D Spitfire (zapis je za Mk Vb, model Mk Vc) i topovi, kojima Gun nema `physical`.
+- [ ] Claude: potvrditi izvorima jugoslovensku ulogu za modele koji sada imaju samo „čiji je”: Hummel, Marder II, Elefant, Sd.Kfz. 222, Puma, BP-42, Opel Blitz, Fiat 618, Horch, BMW R75, Zündapp, BMW R12, IMAM Ro.57, MFP, Vorpostenboot, Flak 38, Flak 18, Flak 36, PaK 38 i Schneider 155.
+- [ ] Gotovo kad: svaki model u katalogu sa podacima u Info ima i uvod o poreklu.
+
+<a id="ig-55"></a>
+### IG-55 · Kraljevo: olupine kamiona se guraju
+
+Olupine kamiona na putu su sada nepomične prepreke ([kraljevo.js](../scenes/kraljevo/kraljevo.js), `strewn.lorry`); vlasnik hoće da ih tenk sudara i gura, kao barikade od džakova.
+
+- [ ] Claude: olupina postaje telo sa masom izgorelog kamiona iz izvora (Opel Blitz prazan oko 2,1 t, bez tereta i guma lakša), koje Renault FT od 6,5 t gura sporo i uz otpor; borac koji se iza nje zaklanja ostaje uz nju dok se pomera ili traži drugi zaklon.
+- [ ] Gotovo kad: unit test pokazuje da se olupina pomeri kad tenk udari u nju, a zaklon njenog borca ide za njom.
 
 <a id="tz-01"></a>
 ### TZ-01 · Merenje težine nivoa botom

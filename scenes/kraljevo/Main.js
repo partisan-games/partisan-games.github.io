@@ -26,6 +26,7 @@ import { ssRiflemanDresses } from '/core3d/actor/derived/ww2/ssRiflemanLook.js'
 import { description as naziOfficerFull } from '/core3d/actor/derived/ww2/NaziOfficer.js'
 import { grenadier as germanGrenadier, dressesOfRiflemen } from '/core3d/actor/derived/ww2/GermanSoldier.js'
 import withClips, { fighterClips, modelsOf } from '/core3d/actor/characters/withClips.js'
+import { learnClip, requestClip } from '/core3d/actor/characters/laterClips.js'
 import GrenadeHand from '/core/gameplay/bodies/characters/GrenadeHand.js'
 import Grenadier from '/core/gameplay/controllers/Grenadier.js'
 import GrenadeModel, { grenadeModels } from '/core3d/actor/GrenadeModel.js'
@@ -48,11 +49,12 @@ import { attackLabels } from '/core/io/keys.js'
 
 const text = texts.kraljevo
 
-// each man only fights where he stands or moves up; the German riflemen share one model, whose grenadiers also throw
+// each man only fights where he stands or moves up; the German riflemen share one model, whose grenadiers also throw,
+// a clip that loads after it (`loadThrow`)
 const [partisan, partisanLowpoly, resistanceFighter, chetnik, chetnikSubara, germanMachineGunner, ssSoldier, naziOfficer] =
   [partisanFull, partisanLowpolyFull, resistanceFighterFull, chetnikFull, chetnikSubaraFull, germanMachineGunnerFull, ssSoldierFull,
     naziOfficerFull].map(description => withClips(description, fighterClips))
-const germanRifleman = withClips(germanGrenadier, [...fighterClips, 'throw'])
+const germanRifleman = withClips(germanGrenadier, fighterClips)
 // two of the six partisans are women (owner, 2026-12-02)
 const women = [danica, zora]
 const [danicaFighter, zoraFighter] = women.map(({ description }) => withClips(description, fighterClips))
@@ -149,6 +151,9 @@ export default class Tank3DScene extends Scene3D {
       return gun
     })
     this.enemies = []
+    // each holds his fire as a rifleman until the throw has loaded
+    this.grenadiers = []
+    this.armGrenadiers = () => this.grenadiers.forEach(({ body, model }) => this.arm(body, model, armored, obstacleAt))
     // they fight on their own, line after line, and go no faster than the ground they clear lets them
     const attackers = formation.map(({ description, x, z }) => {
       // they run 6 m/s, as fast as a man can
@@ -170,7 +175,7 @@ export default class Tank3DScene extends Scene3D {
         const { body, model } = makeCharacter(faced(defenders[kind]),
           { ...post, yaw: Math.PI / 2, targets: germanTargets, groundAt: groundHeight, obstacleAt })
         this.controllers.push(new Assault(body, { squad: holding, enemies: germanTargets, sees }))
-        if (kind === 'grenadier') this.arm(body, model, armored, obstacleAt)
+        if (kind === 'grenadier') this.grenadiers.push({ body, model })
         this.add(body, model)
         this.enemies.push(body)
         lineBodies[i].push(body)
@@ -182,6 +187,22 @@ export default class Tank3DScene extends Scene3D {
     const gun = new TankGun({ tank: this.player, world: this.physics, targets: [...this.enemies, ...this.guns], clock: this.session.clock,
       groundAt: groundHeight })
     this.add(gun, new TankGunModel(gun))
+    this.loadThrow()
+  }
+
+  /**
+   * Loads the throw of the grenadiers, which they need only when the tank comes within a throw, from the start, so it
+   * is there in time even on a slow connection; till then they fight as riflemen, and a failed load is tried again.
+   */
+  loadThrow() {
+    if (this.throwLoad) return
+    this.throwLoad = requestClip(germanRifleman.model, germanGrenadier.model.animDict.throw).then(clip => {
+      if (!this.session.active) return
+      for (const grenadier of this.grenadiers) learnClip(grenadier, 'throw', clip)
+      this.armGrenadiers()
+    }, () => {
+      this.throwLoad = null
+    })
   }
 
   /** The rest of the way in loads once the game runs, the pieces nearest the tank first, wherever it has gone. */
@@ -213,6 +234,7 @@ export default class Tank3DScene extends Scene3D {
 
   update(dt, t) {
     super.update(dt)
+    this.loadThrow()
 
     if ((this.player.input.left || this.player.input.right) && this.player.speed >= 20)
       this.trackMarks.leave({ mesh: this.player.mesh, wheelMeshes: this.player.wheelMeshes,

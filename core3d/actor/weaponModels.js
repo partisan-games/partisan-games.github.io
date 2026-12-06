@@ -25,6 +25,11 @@ export const rifle = { file: 'weapon/rifle.fbx', scale: 1.25, angle: Math.PI, ca
 export const berthier = { file: 'weapon/rifle-berthier/model.fbx', scale: .6, angle: Math.PI, carries: longGun, firearm: 'berthier',
   hold: { length: 1.09, grip: [.57, .533, .275], fore: [.67, .767, .50], tip: [.53, .89, 1] } }
 
+// M1891/30, 1.232 m long; its file lies with its barrel along +x, its bolt handle along +z, as measured on its model: the
+// right hand on the wrist of its stock, the left on its forestock ahead of the magazine
+export const mosinNagant = { file: 'weapon/mosin-nagant/model.glb', scale: 1, angle: -Math.PI / 2, carries: longGun,
+  firearm: 'mosinNagant', hold: { length: 1.232, grip: [.78, .52, .22], fore: [.78, .70, .48], tip: [.78, .83, 1] } }
+
 export const mg42 = { file: 'weapon/mg-42/lowpoly.fbx', scale: 1.4, ...machineGun, firearm: 'mg42',
   hold: { length: 1.19, grip: [.50, .545, .233], fore: [.51, .707, .47], tip: [.50, .76, 1] } }
 
@@ -36,11 +41,12 @@ export const mp40 = { file: 'weapon/machine-gun/model.fbx', scale: .01, carries:
   attackSound: 'rifle-burst.mp3',
   hold: { length: .66, grip: [.50, .66, .36], fore: [.50, .80, .60], tip: [.50, .88, 1] } }
 
-export const sten = { file: 'weapon/sten/model.glb', scale: .3, angle: -Math.PI / 2, carries: longGun, firearm: 'sten',
+// Mk II: the right hand on the wrist of its skeleton stock, the left on its perforated barrel sleeve
+export const sten = { file: 'weapon/sten-mk2/model.glb', scale: .264, angle: -Math.PI / 2, carries: longGun, firearm: 'sten',
   attackSound: 'rifle-burst.mp3',
-  hold: { length: .76, grip: [.12, .62, .40], fore: [.12, .80, .72], tip: [.12, .82, 1] } }
+  hold: { length: .762, grip: [.112, .70, .35], fore: [.112, .80, .82], tip: [.112, .835, 1] } }
 
-export const bren = { file: 'weapon/bren/model.glb', scale: .95, angle: -Math.PI / 2, ...machineGun,
+export const bren = { file: 'weapon/bren/model.glb', scale: .95, angle: -Math.PI / 2, ...machineGun, firearm: 'bren',
   hold: { length: 1.16, grip: [.55, .25, .31], fore: [.55, .33, .58], tip: [.55, .42, 1] } }
 
 export const flameGun = { file: 'weapon/flame-gun/model.fbx', scale: .75, doubleSide: true, carries: machineGun.carries,

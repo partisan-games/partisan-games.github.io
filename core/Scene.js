@@ -150,8 +150,6 @@ export default class Scene {
         if (!receipt) return
         if (this.ui.ended) return await this.giveBack(receipt)
       }
-      // Replay retains the price even after start() clears the intro.
-      this.costsToken = this.hasStartScreen && !this.free
       this.start()
     } finally {
       this.starting = false

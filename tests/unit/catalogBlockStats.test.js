@@ -24,3 +24,22 @@ test('the catalog shows the planes their real mass, top speed and guns, as it do
   assert.match(text({ physical: fighter.physical }), /Masa 2,2 t Brzina 530 km\/h/)
   assert.match(text(new Transport()), /Masa 5,7 t Brzina 265,5 km\/h/)
 })
+
+test('the Info opens with the block\'s description, above its values', () => {
+  const html = infoSection([['Okvir', '5']], false, 'Sovjetska puška')
+  assert.ok(html.indexOf('Sovjetska puška') < html.indexOf('Okvir'))
+  assert.match(infoSection([], false, 'Nemački bacač plamena.'), /Nemački bacač plamena\./)
+})
+
+test('every machine in the model statistics has a one-sentence description for its Info', async() => {
+  const { modelStatistics } = await import('/core/gameplay/modelStatistics.js')
+  for (const [key, { description }] of Object.entries(modelStatistics))
+    assert.match(description ?? '', /^[A-ZČĆŠĐŽ].*\.$/u, key)
+})
+
+test('a machine\'s Info opens with its description from the model statistics, a gun\'s with its story\'s', async() => {
+  const { blockIntro } = await import('/catalog/blockStats.js')
+  assert.equal(blockIntro({}, { physical: { description: 'Nemački teški tenk.' } }), 'Nemački teški tenk.')
+  assert.equal(blockIntro({ intro: 'Sovjetska puška.' }, {}), 'Sovjetska puška.')
+  assert.equal(blockIntro({}, {}), undefined)
+})

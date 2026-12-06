@@ -1,4 +1,4 @@
-# Low poly drvo sa tri krošnje
+# Drvo sa tri krošnje low poly
 
 [model.glb](model.glb) je `lowpoly_tree(1).glb` sa Sketchfab-a, koji je vlasnik preuzeo 2026-12-06: 192 trouglova, slike smanjene na 512 px i pretvorene u WebP. U igri je visoko 8 m.
 

@@ -1,4 +1,4 @@
-# Low poly okruglo drvo
+# Okruglo drvo low poly
 
 [model.glb](model.glb) je `low_poly_tree.glb` sa Sketchfab-a, koji je vlasnik preuzeo 2026-12-06: 214 trouglova, slike smanjene na 512 px i pretvorene u WebP. U igri je visoko 8 m.
 

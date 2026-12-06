@@ -117,3 +117,15 @@ test('a 3D game compiles the shaders of all it holds before the start, also when
   await Scene3D.prototype.imagesLoaded.call({ webglRenderer, renderer: {}, scene, camera })
   assert.deepEqual(compiled, [[scene, camera]])
 })
+
+test('a 3D game wipes the shared canvas as it ends, so the next does not show its last frame while loading', () => {
+  const calls = []
+  const webglRenderer = { clear: () => calls.push('clear') }
+  const renderer = { render: () => calls.push('render') }
+  Scene3D.prototype.clear.call({ webglRenderer })
+  assert.deepEqual(calls, ['clear'])
+  // a frame is cleared by the renderer itself, not twice
+  Scene3D.prototype.draw.call({ renderer, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(),
+    render: Scene3D.prototype.render })
+  assert.deepEqual(calls, ['clear', 'render'])
+})

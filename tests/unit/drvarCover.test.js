@@ -11,14 +11,16 @@ import { createStoneWall } from '/core3d/geometry/stoneWall.js'
 import { requestModels } from '/core3d/assets/models.js'
 import { bodyBox } from '/core3d/helpers.js'
 import { models as coverSoldierModels } from '/core3d/actor/soldiers/CoverSoldierModel.js'
-import * as rifleman from '/core3d/actor/derived/ww2/ResistanceFighter.js'
-import * as partisan from '/core3d/actor/derived/ww2/PartisanLowpoly.js'
-import * as gunner from '/core3d/actor/derived/ww2/SovietPartisan.js'
 import { yardCrouch } from '/scenes/drvar/yardCover.js'
 import WalkKeys from '/core/gameplay/controllers/WalkKeys.js'
 import CoverFighter from '/core/gameplay/controllers/CoverFighter.js'
 import { createPageElements } from './helpers/dom.js'
 import { motionFilesFromDisk } from './helpers/motions.js'
+import { modelsOf } from '/core3d/actor/characters/withClips.js'
+import { danica, milka, wornModels } from '/core3d/actor/derived/ww2/PartisanWomen.js'
+
+/** What Drvar loads for its yard's men before the start. */
+const yardModels = defenders => [...modelsOf(defenders.map(({ figure }) => figure)), ...wornModels([milka, danica])]
 
 test('crouching keeps feet on the ground, slows movement, and uses a real stone wall as cover', () => {
   const player = new Character({ x: -.55, strikeHeight: .82, crouch: yardCrouch })
@@ -85,14 +87,13 @@ test('all seven comrades keep their boots grounded and their crouching poses ins
   })
   motionFilesFromDisk(t)
   const { default: DrvarScene, yardDefenders } = await import('/scenes/drvar/Main.js')
-  const { danica, milka } = await import('/core3d/actor/derived/ww2/PartisanWomen.js')
-  await requestModels([...coverSoldierModels, ...rifleman.models, ...partisan.models, ...gunner.models, ...milka.models, ...danica.models])
+  await requestModels([...coverSoldierModels, ...yardModels(yardDefenders)])
   assert.equal(yardDefenders.length, 7)
   const positions = []
   for (const defender of yardDefenders) {
     const { figure, post } = defender
     const scene = Object.assign(Object.create(DrvarScene.prototype), {
-      targets: [], enemies: [], outfits: new Map(), world: { controllers: [] }, add(body, view) {
+      targets: [], enemies: [], outfits: new Map(), fallers: [], onFoot: null, world: { controllers: [] }, add(body, view) {
         this.view = view
       },
     })
@@ -135,4 +136,35 @@ test('all seven comrades keep their boots grounded and their crouching poses ins
       checkWall()
     }
   }
+})
+
+test('the Germans on foot and the clips of the yard\'s men falling load after the start, and the paratroopers wait for them', async t => {
+  createPageElements()
+  t.mock.method(TextureLoader.prototype, 'load', () => new Texture())
+  t.mock.method(FBXLoader.prototype, 'loadAsync', async url => {
+    const bytes = await readFile(decodeURI(url.slice(1)))
+    return new FBXLoader().parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
+  })
+  motionFilesFromDisk(t)
+  const { default: DrvarScene, yardDefenders, clipsOnFoot } = await import('/scenes/drvar/Main.js')
+  const startModels = yardModels(yardDefenders)
+  const files = startModels.map(({ file }) => file)
+  assert.ok(coverSoldierModels.every(({ file }) => file === 'weapon/rifle.fbx' || !files.includes(file)), 'no German on foot before the start')
+  assert.ok(yardDefenders.every(({ figure }) => clipsOnFoot.every(state => !(state in figure.model.animDict))), 'no clip of falling before it')
+  await requestModels(startModels)
+
+  const jumper = { grounded: true, dead: false }
+  const scene = Object.assign(Object.create(DrvarScene.prototype), {
+    session: { active: true }, targets: [], enemies: [jumper], outfits: new Map(), fallers: [], onFoot: null, world: { controllers: [] },
+    add(body, view) {
+      this.view = view
+    },
+  })
+  const comrade = scene.placeComrade(yardDefenders[1].post, yardDefenders[1])
+  assert.equal(scene.view.anim.actions.dead, undefined)
+  scene.landJumpers()
+  assert.deepEqual(scene.enemies, [jumper], 'a paratrooper on the ground waits for his figure on foot')
+  await scene.onFootLoad
+  assert.ok(comrade.actions.hit > 0)
+  assert.ok(scene.view.anim.actions.hit && scene.view.anim.actions.dead)
 })

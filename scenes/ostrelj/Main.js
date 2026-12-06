@@ -6,7 +6,8 @@ import limitVisibility from '/core3d/visibility.js'
 import { assets, isTouchScreen } from '/config.js'
 import { getHeightData } from '/core3d/terrain/heightmap.js'
 import { Smoke } from '/core3d/Particles.js'
-import { createFirTree, createFirTrees } from '/core3d/geometry/trees.js'
+import { createFirTree } from '/core3d/geometry/trees.js'
+import { firShades, shadeOf, trees } from '/core3d/actor/nature/Tree.js'
 import { bodyBox, createTexture } from '/core3d/helpers.js'
 import { createCrate, createPlayerBox } from '/core3d/geometry/index.js'
 import { salute } from '/core3d/actor/characters/salute.js'
@@ -14,6 +15,8 @@ import { loadedModel, requestModels } from '/core3d/assets/models.js'
 import Train, { modelsOf as trainModelsOf } from '/core3d/actor/derived/Train.js'
 import makeCharacter from '/core3d/actor/characters/makeCharacter.js'
 import withClips, { modelsOf } from '/core3d/actor/characters/withClips.js'
+import { bareHandClips } from '/core3d/actor/characters/armedWith.js'
+import { learnClip, requestClip } from '/core3d/actor/characters/laterClips.js'
 import dressFighter from '/core3d/actor/characters/dressFighter.js'
 import { description as partisan } from '/core3d/actor/derived/ww2/Partisan.js'
 import { description as resistanceFighter } from '/core3d/actor/derived/ww2/ResistanceFighter.js'
@@ -44,7 +47,7 @@ import TouchLook from '/core3d/actor/characters/TouchLook.js'
 import CoverSoldierModel, { flash } from '/core3d/actor/soldiers/CoverSoldierModel.js'
 import makeBomber from '/core3d/actor/soldiers/Bomber.js'
 import makeMiner from '/core3d/actor/soldiers/Miner.js'
-import { bombers, germanDressOf, models as enemyModels, soldiers } from './enemies.js'
+import { bombers, germanDressOf, models as enemyModels, modelsOf as enemyModelsOf, soldiers } from './enemies.js'
 import { loadPixelArt } from '/core3d/assets/pixelArt.js'
 import LineCover, { lineCovers, models as coverModels } from '/core3d/actor/buildings/LineCover.js'
 import Rural, { rurals } from '/core3d/actor/buildings/Rural.js'
@@ -124,9 +127,9 @@ export const ostrelj = {
   clearing: { half: 14, from: -40, to: 26 },
   // the land, `width` metres across the line, its points `cell` metres apart, drawn in squares of `piece` metres
   land: { width: 400, cell: 4, piece: 50 },
-  // the firs, `slim` of the shared fir's girth, leave a strip of `aside[0]` either side of the line for the camera and
-  // cover the mountainsides out to `aside[1]`, `perMetre` of the line in the forest and the share of that in each
-  // other stretch, as `thinned`; they are drawn in squares of `piece` metres
+  // the firs leave a strip of `aside[0]` either side of the line for the camera and cover the mountainsides out to
+  // `aside[1]`, `perMetre` of the line in the forest and the share of that in each other stretch, as `thinned`; they
+  // are drawn in squares of `piece` metres. The felled one, a shared fir lying down, is `slim` of its girth
   firs: { perMetre: 3.3, aside: [15, 165], from: -1600, to: 70, apart: 3.5, slim: .45, piece: 60,
     thinned: { forest: 1, plateau: .15, cut: .5, hamlet: .2 } },
   // the wooded mountains round the valley, as in Klekovača and Grmeč (owner, 2026-12-01): a heightmap of the country's
@@ -220,31 +223,58 @@ export const poses = {
 const poseClips = { yell: 'Yelling', sit: 'Sitting Idle', sitGun: 'Sitting Gun Motion', ground: 'Sitting On Ground Idle',
   lie: 'Lying Idle', clap: 'Sitting Clap', fist: 'Sitting Fist Pump', greet: 'Standing Greeting', ...salute }
 
-/** The clips of the riders' work at the felled fir, by their animation files: pushing it, and climbing back aboard. */
-const workClips = { push: 'Pushing', climb: 'Climbing Up Wall' }
+/**
+ * The clips of the riders' work at the felled fir, by their animation files: running there and back with bare hands,
+ * their guns left on the wagon (owner), pushing it, and climbing back aboard.
+ */
+const workClips = { run: bareHandClips.run, push: 'Pushing', climb: 'Climbing Up Wall' }
 
 /** A description that also has the clips of every pose and of the work, under their names. */
 const posing = description => {
   const animDict = { ...description.animDict, ...poseClips, ...workClips }
   return { ...description, animDict, model: { ...description.model, animDict } }
 }
-const clipNames = ['idle', 'crouch', 'walk', 'attack', 'hit', 'dead', ...Object.keys(poseClips), ...Object.keys(workClips)]
 /**
- * Each look's man, by the model the look dresses, with the clips the scene plays, each model loaded once with all of
- * them; and the look's gun, unless his pose has put it down. A `woman` of the Partisans, a fifth to a quarter of them
- * (owner, 2026-12-02), is in her own clothes, with her own gun.
+ * The clips the men play from the picture's first frame: standing, walking aboard and their resting poses, and the
+ * shot and the crouch, which come with the model ([laterClips](../../core3d/actor/characters/laterClips.js)); and,
+ * as the first ambush fires at the riders some seconds into the ride, being hit and falling.
+ */
+const startClips = ['idle', 'crouch', 'walk', 'attack', 'sit', 'sitGun', 'ground', 'lie', 'hit', 'dead']
+/**
+ * The first ambush, some seconds into the ride, which loads before it with its men (owner: what fights from the
+ * start loads before it).
+ */
+const firstGroup = defence.groups[0]
+export const firstGroupModels = [...new Set(firstGroup.men.flatMap(enemyModelsOf))]
+/**
+ * What loads after them, in the background (`loadLater`): the farewell, played only once the train leaves, and the
+ * fight past the first ambush: the work at the felled fir and the other enemies.
+ */
+export const later = {
+  farewell: { clips: ['salute', 'yell', 'clap', 'fist', 'greet'] },
+  fight: { clips: ['run', 'push', 'climb'], models: () => requestModels([...enemyModels]) },
+}
+/** The whole figure, with every clip the scene plays, of each figure the men load with only their first clips. */
+const wholeOf = new Map()
+const fromStart = description => {
+  const whole = posing(description), figure = withClips(whole, startClips)
+  wholeOf.set(figure, whole)
+  return figure
+}
+/**
+ * Each look's man, by the model the look dresses, each model loaded once; and the look's gun, unless his pose has put
+ * it down. A `woman` of the Partisans, a fifth to a quarter of them (owner, 2026-12-02), is in her own clothes, with
+ * her own gun.
  */
 const figures = new Map([partisan, resistanceFighter, partisanLowpoly, sovietPartisan].map(description =>
-  [description.model.file, withClips(posing(description), clipNames)]))
+  [description.model.file, fromStart(description)]))
 const women = Object.fromEntries(Object.entries({ danica, jela, mira, zora }).map(([name, { description }]) =>
-  [name, withClips(posing(description), clipNames)]))
+  [name, fromStart(description)]))
+const shownBy = ({ look, woman }) => woman ? women[woman] : figures.get(variants[look].model.file)
 export const figureOf = ({ look, woman }, pose = 'stand') => {
-  const figure = woman ? women[woman] : figures.get(variants[look].model.file)
+  const figure = shownBy({ look, woman })
   const gun = woman ? figure.twoHandedWeapon : variants[look].weapon.model
-  const { gesture, unarmed } = poses[pose]
-  // his gesture is his special, its clip one of those his model loads
-  const animDict = gesture ? { ...figure.animDict, special: poseClips[gesture] } : figure.animDict
-  return { ...figure, animDict, twoHandedWeapon: unarmed ? undefined : gun }
+  return { ...figure, twoHandedWeapon: poses[pose].unarmed ? undefined : gun }
 }
 const womenWear = wornModels([danica, jela, mira, zora])
 /** The worker's faces: his own, which his model has, Brka's moustache and the camp prisoners'. */
@@ -268,6 +298,8 @@ function withWorkerFace(outfit = {}, face) {
 const men = [...ostrelj.riders.flat(), ...ostrelj.escort, ...ostrelj.crowd, ostrelj.watcher]
 const facesOfMen = workerFacesOf(men)
 const everyone = men.map(man => figureOf(man))
+/** The figures the men are, each once. */
+const shown = [...new Set(men.map(shownBy))]
 const trackModel = ostrelj.track.model
 /** The part of the trestle bridge's model that is its deck, and the colour of the creek's water under it. */
 const bridgeDeck = 'path_path_0'
@@ -283,6 +315,66 @@ const lastShot = ostrelj.camera.shots.at(-1)[0]
 /** The saved setting that the player has watched the picture of the station to its end once, and so may skip it. */
 const filmSeen = 'ostreljIntroSeen'
 
+// where the sun shines from, seen from what it lights near the camera on the line, as `update` keeps it
+const sunFrom = new THREE.Vector3(-30, 40, 30)
+
+/**
+ * A soft dark patch on the floor of `box` where what stands in it would cast its shadow with the sun shining from
+ * `sun`: its footprint stretched away from the sun as far as its height throws it.
+ */
+export function shadowPatch(box, sun, { margin = .4, darkness = .45 } = {}) {
+  const size = 16, data = new Uint8Array(size * size * 4)
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    // from clear at its border to full a quarter of the way in
+    const inward = Math.min(x, y, size - 1 - x, size - 1 - y) / (size / 4)
+    data[(y * size + x) * 4 + 3] = Math.round(255 * Math.min(1, inward))
+  }
+  const map = new THREE.DataTexture(data, size, size)
+  map.magFilter = map.minFilter = THREE.LinearFilter
+  map.needsUpdate = true
+  const height = box.max.y - box.min.y
+  const reach = { x: -sun.x / sun.y * height, z: -sun.z / sun.y * height }
+  const from = { x: Math.min(box.min.x, box.min.x + reach.x) - margin, z: Math.min(box.min.z, box.min.z + reach.z) - margin }
+  const to = { x: Math.max(box.max.x, box.max.x + reach.x) + margin, z: Math.max(box.max.z, box.max.z + reach.z) + margin }
+  const patch = new THREE.Mesh(new THREE.PlaneGeometry(to.x - from.x, to.z - from.z),
+    new THREE.MeshBasicMaterial({ map, color: 0x000000, transparent: true, opacity: darkness, depthWrite: false }))
+  patch.rotation.x = -Math.PI / 2
+  patch.position.set((from.x + to.x) / 2, box.min.y + .02, (from.z + to.z) / 2)
+  return patch
+}
+// the painted pine stands for the firs of the woods along the line (owner, 2026-12-06)
+const firKind = 'lowpoly-fir'
+
+/** Firs at `places`, each of its own height, turn and shade of `firShades`, as one batch of copies for each part, so a piece of wood is a few draws. */
+function plantedFirs(places) {
+  const group = new THREE.Group()
+  const tree = new THREE.Object3D(), matrix = new THREE.Matrix4()
+  const model = loadedModel(trees[firKind].model)
+  model.updateMatrixWorld(true)
+  const parts = []
+  model.traverse(part => {
+    if (part.isMesh) parts.push(part)
+  })
+  const batches = parts.map(part => {
+    const batch = new THREE.InstancedMesh(part.geometry, part.material, places.length)
+    batch.castShadow = true
+    group.add(batch)
+    return batch
+  })
+  const { hue, lightness } = firShades, tint = new THREE.Color()
+  places.forEach(({ x, y, z }, i) => {
+    shadeOf(THREE.MathUtils.randFloat(...hue), THREE.MathUtils.randFloat(...lightness), tint)
+    batches.forEach(batch => batch.setColorAt(i, tint))
+    tree.position.set(x, y, z)
+    tree.rotation.y = Math.random() * Math.PI * 2
+    tree.scale.setScalar(THREE.MathUtils.randFloat(.5, 1.8))
+    tree.updateMatrix()
+    parts.forEach((part, k) => batches[k].setMatrixAt(i, matrix.multiplyMatrices(tree.matrix, part.matrixWorld)))
+  })
+  for (const batch of batches) batch.computeBoundingSphere()
+  return group
+}
+
 export default class OstreljScene extends Scene3D {
   constructor() {
     super({ canvasBackground: morning.sky, usePointerLock: true, intro: messages.intro, reportText: messages.report,
@@ -292,9 +384,10 @@ export default class OstreljScene extends Scene3D {
   async init() {
     const cars = [...ostrelj.train, ...ostrelj.staff.cars], loads = new Set(ostrelj.load.map(([kind]) => kind))
     const houseKinds = new Set([ostrelj.house.kind, ...defence.houses.map(({ kind }) => kind)])
+    // what is played only later loads after it (`loadLater`)
     const [, relief, flashPicture] = await this.session.keep(Promise.all([requestModels([...trainModelsOf(cars), trackModel,
       ...modelsOf(everyone), ...womenWear, ...[...houseKinds].map(houseModel), ...[...loads].map(kind => warDebris[kind].model),
-      guns[flak].model, ...airAttack.plane.models, ...enemyModels, ...coverModels, rurals['water-tower'].model, rurals['trestle-bridge'].model]),
+      guns[flak].model, ...airAttack.plane.models, trees[firKind].model, ...firstGroupModels, ...coverModels, rurals['water-tower'].model, rurals['trestle-bridge'].model]),
     getHeightData(`${assets.images}heightmaps/${ostrelj.relief.file}`), loadPixelArt(flash.picture)]))
     this.relief = relief
     this.flashPicture = flashPicture
@@ -316,8 +409,9 @@ export default class OstreljScene extends Scene3D {
     this.birds = loop(trainSounds.birds)
     this.audioChildren.push({ sounds: [loop(trainSounds.wind), this.birds] })
     this.outfits = new Map()
-    /** Each man's model, by his body. */
+    /** Each man's model, and the figure of his first clips, by his body. */
     this.models = new Map()
+    this.figures = new Map()
     /** The crouch of each man whose pose's clip plays as it, which he takes in the fight. */
     this.crouches = new Map()
     this.escort = ostrelj.escort.map(man => this.fighter({ ...man, face: facesOfMen.get(man) }, this.scene, Math.PI / 2))
@@ -326,11 +420,17 @@ export default class OstreljScene extends Scene3D {
       this.scene, Math.PI)
 
     this.train = new Train(ostrelj.train)
+    const trainBox = new THREE.Box3().setFromObject(this.train.mesh)
     /** How far along the train its middle is from its origin, which stands at its home. */
-    this.trainMiddle = new THREE.Box3().setFromObject(this.train.mesh).getCenter(new THREE.Vector3()).z
+    this.trainMiddle = trainBox.getCenter(new THREE.Vector3()).z
     this.placeTrain(0)
     /** The cars from the locomotive back, before riders, smoke and the gun join them in the train's group. */
     this.cars = [...this.train.mesh.children]
+    // its 65,000 triangles drawn again for the sun's shadow cost too much: the cars lie on a dark patch (owner, 2026-12-06)
+    for (const car of this.cars) car.traverse(part => {
+      part.castShadow = false
+    })
+    this.train.mesh.add(shadowPatch(trainBox, sunFrom))
     /** How far ahead of its origin the train's locomotive reaches, along its own -z. */
     this.front = new THREE.Box3().setFromObject(this.cars[0]).min.z
     this.addMesh(this.train.mesh)
@@ -370,7 +470,40 @@ export default class OstreljScene extends Scene3D {
     this.time = 0
     this.travel = 0
     this.speed = 0
+    /** The clips of each part of `later` by the figure, once they have come, and the loads on their way. */
+    this.learned = {}
+    this.loading = {}
+    Object.keys(later).forEach(part => this.loadLater(part))
     this.update(0)
+  }
+
+  /**
+   * Loads `part` of `later` in the background, from the picture on, unless it has come or is on its way: its clips for
+   * each figure the men are, and the models that come with it; once in, every man learns its clips. Until then the
+   * game does not ask for them; a failed load is tried again as the game next asks.
+   */
+  loadLater(part) {
+    if (this.learned[part] || this.loading[part]) return
+    const { clips, models } = later[part]
+    // the clip of each move by the name the whole figure gives it, fitted to the figure of the first clips, which has loaded
+    const clipsOf = figure => Promise.all(clips.map(state => requestClip(figure.model, wholeOf.get(figure).model.animDict[state])))
+    this.loading[part] = Promise.all([models?.(), Promise.all(shown.map(clipsOf))])
+      .then(([, loaded]) => {
+        if (!this.session.active) return
+        this.learned[part] = new Map(shown.map((figure, i) => [figure, loaded[i]]))
+        for (const body of this.models.keys()) this.teach(body, part)
+      }, () => {
+        this.loading[part] = null
+      })
+  }
+
+  /** Teaches a man, by his `body`, the clips of `part` of `later`, the farewell's gesture of his pose as his special. */
+  teach(body, part) {
+    const model = this.models.get(body), loaded = this.learned[part].get(this.figures.get(body))
+    const { clips } = later[part]
+    clips.forEach((state, i) => learnClip({ body, model }, state, loaded[i]))
+    const { gesture } = poses[body.pose]
+    if (gesture && clips.includes(gesture)) learnClip({ body, model }, 'special', loaded[clips.indexOf(gesture)])
   }
 
   /**
@@ -708,7 +841,7 @@ export default class OstreljScene extends Scene3D {
    * thinner on the stretches out of the forest.
    */
   forest() {
-    const { perMetre, aside: [near, far], from, to, apart, slim, piece, thinned } = ostrelj.firs
+    const { perMetre, aside: [near, far], from, to, apart, piece, thinned } = ostrelj.firs
     const { half, from: clearFrom, to: clearTo } = ostrelj.clearing
     const count = Math.round(perMetre * (to - from))
     const positions = []
@@ -726,20 +859,17 @@ export default class OstreljScene extends Scene3D {
       const cell = Math.floor(z / 10)
       placed.set(cell, [...placed.get(cell) ?? [], fir])
     }
-    // the shared firs are broad cones; these are drawn slimmer, their places unchanged
     const firs = new THREE.Group()
-    firs.scale.set(slim, 1, slim)
     // in square pieces, so the camera skips those beyond the haze or behind it instead of drawing every fir each frame
     const pieces = Map.groupBy(positions, ({ x, z }) => `${Math.floor(x / piece)} ${Math.floor(z / piece)}`)
-    for (const piece of pieces.values())
-      firs.add(createFirTrees(piece.map(({ x, y, z }) => ({ x: x / slim, y, z: z / slim }))))
+    for (const piece of pieces.values()) firs.add(plantedFirs(piece))
     return firs
   }
 
   /**
    * A partisan in his `look`, with his `face` of the worker's if in the worker's clothes, or a `woman` in her own clothes, at `x`, `z` of `parent` on the ground it gives, facing `yaw` turned by his own `turn`, in
-   * his `pose`, which he takes at once unless `later`: its resting clip plays as his crouch and its gesture as his
-   * special.
+   * his `pose`, which he takes at once unless `later`: its resting clip plays as his crouch and its gesture, once
+   * it has come (`teach`), as his special.
    */
   fighter({ look, woman, face, x, z, groundAt = () => 0, pose = 'stand', turn = 0, later = false }, parent, yaw) {
     const { rest } = poses[pose]
@@ -758,6 +888,7 @@ export default class OstreljScene extends Scene3D {
     }
     this.add(body, model)
     this.models.set(body, model)
+    this.figures.set(body, shownBy({ look, woman }))
     parent.add(model.mesh)
     return body
   }
@@ -832,9 +963,10 @@ export default class OstreljScene extends Scene3D {
 
   /**
    * Each man staying at the station salutes the train at his time, standing up to it, one with a gun in his hands
-   * putting it down first, at his own pace and as long as he holds it.
+   * putting it down first, at his own pace and as long as he holds it; on a slow connection, once its clip has come.
    */
   salute() {
+    if (!this.learned.farewell) return
     const { randFloat } = THREE.MathUtils
     const { pace: [slow, fast], held: [shortest, longest] } = ostrelj.salute
     for (const body of [...this.crowd, ...this.escort, this.watcher]) {
@@ -887,9 +1019,10 @@ export default class OstreljScene extends Scene3D {
 
   /**
    * The crowd and the staff's men see the moving train off, each who has a gesture making it now and then, at his own
-   * times.
+   * times, once their clips have come.
    */
   cheer() {
+    if (!this.learned.farewell) return
     const [least, most] = ostrelj.cheer
     for (const body of [...this.crowd, ...this.escort]) {
       if (!poses[body.pose].gesture) continue
@@ -1256,7 +1389,7 @@ export default class OstreljScene extends Scene3D {
     const sight = ostrelj.visibility.metres
     for (const ambush of this.ambushes) {
       const { group } = ambush
-      if (!ambush.enemies && group.at - this.travel < sight)
+      if (!ambush.enemies && group.at - this.travel < sight && this.ready(group))
         ambush.enemies = menOf(group).map(({ man, at }) => this.enemyAt(man, at))
       if (ambush.enemies && !ambush.opened && this.travel >= group.at - open) {
         ambush.opened = true
@@ -1275,6 +1408,11 @@ export default class OstreljScene extends Scene3D {
       this.minerCalled = true
       this.ui.showMessage(messages.miner)
     }
+  }
+
+  /** Whether the men of the ambush `group` have loaded. */
+  ready(group) {
+    return group === firstGroup || Boolean(this.learned.fight)
   }
 
   /** Whether the train stands at the water station. */
@@ -1301,7 +1439,7 @@ export default class OstreljScene extends Scene3D {
     const { station } = this
     if (station.next === waves.length || station.enemies.some(enemy => enemy.body.alive)) return
     station.lull -= dt
-    if (station.lull > 0) return
+    if (station.lull > 0 || !this.learned.fight) return
     station.enemies = waves[station.next++].map(man => this.enemyAt(man, water.at + man.along))
     station.enemies.forEach(enemy => this.engage(enemy))
     this.calls.push(station.enemies)
@@ -1310,7 +1448,8 @@ export default class OstreljScene extends Scene3D {
 
   /**
    * Where the train must stop down the line: at the water station until it has taken water and the station's ambush
-   * has fallen, before a living miner, and at the end of the fight, where it has broken through.
+   * has fallen, before a living miner, before the next ambush while its men have yet to load, and at the end of the
+   * fight, where it has broken through.
    */
   stops() {
     const { water, minerShort, length } = defence
@@ -1318,6 +1457,11 @@ export default class OstreljScene extends Scene3D {
     if (!this.watered || !this.stationCleared) stops.push(water.at)
     if (this.miner?.body.alive) stops.push(this.miner.at - minerShort)
     if (!this.tree.done) stops.push(this.treeStop)
+    // on a slow connection the next ambush waits for its men: the train stands short of where the group would come up
+    // out of the haze, or as soon as it can once past there, rather than run by it unfought or have its men appear
+    // close by; the game must work on the slowest connection (owner)
+    const waiting = this.fighting && this.ambushes.find(({ enemies }) => !enemies)
+    if (waiting && !this.ready(waiting.group)) stops.push(Math.max(waiting.group.at - ostrelj.visibility.metres, this.travel))
     return stops
   }
 
@@ -1377,7 +1521,7 @@ export default class OstreljScene extends Scene3D {
   /**
    * The felled fir: called out once it comes out of the haze; with the train standing before it, the two foremost
    * riders get down and push it off the line, another taking the place of one who falls, the loader last. It moves as
-   * fast as those pushing it, and the train stands until they are back aboard.
+   * fast as those pushing it, and the train stands until they are back aboard, whistling as it stops and as it goes on.
    */
   clearTree(dt) {
     const { tree } = this
@@ -1387,6 +1531,12 @@ export default class OstreljScene extends Scene3D {
       this.ui.showMessage(messages.tree)
     }
     if (!this.atTree) return
+    if (!tree.warned) {
+      tree.warned = true
+      this.sounds.whistle('stop')
+    }
+    // the riders' work there waits for its clips; the train stands before the fir until it is done
+    if (!this.learned.fight) return
     // where the fir lies, in the train's own coordinates, which stay as it stands
     tree.local ??= new THREE.Vector3(0, 0, tree.z).applyMatrix4(this.ashore).z
     const working = () => tree.crew.filter(hand => hand.body.alive && hand.task !== 'aboard').length
@@ -1397,6 +1547,7 @@ export default class OstreljScene extends Scene3D {
     }
     for (const hand of tree.crew) if (hand.body.alive) this.work(hand, dt)
     tree.done = tree.cleared && !working()
+    if (tree.done) this.sounds.whistle('go')
   }
 
   /** The rider to go to the fir next: the foremost of the living still aboard, the loader only when none else is. */
@@ -1424,7 +1575,7 @@ export default class OstreljScene extends Scene3D {
   }
 
   /**
-   * A rider's work at the fir: on his way out; pushing it, its butt before him, as it moves; on his way back, once it
+   * A rider's work at the fir: running out; pushing it, its butt before him, as it moves; running back, once it
    * is off the line; climbing up onto his wagon; and back at his place, his gun in his hands, he fights on.
    */
   work(hand, dt) {
@@ -1434,7 +1585,7 @@ export default class OstreljScene extends Scene3D {
     const { tree } = this
     const own = boarder.man.side, { place } = boarder
     if (hand.task === 'out') {
-      if (!this.walkAlong(body, hand.path)) return
+      if (!this.walkAlong(body, hand.path, true)) return
       hand.task = 'push'
       // he faces the fir across the line, his push his crouch
       body.yaw = side > 0 ? Math.PI : 0
@@ -1453,7 +1604,7 @@ export default class OstreljScene extends Scene3D {
       hand.path = [{ x: own * tree.beside, z: tree.local + 2.5 }, { x: own * tree.beside, z: place.z },
         { x: own * tree.below, z: place.z }]
     } else if (hand.task === 'back') {
-      if (!this.walkAlong(body, hand.path)) return
+      if (!this.walkAlong(body, hand.path, true)) return
       hand.task = 'climb'
       body.yaw = own > 0 ? Math.PI : 0
       this.fitClimb(body, this.floorHeight() - body.groundAt(body.x, body.z))
@@ -1480,15 +1631,15 @@ export default class OstreljScene extends Scene3D {
     }
   }
 
-  /** Walks `body` through the points of `path`, dropping each he reaches; whether he has reached the last. */
-  walkAlong(body, path) {
+  /** Walks `body`, or runs him, through the points of `path`, dropping each he reaches; whether he has reached the last. */
+  walkAlong(body, path, running = false) {
     while (path.length && Math.hypot(path[0].x - body.x, path[0].z - body.z) < .15) path.shift()
     if (!path.length) {
       body.steer({})
       return true
     }
     body.face(path[0])
-    body.steer({ ahead: 1 })
+    body.steer({ ahead: 1, running })
     return false
   }
 
@@ -1590,6 +1741,7 @@ export default class OstreljScene extends Scene3D {
    * the fight is won when it falls, or lost when the player or all riders fall.
    */
   fight(dt) {
+    if (!this.learned.fight) this.loadLater('fight')
     this.ambush()
     this.holdStation(dt)
     this.clearTree(dt)
@@ -1675,9 +1827,10 @@ export default class OstreljScene extends Scene3D {
     if (this.departsAt === undefined || this.time < this.departsAt) return
     if (!this.departed) {
       this.departed = true
-      this.sounds.depart()
+      this.sounds.whistle('depart')
       this.seeOff()
     }
+    if (!this.learned.farewell) this.loadLater('farewell')
     this.salute()
     this.cheer()
     this.speed = nextSpeed(this.speed, this.travel, dt, this.stops())

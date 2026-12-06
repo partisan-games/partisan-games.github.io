@@ -11,7 +11,7 @@ test('the men of the station in the worker\'s clothes wear all of his faces befo
   assert.equal(new Set(faces.slice(0, kinds)).size, kinds)
 })
 
-test('the German riflemen of the ambushes wear both faces in both clothes before one look comes again', async () => {
+test('the German riflemen of the ambushes wear both faces in both clothes before one look comes again', async() => {
   const { germanDressOf } = await import('/scenes/ostrelj/enemies.js')
   const dresses = [0, 1, 2, 3].map(germanDressOf)
   assert.equal(new Set(dresses).size, 4)

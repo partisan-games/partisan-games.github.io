@@ -108,7 +108,7 @@ Stanje na koje se oslanjaju preostali poslovi [EN-03](PLAN.md#en-03); posle svak
 
 | Scena | Kadar | Najveći delovi |
 |---|---|---|
-| Kraljevo | 223.000–228.000 | nemački vojnici 54.000 (puške 9.000), džakovi 37.000 (37 zidova po 1.000; zid je posle smanjen na 300, pa računski 11.100 i kadar oko 197.000–202.000, nemereno), mitraljesci 12.000, burad 8.300, vrbe 7.300; ranije 306.000, pre zamene lipa i vrba |
+| Kraljevo | 129.000 | magla na 100 m umesto 150 (vlasnik), pa pre toga 250.000; nemački vojnici 45.000, njihove puške 14.000, olupine kamiona 16.000, džakovi 13.000, mitraljesci 10.000, vrbe 9.000, izmereno pri magli od 150 m |
 | Ratweek | 154.000 izbor aviona, 174.000 u letu | pruga, teren 41.000 |
 | Physics-vehicle | 81.000 | teren 70.000, nacrtan kao sažet model ([README](../assets/models/nature/wiki-terrain/README.md)); ranije 138.000–144.000 |
 | Crveni krst | 120.000 | likovi, 5.100–7.900 po liku sa oružjem |
@@ -119,7 +119,7 @@ Stanje na koje se oslanjaju preostali poslovi [EN-03](PLAN.md#en-03); posle svak
 | Spomenici | 64.000 | |
 | Rajlovac | 58.000 | |
 
-Oštrelj na računaru, sa senkama, crta oko 270.000 trouglova u 560 poziva: senka sunca (mapa 2048) oko 135.000, od toga voz 65.000, a borci na vozu oko 46.000, od toga oružje 10.000.
+Oštrelj na računaru, sa senkama, crta oko 270.000 trouglova u 560 poziva: senka sunca (mapa 2048) oko 135.000, od toga voz 65.000, a borci na vozu oko 46.000, od toga oružje 10.000. Voz zato više ne baca senku, nego leži na mekoj tamnoj mrlji od dva trougla ([Oštrelj](../scenes/ostrelj/Main.js), `shadowPatch`), što je ušteda od 65.000 trouglova u senci (vlasnik).
 
 **Proverene mere u scenama:**
 

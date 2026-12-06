@@ -17,8 +17,9 @@ const run = (seconds, stops = [], from = 0, at = 0) => {
 
 test('the train gathers speed to its stretch\'s and slows up the plateau', () => {
   assert.equal(run(20).speed, stretchAt(0).speed)
-  const climbing = run(30, [], 430, 9)
-  assert.equal(climbing.speed, stretchAt(430).speed)
+  const { from } = defence.stretches.find(({ name }) => name === 'plateau')
+  const climbing = run(30, [], from + 10, 9)
+  assert.equal(climbing.speed, stretchAt(from + 10).speed)
 })
 
 test('the train stands at a stop down the line and not past it', () => {
@@ -47,9 +48,9 @@ function timeline() {
   return { opens, lasts, running }
 }
 
-test('the first group opens fire as the fight begins, and the next after a calm of 10 to 20 seconds', () => {
+test('the first group opens fire after a few seconds of the ride (owner), and the next after a calm of 10 to 20 seconds', () => {
   const { opens, lasts } = timeline()
-  assert.ok(opens[0] <= 5, `first at ${opens[0].toFixed(1)} s`)
+  assert.ok(opens[0] >= 10 && opens[0] <= 16, `first at ${opens[0].toFixed(1)} s`)
   for (let i = 1; i < opens.length; i++) {
     const calm = opens[i] - lasts[i - 1]
     assert.ok(calm >= 10 && calm <= 20, `calm before group ${i}: ${calm.toFixed(1)} s`)
@@ -78,7 +79,7 @@ test('the line climbs steadily up the plateau and runs on at its height', () => 
 /** The station's part of the scene, the train standing at the water, its enemies stood in by bodies. */
 function station() {
   const scene = Object.assign(Object.create(OstreljScene.prototype), { speed: 0, travel: defence.water.at - .5,
-    station: { next: 0, lull: 0, enemies: [] }, tree: { done: true }, calls: [], ui: { showMessage: () => {} }, engage: () => {} })
+    station: { next: 0, lull: 0, enemies: [] }, tree: { done: true }, learned: { fight: new Map() }, calls: [], ui: { showMessage: () => {} }, engage: () => {} })
   scene.enemyAt = (man, at) => ({ man, at, body: { alive: true } })
   return scene
 }

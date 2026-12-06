@@ -41,11 +41,22 @@ test('a jump down the line, as a skipped picture, sounds no backlog', () => {
 
 test('on leaving the whistle blows one long and two short, and may play before the start', () => {
   const { train, played, run } = sounds()
-  train.depart()
+  train.whistle('depart')
   run(0, 3)
   const { long, short } = trainSounds.whistle
   assert.deepEqual(played.map(({ file }) => file), [long, short, short])
   assert.ok(played.every(({ beforeStart, profile }) => beforeStart && profile === 'ambience'))
+})
+
+test('before the felled fir the whistle blows one long as the train stops and two short as it goes on (owner)', () => {
+  const { train, played, run } = sounds()
+  const { long, short } = trainSounds.whistle
+  train.whistle('stop')
+  run(0, 3)
+  assert.deepEqual(played.map(({ file }) => file), [long])
+  train.whistle('go')
+  run(0, 3)
+  assert.deepEqual(played.map(({ file }) => file), [long, short, short])
 })
 
 test('the steam sounds farther off at the gun than beside the locomotive', () => {

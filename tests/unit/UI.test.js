@@ -53,6 +53,9 @@ test('several paid pictures to choose from share one token by the title; each pa
   ui.showScreen('start', `<div><h2>Choose mode</h2>${'<button data-paid>Mode</button>'.repeat(2)}</div>`)
   ui.markPaid()
   assert.equal(document.querySelectorAll('#modal button .price').length, 2)
+  const price = document.querySelector('#modal button .price')
+  assert.equal(price.firstElementChild.tagName, 'IMG', 'the coin first, then its count (owner, 2026-12-06)')
+  assert.equal(price.textContent, '× 1')
   assert.equal(document.querySelectorAll('#modal h2 .price').length, 0)
   ui.end()
 })
@@ -65,7 +68,7 @@ test('a start screen with no token left still shows the price, says why Start ca
   const ui = new UI(fakeScene)
   ui.renderStartScreen()
   assert.ok(document.querySelector('#start').disabled)
-  assert.match(document.querySelector('#start .price').textContent, /^1 ×$/)
+  assert.match(document.querySelector('#start .price').textContent, /^× 1$/)
   assert.equal(document.querySelector('#modal .no-coins').textContent, uiTexts.noCoins)
   left = 3
   ui.markPaid()
@@ -230,11 +233,11 @@ test('saved settings survive a reload, and broken or missing values keep the def
   assert.equal(config.volume, original)
 })
 
-test('the start screen only starts, the top button of every later screen goes back to the main menu, and the pause offers Continue above Play again', () => {
+test('the start screen only starts, the top button of every later screen goes back to the main menu, and the pause ends with Continue', () => {
   const ui = new UI(fakeScene, { intro: 'Reach the forest', onStart() {}, onContinue() {} })
   const modal = document.getElementById('modal')
   for (const [show, last] of [
-    [() => ui.showPauseScreen(), 'play-again'],
+    [() => ui.showPauseScreen(), 'continue'],
     [() => ui.showScreen('pause', ui.settingsScreen()), 'settings-back'],
     [() => ui.showDefeatScreen('Finished'), 'play-again'],
     [() => ui.showVictoryScreen('Finished'), 'play-again'],
@@ -245,7 +248,7 @@ test('the start screen only starts, the top button of every later screen goes ba
     assert.equal(buttons.at(-1).id, last)
   }
   ui.showPauseScreen()
-  assert.deepEqual([...modal.querySelectorAll('button')].map(button => button.id), ['menu', 'settings', 'continue', 'play-again'])
+  assert.deepEqual([...modal.querySelectorAll('button')].map(button => button.id), ['menu', 'settings', 'play-again', 'continue'])
   ui.renderStartScreen()
   assert.deepEqual([...modal.querySelectorAll('button')].map(button => button.id), ['start'])
   ui.end()

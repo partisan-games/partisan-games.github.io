@@ -25,7 +25,7 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
 /** The one token a paid start costs, written out by its picture, turning while one is available. */
 const priceTag = available => {
   const image = available && !reducedMotion.matches ? iconImages.coin : iconImages.coinStill
-  return `<span class="price" role="img" aria-label="costs 1 token"><span aria-hidden="true">1 ×</span><img src="${assets.images}${image}" alt="" width="24" height="24"></span>`
+  return `<span class="price" role="img" aria-label="costs 1 token"><img src="${assets.images}${image}" alt="" width="24" height="24"><span aria-hidden="true">× 1</span></span>`
 }
 
 /**
@@ -56,14 +56,17 @@ export const startScreen = ({ container, button }, { intro, startText }) => /* h
   </div>
 `
 
-/** The window Esc opens; playing again costs a token in a game that `costsToken`. */
-export const pauseScreen = ({ container, button }, { costsToken }) => /* html */`
+/**
+ * The window Esc opens, Continue at its bottom (owner, 2026-12-06). Playing again shows no price: it opens the start
+ * screen, whose Start takes the token, so the player sees one price for one charge.
+ */
+export const pauseScreen = ({ container, button }) => /* html */`
   <div class="central-screen flex-column ${container}">
     <h3 class="olive">Game paused</h3>
     ${mainMenuButton(button)}
     <button class="${button}" id="settings"><span class="icon">${icons.settings}</span> Settings</button>
+    <button class="${button}" id="play-again"><span class="icon">${icons.replay}</span> Play again</button>
     <button class="${button}" id="continue"><span class="icon">${icons.continue}</span> Continue</button>
-    <button class="${button}" id="play-again" ${costsToken ? 'data-paid' : ''}><span class="icon">${icons.replay}</span> Play again</button>
   </div>
 `
 
@@ -90,12 +93,12 @@ export const defeatOutcome = text =>
 export const victoryOutcome = (text, title = 'Pobeda!') =>
   `<h3 class="olive"><span class="icon">${icons.victory}</span> ${title}</h3>${text ? `<p>${text}</p>` : ''}`
 
-/** The window a game ends with: its `outcome`, and playing again, for a token in a game that `costsToken`. */
-export const endScreen = ({ container, button }, { outcome, costsToken }) => /* html */`
+/** The window a game ends with: its `outcome`, and playing again, which opens the start screen as in `pauseScreen`. */
+export const endScreen = ({ container, button }, { outcome }) => /* html */`
   <div class="central-screen flex-column ${container}">
     ${outcome}
     ${mainMenuButton(button)}
-    <button class="${button}" id="play-again" ${costsToken ? 'data-paid' : ''}><span class="icon">${icons.replay}</span> Play again</button>
+    <button class="${button}" id="play-again"><span class="icon">${icons.replay}</span> Play again</button>
   </div>
 `
 
@@ -332,7 +335,7 @@ export default class UI {
   }
 
   escModal() {
-    return pauseScreen(currentStyleClasses(), { costsToken: this.scene.costsToken })
+    return pauseScreen(currentStyleClasses())
   }
 
   settingsScreen() {
@@ -340,7 +343,7 @@ export default class UI {
   }
 
   endScreen() {
-    return endScreen(currentStyleClasses(), { outcome: this.outro, costsToken: this.scene.costsToken })
+    return endScreen(currentStyleClasses(), { outcome: this.outro })
   }
 
   renderStartScreen() {

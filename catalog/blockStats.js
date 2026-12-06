@@ -21,3 +21,6 @@ export function blockStats({ performance, physical }, firearm) {
     ['Bombe', performance?.bombs && number(performance.bombs)],
   ].filter(([, value]) => value)
 }
+
+/** The sentence that opens the block's Info: its story's own, as a gun's, or its machine's in the model statistics (owner). */
+export const blockIntro = (story, { physical } = {}) => story.intro ?? physical?.description

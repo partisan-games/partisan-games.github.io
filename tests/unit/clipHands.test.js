@@ -90,3 +90,32 @@ test('a fighter at his post fires crouched by the clip his gun brings, else a ri
   assert.deepEqual(Object.values(infantryWeapons).map(crouchAttackOf),
     ['Fire Rifle Crouch', 'Fire Rifle Crouch', 'Crouch Rapid Fire', 'Fire Rifle Crouch'])
 })
+
+test('a pistol is held in the right hand alone, the long gun put down, and where his own clips do not fit it he stands and walks as with bare hands', async() => {
+  const { description: rifleman } = await import('/core3d/actor/derived/ww2/Partisan.js')
+  const armed = armedWith(rifleman, weapons.luger)
+  assert.equal(armed.rightHandWeapon, weapons.luger)
+  assert.equal(armed.twoHandedWeapon, undefined)
+  assert.equal(armed.firearm, 'luger')
+  assert.deepEqual([armed.animDict.idle, armed.animDict.walk, armed.animDict.run, armed.animDict.attack],
+    [bareHandClips.idle, bareHandClips.walk, 'Pistol Run', 'Shooting'])
+  assert.deepEqual(misfits(armed), [])
+  const rearmed = armedWith(armed, weapons.rifle)
+  assert.deepEqual(rearmed.animDict, rifleman.animDict)
+  assert.equal(rearmed.twoHandedWeapon, weapons.rifle)
+  assert.equal(rearmed.rightHandWeapon, undefined)
+  // one whose own clips fit it keeps them
+  const { description: officer } = await import('/core3d/actor/derived/ww2/NaziOfficer.js')
+  assert.deepEqual([officer.animDict.idle, officer.animDict.walk], ['Dwarf Idle', 'Pistol Walk'])
+})
+
+test('one without clips of his own for a long gun carries it as a rifleman', async() => {
+  const { gunner } = await import('/core3d/actor/derived/ww2/GermanMachineGunner.js')
+  const { description: officer } = await import('/core3d/actor/derived/ww2/NaziOfficer.js')
+  for (const holder of [gunner, officer]) {
+    const armed = armedWith(holder, weapons.mosinNagant)
+    assert.deepEqual(misfits(armed), [])
+    assert.ok(['idle', 'walk', 'run', 'attack', 'crouch', 'crouchAttack'].every(state => armed.animDict[state]))
+    assert.equal(armed.firearm, 'mosinNagant')
+  }
+})

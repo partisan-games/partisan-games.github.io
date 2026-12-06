@@ -6,18 +6,21 @@ import { partisanMixed } from '/core/actor/uniforms.js'
 import withDefaultLook from '/core/actor/withDefaultLook.js'
 import pixelDress from '/core3d/actor/characters/pixelDress.js'
 import { description as simple } from './PartisanLowpoly.js'
-import { berthier as berthierModel, mg42, mp40 as mp40Model, rifle as rifleModel } from '/core3d/actor/weaponModels.js'
+import { rifle as rifleModel } from '/core3d/actor/weaponModels.js'
+import { partisanGuns } from './weaponPackages.js'
 
 const size = { fitVisible: true, size: 1.74 }
 export const regular = { ...basePartisan.model, ...size, animDict: { walk: 'Rifle Walk', dead: 'Crouch Death' } }
 export const resistanceFighterModel = { ...resistance.model, ...size, animDict: {} }
 export const lowpoly = { ...simple.model, ...size, animDict: {} }
 
-// the guns a partisan holds them as; another army's look names its own
+// the guns a partisan holds them as, of his package, but his rifle the Mauser of the levels; another army's look names
+// its own
+const packed = (firearm, rounds) => ({ ...partisanGuns.find(gun => gun.firearm === firearm), rounds })
 const rifle = { model: rifleModel, rounds: 1, firearm: 'mauserM24' }
-const berthier = { model: berthierModel, rounds: 1, firearm: 'berthier' }
-const mg = { model: mg42, rounds: 3, firearm: 'mg42' }
-const mp40 = { model: mp40Model, rounds: 3, firearm: 'mp40' }
+const berthier = packed('berthier', 1)
+const mg = packed('mg42', 3)
+const mp40 = packed('mp40', 3)
 export const infantryWeapons = { rifle, berthier, mg, mp40 }
 
 /**

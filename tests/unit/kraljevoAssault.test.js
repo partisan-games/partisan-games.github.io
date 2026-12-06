@@ -37,12 +37,12 @@ test('the Kraljevo scene fields ten insurgents behind their parapet against thir
   const cleanups = [], objects = []
   const scene = {
     scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(), controllers: [],
-    session: { scope: { add: cleanup => cleanups.push(cleanup) }, clock: new GameClock() },
+    session: { scope: { add: cleanup => cleanups.push(cleanup) }, clock: new GameClock(), active: true },
     add: (...items) => objects.push(...items), addMesh(mesh) {
       this.scene.add(mesh)
     },
     ui: { scoreUI: (label, value) => `${label} ${value}` },
-    arm: Kraljevo.prototype.arm, burst: Kraljevo.prototype.burst,
+    arm: Kraljevo.prototype.arm, burst: Kraljevo.prototype.burst, loadThrow: Kraljevo.prototype.loadThrow,
   }
   t.after(() => {
     for (const object of objects) object.end?.()
@@ -61,7 +61,11 @@ test('the Kraljevo scene fields ten insurgents behind their parapet against thir
   assert.ok(viewOf(furCap).mesh.getObjectByName('Šubara'))
 
   assert.equal(scene.enemies.length, 30)
-  assert.equal(scene.controllers.filter(controller => controller instanceof Grenadier).length, 10, 'ten throw grenades')
+  const grenadiers = () => scene.controllers.filter(controller => controller instanceof Grenadier)
+  assert.equal(grenadiers().length, 0, 'none throws before his throw has loaded')
+  await scene.throwLoad
+  assert.equal(grenadiers().length, 10, 'ten throw grenades once it has')
+  assert.ok(grenadiers().every(({ hand }) => hand.thrower.actions.throw > 0), 'each knows how long his throw lasts')
   assert.equal(furCap.reach, furCap.gun.reach)
   const [first] = scene.comrades
   const from = { x: -8, y: 1.2, z: 60.5 }, way = { x: first.x - from.x, y: .8 - from.y, z: first.z - from.z }

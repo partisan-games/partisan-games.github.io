@@ -30,6 +30,10 @@ export const bombers = {
     model: simple(bomberKinds.chetnik.description.model, simpleChetnik) } },
 }
 
+/** What to load for `man` of the ambushes: a bomber, the miner and his charge, or a soldier who fights from cover. */
+export const modelsOf = man => man.bomber ? bomberModels(bombers[man.bomber]) : man.miner ? minerModels(soldiers.german)
+  : soldierModels(soldiers[man.soldier ?? 'german'])
+
 /** What to load for the enemies: every soldier who fights from cover, the bombers and the miner's charge. */
 export const models = [...new Set([...Object.values(soldiers).flatMap(soldierModels),
   ...Object.values(bombers).flatMap(bomberModels), ...minerModels(soldiers.german)])]

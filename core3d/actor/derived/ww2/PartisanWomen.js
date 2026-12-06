@@ -1,6 +1,5 @@
 import { mg42, mp40, rifle } from '/core3d/actor/weaponModels.js'
-import { models as holsterModels, wearHolster } from './PistolHolster.js'
-import { accessory } from '/core3d/actor/characters/accessories.js'
+import { holster } from './accessoryPackages.js'
 import { armed, capped, carrying, degree, figure, holding, packed, playingAs, wearing } from './partisanFigure.js'
 
 /**
@@ -99,7 +98,7 @@ export const mira = capped(wearing(carrying(holding(playingAs(woman('woman-suit'
   [rifle, { along: -.03, up: -.006, aside: .022, pitch: 3 * degree, yaw: -8 * degree }],
   // she fires it as she stands with it, a burst shaken by its recoil (owner, 2026-12-02)
   [{ ...mp40, clips: { attack: 'Woman Idle Burst' } }, { along: .145, up: .03, aside: .008, pitch: 4 * degree, yaw: -14 * degree }],
-]), mp40), accessory('futrola', 'Futrola', holsterModels, mesh => wearHolster(mesh, { around: -.7 }))), {
+]), mp40), holster), {
   look: 'sutjeska', fit: 1.05, back: 0, shift: { size: .93, up: -.018, forward: .002 }, tuckHair: true,
 })
 
