@@ -92,5 +92,6 @@
     "collar-generated.png": "269f3f6d08181c626115b150c453d2b26b5b3d23e4e974102bd34060fc62bd3a",
     "head-generated.png": "f6050ba913df56860859f2bf36a80e10fb014ec89f5094a09142855ae22e8942"
   },
-  "runtimeTextureBytes": 433366
+  "runtimeTextureBytes": 433366,
+  "geometryProfileRefinement": "assets/models/character/soldier/peko-dapcevic/preparation.json#profileRefinement"
 }

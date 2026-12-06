@@ -29,11 +29,11 @@
     "uv": "U=(sourceU*1254-402)/263; V=1-((1-sourceV)*1254-26)/310"
   },
   "capSource": "assets/models/character/soldier/partisan/model.fbx",
-  "bytes": 536064,
-  "sha256": "b25495d2d0d057a729d782387ccf12fe37a5cd7ab164ae880ce0dd1e262295aa",
+  "bytes": 536070,
+  "sha256": "6291c131f97a39c56a1941f1bb12ae4e3dc3425bd9bb5f75de00ab68f119ac2a",
   "historicalReference": "docs/references/ww2-yu/peko-dapcevic/sources.json",
   "authoringSource": "source.blend",
-  "authoringSha256": "d912f6c27e381df1e9294ade2b0687fc27ac6a23ce5cfbebe0534368c33ca367",
+  "authoringSha256": "f34b4f4fa7bd40448a18db58fea23358087dbb8e379cc1ec6b642a7ba32fa79e",
   "catalogue": "http://localhost:8080/pages/catalog.html#3d/vojnici/partizani/peko/bluza-1944/goloruk",
   "renderedTriangles": 4586,
   "renderedDraws": 10,
@@ -62,5 +62,77 @@
     "testsRun": false,
     "saluteMinYAtPreviewMetres": -0.0006527235672647569,
     "deadMinYAtPreviewMetres": 7.886147290747658e-11
+  },
+  "profileRefinement": {
+    "date": "2026-12-06",
+    "baseSha256": "b25495d2d0d057a729d782387ccf12fe37a5cd7ab164ae880ce0dd1e262295aa",
+    "YKnots": [
+      0.971,
+      0.979,
+      0.985,
+      0.994,
+      1.008,
+      1.023,
+      1.04,
+      1.052,
+      1.064
+    ],
+    "forwardXOffsets": [
+      0,
+      -0.004,
+      -0.02,
+      -0.034,
+      -0.033,
+      -0.025,
+      -0.011,
+      0,
+      0
+    ],
+    "lateralWidthY": [
+      0.971,
+      0.994,
+      1.04,
+      1.064
+    ],
+    "lateralWidths": [
+      0.024,
+      0.026,
+      0.02,
+      0.018
+    ],
+    "frontGate": "smoothstep(-.10,-.135,oldX)",
+    "noseField": "X+=.35*interp(Y,YKnots,offsets)*exp(-(oldZ/width(Y))^2)*frontGate",
+    "alarField": "Z*=1+.03*exp(-((oldY-.988)/.014)^2-((abs(oldZ)-.017)/.014)^2)*frontGate",
+    "browField": "X+=.003*exp(-((oldY-1.064)/.015)^2-(oldZ/.070)^2)*frontGate",
+    "references": [
+      "docs/references/ww2-yu/peko-dapcevic/peko-profil.jpg",
+      "docs/references/ww2-yu/peko-dapcevic/peko-kolasin-1943.jpg"
+    ],
+    "bodyCapUVAndSkinUnchanged": true,
+    "trianglesUnchanged": true,
+    "maxVertexDisplacement": 0.011711341212165684,
+    "chinField": "X+=.006*exp(-((oldY-.902)/.035)^2-(oldZ/.065)^2)*frontGate",
+    "bodyAndCapUnchanged": true,
+    "texturesUnchanged": true,
+    "preserveSkin": "Original52cluster nodes restored unchanged because vertex order and count are unchanged; non-head corner normals also retained.",
+    "verification": {
+      "bothTrueProfilesReviewed": true,
+      "sameNeutralPose": true,
+      "posedThreeQuarterReviewed": true,
+      "browserErrors": [],
+      "bodyCapUVSkinNormalsAndTextureHashesUnchanged": true,
+      "ownerAccepted": false,
+      "views": [
+        "profile-left-preview.png",
+        "profile-right-preview.png",
+        "face-preview.png"
+      ],
+      "reducedProjectionReviewed": true
+    },
+    "noseOffsetMultiplier": 0.35,
+    "alarAmplitude": 0.03,
+    "browAmplitude": 0.003,
+    "chinAmplitude": 0.006,
+    "ownerCorrection": "Previous projection was too large and caricatured; reduced nose offset65percent and reduced alar widening, brow and chin changes."
   }
 }

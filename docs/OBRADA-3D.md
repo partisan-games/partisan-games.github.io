@@ -174,6 +174,9 @@ Posle rigovanja:
 
 ### Geometrija (`TRIM`)
 
+- **Portretni profil glave.** Za imenovanog lika traži pravi profil, ne samo frontalnu fotografiju. Poredi koren, hrbat, vrh i donju stranu nosa zajedno sa položajem usana i brade; pojačavanje samo vrha ne menja skraćen hrbat, a nasleđena isturena brada može izmeniti ceo profil. Uporedi oba profila u istoj neutralnoj pozi, sa kamerom upravnom na smer lica; provera samo iz poluprofila to ne otkriva. Primer: [Pekova dorada](../assets/models/character/soldier/peko-dapcevic/README.md).
+  Promene radi malim koracima i obavezno proveri i prednji poluprofil: prepoznatljivu crtu ne prenaglašavaj radi sličnosti. Vlasnik je odbio prevelik nos na Peku kao karikaturu; cilj su prirodne proporcije, ne uvećavanje najupadljivije crte sa fotografije.
+- **Lokalna dorada bez promene topologije.** Ako ostaju isti broj i redosled tačaka, sačuvaj izvorne FBX skin klastere i normale nedirnutih delova. `written` iz [fbx-decimate](../scripts/fbx-decimate.py) ponovo normalizuje sve težine, što je potrebno posle smanjivanja mreže, ali pri doradi samo glave nepotrebno menja i nedirnute vrednosti. Uporedi tačke tela i kape, UV, težine i normale sa polaznim fajlom pre predaje.
 - **Skraćivanje mantila u bluzu.** Izbor donje odeće proveri i po kostima i po položaju: isti materijal može da sadrži telo, rukave i šake. Ne pomeraj rukav u visinu struka. Novi rub bluze veži za kukove umesto za stare uticaje nogu; pogrešni uticaji ruku mogu postojati i na samom mantilu. Proveri hod i salutiranje, jer mirna poza ne otkriva razvlačenje.
 - **Težine leve i desne noge.** Kad se u hodu izvlači dug trougao iz nogavice ili čizme, izmeri uticaje njegovih tačaka i pripadnost strani tela. Uticaj suprotne noge ispravi na odgovarajuću kost iste strane, uz očuvanje prelaza u preponama i normalizovane težine; samo zaglađivanje ili dodatni poligoni ne popravljaju takvo vezivanje.
 

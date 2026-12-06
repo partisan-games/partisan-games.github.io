@@ -40,6 +40,37 @@
       "author": "Unknown photographer",
       "license": "PD-Yugoslavia, Commons file page",
       "limitations": "B&W photograph; exact fabric and pigmentation colors are not established."
+    },
+    {
+      "file": "peko-profil.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Peko_Dap%C4%8Devi%C4%87.jpg",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Peko_Dap%C4%8Devi%C4%87.jpg",
+      "bytes": 105221,
+      "width": 552,
+      "height": 516,
+      "sha256": "e1d58dcb4dc645ac86cec6c5bf9275073264c4ff1a737be25d498cb48516252b",
+      "purpose": "Owner-provided profile reference for nose geometry refinement",
+      "limitations": "B&W reference; exact pigmentation not established.",
+      "photographDate": "1942",
+      "author": "Unknown photographer",
+      "commonsSource": "Vladimir Dedijer, Dnevnik, knjigaI, p170, Belgrade1945",
+      "license": "PD-Yugoslavia, Commons file page"
+    },
+    {
+      "file": "peko-kolasin-1943.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Peko_Dap%C4%8Devi%C4%87_u_Kola%C5%A1inu_1943.jpg",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Peko_Dap%C4%8Devi%C4%87_u_Kola%C5%A1inu_1943.jpg",
+      "bytes": 1277285,
+      "width": 2097,
+      "height": 2832,
+      "sha256": "c17c121cc8d67c1d74627b61366f7bc6b7314610940e3889246f087b9cf0553b",
+      "purpose": "Owner-provided profile reference for nose geometry refinement",
+      "limitations": "B&W reference; exact pigmentation not established.",
+      "photographDate": "1943",
+      "place": "Kolasin, first session of ZAVNO Montenegro and Boka",
+      "author": "Unknown photographer",
+      "commonsSource": "znaci.net photo gallery",
+      "license": "Public-domain designation on Commons, attributed to znaci.net; exact legal rationale not supplied"
     }
   ],
   "research": [
