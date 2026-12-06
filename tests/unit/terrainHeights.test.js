@@ -7,7 +7,9 @@ let Ammo, createTerrainBodyFromData
 const terrain = data => createTerrainBodyFromData({ data, width: 4, depth: 4, mapWidth: 30, mapDepth: 30, minHeight: 0, maxHeight: 5 })
 
 before(async() => {
-  ;({ Ammo, createTerrainBodyFromData } = await import('/core3d/physics/index.js'))
+  const physics = await import('/core3d/physics/index.js')
+  await physics.ammoReady
+  ;({ Ammo, createTerrainBodyFromData } = physics)
   // Ammo replaces its _malloc with the real one on the first call, which would slip past a mock
   terrain(Array(16).fill(-1))
 })

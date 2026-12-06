@@ -12,7 +12,7 @@ const BACK_LEFT = 2
 const BACK_RIGHT = 3
 
 // one for every vehicle and frame: a new native transform each frame would never be freed
-const chassisTransform = new Ammo.btTransform()
+let chassisTransform
 
 const steeringIncrement = .04
 const steeringClamp = .5
@@ -160,6 +160,7 @@ export default class Vehicle {
       vehicle.updateWheelTransform(i, true)
       updateMeshTransform(wheelMeshes[i], vehicle.getWheelTransformWS(i))
     }
+    chassisTransform ??= new Ammo.btTransform()
     this.body.getMotionState().getWorldTransform(chassisTransform)
     updateMeshTransform(this.mesh, chassisTransform)
   }

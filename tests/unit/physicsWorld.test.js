@@ -11,6 +11,7 @@ let PhysicsWorld
 before(async() => {
   createPageElements()
   PhysicsWorld = (await import('/core3d/physics/PhysicsWorld.js')).default
+  await (await import('/core3d/physics/index.js')).ammoReady
 })
 
 test('what follows a body sees it after the step, every update, until it stops following', () => {

@@ -6,7 +6,7 @@ import * as THREE from 'three'
 import { aimRate, description as cannon, models as cannonModels } from '/core3d/actor/derived/Cannon.js'
 import leadCharacter from '/core3d/actor/characters/leadCharacter.js'
 import Sound from '/core/io/audio/SoundSource.js'
-import { Ammo } from '/core3d/physics/index.js'
+import { Ammo, ammoReady } from '/core3d/physics/index.js'
 import PowerMeter from '/ui/PowerMeter.js'
 import { requestModels } from '/core3d/assets/models.js'
 import InstancedParts from '/core3d/assets/InstancedParts.js'
@@ -72,7 +72,7 @@ export default class CannonScene extends Scene3D {
   }
 
   async init() {
-    await requestModels([...new Set([...cannonModels, ...crewModels, ...infantryModels, ...womenModels, ...defenderModels])], { parallelAnimations: true })
+    await Promise.all([requestModels([...new Set([...cannonModels, ...crewModels, ...infantryModels, ...womenModels, ...defenderModels])], { parallelAnimations: true }), ammoReady])
     // the keyboard also tracks a held pointer, which charges the shot on touch screens too; the fire button there
     // stands for Space, held to charge and let go to fire
     // it faces the fort, down -z

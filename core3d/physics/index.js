@@ -2,7 +2,11 @@ import * as THREE from 'three'
 import { getSize, getMesh } from '/core3d/helpers.js'
 import AmmoPromise from '/libs/ammo.js'
 
-export const Ammo = await AmmoPromise()
+/** Bullet, there once `ammoReady` resolves: a game awaits it together with its models, so it loads while they do. */
+export let Ammo
+export const ammoReady = AmmoPromise().then(loaded => {
+  Ammo = loaded
+})
 
 // `own` takes ownership of each new native object (see NativeAllocations); without an owner nothing is freed
 const unowned = object => object
@@ -165,12 +169,13 @@ export function updateMeshTransform(mesh, transform) {
 }
 
 // one for every call: a new native transform each frame would never be freed
-const worldTransform = new Ammo.btTransform()
+let worldTransform
 
 export function updateMesh(mesh) {
   const { body } = mesh.userData
   const motionState = body.getMotionState()
   if (!motionState || body.isStaticOrKinematicObject()) return
+  worldTransform ??= new Ammo.btTransform()
   motionState.getWorldTransform(worldTransform)
   updateMeshTransform(mesh, worldTransform)
 }

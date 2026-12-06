@@ -34,8 +34,6 @@ Izmereno stanje po scenama, proverene mere i ono što se ne isplati su u [OPTIMI
 - [ ] Claude: daleki likovi kao 2D slike okrenute ka kameri, kao padobranci u [Drvaru](../core3d/actor/soldiers/ParachutistSprite.js), a 3D model tek izbliza; slike se ne crtaju ručno, nego snimaju iz samog 3D modela iz nekoliko uglova, a prikazuje se ona najbliža uglu pod kojim ga igrač gleda (vlasnik); može biti najveća ušteda u scenama sa mnogo ljudi.
 - [ ] Claude: `THREE.LOD` za daleke zgrade, vozila i avione gde kadar i dalje prelazi 100.000 trouglova, sa prostijim modelom ili slikom u daljini.
 
-- [ ] Claude: preispitati da li Kraljevu treba fizika i koliko je bitna za igru (vlasnik): šta igrač oseti bez nje (tenk gura džakove i barikade), a [ammo.js](../libs/ammo.js) je 1,9 MB pre Starta ([OPTIMIZACIJA](OPTIMIZACIJA.md#izmereno-u-scenama)); predlog sa merom vlasniku pre izmene.
-
 **Uslovne mere:**
 
 - [ ] Claude, ako se dobitak izmeri na HTTP/2, kao na GitHub Pages: `modulepreload` spisak po sceni, napravljen skriptom iz grafa uvoza; na HTTP/1.1 nije pomogao.

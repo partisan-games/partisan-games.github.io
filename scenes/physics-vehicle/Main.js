@@ -3,7 +3,7 @@ import Scene3D from '/core/Scene3D.js'
 import { createSun } from '/core3d/light.js'
 import PhysicsWorld from '/core3d/physics/PhysicsWorld.js'
 import { getHeightData } from '/core3d/terrain/heightmap.js'
-import { createTerrain } from '/core3d/physics/index.js'
+import { ammoReady, createTerrain } from '/core3d/physics/index.js'
 import { heightColors, desertPlanetColors } from '/core3d/ground.js'
 import { loadModel } from '/core3d/loaders.js'
 import { createSphere, createTremplin } from '/core3d/geometry/index.js'
@@ -23,7 +23,7 @@ export default class PhysicsVehicleScene extends Scene3D {
   }
 
   async init() {
-    await requestModels([...carModels])
+    await Promise.all([requestModels([...carModels]), ammoReady])
     this.physics = new PhysicsWorld({ scene: this.scene })
     this.session.scope.add(() => this.physics.dispose())
 

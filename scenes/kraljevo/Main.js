@@ -1,5 +1,6 @@
 import Scene3D from '/core/Scene3D.js'
 import PhysicsWorld from '/core3d/physics/PhysicsWorld.js'
+import { ammoReady } from '/core3d/physics/index.js'
 import { dirLight, hemLight } from '/core3d/light.js'
 import { morning } from '/core3d/morning.js'
 import { isTouchScreen } from '/config.js'
@@ -88,7 +89,7 @@ export default class Tank3DScene extends Scene3D {
 
   async init() {
     // the tank, every man and the German guns fight from the start; the way in loads piece by piece
-    await requestModels([...tankModels, ...modelsOf(characters), ...wornModels(women), ...gunModels, grenadeModels.stick])
+    await Promise.all([requestModels([...tankModels, ...modelsOf(characters), ...wornModels(women), ...gunModels, grenadeModels.stick]), ammoReady])
     if (this.ui.ended) return
     hemLight({ ...morning.hemisphere, scene: this.scene })
     // the sun follows the tank, so its shadows fall round it; a phone draws none (owner, 2026-11-30)

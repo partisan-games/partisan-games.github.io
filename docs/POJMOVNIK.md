@@ -23,6 +23,7 @@ Vlasnikovi nazivi koji se koriste u razgovoru, a nisu očigledni iz koda.
 | Saradnik | Zaseban deo tela za ponašanje koje dele različite vrste, kao [Health](../core/gameplay/Health.js) i `Cooldown`, umesto zajedničkog pretka | [Odgovornosti](ARHITEKTURA.md#odgovornosti) |
 | Scena | Okruženje za predmete igre; „trenutna scena” je ono što vidimo, a scena uopšte je klasa [Scene](../core/Scene.js) | [Gradivni blokovi](ARHITEKTURA.md#gradivni-blokovi) |
 | Sesija; vreme borbe i vreme prikaza | [GameSession](../core/runtime/GameSession.js): `session.gameplay` staje na ishodu, `session.presentation` teče dalje | [Život objekta](ARHITEKTURA.md#stanje-vreme-i-život-objekta) |
+| Stavka, podstavka | Stavka je ceo posao [PLAN-a](PLAN.md) sa svojim ID-jem i svim podstavkama, pa se zatvara tek kad su urađene sve; podstavka je jedan njen red | [PLAN](PLAN.md) |
 | Verify, smoke, probe | `npm run verify`, `npm run smoke`, `npm run probe` | [TESTING](TESTING.md#komande) |
 | Vrsta aktera | Podaci istog tela, kao `tankKinds`: partizanski i nemački tenk su isto telo druge vrste | [Odgovornosti](ARHITEKTURA.md#odgovornosti) |
 | **IGRANJE** | | |
