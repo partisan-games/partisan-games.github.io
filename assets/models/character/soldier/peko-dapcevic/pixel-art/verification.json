@@ -111,5 +111,20 @@
       "dead"
     ],
     "otherMapsUnchanged": true
+  },
+  "woolDetailRevision": {
+    "errors": [],
+    "views": [
+      "front",
+      "close",
+      "side",
+      "back",
+      "walk",
+      "salute",
+      "hit",
+      "dead"
+    ],
+    "outsideMaskUnchanged": true,
+    "otherMapsUnchanged": true
   }
 }

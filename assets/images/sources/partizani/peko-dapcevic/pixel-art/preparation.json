@@ -40,7 +40,34 @@
       ]
     ],
     "preservation": "Non-cloth pixels copied byte-for-byte from coat-before-plain.webp; all other runtime maps unchanged.",
-    "beforeSha256": "e55ee26c68da3279b35b38d3789f2c4e073d3ed1064576b760bd31d50af17062"
+    "beforeSha256": "e55ee26c68da3279b35b38d3789f2c4e073d3ed1064576b760bd31d50af17062",
+    "woolDetail": {
+      "input": "coat-wool-generated.png",
+      "base": "coat-plain-before-wool.webp",
+      "sampling": "NEAREST128 then256",
+      "normalization": "subtract median RGB in generated x40..79,y100..103; add [104,105,86]",
+      "mask": "Only original3 wool colors; x<=186,y<=38 OR x84..105 OR x<=8 OR x<=181,y>=242 OR x>=184,y121..158",
+      "palette": [
+        [
+          98,
+          99,
+          79
+        ],
+        [
+          104,
+          105,
+          86
+        ],
+        [
+          110,
+          111,
+          91
+        ]
+      ],
+      "composite": "nearest palette, import only non-middle shades within mask; preserve all other pixels",
+      "changedPixels": 1485,
+      "outsideMaskChanged": false
+    }
   },
   "cap": {
     "input": "cap-generated.png",
@@ -135,8 +162,8 @@
         256,
         256
       ],
-      "bytes": 3064,
-      "sha256": "84cc65defaada9913b6119a531dca4e4cb1f9f8bf3ab31855dcbbddb0694d574"
+      "bytes": 3128,
+      "sha256": "614d226b09692a78f77de6cb016ee3786dd8d662056d3399f7b68a41431b2384"
     },
     "collar.webp": {
       "size": [
@@ -204,6 +231,20 @@
         256
       ],
       "sha256": "e55ee26c68da3279b35b38d3789f2c4e073d3ed1064576b760bd31d50af17062"
+    },
+    "coat-wool-generated.png": {
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "0ad745ecd7f50be873b7b99696030eb5c6c6389b145a8267a8d4fc4156c9c28f"
+    },
+    "coat-plain-before-wool.webp": {
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "84cc65defaada9913b6119a531dca4e4cb1f9f8bf3ab31855dcbbddb0694d574"
     }
   }
 }
