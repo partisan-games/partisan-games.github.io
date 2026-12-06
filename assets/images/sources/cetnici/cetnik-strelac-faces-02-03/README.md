@@ -20,6 +20,6 @@ Dve zasebne generacije ugrađenim `image_gen.imagegen`: [mlađi izvornik](young-
 
 U [postojećoj registraciji](../../../../../catalog/stories/characters3d.js) dodat je izbor `Lik → Prvobitno/Mlađi/Mršaviji`. Stavka sada koristi već postojeći `infantryStory`, koji podržava zaseban izbor lica kao i kod ostalih pešadinaca; nova funkcionalnost kataloga nije pisana. Ostaju izgledi `Osnovna` i `Pixel art`, isti model i uniforma, a prvi izbor ne nanosi dodatno lice.
 
-Model ima 6.210 trouglova i 10 izvornih grupa materijala kroz dve mreže. Obe male mape dele postojeći materijal; zajedno dodaju približno 14 KiB tekstura, bez novih mreža ili poziva iscrtavanja. U Oštrelju plan navodi 20 četnika; raspodela lica u igri ostaje Claude-u, po [AR-33](../../../../../docs/PLAN.md#ar-33), sva lica pre ponavljanja ([ART](../../../../../docs/ART.md#3d)).
+Model ima 6.210 trouglova i 10 izvornih grupa materijala kroz dve mreže. Obe male mape dele postojeći materijal; zajedno dodaju približno 14 KiB tekstura, bez novih mreža ili poziva iscrtavanja. U Oštrelju plan navodi 20 četnika; raspodela lica u igri ostaje Claude-u, sva lica pre ponavljanja ([ART](../../../../../docs/ART.md#3d)).
 
 Provereni su dekodiranje WebP, nepromenjeni pikseli van maske i postojeći FBX. Pregledač, Blender render i scene igre nisu pokretani; izgled i promenu izbora u katalogu pregleda vlasnik.

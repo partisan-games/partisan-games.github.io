@@ -14,6 +14,6 @@ Postojeća opcija `Lik` u [kataloškim podacima](../../../../../catalog/stories/
 
 ## Provera i trošak
 
-U Blenderu 4.5, pri rasutom svetlu bez jakih odsjaja, upoređena su oba lica iz tri ugla. Nije pokrenut pregledač niti provera animacija; vlasnikov pregled kataloga i Claude-ovo povezivanje sa igrama ostaju otvoreni u [AR-33](../../../../../docs/PLAN.md#ar-33). Provereni su čitanje završne WebP slike, dimenzije, sačuvani pikseli uzorka oka i jednakost SHA-256 modela sa stanjem u Gitu.
+U Blenderu 4.5, pri rasutom svetlu bez jakih odsjaja, upoređena su oba lica iz tri ugla. Nije pokrenut pregledač niti provera animacija; vlasnikov pregled kataloga i Claude-ovo povezivanje sa igrama ostaju otvoreni u [pravilu o licima](../../../../../docs/ART.md#3d). Provereni su čitanje završne WebP slike, dimenzije, sačuvani pikseli uzorka oka i jednakost SHA-256 modela sa stanjem u Gitu.
 
 Model ima 11.266 trouglova i 23 izvorne grupe materijala. Alternativna mapa glave ima 256 × 256 piksela, deli se između uniformi i ne dodaje materijal ni poziv za iscrtavanje. Nova geometrija i dodatne mape očiju nisu potrebne; spajanje materijala bilo bi zaseban posao zbog postojećih oznaka i izgleda.

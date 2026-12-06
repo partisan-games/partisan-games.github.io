@@ -18,6 +18,6 @@ U [postojećoj registraciji kataloga](../../../../../catalog/stories/characters3
 
 ## Pregled i trošak
 
-[Poređenje](comparison.webp) prikazuje oba lica spreda, sa strane i otpozadi na istom modelu, u Blenderu 4.5, Cycles CPU, 16 uzoraka, 600 × 600. Radi čitljivosti boje u privremenoj sceni prigušeni su metalni odsjaji; to nije promena materijala u FBX-u. Pregledač i provera animacija nisu pokretani. Codex-ova provera prikaza u katalogu i Claude-ovo povezivanje oba lika sa igrama ostaju u [AR-33](../../../../../docs/PLAN.md#ar-33); samo HTTP provera nove slike i izvornog koda ne dokazuje da je korisnik video novo lice.
+[Poređenje](comparison.webp) prikazuje oba lica spreda, sa strane i otpozadi na istom modelu, u Blenderu 4.5, Cycles CPU, 16 uzoraka, 600 × 600. Radi čitljivosti boje u privremenoj sceni prigušeni su metalni odsjaji; to nije promena materijala u FBX-u. Pregledač i provera animacija nisu pokretani. Codex-ova provera prikaza u katalogu i Claude-ovo povezivanje oba lika sa igrama ostaju u [pravilu o licima](../../../../../docs/ART.md#3d); samo HTTP provera nove slike i izvornog koda ne dokazuje da je korisnik video novo lice.
 
 Model ima 9.548 trouglova i 12 nepraznih izvornih grupa materijala. Jedna zajednička mapa glave od 256 × 256 ne dodaje materijale, pozive iscrtavanja, geometriju ni promene kostura. Spajanje grupa bilo bi zaseban posao jer njihove nazive koriste postojeće uniforme, oznake i izgled kožnog mantila. SHA-256 modela poređen je sa stanjem u Gitu.

@@ -9,11 +9,10 @@ Redosled: prvo ono od čega drugo zavisi ili što menja iste fajlove, da se svak
 | 1 | [EN-03](#en-03) | Brže učitavanje: modeli olakšani i sabijeni, kadar najviše 100.000 trouglova, keš | Claude | 🔄 In progress |
 | 2 | [EN-02](#en-02) | Animacije, pa modeli ostalih 3D igara, učitavaju se po potrebi, i na sporoj vezi | Claude | 📋 TODO |
 | 3 | [CK-08](#ck-08) | Provera stanja arhitekture i tehničkog duga | Claude | 📋 TODO |
-| 4 | [AR-33](#ar-33) | Povezati gotova lica sa igrama i proveriti izbor | Claude | 🔄 In progress |
-| 5 | [IG-42](#ig-42) | Bihać Republic: avantura, igrač traži zasedanje AVNOJ-a, usput sreće Tita, završava u rekonstruisanoj dvorani | Claude | 📋 TODO |
-| 6 | [IG-44](#ig-44) | Physics-vehicle postaje „Zaplenjeni Kübelwagen”: zaseda, pa poruka štabu pre isteka vremena | Claude | 📋 TODO |
-| 7 | [IG-43](#ig-43) | Spomenici kao virtuelni muzej na otvorenom: raspored, novi spomenici, kretanje i pasoš posetioca | Claude | 📋 TODO |
-| 8 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
+| 4 | [IG-42](#ig-42) | Bihać Republic: avantura, igrač traži zasedanje AVNOJ-a, usput sreće Tita, završava u rekonstruisanoj dvorani | Claude | 📋 TODO |
+| 5 | [IG-44](#ig-44) | Physics-vehicle postaje „Zaplenjeni Kübelwagen”: zaseda, pa poruka štabu pre isteka vremena | Claude | 📋 TODO |
+| 6 | [IG-43](#ig-43) | Spomenici kao virtuelni muzej na otvorenom: raspored, novi spomenici, kretanje i pasoš posetioca | Claude | 📋 TODO |
+| 7 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
 
 <a id="todo"></a>
 ## TODO
@@ -62,13 +61,6 @@ Pre novih igara, posle olakšanja i učitavanja po potrebi, jer ti poslovi menja
 - [x] Claude: likovi koji nose istu kapu nose je kao zajednički dodatak (vlasnik), kao Peko i pop Vlado partizansku kapu u svojoj varijaciji, a ne kao deo svog modela.
 - [ ] Claude: ono što jasno proizlazi iz pravila ispraviti odmah, sa testovima po [TESTING](TESTING.md); veće prepravke upisati kao zasebne stavke ovog plana, sa razlogom i cenom.
 - [ ] Gotovo kad: ARHITEKTURA opisuje stvarni kod, `npm run verify` prolazi, a spisak preostalog duga je u planu.
-
-<a id="ar-33"></a>
-### AR-33 · Povezivanje gotovih lica
-
-Obim je korišćenje već nacrtanih lica iz [kataloga](../catalog/stories/characters3d.js), bez novog crtanja. Neprihvaćeno [lice oficira sa brkovima](../assets/images/sources/nemci/ss-officer-face-02/README.md) ostaje sačuvano, ali se ne koristi u igrama kao odobren izgled.
-
-- [ ] Claude: proveriti izbor svih pripremljenih lica i vraćanje prvobitnog kroz postojeće uniforme, oznake i oružja, učitavanje mapa i pokret glave. Sačuvati istu odeću, šubare i kape, opremu, modele, kosture i klipove; provere prema [dozvolama](DOCS.md).
 
 <a id="ig-42"></a>
 ### IG-42 · Scena Bihać Republic
