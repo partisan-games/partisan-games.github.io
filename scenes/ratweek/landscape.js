@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import { plantedFirs } from '/core3d/actor/nature/Tree.js'
 import { loadedModel } from '/core3d/assets/models.js'
 import { trackModel } from '/core3d/actor/buildings/Railway.js'
-import { groundWidth, railway, railwayAt, river, seeded } from './route.js'
+import { groundWidth, railway, railwayAt, river, road, seeded } from './route.js'
 import { paintGround } from './groundPaint.js'
 
 /** How far either side of the middle firs stand: within the ground, by the widest crown of a fir. */
@@ -23,6 +23,34 @@ const waterMaterial = new THREE.MeshLambertMaterial({ color: 0x4f7a86 })
 const portal = { width: 16, height: 10, depth: 3, span: 6, top: 7.5 }
 const portalMaterials = { stone: new THREE.MeshLambertMaterial({ color: 0x8b8579 }), dark: new THREE.MeshBasicMaterial({ color: 0x0d0d0d }) }
 let portalGeometries = null
+
+/**
+ * A bridge of the road over the river, of the tunnels' stone: its deck `deck` metres thick, its top a little above the
+ * ground, and a low parapet `parapet` metres high and `wall` thick along either edge; all of one box made once.
+ */
+const roadBridge = { deck: .8, top: .35, parapet: .7, wall: .35 }
+const unitBox = new THREE.BoxGeometry(1, 1, 1)
+
+/** The road's bridge at `u` of `from`, `length` metres along the route, turned along the road. */
+function createRoadBridge(route, { u, length }, from) {
+  const group = new THREE.Group()
+  const width = 2 * road.half + 2 * roadBridge.wall
+  const along = route.roadOn(u + 1) - route.roadOn(u - 1)
+  const long = length * Math.hypot(1, along / 2)
+  const deck = new THREE.Mesh(unitBox, portalMaterials.stone)
+  deck.scale.set(width, roadBridge.deck, long)
+  deck.position.y = roadBridge.top - roadBridge.deck / 2
+  group.add(deck)
+  for (const side of [-1, 1]) {
+    const wall = new THREE.Mesh(unitBox, portalMaterials.stone)
+    wall.scale.set(roadBridge.wall, roadBridge.parapet, long)
+    wall.position.set(side * (width - roadBridge.wall) / 2, roadBridge.top + roadBridge.parapet / 2, 0)
+    group.add(wall)
+  }
+  group.position.set(route.roadOn(u), 0, -(u - from))
+  group.rotation.y = Math.atan2(-along, 2)
+  return group
+}
 
 /** The face and the dark of a tunnel's mouth, made once; the face's front at z 0, its back at `-portal.depth`. */
 function sharedPortal() {
@@ -175,6 +203,8 @@ export function createLandPiece(route, from, to) {
   const sampleGround = groundSampler(ground.geometry)
   const tracks = createTracks(route, from, to)
   group.add(ground, createWater(route, from, to), tracks, createTrees(route, from, to, 14))
+  for (const bridge of route.roadBridges(from, to))
+    if (bridge.u >= from && bridge.u < to) group.add(createRoadBridge(route, bridge, from))
   for (const { mouth, end } of route.tunnels(from, to)) {
     if (mouth >= from && mouth < to) group.add(createPortal(mouth, from, false))
     if (end >= from && end < to) group.add(createPortal(end, from, true))
@@ -184,7 +214,17 @@ export function createLandPiece(route, from, to) {
     ground,
     tracks,
     heightAt: (x, z) => sampleGround(x, z - group.position.z),
-    /** Frees what is its own: tracks and firs share geometry and materials between pieces, the water and tunnels theirs. */
+    /** What a rocket or a falling plane strikes: the ground, or over the river its water. */
+    surfaceAt(x, z) {
+      const height = sampleGround(x, z - group.position.z)
+      if (height === undefined) return undefined
+      const u = from - (z - group.position.z)
+      return Math.abs(x - route.riverAt(u)) < river.half ? Math.max(height, water.level) : height
+    },
+    /**
+     * Frees what is its own: tracks and firs share geometry and materials between pieces, the water, tunnels and the
+     * road's bridges theirs.
+     */
     dispose() {
       const portalParts = [...Object.values(portalMaterials)]
       group.traverse(part => {

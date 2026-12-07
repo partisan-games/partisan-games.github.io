@@ -15,6 +15,7 @@ export const modelPerformance = {
   il2: { physical: modelStatistics.il2 },
   // Ratweek bombers, against the B-24: firepower from their guns, `bombRate` from their bomb loads, the light B-25
   // quicker to steer
+  'b-17': { speed: .95, ...toughness('bomber'), firepower: 1.3, bombRate: 1 },
   'b-24': { speed: 1, ...toughness('bomber'), firepower: 1, bombRate: 1 },
   'b-25': { speed: 1.15, ...toughness('bomber'), firepower: 1.2, bombRate: .6 },
   partisanTank: { speed: 1.05, ...toughness('mediumTank'), firepower: 1.1, physical: modelStatistics.partisanTank },

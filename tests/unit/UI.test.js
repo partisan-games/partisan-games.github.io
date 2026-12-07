@@ -306,6 +306,20 @@ test('the pause button hidden under a window is not drawn, though its style lays
   ui.end()
 })
 
+test('the last of an odd number of choices in two columns stands in the middle under them', async t => {
+  const style = document.createElement('style')
+  style.textContent = await readFile('ui/style.css', 'utf8')
+  const choices = document.createElement('div')
+  choices.className = 'two-by-two-select'
+  choices.innerHTML = '<label></label><label></label><label></label>'
+  document.head.append(style)
+  document.body.append(choices)
+  t.after(() => [style, choices].forEach(element => element.remove()))
+  const [first, , last] = choices.children
+  assert.equal(getComputedStyle(last).justifySelf, 'center')
+  assert.notEqual(getComputedStyle(first).justifySelf, 'center')
+})
+
 test('a game that needs a wide view asks to turn the phone, once, and takes the request away when it ends', async() => {
   const { uiTexts } = await import('/ui/texts.js')
   const ui = new UI(fakeScene)

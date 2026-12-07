@@ -16,7 +16,7 @@ test('every gun of a Ratweek bomber fires from on its model, not from the air ab
     const bytes = await readFile(url.slice(1))
     return new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
-  for (const name of ['Liberator', 'Mitchell']) {
+  for (const name of ['Liberator', 'FlyingFortress', 'Mitchell']) {
     const { models, description } = await import(`/core3d/aircraft/derived/${name}.js`)
     await requestModels(models)
     const { body, model } = makeWarplane(description, { clock: new GameClock() })

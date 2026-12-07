@@ -33,7 +33,7 @@ test('the replacement Bf 109 embeds its textures, points forward and rotates its
     assert.ok(part.geometry.attributes.uv)
     assert.ok(part.material.map)
   })
-  assert.equal(triangles, 1886)
+  assert.equal(triangles, 1832)
   const box = new THREE.Box3().setFromObject(mesh)
   assert.ok(Math.abs(box.getSize(new THREE.Vector3()).x - 9.92) < .001)
   const propeller = mesh.getObjectByName('Propeller')
@@ -96,13 +96,14 @@ test('the bombers and the Spitfire turn each of their propellers about its own s
     })
     return sum.divideScalar(count)
   }
-  for (const [name, count] of [['Liberator', 4], ['Mitchell', 2], ['Spitfire', 1]]) {
+  for (const [name, count] of [['Liberator', 4], ['FlyingFortress', 4], ['Mitchell', 2], ['Spitfire', 1]]) {
     const plane = await import(`/core3d/aircraft/derived/${name}.js`)
     await requestModels(plane.models)
     const { model } = makeWarplane(plane.description, { clock: new GameClock() })
     assert.equal(model.propellers.length, count)
     for (const engine of plane.description.discPropellers?.engines ?? [])
-      for (const disc of engine) assert.equal(model.mesh.getObjectByName(disc).visible, false, `${name} hides its disc ${disc}`)
+      for (const disc of engine) assert.equal(model.mesh.getObjectByName(disc).visible, !!plane.description.discPropellers.hubs,
+        `${name} hides its disc ${disc} and keeps its hub`)
     model.mesh.updateMatrixWorld(true)
     // the plane's own frame, where its nose is -z: a point of the blades turns about the shaft, keeping its distance
     // from the middle of its disc, which stays put

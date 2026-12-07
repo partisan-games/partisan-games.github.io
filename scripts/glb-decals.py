@@ -1,9 +1,10 @@
 """Put the markings of its army on a vehicle's GLB model, each a small picture lying on its armour: the German cross
-and a turret number, the red star, or the white star of the western Allies. The pictures share one image in the model,
+and a turret number, the red star, the white star of the western Allies, or the star and bars of American aircraft
+from 1943. The pictures share one image in the model,
 drawn here to their standard shapes, and one material, so all of a vehicle's markings are one draw. A marking lies
 where a ray from its `start` along its `towards` first meets the model, facing out of the armour under it and upright,
-`width` wide in the model's own units, cut into squares laid onto the armour, so it follows a bent plate. Run again, it
-puts them anew.
+`width` wide in the model's own units, cut into squares laid onto the armour, so it follows a bent plate. Its top
+points up or, given, along `up`, as a star on a wing points to the nose. Run again, it puts them anew.
 
 python -B scripts/glb-decals.py [model.glb ...]   (rewrites the models in MARKINGS, or those named of them, in place;
                                                   a model under Draco first goes through scripts/glb-draco.mjs --undo)
@@ -25,7 +26,9 @@ parts = skin.parts
 NAME = 'Markings'
 # where each picture lies in the image, as left, top, right, bottom in pixels of the 512 by 256 image
 REGIONS = {'cross': (0, 0, 128, 128), 'red star': (128, 0, 256, 128), 'white star': (256, 0, 384, 128),
-           'number': (0, 128, 256, 256)}
+           'number': (0, 128, 256, 256), 'star and bars': (256, 128, 512, 256)}
+# Insignia Blue (ANA 605) of American aircraft markings, an approximation
+INSIGNIA_BLUE = (35, 48, 85, 255)
 WIDE, HIGH = 512, 256
 # how far above the armour a marking lies, of the model's largest size, so the plate does not show through it
 LIFT = .002
@@ -122,6 +125,13 @@ MARKINGS = {
     'assets/models/tank/m4-sherman-lowpoly/model.glb': {'marks': [
         ('white star', (5, 1.75, .3), (-1, 0, 0), .5), ('white star', (-5, 1.75, .3), (1, 0, 0), .5),
     ]},
+    # the B-17, its nose along +z and its left wing along +x: the star and bars on the upper left wing, the lower right
+    # one, pointing to the nose, and on each side of the fuselage, ahead of the tail
+    'assets/models/aircraft/boeing-b-17-flying-fortress/model.glb': {'marks': [
+        ('star and bars', (430, 500, 137), (0, -1, 0), 140, (0, 0, 1)),
+        ('star and bars', (-430, -500, 137), (0, 1, 0), 140, (0, 0, 1)),
+        ('star and bars', (600, -48, -150), (-1, 0, 0), 110), ('star and bars', (-600, -48, -150), (1, 0, 0), 110),
+    ]},
 }
 
 
@@ -134,11 +144,26 @@ def star(draw, box, fill, edge):
     draw.polygon(points, fill=fill, outline=edge, width=5 if edge else 0)
 
 
+def star_and_bars(draw, box):
+    """
+    The American aircraft marking from September 1943: a white star in a blue disc, a white bar on each side, a disc's
+    radius long and half of it high, all edged in blue.
+    """
+    left, top, right, bottom = box
+    x, y = (left + right) / 2, (top + bottom) / 2
+    edge = (bottom - top) / 32
+    radius = (bottom - top) / 2 - edge
+    for grow, colour in ((edge, INSIGNIA_BLUE), (0, (235, 235, 230, 255))):
+        draw.rectangle((x - 2 * radius - grow, y - radius / 4 - grow, x + 2 * radius + grow, y + radius / 4 + grow), colour)
+    draw.ellipse((x - radius - edge, y - radius - edge, x + radius + edge, y + radius + edge), INSIGNIA_BLUE)
+    star(draw, (x - radius, y - radius, x + radius, y + radius), (235, 235, 230, 255), None)
+
+
 def picture(number):
     """
     The image of the markings: the Balkenkreuz of 1940 to 1943, a black cross edged in white, its arms reaching its
     ends black; the red star of the Red Army and the partisans, edged in white; the white star of the western Allies;
-    and the turret number in red edged in white.
+    the star and bars of American aircraft; and the turret number in red edged in white.
     """
     image = Image.new('RGBA', (WIDE, HIGH), (0, 0, 0, 0))
     draw = ImageDraw.Draw(image)
@@ -157,6 +182,7 @@ def picture(number):
     arms(.2, (20, 20, 20, 255))
     star(draw, REGIONS['red star'], (180, 25, 25, 255), (235, 235, 230, 255))
     star(draw, REGIONS['white star'], (235, 235, 230, 255), None)
+    star_and_bars(draw, REGIONS['star and bars'])
     if number:
         left, top, right, bottom = REGIONS['number']
         font = ImageFont.truetype('arialbd.ttf', int((bottom - top) * .86))
@@ -188,23 +214,27 @@ def first_hit(faces, start, towards):
     return start + towards * t[k], normal if normal @ towards < 0 else -normal
 
 
-def frame(point, normal, width, region):
-    """The corner a marking `width` wide upright on its plate at `point` starts from, and its steps across and down."""
+def frame(point, normal, width, region, up=(0, 1, 0)):
+    """
+    The corner a marking `width` wide upright on its plate at `point` starts from, its top along `up`, and its steps
+    across and down.
+    """
     left, top, right, bottom = region
     height = width * (bottom - top) / (right - left)
-    up = np.array([0, 1, 0]) - normal * normal[1]
+    up = np.array(up, float)
+    up -= normal * (normal @ up)
     up /= np.linalg.norm(up)
     across = np.cross(-normal, up) * width
     return point - across / 2 + up * height / 2, across, -up * height
 
 
-def fitted(faces, point, normal, width, region):
+def fitted(faces, point, normal, width, region, up):
     """
     The plane a marking faces out of, on a plate not quite flat, as a turret's side bent over facets or a cast turret:
     the one that fits the armour under its whole face.
     """
     for _ in range(2):
-        corner, across, down = frame(point, normal, width, region)
+        corner, across, down = frame(point, normal, width, region, up)
         spots = [corner + across * a + down * b for a in np.linspace(0, 1, 5) for b in np.linspace(0, 1, 5)]
         under = np.array([first_hit(faces, spot + normal * width, -normal)[0] for spot in spots])
         point = under.mean(0)
@@ -213,13 +243,13 @@ def fitted(faces, point, normal, width, region):
     return point, normal
 
 
-def laid(faces, point, normal, width, region, lift):
+def laid(faces, point, normal, width, region, lift, up):
     """
     A marking as a grid of STEPS by STEPS squares, each corner laid onto the armour under it and `lift` above it, so it
     follows a bent plate, its picture coordinates, and its triangles. A corner over a gap, as past the edge of a plate,
     stays in the plane of the marking.
     """
-    corner, across, down = frame(point, normal, width, region)
+    corner, across, down = frame(point, normal, width, region, up)
     left, top, right, bottom = region
     positions, normals, uvs = [], [], []
     for b in np.linspace(0, 1, STEPS + 1):
@@ -255,10 +285,11 @@ def marked(gltf, binary, number, marks):
     faces = np.concatenate(faces)
     lift = LIFT * (faces.reshape(-1, 3).max(0) - faces.reshape(-1, 3).min(0)).max()
     positions, normals, uvs, indices = [], [], [], []
-    for kind, start, towards, width in marks:
+    for kind, start, towards, width, *up in marks:
+        up = up[0] if up else (0, 1, 0)
         point, normal = fitted(faces, *first_hit(faces, np.array(start, float), np.array(towards, float)), width,
-                               REGIONS[kind])
-        *data, triangles = laid(faces, point, normal, width, REGIONS[kind], lift)
+                               REGIONS[kind], up)
+        *data, triangles = laid(faces, point, normal, width, REGIONS[kind], lift, up)
         indices.append(triangles + sum(len(values) for values in positions))
         for into, values in zip((positions, normals, uvs), data):
             into.append(values)

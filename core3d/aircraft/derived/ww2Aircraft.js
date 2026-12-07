@@ -92,6 +92,17 @@ export const aircraft = {
   'bf-109-lowpoly': plane('Bf 109 lowpoly', 'aircraft/messerschmitt-bf-109-lowpoly/model.glb', 3.447, nose.ahead, {
     propellerNames: ['Propeller'], physical: modelStatistics['bf-109'], bombs: 1,
     guns: [pair('mg131', 300, { ahead: 3.37, up: .45, side: .15 }), single('mg151', 200, { ahead: 4.45, up: .07, side: 0 })] }),
+  // a lighter Bf 109 G for far scenes; its cowling guns and hub cannon where the real plane had them
+  'bf-109-lowpoly-2': plane('Bf 109 lowpoly 2', 'aircraft/messerschmitt-bf-109-lowpoly-2/model.glb', 3.67, nose.ahead, {
+    propellerNames: ['Propellor_1'], physical: modelStatistics['bf-109'], bombs: 1,
+    guns: [pair('mg131', 300, { ahead: 2, up: 1, side: .15 }), single('mg151', 200, { ahead: 3, up: .06, side: 0 })] }),
+  // a lighter Spitfire for far scenes, its cannon where the model's wing has a corner
+  'spitfire-lowpoly-2': plane('Spitfire lowpoly 2', 'aircraft/supermarine-spitfire-lowpoly-2/model.glb', 3.2, nose.ahead, {
+    propellerNames: ['Propeller'], ...spitfireVc({ ahead: 1.71, up: 1.97, side: 1.9 }, { ahead: 1.6, up: 1.97 }) }),
+  // the US Navy fighter, never over Yugoslavia; its propeller is not a part of its own, and its six Brownings sit in
+  // its wings outboard of the bend
+  'f4u-corsair-lowpoly': plane('F4U Corsair lowpoly', 'aircraft/vought-f4u-corsair-lowpoly/model.glb', 4.81, nose.right, {
+    bombs: 2, guns: [3, 3.3, 3.6].map(side => pair('m2Browning', 400, { ahead: 2.2, up: -.3, side })) }),
   // the ground-attack biplane of the invasion of Yugoslavia in April 1941, from a print STL; its two-bladed propeller
   // is set apart in its file
   'hs-123': plane('Hs 123', 'aircraft/henschel-hs-123/model.glb', 3.598, nose.ahead, {

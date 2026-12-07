@@ -5,3 +5,5 @@
 Vlasnik je preuzeo četiri modela (2026-11-28); izabran je „messerschmitt_bf-109_k4_low_poly” zbog najboljeg odnosa kvaliteta i trouglova: oštre teksture sa kamuflažom i oznakama, odvojen propeler i uvučen stajni trap, kao u letu. G-6 (3.022 trougla) nije imao lopatice propelera, a dva detaljnija (oko 7.100 i 7.900) su četiri puta teža za sličan izgled iz kamere. Autor i izvorna stranica nisu bili u metapodacima.
 
 Priprema: raspon krila 9,92 m prema [projektnim merama](../../../../docs/STATISTIKE.md), dužina iz proporcija modela 8,39 m; nos ka −Z u Three.js, sredina u ishodištu, propeler „Propeller” sa ishodištem na osovini, trup „Airframe”. Metalnost materijala je postavljena na 0, jer je bez okolnog odraza metalni model taman. K-4 je kasnija varijanta od G-6 iz [statistika](../../../../docs/STATISTIKE.md), čije vrednosti igra i dalje koristi.
+
+Elise su uz vlasnikovo odobrenje [decimirane](../../../../scripts/glb-decimate.py) same (`--only`, `--keep 0 --shading 3 --tolerance .01`, slika najviše .03), sa 222 na 198 trouglova; model sada ima 1.832.

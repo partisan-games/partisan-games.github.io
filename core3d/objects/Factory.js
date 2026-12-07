@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import Building from './Building.js'
 import { loadedModel } from '/core3d/assets/models.js'
-import { factoryModel as model } from '/core3d/actor/buildings/buildingModels.js'
+import { factoryChimney, factoryModel as model } from '/core3d/actor/buildings/buildingModels.js'
 
 const { randFloat } = THREE.MathUtils
 
@@ -20,8 +20,8 @@ export default class Factory extends Building {
     promise.then(obj => {
       this.smoke = new obj.BigSmoke()
       this.add(this.smoke.mesh)
-      this.smoke.mesh.position.y += 28
-      this.smoke.mesh.position.x += 13
+      this.smoke.mesh.position.x += factoryChimney[0]
+      this.smoke.mesh.position.y += factoryChimney[1]
     })
   }
 

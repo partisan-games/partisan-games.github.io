@@ -145,6 +145,29 @@ test('reading the height on the grid matches a vertical ray against the terrain'
   assert.equal(piece.heightAt(0, piece.group.position.z - 101), undefined)
 })
 
+test('a column drives north on its road, along the flight, and a hit vehicle stops', async t => {
+  const scene = await standIn(t)
+  const vehicle = () => ({ body: { alive: true, x: 0, z: -400 }, model: { mesh: new THREE.Object3D() }, drive: { u: 2500 } })
+  const [moving, hit] = [vehicle(), vehicle()]
+  hit.body.alive = false
+  scene.buildings.push(moving, hit)
+  scene.driveColumns(.5)
+  assert.ok(moving.body.z < -400 && moving.drive.u > 2500, 'away from the bomber, north along the route')
+  assert.equal(moving.body.x, scene.route.roadOn(moving.drive.u))
+  assert.deepEqual([hit.body.z, hit.drive.u], [-400, 2500])
+})
+
+test('over the river a rocket strikes the water, not the bed under it', async t => {
+  const scene = await standIn(t)
+  scene.extendLand()
+  const [piece] = scene.landPieces
+  const z = piece.group.position.z - 30
+  const x = Array.from({ length: 900 }, (_, i) => i - 450).reduce((deepest, x) => piece.heightAt(x, z) < piece.heightAt(deepest, z) ? x : deepest)
+  assert.ok(piece.heightAt(x, z) < -1, 'the bed lies deep')
+  assert.ok(Math.abs(piece.surfaceAt(x, z) + .3) < 1e-6, 'the water a little below the floor')
+  assert.equal(piece.surfaceAt(x + 40, z), piece.heightAt(x + 40, z), 'the ground off the river')
+})
+
 test('what stands on the route comes into being in its order, segment by segment, once it nears the bomber, where it stands', async t => {
   const house = u => ({ kind: 'house', u, x: 50, width: 9, depth: 9, height: 8, turn: 0, facade: 0 })
   const segments = [[house(100), house(500)], [house(1100)]]

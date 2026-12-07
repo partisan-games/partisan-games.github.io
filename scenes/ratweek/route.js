@@ -2,7 +2,7 @@ import { clamp } from '/core/utils.js'
 import { freightEngine, wagons } from '/core3d/actor/derived/Train.js'
 
 /**
- * The railway that the bomber follows up a valley, in metres: `u` is the distance along the flight from where it
+ * The railway that the bomber follows north down a valley, in metres: `u` is the distance along the flight from where it
  * begins, `x` the distance across the valley from its middle. It is laid out after the valley of the South Morava, its
  * plains and gorges, with stations, factories and villages by the railway; it is not a map
  * ([ISTORIJA](../../docs/ISTORIJA.md#dolina-morave-septembar-1944--polazište-za-operation-ratweek)). It goes on without
@@ -18,14 +18,14 @@ const valleyKinds = { plain: { floor: [220, 270], hills: [34, 42] }, gorge: { fl
  * The route is laid out ahead (owner, 2026-12-07): this run of segments, a kilometre each, comes again and again, each
  * time defended more strongly. Each has its `valley`, the `river` on one side of the railway (1 or -1) or winding
  * across it (0), so the bridges come where they are meant to, and the `packages` by the railway; `near` puts the
- * village right by the factories, `escape` a train fleeing to a tunnel.
+ * village right by the factories, `escape` a train fleeing to a tunnel, `column` a column on the road.
  */
 export const chapter = [
-  { valley: 'plain', river: -1, packages: ['station'] },
+  { valley: 'plain', river: -1, packages: ['station'], column: true },
   { valley: 'gorge', river: 0, packages: [] },
-  { valley: 'plain', river: -1, packages: ['factory', 'village'], near: true },
-  { valley: 'plain', river: -1, packages: ['factory'], escape: true },
-  { valley: 'plain', river: -1, packages: ['village'] },
+  { valley: 'plain', river: -1, packages: ['factory', 'village'], near: true, column: true },
+  { valley: 'plain', river: -1, packages: ['factory'], escape: true, column: true },
+  { valley: 'plain', river: -1, packages: ['village'], column: true },
 ]
 /** The plan of segment `index`; the land before the flight is as its first segment. */
 export const planOf = index => chapter[Math.max(0, index) % chapter.length]
@@ -47,6 +47,27 @@ export const railway = { swing: 28, wavelength: 2900, piece: 15.51, span: 16.19 
 
 /** Where the railway is across the valley at `u`. */
 export const railwayAt = u => railway.swing * Math.sin(2 * Math.PI * u / railway.wavelength)
+
+/**
+ * The one road along the valley, unbroken (owner), `half` metres wide each way. On the plain it keeps to the side of
+ * the railway away from the river, `out` of the floor's half-width off its middle, winding `wave` metres every
+ * `wavelength` radians a metre; through a gorge, coming in over `into` metres, it keeps `beside` metres off the railway,
+ * and a bridge carries it wherever the winding river crosses it. Round a tunnel's spur it comes to beside the railway
+ * over `approach` metres, crosses it slanting, `steep` metres across for each metre along, and goes on the river's side,
+ * `detour` metres off the railway, `margin` metres from either mouth, and back.
+ */
+export const road = { out: .63, wave: 9, wavelength: .009, half: 2.7, into: 400, beside: 25, approach: 250, steep: .8,
+  detour: 48, margin: 20 }
+/** The road's side of the railway: away from the river of the plain, which the plan keeps on one side. */
+const roadSide = -chapter.find(plan => plan.river).river
+
+/**
+ * A German column withdrawing north on the road away from the river, ahead of the bomber that overtakes it, on every
+ * segment of the plain, long enough to stand out from the air (owner): an armoured car leading one to three tanks and
+ * five to eight trucks, `gap` metres apart, at `speed` metres a second, far slower than the bomber; it starts `start`
+ * metres into its segment, before the road turns towards a tunnel.
+ */
+export const column = { tanks: [1, 3], trucks: [5, 8], gap: 16, speed: 8, start: [250, 480] }
 
 /** Metres between the tracks of a station, the first siding beside the main line. */
 export const sidingGap = 5.5
@@ -111,11 +132,13 @@ export const growth = { apart: [55, 95], width: 8, reach: 190, yard: 2, houses: 
 /** Metres from the railway to the nearest houses of a village. */
 const villageInner = 22
 /** The metres round its middle that what stands by the railway keeps clear of the others, a house its yard. */
-export const room = { house: house => house.radius, station: () => 15, factory: () => 18, tower: () => 4, flak: () => 7, rifleman: () => 1 }
+export const room = { house: house => house.radius, station: () => 15, factory: () => 18, tower: () => 4, flak: () => 7, rifleman: () => 1,
+  truck: () => 4, 'armored-car': () => 4, tank: () => 4 }
 
 /**
  * The route of `seed`: its valley, river and railway, and segment by segment what stands by the railway. Each thing is
- * `{ kind, u, x }` with `kind` one of house, station, factory, train, fleeing-train, bridge, tower, flak and rifleman; a house has its
+ * `{ kind, u, x }` with `kind` one of house, station, factory, train, fleeing-train, bridge, tower, flak, rifleman, truck,
+ * armored-car and tank; a vehicle of a column drives north on the road; a house has its
  * size, its `turn` about the upright, its `facade` and the `radius` its yard keeps clear, a train its `cars` from the
  * locomotive back, a fleeing one the mouth of its `tunnel`, a bridge its `spans`, a Flakvierling its `turn`.
  */
@@ -200,7 +223,8 @@ export function createRoute(seed) {
   function heightAt(x, u) {
     const { floor, hills } = valleyAt(u)
     const out = Math.abs(x) - floor
-    if (out <= 0) return Math.max(-bedAt(x, u), spurAt(x, u))
+    // the spur rises only over its tunnel, so elsewhere the river keeps its bed
+    if (out <= 0) return Math.max(-bedAt(x, u), spurAt(x, u) || -Infinity)
     const rise = hills * smooth(Math.min(out / slope.run, 1)) + Math.max(0, out - slope.run) * slope.beyond
     return Math.max(rise * (1 + .3 * ripple(x, u)), spurAt(x, u))
   }
@@ -240,6 +264,92 @@ export function createRoute(seed) {
   /** Whether the railway at `u` is on a bridge rather than on its bank. */
   const onBridge = u => bridges(u, u).length > 0
 
+  /** Where the road is at `u` beside the railway, `off` metres to the side of positive x. */
+  const besideRailway = (u, off) => railwayAt(u) + off
+  /** Metres along for the road to slant across from `off` to `to` metres off the railway. */
+  const slant = (off, to) => Math.abs(to - off) / road.steep
+  /** The road going from `off` to `to` metres off the railway between `from` and `from + slant(off, to)`. */
+  const slanting = (u, from, off, to) => besideRailway(u, off + (to - off) * smooth(clamp((u - from) / slant(off, to), 0, 1)))
+
+  /** How near `u` is to a gorge: 1 within one, falling to 0 `road.into` metres out of it. */
+  function nearGorge(u) {
+    let near = 0
+    for (let index = Math.floor((u - road.into) / segmentLength); index * segmentLength <= u + road.into; index++) {
+      if (planOf(index).valley !== 'gorge') continue
+      const out = Math.max(index * segmentLength - u, u - (index + 1) * segmentLength, 0)
+      near = Math.max(near, smooth(clamp(1 - out / road.into, 0, 1)))
+    }
+    return near
+  }
+
+  /**
+   * Where the road is at `u` but for a tunnel's spur: on the plain out on its side, in a gorge, too narrow for that,
+   * beside the railway.
+   */
+  function roadAlong(u) {
+    const out = roadSide * (valleyAt(u).floor * road.out + Math.sin(u * road.wavelength + roadSide) * road.wave)
+    const gorge = nearGorge(u)
+    return besideRailway(u, roadSide * road.beside) * gorge + out * (1 - gorge)
+  }
+
+  /** The stretch of road `from` `to` round the spur of segment `index`'s tunnel, if it has one, and its `path`. */
+  const detoursOf = new Map()
+  function segmentDetour(index) {
+    if (!detoursOf.has(index)) {
+      const spur = tunnelOf(index)
+      let detour = null
+      if (spur) {
+        const out = roadSide * road.beside, round = -roadSide * road.detour
+        const from = spur.mouth - road.margin - slant(out, round), back = spur.end + road.margin
+        detour = { from, to: back + slant(round, out), path: u => u < back ? slanting(u, from, out, round) : slanting(u, back, round, out) }
+      }
+      detoursOf.set(index, detour)
+    }
+    return detoursOf.get(index)
+  }
+
+  /**
+   * Where the road is across the valley at `u`: along its side of the valley, and round a tunnel's spur on the river's
+   * side, coming to beside the railway over `road.approach` metres before it crosses it.
+   */
+  function roadOn(u) {
+    const index = Math.floor(u / segmentLength)
+    const detours = [index - 1, index, index + 1].map(segmentDetour).filter(Boolean)
+    const on = detours.find(({ from, to }) => from <= u && u <= to)
+    if (on) return on.path(u)
+    const near = Math.max(0, ...detours.map(({ from, to }) => smooth(clamp(1 - Math.max(from - u, u - to) / road.approach, 0, 1))))
+    return besideRailway(u, roadSide * road.beside) * near + roadAlong(u) * (1 - near)
+  }
+
+  const roadBridgesOf = new Map()
+  /**
+   * The bridges of the road in segment `index`, wherever it would run in the river or on its banks: the `u` of the
+   * middle of each and its `length`, reaching `road.half` metres onto dry ground at either end.
+   */
+  function segmentRoadBridges(index) {
+    if (!roadBridgesOf.has(index)) {
+      const found = []
+      const wet = u => Math.abs(riverAt(u) - roadOn(u)) < river.half + river.banks + road.half
+      for (let u = Math.max(1, index * segmentLength); u < (index + 1) * segmentLength; u++) {
+        if (!wet(u) || wet(u - 1)) continue
+        let end = u
+        while (wet(end + 1)) end++
+        found.push({ u: (u + end) / 2, length: end - u + 2 * road.half })
+        u = end
+      }
+      roadBridgesOf.set(index, found)
+    }
+    return roadBridgesOf.get(index)
+  }
+
+  /** The bridges of the road reaching into `from` to `to`. */
+  function roadBridges(from, to) {
+    const found = []
+    for (let index = Math.floor(from / segmentLength) - 1; index * segmentLength < to + segmentLength; index++)
+      found.push(...segmentRoadBridges(index))
+    return found.filter(bridge => bridge.u + bridge.length / 2 >= from && bridge.u - bridge.length / 2 <= to)
+  }
+
   /** The houses of a village from `from` to `to` on the `side` of the railway, from `inner` metres off it, and its streets. */
   function villageHouses({ from, to, side, inner }, random) {
     const streets = []
@@ -258,6 +368,8 @@ export function createRoute(seed) {
       const street = streets.reduce((near, s) => Math.abs(s - u) < Math.abs(near - u) ? s : near, Infinity)
       if (Math.abs(street - u) < growth.width / 2 + radius) continue
       const x = railwayAt(u) + side * (inner + out)
+      // the road along the valley runs through the village, and a column drives along it
+      if (Math.abs(x - roadOn(u)) < room.truck() + radius) continue
       if (!onFloor(x, u, radius) || houses.some(house => Math.hypot(house.u - u, house.x - x) < house.radius + radius)) continue
       // a house by a cross street fronts on it, the others front towards the railway, each a little askew
       const turn = (Math.abs(street - u) < radius + 6 ? (u > street ? 0 : Math.PI) : -side * Math.PI / 2) + (random() - .5) * .25
@@ -266,14 +378,16 @@ export function createRoute(seed) {
     return { houses, streets }
   }
 
-  /** A tower at `u`, `x`, if it stands on dry floor. */
-  const tower = (u, x) => onFloor(x, u, 8) ? [{ kind: 'tower', u, x }] : []
+  /** Whether a `kind` at `u`, `x` stands by the road, not on it, where a column drives. */
+  const offRoad = (kind, u, x) => Math.abs(x - roadOn(u)) >= room[kind]() + room.truck()
+  /** A tower at `u`, `x`, if it stands on dry floor off the road. */
+  const tower = (u, x) => onFloor(x, u, 8) && offRoad('tower', u, x) ? [{ kind: 'tower', u, x }] : []
   /** Riflemen, `count` of them, a few metres apart from `u` on, `aside` metres to `side` of the railway. */
   function riflemen(u, side, aside, count, random) {
     const men = []
     for (let i = 0; i < count; i++) {
       const along = u + i * 4, x = railwayAt(along) + side * (aside + random() * 4)
-      if (onFloor(x, along, 2)) men.push({ kind: 'rifleman', u: along, x })
+      if (onFloor(x, along, 2) && offRoad('rifleman', along, x)) men.push({ kind: 'rifleman', u: along, x })
     }
     return men
   }
@@ -324,7 +438,7 @@ export function createRoute(seed) {
     const factories = []
     for (let u = from + 30, i = 0; u < to - 20 && i < 1 + Math.floor(random() * 3); u += 65, i++) {
       const x = railwayAt(u) + side * (60 + 40 * (i % 2))
-      if (onFloor(x, u, 20)) factories.push({ kind: 'factory', u, x })
+      if (onFloor(x, u, 20) && offRoad('factory', u, x)) factories.push({ kind: 'factory', u, x })
     }
     return [...factories, ...tower((from + to) / 2, railwayAt((from + to) / 2) - side * 40)]
   }
@@ -368,11 +482,21 @@ export function createRoute(seed) {
       const u = from + (to - from) * random(), side = random() < .5 ? -1 : 1
       const x = railwayAt(u) + side * (15 + random() * 70)
       const man = { kind: 'rifleman', u, x }
-      if (!onFloor(x, u, 2) || !clear(man)) continue
+      if (!onFloor(x, u, 2) || !offRoad('rifleman', u, x) || !clear(man)) continue
       men.push(man)
       i++
     }
     return men
+  }
+
+  /** The column of segment `index`: an armoured car ahead, to the north, its tanks and then its trucks behind it, back along the route. */
+  function columnOf(index, random) {
+    const head = index * segmentLength + between(random, column.start)
+    const count = range => Array(Math.round(between(random, range)))
+    return ['armored-car', ...count(column.tanks).fill('tank'), ...count(column.trucks).fill('truck')].flatMap((kind, i) => {
+      const u = head - i * column.gap, x = roadOn(u)
+      return u > quietStart && onFloor(x, u, 3) ? [{ kind, u, x, column: true }] : []
+    })
   }
 
   const segments = new Map()
@@ -420,6 +544,7 @@ export function createRoute(seed) {
       things.push(...postedRiflemen(from, to, taken, random))
     }
     things.push(...reinforcements(index, military, things, random))
+    if (planOf(index).column) things.push(...columnOf(index, segmentRandom(seed, index, 2)))
     const laid = { things: things.sort((a, b) => a.u - b.u), sidings, villages }
     segments.set(index, laid)
     return laid
@@ -453,9 +578,9 @@ export function createRoute(seed) {
 
   /** Forgets the segments before `index`, which the flight has left behind. */
   function forget(index) {
-    for (const map of [reaches, bridgesOf, segments])
+    for (const map of [reaches, bridgesOf, detoursOf, roadBridgesOf, segments])
       for (const key of map.keys()) if (key < index - 1) map.delete(key)
   }
 
-  return { valleyAt, riverAt, heightAt, onFloor, bridges, onBridge, tunnels, segment, sidings, villages, forget }
+  return { valleyAt, riverAt, heightAt, roadOn, roadBridges, onFloor, bridges, onBridge, tunnels, segment, sidings, villages, forget }
 }

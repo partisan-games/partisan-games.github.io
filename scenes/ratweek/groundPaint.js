@@ -1,11 +1,11 @@
 import * as THREE from 'three'
-import { growth, railwayAt, river, seeded } from './route.js'
+import { growth, railwayAt, river, road, seeded } from './route.js'
 
 /**
  * The picture of the ground, painted for each piece of land from its route: fields in strips across the valley floor,
- * meadows by the river, the railway and the hills, the bare banks of the river, darker slopes with groves, the roads
- * along the valley, and the yards and streets of the villages. Each pixel is `pixel` metres, `samples` × `samples`
- * points of the ground averaged into it.
+ * meadows by the river, the railway and the hills, the bare banks of the river, darker slopes with groves, the road
+ * along the valley, across the rails where it crosses them, and the yards and streets of the villages. Each pixel is
+ * `pixel` metres, `samples` × `samples` points of the ground averaged into it.
  */
 const pixel = { across: 2.34, along: 4.4 }
 const samples = 2
@@ -41,16 +41,16 @@ function parcels(band) {
   return bands.get(band)
 }
 
-/** The roads at `u`: one each side along the valley with a lane to the railway now and then, and a village's streets. */
-function roadsAt(u, floor, track, villages) {
-  const roads = []
-  for (const side of [-1, 1]) {
-    const road = side * (floor * .63 + Math.sin(u * .009 + side) * 9)
-    roads.push([road, road, 2.7])
-    if (mod(u + (side > 0 ? 23 : 109), 207) < 5.4) {
-      const inner = track + side * 17
-      roads.push([Math.min(inner, road), Math.max(inner, road), 0])
-    }
+/**
+ * The roads at `u`, each `[left, right, shoulder, over]`, `over` if it crosses the rails: the road along the valley `at`
+ * with a lane to the railway now and then, and a village's streets.
+ */
+function roadsAt(u, at, track, villages) {
+  const roads = [[at, at, road.half, Math.abs(at - track) < 10]]
+  const side = Math.sign(at - track)
+  if (Math.abs(at - track) > 17 + road.half && mod(u + (side > 0 ? 23 : 109), 207) < 5.4) {
+    const inner = track + side * 17
+    roads.push([Math.min(inner, at), Math.max(inner, at), 0])
   }
   for (const village of villages) {
     if (u < village.from || u > village.to) continue
@@ -95,9 +95,9 @@ function groundColor(x, u, row) {
     if (border < 2) color = tint(color, border < 1.2 ? -14 : 7)
     else if (rows !== 3 && strip < 1.75) color = tint(color, [0, 2, 4, 7].includes(crop) ? 8 : -8)
   }
-  if (out < -4 && bank > edge + 2 && Math.abs(x - track) > 8)
-    for (const [left, right, shoulder] of roads)
-      if (left - shoulder <= x && x <= right + shoulder) {
+  if (out < -4 && bank > edge + 2)
+    for (const [left, right, shoulder, over] of roads)
+      if (left - shoulder <= x && x <= right + shoulder && (over || Math.abs(x - track) > 8)) {
         color = left + 1 < x && x < right - 1 || Math.abs(x - left) < 1 ? roadColors[fleck < 10 ? 2 : 1] : roadColors[0]
         break
       }
@@ -117,7 +117,7 @@ export function paintGround(route, from, to, width) {
     const rows = Array.from({ length: samples }, (_, b) => {
       const u = from + (j * samples + b + .5) * stepAlong
       const { floor } = route.valleyAt(u), track = railwayAt(u)
-      return { u, floor, water: route.riverAt(u), track, roads: roadsAt(u, floor, track, villages),
+      return { u, floor, water: route.riverAt(u), track, roads: roadsAt(u, route.roadOn(u), track, villages),
         village: villages.find(village => village.from <= u && u <= village.to) }
     })
     for (let i = 0; i < columns; i++) {

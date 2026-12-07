@@ -33,6 +33,10 @@ export const guns = {
   // whose scale gives its height; its file has the barrel along -x
   'cannone-65-17': { name: '65/17 brdski top', model: { file: 'weapon/cannon/cannone-65-17/model.glb', size: 1.12,
     angle: -Math.PI / 2, fitVisible: true, mergeStill: true } },
+  // the US heavy anti-aircraft gun, never in Yugoslavia, near metres in its file with the barrel along +z; its size
+  // makes it 7.4 m long, as the real one
+  'm1-120mm': { name: '120 mm M1', model: { file: 'weapon/cannon/m1-120mm/model.glb', size: 2.32, angle: Math.PI,
+    fitVisible: true, mergeStill: true } },
   // its file has the barrel along +z
   'flak-88': { name: 'Flak 88', model: { file: 'weapon/cannon/flak-88/model.glb', size: 2.305, angle: Math.PI, fitVisible: true,
     mergeStill: true } },

@@ -32,10 +32,6 @@ Izmereno stanje po scenama, proverene mere i ono što se ne isplati su u [OPTIMI
 - [ ] Claude: daleki likovi kao 2D slike okrenute ka kameri, kao padobranci u [Drvaru](../core3d/actor/soldiers/ParachutistSprite.js), a 3D model tek izbliza; slike se ne crtaju ručno, nego snimaju iz samog 3D modela iz nekoliko uglova, a prikazuje se ona najbliža uglu pod kojim ga igrač gleda (vlasnik); može biti najveća ušteda u scenama sa mnogo ljudi.
 - [ ] Claude: `THREE.LOD` za daleke zgrade, vozila i avione gde kadar i dalje prelazi 100.000 trouglova, sa prostijim modelom ili slikom u daljini.
 
-**Uslovne mere:**
-
-- [ ] Claude, ako merenje na telefonu pokaže manjak memorije ili seckanje: KTX2/Basis teksture (`KTX2Loader`, `toktx`), koje smanjuju memoriju grafičke kartice 4–8 puta, ali ne i preuzimanje.
-
 - [ ] Gotovo kad: `npm run load-size` pokazuje najviše 5 MB pre Starta za svaku igru sa naslovne osim Crvenog krsta, probe pokazuje najviše 100.000 trouglova u najtežem kadru svake 3D igre sa `--touch`, a scene i dalje izgledaju isto.
 
 <a id="en-02"></a>
@@ -124,6 +120,7 @@ Olupine kamiona na putu su sada nepomične prepreke ([kraljevo.js](../scenes/kra
 Urađeno po odlukama u [KONTEKST](KONTEKST.md#operation-ratweek); ostaje provera u igri.
 
 - [ ] Claude: provera u igri (na vlasnikov znak): izgled tla, tunela i oznake poena, i da li je voz u bekstvu stigljiv.
+- [ ] Claude: završna animacija pobede (vlasnik): bombarder se okreće i odlazi ka bazi, a kamera ga snima iz različitih uglova, uz poruku da je misija uspešno obavljena i da se vraća u bazu; tekst ide u [texts.js](../scenes/texts.js) i vlasnik ga odobrava.
 - [ ] Gotovo kad: vlasnik odigra let i potvrdi cilj, težinu i izgled.
 
 <a id="tz-01"></a>

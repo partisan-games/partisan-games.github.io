@@ -4,4 +4,4 @@
 
 Vlasnik ga je preuzeo kao FBX „Ore Trailer” (2026-11-28); autor i izvorna stranica nisu bili u metapodacima. Razmera je određena po širini od 3 m, a providnost neprozirnih tekstura je isključena. Imao je 6.178 trouglova; [bez skrivenih strana](../../../../../scripts/glb-without-hidden.py) ima 5.890, sa dva materijala i dve JPEG slike, većom smanjenom sa 1024 na 512 px; fajl je 0,25 MB (bio 0,26 MB). Decimacija mu razvlači sliku preko jednog kraja, pa nije primenjena.
 
-U igri: vozovi na stanicama u [Ratweeku](../../../../../scenes/ratweek/route.js), naizmenično sa ostalim vagonima, preko [Train](../../../../../core3d/actor/derived/Train.js); u katalogu pod Vozovi.
+U katalogu pod Vozovi; u rezervi. U [Ratweeku](../../../../../scenes/ratweek/route.js) ga je zamenio lakši [Stari teretni vagon](../old-boxcar/README.md), jer se vozovi tamo vide samo izdaleka (vlasnik).

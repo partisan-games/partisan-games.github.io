@@ -8,6 +8,9 @@ import { modelStatistics } from '/core/gameplay/modelStatistics.js'
 const subgroups = { lightTank: 'Tenkovi', mediumTank: 'Tenkovi', heavyTank: 'Tenkovi', armoredCar: 'Oklopna vozila',
   car: 'Automobili', truck: 'Kamioni', mine: 'Tenkovi' }
 
+/** The record of vehicle `id`, a lowpoly copy sharing that of the vehicle it stands in for. */
+const statisticsOf = id => modelStatistics[id] ?? modelStatistics[id.replace(/-lowpoly(-\d+)?$/, '')]
+
 /** The vehicles of the pool, each a body of a game no game uses yet (owner, 2026-12-03). */
 export const vehicles = Object.entries(pool.vehicles).filter(inCatalog).map(([id, { name, kind, model: made, looks }]) => ({
   id: `${id}-3d`, name, game: 'Zajednička biblioteka', block: pool, stage: Stage3D, catalogGroup: ['Vozila'],
@@ -16,7 +19,7 @@ export const vehicles = Object.entries(pool.vehicles).filter(inCatalog).map(([id
   async create(stage, way, shown = made) {
     await requestModels([shown])
     const { body, model } = makeCharacter({ ...pool.descriptionOf(id), model: shown }, { wreckState: true })
-    body.physical = modelStatistics[id]
+    body.physical = statisticsOf(id)
     stage.add(body, model)
     stage.controllers.push({
       update() {

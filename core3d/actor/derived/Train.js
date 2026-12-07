@@ -12,6 +12,8 @@ export const railwayCars = {
   // scale, its height of 4.55 m over the model's .8653, and as far under the cab as it was in it
   br52: { name: 'BR 52', engine: true, tender: 'br52-tender', model: { file: 'vehicle/train/br52/model.glb', size: 4.55, angle: -Math.PI / 2 } },
   'br52-tender': { name: 'Tender BR 52', overlaps: .74, model: { file: 'vehicle/train/br52-tender/model.glb', scale: 4.55 / .8653, angle: -Math.PI / 2 } },
+  // the class 52 was built from, a lighter model, its tender part of it
+  br50: { name: 'BR 50', engine: true, model: { file: 'vehicle/train/br50/model.glb', scale: 1 } },
   // the armoured war locomotive of the German armoured trains and its tender, printed at 1:72 and leading towards +z
   'br57-armored': { name: 'Oklopna lokomotiva BR 57', engine: true, tender: 'br57-armored-tender', model: { file: 'vehicle/train/br57-armored/model.glb', scale: .072, angle: Math.PI } },
   'br57-armored-tender': { name: 'Oklopni tender BR 57', overlaps: .92, model: { file: 'vehicle/train/br57-armored-tender/model.glb', scale: .072, angle: Math.PI } },
@@ -24,6 +26,8 @@ export const railwayCars = {
   'narrow-locomotive': { name: 'Proleterka', engine: true, narrow: true, star: { height: 1.72, inset: .33, radius: .3 }, model: { file: 'vehicle/train/proleterka/model.glb', scale: 1 } },
   boxcar: { name: 'Teretni vagon', model: { file: 'vehicle/train/boxcar/model.glb', scale: 1 } },
   'ore-car': { name: 'Rudni vagon', model: { file: 'vehicle/train/ore-car/model.glb', scale: 1 } },
+  // a box with its frame and wheels painted on, for trains seen only from afar
+  'old-boxcar': { name: 'Stari teretni vagon', model: { file: 'vehicle/train/old-boxcar/model.glb', scale: 1 } },
   // its size gives it the width of a real wagon, 3 m
   'bogie-boxcar': { name: 'Četvoroosovinski vagon', model: { file: 'vehicle/train/bogie-boxcar/model.glb', size: 2.902, fitVisible: true } },
   'narrow-boxcar': { name: 'Drveni vagon', narrow: true, model: { file: 'vehicle/train/narrow-boxcar/model.glb', scale: .9 } },
@@ -66,17 +70,17 @@ export const models = modelsOf(Object.keys(railwayCars))
  * The cars a standard-gauge freight train is made of, behind its locomotive; the four-axle wagon is not one of them,
  * as no source puts it on Yugoslav railways in the war.
  */
-export const wagons = ['boxcar', 'ore-car']
+export const wagons = ['boxcar', 'old-boxcar']
 
-/** The locomotive and its tender, which lead a standard-gauge freight train. */
-export const freightEngine = ['br52', railwayCars.br52.tender]
+/** The locomotive, with its tender, which leads a standard-gauge freight train. */
+export const freightEngine = ['br50']
 
 /**
  * A train of `cars`, kinds of `railwayCars` from the front, the locomotive first: the cars one behind the other along
  * +z, coupled buffer to buffer, as long as their models are (owner, 2026-11-30), the whole train centred on its middle.
  */
 export default class Train {
-  constructor(cars = [...freightEngine, 'boxcar', 'ore-car', 'boxcar']) {
+  constructor(cars = ['br52', 'br52-tender', 'boxcar', 'ore-car', 'boxcar']) {
     this.mesh = new THREE.Group()
     this.mesh.name = 'Train'
     let back = 0

@@ -22,7 +22,7 @@ import { createLandmark, landmarkModels, loadShotFlash, railwayTurn } from './ut
 import { createLandPiece, showTracks } from './landscape.js'
 import { trackModel } from '/core3d/actor/buildings/Railway.js'
 import { trees, woodFir } from '/core3d/actor/nature/Tree.js'
-import { createRoute, railwayAt, segmentLength, tunnel } from './route.js'
+import { column, createRoute, railwayAt, segmentLength, tunnel } from './route.js'
 import ScoreMark from './ScoreMark.js'
 import customStartScreen, { planes } from './startScreen.js'
 import { texts } from '/scenes/texts.js'
@@ -54,10 +54,11 @@ export const fighterWait = travelled => Math.max(fighterWaits.least, fighterWait
  * The points of each destroyed kind, a civil house costing them; the flight goes on until the plane falls or has
  * `scoreGoal` points (owner, 2026-12-07).
  */
-const points = { 'fleeing-train': 60, factory: 50, bridge: 40, train: 30, fighter: 25, flak: 20, tower: 15, rifleman: 5, civil: -20 }
+const points = { 'fleeing-train': 60, factory: 50, bridge: 40, train: 30, fighter: 25, flak: 20, 'armored-car': 20, tank: 25, tower: 15,
+  truck: 10, rifleman: 5, civil: -20 }
 const scoreGoal = 500
 /** The enemy fighter: a Bf 109 G-6, its guns the weakest of the German fighters (owner, 2026-12-07). */
-const { description: fighterPlane, models: fighterModels } = aircraft['bf-109-lowpoly']
+const { description: fighterPlane, models: fighterModels } = aircraft['bf-109-lowpoly-2']
 /** The bomber smokes only once it is down to this share of its health (owner, 2026-12-07). */
 const bomberSmokes = .6
 /** The bomber fires rockets that fly ahead to the mark on the ground, as the owner plays it best (2026-12-07). */
@@ -65,9 +66,10 @@ const rocketLayout = { ...inputLayouts.warplane, buttonDict: { ...inputLayouts.w
 /**
  * The chase camera: `above` (here below, as it is negative) and `behind` the plane, in metres, looking at a point
  * `ahead` of it and `below` it, so the plane sits high in the picture, its underside in view, over the ground it
- * attacks (owner's decision, 2026-11-26).
+ * attacks (owner's decision, 2026-11-26). Its height follows the plane's `lag` seconds late, so a climb shows the
+ * plane from below and a dive from above, as a body in space rather than a picture (owner).
  */
-const chaseView = { above: -1.5, behind: 16, ahead: 25, below: 6 }
+const chaseView = { above: -1.5, behind: 16, ahead: 25, below: 6, lag: .125 }
 /**
  * The aim on the ground: a ring of `radius` metres, `width` thick, `lift` above the ground so it is not hidden; farther
  * from the camera than `readableAt` metres it grows with the distance, so it keeps its size on the screen.
@@ -171,7 +173,7 @@ export default class WarplaneScene extends Scene3D {
     const { impactAt } = worldQueries(this.grounds)
     const groundAt = (x, z) => {
       for (const piece of this.landPieces) {
-        const height = piece.heightAt(x, z)
+        const height = piece.surfaceAt(x, z)
         if (height !== undefined) return height
       }
       return 0
@@ -192,7 +194,7 @@ export default class WarplaneScene extends Scene3D {
     this.chase = chase
     this.aimMark = createAimMark()
     this.addMesh(this.aimMark)
-    this.add(body, model, { update: () => this.followPlane() })
+    this.add(body, model, { update: dt => this.followPlane(dt) })
   }
 
   /** The mark on the ground where a rocket fired now would strike, while the plane can fire one. */
@@ -205,15 +207,24 @@ export default class WarplaneScene extends Scene3D {
     aimMark.scale.setScalar(Math.max(1, this.camera.position.distanceTo(aimMark.position) / aimRing.readableAt))
   }
 
-  /** The camera keeps to the plane; down on the ground, it rises and draws back to see it roll to a stop. */
-  followPlane() {
+  /**
+   * The camera keeps to the plane, its height `chaseView.lag` late; down on the ground, it rises and draws back to
+   * see it roll to a stop.
+   */
+  followPlane(dt) {
     this.showAim()
-    const { player, chase } = this
-    if (player.landing && !player.airborne) {
+    const { player, chase, camera } = this
+    const grounded = player.landing && !player.airborne
+    if (grounded) {
       chase.offset[1] = player.size.height * 1.5
       chase.offset[2] = player.size.length * 1.5
     }
     chase.alignCamera()
+    const height = camera.position.y
+    this.cameraHeight = grounded || this.cameraHeight === undefined ? height
+      : this.cameraHeight + (height - this.cameraHeight) * (1 - Math.exp(-dt / chaseView.lag))
+    camera.position.y = this.cameraHeight
+    camera.lookAt(chase.currentLookAt)
   }
 
   start() {
@@ -235,6 +246,7 @@ export default class WarplaneScene extends Scene3D {
       Object.assign(body, { x: thing.x, z: this.travelled - thing.u })
       building.counted = false
       if (thing.kind === 'fleeing-train') building.flight = { u: thing.u, tunnel: thing.tunnel }
+      if (thing.column) building.drive = { u: thing.u }
       this.buildings.push(building)
       this.player.targets.push(body)
       this.add(body, model)
@@ -287,6 +299,18 @@ export default class WarplaneScene extends Scene3D {
       this.player.targets.splice(this.player.targets.indexOf(body), 1)
       this.remove(body, model)
       model.end()
+    }
+  }
+
+  /** A column drives north on its road, along the flight and slower; a hit vehicle stops where it is. */
+  driveColumns(delta) {
+    for (const { body, model, drive } of this.buildings) {
+      if (!drive || !body.alive) continue
+      const step = column.speed * delta
+      drive.u += step
+      body.z -= step
+      body.x = this.route.roadOn(drive.u)
+      model.mesh.rotation.y = Math.atan2(this.route.roadOn(drive.u - 1) - this.route.roadOn(drive.u + 1), 2)
     }
   }
 
@@ -365,6 +389,7 @@ export default class WarplaneScene extends Scene3D {
     this.travelled += deltaSpeed
     this.moveLand(deltaSpeed)
     this.driveTrains(delta)
+    this.driveColumns(delta)
     this.moveBuildings(deltaSpeed)
     this.moveFighters(deltaSpeed)
     this.moveScoreMarks(deltaSpeed)

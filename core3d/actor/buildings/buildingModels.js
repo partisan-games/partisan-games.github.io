@@ -5,9 +5,11 @@ export const towerModel = {
   size: 18,
   shouldAdjustHeight: true,
 }
+/** A lighter guard tower of wood, as tall, for scenes that see it only from afar. */
+export const towerLowpolyModel = { file: 'building/tower/lowpoly/model.glb', size: 18 }
 export const factoryModel = { file: 'building/factory/model.fbx', size: 25 }
-/** Where a factory's chimney smokes, in metres from where it stands. */
-export const factoryChimney = [13, 28]
+/** Where a factory's chimney smokes, in metres from where it stands: a metre over its top, at 13.6, 25. */
+export const factoryChimney = [13.6, 26]
 
 /**
  * The bombers parked on an airfield, targets that do not move: each model, and `origin`, how high above the wheels its

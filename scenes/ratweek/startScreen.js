@@ -1,7 +1,7 @@
 import { assets } from '/config.js'
 
 /** The bombers to choose from, the ones of Ratweek first, by their modules and names. */
-export const planes = [['Liberator', 'B-24 Liberator'], ['Mitchell', 'B-25 Mitchell']].map(([id, name]) => ({ id, name }))
+export const planes = [['Liberator', 'B-24 Liberator'], ['FlyingFortress', 'B-17 Flying Fortress'], ['Mitchell', 'B-25 Mitchell']].map(([id, name]) => ({ id, name }))
 
 /** The bomber to choose before the flight. */
 const startScreen = ({ container }) => {

@@ -110,7 +110,7 @@ Stanje na koje se oslanjaju preostali poslovi [EN-03](PLAN.md#en-03); posle svak
 | Scena | Kadar | Najveći delovi |
 |---|---|---|
 | Kraljevo | 129.000 | magla na 100 m umesto 150 (vlasnik), pa pre toga 250.000; nemački vojnici 45.000, njihove puške 14.000, olupine kamiona 16.000, džakovi 13.000, mitraljesci 10.000, vrbe 9.000, izmereno pri magli od 150 m |
-| Ratweek | 154.000 izbor aviona, 174.000 u letu | pruga, teren 41.000 |
+| Ratweek | 69.000–112.000 u letu, 58–150 crtanja | vrh kad je kolona u kadru (13–15 vozila); kula, lovac i strelac su lowpoly modeli, kao i vozila kolona; optimizacija završena (vlasnik) |
 | Physics-vehicle | 81.000 | teren 70.000, nacrtan kao sažet model ([README](../assets/models/nature/wiki-terrain/README.md)); ranije 138.000–144.000 |
 | Crveni krst | 120.000 | likovi, 5.100–7.900 po liku sa oružjem |
 | Oštrelj, u borbi | 86.000–98.000 | jele 41.000, voz sa borcima 39.000 |
@@ -125,7 +125,7 @@ Oštrelj na računaru, sa senkama, crta oko 270.000 trouglova u 560 poziva: senk
 **Proverene mere u scenama:**
 
 - Kamera ne crta dalje od magle (`camera.far`), pa Oštrelj ne crta ništa iza 170 m.
-- Ratweek ne crta komad pruge čiji je najbliži ugao kutije dublje od magle ([landscape.js](../scenes/ratweek/landscape.js)); dubina linearne magle je dubina duž pogleda, ne udaljenost. Pruga je [deo sa retkim pragovima](../assets/models/railway/track-sparse/README.md), 156 trouglova na 15,5 m, umesto ranijeg dela sa nasipom i pričvršćenjima od 2.789 trouglova na 8 m (vlasnik, 2026-12-07), pa joj ne treba ni slika šina u daljini.
+- Ratweek ne crta komad pruge čiji je najbliži ugao kutije dublje od magle ([landscape.js](../scenes/ratweek/landscape.js)); dubina linearne magle je dubina duž pogleda, ne udaljenost. Pruga je [deo sa retkim pragovima](../assets/models/railway/track-sparse/README.md), 156 trouglova na 15,5 m, umesto ranijeg dela sa nasipom i pričvršćenjima od 2.789 trouglova na 8 m (vlasnik), pa joj ne treba ni slika šina u daljini.
 - Drvo kao dve ukrštene fotografije sa izrezom lišća ima 16–24 trougla umesto 700–1.400 i izgleda fotografski kao modeli sa kartama lišća; ne može da leži, pa oboreno drvo ostaje model ([Tree](../core3d/actor/nature/Tree.js)).
 - Teren iz mape visina kao sažet model: [skript](../scripts/heightmap-terrain.mjs) pravi istu mrežu kao `PlaneGeometry`, sa istim UV-om, i sažima je meshoptimizer-om do zadate greške, uz zaključanu ivicu. Spomenicima je teren pao sa 130.050 na 50.302 trougla, najviše 13 cm od pune mreže ([README](../assets/models/nature/yu-crop-terrain/README.md)), a kadar sa 143.000 na 64.000. Ne važi za teren po kome fizika vozi, jer bi sažeta mreža lebdela iznad točkova ili tonula; tamo se sažima samo nacrtani, kao u Physics-vehicle, do 8 cm od fizičkog.
 - Fizika ostaje svim igrama koje je imaju, i Kraljevu (vlasnik), ali [ammo.js](../libs/ammo.js) (1,9 MB, preko mreže 453 KB) više ne zadržava igru pre nego što počne da skida modele: [physics](../core3d/physics/index.js) daje `ammoReady`, koji igra u `init()` čeka zajedno sa `requestModels`, pa se Bullet prevodi dok modeli stižu; `Ammo` je tek posle toga.

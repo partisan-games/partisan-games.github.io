@@ -6,20 +6,32 @@ import Tower, { tower } from '/core/gameplay/bodies/buildings/Tower.js'
 import { frontSoldier } from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
 import { hits, toughness } from '/core/gameplay/durability.js'
 import { guns } from '/core3d/actor/derived/ww2Guns.js'
-import CoverSoldierModel, { coverSoldiers, flash, models as soldierModels } from '/core3d/actor/soldiers/CoverSoldierModel.js'
+import CoverSoldierModel, { coverSoldiers, flash } from '/core3d/actor/soldiers/CoverSoldierModel.js'
+import { meshModel as lowpolyGerman, dressOf as dressLowpolyGerman } from '/core3d/actor/derived/ww2/GermanLowpoly.js'
+import { mountainTroops } from '/core3d/actor/derived/ww2/heerUnits.js'
 import { loadPixelArt } from '/core3d/assets/pixelArt.js'
 import BuildingModel from '/core3d/actor/buildings/BuildingModel.js'
-import { towerModel, factoryModel, factoryChimney } from '/core3d/actor/buildings/buildingModels.js'
+import { towerLowpolyModel, factoryModel, factoryChimney } from '/core3d/actor/buildings/buildingModels.js'
 import { bridgeModel } from '/core3d/actor/buildings/Railway.js'
 import { facades } from '/core3d/actor/buildings/FacadeHouse.js'
 import { modelSize } from '/core3d/actor/characters/CharacterModel.js'
 import Train, { freightEngine, modelsOf as trainModelsOf, wagons } from '/core3d/actor/derived/Train.js'
+import { warDebris } from '/core3d/actor/buildings/WarDebris.js'
+import { vehicles } from '/core3d/actor/derived/ww2Vehicles.js'
 import { assets } from '/config.js'
 import { railway, railwayAt } from './route.js'
 
+/** The route is seen only from the air, so its vehicles, tower and riflemen are the lightest models of theirs (owner). */
+const columnModels = { truck: warDebris['truck-lowpoly'].model, 'armored-car': vehicles['sdkfz-222-lowpoly'].model,
+  tank: vehicles['panzer-iii-lowpoly'].model }
+
+/** The German rifleman of cover as the lowpoly one, in his unit of the mountain troops. */
+const rifleman = { ...coverSoldiers.german, model: { ...coverSoldiers.german.model, file: lowpolyGerman.file },
+  dress: dressLowpolyGerman({ unit: mountainTroops }) }
+
 /** What the route's landmarks are drawn with, to load before the flight. */
-export const landmarkModels = [factoryModel, towerModel, bridgeModel, ...trainModelsOf([...freightEngine, ...wagons]),
-  guns['flakvierling-38'].model, ...soldierModels]
+export const landmarkModels = [factoryModel, towerLowpolyModel, bridgeModel, ...trainModelsOf([...freightEngine, ...wagons]),
+  guns['flakvierling-38'].model, rifleman.model, rifleman.weapon, ...Object.values(columnModels)]
 
 /** The picture of a rifleman's shot flashing, to load before the flight. */
 export const loadShotFlash = () => loadPixelArt(flash.picture)
@@ -27,13 +39,18 @@ export const loadShotFlash = () => loadPixelArt(flash.picture)
 /**
  * What the guns on the ground fire, as a tower's gun does: the Flakvierling's four 20 mm barrels, faster than a
  * tower's one; a tower's gun; and a rifleman's rifle, short-ranged, its rounds too slow to meet the plane but by
- * chance. Each does half the harm of its round, so the bomber lives through them (owner, 2026-12-07).
+ * chance; and the 20 mm gun of a column's armoured car, which rose almost upright, a tower's gun at its own pace. Each
+ * does half the harm of its round, so the bomber lives through them (owner, 2026-12-07).
  */
 const groundFire = {
   tower: { ...tower, damage: tower.damage / 2 },
   flak: { range: 220, interval: .3, damage: hits.cannon20.damage / 2, explosive: true, speed: 100, life: 5 },
   rifle: { range: 140, interval: 1.6, damage: hits.rifle.damage / 2, speed: 300, life: 1 },
+  armoredCar: { ...tower, interval: .6, damage: hits.cannon20.damage / 2 },
 }
+
+/** A vehicle of a column, its front to -z, north, where the column drives along the flight. */
+const createVehicle = kind => loadedModel(columnModels[kind]).clone()
 /**
  * A Flakvierling shows from afar: `scale` times its size, in a ring of sandbags `radius` metres round, `thickness`
  * thick, of `color`.
@@ -146,8 +163,8 @@ export const railwayTurn = u => Math.atan2(railwayAt(u - 1) - railwayAt(u + 1), 
 
 /**
  * The body and model of a landmark of the route: a house is civil, a factory, a bridge and a train are what the
- * bomber is sent for, a station is neither, and a tower, a Flakvierling and a German rifleman fire at `targets`. A
- * rifleman's shots flash with `flashPicture`.
+ * bomber is sent for, as a column's trucks and tanks, a station is neither, and a tower, a Flakvierling, a column's
+ * armoured car and a German rifleman fire at `targets`. A rifleman's shots flash with `flashPicture`.
  */
 export function createLandmark(thing, { clock, targets, flashPicture }) {
   switch (thing.kind) {
@@ -169,13 +186,17 @@ export function createLandmark(thing, { clock, targets, flashPicture }) {
       mesh.rotation.y = railwayTurn(thing.u)
       return make(Building, 'bridge', mesh, { base: heights.rails - heights.deck })
     }
-    case 'tower': return make(Tower, 'tower', loadedModel(towerModel), { clock, targets, gun: groundFire.tower })
+    case 'tower': return make(Tower, 'tower', loadedModel(towerLowpolyModel), { clock, targets, gun: groundFire.tower })
     case 'flak': return make(Tower, 'flak', createFlak(thing.turn), { clock, targets, gun: groundFire.flak, ...toughness('gun') })
+    case 'truck': return make(Building, 'truck', createVehicle('truck'), toughness('truck'))
+    case 'tank': return make(Building, 'tank', createVehicle('tank'), toughness('mediumTank'))
+    case 'armored-car': return make(Tower, 'armored-car', createVehicle('armored-car'),
+      { clock, targets, gun: groundFire.armoredCar, ...toughness('armoredCar') })
     case 'rifleman': {
       const body = new Tower({ kind: 'rifleman', size: frontSoldier.size, y: frontSoldier.size.height / 2, clock, targets,
         gun: groundFire.rifle, ...toughness('soldier') })
       const model = new CoverSoldierModel(riflemanView(body),
-        { flashPicture, soldier: coverSoldiers.german, viewer: targets[0], front: { x: thing.x, z: -1e4 } })
+        { flashPicture, soldier: rifleman, viewer: targets[0], front: { x: thing.x, z: -1e4 } })
       return { body, model }
     }
   }

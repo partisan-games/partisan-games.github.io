@@ -85,10 +85,13 @@ function onShaft(part) {
   return pivot
 }
 
+/** How high above a plane's middle its smoke trails, a share of its height: low on its fuselage (owner). */
+const smokeHeight = .2
+
 /**
  * How a warplane looks and sounds in 3D: its model where the body flies, nosed up as it pitches and banked as it rolls,
  * its propellers turning as fast as it flies, its own ones named in `propellerNames` and the `propeller` given, set at
- * `propellerPlace`, or the blades of `discPropellers` over the discs its model has for them, smoke trailing once hit with `smokesBelow` of its health or less left, from the first hit by default, its engine while it flies and, when it comes down shot, the
+ * `propellerPlace`, or the blades of `discPropellers` over the discs its model has for them, smoke trailing once hit with `smokesBelow` of its health or less left, from the first hit by default, low on its fuselage, its engine while it flies and, when it comes down shot, the
  * blast and crash of its fall, its wreck burning and the scorch on the ground under it, which `impactAt(from, direction, far)` finds, as `worldQueries` gives; its bombs or rockets,
  * if it has them, and the blast and bang where each one bursts; the bombs its model carries outside, its parts named
  * Bomb_1, Bomb_2…, are gone from it one by one as it drops its first. It only reads the body.
@@ -209,16 +212,17 @@ export default class WarplaneModel {
 
   /**
    * Hides the discs of each engine, `engines` lists their names, and turns a copy of `mesh`, blades one metre across,
-   * in their place: at the middle of the first, `across` metres wide or, without it, as wide as the widest.
+   * in their place: at the middle of the first, `across` metres wide or, without it, as wide as the widest. The parts
+   * named are `hubs` instead, which stay seen, on a model whose propellers have hubs but no blades.
    */
-  coverDiscs({ mesh, engines, across }) {
+  coverDiscs({ mesh, engines, across, hubs = false }) {
     this.mesh.updateMatrixWorld(true)
     const toMesh = this.mesh.matrixWorld.clone().invert()
     for (const names of engines) {
       const discs = names.map(name => {
         const disc = this.mesh.getObjectByName(name)
         if (!disc) throw new Error(`Missing aircraft propeller disc: ${name}`)
-        disc.visible = false
+        disc.visible = hubs
         return new THREE.Box3().setFromObject(disc).applyMatrix4(toMesh)
       })
       const blades = mesh.clone()
@@ -242,7 +246,7 @@ export default class WarplaneModel {
     if ((hurt || body.dead) && !this.smoke && this.Smoke) {
       this.smoke = new this.Smoke()
       this.mesh.add(this.smoke.mesh)
-      this.smoke.mesh.position.y += body.size.height * .4
+      this.smoke.mesh.position.y += body.size.height * smokeHeight
       this.smoke.mesh.position.z += body.size.length * .4
     }
     // the smoke trails longer the more of its health it has lost, whatever its health

@@ -2,10 +2,11 @@
 names, materials and pictures stay as they are. Blender's collapse keeps each corner attribute of a triangle as a UV
 map, so it keeps seams. Parts of fewer than `keep` triangles, glass, and parts whose shape, picture or shading would
 change visibly, or that would stretch a triangle across a texture seam, give up less or stay whole. Compare renders
-before and after: the model must look the same.
+before and after: the model must look the same. With `--only`, only the parts of the nodes named, and those under
+them, are decimated, to about `triangles` among them, as a plane's propellers.
 
 blender -b --factory-startup -P scripts/glb-decimate.py -- model.glb TRIANGLES [out.glb] [--keep 64] [--tolerance .002]
-    [--texels .003] [--shading .15]
+    [--texels .003] [--shading .15] [--only NODE,NODE...]
 
 The limits measure the worst corners, so a model whose picture slides only on small parts seen from afar, as the
 bogies of a wagon, may take looser ones (`--texels 1 --shading 3`); then the renders decide.
@@ -166,17 +167,32 @@ def stored(values, name, accessor):
     return np.round(values * top).clip(np.iinfo(kind).min, np.iinfo(kind).max).astype(kind)
 
 
-def decimated(gltf, binary, target, keep, tolerance, texels, shading):
+def meshes_under(gltf, names):
+    """The meshes of the nodes named and of all under them."""
+    found, meshes = [i for i, node in enumerate(gltf['nodes']) if node.get('name') in names], set()
+    assert len({gltf['nodes'][i]['name'] for i in found}) == len(names), f'not all found: {names}'
+    while found:
+        node = gltf['nodes'][found.pop()]
+        if 'mesh' in node:
+            meshes.add(node['mesh'])
+        found += node.get('children', [])
+    return meshes
+
+
+def decimated(gltf, binary, target, keep, tolerance, texels, shading, only=None):
+    under = meshes_under(gltf, only) if only else range(len(gltf['meshes']))
+    chosen = [gltf['meshes'][i] for i in sorted(under)]
     groups = {}
-    for mesh in gltf['meshes']:
+    for mesh in chosen:
         for p in mesh['primitives']:
             if decimable(gltf, p):
                 groups.setdefault((p.get('indices'), tuple(sorted(p['attributes'].items()))), []).append(p)
     count = lambda p: gltf['accessors'][p['indices']]['count'] // 3 if 'indices' in p else \
         gltf['accessors'][p['attributes']['POSITION']]['count'] // 3
-    every = sum(count(p) for mesh in gltf['meshes'] for p in mesh['primitives'])
+    every = sum(count(p) for mesh in chosen for p in mesh['primitives'])
     big = [ps for ps in groups.values() if count(ps[0]) >= keep]
     heavy = sum(count(ps[0]) for ps in big)
+    assert heavy, 'no part to decimate: each is too small, glass or animated'
     ratio = (target - (every - heavy)) / heavy
     assert 0 < ratio < 1, f'{every} triangles, {heavy} of them in parts to decimate: {target} cannot be reached'
     # how far a part may move, a share of the largest part's size, which is the model's in its own units
@@ -250,9 +266,10 @@ if __name__ == '__main__':
 
     tolerance, keep = option('--tolerance', tolerance), option('--keep', keep, int)
     texels, shading = option('--texels', texels), option('--shading', shading)
+    only = option('--only', None, lambda names: names.split(','))
     source, target = Path(args[0]), int(args[1])
     out = Path(args[2]) if len(args) > 2 else source
     gltf, binary = skin.glb.read(source)
-    binary = decimated(gltf, binary, target, keep, tolerance, texels, shading)
+    binary = decimated(gltf, binary, target, keep, tolerance, texels, shading, only)
     skin.glb.write(out, gltf, weld.compacted(gltf, binary))
     print(f'{source}: {source.stat().st_size} -> {out.stat().st_size} bytes')

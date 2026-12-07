@@ -9,6 +9,7 @@ export const ruins = {
   // the characteristic Yugoslav house (owner)
   'single-floor-house': { name: 'Oštećena prizemnica', model: ruin('single-floor-house', 4.5) },
   'stone-tower': { name: 'Kamena kula', model: ruin('stone-tower', 12) },
+  'bombed-farm': { name: 'Bombardovana seoska kuća', model: ruin('bombed-farm', 5.1) },
 }
 
 /** A ruin of `kind`, one of `ruins`, standing on the ground at its middle. */

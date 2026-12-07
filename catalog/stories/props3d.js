@@ -180,7 +180,7 @@ const town = Object.entries(townHouseModule.townHouses).map(([kind, { name }]) =
   },
 }))
 
-const debrisSubgroups = { truck: 'Kamioni', 'army-truck': 'Kamioni', 'lancia-1zm': 'Oklopna vozila' }
+const debrisSubgroups = { truck: 'Kamioni', 'truck-lowpoly': 'Kamioni', 'army-truck': 'Kamioni', 'lancia-1zm': 'Oklopna vozila' }
 
 /** What the war leaves on the ground, each alone. */
 const debris = Object.entries(warDebrisModule.warDebris).map(([kind, { name, model, game = 'Raid on Drvar (u izradi)' }]) => ({

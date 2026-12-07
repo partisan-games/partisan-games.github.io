@@ -27,6 +27,8 @@ export const vehicles = {
   // the heavier low-poly one, from its FBX (scripts/fbx-to-glb.py), with the crosses of glb-decals.py
   'panzer-iii-heavy': { name: 'Panzer III teški', kind: 'mediumTank', shell: 'shell37',
     ...model('tank/panzer-III-heavy/model.glb', 2.5, ahead, [-.059, 1.919, -2.825]) },
+  'panzer-iii-lowpoly': { name: 'Panzer III lowpoly', kind: 'mediumTank', shell: 'shell37',
+    ...model('tank/panzer-III-lowpoly/model.glb', 2.5, ahead, [0, 1.907, -2.525]) },
   // the Ausf. G with the 7.5 cm L/43, 2.68 m tall, from print STLs
   'panzer-iv': { name: 'Panzer IV', kind: 'mediumTank', shell: 'shell75',
     ...model('tank/panzer-iv/model.glb', 2.68, 0, [0, 2.036, -3.403]) },
@@ -40,6 +42,8 @@ export const vehicles = {
   // the Panzer I the NDH got from the Germans in 1942 against the Partisans, 1.72 m tall, from a print STL; its two
   // machine guns do not fire, as the pool fires no machine guns
   'panzer-i': { name: 'Panzer I', kind: 'lightTank', ...model('tank/panzer-i/model.glb', 1.72, -right) },
+  // from SketchUp, along x in its file with its guns toward -x; its size gives it the real length and width of the Ausf. A
+  'panzer-i-ausf-a': { name: 'Panzer I Ausf. A', kind: 'lightTank', ...model('tank/panzer-i-ausf-a/model.glb', 1.64, -right) },
   'renault-r35': { name: 'Renault R35', kind: 'lightTank', shell: 'shell37',
     ...model('tank/renault-r35/model.glb', 2.13, -right, [.052, 1.597, -.762]) },
   // the Hungarian Toldi I with its 20 mm gun, which went into the Bačka in April 1941, from print STLs; its size gives it
@@ -73,6 +77,23 @@ export const vehicles = {
   // gives them their real length and width
   'tiger-i': { name: 'Tiger I', kind: 'heavyTank', shell: 'shell75',
     ...model('tank/tiger-i/model.fbx', 2.74, ahead, [.009, 2.076, -4.177]) },
+  'panzer-ii-lowpoly': { name: 'Panzer II lowpoly', kind: 'lightTank', shell: 'cannon20',
+    ...model('tank/panzer-ii-lowpoly/model.glb', 1.97, 0, [-.254, 1.669, -2.236]) },
+  // the Ausf. E with the short 3.7 cm gun, 2.44 m tall, in 23 parts that the loader joins
+  'panzer-iii-ausf-e': { name: 'Panzer III Ausf. E', kind: 'mediumTank', shell: 'shell37',
+    ...model('tank/panzer-III-ausf-e/model.glb', 2.44, ahead, [-.078, 1.849, -2.156]) },
+  // the T-34 with the 76 mm gun
+  't-34-lowpoly': { name: 'T-34 lowpoly', kind: 'mediumTank', shell: 'shell75',
+    ...model('tank/t-34-lowpoly/model.glb', 2.45, ahead, [0, 2.01, -3.103]) },
+  'tiger-i-lowpoly': { name: 'Tiger I lowpoly', kind: 'heavyTank', shell: 'shell75',
+    ...model('tank/tiger-i-lowpoly/model.glb', 2.64, ahead, [0, 2.076, -3.98]) },
+  // its 2 cm gun left of the middle of the turret, the cross on the turret's left side only
+  'panzer-ii': { name: 'Panzer II', kind: 'lightTank', shell: 'cannon20',
+    ...model('tank/panzer-ii/model.glb', 1.92, right, [-.469, 1.604, -1.897]) },
+  'panzer-ii-lowpoly-2': { name: 'Panzer II lowpoly 2', kind: 'lightTank', shell: 'cannon20',
+    ...model('tank/panzer-ii-lowpoly-2/model.glb', 2.11, -right, [-.182, 1.801, -1.963]) },
+  'tiger-i-lowpoly-2': { name: 'Tiger I lowpoly 2', kind: 'heavyTank', shell: 'shell75',
+    ...model('tank/tiger-i-lowpoly-2/model.glb', 2.71, -right, [0, 2.144, -4.137]) },
   // its drive sprockets are pictures on squares, whose corners would stick out of the tracks
   panther: { name: 'Panther', kind: 'mediumTank', shell: 'shell75',
     ...model('tank/panther-a/model.fbx', 2.99, 0, [-.011, 2.383, -4.443], { alphaTest: .5 }) },
@@ -98,6 +119,8 @@ export const vehicles = {
   // part of its hull faces inward in its file, so it is drawn from both sides
   'sdkfz-222': { name: 'Sd.Kfz. 222', kind: 'armoredCar', shell: 'cannon20',
     ...model('vehicle/armored-car/sdkfz-222/model.glb', 2.17, right, [-.004, 1.922, -1.39]) },
+  'sdkfz-222-lowpoly': { name: 'Sd.Kfz. 222 lowpoly', kind: 'armoredCar', shell: 'cannon20',
+    ...model('vehicle/armored-car/sdkfz-222-lowpoly/model.glb', 2.17, right, [-.004, 1.922, -1.39]) },
   // it and the two trucks after the GAZ-AAA reach their real length and width
   'sdkfz-231': { name: 'Sd.Kfz. 231', kind: 'armoredCar', shell: 'cannon20',
     ...model('vehicle/armored-car/sdkfz-231/model.glb', 2.321, right, [.018, 2.059, -2.655]) },

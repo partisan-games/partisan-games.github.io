@@ -109,7 +109,7 @@ Preuzeti modeli su u [aircraft](../assets/models/aircraft), po folder za avion s
 
 - Trouglovi se ne smanjuju automatski, jer smanjenje bez provere lomi modele u igri: decimaciju pojedinog modela agent predlaže sa ciljnim brojem trouglova i radi je tek uz vlasnikovo odobrenje, po [obradi 3D modela](OBRADA-3D.md#smanjenje-trouglova). Smanjuju se ugrađene slike, na najviše 512 px ([priprema](../scripts/shrink-glb-textures.py)); pretežak model vlasnik menja lakšim.
 - Smer nosa i veličina mere se u three.js, kako ih igra učitava: Blender je visinu B-25 izmerio bez diska elise. Bombarderi Ratweek-a su umanjeni na isti deo stvarnog raspona krila ([Liberator](../core3d/aircraft/derived/Liberator.js)); lovci su stvarne veličine.
-- Elisa se okreće oko ose najbliže liniji leta ([prikaz](../core3d/actor/aircraft/WarplaneModel.js)), a svaka instanca samo svoju. Providne diskove umesto lopatica prikaz sakriva i vrti [elisu B-24](../assets/models/aircraft/consolidated-b-24-liberator/propeller.glb). Izdvajanje elise čuva sve trouglove i UV.
+- Elisa se okreće oko ose najbliže liniji leta ([prikaz](../core3d/actor/aircraft/WarplaneModel.js)), a svaka instanca samo svoju. Providne diskove umesto lopatica prikaz sakriva i vrti [elisu B-24](../assets/models/aircraft/consolidated-b-24-liberator/propeller.glb); kapice bez lopatica (B-17) ostaju, a lopatice se vrte na njima (`hubs`). Izdvajanje elise čuva sve trouglove i UV.
 - Poglede odozgo aviona Visa crtaju [skripte iz istorijskih nacrta](../scripts/vis-aircraft/README.md), obojene kao maketa.
 
 ## Oštećenja

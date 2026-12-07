@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { warplane } from '/core/gameplay/bodies/aircraft/Warplane.js'
-import { chapter, createRoute, planOf, railwayAt, river, room, segmentLength, tunnel } from '/scenes/ratweek/route.js'
+import { chapter, createRoute, planOf, railwayAt, river, road, room, segmentLength, tunnel } from '/scenes/ratweek/route.js'
 
 const length = 50000
 const segments = length / segmentLength
@@ -33,6 +33,30 @@ test('the railway keeps to dry ground and crosses the river only on its bridges,
   for (const { u } of bridges) assert.ok(Math.abs(route.riverAt(u) - railwayAt(u)) < 1, 'each bridge stands where the river crosses')
 })
 
+test('a column drives on the road away from the river: an armoured car ahead, to the north, its tanks and its trucks', () => {
+  // a segment lays its things in the order of u, so from the last of a column to its head
+  const columns = laid.map(segment => segment.things.filter(thing => thing.column).reverse()).filter(vehicles => vehicles.length)
+  const planned = laid.filter((_, index) => planOf(index).column).length
+  assert.equal(columns.length, planned, 'a column on each kilometre that has one')
+  const order = ['armored-car', 'tank', 'truck']
+  for (const vehicles of columns) {
+    assert.equal(vehicles[0].kind, 'armored-car')
+    assert.ok(vehicles.slice(1).every(({ kind, u }, i) => order.indexOf(kind) >= order.indexOf(vehicles[i].kind) && u < vehicles[i].u),
+      'its tanks and then its trucks behind it')
+    assert.ok(vehicles.some(({ kind }) => kind === 'tank'), 'a tank among them')
+    for (const { u, x } of vehicles) {
+      assert.ok(Math.abs(x - route.roadOn(u)) < 1e-9 && Math.sign(x - route.riverAt(u)) === Math.sign(x - railwayAt(u)), 'on the road, the railway between it and the river')
+      assert.ok(route.onFloor(x, u, 3))
+    }
+  }
+})
+
+test('the river runs in its bed, deeper than its water, all the way and under its bridges', () => {
+  const crossings = route.bridges(0, length).map(({ u }) => u)
+  for (const u of [...crossings, ...Array.from({ length: 100 }, (_, i) => i * length / 100)])
+    assert.ok(route.heightAt(route.riverAt(u), u) < -river.depth / 2, `the bed at ${u} is ${route.heightAt(route.riverAt(u), u)}`)
+})
+
 test('the hills under the bomber stay well below its height, and rise higher beyond its reach', () => {
   for (let u = 0; u < length; u += 25) {
     for (let x = -200; x <= 200; x += 10) assert.ok(route.heightAt(x, u) < warplane.height - 15, `${x}, ${u}`)
@@ -60,6 +84,31 @@ test('every package stands on dry ground off the railway, nothing on top of anyt
     for (let u = siding.from; u <= siding.to; u += 2) assert.ok(!route.onBridge(u), `the station at ${Math.round(u)} is off the bridges`)
 })
 
+test('the houses of a village keep off the road through it, where a column drives', () => {
+  for (const segment of laid)
+    for (const village of segment.villages)
+      for (const house of segment.things.filter(({ kind, u }) => kind === 'house' && u >= village.from && u <= village.to))
+        assert.ok(Math.abs(house.x - route.roadOn(house.u)) >= house.radius + room.truck(),
+          `the house at ${Math.round(house.u)} is off the road`)
+})
+
+test('one road runs unbroken along the valley, crossing the river only on its bridges and the railway only near a bridge or a tunnel', () => {
+  const bridges = route.bridges(0, length), tunnels = route.tunnels(0, length), roadBridges = route.roadBridges(0, length)
+  assert.ok(roadBridges.length, 'the road bridges the river')
+  for (let u = 1; u < length; u++) {
+    const x = route.roadOn(u), before = route.roadOn(u - 1)
+    assert.ok(Math.abs(x - before) < 1.5, `the road at ${u} goes on from where it was`)
+    assert.ok(route.heightAt(x, u) < .5, `the road at ${u} keeps off the hills and the tunnel's spur`)
+    if (Math.sign(x - railwayAt(u)) !== Math.sign(before - railwayAt(u - 1)))
+      assert.ok(bridges.some(bridge => bridge.u - u > 0 && bridge.u - u < 450) || tunnels.some(({ mouth, end }) => u > mouth - 200 && u < end + 200),
+        `the road crosses the railway at ${u} by a bridge or a tunnel`)
+    const wet = Math.abs(x - route.riverAt(u)) < river.half + river.banks
+    if (wet) assert.ok(roadBridges.some(bridge => Math.abs(bridge.u - u) <= bridge.length / 2), `the road over the river at ${u} is on a bridge`)
+  }
+  for (const thing of things.filter(thing => !thing.column && room[thing.kind]))
+    assert.ok(Math.abs(thing.x - route.roadOn(thing.u)) >= room[thing.kind](thing) + road.half, `the ${thing.kind} at ${Math.round(thing.u)} stands off the road`)
+})
+
 test('the flight begins quiet, and every segment farther brings a stronger defence', () => {
   assert.ok(laid[0].things.every(({ u }) => u > 300), 'nothing at the start')
   const defence = segment => segment.things.filter(({ kind }) => kind === 'rifleman').length
@@ -74,8 +123,8 @@ test('on its kilometre of the plan a train sets off for a tunnel under a spur of
   assert.equal(train.tunnel, mouth)
   assert.ok(train.u < mouth - 100, 'it sets off well before the mouth')
   assert.ok(tunnel.speed < warplane.speed)
-  assert.equal(route.heightAt(railwayAt(mouth - 1), mouth - 1), 0, 'the railway runs level up to the mouth')
+  assert.ok(route.heightAt(railwayAt(mouth - 1), mouth - 1) === 0, 'the railway runs level up to the mouth')
   assert.ok(route.heightAt(railwayAt((mouth + end) / 2), (mouth + end) / 2) > 15, 'and under the spur')
-  assert.ok(laid[index].things.every(({ kind, u }) => kind === 'fleeing-train' || u < train.u - 30 || u > end + 10),
-    'nothing else stands on its way')
+  assert.ok(laid[index].things.every(({ kind, u, side }) => kind === 'fleeing-train' || side || u < train.u - 30 || u > end + 10),
+    'nothing else but a column on its road stands on its way')
 })

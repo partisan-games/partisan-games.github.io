@@ -112,3 +112,15 @@ test('a plane smokes from its first hit, or one told so only once its health is 
     assert.equal(Boolean(model.smoke), smoking, `${hurt}% of its health lost, smoking from ${smokesBelow ?? 'the first hit'}`)
   }
 })
+
+test('a plane smokes from low on its fuselage, a fifth of its height above its middle', async() => {
+  createPageElements()
+  const body = new Warplane({ clock: new GameClock(), size: { length: 9, height: 3, width: 10 }, y: 30 })
+  const model = new WarplaneModel(body, { mesh: new THREE.Group() })
+  await import('/core3d/Particles.js')
+  await new Promise(setImmediate)
+  body.hitsTaken = 1
+  body.health.damage(1)
+  model.update(1 / 30, 0)
+  assert.ok(Math.abs(model.smoke.mesh.position.y - .6) < 1e-9, `${model.smoke.mesh.position.y} m above its middle`)
+})

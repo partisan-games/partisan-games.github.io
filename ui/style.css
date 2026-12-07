@@ -326,6 +326,12 @@ button {
   justify-content: center;
 }
 
+/* the last of an odd number takes both columns, in their middle */
+.two-by-two-select > :last-child:nth-child(odd) {
+  grid-column: span 2;
+  justify-self: center;
+}
+
 .aircraft-select {
   gap: 16px;
   max-height: 55vh;

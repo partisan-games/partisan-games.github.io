@@ -48,7 +48,7 @@ Tenkovi, tankete i samohodni topovi koji su od aprila 1941. do maja 1945. bili n
 
 **Nije bilo:** T-50, BT-7, T-26 (vlasnik ga ipak zadržava u projektu), M11/39, M14/41, Šermana Jumbo ni američkih Šermana van Trsta.
 
-**Neutvrđeno, ali teoretski moguće:** Tiger i Panther. Grupe armija E i F prošle su 1944. kroz Makedoniju, Kosovo, Srbiju i Bosnu ([Army Group E](https://en.wikipedia.org/wiki/Army_Group_E), [Army Group F](https://en.wikipedia.org/wiki/Army_Group_F)), ali nijedan izvor ne navodi njihovu jedinicu sa takvim tenkovima; partizani su „Tigrom” i „Panterom” zvali svaki veći nemački tenk, a priče o hrvatskim „Tigrovima” izvori smatraju preteranim ([Pokret otpora](https://tanks-encyclopedia.com/ww2/yugoslav-resistance/), [NDH](https://tanks-encyclopedia.com/ww2/croatia/)).
+**Neutvrđeno, ali teoretski moguće:** Tiger i Panther. Grupe armija E i F prošle su 1944. kroz Makedoniju, Kosovo, Srbiju i Bosnu ([Army Group E](https://en.wikipedia.org/wiki/Army_Group_E), [Army Group F](https://en.wikipedia.org/wiki/Army_Group_F)), ali nijedan izvor ne navodi njihovu jedinicu sa takvim tenkovima; partizani su „Tigrom” i „Panterom” zvali svaki veći nemački tenk, a priče o hrvatskim „Tigrovima” izvori smatraju preteranim ([Pokret otpora](https://tanks-encyclopedia.com/ww2/yugoslav-resistance/), [NDH](https://tanks-encyclopedia.com/ww2/croatia/)). Projekat ga zato vodi kao tenk koji nije bio u Jugoslaviji, u rezervi, van kataloga (vlasnik).
 
 **Neutvrđeno:** sovjetski SU-76 i SU-85 u Beogradskoj operaciji, Panzer III i IV kod NDH krajem 1944. i tip mađarskih tenkova u Bačkoj 1941.
 

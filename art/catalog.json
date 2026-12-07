@@ -3044,6 +3044,13 @@
        "folders": []
       },
       {
+       "name": "boeing-b-17-flying-fortress",
+       "files": [
+        ["model.glb",0.1]
+       ],
+       "folders": []
+      },
+      {
        "name": "bomber-lancaster",
        "files": [
         ["model.glb",0.2]
@@ -3206,6 +3213,13 @@
        "folders": []
       },
       {
+       "name": "messerschmitt-bf-109-lowpoly-2",
+       "files": [
+        ["model.glb",0.0]
+       ],
+       "folders": []
+      },
+      {
        "name": "messerschmitt-bf-110",
        "files": [
         ["model.glb",0.2]
@@ -3236,7 +3250,7 @@
       {
        "name": "potez-25",
        "files": [
-        ["model.glb",0.1]
+        ["model.glb",0.2]
        ],
        "folders": []
       },
@@ -3265,6 +3279,20 @@
        "name": "supermarine-spitfire-lowpoly",
        "files": [
         ["model.glb",0.1]
+       ],
+       "folders": []
+      },
+      {
+       "name": "supermarine-spitfire-lowpoly-2",
+       "files": [
+        ["model.glb",0.0]
+       ],
+       "folders": []
+      },
+      {
+       "name": "vought-f4u-corsair-lowpoly",
+       "files": [
+        ["model.glb",0.0]
        ],
        "folders": []
       },
@@ -3338,6 +3366,13 @@
         ["wall-fragment.glb",0.1]
        ],
        "folders": [
+        {
+         "name": "bombed-farm",
+         "files": [
+          ["model.glb",0.3]
+         ],
+         "folders": []
+        },
         {
          "name": "concrete-shell",
          "files": [
@@ -3497,6 +3532,13 @@
        "name": "tower",
        "files": [],
        "folders": [
+        {
+         "name": "lowpoly",
+         "files": [
+          ["model.glb",0.1]
+         ],
+         "folders": []
+        },
         {
          "name": "ww2",
          "files": [
@@ -3995,6 +4037,13 @@
      "files": [],
      "folders": [
       {
+       "name": "arch-bridge",
+       "files": [
+        ["model.glb",0.1]
+       ],
+       "folders": []
+      },
+      {
        "name": "bridge",
        "files": [
         ["model.glb",0.3]
@@ -4009,9 +4058,23 @@
        "folders": []
       },
       {
-       "name": "track",
+       "name": "track-lowpoly",
+       "files": [
+        ["model.glb",0.0]
+       ],
+       "folders": []
+      },
+      {
+       "name": "track-sparse",
        "files": [
         ["model.glb",0.1]
+       ],
+       "folders": []
+      },
+      {
+       "name": "truss-bridge",
+       "files": [
+        ["model.glb",0.0]
        ],
        "folders": []
       }
@@ -4103,6 +4166,41 @@
        "folders": []
       },
       {
+       "name": "panzer-i-ausf-a",
+       "files": [
+        ["model.glb",0.1]
+       ],
+       "folders": []
+      },
+      {
+       "name": "panzer-ii",
+       "files": [
+        ["model.glb",0.0]
+       ],
+       "folders": []
+      },
+      {
+       "name": "panzer-ii-lowpoly",
+       "files": [
+        ["model.glb",0.0]
+       ],
+       "folders": []
+      },
+      {
+       "name": "panzer-ii-lowpoly-2",
+       "files": [
+        ["model.glb",0.0]
+       ],
+       "folders": []
+      },
+      {
+       "name": "panzer-III-ausf-e",
+       "files": [
+        ["model.glb",0.0]
+       ],
+       "folders": []
+      },
+      {
        "name": "panzer-III-detailed",
        "files": [
         ["model.glb",0.3]
@@ -4113,6 +4211,13 @@
        "name": "panzer-III-heavy",
        "files": [
         ["model.glb",0.1]
+       ],
+       "folders": []
+      },
+      {
+       "name": "panzer-III-lowpoly",
+       "files": [
+        ["model.glb",0.0]
        ],
        "folders": []
       },
@@ -4215,9 +4320,30 @@
        "folders": []
       },
       {
+       "name": "t-34-lowpoly",
+       "files": [
+        ["model.glb",0.0]
+       ],
+       "folders": []
+      },
+      {
        "name": "tiger-i",
        "files": [
         ["model.fbx",0.1]
+       ],
+       "folders": []
+      },
+      {
+       "name": "tiger-i-lowpoly",
+       "files": [
+        ["model.glb",0.0]
+       ],
+       "folders": []
+      },
+      {
+       "name": "tiger-i-lowpoly-2",
+       "files": [
+        ["model.glb",0.0]
        ],
        "folders": []
       },
@@ -4284,6 +4410,13 @@
         },
         {
          "name": "sdkfz-222",
+         "files": [
+          ["model.glb",0.2]
+         ],
+         "folders": []
+        },
+        {
+         "name": "sdkfz-222-lowpoly",
          "files": [
           ["model.glb",0.2]
          ],
@@ -4421,6 +4554,13 @@
          "folders": []
         },
         {
+         "name": "br50",
+         "files": [
+          ["model.glb",0.1]
+         ],
+         "folders": []
+        },
+        {
          "name": "br52",
          "files": [
           ["model.glb",0.0]
@@ -4464,6 +4604,13 @@
         },
         {
          "name": "narrow-flatcar",
+         "files": [
+          ["model.glb",0.1]
+         ],
+         "folders": []
+        },
+        {
+         "name": "old-boxcar",
          "files": [
           ["model.glb",0.1]
          ],
@@ -4556,6 +4703,13 @@
          "folders": []
         },
         {
+         "name": "opel-blitz-lowpoly",
+         "files": [
+          ["model.glb",0.3]
+         ],
+         "folders": []
+        },
+        {
          "name": "zis-5",
          "files": [
           ["model.glb",0.2]
@@ -4636,6 +4790,13 @@
          "name": "lefh-18-40",
          "files": [
           ["model.glb",0.2]
+         ],
+         "folders": []
+        },
+        {
+         "name": "m1-120mm",
+         "files": [
+          ["model.glb",0.0]
          ],
          "folders": []
         },

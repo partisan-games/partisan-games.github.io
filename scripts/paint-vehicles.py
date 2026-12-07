@@ -46,9 +46,12 @@ GREY, GREEN_4BO = [.180, .196, .204], [.33, .36, .22]
 # Dunkelgelb (RAL 7028), German from February 1943: no original sample survives (panzerbaer.de), so this is the
 # sand yellow model makers paint it, an approximation
 DUNKELGELB = [.71, .62, .43]
-# US Olive Drab, in which the Stuarts of the Partisan 1st Tank Brigade came from the British in 1944 (tanks-encyclopedia.com);
-# the shade model makers paint it, an approximation
+# US Olive Drab, in which the Stuarts of the Partisan 1st Tank Brigade came from the British in 1944 (tanks-encyclopedia.com)
+# and the upper surfaces of American bombers until 1944; the shade model makers paint it, an approximation
 OLIVE_DRAB = [.30, .31, .20]
+# Neutral Gray 43, the lower surfaces of American bombers under Olive Drab (airandspace.si.edu, military aircraft
+# camouflage); the shade model makers paint it, an approximation
+NEUTRAL_GRAY = [.39, .40, .41]
 # the black of steam locomotives, of the German and the Yugoslav railways alike
 LOCOMOTIVE_BLACK = [.12, .12, .12]
 # the red of German locomotive frames and wheels until 1950, RAL 3000 Feuerrot (finescale.com, rmweb.co.uk)
@@ -612,8 +615,24 @@ GLB_COLOURS = {
     # the hull, their guns black
     'assets/models/vehicle/armored-car/sdkfz-232-6rad/model.glb': {'paint': from_afar(GREY), 'tyre': RUBBER,
                                                                    'gun': BLACK},
+    # the Panzer I from SketchUp, in Dunkelgrau as the NDH had it from 1942: its light grey hull and the white of its
+    # middle, and the white low along its sides, its running gear, in steel
+    'assets/models/tank/panzer-i-ausf-a/model.glb': {'material': from_afar(GREY), 'material_0': from_afar(GREY),
+                                                     'Pz.Kpfw.I_Ausf': TRACK},
     'assets/models/vehicle/armored-car/sdkfz-263-6rad/model.glb': {'paint': from_afar(GREY), 'tyre': RUBBER,
                                                                    'gun': BLACK},
+    # the Panzer II in its author's near black, its hull, turret and boxes in Dunkelgrau, its tracks in steel; its guns
+    # and wheels stay black, and the cross on its turret white
+    'assets/models/tank/panzer-ii/model.glb': {'Material.001': from_afar(GREY), 'Material.002': from_afar(GREY),
+                                               'Material.004': TRACK},
+    # the second lowpoly Panzer II in Dunkelgrau, not its author's blue grey, its tracks in steel
+    'assets/models/tank/panzer-ii-lowpoly-2/model.glb': {'Base': from_afar(GREY), 'Tracks': TRACK},
+    # the second lowpoly Tiger I, white in one material, in the Dunkelgrau of the first Tigers
+    'assets/models/tank/tiger-i-lowpoly-2/model.glb': {'Scene_-_Root': from_afar(GREY)},
+    # the B-17, its upper surfaces Olive Drab and its lower ones Neutral Gray, where the model has its green and its
+    # light grey
+    'assets/models/aircraft/boeing-b-17-flying-fortress/model.glb': {'Green_Medium': from_afar(OLIVE_DRAB),
+                                                                     'Medium_Gray': from_afar(NEUTRAL_GRAY)},
     # the Italian 65/17 mountain gun from a print STL, one material, in the grey-green of Italian armour
     'assets/models/weapon/cannon/cannone-65-17/model.glb': {'paint': from_afar(ITALIAN_GREY_GREEN)},
     # the German light field howitzer of 1942, in Dunkelgelb as made from 1943, and the Soviet 50 mm company mortar

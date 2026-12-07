@@ -3,6 +3,7 @@ import { Group } from 'three'
 import Stage3D from '../Stage3D.js'
 import Dummy from '../Dummy.js'
 import { playerControls } from '../playerControls.js'
+import * as flyingFortressModule from '/core3d/aircraft/derived/FlyingFortress.js'
 import * as liberatorModule from '/core3d/aircraft/derived/Liberator.js'
 import * as mitchellModule from '/core3d/aircraft/derived/Mitchell.js'
 import { mitchellLooks } from '/core3d/actor/aircraft/bomberLooks.js'
@@ -22,7 +23,7 @@ import makeWarplane from '/core3d/actor/aircraft/makeWarplane.js'
 import makeInterceptor from '/core3d/actor/aircraft/makeInterceptor.js'
 import ProjectilesModel from '/core3d/actor/ProjectilesModel.js'
 import BuildingModel from '/core3d/actor/buildings/BuildingModel.js'
-import { towerModel } from '/core3d/actor/buildings/buildingModels.js'
+import { towerLowpolyModel, towerModel } from '/core3d/actor/buildings/buildingModels.js'
 import { modelSize } from '/core3d/actor/characters/CharacterModel.js'
 import makeCharacter from '/core3d/actor/characters/makeCharacter.js'
 import * as cannonModule from '/core3d/actor/derived/Cannon.js'
@@ -142,10 +143,10 @@ const bomber = (plane, looks) => async(stage, _way, look) => {
   return body
 }
 
-/** The tower in the middle with its gun on top, firing at an unseen stand-in beside it that never falls. */
-const gunTower = async stage => {
-  await requestModels([towerModel], { parallelAnimations: true })
-  const mesh = loadedModel(towerModel)
+/** The tower of `model` in the middle with its gun on top, firing at an unseen stand-in beside it that never falls. */
+const gunTower = model => async stage => {
+  await requestModels([model], { parallelAnimations: true })
+  const mesh = loadedModel(model)
   const size = modelSize(mesh)
   const body = new towerModule.default({ clock: stage.session.clock, size, y: size.height / 2 })
   body.targets.push(new Dummy({ x: body.x + size.height * .6, y: body.muzzle.y * .85, z: body.z }))
@@ -163,6 +164,8 @@ const pooledGames = { 'bf-109-e3': 'ostrelj', 'bf-109-lowpoly': 'ratweek' }
 const pooledBombers = new Set(['ju-88', 'b-25-lowpoly', 'he-111-lowpoly', 'ju-87-lowpoly', 'he-70', 'do-17', 'c-47'])
 
 export const aircraft = [
+  { id: 'bombarder-b-17-3d', name: 'B-17 Flying Fortress', game: gameTitles('ratweek'), block: warplaneModule, stage: Stage3D,
+    create: bomber(flyingFortressModule), bomber: true },
   { id: 'bombarder-b-24-3d', name: 'B-24 Liberator', game: gameTitles('ratweek'), block: warplaneModule, stage: Stage3D,
     looks: [{ id: 'pixel-art', name: 'Pixel art', value: true }, { id: 'original', name: 'Osnovna' }],
     create: bomber(liberatorModule, liberatorLooks), bomber: true },
@@ -235,6 +238,8 @@ export const artillery = [
 ]
 
 export const towers = [
-  { id: 'kula-3d', name: 'Topovska kula', game: gameTitles('ratweek', 'rajlovac'), block: towerModule, stage: Stage3D, create: gunTower,
+  { id: 'kula-3d', name: 'Topovska kula', game: gameTitles('ratweek', 'rajlovac'), block: towerModule, stage: Stage3D, create: gunTower(towerModel),
+    catalogGroup: ['Scenografija', 'Zgrade'] },
+  { id: 'kula-lowpoly-3d', name: 'Topovska kula lowpoly', game: 'Zajednička biblioteka', block: towerModule, stage: Stage3D, create: gunTower(towerLowpolyModel),
     catalogGroup: ['Scenografija', 'Zgrade'] },
 ]
