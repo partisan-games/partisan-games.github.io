@@ -199,7 +199,11 @@ Odbrana iz prvog lica u crkvenom dvorištu u Drvaru, 25. maja 1944 ([činjenice]
 
 **Okvir:** savezničko vazduhoplovstvo i partizani zajedno napadaju nemačke saobraćajnice u septembru 1944 ([činjenice](ISTORIJA.md#dolina-morave-septembar-1944--polazište-za-operation-ratweek)). Igrač bira samo bombarder: B-24 ili B-25, koji su leteli nad Jugoslavijom 1944; Lancaster nije, jer nad Jugoslavijom nije leteo (vlasnik). Nemački lovac Bf 109 je izbor igre.
 
-**Teren:** let prati prugu Beograd–Solun dolinom Južne Morave, istu u svakoj igri: reljef, reka, pruga sa mostovima, gradovi sa stanicama i fabrike. Poen donose srušena fabrika, most i voz; srušena kuća oduzima poen, a stanica i kula se ne računaju.
+**Cilj:** samo dva ishoda, pad aviona ili 500 poena; do tada se leti bez kraja, a uništen objekat pokaže svoje poene iznad sebe. Poeni: voz u bekstvu 60, fabrika 50, most 40, voz 30, lovac 25, Flakvierling 20, kula 15, vojnik 5, kuća civila −20. Igra mora biti igriva i na mobilnom (vlasnik).
+
+**Teren:** let prati prugu dolinom nalik Južnoj Moravi, unapred osmišljen niz od 5 km koji se ponavlja: ravnica sa stanicom, klisura sa rekom i mostovima (mostovi samo tu), selo uz fabriku, voz koji beži ka tunelu, ravnica sa selom; seme igre menja samo detalje. Objekti dolaze u paketima; selo obično stoji odvojeno od vojnih ciljeva, a ponekad namerno uz njih (vlasnik).
+
+**Težina** (vlasnik): svaka dva kilometra dodaju po jednog vojnika, najviše 6 po kilometru; lovac prvi put posle 40 s, pa svaki sledeći 2 s ranije po kilometru, najranije 12 s. Kule, vojnici i Flakvierling nanose upola štete svog metka i pucaju za preletelim avionom upola kraće; Flakvierling stoji samo kod stanice, dvostruko veći u krugu džakova, da se vidi. Bombarder se dimi tek na 60% energije.
 
 **Kamera:** jedna, bez izbora: iza aviona i malo ispod njega, pa mu se vidi donja strana; narandžast krug na tlu pokazuje gde bi raketa udarila.
 

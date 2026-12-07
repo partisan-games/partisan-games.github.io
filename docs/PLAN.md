@@ -12,10 +12,9 @@ Redosled: prvo ono od čega drugo zavisi ili što menja iste fajlove, da se svak
 | 4 | [IG-42](#ig-42) | Bihać Republic: avantura, igrač traži zasedanje AVNOJ-a, usput sreće Tita, završava u rekonstruisanoj dvorani | Claude | 📋 TODO |
 | 5 | [IG-44](#ig-44) | Physics-vehicle postaje „Zaplenjeni Kübelwagen”: zaseda, pa poruka štabu pre isteka vremena | Claude | 📋 TODO |
 | 6 | [IG-43](#ig-43) | Spomenici kao virtuelni muzej na otvorenom: raspored, novi spomenici, kretanje i pasoš posetioca | Claude | 📋 TODO |
-| 7 | [IG-54](#ig-54) | Opis porekla na jugoslovenskom ratištu za modele u katalogu koji ga nemaju | Claude | 📋 TODO |
-| 8 | [IG-55](#ig-55) | Kraljevo: tenk gura olupine kamiona | Claude | 📋 TODO |
-| 9 | [IG-56](#ig-56) | Ratweek: jasan cilj, bodovanje i uputstvo igraču | Claude | 🔄 In progress |
-| 10 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
+| 7 | [IG-55](#ig-55) | Kraljevo: tenk gura olupine kamiona | Claude | 📋 TODO |
+| 8 | [IG-56](#ig-56) | Ratweek: jasan cilj, bodovanje i uputstvo igraču | Claude | 🔄 In progress |
+| 9 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
 
 <a id="todo"></a>
 ## TODO
@@ -53,7 +52,6 @@ Igre iznad 5 MB pre Starta čekaju i modele koji se vide tek kasnije. Animacije 
 Pre novih igara, posle olakšanja i učitavanja po potrebi, jer ti poslovi menjaju zajednički kod koji se proverava.
 
 - [ ] Claude: pregledati zajednički kod (`core/`, `core3d/`, `ui/`, `catalog/`) prema [ARHITEKTURA](ARHITEKTURA.md): da li se dokument i kod slažu, dupliran kod na tri i više mesta, mrtav kod, delovi koji rade dva posla, preskočeni ili zastareli testovi, izuzeci u ESLint-u.
-- [x] Claude: likovi koji nose istu kapu nose je kao zajednički dodatak (vlasnik), kao Peko i pop Vlado partizansku kapu u svojoj varijaciji, a ne kao deo svog modela.
 - [ ] Claude: ono što jasno proizlazi iz pravila ispraviti odmah, sa testovima po [TESTING](TESTING.md); veće prepravke upisati kao zasebne stavke ovog plana, sa razlogom i cenom.
 - [ ] Gotovo kad: ARHITEKTURA opisuje stvarni kod, `npm run verify` prolazi, a spisak preostalog duga je u planu.
 
@@ -112,15 +110,6 @@ Scena iz grupe Others na naslovnoj ([scena](../scenes/spomeniks/)) postaje virtu
 - [ ] Claude: ambijent svakog platoa (drveće, kamen, trava, magla) i animacije (ptice, oblaci, straža).
 - [ ] Claude: dugme koje menja dan i noć; noću spomenike osvetljavaju reflektori odozdo, a nebo ima zvezde.
 
-<a id="ig-54"></a>
-### IG-54 · Opisi modela bez zapisa
-
-Info u katalogu prikazuje uvod iz `description` zapisa u [modelStatistics](../core/gameplay/modelStatistics.js); ovi modeli zapis nemaju ili ga ne koriste, pa nemaju ni opis.
-
-- [x] Claude: zapis sa opisom porekla za 3D vozila iz [ww2Vehicles](../core3d/actor/derived/ww2Vehicles.js): Panzer 38(t), Panzer III, Panzer III teški, Panzer IV, Panzer I, Renault R35, Toldi, L3, Semovente L40, Semovente M42, Zrínyi II, oba Stuarta, oba T-34-85, Panhard 178, Sd.Kfz. 250, 232 i 263, BA-64, Kettenkrad, Kübelwagen, Schwimmwagen, VW 82E, oba Forda, GAZ-AAA, Sanitetski Blitz, ZIS-5 i Katjuša.
-- [x] Claude: potvrditi izvorima jugoslovensku ulogu za modele koji sada imaju samo „čiji je”: Hummel, Marder II, Elefant, Sd.Kfz. 222, Puma, BP-42, Opel Blitz, Fiat 618, Horch, BMW R75, Zündapp, BMW R12, IMAM Ro.57, MFP, Vorpostenboot, Flak 38, Flak 18, Flak 36, PaK 38 i Schneider 155.
-- [x] Gotovo kad: svaki model u katalogu sa podacima u Info ima i uvod o poreklu.
-
 <a id="ig-55"></a>
 ### IG-55 · Kraljevo: olupine kamiona se guraju
 
@@ -132,18 +121,10 @@ Olupine kamiona na putu su sada nepomične prepreke ([kraljevo.js](../scenes/kra
 <a id="ig-56"></a>
 ### IG-56 · Ratweek: cilj, bodovi i uputstvo
 
-Igra ima samo dva ishoda: pad aviona ili 500 poena; do tada se leti bez kraja nad proceduralno generisanim nivoom, a svaki uništen bitan objekat igraču vidljivo pokaže koliko je poena doneo. Mora biti igriva i na mobilnom (vlasnik, 2026-12-07).
+Urađeno po odlukama u [KONTEKST](KONTEKST.md#operation-ratweek); ostaje provera u igri.
 
-- [x] Bodovanje u [Main](../scenes/ratweek/Main.js) (vlasnik, 2026-12-07): fabrika 50, voz u bekstvu 60, most 40, voz 30, lovac 25, Flakvierling 20, kula 15, vojnik 5, kuća civila −20; pobeda na 500, bez vremenske granice; uvod i poruka u letu „Score 500 points.” u [texts](../scenes/texts.js).
-- [x] Paketi (vlasnik, 2026-12-07): selo (kuće, negativni poeni); most (most, kula, 2–3 vojnika); stanica (vozovi, kule, Flakvierling); fabrika (fabrika, kule); voz u bekstvu ka tunelu, sporiji od aviona, ali sa tunelom blizu, pa ako uđe, poeni su izgubljeni; ulaz tunela u brdo je novi model. Selo obično stoji odvojeno od vojnih ciljeva, a ponekad namerno blizu njih radi otežanja. Svaka dva kilometra paketima dodaju po jednog vojnika. Flakvierling stoji samo kod stanice, dvostruko veći u krugu džakova da se vidi, sa upola manjom štetom (vlasnik, 2026-12-07).
-- [x] Lakša igra (vlasnik, 2026-12-07): kule i vojnici nanose upola manju štetu, a kad ih avion preleti pucaju za njim upola kraće; prvi lovac dolazi posle 40 s.
-- [x] Lovci (vlasnik, 2026-12-07): sledeći dolazi 2 s ranije za svaki pređeni km, najranije 12 s posle prethodnog.
-- [x] Trasa bez kraja, unapred osmišljena (vlasnik, 2026-12-07): [route.js](../scenes/ratweek/route.js) ponavlja niz od 5 km (ravnica sa stanicom, klisura sa rekom i mostovima, selo uz fabriku, voz u bekstvu ka tunelu, ravnica sa selom), a seme igre bira samo detalje; svaka dva kilometra dodaju po jednog vojnika, najviše 6 po kilometru.
-- [x] Voz u bekstvu: na četvrtom kilometru niza voz kreće 250 m pred tunel brzinom 22 m/s (avion 40), tunel je kameni ulaz u kodu pod ogrankom brda; pogođen donosi 60, a u tunelu nestaje bez poena.
-- [x] Tlo: svaki komad zemlje dobija sopstvenu sliku nacrtanu po svojoj ruti ([groundPaint](../scenes/ratweek/groundPaint.js), oko 7 ms po komadu), a velika slika od 408 KB i njen skript su uklonjeni.
-- [x] Znak poena: [ScoreMark](../scenes/ratweek/ScoreMark.js), „+N” ili crveno „−N” iznad uništenog objekta, iste veličine na svakom ekranu, diže se i bledi za sekundu.
 - [ ] Claude: provera u igri (na vlasnikov znak): izgled tla, tunela i oznake poena, i da li je voz u bekstvu stigljiv.
-- [x] Gotovo kad: unit testovi pokazuju da isto seme daje istu trasu i da se trasa pravi i posle 50 km bez preklapanja objekata; da uništen objekat donosi poene iz tablice i diže svoj znak; i da kasniji odsečci imaju jaču odbranu i češće lovce.
+- [ ] Gotovo kad: vlasnik odigra let i potvrdi cilj, težinu i izgled.
 
 <a id="tz-01"></a>
 ### TZ-01 · Merenje težine nivoa botom
