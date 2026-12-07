@@ -1,6 +1,7 @@
 import Body from '../Body.js'
 import { advanceCrash, placeWreck } from './wreck.js'
 import { toughness } from '../../durability.js'
+import { modelStatistics } from '../../modelStatistics.js'
 import { landing, mayEnter, parked } from './planeStates.js'
 
 /**
@@ -27,6 +28,7 @@ const states = {
 export default class Scout extends Body {
   constructor({ groundAt = () => 0, onCrash = () => {}, ...rest } = {}) {
     super({ size: scout.size, ...toughness('lightPlane'), initial: 'move', ...rest, states, wreckState: true })
+    this.physical = modelStatistics.storch
     Object.assign(this, { groundAt, onCrash })
     this.crashed = false
   }

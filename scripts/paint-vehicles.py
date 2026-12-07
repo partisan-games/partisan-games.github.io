@@ -55,9 +55,8 @@ LOCOMOTIVE_BLACK = [.12, .12, .12]
 LOCOMOTIVE_RED = [.655, .161, .125]
 # RLM 71 Dunkelgrün, the upper green of German aircraft in April 1941, the shade model makers paint it, an approximation
 RLM_71 = [.28, .31, .22]
-# the khaki green of the Potez 25 of the Yugoslav air force, which no source found gives: after the French kaki of
-# the type, until a source is found (owner), an approximation
-KAKI = [.36, .36, .25]
+# the olive green sampled from the owner's Potez 25A2 model photo; a visual reference, not a historical paint source
+POTEZ_25_GREEN = [.405, .384, .224]
 # the dark green base of the Hungarian three-tone camouflage of 1941, the shade model makers paint it, an approximation
 HUNGARIAN_GREEN = [.27, .30, .20]
 # the grey-green of Italian armour in the Balkans in 1941, the shade model makers paint it, an approximation
@@ -65,6 +64,8 @@ ITALIAN_GREY_GREEN = [.38, .40, .33]
 # the sand yellow base of the Semovente M42 in German hands, over which its camouflage came (Tamiya's painting guide,
 # tamiya.com/products/37029_painting), the shade model makers paint it, an approximation
 ITALIAN_SAND = [.70, .60, .42]
+# the yellow wing tips of the owner's Potez 25A2 model photo, a visual reference rather than a historical paint source
+POTEZ_25_YELLOW = [.9, .74, .2]
 # the black of weapons and small fittings
 BLACK = [.06, .06, .06]
 
@@ -600,8 +601,10 @@ GLB_COLOURS = {
                                                               'wheel': from_afar(LOCOMOTIVE_RED)},
     # the Hs 123 from a print STL, one material, in its upper green all over
     'assets/models/aircraft/henschel-hs-123/model.glb': {'paint': from_afar(RLM_71)},
-    # the Potez 25 from a print STL, one material, khaki all over
-    'assets/models/aircraft/potez-25/model.glb': {'paint': from_afar(KAKI)},
+    # the Potez 25 from a print STL, olive green with rubber tyres, black guns and propeller, yellow wing tips
+    'assets/models/aircraft/potez-25/model.glb': {'paint': from_afar(POTEZ_25_GREEN), 'tyre': RUBBER,
+                                                  'gun': BLACK, 'propeller': BLACK,
+                                                  'wingtip': from_afar(POTEZ_25_YELLOW)},
     # the Kettenkrad from a print STL, in Dunkelgrau as fielded against the Partisans before 1943, its running gear steel
     # and its front tyre rubber
     'assets/models/vehicle/kettenkrad/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'tyre': RUBBER},

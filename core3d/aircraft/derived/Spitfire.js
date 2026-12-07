@@ -1,4 +1,5 @@
 import { spitfireVc } from './ww2Aircraft.js'
+import { modelStatistics } from '/core/gameplay/modelStatistics.js'
 
 // the model has its nose along +z; turned, it faces ahead, as the game flies it; its height, propeller and all, makes
 // its wingspan the real 11.23 m
@@ -9,4 +10,5 @@ export const models = [body]
 
 /** How it looks, for a warplane made of a body and its model, and what it really was: a Supermarine Spitfire Mk Vc. */
 export const description = { model: body, propellerNames: ['Object001'],
+  physical: modelStatistics['spitfire-vc'],
   ...spitfireVc({ ahead: 3.97, up: .93, side: 2.25 }, { ahead: 3.15, up: .95 }) }

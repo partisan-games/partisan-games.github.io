@@ -11,6 +11,7 @@ import { aircraftRoundArt } from '/core/actor/projectiles/BulletSprite.js'
 import { topProjection } from '/core/actor/projection.js'
 import { fighterBomberPlane, enemyAircraftSize } from '/core/actor/aircraft/fighterBomberPlanes.js'
 import { modelPerformance } from '/core/gameplay/modelPerformance.js'
+import { modelStatistics } from '/core/gameplay/modelStatistics.js'
 import scales from '../scales.js'
 import { flightInPlace } from './helpers.js'
 
@@ -38,7 +39,8 @@ const player = aircraftId => stage => {
 
 /** An enemy plane in the middle with its nose down, drawn as picture `src`; its rounds fly at the stand-in. */
 const enemyPlane = type => (stage, way, src = attackPlaneImages[type][0]) => {
-  const body = new AttackPlane({ kind: { ...attackPlaneModule.attackPlaneKinds[type], size: enemyAircraftSize(src) },
+  const physical = src === attackPlaneImages.fighter[0] ? modelStatistics['bf-109'] : undefined
+  const body = new AttackPlane({ kind: { ...attackPlaneModule.attackPlaneKinds[type], size: enemyAircraftSize(src), physical },
     ...at(stage, .5), clock: stage.session.clock })
   body.setState('idle')
   flightInPlace(stage, body, { move: () => body.kind.speed })

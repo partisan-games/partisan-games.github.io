@@ -8,6 +8,6 @@ Dvokraka elisa je poseban čvor `Propeller_1`:
 python -B scripts/glb-pieces-apart.py assets/models/aircraft/potez-25/model.glb Propeller -40,25,164.2:40,110,171
 ```
 
-Ceo avion je kaki zelen ([paint-vehicles.py](../../../../scripts/paint-vehicles.py)). Nijedan nađen izvor ne daje boju jugoslovenskih ni hrvatskih Poteza, pa ostaje kaki zelen dok se izvor ne nađe (vlasnik); verovatan izvor je knjiga *Yugoslav Fighter Colours 1918–1941* (MMP), koja obrađuje i Potez 25 A2. Iz istog razloga nema oznaka. Posle toga dolaze senke u uglovima i Draco.
+Avion je maslinastozelen, nijansa `#726D47` uzeta je sa fotografije Poteza 25A2, makete Danijela Frke iz 2023. godine ([uzor](https://i.postimg.cc/kGzcmySL/IMG-35d68ca1bbf634587bcf25977341d891-V.jpg), SHA-256 `b472540aef466e9923baad8614a612f5ba5ee30848afdb009b857cb3f2c8d438`). Točkovi imaju crne gumene pneumatike i maslinaste felne, dva fiksna mitraljeza su tamna, propeler je crn, a krajevi sva četiri krila žuti. Materijali `tyre`, `gun`, `propeller` i `wingtip` izdvojeni su na postojećim površinama u [modelu](model.glb) pomoću [paint-potez-materials.py](../../../../scripts/paint-potez-materials.py), bojama iz [paint-vehicles.py](../../../../scripts/paint-vehicles.py). Fotografija je likovni uzor, ne istorijski dokaz boje Poteza.
 
-Fajl ima 114 KB. Nos mu je ka +z. U [bazenu aviona](../../../../core3d/aircraft/derived/ww2Aircraft.js) ima pravi raspon krila, 14,14 m. Naoružanje je u [NAORUZANJE-AVIONA](../../../../docs/NAORUZANJE-AVIONA.md). U katalogu je među avionima.
+Fajl ima 207 KB. Nos mu je ka +z. U [bazenu aviona](../../../../core3d/aircraft/derived/ww2Aircraft.js) ima pravi raspon krila, 14,14 m. Naoružanje je u [NAORUZANJE-AVIONA](../../../../docs/NAORUZANJE-AVIONA.md). U katalogu je među avionima.

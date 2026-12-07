@@ -72,6 +72,7 @@ export default class FighterBomber extends Body {
   /** Becomes a model with `performance`: full energy of its own, its bombs and its bullets' damage. */
   equip(performance) {
     this.performance = { ...plainPerformance, ...performance }
+    this.physical = this.performance.physical
     this.health = new Health({ maximum: this.performance.health })
     this.bombs = this.performance.bombs
     this.bulletDamage.min = this.bulletDamage.max = hits.machineGun.damage * this.performance.firepower

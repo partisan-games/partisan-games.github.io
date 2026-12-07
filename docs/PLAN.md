@@ -28,14 +28,12 @@ Izmereno stanje po scenama, proverene mere i ono što se ne isplati su u [OPTIMI
 
 **Crtanje**, od najtežeg kadra:
 
-- [ ] Claude: vozila do 10.000 trouglova (vlasnik), bez skrivenih strana pa decimacijom do granice oblika ([OBRADA-3D](OBRADA-3D.md#smanjenje-trouglova)); iznad su oklopna BR 57 (40.000), T3, Sd.Kfz. 232 i 263 (po 20.000), Kettenkrad (18.000), Panzer IV, Semovente M42 i Toldi (po 15.000) i Somua S35 (12.000); za sve njih decimacija gotovog modela niže vidno menja oblik (README svakog).
 - [ ] Claude: tehnike za daleke modele koje industrija koristi, uz 2D u 3D (vlasnik), popisane su i ocenjene u [Daleki modeli](OPTIMIZACIJA.md#daleki-modeli); ostaje da se za svaku primenjenu izmeri dobitak u trouglovima i uporede snimci, a mere upišu tamo. Stavke ispod su njeni prvi slučajevi.
 - [ ] Claude: daleki likovi kao 2D slike okrenute ka kameri, kao padobranci u [Drvaru](../core3d/actor/soldiers/ParachutistSprite.js), a 3D model tek izbliza; slike se ne crtaju ručno, nego snimaju iz samog 3D modela iz nekoliko uglova, a prikazuje se ona najbliža uglu pod kojim ga igrač gleda (vlasnik); može biti najveća ušteda u scenama sa mnogo ljudi.
 - [ ] Claude: `THREE.LOD` za daleke zgrade, vozila i avione gde kadar i dalje prelazi 100.000 trouglova, sa prostijim modelom ili slikom u daljini.
 
 **Uslovne mere:**
 
-- [ ] Claude, ako se dobitak izmeri na HTTP/2, kao na GitHub Pages: `modulepreload` spisak po sceni, napravljen skriptom iz grafa uvoza; na HTTP/1.1 nije pomogao.
 - [ ] Claude, ako merenje na telefonu pokaže manjak memorije ili seckanje: KTX2/Basis teksture (`KTX2Loader`, `toktx`), koje smanjuju memoriju grafičke kartice 4–8 puta, ali ne i preuzimanje.
 
 - [ ] Gotovo kad: `npm run load-size` pokazuje najviše 5 MB pre Starta za svaku igru sa naslovne osim Crvenog krsta, probe pokazuje najviše 100.000 trouglova u najtežem kadru svake 3D igre sa `--touch`, a scene i dalje izgledaju isto.
@@ -119,9 +117,6 @@ Scena iz grupe Others na naslovnoj ([scena](../scenes/spomeniks/)) postaje virtu
 Info u katalogu prikazuje uvod iz `description` zapisa u [modelStatistics](../core/gameplay/modelStatistics.js); ovi modeli zapis nemaju ili ga ne koriste, pa nemaju ni opis.
 
 - [ ] Claude: zapis sa opisom porekla za 3D vozila iz [ww2Vehicles](../core3d/actor/derived/ww2Vehicles.js): Panzer 38(t), Panzer III, Panzer III teški, Panzer IV, Panzer I, Renault R35, Toldi, L3, Semovente L40, Semovente M42, Zrínyi II, oba Stuarta, oba T-34-85, Panhard 178, Sd.Kfz. 250, 232 i 263, BA-64, Kettenkrad, Kübelwagen, Schwimmwagen, VW 82E, oba Forda, GAZ-AAA, Sanitetski Blitz, ZIS-5 i Katjuša.
-- [ ] Claude: zapis sa opisom za 3D avione iz [ww2Aircraft](../core3d/aircraft/derived/ww2Aircraft.js): P-51, P-38, Jak-9, Ju 88 i Hs 123.
-- [ ] Claude: zapis sa opisom za 2D: Bf 109 iz [Fighter](../core/gameplay/bodies/aircraft/Fighter.js), [AttackPlane](../core/gameplay/bodies/aircraft/AttackPlane.js), legionTruck, tank i voz iz [Vehicle](../core/gameplay/bodies/vehicles/Vehicle.js).
-- [ ] Claude: povezati postojeće zapise: Spitfire, Hurricane, Breguet, Jak-1b i Il-2 u Visu ([FighterBomber](../core/gameplay/bodies/aircraft/FighterBomber.js) ne čuva `physical`), Potez i Spitfire iz [Potez](../core/gameplay/bodies/aircraft/Potez.js), Storch iz [Scout](../core/gameplay/bodies/aircraft/Scout.js), 3D Spitfire (zapis je za Mk Vb, model Mk Vc) i topovi, kojima Gun nema `physical`.
 - [ ] Claude: potvrditi izvorima jugoslovensku ulogu za modele koji sada imaju samo „čiji je”: Hummel, Marder II, Elefant, Sd.Kfz. 222, Puma, BP-42, Opel Blitz, Fiat 618, Horch, BMW R75, Zündapp, BMW R12, IMAM Ro.57, MFP, Vorpostenboot, Flak 38, Flak 18, Flak 36, PaK 38 i Schneider 155.
 - [ ] Gotovo kad: svaki model u katalogu sa podacima u Info ima i uvod o poreklu.
 

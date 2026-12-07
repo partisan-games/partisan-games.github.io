@@ -50,6 +50,7 @@ export default class AttackPlane extends Body {
     distanceScale = 1, onBulletHit, ...rest } = {}) {
     super({ size: kind.size, health: kind.health, bulletShare: kind.bulletShare, yaw: -Math.PI / 2, initial: 'move', ...rest, states })
     Object.assign(this, { kind, targets, canFire, random, distanceScale })
+    this.physical = kind.physical
     this.aim = null
     this.gunIndex = 0
     this.reload = new Cooldown({ seconds: kind.fire.interval, clock })

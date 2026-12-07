@@ -9,9 +9,9 @@ import { toughness } from '../../durability.js'
  */
 export const vehicleKinds = {
   truck: { size: { length: 6.65, height: 2.87, width: 1.71 }, ...toughness('truck'), speed: 4.5, physical: modelStatistics['opel-blitz'] },
-  legionTruck: { size: { length: 6.99, height: 2.87, width: 1.71 }, ...toughness('truck'), speed: 4.5 },
-  tank: { size: { length: 7.26, height: 3.36, width: 2.14 }, ...toughness('mediumTank'), speed: 1.29 },
-  train: { size: { length: 12.29, height: 4.82, width: 2.21 }, ...toughness('armoredTrain'), speed: 1.29 },
+  legionTruck: { size: { length: 6.99, height: 2.87, width: 1.71 }, ...toughness('truck'), speed: 4.5, physical: modelStatistics['opel-blitz'] },
+  tank: { size: { length: 7.26, height: 3.36, width: 2.14 }, ...toughness('mediumTank'), speed: 1.29, physical: modelStatistics.hummel },
+  train: { size: { length: 12.29, height: 4.82, width: 2.21 }, ...toughness('armoredTrain'), speed: 1.29, physical: modelStatistics['bp-42'] },
 }
 
 const stand = vehicle => {

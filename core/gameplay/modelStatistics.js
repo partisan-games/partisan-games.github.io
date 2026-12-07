@@ -1,4 +1,7 @@
 const wiki = 'https://en.wikipedia.org/wiki/'
+const spitfire = { size: { length: 9.12, height: 3.86, width: 11.23 }, sizeSource: 'https://www.aeronautica.difesa.it/en/2023/05/26/spitfire-v-ix/',
+  name: 'Spitfire Mk Vb', description: 'Britanski lovac; na njemu je od 1944. letela jugoslovenska eskadrila RAF-a.', group: 'aircraft', crew: '1',
+  source: wiki + 'Supermarine_Spitfire_(early_Merlin-powered_variants)', warThunder: { durability: 2028 } }
 
 /**
  * Real reference values of the machines, separate from game health and damage, shown on /pages/statistike.html and in
@@ -91,9 +94,8 @@ export const modelStatistics = {
   'imam-ro57': { name: 'IMAM Ro.57 bis', description: 'Italijanski lovac-bombarder.', group: 'aircraft', unladenMassKg: 3490, speedKmh: 466, engines: 2, powerHp: 840,
     armament: '2 × 12,7 mm Breda-SAFAT; do 1.000 kg bombi', crew: '1', source: wiki + 'IMAM_Ro.57' },
   storch: { name: 'Fieseler Storch', description: 'Nemački laki avion za vezu; partizani su do kraja rata zaplenili osam.', group: 'aircraft', armament: '1 × MG 15', crew: '2', source: wiki + 'Fieseler_Fi_156_Storch' },
-  spitfire: { size: { length: 9.12, height: 3.86, width: 11.23 }, sizeSource: 'https://www.aeronautica.difesa.it/en/2023/05/26/spitfire-v-ix/',
-    name: 'Spitfire Mk Vb', description: 'Britanski lovac; na njemu je od 1944. letela jugoslovenska eskadrila RAF-a.', group: 'aircraft', crew: '1', source: wiki + 'Supermarine_Spitfire_(early_Merlin-powered_variants)',
-    warThunder: { durability: 2028 } },
+  spitfire,
+  'spitfire-vc': { ...spitfire, name: 'Spitfire Mk Vc' },
   hurricane: { size: { length: 9.84, height: 4, width: 12.19 }, sizeSource: 'https://www.baesystems.com/heritage/page/hawker-hurricane',
     name: 'Hurricane Mk IV', description: 'Britanski lovac; na njemu je 1944. počela jugoslovenska eskadrila RAF-a.', group: 'aircraft', powerHp: 1185, armament: '4 × 20 mm Hispano; 2 × 250 lb bombi', crew: '1',
     source: wiki + 'Hawker_Hurricane', warThunder: { speedKmh: 527, unladenMassKg: 2873, durability: 2289 },
@@ -130,6 +132,16 @@ export const modelStatistics = {
   'b-25': { name: 'B-25J', description: 'Američki srednji bombarder; saveznici su njime 1944. gađali nemačke ciljeve u Jugoslaviji.', group: 'aircraft', massKg: 8836, speedKmh: 438, powerHp: 1700, engines: 2,
     armament: '12 × 12,7 mm M2 Browning; 1.360 kg bombi', crew: '6', structure: 'aircraft', basis: 'B-25J, empty weight',
     source: wiki + 'North_American_B-25_Mitchell' },
+  'p-51': { name: 'P-51 Mustang', description: 'Američki lovac-bombarder; RAF 213. eskadrila napadala je njime nemački transport kod Doboja 1944.', group: 'aircraft',
+    source: 'https://film.iwmcollections.org.uk/record/35536' },
+  'p-38': { name: 'P-38 Lightning', description: 'Američki dvomotorni lovac; američki P-38 napadali su nemačke kolone na jugu Srbije 7. novembra 1944, kada je došlo do sukoba sa sovjetskim lovcima.', group: 'aircraft',
+    source: 'https://www.odbrana.mod.gov.rs/odbrana/59/059%20Odbrana.pdf#page=57' },
+  'yak-9': { name: 'Jak-9', description: 'Sovjetski lovac; dalekometni Yak-9DD iz Barija pratio je sovjetske transporte u podršci partizanima u Jugoslaviji od avgusta do novembra 1944.', group: 'aircraft',
+    source: 'https://www.rafmuseum.org.uk/documents/Research/RAF-Historical-Society-Journals/Journal_46_Seminar_N_Med_Ops_in_WW_II_Italy_Balkans_Greece.pdf#page=68' },
+  'ju-88': { name: 'Ju 88', description: 'Nemački bombarder; VIII vazdušni korpus koristio ga je u napadu na Jugoslaviju u aprilu 1941.', group: 'aircraft',
+    source: 'https://dokumen.pub/yugoslavia-and-greece-1940-1941.html' },
+  'hs-123': { name: 'Hs 123', description: 'Nemački jurišni dvokrilac; učestvovao je u napadu na Jugoslaviju 6. aprila 1941, pošto je njegova jedinica prebačena u Bugarsku.', group: 'aircraft',
+    source: 'https://www.historyofwar.org/articles/weapons_henschel_hs_123.html' },
   'ju-52': { name: 'Ju 52/3m g3e', description: 'Nemački transportni avion; iz njega su padobranci skočili na Drvar 1944.', group: 'aircraft', massKg: 5720, speedKmh: 265.5, powerHp: 680, engines: 3,
     armament: '2 × 7,92 mm MG 15; 500 kg bombi', crew: '2', structure: 'aircraft', basis: 'Ju 52/3m g3e, empty weight; speed at sea level',
     source: wiki + 'Junkers_Ju_52' },

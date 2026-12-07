@@ -8,10 +8,11 @@ import { toughness } from './durability.js'
  * fights as the plain one.
  */
 export const modelPerformance = {
-  spitfire: { speed: 1.1, ...toughness('fighter'), firepower: 1.2, bombs: 2 },
-  hurricane: { speed: 1, ...toughness('fighter'), firepower: 1.3, bombs: 4 },
-  breguet: { speed: .7, ...toughness('lightPlane'), firepower: .6, bombs: 5 },
-  yak: { speed: 1.15, ...toughness('fighter'), firepower: 1.1, bombs: 2 },
+  spitfire: { speed: 1.1, ...toughness('fighter'), firepower: 1.2, bombs: 2, physical: modelStatistics.spitfire },
+  hurricane: { speed: 1, ...toughness('fighter'), firepower: 1.3, bombs: 4, physical: modelStatistics.hurricane },
+  breguet: { speed: .7, ...toughness('lightPlane'), firepower: .6, bombs: 5, physical: modelStatistics.breguet },
+  yak: { speed: 1.15, ...toughness('fighter'), firepower: 1.1, bombs: 2, physical: modelStatistics.yak },
+  il2: { physical: modelStatistics.il2 },
   // Ratweek bombers, against the B-24: firepower from their guns, `bombRate` from their bomb loads, the light B-25
   // quicker to steer
   'b-24': { speed: 1, ...toughness('bomber'), firepower: 1, bombRate: 1 },

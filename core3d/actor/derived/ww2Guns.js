@@ -42,7 +42,8 @@ export const models = Object.values(guns).map(({ model }) => model)
 
 /** A gun as it stands ready to fire on the ground. */
 export default class Gun {
-  constructor(model) {
+  constructor(model, physical) {
     this.mesh = loadedModel(model).clone(true)
+    this.physical = physical
   }
 }

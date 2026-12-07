@@ -28,6 +28,7 @@ import GrenadeProp, * as grenadeModule from '/core3d/actor/GrenadeProp.js'
 import { grenadeModels } from '/core3d/actor/GrenadeModel.js'
 import WeaponProp, * as weaponPropModule from '/core3d/actor/WeaponProp.js'
 import { weaponStatistics } from '/core/gameplay/weaponStatistics.js'
+import { modelStatistics } from '/core/gameplay/modelStatistics.js'
 import Gun, * as gunModule from '/core3d/actor/derived/ww2Guns.js'
 import * as weapons from '/core3d/actor/weaponModels.js'
 import { inCatalog } from '../outOfWar.js'
@@ -293,7 +294,7 @@ const guns3d = Object.entries(gunModule.guns).map(([id, { name, model }]) => ({
   id, name, game: 'Katalog', block: gunModule, stage: Stage3D, catalogGroup: ['Artiljerija'],
   create: async stage => {
     await requestModels([model])
-    const block = new Gun(model)
+    const block = new Gun(model, modelStatistics[id])
     stage.add(block)
     return block
   },

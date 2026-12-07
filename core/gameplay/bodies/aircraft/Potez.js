@@ -7,6 +7,7 @@ import Bomb from '../projectiles/Bomb.js'
 import { turn } from '../../angles.js'
 import { advanceCrash, placeWreck, wreckImpact } from './wreck.js'
 import { mayEnter, touchdown } from './planeStates.js'
+import { modelStatistics } from '../../modelStatistics.js'
 
 /**
  * Airspeed in metres a second: at takeoff, the slowest and fastest flight, and the change a second of full throttle.
@@ -43,9 +44,9 @@ export const gun = { speed: 32.5 }
  */
 export const planeKinds = {
   potez25: { size: { length: 7.14, height: 3.09, width: 8.86 }, health: durability.lightPlane.health,
-    gun: { reload: .1, hit: hits.machineGun }, observer: true, restDepth: -3.09 / 2 },
+    gun: { reload: .1, hit: hits.machineGun }, observer: true, restDepth: -3.09 / 2, physical: modelStatistics.potez },
   spitfire: { size: { length: 9.12, height: 2.376, width: 11.23 }, health: durability.fighter.health,
-    gun: { reload: .25, hit: hits.cannon20 }, observer: false, restDepth: .1 },
+    gun: { reload: .25, hit: hits.cannon20 }, observer: false, restDepth: .1, physical: modelStatistics['spitfire-vc'] },
 }
 /**
  * The observer's twin gun fires back at fighters: its reach in metres, the widest angle off straight back and the
@@ -107,6 +108,7 @@ export default class Potez extends Body {
     ammo = plane.ammo, random = Math.random, view = null, ...rest } = {}) {
     super({ size: kind.size, health: kind.health, ...rest, states,
       initial: onGround ? 'parked' : 'move', wreckState: true })
+    this.physical = kind.physical
     Object.assign(this, { kind, groundAt, bounds, targets, fighters: kind.observer ? fighters : [], solids, canFire, sink })
     /** How high its engine takes it, in metres above the ground. */
     this.fullCeiling = ceiling

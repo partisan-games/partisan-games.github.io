@@ -312,8 +312,8 @@ const shotButtons = shots => shotNames
   .map(name => `<button class="catalog-shot" data-shot="${name}">${name}</button>`)
   .join('')
 
-/** The Info, folded at first, stays as the viewer left it while the panel is drawn anew. */
-let infoOpen = false
+/** The Info, open at first, stays as the viewer left it while the panel is drawn anew. */
+let infoOpen = true
 
 function drawPanel() {
   const { story, look, weapon, block, stage } = shown
@@ -335,7 +335,7 @@ function drawPanel() {
       ${stage.trianglesOf ? `<span class="catalog-triangles" title="Trouglovi">${number(stage.trianglesOf(block), 0)}</span>` : ''}
     </p>` : ''}
     <div class="catalog-actions catalog-capture">
-      <button data-picture title="Sačuvaj sliku prikaza (PNG)">SLIKAJ</button><button data-video aria-pressed="${isRecording()}" title="Snimi video prikaza (WebM); drugi klik ga čuva">VIDEO</button>
+      <button data-picture title="Sačuvaj sliku prikaza (PNG)">SLIKAJ</button><button data-video aria-pressed="${isRecording()}" title="Snimi video prikaza (WebM); drugi klik ga čuva">SNIMI</button>
       ${story.weapons || story.lookOptions || story.tuning ? `<button data-copy-character title="Kopiraj podešavanje lika" aria-label="Kopiraj podešavanje lika">${copyIcon}</button>` : ''}
     </div>
     ${story.looks || optionsWith(story, weapon).length ? lookButtons(story, look, weapon) : ''}
@@ -351,10 +351,10 @@ function drawPanel() {
         ${shotButtons(controls.shots)}
       </fieldset>` : ''}
     ${animationButtons(stage)}
-    ${isCombatBody(block) ? healthBar(block) : ''}
     ${infoSection([...stage.heightOf ? [['Visina', heightText(stage.heightOf(block))]] : [],
     ...blockStats(block, shownFirearm(story, look, weapon)),
     ...uniformRows(story, look, story.lookOptions?.map(chosenOf))], infoOpen, blockIntro(story, block))}
+    ${isCombatBody(block) ? healthBar(block) : ''}
   `
 }
 

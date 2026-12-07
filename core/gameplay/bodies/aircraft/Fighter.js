@@ -25,7 +25,7 @@ export const fighter = {
  * span, and the height of their drawn plane in flight.
  */
 export const fighterKinds = {
-  bf109: { size: { length: 6.82, height: 2.23, width: 7.07 } },
+  bf109: { size: { length: 6.82, height: 2.23, width: 7.07 }, physical: modelStatistics['bf-109'] },
   fiatCr42: { size: { length: 8.25, height: 3.585, width: 9.7 }, physical: modelStatistics['fiat-cr42'] },
   imamRo57: { size: { length: 8.83, height: 2.67, width: 12.5 }, physical: modelStatistics['imam-ro57'] },
 }
