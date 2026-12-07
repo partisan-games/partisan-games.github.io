@@ -116,9 +116,9 @@ Scena iz grupe Others na naslovnoj ([scena](../scenes/spomeniks/)) postaje virtu
 
 Info u katalogu prikazuje uvod iz `description` zapisa u [modelStatistics](../core/gameplay/modelStatistics.js); ovi modeli zapis nemaju ili ga ne koriste, pa nemaju ni opis.
 
-- [ ] Claude: zapis sa opisom porekla za 3D vozila iz [ww2Vehicles](../core3d/actor/derived/ww2Vehicles.js): Panzer 38(t), Panzer III, Panzer III teški, Panzer IV, Panzer I, Renault R35, Toldi, L3, Semovente L40, Semovente M42, Zrínyi II, oba Stuarta, oba T-34-85, Panhard 178, Sd.Kfz. 250, 232 i 263, BA-64, Kettenkrad, Kübelwagen, Schwimmwagen, VW 82E, oba Forda, GAZ-AAA, Sanitetski Blitz, ZIS-5 i Katjuša.
-- [ ] Claude: potvrditi izvorima jugoslovensku ulogu za modele koji sada imaju samo „čiji je”: Hummel, Marder II, Elefant, Sd.Kfz. 222, Puma, BP-42, Opel Blitz, Fiat 618, Horch, BMW R75, Zündapp, BMW R12, IMAM Ro.57, MFP, Vorpostenboot, Flak 38, Flak 18, Flak 36, PaK 38 i Schneider 155.
-- [ ] Gotovo kad: svaki model u katalogu sa podacima u Info ima i uvod o poreklu.
+- [x] Claude: zapis sa opisom porekla za 3D vozila iz [ww2Vehicles](../core3d/actor/derived/ww2Vehicles.js): Panzer 38(t), Panzer III, Panzer III teški, Panzer IV, Panzer I, Renault R35, Toldi, L3, Semovente L40, Semovente M42, Zrínyi II, oba Stuarta, oba T-34-85, Panhard 178, Sd.Kfz. 250, 232 i 263, BA-64, Kettenkrad, Kübelwagen, Schwimmwagen, VW 82E, oba Forda, GAZ-AAA, Sanitetski Blitz, ZIS-5 i Katjuša.
+- [x] Claude: potvrditi izvorima jugoslovensku ulogu za modele koji sada imaju samo „čiji je”: Hummel, Marder II, Elefant, Sd.Kfz. 222, Puma, BP-42, Opel Blitz, Fiat 618, Horch, BMW R75, Zündapp, BMW R12, IMAM Ro.57, MFP, Vorpostenboot, Flak 38, Flak 18, Flak 36, PaK 38 i Schneider 155.
+- [x] Gotovo kad: svaki model u katalogu sa podacima u Info ima i uvod o poreklu.
 
 <a id="ig-55"></a>
 ### IG-55 · Kraljevo: olupine kamiona se guraju
