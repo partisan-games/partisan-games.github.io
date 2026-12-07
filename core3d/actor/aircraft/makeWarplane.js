@@ -13,12 +13,12 @@ const belly = .2
  * finds the ground its wreck scorches, as the model takes it.
  */
 export default function makeWarplane({ model, propeller, propellerNames, discPropellers, physical, performance },
-  options = {}, { impactAt } = {}) {
+  options = {}, { impactAt, smokesBelow } = {}) {
   const mesh = loadedModel(model)
   // bombs leave from low in the fuselage, wherever the model has its origin
   const { min, max } = new Box3().setFromObject(mesh)
   const body = new Warplane({ size: modelSize(mesh), launchHeight: min.y + (max.y - min.y) * belly, performance, ...options })
   body.physical = physical
   return { body, model: new WarplaneModel(body, { mesh, propeller: propeller && loadedModel(propeller), propellerNames,
-    discPropellers: discPropellers && { ...discPropellers, mesh: loadedModel(discPropellers.model) }, impactAt }) }
+    discPropellers: discPropellers && { ...discPropellers, mesh: loadedModel(discPropellers.model) }, impactAt, smokesBelow }) }
 }

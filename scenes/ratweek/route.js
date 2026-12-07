@@ -2,80 +2,57 @@ import { clamp } from '/core/utils.js'
 import { freightEngine, wagons } from '/core3d/actor/derived/Train.js'
 
 /**
- * The stretch of the Belgrade–Salonika railway that the bomber follows up the valley of the South Morava, in metres:
- * `u` is the distance along the flight from where it begins, `x` the distance across the valley from its middle. It is
- * laid out after the valley, a plain, a gorge as at Grdelica and a plain again, with towns as Niš and Leskovac; it is
- * not a map ([ISTORIJA](../../docs/ISTORIJA.md#dolina-morave-septembar-1944--polazište-za-operation-ratweek)). The
- * whole of it is the same in every game.
+ * The railway that the bomber follows up a valley, in metres: `u` is the distance along the flight from where it
+ * begins, `x` the distance across the valley from its middle. It is laid out after the valley of the South Morava, its
+ * plains and gorges, with stations, factories and villages by the railway; it is not a map
+ * ([ISTORIJA](../../docs/ISTORIJA.md#dolina-morave-septembar-1944--polazište-za-operation-ratweek)). It goes on without
+ * end, made `segmentLength` metres at a time after the `chapter`; the seed of the game decides only the details, so
+ * the same seed lays the same route.
  */
+export const segmentLength = 1000
 
-/** The parts of the valley in order: where each begins, the half-width of its flat floor and the height of its hills. */
-export const reaches = [
-  { from: 0, floor: 260, hills: 38 },
-  { from: 2500, floor: 120, hills: 52 },
-  { from: 3700, floor: 250, hills: 40 },
+/** The valley of a segment: a plain or a gorge, its floor's half-width and hills' height. */
+const valleyKinds = { plain: { floor: [220, 270], hills: [34, 42] }, gorge: { floor: [115, 130], hills: [48, 54] } }
+
+/**
+ * The route is laid out ahead (owner, 2026-12-07): this run of segments, a kilometre each, comes again and again, each
+ * time defended more strongly. Each has its `valley`, the `river` on one side of the railway (1 or -1) or winding
+ * across it (0), so the bridges come where they are meant to, and the `packages` by the railway; `near` puts the
+ * village right by the factories, `escape` a train fleeing to a tunnel.
+ */
+export const chapter = [
+  { valley: 'plain', river: -1, packages: ['station'] },
+  { valley: 'gorge', river: 0, packages: [] },
+  { valley: 'plain', river: -1, packages: ['factory', 'village'], near: true },
+  { valley: 'plain', river: -1, packages: ['factory'], escape: true },
+  { valley: 'plain', river: -1, packages: ['village'] },
 ]
-/** Metres over which one part of the valley turns into the next. */
+/** The plan of segment `index`; the land before the flight is as its first segment. */
+export const planOf = index => chapter[Math.max(0, index) % chapter.length]
+/** Metres over which one segment's valley turns into the next. */
 const blend = 400
 /** Metres from the edge of the floor to the top of the hills, and how much farther out the land keeps rising. */
 const slope = { run: 150, beyond: .18 }
-
-/** Bounds of the painted ground; it extends past both ends of the playable route. */
-export const groundPaint = { width: 900, from: -320, to: 8700 }
+/** How wide the ground is across the valley. */
+export const groundWidth = 900
 
 /**
- * The Morava: its `half` width, its bed `depth` below the floor and the `banks` round it; it winds `wavelength` metres a
- * turn, `swing` metres to each side, never nearer than `margin` to the hills.
+ * The river: its `half` width, its bed `depth` below the floor and the `banks` round it; where it winds, it does so
+ * `wavelength` metres a turn, `swing` metres to each side, never nearer than `margin` to the hills; on one side of
+ * the railway it keeps `aside` of the floor's half-width off the middle, meandering `meander` metres.
  */
-export const river = { half: 12, banks: 5, depth: 4, wavelength: 1300, swing: 150, margin: 45 }
+export const river = { half: 12, banks: 5, depth: 4, wavelength: 1300, swing: 150, margin: 45, aside: .55, meander: 20 }
 /** The railway runs almost straight up the valley, `swing` metres to each side over `wavelength`. */
-export const railway = { swing: 28, wavelength: 2900, piece: 8.04, span: 16.19 }
-
-const smooth = t => t * t * (3 - 2 * t)
-
-/** The floor's half-width and the hills' height at `u`, each part turning into the next over `blend` metres. */
-export function valleyAt(u) {
-  let { floor, hills } = reaches[0]
-  for (const reach of reaches.slice(1)) {
-    const t = smooth(clamp((u - reach.from + blend / 2) / blend, 0, 1))
-    floor += (reach.floor - floor) * t
-    hills += (reach.hills - hills) * t
-  }
-  return { floor, hills }
-}
-
-/** Where the middle of the river is across the valley at `u`. */
-export function riverAt(u) {
-  const swing = Math.min(river.swing, valleyAt(u).floor - river.margin)
-  return swing * Math.sin(2 * Math.PI * u / river.wavelength + .6)
-}
+export const railway = { swing: 28, wavelength: 2900, piece: 15.51, span: 16.19 }
 
 /** Where the railway is across the valley at `u`. */
 export const railwayAt = u => railway.swing * Math.sin(2 * Math.PI * u / railway.wavelength)
 
-/** A gentle unevenness of the hills, the same at the same place. */
-const ripple = (x, u) => Math.sin(x * .031 + u * .017) * Math.sin(u * .023 - x * .011)
+/** Metres between the tracks of a station, the first siding beside the main line. */
+export const sidingGap = 5.5
 
-/** How far below the floor the river's bed is at `x`, `u`: deepest in its middle, rising over its banks. */
-function bedAt(x, u) {
-  const off = Math.abs(x - riverAt(u))
-  const edge = river.half + river.banks
-  return off >= edge ? 0 : river.depth * smooth(1 - off / edge)
-}
-
-/** The height of the ground: the flat floor of the valley, the river's bed in it, and the hills on either side. */
-export function heightAt(x, u) {
-  const { floor, hills } = valleyAt(u)
-  const out = Math.abs(x) - floor
-  if (out <= 0) return -bedAt(x, u)
-  const rise = hills * smooth(Math.min(out / slope.run, 1)) + Math.max(0, out - slope.run) * slope.beyond
-  return rise * (1 + .3 * ripple(x, u))
-}
-
-/** Whether `x`, `u` is on the dry floor of the valley, `clear` metres from the river and from the hills. */
-export function onFloor(x, u, clear = 0) {
-  return Math.abs(x) < valleyAt(u).floor - clear && Math.abs(x - riverAt(u)) > river.half + river.banks + clear
-}
+const smooth = t => t * t * (3 - 2 * t)
+const between = (random, [min, max]) => min + (max - min) * random()
 
 /** A random number from 0 to 1 that repeats from its `seed`. */
 export function seeded(seed) {
@@ -89,116 +66,396 @@ export function seeded(seed) {
   }
 }
 
+/** The random numbers of segment `index` of the route of `seed`, each `stream` its own. */
+const segmentRandom = (seed, index, stream) => seeded(seed ^ Math.imul(index + 1, 0x9E3779B1) ^ Math.imul(stream + 1, 0x85EBCA6B))
+
+/** A gentle unevenness of the hills, the same at the same place. */
+const ripple = (x, u) => Math.sin(x * .031 + u * .017) * Math.sin(u * .023 - x * .011)
+
 /**
- * The bridges, where the railway crosses the river: the `u` of the crossing and the `spans` of the bridge, enough
- * for the bridge to reach over the river and its banks as it crosses at its slant, up to `length` metres.
+ * The packages that stand by the railway (owner, 2026-12-07): a village of civilian houses, which costs points; a
+ * station with sidings, trains, towers and one Flakvierling, in plain sight (owner, 2026-12-07); factories with a tower; and at each crossing of the river a bridge with its
+ * tower and riflemen. Each takes `length` metres of the railway; a village stands
+ * `apart` metres from a station or factories, unless its plan puts it right by them, to make the game harder.
  */
-function findBridges(length) {
-  const bridges = []
-  const gap = u => riverAt(u) - railwayAt(u)
-  for (let u = 1; u < length; u++) {
-    if (Math.sign(gap(u)) === Math.sign(gap(u - 1))) continue
-    const slant = Math.abs(gap(u + 1) - gap(u - 1)) / 2
-    const across = 2 * (river.half + river.banks) / Math.max(slant, .05)
-    bridges.push({ u, spans: Math.max(2, Math.ceil((across + 6) / railway.span)) })
+const packages = {
+  station: { length: 280 },
+  factory: { length: 180 },
+  village: { length: [160, 300], apart: 120 },
+  bridge: { reach: 90 },
+}
+/** Metres at either end of a segment kept free, so packages of neighbouring segments never meet. */
+const segmentMargin = 40
+/**
+ * The tunnel a train flees to (owner, 2026-12-07): its mouth `at` metres into its segment, `length` metres under a
+ * spur of the hills `height` metres high that comes down to the railway from the side away from the river, its front
+ * rising over `rise` metres and wider out over `widening` of the distance from the railway; its `edge` metres on the
+ * river's side of the railway. The train sets off `start` metres before the mouth at `speed` metres a second, slower
+ * than the bomber, so the player has only a few seconds to hit it before it is gone in the tunnel.
+ */
+export const tunnel = { at: 760, length: 120, height: 20, rise: 12, widening: .5, edge: 45, start: 250, speed: 22 }
+/** The beginning of the flight, kept empty while the player takes the controls. */
+const quietStart = 350
+/**
+ * Every `every` segments add one more rifleman to the military packages of a segment, up to `most` (owner, 2026-12-07).
+ */
+const reinforcement = { every: 2, most: 6 }
+/** Every `apart` metres along the railway, on `share` of those stretches, a few riflemen stand by it, `aside` metres off. */
+const riflemenPosts = { apart: 350, share: .6, aside: 14 }
+/**
+ * How a village grows: cross `streets` going out from the railway every `apart` metres or so, `width` wide; houses
+ * within `reach` metres of the railway, thinning towards its edge, each with a `yard` round it, up to `houses` of them a
+ * metre of its length, tried `tries` times each.
+ */
+export const growth = { apart: [55, 95], width: 8, reach: 190, yard: 2, houses: .28, tries: 12 }
+/** Metres from the railway to the nearest houses of a village. */
+const villageInner = 22
+/** The metres round its middle that what stands by the railway keeps clear of the others, a house its yard. */
+export const room = { house: house => house.radius, station: () => 15, factory: () => 18, tower: () => 4, flak: () => 7, rifleman: () => 1 }
+
+/**
+ * The route of `seed`: its valley, river and railway, and segment by segment what stands by the railway. Each thing is
+ * `{ kind, u, x }` with `kind` one of house, station, factory, train, fleeing-train, bridge, tower, flak and rifleman; a house has its
+ * size, its `turn` about the upright, its `facade` and the `radius` its yard keeps clear, a train its `cars` from the
+ * locomotive back, a fleeing one the mouth of its `tunnel`, a bridge its `spans`, a Flakvierling its `turn`.
+ */
+export function createRoute(seed) {
+  const reaches = new Map()
+  /** The floor's half-width and hills' height of segment `index`. */
+  function reach(index) {
+    if (!reaches.has(index)) {
+      const random = segmentRandom(seed, index, 0)
+      const kind = valleyKinds[planOf(index).valley]
+      reaches.set(index, { floor: between(random, kind.floor), hills: between(random, kind.hills) })
+    }
+    return reaches.get(index)
   }
-  return bridges
-}
 
-/** How long the route is laid out: longer than the fastest bomber flies in the time of the mission. */
-export const routeLength = 8000
-export const bridges = findBridges(routeLength)
-
-/** Whether the railway at `u` is on a bridge rather than on its bank. */
-export const onBridge = u => bridges.some(bridge => Math.abs(u - bridge.u) <= bridge.spans * railway.span / 2)
-
-/**
- * The towns along the railway, from `from` to `to`: houses on the side of the railway away from the river, a station
- * with `sidings` and trains standing on them, and `factories` by the railway at the far end of the town.
- */
-export const towns = [
-  { name: 'Niš', from: 1260, to: 1800, sidings: 3, trains: 3, factories: 3 },
-  { name: 'Leskovac', from: 4490, to: 4990, sidings: 2, trains: 2, factories: 2 },
-]
-
-/** Which side of the railway the town lies on: the side away from the river at its middle. */
-export const townSide = town => {
-  const middle = (town.from + town.to) / 2
-  return riverAt(middle) > railwayAt(middle) ? -1 : 1
-}
-
-/** Metres between the tracks of a station, the first siding beside the main line. */
-export const sidingGap = 5.5
-/**
- * How a town grows: cross `streets` going out from the railway every `apart` metres or so, `width` wide; houses
- * within `reach` metres of the station's street, thinning towards the edge of town, each with a `yard` round it, up to
- * `houses` of them, tried `tries` times each.
- */
-const growth = { apart: [55, 95], width: 8, reach: 190, yard: 2, houses: 0.28, tries: 12 }
-
-/** The houses of `town` on the `side` of the railway, from `inner` metres off it: an uneven town round its streets. */
-function townHouses(town, side, inner, random, streetLayout) {
-  const streets = []
-  for (let u = town.from + 20 + random() * 30; u < town.to; u += growth.apart[0] + random() * (growth.apart[1] - growth.apart[0]))
-    streets.push(u)
-  streetLayout?.set(town.name, { streets, width: growth.width, reach: growth.reach })
-  const middle = (town.from + town.to) / 2, half = (town.to - town.from) / 2
-  const houses = []
-  const wanted = Math.round((town.to - town.from) * growth.houses)
-  for (let tries = 0; houses.length < wanted && tries < wanted * growth.tries; tries++) {
-    const u = town.from + (town.to - town.from) * random()
-    // nearer the railway and the middle of town the houses stand closer together
-    const out = growth.reach * random() ** 1.5
-    if (random() < Math.abs(u - middle) / half * .55 + out / growth.reach * .35) continue
-    const width = 8 + random() * 3, depth = 7 + random() * 4
-    const radius = Math.hypot(width, depth) / 2 + growth.yard
-    const street = streets.reduce((near, s) => Math.abs(s - u) < Math.abs(near - u) ? s : near, Infinity)
-    if (Math.abs(street - u) < growth.width / 2 + radius) continue
-    const x = railwayAt(u) + side * (inner + out)
-    if (!onFloor(x, u, radius) || houses.some(house => Math.hypot(house.u - u, house.x - x) < house.radius + radius)) continue
-    // a house by a cross street fronts on it, the others front towards the railway, each a little askew
-    const turn = (Math.abs(street - u) < radius + 6 ? (u > street ? 0 : Math.PI) : -side * Math.PI / 2) + (random() - .5) * .25
-    houses.push({ kind: 'house', u, x, width, depth, height: 5 + random() * 6, turn, facade: Math.floor(random() * 3), radius })
+  /** The floor's half-width and the hills' height at `u`, each segment turning into the next over `blend` metres. */
+  function valleyAt(u) {
+    const index = Math.floor(u / segmentLength)
+    let { floor, hills } = reach(index - 1)
+    for (const next of [index, index + 1]) {
+      const t = smooth(clamp((u - next * segmentLength + blend / 2) / blend, 0, 1))
+      floor += (reach(next).floor - floor) * t
+      hills += (reach(next).hills - hills) * t
+    }
+    return { floor, hills }
   }
-  return houses
-}
 
-/**
- * What stands along the route, each `{ kind, u, x }` with `kind` one of house, station, factory, train, bridge and
- * tower; a house has its size, its `turn` about the upright, its `facade` and the `radius` its yard keeps clear, a
- * train its `cars` from the locomotive back, a bridge its `spans`. The towns' houses stand on their streets, the stations and trains by the railway, the factories past the
- * towns, and the anti-aircraft towers by the towns and the bridges. The same each game.
- */
-export function landmarks(streetLayout) {
-  const random = seeded(1944)
-  const things = []
-  for (const town of towns) {
-    const side = townSide(town)
-    const middle = (town.from + town.to) / 2
-    const yard = { from: middle - 130, to: middle + 130 }
-    const stationX = u => railwayAt(u) + side * (sidingGap * (town.sidings + 1) + 8)
-    things.push({ kind: 'station', u: middle, x: stationX(middle), width: 9, depth: 30, height: 7 })
-    for (let i = 0; i < town.trains; i++) {
-      const u = yard.from + 40 + (yard.to - yard.from - 80) * random()
+  /** Where the middle of the river would be at `u` after the plan of segment `index`, on a valley floor `floor` wide. */
+  function riverOf(index, u, floor) {
+    const side = planOf(index).river
+    if (side) return side * floor * river.aside + river.meander * Math.sin(2 * Math.PI * u / river.wavelength)
+    // every gorge winds alike from its beginning, so each has its crossings
+    return Math.min(river.swing, floor - river.margin) * Math.sin(2 * Math.PI * (u - index * segmentLength) / river.wavelength + .6)
+  }
+
+  /** Where the river turns from the course of segment `index - 1` to that of `index`: within a gorge, so it crosses the railway only there. */
+  function riverTurn(index) {
+    const boundary = index * segmentLength
+    if (planOf(index).river === 0) return boundary + blend / 2
+    if (planOf(index - 1).river === 0) return boundary - blend / 2
+    return boundary
+  }
+
+  /** Where the middle of the river is across the valley at `u`, each segment's course turning into the next. */
+  function riverAt(u) {
+    const index = Math.floor(u / segmentLength), { floor } = valleyAt(u)
+    let x = riverOf(index - 1, u, floor)
+    for (const next of [index, index + 1])
+      x += (riverOf(next, u, floor) - x) * smooth(clamp((u - riverTurn(next) + blend / 2) / blend, 0, 1))
+    return x
+  }
+
+  /** Which side of the railway at `u` lies away from the river. */
+  const awayFromRiver = u => riverAt(u) > railwayAt(u) ? -1 : 1
+
+  /** How far below the floor the river's bed is at `x`, `u`: deepest in its middle, rising over its banks. */
+  function bedAt(x, u) {
+    const off = Math.abs(x - riverAt(u))
+    const edge = river.half + river.banks
+    return off >= edge ? 0 : river.depth * smooth(1 - off / edge)
+  }
+
+  /** The tunnel of segment `index`, if its plan has one: where its mouth is, and the side its spur comes from. */
+  function tunnelOf(index) {
+    if (!planOf(index).escape) return null
+    const mouth = index * segmentLength + tunnel.at
+    return { mouth, end: mouth + tunnel.length, side: awayFromRiver(mouth) }
+  }
+
+  /** How high the spur over a tunnel stands at `x`, `u`: none at its mouths, where the railway goes in and out. */
+  function spurAt(x, u) {
+    const found = tunnelOf(Math.floor(u / segmentLength))
+    if (!found || u < found.mouth || u > found.end) return 0
+    const across = (x - railwayAt(u)) * found.side
+    if (across < -tunnel.edge) return 0
+    const run = tunnel.rise + Math.abs(across) * tunnel.widening
+    const along = smooth(clamp((u - found.mouth) / run, 0, 1)) * smooth(clamp((found.end - u) / run, 0, 1))
+    return tunnel.height * along * smooth(clamp((across + tunnel.edge) / (tunnel.edge / 2), 0, 1))
+  }
+
+  /** The height of the ground: the flat floor of the valley, the river's bed in it, the hills on either side and a spur over a tunnel. */
+  function heightAt(x, u) {
+    const { floor, hills } = valleyAt(u)
+    const out = Math.abs(x) - floor
+    if (out <= 0) return Math.max(-bedAt(x, u), spurAt(x, u))
+    const rise = hills * smooth(Math.min(out / slope.run, 1)) + Math.max(0, out - slope.run) * slope.beyond
+    return Math.max(rise * (1 + .3 * ripple(x, u)), spurAt(x, u))
+  }
+
+  /** Whether `x`, `u` is on the dry floor of the valley, `clear` metres from the river and from the hills. */
+  const onFloor = (x, u, clear = 0) =>
+    Math.abs(x) < valleyAt(u).floor - clear && Math.abs(x - riverAt(u)) > river.half + river.banks + clear
+
+  const bridgesOf = new Map()
+  /**
+   * The bridges of segment `index`, where the railway crosses the river: the `u` of the crossing and the `spans` of
+   * the bridge, enough for it to reach over the river and its banks as it crosses at its slant.
+   */
+  function segmentBridges(index) {
+    if (!bridgesOf.has(index)) {
+      const found = []
+      const gap = u => riverAt(u) - railwayAt(u)
+      for (let u = Math.max(1, index * segmentLength); u < (index + 1) * segmentLength; u++) {
+        if (Math.sign(gap(u)) === Math.sign(gap(u - 1))) continue
+        const slant = Math.abs(gap(u + 1) - gap(u - 1)) / 2
+        const across = 2 * (river.half + river.banks) / Math.max(slant, .05)
+        found.push({ u, spans: Math.max(2, Math.ceil((across + 6) / railway.span)) })
+      }
+      bridgesOf.set(index, found)
+    }
+    return bridgesOf.get(index)
+  }
+
+  /** The bridges from `from` to `to`, with those whose ends reach into it. */
+  function bridges(from, to) {
+    const found = []
+    for (let index = Math.floor((from - packages.bridge.reach) / segmentLength); index * segmentLength < to + packages.bridge.reach; index++)
+      found.push(...segmentBridges(index))
+    return found.filter(bridge => bridge.u + bridge.spans * railway.span / 2 >= from && bridge.u - bridge.spans * railway.span / 2 <= to)
+  }
+
+  /** Whether the railway at `u` is on a bridge rather than on its bank. */
+  const onBridge = u => bridges(u, u).length > 0
+
+  /** The houses of a village from `from` to `to` on the `side` of the railway, from `inner` metres off it, and its streets. */
+  function villageHouses({ from, to, side, inner }, random) {
+    const streets = []
+    for (let u = from + 20 + random() * 30; u < to; u += between(random, growth.apart)) streets.push(u)
+    const middle = (from + to) / 2, half = (to - from) / 2
+    const houses = []
+    const wanted = Math.round((to - from) * growth.houses)
+    for (let tries = 0; houses.length < wanted && tries < wanted * growth.tries; tries++) {
+      const u = from + (to - from) * random()
+      // nearer the railway and the middle of the village the houses stand closer together
+      const out = growth.reach * random() ** 1.5
+      if (random() < Math.abs(u - middle) / half * .55 + out / growth.reach * .35) continue
+      const width = 8 + random() * 3, depth = 7 + random() * 4
+      const radius = Math.hypot(width, depth) / 2 + growth.yard
+      if (u - radius < from || u + radius > to) continue
+      const street = streets.reduce((near, s) => Math.abs(s - u) < Math.abs(near - u) ? s : near, Infinity)
+      if (Math.abs(street - u) < growth.width / 2 + radius) continue
+      const x = railwayAt(u) + side * (inner + out)
+      if (!onFloor(x, u, radius) || houses.some(house => Math.hypot(house.u - u, house.x - x) < house.radius + radius)) continue
+      // a house by a cross street fronts on it, the others front towards the railway, each a little askew
+      const turn = (Math.abs(street - u) < radius + 6 ? (u > street ? 0 : Math.PI) : -side * Math.PI / 2) + (random() - .5) * .25
+      houses.push({ kind: 'house', u, x, width, depth, height: 5 + random() * 6, turn, facade: Math.floor(random() * 3), radius })
+    }
+    return { houses, streets }
+  }
+
+  /** A tower at `u`, `x`, if it stands on dry floor. */
+  const tower = (u, x) => onFloor(x, u, 8) ? [{ kind: 'tower', u, x }] : []
+  /** Riflemen, `count` of them, a few metres apart from `u` on, `aside` metres to `side` of the railway. */
+  function riflemen(u, side, aside, count, random) {
+    const men = []
+    for (let i = 0; i < count; i++) {
+      const along = u + i * 4, x = railwayAt(along) + side * (aside + random() * 4)
+      if (onFloor(x, along, 2)) men.push({ kind: 'rifleman', u: along, x })
+    }
+    return men
+  }
+
+  /** A bridge with a tower past it and two or three riflemen at its end. */
+  function bridgePackage({ u, spans }, random) {
+    const side = awayFromRiver(u + 30)
+    const end = u + spans * railway.span / 2 + 6
+    return [
+      { kind: 'bridge', u, x: railwayAt(u), spans },
+      ...tower(u + 70, railwayAt(u + 70) + side * 45),
+      ...riflemen(end, side, 10, 2 + Math.floor(random() * 2), random),
+    ]
+  }
+
+  /** A station in the middle of `from` to `to`, with its sidings and trains on them, two towers and a Flakvierling past it. */
+  function stationPackage(from, to, random) {
+    const middle = (from + to) / 2, side = awayFromRiver(middle)
+    const tracks = 2 + Math.floor(random() * 2)
+    const stationX = u => railwayAt(u) + side * (sidingGap * (tracks + 1) + 8)
+    const trains = Array.from({ length: 2 + Math.floor(random() * 2) }, (_, i) => {
+      const u = middle - 90 + 180 * random()
       const cars = [...freightEngine, ...Array.from({ length: 2 + Math.floor(random() * 3) }, () => wagons[Math.floor(random() * wagons.length)])]
-      things.push({ kind: 'train', u, x: railwayAt(u) + side * sidingGap * (1 + i % town.sidings), cars })
+      return { kind: 'train', u, x: railwayAt(u) + side * sidingGap * (1 + i % tracks), cars }
+    })
+    return {
+      sidings: Array.from({ length: tracks }, (_, i) => ({ offset: side * sidingGap * (i + 1), from: middle - 130, to: middle + 130 })),
+      things: [
+        { kind: 'station', u: middle, x: stationX(middle), width: 9, depth: 30, height: 7 },
+        ...trains,
+        ...tower(from + 10, railwayAt(from + 10) - side * 40),
+        ...tower(to - 10, railwayAt(to - 10) - side * 40),
+        ...onFloor(stationX(middle + 50), middle + 50, 8) ? [{ kind: 'flak', u: middle + 50, x: stationX(middle + 50), turn: random() * Math.PI * 2 }] : [],
+      ],
     }
-    for (let i = 0; i < town.factories; i++) {
-      const u = town.to + 40 + i * 70
+  }
+
+  /** A freight train setting off for the tunnel of `found`, `tunnel.start` metres before its mouth. */
+  function fleeingTrain(found, random) {
+    const u = found.mouth - tunnel.start
+    const cars = [...freightEngine, ...Array.from({ length: 2 + Math.floor(random() * 2) }, () => wagons[Math.floor(random() * wagons.length)])]
+    return { kind: 'fleeing-train', u, x: railwayAt(u), cars, tunnel: found.mouth }
+  }
+
+  /** One to three factories by the railway from `from` on, and a tower across from them. */
+  function factoryPackage(from, to, random) {
+    const side = awayFromRiver((from + to) / 2)
+    const factories = []
+    for (let u = from + 30, i = 0; u < to - 20 && i < 1 + Math.floor(random() * 3); u += 65, i++) {
       const x = railwayAt(u) + side * (60 + 40 * (i % 2))
-      if (onFloor(x, u, 20)) things.push({ kind: 'factory', u, x })
+      if (onFloor(x, u, 20)) factories.push({ kind: 'factory', u, x })
     }
-    things.push(...townHouses(town, side, sidingGap * (town.sidings + 1) + 22, random, streetLayout))
-    for (const u of [town.from + 100, town.to - 100]) {
-      const x = railwayAt(u) - side * 40
-      if (onFloor(x, u, 8)) things.push({ kind: 'tower', u, x })
+    return [...factories, ...tower((from + to) / 2, railwayAt((from + to) / 2) - side * 40)]
+  }
+
+  /** Whether `from` to `to` is free of the `taken` stretches, `gap(stretch)` metres from each. */
+  const free = (from, to, taken, gap = () => 0) => taken.every(stretch => to + gap(stretch) <= stretch.from || from - gap(stretch) >= stretch.to)
+
+  /**
+   * A free stretch of `length` metres within `from` to `to`, `gap(stretch)` metres from each of the `taken` ones and
+   * off every bridge's package, tried a few times at random, or none.
+   */
+  function findStretch(length, from, to, taken, random, gap) {
+    const { reach } = packages.bridge
+    for (let tries = 0; tries < 20; tries++) {
+      const start = from + (to - from - length) * random()
+      if (start >= from && free(start, start + length, taken, gap) && !bridges(start - reach, start + length + reach).length)
+        return { from: start, to: start + length }
     }
+    return null
   }
-  for (const bridge of bridges) {
-    const side = riverAt(bridge.u + 30) > railwayAt(bridge.u + 30) ? -1 : 1
-    things.push({ kind: 'bridge', u: bridge.u, x: railwayAt(bridge.u), spans: bridge.spans })
-    const u = bridge.u + 70, x = railwayAt(u) + side * 45
-    if (onFloor(x, u, 8)) things.push({ kind: 'tower', u, x })
+
+  /** Riflemen here and there by the railway, two or three together, off the bridges and the packages. */
+  function postedRiflemen(from, to, taken, random) {
+    const { apart, share, aside } = riflemenPosts
+    const men = []
+    for (let u = Math.ceil(from / apart) * apart; u < to; u += apart) {
+      if (random() > share || onBridge(u) || !free(u - 10, u + 20, taken)) continue
+      men.push(...riflemen(u, random() < .5 ? -1 : 1, aside, 2 + Math.floor(random() * 2), random))
+    }
+    return men
   }
-  return things.sort((a, b) => a.u - b.u)
+
+  /** The reinforcements of segment `index`, each by one of the military `stretches`, clear of what already `stands`. */
+  function reinforcements(index, stretches, stands, random) {
+    const men = []
+    if (!stretches.length) return men
+    const clear = thing => [...stands, ...men].every(other => Math.hypot(other.u - thing.u, other.x - thing.x) >= (room[other.kind]?.(other) ?? 0) + room[thing.kind]())
+    const count = Math.min(Math.floor(index / reinforcement.every), reinforcement.most)
+    for (let i = 0, tries = 0; i < count && tries < 30 * reinforcement.most; tries++) {
+      const { from, to } = stretches[Math.floor(random() * stretches.length)]
+      const u = from + (to - from) * random(), side = random() < .5 ? -1 : 1
+      const x = railwayAt(u) + side * (15 + random() * 70)
+      const man = { kind: 'rifleman', u, x }
+      if (!onFloor(x, u, 2) || !clear(man)) continue
+      men.push(man)
+      i++
+    }
+    return men
+  }
+
+  const segments = new Map()
+  /** What stands on segment `index` of the route, in the order of `u`, and the sidings of its station. */
+  function segment(index) {
+    if (segments.has(index)) return segments.get(index)
+    const random = segmentRandom(seed, index, 1)
+    const from = Math.max(index * segmentLength, quietStart) + segmentMargin, to = (index + 1) * segmentLength - segmentMargin
+    const things = [], sidings = [], military = [], villages = []
+    for (const bridge of segmentBridges(index)) {
+      things.push(...bridgePackage(bridge, random))
+      military.push({ from: bridge.u - packages.bridge.reach, to: bridge.u + packages.bridge.reach, bridge: true })
+    }
+    if (from < to) {
+      const plan = planOf(index)
+      const taken = [...military]
+      // a village keeps apart from a station and factories, unless the plan puts it right by them
+      const gap = plan.near ? 0 : packages.village.apart
+      const found = tunnelOf(index)
+      if (found) {
+        things.push(fleeingTrain(found, random))
+        taken.push({ from: found.mouth - tunnel.start - 40, to: found.end + 20 })
+      }
+      for (const kind of plan.packages) {
+        const civil = kind === 'village'
+        const length = civil ? between(random, packages.village.length) : packages[kind].length
+        const stretch = findStretch(length, from, to, taken, random, other => !other.bridge && other.civil !== civil ? gap : 0)
+        if (!stretch) continue
+        taken.push({ ...stretch, civil })
+        if (civil) {
+          const village = { from: stretch.from, to: stretch.to, side: awayFromRiver((stretch.from + stretch.to) / 2), inner: villageInner }
+          const { houses, streets } = villageHouses(village, random)
+          things.push(...houses)
+          villages.push({ ...village, streets })
+          continue
+        }
+        military.push(stretch)
+        if (kind === 'factory') things.push(...factoryPackage(stretch.from, stretch.to, random))
+        else {
+          const station = stationPackage(stretch.from, stretch.to, random)
+          things.push(...station.things)
+          sidings.push(...station.sidings)
+        }
+      }
+      things.push(...postedRiflemen(from, to, taken, random))
+    }
+    things.push(...reinforcements(index, military, things, random))
+    const laid = { things: things.sort((a, b) => a.u - b.u), sidings, villages }
+    segments.set(index, laid)
+    return laid
+  }
+
+  /** The sidings of the stations from `from` to `to`. */
+  function sidings(from, to) {
+    const found = []
+    for (let index = Math.floor(from / segmentLength); index * segmentLength < to; index++)
+      found.push(...segment(index).sidings.filter(siding => siding.to > from && siding.from < to))
+    return found
+  }
+
+  /** The villages reaching into `from` to `to`, each with its `side`, the `inner` metres off the railway and its `streets`. */
+  function villages(from, to) {
+    const found = []
+    for (let index = Math.floor(from / segmentLength); index * segmentLength < to; index++)
+      found.push(...segment(index).villages.filter(village => village.to > from && village.from < to))
+    return found
+  }
+
+  /** The tunnels reaching into `from` to `to`: the `mouth` and `end` of each along the railway. */
+  function tunnels(from, to) {
+    const found = []
+    for (let index = Math.floor(from / segmentLength); index * segmentLength < to; index++) {
+      const one = tunnelOf(index)
+      if (one && one.end >= from && one.mouth <= to) found.push(one)
+    }
+    return found
+  }
+
+  /** Forgets the segments before `index`, which the flight has left behind. */
+  function forget(index) {
+    for (const map of [reaches, bridgesOf, segments])
+      for (const key of map.keys()) if (key < index - 1) map.delete(key)
+  }
+
+  return { valleyAt, riverAt, heightAt, onFloor, bridges, onBridge, tunnels, segment, sidings, villages, forget }
 }

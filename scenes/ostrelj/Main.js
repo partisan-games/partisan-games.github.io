@@ -7,7 +7,7 @@ import { assets, isTouchScreen } from '/config.js'
 import { getHeightData } from '/core3d/terrain/heightmap.js'
 import { Smoke } from '/core3d/Particles.js'
 import { createFirTree } from '/core3d/geometry/trees.js'
-import { firShades, shadeOf, trees } from '/core3d/actor/nature/Tree.js'
+import { plantedFirs, trees, woodFir } from '/core3d/actor/nature/Tree.js'
 import { bodyBox, createTexture } from '/core3d/helpers.js'
 import { createCrate, createPlayerBox } from '/core3d/geometry/index.js'
 import { salute } from '/core3d/actor/characters/salute.js'
@@ -51,6 +51,7 @@ import { bombers, germanDressOf, models as enemyModels, modelsOf as enemyModelsO
 import { loadPixelArt } from '/core3d/assets/pixelArt.js'
 import LineCover, { lineCovers, models as coverModels } from '/core3d/actor/buildings/LineCover.js'
 import Rural, { rurals } from '/core3d/actor/buildings/Rural.js'
+import { narrowTrackModel } from '/core3d/actor/buildings/Railway.js'
 import { hits } from '/core/gameplay/durability.js'
 import { guns } from '/core3d/actor/derived/ww2Guns.js'
 import { gunnerEye } from '/core3d/actor/flak/FlakView.js'
@@ -121,8 +122,8 @@ export const ostrelj = {
   train: ['narrow-locomotive', 'narrow-flatcar', 'narrow-flatcar', 'narrow-boxcar-lowpoly', 'narrow-boxcar-lowpoly'],
   // the Supreme Staff's wagons stand on the siding, `x` from the main line, from `z`
   staff: { x: 4.5, z: -8.5, cars: ['narrow-boxcar-lowpoly', 'narrow-boxcar-lowpoly'] },
-  // the 760 mm track, its model scaled to the wheels of the cars, laid from `from` to `to` along z
-  track: { model: { file: 'railway/narrow-track/model.glb', scale: .8 }, from: -1600, to: 60 },
+  // the 760 mm track, laid from `from` to `to` along z
+  track: { from: -1600, to: 60 },
   // the stony clearing of the station, `half` metres either side of the line, from `from` to `to`; firs beyond it
   clearing: { half: 14, from: -40, to: 26 },
   // the land, `width` metres across the line, its points `cell` metres apart, drawn in squares of `piece` metres
@@ -300,7 +301,6 @@ const facesOfMen = workerFacesOf(men)
 const everyone = men.map(man => figureOf(man))
 /** The figures the men are, each once. */
 const shown = [...new Set(men.map(shownBy))]
-const trackModel = ostrelj.track.model
 /** The part of the trestle bridge's model that is its deck, and the colour of the creek's water under it. */
 const bridgeDeck = 'path_path_0'
 const creekWater = 0x4f6b6e
@@ -342,38 +342,6 @@ export function shadowPatch(box, sun, { margin = .4, darkness = .45 } = {}) {
   patch.position.set((from.x + to.x) / 2, box.min.y + .02, (from.z + to.z) / 2)
   return patch
 }
-// the painted pine stands for the firs of the woods along the line (owner, 2026-12-06)
-const firKind = 'lowpoly-fir'
-
-/** Firs at `places`, each of its own height, turn and shade of `firShades`, as one batch of copies for each part, so a piece of wood is a few draws. */
-function plantedFirs(places) {
-  const group = new THREE.Group()
-  const tree = new THREE.Object3D(), matrix = new THREE.Matrix4()
-  const model = loadedModel(trees[firKind].model)
-  model.updateMatrixWorld(true)
-  const parts = []
-  model.traverse(part => {
-    if (part.isMesh) parts.push(part)
-  })
-  const batches = parts.map(part => {
-    const batch = new THREE.InstancedMesh(part.geometry, part.material, places.length)
-    batch.castShadow = true
-    group.add(batch)
-    return batch
-  })
-  const { hue, lightness } = firShades, tint = new THREE.Color()
-  places.forEach(({ x, y, z }, i) => {
-    shadeOf(THREE.MathUtils.randFloat(...hue), THREE.MathUtils.randFloat(...lightness), tint)
-    batches.forEach(batch => batch.setColorAt(i, tint))
-    tree.position.set(x, y, z)
-    tree.rotation.y = Math.random() * Math.PI * 2
-    tree.scale.setScalar(THREE.MathUtils.randFloat(.5, 1.8))
-    tree.updateMatrix()
-    parts.forEach((part, k) => batches[k].setMatrixAt(i, matrix.multiplyMatrices(tree.matrix, part.matrixWorld)))
-  })
-  for (const batch of batches) batch.computeBoundingSphere()
-  return group
-}
 
 export default class OstreljScene extends Scene3D {
   constructor() {
@@ -385,9 +353,9 @@ export default class OstreljScene extends Scene3D {
     const cars = [...ostrelj.train, ...ostrelj.staff.cars], loads = new Set(ostrelj.load.map(([kind]) => kind))
     const houseKinds = new Set([ostrelj.house.kind, ...defence.houses.map(({ kind }) => kind)])
     // what is played only later loads after it (`loadLater`)
-    const [, relief, flashPicture] = await this.session.keep(Promise.all([requestModels([...trainModelsOf(cars), trackModel,
+    const [, relief, flashPicture] = await this.session.keep(Promise.all([requestModels([...trainModelsOf(cars), narrowTrackModel,
       ...modelsOf(everyone), ...womenWear, ...[...houseKinds].map(houseModel), ...[...loads].map(kind => warDebris[kind].model),
-      guns[flak].model, ...airAttack.plane.models, trees[firKind].model, ...firstGroupModels, ...coverModels, rurals['water-tower'].model, rurals['trestle-bridge'].model]),
+      guns[flak].model, ...airAttack.plane.models, trees[woodFir].model, ...firstGroupModels, ...coverModels, rurals['water-tower'].model, rurals['trestle-bridge'].model]),
     getHeightData(`${assets.images}heightmaps/${ostrelj.relief.file}`), loadPixelArt(flash.picture)]))
     this.relief = relief
     this.flashPicture = flashPicture
@@ -802,7 +770,7 @@ export default class OstreljScene extends Scene3D {
 
   /** A line of track `x` from the main line, from `from` to `to` along z, its model laid end to end. */
   tracks(x, from = ostrelj.track.from, to = ostrelj.track.to) {
-    const piece = loadedModel(trackModel)
+    const piece = loadedModel(narrowTrackModel)
     const length = new THREE.Box3().setFromObject(piece).getSize(new THREE.Vector3()).x
     /** How long a rail is, between the joints the wheels clack over. */
     this.rail = length

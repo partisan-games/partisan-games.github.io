@@ -31,8 +31,8 @@ function plane(name, file, size, angle, { propellerNames = [], physical, drawnPr
 }
 
 /**
- * The warplanes of the Second World War the project has models of and no game flies yet: a pool for games, each flown
- * as a fighter is; another model of a type the project has is a plane of its own (owner, 2026-12-03). The small
+ * The warplanes of the Second World War the project has models of, besides the ones of their own modules: a pool for
+ * games, each flown as a fighter is; another model of a type the project has is a plane of its own (owner, 2026-12-03). The small
  * Spitfire turns no propeller, as its is not a part of its own; the Bf 109 E-3, whose is grown into it, has one drawn.
  */
 export const aircraft = {

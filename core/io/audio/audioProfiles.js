@@ -50,6 +50,10 @@ const definitions = {
   cannon: { nearDistance: 2, fadeStart: 50, maxDistance: 70, farCutoff: 700, volumeRange: [.95, 1], maxVoices: 4 },
   explosion: { nearDistance: 2, fadeStart: 50, maxDistance: 70, farCutoff: 500, volumeRange: [.95, 1], maxVoices: 4 },
   flight: { nearDistance: .75, fadeStart: 18, maxDistance: 25, doppler: true, farCutoff: 1200, maxVoices: 4 },
+  // a warplane's own bombs and rockets, heard from the plane all the way to where they strike, well ahead and below it,
+  // their blast there as loud as another explosion 50 m off
+  ordnanceFlight: { nearDistance: 10, fadeStart: 160, maxDistance: 240, doppler: true, farCutoff: 1200, maxVoices: 4 },
+  ordnanceBurst: { nearDistance: 10, fadeStart: 180, maxDistance: 260, farCutoff: 900, volumeRange: [.95, 1], maxVoices: 4 },
   engine: { group: 'engines', nearDistance: 2, fadeStart: 32, maxDistance: 45, doppler: true, farCutoff: 1000, maxVoices: 4 },
   fire: { group: 'ambience', nearDistance: 4, fadeStart: 28, maxDistance: 40, panWidth: .55, farCutoff: 1200, outputInterval: .1, maxVoices: 2 },
   water: { group: 'ambience', nearDistance: 1, fadeStart: 20, maxDistance: 30, panWidth: .55, outputInterval: .1, maxVoices: 2 },

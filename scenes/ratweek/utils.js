@@ -2,21 +2,62 @@ import * as THREE from 'three'
 import { createWarehouse } from '/core3d/city.js'
 import { loadedModel } from '/core3d/assets/models.js'
 import Building from '/core/gameplay/bodies/buildings/Building.js'
-import Tower from '/core/gameplay/bodies/buildings/Tower.js'
+import Tower, { tower } from '/core/gameplay/bodies/buildings/Tower.js'
+import { frontSoldier } from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
+import { hits, toughness } from '/core/gameplay/durability.js'
+import { guns } from '/core3d/actor/derived/ww2Guns.js'
+import CoverSoldierModel, { coverSoldiers, flash, models as soldierModels } from '/core3d/actor/soldiers/CoverSoldierModel.js'
+import { loadPixelArt } from '/core3d/assets/pixelArt.js'
 import BuildingModel from '/core3d/actor/buildings/BuildingModel.js'
 import { towerModel, factoryModel, factoryChimney } from '/core3d/actor/buildings/buildingModels.js'
+import { bridgeModel } from '/core3d/actor/buildings/Railway.js'
 import { facades } from '/core3d/actor/buildings/FacadeHouse.js'
 import { modelSize } from '/core3d/actor/characters/CharacterModel.js'
 import Train, { freightEngine, modelsOf as trainModelsOf, wagons } from '/core3d/actor/derived/Train.js'
 import { assets } from '/config.js'
 import { railway, railwayAt } from './route.js'
 
-export const bridgeModel = { file: 'railway/bridge/model.glb', scale: 1 }
 /** What the route's landmarks are drawn with, to load before the flight. */
-export const landmarkModels = [factoryModel, towerModel, bridgeModel, ...trainModelsOf([...freightEngine, ...wagons])]
+export const landmarkModels = [factoryModel, towerModel, bridgeModel, ...trainModelsOf([...freightEngine, ...wagons]),
+  guns['flakvierling-38'].model, ...soldierModels]
+
+/** The picture of a rifleman's shot flashing, to load before the flight. */
+export const loadShotFlash = () => loadPixelArt(flash.picture)
+
+/**
+ * What the guns on the ground fire, as a tower's gun does: the Flakvierling's four 20 mm barrels, faster than a
+ * tower's one; a tower's gun; and a rifleman's rifle, short-ranged, its rounds too slow to meet the plane but by
+ * chance. Each does half the harm of its round, so the bomber lives through them (owner, 2026-12-07).
+ */
+const groundFire = {
+  tower: { ...tower, damage: tower.damage / 2 },
+  flak: { range: 220, interval: .3, damage: hits.cannon20.damage / 2, explosive: true, speed: 100, life: 5 },
+  rifle: { range: 140, interval: 1.6, damage: hits.rifle.damage / 2, speed: 300, life: 1 },
+}
+/**
+ * A Flakvierling shows from afar: `scale` times its size, in a ring of sandbags `radius` metres round, `thickness`
+ * thick, of `color`.
+ */
+const flakSight = { scale: 2, radius: 5.5, thickness: .8, color: 0x9c8a62 }
+let sandbagRing = null
+
+/** A Flakvierling turned by `turn`, larger than life, in its ring of sandbags. */
+function createFlak(turn) {
+  const { scale, radius, thickness, color } = flakSight
+  sandbagRing ??= {
+    geometry: new THREE.TorusGeometry(radius, thickness, 5, 18).rotateX(Math.PI / 2).translate(0, thickness * .6, 0),
+    material: new THREE.MeshLambertMaterial({ color }),
+  }
+  const gun = loadedModel(guns['flakvierling-38'].model).clone()
+  gun.scale.multiplyScalar(scale)
+  gun.rotation.y = turn
+  const group = new THREE.Group()
+  group.add(gun, new THREE.Mesh(sandbagRing.geometry, sandbagRing.material))
+  return group
+}
 
 /** The bridge's rails are `deck` metres above its foot, the track's `rails` above the ground. */
-const heights = { deck: 7.24, rails: .77 }
+const heights = { deck: 7.24, rails: .33 }
 /** The fronts of the town's houses, and the tiled roofs that show from above. */
 const houseFronts = [facades.white.file, facades.green.file, facades.blue.file]
 const houseBack = 'buildings/kraljevo-pixel/building-back.webp'
@@ -67,14 +108,48 @@ function make(Body, kind, mesh, { base = 0, look = {}, ...options } = {}) {
   return { body, model: new BuildingModel(body, { mesh, ...look }) }
 }
 
+/**
+ * A rifleman as the view of a soldier fighting from cover reads him, from the `body` of his gun: in the open, aiming
+ * until the plane is in his range, then firing at it, and lying dead once shot.
+ */
+const riflemanView = body => ({
+  get x() {
+    return body.x
+  },
+  get y() {
+    return body.y
+  },
+  get z() {
+    return body.z
+  },
+  size: body.size,
+  inCover: false,
+  get alive() {
+    return body.alive
+  },
+  get target() {
+    return body.alive ? body.target : null
+  },
+  get state() {
+    return body.dead ? 'dead' : this.target ? 'attack' : 'aim'
+  },
+  get shotsFired() {
+    return body.shotsFired
+  },
+  get hitsTaken() {
+    return body.hitsTaken
+  },
+})
+
 /** The turn of the railway at `u`, for what lies along it. */
-const railwayTurn = u => Math.atan2(railwayAt(u - 1) - railwayAt(u + 1), 2)
+export const railwayTurn = u => Math.atan2(railwayAt(u - 1) - railwayAt(u + 1), 2)
 
 /**
  * The body and model of a landmark of the route: a house is civil, a factory, a bridge and a train are what the
- * bomber is sent for, a station is neither, and a tower fires at `targets`.
+ * bomber is sent for, a station is neither, and a tower, a Flakvierling and a German rifleman fire at `targets`. A
+ * rifleman's shots flash with `flashPicture`.
  */
-export function createLandmark(thing, { clock, targets }) {
+export function createLandmark(thing, { clock, targets, flashPicture }) {
   switch (thing.kind) {
     case 'house': return make(Building, 'civil', createHouse(thing))
     case 'factory': return make(Building, 'factory', loadedModel(factoryModel), { look: { chimney: factoryChimney } })
@@ -83,16 +158,25 @@ export function createLandmark(thing, { clock, targets }) {
       mesh.rotation.y = Math.PI / 2 + railwayTurn(thing.u)
       return make(Building, 'building', mesh)
     }
-    case 'train': {
+    case 'train':
+    case 'fleeing-train': {
       const { mesh } = new Train(thing.cars)
       mesh.rotation.y = railwayTurn(thing.u)
-      return make(Building, 'train', mesh, { base: heights.rails })
+      return make(Building, thing.kind, mesh, { base: heights.rails })
     }
     case 'bridge': {
       const mesh = createBridge(thing.spans)
       mesh.rotation.y = railwayTurn(thing.u)
       return make(Building, 'bridge', mesh, { base: heights.rails - heights.deck })
     }
-    case 'tower': return make(Tower, 'tower', loadedModel(towerModel), { clock, targets })
+    case 'tower': return make(Tower, 'tower', loadedModel(towerModel), { clock, targets, gun: groundFire.tower })
+    case 'flak': return make(Tower, 'flak', createFlak(thing.turn), { clock, targets, gun: groundFire.flak, ...toughness('gun') })
+    case 'rifleman': {
+      const body = new Tower({ kind: 'rifleman', size: frontSoldier.size, y: frontSoldier.size.height / 2, clock, targets,
+        gun: groundFire.rifle, ...toughness('soldier') })
+      const model = new CoverSoldierModel(riflemanView(body),
+        { flashPicture, soldier: coverSoldiers.german, viewer: targets[0], front: { x: thing.x, z: -1e4 } })
+      return { body, model }
+    }
   }
 }

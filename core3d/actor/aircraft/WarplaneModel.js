@@ -24,21 +24,34 @@ function bombLook() {
   return sprite
 }
 
-/** A bomb falling: its picture and the whistle of its fall, seen and heard while it falls. */
-class BombModel {
-  constructor(body, look) {
+/** The look of a rocket: a dark tube lying along its flight. */
+function rocketLook() {
+  const mesh = new THREE.Mesh(new THREE.CylinderGeometry(.4, .4, 2), new THREE.MeshBasicMaterial({ color: 0x333333 }))
+  mesh.rotateX(Math.PI * .5)
+  return mesh
+}
+
+/** How each kind of a plane's ordnance looks, and the sound it makes in flight: a bomb's whistle, a rocket's roar. */
+const ordnanceLooks = {
+  bomb: { look: bombLook, sound: 'shell-flight.mp3', volume: .45 },
+  rocket: { look: rocketLook, sound: 'rocket-thrust.mp3', volume: .3 },
+}
+
+/** A bomb or rocket in flight: its `look`, and the `sound` of its kind of `ordnanceLooks`, seen and heard while it flies. */
+class OrdnanceModel {
+  constructor(body, look, { sound, volume }) {
     this.body = body
     this.mesh = look
-    this.fallSound = new Sound('shell-flight.mp3', { volume: .45, loop: true, profile: 'flight', spatial: audioPoint(this) })
-    this.sounds = [this.fallSound]
+    this.flightSound = new Sound(sound, { volume, loop: true, profile: 'ordnanceFlight', spatial: audioPoint(this) })
+    this.sounds = [this.flightSound]
   }
 
   update() {
     const { body, mesh } = this
-    const falling = body.state === 'flight'
-    mesh.visible = falling
+    const flying = body.state === 'flight'
+    mesh.visible = flying
     mesh.position.set(body.x, body.y, body.z)
-    this.fallSound.setPlaying(falling)
+    this.flightSound.setPlaying(flying)
   }
 }
 
@@ -75,14 +88,15 @@ function onShaft(part) {
 /**
  * How a warplane looks and sounds in 3D: its model where the body flies, nosed up as it pitches and banked as it rolls,
  * its propellers turning as fast as it flies, its own ones named in `propellerNames` and the `propeller` given, set at
- * `propellerPlace`, or the blades of `discPropellers` over the discs its model has for them, smoke trailing from the first hit on, its engine while it flies and, when it comes down shot, the
- * blast and crash of its fall, its wreck burning and the scorch on the ground under it, which `impactAt(from, direction, far)` finds, as `worldQueries` gives; its bombs,
- * if it drops them, and the blast and bang where each one bursts; the bombs its model carries outside, its parts named
+ * `propellerPlace`, or the blades of `discPropellers` over the discs its model has for them, smoke trailing once hit with `smokesBelow` of its health or less left, from the first hit by default, its engine while it flies and, when it comes down shot, the
+ * blast and crash of its fall, its wreck burning and the scorch on the ground under it, which `impactAt(from, direction, far)` finds, as `worldQueries` gives; its bombs or rockets,
+ * if it has them, and the blast and bang where each one bursts; the bombs its model carries outside, its parts named
  * Bomb_1, Bomb_2…, are gone from it one by one as it drops its first. It only reads the body.
  */
 export default class WarplaneModel {
-  constructor(body, { mesh, propeller, propellerPlace = [0, .63, -.5], propellerNames = [], discPropellers, impactAt }) {
+  constructor(body, { mesh, propeller, propellerPlace = [0, .63, -.5], propellerNames = [], discPropellers, impactAt, smokesBelow = 1 }) {
     this.body = body
+    this.smokesBelow = smokesBelow
     this.impactAt = impactAt
     this.mesh = mesh.clone()
     this.mesh.rotation.order = 'YXZ'
@@ -140,8 +154,9 @@ export default class WarplaneModel {
       bomb.visible = i >= dropped
     })
     for (const bomb of (this.body.bombs?.projectiles ?? []).slice(this.bombs.length)) {
-      this.look ??= bombLook()
-      const model = new BombModel(bomb, this.look.clone())
+      const kind = ordnanceLooks[this.body.ordnance?.name ?? 'bomb']
+      this.look ??= kind.look()
+      const model = new OrdnanceModel(bomb, this.look.clone(), kind)
       this.bombs.push(model)
       this.mesh.parent?.add(model.mesh)
       this.audioScene?.attach(model)
@@ -188,7 +203,7 @@ export default class WarplaneModel {
         this.explosion.reset({ pos: new THREE.Vector3(point.x, point.y, point.z), unitAngle: .2 })
         if (!this.explosion.mesh.parent) this.mesh.parent?.add(this.explosion.mesh)
       }
-      this.audioScene?.emit('explosion.mp3', { profile: 'explosion', spatial: { position: point } })
+      this.audioScene?.emit('explosion.mp3', { profile: 'ordnanceBurst', spatial: { position: point } })
     }
   }
 
@@ -223,7 +238,8 @@ export default class WarplaneModel {
       this.crash()
     }
     this.burn(dt, t)
-    if ((body.hitsTaken > 0 || body.dead) && !this.smoke && this.Smoke) {
+    const hurt = body.hitsTaken > 0 && body.health.current / body.health.maximum <= this.smokesBelow
+    if ((hurt || body.dead) && !this.smoke && this.Smoke) {
       this.smoke = new this.Smoke()
       this.mesh.add(this.smoke.mesh)
       this.smoke.mesh.position.y += body.size.height * .4

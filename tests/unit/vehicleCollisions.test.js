@@ -24,7 +24,10 @@ test('bodies share the physical model, including performance variants with a sha
   assert.equal(new Tank({ clock, performance: modelPerformance['m15-42'] }).physical, stats['m15-42'])
   assert.equal(new Vehicle({ kind: vehicleKinds.truck }).physical, stats['opel-blitz'])
   assert.equal(new GunCarrier({ clock, kind: gunCarrierKinds.halftrack }).physical, stats['sdkfz-251'])
-  assert.equal(new Vehicle({ kind: vehicleKinds.train }).physical, undefined, 'unknown models do not inherit an invented mass')
+  const train = new Vehicle({ kind: vehicleKinds.train }).physical
+  assert.equal(train, stats['bp-42'])
+  assert.equal(train.massKg, undefined, 'a model without a sourced mass is not given an invented one')
+  assert.equal(collisionRank(train), null, 'so it has no collision rank')
 })
 
 test('physical masses give four collision ranks; damage scales with speed and the opponent mass', () => {

@@ -1,4 +1,4 @@
-import { Color } from 'three'
+import { Color, Group, InstancedMesh, MathUtils, Matrix4, Object3D } from 'three'
 import { loadedModel } from '/core3d/assets/models.js'
 
 /** Trees of the countryside, each its model at its real `size`, its height in metres; no part of a tree moves. */
@@ -31,6 +31,42 @@ const middle = new Color().setHSL(.3, .5, .325)
 export function shadeOf(hue, lightness, color = new Color()) {
   color.setHSL(hue, .5, lightness)
   return color.setRGB(color.r / middle.r, color.g / middle.g, color.b / middle.b)
+}
+
+/** The fir the woods of the games are planted with (owner, 2026-12-06). */
+export const woodFir = 'lowpoly-fir'
+
+/**
+ * Firs of the woods at `places`, each of its own height, turn and shade of `firShades`, as one batch of copies for each
+ * part, so a piece of wood is a few draws. Their model is loaded.
+ */
+export function plantedFirs(places) {
+  const group = new Group()
+  const tree = new Object3D(), matrix = new Matrix4()
+  const model = loadedModel(trees[woodFir].model)
+  model.updateMatrixWorld(true)
+  const parts = []
+  model.traverse(part => {
+    if (part.isMesh) parts.push(part)
+  })
+  const batches = parts.map(part => {
+    const batch = new InstancedMesh(part.geometry, part.material, places.length)
+    batch.castShadow = true
+    group.add(batch)
+    return batch
+  })
+  const { hue, lightness } = firShades, tint = new Color()
+  places.forEach(({ x, y, z }, i) => {
+    shadeOf(MathUtils.randFloat(...hue), MathUtils.randFloat(...lightness), tint)
+    batches.forEach(batch => batch.setColorAt(i, tint))
+    tree.position.set(x, y, z)
+    tree.rotation.y = Math.random() * Math.PI * 2
+    tree.scale.setScalar(MathUtils.randFloat(.5, 1.8))
+    tree.updateMatrix()
+    parts.forEach((part, k) => batches[k].setMatrixAt(i, matrix.multiplyMatrices(tree.matrix, part.matrixWorld)))
+  })
+  for (const batch of batches) batch.computeBoundingSphere()
+  return group
 }
 
 /** What to load; a game awaits requestModels(models) before it plants a tree. */

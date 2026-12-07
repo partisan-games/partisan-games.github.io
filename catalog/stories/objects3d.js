@@ -104,20 +104,18 @@ const fighter = plane => async stage => {
   // at rest it flies on, holding its fire until told, by Space or its attack button
   body.setState('idle')
   flightInPlace(stage, body, {}, ['attack', 'extend', 'flown'])
-  // the game's keys fly it as the warplanes are flown: Space fires its guns, or, if it carried bombs, drops one, and
-  // its guns fire on the second attack, as a bomber's
-  const bombsFirst = body.bombs && { set firing(on) {
+  // the game's keys fly it as the warplanes are flown: Space fires its guns and Enter drops a bomb, if it carries any
+  const trigger = { set firing(on) {
     if (on) body.fire()
   } }
-  playerControls(stage, input => new WarplaneKeys(body, input, { attack: () => body.bombs ? body.dropBomb() : body.fire(),
-    guns: bombsFirst }),
-  inputLayouts.warplane)
+  playerControls(stage, input => new WarplaneKeys(body, input, { bombKey: inputLayouts.warplane.bombKey, guns: trigger,
+    release: () => body.bombs && body.dropBomb() }), inputLayouts.warplane)
   return body
 }
 
 /**
  * A bomber of Ratweek, of `plane`'s module, over the stage, flying on in place, flown with the game's own controls: the arrows steer it,
- * Space drops a bomb and C, held, its guns, on the keyboard or the buttons on the screen. Its guns fire at an unseen
+ * Space, held, fires its guns and Enter drops a bomb, on the keyboard or the buttons on the screen. Its guns fire at an unseen
  * stand-in for a fighter circling it, ahead, above and behind in turn, so each turret's arc shows.
  */
 const bomber = (plane, looks) => async(stage, _way, look) => {
@@ -132,7 +130,7 @@ const bomber = (plane, looks) => async(stage, _way, look) => {
   }
   const guns = new GunTurrets({ plane: body, clock: stage.session.clock, turrets: plane.description.turrets })
   stage.add(body, model, guns, new ProjectilesModel(guns, { shotSound: 'aircraft-gun.mp3' }))
-  playerControls(stage, input => new WarplaneKeys(body, input, { guns }), inputLayouts.warplane)
+  playerControls(stage, input => new WarplaneKeys(body, input, { bombKey: inputLayouts.warplane.bombKey, guns }), inputLayouts.warplane)
   const fighter = new Dummy({ size: { length: 9, height: 3, width: 10 } })
   guns.targets.push(fighter)
   let around = 0
@@ -159,6 +157,9 @@ const gunTower = async stage => {
  * The bombers of the pool, the dive and fast ones too, and the transport, which the catalogue compares with bombers, not
  * fighters.
  */
+/** The games that fly a plane of the pool. */
+const pooledGames = { 'bf-109-e3': 'ostrelj', 'bf-109-lowpoly': 'ratweek' }
+
 const pooledBombers = new Set(['ju-88', 'b-25-lowpoly', 'he-111-lowpoly', 'ju-87-lowpoly', 'he-70', 'do-17', 'c-47'])
 
 export const aircraft = [
@@ -169,12 +170,13 @@ export const aircraft = [
     looks: [{ id: 'pixel-art', name: 'Pixel art', value: true }, { id: 'original', name: 'Osnovna' }],
     create: bomber(mitchellModule, mitchellLooks), bomber: true },
   { id: 'lovac-bf-109-3d', name: 'Bf 109',
-    game: gameTitles('ratweek'), block: interceptorModule, stage: Stage3D,
+    game: 'Zajednička biblioteka', block: interceptorModule, stage: Stage3D,
     create: fighter(messerschmittModule) },
   { id: 'lovac-spitfire-3d', name: 'Spitfire', game: 'Zajednička biblioteka', block: interceptorModule,
     stage: Stage3D, create: fighter(spitfireModule) },
-  // the planes of the pool no game flies yet (owner, 2026-12-03)
-  ...Object.entries(aircraftPool).filter(inCatalog).map(([id, plane]) => ({ id: `${id}-3d`, name: plane.name, game: 'Zajednička biblioteka',
+  // the planes of the pool, for games to fly (owner, 2026-12-03)
+  ...Object.entries(aircraftPool).filter(inCatalog).map(([id, plane]) => ({ id: `${id}-3d`, name: plane.name,
+    game: pooledGames[id] ? gameTitles(pooledGames[id]) : 'Zajednička biblioteka',
     block: interceptorModule, stage: Stage3D, create: fighter(plane), bomber: pooledBombers.has(id) })),
 ]
 

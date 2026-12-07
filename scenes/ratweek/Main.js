@@ -2,22 +2,28 @@ import * as THREE from 'three'
 import Scene3D from '/core/Scene3D.js'
 import { createSun } from '/core3d/light.js'
 import { baseControls } from '/ui/Controls.js'
-import { attackLabels, keys } from '/core/io/keys.js'
+import { healthBar } from '/ui/components.js'
+import { attackLabels } from '/core/io/keys.js'
 import Input from '/core/io/Input.js'
 import WarplaneKeys from '/core/gameplay/controllers/WarplaneKeys.js'
 import { inputLayouts } from '/core/io/inputLayouts.js'
+import { icons } from '/core/io/icons.js'
+import { ordnance } from '/core/gameplay/bodies/aircraft/Warplane.js'
 import GunTurrets from '/core/gameplay/bodies/aircraft/GunTurrets.js'
 import makeWarplane from '/core3d/actor/aircraft/makeWarplane.js'
 import makeInterceptor from '/core3d/actor/aircraft/makeInterceptor.js'
 import ProjectilesModel from '/core3d/actor/ProjectilesModel.js'
-import { description as fighterPlane, models as fighterModels } from '/core3d/aircraft/derived/Messerschmitt.js'
+import { aircraft } from '/core3d/aircraft/derived/ww2Aircraft.js'
 import worldQueries from '/core3d/actor/characters/worldQueries.js'
 import ChaseCamera from '/core3d/actor/ChaseCamera.js'
 import Cooldown from '/core/gameplay/Cooldown.js'
 import { requestModels } from '/core3d/assets/models.js'
-import { createLandmark, landmarkModels } from './utils.js'
-import { createLandPiece, showTracks, trackModel } from './landscape.js'
-import { landmarks } from './route.js'
+import { createLandmark, landmarkModels, loadShotFlash, railwayTurn } from './utils.js'
+import { createLandPiece, showTracks } from './landscape.js'
+import { trackModel } from '/core3d/actor/buildings/Railway.js'
+import { trees, woodFir } from '/core3d/actor/nature/Tree.js'
+import { createRoute, railwayAt, segmentLength, tunnel } from './route.js'
+import ScoreMark from './ScoreMark.js'
 import customStartScreen, { planes } from './startScreen.js'
 import { texts } from '/scenes/texts.js'
 import { uiTexts } from '/ui/texts.js'
@@ -26,17 +32,36 @@ const text = texts.ratweek
 
 const { randFloatSpread } = THREE.MathUtils
 
-const totalTime = 150
 const mapSize = 800
 /** How far ahead, in metres of the route, what stands on it comes into being, in the haze at the end of the view. */
 const buildingDistance = mapSize * .4
 /** The land is made in pieces `piece` metres long, from `behind` the plane to `ahead` of it. */
 const land = { piece: 100, ahead: 460, behind: 260 }
 const endDelay = 2.5 // seconds between the end of the flight and the end screen
-/** Seconds of game time before the first enemy fighter, and between one shot down and the next. */
-const fighterWaits = { first: 12, next: 18 }
-/** What the bomber is sent to destroy (owner, 2026-11-27); the other buildings are not its targets. */
-const missionTargets = ['factory', 'bridge', 'train']
+/**
+ * Seconds of game time before the first enemy fighter, and between one shot down and the next: `next`, `sooner` for
+ * each kilometre flown, never under `least` (owner, 2026-12-07).
+ */
+const fighterWaits = { first: 40, next: 30, sooner: 2, least: 12 }
+/** A `gun` that reaches only half as far along the ground, firing up at a plane `height` metres above it. */
+export const firingBehind = (gun, height) => {
+  const along = Math.sqrt(Math.max(0, gun.range ** 2 - height ** 2)) / 2
+  return { ...gun, range: Math.hypot(along, height) }
+}
+/** The wait for the next fighter, `travelled` metres into the flight. */
+export const fighterWait = travelled => Math.max(fighterWaits.least, fighterWaits.next - fighterWaits.sooner * Math.floor(travelled / 1000))
+/**
+ * The points of each destroyed kind, a civil house costing them; the flight goes on until the plane falls or has
+ * `scoreGoal` points (owner, 2026-12-07).
+ */
+const points = { 'fleeing-train': 60, factory: 50, bridge: 40, train: 30, fighter: 25, flak: 20, tower: 15, rifleman: 5, civil: -20 }
+const scoreGoal = 500
+/** The enemy fighter: a Bf 109 G-6, its guns the weakest of the German fighters (owner, 2026-12-07). */
+const { description: fighterPlane, models: fighterModels } = aircraft['bf-109-lowpoly']
+/** The bomber smokes only once it is down to this share of its health (owner, 2026-12-07). */
+const bomberSmokes = .6
+/** The bomber fires rockets that fly ahead to the mark on the ground, as the owner plays it best (2026-12-07). */
+const rocketLayout = { ...inputLayouts.warplane, buttonDict: { ...inputLayouts.warplane.buttonDict, special: icons.rocket } }
 /**
  * The chase camera: `above` (here below, as it is negative) and `behind` the plane, in metres, looking at a point
  * `ahead` of it and `below` it, so the plane sits high in the picture, its underside in view, over the ground it
@@ -64,7 +89,7 @@ function createAimMark() {
 export default class WarplaneScene extends Scene3D {
   constructor() {
     super({
-      controlKeys: { ...baseControls, [attackLabels[inputLayouts.warplane.attackKey]]: uiTexts.controls.bomb, [keys.attack2.label]: uiTexts.controls.machineGun },
+      controlKeys: { ...baseControls, [attackLabels[inputLayouts.warplane.attackKey]]: uiTexts.controls.machineGun, [rocketLayout.bombKey]: uiTexts.controls.rocket },
       customStartScreen,
       reportText: text.report,
     })
@@ -78,20 +103,24 @@ export default class WarplaneScene extends Scene3D {
     this.landPieces = []
     this.grounds = []
     this.landEnd = -land.behind
-    this.landmarks = landmarks()
-    this.nextLandmark = 0
+    /** A new route each game, laid segment by segment; what stands on it waits in `landmarks` until it nears. */
+    this.route = createRoute(Math.floor(Math.random() * 2 ** 32))
+    this.landmarks = []
+    this.nextSegment = 0
 
     this.camera.position.set(0, 29, 0)
     this.scene.fog = new THREE.Fog(0xE5C5AB, mapSize * .25, buildingDistance)
     this.addMesh(createSun({ pos: [50, 200, 50], intensity: Math.PI * 2 }))
 
     this.score = 0
+    /** The points marks rising over what was destroyed. */
+    this.scoreMarks = []
     this.sinceEnd = 0
     /** The enemy fighters, the bodies the bomber's guns aim at, and each with its views. */
     this.fighters = []
     this.fighterParts = []
     this.fighterWait = new Cooldown({ seconds: fighterWaits.next, clock: this.session.clock })
-    await requestModels([trackModel])
+    await requestModels([trackModel, trees[woodFir].model])
     if (this.ui.ended) return
     this.extendLand()
     this.scene.updateMatrixWorld()
@@ -107,7 +136,7 @@ export default class WarplaneScene extends Scene3D {
   /** Lays the land of the route ahead of the plane, piece by piece, to `land.ahead` metres. */
   extendLand() {
     while (this.landEnd < this.travelled + land.ahead) {
-      const piece = createLandPiece(this.landEnd, this.landEnd + land.piece)
+      const piece = createLandPiece(this.route, this.landEnd, this.landEnd + land.piece)
       piece.group.position.z = this.travelled - this.landEnd
       piece.to = this.landEnd + land.piece
       this.landPieces.push(piece)
@@ -136,7 +165,8 @@ export default class WarplaneScene extends Scene3D {
 
   async prepare(plane) {
     const { models, description } = await import(`/core3d/aircraft/derived/${plane}.js`)
-    await requestModels([...models, ...fighterModels, ...landmarkModels])
+    const [flashPicture] = await Promise.all([loadShotFlash(), requestModels([...models, ...fighterModels, ...landmarkModels])])
+    this.flashPicture = flashPicture
     if (this.ui.ended) return
     const { impactAt } = worldQueries(this.grounds)
     const groundAt = (x, z) => {
@@ -148,12 +178,12 @@ export default class WarplaneScene extends Scene3D {
     }
     Object.assign(this, { groundAt, impactAt })
     const { body, model } = makeWarplane(description,
-      { clock: this.session.clock, limit: mapSize * .25, groundAt, targets: this.buildings.map(({ body }) => body) }, { impactAt })
+      { clock: this.session.clock, limit: mapSize * .25, groundAt, ordnance: ordnance.rocket, targets: this.buildings.map(({ body }) => body) }, { impactAt, smokesBelow: bomberSmokes })
     this.player = body
     this.guns = new GunTurrets({ plane: body, targets: this.fighters, clock: this.session.clock, turrets: description.turrets })
     this.add(this.guns, new ProjectilesModel(this.guns, { shotSound: 'aircraft-gun.mp3' }))
     this.fighterWait.start(fighterWaits.first)
-    this.controllers.push(new WarplaneKeys(body, new Input(inputLayouts.warplane), { guns: this.guns }))
+    this.controllers.push(new WarplaneKeys(body, new Input(rocketLayout), { bombKey: rocketLayout.bombKey, guns: this.guns }))
     this.audioPlayer = () => model
     // the camera flies behind the plane, never turning with it
     const chase = new ChaseCamera({ camera: this.camera, mesh: model.mesh, rotate: false, speed: body.speed * .75,
@@ -165,7 +195,7 @@ export default class WarplaneScene extends Scene3D {
     this.add(body, model, { update: () => this.followPlane() })
   }
 
-  /** The mark on the ground where a bomb dropped now would strike, while the plane can drop one. */
+  /** The mark on the ground where a rocket fired now would strike, while the plane can fire one. */
   showAim() {
     const { player, aimMark } = this
     const aim = player.alive && !player.landing && player.aim()
@@ -188,17 +218,23 @@ export default class WarplaneScene extends Scene3D {
 
   start() {
     super.start()
-    this.ui.showMessage(text.task)
+    this.ui.showMessage(text.task(scoreGoal))
   }
 
   /** What stands on the route comes into being, in its order, once it is `buildingDistance` ahead of the plane. */
   addLandmarks() {
-    while (this.landmarks[this.nextLandmark]?.u < this.travelled + buildingDistance) {
-      const thing = this.landmarks[this.nextLandmark++]
-      const building = createLandmark(thing, { clock: this.session.clock, targets: [this.player] })
+    const near = this.travelled + buildingDistance
+    while (this.nextSegment * segmentLength < near) {
+      this.route.forget(Math.floor(this.travelled / segmentLength))
+      this.landmarks.push(...this.route.segment(this.nextSegment++).things)
+    }
+    while (this.landmarks[0]?.u < near) {
+      const thing = this.landmarks.shift()
+      const building = createLandmark(thing, { clock: this.session.clock, targets: [this.player], flashPicture: this.flashPicture })
       const { body, model } = building
       Object.assign(body, { x: thing.x, z: this.travelled - thing.u })
       building.counted = false
+      if (thing.kind === 'fleeing-train') building.flight = { u: thing.u, tunnel: thing.tunnel }
       this.buildings.push(building)
       this.player.targets.push(body)
       this.add(body, model)
@@ -222,8 +258,8 @@ export default class WarplaneScene extends Scene3D {
     if (body.alive) return
     if (!fighter.counted) {
       fighter.counted = true
-      this.score++
-      this.fighterWait.start(fighterWaits.next)
+      this.scorePoints(points.fighter, body)
+      this.fighterWait.start(fighterWait(this.travelled))
     }
     if (!body.airborne) body.z += deltaSpeed
     if (body.z <= this.camera.position.z + 200) return
@@ -233,27 +269,74 @@ export default class WarplaneScene extends Scene3D {
     model.end()
   })
 
-  /** Buildings come at the plane with the ground and are gone once behind it. */
-  moveBuildings = deltaSpeed => [...this.buildings].forEach(building => {
-    const { body, model } = building
-    body.z += deltaSpeed
-    if (body.z <= this.camera.position.z + 200) return
-    this.buildings.splice(this.buildings.indexOf(building), 1)
-    this.player.targets.splice(this.player.targets.indexOf(body), 1)
-    this.remove(body, model)
-    model.end()
-  })
+  /**
+   * A fleeing train runs along the railway for its tunnel, and is gone, scoring nothing, once it is in; a hit one
+   * stops where it is.
+   */
+  driveTrains(delta) {
+    for (const building of [...this.buildings]) {
+      const { body, model, flight } = building
+      if (!flight || !body.alive) continue
+      const step = tunnel.speed * delta
+      flight.u += step
+      body.z -= step
+      body.x = railwayAt(flight.u)
+      model.mesh.rotation.y = railwayTurn(flight.u)
+      if (flight.u - body.size.length / 2 < flight.tunnel) continue
+      this.buildings.splice(this.buildings.indexOf(building), 1)
+      this.player.targets.splice(this.player.targets.indexOf(body), 1)
+      this.remove(body, model)
+      model.end()
+    }
+  }
 
-  /** A destroyed factory, bridge or train scores, a destroyed civil building costs a point. */
+  /**
+   * Buildings come at the plane with the ground and are gone once behind it. A gun the plane has passed keeps firing
+   * after it only half as far along the ground as it reaches (owner, 2026-12-07).
+   */
+  moveBuildings(deltaSpeed) {
+    for (const building of [...this.buildings]) {
+      const { body, model } = building
+      body.z += deltaSpeed
+      if (body.gun && !building.passed && body.z > this.player.z) {
+        building.passed = true
+        body.gun = firingBehind(body.gun, this.player.y - body.y)
+      }
+      if (body.z <= this.camera.position.z + 200) continue
+      this.buildings.splice(this.buildings.indexOf(building), 1)
+      this.player.targets.splice(this.player.targets.indexOf(body), 1)
+      this.remove(body, model)
+      model.end()
+    }
+  }
+
+  /** Each destroyed building scores its `points`, a civil one costs them. */
   countDestroyed() {
     for (const building of this.buildings) {
       if (building.counted || building.body.alive) continue
       building.counted = true
-      if (missionTargets.includes(building.body.kind)) this.score++
-      if (building.body.kind === 'civil') {
-        this.ui.showMessage(text.warCrime)
-        this.score--
-      }
+      this.scorePoints(points[building.body.kind] ?? 0, building.body)
+      if (building.body.kind === 'civil') this.ui.showMessage(text.warCrime)
+    }
+  }
+
+  /** Adds `gained` points, shown rising over the top of `body`. */
+  scorePoints(gained, { x, y, z, size }) {
+    if (!gained) return
+    this.score += gained
+    const mark = new ScoreMark(gained, { x, y: y + size.height / 2, z })
+    this.scoreMarks.push(mark)
+    this.add(mark)
+  }
+
+  /** The marks come at the plane with the ground, and are gone once faded. */
+  moveScoreMarks(deltaSpeed) {
+    for (const mark of [...this.scoreMarks]) {
+      mark.mesh.position.z += deltaSpeed
+      if (!mark.done) continue
+      this.scoreMarks.splice(this.scoreMarks.indexOf(mark), 1)
+      this.remove(mark)
+      mark.end()
     }
   }
 
@@ -264,9 +347,15 @@ export default class WarplaneScene extends Scene3D {
     if (this.sinceEnd >= endDelay) finish()
   }
 
-  sceneUI(time) {
-    const timeLeft = totalTime - Math.floor(time)
-    return this.ui.scoreUI('Score', this.score, 'Time left', Math.max(timeLeft, 0), 'blink')
+  /** Top left, the bomber's health and the score. */
+  sceneUI() {
+    const health = this.player?.health
+    return /* html */`
+      <div class="top-left">
+        ${health ? healthBar(health.current / health.maximum) : ''}
+        <div>${text.score}: ${this.score}</div>
+      </div>
+    `
   }
 
   update(delta, time) {
@@ -275,8 +364,10 @@ export default class WarplaneScene extends Scene3D {
     this.audioWorldOffset.z -= deltaSpeed
     this.travelled += deltaSpeed
     this.moveLand(deltaSpeed)
+    this.driveTrains(delta)
     this.moveBuildings(deltaSpeed)
     this.moveFighters(deltaSpeed)
+    this.moveScoreMarks(deltaSpeed)
     super.update(delta, time)
     this.showTracks()
     this.countDestroyed()
@@ -285,8 +376,8 @@ export default class WarplaneScene extends Scene3D {
       return this.finishAfterDelay(delta, () => this.defeat(text.defeat))
 
     this.addLandmarks()
-    if (time < totalTime - 10 && this.fighterWait.ready && !this.fighters.some(fighter => fighter.alive)) this.addFighter()
-    if (time >= totalTime) {
+    if (this.fighterWait.ready && !this.fighters.some(fighter => fighter.alive)) this.addFighter()
+    if (this.score >= scoreGoal) {
       this.player.setState('land')
       this.finishAfterDelay(delta, () => this.victory(text.victory))
     }

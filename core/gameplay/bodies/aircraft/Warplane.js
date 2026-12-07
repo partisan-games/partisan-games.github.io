@@ -2,6 +2,7 @@ import Body from '../Body.js'
 import Cooldown from '../../Cooldown.js'
 import ProjectilePool from '../projectiles/ProjectilePool.js'
 import FallingBomb, { fallingBomb } from '../projectiles/FallingBomb.js'
+import Missile, { missile } from '../projectiles/Missile.js'
 import { bombPull } from '../projectiles/Bomb.js'
 import { toughness } from '../../durability.js'
 import { mayEnter, parked, touchdown } from './planeStates.js'
@@ -15,6 +16,16 @@ import { mayEnter, parked, touchdown } from './planeStates.js'
  */
 export const warplane = { speed: 40, height: 60, reload: .5, steering: 12, braking: 18, banking: 6,
   maxRoll: Math.PI / 6, sink: .5, crashRoll: .375 }
+
+/**
+ * What a warplane sends at the ground: bombs that fall from under it, keeping its way, or rockets that fly ahead and
+ * down at `speed` metres a second, `dive` below level, straight to where its aim shows. Each lasts `life` seconds.
+ */
+export const ordnance = {
+  bomb: { name: 'bomb', make: groundAt => new FallingBomb({ groundAt }), life: fallingBomb.life, speed: 0, dive: 0, falls: true },
+  rocket: { name: 'rocket', make: groundAt => new Missile({ groundAt }), life: missile.life, speed: 60, dive: Math.atan2(50, 75),
+    falls: false },
+}
 
 /** A model as the plain warplane, a bomber: its speed, firepower and rate of bombs as shares, and its toughness. */
 const plainPerformance = { speed: 1, ...toughness('bomber'), firepower: 1, bombRate: 1 }
@@ -32,22 +43,22 @@ const states = {
 /**
  * A warplane flying on its way, `yaw`, while the world moves past it: steered, it moves across within `limit` metres
  * either side and up or down between half and twice its cruising height, banking as it goes. It drops bombs on the
- * living ones of `targets`; they burst on the ground `groundAt(x, z)` gives. Set to `land`, or shot
+ * living ones of `targets`, or fires rockets at them as its `ordnance` is; they burst on the ground `groundAt(x, z)` gives. Set to `land`, or shot
  * down, it sinks to the ground. `clock` is the game clock. Its model's `performance` sets how fast it flies and steers,
  * how much it takes, how hard its guns hit and how often it drops a bomb.
  */
 export default class Warplane extends Body {
   constructor({ clock, limit = 50, height = warplane.height, groundAt = () => 0, targets = [],
-    size = { length: 6, height: 2, width: 6 }, launchHeight = -size.height * .33, performance = {}, ...rest } = {}) {
+    size = { length: 6, height: 2, width: 6 }, launchHeight = -size.height * .33, performance = {}, ordnance: weapon = ordnance.bomb, ...rest } = {}) {
     const model = { ...plainPerformance, ...performance }
     super({ size, health: model.health, bulletShare: model.bulletShare, y: height, yaw: Math.PI / 2, initial: 'move', ...rest, states })
-    Object.assign(this, { limit, targets, groundAt, launchHeight, performance: model, speed: warplane.speed * model.speed })
+    Object.assign(this, { limit, targets, groundAt, launchHeight, ordnance: weapon, performance: model, speed: warplane.speed * model.speed })
     this.heights = { min: height / 2, max: height * 2 }
     this.velocity = { x: 0, y: 0 }
     this.roll = 0
     this.steering = { across: 0, climb: 0 }
     this.reload = new Cooldown({ seconds: warplane.reload / model.bombRate, clock })
-    this.bombs = new ProjectilePool(() => new FallingBomb({ groundAt }))
+    this.bombs = new ProjectilePool(() => weapon.make(groundAt))
     this.bombsDropped = 0
   }
 
@@ -71,24 +82,25 @@ export default class Warplane extends Body {
   }
 
   /**
-   * Where the ground is now that a bomb dropped now would strike: it keeps the plane's way, falling under it, while the
-   * ground ahead comes at the plane at its speed, the world moving past it; found within `step` seconds of its fall.
-   * Null if the bomb would not come down in its life.
+   * Where the ground is now that a bomb or rocket let go now would strike, as the ground ahead comes at the plane at its
+   * speed, the world moving past it; found within `step` seconds of its flight. Null if it would not come down in its life.
    */
   aim(step = .02) {
-    const from = this.launchPoint, pull = bombPull(this.gravity)
-    for (let time = 0; time <= fallingBomb.life; time += step) {
-      const z = from.z - this.speed * time
-      const ground = this.groundAt(from.x, z)
-      if (from.y - pull * time * time / 2 <= ground) return { x: from.x, y: ground, z }
+    const from = this.launchPoint, { speed, dive, life, falls } = this.ordnance
+    const pull = falls ? bombPull(this.gravity) : 0, level = Math.cos(dive) * speed, sink = Math.sin(dive) * speed
+    for (let time = 0; time <= life; time += step) {
+      const x = from.x + Math.cos(this.yaw) * level * time
+      const z = from.z - Math.sin(this.yaw) * level * time - this.speed * time
+      const ground = this.groundAt(x, z)
+      if (from.y - sink * time - pull * time * time / 2 <= ground) return { x, y: ground, z }
     }
     return null
   }
 
-  /** Drops a bomb if it may and has reloaded; returns whether it dropped one. */
+  /** Drops a bomb, or fires a rocket, if it may and has reloaded; returns whether it did. */
   dropBomb() {
     if (this.dead || this.landing || !this.reload.ready) return false
-    this.bombs.fire(this.launchPoint, this.yaw, 0, 0)
+    this.bombs.fire(this.launchPoint, this.yaw, -this.ordnance.dive, this.ordnance.speed)
     this.bombsDropped++
     this.reload.start()
     return true

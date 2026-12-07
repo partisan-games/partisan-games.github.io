@@ -104,8 +104,9 @@ export const texts = {
     victory: 'Mission accomplished. The assault on Šolta succeeded and your troops have returned safely to Vis.',
   },
   ratweek: {
-    report: 'Yugoslavia, September 1944\n\nGerman troops from Greece rush north to stop the liberation of Belgrade. Your task is to bomb the railways and bridges in their way.',
-    task: 'Destroy bridges, trains and factories.<br><br>Do not hit civilian houses.',
+    report: 'Yugoslavia, September 1944\n\nStop the German retreat from Greece. Destroy bridges, trains and factories. Spare civilian houses.',
+    task: goal => `Score ${goal} points by destroying enemy objects.`,
+    score: 'Score',
     warCrime: 'No! Destruction of civilian buildings is a war crime.',
     victory: 'You have completed the mission.',
     defeat: 'You have failed.',

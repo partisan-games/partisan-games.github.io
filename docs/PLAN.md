@@ -14,7 +14,8 @@ Redosled: prvo ono od čega drugo zavisi ili što menja iste fajlove, da se svak
 | 6 | [IG-43](#ig-43) | Spomenici kao virtuelni muzej na otvorenom: raspored, novi spomenici, kretanje i pasoš posetioca | Claude | 📋 TODO |
 | 7 | [IG-54](#ig-54) | Opis porekla na jugoslovenskom ratištu za modele u katalogu koji ga nemaju | Claude | 📋 TODO |
 | 8 | [IG-55](#ig-55) | Kraljevo: tenk gura olupine kamiona | Claude | 📋 TODO |
-| 9 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
+| 9 | [IG-56](#ig-56) | Ratweek: jasan cilj, bodovanje i uputstvo igraču | Claude | 🔄 In progress |
+| 10 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
 
 <a id="todo"></a>
 ## TODO
@@ -127,6 +128,22 @@ Olupine kamiona na putu su sada nepomične prepreke ([kraljevo.js](../scenes/kra
 
 - [ ] Claude: olupina postaje telo sa masom izgorelog kamiona iz izvora (Opel Blitz prazan oko 2,1 t, bez tereta i guma lakša), koje Renault FT od 6,5 t gura sporo i uz otpor; borac koji se iza nje zaklanja ostaje uz nju dok se pomera ili traži drugi zaklon.
 - [ ] Gotovo kad: unit test pokazuje da se olupina pomeri kad tenk udari u nju, a zaklon njenog borca ide za njom.
+
+<a id="ig-56"></a>
+### IG-56 · Ratweek: cilj, bodovi i uputstvo
+
+Igra ima samo dva ishoda: pad aviona ili 500 poena; do tada se leti bez kraja nad proceduralno generisanim nivoom, a svaki uništen bitan objekat igraču vidljivo pokaže koliko je poena doneo. Mora biti igriva i na mobilnom (vlasnik, 2026-12-07).
+
+- [x] Bodovanje u [Main](../scenes/ratweek/Main.js) (vlasnik, 2026-12-07): fabrika 50, voz u bekstvu 60, most 40, voz 30, lovac 25, Flakvierling 20, kula 15, vojnik 5, kuća civila −20; pobeda na 500, bez vremenske granice; uvod i poruka u letu „Score 500 points.” u [texts](../scenes/texts.js).
+- [x] Paketi (vlasnik, 2026-12-07): selo (kuće, negativni poeni); most (most, kula, 2–3 vojnika); stanica (vozovi, kule, Flakvierling); fabrika (fabrika, kule); voz u bekstvu ka tunelu, sporiji od aviona, ali sa tunelom blizu, pa ako uđe, poeni su izgubljeni; ulaz tunela u brdo je novi model. Selo obično stoji odvojeno od vojnih ciljeva, a ponekad namerno blizu njih radi otežanja. Svaka dva kilometra paketima dodaju po jednog vojnika. Flakvierling stoji samo kod stanice, dvostruko veći u krugu džakova da se vidi, sa upola manjom štetom (vlasnik, 2026-12-07).
+- [x] Lakša igra (vlasnik, 2026-12-07): kule i vojnici nanose upola manju štetu, a kad ih avion preleti pucaju za njim upola kraće; prvi lovac dolazi posle 40 s.
+- [x] Lovci (vlasnik, 2026-12-07): sledeći dolazi 2 s ranije za svaki pređeni km, najranije 12 s posle prethodnog.
+- [x] Trasa bez kraja, unapred osmišljena (vlasnik, 2026-12-07): [route.js](../scenes/ratweek/route.js) ponavlja niz od 5 km (ravnica sa stanicom, klisura sa rekom i mostovima, selo uz fabriku, voz u bekstvu ka tunelu, ravnica sa selom), a seme igre bira samo detalje; svaka dva kilometra dodaju po jednog vojnika, najviše 6 po kilometru.
+- [x] Voz u bekstvu: na četvrtom kilometru niza voz kreće 250 m pred tunel brzinom 22 m/s (avion 40), tunel je kameni ulaz u kodu pod ogrankom brda; pogođen donosi 60, a u tunelu nestaje bez poena.
+- [x] Tlo: svaki komad zemlje dobija sopstvenu sliku nacrtanu po svojoj ruti ([groundPaint](../scenes/ratweek/groundPaint.js), oko 7 ms po komadu), a velika slika od 408 KB i njen skript su uklonjeni.
+- [x] Znak poena: [ScoreMark](../scenes/ratweek/ScoreMark.js), „+N” ili crveno „−N” iznad uništenog objekta, iste veličine na svakom ekranu, diže se i bledi za sekundu.
+- [ ] Claude: provera u igri (na vlasnikov znak): izgled tla, tunela i oznake poena, i da li je voz u bekstvu stigljiv.
+- [x] Gotovo kad: unit testovi pokazuju da isto seme daje istu trasu i da se trasa pravi i posle 50 km bez preklapanja objekata; da uništen objekat donosi poene iz tablice i diže svoj znak; i da kasniji odsečci imaju jaču odbranu i češće lovce.
 
 <a id="tz-01"></a>
 ### TZ-01 · Merenje težine nivoa botom

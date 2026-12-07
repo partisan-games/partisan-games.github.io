@@ -4,10 +4,10 @@ import { attackLabels } from './keys.js'
 
 /**
  * The input each kind of player actor is driven with, in its game and in the catalog alike: the key that attacks and
- * the buttons on the screen; a first-person player looks round with the mouse or a finger. The Potez drops a bomb on its `bombKey`, Enter, or the 💣 button.
+ * the buttons on the screen; a first-person player looks round with the mouse or a finger. The Potez and the warplane drop a bomb on their `bombKey`, Enter, or the 💣 button.
  */
 export const inputLayouts = {
-  warplane: { attackKey: 'Space', buttonDict: { attack: icons.bomb, attack2: icons.shoot } },
+  warplane: { attackKey: 'Space', buttonDict: { attack: icons.shoot, special: icons.bomb }, bombKey: attackLabels.Enter },
   grenadier: { attackKey: 'Space', buttonDict: { attack: icons.grenade } },
   boat: { attackKey: 'Space', buttonDict: { attack: icons.shoot, attack2: icons.rocket } },
   potez: { attackKey: 'Space', buttonDict: { attack: icons.shoot, special: icons.bomb }, bombKey: attackLabels.Enter },

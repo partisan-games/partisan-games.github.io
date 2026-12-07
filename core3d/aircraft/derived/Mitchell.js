@@ -17,10 +17,10 @@ const discPropellers = { model: blades, engines: [['Cylinder04-FACES'], ['Cylind
 export const models = [body, blades]
 
 /**
- * Where its guns are, as shares of its length and height from its place, at its belly: the nose, the top turret behind
- * the cockpit and the tail.
+ * Where its guns are, as shares of its length and height from its place, the middle of its model, as the model has
+ * them: the nose, the top turret behind the wings and the tail.
  */
-const turrets = [{ ahead: .5, above: .45 }, { ahead: .1, above: .8 }, { ahead: -.5, above: .5 }]
+const turrets = [{ ahead: .5, above: 0 }, { ahead: -.09, above: .18 }, { ahead: -.49, above: 0 }]
 
 /** How it looks, for a warplane made of a body and its model, and what it really was: a North American B-25 Mitchell. */
 export const description = { model: body, discPropellers, physical: modelStatistics['b-25'], performance: modelPerformance['b-25'], turrets }

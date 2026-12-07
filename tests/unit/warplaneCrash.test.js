@@ -2,7 +2,9 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import * as THREE from 'three'
 import WarplaneModel from '/core3d/actor/aircraft/WarplaneModel.js'
-import Warplane from '/core/gameplay/bodies/aircraft/Warplane.js'
+import Warplane, { ordnance } from '/core/gameplay/bodies/aircraft/Warplane.js'
+import { distanceGain } from '/core/io/audio/SpatialAudio.js'
+import { audioProfiles } from '/core/io/audio/audioProfiles.js'
 import worldQueries from '/core3d/actor/characters/worldQueries.js'
 import GameClock from '/core/runtime/GameClock.js'
 import { createPageElements } from './helpers/dom.js'
@@ -66,4 +68,47 @@ test('a plane drops first the bombs its model carries outside, each gone from it
   body.dropBomb()
   model.update(1 / 30, 0)
   assert.deepEqual(shown(), [false, false], 'the last falls from inside it')
+})
+
+test('from the plane its own bombs and rockets are heard all the way down, and their blast as loud as one 50 m off', async t => {
+  createPageElements()
+  await import('/core3d/Particles.js')
+  for (const weapon of [ordnance.bomb, ordnance.rocket]) {
+    const clock = new GameClock()
+    const body = new Warplane({ clock, groundAt: () => 0, ordnance: weapon })
+    const model = new WarplaneModel(body, { mesh: new THREE.Group() })
+    const emit = t.mock.fn()
+    model.audioScene = { emit, attach() {} }
+    body.dropBomb()
+    model.update(1 / 30, 0)
+    const [{ body: shell, flightSound }] = model.bombs
+    const heard = profile => distanceGain(Math.hypot(shell.x - body.x, shell.y - body.y, shell.z - body.z), audioProfiles[profile])
+    let farthest = 1
+    for (let i = 0; i < 300 && !emit.mock.callCount(); i++) {
+      clock.advance(1 / 30)
+      body.update(1 / 30)
+      if (shell.state === 'flight') farthest = Math.min(farthest, heard(flightSound.options.profile))
+      model.update(1 / 30, 0)
+    }
+    assert.equal(emit.mock.callCount(), 1, `the ${weapon.name} bursts`)
+    assert.ok(farthest > 0, `the ${weapon.name} is heard in all its flight`)
+    const { profile, spatial: { position } } = emit.mock.calls[0].arguments[1]
+    const blast = distanceGain(Math.hypot(position.x - body.x, position.y - body.y, position.z - body.z), audioProfiles[profile])
+    assert.ok(blast >= distanceGain(50, audioProfiles.explosion), `the ${weapon.name}'s blast is heard from the plane`)
+  }
+})
+
+test('a plane smokes from its first hit, or one told so only once its health is down to that share', async() => {
+  createPageElements()
+  for (const [smokesBelow, hurt, smoking] of [[undefined, 10, true], [.6, 30, false], [.6, 40, true]]) {
+    const body = new Warplane({ clock: new GameClock(), size: { length: 9, height: 3, width: 10 }, y: 30 })
+    const model = new WarplaneModel(body, { mesh: new THREE.Group(), smokesBelow })
+    // the model loads its particles on its own
+    await import('/core3d/Particles.js')
+    await new Promise(setImmediate)
+    body.hitsTaken = 1
+    body.health.damage(body.health.maximum * hurt / 100)
+    model.update(1 / 30, 0)
+    assert.equal(Boolean(model.smoke), smoking, `${hurt}% of its health lost, smoking from ${smokesBelow ?? 'the first hit'}`)
+  }
 })

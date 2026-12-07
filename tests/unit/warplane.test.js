@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import GameClock from '/core/runtime/GameClock.js'
-import Warplane, { warplane } from '/core/gameplay/bodies/aircraft/Warplane.js'
+import Warplane, { warplane, ordnance } from '/core/gameplay/bodies/aircraft/Warplane.js'
 import Building from '/core/gameplay/bodies/buildings/Building.js'
 import Tower, { tower } from '/core/gameplay/bodies/buildings/Tower.js'
 import WarplaneKeys from '/core/gameplay/controllers/WarplaneKeys.js'
@@ -51,7 +51,7 @@ test('keys drop a bomb, and the next only after its reload of game time; it fall
   // a building below, where the bombs fall from 29 m up as the world here stands still
   const target = new Building({ x: 0, y: 5, z: 0, size: { length: 30, height: 10, width: 30 } })
   const plane = new Warplane({ clock, targets: [target], height: 29 })
-  const keys = new WarplaneKeys(plane, { attack: true })
+  const keys = new WarplaneKeys(plane, { keyboard: { pressed: { Enter: true } } }, { bombKey: 'Enter' })
   keys.update()
   keys.update()
   assert.equal(plane.bombsDropped, 1)
@@ -76,6 +76,26 @@ test('a bomb dropped now strikes the ground the aim shows, ahead of the plane as
       clock.advance(1 / 30)
       target.z += plane.speed / 30
       plane.update(1 / 30)
+    }
+    assert.equal(target.dead, struck, beyond ? 'ground beyond the aim is missed' : 'the aimed ground is hit')
+  }
+})
+
+test('armed with rockets, it fires them ahead and down to the ground its aim shows', () => {
+  for (const [beyond, struck] of [[0, true], [30, false]]) {
+    const clock = new GameClock(), plane = new Warplane({ clock, groundAt: () => 2, ordnance: ordnance.rocket })
+    const { x, z } = plane.aim()
+    assert.ok(z < plane.z - 50, `the aim is well ahead of the plane: ${z}`)
+    const target = new Building({ x, y: 4, z: z - beyond, size: { length: 8, height: 4, width: 8 } })
+    plane.targets.push(target)
+    plane.dropBomb()
+    const [rocket] = plane.bombs.projectiles
+    // the world moves past the plane, as in the game
+    for (let i = 0; i < 90; i++) {
+      clock.advance(1 / 30)
+      target.z += plane.speed / 30
+      plane.update(1 / 30)
+      if (i === 14) assert.ok(rocket.z < plane.z - 10, `the rocket flies ahead of the plane: ${rocket.z}`)
     }
     assert.equal(target.dead, struck, beyond ? 'ground beyond the aim is missed' : 'the aimed ground is hit')
   }
@@ -197,11 +217,11 @@ test('the bomber\'s guns fire only while held, lead a crossing fighter and shoot
   fighter.setState('extend')
   fighter.goal = { x: 1000, y: bomber.y, z: -80 }
   const guns = new GunTurrets({ plane: bomber, targets: [fighter], clock })
-  const keys = new WarplaneKeys(bomber, { attack2: false }, { guns })
+  const keys = new WarplaneKeys(bomber, { attack: false }, { guns })
   keys.update()
   play(clock, [fighter, guns], .5)
   assert.equal(guns.shotsFired, 0, 'they hold their fire until the player fires')
-  keys.input.attack2 = true
+  keys.input.attack = true
   keys.update()
   play(clock, [fighter, guns], 3)
   assert.ok(guns.shotsFired > 0)

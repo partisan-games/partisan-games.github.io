@@ -9,6 +9,7 @@ import Barrier, * as barrierModule from '/core3d/actor/buildings/Barriers.js'
 import Spomenik, * as spomenikModule from '/core3d/actor/buildings/Spomenik.js'
 import FacadeHouse, * as facadeModule from '/core3d/actor/buildings/FacadeHouse.js'
 import Milutin, * as monumentModule from '/core3d/actor/buildings/Milutin.js'
+import RailwayPiece, * as railwayModule from '/core3d/actor/buildings/Railway.js'
 import { requestModels } from '/core3d/assets/models.js'
 import Sandbags, * as sandbagsModule from '/core3d/actor/buildings/Sandbags.js'
 import SandbagWalls, * as sandbagWallsModule from '/core3d/actor/buildings/SandbagWalls.js'
@@ -73,6 +74,20 @@ const milutin = {
     return block
   },
 }
+
+/** The pieces of the railways, each alone; the last ones no game lays yet. */
+const railwayGames = { 'track-sparse': 'ratweek', bridge: 'ratweek', 'narrow-track': 'ostrelj' }
+const railway = Object.entries(railwayModule.railwayPieces).map(([kind, { name, model }]) => ({
+  id: `railway-${kind}`, name, game: railwayGames[kind] ? gameTitles(railwayGames[kind]) : 'Zajednička biblioteka',
+  block: railwayModule, stage: Stage3D,
+  catalogGroup: ['Scenografija', 'Pruga'],
+  create: async stage => {
+    await requestModels([model])
+    const block = new RailwayPiece(kind)
+    stage.add(block)
+    return block
+  },
+}))
 
 const sandbags = {
   id: 'sandbags', name: 'Džakovi peska', game: gameTitles('crveni-krst', 'kraljevo', 'ostrelj'), block: sandbagsModule, stage: Stage3D,
@@ -393,4 +408,4 @@ const grenades = [
   },
 }))
 
-export const props = [...camp, church, milutin, partisanCap, workerCap, ...guns, ...grenades, sandbags, ...sandbagWalls, ...lineCovers, barricade, ...barriers, wireFence, facadeHouse, ...town, ...debris, ...trees, ...ruins, ...reserveRuins, ...spomenici, ...village, ...trains, ...ships, ...guns3d]
+export const props = [...camp, church, milutin, ...railway, partisanCap, workerCap, ...guns, ...grenades, sandbags, ...sandbagWalls, ...lineCovers, barricade, ...barriers, wireFence, facadeHouse, ...town, ...debris, ...trees, ...ruins, ...reserveRuins, ...spomenici, ...village, ...trains, ...ships, ...guns3d]

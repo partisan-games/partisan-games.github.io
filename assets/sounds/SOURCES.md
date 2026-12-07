@@ -19,6 +19,7 @@ Owner-selected sources below are labelled CC0 1.0 on their source pages (Ustanak
 | water-impact.mp3 | [qubodup — Big Water Splash](https://freesound.org/people/qubodup/sounds/442773/) | Mono, −3 dB; a large splash, not a separately recorded underwater detonation |
 | metal-impact.mp3 | [RyanKingArt — Metal Impact](https://freesound.org/people/RyanKingArt/sounds/620077/) | Mono, −3 dB |
 | air-raid-siren.mp3 | [cocaine — Air Raid Siren](https://freesound.org/people/cocaine/sounds/157463/) (owner-selected 2026-11-20) | One rise-hold-fall cycle, 15.0–29.5 s; mono; 30 ms fade in, 1 s fade out; −5 dB to about −26 LUFS (ambience) |
+| rocket-thrust.mp3 | [qubodup — Rocket Boost Engine Loop](https://freesound.org/people/qubodup/sounds/146770/) | Existing mono preview; designed engine effect, not an authenticated lunar recording |
 | birds-forest.mp3 | [AudioPapkin — Forest atmosphere (localization Poland)](https://freesound.org/people/AudioPapkin/sounds/813278/) | 15 s stereo loop from 43–58.25 s with 250 ms cyclic crossfade; −3.2 dB to −30 LUFS |
 | steam-whistle.mp3 | [Bidone — Steam Whistle.mp3](https://freesound.org/people/Bidone/sounds/71778/) | One whole blast with its natural tail, 0.33–3.18 s (2.85 s); mono; 30 ms fade in, 150 ms fade out; −2.1 dB to −22 LUFS; locomotive type not stated |
 | steam-whistle-short.mp3 | the same blast as steam-whistle.mp3 | Its first 0.5 s with a 150 ms fade out, for the two short blasts of the departure signal |

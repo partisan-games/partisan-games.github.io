@@ -78,35 +78,6 @@ export function createFirTree({ x = 0, y = 0, z = 0, size = 5 } = {}) {
   return group
 }
 
-let firBatch
-
-/** Draw the firs of a piece of land in one batch per part, sharing their geometry between pieces. */
-export function createFirTrees(positions) {
-  const group = new THREE.Group()
-  if (!positions.length) return group
-  firBatch ??= {
-    material: new THREE.MeshLambertMaterial(),
-    geometries: firParts.map(({ y, shape }) => new THREE.CylinderGeometry(...shape).translate(0, y, 0)),
-  }
-  const batches = firBatch.geometries.map(geometry => {
-    const mesh = new THREE.InstancedMesh(geometry, firBatch.material, positions.length)
-    mesh.castShadow = true
-    group.add(mesh)
-    return mesh
-  })
-  const tree = new THREE.Object3D()
-  positions.forEach(({ x, y, z }, i) => {
-    const bark = similarColor(browns[1]), needles = randomNuance()
-    placeFir(tree, { x, y, z, size: 5 })
-    tree.updateMatrix()
-    batches.forEach((mesh, part) => {
-      mesh.setMatrixAt(i, tree.matrix)
-      mesh.setColorAt(i, part ? needles : bark)
-    })
-  })
-  return group
-}
-
 export function createTrees({ mapSize = 100, size = 4, n = maxItems(mapSize, size) / 4, nFirTrees = 0, coords = getEmptyCoords({ mapSize, fieldSize: size }) } = {}) {
   const group = new THREE.Group()
   for (let i = 0; i < n; i++) {
