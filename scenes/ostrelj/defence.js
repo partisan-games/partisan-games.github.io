@@ -3,7 +3,7 @@ import { MathUtils } from 'three'
 const { smoothstep } = MathUtils
 
 /**
- * The defence of the train beyond Oštrelj ([KONTEKST](../../docs/KONTEKST.md#partisan-railway)): four stretches of
+ * The defence of the train beyond Oštrelj ([IGRE](../../docs/IGRE.md#partisan-railway)): four stretches of
  * the line, each `from` and `to` metres the train has travelled from the station, which it runs at its own `speed` in
  * metres a second, slowest up the stony plateau. It gathers speed by `accel` and brakes by `brake` metres a second
  * squared; it stops at the water station until it has taken water for `water.seconds` and the station's ambush has

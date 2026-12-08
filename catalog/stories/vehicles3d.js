@@ -8,19 +8,24 @@ import { modelStatistics } from '/core/gameplay/modelStatistics.js'
 const subgroups = { lightTank: 'Tenkovi', mediumTank: 'Tenkovi', heavyTank: 'Tenkovi', armoredCar: 'Oklopna vozila',
   car: 'Automobili', truck: 'Kamioni', mine: 'Tenkovi' }
 
-/** The record of vehicle `id`, a lowpoly copy sharing that of the vehicle it stands in for. */
-const statisticsOf = id => modelStatistics[id] ?? modelStatistics[id.replace(/-lowpoly(-\d+)?$/, '')]
+/**
+ * The record of vehicle `id`; a lowpoly, detailed or paper-like copy, another model of a type or one with its top up
+ * shares that of the vehicle it stands in for.
+ */
+const statisticsOf = id => modelStatistics[id] ?? modelStatistics[id.replace(/(-lowpoly|-top|-paper|-detailed)?(-\d+)?$/, '')]
 
 /** The vehicles of the pool, each a body of a game no game uses yet (owner, 2026-12-03). */
-export const vehicles = Object.entries(pool.vehicles).filter(inCatalog).map(([id, { name, kind, model: made, looks }]) => ({
+export const vehicles = Object.entries(pool.vehicles).filter(inCatalog).map(([id, { name, kind, paint, model: made, looks }]) => ({
   id: `${id}-3d`, name, game: 'Zajednička biblioteka', block: pool, stage: Stage3D, catalogGroup: ['Vozila'],
   subgroup: subgroups[kind],
   looks: looks?.map(({ id: look, name: lookName, model: other }) => ({ id: look, name: lookName, value: other ?? made })),
   async create(stage, way, shown = made) {
     await requestModels([shown])
     const { body, model } = makeCharacter({ ...pool.descriptionOf(id), model: shown }, { wreckState: true })
-    body.physical = statisticsOf(id)
+    body.physical = statisticsOf(pool.vehicles[id].physicalModel ?? id)
     stage.add(body, model)
+    // seen without its pictures, it shows the paint of its army
+    stage.paint = paint
     stage.controllers.push({
       update() {
         body.steer({ ahead: body.state === 'move' ? 1 : 0 })

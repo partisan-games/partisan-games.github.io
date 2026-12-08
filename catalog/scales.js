@@ -2,7 +2,7 @@
  * Story projections use the scale of their group of games, in pixels per metre. The catalogue uses a common
  * preview scale for 2D soldiers across all views, and frames the 3D blocks of a sort by one box in metres, room for
  * the largest of them as the game shows it, so that a smaller one shows smaller. A soldier is framed by his body, the
- * tallest with his cap; a vehicle by the Panther's length with its gun, the Tiger's width and the Sherman V's aerial;
+ * tallest with his cap; a vehicle by the Panther's length with its gun, the Tiger's width and the Sherman M4A4's aerial;
  * a railway car by the BR 52 locomotive with its tender; a gun by the Flak 88 on its cross mount; a plane, whichever way its nose points, by the widest wings of its sort,
  * the Bf 110's among fighters and the Ju 52's among bombers. See docs/ART.md#razmera.
  */

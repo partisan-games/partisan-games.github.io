@@ -37,9 +37,15 @@ const player = aircraftId => stage => {
   return put(stage, body, new FighterBomberSprite(body, { src: image, ...fromAbove(stage), roundArt: aircraftRoundArt.player }))
 }
 
+/** The record of each enemy picture: the Bf 109s by their shape, two fighters no source identifies. */
+const enemyStatistics = Object.fromEntries([
+  ...['bf-109', 'fw-190', 'bf-109', 'bf-109', 'unidentified-fighter', 'unidentified-fighter'].map((key, i) => [attackPlaneImages.fighter[i], key]),
+  [attackPlaneImages.heavy[0], 'bf-110'], [attackPlaneImages.boss[0], 'he-111'],
+])
+
 /** An enemy plane in the middle with its nose down, drawn as picture `src`; its rounds fly at the stand-in. */
 const enemyPlane = type => (stage, way, src = attackPlaneImages[type][0]) => {
-  const physical = src === attackPlaneImages.fighter[0] ? modelStatistics['bf-109'] : undefined
+  const physical = modelStatistics[enemyStatistics[src]]
   const body = new AttackPlane({ kind: { ...attackPlaneModule.attackPlaneKinds[type], size: enemyAircraftSize(src), physical },
     ...at(stage, .5), clock: stage.session.clock })
   body.setState('idle')

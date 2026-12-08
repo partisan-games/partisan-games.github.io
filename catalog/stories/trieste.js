@@ -89,8 +89,10 @@ export const vehicles = [
 
 export const artillery = [
   { id: 'pak38', name: 'PaK 38', game, pxPerMeter, way: -1, block: antiTankGunModule, create: gun },
-  { id: 'bunker-do-trsta', name: 'Bunker', game, pxPerMeter, way: -1, block: bunkerModule, create: bunker('pillbox') },
-  { id: 'kuca-bunker', name: 'Kuća-bunker', game: gameTitles('krupanj', 'uprising', 'trieste'), pxPerMeter, way: -1, block: bunkerModule, create: bunker('house') },
+  { id: 'bunker-do-trsta', name: 'Bunker', game, pxPerMeter, way: -1, block: bunkerModule, create: bunker('pillbox'),
+    intro: 'Nemački betonski bunker iz igre Za Trst, iz kog mitraljez puca na tenk.' },
+  { id: 'kuca-bunker', name: 'Kuća-bunker', game: gameTitles('krupanj', 'uprising', 'trieste'), pxPerMeter, way: -1, block: bunkerModule, create: bunker('house'),
+    intro: 'Kuća pretvorena u utvrđenje, iz čijih prozora neprijatelj puca.' },
 ]
 
 export const aircraft = [{

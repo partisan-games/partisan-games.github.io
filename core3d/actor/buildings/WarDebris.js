@@ -12,9 +12,9 @@ const truckLooks = {
     forward: -1, wheels: /^Wheel_/,
     engine: [0, 1.27, -2.22], wreckFile: 'vehicle/truck/opel-blitz/wreck.webp',
   },
-  'army-truck': {
+  'henschel-33': {
     forward: 1, wheels: /^Wheel_/,
-    engine: [0, 1.72, 2.60], wreckFile: 'vehicle/truck/army-truck/wreck.webp',
+    engine: [0, 1.72, 2.60], wreckFile: 'vehicle/truck/henschel-33/wreck.webp',
   },
 }
 
@@ -43,9 +43,7 @@ function truckWheels(mesh, names) {
 export const warDebris = {
   // its size, more than its real height, gives it its real length and width
   truck: { name: 'Opel Blitz', model: { file: 'vehicle/truck/opel-blitz/model.glb', size: 2.802, angle: Math.PI, fitVisible: true } },
-  'truck-lowpoly': { name: 'Opel Blitz lowpoly', game: 'Zajednička biblioteka',
-    model: { file: 'vehicle/truck/opel-blitz-lowpoly/model.glb', size: 2.802, angle: Math.PI, fitVisible: true } },
-  'army-truck': { name: 'Nemački kamion', model: { file: 'vehicle/truck/army-truck/model.fbx', size: 3, fitVisible: true } },
+  'henschel-33': { name: 'Henschel 33', model: { file: 'vehicle/truck/henschel-33/model.fbx', size: 3, fitVisible: true } },
   barrel: { name: 'Bure', model: { file: 'item/barrel/model.fbx', size: .9, fitVisible: true } },
   'ammunition-box': { name: 'Sanduk municije', model: { file: 'item/ammunition-box/model.glb', size: .4, fitVisible: true } },
   // the Italian armoured car of the Great War, still with Italian units in Yugoslavia in 1941-1943
@@ -74,7 +72,7 @@ export default class WarDebris {
     this.kind = kind
     this.mesh = loadedModel(warDebris[kind].model).clone(true)
     warDebris[kind].prepare?.(this.mesh)
-    if (kind === 'army-truck') {
+    if (kind === 'henschel-33') {
       const windows = this.mesh.getObjectByName(armyWindows)
       if (windows) windows.material = glass
     }

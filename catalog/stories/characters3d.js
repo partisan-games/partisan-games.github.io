@@ -59,6 +59,7 @@ import * as workerModule from '/core3d/actor/derived/ww2/Worker.js'
 import * as prisonerModule from '/core3d/actor/derived/ww2/Prisoner.js'
 import Posture from '/core/gameplay/bodies/characters/Posture.js'
 import * as tankModule from '/core3d/actor/derived/Tank.js'
+import { modelStatistics } from '/core/gameplay/modelStatistics.js'
 import * as hotchkissModule from '/core3d/actor/derived/Hotchkiss.js'
 
 /** A character no game uses yet stays in the shared library, ready for one. */
@@ -1285,13 +1286,14 @@ function barrelControls(body, gun) {
   }
 }
 
-function tankStory(id, name, game, module, { aimBarrel = false } = {}) {
+function tankStory(id, name, game, module, { aimBarrel = false, physical } = {}) {
   const story = character(id, name, game, module)
   return {
     ...story, catalogGroup: ['Vozila'], subgroup: 'Tenkovi',
     async create(stage) {
       await requestModels(module.models)
       const { body, model } = makeCharacter(module.description, { wreckState: true })
+      body.physical = physical
       const turnBarrel = aimBarrel ? barrelControls(body, model.mesh.getObjectByName('gun')) : null
       stage.add(body, model)
       stage.controllers.push({
@@ -1313,13 +1315,13 @@ const hotchkissPaint = [
   const model = { ...hotchkissModule.description.model, file }
   return { ...look, value: tankStory('hotchkiss-h35-3d', 'Hotchkiss H35', 'Siege of Kraljevo', {
     models: [model], description: { ...hotchkissModule.description, model },
-  }, { aimBarrel: true }) }
+  }, { aimBarrel: true, physical: modelStatistics['hotchkiss-h35'] }) }
 })
 
 export const vehicles = [
-  tankStory('tenk-3d', 'Renault FT', gameTitles('rajlovac'), tankModule),
+  tankStory('tenk-3d', 'Renault FT', gameTitles('rajlovac'), tankModule, { physical: modelStatistics['renault-ft'] }),
   {
-    ...tankStory('hotchkiss-h35-3d', 'Hotchkiss H35', 'Siege of Kraljevo', hotchkissModule, { aimBarrel: true }),
+    ...tankStory('hotchkiss-h35-3d', 'Hotchkiss H35', 'Siege of Kraljevo', hotchkissModule, { aimBarrel: true, physical: modelStatistics['hotchkiss-h35'] }),
     looks: hotchkissPaint,
     create: (stage, _way, look = hotchkissPaint[0].value) => look.create(stage),
   },

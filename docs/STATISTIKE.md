@@ -32,7 +32,7 @@ Sve igre pucaju po tabeli kroz [firearmOf](../core/gameplay/Firearm.js):
 
 Izuzetak su vojnici spreda (Otpisani, padobranci u Drvaru): njihov rafal nanosi štetu u sekundi, a razmak hitaca prati nacrtanu animaciju pucanja, pa ostaje broj igre ([frontEnemyKinds](../core/gameplay/frontEnemyKinds.js)).
 
-Naziv, tip, kalibar i broj metaka su kako piše u [Oružju NOB](references/ww2-yu/oruzje-nob/README.md), prioritetnom izvoru; brzina paljbe, brzina zrna i efikasan domet su iz infoboksa engleske Vikipedije. Vrednosti, izvor i napomena svakog oružja su u njegovom zapisu u kodu, a [stranica statistika](../pages/statistike.html) ih prikazuje kao tabelu; vreme punjenja nijedan izvor ne daje, pa je u igri isto za svako oružje.
+Naziv, tip, kalibar i broj metaka su kako piše u [Oružju NOB](ORUZJE-NOB.md), prioritetnom izvoru; brzina paljbe, brzina zrna i efikasan domet su iz infoboksa engleske Vikipedije. Vrednosti, izvor i napomena svakog oružja su u njegovom zapisu u kodu, a [stranica statistika](../pages/statistike.html) ih prikazuje kao tabelu; vreme punjenja nijedan izvor ne daje, pa je u igri isto za svako oružje.
 
 ## Zdravlje i šteta
 

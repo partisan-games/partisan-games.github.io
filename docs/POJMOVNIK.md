@@ -5,14 +5,14 @@ Vlasnikovi nazivi koji se koriste u razgovoru, a nisu očigledni iz koda.
 | Naziv | U kodu | Gde |
 |---|---|---|
 | **IGRE** | | |
-| Čamac, Assault on Šolta | igra `solta`, adresa `#solta` | [Kontekst igre](KONTEKST.md#assault-on-šolta-čamac) |
-| Lokomotiva, Partisan Railway | igra `ostrelj`, po vagonima Vrhovnog štaba kod Oštrelja 1942, adresa `#ostrelj` | [Kontekst igre](KONTEKST.md#partisan-railway) |
+| Čamac, Assault on Šolta | igra `solta`, adresa `#solta` | [Igre](IGRE.md#assault-on-šolta-čamac) |
+| Lokomotiva, Partisan Railway | igra `ostrelj`, po vagonima Vrhovnog štaba kod Oštrelja 1942, adresa `#ostrelj` | [Igre](IGRE.md#partisan-railway) |
 | Naslovna animacija, The Germans Advance, nemačko napredovanje | [scenes/german-advance](../scenes/german-advance/), bez adrese | [Arhitektura](ARHITEKTURA.md#gradivni-blokovi) |
-| Otpisani, Liberation of Belgrade | igra `belgrade`, adresa `#belgrade` | [Kontekst igre](KONTEKST.md#liberation-of-belgrade-otpisani) |
-| Ratweek, Operation Ratweek | igra `ratweek`; „Warplane” je samo zajedničko telo bombardera i njegove komande (`Warplane.js`, `WarplaneKeys`), ne nivo | [Kontekst igre](KONTEKST.md#operation-ratweek) |
-| Tenkići, Sremski front, Syrmian Front | igra `syrmian-front`, adresa `#syrmian-front` | [Kontekst igre](KONTEKST.md#syrmian-front-tenkići) |
-| Ustanak, Uprising in Montenegro | igra `uprising`, adresa `#uprising` | [Kontekst igre](KONTEKST.md#uprising-in-montenegro) |
-| Za Trst, Trieste Operation | igra `trieste`, adresa `#trieste` | [Kontekst igre](KONTEKST.md#trieste-operation-za-trst) |
+| Otpisani, Liberation of Belgrade | igra `belgrade`, adresa `#belgrade` | [Igre](IGRE.md#liberation-of-belgrade-otpisani) |
+| Ratweek, Operation Ratweek | igra `ratweek`; „Warplane” je samo zajedničko telo bombardera i njegove komande (`Warplane.js`, `WarplaneKeys`), ne nivo | [Igre](IGRE.md#operation-ratweek) |
+| Tenkići, Sremski front, Syrmian Front | igra `syrmian-front`, adresa `#syrmian-front` | [Igre](IGRE.md#syrmian-front-tenkići) |
+| Ustanak, Uprising in Montenegro | igra `uprising`, adresa `#uprising` | [Igre](IGRE.md#uprising-in-montenegro) |
+| Za Trst, Trieste Operation | igra `trieste`, adresa `#trieste` | [Igre](IGRE.md#trieste-operation-za-trst) |
 | **OSNOVA I KOD** | | |
 | Akter | Igrač ili neprijatelj: vojnik, vozilo, avion ili oruđe; svakog neprijatelja igrač može preuzeti, pa nema suštinske razlike. Čine ga fizičko telo, prikaz i upravljač | [Gradivni blokovi](ARHITEKTURA.md#gradivni-blokovi) |
 | Atom, gradivni blok | Samostalan deo od kog sastavljamo igre; nije naziv klase | [Gradivni blokovi](ARHITEKTURA.md#gradivni-blokovi) |
@@ -27,7 +27,7 @@ Vlasnikovi nazivi koji se koriste u razgovoru, a nisu očigledni iz koda.
 | Verify, smoke, probe | `npm run verify`, `npm run smoke`, `npm run probe` | [TESTING](TESTING.md#komande) |
 | Vrsta aktera | Podaci istog tela, kao `tankKinds`: partizanski i nemački tenk su isto telo druge vrste | [Odgovornosti](ARHITEKTURA.md#odgovornosti) |
 | **IGRANJE** | | |
-| Nivo; etapa, misija, runda | „Nivo” u razgovoru je cela igra; etapa, misija i runda su isto, deo unutar nje, a meč je niz rundi do pobede u dvoboju; kad razlika utiče na posao, razjasniti je | [KONTEKST](KONTEKST.md) |
+| Nivo; etapa, misija, runda | „Nivo” u razgovoru je cela igra; etapa, misija i runda su isto, deo unutar nje, a meč je niz rundi do pobede u dvoboju; kad razlika utiče na posao, razjasniti je | [IGRE](IGRE.md) |
 | Poraz posle pogibije | `lose` u [Scene](../core/Scene.js): igra teče još malo da se vidi olupina, pa ekran poraza | sve igre |
 | Saborac | Borac na strani igrača kog vodi računar; u kodu `comrades` | Kraljevo, Crveni krst, Jablanica, Drvar, Lokomotiva |
 | Statistike modela, balans | Stvarni podaci u [modelStatistics](../core/gameplay/modelStatistics.js), vrednosti igre u [modelPerformance](../core/gameplay/modelPerformance.js) | [STATISTIKE](STATISTIKE.md) |
@@ -53,7 +53,7 @@ Vlasnikovi nazivi koji se koriste u razgovoru, a nisu očigledni iz koda.
 | Maskirna, camo | Varijacija u maskirnoj šari; nemački SS vojnici nose letnju Platanen šaru, na bluzi ili šinjelu i navlaci šlema, a od oznaka samo one na kragni | [Maskirne uniforme](UNIFORME.md#maskirne-uniforme-i-navlake) |
 | Mapa uniformi | [UNIFORME](UNIFORME.md): jedan unos po uniformi sa više slika, obavezan uzor za nemački art | [Uniforme](ART.md#uniforme) |
 | Oznake, oznake jedinice | Oznake su znaci na uniformi (kragna, rukav, šlem), ušiveni preko modela [wearInsignia](../core3d/actor/characters/wearInsignia.js); standardne su iste za celu vojsku, a oznake jedinice su zapis u [ssUnits.js](../core3d/actor/derived/ww2/ssUnits.js) koji ih menja na svom mestu, na svakoj varijaciji. Podrazumevana jedinica SS vojnika je „Prinz Eugen”, a drugu zadaje nivo, kao i lice: [soldierDress](../core3d/actor/characters/soldierDress.js), lica mitraljesca u `gunnerFaces` | [Oznake jedinica](OZNAKE.md#oznake-jedinica) |
-| Partizanka, triglavka | Kapa partizana u artu projekta | [Prihvaćen art](KONTEKST.md#prihvaćen-art-projekta) |
+| Partizanka, triglavka | Kapa partizana u artu projekta | [Prihvaćen art](IGRE.md#prihvaćen-art-projekta) |
 | Pogled, prikaz, perspektiva, POV: bočno, spreda, odozgo | Ugao iz kog se predmet vidi: igra ga zadaje projekcijom kamere, a atlas nosi `view` (`side`, `front`, `rear`), pogled za koji je nacrtan | [Kompletan lik](ART.md#kompletan-lik-i-pogledi) |
 | Pre Starta | Sve što igra učita pre nego što igrač pritisne Start; meri se `npm run load-size`, cilj je najviše 5 MB | [EN-03](PLAN.md#en-03) |
 | Precrtavanje | Nov crtež preko izvorne slike ili postojeće teksture 3D modela, u traženom stilu, bez menjanja geometrije | [Izvori i priprema](ART.md#izvori-i-priprema) |

@@ -6,7 +6,7 @@
   "preparation": "prepare.py",
   "projectedArtwork": [
     "assets/models/vehicle/truck/opel-blitz/wreck.webp",
-    "assets/models/vehicle/truck/army-truck/wreck.webp"
+    "assets/models/vehicle/truck/henschel-33/wreck.webp"
   ],
   "placement": "Burned steel over the cab and engine, split boards over the cargo bed. Each 256 × 160 mask follows the model's own front direction."
 }

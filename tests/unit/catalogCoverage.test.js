@@ -54,11 +54,12 @@ const folders = {
   // through their owning character stories rather than as duplicate actors.
   // Each partisan woman is a story of her own, of a block of PartisanWomen, as is Pop Vlado of PopVlado; her belt grenades and the measures of what
   // she wears are seen on her, as are the holster and the party armband worn on figures; the SS soldiers' looks and
-  // units are their stories' looks, and the armies' packages of guns and of accessories their weapons and accessories.
+  // units are their stories' looks, and the armies' packages of guns and of accessories their weapons and accessories;
+  // the armies' paints are the colours of the pool's vehicles.
   'core3d/actor/derived/ww2': ['PartisanAim.js', 'partisanLooks.js', 'italianLooks.js', 'shapeM33.js', 'soldierFace.js', 'savoBlouse.js',
     'PartisanWomen.js', 'PopVlado.js', 'partisanFigure.js', 'BeltGrenade.js', 'wornGear.js', 'PistolHolster.js', 'CapturedPack.js', 'partyArmband.js',
     'sutjeskaLook.js', 'ssGunnerLook.js', 'ssRiflemanLook.js', 'ssOfficerLook.js', 'ssUnits.js', 'heerUnits.js',
-    'weaponPackages.js', 'accessoryPackages.js'],
+    'weaponPackages.js', 'accessoryPackages.js', 'paints.js'],
   // the ships' pool holds only the U-boot, which the catalogue leaves out with the models out of the war (KT-04)
   'core3d/actor/derived': ['RenaultTracks.js', 'HotchkissTracks.js', 'tankCondition.js', 'ww2Ships.js'],
   // bases of the planes, and a plane's look, seen in the planes' stories

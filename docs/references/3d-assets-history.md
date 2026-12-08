@@ -1,6 +1,6 @@
 # 3d-assets-history
 
-[3d-assets-history](https://github.com/mudroljub/3d-assets-history) je bitan izvor 3D modela (vlasnik): istorijski tačni modeli za štampu, prvo mesto za traženje novog vozila, oružja ili aviona. Ovde su modeli koji mogu poslužiti igri, sa upotrebom u Jugoslaviji 1941–1945. Uvoz ide po [OBRADA-3D](../OBRADA-3D.md#smanjenje-trouglova).
+[3d-assets-history](https://github.com/mudroljub/3d-assets-history) je bitan izvor 3D modela (vlasnik): istorijski tačni modeli za štampu, prvo mesto za traženje novog vozila, oružja ili aviona. Ovde su modeli koji mogu poslužiti igri, sa upotrebom u Jugoslaviji 1941–1945. Pregledan je ceo [ww2](https://github.com/mudroljub/3d-assets-history/tree/main/ww2), sa svim podfolderima. Uvoz ide po [OBRADA-3D](../OBRADA-3D.md#smanjenje-trouglova).
 
 ## Tenkovi
 
@@ -13,10 +13,12 @@ Pregledano: svih 75 foldera u [ww2/tanks](https://github.com/mudroljub/3d-assets
 | German/Panzer 38t, Panzer III, Panzer IV, Tiger I, Panther I | nemačke jedinice | već u projektu |
 | French/R35, SOMUA S35, Hotchkiss H35-39; Yugoslav/Somua, Stuart sa Pak 40 i sa flakom | Jugoslovenska vojska, Nemci, partizani | već u projektu |
 | USA/M4 Sherman; Soviet/SU-85, T-34 | saveznici, Crvena armija 1944 | već u projektu (T-34 kao T-34-85) |
+| German/Jagdpanzer IV/Hetzer easy print | Jagdpanzer 38(t): Nemci, a partizani su zaplenjene vozili do maja 1945 ([tenkovi](../TENKOVI.md), [BK 0184](https://bandenkampf.blogspot.com/2016/08/bk0184.html)) | uvezen ([README](../../assets/models/tank/jagdpanzer-38t/README.md)) |
+| Polish/tk-3 tankette | NDH 1941–1945 ([tenkovi](../TENKOVI.md)) | za uvoz |
 | USA/M3 Stuart | folder sadrži M5 i M5A1, a partizani su imali M3A3 | ne uvozi se |
 | French/Char B1 bis | jedini nađeni izvor o nemačkim francuskim tenkovima u Jugoslaviji navodi Somue, ne B1 ([tanks-encyclopedia](https://www.tanks-encyclopedia.com/author/crazy/)) | nepotvrđeno |
 | Italian/Fiat 3000, M11/39, Semovente | u Jugoslaviji su bili L3, L6/40, M13/40 i drugi, ne ovi; L3, Semovente L40 i M42 su uvezeni iz drugih izvora ([L3](../../assets/models/tank/l3/README.md), [L40](../../assets/models/tank/semovente-l40/README.md), [M42](../../assets/models/tank/semovente-m42/README.md)) | ne uvozi se |
-| German/Elefant, Jagdpanther, Jagdpanzer IV, Tiger II; British, Belgian, Japanese, Polish, Romanian, ostali sovjetski, bob_semple | nisu bili u Jugoslaviji ili nema izvora | ne uvozi se |
+| German/Elefant, Jagdpanther, Jagdpanzer IV (bez Hetzera), Tiger II; Hungarian/Nimrod i L62; Soviet/OT-34-85; British, Belgian, Japanese, Polish (bez TK3), Romanian, ostali sovjetski, bob_semple | nisu bili u Jugoslaviji ili nema izvora | ne uvozi se |
 
 ## Kamioni
 
@@ -25,7 +27,34 @@ Pregledano: svih 8 stavki u [ww2/trucks](https://github.com/mudroljub/3d-assets-
 | Model u izvoru | U Jugoslaviji | Stanje |
 |---|---|---|
 | Zis Katyusha easy print | Crvena armija u Beogradskoj operaciji 1944 (vlasnik) | uvezena ([README](../../assets/models/vehicle/truck/katyusha/README.md)) |
-| Italian/Fiat 626, Lancia 3Ro, Dovunque 35; German/Opel Maultier | italijanske i nemačke jedinice; procena, izvor nije nađen | za kasnije |
+| Italian/Fiat 626 | 2. divizion artiljerijskog puka 51 vukao je haubice leFH 18M Fiatima 626, Mrkalji kod Vlasenice, decembar 1943 ([BK 0114](https://bandenkampf.blogspot.com/2015/12/bk0114.html)) | uvezen ([README](../../assets/models/vehicle/truck/fiat-626/README.md)) |
+| Italian/Lancia 3Ro, Dovunque 35; German/Opel Maultier | italijanske i nemačke jedinice; procena, izvor nije nađen | za kasnije |
 | GAZ-AAA, zis-5b; German/Opel Blitz | Crvena armija, nemačke jedinice | već u projektu |
 | M5 half-track (M5, M9A1, M17) | nema izvora da su bili u Jugoslaviji | ne uvozi se |
 | Polski Fiat 621, Ursus A | poljska vozila | ne uvozi se |
+
+## Oklopna kola
+
+Pregledano: svih 46 foldera u [ww2/armored cars](https://github.com/mudroljub/3d-assets-history/tree/main/ww2/armored%20cars).
+
+| Model u izvoru | U Jugoslaviji | Stanje |
+|---|---|---|
+| Soviet/BA-20 | zaplenjen, kod SS divizije Prinz Eugen, 1942 ([oklopna vozila](../OKLOPNA-VOZILA.md)) | uvezen ([README](../../assets/models/vehicle/armored-car/ba-20/README.md)) |
+| German/sdkfz232 Pusher-rad | osmotočkaš SS divizije Reich u Alibunaru, 1941 ([oklopna vozila](../OKLOPNA-VOZILA.md)) | uvezen ([README](../../assets/models/vehicle/armored-car/sdkfz-232-8rad/README.md)) |
+| German/SDKFZ 231 8-Rad, sdkfz233, sdkfz234, sdkfz263, Sdkfz-250, Sdkfz-251, Kubelwagen, Kettenkrad; Soviet/BA-64 | | već u projektu |
+| German/SDKFZ 231 6-Rad, sdkfz231_6 Radial, sdkfz263_6 Radial | šestotočkaši, nepotvrđeni ([oklopna vozila](../OKLOPNA-VOZILA.md)) | ne uvozi se |
+| British/AEC 1 | partizani su imali AEC Mk II sa topom 57 mm, a Mk I ima drugu kupolu | ne uvozi se |
+| Fiat F2F i Crossley 29M (Mađarska) | izvor o Jugoslaviji nije nađen | nepotvrđeno |
+| Vespa-Caproni; ostala britanska, čehoslovačka, francuska, japanska, poljska, sovjetska (BA-6, BA-10, BA-11, D-8, D-12) i američka kola; Pantservagen M38 | nisu bili u Jugoslaviji ili nema izvora | ne uvozi se |
+
+## Oklopni vozovi, artiljerija, avioni i vojnici
+
+Pregledano: [armored trains](https://github.com/mudroljub/3d-assets-history/tree/main/ww2/armored%20trains), [artillery](https://github.com/mudroljub/3d-assets-history/tree/main/ww2/artillery), [aircraft](https://github.com/mudroljub/3d-assets-history/tree/main/ww2/aircraft) i [soldiers](https://github.com/mudroljub/3d-assets-history/tree/main/ww2/soldiers).
+
+| Model u izvoru | U Jugoslaviji | Stanje |
+|---|---|---|
+| Panzerlok BR57; artillery/ww2-gun, 105mm leFH 18/40, soviet/RM-38; Ju 87, Bf 109 | | već u projektu |
+| BP 45, vagoni sa topom, flakom i Panzerwerferom | na Balkanu su bili vozovi BP-42 ([oklopna vozila](../OKLOPNA-VOZILA.md)); izvor za ove vagone nije nađen | nepotvrđeno |
+| 155mm Howitzer easy print (M1918) i better_howitzer | izvor o Jugoslaviji nije nađen | nepotvrđeno |
+| Panzerjäger-Triebwagen 51, sovjetski, poljski i čehoslovački vozovi | nema izvora | ne uvozi se |
+| soldiers | nepokretne figure za štampu; likovi u igri su rigovani ([OBRADA-3D](../OBRADA-3D.md#rigovani-likovi)) | ne uvozi se |

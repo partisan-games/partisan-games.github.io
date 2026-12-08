@@ -69,6 +69,10 @@ MARKINGS = {
     'assets/models/tank/panzer-iv/model.glb': {'marks': [
         ('cross', (30, 14.5, -12), (-1, 0, 0), 2.6), ('cross', (-30, 14.5, -12), (1, 0, 0), 2.6),
     ]},
+    # the Jagdpanzer 38(t) from a print STL, in millimetres: the cross on each sloped side, behind the middle
+    'assets/models/tank/jagdpanzer-38t/model.glb': {'marks': [
+        ('cross', (30, 14, 6), (-1, 0, 0), 2.6), ('cross', (-30, 14, 6), (1, 0, 0), 2.6),
+    ]},
     # the Somua S35 the Germans took over, from print STLs in millimetres with its front along +z: the cross on its left
     # side above the track skirts, which are too low for it, none on its right (owner)
     'assets/models/tank/somua-s35/model.glb': {'marks': [
@@ -92,13 +96,17 @@ MARKINGS = {
     'assets/models/tank/m3a3-stuart-flak/model.glb': {'marks': [
         ('red star', (30, 23, 12), (-1, 0, 0), 4.5), ('red star', (-30, 23, 12), (1, 0, 0), 4.5),
     ]},
-    # the six-wheeled radio cars from print STLs, with their length along x: the cross on each side of the upper hull
+    # the radio cars from print STLs, with their length along x: the cross on each side of the upper hull
     # plate, behind the middle, above the mudguards, which a ray lower down meets first
-    'assets/models/vehicle/armored-car/sdkfz-232-6rad/model.glb': {'marks': [
+    'assets/models/vehicle/armored-car/sdkfz-232-8rad/model.glb': {'marks': [
         ('cross', (4, 15, 30), (0, 0, -1), 2.4), ('cross', (4, 15, -30), (0, 0, 1), 2.4),
     ]},
-    'assets/models/vehicle/armored-car/sdkfz-263-6rad/model.glb': {'marks': [
+    'assets/models/vehicle/armored-car/sdkfz-263-8rad/model.glb': {'marks': [
         ('cross', (4, 15, 30), (0, 0, -1), 2.4), ('cross', (4, 15, -30), (0, 0, 1), 2.4),
+    ]},
+    # the Sd.Kfz. 233 from SketchUp, with its nose along −z: the cross on each sloped upper side plate, behind the middle
+    'assets/models/vehicle/armored-car/sdkfz-233-lowpoly/model.glb': {'marks': [
+        ('cross', (100, 67.5, -15), (-1, 0, 0), 9), ('cross', (-100, 67.5, -15), (1, 0, 0), 9),
     ]},
     # the Hs 123 from a print STL, in metres with its nose along +z: the cross on each side of its fuselage, behind the
     # cockpit

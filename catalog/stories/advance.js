@@ -1,4 +1,5 @@
 import createAdvanceActor from '/core/actor/createAdvanceActor.js'
+import { modelStatistics } from '/core/gameplay/modelStatistics.js'
 import SideSoldier, * as sideSoldierModule from '/core/gameplay/bodies/soldiers/SideSoldier.js'
 import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
 import { yawOf } from './helpers.js'
@@ -7,13 +8,14 @@ import scales from '../scales.js'
 
 const pxPerMeter = scales.side
 
-function story(kind, id, name, game = 'The Germans Advance') {
+function story(kind, id, name, physical, game = 'The Germans Advance') {
   return { id, name, art: advanceArt.default[kind], game, pxPerMeter, way: 1, block: advanceArt, subgroup: 'Tenkovi',
     create(stage, way) {
       const actor = createAdvanceActor(kind, { x: stage.width / 2,
         get feet() {
           return stage.groundY
         }, pixelsPerMeter: pxPerMeter, direction: way })
+      actor.physical = physical
       stage.add(actor)
       return actor
     },
@@ -44,6 +46,6 @@ export const soldiers = [
 ]
 
 export const vehicles = [
-  story('tank', 'panzer-iii', 'Panzer III'),
-  story('t34', 't34-85', 'T-34-85', 'Otpisani'),
+  story('tank', 'panzer-iii', 'Panzer III', modelStatistics['panzer-iii']),
+  story('t34', 't34-85', 'T-34-85', modelStatistics['t-34-85'], 'Otpisani'),
 ]

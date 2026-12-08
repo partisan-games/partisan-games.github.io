@@ -5,7 +5,7 @@ import { ambLight, dirLight } from '/core3d/light.js'
 import { bodyBox, createOrbitControls } from '/core3d/helpers.js'
 import optimizeGeometry from '/core3d/assets/optimizeGeometry.js'
 import stageColors from './stageColors.js'
-import { giveMaps, takeMaps } from './untextured.js'
+import { giveMaps, hasMaps, takeMaps } from './untextured.js'
 import { zoomStep } from './scales.js'
 import runCleanups from '/core/runtime/runCleanups.js'
 
@@ -107,6 +107,11 @@ export default class Stage3D extends Scene3D {
   set untextured(bare) {
     this.bare = bare
     if (!bare) giveMaps(this.takenMaps)
+  }
+
+  /** Whether the models shown wear pictures, so that they can be seen without them. */
+  get pictured() {
+    return hasMaps(this.scene, this.takenMaps)
   }
 
   handleResize() {
@@ -334,7 +339,7 @@ export default class Stage3D extends Scene3D {
 
   /** The stage, and over it what a block draws in front of everything, as a gun seen from its seat. */
   render() {
-    if (this.bare) takeMaps(this.scene, this.takenMaps)
+    if (this.bare) takeMaps(this.scene, this.takenMaps, this.paint)
     super.render()
     for (const child of this.children) child.renderOver?.(this.renderer, this.camera.aspect)
   }

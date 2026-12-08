@@ -12,7 +12,8 @@ Every triangle is in the material of its file, but what lies in a `--part` is in
 model along its shape so the edge is a clean line (the cut adds about half as many triangles again), given in the GLB's
 own axes (y up) and units after centring: `--part track=box:X0,Y0,Z0:X1,Y1,Z1`, or `--part tyre=ring:Z,Y,INNER,OUTER,X`
 for a wheel turning about the x axis through Z,Y, between the radii INNER and OUTER, on both sides at least X from
-the middle. A part the cut would break, such as a thin barrel on an open print, is picked instead of cut with
+the middle, or `--part tyre=spare:X,Y,INNER,OUTER,Z0,Z1` for a wheel standing across the length, about the z axis
+through X,Y between Z0 and Z1, as a spare wheel on the back of a hull. A part the cut would break, such as a thin barrel on an open print, is picked instead of cut with
 `--part gun=pick:X0,Y0,Z0:X1,Y1,Z1:THIN`: the triangles whose middle lies in the box and which are narrower than THIN
 across y and z take its material, after all cuts. The colours of the materials are set by scripts/paint-vehicles.py (GLB_COLOURS). Compress the result
 with `node scripts/glb-draco.mjs`.
@@ -99,6 +100,17 @@ def cutters(shape):
         solid.scale = ((x1 - x0) / 2, (z1 - z0) / 2, (y1 - y0) / 2)
         bpy.ops.object.transform_apply(scale=True)
         return [solid]
+    if kind == 'spare':
+        x, y, inner, outer, z0, z1 = (float(n) for n in numbers.split(','))
+        place = dict(location=(x, -(z0 + z1) / 2, y), rotation=(math.pi / 2, 0, 0))
+        bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=outer, depth=z1 - z0, **place)
+        tube = bpy.context.active_object
+        if inner > 0:
+            bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=inner, depth=z1 - z0 + 1, **place)
+            hole = bpy.context.active_object
+            cut(tube, hole, 'DIFFERENCE')
+            bpy.data.objects.remove(hole)
+        return [tube]
     axle_z, axle_y, inner, outer, side = (float(n) for n in numbers.split(','))
     solids = []
     for sign in (1, -1):

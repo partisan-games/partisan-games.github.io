@@ -1,6 +1,7 @@
 import { gameTitles } from '/games.js'
 import { Group } from 'three'
 import Stage3D from '../Stage3D.js'
+import { modelStatistics } from '/core/gameplay/modelStatistics.js'
 import Dummy from '../Dummy.js'
 import { playerControls } from '../playerControls.js'
 import * as flyingFortressModule from '/core3d/aircraft/derived/FlyingFortress.js'
@@ -161,7 +162,7 @@ const gunTower = model => async stage => {
 /** The games that fly a plane of the pool. */
 const pooledGames = { 'bf-109-e3': 'ostrelj', 'bf-109-lowpoly': 'ratweek' }
 
-const pooledBombers = new Set(['ju-88', 'b-25-lowpoly', 'he-111-lowpoly', 'ju-87-lowpoly', 'he-70', 'do-17', 'c-47'])
+const pooledBombers = new Set(['ju-88', 'b-25-lowpoly', 'he-111', 'he-111-b', 'ju-87-lowpoly', 'he-70', 'do-17', 'c-47'])
 
 export const aircraft = [
   { id: 'bombarder-b-17-3d', name: 'B-17 Flying Fortress', game: gameTitles('ratweek'), block: warplaneModule, stage: Stage3D,
@@ -223,10 +224,10 @@ const germanGun = async(stage, _way, crewShown) => {
 
 export const artillery = [
   { id: 'poljski-top-3d', name: 'Poljski top', game: gameTitles('jablanica'), block: cannonModule, stage: Stage3D,
-    looks: crewLooks, create: fieldGun },
+    intro: modelStatistics['field-gun-75'].description, looks: crewLooks, create: fieldGun },
   { id: 'nemacki-top-kraljevo', name: 'Nemački top', game: gameTitles('kraljevo'), block: enemyGunModule, stage: Stage3D,
-    looks: crewLooks, create: germanGun },
-  { id: 'minobacac-81-3d', name: 'Italijanski minobacač', game: gameTitles('jablanica'),
+    intro: 'Nemački top opsade Kraljeva, nacrtan modelom jablaničkog poljskog topa neprepoznatog porekla.', looks: crewLooks, create: germanGun },
+  { id: 'minobacac-81-3d', name: 'Italijanski minobacač', game: gameTitles('jablanica'), intro: modelStatistics['mortar-81'].description,
     block: mortarModule, stage: Stage3D, looks: crewLooks, create: async(stage, _way, crewShown) => {
       await requestModels(mortarModule.models, { parallelAnimations: true })
       const block = new mortarModule.default()

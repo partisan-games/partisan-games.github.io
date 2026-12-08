@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<title>Pretraga modela</title>
+<style>
+  :root { color-scheme: dark; }
+  body { font-family: system-ui, sans-serif; background:#111; color:#eee; margin:0; padding:24px; }
+  h1 { font-size:18px; font-weight:600; margin:0 0 16px; }
+  h2 { font-size:16px; font-weight:600; margin:32px 0 4px; }
+  form { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:8px; }
+  input[type="text"], input[type="number"] {
+    background:#1b1b1b; border:1px solid #333; color:#eee; border-radius:6px;
+    padding:8px 10px; font-size:14px;
+  }
+  input[type="text"] { flex:1; min-width:200px; }
+  input[type="number"] { width:110px; }
+  select { background:#1b1b1b; border:1px solid #333; color:#eee; border-radius:6px; padding:8px 10px; font-size:14px; }
+  label.chk { display:flex; align-items:center; gap:6px; font-size:13px; color:#ccc; }
+  button {
+    background:#2563eb; color:#fff; border:none; border-radius:6px;
+    padding:9px 16px; font-size:14px; cursor:pointer;
+  }
+  button:hover { background:#1d4ed8; }
+  button:disabled { background:#333; cursor:default; }
+  .sub { color:#999; margin:4px 0 16px; font-size:13px; min-height:16px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(380px,1fr)); gap:20px; }
+  .card { background:#1b1b1b; border-radius:10px; overflow:hidden; text-decoration:none; color:inherit; display:block; transition:transform .15s; }
+  .card:hover { transform: translateY(-2px); }
+  .card img { width:100%; aspect-ratio:16/10; object-fit:cover; display:block; background:#222; }
+  .meta { padding:10px 12px; }
+  .name { font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .stats { font-size:12px; color:#999; margin-top:4px; }
+  .pager { display:flex; justify-content:center; margin-top:24px; }
+</style>
+</head>
+<body>
+  <h1>Pretraga modela</h1>
+  <form id="search-form">
+    <input type="text" id="query" placeholder="npr. german tank" value="tank" required>
+    <input type="number" id="maxFaces" value="4000" min="0" title="max poligona (Sketchfab)">
+    <label class="chk"><input type="checkbox" id="downloadable" checked> samo downloadable (Sketchfab)</label>
+    <select id="sort" title="redosled (Sketchfab)">
+      <option value="">podrazumevano</option>
+      <option value="asc">najmanje poligona</option>
+      <option value="desc">najviše poligona</option>
+    </select>
+    <button type="submit">Pretraži</button>
+  </form>
+  <div id="sections"></div>
+
+<script>
+  const PAGE = 24
+
+  /** Each site: `fetchPage(params, cursor)` gives `{ models, next, total }`, each model `{ name, url, image, stats }`. */
+  const sites = [
+    {
+      title: 'Sketchfab',
+      async fetchPage({ query, maxFaces, downloadable }, cursor) {
+        const params = new URLSearchParams({ type: 'models', q: query, max_face_count: maxFaces })
+        if (downloadable) params.set('downloadable', 'true')
+        if (cursor) params.set('cursor', cursor)
+        const data = await json('https://api.sketchfab.com/v3/search?' + params)
+        const models = (data.results || []).map(m => {
+          const best = (m.thumbnails?.images || []).reduce((a, b) => (b.width > (a?.width || 0) ? b : a), null)
+          return { name: m.name, url: m.viewerUrl || m.uri, image: best?.url, faces: m.faceCount,
+            stats: `${m.faceCount ?? '?'} poligona` + (m.license?.label ? ` · ${m.license.label}` : '') }
+        })
+        return { models, next: data.cursors?.next }
+      },
+      sortable: true,
+    },
+    {
+      // STL za štampu, bez broja poligona u pretrazi
+      title: 'Printables',
+      async fetchPage({ query }, cursor = 0) {
+        // a GET needs no CORS preflight, which the browser's POST with JSON did and failed
+        const data = await json('https://api.printables.com/graphql/?' + new URLSearchParams({
+          query: 'query($q: String!, $limit: Int!, $offset: Int!) { result: searchPrints2(query: $q, limit: $limit, offset: $offset) { totalCount items { id name slug image { filePath } license { name } } } }',
+          variables: JSON.stringify({ q: query, limit: PAGE, offset: cursor }),
+        }))
+        const { totalCount, items } = data.data.result
+        const models = items.map(m => ({ name: m.name, url: `https://www.printables.com/model/${m.id}-${m.slug}`,
+          image: m.image && `https://media.printables.com/${m.image.filePath}`, stats: m.license?.name || '' }))
+        const next = cursor + items.length
+        return { models, next: next < totalCount ? next : null, total: totalCount }
+      },
+    },
+    {
+      // CC0; API daje ceo spisak, pa se traži po imenu, oznakama i kategorijama
+      title: 'Poly Haven',
+      async fetchPage({ query }) {
+        const data = await json('https://api.polyhaven.com/assets?t=models')
+        const words = query.toLowerCase().split(/\s+/)
+        const models = Object.entries(data)
+          .filter(([id, m]) => {
+            const text = [id, m.name, ...(m.tags || []), ...(m.categories || [])].join(' ').toLowerCase()
+            return words.some(word => text.includes(word))
+          })
+          .map(([id, m]) => ({ name: m.name, url: `https://polyhaven.com/a/${id}`,
+            image: `https://cdn.polyhaven.com/asset_img/thumbs/${id}.png?width=380`, stats: 'CC0' }))
+        return { models, next: null }
+      },
+    },
+  ]
+
+  async function json(url, options) {
+    const resp = await fetch(url, options)
+    if (!resp.ok) throw new Error('HTTP ' + resp.status)
+    return resp.json()
+  }
+
+  const form = document.getElementById('search-form')
+  const sortSelect = document.getElementById('sort')
+  let params = null
+
+  for (const site of sites) {
+    const section = document.createElement('section')
+    const title = document.createElement('h2')
+    title.textContent = site.title
+    site.status = Object.assign(document.createElement('div'), { className: 'sub' })
+    site.grid = Object.assign(document.createElement('div'), { className: 'grid' })
+    const pager = Object.assign(document.createElement('div'), { className: 'pager' })
+    site.more = Object.assign(document.createElement('button'), { textContent: 'Učitaj još' })
+    site.more.style.display = 'none'
+    site.more.addEventListener('click', () => search(site, true))
+    pager.append(site.more)
+    section.append(title, site.status, site.grid, pager)
+    document.getElementById('sections').append(section)
+  }
+
+  function sorted(site) {
+    const dir = sortSelect.value
+    if (!site.sortable || !dir) return site.models
+    const list = site.models.slice().sort((a, b) => (a.faces ?? 0) - (b.faces ?? 0))
+    return dir === 'desc' ? list.reverse() : list
+  }
+
+  function render(site) {
+    site.grid.replaceChildren(...sorted(site).map(m => {
+      const card = Object.assign(document.createElement('a'), { className: 'card', href: m.url || '#', target: '_blank', rel: 'noopener' })
+      const img = Object.assign(document.createElement('img'), { loading: 'lazy', alt: m.name || '' })
+      if (m.image) img.src = m.image
+      const meta = Object.assign(document.createElement('div'), { className: 'meta' })
+      meta.append(Object.assign(document.createElement('div'), { className: 'name', textContent: m.name || 'bez naziva' }),
+        Object.assign(document.createElement('div'), { className: 'stats', textContent: m.stats }))
+      card.append(img, meta)
+      return card
+    }))
+  }
+
+  async function search(site, append) {
+    const asked = params
+    if (!append) { site.models = []; site.next = null; render(site) }
+    site.status.textContent = 'Pretražujem…'
+    site.more.disabled = true
+    try {
+      const page = await site.fetchPage(asked, append ? site.next : undefined)
+      if (asked !== params) return
+      site.models.push(...page.models)
+      site.next = page.next
+      render(site)
+      site.status.textContent = `${site.models.length}` + (page.total ? ` od ${page.total}` : '') + ' rezultata'
+      site.more.style.display = site.next != null ? 'inline-block' : 'none'
+    } catch (err) {
+      if (asked !== params) return
+      site.status.textContent = 'Greška: ' + err.message
+      site.more.style.display = 'none'
+    } finally {
+      site.more.disabled = false
+    }
+  }
+
+  sortSelect.addEventListener('change', () => sites.forEach(render))
+
+  form.addEventListener('submit', e => {
+    e.preventDefault()
+    const query = document.getElementById('query').value.trim()
+    if (!query) return
+    params = {
+      query,
+      maxFaces: document.getElementById('maxFaces').value || '0',
+      downloadable: document.getElementById('downloadable').checked,
+    }
+    for (const site of sites) search(site, false)
+  })
+
+  form.requestSubmit()
+</script>
+</body>
+</html>

@@ -22,6 +22,7 @@ import PotezSprite, { markings } from '/core/actor/aircraft/PotezSprite.js'
 import { groundUnitLooks as kinds } from '/core/actor/groundUnitLooks.js'
 import { yawOf, levelFighter, flightInPlace } from './helpers.js'
 import scales from '../scales.js'
+import { modelStatistics } from '/core/gameplay/modelStatistics.js'
 /** Where a block stands or flies on the stage, in metres: the middle of the view, `height` above the ground. */
 const middle = (stage, height = 0) => ({ x: stage.width / 2 / stage.projection.pxPerMeter, y: height })
 /** What every view on the stage draws with. */
@@ -56,6 +57,7 @@ const fighter = (stage, way) => levelFighter(stage, way, { view: (body, views) =
 /** The Ju 87 flies at its height, high enough to dive on the ground below it. */
 const diveBomber = (stage, way) => {
   const body = new DiveBomber({ ...middle(stage, 12.86), yaw: yawOf(way), initial: 'idle' })
+  body.physical = modelStatistics['ju-87']
   flightInPlace(stage, body)
   return put(stage, body, new DiveBomberSprite(body, views(stage)))
 }
@@ -63,6 +65,7 @@ const diveBomber = (stage, way) => {
 /** The He 111 flies level high above the ground, where its bombs fall on the stand-in when it is set to fire. */
 const levelBomber = (stage, way) => {
   const body = new LevelBomber({ ...middle(stage, 20), yaw: yawOf(way), initial: 'idle' })
+  body.physical = modelStatistics['he-111']
   flightInPlace(stage, body)
   return put(stage, body, new PictureAircraftSprite(body, { picture: aircraftPictures.he111, ...views(stage) }))
 }
@@ -86,6 +89,7 @@ const plane = (stage, way, src) => {
 const flak = stage => {
   const body = new Flak({ ...middle(stage), clock: stage.session.clock, targets: [stage.dummy] })
   body.y = body.size.height / 2
+  body.physical = modelStatistics['flak-38']
   return put(stage, body, new FlakSprite(body, views(stage)))
 }
 

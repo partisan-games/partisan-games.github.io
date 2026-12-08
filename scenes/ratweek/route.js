@@ -5,7 +5,7 @@ import { freightEngine, wagons } from '/core3d/actor/derived/Train.js'
  * The railway that the bomber follows north down a valley, in metres: `u` is the distance along the flight from where it
  * begins, `x` the distance across the valley from its middle. It is laid out after the valley of the South Morava, its
  * plains and gorges, with stations, factories and villages by the railway; it is not a map
- * ([ISTORIJA](../../docs/ISTORIJA.md#dolina-morave-septembar-1944--polazište-za-operation-ratweek)). It goes on without
+ * ([ISTORIJA](../../docs/ISTORIJA.md#dolina-morave-septembar-1944)). It goes on without
  * end, made `segmentLength` metres at a time after the `chapter`; the seed of the game decides only the details, so
  * the same seed lays the same route.
  */

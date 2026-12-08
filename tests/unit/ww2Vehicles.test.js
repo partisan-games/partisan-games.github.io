@@ -155,3 +155,10 @@ test('a tank whose wheels are pictures on squares draws them without the corners
     assert.ok(wheels.every(({ alphaTest }) => alphaTest > 0), id)
   }
 })
+
+test('every pool vehicle has the paint of an army, which the catalogue shows where its pictures are taken off', async() => {
+  createPageElements()
+  const { vehicles } = await import('/core3d/actor/derived/ww2Vehicles.js')
+  const { paints } = await import('/core3d/actor/derived/ww2/paints.js')
+  for (const [id, { paint }] of Object.entries(vehicles)) assert.ok(Object.values(paints).includes(paint), id)
+})

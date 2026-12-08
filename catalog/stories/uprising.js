@@ -22,6 +22,7 @@ import { yawOf, levelFighter, walksAndRuns } from './helpers.js'
 import uprisingArt, { italianRiflemanViews } from '/core/actor/uprisingArt.js'
 import flagBearerArt from '/core/actor/soldiers/flagBearerArt.js'
 import scales from '../scales.js'
+import { modelStatistics } from '/core/gameplay/modelStatistics.js'
 import { italianRifleman02Views } from './italianRifleman02Art.js'
 import { italianRifleman04Views } from './italianRifleman04Art.js?alpha=collar3'
 import { partisanWomanRifle, partisanWomanCape, partisanWomanDrvar } from '/core/actor/soldiers/partisanWomenArt.js'
@@ -62,6 +63,7 @@ const crew = (stage, way, italian) => {
 /** A gun in the middle, aimed and fired on the left player's keys, whose shots hit the stand-in; both armies' guns are drawn alike. */
 const gun = (stage, way) => {
   const body = new FieldGun({ ...placed(stage, way), targets: [stage.dummy] })
+  body.physical = modelStatistics['schneider-155']
   playerControls(stage, () => new CannonKeys(body, { keyboard: stage.keyboard, keys: leftPlayerKeys }))
   return put(stage, body, new FieldGunSprite(body, views(stage)))
 }
@@ -69,6 +71,7 @@ const gun = (stage, way) => {
 /** A mortar in the middle, aimed and fired as the gun is, whose bombs hit the stand-in; both armies' mortars are alike. */
 const mortarPiece = (stage, way) => {
   const body = new Mortar({ ...placed(stage, way), targets: [stage.dummy] })
+  body.physical = modelStatistics['mortar-81']
   playerControls(stage, () => new CannonKeys(body, { keyboard: stage.keyboard, keys: leftPlayerKeys }))
   return put(stage, body, new MortarSprite(body, views(stage)))
 }

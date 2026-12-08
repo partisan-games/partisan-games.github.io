@@ -22,7 +22,7 @@ import { assets } from '/config.js'
 import { railway, railwayAt } from './route.js'
 
 /** The route is seen only from the air, so its vehicles, tower and riflemen are the lightest models of theirs (owner). */
-const columnModels = { truck: warDebris['truck-lowpoly'].model, 'armored-car': vehicles['sdkfz-222-lowpoly'].model,
+const columnModels = { truck: warDebris.truck.model, 'armored-car': vehicles['sdkfz-222'].model,
   tank: vehicles['panzer-iii-lowpoly'].model }
 
 /** The German rifleman of cover as the lowpoly one, in his unit of the mountain troops. */

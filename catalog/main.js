@@ -234,13 +234,15 @@ const healthBar = ({ health }) => /* html */`
   <label class="catalog-health">Zdravlje: ${number(health.maximum, 1)} <progress data-health max="${health.maximum}" value="${health.current}"></progress></label>`
 
 /**
- * The looks of a block drawn in several ways, as the markings of a plane, the one shown pressed.
+ * The looks of a block drawn in several ways, as the markings of a plane, the one shown pressed; pressed again, it takes
+ * the pictures off the model. A model of one look on a stage that can do that (`bare`) has a button for it alone.
  * Under them a list for each choice its every look has, as a soldier's unit and face, closed showing what it asks
  * (its `name`), open its choices, each with a round mark, full of the one chosen, so that they stand in one line.
  */
-const lookButtons = (story, current, weapon) => /* html */`
+const lookButtons = (story, current, weapon, bare) => /* html */`
   <fieldset>
     <legend>${story.artViews ? 'Pogled' : 'Varijacije'}</legend>
+    ${!story.looks && bare ? `<button data-texture aria-pressed="${!untextured}">Tekstura</button>` : ''}
     ${(story.looks ?? []).map((look, index) => `<button data-look="${index}" aria-pressed="${look === current && !untextured}">${look.name}</button>`).join('')}
     ${optionsWith(story, weapon).map(option => `<select class="catalog-option" data-look-option="${option.id}" aria-label="${option.name}">
         <option value="" selected disabled hidden>${option.name}</option>
@@ -338,7 +340,8 @@ function drawPanel() {
       <button data-picture title="Sačuvaj sliku prikaza (PNG)">SLIKAJ</button><button data-video aria-pressed="${isRecording()}" title="Snimi video prikaza (WebM); drugi klik ga čuva">SNIMI</button>
       ${story.weapons || story.lookOptions || story.tuning ? `<button data-copy-character title="Kopiraj podešavanje lika" aria-label="Kopiraj podešavanje lika">${copyIcon}</button>` : ''}
     </div>
-    ${story.looks || optionsWith(story, weapon).length ? lookButtons(story, look, weapon) : ''}
+    ${story.looks || optionsWith(story, weapon).length || stage.pictured
+    ? lookButtons(story, look, weapon, stage.pictured) : ''}
     ${story.weapons ? weaponList(story, weapon) : partsFold('Pozicioniranje', 'oruzje', gunParts(story))}
     ${story.accessories && shownFigure() ? accessoryButtons(story, shownFigure()) : ''}
     ${'way' in story ? sideButtons() : ''}
@@ -423,6 +426,11 @@ panel.addEventListener('click', event => {
   const { block, stage } = shown
   if ('hit' in button.dataset) return block.takeHit(block.health.maximum * hitShare)
   // another look or weapon is chosen on the story shown, at its own address
+  if ('texture' in button.dataset) {
+    untextured = !untextured
+    stage.untextured = untextured
+    return drawPanel()
+  }
   if ('look' in button.dataset) {
     const look = shown.story.looks[button.dataset.look]
     const bare = 'untextured' in shown.stage && look === shown.look && !untextured

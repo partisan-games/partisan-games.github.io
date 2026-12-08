@@ -3108,6 +3108,13 @@
        "folders": []
       },
       {
+       "name": "focke-wulf-fw-190-wurger",
+       "files": [
+        ["model.glb",0.1]
+       ],
+       "folders": []
+      },
+      {
        "name": "heinkel-he-111",
        "files": [
         ["model.fbx",0.1]
@@ -3115,7 +3122,14 @@
        "folders": []
       },
       {
-       "name": "heinkel-he-111-lowpoly",
+       "name": "heinkel-he-111-b",
+       "files": [
+        ["model.glb",0.1]
+       ],
+       "folders": []
+      },
+      {
+       "name": "heinkel-he-111-h6",
        "files": [
         ["model.glb",0.4]
        ],
@@ -3178,9 +3192,30 @@
        "folders": []
       },
       {
+       "name": "junkers-ju-87-stuka-2",
+       "files": [
+        ["model.glb",0.1]
+       ],
+       "folders": []
+      },
+      {
        "name": "junkers-ju-88",
        "files": [
         ["model.glb",0.5]
+       ],
+       "folders": []
+      },
+      {
+       "name": "lavochkin-la-5fn",
+       "files": [
+        ["model.glb",0.1]
+       ],
+       "folders": []
+      },
+      {
+       "name": "lavochkin-la-5fn-2",
+       "files": [
+        ["model.glb",0.1]
        ],
        "folders": []
       },
@@ -3227,6 +3262,20 @@
        "folders": []
       },
       {
+       "name": "messerschmitt-bf-110-lowpoly",
+       "files": [
+        ["model.glb",0.0]
+       ],
+       "folders": []
+      },
+      {
+       "name": "messerschmitt-me-262",
+       "files": [
+        ["model.glb",0.4]
+       ],
+       "folders": []
+      },
+      {
        "name": "north-american-b-25-mitchell",
        "files": [
         ["model.glb",0.2]
@@ -3244,6 +3293,13 @@
        "name": "north-american-p-51-mustang",
        "files": [
         ["model.glb",0.5]
+       ],
+       "folders": []
+      },
+      {
+       "name": "polikarpov-i-16",
+       "files": [
+        ["model.glb",1.4]
        ],
        "folders": []
       },
@@ -3286,6 +3342,20 @@
        "name": "supermarine-spitfire-lowpoly-2",
        "files": [
         ["model.glb",0.0]
+       ],
+       "folders": []
+      },
+      {
+       "name": "supermarine-spitfire-mk-iv",
+       "files": [
+        ["model.glb",0.1]
+       ],
+       "folders": []
+      },
+      {
+       "name": "supermarine-spitfire-xvi",
+       "files": [
+        ["model.glb",0.1]
        ],
        "folders": []
       },
@@ -4117,6 +4187,41 @@
        "folders": []
       },
       {
+       "name": "is-2-lowpoly",
+       "files": [
+        ["model.glb",0.1]
+       ],
+       "folders": []
+      },
+      {
+       "name": "isu-122",
+       "files": [
+        ["model.glb",0.1]
+       ],
+       "folders": []
+      },
+      {
+       "name": "isu-152",
+       "files": [
+        ["model.glb",0.4]
+       ],
+       "folders": []
+      },
+      {
+       "name": "jagdpanther",
+       "files": [
+        ["model.glb",0.6]
+       ],
+       "folders": []
+      },
+      {
+       "name": "jagdpanzer-38t",
+       "files": [
+        ["model.glb",0.2]
+       ],
+       "folders": []
+      },
+      {
        "name": "l3",
        "files": [
         ["model.glb",0.1]
@@ -4141,6 +4246,20 @@
        "name": "m4-sherman-lowpoly",
        "files": [
         ["model.glb",0.1]
+       ],
+       "folders": []
+      },
+      {
+       "name": "m4a1-sherman",
+       "files": [
+        ["model.glb",0.0]
+       ],
+       "folders": []
+      },
+      {
+       "name": "m4a3-sherman",
+       "files": [
+        ["model.glb",0.0]
        ],
        "folders": []
       },
@@ -4229,6 +4348,13 @@
        "folders": []
       },
       {
+       "name": "panzer-iv-ausf-g",
+       "files": [
+        ["model.glb",0.2]
+       ],
+       "folders": []
+      },
+      {
        "name": "renault-ft",
        "files": [
         ["textured.fbx",0.0]
@@ -4253,6 +4379,13 @@
        "name": "semovente-m42",
        "files": [
         ["model.glb",0.2]
+       ],
+       "folders": []
+      },
+      {
+       "name": "sherman-76-lowpoly",
+       "files": [
+        ["model.glb",0.0]
        ],
        "folders": []
       },
@@ -4292,16 +4425,51 @@
        "folders": []
       },
       {
-       "name": "su-85",
+       "name": "stug-iii-g",
+       "files": [
+        ["model.glb",0.2]
+       ],
+       "folders": []
+      },
+      {
+       "name": "stuig-33b",
        "files": [
         ["model.glb",0.3]
        ],
        "folders": []
       },
       {
+       "name": "su-122",
+       "files": [
+        ["model.glb",0.8]
+       ],
+       "folders": []
+      },
+      {
+       "name": "su-76",
+       "files": [
+        ["model.glb",0.7]
+       ],
+       "folders": []
+      },
+      {
+       "name": "su-85",
+       "files": [
+        ["model.glb",0.4]
+       ],
+       "folders": []
+      },
+      {
        "name": "t-26",
        "files": [
-        ["model.glb",0.1]
+        ["model.glb",0.4]
+       ],
+       "folders": []
+      },
+      {
+       "name": "t-28",
+       "files": [
+        ["model.glb",0.6]
        ],
        "folders": []
       },
@@ -4327,9 +4495,37 @@
        "folders": []
       },
       {
+       "name": "t-40",
+       "files": [
+        ["model.glb",0.4]
+       ],
+       "folders": []
+      },
+      {
+       "name": "t-60",
+       "files": [
+        ["model.glb",0.3]
+       ],
+       "folders": []
+      },
+      {
+       "name": "t-70",
+       "files": [
+        ["model.glb",0.1]
+       ],
+       "folders": []
+      },
+      {
        "name": "tiger-i",
        "files": [
         ["model.fbx",0.1]
+       ],
+       "folders": []
+      },
+      {
+       "name": "tiger-i-ausf-h",
+       "files": [
+        ["model.glb",0.3]
        ],
        "folders": []
       },
@@ -4348,7 +4544,21 @@
        "folders": []
       },
       {
+       "name": "tk3",
+       "files": [
+        ["model.glb",0.1]
+       ],
+       "folders": []
+      },
+      {
        "name": "toldi",
+       "files": [
+        ["model.glb",0.2]
+       ],
+       "folders": []
+      },
+      {
+       "name": "wespe",
        "files": [
         ["model.glb",0.2]
        ],
@@ -4365,12 +4575,28 @@
     },
     {
      "name": "vehicle",
-     "files": [],
+     "files": [
+      ["kubelwagen.fbx",0.2]
+     ],
      "folders": [
       {
        "name": "armored-car",
        "files": [],
        "folders": [
+        {
+         "name": "ab-41",
+         "files": [
+          ["model.glb",0.4]
+         ],
+         "folders": []
+        },
+        {
+         "name": "ba-20",
+         "files": [
+          ["model.glb",0.2]
+         ],
+         "folders": []
+        },
         {
          "name": "ba-64",
          "files": [
@@ -4416,9 +4642,16 @@
          "folders": []
         },
         {
-         "name": "sdkfz-222-lowpoly",
+         "name": "sdkfz-222-2",
          "files": [
-          ["model.glb",0.2]
+          ["model.glb",0.5]
+         ],
+         "folders": []
+        },
+        {
+         "name": "sdkfz-222-3",
+         "files": [
+          ["model.glb",0.1]
          ],
          "folders": []
         },
@@ -4430,9 +4663,16 @@
          "folders": []
         },
         {
-         "name": "sdkfz-232-6rad",
+         "name": "sdkfz-232-8rad",
          "files": [
-          ["model.glb",0.2]
+          ["model.glb",0.3]
+         ],
+         "folders": []
+        },
+        {
+         "name": "sdkfz-233-lowpoly",
+         "files": [
+          ["model.glb",0.0]
          ],
          "folders": []
         },
@@ -4451,6 +4691,13 @@
          "folders": []
         },
         {
+         "name": "sdkfz-250-11",
+         "files": [
+          ["model.glb",0.5]
+         ],
+         "folders": []
+        },
+        {
          "name": "sdkfz-251",
          "files": [
           ["model.glb",0.1]
@@ -4458,9 +4705,23 @@
          "folders": []
         },
         {
-         "name": "sdkfz-263-6rad",
+         "name": "sdkfz-263-8rad",
          "files": [
-          ["model.glb",0.2]
+          ["model.glb",0.3]
+         ],
+         "folders": []
+        },
+        {
+         "name": "sdkfz-7-2",
+         "files": [
+          ["model.glb",0.3]
+         ],
+         "folders": []
+        },
+        {
+         "name": "sdkfz-8-flak-18",
+         "files": [
+          ["model.glb",0.7]
          ],
          "folders": []
         }
@@ -4511,6 +4772,34 @@
           ["model.fbx",0.2]
          ],
          "folders": []
+        },
+        {
+         "name": "willys-mb",
+         "files": [
+          ["model.glb",0.1]
+         ],
+         "folders": []
+        },
+        {
+         "name": "willys-mb-detailed",
+         "files": [
+          ["model.glb",0.0]
+         ],
+         "folders": []
+        },
+        {
+         "name": "willys-mb-paper",
+         "files": [
+          ["model.glb",0.0]
+         ],
+         "folders": []
+        },
+        {
+         "name": "willys-mb-top",
+         "files": [
+          ["model.glb",0.1]
+         ],
+         "folders": []
         }
        ]
       },
@@ -4525,6 +4814,13 @@
        "name": "kettenkrad",
        "files": [
         ["model.glb",0.2]
+       ],
+       "folders": []
+      },
+      {
+       "name": "kettenkrad-2",
+       "files": [
+        ["model.glb",0.1]
        ],
        "folders": []
       },
@@ -4668,16 +4964,30 @@
        ],
        "folders": [
         {
-         "name": "army-truck",
+         "name": "fiat-618",
          "files": [
-          ["model.fbx",0.2]
+          ["model.glb",0.2]
          ],
          "folders": []
         },
         {
-         "name": "fiat-618",
+         "name": "fiat-626",
+         "files": [
+          ["model.glb",0.1]
+         ],
+         "folders": []
+        },
+        {
+         "name": "fiat-626-cerada",
          "files": [
           ["model.glb",0.2]
+         ],
+         "folders": []
+        },
+        {
+         "name": "henschel-33",
+         "files": [
+          ["model.fbx",0.2]
          ],
          "folders": []
         },
@@ -4696,14 +5006,14 @@
          "folders": []
         },
         {
-         "name": "opel-blitz-ambulance",
+         "name": "opel-blitz-2",
          "files": [
-          ["model.glb",0.3]
+          ["model.glb",0.2]
          ],
          "folders": []
         },
         {
-         "name": "opel-blitz-lowpoly",
+         "name": "opel-blitz-ambulance",
          "files": [
           ["model.glb",0.3]
          ],

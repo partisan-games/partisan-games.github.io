@@ -14,6 +14,7 @@ import ShoreMachineGunSprite from '/core/actor/artillery/ShoreMachineGunSprite.j
 import { topProjection } from '/core/actor/projection.js'
 import { fromAbove } from './helpers.js'
 import scales from '../scales.js'
+import { modelStatistics } from '/core/gameplay/modelStatistics.js'
 
 /** Čamac is seen from above at 10 px a metre: the stage draws its blocks so, x across and z down the view. */
 const pxPerMeter = scales.top
@@ -24,7 +25,9 @@ const views = stage => {
 /** The stage `across` and `down` its width and height, in metres. */
 const at = (stage, across, down) => ({ x: stage.width * across / pxPerMeter, z: stage.height * down / pxPerMeter })
 
-const put = (stage, body, view) => {
+/** It shows the real values of `physical`, its record in the model statistics. */
+const put = (stage, body, view, physical) => {
+  body.physical ??= physical
   stage.add(body, view)
   return body
 }
@@ -33,13 +36,13 @@ const put = (stage, body, view) => {
 const boat = stage => {
   const body = new Boat({ ...at(stage, .5, .5), clock: stage.session.clock })
   playerControls(stage, input => new TurnKeys(body, { input }), inputLayouts.boat)
-  return put(stage, body, new BoatSprite(body, views(stage)))
+  return put(stage, body, new BoatSprite(body, views(stage)), modelStatistics['partisan-boat'])
 }
 
 /** The German S-boat lies still in the middle, bow to the left. */
 const sBoat = stage => {
   const body = new SBoat({ ...at(stage, .5, .5), clock: stage.session.clock })
-  return put(stage, body, new SBoatSprite(body, views(stage)))
+  return put(stage, body, new SBoatSprite(body, views(stage)), modelStatistics.schnellboot)
 }
 
 /** A machine-gun nest in the middle, as on the far bank, facing the water below. */
@@ -61,11 +64,12 @@ export const boats = [
       .map(([id, name]) => ({ id, name, value: id })),
     create(stage, way, id = 'german-launch') {
       const body = new PatrolBoat({ ...at(stage, .5, .5), kind: patrolBoatModule.patrolBoatKinds[id], clock: stage.session.clock })
-      return put(stage, body, new PatrolBoatSprite(body, { id, ...views(stage) }))
+      return put(stage, body, new PatrolBoatSprite(body, { id, ...views(stage) }), modelStatistics[id])
     },
   },
 ].flatMap(story => story.looks ? separateModels(story) : [story])
 
 export const artillery = [
-  { id: 'mitraljesko-gnezdo', name: 'Mitraljesko gnezdo', game, pxPerMeter, block: shoreMachineGunModule, create: nest },
+  { id: 'mitraljesko-gnezdo', name: 'Mitraljesko gnezdo', game, pxPerMeter, block: shoreMachineGunModule, create: nest,
+    intro: 'Nemačko obalsko mitraljesko gnezdo iz igre Šolta, koje puca na čamce.' },
 ]

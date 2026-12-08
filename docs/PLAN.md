@@ -1,6 +1,6 @@
 # PLAN
 
-Trajni spisak otvorenih poslova i ideja, bez istorije: urađena stavka se briše, a trajne odluke idu u matični dokument ([DOCS](DOCS.md), [ART](ART.md), [KONTEKST](KONTEKST.md), [ARHITEKTURA](ARHITEKTURA.md), [TESTING](TESTING.md)); ID-jevi se ne koriste ponovo.
+Trajni spisak otvorenih poslova i ideja, bez istorije: urađena stavka se briše, a trajne odluke idu u matični dokument ([DOCS](DOCS.md), [ART](ART.md), [IGRE](IGRE.md), [ARHITEKTURA](ARHITEKTURA.md), [TESTING](TESTING.md)); ID-jevi se ne koriste ponovo.
 
 Redosled: prvo ono od čega drugo zavisi ili što menja iste fajlove, da se svaki fajl obradi jednim prolazom; zatim, među nezavisnim, ono što donosi više za manje rada. Olakšani modeli idu pre sabijanja i učitavanja po potrebi, lica pre raspodele po nivoima, a bot na kraju, kad su igre gotove. Stavka koja čeka vlasnika ne zaustavlja ostale. Odloženo ide na dno spiska (vlasnik).
 
@@ -9,12 +9,13 @@ Redosled: prvo ono od čega drugo zavisi ili što menja iste fajlove, da se svak
 | 1 | [EN-03](#en-03) | Brže učitavanje: modeli olakšani i sabijeni, kadar najviše 100.000 trouglova, keš | Claude | 🔄 In progress |
 | 2 | [EN-02](#en-02) | Modeli ostalih 3D igara iznad 5 MB učitavaju se po potrebi, i na sporoj vezi | Claude | 📋 TODO |
 | 3 | [CK-08](#ck-08) | Provera stanja arhitekture i tehničkog duga | Claude | 📋 TODO |
-| 4 | [IG-42](#ig-42) | Bihać Republic: avantura, igrač traži zasedanje AVNOJ-a, usput sreće Tita, završava u rekonstruisanoj dvorani | Claude | 📋 TODO |
-| 5 | [IG-44](#ig-44) | Physics-vehicle postaje „Zaplenjeni Kübelwagen”: zaseda, pa poruka štabu pre isteka vremena | Claude | 📋 TODO |
-| 6 | [IG-43](#ig-43) | Spomenici kao virtuelni muzej na otvorenom: raspored, novi spomenici, kretanje i pasoš posetioca | Claude | 📋 TODO |
-| 7 | [IG-55](#ig-55) | Kraljevo: tenk gura olupine kamiona | Claude | 📋 TODO |
-| 8 | [IG-56](#ig-56) | Ratweek: jasan cilj, bodovanje i uputstvo igraču | Claude | 🔄 In progress |
-| 9 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
+| 4 | [CK-09](#ck-09) | Enciklopedijski podaci odvojeni u novi folder `data/` | Claude | 📋 TODO |
+| 5 | [IG-42](#ig-42) | Bihać Republic: avantura, igrač traži zasedanje AVNOJ-a, usput sreće Tita, završava u rekonstruisanoj dvorani | Claude | 📋 TODO |
+| 6 | [IG-44](#ig-44) | Physics-vehicle postaje „Zaplenjeni Kübelwagen”: zaseda, pa poruka štabu pre isteka vremena | Claude | 📋 TODO |
+| 7 | [IG-43](#ig-43) | Spomenici kao virtuelni muzej na otvorenom: raspored, novi spomenici, kretanje i pasoš posetioca | Claude | 📋 TODO |
+| 8 | [IG-55](#ig-55) | Kraljevo: tenk gura olupine kamiona | Claude | 📋 TODO |
+| 9 | [IG-56](#ig-56) | Ratweek: jasan cilj, bodovanje i uputstvo igraču | Claude | 🔄 In progress |
+| 10 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
 
 <a id="todo"></a>
 ## TODO
@@ -30,6 +31,7 @@ Izmereno stanje po scenama, proverene mere i ono što se ne isplati su u [OPTIMI
 
 - [ ] Claude: tehnike za daleke modele koje industrija koristi, uz 2D u 3D (vlasnik), popisane su i ocenjene u [Daleki modeli](OPTIMIZACIJA.md#daleki-modeli); ostaje da se za svaku primenjenu izmeri dobitak u trouglovima i uporede snimci, a mere upišu tamo. Stavke ispod su njeni prvi slučajevi.
 - [ ] Claude: daleki likovi kao 2D slike okrenute ka kameri, kao padobranci u [Drvaru](../core3d/actor/soldiers/ParachutistSprite.js), a 3D model tek izbliza; slike se ne crtaju ručno, nego snimaju iz samog 3D modela iz nekoliko uglova, a prikazuje se ona najbliža uglu pod kojim ga igrač gleda (vlasnik); može biti najveća ušteda u scenama sa mnogo ljudi.
+- [ ] Claude: tereni [Spomenika](../assets/models/nature/yu-crop-terrain/README.md) (50.302 trougla) i [Physics-vehicle](../assets/models/nature/wiki-terrain/README.md) (69.640) su preveliki (vlasnik) i spuštaju se pod 50.000 bez vidljive razlike u igri, npr. ređom mrežom gde je teren ravan ili delovima terena po daljini.
 - [ ] Claude: `THREE.LOD` za daleke zgrade, vozila i avione gde kadar i dalje prelazi 100.000 trouglova, sa prostijim modelom ili slikom u daljini.
 
 - [ ] Gotovo kad: `npm run load-size` pokazuje najviše 5 MB pre Starta za svaku igru sa naslovne osim Crvenog krsta, probe pokazuje najviše 100.000 trouglova u najtežem kadru svake 3D igre sa `--touch`, a scene i dalje izgledaju isto.
@@ -51,16 +53,27 @@ Pre novih igara, posle olakšanja i učitavanja po potrebi, jer ti poslovi menja
 - [ ] Claude: ono što jasno proizlazi iz pravila ispraviti odmah, sa testovima po [TESTING](TESTING.md); veće prepravke upisati kao zasebne stavke ovog plana, sa razlogom i cenom.
 - [ ] Gotovo kad: ARHITEKTURA opisuje stvarni kod, `npm run verify` prolazi, a spisak preostalog duga je u planu.
 
+<a id="ck-09"></a>
+### CK-09 · Enciklopedijski podaci u folderu `data/`
+
+U novi folder `data/` idu enciklopedijski podaci: istorijske činjenice o vozilima, avionima i oružju, kao mase, brzine, naoružanje, opisi i izvori (vlasnik). Tekstovi koje igra pokazuje ([texts.js](../scenes/texts.js)) su deo korisničkog interfejsa i ostaju gde jesu (vlasnik). Uz CK-08, jer menja iste uvoze.
+
+- [ ] Claude: popisati fajlove sa enciklopedijskim podacima, na primer [modelStatistics](../core/gameplay/modelStatistics.js) i [weaponStatistics](../core/gameplay/weaponStatistics.js).
+- [ ] Claude: premestiti ih u `data/` kao cele fajlove, bez deljenja (vlasnik), popraviti uvoze, skripte i linkove u dokumentima, a pravilo o jednom izvoru u [CLAUDE.md](../.claude/CLAUDE.md) i [ARHITEKTURA](ARHITEKTURA.md) uskladiti sa novim putanjama.
+- [ ] Claude: spiskove vozila i aviona sa ratišta, [ww2Vehicles](../core3d/actor/derived/ww2Vehicles.js) i [ww2Aircraft](../core3d/aircraft/derived/ww2Aircraft.js), svesti na čiste podatke (ime, vrsta, boja, granata, fajl, mera, tačke pucanja), bez poziva funkcija i uvoza, pa ih premestiti u `data/`; razmeru i ugao nosa računa kod koji ih čita. U komentarima ostaje samo razlog mere; istorija i obrada modela su u njegovom README-u.
+- [ ] Claude: tabele istorijskih podataka iz [TENKOVI](TENKOVI.md), [OKLOPNA-VOZILA](OKLOPNA-VOZILA.md) i [AVIONI](AVIONI.md) (ko je vozio, gde i kada, izvori) prebaciti u zapise u `data/`, a u md fajlovima ostaviti objašnjenje i link (vlasnik). Ljudima ih prikazuje stranica sajta kao tabele, a ne md koji pravi skript, jer bi on opet bio duplikat (vlasnik). Svaki red tabele koji ima model vodi na njega u katalogu (vlasnik).
+- [ ] Gotovo kad: enciklopedijski podaci, istorijske tabele i spiskovi vozila i aviona su samo u `data/` i čitljivi su ljudima, a `npm run verify` prolazi.
+
 <a id="ig-42"></a>
 ### IG-42 · Scena Bihać Republic
 
-Scena iz grupe Others na naslovnoj ([scena](../scenes/bihac/), [kontekst](KONTEKST.md#bihać-republic)); vlasnik je odobrio obim ispod.
+Scena iz grupe Others na naslovnoj ([scena](../scenes/bihac/), [kontekst](IGRE.md#bihać-republic)); vlasnik je odobrio obim ispod.
 
 Zadatak: avantura u kojoj igrač po oslobođenom Bihaću traži gde se održava zasedanje AVNOJ-a; igra se završava kada uđe u dvoranu u kojoj je sednica, istorijski rekonstruisanu.
 
 - [ ] Claude: igrač usput pita razne likove, koji ga upućuju dalje, i rešava sporedne zadatke; bez borbe.
 - [ ] Claude: kurir zamoli igrača da odnese izveštaj u Vrhovni štab, gde igrač slučajno zatekne Tita, u izgledu „Komandant” iz [kataloga](http://localhost:8080/pages/catalog.html#3d/vojnici/partizani/drug-tito), bez maršalskih oznaka (maršal od 1943); Tito mu kaže gde je zasedanje, što je poslednji trag pre dvorane.
-- [ ] Claude: dvorana Prvog zasedanja AVNOJ-a, 26–27. novembra 1942, po istorijskim fotografijama ([ISTORIJA](ISTORIJA.md#bihać-kraj-1942--polazište-za-bihać-republic)): raspored, zastave, parole i portreti, delegati na klupama; ulazak u nju je pobeda.
+- [ ] Claude: dvorana Prvog zasedanja AVNOJ-a, 26–27. novembra 1942, po istorijskim fotografijama ([ISTORIJA](ISTORIJA.md#bihać-novembar-1942)): raspored, zastave, parole i portreti, delegati na klupama; ulazak u nju je pobeda.
 
 <a id="ig-44"></a>
 ### IG-44 · Scena physics-vehicle
@@ -69,7 +82,7 @@ Scena iz grupe Others na naslovnoj ([scena](../scenes/physics-vehicle/)) postaje
 
 - [ ] Claude: igra počinje animacijom zasede, kao uvod u [Oštrelju](../scenes/ostrelj/Main.js): nemački automobil nailazi na balvane preko puta i staje, a partizani ubijaju dvojicu nemačkih oficira koji izlaze iz njega; tek posle toga počinje igra. Uvod se može preskočiti od drugog igranja.
 - [ ] Otvoreno (vlasnik): kako bi igrač kasnije mogao da pređe u oklopno vozilo; treba smisliti.
-- [ ] Claude: put od polaska do štaba preko reljefa, sa skakaonicama, vremenom na ekranu, porazom kad vreme istekne i pobedom na cilju; mesto i godina iz [ISTORIJA](ISTORIJA.md), okvir u [KONTEKST](KONTEKST.md), tekstovi u [texts.js](../scenes/texts.js).
+- [ ] Claude: put od polaska do štaba preko reljefa, sa skakaonicama, vremenom na ekranu, porazom kad vreme istekne i pobedom na cilju; mesto i godina iz [ISTORIJA](ISTORIJA.md), okvir u [IGRE](IGRE.md), tekstovi u [texts.js](../scenes/texts.js).
 - [ ] Claude: igrač na početnom ekranu bira Kübelwagen, brži i lakši, ili oteti oklopni automobil [Sd.Kfz. 222](../assets/models/vehicle/armored-car/sdkfz-222/), sporiji i teži, ali otporniji na udarce; svako sa svojom brzinom i težinom u fizici.
 
 <a id="ig-43"></a>
@@ -117,7 +130,7 @@ Olupine kamiona na putu su sada nepomične prepreke ([kraljevo.js](../scenes/kra
 <a id="ig-56"></a>
 ### IG-56 · Ratweek: cilj, bodovi i uputstvo
 
-Urađeno po odlukama u [KONTEKST](KONTEKST.md#operation-ratweek); ostaje provera u igri.
+Urađeno po odlukama u [IGRE](IGRE.md#operation-ratweek); ostaje provera u igri.
 
 - [ ] Claude: provera u igri (na vlasnikov znak): izgled tla, tunela i oznake poena, i da li je voz u bekstvu stigljiv.
 - [ ] Claude: završna animacija pobede (vlasnik): bombarder se okreće i odlazi ka bazi, a kamera ga snima iz različitih uglova, uz poruku da je misija uspešno obavljena i da se vraća u bazu; tekst ide u [texts.js](../scenes/texts.js) i vlasnik ga odobrava.
@@ -126,7 +139,7 @@ Urađeno po odlukama u [KONTEKST](KONTEKST.md#operation-ratweek); ostaje provera
 <a id="tz-01"></a>
 ### TZ-01 · Merenje težine nivoa botom
 
-Odloženo. Bot igra nivo stotinama puta kroz logiku igre, bez pregledača, sa dve-tri taktike prosečnog igrača, i vraća kratak zbir pobeda, vremena i gubitaka; nivo koji ispadne pretežak ili prelak dobija nove vrednosti i novo merenje. Igra se pokreće kao u unit testovima, sa `Math.random` sa semenom; zajednički tok nivoa i jedan ulaz po sceni prave se tek tada, koliko botu treba. Prvi nivo je [Kraljevo](KONTEKST.md#siege-of-kraljevo); pokretanje traži odobrenje vlasnika.
+Odloženo. Bot igra nivo stotinama puta kroz logiku igre, bez pregledača, sa dve-tri taktike prosečnog igrača, i vraća kratak zbir pobeda, vremena i gubitaka; nivo koji ispadne pretežak ili prelak dobija nove vrednosti i novo merenje. Igra se pokreće kao u unit testovima, sa `Math.random` sa semenom; zajednički tok nivoa i jedan ulaz po sceni prave se tek tada, koliko botu treba. Prvi nivo je [Kraljevo](IGRE.md#siege-of-kraljevo); pokretanje traži odobrenje vlasnika.
 
 - [ ] Napisati bota i taktike za Kraljevo, pa za ostale igre.
 - [ ] Uvesti podešavanje tri nivoa težine za sve igre: jedan modul sa tri nivoa kao množiocima štete, preciznosti i reakcije neprijatelja i zdravlja igrača, srednji je današnja igra, sačuvan u [podešavanjima](../ui/settings.js); svaka igra ga primenjuje na svoja tri-četiri mesta ([pravilo](ARHITEKTURA.md#obrasci-pri-nadogradnji)), a izbor na ekranu traži odobren tekst. Bot meri svaki nivo posebno.

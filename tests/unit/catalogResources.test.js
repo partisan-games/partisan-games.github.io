@@ -313,7 +313,7 @@ test('the catalogue trucks roll on their axles, keep painted wrecks and use dark
   })
   const { props } = await import('/catalog/stories/props3d.js')
   const { default: WarDebris } = await import('/core3d/actor/buildings/WarDebris.js')
-  for (const [id, folder, front] of [['truck', 'opel-blitz', -1], ['army-truck', 'army-truck', 1]]) {
+  for (const [id, folder, front] of [['truck', 'opel-blitz', -1], ['henschel-33', 'henschel-33', 1]]) {
     const scene = new THREE.Scene()
     const story = props.find(({ id: key }) => key === 'rat-' + id)
     const truck = await story.create({ add: block => scene.add(block.mesh) })
@@ -327,7 +327,7 @@ test('the catalogue trucks roll on their axles, keep painted wrecks and use dark
     assert.ok(armorWreck.value.name.endsWith('/' + folder + '/wreck.webp'))
     assert.equal((await readFile('.' + armorWreck.value.name)).toString('ascii', 8, 16), 'WEBPVP8L')
     const windows = truck.mesh.getObjectByName('ArmyTruck_Window_ArmyTruck_Glass_0')
-    if (id === 'army-truck') {
+    if (id === 'henschel-33') {
       assert.equal(windows.material.transparent, true)
       assert.ok(windows.material.opacity < 1)
       assert.notEqual(windows.material.color.getHex(), 0xffffff)

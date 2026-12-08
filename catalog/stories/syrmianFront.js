@@ -4,11 +4,14 @@ import Tank, * as tankModule from '/core/gameplay/bodies/vehicles/Tank.js'
 import TankSprite from '/core/actor/vehicles/TankSprite.js'
 import { partisanTank, germanTank, m15, stug, hotchkiss } from '/core/actor/tankLooks.js'
 import { modelPerformance } from '/core/gameplay/modelPerformance.js'
+import { modelStatistics } from '/core/gameplay/modelStatistics.js'
 import { yawOf } from './helpers.js'
 import scales from '../scales.js'
 import { playerControls } from '../playerControls.js'
 import TankKeys from '/core/gameplay/controllers/TankKeys.js'
 import { leftPlayerKeys } from '/core/io/keys.js'
+
+const catalogStatistics = { hotchkiss: 'hotchkiss-h35' }
 
 /**
  * A tank alone in the middle of the stage, facing `way`, its shells hitting the stand-in; `facing` is the way its art
@@ -17,6 +20,8 @@ import { leftPlayerKeys } from '/core/io/keys.js'
 const tank = (stage, way, { id, kind, art, barrel, facing = 1, rearAim = true }) => {
   const block = new Tank({ kind, rearAim, performance: modelPerformance[id], yaw: yawOf(way), x: stage.width / 2 / stage.projection.pxPerMeter, clock: stage.session.clock,
     targets: [stage.dummy], wreckState: true })
+  // the game's Hotchkiss has no record of its own, so the catalogue shows its real values
+  block.physical ??= modelStatistics[catalogStatistics[id]]
   playerControls(stage, () => new TankKeys(block, { keyboard: stage.keyboard, keys: leftPlayerKeys }))
   stage.add(block, new TankSprite(block, { art, facing, barrel, projection: stage.projection, camera: stage }))
   return block

@@ -2,7 +2,7 @@
 
 The Kubelwagen gets a Dunkelgrau (RAL 7021) body, rubber tyres on its five wheels, and a black MG 34, steering wheel,
 seats and folded top; the Panzer III Dunkelgrau, with steel tracks and rubber tyres. They start from the exports as
-they came, kept in git at ORIGINAL, so the script can run again. The other vehicles only get their colours set: the
+they came, kept in git at ORIGINAL, once: run again, the script changes nothing already done. The other vehicles only get their colours set: the
 GAZ-AAA 4BO, and the Lancia 1ZM its author's colours as sRGB, since Blender wrote it linear; the glTF SU-85 its hull
 and tool box 4BO, its tracks steel, its tyres rubber and its log wood, and the Ford Model A black, but for its hubcaps
 and chrome, its tyres reaching in to its hubcaps. The historical paints are a little lighter, as seen from afar
@@ -226,6 +226,8 @@ BLACK_PARTS = [([2049, 10, -132.5], [2083.5, 44.5, -114.5]), ([1984.5, -29, -186
 
 
 def paint_kubelwagen():
+    if b'Guma' in open(KUBELWAGEN, 'rb').read():
+        return False
     car = Fbx(KUBELWAGEN, from_afar(GREY))
     rubber = car.material(b'Guma', RUBBER)
     black = car.material(b'Metal', BLACK)
@@ -241,10 +243,13 @@ def paint_kubelwagen():
 
     car.parts(b'Kubelwagen.001', [black], black_parts)
     car.save()
+    return True
 
 
 def paint_panzer_iii():
     """Its tracks pieces of the hull mesh, each road wheel and return roller a mesh of its own turning about x."""
+    if b'Gusenica' in open(PANZER_III, 'rb').read():
+        return False
     tank = Fbx(PANZER_III, from_afar(GREY))
     steel = tank.material(b'Gusenica', [.23, .21, .19])
     rubber = tank.material(b'Guma', RUBBER)
@@ -268,6 +273,7 @@ def paint_panzer_iii():
         elif wheel.startswith(b'Return_Roller'):
             tank.parts(wheel, [rubber], tyres(10.5, 17))
     tank.save()
+    return True
 
 
 def read_glb(data):
@@ -333,8 +339,7 @@ def round_wheels():
         pictures = {}
         for material in wheels:
             material.update(alphaMode='MASK', alphaCutoff=.5)
-            texture = gltf['textures'][material['pbrMetallicRoughness']['baseColorTexture']['index']]
-            image = gltf['images'][texture['source']]
+            image = gltf['images'][source(gltf, material)]
             image['mimeType'] = 'image/png'
             pictures[image['bufferView']] = None
         write_glb(path, gltf, with_pictures(gltf, binary, {view: round_picture for view in pictures}))
@@ -361,6 +366,18 @@ STAR = (slice(310, 340), slice(112, 144))
 WEIGHTS = np.array([.299, .587, .114])
 
 
+def source(gltf, material):
+    """The image of a material's base picture, read directly or through EXT_texture_webp."""
+    texture = gltf['textures'][material['pbrMetallicRoughness']['baseColorTexture']['index']]
+    return texture['source'] if 'source' in texture else texture['extensions'][gw.EXTENSION]['source']
+
+
+def encoded(gltf, image, pixels):
+    """Pixels in the format of the model's image they replace: WebP where the model has WebP."""
+    data = png(pixels)
+    return gw.webp(data) if gltf['images'][image].get('mimeType') == 'image/webp' else data
+
+
 def picture(gltf, binary, image):
     """An image of the model as floats, RGB."""
     view = gltf['bufferViews'][gltf['images'][image]['bufferView']]
@@ -384,7 +401,7 @@ def t26_without_red():
     if not red.any():
         return
     green = np.array(GREEN_4BO) / (np.array(GREEN_4BO) @ WEIGHTS) * (pixels @ WEIGHTS)[..., None]
-    redrawn = png(np.where(red[..., None], np.clip(green, 0, 255), pixels))
+    redrawn = encoded(gltf, 0, np.where(red[..., None], np.clip(green, 0, 255), pixels))
     write_glb(T_26, gltf, with_pictures(gltf, binary, {gltf['images'][0]['bufferView']: lambda _: redrawn}))
 
 
@@ -402,7 +419,7 @@ def type159_museum_green():
     if not turquoise.any():
         return
     green = np.array(PROLETERKA_GREEN) / (np.array(PROLETERKA_GREEN) @ WEIGHTS) * (pixels @ WEIGHTS)[..., None]
-    redrawn = gw.webp(png(np.where(turquoise[..., None], np.clip(green, 0, 255), pixels)))
+    redrawn = encoded(gltf, 0, np.where(turquoise[..., None], np.clip(green, 0, 255), pixels))
     write_glb(TYPE_159, gltf, with_pictures(gltf, binary, {gltf['images'][0]['bufferView']: lambda _: redrawn}))
 
 
@@ -416,8 +433,12 @@ def panzer_iii_detailed_dunkelgrau():
     The light grey picture of the detailed Panzer III in Dunkelgrau, its tracks, hatches and gaps steel, each pixel as
     light against its own kind as it was, so the drawing of plates and wheels stays; from the picture as it came.
     """
+    gltf, binary = read_glb(open(PANZER_III_DETAILED, 'rb').read())
+    # painted, its pixels are mostly the dark paint and steel, around 60; as it came, around 112
+    if np.median(picture(gltf, binary, source(gltf, gltf['materials'][0])) @ WEIGHTS) < 90:
+        return False
     gltf, binary = read_glb(original(PANZER_III_DETAILED, PANZER_III_DETAILED_ORIGINAL))
-    image = gltf['textures'][gltf['materials'][0]['pbrMetallicRoughness']['baseColorTexture']['index']]['source']
+    image = source(gltf, gltf['materials'][0])
     pixels = picture(gltf, binary, image)
     lightness = pixels @ WEIGHTS
     # the picture has two kinds of pixels, the paint around 118 and the dark steel around 45, with few between; the
@@ -428,6 +449,7 @@ def panzer_iii_detailed_dunkelgrau():
     redrawn = png(np.clip(paint * painted + (1 - paint) * steel, 0, 255))
     write_glb(PANZER_III_DETAILED, gltf,
               with_pictures(gltf, binary, {gltf['images'][image]['bufferView']: lambda _: redrawn}))
+    return True
 
 
 BA_64 = 'assets/models/vehicle/armored-car/ba-64/model.glb'
@@ -467,10 +489,11 @@ def ba64_without_snow():
     changes = {}
     for material in gltf['materials']:
         if material['name'] in ('Body', 'Wheels'):
-            image = gltf['textures'][material['pbrMetallicRoughness']['baseColorTexture']['index']]['source']
+            image = source(gltf, material)
             pixels = picture(gltf, binary, image)
-            if snow(pixels).any():
-                redrawn = png(without_snow(pixels))
+            # the lossy WebP leaves a few greyish pixels at edges that pass for snow; painted snow covers far more
+            if snow(pixels).mean() > .01:
+                redrawn = encoded(gltf, image, without_snow(pixels))
                 changes[gltf['images'][image]['bufferView']] = lambda _, redrawn=redrawn: redrawn
     if changes:
         write_glb(BA_64, gltf, with_pictures(gltf, binary, changes))
@@ -504,11 +527,15 @@ def panhard_without_roundels():
     The Panhard 178 as the Germans used the ones they took: its French roundels painted over in the colours around
     them, for its German crosses (scripts/glb-decals.py); from the picture as it came.
     """
+    gltf, binary = read_glb(open(PANHARD_178, 'rb').read())
+    if not roundels(picture(gltf, binary, source(gltf, gltf['materials'][0]))).any():
+        return False
     gltf, binary = read_glb(original(PANHARD_178, PANHARD_178_ORIGINAL))
-    image = gltf['textures'][gltf['materials'][0]['pbrMetallicRoughness']['baseColorTexture']['index']]['source']
+    image = source(gltf, gltf['materials'][0])
     pixels = picture(gltf, binary, image)
     redrawn = png(filled(pixels, roundels(pixels)))
     write_glb(PANHARD_178, gltf, with_pictures(gltf, binary, {gltf['images'][image]['bufferView']: lambda _: redrawn}))
+    return True
 
 
 COLOURS = {
@@ -540,6 +567,9 @@ def ford_wider_tyres():
 
 
 GLB_COLOURS = {
+    # the inner rims of its mudguards and a few small parts, white without a picture, in the dark brown of its
+    # camouflage, measured on the pictures of its hull
+    'assets/models/vehicle/armored-car/ab-41/model.glb': {'Merged_materials': [.329, .212, .133]},
     # the German field gun in Dunkelgrau, the muzzle and the hubs of its wheels bare steel
     'assets/models/weapon/cannon/fk-96/model.glb': {'Metal': from_afar(GREY), 'Metal.001': from_afar(GREY),
                                                     'Material.003': TRACK},
@@ -588,6 +618,11 @@ GLB_COLOURS = {
     # the Panzer IV G from print STLs, in Dunkelgelb, as made from 1943: its tracks and
     # running gear steel
     'assets/models/tank/panzer-iv/model.glb': {'paint': from_afar(DUNKELGELB), 'track': TRACK},
+    # the Jagdpanzer 38(t) from a print STL, in Dunkelgelb as it came at the end of the war: its tracks and running gear steel
+    'assets/models/tank/jagdpanzer-38t/model.glb': {'paint': from_afar(DUNKELGELB), 'track': TRACK},
+    # the Polish TK3 the Germans handed to the NDH in 1942 kept its Polish paint, whose colour no source gives: olive drab, the
+    # nearest here to the Polish protective khaki (estimate); its tracks steel, its machine gun black
+    'assets/models/tank/tk3/model.glb': {'paint': from_afar(OLIVE_DRAB), 'track': TRACK, 'gun': BLACK},
     # the Somua S35 with its German cupola and the Renault R35, in Dunkelgrau as the Germans fielded the captured French
     # tanks against the Partisans from 1941: their tracks steel
     'assets/models/tank/somua-s35/model.glb': {'paint': from_afar(GREY), 'track': TRACK},
@@ -613,13 +648,18 @@ GLB_COLOURS = {
     'assets/models/vehicle/kettenkrad/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'tyre': RUBBER},
     # the six-wheeled radio cars Sd.Kfz. 232 and 263 from print STLs, in Dunkelgrau: their tyres rubber, their rims as
     # the hull, their guns black
-    'assets/models/vehicle/armored-car/sdkfz-232-6rad/model.glb': {'paint': from_afar(GREY), 'tyre': RUBBER,
+    # the canvas in Italian sand, an estimate: no source gives its colour
+    'assets/models/vehicle/truck/fiat-626/model.glb': {'paint': from_afar(ITALIAN_GREY_GREEN), 'tyre': RUBBER},
+    'assets/models/vehicle/truck/fiat-626-cerada/model.glb': {'paint': from_afar(ITALIAN_GREY_GREEN), 'tyre': RUBBER,
+                                                              'canvas': from_afar(ITALIAN_SAND)},
+    'assets/models/vehicle/armored-car/ba-20/model.glb': {'paint': from_afar(GREY), 'tyre': RUBBER, 'gun': BLACK},
+    'assets/models/vehicle/armored-car/sdkfz-232-8rad/model.glb': {'paint': from_afar(GREY), 'tyre': RUBBER,
                                                                    'gun': BLACK},
     # the Panzer I from SketchUp, in Dunkelgrau as the NDH had it from 1942: its light grey hull and the white of its
     # middle, and the white low along its sides, its running gear, in steel
     'assets/models/tank/panzer-i-ausf-a/model.glb': {'material': from_afar(GREY), 'material_0': from_afar(GREY),
                                                      'Pz.Kpfw.I_Ausf': TRACK},
-    'assets/models/vehicle/armored-car/sdkfz-263-6rad/model.glb': {'paint': from_afar(GREY), 'tyre': RUBBER,
+    'assets/models/vehicle/armored-car/sdkfz-263-8rad/model.glb': {'paint': from_afar(GREY), 'tyre': RUBBER,
                                                                    'gun': BLACK},
     # the Panzer II in its author's near black, its hull, turret and boxes in Dunkelgrau, its tracks in steel; its guns
     # and wheels stay black, and the cross on its turret white
@@ -640,19 +680,100 @@ GLB_COLOURS = {
     'assets/models/weapon/cannon/lefh-18-40/model.glb': {'paint': from_afar(DUNKELGELB)},
     'assets/models/weapon/mortar-rm-38/model.glb': {'paint': from_afar(GREEN_4BO)},
     'assets/models/vehicle/truck/katyusha/model.glb': {'paint': from_afar(GREEN_4BO), 'tyre': RUBBER},
+    # the He 111 from SketchUp in its author's colours, which its export wrote as linear: its propellers dark green, its
+    # small fittings pale blue-grey
+    'assets/models/aircraft/heinkel-he-111-b/model.glb': {'0059_DarkOliveGreen': [.141, .176, .078],
+                                                          'material': [.671, .69, .8]},
+    # the Fw 190 from SketchUp in its author's colours, which its export wrote as linear
+    'assets/models/aircraft/focke-wulf-fw-190-wurger/model.glb': {
+        'Color_007': [.227, .227, .227], 'Color_D25': [.2, .188, .157], 'material': [.671, .69, .8],
+        'Color_003': [.667, .667, .667], 'Color_001': [.886, .886, .886], 'Color_008': [.118, .118, .118],
+        'Color_C25': [.2, .176, .157], 'Color_C01': [1, .498, 0], 'Color_B25': [.2, .169, .157],
+        'Charcoal': [.137, .137, .137], 'Color_C20': [.4, .357, .318]},
+    # the Ju 87 from SketchUp in its author's colours, which its export wrote as linear; its glass keeps its own, as a
+    # colour here would make it opaque
+    'assets/models/aircraft/junkers-ju-87-stuka-2/model.glb': {
+        'material': [.671, .69, .8], 'Color_E01': [.918, .827, 0], 'Color_005': [.447, .447, .447],
+        'Color_006': [.337, .337, .337], 'Color_008': [.118, .118, .118], 'Color_004': [.557, .557, .557],
+        'Color_002': [.776, .776, .776], 'Color_003': [.667, .667, .667], 'Color_C06': [.467, .298, .02],
+        'Charcoal': [.137, .137, .137], 'Color_007': [.227, .227, .227], 'Burnt_Umber_1': [.027, .012, .008]},
+    # the Spitfire XVI from SketchUp in its author's colours, written as linear by its export; its glass keeps its own
+    'assets/models/aircraft/supermarine-spitfire-xvi/model.glb': {
+        '0048_PaleGoldenrod': [.859, .847, .737], '0059_DarkOliveGreen': [.333, .42, .184], '0100_SteelBlue': [.153, .333, .482],
+        '0018_Brown': [.647, .165, .165], '0133_Gray': [.502, .502, .502], '0056_Yellow': [1, 1, 0], '0136_Charcoal': [.137, .137, .137]},
+    # the Spitfire Mk IV from SketchUp in its author's desert colours, written as linear by its export; its glass keeps its
+    # own, its white has none
+    'assets/models/aircraft/supermarine-spitfire-mk-iv/model.glb': {
+        'Color_A06': [.8, 0, 0], 'Charcoal': [.137, .137, .137], 'Color_C17': [.714, .58, .463],
+        '0058_Olive': [.255, .298, .224], 'material': [.671, .69, .8], 'Color_003': [.667, .667, .667],
+        'jean_blue': [.141, .184, .259], 'material_3': [.486, .796, .988], 'Color_E01': [1, 1, 0],
+        'Burnt_Umber_1': [.027, .012, .008], 'DimGray': [.412, .412, .412], 'Beige_1': [.557, .498, .38],
+        'LightGray': [.663, .663, .663]},
+    # the La-5FN from SketchUp in its author's colours, written as linear by its export; its glass keeps its own, its
+    # pictured parts and its white have none
+    'assets/models/aircraft/lavochkin-la-5fn/model.glb': {
+        'material': [.671, .69, .8], 'Color_I03': [.459, .596, .918], 'Color_007_1': [.227, .227, .227],
+        'Color_I10': [.525, .522, .514], 'Color_F20': [.357, .4, .318], 'Color_007': [.286, .286, .286],
+        'Color_002': [.498, .498, .498], 'Color_003': [.667, .667, .667], 'Color_F19': [.369, .424, .255],
+        'Color_C18': [.4, .278, .157]},
+    # the second La-5FN, likewise
+    'assets/models/aircraft/lavochkin-la-5fn-2/model.glb': {
+        'Color_007_1': [.227, .227, .227], 'material': [.643, .698, .733], 'Sophie_Hair': [.118, .118, .118],
+        'Color_I03': [.459, .596, .918], '0096_SkyBlue': [.529, .808, .922], '0133_Gray': [.502, .502, .502],
+        'Sophie_Shirt_Red': [.757, .082, .157], 'material_1': [.376, .376, .376], 'Color_C18': [.4, .278, .157],
+        'Color_F19': [.369, .424, .255], 'Color_F20': [.357, .4, .318], 'Color_007': [.286, .286, .286],
+        'Color_002': [.498, .498, .498]},
+    # the M4A1 from SketchUp, one grey piece rebuilt with its running gear picked out (scripts/stl-to-glb.py), in Olive
+    # Drab with steel tracks and wheels, as the New Zealanders' at Trieste
+    'assets/models/tank/m4a1-sherman/model.glb': {'paint': from_afar(OLIVE_DRAB), 'track': TRACK},
+    'assets/models/tank/m4a3-sherman/model.glb': {'paint': from_afar(OLIVE_DRAB), 'track': TRACK},
+    'assets/models/tank/sherman-76-lowpoly/model.glb': {'paint': from_afar(OLIVE_DRAB), 'track': TRACK},
+    # the Sd.Kfz. 233 from SketchUp, one grey piece rebuilt with its tyres cut out (scripts/stl-to-glb.py), in
+    # Dunkelgelb, as nearly all of them served after February 1943
+    'assets/models/vehicle/armored-car/sdkfz-233-lowpoly/model.glb': {'paint': from_afar(DUNKELGELB), 'tyre': RUBBER},
+    # its picture stays on the body; the tyres, black in it, have their own colour for the catalog's bare look
+    'assets/models/vehicle/car/willys-mb/model.glb': {'tyre': RUBBER},
+    # the IS-2 from 3ds Max, one grey model rebuilt with its running gear cut out (scripts/stl-to-glb.py), in 4BO with
+    # steel tracks and wheels
+    'assets/models/tank/is-2-lowpoly/model.glb': {'paint': from_afar(GREEN_4BO), 'track': TRACK},
     # the wooden wagon of the narrow gauge in weathered brown boards, not its author's bright orange, its irons dark
     'assets/models/vehicle/train/narrow-boxcar/model.glb': {'LightWood': [.49, .38, .27], 'DarkWood': [.36, .27, .19],
                                                             'Grey': [.21, .2, .19]},
 }
 
 
+# the colours of materials that keep their picture, seen in the catalog without it (catalog/untextured.js), in sRGB
+BARE_COLOURS = {
+    # its whole wheels, their sides one face of tyre and hub (scripts/glb-treads-to-material.py --whole), black (owner)
+    'assets/models/vehicle/car/willys-mb-paper/model.glb': {'tyre': BLACK},
+}
+
+
+def set_bare_colours():
+    for path, colours in BARE_COLOURS.items():
+        gltf, binary = read_glb(open(path, 'rb').read())
+        changed = False
+        for material in gltf['materials']:
+            if material['name'] in colours and material.get('extras', {}).get('bare') != colours[material['name']]:
+                material.setdefault('extras', {})['bare'] = colours[material['name']]
+                changed = True
+        if changed:
+            write_glb(path, gltf, binary)
+
+
 def set_glb_colours():
     for path, colours in GLB_COLOURS.items():
         gltf, binary = read_glb(open(path, 'rb').read())
+        changed = False
         for material in gltf['materials']:
             if material['name'] in colours:
-                material['pbrMetallicRoughness']['baseColorFactor'] = linear(colours[material['name']]) + [1]
-        write_glb(path, gltf, binary)
+                old, new = material['pbrMetallicRoughness'].get('baseColorFactor'), linear(colours[material['name']]) + [1]
+                # a file holds a factor in full floats, so one already painted differs only past the 4th decimal
+                if old is None or any(abs(a - b) > 1e-4 for a, b in zip(old, new)):
+                    material['pbrMetallicRoughness']['baseColorFactor'] = new
+                    changed = True
+        if changed:
+            write_glb(path, gltf, binary)
 
 
 def set_colours():
@@ -664,21 +785,28 @@ def set_colours():
 
 
 if __name__ == '__main__':
-    paint_kubelwagen()
+    # what is painted from the files as they came is painted only once: run again, the script changes nothing more
+    fbx = [path for path, paint in ((KUBELWAGEN, paint_kubelwagen), (PANZER_III, paint_panzer_iii)) if paint()]
     lit_pictures()
     round_wheels()
     t26_without_red()
     type159_museum_green()
     ba64_without_snow()
-    panzer_iii_detailed_dunkelgrau()
-    panhard_without_roundels()
+    marked = [path for path, paint in ((PANZER_III_DETAILED, panzer_iii_detailed_dunkelgrau),
+                                       (PANHARD_178, panhard_without_roundels)) if paint()]
     ford_wider_tyres()
-    paint_panzer_iii()
     set_colours()
     set_glb_colours()
-    # the two painted from the files as they came lose the shade of their corners, which is baked anew
-    subprocess.run([sys.executable, '-B', 'scripts/fbx-bake-occlusion.py', KUBELWAGEN, PANZER_III], check=True)
+    set_bare_colours()
+    # the FBX painted from the files as they came lose the shade of their corners, which is baked anew
+    if fbx:
+        subprocess.run([sys.executable, '-B', 'scripts/fbx-bake-occlusion.py', *fbx], check=True)
     # the Panzer III as a GLB, which the games load, so that it gets its markings below
-    subprocess.run([sys.executable, '-B', 'scripts/fbx-to-glb.py', PANZER_III, PANZER_III_GLB], check=True)
-    # the detailed Panzer III and the Panhard, painted from their pictures as they came, get their markings anew
-    subprocess.run([sys.executable, '-B', 'scripts/glb-decals.py'], check=True)
+    if PANZER_III in fbx:
+        subprocess.run([sys.executable, '-B', 'scripts/fbx-to-glb.py', PANZER_III, PANZER_III_GLB], check=True)
+        marked.append(PANZER_III_GLB)
+    # the GLB made anew from the files as they came get their markings, WebP pictures and Draco anew
+    if marked:
+        subprocess.run([sys.executable, '-B', 'scripts/glb-decals.py', *marked], check=True)
+        subprocess.run([sys.executable, '-B', 'scripts/glb-textures-webp.py', *marked], check=True)
+        subprocess.run(['node', 'scripts/glb-draco.mjs', *marked], check=True)

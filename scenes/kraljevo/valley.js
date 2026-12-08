@@ -9,7 +9,7 @@ import { Ammo, createRigidBody } from '/core3d/physics/index.js'
  * water is still. Hills ring the town beyond the fighting, `from` to `to` metres off: the Stolovi high in the south,
  * the Kotlenik over the Morava in the north, low ground east beyond the town and the open valley west towards
  * Čačak, with the Ružić hill of the insurgents' guns behind the tank. Heights are chosen for the picture, not
- * surveyed ([history](../../docs/ISTORIJA.md#kraljevo-oktobar-1941--polazište-za-siege-of-kraljevo)).
+ * surveyed ([history](../../docs/ISTORIJA.md#kraljevo-oktobar-1941)).
  */
 export const valley = {
   morava: { x: [70, 100], z: [-400, 330] },

@@ -1,0 +1,5 @@
+# Willys MB sa krovom
+
+[model.glb](model.glb) je vlasnikov `jeep_lowpoly.glb` (7. 12. 2026), model džipa sa krovom od cerade. Istovetni materijali su spojeni (25 na 13), a slike su prešle u WebP. Boje materijala, upisane kao sRGB u linearni `baseColorFactor`, vraćene su u linearne, pa model nije beo; staklo i svetla su nosili fotografiju neba i vode, a guma belu masku šare, pa su obojeni: staklo sivoplavo, farovi bledožuto, narandžasti materijal (`WILLORGN`) narandžasto, guma tamno. Nos je +z. U igri ima pravu dužinu i širinu, 3,35 i 1,57 m.
+
+Ima 5678 trouglova (izvor 9.748), materijala 13, slika 1; fajl 87 KB. [Decimiran](../../../../../docs/OBRADA-3D.md#smanjenje-trouglova) binarnom pretragom (`--keep 0 --texels 1 --shading 10 --tolerance .01`), bez razlike na snimcima iz kataloga; na 5.395 nestaje deo okvira vetrobrana, a na 4.419 točkovi postaju uglasti. U katalogu je stavka „Willys MB sa krovom” iz [bazena](../../../../../core3d/actor/derived/ww2Vehicles.js), a nije u nivoima. [Izvorna stranica](https://sketchfab.com/3d-models/jeep-lowpoly-0f3e07963aab47f9aa75a2c157acb334).

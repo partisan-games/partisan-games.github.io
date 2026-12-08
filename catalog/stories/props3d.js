@@ -27,6 +27,7 @@ import WorkerCap, * as workerCapModule from '/core3d/actor/derived/ww2/WorkerCap
 import { workerCaps } from '/core3d/actor/derived/ww2/partisanLooks.js'
 import GrenadeProp, * as grenadeModule from '/core3d/actor/GrenadeProp.js'
 import { grenadeModels } from '/core3d/actor/GrenadeModel.js'
+import FirstAid, * as firstAidModule from '/core3d/objects/FirstAid.js'
 import WeaponProp, * as weaponPropModule from '/core3d/actor/WeaponProp.js'
 import { weaponStatistics } from '/core/gameplay/weaponStatistics.js'
 import { modelStatistics } from '/core/gameplay/modelStatistics.js'
@@ -180,7 +181,7 @@ const town = Object.entries(townHouseModule.townHouses).map(([kind, { name }]) =
   },
 }))
 
-const debrisSubgroups = { truck: 'Kamioni', 'truck-lowpoly': 'Kamioni', 'army-truck': 'Kamioni', 'lancia-1zm': 'Oklopna vozila' }
+const debrisSubgroups = { truck: 'Kamioni', 'henschel-33': 'Kamioni', 'lancia-1zm': 'Oklopna vozila' }
 
 /** What the war leaves on the ground, each alone. */
 const debris = Object.entries(warDebrisModule.warDebris).map(([kind, { name, model, game = 'Raid on Drvar (u izradi)' }]) => ({
@@ -395,11 +396,12 @@ const guns = [
 
 /** The hand grenades the games throw, each on its own. */
 const grenades = [
-  [grenadeModels.spoon, 'kasikara', 'Kašikara'],
-  [grenadeModels.stick, 'bomba-s-drskom', 'Bomba s drškom'],
-  [grenadeModels.molotov, 'molotovljev-koktel', 'Molotovljev koktel'],
-].map(([model, id, name]) => ({
-  id, name, game: 'Katalog', block: grenadeModule, stage: Stage3D, catalogGroup: ['Oružje'],
+  [grenadeModels.spoon, 'kasikara', 'Kašikara', 'Ručna bomba sa polugom, „kašikom”, koja pri bacanju odleti i pali upaljač.'],
+  [grenadeModels.stick, 'bomba-s-drskom', 'Bomba s drškom', 'Nemačka ručna bomba s drvenom drškom, koja se baca dalje od obične.'],
+  [{ ...grenadeModels.stick, file: 'weapon/stick-grenade-pbr/model.glb' }, 'bomba-s-drskom-pbr', 'Bomba s drškom PBR', 'Drugi model nemačke bombe s drškom.'],
+  [grenadeModels.molotov, 'molotovljev-koktel', 'Molotovljev koktel', 'Flaša sa benzinom i fitiljem, kojom pešak pali vozilo.'],
+].map(([model, id, name, intro]) => ({
+  id, name, intro, game: 'Katalog', block: grenadeModule, stage: Stage3D, catalogGroup: ['Oružje'],
   create: async stage => {
     await requestModels([model])
     const block = new GrenadeProp(model)
@@ -408,4 +410,15 @@ const grenades = [
   },
 }))
 
-export const props = [...camp, church, milutin, ...railway, partisanCap, workerCap, ...guns, ...grenades, sandbags, ...sandbagWalls, ...lineCovers, barricade, ...barriers, wireFence, facadeHouse, ...town, ...debris, ...trees, ...ruins, ...reserveRuins, ...spomenici, ...village, ...trains, ...ships, ...guns3d]
+const firstAid = {
+  id: 'prva-pomoc', name: 'Prva pomoć', game: gameTitles('crveni-krst'), block: firstAidModule, stage: Stage3D,
+  catalogGroup: ['Scenografija', 'Predmeti'],
+  create: async stage => {
+    await requestModels(firstAidModule.models)
+    const block = new FirstAid()
+    stage.add(block)
+    return block
+  },
+}
+
+export const props = [...camp, church, milutin, ...railway, partisanCap, workerCap, ...guns, ...grenades, firstAid, sandbags, ...sandbagWalls, ...lineCovers, barricade, ...barriers, wireFence, facadeHouse, ...town, ...debris, ...trees, ...ruins, ...reserveRuins, ...spomenici, ...village, ...trains, ...ships, ...guns3d]

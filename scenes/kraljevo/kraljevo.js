@@ -137,7 +137,7 @@ export const gunModels = [...cannonModels, hitModel, wreckModel]
 /** Every model of the way in; each of its pieces loads its own. */
 export const models = [...gunModels, ...sandbagsModels, ...wireModels, townHouseModel(schoolKind), townHouseModel(courtKind),
   pillboxModel, ...monumentModels,
-  ...[...fallenKinds, ...standingKinds].map(kind => trees[kind].model), ...['truck', 'army-truck', 'barrel', 'ammunition-box'].map(kind => warDebris[kind].model), ...barricadeModels, ...churchModels]
+  ...[...fallenKinds, ...standingKinds].map(kind => trees[kind].model), ...['truck', 'henschel-33', 'barrel', 'ammunition-box'].map(kind => warDebris[kind].model), ...barricadeModels, ...churchModels]
 
 const facades = Object.keys(facadeKinds)
 /**
@@ -359,7 +359,7 @@ export function layKraljevo(physics, addSpot) {
   const strewn = {
     bags: at => sandbags(at, randFloat(-.4, .4)),
     lorry: at => {
-      const kind = Math.random() < .5 ? 'truck' : 'army-truck', turn = Math.PI / 2 + randFloat(-.3, .3)
+      const kind = Math.random() < .5 ? 'truck' : 'henschel-33', turn = Math.PI / 2 + randFloat(-.3, .3)
       piece(at, [warDebris[kind].model], () => {
         const lorry = new TruckDebris(kind)
         lorry.setState('wreck')

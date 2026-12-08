@@ -1,8 +1,8 @@
 """Drop the triangles of a GLB that no eye can see: a triangle lying inside another part or pressed on one, from none of
 whose points a ray over its face gets out of the model. Each triangle is tried from its middle and from points on the
 way to its corners and edge middles, so a small or partly covered one that shows anywhere stays; a two-sided material
-is tried from both faces. A part used by several nodes keeps a triangle any of them shows. The places, pictures and
-materials of what stays are as they were.
+is tried from both faces, and glass or a cut-out picture hides nothing behind it. A part used by several nodes keeps a
+triangle any of them shows. The places, pictures and materials of what stays are as they were.
 
 blender -b --factory-startup -P scripts/glb-without-hidden.py -- model.glb [...]   (rewrites the files in place)
 """
@@ -63,7 +63,9 @@ def without_hidden(gltf, binary, weld, skin, pieces):
             drawn.append((primitive, points, triangles))
     places = np.concatenate([points for _, points, _ in drawn])
     offsets = np.cumsum([0] + [len(points) for _, points, _ in drawn])
-    faces = np.concatenate([triangles + offset for (_, _, triangles), offset in zip(drawn, offsets)])
+    # glass and cut-out pictures are seen through, so they hide nothing behind them
+    faces = np.concatenate([triangles + offset for (primitive, _, triangles), offset in zip(drawn, offsets)
+                            if opaque(gltf, primitive)] or [np.zeros((0, 3), np.int64)])
     tree = BVHTree.FromPolygons([Vector(p) for p in places], faces.tolist())
     # a ray starts this far off its face: far enough not to hit it, near enough not to pass a part pressed on it
     reach = np.linalg.norm(np.ptp(places, axis=0)) * 1e-5
@@ -83,12 +85,38 @@ def without_hidden(gltf, binary, weld, skin, pieces):
                 continue
             normal.normalize()
             seen[t] = any(sees_out(corners, side, tree, directions, reach) for side in ([normal, -normal] if both else [normal]))
-    dropped = 0
+    dropped, hidden = 0, set()
     for primitive, triangles, seen in shown.values():
         if not seen.all():
             dropped += int((~seen).sum())
-            binary = pieces.with_indices(gltf, binary, primitive, triangles[seen])
+            if seen.any():
+                binary = pieces.with_indices(gltf, binary, primitive, triangles[seen])
+            else:
+                hidden.add(id(primitive))
+    if hidden:
+        without_primitives(gltf, hidden)
     return weld.compacted(gltf, binary), dropped
+
+
+def opaque(gltf, primitive):
+    """Whether the material of a primitive hides what lies behind it: not blended, nor cut out by its picture."""
+    material = gltf['materials'][primitive['material']] if 'material' in primitive else {}
+    return material.get('alphaMode', 'OPAQUE') == 'OPAQUE'
+
+
+def without_primitives(gltf, hidden):
+    """Without the primitives whose ids are in `hidden`, and without the meshes left with none: glTF allows no empty
+    mesh, so the nodes that drew one keep their place without it."""
+    for mesh in gltf['meshes']:
+        mesh['primitives'] = [p for p in mesh['primitives'] if id(p) not in hidden]
+    kept = [i for i, mesh in enumerate(gltf['meshes']) if mesh['primitives']]
+    for node in gltf['nodes']:
+        if 'mesh' in node:
+            if node['mesh'] in kept:
+                node['mesh'] = kept.index(node['mesh'])
+            else:
+                del node['mesh']
+    gltf['meshes'] = [gltf['meshes'][i] for i in kept]
 
 
 if __name__ == '__main__':

@@ -70,7 +70,7 @@ Odeljci, odozgo, a bitno ide pre ukrasa (vlasnik):
 | Pucanje | Pucanja pod svojim imenima (`down`, `drop`, `behind`). |
 | Animacija | Brzine i „Prati kamerom”. |
 | Zdravlje | Traka zdravlja. |
-| Info | Preklopni deo, otvoren na početku: kod svakog 3D objekta obavezno prvo „Visina”, izmerena na modelu kakav stoji u igri (kod lika samo telo, bez opreme), a kad je poza menja, iza nje nominalna visina modela, „1,76 m (nom. 1,80)”, pa performanse i [uniforma](#uniforma-i-pripadnost). |
+| Info | Preklopni deo, otvoren na početku. Svako vozilo, avion, brod, top i oružje otvara ga rečenicom o tome šta je (vlasnik; [test](../tests/unit/catalogInfo.test.js)), vojnici imaju uniformu, a scenografija ga ne traži: kod svakog 3D objekta obavezno prvo „Visina”, izmerena na modelu kakav stoji u igri (kod lika samo telo, bez opreme), a kad je poza menja, iza nje nominalna visina modela, „1,76 m (nom. 1,80)”, pa performanse i [uniforma](#uniforma-i-pripadnost). |
 
 - **Preklopni deo unutar odeljka** („Pozicioniranje”) otvara se u njemu, bez svog okvira i razmaka (vlasnik). Lista delova u njemu postoji samo kad ih ima više od jednog. Ispod klizača dole levo je dugme „Vrati sve”, koje sve klizače dela vraća na početak, a dole desno „Kopiraj”. Preklopni delovi ostaju otvoreni ili zatvoreni kako ih je gledalac ostavio dok je katalog otvoren.
 - **Bez opisa.** Panel nema pasuse sa opisima: ime stavke navodi model, kao „B-24 Liberator”.

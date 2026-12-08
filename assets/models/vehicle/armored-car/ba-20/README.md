@@ -1,0 +1,7 @@
+# BA-20
+
+[model.glb](model.glb) je sovjetska oklopna kola BA-20 sa mitraljezom DT i ramnom antenom komandnog vozila, STL za štampu iz [3d-assets-history](https://github.com/mudroljub/3d-assets-history/tree/main/ww2/armored%20cars) (`Soviet/BA-20`: `ba20_repair.stl`, popravljen `Ba20_Car.stl`). Gume četiri točka i rezervnog pozadi izdvojene su pre sklapanja kao zasebni komadi mreže, jer je rez prstenom u [skriptu](../../../../../scripts/stl-to-glb.py) ostavio cevi, a izbor po poluprečniku hvatao blatobrane; rezervnoj je uzet deo dalji od 5,5 od osovine. Model je napravljen sa `body.stl;tyre.stl#tyre 50000 Z 0,0,90 --part gun=pick:1.2,40.2,4.8:2.4,42.4,9.8:6`.
+
+[glb-decimate.py](../../../../../scripts/glb-decimate.py) ga je smanjio binarnom pretragom sa `--keep 600 --texels 1 --shading 3 --tolerance .03`: 25.000, 21.500 i 19.750 izgledaju isto, a na 18.875 i 18.000 se ramna antena spljošti, pa ostaje 19.750. U Jugoslaviji je bio samo u nemačkoj službi, 1942, pa je *Dunkelgrau*, nemačka boja do 1943 (vlasnik), kao procena, jer izvor boju ne opisuje; gume i mitraljez su crni ([paint-vehicles.py](../../../../../scripts/paint-vehicles.py)), a oznaka nema, jer ih izvor ne pominje. Posle boja su senke u uglovima i Draco.
+
+Ima 19.748 trouglova (od 90.717 u izvoru), materijala 3, bez slike; fajl 199 KB. Napred je −z. U [bazenu vozila](../../../../../core3d/actor/derived/ww2Vehicles.js) dobija pravu dužinu, 4,31 m, pa je visok 2,19 m. U katalogu je među oklopnim vozilima.

@@ -22,7 +22,7 @@ wood = decal((midpoint, 0, source.width, source.height))
 
 for model, steel_box, wood_box in (
     ("opel-blitz", (17, 59, 78, 66), (122, 62, 106, 56)),
-    ("army-truck", (169, 60, 71, 68), (21, 56, 114, 63)),
+    ("henschel-33", (169, 60, 71, 68), (21, 56, 114, 63)),
 ):
     atlas = Image.new("RGBA", (256, 160))
     for patch, (x, y, width, height) in ((steel, steel_box), (wood, wood_box)):
