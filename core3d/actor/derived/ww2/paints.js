@@ -3,10 +3,8 @@
  * pictures in, with its sources: the colour a vehicle shows where its pictures are taken off.
  */
 export const paints = {
-  // German until February 1943, Dunkelgrau (RAL 7021)
+  // German, Dunkelgrau (RAL 7021), the colour of all German vehicles in Yugoslavia (owner)
   dunkelgrau: [.180, .196, .204],
-  // German from February 1943, Dunkelgelb (RAL 7028), as model makers paint it
-  dunkelgelb: [.71, .62, .43],
   // Soviet protective green
   green4BO: [.33, .36, .22],
   // American, also of the Partisans' Stuarts and the British Shermans

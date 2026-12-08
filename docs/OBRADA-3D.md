@@ -50,7 +50,7 @@ Svaki model se pojednostavljuje koliko može bez promene izgleda (vlasnik), što
 - Pre upisa se porede Workbench snimci pre i posle iz četiri ugla, i izbliza gde se delovi preklapaju, sa senčenjem po normalama temena, kao u igri, a ne po ravnima trouglova.
 - Dobitak je skroman: model bogat nalepnicama ili oblinama često ostaje skoro ceo.
 
-Svaki novi model, i kopija vozila van rata, prolazi sve korake pre ulaska u bazen; posle uvoza se za sve nove proverava Draco, `metallicFactor` (1 sa slikom bez prave mape daje metalni sjaj) i izgled bez slike.
+Svaki novi model, i kopija vozila van rata, prolazi sve korake pre ulaska u bazen; posle uvoza se za sve nove proverava Draco, `metallicFactor` (svaki iznad 0 bez prave mape, i 0,5 iz Sketchfab-ovog izvoza, daje metalni sjaj bez slike; postavlja se na 0, hrapavost na 0,9) i izgled bez slike.
 
 ## Česte greške preuzetih modela
 
@@ -132,9 +132,14 @@ Katalog bez teksture (dugme „Tekstura”) beli materijal boji bojom vozila iz 
 
 Model sa slikom koji treba drugu boju (Fiat 618, ZIS-5) boji se ispod slike: `baseColorFactor` je boja dela podeljena srednjom bojom njegove slike, sa umanjenjem (Fiat 0,6), jer pun iznos deluje presvetlo. Taj množilac nije boja, pa bez slike izgleda čudno; zato svaki takav materijal dobija i `extras.bare` sa pravom sRGB bojom. Prioritet je da model i bez slike izgleda dobro za igru (vlasnik). Gume su uvek svoj materijal, a felne u boji trupa (vlasnik, ZIS-5).
 
+Pre nego što se model proglasi gotovim, u katalogu se pogleda bez slike, jer tu se vide greške koje slika krije:
+
+- **Boja materijala nije bela** (Sketchfab upisuje 0,698 ili 0,64): katalog tada pokazuje tu sivu umesto boje vozila iz bazena, pa promena boje vozila ne stiže do modela (StuG III G, Panzer IV G, Tiger I H). Svaki takav materijal dobija `extras.bare` u boji vojske kroz `BARE_COLOURS`, a gusenice u čeliku.
+- **Metalnost iznad 0** bez prave mape (Sketchfab upisuje 0,5 i hrapavost 0,5) daje bez slike sjaj uglačanog metala. Materijal dobija metalnost 0 i hrapavost bar 0,9, kao obojena vozila; namerno sjajan deo, hrom na Fordu, ostaje.
+
 ### Istorijska boja
 
-- **Izvor boje.** Model bez slika boji se istorijskom bojom svoje vojske i perioda iz [tabele boja](references/ww2-yu/nemacke-uniforme/istrazivanje.md), nikad izmišljenom: nemačka vozila *Dunkelgrau* RAL 7021 do februara 1943, *Dunkelgelb* posle (`DUNKELGELB` je približan, jer originalni uzorak nije sačuvan); sovjetska zaštitna zelena [4BO](https://www.miniatures.de/colour-4BO-dark-green.html), bez zvanične vrednosti, blizu FS 34102. Boja se malo posvetljava po [pravilu boje vozila](ART.md#3d) (`from_afar`).
+- **Izvor boje.** Model bez slika boji se istorijskom bojom svoje vojske i perioda iz [tabele boja](references/ww2-yu/nemacke-uniforme/istrazivanje.md), nikad izmišljenom: nemačka vozila *Dunkelgrau* RAL 7021, i ona iz 1943. i kasnije, koja su istorijski bila *Dunkelgelb*: sivo je boja svih nemačkih vozila u Jugoslaviji (vlasnik, jer bolje izgleda); `DUNKELGELB` je još samo na oklopnom vozu i haubici leFH 18/40, koji nisu u bazenu vozila; sovjetska zaštitna zelena [4BO](https://www.miniatures.de/colour-4BO-dark-green.html), bez zvanične vrednosti, blizu FS 34102. Boja se malo posvetljava po [pravilu boje vozila](ART.md#3d) (`from_afar`).
 - **Svaki materijal vojske.** Boja se zadaje svakom materijalu originala koji nosi boju vojske (krila, obe strane trupa, zakrilca), ne samo trupu, inače se neobojeni spoje u zaseban materijal starog tona. Koji delovi nose materijal, vidi se na PIL crtežu sa tim materijalom u jarkoj boji. Sanduci i alat na trupu su u boji trupa, gume u gumi, gusenice i trake u čeliku, a greda za izvlačenje u drvetu (SU-85).
 - **Gume, oružje, volan i sedišta** dobijaju svoj materijal u samom fajlu, svaki po jedno crtanje više. Delovi spojeni u jedan mesh odvajaju se po povezanim komadima u okviru dela, a guma po udaljenosti od ose točka, od gazećeg sloja do felne, sa prstenom do felne i rezervnim točkom. Granica je ivica oboda felne, nađena po poluprečniku na kom spoljna strana točka pada sa oboda na bočnu stranu gume; granica usred bočne strane ostavlja pola gume u boji felne. Blatobran odliven uz gusenicu odvaja se od nje po visini iznad gornjeg kraka, očitanoj sa bočnog profila, i po širini izvan gazećeg dela (README Panzera IV, Semovente M42 i Toldija). Deo koji je već svoj čvor, a pripada drugoj boji (prsten felne Forda koji je zapravo guma), samo dobija materijal te boje (`ford_wider_tyres`), bez sečenja.
 - **Zapis boje.** U GLB-u je `baseColorFactor` linearan, pa se sRGB boja pretvara; FBX boje three.js čita kao sRGB.
@@ -171,7 +176,7 @@ Model koji pravimo skriptom u Blenderu, kao [Proleterku](../scripts/build-prolet
 - **Jedno crtanje.** Krst, broj kupole, zvezda i američka zvezda sa trakama na avionima idu u GLB kao nalepnice ([skript](../scripts/glb-decals.py)); sve oznake jednog vozila su na jednoj slici, sa jednim materijalom (`MASK`).
 - **Položaj na oklopu.** Nalepnica leži gde zrak iz zadate tačke prvi put udari u model, okrenuta po ravni koja se uklapa u oklop pod celom njom, i iseckana na mrežu čija se temena spuštaju na oklop; ravna pločica na livenoj kupoli T-34 ili na kupoli od više ploha delom bi ulazila u oklop, a delom visila.
 - **Avion.** Na krilu oznaka leži vrhom ka nosu (`up` uz oznaku), jer vodoravna površina nema gornju stranu; američka je na gornjem levom i donjem desnom krilu i na bokovima trupa.
-- **Izbor mesta.** Nalepnica ne sme preći ivicu ploče, jer tetiva preko ivice ulazi u oklop. Mesto se bira merenjem: niz zraka po dužini i visini strane pokazuje gde je ploča ravna i bez blatobrana i kutija.
+- **Izbor mesta.** Nalepnica ne sme preći ivicu ploče, jer tetiva preko ivice ulazi u oklop. Mesto se bira merenjem: niz zraka po dužini i visini strane pokazuje gde je ploča ravna i bez blatobrana i kutija. Bira se najveća ravna ploča koja se vidi, jer na uskoj traci oznaka deluje zgnječeno ili je kutije zaklone: na Panzer IV je to bok kupole ispred bočnih vrata, a na Sd.Kfz. 233 kosa gornja bočna ploča ispod kupole (vlasnik). Ravne ploče se nalaze spajanjem susednih trouglova iste ravni u Blenderu (`dissolve_limit`), uz njihove granice. Svaki pomeraj se proverava snimkom sa obe strane, jer ploča nije uvek ista levo i desno, a blag prelaz između ploča je ivica kao i oštar. `no part of the model on the ray` znači da ugao nalepnice pada van modela, pa se ona pomera ka sredini ploče.
 - **Tuđa oznaka u slici** (francuske kokarde zaplenjenog Panharda) nalazi se po svom obeležju (plava sredina) i boji bojama okoline; nova oznaka ide na njeno mesto u 3D, nađeno preko UV koordinata te tačke slike.
 
 ## Drveće

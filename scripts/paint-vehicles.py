@@ -587,11 +587,11 @@ GLB_COLOURS = {
     'assets/models/vehicle/armored-car/lancia-1ZM/model.glb': {'green': [.214, .289, .078], 'black': RUBBER,
                                                                'gun': BLACK},
     # the half-tracks made from print STLs (scripts/stl-to-glb.py), the Sd.Kfz. 251 Ausf. D and the 250 neu of 1943
-    # in Dunkelgelb: their tracks with sprocket and idler steel, the tyres of their wheels rubber, the machine gun of
+    # in Dunkelgrau (owner): their tracks with sprocket and idler steel, the tyres of their wheels rubber, the machine gun of
     # the 250 black
-    'assets/models/vehicle/armored-car/sdkfz-250/model.glb': {'paint': from_afar(DUNKELGELB), 'track': TRACK,
+    'assets/models/vehicle/armored-car/sdkfz-250/model.glb': {'paint': from_afar(GREY), 'track': TRACK,
                                                               'tyre': RUBBER, 'gun': BLACK},
-    'assets/models/vehicle/armored-car/sdkfz-251/model.glb': {'paint': from_afar(DUNKELGELB), 'track': TRACK,
+    'assets/models/vehicle/armored-car/sdkfz-251/model.glb': {'paint': from_afar(GREY), 'track': TRACK,
                                                               'tyre': RUBBER, 'gun': BLACK},
     # the armoured train of BP 42/44 build, factory painted in Dunkelgelb from 1943 (tank-afv.com/armored-trains);
     # its chassis, wheels and bogies steel; the engine and its tender carry the camouflage over it in a picture
@@ -615,11 +615,11 @@ GLB_COLOURS = {
     # the Semovente M42 da 75/34 from print STLs, in its sand base, without the camouflage over it: its tracks and
     # running gear steel
     'assets/models/tank/semovente-m42/model.glb': {'paint': from_afar(ITALIAN_SAND), 'track': TRACK},
-    # the Panzer IV G from print STLs, in Dunkelgelb, as made from 1943: its tracks and
+    # the Panzer IV G from print STLs, in Dunkelgrau (owner): its tracks and
     # running gear steel
-    'assets/models/tank/panzer-iv/model.glb': {'paint': from_afar(DUNKELGELB), 'track': TRACK},
-    # the Jagdpanzer 38(t) from a print STL, in Dunkelgelb as it came at the end of the war: its tracks and running gear steel
-    'assets/models/tank/jagdpanzer-38t/model.glb': {'paint': from_afar(DUNKELGELB), 'track': TRACK},
+    'assets/models/tank/panzer-iv/model.glb': {'paint': from_afar(GREY), 'track': TRACK},
+    # the Jagdpanzer 38(t) from a print STL, in Dunkelgrau (owner): its tracks and running gear steel
+    'assets/models/tank/jagdpanzer-38t/model.glb': {'paint': from_afar(GREY), 'track': TRACK},
     # the Polish TK3 the Germans handed to the NDH in 1942 kept its Polish paint, whose colour no source gives: olive drab, the
     # nearest here to the Polish protective khaki (estimate); its tracks steel, its machine gun black
     'assets/models/tank/tk3/model.glb': {'paint': from_afar(OLIVE_DRAB), 'track': TRACK, 'gun': BLACK},
@@ -729,8 +729,8 @@ GLB_COLOURS = {
     'assets/models/tank/m4a3-sherman/model.glb': {'paint': from_afar(OLIVE_DRAB), 'track': TRACK},
     'assets/models/tank/sherman-76-lowpoly/model.glb': {'paint': from_afar(OLIVE_DRAB), 'track': TRACK},
     # the Sd.Kfz. 233 from SketchUp, one grey piece rebuilt with its tyres cut out (scripts/stl-to-glb.py), in
-    # Dunkelgelb, as nearly all of them served after February 1943
-    'assets/models/vehicle/armored-car/sdkfz-233-lowpoly/model.glb': {'paint': from_afar(DUNKELGELB), 'tyre': RUBBER},
+    # Dunkelgrau, the colour German vehicles in Yugoslavia are shown in (owner)
+    'assets/models/vehicle/armored-car/sdkfz-233-lowpoly/model.glb': {'paint': from_afar(GREY), 'tyre': RUBBER},
     # its picture stays on the body; the tyres, black in it, have their own colour for the catalog's bare look
     'assets/models/vehicle/car/willys-mb/model.glb': {'tyre': RUBBER},
     # the IS-2 from 3ds Max, one grey model rebuilt with its running gear cut out (scripts/stl-to-glb.py), in 4BO with
@@ -746,6 +746,16 @@ GLB_COLOURS = {
 BARE_COLOURS = {
     # its whole wheels, their sides one face of tyre and hub (scripts/glb-treads-to-material.py --whole), black (owner)
     'assets/models/vehicle/car/willys-mb-paper/model.glb': {'tyre': BLACK},
+    # German vehicles with Dunkelgelb pictures, in Dunkelgrau as all German vehicles in Yugoslavia (owner)
+    'assets/models/tank/stug-iii-g/model.glb': {name: from_afar(GREY) for name in
+                                                ('mat_0-118e1e0.jpg', 'mat_4-e89e9e0.jpg', 'mat_5-14967860.jpg')},
+    'assets/models/tank/panzer-iv-ausf-g/model.glb': {name: from_afar(GREY) for name in
+                                                      ('mat_0-149666c0.jpg', 'mat_4-14949ae0.jpg', 'mat_11-14970aa0.jpg')},
+    'assets/models/tank/tiger-i-ausf-h/model.glb': {name: from_afar(GREY) for name in (
+        'mat_0-14441160.jpg', 'mat_1-144e3fa0.jpg', 'mat_2-144e46e0.jpg', 'mat_3-14c804e0.jpg', 'mat_5-170fea0.jpg')},
+    'assets/models/vehicle/armored-car/panzerwerfer-42/model.glb': {
+        **{name: from_afar(GREY) for name in ('wheell4basealfa.mtl', 'wheelr1all_wheels01.mtl.002', 'enumeratornumber1.mtl', 'enumeratornumber2.mtl', 'enumeratornumber3.mtl')},
+        'trackrtrack.mtl': TRACK},
 }
 
 

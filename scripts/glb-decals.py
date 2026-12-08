@@ -42,9 +42,9 @@ MARKINGS = {
         ('number', (3, .72, .35), (-1, 0, 0), .32), ('number', (-3, .72, .35), (1, 0, 0), .32),
     ]},
     # the heavier low-poly Panzer III, in metres with its gun along +z (scripts/fbx-to-glb.py): the cross on each side of
-    # its superstructure, under the turret (owner)
+    # its turret, on the front plate ahead of the side hatch (owner)
     'assets/models/tank/panzer-III-heavy/model.glb': {'marks': [
-        ('cross', (3, 1.48, .6), (-1, 0, 0), .24), ('cross', (-3, 1.48, .6), (1, 0, 0), .24),
+        ('cross', (3, 1.9, .6), (-1, 0, 0), .22), ('cross', (-3, 1.9, .6), (1, 0, 0), .22),
     ]},
     # the Panhard 178 the Germans took from the French: a cross where each French roundel was, on the hull's sides and
     # the back of the turret (scripts/paint-vehicles.py paints the roundels over)
@@ -64,10 +64,10 @@ MARKINGS = {
     'assets/models/vehicle/armored-car/sdkfz-251/model.glb': {'marks': [
         ('cross', (30, 11, -9), (-1, 0, 0), 3), ('cross', (-30, 11, -9), (1, 0, 0), 3),
     ]},
-    # the Panzer IV G from print STLs, in millimetres: the cross on each side of its superstructure, under the front of
-    # the turret, ahead of the spare wheels on its right (owner)
+    # the Panzer IV G from print STLs, in millimetres: the cross on each side of its turret, ahead of the side hatch,
+    # its largest flat plate (owner)
     'assets/models/tank/panzer-iv/model.glb': {'marks': [
-        ('cross', (30, 14.5, -12), (-1, 0, 0), 2.6), ('cross', (-30, 14.5, -12), (1, 0, 0), 2.6),
+        ('cross', (30, 20, -1), (-1, 0, 0), 3), ('cross', (-30, 20, -1), (1, 0, 0), 3),
     ]},
     # the Jagdpanzer 38(t) from a print STL, in millimetres: the cross on each sloped side, behind the middle
     'assets/models/tank/jagdpanzer-38t/model.glb': {'marks': [
