@@ -1,0 +1,3 @@
+# M5A1 Stuart
+
+[model.glb](model.glb) je američki laki tenk M5A1, STL za štampu 1:100 (`1-100 stuart-m5a1-1` i `stuart-m5a1-turret-1`, arhiva `1-100_stuart-m5-m5a1-1.zip`). Kupola: `@2.93,6.4,17.1` (čep u rupi krova). Cev izdvojena u `gun.stl#gun`, gusenice u `track` (|x| 8,3–11,6, y do 6,6; vrh pogonskog točka ostaje u boji trupa). Skrivene strane: 77.762 → 75.960; decimacija (`--keep 150 --texels 1 --shading .45 --tolerance .02`): 39.000 isto, cilj 19.500 granice zaustavljaju na 23.098, bez razlike. Materijala 3, bez slike, 1,5 MB pre Draca. Napred je +z. Visina 2,57 m sa protivavionskim mitraljezom ([Wikipedia](https://en.wikipedia.org/wiki/M3_Stuart)); M5 je bio u Italiji. U katalogu je zasebna stavka iz bazena, a nije u nivoima.

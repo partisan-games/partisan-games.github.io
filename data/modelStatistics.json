@@ -450,7 +450,20 @@
     "powerHp": 320,
     "armament": "2 × 7,7 mm napred, 1 × 7,7 mm nazad; 200 kg bombi",
     "crew": "2",
-    "source": "https://en.wikipedia.org/wiki/Potez_25"
+    "source": "https://en.wikipedia.org/wiki/Potez_25",
+    "variant": "jugoslovenski, licenca Ikarus",
+    "forwardGuns": [
+      {
+        "gun": "vickers",
+        "count": 2,
+        "place": "napred; Lewis pozadi igra ne gađa",
+        "rounds": 500,
+        "estimated": true
+      }
+    ],
+    "bombLoad": "200 kg, kao 4 × 50 kg",
+    "armamentSource": "https://en.wikipedia.org/wiki/Potez_25",
+    "note": "Infoboks daje dva Vickersa, a broj metaka nije nađen, pa je uzeto 500 kao kod Hs 123."
   },
   "bf-109": {
     "size": {
@@ -473,7 +486,26 @@
       "speedKmh": 666,
       "massKg": 2730,
       "durability": 2075
-    }
+    },
+    "variant": "G-6",
+    "forwardGuns": [
+      {
+        "gun": "mg131",
+        "count": 2,
+        "place": "na poklopcu",
+        "rounds": 300,
+        "estimated": true
+      },
+      {
+        "gun": "mg151",
+        "count": 1,
+        "place": "kroz glavčinu",
+        "rounds": 200,
+        "estimated": true
+      }
+    ],
+    "bombLoad": "1 × SC 250",
+    "armamentSource": "https://en.wikipedia.org/wiki/Messerschmitt_Bf_109_variants"
   },
   "ju-87": {
     "name": "Ju 87 D-3",
@@ -485,7 +517,19 @@
     "source": "https://en.wikipedia.org/wiki/Junkers_Ju_87",
     "warThunder": {
       "durability": 8678
-    }
+    },
+    "variant": "D-3",
+    "forwardGuns": [
+      {
+        "gun": "mg17",
+        "count": 2,
+        "place": "u krilima, van stajnog trapa",
+        "rounds": 500,
+        "estimated": true
+      }
+    ],
+    "bombLoad": "5: SC 250 i 4 × SC 50",
+    "armamentSource": "https://en.wikipedia.org/wiki/Junkers_Ju_87"
   },
   "he-111": {
     "size": {
@@ -505,7 +549,19 @@
     "source": "https://en.wikipedia.org/wiki/Heinkel_He_111",
     "warThunder": {
       "durability": 12064
-    }
+    },
+    "variant": "H-6",
+    "forwardGuns": [
+      {
+        "gun": "mgff",
+        "count": 1,
+        "place": "posade, u nosu",
+        "rounds": 180,
+        "estimated": true
+      }
+    ],
+    "bombLoad": "8 × SC 250",
+    "armamentSource": "https://en.wikipedia.org/wiki/Heinkel_He_111"
   },
   "fiat-cr42": {
     "name": "Fiat CR.42 Falco",
@@ -537,7 +593,11 @@
     "group": "aircraft",
     "armament": "1 × MG 15",
     "crew": "2",
-    "source": "https://en.wikipedia.org/wiki/Fieseler_Fi_156_Storch"
+    "source": "https://en.wikipedia.org/wiki/Fieseler_Fi_156_Storch",
+    "variant": "C-2",
+    "forwardGuns": [],
+    "bombLoad": "nema",
+    "armamentSource": "https://en.wikipedia.org/wiki/Fieseler_Fi_156_Storch"
   },
   "spitfire": {
     "size": {
@@ -569,7 +629,25 @@
     "source": "https://en.wikipedia.org/wiki/Supermarine_Spitfire_(early_Merlin-powered_variants)",
     "warThunder": {
       "durability": 2028
-    }
+    },
+    "variant": "Mk Vc, 352. (jugoslovenska) eskadrila",
+    "forwardGuns": [
+      {
+        "gun": "hispano",
+        "count": 2,
+        "place": "u krilima, gde model ima cevi",
+        "rounds": 120
+      },
+      {
+        "gun": "browning303",
+        "count": 4,
+        "place": "spolja od njih",
+        "rounds": 350
+      }
+    ],
+    "bombLoad": "2 × 250 lb",
+    "armamentSource": "https://en.wikipedia.org/wiki/No._352_Squadron_RAF",
+    "note": "352. eskadrila je bacala bombe po fotografiji, bez zapisa o teretu."
   },
   "spitfire-xvi": {
     "name": "Spitfire Mk XVI",
@@ -577,7 +655,23 @@
     "group": "aircraft",
     "armament": "2 × 20 mm Hispano, 2 × 12,7 mm Browning",
     "crew": "1",
-    "source": "https://en.wikipedia.org/wiki/Supermarine_Spitfire_(late_Merlin-powered_variants)"
+    "source": "https://en.wikipedia.org/wiki/Supermarine_Spitfire_(late_Merlin-powered_variants)",
+    "variant": "Mk XVI, krilo E; nad Jugoslavijom nije potvrđen",
+    "forwardGuns": [
+      {
+        "gun": "hispano",
+        "count": 2,
+        "place": "na dužim cevima modela",
+        "rounds": 120
+      },
+      {
+        "gun": "m2Browning",
+        "count": 2,
+        "place": "spolja od njih",
+        "rounds": 250
+      }
+    ],
+    "bombLoad": "3: 500 lb i 2 × 250 lb"
   },
   "la-5fn": {
     "name": "La-5FN",
@@ -585,7 +679,17 @@
     "group": "aircraft",
     "armament": "2 × 20 mm ShVAK",
     "crew": "1",
-    "source": "https://en.wikipedia.org/wiki/Lavochkin_La-5"
+    "source": "https://en.wikipedia.org/wiki/Lavochkin_La-5",
+    "variant": "FN",
+    "forwardGuns": [
+      {
+        "gun": "shvak",
+        "count": 2,
+        "place": "na poklopcu motora; neki izvori 200, kasnije serije",
+        "rounds": 170
+      }
+    ],
+    "bombLoad": "nema"
   },
   "spitfire-iv": {
     "name": "Spitfire Mk IV",
@@ -594,7 +698,17 @@
     "armament": "4 × 20 mm Hispano",
     "crew": "1",
     "source": "https://en.wikipedia.org/wiki/Supermarine_Spitfire_(Griffon-powered_variants)",
-    "note": "Oznaka Mk IV promenjena je u Mk XX, a zatim Mk XII, da se ne meša sa izviđačkim PR Mk IV; oružje je ono koje model pokazuje, četiri cevi."
+    "note": "Oznaka Mk IV promenjena je u Mk XX, a zatim Mk XII, da se ne meša sa izviđačkim PR Mk IV; oružje je ono koje model pokazuje, četiri cevi.",
+    "variant": "Mk IV, prototip sa Griffonom; nije se borio",
+    "forwardGuns": [
+      {
+        "gun": "hispano",
+        "count": 4,
+        "place": "na cevima modela",
+        "rounds": 120
+      }
+    ],
+    "bombLoad": "nema"
   },
   "hurricane": {
     "size": {
@@ -676,7 +790,24 @@
       "speedKmh": 432,
       "unladenMassKg": 4838,
       "durability": 3452
-    }
+    },
+    "variant": "1943",
+    "forwardGuns": [
+      {
+        "gun": "vya23",
+        "count": 2,
+        "place": "u krilima",
+        "rounds": 150
+      },
+      {
+        "gun": "shkas",
+        "count": 2,
+        "place": "u krilima",
+        "rounds": 750
+      }
+    ],
+    "bombLoad": "4 × FAB-100; rakete se ne ispaljuju",
+    "armamentSource": "https://en.wikipedia.org/wiki/Ilyushin_Il-2"
   },
   "bf-110": {
     "size": {
@@ -697,7 +828,25 @@
       "speedKmh": 540,
       "unladenMassKg": 6466,
       "durability": 3396
-    }
+    },
+    "variant": "G-2",
+    "forwardGuns": [
+      {
+        "gun": "mg17",
+        "count": 4,
+        "place": "u nosu",
+        "rounds": 1000
+      },
+      {
+        "gun": "mg151",
+        "count": 2,
+        "place": "ispod nosa",
+        "rounds": 300,
+        "estimated": true
+      }
+    ],
+    "bombLoad": "2 × SC 250, procenjeno",
+    "armamentSource": "https://en.wikipedia.org/wiki/Messerschmitt_Bf_110"
   },
   "fw-190": {
     "size": {
@@ -718,7 +867,32 @@
       "speedKmh": 670,
       "unladenMassKg": 3353,
       "durability": 2102
-    }
+    },
+    "variant": "A-5",
+    "forwardGuns": [
+      {
+        "gun": "mg17",
+        "count": 2,
+        "place": "na poklopcu",
+        "rounds": 900,
+        "estimated": true
+      },
+      {
+        "gun": "mg151",
+        "count": 2,
+        "place": "u korenu krila",
+        "rounds": 250
+      },
+      {
+        "gun": "mgffm",
+        "count": 2,
+        "place": "u krilima",
+        "rounds": 90,
+        "estimated": true
+      }
+    ],
+    "bombLoad": "1 ispod trupa",
+    "armamentSource": "https://en.wikipedia.org/wiki/Focke-Wulf_Fw_190"
   },
   "hs-129": {
     "size": {
@@ -736,7 +910,26 @@
     "engines": 2,
     "armament": "2 × 7,92 mm MG 17, 2 × 20 mm MG 151/20; 300 kg bombi",
     "crew": "1",
-    "source": "https://en.wikipedia.org/wiki/Henschel_Hs_129"
+    "source": "https://en.wikipedia.org/wiki/Henschel_Hs_129",
+    "variant": "B-2",
+    "forwardGuns": [
+      {
+        "gun": "mg17",
+        "count": 2,
+        "place": "sa strana trupa",
+        "rounds": 500,
+        "estimated": true
+      },
+      {
+        "gun": "mg151",
+        "count": 2,
+        "place": "sa strana trupa",
+        "rounds": 125,
+        "estimated": true
+      }
+    ],
+    "bombLoad": "4 × SC 50",
+    "armamentSource": "https://en.wikipedia.org/wiki/Henschel_Hs_129"
   },
   "he-70": {
     "size": {
@@ -753,7 +946,11 @@
     "powerHp": 740,
     "armament": "1 × 7,92 mm MG 15 nazad; 300 kg bombi",
     "crew": "3",
-    "source": "https://en.wikipedia.org/wiki/Heinkel_He_70_Blitz"
+    "source": "https://en.wikipedia.org/wiki/Heinkel_He_70_Blitz",
+    "variant": "F-2",
+    "forwardGuns": [],
+    "bombLoad": "6 × 50 kg",
+    "armamentSource": "https://en.wikipedia.org/wiki/Heinkel_He_70"
   },
   "bf-109-e3": {
     "name": "Bf 109 E-3",
@@ -763,7 +960,57 @@
     "powerHp": 1175,
     "armament": "2 × 7,92 mm MG 17, 2 × 20 mm MG FF",
     "crew": "1",
-    "source": "https://battleofbritain1940.com/messerschmitt-bf-109/"
+    "source": "https://battleofbritain1940.com/messerschmitt-bf-109/",
+    "variant": "E-3",
+    "forwardGuns": [
+      {
+        "gun": "mg17",
+        "count": 2,
+        "place": "na poklopcu motora",
+        "rounds": 1000,
+        "estimated": true
+      },
+      {
+        "gun": "mgff",
+        "count": 2,
+        "place": "u krilima",
+        "rounds": 60,
+        "estimated": true
+      }
+    ],
+    "bombLoad": "nema",
+    "armamentSource": "https://en.wikipedia.org/wiki/Messerschmitt_Bf_109_variants"
+  },
+  "bf-109-k4": {
+    "name": "Bf 109 K-4",
+    "description": "Nemački lovac poslednje serije Bf 109, sa topom MK 108 kroz glavčinu elise.",
+    "group": "aircraft",
+    "crew": "1",
+    "source": "https://en.wikipedia.org/wiki/Messerschmitt_Bf_109_variants",
+    "variant": "K-4",
+    "forwardGuns": [
+      {
+        "gun": "mg131",
+        "count": 2,
+        "place": "na poklopcu",
+        "rounds": 300
+      },
+      {
+        "gun": "mk108",
+        "count": 1,
+        "place": "kroz glavčinu",
+        "rounds": 65
+      },
+      {
+        "gun": "mg151",
+        "count": 2,
+        "place": "u gondolama ispod krila",
+        "rounds": 135
+      }
+    ],
+    "bombLoad": "nema; gondole i bomba su odvojeni kompleti",
+    "armamentSource": "https://en.wikipedia.org/wiki/Messerschmitt_Bf_109_variants",
+    "note": "Za K-4 izvori daju bombu od 250 ili 500 kg."
   },
   "g-50": {
     "name": "Fiat G.50 bis",
@@ -771,7 +1018,18 @@
     "group": "aircraft",
     "crew": "1",
     "source": "https://en.wikipedia.org/wiki/Fiat_G.50_Freccia",
-    "note": "NDH je 1942. dobila devet G.50 bis ([izvor](https://plane-encyclopedia.com/ww2/fiat-g-50-in-independent-state-of-croatia-service/))."
+    "note": "NDH je 1942. dobila devet G.50 bis ([izvor](https://plane-encyclopedia.com/ww2/fiat-g-50-in-independent-state-of-croatia-service/)). Teret G.50 bis nije nađen.",
+    "variant": "bis",
+    "forwardGuns": [
+      {
+        "gun": "bredaSafat127",
+        "count": 2,
+        "place": "na poklopcu",
+        "rounds": 150
+      }
+    ],
+    "bombLoad": "2, procenjeno",
+    "armamentSource": "https://en.wikipedia.org/wiki/Fiat_G.50_Freccia"
   },
   "b-17": {
     "name": "B-17G",
@@ -813,37 +1071,129 @@
     "crew": "6",
     "structure": "aircraft",
     "basis": "B-25J, empty weight",
-    "source": "https://en.wikipedia.org/wiki/North_American_B-25_Mitchell"
+    "source": "https://en.wikipedia.org/wiki/North_American_B-25_Mitchell",
+    "variant": "J sa staklenim nosom",
+    "forwardGuns": [
+      {
+        "gun": "m2Browning",
+        "count": 2,
+        "place": "u nosu",
+        "rounds": 300,
+        "estimated": true
+      },
+      {
+        "gun": "m2Browning",
+        "count": 4,
+        "place": "u paketima uz kabinu",
+        "rounds": 400,
+        "estimated": true
+      }
+    ],
+    "bombLoad": "6 × 500 lb",
+    "armamentSource": "https://en.wikipedia.org/wiki/North_American_B-25_Mitchell"
   },
   "p-51": {
     "name": "P-51 Mustang",
     "description": "Američki lovac-bombarder; RAF 213. eskadrila napadala je njime nemački transport kod Doboja 1944.",
     "group": "aircraft",
-    "source": "https://film.iwmcollections.org.uk/record/35536"
+    "source": "https://film.iwmcollections.org.uk/record/35536",
+    "variant": "D",
+    "forwardGuns": [
+      {
+        "gun": "m2Browning",
+        "count": 2,
+        "place": "u krilima, unutrašnji",
+        "rounds": 380
+      },
+      {
+        "gun": "m2Browning",
+        "count": 4,
+        "place": "u krilima",
+        "rounds": 270
+      }
+    ],
+    "bombLoad": "2",
+    "armamentSource": "https://en.wikipedia.org/wiki/North_American_P-51_Mustang"
   },
   "p-38": {
     "name": "P-38 Lightning",
     "description": "Američki dvomotorni lovac; američki P-38 napadali su nemačke kolone na jugu Srbije 7. novembra 1944, kada je došlo do sukoba sa sovjetskim lovcima.",
     "group": "aircraft",
-    "source": "https://www.odbrana.mod.gov.rs/odbrana/59/059%20Odbrana.pdf#page=57"
+    "source": "https://www.odbrana.mod.gov.rs/odbrana/59/059%20Odbrana.pdf#page=57",
+    "variant": "L",
+    "forwardGuns": [
+      {
+        "gun": "m2Browning",
+        "count": 4,
+        "place": "u nosu",
+        "rounds": 500
+      },
+      {
+        "gun": "hispanoM2",
+        "count": 1,
+        "place": "u nosu",
+        "rounds": 150
+      }
+    ],
+    "bombLoad": "2",
+    "armamentSource": "https://en.wikipedia.org/wiki/Lockheed_P-38_Lightning"
   },
   "yak-9": {
     "name": "Jak-9",
     "description": "Sovjetski lovac; dalekometni Yak-9DD iz Barija pratio je sovjetske transporte u podršci partizanima u Jugoslaviji od avgusta do novembra 1944.",
     "group": "aircraft",
-    "source": "https://www.rafmuseum.org.uk/documents/Research/RAF-Historical-Society-Journals/Journal_46_Seminar_N_Med_Ops_in_WW_II_Italy_Balkans_Greece.pdf#page=68"
+    "source": "https://www.rafmuseum.org.uk/documents/Research/RAF-Historical-Society-Journals/Journal_46_Seminar_N_Med_Ops_in_WW_II_Italy_Balkans_Greece.pdf#page=68",
+    "variant": "osnovni",
+    "forwardGuns": [
+      {
+        "gun": "shvak",
+        "count": 1,
+        "place": "kroz glavčinu",
+        "rounds": 120
+      },
+      {
+        "gun": "ubs",
+        "count": 1,
+        "place": "na poklopcu",
+        "rounds": 200
+      }
+    ],
+    "bombLoad": "nema",
+    "armamentSource": "https://en.wikipedia.org/wiki/Yakovlev_Yak-9"
   },
   "ju-88": {
     "name": "Ju 88",
     "description": "Nemački bombarder; VIII vazdušni korpus koristio ga je u napadu na Jugoslaviju u aprilu 1941.",
     "group": "aircraft",
-    "source": "https://dokumen.pub/yugoslavia-and-greece-1940-1941.html"
+    "source": "https://dokumen.pub/yugoslavia-and-greece-1940-1941.html",
+    "variant": "A-4",
+    "forwardGuns": [
+      {
+        "gun": "mg81",
+        "count": 2,
+        "place": "posade, u vetrobranu i gondoli, pucaju napred",
+        "rounds": 1000
+      }
+    ],
+    "bombLoad": "4 spolja",
+    "armamentSource": "https://en.wikipedia.org/wiki/Junkers_Ju_88"
   },
   "hs-123": {
     "name": "Hs 123",
     "description": "Nemački jurišni dvokrilac; učestvovao je u napadu na Jugoslaviju 6. aprila 1941, pošto je njegova jedinica prebačena u Bugarsku.",
     "group": "aircraft",
-    "source": "https://www.historyofwar.org/articles/weapons_henschel_hs_123.html"
+    "source": "https://www.historyofwar.org/articles/weapons_henschel_hs_123.html",
+    "variant": "A-1",
+    "forwardGuns": [
+      {
+        "gun": "mg17",
+        "count": 2,
+        "place": "u nosu",
+        "rounds": 500
+      }
+    ],
+    "bombLoad": "4 × SC 50",
+    "armamentSource": "https://en.wikipedia.org/wiki/Henschel_Hs_123"
   },
   "ju-52": {
     "name": "Ju 52/3m g3e",
@@ -876,7 +1226,18 @@
     "structure": "aircraft",
     "basis": "P-47D-40, empty weight; speed without water injection",
     "source": "https://en.wikipedia.org/wiki/Republic_P-47_Thunderbolt",
-    "note": "Izvor ga nad Jugoslavijom u ratu ne pominje, samo 12. vazduhoplovnu armiju nad Jadranom; JRV je 1952. dobilo 150 P-47."
+    "note": "Izvor ga nad Jugoslavijom u ratu ne pominje, samo 12. vazduhoplovnu armiju nad Jadranom; JRV je 1952. dobilo 150 P-47.",
+    "variant": "D",
+    "forwardGuns": [
+      {
+        "gun": "m2Browning",
+        "count": 8,
+        "place": "u krilima; mesto procenjeno",
+        "rounds": 425
+      }
+    ],
+    "bombLoad": "3: 2 × 1.000 lb pod krilima i 500 lb pod trupom",
+    "armamentSource": "https://en.wikipedia.org/wiki/Republic_P-47_Thunderbolt"
   },
   "c-47": {
     "size": {
@@ -913,7 +1274,19 @@
     "structure": "aircraft",
     "basis": "Do 17 Z-2, empty weight; speed at 5.000 m",
     "source": "https://en.wikipedia.org/wiki/Dornier_Do_17",
-    "note": "Vazduhoplovstvo NDH je dobilo najmanje 21 Do 17 Z, a Kraljevina Jugoslavija je Do 17 K pravila po licenci."
+    "note": "Vazduhoplovstvo NDH je dobilo najmanje 21 Do 17 Z, a Kraljevina Jugoslavija je Do 17 K pravila po licenci.",
+    "variant": "Z-2",
+    "forwardGuns": [
+      {
+        "gun": "mg15",
+        "count": 2,
+        "place": "posade, u vetrobranu i ostakljenom nosu, pucaju napred; pet doboša",
+        "rounds": 375,
+        "estimated": true
+      }
+    ],
+    "bombLoad": "4 × SC 250",
+    "armamentSource": "https://en.wikipedia.org/wiki/Dornier_Do_17"
   },
   "partisan-boat": {
     "name": "Partizanski čamac",
@@ -1456,5 +1829,131 @@
     "description": "Sovjetski višecevni raketni bacač BM-13; gardijski minobacački pukovi Crvene armije koristili su ga u borbama za oslobođenje Srbije i na pravcu prema Beogradu 1944.",
     "group": "vehicle",
     "source": "https://www.odbrana.mod.gov.rs/arsenal/91/Arsenal%2091.pdf#page=14"
+  },
+  "su-100": {
+    "name": "SU-100",
+    "description": "Sovjetski lovac tenkova sa topom 100 mm; Crvena armija ga je koristila kod Balatona u Mađarskoj, marta 1945, a u Jugoslaviji nije potvrđen.",
+    "group": "tank",
+    "massKg": 31600,
+    "speedKmh": 48,
+    "powerHp": 500,
+    "armorMm": [
+      75,
+      45
+    ],
+    "armament": "100 mm D-10S",
+    "crew": "4",
+    "structure": "tank",
+    "source": "https://en.wikipedia.org/wiki/SU-100"
+  },
+  "l6-40": {
+    "name": "L6/40",
+    "description": "Italijanski laki tenk; u Jugoslaviji su ga koristili Italijani, a posle kapitulacije Italije Nemci, NDH i partizani.",
+    "group": "tank",
+    "massKg": 6800,
+    "speedKmh": 42,
+    "powerHp": 70,
+    "armament": "20 mm Breda 35, 8 mm Breda 38",
+    "crew": "2",
+    "structure": "armored",
+    "source": "https://en.wikipedia.org/wiki/L6/40",
+    "note": "Wikipedija daje oklop samo kao raspon 6–40 mm, pa nije prenet."
+  },
+  "jagdpanzer-iv": {
+    "name": "Jagdpanzer IV",
+    "description": "Nemački lovac tenkova sa topom 7,5 cm L/48; 4. SS policijska divizija dobila ih je tek u Mađarskoj, posle povlačenja iz Jugoslavije.",
+    "group": "tank",
+    "structure": "tank",
+    "source": "https://en.wikipedia.org/wiki/Jagdpanzer_IV",
+    "armament": "7,5 cm PaK 39 L/48"
+  },
+  "jagdpanzer-iv-l70": {
+    "name": "Jagdpanzer IV/70",
+    "description": "Nemački lovac tenkova sa dugim topom 7,5 cm L/70; korišćen u Mađarskoj 1945, a u Jugoslaviji nije potvrđen.",
+    "group": "tank",
+    "structure": "tank",
+    "source": "https://en.wikipedia.org/wiki/Jagdpanzer_IV",
+    "armament": "7,5 cm PaK 42 L/70"
+  },
+  "sherman-firefly": {
+    "name": "Sherman Firefly",
+    "description": "Britanski Sherman sa topom od 17 funti; novozelandska 4. oklopna brigada imala ih je 36 do marta 1945, kad je ušla u Trst.",
+    "group": "tank",
+    "massKg": 35300,
+    "speedKmh": 40,
+    "powerHp": 425,
+    "armament": "17 funti (76,2 mm)",
+    "crew": "4",
+    "structure": "tank",
+    "source": "https://en.wikipedia.org/wiki/Sherman_Firefly"
+  },
+  "m5a1-stuart": {
+    "name": "M5A1 Stuart",
+    "description": "Američki laki tenk; služio je u Italiji, a u Jugoslaviji nije potvrđen.",
+    "group": "tank",
+    "massKg": 15200,
+    "speedKmh": 58,
+    "powerHp": 220,
+    "armament": "37 mm M6",
+    "crew": "4",
+    "structure": "tank",
+    "source": "https://en.wikipedia.org/wiki/M3_Stuart"
+  },
+  "nimrod": {
+    "name": "Nimród",
+    "description": "Mađarski samohodni protivavionski top Bofors 40 mm, korišćen i kao lovac tenkova; mađarska vojska ga je koristila na svojoj teritoriji, uz jugoslovensko ratište.",
+    "group": "tank",
+    "massKg": 10900,
+    "speedKmh": 50,
+    "powerHp": 155,
+    "armament": "40 mm Bofors",
+    "crew": "6",
+    "structure": "armored",
+    "source": "https://en.wikipedia.org/wiki/40M_Nimr%C3%B3d"
+  },
+  "universal-carrier": {
+    "name": "Universal Carrier",
+    "description": "Britanski gusenični transporter sa puškomitraljezom Bren; imali su ga i partizani.",
+    "group": "vehicle",
+    "massKg": 3860,
+    "speedKmh": 48,
+    "powerHp": 85,
+    "armament": "Bren",
+    "crew": "3",
+    "structure": "armored",
+    "source": "https://en.wikipedia.org/wiki/Universal_Carrier"
+  },
+  "m5a1-half-track": {
+    "name": "M5A1 polugusenično",
+    "description": "Američki polugusenični transporter sa mitraljezom .50; u Jugoslaviji nije potvrđen.",
+    "group": "vehicle",
+    "structure": "armored",
+    "source": "https://en.wikipedia.org/wiki/M3_half-track"
+  },
+  "humber-lrc": {
+    "name": "Humber LRC",
+    "description": "Britanski laki izviđački oklopni automobil; služio je u Italiji, a u Jugoslaviji nije potvrđen.",
+    "group": "vehicle",
+    "massKg": 3170,
+    "speedKmh": 121,
+    "armament": "Boys protivtenkovska puška, Bren",
+    "crew": "3",
+    "structure": "armored",
+    "source": "https://en.wikipedia.org/wiki/Humber_Light_Reconnaissance_Car"
+  },
+  "opel-maultier": {
+    "name": "Opel Maultier",
+    "description": "Nemački polugusenični kamion Opel Blitz; njegova upotreba u Jugoslaviji nije potvrđena.",
+    "group": "vehicle",
+    "structure": "soft",
+    "source": "https://en.wikipedia.org/wiki/Maultier"
+  },
+  "polski-fiat-621": {
+    "name": "Polski Fiat 621",
+    "description": "Poljski kamion, posle 1939. i u nemačkoj službi; njegova upotreba u Jugoslaviji nije potvrđena.",
+    "group": "vehicle",
+    "massKg": 2350,
+    "structure": "soft",
+    "source": "https://en.wikipedia.org/wiki/Polski_Fiat_621"
   }
 }

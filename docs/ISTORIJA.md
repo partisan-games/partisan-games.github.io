@@ -1,6 +1,6 @@
 # Istorija
 
-Istorijske činjenice sa izvorima, po vremenu događaja od 1941. do 1945: šta se dogodilo, ko je učestvovao i kojom opremom. Pravila istorijske vernosti i glavni izvori su u [igrama](IGRE.md#istorijska-vernost), zajedno sa okvirom i izborima pojedinih igara, a tipovi opreme u [tenkovima](TENKOVI.md), [oklopnim vozilima](OKLOPNA-VOZILA.md), [avionima](AVIONI.md) i [oružju NOB](ORUZJE-NOB.md).
+Istorijske činjenice sa izvorima, po vremenu događaja od 1941. do 1945: šta se dogodilo, ko je učestvovao i kojom opremom. Pravila istorijske vernosti i glavni izvori su u [igrama](IGRE.md#istorijska-vernost), zajedno sa okvirom i izborima pojedinih igara, a tipovi opreme u [tenkovima](TENKOVI.md), [oklopnim vozilima](TENKOVI.md#oklopna-vozila-na-jugoslovenskom-ratištu), [avionima](AVIONI.md) i [oružju NOB](ORUZJE-NOB.md).
 
 ## 1941
 

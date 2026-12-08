@@ -38,7 +38,7 @@ Dokaz upotrebe proveravati u pouzdanom izvoru za konkretan kontekst, prvenstveno
 
 Brzina, šteta, učestalost pojavljivanja i druga podešavanja igre vode se kao balans, odvojeno od istorijskih karakteristika. Novi zapis dodati po predmetu ili jedinici kada postoji dovoljno podataka; izvorne zbirke ispod ostaju dokazni materijal, bez prepisivanja svih podataka u više kataloga.
 
-Tipovi tenkova, oklopnih vozila i aviona sa jugoslovenskog ratišta su u [tenkovima](TENKOVI.md), [oklopnim vozilima](OKLOPNA-VOZILA.md) i [avionima](AVIONI.md), a prioritetni izvor za izbor oružja je [Oružje NOB](ORUZJE-NOB.md). Utvrđene činjenice po događajima su u [ISTORIJA](ISTORIJA.md).
+Tipovi tenkova, oklopnih vozila i aviona sa jugoslovenskog ratišta su u [tenkovima](TENKOVI.md), [oklopnim vozilima](TENKOVI.md#oklopna-vozila-na-jugoslovenskom-ratištu) i [avionima](AVIONI.md), a prioritetni izvor za izbor oružja je [Oružje NOB](ORUZJE-NOB.md). Utvrđene činjenice po događajima su u [ISTORIJA](ISTORIJA.md).
 
 **Glavni izvori za bitke i kontekst nivoa:**
 

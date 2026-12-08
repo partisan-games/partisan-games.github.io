@@ -36,6 +36,25 @@ LIFT = .002
 STEPS = 6
 
 MARKINGS = {
+    # AR-40 imports, each mark checked in renders of both sides by its importer
+    'assets/models/tank/panzer-iii-l/model.glb': {'marks': [
+        ('cross', (30, 19.5, 2), (-1, 0, 0), 3), ('cross', (-30, 19.5, 2), (1, 0, 0), 3),
+    ]},
+    'assets/models/tank/panzer-iii-n/model.glb': {'marks': [
+        ('cross', (30, 19.8, 5.4), (-1, 0, 0), 2.6), ('cross', (-30, 19.8, 5.4), (1, 0, 0), 2.6),
+    ]},
+    'assets/models/vehicle/armored-car/sdkfz-250-9/model.glb': {'marks': [
+        ('cross', (30, 14.9, -3.5), (-1, 0, 0), 2.4), ('cross', (-30, 14.9, -3.5), (1, 0, 0), 2.4),
+    ]},
+    'assets/models/tank/jagdpanzer-iv/model.glb': {'marks': [
+        ('cross', (30, 14.5, -3), (-1, 0, 0), 3), ('cross', (-30, 14.5, -3), (1, 0, 0), 3),
+    ]},
+    'assets/models/tank/jagdpanzer-iv-l70/model.glb': {'marks': [
+        ('cross', (30, 14.5, -9.6), (-1, 0, 0), 3), ('cross', (-30, 14.5, -9.6), (1, 0, 0), 3),
+    ]},
+    'assets/models/tank/su-100/model.glb': {'marks': [
+        ('red star', (30, 16, -10), (-1, 0, 0), 5), ('red star', (-30, 16, -10), (1, 0, 0), 5),
+    ]},
     # Panzer III, 1941: the cross on each side of the hull and the turret number on each side of the turret
     'assets/models/tank/panzer-III-detailed/model.glb': {'number': '421', 'marks': [
         ('cross', (3, .45, -.35), (-1, 0, 0), .2), ('cross', (-3, .45, -.35), (1, 0, 0), .2),

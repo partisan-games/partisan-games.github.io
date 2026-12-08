@@ -4,54 +4,9 @@
 
 Tenkovi, tankete i samohodni topovi koji su od aprila 1941. do maja 1945. bili na tlu Jugoslavije, kod bilo koje vojske; samo oni mogu u nivoe, i po ovom spisku se proverava svaki novi model ([uvoz](../.agents/skills/game-asset-import/SKILL.md)). Tipovi na fotografijama sa [znaci.org](https://znaci.org/odrednica.php?slug=tenkovi-u-jugoslaviji-u-drugom-svetskom-ratu) prepoznati su po izgledu, jer potpisi tip ne navode.
 
-| Tenk | Proizvodnja | Vojske | Gde i kada | Izvor |
-|---|---|---|---|---|
-| Hotchkiss H35 | Francuska | Nemci, partizani, četnici | Nemci protiv ustanika od 1941, 202. oklopni bataljon do 1944, 7. SS divizija na Neretvi 1943 ([foto](https://znaci.org/fotografija.php?br=14461)); partizani u zapadnoj Srbiji i kod Kraljeva 1941 ([foto](https://znaci.org/fotografija.php?br=14659)), četnici su dobili dva | [Pokret otpora][otp], [NDH][ndh], [znaci.org][zn] |
-| Hotchkiss H39 | Francuska | Nemci, NDH, partizani, četnici | Nemci protiv ustanika od 1941, 202. oklopni bataljon do 1944, 7. SS divizija na Neretvi 1943 ([foto](https://znaci.org/fotografija.php?br=14461)); NDH; partizani u zapadnoj Srbiji i kod Kraljeva 1941 ([foto](https://znaci.org/fotografija.php?br=14659)), četnici su dobili dva; Prinz Eugen u Splitu, 27. 9. 1943; 202. bataljon kod Knina, 9. 9. 1943, i između Stoca i Bileće, maj 1943; partizanski sa crvenom zvezdom u Erdeviku, mart 1945 | [Pokret otpora][otp], [NDH][ndh], [znaci.org][zn], [BK 0115](https://bandenkampf.blogspot.com/2015/12/bk0115.html), [BK 0448](https://bandenkampf.blogspot.com/2019/10/bk0448.html), [BK 0210](https://bandenkampf.blogspot.com/2017/03/bk0210.html), [BK 0399](https://bandenkampf.blogspot.com/2018/12/bk0399.html), [BK 0444](https://bandenkampf.blogspot.com/2019/08/bk0444.html) |
-| ISU-122 | SSSR | Sovjeti | Baterija od 7 u 4. gardijskom mehanizovanom korpusu, uz 36. gardijsku tenkovsku brigadu, marš na Beograd, oktobar 1944 ([3. ukrajinski front](#sovjetski-3-ukrajinski-front)) | [Beogradska operacija][bo] |
-| ISU-152 | SSSR | Sovjeti | 17 u 366. gardijskom teškom samohodnom puku 57. armije, Beogradska operacija 1944 ([3. ukrajinski front](#sovjetski-3-ukrajinski-front)) | [Beogradska operacija][bo] |
-| Jagdpanzer 38(t) | Češka, pod Nemcima | Nemci, partizani | Malo, kraj rata; partizanski 16. vojvođanske divizije u Baranji; partizanski sa tri prstena pogodaka u Celju, maj 1945 | [nemački plen partizana][ger], [Pokret otpora][otp], [BK 0184](https://bandenkampf.blogspot.com/2016/08/bk0184.html) |
-| Kleiner Panzerbefehlswagen (Sd.Kfz. 265) | Nemačka | Nemci | 11. oklopna divizija, Caribrod–Niš–Beograd, april 1941 | [BK 0141](https://bandenkampf.blogspot.com/2016/03/bk0141.html) |
-| L3 (CV.33/35) | Italija | Italijani, NDH, partizani | Okupacija 1941–1943: Crna Gora, Hercegovina, Lika, Dalmacija, Slovenija; parada u Gospiću 1943 ([foto](https://znaci.org/fotografija.php?br=11505)), uništene L3 divizije Murge na Neretvi ([foto](https://znaci.org/fotografija.php?br=8157)); NDH: Crna legija kod Donjeg Vakufa 1942 ([foto](https://znaci.org/fotografija.php?br=16291)), sa Nemcima između Gornjeg Vakufa i Jajca 1942 ([foto](https://znaci.org/fotografija.php?br=15086)); partizani od 1941, tenkovski bataljon u Otočcu ([foto](https://znaci.org/fotografija.php?br=16316)), 1. proleterska divizija kod Livna ([foto](https://znaci.org/fotografija.php?br=5145)) i Kupresa ([foto](https://znaci.org/fotografija.php?br=9049)); divizija Marche u Dubrovniku, 10. 9. 1943; italijanski tenkisti na strani Osovine kod Šibenika, oktobar 1943 | [Pokret otpora][otp], [NDH][ndh], [italijanski plen partizana][ita], [znaci.org][zn], [BK 0180](https://bandenkampf.blogspot.com/2016/07/bk0180.html), [BK 0392](https://bandenkampf.blogspot.com/2018/11/bk0392.html) |
-| L6/40 | Italija | Italijani, Nemci, NDH, partizani | Okupacija 1941–1943; kod partizana najviše posle kapitulacije Italije 1943; kod Šibenika, oktobar 1943; nemačka 13. policijska tenkovska četa u Kočevju, 12. 12. 1943 | [Pokret otpora][otp], [NDH][ndh], [italijanski plen partizana][ita], [BK 0392](https://bandenkampf.blogspot.com/2018/11/bk0392.html), [BK 0353](https://bandenkampf.blogspot.com/2018/08/bk0353.html) |
-| M13/40 | Italija | Italijani | Samo Aprilski rat, divizija Littorio kod Rijeke | [Pokret otpora][otp] |
-| M15/42 | Italija | Nemci, partizani | Nemci u Srbiji, Sremu, Beogradu i Bosni 1944–1945 (202. i 12. oklopni bataljon); partizani kod Niša 1944. i u Sloveniji 1945 | [M15/42][m15] |
-| M3A1/M3A3 Stuart | SAD | Partizani | 1. tenkovska brigada 1944–1945, do Trsta; neki sa topom PaK 40; M3A3 XXIX hercegovačke divizije u Nevesinju, februar 1945 | [Pokret otpora][otp], [BK 0160](https://bandenkampf.blogspot.com/2016/05/bk0160.html) |
-| M7 Priest | SAD | Partizani | Proleće 1945; partizani su ga zvali „Šerman” | [Pokret otpora][otp] |
-| M8 HMC | SAD | Partizani | Proleće 1945 | [Pokret otpora][otp] |
-| Panzer 35(t) | Čehoslovačka | Bugari | Niška, kosovska i kumanovska operacija, oktobar–novembar 1944 | [Niška operacija][nis], [Bugarska][bg] |
-| Panzer 38(t) | Čehoslovačka | Nemci, Bugari | Aprilski rat, oko 125 u 8. oklopnoj diviziji iz Mađarske, 7 izgubljeno; posle Nemci uglavnom uz oklopne vozove; Bugari 1944 | [8. oklopna divizija](https://military-history.fandom.com/wiki/8th_Panzer_Division_(Wehrmacht)), [M15/42][m15], [Niška operacija][nis], [Bugarska][bg] |
-| Panzer I | Nemačka | NDH | 1941–1945 | [NDH][ndh] |
-| Panzer II | Nemačka | Nemci | Oklopna kolona Grupe armija E, septembar 1944, iz Grčke preko Makedonije i Srbije ka Sremskom frontu ([foto][ae]); 11. oklopna divizija kod Topole, 11. 4. 1941 | [Commons][ae], [BK 0110](https://bandenkampf.blogspot.com/2015/12/bk0110.html) |
-| Panzer III | Nemačka | Nemci | Aprilski rat, sa Panzerom IV oko 400 tenkova; kolona Grupe armija E 1944 ([foto][ae]) | [Kraljevina][yu], [Commons][ae] |
-| Panzer IV | Nemačka | Nemci, Bugari | Aprilski rat, i kod 11. oklopne divizije; Bugari 1944; 11. oklopna divizija od Caribroda do Beograda, april 1941; 13. policijska tenkovska četa u Kočevju, 12. 12. 1943 | [Kraljevina][yu], [11. oklopna divizija](https://en.wikipedia.org/wiki/11th_Panzer_Division), [Niška operacija][nis], [BK 0080](https://bandenkampf.blogspot.com/2015/11/bk0080.html), [BK 0120](https://bandenkampf.blogspot.com/2015/12/bk0120.html), [BK 0232](https://bandenkampf.blogspot.com/2017/07/bk0232.html), [BK 0377](https://bandenkampf.blogspot.com/2018/10/bk0377.html) |
-| Renault FT | Francuska | Kraljevina, NDH | Aprilski rat; posle toga kod NDH i na oklopnim vozovima | [Kraljevina][yu], [NDH][ndh] |
-| Renault R35 | Francuska | Kraljevina, Nemci, NDH, partizani | Aprilski rat; Nemci protiv ustanika od 1941, uništen kod Konjica 1943 ([foto](https://znaci.org/fotografija.php?br=16310)); partizani 1941 | [Kraljevina][yu], [Pokret otpora][otp], [NDH][ndh] |
-| Semovente 75/18 | Italija | Nemci | Srbija, Srem, Beograd i Bosna 1944–1945 | [M15/42][m15] |
-| Semovente L40 da 47/32 | Italija | Italijani, NDH, partizani | Okupacija 1941–1943; kod partizana posle kapitulacije Italije | [Pokret otpora][otp], [NDH][ndh], [italijanski plen partizana][ita] |
-| Sherman | SAD | Novozelanđani | 19. i 20. oklopni puk u Trstu, 2. maj 1945 ([verzije](#verzije-šermana-u-trstu)) | [DigitalNZ](https://digitalnz.org/records/22317247), [Race for Trieste](https://en.wikipedia.org/wiki/Race_for_Trieste) |
-| Somua S35 | Francuska | Nemci, partizani | Nemci protiv ustanika od 1941, 202. oklopni bataljon do 1944; partizani 1941, a u 1. tenkovskoj brigadi sa topom od 6 funti; 202. bataljon kod Knina, 9. 9. 1943 | [Pokret otpora][otp], [znaci.org][zn], [BK 0210](https://bandenkampf.blogspot.com/2017/03/bk0210.html) |
-| StuG III | Nemačka | Nemci, Bugari, partizani | Bugari 1944; partizani zaplenjene | [M15/42][m15], [Niška operacija][nis], [Pokret otpora][otp] |
-| SU-76 | SSSR | Sovjeti | 1891. (12) i 1202. (17) samohodni puk 57. armije, Beogradska operacija; 1202. u uličnim borbama u Negotinu, oktobar 1944 ([3. ukrajinski front](#sovjetski-3-ukrajinski-front)) | [Beogradska operacija][bo] |
-| SU-85 | SSSR | Sovjeti | 292. gardijski samohodni puk 4. gardijskog mehanizovanog korpusa, na putu ka jugoslovenskoj granici, oktobar 1944 (fotografija) ([3. ukrajinski front](#sovjetski-3-ukrajinski-front)) | [Beogradska operacija][bo] |
-| T-34-76 | SSSR | Sovjeti, Nemci, partizani | Sovjetski 4. gardijski mehanizovani korpus, Kruševac i Beograd, oktobar 1944; zaplenjeni kod nemačkog 10. SS policijskog puka u Ilirskoj Bistrici i Bazovici, gde su ih partizani preoteli, april 1945 | [T-34 kod partizana][t34] |
-| T-34-85 | SSSR | Sovjeti, partizani | Sovjeti u Beogradskoj operaciji 1944; partizanska 2. tenkovska brigada od marta 1945: Sremski front, Slavonija, Zagreb, Ljubljana, Trst | [T-34 kod partizana][t34] |
-| Tanketa 35M | Italija, mađarska oznaka za CV-35 | NDH | 1941–1945 | [NDH][ndh] |
-| Tanketa Škoda T-32 | Čehoslovačka | Kraljevina | Aprilski rat | [Kraljevina][yu] |
-| Tanketa TK3 | Poljska | NDH | 1941–1945 | [NDH][ndh] |
+Tenkovi, njihove vojske, mesta, vreme i izvori su zapisi u [tanks](../data/theatre/tanks.json), a ljudima ih kao tabelu prikazuje [enciklopedija](../pages/enciklopedija.html), gde svaki tip koji ima model vodi na njega u katalogu.
 
-[yu]: https://tanks-encyclopedia.com/ww2/yugoslavia/
-[otp]: https://tanks-encyclopedia.com/ww2/yugoslav-resistance/
-[ndh]: https://tanks-encyclopedia.com/ww2/croatia/
-[m15]: https://tanks-encyclopedia.com/panzerkampfwagen-m15-42-738i/
-[ger]: https://tanks-encyclopedia.com/category/ww2-yugoslav-partisan-armor-of-german-origin/
-[ita]: https://tanks-encyclopedia.com/category/ww2-yugoslav-partisan-armor-of-italian-origin/
 [bo]: http://www.promacedonia.org/bo/index.htm
-[t34]: https://tanks-encyclopedia.com/t-34-76-and-t-34-85-in-yugoslav-partisan-service/
-[zn]: https://znaci.org/odrednica.php?slug=tenkovi-u-jugoslaviji-u-drugom-svetskom-ratu
-[nis]: https://en.wikipedia.org/wiki/Ni%C5%A1_operation
-[bg]: https://tanks-encyclopedia.com/ww2/bulgaria/
-[ae]: https://commons.wikimedia.org/wiki/File:Breakthrough_of_Army_Group_E_from_Greece.jpg
 
 **Nemački Hotchkiss u Bosni** je bio bez originalne komandirske kupolice, koju su Nemci obično skidali (zapažanje vlasnika). Na [fotografiji](https://znaci.org/fotografija.php?br=14461) 7. SS divizije, na čelnom tenku „Rose Marie”, na vrhu kupole se vidi otvoren poklopac umesto francuske kupolice; projektni H35 još nosi francusku kupolicu.
 
@@ -115,6 +70,12 @@ Glavni izvor je L'vov i Moščanski, *Белградская операция* (
 ### Verzije Šermana u Trstu
 
 Glavni tenk 19. oklopnog puka bio je Sherman III (M4A2) ([Kiwis in Armour](http://kiwisinarmour.hobbyvista.com/m4a2.htm)); 4. oklopna brigada dobila je do marta 1945. i 36 Fireflyja, po jedan u svakom vodu 18. i 19. puka, i 18 Shermana IB sa haubicom 105 mm ([Flames of War](https://www.flamesofwar.com/hobby.aspx?art_id=246)). Vodič za maketare navodi u Trstu, u maju 1945, Sherman VC (trup M4A4) 19. puka i Sherman IB (trup M4) 20. puka ([172shermans](https://www.172shermans.com/markings_New%20Zealand.htm)), ali nije primaran izvor. Za M4A1 (Sherman II) i M4A3 (Sherman IV) kod Novozelanđana izvor nije nađen. Modeli projekta: Sherman M4A4 i oba Sherman M4 imaju trup potvrđen samo vodičem, M4A1 i M4A3 nisu potvrđeni, a M4A2 nemamo.
+
+## Oklopna vozila na jugoslovenskom ratištu
+
+Oklopna kola, polugusenični transporteri i oklopni vozovi koji su od aprila 1941. do maja 1945. bili na tlu Jugoslavije, kod bilo koje vojske; i za njih važi da samo takva mogu u nivoe. Njihove vojske, mesta, vreme i izvori su zapisi u [armoredVehicles](../data/theatre/armoredVehicles.json), a ljudima ih kao tabelu prikazuje [enciklopedija](../pages/enciklopedija.html).
+
+**Neutvrđeno:** Sd.Kfz. 234/2 Puma ([Weaponsystems](https://weaponsystems.net/system/361-Sd.Kfz.%20234/2%20Puma)), šestotočkaši Sd.Kfz. 232 i 263 (osmotočkaš 232 je potvrđen) i Panzerwerfer 42 ([Wikipedia](https://en.wikipedia.org/wiki/Panzerwerfer)), kao i sovjetski polugusenični M2, snimljen sa svojom brigadom samo u Sofiji ([3. ukrajinski front](#sovjetski-3-ukrajinski-front)). Nijedan pronađen izvor ih ne smešta u Jugoslaviju. Nemačka oklopna kola, čiji tip izvor ne navodi, borila su se u septembru 1943. severno od Rijeke, kod Rovinja i kod Klane i Trsata, a 2. SS oklopni korpus je u Istri imao oko 300 polugusenićara ([Istrianet](https://istrianet.org/istria/history/1800-present/ww2/1943_luksich-jamini_istria-fiume-eng.htm), [jedinice](#nemačke-oklopne-jedinice-u-jugoslaviji)). Oklopna izviđačka kola divizije Nordland bila su kod Gline u novembru 1943, a Sd.Kfz. 231 je bio kod LSSAH u Aprilskom ratu ([jedinice](#nemačke-oklopne-jedinice-u-jugoslaviji)).
 
 ## Nemačke oklopne jedinice u Jugoslaviji
 

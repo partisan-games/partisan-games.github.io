@@ -59,13 +59,44 @@
     "noseDeg": 180,
     "muzzle": [0.152, 1.977, -2.406],
     "looks": [
-      { "id": "nemacki", "name": "Nemački" },
-      { "id": "partizanski", "name": "Partizanski", "file": "tank/somua-s35-partisan/model.glb", "size": 2.62 }
+      {
+        "id": "nemacki",
+        "name": "Nemački"
+      },
+      {
+        "id": "partizanski",
+        "name": "Partizanski",
+        "file": "tank/somua-s35-partisan/model.glb",
+        "size": 2.62
+      }
     ]
   },
-  "panzer-i": { "name": "Panzer I", "kind": "lightTank", "paint": "dunkelgrau", "file": "tank/panzer-i/model.glb", "size": 1.72, "noseDeg": -90 },
-  "tk3": { "name": "TK3", "kind": "lightTank", "paint": "oliveDrab", "file": "tank/tk3/model.glb", "size": 1.3, "noseDeg": 0, "sizeNote": "stvarna dužina i širina Ausf. A" },
-  "panzer-i-ausf-a": { "name": "Panzer I Ausf. A", "physicalModel": "panzer-i", "kind": "lightTank", "paint": "dunkelgrau", "file": "tank/panzer-i-ausf-a/model.glb", "size": 1.64, "noseDeg": -90 },
+  "panzer-i": {
+    "name": "Panzer I",
+    "kind": "lightTank",
+    "paint": "dunkelgrau",
+    "file": "tank/panzer-i/model.glb",
+    "size": 1.72,
+    "noseDeg": -90
+  },
+  "tk3": {
+    "name": "TK3",
+    "kind": "lightTank",
+    "paint": "oliveDrab",
+    "file": "tank/tk3/model.glb",
+    "size": 1.3,
+    "noseDeg": 0,
+    "sizeNote": "stvarna dužina i širina Ausf. A"
+  },
+  "panzer-i-ausf-a": {
+    "name": "Panzer I Ausf. A",
+    "physicalModel": "panzer-i",
+    "kind": "lightTank",
+    "paint": "dunkelgrau",
+    "file": "tank/panzer-i-ausf-a/model.glb",
+    "size": 1.64,
+    "noseDeg": -90
+  },
   "renault-r35": {
     "name": "Renault R35",
     "kind": "lightTank",
@@ -559,9 +590,30 @@
     "muzzle": [0.002, 1.775, -2.229],
     "sizeNote": "antene iznad kupole"
   },
-  "panzerwerfer-42": { "name": "Panzerwerfer 42", "kind": "armoredCar", "paint": "dunkelgrau", "file": "vehicle/armored-car/panzerwerfer-42/model.glb", "size": 2.5, "noseDeg": 90 },
-  "sdkfz-250": { "name": "Sd.Kfz. 250", "kind": "armoredCar", "paint": "dunkelgrau", "file": "vehicle/armored-car/sdkfz-250/model.glb", "size": 2.02, "noseDeg": 180 },
-  "sdkfz-251": { "name": "Sd.Kfz. 251", "kind": "armoredCar", "paint": "dunkelgrau", "file": "vehicle/armored-car/sdkfz-251/model.glb", "size": 2.141, "noseDeg": 180 },
+  "panzerwerfer-42": {
+    "name": "Panzerwerfer 42",
+    "kind": "armoredCar",
+    "paint": "dunkelgrau",
+    "file": "vehicle/armored-car/panzerwerfer-42/model.glb",
+    "size": 2.5,
+    "noseDeg": 90
+  },
+  "sdkfz-250": {
+    "name": "Sd.Kfz. 250",
+    "kind": "armoredCar",
+    "paint": "dunkelgrau",
+    "file": "vehicle/armored-car/sdkfz-250/model.glb",
+    "size": 2.02,
+    "noseDeg": 180
+  },
+  "sdkfz-251": {
+    "name": "Sd.Kfz. 251",
+    "kind": "armoredCar",
+    "paint": "dunkelgrau",
+    "file": "vehicle/armored-car/sdkfz-251/model.glb",
+    "size": 2.141,
+    "noseDeg": 180
+  },
   "sdkfz-232-8rad": {
     "name": "Sd.Kfz. 232 (8-Rad)",
     "kind": "armoredCar",
@@ -573,7 +625,15 @@
     "muzzle": [0.071, 2.019, -2.346],
     "sizeNote": "stvarna dužina, 5,9 m"
   },
-  "sdkfz-263-8rad": { "name": "Sd.Kfz. 263 (8-Rad)", "kind": "armoredCar", "paint": "dunkelgrau", "file": "vehicle/armored-car/sdkfz-263-8rad/model.glb", "size": 2.96, "noseDeg": -90, "sizeNote": "stvarna dužina, 5,9 m" },
+  "sdkfz-263-8rad": {
+    "name": "Sd.Kfz. 263 (8-Rad)",
+    "kind": "armoredCar",
+    "paint": "dunkelgrau",
+    "file": "vehicle/armored-car/sdkfz-263-8rad/model.glb",
+    "size": 2.96,
+    "noseDeg": -90,
+    "sizeNote": "stvarna dužina, 5,9 m"
+  },
   "ba-20": {
     "name": "BA-20",
     "kind": "armoredCar",
@@ -583,9 +643,32 @@
     "noseDeg": 0,
     "muzzle": [0.078, 1.78, -0.207]
   },
-  "ba-64": { "name": "BA-64", "kind": "armoredCar", "paint": "green4BO", "file": "vehicle/armored-car/ba-64/model.glb", "size": 1.9, "noseDeg": 0 },
-  "kettenkrad": { "name": "Kettenkrad", "kind": "car", "paint": "dunkelgrau", "file": "vehicle/kettenkrad/model.glb", "size": 1.236, "noseDeg": -90, "sizeNote": "stvarna dužina, 3 m" },
-  "kettenkrad-2": { "name": "Kettenkrad (2)", "physicalModel": "kettenkrad", "kind": "car", "paint": "dunkelgrau", "file": "vehicle/kettenkrad-2/model.glb", "size": 1.24, "noseDeg": 0 },
+  "ba-64": {
+    "name": "BA-64",
+    "kind": "armoredCar",
+    "paint": "green4BO",
+    "file": "vehicle/armored-car/ba-64/model.glb",
+    "size": 1.9,
+    "noseDeg": 0
+  },
+  "kettenkrad": {
+    "name": "Kettenkrad",
+    "kind": "car",
+    "paint": "dunkelgrau",
+    "file": "vehicle/kettenkrad/model.glb",
+    "size": 1.236,
+    "noseDeg": -90,
+    "sizeNote": "stvarna dužina, 3 m"
+  },
+  "kettenkrad-2": {
+    "name": "Kettenkrad (2)",
+    "physicalModel": "kettenkrad",
+    "kind": "car",
+    "paint": "dunkelgrau",
+    "file": "vehicle/kettenkrad-2/model.glb",
+    "size": 1.24,
+    "noseDeg": 0
+  },
   "sdkfz-250-11": {
     "name": "Sd.Kfz. 250/11",
     "physicalModel": "sdkfz-250",
@@ -597,29 +680,201 @@
     "noseDeg": -90,
     "muzzle": [-0.05, 1.69, -1.51]
   },
-  "wespe": { "name": "Wespe", "kind": "mediumTank", "paint": "dunkelgrau", "file": "tank/wespe/model.glb", "size": 2.3, "noseDeg": 90 },
-  "sdkfz-7-2": { "name": "Sd.Kfz. 7/2", "kind": "armoredCar", "paint": "dunkelgrau", "file": "vehicle/armored-car/sdkfz-7-2/model.glb", "size": 2.62, "noseDeg": 90 },
-  "sdkfz-8-flak-18": { "name": "Sd.Kfz. 8 sa Flak 18", "kind": "armoredCar", "paint": "dunkelgrau", "file": "vehicle/armored-car/sdkfz-8-flak-18/model.glb", "size": 2.77, "noseDeg": 0 },
-  "stuig-33b": { "name": "StuIG 33B", "kind": "mediumTank", "paint": "dunkelgrau", "file": "tank/stuig-33b/model.glb", "size": 2.3, "noseDeg": -90 },
-  "t-28": { "name": "T-28", "kind": "mediumTank", "paint": "green4BO", "file": "tank/t-28/model.glb", "size": 2.82, "noseDeg": -90 },
-  "t-40": { "name": "T-40", "kind": "lightTank", "paint": "green4BO", "file": "tank/t-40/model.glb", "size": 1.9, "noseDeg": -90 },
-  "t-60": { "name": "T-60", "kind": "lightTank", "paint": "green4BO", "file": "tank/t-60/model.glb", "size": 1.75, "noseDeg": 90 },
-  "t-70": { "name": "T-70", "kind": "lightTank", "paint": "green4BO", "file": "tank/t-70/model.glb", "size": 2.04, "noseDeg": 90 },
-  "jagdpanther": { "name": "Jagdpanther", "kind": "heavyTank", "paint": "dunkelgrau", "file": "tank/jagdpanther/model.glb", "size": 2.71, "noseDeg": 90 },
-  "kubelwagen": { "name": "Kübelwagen", "kind": "car", "paint": "dunkelgrau", "file": "vehicle/car/kubelwagen/model.fbx", "size": 1.676, "noseDeg": 0 },
-  "schwimmwagen": { "name": "Schwimmwagen", "kind": "car", "paint": "dunkelgrau", "file": "vehicle/car/schwimmwagen/model.glb", "size": 1.47, "noseDeg": 180, "sizeNote": "stvarna dužina, 3,83 m" },
-  "volkswagen-82e": { "name": "Volkswagen 82E", "kind": "car", "paint": "dunkelgrau", "file": "vehicle/car/volkswagen-typ-82e/model.fbx", "size": 1.448, "noseDeg": 0 },
-  "ford-model-a": { "name": "Ford Model A", "kind": "car", "paint": "carBlack", "file": "vehicle/car/ford-model-a/model.glb", "size": 1.866, "noseDeg": 180, "sizeNote": "stvarno međuosovinsko rastojanje, 2,63 m" },
-  "ford-model-a-sedan": { "name": "Ford A limuzina", "kind": "car", "paint": "carBlack", "file": "vehicle/car/ford-model-a-sedan/model.glb", "size": 1.827, "noseDeg": 180, "sizeNote": "stvarno međuosovinsko rastojanje, 2,63 m" },
-  "willys-mb": { "name": "Willys MB", "kind": "car", "paint": "oliveDrab", "file": "vehicle/car/willys-mb/model.glb", "size": 1.572, "noseDeg": 180, "sizeNote": "stvarna dužina i širina, 3,35 i 1,57 m" },
-  "willys-mb-top": { "name": "Willys MB sa krovom", "kind": "car", "paint": "oliveDrab", "file": "vehicle/car/willys-mb-top/model.glb", "size": 1.648, "noseDeg": 180, "sizeNote": "stvarna dužina i širina, 3,35 i 1,57 m" },
-  "willys-mb-detailed": { "name": "Willys MB detaljni", "kind": "car", "paint": "oliveDrab", "file": "vehicle/car/willys-mb-detailed/model.glb", "size": 2.532, "noseDeg": 90, "sizeNote": "stvarna dužina i širina, 3,35 i 1,57 m, do vrha antene" },
-  "willys-mb-paper": { "name": "Willys MB papirni", "kind": "car", "paint": "oliveDrab", "file": "vehicle/car/willys-mb-paper/model.glb", "size": 1.631, "noseDeg": 180, "sizeNote": "stvarna dužina i širina, 3,35 i 1,57 m" },
-  "gaz-aaa": { "name": "GAZ-AAA", "kind": "truck", "paint": "green4BO", "file": "vehicle/truck/GAZ-AAA.fbx", "size": 2.004, "noseDeg": 180 },
-  "opel-blitz-2": { "name": "Opel Blitz (2)", "physicalModel": "opel-blitz", "kind": "truck", "paint": "dunkelgrau", "file": "vehicle/truck/opel-blitz-2/model.glb", "size": 2.075, "noseDeg": 180, "sizeNote": "stvarna dužina i širina" },
-  "opel-blitz-sanitet": { "name": "Sanitetski Blitz", "kind": "truck", "paint": "dunkelgrau", "file": "vehicle/truck/opel-blitz-ambulance/model.glb", "size": 3.122, "noseDeg": 90, "sizeNote": "stvarna dužina i širina" },
-  "zis-5": { "name": "ZIS-5", "kind": "truck", "paint": "green4BO", "file": "vehicle/truck/zis-5/model.glb", "size": 2.907, "noseDeg": 90 },
-  "katyusha": { "name": "Katjuša", "kind": "truck", "paint": "green4BO", "file": "vehicle/truck/katyusha/model.glb", "size": 2.52, "noseDeg": 180, "sizeNote": "stvarna dužina kamiona ZIS-6, 6,06 m" },
+  "wespe": {
+    "name": "Wespe",
+    "kind": "mediumTank",
+    "paint": "dunkelgrau",
+    "file": "tank/wespe/model.glb",
+    "size": 2.3,
+    "noseDeg": 90
+  },
+  "sdkfz-7-2": {
+    "name": "Sd.Kfz. 7/2",
+    "kind": "armoredCar",
+    "paint": "dunkelgrau",
+    "file": "vehicle/armored-car/sdkfz-7-2/model.glb",
+    "size": 2.62,
+    "noseDeg": 90
+  },
+  "sdkfz-8-flak-18": {
+    "name": "Sd.Kfz. 8 sa Flak 18",
+    "kind": "armoredCar",
+    "paint": "dunkelgrau",
+    "file": "vehicle/armored-car/sdkfz-8-flak-18/model.glb",
+    "size": 2.77,
+    "noseDeg": 0
+  },
+  "stuig-33b": {
+    "name": "StuIG 33B",
+    "kind": "mediumTank",
+    "paint": "dunkelgrau",
+    "file": "tank/stuig-33b/model.glb",
+    "size": 2.3,
+    "noseDeg": -90
+  },
+  "t-28": {
+    "name": "T-28",
+    "kind": "mediumTank",
+    "paint": "green4BO",
+    "file": "tank/t-28/model.glb",
+    "size": 2.82,
+    "noseDeg": -90
+  },
+  "t-40": {
+    "name": "T-40",
+    "kind": "lightTank",
+    "paint": "green4BO",
+    "file": "tank/t-40/model.glb",
+    "size": 1.9,
+    "noseDeg": -90
+  },
+  "t-60": {
+    "name": "T-60",
+    "kind": "lightTank",
+    "paint": "green4BO",
+    "file": "tank/t-60/model.glb",
+    "size": 1.75,
+    "noseDeg": 90
+  },
+  "t-70": {
+    "name": "T-70",
+    "kind": "lightTank",
+    "paint": "green4BO",
+    "file": "tank/t-70/model.glb",
+    "size": 2.04,
+    "noseDeg": 90
+  },
+  "jagdpanther": {
+    "name": "Jagdpanther",
+    "kind": "heavyTank",
+    "paint": "dunkelgrau",
+    "file": "tank/jagdpanther/model.glb",
+    "size": 2.71,
+    "noseDeg": 90
+  },
+  "kubelwagen": {
+    "name": "Kübelwagen",
+    "kind": "car",
+    "paint": "dunkelgrau",
+    "file": "vehicle/car/kubelwagen/model.fbx",
+    "size": 1.676,
+    "noseDeg": 0
+  },
+  "schwimmwagen": {
+    "name": "Schwimmwagen",
+    "kind": "car",
+    "paint": "dunkelgrau",
+    "file": "vehicle/car/schwimmwagen/model.glb",
+    "size": 1.47,
+    "noseDeg": 180,
+    "sizeNote": "stvarna dužina, 3,83 m"
+  },
+  "volkswagen-82e": {
+    "name": "Volkswagen 82E",
+    "kind": "car",
+    "paint": "dunkelgrau",
+    "file": "vehicle/car/volkswagen-typ-82e/model.fbx",
+    "size": 1.448,
+    "noseDeg": 0
+  },
+  "ford-model-a": {
+    "name": "Ford Model A",
+    "kind": "car",
+    "paint": "carBlack",
+    "file": "vehicle/car/ford-model-a/model.glb",
+    "size": 1.866,
+    "noseDeg": 180,
+    "sizeNote": "stvarno međuosovinsko rastojanje, 2,63 m"
+  },
+  "ford-model-a-sedan": {
+    "name": "Ford A limuzina",
+    "kind": "car",
+    "paint": "carBlack",
+    "file": "vehicle/car/ford-model-a-sedan/model.glb",
+    "size": 1.827,
+    "noseDeg": 180,
+    "sizeNote": "stvarno međuosovinsko rastojanje, 2,63 m"
+  },
+  "willys-mb": {
+    "name": "Willys MB",
+    "kind": "car",
+    "paint": "oliveDrab",
+    "file": "vehicle/car/willys-mb/model.glb",
+    "size": 1.572,
+    "noseDeg": 180,
+    "sizeNote": "stvarna dužina i širina, 3,35 i 1,57 m"
+  },
+  "willys-mb-top": {
+    "name": "Willys MB sa krovom",
+    "kind": "car",
+    "paint": "oliveDrab",
+    "file": "vehicle/car/willys-mb-top/model.glb",
+    "size": 1.648,
+    "noseDeg": 180,
+    "sizeNote": "stvarna dužina i širina, 3,35 i 1,57 m"
+  },
+  "willys-mb-detailed": {
+    "name": "Willys MB detaljni",
+    "kind": "car",
+    "paint": "oliveDrab",
+    "file": "vehicle/car/willys-mb-detailed/model.glb",
+    "size": 2.532,
+    "noseDeg": 90,
+    "sizeNote": "stvarna dužina i širina, 3,35 i 1,57 m, do vrha antene"
+  },
+  "willys-mb-paper": {
+    "name": "Willys MB papirni",
+    "kind": "car",
+    "paint": "oliveDrab",
+    "file": "vehicle/car/willys-mb-paper/model.glb",
+    "size": 1.631,
+    "noseDeg": 180,
+    "sizeNote": "stvarna dužina i širina, 3,35 i 1,57 m"
+  },
+  "gaz-aaa": {
+    "name": "GAZ-AAA",
+    "kind": "truck",
+    "paint": "green4BO",
+    "file": "vehicle/truck/GAZ-AAA.fbx",
+    "size": 2.004,
+    "noseDeg": 180
+  },
+  "opel-blitz-2": {
+    "name": "Opel Blitz (2)",
+    "physicalModel": "opel-blitz",
+    "kind": "truck",
+    "paint": "dunkelgrau",
+    "file": "vehicle/truck/opel-blitz-2/model.glb",
+    "size": 2.075,
+    "noseDeg": 180,
+    "sizeNote": "stvarna dužina i širina"
+  },
+  "opel-blitz-sanitet": {
+    "name": "Sanitetski Blitz",
+    "kind": "truck",
+    "paint": "dunkelgrau",
+    "file": "vehicle/truck/opel-blitz-ambulance/model.glb",
+    "size": 3.122,
+    "noseDeg": 90,
+    "sizeNote": "stvarna dužina i širina"
+  },
+  "zis-5": {
+    "name": "ZIS-5",
+    "kind": "truck",
+    "paint": "green4BO",
+    "file": "vehicle/truck/zis-5/model.glb",
+    "size": 2.907,
+    "noseDeg": 90
+  },
+  "katyusha": {
+    "name": "Katjuša",
+    "kind": "truck",
+    "paint": "green4BO",
+    "file": "vehicle/truck/katyusha/model.glb",
+    "size": 2.52,
+    "noseDeg": 180,
+    "sizeNote": "stvarna dužina kamiona ZIS-6, 6,06 m"
+  },
   "fiat-626": {
     "name": "Fiat 626",
     "kind": "truck",
@@ -628,10 +883,180 @@
     "size": 2.39,
     "noseDeg": 0,
     "looks": [
-      { "id": "otvoren", "name": "Otvoren" },
-      { "id": "cerada", "name": "Pod ceradom", "file": "vehicle/truck/fiat-626-cerada/model.glb", "size": 2.71 }
+      {
+        "id": "otvoren",
+        "name": "Otvoren"
+      },
+      {
+        "id": "cerada",
+        "name": "Pod ceradom",
+        "file": "vehicle/truck/fiat-626-cerada/model.glb",
+        "size": 2.71
+      }
     ]
   },
-  "fiat-618": { "name": "Fiat 618", "kind": "truck", "paint": "italianGreyGreen", "file": "vehicle/truck/fiat-618/model.glb", "size": 1.93, "noseDeg": 90, "sizeNote": "stvarno međuosovinsko rastojanje, 3,05 m" },
-  "goliath": { "name": "Goliath", "kind": "mine", "paint": "dunkelgrau", "file": "vehicle/goliath/model.glb", "size": 0.535, "noseDeg": 90 }
+  "fiat-618": {
+    "name": "Fiat 618",
+    "kind": "truck",
+    "paint": "italianGreyGreen",
+    "file": "vehicle/truck/fiat-618/model.glb",
+    "size": 1.93,
+    "noseDeg": 90,
+    "sizeNote": "stvarno međuosovinsko rastojanje, 3,05 m"
+  },
+  "goliath": {
+    "name": "Goliath",
+    "kind": "mine",
+    "paint": "dunkelgrau",
+    "file": "vehicle/goliath/model.glb",
+    "size": 0.535,
+    "noseDeg": 90
+  },
+  "su-100": {
+    "name": "SU-100",
+    "kind": "mediumTank",
+    "paint": "green4BO",
+    "shell": "shell75",
+    "file": "tank/su-100/model.glb",
+    "size": 2.58,
+    "noseDeg": 180,
+    "muzzle": [0.244, 1.666, -4.645],
+    "sizeNote": "srednja razmera stvarne dužine sa topom i širine, 9,45 i 3 m"
+  },
+  "l6-40": {
+    "name": "L6/40",
+    "kind": "lightTank",
+    "paint": "italianGreyGreen",
+    "shell": "cannon20",
+    "file": "tank/l6-40/model.glb",
+    "size": 3.18,
+    "noseDeg": 90,
+    "muzzle": [-0.179, 1.726, -1.913],
+    "sizeNote": "do vrha antene; srednja razmera stvarne dužine i širine, 3,78 i 1,92 m"
+  },
+  "panzer-iii-l": {
+    "name": "Panzer III L",
+    "physicalModel": "panzer-iii",
+    "kind": "mediumTank",
+    "paint": "dunkelgrau",
+    "shell": "shell37",
+    "file": "tank/panzer-iii-l/model.glb",
+    "size": 2.54,
+    "noseDeg": 180,
+    "muzzle": [-0.062, 1.938, -3.17]
+  },
+  "panzer-iii-n": {
+    "name": "Panzer III N",
+    "physicalModel": "panzer-iii",
+    "kind": "mediumTank",
+    "paint": "dunkelgrau",
+    "shell": "shell75",
+    "file": "tank/panzer-iii-n/model.glb",
+    "size": 2.54,
+    "noseDeg": 180,
+    "muzzle": [-0.054, 1.938, -2.446]
+  },
+  "jagdpanzer-iv": {
+    "name": "Jagdpanzer IV",
+    "kind": "mediumTank",
+    "paint": "dunkelgrau",
+    "shell": "shell75",
+    "file": "tank/jagdpanzer-iv/model.glb",
+    "size": 1.85,
+    "noseDeg": 180,
+    "muzzle": [0.18, 1.329, -3.332]
+  },
+  "jagdpanzer-iv-l70": {
+    "name": "Jagdpanzer IV/70",
+    "kind": "mediumTank",
+    "paint": "dunkelgrau",
+    "shell": "shell75",
+    "file": "tank/jagdpanzer-iv-l70/model.glb",
+    "size": 1.85,
+    "noseDeg": 180,
+    "muzzle": [0.18, 1.329, -3.933]
+  },
+  "sherman-firefly": {
+    "name": "Sherman Firefly",
+    "kind": "mediumTank",
+    "paint": "oliveDrab",
+    "shell": "shell75",
+    "file": "tank/sherman-firefly/model.glb",
+    "size": 2.74,
+    "noseDeg": 180,
+    "muzzle": [0, 2.12, -3.77]
+  },
+  "m5a1-stuart": {
+    "name": "M5A1 Stuart",
+    "kind": "lightTank",
+    "paint": "oliveDrab",
+    "shell": "shell37",
+    "file": "tank/m5a1-stuart/model.glb",
+    "size": 2.57,
+    "noseDeg": 180,
+    "muzzle": [0, 1.93, -2.59],
+    "sizeNote": "do protivavionskog mitraljeza"
+  },
+  "nimrod": {
+    "name": "Nimród",
+    "kind": "lightTank",
+    "paint": "hungarianGreen",
+    "shell": "shell37",
+    "file": "tank/nimrod/model.glb",
+    "size": 2.8,
+    "noseDeg": 180,
+    "muzzle": [0, 2.09, -3.32]
+  },
+  "sdkfz-250-9": {
+    "name": "Sd.Kfz. 250/9",
+    "physicalModel": "sdkfz-250",
+    "kind": "armoredCar",
+    "paint": "dunkelgrau",
+    "shell": "cannon20",
+    "file": "vehicle/armored-car/sdkfz-250-9/model.glb",
+    "size": 2.08,
+    "noseDeg": 180,
+    "muzzle": [0.002, 1.8, -1.117]
+  },
+  "universal-carrier": {
+    "name": "Universal Carrier",
+    "kind": "armoredCar",
+    "paint": "oliveDrab",
+    "file": "vehicle/armored-car/universal-carrier/model.glb",
+    "size": 1.57,
+    "noseDeg": 180
+  },
+  "m5a1-half-track": {
+    "name": "M5A1 polugusenično",
+    "kind": "armoredCar",
+    "paint": "oliveDrab",
+    "file": "vehicle/armored-car/m5a1-half-track/model.glb",
+    "size": 2.26,
+    "noseDeg": 180,
+    "sizeNote": "visina M3, jer M5 nema svoju"
+  },
+  "humber-lrc": {
+    "name": "Humber LRC",
+    "kind": "armoredCar",
+    "paint": "oliveDrab",
+    "file": "vehicle/armored-car/humber-lrc/model.glb",
+    "size": 2.11,
+    "noseDeg": 180
+  },
+  "opel-maultier": {
+    "name": "Opel Maultier",
+    "kind": "truck",
+    "paint": "dunkelgrau",
+    "file": "vehicle/truck/opel-maultier/model.glb",
+    "size": 2.21,
+    "noseDeg": 180
+  },
+  "polski-fiat-621": {
+    "name": "Polski Fiat 621",
+    "kind": "truck",
+    "paint": "dunkelgrau",
+    "file": "vehicle/truck/polski-fiat-621/model.glb",
+    "size": 2.62,
+    "noseDeg": 0
+  }
 }

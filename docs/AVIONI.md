@@ -4,86 +4,12 @@
 
 Ovde su tipovi aviona koji su od aprila 1941. do maja 1945. leteli nad Jugoslavijom, kod bilo koje vojske. Samo oni mogu u nivoe, i po ovom spisku se proverava svaki novi model ([uvoz](../.agents/skills/game-asset-import/SKILL.md)). Za Aprilski rat izvor navodi raspored snaga, pa tip nije potvrđen za svaku borbu.
 
-| Avion | Proizvodnja | Vojske | Varijante | Gde i kada | Izvor |
-|---|---|---|---|---|---|
-| A-20 Boston | SAD | Sovjeti | | 244. bombarderska divizija 17. vazdušne armije, Beogradska operacija 1944 (B) ([3. ukrajinski front](#sovjetski-3-ukrajinski-front)) | [244. divizija](https://ru.wikipedia.org/wiki/244-я_бомбардировочная_авиационная_дивизия) |
-| Avia BH-33 | Čehoslovačka | Kraljevina, NDH | E | Aprilski rat; NDH protiv partizana | [Kraljevina][kv], [NDH][ndh] |
-| B-17 Flying Fortress | SAD | Amerikanci | G | Leskovac 1944; oboreni nad Srbijom | [Halijard][hal], [BAF][baf] |
-| B-24 Liberator | SAD | Amerikanci, Britanci | | Oboreni nad Srbijom 1944; britanski kod Zadra; američki na Visu 1944 | [Halijard][hal], [BAF][baf], [Vis](https://znaci.org/fotografija.php?br=12066) |
-| B-25 Mitchell | SAD | Amerikanci | | Aerodrom u Srbiji, januar 1945 | [foto](https://znaci.org/fotografija.php?br=5446) |
-| Bf 109 | Nemačka | Kraljevina, Nemci, NDH, Bugari | E u Aprilskom ratu; G i K kod NDH od 1944 | Aprilski rat; NDH 1944–1945; Bugari u Makedoniji 1944 | [Kraljevina][kv], [Osovina][osa], [NDH][ndh], [Bugari][bg] |
-| Bf 110 | Nemačka | Nemci, NDH | C u Aprilskom ratu; G-2 kod NDH | | [Osovina][osa], [NDH][ndh] |
-| Blenheim | Britanija | Kraljevina, NDH | I | | [Kraljevina][kv], [NDH][ndh] |
-| BR.20 | Italija | Italijani, NDH | | | [Osovina][osa], [NDH][ndh] |
-| Breguet 19 | Francuska, licenca u Kraljevu | Kraljevina, NDH, partizani | | Prebeg Čajavca partizanima, Kozara 1942 | [Kraljevina][kv], [NDH][ndh], [Kozara](ISTORIJA.md#kozara-majjul-1942) |
-| Bü 131 | Nemačka | NDH | | | [NDH][ndh] |
-| Bü 133 | Nemačka | NDH | | | [NDH][ndh] |
-| C-47 Dakota | SAD | Amerikanci, Britanci, Sovjeti | Dakota III | Halijard: Pranjani i Boljanić 1944; sovjetski odred uz BAF od juna 1944 | [Halijard][hal], [BAF][baf] |
-| C.200 | Italija | Italijani | | Aprilski rat | [Osovina][osa] |
-| C.202 | Italija | NDH | | | [NDH][ndh] |
-| C.205 | Italija | NDH | | | [NDH][ndh] |
-| Ca.135 | Italija | Mađari | bis | Aprilski rat | [Osovina][osa] |
-| Ca.311 | Italija | Italijani, NDH | M kod NDH | | [Osovina][osa], [NDH][ndh] |
-| CANT Z.1007 | Italija | Italijani, NDH | bis | | [Osovina][osa], [NDH][ndh] |
-| CR.42 | Italija | Italijani, Mađari, NDH | | | [Osovina][osa], [NDH][ndh] |
-| DFS 230 | Nemačka | Nemci | | Jedrilica, desant na Drvar, 25. 5. 1944 | [BK 0376](https://bandenkampf.blogspot.com/2018/10/bk0376.html) |
-| Do 16 Wal | Nemačka | Kraljevina | | Hidroavion, Aprilski rat | [Kraljevina][kv] |
-| Do 17 | Nemačka, licenca u Kraljevu | Kraljevina, Nemci, NDH, partizani | K kod Kraljevine; Z i P kod Nemaca | Bombardovanje Beograda, 6. 4. 1941; prebegli Do 17 NDH kod partizana u Glamoču, uništen 27. 11. 1943 | [Kraljevina][kv], [Osovina][osa], [NDH][ndh], [BK 0145](https://bandenkampf.blogspot.com/2016/03/bk0145.html), [ASN](https://aviation-safety.net/wikibase/177027), [foto][zpa] |
-| Do 22 | Nemačka | Kraljevina | K | Hidroavion; osam je odletelo u Egipat | [Kraljevina][kv] |
-| Fi 156 Storch | Nemačka | Kraljevina, Nemci, NDH | | Izviđač i veza SS divizije Prinz Eugen, Hercegovina 1943–1944 | [Kraljevina][kv], [NDH][ndh], [BK 0278](https://bandenkampf.blogspot.com/2017/10/bk0278.html), [BK 0279](https://bandenkampf.blogspot.com/2017/10/bk0279.html) |
-| Fi 167 | Nemačka | NDH | | Torpedni bombarder | [NDH][ndh] |
-| Fizir FP-2 | Jugoslavija | NDH | | | [NDH][ndh] |
-| Fury II | Britanija | Kraljevina, NDH | | | [Kraljevina][kv], [NDH][ndh] |
-| G.50 | Italija | Italijani, NDH | | Iz Albanije u Aprilskom ratu | [Osovina][osa], [NDH][ndh] |
-| Halifax | Britanija | Britanci | | Uništen na zemlji kod Grabovnice, 31. 12. 1944 | [vazdušni rat][vr] |
-| He 70 | Nemačka | Mađari | | Izviđač, Aprilski rat | [Osovina][osa] |
-| He 111 | Nemačka | Nemci | H | Aprilski rat, iz Austrije; Aerodrom Podgorica, 22. 5. 1943 | [Osovina][osa], [BK 0252](https://bandenkampf.blogspot.com/2017/09/bk0252.html), [BK 0145](https://bandenkampf.blogspot.com/2016/03/bk0145.html) |
-| Hs 123 | Nemačka | Nemci | A | Aprilski rat, iz Bugarske | [Osovina][osa] |
-| Hs 126 | Nemačka | Nemci | | Vukao jedrilice, desant na Drvar 1944; kod SS divizije Prinz Eugen, 1942–1943 | [Drvar][drv], [BK 0137](https://bandenkampf.blogspot.com/2016/02/bk0137.html) |
-| Hurricane | Britanija, licenca u Zemunu | Kraljevina, partizani, Britanci | I u Aprilskom ratu; IIC i IV kod 351. i 352. eskadrile | Partizani sa Visa i iz Zemunika 1944–1945 | [Kraljevina][kv], [351.][e351], [352.][e352], [BAF][baf] |
-| IK-2 | Jugoslavija | Kraljevina, NDH | | | [Kraljevina][kv], [NDH][ndh] |
-| IK-3 | Jugoslavija | Kraljevina | | Odbrana Beograda 1941 | [Kraljevina][kv] |
-| Il-2 | SSSR | Sovjeti, partizani | | Sovjetske jurišne divizije od Beogradske operacije do maja 1945 ([3. ukrajinski front](#sovjetski-3-ukrajinski-front)); partizanska jurišna divizija od januara 1945 | [JRV][jrv], [Vitrukova grupa][vit] |
-| Jak-1 | SSSR | Sovjeti, partizani | | Vitrukova grupa, 1944–1945 ([3. ukrajinski front](#sovjetski-3-ukrajinski-front)); 111. lovački puk, Kupusina kod Sombora, maj 1945 | [foto](https://znaci.org/fotografija.php?br=16333), [Vitrukova grupa][vit] |
-| Jak-3 | SSSR | Sovjeti, partizani | | Vitrukova grupa i 288. lovačka divizija, Niš 1944 ([3. ukrajinski front](#sovjetski-3-ukrajinski-front)); oprema partizana, kraj rata | [JRV][jrv], [Vitrukova grupa][vit] |
-| Jak-7 | SSSR | Sovjeti, partizani | | Vitrukova grupa, 1944–1945 ([3. ukrajinski front](#sovjetski-3-ukrajinski-front)); oprema partizana, kraj rata | [JRV][jrv], [Vitrukova grupa][vit] |
-| Jak-9 | SSSR | Sovjeti, partizani | T | 288. lovačka divizija, aerodrom Niš, novembar 1944 (B) ([3. ukrajinski front](#sovjetski-3-ukrajinski-front)); oprema partizana, kraj rata | [JRV][jrv], [Niški incident](https://en.wikipedia.org/wiki/Ni%C5%A1_incident) |
-| Ju 52 | Nemačka | Nemci, NDH | | Aprilski rat; desant na Drvar 1944; 4. transportna eskadra, iz Petrovgrada na Drvar, 25. 5. 1944 | [Osovina][osa], [Drvar][drv], [NDH][ndh], [BK 0244](https://bandenkampf.blogspot.com/2017/08/bk0244.html), [BK 0376](https://bandenkampf.blogspot.com/2018/10/bk0376.html) |
-| Ju 86 | Nemačka | Mađari | | Aprilski rat | [Osovina][osa] |
-| Ju 87 | Nemačka | Nemci, Italijani, NDH, Bugari | B i R 1941; D kod NDH | Aprilski rat; Drvar 1944; Bugari u Makedoniji 1944; StG 3 nad Bosnom u operaciji Weiss 1943; Kotor, septembar 1943; Ju 87 D 151. jurišne eskadre u Crnoj Gori, oktobar 1943; Bileća, maj 1943 | [Osovina][osa], [Drvar][drv], [NDH][ndh], [Bugari][bg], [BK 0338](https://bandenkampf.blogspot.com/2018/05/bk0338.html), [BK 0256](https://bandenkampf.blogspot.com/2017/09/bk0256.html), [BK 0144](https://bandenkampf.blogspot.com/2016/03/bk0144.html), [BK 0369](https://bandenkampf.blogspot.com/2018/10/bk0369.html) |
-| Ju 88 | Nemačka | Nemci | A i D | Aprilski rat | [Osovina][osa] |
-| La-5 | SSSR | Sovjeti | FN | 295. lovačka divizija, 164. puk, Beogradska operacija 1944 (B) ([3. ukrajinski front](#sovjetski-3-ukrajinski-front)) | [164. puk](https://www.armedconflicts.com/164-IAP-t23204), [295. divizija](https://ru.wikipedia.org/wiki/295-я_истребительная_авиационная_дивизия) |
-| MS.406 | Francuska | NDH | | | [NDH][ndh] |
-| P-38 Lightning | SAD | Amerikanci | | Pratnja Halijarda, 16 aviona 27. 12. 1944 | [Halijard][hal] |
-| P-40 Warhawk | SAD | Amerikanci | F | Oboren kod Višića (Čapljina), 13. 11. 1943 | [BK 0152](https://bandenkampf.blogspot.com/2016/04/bk0152.html) |
-| P-51 Mustang | SAD | Amerikanci | | Pratnja Halijarda | [Halijard][hal] |
-| Po-2 (U-2) | SSSR | Partizani, Sovjeti | | Eskadrila za vezu na Visu 1944; 13 u sovjetskoj Vitrukovoj grupi ([3. ukrajinski front](#sovjetski-3-ukrajinski-front)) | [foto](https://znaci.org/fotografija.php?br=5227), [hronologija][zpa] |
-| Potez 25 | Francuska, licenca Ikarus | Kraljevina, NDH, partizani | | Prebeg Kluza partizanima, Kozara 1942 | [Kraljevina][kv], [NDH][ndh], [Franjo Kluz](https://en.wikipedia.org/wiki/Franjo_Kluz) |
-| Potez 630 | Francuska | Kraljevina | | Dva lovca | [Kraljevina][kv] |
-| PVT | Jugoslavija | NDH | | Laki napadač | [NDH][ndh] |
-| R-100 | Jugoslavija | NDH | | Poslednji napad NDH, maj 1945 | [NDH][ndh] |
-| Ro.37 | Italija | Italijani | bis | Izviđač, Aprilski rat | [Osovina][osa] |
-| SIM-XIV-H | Jugoslavija | Kraljevina | | Hidroavion | [Kraljevina][kv] |
-| SM.75 | Italija | Mađari | | Prevezao padobrance, Aprilski rat | [Osovina][osa] |
-| SM.79 | Italija | Kraljevina, Italijani, NDH | K kod Kraljevine | | [Kraljevina][kv], [Osovina][osa], [NDH][ndh] |
-| SM.82 | Italija | NDH | | Transport | [NDH][ndh] |
-| Spitfire | Britanija | Partizani, Britanci | Vb, Vc i IX kod 352. eskadrile | Sa Visa od avgusta 1944 | [352.][e352], [BAF][baf] |
+Avioni, njihove vojske, varijante, mesta, vreme i izvori su zapisi u [aircraft](../data/theatre/aircraft.json), a ljudima ih kao tabelu prikazuje [enciklopedija](../pages/enciklopedija.html), gde svaki tip koji ima model vodi na njega u katalogu.
 
 Vojske su Kraljevsko vazduhoplovstvo, Luftwaffe, Regia Aeronautica, mađarsko, bugarsko, vazduhoplovstvo NDH, partizansko sa 351. i 352. eskadrilom RAF-a, Balkansko vazduhoplovstvo RAF-a (BAF), 15. vazduhoplovna armija SAD i sovjetski odred. Avion bez mesta i vremena kod Kraljevine je iz Aprilskog rata, a kod NDH iz borbi protiv partizana u Hrvatskoj i Bosni, 1941–1945.
 
 Spitfire Mk IV nije bio serijski lovac: tu oznaku je nosio jedini prototip sa motorom Griffon, DP845, koji je prvi put poleteo 27. 11. 1941. Oznaka je zatim promenjena u Mk XX, da se ne meša sa izviđačkim PR Mk IV, a u aprilu 1942. u Mk XII ([Vikipedija](https://en.wikipedia.org/wiki/Supermarine_Spitfire_(Griffon-powered_variants)), [Secret Projects](https://www.secretprojects.co.uk/threads/clarification-wanted-regarding-spitfire-marks-iv-12-xx-23.32790/)). Izvori se slažu oko DP845 i Mk XII, a razilaze oko toga da li je Mk XX bio DP845 ili drugi prototip DP851. Nenaoružani PR Mk IV leteo je na Mediteranu, ali nad Jugoslavijom nije potvrđen.
 
-[kv]: https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force
-[osa]: https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis
-[ndh]: https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia
-[bg]: https://migflug.com/air-forces/bulgarian-air-force/combat-record/
-[hal]: https://en.wikipedia.org/wiki/Operation_Halyard
-[baf]: https://en.wikipedia.org/wiki/Balkan_Air_Force
-[vr]: https://en.wikipedia.org/wiki/Air_warfare_in_Yugoslavia_(1941%E2%80%931945)
-[drv]: https://en.wikipedia.org/wiki/Operation_R%C3%B6sselsprung_(1944)
-[e351]: https://en.wikipedia.org/wiki/No._351_Squadron_RAF
-[e352]: https://en.wikipedia.org/wiki/No._352_Squadron_RAF
-[jrv]: https://en.wikipedia.org/wiki/Yugoslav_Air_Force
 [zpa]: https://znaci.org/odrednica.php?slug=partizanska-avijacija
 [vit]: https://ru.wikipedia.org/wiki/Авиагруппа_генерал-майора_Витрука
 
@@ -117,40 +43,8 @@ Iz hronologije iste odrednice: lovačka divizija (111, 112. i 113. puk na Jakovi
 
 ## Naoružanje 3D aviona
 
-Oružje koje puca napred i bombe svakog tipa 3D aviona, po varijanti koju pokazuje model ili zapis u [statistikama](../data/modelStatistics.json). Kod: [ww2Aircraft](../data/ww2Aircraft.json), [Spitfire](../core3d/aircraft/derived/Spitfire.js), [Messerschmitt](../core3d/aircraft/derived/Messerschmitt.js). Brzina paljbe, brzina zrna i izvori po oružju su u [weaponStatistics](../data/weaponStatistics.json), a prikazani su na `/pages/statistike.html`.
+Oružje koje puca napred i bombe svakog tipa 3D aviona, po varijanti koju pokazuje model ili zapis u [statistikama](../data/modelStatistics.json). Kod: [ww2Aircraft](../data/ww2Aircraft.json), [Spitfire](../core3d/aircraft/derived/Spitfire.js), [Messerschmitt](../core3d/aircraft/derived/Messerschmitt.js). Brzina paljbe, brzina zrna i izvori po oružju su u [weaponStatistics](../data/weaponStatistics.json), a prikazani su na `/pages/enciklopedija.html`.
 
 Tačke pucanja su izmerene na modelu: gde model ima cev, uzeta je njena usta. Gde je nema, tačka je na mestu oružja na pravom avionu (poklopac motora, glavčina elise, napadna ivica krila, nos), pa je procenjena. Sva oružja pucaju zajedno, svako svojom brzinom, dok ne potroši svoju municiju. Šteta pogotka zavisi od vrste: mitraljez 7,62–7,92 mm kao pešadijski, 12,7–13 mm 100 (procena), top 20–23 mm kao 20 mm, a top 30 mm kao granata 37 mm ([durability](../core/gameplay/durability.js)).
 
-Municija je po cevi. „p“ znači procenjeno; ostalo je iz izvora ispod.
-
-| Avion | Varijanta | Napred | Bombe |
-|---|---|---|---|
-| Bf 109 | E-3 | 2 × MG 17 na poklopcu motora (1.000 p), 2 × MG FF u krilima (60 p) | nema |
-| Bf 109 | K-4 | 2 × MG 131 na poklopcu (300), MK 108 kroz glavčinu (65), 2 × MG 151/20 u gondolama ispod krila (135) | nema; gondole i bomba su odvojeni kompleti |
-| Bf 109 | G-6 | 2 × MG 131 na poklopcu (300 p), MG 151/20 kroz glavčinu (200 p) | 1 × SC 250 |
-| Fw 190 | A-5 | 2 × MG 17 na poklopcu (900 p), 2 × MG 151/20 u korenu krila (250), 2 × MG FF/M u krilima (90 p) | 1 ispod trupa |
-| Bf 110 | G-2 | 4 × MG 17 u nosu (1.000), 2 × MG 151/20 ispod nosa (300 p) | 2 × SC 250 p |
-| Ju 87 | D-3 | 2 × MG 17 u krilima, van stajnog trapa (500 p) | 5: SC 250 i 4 × SC 50 |
-| Ju 88 | A-4 | 2 × MG 81J posade, u vetrobranu i gondoli, pucaju napred (1.000) | 4 spolja |
-| Do 17 | Z-2 | 2 × MG 15 posade, u vetrobranu i ostakljenom nosu, pucaju napred (375 p, pet doboša) | 4 × SC 250 |
-| He 111 | H-6 | MG FF posade u nosu (180 p) | 8 × SC 250 |
-| He 70 | F-2 | nema | 6 × 50 kg |
-| Hs 123 | A-1 | 2 × MG 17 u nosu (500) | 4 × SC 50 |
-| Potez 25 | jugoslovenski, licenca Ikarus | 2 × Vickers 7,7 napred (500); Lewis pozadi igra ne gađa | 200 kg, kao 4 × 50 kg |
-| Hs 129 | B-2 | 2 × MG 17 (500 p) i 2 × MG 151/20 (125 p) sa strana trupa | 4 × SC 50 |
-| Fieseler Storch | C-2 | nema | nema |
-| Fiat G.50 | bis | 2 × Breda-SAFAT 12,7 na poklopcu (150) | 2 p |
-| Spitfire | Mk Vc, 352. (jugoslovenska) eskadrila | 2 × Hispano u krilima, gde model ima cevi (120), 4 × Browning .303 spolja od njih (350) | 2 × 250 lb |
-| Spitfire | Mk IV, prototip sa Griffonom; nije se borio | 4 × Hispano na cevima modela (120) | nema |
-| Spitfire | Mk XVI, krilo E; nad Jugoslavijom nije potvrđen | 2 × Hispano na dužim cevima modela (120), 2 × Browning .50 spolja od njih (250) | 3: 500 lb i 2 × 250 lb |
-| P-51 Mustang | D | 6 × AN/M2 .50 u krilima (380 unutrašnji, 270 ostali) | 2 |
-| P-47 Thunderbolt | D | 8 × M2 .50 u krilima (425), mesto procenjeno | 3: 2 × 1.000 lb pod krilima i 500 lb pod trupom |
-| P-38 Lightning | L | 4 × AN/M2 .50 (500) i Hispano M2 (150) u nosu | 2 |
-| B-25 | J sa staklenim nosom | 2 × .50 u nosu (300 p), 4 × .50 u paketima uz kabinu (400 p) | 6 × 500 lb |
-| Jak-9 | osnovni | ShVAK kroz glavčinu (120), UBS na poklopcu (200) | nema |
-| La-5 | FN | 2 × ShVAK na poklopcu motora (170; neki izvori 200, kasnije serije) | nema |
-| Il-2 | 1943 | 2 × VJa-23 (150) i 2 × ŠKAS (750) u krilima | 4 × FAB-100; rakete se ne ispaljuju |
-
-Izvori: stranice Vikipedije za svaki avion ([Bf 109 varijante](https://en.wikipedia.org/wiki/Messerschmitt_Bf_109_variants), [Fw 190](https://en.wikipedia.org/wiki/Focke-Wulf_Fw_190), [Bf 110](https://en.wikipedia.org/wiki/Messerschmitt_Bf_110), [Ju 87](https://en.wikipedia.org/wiki/Junkers_Ju_87), [Ju 88](https://en.wikipedia.org/wiki/Junkers_Ju_88), [He 111](https://en.wikipedia.org/wiki/Heinkel_He_111), [Do 17](https://en.wikipedia.org/wiki/Dornier_Do_17), [He 70](https://en.wikipedia.org/wiki/Heinkel_He_70), [Hs 123](https://en.wikipedia.org/wiki/Henschel_Hs_123), [Potez 25](https://en.wikipedia.org/wiki/Potez_25), [Hs 129](https://en.wikipedia.org/wiki/Henschel_Hs_129), [Storch](https://en.wikipedia.org/wiki/Fieseler_Fi_156_Storch), [G.50](https://en.wikipedia.org/wiki/Fiat_G.50_Freccia), [Spitfire](https://en.wikipedia.org/wiki/Supermarine_Spitfire_(early_Merlin-powered_variants)), [352. eskadrila](https://en.wikipedia.org/wiki/No._352_Squadron_RAF), [P-51](https://en.wikipedia.org/wiki/North_American_P-51_Mustang), [P-47](https://en.wikipedia.org/wiki/Republic_P-47_Thunderbolt), [P-38](https://en.wikipedia.org/wiki/Lockheed_P-38_Lightning), [B-25](https://en.wikipedia.org/wiki/North_American_B-25_Mitchell), [Jak-9](https://en.wikipedia.org/wiki/Yakovlev_Yak-9), [Il-2](https://en.wikipedia.org/wiki/Ilyushin_Il-2)).
-
-Nesigurno: Potez 25 ima u infoboksu dva Vickersa, a broj metaka nije nađen, pa je uzeto 500 kao kod Hs 123; 352. eskadrila je bacala bombe po fotografiji, bez zapisa o teretu; teret G.50 bis nije nađen; za K-4 izvori daju bombu od 250 ili 500 kg.
+Varijanta, oružje koje puca napred sa municijom po cevi i bombe svakog tipa su polja `variant`, `forwardGuns` i `bombLoad` njegovog zapisa, sa izvorom `armamentSource`, a nesigurnosti su u `note`; [enciklopedija](../pages/enciklopedija.html) ih prikazuju u tabeli aviona, gde „p“ znači procenjeno.

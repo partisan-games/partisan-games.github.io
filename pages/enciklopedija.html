@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Statistike</title>
+  <title>Enciklopedija</title>
   <link rel="icon" href="data:,">
   <style>
     body { margin: 0; padding: 24px; background: #1d1f1a; color: #ddd; font: 15px/1.5 system-ui, sans-serif; }
@@ -11,12 +11,14 @@
     a { color: #e4c86c; }
     h1 { margin: 12px 0 4px; font-size: 24px; }
     header p { margin: 0 0 24px; color: #aaa; }
+    h1 + h2, nav + h1 { margin-top: 32px; }
     h2 { margin: 32px 0 8px; font-size: 19px; color: #e4c86c; }
     .scroll { overflow-x: auto; }
     table { border-collapse: collapse; font-size: 14px; }
     th, td { padding: 6px 10px; border-bottom: 1px solid #3a3d34; text-align: left; vertical-align: top; }
     th { color: #999; font-weight: 600; }
-    td:last-child { min-width: 240px; color: #bbb; }
+    td { min-width: 90px; }
+    .model { display: block; font-size: 13px; }
     @media (max-width: 560px) { body { padding: 16px; } }
   </style>
 </head>
@@ -24,15 +26,15 @@
   <main>
     <header>
       <a href="/">← Početna</a>
-      <h1>Statistike</h1>
-      <p>Stvarni podaci koje igre koriste, sa izvorima, prikazani iz koda. Menjaju se na jednom mestu,
-        u <code>data/weaponStatistics.json</code>; pravila su u <code>docs/STATISTIKE.md</code>.</p>
+      <h1>Enciklopedija</h1>
+      <p>Naoružanje i vozila koja su od aprila 1941. do maja 1945. bila na tlu Jugoslavije, kod bilo koje vojske, i stvarne karakteristike
+        mašina i oružja iz kojih igre izvode svoje vrednosti. Svaki model vodi u katalog; podaci se menjaju u <code>data/</code>.</p>
     </header>
-    <div id="statistics" class="scroll"></div>
+    <div id="encyclopedia" class="scroll"></div>
   </main>
   <script type="module">
-    import renderStatistics from '/pages/statistike.js'
-    renderStatistics(document.getElementById('statistics'))
+    import renderEncyclopedia from '/pages/enciklopedija.js'
+    renderEncyclopedia(document.getElementById('encyclopedia'))
   </script>
 </body>
 </html>

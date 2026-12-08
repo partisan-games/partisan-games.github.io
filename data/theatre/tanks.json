@@ -1,0 +1,257 @@
+[
+  {
+    "name": "Hotchkiss H35",
+    "country": "Francuska",
+    "armies": ["Nemci", "partizani", "četnici"],
+    "whereWhen": "Nemci protiv ustanika od 1941, 202. oklopni bataljon do 1944, 7. SS divizija na Neretvi 1943 ([foto](https://znaci.org/fotografija.php?br=14461)); partizani u zapadnoj Srbiji i kod Kraljeva 1941 ([foto](https://znaci.org/fotografija.php?br=14659)), četnici su dobili dva",
+    "sources": "[Pokret otpora](https://tanks-encyclopedia.com/ww2/yugoslav-resistance/), [NDH](https://tanks-encyclopedia.com/ww2/croatia/), [znaci.org](https://znaci.org/odrednica.php?slug=tenkovi-u-jugoslaviji-u-drugom-svetskom-ratu)",
+    "models": ["3d/tenkovi/hotchkiss-h35", "2d/tenkovi/hotchkiss"]
+  },
+  {
+    "name": "Hotchkiss H39",
+    "country": "Francuska",
+    "armies": ["Nemci", "NDH", "partizani", "četnici"],
+    "whereWhen": "Nemci protiv ustanika od 1941, 202. oklopni bataljon do 1944, 7. SS divizija na Neretvi 1943 ([foto](https://znaci.org/fotografija.php?br=14461)); NDH; partizani u zapadnoj Srbiji i kod Kraljeva 1941 ([foto](https://znaci.org/fotografija.php?br=14659)), četnici su dobili dva; Prinz Eugen u Splitu, 27. 9. 1943; 202. bataljon kod Knina, 9. 9. 1943, i između Stoca i Bileće, maj 1943; partizanski sa crvenom zvezdom u Erdeviku, mart 1945",
+    "sources": "[Pokret otpora](https://tanks-encyclopedia.com/ww2/yugoslav-resistance/), [NDH](https://tanks-encyclopedia.com/ww2/croatia/), [znaci.org](https://znaci.org/odrednica.php?slug=tenkovi-u-jugoslaviji-u-drugom-svetskom-ratu), [BK 0115](https://bandenkampf.blogspot.com/2015/12/bk0115.html), [BK 0448](https://bandenkampf.blogspot.com/2019/10/bk0448.html), [BK 0210](https://bandenkampf.blogspot.com/2017/03/bk0210.html), [BK 0399](https://bandenkampf.blogspot.com/2018/12/bk0399.html), [BK 0444](https://bandenkampf.blogspot.com/2019/08/bk0444.html)"
+  },
+  {
+    "name": "ISU-122",
+    "country": "SSSR",
+    "armies": ["Sovjeti"],
+    "whereWhen": "Baterija od 7 u 4. gardijskom mehanizovanom korpusu, uz 36. gardijsku tenkovsku brigadu, marš na Beograd, oktobar 1944 ([3. ukrajinski front](/docs/TENKOVI.md#sovjetski-3-ukrajinski-front))",
+    "sources": "[Beogradska operacija](http://www.promacedonia.org/bo/index.htm)",
+    "models": ["3d/tenkovi/isu-122"]
+  },
+  {
+    "name": "ISU-152",
+    "country": "SSSR",
+    "armies": ["Sovjeti"],
+    "whereWhen": "17 u 366. gardijskom teškom samohodnom puku 57. armije, Beogradska operacija 1944 ([3. ukrajinski front](/docs/TENKOVI.md#sovjetski-3-ukrajinski-front))",
+    "sources": "[Beogradska operacija](http://www.promacedonia.org/bo/index.htm)",
+    "models": ["3d/tenkovi/isu-152"]
+  },
+  {
+    "name": "Jagdpanzer 38(t)",
+    "country": "Češka, pod Nemcima",
+    "armies": ["Nemci", "partizani"],
+    "whereWhen": "Malo, kraj rata; partizanski 16. vojvođanske divizije u Baranji; partizanski sa tri prstena pogodaka u Celju, maj 1945",
+    "sources": "[nemački plen partizana](https://tanks-encyclopedia.com/category/ww2-yugoslav-partisan-armor-of-german-origin/), [Pokret otpora](https://tanks-encyclopedia.com/ww2/yugoslav-resistance/), [BK 0184](https://bandenkampf.blogspot.com/2016/08/bk0184.html)",
+    "models": ["3d/tenkovi/jagdpanzer-38-t"]
+  },
+  {
+    "name": "Kleiner Panzerbefehlswagen (Sd.Kfz. 265)",
+    "country": "Nemačka",
+    "armies": ["Nemci"],
+    "whereWhen": "11. oklopna divizija, Caribrod–Niš–Beograd, april 1941",
+    "sources": "[BK 0141](https://bandenkampf.blogspot.com/2016/03/bk0141.html)"
+  },
+  {
+    "name": "L3 (CV.33/35)",
+    "country": "Italija",
+    "armies": ["Italijani", "NDH", "partizani"],
+    "whereWhen": "Okupacija 1941–1943: Crna Gora, Hercegovina, Lika, Dalmacija, Slovenija; parada u Gospiću 1943 ([foto](https://znaci.org/fotografija.php?br=11505)), uništene L3 divizije Murge na Neretvi ([foto](https://znaci.org/fotografija.php?br=8157)); NDH: Crna legija kod Donjeg Vakufa 1942 ([foto](https://znaci.org/fotografija.php?br=16291)), sa Nemcima između Gornjeg Vakufa i Jajca 1942 ([foto](https://znaci.org/fotografija.php?br=15086)); partizani od 1941, tenkovski bataljon u Otočcu ([foto](https://znaci.org/fotografija.php?br=16316)), 1. proleterska divizija kod Livna ([foto](https://znaci.org/fotografija.php?br=5145)) i Kupresa ([foto](https://znaci.org/fotografija.php?br=9049)); divizija Marche u Dubrovniku, 10. 9. 1943; italijanski tenkisti na strani Osovine kod Šibenika, oktobar 1943",
+    "sources": "[Pokret otpora](https://tanks-encyclopedia.com/ww2/yugoslav-resistance/), [NDH](https://tanks-encyclopedia.com/ww2/croatia/), [italijanski plen partizana](https://tanks-encyclopedia.com/category/ww2-yugoslav-partisan-armor-of-italian-origin/), [znaci.org](https://znaci.org/odrednica.php?slug=tenkovi-u-jugoslaviji-u-drugom-svetskom-ratu), [BK 0180](https://bandenkampf.blogspot.com/2016/07/bk0180.html), [BK 0392](https://bandenkampf.blogspot.com/2018/11/bk0392.html)",
+    "models": ["3d/tenkovi/l3"]
+  },
+  {
+    "name": "L6/40",
+    "country": "Italija",
+    "armies": ["Italijani", "Nemci", "NDH", "partizani"],
+    "whereWhen": "Okupacija 1941–1943; kod partizana najviše posle kapitulacije Italije 1943; kod Šibenika, oktobar 1943; nemačka 13. policijska tenkovska četa u Kočevju, 12. 12. 1943",
+    "sources": "[Pokret otpora](https://tanks-encyclopedia.com/ww2/yugoslav-resistance/), [NDH](https://tanks-encyclopedia.com/ww2/croatia/), [italijanski plen partizana](https://tanks-encyclopedia.com/category/ww2-yugoslav-partisan-armor-of-italian-origin/), [BK 0392](https://bandenkampf.blogspot.com/2018/11/bk0392.html), [BK 0353](https://bandenkampf.blogspot.com/2018/08/bk0353.html)",
+    "models": ["3d/tenkovi/l6-40"]
+  },
+  {
+    "name": "M13/40",
+    "country": "Italija",
+    "armies": ["Italijani"],
+    "whereWhen": "Samo Aprilski rat, divizija Littorio kod Rijeke",
+    "sources": "[Pokret otpora](https://tanks-encyclopedia.com/ww2/yugoslav-resistance/)"
+  },
+  {
+    "name": "M15/42",
+    "country": "Italija",
+    "armies": ["Nemci", "partizani"],
+    "whereWhen": "Nemci u Srbiji, Sremu, Beogradu i Bosni 1944–1945 (202. i 12. oklopni bataljon); partizani kod Niša 1944. i u Sloveniji 1945",
+    "sources": "[M15/42](https://tanks-encyclopedia.com/panzerkampfwagen-m15-42-738i/)",
+    "models": ["2d/tenkovi/m15-42"]
+  },
+  {
+    "name": "M3A1/M3A3 Stuart",
+    "country": "SAD",
+    "armies": ["Partizani"],
+    "whereWhen": "1. tenkovska brigada 1944–1945, do Trsta; neki sa topom PaK 40; M3A3 XXIX hercegovačke divizije u Nevesinju, februar 1945",
+    "sources": "[Pokret otpora](https://tanks-encyclopedia.com/ww2/yugoslav-resistance/), [BK 0160](https://bandenkampf.blogspot.com/2016/05/bk0160.html)",
+    "models": ["3d/tenkovi/stuart-sa-pak-40", "3d/tenkovi/stuart-sa-flakom"]
+  },
+  {
+    "name": "M7 Priest",
+    "country": "SAD",
+    "armies": ["Partizani"],
+    "whereWhen": "Proleće 1945; partizani su ga zvali „Šerman”",
+    "sources": "[Pokret otpora](https://tanks-encyclopedia.com/ww2/yugoslav-resistance/)"
+  },
+  {
+    "name": "M8 HMC",
+    "country": "SAD",
+    "armies": ["Partizani"],
+    "whereWhen": "Proleće 1945",
+    "sources": "[Pokret otpora](https://tanks-encyclopedia.com/ww2/yugoslav-resistance/)"
+  },
+  {
+    "name": "Panzer 35(t)",
+    "country": "Čehoslovačka",
+    "armies": ["Bugari"],
+    "whereWhen": "Niška, kosovska i kumanovska operacija, oktobar–novembar 1944",
+    "sources": "[Niška operacija](https://en.wikipedia.org/wiki/Ni%C5%A1_operation), [Bugarska](https://tanks-encyclopedia.com/ww2/bulgaria/)"
+  },
+  {
+    "name": "Panzer 38(t)",
+    "country": "Čehoslovačka",
+    "armies": ["Nemci", "Bugari"],
+    "whereWhen": "Aprilski rat, oko 125 u 8. oklopnoj diviziji iz Mađarske, 7 izgubljeno; posle Nemci uglavnom uz oklopne vozove; Bugari 1944",
+    "sources": "[8. oklopna divizija](https://military-history.fandom.com/wiki/8th_Panzer_Division_(Wehrmacht)), [M15/42](https://tanks-encyclopedia.com/panzerkampfwagen-m15-42-738i/), [Niška operacija](https://en.wikipedia.org/wiki/Ni%C5%A1_operation), [Bugarska](https://tanks-encyclopedia.com/ww2/bulgaria/)",
+    "models": ["3d/tenkovi/panzer-38-t"]
+  },
+  {
+    "name": "Panzer I",
+    "country": "Nemačka",
+    "armies": ["NDH"],
+    "whereWhen": "1941–1945",
+    "sources": "[NDH](https://tanks-encyclopedia.com/ww2/croatia/)",
+    "models": ["3d/tenkovi/panzer-i", "3d/tenkovi/panzer-i-ausf-a"]
+  },
+  {
+    "name": "Panzer II",
+    "country": "Nemačka",
+    "armies": ["Nemci"],
+    "whereWhen": "Oklopna kolona Grupe armija E, septembar 1944, iz Grčke preko Makedonije i Srbije ka Sremskom frontu ([foto](https://commons.wikimedia.org/wiki/File:Breakthrough_of_Army_Group_E_from_Greece.jpg)); 11. oklopna divizija kod Topole, 11. 4. 1941",
+    "sources": "[Commons](https://commons.wikimedia.org/wiki/File:Breakthrough_of_Army_Group_E_from_Greece.jpg), [BK 0110](https://bandenkampf.blogspot.com/2015/12/bk0110.html)",
+    "models": ["3d/tenkovi/panzer-ii", "3d/tenkovi/panzer-ii-lowpoly", "3d/tenkovi/panzer-ii-lowpoly-2"]
+  },
+  {
+    "name": "Panzer III",
+    "country": "Nemačka",
+    "armies": ["Nemci"],
+    "whereWhen": "Aprilski rat, sa Panzerom IV oko 400 tenkova; kolona Grupe armija E 1944 ([foto](https://commons.wikimedia.org/wiki/File:Breakthrough_of_Army_Group_E_from_Greece.jpg))",
+    "sources": "[Kraljevina](https://tanks-encyclopedia.com/ww2/yugoslavia/), [Commons](https://commons.wikimedia.org/wiki/File:Breakthrough_of_Army_Group_E_from_Greece.jpg)",
+    "models": ["3d/tenkovi/panzer-iii", "3d/tenkovi/panzer-iii-teski", "3d/tenkovi/panzer-iii-lowpoly", "3d/tenkovi/panzer-iii-ausf-e", "2d/tenkovi/panzer-iii", "3d/tenkovi/panzer-iii-l", "3d/tenkovi/panzer-iii-n"]
+  },
+  {
+    "name": "Panzer IV",
+    "country": "Nemačka",
+    "armies": ["Nemci", "Bugari"],
+    "whereWhen": "Aprilski rat, i kod 11. oklopne divizije; Bugari 1944; 11. oklopna divizija od Caribroda do Beograda, april 1941; 13. policijska tenkovska četa u Kočevju, 12. 12. 1943",
+    "sources": "[Kraljevina](https://tanks-encyclopedia.com/ww2/yugoslavia/), [11. oklopna divizija](https://en.wikipedia.org/wiki/11th_Panzer_Division), [Niška operacija](https://en.wikipedia.org/wiki/Ni%C5%A1_operation), [BK 0080](https://bandenkampf.blogspot.com/2015/11/bk0080.html), [BK 0120](https://bandenkampf.blogspot.com/2015/12/bk0120.html), [BK 0232](https://bandenkampf.blogspot.com/2017/07/bk0232.html), [BK 0377](https://bandenkampf.blogspot.com/2018/10/bk0377.html)",
+    "models": ["3d/tenkovi/panzer-iv", "3d/tenkovi/panzer-iv-g"]
+  },
+  {
+    "name": "Renault FT",
+    "country": "Francuska",
+    "armies": ["Kraljevina", "NDH"],
+    "whereWhen": "Aprilski rat; posle toga kod NDH i na oklopnim vozovima",
+    "sources": "[Kraljevina](https://tanks-encyclopedia.com/ww2/yugoslavia/), [NDH](https://tanks-encyclopedia.com/ww2/croatia/)",
+    "models": ["3d/tenkovi/renault-ft"]
+  },
+  {
+    "name": "Renault R35",
+    "country": "Francuska",
+    "armies": ["Kraljevina", "Nemci", "NDH", "partizani"],
+    "whereWhen": "Aprilski rat; Nemci protiv ustanika od 1941, uništen kod Konjica 1943 ([foto](https://znaci.org/fotografija.php?br=16310)); partizani 1941",
+    "sources": "[Kraljevina](https://tanks-encyclopedia.com/ww2/yugoslavia/), [Pokret otpora](https://tanks-encyclopedia.com/ww2/yugoslav-resistance/), [NDH](https://tanks-encyclopedia.com/ww2/croatia/)",
+    "models": ["3d/tenkovi/renault-r35"]
+  },
+  {
+    "name": "Semovente 75/18",
+    "country": "Italija",
+    "armies": ["Nemci"],
+    "whereWhen": "Srbija, Srem, Beograd i Bosna 1944–1945",
+    "sources": "[M15/42](https://tanks-encyclopedia.com/panzerkampfwagen-m15-42-738i/)"
+  },
+  {
+    "name": "Semovente L40 da 47/32",
+    "country": "Italija",
+    "armies": ["Italijani", "NDH", "partizani"],
+    "whereWhen": "Okupacija 1941–1943; kod partizana posle kapitulacije Italije",
+    "sources": "[Pokret otpora](https://tanks-encyclopedia.com/ww2/yugoslav-resistance/), [NDH](https://tanks-encyclopedia.com/ww2/croatia/), [italijanski plen partizana](https://tanks-encyclopedia.com/category/ww2-yugoslav-partisan-armor-of-italian-origin/)",
+    "models": ["3d/tenkovi/semovente-l40"]
+  },
+  {
+    "name": "Sherman",
+    "country": "SAD",
+    "armies": ["Novozelanđani"],
+    "whereWhen": "19. i 20. oklopni puk u Trstu, 2. maj 1945 ([verzije](/docs/TENKOVI.md#verzije-šermana-u-trstu))",
+    "sources": "[DigitalNZ](https://digitalnz.org/records/22317247), [Race for Trieste](https://en.wikipedia.org/wiki/Race_for_Trieste)",
+    "models": ["3d/tenkovi/sherman-m4-lowpoly", "3d/tenkovi/sherman-m4", "3d/tenkovi/sherman-m4a4", "3d/tenkovi/sherman-m4a1", "3d/tenkovi/sherman-m4a3", "3d/tenkovi/sherman-76-lowpoly", "3d/tenkovi/sherman-firefly"]
+  },
+  {
+    "name": "Somua S35",
+    "country": "Francuska",
+    "armies": ["Nemci", "partizani"],
+    "whereWhen": "Nemci protiv ustanika od 1941, 202. oklopni bataljon do 1944; partizani 1941, a u 1. tenkovskoj brigadi sa topom od 6 funti; 202. bataljon kod Knina, 9. 9. 1943",
+    "sources": "[Pokret otpora](https://tanks-encyclopedia.com/ww2/yugoslav-resistance/), [znaci.org](https://znaci.org/odrednica.php?slug=tenkovi-u-jugoslaviji-u-drugom-svetskom-ratu), [BK 0210](https://bandenkampf.blogspot.com/2017/03/bk0210.html)",
+    "models": ["3d/tenkovi/somua-s35", "2d/tenkovi/somua-s35"]
+  },
+  {
+    "name": "StuG III",
+    "country": "Nemačka",
+    "armies": ["Nemci", "Bugari", "partizani"],
+    "whereWhen": "Bugari 1944; partizani zaplenjene",
+    "sources": "[M15/42](https://tanks-encyclopedia.com/panzerkampfwagen-m15-42-738i/), [Niška operacija](https://en.wikipedia.org/wiki/Ni%C5%A1_operation), [Pokret otpora](https://tanks-encyclopedia.com/ww2/yugoslav-resistance/)",
+    "models": ["3d/tenkovi/stug-iii", "3d/tenkovi/stug-iii-g", "2d/tenkovi/stug-iii"]
+  },
+  {
+    "name": "SU-76",
+    "country": "SSSR",
+    "armies": ["Sovjeti"],
+    "whereWhen": "1891. (12) i 1202. (17) samohodni puk 57. armije, Beogradska operacija; 1202. u uličnim borbama u Negotinu, oktobar 1944 ([3. ukrajinski front](/docs/TENKOVI.md#sovjetski-3-ukrajinski-front))",
+    "sources": "[Beogradska operacija](http://www.promacedonia.org/bo/index.htm)",
+    "models": ["3d/tenkovi/su-76"]
+  },
+  {
+    "name": "SU-85",
+    "country": "SSSR",
+    "armies": ["Sovjeti"],
+    "whereWhen": "292. gardijski samohodni puk 4. gardijskog mehanizovanog korpusa, na putu ka jugoslovenskoj granici, oktobar 1944 (fotografija) ([3. ukrajinski front](/docs/TENKOVI.md#sovjetski-3-ukrajinski-front))",
+    "sources": "[Beogradska operacija](http://www.promacedonia.org/bo/index.htm)",
+    "models": ["3d/tenkovi/su-85"]
+  },
+  {
+    "name": "T-34-76",
+    "country": "SSSR",
+    "armies": ["Sovjeti", "Nemci", "partizani"],
+    "whereWhen": "Sovjetski 4. gardijski mehanizovani korpus, Kruševac i Beograd, oktobar 1944; zaplenjeni kod nemačkog 10. SS policijskog puka u Ilirskoj Bistrici i Bazovici, gde su ih partizani preoteli, april 1945",
+    "sources": "[T-34 kod partizana](https://tanks-encyclopedia.com/t-34-76-and-t-34-85-in-yugoslav-partisan-service/)",
+    "models": ["3d/tenkovi/t-34-lowpoly"]
+  },
+  {
+    "name": "T-34-85",
+    "country": "SSSR",
+    "armies": ["Sovjeti", "partizani"],
+    "whereWhen": "Sovjeti u Beogradskoj operaciji 1944; partizanska 2. tenkovska brigada od marta 1945: Sremski front, Slavonija, Zagreb, Ljubljana, Trst",
+    "sources": "[T-34 kod partizana](https://tanks-encyclopedia.com/t-34-76-and-t-34-85-in-yugoslav-partisan-service/)",
+    "models": ["3d/tenkovi/t-34-85", "3d/tenkovi/t-34-85-zis-s-53", "2d/tenkovi/t-34-85"]
+  },
+  {
+    "name": "Tanketa 35M",
+    "country": "Italija, mađarska oznaka za CV-35",
+    "armies": ["NDH"],
+    "whereWhen": "1941–1945",
+    "sources": "[NDH](https://tanks-encyclopedia.com/ww2/croatia/)"
+  },
+  {
+    "name": "Tanketa Škoda T-32",
+    "country": "Čehoslovačka",
+    "armies": ["Kraljevina"],
+    "whereWhen": "Aprilski rat",
+    "sources": "[Kraljevina](https://tanks-encyclopedia.com/ww2/yugoslavia/)"
+  },
+  {
+    "name": "Tanketa TK3",
+    "country": "Poljska",
+    "armies": ["NDH"],
+    "whereWhen": "1941–1945",
+    "sources": "[NDH](https://tanks-encyclopedia.com/ww2/croatia/)",
+    "models": ["3d/tenkovi/tk3"]
+  }
+]

@@ -8,7 +8,6 @@ Zajednička osnova za razvoj 2D i 3D igara, sa istorijski zasnovanim sadržajem.
 |---|---|---|
 | Istorija | [ISTORIJA](ISTORIJA.md) | Činjenice sa izvorima po vremenu događaja, 1941–1945: mesta, jedinice, tok i oprema. Slike i poreklo su u [references/ww2-yu](references/ww2-yu/). |
 | Tenkovi | [TENKOVI](TENKOVI.md) | Tenkovi, tankete i samohodni topovi svih vojski na jugoslovenskom ratištu i nemačke oklopne jedinice u Jugoslaviji, sa izvorima. |
-| Oklopna vozila | [OKLOPNA-VOZILA](OKLOPNA-VOZILA.md) | Oklopna kola, polugusenični transporteri i oklopni vozovi na jugoslovenskom ratištu, sa izvorima. |
 | Avioni | [AVIONI](AVIONI.md) | Avioni svih vojski na jugoslovenskom ratištu, i oružje koje puca napred, municija i bombe svakog 3D aviona, sa izvorima. |
 | Oružje NOB | [ORUZJE-NOB](ORUZJE-NOB.md) | Prioritetni izvor pešadijskog oružja: zemlja, tip, naziv, kalibar i broj metaka, prepis originala. |
 | Statistike modela | [STATISTIKE](STATISTIKE.md) | Stvarni podaci tenkova, vozila, aviona, brodova i topova, kao izvor vrednosti u kodu. |

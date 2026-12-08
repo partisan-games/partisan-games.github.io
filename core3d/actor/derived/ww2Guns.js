@@ -40,6 +40,13 @@ export const guns = {
   // its file has the barrel along +z
   'flak-88': { name: 'Flak 88', model: { file: 'weapon/cannon/flak-88/model.glb', size: 2.305, angle: Math.PI, fitVisible: true,
     mergeStill: true } },
+  // the US 3-inch anti-tank gun, 1.62 m tall, from a print STL with its barrel along +x
+  'm5-3-inch': { name: '3-inch M5', model: { file: 'weapon/cannon/m5-3-inch/model.glb', size: 1.62, angle: Math.PI / 2,
+    fitVisible: true, mergeStill: true } },
+  // the US 155 mm howitzer M1, from a print STL with its barrel along +z; the model stands ready to fire, but its size is
+  // the only height the source gives, 1.8 m on the march
+  'm1-155mm-howitzer': { name: '155 mm M1 haubica', model: { file: 'weapon/cannon/m1-155mm-howitzer/model.glb', size: 1.8,
+    angle: Math.PI, fitVisible: true, mergeStill: true } },
 }
 
 export const models = Object.values(guns).map(({ model }) => model)

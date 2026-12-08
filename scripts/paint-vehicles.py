@@ -567,6 +567,24 @@ def ford_wider_tyres():
 
 
 GLB_COLOURS = {
+    # AR-40 imports from print STLs: the paint of their army, Dunkelgrau for the German ones (owner), black guns, rubber tyres
+    'assets/models/tank/jagdpanzer-iv/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'gun': BLACK},
+    'assets/models/tank/jagdpanzer-iv-l70/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'gun': BLACK},
+    'assets/models/tank/panzer-iii-l/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'gun': BLACK},
+    'assets/models/tank/panzer-iii-n/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'gun': BLACK},
+    'assets/models/vehicle/armored-car/sdkfz-250-9/model.glb': {'paint': from_afar(GREY), 'gun': BLACK, 'tyre': RUBBER, 'track': TRACK},
+    'assets/models/vehicle/truck/opel-maultier/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'tyre': RUBBER},
+    'assets/models/vehicle/truck/polski-fiat-621/model.glb': {'paint': from_afar(GREY), 'tyre': RUBBER},
+    'assets/models/tank/su-100/model.glb': {'paint': from_afar(GREEN_4BO), 'gun': BLACK, 'track': TRACK},
+    'assets/models/tank/l6-40/model.glb': {'paint': from_afar(ITALIAN_GREY_GREEN), 'track': TRACK, 'gun': BLACK},
+    'assets/models/tank/nimrod/model.glb': {'paint': from_afar(HUNGARIAN_GREEN), 'gun': BLACK, 'track': TRACK},
+    'assets/models/tank/m5a1-stuart/model.glb': {'paint': from_afar(OLIVE_DRAB), 'gun': BLACK, 'track': TRACK},
+    'assets/models/tank/sherman-firefly/model.glb': {'paint': from_afar(OLIVE_DRAB), 'gun': BLACK, 'track': TRACK},
+    'assets/models/vehicle/armored-car/humber-lrc/model.glb': {'paint': from_afar(OLIVE_DRAB), 'gun': BLACK, 'tyre': RUBBER},
+    'assets/models/vehicle/armored-car/m5a1-half-track/model.glb': {'paint': from_afar(OLIVE_DRAB), 'gun': BLACK, 'tyre': RUBBER, 'track': TRACK},
+    'assets/models/vehicle/armored-car/universal-carrier/model.glb': {'paint': from_afar(OLIVE_DRAB), 'track': TRACK},
+    'assets/models/weapon/cannon/m1-155mm-howitzer/model.glb': {'paint': from_afar(OLIVE_DRAB), 'tyre': RUBBER},
+    'assets/models/weapon/cannon/m5-3-inch/model.glb': {'paint': from_afar(OLIVE_DRAB), 'tyre': RUBBER},
     # the inner rims of its mudguards and a few small parts, white without a picture, in the dark brown of its
     # camouflage, measured on the pictures of its hull
     'assets/models/vehicle/armored-car/ab-41/model.glb': {'Merged_materials': [.329, .212, .133]},
