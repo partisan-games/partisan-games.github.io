@@ -90,3 +90,15 @@ test('half a squad runs only while the other half stands and fires', () => {
   assert.equal(bothRan, false, 'never both halves at once')
   assert.ok(men.every(({ z }) => z > 20), `all of them closer: ${men.map(({ z }) => z.toFixed(1))}`)
 })
+
+test('an attacker behind cover that is pushed along keeps behind it', () => {
+  const enemy = new Character({ z: 50, health: 1e6 })
+  const body = new Character({ gun: firearmOf('kar98k'), targets: [enemy] })
+  const spot = spotAt(0, 10)
+  const squad = new Squad({ lines: [[enemy]], spots: [spot] })
+  const attacker = new Assault(body, { squad, enemies: [enemy], random: () => .5 })
+  attacker.takePosition()
+  spot.at.x = 3
+  play(1, [attacker], [body, enemy])
+  assert.ok(Math.abs(body.x - 3) < assault.arrive && Math.abs(body.z - (10 - behind)) < assault.arrive, `${body.x}, ${body.z}`)
+})

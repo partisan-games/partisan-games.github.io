@@ -130,7 +130,16 @@ export default class Assault {
     const { at, radius } = spot
     const away = distance(at, from) || 1
     const out = radius + assault.behind
-    this.place = { x: at.x + (at.x - from.x) / away * out, z: at.z + (at.z - from.z) / away * out }
+    this.fromSpot = { x: (at.x - from.x) / away * out, z: (at.z - from.z) / away * out }
+    this.place = { x: at.x + this.fromSpot.x, z: at.z + this.fromSpot.z }
+  }
+
+  /** Keeps his place behind his spot where what it marks was pushed, as a wreck a tank shoves along. */
+  followSpot() {
+    const { spot, fromSpot, place } = this
+    if (!spot) return
+    place.x = spot.at.x + fromSpot.x
+    place.z = spot.at.z + fromSpot.z
   }
 
   /** The free spot within a bound of him that `better(spot)` most, by `score`, lowest first. */
@@ -172,6 +181,7 @@ export default class Assault {
       this.resting = 0
     }
     if (!this.place) this.take(null, null)
+    this.followSpot()
 
     if (this.running) {
       this.resting = null

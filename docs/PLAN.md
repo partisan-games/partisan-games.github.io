@@ -6,19 +6,29 @@ Redosled: prvo ono od čega drugo zavisi ili što menja iste fajlove, da se svak
 
 | # | ID | Posao | Ko | Status |
 |---|---|---|---|---|
-| 1 | [EN-03](#en-03) | Brže učitavanje: modeli olakšani i sabijeni, kadar najviše 100.000 trouglova, keš | Claude | 🔄 In progress |
-| 2 | [EN-02](#en-02) | Modeli ostalih 3D igara iznad 5 MB učitavaju se po potrebi, i na sporoj vezi | Claude | 📋 TODO |
-| 3 | [CK-08](#ck-08) | Provera stanja arhitekture i tehničkog duga | Claude | 📋 TODO |
-| 4 | [CK-09](#ck-09) | Enciklopedijski podaci odvojeni u novi folder `data/` | Claude | 📋 TODO |
-| 5 | [IG-42](#ig-42) | Bihać Republic: avantura, igrač traži zasedanje AVNOJ-a, usput sreće Tita, završava u rekonstruisanoj dvorani | Claude | 📋 TODO |
-| 6 | [IG-44](#ig-44) | Physics-vehicle postaje „Zaplenjeni Kübelwagen”: zaseda, pa poruka štabu pre isteka vremena | Claude | 📋 TODO |
-| 7 | [IG-43](#ig-43) | Spomenici kao virtuelni muzej na otvorenom: raspored, novi spomenici, kretanje i pasoš posetioca | Claude | 📋 TODO |
-| 8 | [IG-55](#ig-55) | Kraljevo: tenk gura olupine kamiona | Claude | 📋 TODO |
+| 1 | [AR-40](#ar-40) | Uvoz modela iz Telegram Desktop-a: prvo tipovi kojih nema u projektu, pa lakše low poly verzije postojećih | Claude | 🔄 In progress |
+| 2 | [EN-03](#en-03) | Brže učitavanje: modeli olakšani i sabijeni, kadar najviše 100.000 trouglova, keš | Claude | 🔄 In progress |
+| 3 | [EN-02](#en-02) | Modeli ostalih 3D igara iznad 5 MB učitavaju se po potrebi, i na sporoj vezi | Claude | 📋 TODO |
+| 4 | [CK-08](#ck-08) | Provera stanja arhitekture i tehničkog duga | Claude | 📋 TODO |
+| 5 | [CK-09](#ck-09) | Enciklopedijski podaci odvojeni u novi folder `data/` | Claude | 📋 TODO |
+| 6 | [IG-42](#ig-42) | Bihać Republic: avantura, igrač traži zasedanje AVNOJ-a, usput sreće Tita, završava u rekonstruisanoj dvorani | Claude | 📋 TODO |
+| 7 | [IG-44](#ig-44) | Physics-vehicle postaje „Zaplenjeni Kübelwagen”: zaseda, pa poruka štabu pre isteka vremena | Claude | 📋 TODO |
+| 8 | [IG-43](#ig-43) | Spomenici kao virtuelni muzej na otvorenom: raspored, novi spomenici, kretanje i pasoš posetioca | Claude | 📋 TODO |
 | 9 | [IG-56](#ig-56) | Ratweek: jasan cilj, bodovanje i uputstvo igraču | Claude | 🔄 In progress |
 | 10 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
 
 <a id="todo"></a>
 ## TODO
+
+<a id="ar-40"></a>
+### AR-40 · Uvoz modela iz Telegram Desktop-a
+
+U [Telegram Desktop](C:/Users/d_pavlica/Downloads/Telegram%20Desktop) je stiglo mnogo modela, uglavnom STL za štampu 1:100 i 1:56. Uvoz ide po [OBRADA-3D](OBRADA-3D.md) (binarna pretraga, najviše 50.000 trouglova, Dunkelgrau za nemačka vozila, boja i oznake, izgled bez slike), a uvezena arhiva ide u Korpu.
+
+- [ ] Claude: prvo tipovi kojih nema u projektu, i to samo oni čiju upotrebu u Jugoslaviji 1941–45 potvrđuje izvor, naveden u README-u; to je prioritet (vlasnik). Kandidati: Nemački: Panzer III L i M/N/Flamm, Jagdpanzer IV (L/48 i L/70), Elefant/Ferdinand, Opel Maultier, Bison II, Karl-Gerät, Sd.Kfz. 250/9, Horch 830, Steyr 250, Panzer IV sa topom 88 mm, top 3,7 cm TAK 1918. Sovjetski: SU-100, KV-2, BT-5, T-35 (1933 i 1939), IS-3, BA-6, BA-10. Saveznički: Universal Carrier, Cromwell/Centaur, Sherman Firefly, Stuart M5/M5A1, M5/M9A1/M17, Humberette, protivoklopni top M5, haubica M114. Italijanski: L6/40, Fiat 3000, Semovente M43 105/25, AS-42, AS43, Cingoletta L40, Dovunque 35 i oklopni, Lince, S-37, 3RO, 655 Protetto, Renault ADR i oklopni; mađarski Nimrod; poljski Fiat 621; oklopni voz Zaamurets.
+- [ ] Vlasnik: odluka o ostalima: drugi modeli tipova koje imamo (Panzer IV G, Tiger I, Panther, Jagdpanther, T-34-85, SU-85, SU-122, Sd.Kfz. 250/251, Somua, Sherman V, M4A3, Kübelwagen, Toldi, Zrínyi II, Semovente M42 i L40, FIAT L3, FT-17, Lancia 1ZM, 65/17, Fiat 626), posleratni (T-72, Centurion), piloti, sovjetski mitraljez, stanica i paketi Marharyte Bohush (oko 10 GB).
+- [ ] Claude: posle uvoza, lakše low poly verzije modela koje već imamo, gde je postojeći model težak.
+- [ ] Gotovo kad: svaki tip sa spiska je u katalogu ili odbijen sa razlogom u ovom planu.
 
 <a id="en-03"></a>
 ### EN-03 · Brže učitavanje 3D scena
@@ -118,14 +128,6 @@ Scena iz grupe Others na naslovnoj ([scena](../scenes/spomeniks/)) postaje virtu
 - [ ] Claude: mapa muzeja sa prelaskom do stanice, kratak obilazak kamerom, pasoš sa pečatima i završni ekran.
 - [ ] Claude: ambijent svakog platoa (drveće, kamen, trava, magla) i animacije (ptice, oblaci, straža).
 - [ ] Claude: dugme koje menja dan i noć; noću spomenike osvetljavaju reflektori odozdo, a nebo ima zvezde.
-
-<a id="ig-55"></a>
-### IG-55 · Kraljevo: olupine kamiona se guraju
-
-Olupine kamiona na putu su sada nepomične prepreke ([kraljevo.js](../scenes/kraljevo/kraljevo.js), `strewn.lorry`); vlasnik hoće da ih tenk sudara i gura, kao barikade od džakova.
-
-- [ ] Claude: olupina postaje telo sa masom izgorelog kamiona iz izvora (Opel Blitz prazan oko 2,1 t, bez tereta i guma lakša), koje Renault FT od 6,5 t gura sporo i uz otpor; borac koji se iza nje zaklanja ostaje uz nju dok se pomera ili traži drugi zaklon.
-- [ ] Gotovo kad: unit test pokazuje da se olupina pomeri kad tenk udari u nju, a zaklon njenog borca ide za njom.
 
 <a id="ig-56"></a>
 ### IG-56 · Ratweek: cilj, bodovi i uputstvo

@@ -153,6 +153,11 @@ const ground = {
  * to push aside, as it pushed the crates before them.
  */
 const barricade = { across: [-1, 0, 1], mass: 110 }
+/**
+ * A burnt-out lorry weighs about what an empty Opel Blitz does, 2.1 t, against the 6.5 t of the Renault FT, which
+ * shoves it aside slowly (owner, 2026-12-08); in kilograms of the physics, where the tank weighs 800.
+ */
+export const wreckMass = Math.round(800 * 2.1 / 6.5)
 
 /**
  * Lays out the way in on `physics`: builds at once what needs no model, the ground and the street's houses, and the
@@ -188,6 +193,19 @@ export function layKraljevo(physics, addSpot) {
       visual.rotation.y = turn
       scene.add(visual)
     }
+    return body
+  }
+
+  /** A box `size` big at `at` weighing `mass`, unseen, carrying `visual`, for the tank to push; shells scar it there. */
+  const loose = (visual, size, at, turn, mass) => {
+    const body = new THREE.Mesh(new THREE.BoxGeometry(size.x, size.y, size.z))
+    body.material.visible = false
+    body.position.set(at.x, size.y / 2, at.z)
+    body.rotation.y = turn
+    visual.position.set(0, -size.y / 2, 0)
+    body.add(visual)
+    physics.add(body, mass)
+    cover.push(body)
     return body
   }
 
@@ -366,7 +384,7 @@ export function layKraljevo(physics, addSpot) {
         wrecks.push(lorry)
         const { mesh } = lorry
         const size = new THREE.Box3().setFromObject(mesh).getSize(new THREE.Vector3())
-        spot(solid(mesh, size, at, turn), size.x / 2)
+        spot(loose(mesh, size, at, turn, wreckMass), size.x / 2)
       })
     },
     tree: at => {
