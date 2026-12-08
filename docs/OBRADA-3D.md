@@ -93,7 +93,7 @@ Pre ulaska u katalog snimak modela se poredi sa preuzetim originalom iscrtanim u
 
 - **Slamka, lišće i resice sa `BLEND`** (plast sena u [selu](../core3d/actor/buildings/Rural.js)) dobijaju `alphaMode: MASK` sa `alphaCutoff` 0,5 i obe strane, ne `OPAQUE`: neprovidan materijal pokazuje rupe slike kao crne pruge, a `BLEND` se ne crta u redu sa ostalim modelima.
 - **Model kroz koji se vidi**, kao da su delovi providni, ima delove okrenute licem unutra: u opisu dobija `doubleSide: true`, kao [bacač plamena](../core3d/actor/weaponModels.js).
-- **Točak nacrtan kao slika na kvadratu** (pogonski točak Panthera) ima tamnu pozadinu čiji uglovi pri okretanju vire iz gusenice. U FBX-u pozadina, popunjena od uglova kroz tamne piksele, postaje providna u WebP-u, a model dobija `alphaTest` u opisu, kao u [ww2Vehicles.js](../core3d/actor/derived/ww2Vehicles.js). U glTF-u (materijal često nosi `masked` u imenu, jer je izvoz izgubio providnost) slika postaje PNG providan van upisanog kruga, a materijal `alphaMode: MASK` (`round_wheels` u [paint-vehicles.py](../scripts/paint-vehicles.py)). [Test vozila](../tests/unit/ww2Vehicles.test.js) proverava oba.
+- **Točak nacrtan kao slika na kvadratu** (pogonski točak Panthera) ima tamnu pozadinu čiji uglovi pri okretanju vire iz gusenice. U FBX-u pozadina, popunjena od uglova kroz tamne piksele, postaje providna u WebP-u, a model dobija `alphaTest` u opisu, kao u [ww2Vehicles.js](../data/ww2Vehicles.json). U glTF-u (materijal često nosi `masked` u imenu, jer je izvoz izgubio providnost) slika postaje PNG providan van upisanog kruga, a materijal `alphaMode: MASK` (`round_wheels` u [paint-vehicles.py](../scripts/paint-vehicles.py)). [Test vozila](../tests/unit/ww2Vehicles.test.js) proverava oba.
 
 ### Kostur koji ne treba
 
@@ -274,7 +274,7 @@ Zajednički pokreti su u [folderu animacija](../assets/models/character/soldier/
 - **Šaranje automata.** Leđa okreću automat u stranu oko svoje Y ose, svakim trzajem na drugu stranu i nejednako. Najveći otklon je na prvom metku, a kasniji nisu veći, jer rafal koji se pred kraj razmahuje izgleda preterano.
 - **Trzaj po metku.** Trzaji prate brzinu paljbe: kod MP40 svaki metak je trzaj (60/525 s). MP40 nema `assumedBurst`, pa jedno povlačenje okidača traje koliko klip, šest metaka.
 - **Bez skoka u jednom kadru.** Trzaj ne sme od mirne poze do vrha za jedan kadar (0,033 s pri 30 fps), jer telo tada skače bez međupoložaja i rafal seče. Kad su trzaji ređi od paljbe (Jelin MG 42: svaki 0,2 s), uspon se produži srazmerno (`rise`), a povratak traje do sledećeg trzaja; prvi hitac i bljesak padaju na vrh (`firstKickOf`).
-- **Petlja.** Klip koji se vrti u petlji ne zadržava nišan pre hica (`heldInAim`), jer bi stao u svakom krugu; prvi hitac pada na vrh prvog trzaja, da bljesak prati trzaj. Napad automatskog oružja traje ceo rafal (`assumedBurst` u [statistikama](../core/gameplay/weaponStatistics.js)), a klip kraći od rafala vrti se u petlji.
+- **Petlja.** Klip koji se vrti u petlji ne zadržava nišan pre hica (`heldInAim`), jer bi stao u svakom krugu; prvi hitac pada na vrh prvog trzaja, da bljesak prati trzaj. Napad automatskog oružja traje ceo rafal (`assumedBurst` u [statistikama](../data/weaponStatistics.json)), a klip kraći od rafala vrti se u petlji.
 
 ### Provera
 

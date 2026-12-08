@@ -6,6 +6,6 @@
 python -B scripts/glb-pieces-apart.py assets/models/aircraft/messerschmitt-bf-110/model.glb Propeller -0.57,-0.23,0.7:-0.14,0.14,0.78 0.14,-0.23,0.7:0.57,0.14,0.78
 ```
 
-Ima 16382 trouglova, materijala 1, slika 1; fajl 1,75 MB. U katalogu je zasebna stavka „Bf 110” iz [bazena](../../../../core3d/aircraft/derived/ww2Aircraft.js), a nije u nivoima. Autor [philano](https://sketchfab.com/philano), [izvorna stranica](https://sketchfab.com/3d-models/bf-110-f1ad7c8ee0d949fa83f3dab5b7f7ced3).
+Ima 16382 trouglova, materijala 1, slika 1; fajl 1,75 MB. U katalogu je zasebna stavka „Bf 110” iz [bazena](../../../../data/ww2Aircraft.json), a nije u nivoima. Autor [philano](https://sketchfab.com/philano), [izvorna stranica](https://sketchfab.com/3d-models/bf-110-f1ad7c8ee0d949fa83f3dab5b7f7ced3).
 
 Elise su uz vlasnikovo odobrenje [decimirane](../../../../scripts/glb-decimate.py) same (`--only`, `--keep 0 --shading 3 --tolerance .01`, slika najviše .03), sa 1.680 na 760 trouglova; model sada ima 15.126.

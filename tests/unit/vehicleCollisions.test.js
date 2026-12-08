@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import VehicleCollisions, { collisionDamage, collisionRank } from '/core/gameplay/VehicleCollisions.js'
-import { modelStatistics as stats } from '/core/gameplay/modelStatistics.js'
+import stats from '/data/modelStatistics.json' with { type: 'json' }
 import { modelPerformance } from '/core/gameplay/modelPerformance.js'
 import Tank, { tankKinds } from '/core/gameplay/bodies/vehicles/Tank.js'
 import Vehicle, { vehicleKinds } from '/core/gameplay/bodies/vehicles/Vehicle.js'

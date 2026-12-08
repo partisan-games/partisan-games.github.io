@@ -30,7 +30,7 @@ Vlasnikovi nazivi koji se koriste u razgovoru, a nisu očigledni iz koda.
 | Nivo; etapa, misija, runda | „Nivo” u razgovoru je cela igra; etapa, misija i runda su isto, deo unutar nje, a meč je niz rundi do pobede u dvoboju; kad razlika utiče na posao, razjasniti je | [IGRE](IGRE.md) |
 | Poraz posle pogibije | `lose` u [Scene](../core/Scene.js): igra teče još malo da se vidi olupina, pa ekran poraza | sve igre |
 | Saborac | Borac na strani igrača kog vodi računar; u kodu `comrades` | Kraljevo, Crveni krst, Jablanica, Drvar, Lokomotiva |
-| Statistike modela, balans | Stvarni podaci u [modelStatistics](../core/gameplay/modelStatistics.js), vrednosti igre u [modelPerformance](../core/gameplay/modelPerformance.js) | [STATISTIKE](STATISTIKE.md) |
+| Statistike modela, balans | Stvarni podaci u [modelStatistics](../data/modelStatistics.json), vrednosti igre u [modelPerformance](../core/gameplay/modelPerformance.js) | [STATISTIKE](STATISTIKE.md) |
 | Sudar vozila, gaženje | [VehicleCollisions](../core/gameplay/VehicleCollisions.js): vozilo višeg ranga, po konstrukciji i masi, pregazi znatno slabije, a slična oba zastanu i trpe štetu | [Mašine](STATISTIKE.md#mašine) |
 | Talas | Nailazak neprijatelja unutar etape | Drvar, Za Trst, Vis, Lokomotiva |
 | Zdravlje i šteta | Jedna skala za sve igre: `toughness` i `hits` u [durability](../core/gameplay/durability.js) | [STATISTIKE](STATISTIKE.md#zdravlje-i-šteta) |

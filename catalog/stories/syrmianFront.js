@@ -4,7 +4,7 @@ import Tank, * as tankModule from '/core/gameplay/bodies/vehicles/Tank.js'
 import TankSprite from '/core/actor/vehicles/TankSprite.js'
 import { partisanTank, germanTank, m15, stug, hotchkiss } from '/core/actor/tankLooks.js'
 import { modelPerformance } from '/core/gameplay/modelPerformance.js'
-import { modelStatistics } from '/core/gameplay/modelStatistics.js'
+import modelStatistics from '/data/modelStatistics.json' with { type: 'json' }
 import { yawOf } from './helpers.js'
 import scales from '../scales.js'
 import { playerControls } from '../playerControls.js'

@@ -4,4 +4,4 @@
 
 [glb-decimate.py](../../../../../scripts/glb-decimate.py) ga je smanjio binarnom pretragom sa `--keep 600 --texels 1 --shading 3 --tolerance .03`, od 85.366 trouglova: 42.683 i 32.012 izgledaju isto, a na 30.678, 29.344, 26.676 i 21.341 bledi rez poklopca na blatobranu, pa ostaje 32.012. Boje su iste kao na 232: trup *Dunkelgrau*, gume crne, felne u boji trupa, mitraljez crn ([paint-vehicles.py](../../../../../scripts/paint-vehicles.py)), krstovi na bokovima ([glb-decals.py](../../../../../scripts/glb-decals.py)); posle toga senke u uglovima i Draco.
 
-Ima 32.154 trougla, sa krstovima, bez slike; fajl 277 KB. Napred je −x. U [bazenu vozila](../../../../../core3d/actor/derived/ww2Vehicles.js) dobija dužinu 232, 5,9 m, pa je sa antenom visok 2,96 m. Ne puca, jer bazen ne gađa iz mitraljeza. U katalogu je među oklopnim vozilima.
+Ima 32.154 trougla, sa krstovima, bez slike; fajl 277 KB. Napred je −x. U [bazenu vozila](../../../../../data/ww2Vehicles.json) dobija dužinu 232, 5,9 m, pa je sa antenom visok 2,96 m. Ne puca, jer bazen ne gađa iz mitraljeza. U katalogu je među oklopnim vozilima.

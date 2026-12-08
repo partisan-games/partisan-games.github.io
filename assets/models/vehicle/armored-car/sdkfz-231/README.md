@@ -9,4 +9,4 @@ python -B scripts/glb-without-pieces.py assets/models/vehicle/armored-car/sdkfz-
 
 U igri je meren po srednjoj razmeri dužine i širine pravog, 5,85 × 2,2 m.
 
-Ima 4958 trouglova, materijala 6, slika 6; fajl 0,8 MB. U katalogu je zasebna stavka „Sd.Kfz. 231” iz [bazena](../../../../../core3d/actor/derived/ww2Vehicles.js), a nije u nivoima. Autor [Herdyn](https://sketchfab.com/Tomrs), [izvorna stranica](https://sketchfab.com/3d-models/sdkfz-232-d8b7eba486c64ad390b85c57082aad52).
+Ima 4958 trouglova, materijala 6, slika 6; fajl 0,8 MB. U katalogu je zasebna stavka „Sd.Kfz. 231” iz [bazena](../../../../../data/ww2Vehicles.json), a nije u nivoima. Autor [Herdyn](https://sketchfab.com/Tomrs), [izvorna stranica](https://sketchfab.com/3d-models/sdkfz-232-d8b7eba486c64ad390b85c57082aad52).

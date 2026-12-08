@@ -2,7 +2,7 @@ import Vehicle, { vehicleStates } from './Vehicle.js'
 import Cooldown from '../../Cooldown.js'
 import ProjectilePool from '../projectiles/ProjectilePool.js'
 import Shell from '../projectiles/Shell.js'
-import { modelStatistics } from '../../modelStatistics.js'
+import modelStatistics from '../../../../data/modelStatistics.json' with { type: 'json' }
 import profiles from '../../roadVehicleProfiles.js'
 import { hits, toughness } from '../../durability.js'
 

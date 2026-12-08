@@ -22,7 +22,7 @@ import PotezSprite, { markings } from '/core/actor/aircraft/PotezSprite.js'
 import { groundUnitLooks as kinds } from '/core/actor/groundUnitLooks.js'
 import { yawOf, levelFighter, flightInPlace } from './helpers.js'
 import scales from '../scales.js'
-import { modelStatistics } from '/core/gameplay/modelStatistics.js'
+import modelStatistics from '/data/modelStatistics.json' with { type: 'json' }
 /** Where a block stands or flies on the stage, in metres: the middle of the view, `height` above the ground. */
 const middle = (stage, height = 0) => ({ x: stage.width / 2 / stage.projection.pxPerMeter, y: height })
 /** What every view on the stage draws with. */

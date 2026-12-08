@@ -117,7 +117,7 @@ Iz hronologije iste odrednice: lovačka divizija (111, 112. i 113. puk na Jakovi
 
 ## Naoružanje 3D aviona
 
-Oružje koje puca napred i bombe svakog tipa 3D aviona, po varijanti koju pokazuje model ili zapis u [statistikama](../core/gameplay/modelStatistics.js). Kod: [ww2Aircraft](../core3d/aircraft/derived/ww2Aircraft.js), [Spitfire](../core3d/aircraft/derived/Spitfire.js), [Messerschmitt](../core3d/aircraft/derived/Messerschmitt.js). Brzina paljbe, brzina zrna i izvori po oružju su u [weaponStatistics](../core/gameplay/weaponStatistics.js), a prikazani su na `/pages/statistike.html`.
+Oružje koje puca napred i bombe svakog tipa 3D aviona, po varijanti koju pokazuje model ili zapis u [statistikama](../data/modelStatistics.json). Kod: [ww2Aircraft](../data/ww2Aircraft.json), [Spitfire](../core3d/aircraft/derived/Spitfire.js), [Messerschmitt](../core3d/aircraft/derived/Messerschmitt.js). Brzina paljbe, brzina zrna i izvori po oružju su u [weaponStatistics](../data/weaponStatistics.json), a prikazani su na `/pages/statistike.html`.
 
 Tačke pucanja su izmerene na modelu: gde model ima cev, uzeta je njena usta. Gde je nema, tačka je na mestu oružja na pravom avionu (poklopac motora, glavčina elise, napadna ivica krila, nos), pa je procenjena. Sva oružja pucaju zajedno, svako svojom brzinom, dok ne potroši svoju municiju. Šteta pogotka zavisi od vrste: mitraljez 7,62–7,92 mm kao pešadijski, 12,7–13 mm 100 (procena), top 20–23 mm kao 20 mm, a top 30 mm kao granata 37 mm ([durability](../core/gameplay/durability.js)).
 

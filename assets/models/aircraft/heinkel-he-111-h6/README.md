@@ -12,6 +12,6 @@ Dve bombe ispod trupa, od 1,7 i 4 m, odvojene su od trupa u čvorove `Bomb_1` i 
 python -B scripts/glb-pieces-apart.py assets/models/aircraft/heinkel-he-111-h6/model.glb Bomb -53,0,-146:-10,46,25 15,0,-285:58,46,123
 ```
 
-Ima 15543 trouglova, materijala 2, slika 3; fajl 1,64 MB. U katalogu je zasebna stavka „He 111” iz [bazena](../../../../core3d/aircraft/derived/ww2Aircraft.js), a nije u nivoima. Autor [pasquill](https://sketchfab.com/pasquill), [izvorna stranica](https://sketchfab.com/3d-models/he111-low-poly-7fde0575493d41df913eff0cfc6ae74a).
+Ima 15543 trouglova, materijala 2, slika 3; fajl 1,64 MB. U katalogu je zasebna stavka „He 111” iz [bazena](../../../../data/ww2Aircraft.json), a nije u nivoima. Autor [pasquill](https://sketchfab.com/pasquill), [izvorna stranica](https://sketchfab.com/3d-models/he111-low-poly-7fde0575493d41df913eff0cfc6ae74a).
 
 Elise su uz vlasnikovo odobrenje [decimirane](../../../../scripts/glb-decimate.py) same (`--only`, `--keep 0 --shading 3 --tolerance .01`, slika najviše .03), sa 656 na 300 trouglova; model sada ima 15.187.

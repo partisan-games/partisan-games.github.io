@@ -6,7 +6,7 @@ Geometrija je [decimirana](../../../../scripts/glb-decimate.py) i bez naličja k
 
 Ugrađeni metapodaci navode autora [Styx](https://sketchfab.com/588276), [izvornu stranicu](https://sketchfab.com/3d-models/hand-painted-ww2-ju-88-bomber-8cc655592e844009b40bb5bfb71c830d) i licencu CC BY 4.0.
 
-U katalogu je kao lovac iz [bazena](../../../../core3d/aircraft/derived/ww2Aircraft.js), a nije u nivoima.
+U katalogu je kao lovac iz [bazena](../../../../data/ww2Aircraft.json), a nije u nivoima.
 
 [Uzori za boje](../../../../docs/references/ww2-yu/ju-88/README.md): maketa za gornje površine, 3D prikaz donje strane, ratni snimci i šema bojenja. Njihove podvarijante, jedinice i godine razlikuju se; ne predstavljaju automatsku potvrdu tačnog identiteta ovog modela.
 

@@ -4,4 +4,4 @@
 
 Telo je *Dunkelgrau*, gusenice sa točkovima čelične, a guma prednjeg točka gumena; naplatak ostaje u boji tela ([paint-vehicles.py](../../../../scripts/paint-vehicles.py)). Rez po kutiji ovde ne uspeva: boji točkove umesto gusenica. Posle bojenja dodaju se senke u uglovima i Draco.
 
-Model ima 17.999 trouglova (od 74.585), bez slike; fajl 222 KB. Napred, gde je točak motocikla, je −x. U [bazenu vozila](../../../../core3d/actor/derived/ww2Vehicles.js) dobija pravu dužinu, 3 m. U katalogu je među automobilima.
+Model ima 17.999 trouglova (od 74.585), bez slike; fajl 222 KB. Napred, gde je točak motocikla, je −x. U [bazenu vozila](../../../../data/ww2Vehicles.json) dobija pravu dužinu, 3 m. U katalogu je među automobilima.

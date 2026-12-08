@@ -3,7 +3,7 @@ import { earthGravity } from '../../gravity.js'
 import Cooldown from '../../Cooldown.js'
 import ProjectilePool from '../projectiles/ProjectilePool.js'
 import Shell, { shell } from '../projectiles/Shell.js'
-import { modelStatistics } from '../../modelStatistics.js'
+import modelStatistics from '../../../../data/modelStatistics.json' with { type: 'json' }
 import { toughness } from '../../durability.js'
 
 /**

@@ -8,4 +8,4 @@ python -B scripts/glb-straight-wheels.py assets/models/vehicle/car/ford-model-a/
 
 U igri je meren po međuosovinskom rastojanju pravog vozila, 2,63 m, pa je visok 1,87 m.
 
-Ima 6537 trouglova, materijala 10, slika 0; fajl 0,53 MB. U katalogu je zasebna stavka „Ford Model A” iz [bazena](../../../../../core3d/actor/derived/ww2Vehicles.js), a nije u nivoima. Autor [Slava Z.](https://sketchfab.com/slava), [izvorna stranica](https://sketchfab.com/3d-models/hot-rod-constructor-wip-fordor-25b7a90df49b47cfb2b1b6f9c93b49cc).
+Ima 6537 trouglova, materijala 10, slika 0; fajl 0,53 MB. U katalogu je zasebna stavka „Ford Model A” iz [bazena](../../../../../data/ww2Vehicles.json), a nije u nivoima. Autor [Slava Z.](https://sketchfab.com/slava), [izvorna stranica](https://sketchfab.com/3d-models/hot-rod-constructor-wip-fordor-25b7a90df49b47cfb2b1b6f9c93b49cc).

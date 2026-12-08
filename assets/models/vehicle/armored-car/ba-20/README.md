@@ -4,4 +4,4 @@
 
 [glb-decimate.py](../../../../../scripts/glb-decimate.py) ga je smanjio binarnom pretragom sa `--keep 600 --texels 1 --shading 3 --tolerance .03`: 25.000, 21.500 i 19.750 izgledaju isto, a na 18.875 i 18.000 se ramna antena spljošti, pa ostaje 19.750. U Jugoslaviji je bio samo u nemačkoj službi, 1942, pa je *Dunkelgrau*, nemačka boja do 1943 (vlasnik), kao procena, jer izvor boju ne opisuje; gume i mitraljez su crni ([paint-vehicles.py](../../../../../scripts/paint-vehicles.py)), a oznaka nema, jer ih izvor ne pominje. Posle boja su senke u uglovima i Draco.
 
-Ima 19.748 trouglova (od 90.717 u izvoru), materijala 3, bez slike; fajl 199 KB. Napred je −z. U [bazenu vozila](../../../../../core3d/actor/derived/ww2Vehicles.js) dobija pravu dužinu, 4,31 m, pa je visok 2,19 m. U katalogu je među oklopnim vozilima.
+Ima 19.748 trouglova (od 90.717 u izvoru), materijala 3, bez slike; fajl 199 KB. Napred je −z. U [bazenu vozila](../../../../../data/ww2Vehicles.json) dobija pravu dužinu, 4,31 m, pa je visok 2,19 m. U katalogu je među oklopnim vozilima.

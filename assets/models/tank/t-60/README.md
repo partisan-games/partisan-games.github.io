@@ -4,4 +4,4 @@
 
 Trouglova 21.162 → 19.140 (pločice i skrivene strane), materijala 3, slika 3 (najviše 512 px, WebP); fajl 2,03 → 0,28 MB. Binarnom pretragom nije smanjen: strogim granicama skript ne skida nijedan trougao, a labave i pri cilju 18.300 (pa 16.748, 14.355, 9.570) skaču na 4.600–6.200 trouglova, točkovi postaju osmouglovi i cev na zadnjem kraju se skraćuje.
 
-Nije bio na jugoslovenskom ratištu; u katalogu nije, a u [bazenu](../../../../core3d/actor/derived/ww2Vehicles.js) je za igru kojoj zatreba. Autor [DimLis](https://sketchfab.com/DimLis), licenca SKETCHFAB Standard, [izvorna stranica](https://sketchfab.com/3d-models/t-60-0b02d882d6254c58b8e5b32035a1e647).
+Nije bio na jugoslovenskom ratištu; u katalogu nije, a u [bazenu](../../../../data/ww2Vehicles.json) je za igru kojoj zatreba. Autor [DimLis](https://sketchfab.com/DimLis), licenca SKETCHFAB Standard, [izvorna stranica](https://sketchfab.com/3d-models/t-60-0b02d882d6254c58b8e5b32035a1e647).

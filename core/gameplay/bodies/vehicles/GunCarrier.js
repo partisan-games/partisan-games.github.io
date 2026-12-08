@@ -3,7 +3,7 @@ import Cooldown from '../../Cooldown.js'
 import ProjectilePool from '../projectiles/ProjectilePool.js'
 import Bullet from '../projectiles/Bullet.js'
 import geometry from '../../reinforcementGeometry.js'
-import { modelStatistics } from '../../modelStatistics.js'
+import modelStatistics from '../../../../data/modelStatistics.json' with { type: 'json' }
 import { hits, toughness } from '../../durability.js'
 
 /**

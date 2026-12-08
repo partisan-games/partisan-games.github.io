@@ -4,4 +4,4 @@
 
 Osam od jedanaest slika od 16 px bilo je jedne boje, pa su postale boja materijala (`baseColorFactor`); ostale su dve dvobojne (oznaka i gusenice) i siva cerada. [Skrivene strane](../../../../scripts/glb-without-hidden.py) odnele su 26.076 na 12.084 trouglova, bez razlike na snimcima. [glb-decimate.py](../../../../scripts/glb-decimate.py) sa `--texels 1 --shading 3 --tolerance .004` i ciljem 6.042 (pola) staje sam na 11.536, a snimci sa četiri strane i odozdo su isti; dalje ne ide bez labavijih granica.
 
-Ima 11.536 trouglova (od 26.076), materijala 11, slika 3 (16 px); fajl 104 KB (od 1,9 MB). Napred je −z. U igri dobija pravu dužinu, 3 m ([Wikipedia](https://en.wikipedia.org/wiki/Kettenkrad)), pa je visok 1,24 m. U katalogu je zasebna stavka „Kettenkrad” iz [bazena](../../../../core3d/actor/derived/ww2Vehicles.js), a nije u nivoima.
+Ima 11.536 trouglova (od 26.076), materijala 11, slika 3 (16 px); fajl 104 KB (od 1,9 MB). Napred je −z. U igri dobija pravu dužinu, 3 m ([Wikipedia](https://en.wikipedia.org/wiki/Kettenkrad)), pa je visok 1,24 m. U katalogu je zasebna stavka „Kettenkrad” iz [bazena](../../../../data/ww2Vehicles.json), a nije u nivoima.

@@ -66,11 +66,11 @@ Pre novih igara, posle olakšanja i učitavanja po potrebi, jer ti poslovi menja
 <a id="ck-09"></a>
 ### CK-09 · Enciklopedijski podaci u folderu `data/`
 
-U novi folder `data/` idu enciklopedijski podaci: istorijske činjenice o vozilima, avionima i oružju, kao mase, brzine, naoružanje, opisi i izvori (vlasnik). Tekstovi koje igra pokazuje ([texts.js](../scenes/texts.js)) su deo korisničkog interfejsa i ostaju gde jesu (vlasnik). Uz CK-08, jer menja iste uvoze.
+U novi folder `data/` idu enciklopedijski podaci: istorijske činjenice o vozilima, avionima i oružju, kao mase, brzine, naoružanje, opisi i izvori (vlasnik). Tekstovi koje igra pokazuje ([texts.js](../scenes/texts.js)) su deo korisničkog interfejsa i ostaju gde jesu (vlasnik).
 
-- [ ] Claude: popisati fajlove sa enciklopedijskim podacima, na primer [modelStatistics](../core/gameplay/modelStatistics.js) i [weaponStatistics](../core/gameplay/weaponStatistics.js).
-- [ ] Claude: premestiti ih u `data/` kao cele fajlove, bez deljenja (vlasnik), popraviti uvoze, skripte i linkove u dokumentima, a pravilo o jednom izvoru u [CLAUDE.md](../.claude/CLAUDE.md) i [ARHITEKTURA](ARHITEKTURA.md) uskladiti sa novim putanjama.
-- [ ] Claude: spiskove vozila i aviona sa ratišta, [ww2Vehicles](../core3d/actor/derived/ww2Vehicles.js) i [ww2Aircraft](../core3d/aircraft/derived/ww2Aircraft.js), svesti na čiste podatke (ime, vrsta, boja, granata, fajl, mera, tačke pucanja), bez poziva funkcija i uvoza, pa ih premestiti u `data/`; razmeru i ugao nosa računa kod koji ih čita. U komentarima ostaje samo razlog mere; istorija i obrada modela su u njegovom README-u.
+- [x] Claude: popisati fajlove sa enciklopedijskim podacima, na primer [modelStatistics](../data/modelStatistics.js) i [weaponStatistics](../data/weaponStatistics.js).
+- [x] Claude: premestiti ih u `data/` kao cele fajlove, bez deljenja (vlasnik), popraviti uvoze, skripte i linkove u dokumentima, a pravilo o jednom izvoru u [CLAUDE.md](../.claude/CLAUDE.md) i [ARHITEKTURA](ARHITEKTURA.md) uskladiti sa novim putanjama.
+- [x] Claude: spiskove vozila i aviona sa ratišta, [ww2Vehicles](../core3d/actor/derived/ww2Vehicles.js) i [ww2Aircraft](../core3d/aircraft/derived/ww2Aircraft.js), svesti na čiste podatke (ime, vrsta, boja, granata, fajl, mera, tačke pucanja), bez poziva funkcija i uvoza, pa ih premestiti u `data/`; razmeru i ugao nosa računa kod koji ih čita. U komentarima ostaje samo razlog mere; istorija i obrada modela su u njegovom README-u.
 - [ ] Claude: tabele istorijskih podataka iz [TENKOVI](TENKOVI.md), [OKLOPNA-VOZILA](OKLOPNA-VOZILA.md) i [AVIONI](AVIONI.md) (ko je vozio, gde i kada, izvori) prebaciti u zapise u `data/`, a u md fajlovima ostaviti objašnjenje i link (vlasnik). Ljudima ih prikazuje stranica sajta kao tabele, a ne md koji pravi skript, jer bi on opet bio duplikat (vlasnik). Svaki red tabele koji ima model vodi na njega u katalogu (vlasnik).
 - [ ] Gotovo kad: enciklopedijski podaci, istorijske tabele i spiskovi vozila i aviona su samo u `data/` i čitljivi su ljudima, a `npm run verify` prolazi.
 

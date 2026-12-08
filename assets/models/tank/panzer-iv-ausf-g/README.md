@@ -4,4 +4,4 @@
 
 Skrivene strane su uklonjene bez promene izgleda (14.952 → 13.358). Stroga decimacija ne skida nijedan trougao; labava (`--texels 1 --shading 3 --tolerance .004`) je loša na 7.904, 10.631 i 11.995 trouglova: točkovi postaju uglasti, a slika gusenica se razvlači odozdo, pa je model ostao ceo.
 
-Ima 13.358 trouglova (izvor 14.952), materijala 4, slika 4 (do 512 px); fajl 246 KB (izvor 8,5 MB). U katalogu je zasebna stavka „Panzer IV G” iz [bazena](../../../../core3d/actor/derived/ww2Vehicles.js), a nije u nivoima. Autor [DimLis](https://sketchfab.com/DimLis), [izvorna stranica](https://sketchfab.com/3d-models/pzkpfwiv-ausfg-b6582bce417d45ac8a89e082f22c494e).
+Ima 13.358 trouglova (izvor 14.952), materijala 4, slika 4 (do 512 px); fajl 246 KB (izvor 8,5 MB). U katalogu je zasebna stavka „Panzer IV G” iz [bazena](../../../../data/ww2Vehicles.json), a nije u nivoima. Autor [DimLis](https://sketchfab.com/DimLis), [izvorna stranica](https://sketchfab.com/3d-models/pzkpfwiv-ausfg-b6582bce417d45ac8a89e082f22c494e).

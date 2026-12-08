@@ -1,4 +1,4 @@
-import { modelStatistics } from '/core/gameplay/modelStatistics.js'
+import modelStatistics from '/data/modelStatistics.json' with { type: 'json' }
 
 /** The player's planes seen from above, each as big as the real one in `modelStatistics`. */
 export const fighterBomberPlanes = ['spitfire', 'hurricane', 'breguet', 'yak', 'il2'].map(id => {

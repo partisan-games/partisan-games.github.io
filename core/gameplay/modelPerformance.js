@@ -1,4 +1,4 @@
-import { modelStatistics } from './modelStatistics.js'
+import modelStatistics from '../../data/modelStatistics.json' with { type: 'json' }
 import { toughness } from './durability.js'
 
 /**

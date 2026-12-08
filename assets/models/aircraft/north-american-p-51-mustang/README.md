@@ -8,6 +8,6 @@ Geometrija je neizmenjena, a ugrađene slike su smanjene na najviše 512 px po s
 
 Ugrađeni metapodaci navode autora [an.s055163](https://sketchfab.com/an.s055163), [izvornu stranicu](https://sketchfab.com/3d-models/p-51-mustang-dbb4a717a4c141f9bf0869bf1ce74529) i licencu CC BY 4.0. Rezerva nije povezana sa katalogom ni sa igrama.
 
-U katalogu je kao lovac iz [bazena](../../../../core3d/aircraft/derived/ww2Aircraft.js), a nije u nivoima.
+U katalogu je kao lovac iz [bazena](../../../../data/ww2Aircraft.json), a nije u nivoima.
 
 Elise su uz vlasnikovo odobrenje [decimirane](../../../../scripts/glb-decimate.py) same (`--only`, `--keep 0 --shading 3 --tolerance .01`, slika najviše .03), sa 828 na 412 trouglova; model sada ima 8.886.

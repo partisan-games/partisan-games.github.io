@@ -22,7 +22,7 @@ import { yawOf, levelFighter, walksAndRuns } from './helpers.js'
 import uprisingArt, { italianRiflemanViews } from '/core/actor/uprisingArt.js'
 import flagBearerArt from '/core/actor/soldiers/flagBearerArt.js'
 import scales from '../scales.js'
-import { modelStatistics } from '/core/gameplay/modelStatistics.js'
+import modelStatistics from '/data/modelStatistics.json' with { type: 'json' }
 import { italianRifleman02Views } from './italianRifleman02Art.js'
 import { italianRifleman04Views } from './italianRifleman04Art.js?alpha=collar3'
 import { partisanWomanRifle, partisanWomanCape, partisanWomanDrvar } from '/core/actor/soldiers/partisanWomenArt.js'

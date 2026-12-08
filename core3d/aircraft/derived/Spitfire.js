@@ -1,5 +1,5 @@
 import { spitfireVc } from './ww2Aircraft.js'
-import { modelStatistics } from '/core/gameplay/modelStatistics.js'
+import modelStatistics from '/data/modelStatistics.json' with { type: 'json' }
 
 // the model has its nose along +z; turned, it faces ahead, as the game flies it; its height, propeller and all, makes
 // its wingspan the real 11.23 m

@@ -7,6 +7,7 @@ Odgovornosti, ugovori i bitna ograničenja zajedničkog 2D/3D engine-a. Otvoreni
 | Deo | Odgovornost |
 |---|---|
 | [Runtime](../core/runtime/) | Sesija, satovi, opseg resursa i raspoređivanje simulacije. |
+| [Data](../data/) | Enciklopedijski podaci u čistom JSON-u: stvarne mere, brzine, naoružanje, opisi i izvori vozila, aviona i oružja; polja su opisana u [STATISTIKE](STATISTIKE.md). |
 | [Gameplay](../core/gameplay/) | Pravila aktera, zdravlja i oružja, nezavisna od DOM-a, slike i scene. |
 | [Sudari](../core/collision/) | Geometrija i prvi dodir duž putanje. |
 | [2D prikaz](../core/actor/) | Sprite objekti, animacije, efekti i prikaz tela na platnu. |

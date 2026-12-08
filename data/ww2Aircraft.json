@@ -1,0 +1,918 @@
+{
+  "fw-190": {
+    "name": "Fw 190",
+    "file": "aircraft/focke-wulf-fw-190/model.glb",
+    "size": 2.273,
+    "noseDeg": 180,
+    "propellerNames": ["Plane007_0", "Circle002_0"],
+    "physical": "fw-190",
+    "bombs": 1,
+    "guns": [
+      {
+        "gun": "mg17",
+        "rounds": 900,
+        "at": [
+          { "ahead": 2.09, "up": 1.18, "side": -0.15 },
+          { "ahead": 2.09, "up": 1.18, "side": 0.15 }
+        ]
+      },
+      {
+        "gun": "mg151",
+        "rounds": 250,
+        "at": [
+          { "ahead": 1.2, "up": 0.25, "side": -0.9 },
+          { "ahead": 1.2, "up": 0.25, "side": 0.9 }
+        ]
+      },
+      {
+        "gun": "mgffm",
+        "rounds": 90,
+        "at": [
+          { "ahead": 1.17, "up": 0.45, "side": -2.5 },
+          { "ahead": 1.17, "up": 0.45, "side": 2.5 }
+        ]
+      }
+    ]
+  },
+  "fw-190-wurger": {
+    "name": "Fw 190 Würger",
+    "file": "aircraft/focke-wulf-fw-190-wurger/model.glb",
+    "size": 2.608,
+    "noseDeg": 0,
+    "propellerNames": ["Propeller_1"],
+    "physical": "fw-190",
+    "bombs": 1,
+    "guns": [
+      {
+        "gun": "mg17",
+        "rounds": 900,
+        "at": [
+          { "ahead": 2.8, "up": 0.26, "side": -0.13 },
+          { "ahead": 2.8, "up": 0.26, "side": 0.13 }
+        ]
+      },
+      {
+        "gun": "mg151",
+        "rounds": 250,
+        "at": [
+          { "ahead": 3.05, "up": -0.78, "side": -1.02 },
+          { "ahead": 3.05, "up": -0.78, "side": 1.02 }
+        ]
+      },
+      {
+        "gun": "mgffm",
+        "rounds": 90,
+        "at": [
+          { "ahead": 2.96, "up": -0.66, "side": -2.32 },
+          { "ahead": 2.96, "up": -0.66, "side": 2.32 }
+        ]
+      }
+    ]
+  },
+  "p-51": {
+    "name": "P-51 Mustang",
+    "file": "aircraft/north-american-p-51-mustang/model.glb",
+    "size": 3.274,
+    "noseDeg": 180,
+    "propellerNames": ["Nose_6"],
+    "physical": "p-51",
+    "bombs": 2,
+    "guns": [
+      {
+        "gun": "m2Browning",
+        "rounds": 380,
+        "at": [
+          { "ahead": 2.2, "up": -0.9, "side": -2.25 },
+          { "ahead": 2.2, "up": -0.9, "side": 2.25 }
+        ]
+      },
+      {
+        "gun": "m2Browning",
+        "rounds": 270,
+        "at": [
+          { "ahead": 2.2, "up": -0.9, "side": -2.5 },
+          { "ahead": 2.2, "up": -0.9, "side": 2.5 }
+        ]
+      },
+      {
+        "gun": "m2Browning",
+        "rounds": 270,
+        "at": [
+          { "ahead": 1.9, "up": -0.9, "side": -2.75 },
+          { "ahead": 1.9, "up": -0.9, "side": 2.75 }
+        ]
+      }
+    ]
+  },
+  "p-47": {
+    "name": "P-47 Thunderbolt",
+    "file": "aircraft/republic-p-47-thunderbolt/model.glb",
+    "size": 3.597,
+    "noseDeg": -90,
+    "physical": "p-47",
+    "bombs": 3,
+    "guns": [
+      {
+        "gun": "m2Browning",
+        "rounds": 425,
+        "at": [
+          { "ahead": -1.6, "up": 1.13, "side": -2.5 },
+          { "ahead": -1.6, "up": 1.13, "side": 2.5 }
+        ]
+      },
+      {
+        "gun": "m2Browning",
+        "rounds": 425,
+        "at": [
+          { "ahead": -1.6, "up": 1.13, "side": -2.8 },
+          { "ahead": -1.6, "up": 1.13, "side": 2.8 }
+        ]
+      },
+      {
+        "gun": "m2Browning",
+        "rounds": 425,
+        "at": [
+          { "ahead": -1.6, "up": 1.13, "side": -3.1 },
+          { "ahead": -1.6, "up": 1.13, "side": 3.1 }
+        ]
+      },
+      {
+        "gun": "m2Browning",
+        "rounds": 425,
+        "at": [
+          { "ahead": -1.6, "up": 1.13, "side": -3.4 },
+          { "ahead": -1.6, "up": 1.13, "side": 3.4 }
+        ]
+      }
+    ]
+  },
+  "p-38": {
+    "name": "P-38 Lightning",
+    "file": "aircraft/lockheed-p-38-lightning/model.glb",
+    "size": 3.005,
+    "noseDeg": -90,
+    "propellerNames": ["Propeller_1", "Propeller_2"],
+    "physical": "p-38",
+    "bombs": 2,
+    "guns": [
+      {
+        "gun": "m2Browning",
+        "rounds": 500,
+        "at": [
+          { "ahead": 5.6, "up": 0.1, "side": -0.12 },
+          { "ahead": 5.6, "up": 0.1, "side": 0.12 }
+        ]
+      },
+      {
+        "gun": "m2Browning",
+        "rounds": 500,
+        "at": [
+          { "ahead": 5.6, "up": -0.05, "side": -0.12 },
+          { "ahead": 5.6, "up": -0.05, "side": 0.12 }
+        ]
+      },
+      {
+        "gun": "hispanoM2",
+        "rounds": 150,
+        "at": [
+          { "ahead": 5.5, "up": -0.2, "side": 0 }
+        ]
+      }
+    ]
+  },
+  "yak-9": {
+    "name": "Jak-9",
+    "file": "aircraft/yakovlev-yak-9/model.glb",
+    "size": 2.797,
+    "noseDeg": 90,
+    "propellerNames": ["Yak-9_Propellor_0"],
+    "physical": "yak-9",
+    "guns": [
+      {
+        "gun": "shvak",
+        "rounds": 120,
+        "at": [
+          { "ahead": 4, "up": -0.05, "side": 0 }
+        ]
+      },
+      {
+        "gun": "ubs",
+        "rounds": 200,
+        "at": [
+          { "ahead": 2.9, "up": 0.22, "side": -0.15 }
+        ]
+      }
+    ]
+  },
+  "ju-88": {
+    "name": "Ju 88",
+    "file": "aircraft/junkers-ju-88/model.glb",
+    "size": 4.611,
+    "noseDeg": 180,
+    "propellerNames": ["Propeller_1", "Propeller_2"],
+    "physical": "ju-88",
+    "bombs": 4,
+    "guns": [
+      {
+        "gun": "mg81",
+        "rounds": 1000,
+        "at": [
+          { "ahead": 5.2, "up": 2, "side": 0.1 }
+        ]
+      },
+      {
+        "gun": "mg81",
+        "rounds": 1000,
+        "at": [
+          { "ahead": 5.5, "up": 0.3, "side": 0 }
+        ]
+      }
+    ]
+  },
+  "do-17": {
+    "name": "Do 17",
+    "file": "aircraft/dornier-do-17/model.glb",
+    "size": 4.15,
+    "noseDeg": -119.9774,
+    "propellerNames": ["Cylinder63", "Cylinder51"],
+    "physical": "do-17",
+    "bombs": 4,
+    "guns": [
+      {
+        "gun": "mg15",
+        "rounds": 375,
+        "at": [
+          { "ahead": 6.2, "up": 2.8, "side": 1.82 }
+        ]
+      },
+      {
+        "gun": "mg15",
+        "rounds": 375,
+        "at": [
+          { "ahead": 7, "up": 2.3, "side": 1.82 }
+        ]
+      }
+    ]
+  },
+  "c-47": {
+    "name": "C-47 Skytrain",
+    "file": "aircraft/douglas-c-47/model.glb",
+    "size": 6.561,
+    "noseDeg": -129.3166,
+    "propellerNames": ["Propeller_1", "Propeller_2"],
+    "physical": "c-47"
+  },
+  "spitfire-lowpoly": {
+    "name": "Spitfire lowpoly",
+    "file": "aircraft/supermarine-spitfire-lowpoly/model.glb",
+    "size": 2.303,
+    "noseDeg": 90,
+    "bombs": 2,
+    "guns": [
+      {
+        "gun": "hispano",
+        "rounds": 120,
+        "at": [
+          { "ahead": -1.32, "up": 0.48, "side": -2.1 },
+          { "ahead": -1.32, "up": 0.48, "side": 2.1 }
+        ]
+      },
+      {
+        "gun": "browning303",
+        "rounds": 350,
+        "at": [
+          { "ahead": -2.2, "up": 0.5, "side": -2.75 },
+          { "ahead": -2.2, "up": 0.5, "side": 2.75 }
+        ]
+      },
+      {
+        "gun": "browning303",
+        "rounds": 350,
+        "at": [
+          { "ahead": -2.2, "up": 0.5, "side": -3.3 },
+          { "ahead": -2.2, "up": 0.5, "side": 3.3 }
+        ]
+      }
+    ]
+  },
+  "b-25-lowpoly": {
+    "name": "B-25 lowpoly",
+    "file": "aircraft/north-american-b-25-mitchell-lowpoly/model.glb",
+    "size": 4.799,
+    "noseDeg": 90,
+    "propellerNames": ["Propeller_1", "Propeller_2"],
+    "physical": "b-25",
+    "bombs": 6,
+    "guns": [
+      {
+        "gun": "m2Browning",
+        "rounds": 300,
+        "at": [
+          { "ahead": 8, "up": -0.1, "side": 0 }
+        ]
+      },
+      {
+        "gun": "m2Browning",
+        "rounds": 300,
+        "at": [
+          { "ahead": 7.9, "up": -0.25, "side": 0.12 }
+        ]
+      },
+      {
+        "gun": "m2Browning",
+        "rounds": 400,
+        "at": [
+          { "ahead": 5.8, "up": -0.3, "side": -0.65 },
+          { "ahead": 5.8, "up": -0.3, "side": 0.65 }
+        ]
+      },
+      {
+        "gun": "m2Browning",
+        "rounds": 400,
+        "at": [
+          { "ahead": 5.8, "up": -0.5, "side": -0.65 },
+          { "ahead": 5.8, "up": -0.5, "side": 0.65 }
+        ]
+      }
+    ]
+  },
+  "bf-110": {
+    "name": "Bf 110",
+    "file": "aircraft/messerschmitt-bf-110/model.glb",
+    "size": 4.165,
+    "noseDeg": 180,
+    "propellerNames": ["Propeller_1", "Propeller_2"],
+    "physical": "bf-110",
+    "bombs": 2,
+    "guns": [
+      {
+        "gun": "mg17",
+        "rounds": 1000,
+        "at": [
+          { "ahead": 5.9, "up": 0.48, "side": -0.1 },
+          { "ahead": 5.9, "up": 0.48, "side": 0.1 }
+        ]
+      },
+      {
+        "gun": "mg17",
+        "rounds": 1000,
+        "at": [
+          { "ahead": 5.9, "up": 0.38, "side": -0.22 },
+          { "ahead": 5.9, "up": 0.38, "side": 0.22 }
+        ]
+      },
+      {
+        "gun": "mg151",
+        "rounds": 300,
+        "at": [
+          { "ahead": 4.6, "up": -0.15, "side": -0.15 },
+          { "ahead": 4.6, "up": -0.15, "side": 0.15 }
+        ]
+      }
+    ]
+  },
+  "bf-110-lowpoly": {
+    "name": "Bf 110 lowpoly",
+    "file": "aircraft/messerschmitt-bf-110-lowpoly/model.glb",
+    "size": 3.229,
+    "noseDeg": -90,
+    "physical": "bf-110",
+    "bombs": 2,
+    "guns": [
+      {
+        "gun": "mg17",
+        "rounds": 1000,
+        "at": [
+          { "ahead": 7.1, "up": 0.2, "side": -0.1 },
+          { "ahead": 7.1, "up": 0.2, "side": 0.1 }
+        ]
+      },
+      {
+        "gun": "mg17",
+        "rounds": 1000,
+        "at": [
+          { "ahead": 7.1, "up": 0.1, "side": -0.22 },
+          { "ahead": 7.1, "up": 0.1, "side": 0.22 }
+        ]
+      },
+      {
+        "gun": "mg151",
+        "rounds": 300,
+        "at": [
+          { "ahead": 5.8, "up": -0.3, "side": -0.15 },
+          { "ahead": 5.8, "up": -0.3, "side": 0.15 }
+        ]
+      }
+    ]
+  },
+  "hs-129": {
+    "name": "Hs 129",
+    "file": "aircraft/henschel-hs-129/model.glb",
+    "size": 3.501,
+    "noseDeg": 90,
+    "propellerNames": ["Propeller_1", "Propeller_2"],
+    "physical": "hs-129",
+    "bombs": 4,
+    "guns": [
+      {
+        "gun": "mg17",
+        "rounds": 500,
+        "at": [
+          { "ahead": 1.4, "up": 1.35, "side": -0.35 },
+          { "ahead": 1.4, "up": 1.35, "side": 0.35 }
+        ]
+      },
+      {
+        "gun": "mg151",
+        "rounds": 125,
+        "at": [
+          { "ahead": 1.4, "up": 1.1, "side": -0.35 },
+          { "ahead": 1.4, "up": 1.1, "side": 0.35 }
+        ]
+      }
+    ]
+  },
+  "he-111": {
+    "name": "He 111",
+    "file": "aircraft/heinkel-he-111-h6/model.glb",
+    "size": 4.603,
+    "noseDeg": 180,
+    "propellerNames": ["Propeller_1", "Propeller_2"],
+    "physical": "he-111",
+    "bombs": 8,
+    "guns": [
+      {
+        "gun": "mgff",
+        "rounds": 180,
+        "at": [
+          { "ahead": 1.7, "up": 1.6, "side": 0 }
+        ]
+      }
+    ]
+  },
+  "he-111-b": {
+    "name": "He 111 B",
+    "file": "aircraft/heinkel-he-111-b/model.glb",
+    "size": 4.81,
+    "noseDeg": 180,
+    "propellerNames": ["Propeller_1", "Propeller_2"],
+    "physical": "he-111",
+    "bombs": 8,
+    "guns": [
+      {
+        "gun": "mgff",
+        "rounds": 180,
+        "at": [
+          { "ahead": 8.7, "up": -0.3, "side": 0 }
+        ]
+      }
+    ]
+  },
+  "he-70": {
+    "name": "He 70",
+    "file": "aircraft/heinkel-he-70/model.glb",
+    "size": 3.725,
+    "noseDeg": -116.1385,
+    "propellerNames": ["VINT-FACES"],
+    "physical": "he-70",
+    "bombs": 6
+  },
+  "bf-109-lowpoly": {
+    "name": "Bf 109 lowpoly",
+    "file": "aircraft/messerschmitt-bf-109-lowpoly/model.glb",
+    "size": 3.447,
+    "noseDeg": 180,
+    "propellerNames": ["Propeller"],
+    "physical": "bf-109",
+    "bombs": 1,
+    "guns": [
+      {
+        "gun": "mg131",
+        "rounds": 300,
+        "at": [
+          { "ahead": 3.37, "up": 0.45, "side": -0.15 },
+          { "ahead": 3.37, "up": 0.45, "side": 0.15 }
+        ]
+      },
+      {
+        "gun": "mg151",
+        "rounds": 200,
+        "at": [
+          { "ahead": 4.45, "up": 0.07, "side": 0 }
+        ]
+      }
+    ]
+  },
+  "bf-109-lowpoly-2": {
+    "name": "Bf 109 lowpoly 2",
+    "file": "aircraft/messerschmitt-bf-109-lowpoly-2/model.glb",
+    "size": 3.67,
+    "noseDeg": 180,
+    "propellerNames": ["Propellor_1"],
+    "physical": "bf-109",
+    "bombs": 1,
+    "guns": [
+      {
+        "gun": "mg131",
+        "rounds": 300,
+        "at": [
+          { "ahead": 2, "up": 1, "side": -0.15 },
+          { "ahead": 2, "up": 1, "side": 0.15 }
+        ]
+      },
+      {
+        "gun": "mg151",
+        "rounds": 200,
+        "at": [
+          { "ahead": 3, "up": 0.06, "side": 0 }
+        ]
+      }
+    ]
+  },
+  "spitfire-lowpoly-2": {
+    "name": "Spitfire lowpoly 2",
+    "file": "aircraft/supermarine-spitfire-lowpoly-2/model.glb",
+    "size": 3.2,
+    "noseDeg": 180,
+    "propellerNames": ["Propeller"],
+    "physical": "spitfire-vc",
+    "bombs": 2,
+    "guns": [
+      {
+        "gun": "hispano",
+        "rounds": 120,
+        "at": [
+          { "ahead": 1.71, "up": 1.97, "side": -1.9 },
+          { "ahead": 1.71, "up": 1.97, "side": 1.9 }
+        ]
+      },
+      {
+        "gun": "browning303",
+        "rounds": 350,
+        "at": [
+          { "ahead": 1.6, "up": 1.97, "side": -2.55 },
+          { "ahead": 1.6, "up": 1.97, "side": 2.55 }
+        ]
+      },
+      {
+        "gun": "browning303",
+        "rounds": 350,
+        "at": [
+          { "ahead": 1.6, "up": 1.97, "side": -3.0999999999999996 },
+          { "ahead": 1.6, "up": 1.97, "side": 3.0999999999999996 }
+        ]
+      }
+    ]
+  },
+  "la-5fn": {
+    "name": "La-5FN",
+    "file": "aircraft/lavochkin-la-5fn/model.glb",
+    "size": 3.336,
+    "noseDeg": -90,
+    "propellerNames": ["Propeller_1"],
+    "physical": "la-5fn",
+    "guns": [
+      {
+        "gun": "shvak",
+        "rounds": 170,
+        "at": [
+          { "ahead": 3.8, "up": 0.512, "side": -0.25 },
+          { "ahead": 3.8, "up": 0.512, "side": 0.25 }
+        ]
+      }
+    ]
+  },
+  "la-5fn-2": {
+    "name": "La-5FN 2",
+    "file": "aircraft/lavochkin-la-5fn-2/model.glb",
+    "size": 3.295,
+    "noseDeg": -90,
+    "physical": "la-5fn",
+    "drawnPropeller": {
+      "blades": 3,
+      "across": 3.1,
+      "at": [0, 0, -4.19]
+    },
+    "guns": [
+      {
+        "gun": "shvak",
+        "rounds": 170,
+        "at": [
+          { "ahead": 3.691, "up": 0.542, "side": -0.25 },
+          { "ahead": 3.691, "up": 0.542, "side": 0.25 }
+        ]
+      }
+    ]
+  },
+  "spitfire-iv": {
+    "name": "Spitfire Mk IV",
+    "file": "aircraft/supermarine-spitfire-mk-iv/model.glb",
+    "size": 3.433,
+    "noseDeg": -90,
+    "propellerNames": ["Propeller_1"],
+    "physical": "spitfire-iv",
+    "guns": [
+      {
+        "gun": "hispano",
+        "rounds": 120,
+        "at": [
+          { "ahead": 3.287, "up": -0.201, "side": -2.355 },
+          { "ahead": 3.287, "up": -0.201, "side": 2.355 }
+        ]
+      },
+      {
+        "gun": "hispano",
+        "rounds": 120,
+        "at": [
+          { "ahead": 3.491, "up": -0.193, "side": -2.509 },
+          { "ahead": 3.491, "up": -0.193, "side": 2.509 }
+        ]
+      }
+    ]
+  },
+  "spitfire-xvi": {
+    "name": "Spitfire Mk XVI",
+    "file": "aircraft/supermarine-spitfire-xvi/model.glb",
+    "size": 3.309,
+    "noseDeg": -90,
+    "sizeNote": "modelovan u inčima, visina daje stvarni raspon",
+    "propellerNames": ["Propeller_1"],
+    "physical": "spitfire-xvi",
+    "bombs": 3,
+    "guns": [
+      {
+        "gun": "hispano",
+        "rounds": 120,
+        "at": [
+          { "ahead": 3.658, "up": -0.442, "side": -2.258 },
+          { "ahead": 3.658, "up": -0.442, "side": 2.258 }
+        ]
+      },
+      {
+        "gun": "m2Browning",
+        "rounds": 250,
+        "at": [
+          { "ahead": 3.424, "up": -0.427, "side": -2.55 },
+          { "ahead": 3.424, "up": -0.427, "side": 2.55 }
+        ]
+      }
+    ]
+  },
+  "f4u-corsair-lowpoly": {
+    "name": "F4U Corsair lowpoly",
+    "file": "aircraft/vought-f4u-corsair-lowpoly/model.glb",
+    "size": 4.81,
+    "noseDeg": 90,
+    "physical": "f4u-corsair",
+    "bombs": 2,
+    "guns": [
+      {
+        "gun": "m2Browning",
+        "rounds": 400,
+        "at": [
+          { "ahead": 2.2, "up": -0.3, "side": -3 },
+          { "ahead": 2.2, "up": -0.3, "side": 3 }
+        ]
+      },
+      {
+        "gun": "m2Browning",
+        "rounds": 400,
+        "at": [
+          { "ahead": 2.2, "up": -0.3, "side": -3.3 },
+          { "ahead": 2.2, "up": -0.3, "side": 3.3 }
+        ]
+      },
+      {
+        "gun": "m2Browning",
+        "rounds": 400,
+        "at": [
+          { "ahead": 2.2, "up": -0.3, "side": -3.6 },
+          { "ahead": 2.2, "up": -0.3, "side": 3.6 }
+        ]
+      }
+    ]
+  },
+  "hs-123": {
+    "name": "Hs 123",
+    "file": "aircraft/henschel-hs-123/model.glb",
+    "size": 3.598,
+    "noseDeg": 180,
+    "propellerNames": ["Propeller_1"],
+    "physical": "hs-123",
+    "bombs": 4,
+    "guns": [
+      {
+        "gun": "mg17",
+        "rounds": 500,
+        "at": [
+          { "ahead": 2.5, "up": 0.9, "side": -0.12 },
+          { "ahead": 2.5, "up": 0.9, "side": 0.12 }
+        ]
+      }
+    ]
+  },
+  "potez-25": {
+    "name": "Potez 25",
+    "file": "aircraft/potez-25/model.glb",
+    "size": 3.66,
+    "noseDeg": 180,
+    "propellerNames": ["Propeller_1"],
+    "physical": "potez",
+    "bombs": 4,
+    "guns": [
+      {
+        "gun": "vickers",
+        "rounds": 500,
+        "at": [
+          { "ahead": 2.6, "up": 1.5, "side": -0.15 },
+          { "ahead": 2.6, "up": 1.5, "side": 0.15 }
+        ]
+      }
+    ]
+  },
+  "storch": {
+    "name": "Fieseler Storch",
+    "file": "aircraft/fieseler-fi-156-storch/model.glb",
+    "size": 3.756,
+    "noseDeg": 0,
+    "propellerNames": ["Propeller_1"],
+    "physical": "storch"
+  },
+  "spitfire-graphix": {
+    "name": "Spitfire 1.0",
+    "file": "aircraft/supermarine-spitfire-graphix/model.glb",
+    "size": 2.61,
+    "noseDeg": 180,
+    "propellerNames": ["Propeller_1"],
+    "bombs": 2,
+    "guns": [
+      {
+        "gun": "hispano",
+        "rounds": 120,
+        "at": [
+          { "ahead": 2.35, "up": -0.47, "side": -2 },
+          { "ahead": 2.35, "up": -0.47, "side": 2 }
+        ]
+      },
+      {
+        "gun": "browning303",
+        "rounds": 350,
+        "at": [
+          { "ahead": 1.58, "up": -0.35, "side": -2.65 },
+          { "ahead": 1.58, "up": -0.35, "side": 2.65 }
+        ]
+      },
+      {
+        "gun": "browning303",
+        "rounds": 350,
+        "at": [
+          { "ahead": 1.58, "up": -0.35, "side": -3.2 },
+          { "ahead": 1.58, "up": -0.35, "side": 3.2 }
+        ]
+      }
+    ]
+  },
+  "ju-87-lowpoly": {
+    "name": "Ju 87 lowpoly",
+    "file": "aircraft/junkers-ju-87-lowpoly/model.glb",
+    "size": 4.177,
+    "noseDeg": 180,
+    "propellerNames": ["Cylinder"],
+    "physical": "ju-87",
+    "bombs": 5,
+    "guns": [
+      {
+        "gun": "mg17",
+        "rounds": 500,
+        "at": [
+          { "ahead": 3.5, "up": -0.34, "side": -2.25 },
+          { "ahead": 3.5, "up": -0.34, "side": 2.25 }
+        ]
+      }
+    ]
+  },
+  "me-262": { "name": "Me 262", "file": "aircraft/messerschmitt-me-262/model.glb", "size": 3.178, "noseDeg": -90 },
+  "i-16": { "name": "I-16", "file": "aircraft/polikarpov-i-16/model.glb", "size": 2.764, "noseDeg": -90, "sizeNote": "visina daje stvarni raspon, 9 m" },
+  "ju-87-2": {
+    "name": "Ju 87",
+    "file": "aircraft/junkers-ju-87-stuka-2/model.glb",
+    "size": 4.165,
+    "noseDeg": 90,
+    "propellerNames": ["Propeller_1"],
+    "physical": "ju-87",
+    "bombs": 5,
+    "guns": [
+      {
+        "gun": "mg17",
+        "rounds": 500,
+        "at": [
+          { "ahead": 2.76, "up": -0.11, "side": -1.96 },
+          { "ahead": 2.76, "up": -0.11, "side": 1.96 }
+        ]
+      }
+    ]
+  },
+  "bf-109-e3": {
+    "name": "Bf 109 E-3",
+    "file": "aircraft/messerschmitt-bf-109-e3/model.glb",
+    "size": 2.078,
+    "noseDeg": 180,
+    "physical": "bf-109-e3",
+    "drawnPropeller": {
+      "blades": 3,
+      "across": 3.1,
+      "at": [0, 0.575, -3.66]
+    },
+    "guns": [
+      {
+        "gun": "mg17",
+        "rounds": 1000,
+        "at": [
+          { "ahead": 2.6, "up": 1, "side": -0.12 },
+          { "ahead": 2.6, "up": 1, "side": 0.12 }
+        ]
+      },
+      {
+        "gun": "mgff",
+        "rounds": 60,
+        "at": [
+          { "ahead": 2.09, "up": 0.38, "side": -2.25 },
+          { "ahead": 2.09, "up": 0.38, "side": 2.25 }
+        ]
+      }
+    ]
+  },
+  "g-50": {
+    "name": "Fiat G.50",
+    "file": "aircraft/fiat-g-50/model.glb",
+    "size": 3.372,
+    "noseDeg": 0,
+    "propellerNames": ["Propeller"],
+    "physical": "g-50",
+    "bombs": 2,
+    "guns": [
+      {
+        "gun": "bredaSafat127",
+        "rounds": 150,
+        "at": [
+          { "ahead": 2.2, "up": 0.4, "side": -0.15 },
+          { "ahead": 2.2, "up": 0.4, "side": 0.15 }
+        ]
+      }
+    ]
+  },
+  "il-2": {
+    "name": "Il-2",
+    "file": "aircraft/ilyushin-il-2/model.glb",
+    "size": 3.857,
+    "noseDeg": 180,
+    "propellerNames": ["Propeller_1"],
+    "physical": "il2",
+    "bombs": 4,
+    "guns": [
+      {
+        "gun": "vya23",
+        "rounds": 150,
+        "at": [
+          { "ahead": 3.42, "up": -0.08, "side": -2.75 },
+          { "ahead": 3.42, "up": -0.08, "side": 2.75 }
+        ]
+      },
+      {
+        "gun": "shkas",
+        "rounds": 750,
+        "at": [
+          { "ahead": 2.86, "up": -0.16, "side": -2.25 },
+          { "ahead": 2.86, "up": -0.16, "side": 2.25 }
+        ]
+      }
+    ]
+  },
+  "il-2-rockets": {
+    "name": "Il-2 sa raketama",
+    "file": "aircraft/ilyushin-il-2-sturmovik/model.glb",
+    "size": 4.097,
+    "noseDeg": 90,
+    "propellerNames": ["propeller_propeller001_17"],
+    "physical": "il2",
+    "bombs": 4,
+    "guns": [
+      {
+        "gun": "vya23",
+        "rounds": 150,
+        "at": [
+          { "ahead": 2.91, "up": 0.19, "side": -2.75 },
+          { "ahead": 2.91, "up": 0.19, "side": 2.75 }
+        ]
+      },
+      {
+        "gun": "shkas",
+        "rounds": 750,
+        "at": [
+          { "ahead": 2.38, "up": 0.11, "side": -2.25 },
+          { "ahead": 2.38, "up": 0.11, "side": 2.25 }
+        ]
+      }
+    ]
+  }
+}

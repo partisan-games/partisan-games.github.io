@@ -29,8 +29,8 @@ import GrenadeProp, * as grenadeModule from '/core3d/actor/GrenadeProp.js'
 import { grenadeModels } from '/core3d/actor/GrenadeModel.js'
 import FirstAid, * as firstAidModule from '/core3d/objects/FirstAid.js'
 import WeaponProp, * as weaponPropModule from '/core3d/actor/WeaponProp.js'
-import { weaponStatistics } from '/core/gameplay/weaponStatistics.js'
-import { modelStatistics } from '/core/gameplay/modelStatistics.js'
+import weaponStatistics from '/data/weaponStatistics.json' with { type: 'json' }
+import modelStatistics from '/data/modelStatistics.json' with { type: 'json' }
 import Gun, * as gunModule from '/core3d/actor/derived/ww2Guns.js'
 import * as weapons from '/core3d/actor/weaponModels.js'
 import { inCatalog } from '../outOfWar.js'

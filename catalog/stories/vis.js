@@ -11,7 +11,7 @@ import { aircraftRoundArt } from '/core/actor/projectiles/BulletSprite.js'
 import { topProjection } from '/core/actor/projection.js'
 import { fighterBomberPlane, enemyAircraftSize } from '/core/actor/aircraft/fighterBomberPlanes.js'
 import { modelPerformance } from '/core/gameplay/modelPerformance.js'
-import { modelStatistics } from '/core/gameplay/modelStatistics.js'
+import modelStatistics from '/data/modelStatistics.json' with { type: 'json' }
 import scales from '../scales.js'
 import { flightInPlace } from './helpers.js'
 

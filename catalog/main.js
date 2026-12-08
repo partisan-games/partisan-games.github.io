@@ -8,7 +8,7 @@ import standardControls from './standardControls.js'
 import { blockIntro, blockStats, number } from './blockStats.js'
 import { lookOwners, uniformRows } from './uniformStats.js'
 import { infoSection } from './infoSection.js'
-import { weaponStatistics } from '/core/gameplay/weaponStatistics.js'
+import weaponStatistics from '/data/weaponStatistics.json' with { type: 'json' }
 import keepStocked from './keepStocked.js'
 import { copyIcon, startingValues, tuningSection } from './tuningControls.js'
 import kinds from './stories/index.js'

@@ -1,4 +1,4 @@
-import { weaponStatistics } from './weaponStatistics.js'
+import weaponStatistics from '../../data/weaponStatistics.json' with { type: 'json' }
 import { hits } from './durability.js'
 
 const aircraftGuns = { 'Avionski mitraljez': hits.machineGun, 'Teški avionski mitraljez': hits.heavyMachineGun, 'Avionski top': hits.cannon20,

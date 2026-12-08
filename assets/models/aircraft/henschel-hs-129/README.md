@@ -13,6 +13,6 @@ Materijal `heengine`, oko pola modela (motori i delovi trupa), imao je za boju f
 
 Dužina u igri je 10,9 m, a ne 9,75, jer top viri ispred nosa.
 
-Ima 12564 trouglova, materijala 12, slika 6; fajl 0,85 MB. U katalogu je zasebna stavka „Hs 129” iz [bazena](../../../../core3d/aircraft/derived/ww2Aircraft.js), a nije u nivoima. Autor [mudroljub](https://sketchfab.com/mudroljub), [izvorna stranica](https://sketchfab.com/3d-models/german-ww2-bomber-henschel-2ab32e5ad85d4bcdb32ee6e3ad793d9f).
+Ima 12564 trouglova, materijala 12, slika 6; fajl 0,85 MB. U katalogu je zasebna stavka „Hs 129” iz [bazena](../../../../data/ww2Aircraft.json), a nije u nivoima. Autor [mudroljub](https://sketchfab.com/mudroljub), [izvorna stranica](https://sketchfab.com/3d-models/german-ww2-bomber-henschel-2ab32e5ad85d4bcdb32ee6e3ad793d9f).
 
 Elise su uz vlasnikovo odobrenje [decimirane](../../../../scripts/glb-decimate.py) same (`--only`, `--keep 0 --shading 3 --tolerance .01`, slika najviše .03), sa 2.372 na 432 trouglova; model sada ima 10.091.

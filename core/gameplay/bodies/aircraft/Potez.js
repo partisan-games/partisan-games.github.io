@@ -7,7 +7,7 @@ import Bomb from '../projectiles/Bomb.js'
 import { turn } from '../../angles.js'
 import { advanceCrash, placeWreck, wreckImpact } from './wreck.js'
 import { mayEnter, touchdown } from './planeStates.js'
-import { modelStatistics } from '../../modelStatistics.js'
+import modelStatistics from '../../../../data/modelStatistics.json' with { type: 'json' }
 
 /**
  * Airspeed in metres a second: at takeoff, the slowest and fastest flight, and the change a second of full throttle.

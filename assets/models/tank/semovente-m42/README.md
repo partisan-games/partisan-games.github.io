@@ -6,4 +6,4 @@ Delovi su prvo smanjeni svaki za sebe: trup na 25.000 trouglova, svaka gusenica 
 
 Trup je u peščanoj osnovi, preko koje su Nemci nanosili maskirne šare ([Tamiya](https://www.tamiya.com/products/37029_painting/index.html)), bez šara; gusenice sa točkovima su u čeliku ([paint-vehicles.py](../../../../scripts/paint-vehicles.py)). Oznaka nema. Posle boja su upečene senke u uglovima, pa je model sabijen Dracom.
 
-Ima 14.998 trouglova (od 1.279.774), materijala 2, bez slike; fajl 171 KB. Napred je +z. U [bazenu vozila](../../../../core3d/actor/derived/ww2Vehicles.js) je visok 1,85 m, sa granatom 7,5 cm.
+Ima 14.998 trouglova (od 1.279.774), materijala 2, bez slike; fajl 171 KB. Napred je +z. U [bazenu vozila](../../../../data/ww2Vehicles.json) je visok 1,85 m, sa granatom 7,5 cm.

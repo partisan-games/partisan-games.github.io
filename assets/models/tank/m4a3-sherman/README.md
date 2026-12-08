@@ -10,4 +10,4 @@ STL je izvezen iz GLB-a u njegovim osama (`forward -Z`, `up Y`), kao kod [M4A1](
 
 Ima 3.530 trouglova, materijala 2, slika 0; fajl 31 KB (bio 0,46 MB). [Decimiran](../../../../docs/OBRADA-3D.md#smanjenje-trouglova) binarnom pretragom sa 3.621 (`--keep 0 --texels 1 --shading 10 --tolerance .01`) bez razlike na snimcima sa suncem; na 3.450 se menjaju nosači točkova. Obojen je u Olive Drab sa čeličnim gusenicama (`GLB_COLOURS` u [paint-vehicles.py](../../../../scripts/paint-vehicles.py)), a senke u uglovima daje [glb-bake-occlusion.py](../../../../scripts/glb-bake-occlusion.py). [Pregled](preview.png) je iz Blendera.
 
-U katalogu je zasebna stavka „Sherman M4A3” iz [bazena](../../../../core3d/actor/derived/ww2Vehicles.js), a nije u nivoima. Autor [mudroljub](https://sketchfab.com/mudroljub), [izvorna stranica](https://sketchfab.com/3d-models/m4a3-sherman-tank-40799cb260654f17ada9731c9f70b949).
+U katalogu je zasebna stavka „Sherman M4A3” iz [bazena](../../../../data/ww2Vehicles.json), a nije u nivoima. Autor [mudroljub](https://sketchfab.com/mudroljub), [izvorna stranica](https://sketchfab.com/3d-models/m4a3-sherman-tank-40799cb260654f17ada9731c9f70b949).

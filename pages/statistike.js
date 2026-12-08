@@ -1,5 +1,5 @@
-import { weaponStatistics } from '/core/gameplay/weaponStatistics.js'
-import { modelStatistics } from '/core/gameplay/modelStatistics.js'
+import weaponStatistics from '/data/weaponStatistics.json' with { type: 'json' }
+import modelStatistics from '/data/modelStatistics.json' with { type: 'json' }
 
 const escape = value => String(value).replace(/[&<>"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[char])
 

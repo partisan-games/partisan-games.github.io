@@ -1,5 +1,5 @@
 import { gameTitles } from '/games.js'
-import { weaponStatistics } from '/core/gameplay/weaponStatistics.js'
+import weaponStatistics from '/data/weaponStatistics.json' with { type: 'json' }
 import { partisanMixed, chetnikMixed, chetnikField, kocaUniform, savaUniform, germanField, germanMountain, waffenSSField, waffenSSGreatcoat,
   waffenSSGreatcoatCamouflage, waffenSSCamouflage, waffenSSOfficerGreatcoat, blackSS, waffenSSSnow,
   murgeInfantry, murgeMachineGunner } from '/core/actor/uniforms.js'
@@ -59,7 +59,7 @@ import * as workerModule from '/core3d/actor/derived/ww2/Worker.js'
 import * as prisonerModule from '/core3d/actor/derived/ww2/Prisoner.js'
 import Posture from '/core/gameplay/bodies/characters/Posture.js'
 import * as tankModule from '/core3d/actor/derived/Tank.js'
-import { modelStatistics } from '/core/gameplay/modelStatistics.js'
+import modelStatistics from '/data/modelStatistics.json' with { type: 'json' }
 import * as hotchkissModule from '/core3d/actor/derived/Hotchkiss.js'
 
 /** A character no game uses yet stays in the shared library, ready for one. */

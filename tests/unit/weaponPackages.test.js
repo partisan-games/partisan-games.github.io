@@ -7,7 +7,7 @@ import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js'
 import { createPageElements } from './helpers/dom.js'
 import { motionFilesFromDisk } from './helpers/motions.js'
 import { germanGuns, ownFirst, partisanGuns } from '/core3d/actor/derived/ww2/weaponPackages.js'
-import { weaponStatistics } from '/core/gameplay/weaponStatistics.js'
+import weaponStatistics from '/data/weaponStatistics.json' with { type: 'json' }
 import * as weaponModels from '/core3d/actor/weaponModels.js'
 
 test('each army has its package of guns as the owner set it, each a held model and the real gun it is', () => {

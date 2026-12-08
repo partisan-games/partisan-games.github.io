@@ -8,4 +8,4 @@ Izbor među tri preuzeta kandidata: 3D Tiger I ranije nije postojao u projektu; 
 
 Pregledač nije pokretan; ovo je izbor rezerve, bez promene nivoa.
 
-U katalogu je kao vozilo iz [bazena](../../../../core3d/actor/derived/ww2Vehicles.js), a nije u nivoima.
+U katalogu je kao vozilo iz [bazena](../../../../data/ww2Vehicles.json), a nije u nivoima.

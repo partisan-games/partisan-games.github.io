@@ -2,7 +2,7 @@
 
 ## Oklopna vozila na jugoslovenskom ratištu
 
-Spisak obuhvata oklopna kola, polugusenične transportere i oklopne vozove koji su od aprila 1941. do maja 1945. bili na tlu Jugoslavije, kod bilo koje vojske. Samo takva vozila mogu u nivoe, i po ovom spisku se proverava svaki nov model ([uvoz](../.agents/skills/game-asset-import/SKILL.md)). Tenkovi, tankete i samohodni topovi su u [tenkovima](TENKOVI.md). Mase, brzine i naoružanje modela su u [statistikama](../core/gameplay/modelStatistics.js).
+Spisak obuhvata oklopna kola, polugusenične transportere i oklopne vozove koji su od aprila 1941. do maja 1945. bili na tlu Jugoslavije, kod bilo koje vojske. Samo takva vozila mogu u nivoe, i po ovom spisku se proverava svaki nov model ([uvoz](../.agents/skills/game-asset-import/SKILL.md)). Tenkovi, tankete i samohodni topovi su u [tenkovima](TENKOVI.md). Mase, brzine i naoružanje modela su u [statistikama](../data/modelStatistics.json).
 
 | Vozilo | Proizvodnja | Vojske | Gde i kada | Izvor |
 |---|---|---|---|---|

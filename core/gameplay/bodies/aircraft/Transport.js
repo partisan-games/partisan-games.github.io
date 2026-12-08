@@ -1,5 +1,5 @@
 import Body from '../Body.js'
-import { modelStatistics } from '../../modelStatistics.js'
+import modelStatistics from '../../../../data/modelStatistics.json' with { type: 'json' }
 import { landing, mayEnter, parked } from './planeStates.js'
 
 /**

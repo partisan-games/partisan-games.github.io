@@ -14,7 +14,7 @@ import ShoreMachineGunSprite from '/core/actor/artillery/ShoreMachineGunSprite.j
 import { topProjection } from '/core/actor/projection.js'
 import { fromAbove } from './helpers.js'
 import scales from '../scales.js'
-import { modelStatistics } from '/core/gameplay/modelStatistics.js'
+import modelStatistics from '/data/modelStatistics.json' with { type: 'json' }
 
 /** Čamac is seen from above at 10 px a metre: the stage draws its blocks so, x across and z down the view. */
 const pxPerMeter = scales.top

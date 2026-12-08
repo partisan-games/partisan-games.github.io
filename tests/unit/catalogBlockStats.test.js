@@ -32,7 +32,7 @@ test('the Info opens with the block\'s description, above its values', () => {
 })
 
 test('every machine in the model statistics has a one-sentence description for its Info', async() => {
-  const { modelStatistics } = await import('/core/gameplay/modelStatistics.js')
+  const { default: modelStatistics } = await import('/data/modelStatistics.json', { with: { type: 'json' } })
   for (const [key, { description }] of Object.entries(modelStatistics))
     assert.match(description ?? '', /^[A-ZČĆŠĐŽ].*\.$/u, key)
 })

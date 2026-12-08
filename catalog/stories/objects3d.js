@@ -1,7 +1,7 @@
 import { gameTitles } from '/games.js'
 import { Group } from 'three'
 import Stage3D from '../Stage3D.js'
-import { modelStatistics } from '/core/gameplay/modelStatistics.js'
+import modelStatistics from '/data/modelStatistics.json' with { type: 'json' }
 import Dummy from '../Dummy.js'
 import { playerControls } from '../playerControls.js'
 import * as flyingFortressModule from '/core3d/aircraft/derived/FlyingFortress.js'

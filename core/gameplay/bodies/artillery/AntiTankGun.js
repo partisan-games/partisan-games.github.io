@@ -4,7 +4,7 @@ import ProjectilePool from '../projectiles/ProjectilePool.js'
 import Shell from '../projectiles/Shell.js'
 import { tank } from '../vehicles/Tank.js'
 import { lowArc } from '../ballistics.js'
-import { modelStatistics } from '../../modelStatistics.js'
+import modelStatistics from '../../../../data/modelStatistics.json' with { type: 'json' }
 import { toughness } from '../../durability.js'
 import CrewHealth from './CrewHealth.js'
 

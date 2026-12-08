@@ -1,4 +1,4 @@
-import { modelStatistics } from '/core/gameplay/modelStatistics.js'
+import modelStatistics from '/data/modelStatistics.json' with { type: 'json' }
 import { pair, single } from './ww2Aircraft.js'
 
 const body = { file: 'aircraft/messerschmitt-bf-109/model.glb', scale: 1 }

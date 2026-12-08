@@ -212,7 +212,7 @@ export default [{
     'no-restricted-imports': ['error', {
       patterns: [{
         regex: '^(/|three)',
-        message: 'core/gameplay, core/runtime and core/collision import only each other, by relative path: no games, page, rendering or io.',
+        message: 'core/gameplay, core/runtime and core/collision import only each other and data, by relative path: no games, page, rendering or io.',
       }, {
         // a relative path must not climb out of the three pure folders either
         regex: '^\.\.?/(.*/)?((io|actor|objects|utils|ui|core3d|scenes|libs|config)(/|\.js$)|(Scene|Scene2D|Scene3D|Renderer2D|World|GameLoop|PausePolicy|constants|Vector)\.js$)',

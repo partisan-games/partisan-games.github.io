@@ -1,4 +1,4 @@
-import { modelStatistics } from '/core/gameplay/modelStatistics.js'
+import modelStatistics from '/data/modelStatistics.json' with { type: 'json' }
 import { modelPerformance } from '/core/gameplay/modelPerformance.js'
 
 // the model has its nose along +z; turned, it faces ahead, as the game flies it; its height makes its wingspan 0.585 of

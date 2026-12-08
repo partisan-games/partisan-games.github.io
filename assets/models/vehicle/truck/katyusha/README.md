@@ -21,4 +21,4 @@ Svaki deo je pre sklapanja smanjen za sebe (`w`): kabina na 3.500 trouglova, ša
 
 Ceo je u zaštitnoj zelenoj 4BO, a gume su gumene ([paint-vehicles.py](../../../../../scripts/paint-vehicles.py)). Oznaka nema. Posle boja su upečene senke u uglovima, pa je model sabijen Dracom.
 
-Ima 9.715 trouglova (od 70.420), materijala 2, bez slike; fajl 110 KB. Napred je +z. U [bazenu vozila](../../../../../core3d/actor/derived/ww2Vehicles.js) je visok 2,52 m, koliko daje prava dužina ZIS-6, 6,06 m, i ne puca, jer bazen ne gađa raketama.
+Ima 9.715 trouglova (od 70.420), materijala 2, bez slike; fajl 110 KB. Napred je +z. U [bazenu vozila](../../../../../data/ww2Vehicles.json) je visok 2,52 m, koliko daje prava dužina ZIS-6, 6,06 m, i ne puca, jer bazen ne gađa raketama.

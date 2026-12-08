@@ -68,7 +68,7 @@ function* pointsOf(object) {
 
 test('every gun of the catalogue shows its description and real values in the Info', async() => {
   const { props } = await import('/catalog/stories/props3d.js')
-  const { weaponStatistics } = await import('/core/gameplay/weaponStatistics.js')
+  const { default: weaponStatistics } = await import('/data/weaponStatistics.json', { with: { type: 'json' } })
   const { default: weaponProp } = await import('/core3d/actor/WeaponProp.js')
   const guns = props.filter(story => story.block?.default === weaponProp)
   assert.ok(guns.length > 10)

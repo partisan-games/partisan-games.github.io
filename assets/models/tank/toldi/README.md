@@ -6,7 +6,7 @@ Kupola je odštampana zasebno, pa je [skript](../../../../scripts/stl-to-glb.py)
 
 Trup je u zelenoj osnovi mađarske maskirne boje iz 1941, bez smeđih i oker mrlja (procena), gusenice sa pogonskim i zateznim točkom u čeliku, gume nosećih točkova u gumi, a top od 20 mm i mitraljez, izabrani sa `pick` jer cev ide duž z, crni ([paint-vehicles.py](../../../../scripts/paint-vehicles.py)). Oznake nema. Posle boja su upečene senke u uglovima, pa je model sabijen Dracom.
 
-Ima 15.753 trougla (od 70.850), materijala 4, bez slike; fajl 174 KB. U [bazenu vozila](../../../../core3d/actor/derived/ww2Vehicles.js) dobija pravu dužinu trupa, 4,75 m, sa granatom od 20 mm.
+Ima 15.753 trougla (od 70.850), materijala 4, bez slike; fajl 174 KB. U [bazenu vozila](../../../../data/ww2Vehicles.json) dobija pravu dužinu trupa, 4,75 m, sa granatom od 20 mm.
 
 ## Delovi
 
