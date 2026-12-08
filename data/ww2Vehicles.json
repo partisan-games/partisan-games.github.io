@@ -285,6 +285,17 @@
     "muzzle": [-0.011, 2.383, -4.443],
     "alphaTest": 0.5
   },
+  "panther-a-2": {
+    "name": "Panther A",
+    "physicalModel": "panther",
+    "kind": "mediumTank",
+    "paint": "dunkelgrau",
+    "shell": "shell75",
+    "file": "tank/panther-a-2/model.glb",
+    "size": 2.99,
+    "noseDeg": 180,
+    "muzzle": [-0.017, 2.279, -4.416]
+  },
   "t-34-85": {
     "name": "T-34-85",
     "kind": "mediumTank",
@@ -360,6 +371,17 @@
     "size": 2.84,
     "noseDeg": 90,
     "muzzle": [-0.059, 2.027, -4.113]
+  },
+  "tiger-i-e": {
+    "name": "Tiger I E",
+    "physicalModel": "tiger-i",
+    "kind": "heavyTank",
+    "paint": "dunkelgrau",
+    "shell": "shell75",
+    "file": "tank/tiger-i-e/model.glb",
+    "size": 2.98,
+    "noseDeg": 180,
+    "muzzle": [0.002, 2.272, -4.349]
   },
   "stug-iii-g": {
     "name": "StuG III G",
@@ -757,6 +779,15 @@
     "kind": "car",
     "paint": "dunkelgrau",
     "file": "vehicle/car/kubelwagen/model.fbx",
+    "size": 1.676,
+    "noseDeg": 0
+  },
+  "kubelwagen-2": {
+    "name": "Kübelwagen s krovom",
+    "physicalModel": "kubelwagen",
+    "kind": "car",
+    "paint": "dunkelgrau",
+    "file": "vehicle/car/kubelwagen-2/model.glb",
     "size": 1.676,
     "noseDeg": 0
   },

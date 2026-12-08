@@ -80,8 +80,10 @@ def from_afar(srgb):
     """
     return [c + .07 * (1 - c) for c in srgb]
 RUBBER, SHEEN = [.12, .12, .11], [.1] * 3
-# bare steel of tracks, dark with oil and dirt
+# bare steel of tracks, dark with oil and dirt, the standard of every tank (owner: the Panzer I's and the Firefly's)
 TRACK = [.23, .21, .19]
+# road wheels without a tyre of their own, where they lie on the tracks: a shade lighter, so they show (owner)
+ROAD_WHEEL = [1.35 * c for c in TRACK]
 WOOD = [.45, .33, .19]
 
 
@@ -409,7 +411,7 @@ T_34_LOWPOLY = 'assets/models/tank/t-34-lowpoly/model.glb'
 # its 32 px palette as squares of 4 px in the bottom row, left to right, and their paints (owner): the two greens and
 # the dark green road wheels, whose tyres share their square, steel with the tracks, the orange headlight steel grey
 # its tracks in TRACK, as the Panzer I's, and its road wheels a shade lighter so they show against them (owner)
-T_34_LOWPOLY_SQUARES = {0: from_afar(GREEN_4BO), 1: [.92 * c for c in from_afar(GREEN_4BO)], 2: TRACK, 4: [1.35 * c for c in TRACK],
+T_34_LOWPOLY_SQUARES = {0: from_afar(GREEN_4BO), 1: [.92 * c for c in from_afar(GREEN_4BO)], 2: TRACK, 4: ROAD_WHEEL,
                         5: [.62, .63, .62]}
 
 
@@ -691,6 +693,12 @@ GLB_COLOURS = {
     # the Panzer IV G from print STLs, in Dunkelgrau (owner): its tracks and
     # running gear steel
     'assets/models/tank/panzer-iv/model.glb': {'paint': from_afar(GREY), 'track': TRACK},
+    # the Tiger I E (mid production) from a print STL, a lighter choice beside the FBX Tiger (owner), in Dunkelgrau with steel running gear
+    'assets/models/tank/tiger-i-e/model.glb': {'paint': from_afar(GREY), 'track': TRACK},
+    # the Panther A from a print STL, a lighter choice beside the FBX Panther (owner), the same way
+    'assets/models/tank/panther-a-2/model.glb': {'paint': from_afar(GREY), 'track': TRACK},
+    # the Kübelwagen with its top up from a print STL, another look beside the FBX one (owner)
+    'assets/models/vehicle/car/kubelwagen-2/model.glb': {'paint': from_afar(GREY), 'tyre': RUBBER},
     # the Jagdpanzer 38(t) from a print STL, in Dunkelgrau (owner): its tracks and running gear steel
     'assets/models/tank/jagdpanzer-38t/model.glb': {'paint': from_afar(GREY), 'track': TRACK},
     # the Polish TK3 the Germans handed to the NDH in 1942 kept its Polish paint, whose colour no source gives: olive drab, the

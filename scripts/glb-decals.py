@@ -87,6 +87,15 @@ MARKINGS = {
     ]},
     # the Panzer IV G from print STLs, in millimetres: the cross on each side of its turret, ahead of the side hatch,
     # its largest flat plate (owner)
+    # the Tiger I E (mid production) from a print STL, in millimetres: the cross on the flat front of each turret side, ahead of the spare
+    # links; the hull side is only 1.7 high between fender and tow cable
+    'assets/models/tank/tiger-i-e/model.glb': {'marks': [
+        ('cross', (30, 23.2, -3), (-1, 0, 0), 3.4), ('cross', (-30, 23.2, -3), (1, 0, 0), 3.4),
+    ]},
+    # the Panther A from a print STL, in millimetres: the cross in the middle of each sloped turret side
+    'assets/models/tank/panther-a-2/model.glb': {'marks': [
+        ('cross', (30, 23, -8.5), (-1, 0, 0), 4), ('cross', (-30, 23, -8.5), (1, 0, 0), 4),
+    ]},
     'assets/models/tank/panzer-iv/model.glb': {'marks': [
         ('cross', (30, 20, -1), (-1, 0, 0), 3), ('cross', (-30, 20, -1), (1, 0, 0), 3),
     ]},
@@ -179,6 +188,16 @@ MARKINGS = {
     'assets/models/aircraft/vought-f4u-corsair-lowpoly/model.glb': {'marks': [
         ('star and bars', (-4, .5, 20), (0, 0, -1), 2.4), ('star and bars', (-4, .5, -20), (0, 0, 1), 2.4),
         ('star and bars', (1, 20, 6), (0, -1, 0), 2.6, (1, 0, 0)),
+    ]},
+    # AR-40 print STLs, in millimetres with the nose along +z: the mark on the flat plate of each side, measured by rays
+    'assets/models/tank/sherman-firefly/model.glb': {'marks': [
+        ('white star', (30, 15, -12), (-1, 0, 0), 4), ('white star', (-30, 15, -12), (1, 0, 0), 4),
+    ]},
+    'assets/models/tank/m5a1-stuart/model.glb': {'marks': [
+        ('white star', (30, 14.8, -5), (-1, 0, 0), 2.6), ('white star', (-30, 14.8, -5), (1, 0, 0), 2.6),
+    ]},
+    'assets/models/vehicle/truck/opel-maultier/model.glb': {'marks': [
+        ('cross', (30, 15.25, -12), (-1, 0, 0), 2.4), ('cross', (-30, 15.25, -12), (1, 0, 0), 2.4),
     ]},
     # the B-17, its nose along +z and its left wing along +x: the star and bars on the upper left wing, the lower right
     # one, pointing to the nose, and on each side of the fuselage, ahead of the tail

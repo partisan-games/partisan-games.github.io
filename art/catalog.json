@@ -4306,6 +4306,13 @@
        "folders": []
       },
       {
+       "name": "panther-a-2",
+       "files": [
+        ["model.glb",0.2]
+       ],
+       "folders": []
+      },
+      {
        "name": "panzer-38t",
        "files": [
         ["model.glb",0.1]
@@ -4593,6 +4600,13 @@
        "folders": []
       },
       {
+       "name": "tiger-i-e",
+       "files": [
+        ["model.glb",0.2]
+       ],
+       "folders": []
+      },
+      {
        "name": "tiger-i-lowpoly",
        "files": [
         ["model.glb",0.0]
@@ -4692,7 +4706,7 @@
         {
          "name": "m5a1-half-track",
          "files": [
-          ["model.glb",0.2]
+          ["model.glb",0.1]
          ],
          "folders": []
         },
@@ -4840,6 +4854,13 @@
          "name": "kubelwagen",
          "files": [
           ["model.fbx",0.1]
+         ],
+         "folders": []
+        },
+        {
+         "name": "kubelwagen-2",
+         "files": [
+          ["model.glb",0.1]
          ],
          "folders": []
         },
@@ -5085,7 +5106,7 @@
         {
          "name": "fiat-626-cerada",
          "files": [
-          ["model.glb",0.2]
+          ["model.glb",0.1]
          ],
          "folders": []
         },

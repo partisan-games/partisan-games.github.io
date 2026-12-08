@@ -6,7 +6,7 @@ Redosled: prvo ono od čega drugo zavisi ili što menja iste fajlove, da se svak
 
 | # | ID | Posao | Ko | Status |
 |---|---|---|---|---|
-| 1 | [AR-40](#ar-40) | Uvoz modela iz Telegram Desktop-a: prvo tipovi kojih nema u projektu, pa zamene za teške FBX modele | Claude | 🔄 In progress |
+| 1 | [AR-40](#ar-40) | Uvoz modela iz Telegram Desktop-a: prvo tipovi kojih nema u projektu, pa lakše alternative teškim FBX modelima | Claude | 🔄 In progress |
 | 2 | [AR-41](#ar-41) | Sabijanje teških modela po delovima: gusenice, točkovi i gume posebnom binarnom pretragom | Claude | 🔄 In progress |
 | 3 | [EN-03](#en-03) | Brže učitavanje: modeli olakšani i sabijeni, kadar najviše 100.000 trouglova, keš | Claude | 🔄 In progress |
 | 4 | [EN-02](#en-02) | Modeli ostalih 3D igara iznad 5 MB učitavaju se po potrebi, i na sporoj vezi | Claude | 📋 TODO |
@@ -26,21 +26,20 @@ Redosled: prvo ono od čega drugo zavisi ili što menja iste fajlove, da se svak
 
 U [Telegram Desktop](C:/Users/d_pavlica/Downloads/Telegram%20Desktop) je stiglo mnogo modela, uglavnom STL za štampu 1:100 i 1:56. Uvoz ide po [OBRADA-3D](OBRADA-3D.md) (binarna pretraga, najviše 50.000 trouglova, Dunkelgrau za nemačka vozila, boja i oznake, izgled bez slike), a uvezena arhiva ide u Korpu.
 
-- [ ] Claude: oznake Firefly-ja, Stuarta i Maultiera postaviti kad se provere na snimku.
 - Ne uvozi se ponovo:
   - Odbijeno, deformisano i na 50.000 trouglova: Elefant, Horch 830 R, Steyr 250, Fiat 3000, Semovente M43, AS-42, AS43, Cingoletta L40, Dovunque 35 i blindirani, Lince, S-37, 3RO, Fiat 665NM Protetto, Renault ADR i oklopni ADR.
   - Preskočeno, van ratišta: Cromwell, Bison II, Karl-Gerät, Zaamurets (Prvi svetski rat), „Panzer IV 88 mm” (izmišljen), 3,7 cm TAK 1918 (Prvi svetski rat), KV-2, T-35, BT-5, IS-3, BA-6, BA-10.
-- [ ] Claude: iz arhive uvesti samo zamene za teške FBX modele (Tiger I, Panther, Kübelwagen), jednu po jednu; zamena ostaje samo ako je lakša i izgleda isto kao postojeći model (vlasnik).
+- [x] Claude: iz arhive uvesti lakše modele Tigera I, Panthera i Kübelwagena kao dodatnu mogućnost uz teške FBX modele, ne kao zamenu (vlasnik), jedan po jedan. Tiger I: [tiger-i-e](../assets/models/tank/tiger-i-e/README.md), 209 KB. Panther: [panther-a-2](../assets/models/tank/panther-a-2/README.md), 167 KB. Kübelwagen s krovom: [kubelwagen-2](../assets/models/vehicle/car/kubelwagen-2/README.md), 94 KB, nije lakši od FBX-a (141 KB), ali je drugačiji (vlasnik).
   - Ne uvozi se (vlasnik): ostali modeli tipova koje imamo, posleratni (T-72, Centurion), piloti, sovjetski mitraljez, stanica i paketi Marharyte Bohush.
-- [ ] Gotovo kad: Tiger I, Panther i Kübelwagen su zamenjeni lakšim modelom ili odbijeni sa razlogom, a oznake postavljene.
+- [x] Gotovo kad: Tiger I, Panther i Kübelwagen imaju lakši model ili su odbijeni sa razlogom.
 
 <a id="ar-41"></a>
 ### AR-41 · Sabijanje teških modela po delovima
 
 Kod modela iz STL-a za štampu gusenice, točkovi i gume nose velik deo trouglova, a granicu celog modela određuje trup; posebna binarna pretraga samo za taj deo (`--materials` u [glb-decimate](../scripts/glb-decimate.py), [postupak](OBRADA-3D.md#smanjenje-trouglova)) spustila je SU-100 sa 33.592 na 23.199 trouglova bez vidljive razlike (vlasnik: „uradi to isto sa svim ostalim teškim modelima”).
 
-- [ ] Claude: FBX modeli kataloga (Tiger I, Panther, Kübelwagen, Volkswagen 82E, GAZ-AAA i drugi) izmeriti i sabiti po delovima one čiji deo ima preko 10.000 trouglova, redom od najtežeg dela (vlasnik).
-- [ ] Gotovo kad: svaki model čiji deo ima preko 10.000 trouglova je sabijen po delovima ili README beleži granicu, a katalog ga prikazuje isto kao pre.
+- [x] Claude: FBX modeli kataloga (Tiger I, Panther, Kübelwagen, Volkswagen 82E, GAZ-AAA i drugi) izmeriti i sabiti po delovima one čiji deo ima preko 10.000 trouglova, redom od najtežeg dela (vlasnik). Izmereno 8. 12. 2026: Tiger I ima 4.132 trougla, Panther 4.923, Kübelwagen 6.504; deo preko 10.000 ima samo Lancia 1ZM, čiji FBX je samo izvor, a igra crta njen GLB od 5.266. Teški GLB modeli (vlasnik: „probaj to za sve teške modele”): posebno su sabijeni gusenice ili gume Firefly-a, Stuarta, M5A1 half-tracka, Nimroda, oba Fiata 626 i topa M5; Panzer IV, Panther A 2 i Jagdpanzer 38(t) već na 70 % dobijaju uglaste točkove, a čelik BR 57 nije proveren jer je ispod oklopa.
+- [x] Gotovo kad: svaki model čiji deo ima preko 10.000 trouglova je sabijen po delovima ili README beleži granicu, a katalog ga prikazuje isto kao pre.
 
 <a id="en-03"></a>
 ### EN-03 · Brže učitavanje 3D scena
