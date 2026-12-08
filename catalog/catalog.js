@@ -74,8 +74,9 @@ export function findStory(kinds, address) {
 /** The views of 2D soldiers and planes, each a pool that every game of that view can use (owner, 2026-11-29). */
 const views = { side: 'Bočno', front: 'Spreda', top: 'Odozgo' }
 
-/** Where a story of a `subgroup` would stand apart, in its dimension, group and view. */
-const subgroupKey = (story, group) => story.subgroup && [dimensionOf(story), ...group, story.subgroup].join('/')
+/** Where a story of a `subgroup` would stand apart: its dimension, section and subgroup, so that its stories count
+ * together across the groups and views under them, as the trains split into locomotives and wagons. */
+const subgroupKey = (story, group) => story.subgroup && [dimensionOf(story), group[0], story.subgroup].join('/')
 
 /**
  * Partisans and multi-view soldiers sit directly in their army; other single-view art sits under its view. A story of a
@@ -129,7 +130,7 @@ function armyGroupOf(kind, story) {
  * partisans and the Germans (owner, 2026-11-30); each level of the tree follows it, and a name it lacks comes after.
  */
 const sectionOrder = ['Vojnici', 'Partizani', 'Nemci', 'Četnici', 'Italijani', 'Bočno', 'Spreda', 'Odozgo',
-  'Tenkovi', 'Oklopna vozila', 'Vozila', 'Kamioni', 'Automobili', 'Motocikli', 'Vozovi', 'Avioni', 'Brodovi', 'Artiljerija', 'Oružje', 'Scenografija', 'Zgrade', 'Kuće grada', 'Ruine', 'Spomenici', 'Selo',
+  'Tenkovi', 'Oklopna vozila', 'Vozila', 'Kamioni', 'Automobili', 'Motocikli', 'Vozovi', 'Oklopni vozovi', 'Lokomotive', 'Vagoni', 'Avioni', 'Brodovi', 'Artiljerija', 'Oružje', 'Scenografija', 'Zgrade', 'Kuće grada', 'Ruine', 'Spomenici', 'Selo',
   'Ograde i kapije', 'Zakloni', 'Tragovi rata', 'Olupine', 'Pali borci', 'Krv', 'Predmeti', 'Drveće', 'Teren', 'Efekti']
 const rank = title => (index => index < 0 ? sectionOrder.length : index)(sectionOrder.indexOf(title))
 

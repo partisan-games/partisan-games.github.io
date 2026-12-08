@@ -96,6 +96,18 @@ MARKINGS = {
     'assets/models/tank/panther-a-2/model.glb': {'marks': [
         ('cross', (30, 23, -8.5), (-1, 0, 0), 4), ('cross', (-30, 23, -8.5), (1, 0, 0), 4),
     ]},
+    # the Panzerjäger-Triebwagen 51 from a 1:72 print STL, in millimetres: the cross on each sloped side, between the doors
+    'assets/models/vehicle/train/panzerjaeger-triebwagen-51/model.glb': {'marks': [
+        ('cross', (40, 30, 10), (-1, 0, 0), 9), ('cross', (-40, 30, 10), (1, 0, 0), 9),
+    ]},
+    # the Soviet armoured wagon with guns, in its STL's units: the star on each side, ahead of the doors
+    'assets/models/vehicle/train/soviet-gun-wagon/model.glb': {'marks': [
+        ('red star', (3, .85, -.7), (-1, 0, 0), .35), ('red star', (-3, .85, -.7), (1, 0, 0), .35),
+    ]},
+    # the armoured wagon and the command car of the 1:72 BP 45 print, in millimetres: the cross on each sloped side
+    **{f'assets/models/vehicle/train/{car}/model.glb': {'marks': [
+        ('cross', (40, 29, -20), (-1, 0, 0), 9), ('cross', (-40, 29, -20), (1, 0, 0), 9),
+    ]} for car in ('armored-wagon', 'bp-command-car')},
     'assets/models/tank/panzer-iv/model.glb': {'marks': [
         ('cross', (30, 20, -1), (-1, 0, 0), 3), ('cross', (-30, 20, -1), (1, 0, 0), 3),
     ]},

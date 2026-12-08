@@ -83,18 +83,28 @@ test('Drvar sprites stay under 2D despite needing a 3D stage, while real models 
   }
 })
 
-test('the partisan women stand after the men and the wagons after the locomotives, set apart by a line', () => {
+test('every train stands under Vozovi, its armoured trains, locomotives and wagons each in their own group', () => {
+  const split = withSubgroups(kinds)
+  for (const kind of split) for (const story of kind.stories.filter(story => story.id?.startsWith('vagon-')))
+    assert.equal(groupOf(kind, story)[0], 'Vozovi', story.name)
+})
+
+test('every train in the catalog opens its Info with its description', () => {
+  const trains = kinds.flatMap(kind => kind.stories).filter(story => story.id?.startsWith('vagon-'))
+  assert.ok(trains.length > 0)
+  for (const story of trains) assert.match(story.intro ?? '', /^[A-ZČĆŠĐŽ].*\.$/u, story.name)
+})
+
+test('the partisan women stand after the men, set apart by a line', () => {
   const root = document.createElement('nav')
   createCatalog(root, kinds)
   const dimension3d = [...root.querySelectorAll('summary')].find(summary => summary.textContent === '3D').parentElement
   const group3d = title => [...dimension3d.querySelectorAll('summary')].find(summary => summary.textContent === title).parentElement
-  for (const [title, second] of [['Partizani', 'Milka'], ['Vozovi', 'Drveni vagon']]) {
-    const links = [...group3d(title).querySelectorAll(':scope > a')]
-    const band = links.map(link => link.classList.contains('catalog-second-band'))
-    assert.ok(band.includes(false), `${title}: a first band`)
-    assert.deepEqual(band, [...band].sort((a, b) => a - b), `${title}: the second band last`)
-    assert.ok(band[links.findIndex(link => link.textContent === second)], `${title}: ${second} in the second band`)
-  }
+  const links = [...group3d('Partizani').querySelectorAll(':scope > a')]
+  const band = links.map(link => link.classList.contains('catalog-second-band'))
+  assert.ok(band.includes(false), 'a first band')
+  assert.deepEqual(band, [...band].sort((a, b) => a - b), 'the second band last')
+  assert.ok(band[links.findIndex(link => link.textContent === 'Milka')], 'Milka in the second band')
 })
 
 test('in every group the names go in the alphabet, each band apart', () => {

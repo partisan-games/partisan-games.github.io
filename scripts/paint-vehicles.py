@@ -664,15 +664,12 @@ GLB_COLOURS = {
                                                               'tyre': RUBBER, 'gun': from_afar(GREY)},
     'assets/models/vehicle/armored-car/sdkfz-251/model.glb': {'paint': from_afar(GREY), 'track': TRACK,
                                                               'tyre': RUBBER, 'gun': from_afar(GREY)},
-    # the armoured train of BP 42/44 build, factory painted in Dunkelgelb from 1943 (tank-afv.com/armored-trains);
-    # its chassis, wheels and bogies steel; the engine and its tender carry the camouflage over it in a picture
-    # (scripts/glb-camouflage.py)
-    'assets/models/vehicle/train/armored-wagon/model.glb': {'paint': from_afar(DUNKELGELB), 'steel': TRACK},
+    # the armoured wagon of BP 42/44 build in Dunkelgrau, as every German vehicle (owner), its chassis, wheels and bogies
+    # steel; the engine and its tender carry their camouflage in a picture (scripts/glb-camouflage.py)
+    'assets/models/vehicle/train/armored-wagon/model.glb': {'paint': from_afar(GREY), 'steel': TRACK, 'shade': from_afar([.75 * c for c in GREY])},
     **{f'assets/models/vehicle/train/{car}/model.glb': {'steel': TRACK} for car in ('br57-armored', 'br57-armored-tender')},
     # the command car of the same print in Dunkelgrau (owner), its bogies steel
-    'assets/models/vehicle/train/bp-command-car/model.glb': {'paint': from_afar(GREY), 'steel': TRACK},
-    # the Polish Tatra T18 draisine, dark green in 1939 (tank-afv.com), as the olive drab of the TK3: its wheels steel
-    'assets/models/vehicle/train/tatra-t18/model.glb': {'paint': from_afar(OLIVE_DRAB), 'steel': TRACK},
+    'assets/models/vehicle/train/bp-command-car/model.glb': {'paint': from_afar(GREY), 'steel': TRACK, 'shade': from_afar([.75 * c for c in GREY])},
     # the Hungarian Toldi I from print STLs, of the April war of 1941, in the green base of its camouflage without
     # the brown and ochre patches: its tracks steel, the tyres of its road wheels rubber
     'assets/models/tank/toldi/model.glb': {'paint': from_afar(HUNGARIAN_GREEN), 'track': TRACK, 'tyre': RUBBER,
@@ -697,6 +694,12 @@ GLB_COLOURS = {
     'assets/models/tank/tiger-i-e/model.glb': {'paint': from_afar(GREY), 'track': TRACK},
     # the Panther A from a print STL, a lighter choice beside the FBX Panther (owner), the same way
     'assets/models/tank/panther-a-2/model.glb': {'paint': from_afar(GREY), 'track': TRACK},
+    # the Panzerjäger-Triebwagen 51 from a print STL, in Dunkelgrau with steel bogies
+    'assets/models/vehicle/train/panzerjaeger-triebwagen-51/model.glb': {'paint': from_afar(GREY), 'steel': TRACK, 'shade': from_afar([.75 * c for c in GREY])},
+    # the Soviet armoured wagon with guns, in 4BO with steel bogies
+    # the insides of its firing ports a shade darker, as the hollows they are (owner: subtle)
+    'assets/models/vehicle/train/soviet-gun-wagon/model.glb': {'paint': from_afar(GREEN_4BO), 'steel': TRACK,
+                                                                'shade': from_afar([.55 * c for c in GREEN_4BO])},
     # the Kübelwagen with its top up from a print STL, another look beside the FBX one (owner)
     'assets/models/vehicle/car/kubelwagen-2/model.glb': {'paint': from_afar(GREY), 'tyre': RUBBER},
     # the Jagdpanzer 38(t) from a print STL, in Dunkelgrau (owner): its tracks and running gear steel
@@ -817,9 +820,6 @@ GLB_COLOURS = {
     # the IS-2 from 3ds Max, one grey model rebuilt with its running gear cut out (scripts/stl-to-glb.py), in 4BO with
     # steel tracks and wheels
     'assets/models/tank/is-2-lowpoly/model.glb': {'paint': from_afar(GREEN_4BO), 'track': TRACK},
-    # the wooden wagon of the narrow gauge in weathered brown boards, not its author's bright orange, its irons dark
-    'assets/models/vehicle/train/narrow-boxcar/model.glb': {'LightWood': [.49, .38, .27], 'DarkWood': [.36, .27, .19],
-                                                            'Grey': [.21, .2, .19]},
 }
 
 
@@ -837,6 +837,8 @@ BARE_COLOURS = {
     'assets/models/vehicle/armored-car/panzerwerfer-42/model.glb': {
         **{name: from_afar(GREY) for name in ('wheell4basealfa.mtl', 'wheelr1all_wheels01.mtl.002', 'enumeratornumber1.mtl', 'enumeratornumber2.mtl', 'enumeratornumber3.mtl')},
         'trackrtrack.mtl': TRACK},
+    # the camouflaged armoured train, in Dunkelgrau without its picture, as a grey look of it (owner)
+    **{f'assets/models/vehicle/train/{car}/model.glb': {'paint': from_afar(GREY)} for car in ('br57-armored', 'br57-armored-tender')},
 }
 
 

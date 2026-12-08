@@ -63,7 +63,7 @@ test('a freight wagon is never an engine nor narrow-gauge, so a freight train ha
 
 test('the vents of the light wooden wagon stand on its roof, none hangs over it', async t => {
   const Train = await loadedTrain(t)
-  const train = new Train(['narrow-boxcar-lowpoly'])
+  const train = new Train(['narrow-boxcar'])
   train.mesh.updateMatrixWorld(true)
   const meshes = []
   train.mesh.traverse(part => part.isMesh && meshes.push(part))
@@ -97,4 +97,22 @@ test('the narrow-gauge engine carries a red star on its smokebox door, ahead, as
   const behind = new THREE.Raycaster(at, new THREE.Vector3(0, 0, 1).transformDirection(engine.matrixWorld))
   const [door] = behind.intersectObject(engine, true).filter(hit => hit.object !== star)
   assert.ok(door && door.distance < .02, `on the door, ${door?.distance.toFixed(3)} m before it`)
+})
+
+test('an armoured car fires each gun from the mouth of its barrel, along it, out of the car', async t => {
+  const Train = await loadedTrain(t)
+  for (const kind of ['armored-wagon', 'panzerjaeger-triebwagen-51', 'soviet-gun-wagon']) {
+    const train = new Train([kind])
+    assert.deepEqual(train.acts, ['attack'], kind)
+    train.act('attack')
+    train.update(0)
+    const car = new THREE.Box3().setFromObject(train.mesh.children[0], true)
+    for (const flash of train.flashes) {
+      const { position } = flash.mesh, way = new THREE.Vector3(0, 0, 1).applyQuaternion(flash.mesh.quaternion)
+      assert.ok(flash.mesh.visible, kind)
+      assert.ok(car.containsPoint(position) && position.y > (car.min.y + car.max.y) / 2, `${kind}: on the car, up on a turret`)
+      assert.ok(way.dot(position.clone().setY(0)) > 0, `${kind}: out of the car`)
+    }
+  }
+  assert.equal(new Train(['boxcar']).acts, undefined, 'a wagon without guns does not fire')
 })

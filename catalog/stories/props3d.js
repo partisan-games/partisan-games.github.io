@@ -287,13 +287,13 @@ const village = Object.entries(ruralModule.rurals).map(([kind, { name, model }])
 }))
 
 /**
- * Each railway car alone, a locomotive with its tender (owner, 2026-12-06), the wagons after the locomotives; a whole
+ * Each railway car alone, under armoured trains, locomotives or wagons (owner, 2026-12-08), a locomotive with its tender (owner, 2026-12-06), the armoured train without a dividing line (owner, 2026-12-08); a whole
  * train is put together in its game.
  */
 const tenders = Object.values(trainModule.railwayCars).map(({ tender }) => tender).filter(Boolean)
-const trains = Object.entries(trainModule.railwayCars).filter(([kind]) => !tenders.includes(kind)).map(([kind, { name, narrow, engine, tender }]) => ({
-  id: `vagon-${kind}`, name, game: gameTitles(narrow ? 'ostrelj' : 'ratweek'), block: trainModule, stage: Stage3D,
-  catalogGroup: ['Vozila'], subgroup: 'Vozovi', secondBand: !engine,
+const trains = Object.entries(trainModule.railwayCars).filter(([kind]) => !tenders.includes(kind)).map(([kind, { name, narrow, engine, armored, tender }]) => ({
+  id: `vagon-${kind}`, name, intro: modelStatistics[kind]?.description, game: gameTitles(narrow ? 'ostrelj' : 'ratweek'), block: trainModule, stage: Stage3D,
+  catalogGroup: ['Vozila', armored ? 'Oklopni vozovi' : engine ? 'Lokomotive' : 'Vagoni'], subgroup: 'Vozovi',
   create: async stage => {
     const cars = tender ? [kind, tender] : [kind]
     await requestModels(trainModule.modelsOf(cars))

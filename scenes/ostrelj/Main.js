@@ -119,9 +119,9 @@ const seenThrough = (body, matrix) => {
  */
 export const ostrelj = {
   // the flat wagons of the fighters right behind the locomotive (owner)
-  train: ['narrow-locomotive', 'narrow-flatcar', 'narrow-flatcar', 'narrow-boxcar-lowpoly', 'narrow-boxcar-lowpoly'],
+  train: ['narrow-locomotive', 'narrow-flatcar', 'narrow-flatcar', 'narrow-boxcar', 'narrow-boxcar'],
   // the Supreme Staff's wagons stand on the siding, `x` from the main line, from `z`
-  staff: { x: 4.5, z: -8.5, cars: ['narrow-boxcar-lowpoly', 'narrow-boxcar-lowpoly'] },
+  staff: { x: 4.5, z: -8.5, cars: ['narrow-boxcar', 'narrow-boxcar'] },
   // the 760 mm track, laid from `from` to `to` along z
   track: { from: -1600, to: 60 },
   // the stony clearing of the station, `half` metres either side of the line, from `from` to `to`; firs beyond it

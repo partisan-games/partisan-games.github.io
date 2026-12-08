@@ -5006,13 +5006,6 @@
         {
          "name": "narrow-boxcar",
          "files": [
-          ["model.glb",0.0]
-         ],
-         "folders": []
-        },
-        {
-         "name": "narrow-boxcar-lowpoly",
-         "files": [
           ["model.glb",0.1]
          ],
          "folders": []
@@ -5039,9 +5032,23 @@
          "folders": []
         },
         {
+         "name": "panzerjaeger-triebwagen-51",
+         "files": [
+          ["model.glb",0.2]
+         ],
+         "folders": []
+        },
+        {
          "name": "proleterka",
          "files": [
           ["model.glb",0.1]
+         ],
+         "folders": []
+        },
+        {
+         "name": "soviet-gun-wagon",
+         "files": [
+          ["model.glb",0.3]
          ],
          "folders": []
         },
@@ -5063,13 +5070,6 @@
          "name": "tank-locomotive",
          "files": [
           ["model.glb",0.3]
-         ],
-         "folders": []
-        },
-        {
-         "name": "tatra-t18",
-         "files": [
-          ["model.glb",0.1]
          ],
          "folders": []
         },

@@ -17,6 +17,7 @@ Redosled: prvo ono od čega drugo zavisi ili što menja iste fajlove, da se svak
 | 9 | [IG-56](#ig-56) | Ratweek: jasan cilj, bodovanje i uputstvo igraču | Claude | 🔄 In progress |
 | 10 | [AR-43](#ar-43) | Rajlovac: parkirani avioni istorijski tipovi sa tog aerodroma, različiti | Claude | 📋 TODO |
 | 11 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
+| 12 | [AR-44](#ar-44) | Oklopni vozovi spremni za igru: kupole se okreću | Claude | 📋 TODO |
 
 <a id="todo"></a>
 ## TODO
@@ -30,7 +31,7 @@ U [Telegram Desktop](C:/Users/d_pavlica/Downloads/Telegram%20Desktop) je stiglo 
   - Odbijeno, deformisano i na 50.000 trouglova: Elefant, Horch 830 R, Steyr 250, Fiat 3000, Semovente M43, AS-42, AS43, Cingoletta L40, Dovunque 35 i blindirani, Lince, S-37, 3RO, Fiat 665NM Protetto, Renault ADR i oklopni ADR.
   - Preskočeno, van ratišta: Cromwell, Bison II, Karl-Gerät, Zaamurets (Prvi svetski rat), „Panzer IV 88 mm” (izmišljen), 3,7 cm TAK 1918 (Prvi svetski rat), KV-2, T-35, BT-5, IS-3, BA-6, BA-10.
 - [x] Claude: iz arhive uvesti lakše modele Tigera I, Panthera i Kübelwagena kao dodatnu mogućnost uz teške FBX modele, ne kao zamenu (vlasnik), jedan po jedan. Tiger I: [tiger-i-e](../assets/models/tank/tiger-i-e/README.md), 209 KB. Panther: [panther-a-2](../assets/models/tank/panther-a-2/README.md), 167 KB. Kübelwagen s krovom: [kubelwagen-2](../assets/models/vehicle/car/kubelwagen-2/README.md), 94 KB, nije lakši od FBX-a (141 KB), ali je drugačiji (vlasnik).
-  - Ne uvozi se (vlasnik): ostali modeli tipova koje imamo, posleratni (T-72, Centurion), piloti, sovjetski mitraljez, stanica i paketi Marharyte Bohush.
+  - Ne uvozi se (vlasnik): ostali modeli tipova koje imamo, posleratni (T-72, Centurion), piloti, sovjetski mitraljez i stanica.
 - [x] Gotovo kad: Tiger I, Panther i Kübelwagen imaju lakši model ili su odbijeni sa razlogom.
 
 <a id="ar-41"></a>
@@ -143,6 +144,14 @@ Urađeno po odlukama u [IGRE](IGRE.md#operation-ratweek); ostaje provera u igri.
 
 - [ ] Claude: na aerodromu u [Rajlovcu](../scenes/rajlovac/Main.js) parkirani avioni postaju istorijski tipovi koji su tu bili, iz izvora, različiti a ne svi isti; štuke mogu biti [Ju 87 lowpoly](../assets/models/aircraft/junkers-ju-87-lowpoly/README.md) (vlasnik).
 - [ ] Gotovo kad: tipovi i njihov broj su iz izvora upisanih u [ISTORIJA](ISTORIJA.md), a scena ih prikazuje.
+
+<a id="ar-44"></a>
+### AR-44 · Oklopni vozovi spremni za igru
+
+Oklopni vozovi pucaju iz cevi kako sada stoje ([Train](../core3d/actor/derived/Train.js), `guns`); fali okretanje kupola (vlasnik: „kasnije”), jer su kupole i cevi srasle sa trupom.
+
+- [ ] Claude: kupole i cevi oklopnog vagona, Panzerjäger-Triebwagena 51 i sovjetskog vagona izdvojiti u svoje delove sa osom okretanja i okretati ih, a tačke `guns` vezati za njih.
+- [ ] Gotovo kad: u katalogu se kupole oklopnih vozova okreću, a topovi pucaju iz usta cevi u pravcu kupole.
 
 <a id="tz-01"></a>
 ### TZ-01 · Merenje težine nivoa botom

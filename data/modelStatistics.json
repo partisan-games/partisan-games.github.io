@@ -1955,5 +1955,65 @@
     "massKg": 2350,
     "structure": "soft",
     "source": "https://en.wikipedia.org/wiki/Polski_Fiat_621"
+  },
+  "br52": {
+    "name": "BR 52",
+    "description": "Nemačka ratna lokomotiva klase 52 (Kriegslok), pojednostavljena klasa 50, koju su posle rata imale i Jugoslovenske železnice kao seriju 33."
+  },
+  "br50": {
+    "name": "BR 50",
+    "description": "Nemačka teretna parna lokomotiva klase 50 sa tenderom, iz koje je pojednostavljenjem nastala ratna klasa 52."
+  },
+  "br57-armored": {
+    "name": "Oklopna lokomotiva BR 57",
+    "description": "Oklopljena parna lokomotiva klase 57 sa tenderom, koja je vukla nemačke oklopne vozove."
+  },
+  "armored-wagon": {
+    "name": "Oklopni vagon",
+    "description": "Vagon nemačkog oklopnog voza sa kupolom Panzera IV i protivavionskom kupolom Ostwind sa topom 3,7 cm."
+  },
+  "bp-command-car": {
+    "name": "Komandni vagon",
+    "description": "Komandni vagon nemačkog oklopnog voza, sa okvirnom antenom radio-stanice na krovu."
+  },
+  "panzerjaeger-triebwagen-51": {
+    "name": "Panzerjäger-Triebwagen 51",
+    "description": "Nemačka oklopna motorna kola iz 1944, sa po jednom kupolom Panzera IV na svakom kraju, za borbu protiv tenkova sa pruge."
+  },
+  "soviet-gun-wagon": {
+    "name": "Sovjetski oklopni vagon",
+    "description": "Sovjetski oklopni vagon oklopnog voza sa dve topovske kupole; tačan tip nije poznat."
+  },
+  "t3": {
+    "name": "Lokomotiva T3",
+    "description": "Pruska parna tenk-lokomotiva T3, mala lokomotiva bez tendera za lokalne pruge i manevru."
+  },
+  "narrow-locomotive": {
+    "name": "Proleterka",
+    "description": "Uskotračna parna lokomotiva Mallet sa bočnim rezervoarima, kakva je Proleterka (ŽNOV 12) sačuvana na Oštrelju."
+  },
+  "boxcar": {
+    "name": "Teretni vagon",
+    "description": "Zatvoreni teretni vagon normalnog koloseka."
+  },
+  "ore-car": {
+    "name": "Rudni vagon",
+    "description": "Otvoreni teretni vagon napunjen rudom."
+  },
+  "old-boxcar": {
+    "name": "Stari teretni vagon",
+    "description": "Zatvoreni dvoosovinski teretni vagon, uprošćen za vozove koji se vide izdaleka."
+  },
+  "bogie-boxcar": {
+    "name": "Četvoroosovinski vagon",
+    "description": "Dug zatvoreni teretni vagon na dva obrtna postolja."
+  },
+  "narrow-boxcar": {
+    "name": "Drveni vagon",
+    "description": "Zatvoreni drveni teretni vagon uskotračne šumske pruge, od dasaka, sa zaobljenim krovom i daskama naslikanim na ravnim stranama."
+  },
+  "narrow-flatcar": {
+    "name": "Niska platforma",
+    "description": "Niska otvorena platforma uskotračne pruge sa drvenim stranicama, na dva obrtna postolja."
   }
 }

@@ -4,6 +4,10 @@ Proleterka do; the vents, the gables, the frame and the wheels stay as they are.
 between the boards and along the ribs comes from their own geometry, and the relief from that shade, the gaps sunk.
 
 blender --background --factory-startup --python scripts/bake-narrow-boxcar.py   (run from the repository root)
+
+The source wagon left the assets (owner, 2026-12-08): restore assets/models/vehicle/train/narrow-boxcar/model.glb
+from commit 9391cc4c as narrow-boxcar-source/model.glb to bake anew; it was painted weathered brown boards, LightWood
+[.49, .38, .27] and DarkWood [.36, .27, .19], its irons Grey [.21, .2, .19].
 """
 from pathlib import Path
 
@@ -13,8 +17,8 @@ import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
-SOURCE = Path.cwd() / 'assets/models/vehicle/train/narrow-boxcar/model.glb'
-OUT = Path.cwd() / 'assets/models/vehicle/train/narrow-boxcar-lowpoly/model.glb'
+SOURCE = Path.cwd() / 'assets/models/vehicle/train/narrow-boxcar-source/model.glb'
+OUT = Path.cwd() / 'assets/models/vehicle/train/narrow-boxcar/model.glb'
 # the walls' outer planes, across (x), along (y) and up (z); the ends reach up behind the grey gables
 SIDE, END, BOTTOM, TOP, END_TOP = .986, 3.846, .597, 2.314, 2.37
 # above the roof's ridge only the two vents stand; in the source they float 6 cm over it
