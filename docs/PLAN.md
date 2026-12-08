@@ -7,15 +7,15 @@ Redosled: prvo ono od čega drugo zavisi ili što menja iste fajlove, da se svak
 | # | ID | Posao | Ko | Status |
 |---|---|---|---|---|
 | 1 | [AR-40](#ar-40) | Uvoz modela iz Telegram Desktop-a: prvo tipovi kojih nema u projektu, pa lakše alternative teškim FBX modelima | Claude | 🔄 In progress |
-| 2 | [AR-41](#ar-41) | Sabijanje teških modela po delovima: gusenice, točkovi i gume posebnom binarnom pretragom | Claude | 🔄 In progress |
-| 3 | [EN-03](#en-03) | Brže učitavanje: modeli olakšani i sabijeni, kadar najviše 100.000 trouglova, keš | Claude | 🔄 In progress |
-| 4 | [EN-02](#en-02) | Modeli ostalih 3D igara iznad 5 MB učitavaju se po potrebi, i na sporoj vezi | Claude | 📋 TODO |
-| 5 | [CK-08](#ck-08) | Provera stanja arhitekture i tehničkog duga | Claude | 📋 TODO |
-| 6 | [IG-42](#ig-42) | Bihać Republic: avantura, igrač traži zasedanje AVNOJ-a, usput sreće Tita, završava u rekonstruisanoj dvorani | Claude | 📋 TODO |
-| 7 | [IG-44](#ig-44) | Physics-vehicle postaje „Zaplenjeni Kübelwagen”: zaseda, pa poruka štabu pre isteka vremena | Claude | 📋 TODO |
-| 8 | [IG-43](#ig-43) | Spomenici kao virtuelni muzej na otvorenom: raspored, novi spomenici, kretanje i pasoš posetioca | Claude | 📋 TODO |
-| 9 | [IG-56](#ig-56) | Ratweek: jasan cilj, bodovanje i uputstvo igraču | Claude | 🔄 In progress |
-| 10 | [AR-43](#ar-43) | Rajlovac: parkirani avioni istorijski tipovi sa tog aerodroma, različiti | Claude | 📋 TODO |
+| 2 | [EN-03](#en-03) | Brže učitavanje: modeli olakšani i sabijeni, kadar najviše 100.000 trouglova, keš | Claude | 🔄 In progress |
+| 3 | [EN-02](#en-02) | Modeli ostalih 3D igara iznad 5 MB učitavaju se po potrebi, i na sporoj vezi | Claude | 📋 TODO |
+| 4 | [CK-08](#ck-08) | Provera stanja arhitekture i tehničkog duga | Claude | 📋 TODO |
+| 5 | [IG-42](#ig-42) | Bihać Republic: avantura, igrač traži zasedanje AVNOJ-a, usput sreće Tita, završava u rekonstruisanoj dvorani | Claude | 📋 TODO |
+| 6 | [IG-44](#ig-44) | Physics-vehicle postaje „Zaplenjeni Kübelwagen”: zaseda, pa poruka štabu pre isteka vremena | Claude | 📋 TODO |
+| 7 | [IG-43](#ig-43) | Spomenici kao virtuelni muzej na otvorenom: raspored, novi spomenici, kretanje i pasoš posetioca | Claude | 📋 TODO |
+| 8 | [IG-56](#ig-56) | Ratweek: jasan cilj, bodovanje i uputstvo igraču | Claude | 🔄 In progress |
+| 9 | [AR-43](#ar-43) | Rajlovac: parkirani avioni istorijski tipovi sa tog aerodroma, različiti | Claude | 🔄 In progress |
+| 10 | [IG-57](#ig-57) | Rajlovac: noćni prepad, paljenje aviona i povlačenje; samo postojeći asseti | Claude | 📋 TODO |
 | 11 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
 | 12 | [AR-44](#ar-44) | Oklopni vozovi spremni za igru: kupole se okreću | Claude | 📋 TODO |
 
@@ -33,14 +33,6 @@ U [Telegram Desktop](C:/Users/d_pavlica/Downloads/Telegram%20Desktop) je stiglo 
 - [x] Claude: iz arhive uvesti lakše modele Tigera I, Panthera i Kübelwagena kao dodatnu mogućnost uz teške FBX modele, ne kao zamenu (vlasnik), jedan po jedan. Tiger I: [tiger-i-e](../assets/models/tank/tiger-i-e/README.md), 209 KB. Panther: [panther-a-2](../assets/models/tank/panther-a-2/README.md), 167 KB. Kübelwagen s krovom: [kubelwagen-2](../assets/models/vehicle/car/kubelwagen-2/README.md), 94 KB, nije lakši od FBX-a (141 KB), ali je drugačiji (vlasnik).
   - Ne uvozi se (vlasnik): ostali modeli tipova koje imamo, posleratni (T-72, Centurion), piloti, sovjetski mitraljez i stanica.
 - [x] Gotovo kad: Tiger I, Panther i Kübelwagen imaju lakši model ili su odbijeni sa razlogom.
-
-<a id="ar-41"></a>
-### AR-41 · Sabijanje teških modela po delovima
-
-Kod modela iz STL-a za štampu gusenice, točkovi i gume nose velik deo trouglova, a granicu celog modela određuje trup; posebna binarna pretraga samo za taj deo (`--materials` u [glb-decimate](../scripts/glb-decimate.py), [postupak](OBRADA-3D.md#smanjenje-trouglova)) spustila je SU-100 sa 33.592 na 23.199 trouglova bez vidljive razlike (vlasnik: „uradi to isto sa svim ostalim teškim modelima”).
-
-- [x] Claude: FBX modeli kataloga (Tiger I, Panther, Kübelwagen, Volkswagen 82E, GAZ-AAA i drugi) izmeriti i sabiti po delovima one čiji deo ima preko 10.000 trouglova, redom od najtežeg dela (vlasnik). Izmereno 8. 12. 2026: Tiger I ima 4.132 trougla, Panther 4.923, Kübelwagen 6.504; deo preko 10.000 ima samo Lancia 1ZM, čiji FBX je samo izvor, a igra crta njen GLB od 5.266. Teški GLB modeli (vlasnik: „probaj to za sve teške modele”): posebno su sabijeni gusenice ili gume Firefly-a, Stuarta, M5A1 half-tracka, Nimroda, oba Fiata 626 i topa M5; Panzer IV, Panther A 2 i Jagdpanzer 38(t) već na 70 % dobijaju uglaste točkove, a čelik BR 57 nije proveren jer je ispod oklopa.
-- [x] Gotovo kad: svaki model čiji deo ima preko 10.000 trouglova je sabijen po delovima ili README beleži granicu, a katalog ga prikazuje isto kao pre.
 
 <a id="en-03"></a>
 ### EN-03 · Brže učitavanje 3D scena
@@ -142,8 +134,64 @@ Urađeno po odlukama u [IGRE](IGRE.md#operation-ratweek); ostaje provera u igri.
 <a id="ar-43"></a>
 ### AR-43 · Istorijski avioni na aerodromu u Rajlovcu
 
-- [ ] Claude: na aerodromu u [Rajlovcu](../scenes/rajlovac/Main.js) parkirani avioni postaju istorijski tipovi koji su tu bili, iz izvora, različiti a ne svi isti; štuke mogu biti [Ju 87 lowpoly](../assets/models/aircraft/junkers-ju-87-lowpoly/README.md) (vlasnik).
-- [ ] Gotovo kad: tipovi i njihov broj su iz izvora upisanih u [ISTORIJA](ISTORIJA.md), a scena ih prikazuje.
+Postavljeno je 12 Do 17, tri Ju 87 kao približak neodređenom „Ju” i dva Fi 156 Storch kao približak kurirskim avionima; sedam nemačkih aviona koje je posada odbranila nisu mete. Podtipovi nisu potvrđeni ([izvori](ISTORIJA.md#rajlovac-1011-avgust-1943)). Ostaje provera izgleda u sceni, koja čeka odobrenje vlasnika za browser probe.
+
+<a id="ig-57"></a>
+**IG-57 · Predlog unapređenja Rajlovca**
+
+Plan je proveravan uz `HEAD 7e297a30` i trenutne izmene u sceni i dokumentaciji. Igra zadržava 17 meta prema nemačkom izveštaju; sećanja navode veće, različite brojeve. Tok igre je predlog, ne dodatna tvrdnja o tačnom toku događaja. Okvir: približavanje kroz aktivne straže i reflektore, paljenje aviona zapaljivim flašama, pa povlačenje pre dolaska pojačanja. Posada aerodroma bila je upozorena, zato ovo nije neopaženo iznenađenje ([ISTORIJA](ISTORIJA.md#rajlovac-1011-avgust-1943)).
+
+**Obim:** samo Rajlovac, njegov test i tekstovi. Koriste se isključivo modeli, slike, zvuci i efekti koji već postoje u projektu; nema novih ili prerađenih asseta, uvoza iz drugih izvora ni izmena zajedničkog koda. Ako nema postojećeg prikaza domobrana koji se može pouzdano tako prepoznati, ne preoblačiti nemačke/SS modele niti ih nazivati domobranima; prikaz straže ostaje opšti, a tekst navodi mešovitu posadu. Ne prikazivati nepoznatu tačnu trasu povlačenja ili vreme kao istorijsku činjenicu.
+
+Procena: 3 / 5 / 7 idealnih radnih dana (jedan poen = jedan dan), jedna programska traka; redosled i obračun su u [rasporedu](PLAN.schedule.json).
+
+### IG57-01 · Uklanjanje nepotvrđene odbrane · 0.5 / 1 / 1.5 p · Gameplay
+
+**Šta:** U [sceni](../scenes/rajlovac/Main.js) ukloniti četiri naoružane kule, patrolni tenk i SS-specifične modele kao nepotvrđene prikaze odbrane aerodroma. Zadržati mali broj postojećih generičkih stražara, bez predstavljanja da je to istorijskih 690 ljudi. Za potvrđene reflektore i zapaljene stogove sena upotrebiti postojeći [model plasta sena](../assets/models/building/rural/haystack/README.md) i scenski kod za SpotLight i osvetljenost mete; ne prenositi na aerodrom karaulu iz Crvenog krsta. Ne menjati 17 ciljnih aviona ni njihovu približnu tipizaciju.
+
+**Reference:** [Main.js:65](../scenes/rajlovac/Main.js), [Main.js:117](../scenes/rajlovac/Main.js), [Main.js:151](../scenes/rajlovac/Main.js), [ISTORIJA.md:138](ISTORIJA.md), [Rural.js:17](../core3d/actor/buildings/Rural.js), [CampEnvironment.js:115](../scenes/crveni-krst/CampEnvironment.js), [CampEnvironment.js:156](../scenes/crveni-krst/CampEnvironment.js).
+
+**Gotovo kad:** Stražari, reflektori i zapaljeni stogovi rade u Rajlovcu; nema SS straže, kule koja puca ni tenkovske patrole; ESLint i `npm run check` prolaze.
+
+**Zamke:** U pregledanim modelima nije nađen izričit model domobrana. Ne predstavljati nemačku uniformu kao domobransku; reflektorska karaula iz Crvenog krsta nije aerodromska građevina.
+
+**Spoljašnje zavisnosti:** Nema. Ako nema odgovarajućeg već odobrenog prikaza domobrana, ostaviti ih samo u tekstualnom opisu mešovite posade.
+
+### IG57-02 · Bacanje zapaljivih flaša · 1 / 1.5 / 2 p · Gameplay
+
+**Šta:** Dodati bacanje ograničenog broja zapaljivih flaša na ciljane avione; pogodak uništava avion i pokreće postojeći plamen/dim, promašaj ne nanosi štetu. Puška ostaje za stražare. Prikaz flaše u 3D prilagoditi koristeći postojeću pripremljenu sliku; ne uvoziti 2D klasu projektila u 3D scenu i ne praviti nov model, zvuk ili zajedničku komponentu.
+
+**Reference:** [ThrownMolotov.js:4](../scenes/belgrade/ThrownMolotov.js), [Main.js:307](../scenes/belgrade/Main.js), [BuildingModel.js:46](../core3d/actor/buildings/BuildingModel.js), [Rajlovac Main.js:100](../scenes/rajlovac/Main.js), [ISTORIJA.md:139](ISTORIJA.md).
+
+**Gotovo kad:** Igrač može da nišani i baci postojeći Molotovljev prikaz; samo pogodak ciljanog aviona ga uništava i pali, a promašaj ne menja metu.
+
+**Zamke:** Postojeća klasa leta Molotovljevog koktela pripada 2D sceni. Ne tvrditi da su podtipovi aviona ili broj flaša istorijski utvrđeni.
+
+**Spoljašnje zavisnosti:** Nema.
+
+### IG57-03 · Uzbuna i povlačenje · 1 / 1.5 / 2 p · Gameplay
+
+**Šta:** Straže i reflektori deluju od početka. Kad se prvi avion zapali, pojačati uzbunu; kad se uništi poslednja od 17 meta, otvoriti izlaznu zonu i pokrenuti odbrojavanje do dolaska pojačanja. Igrač mora stići do izlaza pre isteka. Pobeda dolazi tek pri izlasku, poraz pri smrti ili isteku roka. Sat i odložene radnje vezati za vreme igre da pauza zaustavlja odbrojavanje; rok je sažimanje igre, ne tvrdnja o tačnom istorijskom vremenu.
+
+**Reference:** [Main.js:158](../scenes/rajlovac/Main.js), [Main.js:164](../scenes/rajlovac/Main.js), [Main.js:431](../scenes/drvar/Main.js), [ARHITEKTURA.md:37](ARHITEKTURA.md), [ISTORIJA.md:140](ISTORIJA.md).
+
+**Gotovo kad:** Igra ne daje pobedu samim uništenjem aviona; izlaz daje pobedu, a smrt ili istek roka poraz. Odbrojavanje miruje u pauzi, a zatvorena scena ne ostavlja odložene radnje.
+
+**Zamke:** Izveštaji se razlikuju u vremenu trajanja napada, a tačna putanja izlaska nije utvrđena. Izlaz označiti kao cilj igre, ne kao preciznu rekonstrukciju trase.
+
+**Spoljašnje zavisnosti:** Nema; pojačanje se prikazuje kroz pritisak i odbrojavanje, bez izmišljanja tipa vozila.
+
+### IG57-04 · Testiranje i opis misije · 0.5 / 1 / 1.5 p · Gameplay
+
+**Šta:** U `tests/unit/rajlovac.test.js` testirati ključni put igrača kroz prilaz, bacanje i paljenje mete, uzbunu, otvaranje izlaza, pobedu na izlasku i poraz smrću ili istekom roka; proveriti pauzu i gašenje scene. Ažurirati tekstove u `scenes/texts.js` i opis u [IGRE.md](IGRE.md#attack-on-rajlovac-airfield), uz razlikovanje nemačkog izveštaja od sećanja i nepotvrđenih pojedinosti.
+
+**Reference:** [TESTING.md](TESTING.md#pisanje-unit-testova-testsunit), [ISTORIJA.md:135](ISTORIJA.md), [ISTORIJA.md:141](ISTORIJA.md), [IGRE.md:241](IGRE.md).
+
+**Gotovo kad:** `node --import ./tests/unit/setup/register.js --test tests/unit/rajlovac.test.js`, `npx eslint scenes/rajlovac/Main.js tests/unit/rajlovac.test.js scenes/texts.js` i `npm run check` prolaze. Smoke/probe se ne pokreće bez odobrenja vlasnika.
+
+**Zamke:** Testirati ishod koji igrač može da iskusi, ne trenutni tekst ili spisak modela; zameniti samo modele/slike na granici testa.
+
+**Spoljašnje zavisnosti:** Browser provera nije uslov za završetak koda; ako vlasnik kasnije odobri probe, proveriti vidljivost reflektora, flaša, požara i izlazne zone u stvarnoj sceni.
 
 <a id="ar-44"></a>
 ### AR-44 · Oklopni vozovi spremni za igru

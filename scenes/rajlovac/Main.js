@@ -6,6 +6,7 @@ import { createTexture, sample, getEmptyCoords } from '/core3d/helpers.js'
 import { fpsControls } from '/ui/Controls.js'
 import { createAirport } from '/core3d/city.js'
 import { loadModel } from '/core3d/loaders.js'
+import { aircraft as aircraftModels } from '/core3d/aircraft/derived/ww2Aircraft.js'
 import { description as tank, models as tankModels } from '/core3d/actor/derived/Tank.js'
 import { description as germanMachineGunner } from '/core3d/actor/derived/ww2/GermanMachineGunner.js'
 import { description as ssSoldier } from '/core3d/actor/derived/ww2/SSSoldier.js'
@@ -32,7 +33,7 @@ import MouseLook from '/core3d/actor/characters/MouseLook.js'
 import TouchLook from '/core3d/actor/characters/TouchLook.js'
 import FirstPersonView from '/core3d/actor/characters/FirstPersonView.js'
 import BuildingModel from '/core3d/actor/buildings/BuildingModel.js'
-import { towerModel, parkedBombers } from '/core3d/actor/buildings/buildingModels.js'
+import { towerModel } from '/core3d/actor/buildings/buildingModels.js'
 import airfieldMarkings from './airfieldMarkings.js'
 import { texts } from '/scenes/texts.js'
 import { toughness } from '/core/gameplay/durability.js'
@@ -40,7 +41,11 @@ import { toughness } from '/core/gameplay/durability.js'
 const text = texts.rajlovac
 
 const mapSize = 200
-const dornierNum = 8, stukaNum = 8, heinkelNum = 7
+const parkedAircraft = {
+  do17: { model: aircraftModels['do-17'].description.model, origin: .5 },
+  ju87: { model: aircraftModels['ju-87-2'].description.model, origin: .5 },
+  storch: { model: aircraftModels.storch.description.model, origin: .5 },
+}
 
 async function airfieldValley() {
   const ground = await createHillyTerrain({ size: 1300, segments: 96,
@@ -71,8 +76,8 @@ export default class FpsAirportScene extends Scene3D {
   }
 
   async init() {
-    const bomberModels = Object.values(parkedBombers).map(({ model }) => model)
-    await requestModels([...bomberModels, towerModel, ...tankModels, ...modelsOf(guards)])
+    const aircraftToLoad = Object.values(parkedAircraft).map(({ model }) => model)
+    await requestModels([...aircraftToLoad, towerModel, ...tankModels, ...modelsOf(guards)])
     this.scene.fog = new Fog(0xc5d1d0, 145, 540)
     const ground = await airfieldValley()
     const floor = createFloor({ size: mapSize, file: 'terrain/asphalt.jpg' })
@@ -91,10 +96,10 @@ export default class FpsAirportScene extends Scene3D {
     this.audioPlayer = () => playerModel
     this.add(this.player, playerModel, new FirstPersonView(this.player, { camera: this.camera }))
 
-    // each as tough as its kind of plane: the Do 17 and the He 111 bombers, the Ju 87 a dive bomber
-    const toughnessOf = { dornier: 'bomber', stuka: 'diveBomber', heinkel: 'bomber' }
+    // The German report's generic "Ju" and courier types use available model approximations.
+    const toughnessOf = { do17: 'bomber', ju87: 'diveBomber', storch: 'lightPlane' }
     const park = (kind, x, z) => {
-      const { model, origin } = parkedBombers[kind]
+      const { model, origin } = parkedAircraft[kind]
       const mesh = loadedModel(model), size = modelSize(mesh)
       const body = new Building({ kind: 'aircraft', ...toughness(toughnessOf[kind]), size, x, z, y: size.height / 2 })
       this.add(body, new BuildingModel(body, { mesh, origin, smokyChance: .5 }))
@@ -102,9 +107,10 @@ export default class FpsAirportScene extends Scene3D {
       return body
     }
     this.aircraft = [
-      ...Array.from({ length: dornierNum }, (_, i) => park('dornier', -50 + i * 15, -75)),
-      ...Array.from({ length: stukaNum }, (_, i) => park('stuka', -55, -55 + i * 12)),
-      ...Array.from({ length: heinkelNum }, (_, i) => park('heinkel', -50 + i * 18, 50)),
+      ...Array.from({ length: 6 }, (_, i) => park('do17', -45 + i * 18, -75)),
+      ...Array.from({ length: 6 }, (_, i) => park('do17', -45 + i * 18, -55)),
+      ...Array.from({ length: 3 }, (_, i) => park('ju87', -18 + i * 18, -35)),
+      ...Array.from({ length: 2 }, (_, i) => park('storch', -9 + i * 18, 45)),
     ]
 
     ;[[-75, -75], [-75, 75], [75, -75], [75, 75]].forEach(([x, z]) => {

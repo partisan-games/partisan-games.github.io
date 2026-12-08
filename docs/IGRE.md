@@ -240,6 +240,8 @@ Raspored, vožnja i kamera su u [sceni](../scenes/ostrelj/Main.js) ([fotografije
 
 **Okvir:** noćni prepad Prve krajiške proleterske brigade na aerodrom Rajlovac kod Sarajeva, 10/11. avgusta 1943 ([činjenice](ISTORIJA.md#rajlovac-1011-avgust-1943)). Igra odstupa od izvora: igrač sam uništava avione puškom, umesto brigade sa zapaljivim flašama, a nemački bombarderi i straža sa SS vojnicima, kulama i tenkom nisu rekonstrukcija posade Nemaca i domobrana.
 
+**Avioni:** nivo prati broj iz nemačkog izveštaja: 12 Do 17, tri „Ju” i dve kurirske mašine uništene. Pošto izvor ne navodi podtipove, nivo koristi Ju 87 i Fi 156 Storch kao približak; sedam nemačkih aviona koje je eskadrila odbranila nisu mete.
+
 **Ishod:** pobeda je uništenje svih aviona, a poraz pogibija igrača; stražare nije potrebno ubiti ([scena](../scenes/rajlovac/Main.js)).
 
 ## Assault on Šolta (Čamac)
