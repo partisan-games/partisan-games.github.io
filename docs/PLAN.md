@@ -8,14 +8,14 @@ Redosled: prvo ono od čega drugo zavisi ili što menja iste fajlove, da se svak
 |---|---|---|---|---|
 | 1 | [AR-40](#ar-40) | Uvoz modela iz Telegram Desktop-a: prvo tipovi kojih nema u projektu, pa zamene za teške FBX modele | Claude | 🔄 In progress |
 | 2 | [AR-41](#ar-41) | Sabijanje teških modela po delovima: gusenice, točkovi i gume posebnom binarnom pretragom | Claude | 🔄 In progress |
-| 3 | [AR-42](#ar-42) | Najlakši modeli vozila i aviona ulepšani do game-ready izgleda | Claude | 📋 TODO |
-| 4 | [EN-03](#en-03) | Brže učitavanje: modeli olakšani i sabijeni, kadar najviše 100.000 trouglova, keš | Claude | 🔄 In progress |
-| 5 | [EN-02](#en-02) | Modeli ostalih 3D igara iznad 5 MB učitavaju se po potrebi, i na sporoj vezi | Claude | 📋 TODO |
-| 6 | [CK-08](#ck-08) | Provera stanja arhitekture i tehničkog duga | Claude | 📋 TODO |
-| 7 | [IG-42](#ig-42) | Bihać Republic: avantura, igrač traži zasedanje AVNOJ-a, usput sreće Tita, završava u rekonstruisanoj dvorani | Claude | 📋 TODO |
-| 8 | [IG-44](#ig-44) | Physics-vehicle postaje „Zaplenjeni Kübelwagen”: zaseda, pa poruka štabu pre isteka vremena | Claude | 📋 TODO |
-| 9 | [IG-43](#ig-43) | Spomenici kao virtuelni muzej na otvorenom: raspored, novi spomenici, kretanje i pasoš posetioca | Claude | 📋 TODO |
-| 10 | [IG-56](#ig-56) | Ratweek: jasan cilj, bodovanje i uputstvo igraču | Claude | 🔄 In progress |
+| 3 | [EN-03](#en-03) | Brže učitavanje: modeli olakšani i sabijeni, kadar najviše 100.000 trouglova, keš | Claude | 🔄 In progress |
+| 4 | [EN-02](#en-02) | Modeli ostalih 3D igara iznad 5 MB učitavaju se po potrebi, i na sporoj vezi | Claude | 📋 TODO |
+| 5 | [CK-08](#ck-08) | Provera stanja arhitekture i tehničkog duga | Claude | 📋 TODO |
+| 6 | [IG-42](#ig-42) | Bihać Republic: avantura, igrač traži zasedanje AVNOJ-a, usput sreće Tita, završava u rekonstruisanoj dvorani | Claude | 📋 TODO |
+| 7 | [IG-44](#ig-44) | Physics-vehicle postaje „Zaplenjeni Kübelwagen”: zaseda, pa poruka štabu pre isteka vremena | Claude | 📋 TODO |
+| 8 | [IG-43](#ig-43) | Spomenici kao virtuelni muzej na otvorenom: raspored, novi spomenici, kretanje i pasoš posetioca | Claude | 📋 TODO |
+| 9 | [IG-56](#ig-56) | Ratweek: jasan cilj, bodovanje i uputstvo igraču | Claude | 🔄 In progress |
+| 10 | [AR-43](#ar-43) | Rajlovac: parkirani avioni istorijski tipovi sa tog aerodroma, različiti | Claude | 📋 TODO |
 | 11 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
 
 <a id="todo"></a>
@@ -41,35 +41,6 @@ Kod modela iz STL-a za štampu gusenice, točkovi i gume nose velik deo trouglov
 
 - [ ] Claude: FBX modeli kataloga (Tiger I, Panther, Kübelwagen, Volkswagen 82E, GAZ-AAA i drugi) izmeriti i sabiti po delovima one čiji deo ima preko 10.000 trouglova, redom od najtežeg dela (vlasnik).
 - [ ] Gotovo kad: svaki model čiji deo ima preko 10.000 trouglova je sabijen po delovima ili README beleži granicu, a katalog ga prikazuje isto kao pre.
-
-<a id="ar-42"></a>
-### AR-42 · Najlakši modeli do game-ready izgleda
-
-Najlakši modeli kataloga su često uprošćeni ili nedovršeni; posle spiska ih ulepšavamo (boje, oznake, mat površina, popravke oblika) da budu spremni za igru (vlasnik).
-
-- [x] Claude: spisak 20 najlakših modela iz kataloga vozila i aviona svih vrsta, po broju trouglova (FBX modeli su teški, pa ih nema):
-  1. old-boxcar: 28
-  2. p-38: 298
-  3. f4u-corsair-lowpoly: 594
-  4. p-47: 599
-  5. spitfire-lowpoly-2: 688
-  6. panzer-iii-lowpoly: 830
-  7. ✓ t-34-lowpoly: 937
-  8. bf-109-lowpoly-2: 940
-  9. bf-110-lowpoly: 980
-  10. narrow-boxcar-lowpoly: 1.011
-  11. willys-mb-paper: 1.036
-  12. br52-tender: 1.114
-  13. panzer-iii-ausf-e: 1.184
-  14. ford-model-a-sedan: 1.200
-  15. t-34-85: 1.603
-  16. panzer-ii-lowpoly-2: 1.645
-  17. fw-190: 1.726
-  18. sherman-lowpoly: 1.756
-  19. narrow-flatcar: 1.814
-  20. ju-87-lowpoly: 2.015
-- [ ] Claude: ulepšati ih redom do game-ready izgleda, po dogovoru sa vlasnikom za svaki.
-- [ ] Gotovo kad: svaki model sa spiska je game-ready ili ima razlog u README-u.
 
 <a id="en-03"></a>
 ### EN-03 · Brže učitavanje 3D scena
@@ -167,6 +138,12 @@ Urađeno po odlukama u [IGRE](IGRE.md#operation-ratweek); ostaje provera u igri.
 - [ ] Claude: provera u igri (na vlasnikov znak): izgled tla, tunela i oznake poena, i da li je voz u bekstvu stigljiv.
 - [ ] Claude: završna animacija pobede (vlasnik): bombarder se okreće i odlazi ka bazi, a kamera ga snima iz različitih uglova, uz poruku da je misija uspešno obavljena i da se vraća u bazu; tekst ide u [texts.js](../scenes/texts.js) i vlasnik ga odobrava.
 - [ ] Gotovo kad: vlasnik odigra let i potvrdi cilj, težinu i izgled.
+
+<a id="ar-43"></a>
+### AR-43 · Istorijski avioni na aerodromu u Rajlovcu
+
+- [ ] Claude: na aerodromu u [Rajlovcu](../scenes/rajlovac/Main.js) parkirani avioni postaju istorijski tipovi koji su tu bili, iz izvora, različiti a ne svi isti; štuke mogu biti [Ju 87 lowpoly](../assets/models/aircraft/junkers-ju-87-lowpoly/README.md) (vlasnik).
+- [ ] Gotovo kad: tipovi i njihov broj su iz izvora upisanih u [ISTORIJA](ISTORIJA.md), a scena ih prikazuje.
 
 <a id="tz-01"></a>
 ### TZ-01 · Merenje težine nivoa botom

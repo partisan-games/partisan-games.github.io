@@ -4518,7 +4518,7 @@
       {
        "name": "su-85",
        "files": [
-        ["model.glb",0.4]
+        ["model.glb",0.3]
        ],
        "folders": []
       },
@@ -4791,7 +4791,7 @@
         {
          "name": "sdkfz-263-8rad",
          "files": [
-          ["model.glb",0.3]
+          ["model.glb",0.2]
          ],
          "folders": []
         },

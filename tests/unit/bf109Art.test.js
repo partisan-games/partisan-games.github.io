@@ -134,3 +134,25 @@ test('the bombers and the Spitfire turn each of their propellers about its own s
     model.end()
   }
 })
+
+test('a propeller turns with the speed of its plane, but never so far in a frame that its blades seem to turn back', async() => {
+  const { propellerTurn } = await import('/core3d/actor/aircraft/WarplaneModel.js')
+  assert.equal(propellerTurn(10, 1 / 60), 10 / 60)
+  // blades that leap farther in a frame shake or seem to turn back
+  assert.ok(propellerTurn(150, 1 / 60) <= Math.PI / 8)
+  assert.ok(propellerTurn(150, 1 / 30) <= Math.PI / 8)
+})
+
+test('a propeller whose origin is on its shaft, ahead of its blades, turns about that origin, so its spinner keeps still', () => {
+  // three blades, not quite even, so their middle is a little above the shaft and behind the origin
+  const blades = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([
+    0, 0, -.2, .05, .6, -.2, -.05, .6, -.2, 0, 0, -.2, .5, -.3, -.2, .55, -.25, -.2, 0, 0, -.2, -.5, -.3, -.2, -.55, -.25, -.2,
+  ], 3))
+  const propeller = new THREE.Mesh(blades)
+  propeller.name = 'Propeller'
+  propeller.position.set(0, 1, 2)
+  const mesh = new THREE.Group().add(propeller)
+  const body = { size: { length: 4, height: 1, width: 4 }, speed: 100, state: 'idle', health: { current: 1, maximum: 1 } }
+  const model = new WarplaneModel(body, { mesh, propellerNames: ['Propeller'], impactAt: () => null })
+  assert.equal(model.propellers[0].name, 'Propeller')
+})

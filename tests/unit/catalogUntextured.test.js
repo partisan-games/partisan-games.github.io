@@ -74,3 +74,16 @@ test('the mean colour of a picture counts each pixel by how opaque it is', () =>
   assert.deepEqual(meanColour([255, 0, 0, 255, 0, 0, 255, 0]), [1, 0, 0])
   assert.equal(meanColour([9, 9, 9, 0]), null)
 })
+
+test('the markings of a bared model are hidden, not left as blank patches, and shown with its pictures again', () => {
+  const marks = new MeshStandardMaterial({ map: new Texture(), name: 'Markings' })
+  const decal = new Mesh(undefined, marks)
+  const model = new Group().add(new Mesh(undefined, new MeshStandardMaterial()), decal)
+  const taken = new Map()
+  takeMaps(model, taken)
+  takeMaps(model, taken)
+  assert.equal(decal.visible, false)
+  assert.ok(marks.map)
+  giveMaps(taken)
+  assert.equal(decal.visible, true)
+})

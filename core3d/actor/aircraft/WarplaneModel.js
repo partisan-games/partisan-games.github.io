@@ -70,13 +70,16 @@ function bladesMiddle(part) {
 }
 
 /**
- * The propeller `part`, or, when its model puts its origin off its shaft, a pivot set on the shaft that holds it, so
- * it turns in place rather than round its origin.
+ * The propeller `part` of `mesh`, or, when its model puts its origin off its shaft, a pivot set on the shaft that holds
+ * it, so it turns in place rather than round its origin. Only how far the origin is beside the shaft counts, across the
+ * line of flight of the mesh: one ahead of the blades, as on a spinner's tip, is on it, and a pivot at the blades'
+ * middle, which their uneven corners put a little beside the shaft, would make the spinner wobble (owner).
  */
-function onShaft(part) {
+function onShaft(part, mesh) {
   const middle = bladesMiddle(part)
   const across = new THREE.Box3().setFromObject(part).getSize(new THREE.Vector3()).length()
-  if (middle.distanceTo(part.getWorldPosition(new THREE.Vector3())) < across * .02) return part
+  const beside = mesh.worldToLocal(middle.clone()).sub(mesh.worldToLocal(part.getWorldPosition(new THREE.Vector3())))
+  if (Math.hypot(beside.x, beside.y) < across * .02) return part
   const pivot = new THREE.Group()
   part.parent.add(pivot)
   pivot.position.copy(part.parent.worldToLocal(middle))
@@ -84,6 +87,13 @@ function onShaft(part) {
   pivot.attach(part)
   return pivot
 }
+
+/**
+ * How far a propeller turns in one frame at `speed` for `dt`: as fast as the plane flies, but never more than a
+ * sixteenth of a turn, as blades that leap farther in a frame are seen shaking out of their shaft, or turning slowly
+ * or backwards (owner: the Bf 109's three blades did not turn well).
+ */
+export const propellerTurn = (speed, dt) => Math.min(speed * dt, Math.PI / 8)
 
 /** How high above a plane's middle its smoke trails, a share of its height: low on its fuselage (owner). */
 const smokeHeight = .2
@@ -107,7 +117,7 @@ export default class WarplaneModel {
     this.propellers = propellerNames.map(name => {
       const own = this.mesh.getObjectByName(name)
       if (!own) throw new Error(`Missing aircraft propeller: ${name}`)
-      return onShaft(own)
+      return onShaft(own, this.mesh)
     })
     if (propeller) {
       const added = propeller.clone()
@@ -253,7 +263,7 @@ export default class WarplaneModel {
     this.smoke?.update(dt, t, { min: 5 * body.health.current / body.health.maximum - 5 })
     // parked, its propellers stand still
     if (body.state !== 'parked')
-      this.propellers.forEach((propeller, i) => propeller.rotateOnAxis(this.propellerAxes[i], -body.speed * dt))
+      this.propellers.forEach((propeller, i) => propeller.rotateOnAxis(this.propellerAxes[i], -propellerTurn(body.speed, dt)))
     this.syncBombs()
     this.bombs.forEach(bomb => bomb.update())
     this.showBursts()

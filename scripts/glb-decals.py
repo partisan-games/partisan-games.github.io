@@ -157,6 +157,29 @@ MARKINGS = {
     'assets/models/tank/m4-sherman-lowpoly/model.glb': {'marks': [
         ('white star', (5, 1.75, .3), (-1, 0, 0), .5), ('white star', (-5, 1.75, .3), (1, 0, 0), .5),
     ]},
+    # AR-42 lowpoly models: the cross on each side of the hull, the German aircraft's also under and over each wing
+    'assets/models/tank/panzer-III-lowpoly/model.glb': {'marks': [
+        ('cross', (5, .62, 0), (-1, 0, 0), .26), ('cross', (-5, .62, 0), (1, 0, 0), .26),
+    ]},
+    'assets/models/tank/panzer-III-ausf-e/model.glb': {'marks': [
+        ('cross', (5, .69, .2), (-1, 0, 0), .16), ('cross', (-5, .69, .2), (1, 0, 0), .16),
+    ]},
+    'assets/models/tank/panzer-ii-lowpoly-2/model.glb': {'marks': [
+        ('cross', (-.3, 1.33, 5), (0, 0, -1), .18), ('cross', (-.3, 1.33, -5), (0, 0, 1), .18),
+    ]},
+    'assets/models/aircraft/messerschmitt-bf-109-lowpoly-2/model.glb': {'marks': [
+        ('cross', (5, .02, -.95), (-1, 0, 0), .14), ('cross', (-5, .02, -.95), (1, 0, 0), .14),
+        ('cross', (1, 5, -.07), (0, -1, 0), .22, (0, 0, 1)), ('cross', (-1, 5, -.07), (0, -1, 0), .22, (0, 0, 1)),
+    ]},
+    'assets/models/aircraft/junkers-ju-87-lowpoly/model.glb': {'marks': [
+        ('cross', (10, 0, -.5), (-1, 0, 0), .36), ('cross', (-10, 0, -.5), (1, 0, 0), .36),
+        ('cross', (3.3, 10, 1.5), (0, -1, 0), .55, (0, 0, 1)), ('cross', (-3.3, 10, 1.5), (0, -1, 0), .55, (0, 0, 1)),
+    ]},
+    # the Corsair, its nose along +x: the star and bars on each side of the fuselage and on the upper left wing
+    'assets/models/aircraft/vought-f4u-corsair-lowpoly/model.glb': {'marks': [
+        ('star and bars', (-4, .5, 20), (0, 0, -1), 2.4), ('star and bars', (-4, .5, -20), (0, 0, 1), 2.4),
+        ('star and bars', (1, 20, 6), (0, -1, 0), 2.6, (1, 0, 0)),
+    ]},
     # the B-17, its nose along +z and its left wing along +x: the star and bars on the upper left wing, the lower right
     # one, pointing to the nose, and on each side of the fuselage, ahead of the tail
     'assets/models/aircraft/boeing-b-17-flying-fortress/model.glb': {'marks': [

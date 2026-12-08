@@ -408,7 +408,8 @@ def t26_without_red():
 T_34_LOWPOLY = 'assets/models/tank/t-34-lowpoly/model.glb'
 # its 32 px palette as squares of 4 px in the bottom row, left to right, and their paints (owner): the two greens and
 # the dark green road wheels, whose tyres share their square, steel with the tracks, the orange headlight steel grey
-T_34_LOWPOLY_SQUARES = {0: from_afar(GREEN_4BO), 1: [.92 * c for c in from_afar(GREEN_4BO)], 4: TRACK,
+# its tracks in TRACK, as the Panzer I's, and its road wheels a shade lighter so they show against them (owner)
+T_34_LOWPOLY_SQUARES = {0: from_afar(GREEN_4BO), 1: [.92 * c for c in from_afar(GREEN_4BO)], 2: TRACK, 4: [1.35 * c for c in TRACK],
                         5: [.62, .63, .62]}
 
 
@@ -614,6 +615,10 @@ def ford_wider_tyres():
 
 
 GLB_COLOURS = {
+    # the Corsair lowpoly in overall Glossy Sea Blue (ANA 623) of US Navy aircraft from 1944, an approximation, matte
+    'assets/models/aircraft/vought-f4u-corsair-lowpoly/model.glb': {'Chassis': from_afar([.12, .16, .27]), 'Chassis_white': from_afar([.12, .16, .27])},
+    # the old boxcar's frame, wheels and buffers in the steel of tracks
+    'assets/models/vehicle/train/old-boxcar/model.glb': {'steel': TRACK},
     # AR-40 imports from print STLs: the paint of their army, Dunkelgrau for the German ones (owner), guns in the paint of the vehicle (owner), rubber tyres
     'assets/models/tank/jagdpanzer-iv/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'gun': from_afar(GREY)},
     'assets/models/tank/jagdpanzer-iv-l70/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'gun': from_afar(GREY)},
@@ -734,7 +739,7 @@ GLB_COLOURS = {
     'assets/models/tank/panzer-ii/model.glb': {'Material.001': from_afar(GREY), 'Material.002': from_afar(GREY),
                                                'Material.004': TRACK},
     # the second lowpoly Panzer II in Dunkelgrau, not its author's blue grey, its tracks in steel
-    'assets/models/tank/panzer-ii-lowpoly-2/model.glb': {'Base': from_afar(GREY), 'Tracks': TRACK},
+    'assets/models/tank/panzer-ii-lowpoly-2/model.glb': {'Base': from_afar(GREY), 'Tracks': TRACK, 'material': from_afar(GREY)},
     # the second lowpoly Tiger I, white in one material, in the Dunkelgrau of the first Tigers
     'assets/models/tank/tiger-i-lowpoly-2/model.glb': {'Scene_-_Root': from_afar(GREY)},
     # the B-17, its upper surfaces Olive Drab and its lower ones Neutral Gray, where the model has its green and its
