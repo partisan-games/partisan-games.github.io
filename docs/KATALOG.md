@@ -6,7 +6,7 @@ Katalog je za predmete i aktere, ne za scene: pozornica prikazuje jednog aktera,
 
 Model koji nije potreban za Drugi svetski rat u Jugoslaviji, ili rezervni model aviona koji drugi model zamenjuje, uklanja se samo iz kataloga, preko [spiska](../catalog/outOfWar.js), a ostaje u bazenu i u `assets/` (vlasnik).
 
-Bazen nije beskonačan: uvozi se samo tip koji je bio, ili je mogao biti, na jugoslovenskom ratištu ili blizu njega, kao Tiger I ili sovjetska vozila koja su prošla kroz Mađarsku, Rumuniju ili Bugarsku; tip sa udaljenih ratišta, kao japanska vozila, ne uvozi se ni kad je model dostupan (vlasnik).
+Bazen nije beskonačan: uvozi se samo tip koji je bio, ili je mogao biti, na jugoslovenskom ratištu ili blizu njega, kao Tiger I ili sovjetska vozila koja su prošla kroz Mađarsku, Rumuniju ili Bugarsku; tip sa udaljenih ratišta, kao japanska vozila, ne uvozi se ni kad je model dostupan (vlasnik). Izuzetak su oklopni vozovi: uvozi se svaki koji je u Drugom svetskom ratu imala neka od zaraćenih strana u Evropi, i kad nije bio u Jugoslaviji (vlasnik).
 
 ## Pominjanje likova u razgovoru
 

@@ -4222,9 +4222,30 @@
        "folders": []
       },
       {
+       "name": "jagdpanzer-iv",
+       "files": [
+        ["model.glb",0.2]
+       ],
+       "folders": []
+      },
+      {
+       "name": "jagdpanzer-iv-l70",
+       "files": [
+        ["model.glb",0.2]
+       ],
+       "folders": []
+      },
+      {
        "name": "l3",
        "files": [
         ["model.glb",0.1]
+       ],
+       "folders": []
+      },
+      {
+       "name": "l6-40",
+       "files": [
+        ["model.glb",0.3]
        ],
        "folders": []
       },
@@ -4260,6 +4281,20 @@
        "name": "m4a3-sherman",
        "files": [
         ["model.glb",0.0]
+       ],
+       "folders": []
+      },
+      {
+       "name": "m5a1-stuart",
+       "files": [
+        ["model.glb",0.2]
+       ],
+       "folders": []
+      },
+      {
+       "name": "nimrod",
+       "files": [
+        ["model.glb",0.2]
        ],
        "folders": []
       },
@@ -4334,9 +4369,23 @@
        "folders": []
       },
       {
+       "name": "panzer-iii-l",
+       "files": [
+        ["model.glb",0.2]
+       ],
+       "folders": []
+      },
+      {
        "name": "panzer-III-lowpoly",
        "files": [
         ["model.glb",0.0]
+       ],
+       "folders": []
+      },
+      {
+       "name": "panzer-iii-n",
+       "files": [
+        ["model.glb",0.2]
        ],
        "folders": []
       },
@@ -4390,6 +4439,13 @@
        "folders": []
       },
       {
+       "name": "sherman-firefly",
+       "files": [
+        ["model.glb",0.2]
+       ],
+       "folders": []
+      },
+      {
        "name": "sherman-us",
        "files": [
         ["model.glb",0.2]
@@ -4435,6 +4491,13 @@
        "name": "stuig-33b",
        "files": [
         ["model.glb",0.3]
+       ],
+       "folders": []
+      },
+      {
+       "name": "su-100",
+       "files": [
+        ["model.glb",0.2]
        ],
        "folders": []
       },
@@ -4525,7 +4588,7 @@
       {
        "name": "tiger-i-ausf-h",
        "files": [
-        ["model.glb",0.3]
+        ["model.glb",0.4]
        ],
        "folders": []
       },
@@ -4612,10 +4675,24 @@
          "folders": []
         },
         {
+         "name": "humber-lrc",
+         "files": [
+          ["model.glb",0.3]
+         ],
+         "folders": []
+        },
+        {
          "name": "lancia-1ZM",
          "files": [
           ["lancia.fbx",0.2],
           ["model.glb",0.1]
+         ],
+         "folders": []
+        },
+        {
+         "name": "m5a1-half-track",
+         "files": [
+          ["model.glb",0.2]
          ],
          "folders": []
         },
@@ -4698,6 +4775,13 @@
          "folders": []
         },
         {
+         "name": "sdkfz-250-9",
+         "files": [
+          ["model.glb",0.1]
+         ],
+         "folders": []
+        },
+        {
          "name": "sdkfz-251",
          "files": [
           ["model.glb",0.1]
@@ -4722,6 +4806,13 @@
          "name": "sdkfz-8-flak-18",
          "files": [
           ["model.glb",0.7]
+         ],
+         "folders": []
+        },
+        {
+         "name": "universal-carrier",
+         "files": [
+          ["model.glb",0.1]
          ],
          "folders": []
         }
@@ -4850,6 +4941,13 @@
          "folders": []
         },
         {
+         "name": "bp-command-car",
+         "files": [
+          ["model.glb",0.1]
+         ],
+         "folders": []
+        },
+        {
          "name": "br50",
          "files": [
           ["model.glb",0.1]
@@ -4943,7 +5041,14 @@
         {
          "name": "tank-locomotive",
          "files": [
-          ["model.glb",0.4]
+          ["model.glb",0.3]
+         ],
+         "folders": []
+        },
+        {
+         "name": "tatra-t18",
+         "files": [
+          ["model.glb",0.1]
          ],
          "folders": []
         },
@@ -5016,6 +5121,20 @@
          "name": "opel-blitz-ambulance",
          "files": [
           ["model.glb",0.3]
+         ],
+         "folders": []
+        },
+        {
+         "name": "opel-maultier",
+         "files": [
+          ["model.glb",0.1]
+         ],
+         "folders": []
+        },
+        {
+         "name": "polski-fiat-621",
+         "files": [
+          ["model.glb",0.2]
          ],
          "folders": []
         },
@@ -5111,9 +5230,23 @@
          "folders": []
         },
         {
+         "name": "m1-155mm-howitzer",
+         "files": [
+          ["model.glb",0.3]
+         ],
+         "folders": []
+        },
+        {
          "name": "m116-howitzer",
          "files": [
           ["model.glb",0.2]
+         ],
+         "folders": []
+        },
+        {
+         "name": "m5-3-inch",
+         "files": [
+          ["model.glb",0.1]
          ],
          "folders": []
         },

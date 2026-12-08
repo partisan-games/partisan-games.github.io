@@ -6,16 +6,17 @@ Redosled: prvo ono od čega drugo zavisi ili što menja iste fajlove, da se svak
 
 | # | ID | Posao | Ko | Status |
 |---|---|---|---|---|
-| 1 | [AR-40](#ar-40) | Uvoz modela iz Telegram Desktop-a: prvo tipovi kojih nema u projektu, pa lakše low poly verzije postojećih | Claude | 🔄 In progress |
-| 2 | [EN-03](#en-03) | Brže učitavanje: modeli olakšani i sabijeni, kadar najviše 100.000 trouglova, keš | Claude | 🔄 In progress |
-| 3 | [EN-02](#en-02) | Modeli ostalih 3D igara iznad 5 MB učitavaju se po potrebi, i na sporoj vezi | Claude | 📋 TODO |
-| 4 | [CK-08](#ck-08) | Provera stanja arhitekture i tehničkog duga | Claude | 📋 TODO |
-| 5 | [CK-09](#ck-09) | Enciklopedijski podaci odvojeni u novi folder `data/` | Claude | 📋 TODO |
-| 6 | [IG-42](#ig-42) | Bihać Republic: avantura, igrač traži zasedanje AVNOJ-a, usput sreće Tita, završava u rekonstruisanoj dvorani | Claude | 📋 TODO |
-| 7 | [IG-44](#ig-44) | Physics-vehicle postaje „Zaplenjeni Kübelwagen”: zaseda, pa poruka štabu pre isteka vremena | Claude | 📋 TODO |
-| 8 | [IG-43](#ig-43) | Spomenici kao virtuelni muzej na otvorenom: raspored, novi spomenici, kretanje i pasoš posetioca | Claude | 📋 TODO |
-| 9 | [IG-56](#ig-56) | Ratweek: jasan cilj, bodovanje i uputstvo igraču | Claude | 🔄 In progress |
-| 10 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
+| 1 | [AR-40](#ar-40) | Uvoz modela iz Telegram Desktop-a: prvo tipovi kojih nema u projektu, pa zamene za teške FBX modele | Claude | 🔄 In progress |
+| 2 | [AR-41](#ar-41) | Sabijanje teških modela po delovima: gusenice, točkovi i gume posebnom binarnom pretragom | Claude | 🔄 In progress |
+| 3 | [AR-42](#ar-42) | Najlakši modeli vozila i aviona ulepšani do game-ready izgleda | Claude | 📋 TODO |
+| 4 | [EN-03](#en-03) | Brže učitavanje: modeli olakšani i sabijeni, kadar najviše 100.000 trouglova, keš | Claude | 🔄 In progress |
+| 5 | [EN-02](#en-02) | Modeli ostalih 3D igara iznad 5 MB učitavaju se po potrebi, i na sporoj vezi | Claude | 📋 TODO |
+| 6 | [CK-08](#ck-08) | Provera stanja arhitekture i tehničkog duga | Claude | 📋 TODO |
+| 7 | [IG-42](#ig-42) | Bihać Republic: avantura, igrač traži zasedanje AVNOJ-a, usput sreće Tita, završava u rekonstruisanoj dvorani | Claude | 📋 TODO |
+| 8 | [IG-44](#ig-44) | Physics-vehicle postaje „Zaplenjeni Kübelwagen”: zaseda, pa poruka štabu pre isteka vremena | Claude | 📋 TODO |
+| 9 | [IG-43](#ig-43) | Spomenici kao virtuelni muzej na otvorenom: raspored, novi spomenici, kretanje i pasoš posetioca | Claude | 📋 TODO |
+| 10 | [IG-56](#ig-56) | Ratweek: jasan cilj, bodovanje i uputstvo igraču | Claude | 🔄 In progress |
+| 11 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
 
 <a id="todo"></a>
 ## TODO
@@ -25,13 +26,50 @@ Redosled: prvo ono od čega drugo zavisi ili što menja iste fajlove, da se svak
 
 U [Telegram Desktop](C:/Users/d_pavlica/Downloads/Telegram%20Desktop) je stiglo mnogo modela, uglavnom STL za štampu 1:100 i 1:56. Uvoz ide po [OBRADA-3D](OBRADA-3D.md) (binarna pretraga, najviše 50.000 trouglova, Dunkelgrau za nemačka vozila, boja i oznake, izgled bez slike), a uvezena arhiva ide u Korpu.
 
-- [x] Claude: prvo tipovi kojih nema u projektu, i to samo oni čiju upotrebu u Jugoslaviji 1941–45 potvrđuje izvor, naveden u README-u; to je prioritet (vlasnik). Kandidati: Nemački: Panzer III L i M/N/Flamm, Jagdpanzer IV (L/48 i L/70), Elefant/Ferdinand, Opel Maultier, Bison II, Karl-Gerät, Sd.Kfz. 250/9, Horch 830, Steyr 250, Panzer IV sa topom 88 mm, top 3,7 cm TAK 1918. Sovjetski: SU-100, KV-2, BT-5, T-35 (1933 i 1939), IS-3, BA-6, BA-10. Saveznički: Universal Carrier, Cromwell/Centaur, Sherman Firefly, Stuart M5/M5A1, M5/M9A1/M17, Humberette, protivoklopni top M5, haubica M114. Italijanski: L6/40, Fiat 3000, Semovente M43 105/25, AS-42, AS43, Cingoletta L40, Dovunque 35 i oklopni, Lince, S-37, 3RO, 655 Protetto, Renault ADR i oklopni; mađarski Nimrod; poljski Fiat 621; oklopni voz Zaamurets.
-  - Uvezeno: Panzer III L i N, Jagdpanzer IV i IV/70, Sd.Kfz. 250/9, Opel Maultier, Polski Fiat 621, SU-100, L6/40, Sherman Firefly, M5A1 Stuart, Nimród, Universal Carrier, M5A1 polugusenično, Humber LRC, 3-inch M5 i haubica 155 mm M1. Oznake Firefly-ja, Stuarta i Maultiera nisu postavljene, jer nisu proverene na snimku.
+- [ ] Claude: oznake Firefly-ja, Stuarta i Maultiera postaviti kad se provere na snimku.
+- Ne uvozi se ponovo:
   - Odbijeno, deformisano i na 50.000 trouglova: Elefant, Horch 830 R, Steyr 250, Fiat 3000, Semovente M43, AS-42, AS43, Cingoletta L40, Dovunque 35 i blindirani, Lince, S-37, 3RO, Fiat 665NM Protetto, Renault ADR i oklopni ADR.
   - Preskočeno, van ratišta: Cromwell, Bison II, Karl-Gerät, Zaamurets (Prvi svetski rat), „Panzer IV 88 mm” (izmišljen), 3,7 cm TAK 1918 (Prvi svetski rat), KV-2, T-35, BT-5, IS-3, BA-6, BA-10.
-- [ ] Vlasnik: odluka o ostalima: drugi modeli tipova koje imamo (Panzer IV G, Tiger I, Panther, Jagdpanther, T-34-85, SU-85, SU-122, Sd.Kfz. 250/251, Somua, Sherman V, M4A3, Kübelwagen, Toldi, Zrínyi II, Semovente M42 i L40, FIAT L3, FT-17, Lancia 1ZM, 65/17, Fiat 626), posleratni (T-72, Centurion), piloti, sovjetski mitraljez, stanica i paketi Marharyte Bohush (oko 10 GB).
-- [ ] Claude: posle uvoza, lakše low poly verzije modela koje već imamo, gde je postojeći model težak.
-- [ ] Gotovo kad: svaki tip sa spiska je u katalogu ili odbijen sa razlogom u ovom planu.
+- [ ] Claude: iz arhive uvesti samo zamene za teške FBX modele (Tiger I, Panther, Kübelwagen), jednu po jednu; zamena ostaje samo ako je lakša i izgleda isto kao postojeći model (vlasnik).
+  - Ne uvozi se (vlasnik): ostali modeli tipova koje imamo, posleratni (T-72, Centurion), piloti, sovjetski mitraljez, stanica i paketi Marharyte Bohush.
+- [ ] Gotovo kad: Tiger I, Panther i Kübelwagen su zamenjeni lakšim modelom ili odbijeni sa razlogom, a oznake postavljene.
+
+<a id="ar-41"></a>
+### AR-41 · Sabijanje teških modela po delovima
+
+Kod modela iz STL-a za štampu gusenice, točkovi i gume nose velik deo trouglova, a granicu celog modela određuje trup; posebna binarna pretraga samo za taj deo (`--materials` u [glb-decimate](../scripts/glb-decimate.py), [postupak](OBRADA-3D.md#smanjenje-trouglova)) spustila je SU-100 sa 33.592 na 23.199 trouglova bez vidljive razlike (vlasnik: „uradi to isto sa svim ostalim teškim modelima”).
+
+- [ ] Claude: FBX modeli kataloga (Tiger I, Panther, Kübelwagen, Volkswagen 82E, GAZ-AAA i drugi) izmeriti i sabiti po delovima one čiji deo ima preko 10.000 trouglova, redom od najtežeg dela (vlasnik).
+- [ ] Gotovo kad: svaki model čiji deo ima preko 10.000 trouglova je sabijen po delovima ili README beleži granicu, a katalog ga prikazuje isto kao pre.
+
+<a id="ar-42"></a>
+### AR-42 · Najlakši modeli do game-ready izgleda
+
+Najlakši modeli kataloga su često uprošćeni ili nedovršeni; posle spiska ih ulepšavamo (boje, oznake, mat površina, popravke oblika) da budu spremni za igru (vlasnik).
+
+- [x] Claude: spisak 20 najlakših modela iz kataloga vozila i aviona svih vrsta, po broju trouglova (FBX modeli su teški, pa ih nema):
+  1. old-boxcar: 28
+  2. p-38: 298
+  3. f4u-corsair-lowpoly: 594
+  4. p-47: 599
+  5. spitfire-lowpoly-2: 688
+  6. panzer-iii-lowpoly: 830
+  7. ✓ t-34-lowpoly: 937
+  8. bf-109-lowpoly-2: 940
+  9. bf-110-lowpoly: 980
+  10. narrow-boxcar-lowpoly: 1.011
+  11. willys-mb-paper: 1.036
+  12. br52-tender: 1.114
+  13. panzer-iii-ausf-e: 1.184
+  14. ford-model-a-sedan: 1.200
+  15. t-34-85: 1.603
+  16. panzer-ii-lowpoly-2: 1.645
+  17. fw-190: 1.726
+  18. sherman-lowpoly: 1.756
+  19. narrow-flatcar: 1.814
+  20. ju-87-lowpoly: 2.015
+- [ ] Claude: ulepšati ih redom do game-ready izgleda, po dogovoru sa vlasnikom za svaki.
+- [ ] Gotovo kad: svaki model sa spiska je game-ready ili ima razlog u README-u.
 
 <a id="en-03"></a>
 ### EN-03 · Brže učitavanje 3D scena
@@ -65,17 +103,6 @@ Pre novih igara, posle olakšanja i učitavanja po potrebi, jer ti poslovi menja
 - [ ] Claude: pregledati zajednički kod (`core/`, `core3d/`, `ui/`, `catalog/`) prema [ARHITEKTURA](ARHITEKTURA.md): da li se dokument i kod slažu, dupliran kod na tri i više mesta, mrtav kod, delovi koji rade dva posla, preskočeni ili zastareli testovi, izuzeci u ESLint-u.
 - [ ] Claude: ono što jasno proizlazi iz pravila ispraviti odmah, sa testovima po [TESTING](TESTING.md); veće prepravke upisati kao zasebne stavke ovog plana, sa razlogom i cenom.
 - [ ] Gotovo kad: ARHITEKTURA opisuje stvarni kod, `npm run verify` prolazi, a spisak preostalog duga je u planu.
-
-<a id="ck-09"></a>
-### CK-09 · Enciklopedijski podaci u folderu `data/`
-
-U novi folder `data/` idu enciklopedijski podaci: istorijske činjenice o vozilima, avionima i oružju, kao mase, brzine, naoružanje, opisi i izvori (vlasnik). Tekstovi koje igra pokazuje ([texts.js](../scenes/texts.js)) su deo korisničkog interfejsa i ostaju gde jesu (vlasnik).
-
-- [x] Claude: popisati fajlove sa enciklopedijskim podacima, na primer [modelStatistics](../data/modelStatistics.js) i [weaponStatistics](../data/weaponStatistics.js).
-- [x] Claude: premestiti ih u `data/` kao cele fajlove, bez deljenja (vlasnik), popraviti uvoze, skripte i linkove u dokumentima, a pravilo o jednom izvoru u [CLAUDE.md](../.claude/CLAUDE.md) i [ARHITEKTURA](ARHITEKTURA.md) uskladiti sa novim putanjama.
-- [x] Claude: spiskove vozila i aviona sa ratišta, [ww2Vehicles](../core3d/actor/derived/ww2Vehicles.js) i [ww2Aircraft](../core3d/aircraft/derived/ww2Aircraft.js), svesti na čiste podatke (ime, vrsta, boja, granata, fajl, mera, tačke pucanja), bez poziva funkcija i uvoza, pa ih premestiti u `data/`; razmeru i ugao nosa računa kod koji ih čita. U komentarima ostaje samo razlog mere; istorija i obrada modela su u njegovom README-u.
-- [x] Claude: tabele istorijskih podataka iz [TENKOVI](TENKOVI.md), [oklopnih vozila](TENKOVI.md#oklopna-vozila-na-jugoslovenskom-ratištu) i [AVIONI](AVIONI.md) (ko je vozio, gde i kada, izvori) prebaciti u zapise u `data/`, a u md fajlovima ostaviti objašnjenje i link (vlasnik). Ljudima ih prikazuje stranica sajta kao tabele, a ne md koji pravi skript, jer bi on opet bio duplikat (vlasnik). Svaki red tabele koji ima model vodi na njega u katalogu (vlasnik).
-- [ ] Gotovo kad: enciklopedijski podaci, istorijske tabele i spiskovi vozila i aviona su samo u `data/` i čitljivi su ljudima, a `npm run verify` prolazi.
 
 <a id="ig-42"></a>
 ### IG-42 · Scena Bihać Republic

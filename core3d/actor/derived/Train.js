@@ -19,6 +19,10 @@ export const railwayCars = {
   'br57-armored-tender': { name: 'Oklopni tender BR 57', overlaps: .92, model: { file: 'vehicle/train/br57-armored-tender/model.glb', scale: .072, angle: Math.PI } },
   // the gun of its front turret reaches .9 m over the car ahead
   'armored-wagon': { name: 'Oklopni vagon', overlaps: .9, model: { file: 'vehicle/train/armored-wagon/model.glb', scale: .072 } },
+  // the command car of the same armoured train, from the same print
+  'bp-command-car': { name: 'Komandni vagon', model: { file: 'vehicle/train/bp-command-car/model.glb', scale: .072 } },
+  // the Polish armoured draisine of 1939, self-propelled, 2.1 m high, its guns towards -z
+  'tatra-t18': { name: 'Drezina Tatra T18', engine: true, model: { file: 'vehicle/train/tatra-t18/model.glb', size: 2.1 } },
   // the Prussian tank engine T3, without a tender, from a print STL leading towards +z, 4 m high from its 1.1 m wheels
   t3: { name: 'Lokomotiva T3', engine: true, model: { file: 'vehicle/train/t3/model.glb', size: 4, angle: Math.PI } },
   // Proleterka of Oštrelj, with a red star on its smokebox door, as on the first Partisan locomotive at Drvar in 1942;

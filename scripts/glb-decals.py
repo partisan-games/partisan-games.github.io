@@ -3,8 +3,8 @@ and a turret number, the red star, the white star of the western Allies, or the 
 from 1943. The pictures share one image in the model,
 drawn here to their standard shapes, and one material, so all of a vehicle's markings are one draw. A marking lies
 where a ray from its `start` along its `towards` first meets the model, facing out of the armour under it and upright,
-`width` wide in the model's own units, cut into squares laid onto the armour, so it follows a bent plate. Its top
-points up or, given, along `up`, as a star on a wing points to the nose. Run again, it puts them anew.
+`width` wide in the model's own units, cut into squares laid onto the armour, so it follows a bent plate, or one square on
+a flat one. Its top points up or, given, along `up`, as a star on a wing points to the nose. Run again, it puts them anew.
 
 python -B scripts/glb-decals.py [model.glb ...]   (rewrites the models in MARKINGS, or those named of them, in place;
                                                   a model under Draco first goes through scripts/glb-draco.mjs --undo)
@@ -32,8 +32,10 @@ INSIGNIA_BLUE = (35, 48, 85, 255)
 WIDE, HIGH = 512, 256
 # how far above the armour a marking lies, of the model's largest size, so the plate does not show through it
 LIFT = .002
-# how many squares a marking is cut into, across and down, to follow a bent plate
-STEPS = 6
+# how many squares a marking may be cut into, across and down, to follow a bent plate: the fewest that do
+GRIDS = (1, 2, 3, 6)
+# how far a coarser grid may stand off the finest, of the lift, so it never sinks into the armour
+FLAT = .75
 
 MARKINGS = {
     # AR-40 imports, each mark checked in renders of both sides by its importer
@@ -135,6 +137,9 @@ MARKINGS = {
     # the Red Army's: the red star on each side of the turret, or of the casemate, or of the hull
     'assets/models/tank/su-85/model.glb': {'marks': [
         ('red star', (8, 2.92, -3.2), (-1, 0, 0), .75), ('red star', (-8, 2.92, -3.2), (1, 0, 0), .75),
+    ]},
+    'assets/models/tank/t-34-lowpoly/model.glb': {'marks': [
+        ('red star', (5, .6, 0), (-1, 0, 0), .28), ('red star', (-5, .6, 0), (1, 0, 0), .28),
     ]},
     'assets/models/tank/t-34-85/model.glb': {'marks': [
         ('red star', (800, 72, -20), (-1, 0, 0), 40), ('red star', (-800, 72, -20), (1, 0, 0), 40),
@@ -272,26 +277,52 @@ def fitted(faces, point, normal, width, region, up):
 
 def laid(faces, point, normal, width, region, lift, up):
     """
-    A marking as a grid of STEPS by STEPS squares, each corner laid onto the armour under it and `lift` above it, so it
-    follows a bent plate, its picture coordinates, and its triangles. A corner over a gap, as past the edge of a plate,
-    stays in the plane of the marking.
+    A marking as a grid of squares, each corner laid onto the armour under it and `lift` above it, so it follows a bent
+    plate, its picture coordinates, and its triangles: the coarsest grid of GRIDS whose squares stay within FLAT of the lift
+    from the finest, so a flat plate takes one square, two triangles. A corner over a gap, as past the edge of a plate, stays in
+    the plane of the marking.
     """
     corner, across, down = frame(point, normal, width, region, up)
     left, top, right, bottom = region
-    positions, normals, uvs = [], [], []
-    for b in np.linspace(0, 1, STEPS + 1):
-        for a in np.linspace(0, 1, STEPS + 1):
-            spot = corner + across * a + down * b
-            under, facing = first_hit(faces, spot + normal * width, -normal)
-            if abs((under - spot) @ normal) > width / 4:
-                under, facing = spot, normal
-            positions.append(under + facing * lift)
-            normals.append(facing)
-            uvs.append(((left + (right - left) * a) / WIDE, (top + (bottom - top) * b) / HIGH))
-    row = STEPS + 1
+    finest = GRIDS[-1]
+
+    def grid(steps):
+        positions, normals, uvs = [], [], []
+        for b in np.linspace(0, 1, steps + 1):
+            for a in np.linspace(0, 1, steps + 1):
+                spot = corner + across * a + down * b
+                under, facing = first_hit(faces, spot + normal * width, -normal)
+                if abs((under - spot) @ normal) > width / 4:
+                    under, facing = spot, normal
+                positions.append(under + facing * lift)
+                normals.append(facing)
+                uvs.append(((left + (right - left) * a) / WIDE, (top + (bottom - top) * b) / HIGH))
+        return np.array(positions), np.array(normals), np.array(uvs)
+
+    fine = grid(finest)[0].reshape(finest + 1, finest + 1, 3)
+    for steps in GRIDS:
+        positions, normals, uvs = grid(steps)
+        if steps == finest or off(positions.reshape(steps + 1, steps + 1, 3), fine) < FLAT * lift:
+            break
+    row = steps + 1
     triangles = [[k, k + row, k + 1, k + 1, k + row, k + row + 1]
-                 for k in (b * row + a for b in range(STEPS) for a in range(STEPS))]
-    return np.array(positions), np.array(normals), np.array(uvs), np.array(triangles).reshape(-1)
+                 for k in (b * row + a for b in range(steps) for a in range(steps))]
+    return positions, normals, uvs, np.array(triangles).reshape(-1)
+
+
+def off(coarse, fine):
+    """How far the finest grid's corners stand off the squares of a coarser one, bilinear between its corners."""
+    steps, finest = len(coarse) - 1, len(fine) - 1
+    worst = 0
+    for j in range(finest + 1):
+        for i in range(finest + 1):
+            u, v = i * steps / finest, j * steps / finest
+            a, b = min(int(u), steps - 1), min(int(v), steps - 1)
+            s, t = u - a, v - b
+            p = (coarse[b, a] * (1 - s) * (1 - t) + coarse[b, a + 1] * s * (1 - t) + coarse[b + 1, a] * (1 - s) * t
+                 + coarse[b + 1, a + 1] * s * t)
+            worst = max(worst, np.linalg.norm(p - fine[j, i]))
+    return worst
 
 
 def marked(gltf, binary, number, marks):

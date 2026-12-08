@@ -3,10 +3,11 @@ names, materials and pictures stay as they are. Blender's collapse keeps each co
 map, so it keeps seams. Parts of fewer than `keep` triangles, glass, and parts whose shape, picture or shading would
 change visibly, or that would stretch a triangle across a texture seam, give up less or stay whole. Compare renders
 before and after: the model must look the same. With `--only`, only the parts of the nodes named, and those under
-them, are decimated, to about `triangles` among them, as a plane's propellers.
+them, are decimated, to about `triangles` among them, as a plane's propellers; with `--materials`, only the parts of the
+materials named, to about `triangles` among them, as the tracks of a tank, which hold most of a printed model's corners.
 
 blender -b --factory-startup -P scripts/glb-decimate.py -- model.glb TRIANGLES [out.glb] [--keep 64] [--tolerance .002]
-    [--texels .003] [--shading .15] [--only NODE,NODE...]
+    [--texels .003] [--shading .15] [--only NODE,NODE...] [--materials NAME,NAME...]
 
 The limits measure the worst corners, so a model whose picture slides only on small parts seen from afar, as the
 bogies of a wagon, may take looser ones (`--texels 1 --shading 3`); then the renders decide.
@@ -179,9 +180,10 @@ def meshes_under(gltf, names):
     return meshes
 
 
-def decimated(gltf, binary, target, keep, tolerance, texels, shading, only=None):
+def decimated(gltf, binary, target, keep, tolerance, texels, shading, only=None, materials=None):
     under = meshes_under(gltf, only) if only else range(len(gltf['meshes']))
-    chosen = [gltf['meshes'][i] for i in sorted(under)]
+    named = lambda p: materials is None or gltf['materials'][p.get('material', 0)].get('name') in materials
+    chosen = [{'primitives': [p for p in gltf['meshes'][i]['primitives'] if named(p)]} for i in sorted(under)]
     groups = {}
     for mesh in chosen:
         for p in mesh['primitives']:
@@ -267,9 +269,10 @@ if __name__ == '__main__':
     tolerance, keep = option('--tolerance', tolerance), option('--keep', keep, int)
     texels, shading = option('--texels', texels), option('--shading', shading)
     only = option('--only', None, lambda names: names.split(','))
+    materials = option('--materials', None, lambda names: names.split(','))
     source, target = Path(args[0]), int(args[1])
     out = Path(args[2]) if len(args) > 2 else source
     gltf, binary = skin.glb.read(source)
-    binary = decimated(gltf, binary, target, keep, tolerance, texels, shading, only)
+    binary = decimated(gltf, binary, target, keep, tolerance, texels, shading, only, materials)
     skin.glb.write(out, gltf, weld.compacted(gltf, binary))
     print(f'{source}: {source.stat().st_size} -> {out.stat().st_size} bytes')
