@@ -1,4 +1,3 @@
-import { isTouchScreen } from '/config.js'
 import { icons } from './icons.js'
 import { attackLabels } from './keys.js'
 
@@ -11,9 +10,9 @@ export const inputLayouts = {
   grenadier: { attackKey: 'Space', buttonDict: { attack: icons.grenade } },
   boat: { attackKey: 'Space', buttonDict: { attack: icons.shoot, attack2: icons.rocket } },
   potez: { attackKey: 'Space', buttonDict: { attack: icons.shoot, special: icons.bomb }, bombKey: attackLabels.Enter },
-  // a finger on the game turns the view, so on a touch screen the fire button shoots; the mouse needs none
-  firstPerson: { useKeyboard: true, attackKey: 'pointer', touchPressesPointer: false,
-    ...isTouchScreen && { buttonDict: { attack: icons.shoot } } },
+  // A short touch fires; dragging aims. The mouse button fires in mouse mode.
+  firstPerson: { useKeyboard: true, attackKey: 'pointer', touchPressesPointer: false, tapToAttack: true, toggleRun: true,
+    screenArrowsStrafe: true },
   fighterBomber: { attackKey: 'Space', buttonDict: { attack: icons.shoot, special: icons.bomb } },
   // a tank or a mortar: the joystick drives it and raises its barrel; letting go of the button fires
   groundGun: { buttonDict: { attack: icons.shoot } },

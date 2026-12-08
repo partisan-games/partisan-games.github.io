@@ -1,9 +1,3 @@
 {
-  "liveServer.settings.ignoreFiles": [
-    ".vscode/**",
-    "assets/**",
-    "docs/**",
-    "tests/**",
-    "**/*.md"
-  ]
+  "liveServer.settings.ignoreFiles": ["**"]
 }

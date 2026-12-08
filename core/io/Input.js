@@ -11,10 +11,54 @@ const keyChanges = { document: ['keydown', 'keyup', 'visibilitychange', 'game-in
  * (owner, 2026-11-29).
  */
 class Input {
-  constructor({ useKeyboard = hasMouse, useJoystick = isTouchScreen, buttonDict, attackKey, touchPressesPointer } = {}) {
-    if (useKeyboard) this.keyboard = new Keyboard({ attackKey, touchPressesPointer })
-    this.screen = new Touch({ useJoystick, buttonDict })
-    if (this.keyboard) this.listenKeys('addEventListener')
+  constructor({
+    useKeyboard = hasMouse, useJoystick = isTouchScreen, buttonDict, attackKey, touchPressesPointer, mode,
+    screenArrowsStrafe = false, tapToAttack = false, toggleRun = false,
+  } = {}) {
+    if (mode !== undefined && !['mouse', 'screen'].includes(mode)) throw new Error(`Unknown input mode: ${mode}`)
+    if (mode === 'mouse' && !useKeyboard) throw new Error('Mouse controls require a keyboard input.')
+    if (useKeyboard) this.keyboard = new Keyboard({ attackKey, touchPressesPointer, listen: mode !== 'screen' })
+    this.screen = new Touch({
+      useJoystick,
+      buttonDict, enabled: mode !== 'mouse', toggleRun,
+    })
+    if (this.keyboard && mode !== 'screen') this.listenKeys('addEventListener')
+    this.mode = mode ?? null
+    this.screenArrowsStrafe = screenArrowsStrafe
+    this.tapToAttack = tapToAttack
+    this.tapAttackPending = false
+    if (tapToAttack) {
+      document.addEventListener('visibilitychange', this.resetTapAttack)
+      document.addEventListener('game-input-reset', this.resetTapAttack)
+      window.addEventListener('blur', this.resetTapAttack)
+    }
+  }
+
+  setMode(mode) {
+    if (!['mouse', 'screen'].includes(mode)) throw new Error(`Unknown input mode: ${mode}`)
+    if (mode === this.mode) return
+    if (mode === 'mouse' && !this.keyboard) throw new Error('Mouse controls require a keyboard input.')
+    this.mode = mode
+    this.tapAttackPending = false
+    if (this.keyboard) {
+      this.keyboard.setEnabled(mode === 'mouse')
+      this.listenKeys(mode === 'mouse' ? 'addEventListener' : 'removeEventListener')
+    }
+    this.screen.setMode(mode)
+  }
+
+  queueTapAttack() {
+    if (this.tapToAttack && this.mode !== 'mouse') this.tapAttackPending = true
+  }
+
+  consumeTapAttack() {
+    const pending = this.tapAttackPending
+    this.tapAttackPending = false
+    return pending
+  }
+
+  resetTapAttack = () => {
+    this.tapAttackPending = false
   }
 
   listenKeys(method) {
@@ -22,7 +66,8 @@ class Input {
     keyChanges.window.forEach(type => window[method](type, this.showKeys))
   }
 
-  showKeys = () => this.screen.showHeld(key => this.keyboard[key])
+  showKeys = () => this.screen.showHeld(key => key === 'crouch'
+    ? this.keyboard?.isDown(keys.crouch) : this.keyboard?.[key])
 
   get up() {
     return this.keyboard?.up || this.screen?.up
@@ -33,19 +78,21 @@ class Input {
   }
 
   get left() {
-    return this.keyboard?.left || this.screen?.left
+    return this.keyboard?.left || (!this.screenArrowsStrafe && this.screen?.left)
   }
 
   get right() {
-    return this.keyboard?.right || this.screen?.right
+    return this.keyboard?.right || (!this.screenArrowsStrafe && this.screen?.right)
   }
 
   get strafeLeft() {
-    return this.keyboard?.strafeLeft
+    return this.keyboard?.strafeLeft || this.screen?.strafeLeft
+      || (this.screenArrowsStrafe && this.screen?.left)
   }
 
   get strafeRight() {
-    return this.keyboard?.strafeRight
+    return this.keyboard?.strafeRight || this.screen?.strafeRight
+      || (this.screenArrowsStrafe && this.screen?.right)
   }
 
   get run() {
@@ -68,9 +115,9 @@ class Input {
     return this.keyboard?.special || this.screen?.special
   }
 
-  /** The crouch key, or on a touch screen the special button, which a game that crouches shows for it. */
+  /** Keep crouch separate from the special action, which can throw or take an item. */
   get crouch() {
-    return this.keyboard?.isDown(keys.crouch) || this.screen?.special
+    return this.keyboard?.isDown(keys.crouch) || this.screen?.crouch
   }
 
   get pressed() {
@@ -90,6 +137,12 @@ class Input {
   }
 
   end() {
+    this.resetTapAttack()
+    if (this.tapToAttack) {
+      document.removeEventListener('visibilitychange', this.resetTapAttack)
+      document.removeEventListener('game-input-reset', this.resetTapAttack)
+      window.removeEventListener('blur', this.resetTapAttack)
+    }
     if (this.keyboard) this.listenKeys('removeEventListener')
     this.screen?.end()
     this.keyboard?.end()

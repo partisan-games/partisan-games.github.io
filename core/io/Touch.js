@@ -74,33 +74,64 @@ const arrowsData = [
 ]
 
 /** The game buttons a touch screen can show, in their order; a game names the icon of each, the jump has its own. */
-const buttonKeys = ['jump', 'attack', 'attack2', 'special']
+const buttonKeys = ['jump', 'run', 'crouch', 'strafeLeft', 'strafeRight', 'attack', 'attack2', 'special']
 const defaultIcons = { jump: icons.jump }
 
 export default class Touch {
-  constructor({ useJoystick, buttonDict }) {
+  constructor({ useJoystick, buttonDict, enabled = true, toggleRun = false }) {
     this.up = false
     this.down = false
     this.left = false
     this.right = false
     this.jump = false
+    this.run = false
+    this.crouch = false
+    this.strafeLeft = false
+    this.strafeRight = false
     this.attack = false
     this.attack2 = false
     this.special = false
+    this.useJoystick = useJoystick
+    this.buttonDict = buttonDict
+    this.toggleRun = toggleRun
     this.presses = new Map()
-    window.addEventListener('blur', this.reset)
-    document.addEventListener('visibilitychange', this.reset)
-    document.addEventListener('game-input-reset', this.reset)
+    this.enabled = false
+    this.setEnabled(enabled)
+  }
+
+  setEnabled(enabled) {
+    if (this.enabled === enabled) return
+    this.enabled = enabled
+    const method = enabled ? 'addEventListener' : 'removeEventListener'
+    window[method]('blur', this.reset)
+    document[method]('visibilitychange', this.reset)
+    document[method]('game-input-reset', this.reset)
+
+    if (!enabled) {
+      this.reset()
+      this.joystick?.remove()
+      this.joystick = null
+      this.buttonsResize?.disconnect()
+      this.buttonsResize = null
+      this.buttonContainer?.remove()
+      this.buttonContainer = null
+      document.documentElement.style.removeProperty('--touch-buttons-height')
+      this.style?.remove()
+      this.style = null
+      this.presses.clear()
+      return
+    }
 
     this.style = document.createElement('style')
     this.style.textContent = css
     document.head.appendChild(this.style)
+    if (this.useJoystick) this.addJoystick()
+    if (this.buttonDict) this.addGameButtons(this.buttonDict)
+  }
 
-    if (useJoystick)
-      this.addJoystick()
-
-    if (buttonDict)
-      this.addGameButtons(buttonDict)
+  setMode(mode) {
+    if (!['mouse', 'screen'].includes(mode)) throw new Error(`Unknown touch control mode: ${mode}`)
+    this.setEnabled(mode === 'screen')
   }
 
   get controlsPressed() {
@@ -108,7 +139,8 @@ export default class Touch {
   }
 
   get keyPressed() {
-    return this.controlsPressed || this.jump || this.attack || this.attack2 || this.special
+    return this.controlsPressed || this.jump || this.run || this.crouch || this.strafeLeft || this.strafeRight
+      || this.attack || this.attack2 || this.special
   }
 
   addJoystick() {
@@ -155,16 +187,22 @@ export default class Touch {
 
   addBtnEvents = (element, key) => {
     const held = new Set()
+    const toggleRun = key === 'run' && this.toggleRun
     this.presses.set(element, { key, held })
     const update = () => {
-      this[key] = [...this.presses.values()].some(item => item.key === key && item.held.size)
+      if (toggleRun) element.classList.toggle('held', this.run)
+      else this[key] = [...this.presses.values()].some(item => item.key === key && item.held.size)
     }
     const pointer = (down, e) => {
-      if (down && hasBlockingUi()) return
+      if (!this.enabled || (down && hasBlockingUi())) return
       e.preventDefault()
       e.stopPropagation()
-      if (down) held.add(e.pointerId ?? 'pointer')
-      else held.delete(e.pointerId ?? 'pointer')
+      const pointerId = e.pointerId ?? 'pointer'
+      if (down) {
+        if (held.has(pointerId)) return
+        held.add(pointerId)
+        if (toggleRun) this.run = !this.run
+      } else held.delete(pointerId)
       update()
     }
 
@@ -172,10 +210,12 @@ export default class Touch {
     for (const type of ['pointerup', 'pointerleave', 'pointercancel'])
       element.addEventListener(type, e => pointer(false, e))
     element.addEventListener('keydown', e => {
-      if (!['Space', 'Enter'].includes(e.code) || hasBlockingUi()) return
+      if (!this.enabled || !['Space', 'Enter'].includes(e.code) || hasBlockingUi()) return
       e.preventDefault()
       e.stopPropagation()
+      if (held.has(e.code)) return
       held.add(e.code)
+      if (toggleRun) this.run = !this.run
       update()
     })
     element.addEventListener('keyup', e => {
@@ -197,7 +237,8 @@ export default class Touch {
 
   /** Shows as pressed each button whose key `held(key)` finds held another way, as on the keyboard. */
   showHeld(held) {
-    for (const [element, { key }] of this.presses) element.classList.toggle('held', Boolean(held(key)))
+    for (const [element, { key }] of this.presses)
+      element.classList.toggle('held', Boolean(held(key) || (key === 'run' && this.toggleRun && this.run)))
   }
 
   /** Tells the corner how tall the buttons are now, as their rows change with the screen width. */
@@ -206,21 +247,14 @@ export default class Touch {
   }
 
   reset = () => {
-    for (const { key, held } of this.presses.values()) {
+    for (const [element, { key, held }] of this.presses) {
       held.clear()
       this[key] = false
+      if (key === 'run' && this.toggleRun) element.classList.remove('held')
     }
   }
 
   end() {
-    this.reset()
-    window.removeEventListener('blur', this.reset)
-    document.removeEventListener('visibilitychange', this.reset)
-    document.removeEventListener('game-input-reset', this.reset)
-    this.joystick?.remove()
-    this.buttonsResize?.disconnect()
-    document.documentElement.style.removeProperty('--touch-buttons-height')
-    this.buttonContainer?.remove()
-    this.style?.remove()
+    this.setEnabled(false)
   }
 }

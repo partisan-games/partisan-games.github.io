@@ -43,6 +43,10 @@ export default class FirstPersonView {
     camera.rotation.set(body.pitch, body.yaw - Math.PI / 2, 0)
   }
 
+  imagesLoaded() {
+    return this.renderer.imagesLoaded()
+  }
+
   update(dt) {
     const { body, seen, renderer } = this
     renderer.showTarget = this.showTarget()

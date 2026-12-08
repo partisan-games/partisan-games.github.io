@@ -29,6 +29,7 @@ import { danica, jela, mira, wornModels, zora } from '/core3d/actor/derived/ww2/
 import TownHouse, { modelOf as houseModel } from '/core3d/actor/buildings/TownHouse.js'
 import { warDebris } from '/core3d/actor/buildings/WarDebris.js'
 import { texts } from '/scenes/texts.js'
+import fpsControlChoice from '/scenes/fpsControlChoice.js'
 import Input from '/core/io/Input.js'
 import { inputLayouts } from '/core/io/inputLayouts.js'
 import { attackLabels } from '/core/io/keys.js'
@@ -346,7 +347,7 @@ export function shadowPatch(box, sun, { margin = .4, darkness = .45 } = {}) {
 export default class OstreljScene extends Scene3D {
   constructor() {
     super({ canvasBackground: morning.sky, usePointerLock: true, intro: messages.intro, reportText: messages.report,
-      controlKeys: { [attackLabels.pointer]: uiTexts.controls.shoot } })
+      controlKeys: { [attackLabels.pointer]: uiTexts.controls.shoot }, controlModeChoice: fpsControlChoice() })
   }
 
   async init() {
@@ -1119,9 +1120,13 @@ export default class OstreljScene extends Scene3D {
    */
   startFight() {
     this.fighting = true
-    const input = new Input({ ...inputLayouts.firstPerson, useJoystick: false })
+    const input = new Input({ ...inputLayouts.firstPerson, useJoystick: false,
+      ...this.controlMode && { mode: this.controlMode } })
+    this.controlInput = input
+    this.touchLook = new TouchLook(this.player, { onTap: () => input.queueTapAttack() })
+    if (this.controlMode) this.setControlMode(this.controlMode)
     this.trigger = new TriggerKeys(this.player, input, this.firearm)
-    this.controllers.push(new MouseLook(this.player), new TouchLook(this.player), this.trigger)
+    this.controllers.push(new MouseLook(this.player), this.touchLook, this.trigger)
     this.impacts = new Impacts(this.scene)
     this.marks = new EnemyMarks()
     this.session.scope.add(() => this.marks.end())

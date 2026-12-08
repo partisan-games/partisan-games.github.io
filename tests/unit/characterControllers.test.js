@@ -75,6 +75,24 @@ test('keys walk, run, turn and side-step a character, jump it and swing the atta
   assert.ok(body.leap > 0)
 })
 
+test('a queued touch tap starts one character attack', () => {
+  const body = new Character({ actions: { attack: .1 } })
+  const attacks = []
+  body.attack = kind => attacks.push(kind)
+  let pending = true
+  const input = { consumeTapAttack: () => {
+    const queued = pending
+    pending = false
+    return queued
+  } }
+  const keys = new CharacterKeys(body, input)
+
+  keys.update(1 / 30)
+  keys.update(1 / 30)
+
+  assert.deepEqual(attacks, ['attack'])
+})
+
 test('a character asked to fire crouched stays down while it fires and after', () => {
   const input = {}
   const body = new Character({ crouch: true, crouched: true, actions: { attack: .5, crouchAttack: .5 } })

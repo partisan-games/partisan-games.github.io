@@ -118,9 +118,11 @@ Stanje na koje se oslanjaju preostali poslovi [EN-03](PLAN.md#en-03); posle svak
 | Drvar | 94.000 | |
 | Bihać | 66.000 | |
 | Spomenici | 64.000 | |
-| Rajlovac | 58.000 | |
+| Rajlovac | 265.563 bez senki; 271.607 u probnom kadru | 178 poziva posle instanciranja (pre 413/420); avioni 217.243 trougla |
 
 Oštrelj na računaru, sa senkama, crta oko 270.000 trouglova u 560 poziva: senka sunca (mapa 2048) oko 135.000, od toga voz 65.000, a borci na vozu oko 46.000, od toga oružje 10.000. Voz zato više ne baca senku, nego leži na mekoj tamnoj mrlji od dva trougla ([Oštrelj](../scenes/ostrelj/Main.js), `shadowPatch`), što je ušteda od 65.000 trouglova u senci (vlasnik).
+
+Rajlovac instancira nepokretne, neprovidne delove aviona po dubinskim zonama; originalni modeli ostaju za pogotke, providne delove i vatru pri uništenju. U istom probnom kadru broj crtanja je pao sa 420 na 178, a broj trouglova ostao 271.607. Avioni čine 217.243 trougla. Do 17 je već decimiran na 14.782 trougla i u projektu nema njegove low-poly zamene, pa bi dalje veliko smanjenje trouglova tražilo novu, vizuelno proverenu varijantu.
 
 **Proverene mere u scenama:**
 

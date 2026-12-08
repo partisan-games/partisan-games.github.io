@@ -2,6 +2,7 @@ import { test, before } from 'node:test'
 import assert from 'node:assert/strict'
 import { createPageElements } from './helpers/dom.js'
 import { installFakeFrames } from './helpers/frames.js'
+import { uiTexts } from '/ui/texts.js'
 
 let Scene, Scene2D
 
@@ -431,6 +432,105 @@ test('a game that locks the mouse does not lock it when started by touch, locks 
   setVisibility('hidden')
   document.dispatchEvent(new Event('visibilitychange'))
   assert.equal(scene.ui.screen, 'pause')
+})
+
+test('a screen-control choice disables pointer lock and a mouse-control choice enables it', t => {
+  installFakeFrames()
+  const lock = t.mock.fn()
+  document.body.requestPointerLock = lock
+  t.after(() => delete document.body.requestPointerLock)
+  const scene = new Scene({
+    canvas: document.createElement('canvas'),
+    usePointerLock: true,
+    controlModeChoice: { legend: 'Controls', mouse: 'Mouse controls', screen: 'Screen controls', default: 'mouse' },
+  })
+  t.after(() => scene.end())
+  scene.controlInput = { setMode(mode) {
+    this.mode = mode
+  } }
+  scene.touchLook = { setEnabled(enabled) {
+    this.enabled = enabled
+  } }
+  scene.ui.renderStartScreen()
+
+  const screen = document.querySelector('#start-screen input[value="screen"]')
+  screen.checked = true
+  screen.dispatchEvent(new Event('change', { bubbles: true }))
+  assert.equal(scene.controlMode, 'screen')
+  assert.equal(scene.controlInput.mode, 'screen')
+  assert.equal(scene.touchLook.enabled, true)
+  assert.equal(scene.usePointerLock, false)
+  assert.equal(scene.pausePolicy.pointerLockEnabled, false)
+  assert.equal(scene.ui.controlsUI.div.hidden, true)
+
+  scene.start()
+  assert.equal(scene.ui.message, uiTexts.shootHint)
+  assert.ok(scene.ui.messageElement.querySelector('.shoot-hint'))
+  const pause = t.mock.method(scene, 'pause')
+  document.dispatchEvent(new Event('pointerlockchange'))
+  assert.equal(pause.mock.callCount(), 0, 'screen controls do not pause on a pointer-lock change')
+  scene.notePointer({ pointerType: 'mouse', target: scene.canvas })
+  assert.equal(lock.mock.callCount(), 0)
+
+  scene.setControlMode('mouse')
+  assert.equal(scene.ui.controlsUI.div.hidden, false)
+  scene.notePointer({ pointerType: 'mouse', target: scene.canvas })
+  assert.equal(lock.mock.callCount(), 1)
+  document.dispatchEvent(new Event('pointerlockchange'))
+  assert.equal(pause.mock.callCount(), 1, 'mouse controls still pause when the lock is lost')
+})
+
+test('a first-person game with mouse controls does not show the touch shooting hint', t => {
+  installFakeFrames()
+  const scene = new Scene({
+    canvas: document.createElement('canvas'),
+    usePointerLock: true,
+    controlModeChoice: { legend: 'Controls', mouse: 'Mouse controls', screen: 'Screen controls', default: 'mouse' },
+  })
+  t.after(() => scene.end())
+
+  scene.start()
+  assert.equal(scene.ui.message, undefined)
+})
+
+test('a scene starts when the browser does not support pointer lock', t => {
+  installFakeFrames()
+  const requestPointerLock = Object.getOwnPropertyDescriptor(document.body, 'requestPointerLock')
+  Object.defineProperty(document.body, 'requestPointerLock', { configurable: true, value: undefined })
+  t.after(() => {
+    if (requestPointerLock) Object.defineProperty(document.body, 'requestPointerLock', requestPointerLock)
+    else delete document.body.requestPointerLock
+  })
+  const scene = new Scene({ canvas: document.createElement('canvas'), usePointerLock: true })
+  t.after(() => scene.end())
+
+  assert.doesNotThrow(() => scene.start())
+  assert.equal(scene.session.state, 'running')
+})
+
+test('play requests pointer lock before asynchronous preparation and does not request it twice', async t => {
+  installFakeFrames()
+  const lock = t.mock.fn()
+  document.body.requestPointerLock = lock
+  t.after(() => delete document.body.requestPointerLock)
+  class FreeScene extends Scene {
+    get free() {
+      return true
+    }
+  }
+  const scene = new FreeScene({ canvas: document.createElement('canvas'), usePointerLock: true, intro: 'Start' })
+  t.after(() => scene.end())
+  let finishPreparation
+  scene.prepare = () => new Promise(resolve => {
+    finishPreparation = resolve
+  })
+
+  const playing = scene.play()
+  assert.equal(lock.mock.callCount(), 1)
+  finishPreparation()
+  await playing
+  assert.equal(scene.session.state, 'running')
+  assert.equal(lock.mock.callCount(), 1)
 })
 
 test('a 2D scene shows the part of the world it needs whole on any screen, and more of the world around it', async t => {

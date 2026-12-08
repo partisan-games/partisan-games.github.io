@@ -12,7 +12,9 @@ export default class CharacterKeys extends WalkKeys {
     super.update(dt)
     const { body, input } = this
     if (body.dead) return
-    const kind = attacks.find(name => input[name] && body.acts.includes(name))
+    const heldKind = attacks.find(name => input[name] && body.acts.includes(name))
+    const tapped = input.consumeTapAttack?.()
+    const kind = heldKind || (tapped && body.acts.includes('attack') ? 'attack' : null)
     // fired crouched, it stays down
     if ((kind || body.swing && body.swing.kind !== 'crouchAttack') && 'crouched' in body) body.crouched = false
     if (kind) body.attack(kind)

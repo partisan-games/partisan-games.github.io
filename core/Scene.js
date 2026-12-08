@@ -11,21 +11,25 @@ import runCleanups from './runtime/runCleanups.js'
 import { HANDHELD_FPS, deathScreenDelay } from './constants.js'
 import { gameplayInputAllowed } from './io/inputContext.js'
 import { isHandheld, isTouchScreen } from '/config.js'
-import { fillScreen } from './io/fullScreen.js'
+import { uiTexts } from '/ui/texts.js'
 
 // the scene that last showed each shared canvas; a scene ended late must not hide or wipe the next scene's drawing
 const canvasOwners = new WeakMap()
 
 export default class Scene {
   constructor({
-    usePointerLock, controlKeys, intro, reportText, customStartScreen, startButtonText, showControls, uiStyle, canvas, disableEvents = false,
+    usePointerLock, controlKeys, intro, reportText, customStartScreen, startButtonText, showControls, uiStyle,
+    controlModeChoice, canvas, disableEvents = false,
   } = {}) {
-    this.usePointerLock = usePointerLock
+    this.canUsePointerLock = Boolean(usePointerLock)
+    this.controlModeChoice = controlModeChoice
+    this.controlMode = controlModeChoice?.default ?? null
+    this.usePointerLock = this.canUsePointerLock && this.controlMode !== 'screen'
     this.disableEvents = disableEvents
     this.session = new GameSession()
     this.gameLoop = new GameLoop(this.loop, { maxFps: isHandheld ? HANDHELD_FPS : Infinity })
     this.ui = new UI(this, {
-      reportText, intro, customStartScreen, startButtonText, showControls, controlKeys, uiStyle,
+      reportText, intro, customStartScreen, startButtonText, showControls, controlKeys, uiStyle, controlModeChoice,
       ...disableEvents ? {} : { onStart: () => this.play(), onContinue: () => this.unpause() },
     })
     this.world = new World()
@@ -52,7 +56,8 @@ export default class Scene {
     // every game is played on a phone lying sideways (owner, 2026-11-30)
     if (isTouchScreen) this.ui.askForLandscape()
     this.pausePolicy = new PausePolicy({
-      usePointerLock, upright: isTouchScreen ? window.matchMedia('(orientation: portrait)') : null, pause: () => this.pause(),
+      usePointerLock: this.usePointerLock, upright: isTouchScreen ? window.matchMedia('(orientation: portrait)') : null,
+      pause: () => this.pause(),
       paused: () => this.gameLoop.isPaused && this.ui.screen === 'pause', resume: () => this.unpause(),
     })
   }
@@ -100,6 +105,19 @@ export default class Scene {
     return Boolean(this.ui.intro || this.ui.customStartScreen)
   }
 
+  setControlMode(mode) {
+    if (!this.controlModeChoice) return
+    if (!['mouse', 'screen'].includes(mode)) throw new Error(`Unknown control mode: ${mode}`)
+    this.controlMode = mode
+    this.ui.setControlMode(mode)
+    this.usePointerLock = this.canUsePointerLock && mode === 'mouse'
+    this.pausePolicy?.setPointerLockEnabled(this.usePointerLock)
+    this.controlInput?.setMode(mode)
+    this.touchLook?.setEnabled(mode === 'screen')
+    if (!this.usePointerLock && document.pointerLockElement === document.body
+      && typeof document.exitPointerLock === 'function') document.exitPointerLock()
+  }
+
   get free() {
     return false
   }
@@ -133,8 +151,8 @@ export default class Scene {
     // a game that has begun, or is beginning, is not started again
     if (this.starting || !['loading', 'ready'].includes(this.session.state) || this.ui.ended) return
     this.starting = true
-    // still in the tap that chose it
-    fillScreen()
+    // Pointer lock needs the start gesture, before preparation or payment awaits.
+    this.lockPointer()
     // the next mission of a game already paid for starts without a token
     const paid = this.hasStartScreen && !this.free && !this.prepaid
     try {
@@ -152,6 +170,8 @@ export default class Scene {
       }
       this.start()
     } finally {
+      if (!this.ui.ended && this.session.state !== 'running' && document.pointerLockElement === document.body
+        && typeof document.exitPointerLock === 'function') document.exitPointerLock()
       this.starting = false
     }
   }
@@ -172,7 +192,8 @@ export default class Scene {
   }
 
   lockPointer() {
-    if (this.usePointerLock && this.pointerType !== 'touch') document.body.requestPointerLock()
+    if (this.usePointerLock && this.pointerType !== 'touch' && typeof document.body.requestPointerLock === 'function')
+      document.body.requestPointerLock()
   }
 
   start() {
@@ -180,8 +201,9 @@ export default class Scene {
     this.session.start()
     this.syncSounds()
     this.ui.clearIntro()
+    if (this.canUsePointerLock && this.controlMode === 'screen') this.ui.showTouchShootHint(uiTexts.shootHint)
     this.focusCanvas()
-    this.lockPointer()
+    if (!this.starting) this.lockPointer()
   }
 
   focusCanvas() {
@@ -273,7 +295,8 @@ export default class Scene {
     this.gameLoop.stopTime()
     this.session.finish()
     this.syncSounds()
-    if (this.usePointerLock) document.exitPointerLock()
+    if (this.usePointerLock && document.pointerLockElement === document.body
+      && typeof document.exitPointerLock === 'function') document.exitPointerLock()
   }
 
   // scenes keep checking their end conditions every frame; the first result stands

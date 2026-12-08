@@ -3,7 +3,6 @@ import { arcade } from '/ui/homeArcade.js'
 import { mainMenuButton } from '/ui/UI.js'
 import { currentStyleClasses } from '/ui/styles.js'
 import { admission } from '/core/io/admission.js'
-import { fillScreen } from '/core/io/fullScreen.js'
 import audioEngine from '/core/io/audio/AudioEngine.js'
 
 const manager = new SceneManager()
@@ -106,8 +105,6 @@ document.addEventListener('click', async e => {
   // Finish the cabinet animation before routing; the game asks for a token at Start.
   if (card) {
     if (openingCabinet || location.hash) return
-    // the whole screen from the tap that opens a game, which the cabinet's animation would wait out
-    fillScreen()
     // The first report is shown after the cabinet animation and scene loading.
     if (e.isTrusted) audioEngine.unlock().then(() => manager.scene?.syncSounds()).catch(() => {})
     openingCabinet = true

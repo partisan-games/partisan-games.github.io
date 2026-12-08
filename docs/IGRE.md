@@ -238,11 +238,13 @@ Raspored, vožnja i kamera su u [sceni](../scenes/ostrelj/Main.js) ([fotografije
 
 ## Attack on Rajlovac Airfield
 
-**Okvir:** noćni prepad Prve krajiške proleterske brigade na aerodrom Rajlovac kod Sarajeva, 10/11. avgusta 1943 ([činjenice](ISTORIJA.md#rajlovac-1011-avgust-1943)). Igra odstupa od izvora: igrač sam uništava avione puškom, umesto brigade sa zapaljivim flašama, a nemački bombarderi i straža sa SS vojnicima, kulama i tenkom nisu rekonstrukcija posade Nemaca i domobrana.
+**Okvir:** noćni prepad Prve krajiške proleterske brigade na aerodrom Rajlovac kod Sarajeva, 10/11. avgusta 1943 ([činjenice](ISTORIJA.md#rajlovac-1011-avgust-1943)). Igra sažima događaj u misiju jednog igrača: počinje izvan asfaltirane zone i prilazi straži kroz blago talasast teren; prvi pucanj ili prasak Molotova pokreće uzbunu, reflektore i juriš stražara. Igrač može čučnuti i koristiti barikade od džakova kao zaklon od pogleda i paljbe. Noć ostaje čitljiva, a avioni gore tek nakon pogotka zapaljivom flašom. Avioni su razmešteni u nepravilne grupe uz rubove aerodroma, ali tačna trasa, reljef i položaji nisu potvrđeni, pa je prizor približna interpretacija. Reflektori, broj i raspored stražara i tipovi aviona nisu tvrdnja o tačnom izgledu aerodroma.
 
 **Avioni:** nivo prati broj iz nemačkog izveštaja: 12 Do 17, tri „Ju” i dve kurirske mašine uništene. Pošto izvor ne navodi podtipove, nivo koristi Ju 87 i Fi 156 Storch kao približak; sedam nemačkih aviona koje je eskadrila odbranila nisu mete.
 
-**Ishod:** pobeda je uništenje svih aviona, a poraz pogibija igrača; stražare nije potrebno ubiti ([scena](../scenes/rajlovac/Main.js)).
+**Molotovi:** zaliha je konačna, ali ostavlja rezerve za promašaje; držanje dugmeta ponavlja bacanje tek kad igrač i prethodna flaša budu spremni. Uništen avion daje zvuk eksplozije; promašaj ne nanosi štetu.
+
+**Ishod:** po uništenju svih 17 meta igrač mora stići do označenog izlaza pre isteka sažetog odbrojavanja; izlazak je pobeda, a pogibija ili dolazak pojačanja poraz. Broj zapaljivih flaša, odbrojavanje i izlazna tačka su igračke pretpostavke, ne istorijske pojedinosti; stražare nije potrebno ubiti ([scena](../scenes/rajlovac/Main.js)).
 
 ## Assault on Šolta (Čamac)
 

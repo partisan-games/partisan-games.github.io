@@ -240,6 +240,15 @@ button {
   overflow-y: auto;
 }
 
+.central-screen.shoot-hint {
+  top: auto;
+  bottom: max(
+    calc(var(--edge) * 2 + var(--touch-size) * 2 + 12px),
+    calc(var(--edge) * 2 + var(--touch-buttons-height, var(--touch-size)) + 8px)
+  );
+  transform: translateX(-50%);
+}
+
 /* a choice on a start screen, such as turns or real time, made before the button that starts */
 .mode-choice {
   display: flex;

@@ -148,6 +148,7 @@ Uzor je početni kadar Drvara; paleta se prilagođava mestu i dobu dana.
 
 - Kadar se slaže sa stvarne početne pozicije i visine pogleda: prvi plan (zid, saborac), orijentir u srednjem planu (ruševina sa zabatom) i otvoreno nebo gde se čita radnja. [Raspored Drvara](../scenes/drvar/scenery.js).
 - Planove razdvajaju svetlo i boja u sceni: toplo usmereno svetlo blizu, hladnija izmaglica u daljini. Globalni filter poput sepije daje isti ton svemu, pa se ne koristi. [Svetlo Drvara](../scenes/drvar/Main.js).
+- Rajlovac zadržava noćno nebo i hladnu izmaglicu, uz jaku, hladnu mesečinu koja osvetljava teren skoro kao dan. [Svetlo Rajlovca](../scenes/rajlovac/Main.js).
 - Magla i domet pogleda postavljaju se zajedno kroz [vidljivost](../core3d/visibility.js): ista daljina skriva prizor i ograničava pogled boraca, pa niko ne puca iz magle; nebo ili pozadina dobijaju boju magle.
 - Sve ruine su uništene i spaljene u ratu, pa nose garež (vlasnik).
 - Karakteristične jugoslovenske kuće su [Oštećena prizemnica](../assets/models/building/ruins/single-floor-house/README.md) i [Porušena kamena kuća](../assets/models/building/ruins/readme.txt) (vlasnik).

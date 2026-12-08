@@ -31,6 +31,10 @@ To see every background picture in the project, open `/pages/pozadine.html` on t
 ## TODO
 See [PLAN](docs/PLAN.md).
 
+- rajlovac: prelako se gine, smanjiti vidljivost i pucanje na manju razdaljinu.
+- rajlovac: da nosi automatsku pušku i da puca brže, bez pauze između pojedinačnih metaka, samo za reload.
+- fps: kada umre čuje se zvuk vatre. to je pogrešno, ne treba.
+- dodati ikonicu za full screen negde na ekranu (i pronaći zgodno mesto za novu ikonicu)? ili samo dodati hint za F12?
 - razrađivati postojeće nivoe redom
 - FINALIZACIJA: final tač scena. proveriti validnost svih naslova i podnaslova na naslovnoj. sadržaj i cilj nekih igara se promenio. ažurirati sve snimke ekrana.
 - optimizacija sajta https://pagespeed.web.dev/analysis/https-partisan-games-github-io/w8u12gzqrdv4900ucve1qi?form_factor=mobile

@@ -17,6 +17,7 @@ import { description as germanSoldier, dressesOfRiflemen } from '/core3d/actor/d
 import withClips, { guardClips, modelsOf } from '/core3d/actor/characters/withClips.js'
 import FirstAid, { models as firstAidModels } from '/core3d/objects/FirstAid.js'
 import { fpsControls } from '/ui/Controls.js'
+import { fpsTouchButtons } from '/scenes/fpsTouchButtons.js'
 import { Snow, Fire } from '/core3d/Particles.js'
 import { createCrate, createRustyBarrel, createMetalBarrel, createPlayerBox } from '/core3d/geometry/index.js'
 import { requestModels } from '/core3d/assets/models.js'
@@ -39,6 +40,7 @@ import PrisonerModel, { PrisonerFootsteps, models as escapeModels, prisonerLooks
 import CampNavigation from './CampNavigation.js'
 import { texts } from '/scenes/texts.js'
 import { uiTexts } from '/ui/texts.js'
+import fpsControlChoice from '/scenes/fpsControlChoice.js'
 
 const text = texts['crveni-krst']
 
@@ -62,6 +64,7 @@ export default class FpsBaseScene extends Scene3D {
       controlKeys: { ...fpsControls, [keys.crouch.label]: uiTexts.controls.sneak, [takeWeapon.label]: uiTexts.controls.takeWeapon },
       intro: text.intro,
       reportText: 'Crveni Krst camp, Niš, 12 February 1942\n\nThe prisoners have planned their breakout. You have overpowered a guard and taken his rifle. Find a way out.',
+      controlModeChoice: fpsControlChoice(),
     })
   }
 
@@ -87,9 +90,12 @@ export default class FpsBaseScene extends Scene3D {
     this.player.face({ x: 0, z: 0 })
     // on a touch screen two more buttons stand for the keys to sneak and to take a weapon
     const input = new Input({ ...inputLayouts.firstPerson, ...isTouchScreen && {
-      buttonDict: { ...inputLayouts.firstPerson.buttonDict, special: icons.sneak, attack2: icons.take } } })
-    this.controllers.push(new CharacterKeys(this.player, input),
-      new MouseLook(this.player), new TouchLook(this.player))
+      buttonDict: { ...fpsTouchButtons, crouch: icons.sneak, attack2: icons.take } },
+    ...this.controlMode && { mode: this.controlMode } })
+    this.controlInput = input
+    this.touchLook = new TouchLook(this.player, { onTap: () => input.queueTapAttack() })
+    if (this.controlMode) this.setControlMode(this.controlMode)
+    this.controllers.push(new CharacterKeys(this.player, input), new MouseLook(this.player), this.touchLook)
     const playerModel = new PrisonerFootsteps(this.player, { mesh: createPlayerBox({ visible: false }), impactAt, ground: footing })
     this.audioPlayer = () => playerModel
     this.handView = new OverlayView(new PerspectiveCamera(88, this.camera.aspect, .10, 20))

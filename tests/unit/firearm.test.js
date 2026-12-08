@@ -78,6 +78,22 @@ test('the player fires his gun the moment it allows, and takes up another one', 
   assert.deepEqual(body.damage, [machineGun.damage, machineGun.damage])
 })
 
+test('a queued touch tap fires one shot', () => {
+  const body = new Character({ walks: false, actions: { attack: .1 } })
+  let pending = true
+  const input = { attack: false, consumeTapAttack: () => {
+    const queued = pending
+    pending = false
+    return queued
+  } }
+  const keys = new TriggerKeys(body, input, new Firearm(rifle))
+
+  keys.update(dt)
+  keys.update(dt)
+
+  assert.equal(keys.firearm.rounds, rifle.magazine - 1)
+})
+
 test('a shot of the player from a gun of the weapon table strikes its target for the damage of the gun', () => {
   const gun = firearmOf('flakvierling38')
   const target = new Character({ walks: false, x: 10, health: gun.damage * 2 })

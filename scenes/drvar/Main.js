@@ -1,10 +1,11 @@
 import CoverFighter from '/core/gameplay/controllers/CoverFighter.js'
 import * as THREE from 'three'
-import config from '/config.js'
+import config, { isTouchScreen } from '/config.js'
 import Scene3D from '/core/Scene3D.js'
 import { hemLight, dirLight } from '/core3d/light.js'
 import { morning } from '/core3d/morning.js'
 import { fpsControls } from '/ui/Controls.js'
+import { fpsTouchButtons } from '/scenes/fpsTouchButtons.js'
 import { currentStyleClasses } from '/ui/styles.js'
 import Input from '/core/io/Input.js'
 import { inputLayouts } from '/core/io/inputLayouts.js'
@@ -60,6 +61,7 @@ import Sandbags, { models as sandbagsModels } from '/core3d/actor/buildings/Sand
 import { models as drvarPropModels } from '/core3d/actor/buildings/DrvarProp.js'
 import { texts } from '/scenes/texts.js'
 import { uiTexts } from '/ui/texts.js'
+import fpsControlChoice from '/scenes/fpsControlChoice.js'
 
 const messages = texts.drvar
 
@@ -141,7 +143,7 @@ const postAt = ({ x, z }, inset = yard.inside) => ({
 export default class DrvarScene extends Scene3D {
   constructor() {
     super({ usePointerLock: true, controlKeys: { ...fpsControls, [keys.crouch.label]: uiTexts.controls.sneak },
-      intro: messages.intro, reportText: messages.report })
+      intro: messages.intro, reportText: messages.report, controlModeChoice: fpsControlChoice() })
   }
 
   async init() {
@@ -249,13 +251,17 @@ export default class DrvarScene extends Scene3D {
       strikeHeight, actions: { attack: .1 }, crouch: yardCrouch, pitchRange: { min: -Math.PI / 6, max: Math.PI / 2.5 }, targets: this.targets,
       groundAt, isBlocked, obstacleAt: this.obstacleAt, bounds: { min: { x: -inside.x, z: -inside.z }, max: inside } })
     const layout = inputLayouts.firstPerson
-    const input = new Input({ ...layout, ...layout.buttonDict && { buttonDict: { ...layout.buttonDict, special: icons.sneak } } })
+    const input = new Input({ ...layout, ...isTouchScreen && { buttonDict: { ...fpsTouchButtons, crouch: icons.sneak } },
+      ...this.controlMode && { mode: this.controlMode } })
+    this.controlInput = input
+    this.touchLook = new TouchLook(this.player, { onTap: () => input.queueTapAttack() })
+    if (this.controlMode) this.setControlMode(this.controlMode)
     this.trigger = new TriggerKeys(this.player, input, new Firearm(drvarGun(resistanceFighter.firearm)))
     this.weaponView = new WeaponView(this.player, () => this.trigger.firearm, {
       rifle: resistanceFighter.twoHandedWeapon, machineGun: sovietPartisan.twoHandedWeapon,
     })
     this.session.scope.add(() => this.disposeScene(this.weaponView.overlay.scene))
-    this.controllers.push(new WalkKeys(this.player, input), new MouseLook(this.player), new TouchLook(this.player), this.trigger)
+    this.controllers.push(new WalkKeys(this.player, input), new MouseLook(this.player), this.touchLook, this.trigger)
     const playerModel = new CharacterModel(this.player, { mesh: createPlayerBox({ visible: false }), attackSound: 'rifle.mp3' })
     this.audioPlayer = () => playerModel
     this.add(this.player, playerModel, new FirstPersonView(this.player, { camera: this.camera, weaponSrc: null, behind: 0,

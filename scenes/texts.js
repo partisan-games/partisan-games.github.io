@@ -8,6 +8,11 @@ import { uiTexts } from '/ui/texts.js'
 export const texts = {
   /** What the UI of every game may show. */
   shared: uiTexts,
+  fpsControls: {
+    legend: 'Controls',
+    mouse: 'Mouse controls',
+    screen: 'Screen controls',
+  },
   uprising: {
     report: 'Montenegro, 13 July 1941\n\nThe people of Montenegro rise against the Italian occupiers. You are ordered to destroy the Italian garrison at Grahovo.',
     howToPlay: 'Destroy the enemy mortar. Hold Space to charge, release to fire.',

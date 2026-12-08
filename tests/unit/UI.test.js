@@ -35,6 +35,38 @@ test('start, pause and end screens never add a full screen button', () => {
   assert.equal(document.querySelectorAll('full-screen-btn').length, 0)
 })
 
+test('a supported game can offer mouse or screen controls on its start screen', t => {
+  let chosen
+  let ui
+  const scene = { ...fakeScene, setControlMode: mode => {
+    chosen = mode
+    ui.setControlMode(mode)
+  } }
+  ui = new UI(scene, {
+    showControls: false,
+    controlKeys: { V: 'grenade' },
+    controlModeChoice: { legend: 'Controls', mouse: 'Mouse controls', screen: 'Screen controls', default: 'mouse' },
+  })
+  t.after(() => ui.end())
+  ui.renderStartScreen()
+
+  assert.ok(ui.controlsUI, 'a hybrid device gets the controls panel even when touch normally hides it')
+  assert.equal(ui.controlsUI.div.hidden, false)
+  assert.match(ui.controlsUI.div.children[1].textContent, /V - grenade/)
+  const mouse = document.querySelector('#start-screen input[value="mouse"]')
+  const screen = document.querySelector('#start-screen input[value="screen"]')
+  assert.equal(mouse.checked, true)
+  assert.equal(screen.checked, false)
+  screen.checked = true
+  screen.dispatchEvent(new Event('change', { bubbles: true }))
+  assert.equal(chosen, 'screen')
+  assert.equal(ui.controlsUI.div.hidden, true)
+  mouse.checked = true
+  mouse.dispatchEvent(new Event('change', { bubbles: true }))
+  assert.equal(chosen, 'mouse')
+  assert.equal(ui.controlsUI.div.hidden, false)
+})
+
 test('switching games does not add a full screen button', () => {
   for (let i = 0; i < 3; i++) new UI(fakeScene).end()
   const last = new UI(fakeScene)

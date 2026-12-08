@@ -1,12 +1,14 @@
 import { CanvasTexture, Mesh, MeshBasicMaterial, PlaneGeometry, SRGBColorSpace } from 'three'
 
+export const runway = { x: 89, z: 0, width: 15, length: 170 }
+
 function drawRunway(ctx) {
   // The eastern strip runs between the hangars and the edge of the airfield.
-  ctx.translate(89, 0)
+  ctx.translate(runway.x, runway.z)
   ctx.fillStyle = 'rgba(39, 38, 36, .28)'
-  ctx.fillRect(-7.5, -85, 15, 170)
+  ctx.fillRect(-runway.width / 2, -runway.length / 2, runway.width, runway.length)
   ctx.fillStyle = 'rgba(226, 223, 208, .76)'
-  ctx.fillRect(7, -85, .24, 170)
+  ctx.fillRect(7, -runway.length / 2, .24, runway.length)
   for (const [start, end] of [[-85, -55], [-45, 39], [49, 85]])
     ctx.fillRect(-7.2, start, .24, end - start)
   for (let z = -66; z <= 66; z += 12) ctx.fillRect(-.25, z - 3, .5, 6)
@@ -27,7 +29,7 @@ function drawRunway(ctx) {
   // Expose flecks and streaks of the original asphalt through the paint.
   ctx.globalCompositeOperation = 'destination-out'
   ctx.fillStyle = 'rgba(0, 0, 0, .55)'
-  for (let i = 0; i < 5000; i++)
+  for (let i = 0; i < 2000; i++)
     ctx.fillRect(-7.5 + Math.random() * 15, -85 + Math.random() * 170,
       .08 + Math.random() * .32, .12 + Math.random() * .5)
 
@@ -58,9 +60,9 @@ function drawWheelTracks(ctx, aircraft) {
   }
 }
 
-export default function airfieldMarkings(size, aircraft) {
+export default function airfieldMarkings(size, aircraft, heightAt) {
   const canvas = document.createElement('canvas')
-  canvas.width = canvas.height = 2048
+  canvas.width = canvas.height = 1024
   const ctx = canvas.getContext('2d')
   ctx.translate(canvas.width / 2, canvas.height / 2)
   ctx.scale(canvas.width / size, canvas.height / size)
@@ -74,5 +76,11 @@ export default function airfieldMarkings(size, aircraft) {
   map.anisotropy = 8
   const material = new MeshBasicMaterial({ map, transparent: true, depthWrite: false,
     polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 })
-  return new Mesh(new PlaneGeometry(size, size).rotateX(-Math.PI / 2), material)
+  const geometry = new PlaneGeometry(size, size, 64, 64).rotateX(-Math.PI / 2)
+  const { position } = geometry.attributes
+  for (let i = 0; i < position.count; i++)
+    position.setY(i, heightAt(position.getX(i), position.getZ(i)) + .06)
+  geometry.computeVertexNormals()
+  geometry.computeBoundingSphere()
+  return new Mesh(geometry, material)
 }

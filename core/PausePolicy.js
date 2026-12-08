@@ -12,8 +12,17 @@ export default class PausePolicy {
     this.upright = upright
     this.turnedAway = false
     document.addEventListener('visibilitychange', this.handleVisibility)
-    if (usePointerLock) document.addEventListener('pointerlockchange', this.handleLock)
+    this.pointerLockEnabled = false
+    this.setPointerLockEnabled(usePointerLock)
     upright?.addEventListener('change', this.handleTurn)
+  }
+
+  setPointerLockEnabled(enabled) {
+    const pointerLockEnabled = Boolean(enabled)
+    if (this.pointerLockEnabled === pointerLockEnabled) return
+    this.pointerLockEnabled = pointerLockEnabled
+    const method = pointerLockEnabled ? 'addEventListener' : 'removeEventListener'
+    document[method]('pointerlockchange', this.handleLock)
   }
 
   handleVisibility = () => {
@@ -38,7 +47,7 @@ export default class PausePolicy {
 
   end() {
     document.removeEventListener('visibilitychange', this.handleVisibility)
-    document.removeEventListener('pointerlockchange', this.handleLock)
+    this.setPointerLockEnabled(false)
     this.upright?.removeEventListener('change', this.handleTurn)
   }
 }

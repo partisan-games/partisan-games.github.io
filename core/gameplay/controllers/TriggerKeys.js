@@ -20,7 +20,9 @@ export default class TriggerKeys {
     const { body } = this
     if (body.dead) return
     const ready = !body.swing && !(body.hurt > 0)
-    if (this.firearm.pull(Boolean(this.input.attack) && ready, dt)) body.attack()
+    const held = Boolean(this.input.attack)
+    const tapped = Boolean(this.input.consumeTapAttack?.())
+    if (this.firearm.pull((held || tapped) && ready, dt)) body.attack()
   }
 
   end() {

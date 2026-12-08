@@ -43,4 +43,25 @@ test('every pool plane in the catalogue flies there, holding its fire, its prope
       for (const { ahead, up, side } of at) assert.ok(reach.containsPoint(new THREE.Vector3(side, up, -ahead)), `${id}: ${gun} on the plane`)
     }
   }
+
+  const { parkedAircraft, groundedAircraftOrigin } = await import('/scenes/rajlovac/aircraftLayout.js')
+  const { modelSize } = await import('/core3d/actor/characters/CharacterModel.js')
+  const { default: BuildingModel } = await import('/core3d/actor/buildings/BuildingModel.js')
+  const modelIds = { do17: 'do-17', ju87: 'ju-87-2', storch: 'storch' }
+  const footprints = {}
+  for (const [kind, id] of Object.entries(modelIds)) {
+    const mesh = loadedModel(pool[id].description.model), size = modelSize(mesh)
+    const body = { x: 0, y: size.height / 2, z: 0, size, alive: true }
+    const view = new BuildingModel(body, { mesh, origin: groundedAircraftOrigin(mesh, size.height), random: () => 1 })
+    assert.ok(Math.abs(new THREE.Box3().setFromObject(view.mesh).min.y) < .01, `${kind} rests on the ground`)
+    footprints[kind] = new THREE.Box3().setFromObject(mesh, true)
+  }
+  const parkedBounds = parkedAircraft.map(({ kind, x, z }) =>
+    footprints[kind].clone().translate(new THREE.Vector3(x, 0, z)))
+  for (let i = 0; i < parkedBounds.length; i++)
+    for (let j = i + 1; j < parkedBounds.length; j++) {
+      const a = parkedBounds[i], b = parkedBounds[j]
+      assert.ok(a.max.x <= b.min.x || b.max.x <= a.min.x || a.max.z <= b.min.z || b.max.z <= a.min.z,
+        `parked aircraft ${i + 1} and ${j + 1} do not overlap`)
+    }
 })

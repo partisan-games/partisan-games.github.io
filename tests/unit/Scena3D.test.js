@@ -114,8 +114,29 @@ test('a 3D game compiles the shaders of all it holds before the start, also when
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera()
   const compiled = []
   const webglRenderer = { compileAsync: async(...args) => compiled.push(args) }
-  await Scene3D.prototype.imagesLoaded.call({ webglRenderer, renderer: {}, scene, camera })
+  await Scene3D.prototype.imagesLoaded.call({ webglRenderer, renderer: {}, scene, camera, children: [] })
   assert.deepEqual(compiled, [[scene, camera]])
+})
+
+test('a 3D game waits for first-person pictures before showing the start screen', async() => {
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera()
+  const webglRenderer = { compileAsync: async() => {} }
+  let finishLoading
+  const firstPersonImages = new Promise(resolve => {
+    finishLoading = resolve
+  })
+  const firstPersonView = { imagesLoaded: () => firstPersonImages }
+  const game = { webglRenderer, scene, camera, children: [firstPersonView] }
+  let ready = false
+  const loading = Scene3D.prototype.imagesLoaded.call(game).then(() => {
+    ready = true
+  })
+  await Promise.resolve()
+  assert.equal(ready, false)
+
+  finishLoading()
+  await loading
+  assert.equal(ready, true)
 })
 
 test('a 3D game wipes the shared canvas as it ends, so the next does not show its last frame while loading', () => {

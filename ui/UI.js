@@ -49,9 +49,13 @@ export function markPaid(screen, left) {
 }
 
 /** The window a game starts with: its one-sentence task and the Start button. */
-export const startScreen = ({ container, button }, { intro, startText }) => /* html */`
+export const startScreen = ({ container, button }, { intro, startText, controlModeChoice }) => /* html */`
   <div class="central-screen flex-column ${container}" id="start-screen">
     <p>${intro}</p>
+    ${controlModeChoice ? /* html */`<fieldset class="mode-choice" aria-label="${controlModeChoice.legend}">
+      <label><input type="radio" name="controlMode" value="mouse" ${controlModeChoice.default === 'mouse' ? 'checked' : ''}> ${controlModeChoice.mouse}</label>
+      <label><input type="radio" name="controlMode" value="screen" ${controlModeChoice.default === 'screen' ? 'checked' : ''}> ${controlModeChoice.screen}</label>
+    </fieldset>` : ''}
     <button class="${button}" id="start" data-paid><span class="icon">${icons.start}</span> ${startText}</button>
   </div>
 `
@@ -144,6 +148,7 @@ export default class UI {
     startButtonText = 'Start mission',
     reportText,
     controlKeys,
+    controlModeChoice,
     customStartScreen,
     uiStyle,
     onStart,
@@ -158,6 +163,7 @@ export default class UI {
     this.intro = intro
     this.startButtonText = startButtonText
     this.reportText = reportText
+    this.controlModeChoice = controlModeChoice
     this.customStartScreen = customStartScreen
     this.cachedSceneUI = this.outro = ''
     this.screen = null // 'start', 'pause', 'end' or null
@@ -173,8 +179,9 @@ export default class UI {
     }
 
     // Controls stay available while reading the briefing or pausing the game.
-    if (showControls)
+    if (showControls || controlModeChoice)
       this.controlsUI = new Controls({ controlKeys, canToggle: () => this.canToggleControls() })
+    if (controlModeChoice) this.setControlMode(controlModeChoice.default)
 
     this.onStart = onStart
     this.onContinue = onContinue
@@ -236,6 +243,11 @@ export default class UI {
   handleScreenChange = e => {
     if (this.ended || drawnBy.get(modalElement) !== this) return
     if (e.target.id === 'ui-style') chooseUiStyle(e.target.value)
+    if (e.target.name === 'controlMode' && this.controlModeChoice) this.scene.setControlMode(e.target.value)
+  }
+
+  setControlMode(mode) {
+    if (this.controlsUI && this.controlModeChoice) this.controlsUI.div.hidden = mode !== 'mouse'
   }
 
   /** Gives the open screen the classes of the new style; the HUD takes them as it is drawn again. */
@@ -331,7 +343,8 @@ export default class UI {
   startScreen() {
     const classes = currentStyleClasses()
     if (this.customStartScreen) return this.customStartScreen(classes)
-    return startScreen(classes, { intro: this.intro, startText: this.startButtonText })
+    return startScreen(classes, { intro: this.intro, startText: this.startButtonText,
+      controlModeChoice: this.controlModeChoice })
   }
 
   escModal() {
@@ -393,6 +406,12 @@ export default class UI {
       this.message = ''
       this.messageElement.innerHTML = ''
     })
+  }
+
+  showTouchShootHint(text) {
+    if (this.ended || this.screen) return
+    this.showMessage(text)
+    this.messageElement.firstElementChild?.classList.add('shoot-hint')
   }
 
   end() {

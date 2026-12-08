@@ -1,5 +1,22 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { loadImages } from './helpers/images.js'
+
+test('first-person pictures finish loading before the view is ready to start', async t => {
+  loadImages(t)
+  const { default: FPSRenderer } = await import('/core3d/actor/FPSRenderer.js')
+  const renderer = new FPSRenderer()
+  t.after(() => renderer.remove())
+  const drawn = []
+  Object.defineProperty(renderer, 'ctx', { value: { clearRect() {}, drawImage: image => drawn.push(image) } })
+
+  await renderer.imagesLoaded()
+  renderer.render()
+
+  assert.equal(drawn.length, 2)
+  assert.ok(renderer.weaponImg.naturalWidth > 0)
+  assert.ok(renderer.targetImg.naturalWidth > 0)
+})
 
 test('the rifle sits slightly inward from geometric aim, keeping the crosshair clear after resizing and while moving', async t => {
   const { default: FPSRenderer } = await import('/core3d/actor/FPSRenderer.js')

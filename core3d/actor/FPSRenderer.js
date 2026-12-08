@@ -1,4 +1,5 @@
 import { iconImages } from '/core/io/icons.js'
+import imageReady from '/core/io/imageReady.js'
 import { assets } from '/config.js'
 
 const targetSrc = `${assets.images}${iconImages.sight}`
@@ -93,6 +94,15 @@ export default class FPSRenderer extends HTMLCanvasElement {
       img.onload = () => this[drawMethod](elapsedTime)
       img.src = src
     }
+  }
+
+  imagesLoaded() {
+    const pictures = this.weaponSrc ? [[this.weaponImg, this.weaponSrc]] : []
+    pictures.push([this.targetImg, targetSrc])
+    return Promise.all(pictures.map(([image, src]) => {
+      image.src = src
+      return imageReady(image)
+    }))
   }
 
   drawWeaponOnLoad(elapsedTime = 1) {

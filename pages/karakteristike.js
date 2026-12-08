@@ -18,7 +18,6 @@ const both = (record, read) => {
 }
 
 const named = ({ name, source }) => source ? `<a href="${escape(source)}">${escape(name)}</a>` : escape(name)
-const noted = ({ note }) => note ? withLinks(note) : ''
 const tons = kg => kg && number(kg / 1000)
 const speed = ({ speedKmh, terrainSpeedKmh }) => speedKmh && (terrainSpeedKmh ? `${number(speedKmh)} put, ${number(terrainSpeedKmh)} teren` : number(speedKmh))
 const power = ({ powerHp, engines }) => powerHp && (engines ? `${engines} × ${powerHp}` : String(powerHp))
@@ -36,21 +35,20 @@ const plain = key => record => escape(record[key] ?? '—')
 const machineColumns = {
   tank: [['Model', named], ['Brzina km/h', record => both(record, speed)], ['Masa t', record => both(record, ({ massKg }) => tons(massKg))],
     ['Motor KS', record => both(record, power)], ['Oklop napred / bok mm', record => both(record, armor)],
-    ['Glavno oružje', plain('armament')], ['Posada', plain('crew')], ['Napomena', noted]],
+    ['Glavno oružje', plain('armament')], ['Posada', plain('crew')]],
   vehicle: [['Model', named], ['Brzina km/h', record => both(record, speed)], ['Masa kg', record => both(record, ({ massKg }) => massKg && number(massKg))],
     ['Prazan kg', record => both(record, ({ unladenMassKg }) => unladenMassKg && number(unladenMassKg))],
-    ['Motor KS', record => both(record, power)], ['Napomena', noted]],
+    ['Motor KS', record => both(record, power)]],
   aircraft: [['Model', named], ['Najveća brzina km/h', record => both(record, ({ speedKmh }) => speedKmh && number(speedKmh))],
     ['Prazna masa kg', record => both(record, ({ massKg, unladenMassKg }) => (unladenMassKg ?? massKg) && number(unladenMassKg ?? massKg))],
     ['Motor KS', record => both(record, power)], ['Naoružanje', plain('armament')], ['Posada', plain('crew')],
     ['Izdržljivost (War Thunder)', ({ warThunder }) => escape(warThunder?.durability ?? '—')],
     ['Dužina / raspon m', ({ size, sizeSource }) => size ? `<a href="${escape(sizeSource)}">${number(size.length)} / ${number(size.width)}</a>` : '—'],
-    ['Varijanta', plain('variant')], ['Napred', forwardGuns], ['Bombe', plain('bombLoad')],
-    ['Napomena', noted]],
-  ship: [['Model', named], ['Glavno oružje', plain('armament')], ['Napomena', noted]],
+    ['Varijanta', plain('variant')], ['Napred', forwardGuns], ['Bombe', plain('bombLoad')]],
+  ship: [['Model', named], ['Glavno oružje', plain('armament')]],
   gun: [['Model', named], ['Kalibar mm', plain('caliberMm')], ['Masa kg', ({ massKg }) => escape(massKg ? number(massKg) : '—')],
     ['Brzina zrna m/s', ({ velocity }) => escape(velocity ? span(velocity) : '—')], ['Brzina paljbe u minuti', plain('rate')],
-    ['Posada', plain('crew')], ['Napomena', noted]],
+    ['Posada', plain('crew')]],
 }
 
 const rate = ({ rate: cyclic, practicalRate }) => [cyclic && span(cyclic), practicalRate && `praktična ${practicalRate}`]
@@ -65,14 +63,13 @@ const weaponColumns = [
   ['Brzina paljbe u minuti', record => escape(rate(record) || '—')],
   ['Brzina zrna m/s', ({ velocity }) => escape(velocity ?? '—')],
   ['Efikasan domet m', ({ range }) => escape(range ? span(range) : '—')],
-  ['Napomena', noted],
 ]
 
 const machineTitles = { tank: 'Tenkovi i oklopna vozila', vehicle: 'Kamioni, automobili i motocikli', aircraft: 'Avioni', ship: 'Brodovi',
   gun: 'Topovi' }
 
-/** A record shows only when it has a value beside its name and note. */
-const filled = (columns, record) => columns.slice(1).some(([heading, cell]) => heading !== 'Napomena' && !['', '—'].includes(cell(record) || ''))
+/** A record shows only when it has a value beside its name. */
+const filled = (columns, record) => columns.slice(1).some(([, cell]) => !['', '—'].includes(cell(record) || ''))
 
 const table = (columns, records) => `<table>
   <thead><tr>${columns.map(([heading]) => `<th>${heading}</th>`).join('')}</tr></thead>

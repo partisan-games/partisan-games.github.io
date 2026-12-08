@@ -15,29 +15,32 @@ class Keyboard {
     this.pressed = {}
     this.attackKey = attackKey
     this.touchPressesPointer = touchPressesPointer
-    this.listen = listen
-
-    if (!listen) return
-
     this.handlePointerDown = this.handlePointerDown.bind(this)
     this.handlePointerUp = this.handlePointerUp.bind(this)
     this.handleKeyDown = this.handleKeyDown.bind(this)
     this.handleKeyUp = this.handleKeyUp.bind(this)
     this.reset = this.reset.bind(this)
+    this.handleFocus = this.handleFocus.bind(this)
+    this.listen = false
 
-    document.addEventListener('contextmenu', this.preventContextMenu)
+    if (listen) this.setEnabled(true)
+  }
 
-    document.addEventListener('keydown', this.handleKeyDown)
-    document.addEventListener('keyup', this.handleKeyUp)
-
-    document.addEventListener('pointerdown', this.handlePointerDown)
-    document.addEventListener('pointerup', this.handlePointerUp)
-    document.addEventListener('pointercancel', this.handlePointerCancel)
-
-    document.addEventListener('visibilitychange', this.reset)
-    window.addEventListener('blur', this.reset)
-    document.addEventListener('game-input-reset', this.reset)
-    document.addEventListener('focusin', this.handleFocus)
+  setEnabled(enabled) {
+    if (this.listen === enabled) return
+    this.listen = enabled
+    const method = enabled ? 'addEventListener' : 'removeEventListener'
+    document[method]('contextmenu', this.preventContextMenu)
+    document[method]('keydown', this.handleKeyDown)
+    document[method]('keyup', this.handleKeyUp)
+    document[method]('pointerdown', this.handlePointerDown)
+    document[method]('pointerup', this.handlePointerUp)
+    document[method]('pointercancel', this.handlePointerCancel)
+    document[method]('visibilitychange', this.reset)
+    window[method]('blur', this.reset)
+    document[method]('game-input-reset', this.reset)
+    document[method]('focusin', this.handleFocus)
+    if (!enabled) this.reset()
   }
 
   preventContextMenu = e => {
@@ -158,19 +161,8 @@ class Keyboard {
   }
 
   end() {
+    this.setEnabled(false)
     this.reset()
-    document.removeEventListener('contextmenu', this.preventContextMenu)
-    document.removeEventListener('keydown', this.handleKeyDown)
-    document.removeEventListener('keyup', this.handleKeyUp)
-
-    document.removeEventListener('pointerdown', this.handlePointerDown)
-    document.removeEventListener('pointerup', this.handlePointerUp)
-    document.removeEventListener('pointercancel', this.handlePointerCancel)
-
-    document.removeEventListener('visibilitychange', this.reset)
-    window.removeEventListener('blur', this.reset)
-    document.removeEventListener('game-input-reset', this.reset)
-    document.removeEventListener('focusin', this.handleFocus)
   }
 }
 

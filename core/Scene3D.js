@@ -109,10 +109,12 @@ export default class Scene3D extends Scene {
     this.camera.updateProjectionMatrix()
   }
 
-  /** Compiles the shaders of all the scene holds before the start, so a model first seen in play does not stall it. */
+  /** Loads first-frame pictures and compiles shaders before the start, so neither delays the first play frame. */
   async imagesLoaded() {
-    await super.imagesLoaded()
-    await this.webglRenderer.compileAsync(this.scene, this.camera)
+    const pictures = (this.children || [])
+      .filter(object => typeof object.imagesLoaded === 'function')
+      .map(object => object.imagesLoaded())
+    await Promise.all([super.imagesLoaded(), this.webglRenderer.compileAsync(this.scene, this.camera), ...pictures])
   }
 
   async createToonRenderer(options = {}) {
