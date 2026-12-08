@@ -100,13 +100,13 @@ test('the catalog crew loads and reacts, and the gun keeps its damage and cold w
     return new FBXLoader().parse(data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength), '')
   })
   const { artillery } = await import('../../catalog/stories/objects3d.js')
-  const story = artillery.find(({ id }) => id === 'nemacki-top-kraljevo')
+  const story = artillery.find(({ id }) => id === 'poljski-top-3d')
   const scene = new THREE.Scene()
   let model, drill
   const gun = await story.create({ scene, session: { clock: new GameClock() }, add(_, view, crewView) {
     model = view
     drill = crewView
-  } })
+  } }, undefined, 'german')
   t.after(() => model.end())
   assert.deepEqual(gun.states, ['idle', 'attack', 'dead', 'wreck'])
   assert.equal(gun.state, 'idle')

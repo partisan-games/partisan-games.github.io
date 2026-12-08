@@ -47,6 +47,9 @@ const circling = { turn: .4, ahead: 40, above: 25, across: 15 }
 
 /** A gun's crew shown or not, a look of the gun (owner, 2026-12-04). */
 const crewLooks = [{ id: 'sa-posadom', name: 'Sa posadom', value: true }, { id: 'bez-posade', name: 'Bez posade', value: false }]
+const fieldGunLooks = [{ id: 'bez-posade', name: 'Bez posade', value: false },
+  { id: 'partizanska-posada', name: 'Partizanska posada', value: true },
+  { id: 'nemacka-posada', name: 'Nemačka posada', value: 'german', block: enemyGunModule }]
 
 /** Shows the crew `members` as the look `shown` says, and again on each other look, on the same gun. */
 function optionalCrew(stage, members, shown) {
@@ -223,10 +226,10 @@ const germanGun = async(stage, _way, crewShown) => {
 }
 
 export const artillery = [
-  { id: 'poljski-top-3d', name: 'Poljski top', game: gameTitles('jablanica'), block: cannonModule, stage: Stage3D,
-    intro: modelStatistics['field-gun-75'].description, looks: crewLooks, create: fieldGun },
-  { id: 'nemacki-top-kraljevo', name: 'Nemački top', game: gameTitles('kraljevo'), block: enemyGunModule, stage: Stage3D,
-    intro: 'Nemački top opsade Kraljeva, nacrtan modelom jablaničkog poljskog topa neprepoznatog porekla.', looks: crewLooks, create: germanGun },
+  // one gun, the Partisans' in Jablanica and the Germans' in the siege of Kraljevo: its German crew is another actor
+  { id: 'poljski-top-3d', name: 'Poljski top', game: gameTitles('jablanica', 'kraljevo'), block: cannonModule, stage: Stage3D,
+    intro: modelStatistics['field-gun-75'].description, looks: fieldGunLooks,
+    create: (stage, way, crew) => crew === 'german' ? germanGun(stage, way, true) : fieldGun(stage, way, crew) },
   { id: 'minobacac-81-3d', name: 'Italijanski minobacač', game: gameTitles('jablanica'), intro: modelStatistics['mortar-81'].description,
     block: mortarModule, stage: Stage3D, looks: crewLooks, create: async(stage, _way, crewShown) => {
       await requestModels(mortarModule.models, { parallelAnimations: true })

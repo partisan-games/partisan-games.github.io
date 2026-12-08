@@ -675,9 +675,9 @@ GLB_COLOURS = {
                                                                      'Medium_Gray': from_afar(NEUTRAL_GRAY)},
     # the Italian 65/17 mountain gun from a print STL, one material, in the grey-green of Italian armour
     'assets/models/weapon/cannon/cannone-65-17/model.glb': {'paint': from_afar(ITALIAN_GREY_GREEN)},
-    # the German light field howitzer of 1942, in Dunkelgelb as made from 1943, and the Soviet 50 mm company mortar
-    # in 4BO; both one material, as their print STLs are not closed for cutting out the tyres
-    'assets/models/weapon/cannon/lefh-18-40/model.glb': {'paint': from_afar(DUNKELGELB)},
+    # the German light field howitzer of 1942, in Dunkelgrau as all German vehicles in Yugoslavia (owner), and the
+    # Soviet 50 mm company mortar in 4BO; both one material, as their print STLs are not closed for cutting out the tyres
+    'assets/models/weapon/cannon/lefh-18-40/model.glb': {'paint': from_afar(GREY)},
     'assets/models/weapon/mortar-rm-38/model.glb': {'paint': from_afar(GREEN_4BO)},
     'assets/models/vehicle/truck/katyusha/model.glb': {'paint': from_afar(GREEN_4BO), 'tyre': RUBBER},
     # the He 111 from SketchUp in its author's colours, which its export wrote as linear: its propellers dark green, its

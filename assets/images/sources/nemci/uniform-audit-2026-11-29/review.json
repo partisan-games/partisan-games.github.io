@@ -105,7 +105,7 @@
       "recognizedUniform": "SS oficirski šinjel, prema vizuelnoj sličnosti; bez tvrdnje o konkretnom činu ili jedinici."
     },
     {
-      "actor": "artiljerija-3d/nemacki-top-kraljevo",
+      "actor": "artiljerija-3d/poljski-top-3d",
       "appearance": "Posada topa, deljeni model",
       "finding": "Koristi GermanSoldier. Nova probna tekstura nije automatski preneta na posadu/igru; proveriti sve instance i kontekst 1941."
     },
