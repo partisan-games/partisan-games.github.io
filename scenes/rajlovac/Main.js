@@ -58,7 +58,7 @@ const barricadePositions = [
   { x: -18, z: -16, rotation: 0 },
   { x: 16, z: 38, rotation: Math.PI / 2 },
 ]
-const difficulty = { guardCount: 4, guardSight: 16, playerSafeDistance: 24 }
+const difficulty = { guardCount: 4, guardSight: 12, alertedGuardSight: 100, guardFireRange: 80, playerSafeDistance: 24 }
 const staticAircraftModel = model => ({ ...model, mergeStill: true })
 const aircraftByKind = {
   do17: { model: staticAircraftModel(aircraftModels['do-17'].description.model) },
@@ -388,7 +388,8 @@ export default class FpsAirportScene extends Scene3D {
     if (this.alarmed) return
     this.alarmed = true
     for (const controller of this.guardControllers || []) {
-      controller.sight = mapSize * 2
+      controller.sight = difficulty.alertedGuardSight
+      controller.body.reach = Math.min(controller.body.reach, difficulty.guardFireRange)
       controller.set('pursue')
     }
   }

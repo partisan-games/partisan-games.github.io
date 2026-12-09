@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { BoxGeometry, Mesh, MeshBasicMaterial, Raycaster, Scene, Texture, TextureLoader, Vector3 } from 'three'
+import { Box3, BoxGeometry, Mesh, MeshBasicMaterial, Raycaster, Scene, Texture, TextureLoader, Vector3 } from 'three'
 import World from '/core/World.js'
 import Character from '/core/gameplay/bodies/characters/Character.js'
 import GrenadeHand, { grenades } from '/core/gameplay/bodies/characters/GrenadeHand.js'
@@ -35,8 +35,11 @@ async function mission(t) {
     guards: [],
     guardControllers: [],
     aircraftMeshes: [],
+    aircraftInstanceMeshes: [],
     aircraftByMesh: new WeakMap(),
     aircraftViewByBody: new Map(),
+    aircraftBodiesByInstance: new Map(),
+    aircraftBoundsByBody: new Map(),
     raycaster: new Raycaster(),
     searchlights: [],
     molotovs: 34,
@@ -75,8 +78,11 @@ async function mission(t) {
     game.aircraftMeshes.push(view.mesh)
     game.aircraftViewByBody.set(body, view)
     game.add(body, view)
+    game.aircraftBoundsByBody.set(body, new Box3().setFromObject(view.mesh))
   }
-  await Promise.resolve()
+  await new Promise(resolve => {
+    setImmediate(resolve)
+  })
 
   game.molotovHand = new GrenadeHand(game.player, {
     kind: grenades.molotov,
@@ -117,7 +123,7 @@ test('crouching hides the player behind Rajlovac sandbag cover', t => {
   wall.position.y = 1.27 / 2
   const sight = worldQueries([wall])
   const guard = new Character({ z: -8 })
-  const player = new Character({ z: 4, size: { length: .4, height: 1.78, width: .4 }, crouch: true })
+  const player = new Character({ z: 4, size: { length: .4, height: 1.78, width: .4 }, strikeHeight: .82, crouch: true })
   t.after(() => {
     wall.geometry.dispose()
     wall.material.dispose()
@@ -149,7 +155,8 @@ test('a Molotov only destroys the aircraft it hits, spends one bottle, and plays
   assert.equal(target.dead, true)
   tick(game, 1 / 30)
   assert.ok(others.every(aircraft => aircraft.alive), 'other aircraft remain intact')
-  assert.ok(game.aircraftViewByBody.get(target).fire, 'the existing aircraft view starts burning')
+  const view = game.aircraftViewByBody.get(target)
+  assert.ok(view.fire, `the aircraft view starts burning (particles=${Boolean(view.particles)}, inWorld=${game.world.objects.includes(view)})`)
   assert.equal(game.alarmed, true)
   assert.equal(audioEvents.length, 1)
   assert.equal(audioEvents[0].file, 'explosion.mp3')
@@ -205,8 +212,8 @@ test('holding the Molotov control repeats throws until released', async t => {
 
 test('the first gunshot turns on searchlights and sends alerted guards running', async t => {
   const { game } = await mission(t)
-  const guard = new Character({ x: 8, actions: { attack: .3 }, targets: [game.player] })
-  const controller = new CharacterAI(guard, { target: game.player, way: 'wander', sight: 16 })
+  const guard = new Character({ x: 90, reach: 120, actions: { attack: .3 }, targets: [game.player] })
+  const controller = new CharacterAI(guard, { target: game.player, way: 'wander', sight: 12, random: () => .5 })
   const light = { position: new Vector3(), target: { position: new Vector3() }, intensity: 0 }
   game.guardControllers.push(controller)
   game.searchlights = [{ light, phase: 0 }]
@@ -219,6 +226,8 @@ test('the first gunshot turns on searchlights and sends alerted guards running',
 
   assert.equal(game.alarmed, true)
   assert.equal(light.intensity, 2400)
+  assert.equal(controller.sight, 100)
+  assert.equal(guard.reach, 80)
   assert.equal(controller.doing, 'pursue')
   assert.equal(guard.steering.running, true)
 })

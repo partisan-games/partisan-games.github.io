@@ -10,6 +10,9 @@ test('one page shows the folder the address names: a leaf gallery shows its orig
   const list = readFileSync(new URL('../../art/catalog.json', import.meta.url), 'utf8')
   t.mock.method(globalThis, 'fetch', async() => new Response(list))
   location.hash = '#2d/ameri/diverzanti'
+  await new Promise(resolve => {
+    setImmediate(resolve)
+  })
   await import('/art/catalog.js')
   const pictures = [...document.querySelectorAll('.gallery img')]
   assert.equal(pictures.length, 5)
@@ -37,7 +40,9 @@ test('one page shows the folder the address names: a leaf gallery shows its orig
   assert.equal(document.querySelector('[data-path="2d/ameri"] details').open, true)
   assert.equal(document.getElementById('no-folders').hidden, true)
   const names = []
+  let clipboardDenied = false
   t.mock.method(navigator.clipboard, 'writeText', async name => {
+    if (clipboardDenied) throw new Error('Denied')
     names.push(name)
   })
   const button = document.querySelector('[data-copy-path]')
@@ -50,17 +55,17 @@ test('one page shows the folder the address names: a leaf gallery shows its orig
   const status = button.parentElement.querySelector('[data-copy-status]')
   assert.equal(status.textContent, '· Kopirano')
   assert.equal(button.disabled, false)
-  t.mock.method(navigator.clipboard, 'writeText', async() => {
-    throw new Error('Denied')
-  })
+  clipboardDenied = true
   let selectedFilename
   // Happy DOM does not implement the browser's legacy clipboard method.
   document.execCommand = () => false
+  let copyAllowed = true
   t.after(() => {
     t.mock.restoreAll()
     delete document.execCommand
   })
   t.mock.method(document, 'execCommand', () => {
+    if (!copyAllowed) return false
     selectedFilename = document.querySelector('.clipboard-field').value
     return true
   })
@@ -70,7 +75,7 @@ test('one page shows the folder the address names: a leaf gallery shows its orig
   })
   assert.equal(selectedFilename, 'assets/images/armies/ameri/diverzanti/diverzant-01.png')
   assert.equal(document.querySelector('.clipboard-field'), null)
-  t.mock.method(document, 'execCommand', () => false)
+  copyAllowed = false
   button.click()
   await new Promise(resolve => {
     setImmediate(resolve)

@@ -11,6 +11,8 @@ let PhysicsWorld, TankGun, tankGun
 before(async() => {
   createPageElements()
   PhysicsWorld = (await import('/core3d/physics/PhysicsWorld.js')).default
+  const { ammoReady } = await import('/core3d/physics/index.js')
+  await ammoReady
   ;({ default: TankGun, tankGun } = await import('/core3d/physics/TankGun.js'))
 })
 

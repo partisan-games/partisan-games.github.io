@@ -30,6 +30,7 @@ before(async() => {
   manager.spinner = { show() {}, hide() {} }
 
   location.hash = '#first'
+  await settle()
   await import('/scenes/main.js')
   ;({ arcade } = await import('/ui/homeArcade.js'))
   await settle()

@@ -77,7 +77,9 @@ test('the approach has raised ground on both sides and matching wheel collision'
   t.mock.method(THREE.TextureLoader.prototype, 'load', () => new THREE.Texture())
   const { buildValleyFloor, groundHeight } = await import('/scenes/kraljevo/valley.js')
   const { default: PhysicsWorld } = await import('/core3d/physics/PhysicsWorld.js')
-  const { Ammo } = await import('/core3d/physics/index.js')
+  const physicsModule = await import('/core3d/physics/index.js')
+  await physicsModule.ammoReady
+  const { Ammo } = physicsModule
   const physics = new PhysicsWorld({ scene: new THREE.Scene() })
   t.after(() => physics.dispose())
   const { ground, trackGround } = buildValleyFloor(physics)

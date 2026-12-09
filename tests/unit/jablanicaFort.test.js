@@ -13,7 +13,9 @@ before(async() => {
   PhysicsWorld = (await import('/core3d/physics/PhysicsWorld.js')).default
   FortPhysics = (await import('/scenes/jablanica/FortPhysics.js')).default
   CannonScene = (await import('/scenes/jablanica/Main.js')).default
-  ;({ Ammo } = await import('/core3d/physics/index.js'))
+  const physics = await import('/core3d/physics/index.js')
+  await physics.ammoReady
+  ;({ Ammo } = physics)
 })
 
 function bunker(t) {
