@@ -410,8 +410,7 @@ export default class UstanakScene extends Scene2D {
       else this.victory(result)
       return
     }
-    if (this.vsComputer && winner === 1) this.ui.defeatSound.play()
-    else this.ui.victorySound.play()
+    if (!this.vsComputer || winner === 0) this.ui.victorySound.play()
     this.showRoundResult()
   }
 

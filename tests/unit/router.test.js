@@ -19,7 +19,7 @@ async function play(path) {
 
 before(async() => {
   createPageElements()
-  document.getElementById('ui').innerHTML = '<div class="homepage"><h1>Partisan Games</h1></div>'
+  document.getElementById('ui').innerHTML = '<div class="homepage"><h1>Partisan Games ★</h1></div>'
   document.body.insertAdjacentHTML('beforeend', games.map(menuCard).join('')
     + '<div class="arcade-cabinet" data-path="trial" data-dev hidden><h3>Trial</h3><img></div>')
   SceneManager.instance = null
@@ -112,7 +112,7 @@ test('the way back to the menu ends the game and shows the menu again without re
   location.hash = ''
   await settle()
   assert.equal(game.ended, 1)
-  assert.equal(document.getElementById('ui').querySelector('.homepage h1').textContent, 'Partisan Games')
+  assert.equal(document.getElementById('ui').querySelector('.homepage h1').textContent, 'Partisan Games ★')
   assert.equal(document.getElementById('ui').children.length, 1, 'the HUD is gone')
   assert.equal(modal().innerHTML, '')
   assert.ok(!document.documentElement.classList.contains('game-link'))

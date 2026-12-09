@@ -6,5 +6,5 @@ import Arcade from './Arcade.js'
  */
 export const arcade = new Arcade()
 
-// the development pages and trial levels show only on the local server
-if (arcade.isLocal) for (const hidden of document.querySelectorAll('.dev-links, [data-dev]')) hidden.removeAttribute('hidden')
+// the links to the development pages and the trial levels show only on the local server
+if (arcade.isLocal) for (const hidden of document.querySelectorAll('[data-dev]')) hidden.removeAttribute('hidden')

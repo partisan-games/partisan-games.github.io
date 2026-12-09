@@ -43,7 +43,7 @@ export const danica = capped(armed(holding(woman('woman-jacket', {
   // on her belt, which is lower than her waist
   ['spoon', { around: 1.4, above: -.07 }],
   ['spoon', { around: -1.6, above: -.07 }],
-]), { fit: .88, sink: .2, back: -.08, shift: { size: .89, up: -.03, forward: .012 }, tuckHair: true })
+]), { fit: .88, sink: .2, back: -.08, shift: { size: .89, up: -.03, forward: .016 }, tuckHair: true })
 
 /**
  * Her hair let down: a man's shirt with long sleeves and trousers; Koča's partisan cap, two spoon grenades on her belt

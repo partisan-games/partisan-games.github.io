@@ -17,8 +17,10 @@
     figcaption { padding: 6px 8px; word-break: break-all; }
     figcaption span { display: block; color: #999; font-size: 12px; }
   </style>
+  <link rel="stylesheet" href="/ui/siteHeader.css">
 </head>
 <body>
+  <!-- site-header --><header class="site-header"><h1><a href="/">Partisan Games ★</a></h1><nav class="site-links" aria-label="Stranice"><a href="/pages/catalog.html">Katalog</a><a href="/pages/enciklopedija.html">Enciklopedija</a><span data-dev hidden><a href="/pages/ui.html">UI</a><a href="/art/">Art katalog</a><a href="/pages/texts.html">Tekstovi</a></span></nav></header><!-- /site-header -->
   <h1>Pozadine</h1>
   <p>Čita sadržaj foldera pri svakom otvaranju, pa zahteva server sa spiskom foldera (<code>npm start</code>). Klik otvara sliku u punoj veličini.</p>
   <main id="pozadine"></main>
@@ -110,5 +112,6 @@
       document.getElementById('pozadine').prepend(container)
     }
   </script>
+<script type="module">import { showDevLinks } from '/ui/siteHeader.js'; showDevLinks()</script>
 </body>
 </html>

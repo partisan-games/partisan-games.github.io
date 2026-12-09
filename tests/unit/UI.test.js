@@ -35,6 +35,13 @@ test('start, pause and end screens never add a full screen button', () => {
   assert.equal(document.querySelectorAll('full-screen-btn').length, 0)
 })
 
+test('the start screen on a computer points to the browser full screen, which Esc does not leave', () => {
+  const ui = new UI(fakeScene)
+  ui.renderStartScreen()
+  assert.match(document.querySelector('#start-screen .key-hint').textContent, /F11/)
+  ui.end()
+})
+
 test('a supported game can offer mouse or screen controls on its start screen', t => {
   let chosen
   let ui

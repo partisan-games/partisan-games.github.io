@@ -616,7 +616,7 @@ test('the worker with Brka\'s face wears his moustache, and his pixel-art face i
   assert.equal(pixel.geometry.attributes.position.count, face.geometry.attributes.position.count)
 })
 
-test('Sava opens in his olive pixel art, switches looks on the same mesh and back to its own materials', async t => {
+test('Sava opens in his SMB pixel art, switches looks on the same mesh and back to its own materials', async t => {
   createPageElements()
   t.mock.method(THREE.TextureLoader.prototype, 'load', url => Object.assign(new THREE.Texture(), { name: url }))
   t.mock.method(FBXLoader.prototype, 'loadAsync', async url => {
@@ -626,9 +626,9 @@ test('Sava opens in his olive pixel art, switches looks on the same mesh and bac
   motionFilesFromDisk(t)
   const { ww2 } = await import('/catalog/stories/characters3d.js')
   const savo = ww2.find(({ id }) => id === 'partizan-jednostavan-model-3d')
-  const [olive] = savo.looks
+  const olive = savo.looks.find(look => look.id === 'maslinasta')
   const brown = savo.looks.find(look => look.id === 'smedji')
-  assert.equal(olive.id, 'maslinasta')
+  assert.equal(savo.looks[0].id, 'smb', 'the default look')
   assert.ok(!savo.looks.some(look => ['original', 'zimski', 'maslinasti'].includes(look.id)),
     'without his own clothes, nor the dark olive and olive blouses (owner, 2026-12-03)')
   const { variants } = await import('/core3d/actor/derived/ww2/partisanLooks.js')
@@ -1038,8 +1038,8 @@ test('Nikoletina keeps the same cap when his trouser colors and pixel art change
   motionFilesFromDisk(t)
   const { ww2 } = await import('/catalog/stories/characters3d.js')
   const story = ww2.find(({ id }) => id === 'sovjetski-partizan-3d')
-  const [pixelArt] = story.looks
-  assert.equal(pixelArt.id, 'pixel-art', 'the default look')
+  const pixelArt = story.looks.find(({ id }) => id === 'pixel-art')
+  assert.equal(story.looks[0].id, 'siva-pixel-art', 'the default look')
   // his own brown trousers and the navy ones of the games' machine gunner, which the catalogue no longer shows
   const { dressNikoletinaNavy } = await import('/core3d/actor/derived/ww2/nikoletinaLook.js')
   const yugoslav = { value: { dress: story.block.description.dress } }

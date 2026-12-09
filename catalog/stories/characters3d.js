@@ -380,11 +380,13 @@ function infantryStory(id, name, game, block) {
   story.looks.sort((a, b) => Number(b.id === 'strelac') - Number(a.id === 'strelac'))
   if (block === partisanModule) story.looks.unshift(sutjeskaPixelLook)
   if (block === partisanLowpolyModule) {
-    story.looks.unshift(savoPixelLook)
-    story.looks.splice(story.looks.findIndex(look => look.id === 'smedji'), 1, brownSavoLook, smbSavoLook)
+    // SMB first, shown at first (owner, 2026-12-09)
+    story.looks.unshift(smbSavoLook, savoPixelLook)
+    story.looks.splice(story.looks.findIndex(look => look.id === 'smedji'), 1, brownSavoLook)
     story.looks.splice(story.looks.findIndex(look => look.id === 'snezna'), 1, snowSavoLook)
   }
-  if (block === sovietPartisanModule) story.looks.unshift(nikoletinaPixelLook, nikoletinaGreyLook)
+  // the grey pixel art first, shown at first (owner, 2026-12-09)
+  if (block === sovietPartisanModule) story.looks.unshift(nikoletinaGreyLook, nikoletinaPixelLook)
   for (const look of story.looks) if (!Object.hasOwn(look, 'uniform')) look.uniform = uniform
   return story
 }
@@ -695,7 +697,7 @@ const wearingToo = (dressOf, worn) => choices => {
  * his head as the commander's cap is on Tito's, the same figure, his modelled cap taken off (owner, 2026-12-06).
  */
 const pekoCap = accessory('kapa', 'Kapa', partisanCapModels, mesh =>
-  wearPartisanCap(mesh, { ...commanderCapSeat, look: mesh.userData.capLook ?? 'peko' }))
+  wearPartisanCap(mesh, { ...commanderCapSeat, look: mesh.userData.capLook ?? 'peko', shift: { size: .97, up: -.095, forward: .012 } }))
 /** The dress of `dressOf` the choices, without his modelled cap, and his cap in `capLook` over it. */
 const pekoCapped = (dressOf, capLook) => wearingToo(choices => {
   const dress = dressOf(choices)

@@ -1,0 +1,77 @@
+/* The site's header, the same on every page: the title in the middle, the links to the pages right after it. */
+
+@font-face {
+  font-family: "Press Start 2P";
+  src: url("/assets/fonts/PressStart2P.ttf");
+  font-display: block;
+}
+
+/* While the pixel font loads, the page is laid out with this one, as wide and as high, so nothing moves when it arrives. */
+@font-face {
+  font-family: "Press Start 2P fallback";
+  src: local("Courier New"), local("Liberation Mono"), local("Cousine");
+  size-adjust: 166.64%;
+  ascent-override: 60.01%;
+  descent-override: 0%;
+  line-gap-override: 0%;
+}
+
+:root {
+  /* how tall the header stands, for the pages that place fixed boxes under it */
+  --site-header-height: 72px;
+}
+
+/* equal side columns keep the title in the middle whatever the links' width */
+.site-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  min-height: var(--site-header-height);
+  margin: 0;
+  font-family: 'Press Start 2P', 'Press Start 2P fallback', Courier;
+  line-height: 1.2rem;
+  text-shadow: 2px 0 0 #1B1B1B, -2px 0 0 #1B1B1B, 0 2px 0 #1B1B1B, 0 -2px 0 #1B1B1B,
+    1px 1px 0 #1B1B1B, -1px 1px 0 #1B1B1B, 1px -1px 0 #1B1B1B, -1px -1px 0 #1B1B1B;
+}
+
+.site-header h1 {
+  grid-column: 2;
+  margin: 0;
+  font: inherit;
+  font-size: 2rem;
+  /* the height of the pixel font, also while the stand-in shows the star from a taller font */
+  line-height: 1;
+  text-align: center;
+}
+
+.site-header h1 a {
+  color: #848C58;
+  text-decoration: none;
+}
+
+.site-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  justify-self: start;
+  margin: 0;
+  color: #FFFFFF;
+  /* in rem, as the home page shows it, not in em: each page sets its own text size */
+  font-size: .64rem;
+  opacity: .45;
+}
+
+.site-links a {
+  color: inherit;
+}
+
+.site-links [hidden] {
+  display: none;
+}
+
+/* the development links stand among the others */
+.site-links span:not([hidden]) {
+  display: contents;
+}

@@ -36,7 +36,6 @@ function battle(t, { living = 4, whiteRaised = true } = {}) {
   })
   scene.ui = new UI(scene, { showControls: false })
   t.mock.method(scene.ui.victorySound, 'play', () => {})
-  t.mock.method(scene.ui.defeatSound, 'play', () => {})
   scene.gameLoop.start()
   scene.session.start()
   scene.garrison.update(scene.defenders.living)

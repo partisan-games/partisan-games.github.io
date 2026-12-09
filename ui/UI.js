@@ -57,6 +57,7 @@ export const startScreen = ({ container, button }, { intro, startText, controlMo
       <label><input type="radio" name="controlMode" value="screen" ${controlModeChoice.default === 'screen' ? 'checked' : ''}> ${controlModeChoice.screen}</label>
     </fieldset>` : ''}
     <button class="${button}" id="start" data-paid><span class="icon">${icons.start}</span> ${startText}</button>
+    ${isTouchScreen ? '' : /* html */`<p class="key-hint">${uiTexts.fullScreenHint}</p>`}
   </div>
 `
 
@@ -158,8 +159,7 @@ export default class UI {
     this.scene = scene
     this.turnSound = new Sound('fire-swoosh.mp3', { volume: .2, profile: 'ui' })
     this.victorySound = new Sound('fairy-arcade-sparkle.mp3', { volume: .5, profile: 'ui', afterFinish: true })
-    this.defeatSound = new Sound('defeat-swoosh.mp3', { volume: .5, profile: 'ui', afterFinish: true })
-    this.sounds = [this.turnSound, this.victorySound, this.defeatSound]
+    this.sounds = [this.turnSound, this.victorySound]
     this.intro = intro
     this.startButtonText = startButtonText
     this.reportText = reportText
@@ -376,7 +376,6 @@ export default class UI {
 
   showDefeatScreen(text) {
     if (this.ended) return
-    this.defeatSound.play()
     this.outro = defeatOutcome(text)
     this.showScreen('end', this.endScreen())
   }

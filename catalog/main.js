@@ -14,8 +14,10 @@ import { copyIcon, startingValues, tuningSection } from './tuningControls.js'
 import kinds from './stories/index.js'
 import { takeOffAccessory, wearAccessory, wornAccessory } from '/core3d/actor/characters/accessories.js'
 import { requestModels } from '/core3d/assets/models.js'
+import Spinner from '/ui/Spinner.js'
 import { isRecording, savePicture, toggleVideo } from './capture.js'
 
+const spinner = new Spinner()
 const list = document.getElementById('catalog-list')
 const panel = document.getElementById('catalog-panel')
 
@@ -153,7 +155,7 @@ function swapBlock(turn, stage, chosen) {
  * Makes the story in the address, with its chosen look and weapon, anew; another story than the one shown starts facing
  * its own way. The one shown stays on the screen until the new one is made.
  */
-async function show({ restart = false } = {}) {
+async function make({ restart = false } = {}) {
   const turn = ++asked
   const previous = shown
   const { kind, story, look, weapon } = chosenAt(location.hash.slice(1))
@@ -208,6 +210,17 @@ async function show({ restart = false } = {}) {
   stage.start()
   if (turn !== asked) return
   drawPanel()
+}
+
+/** Shows the story in the address as `make` does, the loading picture shown until the last one asked for is made. */
+async function show(options) {
+  const turn = asked + 1
+  spinner.show()
+  try {
+    return await make(options)
+  } finally {
+    if (turn === asked) spinner.hide()
+  }
 }
 
 /**

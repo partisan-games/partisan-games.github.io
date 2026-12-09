@@ -7,10 +7,11 @@
   <link rel="stylesheet" href="/art/style.css">
   <script type="importmap">{"imports": {"three": "/libs/three/build/three.module.min.js", "three/": "/libs/three/"}}</script>
   <script type="module" src="/art/catalog.js"></script>
+  <link rel="stylesheet" href="/ui/siteHeader.css">
 </head>
 <body>
+  <!-- site-header --><header class="site-header"><h1><a href="/">Partisan Games ★</a></h1><nav class="site-links" aria-label="Stranice"><a href="/pages/catalog.html">Katalog</a><a href="/pages/enciklopedija.html">Enciklopedija</a><span data-dev hidden><a href="/pages/ui.html">UI</a><a href="/art/">Art katalog</a><a href="/pages/texts.html">Tekstovi</a></span></nav></header><!-- /site-header -->
   <aside class="catalog-list">
-    <a class="catalog-home" href="/index.html">← Početna</a>
     <h2><a href="#">Art katalog</a></h2>
     <label for="folder-search">Pretraži foldere</label>
     <input id="folder-search" type="search" placeholder="npr. nemci motori" autocomplete="off">
@@ -24,5 +25,6 @@
       <div class="folder"></div>
     </main>
   </div>
+<script type="module">import { showDevLinks } from '/ui/siteHeader.js'; showDevLinks()</script>
 </body>
 </html>

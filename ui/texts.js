@@ -9,6 +9,8 @@ export const uiTexts = {
   noCoins: 'No coins left today. New ones come tomorrow.',
   // the button that skips the picture a game begins with, for one who has seen it
   skipIntro: 'Skip intro',
+  // under Start on a computer: the browser's own full screen, which Esc does not leave, so Esc still pauses
+  fullScreenHint: 'F11: full screen',
   // what each key does, in the controls list of every game, one wording for one action (owner, 2026-11-30)
   controls: {
     left: 'left', right: 'right', forward: 'forward', backward: 'backward', up: 'up', down: 'down',

@@ -184,7 +184,6 @@ test('three hits leave the real fort motionless while all surviving machine guns
 test('the surviving crew member can fire and losing the last one ends the battle', async t => {
   const game = await level(t)
   game.crew.update(reload.total, 0, true)
-  t.mock.method(game.ui.defeatSound, 'play', () => {})
   for (const post of game.posts.slice(1)) post.gunner.wait = Infinity
   t.mock.method(game.posts[0].gunner, 'update', () => ({ hit: true }))
   const [first, second] = game.crew.members

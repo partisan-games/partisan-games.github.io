@@ -143,7 +143,7 @@ Plan je proveravan uz `HEAD 51fbb01d` i trenutne izmene u sceni, prikazu iz prvo
 
 **Obim:** samo Rajlovac, njegovi testovi i opis misije. Koriste se isključivo modeli, slike, zvuci i efekti koji već postoje u projektu; nema novih ili prerađenih asseta ni uvoza iz drugih izvora. Izričito zatražene izmene zajedničkog [Scene.js](../core/Scene.js) zaključavaju miš iz početnog klika pre čekanja. Rajlovac koristi četiri obična strelca, ne SS-ovog mitraljesca; ne prikazivati nepoznatu tačnu trasu povlačenja ili vreme kao istorijsku činjenicu.
 
-Procena preostalog rada: 1.5 / 2.5 / 3.5 idealnih radnih dana (jedan poen = jedan dan), jedna programska traka; redosled i obračun su u [rasporedu](PLAN.schedule.json).
+Procena preostalog rada: 4.5 / 7 / 9.5 idealnih radnih dana (jedan poen = jedan dan), jedna programska traka; redosled i obračun su u [rasporedu](PLAN.schedule.json).
 
 ### IG57-07 · Čitljiva noćna scena · 1 / 1.5 / 2 p · Gameplay
 
@@ -156,6 +156,26 @@ Procena preostalog rada: 1.5 / 2.5 / 3.5 idealnih radnih dana (jedan poen = jeda
 **Zamke:** Ne osvetliti scenu toliko da izgubi noćni izgled; stvarnu vizuelnu potvrdu tražiti od vlasnika.
 
 **Spoljašnje zavisnosti:** Za vizuelnu proveru u pregledaču potrebno je odobrenje vlasnika.
+
+### IG57-08 · Automatska puška · 1 / 1.5 / 2 p · Gameplay
+
+**Šta:** Igrač nosi automatsku pušku i puca brže, bez pauze između pojedinačnih metaka; zastaje samo za punjenje. Puška u prvom licu je statična slika njenog 3D modela, kao u Oštrelju.
+
+**Reference:** [Main.js](../scenes/rajlovac/Main.js), [Oštrelj](../scenes/ostrelj/Main.js).
+
+**Gotovo kad:** Držanjem pucanja puca se u nizu, prekida samo punjenje, a slika puške odgovara njenom 3D modelu.
+
+**Zamke:** Puška se bira iz [izvora](ISTORIJA.md#rajlovac-1011-avgust-1943), ne nasumično; brzina paljbe u `dt`, ne po frejmu.
+
+### IG57-09 · Saborci · 2 / 3 / 4 p · Gameplay
+
+**Šta:** Igrača prate saborci, kao u Kraljevu i Crvenom krstu. Do prvog napada se šunjaju; posle njega pale avione i bore se sa stražarima.
+
+**Reference:** [Kraljevo](../scenes/kraljevo/Main.js), [Crveni krst](../scenes/crveni-krst/Main.js), [Main.js](../scenes/rajlovac/Main.js).
+
+**Gotovo kad:** Saborci prate igrača neprimećeni do prvog napada, zatim sami pale avione i pucaju na stražare.
+
+**Zamke:** Ne preuzeti igračev pogodak aviona kao njihov; ponašanje sabraća iz Kraljeva i Crvenog krsta deliti samo ako se ponovi treći put.
 
 ### IG57-04 · Testovi u pripremi komita · 0.5 / 1 / 1.5 p · Gameplay
 

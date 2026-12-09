@@ -141,7 +141,6 @@ export default class TenkiciScene extends Scene2D {
       return
     }
     if (winner === 0) this.ui.victorySound.play()
-    else this.ui.defeatSound.play()
     this.showRoundResult()
   }
 

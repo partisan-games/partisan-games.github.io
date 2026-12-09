@@ -21,11 +21,12 @@
     dt.main { padding-top: 10px; color: #e4c86c; font-weight: 600; }
     @media (max-width: 560px) { body { padding: 16px; } dl { grid-template-columns: 1fr; } dd { margin-bottom: 8px; } }
   </style>
+  <link rel="stylesheet" href="/ui/siteHeader.css">
 </head>
 <body>
+  <!-- site-header --><header class="site-header"><h1><a href="/">Partisan Games ★</a></h1><nav class="site-links" aria-label="Stranice"><a href="/pages/catalog.html">Katalog</a><a href="/pages/enciklopedija.html">Enciklopedija</a><span data-dev hidden><a href="/pages/ui.html">UI</a><a href="/art/">Art katalog</a><a href="/pages/texts.html">Tekstovi</a></span></nav></header><!-- /site-header -->
   <main>
     <header>
-      <a href="/">← Početna</a>
       <h1>Tekstovi igara</h1>
       <p>Svi tekstovi koje igre prikazuju igraču, po igrama. Menjaju se na jednom mestu, u <code>scenes/texts.js</code>.
         Zeleno su tekstovi sa delom koji igra popunjava u toku igre, u <code>${…}</code>.</p>
@@ -36,5 +37,6 @@
     import renderTexts from '/pages/texts.js'
     renderTexts(document.getElementById('texts'))
   </script>
+<script type="module">import { showDevLinks } from '/ui/siteHeader.js'; showDevLinks()</script>
 </body>
 </html>

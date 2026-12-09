@@ -24,7 +24,7 @@ const recorded = {
   right: ['ArrowRight', 'KeyD'],
   strafeLeft: ['KeyQ', 'PageUp'],
   strafeRight: ['KeyE', 'PageDown'],
-  run: ['ShiftLeft'],
+  run: [],
   jump: ['Space'],
   attack: ['Enter'],
   attack2: ['KeyC'],
@@ -86,7 +86,19 @@ function controlsText(controlKeys) {
 
 test('the controls lists keep secret aliases hidden', () => {
   for (const preset of [controls.avatarControls, controls.fpsControls, controls.thirdPersonControls])
-    assert.doesNotMatch(controlsText(preset), /Shift|PgUp|PgDn|PageUp|PageDown/)
+    assert.doesNotMatch(controlsText(preset), /PgUp|PgDn|PageUp|PageDown/)
+})
+
+test('left Shift crouches, and only it', async t => {
+  const { keys } = await import('/core/io/keys.js')
+  const keyboard = new Keyboard()
+  t.after(() => keyboard.end())
+  assert.deepEqual(codes.filter(code => {
+    press('keydown', code)
+    const on = keyboard.isDown(keys.crouch)
+    press('keyup', code)
+    return on
+  }), ['ShiftLeft'])
 })
 
 /** Holds each key alone for one frame, then releases it, and lists what the vehicle did for it. */

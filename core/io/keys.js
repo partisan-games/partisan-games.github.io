@@ -10,10 +10,11 @@ export const keys = {
   strafeLeft: { codes: ['PageUp', 'KeyQ'], label: 'Q' },
   strafeRight: { codes: ['PageDown', 'KeyE'], label: 'E' },
   // CapsLock runs while its lock is on, read from the key event, so it is not a held code
-  run: { codes: ['ShiftLeft'], lock: 'CapsLock', label: 'CapsLock' },
+  run: { codes: [], lock: 'CapsLock', label: 'CapsLock' },
   jump: { codes: ['Space'], label: 'Space' },
   attack2: { codes: ['KeyC'], label: 'C' },
-  crouch: { codes: ['KeyC'], label: 'C' },
+  // each press crouches or stands up (owner, 2026-12-09)
+  crouch: { codes: ['ShiftLeft'], label: 'Left Shift' },
   special: { codes: ['KeyV'], label: 'V' },
   pause: { codes: ['Escape'], label: 'Esc' },
 }

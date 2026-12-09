@@ -21,11 +21,12 @@
     .model { display: block; font-size: 13px; }
     @media (max-width: 560px) { body { padding: 16px; } }
   </style>
+  <link rel="stylesheet" href="/ui/siteHeader.css">
 </head>
 <body>
+  <!-- site-header --><header class="site-header"><h1><a href="/">Partisan Games ★</a></h1><nav class="site-links" aria-label="Stranice"><a href="/pages/catalog.html">Katalog</a><a href="/pages/enciklopedija.html">Enciklopedija</a><span data-dev hidden><a href="/pages/ui.html">UI</a><a href="/art/">Art katalog</a><a href="/pages/texts.html">Tekstovi</a></span></nav></header><!-- /site-header -->
   <main>
     <header>
-      <a href="/">← Početna</a>
       <h1>Enciklopedija</h1>
       <p>Naoružanje i vozila koja su od aprila 1941. do maja 1945. bila na tlu Jugoslavije, kod bilo koje vojske, i stvarne karakteristike
         mašina i oružja iz kojih igre izvode svoje vrednosti. Svaki model vodi u katalog; podaci se menjaju u <code>data/</code>.</p>
@@ -36,5 +37,6 @@
     import renderEncyclopedia from '/pages/enciklopedija.js'
     renderEncyclopedia(document.getElementById('encyclopedia'))
   </script>
+<script type="module">import { showDevLinks } from '/ui/siteHeader.js'; showDevLinks()</script>
 </body>
 </html>

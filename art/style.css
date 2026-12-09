@@ -2,10 +2,9 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
 .catalog-content { margin-left: 272px; padding: 24px; }
-.catalog-list { position: fixed; top: 12px; bottom: 12px; left: 12px; width: 248px; overflow: auto; padding: 12px; background: #111d; border: 1px solid #454b40; font-size: 14px; }
+.catalog-list { position: fixed; top: calc(var(--site-header-height) + 12px); bottom: 12px; left: 12px; width: 248px; overflow: auto; padding: 12px; background: #111d; border: 1px solid #454b40; font-size: 14px; }
 .catalog-list h2 { font-size: 16px; margin: 12px 0; }
 .catalog-list a { text-decoration: none; }
-.catalog-home { display: block; margin-bottom: 12px; color: #e4c86c; }
 .catalog-list label { display: block; margin-bottom: 5px; }
 .catalog-list input { width: 100%; padding: 7px; font: inherit; margin-bottom: 12px; }
 .tree ul { list-style: none; padding: 0; margin: 0; }

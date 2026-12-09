@@ -1,18 +1,5 @@
-@font-face {
-  font-family: "Press Start 2P";
-  src: url("/assets/fonts/PressStart2P.ttf");
-  font-display: block;
-}
-
-/* While the pixel font loads, the page is laid out with this one, as wide and as high, so nothing moves when it arrives. */
-@font-face {
-  font-family: "Press Start 2P fallback";
-  src: local("Courier New"), local("Liberation Mono"), local("Cousine");
-  size-adjust: 166.64%;
-  ascent-override: 60.01%;
-  descent-override: 0%;
-  line-gap-override: 0%;
-}
+/* the pixel font and the site's header */
+@import url("/ui/siteHeader.css");
 
 :root {
   --spacing: 8px; /* between the things side by side in a box */
@@ -238,6 +225,12 @@ button {
   /* a window taller than the screen scrolls instead of losing its top and bottom off screen */
   max-height: calc(100dvh - var(--edge) * 2);
   overflow-y: auto;
+}
+
+.central-screen .key-hint {
+  font-size: .8em;
+  opacity: .6;
+  margin-bottom: 0;
 }
 
 .central-screen.shoot-hint {
@@ -586,32 +579,6 @@ progress[data-cannon-meter="power"],
 
 .align-right {
   text-align: right;
-}
-
-/*
-  the title in the middle, and on the local server only the links to the development pages right after it; equal
-  side columns keep the title in place when they show, after the page has loaded
-*/
-.homepage-title {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: baseline;
-  gap: 12px;
-}
-
-.homepage-title h1 {
-  grid-column: 2;
-}
-
-.dev-links {
-  justify-self: start;
-  margin: 0;
-  font-size: .8em;
-  opacity: .45;
-}
-
-.dev-links a {
-  color: inherit;
 }
 
 .bold {
