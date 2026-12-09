@@ -32,7 +32,15 @@ To see every background picture in the project, open `/pages/pozadine.html` on t
 See [PLAN](docs/PLAN.md).
 
 - rajlovac: da nosi automatsku pušku i da puca brže, bez pauze između pojedinačnih metaka, samo za reload.
+- rajlovac: dodati saborce koji ga prate. u početku se šunjaju do prvog napada, a onda kreću da pale avione i da se bore.
 - fps: kada umre čuje se zvuk vatre. to je pogrešno, ne treba.
+- katalog: dodati indikator učitavanja modela
+- fps: mozda sneak prebaciti na levi shift
+- navigacija: prikazivati linkove katalog i enciklopedija javno. dodati isti header na sve stranice.
+- nikoletina: siva pixel art varijacija da bude default.
+- sava: smb varijacija default
+- Peko, Kapa: {"size":0.97,"up":-0.02,"forward":0.012,"aside":0,"tilt":0}
+- Danica, Kapa: {"look":"sutjeska","size":1,"up":0,"forward":0.004,"aside":0,"tilt":0}
 - dodati ikonicu za full screen negde na ekranu (i pronaći zgodno mesto za novu ikonicu)? ili samo dodati hint za F12?
 - razrađivati postojeće nivoe redom
 - FINALIZACIJA: final tač scena. proveriti validnost svih naslova i podnaslova na naslovnoj. sadržaj i cilj nekih igara se promenio. ažurirati sve snimke ekrana.
