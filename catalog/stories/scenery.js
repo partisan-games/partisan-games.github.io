@@ -50,16 +50,16 @@ const picture = (stage, src, { scale = 1, onGround = true } = {}) => {
 }
 
 const pictures = [
-  { id: 'crkva-do-trsta', name: 'Crkva', game: gameTitles('trieste'), group: 'Zgrade', src: 'game-ready/scenery/crkva-do-trsta.webp' },
-  { id: 'kamena-kuca-do-trsta', name: 'Kamena kuća', game: gameTitles('trieste'), group: 'Zgrade',
+  { id: 'crkva-do-trsta', name: 'Crkva', game: gameTitles('trieste'), group: 'Građevine', src: 'game-ready/scenery/crkva-do-trsta.webp' },
+  { id: 'kamena-kuca-do-trsta', name: 'Kamena kuća', game: gameTitles('trieste'), group: 'Građevine',
     src: 'game-ready/scenery/do-trsta/kuca-04.webp' },
-  { id: 'kuca-sa-dimnjakom-do-trsta', name: 'Kuća (dimnjak)', game: gameTitles('trieste'), group: 'Zgrade',
+  { id: 'kuca-sa-dimnjakom-do-trsta', name: 'Kuća (dimnjak)', game: gameTitles('trieste'), group: 'Građevine',
     src: 'game-ready/scenery/do-trsta/kuca-07.webp' },
-  { id: 'aerodrom-franjo-kluz', name: 'Zgrada aerodroma', game: gameTitles('franjo-kluz'), group: 'Zgrade',
+  { id: 'aerodrom-franjo-kluz', name: 'Zgrada aerodroma', game: gameTitles('franjo-kluz'), group: 'Građevine',
     src: 'game-ready/scenery/franjo-kluz/aerodrom.webp' },
   { id: 'rusevina-franjo-kluz', name: 'Ruševina', game: gameTitles('franjo-kluz'), group: 'Ruine',
     src: 'game-ready/scenery/franjo-kluz/ruina.webp' },
-  { id: 'baza-vis', name: 'Viška baza', game: gameTitles('vis'), group: 'Zgrade',
+  { id: 'baza-vis', name: 'Viška baza', game: gameTitles('vis'), group: 'Građevine',
     src: 'game-ready/scenery/vis/baza.webp', view: { onGround: false } },
   { id: 'ostrvo-vis', name: 'Ostrvo', game: gameTitles('vis'), group: 'Teren',
     src: 'game-ready/scenery/vis/ostrvo.webp', view: { scale: 2, onGround: false } },

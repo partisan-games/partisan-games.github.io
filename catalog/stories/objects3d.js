@@ -7,8 +7,7 @@ import { playerControls } from '../playerControls.js'
 import * as flyingFortressModule from '/core3d/aircraft/derived/FlyingFortress.js'
 import * as liberatorModule from '/core3d/aircraft/derived/Liberator.js'
 import * as mitchellModule from '/core3d/aircraft/derived/Mitchell.js'
-import { do17NdhLooks, mitchellLooks } from '/core3d/actor/aircraft/bomberLooks.js'
-import { liberatorLooks } from '/core3d/actor/aircraft/liberatorLooks.js'
+import { do17NdhLooks } from '/core3d/actor/aircraft/bomberLooks.js'
 import * as spitfireModule from '/core3d/aircraft/derived/Spitfire.js'
 import * as messerschmittModule from '/core3d/aircraft/derived/Messerschmitt.js'
 import { inCatalog } from '../outOfWar.js'
@@ -204,11 +203,9 @@ export const aircraft = [
   { id: 'bombarder-b-17-3d', name: 'B-17 Flying Fortress', game: gameTitles('ratweek'), block: warplaneModule, stage: Stage3D,
     create: bomber(flyingFortressModule) },
   { id: 'bombarder-b-24-3d', name: 'B-24 Liberator', game: gameTitles('ratweek'), block: warplaneModule, stage: Stage3D,
-    looks: [{ id: 'pixel-art', name: 'Pixel art', value: true }, { id: 'original', name: 'Osnovna' }],
-    create: bomber(liberatorModule, liberatorLooks) },
+    looks: liberatorModule.looks, create: bomber(liberatorModule, liberatorModule.paint) },
   { id: 'bombarder-b-25-3d', name: 'B-25 Mitchell', game: gameTitles('ratweek'), block: warplaneModule, stage: Stage3D,
-    looks: [{ id: 'pixel-art', name: 'Pixel art', value: true }, { id: 'original', name: 'Osnovna' }],
-    create: bomber(mitchellModule, mitchellLooks) },
+    looks: mitchellModule.looks, create: bomber(mitchellModule, mitchellModule.paint) },
   { id: 'lovac-bf-109-3d', name: 'Bf 109',
     game: 'Zajednička biblioteka', block: interceptorModule, stage: Stage3D,
     create: fighter(messerschmittModule) },
@@ -276,8 +273,8 @@ export const artillery = [
 ]
 
 export const towers = [
-  { id: 'kula-3d', name: 'Topovska kula', game: gameTitles('ratweek', 'rajlovac'), block: towerModule, stage: Stage3D, create: gunTower(towerModel),
-    catalogGroup: ['Scenografija', 'Zgrade'] },
+  { id: 'kula-3d', name: 'Topovska kula', game: gameTitles('ratweek'), block: towerModule, stage: Stage3D, create: gunTower(towerModel),
+    catalogGroup: ['Scenografija', 'Građevine'] },
   { id: 'kula-lowpoly-3d', name: 'Topovska kula lowpoly', game: 'Zajednička biblioteka', block: towerModule, stage: Stage3D, create: gunTower(towerLowpolyModel),
-    catalogGroup: ['Scenografija', 'Zgrade'] },
+    catalogGroup: ['Scenografija', 'Građevine'] },
 ]

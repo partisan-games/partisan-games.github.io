@@ -13,7 +13,7 @@ export const keys = {
   run: { codes: [], lock: 'CapsLock', label: 'CapsLock' },
   jump: { codes: ['Space'], label: 'Space' },
   attack2: { codes: ['KeyC'], label: 'C' },
-  // each press crouches or stands up (owner, 2026-12-09)
+  // held, it keeps the character down (owner, 2026-12-10)
   crouch: { codes: ['ShiftLeft'], label: 'Left Shift' },
   special: { codes: ['KeyV'], label: 'V' },
   pause: { codes: ['Escape'], label: 'Esc' },

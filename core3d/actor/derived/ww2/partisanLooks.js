@@ -1,5 +1,5 @@
 import { description as basePartisan, partisanOutfits } from './Partisan.js'
-import { description as resistance } from './ResistanceFighter.js'
+import { description as resistance, workerCapPixelArt, workerPixelMaps, workerSlots } from './ResistanceFighter.js'
 import { description as soviet } from './SovietPartisan.js'
 import { dressNikoletinaNavy } from './nikoletinaLook.js'
 import { partisanMixed } from '/core/actor/uniforms.js'
@@ -34,17 +34,15 @@ export const riflemanModel = { ...soviet.model, ...size,
   animDict: Object.fromEntries(Object.entries(infantryWeapons).map(([name, weapon]) => [name, crouchAttackOf(weapon)])) }
 export const infantryBody = { animDict: basePartisan.animDict, body: basePartisan.body }
 // Material slots in the original soldier FBXs keep fabric, equipment and faces separate.
-const shirt = 'mat_15-27374EA0.jpg', trousers = 'mat_9-27375500.jpg', face = 'mat_12-27374460.jpg'
-const cap = 'mat_11-27373E00.jpg'
+const { shirt, trousers, face, cap, nape } = workerSlots
 const wool = 'resistance-fighter/brown-wool-shirt.jpg', moustache = 'resistance-fighter/partisan-moustache.jpg'
 const uniform = name => ({ ...partisanMixed, name })
-const nape = 'mat_14-color_0.467440-0.467440-0.467440.jpg'
 /**
  * The looks of the worker's cap, the cap item's and his variations', by name (owner, 2026-12-06): a picture in `pixel`
  * art, a colour (`swatch`), or his own.
  */
 export const workerCaps = {
-  'pixel-art': { name: 'Pixel art', pixel: 'resistance-fighter/worker-cap-star/pixel-art.webp' },
+  'pixel-art': { name: 'Pixel art', pixel: workerCapPixelArt },
   'pixel-prazna': { name: 'Pixel prazna', pixel: 'resistance-fighter/brka-pixel-art/cap.webp' },
   osnovna: { name: 'Osnovna' },
   braon: { name: 'Braon', swatch: 0xa18b65 },
@@ -57,12 +55,6 @@ function inWorkerCap(look) {
   const pixelMaps = look.pixelMaps && { ...look.pixelMaps, ...pixel && { [cap]: pixel } }
   return { ...look, model: resistanceFighterModel, ...pixelMaps && { pixelMaps, dress: pixelDress(pixelMaps) },
     ...swatch !== undefined && { outfit: { ...look.outfit, [cap]: swatch } } }
-}
-// the worker's own clothes in pixel art, his face chosen apart (owner, 2026-12-03)
-const workerPixelMaps = {
-  [nape]: 'resistance-fighter/crni-pixel-art/nape.webp',
-  [shirt]: 'resistance-fighter/crni-pixel-art/shirt.webp',
-  [trousers]: 'resistance-fighter/crni-pixel-art/trousers.webp',
 }
 // the worker's brown shirt and dark trousers in pixel art, his face chosen apart
 const brownPixelMaps = {

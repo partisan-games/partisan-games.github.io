@@ -12,6 +12,7 @@ import GameSession from '/core/runtime/GameSession.js'
 import { createPageElements } from './helpers/dom.js'
 import seesAtEyeHeight from '/scenes/rajlovac/seesAtEyeHeight.js'
 import Comrade from '/scenes/rajlovac/Comrade.js'
+import Sortie from '/scenes/rajlovac/Sortie.js'
 import worldQueries from '/core3d/actor/characters/worldQueries.js'
 import { texts } from '/scenes/texts.js'
 
@@ -27,7 +28,11 @@ async function mission(t) {
   const { default: BuildingModel } = await import('/core3d/actor/buildings/BuildingModel.js')
   await import('/core3d/Particles.js')
   const messages = [], outcomes = [], audioEvents = [], preloads = []
+  const siren = { plays: 0, play() {
+    this.plays++
+  } }
   const game = Object.assign(Object.create(RajlovacScene.prototype), {
+    siren: { sounds: [siren] },
     scene: new Scene(),
     world: new World(),
     session: new GameSession(),
@@ -128,7 +133,7 @@ async function mission(t) {
   }
   t.after(game.close)
   return {
-    game, messages, outcomes, audioEvents, preloads, reinforcements,
+    game, messages, outcomes, audioEvents, preloads, reinforcements, siren,
     get inputEnded() {
       return inputEnded
     },
@@ -231,8 +236,8 @@ test('holding the Molotov control repeats throws until released', async t => {
   assert.equal(game.molotovs, 32)
 })
 
-test('the first gunshot turns the searchlights to it and sends alerted guards running', async t => {
-  const { game } = await mission(t)
+test('the first gunshot sounds the siren, turns the searchlights to it and sends alerted guards running', async t => {
+  const { game, siren } = await mission(t)
   const guard = new Character({ x: 90, reach: 120, actions: { attack: .3 }, targets: [game.player] })
   const controller = new CharacterAI(guard, { target: game.player, way: 'wander', sight: 12, random: () => .5 })
   const light = { position: new Vector3(30, 8, 0), target: { position: new Vector3() }, intensity: 0 }
@@ -246,6 +251,7 @@ test('the first gunshot turns the searchlights to it and sends alerted guards ru
   for (let i = 0; i < 300; i++) game.update(1 / 30)
 
   assert.equal(game.alarmed, true)
+  assert.equal(siren.plays, 1)
   assert.equal(light.intensity, 2400)
   assert.ok(Math.hypot(light.target.position.x - 60, light.target.position.z - 10) < 16, 'the beam searches where the shot came from')
   assert.equal(guard.reach, 80)
@@ -400,12 +406,18 @@ test('after the alarm comrades fire at a guard they see, else each burns an airc
   assert.deepEqual(near.body.attacks, ['throw'])
   assert.equal(far.body.faced, planes[1], 'the second takes the plane nobody has taken')
   assert.equal(far.body.steering.running, true)
+  assert.equal(far.body.crouched, false, 'he runs upright to his plane')
 
   const guard = { x: 5, z: -20, alive: true }
   const fighter = raidOf({ alarmed: true, aircraft: planes, enemies: [guard] })
   fighter.raider.update()
-  assert.deepEqual(fighter.body.attacks, ['attack'])
+  assert.deepEqual(fighter.body.attacks, ['attack'], 'he kills the guard in view before going for a plane')
   assert.equal(fighter.body.faced, guard)
+  assert.equal(fighter.body.crouched, true, 'he fires crouched, hidden as much as he can')
+  guard.alive = false
+  fighter.raider.update()
+  assert.equal(fighter.body.crouched, false, 'with none left in view he gets up')
+  assert.equal(fighter.body.faced, planes[0], 'and goes for a plane')
 })
 
 test('alerted guards go after the nearest living partisan, and a comrade\'s Molotov burns the aircraft', async t => {
@@ -450,4 +462,84 @@ test('the company starts together: the field keeps each comrade where he starts,
     comrade.keepInBounds()
     assert.deepEqual({ x: comrade.x, z: comrade.z }, { x, z })
   }
+})
+
+test('the way from the maize to the nearest plane passes every sentry beyond the distance he sees in the dark', async() => {
+  const { playerStart, sentryPosts, difficulty } = await import('/scenes/rajlovac/Main.js')
+  const { parkedAircraft } = await import('/scenes/rajlovac/aircraftLayout.js')
+  const away = (a, b) => Math.hypot(a.x - b.x, a.z - b.z)
+  const plane = parkedAircraft.reduce((nearest, one) => away(one, playerStart) < away(nearest, playerStart) ? one : nearest)
+  for (let step = 0; step <= 100; step++) {
+    const at = { x: playerStart.x + (plane.x - playerStart.x) * step / 100, z: playerStart.z + (plane.z - playerStart.z) * step / 100 }
+    for (const post of sentryPosts) assert.ok(away(at, post) > difficulty.guardSight * 1.5, `a sentry ${away(at, post).toFixed(1)} m off the way`)
+  }
+})
+
+test('a sandbag stretch stands on the ground of its spot, its whole height above it', async t => {
+  const { readFile } = await import('node:fs/promises')
+  const { ImageBitmapLoader } = await import('three')
+  const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js')
+  const { requestModels } = await import('/core3d/assets/models.js')
+  const { models } = await import('/core3d/actor/buildings/Barricade.js')
+  const { placedBarricade, barricadePositions } = await import('/scenes/rajlovac/Main.js')
+  t.mock.method(ImageBitmapLoader.prototype, 'load', (url, onLoad) => {
+    queueMicrotask(() => onLoad({ width: 64, height: 64 }))
+    return {}
+  })
+  t.mock.method(GLTFLoader.prototype, 'loadAsync', async url => {
+    const bytes = await readFile(url.slice(1))
+    return new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
+  })
+  await requestModels(models)
+  const ground = 3
+  const mesh = placedBarricade(barricadePositions[0], () => ground)
+  mesh.updateMatrixWorld(true)
+  const { height } = mesh.geometry.parameters
+  assert.equal(mesh.position.y - height / 2, ground, 'the box stands on the ground, not half sunk into it')
+  const bags = new Box3().setFromObject(mesh.children[0])
+  assert.ok(bags.max.y - ground > 1.2, `the sandbags rise ${(bags.max.y - ground).toFixed(2)} m above the ground`)
+})
+
+test('a bunker man roused runs his way out, then fights as a guard', () => {
+  const body = new Character({ x: 0, z: 0 })
+  Object.assign(body, { groundAt: () => 0, isBlocked: () => false, obstacleAt: () => Infinity })
+  const controller = new CharacterAI(body, { target: null })
+  let out = 0
+  const sortie = new Sortie(controller, { way: [{ x: 3, z: 0 }, { x: 3, z: 4 }], onDone: () => out++ })
+  for (let i = 0; i < 30 * 10 && !sortie.done; i++) {
+    sortie.update(1 / 30)
+    body.update(1 / 30)
+  }
+  assert.equal(out, 1, 'he is out')
+  assert.ok(Math.hypot(body.x - 3, body.z - 4) < 1, `at the end of his way, ${body.x.toFixed(1)}, ${body.z.toFixed(1)}`)
+})
+
+test('the bunker garrison waits under the roof and runs out by a way no wall stands in', async t => {
+  const { readFile } = await import('node:fs/promises')
+  const realFetch = globalThis.fetch
+  t.mock.method(globalThis, 'fetch', async(request, ...rest) => {
+    const url = new URL(request.url ?? String(request), 'http://localhost/')
+    if (url.hostname !== 'localhost') return realFetch(request, ...rest)
+    return new Response(await readFile(decodeURIComponent(url.pathname.slice(1))))
+  })
+  t.mock.method(TextureLoader.prototype, 'loadAsync', async() => new Texture())
+  const { loadModel } = await import('/core3d/loaders.js')
+  const { bunkerGarrison } = await import('/scenes/rajlovac/Main.js')
+  const bunker = await loadModel({ file: 'building/bunker.fbx', size: 3, texture: 'terrain/concrete.jpg' })
+  bunker.rotation.y = -Math.PI / 2
+  bunker.updateMatrixWorld(true)
+  const raycaster = new Raycaster()
+  const hit = (from, way) => {
+    raycaster.set(new Vector3(from.x, 1.2, from.z), new Vector3(way.x, way.y ?? 0, way.z).normalize())
+    raycaster.far = way.far ?? Infinity
+    return raycaster.intersectObject(bunker, true).length > 0
+  }
+  const { men, way } = bunkerGarrison
+  for (const man of men) {
+    assert.ok(hit(man, { x: 0, y: 1, z: 0 }), `the man at ${man.x}, ${man.z} is under the roof`)
+    for (const [from, to] of [man, ...way].slice(1).map((point, i) => [[man, ...way][i], point]))
+      assert.ok(!hit(from, { x: to.x - from.x, z: to.z - from.z, far: Math.hypot(to.x - from.x, to.z - from.z) }),
+        `nothing stands between ${from.x}, ${from.z} and ${to.x}, ${to.z}`)
+  }
+  assert.ok(!hit(way.at(-1), { x: 0, y: 1, z: 0 }), 'the way ends out in the open')
 })

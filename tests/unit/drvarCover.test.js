@@ -42,8 +42,6 @@ test('crouching keeps feet on the ground, slows movement, and uses a real stone 
   assert.equal(seen(), true)
   held = true
   walk.update(.25)
-  held = false
-  walk.update(.25)
   player.followPosture(.25)
   assert.equal(player.crouched, true)
   assert.ok(Math.abs(player.feet) < 1e-6)
@@ -65,10 +63,8 @@ test('crouching keeps feet on the ground, slows movement, and uses a real stone 
   rifle.wait = rifle.reload
   const trigger = new TriggerKeys(player, input, rifle)
   for (const manual of [false, true, false]) {
-    // a press of crouch gets him up or down
-    held = player.crouched !== manual
-    walk.update(.25)
-    held = false
+    // a held crouch keeps him down, a free one gets him up
+    held = manual
     walk.update(.25)
     player.followPosture(.25)
     trigger.update(.25)

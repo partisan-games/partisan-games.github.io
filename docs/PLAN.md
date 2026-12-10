@@ -10,7 +10,7 @@ Trajni spisak otvorenih poslova i ideja, bez istorije: urađena stavka se briše
 | 2 | [EN-02](#en-02) | Modeli ostalih 3D igara iznad 5 MB učitavaju se po potrebi, i na sporoj vezi | Claude | 📋 TODO |
 | 3 | [CK-08](#ck-08) | Provera stanja arhitekture i tehničkog duga | Claude | 📋 TODO |
 | 4 | [AR-48](#ar-48) | Oznake kao dodaci koje vlasnik postavlja u katalogu, za vozila, avione i likove | Claude | 📋 TODO |
-| 5 | [AR-49](#ar-49) | Uniforme Luftwaffe i domobrana za 3D vojnike, prvo za Rajlovac | Claude | 📋 TODO |
+| 5 | [AR-50](#ar-50) | Novi art: slike igrača u prvom licu sa automatom i puškomitraljezom | Codex | 📋 TODO |
 | 6 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
 
 **Igre**
@@ -21,7 +21,6 @@ Trajni spisak otvorenih poslova i ideja, bez istorije: urađena stavka se briše
 | 2 | [IG-44](#ig-44) | Physics-vehicle | Lak teren, izbor terenskog vozila, pa poruka štabu pre isteka vremena | Claude | 📋 TODO |
 | 3 | [IG-43](#ig-43) | Spomenici | Virtuelni muzej na otvorenom: lak teren, raspored, novi spomenici, kretanje i pasoš posetioca | Claude | 📋 TODO |
 | 4 | [IG-56](#ig-56) | Ratweek | Jasan cilj, bodovanje i uputstvo igraču | Claude | 🔄 In progress |
-| 5 | [IG-58](#ig-58) | Rajlovac | Prvo lice | Claude | 📋 TODO |
 
 Redosled: prvo ono od čega drugo zavisi ili što menja iste fajlove, da se svaki fajl obradi jednim prolazom; zatim, među nezavisnim, ono što donosi više za manje rada. Olakšani modeli idu pre sabijanja i učitavanja po potrebi, lica pre raspodele po nivoima, a bot na kraju, kad su igre gotove. Stavka koja čeka vlasnika ne zaustavlja ostale. Odloženo ide na dno spiska (vlasnik).
 
@@ -31,14 +30,14 @@ Redosled: prvo ono od čega drugo zavisi ili što menja iste fajlove, da se svak
 <a id="en-03"></a>
 ### EN-03 · Brže učitavanje 3D scena
 
-Sve 3D scene se predugo učitavaju, a na sporoj vezi igrač odustaje pre Starta. Cilj: svaka igra pre Starta učitava najviše 5 MB, a sve preko toga dinamički, u igri. Nijedan lik nema više od 10.000 trouglova, a cilj je i manje. Nijedan kadar ne sme da crta više od 100.000 trouglova odjednom, bar na mobilnim uređajima. Modele po potrebi vodi [EN-02](#en-02). [Crveni krst](../scenes/crveni-krst/Main.js) se ne optimizuje ni ovde ni u EN-02 (vlasnik).
+Sve 3D scene se predugo učitavaju, a na sporoj vezi igrač odustaje pre Starta. Cilj: svaka igra pre Starta učitava najviše 5 MB, a sve preko toga dinamički, u igri. Nijedan lik nema više od 10.000 trouglova, a cilj je i manje. Nijedan kadar ne sme da crta više od 100.000 trouglova odjednom, bar na mobilnim uređajima. Modele po potrebi vodi [EN-02](#en-02).
 
 Izmereno stanje po scenama, proverene mere i ono što se ne isplati su u [OPTIMIZACIJA](OPTIMIZACIJA.md#izmereno-u-scenama); svaka mera se meri pre i posle.
 
 **Crtanje**, od najtežeg kadra:
 
 - [ ] Claude: tehnike za daleke modele koje industrija koristi, uz 2D u 3D (vlasnik), popisane su i ocenjene u [Daleki modeli](OPTIMIZACIJA.md#daleki-modeli); ostaje da se za svaku primenjenu izmeri dobitak u trouglovima i uporede snimci, a mere upišu tamo. Stavke ispod su njeni prvi slučajevi.
-- [ ] Claude: daleki likovi kao 2D slike okrenute ka kameri, kao padobranci u [Drvaru](../core3d/actor/soldiers/ParachutistSprite.js), a 3D model tek izbliza; slike se ne crtaju ručno, nego snimaju iz samog 3D modela iz nekoliko uglova, a prikazuje se ona najbliža uglu pod kojim ga igrač gleda (vlasnik); može biti najveća ušteda u scenama sa mnogo ljudi.
+- [ ] Claude: daleki likovi kao 2D slike okrenute ka kameri, kao padobranci u [Drvaru](../core3d/actor/soldiers/ParachutistSprite.js), a 3D model tek izbliza; slike se ne crtaju ručno, nego snimaju iz samog 3D modela iz nekoliko uglova, a prikazuje se ona najbliža uglu pod kojim ga igrač gleda; može biti najveća ušteda u scenama sa mnogo ljudi.
 - [ ] Tereni Spomenika i Physics-vehicle vode se u njihovim stavkama ([IG-43](#ig-43), [IG-44](#ig-44)).
 - [ ] Claude: `THREE.LOD` za daleke zgrade, vozila i avione gde kadar i dalje prelazi 100.000 trouglova, sa prostijim modelom ili slikom u daljini.
 
@@ -82,14 +81,10 @@ Ukupno 3,5 do 4 dana; koraci idu redom, jer svaki koristi prethodni.
 
 **Rizici.** `DecalGeometry` pri učitavanju preseca sve trouglove dela: na modelu do 10.000 trouglova to je trenutak, ali se meri na najtežem modelu; ako je sporo, mreža oznaka se čuva posle prvog pravljenja i deli između primeraka istog modela.
 
-<a id="ar-49"></a>
-### AR-49 · Uniforme Luftwaffe i domobrana
+<a id="ar-50"></a>
+### AR-50 · Novi art
 
-Posada i straža aerodroma u [Rajlovcu](#ig-58) su do tada obični nemački vojnici (vlasnik). Kroj, oprema i oznake po [pravilu istorijskih oznaka](ART.md), iz fotografije ili izvornog priručnika.
-
-- [ ] Claude: Luftwaffe, posada i straža aerodroma, kao varijacija postojećeg nemačkog vojnika u katalogu.
-- [ ] Claude: domobrani (NDH), kao varijacija ili sopstveni lik u katalogu.
-- [ ] Claude: kad vlasnik odobri obe u katalogu, Rajlovac ih dobija.
+- [ ] Codex: slike igrača u prvom licu sa automatom (MP 40) i sa puškomitraljezom, po uzoru na sadašnju sliku sa puškom [savo.png](../assets/images/ui/savo.png), prvo za [Rajlovac](../scenes/rajlovac/Main.js); savo.png je crtao alat za slike koji Claude Code nema.
 
 <a id="tz-01"></a>
 ### TZ-01 · Merenje težine nivoa botom
@@ -165,15 +160,6 @@ Urađeno po odlukama u [IGRE](../scenes/ratweek/README.md#operation-ratweek); os
 - [ ] Claude: provera u igri (na vlasnikov znak): izgled tla, tunela i oznake poena, i da li je voz u bekstvu stigljiv.
 - [ ] Claude: završna animacija pobede (vlasnik): bombarder se okreće i odlazi ka bazi, a kamera ga snima iz različitih uglova, uz poruku da je misija uspešno obavljena i da se vraća u bazu; tekst ide u [texts.js](../scenes/texts.js) i vlasnik ga odobrava.
 - [ ] Gotovo kad: vlasnik odigra let i potvrdi cilj, težinu i izgled.
-
-<a id="ig-58"></a>
-### IG-58 · Rajlovac: nalazi iz odigrane misije
-
-Agent je odigrao [Rajlovac](../scenes/rajlovac/Main.js) po novoj priči: igrač koji juriša bez skrivanja, sa ljudskom nepreciznošću nišana, pobeđuje 5 od 6 puta za oko 2 minuta, često sa 40 od 100 zdravlja; pojačanje (posle 4 minuta) tada ne stigne.
-
-- [ ] Claude: prvo lice (vlasnik, testiranje): ruke i MP 40 iz 3D modela, kao u Crvenom krstu, izgledali su veoma loše za oba lika, a za partizanku lošije; vraćena je stara slika puške dok se to ne reši, a 3D prikaz čeka u [FighterAvatar.js](../scenes/rajlovac/FighterAvatar.js). Dok traje stara slika, izbor partizan/partizanka ne menja ništa vidljivo.
-- [ ] Vlasnik: slike igrača u prvom licu sa automatom (MP 40) i sa puškomitraljezom, po uzoru na sadašnju sliku sa puškom [savo.png](../assets/images/ui/savo.png); savo.png je crtao alat za slike koji Claude Code nema.
-- [ ] Gotovo kad: agent ponovo odigra misiju i sve stavke su rešene.
 
 ## Ideje za kasnije
 

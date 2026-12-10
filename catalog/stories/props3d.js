@@ -39,15 +39,15 @@ import turretKeys, { turretsOf } from '../turretKeys.js'
 
 /** The props of a camp, each with its group by what it is, so any game can take the same one. */
 const camp = [
-  ['storehouse', 'Zidana zgrada', 'Zgrade'],
-  ['watchtower', 'Stražarska kula', 'Zgrade'],
+  ['storehouse', 'Zidana zgrada', 'Građevine'],
+  ['watchtower', 'Stražarska kula', 'Građevine'],
   ['fence-straight', 'Žičana ograda', 'Ograde i kapije'],
   ['fence-corner', 'Ugao ograde', 'Ograde i kapije'],
   ['fence-terminal', 'Stub ograde', 'Ograde i kapije'],
   ['gate', 'Kapija', 'Ograde i kapije'],
   ['timber-screen', 'Drveni zaklon', 'Zakloni'],
 ].map(([kind, name, group]) => ({
-  id: kind, name, game: gameTitles('crveni-krst'), block: campModule, stage: Stage3D,
+  id: kind, name, game: kind === 'watchtower' ? gameTitles('crveni-krst', 'rajlovac') : gameTitles('crveni-krst'), block: campModule, stage: Stage3D,
   catalogGroup: ['Scenografija', group],
   create: async stage => {
     const block = await campModule.createCampProp(kind)
@@ -58,7 +58,7 @@ const camp = [
 
 const church = {
   id: 'drvar-crkva', name: 'Crkva', game: gameTitles('drvar'), block: churchModule, stage: Stage3D,
-  catalogGroup: ['Scenografija', 'Zgrade'],
+  catalogGroup: ['Scenografija', 'Građevine'],
   create: async stage => {
     await requestModels(churchModule.models)
     const block = new Church()

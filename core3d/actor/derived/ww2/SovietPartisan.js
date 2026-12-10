@@ -2,6 +2,7 @@ import { mg42 as plainMg42 } from '/core3d/actor/weaponModels.js'
 import armedWith from '/core3d/actor/characters/armedWith.js'
 import { modelsOf } from '/core3d/actor/characters/withClips.js'
 import dressNikoletina from './nikoletinaLook.js'
+import pixelOutfit from '/core3d/actor/characters/pixelOutfit.js'
 
 const animDict = { hit: 'Hit Reaction', dead: 'Dying' }
 
@@ -25,8 +26,22 @@ export const machineGunShift = { aside: .032, yaw: -16 * degree }
 
 const mg42 = { ...plainMg42, hold: { ...plainMg42.hold, shift: machineGunShift } }
 
-/** How it looks, sounds and acts, for a character made of a body and its model. */
-export const description = armedWith(nikoletina, mg42)
+/**
+ * Nikoletina's looks, the first his default: what the games show and the catalogue shows first (owner, 2026-12-10).
+ * Each is his pixel art over his own wool, whose cut the pictures follow.
+ */
+export const looks = [
+  { id: 'siva-pixel-art', name: 'Siva · Pixel art', dress: pixelOutfit({ TexMap: 'soviet-partisan/nikoletina-grey-pixel-art.webp' },
+    { untinted: true, shape: dressNikoletina }) },
+  { id: 'pixel-art', name: 'Pixel art', dress: pixelOutfit({ TexMap: 'soviet-partisan/nikoletina-pixel-art-clean.webp' },
+    { untinted: true, shape: dressNikoletina }) },
+]
+
+/**
+ * How it looks, sounds and acts, for a character made of a body and its model; the Chetnik gunner made on him takes
+ * `nikoletina`, in his own wool.
+ */
+export const description = armedWith({ ...nikoletina, dress: looks[0].dress }, mg42)
 
 /** What to load; a game awaits requestModels(models) before it creates one of these. */
 export const models = modelsOf([description])

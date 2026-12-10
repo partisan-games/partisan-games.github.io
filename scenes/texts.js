@@ -85,9 +85,9 @@ export const texts = {
   rajlovac: {
     report: 'Rajlovac Airfield near Sarajevo, night of 10–11 August 1943\n\nThe 1st Krajina Proletarian Brigade strikes the main German and NDH air base in Bosnia. The garrison has been warned. Burn the parked planes with Molotov cocktails and withdraw.',
     intro: 'Destroy all enemy aircraft.',
-    fighters: { partisan: 'Partisan' },
     victory: 'All enemy planes were destroyed.',
     withdraw: 'Withdraw to the maize by the road!',
+    aircraftLeft: 'Aircraft left',
     defeat: 'You are dead.',
     reinforcements: 'Troops from Sarajevo are coming!',
   },

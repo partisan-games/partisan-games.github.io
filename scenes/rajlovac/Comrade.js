@@ -5,8 +5,8 @@ const distance = (a, b) => Math.hypot(a.x - b.x, a.z - b.z)
 
 /**
  * A partisan of the raid. Before the `alarmed()` he follows the `leader` unseen, `gap` metres behind, crouching as the
- * leader does. After it he fires at the nearest living one of `enemies` in his reach that `sees(from, to)` finds in
- * view; with none, he runs to the nearest standing one of `aircraft` that no other comrade has taken in `claims`, a
+ * leader does. After it he first fires at the nearest living one of `enemies` in his reach that `sees(from, to)` finds in
+ * view, crouched, to be hidden as much as he can (owner); only with none in view he gets up and runs to the nearest standing one of `aircraft` that no other comrade has taken in `claims`, a
  * map of each one's body to his aircraft, and throws his `hand`'s Molotov at it; once none stands he follows the
  * leader again.
  */
@@ -19,8 +19,9 @@ export default class Comrade {
     const { body } = this
     if (body.dead) return this.claims.delete(this.body)
     const raiding = this.alarmed()
-    if ('crouched' in body) body.crouched = !raiding && this.leader.crouched
-    body.steer((raiding && (this.fight() ?? this.raid())) || this.follow())
+    const steering = raiding && (this.fight() ?? this.raid())
+    if ('crouched' in body) body.crouched = raiding ? this.fighting : this.leader.crouched
+    body.steer(steering || this.follow())
   }
 
   follow() {
@@ -30,9 +31,10 @@ export default class Comrade {
     return { ahead: 1, running: distance(body, leader) > this.gap * 3 }
   }
 
-  /** Fires at the nearest enemy he sees in reach, standing to aim; null with none. */
+  /** Fires at the nearest enemy he sees in reach, holding still to aim; null with none. */
   fight() {
     const { body } = this
+    this.fighting = false
     if (body.swing?.kind === 'throw') return { ahead: 0 }
     let target = null, nearest = body.reach
     for (const enemy of this.enemies) {
@@ -40,6 +42,7 @@ export default class Comrade {
       if (enemy.alive && away < nearest && this.sees(body, enemy)) [target, nearest] = [enemy, away]
     }
     if (!target) return null
+    this.fighting = true
     body.face(target)
     body.attack()
     return { ahead: 0 }

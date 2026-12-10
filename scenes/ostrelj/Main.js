@@ -19,6 +19,8 @@ import { bareHandClips } from '/core3d/actor/characters/armedWith.js'
 import { learnClip, requestClip } from '/core3d/actor/characters/laterClips.js'
 import dressFighter from '/core3d/actor/characters/dressFighter.js'
 import { description as partisan } from '/core3d/actor/derived/ww2/Partisan.js'
+import dressSutjeska from '/core3d/actor/derived/ww2/sutjeskaLook.js'
+import dressNikoletina from '/core3d/actor/derived/ww2/nikoletinaLook.js'
 import { description as resistanceFighter } from '/core3d/actor/derived/ww2/ResistanceFighter.js'
 import { description as partisanLowpoly } from '/core3d/actor/derived/ww2/PartisanLowpoly.js'
 import { description as sovietPartisan } from '/core3d/actor/derived/ww2/SovietPartisan.js'
@@ -268,8 +270,9 @@ const fromStart = description => {
  * it down. A `woman` of the Partisans, a fifth to a quarter of them (owner, 2026-12-02), is in her own clothes, with
  * her own gun.
  */
-const figures = new Map([partisan, resistanceFighter, partisanLowpoly, sovietPartisan].map(description =>
-  [description.model.file, fromStart(description)]))
+// every man wears a look of `variants`, over his model's own clothes, not his default look
+const figures = new Map([[partisan, dressSutjeska], [resistanceFighter], [partisanLowpoly], [sovietPartisan, dressNikoletina]]
+  .map(([description, dress]) => [description.model.file, fromStart({ ...description, dress })]))
 const women = Object.fromEntries(Object.entries({ danica, jela, mira, zora }).map(([name, { description }]) =>
   [name, fromStart(description)]))
 const shownBy = ({ look, woman }) => woman ? women[woman] : figures.get(variants[look].model.file)

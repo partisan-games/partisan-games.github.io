@@ -1,6 +1,6 @@
 # Kanister
 
-Za aerodrom u [Rajlovcu](../../../../../docs/PLAN.md#ig-58); u katalogu kao [Airfield](../../../../../core3d/actor/buildings/Airfield.js).
+Za aerodrom u [Rajlovcu](../../../../../scenes/rajlovac/README.md); u katalogu kao [Airfield](../../../../../core3d/actor/buildings/Airfield.js).
 
 - Izvor: [Sketchfab](https://sketchfab.com/3d-models/none-19034904ad4547259e26d6ff58753d86).
 - 137 trouglova, 15 KB (izvor 39 KB). Visina 0,47 m, kao pravi kanister od 20 l.

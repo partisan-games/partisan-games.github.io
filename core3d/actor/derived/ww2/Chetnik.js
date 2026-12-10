@@ -4,7 +4,8 @@ import untintedPixelDress from '/core3d/actor/characters/untintedPixelDress.js'
 const model = { ...partisan.model, file: 'cetnik/model.fbx' }
 
 export const models = [model, partisan.twoHandedWeapon]
-export const description = { ...partisan, model }
+// Sava's body and gun on the Chetnik's model, in the Chetnik's own clothes
+export const description = { ...partisan, model, dress: undefined }
 
 /**
  * His faces besides his own, younger and leaner, drawn over the skin of his face, on any of his clothes; a level gives

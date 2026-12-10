@@ -268,12 +268,12 @@ export default class DrvarScene extends Scene3D {
       readiness: () => this.trigger.firearm.readiness }))
   }
 
-  /** `figure` dressed as it is, and then in the game's `look` of it, if it has one. */
+  /** `figure` in its default look, or in the game's `look` of it in its place, on its model's own clothes. */
   dressedAs(figure, look) {
+    if (!look) return figure
     return { ...figure, dress: mesh => {
-      figure.dress?.(mesh)
-      if (look) dressFighter(mesh, look.outfit, this.outfits, look.hatColor)
-      look?.dress?.(mesh)
+      dressFighter(mesh, look.outfit, this.outfits, look.hatColor)
+      look.dress?.(mesh)
     } }
   }
 

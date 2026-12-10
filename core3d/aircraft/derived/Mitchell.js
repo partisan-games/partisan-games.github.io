@@ -1,5 +1,6 @@
 import modelStatistics from '/data/modelStatistics.json' with { type: 'json' }
 import { modelPerformance } from '/core/gameplay/modelPerformance.js'
+import { mitchellLooks } from '/core3d/actor/aircraft/bomberLooks.js'
 
 // the model has its nose along x; turned, it faces ahead, as the game flies it; its height, with its propeller discs,
 // makes its wingspan 0.585 of the real one, as Liberator.js's
@@ -24,3 +25,10 @@ const turrets = [{ ahead: .5, above: 0 }, { ahead: -.09, above: .18 }, { ahead: 
 
 /** How it looks, for a warplane made of a body and its model, and what it really was: a North American B-25 Mitchell. */
 export const description = { model: body, discPropellers, physical: modelStatistics['b-25'], performance: modelPerformance['b-25'], turrets }
+
+/**
+ * Its looks, the first its default: what the game flies and the catalogue shows first (owner, 2026-12-10); `paint`
+ * readies a mesh for them and gives back how to put one on.
+ */
+export const looks = [{ id: 'pixel-art', name: 'Pixel art', value: true }, { id: 'original', name: 'Osnovna' }]
+export const paint = mitchellLooks

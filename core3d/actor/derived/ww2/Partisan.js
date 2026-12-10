@@ -1,7 +1,7 @@
 import { rifle } from '/core3d/actor/weaponModels.js'
 import { withGrenades } from '/core3d/actor/characters/armedWith.js'
-import dressSutjeska from './sutjeskaLook.js'
 import pixelDress from '/core3d/actor/characters/pixelDress.js'
+import pixelOutfit from '/core3d/actor/characters/pixelOutfit.js'
 
 export { partisanOutfits } from './sutjeskaLook.js'
 
@@ -22,7 +22,16 @@ export const animDict = {
 }
 
 export const partisanModel = { file: 'partisan/model.fbx', angle: Math.PI, prefix: 'character/soldier/', size: 1.8 }
-export const partisanTraits = { attackSound: 'rifle.mp3', body: { reach: 50 }, dress: dressSutjeska }
+/**
+ * Koča's own looks, the first his default: what the games show and the catalogue shows first (owner, 2026-12-10).
+ * The catalogue adds the partisan looks of `partisanLooks` after them.
+ */
+export const looks = [{ id: 'pixel-art', name: 'Pixel art', dress: pixelOutfit({
+  '_1___Default': 'partisan/sutjeska-pixel-art/uniform.webp',
+  Tex_0534_0_dds: 'partisan/sutjeska-pixel-art/face.webp',
+  Tex_0532_0_dds: 'partisan/sutjeska-pixel-art/eyes.webp',
+}) }]
+export const partisanTraits = { attackSound: 'rifle.mp3', body: { reach: 50 }, dress: looks[0].dress }
 const meshModel = { ...partisanModel, animDict }
 
 /** What to load; a game awaits requestModels(models) before it creates one of these. */

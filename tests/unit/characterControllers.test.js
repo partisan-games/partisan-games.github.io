@@ -30,24 +30,25 @@ test('a character made crouched is down at once, its feet on the ground', () => 
   assert.ok(Math.abs(body.feet) < 1e-9)
 })
 
-test('a press of crouch crouches a character and the next gets it up, the key let go between them', () => {
-  const input = {}
+test('a character crouches while crouch is held and gets up when it is let go', () => {
+  const input = { crouch: true }
   const body = new Character({ crouch: true })
   const walk = new WalkKeys(body, input)
-  const press = () => {
-    input.crouch = true
-    walk.update(1 / 30)
-    walk.update(1 / 30)
-    input.crouch = false
-    walk.update(1 / 30)
-  }
-  press()
-  assert.equal(body.crouched, true, 'it stays crouched after the key is let go')
+  walk.update(1 / 30)
+  assert.equal(body.crouched, true)
   input.up = true
   play(.5, [walk], [body])
-  assert.equal(body.crouched, true, 'and walks crouched')
-  press()
+  assert.equal(body.crouched, true, 'it walks crouched while the key is held')
+  input.crouch = false
+  walk.update(1 / 30)
   assert.equal(body.crouched, false)
+})
+
+test('a free crouch key leaves a crouch another set', () => {
+  const body = new Character({ crouch: true, crouched: true })
+  const walk = new WalkKeys(body, {})
+  walk.update(1 / 30)
+  assert.equal(body.crouched, true)
 })
 
 test('keys walk, run, turn and side-step a character, jump it and swing the attack held', () => {

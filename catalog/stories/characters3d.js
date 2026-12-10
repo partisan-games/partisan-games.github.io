@@ -42,7 +42,6 @@ import * as naziOfficerModule from '/core3d/actor/derived/ww2/NaziOfficer.js'
 import * as partisanModule from '/core3d/actor/derived/ww2/Partisan.js'
 import * as sutjeskaModule from '/core3d/actor/derived/ww2/sutjeskaLook.js'
 import * as partisanLowpolyModule from '/core3d/actor/derived/ww2/PartisanLowpoly.js'
-import shapeSavoBlouse from '/core3d/actor/derived/ww2/savoBlouse.js'
 import * as resistanceFighterModule from '/core3d/actor/derived/ww2/ResistanceFighter.js'
 import * as partisanWomen from '/core3d/actor/derived/ww2/PartisanWomen.js'
 import { pixelArtMaps as vladoPixelArt, popVladoRecoloured } from '/core3d/actor/derived/ww2/PopVlado.js'
@@ -68,11 +67,8 @@ const kocaCamouflage = { ...kocaUniform, name: 'Maskirna bluza i braon pantalone
 const nikoletinaClothes = { ...partisanMixed, name: 'Maslinasta bluza, braon pantalone i partizanska kapa' }
 const workerClothes = { ...partisanMixed, name: 'Svetla radnička košulja, maslinaste pantalone i braon kapa' }
 const { mountMetalPipe, pipeSwingModel, smoothPipeSwing } = workerPipeModule
-const sutjeskaPixelMaps = {
-  '_1___Default': 'partisan/sutjeska-pixel-art/uniform.webp',
-  Tex_0534_0_dds: 'partisan/sutjeska-pixel-art/face.webp',
-  Tex_0532_0_dds: 'partisan/sutjeska-pixel-art/eyes.webp',
-}
+/** `look` of a character's own `looks`, which its module holds, as the catalogue shows it, in `uniform`. */
+const moduleLook = ({ id, name, dress }, uniform) => ({ id, name, uniform, value: { dress } })
 const pixelOutfitLook = (maps, { useMapColors = false, bothSides = false, shape } = {}) => ({ id: 'pixel-art', name: 'Pixel art', value: { dress(mesh, textures) {
   shape?.(mesh)
   dressFighter(mesh, maps, textures)
@@ -91,7 +87,7 @@ const pixelOutfitLook = (maps, { useMapColors = false, bothSides = false, shape 
     map.minFilter = NearestMipmapLinearFilter
   }
 } } })
-const sutjeskaPixelLook = { ...pixelOutfitLook(sutjeskaPixelMaps), uniform: kocaCamouflage }
+const sutjeskaPixelLook = moduleLook(partisanModule.looks[0], kocaCamouflage)
 /** A list of a soldier's faces, `choices`, to wear on any of his looks. */
 const faceOption = choices => ({ id: 'face', name: 'Lice', choices })
 /** Koča's faces, on any of his clothes (owner, 2026-12-03): his own, or his pixel art portrait of 1943. */
@@ -99,39 +95,21 @@ const kocaFaces = faceOption([
   { id: 'osnovno', name: 'Osnovno' },
   { id: 'portret-1943', name: 'Portret 1943', value: partisanModule.kocaPortrait },
 ])
-const savoPixelMaps = {
-  'army.green': 'partisan-lowpoly/savo-pixel-art/uniform.webp',
-  skin: 'partisan-lowpoly/savo-pixel-art/face.webp',
-  brown: 'partisan-lowpoly/savo-pixel-art/hair-and-leather.webp',
-  // the same trousers, with their folds, under either blouse
-  'navy.blue': 'partisan-lowpoly/savo-pixel-art/trousers-folds.webp',
-}
-/**
- * Sava's pixel art clothes, `clothes` the maps by material in place of his olive ones: his blouse closed at the back,
- * and his clothes seen from both sides, as his sleeves open in a step (owner, 2026-12-03).
- */
-const savaPixel = clothes => pixelOutfitLook({ ...savoPixelMaps, ...clothes },
-  { useMapColors: true, bothSides: true, shape: shapeSavoBlouse }).value
-const savoPixelLook = {
-  id: 'maslinasta', name: 'Maslinasta', uniform: { ...savaUniform, name: 'Maslinasta bluza, sivosmeđe pantalone i partizanska kapa' },
-  value: savaPixel({ 'army.green': 'partisan-lowpoly/savo-pixel-art/uniform-folds-back.webp' }),
-}
+const { savaPixel } = partisanLowpolyModule
+const [smbLook, olivePixelLook] = partisanLowpolyModule.looks
+const savoPixelLook = moduleLook(olivePixelLook, { ...savaUniform, name: 'Maslinasta bluza, sivosmeđe pantalone i partizanska kapa' })
 const brownSavoLook = {
   id: 'smedji', name: 'Braon',
   uniform: { ...savaUniform, name: 'Braon bluza, sivosmeđe pantalone i partizanska kapa' },
-  value: { ...savaPixel({ 'army.green': 'partisan-lowpoly/savo-pixel-art/uniform-brown-folds-back.webp' }),
+  value: { dress: savaPixel({ 'army.green': 'partisan-lowpoly/savo-pixel-art/uniform-brown-folds-back.webp' }),
     outfit: { avocado: variants.smedji.outfit.avocado } },
 }
-// his pixel art blouse in the project's SMB, of scripts/uniform_colors.py (owner, 2026-12-03)
-const smbSavoLook = {
-  id: 'smb', name: 'SMB', uniform: { ...savaUniform, name: 'SMB bluza, sivosmeđe pantalone i partizanska kapa' },
-  value: savaPixel({ 'army.green': 'partisan-lowpoly/savo-pixel-art/uniform-smb-back.webp' }),
-}
+const smbSavoLook = moduleLook(smbLook, { ...savaUniform, name: 'SMB bluza, sivosmeđe pantalone i partizanska kapa' })
 // his pixel art blouse, cap and trousers, with their folds, in the snow white of scripts/uniform_colors.py (owner,
 // 2026-12-03)
 const snowSavoLook = {
   id: 'snezna', name: 'Snežna', uniform: { ...savaUniform, name: 'Snežna uniforma: svetla bluza, pantalone i kapa iste boje' },
-  value: { ...savaPixel({ 'army.green': 'partisan-lowpoly/savo-pixel-art/uniform-snow-back.webp',
+  value: { dress: savaPixel({ 'army.green': 'partisan-lowpoly/savo-pixel-art/uniform-snow-back.webp',
     'navy.blue': 'partisan-lowpoly/savo-pixel-art/trousers-snow.webp' }), outfit: { avocado: variants.snezna.outfit.avocado } },
 }
 /** The partisan infantry looks by their clothes alone, as the gun is chosen apart from them. */
@@ -154,12 +132,9 @@ const offered = (pack, description) => ownFirst(pack, description.twoHandedWeapo
 /** `gun` of `weaponModels` as `description` holds it: by its own hold of it (`heldGuns`), or as its own gun, if either. */
 const heldBy = (description, gun) => [...description.heldGuns ?? [], description.twoHandedWeapon]
   .find(own => own?.file === gun.file) ?? gun
-const nikoletinaPixelLook = { ...pixelOutfitLook({ TexMap: 'soviet-partisan/nikoletina-pixel-art-clean.webp' },
-  { useMapColors: true, shape: nikoletinaModule.default }), uniform: nikoletinaClothes, block: nikoletinaModule }
+const nikoletinaPixelLook = { ...moduleLook(sovietPartisanModule.looks[1], nikoletinaClothes), block: nikoletinaModule }
 const nikoletinaGreyLook = {
-  ...pixelOutfitLook({ TexMap: 'soviet-partisan/nikoletina-grey-pixel-art.webp' },
-    { useMapColors: true, shape: nikoletinaModule.default }),
-  id: 'siva-pixel-art', name: 'Siva · Pixel art',
+  ...moduleLook(sovietPartisanModule.looks[0]),
   uniform: { ...partisanMixed, name: 'Siva vojnička bluza, tamne pantalone i siva kapa sa trobojkom i petokrakom',
     note: 'Boje i oznaka kape prema ilustraciji slovenačkog partizana 1942; postojeći kroj bluze i kape je sačuvan. Bez pripisivanja čina ili jedinice.',
     reference: { title: 'Siva partizanska odeća — ilustracija i opis oznaka', href: '../docs/references/ww2-yu/partizanske-uniforme/README.md' },

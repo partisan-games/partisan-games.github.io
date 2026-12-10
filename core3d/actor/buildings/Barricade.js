@@ -8,7 +8,8 @@ const size = { width: 2.92, depth: .94, height: 1.27 }
 
 /**
  * A stretch of sandbag barricade, `width` metres across a street, standing on the ground at its middle. Its mesh is an
- * unseen box of the wall's size, for a physics body that a tank can push; the drawn sandbags move with it.
+ * unseen box of the wall's size, for a physics body that a tank can push; the drawn sandbags move with it. Its y already
+ * lifts the box onto the ground: raise it by the ground height, never set it, or the sandbags sink by half.
  */
 export default class Barricade {
   static width = size.width

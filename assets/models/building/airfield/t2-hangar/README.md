@@ -1,6 +1,6 @@
 # Hangar sa krovom na dve vode
 
-Za aerodrom u [Rajlovcu](../../../../../docs/PLAN.md#ig-58); u katalogu kao [Airfield](../../../../../core3d/actor/buildings/Airfield.js).
+Za aerodrom u [Rajlovcu](../../../../../scenes/rajlovac/README.md); u katalogu kao [Airfield](../../../../../core3d/actor/buildings/Airfield.js).
 
 - Izvor: [Sketchfab](https://sketchfab.com/3d-models/none-a059de1574c84b0a8a2a00930782006f).
 - 656 trouglova, 75 KB (izvor 1640 KB). Materijal pretvoren iz spec/gloss u metal/rough, mat.

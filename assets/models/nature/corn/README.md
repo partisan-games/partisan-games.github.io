@@ -1,6 +1,6 @@
 # Kukuruz
 
-Stabljika kukuruza za kukuruzno polje na obali Bosne u [Rajlovcu](../../../../docs/PLAN.md#ig-58); u katalogu kao [Rural](../../../../core3d/actor/buildings/Rural.js).
+Stabljika kukuruza za kukuruzno polje na obali Bosne u [Rajlovcu](../../../../scenes/rajlovac/README.md); u katalogu kao [Rural](../../../../core3d/actor/buildings/Rural.js).
 
 - Izvor: [Corn old](https://sketchfab.com/3d-models/none-7e5ea415942a44b1b6de2e6c3bd05955) sa Sketchfab-a.
 - Slika je prebojena iz suve žute u zelenu, jer je kukuruz sredinom avgusta zelen (vlasnik), pa je prešla u boje temena: noću se tekstura ne vidi (vlasnik).

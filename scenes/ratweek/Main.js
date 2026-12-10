@@ -168,7 +168,7 @@ export default class WarplaneScene extends Scene3D {
   }
 
   async prepare(plane) {
-    const { models, description } = await import(`/core3d/aircraft/derived/${plane}.js`)
+    const { models, description, looks, paint } = await import(`/core3d/aircraft/derived/${plane}.js`)
     const [flashPicture] = await Promise.all([loadShotFlash(), requestModels([...models, ...fighterModels, ...landmarkModels])])
     this.flashPicture = flashPicture
     if (this.ui.ended) return
@@ -183,6 +183,12 @@ export default class WarplaneScene extends Scene3D {
     Object.assign(this, { groundAt, impactAt })
     const { body, model } = makeWarplane(description,
       { clock: this.session.clock, limit: mapSize * .25, groundAt, ordnance: ordnance.rocket, targets: this.buildings.map(({ body }) => body) }, { impactAt, smokesBelow: bomberSmokes })
+    // in its default look, the catalogue's first
+    if (paint) {
+      const setLook = await paint(model.mesh, this.session.scope)
+      if (this.ui.ended) return
+      setLook(looks[0].value)
+    }
     this.player = body
     this.guns = new GunTurrets({ plane: body, targets: this.fighters, clock: this.session.clock, turrets: description.turrets })
     this.add(this.guns, new ProjectilesModel(this.guns, { shotSound: 'aircraft-gun.mp3' }))

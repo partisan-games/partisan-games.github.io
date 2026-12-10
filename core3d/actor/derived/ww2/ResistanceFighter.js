@@ -1,4 +1,5 @@
 import { rifle } from '/core3d/actor/weaponModels.js'
+import pixelDress from '/core3d/actor/characters/pixelDress.js'
 const animDict = {
   idle: 'Rifle Idle',
   walk: 'Rifle Walk',
@@ -20,5 +21,24 @@ export const models = [meshModel, rifle]
  * How it looks, sounds and acts, for a character made of a body and its model. The shared clips were made on shorter
  * legs, so he would sink about 5 cm into the ground in them, but crouched, and less firing crouched or lying dead.
  */
+/** The materials of his clothes, face and cap in the model, which his looks dress. */
+export const workerSlots = { shirt: 'mat_15-27374EA0.jpg', trousers: 'mat_9-27375500.jpg', face: 'mat_12-27374460.jpg',
+  cap: 'mat_11-27373E00.jpg', nape: 'mat_14-color_0.467440-0.467440-0.467440.jpg' }
+const { shirt, trousers, cap, nape } = workerSlots
+// the worker's own clothes in pixel art, his face chosen apart (owner, 2026-12-03)
+export const workerPixelMaps = {
+  [nape]: 'resistance-fighter/crni-pixel-art/nape.webp',
+  [shirt]: 'resistance-fighter/crni-pixel-art/shirt.webp',
+  [trousers]: 'resistance-fighter/crni-pixel-art/trousers.webp',
+}
+/** His cap in pixel art, with its star. */
+export const workerCapPixelArt = 'resistance-fighter/worker-cap-star/pixel-art.webp'
+
+/**
+ * His default look, what the games show and the catalogue shows first (owner, 2026-12-10): his clothes and cap in pixel
+ * art. His other looks are the worker's of `partisanLooks`.
+ */
+export const looks = [{ id: 'plava', name: 'Pixel plava', dress: pixelDress({ ...workerPixelMaps, [cap]: workerCapPixelArt }) }]
+
 export const description = { firearm: 'mauserM24', model: meshModel, animDict, twoHandedWeapon: rifle, attackSound: 'rifle.mp3',
-  raise: .05, clipRaise: { crouch: 0, crouchAttack: .02, dead: .015 } }
+  raise: .05, clipRaise: { crouch: 0, crouchAttack: .02, dead: .015 }, dress: looks[0].dress }

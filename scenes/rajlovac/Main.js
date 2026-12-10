@@ -4,6 +4,8 @@ import { skyGradients } from '/core/constants.js'
 import { createMoon, hemLight } from '/core3d/light.js'
 import { createTexture } from '/core3d/helpers.js'
 import { fpsControls } from '/ui/Controls.js'
+import Sound from '/core/io/audio/SoundSource.js'
+import { currentStyleClasses } from '/ui/styles.js'
 import { icons, iconImages } from '/core/io/icons.js'
 import { assets, isTouchScreen } from '/config.js'
 import { loadModel } from '/core3d/loaders.js'
@@ -18,7 +20,6 @@ import { description as resistanceFighter } from '/core3d/actor/derived/ww2/Resi
 import { danica } from '/core3d/actor/derived/ww2/PartisanWomen.js'
 import { variants } from '/core3d/actor/derived/ww2/partisanLooks.js'
 import dressFighter from '/core3d/actor/characters/dressFighter.js'
-import customStartScreen, { fighterIds } from './startScreen.js'
 import withClips, { fighterClips, guardClips, modelsOf } from '/core3d/actor/characters/withClips.js'
 import { requestModels, loadedModel } from '/core3d/assets/models.js'
 import { createPlayerBox } from '/core3d/geometry/index.js'
@@ -42,9 +43,10 @@ import FirstPersonView from '/core3d/actor/characters/FirstPersonView.js'
 import BuildingModel from '/core3d/actor/buildings/BuildingModel.js'
 import { rurals } from '/core3d/actor/buildings/Rural.js'
 import Airfield, { airfieldThings } from '/core3d/actor/buildings/Airfield.js'
-import { towerLowpolyModel } from '/core3d/actor/buildings/buildingModels.js'
+import CampProp, { campModels } from '/core3d/actor/buildings/CampProp.js'
 import { warDebris } from '/core3d/actor/buildings/WarDebris.js'
 import Igniter from './Igniter.js'
+import Sortie from './Sortie.js'
 import airfieldMarkings, { runway } from './airfieldMarkings.js'
 import MolotovView from './MolotovView.js'
 import Comrade, { comrade } from './Comrade.js'
@@ -69,7 +71,13 @@ export const exit = { x: -125, z: 85 }
 const exitRadius = 5
 /** The arrows on the ground the way to the exit once it opens: their length and the gap between them, in metres. */
 const escapeArrow = { length: 1.6, gap: 10 }
-const playerStart = { x: -150, z: 0 }
+export const playerStart = { x: -150, z: 0 }
+const playerHealth = 100
+/**
+ * A guard's hit deals a whole number in this range, as a bullet grazes or strikes square: from a quarter of the
+ * player's health up to just over half of it, so two to four hits kill him and one never does (owner).
+ */
+export const guardHit = [playerHealth / 4, playerHealth * .55]
 export const comradeStarts = [{ x: -152, z: -2 }, { x: -153, z: 2 }, { x: -155, z: 0 }]
 /** The maize at the crossing and at the way out, each a patch of rows (`width` along x, `depth` along z). */
 export const cornFields = [{ x: -151, z: 0, width: 12, depth: 14 }, { x: -134, z: 85, width: 12, depth: 12 }]
@@ -88,6 +96,17 @@ const crewCount = 5
  */
 const watchtowers = [{ x: 30, z: -2 }, { x: -20, z: 80 }]
 const bunkerPosts = [{ x: -98, z: -50 }, { x: -104, z: 58 }]
+/**
+ * The garrison of each bunker, at rest in its room until the alarm: then they run out by the doorway and the open
+ * trench before it, and fight; with no alarm the partisans may walk in on them (owner). In metres from the bunker's
+ * post, as it stands turned a quarter: the room is west of the doorway, the trench east of it, open to the south.
+ */
+/** How far from its post, in metres, a bunker reaches at most. */
+const bunkerReach = 7
+export const bunkerGarrison = {
+  men: [{ x: -1.5, z: -1 }, { x: -1.5, z: 1.2 }],
+  way: [{ x: 2, z: .55 }, { x: 3.2, z: .55 }, { x: 3.2, z: 5.5 }],
+}
 // The garrison lit haystacks to light the field (Todorović); they flank the approach, so their light is something to
 // avoid. A man of the crew runs to each with a can of fuel, and the hay catches slowly.
 const haystackPositions = [[-118, -30], [-100, 48], [-60, -78]]
@@ -102,7 +121,22 @@ const arcPoint = (degrees, radius = arc.radius) => {
   const angle = MathUtils.degToRad(degrees)
   return { x: arc.x + Math.cos(angle) * radius, z: arc.z + Math.sin(angle) * radius }
 }
-export const barricadePositions = [130, 155, 180, 205, 230].flatMap(degrees => {
+/**
+ * Where on the arc the posts stand, in degrees: none across the way from the maize to the nearest planes, so the
+ * band can burn the first one before it is seen (owner).
+ */
+const postDegrees = [120, 140, 160, 200, 220, 240]
+/** A barricade at its spot, raised by the ground there: its box already stands on y = 0, so the ground adds to it. */
+export function placedBarricade({ x, z, rotation }, heightAt) {
+  const { mesh } = new Barricade()
+  mesh.position.x = x
+  mesh.position.y += heightAt(x, z)
+  mesh.position.z = z
+  mesh.rotation.y = rotation
+  return mesh
+}
+
+export const barricadePositions = postDegrees.flatMap(degrees => {
   const angle = MathUtils.degToRad(degrees), center = arcPoint(degrees)
   const along = { x: -Math.sin(angle), z: Math.cos(angle) }
   return [-.5, .5].map(side => ({
@@ -113,11 +147,10 @@ export const barricadePositions = [130, 155, 180, 205, 230].flatMap(degrees => {
   }))
 })
 /** The sentries behind the sandbags, facing the river, whence an attack is awaited, and the pair walking round the planes. */
-export const sentryPosts = [130, 155, 180, 205, 230].map(degrees => ({ ...arcPoint(degrees, arc.radius - 2), facing: arcPoint(degrees, 400) }))
+export const sentryPosts = postDegrees.map(degrees => ({ ...arcPoint(degrees, arc.radius - 2), facing: arcPoint(degrees, 400) }))
 const patrols = [{ start: { x: -36, z: -32 }, facing: { x: -36, z: 100 }, distance: 50 },
   { start: { x: 5, z: 30 }, facing: { x: 5, z: -100 }, distance: 50 }]
-const difficulty = { guardSight: 12, litGuardSight: 100, darkGuardSight: 40, fireLightRadius: 20, guardFireRange: 80 }
-const towerModel = { ...towerLowpolyModel, size: 12 }
+export const difficulty = { guardSight: 12, litGuardSight: 100, darkGuardSight: 40, fireLightRadius: 20, guardFireRange: 80 }
 const truckModel = warDebris.truck.model
 const staticAircraftModel = model => ({ ...model, mergeStill: true })
 const aircraftByKind = {
@@ -160,16 +193,32 @@ const comradeLooks = [
   { figure: danica.description, models: danica.models },
 ].map(({ figure, look, models = [] }) => ({ look, models,
   description: withClips(withGrenades(figure, 'molotov'), [...fighterClips, 'throw']) }))
-/** A searchlight `height` metres over `x`, `z`, dark until the alarm; `phase` keeps its sweep out of step with another's. */
 /** How near a shot must pass a searchlight's lamp to break it, in metres: the lamp with its housing. */
 const lampRadius = .7
 
-function searchlight(scene, { x, z }, height, phase) {
+/**
+ * A searchlight `height` metres over `x`, `z`, dark until the alarm; `phase` keeps its sweep out of step with another's.
+ * On a watchtower its lamp `housing`, the Crveni krst tower's (owner), turns after the beam and glows while it burns.
+ */
+function searchlight(scene, { x, z }, height, phase, housing = null) {
   const light = new SpotLight(0xffe6c3, 0, 135, Math.PI / 8, .7, 2)
   light.position.set(x, height, z)
   light.castShadow = false
   scene.add(light, light.target)
-  return { light, phase, aim: { x: x - 60, z }, broken: false }
+  return { light, phase, aim: { x: x - 60, z }, broken: false, housing }
+}
+
+/** A tower's lamp turned to where its beam falls, glowing while the beam burns; the tower stands unturned. */
+function turnHousing({ light, housing }) {
+  if (!housing) return
+  const on = light.visible && light.intensity > 0
+  housing.lenses.forEach(lens => {
+    lens.emissiveIntensity = on ? 1 : 0
+  })
+  if (!on) return
+  const { position, target } = light
+  const dx = target.position.x - position.x, dz = target.position.z - position.z
+  housing.aims.forEach(aim => aim.rotation.set(Math.atan2(position.y - target.position.y, Math.hypot(dx, dz)), Math.atan2(dx, dz), 0, 'YXZ'))
 }
 
 function haystackLight(scene, body) {
@@ -182,26 +231,21 @@ function haystackLight(scene, body) {
 
 export default class FpsAirportScene extends Scene3D {
   constructor() {
-    const controlModeChoice = fpsControlChoice()
     super({
       usePointerLock: true,
       canvasBackground: skyGradients.night,
       controlKeys: { ...fpsControls, [keys.crouch.label]: uiTexts.controls.sneak, [keys.special.label]: uiTexts.controls.grenade },
       intro: text.intro,
       reportText: text.report,
-      controlModeChoice,
-      customStartScreen: classes => customStartScreen(classes, controlModeChoice),
+      controlModeChoice: fpsControlChoice(),
     })
-  }
-
-  handleClick(e) {
-    const id = e.target.closest?.('button')?.id
-    if (fighterIds.includes(id)) this.play(id)
+    this.siren = { sounds: [new Sound('air-raid-siren.mp3', { profile: 'ambience' })] }
+    this.audioChildren.push(this.siren)
   }
 
   async init() {
     const aircraftToLoad = Object.values(aircraftByKind).map(({ model }) => model)
-    await requestModels([...aircraftToLoad, rurals.haystack.model, rurals.corn.model, warDebris.truck.model, towerModel,
+    await requestModels([...aircraftToLoad, rurals.haystack.model, rurals.corn.model, warDebris.truck.model, campModels.watchtower,
       ...hangars.map(({ kind }) => airfieldThings[kind].model), airfieldThings['field-shelter'].model,
       airfieldThings['jerry-can'].model, ...barricadeModels, ...modelsOf([...guards, ...comradeLooks.map(({ description }) => description)]),
       ...comradeLooks.flatMap(({ models }) => models)])
@@ -217,7 +261,7 @@ export default class FpsAirportScene extends Scene3D {
     const playerSolids = [ground]
     const world = {
       ...worldQueries(playerSolids),
-      groundAt: heightAt,
+      groundAt: (x, z) => this.floorAt(x, z),
       isBlocked: worldQueries(this.solids).isBlocked,
     }
     this.playerInput = new Input({ ...inputLayouts.firstPerson,
@@ -226,7 +270,7 @@ export default class FpsAirportScene extends Scene3D {
         special: `<img src="${assets.images}${iconImages.molotov}" alt="Molotovljev koktel" width="40" height="40">` } },
       ...this.controlMode && { mode: this.controlMode } })
     this.controlInput = this.playerInput
-    this.player = new Character({ ...playerStart, size: { length: .4, height: 1.78, width: .4 }, gun: firearmOf(mp40.firearm), jumping: 'fly',
+    this.player = new Character({ ...playerStart, size: { length: .4, height: 1.78, width: .4 }, gun: firearmOf(mp40.firearm), jumping: 'fly', health: playerHealth,
       actions: { attack: .3, throw: 1.6 }, strikeHeight: .82, crouch: true, targets: this.guards, ...world })
     this.player.face({ x: 0, z: playerStart.z })
     this.touchLook = new TouchLook(this.player, { onTap: () => this.playerInput.queueTapAttack() })
@@ -279,10 +323,19 @@ export default class FpsAirportScene extends Scene3D {
     }
     const hangarMeshes = hangars.map(({ kind, x, z }) => standing(new Airfield(kind).mesh, { x, z }))
     const shelter = standing(new Airfield('field-shelter').mesh, fieldShelter, Math.PI / 2)
-    const towers = watchtowers.map(post => standing(loadedModel(towerModel).clone(true), post))
+    const towers = watchtowers.map(post => {
+      const tower = new CampProp(loadedModel(campModels.watchtower))
+      standing(tower.mesh, post)
+      // the level's own beam reaches across the field, far past the 24 m the tower's light reaches in the camp
+      tower.setState('off')
+      tower.mesh.updateMatrixWorld(true)
+      return tower
+    })
+    const lampAt = tower => tower.aims[0].getWorldPosition(new Vector3())
     const bunker = await loadModel({ file: 'building/bunker.fbx', size: 3, texture: 'terrain/concrete.jpg' })
     const bunkers = bunkerPosts.map((post, i) => standing(i ? bunker.clone(true) : bunker, post, -Math.PI / 2))
-    this.searchlights = [...watchtowers.map((post, i) => searchlight(this.scene, post, towerModel.size * .7, i * Math.PI)),
+    this.bunkerFloors = worldQueries(bunkers)
+    this.searchlights = [...towers.map((tower, i) => searchlight(this.scene, lampAt(tower), lampAt(tower).y, i * Math.PI, tower)),
       ...bunkerPosts.map((post, i) => searchlight(this.scene, post, 3.5, Math.PI / 2 + i * Math.PI))]
 
     this.haystackFires = haystackPositions.map(([x, z]) => {
@@ -292,14 +345,9 @@ export default class FpsAirportScene extends Scene3D {
       this.add(body, view)
       return { ...haystackLight(this.scene, body), view, startedAt: null }
     })
-    const barricades = barricadePositions.map(({ x, z, rotation }) => {
-      const { mesh } = new Barricade()
-      mesh.position.set(x, heightAt(x, z), z)
-      mesh.rotation.y = rotation
-      return mesh
-    })
+    const barricades = barricadePositions.map(spot => placedBarricade(spot, heightAt))
 
-    this.solids.push(...hangarMeshes, shelter, ...towers, ...bunkers, ...this.haystackFires.map(({ view }) => view.mesh), ...barricades)
+    this.solids.push(...hangarMeshes, shelter, ...towers.map(({ mesh }) => mesh), ...bunkers, ...this.haystackFires.map(({ view }) => view.mesh), ...barricades)
     this.addMesh(...barricades)
     playerSolids.push(...this.solids)
     const bounds = fieldBounds
@@ -316,6 +364,10 @@ export default class FpsAirportScene extends Scene3D {
     for (const patrol of patrols)
       for (const side of [0, 2])
         this.spawnGuard(patrol.start.x + side, patrol.start.z, { way: 'patrol', facing: patrol.facing, patrolDistance: patrol.distance })
+    this.garrisons = bunkerPosts.flatMap(post => bunkerGarrison.men.map(man => ({
+      controller: this.spawnGuard(post.x + man.x, post.z + man.z, { controlled: false, facing: { x: post.x, z: post.z } }),
+      way: bunkerGarrison.way.map(point => ({ x: post.x + point.x, z: post.z + point.z })),
+    })))
     this.trucks = []
 
     this.molotovHand = new GrenadeHand(this.player, {
@@ -327,7 +379,7 @@ export default class FpsAirportScene extends Scene3D {
 
     const parked = this.aircraft.map(({ x, z, size }, i) => ({ x, z, size, yaw: parkedAircraft[i].yaw }))
     this.addMesh(ground, ...features, runwayMesh, airfieldMarkings(mapSize, parked, heightAt), ...cornFields.map(field => this.corn(field, heightAt)),
-      createMoon({ color: 0x9fbaff, planetColor: 0xe7edff, intensity: 1.2 }), ...hangarMeshes, shelter, ...towers, ...bunkers)
+      createMoon({ color: 0x9fbaff, planetColor: 0xe7edff, intensity: 1.2 }), ...hangarMeshes, shelter, ...towers.map(({ mesh }) => mesh), ...bunkers)
   }
 
   addComrade(x, z, i, { bounds, world }) {
@@ -351,8 +403,8 @@ export default class FpsAirportScene extends Scene3D {
   dressedAs({ description, look }) {
     if (!look) return description
     this.outfits ??= new Map()
+    // the look in place of his default one, on his model's own clothes
     return { ...description, dress: mesh => {
-      description.dress?.(mesh)
       dressFighter(mesh, look.outfit, this.outfits, look.hatColor)
       look.dress?.(mesh)
     } }
@@ -362,9 +414,21 @@ export default class FpsAirportScene extends Scene3D {
    * A guard at `x`, `z` keeping his calm `way`, facing `facing`; `controlled` false leaves his controller to the caller,
    * as an igniter's man takes it up only once his haystack burns.
    */
+  /**
+   * The ground a man stands on: the terrain, or the floor of a bunker he is in, which lies higher; the height under the
+   * bunker's ceiling the floor is sought from keeps its roof from passing for it.
+   */
+  floorAt(x, z) {
+    const ground = this.heightAt(x, z)
+    if (!this.bunkerFloors || !bunkerPosts.some(post => Math.hypot(post.x - x, post.z - z) < bunkerReach)) return ground
+    const from = { x, y: ground + 1.5, z }
+    return this.bunkerFloors.impactAt(from, { x: 0, y: -1, z: 0 }, 1.5)?.point.y ?? ground
+  }
+
   spawnGuard(x, z, { way = 'wander', facing, patrolDistance, controlled = true } = {}) {
     const { bounds, world } = this.guardPlacement
     const { body, model } = makeCharacter(this.nextGuardLook(guards[this.guards.length % guards.length]), { x, z, bounds, targets: this.guardTargets, ...world })
+    body.damage = guardHit
     const controller = new CharacterAI(body, {
       target: this.player, way, sight: difficulty.guardSight, patrolDistance,
       sees: (from, to) => seesAtEyeHeight(world, from, to),
@@ -491,9 +555,13 @@ export default class FpsAirportScene extends Scene3D {
   }
 
   sceneUI() {
-    const destroyed = this.aircraft.filter(plane => plane.dead)
-    const left = this.aircraft.length - destroyed.length
-    return this.ui.scoreUI('Score', destroyed.length, 'Enemy left', left)
+    const { score, healthBar } = currentStyleClasses()
+    const { current, maximum } = this.player.health
+    // the player's health top left, over the count (owner)
+    return /* html */`<div class="top-left ${score}">
+      <progress class="progress ${healthBar}" max="${maximum}" value="${current}" aria-label="Health"></progress>
+      ${text.aircraftLeft}: ${this.aircraft.filter(plane => !plane.dead).length}
+    </div>`
   }
 
   createAircraftInstances() {
@@ -590,6 +658,7 @@ export default class FpsAirportScene extends Scene3D {
       searchlight.broken = true
       light.intensity = 0
       light.visible = false
+      turnHousing(searchlight)
     }
   }
 
@@ -617,6 +686,7 @@ export default class FpsAirportScene extends Scene3D {
       const search = 8 + 6 * Math.sin(now * .37 + phase)
       light.target.position.set(aim.x + Math.cos(now * .6 + phase) * search, 0, aim.z + Math.sin(now * .45 + phase) * search)
       light.intensity = 2400
+      turnHousing(searchlight)
     }
   }
 
@@ -700,9 +770,13 @@ export default class FpsAirportScene extends Scene3D {
   raiseAlarm() {
     if (this.alarmed) return
     this.alarmed = true
+    // the siren wails as the searchlights come on (owner)
+    this.siren.sounds[0].play()
     this.updateGuards()
     for (const controller of this.guardControllers || []) this.alert(controller)
     if (this.haystackFires) this.wakeCrew()
+    for (const { controller, way } of this.garrisons || [])
+      this.controllers.push(new Sortie(controller, { way, onDone: () => this.alert(controller) }))
     this.session.gameplay.after(reinforcements.delay, () => this.sendReinforcements())
   }
 

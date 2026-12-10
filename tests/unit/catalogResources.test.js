@@ -535,7 +535,7 @@ test('switching Koča variants keeps him in the same scene and pose', async t =>
   const runtimeSkin = runtime.model.mesh.getObjectByProperty('isSkinnedMesh', true)
   const runtimeClothes = runtimeSkin.material.find(({ name }) => name === '_1___Default')
   assert.notEqual(runtimeSkin.geometry, originalGeometry)
-  assert.ok(runtimeClothes.uniforms.sutjeskaTrousers.value.isTexture)
+  assert.match(runtimeClothes.map.name, /\/sutjeska-pixel-art\/uniform\.webp$/, 'a game\'s Koča wears his first look')
   assert.deepEqual(runtime.body.size, body.size)
 
   // his portrait of 1943 on his pixel art clothes, and on every other look he is set to
@@ -1046,8 +1046,8 @@ test('Nikoletina keeps the same cap when his trouser colors and pixel art change
   const pixelArt = story.looks.find(({ id }) => id === 'pixel-art')
   assert.equal(story.looks[0].id, 'siva-pixel-art', 'the default look')
   // his own brown trousers and the navy ones of the games' machine gunner, which the catalogue no longer shows
-  const { dressNikoletinaNavy } = await import('/core3d/actor/derived/ww2/nikoletinaLook.js')
-  const yugoslav = { value: { dress: story.block.description.dress } }
+  const { default: dressNikoletina, dressNikoletinaNavy } = await import('/core3d/actor/derived/ww2/nikoletinaLook.js')
+  const yugoslav = { value: { dress: dressNikoletina } }
   const machineGunner = { value: { dress: dressNikoletinaNavy } }
   const objects = []
   const stage = { add: (...items) => objects.push(...items), session: { scope: { add() {} } } }
@@ -1083,7 +1083,7 @@ test('Nikoletina keeps the same cap when his trouser colors and pixel art change
   const runtime = makeCharacter(story.block.description)
   const runtimeSkin = runtime.model.mesh.getObjectByProperty('isSkinnedMesh', true)
   assert.deepEqual(runtimeSkin.geometry.attributes.position.array, reshaped.attributes.position.array)
-  assert.equal(runtimeSkin.material.customProgramCacheKey(), recolored.customProgramCacheKey())
+  assert.match(runtimeSkin.material.map.name, /\/nikoletina-grey-pixel-art\.webp$/, 'a game\'s Nikoletina wears his first look')
 
   stage.setLook(machineGunner.value)
   assert.equal(view.anim.twoHandedWeapon, gun, 'his trousers change, not his gun')
