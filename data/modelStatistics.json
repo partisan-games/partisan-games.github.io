@@ -2095,5 +2095,268 @@
     "group": "gun",
     "caliberMm": 7.62,
     "source": "https://en.wikipedia.org/wiki/PM_M1910"
+  },
+  "panther": {
+    "name": "Panther",
+    "description": "Nemački srednji tenk; nije bio u Jugoslaviji, nego na Istočnom frontu, u Italiji i Francuskoj.",
+    "group": "tank",
+    "massKg": 44800,
+    "speedKmh": 46,
+    "powerHp": 690,
+    "armorMm": [
+      80,
+      50
+    ],
+    "armament": "75 mm KwK 42 L/70",
+    "crew": "5",
+    "structure": "tank",
+    "basis": "combat weight",
+    "source": "https://en.wikipedia.org/wiki/Panther_tank",
+    "note": "Wikipedija ne razdvaja Ausf. A od ostalih; brzina 46 km/h je za kasnije inačice (55 km/h za rane). Spominje Istočni front, Francusku, Ardene i Varšavski ustanak, a Jugoslaviju ne."
+  },
+  "su-122": {
+    "name": "SU-122",
+    "description": "Sovjetsko samohodno oruđe sa haubicom 122 mm; nije bilo u Jugoslaviji, nego na sovjetskom frontu od 1943.",
+    "group": "tank",
+    "massKg": 30900,
+    "speedKmh": 55,
+    "powerHp": 493,
+    "armorMm": [
+      45,
+      45
+    ],
+    "armament": "122 mm M-30S",
+    "crew": "5",
+    "structure": "tank",
+    "basis": "proizvodna masa",
+    "source": "https://en.wikipedia.org/wiki/SU-122",
+    "note": "Wikipedija daje samo oklop od 45 mm na čelu; bočni je procenjen istim."
+  },
+  "t-26": {
+    "name": "T-26",
+    "description": "Sovjetski laki tenk; nije bio u Jugoslaviji, nego u Španiji, na Dalekom istoku i na sovjetskom frontu.",
+    "group": "tank",
+    "massKg": 9600,
+    "speedKmh": 31.1,
+    "terrainSpeedKmh": 16,
+    "powerHp": 90,
+    "armorMm": [
+      15,
+      15
+    ],
+    "armament": "45 mm 20K, 7,62 mm DT",
+    "crew": "3",
+    "structure": "tank",
+    "basis": "model 1933",
+    "source": "https://en.wikipedia.org/wiki/T-26"
+  },
+  "wespe": {
+    "name": "Wespe",
+    "description": "Nemačka samohodna haubica; nije bila u Jugoslaviji, nego na Istočnom frontu, u Rumuniji i Normandiji.",
+    "group": "tank",
+    "massKg": 11000,
+    "speedKmh": 40,
+    "powerHp": 138,
+    "armorMm": [
+      30,
+      15
+    ],
+    "armament": "105 mm leFH 18/2 L/28",
+    "crew": "5",
+    "structure": "armored",
+    "source": "https://en.wikipedia.org/wiki/Wespe",
+    "note": "Wikipedija daje oklop samo kao raspon 5–30 mm; prednji je najveći, a bočni je procenjen."
+  },
+  "sdkfz-7": {
+    "name": "Sd.Kfz. 7/2",
+    "description": "Nemački polugusenični vučni tegljač sa protivavionskim topom 37 mm; njegova upotreba u Jugoslaviji nije potvrđena.",
+    "group": "vehicle",
+    "massKg": 11530,
+    "speedKmh": 50,
+    "powerHp": 133,
+    "armorMm": [
+      8,
+      8
+    ],
+    "armament": "37 mm Flak 36",
+    "crew": "1 + 11",
+    "structure": "armored",
+    "basis": "osnovni Sd.Kfz. 7; inačica 7/2 nije posebno navedena",
+    "source": "https://en.wikipedia.org/wiki/Sd.Kfz._7",
+    "note": "Oklop od 8 mm imaju kabina i poklopac motora na mnogim primercima."
+  },
+  "sdkfz-8-flak-18": {
+    "name": "Sd.Kfz. 8 sa Flak 18",
+    "description": "Nemački polugusenični tegljač sa topom 88 mm; njegova upotreba u Jugoslaviji nije potvrđena.",
+    "group": "vehicle",
+    "massKg": 20000,
+    "speedKmh": 51,
+    "terrainSpeedKmh": 21,
+    "powerHp": 182,
+    "armorMm": [
+      14.5,
+      14.5
+    ],
+    "armament": "88 mm Flak 18",
+    "crew": "2 + 11",
+    "structure": "armored",
+    "basis": "inačica sa Flak 18; brzine osnovnog Sd.Kfz. 8",
+    "source": "https://en.wikipedia.org/wiki/Sd.Kfz._8",
+    "note": "Oklop od 14,5 mm je samo na motoru."
+  },
+  "stuig-33b": {
+    "name": "StuIG 33B",
+    "description": "Nemačko jurišno oruđe sa teškim pešadijskim topom 150 mm; nije bilo u Jugoslaviji, nego kod Staljingrada i na Istočnom frontu.",
+    "group": "tank",
+    "massKg": 21000,
+    "speedKmh": 20,
+    "powerHp": 296,
+    "armorMm": [
+      80,
+      30
+    ],
+    "armament": "150 mm sIG 33/1, 7,92 mm MG 34",
+    "crew": "5",
+    "structure": "tank",
+    "source": "https://en.wikipedia.org/wiki/StuIG_33B",
+    "note": "Wikipedija daje oklop samo kao raspon 10–80 mm; najveći je na čelu, bočni je procenjen."
+  },
+  "t-28": {
+    "name": "T-28",
+    "description": "Sovjetski srednji tenk sa tri kupole; nije bio u Jugoslaviji, nego u Poljskoj 1939, Zimskom ratu i na sovjetskom frontu.",
+    "group": "tank",
+    "massKg": 28000,
+    "speedKmh": 43.5,
+    "powerHp": 500,
+    "armorMm": [
+      30,
+      20
+    ],
+    "armament": "76,2 mm KT-28, 4–5 × 7,62 mm DT",
+    "crew": "6",
+    "structure": "tank",
+    "basis": "osnovna inačica, pre dodatnog oklopa",
+    "source": "https://en.wikipedia.org/wiki/T-28_(medium_tank)",
+    "note": "Wikipedija daje oklop 20–40 mm i protivrečne vrednosti za dodatni oklop; ovde su čelo 30 mm i bok 20 mm, procenjeno."
+  },
+  "t-40": {
+    "name": "T-40",
+    "description": "Sovjetski laki amfibijski izviđački tenk; nije bio u Jugoslaviji, nego u odbrani Moskve 1941.",
+    "group": "tank",
+    "massKg": 5900,
+    "speedKmh": 45,
+    "powerHp": 85,
+    "armorMm": [
+      13,
+      10
+    ],
+    "armament": "12,7 mm DShK, 7,62 mm DT",
+    "crew": "2",
+    "structure": "armored",
+    "source": "https://en.wikipedia.org/wiki/T-40",
+    "note": "Wikipedija daje oklop samo kao raspon 4–13 mm; bočni je procenjen."
+  },
+  "t-60": {
+    "name": "T-60",
+    "description": "Sovjetski laki izviđački tenk; nije bio u Jugoslaviji, nego u odbrani Moskve i na sovjetskom frontu.",
+    "group": "tank",
+    "massKg": 5800,
+    "speedKmh": 44,
+    "powerHp": 70,
+    "armorMm": [
+      20,
+      15
+    ],
+    "armament": "20 mm TNSh, 7,62 mm DT",
+    "crew": "2",
+    "structure": "armored",
+    "source": "https://en.wikipedia.org/wiki/T-60_tank",
+    "note": "Wikipedija daje oklop samo kao raspon 7–20 mm; bočni je procenjen."
+  },
+  "t-70": {
+    "name": "T-70",
+    "description": "Sovjetski laki tenk; nije bio u Jugoslaviji, nego na sovjetskom frontu od 1942.",
+    "group": "tank",
+    "massKg": 9200,
+    "speedKmh": 45,
+    "powerHp": 140,
+    "engines": 2,
+    "armorMm": [
+      35,
+      15
+    ],
+    "armament": "45 mm, 7,62 mm DT",
+    "crew": "2",
+    "structure": "tank",
+    "basis": "model 1942, dva motora GAZ-202",
+    "source": "https://en.wikipedia.org/wiki/T-70"
+  },
+  "jagdpanther": {
+    "name": "Jagdpanther",
+    "description": "Nemački lovac tenkova sa topom 88 mm; nije bio u Jugoslaviji, nego na Istočnom frontu, u Normandiji i Ardenima.",
+    "group": "tank",
+    "massKg": 45500,
+    "speedKmh": 46,
+    "powerHp": 690,
+    "armorMm": [
+      80,
+      50
+    ],
+    "armament": "88 mm Pak 43/3, 7,92 mm MG 34",
+    "crew": "5",
+    "structure": "tank",
+    "source": "https://en.wikipedia.org/wiki/Jagdpanther"
+  },
+  "goliath": {
+    "name": "Goliath (Sd.Kfz. 303)",
+    "description": "Nemačka daljinski upravljana gusenična mina; nije bila u Jugoslaviji, nego u Italiji, Varšavi, Normandiji i južnoj Francuskoj.",
+    "group": "vehicle",
+    "massKg": 430,
+    "speedKmh": 6,
+    "powerHp": 12.5,
+    "armament": "100 kg eksploziva",
+    "crew": "daljinski",
+    "structure": "soft",
+    "basis": "benzinska inačica Sd.Kfz. 303",
+    "source": "https://en.wikipedia.org/wiki/Goliath_tracked_mine",
+    "note": "Električna inačica Sd.Kfz. 302 ima 370 kg i 60 kg eksploziva."
+  },
+  "me-262": {
+    "size": {
+      "length": 10.6,
+      "height": 3.5,
+      "width": 12.6
+    },
+    "sizeSource": "https://en.wikipedia.org/wiki/Messerschmitt_Me_262",
+    "name": "Me 262 A-1a",
+    "description": "Nemački mlazni lovac; nije bio u Jugoslaviji, nego nad Nemačkom i zapadnom Evropom 1944–1945.",
+    "group": "aircraft",
+    "unladenMassKg": 3795,
+    "speedKmh": 900,
+    "engines": 2,
+    "armament": "4 × 30 mm MK 108; 2 × 250 kg bombi ili 24 × 55 mm R4M",
+    "crew": "1",
+    "source": "https://en.wikipedia.org/wiki/Messerschmitt_Me_262",
+    "variant": "A-1a",
+    "note": "Pogon su dva mlazna motora Jumo 004B-1, svaki 8,8 kN potiska, pa snaga u konjskim snagama nije data."
+  },
+  "i-16": {
+    "size": {
+      "length": 6.13,
+      "height": 3.25,
+      "width": 9
+    },
+    "sizeSource": "https://en.wikipedia.org/wiki/Polikarpov_I-16",
+    "name": "I-16 tip 24",
+    "description": "Sovjetski lovac; nije bio u Jugoslaviji, nego u Španiji i na sovjetskom frontu.",
+    "group": "aircraft",
+    "unladenMassKg": 1490,
+    "speedKmh": 489,
+    "powerHp": 900,
+    "armament": "4 × 7,62 mm ShKAS; do 500 kg bombi",
+    "crew": "1",
+    "source": "https://en.wikipedia.org/wiki/Polikarpov_I-16",
+    "variant": "tip 24",
+    "note": "Wikipedija za motor M-63 navodi 1.100 KS u tablici i 900 KS u tekstu za tip 24; uzeto 900."
   }
 }

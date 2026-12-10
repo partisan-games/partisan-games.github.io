@@ -29,21 +29,26 @@ test('a warplane moves across and up as far at 30, 60 and 120 frames a second, a
     return [plane.x, plane.y]
   })
   for (const [x, y] of across.slice(1)) {
-    near(x, across[0][0], 1e-6)
+    // the lean it drifts by is taken up frame by frame, so the frame rates part by a little, under 1 %
+    near(x, across[0][0], .3)
     near(y, across[0][1], 1e-6)
   }
   const clock = new GameClock(), plane = new Warplane({ clock, limit: 10 })
   plane.steer({ across: -1 })
-  fly(plane, clock, 3)
+  fly(plane, clock, 6)
   assert.equal(plane.x, -10)
   assert.ok(plane.roll === 0 || Math.abs(plane.roll) < .01, 'at the limit it stops and levels its wings')
 })
 
-test('it banks into a move across, the way it moves', () => {
-  const clock = new GameClock(), plane = new Warplane({ clock })
+test('steered across, it first banks the way it is told and only then drifts the way it leans, slowly as a bomber', () => {
+  const clock = new GameClock(), plane = new Warplane({ clock, limit: 1000 })
   plane.steer({ across: 1 })
   fly(plane, clock, .3)
-  assert.ok(plane.roll < -.2, `it banks right: ${plane.roll}`)
+  assert.ok(plane.roll < -.1, `it banks right: ${plane.roll}`)
+  assert.ok(plane.velocity.x / plane.speed < -plane.roll / warplane.maxRoll, `its drift lags its lean: ${plane.velocity.x}`)
+  fly(plane, clock, 2)
+  assert.ok(plane.roll < -warplane.maxRoll * .9, `it leans all the way: ${plane.roll}`)
+  assert.ok(plane.velocity.x > plane.speed * .8, `and drifts right: ${plane.velocity.x}`)
 })
 
 test('keys drop a bomb, and the next only after its reload of game time; it falls on a building and destroys it', () => {

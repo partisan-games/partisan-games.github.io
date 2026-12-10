@@ -116,3 +116,78 @@ test('an armoured car fires each gun from the mouth of its barrel, along it, out
   }
   assert.equal(new Train(['boxcar']).acts, undefined, 'a wagon without guns does not fire')
 })
+
+test('the guns of an armoured car follow their turrets: turned, a gun fires another way, from its muzzle', async t => {
+  const Train = await loadedTrain(t)
+  const { turretsOf } = await import('/catalog/turretKeys.js')
+  const fired = train => {
+    train.act('attack')
+    train.update(0)
+    return train.flashes.map(({ mesh }) => ({ at: mesh.position.clone(), way: new THREE.Vector3(0, 0, 1).applyQuaternion(mesh.quaternion) }))
+  }
+  for (const kind of ['armored-wagon', 'panzerjaeger-triebwagen-51', 'soviet-gun-wagon']) {
+    const train = new Train([kind])
+    const turrets = turretsOf(train.mesh)
+    assert.equal(turrets.length, 2, `${kind}: two turrets`)
+    assert.ok(turrets.every(([, gun]) => gun && gun.userData.elevation), `${kind}: each with a gun that elevates`)
+    const before = fired(train)
+    assert.equal(before.length, 2, `${kind}: a flash for each gun`)
+    for (const [turret] of turrets) turret.rotateY(Math.PI / 2)
+    const after = fired(train)
+    after.forEach((shot, i) => {
+      assert.ok(shot.way.dot(before[i].way) < .3, `${kind}: the turned turret fires across its old way`)
+      assert.ok(shot.at.distanceTo(before[i].at) > .1, `${kind}: from its muzzle, now elsewhere`)
+    })
+  }
+})
+
+test('the narrow-gauge engine turns its wheels and moves its coupling rods as the train runs, and stands still when it stands', async t => {
+  const Train = await loadedTrain(t)
+  const train = new Train(['narrow-locomotive', 'narrow-flatcar'])
+  const wheels = []
+  const rods = []
+  train.mesh.traverse(part => {
+    if (part.userData.radius) wheels.push(part)
+    if (part.userData.crank) rods.push({ part, rest: part.position.clone() })
+  })
+  assert.equal(wheels.length, 8, 'four axles of two wheels')
+  assert.equal(rods.length, 4, 'two rods on each side')
+  assert.deepEqual(train.states, ['idle', 'move'])
+  train.update(1)
+  assert.equal(train.travelled, 0, 'idle, it does not run')
+  const turn = wheel => wheel.quaternion.angleTo(new THREE.Quaternion())
+  assert.ok(wheels.every(wheel => turn(wheel) === 0))
+  train.drive(.5)
+  const [{ userData: { radius } }] = wheels
+  assert.ok(wheels.every(wheel => Math.abs(turn(wheel) - .5 / radius) < 1e-6), 'by the distance over the radius')
+  assert.ok(rods.every(({ part, rest }) => part.position.distanceTo(rest) > .01), 'the rods have moved with them')
+  const placed = rods.map(({ part }) => part.position.clone())
+  train.drive(.5)
+  assert.ok(rods.every(({ part }, i) => part.position.equals(placed[i])), 'and stand still with the train')
+  // each wheel's outermost points are its crank pin; the rod of its side is on it, whatever the wheel's angle
+  const pinOf = wheel => {
+    const points = []
+    wheel.traverse(mesh => {
+      const place = mesh.geometry?.attributes.position
+      for (let i = 0; i < (place?.count ?? 0); i++) points.push(new THREE.Vector3().fromBufferAttribute(place, i).applyMatrix4(mesh.matrixWorld))
+    })
+    const out = Math.max(...points.map(({ x }) => Math.abs(x)))
+    const pin = points.filter(({ x }) => Math.abs(x) > out - .001)
+    return pin.reduce((sum, point) => sum.add(point), new THREE.Vector3()).divideScalar(pin.length)
+  }
+  for (const distance of [.5, 1.3, 2.6]) {
+    train.drive(distance)
+    train.mesh.updateMatrixWorld(true)
+    const boxes = rods.map(({ part }) => new THREE.Box3().setFromObject(part))
+    for (const wheel of wheels) {
+      const pin = pinOf(wheel)
+      const carrying = boxes.filter(box => Math.sign(box.min.x) === Math.sign(pin.x) && pin.z > box.min.z && pin.z < box.max.z
+        && Math.abs(pin.y - (box.min.y + box.max.y) / 2) < .01)
+      assert.equal(carrying.length, 1, `${wheel.name} at ${distance} m: one rod stands on its pin`)
+    }
+  }
+  train.setState('move')
+  train.update(.1)
+  assert.ok(train.travelled > .5, 'moving, it runs')
+  assert.equal(new Train(['narrow-flatcar']).states, undefined, 'a wagon has no wheels that turn')
+})

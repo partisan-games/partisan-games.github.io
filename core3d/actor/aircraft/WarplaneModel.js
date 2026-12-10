@@ -150,6 +150,8 @@ export default class WarplaneModel {
     import('/core3d/Particles.js').then(({ Explosion, Smoke, Fire }) => {
       this.explosion = new Explosion({ size: 4 })
       Object.assign(this, { Smoke, Fire })
+      // a wreck that came down before the particles loaded still burns
+      if (this.seen.crashed && !this.ended) this.lightFire()
     })
     this.place()
   }
@@ -177,6 +179,13 @@ export default class WarplaneModel {
     }
   }
 
+  /** Its wreck's fire, once the particles have loaded. */
+  lightFire() {
+    if (!this.Fire || this.fire) return
+    this.fire = new this.Fire()
+    this.mesh.parent?.add(this.fire.mesh)
+  }
+
   /** The blast where the plane hits the ground, then its wreck burning and the scorch the ground keeps under it. */
   crash() {
     const { body } = this
@@ -187,10 +196,7 @@ export default class WarplaneModel {
       this.explosion.reset({ pos: point, unitAngle: .2 })
       if (!this.explosion.mesh.parent) this.mesh.parent?.add(this.explosion.mesh)
     }
-    if (this.Fire) {
-      this.fire = new this.Fire()
-      this.mesh.parent?.add(this.fire.mesh)
-    }
+    this.lightFire()
     const ground = this.impactAt?.({ x: body.x, y: body.y + body.size.height, z: body.z }, down, body.size.height * 3)
     if (!ground || !this.mesh.parent) return
     this.scorch = shootDecals(ground, { scene: this.mesh.parent, size: [scorchSize.least, scorchSize.most] })
@@ -261,8 +267,8 @@ export default class WarplaneModel {
     }
     // the smoke trails longer the more of its health it has lost, whatever its health
     this.smoke?.update(dt, t, { min: 5 * body.health.current / body.health.maximum - 5 })
-    // parked, its propellers stand still
-    if (body.state !== 'parked')
+    // static, its propellers stand still
+    if (body.state !== 'static')
       this.propellers.forEach((propeller, i) => propeller.rotateOnAxis(this.propellerAxes[i], -propellerTurn(body.speed, dt)))
     this.syncBombs()
     this.bombs.forEach(bomb => bomb.update())
@@ -271,6 +277,7 @@ export default class WarplaneModel {
   }
 
   end() {
+    this.ended = true
     this.bombs.forEach(bomb => bomb.mesh.removeFromParent())
     this.explosion?.mesh.removeFromParent()
     this.fire?.mesh.removeFromParent()

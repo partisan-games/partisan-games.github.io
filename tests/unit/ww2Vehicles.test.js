@@ -202,3 +202,62 @@ test('a pool tank whose model pictures its belts keeps its turret apart, flashes
   assert.ok(turnedRight - right > turnedLeft - left, 'the outer belt runs farther in a turn')
   motion.dispose()
 })
+
+test('a half-track rolls and steers its front wheels while its belts scroll', async t => {
+  createPageElements()
+  t.mock.method(THREE.ImageBitmapLoader.prototype, 'load', (_url, onLoad) => {
+    queueMicrotask(() => onLoad({ width: 32, height: 32 }))
+    return {}
+  })
+  t.mock.method(GLTFLoader.prototype, 'loadAsync', async url => {
+    const bytes = await readFile('.' + url)
+    return new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
+  })
+  const { vehicles, descriptionOf } = await import('/core3d/actor/derived/ww2Vehicles.js')
+  const { loadedModel, requestModels } = await import('/core3d/assets/models.js')
+  const { model } = vehicles['sdkfz-251']
+  await requestModels([model])
+  const mesh = loadedModel(model)
+  const body = { x: 0, z: 0, yaw: 0, health: { current: 1, maximum: 1 } }
+  const motion = descriptionOf('sdkfz-251').partMotion(mesh, body)
+  const wheel = mesh.getObjectByName('wheel-front-left'), steer = mesh.getObjectByName('steer-front-left')
+  const belt = mesh.getObjectByName('track-left').material.map
+  body.x = .5
+  body.yaw = .02
+  motion.update()
+  assert.ok(wheel.quaternion.angleTo(new THREE.Quaternion()) > 0, 'a front wheel rolls')
+  assert.ok(steer.quaternion.angleTo(new THREE.Quaternion()) > 0, 'a front wheel steers')
+  assert.ok(belt.offset.x !== 0, 'a belt scrolls')
+  motion.dispose()
+})
+
+test('a vehicle driven by poses alone, as a column of Ratweek, scrolls the belts of a tank and rolls the wheels of an armoured car', async t => {
+  createPageElements()
+  t.mock.method(THREE.ImageBitmapLoader.prototype, 'load', (_url, onLoad) => {
+    queueMicrotask(() => onLoad({ width: 32, height: 32 }))
+    return {}
+  })
+  t.mock.method(GLTFLoader.prototype, 'loadAsync', async url => {
+    const bytes = await readFile('.' + url)
+    return new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
+  })
+  const { vehicles } = await import('/core3d/actor/derived/ww2Vehicles.js')
+  const { vehicleTravel } = await import('/core3d/actor/derived/vehicleTravel.js')
+  const { loadedModel, requestModels } = await import('/core3d/assets/models.js')
+  const drive = async id => {
+    await requestModels([vehicles[id].model])
+    const mesh = loadedModel(vehicles[id].model).clone(true)
+    const pose = { x: 0, z: 0, yaw: 0 }
+    const motion = vehicleTravel(mesh, () => pose)
+    assert.ok(motion, `${id} has parts that move as it drives`)
+    pose.x = .5
+    motion.update()
+    return { mesh, motion }
+  }
+  const tank = await drive('panzer-iii-lowpoly')
+  assert.ok(tank.mesh.getObjectByName('track-left').material.map.offset.x > 0, 'a belt scrolls')
+  tank.motion.dispose()
+  const car = await drive('sdkfz-222')
+  assert.ok(car.mesh.getObjectByName('wheel-front-left').quaternion.angleTo(new THREE.Quaternion()) > 0, 'a wheel rolls')
+  car.motion.dispose()
+})

@@ -33,9 +33,11 @@ test('the replacement Bf 109 embeds its textures, points forward and rotates its
     assert.ok(part.geometry.attributes.uv)
     assert.ok(part.material.map)
   })
-  assert.equal(triangles, 1832)
+  // its control surfaces, cut out to move, may add at most 10 % to the 1832 triangles of the model (owner)
+  assert.ok(triangles <= 1832 * 1.1, `${triangles} triangles`)
   const box = new THREE.Box3().setFromObject(mesh)
-  assert.ok(Math.abs(box.getSize(new THREE.Vector3()).x - 9.92) < .001)
+  // the airframe's points span 9.468 m; 9.92 was the span a stale bound in the file's header claimed, which a loader trusts
+  assert.ok(Math.abs(box.getSize(new THREE.Vector3()).x - 9.468) < .001)
   const propeller = mesh.getObjectByName('Propeller')
   const shaft = propeller.getWorldPosition(new THREE.Vector3())
   assert.ok(shaft.z < box.min.z + 1, 'shaft is at the nose facing -Z')

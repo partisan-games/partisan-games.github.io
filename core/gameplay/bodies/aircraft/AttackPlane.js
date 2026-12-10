@@ -4,7 +4,7 @@ import ProjectilePool from '../projectiles/ProjectilePool.js'
 import Bullet from '../projectiles/Bullet.js'
 import { hullEntry } from '../projectiles/hits.js'
 import { hits, toughness } from '../../durability.js'
-import { landingFromAbove, mayEnter, parked } from './planeStates.js'
+import { landingFromAbove, mayEnter, staticState } from './planeStates.js'
 
 /** Its bullets' speed in metres a second. */
 export const attackPlane = { bulletSpeed: 35 }
@@ -30,7 +30,7 @@ export const attackPlaneKinds = {
 const states = {
   idle: {},
   move: {},
-  parked,
+  static: staticState,
   land: landingFromAbove(plane => plane.kind.speed),
   attack: { update: plane => plane.shoot() },
   dead: {

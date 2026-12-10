@@ -4,6 +4,7 @@ import { loadedModel } from '/core3d/assets/models.js'
 import Vehicle from '/core3d/physics/Vehicle.js'
 import { models as hotchkissModels } from '/core3d/actor/derived/Hotchkiss.js'
 import { hotchkissTrackMotion } from '/core3d/actor/derived/HotchkissTracks.js'
+import turretAim from '/core3d/actor/derived/turretAim.js'
 import { Smoke } from '/core3d/Particles.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import { audioPoint } from '/core/io/audio/audio3d.js'
@@ -31,6 +32,8 @@ export default class Tank extends Vehicle {
       forward.set(0, 0, 1).applyQuaternion(quaternion)
       return { x, z, yaw: Math.atan2(-forward.z, forward.x) }
     })
+    const turret = this.mesh.getObjectByName('turret')
+    this.turret = turret && turretAim(turret, turret.getObjectByName('gun'))
     this.zvuk = new Sound('engine-6000.mp3', { volume: .2, loop: true, profile: 'engine', spatial: audioPoint(this) })
     this.sounds.push(this.zvuk)
     this.smokeLeft = this.createSmoke()
@@ -52,6 +55,11 @@ export default class Tank extends Vehicle {
   /** The centre of the muzzle ring, which goes down with the gun. */
   get muzzle() {
     return this.mesh.getObjectByName('muzzle')?.getWorldPosition(new Vector3())
+  }
+
+  /** Turns the turret and raises the gun toward `point`, in world coordinates, for `dt` seconds. */
+  aimAt(point, dt) {
+    this.turret?.aimAt(point, dt)
   }
 
   end() {

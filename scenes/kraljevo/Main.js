@@ -12,6 +12,9 @@ import TankGun from '/core3d/physics/TankGun.js'
 import TankGunModel from '/core3d/physics/TankGunModel.js'
 import EnemyGun from '/core3d/actor/artillery/EnemyGun.js'
 import EnemyGunModel from '/core3d/actor/artillery/EnemyGunModel.js'
+import EnemyTank from '/core3d/actor/tank/EnemyTank.js'
+import EnemyTankModel from '/core3d/actor/tank/EnemyTankModel.js'
+import { descriptionOf, vehicles } from '/core3d/actor/derived/ww2Vehicles.js'
 import Health from '/core/gameplay/Health.js'
 import { healthBar } from '/ui/components.js'
 import { baseControls } from '/ui/Controls.js'
@@ -31,7 +34,7 @@ import GrenadeHand from '/core/gameplay/bodies/characters/GrenadeHand.js'
 import Grenadier from '/core/gameplay/controllers/Grenadier.js'
 import GrenadeModel, { grenadeModels } from '/core3d/actor/GrenadeModel.js'
 import GrenadeInHand from '/core3d/actor/characters/GrenadeInHand.js'
-import { requestModels } from '/core3d/assets/models.js'
+import { loadedModel, requestModels } from '/core3d/assets/models.js'
 import { buildNear, buildRest } from '/core3d/assets/piecesOnDemand.js'
 import makeCharacter from '/core3d/actor/characters/makeCharacter.js'
 import meshTarget from '/core3d/actor/characters/meshTarget.js'
@@ -91,7 +94,7 @@ export default class Tank3DScene extends Scene3D {
 
   async init() {
     // the tank, every man and the German guns fight from the start; the way in loads piece by piece
-    await Promise.all([requestModels([...tankModels, ...modelsOf(characters), ...wornModels(women), ...gunModels, grenadeModels.stick]), ammoReady])
+    await Promise.all([requestModels([...tankModels, ...modelsOf(characters), ...wornModels(women), ...gunModels, vehicles[kraljevo.panzers.kind].model, grenadeModels.stick]), ammoReady])
     if (this.ui.ended) return
     hemLight({ ...morning.hemisphere, scene: this.scene })
     // the sun follows the tank, so its shadows fall round it; a phone draws none (owner, 2026-11-30)
@@ -184,10 +187,27 @@ export default class Tank3DScene extends Scene3D {
     // the insurgents wait for the attack already behind their parapet
     for (const attacker of attackers) attacker.takePosition()
     // its shells are laid on the ground, not on the trees and wrecks of the fields
-    const gun = new TankGun({ tank: this.player, world: this.physics, targets: [...this.enemies, ...this.guns], clock: this.session.clock,
+    this.tankGun = new TankGun({ tank: this.player, world: this.physics, targets: [...this.enemies, ...this.guns], clock: this.session.clock,
       groundAt: groundHeight })
-    this.add(gun, new TankGunModel(gun))
+    this.add(this.tankGun, new TankGunModel(this.tankGun))
+    this.sendPanzers(armored, sees, cover)
     this.loadThrow()
+  }
+
+  /**
+   * Sends the German tanks of `kraljevo.panzers` down the road at their times; each fights the tank, which its shells
+   * may strike, and when the game ends it goes with the rest. Only the `cover` that stops bullets stands in the way of
+   * their sight and shells; the wire does not hide a tank.
+   */
+  sendPanzers(target, canSee, cover) {
+    const { kind, entries } = kraljevo.panzers
+    const { partMotion } = descriptionOf(kind)
+    for (const { after, path } of entries) this.session.gameplay.after(after, () => {
+      const tank = new EnemyTank({ mesh: loadedModel(vehicles[kind].model).clone(), path, target, solids: cover,
+        clock: this.session.clock, kind: vehicles[kind].kind, groundAt: groundHeight, canSee })
+      this.tankGun.targets.push(tank)
+      this.add(tank, new EnemyTankModel(tank, { partMotion }))
+    })
   }
 
   /**
@@ -242,6 +262,8 @@ export default class Tank3DScene extends Scene3D {
     this.trackMarks.update(dt)
 
     this.physics.update(dt)
+    // the turret and gun follow the point the shot would be laid on
+    this.player.aimAt(this.tankGun.aimPoint(), dt)
     this.smoke?.update(dt, t)
     this.fire?.update(dt, t)
 

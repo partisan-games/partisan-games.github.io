@@ -801,6 +801,7 @@ export default class OstreljScene extends Scene3D {
     // its middle on the rails, as it lies `trainMiddle` along it from its origin
     mesh.position.set(0, trackHeight(middle) + this.trainMiddle * Math.sin(tilt), lineZ(travel))
     mesh.updateMatrix()
+    this.train.drive(travel)
     this.aboard = mesh.matrix
     this.ashore = (this.ashore ?? new THREE.Matrix4()).copy(mesh.matrix).invert()
   }

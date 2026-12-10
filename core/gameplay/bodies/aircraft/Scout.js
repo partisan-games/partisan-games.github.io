@@ -2,7 +2,7 @@ import Body from '../Body.js'
 import { advanceCrash, placeWreck } from './wreck.js'
 import { toughness } from '../../durability.js'
 import modelStatistics from '../../../../data/modelStatistics.json' with { type: 'json' }
-import { landing, mayEnter, parked } from './planeStates.js'
+import { landing, mayEnter, staticState } from './planeStates.js'
 
 /**
  * A Fieseler Storch: its slow level speed in metres a second; it is as tough as a light plane of `durability`.
@@ -16,7 +16,7 @@ const cruising = { update: plane => plane.cruise() }
 const states = {
   idle: cruising,
   move: cruising,
-  parked,
+  static: staticState,
   land: landing(() => scout.speed),
   dead: {},
 }

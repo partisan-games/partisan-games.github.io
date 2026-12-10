@@ -6,4 +6,8 @@ Ima 36 meševa i materijala i devet slika. Elise su diskovi, pa ih za okretanje 
 
 Geometrija je neizmenjena, a ugrađene slike su smanjene na najviše 512 px po strani [pripremom](../../../../scripts/shrink-glb-textures.py), pa model ima 0,9 MB. [Pregled](preview.png) prikazuje model.
 
-Ugrađeni metapodaci navode autora [manilov.ap](https://sketchfab.com/manilov.ap), [izvornu stranicu](https://sketchfab.com/3d-models/b25-605ff21ad2c945989066529650f05c1c) i licencu CC BY 4.0. Rezerva nije povezana sa katalogom ni sa igrama.
+Ugrađeni metapodaci navode autora [manilov.ap](https://sketchfab.com/manilov.ap), [izvornu stranicu](https://sketchfab.com/3d-models/b25-605ff21ad2c945989066529650f05c1c) i licencu CC BY 4.0.
+
+Krilca, horizontalni stabilizator i oba kormila su čvorovi `aileron-left`, `aileron-right`, `elevator`, `rudder` i `rudder-2` ([skript](../../../../scripts/glb-control-surfaces.py)), pa ih igra otklanja strelicama; pošto je nos duž −x, skript dobija `forward`. Svaki deo je nanizan po presecima, pa su šarke kormila (linija preseka na x 6,8) i krilca (34 % tetive, od y 5 do spoljnog preseka) ivice mreže već, a kormilo visine seče samo strane uz trup: 13.575 → 13.753 trouglova (+1,3 %). Otklon je procena (kormila 25 u obe strane, kormilo visine 30 gore i 20 dole, krilca 30 gore i 20 dole; slika jedne tehničke naredbe tako navodi, ali se ne vidi za koji avion), a ne podatak iz izvora.
+
+Dvadeset četiri jednobojna materijala (cevi, topovi, kupole, nepokretni delovi) [spojena](../../../../scripts/glb-merge-flat-materials.mjs) su u jedan, uz `--static`, sa bojama temena: sa 44 na 24 crtanja i sa 36 na 16 materijala, isti trouglovi (13.753), boje svakog trougla iste; slike, staklo (`Sphere02`, `TUREL`, `TUREL01`), diskovi elisa (`Cylinder04`, `Cylinder05`) i čvorovi krilaca i kormila ostaju. Fajl 172 KB (bio 200 KB).

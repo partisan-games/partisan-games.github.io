@@ -54,7 +54,7 @@ export default class FighterSprite extends BodySprite {
   }
 
   /**
-   * The blades turn fast while the engine runs, stand still while it is parked and only windmill once it is dead. The hub is mirrored and turned with
+   * The blades turn fast while the engine runs, stand still while it is static and only windmill once it is dead. The hub is mirrored and turned with
    * the plane, as the renderer turns the picture before mirroring it.
    */
   spinPropeller(dt) {

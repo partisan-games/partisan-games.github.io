@@ -791,8 +791,8 @@
       }
     ]
   },
-  "me-262": { "name": "Me 262", "file": "aircraft/messerschmitt-me-262/model.glb", "size": 3.178, "noseDeg": -90 },
-  "i-16": { "name": "I-16", "file": "aircraft/polikarpov-i-16/model.glb", "size": 2.764, "noseDeg": -90, "sizeNote": "visina daje stvarni raspon, 9 m" },
+  "me-262": { "name": "Me 262", "file": "aircraft/messerschmitt-me-262/model.glb", "size": 3.178, "noseDeg": -90, "physical": "me-262" },
+  "i-16": { "name": "I-16", "file": "aircraft/polikarpov-i-16/model.glb", "size": 2.764, "noseDeg": -90, "physical": "i-16", "sizeNote": "visina daje stvarni raspon, 9 m" },
   "ju-87-2": {
     "name": "Ju 87",
     "file": "aircraft/junkers-ju-87-stuka-2/model.glb",

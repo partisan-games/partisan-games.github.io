@@ -8,14 +8,13 @@ Trajni spisak otvorenih poslova i ideja, bez istorije: urađena stavka se briše
 | 2 | [EN-02](#en-02) | Modeli ostalih 3D igara iznad 5 MB učitavaju se po potrebi, i na sporoj vezi | Claude | 📋 TODO |
 | 3 | [CK-08](#ck-08) | Provera stanja arhitekture i tehničkog duga | Claude | 📋 TODO |
 | 4 | [IG-42](#ig-42) | Bihać Republic: avantura, igrač traži zasedanje AVNOJ-a, usput sreće Tita, završava u rekonstruisanoj dvorani | Claude | 📋 TODO |
-| 5 | [IG-44](#ig-44) | Physics-vehicle postaje „Zaplenjeni Kübelwagen”: zaseda, pa poruka štabu pre isteka vremena | Claude | 📋 TODO |
+| 5 | [IG-44](#ig-44) | Physics-vehicle: izbor terenskog vozila, pa poruka štabu pre isteka vremena | Claude | 📋 TODO |
 | 6 | [IG-43](#ig-43) | Spomenici kao virtuelni muzej na otvorenom: raspored, novi spomenici, kretanje i pasoš posetioca | Claude | 📋 TODO |
 | 7 | [IG-56](#ig-56) | Ratweek: jasan cilj, bodovanje i uputstvo igraču | Claude | 🔄 In progress |
 | 8 | [AR-43](#ar-43) | Rajlovac: parkirani avioni istorijski tipovi sa tog aerodroma, različiti | Claude | 🔄 In progress |
 | 9 | [IG-57](#ig-57) | Rajlovac: noćni prepad, paljenje aviona i povlačenje; samo postojeći asseti | Claude | 🔄 In progress |
-| 10 | [AR-44](#ar-44) | Oklopni vozovi spremni za igru: kupole se okreću | Claude | 📋 TODO |
-| 11 | [AR-45](#ar-45) | Vozila i avioni: merenje, predlozi ušteda (optimizacija, deljeni delovi) i tehnika za igru (kupola, točkovi, gusenice), ponašanje tenka-neprijatelja, uzorak na jednom tenku | Claude | 📋 TODO |
-| 12 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
+| 10 | [AR-48](#ar-48) | Oznake kao dodaci koje vlasnik postavlja u katalogu, za vozila, avione i likove | Claude | 📋 TODO |
+| 11 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
 
 Redosled: prvo ono od čega drugo zavisi ili što menja iste fajlove, da se svaki fajl obradi jednim prolazom; zatim, među nezavisnim, ono što donosi više za manje rada. Olakšani modeli idu pre sabijanja i učitavanja po potrebi, lica pre raspodele po nivoima, a bot na kraju, kad su igre gotove. Stavka koja čeka vlasnika ne zaustavlja ostale. Odloženo ide na dno spiska (vlasnik).
 
@@ -33,7 +32,7 @@ Izmereno stanje po scenama, proverene mere i ono što se ne isplati su u [OPTIMI
 
 - [ ] Claude: tehnike za daleke modele koje industrija koristi, uz 2D u 3D (vlasnik), popisane su i ocenjene u [Daleki modeli](OPTIMIZACIJA.md#daleki-modeli); ostaje da se za svaku primenjenu izmeri dobitak u trouglovima i uporede snimci, a mere upišu tamo. Stavke ispod su njeni prvi slučajevi.
 - [ ] Claude: daleki likovi kao 2D slike okrenute ka kameri, kao padobranci u [Drvaru](../core3d/actor/soldiers/ParachutistSprite.js), a 3D model tek izbliza; slike se ne crtaju ručno, nego snimaju iz samog 3D modela iz nekoliko uglova, a prikazuje se ona najbliža uglu pod kojim ga igrač gleda (vlasnik); može biti najveća ušteda u scenama sa mnogo ljudi.
-- [ ] Claude: tereni [Spomenika](../assets/models/nature/yu-crop-terrain/README.md) (50.302 trougla) i [Physics-vehicle](../assets/models/nature/wiki-terrain/README.md) (69.640) su preveliki (vlasnik) i spuštaju se pod 50.000 bez vidljive razlike u igri, npr. ređom mrežom gde je teren ravan ili delovima terena po daljini.
+- [ ] Claude: tereni [Spomenika](../assets/models/nature/yu-crop-terrain/README.md) (50.302 trougla) i [Physics-vehicle](../assets/models/nature/wiki-terrain/README.md) (69.640) su ogroman problem i ne smeju ostati u igrama (vlasnik), ni spušteni pod 50.000: igre dobijaju lak teren, npr. iz postojeće visinske slike (`yu-crop.png`) sa ređom mrežom gde je ravno, a ova dva modela izlaze iz igara.
 - [ ] Claude: `THREE.LOD` za daleke zgrade, vozila i avione gde kadar i dalje prelazi 100.000 trouglova, sa prostijim modelom ili slikom u daljini.
 
 - [ ] Gotovo kad: `npm run load-size` pokazuje najviše 5 MB pre Starta za svaku igru sa naslovne osim Crvenog krsta, probe pokazuje najviše 100.000 trouglova u najtežem kadru svake 3D igre sa `--touch`, a scene i dalje izgledaju isto.
@@ -69,12 +68,11 @@ Zadatak: avantura u kojoj igrač po oslobođenom Bihaću traži gde se održava 
 <a id="ig-44"></a>
 ### IG-44 · Scena physics-vehicle
 
-Scena iz grupe Others na naslovnoj ([scena](../scenes/physics-vehicle/)) postaje igra „Zaplenjeni Kübelwagen”: partizan vozi oteti nemački automobil preko brda i skakaonica i nosi poruku štabu pre isteka vremena.
+Scena iz grupe Others na naslovnoj ([scena](../scenes/physics-vehicle/)) postaje igra u kojoj partizan vozi terensko vozilo po svom izboru preko brda i skakaonica i nosi poruku štabu pre isteka vremena.
 
-- [ ] Claude: igra počinje animacijom zasede, kao uvod u [Oštrelju](../scenes/ostrelj/Main.js): nemački automobil nailazi na balvane preko puta i staje, a partizani ubijaju dvojicu nemačkih oficira koji izlaze iz njega; tek posle toga počinje igra. Uvod se može preskočiti od drugog igranja.
 - [ ] Otvoreno (vlasnik): kako bi igrač kasnije mogao da pređe u oklopno vozilo; treba smisliti.
 - [ ] Claude: put od polaska do štaba preko reljefa, sa skakaonicama, vremenom na ekranu, porazom kad vreme istekne i pobedom na cilju; mesto i godina iz [ISTORIJA](ISTORIJA.md), okvir u [IGRE](IGRE.md), tekstovi u [texts.js](../scenes/texts.js).
-- [ ] Claude: igrač na početnom ekranu bira Kübelwagen, brži i lakši, ili oteti oklopni automobil [Sd.Kfz. 222](../assets/models/vehicle/armored-car/sdkfz-222/), sporiji i teži, ali otporniji na udarce; svako sa svojom brzinom i težinom u fizici.
+- [ ] Claude: igrač na početku nivoa bira terensko vozilo, kao avion u [Ratweeku](../scenes/ratweek/startScreen.js) (vlasnik), npr. Kübelwagen, brži i lakši, ili oteti oklopni automobil [Sd.Kfz. 222](../assets/models/vehicle/armored-car/sdkfz-222/), sporiji i teži, ali otporniji na udarce; svako sa svojom brzinom i težinom u fizici.
 
 <a id="ig-43"></a>
 ### IG-43 · Scena Spomenici
@@ -177,43 +175,26 @@ Procena preostalog rada: 4.5 / 7 / 9.5 idealnih radnih dana (jedan poen = jedan 
 
 **Spoljašnje zavisnosti:** Testove i `npm run check` pokrenuti u pripremi komita prema [pravilima rada](DOCS.md#rad-agenata). Vizuelnu proveru reflektora, flaša, požara i izlazne zone u pregledaču pokrenuti samo uz odobrenje vlasnika.
 
-<a id="ar-44"></a>
-### AR-44 · Oklopni vozovi spremni za igru
+<a id="ar-48"></a>
+### AR-48 · Oznake kao dodaci koje vlasnik postavlja u katalogu
 
-Oklopni vozovi pucaju iz cevi kako sada stoje ([Train](../core3d/actor/derived/Train.js), `guns`); fali okretanje kupola (vlasnik: „kasnije”), jer su kupole i cevi srasle sa trupom.
+Oznake vojske su dodaci koje vlasnik sam postavlja u katalogu, umesto da ih [glb-decals.py](../scripts/glb-decals.py) upeče u model, za vozila, avione i likove (vlasnik). Provereno na reviziji `6f80a50d`.
 
-- [ ] Claude: kupole i cevi oklopnog vagona, Panzerjäger-Triebwagena 51 i sovjetskog vagona izdvojiti u svoje delove sa osom okretanja i okretati ih, a tačke `guns` vezati za njih.
-  - Prvo: prednja kupola oklopnog vagona (armored-wagon), samo rotacija oko vertikalne ose (yaw), bez pitch-a.
-  - Model je jedan spojen mesh (hull + Markings); kupola nije zaseban connected component, pa treba ručno odvajanje u Blenderu (Box Select na kupoli → Separate) ili skripta po bounding box-u. Pivot kupole je njena vertikalna osa.
-  - Nakon odvajanja, dodati rotirajući čvor u GLB i komandu u katalog (catalog/main.js) koja rotira kupolu skriptom.
-- [ ] Gotovo kad: u katalogu se kupole oklopnih vozova okreću, a topovi pucaju iz usta cevi u pravcu kupole.
+**Obim.** Ulaze oznake koje danas pravi skript (krst, crvena zvezda, bela zvezda, broj kupole, zvezda sa trakama) na 57 modela (28 tenkova, 24 vozila, 5 aviona) i iste oznake na likovima; nove oznake za likove ne ulaze (vlasnik). Ne ulaze oznake nacrtane u slici modela, ni čuvanje bez izvoza fajla (sajt nema server).
 
-<a id="ar-45"></a>
-### AR-45 · Vozila i avioni: uštede i spremnost za igru
+**Predlog rešenja.**
+- Jedan zapis, `data/markings.json`: po fajlu modela spisak oznaka `{ mark, part, start, towards, width, up }`, isti oblik koji skript već koristi ([glb-decals.py:60](../scripts/glb-decals.py#L60)), sa `part` kao imenom dela na koji oznaka ide (`turret`, kost lika); broj kupole po modelu kao `number`.
+- Slika oznaka se crta u pregledaču, na platnu, istim oblicima kao `picture()` ([glb-decals.py:288](../scripts/glb-decals.py#L288)), pa broj kupole može biti bilo koji.
+- Igra lepi oznake posle učitavanja, u [loadModel](../core3d/loaders.js#L317), pomoću `DecalGeometry` iz three.js ([libs](../libs/three/examples/jsm/geometries/DecalGeometry.js)): zrak nađe mesto, oznaka se pravi kao mreža na tom delu i postaje njegovo dete, pa se okreće sa kupolom. Sve oznake jednog dela su jedna mreža sa materijalom `Markings`, pa ostaje jedno crtanje po delu, kao sada.
 
-Cilj su što detaljniji lowpoly modeli spremni za igru, sa pokretnim delovima: tenk okreće kupolu i pokreće gusenice, vozilo okreće točkove (vlasnik). Pregled traži dve stvari (vlasnik): uštede (optimizacija, deljeni delovi) i tehnike za igru. Postojeći uzori: elise aviona su zasebni čvorovi, a avion bez svoje dobija zajedničku ([WarplaneModel](../core3d/actor/aircraft/WarplaneModel.js), `propeller`); Hotchkiss i Renault FT imaju kupolu kao deo i gusenice koje klize po teksturi ([HotchkissTracks](../core3d/actor/derived/HotchkissTracks.js), [RenaultTracks](../core3d/actor/derived/RenaultTracks.js)). Modeli iz STL-a za štampu nemaju UV ([OBRADA-3D](OBRADA-3D.md)), pa im klizanje gusenice traži nov UV ili drugu tehniku.
+- [ ] **AR-48-01 · Lepljenje u igri · 1 dan.** Novi `core3d/markings.js`: crta sliku oznaka, iz `data/markings.json` pravi mreže na delovima modela i spaja ih po delu; poziva se iz `loadModel` samo za fajlove koji imaju zapis. Uzor: `marked()` u [glb-decals.py:422](../scripts/glb-decals.py#L422). Gotovo kad: unit test za `core3d/markings.js` prolazi, a jedan tenk (T-34-85) sa zvezdom iz JSON-a, bez upečenih oznaka, u katalogu izgleda kao sada i zvezda se okreće sa kupolom (`npm run probe`, `click:#canvas-3d`, `ArrowLeft:2000`). Zamke: oznaka ne sme tonuti u oklop (odmak ili `polygonOffset`); katalog bez teksture sakriva materijal po imenu `Markings` ([untextured.js:5](../catalog/untextured.js#L5)); izgoreli tenk menja materijale ([tankCondition.js:53](../core3d/actor/derived/tankCondition.js#L53)), pa i oznake moraju da potamne.
+- [ ] **AR-48-02 · Prelaz postojećih oznaka · 0,5 dana.** Zapisi iz `MARKINGS` u [glb-decals.py](../scripts/glb-decals.py) prelaze u `data/markings.json`, upečene mreže `Markings` i `turret-markings` se brišu iz 57 modela, a skript ide u Kantu, uz izmenu [OBRADA-3D](OBRADA-3D.md#oznake-vojske). Gotovo kad: nijedan GLB nema materijal `Markings`, a snimci pre i posle istih modela u katalogu (krst, zvezde, broj, avion) pokazuju oznake na istom mestu; `npm run check` i katalog testovi prolaze.
+- [ ] **AR-48-03 · Postavljanje u katalogu · 1 dan.** Dugme „Oznake” u priči modela: izbor oznake, klik na model je postavlja, točkić menja veličinu, tasteri je okreću, Delete briše; dugme „Izvezi” preuzima ceo `markings.json`, koji vlasnik stavi u `data/`. Gotovo kad: vlasnik postavi zvezdu na tenk, izveze fajl, i posle osvežavanja je vidi na istom mestu u katalogu i u igri koja koristi taj tenk.
+- [ ] **AR-48-04 · Likovi · 1-1,5 dan.** Na liku (FBX sa kostima) oznaka se lepi na kost najbližu mestu klika, pa prati telo u pokretu; savijeni deo (rukav u laktu) oznaka ne prati, pa se biraju mesta na kapi, grudima i ramenu. Gotovo kad: crvena zvezda postavljena na kapu partizana ostaje na kapi u hodu i trčanju, na snimcima iz kataloga.
 
-- [x] Claude: izmereno 170 modela bazena (vozila 120, avioni 37, topovi 13), skriptom nad GLB-om. Nalazi:
-  - Trouglovi: tenkovi i oklopna vozila medijana 8.000–14.000, najviše 37.593; svih 170 zajedno 1,72 miliona, 34 MB.
-  - Modeli iz STL-a za štampu (69, materijali `paint`/`track`/`tyre`/`gun`) nose milion trouglova, od toga 34 % u gusenicama i gumama; nemaju UV ni zasebne čvorove, pa im se ništa ne pomera.
-  - Pokretni delovi postoje samo kod preuzetih modela sa imenovanim čvorovima: kupola (Panzer III lowpoly, T-34 lowpoly, SU-76, T-40, BA-64), točkovi (Panzer III teški, T-34-85, Ford, Willys, Fiat 618, BA-64, FK 96). Igra ih u bazenu ne koristi: vozilo bazena dobija samo `tankCondition()` ([ww2Vehicles](../core3d/actor/derived/ww2Vehicles.js)).
-  - Crtanja su niska (medijana 3–4), osim izuzetaka: SU-85 186, Ford Model A 172, Flak 18 153, AB 41 101, SU-122 79, T-28 72, Sd.Kfz. 8 sa Flakom 63.
-  - Najteži fajlovi: I-16 1,4 MB, SU-122 813 KB, SU-76 691 KB, Sd.Kfz. 8 sa Flakom 645 KB, Jagdpanther 621 KB.
-  - Oznake: 50 modela nosi svoju kopiju iste slike oznaka 512×256 ([glb-decals.py](../scripts/glb-decals.py)), ukupno 140 KB, i po jedno crtanje.
-  - Porodice istog postolja: Sd.Kfz. 250 (250, 250/7, 250/9, 250/11, 252, 253), 251 (251, 251/1 dva, 251/8, 251/17), 234 (234/3, 234/4, Puma), 222, osmotočkaši 231/232/263, Panzer III, Tiger I, T-34, Sherman, SU.
-- [ ] Claude: iz nalaza izvući predloge, svaki sa uštedom ili dobitkom, cenom rada i rizikom, poređane po koristi za igru:
-  - uštede: izuzeci po crtanjima i veličini fajla; deljeni delovi u porodici istog postolja (gusenice, točkovi, gume), kao elisa: deo se učita jednom, ali samo ako su delovi porodice zaista isti oblik i mera; zajedničke oznake i nalepnice (vlasnik): jedna slika oznaka za sve modele umesto kopije u svakom;
-  - tehnike za igru: kupola i cev kao čvorovi sa osom okretanja, isečeni istim rezom kutijom kao delovi boje ([stl-to-glb.py](../scripts/stl-to-glb.py)); točak kao čvor iz reza prstenom koji već postoji za gume; gusenica sa UV-om duž trake i teksturom koja klizi, kao Hotchkiss; LOD za daleke scene; normal mapa umesto sitne geometrije.
-- [x] Uzorak: Panzer IV ima kupolu koja se u katalogu okreće strelicama, tasterima Q i E i dugmićima na ekranu, cev koja se diže od −8° do +20°, plamen iz vrha cevi i gusenice sa slikom karika koja klizi dok vozi; kupola ne košta trouglove ni KB, samo jedno crtanje, a gusenice +44 KB.
-- [x] Claude: kupola koja se okreće svim tenkovima bazena koji je imaju, odluka vlasnika. Postupak je [glb-turret.py](../scripts/glb-turret.py), tenk po tenk sa snimkom okrenute kupole, a ugao cevi iz izvora upisanog uz tenk. Urađeno 35 tenkova; bez kupole su jurišni topovi, lovci tenkova, tankete L3 i TK3 i M3A3 sa Pak 40, a tenkovi van rata ([outOfWar](../catalog/outOfWar.js)) se ne obrađuju (vlasnik).
-- [ ] Claude: jedno jednostavno zajedničko ponašanje 3D tenka-neprijatelja, za sve igre, sa testom (vlasnik). Na uzoru [EnemyGun](../core3d/actor/artillery/EnemyGun.js), uz kupolu i cev modela. Ima četiri stanja: vozi, cilja, puca i olupina.
-  - Vozi po putanji iz igre i usporava pred tačkom. Ne sudara se sa drugim tenkovima.
-  - Vidi metu samo u dometu i kad ništa ne stoji između njih.
-  - Kupolu okreće ograničenom brzinom, a cev u granicama iz modela.
-  - Puca iz kratkog zastoja, kad cev gleda u metu. Što je meta dalja, to češće promašuje.
-  - Pogođen se okreće prednjim oklopom ka strelcu. Teško oštećen se povlači.
-- [ ] Kad tenkovi budu sređeni i ujednačeni, isto uraditi i za ostala vozila: delovi koji se pomeraju i zajedničko ponašanje (vlasnik).
-- [ ] Gotovo kad: vlasnik ima predloge sa cenom, svaki tenk sa kupolom je okreće u katalogu, tenk-neprijatelj se sam bori u jednoj igri, i odlučeno je šta se još primenjuje na ostale (gusenice, točkovi, deljeni delovi, oznake).
+Ukupno 3,5 do 4 dana; koraci idu redom, jer svaki koristi prethodni.
+
+**Rizici.** `DecalGeometry` pri učitavanju preseca sve trouglove dela: na modelu do 10.000 trouglova to je trenutak, ali se meri na najtežem modelu; ako je sporo, mreža oznaka se čuva posle prvog pravljenja i deli između primeraka istog modela.
 
 <a id="tz-01"></a>
 ### TZ-01 · Merenje težine nivoa botom

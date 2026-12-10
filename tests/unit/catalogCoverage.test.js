@@ -61,7 +61,7 @@ const folders = {
     'sutjeskaLook.js', 'ssGunnerLook.js', 'ssRiflemanLook.js', 'ssOfficerLook.js', 'ssUnits.js', 'heerUnits.js',
     'weaponPackages.js', 'accessoryPackages.js', 'paints.js'],
   // the ships' pool holds only the U-boot, which the catalogue leaves out with the models out of the war (KT-04)
-  'core3d/actor/derived': ['RenaultTracks.js', 'HotchkissTracks.js', 'trackMotion.js', 'tankCondition.js', 'ww2Ships.js'],
+  'core3d/actor/derived': ['RenaultTracks.js', 'HotchkissTracks.js', 'trackMotion.js', 'wheelMotion.js', 'rodMotion.js', 'vehicleTravel.js', 'tankCondition.js', 'turretAim.js', 'aimsAtTarget.js', 'ww2Ships.js'],
   // bases of the planes, and a plane's look, seen in the planes' stories
   // the planes are looks of the Warplane body, seen in its' stories, and the pool's planes fly in theirs as interceptors
   'core3d/aircraft/derived': ['FlyingFortress.js', 'Liberator.js', 'Messerschmitt.js', 'Mitchell.js', 'Spitfire.js',

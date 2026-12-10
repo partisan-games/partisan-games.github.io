@@ -301,11 +301,23 @@
     "kind": "mediumTank",
     "paint": "green4BO",
     "shell": "shell75",
-    "file": "tank/t-34-85/model.glb",
+    "file": "tank/t-34-85/pixel.glb",
     "size": 2.457,
     "noseDeg": 0,
     "muzzle": [0.018, 1.894, -4.029],
-    "sizeNote": "model je duži i širi nego što visina daje: stvarna dužina i širina"
+    "sizeNote": "model je duži i širi nego što visina daje: stvarna dužina i širina",
+    "looks": [
+      {
+        "id": "pixel",
+        "name": "Pixel art"
+      },
+      {
+        "id": "original",
+        "name": "Original",
+        "file": "tank/t-34-85/model.glb",
+        "size": 2.457
+      }
+    ]
   },
   "t-34-85-zis-s-53": {
     "name": "T-34-85 ZiS-S-53",
@@ -565,7 +577,7 @@
     "file": "vehicle/armored-car/sdkfz-233-lowpoly/model.glb",
     "size": 2.086,
     "noseDeg": 0,
-    "muzzle": [0.249, 1.82, -2.351],
+    "muzzle": [0.249, 1.82, -2.291],
     "sizeNote": "srednja razmera stvarne dužine i širine, 5,85 i 2,2 m"
   },
   "sdkfz-234-puma": {

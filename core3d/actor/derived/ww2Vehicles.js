@@ -1,6 +1,5 @@
-import { Vector3 } from 'three'
 import tankCondition from './tankCondition.js'
-import trackMotion from './trackMotion.js'
+import { vehicleTravel } from './vehicleTravel.js'
 import { hits, toughness } from '/core/gameplay/durability.js'
 import { paints } from './ww2/paints.js'
 import pool from '/data/ww2Vehicles.json' with { type: 'json' }
@@ -23,17 +22,7 @@ export const vehicles = Object.fromEntries(Object.entries(pool).map(([id, { file
     ...looks && { looks: looks.map(({ file: lookFile, size: lookSize, noseDeg: lookNose = noseDeg, ...look }) =>
       ({ ...look, ...lookFile && { model: model({ file: lookFile, size: lookSize, noseDeg: lookNose }) } })) } }]))
 
-/**
- * The belts of a pool model that has them pictured, scrolling as `body` drives: the model gives the length of a link
- * (`linkPitch` in the belt's extras), and the belt's own place gives the gauge.
- */
-function poolTracks(mesh, body) {
-  const belt = mesh.getObjectByName('track-left')
-  if (!belt?.userData.linkPitch) return null
-  belt.geometry.computeBoundingBox()
-  const halfGauge = Math.abs(belt.geometry.boundingBox.getCenter(new Vector3()).x)
-  return trackMotion(mesh, () => body, { linkPitch: belt.userData.linkPitch, halfGauge })
-}
+const poolTravel = (mesh, body) => vehicleTravel(mesh, () => body)
 
 /** How fast each class drives, as the Hotchkiss and the Renault of the games do. */
 const speeds = { lightTank: 2, mediumTank: 2, heavyTank: 2, armoredCar: 3, car: 3, truck: 3, mine: 1 }
@@ -42,7 +31,7 @@ const speeds = { lightTank: 2, mediumTank: 2, heavyTank: 2, armoredCar: 3, car: 
 export function descriptionOf(id) {
   const { kind, shell, model, muzzle } = vehicles[id]
   const body = { speed: speeds[kind], ...toughness(kind) }
-  const description = { model, animDict: {}, partMotion: tankCondition(poolTracks), deathPose: 'armor', body }
+  const description = { model, animDict: {}, partMotion: tankCondition(poolTravel), deathPose: 'armor', body }
   if (!shell) return description
   const { damage } = hits[shell]
   return { ...description, attackSound: 'cannon-shot.mp3', attackProfile: 'cannon', cannonFlash: { muzzle, muzzleNode: 'muzzle' },

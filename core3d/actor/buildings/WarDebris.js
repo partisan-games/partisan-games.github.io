@@ -2,6 +2,7 @@ import { Box3, DoubleSide, Mesh, MeshLambertMaterial, MeshPhongMaterial, PlaneGe
 import { loadedModel } from '/core3d/assets/models.js'
 import wreckFire from '/core3d/actor/characters/wreckFire.js'
 import { paintVehicleCondition } from '/core3d/actor/derived/tankCondition.js'
+import wheelMotion from '/core3d/actor/derived/wheelMotion.js'
 
 const armyWindows = 'ArmyTruck_Window_ArmyTruck_Glass_0'
 const glass = new MeshPhongMaterial({ color: 0x465d60, transparent: true, opacity: .38,
@@ -89,6 +90,9 @@ export class TruckDebris extends WarDebris {
     this.wheels = truckWheels(this.mesh, look.wheels)
     this.travel = 0
     this.wheelTurn = new Quaternion()
+    // it drives straight along z, a model of wheels of their own rolling as it goes
+    const heading = look.forward < 0 ? Math.PI / 2 : -Math.PI / 2
+    this.rolling = wheelMotion(this.mesh, () => ({ x: this.mesh.position.x, z: this.mesh.position.z, yaw: heading, dead: this.destroyed }))
     this.paint = paintVehicleCondition(this.mesh, () => this.destroyed ? 2 : 0,
       { wreckFile: look.wreckFile })
   }
@@ -116,6 +120,7 @@ export class TruckDebris extends WarDebris {
       const distance = look.forward * 4 * dt
       this.travel += distance
       this.mesh.position.z += distance
+      this.rolling?.update()
       for (const { part, axis, radius, center, offset, rest } of this.wheels) {
         this.wheelTurn.setFromAxisAngle(axis, this.travel / radius)
         part.position.copy(offset).applyQuaternion(this.wheelTurn).add(center)
@@ -128,6 +133,7 @@ export class TruckDebris extends WarDebris {
   }
 
   end() {
+    this.rolling?.dispose()
     this.wreckFlames?.dispose()
     this.paint?.dispose()
   }

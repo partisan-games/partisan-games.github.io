@@ -5,16 +5,17 @@ import FallingBomb, { fallingBomb } from '../projectiles/FallingBomb.js'
 import Missile, { missile } from '../projectiles/Missile.js'
 import { bombPull } from '../projectiles/Bomb.js'
 import { toughness } from '../../durability.js'
-import { mayEnter, parked, touchdown } from './planeStates.js'
+import { mayEnter, staticState, touchdown } from './planeStates.js'
 
 /**
  * Measured from the earlier warplane, which flew on into the screen while the world came at it: its `speed` in
- * metres a second, its cruising `height` and the seconds between bombs. Steered, it takes up its new
- * speed across or up by `steering`, and down to none by `braking`, each a second; it banks as it moves across, up to
- * `maxRoll`, by `banking` a second. Landing, it sinks at `sink` of its speed and brakes on the ground as every plane
+ * metres a second, its cruising `height` and the seconds between bombs. Steered across, it first banks, up to
+ * `maxRoll` by `banking` a second, slowly as a bomber does (owner), and then drifts the way it leans, so its ailerons
+ * move before it turns, as in a real plane (owner); up, it takes up its new speed by `steering`, and down to none by
+ * `braking`, each a second. Landing, it sinks at `sink` of its speed and brakes on the ground as every plane
  * does; shot down, it rolls over by `crashRoll` a second.
  */
-export const warplane = { speed: 40, height: 60, reload: .5, steering: 12, braking: 18, banking: 6,
+export const warplane = { speed: 40, height: 60, reload: .5, steering: 12, braking: 18, banking: 1.5,
   maxRoll: Math.PI / 6, sink: .5, crashRoll: .375 }
 
 /**
@@ -30,11 +31,11 @@ export const ordnance = {
 /** A model as the plain warplane, a bomber: its speed, firepower and rate of bombs as shares, and its toughness. */
 const plainPerformance = { speed: 1, ...toughness('bomber'), firepower: 1, bombRate: 1 }
 
-/** It flies, stands parked, comes down to land, drops its bombs as fast as it reloads, or is shot down. */
+/** It flies, stands still, comes down to land, drops its bombs as fast as it reloads, or is shot down. */
 const states = {
   idle: {},
   move: {},
-  parked,
+  static: staticState,
   land: {},
   attack: { update: plane => plane.dropBomb() },
   dead: {},
@@ -128,15 +129,16 @@ export default class Warplane extends Body {
         this.y = Math.max(this.groundAt(this.x, this.z) + this.size.height * 2 / 3, this.y - this.speed * warplane.sink * dt)
         if (this.dead) this.roll -= warplane.crashRoll * dt
       } else this.speed = Math.max(0, this.speed - touchdown.brake * dt)
-    } else if (this.state !== 'parked') {
-      // its right, flying into the screen, is +x
-      this.move('x', this.steering.across * this.speed, dt, -this.limit, this.limit)
+    } else if (this.state !== 'static') {
+      const { across } = this.steering, held = across > 0 ? this.x >= this.limit : across < 0 && this.x <= -this.limit
+      // at its limit it levels its wings
+      const lean = held ? 0 : -across * warplane.maxRoll
+      this.roll += (lean - this.roll) * (1 - Math.exp(-warplane.banking * dt))
+      // its right, flying into the screen, is +x: it drifts the way it leans
+      this.move('x', -this.roll / warplane.maxRoll * this.speed, dt, -this.limit, this.limit)
       this.move('y', this.steering.climb * this.speed * .5, dt, this.heights.min, this.heights.max)
     }
-    if (!this.dead) {
-      const roll = this.landing ? 0 : -this.velocity.x / Math.max(this.speed, .001) * warplane.maxRoll
-      this.roll += (roll - this.roll) * (1 - Math.exp(-warplane.banking * dt))
-    }
+    if (this.landing && !this.dead) this.roll *= Math.exp(-warplane.banking * dt)
     super.update(dt)
     this.bombs.update(dt, this.targets)
   }

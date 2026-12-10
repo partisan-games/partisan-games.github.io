@@ -34,15 +34,17 @@ test('the Kraljevo scene fields ten insurgents behind their parapet against thir
   t.mock.method(MTLLoader.prototype, 'loadAsync', async() => new MTLLoader().parse('', ''))
   const { default: Kraljevo } = await import('/scenes/kraljevo/Main.js')
   const { posts, kraljevo } = await import('/scenes/kraljevo/kraljevo.js')
-  const cleanups = [], objects = []
+  const cleanups = [], objects = [], entries = []
   const scene = {
     scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(), controllers: [],
-    session: { scope: { add: cleanup => cleanups.push(cleanup) }, clock: new GameClock(), active: true },
+    session: { scope: { add: cleanup => cleanups.push(cleanup) }, clock: new GameClock(), active: true,
+      gameplay: { after: (seconds, action) => entries.push({ seconds, action }) } },
     add: (...items) => objects.push(...items), addMesh(mesh) {
       this.scene.add(mesh)
     },
     ui: { scoreUI: (label, value) => `${label} ${value}` },
     arm: Kraljevo.prototype.arm, burst: Kraljevo.prototype.burst, loadThrow: Kraljevo.prototype.loadThrow,
+    sendPanzers: Kraljevo.prototype.sendPanzers,
   }
   t.after(() => {
     for (const object of objects) object.end?.()
@@ -53,6 +55,7 @@ test('the Kraljevo scene fields ten insurgents behind their parapet against thir
   assert.ok(hud.startsWith('Comrades 10'))
   assert.match(hud, /<progress[^>]*value="100"/, 'the tank whole, its armor bar full')
   assert.equal(scene.guns.length, 2, 'two German guns fire at it')
+  assert.deepEqual(entries.map(({ seconds }) => seconds), kraljevo.panzers.entries.map(({ after }) => after), 'two German tanks follow, at their times')
   assert.equal(new Set(scene.comrades.map(({ x, z }) => `${x},${z}`)).size, 10)
   assert.equal(scene.controllers.filter(controller => controller instanceof Assault).length, 40, 'the insurgents and the Germans alike')
   const viewOf = body => objects.find(object => object.body === body && object.mesh)

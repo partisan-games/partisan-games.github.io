@@ -427,7 +427,36 @@ def t34_lowpoly_palette():
         write_glb(T_34_LOWPOLY, gltf, with_pictures(gltf, binary, {gltf['images'][0]['bufferView']: lambda _: redrawn}))
 
 
-BR_50, BR_52 = 'assets/models/vehicle/train/br50/model.glb', 'assets/models/vehicle/train/br52/model.glb'
+PANZER_II_LOWPOLY = 'assets/models/tank/panzer-ii-lowpoly/model.glb'
+# its parts take their greys from one column of its palette, 8 px wide: the tracks the grey 35, the road wheels 127,
+# the black of the gun's mouth and visors and the white of its lights keep theirs, and every other grey is the paint
+PANZER_II_LOWPOLY_COLUMN, PANZER_II_LOWPOLY_PAINT = slice(240, 248), 51
+PANZER_II_LOWPOLY_GREYS = {35: TRACK, 127: ROAD_WHEEL}
+
+
+def panzer_ii_lowpoly_palette():
+    """
+    The lowpoly Panzer II's greys in Dunkelgrau, each as light against the paint as it was, its tracks steel and its road
+    wheels a shade lighter, as the lowpoly T-34's; from the picture as it came, its greys telling its parts.
+    """
+    gltf, binary = read_glb(open(PANZER_II_LOWPOLY, 'rb').read())
+    pixels = picture(gltf, binary, 0)
+    column = pixels[:, PANZER_II_LOWPOLY_COLUMN]
+    grey = column.mean(-1)
+    # painted, the column is no longer grey
+    if np.abs(column - grey[..., None]).max() > 4:
+        return
+    paint = np.array(from_afar(GREY)) * 255 * (grey / PANZER_II_LOWPOLY_PAINT)[..., None]
+    for value, colour in PANZER_II_LOWPOLY_GREYS.items():
+        paint[np.abs(grey - value) < 3] = np.round(np.array(colour) * 255)
+    kept = (grey < 20) | (grey > 200)
+    painted = pixels.copy()
+    painted[:, PANZER_II_LOWPOLY_COLUMN] = np.where(kept[..., None], column, np.clip(np.round(paint), 0, 255))
+    redrawn = encoded(gltf, 0, painted)
+    write_glb(PANZER_II_LOWPOLY, gltf, with_pictures(gltf, binary, {gltf['images'][0]['bufferView']: lambda _: redrawn}))
+
+
+BR_50, BR_52 ='assets/models/vehicle/train/br50/model.glb', 'assets/models/vehicle/train/br52/model.glb'
 
 
 def picture_with_alpha(gltf, binary, image):
@@ -630,6 +659,9 @@ GLB_COLOURS = {
     'assets/models/vehicle/truck/opel-maultier/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'tyre': RUBBER},
     'assets/models/vehicle/truck/polski-fiat-621/model.glb': {'paint': from_afar(GREY), 'tyre': RUBBER},
     'assets/models/tank/su-100/model.glb': {'paint': from_afar(GREEN_4BO), 'gun': from_afar(GREEN_4BO), 'track': from_afar(GREEN_4BO)},
+    # the T-28 of the print kit (scripts/stl-to-glb.py), Soviet 4BO; what is left of its track after the belts (side plate,
+    # wheels) is in army colour, the belts steel
+    'assets/models/tank/t-28/model.glb': {'paint': from_afar(GREEN_4BO), 'track': from_afar(GREEN_4BO)},
     'assets/models/tank/l6-40/model.glb': {'paint': from_afar(ITALIAN_GREY_GREEN), 'track': TRACK, 'gun': from_afar(ITALIAN_GREY_GREEN)},
     'assets/models/tank/nimrod/model.glb': {'paint': from_afar(HUNGARIAN_GREEN), 'gun': from_afar(HUNGARIAN_GREEN), 'track': TRACK},
     'assets/models/tank/m5a1-stuart/model.glb': {'paint': from_afar(OLIVE_DRAB), 'gun': from_afar(OLIVE_DRAB), 'track': TRACK},
@@ -678,6 +710,8 @@ GLB_COLOURS = {
     'assets/models/vehicle/armored-car/sdkfz-263-8rad/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'tyre': RUBBER, 'gun': from_afar(GREY)},
     'assets/models/vehicle/armored-car/sdkfz-234-3/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'tyre': RUBBER, 'gun': from_afar(GREY)},
     'assets/models/vehicle/armored-car/sdkfz-234-4/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'tyre': RUBBER, 'gun': from_afar(GREY)},
+    # the Puma's wheels are the 234/4's (scripts/glb-wheel-reuse.mjs); its hull and turret keep the picture, bare they take the pool's paint
+    'assets/models/vehicle/armored-car/sdkfz-234-puma/model.glb': {'tyre': RUBBER},
     'assets/models/vehicle/armored-car/sdkfz-247/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'tyre': RUBBER, 'gun': from_afar(GREY)},
     'assets/models/vehicle/armored-car/steyr-adgz/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'tyre': RUBBER, 'gun': from_afar(GREY)},
     'assets/models/vehicle/armored-car/sdkfz-250-7/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'tyre': RUBBER, 'gun': from_afar(GREY)},
@@ -773,6 +807,7 @@ GLB_COLOURS = {
     # the German light field howitzer of 1942, in Dunkelgrau as all German vehicles in Yugoslavia (owner), and the
     # Soviet 50 mm company mortar in 4BO; both one material, as their print STLs are not closed for cutting out the tyres
     'assets/models/weapon/cannon/lefh-18-40/model.glb': {'paint': from_afar(GREY)},
+    # the Flak 18 from a print kit (3DBreed, 1:56), one material, in Dunkelgrau as all German weapons in Yugoslavia (owner)
     'assets/models/weapon/mortar-rm-38/model.glb': {'paint': from_afar(GREEN_4BO)},
     'assets/models/weapon/cannon/maxim-1910/model.glb': {'paint': from_afar(GREEN_4BO), 'gun': from_afar(GREEN_4BO), 'track': from_afar(GREEN_4BO)},
     'assets/models/vehicle/truck/katyusha/model.glb': {'paint': from_afar(GREEN_4BO), 'tyre': RUBBER},
@@ -854,6 +889,24 @@ BARE_COLOURS = {
 }
 
 
+# GLB pictures whose material is too glossy (roughness .6 from the export) for painted armour: matte as the vehicles' paints are
+MATTE_GLB = {'assets/models/vehicle/armored-car/sdkfz-234-puma/model.glb': ['01_-_Default1']}
+MATTE_ROUGHNESS = .9
+
+
+def set_matte():
+    for path, names in MATTE_GLB.items():
+        gltf, binary = read_glb(open(path, 'rb').read())
+        changed = False
+        for material in gltf['materials']:
+            pbr = material['pbrMetallicRoughness']
+            if material['name'] in names and pbr.get('roughnessFactor') != MATTE_ROUGHNESS:
+                pbr['roughnessFactor'] = MATTE_ROUGHNESS
+                changed = True
+        if changed:
+            write_glb(path, gltf, binary)
+
+
 def set_bare_colours():
     for path, colours in BARE_COLOURS.items():
         gltf, binary = read_glb(open(path, 'rb').read())
@@ -897,6 +950,7 @@ if __name__ == '__main__':
     t26_without_red()
     type159_museum_green()
     t34_lowpoly_palette()
+    panzer_ii_lowpoly_palette()
     locomotives_black()
     ba64_without_snow()
     marked = [path for path, paint in ((PANZER_III_DETAILED, panzer_iii_detailed_dunkelgrau),
@@ -904,6 +958,7 @@ if __name__ == '__main__':
     ford_wider_tyres()
     set_colours()
     set_glb_colours()
+    set_matte()
     set_bare_colours()
     # the FBX painted from the files as they came lose the shade of their corners, which is baked anew
     if fbx:

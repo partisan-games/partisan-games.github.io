@@ -2,7 +2,7 @@
 
 [model.glb](model.glb) koriste [katalog](../../../../pages/catalog.html#3d/letelice/ju-52) i nivo Drvar kroz isti prikaz.
 
-Sve četiri teksture su ugrađene u GLB.
+Sve četiri teksture su ugrađene u GLB; fajl je 181 KB (od 239 KB): slike unutrašnjosti kabine i senki (`detail1`, `detail2`) su na 256 px, a slika spoljašnjosti i oznaka na 512 px.
 
 Model ima 9.061 trougao, 5 materijala i 12 primitiva za iscrtavanje; prozirni delovi i tri propelera su odvojeni.
 

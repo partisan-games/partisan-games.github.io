@@ -67,7 +67,7 @@ export const soldiers = [
 export const aircraft3d = [
   {
     // a transport, compared with the bombers of its size
-    id: 'junkers-ju-52-model', name: 'Ju 52', game, block: ju52Module, stage: Stage3D, bomber: true,
+    id: 'junkers-ju-52-model', name: 'Ju 52', game, block: ju52Module, stage: Stage3D,
     create: async stage => {
       await requestModels(ju52Module.models)
       const body = new Transport({ y: 20, initial: 'idle' })

@@ -67,6 +67,8 @@ Broj šejdera nije mera curenja: deljeni renderer ih čuva i prevodi materijal t
 
 [Probe](../scripts/probe.js) meri 3D nivo preko `renderer.info.render` posle jednog `render`: pozive za crtanje i trouglove, a čiji su, pokazuje razlika kad se grupa sakrije. Kasna faza igre dostiže se pozivanjem `session.update` i `update` scene u petlji, uz neranjivog igrača. Sačekati stvarnu posledicu držanog tastera, jer je softverski 3D spor; `waitForFunction` ima sinhron predikat. Adresa stranice sa parametrom, kao `/?at=1295#ostrelj`, otvara igru bez `window.sceneManager`, pa ga prvi `eval:` uzima sam: `import('/scenes/SceneManager.js').then(m => (window.S = m.default.instance.scene, 1))`. Ime priče u adresi kataloga ide kroz `slug`, pa „E-3” postaje `e-3`, a adresa počinje dimenzijom (`catalog/3d/automobili/willys-mb`); nepoznata adresa bez greške otvara prvu priču, pa se na snimku proverava ime u panelu. Headless Escape ne dokazuje oslobađanje pointer lock-a, a pravi touch zahteva držanje i nezavisne pokazivače, ne samo `tap`.
 
+Tasteri u katalogu (kupola, krilca) stižu tek kad je platno u fokusu: pre tastera ide `click:#canvas-3d`, pa `ArrowLeft:2000`; bez toga se ništa ne pomera i greška se ne vidi.
+
 ## Granice provera
 
 - **Izgled** se proverava okom, igranjem, bez obavezne serije screenshot-ova svake teme i ekrana. Prolaz testova, offline kadar i različiti hashovi kadrova ne dokazuju prirodnu animaciju ni vlasnikovo prihvatanje; izdvojen PNG ili GIF nije dokaz igre.

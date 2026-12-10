@@ -13,7 +13,7 @@ import { createPageElements } from './helpers/dom.js'
 import { loadImages } from './helpers/images.js'
 import { motionClip, motionFilesFromDisk } from './helpers/motions.js'
 
-test('the Bf 109 in the catalogue shows its states and is flown and fired with the game keys', async t => {
+test('the Bf 109 in the catalogue shows its states, deflects its control surfaces and fires with the game keys', async t => {
   createPageElements()
   t.mock.method(THREE.ImageBitmapLoader.prototype, 'load', (_url, onLoad) => {
     queueMicrotask(() => onLoad({ width: 512, height: 512 }))
@@ -26,7 +26,8 @@ test('the Bf 109 in the catalogue shows its states and is flown and fired with t
   const { aircraft } = await import('/catalog/stories/objects3d.js')
   const { default: GameClock } = await import('/core/runtime/GameClock.js')
   const clock = new GameClock(), cleanup = []
-  const stage = { controllers: [], session: { clock, scope: { add: fn => cleanup.push(fn) } }, add() {}, addBehind() {} }
+  const added = []
+  const stage = { controllers: [], session: { clock, scope: { add: fn => cleanup.push(fn) } }, add: (...blocks) => added.push(...blocks), addBehind() {} }
   t.after(() => cleanup.reverse().forEach(fn => fn()))
   const story = aircraft.find(({ id }) => id === 'lovac-bf-109-3d')
   assert.equal(story.name, 'Bf 109')
@@ -39,8 +40,11 @@ test('the Bf 109 in the catalogue shows its states and is flown and fired with t
   const heading = body.yaw
   controls.update()
   body.update(.2)
-  assert.equal(body.state, 'flown', 'the arrows take it over')
-  assert.ok(body.yaw < heading && body.roll < 0, 'it turns right, banking')
+  // a plane with control surfaces of its own keeps still in the catalogue, the arrows only deflect them (owner)
+  assert.equal(body.yaw, heading, 'the arrows leave the plane where it is')
+  const aileron = added.map(block => block?.mesh).find(mesh => mesh?.getObjectByName('aileron-left')).getObjectByName('aileron-left')
+  for (const controller of stage.controllers) controller.update?.(.2)
+  assert.notEqual(aileron.rotation.x, 0, 'they deflect its ailerons')
   keys.attack = true
   clock.advance(.2)
   controls.update()
@@ -338,7 +342,8 @@ test('the catalogue trucks roll on their axles, keep painted wrecks and use dark
     assert.equal(truck.wreckFlames, undefined)
     const wheels = []
     truck.mesh.traverse(wheel => {
-      if (!/^Wheel_/.test(wheel.name)) return
+      // the Opel Blitz has wheels of its own (`wheel-*`), the Henschel the Army Truck's, sharing the chassis origin
+      if (!/^(Wheel_|wheel-)/.test(wheel.name)) return
       const box = new THREE.Box3().setFromObject(wheel, true)
       const center = box.getCenter(new THREE.Vector3())
       wheels.push({

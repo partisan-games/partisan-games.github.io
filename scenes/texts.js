@@ -83,10 +83,11 @@ export const texts = {
     record: killed => `You killed ${killed} enemies. That’s a new record!`,
   },
   rajlovac: {
-    report: 'Rajlovac Airfield, Sarajevo, 1943\n\nGerman planes from this airfield sow death among our comrades. Your task is to sneak in and destroy them.',
+    report: 'Rajlovac Airfield near Sarajevo, night of 10–11 August 1943\n\nThe 1st Krajina Proletarian Brigade strikes the main German and NDH air base in Bosnia. The garrison has been warned. Burn the parked planes with Molotov cocktails and withdraw.',
     intro: 'Destroy all enemy aircraft.',
     victory: 'All enemy planes were destroyed.',
     defeat: 'You are dead.',
+    reinforcements: 'Troops from Sarajevo are coming!',
   },
   drvar: {
     report: 'Drvar, 25 May 1944\n\nGerman paratroopers descend on Drvar to capture the Partisan Supreme Headquarters. Hold the churchyard until reinforcements from the 3rd Brigade of the 6th Lika Division reach you.',

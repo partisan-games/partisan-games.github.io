@@ -5,7 +5,7 @@ import Bullet from '../projectiles/Bullet.js'
 import FallingBomb from '../projectiles/FallingBomb.js'
 import { hits, toughness } from '../../durability.js'
 import { firearmOf } from '../../Firearm.js'
-import { mayEnter, parked, touchdown } from './planeStates.js'
+import { mayEnter, staticState, touchdown } from './planeStates.js'
 
 /**
  * A fighter that hunts a bomber, in the bomber's own frame, where the world flows past: it closes at `speed` metres a
@@ -43,8 +43,8 @@ const straight = { update: (plane, dt) => plane.fly(0, dt) }
 const states = {
   idle: straight,
   move: straight,
-  /** It stands parked. */
-  parked,
+  /** It stands still. */
+  static: staticState,
   /** It glides down to the ground and rolls to a stop, for good. */
   land: {
     update: (plane, dt) => {

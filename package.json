@@ -11,7 +11,7 @@
   },
   "scripts": {
     "prestart": "node scripts/site-header.js",
-    "start": "npx live-server",
+    "start": "npx live-server --ignorePattern=.*",
     "lint": "eslint --fix core core3d scenes ui catalog scripts tests config.js games.js playwright.config.js",
     "test": "node --disable-warning=ExperimentalWarning --import ./tests/unit/setup/register.js --test \"tests/unit/**/*.test.js\"",
     "check": "node scripts/check-project.js",

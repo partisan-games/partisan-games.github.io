@@ -8,7 +8,7 @@ import { hits } from '/core/gameplay/durability.js'
  * it fires if the gun has reloaded. Its shell flies from the barrel to the ground at the charged range and bursts on
  * the first thing it meets on the way, or on the ground there; the burst takes up to `damage` off everyone within
  * `radius` metres, less the farther off, and throws loose things within it away at up to `throw` metres a second.
- * A target nearer than `hitWidth` metres to the line of fire is hit outright.
+ * A target nearer than `hitWidth` metres to the line of fire is hit outright; one that is wider says so in its own `hitWidth`.
  */
 export const tankGun = { reload: 1.5, range: [20, 120], charge: 50, radius: 4, damage: hits.shell37.damage, throw: 12, hitWidth: .8 }
 export const shellFlight = { speed: 260, minimumTime: .12 }
@@ -53,6 +53,25 @@ export default class TankGun {
     return { muzzle, way: mesh.getWorldDirection(new THREE.Vector3()) }
   }
 
+  /** The ground `range` metres along `barrel` from `muzzle`, as the charged range lays the shell; `solids` are what the world has but the tank. */
+  groundPoint(range, muzzle, barrel, solids = this.world.rigidBodies.filter(mesh => mesh !== this.tank.mesh)) {
+    const end = barrel.clone().multiplyScalar(range).add(muzzle)
+    if (this.groundAt) end.y = this.groundAt(end.x, end.z)
+    else {
+      this.raycaster.set(point.copy(end).setY(end.y + 50), away.set(0, -1, 0))
+      this.raycaster.far = Infinity
+      const [below] = this.raycaster.intersectObjects(solids, true)
+      if (below) end.copy(below.point)
+    }
+    return end
+  }
+
+  /** The point the barrel is laid on at the charged `range`, which a view turns the turret and gun toward. */
+  aimPoint(range = this.power) {
+    const { muzzle, way } = this.line
+    return this.groundPoint(range, muzzle, way)
+  }
+
   /**
    * Where a shell fired now would burst, `at`: on the first of the living `targets` near the line of fire, `struck`, or
    * the first thing it meets, `impact`. A shell this fast flies all but straight, and the charged `range` sets where it
@@ -64,14 +83,7 @@ export default class TankGun {
     const solids = this.world.rigidBodies.filter(mesh => mesh !== this.tank.mesh)
     // the physics moves the meshes after the last frame was drawn
     for (const mesh of solids) mesh.updateMatrixWorld()
-    const end = barrel.clone().multiplyScalar(range).add(muzzle)
-    if (this.groundAt) end.y = this.groundAt(end.x, end.z)
-    else {
-      this.raycaster.set(point.copy(end).setY(end.y + 50), away.set(0, -1, 0))
-      this.raycaster.far = Infinity
-      const [below] = this.raycaster.intersectObjects(solids, true)
-      if (below) end.copy(below.point)
-    }
+    const end = this.groundPoint(range, muzzle, barrel, solids)
     const way = end.clone().sub(muzzle)
     const length = way.length()
     way.normalize()
@@ -86,7 +98,7 @@ export default class TankGun {
       const along = point.set(target.x, target.y, target.z).sub(muzzle).dot(way)
       if (along <= 0 || along >= reach) continue
       const aside = point.sub(away.copy(way).multiplyScalar(along)).length()
-      if (aside < tankGun.hitWidth) [reach, struck] = [along, target]
+      if (aside < (target.hitWidth ?? tankGun.hitWidth)) [reach, struck] = [along, target]
     }
     const at = struck ? new THREE.Vector3(struck.x, struck.y, struck.z) : way.clone().multiplyScalar(reach).add(muzzle)
     return { at, impact, struck, muzzle, way }

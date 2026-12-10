@@ -36,6 +36,7 @@ import FieldGunDamage from '/core3d/actor/artillery/FieldGunDamage.js'
 import EnemyGun, * as enemyGunModule from '/core3d/actor/artillery/EnemyGun.js'
 import EnemyGunModel from '/core3d/actor/artillery/EnemyGunModel.js'
 import { flightInPlace } from './helpers.js'
+import controlSurfaces from '/core3d/actor/aircraft/controlSurfaces.js'
 
 /** Seconds the loaded field gun waits before it recoils. */
 const firingPause = 1
@@ -95,6 +96,25 @@ const fieldGun = async(stage, _way, crewShown) => {
 }
 
 /**
+ * What the keys steer for a plane of `model` and `body`: a model with control surfaces of its own stays still and the
+ * keys only deflect them, as they are small beside a turn of the whole plane (owner); any other plane is steered itself.
+ */
+function steeredBy(stage, model, body) {
+  const stick = { steering: { across: 0, climb: 0 } }
+  const surfaces = controlSurfaces(model.mesh, stick)
+  if (!surfaces) return body
+  stage.controllers.push(surfaces)
+  return {
+    steer: command => {
+      stick.steering = command
+    },
+    get landing() {
+      return body.landing
+    },
+  }
+}
+
+/**
  * A fighter of `plane`'s module flying on in place, as the bombers do, at an unseen stand-in for the bomber ahead of it and off to its side:
  * attacking, it turns at the stand-in and fires when it has it in its sights, pulling away or flown it stays in place;
  * moving, it flies on across the stage; landing, it glides down and rolls to a stop; shot down, it falls.
@@ -109,11 +129,12 @@ const fighter = plane => async stage => {
   // at rest it flies on, holding its fire until told, by Space or its attack button
   body.setState('idle')
   flightInPlace(stage, body, {}, ['attack', 'extend', 'flown'])
+  const steered = steeredBy(stage, model, body)
   // the game's keys fly it as the warplanes are flown: Space fires its guns and Enter drops a bomb, if it carries any
   const trigger = { set firing(on) {
     if (on) body.fire()
   } }
-  playerControls(stage, input => new WarplaneKeys(body, input, { bombKey: inputLayouts.warplane.bombKey, guns: trigger,
+  playerControls(stage, input => new WarplaneKeys(steered, input, { bombKey: inputLayouts.warplane.bombKey, guns: trigger,
     release: () => body.bombs && body.dropBomb() }), inputLayouts.warplane)
   return body
 }
@@ -135,7 +156,9 @@ const bomber = (plane, looks) => async(stage, _way, look) => {
   }
   const guns = new GunTurrets({ plane: body, clock: stage.session.clock, turrets: plane.description.turrets })
   stage.add(body, model, guns, new ProjectilesModel(guns, { shotSound: 'aircraft-gun.mp3' }))
-  playerControls(stage, input => new WarplaneKeys(body, input, { bombKey: inputLayouts.warplane.bombKey, guns }), inputLayouts.warplane)
+  const steered = steeredBy(stage, model, body)
+  playerControls(stage, input => new WarplaneKeys(steered, input, { bombKey: inputLayouts.warplane.bombKey, guns,
+    release: () => body.dropBomb() }), inputLayouts.warplane)
   const fighter = new Dummy({ size: { length: 9, height: 3, width: 10 } })
   guns.targets.push(fighter)
   let around = 0
@@ -169,13 +192,13 @@ const pooledBombers = new Set(['ju-88', 'b-25-lowpoly', 'he-111', 'he-111-b', 'j
 
 export const aircraft = [
   { id: 'bombarder-b-17-3d', name: 'B-17 Flying Fortress', game: gameTitles('ratweek'), block: warplaneModule, stage: Stage3D,
-    create: bomber(flyingFortressModule), bomber: true },
+    create: bomber(flyingFortressModule) },
   { id: 'bombarder-b-24-3d', name: 'B-24 Liberator', game: gameTitles('ratweek'), block: warplaneModule, stage: Stage3D,
     looks: [{ id: 'pixel-art', name: 'Pixel art', value: true }, { id: 'original', name: 'Osnovna' }],
-    create: bomber(liberatorModule, liberatorLooks), bomber: true },
+    create: bomber(liberatorModule, liberatorLooks) },
   { id: 'bombarder-b-25-3d', name: 'B-25 Mitchell', game: gameTitles('ratweek'), block: warplaneModule, stage: Stage3D,
     looks: [{ id: 'pixel-art', name: 'Pixel art', value: true }, { id: 'original', name: 'Osnovna' }],
-    create: bomber(mitchellModule, mitchellLooks), bomber: true },
+    create: bomber(mitchellModule, mitchellLooks) },
   { id: 'lovac-bf-109-3d', name: 'Bf 109',
     game: 'Zajednička biblioteka', block: interceptorModule, stage: Stage3D,
     create: fighter(messerschmittModule) },

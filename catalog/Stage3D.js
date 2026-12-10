@@ -6,7 +6,7 @@ import { bodyBox, createOrbitControls } from '/core3d/helpers.js'
 import optimizeGeometry from '/core3d/assets/optimizeGeometry.js'
 import stageColors from './stageColors.js'
 import { giveMaps, hasMaps, takeMaps } from './untextured.js'
-import { zoomStep } from './scales.js'
+import { openingZoom3D } from './scales.js'
 import runCleanups from '/core/runtime/runCleanups.js'
 
 /** How far the floor reaches each way from the middle, in metres: far enough to see a plane fly on, land and stop. */
@@ -276,12 +276,12 @@ export default class Stage3D extends Scene3D {
     return true
   }
 
-  /** Frame the actor itself, including the initial altitude of birds and airships, and come one zoom step nearer. */
+  /** Frame the actor itself, including the initial altitude of birds and airships, and come two zoom steps nearer. */
   frame(block) {
     const mesh = this.meshOf(block)
     if (!mesh) return
     const slope = Math.tan(this.camera.fov * Math.PI / 360)
-    if (this.frameBillboard(mesh, slope) || this.frameWhole(mesh, slope)) this.zoomBy(zoomStep)
+    if (this.frameBillboard(mesh, slope) || this.frameWhole(mesh, slope)) this.zoomBy(openingZoom3D)
   }
 
   /** Aims the camera at all of `mesh`, or at its sort's shared frame, from where it just fits; false when it is empty. */

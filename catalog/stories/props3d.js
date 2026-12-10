@@ -34,6 +34,7 @@ import modelStatistics from '/data/modelStatistics.json' with { type: 'json' }
 import Gun, * as gunModule from '/core3d/actor/derived/ww2Guns.js'
 import * as weapons from '/core3d/actor/weaponModels.js'
 import { inCatalog } from '../outOfWar.js'
+import turretKeys, { turretsOf } from '../turretKeys.js'
 
 /** The props of a camp, each with its group by what it is, so any game can take the same one. */
 const camp = [
@@ -192,6 +193,8 @@ const debris = Object.entries(warDebrisModule.warDebris).map(([kind, { name, mod
     await requestModels([model])
     const block = hasTruckWreck(kind) ? new TruckDebris(kind) : new WarDebris(kind)
     stage.add(block)
+    const turrets = turretsOf(block.mesh)
+    if (turrets.length) stage.controllers.push(turretKeys(turrets))
     return block
   },
 }))
@@ -301,6 +304,8 @@ const trains = Object.entries(trainModule.railwayCars).filter(([kind]) => !tende
     // a locomotive shows its front, the other way from the wagons (owner, 2026-12-05)
     if (engine) block.mesh.rotation.y = Math.PI
     stage.add(block)
+    const turrets = turretsOf(block.mesh)
+    if (turrets.length) stage.controllers.push(turretKeys(turrets))
     return block
   },
 }))

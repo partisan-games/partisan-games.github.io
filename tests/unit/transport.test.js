@@ -33,8 +33,8 @@ test('its nose points the way it flies across the view', () => {
   assert.equal(left.mesh.material.map.repeat.x, 1)
 })
 
-test('parked pauses flight and move resumes it without creating a drop', () => {
-  const plane = new Transport({ y: 30, initial: 'parked' })
+test('static pauses flight and move resumes it without creating a drop', () => {
+  const plane = new Transport({ y: 30, initial: 'static' })
   fly(plane, 1)
   assert.equal(plane.x, 0)
   plane.setState('move')

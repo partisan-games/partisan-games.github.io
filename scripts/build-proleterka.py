@@ -105,9 +105,15 @@ def facing(face, direction):
         face.normal_flip()
 
 
+# the faces of each wheel, which a game rolls, so that every part of it must show once it has turned
+WHEEL_FACES = []
+
+
 def wheel(x, y, side, spokes=6, segments=14):
     """A spoked wheel on the rail at `y`, its tyre and rim a ring, its hub and spokes inside, on the `side` -1 or 1;
-    the face of its rim towards the engine's middle, which the frame hides, is left out."""
+    the face of its rim towards the engine's middle, which the frame hides, is left out. Its axle end and the crank pin
+    that carries the coupling rod turn with it."""
+    before = set(mesh.faces)
     inner, width = WHEEL_R - .07, .1
     ring = [[mesh.verts.new((x + dx, y + r * cos(2 * pi * k / segments), WHEEL_R + r * sin(2 * pi * k / segments)))
              for k in range(segments)] for r in (WHEEL_R, inner) for dx in (-width / 2, width / 2)]
@@ -129,6 +135,10 @@ def wheel(x, y, side, spokes=6, segments=14):
     for k in range(spokes):
         a = 2 * pi * (k + .5) / spokes
         beam(centre, centre + Vector((0, cos(a), sin(a))) * (inner + .01), (0, -sin(a), cos(a)), .045, .04, RED)
+    cylinder(.04, .075, (x + side * .11, y, WHEEL_R), 'x', STEEL, 8)
+    dy, dz = CRANKS[side]
+    cylinder(.028, .13, (side * .535, y + dy, WHEEL_R + dz), 'x', STEEL, 6, caps=False)
+    WHEEL_FACES.append(set(mesh.faces) - before)
 
 
 def outward(faces, centre):
@@ -168,14 +178,18 @@ for end, way in ((BACK, 1), (FRONT, -1)):
 # running board under the tanks and the cab
 box((-1.02, 1.02), (BACK + .15, SMOKEBOX[0]), (.85, .93), BLACK)
 
-# wheels on their axles, the side rods coupling the two axles of each engine
+# wheels on their axles, the side rods coupling the two axles of each engine; a game moves each rod round in a circle of
+# the crank's radius, as the crank pins of its wheels turn, so it stands where the pins stand before they turn: the
+# cranks of one side all alike, those of the left side forward and of the right up, a quarter turn apart
+CRANK = .15
+CRANKS = {1: (CRANK, 0), -1: (0, CRANK)}
 for y in AXLES:
     for side in (-1, 1):
         wheel(side * (GAUGE / 2 + .05), y, side)
-        cylinder(.04, .1, (side * (GAUGE / 2 + .16), y, WHEEL_R), 'x', STEEL, 8)
 for first, second in (AXLES[:2], AXLES[2:]):
     for side in (-1, 1):
-        box(sorted((side * .58, side * .62)), (first, second), (WHEEL_R - .03, WHEEL_R + .03), STEEL)
+        dy, dz = CRANKS[side]
+        box(sorted((side * .58, side * .62)), (first + dy - .04, second + dy + .04), (WHEEL_R + dz - .03, WHEEL_R + dz + .03), STEEL)
 # the cylinders: the small high-pressure pair before the rear engine, the big low-pressure pair before the front one
 for side in (-1, 1):
     cylinder(.17, .55, (side * .7, -.65, .62), 'y', BLACK, 12)
@@ -292,10 +306,17 @@ def without_hidden_faces():
     hidden = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(hidden)
     tree, directions = BVHTree.FromBMesh(mesh), hidden.hemisphere()
+    # a wheel turns, so it is judged by itself: the frame that hides its top now would hide it no longer
+    rolling = {face for faces in WHEEL_FACES for face in faces}
+    points, polygons = [], []
+    for face in rolling:
+        polygons.append(tuple(range(len(points), len(points) + len(face.verts))))
+        points += [v.co.copy() for v in face.verts]
+    wheels = BVHTree.FromPolygons(points, polygons)
     for face in mesh.faces:
         face.normal_update()
     gone = [face for face in mesh.faces
-            if not hidden.sees_out([v.co.copy() for v in face.verts], face.normal.copy(), tree, directions)]
+            if not hidden.sees_out([v.co.copy() for v in face.verts], face.normal.copy(), wheels if face in rolling else tree, directions)]
     bmesh.ops.delete(mesh, geom=gone, context='FACES')
 
 

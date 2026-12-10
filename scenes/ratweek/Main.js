@@ -11,11 +11,13 @@ import { icons } from '/core/io/icons.js'
 import { ordnance } from '/core/gameplay/bodies/aircraft/Warplane.js'
 import GunTurrets from '/core/gameplay/bodies/aircraft/GunTurrets.js'
 import makeWarplane from '/core3d/actor/aircraft/makeWarplane.js'
+import controlSurfaces from '/core3d/actor/aircraft/controlSurfaces.js'
 import makeInterceptor from '/core3d/actor/aircraft/makeInterceptor.js'
 import ProjectilesModel from '/core3d/actor/ProjectilesModel.js'
 import { aircraft } from '/core3d/aircraft/derived/ww2Aircraft.js'
 import worldQueries from '/core3d/actor/characters/worldQueries.js'
 import ChaseCamera from '/core3d/actor/ChaseCamera.js'
+import { vehicleTravel } from '/core3d/actor/derived/vehicleTravel.js'
 import Cooldown from '/core/gameplay/Cooldown.js'
 import { requestModels } from '/core3d/assets/models.js'
 import { createLandmark, landmarkModels, loadShotFlash, railwayTurn } from './utils.js'
@@ -186,6 +188,9 @@ export default class WarplaneScene extends Scene3D {
     this.add(this.guns, new ProjectilesModel(this.guns, { shotSound: 'aircraft-gun.mp3' }))
     this.fighterWait.start(fighterWaits.first)
     this.controllers.push(new WarplaneKeys(body, new Input(rocketLayout), { bombKey: rocketLayout.bombKey, guns: this.guns }))
+    // only the player's plane moves its ailerons, elevator and rudder as he steers
+    const surfaces = controlSurfaces(model.mesh, body)
+    if (surfaces) this.controllers.push(surfaces)
     this.audioPlayer = () => model
     // the camera flies behind the plane, never turning with it
     const chase = new ChaseCamera({ camera: this.camera, mesh: model.mesh, rotate: false, speed: body.speed * .75,
@@ -246,7 +251,12 @@ export default class WarplaneScene extends Scene3D {
       Object.assign(body, { x: thing.x, z: this.travelled - thing.u })
       building.counted = false
       if (thing.kind === 'fleeing-train') building.flight = { u: thing.u, tunnel: thing.tunnel }
-      if (thing.column) building.drive = { u: thing.u }
+      if (thing.column) {
+        building.drive = { u: thing.u }
+        // wheels roll and belts run with the vehicle's own drive along the road, not with the ground that scrolls under the plane
+        building.rolling = vehicleTravel(model.mesh, () => this.columnPose(building.drive.u))
+        this.session.scope.add(() => building.rolling?.dispose())
+      }
       this.buildings.push(building)
       this.player.targets.push(body)
       this.add(body, model)
@@ -302,15 +312,21 @@ export default class WarplaneScene extends Scene3D {
     }
   }
 
+  /** Where a column's vehicle stands at `u` along its road, facing north along it, for its wheels. */
+  columnPose(u) {
+    return { x: this.route.roadOn(u), z: -u, yaw: Math.atan2(1, this.route.roadOn(u + 1) - this.route.roadOn(u)) }
+  }
+
   /** A column drives north on its road, along the flight and slower; a hit vehicle stops where it is. */
   driveColumns(delta) {
-    for (const { body, model, drive } of this.buildings) {
+    for (const { body, model, drive, rolling } of this.buildings) {
       if (!drive || !body.alive) continue
       const step = column.speed * delta
       drive.u += step
       body.z -= step
       body.x = this.route.roadOn(drive.u)
       model.mesh.rotation.y = Math.atan2(this.route.roadOn(drive.u - 1) - this.route.roadOn(drive.u + 1), 2)
+      rolling?.update()
     }
   }
 
@@ -331,6 +347,8 @@ export default class WarplaneScene extends Scene3D {
       this.player.targets.splice(this.player.targets.indexOf(body), 1)
       this.remove(body, model)
       model.end()
+      building.rolling?.dispose()
+      building.rolling = null
     }
   }
 

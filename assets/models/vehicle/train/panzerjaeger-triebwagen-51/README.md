@@ -11,3 +11,5 @@ Na 15.000 trouglova kupole postaju uglaste, a na 10.000 blede vrata i javljaju s
 Ima 18.028 trouglova (od 62.082, sa krstovima), materijala 3, bez slike; fajl 151 KB. U [Train](../../../../../core3d/actor/derived/Train.js) je u razmeri 1:72 (`scale: .072`). U katalogu: Vozovi, Oklopni vozovi.
 
 Vrata, poklopci i blokovi za osmatranje na bokovima su u materijalu `shade`, nijansu tamnije sivom od trupa (vlasnik, 2026-12-08).
+
+Obe kupole (`turret`, `turret-2`) i njihove cevi (`gun`, `gun-2`, sa `muzzle` na kraju cevi) isečene su skriptom [glb-turret.py](../../../../../scripts/glb-turret.py); u katalogu se okreću strelicama, a topovi pucaju iz usta cevi u pravcu kupole i cevi.

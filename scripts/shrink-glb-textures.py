@@ -1,7 +1,8 @@
 """Shrink the images embedded in a GLB to at most `size` px a side, each in its own format, leaving everything else as
 it is.
 
-python -B scripts/shrink-glb-textures.py model.glb [size]   (512 by default; rewrites the file in place)
+python -B scripts/shrink-glb-textures.py model.glb [size [image,...]]   (512 by default, every image; or only the images
+of these numbers, in the order of the file's images; rewrites the file in place)
 """
 import importlib.util
 import io
@@ -17,7 +18,7 @@ textures_webp = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(textures_webp)
 
 
-def shrink(path, size=512):
+def shrink(path, size=512, only=None):
     data = path.read_bytes()
     magic, version, _ = struct.unpack_from('<4sII', data)
     assert magic == b'glTF' and version == 2, path
@@ -25,7 +26,8 @@ def shrink(path, size=512):
     gltf = json.loads(data[20:20 + json_length])
     binary = data[20 + json_length + 8:]
     views = gltf['bufferViews']
-    images = {image['bufferView']: image for image in gltf.get('images', []) if 'bufferView' in image}
+    images = {image['bufferView']: image for number, image in enumerate(gltf.get('images', []))
+              if 'bufferView' in image and (only is None or number in only)}
     chunks = []
     for index, view in enumerate(views):
         start = view.get('byteOffset', 0)
@@ -62,4 +64,5 @@ def shrink(path, size=512):
 
 
 if __name__ == '__main__':
-    shrink(Path(sys.argv[1]), int(sys.argv[2]) if len(sys.argv) > 2 else 512)
+    shrink(Path(sys.argv[1]), int(sys.argv[2]) if len(sys.argv) > 2 else 512,
+           {int(number) for number in sys.argv[3].split(',')} if len(sys.argv) > 3 else None)

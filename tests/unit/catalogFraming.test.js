@@ -7,7 +7,7 @@ import { createPageElements } from './helpers/dom.js'
 test('the stage frames the scaled, posed skin before its first render', async() => {
   createPageElements()
   const { default: Stage3D } = await import('/catalog/Stage3D.js')
-  const { zoomStep } = await import('/catalog/scales.js')
+  const { openingZoom3D } = await import('/catalog/scales.js')
   const geometry = new BufferGeometry()
   geometry.setAttribute('position', new Float32BufferAttribute([-50, 0, 0, 50, 0, 0, 0, 200, 0], 3))
   geometry.setAttribute('skinIndex', new Uint16BufferAttribute(new Uint16Array(12), 4))
@@ -36,7 +36,7 @@ test('the stage frames the scaled, posed skin before its first render', async() 
       assert.ok(Math.abs(vertex.x) <= .58 && Math.abs(vertex.y) <= .76, 'the posed skin fits between the panels')
     }
     stage.frame({ mesh })
-    assert.ok(Math.abs(camera.position.distanceTo(target) * zoomStep - fits) < 1e-9, 'it opens one zoom step nearer')
+    assert.ok(Math.abs(camera.position.distanceTo(target) * openingZoom3D - fits) < 1e-9, 'it opens two zoom steps nearer')
   }
 })
 
@@ -158,7 +158,7 @@ test('vehicles share one frame, so a smaller one shows smaller', async() => {
   // hulls in metres, their front to -z as the pool's tanks: a light tank and a heavy one
   const tank = (length, width, height) => new Group().add(new Mesh(new BoxGeometry(width, height, length)).translateY(height / 2))
   const view = length => {
-    const { camera } = framed(Stage3D, tank(length, length * .4, length * .35), scales.frames3D.vehicle)
+    const { camera } = framed(Stage3D, tank(length, length * .4, length * .35), scales.frames3D.machine)
     const front = new Vector3(0, 0, -length / 2).project(camera), back = new Vector3(0, 0, length / 2).project(camera)
     return { camera: camera.position.clone(), shown: front.distanceTo(back) }
   }

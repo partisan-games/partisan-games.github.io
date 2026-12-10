@@ -74,7 +74,7 @@ export default class PictureAircraftSprite extends BodySprite {
 
   update(dt) {
     super.update(dt)
-    // a parked plane holds its picture, its propeller still
+    // a static plane holds its picture, its propeller still
     if (!this.body.alive || engineRunning(this.body)) this.elapsed += dt
     const { body } = this
     this.engineSound.setPlaying(engineRunning(body))

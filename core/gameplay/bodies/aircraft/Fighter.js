@@ -6,7 +6,7 @@ import Bullet from '../projectiles/Bullet.js'
 import { turn } from '../../angles.js'
 import { advanceCrash, placeWreck } from './wreck.js'
 import modelStatistics from '../../../../data/modelStatistics.json' with { type: 'json' }
-import { landing, mayEnter, parked } from './planeStates.js'
+import { landing, mayEnter, staticState } from './planeStates.js'
 
 /**
  * An enemy fighter: its level speed and the most it climbs or sinks, in metres a second; how far and how far off its
@@ -37,7 +37,7 @@ export const fighterKinds = {
 const states = {
   idle: {},
   move: {},
-  parked,
+  static: staticState,
   land: landing(() => fighter.speed),
   attack: { update: plane => plane.shoot() },
   dead: {},

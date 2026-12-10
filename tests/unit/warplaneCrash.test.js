@@ -46,6 +46,21 @@ test('a plane shot down bursts where it hits the ground, its wreck burns as it m
   assert.equal(model.scorch.parent, null)
 })
 
+test('a plane that comes down before its particles have loaded still burns once they have', async() => {
+  createPageElements()
+  const scene = new THREE.Scene()
+  const body = new Warplane({ clock: new GameClock(), size: { length: 9, height: 3, width: 10 }, y: 0 })
+  const model = new WarplaneModel(body, { mesh: new THREE.Group(), impactAt: () => null })
+  scene.add(model.mesh)
+  model.crashSound.play = () => {}
+  body.setState('dead')
+  model.update(1 / 30, 0)
+  assert.equal(model.seen.crashed, true)
+  assert.equal(model.Fire, undefined, 'it came down before its particles loaded')
+  while (!model.Fire) await new Promise(setImmediate)
+  assert.equal(model.fire?.mesh.parent, scene, 'its wreck burns')
+})
+
 test('a plane drops first the bombs its model carries outside, each gone from it as it falls', async() => {
   createPageElements()
   const { default: Interceptor } = await import('/core/gameplay/bodies/aircraft/Interceptor.js')

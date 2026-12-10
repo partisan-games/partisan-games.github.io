@@ -10,4 +10,6 @@ Na 22.000 trouglova blede zakivci, a na 15.000 nestaju zajedno sa ivicama puška
 
 Ima 22.287 trouglova (od 320.163, sa zvezdama), materijala 4, bez slike; fajl 281 KB. Jedinice STL-a nisu poznate, pa je u [Train](../../../../../core3d/actor/derived/Train.js) uvećan 2,6 puta, tako da mu točkovi stoje na razmaku sovjetskog koloseka od 1,52 m; dug je oko 12,3 m. U katalogu: Vozovi, Oklopni vozovi.
 
-Unutrašnje strane puškarnica na bokovima su nijansu tamnije zelene (vlasnik: suptilno), izdvojene u materijal `shade` po dubini iza bočne ploče. Topovi pucaju iz cevi kako stoje (`guns` u [Train](../../../../../core3d/actor/derived/Train.js)): obe cevi gledaju na isti bok.
+Unutrašnje strane puškarnica na bokovima su nijansu tamnije zelene (vlasnik: suptilno), izdvojene u materijal `shade` po dubini iza bočne ploče.
+
+Obe kupole (`turret`, `turret-2`) i njihove cevi (`gun`, `gun-2`, sa `muzzle` na kraju cevi) isečene su skriptom [glb-turret.py](../../../../../scripts/glb-turret.py); u katalogu se okreću strelicama, a topovi pucaju iz usta cevi u pravcu kupole i cevi.

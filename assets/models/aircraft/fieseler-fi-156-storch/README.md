@@ -6,6 +6,6 @@
 python -B scripts/glb-pieces-apart.py assets/models/aircraft/fieseler-fi-156-storch/model.glb Propeller -40,90,-160:40,232,-135
 ```
 
-Ima 8432 trouglova, materijala 2, slika 4; fajl 0,97 MB. U katalogu je zasebna stavka „Fieseler Storch” iz [bazena](../../../../data/ww2Aircraft.json), a nije u nivoima. Autor [rajibkc](https://sketchfab.com/rajibkc), [izvorna stranica](https://sketchfab.com/3d-models/german-aircraft-fi56-3ee46c7843f9487194f0be50e0a23e8f).
+Ima 8432 trouglova, materijala 2, slika 4; fajl 189 KB (od 314 KB): slike metalnosti/hrapavosti i normala su na 256 px, a slika boje i oznake ostaju na 512 px, jer se na 256 px gube krstovi i zakivci. U katalogu je zasebna stavka „Fieseler Storch” iz [bazena](../../../../data/ww2Aircraft.json), a nije u nivoima. Autor [rajibkc](https://sketchfab.com/rajibkc), [izvorna stranica](https://sketchfab.com/3d-models/german-aircraft-fi56-3ee46c7843f9487194f0be50e0a23e8f).
 
 Elise su uz vlasnikovo odobrenje [decimirane](../../../../scripts/glb-decimate.py) same (`--only`, `--keep 0 --shading 3 --tolerance .01`, slika najviše .03), sa 512 na 270 trouglova; model sada ima 8.190.

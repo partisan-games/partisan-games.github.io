@@ -101,6 +101,9 @@ def camouflaged(gltf, binary, start, image):
                 accessor = {'componentType': 5126, 'count': len(data), 'type': f'VEC{data.shape[1]}'}
                 if name == 'POSITION':
                     accessor.update(min=data.min(0).tolist(), max=data.max(0).tolist())
+                # the baked shade keeps its name, by which glb-wheels.py knows it
+                if name in primitive['attributes'] and 'name' in gltf['accessors'][primitive['attributes'][name]]:
+                    accessor['name'] = gltf['accessors'][primitive['attributes'][name]]['name']
                 binary, primitive['attributes'][name] = pieces.appended(gltf, binary, data.tobytes(), accessor, 34962)
             small = len(unique) < 65535
             binary, primitive['indices'] = pieces.appended(

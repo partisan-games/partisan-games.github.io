@@ -2,11 +2,12 @@ import * as THREE from 'three'
 import { loadedModel } from '/core3d/assets/models.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import BarrelFlash from '/core3d/actor/BarrelFlash.js'
+import { vehicleTravel } from './vehicleTravel.js'
 
 /**
  * The rolling stock of a train, each its model in metres along z, from buffer to buffer; an `engine` pulls, turned to
- * lead towards -z, away from its train, its `tender` the car right behind it; an `armored` car belongs to an armoured train, and fires from its `guns`, each the middle of its muzzle and a point
- * further back along its barrel, in its model's own units; a car that `overlaps` reaches so many metres under the car ahead, as a tender
+ * lead towards -z, away from its train, its `tender` the car right behind it; an `armored` car belongs to an armoured train, and fires every `gun` node of its model (named `gun`, `gun-2`, ...,
+ * on a turret) from the `muzzle` node at the end of its barrel, so along the barrel as the turret and gun point now; a car that `overlaps` reaches so many metres under the car ahead, as a tender
  * under its locomotive's cab. The `narrow` ones run on the 760 mm forest railways, as the Partisan railway: a
  * small tank engine, a wooden van and a low flat wagon, the wagons scaled from their models to the engine's wheels.
  */
@@ -21,14 +22,13 @@ export const railwayCars = {
   'br57-armored': { name: 'Oklopna lokomotiva BR 57', engine: true, armored: true, tender: 'br57-armored-tender', model: { file: 'vehicle/train/br57-armored/model.glb', scale: .072, angle: Math.PI } },
   'br57-armored-tender': { name: 'Oklopni tender BR 57', overlaps: .92, model: { file: 'vehicle/train/br57-armored-tender/model.glb', scale: .072, angle: Math.PI } },
   // the gun of its front turret reaches .9 m over the car ahead
-  'armored-wagon': { name: 'Oklopni vagon', armored: true, guns: [[[-.22, 59.55, -112.75], [-.22, 57.47, -107]], [[0, 54.5, 95], [0, 54.5, 80]]], overlaps: .9, model: { file: 'vehicle/train/armored-wagon/model.glb', scale: .072 } },
+  'armored-wagon': { name: 'Oklopni vagon', armored: true, overlaps: .9, model: { file: 'vehicle/train/armored-wagon/model.glb', scale: .072 } },
   // the command car of the same armoured train, from the same print
   'bp-command-car': { name: 'Komandni vagon', armored: true, model: { file: 'vehicle/train/bp-command-car/model.glb', scale: .072 } },
   // the German Panzerjäger-Triebwagen 51 of 1944, a self-propelled armoured railcar with a Panzer IV turret at each end, printed at 1:72
-  'panzerjaeger-triebwagen-51': { name: 'Panzerjäger-Triebwagen 51', engine: true, armored: true,
-    guns: [[[.35, 59.57, -119.37], [.35, 57.54, -114]], [[-.35, 59.57, 119.37], [-.35, 57.54, 114]]], model: { file: 'vehicle/train/panzerjaeger-triebwagen-51/model.glb', scale: .072 } },
+  'panzerjaeger-triebwagen-51': { name: 'Panzerjäger-Triebwagen 51', engine: true, armored: true, model: { file: 'vehicle/train/panzerjaeger-triebwagen-51/model.glb', scale: .072 } },
   // a Soviet armoured wagon with two gun turrets, its type unknown, scaled from its STL so its wheels stand 1.52 m apart
-  'soviet-gun-wagon': { name: 'Sovjetski oklopni vagon', armored: true, guns: [[[.655, 1.3, -2.14], [.575, 1.25, -2.08]], [[.547, 1.7, 1.855], [.46, 1.7, 1.81]]], model: { file: 'vehicle/train/soviet-gun-wagon/model.glb', scale: 2.6 } },
+  'soviet-gun-wagon': { name: 'Sovjetski oklopni vagon', armored: true, model: { file: 'vehicle/train/soviet-gun-wagon/model.glb', scale: 2.6 } },
   // the Prussian tank engine T3, without a tender, from a print STL leading towards +z, 4 m high from its 1.1 m wheels
   t3: { name: 'Lokomotiva T3', engine: true, model: { file: 'vehicle/train/t3/model.glb', size: 4, angle: Math.PI } },
   // Proleterka of Oštrelj, with a red star on its smokebox door, as on the first Partisan locomotive at Drvar in 1942;
@@ -84,13 +84,21 @@ export const wagons = ['boxcar', 'old-boxcar']
 /** The locomotive, with its tender, which leads a standard-gauge freight train. */
 export const freightEngine = ['br50']
 
+/** How fast a train runs in the catalog, in metres a second, as the line of Oštrelj's forest lets it. */
+const catalogSpeed = 9
+
 /**
  * A train of `cars`, kinds of `railwayCars` from the front, the locomotive first: the cars one behind the other along
  * +z, coupled buffer to buffer, as long as their models are (owner, 2026-11-30), the whole train centred on its middle.
+ * The wheels and coupling rods of a car whose model has them turn as the train drives, `drive` the distance it has
+ * run, or as its state `move` runs it at the catalog's speed.
  */
 export default class Train {
   constructor(cars = ['br52', 'br52-tender', 'boxcar', 'ore-car', 'boxcar']) {
     this.guns = []
+    this.motions = []
+    /** How far the train has run, in metres ahead, as its wheels have turned. */
+    this.travelled = 0
     this.mesh = new THREE.Group()
     this.mesh.name = 'Train'
     let back = 0
@@ -103,10 +111,19 @@ export default class Train {
       back += max.z - min.z
       this.mesh.add(car)
       if (star) addStar(car, star)
-      for (const [muzzle, breech] of railwayCars[kind].guns ?? [])
-        this.guns.push({ model: car.children[0], muzzle: new THREE.Vector3(...muzzle), breech: new THREE.Vector3(...breech) })
+      const motion = vehicleTravel(car, () => ({ x: this.travelled, z: 0, yaw: 0 }))
+      if (motion) this.motions.push(motion)
+      car.traverse(part => {
+        if (!/^gun(-\d+)?$/.test(part.name)) return
+        const muzzle = part.children.find(child => child.name.startsWith('muzzle'))
+        if (muzzle) this.guns.push({ gun: part, muzzle })
+      })
     }
     for (const car of this.mesh.children) car.position.z -= back / 2
+    if (this.motions.length) {
+      this.states = ['idle', 'move']
+      this.state = 'idle'
+    }
     if (!this.guns.length) return
     this.acts = ['attack']
     this.flashes = this.guns.map(() => new BarrelFlash())
@@ -119,15 +136,26 @@ export default class Train {
     if (name !== 'attack' || !this.guns.length) return
     this.mesh.updateMatrixWorld(true)
     const toTrain = new THREE.Matrix4().copy(this.mesh.matrixWorld).invert()
-    this.guns.forEach(({ model, muzzle, breech }, i) => {
-      const placed = new THREE.Matrix4().multiplyMatrices(toTrain, model.matrixWorld)
-      const at = muzzle.clone().applyMatrix4(placed), way = breech.clone().applyMatrix4(placed)
+    this.guns.forEach(({ gun, muzzle }, i) => {
+      const at = muzzle.getWorldPosition(new THREE.Vector3()).applyMatrix4(toTrain)
+      const way = gun.getWorldPosition(new THREE.Vector3()).applyMatrix4(toTrain)
       this.flashes[i].fire(at, way.subVectors(at, way).normalize())
     })
     this.sounds[0].play()
   }
 
+  setState(name) {
+    this.state = name
+  }
+
+  /** The train has run `distance` metres ahead: its wheels and rods turn by what it has run since they were last turned. */
+  drive(distance) {
+    this.travelled = distance
+    for (const motion of this.motions) motion.update()
+  }
+
   update(dt) {
+    if (this.state === 'move') this.drive(this.travelled + catalogSpeed * dt)
     for (const flash of this.flashes ?? []) flash.update(dt)
   }
 }

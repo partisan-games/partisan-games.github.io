@@ -59,6 +59,15 @@ export const kraljevo = {
   bunker: { x: -30, z: 72 },
   // the two German guns behind the trench, either side of the road, which fire at the tank (owner, 2026-11-28)
   guns: [{ x: 8, z: 76 }, { x: -8, z: 76 }],
+  // the two tanks the Germans send down the road against the attack, `after` seconds of the game, each along its `path`
+  // of a lane of the road and stopping where it ends: the siege records two German tanks at the Ružić hill on 21
+  // October, without their type, and the Germans used captured French ones in Serbia, so each is a Renault R35 of the
+  // pool in German Dunkelgrau; their number is history, their times, lanes and stops are chosen for play
+  // ([history](../../docs/ISTORIJA.md#kraljevo-oktobar-1941))
+  panzers: { kind: 'renault-r35', entries: [
+    { after: 20, path: [{ x: -2, z: 104 }, { x: -2, z: 68 }] },
+    { after: 40, path: [{ x: 2, z: 104 }, { x: 2, z: 74 }] },
+  ] },
   // a stick grenade that bursts within `tank` metres of the tank's middle takes its damage, a fifth of a light tank,
   // and kills a man within `men` metres of it, German or insurgent
   grenade: { tank: 3, damage: hits.grenade.damage, men: 3 },

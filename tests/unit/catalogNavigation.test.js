@@ -286,16 +286,16 @@ test('search opens matching paths, cleared closes them again, and selection open
   assert.equal(root.querySelector('p').hidden, false)
 })
 
-test('3D blocks of a sort share one frame, so they compare; 2D ones keep their scale, and the rest are too unlike', () => {
-  const { soldier, vehicle, train, artillery, fighter, bomber } = scales.frames3D
+test('3D soldiers, machines on the ground and planes each share one frame, so they compare; 2D ones keep their scale, and the rest are too unlike', () => {
+  const { soldier, machine, plane } = scales.frames3D
   const frame = id => {
     const kind = kinds.find(({ stories }) => stories.some(story => story.id === id))
     return frameOf(kind, kind.stories.find(story => story.id === id))
   }
-  const expected = { 'opel-blitz-sanitet-3d': vehicle, 'hotchkiss-h35-3d': vehicle,
-    'flak-18': artillery, 'minobacac-81-3d': artillery, 'bf-110-3d': fighter, 'il-2-3d': fighter, 'lovac-bf-109-3d': fighter,
-    'ju-88-3d': bomber, 'ju-87-lowpoly-3d': bomber, 'bombarder-b-24-3d': bomber, 'junkers-ju-52-model': bomber,
-    'vagon-br52': train, 'vagon-narrow-boxcar': train, 'partizanski-tenk': undefined }
+  const expected = { 'opel-blitz-sanitet-3d': machine, 'hotchkiss-h35-3d': machine,
+    'flak-18': machine, 'minobacac-81-3d': machine, 'bf-110-3d': plane, 'il-2-3d': plane, 'lovac-bf-109-3d': plane,
+    'ju-88-3d': plane, 'ju-87-lowpoly-3d': plane, 'bombarder-b-24-3d': plane, 'junkers-ju-52-model': plane,
+    'vagon-br52': machine, 'vagon-narrow-boxcar': machine, 'partizanski-tenk': undefined }
   for (const [id, box] of Object.entries(expected)) assert.equal(frame(id), box, id)
   const soldiers = kinds.find(kind => kind.id === 'drugi-svetski-rat-3d')
   assert.ok(soldiers.stories.every(story => story.catalogGroup?.[0] === 'Vozila' || frameOf(soldiers, story) === soldier))

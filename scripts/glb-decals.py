@@ -202,6 +202,12 @@ MARKINGS = {
     'assets/models/tank/t-34-85-zis-s-53/model.glb': {'marks': [
         ('red star', (.5, 2, 8), (0, 0, -1), .4), ('red star', (.5, 2, -8), (0, 0, 1), .4),
     ]},
+    # the T-28 of the print kit, in tenths of a metre with its front along -x: the red star on each side of the turret, on the
+    # long rear facet of its side (an estimate: no source settles the markings of 1941); the turret is already a node of its
+    # own (scripts/glb-turret.py), so the stars go under it
+    'assets/models/tank/t-28/model.glb': {'under': 'turret', 'marks': [
+        ('red star', (-1.5, 41.5, 30), (0, 0, -1), 7), ('red star', (-1.5, 41.5, -30), (0, 0, 1), 7),
+    ]},
     'assets/models/vehicle/armored-car/ba-64/model.glb': {'marks': [
         ('red star', (100, -18, -4), (-1, 0, 0), 8), ('red star', (-100, -18, -4), (1, 0, 0), 8),
     ]},
@@ -413,8 +419,9 @@ def off(coarse, fine):
     return worst
 
 
-def marked(gltf, binary, number, marks):
-    """The model's bytes with its `marks` laid on it as one mesh of its own, under a node named NAME."""
+def marked(gltf, binary, number, marks, under=None):
+    """The model's bytes with its `marks` laid on it as one mesh of its own, under a node named NAME: at the top, or, for a
+    model whose turret is already a node, under the node named `under`, so the marks turn with it."""
     # markings laid before give way to the new ones, in the same node
     holder = next((i for i, node in enumerate(gltf['nodes']) if node.get('name') == NAME), None)
     if holder is not None:
@@ -440,6 +447,11 @@ def marked(gltf, binary, number, marks):
         for into, values in zip((positions, normals, uvs), data):
             into.append(values)
     positions, normals, uvs = (np.concatenate(values).astype(np.float32) for values in (positions, normals, uvs))
+    if under:
+        parent = next(i for i, node in enumerate(gltf['nodes']) if node.get('name') == under)
+        inverse = np.linalg.inv(world[parent])
+        positions = (np.c_[positions, np.ones(len(positions))] @ inverse.T)[:, :3].astype(np.float32)
+        normals = (normals @ inverse[:3, :3].T).astype(np.float32)
     indices = np.concatenate(indices).astype(np.uint32)
     image = picture(number)
     binary += b'\0' * (-len(binary) % 4)
@@ -468,7 +480,10 @@ def marked(gltf, binary, number, marks):
         {'attributes': attributes, 'indices': index, 'material': len(gltf['materials']) - 1}]})
     if holder is None:
         gltf['nodes'].append({'name': NAME})
-        gltf['scenes'][gltf.get('scene', 0)]['nodes'].append(len(gltf['nodes']) - 1)
+        if under:
+            gltf['nodes'][parent].setdefault('children', []).append(len(gltf['nodes']) - 1)
+        else:
+            gltf['scenes'][gltf.get('scene', 0)]['nodes'].append(len(gltf['nodes']) - 1)
         holder = len(gltf['nodes']) - 1
     gltf['nodes'][holder]['mesh'] = len(gltf['meshes']) - 1
     return binary
@@ -478,5 +493,5 @@ if __name__ == '__main__':
     for path in sys.argv[1:] or MARKINGS:
         markings = MARKINGS[Path(path).as_posix()]
         gltf, binary = skin.glb.read(Path(path))
-        binary = marked(gltf, binary, markings.get('number'), markings['marks'])
+        binary = marked(gltf, binary, markings.get('number'), markings['marks'], markings.get('under'))
         parts.save(Path(path), gltf, binary)

@@ -1,6 +1,6 @@
 import Body from '../Body.js'
 import modelStatistics from '../../../../data/modelStatistics.json' with { type: 'json' }
-import { landing, mayEnter, parked } from './planeStates.js'
+import { landing, mayEnter, staticState } from './planeStates.js'
 
 /**
  * The Ju 52 of the drop: about 180 km/h over the drop zone, in metres a second, and its length, height and span in
@@ -8,8 +8,8 @@ import { landing, mayEnter, parked } from './planeStates.js'
  */
 export const transport = { speed: 50, size: { length: 18.9, height: 5.8, width: 29.25 } }
 
-/** It flies on, stands parked, glides down to land and rolls to a stop, or is shot down and falls. */
-const states = { idle: {}, move: {}, parked, land: landing(plane => plane.speed), dead: {} }
+/** It flies on, stands still, glides down to land and rolls to a stop, or is shot down and falls. */
+const states = { idle: {}, move: {}, static: staticState, land: landing(plane => plane.speed), dead: {} }
 
 /**
  * A transport plane flying straight and level the way its `yaw` points. Over the drop zone, from `drop.from` to
@@ -56,7 +56,7 @@ export default class Transport extends Body {
       super.update(dt)
       return
     }
-    if (this.state === 'parked') {
+    if (this.state === 'static') {
       this.vx = this.vy = this.vz = 0
       super.update(dt)
       return

@@ -9,16 +9,14 @@ export const soldierPreviewScale = (kind, story) =>
   kind.id === 'vojnici' && dimensionOf(story) === '2d' ? scales.soldierPreview : undefined
 
 /**
- * The box a 3D block is framed by, shared by all of its sort so that they compare: soldiers, road vehicles, railway
- * cars, guns, fighters and bombers; none for the rest, too unlike in size.
+ * The box a 3D block is framed by, shared so that they compare: one for soldiers, one for every machine on the ground
+ * (road vehicles, railway cars and guns), one for planes; none for the rest, too unlike in size.
  */
 export function frameOf(kind, story) {
   if (dimensionOf(story) !== '3d') return
   const { frames3D: frames } = scales
   const [section] = armyGroupOf(kind, story)
-  if (section === 'Avioni') return story.bomber ? frames.bomber : frames.fighter
-  if (section === 'Vozila') return story.subgroup === 'Vozovi' ? frames.train : frames.vehicle
-  return { Vojnici: frames.soldier, Artiljerija: frames.artillery }[section]
+  return { Vojnici: frames.soldier, Vozila: frames.machine, Artiljerija: frames.machine, Avioni: frames.plane }[section]
 }
 
 const normalize = text => text.toLocaleLowerCase('sr-Latn').normalize('NFD').replace(/\p{Diacritic}/gu, '').replaceAll('đ', 'dj')

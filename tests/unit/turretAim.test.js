@@ -1,0 +1,106 @@
+import { test, before } from 'node:test'
+import assert from 'node:assert/strict'
+import { register } from 'node:module'
+import { readFile } from 'node:fs/promises'
+import * as THREE from 'three'
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { createPageElements } from './helpers/dom.js'
+import turretAim, { gunSpeed, liftOf, turretSpeed } from '/core3d/actor/derived/turretAim.js'
+
+register('./setup/ammo-node.js', import.meta.url)
+before(createPageElements)
+
+/** A hull with a turret and a gun, its barrel pointing `muzzleZ` along z, which may lift between -16 and 20 degrees. */
+function tankOf(muzzleZ) {
+  const hull = new THREE.Group()
+  const turret = new THREE.Object3D()
+  turret.name = 'turret'
+  turret.position.set(0, 1.2, 0)
+  const gun = new THREE.Object3D()
+  gun.name = 'gun'
+  gun.position.set(-.15, .37, .55 * Math.sign(muzzleZ))
+  gun.userData.elevation = [-16, 20]
+  const muzzle = new THREE.Object3D()
+  muzzle.name = 'muzzle'
+  muzzle.position.z = muzzleZ
+  gun.add(muzzle)
+  turret.add(gun)
+  hull.add(turret)
+  hull.updateMatrixWorld(true)
+  return { hull, turret, gun, muzzle, aim: turretAim(turret, gun) }
+}
+
+/** The way the barrel points in the world, from its trunnion to its muzzle. */
+const barrel = ({ gun, muzzle }) => muzzle.getWorldPosition(new THREE.Vector3()).sub(gun.getWorldPosition(new THREE.Vector3())).normalize()
+
+for (const muzzleZ of [.8, -.8])
+  test(`the turret turns toward the point at its own speed and stops on it, its barrel facing ${muzzleZ > 0 ? '+z' : '-z'}`, () => {
+    const tank = tankOf(muzzleZ)
+    const point = new THREE.Vector3(30, 1.5, 30 * Math.sign(muzzleZ))
+    tank.aim.aimAt(point, 1)
+    assert.ok(Math.abs(Math.abs(tank.turret.rotation.y) - turretSpeed) < 1e-9, 'one second turns it no farther than its speed')
+    for (let i = 0; i < 100; i++) tank.aim.aimAt(point, .1)
+    tank.hull.updateMatrixWorld(true)
+    const toPoint = point.clone().sub(tank.turret.getWorldPosition(new THREE.Vector3())).normalize()
+    assert.ok(barrel(tank).dot(toPoint) > .999, 'the barrel points at the point')
+  })
+
+test('the turret turns the short way round, and the gun stays within its elevation', () => {
+  const tank = tankOf(.8)
+  tank.aim.aimAt(new THREE.Vector3(-1, 1.5, -30), 1)
+  assert.ok(tank.turret.rotation.y < 0, 'a point behind and to the left (-x) is reached by turning left')
+  for (let i = 0; i < 100; i++) tank.aim.aimAt(new THREE.Vector3(0, 400, 10), .5)
+  assert.ok(Math.abs(liftOf(tank.gun) - THREE.MathUtils.degToRad(20)) < 1e-9, 'a point far above lifts it only to its highest')
+  tank.aim.aimAt(new THREE.Vector3(0, -400, 10), 1)
+  assert.ok(Math.abs(liftOf(tank.gun) - (THREE.MathUtils.degToRad(20) - gunSpeed)) < 1e-9, 'it sinks at its own speed')
+  for (let i = 0; i < 100; i++) tank.aim.aimAt(new THREE.Vector3(0, -400, 10), .5)
+  assert.ok(Math.abs(liftOf(tank.gun) + THREE.MathUtils.degToRad(16)) < 1e-9, 'and no lower than its lowest')
+})
+
+test('the Hotchkiss of Kraljevo turns its turret and gun toward a point, and its shots leave from the barrel it points', async t => {
+  t.mock.method(THREE.ImageBitmapLoader.prototype, 'load', (_url, onLoad) => {
+    queueMicrotask(() => onLoad({ width: 32, height: 64 }))
+    return {}
+  })
+  t.mock.method(GLTFLoader.prototype, 'loadAsync', async url => {
+    const bytes = await readFile('.' + decodeURI(url))
+    return new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
+  })
+  const { default: PhysicsWorld } = await import('/core3d/physics/PhysicsWorld.js')
+  await (await import('/core3d/physics/index.js')).ammoReady
+  const { default: Tank, models } = await import('/core3d/physics/Tank.js')
+  const { requestModels } = await import('/core3d/assets/models.js')
+  await requestModels(models)
+  const world = new PhysicsWorld()
+  const tank = new Tank({ world, pos: { x: 0, y: 1, z: 0 } })
+  t.after(() => {
+    tank.end()
+    world.dispose()
+  })
+  const { mesh } = tank
+  mesh.updateMatrixWorld(true)
+  const gun = mesh.getObjectByName('gun')
+  assert.deepEqual(gun.userData.elevation, [-16, 20], 'the 37 mm SA 18 lays from -16 to +20 degrees')
+  const point = mesh.localToWorld(new THREE.Vector3(-40, 12, 40))
+  for (let i = 0; i < 400; i++) tank.aimAt(point, .1)
+  mesh.updateMatrixWorld(true)
+  const from = gun.getWorldPosition(new THREE.Vector3())
+  const toPoint = point.clone().sub(from).normalize()
+  const way = tank.muzzle.sub(from).normalize()
+  assert.ok(way.dot(toPoint) > .995, 'the muzzle stands on the line to the point')
+})
+
+test('a vehicle that fires turns its turret to its shooter\'s target, and stays put with none', async() => {
+  const { default: aimsAtTarget } = await import('/core3d/actor/derived/aimsAtTarget.js')
+  const tank = tankOf(-.8)
+  const shooter = { target: null }
+  const aims = aimsAtTarget(tank.hull, shooter)
+  aims.update(1)
+  assert.equal(tank.turret.rotation.y, 0, 'no target, no turning')
+  shooter.target = { x: 30, y: 1.5, z: 0 }
+  for (let i = 0; i < 400; i++) aims.update(.1)
+  tank.hull.updateMatrixWorld(true)
+  const toTarget = new THREE.Vector3(30, 1.5, 0).sub(tank.turret.getWorldPosition(new THREE.Vector3())).normalize()
+  assert.ok(barrel(tank).dot(toTarget) > .99, 'the barrel points at it')
+  assert.equal(aimsAtTarget(new THREE.Group(), shooter), null, 'a model with no turret is left alone')
+})

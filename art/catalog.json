@@ -3460,7 +3460,7 @@
         {
          "name": "single-floor-house",
          "files": [
-          ["model.glb",1.5]
+          ["model.glb",0.4]
          ],
          "folders": []
         },
@@ -4189,7 +4189,7 @@
       {
        "name": "is-2-lowpoly",
        "files": [
-        ["model.glb",0.1]
+        ["model.glb",0.0]
        ],
        "folders": []
       },
@@ -4217,14 +4217,14 @@
       {
        "name": "jagdpanzer-38t",
        "files": [
-        ["model.glb",0.2]
+        ["model.glb",0.1]
        ],
        "folders": []
       },
       {
        "name": "jagdpanzer-iv",
        "files": [
-        ["model.glb",0.2]
+        ["model.glb",0.1]
        ],
        "folders": []
       },
@@ -4245,7 +4245,7 @@
       {
        "name": "l6-40",
        "files": [
-        ["model.glb",0.3]
+        ["model.glb",0.2]
        ],
        "folders": []
       },
@@ -4287,7 +4287,7 @@
       {
        "name": "m5a1-stuart",
        "files": [
-        ["model.glb",0.2]
+        ["model.glb",0.1]
        ],
        "folders": []
       },
@@ -4308,7 +4308,7 @@
       {
        "name": "panther-a-2",
        "files": [
-        ["model.glb",0.2]
+        ["model.glb",0.1]
        ],
        "folders": []
       },
@@ -4336,7 +4336,7 @@
       {
        "name": "panzer-ii",
        "files": [
-        ["model.glb",0.0]
+        ["model.glb",0.1]
        ],
        "folders": []
       },
@@ -4378,7 +4378,7 @@
       {
        "name": "panzer-iii-l",
        "files": [
-        ["model.glb",0.2]
+        ["model.glb",0.1]
        ],
        "folders": []
       },
@@ -4434,7 +4434,7 @@
       {
        "name": "semovente-m42",
        "files": [
-        ["model.glb",0.2]
+        ["model.glb",0.1]
        ],
        "folders": []
       },
@@ -4448,7 +4448,7 @@
       {
        "name": "sherman-firefly",
        "files": [
-        ["model.glb",0.2]
+        ["model.glb",0.1]
        ],
        "folders": []
       },
@@ -4462,7 +4462,7 @@
       {
        "name": "sherman-v",
        "files": [
-        ["model.glb",0.3]
+        ["model.glb",0.2]
        ],
        "folders": []
       },
@@ -4518,7 +4518,7 @@
       {
        "name": "su-76",
        "files": [
-        ["model.glb",0.7]
+        ["model.glb",0.3]
        ],
        "folders": []
       },
@@ -4539,7 +4539,7 @@
       {
        "name": "t-28",
        "files": [
-        ["model.glb",0.6]
+        ["model.glb",0.1]
        ],
        "folders": []
       },
@@ -4553,7 +4553,7 @@
       {
        "name": "t-34-85-zis-s-53",
        "files": [
-        ["model.glb",0.3]
+        ["model.glb",0.2]
        ],
        "folders": []
       },
@@ -4630,7 +4630,7 @@
       {
        "name": "toldi",
        "files": [
-        ["model.glb",0.2]
+        ["model.glb",0.1]
        ],
        "folders": []
       },
@@ -4791,7 +4791,7 @@
         {
          "name": "sdkfz-247",
          "files": [
-          ["model.glb",0.1]
+          ["model.glb",0.2]
          ],
          "folders": []
         },
@@ -4833,14 +4833,14 @@
         {
          "name": "sdkfz-251-1-a",
          "files": [
-          ["model.glb",0.1]
+          ["model.glb",0.2]
          ],
          "folders": []
         },
         {
          "name": "sdkfz-251-1-stuka",
          "files": [
-          ["model.glb",0.1]
+          ["model.glb",0.2]
          ],
          "folders": []
         },
@@ -4854,21 +4854,21 @@
         {
          "name": "sdkfz-251-8",
          "files": [
-          ["model.glb",0.1]
+          ["model.glb",0.2]
          ],
          "folders": []
         },
         {
          "name": "sdkfz-252",
          "files": [
-          ["model.glb",0.1]
+          ["model.glb",0.2]
          ],
          "folders": []
         },
         {
          "name": "sdkfz-253",
          "files": [
-          ["model.glb",0.1]
+          ["model.glb",0.2]
          ],
          "folders": []
         },
@@ -4896,7 +4896,7 @@
         {
          "name": "steyr-adgz",
          "files": [
-          ["model.glb",0.1]
+          ["model.glb",0.2]
          ],
          "folders": []
         },
@@ -5351,7 +5351,7 @@
         {
          "name": "maxim-1910",
          "files": [
-          ["model.glb",0.0]
+          ["model.glb",0.1]
          ],
          "folders": []
         },

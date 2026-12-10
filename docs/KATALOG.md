@@ -4,7 +4,7 @@
 
 Katalog je za predmete i aktere, ne za scene: pozornica prikazuje jednog aktera, a protivnika ili metu zamenjuje nevidljivi zamenik, kao lovcu Bf 109 zamenik bombardera. Više aktera koji deluju jedan na drugog uvodi se tek ako vlasnik to zatraži. U katalogu su samo akteri iz Drugog svetskog rata; drugi, kao Humvee i lopta avatara, nisu ni kad ih igre koriste. Akter koga igra vozi kroz fiziku prikazuje se izgledom i animacijama, bez fizike.
 
-Model koji nije potreban za Drugi svetski rat u Jugoslaviji, ili rezervni model aviona koji drugi model zamenjuje, uklanja se samo iz kataloga, preko [spiska](../catalog/outOfWar.js), a ostaje u bazenu i u `assets/` (vlasnik).
+Katalog pokazuje i modele van jugoslovenskog ratišta ([spisak](../catalog/outOfWar.js), `outOfWar`), sve koje imamo sređene (vlasnik); izostavlja samo rezervne modele aviona koje drugi model zamenjuje (`spares`), a i oni ostaju u bazenu i u `assets/`.
 
 Bazen nije beskonačan: uvozi se samo tip koji je bio, ili je mogao biti, na jugoslovenskom ratištu ili blizu njega, kao Tiger I ili sovjetska vozila koja su prošla kroz Mađarsku, Rumuniju ili Bugarsku; tip sa udaljenih ratišta, kao japanska vozila, ne uvozi se ni kad je model dostupan (vlasnik). Izuzetak su oklopni vozovi: uvozi se svaki koji je u Drugom svetskom ratu imala neka od zaraćenih strana u Evropi, i kad nije bio u Jugoslaviji (vlasnik).
 

@@ -1,23 +1,25 @@
 import { Box3 } from 'three'
 
+// The map of the Geographic Institute of the JNA shows the planes in rows on the western part of the field, inside the
+// arc of fortified positions (docs/ISTORIJA.md#rajlovac-1011-avgust-1943); rows are slightly uneven, places approximate.
 export const parkedAircraft = [
-  { kind: 'do17', x: -67, z: -65 },
-  { kind: 'do17', x: -72, z: -35 },
-  { kind: 'do17', x: -62, z: -5 },
-  { kind: 'do17', x: -69, z: 25 },
-  { kind: 'do17', x: -58, z: 55 },
-  { kind: 'do17', x: -38, z: -75 },
-  { kind: 'do17', x: -8, z: -70 },
-  { kind: 'do17', x: 22, z: -77 },
-  { kind: 'do17', x: 52, z: -69 },
-  { kind: 'do17', x: -33, z: 56 },
-  { kind: 'do17', x: -2, z: 62 },
-  { kind: 'do17', x: 29, z: 61 },
-  { kind: 'ju87', x: 49, z: -39 },
-  { kind: 'ju87', x: 52, z: -9 },
-  { kind: 'ju87', x: 47, z: 21 },
-  { kind: 'storch', x: 52, z: 50 },
-  { kind: 'storch', x: 66, z: 77 },
+  { kind: 'do17', x: -68, z: -48 },
+  { kind: 'do17', x: -44, z: -52 },
+  { kind: 'do17', x: -20, z: -47 },
+  { kind: 'do17', x: 4, z: -51 },
+  { kind: 'do17', x: -72, z: -14 },
+  { kind: 'do17', x: -48, z: -18 },
+  { kind: 'do17', x: -24, z: -13 },
+  { kind: 'do17', x: 0, z: -17 },
+  { kind: 'do17', x: -68, z: 20 },
+  { kind: 'do17', x: -44, z: 16 },
+  { kind: 'do17', x: -20, z: 21 },
+  { kind: 'do17', x: 4, z: 17 },
+  { kind: 'ju87', x: -62, z: 50 },
+  { kind: 'ju87', x: -40, z: 54 },
+  { kind: 'ju87', x: -18, z: 49 },
+  { kind: 'storch', x: 2, z: 50 },
+  { kind: 'storch', x: 24, z: -30 },
 ]
 
 export function groundedAircraftOrigin(mesh, height) {

@@ -67,6 +67,16 @@ test('a shell that strikes the body of a gun bursts on it with all its force, th
   world.dispose()
 })
 
+test('a target wider than a soldier is struck by a shell passing farther from its middle', () => {
+  const { world, gun } = range({ x: 30, z: 0 })
+  const hull = { x: 1, y: 1, z: 10, alive: true, takeHit() {} }
+  gun.targets.push(hull)
+  assert.equal(gun.aim().struck, null, 'a shell passing 1 m beside a soldier misses it')
+  hull.hitWidth = 1.2
+  assert.equal(gun.aim().struck, hull)
+  world.dispose()
+})
+
 test('a German gun the tank runs into is crushed and gives way, and nothing else crushes it', async() => {
   const { default: EnemyGun } = await import('/core3d/actor/artillery/EnemyGun.js')
   const world = new PhysicsWorld()
@@ -191,4 +201,14 @@ test('a shell laid on the ground the world gives is not lifted by a tall thing u
   const laid = new TankGun({ tank, world, clock: new GameClock(), groundAt: () => 0 }).aim(tankGun.range[0])
   assert.ok(laid.at.y < 1, `laid on the ground: ${laid.at.y}`)
   world.dispose()
+})
+
+test('the point a view aims at is the ground the charged range lays the shell on, along the nose', () => {
+  const { gun } = range({ x: 80, z: 80 })
+  gun.groundAt = () => 0
+  gun.power = 40
+  const { muzzle } = gun.line
+  const at = gun.aimPoint()
+  assert.ok(Math.abs(at.y) < 1e-9, 'laid on the ground')
+  assert.ok(Math.abs(at.z - (muzzle.z + 40)) < .1 && Math.abs(at.x - muzzle.x) < 1e-6, 'forty metres ahead of the muzzle')
 })

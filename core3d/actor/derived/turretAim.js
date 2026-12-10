@@ -1,0 +1,72 @@
+import { MathUtils, Vector3 } from 'three'
+
+/** How far a turret turns in a second, in radians: a full turn in about 20 s, as a hand-cranked one (owner). */
+export const turretSpeed = .3
+
+/** How far a gun rises or sinks in a second, in radians. */
+export const gunSpeed = .2
+
+const { clamp, degToRad } = MathUtils
+const local = new Vector3()
+const pivot = new Vector3()
+
+/** Which way along z the barrel of `gun` points in its model, +1 or -1, as its `muzzle` stands; -1 where there is none. */
+const facing = gun => (gun.getObjectByName('muzzle')?.position.z ?? -1) > 0 ? 1 : -1
+
+/** How far `gun` may rise above or sink below level, in radians, from the degrees in its `elevation`; none if it has none. */
+const limitsOf = gun => (gun.userData.elevation ?? [0, 0]).map(degToRad)
+
+/** How far the barrel of `gun` stands above level, in radians. */
+export const liftOf = gun => -facing(gun) * gun.rotation.x
+
+/** Raises the barrel of `gun` to `lift` radians above level, or as near as its `elevation` lets it. */
+export function setLift(gun, lift) {
+  gun.rotation.x = -facing(gun) * clamp(lift, ...limitsOf(gun))
+}
+
+/**
+ * Turns `turret` of a model, and raises its `gun`, a child of the turret, toward a point of the world. The turret turns
+ * about its upright axis at `turretSpeed` and the gun rises at `gunSpeed`, within the `elevation` of its extras, so the
+ * barrel follows a point that moves, and the muzzle node, a child of the gun, goes where the shots leave from.
+ */
+export default function turretAim(turret, gun) {
+  /** How far the turret still has to turn to face `point`, in radians, the short way round. */
+  function turnTo(point) {
+    const hull = turret.parent
+    hull.updateWorldMatrix(true, false)
+    const way = facing(gun)
+    local.copy(point)
+    hull.worldToLocal(local).sub(turret.position)
+    const wanted = Math.atan2(way * local.x, way * local.z)
+    return MathUtils.euclideanModulo(wanted - turret.rotation.y + Math.PI, Math.PI * 2) - Math.PI
+  }
+
+  /** How far the gun still has to rise to lie on `point`, in radians, as far as its elevation lets it; from where the turret stands now. */
+  function liftTo(point) {
+    const hull = turret.parent
+    turret.updateWorldMatrix(true, false)
+    pivot.copy(gun.position)
+    turret.localToWorld(pivot)
+    hull.worldToLocal(pivot)
+    local.copy(point)
+    hull.worldToLocal(local).sub(pivot)
+    const lift = Math.atan2(local.y, Math.hypot(local.x, local.z))
+    return clamp(lift, ...limitsOf(gun)) - liftOf(gun)
+  }
+
+  return {
+    /** Turns and raises toward `point`, in world coordinates, for `dt` seconds. */
+    aimAt(point, dt) {
+      const reach = turretSpeed * dt
+      turret.rotation.y += clamp(turnTo(point), -reach, reach)
+      // the gun lifts toward the point from its own pivot, which the turret has just carried round
+      const rise = gunSpeed * dt
+      setLift(gun, liftOf(gun) + clamp(liftTo(point), -rise, rise))
+    },
+
+    /** How far the turret and gun still are from lying on `point`, in radians: `turn` about the upright axis and `lift`. */
+    offBy(point) {
+      return { turn: turnTo(point), lift: liftTo(point) }
+    },
+  }
+}

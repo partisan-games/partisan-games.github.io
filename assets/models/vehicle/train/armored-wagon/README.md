@@ -5,3 +5,5 @@
 Boja je *Dunkelgrau*, kao kod svih nemačkih vozila (vlasnik), postolja čelik, iz [paint-vehicles.py](../../../../../scripts/paint-vehicles.py); krstovi su na kosim bokovima ([glb-decals.py](../../../../../scripts/glb-decals.py)). Ima 9.802 trougla (od 50.508, sa krstovima), materijala 3, bez slike: gotov model je decimiran [skriptom](../../../../../scripts/glb-decimate.py), sa `9800 --keep 150 --texels 1 --shading 3 --tolerance .02`, bez razlike na snimcima. Fajl je 88 KB. U [Train](../../../../../core3d/actor/derived/Train.js) je u razmeri 0,072 i cevi prednje kupole ulazi 0,9 m nad kola ispred. U katalogu: Vozovi, Oklopni vozovi.
 
 Vrata, poklopci i blokovi za osmatranje na bokovima su u materijalu `shade`, nijansu tamnije sivom od trupa (vlasnik, 2026-12-08).
+
+Obe kupole (`turret`, `turret-2`) i njihove cevi (`gun`, `gun-2`, sa `muzzle` na kraju cevi) isečene su skriptom [glb-turret.py](../../../../../scripts/glb-turret.py); u katalogu se okreću strelicama, a topovi pucaju iz usta cevi u pravcu kupole i cevi.

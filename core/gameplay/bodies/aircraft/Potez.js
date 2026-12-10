@@ -57,7 +57,7 @@ export const planeKinds = {
 export const rearGun = { reach: 19.5, cone: Math.PI / 3, reload: .2, swing: 4, mount: { ahead: .18, above: .61 }, length: .68 }
 
 /**
- * The plane stands on the ground (`parked`) until it takes off, flies (`idle` or `move`), flies firing its front gun as it
+ * The plane stands on the ground (`static`) until it takes off, flies (`idle` or `move`), flies firing its front gun as it
  * reloads (`attack`), glides down to the ground and rolls out there, for good (`land`), falls shot down and settles
  * after impact (`falling`), then lies wrecked (`dead`). Firing and bombing
  * are also commands that go with flight. A falling plane has no health and cannot be controlled.
@@ -65,7 +65,7 @@ export const rearGun = { reach: 19.5, cone: Math.PI / 3, reload: .2, swing: 4, m
 const states = {
   idle: {},
   move: {},
-  parked: {},
+  static: {},
   attack: { update: plane => plane.shoot() },
   land: {
     update: (plane, dt) => {
@@ -107,7 +107,7 @@ export default class Potez extends Body {
     solids = [], canFire = () => true, onBombImpact = () => {}, onGround = false, sink = 0, ceiling = plane.ceiling,
     ammo = plane.ammo, random = Math.random, view = null, ...rest } = {}) {
     super({ size: kind.size, health: kind.health, ...rest, states,
-      initial: onGround ? 'parked' : 'move', wreckState: true })
+      initial: onGround ? 'static' : 'move', wreckState: true })
     this.physical = kind.physical
     Object.assign(this, { kind, groundAt, bounds, targets, fighters: kind.observer ? fighters : [], solids, canFire, sink })
     /** How high its engine takes it, in metres above the ground. */
@@ -207,7 +207,7 @@ export default class Potez extends Body {
   climb(dt) {
     if (this.atCeiling || this.dead || this.state === 'land') return
     if (this.isGrounded) this.airspeed = Math.max(this.airspeed, airspeed.start)
-    if (this.state === 'parked') this.setState('move')
+    if (this.state === 'static') this.setState('move')
     this.vy += flight.thrust * dt
     if (this.pitch >= 0 && this.pitch <= flight.maxTilt) this.pitch += flight.tiltRate * dt
     this.tilted = true
