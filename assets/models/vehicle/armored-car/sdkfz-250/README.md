@@ -9,3 +9,5 @@ Ima 9.781 trougao (od 27.500, sa krstovima): delovi su isečeni iz smanjenog mod
 ```
 --part track=box:7,0,-19:99,2.05,8.5 --part track=box:-99,0,-19:-7,2.05,8.5 --part track=box:7,6.05,-19:99,8.5,8.5 --part track=box:-99,6.05,-19:-7,8.5,8.5 --part track=ring:5.3,4.7,0,3.4,6 --part track=ring:-15.8,4.7,0,3.5,6 --part tyre=ring:17.6,4.4,3.0,4.5,6 --part tyre=ring:-8,3.5,1.5,2.05,6.6 --part tyre=ring:-1.5,3.5,1.5,2.05,6.6 --part tyre=ring:-11.25,3.5,1.5,2.05,6.6 --part tyre=ring:-4.75,3.5,1.5,2.05,6.6 --part paint=ring:-11.25,3.5,0,1.45,8.6 --part paint=ring:-4.75,3.5,0,1.45,8.6 --part gun=box:-.75,16.8,-2.1:.75,18.7,6.3 --part gun=box:-.75,16.8,-7.5:.75,18.7,-4.9
 ```
+
+Pre sečenja na delove model je pao na 7.500 trouglova bez razlike izbliza; na 6.700 blede linije poklopaca, a na 4.900 se lome stranice trupa.

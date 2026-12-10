@@ -74,7 +74,7 @@
     "country": "Francuska, licenca u Kraljevu",
     "armies": ["Kraljevina", "NDH", "partizani"],
     "whereWhen": "Prebeg Čajavca partizanima, Kozara 1942",
-    "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [Kozara](/docs/ISTORIJA.md#kozara-majjul-1942)",
+    "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [Kozara](/scenes/franjo-kluz/README.md#kozara-majjul-1942)",
     "models": ["2d/avioni/odozgo/breguet-19"]
   },
   {

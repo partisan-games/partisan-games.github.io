@@ -650,7 +650,7 @@ GLB_COLOURS = {
     'assets/models/aircraft/vought-f4u-corsair-lowpoly/model.glb': {'Chassis': from_afar([.12, .16, .27]), 'Chassis_white': from_afar([.12, .16, .27])},
     # the old boxcar's frame, wheels and buffers in the steel of tracks
     'assets/models/vehicle/train/old-boxcar/model.glb': {'steel': TRACK},
-    # AR-40 imports from print STLs: the paint of their army, Dunkelgrau for the German ones (owner), guns in the paint of the vehicle (owner), rubber tyres
+    # imports from print STLs: the paint of their army, Dunkelgrau for the German ones (owner), guns in the paint of the vehicle (owner), rubber tyres
     'assets/models/tank/jagdpanzer-iv/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'gun': from_afar(GREY)},
     'assets/models/tank/jagdpanzer-iv-l70/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'gun': from_afar(GREY)},
     'assets/models/tank/panzer-iii-l/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'gun': from_afar(GREY)},

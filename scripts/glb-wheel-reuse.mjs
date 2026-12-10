@@ -144,27 +144,27 @@ const wheelTriangles = (side, forward) => {
   const taken = new Set()
   if (spec.pieces === 'region') {
     for (const p of prims) for (const t of p.triangles) if (inside(centroid(t), side, forward)) taken.add(t)
-  } else {
+  } else
     for (const triangles of piece.values()) {
       const points = triangles.flatMap(t => t.map(v => v.POSITION))
       if (triangles.length > 20 && points.every(v => inside(v, side, forward, SLACK)))
         for (const t of triangles) taken.add(t)
     }
-  }
+
   return prims.map(p => p.triangles.filter(t => taken.has(t)))
 }
 
 const wheels = []
-if (spec.pieces === 'nodes') {
+if (spec.pieces === 'nodes')
   // wheels that are nodes of their own (`glb-wheels.py`): each keeps its node, extras and origin; only its mesh changes
   for (const name of spec.nodes) {
     const node = document.getRoot().listNodes().find(n => n.getName() === name)
     if (!node) throw new Error(`no node ${name}`)
     wheels.push({ name, side: Math.sign(node.getWorldTranslation()[A] - spec.mirror), forward: 0, found: prims.map(p => p.mesh === node.getMesh() ? p.triangles : []) })
   }
-} else {
+else
   for (const side of [-1, 1]) for (const forward of spec.forwards) wheels.push({ side, forward, found: wheelTriangles(side, forward) })
-}
+
 const wheelMeshes = new Set(wheels.map(w => w.name && document.getRoot().listNodes().find(n => n.getName() === w.name).getMesh()))
 for (const spare of spec.spares ?? []) {
   const { centre, outward, radius, from, to } = spare
@@ -174,11 +174,10 @@ for (const spare of spec.spares ?? []) {
     return across <= radius + slack && along >= from - slack && along <= to + slack
   }
   const taken = new Set()
-  if (spec.pieces === 'component') {
-    for (const triangles of piece.values()) {
+  if (spec.pieces === 'component')
+    for (const triangles of piece.values())
       if (triangles.length > 20 && triangles.every(t => t.every(v => inCylinder(v.POSITION, SLACK)))) for (const t of triangles) taken.add(t)
-    }
-  }
+
   const found = prims.map(p => wheelMeshes.has(p.mesh) ? [] : p.triangles.filter(t => spec.pieces === 'component' ? taken.has(t) : inCylinder(centroid(t))))
   wheels.push({ spare, side: 0, forward: 0, found })
 }

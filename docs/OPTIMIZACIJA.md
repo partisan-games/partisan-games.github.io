@@ -78,7 +78,7 @@ Za ovaj projekat redom isplativosti: impostori iz više uglova za daleke likove 
 
 ## Materijali i teksture
 
-- **Veličina teksture po veličini na ekranu**: 512 za male predmete, 1024 za ostalo, 2048 samo za glavni model; 2048 sa mipmapama zauzima oko 22 MB memorije [1, 5, 8]. Ovde 256 i 512, po [OBRADA-3D](OBRADA-3D.md#obavezne-optimizacije).
+- **Veličina teksture po veličini na ekranu**: 512 za male predmete, 1024 za ostalo, 2048 samo za glavni model; 2048 sa mipmapama zauzima oko 22 MB memorije [1, 5, 8]. Ovde najviše 512, a atlas zgrade 1024, po [OBRADA-3D](OBRADA-3D.md#obavezne-optimizacije).
 - **Deljenje materijala**: isti materijal, ne kopija po meshu, i atlasi tekstura [1, 5, 6, 8].
 - **Prozirnost**: lišće i slama kao `alphaTest` (MASK), ne prozirno; prozirnih površina malo [1]. Isto je u [OBRADA-3D](OBRADA-3D.md).
 - **Svetla se ne dodaju i ne uklanjaju u igri**, jer se šejderi tada prevode ponovo; gase se sa `visible = false` ili jačinom 0 [1, 2, 10].
@@ -101,35 +101,16 @@ Za ovaj projekat redom isplativosti: impostori iz više uglova za daleke likove 
 
 Stanje na koje se oslanjaju preostali poslovi [EN-03](PLAN.md#en-03); posle svake mere se meri ponovo i ovde zamenjuje.
 
-**Pre Starta** (`npm run load-size`), MB na disku i preko mreže sa gzip-om: Kraljevo 15,2 / 9,7, Drvar 12,5 / 9,2, Oštrelj 11,0 / 7,4, Crveni krst 7,5 / 4,1, Rajlovac 6,7 / 3,9, Jablanica 6,0 / 2,4, Bihać 5,3 / 3,2, Spomenici 4,1 / 2,5; od 2D igara Franjo Kluz 7,0 / 6,5 i Uprising in Montenegro 5,8 / 5,3, čije se slike sabijanjem ne smanjuju. Najveći deo 3D scena su modeli likova; u Kraljevu oko 4,5 MB FBX-a, a [ammo.js](../libs/ammo.js) 1,9 MB. Merenje se razlikuje i do 3 MB od pokretanja do pokretanja, jer scene nasumično biraju likove (Oštrelj 9,1–11,8 MB), pa se mera proverava na pojedinačnim fajlovima.
+**Pre Starta** (`npm run load-size`) i **kadar na telefonu** (mobile-check ili probe sa `--touch`, bez senki) svake igre su u README-u njenog foldera. Najveći deo 3D scena su modeli likova, a [ammo.js](../libs/ammo.js) ima 1,9 MB. Merenje se razlikuje i do 3 MB od pokretanja do pokretanja, jer scene nasumično biraju likove, pa se mera proverava na pojedinačnim fajlovima.
 
 **Mreža**: GitHub Pages šalje samo gzip, keš pregledača je 10 minuta (`max-age=600`), a svako objavljivanje menja oznaku svih fajlova, pa ih igrač tada preuzima ponovo. Kraljevo pre Starta učitava 164 JS modula (2,9 MB) u lancu do 8 nivoa. `modulepreload` spisak na lokalnom serveru (HTTP/1.1, 6 veza, 150 ms kašnjenja) nije skratio ni Kraljevo (16,8 s bez spiska, 17,2 s sa njim) ni Krupanj, jer usko grlo nije dubina uvoza nego broj veza; na HTTP/2 nije izmeren.
-
-**Kadar na telefonu** (mobile-check ili probe sa `--touch`, bez senki), trouglova:
-
-| Scena | Kadar | Najveći delovi |
-|---|---|---|
-| Kraljevo | 129.000 | magla na 100 m umesto 150 (vlasnik), pa pre toga 250.000; nemački vojnici 45.000, njihove puške 14.000, olupine kamiona 16.000, džakovi 13.000, mitraljesci 10.000, vrbe 9.000, izmereno pri magli od 150 m |
-| Ratweek | 69.000–112.000 u letu, 58–150 crtanja | vrh kad je kolona u kadru (13–15 vozila); kula, lovac i strelac su lowpoly modeli, kao i vozila kolona; optimizacija završena (vlasnik) |
-| Physics-vehicle | 81.000 | teren 70.000, nacrtan kao sažet model ([README](../assets/models/nature/wiki-terrain/README.md)); ranije 138.000–144.000 |
-| Crveni krst | 120.000 | likovi, 5.100–7.900 po liku sa oružjem |
-| Oštrelj, u borbi | 86.000–98.000 | jele 41.000, voz sa borcima 39.000 |
-| Jablanica | 95.000–97.000 | |
-| Drvar | 94.000 | |
-| Bihać | 66.000 | |
-| Spomenici | 64.000 | |
-| Rajlovac | 265.563 bez senki; 271.607 u probnom kadru | 178 poziva posle instanciranja (pre 413/420); avioni 217.243 trougla |
-
-Oštrelj na računaru, sa senkama, crta oko 270.000 trouglova u 560 poziva: senka sunca (mapa 2048) oko 135.000, od toga voz 65.000, a borci na vozu oko 46.000, od toga oružje 10.000. Voz zato više ne baca senku, nego leži na mekoj tamnoj mrlji od dva trougla ([Oštrelj](../scenes/ostrelj/Main.js), `shadowPatch`), što je ušteda od 65.000 trouglova u senci (vlasnik).
-
-Rajlovac instancira nepokretne, neprovidne delove aviona po dubinskim zonama; originalni modeli ostaju za pogotke, providne delove i vatru pri uništenju. U istom probnom kadru broj crtanja je pao sa 420 na 178, a broj trouglova ostao 271.607. Avioni čine 217.243 trougla. Do 17 je već decimiran na 14.782 trougla i u projektu nema njegove low-poly zamene, pa bi dalje veliko smanjenje trouglova tražilo novu, vizuelno proverenu varijantu.
 
 **Proverene mere u scenama:**
 
 - Kamera ne crta dalje od magle (`camera.far`), pa Oštrelj ne crta ništa iza 170 m.
 - Ratweek ne crta komad pruge čiji je najbliži ugao kutije dublje od magle ([landscape.js](../scenes/ratweek/landscape.js)); dubina linearne magle je dubina duž pogleda, ne udaljenost. Pruga je [deo sa retkim pragovima](../assets/models/railway/track-sparse/README.md), 156 trouglova na 15,5 m, umesto ranijeg dela sa nasipom i pričvršćenjima od 2.789 trouglova na 8 m (vlasnik), pa joj ne treba ni slika šina u daljini.
 - Drvo kao dve ukrštene fotografije sa izrezom lišća ima 16–24 trougla umesto 700–1.400 i izgleda fotografski kao modeli sa kartama lišća; ne može da leži, pa oboreno drvo ostaje model ([Tree](../core3d/actor/nature/Tree.js)).
-- Teren iz mape visina kao sažet model: [skript](../scripts/heightmap-terrain.mjs) pravi istu mrežu kao `PlaneGeometry`, sa istim UV-om, i sažima je meshoptimizer-om do zadate greške, uz zaključanu ivicu. Spomenicima je teren pao sa 130.050 na 50.302 trougla, najviše 13 cm od pune mreže ([README](../assets/models/nature/yu-crop-terrain/README.md)), a kadar sa 143.000 na 64.000. Ne važi za teren po kome fizika vozi, jer bi sažeta mreža lebdela iznad točkova ili tonula; tamo se sažima samo nacrtani, kao u Physics-vehicle, do 8 cm od fizičkog.
+- Teren iz mape visina kao sažet model: [skript](../scripts/heightmap-terrain.mjs) pravi istu mrežu kao `PlaneGeometry`, sa istim UV-om, i sažima je meshoptimizer-om do zadate greške, uz zaključanu ivicu. Spomenicima je tako kadar skoro prepolovljen ([README](../scenes/spomeniks/README.md)). Ne važi za teren po kome fizika vozi, jer bi sažeta mreža lebdela iznad točkova ili tonula; tamo se sažima samo nacrtani, kao u Physics-vehicle, do 8 cm od fizičkog.
 - Fizika ostaje svim igrama koje je imaju, i Kraljevu (vlasnik), ali [ammo.js](../libs/ammo.js) (1,9 MB, preko mreže 453 KB) više ne zadržava igru pre nego što počne da skida modele: [physics](../core3d/physics/index.js) daje `ammoReady`, koji igra u `init()` čeka zajedno sa `requestModels`, pa se Bullet prevodi dok modeli stižu; `Ammo` je tek posle toga.
 
 **Ne isplati se sada**: kasnije učitavanje modela likova koji su na bojištu od početka, kao Nemaca u Kraljevu: to je kvazi-optimizacija, jer se igra bez njih ne može igrati, pa se ne radi (vlasnik); esbuild samo za objavljivanje (JS je oko 1 MB od 15–31 MB, a objavljeno bi se razlikovalo od testiranog), WebGPU (eksperimentalan), Brotli (Pages ga ne nudi) i lenji uvoz ammo.js-a, jer ga učitavaju samo Kraljevo, Jablanica i Physics Vehicle, a sve tri prave fiziku pre Starta. Chromium bez ekrana crta Oštrelj i Kraljevo za 3 ms po kadru i sa antialiasingom i bez njega.

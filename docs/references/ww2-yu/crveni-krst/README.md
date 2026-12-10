@@ -1,6 +1,6 @@
 # Crveni krst — reference za pripremu scene
 
-Istraživanje: 24. 11. 2026. Istorijske granice su u [ISTORIJA](../../../ISTORIJA.md#crveni-krst-12-februar-1942), a izbori za scenu u [IGRE](../../../IGRE.md#breakout-from-crveni-krst).
+Istraživanje: 24. 11. 2026. Istorijske granice su u [istorija](../../../../scenes/crveni-krst/README.md#crveni-krst-12-februar-1942), a izbori za scenu u [IGRE](../../../../scenes/crveni-krst/README.md#breakout-from-crveni-krst).
 
 | Referenca | Upotreba i ograničenje |
 |---|---|

@@ -63,7 +63,7 @@ export const kraljevo = {
   // of a lane of the road and stopping where it ends: the siege records two German tanks at the Ružić hill on 21
   // October, without their type, and the Germans used captured French ones in Serbia, so each is a Renault R35 of the
   // pool in German Dunkelgrau; their number is history, their times, lanes and stops are chosen for play
-  // ([history](../../docs/ISTORIJA.md#kraljevo-oktobar-1941))
+  // ([history](README.md#kraljevo-oktobar-1941))
   panzers: { kind: 'renault-r35', entries: [
     { after: 20, path: [{ x: -2, z: 104 }, { x: -2, z: 68 }] },
     { after: 40, path: [{ x: 2, z: 104 }, { x: 2, z: 74 }] },

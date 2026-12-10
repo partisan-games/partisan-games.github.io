@@ -36,12 +36,12 @@ function drawRunway(ctx) {
 }
 
 function drawWheelTracks(ctx, aircraft) {
-  for (const { x, z, size } of aircraft) {
+  for (const { x, z, size, yaw = 0 } of aircraft) {
     ctx.save()
     ctx.translate(x, z)
     // Turn the tracks toward the apron along the aircraft's longitudinal axis.
     const spanAlongZ = size.length > size.width
-    ctx.rotate(spanAlongZ ? Math.sign(x) * Math.PI / 2 : (z > 0 ? Math.PI : 0))
+    ctx.rotate((spanAlongZ ? Math.sign(x) * Math.PI / 2 : (z > 0 ? Math.PI : 0)) - yaw)
     const span = Math.max(size.width, size.length)
     const reach = 5 + span
     const rubber = ctx.createLinearGradient(0, 0, 0, reach)

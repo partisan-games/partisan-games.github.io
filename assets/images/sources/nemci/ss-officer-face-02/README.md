@@ -6,7 +6,7 @@ Drugo, izmišljeno lice za [postojeći model](../../../../models/character/soldi
 
 [Generisani izvornik](generated.png), stvarni prompt, reference, priprema i hashovi stoje u [metapodacima](generation.json). [Izvorna mapa glave](embedded-10.jpg) izvučena je iz postojećeg FBX-a; [drugo lice SS strelca](../../../../models/character/soldier/nazi/faces/clean-shaven.webp) korišćeno je samo kao uzor pixel art stila. Novi lik ne kopira njegov identitet.
 
-Pre crtanja pročitana je [mapa uniformi](../../../../../docs/UNIFORME.md), uključujući oficirski komplet iz odeljka o jednobojnoj poljskoj uniformi Waffen-SS, i pregledan [ratni snimak BK0009](../../../../../docs/references/ww2-yu/nemacke-uniforme/images/bandenkampf/waffen-ss/prinz-eugen/bk0009.jpg). Projektna evidencija ga vodi kao SS-Untersturmführera Prinz Eugena, Jugoslavija, mart 1943; to je uzor oficirske uniforme, bez tvrdnje da novi crtež predstavlja tu osobu ili da postojeći model tačno reprodukuje njegov komplet. Uniforma i oznake dolaze iz postojećih kataloških podataka; lice ne dokazuje jedinicu, čin ili godinu.
+Pre crtanja pročitana je [mapa uniformi](../../../../../docs/ART.md#mapa-uniformi), uključujući oficirski komplet iz odeljka o jednobojnoj poljskoj uniformi Waffen-SS, i pregledan [ratni snimak BK0009](../../../../../docs/references/ww2-yu/nemacke-uniforme/images/bandenkampf/waffen-ss/prinz-eugen/bk0009.jpg). Projektna evidencija ga vodi kao SS-Untersturmführera Prinz Eugena, Jugoslavija, mart 1943; to je uzor oficirske uniforme, bez tvrdnje da novi crtež predstavlja tu osobu ili da postojeći model tačno reprodukuje njegov komplet. Uniforma i oznake dolaze iz postojećih kataloških podataka; lice ne dokazuje jedinicu, čin ili godinu.
 
 ## Priprema i povezivanje
 

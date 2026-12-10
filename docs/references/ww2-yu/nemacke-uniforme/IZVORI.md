@@ -1,6 +1,6 @@
 # Indeks online izvora — nemačke uniforme
 
-Polazište za naredno istraživanje: prvo pretraži ovaj indeks i [registar izvora](sources.json), zatim otvori odgovarajući original. [Mapa uniformi](../../../UNIFORME.md) pokazuje kako odeća izgleda; [istraživanje](istrazivanje.md) objašnjava istorijski kontekst.
+Polazište za naredno istraživanje: prvo pretraži ovaj indeks i [registar izvora](sources.json), zatim otvori odgovarajući original. [Mapa uniformi](../../../ART.md#mapa-uniformi) pokazuje kako odeća izgleda; [istraživanje](istrazivanje.md) objašnjava istorijski kontekst.
 
 Sačuvani su i odbačeni uzori i korisnikove slike bez lokalne kopije. Link je trag za pronalaženje; sam upis ne znači da je izvor potvrđen, preuzet ili primeren svakom nivou. Potpunu identifikaciju, ograničenja, autore i licence čuva registar.
 

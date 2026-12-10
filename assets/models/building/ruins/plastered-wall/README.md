@@ -6,4 +6,4 @@ Ruina u rezervi, još ni u jednoj igri; u katalogu kao [Ruin](../../../../../cor
 - 644 trougla (izvor 1.246, sa dva lakša nivoa detalja, koji su skinuti), 109 KB (izvor 1.285 KB); jedna slika 512 px.
 - Optimizacije: skrivene strane, spojena temena, slike WebP u GLB-u ([OBRADA-3D](../../../../../docs/OBRADA-3D.md#obavezne-optimizacije)).
 
-[Pregled](preview.png) · [Katalog](http://localhost:8080/pages/catalog.html#3d/scenografija/ruine/omalterisani-zid)
+[Katalog](http://localhost:8080/pages/catalog.html#3d/scenografija/ruine/omalterisani-zid)

@@ -1,6 +1,6 @@
 # Drvar — reference za scenu
 
-Pravila igre su u [IGRE](../../../IGRE.md#raid-on-drvar), a istorijski okvir desanta u [ISTORIJA](../../../ISTORIJA.md). [Manifest](sources.json) čuva izvor, datum preuzimanja i SHA-256.
+Pravila igre su u [IGRE](../../../../scenes/drvar/README.md#raid-on-drvar), a istorijski okvir desanta u [istoriji igre](../../../../scenes/drvar/README.md#drvar-25-maj-1944). [Manifest](sources.json) čuva izvor, datum preuzimanja i SHA-256.
 
 | Referenca | Upotreba i ograničenje |
 |---|---|

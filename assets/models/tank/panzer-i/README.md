@@ -15,3 +15,5 @@ Nadgradnja, kupola i mitraljezi su posle slaganja spušteni za 0,9 mm, jer je iz
 Trup je *Dunkelgrau*, gusenice sa točkovima u čeliku, a mitraljezi crni ([paint-vehicles.py](../../../../scripts/paint-vehicles.py)). Oznaka nema. Posle boja su upečene senke u uglovima, pa je model sabijen Dracom.
 
 Ima 9.498 trouglova (od 28.484), materijala 3, bez slike; fajl 108 KB. Napred je −x. U [bazenu vozila](../../../../data/ww2Vehicles.json) je visok 1,72 m i ne puca, jer bazen ne gađa iz mitraljeza.
+
+Gusenice ostaju originalne, bez [trake](../../../../docs/OBRADA-3D.md#delovi-koje-igra-okreće), jer traka ne prati ovu gusenicu (vlasnik: ne mora).

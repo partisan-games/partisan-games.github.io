@@ -1,25 +1,26 @@
 import { Box3 } from 'three'
 
-// The map of the Geographic Institute of the JNA shows the planes in rows on the western part of the field, inside the
-// arc of fortified positions (docs/ISTORIJA.md#rajlovac-1011-avgust-1943); rows are slightly uneven, places approximate.
+// The map of the Geographic Institute of the JNA shows the planes on the western part of the field, inside the arc of
+// fortified positions (scenes/rajlovac/README.md#rajlovac-1011-avgust-1943). Against raids from the air they stand dispersed, two
+// or three together where the tractor left them, each turned its own way (`yaw`, radians); places approximate.
 export const parkedAircraft = [
-  { kind: 'do17', x: -68, z: -48 },
-  { kind: 'do17', x: -44, z: -52 },
-  { kind: 'do17', x: -20, z: -47 },
-  { kind: 'do17', x: 4, z: -51 },
-  { kind: 'do17', x: -72, z: -14 },
-  { kind: 'do17', x: -48, z: -18 },
-  { kind: 'do17', x: -24, z: -13 },
-  { kind: 'do17', x: 0, z: -17 },
-  { kind: 'do17', x: -68, z: 20 },
-  { kind: 'do17', x: -44, z: 16 },
-  { kind: 'do17', x: -20, z: 21 },
-  { kind: 'do17', x: 4, z: 17 },
-  { kind: 'ju87', x: -62, z: 50 },
-  { kind: 'ju87', x: -40, z: 54 },
-  { kind: 'ju87', x: -18, z: 49 },
-  { kind: 'storch', x: 2, z: 50 },
-  { kind: 'storch', x: 24, z: -30 },
+  { kind: 'do17', x: -70, z: -56, yaw: .4 },
+  { kind: 'do17', x: -51, z: -45, yaw: -.3 },
+  { kind: 'do17', x: -67, z: -27, yaw: .9 },
+  { kind: 'do17', x: -27, z: -66, yaw: 1.4 },
+  { kind: 'do17', x: -7, z: -57, yaw: 1.05 },
+  { kind: 'do17', x: -66, z: -7, yaw: -.6 },
+  { kind: 'do17', x: -45, z: 5, yaw: .2 },
+  { kind: 'do17', x: -60, z: 17, yaw: -1.1 },
+  { kind: 'do17', x: -19, z: -21, yaw: 2.6 },
+  { kind: 'do17', x: -1, z: -5, yaw: 2.15 },
+  { kind: 'do17', x: -40, z: 33, yaw: 3 },
+  { kind: 'do17', x: -21, z: 42, yaw: -2.7 },
+  { kind: 'ju87', x: -68, z: 49, yaw: .7 },
+  { kind: 'ju87', x: -53, z: 60, yaw: -.5 },
+  { kind: 'ju87', x: -36, z: 63, yaw: .1 },
+  { kind: 'storch', x: 8, z: 60, yaw: -2 },
+  { kind: 'storch', x: 22, z: -30, yaw: 1.7 },
 ]
 
 export function groundedAircraftOrigin(mesh, height) {

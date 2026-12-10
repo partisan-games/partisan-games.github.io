@@ -77,8 +77,10 @@ const table = (columns, records) => `<table>
 </table>`
 
 /** The sections of the real reference values the games use, read from their data: an id, a title and a table. */
-export const characteristicSections = () => [
-  ['karakteristike-oruzja', 'Pešadijsko, protivavionsko i avionsko naoružanje', table(weaponColumns, Object.values(weaponStatistics))],
-  ...Object.entries(machineColumns).map(([group, columns]) => [`karakteristike-${group}`, machineTitles[group],
-    table(columns, Object.values(modelStatistics).filter(record => record.group === group))]),
-]
+/** The characteristics of the infantry, anti-aircraft and aircraft weapons. */
+export const weaponSection = () =>
+  ['karakteristike-oruzja', 'Pešadijsko, protivavionsko i avionsko naoružanje', table(weaponColumns, Object.values(weaponStatistics))]
+
+/** The characteristics of the machines of `group`: tank, vehicle, aircraft, ship or gun. */
+export const machineSection = group => [`karakteristike-${group}`, machineTitles[group],
+  table(machineColumns[group], Object.values(modelStatistics).filter(record => record.group === group))]

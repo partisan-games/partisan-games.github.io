@@ -20,6 +20,7 @@ import TownHouse, * as townHouseModule from '/core3d/actor/buildings/TownHouse.j
 import WarDebris, { hasTruckWreck, TruckDebris } from '/core3d/actor/buildings/WarDebris.js'
 import * as warDebrisModule from '/core3d/actor/buildings/WarDebris.js'
 import Tree, * as treeModule from '/core3d/actor/nature/Tree.js'
+import Airfield, * as airfieldModule from '/core3d/actor/buildings/Airfield.js'
 import Train, * as trainModule from '/core3d/actor/derived/Train.js'
 import Ship, * as shipModule from '/core3d/actor/derived/ww2Ships.js'
 import PartisanCap, * as capModule from '/core3d/actor/derived/ww2/PartisanCap.js'
@@ -277,6 +278,18 @@ const barriers = Object.entries(barrierModule.barriers).map(([kind, { name, mode
   },
 }))
 
+/** The buildings and gear of an airfield, each alone. */
+const airfieldProps = Object.entries(airfieldModule.airfieldThings).map(([kind, { name, model }]) => ({
+  id: `aerodrom-${kind}`, name, game: 'Zajednička biblioteka', block: airfieldModule, stage: Stage3D,
+  catalogGroup: ['Scenografija', 'Aerodrom'],
+  create: async stage => {
+    await requestModels([model])
+    const block = new Airfield(kind)
+    stage.add(block)
+    return block
+  },
+}))
+
 /** The things of a village and a country railway in reserve, each alone. */
 const village = Object.entries(ruralModule.rurals).map(([kind, { name, model }]) => ({
   id: `selo-${kind}`, name, game: 'Zajednička biblioteka', block: ruralModule, stage: Stage3D,
@@ -426,4 +439,4 @@ const firstAid = {
   },
 }
 
-export const props = [...camp, church, milutin, ...railway, partisanCap, workerCap, ...guns, ...grenades, firstAid, sandbags, ...sandbagWalls, ...lineCovers, barricade, ...barriers, wireFence, facadeHouse, ...town, ...debris, ...trees, ...ruins, ...reserveRuins, ...spomenici, ...village, ...trains, ...ships, ...guns3d]
+export const props = [...camp, church, milutin, ...railway, partisanCap, workerCap, ...guns, ...grenades, firstAid, sandbags, ...sandbagWalls, ...lineCovers, barricade, ...barriers, wireFence, facadeHouse, ...town, ...debris, ...trees, ...ruins, ...reserveRuins, ...spomenici, ...village, ...airfieldProps, ...trains, ...ships, ...guns3d]

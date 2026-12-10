@@ -6,4 +6,4 @@ Gume su pre sklapanja izdvojene po komadima mreže (svaki točak je svoj komad),
 
 Ima 15.214 trouglova (od 92.730), materijala 2, bez slike; fajl 142 KB. Napred je −z. U [bazenu vozila](../../../../../data/ww2Vehicles.json) dobija pravu dužinu, 6,21 m ([Wikipedia](https://en.wikipedia.org/wiki/Fiat_626)), pa je visok 2,39 m. U katalogu je među kamionima.
 
-Deo `tyre` je posle sabijen posebno (`--materials tyre --texels 1 --shading 3 --tolerance .02`. [AR-41](../../../../../docs/PLAN.md#ar-41)) sa 6.375 na 3.186 trouglova (50 %). jer na 35 % gume postaju uglaste; model sada ima 12.024 trouglova. fajl 115 KB.
+Deo `tyre` je posle sabijen posebno (`--materials tyre --texels 1 --shading 3 --tolerance .02`) sa 6.375 na 3.186 trouglova (50 %). jer na 35 % gume postaju uglaste; model sada ima 12.024 trouglova. fajl 115 KB.

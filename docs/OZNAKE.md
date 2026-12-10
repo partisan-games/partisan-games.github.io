@@ -1,6 +1,6 @@
 # Oznake
 
-Oznake i zastave zaraćenih strana u ratu u Jugoslaviji, za 2D i 3D art; uniforme su u [mapi uniformi](UNIFORME.md). Klik na sliku otvara sačuvani original. Državne i vojne zastave i znaci su vektori sa Commons-a ([poreklo](references/ww2-yu/zastave/README.md)).
+Oznake i zastave zaraćenih strana u ratu u Jugoslaviji, za 2D i 3D art; uniforme su u [mapi uniformi](ART.md#mapa-uniformi). Klik na sliku otvara sačuvani original. Državne i vojne zastave i znaci su vektori sa Commons-a ([poreklo](references/ww2-yu/zastave/README.md)).
 
 ## Partizani
 
@@ -25,6 +25,8 @@ Oznake i zastave zaraćenih strana u ratu u Jugoslaviji, za 2D i 3D art; uniform
 |---|---|---|
 | **Zastava NDH** | Crveno-belo-plava trobojka sa šahovnicom u sredini i ustaškim znakom „U” u gornjem levom uglu, po zakonskoj odredbi od 28. 4. 1941. Javno vlasništvo. [Commons](https://commons.wikimedia.org/wiki/File:Flag_of_Croatia_(1941%E2%80%931945).svg). | [<img src="references/ww2-yu/zastave/ndh.svg" alt="Zastava NDH" width="96" height="64">](references/ww2-yu/zastave/ndh.svg) |
 | **Znak ustaša** | Plavo slovo „U” sa plamenom granatom i šahovnicom u njoj; autor značke nepoznat, vektor Nanin7. Javno vlasništvo. [Commons](https://commons.wikimedia.org/wiki/File:Usta%C5%A1e_symbol.svg). | [<img src="references/ww2-yu/zastave/ustase-znak.svg" alt="Znak ustaša" width="56" height="80">](references/ww2-yu/zastave/ustase-znak.svg) |
+| **Oznaka aviona NDH 1941–1944** | Kvadratna crveno-bela šahovnica od 5 × 5 polja, belih uglova, bez ruba, na krilima i repu; trup izvori ne navode, pa je u igri i na trupu umesto krsta. Nose je Do 17 u [Rajlovcu](../scenes/rajlovac/Main.js) i u katalogu ([skript](../scripts/do17-ndh-markings.py)). Javno vlasništvo. [Commons](https://commons.wikimedia.org/wiki/File:Roundel_of_the_Croatian_Air_Force_1941.svg), [Air Force of the Independent State of Croatia](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia). | [<img src="references/ww2-yu/zastave/ndh-avioni-1941.svg" alt="Oznaka aviona NDH 1941–1944" width="64" height="64">](references/ww2-yu/zastave/ndh-avioni-1941.svg) |
+| **Oznaka aviona NDH 1944–1945** | Crni trolisni krst na belom polju, na krilima i trupu; na repu šahovnica u štitu. Zamenila je šahovnicu 1944. (Commons) ili januara 1945. (Wikipedia). Javno vlasništvo. [Commons](https://commons.wikimedia.org/wiki/File:Croatian_roundel_WW2.svg). | [<img src="references/ww2-yu/zastave/ndh-avioni-1944.svg" alt="Oznaka aviona NDH 1944–1945" width="64" height="64">](references/ww2-yu/zastave/ndh-avioni-1944.svg) |
 
 ## Nemci
 

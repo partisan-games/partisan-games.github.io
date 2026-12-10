@@ -1,5 +1,5 @@
 """Cut the wheels of a car, truck or armoured car out of its GLB model, so a game rolls them with the vehicle and steers the
-front ones (AR-45). Each wheel becomes a node `wheel-<axle>-<side>`, its origin at the middle of its tyre; the axles are
+front ones. Each wheel becomes a node `wheel-<axle>-<side>`, its origin at the middle of its tyre; the axles are
 `front`, `rear` and, for more, `middle-1`, `middle-2`; a pair of tyres on one side of an axle is one wheel. Its extras
 carry `moves`, which keeps it out of the merge of still parts, `radius` of the tyre in the model's units and `axle`, the
 axis the wheel rolls about, in glTF coordinates and signed so that a positive angle rolls the vehicle forward. A wheel of

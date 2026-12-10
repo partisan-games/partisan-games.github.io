@@ -1,0 +1,28 @@
+# Trieste Operation (Za Trst)
+
+**Okvir:** partizanski tenk napreduje prema Trstu u završnim operacijama 1945 ([polazište](#lika-rijeka-istra-i-trst-martmaj-1945)). Četiri etape redom trase: Lika, Senj i primorje, Rijeka, Trst.
+
+**Igrači:** jedan igrač bira tenk ili avion, a drugo vozilo vodi računar; dvojica dele tastaturu ([levi i desni igrač](../../core/io/keys.js)), prvi u izabranom vozilu, drugi u drugom. Za dvojicu su napadi iz vazduha češći.
+
+- **Avion** je partizanski Spitfire Mk Vc, samo pratnja: obara nemačke avione i gađa vozila ispred kolone topovima od 20 mm, koji probijaju oklop i ne ostaju bez municije, i bombama; nema zadnjeg strelca. Avion koji dotakne put se ruši, jer na putu nema aerodroma.
+- **Ishod.** Igra je dobijena kad tenk sa pešadijom uđe u Trst, a izgubljena kad tenk padne; kad sam igrač leti, i kad padne njegov avion, a u igri za dvojicu tenk nastavlja bez aviona.
+
+**Talasi:** svaka etapa je teža od prethodne, kao nivoi u Visu ([talasi](waves.js)). U Lici dolaze pojedinačni lovci, laka vozila i bunkeri pored puta; u Senju par lovaca pa Ju 87, oklopna kola i protivtenkovski top; u Rijeci tri Ju 87 sa lovcima pratnje, polugusenice i tenkovi; pred Trstom tri He 111 sa lovcima i Elefant. Novi talas aviona kreće kad prethodni nestane ili mu istekne vreme, posle kratkog predaha.
+
+**Pešadija:** borci Četvrte armije prate tenk i pucaju dok je neprijatelj na zemlji u kadru; neprijatelj ih gađa i mogu da poginu. Dok je tenk živ, za svakog palog stiže pojačanje odpozadi, jedno po jedno ([pratnja](Escort.js)). Jedna iz pratnje je partizanka sa Stenom, koja puca brzinom automata, jače od pušaka.
+
+**Sudari:** tenk gazi lakša vozila, a sudar sa drugim tenkom nanosi veliku obostranu štetu i zaustavlja preživele, po [zajedničkim pravilima mašina](../../docs/STATISTIKE.md#mašine).
+
+**Pozadina:** stari slojeviti pejzaž sa naslovne, sa kućama, crkvom, drvećem, oblacima i putem ([pejzaž](Route.js)).
+
+<a id="lika-rijeka-istra-i-trst-martmaj-1945"></a>
+
+## Istorija: Lika, Rijeka, Istra i Trst, mart–maj 1945
+
+Prva tenkovska brigada u sastavu Četvrte armije nastupa prema Trstu 1945 ([Vojno delo, Oklopne jedinice, str. 143](https://www.vojnodelo.mod.gov.rs/multimedia/file/vojna_biblioteka/vbnp-32-1962-1_deo-1-230.pdf)); članci ispod brigadu imenom ne pominju.
+
+- **Lika:** Ličko-primorska operacija, 20. mart – 15. april 1945; 4. armija zauzela je Gospić, Perušić, Lički Osik i Otočac. Branili su nemački XV brdski korpus (392. i 373. hrvatska pešadijska divizija) i 10. i 11. divizija NDH ([Lika-Primorje operation](https://en.wikipedia.org/wiki/Lika-Primorje_operation)).
+- **Senj i primorje:** članci ne opisuju Senj posebno, samo da je 4. armija u martu i aprilu oslobodila „čitavu Liku s primorjem”, uz Pag i Rab, a 16. aprila napala na frontu Lokve–Kraljevica protiv nemačke 237. divizije ([Riječka operacija](https://sh.wikipedia.org/wiki/Rije%C4%8Dka_operacija)). Detalje proveriti pre crtanja etape.
+- **Rijeka:** 16. april – 6. maj 1945; nemački 97. korpus (237. i 188. divizija i borbene grupe) držao je jaku utvrđenu liniju na zapadnoj obali Rječine; 19. divizija oslobodila je Sušak 21. aprila, a Nemci su napustili Rijeku u noći 2/3. maja, porušivši obalu u centru ([Riječka operacija](https://sh.wikipedia.org/wiki/Rije%C4%8Dka_operacija)).
+- **Istra:** 188. brdska divizija je u Istri od februara 1944. do kraja rata, protiv VII i IX slovenačkog i XI hrvatskog korpusa ([Bandenkampf 0130](https://bandenkampf.blogspot.com/2016/01/bk0130.html)).
+- **Trst:** 30. april – 3. maj 1945; branili su delovi 97. korpusa, policijski SS puk, snage Italijanske Socijalne Republike i četnička Dinarska divizija, u uporištima Palata pravde, tvrđava Sv. Justa i Opčine; pokretna grupa tenkova, motorizovane pešadije i artiljerije stigla je preko Divače ([Tršćanska operacija](https://sh.wikipedia.org/wiki/Tr%C5%A1%C4%87anska_operacija), [Race for Trieste](https://en.wikipedia.org/wiki/Race_for_Trieste)).

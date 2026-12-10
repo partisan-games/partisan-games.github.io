@@ -1,6 +1,6 @@
 # Ustanički tenk 1941 — fotografije
 
-Fotografije lakog francuskog tenka (Hotchkiss H35/H39 ili sličan), koji su Nemci koristili, a ustanici zaplenili u Srbiji 1941, koje je vlasnik dao kao uzor za ustaničku, odnosno partizansku teksturu [Hotchkissa H35](../../../../assets/models/tank/hotchkiss-h35.glb) u [Kraljevu](../../../IGRE.md#siege-of-kraljevo) (vlasnik, 4. 12. 2026).
+Fotografije lakog francuskog tenka (Hotchkiss H35/H39 ili sličan), koji su Nemci koristili, a ustanici zaplenili u Srbiji 1941, koje je vlasnik dao kao uzor za ustaničku, odnosno partizansku teksturu [Hotchkissa H35](../../../../assets/models/tank/hotchkiss-h35.glb) u [Kraljevu](../../../../scenes/kraljevo/README.md#siege-of-kraljevo) (vlasnik, 4. 12. 2026).
 
 | Slika | Šta pokazuje | Ograničenje |
 |---|---|---|

@@ -1,4 +1,4 @@
-# Uzori za AR-35
+# Uzori za maršala Tita
 
 ## Bihać 1942 — kosa iza uha
 
@@ -14,7 +14,7 @@ Profil jasno pokazuje gustu kosu češljanu unazad i iza uha, koja se skraćuje 
 
 Obe slike su crno-bele: ne potvrđuju tačnu boju tkanine niti sitne oznake. [Komandant u katalogu](../../../../pages/catalog.html#3d/vojnici/partizani/drug-tito/komandant/goloruk) zato koristi prigušenu sivosmeđu rekonstrukciju, postojeću partizansku kapu i običnu odeću bez kasnijih maršalskih vezova. Model ne prikazuje dvogled i dijagonalni kaiš iz Jajca; rukavice i čizme su nasleđene iz odobrene osnove, nisu potvrđene ovim kadrovima. Izvornici slika sačuvani su neizmenjeni, sa otiscima u [metapodacima](sources.json).
 
-Slike koje je vlasnik dostavio za [AR-35](../../../PLAN.md#ar-35), uniformu i lica maršala Tita na postojećem 3D modelu. Slike su sačuvane neizmenjene; adrese, dimenzije i SHA-256 otisci nalaze se u [metapodacima](sources.json).
+Slike koje je vlasnik dostavio za uniformu i lica maršala Tita na postojećem 3D modelu. Slike su sačuvane neizmenjene; adrese, dimenzije i SHA-256 otisci nalaze se u [metapodacima](sources.json).
 
 ## Vis, jun 1944 — ratni snimak
 
@@ -47,6 +47,6 @@ Adrese Commons stranica, atribucije, oznake javnog dobra i otisci kopija su u [m
 
 [Muzej Jugoslavije — Maršalska uniforma](https://muzej-jugoslavije.org/art/marsalska-uniforma/) daje zvaničan kontekst zbirke i zvanja maršala. Stranica sama ne utvrđuje datum pojedinačne šapke ili detaljan raspored ratnih oznaka; za crtanje tih detalja ostaju merodavni gornji fotografski uzori.
 
-Ratni snimak sa Visa i opis muzejskog kompleta odnose se na 1944. Pre primene u ranijem periodu iz AR-35, kao što je mogući zadatak u Bihaću, razjasniti vremenski okvir; ove slike same ne potvrđuju izgled u ranijoj godini. Uniformu i oznake prilagoditi izabranom periodu, bez prenošenja nemačkih simbola sa polaznog 3D modela.
+Ratni snimak sa Visa i opis muzejskog kompleta odnose se na 1944. Pre primene u ranijem periodu, kao što je susret u Bihaću iz [IG-42](../../../PLAN.md#ig-42), razjasniti vremenski okvir; ove slike same ne potvrđuju izgled u ranijoj godini. Uniformu i oznake prilagoditi izabranom periodu, bez prenošenja nemačkih simbola sa polaznog 3D modela.
 
-Ključne reči: Tito, maršalska uniforma, NOVJ, Vis 1944, šapka, kragna, epolete, opasač, muzejski predmet. Slike su vizuelne reference trećih lica, ne gotovi resursi igre; novo crtanje i katalog ostaju otvoreni u AR-35.
+Ključne reči: Tito, maršalska uniforma, NOVJ, Vis 1944, šapka, kragna, epolete, opasač, muzejski predmet. Slike su vizuelne reference trećih lica, ne gotovi resursi igre; crteži za igru su u [tito-1944](../../../../assets/images/sources/partizani/tito-1944/README.md).

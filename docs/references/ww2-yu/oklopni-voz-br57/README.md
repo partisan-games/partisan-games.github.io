@@ -10,7 +10,7 @@ Uzori koje je vlasnik dostavio za [oklopnu lokomotivu BR 57](../../../../assets/
 
 [Lokalna slika](bing-oip-nzdmwbidlszmn4zd1ji8cghaf8.jpg), 474 × 380 px, Bing sličica bez izvorne stranice. Maketa oklopne BR 57 izbliza, u istoj trobojnoj šemi: koristan uzor za zakivke, vrata dimne komore, odbojnike i kvačilo. Maketa nije potvrda boje ni oznaka stvarnog voza.
 
-Po crtežu su lokomotiva i tender obojeni trobojnom šemom, a lokomotiva nosi krst na kabini (vlasnik); šaru crta [skript](../../../../../scripts/glb-camouflage.py), slika nije preuzeta.
+Po crtežu su lokomotiva i tender obojeni trobojnom šemom, a lokomotiva nosi krst na kabini (vlasnik); šaru crta [skript](../../../../scripts/glb-camouflage.py), slika nije preuzeta.
 
 ## Poreklo i prava
 

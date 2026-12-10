@@ -1,5 +1,5 @@
 """Replace the sculpted tracks of a tank's GLB model with smooth belts whose picture of links scrolls as the tank drives
-(AR-45), as on the Panzer IV. Each side's belt runs along the outline of its track seen from the side (`traced`),
+as on the Panzer IV. Each side's belt runs along the outline of its track seen from the side (`traced`),
 corners sharper than a track bends rounded off. The faces of the material `track` near the outline go; the wheels
 inside it and a fender or old top run above it stay. The belts are the parts `track-left` and `track-right`, as a
 game finds them, each with as many links round it as the real track has (`LINKS`), the length of one in `linkPitch`,

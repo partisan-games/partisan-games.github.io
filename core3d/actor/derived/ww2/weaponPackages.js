@@ -19,7 +19,7 @@ const guns = Object.fromEntries([
 ].map(each => [each.firearm, each]))
 
 /**
- * The guns every partisan can hold, of the weapons of the NOB (docs/ORUZJE-NOB.md): the captured
+ * The guns every partisan can hold, of the weapons of the NOB (docs/IGRE.md#oruzje-nob): the captured
  * German, the Yugoslav army's stores, the Allied drops and the Soviet aid (owner, 2026-12-06).
  */
 export const partisanGuns = ['kar98k', 'berthier', 'mosinNagant', 'mp40', 'sten', 'mg42', 'mg34', 'bren', 'luger',

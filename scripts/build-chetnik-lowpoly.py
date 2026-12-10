@@ -1,5 +1,5 @@
 """
-The simple Chetnik rifleman (docs/PLAN.md, AR-39), made from the simple German one: his helmet replaced by a šajkača of
+The simple Chetnik rifleman, made from the simple German one: his helmet replaced by a šajkača of
 the same cloth as his uniform, bound to his head, and his pixel art picture without the German badges, with a beard, the
 cap's cloth and the royal cockade on its front. Bones, clips and the rest of the mesh stay byte for byte.
 

@@ -6,18 +6,16 @@ Zajednička osnova za razvoj 2D i 3D igara, sa istorijski zasnovanim sadržajem.
 
 | Oblast | Autoritativno mesto | Sadržaj |
 |---|---|---|
-| Istorija | [ISTORIJA](ISTORIJA.md) | Činjenice sa izvorima po vremenu događaja, 1941–1945: mesta, jedinice, tok i oprema. Slike i poreklo su u [references/ww2-yu](references/ww2-yu/). |
 | Tenkovi | [TENKOVI](TENKOVI.md) | Tenkovi, tankete i samohodni topovi svih vojski na jugoslovenskom ratištu i nemačke oklopne jedinice u Jugoslaviji, sa izvorima. |
 | Avioni | [AVIONI](AVIONI.md) | Avioni svih vojski na jugoslovenskom ratištu, i oružje koje puca napred, municija i bombe svakog 3D aviona, sa izvorima. |
-| Oružje NOB | [ORUZJE-NOB](ORUZJE-NOB.md) | Prioritetni izvor pešadijskog oružja: zemlja, tip, naziv, kalibar i broj metaka, prepis originala. |
 | Statistike modela | [STATISTIKE](STATISTIKE.md) | Stvarni podaci tenkova, vozila, aviona, brodova i topova, kao izvor vrednosti u kodu. |
-| Uniforme | [Mapa uniformi](UNIFORME.md) | Obavezna vizuelna referenca za nemački i partizanski 2D i 3D art, jedan unos po uniformi. |
 | Oznake | [Oznake](OZNAKE.md) | Oznake i zastave: nemačke oznake jedinica sa predmeta iz zbirki, zastave brigada i zastave i znaci zaraćenih strana. |
-| Igre | [IGRE](IGRE.md) | Istorijska vernost i glavni izvori, pejzaži i godišnja doba, i okvir, priča, pravila, protivnici i prihvaćeni izbori svake igre. |
-| Art | [ART](ART.md) | Pravila izrade, pripreme i povezivanja arta. |
+| Igre | [IGRE](IGRE.md) i `scenes/<igra>/README.md` | Zajednička pravila igara: istorijska vernost i glavni izvori, pejzaži i godišnja doba. Okvir, priča, pravila, protivnici, prihvaćeni izbori i istorija pojedine igre, sa izvorima, su u README-u njenog foldera; slike i poreklo su u [references/ww2-yu](references/ww2-yu/). |
+| Art | [ART](ART.md) | Pravila izrade, pripreme i povezivanja arta; [mapa uniformi](ART.md#mapa-uniformi), obavezna referenca za nemački i partizanski art. |
 | Ugao 2D arta | [Indeks prikaza](../assets/images/armies/index.csv) | Oznake za izbor bočnih, gornjih i drugih prikaza, uz same slike. |
 | Izvor 3D modela | [3d-assets-history](references/3d-assets-history.md) | Bitan izvor (vlasnik): istorijski tačni modeli za štampu, prvo mesto za traženje novog vozila, oružja ili aviona; spisak pregledanog, upotreba u Jugoslaviji i stanje uvoza. |
-| Obrada 3D | [OBRADA-3D](OBRADA-3D.md) | Optimizacija i ispravke preuzetih modela, drveće, dorada rigovanih likova i pokreti koje Mixamo nema. |
+| Obrada 3D | [OBRADA-3D](OBRADA-3D.md) | Optimizacija i ispravke preuzetih modela i drveće. |
+| Likovi 3D | [LIKOVI-3D](LIKOVI-3D.md) | Priprema za Mixamo, dorada rigovanih likova i pokreti koje Mixamo nema. |
 | Optimizacija | [OPTIMIZACIJA](OPTIMIZACIJA.md) | Pravila za brže učitavanje i crtanje 3D scena, sa izvorima i načinom merenja. |
 | Arhitektura | [ARHITEKTURA](ARHITEKTURA.md) | Odgovornosti zajedničkog engine-a, obrasci i ograničenja. |
 | UI | [UI](UI.md) | Odobravanje elemenata i tekstova, prozori, komande, naslovna i novčići. |
@@ -32,7 +30,7 @@ Zajednička osnova za razvoj 2D i 3D igara, sa istorijski zasnovanim sadržajem.
 - **Šta pišemo.** Trajne odluke sa razlogom i bitnim ograničenjem, pravila i istorijske tvrdnje sa izvorom i kontekstom, po temi i u sadašnjem vremenu.
 - **Šta ne pišemo.** Datirane zapise i dnevnik rada (`npm run check` ih odbija u `docs/*.md` i veštinama; datirani dokazi, ako su potrebni, idu u [references](references/)), opise već ugrađenih scena, odbačene pokušaje, datume odluka, spiskove klasa i metoda i broj igara ili testova.
 - **Brojevi.** Konfiguracija, vrednosti koje kod zadaje (dometi, trajanja, šteta, broj protivnika, parametri skripti), stoji samo u kodu, a tekst linkuje fajl koji je drži. Obični brojevi, kao stvarne mere ili izmereni rezultat, mogu da stoje u tekstu (vlasnik).
-- **Pravila igre** pišu se rečima u odeljku igre u [IGRE](IGRE.md); ista izmena mehanike menja i odeljak.
+- **Pravila igre** pišu se rečima u README-u foldera igre (`scenes/<igra>/README.md`); ista izmena mehanike menja i odeljak.
 - **Oznaka vlasnika.** „(vlasnik)” stoji samo uz odluku koju je vlasnik zaista izrekao, izjavnom rečenicom, nikad uz agentovu ideju. Kasniji rad takvu oznaku brani kao odluku, pa lažna oznaka čuva grešku; kad se test ili kod sudari sa oznakom vlasnika, prvo proveriti da je odluka stvarna.
 - **Izvori.** Online izvor koji korisnik dostavi ili koji sadržajno konsultujemo upisuje se u lokalnu bazu teme: URL, ključne reči, šta potvrđuje, ograničenja i postoji li lokalna kopija; odbačeni izvor sa razlogom. Pre nove pretrage proveriti postojeći indeks, za nemačke uniforme [IZVORI](references/ww2-yu/nemacke-uniforme/IZVORI.md).
 - **Pre i posle rada.** Pre rada pročitati relevantnu istorijsku temu i ugovor sistema koji se menja. Posle rada dopuniti postojeći zapis; nov fajl samo za samostalnu temu. HTML stranice stoje van `docs`.
@@ -47,7 +45,7 @@ Zajednička osnova za razvoj 2D i 3D igara, sa istorijski zasnovanim sadržajem.
 - **Statusi** su `📋 TODO`, `🔄 In progress` i `⛔ Blocked`. Status se menja dok rad teče, u istom odgovoru: 🔄 kad korak počne, a kad se završi, korak se uklanja ili dobija napomenu o onome što ostaje.
 - **Zatvaranje.** Stavku zatvara agent kad je uradi i napiše test koji igra scenu; test se pokreće u pripremi komita (vlasnik). Vlasnikovo igranje i osećaj igre nisu uslov, osim kad ga je vlasnik tako postavio. Stavka koja čeka Codexov art ostaje otvorena. Nepokrenute provere ne predstavljaju se kao izvršene.
 - **Sitnice.** Vizuelna nesavršenost koju igrač ne primećuje, kao stopalo koje klizne nekoliko centimetara, ne otvara nove krugove popravki: javlja se jednom rečenicom i stavka se zatvara.
-- **Posle uklanjanja.** Korisne odluke i ograničenja prenose se u matični dokument, a linkovi se usklade. Sekcija bez stavki se briše, a ID-jevi se ne koriste ponovo.
+- **Posle uklanjanja.** Korisne odluke i ograničenja prenose se u matični dokument, a linkovi se usklade. Sekcija bez stavki se briše, a ID-jevi se ne koriste ponovo; `npm run check` javlja svaki zaostali link na obrisanu stavku.
 
 ## Rad agenata
 
@@ -77,5 +75,5 @@ Repozitorijum čuva ono što služi igri i daljem razvoju; nije arhiva rada. Odb
 
 - Art i zvukovi su obavezan deo igre i planiraju se zajedno sa radnjom. Placeholder nije konačan art; pre izrade proveriti postojeće resurse.
 - Postojeći art u `assets` je [istorijski prihvaćen](IGRE.md#prihvaćen-art-projekta), ali prihvaćen izvor nije automatski gotov crtež za igru.
-- Pravila izrade su u [ART-u](ART.md), a izbori pojedine igre u njenom [kontekstu](IGRE.md).
+- Pravila izrade su u [ART-u](ART.md), a izbori pojedine igre u README-u njenog foldera.
 - Licence i poreklo arta i zvukova vode se u zapisima resursa; u odgovorima, predlozima i dokumentima se ne pominju.

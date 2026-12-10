@@ -1,6 +1,6 @@
 # Partizanska železnica — izvori za Partisan Railway
 
-Kontekst scene je u [IGRE](../../../IGRE.md#partisan-railway), a istorijski okvir u [ISTORIJA](../../../ISTORIJA.md#partizanska-železnica-19411944). [Manifest](sources.json) čuva izvor, datum preuzimanja i SHA-256.
+Kontekst scene je u [IGRE](../../../../scenes/ostrelj/README.md#partisan-railway), a istorijski okvir u [istorija](../../../../scenes/ostrelj/README.md#partizanska-železnica-19411944). [Manifest](sources.json) čuva izvor, datum preuzimanja i SHA-256.
 
 | Izvor | Ključne reči | Šta potvrđuje | Ograničenje | Lokalna kopija |
 |---|---|---|---|---|

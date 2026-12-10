@@ -38,7 +38,7 @@ GRIDS = (1, 2, 3, 6)
 FLAT = .75
 
 MARKINGS = {
-    # AR-40 imports, each mark checked in renders of both sides by its importer
+    # STL imports, each mark checked in renders of both sides by its importer
     'assets/models/tank/panzer-iii-l/model.glb': {'marks': [
         ('cross', (30, 19.5, 2), (-1, 0, 0), 3), ('cross', (-30, 19.5, 2), (1, 0, 0), 3),
     ]},
@@ -218,7 +218,7 @@ MARKINGS = {
     'assets/models/tank/m4-sherman-lowpoly/model.glb': {'marks': [
         ('white star', (5, 1.75, .3), (-1, 0, 0), .5), ('white star', (-5, 1.75, .3), (1, 0, 0), .5),
     ]},
-    # AR-42 lowpoly models: the cross on each side of the hull, the German aircraft's also under and over each wing
+    # lowpoly models: the cross on each side of the hull, the German aircraft's also under and over each wing
     'assets/models/tank/panzer-III-lowpoly/model.glb': {'marks': [
         ('cross', (5, .62, 0), (-1, 0, 0), .26), ('cross', (-5, .62, 0), (1, 0, 0), .26),
     ]},
@@ -241,7 +241,7 @@ MARKINGS = {
         ('star and bars', (-4, .5, 20), (0, 0, -1), 2.4), ('star and bars', (-4, .5, -20), (0, 0, 1), 2.4),
         ('star and bars', (1, 20, 6), (0, -1, 0), 2.6, (1, 0, 0)),
     ]},
-    # AR-40 print STLs, in millimetres with the nose along +z: the mark on the flat plate of each side, measured by rays
+    # print STLs, in millimetres with the nose along +z: the mark on the flat plate of each side, measured by rays
     'assets/models/tank/sherman-firefly/model.glb': {'marks': [
         ('white star', (30, 15, -12), (-1, 0, 0), 4), ('white star', (-30, 15, -12), (1, 0, 0), 4),
     ]},

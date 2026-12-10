@@ -11,6 +11,8 @@ test('every pool plane in the catalogue flies there, holding its fire, its prope
     queueMicrotask(() => onLoad({ width: 512, height: 512 }))
     return {}
   })
+  // a plane's other markings, as the Do 17's of the NDH, are pictures of their own
+  t.mock.method(THREE.TextureLoader.prototype, 'loadAsync', async() => new THREE.Texture())
   t.mock.method(GLTFLoader.prototype, 'loadAsync', async url => {
     const bytes = await readFile('.' + url)
     return new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
@@ -48,20 +50,26 @@ test('every pool plane in the catalogue flies there, holding its fire, its prope
   const { modelSize } = await import('/core3d/actor/characters/CharacterModel.js')
   const { default: BuildingModel } = await import('/core3d/actor/buildings/BuildingModel.js')
   const modelIds = { do17: 'do-17', ju87: 'ju-87-2', storch: 'storch' }
-  const footprints = {}
+  const meshes = {}
   for (const [kind, id] of Object.entries(modelIds)) {
     const mesh = loadedModel(pool[id].description.model), size = modelSize(mesh)
     const body = { x: 0, y: size.height / 2, z: 0, size, alive: true }
     const view = new BuildingModel(body, { mesh, origin: groundedAircraftOrigin(mesh, size.height), random: () => 1 })
     assert.ok(Math.abs(new THREE.Box3().setFromObject(view.mesh).min.y) < .01, `${kind} rests on the ground`)
-    footprints[kind] = new THREE.Box3().setFromObject(mesh, true)
+    meshes[kind] = mesh
   }
-  const parkedBounds = parkedAircraft.map(({ kind, x, z }) =>
-    footprints[kind].clone().translate(new THREE.Vector3(x, 0, z)))
+  // each turned its own way, as the scene parks it; the box around the turned plane is a little larger than the plane
+  const parkedBounds = parkedAircraft.map(({ kind, x, z, yaw = 0 }) => {
+    const mesh = meshes[kind]
+    mesh.rotation.y = yaw
+    mesh.updateMatrixWorld(true)
+    return new THREE.Box3().setFromObject(mesh, true).translate(new THREE.Vector3(x - mesh.position.x, 0, z - mesh.position.z))
+  })
+  const overlaps = []
   for (let i = 0; i < parkedBounds.length; i++)
     for (let j = i + 1; j < parkedBounds.length; j++) {
       const a = parkedBounds[i], b = parkedBounds[j]
-      assert.ok(a.max.x <= b.min.x || b.max.x <= a.min.x || a.max.z <= b.min.z || b.max.z <= a.min.z,
-        `parked aircraft ${i + 1} and ${j + 1} do not overlap`)
+      if (!(a.max.x <= b.min.x || b.max.x <= a.min.x || a.max.z <= b.min.z || b.max.z <= a.min.z)) overlaps.push([i + 1, j + 1])
     }
+  assert.deepEqual(overlaps, [], 'parked aircraft do not overlap')
 })

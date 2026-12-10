@@ -15,6 +15,7 @@ export const rurals = {
   'fence-corner': { name: 'Ugao plota', model: rural('fence-corner', 1.2) },
   palisade: { name: 'Ograda od kolja', model: rural('palisade', 2) },
   haystack: { name: 'Plast sena', model: rural('haystack', 3.5) },
+  corn: { name: 'Kukuruz', model: { file: 'nature/corn/model.glb', size: 2.25, fitVisible: true, receiveShadow: true } },
   'open-barn': { name: 'Otvorena štala', model: rural('open-barn', 4.5) },
   'metal-roof-barn': { name: 'Štala sa limenim krovom', model: rural('metal-roof-barn', 5) },
   'trestle-bridge': { name: 'Drveni most', model: rural('trestle-bridge', 6) },

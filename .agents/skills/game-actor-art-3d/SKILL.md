@@ -9,11 +9,11 @@ Prati [odobreni stil](../../../docs/ART.md#3d). Uporedi Kočin odobreni izgled u
 
 ## Izvor i novi crtež
 
-Za svaki nemački art obavezno prvo pročitaj [bazu nemačkih uniformi u Jugoslaviji](../../../docs/UNIFORME.md) i otvori odgovarajući vizuelni izvor. Uz poreklo teksture zabeleži mesto, datum, organizaciju/rod, jedinicu ako je poznata, ulogu i šta je rekonstrukcija. Pravilo važi i za varijacije, posade i pale borce. Postojeći model, AI art i kolorizacija nisu dokaz istorijske uniforme.
+Za svaki nemački art obavezno prvo pročitaj [bazu nemačkih uniformi u Jugoslaviji](../../../docs/ART.md#mapa-uniformi) i otvori odgovarajući vizuelni izvor. Uz poreklo teksture zabeleži mesto, datum, organizaciju/rod, jedinicu ako je poznata, ulogu i šta je rekonstrukcija. Pravilo važi i za varijacije, posade i pale borce. Postojeći model, AI art i kolorizacija nisu dokaz istorijske uniforme.
 
-Odaberi komplet odgovarajućeg čina: generalske i oficirske detalje ne prenosi na običnog vojnika. Mapa ima jedan unos po uniformi sa više slika prema [pravilima mape](../../../docs/UNIFORME.md#pravila-mape); nova tekstura ili drugi izvor nisu zasebna grupa. Potvrđene krojeve, boje i oznake razlikuj od stilskog uzora i proveri [prateće istraživanje](../../../docs/references/ww2-yu/nemacke-uniforme/istrazivanje.md) kada treba razjasniti period, rod ili jedinicu.
+Odaberi komplet odgovarajućeg čina: generalske i oficirske detalje ne prenosi na običnog vojnika. Mapa ima jedan unos po uniformi sa više slika prema [pravilima mape](../../../docs/ART.md#pravila-mape); nova tekstura ili drugi izvor nisu zasebna grupa. Potvrđene krojeve, boje i oznake razlikuj od stilskog uzora i proveri [prateće istraživanje](../../../docs/references/ww2-yu/nemacke-uniforme/istrazivanje.md) kada treba razjasniti period, rod ili jedinicu.
 
-**Precrtavanje 3D modela radi se samo na postojećim teksturama i maskama.** Pri precrtavanju se ne dodaje geometrija, ne preoblikuje postojeća i ne zamenjuju delovi geometrijom drugog modela; oblik se menja samo na vlasnikov nalog, kao poseban zadatak, po [doradi 3D likova](../../../docs/OBRADA-3D.md#rigovani-likovi). Detalje poput kape, kose i brade nacrtaj na postojećoj UV mapi.
+**Precrtavanje 3D modela radi se samo na postojećim teksturama i maskama.** Pri precrtavanju se ne dodaje geometrija, ne preoblikuje postojeća i ne zamenjuju delovi geometrijom drugog modela; oblik se menja samo na vlasnikov nalog, kao poseban zadatak, po [doradi 3D likova](../../../docs/LIKOVI-3D.md#rigovani-likovi). Detalje poput kape, kose i brade nacrtaj na postojećoj UV mapi.
 
 Kad precrtavaš generičke vojnike, napravi novu varijaciju sa prepoznatljivo drugačijim licem, kosom ili obrvama. Kod regularnih vojski sačuvaj istorijski potvrđenu propisanu boju, šaru i oznake za jedinicu i period; postojeći art nije dokaz njihove tačnosti. Za imenovane likove prati odobreni identitet, a partizansku odeću prilagodi dogovorenom izgledu.
 

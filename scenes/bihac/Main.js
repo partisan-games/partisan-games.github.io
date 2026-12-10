@@ -71,7 +71,7 @@ const textures = ['ruin-01.jpg', 'ruin-02.jpg', 'ruin-03.jpg', 'ruin-04.jpg', 'r
 const comrades = [partisan, partisanAim, partisanLowpoly, sovietPartisan].map(description => withClips(description, ['idle', 'walk', 'run']))
 const women = partisanWomen.slice(0, 3)
 const womenComrades = women.map(({ description }) => withClips(description, ['idle', 'walk', 'run']))
-/** Koča's two faces for the two comrades of his model, the second starting with the other, so both come before one again (IG-50). */
+/** Koča's two faces for the two comrades of his model, the second starting with the other, so both come before one again. */
 const [koca, kocaAiming] = comrades
 const comradeFaces = new Map([[koca, kocaFacesOf(koca)], [kocaAiming, kocaFacesOf(kocaAiming).reverse()]])
 /** The `count` men who wander the streets, each of the four in turn, so none comes twice before all have come. */

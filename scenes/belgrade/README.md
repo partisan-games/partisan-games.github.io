@@ -1,0 +1,21 @@
+# Liberation of Belgrade (Otpisani)
+
+**Okvir:** „Povratak otpisanih”: ilegalci u Beogradu 1944, u borbama za oslobođenje grada ([činjenice](#beograd-oktobar-1944)). Serija je igrani film, a uloga ilegalaca umetnički okvir, ne istorijska tvrdnja. Muzika iz serije je neprostorni sloj.
+
+**Igra:** pucačina po uzoru na mehaniku Operation Wolf.
+
+- **Ulice.** Prizor sam klizi kroz četiri ulice, redom borbi: Bulevar kralja Aleksandra, Terazije sa Palatom Albanijom, Kalemegdan i Savski most.
+- **Etapa** traje dok igrač ne obori zadati broj Nemaca, koji izlaze na vrata, iza zaklona, u prozorima ili prelaze ulicu ([ulice](streets.js)).
+- **Vozila.** Po etapi ulicu prelazi jedno nemačko vozilo: Panzer III na Bulevaru i mostu, Sd.Kfz. 222 na Terazijama, Sd.Kfz. 251 na Kalemegdanu; puca dok je na vidiku, ali jedan prolaz ne može sam da ubije igrača. Metak u komandira koji viri iz kupole Panzera obara njega, a tenk vozi dalje.
+
+**Molotovljevi kokteli** (desni klik ili dugme na dodir) obaraju pešake oko mesta gde se flaša razbije, i iza zaklona, i pale vozilo u koje padnu: ono stane, prestane da puca i za nekoliko sekundi izgori u olupinu ([vrednosti](../../core/actor/vehicles/CrossingVehicle.js)). Sanduci na ulici dopunjuju municiju i koktele.
+
+**Crvena armija:** jednom po ulici, kad nema nemačkog vozila, T-34-85 prođe u suprotnom smeru i obori nekoliko Nemaca; oni se računaju u kraj etape, ali ne u igračev rezultat.
+
+<a id="beograd-oktobar-1944"></a>
+
+## Istorija: Beograd, oktobar 1944
+
+- **Tok:** borbe za Beograd traju od 12. do 20. oktobra 1944, posle tri godine i sedam meseci okupacije; jedinice NOVJ i Crvene armije napreduju sa Avale ka centru, pod Pekom Dapčevićem i maršalom Tolbuhinom ([Kosovo online](https://www.kosovo-online.com/vesti/drustvo/na-danasnji-dan-u-drugom-svetskom-ratu-oslobodjen-beograd-20-10-2023)). Istoričari dele operaciju na tri faze, sa slabom saradnjom saveznika u prvoj ([Vreme](https://vreme.com/vreme/nasi-tragicni-slavni-i-veliki-dani)).
+- **Gubici:** na Groblju oslobodilaca Beograda sahranjena su 2.944 pripadnika NOVJ i 961 borac Crvene armije ([Vreme](https://vreme.com/?p=4491402)).
+- **Branioci:** komandant nemačke 1. brdske divizije general Walter Stettner pogiba kod Beograda u oktobru 1944 ([Bandenkampf 0129](https://bandenkampf.blogspot.com/2016/01/bk0129.html)).

@@ -495,12 +495,12 @@ const riflemanOptions = [heerUnits, riflemanFaces]
 /** The mountain rifleman in a smock of the army's splinter pattern over his feldgrau trousers (owner, 2026-12-03). */
 const germanMountainSplinter = { ...germanMountain, name: 'Maskirna bluza kopnene vojske (Splittertarn) uz brdsku uniformu',
   note: 'Bluza u šari Splittertarn preko feldgrau pantalona, brdska kapa; bluza je bez oznaka.',
-  reference: { title: 'Maskirne uniforme i navlake', href: '../docs/UNIFORME.md#maskirne-uniforme-i-navlake' } }
+  reference: { title: 'Maskirne uniforme i navlake', href: '/pages/enciklopedija.html#maskirne-uniforme-i-navlake' } }
 /** The rifleman in the army's tropical drill, as the 92nd Grenadier Regiment in Yugoslavia (owner, 2026-12-03). */
 const germanTropical = { ...germanField, name: 'Tropska uniforma kopnene vojske', branch: 'Motorizovana pešadija',
   candidates: '92. grenadirski puk (motorizovan)',
   note: 'Svetla maslinasto-kaki pamučna uniforma i kapa; orao i trake na kragni svetlo plavosivi na rđastosmeđoj podlozi.',
-  reference: { title: 'Uniforme pojedinih jedinica', href: '../docs/UNIFORME.md#uniforme-pojedinih-jedinica' } }
+  reference: { title: 'Uniforme pojedinih jedinica', href: '/pages/enciklopedija.html#uniforme-pojedinih-jedinica' } }
 
 const germanRifleman = {
   ...character('nemacki-vojnik-3d', 'Pešadijski strelac', gameTitles('drvar', 'kraljevo', 'rajlovac', 'crveni-krst'), germanSoldierModule),
@@ -1050,7 +1050,7 @@ const jaegerUnits = { id: 'unit', name: 'Oznake', choices: [
 ] }
 const jaegerSplinter = { ...jaegerGefreiter, name: 'Maskirna bluza kopnene vojske (Splittertarn) uz feldgrau pantalone',
   note: 'Bluza u šari Splittertarn preko feldgrau pantalona; ševron i lovačka oznaka su na bluzi ispod nje.',
-  reference: { title: 'Maskirne uniforme i navlake', href: '../docs/UNIFORME.md#maskirne-uniforme-i-navlake' } }
+  reference: { title: 'Maskirne uniforme i navlake', href: '/pages/enciklopedija.html#maskirne-uniforme-i-navlake' } }
 /** The faces of the Italian soldier, his ten painted portraits. */
 const italianFaceOption = faceOption(italianFaces.map((face, index) =>
   ({ id: `lik-${index + 1}`, name: `Lice ${index + 1}`, value: face })))
@@ -1085,7 +1085,7 @@ const italianSoldierStory = {
 
 const jaegerSnow = { ...jaegerGefreiter, name: 'Bela zimska navlaka kopnene vojske',
   note: 'Bela navlaka preko bluze i pantalona, bez oznaka, samo za nivo sa snegom; šlem ostaje feldgrau.',
-  reference: { title: 'Zimske uniforme i šinjeli', href: '../docs/UNIFORME.md#zimske-uniforme-i-šinjeli' } }
+  reference: { title: 'Zimske uniforme i šinjeli', href: '/pages/enciklopedija.html#zimske-uniforme-i-sinjeli' } }
 const lowpolyFaceOptions = [jaegerUnits, faceOption([
   { id: 'prvobitno', name: 'Prvobitno' },
   { id: 'mladji', name: 'Mlađi', value: true },

@@ -87,6 +87,7 @@ Sva tela koriste ova imena direktno, bez prevodioca starih imena; novo telo ih p
 ### Mere, projekcija i pogodak
 
 - **Jedinice.** [Telo](../core/gameplay/bodies/Body.js) koristi metre, sekunde i radijane, osu Y nagore i položaj u središtu svog sudarnog okvira. Gravitaciju daje svet, a posebno ponašanje leta ili faktor gravitacije određuje dogovor igre.
+- **Okret oko Y.** `rotation.y = r` u three.js polaže osu x modela duž (cos r, −sin r), ne (cos r, sin r): model postavljen niz pravac (dx, dz) dobija `r = atan2(-dz, dx)`. Zamenjen znak ostavlja tačno samo pravce duž ose x, pa se greška vidi tek u kosim nizovima (džakovi Rajlovca, ukoso na luk, sa testom spoja u [rajlovac.test.js](../tests/unit/rajlovac.test.js)).
 - **Projekcija.** [Projekcija](../core/actor/projection.js) prevodi telo u bočni prikaz ili pogled odozgo; scena poseduje razmeru, a telo i prikaz je ne izvode iz veličine prozora. Prihvaćena odstupanja veličine crteža ne ispravljaju se usputnom promenom sudara.
 - **Isto na svakom ekranu.** [2D scena](../core/Scene2D.js) kaže koji deo sveta uvek mora da se vidi (`view`) i manji deo za telefon niži od 500 px (`phoneView`), a [viewport](../core/io/canvas2d.js) ga uveća ili smanji da stane ceo i ostatak ekrana popuni svetom okolo. Razmaci, brzine, domet i bojište su u metrima i ne zavise od ekrana, a klik se preračunava u tačke sveta. Dodirni ekran dobija poruku da se okrene kad je uspravan, a `viewport` ga i tada meri kao položen, pa igra raspoređena pre okretanja staje na ekran posle njega.
 

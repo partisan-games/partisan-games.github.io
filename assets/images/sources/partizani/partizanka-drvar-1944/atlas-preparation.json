@@ -1946,5 +1946,5 @@
     ],
     "rule": "Same prepared frames on opaque #656b61; labels only in preview, nearest-neighbour200%, GIF repeats movement/firing3times and holds fallen endpoints. Not a runtime or browser test."
   },
-  "runtimeLimit": "Existing SideSoldierSprite.movement prefers walk whenever present; run art is packed, mapped and included in GIF, but separate pace selection needs Claude in docs/PLAN.md#ig-45. Browser review belongs to owner."
+  "runtimeLimit": "Run art is packed, mapped and included in GIF; SideSoldierSprite runs instead of walking from its runFrom speed."
 }

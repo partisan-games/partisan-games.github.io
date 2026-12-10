@@ -9,8 +9,11 @@ const mitchellMaps = {
   'NOS-FACES': 'nose', 'S_22-FACES': 'fuselage',
 }
 
-/** Replace this instance's materials while keeping its UVs, props and flight state. */
-async function bomberLooks(mesh, scope, folder, maps, glazing = []) {
+/**
+ * Replace this instance's materials while keeping its UVs, props and flight state, with the pictures of the `look` folder
+ * of the model's; `pixelated` pictures are drawn sharp, the others as the pictures they replace.
+ */
+async function bomberLooks(mesh, scope, folder, maps, glazing = [], { look = 'pixel-art', pixelated = true } = {}) {
   const materials = new Map(), parts = [], sources = new Map()
   const loader = new TextureLoader()
   function paint(original) {
@@ -35,7 +38,7 @@ async function bomberLooks(mesh, scope, folder, maps, glazing = []) {
     parts.push({ part, original, painted })
   })
   const loaded = new Map(await Promise.all([...sources].map(async([name, source]) => {
-    const map = await loader.loadAsync(assets.models + `aircraft/${folder}/pixel-art/${name}.webp`)
+    const map = await loader.loadAsync(assets.models + `aircraft/${folder}/${look}/${name}.webp`)
     map.wrapS = source.wrapS
     map.wrapT = source.wrapT
     map.offset.copy(source.offset)
@@ -44,8 +47,8 @@ async function bomberLooks(mesh, scope, folder, maps, glazing = []) {
     map.center.copy(source.center)
     map.flipY = source.flipY
     map.colorSpace = SRGBColorSpace
-    map.magFilter = NearestFilter
-    map.minFilter = NearestMipmapLinearFilter
+    map.magFilter = pixelated ? NearestFilter : source.magFilter
+    map.minFilter = pixelated ? NearestMipmapLinearFilter : source.minFilter
     scope.add(() => map.dispose())
     return [name, map]
   })))
@@ -61,3 +64,13 @@ async function bomberLooks(mesh, scope, folder, maps, glazing = []) {
 
 export const mitchellLooks = (mesh, scope) => bomberLooks(mesh, scope, 'north-american-b-25-mitchell', mitchellMaps,
   ['Sphere02-FACES', 'TUREL-FACES', 'TUREL01-FACES'])
+
+/** The pictures of the Do 17 that carry its markings: the wings, the fuselage and the two fins. */
+const do17Markings = {
+  'kr20-FACES': 'wing-left', 'kr21-FACES': 'wing-right', 'fuz-FACES': 'fuselage',
+  'Object16-FACES': 'fin-left', 'Object01-FACES': 'fin-right',
+}
+
+/** The Do 17 in the markings of the NDH air force of 1941–1944, the red and white chequerboard. */
+export const do17NdhLooks = (mesh, scope) => bomberLooks(mesh, scope, 'dornier-do-17', do17Markings, [],
+  { look: 'ndh', pixelated: false })

@@ -10,4 +10,4 @@ Tipska adaptacija postojeće javne zgrade za Kraljevo 1941, bez italijanske pozo
 - [Izvor, prompt i ponovljiva priprema](../../../../images/sources/buildings/kraljevo-court/generation.json). Novi malter je nacrtan alatom OpenAI image_gen; ostatak teksture je sačuvan iz izvornog JPEG-a.
 - Provereno u 3D katalogu: učitavanje modela i teksture bez prijavljenih grešaka, prikaz fasade posle poravnavanja table. Geometrija UV-a i lica poređena je sa izvornikom. Obrisi su jednaki izvornoj zgradi, pa položaj, oslonac i sudari na trgu ostaju isti.
 
-[Pregled](preview.png) · [Katalog](http://127.0.0.1:8080/pages/catalog.html#3d/scenografija/kuce-grada/sud-u-kraljevu)
+[Katalog](http://127.0.0.1:8080/pages/catalog.html#3d/scenografija/kuce-grada/sud-u-kraljevu)

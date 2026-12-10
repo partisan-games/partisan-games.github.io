@@ -18,7 +18,7 @@
     "name": "ISU-122",
     "country": "SSSR",
     "armies": ["Sovjeti"],
-    "whereWhen": "Baterija od 7 u 4. gardijskom mehanizovanom korpusu, uz 36. gardijsku tenkovsku brigadu, marš na Beograd, oktobar 1944 ([3. ukrajinski front](/docs/TENKOVI.md#sovjetski-3-ukrajinski-front))",
+    "whereWhen": "Baterija od 7 u 4. gardijskom mehanizovanom korpusu, uz 36. gardijsku tenkovsku brigadu, marš na Beograd, oktobar 1944",
     "sources": "[Beogradska operacija](http://www.promacedonia.org/bo/index.htm)",
     "models": ["3d/tenkovi/isu-122"]
   },
@@ -26,7 +26,7 @@
     "name": "ISU-152",
     "country": "SSSR",
     "armies": ["Sovjeti"],
-    "whereWhen": "17 u 366. gardijskom teškom samohodnom puku 57. armije, Beogradska operacija 1944 ([3. ukrajinski front](/docs/TENKOVI.md#sovjetski-3-ukrajinski-front))",
+    "whereWhen": "17 u 366. gardijskom teškom samohodnom puku 57. armije, Beogradska operacija 1944",
     "sources": "[Beogradska operacija](http://www.promacedonia.org/bo/index.htm)",
     "models": ["3d/tenkovi/isu-152"]
   },
@@ -204,7 +204,7 @@
     "name": "SU-76",
     "country": "SSSR",
     "armies": ["Sovjeti"],
-    "whereWhen": "1891. (12) i 1202. (17) samohodni puk 57. armije, Beogradska operacija; 1202. u uličnim borbama u Negotinu, oktobar 1944 ([3. ukrajinski front](/docs/TENKOVI.md#sovjetski-3-ukrajinski-front))",
+    "whereWhen": "1891. (12) i 1202. (17) samohodni puk 57. armije, Beogradska operacija; 1202. u uličnim borbama u Negotinu, oktobar 1944",
     "sources": "[Beogradska operacija](http://www.promacedonia.org/bo/index.htm)",
     "models": ["3d/tenkovi/su-76"]
   },
@@ -212,7 +212,7 @@
     "name": "SU-85",
     "country": "SSSR",
     "armies": ["Sovjeti"],
-    "whereWhen": "292. gardijski samohodni puk 4. gardijskog mehanizovanog korpusa, na putu ka jugoslovenskoj granici, oktobar 1944 (fotografija) ([3. ukrajinski front](/docs/TENKOVI.md#sovjetski-3-ukrajinski-front))",
+    "whereWhen": "292. gardijski samohodni puk 4. gardijskog mehanizovanog korpusa, na putu ka jugoslovenskoj granici, oktobar 1944 (fotografija)",
     "sources": "[Beogradska operacija](http://www.promacedonia.org/bo/index.htm)",
     "models": ["3d/tenkovi/su-85"]
   },

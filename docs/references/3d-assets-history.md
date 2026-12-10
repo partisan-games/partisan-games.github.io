@@ -14,11 +14,12 @@ Pregledano: svih 75 foldera u [ww2/tanks](https://github.com/mudroljub/3d-assets
 | French/R35, SOMUA S35, Hotchkiss H35-39; Yugoslav/Somua, Stuart sa Pak 40 i sa flakom | Jugoslovenska vojska, Nemci, partizani | već u projektu |
 | USA/M4 Sherman; Soviet/SU-85, T-34 | saveznici, Crvena armija 1944 | već u projektu (T-34 kao T-34-85) |
 | German/Jagdpanzer IV/Hetzer easy print | Jagdpanzer 38(t): Nemci, a partizani su zaplenjene vozili do maja 1945 ([tenkovi](../TENKOVI.md), [BK 0184](https://bandenkampf.blogspot.com/2016/08/bk0184.html)) | uvezen ([README](../../assets/models/tank/jagdpanzer-38t/README.md)) |
-| Polish/tk-3 tankette | NDH 1941–1945 ([tenkovi](../TENKOVI.md)) | za uvoz |
+| Hungarian/Nimrod | izvor o Jugoslaviji nije nađen | uvezen u bazen i katalog, bez nivoa ([README](../../assets/models/tank/nimrod/README.md)) |
+| Polish/tk-3 tankette | NDH 1941–1945 ([tenkovi](../TENKOVI.md)) | uvezen ([README](../../assets/models/tank/tk3/README.md)) |
 | USA/M3 Stuart | folder sadrži M5 i M5A1, a partizani su imali M3A3 | ne uvozi se |
 | French/Char B1 bis | jedini nađeni izvor o nemačkim francuskim tenkovima u Jugoslaviji navodi Somue, ne B1 ([tanks-encyclopedia](https://www.tanks-encyclopedia.com/author/crazy/)) | nepotvrđeno |
 | Italian/Fiat 3000, M11/39, Semovente | u Jugoslaviji su bili L3, L6/40, M13/40 i drugi, ne ovi; L3, Semovente L40 i M42 su uvezeni iz drugih izvora ([L3](../../assets/models/tank/l3/README.md), [L40](../../assets/models/tank/semovente-l40/README.md), [M42](../../assets/models/tank/semovente-m42/README.md)) | ne uvozi se |
-| German/Elefant, Jagdpanther, Jagdpanzer IV (bez Hetzera), Tiger II; Hungarian/Nimrod i L62; Soviet/OT-34-85; British, Belgian, Japanese, Polish (bez TK3), Romanian, ostali sovjetski, bob_semple | nisu bili u Jugoslaviji ili nema izvora | ne uvozi se |
+| German/Elefant, Jagdpanther, Jagdpanzer IV (bez Hetzera), Tiger II; Hungarian/L62; Soviet/OT-34-85; British, Belgian, Japanese, Polish (bez TK3), Romanian, ostali sovjetski, bob_semple | nisu bili u Jugoslaviji ili nema izvora | ne uvozi se |
 
 ## Kamioni
 
@@ -57,4 +58,4 @@ Pregledano: [armored trains](https://github.com/mudroljub/3d-assets-history/tree
 | BP 45, vagoni sa topom, flakom i Panzerwerferom | na Balkanu su bili vozovi BP-42 ([oklopna vozila](../TENKOVI.md#oklopna-vozila-na-jugoslovenskom-ratištu)); izvor za ove vagone nije nađen | komandni vagon uvezen ([README](../../assets/models/vehicle/train/bp-command-car/README.md)); artiljerijsko-PVO vagon ne, jer nijedan izvor ne stavlja Panzerwerfer 42 na oklopni voz |
 | 155mm Howitzer easy print (M1918) i better_howitzer | izvor o Jugoslaviji nije nađen | nepotvrđeno |
 | Panzerjäger-Triebwagen 51, sovjetski, poljski i čehoslovački vozovi | nema izvora | Tatra T18 uvezena, pa obrisana (vlasnik); 28mm Tatra ne, ista drezina; Panzerjäger-Triebwagen uvezen na vlasnikov zahtev ([README](../../assets/models/vehicle/train/panzerjaeger-triebwagen-51/README.md)), iako nijedan nije upotrebljen ([tank-afv](https://tank-afv.com/armored-trains/ww2/germany/panzerjagertriebwagen.php)); Danuta uvezena, pa obrisana: loš model (vlasnik); Krasnaja Zvezda ne, nema točkove (kit za kupljen N pogon), a delovi nisu u sklopu; `soviet-armoured-train-wagon-with-guns` uvezen na vlasnikov zahtev ([README](../../assets/models/vehicle/train/soviet-gun-wagon/README.md)), iako tip nije poznat |
-| soldiers | nepokretne figure za štampu; likovi u igri su rigovani ([OBRADA-3D](../OBRADA-3D.md#rigovani-likovi)) | ne uvozi se |
+| soldiers | nepokretne figure za štampu; likovi u igri su rigovani ([OBRADA-3D](../LIKOVI-3D.md#rigovani-likovi)) | ne uvozi se |

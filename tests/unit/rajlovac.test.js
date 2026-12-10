@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { Box3, BoxGeometry, Mesh, MeshBasicMaterial, Raycaster, Scene, Texture, TextureLoader, Vector3 } from 'three'
+import { Box3, BoxGeometry, Group, Mesh, MeshBasicMaterial, Raycaster, Scene, Texture, TextureLoader, Vector3 } from 'three'
 import World from '/core/World.js'
 import Character from '/core/gameplay/bodies/characters/Character.js'
 import GrenadeHand, { grenades } from '/core/gameplay/bodies/characters/GrenadeHand.js'
@@ -13,6 +13,7 @@ import { createPageElements } from './helpers/dom.js'
 import seesAtEyeHeight from '/scenes/rajlovac/seesAtEyeHeight.js'
 import Comrade from '/scenes/rajlovac/Comrade.js'
 import worldQueries from '/core3d/actor/characters/worldQueries.js'
+import { texts } from '/scenes/texts.js'
 
 let exit
 
@@ -51,7 +52,10 @@ async function mission(t) {
     aimedAircraftBody: null,
     exitOpen: false,
     exitMarker: { visible: false },
-    exitBeacon: { visible: false },
+    trucks: [],
+    heightAt: () => 0,
+    truckMesh: () => new Group(),
+    fuelCan: () => new Group(),
     alarmed: false,
     playerInput: null,
     add(...objects) {
@@ -181,7 +185,7 @@ test('a Molotov only destroys the aircraft it hits, spends one bottle, and plays
 })
 
 test('a missed Molotov raises the alarm without destroying an aircraft; the exit waits without a time limit', async t => {
-  const { game, outcomes, audioEvents } = await mission(t)
+  const { game, outcomes, audioEvents, messages } = await mission(t)
   const [target, ...others] = game.aircraft
   game.player.yaw = Math.PI / 2
   assert.equal(game.throwMolotov(), true)
@@ -195,7 +199,16 @@ test('a missed Molotov raises the alarm without destroying an aircraft; the exit
   game.session.update(1 / 30)
   game.update(1 / 30)
   assert.equal(game.exitMarker.visible, true)
-  assert.equal(game.exitBeacon.visible, true)
+  game.update(1 / 30)
+  assert.deepEqual(messages, [texts.rajlovac.withdraw], 'the player is told once where to withdraw')
+  const arrows = game.scene.children.filter(child => child.geometry?.type === 'ShapeGeometry')
+  assert.ok(arrows.length > 5, 'arrows mark the way to the exit')
+  for (const arrow of arrows) {
+    arrow.updateMatrixWorld()
+    const tip = arrow.localToWorld(new Vector3(1, 0, 0)).sub(arrow.position)
+    const way = new Vector3(exit.x - arrow.position.x, 0, exit.z - arrow.position.z).normalize()
+    assert.ok(tip.dot(way) > .99, 'each arrow points at the exit')
+  }
   game.session.update(600)
   game.update(600)
   assert.equal(outcomes.length, 0, 'there is no time limit for the retreat')
@@ -218,34 +231,106 @@ test('holding the Molotov control repeats throws until released', async t => {
   assert.equal(game.molotovs, 32)
 })
 
-test('the first gunshot turns on searchlights and sends alerted guards running', async t => {
+test('the first gunshot turns the searchlights to it and sends alerted guards running', async t => {
   const { game } = await mission(t)
   const guard = new Character({ x: 90, reach: 120, actions: { attack: .3 }, targets: [game.player] })
   const controller = new CharacterAI(guard, { target: game.player, way: 'wander', sight: 12, random: () => .5 })
-  const light = { position: new Vector3(), target: { position: new Vector3() }, intensity: 0 }
+  const light = { position: new Vector3(30, 8, 0), target: { position: new Vector3() }, intensity: 0 }
   game.guardControllers.push(controller)
-  game.searchlights = [{ light, phase: 0 }]
-  const haystack = new Building({ size: { length: 3, height: 3, width: 3 }, x: 5, y: 1.5 })
-  const fireLight = { intensity: 0 }
-  game.haystackFires = [{ body: haystack, light: fireLight }]
-  game.updateSearchlights(1)
+  game.searchlights = [{ light, phase: 0, aim: { x: -30, z: 0 } }]
+  game.updateSearchlights(1, 1 / 30)
   assert.equal(light.intensity, 0, 'searchlights remain off before the alarm')
 
+  Object.assign(game.player, { x: 60, z: 10 })
   game.player.shotsFired++
-  game.update(1 / 30)
-  controller.update(1 / 30)
+  for (let i = 0; i < 300; i++) game.update(1 / 30)
 
   assert.equal(game.alarmed, true)
   assert.equal(light.intensity, 2400)
-  assert.equal(haystack.dead, true, 'the garrison sets the haystacks on fire')
-  assert.ok(fireLight.intensity > 0)
-  assert.equal(controller.sight, 100, 'a player in the firelight is seen from afar')
-  game.player.x = 60
-  game.update(1 / 30)
-  assert.equal(controller.sight, 40, 'in the dark the alerted guards see much less')
+  assert.ok(Math.hypot(light.target.position.x - 60, light.target.position.z - 10) < 16, 'the beam searches where the shot came from')
   assert.equal(guard.reach, 80)
   assert.equal(controller.doing, 'pursue')
-  assert.equal(guard.steering.running, true)
+})
+
+test('the twelve Do 17 carry the NDH chequerboard in one set of materials; the German planes keep theirs', async t => {
+  const { game } = await mission(t)
+  const { parkedAircraft } = await import('/scenes/rajlovac/aircraftLayout.js')
+  t.mock.method(TextureLoader.prototype, 'loadAsync', async() => new Texture())
+  const wing = new MeshBasicMaterial({ name: 'kr20-FACES', map: new Texture() })
+  game.aircraft = parkedAircraft.map(() => ({}))
+  game.aircraftViewByBody = new Map(game.aircraft.map(body => [body, { mesh: new Mesh(new BoxGeometry(), wing) }]))
+  await game.markCroatianPlanes()
+  const materials = parkedAircraft.map((_, i) => game.aircraftViewByBody.get(game.aircraft[i]).mesh.material)
+  const croatian = new Set(materials.filter((_, i) => parkedAircraft[i].kind === 'do17'))
+  assert.equal(croatian.size, 1)
+  assert.notEqual([...croatian][0], wing)
+  assert.ok(materials.every((material, i) => parkedAircraft[i].kind === 'do17' || material === wing))
+})
+
+test('a sentry fires only at a man close by until the alarm', async t => {
+  const { game } = await mission(t)
+  const sentry = new Character({ x: -110, reach: 120, actions: { attack: .3 }, targets: [game.player] })
+  const controller = new CharacterAI(sentry, { target: game.player, way: 'defend', sight: 12, random: () => .5 })
+  sentry.face({ x: -200, z: 0 })
+  game.postSentry(controller)
+  Object.assign(game.player, { x: -140, z: 0 })
+  for (let i = 0; i < 60; i++) controller.update(1 / 30)
+  assert.equal(sentry.shotsFired ?? 0, 0, 'a man 30 m off in the dark is not seen')
+
+  game.alert(controller)
+  assert.equal(sentry.reach, 80)
+  for (let i = 0; i < 60; i++) controller.update(1 / 30)
+  assert.equal(controller.doing, 'attack')
+})
+
+test('a searchlight lights a partisan for the guards until a shot breaks its lamp', async t => {
+  const { game } = await mission(t)
+  const guard = new Character({ x: 90, reach: 120, actions: { attack: .3 }, targets: [game.player] })
+  const controller = new CharacterAI(guard, { target: game.player, way: 'wander', sight: 12, random: () => .5 })
+  const light = { position: new Vector3(30, 8, 0), target: { position: new Vector3(60, 0, 0) }, intensity: 2400, distance: 135,
+    angle: Math.PI / 8, visible: true }
+  game.guardControllers.push(controller)
+  game.searchlights = [{ light, phase: 0, aim: { x: 60, z: 0 }, broken: false }]
+  game.alarmed = true
+  Object.assign(game.player, { x: 60, z: 0 })
+  game.updateGuards()
+  assert.equal(controller.sight, 100, 'in the beam the guards see the player from afar')
+
+  game.player.strike = { from: { x: 60, y: 1.6, z: 0 }, to: { x: 25, y: 8.3, z: 0 }, target: null }
+  game.player.shotsFired++
+  game.breakLamps()
+  game.updateGuards()
+  assert.equal(light.intensity, 0)
+  assert.equal(controller.sight, 40, 'in the dark again')
+})
+
+test('a man of the crew runs to a haystack and lights it, and it catches slowly; killed on the way, it stays dark', async t => {
+  const { game } = await mission(t)
+  const stacks = [5, -5].map(z => new Building({ size: { length: 3, height: 3, width: 3 }, x: 20, z, y: 1.5 }))
+  game.haystackFires = stacks.map(body => ({ body, light: { intensity: 0 }, view: {}, startedAt: null }))
+  game.spawnGuard = x => {
+    const body = new Character({ x, z: 0, reach: 120, actions: { attack: .3 }, targets: [game.player] })
+    game.world.add(body)
+    const controller = new CharacterAI(body, { target: game.player, way: 'wander', sight: 12, random: () => .5 })
+    game.guardControllers.push(controller)
+    return controller
+  }
+  game.raiseAlarm()
+  const [first, second] = game.controllers.filter(controller => 'stack' in controller)
+  assert.equal(stacks[0].alive, true, 'nobody has lit the hay yet')
+  second.body.setState('dead')
+  const step = () => {
+    game.session.update(1 / 30)
+    game.world.update(1 / 30)
+    game.update(1 / 30)
+  }
+  for (let i = 0; i < 30 * 30 && !stacks[0].dead; i++) step()
+  assert.equal(stacks[0].dead, true, 'the first haystack burns')
+  assert.ok(game.haystackFires[0].light.intensity < 100, 'the fire starts small')
+  for (let i = 0; i < 30 * 25; i++) step()
+  assert.equal(game.haystackFires[0].light.intensity, 800, 'and grows to its full light')
+  assert.equal(stacks[1].alive, true, 'the haystack of the killed man stays dark')
+  assert.equal(first.done, true, 'his work done, he takes up his guard\'s ways')
 })
 
 test('death ends the mission, and teardown ends its input', async t => {
@@ -257,7 +342,7 @@ test('death ends the mission, and teardown ends its input', async t => {
   assert.equal(dead.inputEnded, true)
 })
 
-test('long after the alarm, alerted reinforcements arrive instead of a time-limit defeat', async t => {
+test('long after the alarm, lorries from Sarajevo set down alerted reinforcements instead of a time-limit defeat', async t => {
   const { game, reinforcements, messages, outcomes } = await mission(t)
   game.player.shotsFired++
   game.update(1 / 30)
@@ -265,9 +350,12 @@ test('long after the alarm, alerted reinforcements arrive instead of a time-limi
   assert.equal(reinforcements.length, 0, 'reinforcements take a long time')
 
   game.session.update(60)
-  assert.ok(reinforcements.length > 0)
+  assert.equal(game.trucks.length, 2, 'the lorries set out from beyond sight')
+  assert.equal(reinforcements.length, 0)
+  for (let i = 0; i < 60; i++) game.update(1)
+  assert.equal(reinforcements.length, 6)
   assert.ok(reinforcements.every(controller => controller.doing === 'pursue' && controller.body.reach === 80))
-  assert.equal(messages.length, 1, 'the player is warned')
+  assert.equal(messages.length, 1, 'the player is warned once')
   assert.equal(outcomes.length, 0)
 })
 
@@ -336,4 +424,30 @@ test('alerted guards go after the nearest living partisan, and a comrade\'s Molo
   const [plane] = game.aircraft
   game.burn(plane, { x: plane.x, y: 0, z: plane.z }, comrade)
   assert.equal(plane.dead, true)
+})
+
+test('the sandbags of each post lie end to end along the arc, so no stretch stands askew into the sentry behind it', async() => {
+  const { barricadePositions } = await import('/scenes/rajlovac/Main.js')
+  const { default: Barricade } = await import('/core3d/actor/buildings/Barricade.js')
+  const ends = ({ x, z, rotation }) => {
+    const stretch = new Group()
+    stretch.position.set(x, 0, z)
+    stretch.rotation.y = rotation
+    stretch.updateMatrixWorld()
+    return [-1, 1].map(side => stretch.localToWorld(new Vector3(side * Barricade.width / 2, 0, 0)))
+  }
+  for (let i = 0; i < barricadePositions.length; i += 2) {
+    const [a, b] = [ends(barricadePositions[i]), ends(barricadePositions[i + 1])]
+    const joint = Math.min(...a.flatMap(end => b.map(other => end.distanceTo(other))))
+    assert.ok(joint < .01, `stretches ${i} and ${i + 1} meet ${joint.toFixed(2)} m apart`)
+  }
+})
+
+test('the company starts together: the field keeps each comrade where he starts, beside the player, and lets him out', async() => {
+  const { comradeStarts, fieldBounds, exit: way } = await import('/scenes/rajlovac/Main.js')
+  for (const { x, z } of [...comradeStarts, way]) {
+    const comrade = new Character({ x, z, bounds: fieldBounds })
+    comrade.keepInBounds()
+    assert.deepEqual({ x: comrade.x, z: comrade.z }, { x, z })
+  }
 })

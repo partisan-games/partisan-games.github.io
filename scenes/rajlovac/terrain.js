@@ -4,7 +4,7 @@ import { createHillyTerrain } from '/core3d/ground.js'
 
 /*
  * The ground after the map "Napad na aerodrom Rajlovac" of the Geographic Institute of the JNA
- * (docs/ISTORIJA.md#rajlovac-1011-avgust-1943), shortened to the size of the game: x runs east, z south. The field lies on
+ * (scenes/rajlovac/README.md#rajlovac-1011-avgust-1943), shortened to the size of the game: x runs east, z south. The field lies on
  * the plain of the Bosna, which flows north past its west side, where the Miljacka joins it from the south-east; the
  * railway and the road run along its east side, toward Sarajevo in the south-east, and beyond them rise the hill of
  * Rajlovac and Strane, with Reljevo and Dobroševići on the heights to the north.
@@ -98,7 +98,8 @@ function strip(line, width, heightAt, color, { lift = .08, pieces = 12 } = {}) {
       const x = point.x + side.x * sign, z = point.z + side.z * sign
       vertices.push(x, (typeof lift === 'function' ? lift(x, z) : heightAt(x, z) + lift), z)
     }
-    if (i) indices.push(i * 2 - 2, i * 2, i * 2 - 1, i * 2 - 1, i * 2, i * 2 + 1)
+    // wound so its face looks up
+    if (i) indices.push(i * 2 - 2, i * 2 - 1, i * 2, i * 2 - 1, i * 2 + 1, i * 2)
   })
   const geometry = new BufferGeometry()
   geometry.setAttribute('position', new Float32BufferAttribute(vertices, 3))
@@ -121,10 +122,9 @@ export async function createRajlovacTerrain() {
     const hills = Math.max(MathUtils.smoothstep(x - railwayAt(z), 25, 220), MathUtils.smoothstep(-z, 170, 420))
     const nearRiver = Math.min(...rivers.map(line => distanceToLine(x, z, line)))
     const bank = 1 - MathUtils.smoothstep(nearRiver, riverHalfWidth * 2, riverHalfWidth * 4)
-    const bed = 1 - MathUtils.smoothstep(nearRiver, riverHalfWidth * .6, riverHalfWidth * 1.6)
     const field = 1 - MathUtils.smoothstep(Math.max(Math.abs(x + 20) - 130, Math.abs(z) - 120), 0, 40)
     const plain = noise * .1 * (1 - Math.max(bank, field))
-    position.setY(i, MathUtils.lerp(plain, 30 + noise * 1.2, hills) - 3 * bed)
+    position.setY(i, MathUtils.lerp(plain, 30 + noise * 1.2, hills * (1 - bank)))
   }
   position.needsUpdate = true
   ground.geometry.computeVertexNormals()
@@ -134,7 +134,7 @@ export async function createRajlovacTerrain() {
   tintGroundCover(ground)
   ground.material.map = groundPicture('terrain/meadow.jpg')
   const heightAt = heightSampler(ground.geometry, segments)
-  const water = rivers.map(line => strip(line, riverHalfWidth * 2.4, heightAt, 0x34464f, { lift: () => -1.4, pieces: 3 }))
+  const water = rivers.map(line => strip(line, riverHalfWidth * 2.4, heightAt, 0x34464f, { lift: .1, pieces: 3 }))
   const ways = [strip(railway, 5, heightAt, 0x4a4540, { pieces: 60 }), strip(road, 6, heightAt, 0x8a7f6c, { pieces: 60, lift: .06 })]
   return { ground, heightAt, features: [...water, ...ways] }
 }

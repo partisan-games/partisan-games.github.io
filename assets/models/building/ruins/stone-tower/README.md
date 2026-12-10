@@ -6,4 +6,4 @@ Ruina u rezervi, još ni u jednoj igri; u katalogu kao [Ruin](../../../../../cor
 - 1.633 trougla (izvor 1.666), 127 KB (izvor 833 KB); jedna slika 512 px.
 - Optimizacije: skrivene strane, spojena temena, slike WebP u GLB-u ([OBRADA-3D](../../../../../docs/OBRADA-3D.md#obavezne-optimizacije)).
 
-[Pregled](preview.png) · [Katalog](http://localhost:8080/pages/catalog.html#3d/scenografija/ruine/kamena-kula)
+[Katalog](http://localhost:8080/pages/catalog.html#3d/scenografija/ruine/kamena-kula)

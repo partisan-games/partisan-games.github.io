@@ -81,7 +81,9 @@ for (const primitive of hull.listPrimitives()) {
     }
     const size = accessor.getElementSize()
     const array = new (accessor.getArray().constructor)(used.length * size)
-    used.forEach((old, now) => accessor.getElement(old, []).forEach((v, k) => { array[now * size + k] = v }))
+    used.forEach((old, now) => accessor.getElement(old, []).forEach((v, k) => {
+      array[now * size + k] = v
+    }))
     accessor.setArray(array)
   }
   const indices = primitive.getIndices()

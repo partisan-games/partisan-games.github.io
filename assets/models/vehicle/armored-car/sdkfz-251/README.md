@@ -5,3 +5,5 @@
 Ima 9.771 trougla (9.142 pre okruglih prednjih točkova) (od 56.700, sa krstovima): gume su isečene iz smanjenog modela po svojim oblicima, pa im je ivica čista linija. Pravljen je sa 7500 pa smanjen, jer se rez na 5000 raspada (vidi [OBRADA-3D](../../../../../docs/OBRADA-3D.md)). Materijala 5, bez slike; fajl 123 KB. U katalogu je zasebna stavka „Sd.Kfz. 251” iz [bazena](../../../../../data/ww2Vehicles.json), a nije u nivoima.
 
 Prednji točkovi (343 trougla gume i 199 glavčine, bilo 109) uzeti su iz izvornog STL-a bez smanjenja ([stl-wheel.py](../../../../../scripts/stl-wheel.py) sa `src.stl wl 4.1156,53.7501 0.30,3.80 4.2 2.85 200`): guma ostaje pravilan 36-ougao, smanjuje se samo glavčina. [glb-wheel-from-stl.mjs](../../../../../scripts/glb-wheel-from-stl.mjs) ih stavlja u čvorove `wheel-front-*` (druga strana je odraz) i skida stare delove točka iz trupa. STL je [izvorni](https://github.com/mudroljub/3d-assets-history/tree/main/ww2/armored%20cars/German%20armored%20cars/Sdkfz-251).
+
+Pre sečenja na delove model je pao na 7.500 trouglova bez razlike izbliza; na 6.700 blede linije poklopaca, a na 4.900 se lome stranice trupa.

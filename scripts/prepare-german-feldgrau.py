@@ -1,5 +1,5 @@
 """
-German soldiers in feldgrau (docs/PLAN.md, AR-11), the field grey of the army, the green grey of the M36 tunic, or
+German soldiers in feldgrau, the field grey of the army, the green grey of the M36 tunic, or
 soldiers in the project's SMB or in camouflage, on the textures of models whose own uniform is of another colour,
 their cloth recoloured and its folds kept, its insignia, leather and skin as they are, and the badges of their unit.
 
@@ -362,7 +362,7 @@ def collar_patch(insignia, rune):
 
 def officer_patch(insignia):
     """
-    The left collar patch of an SS-Untersturmführer, as the officer of Prinz Eugen in docs/UNIFORME.md: the black patch
+    The left collar patch of an SS-Untersturmführer, as the officer of Prinz Eugen in docs/ART.md#mapa-uniformi: the black patch
     of the photo of `insignia` as pixel art, edged with an officer's silver cord, three silver pips across it.
     """
     out = np.asarray(collar_patch(insignia, False), float) / 255

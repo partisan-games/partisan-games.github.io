@@ -4,7 +4,7 @@
 
 Jedan meš i jedna tekstura, sa invazionim prugama. Lopatice elisa su nacrtane, ali nisu odvojene za okretanje. Od dva preuzeta P-38 ovaj je bolji i lakši; drugi ima providne diskove umesto elisa i nema teksturu.
 
-Geometrija i slike su neizmenjene, jer slike nisu veće od 512 px. [Pregled](preview.png) prikazuje model.
+Geometrija i slike su neizmenjene, jer slike nisu veće od 512 px.
 
 Ugrađeni metapodaci navode autora [Aeroux](https://sketchfab.com/aeroux), [izvornu stranicu](https://sketchfab.com/3d-models/lockheed-p-38-lightning-air-attack-hd-792912baa9734ee9994731e6ff2a8dbb) i licencu CC BY 4.0. Rezerva nije povezana sa katalogom ni sa igrama.
 

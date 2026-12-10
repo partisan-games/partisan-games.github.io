@@ -4,4 +4,4 @@
 
 Oznake vojske iz [glb-decals.py](../../../../scripts/glb-decals.py), na ravnoj ploči izmerenoj zracima: bela zvezda na svakoj strani trupa (4 trougla).
 
-Deo `track` je posle sabijen posebno (`--materials track --texels 1 --shading 3 --tolerance .02`. [AR-41](../../../../docs/PLAN.md#ar-41)) sa 7.197 na 3.598 trouglova (50 %). jer na 35 % točkovi postaju uglasti; model sada ima 19.503 trouglova. fajl 185 KB.
+Deo `track` je posle sabijen posebno (`--materials track --texels 1 --shading 3 --tolerance .02`) sa 7.197 na 3.598 trouglova (50 %). jer na 35 % točkovi postaju uglasti; model sada ima 19.503 trouglova. fajl 185 KB.

@@ -6,4 +6,4 @@ Napravljen je sa `Closed_body.stl;Closed_tyre.stl#tyre;Closed_canvas.stl#canvas 
 
 Ima 17.230 trouglova (od 100.244), materijala 3, bez slike; fajl 158 KB. Napred je −z; pri dužini od 6,21 m visok je 2,71 m, blizu 2,675 m iz izvora.
 
-Deo `tyre` je posle sabijen posebno (`--materials tyre --texels 1 --shading 3 --tolerance .02`. [AR-41](../../../../../docs/PLAN.md#ar-41)) sa 6.677 na 3.338 trouglova (50 %). jer na 35 % gume postaju uglaste; model sada ima 13.886 trouglova. fajl 131 KB.
+Deo `tyre` je posle sabijen posebno (`--materials tyre --texels 1 --shading 3 --tolerance .02`) sa 6.677 na 3.338 trouglova (50 %). jer na 35 % gume postaju uglaste; model sada ima 13.886 trouglova. fajl 131 KB.

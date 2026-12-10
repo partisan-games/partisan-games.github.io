@@ -1,8 +1,8 @@
 # Nemačke uniforme — istraživanje i pravila tumačenja
 
-Prateće beleške za [slikovnu mapu uniformi](../../../UNIFORME.md). Izvori proveravani 2026-11-28; slike i njihovo poreklo su u [sources.json](sources.json).
+Prateće beleške za [slikovnu mapu uniformi](../../../ART.md#mapa-uniformi). Izvori proveravani 2026-11-28; slike i njihovo poreklo su u [sources.json](sources.json).
 
-Mapa odgovara na pitanje „kako uniforma izgleda i ko je koristi”; ovaj dokument čuva istorijska obrazloženja i granice dokaza. Za dopunjavanje važe [pravila mape](../../../UNIFORME.md#pravila-mape): jedan unos uniforme može imati više slika različitog porekla; rod, jedinica, čin, period i pouzdanost pripadaju konkretnoj slici, a ne novoj grupi. Nepotvrđeno ostaje označeno, bez prisilnog poistovećivanja različitih krojeva ili šara.
+Mapa odgovara na pitanje „kako uniforma izgleda i ko je koristi”; ovaj dokument čuva istorijska obrazloženja i granice dokaza. Za dopunjavanje važe [pravila mape](../../../ART.md#pravila-mape): jedan unos uniforme može imati više slika različitog porekla; rod, jedinica, čin, period i pouzdanost pripadaju konkretnoj slici, a ne novoj grupi. Nepotvrđeno ostaje označeno, bez prisilnog poistovećivanja različitih krojeva ili šara.
 
 ## Pre crtanja
 
@@ -90,7 +90,7 @@ Naknadno kolorisana fotografija **ne dokazuje boju**. Primer [„Prinz Eugen u S
 | 92. grenadirski puk | Tropska bluza i kapa, oznaka nemačko-arapske legije na desnom rukavu, 1943–1944 u Bosni i Dalmaciji. | Tropsku odeću preneti na ostale jedinice u Jugoslaviji. |
 | 1. kozačka divizija | Nemačka poljska bluza i papaha ili kubanka (crna kod Kubanaca, bela kod Sibiraca), oznaka puka na desnom rukavu; od septembra 1943. u Sremu, Slavoniji, Hrvatskoj i Bosni ([istorija](https://sh.wikipedia.org/wiki/1._koza%C4%8Dka_divizija_(Wehrmacht))). | Crtati ih u šlemu kao nemačku pešadiju ili izmišljati boju štrafte bez izvora. |
 
-Za prve dve vrste i razlikovanje SS oznaka uporediti **Special Series 21, German Mountain Warfare, 29. februar 1944, štampane strane 87–89**: [ratni priručnik](https://www.ibiblio.org/hyperwar/NHC/NewPDFs/USArmy/USArmy.German.Mountain.Warfare.SS-21.1944-02-29.pdf). To je tadašnja saveznička identifikacija, ne dokaz da je svaka oznaka bila vidljiva na svakom borcu. Za Handschar je dodatni pregled [istorije i uniforme jedinice](https://en.wikipedia.org/wiki/13th_Waffen_Mountain_Division_of_the_SS_Handschar_(1st_Croatian)). Fotografije i predmeti za ove jedinice su iz [Bandenkampfa](https://bandenkampf.blogspot.com/2015/08/intro.html), u [mapi uniformi](../../../UNIFORME.md#uniforme-pojedinih-jedinica) i među [oznakama](../../../OZNAKE.md#oznake-jedinica).
+Za prve dve vrste i razlikovanje SS oznaka uporediti **Special Series 21, German Mountain Warfare, 29. februar 1944, štampane strane 87–89**: [ratni priručnik](https://www.ibiblio.org/hyperwar/NHC/NewPDFs/USArmy/USArmy.German.Mountain.Warfare.SS-21.1944-02-29.pdf). To je tadašnja saveznička identifikacija, ne dokaz da je svaka oznaka bila vidljiva na svakom borcu. Za Handschar je dodatni pregled [istorije i uniforme jedinice](https://en.wikipedia.org/wiki/13th_Waffen_Mountain_Division_of_the_SS_Handschar_(1st_Croatian)). Fotografije i predmeti za ove jedinice su iz [Bandenkampfa](https://bandenkampf.blogspot.com/2015/08/intro.html), u [mapi uniformi](../../../../pages/enciklopedija.html#uniforme-pojedinih-jedinica) i među [oznakama](../../../OZNAKE.md#oznake-jedinica).
 
 [AWM REL/21109, SS oficirska bluza](https://www.awm.gov.au/collection/C110179) korisna je za razliku između levog rukavnog orla SS-a i grudnog orla Heer-a. Njene oficirske i posebne LAH oznake **nisu uzor za običnog vojnika Prinz Eugena**. Crna SS paradna odeća nije podrazumevana poljska odeća.
 

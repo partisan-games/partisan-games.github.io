@@ -1,4 +1,4 @@
-"""Cut a tank's turret and gun out of its GLB model, so a game turns the turret and raises the gun (AR-45). The turret is
+"""Cut a tank's turret and gun out of its GLB model, so a game turns the turret and raises the gun. The turret is
 the faces of every part whose centres lie in any of its boxes, and every face of the parts named in `turret nodes`; the
 gun is those of them in any of the gun's boxes or parts named in `gun nodes`. A turret of its own pieces that
 stands on hull parts of about its height (the T-28's) is taken by `turret pieces`: every piece whose faces all lie in

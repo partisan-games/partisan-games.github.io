@@ -2,7 +2,7 @@
   "date": "2026-11-29",
   "scope": "Prvi vizuelni prolaz aktivnih kataloških izgleda i deljenih posada. Neutralne poze i UV materijali nisu potpuna provera svih animacija, istorijskih kompleta i neaktivne biblioteke.",
   "references": [
-    "docs/UNIFORME.md",
+    "docs/ART.md#mapa-uniformi",
     "docs/references/ww2-yu/nemacke-uniforme/istrazivanje.md"
   ],
   "observations": [
@@ -127,5 +127,5 @@
     },
     "changes": "Nema izmena geometrije, kostura, animacija ili oružja. Broj grupa i poziva ne raste; dodate su samo opcione teksture."
   },
-  "catalogNamingRule": "Owner clarification: name recognizable uniform families by sufficient visual resemblance to UNIFORME.md. This does not establish a specific division/battalion or deployment in the level."
+  "catalogNamingRule": "Owner clarification: name recognizable uniform families by sufficient visual resemblance to ART.md#mapa-uniformi. This does not establish a specific division/battalion or deployment in the level."
 }

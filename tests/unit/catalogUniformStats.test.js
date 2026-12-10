@@ -17,7 +17,7 @@ test('uniform information uses the actor panel style and omits unknown unit and 
   assert.match(text(html), /Rod Padobranske jedinice/)
   assert.doesNotMatch(html, /<dt>Jedinica<|<dt>Period|Luftwaffe|Waffen/)
   assert.match(text(html), /Moguće jedinice SS padobranski bataljon 500/)
-  assert.doesNotMatch(html, /Uzor|href=|UNIFORME.md/)
+  assert.doesNotMatch(html, /Uzor|href=|ART.md#mapa-uniformi/)
   assert.ok(germanJumpHarness.reference, 'provenance stays internal')
   assert.equal(uniformStats({}), '')
   assert.equal(uniformStats({ uniform: {} }), '')
@@ -43,7 +43,7 @@ test('view and flattened model selections keep their own uniform, including expl
 
 test('unit data is escaped while notes, period and source stay internal', () => {
   const html = uniformStats({ uniform: { name: '<Uniforma>', army: 'A & B', branch: 'Pešadija',
-    unit: 'Primer jedinice', period: '1943–1944', note: 'Opis "uzora"', reference: { title: 'Izvor', href: '../docs/UNIFORME.md' } } })
+    unit: 'Primer jedinice', period: '1943–1944', note: 'Opis "uzora"', reference: { title: 'Izvor', href: '../docs/ART.md#mapa-uniformi' } } })
   assert.match(html, /&lt;Uniforma&gt;/)
   assert.match(html, /A &amp; B/)
   assert.match(html, /Jedinica<\/dt><dd>Primer jedinice/)

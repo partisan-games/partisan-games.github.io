@@ -19,7 +19,7 @@
     "name": "AEC Mk II",
     "country": "Britanija",
     "armies": ["Partizani"],
-    "whereWhen": "24 sa topom 57 mm (6 funti) u 1. tenkovskoj brigadi, od jula 1944: Dalmacija, Mostar, Bihać, Trst; glavno protivtenkovsko vozilo brigade ([brigade](/docs/TENKOVI.md#partizanske-tenkovske-brigade))",
+    "whereWhen": "24 sa topom 57 mm (6 funti) u 1. tenkovskoj brigadi, od jula 1944: Dalmacija, Mostar, Bihać, Trst; glavno protivtenkovsko vozilo brigade",
     "sources": "[sh.wikipedia](https://sh.wikipedia.org/wiki/Prva_tenkovska_brigada_NOVJ), [Tanks Encyclopedia](https://www.tanks-encyclopedia.com/ww2/yugoslavia/light-tank-m3a3-with-7-5-cm-pak-40)"
   },
   {
@@ -34,7 +34,7 @@
     "name": "BA-64",
     "country": "SSSR",
     "armies": ["Sovjeti", "partizani"],
-    "whereWhen": "Sovjetski 4. gardijski mehanizovani korpus u Beogradskoj operaciji, oktobar 1944 ([3. ukrajinski front](/docs/TENKOVI.md#sovjetski-3-ukrajinski-front)); Sovjeti su ga isporučili partizanima 1944, a 2. tenkovska brigada je dobila 6",
+    "whereWhen": "Sovjetski 4. gardijski mehanizovani korpus u Beogradskoj operaciji, oktobar 1944; Sovjeti su ga isporučili partizanima 1944, a 2. tenkovska brigada je dobila 6",
     "sources": "[WWII after WWII](https://wwiiafterwwii.wordpress.com/2015/11/20/ba-64-armored-car-post-wwii-use/), [Beogradska operacija](http://www.promacedonia.org/bo/index.htm)",
     "models": ["3d/oklopna-vozila/ba-64"]
   },
@@ -49,7 +49,7 @@
     "name": "M3A1 Scout Car",
     "country": "SAD",
     "armies": ["Partizani", "Sovjeti"],
-    "whereWhen": "Dva u 1. tenkovskoj brigadi, 1944–1945; sovjetski 4. gardijski mehanizovani korpus u Beogradskoj operaciji, oktobar 1944 ([3. ukrajinski front](/docs/TENKOVI.md#sovjetski-3-ukrajinski-front))",
+    "whereWhen": "Dva u 1. tenkovskoj brigadi, 1944–1945; sovjetski 4. gardijski mehanizovani korpus u Beogradskoj operaciji, oktobar 1944",
     "sources": "[Tanks Encyclopedia](https://www.tanks-encyclopedia.com/ww2/yugoslavia/light-tank-m3a3-with-7-5-cm-pak-40), [Beogradska operacija](http://www.promacedonia.org/bo/index.htm)"
   },
   {

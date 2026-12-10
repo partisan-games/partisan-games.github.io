@@ -5,14 +5,14 @@ Vlasnikovi nazivi koji se koriste u razgovoru, a nisu očigledni iz koda.
 | Naziv | U kodu | Gde |
 |---|---|---|
 | **IGRE** | | |
-| Čamac, Assault on Šolta | igra `solta`, adresa `#solta` | [Igre](IGRE.md#assault-on-šolta-čamac) |
-| Lokomotiva, Partisan Railway | igra `ostrelj`, po vagonima Vrhovnog štaba kod Oštrelja 1942, adresa `#ostrelj` | [Igre](IGRE.md#partisan-railway) |
+| Čamac, Assault on Šolta | igra `solta`, adresa `#solta` | [Igre](../scenes/solta/README.md#assault-on-šolta-čamac) |
+| Lokomotiva, Partisan Railway | igra `ostrelj`, po vagonima Vrhovnog štaba kod Oštrelja 1942, adresa `#ostrelj` | [Igre](../scenes/ostrelj/README.md#partisan-railway) |
 | Naslovna animacija, The Germans Advance, nemačko napredovanje | [scenes/german-advance](../scenes/german-advance/), bez adrese | [Arhitektura](ARHITEKTURA.md#gradivni-blokovi) |
-| Otpisani, Liberation of Belgrade | igra `belgrade`, adresa `#belgrade` | [Igre](IGRE.md#liberation-of-belgrade-otpisani) |
-| Ratweek, Operation Ratweek | igra `ratweek`; „Warplane” je samo zajedničko telo bombardera i njegove komande (`Warplane.js`, `WarplaneKeys`), ne nivo | [Igre](IGRE.md#operation-ratweek) |
-| Tenkići, Sremski front, Syrmian Front | igra `syrmian-front`, adresa `#syrmian-front` | [Igre](IGRE.md#syrmian-front-tenkići) |
-| Ustanak, Uprising in Montenegro | igra `uprising`, adresa `#uprising` | [Igre](IGRE.md#uprising-in-montenegro) |
-| Za Trst, Trieste Operation | igra `trieste`, adresa `#trieste` | [Igre](IGRE.md#trieste-operation-za-trst) |
+| Otpisani, Liberation of Belgrade | igra `belgrade`, adresa `#belgrade` | [Igre](../scenes/belgrade/README.md#liberation-of-belgrade-otpisani) |
+| Ratweek, Operation Ratweek | igra `ratweek`; „Warplane” je samo zajedničko telo bombardera i njegove komande (`Warplane.js`, `WarplaneKeys`), ne nivo | [Igre](../scenes/ratweek/README.md#operation-ratweek) |
+| Tenkići, Sremski front, Syrmian Front | igra `syrmian-front`, adresa `#syrmian-front` | [Igre](../scenes/syrmian-front/README.md#syrmian-front-tenkići) |
+| Ustanak, Uprising in Montenegro | igra `uprising`, adresa `#uprising` | [Igre](../scenes/uprising/README.md#uprising-in-montenegro) |
+| Za Trst, Trieste Operation | igra `trieste`, adresa `#trieste` | [Igre](../scenes/trieste/README.md#trieste-operation-za-trst) |
 | **OSNOVA I KOD** | | |
 | Akter | Igrač ili neprijatelj: vojnik, vozilo, avion ili oruđe; svakog neprijatelja igrač može preuzeti, pa nema suštinske razlike. Čine ga fizičko telo, prikaz i upravljač | [Gradivni blokovi](ARHITEKTURA.md#gradivni-blokovi) |
 | Atom, gradivni blok | Samostalan deo od kog sastavljamo igre; nije naziv klase | [Gradivni blokovi](ARHITEKTURA.md#gradivni-blokovi) |
@@ -43,15 +43,15 @@ Vlasnikovi nazivi koji se koriste u razgovoru, a nisu očigledni iz koda.
 | **ART I EFEKTI** | | |
 | Atlas, sprite tabla | Slika sa mrežom poza; jedno polje je kadar animacije | [ART](ART.md#2d-akteri) |
 | Bljesak pucnja, efekat pucanja | 2D [MuzzleFlash](../core/actor/effects/MuzzleFlash.js), 3D [BarrelFlash](../core3d/actor/BarrelFlash.js) | [ART](ART.md#3d) |
-| Dorada 3D lika | Prepravka preuzetog rigovanog modela i njegove teksture skriptom, i pokreti koje Mixamo nema, napravljeni od postojećih | [OBRADA-3D](OBRADA-3D.md#rigovani-likovi) |
+| Dorada 3D lika | Prepravka preuzetog rigovanog modela i njegove teksture skriptom, i pokreti koje Mixamo nema, napravljeni od postojećih | [OBRADA-3D](LIKOVI-3D.md#rigovani-likovi) |
 | Feldgrau | „Poljska siva”: sivozelena boja nemačkih uniformi 1907–1945; u projektu RAL 6006, standardni feldgrau Wehrmachta od 1935, zadat u [uniform_colors.py](../scripts/uniform_colors.py) | [Boje nemačkih uniformi](references/ww2-yu/nemacke-uniforme/istrazivanje.md#boje-i-maskirne-šare) |
 | Game-ready | Konačni pripremljeni art u [game-ready](../assets/images/game-ready/), koji igra i katalog učitavaju | [ART](ART.md#izvori-i-priprema) |
 | Grigioverde | Sivozelena boja italijanske poljske uniforme u Evropi; u projektu modelarska procena „Olive Grey” FS 34096, zadata u [uniform_colors.py](../scripts/uniform_colors.py), jer italijanska vojska nije imala kartu boja | [Italijanske uniforme](references/ww2-yu/italijanske-uniforme/README.md) |
 | Kadar | Ono što kamera obuhvata na ekranu; u animaciji i jedna slika, odnosno polje atlasa | [Završna dorada](ART.md#završna-dorada-3d-scene) |
 | Kompletan lik | Lik sa svim standardnim klipovima, u pogledima svoje uloge | [Kompletan lik](ART.md#kompletan-lik-i-pogledi) |
 | Leševi | [Corpses](../core3d/actor/Corpses.js): zamrznuti pali vojnici, crtani zajedno po parčetu terena | 3D igre |
-| Maskirna, camo | Varijacija u maskirnoj šari; nemački SS vojnici nose letnju Platanen šaru, na bluzi ili šinjelu i navlaci šlema, a od oznaka samo one na kragni | [Maskirne uniforme](UNIFORME.md#maskirne-uniforme-i-navlake) |
-| Mapa uniformi | [UNIFORME](UNIFORME.md): jedan unos po uniformi sa više slika, obavezan uzor za nemački art | [Uniforme](ART.md#uniforme) |
+| Maskirna, camo | Varijacija u maskirnoj šari; nemački SS vojnici nose letnju Platanen šaru, na bluzi ili šinjelu i navlaci šlema, a od oznaka samo one na kragni | [Maskirne uniforme](../pages/enciklopedija.html#maskirne-uniforme-i-navlake) |
+| Mapa uniformi | [UNIFORME](ART.md#mapa-uniformi): jedan unos po uniformi sa više slika, obavezan uzor za nemački art | [Uniforme](ART.md#uniforme) |
 | Oznake, oznake jedinice | Oznake su znaci na uniformi (kragna, rukav, šlem), ušiveni preko modela [wearInsignia](../core3d/actor/characters/wearInsignia.js); standardne su iste za celu vojsku, a oznake jedinice su zapis u [ssUnits.js](../core3d/actor/derived/ww2/ssUnits.js) koji ih menja na svom mestu, na svakoj varijaciji. Podrazumevana jedinica SS vojnika je „Prinz Eugen”, a drugu zadaje nivo, kao i lice: [soldierDress](../core3d/actor/characters/soldierDress.js), lica mitraljesca u `gunnerFaces` | [Oznake jedinica](OZNAKE.md#oznake-jedinica) |
 | Partizanka, triglavka | Kapa partizana u artu projekta | [Prihvaćen art](IGRE.md#prihvaćen-art-projekta) |
 | Pogled, prikaz, perspektiva, POV: bočno, spreda, odozgo | Ugao iz kog se predmet vidi: igra ga zadaje projekcijom kamere, a atlas nosi `view` (`side`, `front`, `rear`), pogled za koji je nacrtan | [Kompletan lik](ART.md#kompletan-lik-i-pogledi) |
@@ -60,7 +60,7 @@ Vlasnikovi nazivi koji se koriste u razgovoru, a nisu očigledni iz koda.
 | Prolazni dim | [FadingSmoke](../core/actor/effects/FadingSmoke.js): dim bez goriva koji se raziđe | [Oštećenja](ART.md#oštećenja) |
 | Sidrište; linija oslonca | Tačka kadra vezana za položaj objekta; linija na kojoj čizme, točkovi ili trup naležu na tlo | [ART](ART.md#2d-akteri) |
 | SMB | Sivomaslinasta boja, boja uniformi JNA i predratne jugoslovenske M1922 koju nose četnici, bez zvaničnog koda boje. SMB projekta, zadat u [uniform_colors.py](../scripts/uniform_colors.py), je srednji ton nacrtanog pixel art sukna nemačkog strelca; u katalogu ga nosi Savina varijacija `smb` | [uniform_colors.py](../scripts/uniform_colors.py) |
-| Šaranje | Bočno pomeranje cevi automata dok puca: `sway` u [burstClip](../core3d/actor/characters/burstClip.js) | [Pokreti koje Mixamo nema](OBRADA-3D.md#pokreti-koje-mixamo-nema) |
+| Šaranje | Bočno pomeranje cevi automata dok puca: `sway` u [burstClip](../core3d/actor/characters/burstClip.js) | [Pokreti koje Mixamo nema](LIKOVI-3D.md#pokreti-koje-mixamo-nema) |
 | Težina modela, optimizacija | Težina je MB na disku i broj trouglova; optimizacija smanjuje oboje bez vidljive razlike, dokazano snimcima pre i posle: decimacija ([fbx-decimate](../scripts/fbx-decimate.py), [glb-decimate](../scripts/glb-decimate.py)), uklanjanje nekorišćenog, teksture po veličini na ekranu | [OPTIMIZACIJA](OPTIMIZACIJA.md), [OBRADA-3D](OBRADA-3D.md) |
 | Tragovi rata, rekviziti bojišta | Olupine, poginuli i drugi nepokretni elementi ambijenta | [Pali borci i olupine](ART.md#pali-borci-i-olupine) |
 | Vidljivost, magla | [visibility](../core3d/visibility.js): ista daljina skriva prizor i ograničava pogled boraca, pa niko ne puca iz magle | [Završna dorada](ART.md#završna-dorada-3d-scene) |
@@ -74,7 +74,7 @@ Vlasnikovi nazivi koji se koriste u razgovoru, a nisu očigledni iz koda.
 | Panel kataloga | Desna kolona priče: strana, stanja i radnje, pucanja, praćenje kamerom, zdravlje i Info | [Upotreba](KATALOG.md#upotreba) |
 | Priča, pozornica | Unos u `catalog/stories/`; `Stage2D`/`Stage3D` | [KATALOG](KATALOG.md) |
 | Pucanja: down, drop, behind | Dugmad panela za pojedina oružja aktera (`shots`): svako nanišani i stavi akter u `attack` | [Dodavanje priče](KATALOG.md#dodavanje-priče) |
-| Rafal | Pucanje automatskog oružja u katalogu, koje traje dok se ne vidi više trzaja; stojeći rafal 3D lika pravi se od njegovog stava ([burstClip](../core3d/actor/characters/burstClip.js)) | [KATALOG](KATALOG.md), [OBRADA-3D](OBRADA-3D.md#pokreti-koje-mixamo-nema) |
+| Rafal | Pucanje automatskog oružja u katalogu, koje traje dok se ne vidi više trzaja; stojeći rafal 3D lika pravi se od njegovog stava ([burstClip](../core3d/actor/characters/burstClip.js)) | [KATALOG](KATALOG.md), [OBRADA-3D](LIKOVI-3D.md#pokreti-koje-mixamo-nema) |
 | Rod, jedinica, uniforma | Polja Info vojnika: `branch`, `unit`, `name`; ime vojnika je rod iz uniforme i uloga iz oružja, kao „Pešadijski strelac” | [Uniforma i pripadnost](KATALOG.md#uniforma-i-pripadnost) |
 | Stanja i radnje | Dugmad panela: stanja (`states`) i radnje (`acts`), uvek istim redom: mirovanje, kretanje, stav, priprema, napad, pogodak, kraj ([stateOrder](../catalog/stateOrder.js)) | [Dodavanje priče](KATALOG.md#dodavanje-priče) |
 | Zamenik | Nevidljiva meta na pozornici kataloga (`stage.target`) umesto protivnika | [Pozornica](KATALOG.md#pozornica) |

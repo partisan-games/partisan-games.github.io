@@ -179,6 +179,42 @@ for (const file of ruleFiles)
         report(file, index + 1, `${what}: write the rule without a date or run result; dated evidence goes in docs/references/`)
   })
 
+// Closed PLAN items are deleted, so links to them, and to moved files, go stale in the notes that cited them
+const notProject = new Set(['node_modules', 'libs', 'test-results', 'tmp', '.git'])
+const listMarkdown = dir => readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
+  const path = join(dir, entry.name)
+  if (entry.isDirectory()) return notProject.has(entry.name) ? [] : listMarkdown(path)
+  return entry.name.endsWith('.md') ? [path] : []
+})
+const markdownFiles = listMarkdown(root)
+const headingSlug = heading => heading.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-')
+const anchorsOf = new Map()
+function anchors(file) {
+  if (!anchorsOf.has(file)) {
+    const text = readFileSync(file, 'utf8')
+    const counts = new Map()
+    const headings = [...text.matchAll(/^#{1,6}\s+(.+)$/gm)].map(([, heading]) => {
+      const slug = headingSlug(heading)
+      const count = counts.get(slug) ?? 0
+      counts.set(slug, count + 1)
+      return count ? `${slug}-${count}` : slug
+    })
+    anchorsOf.set(file, new Set([...headings, ...[...text.matchAll(/<a id="([^"]+)"/g)].map(([, id]) => id)]))
+  }
+  return anchorsOf.get(file)
+}
+for (const file of markdownFiles)
+  readFileSync(file, 'utf8').replace(/```[\s\S]*?```/g, block => block.replace(/[^\n]/g, '')).split('\n').forEach((line, index) => {
+    for (const [, link] of line.replace(/`[^`]*`/g, '').matchAll(/\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)) {
+      if (/^[a-z]+:/i.test(link)) continue
+      const [path, anchor] = link.split('#')
+      const target = path ? resolve(path.startsWith('/') ? root : dirname(file), decodeURIComponent(path).replace(/^\//, '')) : file
+      if (!existsSync(target)) report(file, index + 1, `link to a missing file: ${link}`)
+      else if (anchor && target.endsWith('.md') && !anchors(target).has(decodeURIComponent(anchor).toLowerCase()))
+        report(file, index + 1, `link to a missing heading: ${link}`)
+    }
+  })
+
 if (problems.length) {
   console.error(problems.join('\n'))
   console.error(`\n${problems.length} problem(s)`)

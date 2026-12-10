@@ -1,6 +1,6 @@
 # Saveznička bombardovanja 1944 — reference za Ratweek
 
-Kontekst i inspiracija za [Ratweek](../../../IGRE.md#operation-ratweek). Po jedna reprezentativna slika za svaku temu.
+Kontekst i inspiracija za [Ratweek](../../../../scenes/ratweek/README.md#operation-ratweek). Po jedna reprezentativna slika za svaku temu.
 
 | Referenca | Šta pokazuje |
 |---|---|

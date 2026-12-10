@@ -7,7 +7,7 @@ import { playerControls } from '../playerControls.js'
 import * as flyingFortressModule from '/core3d/aircraft/derived/FlyingFortress.js'
 import * as liberatorModule from '/core3d/aircraft/derived/Liberator.js'
 import * as mitchellModule from '/core3d/aircraft/derived/Mitchell.js'
-import { mitchellLooks } from '/core3d/actor/aircraft/bomberLooks.js'
+import { do17NdhLooks, mitchellLooks } from '/core3d/actor/aircraft/bomberLooks.js'
 import { liberatorLooks } from '/core3d/actor/aircraft/liberatorLooks.js'
 import * as spitfireModule from '/core3d/aircraft/derived/Spitfire.js'
 import * as messerschmittModule from '/core3d/aircraft/derived/Messerschmitt.js'
@@ -119,13 +119,17 @@ function steeredBy(stage, model, body) {
  * attacking, it turns at the stand-in and fires when it has it in its sights, pulling away or flown it stays in place;
  * moving, it flies on across the stage; landing, it glides down and rolls to a stop; shot down, it falls.
  */
-const fighter = plane => async stage => {
+const fighter = (plane, looks) => async(stage, _way, look) => {
   await requestModels(plane.models, { parallelAnimations: true })
   const place = { x: 0, z: -12 }
   const standIn = new Dummy({ x: 30, y: 25, z: -110, size: { length: 20, height: 5, width: 30 } })
   const { body, model, guns } = makeInterceptor(plane.description,
     { target: standIn, clock: stage.session.clock, ...place, y: 20 })
   stage.add(body, model, guns)
+  if (looks) {
+    stage.setLook = await looks(model.mesh, stage.session.scope)
+    stage.setLook(look)
+  }
   // at rest it flies on, holding its fire until told, by Space or its attack button
   body.setState('idle')
   flightInPlace(stage, body, {}, ['attack', 'extend', 'flown'])
@@ -188,6 +192,12 @@ const gunTower = model => async stage => {
 /** The games that fly a plane of the pool. */
 const pooledGames = { 'bf-109-e3': 'ostrelj', 'bf-109-lowpoly': 'ratweek' }
 
+/** The markings a plane of the pool can carry besides its own, and what paints them on. */
+const pooledLooks = {
+  'do-17': { looks: [{ id: 'luftwaffe', name: 'Luftwaffe', value: false }, { id: 'ndh', name: 'NDH', value: true }],
+    paint: do17NdhLooks },
+}
+
 const pooledBombers = new Set(['ju-88', 'b-25-lowpoly', 'he-111', 'he-111-b', 'ju-87-lowpoly', 'he-70', 'do-17', 'c-47'])
 
 export const aircraft = [
@@ -207,7 +217,8 @@ export const aircraft = [
   // the planes of the pool, for games to fly (owner, 2026-12-03)
   ...Object.entries(aircraftPool).filter(inCatalog).map(([id, plane]) => ({ id: `${id}-3d`, name: plane.name,
     game: pooledGames[id] ? gameTitles(pooledGames[id]) : 'Zajednička biblioteka',
-    block: interceptorModule, stage: Stage3D, create: fighter(plane), bomber: pooledBombers.has(id) })),
+    block: interceptorModule, stage: Stage3D, looks: pooledLooks[id]?.looks, create: fighter(plane, pooledLooks[id]?.paint),
+    bomber: pooledBombers.has(id) })),
 ]
 
 const germanCrewman = { ...germanRifleman.model, animDict: { dead: 'Crouch Death' } }

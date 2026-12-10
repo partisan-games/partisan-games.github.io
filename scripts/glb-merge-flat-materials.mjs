@@ -109,10 +109,10 @@ for (const file of files) {
   for (const node of root.listNodes()) {
     const mesh = node.getMesh()
     if (!mesh) continue
-    for (const primitive of mesh.listPrimitives()) {
+    for (const primitive of mesh.listPrimitives())
       if (staticOf(node)) add(shared, scene, node, primitive)
       else add(alone, node, node, primitive)
-    }
+
   }
 
   const flats = new Map()
@@ -164,10 +164,10 @@ for (const file of files) {
           parent.addChild(node)
         }
         node.getMesh().addPrimitive(merged)
-      } else {
+      } else
         // within one node: its mesh keeps the slot of the first merged primitive
         parts[0].node.getMesh().addPrimitive(merged)
-      }
+
       for (const { node, primitive } of parts) {
         const mesh = node.getMesh()
         mesh.removePrimitive(primitive)

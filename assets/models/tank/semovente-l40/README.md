@@ -5,3 +5,5 @@
 Trup je sivozelen kao [L3](../l3/README.md) (procena), gusenice sa točkovima u čeliku ([paint-vehicles.py](../../../../scripts/paint-vehicles.py)); oznaka nema. Posle boja su upečene senke u uglovima, pa je model sabijen Dracom.
 
 Ima 9.798 trouglova (od 573.000), materijala 2, bez slike; fajl 130 KB. U [bazenu vozila](../../../../data/ww2Vehicles.json) je visok 1,63 m, a top od 47 mm puca granatom 37 mm, najbližom u igri.
+
+Gusenice ostaju originalne, bez [trake](../../../../docs/OBRADA-3D.md#delovi-koje-igra-okreće), jer traka ne prati ovu gusenicu (vlasnik: ne mora).

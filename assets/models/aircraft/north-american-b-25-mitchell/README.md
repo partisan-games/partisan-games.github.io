@@ -4,7 +4,7 @@
 
 Ima 36 meševa i materijala i devet slika. Elise su diskovi, pa ih za okretanje treba zameniti lopaticama. Pre ugradnje treba mu manje trouglova.
 
-Geometrija je neizmenjena, a ugrađene slike su smanjene na najviše 512 px po strani [pripremom](../../../../scripts/shrink-glb-textures.py), pa model ima 0,9 MB. [Pregled](preview.png) prikazuje model.
+Geometrija je neizmenjena, a ugrađene slike su smanjene na najviše 512 px po strani [pripremom](../../../../scripts/shrink-glb-textures.py), pa model ima 0,9 MB.
 
 Ugrađeni metapodaci navode autora [manilov.ap](https://sketchfab.com/manilov.ap), [izvornu stranicu](https://sketchfab.com/3d-models/b25-605ff21ad2c945989066529650f05c1c) i licencu CC BY 4.0.
 

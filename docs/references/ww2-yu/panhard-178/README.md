@@ -1,6 +1,6 @@
 # Panhard 178 — uzori za nemačku varijaciju
 
-Uzori koje je vlasnik dostavio za novi nemački izgled postojećeg [Panharda 178](../../../../assets/models/vehicle/armored-car/panhard-178/README.md). Nova varijacija vodi se kao [AR-37](../../../PLAN.md#ar-37); ove slike su reference, nisu teksture za igru.
+Uzori koje je vlasnik dostavio za novi nemački izgled postojećeg [Panharda 178](../../../../assets/models/vehicle/armored-car/panhard-178/README.md). Nova varijacija je [german-dunkelgrau.glb](../../../../assets/models/vehicle/armored-car/panhard-178/german-dunkelgrau.glb), sa [poreklom crteža](../../../../assets/images/sources/vehicles/panhard-178-german/README.md); ove slike su reference, nisu teksture za igru.
 
 ## Crno-bela fotografija
 

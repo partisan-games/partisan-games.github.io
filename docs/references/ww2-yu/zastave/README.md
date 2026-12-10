@@ -9,6 +9,8 @@ Vektorske zastave i znaci sa Wikimedia Commons-a, preuzeti 2026-12-05 i prikazan
 | [kraljevina-jugoslavija.svg](kraljevina-jugoslavija.svg) | [Flag of Yugoslavia (1918–1941).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Yugoslavia_(1918%E2%80%931941).svg) | Fibonacci; jednostavan geometrijski crtež. |
 | [ndh.svg](ndh.svg) | [Flag of Croatia (1941–1945).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Croatia_(1941%E2%80%931945).svg) | Zscout370, prema zakonskoj odredbi o državnoj zastavi od 28. 4. 1941. |
 | [ustase-znak.svg](ustase-znak.svg) | [Ustaše symbol.svg](https://commons.wikimedia.org/wiki/File:Usta%C5%A1e_symbol.svg) | Nanin7; autor značke nepoznat. |
+| [ndh-avioni-1941.svg](ndh-avioni-1941.svg) | [Roundel of the Croatian Air Force 1941.svg](https://commons.wikimedia.org/wiki/File:Roundel_of_the_Croatian_Air_Force_1941.svg) | FDRMRZUSA prema Hierakaresu, po fotografiji Fiat G.50 vazduhoplovstva NDH iz avgusta 1944; javno vlasništvo (prost oblik). |
+| [ndh-avioni-1944.svg](ndh-avioni-1944.svg) | [Croatian roundel WW2.svg](https://commons.wikimedia.org/wiki/File:Croatian_roundel_WW2.svg) | Necessary Evil; javno vlasništvo. |
 | [svastika.svg](svastika.svg) | [Nazi Swastika.svg](https://commons.wikimedia.org/wiki/File:Nazi_Swastika.svg) | Fibonacci; jednostavan geometrijski crtež. |
 | [balkenkreuz.svg](balkenkreuz.svg) | [Balkenkreuz.svg](https://commons.wikimedia.org/wiki/File:Balkenkreuz.svg) | David Liuzzo; jednostavan geometrijski crtež. |
 | [nemacka-ratna-zastava.svg](nemacka-ratna-zastava.svg) | [War ensign of Germany (1938–1945).svg](https://commons.wikimedia.org/wiki/File:War_ensign_of_Germany_(1938%E2%80%931945).svg) | nepoznat, prema Flags of the World. |

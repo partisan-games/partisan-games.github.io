@@ -12,7 +12,7 @@ description: "Doteruje završni art i dizajn postojećeg 2D ili 3D nivoa u Parti
 - Kreni od uobičajenog pogleda igrača i stvarne veličine prikaza. U 3D proveri početnu poziciju, visinu kamere i glavne pravce pogleda. U 2D proveri kako se akteri, teren i pozadina uklapaju u prvom ekranu i pri pomeranju kamere.
 - Izaberi kadar u kome se vide cilj, bitni akteri i put kojim igrač ide ili prvo mesto na koje treba da obrati pažnju. Odredi šta privlači pogled, šta daje meru prostora i gde treba ostaviti slobodan prostor za kretanje ili radnju. Proveri kadar i u trenutku najveće gužve.
 - Iskoristi postojeći art i prepoznatljive objekte. Doteraj prvi plan, orijentir i pozadinu bojom, svetlom, senkom i izmaglicom gde odgovara. Efekti prašine, dima i magle imaju smisla tamo gde čuvaju čitljivost važnih delova scene. Uskladi razmeru, oštrinu i količinu detalja materijala na susednim površinama.
-- Pri izboru ili doradi nemačkih boraca, posada i tela poginulih koristi [mapu uniformi](../../../docs/UNIFORME.md) za mesto, period, ulogu i čin. Projektni art je likovni uzor; oficirske detalje ne prenositi na običnog vojnika. Nove reference dopunjuju postojeći unos uniforme prema [pravilima mape](../../../docs/UNIFORME.md#pravila-mape).
+- Pri izboru ili doradi nemačkih boraca, posada i tela poginulih koristi [mapu uniformi](../../../docs/ART.md#mapa-uniformi) za mesto, period, ulogu i čin. Projektni art je likovni uzor; oficirske detalje ne prenositi na običnog vojnika. Nove reference dopunjuju postojeći unos uniforme prema [pravilima mape](../../../docs/ART.md#pravila-mape).
 
 ## Likovni stil 3D scene
 
@@ -44,5 +44,5 @@ Kreni od najvećeg utvrđenog troška, bilo da su to senke, efekti, ponovljeni m
 
 - **Isti delovi jednim crtanjem.** Mnogo pokretnih delova istog oblika i materijala, kao kamenje tvrđave u Jablanici, crta [InstancedParts](../../../core3d/assets/InstancedParts.js) jednim crtanjem, a svaki deo ostaje svoje telo fizike. Delovi moraju deliti isti primerak oblika (`geometry`), inače svaki dobija svoje crtanje.
 - **Merenje po grupi.** Raspodelu po grupama meri proba: sakrij grupu, ponovo nacrtaj i uporedi `renderer.info.render.calls`. Ukupan broj iz `mobile-check` zavisi od trenutka partije, pa za poređenje pre i posle služi broj crtanja izmenjene grupe.
-- **Redosled tačaka.** Učitani model se ne menja pre izgleda koji računaju na redosled njegovih tačaka ([obrada 3D modela](../../../docs/OBRADA-3D.md#drveće)).
+- **Redosled tačaka.** Učitani model se ne menja pre izgleda koji računaju na redosled njegovih tačaka ([učitavanje i resursi](../../../docs/ARHITEKTURA.md#učitavanje-i-resursi)).
 - **Posle izmene.** Primeni promene koje čuvaju odobreni izgled i ponašanje nivoa, pa ponovo proveri mesto na kome si merio i prizore koje izmena dotiče. Zabeleži šta je optimizovano, merljivu korist gde je dostupna i šta još traži proveru vlasnika u igri.

@@ -1,5 +1,5 @@
 """Cut a plane's ailerons, elevator and rudder out of its GLB model, so a game deflects them as the plane is steered
-(AR-45). A surface is the faces of the airframe behind its hinge, that lie in its boxes; the hinge is the upright plane
+A surface is the faces of the airframe behind its hinge, that lie in its boxes; the hinge is the upright plane
 through two points of the model's plan (`hinge`), its way from the nose being the side of the faces that stay. Where a
 skin is one large triangle across the hinge, the script cuts it there, and across the ends of the surface (`ends`: an
 axis and the value it is cut at); where the model already has an edge near the plane (`SNAP`) it uses that. With `LIDS`,

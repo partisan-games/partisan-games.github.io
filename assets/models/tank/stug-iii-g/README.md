@@ -5,3 +5,5 @@
 Skrivene strane su uklonjene bez promene izgleda (13.711 → 12.561). Stroga decimacija ne skida nijedan trougao; labava (`--texels 1 --shading 3 --tolerance .004`) je loša na 9.333 i 10.947 trouglova: menjaju se paoci zadnjeg točka i glavčina pogonskog, pa je model ostao ceo.
 
 Ima 12.561 trouglova (izvor 13.711), materijala 4, slika 4 (do 512 px); fajl 241 KB (izvor 5,2 MB). U katalogu je zasebna stavka „StuG III G” iz [bazena](../../../../data/ww2Vehicles.json), a nije u nivoima. Autor [DimLis](https://sketchfab.com/DimLis), [izvorna stranica](https://sketchfab.com/3d-models/stug-iii-g-1fd90b3af21046c6a50b1a58114f8102).
+
+Gusenice ostaju originalne, bez [trake](../../../../docs/OBRADA-3D.md#delovi-koje-igra-okreće), jer traka ne prati ovu gusenicu (vlasnik: ne mora).

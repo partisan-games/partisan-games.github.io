@@ -22,4 +22,4 @@ Svaki accessor položaja, normala, UV-a i indeksa upoređen je sa osnovnim model
 
 Nova kopija ima oko 0,53 MB naspram 0,43 MB osnovne; rast je u dve novonacrtane lossless slike, pri istim dimenzijama i broju materijala. Paleta od 48 boja smanjuje fajl u odnosu na punokolorni nacrt. Menja se samo kataloška registracija izbora modela; bazen vozila, logika igre i ponašanje uništenja ostaju postojeći.
 
-Pregledač i Blender render nisu pokretani. HTTP i provera strukture resursa ne dokazuju vizuelni prikaz na modelu; provera promene izgleda, povratka osnovnog, šavova i postojećih faza uništenja ostaje u [AR-37](../../../../../docs/PLAN.md#ar-37).
+Pregledač i Blender render nisu pokretani. HTTP i provera strukture resursa ne dokazuju vizuelni prikaz na modelu.
