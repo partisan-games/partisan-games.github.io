@@ -647,15 +647,6 @@
     "muzzle": [0.071, 2.019, -2.346],
     "sizeNote": "stvarna dužina, 5,9 m"
   },
-  "sdkfz-263-8rad": {
-    "name": "Sd.Kfz. 263 (8-Rad)",
-    "kind": "armoredCar",
-    "paint": "dunkelgrau",
-    "file": "vehicle/armored-car/sdkfz-263-8rad/model.glb",
-    "size": 2.96,
-    "noseDeg": -90,
-    "sizeNote": "stvarna dužina, 5,9 m"
-  },
   "ba-20": {
     "name": "BA-20",
     "kind": "armoredCar",
@@ -1089,5 +1080,113 @@
     "file": "vehicle/truck/polski-fiat-621/model.glb",
     "size": 2.62,
     "noseDeg": 0
+  },
+  "sdkfz-263-8rad": {
+    "name": "Sd.Kfz. 263 (8-Rad)",
+    "kind": "armoredCar",
+    "paint": "dunkelgrau",
+    "file": "vehicle/armored-car/sdkfz-263-8rad/model.glb",
+    "size": 2.793,
+    "noseDeg": 180,
+    "sizeNote": "stvarna dužina, 5,85 m"
+  },
+  "sdkfz-234-3": {
+    "name": "Sd.Kfz. 234/3",
+    "kind": "armoredCar",
+    "paint": "dunkelgrau",
+    "file": "vehicle/armored-car/sdkfz-234-3/model.glb",
+    "size": 2.19,
+    "noseDeg": 0,
+    "sizeNote": "stvarna dužina, 6,0 m"
+  },
+  "sdkfz-234-4": {
+    "name": "Sd.Kfz. 234/4",
+    "kind": "armoredCar",
+    "paint": "dunkelgrau",
+    "file": "vehicle/armored-car/sdkfz-234-4/model.glb",
+    "size": 2.421,
+    "noseDeg": 0,
+    "sizeNote": "stvarna dužina, 6,0 m"
+  },
+  "sdkfz-247": {
+    "name": "Sd.Kfz. 247 Ausf. B",
+    "kind": "armoredCar",
+    "paint": "dunkelgrau",
+    "file": "vehicle/armored-car/sdkfz-247/model.glb",
+    "size": 2.109,
+    "noseDeg": 0,
+    "sizeNote": "stvarna dužina, 5,0 m"
+  },
+  "steyr-adgz": {
+    "name": "Steyr ADGZ",
+    "kind": "armoredCar",
+    "paint": "dunkelgrau",
+    "file": "vehicle/armored-car/steyr-adgz/model.glb",
+    "size": 2.632,
+    "noseDeg": 0,
+    "sizeNote": "stvarna dužina, 6,26 m"
+  },
+  "sdkfz-250-7": {
+    "name": "Sd.Kfz. 250/7",
+    "kind": "armoredCar",
+    "paint": "dunkelgrau",
+    "file": "vehicle/armored-car/sdkfz-250-7/model.glb",
+    "size": 1.803,
+    "noseDeg": 180,
+    "sizeNote": "stvarna dužina, 4,56 m"
+  },
+  "sdkfz-251-1-a": {
+    "name": "Sd.Kfz. 251/1 Ausf. A",
+    "kind": "armoredCar",
+    "paint": "dunkelgrau",
+    "file": "vehicle/armored-car/sdkfz-251-1-a/model.glb",
+    "size": 1.973,
+    "noseDeg": 180,
+    "sizeNote": "stvarna dužina, 5,8 m"
+  },
+  "sdkfz-251-1-stuka": {
+    "name": "Sd.Kfz. 251/1 Stuka zu Fuß",
+    "kind": "armoredCar",
+    "paint": "dunkelgrau",
+    "file": "vehicle/armored-car/sdkfz-251-1-stuka/model.glb",
+    "size": 1.986,
+    "noseDeg": 180,
+    "sizeNote": "stvarna dužina, 5,8 m"
+  },
+  "sdkfz-251-8": {
+    "name": "Sd.Kfz. 251/8 sanitetski",
+    "kind": "armoredCar",
+    "paint": "dunkelgrau",
+    "file": "vehicle/armored-car/sdkfz-251-8/model.glb",
+    "size": 2.059,
+    "noseDeg": 180,
+    "sizeNote": "stvarna dužina, 5,8 m"
+  },
+  "sdkfz-251-17": {
+    "name": "Sd.Kfz. 251/17",
+    "kind": "armoredCar",
+    "paint": "dunkelgrau",
+    "file": "vehicle/armored-car/sdkfz-251-17/model.glb",
+    "size": 2.335,
+    "noseDeg": 180,
+    "sizeNote": "stvarna dužina, 5,8 m"
+  },
+  "sdkfz-252": {
+    "name": "Sd.Kfz. 252",
+    "kind": "armoredCar",
+    "paint": "dunkelgrau",
+    "file": "vehicle/armored-car/sdkfz-252/model.glb",
+    "size": 1.693,
+    "noseDeg": 180,
+    "sizeNote": "stvarna dužina, 4,7 m"
+  },
+  "sdkfz-253": {
+    "name": "Sd.Kfz. 253",
+    "kind": "armoredCar",
+    "paint": "dunkelgrau",
+    "file": "vehicle/armored-car/sdkfz-253/model.glb",
+    "size": 1.692,
+    "noseDeg": 180,
+    "sizeNote": "stvarna dužina, 4,7 m"
   }
 }

@@ -4231,7 +4231,7 @@
       {
        "name": "jagdpanzer-iv-l70",
        "files": [
-        ["model.glb",0.2]
+        ["model.glb",0.1]
        ],
        "folders": []
       },
@@ -4768,7 +4768,28 @@
          "folders": []
         },
         {
+         "name": "sdkfz-234-3",
+         "files": [
+          ["model.glb",0.1]
+         ],
+         "folders": []
+        },
+        {
+         "name": "sdkfz-234-4",
+         "files": [
+          ["model.glb",0.1]
+         ],
+         "folders": []
+        },
+        {
          "name": "sdkfz-234-puma",
+         "files": [
+          ["model.glb",0.1]
+         ],
+         "folders": []
+        },
+        {
+         "name": "sdkfz-247",
          "files": [
           ["model.glb",0.1]
          ],
@@ -4789,6 +4810,13 @@
          "folders": []
         },
         {
+         "name": "sdkfz-250-7",
+         "files": [
+          ["model.glb",0.2]
+         ],
+         "folders": []
+        },
+        {
          "name": "sdkfz-250-9",
          "files": [
           ["model.glb",0.1]
@@ -4803,9 +4831,51 @@
          "folders": []
         },
         {
-         "name": "sdkfz-263-8rad",
+         "name": "sdkfz-251-1-a",
+         "files": [
+          ["model.glb",0.1]
+         ],
+         "folders": []
+        },
+        {
+         "name": "sdkfz-251-1-stuka",
+         "files": [
+          ["model.glb",0.1]
+         ],
+         "folders": []
+        },
+        {
+         "name": "sdkfz-251-17",
          "files": [
           ["model.glb",0.2]
+         ],
+         "folders": []
+        },
+        {
+         "name": "sdkfz-251-8",
+         "files": [
+          ["model.glb",0.1]
+         ],
+         "folders": []
+        },
+        {
+         "name": "sdkfz-252",
+         "files": [
+          ["model.glb",0.1]
+         ],
+         "folders": []
+        },
+        {
+         "name": "sdkfz-253",
+         "files": [
+          ["model.glb",0.1]
+         ],
+         "folders": []
+        },
+        {
+         "name": "sdkfz-263-8rad",
+         "files": [
+          ["model.glb",0.1]
          ],
          "folders": []
         },
@@ -4820,6 +4890,13 @@
          "name": "sdkfz-8-flak-18",
          "files": [
           ["model.glb",0.7]
+         ],
+         "folders": []
+        },
+        {
+         "name": "steyr-adgz",
+         "files": [
+          ["model.glb",0.1]
          ],
          "folders": []
         },

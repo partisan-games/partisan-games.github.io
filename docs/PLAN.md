@@ -4,7 +4,7 @@ Trajni spisak otvorenih poslova i ideja, bez istorije: urađena stavka se briše
 
 | # | ID | Posao | Ko | Status |
 |---|---|---|---|---|
-| 1 | [AR-40](#ar-40) | Uvoz modela iz Telegram Desktop-a: prvo tipovi kojih nema u projektu, pa lakše alternative teškim FBX modelima | Claude | 🔄 In progress |
+| 1 | [AR-40](#ar-40) | Uvoz modela iz Telegram Desktop-a: svaka preostala arhiva redom razrešena (uvezena, odbijena ili u Korpu) | Claude | 🔄 In progress |
 | 2 | [EN-03](#en-03) | Brže učitavanje: modeli olakšani i sabijeni, kadar najviše 100.000 trouglova, keš | Claude | 🔄 In progress |
 | 3 | [EN-02](#en-02) | Modeli ostalih 3D igara iznad 5 MB učitavaju se po potrebi, i na sporoj vezi | Claude | 📋 TODO |
 | 4 | [CK-08](#ck-08) | Provera stanja arhitekture i tehničkog duga | Claude | 📋 TODO |
@@ -30,9 +30,11 @@ U [Telegram Desktop](C:/Users/d_pavlica/Downloads/Telegram%20Desktop) je stiglo 
 - Ne uvozi se ponovo:
   - Odbijeno, deformisano i na 50.000 trouglova: Elefant, Horch 830 R, Steyr 250, Fiat 3000, Semovente M43, AS-42, AS43, Cingoletta L40, Dovunque 35 i blindirani, Lince, S-37, 3RO, Fiat 665NM Protetto, Renault ADR i oklopni ADR.
   - Preskočeno, van ratišta: Cromwell, Bison II, Karl-Gerät, Zaamurets (Prvi svetski rat), „Panzer IV 88 mm” (izmišljen), 3,7 cm TAK 1918 (Prvi svetski rat), KV-2, T-35, BT-5, IS-3, BA-6, BA-10.
-- [x] Claude: iz arhive uvesti lakše modele Tigera I, Panthera i Kübelwagena kao dodatnu mogućnost uz teške FBX modele, ne kao zamenu (vlasnik), jedan po jedan. Tiger I: [tiger-i-e](../assets/models/tank/tiger-i-e/README.md), 209 KB. Panther: [panther-a-2](../assets/models/tank/panther-a-2/README.md), 167 KB. Kübelwagen s krovom: [kubelwagen-2](../assets/models/vehicle/car/kubelwagen-2/README.md), 94 KB, nije lakši od FBX-a (141 KB), ali je drugačiji (vlasnik).
-  - Ne uvozi se (vlasnik): ostali modeli tipova koje imamo, posleratni (T-72, Centurion), piloti, sovjetski mitraljez i stanica.
-- [x] Gotovo kad: Tiger I, Panther i Kübelwagen imaju lakši model ili su odbijeni sa razlogom.
+- Ne uvozi se (vlasnik): ostali modeli tipova koje imamo, posleratni (T-72, Centurion) i piloti.
+- [ ] Claude, prvi korak za sve modele iz dve stavke ispod: decimacija STL-a u pymeshlab-u (quadric edge collapse, `preservenormal`, `preservetopology`, `planarquadric`, `qualitythr .5`), binarnom pretragom od 10x, sa snimcima pre i posle. Vlasnikovi već smanjeni Marhayta sklopovi podnose još 2,5x, a 5x kvari točkove.
+- [ ] Claude: lakše zamene, uvezene pored starog modela, koji se briše tek kad ga vlasnik uporedi u katalogu: SU-100 (23.199) iz SU-100+(2), Toldi (15.753) iz `1-100_toldi`, Semovente M42 (14.998) iz McTrK; Lancia 1ZM (9.400) iz Wargame3D `lancia-9000.stl`, već smanjenog (vlasnik poredi, iako nije lakša). Marhayta 231 (14.454) je teži od našeg Sd.Kfz. 231 (4.958) i nije uvezen.
+- [ ] Claude: uvoz tipova koji nedostaju: mitraljezi Maxim: sovjetski M1910 na točkovima (`Maxim gun.stl`, na 2,5x izgleda isto) ili model 1:5 i nemački MG 08 (`Maxim_MG8_Machine_GUN`, sa teksturama); peron sa nadstrešnicom (`Станция`) ako odgovara železnici iz 1940-ih. Preostali Marhayta modeli bez odluke: Sd.Kfz. 250/1, 250/11, 250/9 Alte i 251/16 Flammpanzerwagen.
+- [ ] Gotovo kad: folder više nema nerazrešenih modela.
 
 <a id="en-03"></a>
 ### EN-03 · Brže učitavanje 3D scena

@@ -1728,12 +1728,6 @@
     "source": "https://en.wikipedia.org/wiki/Schwerer_Panzersp%C3%A4hwagen",
     "note": "Infookvir Wikipedije važi za ceo niz, i šestotočkaše; oklop je iz teksta o 232, a od jula 1942. bio je do 30 mm. Upotreba u Jugoslaviji: [BK 0470](https://bandenkampf.blogspot.com/2020/06/bk0470.html)."
   },
-  "sdkfz-263-8rad": {
-    "name": "Sd.Kfz. 263 (8-Rad)",
-    "description": "Nemačka osmotočkaška oklopna komandna kola sa radio-opremom; njihova upotreba na jugoslovenskom ratištu nije potvrđena.",
-    "group": "vehicle",
-    "source": "https://en.wikipedia.org/wiki/Schwerer_Panzersp%C3%A4hwagen"
-  },
   "ba-20": {
     "name": "BA-20",
     "description": "Sovjetska oklopna kola sa mitraljezom; jedna zaplenjena na Istočnom frontu bila su 1942. kod SS divizije Prinz Eugen u Jugoslaviji, a početkom 1943. su u operaciji Weiss pala niz zaleđenu padinu u Bosni i Hercegovini.",
@@ -1869,7 +1863,7 @@
   },
   "jagdpanzer-iv-l70": {
     "name": "Jagdpanzer IV/70",
-    "description": "Nemački lovac tenkova sa dugim topom 7,5 cm L/70; korišćen u Mađarskoj 1945, a u Jugoslaviji nije potvrđen.",
+    "description": "Nemački lovac tenkova sa dugim topom 7,5 cm L/70, rana izvedba IV/70 (V); korišćen u Mađarskoj 1945, a u Jugoslaviji nije potvrđen.",
     "group": "tank",
     "structure": "tank",
     "source": "https://en.wikipedia.org/wiki/Jagdpanzer_IV",
@@ -2015,5 +2009,84 @@
   "narrow-flatcar": {
     "name": "Niska platforma",
     "description": "Niska otvorena platforma uskotračne pruge sa drvenim stranicama, na dva obrtna postolja."
+  },
+  "sdkfz-263-8rad": {
+    "name": "Sd.Kfz. 263 (8-Rad)",
+    "description": "Nemačka osmotočkaška oklopna komandna kola sa ramnom antenom; upotreba na jugoslovenskom ratištu nije potvrđena.",
+    "group": "vehicle",
+    "source": "https://en.wikipedia.org/wiki/Schwerer_Panzersp%C3%A4hwagen"
+  },
+  "sdkfz-234-3": {
+    "name": "Sd.Kfz. 234/3",
+    "description": "Nemački osmotočkaš sa kratkim topom 7,5 cm (Stummel); upotreba na jugoslovenskom ratištu nije potvrđena.",
+    "group": "vehicle",
+    "source": "https://en.wikipedia.org/wiki/Sd.Kfz._234",
+    "armament": "7,5 cm KwK 51 L/24"
+  },
+  "sdkfz-234-4": {
+    "name": "Sd.Kfz. 234/4",
+    "description": "Nemački osmotočkaš sa protivtenkovskim topom 7,5 cm PaK 40; upotreba na jugoslovenskom ratištu nije potvrđena.",
+    "group": "vehicle",
+    "source": "https://en.wikipedia.org/wiki/Sd.Kfz._234",
+    "armament": "7,5 cm PaK 40"
+  },
+  "sdkfz-247": {
+    "name": "Sd.Kfz. 247 Ausf. B",
+    "description": "Nemačka četvorotočkaška oklopna komandna kola; upotreba na jugoslovenskom ratištu nije potvrđena.",
+    "group": "vehicle",
+    "source": "https://en.wikipedia.org/wiki/Sd.Kfz._247"
+  },
+  "steyr-adgz": {
+    "name": "Steyr ADGZ",
+    "description": "Austrijski osmotočkaš koji su Nemci koristili, između ostalog u policijskim jedinicama na Balkanu.",
+    "group": "vehicle",
+    "source": "https://en.wikipedia.org/wiki/ADGZ",
+    "armament": "2 cm KwK 35 L/45, 3 MG 34"
+  },
+  "sdkfz-250-7": {
+    "name": "Sd.Kfz. 250/7",
+    "description": "Nemački laki polugusenični nosač minobacača 8 cm; ova verzija na jugoslovenskom ratištu nije potvrđena.",
+    "group": "vehicle",
+    "source": "https://en.wikipedia.org/wiki/Sd.Kfz._250",
+    "armament": "8 cm Granatwerfer 34"
+  },
+  "sdkfz-251-1-a": {
+    "name": "Sd.Kfz. 251/1 Ausf. A",
+    "description": "Nemački polugusenični transporter rane izvedbe; 251/1 učnog puka 901 bio je u Bosni u decembru 1943.",
+    "group": "vehicle",
+    "source": "https://en.wikipedia.org/wiki/Sd.Kfz._251",
+    "armament": "MG 34"
+  },
+  "sdkfz-251-1-stuka": {
+    "name": "Sd.Kfz. 251/1 Stuka zu Fuß",
+    "description": "Nemački polugusenični transporter sa okvirima za rakete od 28 i 32 cm; ova verzija na jugoslovenskom ratištu nije potvrđena.",
+    "group": "vehicle",
+    "source": "https://en.wikipedia.org/wiki/Sd.Kfz._251",
+    "armament": "28/32 cm Wurfkörper, MG 34"
+  },
+  "sdkfz-251-8": {
+    "name": "Sd.Kfz. 251/8 sanitetski",
+    "description": "Nemački polugusenični sanitetski transporter; ova verzija na jugoslovenskom ratištu nije potvrđena.",
+    "group": "vehicle",
+    "source": "https://en.wikipedia.org/wiki/Sd.Kfz._251"
+  },
+  "sdkfz-251-17": {
+    "name": "Sd.Kfz. 251/17",
+    "description": "Nemački polugusenični transporter sa protivavionskim topom 2 cm Flak 38; ova verzija na jugoslovenskom ratištu nije potvrđena.",
+    "group": "vehicle",
+    "source": "https://en.wikipedia.org/wiki/Sd.Kfz._251",
+    "armament": "2 cm Flak 38"
+  },
+  "sdkfz-252": {
+    "name": "Sd.Kfz. 252",
+    "description": "Nemački laki polugusenični nosač municije za jurišne topove; upotreba na jugoslovenskom ratištu nije potvrđena.",
+    "group": "vehicle",
+    "source": "https://en.wikipedia.org/wiki/Sd.Kfz._252"
+  },
+  "sdkfz-253": {
+    "name": "Sd.Kfz. 253",
+    "description": "Nemački laki polugusenični osmatrački transporter artiljerije; upotreba na jugoslovenskom ratištu nije potvrđena.",
+    "group": "vehicle",
+    "source": "https://en.wikipedia.org/wiki/Sd.Kfz._253"
   }
 }

@@ -143,8 +143,42 @@ MARKINGS = {
     'assets/models/vehicle/armored-car/sdkfz-232-8rad/model.glb': {'marks': [
         ('cross', (4, 15, 30), (0, 0, -1), 2.4), ('cross', (4, 15, -30), (0, 0, 1), 2.4),
     ]},
+    # the Marhayta print STLs (Telegram), length along z: the cross on each side of the hull, at its middle
     'assets/models/vehicle/armored-car/sdkfz-263-8rad/model.glb': {'marks': [
-        ('cross', (4, 15, 30), (0, 0, -1), 2.4), ('cross', (4, 15, -30), (0, 0, 1), 2.4),
+        ('cross', (36.0, 21.3, 0), (-1, 0, 0), 5.5), ('cross', (-36.0, 21.3, 0), (1, 0, 0), 5.5),
+    ]},
+    'assets/models/vehicle/armored-car/sdkfz-234-3/model.glb': {'marks': [
+        ('cross', (36.9, 17.3, 0), (-1, 0, 0), 5.7), ('cross', (-36.9, 17.3, 0), (1, 0, 0), 5.7),
+    ]},
+    'assets/models/vehicle/armored-car/sdkfz-234-4/model.glb': {'marks': [
+        ('cross', (36.9, 19.2, 0), (-1, 0, 0), 5.7), ('cross', (-36.9, 19.2, 0), (1, 0, 0), 5.7),
+    ]},
+    'assets/models/vehicle/armored-car/sdkfz-247/model.glb': {'marks': [
+        ('cross', (33.8, 14.8, 0), (-1, 0, 0), 5.1), ('cross', (-33.8, 14.8, 0), (1, 0, 0), 5.1),
+    ]},
+    'assets/models/vehicle/armored-car/steyr-adgz/model.glb': {'marks': [
+        ('cross', (35.5, 26, 8), (-1, 0, 0), 5.2), ('cross', (-35.5, 26, 8), (1, 0, 0), 5.2),
+    ]},
+    'assets/models/vehicle/armored-car/sdkfz-250-7/model.glb': {'marks': [
+        ('cross', (35.6, 14.9, 0), (-1, 0, 0), 6.0), ('cross', (-35.6, 14.9, 0), (1, 0, 0), 6.0),
+    ]},
+    'assets/models/vehicle/armored-car/sdkfz-251-1-a/model.glb': {'marks': [
+        ('cross', (34.3, 15.6, 0), (-1, 0, 0), 5.8), ('cross', (-34.3, 15.6, 0), (1, 0, 0), 5.8),
+    ]},
+    'assets/models/vehicle/armored-car/sdkfz-251-1-stuka/model.glb': {'marks': [
+        ('cross', (42.8, 15.6, 0), (-1, 0, 0), 5.7), ('cross', (-42.8, 15.6, 0), (1, 0, 0), 5.7),
+    ]},
+    'assets/models/vehicle/armored-car/sdkfz-251-8/model.glb': {'marks': [
+        ('cross', (36.6, 14.9, 0), (-1, 0, 0), 5.3), ('cross', (-36.6, 14.9, 0), (1, 0, 0), 5.3),
+    ]},
+    'assets/models/vehicle/armored-car/sdkfz-251-17/model.glb': {'marks': [
+        ('cross', (34.9, 18.4, 0), (-1, 0, 0), 5.7), ('cross', (-34.9, 18.4, 0), (1, 0, 0), 5.7),
+    ]},
+    'assets/models/vehicle/armored-car/sdkfz-252/model.glb': {'marks': [
+        ('cross', (32.7, 12.2, 0), (-1, 0, 0), 5.2), ('cross', (-32.7, 12.2, 0), (1, 0, 0), 5.2),
+    ]},
+    'assets/models/vehicle/armored-car/sdkfz-253/model.glb': {'marks': [
+        ('cross', (35.6, 12.2, 0), (-1, 0, 0), 5.2), ('cross', (-35.6, 12.2, 0), (1, 0, 0), 5.2),
     ]},
     # the Sd.Kfz. 233 from SketchUp, with its nose along −z: the cross on each sloped upper side plate, behind the middle
     'assets/models/vehicle/armored-car/sdkfz-233-lowpoly/model.glb': {'marks': [

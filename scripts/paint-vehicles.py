@@ -674,6 +674,19 @@ GLB_COLOURS = {
     # the brown and ochre patches: its tracks steel, the tyres of its road wheels rubber
     'assets/models/tank/toldi/model.glb': {'paint': from_afar(HUNGARIAN_GREEN), 'track': TRACK, 'tyre': RUBBER,
                                            'gun': from_afar(HUNGARIAN_GREEN)},
+    # the Marhayta print STLs (Telegram): German ones in Dunkelgrau, Toldi II in the Hungarian green, tracks steel, tyres rubber
+    'assets/models/vehicle/armored-car/sdkfz-263-8rad/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'tyre': RUBBER, 'gun': from_afar(GREY)},
+    'assets/models/vehicle/armored-car/sdkfz-234-3/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'tyre': RUBBER, 'gun': from_afar(GREY)},
+    'assets/models/vehicle/armored-car/sdkfz-234-4/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'tyre': RUBBER, 'gun': from_afar(GREY)},
+    'assets/models/vehicle/armored-car/sdkfz-247/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'tyre': RUBBER, 'gun': from_afar(GREY)},
+    'assets/models/vehicle/armored-car/steyr-adgz/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'tyre': RUBBER, 'gun': from_afar(GREY)},
+    'assets/models/vehicle/armored-car/sdkfz-250-7/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'tyre': RUBBER, 'gun': from_afar(GREY)},
+    'assets/models/vehicle/armored-car/sdkfz-251-1-a/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'tyre': RUBBER, 'gun': from_afar(GREY)},
+    'assets/models/vehicle/armored-car/sdkfz-251-1-stuka/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'tyre': RUBBER, 'gun': from_afar(GREY)},
+    'assets/models/vehicle/armored-car/sdkfz-251-8/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'tyre': RUBBER, 'gun': from_afar(GREY)},
+    'assets/models/vehicle/armored-car/sdkfz-251-17/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'tyre': RUBBER, 'gun': from_afar(GREY)},
+    'assets/models/vehicle/armored-car/sdkfz-252/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'tyre': RUBBER, 'gun': from_afar(GREY)},
+    'assets/models/vehicle/armored-car/sdkfz-253/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'tyre': RUBBER, 'gun': from_afar(GREY)},
     # the Hungarian Zrínyi II assault gun of 1943–44 from a print STL, in the same green base: its tracks with their
     # wheels steel, its 10.5 cm howitzer painted as the hull, as the part of the STL taken for it also holds pieces of
     # the mantlet (owner)
@@ -743,8 +756,6 @@ GLB_COLOURS = {
     # middle, and the white low along its sides, its running gear, in steel
     'assets/models/tank/panzer-i-ausf-a/model.glb': {'material': from_afar(GREY), 'material_0': from_afar(GREY),
                                                      'Pz.Kpfw.I_Ausf': TRACK},
-    'assets/models/vehicle/armored-car/sdkfz-263-8rad/model.glb': {'paint': from_afar(GREY), 'tyre': RUBBER,
-                                                                   'gun': from_afar(GREY)},
     # the Panzer II in its author's near black, its hull, turret and boxes in Dunkelgrau, its tracks in steel; its guns
     # and wheels stay black, and the cross on its turret white
     'assets/models/tank/panzer-ii/model.glb': {'Material.001': from_afar(GREY), 'Material.002': from_afar(GREY),
