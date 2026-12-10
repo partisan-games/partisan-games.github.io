@@ -27,6 +27,10 @@ export const guns = {
     angle: Math.PI, fitVisible: true, mergeStill: true } },
   // the Soviet 50 mm company mortar, a print STL in millimetres whose barrel, 0.78 m, gives its scale; it fires
   // towards +z of its file
+  // the Soviet Maxim M1910 on its Sokolov wheeled mount with shield, from a print STL with its barrel along -z; the
+  // gun, 1.107 m long, gives its size
+  'maxim-1910': { name: 'Maxim M1910', model: { file: 'weapon/cannon/maxim-1910/model.glb', size: .746, fitVisible: true,
+    mergeStill: true } },
   'rm-38': { name: '50 mm minobacač RM-38', model: { file: 'weapon/mortar-rm-38/model.glb', scale: .047, angle: Math.PI,
     mergeStill: true } },
   // the Italian 65 mm mountain gun of 1913, the infantry gun of Italian divisions, from a print STL at 1:56,

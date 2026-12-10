@@ -5349,6 +5349,13 @@
          "folders": []
         },
         {
+         "name": "maxim-1910",
+         "files": [
+          ["model.glb",0.0]
+         ],
+         "folders": []
+        },
+        {
          "name": "skoda-149",
          "files": [
           ["model.glb",0.2]

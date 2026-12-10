@@ -629,7 +629,7 @@ GLB_COLOURS = {
     'assets/models/vehicle/armored-car/sdkfz-250-9/model.glb': {'paint': from_afar(GREY), 'gun': from_afar(GREY), 'tyre': RUBBER, 'track': TRACK},
     'assets/models/vehicle/truck/opel-maultier/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'tyre': RUBBER},
     'assets/models/vehicle/truck/polski-fiat-621/model.glb': {'paint': from_afar(GREY), 'tyre': RUBBER},
-    'assets/models/tank/su-100/model.glb': {'paint': from_afar(GREEN_4BO), 'gun': from_afar(GREEN_4BO), 'track': TRACK},
+    'assets/models/tank/su-100/model.glb': {'paint': from_afar(GREEN_4BO), 'gun': from_afar(GREEN_4BO), 'track': from_afar(GREEN_4BO)},
     'assets/models/tank/l6-40/model.glb': {'paint': from_afar(ITALIAN_GREY_GREEN), 'track': TRACK, 'gun': from_afar(ITALIAN_GREY_GREEN)},
     'assets/models/tank/nimrod/model.glb': {'paint': from_afar(HUNGARIAN_GREEN), 'gun': from_afar(HUNGARIAN_GREEN), 'track': TRACK},
     'assets/models/tank/m5a1-stuart/model.glb': {'paint': from_afar(OLIVE_DRAB), 'gun': from_afar(OLIVE_DRAB), 'track': TRACK},
@@ -774,6 +774,7 @@ GLB_COLOURS = {
     # Soviet 50 mm company mortar in 4BO; both one material, as their print STLs are not closed for cutting out the tyres
     'assets/models/weapon/cannon/lefh-18-40/model.glb': {'paint': from_afar(GREY)},
     'assets/models/weapon/mortar-rm-38/model.glb': {'paint': from_afar(GREEN_4BO)},
+    'assets/models/weapon/cannon/maxim-1910/model.glb': {'paint': from_afar(GREEN_4BO), 'gun': from_afar(GREEN_4BO), 'track': from_afar(GREEN_4BO)},
     'assets/models/vehicle/truck/katyusha/model.glb': {'paint': from_afar(GREEN_4BO), 'tyre': RUBBER},
     # the He 111 from SketchUp in its author's colours, which its export wrote as linear: its propellers dark green, its
     # small fittings pale blue-grey

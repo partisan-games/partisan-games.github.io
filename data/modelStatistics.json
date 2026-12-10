@@ -2088,5 +2088,12 @@
     "description": "Nemački laki polugusenični osmatrački transporter artiljerije; upotreba na jugoslovenskom ratištu nije potvrđena.",
     "group": "vehicle",
     "source": "https://en.wikipedia.org/wiki/Sd.Kfz._253"
+  },
+  "maxim-1910": {
+    "name": "Maxim M1910",
+    "description": "Sovjetski teški mitraljez 7,62 mm na Sokolovljevom postolju sa točkovima i štitom.",
+    "group": "gun",
+    "caliberMm": 7.62,
+    "source": "https://en.wikipedia.org/wiki/PM_M1910"
   }
 }

@@ -24,6 +24,9 @@ skin = pieces.skin
 REACH, RAYS = .08, 64
 # how dark a corner that sees no sky is, of its paint: a corner never goes black, as light comes back from the ground
 DEEPEST = .35
+# how many tones of shade a corner can take: Draco packs few tones far tighter (a 96 KB car grew to 167 KB with every
+# tone, to 116 KB with eight), and eight still read as soft shadow
+TONES = 8
 # the name the baked colours carry, to tell them from colours a model came with
 NAME = 'occlusion'
 
@@ -132,7 +135,7 @@ def baked(gltf, binary, moving=()):
             if other != group:
                 continue
             sky = open_sky(points, normals, corners, edges1, edges2, rays, reach)
-            shade = DEEPEST + (1 - DEEPEST) * sky
+            shade = DEEPEST + (1 - DEEPEST) * np.round(sky * (TONES - 1)) / (TONES - 1)
             data = np.repeat(np.round(shade * 255).astype(np.uint8)[:, None], 3, 1).tobytes()
             binary, primitive['attributes']['COLOR_0'] = pieces.appended(gltf, binary, data, {
                 'name': NAME, 'componentType': 5121, 'normalized': True, 'count': len(points), 'type': 'VEC3'}, 34962)
