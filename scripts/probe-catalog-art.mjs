@@ -13,7 +13,7 @@ async function readCatalog(page) {
   return page.evaluate(async() => {
     const { default: kinds } = await import('/catalog/stories/index.js')
     return kinds.flatMap(kind => kind.stories.flatMap(story => (story.looks ?? [null]).map(look => ({
-      path: [kind.id, story.id, look?.id].filter(Boolean).join('/'), name: story.name, game: story.game,
+      path: [kind.id, story.id, look?.id].filter(Boolean).join('/'), name: story.name,
       dimension: story.stage ? '3d' : '2d', sided: 'way' in story,
     }))))
   })

@@ -13,3 +13,7 @@ Pregled u katalogu i kroz igranje radi vlasnik.
 ## Bez oznaka
 
 Tenk je bez oznaka (vlasnik). Krst na boku je skinut iz [atlasa oklopa](../../../images/textures/vehicles/renault-ft-plates.webp) dopunom iz okolnih piksela; [izvor bez oznake](plates-unmarked.webp) je isti atlas. [Sloj krsta](markings-layer.png) i [njegovi parametri](markings.json) ostaju kao zapis ranijeg izvoza.
+
+## Bez teksture
+
+U katalogu bez teksture trup je u francuskoj tamnozelenoj, posvetljenoj kao iz daljine, gusenice u čeliku gusenica, a točkovi i vešanje, koji uzimaju tamnu čeličnu polovinu slike, za nijansu svetliji ([boje](../../../../core3d/actor/derived/RenaultTracks.js), po [standardu za vozilo viđeno bez slike](../../../../docs/OBRADA-3D.md#model-sa-slikom-viđen-bez-nje)). Vrednost te zelene nije sačuvana ([prodavac boja za maketare](https://www.zinnfigur.com/en/Paints-Tools/Painting-sets/AFV-Tanks/France/Early-WW2-French-Army-Paint-Set.html) samo navodi da je FT nosio tamnozelenu), pa je procena prema tamnozelenim bojama tog doba u [paint-vehicles.py](../../../../scripts/paint-vehicles.py). Materijali su mat kao kod Hotchkissa (hrapavost 0,9, gusenice 0,86 i malo metala), ne Lambertovi iz učitavača. Ploče oklopa idu sa slikom.

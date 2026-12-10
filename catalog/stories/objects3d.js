@@ -1,4 +1,3 @@
-import { gameTitles } from '/games.js'
 import { Group } from 'three'
 import Stage3D from '../Stage3D.js'
 import modelStatistics from '/data/modelStatistics.json' with { type: 'json' }
@@ -7,7 +6,9 @@ import { playerControls } from '../playerControls.js'
 import * as flyingFortressModule from '/core3d/aircraft/derived/FlyingFortress.js'
 import * as liberatorModule from '/core3d/aircraft/derived/Liberator.js'
 import * as mitchellModule from '/core3d/aircraft/derived/Mitchell.js'
-import { do17NdhLooks } from '/core3d/actor/aircraft/bomberLooks.js'
+import { do17Looks } from '/core3d/actor/aircraft/bomberLooks.js'
+import { armiesOf, layMarkings } from '/core3d/markings.js'
+import { accessory } from '/core3d/actor/characters/accessories.js'
 import * as spitfireModule from '/core3d/aircraft/derived/Spitfire.js'
 import * as messerschmittModule from '/core3d/aircraft/derived/Messerschmitt.js'
 import { inCatalog } from '../outOfWar.js'
@@ -188,33 +189,37 @@ const gunTower = model => async stage => {
  * The bombers of the pool, the dive and fast ones too, and the transport, which the catalogue compares with bombers, not
  * fighters.
  */
-/** The games that fly a plane of the pool. */
-const pooledGames = { 'bf-109-e3': 'ostrelj', 'bf-109-lowpoly': 'ratweek' }
-
-/** The markings a plane of the pool can carry besides its own, and what paints them on. */
+/** The looks a plane of the pool can wear besides its own, as other markings or pixel art, and what puts them on. */
 const pooledLooks = {
-  'do-17': { looks: [{ id: 'luftwaffe', name: 'Luftwaffe', value: false }, { id: 'ndh', name: 'NDH', value: true }],
-    paint: do17NdhLooks },
+  'do-17': { looks: [{ id: 'pixel-art', name: 'Pixel art', value: true }, { id: 'original', name: 'Osnovna', value: false }],
+    paint: do17Looks },
 }
+
+/** The names the catalogue gives the markings of each army, as add-ons. */
+const armyNames = { luftwaffe: 'Nemačke oznake', ndh: 'Oznake NDH', partisans: 'Partizanske oznake' }
+
+/** The markings of each army a model of `file` can wear, as the add-ons of its story. */
+const markingsOf = file => armiesOf(file).length ? { accessories: armiesOf(file).map(army =>
+  accessory(army, armyNames[army], [], mesh => layMarkings(mesh, file, army), 'markings')) } : {}
 
 const pooledBombers = new Set(['ju-88', 'b-25-lowpoly', 'he-111', 'he-111-b', 'ju-87-lowpoly', 'he-70', 'do-17', 'c-47'])
 
 export const aircraft = [
-  { id: 'bombarder-b-17-3d', name: 'B-17 Flying Fortress', game: gameTitles('ratweek'), block: warplaneModule, stage: Stage3D,
+  { id: 'bombarder-b-17-3d', name: 'B-17 Flying Fortress', block: warplaneModule, stage: Stage3D,
     create: bomber(flyingFortressModule) },
-  { id: 'bombarder-b-24-3d', name: 'B-24 Liberator', game: gameTitles('ratweek'), block: warplaneModule, stage: Stage3D,
+  { id: 'bombarder-b-24-3d', name: 'B-24 Liberator', block: warplaneModule, stage: Stage3D,
     looks: liberatorModule.looks, create: bomber(liberatorModule, liberatorModule.paint) },
-  { id: 'bombarder-b-25-3d', name: 'B-25 Mitchell', game: gameTitles('ratweek'), block: warplaneModule, stage: Stage3D,
+  { id: 'bombarder-b-25-3d', name: 'B-25 Mitchell', block: warplaneModule, stage: Stage3D,
     looks: mitchellModule.looks, create: bomber(mitchellModule, mitchellModule.paint) },
   { id: 'lovac-bf-109-3d', name: 'Bf 109',
-    game: 'Zajednička biblioteka', block: interceptorModule, stage: Stage3D,
+    block: interceptorModule, stage: Stage3D,
     create: fighter(messerschmittModule) },
-  { id: 'lovac-spitfire-3d', name: 'Spitfire', game: 'Zajednička biblioteka', block: interceptorModule,
+  { id: 'lovac-spitfire-3d', name: 'Spitfire', block: interceptorModule,
     stage: Stage3D, create: fighter(spitfireModule) },
   // the planes of the pool, for games to fly (owner, 2026-12-03)
   ...Object.entries(aircraftPool).filter(inCatalog).map(([id, plane]) => ({ id: `${id}-3d`, name: plane.name,
-    game: pooledGames[id] ? gameTitles(pooledGames[id]) : 'Zajednička biblioteka',
     block: interceptorModule, stage: Stage3D, looks: pooledLooks[id]?.looks, create: fighter(plane, pooledLooks[id]?.paint),
+    ...markingsOf(plane.models[0].file),
     bomber: pooledBombers.has(id) })),
 ]
 
@@ -258,10 +263,10 @@ const germanGun = async(stage, _way, crewShown) => {
 
 export const artillery = [
   // one gun, the Partisans' in Jablanica and the Germans' in the siege of Kraljevo: its German crew is another actor
-  { id: 'poljski-top-3d', name: 'Poljski top', game: gameTitles('jablanica', 'kraljevo'), block: cannonModule, stage: Stage3D,
+  { id: 'poljski-top-3d', name: 'Poljski top', block: cannonModule, stage: Stage3D,
     intro: modelStatistics['field-gun-75'].description, looks: fieldGunLooks,
     create: (stage, way, crew) => crew === 'german' ? germanGun(stage, way, true) : fieldGun(stage, way, crew) },
-  { id: 'minobacac-81-3d', name: 'Italijanski minobacač', game: gameTitles('jablanica'), intro: modelStatistics['mortar-81'].description,
+  { id: 'minobacac-81-3d', name: 'Italijanski minobacač', intro: modelStatistics['mortar-81'].description,
     block: mortarModule, stage: Stage3D, looks: crewLooks, create: async(stage, _way, crewShown) => {
       await requestModels(mortarModule.models, { parallelAnimations: true })
       const block = new mortarModule.default()
@@ -273,8 +278,8 @@ export const artillery = [
 ]
 
 export const towers = [
-  { id: 'kula-3d', name: 'Topovska kula', game: gameTitles('ratweek'), block: towerModule, stage: Stage3D, create: gunTower(towerModel),
+  { id: 'kula-3d', name: 'Topovska kula', block: towerModule, stage: Stage3D, create: gunTower(towerModel),
     catalogGroup: ['Scenografija', 'Građevine'] },
-  { id: 'kula-lowpoly-3d', name: 'Topovska kula lowpoly', game: 'Zajednička biblioteka', block: towerModule, stage: Stage3D, create: gunTower(towerLowpolyModel),
+  { id: 'kula-lowpoly-3d', name: 'Topovska kula lowpoly', block: towerModule, stage: Stage3D, create: gunTower(towerLowpolyModel),
     catalogGroup: ['Scenografija', 'Građevine'] },
 ]

@@ -5,7 +5,7 @@ import FallingBomb, { fallingBomb } from '../projectiles/FallingBomb.js'
 import Missile, { missile } from '../projectiles/Missile.js'
 import { bombPull } from '../projectiles/Bomb.js'
 import { toughness } from '../../durability.js'
-import { mayEnter, staticState, touchdown } from './planeStates.js'
+import { mayEnter, stillOnGround, touchdown } from './planeStates.js'
 
 /**
  * Measured from the earlier warplane, which flew on into the screen while the world came at it: its `speed` in
@@ -35,7 +35,7 @@ const plainPerformance = { speed: 1, ...toughness('bomber'), firepower: 1, bombR
 const states = {
   idle: {},
   move: {},
-  static: staticState,
+  still: stillOnGround,
   land: {},
   attack: { update: plane => plane.dropBomb() },
   dead: {},
@@ -50,10 +50,10 @@ const states = {
  */
 export default class Warplane extends Body {
   constructor({ clock, limit = 50, height = warplane.height, groundAt = () => 0, targets = [],
-    size = { length: 6, height: 2, width: 6 }, launchHeight = -size.height * .33, performance = {}, ordnance: weapon = ordnance.bomb, ...rest } = {}) {
+    size = { length: 6, height: 2, width: 6 }, launchHeight = -size.height * .33, restHeight = size.height * 2 / 3, restPitch = 0, performance = {}, ordnance: weapon = ordnance.bomb, ...rest } = {}) {
     const model = { ...plainPerformance, ...performance }
     super({ size, health: model.health, bulletShare: model.bulletShare, y: height, yaw: Math.PI / 2, initial: 'move', ...rest, states })
-    Object.assign(this, { limit, targets, groundAt, launchHeight, ordnance: weapon, performance: model, speed: warplane.speed * model.speed })
+    Object.assign(this, { limit, targets, groundAt, launchHeight, restHeight, restPitch, ordnance: weapon, performance: model, speed: warplane.speed * model.speed })
     this.heights = { min: height / 2, max: height * 2 }
     this.velocity = { x: 0, y: 0 }
     this.roll = 0
@@ -64,7 +64,7 @@ export default class Warplane extends Body {
   }
 
   get airborne() {
-    return this.y > this.groundAt(this.x, this.z) + this.size.height * 2 / 3
+    return this.y > this.groundAt(this.x, this.z) + this.restHeight
   }
 
   /** Landing or shot down, it does not take off again; a landing plane can still be shot down. */
@@ -126,10 +126,13 @@ export default class Warplane extends Body {
     if (this.dead || this.landing) {
       this.velocity.x = this.velocity.y = 0
       if (this.airborne) {
-        this.y = Math.max(this.groundAt(this.x, this.z) + this.size.height * 2 / 3, this.y - this.speed * warplane.sink * dt)
+        this.y = Math.max(this.groundAt(this.x, this.z) + this.restHeight, this.y - this.speed * warplane.sink * dt)
         if (this.dead) this.roll -= warplane.crashRoll * dt
-      } else this.speed = Math.max(0, this.speed - touchdown.brake * dt)
-    } else if (this.state !== 'static') {
+      } else {
+        this.speed = Math.max(0, this.speed - touchdown.brake * dt)
+        this.pitch = this.restPitch
+      }
+    } else if (this.state !== 'still') {
       const { across } = this.steering, held = across > 0 ? this.x >= this.limit : across < 0 && this.x <= -this.limit
       // at its limit it levels its wings
       const lean = held ? 0 : -across * warplane.maxRoll

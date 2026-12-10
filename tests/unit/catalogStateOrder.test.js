@@ -8,8 +8,8 @@ test('every block lists its states in the standard order, a variant after its st
     'attack', 'hit', 'dead', 'run', 'kneel']),
   ['idle', 'walk', 'run', 'crouch', 'kneel', 'standUp', 'attack', 'crouchAttack', 'hit', 'crouchHit', 'dead', 'crouchDead'])
   assert.deepEqual(inStandardOrder(['idle', 'drive', 'commanderHit', 'attack', 'dead']), ['idle', 'drive', 'attack', 'commanderHit', 'dead'])
-  assert.deepEqual(inStandardOrder(['idle', 'move', 'attack', 'land', 'dead', 'static', 'wreck']),
-    ['idle', 'move', 'static', 'land', 'attack', 'dead', 'wreck'])
+  assert.deepEqual(inStandardOrder(['idle', 'move', 'attack', 'land', 'dead', 'still', 'wreck']),
+    ['idle', 'move', 'still', 'land', 'attack', 'dead', 'wreck'])
 })
 
 test('a name of the block\'s own stands before the hit, in the block\'s order', () => {

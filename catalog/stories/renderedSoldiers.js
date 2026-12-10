@@ -27,15 +27,13 @@ const drawn = (folder, uniform, firearm, muzzle) => ({
   },
 })
 
-const game = 'Proba — 2D iz 3D modela'
-
 /** A story of the soldier of `art`, whose shots leave from his muzzle, in metres ahead of and above his middle. */
 const story = (id, name, art) => {
   const { x, y } = art.clips.attack.muzzle
   const ahead = (x - frame.anchor.x) / frame.pixelsPerMetre
   const { height } = sideSoldierModule.sideSoldiers.germanInfantry.size
   const above = (frame.anchor.y - y) / frame.pixelsPerMetre - height / 2
-  return { id, name, art, game, pxPerMeter: scales.side, way: 1, block: sideSoldierModule,
+  return { id, name, art, pxPerMeter: scales.side, way: 1, block: sideSoldierModule,
     create(stage, way) {
       const infantry = sideSoldierModule.sideSoldiers.germanInfantry
       const kind = { ...infantry, kneel: undefined, weapon: { ...infantry.weapon, ahead: true,

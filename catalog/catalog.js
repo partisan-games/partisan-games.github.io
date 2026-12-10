@@ -201,7 +201,7 @@ export function createCatalog(root, kinds) {
     if (story.secondBand) link.classList.add('catalog-second-band')
     if (story.artViews) parent.insertBefore(link, parent.querySelector(':scope > details'))
     else parent.append(link)
-    entries.push({ link, ancestors, text: normalize([...path, story.name, story.game, ...(story.looks ?? []).map(look => look.name)].join(' ')) })
+    entries.push({ link, ancestors, text: normalize([...path, story.name, ...(story.looks ?? []).map(look => look.name)].join(' ')) })
   }
   // the dimension, its sections and their groups fold, as soldiers' armies; a deeper group, as a view, is a heading
   for (const [key, group] of groups) {

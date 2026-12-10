@@ -1,4 +1,3 @@
-import { gameTitles } from '/games.js'
 import { separateModels } from './catalogEntries.js'
 import { playerControls } from '../playerControls.js'
 import { inputLayouts } from '/core/io/inputLayouts.js'
@@ -51,12 +50,10 @@ const nest = stage => {
   return put(stage, body, new ShoreMachineGunSprite(body, views(stage)))
 }
 
-const game = gameTitles('solta')
-
 export const boats = [
-  { id: 'partizanski-camac', name: 'Partizanski čamac', game, pxPerMeter, block: boatModule, create: boat },
-  { id: 'schnellboot', name: 'Schnellboot S-30', game, pxPerMeter, block: sBoatModule, create: sBoat },
-  { id: 'nemacko-patrolno-plovilo', name: 'Nemačko patrolno plovilo', game, pxPerMeter, block: patrolBoatModule,
+  { id: 'partizanski-camac', name: 'Partizanski čamac', pxPerMeter, block: boatModule, create: boat },
+  { id: 'schnellboot', name: 'Schnellboot S-30', pxPerMeter, block: sBoatModule, create: sBoat },
+  { id: 'nemacko-patrolno-plovilo', name: 'Nemačko patrolno plovilo', pxPerMeter, block: patrolBoatModule,
     modelIds: { 'german-launch': 'nemacki-patrolni-camac', 'german-skiff': 'nemacki-mali-camac',
       'german-patrol-vessel': 'nemacki-patrolni-brod', rboot: 'rboot', mfp: 'mfp', vorpostenboot: 'vorpostenboot' },
     looks: [['german-launch', 'Patrolni čamac'], ['german-skiff', 'Mali čamac'], ['german-patrol-vessel', 'Patrolni brod'],
@@ -70,6 +67,6 @@ export const boats = [
 ].flatMap(story => story.looks ? separateModels(story) : [story])
 
 export const artillery = [
-  { id: 'mitraljesko-gnezdo', name: 'Mitraljesko gnezdo', game, pxPerMeter, block: shoreMachineGunModule, create: nest,
+  { id: 'mitraljesko-gnezdo', name: 'Mitraljesko gnezdo', pxPerMeter, block: shoreMachineGunModule, create: nest,
     intro: 'Nemačko obalsko mitraljesko gnezdo iz igre Šolta, koje puca na čamce.' },
 ]

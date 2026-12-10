@@ -27,7 +27,7 @@ const seen = (view, stories) => stories.map(story => ({ view, ...story }))
 
 /**
  * The kinds of blocks, each with its stories. A story is one block alone on the stage: `create(stage)` puts it there
- * and gives it back; `block` is the module it comes from; `game` is where the world uses it; `stage` is the stage
+ * and gives it back; `block` is the module it comes from; `stage` is the stage
  * class it needs, the 2D one by default, and `pxPerMeter` how large it draws a block in metres: the natural scale of its view, from `scales.js`. Its `subgroup`
  * names its sort within its group, as tanks among vehicles.
  */

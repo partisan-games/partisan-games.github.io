@@ -6,4 +6,9 @@ U katalogu je stavka „Do 17” iz [bazena](../../../../data/ww2Aircraft.json),
 
 Elise su uz vlasnikovo odobrenje [decimirane](../../../../scripts/glb-decimate.py) same (`--only`, `--keep 0 --shading 3 --tolerance .01`, slika najviše .03), sa 1.384 na 660 trouglova; model sada ima 14.782.
 
-U [ndh](ndh/) su slike krila, trupa i repa sa oznakama vazduhoplovstva NDH 1941–1944 umesto nemačkih ([skript](../../../../scripts/do17-ndh-markings.py), [OZNAKE](../../../../docs/OZNAKE.md#ndh-ustaše-i-domobrani)); igra ih menja pri učitavanju ([bomberLooks](../../../../core3d/actor/aircraft/bomberLooks.js)), pa je model isti. U katalogu su varijacija NDH, a u [Rajlovcu](../../../../scenes/rajlovac/Main.js) ih nosi svih 12 Do 17.
+Oznake nisu u slikama modela nego su dodaci ([AR-48](../../../../docs/PLAN.md#ar-48)): nemački krstovi i kukasti krst na repu, šahovnica vazduhoplovstva NDH 1941–1944 ili partizanska zvezda na mestu šahovnice (približno) ([OZNAKE](../../../../docs/OZNAKE.md#ndh-ustaše-i-domobrani)), na mestima upisanim u [markings.json](../../../../data/markings.json), koja su izmerena na starim slikama sa oznakama, pre nego što su one izbrisane. U katalogu su dodaci, a u [Rajlovcu](../../../../scenes/rajlovac/Main.js) svih 12 Do 17 nosi NDH.
+
+Izgled „Pixel art” (folder `pixel-art/`) pravi `python -B scripts/pixel-aircraft.py do-17` iz slika modela, pa važi uz sve oznake; beli delić Line12 ostaje svoj.
+
+Materijal ([paint-vehicles.py](../../../../scripts/paint-vehicles.py), vlasnik): slike su bez sive koju je izvoz stavljao preko njih, delovi su mat, a bez teksture je trup sa krilima, motorima i repom u zelenoj RLM 70/71 iz njegovih slika, a ostali delovi (gume, elise, kapice elisa, okviri stakla, sitni delovi) u srednjoj boji svoje slike. Senke u uglovima daje [glb-bake-occlusion.py](../../../../scripts/glb-bake-occlusion.py), elise (`Cylinder63`, `Cylinder51`) zasebno.
+

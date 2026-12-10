@@ -337,8 +337,10 @@
     "name": "Panhard 178",
     "description": "Francuska oklopna kola, preuzeta u nemačku službu kao P 204(f); 11. policijska oklopna četa ih je od decembra 1943. koristila protiv partizana u Hrvatskoj.",
     "group": "vehicle",
+    "massKg": 8200,
+    "speedKmh": 72,
     "source": "https://www.forum-der-wehrmacht.de/index.php?postID=165250&thread/17524-polizei-panzer-kompanie-11/",
-    "note": "Podaci o sastavu i premeštanju čete prenose se uz navod na Regenberg, Panzerfahrzeuge und Panzereinheiten der OrPo 1936–1945, str. 126–127."
+    "note": "Podaci o sastavu i premeštanju čete prenose se uz navod na Regenberg, Panzerfahrzeuge und Panzereinheiten der OrPo 1936–1945, str. 126–127. [Vikipedija](https://en.wikipedia.org/wiki/Panhard_178): masa 8,2 t, brzina 72 km/h."
   },
   "unidentified-fighter": {
     "name": "Nemački lovac",
@@ -365,12 +367,13 @@
     "name": "Opel Blitz",
     "description": "Nemački kamion; arhivska fotografija iz policijske operacije u Jugoslaviji 1943. beleži verovatni Opel Blitz.",
     "group": "vehicle",
+    "speedKmh": 80,
     "massKg": 5500,
     "unladenMassKg": 2500,
     "structure": "soft",
     "basis": "3.6-36 S, maximum laden weight",
     "source": "https://en.wikipedia.org/wiki/Opel_Blitz",
-    "note": "Arhiv u opisu fotografije iz Jugoslavije 1943. označava kamion na brodu kao Opel Blitz sa znakom pitanja ([Bundesarchiv, Bild 101I-005-0015-30](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-005-0015-30,_Jugoslawien,_Polizeieinsatz,_Truppentransport.jpg)). Infoboks je bez brojeva; mase su iz [zbirke DISG](https://www.disg-ev.de/fahrzeugsammlung/opel-blitz) za 3.6-36 S, a sudar koristi najveću ukupnu masu."
+    "note": "Arhiv u opisu fotografije iz Jugoslavije 1943. označava kamion na brodu kao Opel Blitz sa znakom pitanja ([Bundesarchiv, Bild 101I-005-0015-30](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-005-0015-30,_Jugoslawien,_Polizeieinsatz,_Truppentransport.jpg)). Infoboks je bez brojeva; mase su iz [zbirke DISG](https://www.disg-ev.de/fahrzeugsammlung/opel-blitz) za 3.6-36 S, a sudar koristi najveću ukupnu masu. Brzina 80 km/h na putu je iz iste zbirke DISG."
   },
   "fiat-626": {
     "name": "Fiat 626",
@@ -411,35 +414,38 @@
     "name": "Motociklista, BMW R75 sa prikolicom",
     "description": "Nemački motocikl sa prikolicom; upotreba na jugoslovenskom ratištu nije potvrđena.",
     "group": "vehicle",
+    "speedKmh": 90,
     "massKg": 840,
     "unladenMassKg": 420,
     "powerHp": 26,
     "structure": "soft",
     "basis": "maximum laden weight, including sidecar",
     "source": "https://en.wikipedia.org/wiki/BMW_R75",
-    "note": "[BMW-ov priručnik](https://vintagebmw.org/library_data/Workshop_R75_German.pdf) navodi 420 kg sa prikolicom i 840 kg ukupne mase."
+    "note": "[BMW-ov priručnik](https://vintagebmw.org/library_data/Workshop_R75_German.pdf) navodi 420 kg sa prikolicom i 840 kg ukupne mase. Procena (nema podatka u izvorima): brzina 90 km/h, sporije od BMW R12 solo (110 km/h), jer vuče prikolicu."
   },
   "zundapp-k600": {
     "name": "Zündapp K600 sa dvojicom",
     "description": "Nemački motocikl; upotreba na jugoslovenskom ratištu nije potvrđena.",
     "group": "vehicle",
+    "speedKmh": 110,
     "massKg": 343,
     "unladenMassKg": 193,
     "structure": "soft",
     "basis": "K600 193 kg reference plus two assumed 75 kg riders; load estimate",
-    "note": "Masa sa posadom je procena (193 kg i dva vojnika po 75 kg), ne objavljen podatak. Fotografija iz Splita 1943. označava motocikl kao mogući KS 750, ne K600 ([Bundesarchiv, Bild 101I-049-1553-39](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-049-1553-39,_Jugoslawien,_Split,_Soldat_mit_Motorrad.jpg))."
+    "note": "Masa sa posadom je procena (193 kg i dva vojnika po 75 kg), ne objavljen podatak. Fotografija iz Splita 1943. označava motocikl kao mogući KS 750, ne K600 ([Bundesarchiv, Bild 101I-049-1553-39](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-049-1553-39,_Jugoslawien,_Split,_Soldat_mit_Motorrad.jpg)). Procena (nema podatka u izvorima): brzina 110 km/h kao BMW R12, motocikl iste klase."
   },
   "bmw-r12": {
     "name": "BMW R12 sa dvojicom",
     "description": "Nemački motocikl; fotografisan je u sastavu jedinice „Das Reich” na putu ka invaziji Jugoslavije 1941.",
     "group": "vehicle",
+    "speedKmh": 110,
     "massKg": 840,
     "unladenMassKg": 188,
     "powerHp": 18,
     "structure": "soft",
     "basis": "R12 solo 188 kg; sidecar collision mass uses explicit R75 laden proxy",
     "source": "https://en.wikipedia.org/wiki/BMW_R12_and_R17",
-    "note": "Fotografija jedinice „Das Reich” uoči invazije prikazuje BMW R12; lokacija snimka je Budimpešta, pre ulaska u Jugoslaviju ([izvor fotografije i opis](https://en.topwar.ru/280438-kak-ruhnula-jugoslavija.html)). [Priručnik R12](https://vintagebmw.org/library_data/R12_owners_english_1935.pdf) navodi 188 kg solo; sudar koristi masu R75 kao zamenu."
+    "note": "Fotografija jedinice „Das Reich” uoči invazije prikazuje BMW R12; lokacija snimka je Budimpešta, pre ulaska u Jugoslaviju ([izvor fotografije i opis](https://en.topwar.ru/280438-kak-ruhnula-jugoslavija.html)). [Priručnik R12](https://vintagebmw.org/library_data/R12_owners_english_1935.pdf) navodi 188 kg solo; sudar koristi masu R75 kao zamenu. Brzina je donja granica iz infoboksa (110–120 km/h)."
   },
   "potez": {
     "name": "Potez 25",
@@ -1708,7 +1714,10 @@
     "name": "Sd.Kfz. 250",
     "description": "Nemački laki polugusenični transporter; partizani su koristili zarobljeni primerak naoružan topom PaK 38.",
     "group": "vehicle",
-    "source": "https://tanks-encyclopedia.com/ww2-germany-sdkfz250-mit-5-cm-pak-38/"
+    "massKg": 5800,
+    "speedKmh": 76,
+    "source": "https://tanks-encyclopedia.com/ww2-germany-sdkfz250-mit-5-cm-pak-38/",
+    "note": "[Vikipedija](https://en.wikipedia.org/wiki/Sd.Kfz._250): masa sa teretom 5,8 t, brzina 76 km/h."
   },
   "sdkfz-232-8rad": {
     "name": "Sd.Kfz. 232 (8-Rad)",
@@ -1749,31 +1758,47 @@
     "name": "BA-64",
     "description": "Sovjetska oklopna izviđačka kola; Sovjeti su ih 1944. isporučili partizanima, a koristila ih je i njihova 2. tenkovska brigada.",
     "group": "vehicle",
-    "source": "https://wwiiafterwwii.wordpress.com/2015/11/20/ba-64-armored-car-post-wwii-use/"
+    "massKg": 2400,
+    "speedKmh": 80,
+    "source": "https://wwiiafterwwii.wordpress.com/2015/11/20/ba-64-armored-car-post-wwii-use/",
+    "note": "[Vikipedija](https://en.wikipedia.org/wiki/BA-64): masa 2,4 t, brzina 80 km/h."
   },
   "kettenkrad": {
     "name": "Kettenkrad",
     "description": "Nemački polugusenični motocikl i laki traktor, korišćen kao vozilo Wehrmachta tokom Drugog svetskog rata.",
     "group": "vehicle",
-    "source": "https://www.rand.org/content/dam/rand/pubs/research_reports/RR700/RR718/RAND_RR718.pdf#page=168"
+    "massKg": 1560,
+    "speedKmh": 70,
+    "source": "https://www.rand.org/content/dam/rand/pubs/research_reports/RR700/RR718/RAND_RR718.pdf#page=168",
+    "note": "[Vikipedija](https://en.wikipedia.org/wiki/Kettenkrad): masa 1.560 kg, brzina 70 km/h."
   },
   "kubelwagen": {
     "name": "Kübelwagen",
     "description": "Nemački laki vojni automobil Volkswagen Typ 82, široko korišćen u jedinicama Wehrmachta.",
     "group": "vehicle",
-    "source": "https://www.lexikon-der-wehrmacht.de/Waffen/Fahrzeuge-R.htm"
+    "massKg": 1160,
+    "unladenMassKg": 725,
+    "speedKmh": 80,
+    "source": "https://www.lexikon-der-wehrmacht.de/Waffen/Fahrzeuge-R.htm",
+    "note": "[Vikipedija](https://en.wikipedia.org/wiki/Volkswagen_K%C3%BCbelwagen): prazan 725 kg, najveća ukupna masa 1.160 kg, brzina 80 km/h. Sudar koristi ukupnu masu."
   },
   "schwimmwagen": {
     "name": "Schwimmwagen",
     "description": "Nemački amfibijski automobil Volkswagen Typ 166 za izviđačke i inženjerijske jedinice; konkretna upotreba u Jugoslaviji nije potvrđena.",
     "group": "vehicle",
-    "source": "https://www.lexikon-der-wehrmacht.de/Waffen/Fahrzeuge-R.htm"
+    "massKg": 1345,
+    "speedKmh": 80,
+    "source": "https://www.lexikon-der-wehrmacht.de/Waffen/Fahrzeuge-R.htm",
+    "note": "[Vikipedija](https://en.wikipedia.org/wiki/Schwimmwagen): najveća ukupna masa 1.345 kg, brzina 80 km/h na kopnu."
   },
   "volkswagen-82e": {
     "name": "Volkswagen 82E",
     "description": "Nemački putnički automobil na šasiji Kübelwagena sa karoserijom nalik Beetleu; upotreba u Jugoslaviji nije potvrđena.",
     "group": "vehicle",
-    "source": "https://en.wikipedia.org/wiki/Volkswagen_Beetle"
+    "massKg": 1160,
+    "speedKmh": 80,
+    "source": "https://en.wikipedia.org/wiki/Volkswagen_Beetle",
+    "note": "Procena (nema podatka u izvorima): masa i brzina kao Kübelwagen, na čijem je postolju 82E."
   },
   "willys-mb": {
     "name": "Willys MB",
@@ -1792,37 +1817,56 @@
     "name": "Ford Model A",
     "description": "Putnički automobil američkog proizvođača Ford iz međuratnog perioda; njegova upotreba na jugoslovenskom ratištu nije potvrđena.",
     "group": "vehicle",
-    "source": "https://en.wikipedia.org/wiki/Ford_Model_A_(1927%E2%80%931931)"
+    "massKg": 1027,
+    "speedKmh": 105,
+    "source": "https://en.wikipedia.org/wiki/Ford_Model_A_(1927%E2%80%931931)",
+    "note": "Infoboks: 1.027–1.118 kg prazan, brzina oko 105 km/h; masa je donja granica."
   },
   "ford-model-a-sedan": {
     "name": "Ford A limuzina",
     "description": "Limuzinska karoserijska varijanta američkog automobila Ford Model A; njena upotreba na jugoslovenskom ratištu nije potvrđena.",
     "group": "vehicle",
-    "source": "https://en.wikipedia.org/wiki/Ford_Model_A_(1927%E2%80%931931)"
+    "massKg": 1118,
+    "speedKmh": 105,
+    "source": "https://en.wikipedia.org/wiki/Ford_Model_A_(1927%E2%80%931931)",
+    "note": "Infoboks: 1.027–1.118 kg prazan, brzina oko 105 km/h; limuzina uzima gornju granicu."
   },
   "gaz-aaa": {
     "name": "GAZ-AAA",
     "description": "Sovjetski troosovinski kamion; korišćen je u Crvenoj armiji, ali konkretna isporuka ili upotreba u Jugoslaviji nije potvrđena.",
     "group": "vehicle",
-    "source": "https://en.wikipedia.org/wiki/GAZ-AAA"
+    "massKg": 2390,
+    "speedKmh": 60,
+    "source": "https://en.wikipedia.org/wiki/GAZ-AAA",
+    "note": "Masa 2.390 kg prazan je iz infoboksa. Procena (nema podatka u izvorima): brzina 60 km/h kao ZIS-5, sovjetski kamion istog doba."
   },
   "opel-blitz-sanitet": {
     "name": "Sanitetski Blitz",
     "description": "Nemački sanitetski kamion na šasiji Opel Blitz, sa zatvorenim prostorom za prevoz ranjenika.",
     "group": "vehicle",
-    "source": "https://german.o5m6.de/downloads/DAK%20Profile%20Guide.pdf#page=34"
+    "massKg": 5500,
+    "unladenMassKg": 2500,
+    "speedKmh": 80,
+    "source": "https://german.o5m6.de/downloads/DAK%20Profile%20Guide.pdf#page=34",
+    "note": "Procena (nema podatka u izvorima): masa i brzina kao Opel Blitz 3.6-36 S ([DISG](https://www.disg-ev.de/fahrzeugsammlung/opel-blitz))."
   },
   "zis-5": {
     "name": "ZIS-5",
     "description": "Sovjetski srednji kamion za prevoz tereta; široko korišćen u Crvenoj armiji, ali konkretna upotreba u Jugoslaviji nije potvrđena.",
     "group": "vehicle",
-    "source": "https://truck-encyclopedia.com/ww2/ussr/zis-5-truck.php"
+    "massKg": 3100,
+    "speedKmh": 60,
+    "source": "https://truck-encyclopedia.com/ww2/ussr/zis-5-truck.php",
+    "note": "Masa 3.100 kg i brzina 60 km/h su iz izvora; izvor ne kaže da li je masa prazna ili puna."
   },
   "katyusha": {
     "name": "Katjuša",
     "description": "Sovjetski višecevni raketni bacač BM-13; gardijski minobacački pukovi Crvene armije koristili su ga u borbama za oslobođenje Srbije i na pravcu prema Beogradu 1944.",
     "group": "vehicle",
-    "source": "https://www.odbrana.mod.gov.rs/arsenal/91/Arsenal%2091.pdf#page=14"
+    "massKg": 6100,
+    "speedKmh": 60,
+    "source": "https://www.odbrana.mod.gov.rs/arsenal/91/Arsenal%2091.pdf#page=14",
+    "note": "Procena (nema podatka u izvorima): kamion kao ZIS-5 ([truck-encyclopedia](https://truck-encyclopedia.com/ww2/ussr/zis-5-truck.php)), 3.100 kg i 3 t tereta, brzina 60 km/h."
   },
   "su-100": {
     "name": "SU-100",
@@ -1921,8 +1965,11 @@
     "name": "M5A1 polugusenično",
     "description": "Američki polugusenični transporter sa mitraljezom .50; u Jugoslaviji nije potvrđen.",
     "group": "vehicle",
+    "massKg": 8006,
+    "speedKmh": 72,
     "structure": "armored",
-    "source": "https://en.wikipedia.org/wiki/M3_half-track"
+    "source": "https://en.wikipedia.org/wiki/M3_half-track",
+    "note": "Procena (nema podatka u izvorima): masa i brzina kao M3, čija je M5A1 inačica (infoboks: 17.650 lb, 72 km/h)."
   },
   "humber-lrc": {
     "name": "Humber LRC",
@@ -1939,16 +1986,22 @@
     "name": "Opel Maultier",
     "description": "Nemački polugusenični kamion Opel Blitz; njegova upotreba u Jugoslaviji nije potvrđena.",
     "group": "vehicle",
+    "massKg": 5500,
+    "unladenMassKg": 3930,
+    "speedKmh": 38,
     "structure": "soft",
-    "source": "https://en.wikipedia.org/wiki/Maultier"
+    "source": "https://en.wikipedia.org/wiki/Maultier",
+    "note": "[Vikipedija](https://en.wikipedia.org/wiki/Maultier): masa 3.930–5.500 kg, brzina 36–38 km/h. Uzeta je gornja granica."
   },
   "polski-fiat-621": {
     "name": "Polski Fiat 621",
     "description": "Poljski kamion, posle 1939. i u nemačkoj službi; njegova upotreba u Jugoslaviji nije potvrđena.",
     "group": "vehicle",
+    "speedKmh": 60,
     "massKg": 2350,
     "structure": "soft",
-    "source": "https://en.wikipedia.org/wiki/Polski_Fiat_621"
+    "source": "https://en.wikipedia.org/wiki/Polski_Fiat_621",
+    "note": "Procena (nema podatka u izvorima): brzina 60 km/h, između ZIS-5 (60) i Fiata 626 (65), kamiona iste klase."
   },
   "br52": {
     "name": "BR 52",
@@ -2014,80 +2067,116 @@
     "name": "Sd.Kfz. 263 (8-Rad)",
     "description": "Nemačka osmotočkaška oklopna komandna kola sa ramnom antenom; upotreba na jugoslovenskom ratištu nije potvrđena.",
     "group": "vehicle",
-    "source": "https://en.wikipedia.org/wiki/Schwerer_Panzersp%C3%A4hwagen"
+    "massKg": 8300,
+    "speedKmh": 85,
+    "source": "https://en.wikipedia.org/wiki/Schwerer_Panzersp%C3%A4hwagen",
+    "note": "Masa 8,3 t i brzina 85 km/h na putu su iz infoboksa."
   },
   "sdkfz-234-3": {
     "name": "Sd.Kfz. 234/3",
     "description": "Nemački osmotočkaš sa kratkim topom 7,5 cm (Stummel); upotreba na jugoslovenskom ratištu nije potvrđena.",
     "group": "vehicle",
+    "massKg": 10500,
+    "speedKmh": 90,
     "source": "https://en.wikipedia.org/wiki/Sd.Kfz._234",
-    "armament": "7,5 cm KwK 51 L/24"
+    "armament": "7,5 cm KwK 51 L/24",
+    "note": "Masa 10,5 t i brzina 90 km/h su iz infoboksa porodice 234."
   },
   "sdkfz-234-4": {
     "name": "Sd.Kfz. 234/4",
     "description": "Nemački osmotočkaš sa protivtenkovskim topom 7,5 cm PaK 40; upotreba na jugoslovenskom ratištu nije potvrđena.",
     "group": "vehicle",
+    "massKg": 10500,
+    "speedKmh": 90,
     "source": "https://en.wikipedia.org/wiki/Sd.Kfz._234",
-    "armament": "7,5 cm PaK 40"
+    "armament": "7,5 cm PaK 40",
+    "note": "Masa 10,5 t i brzina 90 km/h su iz infoboksa porodice 234."
   },
   "sdkfz-247": {
     "name": "Sd.Kfz. 247 Ausf. B",
     "description": "Nemačka četvorotočkaška oklopna komandna kola; upotreba na jugoslovenskom ratištu nije potvrđena.",
     "group": "vehicle",
-    "source": "https://en.wikipedia.org/wiki/Sd.Kfz._247"
+    "massKg": 4460,
+    "speedKmh": 80,
+    "source": "https://en.wikipedia.org/wiki/Sd.Kfz._247",
+    "note": "Masa 4,46 t i brzina 80 km/h su iz infoboksa."
   },
   "steyr-adgz": {
     "name": "Steyr ADGZ",
     "description": "Austrijski osmotočkaš koji su Nemci koristili, između ostalog u policijskim jedinicama na Balkanu.",
     "group": "vehicle",
+    "massKg": 12000,
+    "speedKmh": 70,
     "source": "https://en.wikipedia.org/wiki/ADGZ",
-    "armament": "2 cm KwK 35 L/45, 3 MG 34"
+    "armament": "2 cm KwK 35 L/45, 3 MG 34",
+    "note": "Masa 12 t i brzina 70 km/h su iz infoboksa."
   },
   "sdkfz-250-7": {
     "name": "Sd.Kfz. 250/7",
     "description": "Nemački laki polugusenični nosač minobacača 8 cm; ova verzija na jugoslovenskom ratištu nije potvrđena.",
     "group": "vehicle",
+    "massKg": 5800,
+    "speedKmh": 76,
     "source": "https://en.wikipedia.org/wiki/Sd.Kfz._250",
-    "armament": "8 cm Granatwerfer 34"
+    "armament": "8 cm Granatwerfer 34",
+    "note": "Masa 5,8 t sa teretom i brzina 76 km/h su iz infoboksa porodice 250."
   },
   "sdkfz-251-1-a": {
     "name": "Sd.Kfz. 251/1 Ausf. A",
     "description": "Nemački polugusenični transporter rane izvedbe; 251/1 učnog puka 901 bio je u Bosni u decembru 1943.",
     "group": "vehicle",
+    "massKg": 7810,
+    "speedKmh": 52.5,
     "source": "https://en.wikipedia.org/wiki/Sd.Kfz._251",
-    "armament": "MG 34"
+    "armament": "MG 34",
+    "note": "Masa 7,81 t i brzina 52,5 km/h su iz infoboksa porodice 251."
   },
   "sdkfz-251-1-stuka": {
     "name": "Sd.Kfz. 251/1 Stuka zu Fuß",
     "description": "Nemački polugusenični transporter sa okvirima za rakete od 28 i 32 cm; ova verzija na jugoslovenskom ratištu nije potvrđena.",
     "group": "vehicle",
+    "massKg": 7810,
+    "speedKmh": 52.5,
     "source": "https://en.wikipedia.org/wiki/Sd.Kfz._251",
-    "armament": "28/32 cm Wurfkörper, MG 34"
+    "armament": "28/32 cm Wurfkörper, MG 34",
+    "note": "Masa 7,81 t i brzina 52,5 km/h su iz infoboksa porodice 251."
   },
   "sdkfz-251-8": {
     "name": "Sd.Kfz. 251/8 sanitetski",
     "description": "Nemački polugusenični sanitetski transporter; ova verzija na jugoslovenskom ratištu nije potvrđena.",
     "group": "vehicle",
-    "source": "https://en.wikipedia.org/wiki/Sd.Kfz._251"
+    "massKg": 7810,
+    "speedKmh": 52.5,
+    "source": "https://en.wikipedia.org/wiki/Sd.Kfz._251",
+    "note": "Masa 7,81 t i brzina 52,5 km/h su iz infoboksa porodice 251."
   },
   "sdkfz-251-17": {
     "name": "Sd.Kfz. 251/17",
     "description": "Nemački polugusenični transporter sa protivavionskim topom 2 cm Flak 38; ova verzija na jugoslovenskom ratištu nije potvrđena.",
     "group": "vehicle",
+    "massKg": 7810,
+    "speedKmh": 52.5,
     "source": "https://en.wikipedia.org/wiki/Sd.Kfz._251",
-    "armament": "2 cm Flak 38"
+    "armament": "2 cm Flak 38",
+    "note": "Masa 7,81 t i brzina 52,5 km/h su iz infoboksa porodice 251."
   },
   "sdkfz-252": {
     "name": "Sd.Kfz. 252",
     "description": "Nemački laki polugusenični nosač municije za jurišne topove; upotreba na jugoslovenskom ratištu nije potvrđena.",
     "group": "vehicle",
-    "source": "https://en.wikipedia.org/wiki/Sd.Kfz._252"
+    "massKg": 5730,
+    "speedKmh": 65,
+    "source": "https://en.wikipedia.org/wiki/Sd.Kfz._252",
+    "note": "Masa 5,73 t i brzina 65 km/h su iz infoboksa."
   },
   "sdkfz-253": {
     "name": "Sd.Kfz. 253",
     "description": "Nemački laki polugusenični osmatrački transporter artiljerije; upotreba na jugoslovenskom ratištu nije potvrđena.",
     "group": "vehicle",
-    "source": "https://en.wikipedia.org/wiki/Sd.Kfz._253"
+    "massKg": 5730,
+    "speedKmh": 65,
+    "source": "https://en.wikipedia.org/wiki/Sd.Kfz._253",
+    "note": "Brzina 65 km/h je iz infoboksa. Procena (nema podatka u izvorima): masa 5,73 t kao Sd.Kfz. 252, na istom postolju."
   },
   "maxim-1910": {
     "name": "Maxim M1910",

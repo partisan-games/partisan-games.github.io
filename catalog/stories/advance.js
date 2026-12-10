@@ -8,8 +8,8 @@ import scales from '../scales.js'
 
 const pxPerMeter = scales.side
 
-function story(kind, id, name, physical, game = 'The Germans Advance') {
-  return { id, name, art: advanceArt.default[kind], game, pxPerMeter, way: 1, block: advanceArt, subgroup: 'Tenkovi',
+function story(kind, id, name, physical) {
+  return { id, name, art: advanceArt.default[kind], pxPerMeter, way: 1, block: advanceArt, subgroup: 'Tenkovi',
     create(stage, way) {
       const actor = createAdvanceActor(kind, { x: stage.width / 2,
         get feet() {
@@ -47,5 +47,5 @@ export const soldiers = [
 
 export const vehicles = [
   story('tank', 'panzer-iii', 'Panzer III', modelStatistics['panzer-iii']),
-  story('t34', 't34-85', 'T-34-85', modelStatistics['t-34-85'], 'Otpisani'),
+  story('t34', 't34-85', 'T-34-85', modelStatistics['t-34-85']),
 ]

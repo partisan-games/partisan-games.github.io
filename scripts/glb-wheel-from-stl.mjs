@@ -47,7 +47,6 @@ const stl = path => {
 const sub = (a, b) => a.map((v, i) => v - b[i])
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
 const unit = v => v.map(x => x / (Math.hypot(...v) || 1))
-const inCylinder = (point, x0, x1) => point[0] >= x0 && point[0] <= x1 && Math.hypot(point[1] - cy, point[2] - cz) <= spec.radius
 
 // the hull loses what lies in the two cylinders; the STL's x is the model's x moved by offset
 const centreX = sx + spec.offset[0]

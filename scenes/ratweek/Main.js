@@ -26,6 +26,7 @@ import { trackModel } from '/core3d/actor/buildings/Railway.js'
 import { trees, woodFir } from '/core3d/actor/nature/Tree.js'
 import { column, createRoute, railwayAt, segmentLength, tunnel } from './route.js'
 import ScoreMark from './ScoreMark.js'
+import ReturnFlight from './ReturnFlight.js'
 import customStartScreen, { planes } from './startScreen.js'
 import { texts } from '/scenes/texts.js'
 import { uiTexts } from '/ui/texts.js'
@@ -190,10 +191,13 @@ export default class WarplaneScene extends Scene3D {
       setLook(looks[0].value)
     }
     this.player = body
+    /** What the enemy guns fire at, till the bomber heads home. */
+    this.enemyTargets = [body]
     this.guns = new GunTurrets({ plane: body, targets: this.fighters, clock: this.session.clock, turrets: description.turrets })
     this.add(this.guns, new ProjectilesModel(this.guns, { shotSound: 'aircraft-gun.mp3' }))
     this.fighterWait.start(fighterWaits.first)
-    this.controllers.push(new WarplaneKeys(body, new Input(rocketLayout), { bombKey: rocketLayout.bombKey, guns: this.guns }))
+    this.keys = new WarplaneKeys(body, new Input(rocketLayout), { bombKey: rocketLayout.bombKey, guns: this.guns })
+    this.controllers.push(this.keys)
     // only the player's plane moves its ailerons, elevator and rudder as he steers
     const surfaces = controlSurfaces(model.mesh, body)
     if (surfaces) this.controllers.push(surfaces)
@@ -211,7 +215,7 @@ export default class WarplaneScene extends Scene3D {
   /** The mark on the ground where a rocket fired now would strike, while the plane can fire one. */
   showAim() {
     const { player, aimMark } = this
-    const aim = player.alive && !player.landing && player.aim()
+    const aim = player.alive && !this.returnFlight && player.aim()
     aimMark.visible = Boolean(aim)
     if (!aim) return
     aimMark.position.set(aim.x, aim.y + aimRing.lift, aim.z)
@@ -219,20 +223,15 @@ export default class WarplaneScene extends Scene3D {
   }
 
   /**
-   * The camera keeps to the plane, its height `chaseView.lag` late; down on the ground, it rises and draws back to
-   * see it roll to a stop.
+   * The camera keeps to the plane, its height `chaseView.lag` late; on its way home, the flight films it.
    */
   followPlane(dt) {
     this.showAim()
-    const { player, chase, camera } = this
-    const grounded = player.landing && !player.airborne
-    if (grounded) {
-      chase.offset[1] = player.size.height * 1.5
-      chase.offset[2] = player.size.length * 1.5
-    }
+    if (this.returnFlight) return this.returnFlight.film(dt, this.groundStep)
+    const { chase, camera } = this
     chase.alignCamera()
     const height = camera.position.y
-    this.cameraHeight = grounded || this.cameraHeight === undefined ? height
+    this.cameraHeight = this.cameraHeight === undefined ? height
       : this.cameraHeight + (height - this.cameraHeight) * (1 - Math.exp(-dt / chaseView.lag))
     camera.position.y = this.cameraHeight
     camera.lookAt(chase.currentLookAt)
@@ -252,7 +251,7 @@ export default class WarplaneScene extends Scene3D {
     }
     while (this.landmarks[0]?.u < near) {
       const thing = this.landmarks.shift()
-      const building = createLandmark(thing, { clock: this.session.clock, targets: [this.player], flashPicture: this.flashPicture })
+      const building = createLandmark(thing, { clock: this.session.clock, targets: this.enemyTargets, flashPicture: this.flashPicture })
       const { body, model } = building
       Object.assign(body, { x: thing.x, z: this.travelled - thing.u })
       building.counted = false
@@ -388,7 +387,21 @@ export default class WarplaneScene extends Scene3D {
     }
   }
 
-  /** Shows the end screen once, after the plane has had time to crash or land. */
+  /**
+   * With the goal reached, the bomber heads home: no longer steered, nor fired at, and the fighters break off; the
+   * victory shows once its flight is filmed (owner).
+   */
+  returnHome() {
+    this.returnFlight = new ReturnFlight(this.player, this.camera)
+    this.controllers.splice(this.controllers.indexOf(this.keys), 1)
+    this.keys.end()
+    this.guns.firing = false
+    this.enemyTargets.length = 0
+    for (const fighter of this.fighters) if (fighter.alive) fighter.setState('move')
+    this.ui.showMessage(text.homeward)
+  }
+
+  /** Shows the end screen once, after the plane has had time to crash. */
   finishAfterDelay(delta, finish) {
     if (this.ui.outro) return
     this.sinceEnd += delta
@@ -408,7 +421,9 @@ export default class WarplaneScene extends Scene3D {
 
   update(delta, time) {
     // the world comes at the plane first, so the models drawn this frame stand where their bodies and the land are
-    const deltaSpeed = this.player.speed * delta
+    this.returnFlight?.steer()
+    const deltaSpeed = (this.returnFlight?.scroll ?? this.player.speed) * delta
+    this.groundStep = deltaSpeed
     this.audioWorldOffset.z -= deltaSpeed
     this.travelled += deltaSpeed
     this.moveLand(deltaSpeed)
@@ -424,11 +439,12 @@ export default class WarplaneScene extends Scene3D {
     if (this.player.dead)
       return this.finishAfterDelay(delta, () => this.defeat(text.defeat))
 
+    if (this.returnFlight) {
+      if (this.returnFlight.done) this.victory(text.victory)
+      return
+    }
     this.addLandmarks()
     if (this.fighterWait.ready && !this.fighters.some(fighter => fighter.alive)) this.addFighter()
-    if (this.score >= scoreGoal) {
-      this.player.setState('land')
-      this.finishAfterDelay(delta, () => this.victory(text.victory))
-    }
+    if (this.score >= scoreGoal) this.returnHome()
   }
 }

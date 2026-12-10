@@ -1,4 +1,3 @@
-import { gameTitles } from '/games.js'
 import Stage3D from '../Stage3D.js'
 import * as campModule from '/core3d/actor/buildings/CampProp.js'
 import Church, * as churchModule from '/core3d/actor/buildings/Church.js'
@@ -47,7 +46,7 @@ const camp = [
   ['gate', 'Kapija', 'Ograde i kapije'],
   ['timber-screen', 'Drveni zaklon', 'Zakloni'],
 ].map(([kind, name, group]) => ({
-  id: kind, name, game: kind === 'watchtower' ? gameTitles('crveni-krst', 'rajlovac') : gameTitles('crveni-krst'), block: campModule, stage: Stage3D,
+  id: kind, name, block: campModule, stage: Stage3D,
   catalogGroup: ['Scenografija', group],
   create: async stage => {
     const block = await campModule.createCampProp(kind)
@@ -57,7 +56,7 @@ const camp = [
 }))
 
 const church = {
-  id: 'drvar-crkva', name: 'Crkva', game: gameTitles('drvar'), block: churchModule, stage: Stage3D,
+  id: 'drvar-crkva', name: 'Crkva', block: churchModule, stage: Stage3D,
   catalogGroup: ['Scenografija', 'Građevine'],
   create: async stage => {
     await requestModels(churchModule.models)
@@ -68,7 +67,7 @@ const church = {
 }
 
 const milutin = {
-  id: 'kraljevo-milutin', name: 'Spomenik ratnicima', game: gameTitles('kraljevo'), block: monumentModule, stage: Stage3D,
+  id: 'kraljevo-milutin', name: 'Spomenik ratnicima', block: monumentModule, stage: Stage3D,
   catalogGroup: ['Scenografija', 'Spomenici'],
   create: async stage => {
     await requestModels(monumentModule.models)
@@ -78,10 +77,9 @@ const milutin = {
   },
 }
 
-/** The pieces of the railways, each alone; the last ones no game lays yet. */
-const railwayGames = { 'track-sparse': 'ratweek', bridge: 'ratweek', 'narrow-track': 'ostrelj' }
+/** The pieces of the railways, each alone. */
 const railway = Object.entries(railwayModule.railwayPieces).map(([kind, { name, model }]) => ({
-  id: `railway-${kind}`, name, game: railwayGames[kind] ? gameTitles(railwayGames[kind]) : 'Zajednička biblioteka',
+  id: `railway-${kind}`, name,
   block: railwayModule, stage: Stage3D,
   catalogGroup: ['Scenografija', 'Pruga'],
   create: async stage => {
@@ -93,7 +91,7 @@ const railway = Object.entries(railwayModule.railwayPieces).map(([kind, { name, 
 }))
 
 const sandbags = {
-  id: 'sandbags', name: 'Džakovi peska', game: gameTitles('crveni-krst', 'kraljevo', 'ostrelj'), block: sandbagsModule, stage: Stage3D,
+  id: 'sandbags', name: 'Džakovi peska', block: sandbagsModule, stage: Stage3D,
   catalogGroup: ['Scenografija', 'Zakloni'],
   create: async stage => {
     await requestModels(sandbagsModule.models)
@@ -120,7 +118,7 @@ const sandbagWalls = Object.entries(sandbagWallsModule.sandbagWalls).map(([kind,
  * sandbags, shown once (owner, 2026-12-06).
  */
 const lineCovers = Object.entries(lineCoverModule.lineCovers).filter(([kind]) => kind !== 'sandbags').map(([kind, { name }]) => ({
-  id: `zaklon-${kind}`, name, game: gameTitles('ostrelj'), block: lineCoverModule, stage: Stage3D,
+  id: `zaklon-${kind}`, name, block: lineCoverModule, stage: Stage3D,
   catalogGroup: ['Scenografija', 'Zakloni'],
   create: async stage => {
     await requestModels(lineCoverModule.models)
@@ -131,7 +129,7 @@ const lineCovers = Object.entries(lineCoverModule.lineCovers).filter(([kind]) =>
 }))
 
 const barricade = {
-  id: 'barikada-dzakovi', name: 'Barikada džakova', game: gameTitles('kraljevo'), block: barricadeModule, stage: Stage3D,
+  id: 'barikada-dzakovi', name: 'Barikada džakova', block: barricadeModule, stage: Stage3D,
   catalogGroup: ['Scenografija', 'Zakloni'],
   create: async stage => {
     await requestModels(barricadeModule.models)
@@ -142,7 +140,7 @@ const barricade = {
 }
 
 const wireFence = {
-  id: 'bodljikava-zica', name: 'Bodljikava žica', game: gameTitles('kraljevo'), block: wireModule, stage: Stage3D,
+  id: 'bodljikava-zica', name: 'Bodljikava žica', block: wireModule, stage: Stage3D,
   catalogGroup: ['Scenografija', 'Zakloni'],
   create: async stage => {
     await requestModels(wireModule.models)
@@ -153,7 +151,7 @@ const wireFence = {
 }
 
 const facadeHouse = {
-  id: 'kuca-sa-fasadom', name: 'Kuća (fasada)', game: gameTitles('kraljevo'), block: facadeModule, stage: Stage3D,
+  id: 'kuca-sa-fasadom', name: 'Kuća (fasada)', block: facadeModule, stage: Stage3D,
   catalogGroup: ['Scenografija', 'Kuće grada'],
   // a picture, a front or the back, on every wall, so each shows from any side
   looks: [
@@ -169,11 +167,10 @@ const facadeHouse = {
   },
 }
 
-/** The houses and ruins of a small town, each alone; they stand in Drvar, unless named here. */
-const townGames = { 'kraljevo-court': gameTitles('kraljevo') }
+/** The houses and ruins of a small town, each alone. */
 const townRuins = ['ruins-building', 'ruined-building']
 const town = Object.entries(townHouseModule.townHouses).map(([kind, { name }]) => ({
-  id: `grad-${kind}`, name, game: townGames[kind] ?? gameTitles('drvar'), block: townHouseModule, stage: Stage3D,
+  id: `grad-${kind}`, name, block: townHouseModule, stage: Stage3D,
   catalogGroup: ['Scenografija', townRuins.includes(kind) ? 'Ruine' : 'Kuće grada'],
   create: async stage => {
     await requestModels([townHouseModule.modelOf(kind)])
@@ -186,8 +183,8 @@ const town = Object.entries(townHouseModule.townHouses).map(([kind, { name }]) =
 const debrisSubgroups = { truck: 'Kamioni', 'henschel-33': 'Kamioni', 'lancia-1zm': 'Oklopna vozila' }
 
 /** What the war leaves on the ground, each alone. */
-const debris = Object.entries(warDebrisModule.warDebris).map(([kind, { name, model, game = 'Raid on Drvar (u izradi)' }]) => ({
-  id: `rat-${kind}`, name, game, block: warDebrisModule, stage: Stage3D,
+const debris = Object.entries(warDebrisModule.warDebris).map(([kind, { name, model }]) => ({
+  id: `rat-${kind}`, name, block: warDebrisModule, stage: Stage3D,
   catalogGroup: model.file.startsWith('vehicle/') ? ['Vozila'] : ['Scenografija', 'Tragovi rata'],
   subgroup: debrisSubgroups[kind],
   create: async stage => {
@@ -199,10 +196,6 @@ const debris = Object.entries(warDebrisModule.warDebris).map(([kind, { name, mod
     return block
   },
 }))
-
-/** The games each tree grows in; one in none is the catalogue's. */
-const treeGames = { 'lowpoly-fir': ['ostrelj'], linden: ['kraljevo'], oak: ['kraljevo'], 'burnt-oak': ['kraljevo', 'drvar'], broadleaf: ['kraljevo', 'drvar'],
-  'young-broadleaf': ['kraljevo'], 'willow-15': ['kraljevo'] }
 
 /** The conifers among them, listed after the broadleaf trees under a line (owner, 2026-12-06). */
 const conifers = new Set(['lowpoly-fir', 'painted-pine'])
@@ -219,7 +212,7 @@ const firShade = { id: 'shade', name: 'Nijansa', choices: [
 
 /** The trees of the countryside, each alone. */
 const trees = Object.entries(treeModule.trees).map(([kind, { name, model }]) => ({
-  id: `drvo-${kind}`, name, game: treeGames[kind] ? gameTitles(...treeGames[kind]) : 'Katalog', block: treeModule,
+  id: `drvo-${kind}`, name, block: treeModule,
   stage: Stage3D, secondBand: conifers.has(kind),
   catalogGroup: ['Scenografija', 'Drveće'],
   ...kind === 'lowpoly-fir' && { lookOptions: [firShade] },
@@ -232,7 +225,7 @@ const trees = Object.entries(treeModule.trees).map(([kind, { name, model }]) => 
 }))
 
 const ruins = Object.entries(drvarModule.drvarProps).map(([kind, { name, model }]) => ({
-  id: `drvar-${kind}`, name, game: gameTitles('drvar'), block: drvarModule, stage: Stage3D,
+  id: `drvar-${kind}`, name, block: drvarModule, stage: Stage3D,
   catalogGroup: ['Scenografija', 'Ruine'],
   create: async stage => {
     await requestModels([model])
@@ -244,7 +237,7 @@ const ruins = Object.entries(drvarModule.drvarProps).map(([kind, { name, model }
 
 /** The monuments of the monuments tour, each alone. */
 const spomenici = Object.entries(spomenikModule.spomenici).map(([kind, { name, model }]) => ({
-  id: `spomenik-${kind}`, name, game: 'Yugoslav Spomeniks Tour', block: spomenikModule, stage: Stage3D,
+  id: `spomenik-${kind}`, name, block: spomenikModule, stage: Stage3D,
   catalogGroup: ['Scenografija', 'Spomenici'],
   create: async stage => {
     await requestModels([model])
@@ -256,7 +249,7 @@ const spomenici = Object.entries(spomenikModule.spomenici).map(([kind, { name, m
 
 /** The ruins in reserve, each alone. */
 const reserveRuins = Object.entries(ruinModule.ruins).map(([kind, { name, model }]) => ({
-  id: `ruina-${kind}`, name, game: 'Zajednička biblioteka', block: ruinModule, stage: Stage3D,
+  id: `ruina-${kind}`, name, block: ruinModule, stage: Stage3D,
   catalogGroup: ['Scenografija', 'Ruine'],
   create: async stage => {
     await requestModels([model])
@@ -268,7 +261,7 @@ const reserveRuins = Object.entries(ruinModule.ruins).map(([kind, { name, model 
 
 /** The concrete road barriers, each alone (owner, 2026-12-06). */
 const barriers = Object.entries(barrierModule.barriers).map(([kind, { name, model }]) => ({
-  id: `barijera-${kind}`, name, game: 'Zajednička biblioteka', block: barrierModule, stage: Stage3D,
+  id: `barijera-${kind}`, name, block: barrierModule, stage: Stage3D,
   catalogGroup: ['Scenografija', 'Zakloni'],
   create: async stage => {
     await requestModels([model])
@@ -280,7 +273,7 @@ const barriers = Object.entries(barrierModule.barriers).map(([kind, { name, mode
 
 /** The buildings and gear of an airfield, each alone. */
 const airfieldProps = Object.entries(airfieldModule.airfieldThings).map(([kind, { name, model }]) => ({
-  id: `aerodrom-${kind}`, name, game: 'Zajednička biblioteka', block: airfieldModule, stage: Stage3D,
+  id: `aerodrom-${kind}`, name, block: airfieldModule, stage: Stage3D,
   catalogGroup: ['Scenografija', 'Aerodrom'],
   create: async stage => {
     await requestModels([model])
@@ -292,7 +285,7 @@ const airfieldProps = Object.entries(airfieldModule.airfieldThings).map(([kind, 
 
 /** The things of a village and a country railway in reserve, each alone. */
 const village = Object.entries(ruralModule.rurals).map(([kind, { name, model }]) => ({
-  id: `selo-${kind}`, name, game: 'Zajednička biblioteka', block: ruralModule, stage: Stage3D,
+  id: `selo-${kind}`, name, block: ruralModule, stage: Stage3D,
   catalogGroup: ['Scenografija', 'Selo'],
   create: async stage => {
     await requestModels([model])
@@ -307,8 +300,8 @@ const village = Object.entries(ruralModule.rurals).map(([kind, { name, model }])
  * train is put together in its game.
  */
 const tenders = Object.values(trainModule.railwayCars).map(({ tender }) => tender).filter(Boolean)
-const trains = Object.entries(trainModule.railwayCars).filter(([kind]) => !tenders.includes(kind)).map(([kind, { name, narrow, engine, armored, tender }]) => ({
-  id: `vagon-${kind}`, name, intro: modelStatistics[kind]?.description, game: gameTitles(narrow ? 'ostrelj' : 'ratweek'), block: trainModule, stage: Stage3D,
+const trains = Object.entries(trainModule.railwayCars).filter(([kind]) => !tenders.includes(kind)).map(([kind, { name, engine, armored, tender }]) => ({
+  id: `vagon-${kind}`, name, intro: modelStatistics[kind]?.description, block: trainModule, stage: Stage3D,
   catalogGroup: ['Vozila', armored ? 'Oklopni vozovi' : engine ? 'Lokomotive' : 'Vagoni'], subgroup: 'Vozovi',
   create: async stage => {
     const cars = tender ? [kind, tender] : [kind]
@@ -325,7 +318,7 @@ const trains = Object.entries(trainModule.railwayCars).filter(([kind]) => !tende
 
 /** The guns of the war, each without its crew. */
 const guns3d = Object.entries(gunModule.guns).map(([id, { name, model }]) => ({
-  id, name, game: 'Katalog', block: gunModule, stage: Stage3D, catalogGroup: ['Artiljerija'],
+  id, name, block: gunModule, stage: Stage3D, catalogGroup: ['Artiljerija'],
   create: async stage => {
     await requestModels([model])
     const block = new Gun(model, modelStatistics[id])
@@ -336,7 +329,7 @@ const guns3d = Object.entries(gunModule.guns).map(([id, { name, model }]) => ({
 
 /** The ships of the war, each on the ground that stands for the water. */
 const ships = Object.entries(shipModule.ships).filter(inCatalog).map(([id, { name, model }]) => ({
-  id, name, game: 'Katalog', block: shipModule, stage: Stage3D, catalogGroup: ['Brodovi'],
+  id, name, block: shipModule, stage: Stage3D, catalogGroup: ['Brodovi'],
   create: async stage => {
     await requestModels([model])
     const block = new Ship(model)
@@ -347,7 +340,7 @@ const ships = Object.entries(shipModule.ships).filter(inCatalog).map(([id, { nam
 
 /** The partisan cap on its own, in its common looks or the personal ones of Pop Vlado and Peko. */
 const partisanCap = {
-  id: 'partizanska-kapa', name: 'Partizanska kapa', game: 'Katalog', block: capModule, stage: Stage3D,
+  id: 'partizanska-kapa', name: 'Partizanska kapa', block: capModule, stage: Stage3D,
   catalogGroup: ['Scenografija', 'Predmeti'],
   looks: [
     { id: 'osnovna', name: 'Osnovna', value: 'osnovna' },
@@ -366,7 +359,7 @@ const partisanCap = {
 
 /** The worker's cap on its own, in every look of it his variations wear (owner, 2026-12-06). */
 const workerCap = {
-  id: 'radnicka-kapa', name: 'Radnička kapa', game: 'Katalog', block: workerCapModule, stage: Stage3D,
+  id: 'radnicka-kapa', name: 'Radnička kapa', block: workerCapModule, stage: Stage3D,
   catalogGroup: ['Scenografija', 'Predmeti'],
   // pixel art first, the default (owner)
   looks: Object.entries(workerCaps).map(([id, { name }]) => ({ id, name, value: id })),
@@ -403,7 +396,7 @@ const guns = [
   [weapons.luger, 'luger', 'Luger', .22],
   [weapons.revolver, 'revolver', 'Revolver', .235],
 ].map(([model, id, name, length, firearm = model.firearm]) => ({
-  id, name, firearm, intro: weaponStatistics[firearm].description, game: 'Katalog', block: weaponPropModule, stage: Stage3D, catalogGroup: ['Oružje'],
+  id, name, firearm, intro: weaponStatistics[firearm].description, block: weaponPropModule, stage: Stage3D, catalogGroup: ['Oružje'],
   create: async stage => {
     await requestModels([model])
     const block = new WeaponProp(model, length)
@@ -419,7 +412,7 @@ const grenades = [
   [{ ...grenadeModels.stick, file: 'weapon/stick-grenade-pbr/model.glb' }, 'bomba-s-drskom-pbr', 'Bomba s drškom PBR', 'Drugi model nemačke bombe s drškom.'],
   [grenadeModels.molotov, 'molotovljev-koktel', 'Molotovljev koktel', 'Flaša sa benzinom i fitiljem, kojom pešak pali vozilo.'],
 ].map(([model, id, name, intro]) => ({
-  id, name, intro, game: 'Katalog', block: grenadeModule, stage: Stage3D, catalogGroup: ['Oružje'],
+  id, name, intro, block: grenadeModule, stage: Stage3D, catalogGroup: ['Oružje'],
   create: async stage => {
     await requestModels([model])
     const block = new GrenadeProp(model)
@@ -429,7 +422,7 @@ const grenades = [
 }))
 
 const firstAid = {
-  id: 'prva-pomoc', name: 'Prva pomoć', game: gameTitles('crveni-krst'), block: firstAidModule, stage: Stage3D,
+  id: 'prva-pomoc', name: 'Prva pomoć', block: firstAidModule, stage: Stage3D,
   catalogGroup: ['Scenografija', 'Predmeti'],
   create: async stage => {
     await requestModels(firstAidModule.models)

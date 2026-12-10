@@ -1,0 +1,18 @@
+---
+name: model-optimize
+description: "Olakšava 3D model u Partisan Games bez promene izgleda: manje trouglova binarnom pretragom do granice deformacije, skrivene strane, spajanje materijala, delova i temena, manje slike, WebP i Draco. Koristi kad vlasnik traži lakši, brži ili manji model, ili lowpoly kopiju; ne za pokretne delove (game-ready-model) ni za boju (model-paint)."
+---
+
+# Optimizacija modela
+
+Pravila, granice i tehnike su u [obaveznim optimizacijama](../../../docs/OBRADA-3D.md#obavezne-optimizacije) i [smanjenju trouglova](../../../docs/OBRADA-3D.md#smanjenje-trouglova); ovde je redosled rada. Nova tehnika ili granica upisuje se tamo i u README modela, u istom prolazu.
+
+## Redosled
+
+1. **Cilj** je manje trouglova, pa tek onda manji fajl, bez promene izgleda; granice (lowpoly, gornja granica, već pokušan model) su u [smanjenju trouglova](../../../docs/OBRADA-3D.md#smanjenje-trouglova).
+2. **Polazni fajl:** GLB bez Draco-a, a izvorni mesh se sabija pre pretvaranja u GLB (korak 6 [obaveznih optimizacija](../../../docs/OBRADA-3D.md#obavezne-optimizacije)).
+3. **Skrivene strane**, pa **binarna pretraga** [glb-decimate.py](../../../scripts/glb-decimate.py) (lik sa kostima [fbx-decimate.py](../../../scripts/fbx-decimate.py)), nikad Blenderov Decimate direktno; pravila pretrage i sabijanje po delovima su u [smanjenju trouglova](../../../docs/OBRADA-3D.md#smanjenje-trouglova).
+4. **Ostali koraci** [obaveznih optimizacija](../../../docs/OBRADA-3D.md#obavezne-optimizacije) redom, do Draco-a i poređenja.
+5. **Stari model** ostaje dok ga vlasnik ne uporedi sa lakšim ([uvoz](../game-asset-import/SKILL.md#1-izbor-i-smeštaj)), a README modela beleži pokušaj i granicu.
+
+Snimci pre i posle svakog pokušaja idu po veštini [visual-bug](../visual-bug/SKILL.md), sa strane, odozgo i odozdo, i izbliza delove koje README pominje.

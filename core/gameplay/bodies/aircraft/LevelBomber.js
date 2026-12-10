@@ -2,7 +2,7 @@ import Body from '../Body.js'
 import Bomb, { bombPull, fallTime } from '../projectiles/Bomb.js'
 import { advanceCrash, placeWreck } from './wreck.js'
 import { toughness } from '../../durability.js'
-import { landing, mayEnter, staticState } from './planeStates.js'
+import { landing, mayEnter, stillState } from './planeStates.js'
 
 /**
  * A He 111: its level speed in metres a second; how many bombs a pass drops, one each `interval` seconds; how far
@@ -22,7 +22,7 @@ const cruising = { update: plane => plane.cruise() }
 const states = {
   idle: cruising,
   move: cruising,
-  static: staticState,
+  still: stillState,
   land: landing(() => levelBomber.speed),
   attack: {
     update: (plane, dt) => {

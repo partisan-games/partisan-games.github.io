@@ -33,6 +33,6 @@ test('an actor without an attack state retains its shot control', () => {
 })
 
 test('a plane shows the standard states, not those it passes through on its own', () => {
-  const controls = attackControls({ states: ['idle', 'move', 'static', 'land', 'attack', 'extend', 'flown', 'falling', 'dead'] })
-  assert.deepEqual(controls.states, ['idle', 'move', 'static', 'land', 'attack', 'dead'])
+  const controls = attackControls({ states: ['idle', 'move', 'still', 'land', 'attack', 'extend', 'flown', 'falling', 'dead'] })
+  assert.deepEqual(controls.states, ['idle', 'move', 'still', 'land', 'attack', 'dead'])
 })

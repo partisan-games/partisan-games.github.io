@@ -2,6 +2,7 @@ import Interceptor from '/core/gameplay/bodies/aircraft/Interceptor.js'
 import { loadedModel } from '/core3d/assets/models.js'
 import { modelSize } from '/core3d/actor/characters/CharacterModel.js'
 import WarplaneModel from './WarplaneModel.js'
+import { restingPose } from './restingPose.js'
 import ProjectilesModel from '../ProjectilesModel.js'
 import { createPropeller } from '/core3d/geometry/propeller.js'
 
@@ -17,7 +18,8 @@ export default function makeInterceptor({ model, propeller, propellerNames, draw
   const mesh = loadedModel(model)
   const size = modelSize(mesh)
   const span = Math.max(size.length, size.width)
-  const body = new Interceptor({ size: { ...size, length: span, width: span }, guns, bombs, ...options })
+  const body = new Interceptor({ size: { ...size, length: span, width: span }, guns, bombs, ...restingPose(mesh, propellerNames),
+    ...options })
   body.physical = physical
   return {
     body,

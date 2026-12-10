@@ -6,9 +6,17 @@
 
 /**
  * An accessory `id`, shown by its `name`, which needs its `models` loaded and is put on a figure's mesh by `put`, which
- * returns what it put on, one object or several.
+ * returns what it put on, one object or several; of the accessories of one `group`, as an army's markings, a figure
+ * wears one at a time.
  */
-export const accessory = (id, name, models, put) => ({ id, name, models, put })
+export const accessory = (id, name, models, put, group) => ({ id, name, models, put, ...group && { group } })
+
+/** `chosen`, whether each of `accessories` is worn by its id, with `id` put on and the others of its group taken off. */
+export function choose(chosen, accessories, id) {
+  const { group } = accessories.find(accessory => accessory.id === id)
+  for (const other of accessories) if (group && other.group === group) chosen.set(other.id, false)
+  return chosen.set(id, true)
+}
 
 /** `accessory` put on the figure `mesh`, its models loaded; what it put on, each marked as of it. */
 export function wearAccessory(mesh, accessory) {

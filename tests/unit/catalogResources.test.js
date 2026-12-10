@@ -228,11 +228,22 @@ test('the Renault and Hotchkiss use painted armor states and live tracks in the 
       const plates = shader.uniforms.armorPlates.value
       assert.match(plates.name, /renault-ft-plates\.webp$/)
       assert.equal(plates.magFilter, THREE.NearestFilter)
+      // taken off with its picture, as the catalog's bare look does
+      assert.match(shader.fragmentShader, /#ifdef USE_MAP\s+vec3 direction = normalize\(vArmorDirection\);[^#]*armorPlate\([^#]*#endif/)
       assert.equal((await readFile('.' + plates.name)).toString('ascii', 8, 16), 'WEBPVP8L')
       const beltShader = { ...THREE.ShaderLib.standard, uniforms: {} }
       part.material[1].onBeforeCompile(beltShader)
       assert.equal(beltShader.uniforms.armorPlates, undefined)
       assert.notEqual(material.customProgramCacheKey(), part.material[1].customProgramCacheKey())
+      // seen without its pictures: a green hull, steel treads, and wheels and suspension a shade lighter, which keep the
+      // plates drawn over them with the pictures
+      const [hull, belt, , runningGear] = part.material
+      assert.ok(hull.userData.bare[1] > hull.userData.bare[0] && hull.userData.bare[1] > hull.userData.bare[2])
+      assert.ok(runningGear.userData.bare.every((c, i) => c > belt.userData.bare[i]))
+      const gearShader = { ...THREE.ShaderLib.standard, uniforms: {} }
+      runningGear.onBeforeCompile(gearShader)
+      assert.equal(gearShader.uniforms.armorPlates.value, plates)
+      assert.ok(part.geometry.groups.find(({ materialIndex }) => materialIndex === 3).count > 0)
     } else assert.equal(shader.uniforms.armorPlates, undefined)
     const { armorCondition } = shader.uniforms
     assert.equal(armorCondition.value, 0)

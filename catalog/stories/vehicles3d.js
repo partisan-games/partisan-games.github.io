@@ -17,7 +17,7 @@ const statisticsOf = id => modelStatistics[id] ?? modelStatistics[id.replace(/(-
 
 /** The vehicles of the pool, each a body of a game no game uses yet (owner, 2026-12-03). */
 export const vehicles = Object.entries(pool.vehicles).filter(inCatalog).map(([id, { name, kind, paint, model: made, looks }]) => ({
-  id: `${id}-3d`, name, game: 'Zajednička biblioteka', block: pool, stage: Stage3D, catalogGroup: ['Vozila'],
+  id: `${id}-3d`, name, block: pool, stage: Stage3D, catalogGroup: ['Vozila'],
   subgroup: subgroups[kind],
   looks: looks?.map(({ id: look, name: lookName, model: other }) => ({ id: look, name: lookName, value: other ?? made })),
   async create(stage, way, shown = made) {

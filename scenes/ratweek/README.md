@@ -10,6 +10,8 @@
 
 **Kamera:** jedna, bez izbora: iza aviona i malo ispod njega, pa mu se vidi donja strana; narandžast krug na tlu pokazuje gde bi raketa udarila.
 
+**Pobeda:** sa 500 poena bombarder širokim lukom skreće na stranu doline gde ima više mesta i penje se ka bazi, uz poruku da je misija obavljena; neprijatelj više ne puca, a lovci odustaju. Kamera ga snima filmski, u tri kadra: kruži oko njega dok se naginje, teleobjektivom ga hvata u preletu i gleda ga kako odlazi ka horizontu; zatim ekran pobede (vlasnik).
+
 <a id="dolina-morave-septembar-1944"></a>
 
 ## Istorija: Dolina Morave, septembar 1944

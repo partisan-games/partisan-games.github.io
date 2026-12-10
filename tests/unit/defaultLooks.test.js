@@ -6,12 +6,15 @@ import { createPageElements } from './helpers/dom.js'
 test('a character with looks of its own wears the first in the games, and its catalogue story shows it first', async() => {
   createPageElements()
   const { default: kinds } = await import('/catalog/stories/index.js')
-  const modules = await Promise.all(['Partisan', 'PartisanLowpoly', 'SovietPartisan', 'ResistanceFighter']
+  const { prinzEugen } = await import('/core3d/actor/derived/ww2/ssUnits.js')
+  const modules = await Promise.all(['Partisan', 'PartisanLowpoly', 'SovietPartisan', 'ResistanceFighter', 'NaziOfficer',
+    'SSSoldier']
     .map(name => import(`/core3d/actor/derived/ww2/${name}.js`)))
   const stories = kinds.flatMap(kind => kind.stories)
   for (const module of modules) {
     const [first] = module.looks
-    assert.equal(module.description.dress, first.dress, `${first.name} dresses the figure of the games`)
+    // a look dressing by the unit and face chosen dresses the games with the badges of Prinz Eugen and its own face
+    assert.equal(module.description.dress, first.dress ?? first.dressOf({ unit: prinzEugen }), `${first.name} dresses the figure of the games`)
     const story = stories.find(({ block, looks }) => looks && block?.description?.model?.file === module.description.model.file)
     assert.ok(story, `a catalogue story of the figure in ${first.name}`)
     assert.equal(story.looks[0].id, first.id, `${story.name} shows ${first.name} first`)

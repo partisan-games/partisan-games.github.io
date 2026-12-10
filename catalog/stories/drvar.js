@@ -1,4 +1,3 @@
-import { gameTitles } from '/games.js'
 import Stage3D from '../Stage3D.js'
 import Body from '/core/gameplay/bodies/Body.js'
 import Parachutist, * as parachutistModule from '/core/gameplay/bodies/characters/Parachutist.js'
@@ -11,8 +10,6 @@ import { loadPixelArt } from '/core3d/assets/pixelArt.js'
 import { requestModels } from '/core3d/assets/models.js'
 import Ju52, * as ju52Module from '/core3d/actor/aircraft/Ju52.js'
 import { flightInPlace } from './helpers.js'
-
-const game = gameTitles('drvar')
 
 /** Metres above the floor a paratrooper starts from, high enough to watch him sink for a few seconds. */
 const dropHeight = 25
@@ -35,7 +32,7 @@ function drill(stage, soldier) {
 
 export const soldiers = [
   {
-    id: 'nemacki-padobranac', art: parachutistArt, name: 'Padobranski mitraljezac', game, block: parachutistModule, stage: Stage3D, dimension: '2d',
+    id: 'nemacki-padobranac', art: parachutistArt, name: 'Padobranski mitraljezac', block: parachutistModule, stage: Stage3D, dimension: '2d',
     create: async stage => {
       const body = new Parachutist({ y: dropHeight, drift: { x: .6, z: 0 } })
       const [texture, collapseTexture, landingTexture] = await Promise.all([
@@ -46,7 +43,7 @@ export const soldiers = [
     },
   },
   {
-    id: 'nemacki-vojnik-spreda', art: coverSoldierArt, name: 'Padobranski strelac (brkovi)', game, block: frontSoldierModule, stage: Stage3D, dimension: '2d',
+    id: 'nemacki-vojnik-spreda', art: coverSoldierArt, name: 'Padobranski strelac (brkovi)', block: frontSoldierModule, stage: Stage3D, dimension: '2d',
     artViews: coverSoldierViews, looks: [
       { id: 'spreda', name: 'Spreda', value: 'front' },
       { id: 'bocno', name: 'Bočno', value: 'side' },
@@ -67,7 +64,7 @@ export const soldiers = [
 export const aircraft3d = [
   {
     // a transport, compared with the bombers of its size
-    id: 'junkers-ju-52-model', name: 'Ju 52', game, block: ju52Module, stage: Stage3D,
+    id: 'junkers-ju-52-model', name: 'Ju 52', block: ju52Module, stage: Stage3D,
     create: async stage => {
       await requestModels(ju52Module.models)
       const body = new Transport({ y: 20, initial: 'idle' })
@@ -80,7 +77,7 @@ export const aircraft3d = [
 
 export const aircraft = [
   {
-    id: 'junkers-ju-52', name: 'Ju 52', game, block: transportModule, stage: Stage3D, dimension: '2d',
+    id: 'junkers-ju-52', name: 'Ju 52', block: transportModule, stage: Stage3D, dimension: '2d',
     create: async stage => {
       const body = new Transport({ x: -40, y: 20, initial: 'idle' })
       flightInPlace(stage, body)

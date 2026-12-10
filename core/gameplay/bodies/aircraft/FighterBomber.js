@@ -5,7 +5,7 @@ import ProjectilePool from '../projectiles/ProjectilePool.js'
 import Bullet from '../projectiles/Bullet.js'
 import { hullEntry } from '../projectiles/hits.js'
 import { durability, hits, toughness } from '../../durability.js'
-import { landingFromAbove, mayEnter, staticState } from './planeStates.js'
+import { landingFromAbove, mayEnter, stillState } from './planeStates.js'
 
 /**
  * A fighter-bomber seen from above, measured from the earlier pixel plane at 10 px a metre and 60 frames a second:
@@ -38,7 +38,7 @@ export const fireLevels = [
 const states = {
   idle: {},
   move: {},
-  static: staticState,
+  still: stillState,
   land: landingFromAbove(() => 0),
   attack: { update: plane => plane.shoot() },
   dead: {},

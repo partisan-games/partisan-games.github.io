@@ -1,10 +1,10 @@
 /**
  * The order of a block's state and action buttons, the same for every block (owner, 2026-12-01): rest, movement,
- * standing static and landing, stance, preparing, attacks, being hit and the end. A variant (`crouchAttack`,
+ * standing still and landing, stance, preparing, attacks, being hit and the end. A variant (`crouchAttack`,
  * `aimWalk`, `commanderHit`) stands right after its standard name, a name of the block's own before the hit; names of
  * one rank keep the block's order.
  */
-const standardOrder = ['idle', 'move', 'walk', 'run', 'drive', 'static', 'land', 'jump', 'crouch', 'kneel', 'standUp',
+const standardOrder = ['idle', 'move', 'walk', 'run', 'drive', 'still', 'land', 'jump', 'crouch', 'kneel', 'standUp',
   'aim', 'load', 'attack', 'attack2', 'special', 'salute', 'hit', 'dead', 'wreck']
 
 const own = standardOrder.indexOf('hit') - .5

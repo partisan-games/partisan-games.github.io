@@ -1,4 +1,4 @@
-import { Box3 } from 'three'
+import { restingPose } from '/core3d/actor/aircraft/restingPose.js'
 
 // The map of the Geographic Institute of the JNA shows the planes on the western part of the field, inside the arc of
 // fortified positions (scenes/rajlovac/README.md#rajlovac-1011-avgust-1943). Against raids from the air they stand dispersed, two
@@ -23,6 +23,11 @@ export const parkedAircraft = [
   { kind: 'storch', x: 22, z: -30, yaw: 1.7 },
 ]
 
-export function groundedAircraftOrigin(mesh, height) {
-  return (mesh.position.y - new Box3().setFromObject(mesh).min.y) / height
+/**
+ * How a parked plane of `height` stands on its wheels, as a plane standing `still` does: its model's `origin`, as a share
+ * of its height over the ground, and its nose up by `pitch`, on its tail wheel.
+ */
+export function parkedPose(mesh, height) {
+  const { restHeight, restPitch } = restingPose(mesh)
+  return { origin: restHeight / height, pitch: restPitch }
 }

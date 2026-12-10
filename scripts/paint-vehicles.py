@@ -645,6 +645,9 @@ def ford_wider_tyres():
     write_glb(FORD_MODEL_A, gltf, binary)
 
 
+# the Do 17's materials with pictures
+DO17_PICTURED = ('Cylinder51-FACES', 'Object11-FACES', 'Object09-FACES', 'Torus10-FACES', 'Cylinder62-FACES', 'Line12-FACES', 'Cylinder56-FACES', 'Object10-FACES', 'Cylinder37-FACES', 'Cylinder55-FACES', 'Object16-FACES', 'Cylinder64-FACES', 'kr21-FACES', 'Line06-FACES', 'Sphere02-FACES', 'Box01-FACES_0', 'Cylinder08-FACES', 'Line26-FACES', 'Object01-FACES', 'Cylinder02-FACES', 'kr20-FACES', 'fuz-FACES')
+
 GLB_COLOURS = {
     # the Corsair lowpoly in overall Glossy Sea Blue (ANA 623) of US Navy aircraft from 1944, an approximation, matte
     'assets/models/aircraft/vought-f4u-corsair-lowpoly/model.glb': {'Chassis': from_afar([.12, .16, .27]), 'Chassis_white': from_afar([.12, .16, .27])},
@@ -867,6 +870,8 @@ GLB_COLOURS = {
     # the IS-2 from 3ds Max, one grey model rebuilt with its running gear cut out (scripts/stl-to-glb.py), in 4BO with
     # steel tracks and wheels
     'assets/models/tank/is-2-lowpoly/model.glb': {'paint': from_afar(GREEN_4BO), 'track': TRACK},
+    # the Do 17's pictures as they are, not under the grey of its export that dulled them
+    'assets/models/aircraft/dornier-do-17/model.glb': {name: [1, 1, 1] for name in DO17_PICTURED},
 }
 
 
@@ -886,11 +891,29 @@ BARE_COLOURS = {
         'trackrtrack.mtl': TRACK},
     # the camouflaged armoured train, in Dunkelgrau without its picture, as a grey look of it (owner)
     **{f'assets/models/vehicle/train/{car}/model.glb': {'paint': from_afar(GREY)} for car in ('br57-armored', 'br57-armored-tender')},
+    # the B-25 has only its pixel art (owner): bare, all its pictured parts the olive drab of its pixel-art wings (owner)
+    'assets/models/aircraft/north-american-b-25-mitchell/model.glb': {name: [.325, .345, .224] for name in (
+        'DVIG_LEV-FACES', 'DVIG_PRAV-FACES', 'KRILO_LEV-FACES', 'Line02-FACES', 'Line03-FACES', 'Line04-FACES',
+        'Line13-FACES', 'Line15-FACES', 'NOS-FACES', 'S_22-FACES')},
+    # the Do 17 bare (owner): its airframe in the RLM 70/71 green of its own pictures, each other part in the mean colour
+    # its picture shows on it, by area: tyres, propellers, spinners, glazing frames and fittings
+    'assets/models/aircraft/dornier-do-17/model.glb': {
+        **{name: [.337, .38, .337] for name in ('kr20-FACES', 'kr21-FACES', 'fuz-FACES', 'Cylinder55-FACES', 'Cylinder62-FACES',
+                                                'Cylinder02-FACES', 'Cylinder64-FACES', 'Object01-FACES', 'Object16-FACES',
+                                                'Object09-FACES', 'Object10-FACES', 'Object11-FACES', 'Line26-FACES', 'Cylinder08-FACES')},
+        'Line12-FACES': [1, 1, 1], 'Torus10-FACES': [.104, .104, .104], 'Cylinder51-FACES': [.261, .257, .212],
+        'Cylinder56-FACES': [.858, .052, .054], 'Sphere02-FACES': [.541, .725, .765], 'Cylinder37-FACES': [.489, .502, .486],
+        'Box01-FACES_0': [.4, .4, .4], 'Line06-FACES': [.216, .216, .216]},
 }
 
 
 # GLB pictures whose material is too glossy (roughness .6 from the export) for painted armour: matte as the vehicles' paints are
-MATTE_GLB = {'assets/models/vehicle/armored-car/sdkfz-234-puma/model.glb': ['01_-_Default1']}
+MATTE_GLB = {'assets/models/vehicle/armored-car/sdkfz-234-puma/model.glb': ['01_-_Default1'],
+             # the B-25's painted parts, matt as the tanks' paint (owner)
+             'assets/models/aircraft/north-american-b-25-mitchell/model.glb': [
+                 'DVIG_LEV-FACES', 'DVIG_PRAV-FACES', 'KRILO_LEV-FACES', 'Line02-FACES', 'Line03-FACES', 'Line04-FACES',
+                 'Line13-FACES', 'Line15-FACES', 'NOS-FACES', 'S_22-FACES', 'Flat'],
+             'assets/models/aircraft/dornier-do-17/model.glb': [*DO17_PICTURED, 'Line01-FACES']}
 MATTE_ROUGHNESS = .9
 
 

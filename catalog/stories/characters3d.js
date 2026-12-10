@@ -1,7 +1,6 @@
-import { gameTitles } from '/games.js'
 import weaponStatistics from '/data/weaponStatistics.json' with { type: 'json' }
-import { partisanMixed, chetnikMixed, chetnikField, kocaUniform, savaUniform, germanField, germanMountain, waffenSSField, waffenSSGreatcoat,
-  waffenSSGreatcoatCamouflage, waffenSSCamouflage, waffenSSOfficerGreatcoat, blackSS, waffenSSSnow,
+import { partisanMixed, chetnikMixed, chetnikField, kocaUniform, savaUniform, germanField, germanMountain, waffenSSField,
+  waffenSSCamouflage, waffenSSSnow,
   murgeInfantry, murgeMachineGunner } from '/core/actor/uniforms.js'
 import { DoubleSide, MathUtils, NearestFilter, NearestMipmapLinearFilter } from 'three'
 import Stage3D from '../Stage3D.js'
@@ -31,8 +30,7 @@ import * as chetnikLowpolyModule from '/core3d/actor/derived/ww2/ChetnikLowpoly.
 import { dressSSGunnerCamouflageOf, dressSSGunnerOf, dressSSGunnerSnowOf, gunnerFaces } from '/core3d/actor/derived/ww2/ssGunnerLook.js'
 import { prinzEugen } from '/core3d/actor/derived/ww2/ssUnits.js'
 import { mountainTroops, jaegerTroops } from '/core3d/actor/derived/ww2/heerUnits.js'
-import { dressSSRiflemanCamouflageOf, dressSSRiflemanOf, dressSSRiflemanSnowOf, ssRiflemanFaces } from '/core3d/actor/derived/ww2/ssRiflemanLook.js'
-import { dressSSOfficerOf } from '/core3d/actor/derived/ww2/ssOfficerLook.js'
+import { ssRiflemanFaces } from '/core3d/actor/derived/ww2/ssRiflemanLook.js'
 import GrenadeHand, { grenades } from '/core/gameplay/bodies/characters/GrenadeHand.js'
 import GrenadeModel, { grenadeModels } from '/core3d/actor/GrenadeModel.js'
 import GrenadeInHand from '/core3d/actor/characters/GrenadeInHand.js'
@@ -61,8 +59,6 @@ import * as tankModule from '/core3d/actor/derived/Tank.js'
 import modelStatistics from '/data/modelStatistics.json' with { type: 'json' }
 import * as hotchkissModule from '/core3d/actor/derived/Hotchkiss.js'
 
-/** A character no game uses yet stays in the shared library, ready for one. */
-const library = 'Zajednička biblioteka'
 const kocaCamouflage = { ...kocaUniform, name: 'Maskirna bluza i braon pantalone, partizanska kapa' }
 const nikoletinaClothes = { ...partisanMixed, name: 'Maslinasta bluza, braon pantalone i partizanska kapa' }
 const workerClothes = { ...partisanMixed, name: 'Svetla radnička košulja, maslinaste pantalone i braon kapa' }
@@ -195,8 +191,8 @@ const gunTuning = {
   },
 }
 
-const character = (id, name, game, block, Character) => ({
-  id, name, game, block, stage: Stage3D,
+const character = (id, name, block, Character) => ({
+  id, name, block, stage: Stage3D,
   // the gun in both hands, set by hand to try how it is held, of every soldier (owner, 2026-12-02)
   ...block.description?.twoHandedWeapon && { tuning: [gunTuning] },
   create: async stage => {
@@ -214,7 +210,7 @@ const character = (id, name, game, block, Character) => ({
   },
 })
 
-const plainWorker = character('radnik-3d', 'Radnik', library, workerModule)
+const plainWorker = character('radnik-3d', 'Radnik', workerModule)
 const worker = {
   ...plainWorker,
   looks: [
@@ -333,9 +329,9 @@ const grenadeTunings = (grenades = []) => grenades.map(([kind], order) => ({
   },
 }))
 
-function infantryStory(id, name, game, block) {
+function infantryStory(id, name, block) {
   const uniform = block === partisanModule ? kocaUniform : block === partisanLowpolyModule ? savaUniform : partisanMixed
-  const base = { ...character(id, name, [game, gameTitles('jablanica')].join(', '), block), uniform }
+  const base = { ...character(id, name, block), uniform }
   const source = block.description.model
   // Sava is seen only in his pixel art clothes, not his own nor his own brown blouse, and Koča not in his model's own
   // camouflage (owner, 2026-12-03), and Nikoletina only in his pixel art clothes (owner, 2026-12-05)
@@ -478,7 +474,7 @@ const germanTropical = { ...germanField, name: 'Tropska uniforma kopnene vojske'
   reference: { title: 'Uniforme pojedinih jedinica', href: '/pages/enciklopedija.html#uniforme-pojedinih-jedinica' } }
 
 const germanRifleman = {
-  ...character('nemacki-vojnik-3d', 'Pešadijski strelac', gameTitles('drvar', 'kraljevo', 'rajlovac', 'crveni-krst'), germanSoldierModule),
+  ...character('nemacki-vojnik-3d', 'Pešadijski strelac', germanSoldierModule),
   looks: [
     // his own dress, as in the games: his cloth in feldgrau, drawn as pixel art, with the mountain cap (owner, 2026-12-02)
     { id: 'feldgrau', name: 'Feldgrau', uniform: germanMountain, value: germanSoldierModule.dressRiflemanOf },
@@ -539,9 +535,6 @@ const ssOfficerUnits = { ...ssUnits, choices: [
   { ...ssUnits.choices[1], value: { insignia: {} } },
 ] }
 const ssOfficerOptions = [ssOfficerUnits, ssOfficerFaceOption]
-const ssOfficerLeatherDressOf = soldierDress({ 'mat_5-27d6db40.jpg': 'nazi/armband.webp' }, {
-  takenOff: ['mat_15-color_0.467440-0.467440-0.467440.jpg'],
-})
 
 const tito1944Face = { 'mat_16-2d135560.jpg': 'marsal-tito/textures/head-v2.webp' }
 const tito1943Face = { 'mat_16-2d135560.jpg': 'marsal-tito/textures/head-1943.webp' }
@@ -723,8 +716,7 @@ const ssGunnerPack = accessory('ranac', 'Ranac', [], wearOwnPack)
  * or a flamethrower.
  */
 const germanHeavyInfantry = {
-  ...character('nemacki-ss-mitraljezac-3d', 'SS mitraljezac', gameTitles('rajlovac', 'crveni-krst', 'kraljevo'),
-    germanMachineGunnerModule),
+  ...character('nemacki-ss-mitraljezac-3d', 'SS mitraljezac', germanMachineGunnerModule),
   looks: [
     // his own dress, as in the games: feldgrau with the badges of Prinz Eugen, his black uniform gone (owner, 2026-12-03)
     { id: 'feldgrau', name: 'Feldgrau', value: { dressOf: dressSSGunnerOf }, uniform: waffenSSField },
@@ -793,7 +785,7 @@ function figureStory(id, name, block, reference) {
       value: { outfit } }))
   const weapons = offered(partisanGuns, block.description)
   return {
-    ...character(id, name, library, block), uniform: looks[0].uniform, looks,
+    ...character(id, name, block), uniform: looks[0].uniform, looks,
     tuning: [capTuning(block.capSeat?.look ?? 'sutjeska'), gunTuning, ...grenadeTunings(block.grenades)],
     accessories: block.accessories,
     weapons,
@@ -835,7 +827,7 @@ vlado.looks.unshift({ ...pixelOutfitLook(vladoPixelArt, { useMapColors: true }),
 } })
 vlado.uniform = vlado.looks[0].uniform
 
-const resistanceFighter = infantryStory('borac-pokreta-otpora-3d', 'Radnik', 'Liberated City', resistanceFighterModule)
+const resistanceFighter = infantryStory('borac-pokreta-otpora-3d', 'Radnik', resistanceFighterModule)
 
 /** What a worker of the resistance holds besides a partisan gun, whatever he wears. */
 const bareHands = { id: 'goloruk', name: 'Bez oružja', value: 'unarmed' }
@@ -927,7 +919,7 @@ async function createWorker(stage, way, clothes = {}, weapon = workerGuns[0].val
  * weapons go with every one of them (owner, 2026-12-03).
  */
 const workerFighter = {
-  ...worker, name: resistanceFighter.name, game: resistanceFighter.game,
+  ...worker, name: resistanceFighter.name,
   catalogGroup: resistanceFighter.catalogGroup,
   // pixel art first, as his default look, and his own camouflage left out (owner)
   looks: resistanceFighter.looks.slice(1).map(look => ({ ...look, block: resistanceFighter.block })),
@@ -1002,8 +994,7 @@ const subaraFaceOption = faceOption([
   { id: 'punije', name: 'Punije lice', value: subaraModule.subaraFaces.full },
 ])
 const chetnikRifleman = {
-  ...infantryStory('cetnik-strelac-3d', 'Strelac (šubara)', gameTitles('kraljevo'), chetnikModule),
-  game: gameTitles('kraljevo'),
+  ...infantryStory('cetnik-strelac-3d', 'Strelac (šubara)', chetnikModule),
   uniform: { ...chetnikMixed, name: 'Braon vojnička bluza, kaki pantalone i šubara' },
   looks: [{ id: 'original', name: 'Osnovna' }, chetnikPixelLook],
   lookOptions: [chetnikFaces],
@@ -1045,7 +1036,7 @@ const italianOptions = [italianBranchOption, italianFaceOption]
  * catalogue the SS gunner (owner, 2026-12-03); the soldiers of Jablanica and the mortar crew are named choices of them.
  */
 const italianSoldierStory = {
-  ...character('italijanski-vojnik-3d', 'Vojnik', [library, gameTitles('jablanica')].join(', '), soldierModule),
+  ...character('italijanski-vojnik-3d', 'Vojnik', soldierModule),
   uniform: murgeInfantry,
   lookOptions: italianOptions,
   accessories: Object.values(italianKits),
@@ -1069,7 +1060,7 @@ const ww2Stories = [
   germanHeavyInfantry,
   germanRifleman,
   {
-    ...character('nemacki-strelac-lowpoly-3d', 'Strelac', library, germanLowpolyModule), catalogGroup: ['Vojnici', 'Nemci'],
+    ...character('nemacki-strelac-lowpoly-3d', 'Strelac', germanLowpolyModule), catalogGroup: ['Vojnici', 'Nemci'],
     looks: [
       // his pixel art cloth in the Wehrmacht's standard feldgrau, RAL 6006, the first he is seen in (owner, 2026-12-03)
       { id: 'feldgrau', name: 'Feldgrau', uniform: jaegerGefreiter, value: {
@@ -1089,19 +1080,13 @@ const ww2Stories = [
       createHeavyInfantry(stage, look, armedModule(germanLowpolyModule, weapon), choices),
   },
   // a civilian suit names no army; the agent stays with the Germans by his role
-  { ...character('nacisticki-agent-3d', 'SD agent', library, naziAgentModule), catalogGroup: ['Vojnici', 'Nemci'],
+  { ...character('nacisticki-agent-3d', 'SD agent', naziAgentModule), catalogGroup: ['Vojnici', 'Nemci'],
     weapons: offered(germanGuns, naziAgentModule.description),
     create: (stage, way, look, weapon) => createHeavyInfantry(stage, undefined, armedModule(naziAgentModule, weapon)) },
   {
-    ...character('nacisticki-oficir-3d', 'SS oficir', gameTitles('kraljevo', 'rajlovac'), naziOfficerModule),
-    // his own dress, as in the games: the feldgrau greatcoat of an officer of the Waffen-SS with the badges of Prinz
-    // Eugen (owner, 2026-12-03); and the black leather coat with the party's armband his model was made in
-    looks: [
-      { id: 'feldgrau', name: 'Feldgrau', value: {
-        dressOf: ({ unit = prinzEugen, face }) => dressSSOfficerOf({ unit, face }),
-      }, uniform: waffenSSOfficerGreatcoat },
-      { id: 'kozni-mantil', name: 'Kožni mantil', value: { dressOf: ssOfficerLeatherDressOf }, uniform: blackSS },
-    ],
+    ...character('nacisticki-oficir-3d', 'SS oficir', naziOfficerModule),
+    // his own looks, the first his default in the games too
+    looks: naziOfficerModule.looks.map(({ id, name, uniform, dressOf }) => ({ id, name, uniform, value: { dressOf } })),
     lookOptions: ssOfficerOptions,
     weapons: offered(germanGuns, naziOfficerModule.description),
     create: (stage, way, look, weapon, choices = firstChoices(ssOfficerOptions)) =>
@@ -1109,7 +1094,7 @@ const ww2Stories = [
   },
   // his cap is of his model as marshal, and of his clothes as commander
   withPartisanAccessories({
-    ...character('marsal-tito-3d', 'Drug Tito', library, marshalLowpolyModule),
+    ...character('marsal-tito-3d', 'Drug Tito', marshalLowpolyModule),
     catalogGroup: ['Vojnici', 'Partizani'], uniform: marshalLowpolyUniform,
     looks: [{ id: 'marsalska-1944', name: 'Maršalska 1944', value: {
       dressOf: ({ unit = marshal1944, face = tito1943Face }) => marshalLowpolyDressOf({ unit, face }),
@@ -1131,7 +1116,7 @@ const ww2Stories = [
       createHeavyInfantry(stage, look, armedModule(marshalLowpolyModule, weapon), choices),
   }, ['kapa']),
   withPartisanAccessories({
-    ...character('peko-dapcevic-3d', 'Peko', library, pekoModule),
+    ...character('peko-dapcevic-3d', 'Peko', pekoModule),
     catalogGroup: ['Vojnici', 'Partizani'], uniform: pekoUniform,
     looks: [{ id: 'pixel-art', name: 'Pixel art', uniform: pekoUniform, value: {
       dressOf: ({ unit = pekoPixel1944, face = pekoPixelFace }) => pekoPixelDressOf({ unit, face }),
@@ -1156,23 +1141,17 @@ const ww2Stories = [
     create: (stage, way, look, weapon, choices) => createHeavyInfantry(stage, look, armedModule(pekoModule, weapon), choices),
   }),
   // his cap and holster are of his model
-  withPartisanAccessories(withPartisanGuns(infantryStory('partizan-3d', 'Koča', 'Liberated City, Spomenici', partisanModule)),
+  withPartisanAccessories(withPartisanGuns(infantryStory('partizan-3d', 'Koča', partisanModule)),
     ['kapa', 'futrola']),
   // his own cap is of his model
-  withPartisanAccessories(withPartisanGuns(infantryStory('partizan-jednostavan-model-3d', 'Sava', 'Liberated City',
-    partisanLowpolyModule)), ['kapa']),
+  withPartisanAccessories(withPartisanGuns(infantryStory('partizan-jednostavan-model-3d', 'Sava', partisanLowpolyModule)), ['kapa']),
   withPartisanAccessories(workerFighter),
   withPartisanAccessories(vlado),
   ...women.map(woman => withPartisanAccessories(woman)),
   {
-    ...character('ss-vojnik-3d', 'SS strelac', gameTitles('kraljevo', 'rajlovac'), sSSoldierModule),
-    // his own dress, as in the games: the feldgrau greatcoat of the Waffen-SS with the badges of Prinz Eugen, his grey
-    // one with the party's armband gone; and the same greatcoat and his helmet's cover in Platanen (owner, 2026-12-03)
-    looks: [
-      { id: 'feldgrau', name: 'Feldgrau', value: { dressOf: dressSSRiflemanOf }, uniform: waffenSSGreatcoat },
-      { id: 'maskirna', name: 'Maskirna', value: { dressOf: dressSSRiflemanCamouflageOf }, uniform: waffenSSGreatcoatCamouflage },
-      { id: 'zimska', name: 'Zimska', value: { dressOf: dressSSRiflemanSnowOf }, uniform: waffenSSSnow },
-    ],
+    ...character('ss-vojnik-3d', 'SS strelac', sSSoldierModule),
+    // his own looks, the first his default in the games too
+    looks: sSSoldierModule.looks.map(({ id, name, uniform, dressOf }) => ({ id, name, uniform, value: { dressOf } })),
     lookOptions: [ssUnits, ssRiflemanFaceOption],
     weapons: offered(germanGuns, sSSoldierModule.description),
     create: (stage, way, look, weapon, choices = firstChoices([ssUnits, ssRiflemanFaceOption])) =>
@@ -1181,11 +1160,10 @@ const ww2Stories = [
   // the bare model belongs to no known army (owner, 2026-11-29); only the Italians dressed on it are shown
   italianSoldierStory,
   // his cap is of his model
-  withPartisanAccessories(withPartisanGuns(infantryStory('sovjetski-partizan-3d', 'Nikoletina', 'Liberated City',
-    sovietPartisanModule)), ['kapa']),
+  withPartisanAccessories(withPartisanGuns(infantryStory('sovjetski-partizan-3d', 'Nikoletina', sovietPartisanModule)), ['kapa']),
   chetnikRifleman,
   {
-    ...character('cetnik-subara-3d', 'Mitraljezac', gameTitles('kraljevo'), subaraModule), uniform: { ...chetnikMixed, name: 'Maslinasta bluza, braon pantalone i crna šubara s kokardom' },
+    ...character('cetnik-subara-3d', 'Mitraljezac', subaraModule), uniform: { ...chetnikMixed, name: 'Maslinasta bluza, braon pantalone i crna šubara s kokardom' },
     looks: [
       { id: 'original', name: 'Osnovna' },
       { id: 'pixel-art', name: 'Pixel art', value: true },
@@ -1201,7 +1179,7 @@ const ww2Stories = [
     },
   },
   {
-    ...character('cetnik-lowpoly-3d', 'Strelac', gameTitles('ostrelj'), chetnikLowpolyModule), uniform: chetnikField,
+    ...character('cetnik-lowpoly-3d', 'Strelac', chetnikLowpolyModule), uniform: chetnikField,
     // the simple figure the Chetniks of Oštrelj are, seen only from afar: the rifleman, and the machine gunner in his šubara
     looks: [
       { id: 'sajkaca', name: 'Šajkača' },
@@ -1263,8 +1241,8 @@ function barrelControls(body, gun) {
   }
 }
 
-function tankStory(id, name, game, module, { aimBarrel = false, physical } = {}) {
-  const story = character(id, name, game, module)
+function tankStory(id, name, module, { aimBarrel = false, physical } = {}) {
+  const story = character(id, name, module)
   return {
     ...story, catalogGroup: ['Vozila'], subgroup: 'Tenkovi',
     async create(stage) {
@@ -1290,15 +1268,15 @@ const hotchkissPaint = [
   { id: 'francuski', name: 'Francuski', file: 'tank/hotchkiss-h35.glb' },
 ].map(({ file, ...look }) => {
   const model = { ...hotchkissModule.description.model, file }
-  return { ...look, value: tankStory('hotchkiss-h35-3d', 'Hotchkiss H35', 'Siege of Kraljevo', {
+  return { ...look, value: tankStory('hotchkiss-h35-3d', 'Hotchkiss H35', {
     models: [model], description: { ...hotchkissModule.description, model },
   }, { aimBarrel: true, physical: modelStatistics['hotchkiss-h35'] }) }
 })
 
 export const vehicles = [
-  tankStory('tenk-3d', 'Renault FT', gameTitles('rajlovac'), tankModule, { physical: modelStatistics['renault-ft'] }),
+  tankStory('tenk-3d', 'Renault FT', tankModule, { physical: modelStatistics['renault-ft'] }),
   {
-    ...tankStory('hotchkiss-h35-3d', 'Hotchkiss H35', 'Siege of Kraljevo', hotchkissModule, { aimBarrel: true, physical: modelStatistics['hotchkiss-h35'] }),
+    ...tankStory('hotchkiss-h35-3d', 'Hotchkiss H35', hotchkissModule, { aimBarrel: true, physical: modelStatistics['hotchkiss-h35'] }),
     looks: hotchkissPaint,
     create: (stage, _way, look = hotchkissPaint[0].value) => look.create(stage),
   },

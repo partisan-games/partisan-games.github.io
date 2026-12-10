@@ -116,6 +116,7 @@ export const texts = {
     task: goal => `Score ${goal} points by destroying enemy objects.`,
     score: 'Score',
     warCrime: 'No! Destruction of civilian buildings is a war crime.',
+    homeward: 'Mission accomplished! Returning to base.',
     victory: 'You have completed the mission.',
     defeat: 'You have failed.',
   },

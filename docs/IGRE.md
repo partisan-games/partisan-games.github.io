@@ -24,7 +24,7 @@ Istorija je izvor ideja i ukus igre, ne presudno merilo izbora. Oružje koje su 
 
 **Nemačke uniforme** se biraju iz [slikovne mape](ART.md#mapa-uniformi), a obrazloženja i ograničenja dokaza su u [istraživačkim beleškama](references/ww2-yu/nemacke-uniforme/istrazivanje.md). Opšti spisak jedinica ili projektni crtež ne potvrđuju određeni komplet u konkretnoj bici.
 
-Pre izbora odrediti **period, područje i sukobljene strane** konkretnog nivoa. Za novog protivnika ili opremu zapisati **naziv i varijantu → ko je koristi → kada i gde → ulogu i naoružanje → izvor i stepen pouzdanosti → vezani asset i primenu u igri**. Ako podatak nije poznat, označiti ga kao neproveren; ne popunjavati pretpostavkom.
+Pre izbora odrediti **period, područje i sukobljene strane** konkretnog nivoa. Za novog protivnika ili opremu zapisati **naziv i varijantu → ko je koristi → kada i gde → ulogu i naoružanje → izvor i stepen pouzdanosti → vezani asset i primenu u igri**. Ako podatak nije poznat, procenjuje se po srodnim tipovima i označava kao procena (vlasnik).
 
 Kontekst nivoa izvodi se iz istraženog događaja: **istorijski događaj → mesto i datum → jedinice i protivnici → potvrđena oprema → priča i ciljevi → teren, građevine i pozadina bitke**. Naziv mesta, priču i art pozadine ne određivati pre te provere. Fotografije, karte i opisi predela služe za izgled terena i naselja u odgovarajućem periodu; scenske pojedinosti koje izvori ne potvrđuju jasno odvojiti kao umetničku rekonstrukciju.
 
@@ -78,7 +78,7 @@ Pozadine su **omaž mestima**, sa izgledom iz Drugog svetskog rata, bez rekonstr
 
 ### Godišnja doba ratnih ambijenata
 
-Godišnje doba se određuje prema datumu izabrane bitke; vegetacija, sneg po visini i stanje tla umetnička su rekonstrukcija sezone, ne dokaz vremena konkretnog dana.
+Godišnje doba se određuje prema datumu izabrane bitke i određuje scenografiju i uniforme: zimsku ili letnju opremu iz [mape uniformi](ART.md#mapa-uniformi). Vegetacija, sneg po visini i stanje tla umetnička su rekonstrukcija sezone, ne dokaz vremena konkretnog dana.
 
 | Ambijent | Vremenski oslonac | Smer za art |
 |---|---|---|

@@ -55,7 +55,7 @@ Vlasnikovi nazivi koji se koriste u razgovoru, a nisu očigledni iz koda.
 | Oznake, oznake jedinice | Oznake su znaci na uniformi (kragna, rukav, šlem), ušiveni preko modela [wearInsignia](../core3d/actor/characters/wearInsignia.js); standardne su iste za celu vojsku, a oznake jedinice su zapis u [ssUnits.js](../core3d/actor/derived/ww2/ssUnits.js) koji ih menja na svom mestu, na svakoj varijaciji. Podrazumevana jedinica SS vojnika je „Prinz Eugen”, a drugu zadaje nivo, kao i lice: [soldierDress](../core3d/actor/characters/soldierDress.js), lica mitraljesca u `gunnerFaces` | [Oznake jedinica](OZNAKE.md#oznake-jedinica) |
 | Partizanka, triglavka | Kapa partizana u artu projekta | [Prihvaćen art](IGRE.md#prihvaćen-art-projekta) |
 | Pogled, prikaz, perspektiva, POV: bočno, spreda, odozgo | Ugao iz kog se predmet vidi: igra ga zadaje projekcijom kamere, a atlas nosi `view` (`side`, `front`, `rear`), pogled za koji je nacrtan | [Kompletan lik](ART.md#kompletan-lik-i-pogledi) |
-| Pre Starta | Sve što igra učita pre nego što igrač pritisne Start; meri se `npm run load-size`, cilj je najviše 5 MB | [EN-03](PLAN.md#en-03) |
+| Pre Starta | Sve što igra učita pre nego što igrač pritisne Start; meri se `npm run load-size`, cilj je najviše 5 MB | [OPTIMIZACIJA](OPTIMIZACIJA.md#ciljevi) |
 | Precrtavanje | Nov crtež preko izvorne slike ili postojeće teksture 3D modela, u traženom stilu, bez menjanja geometrije | [Izvori i priprema](ART.md#izvori-i-priprema) |
 | Prolazni dim | [FadingSmoke](../core/actor/effects/FadingSmoke.js): dim bez goriva koji se raziđe | [Oštećenja](ART.md#oštećenja) |
 | Sidrište; linija oslonca | Tačka kadra vezana za položaj objekta; linija na kojoj čizme, točkovi ili trup naležu na tlo | [ART](ART.md#2d-akteri) |

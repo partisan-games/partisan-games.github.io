@@ -116,7 +116,8 @@ const inside = (point, side, forward, slack = 0, { mirror, inner, outer, centre,
 
 // connected pieces, welded by position across all primitives
 const parent = new Map()
-const find = k => {
+const find = key => {
+  let k = key
   while (parent.get(k) !== k) {
     parent.set(k, parent.get(parent.get(k)))
     k = parent.get(k)
@@ -221,6 +222,7 @@ const source = spec.donor ? await donorWheel()
 if (!source) throw new Error('source wheel is not one of the wheels')
 
 // a spare wheel is the source turned so that its outer face looks along `outward`, about the middle of its triangles
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
 const sourcePoints = source.found.flat().flatMap(t => t.map(v => v.POSITION))
 const sourceMiddle = [0, 1, 2].map(a => (Math.min(...sourcePoints.map(p => p[a])) + Math.max(...sourcePoints.map(p => p[a]))) / 2)
 const turnTo = outward => {
@@ -239,7 +241,6 @@ const turnTo = outward => {
 }
 // the normals of the source, from its shape: area-weighted over the welded corners, across edges smoother than SMOOTH_ANGLE
 const sub = (a, b) => a.map((v, i) => v - b[i])
-const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
 const unit = v => {
   const length = Math.hypot(...v) || 1
   return v.map(x => x / length)

@@ -1,4 +1,3 @@
-import { gameTitles } from '/games.js'
 import { partisanMixed, italianField } from '/core/actor/uniforms.js'
 import { separateModels } from './catalogEntries.js'
 import { playerControls } from '../playerControls.js'
@@ -87,20 +86,17 @@ const armies = (partisan, italian) => [
   { id: italian, name: italian[0].toUpperCase() + italian.slice(1), value: true },
 ]
 
-const game = gameTitles('uprising')
-const mortarGame = 'Ustanak, proba sa minobacačima'
-
 /** An Italian fighter, ready for any level: it flies, fires its guns at the stand-in, is hit, burns and falls. */
 const plane = name => (stage, way) => levelFighter(stage, way, { kind: fighterModule.fighterKinds[name],
   view: (body, views) => new PictureAircraftSprite(body, { picture: aircraftPictures[name], ...views }) })
 
 export const aircraft = [
-  { id: 'fiat-cr42', name: 'Fiat CR.42', game, pxPerMeter, way: -1, block: fighterModule, create: plane('fiatCr42') },
-  { id: 'imam-ro57', name: 'IMAM Ro.57', game, pxPerMeter, way: -1, block: fighterModule, create: plane('imamRo57') },
+  { id: 'fiat-cr42', name: 'Fiat CR.42', pxPerMeter, way: -1, block: fighterModule, create: plane('fiatCr42') },
+  { id: 'imam-ro57', name: 'IMAM Ro.57', pxPerMeter, way: -1, block: fighterModule, create: plane('imamRo57') },
 ]
 
 export const soldiers = [
-  { id: 'italijanski-strelac-04', name: 'Pešadijski strelac (04)', game: 'Kandidat — jednostavniji piksel art sa crnom konturom',
+  { id: 'italijanski-strelac-04', name: 'Pešadijski strelac (04)',
     pxPerMeter, way: 1, block: sideSoldierModule,
     art: italianRifleman04Views.side, artViews: italianRifleman04Views, looks: [
       { id: 'bocno', name: 'Bočno', value: 'side' },
@@ -114,7 +110,7 @@ export const soldiers = [
       const body = new SideSoldier({ kind, ...placed(stage, way), y: kind.size.height / 2, targets: [stage.dummy] })
       return put(stage, body, new SideSoldierSprite(body, { art: italianRifleman04Views[view], ...views(stage) }))
     } },
-  { id: 'italijanski-strelac-02', name: 'Pešadijski strelac (02)', game: 'Kandidat — novi piksel art',
+  { id: 'italijanski-strelac-02', name: 'Pešadijski strelac (02)',
     pxPerMeter, way: 1, block: sideSoldierModule,
     art: italianRifleman02Views.side, artViews: italianRifleman02Views, looks: [
       { id: 'bocno', name: 'Bočno', value: 'side' },
@@ -128,8 +124,8 @@ export const soldiers = [
       const body = new SideSoldier({ kind, ...placed(stage, way), y: kind.size.height / 2, targets: [stage.dummy] })
       return put(stage, body, new SideSoldierSprite(body, { art: italianRifleman02Views[view], ...views(stage) }))
     } },
-  { id: 'partizanski-strelac', art: partisanMovement, name: 'Strelac', game, pxPerMeter, way: 1, block: sideSoldierModule, create: skirmisher },
-  { id: 'partizanka-03', name: 'Partizanka', game: gameTitles('franjo-kluz'),
+  { id: 'partizanski-strelac', art: partisanMovement, name: 'Strelac', pxPerMeter, way: 1, block: sideSoldierModule, create: skirmisher },
+  { id: 'partizanka-03', name: 'Partizanka',
     art: partisanWomanRifle, pxPerMeter, way: 1, block: sideSoldierModule,
     create(stage, way) {
       const { skirmisher: original } = sideSoldierModule.sideSoldiers
@@ -137,7 +133,7 @@ export const soldiers = [
       const body = new SideSoldier({ kind, ...standing(stage, way, kind) })
       return put(stage, body, new SideSoldierSprite(body, { art: partisanWomanRifle, ...views(stage) }))
     } },
-  { id: 'partizanka-ogrtac', name: 'Partizanka (ogrtač)', game: 'Kandidat — maskirni ogrtač i automat prema ilustraciji',
+  { id: 'partizanka-ogrtac', name: 'Partizanka (ogrtač)',
     art: partisanWomanCape, pxPerMeter, way: 1, block: sideSoldierModule,
     create(stage, way) {
       const { skirmisher: original, germanGunner: gunner } = sideSoldierModule.sideSoldiers
@@ -146,7 +142,7 @@ export const soldiers = [
       const body = new SideSoldier({ kind, ...standing(stage, way, kind) })
       return put(stage, body, new SideSoldierSprite(body, { art: partisanWomanCape, ...views(stage) }))
     } },
-  { id: 'partizanka-drvar', name: 'Partizanka (Drvar)', game: gameTitles('neretva', 'trieste'),
+  { id: 'partizanka-drvar', name: 'Partizanka (Drvar)',
     art: partisanWomanDrvar, pxPerMeter, way: 1, block: sideSoldierModule,
     create(stage, way) {
       const { skirmisher: original } = sideSoldierModule.sideSoldiers
@@ -156,7 +152,7 @@ export const soldiers = [
       walksAndRuns(body, { walk: kind.speed, run: 3.5 })
       return put(stage, body, new SideSoldierSprite(body, { art: partisanWomanDrvar, ...views(stage) }))
     } },
-  { id: 'italijanski-strelac', art: italianRiflemanViews.side, name: 'Pešadijski strelac', game, pxPerMeter, way: -1, block: sideSoldierModule,
+  { id: 'italijanski-strelac', art: italianRiflemanViews.side, name: 'Pešadijski strelac', pxPerMeter, way: -1, block: sideSoldierModule,
     artViews: italianRiflemanViews, looks: [
       { id: 'bocno', name: 'Bočno', value: 'side' },
       { id: 'spreda', name: 'Spreda', value: 'front' },
@@ -164,11 +160,11 @@ export const soldiers = [
     create(stage, way, view = 'side') {
       return skirmisher(stage, way, true, view)
     } },
-  { id: 'zastavnik', art: flagBearerArt.partisan, name: 'Zastavnik', game, pxPerMeter, way: 1, looks: armies('partizanski', 'italijanski'), block: bearerModule, create: bearer,
+  { id: 'zastavnik', art: flagBearerArt.partisan, name: 'Zastavnik', pxPerMeter, way: 1, looks: armies('partizanski', 'italijanski'), block: bearerModule, create: bearer,
     modelNames: { partizanski: 'Zastavnik', italijanski: 'Pešadijski zastavnik' } },
-  { id: 'posada-topa', art: uprisingArt.partisanCrew, name: 'Posada topa', game, pxPerMeter, way: 1, looks: armies('partizanska', 'italijanska'), block: crewModule, create: crew,
+  { id: 'posada-topa', art: uprisingArt.partisanCrew, name: 'Posada topa', pxPerMeter, way: 1, looks: armies('partizanska', 'italijanska'), block: crewModule, create: crew,
     modelNames: { partizanska: 'Posada topa', italijanska: 'Posada topa' } },
-  { id: 'posada-minobacaca', art: mortarCrewArt, name: 'Posada minobacača', game: mortarGame, pxPerMeter, way: 1, looks: armies('partizanska', 'italijanska'),
+  { id: 'posada-minobacaca', art: mortarCrewArt, name: 'Posada minobacača', pxPerMeter, way: 1, looks: armies('partizanska', 'italijanska'),
     block: crewModule, create: mortarCrew,
     modelNames: { partizanska: 'Posada minobacača', italijanska: 'Posada minobacača' } },
 ].flatMap(story => story.looks && !story.artViews ? separateModels(story).map((model, index) => ({ ...model,
@@ -179,6 +175,6 @@ export const soldiers = [
 })) : [story])
 
 export const artillery = [
-  { id: 'ustanak-top', name: 'Schneider 155', game, pxPerMeter, way: 1, block: fieldGunModule, create: gun },
-  { id: 'minobacac-81', name: 'Minobacač 81', game: mortarGame, pxPerMeter, way: 1, block: mortarModule, create: mortarPiece },
+  { id: 'ustanak-top', name: 'Schneider 155', pxPerMeter, way: 1, block: fieldGunModule, create: gun },
+  { id: 'minobacac-81', name: 'Minobacač 81', pxPerMeter, way: 1, block: mortarModule, create: mortarPiece },
 ]

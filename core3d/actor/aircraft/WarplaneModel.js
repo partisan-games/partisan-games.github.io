@@ -267,8 +267,8 @@ export default class WarplaneModel {
     }
     // the smoke trails longer the more of its health it has lost, whatever its health
     this.smoke?.update(dt, t, { min: 5 * body.health.current / body.health.maximum - 5 })
-    // static, its propellers stand still
-    if (body.state !== 'static')
+    // still, its propellers stand still
+    if (body.state !== 'still')
       this.propellers.forEach((propeller, i) => propeller.rotateOnAxis(this.propellerAxes[i], -propellerTurn(body.speed, dt)))
     this.syncBombs()
     this.bombs.forEach(bomb => bomb.update())

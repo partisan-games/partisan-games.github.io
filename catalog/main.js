@@ -12,7 +12,7 @@ import weaponStatistics from '/data/weaponStatistics.json' with { type: 'json' }
 import keepStocked from './keepStocked.js'
 import { copyIcon, startingValues, tuningSection } from './tuningControls.js'
 import kinds from './stories/index.js'
-import { takeOffAccessory, wearAccessory, wornAccessory } from '/core3d/actor/characters/accessories.js'
+import { choose, takeOffAccessory, wearAccessory, wornAccessory } from '/core3d/actor/characters/accessories.js'
 import { requestModels } from '/core3d/assets/models.js'
 import Spinner from '/ui/Spinner.js'
 import { isRecording, savePicture, toggleVideo } from './capture.js'
@@ -565,7 +565,7 @@ panel.addEventListener('change', event => {
   if ('accessory' in event.target.dataset) {
     const { story } = shown
     if (!chosenAccessories.has(story)) chosenAccessories.set(story, new Map())
-    chosenAccessories.get(story).set(event.target.value, true)
+    choose(chosenAccessories.get(story), story.accessories, event.target.value)
     return wearChosen().then(() => shown && drawPanel())
   }
   if ('weapon' in event.target.dataset) {

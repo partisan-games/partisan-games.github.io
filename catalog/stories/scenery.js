@@ -1,4 +1,3 @@
-import { gameTitles } from '/games.js'
 import SceneryLayer, * as sceneryModule from '/core/SceneryLayer.js'
 import sceneryArt from '/core/sceneryArt.js'
 import GameObject2D, * as pictureModule from '/core/actor/GameObject2D.js'
@@ -24,7 +23,7 @@ const groups = { fallen: 'Pali borci', blood: 'Krv' }
 const props = Object.entries(sceneryArt).filter(([, art]) => art.kind !== 'wreck').map(([id, art]) => {
   const [side] = id.split('-')
   return {
-    id, name: names[id] ?? fallen[side], game: gameTitles('syrmian-front'), block: sceneryModule,
+    id, name: names[id] ?? fallen[side], block: sceneryModule,
     catalogGroup: ['Scenografija', groups[art.kind]],
     create: stage => put(stage, new SceneryLayer([{ id, x: stage.width / 2, y: stage.groundY }])),
   }
@@ -50,36 +49,36 @@ const picture = (stage, src, { scale = 1, onGround = true } = {}) => {
 }
 
 const pictures = [
-  { id: 'crkva-do-trsta', name: 'Crkva', game: gameTitles('trieste'), group: 'Građevine', src: 'game-ready/scenery/crkva-do-trsta.webp' },
-  { id: 'kamena-kuca-do-trsta', name: 'Kamena kuća', game: gameTitles('trieste'), group: 'Građevine',
+  { id: 'crkva-do-trsta', name: 'Crkva', group: 'Građevine', src: 'game-ready/scenery/crkva-do-trsta.webp' },
+  { id: 'kamena-kuca-do-trsta', name: 'Kamena kuća', group: 'Građevine',
     src: 'game-ready/scenery/do-trsta/kuca-04.webp' },
-  { id: 'kuca-sa-dimnjakom-do-trsta', name: 'Kuća (dimnjak)', game: gameTitles('trieste'), group: 'Građevine',
+  { id: 'kuca-sa-dimnjakom-do-trsta', name: 'Kuća (dimnjak)', group: 'Građevine',
     src: 'game-ready/scenery/do-trsta/kuca-07.webp' },
-  { id: 'aerodrom-franjo-kluz', name: 'Zgrada aerodroma', game: gameTitles('franjo-kluz'), group: 'Građevine',
+  { id: 'aerodrom-franjo-kluz', name: 'Zgrada aerodroma', group: 'Građevine',
     src: 'game-ready/scenery/franjo-kluz/aerodrom.webp' },
-  { id: 'rusevina-franjo-kluz', name: 'Ruševina', game: gameTitles('franjo-kluz'), group: 'Ruine',
+  { id: 'rusevina-franjo-kluz', name: 'Ruševina', group: 'Ruine',
     src: 'game-ready/scenery/franjo-kluz/ruina.webp' },
-  { id: 'baza-vis', name: 'Viška baza', game: gameTitles('vis'), group: 'Građevine',
+  { id: 'baza-vis', name: 'Viška baza', group: 'Građevine',
     src: 'game-ready/scenery/vis/baza.webp', view: { onGround: false } },
-  { id: 'ostrvo-vis', name: 'Ostrvo', game: gameTitles('vis'), group: 'Teren',
+  { id: 'ostrvo-vis', name: 'Ostrvo', group: 'Teren',
     src: 'game-ready/scenery/vis/ostrvo.webp', view: { scale: 2, onGround: false } },
-  { id: 'sumarak', name: 'Šumarak', game: gameTitles('trieste'), group: 'Teren', src: 'game-ready/scenery/shumarak.webp' },
-  { id: 'krater-neretva', name: 'Krater', game: gameTitles('neretva'), group: 'Tragovi rata', src: 'game-ready/scenery/neretva-crater.webp' },
-  { id: 'granata', name: 'Granata', game: gameTitles('franjo-kluz'), group: 'Predmeti',
+  { id: 'sumarak', name: 'Šumarak', group: 'Teren', src: 'game-ready/scenery/shumarak.webp' },
+  { id: 'krater-neretva', name: 'Krater', group: 'Tragovi rata', src: 'game-ready/scenery/neretva-crater.webp' },
+  { id: 'granata', name: 'Granata', group: 'Predmeti',
     src: iconImages.ammunition, view: { scale: 4, onGround: false } },
-  { id: 'molotovljev-koktel-zuta-flasa', name: 'Molotovljev koktel (žuta flaša)', game: 'Katalog', group: 'Predmeti',
+  { id: 'molotovljev-koktel-zuta-flasa', name: 'Molotovljev koktel (žuta flaša)', group: 'Predmeti',
     src: 'game-ready/predmeti/molotov/yellow-lit.webp', view: { scale: 4, onGround: false } },
 ]
 
 export const scenery = [
   ...props,
   {
-    id: 'olupina-poljskog-topa', name: 'Olupina poljskog topa', game: 'Katalog', block: sceneryModule,
+    id: 'olupina-poljskog-topa', name: 'Olupina poljskog topa', block: sceneryModule,
     catalogGroup: ['Scenografija', 'Olupine'],
     create: stage => put(stage, new SceneryLayer([{ id: 'field-gun-wreck', x: stage.width / 2, y: stage.groundY }])),
   },
   {
-    id: 'molotovljev-koktel', name: 'Molotovljev koktel', game: 'Katalog', block: pictureModule,
+    id: 'molotovljev-koktel', name: 'Molotovljev koktel', block: pictureModule,
     catalogGroup: ['Scenografija', 'Predmeti'],
     looks: [
       { id: 'zapaljeno', name: 'Zapaljeno', value: 'game-ready/predmeti/molotov/lit.webp' },
@@ -88,7 +87,7 @@ export const scenery = [
     create: (stage, _way, src = 'game-ready/predmeti/molotov/lit.webp') => picture(stage, src, { scale: 4, onGround: false }),
   },
   {
-    id: 'prskanje-vode', name: 'Prskanje vode', game: 'Katalog', block: spriteModule,
+    id: 'prskanje-vode', name: 'Prskanje vode', block: spriteModule,
     catalogGroup: ['Scenografija', 'Efekti'],
     create: stage => put(stage, new Sprite('game-ready/effects/water-splash/splash.webp', {
       x: stage.width / 2, y: stage.groundY - 54, width: 256, height: 256,
@@ -96,16 +95,16 @@ export const scenery = [
     })),
   },
   {
-    id: 'sanduk-otpisani', name: 'Sanduk zaliha', game: gameTitles('belgrade'), block: supplyCrateModule,
+    id: 'sanduk-otpisani', name: 'Sanduk zaliha', block: supplyCrateModule,
     catalogGroup: ['Scenografija', 'Predmeti'],
     create: stage => put(stage, new SupplyCrate({ x: stage.width / 2, feet: stage.groundY })),
   },
-  ...pictures.map(({ id, name, game, group, src, view }) => ({
-    id, name, game, block: pictureModule, catalogGroup: ['Scenografija', group],
+  ...pictures.map(({ id, name, group, src, view }) => ({
+    id, name, block: pictureModule, catalogGroup: ['Scenografija', group],
     create: stage => picture(stage, src, view),
   })),
   ...[['rov', 'Rov', 'trench'], ['gomila-kamenja', 'Gomila kamenja', 'stones']].map(([id, name, kind]) => ({
-    id, name, game: gameTitles('neretva'), block: coverModule, catalogGroup: ['Scenografija', 'Zakloni'],
+    id, name, block: coverModule, catalogGroup: ['Scenografija', 'Zakloni'],
     create: stage => standing(stage, new Cover({ kind, scale: 2 })),
   })),
 ]

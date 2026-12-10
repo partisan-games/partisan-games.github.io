@@ -24,8 +24,3 @@ export const games = {
   bihac: { year: '1942', title: 'Bihać Republic', subtitle: 'Liberated City Tour' },
 }
 
-/** The titles of the games of these scene folders, as one line. */
-export const gameTitles = (...paths) => paths.map(path => {
-  if (!games[path]) throw new Error(`Unknown game: ${path}`)
-  return games[path].title
-}).join(', ')

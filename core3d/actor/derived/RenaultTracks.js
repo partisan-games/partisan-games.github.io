@@ -1,4 +1,5 @@
-import { DataTexture, MathUtils, NearestFilter, NearestMipmapLinearFilter, RepeatWrapping, SRGBColorSpace, Vector3 } from 'three'
+import { DataTexture, MathUtils, MeshStandardMaterial, NearestFilter, NearestMipmapLinearFilter, RepeatWrapping, SRGBColorSpace,
+  Vector3 } from 'three'
 
 // The two continuous belts in the Renault FBX. Wheels and suspension keep their original UVs.
 const tracks = [
@@ -12,6 +13,23 @@ const loop = [
   [6.26, -130.92], [-12.15, -150.91], [-39.97, -151.91], [-62.26, -129.86],
 ]
 const links = 40
+
+// Its colours seen without its pictures, in sRGB, as the standard of a vehicle so seen (docs/OBRADA-3D.md): the hull the
+// French dark green the FT kept in Yugoslav service, of which no value survives, so an approximation by the dark greens
+// of its time model makers paint (HUNGARIAN_GREEN, RLM_71 in scripts/paint-vehicles.py), as it looks from afar
+// (from_afar there); the belts the bare steel of tracks (TRACK there) and the wheels and suspension, the dark steel half
+// of its picture, a shade lighter (ROAD_WHEEL).
+const hullColour = [.28, .31, .21].map(c => c + .07 * (1 - c))
+const trackColour = [.23, .21, .19]
+const runningGearColour = trackColour.map(c => 1.35 * c)
+
+/**
+ * A matt paint of `material`'s picture, as the materials of the other tanks (the Hotchkiss's), not its loader's dull
+ * Lambert: rough and not metal, the treads a little metal; and its colour seen without the picture.
+ */
+const matt = (material, bare, { map = material.map, roughness = .9, metalness = 0 } = {}) => new MeshStandardMaterial({
+  name: material.name, map, side: material.side, roughness, metalness, userData: { bare },
+})
 let perimeter = 0
 const segments = loop.map(([y, z], index) => {
   const [endY, endZ] = loop[(index + 1) % loop.length]
@@ -38,11 +56,13 @@ function alongBelt(y, z) {
 function beltGeometry(source) {
   const geometry = source.clone()
   const { position, uv } = geometry.attributes
-  const body = [], belts = [[], []]
+  const body = [], belts = [[], []], runningGear = []
   for (let i = 0; i < position.count; i += 3) {
     const belt = tracks.findIndex(({ start, count }) => i >= start && i < start + count)
     if (belt < 0) {
-      body.push(i, i + 1, i + 2)
+      // the wheels and suspension take the right, steel half of the picture, the hull the left, green one
+      const steel = uv.getX(i) + uv.getX(i + 1) + uv.getX(i + 2) >= 1.5
+      ;(steel ? runningGear : body).push(i, i + 1, i + 2)
       continue
     }
     const [left, right] = tracks[belt].across
@@ -57,10 +77,11 @@ function beltGeometry(source) {
     belts[belt].push(...points)
   }
   geometry.clearGroups()
-  geometry.setIndex([...body, ...belts.flat()])
+  geometry.setIndex([...body, ...belts.flat(), ...runningGear])
   geometry.addGroup(0, body.length, 0)
   geometry.addGroup(body.length, belts[0].length, 1)
   geometry.addGroup(body.length + belts[0].length, belts[1].length, 2)
+  geometry.addGroup(body.length + belts[0].length + belts[1].length, runningGear.length, 3)
   return geometry
 }
 
@@ -75,7 +96,8 @@ export default function renaultTracks(mesh, body) {
   const part = mesh.getObjectByName('GUN_FT17P_LP')
   if (!part?.isMesh || part.geometry.attributes.position.count !== 2592) return null
   const geometry = beltGeometry(part.geometry)
-  const armor = part.material
+  const armor = matt(part.material, hullColour)
+  const runningGear = matt(part.material, runningGearColour)
   const materials = tracks.map(() => {
     const map = new DataTexture(tile, 16, 8)
     map.colorSpace = SRGBColorSpace
@@ -84,12 +106,10 @@ export default function renaultTracks(mesh, body) {
     map.minFilter = NearestMipmapLinearFilter
     map.generateMipmaps = true
     map.needsUpdate = true
-    const material = armor.clone()
-    material.map = map
-    return material
+    return matt(armor, trackColour, { map, roughness: .86, metalness: .17 })
   })
   part.geometry = geometry
-  part.material = [armor, ...materials]
+  part.material = [armor, ...materials, runningGear]
   part.updateWorldMatrix(true, false)
   const worldScale = part.getWorldScale(new Vector3()).x
   const linkLength = perimeter * worldScale / links
@@ -117,6 +137,8 @@ export default function renaultTracks(mesh, body) {
         material.map.dispose()
         material.dispose()
       }
+      armor.dispose()
+      runningGear.dispose()
     },
   }
 }

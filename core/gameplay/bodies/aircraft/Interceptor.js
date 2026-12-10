@@ -5,7 +5,7 @@ import Bullet from '../projectiles/Bullet.js'
 import FallingBomb from '../projectiles/FallingBomb.js'
 import { hits, toughness } from '../../durability.js'
 import { firearmOf } from '../../Firearm.js'
-import { mayEnter, staticState, touchdown } from './planeStates.js'
+import { mayEnter, stillOnGround, touchdown } from './planeStates.js'
 
 /**
  * A fighter that hunts a bomber, in the bomber's own frame, where the world flows past: it closes at `speed` metres a
@@ -16,12 +16,13 @@ import { mayEnter, staticState, touchdown } from './planeStates.js'
  * as tough as a fighter of `durability`, and drops a bomb at most every `bombReload` seconds.
  * Nearer than `breakAway` it pulls away, and comes round again once `reach` metres off; it keeps between `floor` and
  * `ceiling` metres above the ground. Shot down, it dives at `fall` metres a second, rolling `crashRoll` a second; set to
- * land, it glides down `glide` radians nose down and on the ground brakes as every plane does.
+ * land, it glides down `glide` radians nose down, the last `flare` metres raising its nose to how it stands on its
+ * wheels and sinking down to `touchdown` of its glide, and on the ground brakes as every plane does.
  * Flown by a player, it climbs or dives at up to `climb` radians.
  */
 export const interceptor = { speed: 45, turn: 1.2, range: 150, cone: .15, interval: .15, bulletSpeed: 160, life: 1.5,
   pace: .2, hitShare: .02, breakAway: 30, reach: 220, floor: 12, ceiling: 140, fall: 18, crashRoll: 2,
-  glide: .15, climb: .5, bombReload: .5 }
+  glide: .15, flare: 8, touchdown: .15, climb: .5, bombReload: .5 }
 
 /**
  * A gun of a plane as it fires: the rounds of its kind, from `weaponStatistics` by its `gun` key, or a machine gun's
@@ -44,12 +45,23 @@ const states = {
   idle: straight,
   move: straight,
   /** It stands still. */
-  static: staticState,
+  still: stillOnGround,
   /** It glides down to the ground and rolls to a stop, for good. */
   land: {
     update: (plane, dt) => {
-      if (!plane.airborne) plane.speed = Math.max(0, plane.speed - touchdown.brake * dt)
-      plane.fly(plane.airborne ? -interceptor.glide : 0, dt)
+      const height = plane.y - plane.groundAt(plane.x, plane.z) - plane.restHeight
+      if (height > 0) {
+        // lower than `flare` it raises its nose, easing to how it stands on its wheels, and sinks ever slower
+        const share = Math.min(1, height / interceptor.flare)
+        plane.fly(share * -interceptor.glide + (1 - share) * plane.restPitch, dt)
+        plane.vy = -plane.speed * Math.sin(interceptor.glide) * Math.max(share, interceptor.touchdown)
+        return
+      }
+      // on its wheels it rolls level along the ground, its nose at rest
+      plane.speed = Math.max(0, plane.speed - touchdown.brake * dt)
+      plane.fly(0, dt)
+      plane.pitch = plane.restPitch
+      plane.vy = 0
     },
   },
   /** It flies at its target and fires when it has it in its sights. */
@@ -95,9 +107,9 @@ const states = {
  */
 export default class Interceptor extends Body {
   constructor({ target, clock, groundAt = () => 0, size = { length: 4, height: 1.5, width: 4 }, guns, bombs = 0,
-    hitShare = interceptor.hitShare, random = Math.random, ...rest } = {}) {
+    hitShare = interceptor.hitShare, random = Math.random, restHeight = size.height / 2, restPitch = 0, ...rest } = {}) {
     super({ size, ...toughness('fighter'), ...rest, states, initial: 'attack' })
-    Object.assign(this, { target, groundAt, hitShare, random, speed: interceptor.speed })
+    Object.assign(this, { target, groundAt, hitShare, random, restHeight, restPitch, speed: interceptor.speed })
     this.guns = (guns ?? [{ at: [{ ahead: size.length / 2, up: 0, side: 0 }] }]).map(gun => mounted(gun, clock))
     this.roll = 0
     /** What a player tells it, each from -1 to 1: right or left, and up or down. */
@@ -126,7 +138,7 @@ export default class Interceptor extends Body {
   }
 
   get airborne() {
-    return this.y > this.groundAt(this.x, this.z) + this.size.height / 2
+    return this.y > this.groundAt(this.x, this.z) + this.restHeight
   }
 
   /** Points its nose straight at its target. */
@@ -239,9 +251,9 @@ export default class Interceptor extends Body {
     super.update(dt)
     if ((this.dead || this.landing) && !this.airborne) {
       if (this.dead) this.vx = this.vz = 0
-      else this.pitch = 0
+      else this.pitch = this.restPitch
       this.vy = 0
-      this.y = this.groundAt(this.x, this.z) + this.size.height / 2
+      this.y = this.groundAt(this.x, this.z) + this.restHeight
     }
     this.rounds.update(dt, [this.target])
     this.bombs?.update(dt, [this.target])

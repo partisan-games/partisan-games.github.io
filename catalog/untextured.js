@@ -17,13 +17,20 @@ export function meanColour(pixels) {
   return weight ? sum.map(value => value / weight / 255) : null
 }
 
-/** The mean colour of a picture, read once, or none where it cannot be read, as before it loads. */
+/**
+ * The mean colour of a picture, read once, or none where it cannot be read, as before it loads; a picture made in code,
+ * as a tank's treads, of its RGBA pixels, as it cannot be drawn on a canvas.
+ */
 function averageOf(map) {
   if (averages.has(map)) return averages.get(map)
   const { image } = map
-  const context = image?.width ? document.createElement('canvas').getContext('2d', { willReadFrequently: true }) : null
+  const made = image?.data instanceof Uint8Array && image.data.length === image.width * image.height * 4
+  const context = image?.width && !made ? document.createElement('canvas').getContext('2d', { willReadFrequently: true }) : null
   let colour = null
-  if (context) {
+  if (made) {
+    const mean = meanColour(image.data)
+    if (mean) colour = new Color().setRGB(...mean, SRGBColorSpace)
+  } else if (context) {
     context.canvas.width = context.canvas.height = 8
     context.drawImage(image, 0, 0, 8, 8)
     const mean = meanColour(context.getImageData(0, 0, 8, 8).data)

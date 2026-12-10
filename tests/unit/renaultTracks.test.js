@@ -16,7 +16,7 @@ test('the shared Renault view animates only its belts and freezes, reverses and 
   const view = new CharacterModel(body, { mesh: original, partMotion: description.partMotion })
   const animated = view.mesh.getObjectByName(mesh.name)
   assert.deepEqual(animated.geometry.attributes.position.array, mesh.geometry.attributes.position.array)
-  assert.deepEqual(animated.geometry.groups.map(({ count }) => count), [2052, 270, 270])
+  assert.deepEqual(animated.geometry.groups.map(({ count }) => count), [1248, 270, 270, 804])
   const originalUV = mesh.geometry.attributes.uv
   const animatedUV = animated.geometry.attributes.uv
   assert.equal(animatedUV.getX(200), originalUV.getX(200))

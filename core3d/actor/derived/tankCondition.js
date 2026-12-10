@@ -36,7 +36,9 @@ const plateSampling = /* glsl */ `
   }
 `
 
+// the plates are of the model's picture: a material bare of it, as the catalog shows it, shows none
 const plateColor = /* glsl */ `
+  #ifdef USE_MAP
   vec3 direction = normalize(vArmorDirection);
   vec4 sidePlate = armorPlate(vArmorPoint.zy, vec2(0.0, 1.0));
   vec4 endPlate = armorPlate(vArmorPoint.xy, direction.z < 0.0 ? vec2(1.0, 1.0) : vec2(0.0, 0.0));
@@ -46,6 +48,7 @@ const plateColor = /* glsl */ `
   weights *= vec3(sidePlate.a, topPlate.a * step(0.0, direction.y), endPlate.a);
   diffuseColor.rgb = diffuseColor.rgb * (1.0 - dot(weights, vec3(1.0)))
     + sidePlate.rgb * weights.x + topPlate.rgb * weights.y + endPlate.rgb * weights.z;
+  #endif
 `
 
 /** Register the drawn armor damage on the existing surfaces, including across UV seams. */
@@ -112,7 +115,9 @@ export function paintVehicleCondition(mesh, readCondition, { plateFile, wreckFil
   const wreck = wreckFile && paintedMap(assets.models + wreckFile)
   for (const { part, local, original } of parts) {
     const project = fit.clone().multiply(local)
-    const finish = (material, index = 0) => paintArmor(material, project, condition, index === 0 ? plates : undefined, wreck)
+    // the plates lie on every material that shows the picture of the first, not on the treads' own
+    const picture = [original].flat()[0].map
+    const finish = material => paintArmor(material, project, condition, material.map === picture ? plates : undefined, wreck)
     part.material = Array.isArray(original) ? original.map(finish) : finish(original)
   }
   return {

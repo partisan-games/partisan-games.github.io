@@ -1,4 +1,3 @@
-import { gameTitles } from '/games.js'
 import AntiTankGun, * as antiTankGunModule from '/core/gameplay/bodies/artillery/AntiTankGun.js'
 import Bunker, * as bunkerModule from '/core/gameplay/bodies/artillery/Bunker.js'
 import Tank, * as tankModule from '/core/gameplay/bodies/vehicles/Tank.js'
@@ -68,33 +67,31 @@ const bunker = kind => (stage, way) => {
   return put(stage, body, new BunkerSprite(body, { kind, ...views(stage) }))
 }
 
-const game = gameTitles('trieste')
-
 const roadVehicleSubgroups = { 'zundapp-k600': 'Motocikli', 'bmw-r12': 'Motocikli', 'sdkfz-231': 'Oklopna vozila',
   'pzkpf-612': 'Oklopna vozila', 'mercedes-830bl': 'Automobili', 'marder-ii': 'Tenkovi', elefant: 'Tenkovi' }
 
 export const vehicles = [
   ...Object.entries(roadVehicleModule.roadVehicleKinds).map(([id, kind]) => ({
-    id, name: kind.name, subgroup: roadVehicleSubgroups[id], game, pxPerMeter, way: -1, block: roadVehicleModule,
+    id, name: kind.name, subgroup: roadVehicleSubgroups[id], pxPerMeter, way: -1, block: roadVehicleModule,
     create: (stage, way) => {
       const body = new RoadVehicle({ ...placed(stage, kind.size, way), kind, wreckState: true })
       return put(stage, body, new RoadVehicleSprite(body, { id, ...views(stage) }))
     },
   })),
-  { id: 'somua-s35', name: 'Somua S35', subgroup: 'Tenkovi', game, pxPerMeter, way: -1, block: tankModule, create: somua },
-  { id: 'motociklista', name: 'Motociklista', subgroup: 'Motocikli', game, pxPerMeter, way: -1, block: gunCarrierModule, create: gunCarrier('motorcycle') },
-  { id: 'sdkfz-251', name: 'Sd.Kfz. 251', subgroup: 'Oklopna vozila', game, pxPerMeter, way: -1, block: gunCarrierModule, create: gunCarrier('halftrack') },
-  { id: 'sdkfz-222', name: 'Sd.Kfz. 222', subgroup: 'Oklopna vozila', game, pxPerMeter, way: -1, block: gunCarrierModule, create: gunCarrier('armoredCar') },
+  { id: 'somua-s35', name: 'Somua S35', subgroup: 'Tenkovi', pxPerMeter, way: -1, block: tankModule, create: somua },
+  { id: 'motociklista', name: 'Motociklista', subgroup: 'Motocikli', pxPerMeter, way: -1, block: gunCarrierModule, create: gunCarrier('motorcycle') },
+  { id: 'sdkfz-251', name: 'Sd.Kfz. 251', subgroup: 'Oklopna vozila', pxPerMeter, way: -1, block: gunCarrierModule, create: gunCarrier('halftrack') },
+  { id: 'sdkfz-222', name: 'Sd.Kfz. 222', subgroup: 'Oklopna vozila', pxPerMeter, way: -1, block: gunCarrierModule, create: gunCarrier('armoredCar') },
 ]
 
 export const artillery = [
-  { id: 'pak38', name: 'PaK 38', game, pxPerMeter, way: -1, block: antiTankGunModule, create: gun },
-  { id: 'bunker-do-trsta', name: 'Bunker', game, pxPerMeter, way: -1, block: bunkerModule, create: bunker('pillbox'),
+  { id: 'pak38', name: 'PaK 38', pxPerMeter, way: -1, block: antiTankGunModule, create: gun },
+  { id: 'bunker-do-trsta', name: 'Bunker', pxPerMeter, way: -1, block: bunkerModule, create: bunker('pillbox'),
     intro: 'Nemački betonski bunker iz igre Za Trst, iz kog mitraljez puca na tenk.' },
-  { id: 'kuca-bunker', name: 'Kuća-bunker', game: gameTitles('krupanj', 'uprising', 'trieste'), pxPerMeter, way: -1, block: bunkerModule, create: bunker('house'),
+  { id: 'kuca-bunker', name: 'Kuća-bunker', pxPerMeter, way: -1, block: bunkerModule, create: bunker('house'),
     intro: 'Kuća pretvorena u utvrđenje, iz čijih prozora neprijatelj puca.' },
 ]
 
 export const aircraft = [{
-  id: 'spitfire-partisan-side', name: 'Spitfire Mk Vc', game, pxPerMeter, block: potezModule, create: spitfire,
+  id: 'spitfire-partisan-side', name: 'Spitfire Mk Vc', pxPerMeter, block: potezModule, create: spitfire,
 }]

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { Color, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, SRGBColorSpace, Texture } from 'three'
+import { Color, DataTexture, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, SRGBColorSpace, Texture } from 'three'
 import { giveMaps, hasMaps, meanColour, takeMaps } from '/catalog/untextured.js'
 
 test('only a model that wears a picture can be bared, and stays so while bare', () => {
@@ -86,4 +86,11 @@ test('the markings of a bared model are hidden, not left as blank patches, and s
   assert.ok(marks.map)
   giveMaps(taken)
   assert.equal(decal.visible, true)
+})
+
+test('a white material whose picture is made in code, as the Renault\'s treads, bared shows the mean colour of its pixels', () => {
+  const treads = new MeshStandardMaterial({ map: new DataTexture(new Uint8Array([60, 60, 60, 255, 20, 20, 20, 255]), 2, 1) })
+  takeMaps(new Group().add(new Mesh(undefined, treads)), new Map())
+  assert.equal(treads.map, null)
+  assert.equal(treads.color.getHexString(SRGBColorSpace), '282828')
 })

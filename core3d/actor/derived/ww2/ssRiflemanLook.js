@@ -43,18 +43,45 @@ const insignia = [
 /** The SS rifleman's figure in the feldgrau greatcoat of the Waffen-SS, by the `unit` whose badges he wears. */
 export const dressSSRiflemanOf = soldierDress(pictures('feldgrau'), { insignia, takenOff })
 
-/**
- * His figure in it with the badges of Prinz Eugen (owner, 2026-12-03): what he looks like in the games and the catalog
- * unless a level or a look of the catalog dresses him otherwise.
- */
-export default dressSSRiflemanOf({ unit: prinzEugen })
+const faceNames = [['cleanShaven', 'clean-shaven'], ['mature', 'face-mature'], ['young', 'face-young']]
+const facesIn = folder => Object.fromEntries(faceNames.map(([name, picture]) =>
+  [name, { 'mat_17-322DF360.jpg': `nazi/${folder}/${picture}.webp` }]))
 
 /** His faces besides his model's own, drawn over its face, of any uniform (owner, 2026-12-03). */
-export const ssRiflemanFaces = Object.fromEntries([['cleanShaven', 'clean-shaven'], ['mature', 'face-mature'],
-  ['young', 'face-young']].map(([name, picture]) => [name, { 'mat_17-322DF360.jpg': `nazi/faces/${picture}.webp` }]))
+export const ssRiflemanFaces = facesIn('faces')
+
+/** The same faces in his pixel art, each in the place of its own. */
+const pixelFaces = new Map(Object.entries(facesIn('pixel-art')).map(([name, face]) => [ssRiflemanFaces[name], face]))
+
+/**
+ * The materials of his model that show a picture, but those he takes off, by the picture each shows; the pixel art of
+ * his coat and helmet stand for theirs.
+ */
+const pictured = ['mat_1-278A3DA0', 'mat_4-3359AD00', 'mat_5-278A3B20', 'mat_6-3753F2C0', 'mat_7-3753F6A0',
+  'mat_8-D3E7CE0', 'mat_9-28FF79E0', 'mat_10-3753F2C0', 'mat_11-3753F6A0', 'mat_12-278A3DA0', 'mat_13-278A3B20',
+  'mat_14-2FE07B80', 'mat_15-2FE07B80', 'mat_16-278A10C0', 'mat_17-322DF360', 'mat_18-278A10C0', 'mat_20-3753F920',
+  'mat_21-278A34A0']
+const pixelDressOf = soldierDress({
+  ...Object.fromEntries(pictured.map(material => [`${material}.jpg`, `nazi/pixel-art/${material.split('-')[1]}.webp`])),
+  ...Object.fromEntries(Object.keys(pictures('feldgrau')).map(material =>
+    [material, `nazi/pixel-art/${material === helmet[0] ? 'helmet' : 'coat'}.webp`])),
+}, { insignia, takenOff })
+
+/**
+ * The same greatcoat, helmet and badges in his trial pixel art (AR-51, owner, 2026-12-10), every picture of his model
+ * cut to half and painted in a few colours (scripts/pixel-pictures.py), and any of his faces in it.
+ */
+export const dressSSRiflemanPixelOf = ({ unit, face } = {}) => pixelDressOf({ unit, face: pixelFaces.get(face) ?? face })
+
+/**
+ * His figure in it with the badges of Prinz Eugen: what he looks like in the games and the catalog unless a level or a
+ * look of the catalog dresses him otherwise; his pixel art is his default (owner, 2026-12-10).
+ */
+export default dressSSRiflemanPixelOf({ unit: prinzEugen })
 
 /** His dress of the games with each of his faces, his own first, for a level to give in turn. */
-export const ssRiflemanDresses = [undefined, ...Object.values(ssRiflemanFaces)].map(face => dressSSRiflemanOf({ unit: prinzEugen, face }))
+export const ssRiflemanDresses = [undefined, ...Object.values(ssRiflemanFaces)]
+  .map(face => dressSSRiflemanPixelOf({ unit: prinzEugen, face }))
 
 /**
  * The SS rifleman's figure in the same greatcoat and his helmet's cover in the SS plane tree pattern, Platanen, as the

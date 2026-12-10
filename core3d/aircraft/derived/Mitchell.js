@@ -26,9 +26,6 @@ const turrets = [{ ahead: .5, above: 0 }, { ahead: -.09, above: .18 }, { ahead: 
 /** How it looks, for a warplane made of a body and its model, and what it really was: a North American B-25 Mitchell. */
 export const description = { model: body, discPropellers, physical: modelStatistics['b-25'], performance: modelPerformance['b-25'], turrets }
 
-/**
- * Its looks, the first its default: what the game flies and the catalogue shows first (owner, 2026-12-10); `paint`
- * readies a mesh for them and gives back how to put one on.
- */
-export const looks = [{ id: 'pixel-art', name: 'Pixel art', value: true }, { id: 'original', name: 'Osnovna' }]
+/** Its one look, pixel art (owner); `paint` readies a mesh for it and gives back how to put it on. */
+export const looks = [{ id: 'pixel-art', name: 'Pixel art', value: true }]
 export const paint = mitchellLooks

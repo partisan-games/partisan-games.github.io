@@ -52,10 +52,11 @@ import MolotovView from './MolotovView.js'
 import Comrade, { comrade } from './Comrade.js'
 import { texts } from '/scenes/texts.js'
 import { toughness } from '/core/gameplay/durability.js'
-import { groundedAircraftOrigin, parkedAircraft } from './aircraftLayout.js'
+import { parkedAircraft, parkedPose } from './aircraftLayout.js'
 import { createRajlovacTerrain } from './terrain.js'
 import InstancedParts from '/core3d/assets/InstancedParts.js'
-import { do17NdhLooks } from '/core3d/actor/aircraft/bomberLooks.js'
+import { layMarkings } from '/core3d/markings.js'
+import { do17Looks } from '/core3d/actor/aircraft/bomberLooks.js'
 import fpsControlChoice from '/scenes/fpsControlChoice.js'
 import { fpsTouchButtons } from '/scenes/fpsTouchButtons.js'
 import seesAtEyeHeight from './seesAtEyeHeight.js'
@@ -304,8 +305,9 @@ export default class FpsAirportScene extends Scene3D {
       const mesh = loadedModel(model), size = modelSize(mesh)
       const body = new Building({ kind: 'aircraft', ...toughness(toughnessOf[kind]), size, x, z,
         y: heightAt(x, z) + size.height / 2 })
-      const view = new BuildingModel(body, { mesh, origin: groundedAircraftOrigin(mesh, size.height), smokyChance: .5 })
-      view.mesh.rotation.y = yaw
+      const { origin, pitch } = parkedPose(mesh, size.height)
+      const view = new BuildingModel(body, { mesh, origin, smokyChance: .5 })
+      view.mesh.rotation.set(pitch, yaw, 0, 'YXZ')
       view.mesh.traverse(part => this.aircraftByMesh.set(part, body))
       this.aircraftMeshes.push(view.mesh)
       this.aircraftViewByBody.set(body, view)
@@ -458,22 +460,13 @@ export default class FpsAirportScene extends Scene3D {
     }
   }
 
-  /**
-   * All twelve Do 17 were Croatian, by the German report: they carry the NDH chequerboard, in one set of materials, so
-   * they stay one draw each part.
-   */
+  /** All twelve Do 17 were Croatian, by the German report: they carry the NDH chequerboard, in pixel art. */
   async markCroatianPlanes() {
-    const [first, ...rest] = parkedAircraft.flatMap(({ kind }, i) =>
+    const planes = parkedAircraft.flatMap(({ kind }, i) =>
       kind === 'do17' ? [this.aircraftViewByBody.get(this.aircraft[i]).mesh] : [])
-    if (!first) return
-    ;(await do17NdhLooks(first, this.session.scope))(true)
-    const painted = []
-    first.traverse(part => part.isMesh && painted.push(part.material))
-    for (const mesh of rest) {
-      let i = 0
-      mesh.traverse(part => {
-        if (part.isMesh) part.material = painted[i++]
-      })
+    for (const mesh of planes) {
+      layMarkings(mesh, 'aircraft/dornier-do-17/model.glb', 'ndh')
+      ;(await do17Looks(mesh, this.session.scope))(true)
     }
   }
 

@@ -56,7 +56,7 @@ test('it fires straight up the view as often as it reloads, with more guns at ea
 
 test('hits take its energy, under half of which it is damaged, and it falls when none is left; not while shielded', () => {
   const { body, live } = planeAlone()
-  assert.deepEqual(body.states, ['idle', 'move', 'static', 'land', 'attack', 'dead'])
+  assert.deepEqual(body.states, ['idle', 'move', 'still', 'land', 'attack', 'dead'])
   body.shield = 1
   body.takeHit(1)
   assert.equal(body.health.current, durability.fighter.health, 'safe while shielded')

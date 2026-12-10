@@ -1,4 +1,3 @@
-import { gameTitles } from '/games.js'
 import SideSoldier, * as sideSoldierModule from '/core/gameplay/bodies/soldiers/SideSoldier.js'
 import { playerControls } from '../playerControls.js'
 import { inputLayouts } from '/core/io/inputLayouts.js'
@@ -93,31 +92,30 @@ const flak = stage => {
   return put(stage, body, new FlakSprite(body, views(stage)))
 }
 
-const game = gameTitles('franjo-kluz')
 /** Franjo Kluz draws its world at 30.8 px a metre. */
 const pxPerMeter = scales.side
 
 export const soldiers = [
-  { id: 'strelac', art: kinds.soldier.art, name: 'Pešadijski mitraljezac (kapa)', game, pxPerMeter, way: -1, block: sideSoldierModule, create: soldier('soldier') },
+  { id: 'strelac', art: kinds.soldier.art, name: 'Pešadijski mitraljezac (kapa)', pxPerMeter, way: -1, block: sideSoldierModule, create: soldier('soldier') },
 ]
 
 export const vehicles = [
-  { id: 'hummel', name: 'Hummel', subgroup: 'Tenkovi', game, pxPerMeter, way: kinds.tank.facing, block: hummelModule, create: vehicle('tank') },
-  { id: 'opel-blitz', name: 'Opel Blitz', subgroup: 'Kamioni', game, pxPerMeter, way: kinds.truck.facing, block: vehicleModule, create: vehicle('truck') },
-  { id: 'opel-blitz-legija', name: 'Opel (legija)', subgroup: 'Kamioni', game, pxPerMeter, way: kinds.legionTruck.facing, block: vehicleModule, create: vehicle('legionTruck') },
-  { id: 'bp42', name: 'Oklopni voz', subgroup: 'Vozovi', game, pxPerMeter, way: kinds.train.facing, block: trainModule, create: vehicle('train') },
+  { id: 'hummel', name: 'Hummel', subgroup: 'Tenkovi', pxPerMeter, way: kinds.tank.facing, block: hummelModule, create: vehicle('tank') },
+  { id: 'opel-blitz', name: 'Opel Blitz', subgroup: 'Kamioni', pxPerMeter, way: kinds.truck.facing, block: vehicleModule, create: vehicle('truck') },
+  { id: 'opel-blitz-legija', name: 'Opel (legija)', subgroup: 'Kamioni', pxPerMeter, way: kinds.legionTruck.facing, block: vehicleModule, create: vehicle('legionTruck') },
+  { id: 'bp42', name: 'Oklopni voz', subgroup: 'Vozovi', pxPerMeter, way: kinds.train.facing, block: trainModule, create: vehicle('train') },
 ]
 
 export const aircraft = [
-  { id: 'potez', name: 'Potez 25', game, pxPerMeter,
+  { id: 'potez', name: 'Potez 25', pxPerMeter,
     looks: [{ id: 'ndh', name: 'NDH', value: markings.ndh }, { id: 'partizanski', name: 'Partizanski', value: markings.partisan }],
     block: potezModule, create: plane },
-  { id: 'bf109', name: 'Bf 109', game, pxPerMeter, way: -1, block: fighterModule, create: fighter },
-  { id: 'ju87-obrusavac', name: 'Ju 87', game, pxPerMeter, way: -1, block: diveBomberModule, create: diveBomber },
-  { id: 'he111-bombarder', name: 'He 111', game, pxPerMeter, way: -1, block: levelBomberModule, create: levelBomber },
-  { id: 'storch-izvidjac', name: 'Fieseler Storch', game, pxPerMeter, way: -1, block: scoutModule, create: scout },
+  { id: 'bf109', name: 'Bf 109', pxPerMeter, way: -1, block: fighterModule, create: fighter },
+  { id: 'ju87-obrusavac', name: 'Ju 87', pxPerMeter, way: -1, block: diveBomberModule, create: diveBomber },
+  { id: 'he111-bombarder', name: 'He 111', pxPerMeter, way: -1, block: levelBomberModule, create: levelBomber },
+  { id: 'storch-izvidjac', name: 'Fieseler Storch', pxPerMeter, way: -1, block: scoutModule, create: scout },
 ]
 
 export const artillery = [
-  { id: 'flak38', name: 'Flak 38', game, pxPerMeter, block: flakModule, create: flak },
+  { id: 'flak38', name: 'Flak 38', pxPerMeter, block: flakModule, create: flak },
 ]

@@ -1,5 +1,4 @@
 import soldierDress from '/core3d/actor/characters/soldierDress.js'
-import { prinzEugen } from './ssUnits.js'
 
 /** The material of his model that shows his coat's picture: his coat, the tunic under it, gloves, belt and medals. */
 const coat = ['mat_12-2d1357e0.jpg']
@@ -33,7 +32,23 @@ export const dressSSOfficerOf = soldierDress(Object.fromEntries(coat.map(materia
   [material, 'nazi-officer/feldgrau/coat.webp'])), { insignia, takenOff })
 
 /**
- * His figure in it with the badges of Prinz Eugen (owner, 2026-12-03): what he looks like in the games and the catalog
- * unless a level or a look of the catalog dresses him otherwise.
+ * The materials of his model that show a picture, but the armband's he takes off, by the picture each shows; the
+ * pixel art of his coat stands for its picture.
  */
-export default dressSSOfficerOf({ unit: prinzEugen })
+const pictured = ['mat_0-2cefef40', 'mat_1-2d1357e0', 'mat_2-33911f20', 'mat_3-2d1357e0', 'mat_4-2d1357e0',
+  'mat_6-27d6d780', 'mat_7-2cefef40', 'mat_8-2535cd60', 'mat_9-2cf00a20', 'mat_10-2899ca00', 'mat_13-2cefef40',
+  'mat_14-2d1357e0', 'mat_16-2d135560', 'mat_17-27d6dde0']
+
+/**
+ * The same greatcoat and badges in his trial pixel art (AR-51, owner, 2026-12-10): every picture of his model cut to
+ * half and painted in a few colours (scripts/pixel-pictures.py).
+ */
+export const dressSSOfficerPixelOf = soldierDress({
+  ...Object.fromEntries(pictured.map(material => [`${material}.jpg`, `nazi-officer/pixel-art/${material.split('-')[1]}.webp`])),
+  ...Object.fromEntries(coat.map(material => [material, 'nazi-officer/pixel-art/coat.webp'])),
+}, { insignia, takenOff })
+
+/** The black leather coat with the party's armband his model was made in, its grey patch taken off. */
+export const dressSSOfficerLeatherOf = soldierDress({ 'mat_5-27d6db40.jpg': 'nazi/armband.webp' }, {
+  takenOff: ['mat_15-color_0.467440-0.467440-0.467440.jpg'],
+})

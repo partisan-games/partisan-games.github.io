@@ -1,6 +1,6 @@
 import Body from '../Body.js'
 import modelStatistics from '../../../../data/modelStatistics.json' with { type: 'json' }
-import { landing, mayEnter, staticState } from './planeStates.js'
+import { landing, mayEnter, stillOnGround } from './planeStates.js'
 
 /**
  * The Ju 52 of the drop: about 180 km/h over the drop zone, in metres a second, and its length, height and span in
@@ -9,7 +9,7 @@ import { landing, mayEnter, staticState } from './planeStates.js'
 export const transport = { speed: 50, size: { length: 18.9, height: 5.8, width: 29.25 } }
 
 /** It flies on, stands still, glides down to land and rolls to a stop, or is shot down and falls. */
-const states = { idle: {}, move: {}, static: staticState, land: landing(plane => plane.speed), dead: {} }
+const states = { idle: {}, move: {}, still: stillOnGround, land: landing(plane => plane.speed), dead: {} }
 
 /**
  * A transport plane flying straight and level the way its `yaw` points. Over the drop zone, from `drop.from` to
@@ -18,9 +18,11 @@ const states = { idle: {}, move: {}, static: staticState, land: landing(plane =>
  */
 export default class Transport extends Body {
   constructor({ speed = transport.speed, jumpers = 0, drop = { from: 0, to: 0 }, size = transport.size,
-    groundAt = () => 0, initial = 'move', ...rest } = {}) {
-    super({ size, ...rest, states, initial })
-    Object.assign(this, { speed, jumpers, drop, groundAt })
+    groundAt = () => 0, restHeight = size.height / 2, initial = 'move', ...rest } = {}) {
+    super({ size, ...rest, states, initial: 'move' })
+    Object.assign(this, { speed, jumpers, drop, groundAt, restHeight })
+    // entered once it knows its ground, as `still` stands on it
+    this.setState(initial)
     this.physical = modelStatistics['ju-52']
     this.roll = 0
     /** Metres flown since it was made. */
@@ -29,7 +31,7 @@ export default class Transport extends Body {
   }
 
   get airborne() {
-    return this.y > this.groundAt(this.x, this.z) + this.size.height / 2
+    return this.y > this.groundAt(this.x, this.z) + this.restHeight
   }
 
   setState(name) {
@@ -44,7 +46,7 @@ export default class Transport extends Body {
         this.roll = Math.min(.6, this.roll + dt * .2)
       } else this.vx = this.vy = this.vz = 0
       super.update(dt)
-      const floor = this.groundAt(this.x, this.z) + this.size.height / 2
+      const floor = this.groundAt(this.x, this.z) + this.restHeight
       if (this.y <= floor) {
         this.y = floor
         this.vx = this.vy = this.vz = 0
@@ -56,7 +58,7 @@ export default class Transport extends Body {
       super.update(dt)
       return
     }
-    if (this.state === 'static') {
+    if (this.state === 'still') {
       this.vx = this.vy = this.vz = 0
       super.update(dt)
       return

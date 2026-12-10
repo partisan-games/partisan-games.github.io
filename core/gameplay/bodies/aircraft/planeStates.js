@@ -1,14 +1,40 @@
 /**
  * The states every plane shares beside its own flight (owner, 2026-12-04): its `idle` is flight, straight on, as the
  * rest of every actor is the state it is in most, with only the motion that shows it alive, for a plane its turning
- * propeller; `static` it stands still on the ground; set to `land`, it glides down `glide` of its speed and on the ground
+ * propeller; `still` it stands still on the ground; set to `land`, it glides down `glide` of its speed and on the ground
  * slows by `brake` metres a second each second; seen from above, it loses `liftRate` of its height a second instead.
  */
 export const touchdown = { glide: .3, brake: 8, liftRate: .7 }
 
-export const staticState = {
+/**
+ * How high a plane's middle stands over the ground on its wheels: its `restHeight`, measured on its 3D model, or half
+ * its height.
+ */
+export const restHeightOf = plane => plane.restHeight ?? plane.size.height / 2
+
+/** How far a plane's nose stands up on its wheels, as a tail-wheel plane rests on its tail: its `restPitch`, or level. */
+export const restPitchOf = plane => plane.restPitch ?? 0
+
+export const stillState = {
   enter: plane => {
     plane.vx = plane.vy = plane.vz = 0
+  },
+}
+
+/**
+ * `still` of a plane of the 3D games, which flies over `groundAt(x, z)`: it stands with its wheels on the ground, its
+ * middle `restHeightOf(plane)` above it and its nose at `restPitchOf(plane)`, and leaving the state it takes back the
+ * height and pitch it had.
+ */
+export const stillOnGround = {
+  enter: plane => {
+    stillState.enter(plane)
+    plane.flight = { y: plane.y, pitch: plane.pitch }
+    plane.y = plane.groundAt(plane.x, plane.z) + restHeightOf(plane)
+    plane.pitch = restPitchOf(plane)
+  },
+  exit: plane => {
+    Object.assign(plane, plane.flight)
   },
 }
 
@@ -32,12 +58,12 @@ export const landing = speedOf => ({
     plane.landingSpeed = speedOf(plane)
   },
   update: (plane, dt) => {
-    const floor = plane.groundAt(plane.x, plane.z) + plane.size.height / 2
+    const floor = plane.groundAt(plane.x, plane.z) + restHeightOf(plane)
     const airborne = plane.y > floor
     if (airborne) plane.pitch = -Math.atan(touchdown.glide)
     else {
       plane.y = floor
-      plane.pitch = 0
+      plane.pitch = restPitchOf(plane)
       rollOut(plane, dt)
     }
     flyOn(plane, plane.landingSpeed)
@@ -61,5 +87,5 @@ export const landingFromAbove = speedOf => ({
 /** Landing or shot down, a plane does not take off again; a landing plane can still be shot down and lie wrecked. */
 export const mayEnter = (plane, name) => name === 'dead' || name === 'wreck' || (plane.alive && plane.state !== 'land')
 
-/** A plane's engine runs, its propellers turning and heard, while it lives and is not static. */
-export const engineRunning = body => body.alive && body.state !== 'static'
+/** A plane's engine runs, its propellers turning and heard, while it lives and is not still. */
+export const engineRunning = body => body.alive && body.state !== 'still'

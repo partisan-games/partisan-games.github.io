@@ -46,7 +46,7 @@ test('every pool plane in the catalogue flies there, holding its fire, its prope
     }
   }
 
-  const { parkedAircraft, groundedAircraftOrigin } = await import('/scenes/rajlovac/aircraftLayout.js')
+  const { parkedAircraft, parkedPose } = await import('/scenes/rajlovac/aircraftLayout.js')
   const { modelSize } = await import('/core3d/actor/characters/CharacterModel.js')
   const { default: BuildingModel } = await import('/core3d/actor/buildings/BuildingModel.js')
   const modelIds = { do17: 'do-17', ju87: 'ju-87-2', storch: 'storch' }
@@ -54,8 +54,11 @@ test('every pool plane in the catalogue flies there, holding its fire, its prope
   for (const [kind, id] of Object.entries(modelIds)) {
     const mesh = loadedModel(pool[id].description.model), size = modelSize(mesh)
     const body = { x: 0, y: size.height / 2, z: 0, size, alive: true }
-    const view = new BuildingModel(body, { mesh, origin: groundedAircraftOrigin(mesh, size.height), random: () => 1 })
-    assert.ok(Math.abs(new THREE.Box3().setFromObject(view.mesh).min.y) < .01, `${kind} rests on the ground`)
+    const { origin, pitch } = parkedPose(mesh, size.height)
+    const view = new BuildingModel(body, { mesh, origin, random: () => 1 })
+    view.mesh.rotation.set(pitch, 0, 0, 'YXZ')
+    view.mesh.updateMatrixWorld(true)
+    assert.ok(Math.abs(new THREE.Box3().setFromObject(view.mesh, true).min.y) < .01, `${kind} rests on the ground`)
     meshes[kind] = mesh
   }
   // each turned its own way, as the scene parks it; the box around the turned plane is a little larger than the plane

@@ -2,7 +2,7 @@ import Body from '../Body.js'
 import Bomb from '../projectiles/Bomb.js'
 import { advanceCrash, placeWreck } from './wreck.js'
 import { toughness } from '../../durability.js'
-import { landing, mayEnter, staticState } from './planeStates.js'
+import { landing, mayEnter, stillState } from './planeStates.js'
 
 /**
  * A Ju 87: its level speed, faster than a plane takes off, and its speed straight down, in metres a second; how fast
@@ -29,7 +29,7 @@ const cruising = { update: (plane, dt) => plane.cruise(dt) }
 const states = {
   idle: cruising,
   move: cruising,
-  static: staticState,
+  still: stillState,
   land: landing(() => diveBomber.speed),
   attack: {
     update: (plane, dt) => {

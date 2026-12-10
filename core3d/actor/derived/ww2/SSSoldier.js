@@ -1,6 +1,7 @@
 import { rifle } from '/core3d/actor/weaponModels.js'
-import dressSSRifleman from '/core3d/actor/derived/ww2/ssRiflemanLook.js'
-import { waffenSSGreatcoat } from '/core/actor/uniforms.js'
+import dressSSRifleman, { dressSSRiflemanCamouflageOf, dressSSRiflemanOf, dressSSRiflemanPixelOf, dressSSRiflemanSnowOf }
+  from '/core3d/actor/derived/ww2/ssRiflemanLook.js'
+import { waffenSSGreatcoat, waffenSSGreatcoatCamouflage, waffenSSSnow } from '/core/actor/uniforms.js'
 const animDict = {
   idle: 'Rifle Aiming Idle',
   walk: 'Rifle Walk',
@@ -13,6 +14,18 @@ const animDict = {
 }
 
 const meshModel = { file: 'nazi/model.fbx', animDict, prefix: 'character/soldier/', angle: Math.PI, size: 1.8 }
+
+/**
+ * His looks, the first his default: what the games show and the catalog shows first. His feldgrau greatcoat of the
+ * Waffen-SS, his grey one with the party's armband gone, in pixel art first (owner, 2026-12-10); and the same greatcoat
+ * with his helmet's cover in Platanen or in white (owner, 2026-12-03).
+ */
+export const looks = [
+  { id: 'pixel-art', name: 'Pixel art', uniform: waffenSSGreatcoat, dressOf: dressSSRiflemanPixelOf },
+  { id: 'feldgrau', name: 'Feldgrau', uniform: waffenSSGreatcoat, dressOf: dressSSRiflemanOf },
+  { id: 'maskirna', name: 'Maskirna', uniform: waffenSSGreatcoatCamouflage, dressOf: dressSSRiflemanCamouflageOf },
+  { id: 'zimska', name: 'Zimska', uniform: waffenSSSnow, dressOf: dressSSRiflemanSnowOf },
+]
 
 /** What to load; a game awaits requestModels(models) before it creates one of these. */
 export const models = [meshModel, rifle]

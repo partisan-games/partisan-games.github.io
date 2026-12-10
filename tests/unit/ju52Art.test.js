@@ -59,11 +59,11 @@ test('the catalog transport rotates three shafts and shows damage without spawni
   } }
   const body = await aircraft3d[0].create(stage)
   assert.ok(body instanceof Transport)
-  assert.deepEqual(body.states, ['idle', 'move', 'static', 'land', 'dead'])
+  assert.deepEqual(body.states, ['idle', 'move', 'still', 'land', 'dead'])
   const model = objects.find(object => object instanceof Ju52)
   assert.equal(model.propellers.length, 3)
   const shafts = model.propellers.map(pivot => pivot.getWorldPosition(new THREE.Vector3()))
-  body.setState('static')
+  body.setState('still')
   model.update(.1)
   assert.ok(model.propellers.every(pivot => pivot.rotation.x === 0))
   body.setState('move')

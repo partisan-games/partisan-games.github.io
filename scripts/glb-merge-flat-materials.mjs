@@ -13,7 +13,7 @@
  * node scripts/glb-merge-flat-materials.mjs [--static] [--named regex] [--keep regex] model.glb...   (rewrites in place,
  * uncompressed: run `node scripts/glb-draco.mjs` after it)
  */
-import { readFile, writeFile } from 'node:fs/promises'
+import { writeFile } from 'node:fs/promises'
 import { NodeIO } from '@gltf-transform/core'
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions'
 import { prune } from '@gltf-transform/functions'
@@ -34,13 +34,6 @@ const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies(
   'draco3d.decoder': await draco3d.createDecoderModule(),
 })
 const DRACO = 'KHR_draco_mesh_compression'
-
-const multiply = (a, b) => {
-  const out = new Array(16).fill(0)
-  for (let column = 0; column < 4; column++) for (let row = 0; row < 4; row++)
-    for (let k = 0; k < 4; k++) out[column * 4 + row] += a[k * 4 + row] * b[column * 4 + k]
-  return out
-}
 
 /** Does this material draw as one plain colour, with no picture, glass or other effect? */
 const plain = material => material.getAlphaMode() === 'OPAQUE' && !material.getBaseColorTexture() &&
