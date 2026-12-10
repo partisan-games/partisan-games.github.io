@@ -4,37 +4,23 @@ Trajni spisak otvorenih poslova i ideja, bez istorije: urađena stavka se briše
 
 | # | ID | Posao | Ko | Status |
 |---|---|---|---|---|
-| 1 | [AR-40](#ar-40) | Uvoz modela iz Telegram Desktop-a: svaka preostala arhiva redom razrešena (uvezena, odbijena ili u Korpu) | Claude | ✅ Done |
-| 2 | [EN-03](#en-03) | Brže učitavanje: modeli olakšani i sabijeni, kadar najviše 100.000 trouglova, keš | Claude | 🔄 In progress |
-| 3 | [EN-02](#en-02) | Modeli ostalih 3D igara iznad 5 MB učitavaju se po potrebi, i na sporoj vezi | Claude | 📋 TODO |
-| 4 | [CK-08](#ck-08) | Provera stanja arhitekture i tehničkog duga | Claude | 📋 TODO |
-| 5 | [IG-42](#ig-42) | Bihać Republic: avantura, igrač traži zasedanje AVNOJ-a, usput sreće Tita, završava u rekonstruisanoj dvorani | Claude | 📋 TODO |
-| 6 | [IG-44](#ig-44) | Physics-vehicle postaje „Zaplenjeni Kübelwagen”: zaseda, pa poruka štabu pre isteka vremena | Claude | 📋 TODO |
-| 7 | [IG-43](#ig-43) | Spomenici kao virtuelni muzej na otvorenom: raspored, novi spomenici, kretanje i pasoš posetioca | Claude | 📋 TODO |
-| 8 | [IG-56](#ig-56) | Ratweek: jasan cilj, bodovanje i uputstvo igraču | Claude | 🔄 In progress |
-| 9 | [AR-43](#ar-43) | Rajlovac: parkirani avioni istorijski tipovi sa tog aerodroma, različiti | Claude | 🔄 In progress |
-| 10 | [IG-57](#ig-57) | Rajlovac: noćni prepad, paljenje aviona i povlačenje; samo postojeći asseti | Claude | 🔄 In progress |
-| 11 | [AR-44](#ar-44) | Oklopni vozovi spremni za igru: kupole se okreću | Claude | 📋 TODO |
+| 1 | [EN-03](#en-03) | Brže učitavanje: modeli olakšani i sabijeni, kadar najviše 100.000 trouglova, keš | Claude | 🔄 In progress |
+| 2 | [EN-02](#en-02) | Modeli ostalih 3D igara iznad 5 MB učitavaju se po potrebi, i na sporoj vezi | Claude | 📋 TODO |
+| 3 | [CK-08](#ck-08) | Provera stanja arhitekture i tehničkog duga | Claude | 📋 TODO |
+| 4 | [IG-42](#ig-42) | Bihać Republic: avantura, igrač traži zasedanje AVNOJ-a, usput sreće Tita, završava u rekonstruisanoj dvorani | Claude | 📋 TODO |
+| 5 | [IG-44](#ig-44) | Physics-vehicle postaje „Zaplenjeni Kübelwagen”: zaseda, pa poruka štabu pre isteka vremena | Claude | 📋 TODO |
+| 6 | [IG-43](#ig-43) | Spomenici kao virtuelni muzej na otvorenom: raspored, novi spomenici, kretanje i pasoš posetioca | Claude | 📋 TODO |
+| 7 | [IG-56](#ig-56) | Ratweek: jasan cilj, bodovanje i uputstvo igraču | Claude | 🔄 In progress |
+| 8 | [AR-43](#ar-43) | Rajlovac: parkirani avioni istorijski tipovi sa tog aerodroma, različiti | Claude | 🔄 In progress |
+| 9 | [IG-57](#ig-57) | Rajlovac: noćni prepad, paljenje aviona i povlačenje; samo postojeći asseti | Claude | 🔄 In progress |
+| 10 | [AR-44](#ar-44) | Oklopni vozovi spremni za igru: kupole se okreću | Claude | 📋 TODO |
+| 11 | [AR-45](#ar-45) | Vozila i avioni: merenje, predlozi ušteda (optimizacija, deljeni delovi) i tehnika za igru (kupola, točkovi, gusenice), ponašanje tenka-neprijatelja, uzorak na jednom tenku | Claude | 📋 TODO |
 | 12 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
 
 Redosled: prvo ono od čega drugo zavisi ili što menja iste fajlove, da se svaki fajl obradi jednim prolazom; zatim, među nezavisnim, ono što donosi više za manje rada. Olakšani modeli idu pre sabijanja i učitavanja po potrebi, lica pre raspodele po nivoima, a bot na kraju, kad su igre gotove. Stavka koja čeka vlasnika ne zaustavlja ostale. Odloženo ide na dno spiska (vlasnik).
 
 <a id="todo"></a>
 ## TODO
-
-<a id="ar-40"></a>
-### AR-40 · Uvoz modela iz Telegram Desktop-a
-
-U [Telegram Desktop](C:/Users/d_pavlica/Downloads/Telegram%20Desktop) je stiglo mnogo modela, uglavnom STL za štampu 1:100 i 1:56. Uvoz ide po [OBRADA-3D](OBRADA-3D.md) (binarna pretraga, najviše 50.000 trouglova, Dunkelgrau za nemačka vozila, boja i oznake, izgled bez slike), a uvezena arhiva ide u Korpu.
-
-- Ne uvozi se ponovo:
-  - Odbijeno, deformisano i na 50.000 trouglova: Elefant, Horch 830 R, Steyr 250, Fiat 3000, Semovente M43, AS-42, AS43, Cingoletta L40, Dovunque 35 i blindirani, Lince, S-37, 3RO, Fiat 665NM Protetto, Renault ADR i oklopni ADR.
-  - Preskočeno, van ratišta: Cromwell, Bison II, Karl-Gerät, Zaamurets (Prvi svetski rat), „Panzer IV 88 mm” (izmišljen), 3,7 cm TAK 1918 (Prvi svetski rat), KV-2, T-35, BT-5, IS-3, BA-6, BA-10.
-- Ne uvozi se (vlasnik): ostali modeli tipova koje imamo, posleratni (T-72, Centurion) i piloti.
-- [x] Claude, prvi korak za sve modele iz dve stavke ispod: decimacija STL-a u pymeshlab-u (quadric edge collapse, `preservenormal`, `preservetopology`, `planarquadric`, `qualitythr .5`), binarnom pretragom od 10x, sa snimcima pre i posle. Vlasnikovi već smanjeni Marhayta sklopovi podnose još 2,5x, a 5x kvari točkove.
-- MG 08 (125.000 trouglova sa teksturama) i peron `Станция` obrisani (vlasnik). Lakše zamene odbijene: Lancia 1ZM iz Wargame3D (9.460, teža od naše; vlasnik), SU-100+(2) (nesklopljen komplet), `1-100_toldi` (isti STL kao naš Toldi), Semovente M42 od McTrK-a (gusenice se raspadaju pre nego što padne ispod našeg); Marhayta 231 (14.454) je teži od našeg Sd.Kfz. 231 (4.958).
-- Marhayta Sd.Kfz. 250/1, 250/11, 250/9 Alte i 251/16 obrisani: 18–20 miliona trouglova, a 250, 250/11 i 250/9 već imamo (vlasnik).
-- [x] Gotovo kad: folder više nema nerazrešenih modela.
 
 <a id="en-03"></a>
 ### EN-03 · Brže učitavanje 3D scena
@@ -201,6 +187,33 @@ Oklopni vozovi pucaju iz cevi kako sada stoje ([Train](../core3d/actor/derived/T
   - Model je jedan spojen mesh (hull + Markings); kupola nije zaseban connected component, pa treba ručno odvajanje u Blenderu (Box Select na kupoli → Separate) ili skripta po bounding box-u. Pivot kupole je njena vertikalna osa.
   - Nakon odvajanja, dodati rotirajući čvor u GLB i komandu u katalog (catalog/main.js) koja rotira kupolu skriptom.
 - [ ] Gotovo kad: u katalogu se kupole oklopnih vozova okreću, a topovi pucaju iz usta cevi u pravcu kupole.
+
+<a id="ar-45"></a>
+### AR-45 · Vozila i avioni: uštede i spremnost za igru
+
+Cilj su što detaljniji lowpoly modeli spremni za igru, sa pokretnim delovima: tenk okreće kupolu i pokreće gusenice, vozilo okreće točkove (vlasnik). Pregled traži dve stvari (vlasnik): uštede (optimizacija, deljeni delovi) i tehnike za igru. Postojeći uzori: elise aviona su zasebni čvorovi, a avion bez svoje dobija zajedničku ([WarplaneModel](../core3d/actor/aircraft/WarplaneModel.js), `propeller`); Hotchkiss i Renault FT imaju kupolu kao deo i gusenice koje klize po teksturi ([HotchkissTracks](../core3d/actor/derived/HotchkissTracks.js), [RenaultTracks](../core3d/actor/derived/RenaultTracks.js)). Modeli iz STL-a za štampu nemaju UV ([OBRADA-3D](OBRADA-3D.md)), pa im klizanje gusenice traži nov UV ili drugu tehniku.
+
+- [x] Claude: izmereno 170 modela bazena (vozila 120, avioni 37, topovi 13), skriptom nad GLB-om. Nalazi:
+  - Trouglovi: tenkovi i oklopna vozila medijana 8.000–14.000, najviše 37.593; svih 170 zajedno 1,72 miliona, 34 MB.
+  - Modeli iz STL-a za štampu (69, materijali `paint`/`track`/`tyre`/`gun`) nose milion trouglova, od toga 34 % u gusenicama i gumama; nemaju UV ni zasebne čvorove, pa im se ništa ne pomera.
+  - Pokretni delovi postoje samo kod preuzetih modela sa imenovanim čvorovima: kupola (Panzer III lowpoly, T-34 lowpoly, SU-76, T-40, BA-64), točkovi (Panzer III teški, T-34-85, Ford, Willys, Fiat 618, BA-64, FK 96). Igra ih u bazenu ne koristi: vozilo bazena dobija samo `tankCondition()` ([ww2Vehicles](../core3d/actor/derived/ww2Vehicles.js)).
+  - Crtanja su niska (medijana 3–4), osim izuzetaka: SU-85 186, Ford Model A 172, Flak 18 153, AB 41 101, SU-122 79, T-28 72, Sd.Kfz. 8 sa Flakom 63.
+  - Najteži fajlovi: I-16 1,4 MB, SU-122 813 KB, SU-76 691 KB, Sd.Kfz. 8 sa Flakom 645 KB, Jagdpanther 621 KB.
+  - Oznake: 50 modela nosi svoju kopiju iste slike oznaka 512×256 ([glb-decals.py](../scripts/glb-decals.py)), ukupno 140 KB, i po jedno crtanje.
+  - Porodice istog postolja: Sd.Kfz. 250 (250, 250/7, 250/9, 250/11, 252, 253), 251 (251, 251/1 dva, 251/8, 251/17), 234 (234/3, 234/4, Puma), 222, osmotočkaši 231/232/263, Panzer III, Tiger I, T-34, Sherman, SU.
+- [ ] Claude: iz nalaza izvući predloge, svaki sa uštedom ili dobitkom, cenom rada i rizikom, poređane po koristi za igru:
+  - uštede: izuzeci po crtanjima i veličini fajla; deljeni delovi u porodici istog postolja (gusenice, točkovi, gume), kao elisa: deo se učita jednom, ali samo ako su delovi porodice zaista isti oblik i mera; zajedničke oznake i nalepnice (vlasnik): jedna slika oznaka za sve modele umesto kopije u svakom;
+  - tehnike za igru: kupola i cev kao čvorovi sa osom okretanja, isečeni istim rezom kutijom kao delovi boje ([stl-to-glb.py](../scripts/stl-to-glb.py)); točak kao čvor iz reza prstenom koji već postoji za gume; gusenica sa UV-om duž trake i teksturom koja klizi, kao Hotchkiss; LOD za daleke scene; normal mapa umesto sitne geometrije.
+- [x] Uzorak: Panzer IV ima kupolu koja se u katalogu okreće strelicama, tasterima Q i E i dugmićima na ekranu, cev koja se diže od −8° do +20°, plamen iz vrha cevi i gusenice sa slikom karika koja klizi dok vozi; kupola ne košta trouglove ni KB, samo jedno crtanje, a gusenice +44 KB.
+- [x] Claude: kupola koja se okreće svim tenkovima bazena koji je imaju, odluka vlasnika. Postupak je [glb-turret.py](../scripts/glb-turret.py), tenk po tenk sa snimkom okrenute kupole, a ugao cevi iz izvora upisanog uz tenk. Urađeno 35 tenkova; bez kupole su jurišni topovi, lovci tenkova, tankete L3 i TK3 i M3A3 sa Pak 40, a tenkovi van rata ([outOfWar](../catalog/outOfWar.js)) se ne obrađuju (vlasnik).
+- [ ] Claude: jedno jednostavno zajedničko ponašanje 3D tenka-neprijatelja, za sve igre, sa testom (vlasnik). Na uzoru [EnemyGun](../core3d/actor/artillery/EnemyGun.js), uz kupolu i cev modela. Ima četiri stanja: vozi, cilja, puca i olupina.
+  - Vozi po putanji iz igre i usporava pred tačkom. Ne sudara se sa drugim tenkovima.
+  - Vidi metu samo u dometu i kad ništa ne stoji između njih.
+  - Kupolu okreće ograničenom brzinom, a cev u granicama iz modela.
+  - Puca iz kratkog zastoja, kad cev gleda u metu. Što je meta dalja, to češće promašuje.
+  - Pogođen se okreće prednjim oklopom ka strelcu. Teško oštećen se povlači.
+- [ ] Kad tenkovi budu sređeni i ujednačeni, isto uraditi i za ostala vozila: delovi koji se pomeraju i zajedničko ponašanje (vlasnik).
+- [ ] Gotovo kad: vlasnik ima predloge sa cenom, svaki tenk sa kupolom je okreće u katalogu, tenk-neprijatelj se sam bori u jednoj igri, i odlučeno je šta se još primenjuje na ostale (gusenice, točkovi, deljeni delovi, oznake).
 
 <a id="tz-01"></a>
 ### TZ-01 · Merenje težine nivoa botom

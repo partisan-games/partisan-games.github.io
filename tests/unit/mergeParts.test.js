@@ -55,3 +55,19 @@ test('a part of several materials is cut by material, each piece joining the par
   model.updateMatrixWorld(true)
   assert.ok(new THREE.Box3().setFromObject(model).equals(before), 'the model takes the same room')
 })
+
+test('a part marked as moving stays apart with what it holds, for a game to turn it', () => {
+  const paint = new THREE.MeshLambertMaterial(), marks = new THREE.MeshLambertMaterial()
+  const model = new THREE.Group()
+  const turret = box(paint, 0)
+  turret.userData.moves = 1
+  turret.add(box(marks, 1))
+  model.add(box(paint, 2), box(paint, 3), box(marks, 4), turret)
+
+  mergeParts(model)
+  assert.equal(turret.parent, model, 'the turret stays on the model')
+  assert.equal(turret.children.length, 1, 'with its markings on it')
+  const paints = []
+  model.traverse(part => part.isMesh && part.material === paint && paints.push(part))
+  assert.equal(paints.length, 2, 'the hull joined, the turret apart')
+})

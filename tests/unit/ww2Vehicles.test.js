@@ -162,3 +162,43 @@ test('every pool vehicle has the paint of an army, which the catalogue shows whe
   const { paints } = await import('/core3d/actor/derived/ww2/paints.js')
   for (const [id, { paint }] of Object.entries(vehicles)) assert.ok(Object.values(paints).includes(paint), id)
 })
+
+test('a pool tank whose model pictures its belts keeps its turret apart, flashes from its turning barrel and scrolls each belt as it drives and turns', async t => {
+  createPageElements()
+  t.mock.method(THREE.ImageBitmapLoader.prototype, 'load', (_url, onLoad) => {
+    queueMicrotask(() => onLoad({ width: 32, height: 32 }))
+    return {}
+  })
+  t.mock.method(GLTFLoader.prototype, 'loadAsync', async url => {
+    const bytes = await readFile('.' + url)
+    return new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
+  })
+  const { vehicles, descriptionOf } = await import('/core3d/actor/derived/ww2Vehicles.js')
+  const { loadedModel, requestModels } = await import('/core3d/assets/models.js')
+  const { model } = vehicles['panzer-iv']
+  await requestModels([model])
+  const mesh = loadedModel(model)
+  const turret = mesh.getObjectByName('turret')
+  assert.ok(turret?.isMesh, 'its turret a part of its own')
+  // its flash comes out of the mouth of its barrel, which turns with the turret
+  const muzzle = mesh.getObjectByName('muzzle'), at = new THREE.Vector3()
+  mesh.updateMatrixWorld(true)
+  assert.ok(muzzle.getWorldPosition(at).distanceTo(new THREE.Vector3(...vehicles['panzer-iv'].muzzle)) < .05, 'at the mouth')
+  turret.rotation.y = Math.PI / 2
+  mesh.updateMatrixWorld(true)
+  assert.ok(Math.abs(muzzle.getWorldPosition(at).x) > 2, 'turned aside with the turret')
+  turret.rotation.y = 0
+  assert.equal(descriptionOf('panzer-iv').cannonFlash.muzzleNode, 'muzzle')
+  const body = { x: 0, z: 0, yaw: 0, health: { current: 1, maximum: 1 } }
+  const motion = descriptionOf('panzer-iv').partMotion(mesh, body)
+  const offsets = () => ['track-left', 'track-right'].map(name => mesh.getObjectByName(name).material.map.offset.x)
+  body.x = .5
+  motion.update()
+  const [left, right] = offsets()
+  assert.ok(left > 0 && Math.abs(left - right) < 1e-9, 'both belts run alike straight ahead')
+  body.yaw = .01
+  motion.update()
+  const [turnedLeft, turnedRight] = offsets()
+  assert.ok(turnedRight - right > turnedLeft - left, 'the outer belt runs farther in a turn')
+  motion.dispose()
+})

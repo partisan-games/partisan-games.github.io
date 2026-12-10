@@ -60,19 +60,25 @@ const splittable = part => Array.isArray(part.material) && part.geometry.groups.
 /**
  * Makes the parts of a model that never move apart, as a tree's leaf cards, one mesh per material: each part is a
  * draw of its own, as the linden's 58 cards of one leaf. A part of several materials, as a road wheel with its rubber,
- * is first cut into one part per material. Only a model whose parts no game moves, hides or swaps may be merged;
- * skinned parts stay as they are.
+ * is first cut into one part per material. A part its model marks as moving (`moves` in its extras, as a turret or a
+ * track), and all it holds, stays as it is, for a game to turn or scroll; so do skinned parts. Only a model whose
+ * other parts no game moves, hides or swaps may be merged.
  */
 export default function mergeParts(model) {
+  const moving = new Set()
+  model.traverse(part => {
+    if (part.userData.moves || moving.has(part.parent)) moving.add(part)
+  })
+  const still = part => part.isMesh && !part.isSkinnedMesh && !moving.has(part)
   const several = []
-  model.traverse(part => part.isMesh && !part.isSkinnedMesh && splittable(part) && several.push(part))
+  model.traverse(part => still(part) && splittable(part) && several.push(part))
   several.forEach(splitByMaterial)
 
   model.updateMatrixWorld(true)
   const toModel = model.matrixWorld.clone().invert()
   const byMaterial = new Map()
   model.traverse(part => {
-    if (!part.isMesh || part.isSkinnedMesh || Array.isArray(part.material)) return
+    if (!still(part) || Array.isArray(part.material)) return
     if (!byMaterial.has(part.material)) byMaterial.set(part.material, [])
     byMaterial.get(part.material).push(part)
   })

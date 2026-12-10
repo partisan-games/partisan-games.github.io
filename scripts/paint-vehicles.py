@@ -702,7 +702,7 @@ GLB_COLOURS = {
     'assets/models/tank/semovente-m42/model.glb': {'paint': from_afar(ITALIAN_SAND), 'track': TRACK},
     # the Panzer IV G from print STLs, in Dunkelgrau (owner): its tracks and
     # running gear steel
-    'assets/models/tank/panzer-iv/model.glb': {'paint': from_afar(GREY), 'track': TRACK},
+    'assets/models/tank/panzer-iv/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'belt': TRACK},
     # the Tiger I E (mid production) from a print STL, a lighter choice beside the FBX Tiger (owner), in Dunkelgrau with steel running gear
     'assets/models/tank/tiger-i-e/model.glb': {'paint': from_afar(GREY), 'track': TRACK},
     # the Panther A from a print STL, a lighter choice beside the FBX Panther (owner), the same way
