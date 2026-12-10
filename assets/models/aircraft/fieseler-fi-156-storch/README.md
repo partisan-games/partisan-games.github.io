@@ -11,3 +11,9 @@ Ima 8432 trouglova, materijala 2, slika 4; fajl 189 KB (od 314 KB): slike metaln
 Senke u uglovima su upečene ([skript](../../../../scripts/glb-bake-occlusion.py), `--moving=Propeller_1`), da bez slike, u jednoj boji, ne bude ravna mrlja (vlasnik). Slika hrapavosti (oko 0,27) davala je trupu izgled plastike (vlasnik), pa je skinuta, a hrapavost je 0,9; ostale su 3 slike, a fajl je 161 KB.
 
 Elise su uz vlasnikovo odobrenje [decimirane](../../../../scripts/glb-decimate.py) same (`--only`, `--keep 0 --shading 3 --tolerance .01`, slika najviše .03), sa 512 na 270 trouglova; model sada ima 8.190.
+
+Četiri krsta sa slike (po jedan na bokovima trupa i na stranama repa) izbrisana su, a slika je popunjena okolnom kamuflažom; sada su dodaci ([oznake](../../../../data/markings.json), [core3d/markings.js](../../../../core3d/markings.js)) na istim mestima i iste veličine, pa pixel art ([skript](../../../../scripts/pixel-aircraft.py), `storch`) ne nosi oznake.
+
+[art-source/model.glb](art-source/model.glb) je model sa očišćenim slikama, bez oznaka; [model.glb](model.glb) iz njega pravi [skript](../../../../scripts/pixel-aircraft.py), sa pixel artom upisanim umesto slika, oštrih piksela. Drugog izgleda nema (vlasnik).
+
+Točkovi (gume, glavčine i repni točak, 788 trouglova) izdvojeni su iz materijala trupa u materijal `tyre`, kopiju sa istom slikom, pa su bez slike crni ([boje bez slike](../../../../scripts/paint-vehicles.py), vlasnik).

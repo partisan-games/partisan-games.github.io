@@ -65,15 +65,3 @@ async function bomberLooks(mesh, scope, folder, maps, glazing = [], { look = 'pi
 export const mitchellLooks = (mesh, scope) => bomberLooks(mesh, scope, 'north-american-b-25-mitchell', mitchellMaps,
   ['Sphere02-FACES', 'TUREL-FACES', 'TUREL01-FACES'])
 
-/** Every picture of the Do 17 but a white speck's, in pixel art (scripts/pixel-aircraft.py). */
-const do17Pictures = {
-  'kr20-FACES': 'wing-left', 'kr21-FACES': 'wing-right', 'fuz-FACES': 'fuselage', 'Object16-FACES': 'fin-left',
-  'Object01-FACES': 'fin-right', 'Cylinder55-FACES': 'engine-left', 'Cylinder62-FACES': 'engine-right',
-  'Cylinder02-FACES': 'cowling', 'Cylinder64-FACES': 'nacelle', 'Torus10-FACES': 'tyre', 'Cylinder37-FACES': 'gear',
-  'Object09-FACES': 'tailplane', 'Object10-FACES': 'elevator', 'Object11-FACES': 'rudder', 'Line26-FACES': 'frame',
-  'Cylinder51-FACES': 'propeller', 'Cylinder08-FACES': 'spinner', 'Line06-FACES': 'gun', 'Cylinder56-FACES': 'spinner-tip',
-  'Sphere02-FACES': 'glazing', 'Box01-FACES_0': 'box',
-}
-
-/** The Do 17 in pixel art; its markings are add-ons (core3d/markings.js), so this one serves every army's. */
-export const do17Looks = (mesh, scope) => bomberLooks(mesh, scope, 'dornier-do-17', do17Pictures)

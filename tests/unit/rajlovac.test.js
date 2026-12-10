@@ -258,23 +258,28 @@ test('the first gunshot sounds the siren, turns the searchlights to it and sends
   assert.equal(controller.doing, 'pursue')
 })
 
-test('the twelve Do 17 are in pixel art with the NDH chequerboard; the German planes carry none', async t => {
+test('the twelve Do 17 carry the NDH chequerboard, the Storch German crosses, the Ju 87 none', async t => {
   const { game } = await mission(t)
   const { parkedAircraft } = await import('/scenes/rajlovac/aircraftLayout.js')
   t.mock.method(TextureLoader.prototype, 'load', url => Object.assign(new Texture(), { url }))
   t.mock.method(TextureLoader.prototype, 'loadAsync', async url => Object.assign(new Texture(), { url }))
-  const wing = new MeshBasicMaterial({ name: 'kr20-FACES', map: new Texture() })
+  const materialOf = { do17: 'kr20-FACES', storch: 'ger_aricraft_recon_Fi156_M' }
   game.aircraft = parkedAircraft.map(() => ({}))
-  game.aircraftViewByBody = new Map(game.aircraft.map(body => [body, { mesh: new Mesh(new BoxGeometry(), wing) }]))
-  await game.markCroatianPlanes()
+  game.aircraftViewByBody = new Map(game.aircraft.map((body, i) => [body, { mesh: new Mesh(new BoxGeometry(800, 800, 400),
+    new MeshBasicMaterial({ name: materialOf[parkedAircraft[i].kind] ?? 'other', map: new Texture() })) }]))
+  await game.markPlanes()
+  const seen = new Set()
   parkedAircraft.forEach(({ kind }, i) => {
-    const marks = game.aircraftViewByBody.get(game.aircraft[i]).mesh.children.map(mark => mark.material.map.url)
     const { mesh } = game.aircraftViewByBody.get(game.aircraft[i])
-    if (kind === 'do17') {
+    const marks = mesh.children.map(mark => mark.material.map.url)
+    seen.add(kind)
+    if (kind === 'do17')
       assert.ok(marks.length && marks.every(url => url.endsWith('markings/ndh.webp')))
-      assert.match(mesh.material.map.url, /pixel-art\/wing-left\.webp$/)
-    } else assert.equal(marks.length, 0)
+    else if (kind === 'storch')
+      assert.ok(marks.some(url => url.endsWith('markings/cross.webp')))
+    else assert.equal(marks.length, 0)
   })
+  assert.ok(seen.has('do17') && seen.has('storch'))
 })
 
 test('a sentry fires only at a man close by until the alarm', async t => {

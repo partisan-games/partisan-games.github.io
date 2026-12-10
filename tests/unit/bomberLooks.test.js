@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { existsSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { BoxGeometry, Group, LinearFilter, Mesh, MeshStandardMaterial, NearestFilter, Texture, TextureLoader } from 'three'
-import { do17Looks, mitchellLooks } from '/core3d/actor/aircraft/bomberLooks.js'
+import { mitchellLooks } from '/core3d/actor/aircraft/bomberLooks.js'
 
 const scope = { add() {} }
 
@@ -16,19 +16,15 @@ function plane(...names) {
   return mesh
 }
 
-test('the Do 17 takes its one pixel art, drawn sharp, and gives its pictures back', async t => {
-  t.mock.method(TextureLoader.prototype, 'loadAsync', async url => Object.assign(new Texture(), { url }))
-  const mesh = plane('kr20-FACES', 'Line12-FACES')
-  const originals = mesh.children.map(part => part.material)
-  const setLook = await do17Looks(mesh, scope)
-  setLook(true)
-  assert.match(mesh.children[0].material.map.url, /dornier-do-17\/pixel-art\/wing-left\.webp$/)
-  assert.equal(mesh.children[0].material.map.magFilter, NearestFilter)
-  assert.equal(mesh.children[1].material, originals[1], 'a white speck keeps its material')
-  setLook(false)
-  assert.deepEqual(mesh.children.map(part => part.material), originals)
-  for (const name of ['wing-left', 'fuselage', 'propeller', 'box'])
-    assert.ok(existsSync(new URL(`../../assets/models/aircraft/dornier-do-17/pixel-art/${name}.webp`, import.meta.url)), name)
+// 9728: glTF's NEAREST
+test('the Do 17 and the Storch carry their pixel art in their models, drawn sharp', () => {
+  for (const folder of ['dornier-do-17', 'fieseler-fi-156-storch']) {
+    const data = readFileSync(new URL(`../../assets/models/aircraft/${folder}/model.glb`, import.meta.url))
+    const gltf = JSON.parse(data.subarray(20, 20 + data.readUInt32LE(12)))
+    const sharp = gltf.materials.filter(material => material.pbrMetallicRoughness?.baseColorTexture).map(material =>
+      gltf.samplers[gltf.textures[material.pbrMetallicRoughness.baseColorTexture.index].sampler]?.magFilter === 9728)
+    assert.ok(sharp.filter(Boolean).length >= sharp.length - 1, folder)
+  }
 })
 
 test('the B-25 still takes its pixel art, drawn sharp', async t => {

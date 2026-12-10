@@ -877,6 +877,8 @@ GLB_COLOURS = {
 
 # the colours of materials that keep their picture, seen in the catalog without it (catalog/untextured.js), in sRGB
 BARE_COLOURS = {
+    # its wheels, set apart from the airframe's material, black (owner)
+    'assets/models/aircraft/fieseler-fi-156-storch/model.glb': {'tyre': BLACK},
     # its whole wheels, their sides one face of tyre and hub (scripts/glb-treads-to-material.py --whole), black (owner)
     'assets/models/vehicle/car/willys-mb-paper/model.glb': {'tyre': BLACK},
     # German vehicles with Dunkelgelb pictures, in Dunkelgrau as all German vehicles in Yugoslavia (owner)

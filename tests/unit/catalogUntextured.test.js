@@ -75,17 +75,15 @@ test('the mean colour of a picture counts each pixel by how opaque it is', () =>
   assert.equal(meanColour([9, 9, 9, 0]), null)
 })
 
-test('the markings of a bared model are hidden, not left as blank patches, and shown with its pictures again', () => {
+test('a bared model keeps its markings, add-ons apart from its look', () => {
   const marks = new MeshStandardMaterial({ map: new Texture(), name: 'Markings' })
   const decal = new Mesh(undefined, marks)
-  const model = new Group().add(new Mesh(undefined, new MeshStandardMaterial()), decal)
+  const model = new Group().add(new Mesh(undefined, new MeshStandardMaterial({ map: new Texture() })), decal)
   const taken = new Map()
   takeMaps(model, taken)
-  takeMaps(model, taken)
-  assert.equal(decal.visible, false)
-  assert.ok(marks.map)
-  giveMaps(taken)
   assert.equal(decal.visible, true)
+  assert.ok(marks.map)
+  assert.equal(model.children[0].material.map, null)
 })
 
 test('a white material whose picture is made in code, as the Renault\'s treads, bared shows the mean colour of its pixels', () => {

@@ -51,3 +51,20 @@ test('the Do 17\'s markings read upright: on its wings their tops point to the n
       for (const { up } of group) assert.ok(dot(up, group[0].up) > .8)
   }
 })
+
+test('a plane of the catalogue wears its own army\'s markings at first', async t => {
+  t.mock.method(TextureLoader.prototype, 'load', url => Object.assign(new (class { })(), { url }))
+  const { aircraft } = await import('/catalog/stories/objects3d.js')
+  const { accessories } = aircraft.find(entry => entry.id === 'do-17-3d')
+  assert.equal(accessories[0].id, 'luftwaffe')
+})
+
+test('markings go on the airframe, not on a propeller cut from it with the same material', t => {
+  t.mock.method(TextureLoader.prototype, 'load', url => Object.assign(new (class { })(), { url }))
+  const material = new MeshStandardMaterial({ name: 'ger_aricraft_recon_Fi156_M' })
+  const airframe = new Mesh(new BoxGeometry(800, 800, 400), material)
+  const propeller = new Mesh(new BoxGeometry(), material)
+  const mesh = new Group().add(airframe, propeller)
+  const marks = layMarkings(mesh, 'aircraft/fieseler-fi-156-storch/model.glb', 'luftwaffe')
+  assert.ok(marks.length && marks.every(mark => mark.parent === airframe))
+})

@@ -6,9 +6,8 @@ import { playerControls } from '../playerControls.js'
 import * as flyingFortressModule from '/core3d/aircraft/derived/FlyingFortress.js'
 import * as liberatorModule from '/core3d/aircraft/derived/Liberator.js'
 import * as mitchellModule from '/core3d/aircraft/derived/Mitchell.js'
-import { do17Looks } from '/core3d/actor/aircraft/bomberLooks.js'
 import { armiesOf, layMarkings } from '/core3d/markings.js'
-import { accessory } from '/core3d/actor/characters/accessories.js'
+import { accessory, wearAccessory } from '/core3d/actor/characters/accessories.js'
 import * as spitfireModule from '/core3d/aircraft/derived/Spitfire.js'
 import * as messerschmittModule from '/core3d/aircraft/derived/Messerschmitt.js'
 import { inCatalog } from '../outOfWar.js'
@@ -119,7 +118,7 @@ function steeredBy(stage, model, body) {
  * attacking, it turns at the stand-in and fires when it has it in its sights, pulling away or flown it stays in place;
  * moving, it flies on across the stage; landing, it glides down and rolls to a stop; shot down, it falls.
  */
-const fighter = (plane, looks) => async(stage, _way, look) => {
+const fighter = (plane, looks, worn = []) => async(stage, _way, look) => {
   await requestModels(plane.models, { parallelAnimations: true })
   const place = { x: 0, z: -12 }
   const standIn = new Dummy({ x: 30, y: 25, z: -110, size: { length: 20, height: 5, width: 30 } })
@@ -130,6 +129,7 @@ const fighter = (plane, looks) => async(stage, _way, look) => {
     stage.setLook = await looks(model.mesh, stage.session.scope)
     stage.setLook(look)
   }
+  for (const accessory of worn) wearAccessory(model.mesh, accessory)
   // at rest it flies on, holding its fire until told, by Space or its attack button
   body.setState('idle')
   flightInPlace(stage, body, {}, ['attack', 'extend', 'flown'])
@@ -189,16 +189,10 @@ const gunTower = model => async stage => {
  * The bombers of the pool, the dive and fast ones too, and the transport, which the catalogue compares with bombers, not
  * fighters.
  */
-/** The looks a plane of the pool can wear besides its own, as other markings or pixel art, and what puts them on. */
-const pooledLooks = {
-  'do-17': { looks: [{ id: 'pixel-art', name: 'Pixel art', value: true }, { id: 'original', name: 'Osnovna', value: false }],
-    paint: do17Looks },
-}
-
 /** The names the catalogue gives the markings of each army, as add-ons. */
 const armyNames = { luftwaffe: 'Nemačke oznake', ndh: 'Oznake NDH', partisans: 'Partizanske oznake' }
 
-/** The markings of each army a model of `file` can wear, as the add-ons of its story. */
+/** The markings of each army a model of `file` can wear, as the add-ons of its story; it wears the first, its own. */
 const markingsOf = file => armiesOf(file).length ? { accessories: armiesOf(file).map(army =>
   accessory(army, armyNames[army], [], mesh => layMarkings(mesh, file, army), 'markings')) } : {}
 
@@ -218,7 +212,8 @@ export const aircraft = [
     stage: Stage3D, create: fighter(spitfireModule) },
   // the planes of the pool, for games to fly (owner, 2026-12-03)
   ...Object.entries(aircraftPool).filter(inCatalog).map(([id, plane]) => ({ id: `${id}-3d`, name: plane.name,
-    block: interceptorModule, stage: Stage3D, looks: pooledLooks[id]?.looks, create: fighter(plane, pooledLooks[id]?.paint),
+    block: interceptorModule, stage: Stage3D,
+    create: fighter(plane, undefined, markingsOf(plane.models[0].file).accessories?.slice(0, 1)),
     ...markingsOf(plane.models[0].file),
     bomber: pooledBombers.has(id) })),
 ]

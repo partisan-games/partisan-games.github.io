@@ -288,7 +288,7 @@ const accessoryButtons = (story, figure) => {
   <fieldset>
     <legend>Dodaci</legend>
     ${off.length ? `<select class="catalog-option" data-accessory aria-label="Dodaj dodatak">
-      <option value="" selected disabled hidden>Dodaj…</option>
+      <option value="" selected disabled hidden>${off.every(item => item.group === 'markings') ? 'Oznake' : 'Dodaj…'}</option>
       ${off.map(({ id, name }) => `<option value="${id}">${name}</option>`).join('')}
     </select>` : ''}
     ${story.accessories.filter(worn).map(({ id, name }) => `<button data-accessory="${id}" aria-pressed="true">${name}</button>`).join('')}

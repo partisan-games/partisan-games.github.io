@@ -56,7 +56,6 @@ import { parkedAircraft, parkedPose } from './aircraftLayout.js'
 import { createRajlovacTerrain } from './terrain.js'
 import InstancedParts from '/core3d/assets/InstancedParts.js'
 import { layMarkings } from '/core3d/markings.js'
-import { do17Looks } from '/core3d/actor/aircraft/bomberLooks.js'
 import fpsControlChoice from '/scenes/fpsControlChoice.js'
 import { fpsTouchButtons } from '/scenes/fpsTouchButtons.js'
 import seesAtEyeHeight from './seesAtEyeHeight.js'
@@ -315,7 +314,7 @@ export default class FpsAirportScene extends Scene3D {
       return body
     }
     this.aircraft = parkedAircraft.map(park)
-    await this.markCroatianPlanes()
+    this.markPlanes()
 
     const standing = (mesh, { x, z }, yaw = 0) => {
       mesh.position.set(x, 0, z)
@@ -460,13 +459,19 @@ export default class FpsAirportScene extends Scene3D {
     }
   }
 
-  /** All twelve Do 17 were Croatian, by the German report: they carry the NDH chequerboard, in pixel art. */
-  async markCroatianPlanes() {
-    const planes = parkedAircraft.flatMap(({ kind }, i) =>
-      kind === 'do17' ? [this.aircraftViewByBody.get(this.aircraft[i]).mesh] : [])
-    for (const mesh of planes) {
-      layMarkings(mesh, 'aircraft/dornier-do-17/model.glb', 'ndh')
-      ;(await do17Looks(mesh, this.session.scope))(true)
+  /**
+   * The planes' markings: all twelve Do 17 were Croatian, by the German report, so they carry the NDH chequerboard; the
+   * Storch is German.
+   */
+  markPlanes() {
+    const marked = {
+      do17: ['aircraft/dornier-do-17/model.glb', 'ndh'],
+      storch: ['aircraft/fieseler-fi-156-storch/model.glb', 'luftwaffe'],
+    }
+    for (const [i, { kind }] of parkedAircraft.entries()) {
+      if (!marked[kind]) continue
+      const [file, army] = marked[kind]
+      layMarkings(this.aircraftViewByBody.get(this.aircraft[i]).mesh, file, army)
     }
   }
 

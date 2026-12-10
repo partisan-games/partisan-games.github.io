@@ -1,7 +1,7 @@
 import { Color, MeshLambertMaterial, SRGBColorSpace } from 'three'
 
 const white = new Color(1, 1, 1)
-/** The material of the army markings laid on a model as pictures (scripts/glb-decals.py): bare, they are blank patches. */
+/** The material of the army markings laid on a model: add-ons, not its pictures, so they stay on it bare. */
 const markings = 'Markings'
 const averages = new WeakMap()
 
@@ -47,7 +47,7 @@ function averageOf(map) {
  * in sRGB, or else the mean colour of its picture.
  * An unlit material, whose shade is painted in its picture, would be a flat blot bare, so its meshes wear a lit one of
  * its colour instead.
- * The meshes of the markings are hidden instead, as they are nothing but their picture.
+ * The markings keep theirs: they are add-ons, worn or not apart from the look.
  * Each material taken is kept in `taken` with its picture and colour, to be given them back. Called each frame, it also
  * bares a picture a dress puts on after the model is made.
  */
@@ -55,12 +55,7 @@ export function takeMaps(root, taken, paint) {
   root.traverse(object => {
     const slots = [object.material ?? []].flat()
     slots.forEach((slot, index) => {
-      if (slot.name === markings) {
-        if (!taken.has(slot)) taken.set(slot, { worn: [], hidden: [] })
-        if (object.visible) taken.get(slot).hidden.push(object)
-        object.visible = false
-        return
-      }
+      if (slot.name === markings) return
       if (slot.map) {
         taken.set(slot, { map: slot.map, color: slot.color?.clone(), worn: [] })
         const own = slot.userData?.bare
@@ -92,14 +87,10 @@ export function hasMaps(root, taken) {
 
 /**
  * The pictures and colours `taken` off put back on their materials, unless another picture was put on since, the
- * unlit materials back on their meshes, and the markings shown again.
+ * unlit materials back on their meshes.
  */
 export function giveMaps(taken) {
-  for (const [slot, { map, color, lit, worn, hidden }] of taken) {
-    if (hidden) {
-      for (const object of hidden) object.visible = true
-      continue
-    }
+  for (const [slot, { map, color, lit, worn }] of taken) {
     for (const [object, index] of worn)
       if (Array.isArray(object.material)) object.material[index] = slot
       else object.material = slot

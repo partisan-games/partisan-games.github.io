@@ -1,6 +1,6 @@
-"""A pixel-art look of a plane made from its own pictures: the colour picture of each named material of the GLB goes to
-the model's pixel-art folder as lossless WebP, under the name its look (core3d/actor/aircraft/bomberLooks.js) loads.
-Its markings are add-ons (core3d/markings.js), not in its pictures, so one pixel art serves every army it flies for.
+"""A plane's pixel art, made from its own pictures and put in its model: the colour picture of each named material of
+art-source/model.glb, its pictures without markings, is redrawn and takes the place of the old one in model.glb, drawn
+sharp. Its markings are add-ons (core3d/markings.js), not in its pictures, so one pixel art serves every army it flies for.
 
 The picture is cut to half its side, sharpened so its edges stay crisp after the cut, and painted in a few colours of
 its own, without dithering. A median cut of the whole picture greys its small warm parts, as a wooden propeller, so WARM
@@ -8,6 +8,7 @@ of the colours are cut from the warm pixels alone, and the light grey of its whi
 wipes the photo's grime smears its panels and frames too (owner), so none is.
 
 python -B scripts/pixel-aircraft.py do-17
+python -B scripts/pixel-aircraft.py storch
 """
 import io
 import json
@@ -31,6 +32,7 @@ SUBJECTS = {
         'Cylinder51-FACES': ('propeller', 6), 'Cylinder08-FACES': ('spinner', 6), 'Line06-FACES': ('gun', 6),
         'Cylinder56-FACES': ('spinner-tip', 4), 'Sphere02-FACES': ('glazing', 6), 'Box01-FACES_0': ('box', 6),
     }),
+    'storch': ('fieseler-fi-156-storch', {'ger_aricraft_recon_Fi156_M': ('airframe', 16), 'tyre': ('airframe', 16)}),
 }
 
 WARM = 2
@@ -40,23 +42,23 @@ WARMTH = 25
 LIGHT, WHITE = 150, (236, 232, 220)
 
 
-def colour_pictures(path):
-    """The colour picture of each material of a GLB, by the material's name, as encoded bytes."""
+def read(path):
     data = path.read_bytes()
     length = struct.unpack('<I', data[12:16])[0]
-    gltf = json.loads(data[20:20 + length])
-    binary = data[28 + length:]
-    out = {}
-    for material in gltf['materials']:
-        texture = material.get('pbrMetallicRoughness', {}).get('baseColorTexture')
-        if texture is None:
-            continue
-        texture = gltf['textures'][texture['index']]
-        source = texture.get('extensions', {}).get('EXT_texture_webp', {}).get('source', texture.get('source'))
-        view = gltf['bufferViews'][gltf['images'][source]['bufferView']]
-        start = view.get('byteOffset', 0)
-        out[material['name']] = binary[start:start + view['byteLength']]
-    return out
+    return json.loads(data[20:20 + length]), data[28 + length:]
+
+
+def write(path, gltf, binary):
+    text = json.dumps(gltf, separators=(',', ':')).encode()
+    text += b' ' * (-len(text) % 4)
+    binary += b'\0' * (-len(binary) % 4)
+    path.write_bytes(struct.pack('<III', 0x46546C67, 2, 28 + len(text) + len(binary))
+                     + struct.pack('<I', len(text)) + b'JSON' + text + struct.pack('<I', len(binary)) + b'BIN\0' + binary)
+
+
+def source_of(gltf, texture):
+    texture = gltf['textures'][texture]
+    return texture.get('extensions', {}).get('EXT_texture_webp', {}).get('source', texture.get('source'))
 
 
 def pixel_art(data, colours):
@@ -83,11 +85,33 @@ def pixel_art(data, colours):
 
 def main(name):
     folder, materials = SUBJECTS[name]
-    found = colour_pictures(AIRCRAFT / folder / 'model.glb')
-    target = AIRCRAFT / folder / 'pixel-art'
-    target.mkdir(exist_ok=True)
-    for material, (picture, colours) in materials.items():
-        pixel_art(found[material], colours).save(target / f'{picture}.webp', lossless=True, method=6)
+    gltf, binary = read(AIRCRAFT / folder / 'art-source/model.glb')
+    views = gltf['bufferViews']
+    # pixels drawn sharp, as they are; mipmaps only far away
+    gltf.setdefault('samplers', []).append({'magFilter': 9728, 'minFilter': 9986})
+    sharp = len(gltf['samplers']) - 1
+    redrawn = {}
+    for material in gltf['materials']:
+        if material['name'] not in materials:
+            continue
+        texture = material['pbrMetallicRoughness']['baseColorTexture']['index']
+        view = gltf['images'][source_of(gltf, texture)]['bufferView']
+        start = views[view].get('byteOffset', 0)
+        picture = io.BytesIO()
+        pixel_art(binary[start:start + views[view]['byteLength']], materials[material['name']][1]).save(
+            picture, 'WEBP', lossless=True, method=6)
+        redrawn[view] = picture.getvalue()
+        gltf['textures'][texture]['sampler'] = sharp
+    # every view in its order, the redrawn pictures in place of the old
+    out = b''
+    for i, view in enumerate(views):
+        start = view.get('byteOffset', 0)
+        data = redrawn.get(i, binary[start:start + view['byteLength']])
+        out += b'\0' * (-len(out) % 4)
+        view.update(byteOffset=len(out), byteLength=len(data))
+        out += data
+    gltf['buffers'][0]['byteLength'] = len(out)
+    write(AIRCRAFT / folder / 'model.glb', gltf, out)
 
 
 if __name__ == '__main__':
