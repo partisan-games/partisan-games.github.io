@@ -113,7 +113,7 @@ export default class FranjoKluzScene extends Scene2D {
       intro: text.intro,
       view,
       phoneView,
-      reportText: 'Prijedor, 23 May 1942\n\nThe partisans are fighting on Kozara. Your task is to seize an NDH plane and join them.',
+      reportText: text.report,
     })
     this.manager = manager
   }

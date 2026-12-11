@@ -83,7 +83,7 @@ export const texts = {
     record: killed => `You killed ${killed} enemies. That’s a new record!`,
   },
   rajlovac: {
-    report: 'Rajlovac Airfield near Sarajevo, August 1943\n\nThe German planes that sow death among our combatants are stationed at the Rajlovac Airport near Sarajevo.\n\nEnter the airport and destroy all enemy aircraft.',
+    report: 'Near Sarajevo, August 1943\n\nThe German planes that sow death among our fighters are stationed at Rajlovac Airfield.\n\nEnter the airfield and destroy all enemy aircraft.',
     intro: 'Destroy all enemy aircraft.',
     victory: 'All enemy planes were destroyed.',
     withdraw: 'Withdraw to the maize by the road!',
@@ -92,7 +92,7 @@ export const texts = {
     reinforcements: 'Troops from Sarajevo are coming!',
   },
   drvar: {
-    report: 'Drvar, 25 May 1944\n\nGerman paratroopers descend on Drvar to capture the Partisan Supreme Headquarters. Hold the churchyard until reinforcements from the 3rd Brigade of the 6th Lika Division reach you.',
+    report: 'Drvar, 25 May 1944\n\nGerman paratroopers descend on Drvar to capture the Partisan leader.\n\nHold the churchyard until reinforcements from the 6th Lika Division come.',
     intro: '<ul><li>Hold the churchyard until the Lika brigade arrives</li><li>Shoot the paratroopers before they reach cover</li></ul>',
     machineGun: 'Take his machine gun',
     firstWave: 'First drop incoming over the town.',
@@ -149,7 +149,7 @@ export const texts = {
   ostrelj: {
     // the name board on the station cabin
     stationSign: 'OŠTRELJ',
-    report: 'Bosnian Krajina, autumn 1942\n\nThe Partisan train leaves Oštrelj carrying fighters toward the front at Bihać, through ground the enemy holds. Your task is to defend it from the captured anti-aircraft gun on the last wagon.',
+    report: 'Bosnian Krajina, autumn 1942\n\nThe Partisan train leaves Oštrelj with fighters for the front at Bihać, through enemy ground. Defend it from the captured anti-aircraft gun on the last wagon.',
     intro: 'Shoot the enemy by the line before he hits the train. Fire in short bursts, or the barrels overheat.',
     defeat: 'You are dead. Mission failed.',
     comradesLost: 'All your comrades on the train have fallen. Mission failed.',
@@ -183,10 +183,10 @@ export const texts = {
     closed: 'The hall is closed. Delegates only.',
     victory: 'You have reached the hall of the First Session of AVNOJ, 26 November 1942.',
   },
-  'drive-to-split': {
-    report: 'Near Split, September 1943\n\nItaly has capitulated and the partisans hold Split. The SS division Prinz Eugen is coming down from Mostar.\n\nDrive a captured vehicle over the karst and bring the warning to the staff in Split before time runs out. Keep to the courier\'s route: past the boulders and lone trees, one after another.',
+  dalmatia: {
+    report: 'Dalmatia, September 1943\n\nItaly has capitulated and the partisans hold Split. Germans advancing from Mostar.\n\nDrive a captured vehicle and warn the comrades in Split.',
     chooseVehicle: 'Choose your vehicle',
-    vehicles: { kubelwagen: 'Kübelwagen', sdkfz222: 'Sd.Kfz. 222' },
+    vehicles: { sdkfz222: 'Sd.Kfz. 222', sdkfz231: 'Sd.Kfz. 231', sdkfz233: 'Sd.Kfz. 233', panhard178: 'Panhard 178' },
     checkpoint: (passed, all) => `Landmark ${passed} of ${all} passed`,
     remaining: time => `Time: ${time}`,
     late: 'Too late: the Germans reached Split before the warning.',
@@ -202,6 +202,11 @@ export const texts = {
     broken: 'Landing failure!',
     outOfFuel: 'Out of fuel, platform missed!',
     lost: 'Lost in space!',
+  },
+  spomenici: {
+    // the place a signpost of the museum points to, as the boards of the land are written
+    places: { kosmaj: 'KOSMAJ', 'kosovska-mitrovica': 'KOSOVSKA MITROVICA', podgaric: 'PODGARIĆ', kadinjaca: 'KADINJAČA',
+      'ilirska-bistrica': 'ILIRSKA BISTRICA', entrance: 'ULAZ' },
   },
   avatar: {
     lava: 'Get out of the lava, you\'re burning!',

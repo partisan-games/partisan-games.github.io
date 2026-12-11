@@ -6,7 +6,7 @@ Trajni spisak otvorenih poslova i ideja, bez istorije: urađena stavka se briše
 
 | # | ID | Posao | Ko | Status |
 |---|---|---|---|---|
-| 1 | [AR-50](#ar-50) | Novi art: slike igrača u prvom licu sa automatom i puškomitraljezom | Codex | 📋 TODO |
+| 1 | [AR-50](#ar-50) | Novi art: slike igrača u prvom licu sa automatom i puškomitraljezom, nova tekstura Sd.Kfz. 222 | Codex | 📋 TODO |
 | 2 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
 
 **Razrađivanje igara**
@@ -14,7 +14,7 @@ Trajni spisak otvorenih poslova i ideja, bez istorije: urađena stavka se briše
 | # | ID | Igra | Posao | Ko | Status |
 |---|---|---|---|---|---|
 | 1 | [IG-42](#ig-42) | Bihać Republic | Avantura: igrač traži zasedanje AVNOJ-a, usput sreće Tita, završava u rekonstruisanoj dvorani | Claude | 🔄 In progress |
-| 2 | [IG-44](#ig-44) | Vožnja za Split | Lak teren, izbor terenskog vozila, pa poruka štabu pre isteka vremena | Claude | 📋 TODO |
+| 2 | [IG-44](#ig-44) | Vožnja za Split | Put na tlu i prohodan teren, kraška priroda, neprijatelji i pucanje | Claude | 📋 TODO |
 | 3 | [IG-43](#ig-43) | Spomenici | Virtuelni muzej na otvorenom: lak teren, raspored, novi spomenici, kretanje i pasoš posetioca | Claude | 📋 TODO |
 
 Redosled: prvo ono od čega drugo zavisi ili što menja iste fajlove, da se svaki fajl obradi jednim prolazom; zatim, među nezavisnim, ono što donosi više za manje rada. Olakšani modeli idu pre sabijanja i učitavanja po potrebi, lica pre raspodele po nivoima, a bot na kraju, kad su igre gotove. Stavka koja čeka vlasnika ne zaustavlja ostale. Odloženo ide na dno spiska (vlasnik).
@@ -26,6 +26,7 @@ Redosled: prvo ono od čega drugo zavisi ili što menja iste fajlove, da se svak
 ### AR-50 · Novi art
 
 - [ ] Codex: slike igrača u prvom licu sa automatom (MP 40) i sa puškomitraljezom, po uzoru na sadašnju sliku sa puškom [savo.png](../assets/images/ui/savo.png), prvo za [Rajlovac](../scenes/rajlovac/Main.js); savo.png je crtao alat za slike koji Claude Code nema.
+- [ ] Codex: nova Dunkelgrau tekstura za [Sd.Kfz. 222](../assets/models/vehicle/armored-car/sdkfz-222/README.md), po uzoru na [Panhard 178](../assets/models/vehicle/armored-car/panhard-178/README.md): slike trupa (`Body1Mtl`) i točkova (`Wheels1Mtl`, gazište levo i bokovi guma na krugu felne su gumeni) po rasporedu slika u [model.glb](../assets/models/vehicle/armored-car/sdkfz-222/model.glb), bez oznaka, jer su one dodaci. Pixel art je izgledao veoma loše, a sadašnja [german-dunkelgrau.glb](../assets/models/vehicle/armored-car/sdkfz-222/german-dunkelgrau.glb) je samo očišćena stara slika; Claude novu ugrađuje u nju.
 
 <a id="tz-01"></a>
 ### TZ-01 · Merenje težine nivoa botom
@@ -52,18 +53,18 @@ Lanac likova, Tito i dvorana su u igri ([pravila](../scenes/bihac/README.md#prav
 <a id="ig-44"></a>
 ### IG-44 · Vožnja za Split
 
-Igra među ratnim igrama na naslovnoj ([scena](../scenes/drive-to-split/)), posle Rajlovca, u kojoj partizan vozi terensko vozilo po svom izboru preko brda i skakaonica i nosi poruku štabu pre isteka vremena.
+Igra među ratnim igrama na naslovnoj ([scena](../scenes/dalmatia/)), posle Rajlovca: partizan bira oteta oklopna kola (Sd.Kfz. 222, 231, 233 ili Panhard 178) i vozi preko krasa da upozori drugove u Splitu pre isteka vremena ([README](../scenes/dalmatia/README.md)).
 
-- [ ] Otvoreno (vlasnik): kako bi igrač kasnije mogao da pređe u oklopno vozilo; treba smisliti.
-- [x] Claude: put preko pet orijentira (gromade i drveće) i dve skakaonice do štaba u Splitu, septembar 1943, sa vremenom od 3 minuta ([README](../scenes/drive-to-split/README.md)); tekstovi privremeni.
-- [x] Claude: izbor Kübelwagena ili otetog Sd.Kfz. 222 na početku ([README](../scenes/drive-to-split/README.md)); tekstovi privremeni.
+- [ ] Claude: put nacrtan na tlu od starta do Splita, preko orijentira i skakaonica; teren duž puta izmeren i ublažen gde je prestrm da ga oklopna kola pređu.
+- [ ] Claude: priroda krasa (kamen, suva trava, niska šuma) umesto probnih kugli za sudare.
+- [ ] Claude: neprijatelji i prepreke duž puta: nemački vojnici koje kola gaze ili koji pucaju na njih, neprijateljska vozila i barikade; kola pucaju iz svog oružja.
 
 <a id="ig-43"></a>
 ### IG-43 · Scena Spomenici
 
 Scena iz grupe Others na naslovnoj ([scena](../scenes/spomeniks/)) postaje virtuelni muzej na otvorenom, u kom posetilac obilazi najpoznatije jugoslovenske spomenike. Vlasnik je odobrio raspored ispod.
 
-**Prostor.** Scena već stoji na reljefu Jugoslavije ([yu-crop](../assets/images/heightmaps/yu-crop.png)), pa svaki spomenik stoji na svom približnom geografskom mestu, a razmak se sabija toliko da hod od jednog do drugog traje 20–40 s. Svaki spomenik ima svoj uređen plato sa ambijentom svog kraja; između njih vodi staza (pojas tla druge boje), sa putokazima i daljinom do sledećeg.
+**Prostor.** Reljef scene ([yu-crop](../assets/images/heightmaps/yu-crop.png)) je isečak jednog kraja, ne cele Jugoslavije, pa spomenici stoje u svom međusobnom rasporedu kao na umanjenoj karti, a razmak se sabija toliko da hod od jednog do drugog traje 20–40 s. Svaki spomenik ima svoj uređen plato sa ambijentom svog kraja; između njih vodi staza (pojas tla druge boje), sa putokazima i daljinom do sledećeg.
 
 **Spomenici.** Već ih imamo pet ([Spomenik.js](../core3d/actor/buildings/Spomenik.js)); predlog su četiri nova:
 
@@ -85,10 +86,8 @@ Scena iz grupe Others na naslovnoj ([scena](../scenes/spomeniks/)) postaje virtu
 
 **Animacije i ambijent.** Zastave već vijore; dodati ptice nad šumom, oblake koji se kreću, maglu u dolinama i počasnu stražu na ulazu (postojeći pozdrav).
 
-- [ ] Claude: [teren](../assets/models/nature/yu-crop-terrain/README.md) od 50.302 trougla je ogroman problem i ne sme ostati u igri (vlasnik), ni spušten pod 50.000: igra dobija lak teren, npr. iz postojeće visinske slike (`yu-crop.png`) sa ređom mrežom gde je ravno, a model izlazi iz igre ([cilj](OPTIMIZACIJA.md#ciljevi)).
 - [ ] Claude: tekstovi kartica i pečata po istorijskim izvorima ([istorijska vernost](IGRE.md#istorijska-vernost)) i podacima o spomenicima sa [mudroljub.github.io/spomeniks](https://mudroljub.github.io/spomeniks/); vlasnik ih pregleda kad scena bude gotova.
-- [ ] Claude: podaci spomenika na jednom mestu (mesto na reljefu, plato, ambijent) u [Spomenik.js](../core3d/actor/buildings/Spomenik.js), raspored platoa i staza na reljefu, putokazi.
-- [ ] Claude: novi spomenici Tjentište, Kozara, Kameni cvet i Bubanj, svaki kao model sa README-om i pričom u katalogu ([Spomenici](http://localhost:8080/pages/catalog.html#3d/scenografija/spomenici/spomenik-na-kosmaju)).
+- [ ] Claude: novi spomenici Tjentište, Kozara, Kameni cvet i Bubanj, svaki kao model sa README-om i pričom u katalogu ([Spomenici](http://localhost:8080/pages/catalog.html#3d/scenografija/spomenici/spomenik-na-kosmaju)), sa podacima u [Spomenik.js](../core3d/actor/buildings/Spomenik.js); mesta na reljefu su izračunata uz postojeće: Kameni cvet (−7, −84) i Kozara (−3, −27) na stazi Podgarić–ulaz, Tjentište (13, 73) i Bubanj (111, 69) na kraju staze.
 - [ ] Claude: mapa muzeja sa prelaskom do stanice, kratak obilazak kamerom, pasoš sa pečatima i završni ekran.
 - [ ] Claude: ambijent svakog platoa (drveće, kamen, trava, magla) i animacije (ptice, oblaci, straža).
 - [ ] Claude: dugme koje menja dan i noć; noću spomenike osvetljavaju reflektori odozdo, a nebo ima zvezde.

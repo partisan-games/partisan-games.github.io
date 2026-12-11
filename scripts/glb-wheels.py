@@ -38,8 +38,15 @@ WHEELS = {
                                                          'steered': ['front']},
     # eight tyres, each with hub caps of the paint's material; the gun points to +y. The two front axles steer, as the
     # 8-Rad's did (Wikipedia, Sd.Kfz. 231 (8-Rad))
-    'assets/models/vehicle/armored-car/sdkfz-233-lowpoly/model.glb': {'material': 'tyre', 'caps': True, 'front': '+y',
+    'assets/models/vehicle/armored-car/sdkfz-233/model.glb': {'material': 'tyre', 'caps': True, 'front': '+y',
                                                                       'steered': ['front', 'middle-1']},
+    # the grey Sd.Kfz. 231: each wheel is a node of its own, tyre and hub; the turret's gun points to +x. The two front
+    # axles steer, as the 233's do
+    'assets/models/vehicle/armored-car/sdkfz-231/german-dunkelgrau.glb': {
+        'nodes': [f'Object_{i}' for i in range(19, 27)], 'front': '+x', 'steered': ['front', 'middle-1']},
+    # the grey Panhard 178: each wheel is a node of its own; the gun points to +x
+    'assets/models/vehicle/armored-car/panhard-178/german-dunkelgrau.glb': {
+        'nodes': ['Object_17', 'Object_18', 'Object_19', 'Object_20'], 'front': '+x', 'steered': ['front']},
     # the four tyres and their hub caps are the material `Wheels1Mtl`; the front is +x, as its nose turns -z in the game
     'assets/models/vehicle/armored-car/sdkfz-222/model.glb': {'material': 'Wheels1Mtl', 'front': '+x', 'steered': ['front']},
     # eight tyres, each with its hub of the paint's material, two discs of up to 189 faces; the gun points to +y. The real car steered all eight wheels

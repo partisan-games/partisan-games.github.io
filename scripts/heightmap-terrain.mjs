@@ -52,4 +52,26 @@ const primitive = document.createPrimitive()
 const mesh = document.createMesh('Terrain').addPrimitive(primitive)
 document.createScene().addChild(document.createNode('Terrain').setMesh(mesh))
 await new NodeIO().write(out, document)
-console.log(`${out}: ${grid.length / 3} -> ${simplified.length / 3} triangles, at most ${(reached * extent).toFixed(3)} m off`)
+
+// meshoptimizer's error is its own estimate, which the heights between the points it kept exceed several times, so each
+// pixel's point is measured where it ends up: on the simplified triangle above or below it
+const height = i => position[i * 3 + 1]
+const surface = new Float32Array(count).fill(NaN)
+for (let t = 0; t < simplified.length; t += 3) {
+  const corners = [...simplified.subarray(t, t + 3)].map(i => [i % width, Math.floor(i / width), height(i)])
+  const [[x1, z1, y1], [x2, z2, y2], [x3, z3, y3]] = corners
+  const area = (z2 - z3) * (x1 - x3) + (x3 - x2) * (z1 - z3)
+  for (let row = Math.min(z1, z2, z3); row <= Math.max(z1, z2, z3); row++)
+    for (let column = Math.min(x1, x2, x3); column <= Math.max(x1, x2, x3); column++) {
+      const a = ((z2 - z3) * (column - x3) + (x3 - x2) * (row - z3)) / area
+      const b = ((z3 - z1) * (column - x3) + (x1 - x3) * (row - z3)) / area
+      if (a >= 0 && b >= 0 && a + b <= 1) surface[row * width + column] = a * y1 + b * y2 + (1 - a - b) * y3
+    }
+}
+let most = 0, sum = 0
+for (let i = 0; i < count; i++) {
+  const off = Math.abs(surface[i] - height(i))
+  most = Math.max(most, off)
+  sum += off
+}
+console.log(`${out}: ${grid.length / 3} -> ${simplified.length / 3} triangles; meshoptimizer's error ${(reached * extent).toFixed(3)} m, measured at most ${most.toFixed(2)} m off, ${(sum / count).toFixed(3)} m on average`)

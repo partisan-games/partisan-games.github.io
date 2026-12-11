@@ -8,8 +8,7 @@ import { heightColors } from '/core3d/ground.js'
 import { loadModel } from '/core3d/loaders.js'
 import { createSphere } from '/core3d/geometry/index.js'
 import TownHouse, { modelOf as houseModel } from '/core3d/actor/buildings/TownHouse.js'
-import Kubelwagen, { models as carModels } from '/core3d/physics/Kubelwagen.js'
-import ArmoredCar, { models as armoredCarModels } from './ArmoredCar.js'
+import ArmoredCar, { modelsOf } from './ArmoredCar.js'
 import customStartScreen, { vehicleChoices } from './startScreen.js'
 import { requestModels } from '/core3d/assets/models.js'
 import { keys } from '/core/io/keys.js'
@@ -19,7 +18,7 @@ import { currentStyleClasses } from '/ui/styles.js'
 import { texts } from '/scenes/texts.js'
 import { Course, route, timeLimit, heightAt, yawToward, flagAt, boulderAt, treeAt, landmarkModels, rampBetween } from './route.js'
 
-const text = texts['drive-to-split']
+const text = texts.dalmatia
 // the stone house of the staff, a Dalmatian one
 const staffHouse = 'rock-house'
 // the Dalmatian karst, from the low ground up: scrub in the hollows, then grey limestone, paler on the heights
@@ -82,12 +81,12 @@ export default class DriveToSplitScene extends Scene3D {
     if (e.target.tagName === 'INPUT' && vehicleChoices.includes(e.target.id)) this.play(e.target.id)
   }
 
-  /** Loads the vehicle the player chose and puts it at the start. */
+  /** Loads the armoured car the player chose and puts it at the start. */
   async prepare(choice) {
-    const [Car, models] = choice === 'sdkfz222' ? [ArmoredCar, armoredCarModels] : [Kubelwagen, carModels]
-    await requestModels(models)
+    await requestModels(modelsOf(choice))
     if (this.ui.ended) return
-    this.vehicle = new Car({ camera: this.camera, world: this.physics, pos: this.startAt, quaternion: this.startFacing })
+    this.vehicle = new ArmoredCar({ id: choice, camera: this.camera, world: this.physics, pos: this.startAt,
+      quaternion: this.startFacing })
     this.audioPlayer = () => this.vehicle
     this.add(this.vehicle)
     this.addMesh(...this.vehicle.wheelMeshes)

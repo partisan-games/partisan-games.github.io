@@ -254,13 +254,14 @@
     "name": "Sd.Kfz. 233",
     "description": "Nemačka teška oklopna kola sa kratkim topom 75 mm, za podršku izviđačkih bataljona; grenadirski puk 92 imao ih je u Splitu u septembru 1943.",
     "group": "tank",
+    "massKg": 8580,
     "speedKmh": 85,
     "terrainSpeedKmh": 31,
     "armament": "75 mm KwK 37 L/24",
     "structure": "armored",
     "basis": "eight-wheel family",
     "source": "https://en.wikipedia.org/wiki/Schwerer_Panzersp%C3%A4hwagen",
-    "note": "Izvor daje brzinu porodice osmotočkaša, bez mase, motora i posade samog 233; napravljeno ih je 119, od decembra 1942. do oktobra 1943. Split: [Bandenkampf 0031](https://bandenkampf.blogspot.com/2015/08/bk0031.html). Snaga iz infoboksa Vikipedije, [Schwerer Panzerspähwagen](https://en.wikipedia.org/wiki/Schwerer_Panzersp%C3%A4hwagen).",
+    "note": "Izvor daje brzinu porodice osmotočkaša, bez motora i posade samog 233; napravljeno ih je 119, od decembra 1942. do oktobra 1943. Split: [Bandenkampf 0031](https://bandenkampf.blogspot.com/2015/08/bk0031.html). Snaga iz infoboksa Vikipedije, [Schwerer Panzerspähwagen](https://en.wikipedia.org/wiki/Schwerer_Panzersp%C3%A4hwagen). Masa 8,58 t: [Panzerworld](https://panzerworld.com/sd-kfz-233).",
     "powerHp": 153
   },
   "sdkfz-234-puma": {

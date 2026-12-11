@@ -3,10 +3,14 @@ import { assets } from '/config.js'
 
 const loader = new TextureLoader()
 
-/** `texture` drawn as pixel art: its pixels sharp up close, and from afar the nearest pixel of a smaller copy; `texture`. */
+/**
+ * `texture` drawn as pixel art: its pixels sharp up close, and from afar the nearest pixel of a smaller copy; marked
+ * `userData.pixelArt`, by which the catalogue names it; `texture`.
+ */
 export function pixelate(texture) {
   texture.magFilter = NearestFilter
   texture.minFilter = NearestMipmapLinearFilter
+  texture.userData.pixelArt = true
   return texture
 }
 

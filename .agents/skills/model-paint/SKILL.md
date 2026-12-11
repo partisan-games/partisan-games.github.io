@@ -17,7 +17,8 @@ Pročitaj materijale u GLB-u: boju, metalnost i hrapavost, i slike koje nose, po
 2. **Delovi i boje** po [redosledu za model bez slika](../../../docs/OBRADA-3D.md#redosled-za-model-bez-slika) i [standardu delova](../../../docs/OBRADA-3D.md#istorijska-boja); avion iz mnogo jednobojnih materijala spaja [glb-merge-flat-materials.mjs](../../../scripts/glb-merge-flat-materials.mjs) (korak 2 [obaveznih optimizacija](../../../docs/OBRADA-3D.md#obavezne-optimizacije)).
 3. **Nijanse detalja** ([suptilni detalji](../../../docs/OBRADA-3D.md#suptilni-detalji)).
 4. **Senke u uglovima** ([senke](../../../docs/OBRADA-3D.md#senke-u-uglovima)), pa **kamuflaža** i **oznake vojske** ([oznake](../../../docs/OBRADA-3D.md#oznake-vojske)).
-5. **Draco** i poređenje.
+5. **Slika iz oblika**, kad vlasnik traži teksturu za model bez slike: [ispečena iz oblika](../../../docs/OBRADA-3D.md#boja-vozila-i-oznake-vojske) (habanje, prljavština, zavari, šrafovi), nikad samo obrisi ploča; pre ugradnje pogledana [glb-preview.py](../../../scripts/glb-preview.py) sa svih strana, i izbliza ono što se menja (gume i spreda i pozadi), uz samu izvučenu sliku: snimak izdaleka ne pokazuje šaru nacrtanu na pola gazišta.
+6. **Draco** i poređenje.
 
 ## Model sa slikom, viđen bez nje
 

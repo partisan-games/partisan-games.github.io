@@ -63,7 +63,7 @@ export default class FpsBaseScene extends Scene3D {
       usePointerLock: true,
       controlKeys: { ...fpsControls, [keys.crouch.label]: uiTexts.controls.sneak, [takeWeapon.label]: uiTexts.controls.takeWeapon },
       intro: text.intro,
-      reportText: 'Crveni Krst camp, Niš, 12 February 1942\n\nThe prisoners have planned their breakout. You have overpowered a guard and taken his rifle. Find a way out.',
+      reportText: text.report,
       controlModeChoice: fpsControlChoice(),
     })
   }

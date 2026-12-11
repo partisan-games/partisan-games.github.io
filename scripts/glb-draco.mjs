@@ -2,16 +2,16 @@
  * Compress the geometry of GLB models with Draco (`KHR_draco_mesh_compression`), which three.js decodes back to the
  * same floats: nodes, names, materials, pictures and animations stay. The precision is a 65,536th of each mesh's size
  * for points and UVs and a 4,096th for normals, finer than the default, so tiled pieces still meet and repeated
- * textures do not slide. A file that would not get smaller, holds no mesh, or shares a picture with others by its
+ * textures do not slide. Accessors nothing reads are dropped first. A file that would not get smaller, holds no mesh, or shares a picture with others by its
  * `uri`, which writing would copy into it, stays as it is; `--undo` writes the
  * geometry uncompressed again, for the Python scripts, which read only plain GLB.
  *
  * node scripts/glb-draco.mjs [--undo] model.glb...
  */
 import { stat } from 'node:fs/promises'
-import { NodeIO } from '@gltf-transform/core'
+import { NodeIO, PropertyType } from '@gltf-transform/core'
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions'
-import { draco } from '@gltf-transform/functions'
+import { draco, prune } from '@gltf-transform/functions'
 import draco3d from 'draco3dgltf'
 
 const DRACO = 'KHR_draco_mesh_compression'
@@ -33,8 +33,10 @@ for (const file of process.argv.slice(2).filter(arg => arg !== '--undo')) {
   }
   const shared = document.getRoot().listTextures().some(texture => texture.getURI())
   if (compressed || shared || !document.getRoot().listMeshes().length) continue
-  await document.transform(draco({ quantizePosition: 16, quantizeTexcoord: 16, quantizeNormal: 12, quantizeColor: 10,
-    quantizeGeneric: 16 }))
+  // the Python scripts append what they change and leave the old data unread in the file: only accessors go, as an
+  // empty node, as the place of the markings, is kept on purpose
+  await document.transform(prune({ propertyTypes: [PropertyType.ACCESSOR], keepAttributes: true, keepExtras: true }),
+    draco({ quantizePosition: 16, quantizeTexcoord: 16, quantizeNormal: 12, quantizeColor: 10, quantizeGeneric: 16 }))
   const before = (await stat(file)).size
   const bytes = await io.writeBinary(document)
   if (bytes.byteLength >= before) continue

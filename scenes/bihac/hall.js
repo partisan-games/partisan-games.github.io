@@ -1,5 +1,5 @@
 import { BoxGeometry, Group, Mesh, MeshLambertMaterial, PlaneGeometry } from 'three'
-import textBoard from './boards.js'
+import textBoard from '/core3d/geometry/textBoard.js'
 import { texts } from '/scenes/texts.js'
 
 /**

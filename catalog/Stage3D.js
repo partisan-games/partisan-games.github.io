@@ -5,7 +5,7 @@ import { ambLight, dirLight } from '/core3d/light.js'
 import { bodyBox, createOrbitControls } from '/core3d/helpers.js'
 import optimizeGeometry from '/core3d/assets/optimizeGeometry.js'
 import stageColors from './stageColors.js'
-import { giveMaps, hasMaps, takeMaps } from './untextured.js'
+import { giveMaps, hasMaps, lookName, takeMaps } from './untextured.js'
 import { wearOther, wearOwn, wornLook } from './pixelArt.js'
 import { openingZoom3D } from './scales.js'
 import runCleanups from '/core/runtime/runCleanups.js'
@@ -125,6 +125,11 @@ export default class Stage3D extends Scene3D {
   /** Whether the models shown wear pictures, so that they can be seen without them. */
   get pictured() {
     return hasMaps(this.scene, this.takenMaps)
+  }
+
+  /** The name of the pictures the models shown wear, if they give one. */
+  get lookName() {
+    return lookName(this.scene, this.takenMaps)
   }
 
   handleResize() {

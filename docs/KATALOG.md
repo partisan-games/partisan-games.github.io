@@ -10,7 +10,7 @@ Bazen nije beskonačan: uvozi se samo tip koji je bio, ili je mogao biti, na jug
 
 ## Pominjanje likova u razgovoru
 
-Kad agent pominje konkretnog lika, uz ime daje klikabilan link do njegove stavke u katalogu. Pravilo važi i za najavu sledećeg posla, poređenje i izveštaj o doradi. Link vodi na vlasnikov server, `http://localhost:8080` (`npm start`), a adresu stavke računa `addressOf` iz [catalog.js](../catalog/catalog.js).
+Kad agent pominje konkretnog lika, uz ime daje klikabilan link do njegove stavke u katalogu. Pravilo važi i za najavu sledećeg posla, poređenje i izveštaj o doradi. Link vodi na vlasnikov server, `http://localhost:8080` (`npm start`), a adresu stavke računa `addressOf` iz [catalog.js](../catalog/catalog.js), nikad napamet: podgrupa sa bar pet stavki, kao Tenkovi ili Oklopna vozila, zamenjuje svoju sekciju, pa je adresa `#3d/oklopna-vozila/ba-64`, a ne `#3d/vozila/oklopna-vozila/ba-64`. Adrese daje `npm run catalog-address -- <deo imena>`.
 
 ## Art katalog
 

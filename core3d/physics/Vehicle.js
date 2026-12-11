@@ -5,6 +5,7 @@ import { icons } from '/core/io/icons.js'
 import { getSize } from '/core3d/helpers.js'
 import { Ammo, createRigidBody, updateMeshTransform } from '/core3d/physics/index.js'
 import ChaseCamera from '/core3d/actor/ChaseCamera.js'
+import { suspensionLimit } from '/core3d/physics/suspension.js'
 
 const FRONT_LEFT = 0
 const FRONT_RIGHT = 1
@@ -56,6 +57,7 @@ export default class Vehicle {
     this.engineForce = 0
     this.breakingForce = 0
     this.maxSpeed = maxSpeed
+    this.mass = mass
     this.input = new Input({ attackKey, ...attackKey && { buttonDict: { attack: icons.shoot } } })
     this.brakesOnSpace = attackKey !== 'Space'
     const { x, y, z } = getSize(mesh)
@@ -135,6 +137,7 @@ export default class Vehicle {
     wheelInfo.set_m_wheelsDampingCompression(suspensionCompression)
     wheelInfo.set_m_frictionSlip(friction)
     wheelInfo.set_m_rollInfluence(rollInfluence)
+    wheelInfo.set_m_maxSuspensionForce(suspensionLimit(this.mass))
   }
 
   createWheels(tuning) {

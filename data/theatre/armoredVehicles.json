@@ -169,7 +169,7 @@
       "armies": ["Nemci"],
       "whereWhen": "Grenadirski puk 92 u Splitu i Dalmaciji, septembar 1943",
       "sources": "[BK 0027](https://bandenkampf.blogspot.com/2015/08/bk0027.html), [BK 0031](https://bandenkampf.blogspot.com/2015/08/bk0031.html), [BK 0134](https://bandenkampf.blogspot.com/2016/02/bk0134.html)",
-      "models": ["3d/oklopna-vozila/sd-kfz-233-lowpoly"],
+      "models": ["3d/oklopna-vozila/sd-kfz-233"],
       "statistics": ["sdkfz-233"]
     },
     {

@@ -2699,6 +2699,132 @@
    }
   ]
  },
+ "vehicle/armored-car/sdkfz-231/german-dunkelgrau.glb": {
+  "wehrmacht": [
+   {
+    "mark": "cross",
+    "at": [
+     -55.297,
+     23.363,
+     -0.229
+    ],
+    "normal": [
+     -0.9724,
+     0.2333,
+     0.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "width": 6.0,
+    "height": 6.0
+   },
+   {
+    "mark": "cross",
+    "at": [
+     -31.61,
+     28.57,
+     -13.107
+    ],
+    "normal": [
+     -0.1234,
+     0.2436,
+     -0.962
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "width": 4.5,
+    "height": 4.5
+   },
+   {
+    "mark": "cross",
+    "at": [
+     -31.61,
+     28.57,
+     13.107
+    ],
+    "normal": [
+     -0.1234,
+     0.2436,
+     0.962
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "width": 4.5,
+    "height": 4.5
+   }
+  ],
+  "partisans": [
+   {
+    "mark": "red-star",
+    "at": [
+     -55.297,
+     23.363,
+     -0.229
+    ],
+    "normal": [
+     -0.9724,
+     0.2333,
+     0.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "width": 6.0,
+    "height": 6.0
+   },
+   {
+    "mark": "red-star",
+    "at": [
+     -31.61,
+     28.57,
+     -13.107
+    ],
+    "normal": [
+     -0.1234,
+     0.2436,
+     -0.962
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "width": 4.5,
+    "height": 4.5
+   },
+   {
+    "mark": "red-star",
+    "at": [
+     -31.61,
+     28.57,
+     13.107
+    ],
+    "normal": [
+     -0.1234,
+     0.2436,
+     0.962
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "width": 4.5,
+    "height": 4.5
+   }
+  ]
+ },
  "vehicle/armored-car/sdkfz-232-8rad/model.glb": {
   "wehrmacht": [
    {
@@ -3817,7 +3943,7 @@
    }
   ]
  },
- "vehicle/armored-car/sdkfz-233-lowpoly/model.glb": {
+ "vehicle/armored-car/sdkfz-233/model.glb": {
   "wehrmacht": [
    {
     "mark": "cross",
@@ -5693,7 +5819,7 @@
    }
   ]
  },
- "vehicle/armored-car/sdkfz-222/model.glb": {
+ "vehicle/armored-car/sdkfz-222/german-dunkelgrau.glb": {
   "wehrmacht": [
    {
     "mark": "cross",

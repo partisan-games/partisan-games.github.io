@@ -44,6 +44,17 @@ test('every aircraft module loads nothing when imported and names the models it 
   }
 })
 
+/** The list a `requestModels([` at `start` of `text` awaits, to its own closing bracket: one inside, as of `modelsOf([...])`, does not end it. */
+function preloadList(text, start) {
+  const open = text.indexOf('[', start)
+  let depth = 0
+  for (let at = open; at < text.length; at++) {
+    depth += { '[': 1, ']': -1 }[text[at]] ?? 0
+    if (!depth) return text.slice(open + 1, at)
+  }
+  return text.slice(open + 1)
+}
+
 test('every game entry point waits for its model modules, including scene parts that re-export their models', async() => {
   const { readdirSync, readFileSync, statSync } = await import('node:fs')
   const { basename, dirname, join, relative, resolve } = await import('node:path')
@@ -63,7 +74,7 @@ test('every game entry point waits for its model modules, including scene parts 
   for (const file of sceneFiles.filter(path => basename(path) === 'Main.js')) {
     const text = readFileSync(file, 'utf8')
     // what its preloads list; a character of a module may come in through `modelsOf` its trimmed description
-    const requested = [...text.matchAll(/requestModels\(\[([\s\S]*?)\]\s*[,)]/g)].map(([, list]) => list).join(' ')
+    const requested = [...text.matchAll(/requestModels\(\[/g)].map(({ index }) => preloadList(text, index)).join(' ')
     const imports = [...text.matchAll(/^import (.+?) from '([^']+)'/gm)]
       .filter(([, , imported]) => imported.startsWith('/') || imported.startsWith('.'))
       .map(([, clause, imported]) => [clause, imported.startsWith('/') ? imported

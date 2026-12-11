@@ -31,6 +31,45 @@ test('every marking of every model has its picture', () => {
   for (const mark of marks) assert.ok(existsSync(new URL(`../../assets/images/markings/${mark}.webp`, import.meta.url)), mark)
 })
 
+test('every marking of every model lies on its model, on faces that face out under it', async t => {
+  pictures(t)
+  t.mock.method(ImageBitmapLoader.prototype, 'load', (url, onLoad) => {
+    queueMicrotask(() => onLoad({ width: 64, height: 64 }))
+    return {}
+  })
+  for (const file of Object.keys(places)) {
+    const bytes = await readFile(new URL(`../../${assets.models.slice(1)}${file}`, import.meta.url))
+    const { scene } = await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
+    for (const army of armiesOf(file)) {
+      // a face drawn reversed leaves its marking empty: scripts/glb-flip-under-markings.mjs turns it
+      const laid = wearMarkings(scene, file, army).map(mark => mark.geometry.attributes.position.count > 0)
+      assert.deepEqual(laid, places[file][army].map(() => true), `${file} ${army}`)
+    }
+  }
+})
+
+test('every vehicle of the pool wears all its own markings as it is loaded, fitted and merged', async t => {
+  pictures(t)
+  t.mock.method(ImageBitmapLoader.prototype, 'load', (url, onLoad) => {
+    queueMicrotask(() => onLoad({ width: 64, height: 64 }))
+    return {}
+  })
+  t.mock.method(GLTFLoader.prototype, 'loadAsync', async url => {
+    const bytes = await readFile(url.slice(1))
+    return new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
+  })
+  const { vehicles } = await import('/core3d/actor/derived/ww2Vehicles.js')
+  const { loadModel } = await import('/core3d/loaders.js')
+  for (const { model } of Object.values(vehicles)) {
+    const [own] = armiesOf(model.file)
+    if (!own) continue
+    const worn = []
+    // a fitted model's merged parts stay in the model its markings are placed in (Sd.Kfz. 231)
+    ;(await loadModel({ ...model })).traverse(object => object.name === 'Markings' && worn.push(object.geometry.attributes.position.count > 0))
+    assert.deepEqual(worn, places[model.file][own].map(() => true), model.file)
+  }
+})
+
 test('a marking lies on the part under its place, as its child, so it turns with a turret', t => {
   pictures(t)
   const model = plated(blitz, 'wehrmacht')

@@ -1,16 +1,40 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { Color, DataTexture, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, SRGBColorSpace, Texture } from 'three'
-import { giveMaps, hasMaps, meanColour, takeMaps } from '/catalog/untextured.js'
+import { pixelate } from '/core3d/assets/pixelArt.js'
+import { giveMaps, hasMaps, lookName, meanColour, takeMaps } from '/catalog/untextured.js'
 
 test('only a model that wears a picture can be bared, and stays so while bare', () => {
   const plain = new Group().add(new Mesh(undefined, new MeshStandardMaterial()))
+  assert.equal(hasMaps(plain, new Map()), false)
+  // a one-colour model wearing markings looks the same bare: they stay on it
+  plain.add(new Mesh(undefined, new MeshStandardMaterial({ name: 'Markings', map: new Texture() })))
   assert.equal(hasMaps(plain, new Map()), false)
   const pictured = new Group().add(new Mesh(undefined, new MeshStandardMaterial({ map: new Texture() })))
   const taken = new Map()
   assert.equal(hasMaps(pictured, taken), true)
   takeMaps(pictured, taken)
   assert.equal(hasMaps(pictured, taken), true)
+})
+
+test('the pictures are named as the model names them, also while bare, never by its markings', () => {
+  const markings = new MeshStandardMaterial({ name: 'Markings', map: new Texture() })
+  markings.userData.look = 'Krstovi'
+  const model = new Group().add(new Mesh(undefined, [markings, new MeshStandardMaterial({ map: new Texture() })]))
+  assert.equal(lookName(model), undefined)
+  const paint = new MeshStandardMaterial({ map: new Texture() })
+  paint.userData.look = 'Pixel art'
+  model.add(new Mesh(undefined, paint))
+  takeMaps(model, new Map())
+  assert.equal(lookName(model), 'Pixel art')
+})
+
+test('a picture the game draws as pixel art is named so, also while bare', () => {
+  const model = new Group().add(new Mesh(undefined, new MeshStandardMaterial({ map: pixelate(new Texture()) })))
+  const taken = new Map()
+  assert.equal(lookName(model, taken), 'Pixel art')
+  takeMaps(model, taken)
+  assert.equal(lookName(model, taken), 'Pixel art')
 })
 
 test('a model is bared of its pictures and given them back, also one a dress puts on later', () => {

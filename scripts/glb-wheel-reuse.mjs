@@ -49,7 +49,7 @@ const SPECS = {
     forwards: [-20.35, -7.35, 7.25, 20.25], source: [1, 7.25], pieces: 'region'
   },
   // wheels that are nodes of their own: the origin of each is the middle of its tyre, the axle is x
-  'assets/models/vehicle/armored-car/sdkfz-233-lowpoly/model.glb': {
+  'assets/models/vehicle/armored-car/sdkfz-233/model.glb': {
     axle: 0, up: 1, forward: 2, mirror: 0, pieces: 'nodes', source: 'wheel-rear-left',
     // the spare on the rear plate, which lies at z 103.5
     spares: [{ centre: [0, 43.1, 108.4], outward: [0, 0, 1], radius: 19.2, from: -5.1, to: 9.8 }],

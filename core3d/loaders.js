@@ -69,8 +69,9 @@ const prepareMesh = async({ model: imported, file, size = 2, texture, pixelated,
   model.traverse(child => child.isMesh && !child.isSkinnedMesh && still.push(child))
   for (const part of still) optimizeGeometry(part)
 
-  // a model whose parts never move apart draws each material at once
-  if (mergeStill) mergeParts(model)
+  // a model whose parts never move apart draws each material at once; merged within the imported model, not a
+  // fitVisible wrapper, so its markings find the merged parts there
+  if (mergeStill) mergeParts(imported)
   // its markings lie on its parts as they end up, placed in the space of the model as its file holds it
   wearOwnMarkings(imported, file)
 

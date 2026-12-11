@@ -15,6 +15,7 @@ Komande, pravila pisanja testova i granice onoga što provere dokazuju. Izvršav
 | `npm run probe -- <adresa> [koraci]` | Jedna igra ili priča, stvarni ulaz, `eval:` i `shot`; alat pokreće i gasi svoj server. `--touch` glumi telefon, `--size=390x844` njegov ekran, `--slow=1600` sporu vezu u kilobitima u sekundi. |
 | `npm run mobile-check -- [igre]` | Igre sa početne kao na položenom telefonu (dodir, sporiji procesor): greške, elementi van ekrana ili preklopljeni, dugmad bez dejstva, vreme kadra i, za 3D, pozivi za crtanje i trouglovi. Vreme kadra bez grafičke kartice je grubo; brojevi su tačni. |
 | `npm run load-size -- [igre]` | Megabajti koje igra sa početne učitava pre Starta, ukupno i preko mreže, sabijeno gzip-om kao što šalje GitHub Pages, po vrsti (modeli, animacije, teksture, kod), svaki fajl jednom, kao kad server dozvoli keš; `LOAD_SIZE_FILES=20` dodaje najveće fajlove. Lokalni server ne šalje zaglavlja za keš, pa pregledač isti fajl koji traži više puta odjednom zaista i preuzima više puta. |
+| `npm run catalog-address -- <deo imena>` | Vlasnikov link na svaku stavku kataloga čije ime sadrži tekst, kako ga pravi `addressOf` ([KATALOG](KATALOG.md)). |
 | `python -B scripts/build-art-catalog.py --check` | Spisak [Art kataloga](KATALOG.md#art-katalog) odgovara folderima. |
 
 Za browser je potreban Chromium.

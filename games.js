@@ -14,7 +14,7 @@ export const games = {
   jablanica: { year: '1943', title: 'Battle for Jablanica', subtitle: 'Destroy the Fortress' },
   neretva: { year: '1943', title: 'Battle of the Neretva', subtitle: 'Defend the Wounded!' },
   rajlovac: { year: '1943', title: 'Attack on Rajlovac Airfield', subtitle: 'Destroy All Aircraft' },
-  'drive-to-split': { year: '1943', title: 'Drive to Split', subtitle: 'Deliver the Warning' },
+  dalmatia: { year: '1943', title: 'Drive to Split', subtitle: 'Deliver the Warning' },
   solta: { year: '1944', title: 'Assault on Šolta', subtitle: 'Reach Šolta Island' },
   drvar: { year: '1944', title: 'Raid on Drvar', subtitle: 'Hold the Position' },
   ratweek: { year: '1944', title: 'Operation Ratweek', subtitle: 'Bomb Enemy Targets' },

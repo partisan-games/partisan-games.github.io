@@ -862,9 +862,9 @@ GLB_COLOURS = {
     'assets/models/tank/m4a1-sherman/model.glb': {'paint': from_afar(OLIVE_DRAB), 'track': TRACK},
     'assets/models/tank/m4a3-sherman/model.glb': {'paint': from_afar(OLIVE_DRAB), 'track': TRACK},
     'assets/models/tank/sherman-76-lowpoly/model.glb': {'paint': from_afar(OLIVE_DRAB), 'track': TRACK},
-    # the Sd.Kfz. 233 from SketchUp, one grey piece rebuilt with its tyres cut out (scripts/stl-to-glb.py), in
-    # Dunkelgrau, the colour German vehicles in Yugoslavia are shown in (owner)
-    'assets/models/vehicle/armored-car/sdkfz-233-lowpoly/model.glb': {'paint': from_afar(GREY), 'tyre': RUBBER},
+    # the Sd.Kfz. 233 from SketchUp, one grey piece rebuilt with its tyres cut out (scripts/stl-to-glb.py); its paint
+    # carries the Dunkelgrau picture of its plates (scripts/glb-plate-texture.py), its bare colour is in BARE_COLOURS
+    'assets/models/vehicle/armored-car/sdkfz-233/model.glb': {'tyre': RUBBER},
     # its picture stays on the body; the tyres, black in it, have their own colour for the catalog's bare look
     'assets/models/vehicle/car/willys-mb/model.glb': {'tyre': RUBBER},
     # the IS-2 from 3ds Max, one grey model rebuilt with its running gear cut out (scripts/stl-to-glb.py), in 4BO with
@@ -891,6 +891,10 @@ BARE_COLOURS = {
     # its tyres, cut from the wheels by radius from the rim's lip out, a copy of the wheels' material with its picture;
     # the hubs in the paint
     'assets/models/vehicle/armored-car/sdkfz-222/model.glb': {'tyre': RUBBER},
+    # its tyres, the triangles drawn from the treads' half of the wheels' picture (scripts/glb-uv-to-material.mjs)
+    'assets/models/vehicle/armored-car/sdkfz-231/model.glb': {'tyre': RUBBER},
+    # Dunkelgrau, the colour German vehicles in Yugoslavia are shown in (owner), under its picture of plates
+    'assets/models/vehicle/armored-car/sdkfz-233/model.glb': {'paint': from_afar(GREY)},
     'assets/models/vehicle/armored-car/panzerwerfer-42/model.glb': {
         **{name: from_afar(GREY) for name in ('wheell4basealfa.mtl', 'wheelr1all_wheels01.mtl.002', 'enumeratornumber1.mtl', 'enumeratornumber2.mtl', 'enumeratornumber3.mtl')},
         'trackrtrack.mtl': TRACK},

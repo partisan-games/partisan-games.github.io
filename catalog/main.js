@@ -261,15 +261,15 @@ const healthBar = ({ health }) => /* html */`
 
 /**
  * The looks of a block drawn in several ways, as the markings of a plane, the one shown pressed; pressed again, it takes
- * the pictures off the model. A model of one look on a stage that can do that (`bare`) has a button for it alone, one of
- * pixel art or of its original (`ownLook`) one for each.
+ * the pictures off the model. A model of one look on a stage that can do that (`bare`) has a button for it alone, named
+ * as the model names its pictures (`name`) or `Tekstura`, one of pixel art or of its original (`ownLook`) one for each.
  * Under them a list for each choice its every look has, as a soldier's unit and face, closed showing what it asks
  * (its `name`), open its choices, each with a round mark, full of the one chosen, so that they stand in one line.
  */
-const lookButtons = (story, current, weapon, bare, ownLook) => /* html */`
+const lookButtons = (story, current, weapon, bare, ownLook, name) => /* html */`
   <fieldset>
     <legend>${story.artViews ? 'Pogled' : 'Varijacije'}</legend>
-    ${!story.looks && bare && !ownLook ? `<button data-texture aria-pressed="${!untextured}">Tekstura</button>` : ''}
+    ${!story.looks && bare && !ownLook ? `<button data-texture aria-pressed="${!untextured}">${name ?? 'Tekstura'}</button>` : ''}
     ${!story.looks && ownLook ? [['pixelArt', 'Pixel art'], ['original', 'Osnovna']]
     .map(([id, name]) => `<button data-art="${id}" aria-pressed="${(id === ownLook) !== otherLook && !untextured}">${name}</button>`)
     .join('') : ''}
@@ -371,7 +371,7 @@ function drawPanel() {
       ${story.weapons || story.lookOptions || story.tuning ? `<button data-copy-character title="Kopiraj podešavanje lika" aria-label="Kopiraj podešavanje lika">${copyIcon}</button>` : ''}
     </div>
     ${story.looks || optionsWith(story, weapon).length || stage.pictured
-    ? lookButtons(story, look, weapon, stage.pictured, stage.ownLook) : ''}
+    ? lookButtons(story, look, weapon, stage.pictured, stage.ownLook, stage.lookName) : ''}
     ${story.weapons ? weaponList(story, weapon) : partsFold('Pozicioniranje', 'oruzje', gunParts(story))}
     ${story.accessories && shownFigure() ? accessoryButtons(story, shownFigure()) : ''}
     ${'way' in story ? sideButtons() : ''}

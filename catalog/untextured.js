@@ -76,13 +76,31 @@ export function takeMaps(root, taken, paint) {
   })
 }
 
-/** Whether a material under `root` wears a picture, or one is `taken` off: a model without any looks the same bare. */
+/**
+ * Whether a material under `root` wears a picture, or one is `taken` off: a model without any looks the same bare. The
+ * markings' pictures do not count, as they stay on it bare.
+ */
 export function hasMaps(root, taken) {
   let found = taken.size > 0
   root.traverse(({ material }) => {
-    found ||= [material ?? []].flat().some(slot => slot.map)
+    found ||= [material ?? []].flat().some(slot => slot.map && slot.name !== markings)
   })
   return found
+}
+
+/**
+ * The name of the pictures the models under `root` wear, also those `taken` off, as the button that takes them off
+ * shows it: a material's `userData.look` (the GLB's extras), else `Pixel art` for a picture the game draws as pixel art
+ * (`pixelate`); the first found, none if no picture is named. The markings do not count.
+ */
+export function lookName(root, taken = new Map()) {
+  let own, pixelArt = false
+  root.traverse(({ material }) => [material ?? []].flat().forEach(slot => {
+    if (slot.name === markings) return
+    own ??= slot.userData?.look
+    pixelArt ||= Boolean((slot.map ?? taken.get(slot)?.map)?.userData.pixelArt)
+  }))
+  return own ?? (pixelArt ? 'Pixel art' : undefined)
 }
 
 /**

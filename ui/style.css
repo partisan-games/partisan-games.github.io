@@ -382,6 +382,31 @@ button {
   }
 }
 
+/* a choice of four under the start report in two rows of two, its pictures as wide as the window gives them */
+.filled-two-by-two-select {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  flex-wrap: nowrap;
+  width: 100%;
+
+  label {
+    width: auto;
+  }
+
+  input[type="image"] {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 300 / 256;
+  }
+}
+
+/* on a phone lying sideways all four in one row, so they fit on the screen */
+@media (max-height: 500px) {
+  .filled-two-by-two-select {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 /* SCENE UI */
 
 /* shown only while a phone that should lie sideways is held upright: over the whole game, controls included */

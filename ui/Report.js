@@ -14,6 +14,11 @@ const css = /* css */`
     max-width: calc(100vw - var(--edge) * 2);
   }
 
+  /* a report whose text starts a little higher, nearer the counter (owner) */
+  .central-screen.raised-report {
+    --report-top: 36%;
+  }
+
   .report {
     background-color: #cccccc;
     background-image: url(/assets/images/ui/document.jpg);
@@ -33,7 +38,7 @@ const css = /* css */`
       line-height: 1.2;
       margin: 0;
       /* below the counter at the top of the paper */
-      padding: 40% 12% 6%;
+      padding: var(--report-top, 40%) 12% 6%;
       text-shadow: none;
     }
 
@@ -68,6 +73,9 @@ function createHtml(container) {
   div.appendChild(p)
   return p
 }
+
+/** The most characters of a report: a longer one stretches its paper down and the start screen grows too tall (owner). */
+export const maxReportLength = 188
 
 export default class Report {
   constructor({ text = 'Destroy all enemy aircraft.', containerId, container = document.getElementById(containerId) } = {}) {

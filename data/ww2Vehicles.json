@@ -531,7 +531,7 @@
     "kind": "armoredCar",
     "paint": "dunkelgrau",
     "shell": "cannon20",
-    "file": "vehicle/armored-car/sdkfz-222/model.glb",
+    "file": "vehicle/armored-car/sdkfz-222/german-dunkelgrau.glb",
     "size": 2.17,
     "noseDeg": 90,
     "muzzle": [-0.004, 1.922, -1.39]
@@ -563,18 +563,18 @@
     "kind": "armoredCar",
     "paint": "dunkelgrau",
     "shell": "cannon20",
-    "file": "vehicle/armored-car/sdkfz-231/model.glb",
+    "file": "vehicle/armored-car/sdkfz-231/german-dunkelgrau.glb",
     "size": 2.321,
     "noseDeg": 90,
     "muzzle": [0.018, 2.059, -2.655],
     "sizeNote": "stvarna dužina i širina"
   },
-  "sdkfz-233-lowpoly": {
-    "name": "Sd.Kfz. 233 lowpoly",
+  "sdkfz-233": {
+    "name": "Sd.Kfz. 233",
     "kind": "armoredCar",
     "paint": "dunkelgrau",
     "shell": "shell75",
-    "file": "vehicle/armored-car/sdkfz-233-lowpoly/model.glb",
+    "file": "vehicle/armored-car/sdkfz-233/model.glb",
     "size": 2.086,
     "noseDeg": 0,
     "muzzle": [0.249, 1.82, -2.291],

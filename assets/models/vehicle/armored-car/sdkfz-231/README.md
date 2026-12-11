@@ -9,4 +9,16 @@ python -B scripts/glb-without-pieces.py assets/models/vehicle/armored-car/sdkfz-
 
 U igri je meren po srednjoj razmeri dužine i širine pravog, 5,85 × 2,2 m.
 
-Ima 4958 trouglova, materijala 6, slika 6; fajl 0,8 MB. U katalogu je zasebna stavka „Sd.Kfz. 231” iz [bazena](../../../../../data/ww2Vehicles.json), a nije u nivoima. Autor [Herdyn](https://sketchfab.com/Tomrs), [izvorna stranica](https://sketchfab.com/3d-models/sdkfz-232-d8b7eba486c64ad390b85c57082aad52).
+Slika je Dunkelgelb; bez nje je u boji vozila iz bazena (Dunkelgrau). Gume su trouglovi iz leve polovine slike točkova (gazišta), premešteni u materijal `tyre` sa istom slikom, a bez slike gumene boje (`BARE_COLOURS` u [paint-vehicles.py](../../../../../scripts/paint-vehicles.py)); felne su u boji trupa:
+
+```
+node scripts/glb-uv-to-material.mjs model.glb wheell1all_wheels01.mtl.001 0,0,.56,1 tyre
+```
+
+[german-dunkelgrau.glb](german-dunkelgrau.glb) je nemačka Dunkelgrau varijacija po uzoru na [Panhard 178](../panhard-178/README.md): ista geometrija, UV i materijali, a slike su jedan čist ton (61, 64, 66), gume (34, 34, 32), samo sa crtežom ploča (zakivci, poklopci, ivice) iz Dunkelgelb slika, bez prljavštine i senki fotografije; crni otvori ostaju tamniji. Po 48 boja, bez ditheringa, lossless WebP ([skript](../../../../../scripts/glb-dunkelgrau-variant.py)). Bazen i katalog prikazuju samo nju; [model.glb](model.glb) je izvor za skripte.
+
+Oznake su [dodaci](../../../../../data/markings.json): krst na rešetki motora pozadi, gde ga je slika imala, i na kosoj bočnoj ploči ispod kupole, sa obe strane, a uz nemačke i partizanske zvezde na istim mestima. Slika je imala bočni krst samo levo, preko ivice ploče, 7 jedinica; dodaci su 4,5, najveći kvadrat ravne ploče na tom mestu, izmeren zracima. Iz slike [model.glb](model.glb) su obrisani, a mesta su izračunata iz UV-a.
+
+Ima 4958 trouglova, materijala 7, slika 6; fajl 0,13 MB. U katalogu je zasebna stavka „Sd.Kfz. 231” iz [bazena](../../../../../data/ww2Vehicles.json), a nije u nivoima. Autor [Herdyn](https://sketchfab.com/Tomrs), [izvorna stranica](https://sketchfab.com/3d-models/sdkfz-232-d8b7eba486c64ad390b85c57082aad52).
+
+Točkovi [german-dunkelgrau.glb](german-dunkelgrau.glb) su zasebni delovi `wheel-<osovina>-<strana>` ([glb-wheels.py](../../../../../scripts/glb-wheels.py)), da se u igrama i katalogu okreću i da prednji skreću; izgled je isti kao pre reza, a cela vozila se biraju u [Vožnji za Split](../../../../../scenes/dalmatia/README.md).

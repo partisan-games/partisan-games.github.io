@@ -4270,9 +4270,9 @@
        "folders": []
       },
       {
-       "name": "yu-crop-terrain",
+       "name": "yu-crop-light-terrain",
        "files": [
-        ["model.glb",0.1]
+        ["model.glb",0.0]
        ],
        "folders": []
       }
@@ -5045,6 +5045,7 @@
         {
          "name": "sdkfz-231",
          "files": [
+          ["german-dunkelgrau.glb",0.4],
           ["model.glb",0.3]
          ],
          "folders": []
@@ -5057,9 +5058,9 @@
          "folders": []
         },
         {
-         "name": "sdkfz-233-lowpoly",
+         "name": "sdkfz-233",
          "files": [
-          ["model.glb",0.0]
+          ["model.glb",0.3]
          ],
          "folders": []
         },

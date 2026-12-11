@@ -15,8 +15,12 @@ const parsed = (Loader, parse) => async url => {
   return parse(new Loader(), data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength))
 }
 
+/** A 2D context that draws nothing, for the signposts' boards; happy-dom has none. */
+const context = new Proxy({}, { get: () => () => ({ width: 0 }), set: () => true })
+
 async function level(t) {
   createPageElements()
+  t.mock.method(HTMLCanvasElement.prototype, 'getContext', () => context)
   t.mock.method(THREE.TextureLoader.prototype, 'load', (_url, onLoad) => {
     const texture = new THREE.Texture()
     onLoad?.(texture)
@@ -44,7 +48,7 @@ test('the terrain of the monuments follows its heightmap, and the partisan begin
   const game = await level(t)
   const terrain = game.scene.children.find(child => child.material?.uniforms?.heightmap)
   const { data, info } = await sharp('assets/images/heightmaps/yu-crop.png').raw().toBuffer({ resolveWithObject: true })
-  // the model's own height, as the heightmap gives it a metre for each 12 greys, within the error it was made with
+  // the model's own height, as the heightmap gives it a metre for each 12 greys, within the 1.81 m its README measures
   const heightAt = (x, z) => {
     const column = (x + info.width / 2) * (info.width - 1) / info.width, row = (z + info.height / 2) * (info.height - 1) / info.height
     const grey = (c, r) => data[(Math.min(r, info.height - 1) * info.width + Math.min(c, info.width - 1)) * info.channels]
@@ -55,7 +59,7 @@ test('the terrain of the monuments follows its heightmap, and the partisan begin
   for (const [x, z] of [[0, 2], [-50, -100], [40, -40], [-46, -20], [100, 90], [-120, 60]]) {
     raycaster.set(new THREE.Vector3(x, 100, z), new THREE.Vector3(0, -1, 0))
     const [hit] = raycaster.intersectObject(terrain)
-    assert.ok(Math.abs(hit.point.y - heightAt(x, z)) < .14, `${x}, ${z}`)
+    assert.ok(Math.abs(hit.point.y - heightAt(x, z)) < 1.9, `${x}, ${z}`)
   }
   // on the ground, or on what stands on it there, not under the hill as a body born at height 0 was
   const { body } = game.audioPlayer()

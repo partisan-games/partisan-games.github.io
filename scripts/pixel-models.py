@@ -70,9 +70,7 @@ SUBJECTS = {
                      False),
     # sharpening split its plaster into hard patches (owner), so the fragment keeps its own soft shades
     # its door crosses are add-ons (data/markings.json), erased from art-source/
-    # its crosses, unit sign and plates are add-ons, erased from art-source/ (its picture with them is marked.glb there);
-    # its tyres share the wheels' picture
-    'sdkfz-222': ('vehicle/armored-car/sdkfz-222', {'Body1Mtl': ('hull', 16), 'Wheels1Mtl': ('wheels', 10)}, False),
+    # no sdkfz-222: its pixel art looked very bad (owner), so it wears its original
     'opel-blitz': ('vehicle/truck/opel-blitz', {'OpelBlitzHull.001': ('hull', 16), 'OpelBlitzSuspension.001': ('suspension', 10)},
                    False),
     'wall-fragment': ('building/ruins/wall-fragment.glb', {'lambert7SG': ('wall', 20, 2, True)}, False),
