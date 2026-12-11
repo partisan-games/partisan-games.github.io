@@ -32,7 +32,7 @@ Ova veština važi samo za projekat Partisan Games. Spoji crtež, radnju i prika
 - Uskladi kadrove sa događajem: bomba do otpuštanja ostaje u šaci, projektil/plamen izlazi iz stvarne cevi, a završni kadar ima dogovoreno trajanje i ponašanje. Efekte koje već crta igra ne ugrađuj ponovo u telo.
 - Pre predaje proveri oslonac stopala i raspon pomeranja glave tokom celog `idle` ciklusa. Otkloni trešenje uz očuvan blag pokret mirovanja. Za hod proveri smenu nogu, vezu s pređenim putem i smer na ekranu. Zasebne likove uporedi zajedno da ostanu prepoznatljivo različiti kroz sve radnje.
 
-Za generisanje ili vizuelnu izmenu rastera koristi raspoloživi alat i pravila za slike; uklopi rezultat postojećom ponovljivom pripremom. Sačuvaj izvor, reference, prompt i poreklo, kao i mere, kadrove, trajanja, sidrišta, tačke događaja i hashove koji su potrebni tom potrošaču. Ne propisuj svuda binarnu alfu ili isti broj kadrova: prati ugovor konkretnog arta.
+Za generisanje ili vizuelnu izmenu rastera koristi raspoloživi alat i pravila za slike; uklopi rezultat postojećom ponovljivom pripremom. Generisan raster pre upotrebe svedi na pravu mrežu i paletu prema [pravilu za generisan pixel art](../../../docs/ART.md#generisan-pixel-art). Sačuvaj izvor, reference, prompt i poreklo, kao i mere, kadrove, trajanja, sidrišta, tačke događaja i hashove koji su potrebni tom potrošaču. Ne propisuj svuda binarnu alfu ili isti broj kadrova: prati ugovor konkretnog arta.
 
 ## Faze i granice aktera
 

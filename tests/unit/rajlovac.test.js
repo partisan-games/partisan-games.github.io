@@ -258,28 +258,35 @@ test('the first gunshot sounds the siren, turns the searchlights to it and sends
   assert.equal(controller.doing, 'pursue')
 })
 
-test('the twelve Do 17 carry the NDH chequerboard, the Storch German crosses, the Ju 87 none', async t => {
+test('the twelve Do 17 carry the NDH chequerboard instead of their own German crosses, the other planes their own', async t => {
   const { game } = await mission(t)
   const { parkedAircraft } = await import('/scenes/rajlovac/aircraftLayout.js')
+  const { default: places } = await import('/data/markings.json', { with: { type: 'json' } })
   t.mock.method(TextureLoader.prototype, 'load', url => Object.assign(new Texture(), { url }))
-  t.mock.method(TextureLoader.prototype, 'loadAsync', async url => Object.assign(new Texture(), { url }))
-  const materialOf = { do17: 'kr20-FACES', storch: 'ger_aricraft_recon_Fi156_M' }
+  const do17 = 'aircraft/dornier-do-17/model.glb'
+  // a plate under each of its markings' places, the same for every army
+  const plated = () => {
+    const mesh = new Group()
+    for (const { at, normal, width } of places[do17].luftwaffe) {
+      const plate = new Mesh(new BoxGeometry(width * 3, width * 3, width / 10), new MeshBasicMaterial())
+      plate.position.fromArray(at)
+      plate.lookAt(new Vector3(...at).add(new Vector3(...normal)))
+      mesh.add(plate)
+    }
+    return mesh
+  }
   game.aircraft = parkedAircraft.map(() => ({}))
-  game.aircraftViewByBody = new Map(game.aircraft.map((body, i) => [body, { mesh: new Mesh(new BoxGeometry(800, 800, 400),
-    new MeshBasicMaterial({ name: materialOf[parkedAircraft[i].kind] ?? 'other', map: new Texture() })) }]))
+  game.aircraftViewByBody = new Map(game.aircraft.map(body => [body, { mesh: plated() }]))
   await game.markPlanes()
-  const seen = new Set()
-  parkedAircraft.forEach(({ kind }, i) => {
-    const { mesh } = game.aircraftViewByBody.get(game.aircraft[i])
-    const marks = mesh.children.map(mark => mark.material.map.url)
-    seen.add(kind)
-    if (kind === 'do17')
-      assert.ok(marks.length && marks.every(url => url.endsWith('markings/ndh.webp')))
-    else if (kind === 'storch')
-      assert.ok(marks.some(url => url.endsWith('markings/cross.webp')))
-    else assert.equal(marks.length, 0)
-  })
-  assert.ok(seen.has('do17') && seen.has('storch'))
+  const marksOf = i => {
+    const urls = []
+    game.aircraftViewByBody.get(game.aircraft[i]).mesh.traverse(object => object.name === 'Markings' && urls.push(object.material.map.url))
+    return urls
+  }
+  const do17s = parkedAircraft.map(({ kind }, i) => [kind, i]).filter(([kind]) => kind === 'do17')
+  assert.equal(do17s.length, 12)
+  for (const [, i] of do17s) assert.ok(marksOf(i).length && marksOf(i).every(url => url.endsWith('markings/ndh.webp')))
+  parkedAircraft.forEach(({ kind }, i) => kind !== 'do17' && assert.equal(marksOf(i).length, 0))
 })
 
 test('a sentry fires only at a man close by until the alarm', async t => {
@@ -527,8 +534,8 @@ test('the bunker garrison waits under the roof and runs out by a way no wall sta
   const { readFile } = await import('node:fs/promises')
   const realFetch = globalThis.fetch
   t.mock.method(globalThis, 'fetch', async(request, ...rest) => {
-    const url = new URL(request.url ?? String(request), 'http://localhost/')
-    if (url.hostname !== 'localhost') return realFetch(request, ...rest)
+    const url = new URL(request.url ?? String(request), location.href)
+    if (url.hostname !== location.hostname) return realFetch(request, ...rest)
     return new Response(await readFile(decodeURIComponent(url.pathname.slice(1))))
   })
   t.mock.method(TextureLoader.prototype, 'loadAsync', async() => new Texture())

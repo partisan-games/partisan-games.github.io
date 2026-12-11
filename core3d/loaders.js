@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import { getHeight, centerMesh, adjustHeight, bodyBox } from '/core3d/helpers.js'
 import { assets } from '/config.js'
 import mergeParts from '/core3d/geometry/mergeParts.js'
+import { wearOwnMarkings } from '/core3d/markings.js'
 import optimizeGeometry from '/core3d/assets/optimizeGeometry.js'
 import { sourceOf, withMadeClips } from '/core3d/actor/characters/madeClips.js'
 
@@ -70,6 +71,8 @@ const prepareMesh = async({ model: imported, file, size = 2, texture, pixelated,
 
   // a model whose parts never move apart draws each material at once
   if (mergeStill) mergeParts(model)
+  // its markings lie on its parts as they end up, placed in the space of the model as its file holds it
+  wearOwnMarkings(imported, file)
 
   const mesh = createGroup(model)
   if (fitVisible) {

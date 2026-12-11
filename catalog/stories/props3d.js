@@ -18,8 +18,6 @@ import WireFence, * as wireModule from '/core3d/actor/buildings/WireFence.js'
 import TownHouse, * as townHouseModule from '/core3d/actor/buildings/TownHouse.js'
 import WarDebris, { hasTruckWreck, TruckDebris } from '/core3d/actor/buildings/WarDebris.js'
 import * as warDebrisModule from '/core3d/actor/buildings/WarDebris.js'
-import { wearAccessory } from '/core3d/actor/characters/accessories.js'
-import { markingsOf } from '../markingAddOns.js'
 import Tree, * as treeModule from '/core3d/actor/nature/Tree.js'
 import Airfield, * as airfieldModule from '/core3d/actor/buildings/Airfield.js'
 import Train, * as trainModule from '/core3d/actor/derived/Train.js'
@@ -189,12 +187,9 @@ const debris = Object.entries(warDebrisModule.warDebris).map(([kind, { name, mod
   id: `rat-${kind}`, name, block: warDebrisModule, stage: Stage3D,
   catalogGroup: model.file.startsWith('vehicle/') ? ['Vozila'] : ['Scenografija', 'Tragovi rata'],
   subgroup: debrisSubgroups[kind],
-  ...markingsOf(model.file),
   create: async stage => {
     await requestModels([model])
     const block = hasTruckWreck(kind) ? new TruckDebris(kind) : new WarDebris(kind)
-    const [own] = markingsOf(model.file).accessories ?? []
-    if (own) wearAccessory(block.mesh, own)
     stage.add(block)
     const turrets = turretsOf(block.mesh)
     if (turrets.length) stage.controllers.push(turretKeys(turrets))

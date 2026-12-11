@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { seeded } from '/core/utils.js'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { createTexture } from '/core3d/helpers.js'
 import { dirLight, hemLight } from '/core3d/light.js'
@@ -228,11 +229,7 @@ function wire(scenery) {
 }
 
 export function buildCanyon({ scene, physics, scenery, scope, fortFront }) {
-  let seed = 1943
-  const random = () => {
-    seed = Math.imul(1664525, seed) + 1013904223 | 0
-    return (seed >>> 0) / 4294967296
-  }
+  const random = seeded(1943)
   const earth = material('terrain/rocks.jpg', palette.soil)
   const rock = material('walls/stone-wall.jpg', palette.limestone)
   rock.vertexColors = true

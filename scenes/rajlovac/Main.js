@@ -55,7 +55,7 @@ import { toughness } from '/core/gameplay/durability.js'
 import { parkedAircraft, parkedPose } from './aircraftLayout.js'
 import { createRajlovacTerrain } from './terrain.js'
 import InstancedParts from '/core3d/assets/InstancedParts.js'
-import { layMarkings } from '/core3d/markings.js'
+import { wearMarkings } from '/core3d/markings.js'
 import fpsControlChoice from '/scenes/fpsControlChoice.js'
 import { fpsTouchButtons } from '/scenes/fpsTouchButtons.js'
 import seesAtEyeHeight from './seesAtEyeHeight.js'
@@ -461,17 +461,14 @@ export default class FpsAirportScene extends Scene3D {
 
   /**
    * The planes' markings: all twelve Do 17 were Croatian, by the German report, so they carry the NDH chequerboard; the
-   * Storch is German.
+   * Storch wears its own, German ones, as it is loaded.
    */
   markPlanes() {
-    const marked = {
-      do17: ['aircraft/dornier-do-17/model.glb', 'ndh'],
-      storch: ['aircraft/fieseler-fi-156-storch/model.glb', 'luftwaffe'],
-    }
+    const marked = { do17: ['aircraft/dornier-do-17/model.glb', 'ndh'] }
     for (const [i, { kind }] of parkedAircraft.entries()) {
       if (!marked[kind]) continue
       const [file, army] = marked[kind]
-      layMarkings(this.aircraftViewByBody.get(this.aircraft[i]).mesh, file, army)
+      wearMarkings(this.aircraftViewByBody.get(this.aircraft[i]).mesh, file, army)
     }
   }
 

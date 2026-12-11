@@ -10,7 +10,7 @@ export const assets = {
   sounds: '/assets/sounds/',
 }
 
-export const isDev = false // location.hostname === 'localhost' || location.hostname === '127.0.0.1'
+export const isDev = location.hostname === 'localhost' || location.hostname === '127.0.0.1'
 
 export const isTouchScreen = 'ontouchstart' in window || navigator.maxTouchPoints > 0
 

@@ -234,18 +234,6 @@ export function createBuildingGeometry({
   return mergedGeometry
 }
 
-export function createBuilding(params = {}) {
-  const { map, color, ...rest } = params
-  const geometry = createBuildingGeometry(rest)
-
-  const materialParams = { vertexColors: !color }
-  if (map) materialParams.map = map
-  if (color) materialParams.color = color
-  const material = new THREE.MeshLambertMaterial(materialParams)
-
-  return new THREE.Mesh(geometry, material)
-}
-
 export function createTexturedBuilding({ width, height, depth = width, color = 0x999999, path = assets.textures, files = [], defaultFile, halfOnSides = false, pixelArt = false, graffitiChance = 0, posters = [], slogans = [], postersPath = 'posters/', graffitiBgTexture, webFonts, fontColors, bigMural = false, ...rest } = {}) {
   const geometry = createBuildingGeometry({ width, height, depth, ...rest })
   const { width: buildingWidth, height: buildingHeight } = geometry.parameters
@@ -292,11 +280,5 @@ export const createGraffitiBuilding = param => createTexturedBuilding({ graffiti
 
 export const createWarehouse = () => createTexturedBuilding({ width: 20, height: 10, depth: 10, defaultFile: 'buildings/warehouse.jpg', files: [null, null, 'terrain/concrete.jpg'], halfOnSides: true })
 
-export const createWarehouse2 = () => createTexturedBuilding({ width: 20, height: 10, depth: 20, defaultFile: 'buildings/warehouse.jpg', files: [null, null, 'terrain/concrete.jpg'] })
-
-export const createWarRuin = () => createTexturedBuilding({ width: 12, height: 10, depth: 12, defaultFile: 'buildings/ruin-01.jpg', files: [null, null, 'terrain/beton-krater.jpg'] })
-
 export const ruinFacadeFile = 'buildings/kraljevo-pixel/ruin-front.webp'
 export const createRuin = () => createTexturedBuilding({ width: 12, height: 10, depth: 12, defaultFile: ruinFacadeFile, pixelArt: true })
-
-export const createAirport = () => createTexturedBuilding({ width: 20, height: 10, depth: 10, defaultFile: 'buildings/airport.png', files: [null, null, 'terrain/beton.gif'], halfOnSides: true })

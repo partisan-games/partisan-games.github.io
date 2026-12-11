@@ -1,7 +1,9 @@
 import { register } from 'node:module'
 import { GlobalRegistrator } from '@happy-dom/global-registrator'
 
-GlobalRegistrator.register({ url: 'http://localhost/' })
+// the published site's address, so the game behaves as for players: on localhost config.js turns on development, where
+// a broken optional effect stops the game instead of being skipped
+GlobalRegistrator.register({ url: 'https://partisan-games.github.io/' })
 
 // happy-dom lacks screen orientation, which core/io/canvas2d.js and core/Scene3D.js listen to
 if (!screen.orientation)

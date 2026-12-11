@@ -1,5 +1,4 @@
-import { MathUtils, NearestFilter, NearestMipmapLinearFilter, ShaderChunk, Vector3 } from 'three'
-import { outfitTexture } from '/core3d/actor/characters/dressFighter.js'
+import { MathUtils, ShaderChunk, Vector3 } from 'three'
 
 const { smoothstep, clamp } = MathUtils
 const brownWool = new Vector3(.168, .102, .052)
@@ -69,12 +68,3 @@ export function dressNikoletinaNavy(figure) {
   dress(figure, navyWool)
 }
 
-export function dressNikoletinaPixelArt(figure, textures) {
-  const skin = capMesh(figure)
-  const material = skin.material.clone()
-  const map = outfitTexture('soviet-partisan/nikoletina-pixel-art.webp', material.map, textures)
-  map.magFilter = NearestFilter
-  map.minFilter = NearestMipmapLinearFilter
-  material.map = map
-  skin.material = material
-}

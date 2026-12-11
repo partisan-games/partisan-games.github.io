@@ -1,4 +1,4 @@
-import { clamp } from '/core/utils.js'
+import { clamp, smoothstep } from '/core/utils.js'
 export const width = 480
 export const height = 270
 export const focalLength = 310
@@ -12,7 +12,6 @@ const treeLayers = [
 ]
 
 const mix = (a, b, factor) => a + (b - a) * factor
-const smooth = value => value * value * (3 - 2 * value)
 
 function random(x, y) {
   const bits = Math.imul(x ^ 0x3f45, 0x27d4eb2d) ^ Math.imul(y ^ 0x71d3, 0x165667b1)
@@ -22,8 +21,8 @@ function random(x, y) {
 function noise(x, y) {
   const column = Math.floor(x)
   const row = Math.floor(y)
-  const dx = smooth(x - column)
-  const dy = smooth(y - row)
+  const dx = smoothstep(x - column)
+  const dy = smoothstep(y - row)
   return mix(mix(random(column, row), random(column + 1, row), dx),
     mix(random(column, row + 1), random(column + 1, row + 1), dx), dy)
 }
@@ -40,7 +39,7 @@ function makeSky() {
   const ctx = buffer(width + margin * 2, horizon + 1)
   const shade = ctx.createImageData(ctx.canvas.width, ctx.canvas.height)
   for (let y = 0; y < shade.height; y++) {
-    const vertical = smooth(y / horizon)
+    const vertical = smoothstep(y / horizon)
     for (let x = 0; x < shade.width; x++) {
       const cloudNoise = noise(x / 79, y / 18) * .63 + noise(x / 29, y / 7) * .26 + noise(x / 11, y / 3.3) * .11
       const cloud = clamp((cloudNoise - .40) * 3.2) * (1 - vertical * .68)

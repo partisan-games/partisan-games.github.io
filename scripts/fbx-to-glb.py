@@ -1,4 +1,4 @@
-"""Turn a binary FBX model without pictures into a GLB, so that the GLB scripts, as glb-decals.py, can work on it: its
+"""Turn a binary FBX model without pictures into a GLB, so that the GLB scripts, as glb-turret.py, can work on it: its
 meshes, their shade of corners and their materials stay. three.js reads an FBX colour as sRGB and a glTF colour factor
 as linear, so each material's colour is turned linear; the corners' colours Blender turns itself.
 

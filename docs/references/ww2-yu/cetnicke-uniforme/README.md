@@ -22,3 +22,5 @@
 Sačuvani prvobitni kadar [frontalnog četnika](previous-front-pose.png) služi samo za poređenje pravca puške i poze; nije istorijski izvor. Precrtavanje i poreklo novih atlasa su u [izvorima aktera](../../../../assets/images/sources/cetnici/frontalni-strelac/generation.json).
 
 [Zastava četnika](zastava.svg): [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Flag_of_the_Chetniks.svg), vektorska verzija Voytek S (2007) prema [Cetnik flag.jpg](https://commons.wikimedia.org/wiki/File:Cetnik_flag.jpg), čiji opis kao izvor navodi Ministarstvo prosvete Jugoslavije; javno vlasništvo. Crna, sa belom mrtvačkom glavom, ukrštenim kostima i natpisom „За краља и отаџбину — Слобода или смрт”. Prikazana je u [oznakama](../../../OZNAKE.md#četnici).
+
+`zastava.png` je `zastava.svg` iscrtan u Chromium-u; od njega [marking-pictures.py](../../../../scripts/marking-pictures.py) pravi oznaku tenka.

@@ -1,4 +1,4 @@
-import { clamp } from '/core/utils.js'
+import { clamp, smoothstep } from '/core/utils.js'
 import Doppler from './Doppler.js'
 import { resolveAudioProfile, distanceCutoff, screenMix } from './audioProfiles.js'
 
@@ -23,7 +23,7 @@ export function distanceGain(distance, profile) {
   if (distance <= nearDistance) return 1
   if (distance >= maxDistance) return 0
   const fade = clamp((distance - fadeStart) / (maxDistance - fadeStart), 0, 1)
-  return nearDistance / distance * (1 - fade * fade * (3 - 2 * fade))
+  return nearDistance / distance * (1 - smoothstep(fade))
 }
 
 const outside = (value, min, max) => Math.max(min - value, 0, value - max)
@@ -39,7 +39,7 @@ function screenGain(listener, source, distance, { min, max }, sample) {
   const offScreen = Math.hypot(outside(source.x, min.x, max.x), outside(source.y, min.y, max.y), outside(source.z, min.z, max.z))
   const diagonal = Math.hypot(max.x - min.x, max.y - min.y, max.z - min.z)
   const fade = diagonal ? clamp(offScreen / (diagonal * screenMix.edgeFade), 0, 1) : 1
-  return 10 ** (-sample.distanceRatio * screenMix.span / 20) * (1 - fade * fade * (3 - 2 * fade))
+  return 10 ** (-sample.distanceRatio * screenMix.span / 20) * (1 - smoothstep(fade))
 }
 
 /**

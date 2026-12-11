@@ -1,4 +1,4 @@
-import { clamp } from '/core/utils.js'
+import { smoothstep } from '/core/utils.js'
 import { freightEngine, wagons } from '/core3d/actor/derived/Train.js'
 
 /**
@@ -72,7 +72,6 @@ export const column = { tanks: [1, 3], trucks: [5, 8], gap: 16, speed: 8, start:
 /** Metres between the tracks of a station, the first siding beside the main line. */
 export const sidingGap = 5.5
 
-const smooth = t => t * t * (3 - 2 * t)
 const between = (random, [min, max]) => min + (max - min) * random()
 
 /** A random number from 0 to 1 that repeats from its `seed`. */
@@ -159,7 +158,7 @@ export function createRoute(seed) {
     const index = Math.floor(u / segmentLength)
     let { floor, hills } = reach(index - 1)
     for (const next of [index, index + 1]) {
-      const t = smooth(clamp((u - next * segmentLength + blend / 2) / blend, 0, 1))
+      const t = smoothstep((u - next * segmentLength + blend / 2) / blend)
       floor += (reach(next).floor - floor) * t
       hills += (reach(next).hills - hills) * t
     }
@@ -187,7 +186,7 @@ export function createRoute(seed) {
     const index = Math.floor(u / segmentLength), { floor } = valleyAt(u)
     let x = riverOf(index - 1, u, floor)
     for (const next of [index, index + 1])
-      x += (riverOf(next, u, floor) - x) * smooth(clamp((u - riverTurn(next) + blend / 2) / blend, 0, 1))
+      x += (riverOf(next, u, floor) - x) * smoothstep((u - riverTurn(next) + blend / 2) / blend)
     return x
   }
 
@@ -198,7 +197,7 @@ export function createRoute(seed) {
   function bedAt(x, u) {
     const off = Math.abs(x - riverAt(u))
     const edge = river.half + river.banks
-    return off >= edge ? 0 : river.depth * smooth(1 - off / edge)
+    return off >= edge ? 0 : river.depth * smoothstep(1 - off / edge)
   }
 
   /** The tunnel of segment `index`, if its plan has one: where its mouth is, and the side its spur comes from. */
@@ -215,8 +214,8 @@ export function createRoute(seed) {
     const across = (x - railwayAt(u)) * found.side
     if (across < -tunnel.edge) return 0
     const run = tunnel.rise + Math.abs(across) * tunnel.widening
-    const along = smooth(clamp((u - found.mouth) / run, 0, 1)) * smooth(clamp((found.end - u) / run, 0, 1))
-    return tunnel.height * along * smooth(clamp((across + tunnel.edge) / (tunnel.edge / 2), 0, 1))
+    const along = smoothstep((u - found.mouth) / run) * smoothstep((found.end - u) / run)
+    return tunnel.height * along * smoothstep((across + tunnel.edge) / (tunnel.edge / 2))
   }
 
   /** The height of the ground: the flat floor of the valley, the river's bed in it, the hills on either side and a spur over a tunnel. */
@@ -225,7 +224,7 @@ export function createRoute(seed) {
     const out = Math.abs(x) - floor
     // the spur rises only over its tunnel, so elsewhere the river keeps its bed
     if (out <= 0) return Math.max(-bedAt(x, u), spurAt(x, u) || -Infinity)
-    const rise = hills * smooth(Math.min(out / slope.run, 1)) + Math.max(0, out - slope.run) * slope.beyond
+    const rise = hills * smoothstep(out / slope.run) + Math.max(0, out - slope.run) * slope.beyond
     return Math.max(rise * (1 + .3 * ripple(x, u)), spurAt(x, u))
   }
 
@@ -269,7 +268,7 @@ export function createRoute(seed) {
   /** Metres along for the road to slant across from `off` to `to` metres off the railway. */
   const slant = (off, to) => Math.abs(to - off) / road.steep
   /** The road going from `off` to `to` metres off the railway between `from` and `from + slant(off, to)`. */
-  const slanting = (u, from, off, to) => besideRailway(u, off + (to - off) * smooth(clamp((u - from) / slant(off, to), 0, 1)))
+  const slanting = (u, from, off, to) => besideRailway(u, off + (to - off) * smoothstep((u - from) / slant(off, to)))
 
   /** How near `u` is to a gorge: 1 within one, falling to 0 `road.into` metres out of it. */
   function nearGorge(u) {
@@ -277,7 +276,7 @@ export function createRoute(seed) {
     for (let index = Math.floor((u - road.into) / segmentLength); index * segmentLength <= u + road.into; index++) {
       if (planOf(index).valley !== 'gorge') continue
       const out = Math.max(index * segmentLength - u, u - (index + 1) * segmentLength, 0)
-      near = Math.max(near, smooth(clamp(1 - out / road.into, 0, 1)))
+      near = Math.max(near, smoothstep(1 - out / road.into))
     }
     return near
   }
@@ -317,7 +316,7 @@ export function createRoute(seed) {
     const detours = [index - 1, index, index + 1].map(segmentDetour).filter(Boolean)
     const on = detours.find(({ from, to }) => from <= u && u <= to)
     if (on) return on.path(u)
-    const near = Math.max(0, ...detours.map(({ from, to }) => smooth(clamp(1 - Math.max(from - u, u - to) / road.approach, 0, 1))))
+    const near = Math.max(0, ...detours.map(({ from, to }) => smoothstep(1 - Math.max(from - u, u - to) / road.approach)))
     return besideRailway(u, roadSide * road.beside) * near + roadAlong(u) * (1 - near)
   }
 

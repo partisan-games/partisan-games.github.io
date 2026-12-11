@@ -3070,7 +3070,15 @@
        "files": [
         ["model.glb",0.2]
        ],
-       "folders": []
+       "folders": [
+        {
+         "name": "art-source",
+         "files": [
+          ["model.glb",0.2]
+         ],
+         "folders": []
+        }
+       ]
       },
       {
        "name": "dornier-do-217",
@@ -3096,9 +3104,17 @@
       {
        "name": "fieseler-fi-156-storch",
        "files": [
-        ["model.glb",0.3]
+        ["model.glb",0.1]
        ],
-       "folders": []
+       "folders": [
+        {
+         "name": "art-source",
+         "files": [
+          ["model.glb",0.2]
+         ],
+         "folders": []
+        }
+       ]
       },
       {
        "name": "focke-wulf-fw-190",
@@ -3173,9 +3189,17 @@
       {
        "name": "ju52",
        "files": [
-        ["model.glb",0.2]
+        ["model.glb",0.1]
        ],
-       "folders": []
+       "folders": [
+        {
+         "name": "art-source",
+         "files": [
+          ["model.glb",0.2]
+         ],
+         "folders": []
+        }
+       ]
       },
       {
        "name": "junkers-ju-87-lowpoly",
@@ -3271,7 +3295,7 @@
       {
        "name": "messerschmitt-me-262",
        "files": [
-        ["model.glb",0.4]
+        ["model.glb",0.1]
        ],
        "folders": []
       },
@@ -3299,7 +3323,7 @@
       {
        "name": "polikarpov-i-16",
        "files": [
-        ["model.glb",1.4]
+        ["model.glb",0.7]
        ],
        "folders": []
       },
@@ -3320,7 +3344,7 @@
       {
        "name": "supermarine-spitfire",
        "files": [
-        ["model.glb",0.3]
+        ["model.glb",0.2]
        ],
        "folders": []
       },
@@ -3382,6 +3406,72 @@
      ],
      "folders": [
       {
+       "name": "airfield",
+       "files": [],
+       "folders": [
+        {
+         "name": "arched-hangar",
+         "files": [
+          ["model.glb",0.0]
+         ],
+         "folders": [
+          {
+           "name": "art-source",
+           "files": [
+            ["model.glb",0.1]
+           ],
+           "folders": []
+          }
+         ]
+        },
+        {
+         "name": "field-shelter",
+         "files": [
+          ["model.glb",0.0]
+         ],
+         "folders": [
+          {
+           "name": "art-source",
+           "files": [
+            ["model.glb",0.0]
+           ],
+           "folders": []
+          }
+         ]
+        },
+        {
+         "name": "jerry-can",
+         "files": [
+          ["model.glb",0.0]
+         ],
+         "folders": [
+          {
+           "name": "art-source",
+           "files": [
+            ["model.glb",0.0]
+           ],
+           "folders": []
+          }
+         ]
+        },
+        {
+         "name": "t2-hangar",
+         "files": [
+          ["model.glb",0.1]
+         ],
+         "folders": [
+          {
+           "name": "art-source",
+           "files": [
+            ["model.glb",0.1]
+           ],
+           "folders": []
+          }
+         ]
+        }
+       ]
+      },
+      {
        "name": "crveni-krst",
        "files": [
         ["fence-corner.glb",0.0],
@@ -3397,9 +3487,17 @@
       {
        "name": "drvar-church",
        "files": [
-        ["church.glb",0.3]
+        ["church.glb",0.1]
        ],
-       "folders": []
+       "folders": [
+        {
+         "name": "art-source",
+         "files": [
+          ["church.glb",0.3]
+         ],
+         "folders": []
+        }
+       ]
       },
       {
        "name": "factory",
@@ -3422,20 +3520,37 @@
         ["kadinjaca.fbx",0.1],
         ["kosmaj.fbx",0.0],
         ["kosovska-mitrovica.fbx",0.0],
-        ["milutin.glb",0.3],
+        ["milutin.glb",0.1],
         ["podgaric.fbx",0.1]
        ],
-       "folders": []
+       "folders": [
+        {
+         "name": "art-source",
+         "files": [
+          ["milutin.glb",0.3]
+         ],
+         "folders": []
+        }
+       ]
       },
       {
        "name": "ruins",
        "files": [
         ["destroyed-walls.glb",0.2],
-        ["drvar-stone-house.glb",0.4],
-        ["wall-breach.glb",0.1],
-        ["wall-fragment.glb",0.1]
+        ["drvar-stone-house.glb",0.2],
+        ["wall-breach.glb",0.0],
+        ["wall-fragment.glb",0.0]
        ],
        "folders": [
+        {
+         "name": "art-source",
+         "files": [
+          ["drvar-stone-house.glb",0.4],
+          ["wall-breach.glb",0.1],
+          ["wall-fragment.glb",0.1]
+         ],
+         "folders": []
+        },
         {
          "name": "bombed-farm",
          "files": [
@@ -3496,14 +3611,30 @@
          "files": [
           ["model.glb",0.0]
          ],
-         "folders": []
+         "folders": [
+          {
+           "name": "art-source",
+           "files": [
+            ["model.glb",0.0]
+           ],
+           "folders": []
+          }
+         ]
         },
         {
          "name": "haystack",
          "files": [
           ["model.glb",0.1]
          ],
-         "folders": []
+         "folders": [
+          {
+           "name": "art-source",
+           "files": [
+            ["model.glb",0.1]
+           ],
+           "folders": []
+          }
+         ]
         },
         {
          "name": "log-cabin",
@@ -3522,16 +3653,32 @@
         {
          "name": "metal-roof-barn",
          "files": [
-          ["model.glb",0.3]
+          ["model.glb",0.1]
          ],
-         "folders": []
+         "folders": [
+          {
+           "name": "art-source",
+           "files": [
+            ["model.glb",0.3]
+           ],
+           "folders": []
+          }
+         ]
         },
         {
          "name": "mossy-stump",
          "files": [
           ["model.glb",0.0]
          ],
-         "folders": []
+         "folders": [
+          {
+           "name": "art-source",
+           "files": [
+            ["model.glb",0.0]
+           ],
+           "folders": []
+          }
+         ]
         },
         {
          "name": "open-barn",
@@ -3578,16 +3725,32 @@
         {
          "name": "trestle-bridge",
          "files": [
-          ["model.glb",0.1]
+          ["model.glb",0.0]
          ],
-         "folders": []
+         "folders": [
+          {
+           "name": "art-source",
+           "files": [
+            ["model.glb",0.1]
+           ],
+           "folders": []
+          }
+         ]
         },
         {
          "name": "water-tower",
          "files": [
-          ["model.glb",0.1]
+          ["model.glb",0.0]
          ],
-         "folders": []
+         "folders": [
+          {
+           "name": "art-source",
+           "files": [
+            ["model.glb",0.1]
+           ],
+           "folders": []
+          }
+         ]
         },
         {
          "name": "wooden-house",
@@ -3605,9 +3768,17 @@
         {
          "name": "lowpoly",
          "files": [
-          ["model.glb",0.1]
+          ["model.glb",0.0]
          ],
-         "folders": []
+         "folders": [
+          {
+           "name": "art-source",
+           "files": [
+            ["model.glb",0.1]
+           ],
+           "folders": []
+          }
+         ]
         },
         {
          "name": "ww2",
@@ -3913,7 +4084,15 @@
        "files": [
         ["model.glb",0.0]
        ],
-       "folders": []
+       "folders": [
+        {
+         "name": "art-source",
+         "files": [
+          ["model.glb",0.0]
+         ],
+         "folders": []
+        }
+       ]
       },
       {
        "name": "barrel",
@@ -3943,6 +4122,13 @@
      "files": [],
      "folders": [
       {
+       "name": "corn",
+       "files": [
+        ["model.glb",0.0]
+       ],
+       "folders": []
+      },
+      {
        "name": "dead-tree",
        "files": [
         ["model.glb",0.0]
@@ -3952,17 +4138,34 @@
       {
        "name": "trees",
        "files": [
-        ["burnt-oak.glb",0.1],
-        ["linden.glb",0.2],
-        ["oak.glb",0.1]
+        ["burnt-oak.glb",0.0],
+        ["linden.glb",0.1],
+        ["oak.glb",0.0]
        ],
        "folders": [
         {
-         "name": "broadleaf",
+         "name": "art-source",
          "files": [
-          ["model.glb",0.1]
+          ["burnt-oak.glb",0.1],
+          ["linden.glb",0.2],
+          ["oak.glb",0.1]
          ],
          "folders": []
+        },
+        {
+         "name": "broadleaf",
+         "files": [
+          ["model.glb",0.0]
+         ],
+         "folders": [
+          {
+           "name": "art-source",
+           "files": [
+            ["model.glb",0.1]
+           ],
+           "folders": []
+          }
+         ]
         },
         {
          "name": "lowpoly-crowns",
@@ -4030,16 +4233,32 @@
         {
          "name": "willow-15",
          "files": [
-          ["model.glb",0.1]
+          ["model.glb",0.0]
          ],
-         "folders": []
+         "folders": [
+          {
+           "name": "art-source",
+           "files": [
+            ["model.glb",0.1]
+           ],
+           "folders": []
+          }
+         ]
         },
         {
          "name": "young-broadleaf",
          "files": [
           ["model.glb",0.0]
          ],
-         "folders": []
+         "folders": [
+          {
+           "name": "art-source",
+           "files": [
+            ["model.glb",0.0]
+           ],
+           "folders": []
+          }
+         ]
         }
        ]
       },
@@ -4066,9 +4285,17 @@
       {
        "name": "barricade-sandbags",
        "files": [
-        ["model.glb",0.1]
+        ["model.glb",0.0]
        ],
-       "folders": []
+       "folders": [
+        {
+         "name": "art-source",
+         "files": [
+          ["model.glb",0.1]
+         ],
+         "folders": []
+        }
+       ]
       },
       {
        "name": "concrete-barrier",
@@ -4091,7 +4318,15 @@
        "files": [
         ["sandbags.glb",0.0]
        ],
-       "folders": []
+       "folders": [
+        {
+         "name": "art-source",
+         "files": [
+          ["sandbags.glb",0.0]
+         ],
+         "folders": []
+        }
+       ]
       },
       {
        "name": "worn-concrete-barrier",
@@ -4116,16 +4351,32 @@
       {
        "name": "bridge",
        "files": [
-        ["model.glb",0.3]
+        ["model.glb",0.2]
        ],
-       "folders": []
+       "folders": [
+        {
+         "name": "art-source",
+         "files": [
+          ["model.glb",0.3]
+         ],
+         "folders": []
+        }
+       ]
       },
       {
        "name": "narrow-track",
        "files": [
         ["model.glb",0.0]
        ],
-       "folders": []
+       "folders": [
+        {
+         "name": "art-source",
+         "files": [
+          ["model.glb",0.0]
+         ],
+         "folders": []
+        }
+       ]
       },
       {
        "name": "track-lowpoly",
@@ -4137,9 +4388,17 @@
       {
        "name": "track-sparse",
        "files": [
-        ["model.glb",0.1]
+        ["model.glb",0.0]
        ],
-       "folders": []
+       "folders": [
+        {
+         "name": "art-source",
+         "files": [
+          ["model.glb",0.1]
+         ],
+         "folders": []
+        }
+       ]
       },
       {
        "name": "truss-bridge",
@@ -4181,8 +4440,7 @@
       {
        "name": "hotchkiss-h35",
        "files": [
-        ["nemacki-dunkelgrau.glb",0.2],
-        ["ustanicki-dunkelgrau.glb",0.2]
+        ["dunkelgrau.glb",0.1]
        ],
        "folders": []
       },
@@ -4392,7 +4650,7 @@
       {
        "name": "panzer-iii-n",
        "files": [
-        ["model.glb",0.2]
+        ["model.glb",0.1]
        ],
        "folders": []
       },
@@ -4511,7 +4769,7 @@
       {
        "name": "su-122",
        "files": [
-        ["model.glb",0.8]
+        ["model.glb",0.2]
        ],
        "folders": []
       },
@@ -4546,7 +4804,8 @@
       {
        "name": "t-34-85",
        "files": [
-        ["model.glb",0.1]
+        ["model.glb",0.1],
+        ["pixel.glb",0.0]
        ],
        "folders": []
       },
@@ -4756,7 +5015,7 @@
         {
          "name": "sdkfz-232-8rad",
          "files": [
-          ["model.glb",0.3]
+          ["model.glb",0.2]
          ],
          "folders": []
         },
@@ -4784,7 +5043,8 @@
         {
          "name": "sdkfz-234-puma",
          "files": [
-          ["model.glb",0.1]
+          ["model.glb",0.2],
+          ["wheel.glb",0.0]
          ],
          "folders": []
         },
@@ -5034,9 +5294,17 @@
         {
          "name": "boxcar",
          "files": [
-          ["model.glb",0.1]
+          ["model.glb",0.0]
          ],
-         "folders": []
+         "folders": [
+          {
+           "name": "art-source",
+           "files": [
+            ["model.glb",0.1]
+           ],
+           "folders": []
+          }
+         ]
         },
         {
          "name": "bp-command-car",
@@ -5050,7 +5318,15 @@
          "files": [
           ["model.glb",0.1]
          ],
-         "folders": []
+         "folders": [
+          {
+           "name": "art-source",
+           "files": [
+            ["model.glb",0.1]
+           ],
+           "folders": []
+          }
+         ]
         },
         {
          "name": "br52",
@@ -5069,7 +5345,7 @@
         {
          "name": "br57-armored",
          "files": [
-          ["model.glb",0.5]
+          ["model.glb",0.4]
          ],
          "folders": []
         },
@@ -5083,23 +5359,47 @@
         {
          "name": "narrow-boxcar",
          "files": [
-          ["model.glb",0.1]
+          ["model.glb",0.0]
          ],
-         "folders": []
+         "folders": [
+          {
+           "name": "art-source",
+           "files": [
+            ["model.glb",0.1]
+           ],
+           "folders": []
+          }
+         ]
         },
         {
          "name": "narrow-flatcar",
          "files": [
-          ["model.glb",0.1]
+          ["model.glb",0.0]
          ],
-         "folders": []
+         "folders": [
+          {
+           "name": "art-source",
+           "files": [
+            ["model.glb",0.1]
+           ],
+           "folders": []
+          }
+         ]
         },
         {
          "name": "old-boxcar",
          "files": [
-          ["model.glb",0.1]
+          ["model.glb",0.0]
          ],
-         "folders": []
+         "folders": [
+          {
+           "name": "art-source",
+           "files": [
+            ["model.glb",0.1]
+           ],
+           "folders": []
+          }
+         ]
         },
         {
          "name": "ore-car",
@@ -5120,7 +5420,22 @@
          "files": [
           ["model.glb",0.1]
          ],
-         "folders": []
+         "folders": [
+          {
+           "name": "art-source",
+           "files": [
+            ["model.glb",0.1]
+           ],
+           "folders": []
+          },
+          {
+           "name": "pixel-art",
+           "files": [
+            ["model.glb",0.1]
+           ],
+           "folders": []
+          }
+         ]
         },
         {
          "name": "soviet-gun-wagon",
@@ -5204,9 +5519,17 @@
         {
          "name": "opel-blitz",
          "files": [
-          ["model.glb",0.3]
+          ["model.glb",0.1]
          ],
-         "folders": []
+         "folders": [
+          {
+           "name": "art-source",
+           "files": [
+            ["model.glb",0.1]
+           ],
+           "folders": []
+          }
+         ]
         },
         {
          "name": "opel-blitz-2",
@@ -5309,9 +5632,17 @@
         {
          "name": "flakvierling-38",
          "files": [
-          ["model.glb",0.1]
+          ["model.glb",0.0]
          ],
-         "folders": []
+         "folders": [
+          {
+           "name": "art-source",
+           "files": [
+            ["model.glb",0.1]
+           ],
+           "folders": []
+          }
+         ]
         },
         {
          "name": "lefh-18-40",

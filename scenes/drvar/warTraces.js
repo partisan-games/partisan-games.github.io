@@ -1,4 +1,5 @@
 import { Box3, MathUtils, TextureLoader } from 'three'
+import { seeded } from '/core/utils.js'
 import WarDebris, { createScorch, scorchPicture, warDebris } from '/core3d/actor/buildings/WarDebris.js'
 import { assets } from '/config.js'
 
@@ -12,15 +13,6 @@ const fires = [{ x: 25, z: -19 }, { x: -31, z: 15 }, { x: 47, z: 25 }]
 
 /** What to load; the game awaits requestModels(models) before it places the traces. */
 export const models = litter.map(kind => warDebris[kind].model)
-
-/** A random number from 0 to 1 that repeats from its `seed`, so the traces lie the same each game. */
-function seeded(seed) {
-  let state = seed
-  return () => {
-    state = Math.imul(1664525, state) + 1013904223 | 0
-    return (state >>> 0) / 4294967296
-  }
-}
 
 const overlap = (a, b) => a.min.x < b.max.x && b.min.x < a.max.x && a.min.z < b.max.z && b.min.z < a.max.z
 

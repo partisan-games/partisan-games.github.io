@@ -9,6 +9,21 @@ export function shuffle(a) {
 /** `value` kept within `min` and `max`, by default the share from 0 to 1. */
 export const clamp = (value, min = 0, max = 1) => Math.max(min, Math.min(max, value))
 
+/** The share `value`, kept within 0 and 1, eased in and out: slow at both ends, fastest in the middle. */
+export const smoothstep = value => {
+  const t = clamp(value)
+  return t * t * (3 - 2 * t)
+}
+
+/** A random number from 0 to 1 that repeats from its `seed`, so what it places lies the same each game. */
+export function seeded(seed) {
+  let state = seed
+  return () => {
+    state = Math.imul(1664525, state) + 1013904223 | 0
+    return (state >>> 0) / 4294967296
+  }
+}
+
 export function randomInRange(min, max) {
   return Math.random() * (max - min) + min
 }

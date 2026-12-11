@@ -1,3 +1,4 @@
+import { smoothstep } from '/core/utils.js'
 import { ctx, viewport } from '/core/io/canvas2d.js'
 import { channel } from './Obala.js'
 
@@ -48,7 +49,7 @@ export default class Landing {
     }
     const elapsed = this.session.clock.now - this.startedAt
     const arrival = Math.min(1, elapsed / this.arrivalTime)
-    const eased = arrival * arrival * (3 - 2 * arrival)
+    const eased = smoothstep(arrival)
     const place = this.projection.toWorld({
       x: this.approach.x + (this.x - this.approach.x) * eased,
       y: this.approach.y + (this.pierY + height / 2 + 8 - this.approach.y) * eased,

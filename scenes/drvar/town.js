@@ -1,4 +1,5 @@
 import { Box3, MeshLambertMaterial, RepeatWrapping, SRGBColorSpace } from 'three'
+import { seeded } from '/core/utils.js'
 import TownHouse, { modelOf } from '/core3d/actor/buildings/TownHouse.js'
 import { createTexture } from '/core3d/helpers.js'
 import { craterPlots, crossing, groundAt, river, riverBanks, roadCoordinates, surface } from './terrain.js'
@@ -39,15 +40,6 @@ const tallChance = .2
 const gap = [2, 6], setback = 2, plot = { chance: .2, length: 10 }
 /** Only the houses within this many metres of the churchyard are built; farther off the town is out of the fight. */
 const reach = 230
-
-/** A random number from 0 to 1 that repeats from its `seed`, so the town stands the same each game. */
-function seeded(seed) {
-  let state = seed
-  return () => {
-    state = Math.imul(1664525, state) + 1013904223 | 0
-    return (state >>> 0) / 4294967296
-  }
-}
 
 export const overlap = (a, b) => a.min.x < b.max.x && b.min.x < a.max.x && a.min.z < b.max.z && b.min.z < a.max.z
 

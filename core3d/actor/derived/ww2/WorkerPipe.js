@@ -1,4 +1,4 @@
-import { clamp } from '/core/utils.js'
+import { smoothstep } from '/core/utils.js'
 import { AnimationClip, Group, LatheGeometry, Mesh, MeshStandardMaterial, Quaternion, Vector2, Vector3 } from 'three'
 import { model as worker } from './Worker.js'
 
@@ -6,8 +6,6 @@ export const pipeSwingName = 'One Hand Sword Combo'
 const animDict = { ...worker.animDict, attack: pipeSwingName }
 // Both FBXs use the same Mixamo rig and bind axes.
 export const pipeSwingModel = { ...worker, animDict }
-
-const smooth = value => value * value * (3 - 2 * value)
 
 /** Ease the recorded swing into the pose used when the worker holds the pipe. */
 export function smoothPipeSwing(animations, { restName = worker.animDict.idle, restTime = 0, strength = 1 } = {}) {
@@ -37,7 +35,7 @@ export function smoothPipeSwing(animations, { restName = worker.animDict.idle, r
     const values = times.flatMap(time => {
       const pose = Array.from(source.evaluate(Math.max(0, Math.min(time - lead, swing.duration))))
       if (hips) for (const axis of [0, 2]) pose[axis] += neutral[axis] - first[axis]
-      const weight = strength * smooth(clamp(Math.min(time / (lead + .09), (duration - time) / (recovery + .06))))
+      const weight = strength * smoothstep(Math.min(time / (lead + .09), (duration - time) / (recovery + .06)))
       if (rotation) return toward.fromArray(pose).slerp(start, 1 - weight).toArray()
       return pose.map((value, axis) => neutral[axis] + (value - neutral[axis]) * weight)
     })

@@ -1,3 +1,4 @@
+import { smoothstep } from '/core/utils.js'
 import { assets } from '/config.js'
 import { viewport } from '/core/io/canvas2d.js'
 import { coastlines, sampleSpacing, shoreBand, tileWidth } from './coastlines.js'
@@ -51,8 +52,6 @@ export function coastStretches(start, length, sides = islands.sides) {
   return stretches
 }
 
-const smooth = t => t * t * (3 - 2 * t)
-
 /** The rows of a picture, as shares of its height, that are open water. */
 const openWater = { from: .35, to: .65 }
 
@@ -87,7 +86,7 @@ export default class Obala {
     const stretch = this.stretches.find(each => each.side === side && x >= each.from && x < each.to)
     if (!stretch) return null
     const reach = Math.min(1, (x - stretch.from) / islands.taper, (stretch.to - x) / islands.taper)
-    return { kind: stretch.kind, art: this.sea[stretch.kind], reach: smooth(Math.max(0, reach)) }
+    return { kind: stretch.kind, art: this.sea[stretch.kind], reach: smoothstep(Math.max(0, reach)) }
   }
 
   /** Where `x` falls in its tile's picture, read backwards in a mirrored tile. */

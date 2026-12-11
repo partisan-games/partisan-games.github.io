@@ -10,6 +10,8 @@ Odgovornosti, ugovori i bitna ograničenja zajedničkog 2D/3D engine-a. Otvoreni
 | [Data](../data/) | Enciklopedijski podaci u čistom JSON-u: stvarne mere, brzine, naoružanje, opisi i izvori vozila, aviona i oružja; polja su opisana u [STATISTIKE](STATISTIKE.md). |
 | [Gameplay](../core/gameplay/) | Pravila aktera, zdravlja i oružja, nezavisna od DOM-a, slike i scene. |
 | [Sudari](../core/collision/) | Geometrija i prvi dodir duž putanje. |
+| [IO](../core/io/) | Ulaz, platno i viewport, zvuk i adapteri ka pregledaču. |
+| [Osnova igre](../core/) | `Scene`, `Scene2D`, `Scene3D`, `World` i `GameLoop`: život scene, petlja i svet njenih objekata. |
 | [2D prikaz](../core/actor/) | Sprite objekti, animacije, efekti i prikaz tela na platnu. |
 | [3D osnova](../core3d/) | Modeli, animacije, prikaz i fizički adapteri. |
 | [UI](../ui/) | Meniji, komande i prikaz stanja igre. |
@@ -51,11 +53,11 @@ Naslovna animacija je režija postojećih aktera, kao nivo igre: raspored, kamer
 | `idle` | Živ akter ne izvodi zadato kretanje ili napad. Ne zaustavlja automatski fiziku i inerciju. Avion u `idle` leti pravo, bez manevra, a elisa mu se okreće; u katalogu leti u mestu, a u `move` preleće scenu (vlasnik). |
 | `move` | Izvodi kretanje svoje vrste: hod, vožnju, plovidbu ili let. |
 | `attack` | Izvodi napad svoje vrste; kretanje može trajati istovremeno. |
-| `static` | Samo avion: stoji na zemlji, elisa miruje i motor se ne čuje. |
+| `still` | Samo avion: stoji na zemlji, elisa miruje i motor se ne čuje. |
 | `land` | Samo avion: spušta se na zemlju i zaustavlja; posle toga ne poleće, ali može biti oboren. |
 | `dead` | Nepovratno je borbeno onesposobljen; nova instanca ili izričit reset vraćaju život. |
 
-Svi avioni imaju ista stanja i dugmad u katalogu: `idle`, `move`, `static`, `land`, `attack` (samo naoružani) i `dead`, sa zajedničkim delom u [planeStates](../core/gameplay/bodies/aircraft/planeStates.js); stanja kroz koja avion prolazi sam (`extend`, `flown`, `falling`) nemaju dugme.
+Svi avioni imaju ista stanja i dugmad u katalogu: `idle`, `move`, `still`, `land`, `attack` (samo naoružani) i `dead`, sa zajedničkim delom u [planeStates](../core/gameplay/bodies/aircraft/planeStates.js); stanja kroz koja avion prolazi sam (`extend`, `flown`, `falling`) nemaju dugme.
 
 Kretanje, stav i radnja oružja ostaju odvojeni podaci. `walk`, `run` i `drive` opisuju klip ili vrstu pokreta, a ne paralelna osnovna stanja.
 
@@ -108,7 +110,7 @@ Kod 3D borbe telo koristi svetski položaj i upite scene za prepreke. Delovi mod
 
 Efekat vezan za pokretni izvor razlikuje pomeraj izvora od sopstvene brzine čestica. Optimizacija i pool ne smeju promeniti putanje, broj, trajanje i redosled preživelih čestica. Rezultat se proverava pri mirovanju i kretanju izvora, bez prikrivanja greške deformacijom efekta.
 
-Greška opcionog zvuka ili sporednog vizuelnog efekta ponaša se po `isDev` iz [konfiguracije](../config.js):
+Greška opcionog zvuka ili sporednog vizuelnog efekta ponaša se po `isDev` iz [konfiguracije](../config.js), koji je uključen na `localhost`-u i `127.0.0.1`:
 
 - **Razvoj** (`isDev = true`): originalni sinhroni izuzetak ili odbijeni Promise propagira do uobičajenog prekida igre, sa očuvanim stekom; efekat se ne utišava i ne isključuje.
 - **Produkcija** (`isDev = false`): [obrađivač](../core/runtime/optionalEffect.js) hvata grešku, ispisuje je kroz `console.warn` jednom po vlasniku i operaciji, pa tu operaciju isključuje za život tog objekta; ostalo nastavlja da radi. Ako zakaže cela audio sinhronizacija ili audio ažuriranje, isključuje se ta operacija za tu audio scenu. [IO adapter](../core/io/optionalEffect.js) povezuje konfiguraciju sa čistim runtime obrađivačem.
@@ -157,7 +159,7 @@ Informativna poruka ne zaustavlja komande ni tok poteza. Dekorativna scena ne pr
 - Kod koji se ponovi na drugom mestu odmah postaje zajednički blok (DRY), a ne tek kad se pojavi treći put; ne spajaju se delovi koji dele samo zamisao, a ne oblik.
 - Optimizacija (manje crtanja, spojeni delovi, atlasi) je pravi posao i ne odbacuje se zato što usporenje nije izmereno; odbacuje se samo zbog vidljive cene u igri ili izgledu. Dobitak se meri pre i posle istom merom.
 - Teško rešenje (proračun u radu, nov modul, trošak po kadru) za mali vidljiv dobitak se ne gradi: prvo se predlaže jednostavno, uz cenu i dobitak u jednoj rečenici.
-- Teren se gradi od postojećeg: [visinske mape](../core3d/terrain/heightmap.js) iz `assets/images/heightmaps` (`yu-crop.png` je stvaran reljef Jugoslavije, na njemu je Oštrelj), brda `createHillyTerrain` iz [ground](../core3d/ground.js) i grana `fantasy-backup`, sa 3D likovima na brdovitom terenu sa drvećem (`scenes/rpg-fantasy`).
+- Teren se gradi od postojećeg: [visinske mape](../core3d/terrain/heightmap.js) iz `assets/images/heightmaps` (`yu-crop.png` je stvaran reljef Jugoslavije, na njemu je Oštrelj), brda `createHillyTerrain` iz [ground](../core3d/ground.js) i grana `fantasy-backup` (u njoj `scenes/rpg-fantasy`, kog na `main` nema), sa 3D likovima na brdovitom terenu sa drvećem.
 - Parametar balansa i svetska mera imaju jednog vlasnika: šteta, preciznost i brzina reakcije neprijatelja i zdravlje igrača stoje u imenovanom objektu mera bloka ili igre, ne kao broj usred koda, da bi ih izbor težine ([TZ-01](PLAN.md#tz-01)) menjao na jednom mestu. Refaktor ne menja redosled slučajnih izbora niti usput podešava fiziku i AI. Ako dizajn propisuje broj pogodaka, ne zameniti ga nasumičnom štetom; ishod formacije zavisi od članova, ne od nestanka sa ekrana.
 - Proveravati stvarni događaj, prelaze, granična vremena, različite korake, pauzu, reset i nezavisne instance. Za animacije proveriti kojoj akciji pripada završni događaj i primeniti početnu pozu pre crtanja.
 - Klip kraći od prelaza između klipova ne stigne do svoje poze ako se svaki put pokreće kroz prelaz. Zato [model lika](../core3d/actor/characters/CharacterModel.js) udarac iste vrste, počet čim je prethodni završen, nastavlja kao petlju bez vraćanja u mirnu pozu. Novi kratak klip proveriti pri držanom napadu.

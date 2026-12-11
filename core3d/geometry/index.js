@@ -65,8 +65,6 @@ export function createSphere({
   return mesh
 }
 
-export const createMoonSphere = () => createSphere({ r: .5, file: 'planets/moon.jpg' })
-
 export function createRustyBarrel({ r = .5, height = 1.5, segments = 32, file = 'metal/rust.jpg', topFile = 'barrel/rust-top.jpg', translateHeight = true, pos } = {}) {
   const geometry = new THREE.CylinderGeometry(r, r, height, segments)
   const sideMaterial = new THREE.MeshPhongMaterial({

@@ -35,12 +35,6 @@ export const thirdPersonControls = {
   [attackLabels.Enter]: action.attack,
 }
 
-export const orbitControls = {
-  'Mouse drag': action.rotateCamera,
-  'Mouse wheel': action.zoom,
-  'Right mouse drag': action.panCamera,
-}
-
 /** What the keys of one of the players who share a keyboard do; `actions` are the ones his game has. */
 export const playerControls = (playerKeys, actions = ['left', 'right', 'up', 'down', 'shoot']) =>
   Object.fromEntries(actions.map(name => [playerKeys[name].label, action[name]]))

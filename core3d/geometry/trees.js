@@ -38,8 +38,8 @@ function createCrown(size, color, sketch = false) {
   return mesh
 }
 
-export function createTree({ x = 0, y = 0, z = 0, size = 5, trunkColor, crownColor } = {}) {
-  size = size * randFloat(0.6, 1.4) // eslint-disable-line
+export function createTree({ x = 0, y = 0, z = 0, size: base = 5, trunkColor, crownColor } = {}) {
+  const size = base * randFloat(0.6, 1.4)
   const trunk = createTrunk(size, trunkColor)
   trunk.position.set(x, y, z)
   trunk.translateY(size)

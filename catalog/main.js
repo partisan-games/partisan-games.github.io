@@ -14,6 +14,8 @@ import { copyIcon, startingValues, tuningSection } from './tuningControls.js'
 import kinds from './stories/index.js'
 import { choose, takeOffAccessory, wearAccessory, wornAccessory } from '/core3d/actor/characters/accessories.js'
 import { requestModels } from '/core3d/assets/models.js'
+import { fileOfFigure, markingsOf } from './markingAddOns.js'
+import { markingTuning } from './markingTuning.js'
 import Spinner from '/ui/Spinner.js'
 import { isRecording, savePicture, toggleVideo } from './capture.js'
 
@@ -84,7 +86,7 @@ const optionsWith = (story, weapon) => (story.lookOptions ?? []).filter(option =
 const chosenAccessories = new Map()
 
 /** The figure of the shown block, which wears its accessories. */
-const shownFigure = () => shown.stage.children.find(child => child.body === shown.block)?.mesh
+const shownFigure = () => shown.stage.meshOf?.(shown.block)
 
 /** The shown figure wearing or not each accessory of its story as chosen, its tuning set on what it wears anew. */
 async function wearChosen() {
@@ -126,6 +128,13 @@ async function showBlock(chosen, stage, block) {
   const barrel = stage.controllers.length ? null : standardControls(stage, block)
   stage.controllers.push(keepStocked(block))
   shown = { ...chosen, stage, block, barrel }
+  // a model with markings of armies offers them as its add-ons, its own worn as it is loaded
+  if (!chosen.story.accessories) {
+    const file = fileOfFigure(shownFigure())
+    chosen.story.accessories = file && markingsOf(file)
+    // each of them moved and sized under them, as the soldiers' add-ons are
+    if (chosen.story.accessories) chosen.story.tuning = [...chosen.story.tuning ?? [], ...markingTuning(file)]
+  }
   for (const part of chosen.story.tuning ?? []) part.apply(stage, tuningOf(chosen.story, part, chosen.weapon))
   // dressed before it is seen, so it is not seen without what it wears
   if (chosen.story.accessories) await wearChosen()
@@ -487,7 +496,7 @@ panel.addEventListener('click', event => {
   if ('copyCharacter' in button.dataset) return copy(characterSettings(), button.parentElement)
   if ('copyTuning' in button.dataset) {
     const part = partOf(button.closest('[data-part]').dataset.part)
-    return copy(`${shown.story.name}, ${part.title?.(shown) ?? part.name}: ${JSON.stringify(tuningOf(shown.story, part, shown.weapon))}`,
+    return copy(`${shown.story.name}, ${part.title?.(shown) ?? part.name}: ${part.copied?.(tuningOf(shown.story, part, shown.weapon)) ?? JSON.stringify(tuningOf(shown.story, part, shown.weapon))}`,
       button.parentElement)
   }
   if ('resetTuning' in button.dataset) {

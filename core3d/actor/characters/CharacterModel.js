@@ -1,3 +1,4 @@
+import { smoothstep } from '/core/utils.js'
 import { AnimationClip, Box3, LoopOnce, LoopRepeat, Vector3 } from 'three'
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js'
 import Animator from '/core3d/actor/Animator.js'
@@ -307,7 +308,7 @@ export default class CharacterModel {
     if (deathPose === 'intact') return
     if (!this.actions.dead) {
       const t = Math.min(body.stateTime / .9, 1)
-      const ease = t * t * (3 - 2 * t)
+      const ease = smoothstep(t)
       const airborne = body.altitude && body.feet > body.supportHeight + .01
       this.settled = airborne ? 0 : Math.min((this.settled ?? 0) + dt / .55, 1)
       if (deathPose === 'armor') {

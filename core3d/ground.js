@@ -5,8 +5,6 @@ const { randFloat } = THREE.MathUtils
 
 /** The green of the default ground and of grassy floors. */
 export const grassColor = 0x509f53
-/** The olive green of the large hilly terrains. */
-export const meadowColor = 0x91A566
 
 export const groundColors = [0xA62A2A, 0x7a8a46, 0x228b22, 0xf0e68c]
 export const desertPlanetColors = [0xB0E0E6, 0xCD853F, 0xEEE8AA, 0xA62A2A, 0x666666] // 0xbf8040

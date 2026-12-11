@@ -1,3 +1,4 @@
+import { smoothstep } from '/core/utils.js'
 // Three staggered groups advancing toward decreasing x, each accompanying its own tank; coordinates are metres.
 export const soldiers = [
   { group: 0, x: 5.8, z: 12.3, speed: .58, kind: 'rifleman', phase: 2.1, interval: 4.7 },
@@ -48,7 +49,7 @@ export function cameraAt(time) {
   const next = cameraPath[end + 1]
   const dt = to[0] - from[0]
   const t = (time - from[0]) / dt
-  const p = t * t * (3 - 2 * t)
+  const p = smoothstep(t)
   return [1, 2, 3].map(axis => {
     const a = previous ? tangent(previous, from, to, axis) : 0
     const b = next ? tangent(from, to, next, axis) : 0

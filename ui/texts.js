@@ -18,6 +18,5 @@ export const uiTexts = {
     attack: 'attack', shoot: 'shoot', machineGun: 'machine gun', bomb: 'bomb', grenade: 'grenade', rocket: 'rocket',
     takeWeapon: 'take weapon', chargeAndFire: 'hold to charge, release to fire',
     raiseBarrel: 'raise the barrel', lowerBarrel: 'lower the barrel',
-    rotateCamera: 'rotate camera', zoom: 'zoom', panCamera: 'pan camera',
   },
 }

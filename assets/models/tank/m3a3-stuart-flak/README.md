@@ -14,6 +14,6 @@ Delovi se slažu ovako:
 
 Napred je strana sa pogonskim točkom gusenice. Tamo gledaju i cevi. Model je napravljen sa `14000 Z`, jer pri pretvaranju iz STL-a na 9.000 trouglova palubu prekrivaju iskrzani trouglovi; tek decimacija gotovog GLB-a, koja čuva oblik i senčenje, spušta ga ispod 10.000.
 
-Boja je *Olive Drab*, kao kod [Stuarta sa Pak 40](../m3a3-stuart-pak40/README.md), a gusenice su čelične. Crvene zvezde stoje na bokovima trupa. Boju, zvezde i raspored delova odobrio je vlasnik. Boje su iz [paint-vehicles.py](../../../../scripts/paint-vehicles.py), zvezde iz [glb-decals.py](../../../../scripts/glb-decals.py), a zatim dolaze senke u uglovima i Draco.
+Boja je *Olive Drab*, kao kod [Stuarta sa Pak 40](../m3a3-stuart-pak40/README.md), a gusenice su čelične. Crvene zvezde stoje na bokovima trupa. Boju, zvezde i raspored delova odobrio je vlasnik. Boje su iz [paint-vehicles.py](../../../../scripts/paint-vehicles.py), zvezde iz [markings.json](../../../../data/markings.json), a zatim dolaze senke u uglovima i Draco.
 
 Model ima 9.916 trouglova (od 35.771) i nema sliku: posle senki bez skrivenih strana (14.143 na 13.132), pa decimiran [skriptom](../../../../scripts/glb-decimate.py), sa `9000 --keep 150 --texels 1 --shading 3 --tolerance .02`, bez razlike na snimcima; na 6.400 i 8.000 cevi gube skrivače plamena, a trup zakivke. Fajl ima 125 KB. U [bazenu vozila](../../../../data/ww2Vehicles.json) dobija pravu dužinu, 4,53 m, pa je visok 3,07 m. Puca granatom od 20 mm iz donje leve cevi. U katalogu je među tenkovima.

@@ -28,32 +28,26 @@ Redosled: prvo ono od čega drugo zavisi ili što menja iste fajlove, da se svak
 <a id="ck-08"></a>
 ### CK-08 · Arhitektura i tehnički dug
 
-Pre novih igara, posle olakšanja i učitavanja po potrebi, jer ti poslovi menjaju zajednički kod koji se proverava.
+Pregled zajedničkog koda je urađen: [ARHITEKTURA](ARHITEKTURA.md) je usklađena sa kodom, mrtav kod i jedini izuzetak u ESLint-u su uklonjeni, a slučajni brojevi sa semenom i ublažavanje (`seeded`, `smoothstep` u [utils](../core/utils.js)) imaju po jedno mesto. Deo koji traži više rada od jednog prolaza je ispod.
 
-- [ ] Claude: pregledati zajednički kod (`core/`, `core3d/`, `ui/`, `catalog/`) prema [ARHITEKTURA](ARHITEKTURA.md): da li se dokument i kod slažu, dupliran kod na tri i više mesta, mrtav kod, delovi koji rade dva posla, preskočeni ili zastareli testovi, izuzeci u ESLint-u.
-- [ ] Claude: ono što jasno proizlazi iz pravila ispraviti odmah, sa testovima po [TESTING](TESTING.md); veće prepravke upisati kao zasebne stavke ovog plana, sa razlogom i cenom.
-- [ ] Gotovo kad: ARHITEKTURA opisuje stvarni kod, `npm run verify` prolazi, a spisak preostalog duga je u planu.
+- [ ] Claude: `npm run verify` u pripremi komita, posle izmena ovog pregleda.
+- [ ] Claude: **pixel art tekstura** se podešava ručno na 12 mesta u `core3d/`, `catalog/` i `scenes/` (boja, oštri pikseli, mipmap), uz [loadPixelArt](../core3d/assets/pixelArt.js) koji radi isto pri učitavanju. Jedna funkcija `pixelate(texture)` tamo sklanja ponavljanje; svako mesto se proverava, jer neka ne postavljaju mipmap. Cena: oko sat, mali rizik.
+- [ ] Claude: **presek zraka i kutije** postoji u tri varijante, u [ray.js](../core/collision/ray.js), [sweep.js](../core/collision/sweep.js) i [hits.js](../core/gameplay/bodies/projectiles/hits.js), koje se razlikuju u tome da li dodir ivice pogađa. Spajanje u jednu funkciju sa izborom dodira; cena oko dva sata, srednji rizik, jer ivice odlučuju pogotke, pa ga štite postojeći testovi.
+- [ ] Claude: **sopstveni resursi preko `scope`**: što pravi svoju geometriju, materijal ili teksturu, kao dodatak u katalogu, prima `scope` kao [izgledi aviona](../core3d/actor/aircraft/bomberLooks.js) i predaje mu oslobađanje, pa skidanje dodatka oslobađa samo ono što je on napravio, a deljene modele iz keša ne dira. Prvi slučaj su [oznake](../core3d/markings.js), koje sada pri svakom uključenju ostave novu geometriju; radi se posle posla na oznakama koji je u toku. Cena: oko sat, mali rizik.
 
 <a id="ar-48"></a>
 ### AR-48 · Oznake kao dodaci koje vlasnik postavlja u katalogu
 
-Oznake vojske su dodaci koje vlasnik sam postavlja u katalogu, umesto da ih [glb-decals.py](../scripts/glb-decals.py) upeče u model, za vozila, avione i likove (vlasnik). Provereno na reviziji `6f80a50d`.
+Oznake vojske su dodaci koje vlasnik sam postavlja u katalogu, umesto da budu upečene u model, za vozila, avione i likove (vlasnik). Provereno na reviziji `6f80a50d`.
 
 **Obim.** Ulaze oznake koje danas pravi skript (krst, crvena zvezda, bela zvezda, broj kupole, zvezda sa trakama) na 57 modela (28 tenkova, 24 vozila, 5 aviona) i iste oznake na likovima; nove oznake za likove ne ulaze (vlasnik). Ne ulaze oznake nacrtane u slici modela, ni čuvanje bez izvoza fajla (sajt nema server).
 
 **Predlog rešenja.**
-- Jedan zapis, `data/markings.json`: po fajlu modela spisak oznaka `{ mark, part, start, towards, width, up }`, isti oblik koji skript već koristi ([glb-decals.py:60](../scripts/glb-decals.py#L60)), sa `part` kao imenom dela na koji oznaka ide (`turret`, kost lika); broj kupole po modelu kao `number`.
-- Slika oznaka se crta u pregledaču, na platnu, istim oblicima kao `picture()` ([glb-decals.py:288](../scripts/glb-decals.py#L288)), pa broj kupole može biti bilo koji.
 - Igra lepi oznake posle učitavanja, u [loadModel](../core3d/loaders.js#L317), pomoću `DecalGeometry` iz three.js ([libs](../libs/three/examples/jsm/geometries/DecalGeometry.js)): zrak nađe mesto, oznaka se pravi kao mreža na tom delu i postaje njegovo dete, pa se okreće sa kupolom. Sve oznake jednog dela su jedna mreža sa materijalom `Markings`, pa ostaje jedno crtanje po delu, kao sada.
 
-- [x] **AR-48-00 · Do 17.** Njegove oznake nacrtane u slikama (krstovi, kukasti krst, NDH šahovnica) izbrisane su iz slika i postale dodaci: [markings.js](../core3d/markings.js) ih lepi pomoću `DecalGeometry` na mesta iz [markings.json](../data/markings.json), slike crta [marking-pictures.py](../scripts/marking-pictures.py), a u katalogu su „Dodaci”: nemačke, NDH i partizanske oznake, pa Do 17 ima jedan pixel art uz sve (vlasnik). AR-48-01 nastavlja od ovog modula. Isto važi za sva vozila i tenkove: varijacija je samo boja (npr. zelena ili crna), a oznake svih frakcija su dodaci (vlasnik).
-- [x] **AR-48-00b · Fieseler Storch.** Četiri krsta iz slike (bokovi trupa, strane repa) izbrisana su i postala dodaci na istim mestima i iste veličine; model ima samo pixel art. Pravilo (vlasnik): dodaci prenose tačno oznake koje je slika imala, a ne zajednički komplet za sve avione; postupak je u [veštini 3D arta](../.agents/skills/game-actor-art-3d/SKILL.md#oznake-odvojene-od-teksture).
-- [ ] **AR-48-01 · Lepljenje u igri · 1 dan.** Novi `core3d/markings.js`: crta sliku oznaka, iz `data/markings.json` pravi mreže na delovima modela i spaja ih po delu; poziva se iz `loadModel` samo za fajlove koji imaju zapis. Uzor: `marked()` u [glb-decals.py:422](../scripts/glb-decals.py#L422). Gotovo kad: unit test za `core3d/markings.js` prolazi, a jedan tenk (T-34-85) sa zvezdom iz JSON-a, bez upečenih oznaka, u katalogu izgleda kao sada i zvezda se okreće sa kupolom (`npm run probe`, `click:#canvas-3d`, `ArrowLeft:2000`). Zamke: oznaka ne sme tonuti u oklop (odmak ili `polygonOffset`); katalog bez teksture sakriva materijal po imenu `Markings` ([untextured.js:5](../catalog/untextured.js#L5)); izgoreli tenk menja materijale ([tankCondition.js:53](../core3d/actor/derived/tankCondition.js#L53)), pa i oznake moraju da potamne.
-- [ ] **AR-48-02 · Prelaz postojećih oznaka · 0,5 dana.** Zapisi iz `MARKINGS` u [glb-decals.py](../scripts/glb-decals.py) prelaze u `data/markings.json`, upečene mreže `Markings` i `turret-markings` se brišu iz 57 modela, a skript ide u Kantu, uz izmenu [OBRADA-3D](OBRADA-3D.md#oznake-vojske). Gotovo kad: nijedan GLB nema materijal `Markings`, a snimci pre i posle istih modela u katalogu (krst, zvezde, broj, avion) pokazuju oznake na istom mestu; `npm run check` i katalog testovi prolaze.
-- [ ] **AR-48-03 · Postavljanje u katalogu · 1 dan.** Dugme „Oznake” u priči modela: izbor oznake, klik na model je postavlja, točkić menja veličinu, tasteri je okreću, Delete briše; dugme „Izvezi” preuzima ceo `markings.json`, koji vlasnik stavi u `data/`. Gotovo kad: vlasnik postavi zvezdu na tenk, izveze fajl, i posle osvežavanja je vidi na istom mestu u katalogu i u igri koja koristi taj tenk.
 - [ ] **AR-48-04 · Likovi · 1-1,5 dan.** Na liku (FBX sa kostima) oznaka se lepi na kost najbližu mestu klika, pa prati telo u pokretu; savijeni deo (rukav u laktu) oznaka ne prati, pa se biraju mesta na kapi, grudima i ramenu. Gotovo kad: crvena zvezda postavljena na kapu partizana ostaje na kapi u hodu i trčanju, na snimcima iz kataloga.
 
-Ukupno 3,5 do 4 dana; koraci idu redom, jer svaki koristi prethodni.
+Oznake se u katalogu pomeraju i menjaju veličinu u „Pozicioniranju” pod „Dodacima”, kao dodaci vojnika ([markingTuning.js](../catalog/markingTuning.js)); dugme za kopiranje daje mesto za `data/markings.json`.
 
 **Rizici.** `DecalGeometry` pri učitavanju preseca sve trouglove dela: na modelu do 10.000 trouglova to je trenutak, ali se meri na najtežem modelu; ako je sporo, mreža oznaka se čuva posle prvog pravljenja i deli između primeraka istog modela.
 
@@ -65,11 +59,10 @@ Ukupno 3,5 do 4 dana; koraci idu redom, jer svaki koristi prethodni.
 <a id="ar-51"></a>
 ### AR-51 · Modeli bez pixel art izgleda
 
-Pixel art je urađen za sve stavke spiska (2026-12-11): slike su prepolovljene i obojene sa nekoliko boja, a crtaju se oštrim pikselima ([pixel-models.py](../scripts/pixel-models.py) za slike u GLB-u, [pixel-textures.py](../scripts/pixel-textures.py) za zajedničke teksture i slike uz FBX/OBJ, opcija `pixelated` modela). Pixel art je jedini izgled, kao kod Do 17 i Storcha (vlasnik), a original čuva `art-source/` uz svaki model. Ništa od toga nije pregledano u igri ni katalogu. Ostalo je:
+Modeli kojima pixel art još nije nacrtan:
 
 1. **Oznake u slici**, odvajanje u dodatke traži proveru u pregledaču ([veština](../.agents/skills/game-actor-art-3d/SKILL.md#oznake-odvojene-od-teksture)): [Sd.Kfz. 222](http://localhost:8080/pages/catalog.html#3d/oklopna-vozila/sd-kfz-222) (dva krsta i tablica).
-2. **Sporno:** [Hotchkiss H35](http://localhost:8080/pages/catalog.html#3d/tenkovi/hotchkiss-h35) ima ručno slikan izgled sa slojevima ustaničkih i nemačkih oznaka ([art.json](../assets/models/tank/hotchkiss-h35/art.json)); pixel art bi menjao taj postupak.
-3. **Nema šta da se precrta:** [Bf 109 lowpoly 2](http://localhost:8080/pages/catalog.html#3d/avioni/bf-109-lowpoly-2), [Panzer III lowpoly](http://localhost:8080/pages/catalog.html#3d/tenkovi/panzer-iii-lowpoly) i [Renault R35](http://localhost:8080/pages/catalog.html#3d/tenkovi/renault-r35) imaju samo boje (i slike od 32 px) uz oznake kao dodatke ([AR-48](#ar-48)); složeni trupci imaju sliku-paletu od par ravnih boja.
+2. [Hotchkiss H35](http://localhost:8080/pages/catalog.html#3d/tenkovi/hotchkiss-h35): oznake su odvojene u dodatke, a pixel art iz [izvornika](../assets/models/tank/hotchkiss-h35/paint-source.png) još nije nacrtan.
 
 <a id="tz-01"></a>
 ### TZ-01 · Merenje težine nivoa botom

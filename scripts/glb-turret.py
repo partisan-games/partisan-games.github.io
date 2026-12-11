@@ -14,8 +14,8 @@ enough for the turret's bottom also takes the hull roof round it, which then tur
 
 blender -b --factory-startup -P scripts/glb-turret.py -- model.glb [out.glb]
 
-A model under Draco first goes through `node scripts/glb-draco.mjs --undo`; markings are put on before
-(`scripts/glb-decals.py`), as a second run would not find those on the turret. A model with baked shade loses it here
+A model under Draco first goes through `node scripts/glb-draco.mjs --undo`; its markings are add-ons
+(data/markings.json), laid on the turret as it is loaded. A model with baked shade loses it here
 and is baked again with `python -B scripts/glb-bake-occlusion.py --moving=turret,gun`; then the pictures go to WebP
 (`scripts/glb-textures-webp.py`) and the geometry back under Draco. Check renders with the turret turned.
 """
@@ -408,7 +408,7 @@ def cut(spec, suffix=''):
         return chosen
 
     def meshes():
-        return [obj for obj in bpy.context.scene.objects if obj.type == 'MESH' and obj.name not in ('Markings', 'gun' + suffix)
+        return [obj for obj in bpy.context.scene.objects if obj.type == 'MESH' and obj.name != 'gun' + suffix
                 and not obj.get('moves') and not (obj.parent and obj.parent.get('moves'))]
 
     def on_turret(obj):
@@ -463,22 +463,6 @@ def cut(spec, suffix=''):
     for obj in hull + [turret, gun]:
         unused_materials_off(obj)
 
-    markings = bpy.data.objects.get('Markings')
-    if markings:
-        on_turret = {index for index, centre in world_centres(markings).items() if inside(centre, spec['turret'])}
-        # a marking with any of its faces on the turret is the turret's, whole, as the T-34-85's stars that the box cut
-        for piece in pieces(markings):
-            if piece & on_turret:
-                on_turret |= piece
-        if len(on_turret) == len(markings.data.polygons):
-            world = markings.matrix_world.copy()
-            markings.parent = turret
-            markings.matrix_world = world
-        elif on_turret:
-            part = split(markings, on_turret, 'turret-markings' + suffix)
-            world = part.matrix_world.copy()
-            part.parent = turret
-            part.matrix_world = world
     print(f'turret {len(turret.data.polygons)} faces, gun {len(gun.data.polygons)}, pivot {tuple(round(v, 2) for v in pivot)},'
           f' yaw {round(math.degrees(yaw))}, barrel tip {round(tip, 2)} from the trunnion')
 

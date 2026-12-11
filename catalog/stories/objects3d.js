@@ -6,8 +6,6 @@ import { playerControls } from '../playerControls.js'
 import * as flyingFortressModule from '/core3d/aircraft/derived/FlyingFortress.js'
 import * as liberatorModule from '/core3d/aircraft/derived/Liberator.js'
 import * as mitchellModule from '/core3d/aircraft/derived/Mitchell.js'
-import { markingsOf } from '../markingAddOns.js'
-import { wearAccessory } from '/core3d/actor/characters/accessories.js'
 import * as spitfireModule from '/core3d/aircraft/derived/Spitfire.js'
 import * as messerschmittModule from '/core3d/aircraft/derived/Messerschmitt.js'
 import { inCatalog } from '../outOfWar.js'
@@ -118,7 +116,7 @@ function steeredBy(stage, model, body) {
  * attacking, it turns at the stand-in and fires when it has it in its sights, pulling away or flown it stays in place;
  * moving, it flies on across the stage; landing, it glides down and rolls to a stop; shot down, it falls.
  */
-const fighter = (plane, looks, worn = []) => async(stage, _way, look) => {
+const fighter = (plane, looks) => async(stage, _way, look) => {
   await requestModels(plane.models, { parallelAnimations: true })
   const place = { x: 0, z: -12 }
   const standIn = new Dummy({ x: 30, y: 25, z: -110, size: { length: 20, height: 5, width: 30 } })
@@ -129,7 +127,6 @@ const fighter = (plane, looks, worn = []) => async(stage, _way, look) => {
     stage.setLook = await looks(model.mesh, stage.session.scope)
     stage.setLook(look)
   }
-  for (const accessory of worn) wearAccessory(model.mesh, accessory)
   // at rest it flies on, holding its fire until told, by Space or its attack button
   body.setState('idle')
   flightInPlace(stage, body, {}, ['attack', 'extend', 'flown'])
@@ -207,8 +204,7 @@ export const aircraft = [
   // the planes of the pool, for games to fly (owner, 2026-12-03)
   ...Object.entries(aircraftPool).filter(inCatalog).map(([id, plane]) => ({ id: `${id}-3d`, name: plane.name,
     block: interceptorModule, stage: Stage3D,
-    create: fighter(plane, undefined, markingsOf(plane.models[0].file).accessories?.slice(0, 1)),
-    ...markingsOf(plane.models[0].file),
+    create: fighter(plane),
     bomber: pooledBombers.has(id) })),
 ]
 

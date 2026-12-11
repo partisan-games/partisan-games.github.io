@@ -4,4 +4,4 @@
 
 Binarna pretraga od 69.248: 34.624 dobro, 17.312 loše, 25.968 loše (ugao haube, glavčina), 30.296 loše, 32.460 dobro. Ima 14.935 trouglova (posle skrivenih), 133 KB, materijali paint, track, tyre. Gusenice su sabijene posebno (`--materials track`), binarnom pretragom sa 22.661: 11.330, 8.497, 7.081 i 6.373 izgledaju isto, na 5.665 i 6.019 se muti pogonski točak; ostaje 6.373. Model je visok 2,21. Na frontu: pretpostavka (Balkan, Italija), izvor tipa [Wikipedia](https://en.wikipedia.org/wiki/Maultier); potvrda za Jugoslaviju nije nađena.
 
-Oznake vojske iz [glb-decals.py](../../../../../scripts/glb-decals.py): krst na najširoj dasci svake strane sanduka, ceo između žlebova (144 trougla), jer bi veći prešao preko dasaka.
+Oznake vojske iz [markings.json](../../../../../data/markings.json): krst na najširoj dasci svake strane sanduka, ceo između žlebova (144 trougla), jer bi veći prešao preko dasaka.

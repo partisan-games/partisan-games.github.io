@@ -6,11 +6,9 @@ import { hits } from '../../durability.js'
 
 /**
  * A tower's gun, measured from the earlier tower: it fires at a target within `range` metres every `interval` seconds,
- * rounds that fly at `speed` metres a second for `life` seconds and deal the `damage` of a 20 mm flak shell. An airfield
- * tower is a shorter-ranged machine gun.
+ * rounds that fly at `speed` metres a second for `life` seconds and deal the `damage` of a 20 mm flak shell.
  */
 export const tower = { range: 200, interval: .5, damage: hits.cannon20.damage, explosive: true, speed: 100, life: 5 }
-export const airfieldTower = { range: 50, interval: 1.5, damage: hits.machineGun.damage, speed: 100, life: 5 }
 
 /**
  * A tower with a gun on its top, which fires at the nearest living one of `targets` within its range, at where it is

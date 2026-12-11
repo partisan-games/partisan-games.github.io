@@ -23,7 +23,9 @@ globalThis.fetch = async(url, ...rest) => {
   if (!address.startsWith('http://localhost/')) return fetchWeb(url, ...rest)
   return new Response(await readFile(decodeURI(address.slice('http://localhost/'.length).split('?')[0])))
 }
-THREE.TextureLoader.prototype.load = function(url, onLoad) {
+THREE.TextureLoader.prototype.load = function(name, onLoad) {
+  // a model's own picture is named from its folder, which the loader keeps in `path`
+  const url = this.path && !/^(blob:|\/|https?:)/.test(name) ? this.path + name : name
   const texture = new THREE.Texture({ width: 64, height: 64 })
   texture.userData.url = decodeURI(String(url).replace(/^\//, '')).replace(/\.jpg$/, '.webp')
   // a picture inside a model file is saved beside the poses

@@ -1,18 +1,22 @@
 import { BufferGeometry, Euler, Float32BufferAttribute, Matrix4, Mesh, MeshStandardMaterial, SRGBColorSpace,
-  NearestFilter, TextureLoader, Vector3 } from 'three'
+  NearestFilter, Raycaster, TextureLoader, Vector3 } from 'three'
 import { DecalGeometry } from 'three/examples/jsm/geometries/DecalGeometry.js'
 import { assets } from '/config.js'
 import places from '/data/markings.json' with { type: 'json' }
 
 /**
- * The markings a model wears as add-ons, apart from its pictures (AR-48): per model file and look, each a picture of
- * assets/images/markings laid onto a part, the mesh with that material, `at` its spot in the part's own space, facing out
- * along `normal`, its top along `up` (to the nose on a wing, up elsewhere), `width` by `height` big, read from outside.
- * It is cast straight along its normal, so it stretches where the part curves away: it goes where the part is flat.
+ * The markings a model wears as add-ons, apart from its pictures (AR-48): per model file and army, each a picture of
+ * assets/images/markings at `at` in the space of the model as its file holds it, facing out along `normal`, its top
+ * along `up` (to the nose on a wing, up elsewhere), `width` by `height` big, read from outside. It is laid onto the part
+ * under it, as its child, so a marking on a turret turns with it, and cast straight along its normal, so it stretches
+ * where the part curves away: it goes where the part is flat. A model wears its first army's when it is loaded.
  */
 
 // the name the catalogue's bare look hides markings by
 const NAME = 'Markings'
+/** Whether `object` is a marking laid by layMarkings. */
+export const isMarking = object => object.name === NAME
+
 // one material a marking, shared by every model that wears it, as a model's own are
 const materials = new Map()
 
@@ -45,14 +49,14 @@ function facing(geometry, normal) {
   return out
 }
 
-/** A marking's mesh, in its part's own space. */
+/** A marking's mesh, in the space of `part`, by its place there. */
 function laid(part, { at, normal, up, width, height }, material) {
-  const z = new Vector3(...normal).normalize()
-  const y = new Vector3(...up).projectOnPlane(z).normalize()
+  const z = normal.clone().normalize()
+  const y = up.clone().projectOnPlane(z).normalize()
   const x = new Vector3().crossVectors(y, z)
   const orientation = new Euler().setFromRotationMatrix(new Matrix4().makeBasis(x, y, z))
   const surface = facing(part.geometry, z)
-  const geometry = new DecalGeometry(new Mesh(surface), new Vector3(...at), orientation,
+  const geometry = new DecalGeometry(new Mesh(surface), at, orientation,
     new Vector3(width, height, Math.max(width, height) / 2))
   surface.dispose()
   const mesh = new Mesh(geometry, material)
@@ -60,21 +64,58 @@ function laid(part, { at, normal, up, width, height }, material) {
   return mesh
 }
 
-/** Whether `object` is a marking laid by layMarkings. */
-export const isMarking = object => object.name === NAME
+const ray = new Raycaster()
+
+/** The part of `root` under the place `place` of its space, and the place in that part's space; none over a gap. */
+function onPart(root, { at, normal, up, width, height }) {
+  const reach = Math.max(width, height)
+  const out = new Vector3(...normal).normalize()
+  ray.set(root.localToWorld(new Vector3(...at).addScaledVector(out, reach)), out.clone().transformDirection(root.matrixWorld).negate())
+  ray.far = 2 * reach * root.matrixWorld.getMaxScaleOnAxis()
+  const hit = ray.intersectObject(root, true).find(({ object }) => object.isMesh && !object.isSkinnedMesh && !isMarking(object))
+  if (!hit) return undefined
+  const part = hit.object
+  const toPart = part.matrixWorld.clone().invert().multiply(root.matrixWorld)
+  const scale = toPart.getMaxScaleOnAxis()
+  return { part, at: new Vector3(...at).applyMatrix4(toPart), normal: out.transformDirection(toPart),
+    up: new Vector3(...up).transformDirection(toPart), width: width * scale, height: height * scale }
+}
 
 /** The armies whose markings the model `file` (as config.assets.models names it) can wear. */
 export const armiesOf = file => Object.keys(places[file] ?? {})
 
-/** The markings of `army` laid on the parts of `mesh`, a model of `file`: the meshes laid, each a child of its part. */
+/** The model in `mesh` whose space the places are in: the one loadModel marked, or `mesh` itself. */
+function rootOf(mesh) {
+  let root = mesh
+  mesh.traverse(object => {
+    if (object.userData.markingsRoot && root === mesh) root = object
+  })
+  return root
+}
+
+/** The markings of `army` laid on the parts of `mesh`, a model of `file`, each marked as of that army: the meshes laid. */
 export function layMarkings(mesh, file, army) {
-  const parts = new Map()
-  // the first mesh of a material: a propeller cut from the airframe keeps the airframe's material
-  mesh.traverse(part => part.isMesh && part.name !== NAME && !parts.has(part.material.name) && parts.set(part.material.name, part))
-  return (places[file]?.[army] ?? []).filter(place => parts.has(place.part)).map(place => {
-    const part = parts.get(place.part)
-    const marking = laid(part, place, materialOf(place.mark))
-    part.add(marking)
+  const root = rootOf(mesh)
+  root.updateWorldMatrix(true, true)
+  return (places[file]?.[army] ?? []).map(place => [place, onPart(root, place)]).filter(([, on]) => on).map(([place, on]) => {
+    const marking = laid(on.part, on, materialOf(place.mark))
+    marking.userData.accessory = army
+    on.part.add(marking)
     return marking
   })
+}
+
+/** The markings `mesh` wears taken off, those of `army` laid instead. */
+export function wearMarkings(mesh, file, army) {
+  const worn = []
+  mesh.traverse(object => isMarking(object) && worn.push(object))
+  for (const marking of worn) marking.removeFromParent()
+  return layMarkings(mesh, file, army)
+}
+
+/** A model just loaded from `file`, its space kept as the places', wearing the markings of its own army, the first. */
+export function wearOwnMarkings(model, file) {
+  model.userData.markingsRoot = true
+  const [own] = armiesOf(file)
+  if (own) layMarkings(model, file, own)
 }

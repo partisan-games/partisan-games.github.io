@@ -31,7 +31,7 @@ Prikaz uporedi sa odgovarajućom uniformom i činom, bez korišćenja visokog of
    - **Naš pixel art.** Bez ove obrade crtež izgleda kao umanjen 3D snimak, mutan i bez oštrih crnih linija našeg stila. Freestyle crta crne linije od 1 px samo po obrisu, gde jedan deo tela prelazi preko drugog i gde se sreću dva materijala.
    - **Granice boja** unutar jedne slike (bluza i opasač, lice i kapa) dobijaju liniju posle, na tamnijem od dva susedna piksela čije se boje naglo razlikuju, bez usamljenih tačaka. Niži prag šara nabore tkanine, a linije po granicama delova i pregibima zauzimale su petinu vojnika i zatamnile ga.
    - **Ivica i paleta.** Ivica je tvrda, bez poluprovidnih piksela, sve slike jednog vojnika dele jednu paletu bez treperenja, a oko obrisa ide tamna linija od 1 px.
-   - **Svetlo.** Delovi nose boje svojih slika, bez sive boje materijala, pod ravnomernim svetlom i suncem iz three.js, prenetim u boju, bez Blenderovog senčenja i senki: svetlo 3D kataloga i siva boja materijala davali su vojnika mnogo tamnijeg od ostalog 2D arta.
+   - **Svetlo.** Delovi nose boje svojih slika, bez sive boje materijala, pod ravnomernim svetlom i suncem iz three.js, prenetim u boju, bez Blenderovog senčenja i senki: svetlo 3D kataloga i siva boja materijala davali su vojnika mnogo tamnijeg od ostalog 2D arta. Zato razlike svetline u paleti potiču od materijala, ne od senke: pomeranje tamnih boja ka hladnoj i svetlih ka toploj boji je prebojilo čizme u ljubičasto, a feldgrau u maslinasto.
    - **Temena** koja three.js deli po trouglu spajaju se pre crtanja, inače je svaka ivica granica i Freestyle crta crnu liniju oko svakog trougla.
    - **Usta cevi** u pikselima daje sam izvoz.
 

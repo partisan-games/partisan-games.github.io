@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { createPageElements } from './helpers/dom.js'
 import Vector from '/core/Vector.js'
 import { overlaps, isInside } from '/core/collision/rectangles.js'
-import { randomInt, findFarthestPoints, getRandomCoords } from '/core/utils.js'
+import { randomInt, findFarthestPoints, getRandomCoords, seeded, smoothstep } from '/core/utils.js'
 import Maze from '/core3d/mazes/Maze.js'
 import * as algorithms from '/core3d/mazes/algorithms.js'
 
@@ -53,6 +53,22 @@ test('nadjiNajdaljeTacke returns the two farthest points, left one first', () =>
   const points = [{ x: 5, y: 5 }, { x: 10, y: 0 }, { x: 0, y: 0 }, { x: 6, y: 4 }]
   assert.deepEqual(findFarthestPoints(points), [{ x: 0, y: 0 }, { x: 10, y: 0 }])
   assert.deepEqual(findFarthestPoints([{ x: 1, y: 1 }]), [])
+})
+
+test('seeded repeats its numbers from the same seed, so a level lies the same each game', () => {
+  const first = seeded(1944), again = seeded(1944), other = seeded(1943)
+  const numbers = Array.from({ length: 20 }, first)
+  assert.deepEqual(Array.from({ length: 20 }, again), numbers)
+  assert.notDeepEqual(Array.from({ length: 20 }, other), numbers)
+  assert.ok(numbers.every(n => n >= 0 && n < 1))
+  assert.equal(numbers[0], 0.9894698911812156, 'the levels laid out by it keep their layout')
+})
+
+test('smoothstep eases a share in and out and holds it within 0 and 1', () => {
+  assert.equal(smoothstep(-1), 0)
+  assert.equal(smoothstep(.5), .5)
+  assert.equal(smoothstep(2), 1)
+  assert.ok(smoothstep(.1) < .1 && smoothstep(.9) > .9)
 })
 
 test('getRandomCoords covers the grid inside the margin and respects n', () => {

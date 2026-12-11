@@ -12,7 +12,7 @@ on squares, without the corners that stuck out of its tracks, the T-26 its red s
 narrow-gauge locomotive its turquoise cab in the green of the museum's Proleterka, the
 BA-64 its snow, the wooden wagon weathered brown boards, and the detailed Panzer III a Dunkelgrau picture. The Kubelwagen and the Panzer III, painted anew from the exports, get the
 shade of their corners baked anew (scripts/fbx-bake-occlusion.py); the Panzer III then goes into a GLB
-(scripts/fbx-to-glb.py). It and the detailed Panzer III get their markings (scripts/glb-decals.py), as does the Panhard 178, which loses its French roundels for the German crosses.
+(scripts/fbx-to-glb.py). The Panhard 178 loses its French roundels, its German crosses being add-ons (data/markings.json).
 
 python -B scripts/paint-vehicles.py   (rewrites the vehicle models in place)
 """
@@ -604,7 +604,7 @@ def roundels(pixels):
 def panhard_without_roundels():
     """
     The Panhard 178 as the Germans used the ones they took: its French roundels painted over in the colours around
-    them, for its German crosses (scripts/glb-decals.py); from the picture as it came.
+    them, for its German crosses (data/markings.json); from the picture as it came.
     """
     gltf, binary = read_glb(open(PANHARD_178, 'rb').read())
     if not roundels(picture(gltf, binary, source(gltf, gltf['materials'][0]))).any():
@@ -988,12 +988,12 @@ if __name__ == '__main__':
     # the FBX painted from the files as they came lose the shade of their corners, which is baked anew
     if fbx:
         subprocess.run([sys.executable, '-B', 'scripts/fbx-bake-occlusion.py', *fbx], check=True)
-    # the Panzer III as a GLB, which the games load, so that it gets its markings below
+    # the Panzer III as a GLB, which the games load
     if PANZER_III in fbx:
         subprocess.run([sys.executable, '-B', 'scripts/fbx-to-glb.py', PANZER_III, PANZER_III_GLB], check=True)
         marked.append(PANZER_III_GLB)
-    # the GLB made anew from the files as they came get their markings, WebP pictures and Draco anew
+    # the GLB made anew from the files as they came get WebP pictures and Draco anew; their markings are add-ons
+    # (data/markings.json)
     if marked:
-        subprocess.run([sys.executable, '-B', 'scripts/glb-decals.py', *marked], check=True)
         subprocess.run([sys.executable, '-B', 'scripts/glb-textures-webp.py', *marked], check=True)
         subprocess.run(['node', 'scripts/glb-draco.mjs', *marked], check=True)

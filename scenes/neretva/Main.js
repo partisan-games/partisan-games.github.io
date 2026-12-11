@@ -1,4 +1,5 @@
 import { viewport } from '/core/io/canvas2d.js'
+import { seeded } from '/core/utils.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import { showCrosshair, hideCrosshair } from '/core/io/crosshair.js'
 import Scene2D from '/core/Scene2D.js'
@@ -46,15 +47,6 @@ const dug = { group: [2, 3], close: 1.15, apart: 1.8, bow: 24, rise: 8 }
 const armies = {
   nemci: { rises: { far: .02, near: .03 }, calm: 0, kind: 'trench' },
   cetnici: { rises: { far: .01, near: .015 }, calm: 3, kind: 'stones' },
-}
-
-/** A random number from 0 to 1 that repeats from its `seed`, so the trenches lie the same each game. */
-function seeded(seed) {
-  let state = seed
-  return () => {
-    state = Math.imul(1664525, state) + 1013904223 | 0
-    return (state >>> 0) / 4294967296
-  }
 }
 
 export default class NeretvaScene extends Scene2D {
