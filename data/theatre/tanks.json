@@ -199,7 +199,7 @@
       "armies": ["Nemci"],
       "whereWhen": "Aprilski rat, sa Panzerom IV oko 400 tenkova; kolona Grupe armija E 1944 ([foto](https://commons.wikimedia.org/wiki/File:Breakthrough_of_Army_Group_E_from_Greece.jpg))",
       "sources": "[Kraljevina](https://tanks-encyclopedia.com/ww2/yugoslavia/), [Commons](https://commons.wikimedia.org/wiki/File:Breakthrough_of_Army_Group_E_from_Greece.jpg)",
-      "models": ["3d/tenkovi/panzer-iii", "3d/tenkovi/panzer-iii-teski", "3d/tenkovi/panzer-iii-lowpoly", "3d/tenkovi/panzer-iii-ausf-e", "3d/tenkovi/panzer-iii-l", "3d/tenkovi/panzer-iii-n"],
+      "models": ["3d/tenkovi/panzer-iii", "3d/tenkovi/panzer-iii-teski", "3d/tenkovi/panzer-iii-lowpoly", "3d/tenkovi/panzer-iii-l", "3d/tenkovi/panzer-iii-n"],
       "statistics": ["panzer-iii", "panzer-iii-heavy"]
     },
     {

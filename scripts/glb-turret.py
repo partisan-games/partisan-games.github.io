@@ -133,12 +133,6 @@ TURRETS = {
         'turret': [{'z': (.42, None)}], 'gun nodes': ['Gun_Material_0'],
         'ring': .4, 'trunnion': (0, -.9, .55), 'elevation': (-5, 25),
     },
-    # the downloaded Panzer III E of many parts; its 3.7 cm KwK 36 lays as the later guns of the Panzer III
-    'assets/models/tank/panzer-iii-ausf-e/model.glb': {
-        'turret': [{'z': (.79, None), 'y': (-1.1, .45)}],
-        'gun': [{'y': (None, -.5), 'z': (.85, None)}],
-        'ring': .78, 'trunnion': (.05, -.45, .95), 'elevation': (-10, 20),
-    },
     # the downloaded Luchs, its turret, mantlet and guns parts of their own; the 2 cm KwK 38 lays from -9.5 to +20
     # degrees (Wikipedia, 2 cm KwK 30)
     'assets/models/tank/panzer-ii-luchs/model.glb': {

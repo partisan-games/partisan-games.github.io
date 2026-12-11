@@ -38,7 +38,7 @@ LINKS = {
     'sherman-us': 79, 'm4-sherman-lowpoly': 79,
     't-34-lowpoly': 72,
     'panzer-38t': 93,  # tanks-encyclopedia.com
-    'panzer-III-lowpoly': 93, 'panzer-III-ausf-e': 93, 'panzer-III-heavy': 93, 'panzer-III-detailed': 93,
+    'panzer-III-lowpoly': 93, 'panzer-III-heavy': 93, 'panzer-III-detailed': 93,
     'stug-iii': 93, 'stug-iii-g': 93,  # the Panzer III's track
     'su-85': 72,  # the T-34's track
     'isu-122': 86,
@@ -60,7 +60,6 @@ LINKS = {
 # outside, for tracks that are only a band
 TRACKS = {
     'panzer-III-lowpoly': {'across': (.7, 2), 'up': (-2, -.3)},
-    'panzer-III-ausf-e': {'across': (.55, 2), 'up': (-1, .3)},
     'panzer-ii-lowpoly': {'across': (1.45, 9), 'up': (-1, 1.5)},
     'panzer-iv-ausf-g': {'across': (.31, 9), 'up': (-1, .4)},
     'sherman-v': {'across': (.79, 9), 'up': (-1, .75)},

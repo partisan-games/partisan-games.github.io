@@ -14,7 +14,6 @@ Trajni spisak otvorenih poslova i ideja, bez istorije: urađena stavka se briše
 | # | ID | Igra | Posao | Ko | Status |
 |---|---|---|---|---|---|
 | 1 | [IG-42](#ig-42) | Bihać Republic | Avantura: igrač traži zasedanje AVNOJ-a, usput sreće Tita, završava u rekonstruisanoj dvorani | Claude | 🔄 In progress |
-| 2 | [IG-44](#ig-44) | Vožnja za Split | Put na tlu i prohodan teren, kraška priroda, neprijatelji i pucanje | Claude | 📋 TODO |
 
 Redosled: prvo ono od čega drugo zavisi ili što menja iste fajlove, da se svaki fajl obradi jednim prolazom; zatim, među nezavisnim, ono što donosi više za manje rada. Olakšani modeli idu pre sabijanja i učitavanja po potrebi, lica pre raspodele po nivoima, a bot na kraju, kad su igre gotove. Stavka koja čeka vlasnika ne zaustavlja ostale. Odloženo ide na dno spiska (vlasnik).
 
@@ -48,13 +47,6 @@ Lanac likova, Tito i dvorana su u igri ([pravila](../scenes/bihac/README.md#prav
 
 - [ ] Claude: tekstovi Bihaća u [texts.js](../scenes/texts.js) (izveštaj, uvod, replike, natpisi, parola u dvorani, pobeda) ostaju privremeno (vlasnik), do konačnih.
 - [ ] Codex: za zidove dvorane veliki portreti Staljina, Čerčila i Ruzvelta i zastave SSSR-a, Velike Britanije i SAD iz 1942, kako ih beleži Dedijer ([istorija](../scenes/bihac/README.md#bihać-novembar-1942)); Claude ih zatim kači u [hall.js](../scenes/bihac/hall.js).
-
-<a id="ig-44"></a>
-### IG-44 · Vožnja za Split
-
-Igra među ratnim igrama na naslovnoj ([scena](../scenes/dalmatia/)), posle Rajlovca: partizan bira oteta oklopna kola (Sd.Kfz. 222, 231, 233 ili Panhard 178) i vozi preko krasa da upozori drugove u Splitu pre isteka vremena ([README](../scenes/dalmatia/README.md)).
-
-- [ ] Prva vožnja sa topovima u pregledaču, kad je vlasnik odobri: scena se ne pokreće u unit testovima.
 
 ## Ideje za kasnije
 

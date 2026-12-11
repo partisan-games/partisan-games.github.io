@@ -49,6 +49,10 @@ const gunSolid = { x: 1.6, y: 1.3, z: 4 }
  */
 const fight = { blast: 3, runOver: { near: 2, speed: 5 }, coverHeight: .8 }
 
+/** The ground kept clear round a gun and on its way to its `front` on the road, so that it sees the road. */
+const gunField = ({ x, z, front }) => [0, .25, .5, .75].map(share =>
+  [x + (front.x - x) * share, z + (front.z - z) * share, 6])
+
 export default class DriveToSplitScene extends Scene3D {
   constructor() {
     super({
@@ -125,10 +129,10 @@ export default class DriveToSplitScene extends Scene3D {
     this.session.scope.add(() => this.convoy.end())
 
     // the war's traces, walls and growth keep off the landmarks, the ramps, the start, the staff house and the Germans'
-    // posts, walls and growth off the traces too, growth off the road
+    // posts and guns and the guns' view of the road, walls and growth off the traces too, growth off the road
     const kept = [...landmarks.map(({ x, z }) => [x, z, 9]), ...rampPlaces.map(({ at }) => [at.x, at.z, 10]),
       [start.x, start.z, 12], [behind.x, behind.z, 16], ...posts.map(({ x, z }) => [x, z, 5]),
-      ...gunPlaces.map(({ x, z }) => [x, z, 6])]
+      ...gunPlaces.flatMap(gunField)]
     const war = layWarTraces({ curve, groundAt, physics: this.physics, clear: kept })
     kept.push(...war.taken)
     this.addMesh(...war.patches)

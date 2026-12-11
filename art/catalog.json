@@ -4621,13 +4621,6 @@
        "folders": []
       },
       {
-       "name": "panzer-III-ausf-e",
-       "files": [
-        ["model.glb",0.0]
-       ],
-       "folders": []
-      },
-      {
        "name": "panzer-III-detailed",
        "files": [
         ["model.glb",0.3]

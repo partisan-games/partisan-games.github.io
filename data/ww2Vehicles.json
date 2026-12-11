@@ -202,17 +202,6 @@
     "muzzle": [0.009, 2.076, -4.177],
     "sizeNote": "model je duži i širi nego što visina daje: stvarna dužina i širina"
   },
-  "panzer-iii-ausf-e": {
-    "name": "Panzer III Ausf. E",
-    "physicalModel": "panzer-iii",
-    "kind": "mediumTank",
-    "paint": "dunkelgrau",
-    "shell": "shell37",
-    "file": "tank/panzer-III-ausf-e/model.glb",
-    "size": 2.44,
-    "noseDeg": 180,
-    "muzzle": [-0.078, 1.849, -2.156]
-  },
   "t-34-lowpoly": {
     "name": "T-34 lowpoly",
     "physicalModel": "t-34",
