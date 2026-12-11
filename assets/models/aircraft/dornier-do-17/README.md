@@ -12,4 +12,4 @@ Oznake nisu u slikama modela nego su dodaci ([AR-48](../../../../docs/PLAN.md#ar
 Materijal ([paint-vehicles.py](../../../../scripts/paint-vehicles.py), vlasnik): slike su bez sive koju je izvoz stavljao preko njih, delovi su mat, a bez teksture je trup sa krilima, motorima i repom u zelenoj RLM 70/71 iz njegovih slika, a ostali delovi (gume, elise, kapice elisa, okviri stakla, sitni delovi) u srednjoj boji svoje slike. Senke u uglovima daje [glb-bake-occlusion.py](../../../../scripts/glb-bake-occlusion.py), elise (`Cylinder63`, `Cylinder51`) zasebno.
 
 
-[art-source/model.glb](art-source/model.glb) je model sa očišćenim slikama, bez oznaka; [model.glb](model.glb) iz njega pravi [skript](../../../../scripts/pixel-aircraft.py), sa pixel artom upisanim umesto slika, oštrih piksela. Drugog izgleda nema (vlasnik).
+[art-source/model.glb](art-source/model.glb) je model sa očišćenim slikama, bez oznaka; [model.glb](model.glb) iz njega pravi [skript](../../../../scripts/pixel-models.py), sa pixel artom upisanim umesto slika, oštrih piksela. Drugog izgleda nema (vlasnik).

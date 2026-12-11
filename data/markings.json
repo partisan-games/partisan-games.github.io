@@ -684,5 +684,95 @@
     "height": 27
    }
   ]
+ },
+ "vehicle/truck/opel-blitz/model.glb": {
+  "wehrmacht": [
+   {
+    "mark": "cross",
+    "part": "OpelBlitzHull.001",
+    "at": [
+     0.678,
+     -0.756,
+     -0.135
+    ],
+    "normal": [
+     0.99,
+     -0.13,
+     -0.02
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ],
+    "width": 0.34,
+    "height": 0.34
+   },
+   {
+    "mark": "cross",
+    "part": "OpelBlitzHull.001",
+    "at": [
+     -0.761,
+     -0.756,
+     -0.135
+    ],
+    "normal": [
+     -0.99,
+     -0.13,
+     -0.02
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ],
+    "width": 0.34,
+    "height": 0.34
+   }
+  ],
+  "partisans": [
+   {
+    "mark": "red-star",
+    "part": "OpelBlitzHull.001",
+    "at": [
+     0.678,
+     -0.756,
+     -0.135
+    ],
+    "normal": [
+     0.99,
+     -0.13,
+     -0.02
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ],
+    "width": 0.34,
+    "height": 0.34
+   },
+   {
+    "mark": "red-star",
+    "part": "OpelBlitzHull.001",
+    "at": [
+     -0.761,
+     -0.756,
+     -0.135
+    ],
+    "normal": [
+     -0.99,
+     -0.13,
+     -0.02
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ],
+    "width": 0.34,
+    "height": 0.34
+   }
+  ]
  }
 }

@@ -1,11 +1,11 @@
 import { MathUtils } from 'three'
 import { loadedModel, requestModel } from '/core3d/assets/models.js'
 
-/** Original exterior kit in metres; no automatic fitting or rescaling of its connection points. */
+/** Original exterior kit in metres, its atlas pixel art (AR-51); no automatic fitting or rescaling of its connection points. */
 export const campModels = Object.fromEntries([
   'storehouse', 'fence-straight', 'fence-corner', 'fence-terminal', 'gate', 'timber-screen', 'watchtower',
 ].map(kind => [kind, { file: `building/crveni-krst/${kind}.glb`, scale: 1, receiveShadow: true,
-  castShadow: !kind.startsWith('fence') && kind !== 'gate' }]))
+  castShadow: !kind.startsWith('fence') && kind !== 'gate', pixelated: true }]))
 
 export const models = Object.values(campModels)
 

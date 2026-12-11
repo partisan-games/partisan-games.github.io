@@ -12,8 +12,8 @@ Senke u uglovima su upečene ([skript](../../../../scripts/glb-bake-occlusion.py
 
 Elise su uz vlasnikovo odobrenje [decimirane](../../../../scripts/glb-decimate.py) same (`--only`, `--keep 0 --shading 3 --tolerance .01`, slika najviše .03), sa 512 na 270 trouglova; model sada ima 8.190.
 
-Četiri krsta sa slike (po jedan na bokovima trupa i na stranama repa) izbrisana su, a slika je popunjena okolnom kamuflažom; sada su dodaci ([oznake](../../../../data/markings.json), [core3d/markings.js](../../../../core3d/markings.js)) na istim mestima i iste veličine, pa pixel art ([skript](../../../../scripts/pixel-aircraft.py), `storch`) ne nosi oznake.
+Četiri krsta sa slike (po jedan na bokovima trupa i na stranama repa) izbrisana su, a slika je popunjena okolnom kamuflažom; sada su dodaci ([oznake](../../../../data/markings.json), [core3d/markings.js](../../../../core3d/markings.js)) na istim mestima i iste veličine, pa pixel art ([skript](../../../../scripts/pixel-models.py), `storch`) ne nosi oznake.
 
-[art-source/model.glb](art-source/model.glb) je model sa očišćenim slikama, bez oznaka; [model.glb](model.glb) iz njega pravi [skript](../../../../scripts/pixel-aircraft.py), sa pixel artom upisanim umesto slika, oštrih piksela. Drugog izgleda nema (vlasnik).
+[art-source/model.glb](art-source/model.glb) je model sa očišćenim slikama, bez oznaka; [model.glb](model.glb) iz njega pravi [skript](../../../../scripts/pixel-models.py), sa pixel artom upisanim umesto slika, oštrih piksela. Drugog izgleda nema (vlasnik).
 
 Točkovi (gume, glavčine i repni točak, 788 trouglova) izdvojeni su iz materijala trupa u materijal `tyre`, kopiju sa istom slikom, pa su bez slike crni ([boje bez slike](../../../../scripts/paint-vehicles.py), vlasnik).

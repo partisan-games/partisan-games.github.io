@@ -6,8 +6,8 @@ import { playerControls } from '../playerControls.js'
 import * as flyingFortressModule from '/core3d/aircraft/derived/FlyingFortress.js'
 import * as liberatorModule from '/core3d/aircraft/derived/Liberator.js'
 import * as mitchellModule from '/core3d/aircraft/derived/Mitchell.js'
-import { armiesOf, layMarkings } from '/core3d/markings.js'
-import { accessory, wearAccessory } from '/core3d/actor/characters/accessories.js'
+import { markingsOf } from '../markingAddOns.js'
+import { wearAccessory } from '/core3d/actor/characters/accessories.js'
 import * as spitfireModule from '/core3d/aircraft/derived/Spitfire.js'
 import * as messerschmittModule from '/core3d/aircraft/derived/Messerschmitt.js'
 import { inCatalog } from '../outOfWar.js'
@@ -189,12 +189,6 @@ const gunTower = model => async stage => {
  * The bombers of the pool, the dive and fast ones too, and the transport, which the catalogue compares with bombers, not
  * fighters.
  */
-/** The names the catalogue gives the markings of each army, as add-ons. */
-const armyNames = { luftwaffe: 'Nemačke oznake', ndh: 'Oznake NDH', partisans: 'Partizanske oznake' }
-
-/** The markings of each army a model of `file` can wear, as the add-ons of its story; it wears the first, its own. */
-const markingsOf = file => armiesOf(file).length ? { accessories: armiesOf(file).map(army =>
-  accessory(army, armyNames[army], [], mesh => layMarkings(mesh, file, army), 'markings')) } : {}
 
 const pooledBombers = new Set(['ju-88', 'b-25-lowpoly', 'he-111', 'he-111-b', 'ju-87-lowpoly', 'he-70', 'do-17', 'c-47'])
 

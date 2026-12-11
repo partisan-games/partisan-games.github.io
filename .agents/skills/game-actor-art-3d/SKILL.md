@@ -21,6 +21,17 @@ Kad precrtavaš generičke vojnike, napravi novu varijaciju sa prepoznatljivo dr
 2. Referenci iz 2D arta daj ulogu likovnog uzora, a postojećoj UV mapi ulogu tehničkog rasporeda. Nacrtaj nove bojene površine i detalje u čitljivim grupama oštrih piksela. Za raster koristi imagegen ako zadatak traži generisanje ili precrtavanje. Čuvaj traženi identitet, osnovne materijale, oznake i oblik. Za jednobojan materijal ostavi jednobojnu teksturu kad je tako dogovoreno, pa neka volumen daje svetlo scene.
 3. Poravnaj novi crtež sa stvarnim UV koordinatama. Za pomerena ostrva koristi uparene tačke kao u [pripremi Kočinih tekstura](../../../scripts/prepare-sutjeska-pixel-art.py). Za oznaku koja prelazi UV šav proveri veličinu i položaj na samom modelu. Za lokalnu doradu izmeni samo pripadajuću mapu ili njenu masku. Postojeće mere, geometrija, UV koordinate, kostur i animacije vode prikaz i posle precrtavanja. Sačuvaj izvornik, poreklo i ponovljivu pripremu.
 
+## Pixel art od postojećih slika
+
+Bez generatora slika pixel art je postojeća slika prepolovljena i obojena sa nekoliko svojih boja, bez ditheringa, sa oštrim pikselima:
+
+- Slike u GLB-u: dodaj model u `SUBJECTS` [pixel-models.py](../../../scripts/pixel-models.py); original ide u `art-source/`, a posle pokreni `set_bare_colours` iz [paint-vehicles.py](../../../scripts/paint-vehicles.py), jer upisuje u isti `model.glb`.
+- Zajednička tekstura (`assets/images/textures`) ide u `pixel-art/` pod istom putanjom, a slika uz FBX/OBJ zamenjuje se na mestu, sa originalom u `art-source/` ([pixel-textures.py](../../../scripts/pixel-textures.py)). Model tada dobija `pixelated: true`, inače je crta razmazano.
+- Pixel art je podrazumevan i u igrama, a original ostaje druga varijacija, „Osnovna” (vlasnik): oba skripta upisuju par pixel art → original u [pixelArt.json](../../../data/pixelArt.json), a katalog po njemu nudi dugmad „Pixel art” i „Osnovna” ([pixelArt.js](../../../catalog/pixelArt.js)). Model iz `WEAR_ORIGINAL` (npr. Proleterka) nosi original, a pixel art ide u `pixel-art/` pored njega. Original se zato nikad ne briše iz `art-source/`.
+- Providnost (lišće, ograde) se čuva kao cela ili nikakva; piksel pokriven bar četvrtinom ostaje, inače se tanke grane prorede.
+- Slika-paleta od par ravnih boja i slike od 32 px nemaju šta da se precrtaju.
+- Posle izmene pregledaj stare i nove slike jednu pored druge: mediancut ume da stopi bliske boje kamuflaže, pa slika te traži više boja.
+
 ## Oznake odvojene od teksture
 
 Oznake vojske naslikane u teksturi vozila ili aviona (krst, zvezda, šahovnica, kukasti krst) odvoji pre pixel arta, pa jedan pixel art služi svakoj vojsci:
@@ -28,7 +39,7 @@ Oznake vojske naslikane u teksturi vozila ili aviona (krst, zvezda, šahovnica, 
 1. Nađi oznake na slici i preko UV mape izračunaj gde su na modelu: mesto, normalu, pravac nagore i veličinu u prostoru dela. Dodaci prenose tačno one oznake koje je slika imala, na istim mestima i iste veličine; ne dodaju se oznake ni vojske koje slika nije imala, osim po vlasnikovom nalogu.
 2. Izbriši ih iz slike: maska samo piksela oznake, popuna okolnom kamuflažom razlivanjem sa ivica, bez crne pozadine između ostrva i sivih šavova. Najbliži piksel ostavlja vidljive tragove; uporedi uvećan isečak pre i posle.
 3. Mesta upiši u [markings.json](../../../data/markings.json); [markings.js](../../../core3d/markings.js) ih lepi kao `DecalGeometry`, dete dela. Slike oznaka su pixel art od 32 piksela sa oštrim pikselima ([marking-pictures.py](../../../scripts/marking-pictures.py)); 16 je pregrubo, a 64 ne donosi vidljivu razliku.
-4. Očišćeni model sačuvaj kao `art-source/model.glb`, a pixel art iz njega upiši u sam `model.glb`, umesto starih slika, sa oštrim pikselima ([pixel-aircraft.py](../../../scripts/pixel-aircraft.py)); stara slika i posebno učitavanje tada ne trebaju. U katalogu su oznake „Dodaci”, a padajući meni piše „Oznake”.
+4. Očišćeni model sačuvaj kao `art-source/model.glb`, a pixel art iz njega upiši u sam `model.glb`, umesto starih slika, sa oštrim pikselima ([pixel-models.py](../../../scripts/pixel-models.py)); stara slika i posebno učitavanje tada ne trebaju. U katalogu su oznake „Dodaci”, a padajući meni piše „Oznake”.
 5. Proveri u katalogu oznake sa obe strane, a asimetrične (zvezda) i sa vrha i dna, iz ugla koji ne vara: dugačka traka pokazuje pravac pouzdanije od zvezde viđene ukoso.
 
 ## Optimizacija modela

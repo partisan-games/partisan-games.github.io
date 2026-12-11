@@ -42,7 +42,7 @@ export const stopsAt = (kind, height) => {
 const stone = {}
 function stoneOf(kind) {
   stone[kind] ??= kind === 'wall' ? stoneWallMaterial()
-    : rockMaterial(Object.assign(createTexture({ file: 'terrain/rocks.jpg', repeat: 1 }), { colorSpace: THREE.SRGBColorSpace }))
+    : rockMaterial(Object.assign(createTexture({ file: 'pixel-art/terrain/rocks.webp', repeat: 1 }), { colorSpace: THREE.SRGBColorSpace }))
   return stone[kind]
 }
 

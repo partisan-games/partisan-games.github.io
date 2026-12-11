@@ -3,6 +3,7 @@ import { loadedModel } from '/core3d/assets/models.js'
 import wreckFire from '/core3d/actor/characters/wreckFire.js'
 import { paintVehicleCondition } from '/core3d/actor/derived/tankCondition.js'
 import wheelMotion from '/core3d/actor/derived/wheelMotion.js'
+import { isMarking } from '/core3d/markings.js'
 
 const armyWindows = 'ArmyTruck_Window_ArmyTruck_Glass_0'
 const glass = new MeshPhongMaterial({ color: 0x465d60, transparent: true, opacity: .38,
@@ -44,8 +45,9 @@ function truckWheels(mesh, names) {
 export const warDebris = {
   // its size, more than its real height, gives it its real length and width
   truck: { name: 'Opel Blitz', model: { file: 'vehicle/truck/opel-blitz/model.glb', size: 2.802, angle: Math.PI, fitVisible: true } },
-  'henschel-33': { name: 'Henschel 33', model: { file: 'vehicle/truck/henschel-33/model.fbx', size: 3, fitVisible: true } },
-  barrel: { name: 'Bure', model: { file: 'item/barrel/model.fbx', size: .9, fitVisible: true } },
+  'henschel-33': { name: 'Henschel 33', model: { file: 'vehicle/truck/henschel-33/model.fbx', size: 3, fitVisible: true,
+    pixelated: true } },
+  barrel: { name: 'Bure', model: { file: 'item/barrel/model.fbx', size: .9, fitVisible: true, pixelated: true } },
   'ammunition-box': { name: 'Sanduk municije', model: { file: 'item/ammunition-box/model.glb', size: .4, fitVisible: true } },
   // the Italian armoured car of the Great War, still with Italian units in Yugoslavia in 1941-1943
   'lancia-1zm': { name: 'Lancia 1ZM', game: 'Zajednička biblioteka',
@@ -108,6 +110,10 @@ export class TruckDebris extends WarDebris {
     this.paint?.update()
     const windows = this.mesh.getObjectByName(armyWindows)
     if (windows) windows.visible = false
+    // the paint of its markings burns with the rest
+    this.mesh.traverse(object => {
+      if (isMarking(object)) object.visible = false
+    })
     if (state === 'wreck' && this.wreckFlames) {
       this.wreckFlames.dispose()
       this.wreckFlames = undefined

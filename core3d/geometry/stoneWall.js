@@ -1,14 +1,20 @@
-import { BoxGeometry, Mesh, MeshStandardMaterial, RepeatWrapping, SRGBColorSpace, TextureLoader } from 'three'
+import { BoxGeometry, Mesh, MeshStandardMaterial, NearestFilter, NearestMipmapLinearFilter, RepeatWrapping, SRGBColorSpace,
+  TextureLoader } from 'three'
 import { assets } from '/config.js'
 
-/** The old mortared stone wall: its picture shows `tile` metres of wall, and its worn top dips and rises by `wear`. */
-export const stoneWall = { picture: 'walls/stone-wall.jpg', tile: 2.5, wear: .08 }
+/**
+ * The old mortared stone wall: its picture, pixel art (AR-51), shows `tile` metres of wall, and its worn top dips and
+ * rises by `wear`.
+ */
+export const stoneWall = { picture: 'pixel-art/walls/stone-wall.webp', tile: 2.5, wear: .08 }
 
 /** The stone the walls are built of; the scene that shows them frees it when it ends. */
 export function stoneWallMaterial() {
   const map = new TextureLoader().load(assets.textures + stoneWall.picture)
   map.colorSpace = SRGBColorSpace
   map.wrapS = map.wrapT = RepeatWrapping
+  map.magFilter = NearestFilter
+  map.minFilter = NearestMipmapLinearFilter
   return new MeshStandardMaterial({ map, roughness: 1 })
 }
 

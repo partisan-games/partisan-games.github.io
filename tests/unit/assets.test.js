@@ -171,3 +171,26 @@ test('a model given a texture of its own is still drawn from both sides when ask
   assert.ok(material.map, 'its own texture')
   assert.equal(material.side, THREE.DoubleSide)
 })
+
+test('a pixel-art texture of a model, given or its own, is drawn by the nearest pixel, its pixels sharp', async t => {
+  const loaders = await import('/core3d/loaders.js')
+  const { FBXLoader } = await import('three/examples/jsm/loaders/FBXLoader.js')
+  const THREE = await import('three')
+  t.mock.method(FBXLoader.prototype, 'loadAsync', async() => {
+    const group = new THREE.Group()
+    group.add(new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshPhongMaterial({ map: new THREE.Texture() })))
+    return group
+  })
+  t.mock.method(THREE.TextureLoader.prototype, 'loadAsync', async() => new THREE.Texture())
+  const mapOf = async(pixelated, texture) => {
+    let map
+    const model = await loaders.loadFbx({ file: 'building/monument/m.fbx', texture, pixelated })
+    model.traverse(part => {
+      if (part.isMesh) ({ map } = part.material)
+    })
+    return map
+  }
+  assert.equal((await mapOf(true, 'pixel-art/terrain/beton.webp')).magFilter, THREE.NearestFilter)
+  assert.equal((await mapOf(true)).magFilter, THREE.NearestFilter, 'its own picture')
+  assert.equal((await mapOf(false, 'terrain/beton.gif')).magFilter, THREE.LinearFilter)
+})

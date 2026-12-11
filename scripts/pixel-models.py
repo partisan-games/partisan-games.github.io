@@ -1,0 +1,217 @@
+"""A model's pixel art, made from its own pictures and put in its model (AR-51): the colour picture of each named
+material of art-source/model.glb, its pictures without markings, is redrawn and takes the place of the old one in
+model.glb, drawn sharp. Markings are add-ons (core3d/markings.js), not in its pictures, so one pixel art serves every
+army; a model without art-source/ gets one, a copy of its model.glb as it was. A model named by its file, not its
+folder, keeps its source in art-source/ beside it, under its own name. A picture's transparency, as of leaves, is cut
+with it and kept whole or none, so the edge of a leaf stays sharp too.
+
+The picture is cut to half its side, sharpened so its edges stay crisp after the cut, and painted in a few colours of
+its own, without dithering. A median cut of the whole picture greys its small warm parts, as a wooden propeller, so WARM
+of the colours are cut from the warm pixels alone, and the light grey of its whites is painted WHITE; both only for a plane,
+as the light metal of a hangar is no white. A filter that
+wipes the photo's grime smears its panels and frames too (owner), so none is.
+
+python -B scripts/pixel-models.py do-17|storch|arched-hangar|...   (then set_bare_colours of paint-vehicles.py, which writes into model.glb)
+"""
+import io
+import shutil
+import json
+import struct
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageEnhance, ImageFilter
+
+ASSETS = Path(__file__).resolve().parents[1] / 'assets'
+MODELS = ASSETS / 'models'
+PIXEL_ART = ASSETS.parent / 'data/pixelArt.json'
+# each model: its folder, per material the name of its picture and how many colours it takes, and whether it is a plane
+# models that wear their original by default, the pixel art in pixel-art/ beside it (owner)
+WEAR_ORIGINAL = {'proleterka'}
+SUBJECTS = {
+    # the big pictures of the airframe take more colours than the small parts; a white speck's two pixels stay its own
+    'do-17': ('aircraft/dornier-do-17', {
+        'fuz-FACES': ('fuselage', 16), 'kr20-FACES': ('wing-left', 16), 'kr21-FACES': ('wing-right', 16),
+        'Object16-FACES': ('fin-left', 12), 'Object01-FACES': ('fin-right', 12), 'Cylinder55-FACES': ('engine-left', 12),
+        'Cylinder62-FACES': ('engine-right', 12), 'Cylinder02-FACES': ('cowling', 10), 'Cylinder64-FACES': ('nacelle', 10),
+        'Torus10-FACES': ('tyre', 6), 'Cylinder37-FACES': ('gear', 8), 'Object09-FACES': ('tailplane', 8),
+        'Object10-FACES': ('elevator', 8), 'Object11-FACES': ('rudder', 8), 'Line26-FACES': ('frame', 8),
+        'Cylinder51-FACES': ('propeller', 6), 'Cylinder08-FACES': ('spinner', 6), 'Line06-FACES': ('gun', 6),
+        'Cylinder56-FACES': ('spinner-tip', 4), 'Sphere02-FACES': ('glazing', 6), 'Box01-FACES_0': ('box', 6),
+    }, True),
+    'storch': ('aircraft/fieseler-fi-156-storch', {'ger_aricraft_recon_Fi156_M': ('airframe', 16), 'tyre': ('airframe', 16)},
+               True),
+    # no markings in its pictures; the outside's picture is one for the airframe and the engines
+    'ju-52': ('aircraft/ju52', {'aileron1#base.mtl.001': ('outside', 28), 'engine1_2#base.mtl.001': ('outside', 28),
+                                'detail1#detail1.mtl.001': ('cabin', 10), 'detail2#detail2.mtl.001': ('detail', 10)}, True),
+    'arched-hangar': ('building/airfield/arched-hangar', {'n_metal_0': ('roof', 12), 's_metal_0': ('wall', 12)}, False),
+    't2-hangar': ('building/airfield/t2-hangar', {'hangar': ('hangar', 12)}, False),
+    'field-shelter': ('building/airfield/field-shelter', {'hangarAlbedo': ('shelter', 10)}, False),
+    'jerry-can': ('building/airfield/jerry-can', {'Material.002': ('can', 8)}, False),
+    # one atlas for all six of the engine's materials, its name painted on its sides
+    'proleterka': ('vehicle/train/proleterka', {m: ('atlas', 16) for m in ('green', 'black', 'smokebox', 'red', 'steel', 'glass')},
+                   False),
+    'narrow-boxcar': ('vehicle/train/narrow-boxcar', {'Walls': ('walls', 10)}, False),
+    'narrow-flatcar': ('vehicle/train/narrow-flatcar', {'veh_vagoni_cpm_diff.tga': ('atlas', 14)}, False),
+    # the small wheels and rods of a locomotive smear at half the side (owner), so its picture keeps its whole side
+    'br50': ('vehicle/train/br50', {'Texture': ('atlas', 20, 1)}, False),
+    'boxcar': ('vehicle/train/boxcar', {'mat_1-train_box.jpg': ('atlas', 12), 'mat_0-train_box.jpg': ('atlas', 12)}, False),
+    'old-boxcar': ('vehicle/train/old-boxcar', {'boxcar_lo': ('atlas', 12)}, False),
+    'narrow-track': ('railway/narrow-track', {'Wood': ('wood', 8), 'Metal': ('metal', 8)}, False),
+    'track-sparse': ('railway/track-sparse', {'Material_1': ('track', 10)}, False),
+    'bridge': ('railway/bridge', {'23f3b5db-daa9-40fd-b8d5-4390b2ec83a6': ('bridge', 14)}, False),
+    'trestle-bridge': ('building/rural/trestle-bridge', {'path': ('wood', 10)}, False),
+    'water-tower': ('building/rural/water-tower', {'RL_Water_Tower': ('tower', 12)}, False),
+    'flakvierling-38': ('weapon/cannon/flakvierling-38', {'VT_Flak38_gun': ('gun', 8), 'VT_Flak38_panel': ('panel', 8),
+                                                         'VT_Flak38_base': ('base', 8), 'VT_Flak38_seat': ('seat', 6)}, False),
+    'tower-lowpoly': ('building/tower/lowpoly', {'guard_tower': ('tower', 20)}, False),
+    'drvar-church': ('building/drvar-church/church.glb', {'stone': ('stone', 12), 'foundation': ('stone', 12), 'trim': ('stone', 12)},
+                     False),
+    # sharpening split its plaster into hard patches (owner), so the fragment keeps its own soft shades
+    # its door crosses are add-ons (data/markings.json), erased from art-source/
+    'opel-blitz': ('vehicle/truck/opel-blitz', {'OpelBlitzHull.001': ('hull', 16), 'OpelBlitzSuspension.001': ('suspension', 10)},
+                   False),
+    'wall-fragment': ('building/ruins/wall-fragment.glb', {'lambert7SG': ('wall', 20, 2, True)}, False),
+    'wall-breach': ('building/ruins/wall-breach.glb', {'lambert7SG': ('wall', 12)}, False),
+    'drvar-stone-house': ('building/ruins/drvar-stone-house.glb', {
+        'Rough limestone': ('stone', 12), 'Smoke stained stone': ('stone', 12), 'Scorched stone': ('stone', 12),
+        'Damaged clay tiles': ('tiles', 12)}, False),
+    # its pictures under 64 px stay
+    'milutin': ('building/monument/milutin.glb', {f'Material_{i}': ('monument', 12) for i in (2, 6, 7, 8, 10, 12)}, False),
+    'barricade-sandbags': ('props/barricade-sandbags', {'material_0': ('sandbags', 10)}, False),
+    # the log pile's picture is a palette of a few flat colours, nothing to redraw
+    'mossy-stump': ('building/rural/mossy-stump', {'Default': ('stump', 10)}, False),
+    'fence-corner': ('building/rural/fence-corner', {'WoodLog_Plank': ('wood', 10)}, False),
+    'haystack': ('building/rural/haystack', {'haystack': ('hay', 10), 'Support': ('support', 10)}, False),
+    'metal-roof-barn': ('building/rural/metal-roof-barn', {'Roof_Material': ('roof', 12), 'Wall_Wood_Materrial': ('wall', 12),
+                                                           'Barn_Door_Material': ('door', 10), 'Wooden_Floor': ('floor', 10)}, False),
+    'sandbags': ('props/sandbags/sandbags.glb', {'sandbags': ('sandbags', 10)}, False),
+    'ammunition-box': ('item/ammunition-box', {'002-latches_removed': ('latches', 8), '001-1': ('box', 8)}, False),
+    'linden': ('nature/trees/linden.glb', {'Material': ('tree', 12)}, False),
+    'oak': ('nature/trees/oak.glb', {'oakblaetter': ('leaves', 10), 'oakstamm': ('bark', 10)}, False),
+    'burnt-oak': ('nature/trees/burnt-oak.glb', {'oakstamm2': ('bark', 10)}, False),
+    'broadleaf': ('nature/trees/broadleaf', {'tree2': ('tree', 12)}, False),
+    'young-broadleaf': ('nature/trees/young-broadleaf', {'tree3': ('tree', 12)}, False),
+    'willow-15': ('nature/trees/willow-15', {'Weeping_Willow_Bark_Mat': ('bark', 14), 'Weeping_Willow_Leaf_Fall_Mat': ('leaves', 10),
+                                             'Weeping_Willow_Branches_Mat': ('branches', 8)}, False),
+}
+
+WARM = 2
+# a pixel is warm when its red is this far over its blue, of 255
+WARMTH = 25
+# a pixel is white when none of its channels is darker than LIGHT
+LIGHT, WHITE = 150, (236, 232, 220)
+
+
+def read(path):
+    data = path.read_bytes()
+    length = struct.unpack('<I', data[12:16])[0]
+    return json.loads(data[20:20 + length]), data[28 + length:]
+
+
+def write(path, gltf, binary):
+    text = json.dumps(gltf, separators=(',', ':')).encode()
+    text += b' ' * (-len(text) % 4)
+    binary += b'\0' * (-len(binary) % 4)
+    path.write_bytes(struct.pack('<III', 0x46546C67, 2, 28 + len(text) + len(binary))
+                     + struct.pack('<I', len(text)) + b'JSON' + text + struct.pack('<I', len(binary)) + b'BIN\0' + binary)
+
+
+def source_of(gltf, texture):
+    texture = gltf['textures'][texture]
+    return texture.get('extensions', {}).get('EXT_texture_webp', {}).get('source', texture.get('source'))
+
+
+def pixel_art(data, colours, cut_by=2, gentle=False, plane=False):
+    """The picture at 1/`cut_by` of its side, sharpened (unless `gentle`) and painted in `colours`; a plane's WARM of them its warm parts', and its
+    whites WHITE."""
+    picture = Image.open(io.BytesIO(data))
+    alpha = picture.getchannel('A') if 'A' in picture.getbands() else None
+    picture = picture.convert('RGB')
+    cut = picture.resize((picture.width // cut_by, picture.height // cut_by), Image.Resampling.BOX)
+    small = cut
+    if not gentle:
+        small = cut.filter(ImageFilter.UnsharpMask(radius=1.5, percent=120, threshold=2))
+        small = ImageEnhance.Color(ImageEnhance.Contrast(small).enhance(1.15)).enhance(1.1)
+    pixels = np.asarray(small).reshape(-1, 3).astype(int)
+    warm = [tuple(p) for p in pixels[pixels[:, 0] - pixels[:, 2] > WARMTH]] if plane else []
+    own = colours - WARM if plane else colours
+    palette = small.quantize(own, method=Image.Quantize.MEDIANCUT).getpalette()[:3 * own]
+    if warm:
+        strip = Image.new('RGB', (len(warm), 1))
+        strip.putdata(warm)
+        palette += strip.quantize(WARM, method=Image.Quantize.MEDIANCUT).getpalette()[:3 * WARM]
+    paints = Image.new('P', (1, 1))
+    paints.putpalette(palette + palette[:3] * (256 - len(palette) // 3))
+    out = np.asarray(small.quantize(palette=paints, dither=Image.Dither.NONE).convert('RGB')).copy()
+    # found before sharpening, which lifts light scratches over LIGHT
+    if plane:
+        out[np.asarray(cut).min(2) > LIGHT] = WHITE
+    if alpha is None:
+        return Image.fromarray(out)
+    # a pixel a quarter covered is kept, or the thin twigs and leaves of a tree thin out
+    whole = np.asarray(alpha.resize(cut.size, Image.Resampling.BOX)) >= 64
+    return Image.fromarray(np.dstack([out, np.where(whole, 255, 0).astype(np.uint8)]))
+
+
+def record(pairs, worn='original'):
+    """Writes into PIXEL_ART each file a model wears, by its path under assets/, with the file of its other look: under
+    `original` a pixel art worn with its original, under `pixelArt` an original worn with its pixel art. The catalogue
+    reads it to offer both looks, `Pixel art` and `Osnovna`."""
+    known = json.loads(PIXEL_ART.read_text(encoding='utf-8')) if PIXEL_ART.exists() else {}
+    for side in ('original', 'pixelArt'):
+        known.setdefault(side, {})
+        for path in pairs:
+            known[side].pop(path, None)
+    known[worn].update(pairs)
+    known = {side: dict(sorted(known[side].items())) for side in ('original', 'pixelArt')}
+    PIXEL_ART.write_text(json.dumps(known, indent=1) + '\n', encoding='utf-8', newline='\n')
+
+
+def main(name):
+    folder, materials, plane = SUBJECTS[name]
+    model = MODELS / folder if folder.endswith('.glb') else MODELS / folder / 'model.glb'
+    source = model.parent / 'art-source' / model.name
+    if not source.exists():
+        source.parent.mkdir(exist_ok=True)
+        shutil.copyfile(model, source)
+    gltf, binary = read(source)
+    views = gltf['bufferViews']
+    # pixels drawn sharp, as they are; mipmaps only far away
+    gltf.setdefault('samplers', []).append({'magFilter': 9728, 'minFilter': 9986})
+    sharp = len(gltf['samplers']) - 1
+    redrawn = {}
+    for material in gltf['materials']:
+        if material['name'] not in materials:
+            continue
+        texture = material['pbrMetallicRoughness']['baseColorTexture']['index']
+        view = gltf['images'][source_of(gltf, texture)]['bufferView']
+        start = views[view].get('byteOffset', 0)
+        picture = io.BytesIO()
+        pixel_art(binary[start:start + views[view]['byteLength']], *materials[material['name']][1:], plane=plane).save(
+            picture, 'WEBP', lossless=True, method=6)
+        redrawn[view] = picture.getvalue()
+        gltf['textures'][texture]['sampler'] = sharp
+    # every view in its order, the redrawn pictures in place of the old
+    out = b''
+    for i, view in enumerate(views):
+        start = view.get('byteOffset', 0)
+        data = redrawn.get(i, binary[start:start + view['byteLength']])
+        out += b'\0' * (-len(out) % 4)
+        view.update(byteOffset=len(out), byteLength=len(data))
+        out += data
+    gltf['buffers'][0]['byteLength'] = len(out)
+    if name in WEAR_ORIGINAL:
+        pixel = model.parent / 'pixel-art' / model.name
+        pixel.parent.mkdir(exist_ok=True)
+        write(pixel, gltf, out)
+        shutil.copyfile(source, model)
+        record({model.relative_to(ASSETS).as_posix(): pixel.relative_to(ASSETS).as_posix()}, 'pixelArt')
+    else:
+        write(model, gltf, out)
+        record({model.relative_to(ASSETS).as_posix(): source.relative_to(ASSETS).as_posix()})
+
+
+if __name__ == '__main__':
+    main(sys.argv[1])

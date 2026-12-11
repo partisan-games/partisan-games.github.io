@@ -60,6 +60,9 @@ function laid(part, { at, normal, up, width, height }, material) {
   return mesh
 }
 
+/** Whether `object` is a marking laid by layMarkings. */
+export const isMarking = object => object.name === NAME
+
 /** The armies whose markings the model `file` (as config.assets.models names it) can wear. */
 export const armiesOf = file => Object.keys(places[file] ?? {})
 

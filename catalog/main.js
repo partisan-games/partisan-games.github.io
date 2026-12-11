@@ -61,6 +61,8 @@ const partOf = id => shown.story.tuning.find(part => part.id === id)
 const chosenLooks = new Map(), chosenWeapons = new Map()
 /** Whether the 3D models are seen without their pictures: the look shown, clicked again, takes them off, as the weapon held is put down (owner). */
 let untextured = false
+/** Whether a model of pixel art is seen in its other look, `Osnovna` or `Pixel art`, kept while its story is shown. */
+let otherLook = false
 function chosenAt(address) {
   const { kind, story, look, weapon } = find(address)
   if (address !== addressOf(kind, story)) {
@@ -177,6 +179,7 @@ async function make({ restart = false } = {}) {
   if (story !== previous?.story) {
     way = story.way ?? 1
     untextured = false
+    otherLook = false
   }
   catalog.select(kind, story)
   const Stage = story.stage ?? Stage2D
@@ -198,6 +201,7 @@ async function make({ restart = false } = {}) {
   await stage.init()
   stage.untextured = untextured
   const block = await story.create(stage, way, look?.value, weapon?.value, chosenValues(story))
+  if (otherLook) await stage.wearOther(true)
   if (stage instanceof Stage2D) await stage.imagesLoaded()
   if (turn !== asked) return stage.end()
   shown?.stage.end()
@@ -248,14 +252,18 @@ const healthBar = ({ health }) => /* html */`
 
 /**
  * The looks of a block drawn in several ways, as the markings of a plane, the one shown pressed; pressed again, it takes
- * the pictures off the model. A model of one look on a stage that can do that (`bare`) has a button for it alone.
+ * the pictures off the model. A model of one look on a stage that can do that (`bare`) has a button for it alone, one of
+ * pixel art or of its original (`ownLook`) one for each.
  * Under them a list for each choice its every look has, as a soldier's unit and face, closed showing what it asks
  * (its `name`), open its choices, each with a round mark, full of the one chosen, so that they stand in one line.
  */
-const lookButtons = (story, current, weapon, bare) => /* html */`
+const lookButtons = (story, current, weapon, bare, ownLook) => /* html */`
   <fieldset>
     <legend>${story.artViews ? 'Pogled' : 'Varijacije'}</legend>
-    ${!story.looks && bare ? `<button data-texture aria-pressed="${!untextured}">Tekstura</button>` : ''}
+    ${!story.looks && bare && !ownLook ? `<button data-texture aria-pressed="${!untextured}">Tekstura</button>` : ''}
+    ${!story.looks && ownLook ? [['pixelArt', 'Pixel art'], ['original', 'Osnovna']]
+    .map(([id, name]) => `<button data-art="${id}" aria-pressed="${(id === ownLook) !== otherLook && !untextured}">${name}</button>`)
+    .join('') : ''}
     ${(story.looks ?? []).map((look, index) => `<button data-look="${index}" aria-pressed="${look === current && !untextured}">${look.name}</button>`).join('')}
     ${optionsWith(story, weapon).map(option => `<select class="catalog-option" data-look-option="${option.id}" aria-label="${option.name}">
         <option value="" selected disabled hidden>${option.name}</option>
@@ -354,7 +362,7 @@ function drawPanel() {
       ${story.weapons || story.lookOptions || story.tuning ? `<button data-copy-character title="Kopiraj podešavanje lika" aria-label="Kopiraj podešavanje lika">${copyIcon}</button>` : ''}
     </div>
     ${story.looks || optionsWith(story, weapon).length || stage.pictured
-    ? lookButtons(story, look, weapon, stage.pictured) : ''}
+    ? lookButtons(story, look, weapon, stage.pictured, stage.ownLook) : ''}
     ${story.weapons ? weaponList(story, weapon) : partsFold('Pozicioniranje', 'oruzje', gunParts(story))}
     ${story.accessories && shownFigure() ? accessoryButtons(story, shownFigure()) : ''}
     ${'way' in story ? sideButtons() : ''}
@@ -443,6 +451,15 @@ panel.addEventListener('click', event => {
     untextured = !untextured
     stage.untextured = untextured
     return drawPanel()
+  }
+  if ('art' in button.dataset) {
+    const chosen = button.dataset.art !== stage.ownLook
+    // the look worn, pressed again, takes the pictures off as a look does
+    untextured = chosen === otherLook && !untextured
+    stage.untextured = untextured
+    if (chosen === otherLook) return drawPanel()
+    otherLook = chosen
+    return stage.wearOther(otherLook).then(drawPanel)
   }
   if ('look' in button.dataset) {
     const look = shown.story.looks[button.dataset.look]

@@ -6,6 +6,7 @@ import { bodyBox, createOrbitControls } from '/core3d/helpers.js'
 import optimizeGeometry from '/core3d/assets/optimizeGeometry.js'
 import stageColors from './stageColors.js'
 import { giveMaps, hasMaps, takeMaps } from './untextured.js'
+import { wearOther, wearOwn, wornLook } from './pixelArt.js'
 import { openingZoom3D } from './scales.js'
 import runCleanups from '/core/runtime/runCleanups.js'
 
@@ -97,6 +98,7 @@ export default class Stage3D extends Scene3D {
     this.previewPixelsPerMeter = previewPixelsPerMeter
     this.frameSize = frame
     this.takenMaps = new Map()
+    this.keptLook = new Map()
   }
 
   /** Whether the models are seen without their pictures, in their materials' colours. */
@@ -107,6 +109,17 @@ export default class Stage3D extends Scene3D {
   set untextured(bare) {
     this.bare = bare
     if (!bare) giveMaps(this.takenMaps)
+  }
+
+  /** The look the models shown wear by default, `pixelArt` or `original`, if they have another; see `wearOther`. */
+  get ownLook() {
+    return wornLook(this.scene, this.keptLook)
+  }
+
+  /** Dresses the models shown in their other look, pixel art or original, or back in their own. */
+  async wearOther(other) {
+    if (other) await wearOther(this.scene, this.keptLook)
+    else wearOwn(this.keptLook)
   }
 
   /** Whether the models shown wear pictures, so that they can be seen without them. */

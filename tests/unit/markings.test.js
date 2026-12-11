@@ -68,3 +68,16 @@ test('markings go on the airframe, not on a propeller cut from it with the same 
   const marks = layMarkings(mesh, 'aircraft/fieseler-fi-156-storch/model.glb', 'luftwaffe')
   assert.ok(marks.length && marks.every(mark => mark.parent === airframe))
 })
+
+test('a truck\'s markings burn with it when it is wrecked', async t => {
+  t.mock.method(TextureLoader.prototype, 'load', url => Object.assign(new (class { })(), { url }))
+  const { TruckDebris } = await import('/core3d/actor/buildings/WarDebris.js')
+  const file = 'vehicle/truck/opel-blitz/model.glb'
+  const mesh = new Group()
+  mesh.add(new Mesh(new BoxGeometry(), new MeshStandardMaterial({ name: 'OpelBlitzHull.001' })))
+  const marks = layMarkings(mesh, file, armiesOf(file)[0])
+  assert.equal(marks.length, 2)
+  const truck = Object.assign(Object.create(TruckDebris.prototype), { mesh, states: ['idle', 'dead', 'wreck'], state: 'idle' })
+  truck.setState('wreck')
+  assert.ok(marks.every(mark => !mark.visible))
+})

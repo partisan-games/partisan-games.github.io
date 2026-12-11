@@ -9,3 +9,5 @@ python -B scripts/glb-pieces-apart.py assets/models/vehicle/truck/opel-blitz/mod
 [wreck.webp](wreck.webp) je oslikana olupina, iz [prepare.py](../../../../images/sources/vehicles/3d-truck-wrecks/prepare.py).
 
 Ima 2.562 trougla (od 5.241), materijala 3, slika 9; fajl je 144 KB (od 266 KB): sve slike sem boje, normale i emisije kabine su na 256 px (metalnost, prozori, boja i normala vešanja), a boja kabine i vozila ostaje na 512 px. U katalogu je stavka „Opel Blitz” iz [WarDebris.js](../../../../../core3d/actor/buildings/WarDebris.js), u nivou Kraljevo leži kao olupina na putu, a u Ratweeku vozi u kolonama. Autor [Ravrt](https://sketchfab.com/brzozaaa), [izvorna stranica](https://sketchfab.com/3d-models/free-low-poly-opel-blitz-74f021f18d9045fba476372bc9e18081). Znak za prikolicu na krovu kabine je skinut (vlasnik).
+
+Pixel art je podrazumevani izgled (`scripts/pixel-models.py opel-blitz`); original bez krstova na vratima je u `art-source/`. Krstovi su dodaci u `data/markings.json`, uz partizanske zvezde na istim mestima.

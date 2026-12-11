@@ -26,8 +26,9 @@ export const townHouses = {
 export function modelOf(kind) {
   const { height, obj, alphaTest } = townHouses[kind]
   const path = `building/town/${kind}/${kind}`
+  // its pictures are pixel art (AR-51), drawn sharp
   const model = { file: `${path}.${obj ? 'obj' : 'fbx'}`, size: height, fitVisible: true, receiveShadow: true,
-    ...alphaTest && { alphaTest } }
+    pixelated: true, ...alphaTest && { alphaTest } }
   return obj ? { ...model, mtl: `${path}.mtl` } : model
 }
 
