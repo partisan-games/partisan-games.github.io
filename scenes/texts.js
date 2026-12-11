@@ -192,6 +192,16 @@ export const texts = {
     late: 'Too late: the Germans reached Split before the warning.',
     victory: 'The staff in Split has the warning in time.',
   },
+  'moon-landing': {
+    intro: 'Land on the platform gently',
+    controls: { '← or A': 'thrust left', '→ or D': 'thrust right', '↓ or S': 'thrust down', '↑ or W': '' },
+    score: 'Score',
+    fuel: 'Fuel left',
+    victory: 'Nice landing!',
+    broken: 'Landing failure!',
+    outOfFuel: 'Out of fuel, platform missed!',
+    lost: 'Lost in space!',
+  },
   avatar: {
     lava: 'Get out of the lava, you\'re burning!',
     motivation: {

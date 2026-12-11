@@ -4430,6 +4430,26 @@
      ]
     },
     {
+     "name": "space",
+     "files": [],
+     "folders": [
+      {
+       "name": "arcology-ring",
+       "files": [
+        ["model.fbx",0.5]
+       ],
+       "folders": []
+      },
+      {
+       "name": "lunar-module",
+       "files": [
+        ["model.fbx",1.0]
+       ],
+       "folders": []
+      }
+     ]
+    },
+    {
      "name": "tank",
      "files": [
       ["hotchkiss-h35.glb",0.5],
