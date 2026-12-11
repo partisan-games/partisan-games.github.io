@@ -193,6 +193,7 @@ export const texts = {
     victory: 'The staff in Split has the warning in time.',
   },
   'moon-landing': {
+    report: 'Yugoslav space programme\n\nAs the first Yugoslav cosmonaut, you must land your module on the space station.',
     intro: 'Land on the platform gently',
     controls: { '← or A': 'thrust left', '→ or D': 'thrust right', '↓ or S': 'thrust down', '↑ or W': '' },
     score: 'Score',
