@@ -29,3 +29,5 @@
 ## Merenja
 
 - Kadar na telefonu (mobile-check ili probe sa `--touch`, bez senki): 69.000–112.000 trouglova u letu i 58–150 crtanja, najviše kad je kolona od 13–15 vozila u kadru; kula, lovac, strelac i vozila kolona su lowpoly modeli, a optimizacija je završena (vlasnik).
+
+**Bombarderi:** imaju [vrednosti igre](../../core/gameplay/modelPerformance.js) u odnosu na B-24. Vatrena moć prati broj i kalibar mitraljeza, a brzina bombardovanja nosivost bombi: B-24 nosi 3.600 kg, a B-25 1.360 kg. Laki B-25 brže skreće.

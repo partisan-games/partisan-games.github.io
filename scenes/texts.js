@@ -183,6 +183,15 @@ export const texts = {
     closed: 'The hall is closed. Delegates only.',
     victory: 'You have reached the hall of the First Session of AVNOJ, 26 November 1942.',
   },
+  'drive-to-split': {
+    report: 'Near Split, September 1943\n\nItaly has capitulated and the partisans hold Split. The SS division Prinz Eugen is coming down from Mostar.\n\nDrive a captured vehicle over the karst and bring the warning to the staff in Split before time runs out. Keep to the courier\'s route: past the boulders and lone trees, one after another.',
+    chooseVehicle: 'Choose your vehicle',
+    vehicles: { kubelwagen: 'Kübelwagen', sdkfz222: 'Sd.Kfz. 222' },
+    checkpoint: (passed, all) => `Landmark ${passed} of ${all} passed`,
+    remaining: time => `Time: ${time}`,
+    late: 'Too late: the Germans reached Split before the warning.',
+    victory: 'The staff in Split has the warning in time.',
+  },
   avatar: {
     lava: 'Get out of the lava, you\'re burning!',
     motivation: {

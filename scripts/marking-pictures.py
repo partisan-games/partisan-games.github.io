@@ -124,7 +124,7 @@ def serbian_tricolor():
     return picture([RED, TRICOLOR_BLUE, WHITE], grid)
 
 
-# the flag of docs/OZNAKE.md, drawn from its picture by Chromium, as Python reads no SVG
+# the flag of data/theatre/insignia.json, drawn from its picture by Chromium, as Python reads no SVG
 # the Chetniks' skull and crossbones, drawn by hand: its eyes and nose are holes
 SKULL = """
 .....#######.....
@@ -162,7 +162,7 @@ def words(text):
 
 
 def chetnik_flag():
-    """The words and the skull and crossbones of the Chetniks' flag (docs/OZNAKE.md) as painted on a tank, in white,
+    """The words and the skull and crossbones of the Chetniks' flag (data/theatre/insignia.json) as painted on a tank, in white,
     without the black cloth, drawn by hand (owner)."""
     skull = np.array([[c == '#' for c in row] for row in SKULL.strip().split('\n')])
     emblem = np.zeros((21, 27), bool)

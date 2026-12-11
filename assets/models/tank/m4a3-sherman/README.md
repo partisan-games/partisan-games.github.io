@@ -1,6 +1,6 @@
 # Sherman M4A3
 
-[model.glb](model.glb) je vlasnikov `m4a3_sherman_tank.glb` (7. 12. 2026): američki srednji tenk M4A3 sa varenim trupom, motorom Ford GAA i topom 75 mm. Shermani 19. novozelandskog oklopnog puka ušli su u Trst 2. maja 1945, ali M4A3 kod njih nije potvrđen ([verzije](../../../../docs/TENKOVI.md#verzije-šermana-u-trstu)). Model iz SketchUp-a bio je jedan sivi komad bez slika: linije preko ivica, naličja i [skrivene strane](../../../../scripts/glb-without-hidden.py) su skinute (10.394 na 4.512), a model je presložen [skriptom](../../../../scripts/stl-to-glb.py) sa gusenicama, točkovima i vešanjem izabranim u svoj materijal:
+[model.glb](model.glb) je vlasnikov `m4a3_sherman_tank.glb` (7. 12. 2026): američki srednji tenk M4A3 sa varenim trupom, motorom Ford GAA i topom 75 mm. Shermani 19. novozelandskog oklopnog puka ušli su u Trst 2. maja 1945, ali M4A3 kod njih nije potvrđen ([verzije](../../../../pages/enciklopedija.html#tenkovi)). Model iz SketchUp-a bio je jedan sivi komad bez slika: linije preko ivica, naličja i [skrivene strane](../../../../scripts/glb-without-hidden.py) su skinute (10.394 na 4.512), a model je presložen [skriptom](../../../../scripts/stl-to-glb.py) sa gusenicama, točkovima i vešanjem izabranim u svoj materijal:
 
 ```
 blender -b --factory-startup -P scripts/stl-to-glb.py -- sherman.stl model.glb 4512 --part track=pick:-117,-1,40:117,38,61:1000 --part track=pick:-117,-1,-61:117,38,-40:1000

@@ -1,6 +1,6 @@
 # Zastave i znaci zaraćenih strana
 
-Vektorske zastave i znaci sa Wikimedia Commons-a, preuzeti 2026-12-05 i prikazani u [oznakama](../../../OZNAKE.md). Svi su u javnom vlasništvu ili pod CC0. Fajlovima bez `viewBox` on je dodat, da se umanjuju; ostalo je kao u originalu. Ključne reči: zastava, grb, znak, partizani, četnici, ustaše, NDH, Nemačka, kukasti krst, Balkenkreuz, Italija.
+Vektorske zastave i znaci sa Wikimedia Commons-a, preuzeti 2026-12-05 i prikazani u [oznakama](../../../../pages/oznake.html). Svi su u javnom vlasništvu ili pod CC0. Fajlovima bez `viewBox` on je dodat, da se umanjuju; ostalo je kao u originalu. Ključne reči: zastava, grb, znak, partizani, četnici, ustaše, NDH, Nemačka, kukasti krst, Balkenkreuz, Italija.
 
 | Fajl | Original | Autor vektora i izvor crteža |
 |---|---|---|

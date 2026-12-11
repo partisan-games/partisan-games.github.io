@@ -74,12 +74,19 @@ const aircraftWeaponColumns = [['Model', named], ['Tip', plain('type')], ['Kalib
 const machineSections = { truck: ['kamioni', 'Kamioni'], car: ['automobili', 'Automobili'], motorcycle: ['motocikli', 'Motocikli'],
   gun: ['topovi', 'Topovi'] }
 
+const collator = new Intl.Collator('sr-Latn', { numeric: true })
+const countryOf = ({ country }) => country?.split(',')[0] ?? ''
+
+/** Records in the order of every encyclopedia table: by country of origin, those without one last, then by name, numbers by size. */
+export const ordered = records => records.toSorted((a, b) => (!countryOf(a) - !countryOf(b))
+  || collator.compare(countryOf(a), countryOf(b)) || collator.compare(a.name, b.name))
+
 /** A record shows only when it has a value beside its name. */
 const filled = (columns, record) => columns.slice(1).some(([, cell]) => !['', '—'].includes(cell(record) || ''))
 
 const table = (columns, records) => `<table>
   <thead><tr>${columns.map(([heading]) => `<th>${heading}</th>`).join('')}</tr></thead>
-  <tbody>${records.filter(record => filled(columns, record)).map(record => `<tr>${columns.map(([, cell]) => `<td>${cell(record)}</td>`).join('')}</tr>`).join('')}</tbody>
+  <tbody>${ordered(records).filter(record => filled(columns, record)).map(record => `<tr>${columns.map(([, cell]) => `<td>${cell(record)}</td>`).join('')}</tr>`).join('')}</tbody>
 </table>`
 
 /** The guns aircraft fire, their characteristics. */

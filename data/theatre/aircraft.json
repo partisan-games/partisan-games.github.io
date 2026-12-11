@@ -1,536 +1,539 @@
-[
-  {
-    "name": "A-20 Boston",
-    "country": "SAD",
-    "armies": ["Sovjeti"],
-    "whereWhen": "244. bombarderska divizija 17. vazdušne armije, Beogradska operacija 1944 (B) ([3. ukrajinski front](/docs/AVIONI.md#sovjetski-3-ukrajinski-front))",
-    "sources": "[244. divizija](https://ru.wikipedia.org/wiki/244-я_бомбардировочная_авиационная_дивизия)"
-  },
-  {
-    "name": "Avia BH-33",
-    "country": "Čehoslovačka",
-    "armies": ["Kraljevina", "NDH"],
-    "variants": "E",
-    "whereWhen": "Aprilski rat; NDH protiv partizana",
-    "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
-  },
-  {
-    "name": "B-17 Flying Fortress",
-    "country": "SAD",
-    "armies": ["Amerikanci"],
-    "variants": "G",
-    "whereWhen": "Leskovac 1944; oboreni nad Srbijom",
-    "sources": "[Halijard](https://en.wikipedia.org/wiki/Operation_Halyard), [BAF](https://en.wikipedia.org/wiki/Balkan_Air_Force)",
-    "models": ["3d/avioni/b-17-flying-fortress"],
-    "statistics": ["b-17"]
-  },
-  {
-    "name": "B-24 Liberator",
-    "country": "SAD",
-    "armies": ["Amerikanci", "Britanci"],
-    "whereWhen": "Oboreni nad Srbijom 1944; britanski kod Zadra; američki na Visu 1944",
-    "sources": "[Halijard](https://en.wikipedia.org/wiki/Operation_Halyard), [BAF](https://en.wikipedia.org/wiki/Balkan_Air_Force), [Vis](https://znaci.org/fotografija.php?br=12066)",
-    "models": ["3d/avioni/b-24-liberator"],
-    "statistics": ["b-24"]
-  },
-  {
-    "name": "B-25 Mitchell",
-    "country": "SAD",
-    "armies": ["Amerikanci"],
-    "whereWhen": "Aerodrom u Srbiji, januar 1945",
-    "sources": "[foto](https://znaci.org/fotografija.php?br=5446)",
-    "models": ["3d/avioni/b-25-mitchell"],
-    "statistics": ["b-25"]
-  },
-  {
-    "name": "Bf 109",
-    "country": "Nemačka",
-    "armies": ["Kraljevina", "Nemci", "NDH", "Bugari"],
-    "variants": "E u Aprilskom ratu; G i K kod NDH od 1944",
-    "whereWhen": "Aprilski rat; NDH 1944–1945; Bugari u Makedoniji 1944",
-    "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [Bugari](https://migflug.com/air-forces/bulgarian-air-force/combat-record/)",
-    "models": ["3d/avioni/bf-109", "3d/avioni/bf-109-lowpoly-2", "3d/avioni/bf-109-e-3"],
-    "statistics": ["bf-109", "bf-109-e3", "bf-109-k4"]
-  },
-  {
-    "name": "Bf 110",
-    "country": "Nemačka",
-    "armies": ["Nemci", "NDH"],
-    "variants": "C u Aprilskom ratu; G-2 kod NDH",
-    "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)",
-    "models": ["3d/avioni/bf-110", "3d/avioni/bf-110-lowpoly"],
-    "statistics": ["bf-110"]
-  },
-  {
-    "name": "Blenheim",
-    "country": "Britanija",
-    "armies": ["Kraljevina", "NDH"],
-    "variants": "I",
-    "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
-  },
-  {
-    "name": "BR.20",
-    "country": "Italija",
-    "armies": ["Italijani", "NDH"],
-    "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
-  },
-  {
-    "name": "Breguet 19",
-    "country": "Francuska, licenca u Kraljevu",
-    "armies": ["Kraljevina", "NDH", "partizani"],
-    "whereWhen": "Prebeg Čajavca partizanima, Kozara 1942",
-    "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [Kozara](/scenes/franjo-kluz/README.md#kozara-majjul-1942)",
-    "statistics": ["breguet"]
-  },
-  {
-    "name": "Bü 131",
-    "country": "Nemačka",
-    "armies": ["NDH"],
-    "sources": "[NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
-  },
-  {
-    "name": "Bü 133",
-    "country": "Nemačka",
-    "armies": ["NDH"],
-    "sources": "[NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
-  },
-  {
-    "name": "C-47 Dakota",
-    "country": "SAD",
-    "armies": ["Amerikanci", "Britanci", "Sovjeti"],
-    "variants": "Dakota III",
-    "whereWhen": "Halijard: Pranjani i Boljanić 1944; sovjetski odred uz BAF od juna 1944",
-    "sources": "[Halijard](https://en.wikipedia.org/wiki/Operation_Halyard), [BAF](https://en.wikipedia.org/wiki/Balkan_Air_Force)",
-    "models": ["3d/avioni/c-47-skytrain"],
-    "statistics": ["c-47"]
-  },
-  {
-    "name": "C.200",
-    "country": "Italija",
-    "armies": ["Italijani"],
-    "whereWhen": "Aprilski rat",
-    "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis)"
-  },
-  {
-    "name": "C.202",
-    "country": "Italija",
-    "armies": ["NDH"],
-    "sources": "[NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
-  },
-  {
-    "name": "C.205",
-    "country": "Italija",
-    "armies": ["NDH"],
-    "sources": "[NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
-  },
-  {
-    "name": "Ca.135",
-    "country": "Italija",
-    "armies": ["Mađari"],
-    "variants": "bis",
-    "whereWhen": "Aprilski rat",
-    "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis)"
-  },
-  {
-    "name": "Ca.311",
-    "country": "Italija",
-    "armies": ["Italijani", "NDH"],
-    "variants": "M kod NDH",
-    "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
-  },
-  {
-    "name": "CANT Z.1007",
-    "country": "Italija",
-    "armies": ["Italijani", "NDH"],
-    "variants": "bis",
-    "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
-  },
-  {
-    "name": "CR.42",
-    "country": "Italija",
-    "armies": ["Italijani", "Mađari", "NDH"],
-    "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)",
-    "statistics": ["fiat-cr42"]
-  },
-  {
-    "name": "DFS 230",
-    "country": "Nemačka",
-    "armies": ["Nemci"],
-    "whereWhen": "Jedrilica, desant na Drvar, 25. 5. 1944",
-    "sources": "[BK 0376](https://bandenkampf.blogspot.com/2018/10/bk0376.html)"
-  },
-  {
-    "name": "Do 16 Wal",
-    "country": "Nemačka",
-    "armies": ["Kraljevina"],
-    "whereWhen": "Hidroavion, Aprilski rat",
-    "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force)"
-  },
-  {
-    "name": "Do 17",
-    "country": "Nemačka, licenca u Kraljevu",
-    "armies": ["Kraljevina", "Nemci", "NDH", "partizani"],
-    "variants": "K kod Kraljevine; Z i P kod Nemaca",
-    "whereWhen": "Bombardovanje Beograda, 6. 4. 1941; prebegli Do 17 NDH kod partizana u Glamoču, uništen 27. 11. 1943",
-    "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [BK 0145](https://bandenkampf.blogspot.com/2016/03/bk0145.html), [ASN](https://aviation-safety.net/wikibase/177027), [foto](https://znaci.org/odrednica.php?slug=partizanska-avijacija)",
-    "models": ["3d/avioni/do-17"],
-    "statistics": ["do-17"]
-  },
-  {
-    "name": "Do 22",
-    "country": "Nemačka",
-    "armies": ["Kraljevina"],
-    "variants": "K",
-    "whereWhen": "Hidroavion; osam je odletelo u Egipat",
-    "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force)"
-  },
-  {
-    "name": "Fi 156 Storch",
-    "country": "Nemačka",
-    "armies": ["Kraljevina", "Nemci", "NDH"],
-    "whereWhen": "Izviđač i veza SS divizije Prinz Eugen, Hercegovina 1943–1944",
-    "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [BK 0278](https://bandenkampf.blogspot.com/2017/10/bk0278.html), [BK 0279](https://bandenkampf.blogspot.com/2017/10/bk0279.html)",
-    "models": ["3d/avioni/fieseler-storch"],
-    "statistics": ["storch"]
-  },
-  {
-    "name": "Fi 167",
-    "country": "Nemačka",
-    "armies": ["NDH"],
-    "whereWhen": "Torpedni bombarder",
-    "sources": "[NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
-  },
-  {
-    "name": "Fizir FP-2",
-    "country": "Jugoslavija",
-    "armies": ["NDH"],
-    "sources": "[NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
-  },
-  {
-    "name": "Fury II",
-    "country": "Britanija",
-    "armies": ["Kraljevina", "NDH"],
-    "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
-  },
-  {
-    "name": "G.50",
-    "country": "Italija",
-    "armies": ["Italijani", "NDH"],
-    "whereWhen": "Iz Albanije u Aprilskom ratu",
-    "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)",
-    "models": ["3d/avioni/fiat-g-50"],
-    "statistics": ["g-50"]
-  },
-  {
-    "name": "Halifax",
-    "country": "Britanija",
-    "armies": ["Britanci"],
-    "whereWhen": "Uništen na zemlji kod Grabovnice, 31. 12. 1944",
-    "sources": "[vazdušni rat](https://en.wikipedia.org/wiki/Air_warfare_in_Yugoslavia_(1941%E2%80%931945))"
-  },
-  {
-    "name": "He 70",
-    "country": "Nemačka",
-    "armies": ["Mađari"],
-    "whereWhen": "Izviđač, Aprilski rat",
-    "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis)",
-    "models": ["3d/avioni/he-70"],
-    "statistics": ["he-70"]
-  },
-  {
-    "name": "He 111",
-    "country": "Nemačka",
-    "armies": ["Nemci"],
-    "variants": "H",
-    "whereWhen": "Aprilski rat, iz Austrije; Aerodrom Podgorica, 22. 5. 1943",
-    "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [BK 0252](https://bandenkampf.blogspot.com/2017/09/bk0252.html), [BK 0145](https://bandenkampf.blogspot.com/2016/03/bk0145.html)",
-    "models": ["3d/avioni/he-111", "3d/avioni/he-111-b"],
-    "statistics": ["he-111"]
-  },
-  {
-    "name": "Hs 123",
-    "country": "Nemačka",
-    "armies": ["Nemci"],
-    "variants": "A",
-    "whereWhen": "Aprilski rat, iz Bugarske",
-    "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis)",
-    "models": ["3d/avioni/hs-123"],
-    "statistics": ["hs-123"]
-  },
-  {
-    "name": "Hs 126",
-    "country": "Nemačka",
-    "armies": ["Nemci"],
-    "whereWhen": "Vukao jedrilice, desant na Drvar 1944; kod SS divizije Prinz Eugen, 1942–1943",
-    "sources": "[Drvar](https://en.wikipedia.org/wiki/Operation_R%C3%B6sselsprung_(1944)), [BK 0137](https://bandenkampf.blogspot.com/2016/02/bk0137.html)"
-  },
-  {
-    "name": "Hurricane",
-    "country": "Britanija, licenca u Zemunu",
-    "armies": ["Kraljevina", "partizani", "Britanci"],
-    "variants": "I u Aprilskom ratu; IIC i IV kod 351. i 352. eskadrile",
-    "whereWhen": "Partizani sa Visa i iz Zemunika 1944–1945",
-    "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [351.](https://en.wikipedia.org/wiki/No._351_Squadron_RAF), [352.](https://en.wikipedia.org/wiki/No._352_Squadron_RAF), [BAF](https://en.wikipedia.org/wiki/Balkan_Air_Force)",
-    "statistics": ["hurricane"]
-  },
-  {
-    "name": "IK-2",
-    "country": "Jugoslavija",
-    "armies": ["Kraljevina", "NDH"],
-    "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
-  },
-  {
-    "name": "IK-3",
-    "country": "Jugoslavija",
-    "armies": ["Kraljevina"],
-    "whereWhen": "Odbrana Beograda 1941",
-    "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force)"
-  },
-  {
-    "name": "Il-2",
-    "country": "SSSR",
-    "armies": ["Sovjeti", "partizani"],
-    "whereWhen": "Sovjetske jurišne divizije od Beogradske operacije do maja 1945 ([3. ukrajinski front](/docs/AVIONI.md#sovjetski-3-ukrajinski-front)); partizanska jurišna divizija od januara 1945",
-    "sources": "[JRV](https://en.wikipedia.org/wiki/Yugoslav_Air_Force), [Vitrukova grupa](https://ru.wikipedia.org/wiki/Авиагруппа_генерал-майора_Витрука)",
-    "models": ["3d/avioni/il-2", "3d/avioni/il-2-sa-raketama"],
-    "statistics": ["il2"]
-  },
-  {
-    "name": "Jak-1",
-    "country": "SSSR",
-    "armies": ["Sovjeti", "partizani"],
-    "whereWhen": "Vitrukova grupa, 1944–1945 ([3. ukrajinski front](/docs/AVIONI.md#sovjetski-3-ukrajinski-front)); 111. lovački puk, Kupusina kod Sombora, maj 1945",
-    "sources": "[foto](https://znaci.org/fotografija.php?br=16333), [Vitrukova grupa](https://ru.wikipedia.org/wiki/Авиагруппа_генерал-майора_Витрука)",
-    "statistics": ["yak"]
-  },
-  {
-    "name": "Jak-3",
-    "country": "SSSR",
-    "armies": ["Sovjeti", "partizani"],
-    "whereWhen": "Vitrukova grupa i 288. lovačka divizija, Niš 1944 ([3. ukrajinski front](/docs/AVIONI.md#sovjetski-3-ukrajinski-front)); oprema partizana, kraj rata",
-    "sources": "[JRV](https://en.wikipedia.org/wiki/Yugoslav_Air_Force), [Vitrukova grupa](https://ru.wikipedia.org/wiki/Авиагруппа_генерал-майора_Витрука)"
-  },
-  {
-    "name": "Jak-7",
-    "country": "SSSR",
-    "armies": ["Sovjeti", "partizani"],
-    "whereWhen": "Vitrukova grupa, 1944–1945 ([3. ukrajinski front](/docs/AVIONI.md#sovjetski-3-ukrajinski-front)); oprema partizana, kraj rata",
-    "sources": "[JRV](https://en.wikipedia.org/wiki/Yugoslav_Air_Force), [Vitrukova grupa](https://ru.wikipedia.org/wiki/Авиагруппа_генерал-майора_Витрука)"
-  },
-  {
-    "name": "Jak-9",
-    "country": "SSSR",
-    "armies": ["Sovjeti", "partizani"],
-    "variants": "T",
-    "whereWhen": "288. lovačka divizija, aerodrom Niš, novembar 1944 (B) ([3. ukrajinski front](/docs/AVIONI.md#sovjetski-3-ukrajinski-front)); oprema partizana, kraj rata",
-    "sources": "[JRV](https://en.wikipedia.org/wiki/Yugoslav_Air_Force), [Niški incident](https://en.wikipedia.org/wiki/Ni%C5%A1_incident)",
-    "models": ["3d/avioni/jak-9"],
-    "statistics": ["yak-9"]
-  },
-  {
-    "name": "Ju 52",
-    "country": "Nemačka",
-    "armies": ["Nemci", "NDH"],
-    "whereWhen": "Aprilski rat; desant na Drvar 1944; 4. transportna eskadra, iz Petrovgrada na Drvar, 25. 5. 1944",
-    "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [Drvar](https://en.wikipedia.org/wiki/Operation_R%C3%B6sselsprung_(1944)), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [BK 0244](https://bandenkampf.blogspot.com/2017/08/bk0244.html), [BK 0376](https://bandenkampf.blogspot.com/2018/10/bk0376.html)",
-    "models": ["3d/avioni/ju-52"],
-    "statistics": ["ju-52"]
-  },
-  {
-    "name": "Ju 86",
-    "country": "Nemačka",
-    "armies": ["Mađari"],
-    "whereWhen": "Aprilski rat",
-    "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis)"
-  },
-  {
-    "name": "Ju 87",
-    "country": "Nemačka",
-    "armies": ["Nemci", "Italijani", "NDH", "Bugari"],
-    "variants": "B i R 1941; D kod NDH",
-    "whereWhen": "Aprilski rat; Drvar 1944; Bugari u Makedoniji 1944; StG 3 nad Bosnom u operaciji Weiss 1943; Kotor, septembar 1943; Ju 87 D 151. jurišne eskadre u Crnoj Gori, oktobar 1943; Bileća, maj 1943",
-    "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [Drvar](https://en.wikipedia.org/wiki/Operation_R%C3%B6sselsprung_(1944)), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [Bugari](https://migflug.com/air-forces/bulgarian-air-force/combat-record/), [BK 0338](https://bandenkampf.blogspot.com/2018/05/bk0338.html), [BK 0256](https://bandenkampf.blogspot.com/2017/09/bk0256.html), [BK 0144](https://bandenkampf.blogspot.com/2016/03/bk0144.html), [BK 0369](https://bandenkampf.blogspot.com/2018/10/bk0369.html)",
-    "models": ["3d/avioni/ju-87", "3d/avioni/ju-87-lowpoly"],
-    "statistics": ["ju-87"]
-  },
-  {
-    "name": "Ju 88",
-    "country": "Nemačka",
-    "armies": ["Nemci"],
-    "variants": "A i D",
-    "whereWhen": "Aprilski rat",
-    "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis)",
-    "models": ["3d/avioni/ju-88"],
-    "statistics": ["ju-88"]
-  },
-  {
-    "name": "La-5",
-    "country": "SSSR",
-    "armies": ["Sovjeti"],
-    "variants": "FN",
-    "whereWhen": "295. lovačka divizija, 164. puk, Beogradska operacija 1944 (B) ([3. ukrajinski front](/docs/AVIONI.md#sovjetski-3-ukrajinski-front))",
-    "sources": "[164. puk](https://www.armedconflicts.com/164-IAP-t23204), [295. divizija](https://ru.wikipedia.org/wiki/295-я_истребительная_авиационная_дивизия)",
-    "models": ["3d/avioni/la-5fn", "3d/avioni/la-5fn-2"],
-    "statistics": ["la-5fn"]
-  },
-  {
-    "name": "MS.406",
-    "country": "Francuska",
-    "armies": ["NDH"],
-    "sources": "[NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
-  },
-  {
-    "name": "P-38 Lightning",
-    "country": "SAD",
-    "armies": ["Amerikanci"],
-    "whereWhen": "Pratnja Halijarda, 16 aviona 27. 12. 1944",
-    "sources": "[Halijard](https://en.wikipedia.org/wiki/Operation_Halyard)",
-    "models": ["3d/avioni/p-38-lightning"],
-    "statistics": ["p-38"]
-  },
-  {
-    "name": "P-40 Warhawk",
-    "country": "SAD",
-    "armies": ["Amerikanci"],
-    "variants": "F",
-    "whereWhen": "Oboren kod Višića (Čapljina), 13. 11. 1943",
-    "sources": "[BK 0152](https://bandenkampf.blogspot.com/2016/04/bk0152.html)"
-  },
-  {
-    "name": "P-51 Mustang",
-    "country": "SAD",
-    "armies": ["Amerikanci"],
-    "whereWhen": "Pratnja Halijarda",
-    "sources": "[Halijard](https://en.wikipedia.org/wiki/Operation_Halyard)",
-    "models": ["3d/avioni/p-51-mustang"],
-    "statistics": ["p-51"]
-  },
-  {
-    "name": "Po-2 (U-2)",
-    "country": "SSSR",
-    "armies": ["Partizani", "Sovjeti"],
-    "whereWhen": "Eskadrila za vezu na Visu 1944; 13 u sovjetskoj Vitrukovoj grupi ([3. ukrajinski front](/docs/AVIONI.md#sovjetski-3-ukrajinski-front))",
-    "sources": "[foto](https://znaci.org/fotografija.php?br=5227), [hronologija](https://znaci.org/odrednica.php?slug=partizanska-avijacija)"
-  },
-  {
-    "name": "Potez 25",
-    "country": "Francuska, licenca Ikarus",
-    "armies": ["Kraljevina", "NDH", "partizani"],
-    "whereWhen": "Prebeg Kluza partizanima, Kozara 1942",
-    "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [Franjo Kluz](https://en.wikipedia.org/wiki/Franjo_Kluz)",
-    "models": ["3d/avioni/potez-25"],
-    "statistics": ["potez"]
-  },
-  {
-    "name": "Potez 630",
-    "country": "Francuska",
-    "armies": ["Kraljevina"],
-    "whereWhen": "Dva lovca",
-    "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force)"
-  },
-  {
-    "name": "PVT",
-    "country": "Jugoslavija",
-    "armies": ["NDH"],
-    "whereWhen": "Laki napadač",
-    "sources": "[NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
-  },
-  {
-    "name": "R-100",
-    "country": "Jugoslavija",
-    "armies": ["NDH"],
-    "whereWhen": "Poslednji napad NDH, maj 1945",
-    "sources": "[NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
-  },
-  {
-    "name": "Ro.37",
-    "country": "Italija",
-    "armies": ["Italijani"],
-    "variants": "bis",
-    "whereWhen": "Izviđač, Aprilski rat",
-    "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis)"
-  },
-  {
-    "name": "SIM-XIV-H",
-    "country": "Jugoslavija",
-    "armies": ["Kraljevina"],
-    "whereWhen": "Hidroavion",
-    "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force)"
-  },
-  {
-    "name": "SM.75",
-    "country": "Italija",
-    "armies": ["Mađari"],
-    "whereWhen": "Prevezao padobrance, Aprilski rat",
-    "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis)"
-  },
-  {
-    "name": "SM.79",
-    "country": "Italija",
-    "armies": ["Kraljevina", "Italijani", "NDH"],
-    "variants": "K kod Kraljevine",
-    "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
-  },
-  {
-    "name": "SM.82",
-    "country": "Italija",
-    "armies": ["NDH"],
-    "whereWhen": "Transport",
-    "sources": "[NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
-  },
-  {
-    "name": "Spitfire",
-    "country": "Britanija",
-    "armies": ["Partizani", "Britanci"],
-    "variants": "Vb, Vc i IX kod 352. eskadrile",
-    "whereWhen": "Sa Visa od avgusta 1944",
-    "sources": "[352.](https://en.wikipedia.org/wiki/No._352_Squadron_RAF), [BAF](https://en.wikipedia.org/wiki/Balkan_Air_Force)",
-    "models": ["3d/avioni/spitfire", "3d/avioni/spitfire-lowpoly-2", "3d/avioni/spitfire-mk-iv", "3d/avioni/spitfire-mk-xvi"],
-    "statistics": ["spitfire", "spitfire-vc", "spitfire-xvi", "spitfire-iv"]
-  },
-  {
-    "name": "Fw 190 A-5",
-    "country": "Nemačka",
-    "whereWhen": "Prisustvo na jugoslovenskom ratištu nije provereno; model je u katalogu.",
-    "models": ["3d/avioni/fw-190", "3d/avioni/fw-190-wurger"],
-    "statistics": ["fw-190"]
-  },
-  {
-    "name": "P-47D",
-    "country": "SAD",
-    "whereWhen": "Prisustvo na jugoslovenskom ratištu nije provereno; model je u katalogu.",
-    "models": ["3d/avioni/p-47-thunderbolt"],
-    "statistics": ["p-47"]
-  },
-  {
-    "name": "F4U Corsair",
-    "country": "SAD",
-    "whereWhen": "Prisustvo na jugoslovenskom ratištu nije provereno; model je u katalogu.",
-    "models": ["3d/avioni/f4u-corsair-lowpoly"],
-    "statistics": ["f4u-corsair"]
-  },
-  {
-    "name": "Hs 129 B-2",
-    "country": "Nemačka",
-    "whereWhen": "Nije bio na jugoslovenskom ratištu; model je u katalogu.",
-    "models": ["3d/avioni/hs-129"],
-    "statistics": ["hs-129"],
-    "outOfWar": true
-  },
-  {
-    "name": "Me 262 A-1a",
-    "country": "Nemačka",
-    "whereWhen": "Nije bio na jugoslovenskom ratištu; model je u katalogu.",
-    "models": ["3d/avioni/me-262"],
-    "statistics": ["me-262"],
-    "outOfWar": true
-  },
-  {
-    "name": "I-16 tip 24",
-    "country": "SSSR",
-    "whereWhen": "Nije bio na jugoslovenskom ratištu; model je u katalogu.",
-    "models": ["3d/avioni/i-16"],
-    "statistics": ["i-16"],
-    "outOfWar": true
-  }
-]
+{
+  "notes": ["Za Aprilski rat izvor navodi raspored snaga, pa tip nije potvrđen za svaku borbu.", "Vojske su Kraljevsko vazduhoplovstvo, Luftwaffe, Regia Aeronautica, mađarsko, bugarsko, vazduhoplovstvo NDH, partizansko sa 351. i 352. eskadrilom RAF-a, Balkansko vazduhoplovstvo RAF-a (BAF), 15. vazduhoplovna armija SAD i sovjetski odred. Avion bez mesta i vremena kod Kraljevine je iz Aprilskog rata, a kod NDH iz borbi protiv partizana u Hrvatskoj i Bosni, 1941–1945.", "Spitfire Mk IV nije bio serijski lovac: tu oznaku je nosio jedini prototip sa motorom Griffon, DP845, koji je prvi put poleteo 27. 11. 1941. Oznaka je zatim promenjena u Mk XX, da se ne meša sa izviđačkim PR Mk IV, a u aprilu 1942. u Mk XII ([Vikipedija](https://en.wikipedia.org/wiki/Supermarine_Spitfire_(Griffon-powered_variants)), [Secret Projects](https://www.secretprojects.co.uk/threads/clarification-wanted-regarding-spitfire-marks-iv-12-xx-23.32790/)). Izvori se slažu oko DP845 i Mk XII, a razilaze oko toga da li je Mk XX bio DP845 ili drugi prototip DP851. Nenaoružani PR Mk IV leteo je na Mediteranu, ali nad Jugoslavijom nije potvrđen.", "**Neutvrđeno:** 12 sovjetskih Jakova uz Balkansko vazduhoplovstvo od juna 1944, kao i nemački Fw 190, Hs 129, Fw 189 i Do 217 i američki P-47 nad Jugoslavijom; svi su na Balkanu služili, ali ih nijedan pročitan izvor ne vezuje za ovo ratište. Izvori se razlikuju o broju IK-3 i Hurricana u Aprilskom ratu."],
+  "records": [
+    {
+      "name": "A-20 Boston",
+      "country": "SAD",
+      "armies": ["Sovjeti"],
+      "whereWhen": "244. bombarderska divizija 17. vazdušne armije, Beogradska operacija 1944 (B) ([3. ukrajinski front](/docs/references/ww2-yu/avijacija/README.md#sovjetski-3-ukrajinski-front))",
+      "sources": "[244. divizija](https://ru.wikipedia.org/wiki/244-я_бомбардировочная_авиационная_дивизия)"
+    },
+    {
+      "name": "Avia BH-33",
+      "country": "Čehoslovačka",
+      "armies": ["Kraljevina", "NDH"],
+      "variants": "E",
+      "whereWhen": "Aprilski rat; NDH protiv partizana",
+      "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
+    },
+    {
+      "name": "B-17 Flying Fortress",
+      "country": "SAD",
+      "armies": ["Amerikanci"],
+      "variants": "G",
+      "whereWhen": "Leskovac 1944; oboreni nad Srbijom",
+      "sources": "[Halijard](https://en.wikipedia.org/wiki/Operation_Halyard), [BAF](https://en.wikipedia.org/wiki/Balkan_Air_Force)",
+      "models": ["3d/avioni/b-17-flying-fortress"],
+      "statistics": ["b-17"]
+    },
+    {
+      "name": "B-24 Liberator",
+      "country": "SAD",
+      "armies": ["Amerikanci", "Britanci"],
+      "whereWhen": "Oboreni nad Srbijom 1944; britanski kod Zadra; američki na Visu 1944",
+      "sources": "[Halijard](https://en.wikipedia.org/wiki/Operation_Halyard), [BAF](https://en.wikipedia.org/wiki/Balkan_Air_Force), [Vis](https://znaci.org/fotografija.php?br=12066)",
+      "models": ["3d/avioni/b-24-liberator"],
+      "statistics": ["b-24"]
+    },
+    {
+      "name": "B-25 Mitchell",
+      "country": "SAD",
+      "armies": ["Amerikanci"],
+      "whereWhen": "Aerodrom u Srbiji, januar 1945",
+      "sources": "[foto](https://znaci.org/fotografija.php?br=5446)",
+      "models": ["3d/avioni/b-25-mitchell"],
+      "statistics": ["b-25"]
+    },
+    {
+      "name": "Bf 109",
+      "country": "Nemačka",
+      "armies": ["Kraljevina", "Nemci", "NDH", "Bugari"],
+      "variants": "E u Aprilskom ratu; G i K kod NDH od 1944",
+      "whereWhen": "Aprilski rat; NDH 1944–1945; Bugari u Makedoniji 1944",
+      "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [Bugari](https://migflug.com/air-forces/bulgarian-air-force/combat-record/)",
+      "models": ["3d/avioni/bf-109", "3d/avioni/bf-109-lowpoly-2", "3d/avioni/bf-109-e-3"],
+      "statistics": ["bf-109", "bf-109-e3", "bf-109-k4"]
+    },
+    {
+      "name": "Bf 110",
+      "country": "Nemačka",
+      "armies": ["Nemci", "NDH"],
+      "variants": "C u Aprilskom ratu; G-2 kod NDH",
+      "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)",
+      "models": ["3d/avioni/bf-110", "3d/avioni/bf-110-lowpoly"],
+      "statistics": ["bf-110"]
+    },
+    {
+      "name": "Blenheim",
+      "country": "Britanija",
+      "armies": ["Kraljevina", "NDH"],
+      "variants": "I",
+      "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
+    },
+    {
+      "name": "BR.20",
+      "country": "Italija",
+      "armies": ["Italijani", "NDH"],
+      "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
+    },
+    {
+      "name": "Breguet 19",
+      "country": "Francuska, licenca u Kraljevu",
+      "armies": ["Kraljevina", "NDH", "partizani"],
+      "whereWhen": "Prebeg Čajavca partizanima, Kozara 1942",
+      "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [Kozara](/scenes/franjo-kluz/README.md#kozara-majjul-1942)",
+      "statistics": ["breguet"]
+    },
+    {
+      "name": "Bü 131",
+      "country": "Nemačka",
+      "armies": ["NDH"],
+      "sources": "[NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
+    },
+    {
+      "name": "Bü 133",
+      "country": "Nemačka",
+      "armies": ["NDH"],
+      "sources": "[NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
+    },
+    {
+      "name": "C-47 Dakota",
+      "country": "SAD",
+      "armies": ["Amerikanci", "Britanci", "Sovjeti"],
+      "variants": "Dakota III",
+      "whereWhen": "Halijard: Pranjani i Boljanić 1944; sovjetski odred uz BAF od juna 1944",
+      "sources": "[Halijard](https://en.wikipedia.org/wiki/Operation_Halyard), [BAF](https://en.wikipedia.org/wiki/Balkan_Air_Force)",
+      "models": ["3d/avioni/c-47-skytrain"],
+      "statistics": ["c-47"]
+    },
+    {
+      "name": "C.200",
+      "country": "Italija",
+      "armies": ["Italijani"],
+      "whereWhen": "Aprilski rat",
+      "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis)"
+    },
+    {
+      "name": "C.202",
+      "country": "Italija",
+      "armies": ["NDH"],
+      "sources": "[NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
+    },
+    {
+      "name": "C.205",
+      "country": "Italija",
+      "armies": ["NDH"],
+      "sources": "[NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
+    },
+    {
+      "name": "Ca.135",
+      "country": "Italija",
+      "armies": ["Mađari"],
+      "variants": "bis",
+      "whereWhen": "Aprilski rat",
+      "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis)"
+    },
+    {
+      "name": "Ca.311",
+      "country": "Italija",
+      "armies": ["Italijani", "NDH"],
+      "variants": "M kod NDH",
+      "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
+    },
+    {
+      "name": "CANT Z.1007",
+      "country": "Italija",
+      "armies": ["Italijani", "NDH"],
+      "variants": "bis",
+      "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
+    },
+    {
+      "name": "CR.42",
+      "country": "Italija",
+      "armies": ["Italijani", "Mađari", "NDH"],
+      "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)",
+      "statistics": ["fiat-cr42"]
+    },
+    {
+      "name": "DFS 230",
+      "country": "Nemačka",
+      "armies": ["Nemci"],
+      "whereWhen": "Jedrilica, desant na Drvar, 25. 5. 1944",
+      "sources": "[BK 0376](https://bandenkampf.blogspot.com/2018/10/bk0376.html)"
+    },
+    {
+      "name": "Do 16 Wal",
+      "country": "Nemačka",
+      "armies": ["Kraljevina"],
+      "whereWhen": "Hidroavion, Aprilski rat",
+      "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force)"
+    },
+    {
+      "name": "Do 17",
+      "country": "Nemačka, licenca u Kraljevu",
+      "armies": ["Kraljevina", "Nemci", "NDH", "partizani"],
+      "variants": "K kod Kraljevine; Z i P kod Nemaca",
+      "whereWhen": "Bombardovanje Beograda, 6. 4. 1941; prebegli Do 17 NDH kod partizana u Glamoču, uništen 27. 11. 1943",
+      "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [BK 0145](https://bandenkampf.blogspot.com/2016/03/bk0145.html), [ASN](https://aviation-safety.net/wikibase/177027), [foto](https://znaci.org/odrednica.php?slug=partizanska-avijacija)",
+      "models": ["3d/avioni/do-17"],
+      "statistics": ["do-17"]
+    },
+    {
+      "name": "Do 22",
+      "country": "Nemačka",
+      "armies": ["Kraljevina"],
+      "variants": "K",
+      "whereWhen": "Hidroavion; osam je odletelo u Egipat",
+      "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force)"
+    },
+    {
+      "name": "F4U Corsair",
+      "country": "SAD",
+      "whereWhen": "Prisustvo na jugoslovenskom ratištu nije provereno; model je u katalogu.",
+      "models": ["3d/avioni/f4u-corsair-lowpoly"],
+      "statistics": ["f4u-corsair"]
+    },
+    {
+      "name": "Fi 156 Storch",
+      "country": "Nemačka",
+      "armies": ["Kraljevina", "Nemci", "NDH"],
+      "whereWhen": "Izviđač i veza SS divizije Prinz Eugen, Hercegovina 1943–1944",
+      "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [BK 0278](https://bandenkampf.blogspot.com/2017/10/bk0278.html), [BK 0279](https://bandenkampf.blogspot.com/2017/10/bk0279.html)",
+      "models": ["3d/avioni/fieseler-storch"],
+      "statistics": ["storch"]
+    },
+    {
+      "name": "Fi 167",
+      "country": "Nemačka",
+      "armies": ["NDH"],
+      "whereWhen": "Torpedni bombarder",
+      "sources": "[NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
+    },
+    {
+      "name": "Fizir FP-2",
+      "country": "Jugoslavija",
+      "armies": ["NDH"],
+      "sources": "[NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
+    },
+    {
+      "name": "Fury II",
+      "country": "Britanija",
+      "armies": ["Kraljevina", "NDH"],
+      "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
+    },
+    {
+      "name": "Fw 190 A-5",
+      "country": "Nemačka",
+      "whereWhen": "Prisustvo na jugoslovenskom ratištu nije provereno; model je u katalogu.",
+      "models": ["3d/avioni/fw-190", "3d/avioni/fw-190-wurger"],
+      "statistics": ["fw-190"]
+    },
+    {
+      "name": "G.50",
+      "country": "Italija",
+      "armies": ["Italijani", "NDH"],
+      "whereWhen": "Iz Albanije u Aprilskom ratu",
+      "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)",
+      "models": ["3d/avioni/fiat-g-50"],
+      "statistics": ["g-50"]
+    },
+    {
+      "name": "Halifax",
+      "country": "Britanija",
+      "armies": ["Britanci"],
+      "whereWhen": "Uništen na zemlji kod Grabovnice, 31. 12. 1944",
+      "sources": "[vazdušni rat](https://en.wikipedia.org/wiki/Air_warfare_in_Yugoslavia_(1941%E2%80%931945))"
+    },
+    {
+      "name": "He 70",
+      "country": "Nemačka",
+      "armies": ["Mađari"],
+      "whereWhen": "Izviđač, Aprilski rat",
+      "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis)",
+      "models": ["3d/avioni/he-70"],
+      "statistics": ["he-70"]
+    },
+    {
+      "name": "He 111",
+      "country": "Nemačka",
+      "armies": ["Nemci"],
+      "variants": "H",
+      "whereWhen": "Aprilski rat, iz Austrije; Aerodrom Podgorica, 22. 5. 1943",
+      "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [BK 0252](https://bandenkampf.blogspot.com/2017/09/bk0252.html), [BK 0145](https://bandenkampf.blogspot.com/2016/03/bk0145.html)",
+      "models": ["3d/avioni/he-111", "3d/avioni/he-111-b"],
+      "statistics": ["he-111"]
+    },
+    {
+      "name": "Hs 123",
+      "country": "Nemačka",
+      "armies": ["Nemci"],
+      "variants": "A",
+      "whereWhen": "Aprilski rat, iz Bugarske",
+      "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis)",
+      "models": ["3d/avioni/hs-123"],
+      "statistics": ["hs-123"]
+    },
+    {
+      "name": "Hs 126",
+      "country": "Nemačka",
+      "armies": ["Nemci"],
+      "whereWhen": "Vukao jedrilice, desant na Drvar 1944; kod SS divizije Prinz Eugen, 1942–1943",
+      "sources": "[Drvar](https://en.wikipedia.org/wiki/Operation_R%C3%B6sselsprung_(1944)), [BK 0137](https://bandenkampf.blogspot.com/2016/02/bk0137.html)"
+    },
+    {
+      "name": "Hs 129 B-2",
+      "country": "Nemačka",
+      "whereWhen": "Nije bio na jugoslovenskom ratištu; model je u katalogu.",
+      "models": ["3d/avioni/hs-129"],
+      "statistics": ["hs-129"],
+      "outOfWar": true
+    },
+    {
+      "name": "Hurricane",
+      "country": "Britanija, licenca u Zemunu",
+      "armies": ["Kraljevina", "partizani", "Britanci"],
+      "variants": "I u Aprilskom ratu; IIC i IV kod 351. i 352. eskadrile",
+      "whereWhen": "Partizani sa Visa i iz Zemunika 1944–1945",
+      "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [351.](https://en.wikipedia.org/wiki/No._351_Squadron_RAF), [352.](https://en.wikipedia.org/wiki/No._352_Squadron_RAF), [BAF](https://en.wikipedia.org/wiki/Balkan_Air_Force)",
+      "statistics": ["hurricane"]
+    },
+    {
+      "name": "I-16 tip 24",
+      "country": "SSSR",
+      "whereWhen": "Nije bio na jugoslovenskom ratištu; model je u katalogu.",
+      "models": ["3d/avioni/i-16"],
+      "statistics": ["i-16"],
+      "outOfWar": true
+    },
+    {
+      "name": "IK-2",
+      "country": "Jugoslavija",
+      "armies": ["Kraljevina", "NDH"],
+      "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
+    },
+    {
+      "name": "IK-3",
+      "country": "Jugoslavija",
+      "armies": ["Kraljevina"],
+      "whereWhen": "Odbrana Beograda 1941",
+      "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force)"
+    },
+    {
+      "name": "Il-2",
+      "country": "SSSR",
+      "armies": ["Sovjeti", "partizani"],
+      "whereWhen": "Sovjetske jurišne divizije od Beogradske operacije do maja 1945 ([3. ukrajinski front](/docs/references/ww2-yu/avijacija/README.md#sovjetski-3-ukrajinski-front)); partizanska jurišna divizija od januara 1945",
+      "sources": "[JRV](https://en.wikipedia.org/wiki/Yugoslav_Air_Force), [Vitrukova grupa](https://ru.wikipedia.org/wiki/Авиагруппа_генерал-майора_Витрука)",
+      "models": ["3d/avioni/il-2", "3d/avioni/il-2-sa-raketama"],
+      "statistics": ["il2"]
+    },
+    {
+      "name": "Jak-1",
+      "country": "SSSR",
+      "armies": ["Sovjeti", "partizani"],
+      "whereWhen": "Vitrukova grupa, 1944–1945 ([3. ukrajinski front](/docs/references/ww2-yu/avijacija/README.md#sovjetski-3-ukrajinski-front)); 111. lovački puk, Kupusina kod Sombora, maj 1945",
+      "sources": "[foto](https://znaci.org/fotografija.php?br=16333), [Vitrukova grupa](https://ru.wikipedia.org/wiki/Авиагруппа_генерал-майора_Витрука)",
+      "statistics": ["yak"]
+    },
+    {
+      "name": "Jak-3",
+      "country": "SSSR",
+      "armies": ["Sovjeti", "partizani"],
+      "whereWhen": "Vitrukova grupa i 288. lovačka divizija, Niš 1944 ([3. ukrajinski front](/docs/references/ww2-yu/avijacija/README.md#sovjetski-3-ukrajinski-front)); oprema partizana, kraj rata",
+      "sources": "[JRV](https://en.wikipedia.org/wiki/Yugoslav_Air_Force), [Vitrukova grupa](https://ru.wikipedia.org/wiki/Авиагруппа_генерал-майора_Витрука)"
+    },
+    {
+      "name": "Jak-7",
+      "country": "SSSR",
+      "armies": ["Sovjeti", "partizani"],
+      "whereWhen": "Vitrukova grupa, 1944–1945 ([3. ukrajinski front](/docs/references/ww2-yu/avijacija/README.md#sovjetski-3-ukrajinski-front)); oprema partizana, kraj rata",
+      "sources": "[JRV](https://en.wikipedia.org/wiki/Yugoslav_Air_Force), [Vitrukova grupa](https://ru.wikipedia.org/wiki/Авиагруппа_генерал-майора_Витрука)"
+    },
+    {
+      "name": "Jak-9",
+      "country": "SSSR",
+      "armies": ["Sovjeti", "partizani"],
+      "variants": "T",
+      "whereWhen": "288. lovačka divizija, aerodrom Niš, novembar 1944 (B) ([3. ukrajinski front](/docs/references/ww2-yu/avijacija/README.md#sovjetski-3-ukrajinski-front)); oprema partizana, kraj rata",
+      "sources": "[JRV](https://en.wikipedia.org/wiki/Yugoslav_Air_Force), [Niški incident](https://en.wikipedia.org/wiki/Ni%C5%A1_incident)",
+      "models": ["3d/avioni/jak-9"],
+      "statistics": ["yak-9"]
+    },
+    {
+      "name": "Ju 52",
+      "country": "Nemačka",
+      "armies": ["Nemci", "NDH"],
+      "whereWhen": "Aprilski rat; desant na Drvar 1944; 4. transportna eskadra, iz Petrovgrada na Drvar, 25. 5. 1944",
+      "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [Drvar](https://en.wikipedia.org/wiki/Operation_R%C3%B6sselsprung_(1944)), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [BK 0244](https://bandenkampf.blogspot.com/2017/08/bk0244.html), [BK 0376](https://bandenkampf.blogspot.com/2018/10/bk0376.html)",
+      "models": ["3d/avioni/ju-52"],
+      "statistics": ["ju-52"]
+    },
+    {
+      "name": "Ju 86",
+      "country": "Nemačka",
+      "armies": ["Mađari"],
+      "whereWhen": "Aprilski rat",
+      "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis)"
+    },
+    {
+      "name": "Ju 87",
+      "country": "Nemačka",
+      "armies": ["Nemci", "Italijani", "NDH", "Bugari"],
+      "variants": "B i R 1941; D kod NDH",
+      "whereWhen": "Aprilski rat; Drvar 1944; Bugari u Makedoniji 1944; StG 3 nad Bosnom u operaciji Weiss 1943; Kotor, septembar 1943; Ju 87 D 151. jurišne eskadre u Crnoj Gori, oktobar 1943; Bileća, maj 1943",
+      "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [Drvar](https://en.wikipedia.org/wiki/Operation_R%C3%B6sselsprung_(1944)), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [Bugari](https://migflug.com/air-forces/bulgarian-air-force/combat-record/), [BK 0338](https://bandenkampf.blogspot.com/2018/05/bk0338.html), [BK 0256](https://bandenkampf.blogspot.com/2017/09/bk0256.html), [BK 0144](https://bandenkampf.blogspot.com/2016/03/bk0144.html), [BK 0369](https://bandenkampf.blogspot.com/2018/10/bk0369.html)",
+      "models": ["3d/avioni/ju-87", "3d/avioni/ju-87-lowpoly"],
+      "statistics": ["ju-87"]
+    },
+    {
+      "name": "Ju 88",
+      "country": "Nemačka",
+      "armies": ["Nemci"],
+      "variants": "A i D",
+      "whereWhen": "Aprilski rat",
+      "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis)",
+      "models": ["3d/avioni/ju-88"],
+      "statistics": ["ju-88"]
+    },
+    {
+      "name": "La-5",
+      "country": "SSSR",
+      "armies": ["Sovjeti"],
+      "variants": "FN",
+      "whereWhen": "295. lovačka divizija, 164. puk, Beogradska operacija 1944 (B) ([3. ukrajinski front](/docs/references/ww2-yu/avijacija/README.md#sovjetski-3-ukrajinski-front))",
+      "sources": "[164. puk](https://www.armedconflicts.com/164-IAP-t23204), [295. divizija](https://ru.wikipedia.org/wiki/295-я_истребительная_авиационная_дивизия)",
+      "models": ["3d/avioni/la-5fn", "3d/avioni/la-5fn-2"],
+      "statistics": ["la-5fn"]
+    },
+    {
+      "name": "Me 262 A-1a",
+      "country": "Nemačka",
+      "whereWhen": "Nije bio na jugoslovenskom ratištu; model je u katalogu.",
+      "models": ["3d/avioni/me-262"],
+      "statistics": ["me-262"],
+      "outOfWar": true
+    },
+    {
+      "name": "MS.406",
+      "country": "Francuska",
+      "armies": ["NDH"],
+      "sources": "[NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
+    },
+    {
+      "name": "P-38 Lightning",
+      "country": "SAD",
+      "armies": ["Amerikanci"],
+      "whereWhen": "Pratnja Halijarda, 16 aviona 27. 12. 1944",
+      "sources": "[Halijard](https://en.wikipedia.org/wiki/Operation_Halyard)",
+      "models": ["3d/avioni/p-38-lightning"],
+      "statistics": ["p-38"]
+    },
+    {
+      "name": "P-40 Warhawk",
+      "country": "SAD",
+      "armies": ["Amerikanci"],
+      "variants": "F",
+      "whereWhen": "Oboren kod Višića (Čapljina), 13. 11. 1943",
+      "sources": "[BK 0152](https://bandenkampf.blogspot.com/2016/04/bk0152.html)"
+    },
+    {
+      "name": "P-47D",
+      "country": "SAD",
+      "whereWhen": "Prisustvo na jugoslovenskom ratištu nije provereno; model je u katalogu.",
+      "models": ["3d/avioni/p-47-thunderbolt"],
+      "statistics": ["p-47"]
+    },
+    {
+      "name": "P-51 Mustang",
+      "country": "SAD",
+      "armies": ["Amerikanci"],
+      "whereWhen": "Pratnja Halijarda",
+      "sources": "[Halijard](https://en.wikipedia.org/wiki/Operation_Halyard)",
+      "models": ["3d/avioni/p-51-mustang"],
+      "statistics": ["p-51"]
+    },
+    {
+      "name": "Po-2 (U-2)",
+      "country": "SSSR",
+      "armies": ["Partizani", "Sovjeti"],
+      "whereWhen": "Eskadrila za vezu na Visu 1944; 13 u sovjetskoj Vitrukovoj grupi ([3. ukrajinski front](/docs/references/ww2-yu/avijacija/README.md#sovjetski-3-ukrajinski-front))",
+      "sources": "[foto](https://znaci.org/fotografija.php?br=5227), [hronologija](https://znaci.org/odrednica.php?slug=partizanska-avijacija)"
+    },
+    {
+      "name": "Potez 25",
+      "country": "Francuska, licenca Ikarus",
+      "armies": ["Kraljevina", "NDH", "partizani"],
+      "whereWhen": "Prebeg Kluza partizanima, Kozara 1942",
+      "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [Franjo Kluz](https://en.wikipedia.org/wiki/Franjo_Kluz)",
+      "models": ["3d/avioni/potez-25"],
+      "statistics": ["potez"]
+    },
+    {
+      "name": "Potez 630",
+      "country": "Francuska",
+      "armies": ["Kraljevina"],
+      "whereWhen": "Dva lovca",
+      "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force)"
+    },
+    {
+      "name": "PVT",
+      "country": "Jugoslavija",
+      "armies": ["NDH"],
+      "whereWhen": "Laki napadač",
+      "sources": "[NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
+    },
+    {
+      "name": "R-100",
+      "country": "Jugoslavija",
+      "armies": ["NDH"],
+      "whereWhen": "Poslednji napad NDH, maj 1945",
+      "sources": "[NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
+    },
+    {
+      "name": "Ro.37",
+      "country": "Italija",
+      "armies": ["Italijani"],
+      "variants": "bis",
+      "whereWhen": "Izviđač, Aprilski rat",
+      "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis)"
+    },
+    {
+      "name": "SIM-XIV-H",
+      "country": "Jugoslavija",
+      "armies": ["Kraljevina"],
+      "whereWhen": "Hidroavion",
+      "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force)"
+    },
+    {
+      "name": "SM.75",
+      "country": "Italija",
+      "armies": ["Mađari"],
+      "whereWhen": "Prevezao padobrance, Aprilski rat",
+      "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis)"
+    },
+    {
+      "name": "SM.79",
+      "country": "Italija",
+      "armies": ["Kraljevina", "Italijani", "NDH"],
+      "variants": "K kod Kraljevine",
+      "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
+    },
+    {
+      "name": "SM.82",
+      "country": "Italija",
+      "armies": ["NDH"],
+      "whereWhen": "Transport",
+      "sources": "[NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
+    },
+    {
+      "name": "Spitfire",
+      "country": "Britanija",
+      "armies": ["Partizani", "Britanci"],
+      "variants": "Vb, Vc i IX kod 352. eskadrile",
+      "whereWhen": "Sa Visa od avgusta 1944",
+      "sources": "[352.](https://en.wikipedia.org/wiki/No._352_Squadron_RAF), [BAF](https://en.wikipedia.org/wiki/Balkan_Air_Force)",
+      "models": ["3d/avioni/spitfire", "3d/avioni/spitfire-lowpoly-2", "3d/avioni/spitfire-mk-iv", "3d/avioni/spitfire-mk-xvi"],
+      "statistics": ["spitfire", "spitfire-vc", "spitfire-xvi", "spitfire-iv"]
+    }
+  ]
+}

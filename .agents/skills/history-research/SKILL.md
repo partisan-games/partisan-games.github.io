@@ -9,7 +9,7 @@ Pravila dokaza su u [istorijskoj vernosti](../../../docs/IGRE.md#istorijska-vern
 
 ## Redosled
 
-1. **Šta igra traži.** Balans igre (brzina, šteta, učestalost) ne traži izvor ([STATISTIKE](../../../docs/STATISTIKE.md)), a vlasnikova odluka koja odstupa od istorije, kao siva nemačka vozila, ne istražuje se ponovo.
+1. **Šta igra traži.** Balans igre (brzina, šteta, učestalost) ne traži izvor ([ARHITEKTURA](../../../docs/ARHITEKTURA.md#gradivni-blokovi)), a vlasnikova odluka koja odstupa od istorije, kao siva nemačka vozila, ne istražuje se ponovo.
 2. **Prvo postojeće.** Pročitaj matično mesto teme iz [tabele znanja](../../../docs/DOCS.md#gde-pripada-znanje) i njegov indeks izvora pre nove pretrage. Za oružje partizana prvo [Oružje NOB](../../../docs/IGRE.md#oruzje-nob), za uniforme [mapu uniformi](../../../docs/ART.md#mapa-uniformi), za boje vozila [istorijsku boju](../../../docs/OBRADA-3D.md#istorijska-boja).
 3. **Pretraga** po pravilima dokaza iz [istorijske vernosti](../../../docs/IGRE.md#istorijska-vernost); podatak bez izvora tretira se po [pravilu istorije](../../../docs/DOCS.md#rad-agenata).
 4. **Zapis u istom prolazu**, u matično mesto teme, sa izvorom, kontekstom i ograničenjem; podatak za kod ide u JSON zapis sa `source`. Vlasniku se javlja zaključak i link na zapis.

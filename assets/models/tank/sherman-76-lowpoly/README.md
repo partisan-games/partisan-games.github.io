@@ -1,6 +1,6 @@
 # Sherman 76 lowpoly
 
-[model.glb](model.glb) je vlasnikov `sherman_lowpoly.glb` (7. 12. 2026): američki srednji tenk sa kupolom T23 i topom 76 mm sa gasnom kočnicom, na vešanju VVSS. Novozelanđani u Trstu imali su Shermane sa topom 75 mm i Fireflyje ([verzije](../../../../docs/TENKOVI.md#verzije-šermana-u-trstu)), pa ovaj u Jugoslaviji nije potvrđen. Model iz SketchUp-a bio je jedan sivi komad bez slika: linije preko ivica, naličja i [skrivene strane](../../../../scripts/glb-without-hidden.py) su skinute (14.410 na 6.036), a model je presložen [skriptom](../../../../scripts/stl-to-glb.py) sa gusenicama, točkovima i vešanjem izabranim u svoj materijal:
+[model.glb](model.glb) je vlasnikov `sherman_lowpoly.glb` (7. 12. 2026): američki srednji tenk sa kupolom T23 i topom 76 mm sa gasnom kočnicom, na vešanju VVSS. Novozelanđani u Trstu imali su Shermane sa topom 75 mm i Fireflyje ([verzije](../../../../pages/enciklopedija.html#tenkovi)), pa ovaj u Jugoslaviji nije potvrđen. Model iz SketchUp-a bio je jedan sivi komad bez slika: linije preko ivica, naličja i [skrivene strane](../../../../scripts/glb-without-hidden.py) su skinute (14.410 na 6.036), a model je presložen [skriptom](../../../../scripts/stl-to-glb.py) sa gusenicama, točkovima i vešanjem izabranim u svoj materijal:
 
 ```
 blender -b --factory-startup -P scripts/stl-to-glb.py -- sherman.stl model.glb 6036 --part track=pick:-137,-1,38:137,36,61:1000 --part track=pick:-137,-1,-61:137,36,-38:1000

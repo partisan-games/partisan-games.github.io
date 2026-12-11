@@ -4263,9 +4263,9 @@
        ]
       },
       {
-       "name": "wiki-terrain",
+       "name": "wiki-smooth-terrain",
        "files": [
-        ["model.glb",0.1]
+        ["model.glb",0.0]
        ],
        "folders": []
       },
@@ -4442,7 +4442,15 @@
        "files": [
         ["dunkelgrau.glb",0.1]
        ],
-       "folders": []
+       "folders": [
+        {
+         "name": "art-source",
+         "files": [
+          ["dunkelgrau.glb",0.1]
+         ],
+         "folders": []
+        }
+       ]
       },
       {
        "name": "is-2-lowpoly",
@@ -4987,9 +4995,18 @@
         {
          "name": "sdkfz-222",
          "files": [
-          ["model.glb",0.2]
+          ["model.glb",0.1]
          ],
-         "folders": []
+         "folders": [
+          {
+           "name": "art-source",
+           "files": [
+            ["marked.glb",0.2],
+            ["model.glb",0.2]
+           ],
+           "folders": []
+          }
+         ]
         },
         {
          "name": "sdkfz-222-2",

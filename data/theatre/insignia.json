@@ -1,0 +1,400 @@
+[
+  {
+    "id": "partizani",
+    "title": "Partizani",
+    "army": "Partizani",
+    "records": [
+      {
+        "name": "Partizanska zastava",
+        "description": "Plavo-belo-crvena trobojka sa crvenom petokrakom u sredini; usvojena na savetovanju u Stolicama 26. 9. 1941. Javno vlasništvo, vektor prema crwflags.com. [Commons](https://commons.wikimedia.org/wiki/File:Flag_of_Yugoslavia_(1943%E2%80%931946).svg).",
+        "images": [
+          {
+            "src": "/docs/references/ww2-yu/zastave/partizanska-1941.svg",
+            "alt": "Partizanska zastava",
+            "width": 96,
+            "height": 48
+          }
+        ]
+      },
+      {
+        "name": "Zastava srpskih partizana",
+        "description": "Crveno-plavo-bela srpska trobojka sa crvenom petokrakom na sredini; zastava Federalne Srbije 1943–1946. Vektor Haisollokopas (2024), CC0, [Commons](https://commons.wikimedia.org/wiki/File:Flag_of_Serbia_(1943-1946,_3-2).svg).",
+        "images": [
+          {
+            "src": "/docs/references/ww2-yu/zastave/srpska-partizanska.svg",
+            "alt": "Zastava srpskih partizana",
+            "width": 96,
+            "height": 64
+          }
+        ]
+      },
+      {
+        "name": "Zastava Prve proleterske brigade",
+        "description": "Uspravna crvena zastava sa resama: petokraka u sredini, srp i čekić gore levo i ćirilični natpis „Прва пролетерска народно-ослободилачка ударна бригада” u dva uspravna reda. Fotografija originala u Vojnom muzeju u Beogradu, autor nepoznat, pre 1980; javno vlasništvo (državni arhivi SFRJ), [Vikipedija](https://sh.wikipedia.org/wiki/Datoteka:Zastava_prve_brigade.jpg).",
+        "images": [
+          {
+            "src": "/docs/references/ww2-yu/partizanske-uniforme/zastava-prve-brigade.jpg",
+            "alt": "Zastava Prve proleterske brigade",
+            "width": 98,
+            "height": 125
+          }
+        ]
+      },
+      {
+        "name": "Zastava Treće srpske proleterske brigade",
+        "description": "Crvena zastava sa zlatnim resama: zlatna petokraka sa srpom i čekićem u sredini i zlatni ćirilični natpis rukopisnim slovima „Трећа српска пролетерска народно-ослободилачка ударна бригада”. Fotografija sa ulice u Beogradu, 2018, autor Pinki, CC BY-SA 4.0, [Commons](https://commons.wikimedia.org/wiki/File:Zastava_Tre%C4%87e_srpske_proleterske_NOU_brigade.jpg); zastava deluje nova, pa je verovatno kopija originala.",
+        "images": [
+          {
+            "src": "/docs/references/ww2-yu/partizanske-uniforme/zastava-trece-srpske-brigade.jpg",
+            "alt": "Zastava Treće srpske proleterske brigade",
+            "width": 96,
+            "height": 65
+          }
+        ]
+      },
+      {
+        "name": "Zastava 3. istarske brigade",
+        "description": "Crveno-belo-plava trobojka sa zlatnim resama i crvenom petokrakom sa zlatnim rubom; zlatni natpis „3. ISTARSKA” na crvenom i „NARODNOOSLOBODILAČKA BRIGADA” na plavom polju. Savremena fotografija zastave izložene u prostoriji, iz galerije članka „Kome smeta zastava proletera” na [Antifašističkom vjesniku](https://www.antifasisticki-vjesnik.org/userfiles/images/antifasisticki_vjesnik/news/Kome_smeta_zastava_proletera_/gallery/20476509_1889971791254864_7816340593399290223_n.jpg); autor i prava nisu navedeni, samo interna referenca.",
+        "images": [
+          {
+            "src": "/docs/references/ww2-yu/partizanske-uniforme/zastava-trece-istarske-brigade.jpg",
+            "alt": "Zastava 3. istarske brigade",
+            "width": 96,
+            "height": 54
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cetnici",
+    "title": "Četnici",
+    "army": "Četnici",
+    "records": [
+      {
+        "name": "Zastava Kraljevine Jugoslavije",
+        "description": "Plavo-belo-crvena trobojka bez znaka, državna zastava do 1941; nosila ju je kraljevska vojska u otadžbini. Javno vlasništvo. [Commons](https://commons.wikimedia.org/wiki/File:Flag_of_Yugoslavia_(1918%E2%80%931941).svg).",
+        "images": [
+          {
+            "src": "/docs/references/ww2-yu/zastave/kraljevina-jugoslavija.svg",
+            "alt": "Zastava Kraljevine Jugoslavije",
+            "width": 96,
+            "height": 64
+          }
+        ]
+      },
+      {
+        "name": "Zastava četnika",
+        "description": "Crna zastava sa belom mrtvačkom glavom i ukrštenim kostima i natpisom „За краља и отаџбину — Слобода или смрт”. Javno vlasništvo, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Flag_of_the_Chetniks.svg).",
+        "images": [
+          {
+            "src": "/docs/references/ww2-yu/cetnicke-uniforme/zastava.svg",
+            "alt": "Zastava četnika",
+            "width": 96,
+            "height": 62
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ndh-ustase-i-domobrani",
+    "title": "NDH, ustaše i domobrani",
+    "army": "NDH, ustaše i domobrani",
+    "records": [
+      {
+        "name": "Zastava NDH",
+        "description": "Crveno-belo-plava trobojka sa šahovnicom u sredini i ustaškim znakom „U” u gornjem levom uglu, po zakonskoj odredbi od 28. 4. 1941. Javno vlasništvo. [Commons](https://commons.wikimedia.org/wiki/File:Flag_of_Croatia_(1941%E2%80%931945).svg).",
+        "images": [
+          {
+            "src": "/docs/references/ww2-yu/zastave/ndh.svg",
+            "alt": "Zastava NDH",
+            "width": 96,
+            "height": 64
+          }
+        ]
+      },
+      {
+        "name": "Znak ustaša",
+        "description": "Plavo slovo „U” sa plamenom granatom i šahovnicom u njoj; autor značke nepoznat, vektor Nanin7. Javno vlasništvo. [Commons](https://commons.wikimedia.org/wiki/File:Usta%C5%A1e_symbol.svg).",
+        "images": [
+          {
+            "src": "/docs/references/ww2-yu/zastave/ustase-znak.svg",
+            "alt": "Znak ustaša",
+            "width": 56,
+            "height": 80
+          }
+        ]
+      },
+      {
+        "name": "Oznaka aviona NDH 1941–1944",
+        "description": "Kvadratna crveno-bela šahovnica od 5 × 5 polja, belih uglova, bez ruba, na krilima i repu; trup izvori ne navode, pa je u igri i na trupu umesto krsta. Nose je Do 17 u Rajlovcu i u katalogu. Javno vlasništvo. [Commons](https://commons.wikimedia.org/wiki/File:Roundel_of_the_Croatian_Air_Force_1941.svg), [Air Force of the Independent State of Croatia](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia).",
+        "images": [
+          {
+            "src": "/docs/references/ww2-yu/zastave/ndh-avioni-1941.svg",
+            "alt": "Oznaka aviona NDH 1941–1944",
+            "width": 64,
+            "height": 64
+          }
+        ]
+      },
+      {
+        "name": "Oznaka aviona NDH 1944–1945",
+        "description": "Crni trolisni krst na belom polju, na krilima i trupu; na repu šahovnica u štitu. Zamenila je šahovnicu 1944. (Commons) ili januara 1945. (Wikipedia). Javno vlasništvo. [Commons](https://commons.wikimedia.org/wiki/File:Croatian_roundel_WW2.svg).",
+        "images": [
+          {
+            "src": "/docs/references/ww2-yu/zastave/ndh-avioni-1944.svg",
+            "alt": "Oznaka aviona NDH 1944–1945",
+            "width": 64,
+            "height": 64
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "glavni-simboli",
+    "title": "Glavni simboli",
+    "army": "Nemci",
+    "records": [
+      {
+        "name": "Kukasti krst",
+        "description": "Crni kukasti krst nagnut za 45° u belom krugu na crvenom polju, znak nacističke partije i srce nemačke zastave 1935–1945. Vektor Fibonacci, javno vlasništvo, [Commons](https://commons.wikimedia.org/wiki/File:Nazi_Swastika.svg).",
+        "images": [
+          {
+            "src": "/docs/references/ww2-yu/zastave/svastika.svg",
+            "alt": "Kukasti krst",
+            "width": 64,
+            "height": 64
+          }
+        ]
+      },
+      {
+        "name": "Balkenkreuz",
+        "description": "Crni krst ravnih krakova sa belim rubom, znak Wehrmachta na tenkovima, vozilima i avionima. Vektor David Liuzzo, javno vlasništvo, [Commons](https://commons.wikimedia.org/wiki/File:Balkenkreuz.svg).",
+        "images": [
+          {
+            "src": "/docs/references/ww2-yu/zastave/balkenkreuz.svg",
+            "alt": "Balkenkreuz",
+            "width": 64,
+            "height": 64
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "oznake-jedinica",
+    "title": "Oznake jedinica",
+    "army": "Nemci",
+    "intro": "Predmeti iz zbirki, fotografisani u boji: boja je ona sa fotografije predmeta. Oznaka pripada jedinici, pa se crta samo uz njenu uniformu.",
+    "records": [
+      {
+        "name": "Odal runa — 7. SS „Prinz Eugen”",
+        "description": "Kragna: bela vezena runa na crnoj podlozi. Runa u krugu je divizijski znak, retko na levom rukavu, a vidi se i na vozilima. Uz to manžetna traka „Prinz Eugen” na levom podlaktu. [Bandenkampf 0088](https://bandenkampf.blogspot.com/2015/11/bk0088.html) · Wehrmacht Awards Forum / chahler.",
+        "images": [
+          {
+            "src": "/docs/references/ww2-yu/nemacke-uniforme/images/bandenkampf/oznake/bk0088.jpg",
+            "alt": "Odal runa — 7. SS „Prinz Eugen”",
+            "width": 96,
+            "height": 72
+          }
+        ]
+      },
+      {
+        "name": "SS rune — Waffen-SS",
+        "description": "Kragna: dve rune na crnoj podlozi, opšta oznaka Waffen-SS-a. [Bandenkampf 0087](https://bandenkampf.blogspot.com/2015/11/bk0087.html) · United States Holocaust Memorial Museum, 2003.112.16.",
+        "images": [
+          {
+            "src": "/docs/references/ww2-yu/nemacke-uniforme/images/bandenkampf/oznake/bk0087.jpg",
+            "alt": "SS rune — Waffen-SS",
+            "width": 96,
+            "height": 72
+          }
+        ]
+      },
+      {
+        "name": "Handžar i šahovnica — 13. SS „Handschar”",
+        "description": "Kragna: ruka sa handžarom i kukastim krstom. Levi rukav: hrvatski grb na crnoj podlozi; isti štit nosi i 23. SS „Kama”. [Bandenkampf 0089](https://bandenkampf.blogspot.com/2015/11/bk0089.html) · United States Holocaust Memorial Museum, 1990.152.1 · [Bandenkampf 0099](https://bandenkampf.blogspot.com/2015/11/bk0099.html) · War Relics Forum / Adrian Stevenson.",
+        "images": [
+          {
+            "src": "/docs/references/ww2-yu/nemacke-uniforme/images/bandenkampf/oznake/bk0089.jpg",
+            "alt": "Handžar i šahovnica — 13. SS „Handschar”",
+            "width": 96,
+            "height": 72
+          },
+          {
+            "src": "/docs/references/ww2-yu/nemacke-uniforme/images/bandenkampf/oznake/bk0099.jpg",
+            "alt": "Handžar i šahovnica — 13. SS „Handschar”",
+            "width": 96,
+            "height": 72
+          }
+        ]
+      },
+      {
+        "name": "Fes — 13. i 23. SS divizija",
+        "description": "Sivozeleni poljski i crveni svečani fes, oba sa SS orlom i mrtvačkom glavom, sa tamnom kićankom. [Bandenkampf 0102](https://bandenkampf.blogspot.com/2015/11/bk0102.html) · United States Holocaust Memorial Museum, 1991.196.1 · [Bandenkampf 0103](https://bandenkampf.blogspot.com/2015/11/bk0103.html) · Wehrmacht Awards Forum / BenVK.",
+        "images": [
+          {
+            "src": "/docs/references/ww2-yu/nemacke-uniforme/images/bandenkampf/oznake/bk0102.jpg",
+            "alt": "Fes — 13. i 23. SS divizija",
+            "width": 96,
+            "height": 72
+          },
+          {
+            "src": "/docs/references/ww2-yu/nemacke-uniforme/images/bandenkampf/oznake/bk0103.jpg",
+            "alt": "Fes — 13. i 23. SS divizija",
+            "width": 96,
+            "height": 72
+          }
+        ]
+      },
+      {
+        "name": "Runolist — brdske jedinice Heer-a",
+        "description": "Metalni na levoj strani kape i ovalni na desnom rukavu. Nosile su ga i brdske jedinice policije. [Bandenkampf 0096](https://bandenkampf.blogspot.com/2015/11/bk0096.html) · Wehrmacht Awards Forum / kenneth wolfe · [Bandenkampf 0093](https://bandenkampf.blogspot.com/2015/11/bk0093.html) · Wehrmacht Awards Forum / Alex Ciavaglia.",
+        "images": [
+          {
+            "src": "/docs/references/ww2-yu/nemacke-uniforme/images/bandenkampf/oznake/bk0096.jpg",
+            "alt": "Runolist — brdske jedinice Heer-a",
+            "width": 96,
+            "height": 72
+          },
+          {
+            "src": "/docs/references/ww2-yu/nemacke-uniforme/images/bandenkampf/oznake/bk0093.jpg",
+            "alt": "Runolist — brdske jedinice Heer-a",
+            "width": 96,
+            "height": 72
+          }
+        ]
+      },
+      {
+        "name": "Runolist — brdske jedinice Waffen-SS",
+        "description": "Vezen na crnoj podlozi na kapi i ovalni crni na rukavu; Prinz Eugen ga nosi uz Odal runu. [Bandenkampf 0095](https://bandenkampf.blogspot.com/2015/11/bk0095.html) · Wehrmacht Awards Forum / Ron P · [Bandenkampf 0092](https://bandenkampf.blogspot.com/2015/11/bk0092.html) · Wehrmacht Awards Forum / RonR.",
+        "images": [
+          {
+            "src": "/docs/references/ww2-yu/nemacke-uniforme/images/bandenkampf/oznake/bk0095.jpg",
+            "alt": "Runolist — brdske jedinice Waffen-SS",
+            "width": 96,
+            "height": 72
+          },
+          {
+            "src": "/docs/references/ww2-yu/nemacke-uniforme/images/bandenkampf/oznake/bk0092.jpg",
+            "alt": "Runolist — brdske jedinice Waffen-SS",
+            "width": 96,
+            "height": 72
+          }
+        ]
+      },
+      {
+        "name": "Hrastovo lišće — lovačke divizije",
+        "description": "Tri hrastova lista sa žirom, metalna na kapi i ovalna na desnom rukavu; 114, 117. i 118. lovačka divizija. Nije runolist. [Bandenkampf 0097](https://bandenkampf.blogspot.com/2015/11/bk0097.html) · War Relics Forum / Adrian Stevenson · [Bandenkampf 0094](https://bandenkampf.blogspot.com/2015/11/bk0094.html) · Wehrmacht Awards Forum / cosimo.",
+        "images": [
+          {
+            "src": "/docs/references/ww2-yu/nemacke-uniforme/images/bandenkampf/oznake/bk0097.jpg",
+            "alt": "Hrastovo lišće — lovačke divizije",
+            "width": 96,
+            "height": 72
+          },
+          {
+            "src": "/docs/references/ww2-yu/nemacke-uniforme/images/bandenkampf/oznake/bk0094.jpg",
+            "alt": "Hrastovo lišće — lovačke divizije",
+            "width": 96,
+            "height": 72
+          }
+        ]
+      },
+      {
+        "name": "Zvezda — SS Karstjäger",
+        "description": "Kragna: zvezda sa osam krakova; brdska brigada na krasu Istre i Slovenije. [Bandenkampf 0091](https://bandenkampf.blogspot.com/2015/11/bk0091.html) · Wehrmacht Awards Forum / Bob Hritz.",
+        "images": [
+          {
+            "src": "/docs/references/ww2-yu/nemacke-uniforme/images/bandenkampf/oznake/bk0091.jpg",
+            "alt": "Zvezda — SS Karstjäger",
+            "width": 96,
+            "height": 72
+          }
+        ]
+      },
+      {
+        "name": "Palma i sunce — nemačko-arapske jedinice",
+        "description": "Desni rukav: palma i izlazeće sunce u vencu; 287. posebna jedinica, od maja 1943. 92. grenadirski puk u Jugoslaviji. [Bandenkampf 0100](https://bandenkampf.blogspot.com/2015/11/bk0100.html) · Wehrmacht Awards Forum / mseagle.",
+        "images": [
+          {
+            "src": "/docs/references/ww2-yu/nemacke-uniforme/images/bandenkampf/oznake/bk0100.jpg",
+            "alt": "Palma i sunce — nemačko-arapske jedinice",
+            "width": 96,
+            "height": 72
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "zastave",
+    "title": "Zastave",
+    "army": "Nemci",
+    "records": [
+      {
+        "name": "Ratna zastava Nemačke 1938–1945",
+        "description": "Crvena sa crno-belim krstom, kukastim krstom u belom krugu i gvozdenim krstom u gornjem levom uglu (Reichskriegsflagge). Javno vlasništvo, prema Flags of the World. [Commons](https://commons.wikimedia.org/wiki/File:War_ensign_of_Germany_(1938%E2%80%931945).svg).",
+        "images": [
+          {
+            "src": "/docs/references/ww2-yu/zastave/nemacka-ratna-zastava.svg",
+            "alt": "Ratna zastava Nemačke 1938–1945",
+            "width": 96,
+            "height": 58
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "italijani",
+    "title": "Italijani",
+    "army": "Italijani",
+    "records": [
+      {
+        "name": "Zastava Kraljevine Italije",
+        "description": "Zeleno-belo-crvena trobojka sa savojskim grbom u sredini; vojska je nosila i verziju sa krunom. Javno vlasništvo, po kraljevskom dekretu iz 1923. [Commons](https://commons.wikimedia.org/wiki/File:Flag_of_Italy_(1861%E2%80%931946).svg).",
+        "images": [
+          {
+            "src": "/docs/references/ww2-yu/zastave/kraljevina-italija.svg",
+            "alt": "Zastava Kraljevine Italije",
+            "width": 96,
+            "height": 64
+          }
+        ]
+      },
+      {
+        "name": "Znak 154. pešadijske divizije „Murge”",
+        "description": "Plavi štit sa žutim rubom: žuti mač ispred hrastovog lišća, natpis „DIVISIONE MURGE” i „154” između dve zvezdice. Divizija je 1941–1943. bila u Hercegovini i Dalmaciji. Rekonstrukcija Noclador, CC BY-SA 4.0, [Commons](https://commons.wikimedia.org/wiki/File:154a_Divisione_Fanteria_Murge.png).",
+        "images": [
+          {
+            "src": "/docs/references/ww2-yu/italijanske-uniforme/murge-znak-divizije.png",
+            "alt": "Znak divizije „Murge”",
+            "width": 61,
+            "height": 80
+          }
+        ]
+      },
+      {
+        "name": "Oznake kragne divizije „Murge”",
+        "description": "Pešadija, 259. i 260. puk: crno–crveno–crna pravougaona oznaka sa srebrnom petokrakom. Artiljerija, 154. puk: ista boja u obliku plamena sa žutim rubom. Rekonstrukcije Noclador, CC BY-SA 4.0, Commons: [pešadija](https://commons.wikimedia.org/wiki/File:Mostrina_-_259%C2%B0,_260%C2%B0_%22Murge%22.png), [artiljerija](https://commons.wikimedia.org/wiki/File:World_War_II_-_Mostrina_-_154%C2%B0_Rgt._Artiglieria_%22Murge%22.png).",
+        "images": [
+          {
+            "src": "/docs/references/ww2-yu/italijanske-uniforme/murge-mostrina-pesadija.png",
+            "alt": "Oznaka kragne pešadije „Murge”",
+            "width": 34,
+            "height": 80
+          },
+          {
+            "src": "/docs/references/ww2-yu/italijanske-uniforme/murge-mostrina-artiljerija.png",
+            "alt": "Oznaka kragne artiljerije „Murge”",
+            "width": 34,
+            "height": 80
+          }
+        ]
+      }
+    ]
+  }
+]

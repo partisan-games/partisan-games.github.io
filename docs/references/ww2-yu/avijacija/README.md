@@ -1,23 +1,11 @@
-# Avioni
+# Avijacija na jugoslovenskom ratištu
 
-## Avioni na jugoslovenskom ratištu
-
-Ovde su tipovi aviona koji su od aprila 1941. do maja 1945. leteli nad Jugoslavijom, kod bilo koje vojske. Samo oni mogu u nivoe, i po ovom spisku se proverava svaki novi model ([uvoz](../.agents/skills/game-asset-import/SKILL.md)). Za Aprilski rat izvor navodi raspored snaga, pa tip nije potvrđen za svaku borbu.
-
-Avioni, njihove vojske, varijante, mesta, vreme i izvori su zapisi u [aircraft](../data/theatre/aircraft.json), a ljudima ih kao tabelu prikazuje [enciklopedija](../pages/avioni.html), gde svaki tip koji ima 3D model vodi na njega u katalogu; 2D modeli se tu ne navode. Polje `statistics` imenuje zapise tipa u [modelStatistics](../data/modelStatistics.json), iz kojih tabela aviona prikazuje brzinu, praznu masu, snagu motora, naoružanje, bombe, posadu i verziju modela. Avion kog nije bilo na ratištu ima zapis samo kad ima model u katalogu, sa `outOfWar` i napomenom u „Gde i kada”, a tabela ga ne prikazuje (vlasnik).
-
-Vojske su Kraljevsko vazduhoplovstvo, Luftwaffe, Regia Aeronautica, mađarsko, bugarsko, vazduhoplovstvo NDH, partizansko sa 351. i 352. eskadrilom RAF-a, Balkansko vazduhoplovstvo RAF-a (BAF), 15. vazduhoplovna armija SAD i sovjetski odred. Avion bez mesta i vremena kod Kraljevine je iz Aprilskog rata, a kod NDH iz borbi protiv partizana u Hrvatskoj i Bosni, 1941–1945.
-
-Spitfire Mk IV nije bio serijski lovac: tu oznaku je nosio jedini prototip sa motorom Griffon, DP845, koji je prvi put poleteo 27. 11. 1941. Oznaka je zatim promenjena u Mk XX, da se ne meša sa izviđačkim PR Mk IV, a u aprilu 1942. u Mk XII ([Vikipedija](https://en.wikipedia.org/wiki/Supermarine_Spitfire_(Griffon-powered_variants)), [Secret Projects](https://www.secretprojects.co.uk/threads/clarification-wanted-regarding-spitfire-marks-iv-12-xx-23.32790/)). Izvori se slažu oko DP845 i Mk XII, a razilaze oko toga da li je Mk XX bio DP845 ili drugi prototip DP851. Nenaoružani PR Mk IV leteo je na Mediteranu, ali nad Jugoslavijom nije potvrđen.
+Istraživanje iza tabele [aviona](../../../../pages/avioni.html) i napomena u [aircraft](../../../../data/theatre/aircraft.json).
 
 [zpa]: https://znaci.org/odrednica.php?slug=partizanska-avijacija
 [vit]: https://ru.wikipedia.org/wiki/Авиагруппа_генерал-майора_Витрука
 
-**Neutvrđeno:** 12 sovjetskih Jakova uz Balkansko vazduhoplovstvo od juna 1944, kao i nemački Fw 190, Hs 129, Fw 189 i Do 217 i američki P-47 nad Jugoslavijom; svi su na Balkanu služili, ali ih nijedan pročitan izvor ne vezuje za ovo ratište. Izvori se razlikuju o broju IK-3 i Hurricana u Aprilskom ratu.
-
-**Oznake aviona NDH 1941–1944:** kvadratna crveno-bela šahovnica 5 × 5, belih uglova, na krilima i repu; 1944. ili januara 1945. zamenjuje je crni trolisni krst na belom ([OZNAKE](OZNAKE.md#ndh-ustaše-i-domobrani), [Air Force of the Independent State of Croatia](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)). Do 17 ih nosi kao varijaciju NDH u katalogu i u Rajlovcu.
-
-### Sovjetski 3. ukrajinski front
+## Sovjetski 3. ukrajinski front
 
 Front je imao 17. vazdušnu armiju (komandant Sudec). Za Beogradsku operaciju L'vov i Moščanski, *Белградская операция* ([ceo tekst](http://www.promacedonia.org/bo/index.htm)), navode jurišne divizije 136, 189. i 306, lovačke 194, 288. i 295, 244. bombardersku, 262. noćnu bombardersku i dva izviđačka puka. Pouzdanost: **A** je sekundarno delo iz arhiva ili zvanično referentno delo, **B** enciklopedija ili hobistički izvor bez fusnote, **C** zaključak.
 
@@ -27,7 +15,7 @@ Front je imao 17. vazdušnu armiju (komandant Sudec). Za Beogradsku operaciju L'
 - **295. lovačka divizija**: La-5FN, La-7 tek od marta 1945; 31. i 164. puk odlikovani za Beograd (B). **244. bombarderska**: A-20 Boston od formiranja do kraja rata (B). **262. noćna bombarderska**: Po-2 (C). **136. jurišna**: Il-2 (C). Tipovi 189. jurišne i 194. lovačke nisu nađeni.
 - **Nije nađeno:** Pe-2 i P-39 17. vazdušne armije nad Jugoslavijom, kao ni sovjetska grupa u Balkanskom vazduhoplovstvu.
 
-### Fotografije partizanske avijacije
+## Fotografije partizanske avijacije
 
 Iz [odrednice „Partizanska avijacija”][zpa] na znaci.org (43 fotografije Muzeja revolucije naroda Jugoslavije). Fotografija je primarni izvor za ono što se na njoj vidi; tip prepoznat po obliku, a ne po opisu, označen je kao procena.
 
@@ -39,12 +27,3 @@ Iz [odrednice „Partizanska avijacija”][zpa] na znaci.org (43 fotografije Muz
 - **Kraj rata**: B-25 i C-47 na aerodromu u Srbiji, januar 1945 ([5446](https://znaci.org/fotografija.php?br=5446)); ranjenici se unose u transportni avion, Slovenija, 25. 2. 1945 ([3365](https://znaci.org/fotografija.php?br=3365)); Jak-1 111. puka ([16333](https://znaci.org/fotografija.php?br=16333)) i Jak 113. puka sa ruskim natpisom na trupu ([16335](https://znaci.org/fotografija.php?br=16335)), Vojvodina 1945.
 - **NDH**: krilo sa šahovnicom među partizanima na Visu, tip neprepoznat ([5228](https://znaci.org/fotografija.php?br=5228)); školski dvokrilac 13 sa brojem 7513 u Borovu, april 1944 ([16297](https://znaci.org/fotografija.php?br=16297)), tip neprepoznat.
 
-Iz hronologije iste odrednice: lovačka divizija (111, 112. i 113. puk na Jakovima) i jurišna (421, 422. i 423. puk na Il-2) formirane su u Novom Sadu 5. 1. 1945.
-
-## Naoružanje 3D aviona
-
-Oružje koje puca napred i bombe svakog tipa 3D aviona, po varijanti koju pokazuje model ili zapis u [statistikama](../data/modelStatistics.json). Kod: [ww2Aircraft](../data/ww2Aircraft.json), [Spitfire](../core3d/aircraft/derived/Spitfire.js), [Messerschmitt](../core3d/aircraft/derived/Messerschmitt.js). Brzina paljbe, brzina zrna i izvori po oružju su u [weaponStatistics](../data/weaponStatistics.json), a prikazani su u tabeli [avionskog naoružanja](../pages/avioni.html#avionsko-naoruzanje).
-
-Tačke pucanja su izmerene na modelu: gde model ima cev, uzeta je njena usta. Gde je nema, tačka je na mestu oružja na pravom avionu (poklopac motora, glavčina elise, napadna ivica krila, nos), pa je procenjena. Sva oružja pucaju zajedno, svako svojom brzinom, dok ne potroši svoju municiju. Šteta pogotka zavisi od vrste: mitraljez 7,62–7,92 mm kao pešadijski, 12,7–13 mm procenjenu, top 20–23 mm kao 20 mm, a top 30 mm kao granata 37 mm ([durability](../core/gameplay/durability.js)).
-
-Varijanta, oružje koje puca napred sa municijom po cevi i bombe svakog tipa su polja `variant`, `forwardGuns` i `bombLoad` njegovog zapisa, sa izvorom `armamentSource`, a nesigurnosti su u `note`; [enciklopedija](../pages/avioni.html) u tabeli aviona prikazuje varijantu i bombe, a oružje koje puca napred, izdržljivost i mere ostaju samo u podacima (vlasnik).

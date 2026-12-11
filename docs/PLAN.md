@@ -14,7 +14,7 @@ Trajni spisak otvorenih poslova i ideja, bez istorije: urađena stavka se briše
 | # | ID | Igra | Posao | Ko | Status |
 |---|---|---|---|---|---|
 | 1 | [IG-42](#ig-42) | Bihać Republic | Avantura: igrač traži zasedanje AVNOJ-a, usput sreće Tita, završava u rekonstruisanoj dvorani | Claude | 🔄 In progress |
-| 2 | [IG-44](#ig-44) | Physics-vehicle | Lak teren, izbor terenskog vozila, pa poruka štabu pre isteka vremena | Claude | 📋 TODO |
+| 2 | [IG-44](#ig-44) | Vožnja za Split | Lak teren, izbor terenskog vozila, pa poruka štabu pre isteka vremena | Claude | 📋 TODO |
 | 3 | [IG-43](#ig-43) | Spomenici | Virtuelni muzej na otvorenom: lak teren, raspored, novi spomenici, kretanje i pasoš posetioca | Claude | 📋 TODO |
 
 Redosled: prvo ono od čega drugo zavisi ili što menja iste fajlove, da se svaki fajl obradi jednim prolazom; zatim, među nezavisnim, ono što donosi više za manje rada. Olakšani modeli idu pre sabijanja i učitavanja po potrebi, lica pre raspodele po nivoima, a bot na kraju, kad su igre gotove. Stavka koja čeka vlasnika ne zaustavlja ostale. Odloženo ide na dno spiska (vlasnik).
@@ -46,18 +46,17 @@ Zadatak: avantura u kojoj igrač po oslobođenom Bihaću traži gde se održava 
 
 Lanac likova, Tito i dvorana su u igri ([pravila](../scenes/bihac/README.md#pravila)); test [bihacErrands](../tests/unit/bihacErrands.test.js) još nije pokrenut.
 
-- [ ] Claude: tekstovi Bihaća u [texts.js](../scenes/texts.js) (izveštaj, uvod, replike, natpisi, parola u dvorani, pobeda) čekaju vlasnikovo odobrenje.
+- [ ] Claude: tekstovi Bihaća u [texts.js](../scenes/texts.js) (izveštaj, uvod, replike, natpisi, parola u dvorani, pobeda) ostaju privremeno (vlasnik), do konačnih.
 - [ ] Codex: za zidove dvorane veliki portreti Staljina, Čerčila i Ruzvelta i zastave SSSR-a, Velike Britanije i SAD iz 1942, kako ih beleži Dedijer ([istorija](../scenes/bihac/README.md#bihać-novembar-1942)); Claude ih zatim kači u [hall.js](../scenes/bihac/hall.js).
 
 <a id="ig-44"></a>
-### IG-44 · Scena physics-vehicle
+### IG-44 · Vožnja za Split
 
-Scena iz grupe Others na naslovnoj ([scena](../scenes/physics-vehicle/)) postaje igra u kojoj partizan vozi terensko vozilo po svom izboru preko brda i skakaonica i nosi poruku štabu pre isteka vremena.
+Igra među ratnim igrama na naslovnoj ([scena](../scenes/drive-to-split/)), posle Rajlovca, u kojoj partizan vozi terensko vozilo po svom izboru preko brda i skakaonica i nosi poruku štabu pre isteka vremena.
 
-- [ ] Claude: [teren](../assets/models/nature/wiki-terrain/README.md) od 69.640 trouglova je ogroman problem i ne sme ostati u igri (vlasnik), ni spušten pod 50.000: igra dobija lak teren sa ređom mrežom gde je ravno, a model izlazi iz igre ([cilj](OPTIMIZACIJA.md#ciljevi)).
 - [ ] Otvoreno (vlasnik): kako bi igrač kasnije mogao da pređe u oklopno vozilo; treba smisliti.
-- [ ] Claude: put od polaska do štaba preko reljefa, sa skakaonicama, vremenom na ekranu, porazom kad vreme istekne i pobedom na cilju; mesto i godina po [istorijskoj vernosti](IGRE.md#istorijska-vernost), okvir u [IGRE](IGRE.md), tekstovi u [texts.js](../scenes/texts.js).
-- [ ] Claude: igrač na početku nivoa bira terensko vozilo, kao avion u [Ratweeku](../scenes/ratweek/startScreen.js) (vlasnik), npr. Kübelwagen, brži i lakši, ili oteti oklopni automobil [Sd.Kfz. 222](../assets/models/vehicle/armored-car/sdkfz-222/), sporiji i teži, ali otporniji na udarce; svako sa svojom brzinom i težinom u fizici.
+- [x] Claude: put preko pet orijentira (gromade i drveće) i dve skakaonice do štaba u Splitu, septembar 1943, sa vremenom od 3 minuta ([README](../scenes/drive-to-split/README.md)); tekstovi privremeni.
+- [x] Claude: izbor Kübelwagena ili otetog Sd.Kfz. 222 na početku ([README](../scenes/drive-to-split/README.md)); tekstovi privremeni.
 
 <a id="ig-43"></a>
 ### IG-43 · Scena Spomenici

@@ -1,17 +1,26 @@
-import tanks from '/data/theatre/tanks.json' with { type: 'json' }
-import armoredVehicles from '/data/theatre/armoredVehicles.json' with { type: 'json' }
-import aircraft from '/data/theatre/aircraft.json' with { type: 'json' }
+import tankData from '/data/theatre/tanks.json' with { type: 'json' }
+import armoredData from '/data/theatre/armoredVehicles.json' with { type: 'json' }
+import aircraftData from '/data/theatre/aircraft.json' with { type: 'json' }
 import infantryWeapons from '/data/theatre/infantryWeapons.json' with { type: 'json' }
 import uniforms from '/data/theatre/uniforms.json' with { type: 'json' }
+import insignia from '/data/theatre/insignia.json' with { type: 'json' }
 import weaponStatistics from '/data/weaponStatistics.json' with { type: 'json' }
 import modelStatistics from '/data/modelStatistics.json' with { type: 'json' }
-import { aircraftWeaponSection, escape, machineSection, aircraftFrontColumns, tankFrontColumns, weaponPerformanceColumns, withoutLinks } from '/pages/karakteristike.js'
+import { aircraftWeaponSection, escape, machineSection, ordered, aircraftFrontColumns, tankFrontColumns, weaponPerformanceColumns, withoutLinks } from '/pages/karakteristike.js'
 
 const catalogAddress = address => `/pages/catalog.html#${escape(address)}`
 
-/** A machine's name, a link to its model in the catalogue when it has one, else followed by a link to each of its models. */
-const named = ({ name, models = [] }) => models.length === 1 ? `<a href="${catalogAddress(models[0])}">${escape(name)}</a>`
-  : [escape(name), ...models.map(address => `<a class="model" href="${catalogAddress(address)}">${escape(address.split('/').at(-1))}</a>`)].join(' ')
+const modelLink = address => `<a class="model" href="${catalogAddress(address)}">${escape(address.split('/').at(-1))}</a>`
+
+/**
+ * A machine's name, a link to its model in the catalogue when it has one besides its `variantModels`, the conversions
+ * of that model, else followed by a link to each of its other models; a link to each variant model follows.
+ */
+const named = ({ name, models = [], variantModels = [] }) => {
+  const own = models.filter(address => !variantModels.includes(address))
+  return (own.length === 1 ? [`<a href="${catalogAddress(own[0])}">${escape(name)}</a>`] : [escape(name), ...own.map(modelLink)])
+    .concat(variantModels.map(modelLink)).join(' ')
+}
 
 const text = key => record => record[key] ? withoutLinks(record[key]) : ''
 
@@ -34,14 +43,14 @@ const columnsOf = records => columns.filter(([heading]) => !keysOf[heading] || r
 
 const table = (columns, records) => `<table>
   <thead><tr>${columns.map(([heading]) => `<th>${heading}</th>`).join('')}</tr></thead>
-  <tbody>${records.map(record => `<tr>${columns.map(([, cell]) => `<td>${cell(record)}</td>`).join('')}</tr>`).join('')}</tbody>
+  <tbody>${ordered(records).map(record => `<tr>${columns.map(([, cell]) => `<td>${cell(record)}</td>`).join('')}</tr>`).join('')}</tbody>
 </table>`
 
 const picture = ({ src, alt, width, height }, index, all) =>
   `<span>${all.length > 1 ? `<b>${index + 1}.</b>` : ''}<img src="${escape(src)}" alt="${escape(alt)}" width="${width}" height="${height}" loading="lazy"></span>`
 
-/** A uniform table: its name, description, project folders when a record has them, and thumbnails. */
-const uniformTable = records => {
+/** A table of pictured records, uniforms or insignia: the name, description, project folders when a record has them, and thumbnails. */
+const pictureTable = records => {
   const withFolders = records.some(record => record.folders)
   const cells = record => [escape(record.name), withoutLinks(record.description), ...withFolders ? [withoutLinks(record.folders ?? '')] : [],
     `<span class="images">${record.images.map(picture).join('')}</span>`]
@@ -52,13 +61,15 @@ const uniformTable = records => {
 </table>`
 }
 
-const paragraph = text => text ? `<p>${withoutLinks(text)}</p>` : ''
-
-const armies = [['uniforme-nemci', 'Nemci'], ['uniforme-partizani', 'Partizani']]
-
-/** A section per army, each with a subsection per uniform group. */
-const uniformSections = () => armies.map(([id, army]) => [id, army, '', uniforms.filter(section => section.army === army)
-  .map(({ id, title, intro, records, note }) => [id, title, paragraph(intro) + uniformTable(records) + paragraph(note)])])
+/**
+ * A section per army of `groups`, in their order: its table where the army has a single group, else a subsection per
+ * group under the id `idOf` gives the army.
+ */
+const armySections = (groups, idOf) => [...new Set(groups.map(({ army }) => army))].map(army => {
+  const own = groups.filter(group => group.army === army)
+  const shown = ({ records }) => pictureTable(records)
+  return own.length === 1 ? [own[0].id, army, shown(own[0])] : [idOf(army), army, '', own.map(group => [group.id, group.title, shown(group)])]
+})
 
 const last = 'Gde i kada'
 
@@ -79,43 +90,50 @@ const infantryRows = () => [...infantryWeapons, ...Object.entries(weaponStatisti
   .map(([key, { name, type, caliber, rounds }]) => ({ name, type, caliber, rounds, statistics: key }))]
 
 /** The `columns` of a vehicle's characteristics, its `statistics`: each known value under its name where it has several. */
-const statisticsColumns = columns => columns.map(([heading, cell]) => [heading, ({ statistics = [] }) => statistics
-  .map(key => [modelStatistics[key].name, cell(modelStatistics[key])]).filter(([, value]) => value !== '—')
-  .map(([name, value]) => statistics.length > 1 ? `${escape(name)}: ${value}` : value).join('<br>')])
+const statisticsColumns = columns => columns.map(([heading, cell]) => [heading, ({ statistics = [] }) => {
+  const values = statistics.map(key => [modelStatistics[key].name, cell(modelStatistics[key])]).filter(([, value]) => value !== '—')
+  const same = values.length === statistics.length && values.every(([, value]) => value === values[0][1])
+  return same ? values[0]?.[1] ?? '' : values.map(([name, value]) => statistics.length > 1 ? `${escape(name)}: ${value}` : value).join('<br>')
+}])
 
 /** The columns of `records`, headed by their model instead of their name. */
 const modelColumns = records => [['Model', named], ...columnsOf(records).slice(1)]
 
-/** The encyclopedia's parts, a page and a tab each: the vehicles, aircraft, arms, artillery and uniforms of the Yugoslav front. */
+/** The encyclopedia's parts, a page and a tab each, with the heading of the page: the vehicles, aircraft, arms, artillery, uniforms and insignia of the Yugoslav front. */
 const parts = {
-  vozila: { title: 'Vozila', page: 'enciklopedija.html', sections: () => [theatreSection('tenkovi', 'Tenkovi', tanks, [...modelColumns(tanks), ...statisticsColumns(tankFrontColumns)]),
-    theatreSection('oklopna-vozila', 'Oklopna vozila', armoredVehicles, [...modelColumns(armoredVehicles), ...statisticsColumns(tankFrontColumns)]),
+  vozila: { title: 'Vozila', heading: 'Vozila u NOB', page: 'enciklopedija.html', sections: () => [theatreSection('tenkovi', 'Tenkovi', tankData.records, [...modelColumns(tankData.records), ...statisticsColumns(tankFrontColumns)]),
+    theatreSection('oklopna-vozila', 'Oklopna vozila', armoredData.records, [...modelColumns(armoredData.records), ...statisticsColumns(tankFrontColumns)]),
     machineSection('truck'), machineSection('car'), machineSection('motorcycle')] },
-  avioni: { title: 'Avioni', page: 'avioni.html',
-    sections: () => [theatreSection('avioni', 'Avioni', aircraft, [...modelColumns(aircraft), ...statisticsColumns(aircraftFrontColumns)]),
+  avioni: { title: 'Avioni', heading: 'Avioni u NOB', page: 'avioni.html',
+    sections: () => [theatreSection('avioni', 'Avioni', aircraftData.records, [...modelColumns(aircraftData.records), ...statisticsColumns(aircraftFrontColumns)]),
       aircraftWeaponSection()] },
   naoruzanje: { title: 'Naoružanje', page: 'naoruzanje.html',
     sections: () => [theatreSection('pesadijsko-naoruzanje', 'Pešadijsko naoružanje u NOB', infantryRows(),
       [...modelColumns(infantryWeapons), ...performanceColumns])] },
-  artiljerija: { title: 'Artiljerija', page: 'artiljerija.html', sections: () => [machineSection('gun')] },
-  uniforme: { title: 'Uniforme', page: 'uniforme.html', sections: uniformSections },
+  artiljerija: { title: 'Artiljerija', heading: 'Artiljerija u NOB', page: 'artiljerija.html', sections: () => [machineSection('gun')] },
+  uniforme: { title: 'Uniforme', heading: 'Uniforme u NOB', page: 'uniforme.html', sections: () => armySections(uniforms, army => `uniforme-${army.toLowerCase()}`) },
+  oznake: { title: 'Oznake', heading: 'Oznake u NOB', page: 'oznake.html', sections: () => armySections(insignia, army => army.toLowerCase()) },
 }
 
 export const partNames = Object.keys(parts)
 
 /**
  * Draws the encyclopedia part `name` into `root`: the tabs to every part's page, then the part's contents, when it has
- * several sections, with the titles of those with subsections over the links to these, and its sections.
+ * several sections, and its sections.
  */
 export default function renderEncyclopedia(root, name) {
   const sections = parts[name].sections()
-  const list = sections => `<ul>${sections.map(([id, heading]) => `<li><a href="#${id}">${heading}</a></li>`).join('')}</ul>`
-  const contentsOf = sections => sections.some(([, , , subsections]) => subsections)
-    ? sections.map(([, heading, , subsections]) => `<p>${heading}</p>${list(subsections ?? [])}`).join('') : list(sections)
+  const link = ([id, heading]) => `<a href="#${id}">${heading}</a>`
+  const list = sections => `<ul>${sections.map(section => `<li>${link(section)}</li>`).join('')}</ul>`
+  /** The links to sections, each over the links to its subsections. */
+  const titled = sections => sections.map(section => `<p>${link(section)}</p>${section[3] ? list(section[3]) : ''}`).join('')
+  const contentsOf = sections => sections.some(([, , , subsections]) => subsections) ? titled(sections) : list(sections)
   const body = (sections, level) => sections.map(([id, heading, html, subsections]) =>
     `<h${level} id="${id}">${heading}</h${level}>${html}${subsections ? body(subsections, level + 1) : ''}`).join('')
   const tabs = `<nav class="tabs" aria-label="Delovi enciklopedije">${Object.entries(parts).map(([key, { title, page }]) =>
     `<a href="/pages/${page}"${key === name ? ' aria-current="page"' : ''}>${title}</a>`).join('')}</nav>`
   const contents = sections.length > 1 ? `<nav class="contents">${contentsOf(sections)}</nav>` : ''
-  root.innerHTML = tabs + contents + body(sections, 2)
+  const { heading } = parts[name]
+  // A page without a heading of its own has one section, whose title heads it.
+  root.innerHTML = `${tabs}${heading ? `<h1>${heading}</h1>` : ''}${contents}${body(sections, heading ? 2 : 1)}`
 }

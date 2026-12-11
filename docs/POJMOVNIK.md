@@ -33,7 +33,7 @@ Vlasnikovi nazivi koji se koriste u razgovoru, a nisu očigledni iz koda.
 | Statistike modela, balans | Stvarni podaci u [modelStatistics](../data/modelStatistics.json), vrednosti igre u [modelPerformance](../core/gameplay/modelPerformance.js) | [STATISTIKE](STATISTIKE.md) |
 | Sudar vozila, gaženje | [VehicleCollisions](../core/gameplay/VehicleCollisions.js): vozilo višeg ranga, po konstrukciji i masi, pregazi znatno slabije, a slična oba zastanu i trpe štetu | [Mašine](STATISTIKE.md#mašine) |
 | Talas | Nailazak neprijatelja unutar etape | Drvar, Za Trst, Vis, Lokomotiva |
-| Zdravlje i šteta | Jedna skala za sve igre: `toughness` i `hits` u [durability](../core/gameplay/durability.js) | [STATISTIKE](STATISTIKE.md#zdravlje-i-šteta) |
+| Zdravlje i šteta | Jedna skala za sve igre: `toughness` i `hits` u [durability](../core/gameplay/durability.js) | [ARHITEKTURA](ARHITEKTURA.md#gradivni-blokovi) |
 | **STANJA** | | |
 | Osnovna stanja | `idle`, `move`, `attack`, `dead` | [Standardna stanja](ARHITEKTURA.md#standardna-stanja-aktera) |
 | Pad | `falling` obuhvata pad i poleganje; posle njega telo ostaje na tlu, što nije uklanjanje objekta | [Život objekta](ARHITEKTURA.md#stanje-vreme-i-život-objekta) |
@@ -52,7 +52,7 @@ Vlasnikovi nazivi koji se koriste u razgovoru, a nisu očigledni iz koda.
 | Leševi | [Corpses](../core3d/actor/Corpses.js): zamrznuti pali vojnici, crtani zajedno po parčetu terena | 3D igre |
 | Maskirna, camo | Varijacija u maskirnoj šari; nemački SS vojnici nose letnju Platanen šaru, na bluzi ili šinjelu i navlaci šlema, a od oznaka samo one na kragni | [Maskirne uniforme](../pages/uniforme.html#maskirne-uniforme-i-navlake) |
 | Mapa uniformi | [UNIFORME](ART.md#mapa-uniformi): jedan unos po uniformi sa više slika, obavezan uzor za nemački art | [Uniforme](ART.md#uniforme) |
-| Oznake, oznake jedinice | Oznake su znaci na uniformi (kragna, rukav, šlem), ušiveni preko modela [wearInsignia](../core3d/actor/characters/wearInsignia.js); standardne su iste za celu vojsku, a oznake jedinice su zapis u [ssUnits.js](../core3d/actor/derived/ww2/ssUnits.js) koji ih menja na svom mestu, na svakoj varijaciji. Podrazumevana jedinica SS vojnika je „Prinz Eugen”, a drugu zadaje nivo, kao i lice: [soldierDress](../core3d/actor/characters/soldierDress.js), lica mitraljesca u `gunnerFaces` | [Oznake jedinica](OZNAKE.md#oznake-jedinica) |
+| Oznake, oznake jedinice | Oznake su znaci na uniformi (kragna, rukav, šlem), ušiveni preko modela [wearInsignia](../core3d/actor/characters/wearInsignia.js); standardne su iste za celu vojsku, a oznake jedinice su zapis u [ssUnits.js](../core3d/actor/derived/ww2/ssUnits.js) koji ih menja na svom mestu, na svakoj varijaciji. Podrazumevana jedinica SS vojnika je „Prinz Eugen”, a drugu zadaje nivo, kao i lice: [soldierDress](../core3d/actor/characters/soldierDress.js), lica mitraljesca u `gunnerFaces`. Maskirne bluze SS mitraljesca, Strelca (lovca) i Pešadijskog strelca istorijski su bez oznaka | [Oznake jedinica](../pages/oznake.html#oznake-jedinica) |
 | Partizanka, triglavka | Kapa partizana u artu projekta | [Prihvaćen art](IGRE.md#prihvaćen-art-projekta) |
 | Pogled, prikaz, perspektiva, POV: bočno, spreda, odozgo | Ugao iz kog se predmet vidi: igra ga zadaje projekcijom kamere, a atlas nosi `view` (`side`, `front`, `rear`), pogled za koji je nacrtan | [Kompletan lik](ART.md#kompletan-lik-i-pogledi) |
 | Pre Starta | Sve što igra učita pre nego što igrač pritisne Start; meri se `npm run load-size`, cilj je najviše 5 MB | [OPTIMIZACIJA](OPTIMIZACIJA.md#ciljevi) |

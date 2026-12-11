@@ -52,7 +52,7 @@ export const germanJumpHarness = {
 export const waffenSSGreatcoat = {
   name: 'Šinjel Waffen-SS (feldgrau)', army: 'Waffen-SS', unit: '7. SS dobrovoljačka brdska divizija „Prinz Eugen”',
   note: 'Feldgrau šinjel i šlem, Odal runa na desnoj kragni, SS orao na levom rukavu, SS rune i štit stranke na šlemu; oznake druge jedinice zadaje nivo.',
-  reference: { title: 'Oznake jedinica', href: '../docs/OZNAKE.md#oznake-jedinica' },
+  reference: { title: 'Oznake jedinica', href: '/pages/oznake.html#oznake-jedinica' },
 }
 
 /** The SS rifleman's greatcoat and helmet cover in the plane tree pattern, with the badges of Prinz Eugen (owner, 2026-12-03). */
@@ -70,7 +70,7 @@ export const waffenSSField = {
   name: 'Jednobojna poljska uniforma Waffen-SS (feldgrau)', army: 'Waffen-SS',
   unit: '7. SS dobrovoljačka brdska divizija „Prinz Eugen”',
   note: 'Sivozelena bluza, pantalone i šlem, Odal runa na desnoj kragni, SS orao na levom rukavu, SS rune na desnoj i štit stranke na levoj strani šlema, bez partijske trake; oznake druge jedinice zadaje nivo.',
-  reference: { title: 'Oznake jedinica', href: '../docs/OZNAKE.md#oznake-jedinica' },
+  reference: { title: 'Oznake jedinica', href: '/pages/oznake.html#oznake-jedinica' },
 }
 
 /**
@@ -95,7 +95,7 @@ export const waffenSSSnow = {
 export const waffenSSOfficerGreatcoat = {
   name: 'Oficirski šinjel Waffen-SS (feldgrau)', army: 'Waffen-SS', unit: '7. SS dobrovoljačka brdska divizija „Prinz Eugen”',
   note: 'Feldgrau vuneni šinjel kroja kožnog mantila i kapa sa štitnikom, Odal runa na desnoj i oznaka SS-Untersturmführera na levoj kragni, SS orao na levom rukavu, bez partijske trake; kožni mantil oficiri su kupovali sami. Oznake druge jedinice zadaje nivo.',
-  reference: { title: 'Oznake jedinica', href: '../docs/OZNAKE.md#oznake-jedinica' },
+  reference: { title: 'Oznake jedinica', href: '/pages/oznake.html#oznake-jedinica' },
 }
 
 /** The SS officer's black leather coat with the party's armband, as his model was made. */

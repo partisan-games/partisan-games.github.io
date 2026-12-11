@@ -1772,13 +1772,21 @@
     "name": "Stuart sa PaK 40",
     "description": "Američki laki tenk M3A3, preuređen u partizanskoj 1. tenkovskoj brigadi sa zarobljenim nemačkim topom PaK 40.",
     "group": "tank",
-    "source": "https://tanks-encyclopedia.com/light-tank-m3a1-a3-in-yugoslav-service/"
+    "massKg": 15200,
+    "speedKmh": 58,
+    "armament": "75 mm PaK 40",
+    "source": "https://tanks-encyclopedia.com/light-tank-m3a1-a3-in-yugoslav-service/",
+    "note": "Masa i brzina su procena po M5A1 iz infoboksa [M3 Stuart](https://en.wikipedia.org/wiki/M3_Stuart), jer za M3A3 izvor nema brojeve; naoružanje je iz opisa preuređenja."
   },
   "m3a3-stuart-flak": {
     "name": "Stuart sa flakom",
     "description": "Američki laki tenk M3A3, preuređen u partizanskoj 1. tenkovskoj brigadi sa zarobljenim četvorocevnim topom Flakvierling 38.",
     "group": "tank",
-    "source": "https://tanks-encyclopedia.com/light-tank-m3a1-a3-in-yugoslav-service/"
+    "massKg": 15200,
+    "speedKmh": 58,
+    "armament": "4 × 20 mm Flakvierling 38",
+    "source": "https://tanks-encyclopedia.com/light-tank-m3a1-a3-in-yugoslav-service/",
+    "note": "Masa i brzina su procena po M5A1 iz infoboksa [M3 Stuart](https://en.wikipedia.org/wiki/M3_Stuart), jer za M3A3 izvor nema brojeve; naoružanje je iz opisa preuređenja."
   },
   "t-34": {
     "name": "T-34-76",

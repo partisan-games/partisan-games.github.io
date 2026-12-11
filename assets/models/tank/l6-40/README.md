@@ -1,6 +1,6 @@
 # L6/40
 
-[model.glb](model.glb) je italijanski laki tenk L6/40 sa topom Breda 35 od 20 mm i antenom, STL za štampu iz jednog komada (arhiva `Fiat L6-40.rar`, autor nije naveden). Bio je kod Italijana, Nemaca, NDH i partizana na jugoslovenskom ratištu ([spisak tenkova](../../../../docs/TENKOVI.md#tenkovi-na-jugoslovenskom-ratištu)).
+[model.glb](model.glb) je italijanski laki tenk L6/40 sa topom Breda 35 od 20 mm i antenom, STL za štampu iz jednog komada (arhiva `Fiat L6-40.rar`, autor nije naveden). Bio je kod Italijana, Nemaca, NDH i partizana na jugoslovenskom ratištu ([spisak tenkova](../../../../pages/enciklopedija.html#tenkovi)).
 
 STL stoji sa visinom po z, pa je [skript](../../../../scripts/stl-to-glb.py) dobija sa `Z 0,0,90` (dužinom po x). Pre sklapanja je podeljen po trouglovima: u `track` idu gusenice sa točkovima (dalje od 32,5 od sredine, ispod 46,8, bez dugih trouglova blatobrana), u `gun` cev topa i mitraljeza ispred kupole; ostalo je trup. Skrivene strane su skinute ([skript](../../../../scripts/glb-without-hidden.py)): 82.764 → 70.744 trougla.
 

@@ -20,9 +20,12 @@ test('encyclopedia tables hide notes while the JSON data retains them', async() 
   assert.ok(Object.values(weapons.default).some(record => record.note))
 })
 
-test('encyclopedia shows every uniform section, and each uniform picture and original exists', async() => {
+test('encyclopedia shows every uniform section, and each uniform and insignia picture and original exists', async() => {
   const { existsSync } = await import('node:fs')
   const { default: uniforms } = await import('/data/theatre/uniforms.json', { with: { type: 'json' } })
+  const { default: insignia } = await import('/data/theatre/insignia.json', { with: { type: 'json' } })
+  for (const { src } of insignia.flatMap(({ records }) => records.flatMap(record => record.images)))
+    assert.ok(existsSync(new URL(`../..${src}`, import.meta.url)), src)
   const root = { innerHTML: '' }
   renderEncyclopedia(root, 'uniforme')
 
@@ -51,4 +54,11 @@ test('the encyclopedia links only to 3D models in the catalogue, besides its tab
   const links = [...renderAll().matchAll(/href="([^"]*)"/g)].map(([, href]) => href)
   const allowed = href => href.startsWith('/pages/catalog.html#3d/') || href.startsWith('#') || /^\/pages\/[a-z]+\.html$/.test(href)
   assert.deepEqual(links.filter(href => !allowed(href)), [])
+})
+
+test('encyclopedia tables list their records by country, those without one last, then by name with numbers by size', async() => {
+  const { ordered } = await import('/pages/karakteristike.js')
+  const names = ordered([{ name: 'He 111', country: 'Nemačka' }, { name: 'Fury', country: 'Britanija, licenca' }, { name: 'Bez' },
+    { name: 'He 70', country: 'Nemačka' }]).map(({ name }) => name)
+  assert.deepEqual(names, ['Fury', 'He 70', 'He 111', 'Bez'])
 })

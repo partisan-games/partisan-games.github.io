@@ -2,7 +2,7 @@
 
 Katalog prikazuje [Dunkelgrau](../../../../pages/catalog.html#3d/tenkovi/hotchkiss-h35). Neizmenjeni [izvorni model](../hotchkiss-h35.glb), sa francuskom kamuflažom, ostaje kao izvor geometrije, ali ga katalog više ne nudi.
 
-Dunkelgrau je nova jednobojna Dunkelgrau RAL 7021 podloga, bez oznaka. Oznake su dodaci u [markings.json](../../../../data/markings.json): ustaničke (crvena petokraka na jednom i [zastava četnika](../../../../docs/OZNAKE.md) na drugom boku, po zahtevu vlasnika) nosi pri učitavanju, a katalog nudi i nemačke krstove i partizanske zvezde na istim mestima. Ustaničke oznake su projektni izbor i nisu potvrđene na referentnim fotografijama.
+Dunkelgrau je nova jednobojna Dunkelgrau RAL 7021 podloga, bez oznaka. Oznake su dodaci u [markings.json](../../../../data/markings.json): ustaničke (crvena petokraka na jednom i [zastava četnika](../../../../pages/oznake.html) na drugom boku, po zahtevu vlasnika) nosi pri učitavanju, a katalog nudi i nemačke krstove i partizanske zvezde na istim mestima. Ustaničke oznake su projektni izbor i nisu potvrđene na referentnim fotografijama.
 
 Boja se oslanja na [projektnu bazu RAL boja](../../../../docs/references/ww2-yu/nemacke-uniforme/istrazivanje.md), približno #2E3234 za ekran, i [istorijske izvore](../../../../docs/references/ww2-yu/oznake-tenkova/README.md). Crno-bele [fotografije ustanika](../../../../docs/references/ww2-yu/ustanicki-tenk/README.md) ne potvrđuju tačnu nijansu ni podtip vozila; H35 ostaje približan postojeći model. Nije pripisana konkretna nemačka jedinica ni taktički broj.
 
@@ -27,3 +27,5 @@ Geometrija, accessor podaci, UV koordinate, hijerarhija, `gun`/`muzzle`, gusenic
 4.916 trouglova, šest mesh delova, pet materijala i šest osnovnih poziva za iscrtavanje ostaju isti. Jedan izgled čita tri albeda i tri AO mape od 1024 × 1024 i gusenicu 32 × 64, oko 32 MiB RGBA sa mip nivoima. U Kraljevu je jedan tenk; zahvat u geometriji nije potreban.
 
 Pregledane su nove slike boje i senki, proverene relativne putanje i nepromenjenost geometrije. U katalogu su sva tri izgleda pregledana iz više uglova, sa stanjima Pogođen, uništenje i Olupina; [Kraljevo](../../../../scenes/kraljevo/Main.js) vozi ustanički izgled.
+
+**Nemački Hotchkiss u Bosni** je bio bez originalne komandirske kupolice, koju su Nemci obično skidali (zapažanje vlasnika). Na [fotografiji](https://znaci.org/fotografija.php?br=14461) 7. SS divizije, na čelnom tenku „Rose Marie”, na vrhu kupole se vidi otvoren poklopac umesto francuske kupolice; ovaj model još nosi francusku kupolicu.

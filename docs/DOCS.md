@@ -6,10 +6,10 @@ Zajednička osnova za razvoj 2D i 3D igara, sa istorijski zasnovanim sadržajem.
 
 | Oblast | Autoritativno mesto | Sadržaj |
 |---|---|---|
-| Tenkovi | [TENKOVI](TENKOVI.md) | Tenkovi, tankete i samohodni topovi svih vojski na jugoslovenskom ratištu i nemačke oklopne jedinice u Jugoslaviji, sa izvorima. |
-| Avioni | [AVIONI](AVIONI.md) | Avioni svih vojski na jugoslovenskom ratištu, i oružje koje puca napred, municija i bombe svakog 3D aviona, sa izvorima. |
+| Tenkovi | [Enciklopedija](../pages/enciklopedija.html#tenkovi), podaci u [tanks](../data/theatre/tanks.json) i [armoredVehicles](../data/theatre/armoredVehicles.json) | Tenkovi, tankete, samohodni topovi i oklopna vozila svih vojski na jugoslovenskom ratištu, sa izvorima i napomenama o neutvrđenim tipovima. |
+| Avioni | [Enciklopedija](../pages/avioni.html), podaci u [aircraft](../data/theatre/aircraft.json), istraživanje u [avijaciji](references/ww2-yu/avijacija/README.md) | Avioni svih vojski na jugoslovenskom ratištu, i oružje koje puca napred, municija i bombe svakog 3D aviona, sa izvorima. |
 | Statistike modela | [STATISTIKE](STATISTIKE.md) | Stvarni podaci tenkova, vozila, aviona, brodova i topova, kao izvor vrednosti u kodu. |
-| Oznake | [Oznake](OZNAKE.md) | Oznake i zastave: nemačke oznake jedinica sa predmeta iz zbirki, zastave brigada i zastave i znaci zaraćenih strana. |
+| Oznake | [Oznake](../pages/oznake.html), podaci u [insignia](../data/theatre/insignia.json) | Oznake i zastave: nemačke oznake jedinica sa predmeta iz zbirki, zastave brigada i zastave i znaci zaraćenih strana. |
 | Igre | [IGRE](IGRE.md) i `scenes/<igra>/README.md` | Zajednička pravila igara: istorijska vernost i glavni izvori, pejzaži i godišnja doba. Okvir, priča, pravila, protivnici, prihvaćeni izbori i istorija pojedine igre, sa izvorima, su u README-u njenog foldera; slike i poreklo su u [references/ww2-yu](references/ww2-yu/). |
 | Art | [ART](ART.md) | Pravila izrade, pripreme i povezivanja arta; [mapa uniformi](ART.md#mapa-uniformi), obavezna referenca za nemački i partizanski art. |
 | Ugao 2D arta | [Indeks prikaza](../assets/images/armies/index.csv) | Oznake za izbor bočnih, gornjih i drugih prikaza, uz same slike. |

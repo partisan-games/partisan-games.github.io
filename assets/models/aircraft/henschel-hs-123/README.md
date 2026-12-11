@@ -10,4 +10,4 @@ python -B scripts/glb-pieces-apart.py assets/models/aircraft/henschel-hs-123/mod
 
 Ceo avion je u gornjoj zelenoj boji RLM 71, približno ([paint-vehicles.py](../../../../scripts/paint-vehicles.py)). Svetloplavi donji deo (RLM 65) nedostaje, jer model ima jedan materijal. Na bokovima trupa su krstovi ([markings.json](../../../../data/markings.json)). Posle toga dolaze senke u uglovima, izdvajanje elise i Draco.
 
-Ima 11.369 trouglova (od 189.677), bez slike; fajl 140 KB. Nos mu je ka +z. U [bazenu aviona](../../../../data/ww2Aircraft.json) ima pravi raspon krila, 10,5 m. Naoružanje mu je 2 × MG 17 i 4 × SC 50 ([AVIONI](../../../../docs/AVIONI.md)). U katalogu je među avionima.
+Ima 11.369 trouglova (od 189.677), bez slike; fajl 140 KB. Nos mu je ka +z. U [bazenu aviona](../../../../data/ww2Aircraft.json) ima pravi raspon krila, 10,5 m. Naoružanje mu je 2 × MG 17 i 4 × SC 50 ([avioni](../../../../pages/avioni.html#avioni)). U katalogu je među avionima.

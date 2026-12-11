@@ -75,7 +75,7 @@
       },
       {
         "name": "Jednobojna poljska uniforma Waffen-SS",
-        "description": "Jednobojna SS bluza sa orlom na levom rukavu i oznakom jedinice na kragni, bočna ili brdska kapa. U Jugoslaviji je to pre svega 7. SS „Prinz Eugen”: Odal runa na kragni i manžetna traka sa imenom divizije ([oznake](/docs/OZNAKE.md#oznake-jedinica)).",
+        "description": "Jednobojna SS bluza sa orlom na levom rukavu i oznakom jedinice na kragni, bočna ili brdska kapa. U Jugoslaviji je to pre svega 7. SS „Prinz Eugen”: Odal runa na kragni i manžetna traka sa imenom divizije ([oznake](/pages/oznake.html#oznake-jedinica)).",
         "images": [
           {
             "src": "/docs/references/ww2-yu/nemacke-uniforme/images/korisnik/waffen-ss/jedinica-nepoznata/mitraljezac-bocna-kapa.jpg",
@@ -531,7 +531,7 @@
       },
       {
         "name": "7. SS „Prinz Eugen”",
-        "description": "Odgovara fotografijama iz Jugoslavije 1942–1943: maskirna bluza, brdska kapa i runolist na rukavu. Istorijski uzor: [Maskirna navlaka](#maskirne-uniforme-i-navlake), [oznake](/docs/OZNAKE.md#oznake-jedinica).",
+        "description": "Odgovara fotografijama iz Jugoslavije 1942–1943: maskirna bluza, brdska kapa i runolist na rukavu. Istorijski uzor: [Maskirna navlaka](#maskirne-uniforme-i-navlake), [oznake](/pages/oznake.html#oznake-jedinica).",
         "folders": "[artiljerija/posada](/assets/images/armies/nemci/artiljerija/posada/): princ-eugen-01–06, maskirna-01–07",
         "images": [
           {

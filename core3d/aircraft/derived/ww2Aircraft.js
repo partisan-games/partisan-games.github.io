@@ -17,7 +17,7 @@ export const spitfireVc = (cannon, { ahead, up }) => ({ bombs: 2, guns: [pair('h
 /**
  * A plane as a game loads it, measured in three.js: `size` is the height of the whole model that makes its wingspan the
  * real one, `noseDeg` turns its nose to -z, as the game flies it, and `propellerNames` are its parts that turn as one.
- * Its `guns` and `bombs` are those of the variant its `physical` record names ([armament](../../../docs/AVIONI.md)),
+ * Its `guns` and `bombs` are those of the variant its `physical` record names ([armament](../../../docs/ARHITEKTURA.md)),
  * each muzzle where the model has the barrel, or where the gun was on the real plane, in the model's metres.
  */
 function plane({ name, file, size, noseDeg = 0, propellerNames = [], physical, drawnPropeller, guns = [], bombs = 0 }) {
