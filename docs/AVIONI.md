@@ -4,7 +4,7 @@
 
 Ovde su tipovi aviona koji su od aprila 1941. do maja 1945. leteli nad Jugoslavijom, kod bilo koje vojske. Samo oni mogu u nivoe, i po ovom spisku se proverava svaki novi model ([uvoz](../.agents/skills/game-asset-import/SKILL.md)). Za Aprilski rat izvor navodi raspored snaga, pa tip nije potvrđen za svaku borbu.
 
-Avioni, njihove vojske, varijante, mesta, vreme i izvori su zapisi u [aircraft](../data/theatre/aircraft.json), a ljudima ih kao tabelu prikazuje [enciklopedija](../pages/enciklopedija.html), gde svaki tip koji ima model vodi na njega u katalogu.
+Avioni, njihove vojske, varijante, mesta, vreme i izvori su zapisi u [aircraft](../data/theatre/aircraft.json), a ljudima ih kao tabelu prikazuje [enciklopedija](../pages/avioni.html), gde svaki tip koji ima 3D model vodi na njega u katalogu; 2D modeli se tu ne navode. Polje `statistics` imenuje zapise tipa u [modelStatistics](../data/modelStatistics.json), iz kojih tabela aviona prikazuje brzinu, praznu masu, snagu motora, naoružanje, bombe, posadu i verziju modela. Avion kog nije bilo na ratištu ima zapis samo kad ima model u katalogu, sa `outOfWar` i napomenom u „Gde i kada”, a tabela ga ne prikazuje (vlasnik).
 
 Vojske su Kraljevsko vazduhoplovstvo, Luftwaffe, Regia Aeronautica, mađarsko, bugarsko, vazduhoplovstvo NDH, partizansko sa 351. i 352. eskadrilom RAF-a, Balkansko vazduhoplovstvo RAF-a (BAF), 15. vazduhoplovna armija SAD i sovjetski odred. Avion bez mesta i vremena kod Kraljevine je iz Aprilskog rata, a kod NDH iz borbi protiv partizana u Hrvatskoj i Bosni, 1941–1945.
 
@@ -43,8 +43,8 @@ Iz hronologije iste odrednice: lovačka divizija (111, 112. i 113. puk na Jakovi
 
 ## Naoružanje 3D aviona
 
-Oružje koje puca napred i bombe svakog tipa 3D aviona, po varijanti koju pokazuje model ili zapis u [statistikama](../data/modelStatistics.json). Kod: [ww2Aircraft](../data/ww2Aircraft.json), [Spitfire](../core3d/aircraft/derived/Spitfire.js), [Messerschmitt](../core3d/aircraft/derived/Messerschmitt.js). Brzina paljbe, brzina zrna i izvori po oružju su u [weaponStatistics](../data/weaponStatistics.json), a prikazani su na `/pages/enciklopedija.html`.
+Oružje koje puca napred i bombe svakog tipa 3D aviona, po varijanti koju pokazuje model ili zapis u [statistikama](../data/modelStatistics.json). Kod: [ww2Aircraft](../data/ww2Aircraft.json), [Spitfire](../core3d/aircraft/derived/Spitfire.js), [Messerschmitt](../core3d/aircraft/derived/Messerschmitt.js). Brzina paljbe, brzina zrna i izvori po oružju su u [weaponStatistics](../data/weaponStatistics.json), a prikazani su u tabeli [avionskog naoružanja](../pages/avioni.html#avionsko-naoruzanje).
 
 Tačke pucanja su izmerene na modelu: gde model ima cev, uzeta je njena usta. Gde je nema, tačka je na mestu oružja na pravom avionu (poklopac motora, glavčina elise, napadna ivica krila, nos), pa je procenjena. Sva oružja pucaju zajedno, svako svojom brzinom, dok ne potroši svoju municiju. Šteta pogotka zavisi od vrste: mitraljez 7,62–7,92 mm kao pešadijski, 12,7–13 mm procenjenu, top 20–23 mm kao 20 mm, a top 30 mm kao granata 37 mm ([durability](../core/gameplay/durability.js)).
 
-Varijanta, oružje koje puca napred sa municijom po cevi i bombe svakog tipa su polja `variant`, `forwardGuns` i `bombLoad` njegovog zapisa, sa izvorom `armamentSource`, a nesigurnosti su u `note`; [enciklopedija](../pages/enciklopedija.html) ih prikazuju u tabeli aviona, gde „p“ znači procenjeno.
+Varijanta, oružje koje puca napred sa municijom po cevi i bombe svakog tipa su polja `variant`, `forwardGuns` i `bombLoad` njegovog zapisa, sa izvorom `armamentSource`, a nesigurnosti su u `note`; [enciklopedija](../pages/avioni.html) u tabeli aviona prikazuje varijantu i bombe, a oružje koje puca napred, izdržljivost i mere ostaju samo u podacima (vlasnik).

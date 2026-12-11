@@ -147,11 +147,13 @@ Katalog bez teksture (dugme „Tekstura”) beli materijal boji bojom vozila iz 
 
 Model sa slikom koji treba drugu boju (Fiat 618, ZIS-5) boji se ispod slike: `baseColorFactor` je boja dela podeljena srednjom bojom njegove slike, sa umanjenjem (Fiat 0,6), jer pun iznos deluje presvetlo. Taj množilac nije boja, pa bez slike izgleda čudno; zato svaki takav materijal dobija i `extras.bare` sa pravom sRGB bojom. Prioritet je da model i bez slike izgleda dobro za igru (vlasnik). Gume su uvek svoj materijal, a felne u boji trupa (vlasnik, ZIS-5).
 
-Oznake vojske (materijal `Markings`) bez slike su samo prazne mrlje, pa ih katalog bez teksture sakriva ([untextured.js](../catalog/untextured.js); Corsair i Ju 87, vlasnik).
+Oznake vojske su dodaci i ostaju i na modelu bez slike, na golom materijalu (vlasnik).
 
 Pre nego što se model proglasi gotovim, u katalogu se pogleda bez slike, jer tu se vide greške koje slika krije:
 
 - **Boja materijala nije bela** (Sketchfab upisuje 0,698 ili 0,64): katalog tada pokazuje tu sivu umesto boje vozila iz bazena, pa promena boje vozila ne stiže do modela (StuG III G, Panzer IV G, Tiger I H). Svaki takav materijal dobija `extras.bare` u boji vojske kroz `BARE_COLOURS`, a gusenice u čeliku.
+- **Blender briše `extras` čvorova** pri uvozu i izvozu GLB-a (`moves`, `radius`, `axle`, `elevation`): kupola, cev i točkovi se tada spoje u nepokretan trup, a oznake na njima se ne zalepe. Posle svakog prolaza kroz Blender `extras` se vraćaju iz ulaznog fajla po imenu čvora (Sd.Kfz. 222).
+- **Pokvarene normale** (Sd.Kfz. 222 iz Sketchfab OBJ-a): slika krije senčenje, a bez nje model je ravna tamna mrlja. Prepoznaje se po tome što se normale temena slažu sa licima svojih trouglova u manje od 90 % slučajeva; normale se računaju iznova iz lica u Blenderu (`customdata_custom_splitnormals_clear`, pa `shade_smooth_by_angle` 40°), bez točkova koje [glb-wheels.py](../scripts/glb-wheels.py) već sređuje.
 - **Metalnost iznad 0** bez prave mape (Sketchfab upisuje 0,5 i hrapavost 0,5) daje bez slike sjaj uglačanog metala. Materijal dobija metalnost 0 i hrapavost bar 0,9, kao obojena vozila; namerno sjajan deo, hrom na Fordu, ostaje.
 
 ### Istorijska boja
@@ -197,6 +199,7 @@ Model koji pravimo skriptom u Blenderu, kao [Proleterku](../scripts/build-prolet
 ### Oznake vojske
 
 - **Dodaci, ne deo modela.** Oznake su zapis u [markings.json](../data/markings.json): po fajlu modela i vojsci slika iz [assets/images/markings](../assets/images/markings) (crta ih [marking-pictures.py](../scripts/marking-pictures.py)), mesto `at`, pravac `normal` i vrh `up` u prostoru modela kakav je u fajlu, i širina i visina. Model pri učitavanju nosi oznake prve vojske ([markings.js](../core3d/markings.js)); igra ih menja sa `wearMarkings`, a katalog ih nudi kao dodatke. Oznaka se lepi na deo ispod sebe i postaje njegovo dete, pa se okreće sa kupolom.
+- **Pomeranje u katalogu.** Pod „Dodaci” → „Pozicioniranje” svaka oznaka nošene vojske ima klizače za veličinu, pomeranje po površini i okret ([markingTuning.js](../catalog/markingTuning.js)); dugme za kopiranje daje njeno mesto, koje se upisuje u `markings.json`. Oznake na likovima se ne rade (vlasnik).
 - **Avion.** Na krilu oznaka leži vrhom ka nosu (`up`), jer vodoravna površina nema gornju stranu.
 - **Izbor mesta.** Oznaka se projektuje pravo po svom pravcu, pa se razvlači gde se deo savija: ide na ravnu ploču i ne prelazi njenu ivicu (vlasnik). Mesto se bira merenjem: niz zraka po dužini i visini strane pokazuje gde je ploča ravna i bez blatobrana i kutija; bira se najveća ravna ploča koja se vidi (na Panzer IV bok kupole ispred bočnih vrata, na Sd.Kfz. 233 kosa gornja bočna ploča ispod kupole; vlasnik). Prorez, otvor ili poklopac usred ploče je rupa kao i ivica ([Steyr ADGZ](../assets/models/vehicle/armored-car/steyr-adgz/README.md); vlasnik).
 - **Oznaka u slici** se briše iz slike i postaje dodatak na istom mestu ([postupak](../.agents/skills/game-actor-art-3d/SKILL.md#oznake-odvojene-od-teksture)); tuđa oznaka (francuske kokarde zaplenjenog Panharda) boji se bojama okoline.

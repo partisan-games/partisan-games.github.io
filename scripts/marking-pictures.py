@@ -7,12 +7,19 @@
 - white-star: the white star of the western Allies;
 - star-and-bars: the star and bars of American aircraft from 1943, white edged in Insignia Blue;
 - serbian-tricolor: the Serbian tricolour of the insurgents of 1941, red, blue and white from the top, without arms;
-- number-421: a turret number in red edged in white, as on a Panzer III of 1941.
+- number-421: a turret number in red edged in white, as on a Panzer III of 1941;
+- chetnik-flag: the words and the skull and crossbones of the Chetniks' flag as painted on a tank, white, without the
+  cloth, in a pixel font of its own.
+- unit-sign and wh-plate: the unit sign and the Wehrmacht number plate of the Sd.Kfz. 222, cut from its own picture
+  (art-source/marked.glb), the plate turned and unmirrored so that its words read.
 
 Each is drawn pixel by pixel, PIXELS high, in its own colours only, every pixel opaque or clear.
 
 python -B scripts/marking-pictures.py
 """
+import io
+import json
+import struct
 from pathlib import Path
 
 import numpy as np
@@ -118,15 +125,89 @@ def serbian_tricolor():
 
 
 # the flag of docs/OZNAKE.md, drawn from its picture by Chromium, as Python reads no SVG
-CHETNIK_FLAG = Path(__file__).resolve().parents[1] / 'docs/references/ww2-yu/cetnicke-uniforme/zastava.png'
+# the Chetniks' skull and crossbones, drawn by hand: its eyes and nose are holes
+SKULL = """
+.....#######.....
+...###########...
+..#############..
+..#############..
+..###...#...###..
+..##....#....##..
+..###...#...###..
+...#####.#####...
+....###...###....
+.....#######.....
+.....#.#.#.#.....
+.....#######.....
+"""
+# a pixel font for the flag's words, three or more wide and five high, a sixth row for a letter's foot
+LETTERS = {
+    'А': '.#.|#.#|###|#.#|#.#', 'Б': '###|#..|##.|#.#|##.', 'Д': '.#.|#.#|#.#|#.#|###|#.#',
+    'З': '##.|..#|.#.|..#|##.', 'И': '#..#|#..#|#.##|##.#|#..#', 'К': '#.#|#.#|##.|#.#|#.#',
+    'Л': '.##|#.#|#.#|#.#|#.#', 'Љ': '.##..|#.#..|#.###|#.#.#|#.###', 'М': '#...#|##.##|#.#.#|#...#|#...#',
+    'Н': '#.#|#.#|###|#.#|#.#', 'О': '.#.|#.#|#.#|#.#|.#.', 'Р': '##.|#.#|##.|#..|#..',
+    'С': '.##|#..|#..|#..|.##', 'Т': '###|.#.|.#.|.#.|.#.', 'У': '#.#|#.#|.##|..#|##.',
+    'Џ': '#.#|#.#|#.#|#.#|###|.#.', ' ': '..'}
+
+
+def words(text):
+    """`text` in the pixel font, a clear column between letters."""
+    glyphs = [np.array([[c == '#' for c in row] for row in LETTERS[letter].split('|')]) for letter in text]
+    line = np.zeros((6, sum(g.shape[1] + 1 for g in glyphs) - 1), bool)
+    x = 0
+    for glyph in glyphs:
+        line[:glyph.shape[0], x:x + glyph.shape[1]] = glyph
+        x += glyph.shape[1] + 1
+    return line
 
 
 def chetnik_flag():
-    """The Chetniks' black flag, of docs/OZNAKE.md; twice as many pixels high as the others, so its words still read."""
-    flag = Image.open(CHETNIK_FLAG).convert('L')
-    high = PIXELS * 2
-    grid = np.asarray(flag.resize((round(high * flag.width / flag.height), high), Image.LANCZOS)) > 110
-    return picture([(24, 24, 24, 255), WHITE], grid.astype(int))
+    """The words and the skull and crossbones of the Chetniks' flag (docs/OZNAKE.md) as painted on a tank, in white,
+    without the black cloth, drawn by hand (owner)."""
+    skull = np.array([[c == '#' for c in row] for row in SKULL.strip().split('\n')])
+    emblem = np.zeros((21, 27), bool)
+    emblem[:12, 5:22] = skull
+    # the bones cross under the jaw, a knob of two at each end
+    for step in range(21):
+        for x in (3 + step, 23 - step):
+            emblem[13 + step * 6 // 20, x] = True
+    for x, y in ((1, 12), (1, 19), (24, 12), (24, 19)):
+        emblem[y:y + 2, x:x + 2] = True
+    top, bottom = words('ЗА КРАЉА И ОТАЏБИНУ'), words('СЛОБОДА ИЛИ СМРТ')
+    width = max(top.shape[1], bottom.shape[1]) + 2
+    white = np.zeros((6 + 2 + 21 + 2 + 6 + 1, width), bool)
+    for line, y in ((top, 0), (emblem, 8), (bottom, 31)):
+        x = (width - line.shape[1]) // 2
+        white[y:y + line.shape[0], x:x + line.shape[1]] |= line
+    return picture([CLEAR, WHITE], np.pad(white, 1).astype(int))
+
+
+# the Sd.Kfz. 222 as it came, its markings still in its body's picture
+SDKFZ_222 = Path(__file__).resolve().parents[1] / 'assets/models/vehicle/armored-car/sdkfz-222/art-source/marked.glb'
+
+
+def body_222():
+    """The 222's body picture, the first of its file, as rows of RGB."""
+    data = SDKFZ_222.read_bytes()
+    length = struct.unpack('<I', data[12:16])[0]
+    gltf, binary = json.loads(data[20:20 + length]), data[28 + length:]
+    view = gltf['bufferViews'][gltf['images'][0]['bufferView']]
+    start = view.get('byteOffset', 0)
+    return Image.open(io.BytesIO(binary[start:start + view['byteLength']])).convert('RGB')
+
+
+def unit_sign():
+    """The 222's unit sign, its light lines clear of the grey round them."""
+    sign = np.asarray(body_222().crop((211, 481, 223, 497))).astype(int)
+    light = sign.mean(2) > 95
+    return Image.fromarray(np.dstack([np.full(light.shape + (3,), 200), light * 255]).astype('uint8'), 'RGBA')
+
+
+def wh_plate():
+    """The 222's number plate, WH and its number, as painted on it."""
+    # the picture holds it mirrored, as it lies on the body
+    plate = body_222().crop((80, 262, 114, 322)).rotate(90, expand=True).transpose(Image.FLIP_LEFT_RIGHT)
+    return plate.convert('RGBA')
 
 
 def number_421():
@@ -144,5 +225,5 @@ def number_421():
 
 if __name__ == '__main__':
     OUT.mkdir(exist_ok=True)
-    for draw in (cross, swastika, ndh, red_star, white_star, star_and_bars, number_421, serbian_tricolor, chetnik_flag):
+    for draw in (cross, swastika, ndh, red_star, white_star, star_and_bars, number_421, serbian_tricolor, chetnik_flag, unit_sign, wh_plate):
         draw().save(OUT / f"{draw.__name__.replace('_', '-')}.webp", lossless=True)

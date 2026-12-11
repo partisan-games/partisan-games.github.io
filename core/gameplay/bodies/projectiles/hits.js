@@ -1,22 +1,13 @@
+import { slabEntry } from '../../../collision/slab.js'
+
 /**
  * When the step from `start` to `end` first enters the hit box of `target`, `size` about its centre: `length` along
  * x, `height` along y and `width` along z; or null. Touching a face is no entry.
  */
 function boxEntry({ start, end }, target) {
-  let enter = 0, exit = 1
-  const sizes = { x: target.size.length, y: target.size.height, z: target.size.width }
-  for (const axis of ['x', 'y', 'z']) {
-    const from = start[axis] - (target[axis] ?? 0), to = end[axis] - (target[axis] ?? 0)
-    const half = sizes[axis] / 2, delta = to - from
-    if (delta === 0) {
-      if (Math.abs(from) >= half) return null
-      continue
-    }
-    const a = (-half - from) / delta, b = (half - from) / delta
-    enter = Math.max(enter, Math.min(a, b))
-    exit = Math.min(exit, Math.max(a, b))
-  }
-  return enter < exit ? enter : null
+  const axes = ['x', 'y', 'z'], { length, height, width } = target.size
+  return slabEntry(axes.map(axis => start[axis] - (target[axis] ?? 0)), axes.map(axis => end[axis] - start[axis]),
+    [length / 2, height / 2, width / 2])
 }
 
 /**
@@ -54,16 +45,5 @@ export function hullEntry({ start, end }, body) {
     return { x: dx * cos - dz * sin, y: dx * sin + dz * cos }
   }
   const from = local(start), to = local(end)
-  let enter = 0, exit = 1
-  for (const [axis, half] of [['x', body.size.length / 2], ['y', body.size.width / 2]]) {
-    const delta = to[axis] - from[axis]
-    if (delta === 0) {
-      if (Math.abs(from[axis]) >= half) return null
-      continue
-    }
-    const a = (-half - from[axis]) / delta, b = (half - from[axis]) / delta
-    enter = Math.max(enter, Math.min(a, b))
-    exit = Math.min(exit, Math.max(a, b))
-  }
-  return enter < exit ? enter : null
+  return slabEntry([from.x, from.y], [to.x - from.x, to.y - from.y], [body.size.length / 2, body.size.width / 2])
 }

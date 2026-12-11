@@ -1,4 +1,5 @@
-import { NearestFilter, NearestMipmapLinearFilter, SRGBColorSpace, TextureLoader } from 'three'
+import { SRGBColorSpace, TextureLoader } from 'three'
+import { pixelate } from '/core3d/assets/pixelArt.js'
 import { assets } from '/config.js'
 
 const mitchellMaps = {
@@ -47,8 +48,9 @@ async function bomberLooks(mesh, scope, folder, maps, glazing = [], { look = 'pi
     map.center.copy(source.center)
     map.flipY = source.flipY
     map.colorSpace = SRGBColorSpace
-    map.magFilter = pixelated ? NearestFilter : source.magFilter
-    map.minFilter = pixelated ? NearestMipmapLinearFilter : source.minFilter
+    map.magFilter = source.magFilter
+    map.minFilter = source.minFilter
+    if (pixelated) pixelate(map)
     scope.add(() => map.dispose())
     return [name, map]
   })))

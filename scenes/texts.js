@@ -165,6 +165,24 @@ export const texts = {
     water: 'The train stops for water. Hold the enemy back!',
     plane: 'An enemy plane! Shoot it down before it strafes the train.',
   },
+  bihac: {
+    report: 'Bihać, November 1942\n\nThe liberated town awaits delegates from all over Yugoslavia. Where they meet is kept secret.',
+    intro: 'Bihać, 1942. Find the hall where the Anti-Fascist Council of Yugoslavia meets. Ask the comrades in town, beginning with the sentry.',
+    // the boards by the doors, and the slogan above the stage of the hall
+    signs: { committee: 'NARODNI ODBOR', tito: 'VRHOVNI ŠTAB' },
+    hallSlogan: 'SMRT FAŠIZMU – SLOBODA NARODU!',
+    // what each says when the player comes up once his turn has come, in the order they send him on
+    lines: {
+      guard: 'Where the Council meets is a secret, comrade. Ask at the People\'s Committee.',
+      committee: 'First take these leaflets to the teacher of the reading course.',
+      teacher: 'The leaflets, at last! The courier will know more than I do. Find him.',
+      courier: 'Take this report to the Supreme Staff, quickly!',
+      tito: 'Thank you, comrade. The Council meets in the hall by the Kloster, at the edge of town. Go, they will let you in.',
+      busy: 'Not now, comrade.',
+    },
+    closed: 'The hall is closed. Delegates only.',
+    victory: 'You have reached the hall of the First Session of AVNOJ, 26 November 1942.',
+  },
   avatar: {
     lava: 'Get out of the lava, you\'re burning!',
     motivation: {

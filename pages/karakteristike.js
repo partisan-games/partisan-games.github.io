@@ -3,8 +3,8 @@ import modelStatistics from '/data/modelStatistics.json' with { type: 'json' }
 
 export const escape = value => String(value).replace(/[&<>"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[char])
 
-/** A note's text, with its Markdown links as links. */
-export const withLinks = text => escape(text).replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')
+/** A note's text without links: its Markdown links as their text, and the sources it cites, links alone in parentheses, left out. */
+export const withoutLinks = text => escape(text).replace(/\s*\(\[[^\]]+\]\([^)]+\)\)/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
 
 const span = ([low, high]) => low === high ? String(low) : `${low}–${high}`
 
@@ -17,56 +17,62 @@ const both = (record, read) => {
   return escape(theirs === undefined ? shown[0] : shown.join(' / '))
 }
 
-const named = ({ name, source }) => source ? `<a href="${escape(source)}">${escape(name)}</a>` : escape(name)
+const named = ({ name }) => escape(name)
 const tons = kg => kg && number(kg / 1000)
 const speed = ({ speedKmh, terrainSpeedKmh }) => speedKmh && (terrainSpeedKmh ? `${number(speedKmh)} put, ${number(terrainSpeedKmh)} teren` : number(speedKmh))
 const power = ({ powerHp, engines }) => powerHp && (engines ? `${engines} × ${powerHp}` : String(powerHp))
-const armor = ({ armorMm }) => armorMm && armorMm.map(number).join(' / ')
-/** The guns a plane fires ahead: how many, which, where, and the rounds of each, `p` where they are estimated. */
-const forwardGuns = ({ forwardGuns, armamentSource }) => {
-  if (!forwardGuns) return '—'
-  const guns = forwardGuns.length ? forwardGuns.map(({ gun, count, place, rounds, estimated }) =>
-    `${count} × ${weaponStatistics[gun].name}${place ? ` ${place}` : ''} (${number(rounds)}${estimated ? ' p' : ''})`).join(', ') : 'nema'
-  return armamentSource ? `<a href="${escape(armamentSource)}">${escape(guns)}</a>` : escape(guns)
-}
 const plain = key => record => escape(record[key] ?? '—')
+
+const speedColumn = ['Brzina km/h', record => both(record, speed)]
+const tonsColumn = ['Masa t', record => both(record, ({ massKg }) => tons(massKg))]
+const powerColumn = ['Snaga KS', record => both(record, power)]
+const armamentColumn = ['Naoružanje', plain('armament')]
+const crewColumn = ['Posada', plain('crew')]
+
+/** The columns of a tank or armoured vehicle the vehicles page shows: a heading and how a record shows in it. */
+export const tankFrontColumns = [speedColumn, tonsColumn, powerColumn, armamentColumn, crewColumn]
+
+/** The columns of an aircraft the vehicles page shows, its mass empty where it is known: a heading and how a record shows in it. */
+export const aircraftFrontColumns = [speedColumn,
+  ['Masa t', record => both(record, ({ massKg, unladenMassKg }) => tons(unladenMassKg ?? massKg))],
+  powerColumn, armamentColumn, ['Bombe', plain('bombLoad')], crewColumn]
+
+/** The columns of a car or motorcycle, light enough to weigh in kilograms: a heading and how a record shows in it. */
+const lightVehicleColumns = [['Model', named], speedColumn, ['Masa kg', record => both(record, ({ massKg }) => massKg && number(massKg))],
+  powerColumn]
 
 /** The columns of each group of machines: a heading and how a record shows in it. */
 const machineColumns = {
-  tank: [['Model', named], ['Brzina km/h', record => both(record, speed)], ['Masa t', record => both(record, ({ massKg }) => tons(massKg))],
-    ['Motor KS', record => both(record, power)], ['Oklop napred / bok mm', record => both(record, armor)],
-    ['Glavno oružje', plain('armament')], ['Posada', plain('crew')]],
-  vehicle: [['Model', named], ['Brzina km/h', record => both(record, speed)], ['Masa kg', record => both(record, ({ massKg }) => massKg && number(massKg))],
-    ['Prazan kg', record => both(record, ({ unladenMassKg }) => unladenMassKg && number(unladenMassKg))],
-    ['Motor KS', record => both(record, power)]],
-  aircraft: [['Model', named], ['Najveća brzina km/h', record => both(record, ({ speedKmh }) => speedKmh && number(speedKmh))],
-    ['Prazna masa kg', record => both(record, ({ massKg, unladenMassKg }) => (unladenMassKg ?? massKg) && number(unladenMassKg ?? massKg))],
-    ['Motor KS', record => both(record, power)], ['Naoružanje', plain('armament')], ['Posada', plain('crew')],
-    ['Izdržljivost (War Thunder)', ({ warThunder }) => escape(warThunder?.durability ?? '—')],
-    ['Dužina / raspon m', ({ size, sizeSource }) => size ? `<a href="${escape(sizeSource)}">${number(size.length)} / ${number(size.width)}</a>` : '—'],
-    ['Varijanta', plain('variant')], ['Napred', forwardGuns], ['Bombe', plain('bombLoad')]],
-  ship: [['Model', named], ['Glavno oružje', plain('armament')]],
-  gun: [['Model', named], ['Kalibar mm', plain('caliberMm')], ['Masa kg', ({ massKg }) => escape(massKg ? number(massKg) : '—')],
-    ['Brzina zrna m/s', ({ velocity }) => escape(velocity ? span(velocity) : '—')], ['Brzina paljbe u minuti', plain('rate')],
-    ['Posada', plain('crew')]],
+  truck: [['Model', named], speedColumn, tonsColumn, powerColumn], car: lightVehicleColumns, motorcycle: lightVehicleColumns,
+  gun: [['Model', named], ['Kalibar', ({ caliberMm }) => escape(caliberMm ? `${number(caliberMm)} mm` : '—')],
+    ['Masa t', ({ massKg }) => escape(tons(massKg) || '—')],
+    ['Paljba /min', record => escape(record.rate ?? (rateOf(firingOf(record)) || '—'))],
+    ['Brzina zrna m/s', record => escape(record.velocity ? span(record.velocity) : firingOf(record).velocity ?? '—')],
+    ['Domet m', record => escape(firingOf(record).range ? span(firingOf(record).range) : '—')], crewColumn],
 }
 
-const rate = ({ rate: cyclic, practicalRate }) => [cyclic && span(cyclic), practicalRate && `praktična ${practicalRate}`]
-  .filter(Boolean).join(', ')
+/** How the weapon a gun fires by, its `firearm`, fires; nothing when it has none. */
+function firingOf({ firearm }) {
+  return firearm ? weaponStatistics[firearm] : {}
+}
 
-/** The columns of the weapon table: a heading and how a record shows in it. */
-const weaponColumns = [
-  ['Oružje', named],
-  ['Tip', ({ type }) => escape(type)],
-  ['Kalibar', ({ caliber }) => escape(caliber ?? '—')],
-  ['Metaka', ({ rounds }) => escape(rounds ?? '—')],
-  ['Brzina paljbe u minuti', record => escape(rate(record) || '—')],
+function rateOf({ rate: cyclic, practicalRate }) {
+  return [cyclic && span(cyclic), practicalRate && `praktična ${practicalRate}`].filter(Boolean).join(', ')
+}
+
+/** The columns of how a weapon fires, from its infobox: a heading and how a record shows in it. */
+export const weaponPerformanceColumns = [
+  ['Paljba /min', record => escape(rateOf(record) || '—')],
   ['Brzina zrna m/s', ({ velocity }) => escape(velocity ?? '—')],
-  ['Efikasan domet m', ({ range }) => escape(range ? span(range) : '—')],
+  ['Domet m', ({ range }) => escape(range ? span(range) : '—')],
 ]
 
-const machineTitles = { tank: 'Tenkovi i oklopna vozila', vehicle: 'Kamioni, automobili i motocikli', aircraft: 'Avioni', ship: 'Brodovi',
-  gun: 'Topovi' }
+/** The columns of the aircraft weapon table: a heading and how a record shows in it. */
+const aircraftWeaponColumns = [['Model', named], ['Tip', plain('type')], ['Kalibar', plain('caliber')], ...weaponPerformanceColumns]
+
+/** The id and title of the section of each group of machines. */
+const machineSections = { truck: ['kamioni', 'Kamioni'], car: ['automobili', 'Automobili'], motorcycle: ['motocikli', 'Motocikli'],
+  gun: ['topovi', 'Topovi'] }
 
 /** A record shows only when it has a value beside its name. */
 const filled = (columns, record) => columns.slice(1).some(([, cell]) => !['', '—'].includes(cell(record) || ''))
@@ -76,11 +82,10 @@ const table = (columns, records) => `<table>
   <tbody>${records.filter(record => filled(columns, record)).map(record => `<tr>${columns.map(([, cell]) => `<td>${cell(record)}</td>`).join('')}</tr>`).join('')}</tbody>
 </table>`
 
-/** The sections of the real reference values the games use, read from their data: an id, a title and a table. */
-/** The characteristics of the infantry, anti-aircraft and aircraft weapons. */
-export const weaponSection = () =>
-  ['karakteristike-oruzja', 'Pešadijsko, protivavionsko i avionsko naoružanje', table(weaponColumns, Object.values(weaponStatistics))]
+/** The guns aircraft fire, their characteristics. */
+export const aircraftWeaponSection = () => ['avionsko-naoruzanje', 'Avionsko naoružanje',
+  table(aircraftWeaponColumns, Object.values(weaponStatistics).filter(({ type }) => /^(teški )?avionski /i.test(type)))]
 
-/** The characteristics of the machines of `group`: tank, vehicle, aircraft, ship or gun. */
-export const machineSection = group => [`karakteristike-${group}`, machineTitles[group],
+/** The characteristics of the machines of `group`: truck, car, motorcycle or gun. */
+export const machineSection = group => [...machineSections[group],
   table(machineColumns[group], Object.values(modelStatistics).filter(record => record.group === group))]

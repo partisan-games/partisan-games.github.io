@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import * as BufferGeometryUtils from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { randomGrayish, sample } from '/core3d/helpers.js'
 import { assets } from '/config.js'
+import { pixelate } from '/core3d/assets/pixelArt.js'
 
 const { randInt, randFloat } = THREE.MathUtils
 
@@ -10,10 +11,7 @@ const textureLoader = new THREE.TextureLoader()
 const loadTexture = (filepath, halfWidth, pixelArt) => {
   const texture = textureLoader.load(filepath)
   if (halfWidth) texture.repeat.set(.5, 1)
-  if (pixelArt) {
-    texture.magFilter = THREE.NearestFilter
-    texture.minFilter = THREE.NearestMipmapLinearFilter
-  }
+  if (pixelArt) pixelate(texture)
   return texture
 }
 

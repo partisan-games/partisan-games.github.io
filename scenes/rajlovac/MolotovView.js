@@ -1,4 +1,5 @@
-import { AdditiveBlending, Group, NearestFilter, NearestMipmapLinearFilter, NormalBlending, Sprite, SpriteMaterial, SRGBColorSpace, TextureLoader, Vector3 } from 'three'
+import { AdditiveBlending, Group, NormalBlending, Sprite, SpriteMaterial, SRGBColorSpace, TextureLoader, Vector3 } from 'three'
+import { pixelate } from '/core3d/assets/pixelArt.js'
 import { assets } from '/config.js'
 
 const loader = new TextureLoader()
@@ -6,8 +7,7 @@ const loader = new TextureLoader()
 const bottlePicture = () => {
   const texture = loader.load(`${assets.images}game-ready/predmeti/molotov/lit.webp`)
   texture.colorSpace = SRGBColorSpace
-  texture.magFilter = NearestFilter
-  texture.minFilter = NearestMipmapLinearFilter
+  pixelate(texture)
   return texture
 }
 

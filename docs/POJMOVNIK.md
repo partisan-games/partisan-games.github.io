@@ -50,7 +50,7 @@ Vlasnikovi nazivi koji se koriste u razgovoru, a nisu očigledni iz koda.
 | Kadar | Ono što kamera obuhvata na ekranu; u animaciji i jedna slika, odnosno polje atlasa | [Završna dorada](ART.md#završna-dorada-3d-scene) |
 | Kompletan lik | Lik sa svim standardnim klipovima, u pogledima svoje uloge | [Kompletan lik](ART.md#kompletan-lik-i-pogledi) |
 | Leševi | [Corpses](../core3d/actor/Corpses.js): zamrznuti pali vojnici, crtani zajedno po parčetu terena | 3D igre |
-| Maskirna, camo | Varijacija u maskirnoj šari; nemački SS vojnici nose letnju Platanen šaru, na bluzi ili šinjelu i navlaci šlema, a od oznaka samo one na kragni | [Maskirne uniforme](../pages/enciklopedija.html#maskirne-uniforme-i-navlake) |
+| Maskirna, camo | Varijacija u maskirnoj šari; nemački SS vojnici nose letnju Platanen šaru, na bluzi ili šinjelu i navlaci šlema, a od oznaka samo one na kragni | [Maskirne uniforme](../pages/uniforme.html#maskirne-uniforme-i-navlake) |
 | Mapa uniformi | [UNIFORME](ART.md#mapa-uniformi): jedan unos po uniformi sa više slika, obavezan uzor za nemački art | [Uniforme](ART.md#uniforme) |
 | Oznake, oznake jedinice | Oznake su znaci na uniformi (kragna, rukav, šlem), ušiveni preko modela [wearInsignia](../core3d/actor/characters/wearInsignia.js); standardne su iste za celu vojsku, a oznake jedinice su zapis u [ssUnits.js](../core3d/actor/derived/ww2/ssUnits.js) koji ih menja na svom mestu, na svakoj varijaciji. Podrazumevana jedinica SS vojnika je „Prinz Eugen”, a drugu zadaje nivo, kao i lice: [soldierDress](../core3d/actor/characters/soldierDress.js), lica mitraljesca u `gunnerFaces` | [Oznake jedinica](OZNAKE.md#oznake-jedinica) |
 | Partizanka, triglavka | Kapa partizana u artu projekta | [Prihvaćen art](IGRE.md#prihvaćen-art-projekta) |

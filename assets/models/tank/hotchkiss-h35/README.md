@@ -16,6 +16,8 @@ Senke su izračunate iz geometrije u Blenderu 4.5, Cycles AO, sa belim materijal
 
 Izgled Dunkelgrau izveden je iz [izvornika](paint-source.png): [telo](dunkelgrau-body.webp), [podvozje](dunkelgrau-running-gear.webp) i [kupola](dunkelgrau-turret.webp). Telo je nekadašnje telo sa krstovima, sa oznakama obrisanim i popunjenim bojom okoline; [sloj krstova](nemacki-markings-layer.png) i [sloj petokrake i trobojke](ustanicki-markings-layer.png) pokazuju gde su oznake bile, pa su dodaci na istim mestima. Nije dodata geometrija. Senke su `ao-clean-*.webp`; `tracks.webp` je mali crtež čelične gusenice.
 
+Tri slike Dunkelgrau su pixel art koji [pixel-paint-glb.py](../../../../scripts/pixel-paint-glb.py) crta ispočetka iz oblika tenka: svetlo po nagibu ploča, senke iz `ao-clean-*.webp`, tamne ivice ploča, istrošene svetle ivice, blato pri dnu; originali su u [art-source](art-source/), a tamošnji [dunkelgrau.glb](art-source/dunkelgrau.glb) nosi kopije, pa ga katalog nudi kao „Osnovna”.
+
 [GLB](dunkelgrau.glb) upućuje na nove mape boje i senki. Francuski izgled učitava originalne ugrađene mape iz zasebnog izvornog GLB-a. [Poreklo i prava modela](../readme.txt) ostaju nepromenjeni.
 
 Geometrija, accessor podaci, UV koordinate, hijerarhija, `gun`/`muzzle`, gusenice i materijali osim izvora slika ostaju isti. Pri pakovanju je svaki accessor poređen sa izvornikom. Skripte i ponašanje igre nisu menjani.

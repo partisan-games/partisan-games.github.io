@@ -888,6 +888,9 @@ BARE_COLOURS = {
                                                       ('mat_0-149666c0.jpg', 'mat_4-14949ae0.jpg', 'mat_11-14970aa0.jpg')},
     'assets/models/tank/tiger-i-ausf-h/model.glb': {name: from_afar(GREY) for name in (
         'mat_0-14441160.jpg', 'mat_1-144e3fa0.jpg', 'mat_2-144e46e0.jpg', 'mat_3-14c804e0.jpg', 'mat_5-170fea0.jpg')},
+    # its tyres, cut from the wheels by radius from the rim's lip out, a copy of the wheels' material with its picture;
+    # the hubs in the paint
+    'assets/models/vehicle/armored-car/sdkfz-222/model.glb': {'tyre': RUBBER},
     'assets/models/vehicle/armored-car/panzerwerfer-42/model.glb': {
         **{name: from_afar(GREY) for name in ('wheell4basealfa.mtl', 'wheelr1all_wheels01.mtl.002', 'enumeratornumber1.mtl', 'enumeratornumber2.mtl', 'enumeratornumber3.mtl')},
         'trackrtrack.mtl': TRACK},
@@ -911,6 +914,7 @@ BARE_COLOURS = {
 
 # GLB pictures whose material is too glossy (roughness .6 from the export) for painted armour: matte as the vehicles' paints are
 MATTE_GLB = {'assets/models/vehicle/armored-car/sdkfz-234-puma/model.glb': ['01_-_Default1'],
+             'assets/models/vehicle/armored-car/sdkfz-222/model.glb': ['Body1Mtl', 'Wheels1Mtl', 'tyre'],
              # the B-25's painted parts, matt as the tanks' paint (owner)
              'assets/models/aircraft/north-american-b-25-mitchell/model.glb': [
                  'DVIG_LEV-FACES', 'DVIG_PRAV-FACES', 'KRILO_LEV-FACES', 'Line02-FACES', 'Line03-FACES', 'Line04-FACES',

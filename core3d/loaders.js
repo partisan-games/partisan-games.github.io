@@ -6,6 +6,7 @@ import mergeParts from '/core3d/geometry/mergeParts.js'
 import { wearOwnMarkings } from '/core3d/markings.js'
 import optimizeGeometry from '/core3d/assets/optimizeGeometry.js'
 import { sourceOf, withMadeClips } from '/core3d/actor/characters/madeClips.js'
+import { pixelate } from '/core3d/assets/pixelArt.js'
 
 const textureLoader = new THREE.TextureLoader()
 
@@ -52,8 +53,7 @@ const prepareMesh = async({ model: imported, file, size = 2, texture, pixelated,
       // a pixel-art texture, given or the model's own, is drawn by the nearest pixel, its pixels sharp
       if (pixelated) [child.material].flat().forEach(({ map: own }) => {
         if (!own) return
-        own.magFilter = THREE.NearestFilter
-        own.minFilter = THREE.NearestMipmapLinearFilter
+        pixelate(own)
       })
       if (!child.geometry.attributes.normal) child.geometry.computeVertexNormals()
       // a figure is drawn from inside too, where its clothes are open or turned inside out (owner, 2026-12-02)
@@ -146,6 +146,8 @@ export async function loadMd2(params) {
  * the folder before that address. Model pictures are kept as WebP, whatever format the model names.
  */
 const fromOwnFolder = folder => url => {
+  // a picture the file holds itself, which the loader reads from memory
+  if (/^(blob|data):/.test(url)) return url
   const own = /https?:\/\//.test(url.replace(location.origin, '')) ? folder + url.split('/').pop() : url
   return own.replace(/\.(jpe?g|png|tga)$/i, '.webp')
 }

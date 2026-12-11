@@ -1,11 +1,11 @@
-import { BufferGeometry, DoubleSide, Float32BufferAttribute, Mesh, MeshStandardMaterial,
-  NearestFilter, NearestMipmapLinearFilter, SRGBColorSpace, TextureLoader } from 'three'
+import { BufferGeometry, DoubleSide, Float32BufferAttribute, Mesh, MeshStandardMaterial, NearestFilter, SRGBColorSpace, TextureLoader } from 'three'
 import { assets } from '/config.js'
 import { outfitTexture } from '/core3d/actor/characters/dressFighter.js'
 import { mg34 } from '/core3d/actor/weaponModels.js'
 import armedWith from '/core3d/actor/characters/armedWith.js'
 import { modelsOf } from '/core3d/actor/characters/withClips.js'
 import { machineGunShift, nikoletina, sovietPartisanModel } from './SovietPartisan.js'
+import { pixelate } from '/core3d/assets/pixelArt.js'
 
 // Rings are in the source FBX's coordinates: height, forward, across.
 const furRings = [
@@ -101,10 +101,7 @@ function painting(file, sharp = false) {
   if (!paintings.has(file)) {
     const map = new TextureLoader().load(assets.models + 'character/soldier/soviet-partisan/' + file)
     map.colorSpace = SRGBColorSpace
-    if (sharp) {
-      map.magFilter = NearestFilter
-      map.minFilter = NearestMipmapLinearFilter
-    }
+    if (sharp) pixelate(map)
     paintings.set(file, map)
   }
   return paintings.get(file)
@@ -190,8 +187,7 @@ export function subaraLooks(figure, scope, face) {
       pixel.onBeforeCompile = paintUniform
       paintFace(pixel, { face, hair: false })
       pixel.map = outfitTexture('soviet-partisan/cetnik-subara-pixel-art.webp', original.map, new Map())
-      pixel.map.magFilter = NearestFilter
-      pixel.map.minFilter = NearestMipmapLinearFilter
+      pixelate(pixel.map)
       scope.add(() => {
         pixel.map.dispose()
         pixel.dispose()

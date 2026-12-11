@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises'
 import { BoxGeometry, Group, ImageBitmapLoader, Mesh, MeshStandardMaterial, TextureLoader, Vector3 } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { armiesOf, layMarkings, wearMarkings, wearOwnMarkings } from '/core3d/markings.js'
-import { choose } from '/core3d/actor/characters/accessories.js'
+import { choose, takeOffAccessory } from '/core3d/actor/characters/accessories.js'
 import { fileOfFigure, markingsOf } from '/catalog/markingAddOns.js'
 import { assets } from '/config.js'
 import places from '/data/markings.json' with { type: 'json' }
@@ -43,6 +43,25 @@ test('a marking lies on the part under its place, as its child, so it turns with
   const marks = layMarkings(model, blitz, 'wehrmacht')
   assert.deepEqual(marks.map(mark => mark.parent), [plate, model.children[0]])
   assert.ok(marks.every(mark => mark.userData.accessory === 'wehrmacht'))
+})
+
+test('a marking taken off, or worn anew, frees the geometry made for it, not the picture it shares', t => {
+  pictures(t)
+  const model = plated(blitz, 'wehrmacht')
+  const freed = []
+  const laid = () => layMarkings(model, blitz, 'wehrmacht').map(mark => {
+    mark.geometry.addEventListener('dispose', () => freed.push(mark))
+    mark.material.dispose = () => assert.fail('a shared picture freed')
+    return mark
+  })
+  const first = laid()
+  wearMarkings(model, blitz, 'wehrmacht')
+  assert.deepEqual(freed, first)
+  takeOffAccessory(model, 'wehrmacht')
+  assert.equal(freed.length, first.length)
+  const second = laid()
+  takeOffAccessory(model, 'wehrmacht')
+  assert.deepEqual(freed.slice(first.length), second)
 })
 
 test('a marking over a gap is not laid', t => {

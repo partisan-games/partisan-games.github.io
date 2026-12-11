@@ -1,0 +1,22 @@
+/* The encyclopedia's pages, one per part. */
+body { margin: 0; padding: 24px; background: #1d1f1a; color: #ddd; font: 15px/1.5 system-ui, sans-serif; }
+main { max-width: 1200px; margin: auto; }
+a { color: #e4c86c; }
+h1 { margin: 12px 0 4px; font-size: 24px; }
+header p { margin: 0 0 24px; color: #aaa; }
+h2 { margin: 32px 0 8px; font-size: 19px; color: #e4c86c; }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; border-bottom: 1px solid #3a3d34; }
+.tabs a { padding: 8px 16px; border: 1px solid transparent; border-bottom: 0; border-radius: 6px 6px 0 0; color: #aaa; text-decoration: none; }
+.tabs a:hover { color: #e4c86c; }
+.tabs a[aria-current] { margin-bottom: -1px; border-color: #3a3d34; background: #1d1f1a; color: #e4c86c; font-weight: 600; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; font-size: 14px; }
+th, td { padding: 6px 10px; border-bottom: 1px solid #3a3d34; text-align: left; vertical-align: top; }
+th { color: #999; font-weight: 600; }
+td { min-width: 90px; }
+.model { display: block; font-size: 13px; }
+.images span { display: inline-block; margin: 0 6px 6px 0; white-space: nowrap; text-decoration: none; }
+.images img { vertical-align: top; }
+.images b { margin-right: 3px; font-size: 13px; }
+h2 + p, table + p { max-width: 900px; color: #bbb; }
+@media (max-width: 560px) { body { padding: 16px; } }

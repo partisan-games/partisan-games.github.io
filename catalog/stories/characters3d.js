@@ -2,7 +2,8 @@ import weaponStatistics from '/data/weaponStatistics.json' with { type: 'json' }
 import { partisanMixed, chetnikMixed, chetnikField, kocaUniform, savaUniform, germanField, germanMountain, waffenSSField,
   waffenSSCamouflage, waffenSSSnow,
   murgeInfantry, murgeMachineGunner } from '/core/actor/uniforms.js'
-import { DoubleSide, MathUtils, NearestFilter, NearestMipmapLinearFilter } from 'three'
+import { DoubleSide, MathUtils } from 'three'
+import { pixelate } from '/core3d/assets/pixelArt.js'
 import Stage3D from '../Stage3D.js'
 import dressFighter from '/core3d/actor/characters/dressFighter.js'
 import soldierDress from '/core3d/actor/characters/soldierDress.js'
@@ -57,6 +58,8 @@ import * as prisonerModule from '/core3d/actor/derived/ww2/Prisoner.js'
 import Posture from '/core/gameplay/bodies/characters/Posture.js'
 import * as tankModule from '/core3d/actor/derived/Tank.js'
 import modelStatistics from '/data/modelStatistics.json' with { type: 'json' }
+import { tito1944Face, tito1943Face, marshal1944, marshalCoat, marshalCap, commander1942, commanderCapSeat, commanderDressOf,
+  commanderUniform, marshalLowpolyDressOf, marshalLowpolyModel, marshalLowpolyUniform, marshalLowpolyModule } from '/core3d/actor/derived/ww2/Tito.js'
 import * as hotchkissModule from '/core3d/actor/derived/Hotchkiss.js'
 
 const kocaCamouflage = { ...kocaUniform, name: 'Maskirna bluza i braon pantalone, partizanska kapa' }
@@ -79,8 +82,7 @@ const pixelOutfitLook = (maps, { useMapColors = false, bothSides = false, shape 
   for (const file of Object.values(maps)) {
     const map = textures.get(file)
     if (!map) continue
-    map.magFilter = NearestFilter
-    map.minFilter = NearestMipmapLinearFilter
+    pixelate(map)
   }
 } } })
 const sutjeskaPixelLook = moduleLook(partisanModule.looks[0], kocaCamouflage)
@@ -466,12 +468,12 @@ const riflemanOptions = [heerUnits, riflemanFaces]
 /** The mountain rifleman in a smock of the army's splinter pattern over his feldgrau trousers (owner, 2026-12-03). */
 const germanMountainSplinter = { ...germanMountain, name: 'Maskirna bluza kopnene vojske (Splittertarn) uz brdsku uniformu',
   note: 'Bluza u šari Splittertarn preko feldgrau pantalona, brdska kapa; bluza je bez oznaka.',
-  reference: { title: 'Maskirne uniforme i navlake', href: '/pages/enciklopedija.html#maskirne-uniforme-i-navlake' } }
+  reference: { title: 'Maskirne uniforme i navlake', href: '/pages/uniforme.html#maskirne-uniforme-i-navlake' } }
 /** The rifleman in the army's tropical drill, as the 92nd Grenadier Regiment in Yugoslavia (owner, 2026-12-03). */
 const germanTropical = { ...germanField, name: 'Tropska uniforma kopnene vojske', branch: 'Motorizovana pešadija',
   candidates: '92. grenadirski puk (motorizovan)',
   note: 'Svetla maslinasto-kaki pamučna uniforma i kapa; orao i trake na kragni svetlo plavosivi na rđastosmeđoj podlozi.',
-  reference: { title: 'Uniforme pojedinih jedinica', href: '/pages/enciklopedija.html#uniforme-pojedinih-jedinica' } }
+  reference: { title: 'Uniforme pojedinih jedinica', href: '/pages/uniforme.html#uniforme-pojedinih-jedinica' } }
 
 const germanRifleman = {
   ...character('nemacki-vojnik-3d', 'Pešadijski strelac', germanSoldierModule),
@@ -535,101 +537,6 @@ const ssOfficerUnits = { ...ssUnits, choices: [
   { ...ssUnits.choices[1], value: { insignia: {} } },
 ] }
 const ssOfficerOptions = [ssOfficerUnits, ssOfficerFaceOption]
-
-const tito1944Face = { 'mat_16-2d135560.jpg': 'marsal-tito/textures/head-v2.webp' }
-const tito1943Face = { 'mat_16-2d135560.jpg': 'marsal-tito/textures/head-1943.webp' }
-const marshal1944 = { insignia: {
-  rightCollar: 'marsal-tito/textures/collar.webp',
-  leftCollar: 'marsal-tito/textures/collar-left.webp',
-  sleeve: 'marsal-tito/textures/no-badge.webp',
-  leftShoulder: 'marsal-tito/textures/shoulder.webp',
-  rightShoulder: 'marsal-tito/textures/shoulder.webp',
-  capBand: 'marsal-tito/textures/cap-laurel.webp',
-  capBandSide: 'marsal-tito/textures/cap-red-band.webp',
-  capBadge: 'marsal-tito/textures/cap-badge.webp',
-  leftCuff: 'marsal-tito/textures/cuff.webp',
-  rightCuff: 'marsal-tito/textures/cuff.webp',
-} }
-const tito1944Maps = {
-  'mat_0-2cefef40.jpg': 'marsal-tito/textures/cap-base.webp',
-  'mat_7-2cefef40.jpg': 'marsal-tito/textures/cap-base.webp',
-  'mat_13-2cefef40.jpg': 'marsal-tito/textures/cap-base.webp',
-  'mat_1-2d1357e0.jpg': 'marsal-tito/textures/coat-base.webp',
-  'mat_3-2d1357e0.jpg': 'marsal-tito/textures/coat-base.webp',
-  'mat_4-2d1357e0.jpg': 'marsal-tito/textures/coat-base.webp',
-  'mat_14-2d1357e0.jpg': 'marsal-tito/textures/coat-base.webp',
-  'mat_12-2d1357e0.jpg': 'marsal-tito/textures/coat-base.webp',
-  'mat_11-color_0.467440-0.467440-0.467440.jpg': 'marsal-tito/textures/cloth.webp',
-}
-const marshalCoat = ['mat_12-2d1357e0.jpg']
-const marshalCap = ['mat_0-2cefef40.jpg']
-const marshalInsignia = [
-  { place: 'rightCollar', on: marshalCoat,
-    at: [-.046, .81, -.17], facing: [-.595, .731, -.334], up: [0, 1, 0], width: .075, height: .055, depth: .03 },
-  { place: 'leftCollar', on: marshalCoat,
-    at: [-.048, .816, .164], facing: [-.644, .734, .215], up: [0, 1, 0], width: .075, height: .055, depth: .03 },
-  { place: 'leftShoulder', on: marshalCoat,
-    at: [.048, .83, .265], facing: [0, 1, 0], up: [0, 0, 1], width: .06, height: .14, depth: .04 },
-  { place: 'rightShoulder', on: marshalCoat,
-    at: [.048, .83, -.265], facing: [0, 1, 0], up: [0, 0, -1], width: .06, height: .14, depth: .04 },
-  { place: 'capBand', on: marshalCap,
-    at: [-.11, 1.098, 0], facing: [-1, .1, 0], up: [0, 1, 0], width: .23, height: .075, depth: .055 },
-  { place: 'capBandSide', on: marshalCap,
-    at: [0, 1.095, .105], facing: [0, 0, 1], up: [0, 1, 0], width: .24, height: .06, depth: .035 },
-  { place: 'capBandSide', on: marshalCap,
-    at: [0, 1.095, -.105], facing: [0, 0, -1], up: [0, 1, 0], width: .24, height: .06, depth: .035 },
-  { place: 'capBandSide', on: marshalCap,
-    at: [.13, 1.095, 0], facing: [1, 0, 0], up: [0, 1, 0], width: .21, height: .06, depth: .035 },
-  { place: 'capBadge', on: marshalCap,
-    at: [-.14, 1.162, 0], facing: [-1, 0, 0], up: [0, 1, 0], width: .085, height: .065, depth: .035 },
-  { place: 'leftCuff', on: marshalCoat,
-    at: [-.13, .14, .51], facing: [-1, 0, 0], up: [0, .6, -1], width: .095, height: .1, depth: .055 },
-  { place: 'rightCuff', on: marshalCoat,
-    at: [-.13, .14, -.51], facing: [-1, 0, 0], up: [0, .6, 1], width: .095, height: .1, depth: .055 },
-]
-const marshalLowpolyDressOf = soldierDress({
-  ...tito1944Maps,
-  'mat_2-33911f20.jpg': 'nazi-officer/33911f20.webp',
-  'mat_9-2cf00a20.jpg': 'nazi-officer/2cf00a20.webp',
-  'mat_17-27d6dde0.jpg': 'nazi-officer/27d6dde0.webp',
-}, { insignia: marshalInsignia })
-const commander1942 = { insignia: {} }
-const commanderMaps = {
-  ...tito1944Maps,
-  ...Object.fromEntries(Object.keys(tito1944Maps).filter(name => name.includes('2d1357e0')).map(name =>
-    [name, 'marsal-tito/commander-1942/coat.webp'])),
-  'mat_11-color_0.467440-0.467440-0.467440.jpg': 'marsal-tito/commander-1942/cloth.webp',
-  'mat_2-33911f20.jpg': 'nazi-officer/33911f20.webp',
-  'mat_9-2cf00a20.jpg': 'nazi-officer/2cf00a20.webp',
-  'mat_17-27d6dde0.jpg': 'nazi-officer/27d6dde0.webp',
-}
-const commanderClothesOf = soldierDress(commanderMaps, {
-  insignia: marshalInsignia.filter(({ on }) => on === marshalCoat), takenOff: marshalCap,
-})
-const commanderCapSeat = { look: 'osnovna', fit: .95, sink: .08, shift: { size: 1, up: -.075 } }
-const commanderDressOf = ({ unit = commander1942, face = tito1943Face } = {}) => {
-  const clothes = commanderClothesOf({ unit, face })
-  return mesh => {
-    clothes(mesh)
-    wearPartisanCap(mesh, commanderCapSeat)
-  }
-}
-const commanderUniform = { name: 'Komandantska bluza i partizanska kapa · 1942', army: 'Partizani', branch: 'Vrhovni štab',
-  period: '1942', note: 'Prema Jajcu i Foči 1942; sivomaslinasto-smeđa boja je rekonstrukcija prema crno-belim uzorima. Kroj prilagođen postojećem modelu; bez kasnijih maršalskih oznaka.',
-  reference: { title: 'Jajce i Foča 1942', href: '../docs/references/ww2-yu/tito/README.md#komandant-1942' } }
-const marshalLowpolyClips = { ...bareHandsClips, hit: 'Hit Reaction' }
-const marshalLowpolyModel = { ...naziOfficerModule.description.model,
-  file: 'marsal-tito/model.fbx', size: 1.8, animDict: marshalLowpolyClips }
-const marshalLowpolyUniform = { name: 'Maršalska bluza · 1944', army: 'Partizani', branch: 'NOVJ', period: '1944',
-  note: 'Stilizovan nizakopoligonalni model prema portretima i muzejskoj uniformi; nasleđeni detalji kroja su prilagođeni.',
-  reference: { title: 'Portreti i uniforma', href: '../docs/references/ww2-yu/tito/README.md' } }
-const marshalLowpolyModule = {
-  models: [marshalLowpolyModel, ...partisanCapModels],
-  description: { ...naziOfficerModule.description, model: marshalLowpolyModel, animDict: marshalLowpolyClips,
-    uniform: marshalLowpolyUniform, firearm: undefined, rightHandWeapon: undefined, twoHandedWeapon: undefined,
-    attackSound: undefined, unarmed: undefined,
-    dress: marshalLowpolyDressOf({ unit: marshal1944, face: tito1943Face }) },
-}
 
 const pekoFace = { 'mat_16-2d135560.jpg': 'peko-dapcevic/head.webp' }
 const peko1944 = { insignia: {
@@ -1016,7 +923,7 @@ const jaegerUnits = { id: 'unit', name: 'Oznake', choices: [
 ] }
 const jaegerSplinter = { ...jaegerGefreiter, name: 'Maskirna bluza kopnene vojske (Splittertarn) uz feldgrau pantalone',
   note: 'Bluza u šari Splittertarn preko feldgrau pantalona; ševron i lovačka oznaka su na bluzi ispod nje.',
-  reference: { title: 'Maskirne uniforme i navlake', href: '/pages/enciklopedija.html#maskirne-uniforme-i-navlake' } }
+  reference: { title: 'Maskirne uniforme i navlake', href: '/pages/uniforme.html#maskirne-uniforme-i-navlake' } }
 /** The faces of the Italian soldier, his ten painted portraits. */
 const italianFaceOption = faceOption(italianFaces.map((face, index) =>
   ({ id: `lik-${index + 1}`, name: `Lice ${index + 1}`, value: face })))
@@ -1051,7 +958,7 @@ const italianSoldierStory = {
 
 const jaegerSnow = { ...jaegerGefreiter, name: 'Bela zimska navlaka kopnene vojske',
   note: 'Bela navlaka preko bluze i pantalona, bez oznaka, samo za nivo sa snegom; šlem ostaje feldgrau.',
-  reference: { title: 'Zimske uniforme i šinjeli', href: '/pages/enciklopedija.html#zimske-uniforme-i-sinjeli' } }
+  reference: { title: 'Zimske uniforme i šinjeli', href: '/pages/uniforme.html#zimske-uniforme-i-sinjeli' } }
 const lowpolyFaceOptions = [jaegerUnits, faceOption([
   { id: 'prvobitno', name: 'Prvobitno' },
   { id: 'mladji', name: 'Mlađi', value: true },

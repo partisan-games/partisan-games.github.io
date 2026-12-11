@@ -1,4 +1,5 @@
 import { toLocal } from './shapes.js'
+import { slabEntry } from './slab.js'
 
 /**
  * When a moving point first enters a box: the time in [0, 1] along the segment from start to end,
@@ -6,21 +7,7 @@ import { toLocal } from './shapes.js'
  * unless `touch` says otherwise.
  */
 export function segmentBoxEntry(start, end, halfWidth, halfHeight, { touch = false } = {}) {
-  let enter = 0
-  let exit = 1
-  for (const [axis, half] of [['x', halfWidth], ['y', halfHeight]]) {
-    const delta = end[axis] - start[axis]
-    if (delta === 0) {
-      const distance = Math.abs(start[axis])
-      if (touch ? distance > half : distance >= half) return null
-    } else {
-      const a = (-half - start[axis]) / delta
-      const b = (half - start[axis]) / delta
-      enter = Math.max(enter, Math.min(a, b))
-      exit = Math.min(exit, Math.max(a, b))
-    }
-  }
-  return (touch ? enter <= exit : enter < exit) ? enter : null
+  return slabEntry([start.x, start.y], [end.x - start.x, end.y - start.y], [halfWidth, halfHeight], { touch })
 }
 
 /** When a moving point first comes closer than `radius` to `centre`, or null. */

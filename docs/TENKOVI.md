@@ -4,7 +4,7 @@
 
 Tenkovi, tankete i samohodni topovi koji su od aprila 1941. do maja 1945. bili na tlu Jugoslavije, kod bilo koje vojske; samo oni mogu u nivoe, i po ovom spisku se proverava svaki novi model ([uvoz](../.agents/skills/game-asset-import/SKILL.md)). Tipovi na fotografijama sa [znaci.org](https://znaci.org/odrednica.php?slug=tenkovi-u-jugoslaviji-u-drugom-svetskom-ratu) prepoznati su po izgledu, jer potpisi tip ne navode.
 
-Tenkovi, njihove vojske, mesta, vreme i izvori su zapisi u [tanks](../data/theatre/tanks.json), a ljudima ih kao tabelu prikazuje [enciklopedija](../pages/enciklopedija.html), gde svaki tip koji ima model vodi na njega u katalogu.
+Tenkovi, njihove vojske, mesta, vreme i izvori su zapisi u [tanks](../data/theatre/tanks.json), a ljudima ih kao tabelu prikazuje [enciklopedija](../pages/enciklopedija.html), gde svaki tip koji ima 3D model vodi na njega u katalogu; 2D modeli se tu ne navode. Polje `statistics` imenuje zapise tipa u [modelStatistics](../data/modelStatistics.json), iz kojih tabela tenkova i oklopnih vozila prikazuje brzinu, masu, snagu motora, glavno oružje i posadu; oklop (`armorMm`) ostaje samo u podacima (vlasnik). Vozilo kog nije bilo na ratištu ima zapis samo kad ima model u katalogu, sa `outOfWar` i napomenom u „Gde i kada”, a tabela ga ne prikazuje (vlasnik).
 
 **Nemački Hotchkiss u Bosni** je bio bez originalne komandirske kupolice, koju su Nemci obično skidali (zapažanje vlasnika). Na [fotografiji](https://znaci.org/fotografija.php?br=14461) 7. SS divizije, na čelnom tenku „Rose Marie”, na vrhu kupole se vidi otvoren poklopac umesto francuske kupolice; projektni H35 još nosi francusku kupolicu.
 

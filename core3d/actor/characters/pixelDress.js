@@ -1,5 +1,5 @@
-import { NearestFilter, NearestMipmapLinearFilter } from 'three'
 import { outfitTexture } from '/core3d/actor/characters/dressFighter.js'
+import { pixelate } from '/core3d/assets/pixelArt.js'
 
 /**
  * The dress of a figure in its pixel art pictures, `maps` by the names of the materials that show them: each such
@@ -13,8 +13,7 @@ export default function pixelDress(maps) {
     if (!file) return material
     if (!dressed.has(material)) {
       const map = outfitTexture(file, material.map, textures)
-      map.magFilter = NearestFilter
-      map.minFilter = NearestMipmapLinearFilter
+      pixelate(map)
       dressed.set(material, Object.assign(material.clone(), { map }))
     }
     return dressed.get(material)

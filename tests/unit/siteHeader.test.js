@@ -5,8 +5,8 @@ import { showDevLinks } from '/ui/siteHeader.js'
 import { headerBlock, pages } from '../../scripts/site-header.js'
 
 test('every page carries the header as ui/siteHeader.html writes it; npm start copies it', () => {
-  assert.deepEqual([...pages].sort(), ['art/index.html', 'index.html', 'pages/catalog.html', 'pages/enciklopedija.html',
-    'pages/pozadine.html', 'pages/texts.html', 'pages/ui.html'])
+  assert.deepEqual([...pages].sort(), ['art/index.html', 'index.html', 'pages/artiljerija.html', 'pages/avioni.html', 'pages/catalog.html', 'pages/enciklopedija.html',
+    'pages/naoruzanje.html', 'pages/pozadine.html', 'pages/texts.html', 'pages/ui.html', 'pages/uniforme.html'])
   for (const page of pages) assert.ok(readFileSync(page, 'utf8').includes(headerBlock()), page)
 })
 

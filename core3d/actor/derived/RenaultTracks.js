@@ -1,5 +1,5 @@
-import { DataTexture, MathUtils, MeshStandardMaterial, NearestFilter, NearestMipmapLinearFilter, RepeatWrapping, SRGBColorSpace,
-  Vector3 } from 'three'
+import { DataTexture, MathUtils, MeshStandardMaterial, RepeatWrapping, SRGBColorSpace, Vector3 } from 'three'
+import { pixelate } from '/core3d/assets/pixelArt.js'
 
 // The two continuous belts in the Renault FBX. Wheels and suspension keep their original UVs.
 const tracks = [
@@ -102,8 +102,7 @@ export default function renaultTracks(mesh, body) {
     const map = new DataTexture(tile, 16, 8)
     map.colorSpace = SRGBColorSpace
     map.wrapS = RepeatWrapping
-    map.magFilter = NearestFilter
-    map.minFilter = NearestMipmapLinearFilter
+    pixelate(map)
     map.generateMipmaps = true
     map.needsUpdate = true
     return matt(armor, trackColour, { map, roughness: .86, metalness: .17 })

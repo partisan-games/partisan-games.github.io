@@ -6,17 +6,14 @@ Trajni spisak otvorenih poslova i ideja, bez istorije: urađena stavka se briše
 
 | # | ID | Posao | Ko | Status |
 |---|---|---|---|---|
-| 1 | [CK-08](#ck-08) | Provera stanja arhitekture i tehničkog duga | Claude | 📋 TODO |
-| 2 | [AR-48](#ar-48) | Oznake kao dodaci koje vlasnik postavlja u katalogu, za vozila, avione i likove | Claude | 📋 TODO |
-| 3 | [AR-50](#ar-50) | Novi art: slike igrača u prvom licu sa automatom i puškomitraljezom | Codex | 📋 TODO |
-| 4 | [AR-51](#ar-51) | Spisak 3D modela iz igara sa običnim teksturama, bez pixel art izgleda | — | 📋 TODO |
-| 5 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
+| 1 | [AR-50](#ar-50) | Novi art: slike igrača u prvom licu sa automatom i puškomitraljezom | Codex | 📋 TODO |
+| 2 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
 
 **Razrađivanje igara**
 
 | # | ID | Igra | Posao | Ko | Status |
 |---|---|---|---|---|---|
-| 1 | [IG-42](#ig-42) | Bihać Republic | Avantura: igrač traži zasedanje AVNOJ-a, usput sreće Tita, završava u rekonstruisanoj dvorani | Claude | 📋 TODO |
+| 1 | [IG-42](#ig-42) | Bihać Republic | Avantura: igrač traži zasedanje AVNOJ-a, usput sreće Tita, završava u rekonstruisanoj dvorani | Claude | 🔄 In progress |
 | 2 | [IG-44](#ig-44) | Physics-vehicle | Lak teren, izbor terenskog vozila, pa poruka štabu pre isteka vremena | Claude | 📋 TODO |
 | 3 | [IG-43](#ig-43) | Spomenici | Virtuelni muzej na otvorenom: lak teren, raspored, novi spomenici, kretanje i pasoš posetioca | Claude | 📋 TODO |
 
@@ -25,44 +22,10 @@ Redosled: prvo ono od čega drugo zavisi ili što menja iste fajlove, da se svak
 <a id="todo"></a>
 ## Zajednički poslovi
 
-<a id="ck-08"></a>
-### CK-08 · Arhitektura i tehnički dug
-
-Pregled zajedničkog koda je urađen: [ARHITEKTURA](ARHITEKTURA.md) je usklađena sa kodom, mrtav kod i jedini izuzetak u ESLint-u su uklonjeni, a slučajni brojevi sa semenom i ublažavanje (`seeded`, `smoothstep` u [utils](../core/utils.js)) imaju po jedno mesto. Deo koji traži više rada od jednog prolaza je ispod.
-
-- [ ] Claude: `npm run verify` u pripremi komita, posle izmena ovog pregleda.
-- [ ] Claude: **pixel art tekstura** se podešava ručno na 12 mesta u `core3d/`, `catalog/` i `scenes/` (boja, oštri pikseli, mipmap), uz [loadPixelArt](../core3d/assets/pixelArt.js) koji radi isto pri učitavanju. Jedna funkcija `pixelate(texture)` tamo sklanja ponavljanje; svako mesto se proverava, jer neka ne postavljaju mipmap. Cena: oko sat, mali rizik.
-- [ ] Claude: **presek zraka i kutije** postoji u tri varijante, u [ray.js](../core/collision/ray.js), [sweep.js](../core/collision/sweep.js) i [hits.js](../core/gameplay/bodies/projectiles/hits.js), koje se razlikuju u tome da li dodir ivice pogađa. Spajanje u jednu funkciju sa izborom dodira; cena oko dva sata, srednji rizik, jer ivice odlučuju pogotke, pa ga štite postojeći testovi.
-- [ ] Claude: **sopstveni resursi preko `scope`**: što pravi svoju geometriju, materijal ili teksturu, kao dodatak u katalogu, prima `scope` kao [izgledi aviona](../core3d/actor/aircraft/bomberLooks.js) i predaje mu oslobađanje, pa skidanje dodatka oslobađa samo ono što je on napravio, a deljene modele iz keša ne dira. Prvi slučaj su [oznake](../core3d/markings.js), koje sada pri svakom uključenju ostave novu geometriju; radi se posle posla na oznakama koji je u toku. Cena: oko sat, mali rizik.
-
-<a id="ar-48"></a>
-### AR-48 · Oznake kao dodaci koje vlasnik postavlja u katalogu
-
-Oznake vojske su dodaci koje vlasnik sam postavlja u katalogu, umesto da budu upečene u model, za vozila, avione i likove (vlasnik). Provereno na reviziji `6f80a50d`.
-
-**Obim.** Ulaze oznake koje danas pravi skript (krst, crvena zvezda, bela zvezda, broj kupole, zvezda sa trakama) na 57 modela (28 tenkova, 24 vozila, 5 aviona) i iste oznake na likovima; nove oznake za likove ne ulaze (vlasnik). Ne ulaze oznake nacrtane u slici modela, ni čuvanje bez izvoza fajla (sajt nema server).
-
-**Predlog rešenja.**
-- Igra lepi oznake posle učitavanja, u [loadModel](../core3d/loaders.js#L317), pomoću `DecalGeometry` iz three.js ([libs](../libs/three/examples/jsm/geometries/DecalGeometry.js)): zrak nađe mesto, oznaka se pravi kao mreža na tom delu i postaje njegovo dete, pa se okreće sa kupolom. Sve oznake jednog dela su jedna mreža sa materijalom `Markings`, pa ostaje jedno crtanje po delu, kao sada.
-
-- [ ] **AR-48-04 · Likovi · 1-1,5 dan.** Na liku (FBX sa kostima) oznaka se lepi na kost najbližu mestu klika, pa prati telo u pokretu; savijeni deo (rukav u laktu) oznaka ne prati, pa se biraju mesta na kapi, grudima i ramenu. Gotovo kad: crvena zvezda postavljena na kapu partizana ostaje na kapi u hodu i trčanju, na snimcima iz kataloga.
-
-Oznake se u katalogu pomeraju i menjaju veličinu u „Pozicioniranju” pod „Dodacima”, kao dodaci vojnika ([markingTuning.js](../catalog/markingTuning.js)); dugme za kopiranje daje mesto za `data/markings.json`.
-
-**Rizici.** `DecalGeometry` pri učitavanju preseca sve trouglove dela: na modelu do 10.000 trouglova to je trenutak, ali se meri na najtežem modelu; ako je sporo, mreža oznaka se čuva posle prvog pravljenja i deli između primeraka istog modela.
-
 <a id="ar-50"></a>
 ### AR-50 · Novi art
 
 - [ ] Codex: slike igrača u prvom licu sa automatom (MP 40) i sa puškomitraljezom, po uzoru na sadašnju sliku sa puškom [savo.png](../assets/images/ui/savo.png), prvo za [Rajlovac](../scenes/rajlovac/Main.js); savo.png je crtao alat za slike koji Claude Code nema.
-
-<a id="ar-51"></a>
-### AR-51 · Modeli bez pixel art izgleda
-
-Modeli kojima pixel art još nije nacrtan:
-
-1. **Oznake u slici**, odvajanje u dodatke traži proveru u pregledaču ([veština](../.agents/skills/game-actor-art-3d/SKILL.md#oznake-odvojene-od-teksture)): [Sd.Kfz. 222](http://localhost:8080/pages/catalog.html#3d/oklopna-vozila/sd-kfz-222) (dva krsta i tablica).
-2. [Hotchkiss H35](http://localhost:8080/pages/catalog.html#3d/tenkovi/hotchkiss-h35): oznake su odvojene u dodatke, a pixel art iz [izvornika](../assets/models/tank/hotchkiss-h35/paint-source.png) još nije nacrtan.
 
 <a id="tz-01"></a>
 ### TZ-01 · Merenje težine nivoa botom
@@ -81,9 +44,10 @@ Scena iz grupe Others na naslovnoj ([scena](../scenes/bihac/), [kontekst](../sce
 
 Zadatak: avantura u kojoj igrač po oslobođenom Bihaću traži gde se održava zasedanje AVNOJ-a; igra se završava kada uđe u dvoranu u kojoj je sednica, istorijski rekonstruisanu.
 
-- [ ] Claude: igrač usput pita razne likove, koji ga upućuju dalje, i rešava sporedne zadatke; bez borbe.
-- [ ] Claude: kurir zamoli igrača da odnese izveštaj u Vrhovni štab, gde igrač slučajno zatekne Tita, u izgledu „Komandant” iz [kataloga](http://localhost:8080/pages/catalog.html#3d/vojnici/partizani/drug-tito), bez maršalskih oznaka (maršal od 1943); Tito mu kaže gde je zasedanje, što je poslednji trag pre dvorane.
-- [ ] Claude: dvorana Prvog zasedanja AVNOJ-a, 26–27. novembra 1942, po istorijskim fotografijama ([istorija](../scenes/bihac/README.md#bihać-novembar-1942)): raspored, zastave, parole i portreti, delegati na klupama; ulazak u nju je pobeda.
+Lanac likova, Tito i dvorana su u igri ([pravila](../scenes/bihac/README.md#pravila)); test [bihacErrands](../tests/unit/bihacErrands.test.js) još nije pokrenut.
+
+- [ ] Claude: tekstovi Bihaća u [texts.js](../scenes/texts.js) (izveštaj, uvod, replike, natpisi, parola u dvorani, pobeda) čekaju vlasnikovo odobrenje.
+- [ ] Codex: za zidove dvorane veliki portreti Staljina, Čerčila i Ruzvelta i zastave SSSR-a, Velike Britanije i SAD iz 1942, kako ih beleži Dedijer ([istorija](../scenes/bihac/README.md#bihać-novembar-1942)); Claude ih zatim kači u [hall.js](../scenes/bihac/hall.js).
 
 <a id="ig-44"></a>
 ### IG-44 · Scena physics-vehicle

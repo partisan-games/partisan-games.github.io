@@ -1,7 +1,14 @@
-import { NearestFilter, SRGBColorSpace, Sprite, SpriteMaterial, TextureLoader } from 'three'
+import { NearestFilter, NearestMipmapLinearFilter, SRGBColorSpace, Sprite, SpriteMaterial, TextureLoader } from 'three'
 import { assets } from '/config.js'
 
 const loader = new TextureLoader()
+
+/** `texture` drawn as pixel art: its pixels sharp up close, and from afar the nearest pixel of a smaller copy; `texture`. */
+export function pixelate(texture) {
+  texture.magFilter = NearestFilter
+  texture.minFilter = NearestMipmapLinearFilter
+  return texture
+}
 
 /** A pixel-art picture under the images folder, sharp up close; each view that shows it makes its own billboard. */
 export async function loadPixelArt(src) {

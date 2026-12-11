@@ -34,7 +34,13 @@ export function wornAccessory(mesh, id) {
   return worn
 }
 
-/** The accessory `id` taken off the figure `mesh`. */
+/**
+ * The accessory `id` taken off the figure `mesh`, the geometry made for it alone, as a marking's, freed; a model it
+ * shares with others stays.
+ */
 export function takeOffAccessory(mesh, id) {
-  for (const object of wornAccessory(mesh, id)) object.removeFromParent()
+  for (const object of wornAccessory(mesh, id)) {
+    object.removeFromParent()
+    if (object.userData.ownGeometry) object.geometry.dispose()
+  }
 }

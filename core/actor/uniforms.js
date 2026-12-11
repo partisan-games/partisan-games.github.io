@@ -6,7 +6,7 @@ export const germanField = {
   name: 'Poljska uniforma (feldgrau)', army: 'Nemačka kopnena vojska', branch: 'Pešadija',
   candidates: '704, 714, 717, 718, 342, 41. i 237. pešadijska; 369, 373. i 392. hrvatska; 117. i 118. lovačka; 1. i 188. brdska divizija',
   note: 'Sivozelena poljska uniforma i šlem; kroj i oznake jedinice se na crtežu ne razaznaju.',
-  reference: { title: 'Poljske jednobojne uniforme', href: '/pages/enciklopedija.html#poljske-jednobojne-uniforme' },
+  reference: { title: 'Poljske jednobojne uniforme', href: '/pages/uniforme.html#poljske-jednobojne-uniforme' },
 }
 
 export const germanM36 = {
@@ -32,7 +32,7 @@ export const germanMountain = {
   ...germanField, name: 'Brdska uniforma sa brdskom kapom', branch: 'Brdske jedinice',
   candidates: '1. i 188. brdska divizija',
   note: 'Feldgrau bluza i pantalone, brdska kapa sa kratkim štitnikom, runolist na kapi i desnom rukavu.',
-  reference: { title: 'Brdske uniforme', href: '/pages/enciklopedija.html#brdske-uniforme' },
+  reference: { title: 'Brdske uniforme', href: '/pages/uniforme.html#brdske-uniforme' },
 }
 
 export const germanLateInfantry = {
@@ -45,7 +45,7 @@ export const germanJumpHarness = {
   ...germanField, name: 'Poljska uniforma sa padobranskim uprtačima', army: 'Nemačka vojska', branch: 'Padobranske jedinice',
   candidates: 'SS padobranski bataljon 500',
   note: 'Uprtači i štitnici za kolena, ali običan šlem sa obodom i poljska bluza umesto padobranskog šlema i skakačke bluze.',
-  reference: { title: 'Padobranske uniforme', href: '/pages/enciklopedija.html#padobranske-uniforme' },
+  reference: { title: 'Padobranske uniforme', href: '/pages/uniforme.html#padobranske-uniforme' },
 }
 
 /** The SS rifleman's greatcoat in feldgrau with the badges of Prinz Eugen (owner, 2026-12-03). */
@@ -59,7 +59,7 @@ export const waffenSSGreatcoat = {
 export const waffenSSGreatcoatCamouflage = {
   name: 'Šinjel i navlaka šlema Waffen-SS (Platanen)', army: 'Waffen-SS', unit: '7. SS dobrovoljačka brdska divizija „Prinz Eugen”',
   note: 'Šinjel i navlaka šlema u letnjoj Platanen šari, Odal runa na desnoj i prazna oznaka vojnika na levoj kragni; oznake druge jedinice zadaje nivo.',
-  reference: { title: 'Maskirne uniforme i navlake', href: '/pages/enciklopedija.html#maskirne-uniforme-i-navlake' },
+  reference: { title: 'Maskirne uniforme i navlake', href: '/pages/uniforme.html#maskirne-uniforme-i-navlake' },
 }
 
 /**
@@ -81,14 +81,14 @@ export const waffenSSCamouflage = {
   name: 'Maskirna bluza i navlaka šlema Waffen-SS (Platanen) uz feldgrau pantalone', army: 'Waffen-SS',
   unit: '7. SS dobrovoljačka brdska divizija „Prinz Eugen”',
   note: 'Bluza i navlaka šlema u letnjoj Platanen šari, feldgrau pantalone, kragna bluze sa Odal runom na desnoj strani preko maskirne bluze, bez partijske trake; oznake druge jedinice zadaje nivo.',
-  reference: { title: 'Maskirne uniforme i navlake', href: '/pages/enciklopedija.html#maskirne-uniforme-i-navlake' },
+  reference: { title: 'Maskirne uniforme i navlake', href: '/pages/uniforme.html#maskirne-uniforme-i-navlake' },
 }
 
 /** The white winter cover of the Waffen-SS over the whole uniform and helmet, for levels with snow (owner, 2026-12-03). */
 export const waffenSSSnow = {
   name: 'Bela zimska navlaka Waffen-SS', army: 'Waffen-SS', unit: '7. SS dobrovoljačka brdska divizija „Prinz Eugen”',
   note: 'Bela navlaka preko cele uniforme i šlema, bez oznaka, samo za nivo sa snegom; Prinz Eugen kod Bosanskog Grahova u martu 1943.',
-  reference: { title: 'Zimske uniforme i šinjeli', href: '/pages/enciklopedija.html#zimske-uniforme-i-sinjeli' },
+  reference: { title: 'Zimske uniforme i šinjeli', href: '/pages/uniforme.html#zimske-uniforme-i-sinjeli' },
 }
 
 /** The SS officer's greatcoat in feldgrau wool with the badges of Prinz Eugen (owner, 2026-12-03). */

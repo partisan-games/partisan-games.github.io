@@ -1,6 +1,7 @@
-import { NearestFilter, NearestMipmapLinearFilter, SRGBColorSpace, TextureLoader } from 'three'
+import { SRGBColorSpace, TextureLoader } from 'three'
 import others from '/data/pixelArt.json' with { type: 'json' }
 import { loadGlb } from '/core3d/loaders.js'
+import { pixelate } from '/core3d/assets/pixelArt.js'
 
 /**
  * The other look of a model of pixel art (AR-51), `Osnovna` or `Pixel art`: each file a model wears, by its path under
@@ -20,10 +21,7 @@ function otherPicture(path, like, pixelArt) {
     for (const key of ['wrapS', 'wrapT', 'rotation', 'flipY']) map[key] = like[key]
     for (const key of ['offset', 'repeat', 'center']) map[key].copy(like[key])
     map.colorSpace = SRGBColorSpace
-    if (pixelArt) {
-      map.magFilter = NearestFilter
-      map.minFilter = NearestMipmapLinearFilter
-    }
+    if (pixelArt) pixelate(map)
     return map
   }))
   return loaded.get(path)

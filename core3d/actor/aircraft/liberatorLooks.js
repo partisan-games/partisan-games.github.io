@@ -1,5 +1,6 @@
-import { Box3, Matrix3, Matrix4, NearestFilter, NearestMipmapLinearFilter, SRGBColorSpace, TextureLoader, Vector3 } from 'three'
+import { Box3, Matrix3, Matrix4, SRGBColorSpace, TextureLoader, Vector3 } from 'three'
 import { assets } from '/config.js'
+import { pixelate } from '/core3d/assets/pixelArt.js'
 
 const paintedHull = /^Fuselage(Main|Bottom|DarkGrey)(?:_NONE)?$/
 const film = 'varying vec3 vLiberatorPoint;\nvarying vec3 vLiberatorNormal;\n'
@@ -49,8 +50,7 @@ export async function liberatorLooks(mesh, scope) {
   const maps = await Promise.all(['deck', 'belly', 'side'].map(async name => {
     const map = await loader.loadAsync(folder + name + '.webp')
     map.colorSpace = SRGBColorSpace
-    map.magFilter = NearestFilter
-    map.minFilter = NearestMipmapLinearFilter
+    pixelate(map)
     scope.add(() => map.dispose())
     return map
   }))

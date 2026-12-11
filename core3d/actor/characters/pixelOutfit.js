@@ -1,5 +1,6 @@
-import { DoubleSide, NearestFilter, NearestMipmapLinearFilter } from 'three'
+import { DoubleSide } from 'three'
 import dressFighter from '/core3d/actor/characters/dressFighter.js'
+import { pixelate } from '/core3d/assets/pixelArt.js'
 
 /**
  * A figure's clothes in its pixel art pictures, `maps` by the names of the materials that show them, as a dress of
@@ -23,8 +24,7 @@ export default function pixelOutfit(maps, { untinted = false, bothSides = false,
     for (const file of Object.values(maps)) {
       const map = textures.get(file)
       if (!map) continue
-      map.magFilter = NearestFilter
-      map.minFilter = NearestMipmapLinearFilter
+      pixelate(map)
     }
   }
 }

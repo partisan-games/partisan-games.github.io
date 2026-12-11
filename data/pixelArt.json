@@ -71,6 +71,8 @@
   "models/railway/bridge/model.glb": "models/railway/bridge/art-source/model.glb",
   "models/railway/narrow-track/model.glb": "models/railway/narrow-track/art-source/model.glb",
   "models/railway/track-sparse/model.glb": "models/railway/track-sparse/art-source/model.glb",
+  "models/tank/hotchkiss-h35/dunkelgrau.glb": "models/tank/hotchkiss-h35/art-source/dunkelgrau.glb",
+  "models/vehicle/armored-car/sdkfz-222/model.glb": "models/vehicle/armored-car/sdkfz-222/art-source/model.glb",
   "models/vehicle/train/boxcar/model.glb": "models/vehicle/train/boxcar/art-source/model.glb",
   "models/vehicle/train/br50/model.glb": "models/vehicle/train/br50/art-source/model.glb",
   "models/vehicle/train/narrow-boxcar/model.glb": "models/vehicle/train/narrow-boxcar/art-source/model.glb",

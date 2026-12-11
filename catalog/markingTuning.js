@@ -6,7 +6,8 @@ import { assets } from '/config.js'
 
 /** The names the catalogue gives the pictures of assets/images/markings. */
 const markNames = { 'red-star': 'Crvena zvezda', cross: 'Krst', ndh: 'NDH', 'serbian-tricolor': 'Trobojka', 'chetnik-flag': 'Četnička zastava',
-  'white-star': 'Bela zvezda', 'star-and-bars': 'Zvezda sa trakama', 'number-421': 'Broj 421', swastika: 'Kukasti krst' }
+  'white-star': 'Bela zvezda', 'star-and-bars': 'Zvezda sa trakama', 'number-421': 'Broj 421', swastika: 'Kukasti krst',
+  'unit-sign': 'Znak jedinice', 'wh-plate': 'Tablica' }
 
 // a place's numbers kept to what the file needs
 const round = value => Math.round(value * 1e4) / 1e4

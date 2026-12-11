@@ -10,7 +10,10 @@ import { description as partisan, kocaFacesOf } from '/core3d/actor/derived/ww2/
 import { description as partisanAim } from '/core3d/actor/derived/ww2/PartisanAim.js'
 import { description as partisanLowpoly } from '/core3d/actor/derived/ww2/PartisanLowpoly.js'
 import { description as sovietPartisan } from '/core3d/actor/derived/ww2/SovietPartisan.js'
-import { partisanWomen, wornModels } from '/core3d/actor/derived/ww2/PartisanWomen.js'
+import { partisanWomen, wornModels, zora, mira } from '/core3d/actor/derived/ww2/PartisanWomen.js'
+import { description as worker } from '/core3d/actor/derived/ww2/Worker.js'
+import { commander } from '/core3d/actor/derived/ww2/Tito.js'
+import { models as capModels } from '/core3d/actor/derived/ww2/PartisanCap.js'
 import withClips, { modelsOf } from '/core3d/actor/characters/withClips.js'
 import { requestModels } from '/core3d/assets/models.js'
 import makeCharacter from '/core3d/actor/characters/makeCharacter.js'
@@ -20,6 +23,12 @@ import worldQueries from '/core3d/actor/characters/worldQueries.js'
 import CharacterAI from '/core/gameplay/controllers/CharacterAI.js'
 import { icons } from '/core/io/icons.js'
 import { uiTexts } from '/ui/texts.js'
+import { texts } from '/scenes/texts.js'
+import Errands, { errandOrder } from './errands.js'
+import createHall from './hall.js'
+import { signpost } from './boards.js'
+
+const text = texts.bihac
 
 const cellSize = 10
 const rows = 6
@@ -67,26 +76,51 @@ const posters = [
 
 const textures = ['ruin-01.jpg', 'ruin-02.jpg', 'ruin-03.jpg', 'ruin-04.jpg', 'ruin-back.jpg', 'warehouse.jpg']
 
-/** The comrades, who only stand and wander the streets, and the women among them, three of the ten. */
-const comrades = [partisan, partisanAim, partisanLowpoly, sovietPartisan].map(description => withClips(description, ['idle', 'walk', 'run']))
+/** `description` that can also sit, as the delegates in the hall do. */
+const canSit = description => ({ ...description, animDict: { ...description.animDict, sit: 'Sitting Idle' },
+  model: { ...description.model, animDict: { ...description.model.animDict, sit: 'Sitting Idle' } } })
+/** `description` sitting at rest, its model the same, so it loads once with the comrades who walk. */
+const seated = description => ({ ...description, animDict: { ...description.animDict, idle: description.animDict.sit } })
+
+/**
+ * The comrades, who stand and wander the streets or sit in the hall, and the women among them, three of the ten in the
+ * streets.
+ */
+const comrades = [partisan, partisanAim, partisanLowpoly, sovietPartisan].map(description =>
+  withClips(canSit(description), ['idle', 'walk', 'run', 'sit']))
 const women = partisanWomen.slice(0, 3)
 const womenComrades = women.map(({ description }) => withClips(description, ['idle', 'walk', 'run']))
 /** Koča's two faces for the two comrades of his model, the second starting with the other, so both come before one again. */
 const [koca, kocaAiming] = comrades
 const comradeFaces = new Map([[koca, kocaFacesOf(koca)], [kocaAiming, kocaFacesOf(kocaAiming).reverse()]])
-/** The `count` men who wander the streets, each of the four in turn, so none comes twice before all have come. */
+/** `count` men of the comrades, each of the four in turn, so none comes twice before all have come. */
 export function menComrades(count) {
   const faced = facesInTurn(comradeFaces)
   return Array.from({ length: count }, (_, k) => faced(comrades[k % comrades.length]))
 }
 
+/**
+ * The people the player asks, each by his errand, at a cell of the maze (its row and column in the tilemap): the
+ * sentry beside the start, the others far apart, the committee and the Supreme Staff with a signpost (owner).
+ */
+const errandPeople = {
+  guard: { description: withClips(zora.description, ['idle']), tile: [1, 1], aside: 3 },
+  committee: { description: withClips(worker, ['idle']), tile: [11, 1], sign: text.signs.committee },
+  teacher: { description: withClips(mira.description, ['idle']), tile: [1, 11] },
+  courier: { description: comrades[2], tile: [5, 5] },
+  tito: { description: withClips(commander, ['idle']), tile: [7, 9], sign: text.signs.tito },
+}
+
 export default class LiberatedCityScene extends Scene3D {
   constructor() {
-    super({ controlKeys: { ...thirdPersonControls, [keys.jump.label]: '', [attackLabels.Enter]: uiTexts.controls.shoot } })
+    super({ controlKeys: { ...thirdPersonControls, [keys.jump.label]: '', [attackLabels.Enter]: uiTexts.controls.shoot },
+      reportText: text.report, intro: text.intro })
   }
 
   async init() {
-    await requestModels([...resistanceFighterModels, ...modelsOf([...comrades, ...womenComrades]), ...wornModels(women)])
+    const people = Object.values(errandPeople).map(({ description }) => description)
+    await requestModels([...resistanceFighterModels, ...modelsOf([...comrades, ...womenComrades, ...people]),
+      ...wornModels([...women, zora, mira]), ...capModels])
     const floor = createFloor({ file: 'terrain/ground.jpg' })
     this.addMesh(floor)
     this.addMesh(createSun({ pos: [50, 100, 50], intensity: 2 * Math.PI }))
@@ -95,13 +129,36 @@ export default class LiberatedCityScene extends Scene3D {
     const city = maze.toGraffitiCity({ maxHeight: cellSize * .5, posters, slogans, postersPath: 'posters/partisan/', textures, graffitiBgTexture: 'terrain/concrete.jpg' })
     this.addMesh(city)
 
+    // the hall stands past the way out of the maze, its door where the way leaves it
+    const exit = maze.exitPosition
+    this.hall = createHall({ x: exit.x, z: exit.z + cellSize / 2 })
+    this.addMesh(this.hall.group)
+    this.solids = [city, ...this.hall.solids]
+
     const coords = maze.getEmptyCoords(true, cellSize - 1)
 
-    const world = worldQueries(city)
+    const world = worldQueries(this.solids)
     // the fighter starts in the first corridor, facing the middle of the city
-    const { body } = leadCharacter(this, resistanceFighter, { ...maze.tilePosition(1, 1), ...world,
-      input: { buttonDict: { attack: icons.shoot } }, view: { showHealthBar: false, distance: 1.5 } })
-    body.face({ x: 0, z: 0 })
+    this.fighter = leadCharacter(this, resistanceFighter, { ...maze.tilePosition(1, 1), ...world,
+      input: { buttonDict: { attack: icons.shoot } }, view: { showHealthBar: false, distance: 1.5 } }).body
+    this.fighter.face({ x: 0, z: 0 })
+
+    this.errands = new Errands()
+    this.people = errandOrder.map(who => {
+      const { description, tile, aside = 0, sign } = errandPeople[who]
+      const place = maze.tilePosition(...tile)
+      const { body, model } = makeCharacter(description, { x: place.x + aside, z: place.z + aside, ...world })
+      body.face({ x: 0, z: 0 })
+      this.add(body, model)
+      if (sign) {
+        const board = signpost(sign)
+        board.position.set(place.x + 2, 0, place.z - 2)
+        this.addMesh(board)
+      }
+      return { who, body }
+    })
+    // the player who comes up to the closed door is told so
+    this.door = { who: 'door', body: { x: exit.x, z: exit.z + cellSize / 2 } }
 
     // ten comrades wander the streets, the women first
     const men = menComrades(10 - womenComrades.length)
@@ -111,5 +168,46 @@ export default class LiberatedCityScene extends Scene3D {
       this.controllers.push(new CharacterAI(comrade.body, { way: 'wander' }))
       this.add(comrade.body, comrade.model)
     }
+
+    // the delegates on the benches and the presidium at its table
+    const seats = [...this.hall.delegates, ...this.hall.presidium]
+    const sitting = menComrades(seats.length).map(seated)
+    for (const [i, { x, z, faces }] of seats.entries()) {
+      const { body, model } = makeCharacter(sitting[i], { x, z, ...world })
+      body.face(faces)
+      this.add(body, model)
+    }
+  }
+
+  update(dt, t) {
+    super.update(dt, t)
+    this.talk()
+    if (this.errands.hallOpen && this.hall.inside(this.fighter)) this.victory(text.victory)
+  }
+
+  /**
+   * The one the player has just come up to speaks: each of the people his line, or that he is busy, and the hall's
+   * door that it is closed until Tito has sent him there, when it opens.
+   */
+  talk() {
+    const { errands, hall } = this
+    const near = errands.arrive(errands.hallOpen ? this.people : [...this.people, this.door], this.fighter)
+    if (!near) return
+    if (near === this.door) {
+      this.ui.showMessage(text.closed)
+      return
+    }
+
+    near.body.face(this.fighter)
+    const said = errands.meet(near.who)
+    this.ui.showMessage(text.lines[said])
+    if (errands.hallOpen && this.solids.includes(hall.door)) this.openDoor()
+  }
+
+  /** The hall's door is gone: the player may walk in. */
+  openDoor() {
+    const { door } = this.hall
+    this.solids.splice(this.solids.indexOf(door), 1)
+    door.visible = false
   }
 }

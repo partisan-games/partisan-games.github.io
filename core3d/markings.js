@@ -61,6 +61,8 @@ function laid(part, { at, normal, up, width, height }, material) {
   surface.dispose()
   const mesh = new Mesh(geometry, material)
   mesh.name = NAME
+  // made for it alone, so freed when it is taken off; its material is shared
+  mesh.userData.ownGeometry = true
   return mesh
 }
 
@@ -109,7 +111,10 @@ export function layMarkings(mesh, file, army) {
 export function wearMarkings(mesh, file, army) {
   const worn = []
   mesh.traverse(object => isMarking(object) && worn.push(object))
-  for (const marking of worn) marking.removeFromParent()
+  for (const marking of worn) {
+    marking.removeFromParent()
+    marking.geometry.dispose()
+  }
   return layMarkings(mesh, file, army)
 }
 
