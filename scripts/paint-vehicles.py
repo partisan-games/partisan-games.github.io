@@ -427,35 +427,6 @@ def t34_lowpoly_palette():
         write_glb(T_34_LOWPOLY, gltf, with_pictures(gltf, binary, {gltf['images'][0]['bufferView']: lambda _: redrawn}))
 
 
-PANZER_II_LOWPOLY = 'assets/models/tank/panzer-ii-lowpoly/model.glb'
-# its parts take their greys from one column of its palette, 8 px wide: the tracks the grey 35, the road wheels 127,
-# the black of the gun's mouth and visors and the white of its lights keep theirs, and every other grey is the paint
-PANZER_II_LOWPOLY_COLUMN, PANZER_II_LOWPOLY_PAINT = slice(240, 248), 51
-PANZER_II_LOWPOLY_GREYS = {35: TRACK, 127: ROAD_WHEEL}
-
-
-def panzer_ii_lowpoly_palette():
-    """
-    The lowpoly Panzer II's greys in Dunkelgrau, each as light against the paint as it was, its tracks steel and its road
-    wheels a shade lighter, as the lowpoly T-34's; from the picture as it came, its greys telling its parts.
-    """
-    gltf, binary = read_glb(open(PANZER_II_LOWPOLY, 'rb').read())
-    pixels = picture(gltf, binary, 0)
-    column = pixels[:, PANZER_II_LOWPOLY_COLUMN]
-    grey = column.mean(-1)
-    # painted, the column is no longer grey
-    if np.abs(column - grey[..., None]).max() > 4:
-        return
-    paint = np.array(from_afar(GREY)) * 255 * (grey / PANZER_II_LOWPOLY_PAINT)[..., None]
-    for value, colour in PANZER_II_LOWPOLY_GREYS.items():
-        paint[np.abs(grey - value) < 3] = np.round(np.array(colour) * 255)
-    kept = (grey < 20) | (grey > 200)
-    painted = pixels.copy()
-    painted[:, PANZER_II_LOWPOLY_COLUMN] = np.where(kept[..., None], column, np.clip(np.round(paint), 0, 255))
-    redrawn = encoded(gltf, 0, painted)
-    write_glb(PANZER_II_LOWPOLY, gltf, with_pictures(gltf, binary, {gltf['images'][0]['bufferView']: lambda _: redrawn}))
-
-
 BR_50, BR_52 ='assets/models/vehicle/train/br50/model.glb', 'assets/models/vehicle/train/br52/model.glb'
 
 
@@ -740,6 +711,8 @@ GLB_COLOURS = {
     # the Panzer IV G from print STLs, in Dunkelgrau (owner): its tracks and
     # running gear steel
     'assets/models/tank/panzer-iv/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'belt': TRACK},
+    # the downloaded Luchs, its belts steel as its tracks
+    'assets/models/tank/panzer-ii-luchs/model.glb': {'belt': TRACK},
     # the Tiger I E (mid production) from a print STL, a lighter choice beside the FBX Tiger (owner), in Dunkelgrau with steel running gear
     'assets/models/tank/tiger-i-e/model.glb': {'paint': from_afar(GREY), 'track': TRACK},
     # the Panther A from a print STL, a lighter choice beside the FBX Panther (owner), the same way
@@ -793,12 +766,10 @@ GLB_COLOURS = {
     # middle, and the white low along its sides, its running gear, in steel
     'assets/models/tank/panzer-i-ausf-a/model.glb': {'material': from_afar(GREY), 'material_0': from_afar(GREY),
                                                      'Pz.Kpfw.I_Ausf': TRACK},
-    # the Panzer II in its author's near black, its hull, turret and boxes in Dunkelgrau, its tracks in steel; its guns
-    # and wheels stay black, and the cross on its turret white
-    'assets/models/tank/panzer-ii/model.glb': {'Material.001': from_afar(GREY), 'Material.002': from_afar(GREY),
+    # the Panzer II in its author's near black, its hull, turret and boxes in Dunkelgrau, its tracks in steel; its wheels
+    # stay black, and the cross on its turret white; its guns took the hull's material in the model itself
+    'assets/models/tank/panzer-ii-lowpoly/model.glb': {'Material.001': from_afar(GREY), 'Material.002': from_afar(GREY),
                                                'Material.004': TRACK},
-    # the second lowpoly Panzer II in Dunkelgrau, not its author's blue grey, its tracks in steel
-    'assets/models/tank/panzer-ii-lowpoly-2/model.glb': {'Base': from_afar(GREY), 'Tracks': TRACK, 'material': from_afar(GREY)},
     # the second lowpoly Tiger I, white in one material, in the Dunkelgrau of the first Tigers
     'assets/models/tank/tiger-i-lowpoly-2/model.glb': {'Scene_-_Root': from_afar(GREY)},
     # the B-17, its upper surfaces Olive Drab and its lower ones Neutral Gray, where the model has its green and its
@@ -983,7 +954,6 @@ if __name__ == '__main__':
     t26_without_red()
     type159_museum_green()
     t34_lowpoly_palette()
-    panzer_ii_lowpoly_palette()
     locomotives_black()
     ba64_without_snow()
     marked = [path for path, paint in ((PANZER_III_DETAILED, panzer_iii_detailed_dunkelgrau),

@@ -15,15 +15,15 @@ export const enemyGun = { reach: 80, interval: 6, firstShot: 3, spread: .03, hit
 const from = new THREE.Vector3(), way = new THREE.Vector3()
 
 /**
- * A gun at `x`, `z` firing at `target`, which has `x`, `y`, `z`, `alive`, `takeHit` and the `mesh` the shell may strike;
+ * A gun at `x`, `z` on ground `y` metres high firing at `target`, which has `x`, `y`, `z`, `alive`, `takeHit` and the `mesh` the shell may strike;
  * the meshes of `world` stand in the way; its own `mesh` is the solid that stands for it, which a shell may strike.
  * `clock` is the game clock. It holds fire, fires at its target, or lies
  * destroyed. The catalog can also select the cold wreck directly. Views read shot, hit and blast counters.
  */
 export default class EnemyGun {
-  constructor({ x, z, target, world, clock, mesh = null, firstShot = enemyGun.firstShot, canFire = () => true, random = Math.random }) {
+  constructor({ x, y = 0, z, target, world, clock, mesh = null, firstShot = enemyGun.firstShot, canFire = () => true, random = Math.random }) {
     Object.assign(this, { x, z, target, world, mesh, canFire, random })
-    this.y = enemyGun.height
+    this.y = y + enemyGun.height
     this.yaw = 0
     this.health = new Health({ maximum: enemyGun.health })
     this.states = ['idle', 'attack', 'dead', 'wreck']

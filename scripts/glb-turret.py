@@ -133,23 +133,22 @@ TURRETS = {
         'turret': [{'z': (.42, None)}], 'gun nodes': ['Gun_Material_0'],
         'ring': .4, 'trunnion': (0, -.9, .55), 'elevation': (-5, 25),
     },
-    # two downloaded lowpoly Panzer II; the 2 cm KwK 30 lays from -9.5 to +20 degrees (Wikipedia, 2 cm KwK 30)
-    'assets/models/tank/panzer-ii-lowpoly-2/model.glb': {
-        'turret': [{'z': (1.45, None)}], 'gun nodes': ['Cylinder.002_Gun_0'],
-        'ring': 1.45, 'trunnion': (-1, .05, 1.7), 'elevation': (-9.5, 20),
-    },
-    'assets/models/tank/panzer-ii-lowpoly/model.glb': {
-        'turret': [{'z': (399, None)}],
-        'gun': [{'y': (330, None), 'z': (400, None)}],
-        'ring': 397, 'trunnion': (-71, 310, 457), 'elevation': (-9.5, 20),
-    },
     # the downloaded Panzer III E of many parts; its 3.7 cm KwK 36 lays as the later guns of the Panzer III
     'assets/models/tank/panzer-iii-ausf-e/model.glb': {
         'turret': [{'z': (.79, None), 'y': (-1.1, .45)}],
         'gun': [{'y': (None, -.5), 'z': (.85, None)}],
         'ring': .78, 'trunnion': (.05, -.45, .95), 'elevation': (-10, 20),
     },
-    'assets/models/tank/panzer-ii/model.glb': {
+    # the downloaded Luchs, its turret, mantlet and guns parts of their own; the 2 cm KwK 38 lays from -9.5 to +20
+    # degrees (Wikipedia, 2 cm KwK 30)
+    'assets/models/tank/panzer-ii-luchs/model.glb': {
+        'turret nodes': ['turret.001_panzer-ii-lynx-turret_4_0', 'extra_tower-optiona_panzer-ii-lynx-extras_5_0',
+                         'hatch.001_panzer-ii-lynx-turret_4_0'],
+        'gun nodes': ['mount.001_panzer-ii-lynx-turret_4_0', 'weapon.001_panzer-ii-lynx-turret_4_0',
+                      'weapon2.001_panzer-ii-lynx-turret_4_0'],
+        'ring': 1.6, 'trunnion': (1.0, 0, 1.78), 'elevation': (-9.5, 20),
+    },
+    'assets/models/tank/panzer-ii-lowpoly/model.glb': {
         'turret nodes': ['Object_10', 'Object_12'], 'gun nodes': ['Object_6', 'Object_8'],
         'ring': 2.4, 'trunnion': (1.6, .35, 2.75), 'elevation': (-9.5, 20),
     },

@@ -4261,13 +4261,6 @@
          ]
         }
        ]
-      },
-      {
-       "name": "yu-crop-light-terrain",
-       "files": [
-        ["model.glb",0.0]
-       ],
-       "folders": []
       }
      ]
     },
@@ -4613,23 +4606,17 @@
        "folders": []
       },
       {
-       "name": "panzer-ii",
+       "name": "panzer-ii-lowpoly",
        "files": [
         ["model.glb",0.1]
        ],
        "folders": []
       },
       {
-       "name": "panzer-ii-lowpoly",
+       "name": "panzer-ii-luchs",
        "files": [
-        ["model.glb",0.0]
-       ],
-       "folders": []
-      },
-      {
-       "name": "panzer-ii-lowpoly-2",
-       "files": [
-        ["model.glb",0.0]
+        ["german-dunkelgrau.glb",0.5],
+        ["model.glb",1.9]
        ],
        "folders": []
       },

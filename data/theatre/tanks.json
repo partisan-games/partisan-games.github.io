@@ -190,7 +190,7 @@
       "armies": ["Nemci"],
       "whereWhen": "Oklopna kolona Grupe armija E, septembar 1944, iz Grčke preko Makedonije i Srbije ka Sremskom frontu ([foto](https://commons.wikimedia.org/wiki/File:Breakthrough_of_Army_Group_E_from_Greece.jpg)); 11. oklopna divizija kod Topole, 11. 4. 1941",
       "sources": "[Commons](https://commons.wikimedia.org/wiki/File:Breakthrough_of_Army_Group_E_from_Greece.jpg), [BK 0110](https://bandenkampf.blogspot.com/2015/12/bk0110.html)",
-      "models": ["3d/tenkovi/panzer-ii", "3d/tenkovi/panzer-ii-lowpoly", "3d/tenkovi/panzer-ii-lowpoly-2"],
+      "models": ["3d/tenkovi/panzer-ii-lowpoly"],
       "statistics": ["panzer-ii"]
     },
     {
@@ -368,6 +368,14 @@
       "whereWhen": "Nije bio na jugoslovenskom ratištu; model je u katalogu.",
       "models": ["3d/tenkovi/t-60"],
       "statistics": ["t-60"],
+      "outOfWar": true
+    },
+    {
+      "name": "Panzer II Luchs",
+      "country": "Nemačka",
+      "whereWhen": "Nije potvrđen na jugoslovenskom ratištu; model je u katalogu.",
+      "models": ["3d/tenkovi/panzer-ii-luchs"],
+      "statistics": ["panzer-ii-luchs"],
       "outOfWar": true
     },
     {

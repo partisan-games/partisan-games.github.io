@@ -56,6 +56,23 @@ test('it holds fire beyond its reach, and a wall in the way takes its shell', ()
   assert.ok(Math.abs(blocked.gun.lastBlast.z - 19.5) < .01, 'it bursts on the wall')
 })
 
+test('a gun on a height fires from its barrel there, over the ground between it and a target as high', () => {
+  const height = 10
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(3, 2, 6))
+  let taken = 0
+  const target = { x: 0, y: height + 1, z: 40, mesh, alive: true, takeHit: damage => {
+    taken += damage
+  } }
+  // the level ground between them, its top where both stand
+  const ground = new THREE.Mesh(new THREE.BoxGeometry(10, height, 30))
+  ground.position.set(0, height / 2, 20)
+  const clock = new GameClock()
+  const gun = new EnemyGun({ x: 0, y: height, z: 0, target, world: { rigidBodies: [mesh, ground] }, clock, random: () => 0 })
+  wait(clock, enemyGun.firstShot)
+  gun.update()
+  assert.equal(taken, enemyGun.damage)
+})
+
 test('a shell of the tank takes its health, and a destroyed gun fires no more', () => {
   const { gun, clock } = range(40)
   gun.takeHit(enemyGun.health)

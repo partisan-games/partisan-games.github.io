@@ -1,10 +1,5 @@
 import * as THREE from 'three'
-import { createMaterial } from '/core3d/shaders/heightmap-shader.js'
 import { heightColors, desertPlanetColors } from '/core3d/ground.js'
-import { assets } from '/config.js'
-import { loadModel } from '/core3d/loaders.js'
-
-const textureLoader = new THREE.TextureLoader()
 
 const geometryFromData = ({ data, width, depth }) => {
   const geometry = new THREE.PlaneGeometry(width, depth, width - 1, depth - 1)
@@ -15,20 +10,6 @@ const geometryFromData = ({ data, width, depth }) => {
     position.setY(i, data[i])
 
   return geometry
-}
-
-/**
- * The terrain of a heightmap, from its model made by [heightmap-terrain](../../scripts/heightmap-terrain.mjs), coloured
- * by height from the heightmap itself: `seaLevel` is the colouring margin, and `snow` adds white on top.
- */
-export async function terrainFromModel({ file, heightmap, seaLevel = 0.001, snow = true }) {
-  const [model, picture] = await Promise.all([loadModel({ file, scale: 1, castShadow: false }),
-    textureLoader.loadAsync(`${assets.images}heightmaps/${heightmap}`)])
-  const material = createMaterial()
-  material.uniforms.heightmap.value = picture
-  material.uniforms.seaLevel.value = seaLevel
-  material.uniforms.snow.value = snow
-  return new THREE.Mesh(model.getObjectByProperty('isMesh', true).geometry, material)
 }
 
 export function meshFromData({ data, width, depth, minHeight, maxHeight }) {

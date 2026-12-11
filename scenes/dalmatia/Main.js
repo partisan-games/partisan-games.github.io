@@ -7,7 +7,10 @@ import limitVisibility from '/core3d/visibility.js'
 import TownHouse, { modelOf as houseModel } from '/core3d/actor/buildings/TownHouse.js'
 import ArmoredCar, { modelsOf } from './ArmoredCar.js'
 import customStartScreen, { vehicleChoices } from './startScreen.js'
-import { requestModels } from '/core3d/assets/models.js'
+import { loadedModel, requestModels } from '/core3d/assets/models.js'
+import EnemyGun from '/core3d/actor/artillery/EnemyGun.js'
+import EnemyGunModel from '/core3d/actor/artillery/EnemyGunModel.js'
+import { models as cannonModels, hitModel, wreckModel } from '/core3d/actor/derived/Cannon.js'
 import { keys } from '/core/io/keys.js'
 import { baseControls } from '/ui/Controls.js'
 import { healthBar } from '/ui/components.js'
@@ -22,7 +25,7 @@ import { midway, roadCurve, roadMesh } from './road.js'
 import { dryStoneWalls, groundColour, groveModels, groves, meadows, vegetation, wallLines } from './nature.js'
 import { carvedGround, farMountains, tileHeights, tileMesh, tiles, tilesAlong } from './terrain.js'
 import { stoneWallMaterial } from '/core3d/geometry/stoneWall.js'
-import { ambushPlaces, ambushes, barricadeAt, bomber, models as enemyModels } from './enemies.js'
+import { ambushPlaces, ambushes, barricadeAt, bomber, gunPlace, guns, models as enemyModels } from './enemies.js'
 import { layWarTraces, models as warModels } from './warTraces.js'
 import Convoy, { models as convoyModels } from './convoy.js'
 
@@ -36,6 +39,8 @@ const haze = { metres: 150, clear: 95, color: 0xbcd4e6 }
 const fieldWall = 1.2
 // where the sun stands from the car, so that its light and shadows go along
 const sunAside = new THREE.Vector3(15, 50, 50)
+/** The solid that stands for a field gun, in metres, as in Kraljevo; the car crushes it. */
+const gunSolid = { x: 1.6, y: 1.3, z: 4 }
 /**
  * The Germans throw stick grenades at the car, whose burst within `blast` metres of its middle takes a grenade's
  * damage from its armour; rifle fire would do nothing to it (owner). A man the car drives over at `runOver.speed` km/h
@@ -112,14 +117,18 @@ export default class DriveToSplitScene extends Scene3D {
 
     const posts = ambushes.flatMap(ambush => ambushPlaces(curve, ambush))
     for (const { at, barricade } of ambushes) if (barricade) barricadeAt(this.physics, curve, at - barricade, groundAt)
+    this.target = this.carTarget()
     this.ambush(posts, groundAt)
+    const gunPlaces = guns.map(gun => gunPlace(curve, gun))
+    this.guns = gunPlaces.map(place => this.gunAt(place, groundAt))
     this.convoy = new Convoy({ curve, groundAt, physics: this.physics })
     this.session.scope.add(() => this.convoy.end())
 
     // the war's traces, walls and growth keep off the landmarks, the ramps, the start, the staff house and the Germans'
     // posts, walls and growth off the traces too, growth off the road
     const kept = [...landmarks.map(({ x, z }) => [x, z, 9]), ...rampPlaces.map(({ at }) => [at.x, at.z, 10]),
-      [start.x, start.z, 12], [behind.x, behind.z, 16], ...posts.map(({ x, z }) => [x, z, 5])]
+      [start.x, start.z, 12], [behind.x, behind.z, 16], ...posts.map(({ x, z }) => [x, z, 5]),
+      ...gunPlaces.map(({ x, z }) => [x, z, 6])]
     const war = layWarTraces({ curve, groundAt, physics: this.physics, clear: kept })
     kept.push(...war.taken)
     this.addMesh(...war.patches)
@@ -134,19 +143,28 @@ export default class DriveToSplitScene extends Scene3D {
 
   }
 
-  /**
-   * The Germans at their `posts` along the road, each crouched behind his wall facing it, who rise and throw a stick
-   * grenade where the car will be once it comes within a throw; the car is their target once it is chosen.
-   */
-  ambush(posts, groundAt) {
+  /** The car as the Germans aim at it, once it is chosen: where it is, whether it still drives, and its armour to hit. */
+  carTarget() {
     const scene = this
-    const car = { get x() {
+    return { get x() {
       return scene.vehicle?.mesh.position.x ?? 0
+    }, get y() {
+      return scene.vehicle?.mesh.position.y ?? 0
     }, get z() {
       return scene.vehicle?.mesh.position.z ?? 0
+    }, get mesh() {
+      return scene.vehicle?.mesh
     }, get alive() {
       return Boolean(scene.vehicle) && scene.armor.alive
-    } }
+    }, takeHit: damage => scene.armor.damage(damage) }
+  }
+
+  /**
+   * The Germans at their `posts` along the road, each crouched behind his wall facing it, who rise and throw a stick
+   * grenade where the car will be once it comes within a throw.
+   */
+  ambush(posts, groundAt) {
+    const car = this.target
     const onBurst = point => {
       if (car.alive && Math.hypot(car.x - point.x, car.z - point.z) <= fight.blast) this.armor.damage(hits.grenade.damage)
     }
@@ -157,6 +175,26 @@ export default class DriveToSplitScene extends Scene3D {
       this.add(body, ...parts)
       return body
     })
+  }
+
+  /**
+   * A field gun at `x`, `z` on the ground `groundAt` gives, facing its `front` on the road until it fires at the car in
+   * reach; whatever stands between them takes its shell.
+   */
+  gunAt({ x, z, front }, groundAt) {
+    const y = groundAt(x, z)
+    const body = new THREE.Mesh(new THREE.BoxGeometry(gunSolid.x, gunSolid.y, gunSolid.z))
+    body.visible = false
+    body.position.set(x, y + gunSolid.y / 2, z)
+    this.physics.add(body, 0)
+    const [visual, damaged, wreck] = [cannonModels[0], hitModel, wreckModel].map(model => loadedModel(model).clone(true))
+    for (const mesh of [visual, damaged, wreck]) mesh.position.set(x, y, z)
+    damaged.visible = wreck.visible = false
+    this.addMesh(visual, damaged, wreck)
+    const gun = new EnemyGun({ x, y, z, target: this.target, world: this.physics, clock: this.session.clock, mesh: body })
+    gun.yaw = Math.atan2(front.x - x, front.z - z)
+    this.add(gun, new EnemyGunModel(gun, { visual, damaged, wreck }))
+    return gun
   }
 
   handleClick(e) {
@@ -181,6 +219,7 @@ export default class DriveToSplitScene extends Scene3D {
       watch()
     })
     watch()
+    for (const gun of this.guns) gun.crushedBy(this.vehicle.body)
   }
 
   /** A German the car drives over dies. */

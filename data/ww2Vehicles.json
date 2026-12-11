@@ -202,16 +202,6 @@
     "muzzle": [0.009, 2.076, -4.177],
     "sizeNote": "model je duži i širi nego što visina daje: stvarna dužina i širina"
   },
-  "panzer-ii-lowpoly": {
-    "name": "Panzer II lowpoly",
-    "kind": "lightTank",
-    "paint": "dunkelgrau",
-    "shell": "cannon20",
-    "file": "tank/panzer-ii-lowpoly/model.glb",
-    "size": 1.97,
-    "noseDeg": 0,
-    "muzzle": [-0.254, 1.669, -2.236]
-  },
   "panzer-iii-ausf-e": {
     "name": "Panzer III Ausf. E",
     "physicalModel": "panzer-iii",
@@ -244,25 +234,27 @@
     "noseDeg": 180,
     "muzzle": [0, 2.076, -3.98]
   },
-  "panzer-ii": {
-    "name": "Panzer II",
+  "panzer-ii-lowpoly": {
+    "name": "Panzer II lowpoly",
+    "physicalModel": "panzer-ii",
     "kind": "lightTank",
     "paint": "dunkelgrau",
     "shell": "cannon20",
-    "file": "tank/panzer-ii/model.glb",
+    "file": "tank/panzer-ii-lowpoly/model.glb",
     "size": 1.92,
     "noseDeg": 90,
     "muzzle": [-0.469, 1.604, -1.897]
   },
-  "panzer-ii-lowpoly-2": {
-    "name": "Panzer II lowpoly 2",
+  "panzer-ii-luchs": {
+    "name": "Panzer II Luchs",
     "kind": "lightTank",
     "paint": "dunkelgrau",
     "shell": "cannon20",
-    "file": "tank/panzer-ii-lowpoly-2/model.glb",
-    "size": 2.11,
-    "noseDeg": -90,
-    "muzzle": [-0.182, 1.801, -1.963]
+    "file": "tank/panzer-ii-luchs/german-dunkelgrau.glb",
+    "size": 2.22,
+    "noseDeg": 90,
+    "muzzle": [-0.001, 1.773, -2.241],
+    "sizeNote": "model je u stvarnoj veličini, visok kao pravi, 2,21 m"
   },
   "tiger-i-lowpoly-2": {
     "name": "Tiger I lowpoly 2",

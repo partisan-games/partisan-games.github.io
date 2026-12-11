@@ -34,6 +34,9 @@ SUBJECTS = {'sdkfz-231': ('vehicle/armored-car/sdkfz-231', {
     'detail4all_wheels01.mtl.001': (DUNKELGRAU, []),
     # the treads in the left of the wheels' picture, the hubs in the paint
     'wheell1all_wheels01.mtl.001': (DUNKELGRAU, [((0, 0, .56, 1), RUBBER)]),
+}), 'panzer-ii-luchs': ('tank/panzer-ii-luchs', {
+    # its tracks keep their steel
+    f'panzer-ii-lynx-{part}': (DUNKELGRAU, []) for part in ('hull_0', 'extras_5', 'alpha-grids_6', 'wheels_1', 'turret_4')
 })}
 
 

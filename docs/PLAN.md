@@ -15,7 +15,6 @@ Trajni spisak otvorenih poslova i ideja, bez istorije: urađena stavka se briše
 |---|---|---|---|---|---|
 | 1 | [IG-42](#ig-42) | Bihać Republic | Avantura: igrač traži zasedanje AVNOJ-a, usput sreće Tita, završava u rekonstruisanoj dvorani | Claude | 🔄 In progress |
 | 2 | [IG-44](#ig-44) | Vožnja za Split | Put na tlu i prohodan teren, kraška priroda, neprijatelji i pucanje | Claude | 📋 TODO |
-| 3 | [IG-43](#ig-43) | Spomenici | Virtuelni muzej na otvorenom: lak teren, raspored, novi spomenici, kretanje i pasoš posetioca | Claude | 📋 TODO |
 
 Redosled: prvo ono od čega drugo zavisi ili što menja iste fajlove, da se svaki fajl obradi jednim prolazom; zatim, među nezavisnim, ono što donosi više za manje rada. Olakšani modeli idu pre sabijanja i učitavanja po potrebi, lica pre raspodele po nivoima, a bot na kraju, kad su igre gotove. Stavka koja čeka vlasnika ne zaustavlja ostale. Odloženo ide na dno spiska (vlasnik).
 
@@ -45,7 +44,7 @@ Scena iz grupe Others na naslovnoj ([scena](../scenes/bihac/), [kontekst](../sce
 
 Zadatak: avantura u kojoj igrač po oslobođenom Bihaću traži gde se održava zasedanje AVNOJ-a; igra se završava kada uđe u dvoranu u kojoj je sednica, istorijski rekonstruisanu.
 
-Lanac likova, Tito i dvorana su u igri ([pravila](../scenes/bihac/README.md#pravila)); test [bihacErrands](../tests/unit/bihacErrands.test.js) još nije pokrenut.
+Lanac likova, Tito i dvorana su u igri ([pravila](../scenes/bihac/README.md#pravila)).
 
 - [ ] Claude: tekstovi Bihaća u [texts.js](../scenes/texts.js) (izveštaj, uvod, replike, natpisi, parola u dvorani, pobeda) ostaju privremeno (vlasnik), do konačnih.
 - [ ] Codex: za zidove dvorane veliki portreti Staljina, Čerčila i Ruzvelta i zastave SSSR-a, Velike Britanije i SAD iz 1942, kako ih beleži Dedijer ([istorija](../scenes/bihac/README.md#bihać-novembar-1942)); Claude ih zatim kači u [hall.js](../scenes/bihac/hall.js).
@@ -55,40 +54,7 @@ Lanac likova, Tito i dvorana su u igri ([pravila](../scenes/bihac/README.md#prav
 
 Igra među ratnim igrama na naslovnoj ([scena](../scenes/dalmatia/)), posle Rajlovca: partizan bira oteta oklopna kola (Sd.Kfz. 222, 231, 233 ili Panhard 178) i vozi preko krasa da upozori drugove u Splitu pre isteka vremena ([README](../scenes/dalmatia/README.md)).
 
-- [ ] Odluka vlasnika: protivoklopni top. Izvori ne navode topove protivoklopnog diviziona Prinz Eugena 1943; Pak 36 od 37 mm bio je čest u drugorazrednim divizijama do 1943 ([Pak 36](https://en.wikipedia.org/wiki/3.7_cm_Pak_36), [7. SS divizija](https://en.wikipedia.org/wiki/7th_SS_Volunteer_Mountain_Division_Prinz_Eugen)). Zajednički neprijateljski top iz Kraljeva puca granatom od 37 mm, ali mu je model poljski top od 75 mm, a bazen nema Pak 36 sa oštećenim i uništenim izgledom, pa da li uzeti taj top ili prvo nabaviti model Pak 36.
-
-<a id="ig-43"></a>
-### IG-43 · Scena Spomenici
-
-Scena iz grupe Others na naslovnoj ([scena](../scenes/spomeniks/)) postaje virtuelni muzej na otvorenom, u kom posetilac obilazi najpoznatije jugoslovenske spomenike. Vlasnik je odobrio raspored ispod.
-
-**Prostor.** Reljef scene ([yu-crop](../assets/images/heightmaps/yu-crop.png)) je isečak jednog kraja, ne cele Jugoslavije, pa spomenici stoje u svom međusobnom rasporedu kao na umanjenoj karti, a razmak se sabija toliko da hod od jednog do drugog traje 20–40 s. Svaki spomenik ima svoj uređen plato sa ambijentom svog kraja; između njih vodi staza (pojas tla druge boje), sa putokazima i daljinom do sledećeg.
-
-**Spomenici.** Već ih imamo pet ([Spomenik.js](../core3d/actor/buildings/Spomenik.js)); predlog su četiri nova:
-
-| Spomenik | Mesto i godina | Ambijent platoa | Izrada |
-|---|---|---|---|
-| Kosmaj (imamo) | Kosmaj, 1971 | proplanak u listopadnoj šumi | — |
-| Kadinjača (imamo) | kod Užica, 1979 | kamenita kosa, borovi | — |
-| Podgarić (imamo) | Moslavačka gora, 1967 | livada na blagom brdu | — |
-| Ilirska Bistrica (imamo) | Slovenija, 1965 | kraški kamen, suva trava | — |
-| Kosovska Mitrovica (imamo) | Kosovo, 1973 | brdo iznad grada | — |
-| Tjentište | dolina Sutjeske, 1971 | kanjon, Maglić u pozadini, bukova šuma | dva rasečena kamena bloka: prost model iz Blender skripta |
-| Kozara (Mrakovica) | Kozara, 1972 | krug proplanka u gustoj šumi | prsten uspravnih stubova sa prorezima: prost |
-| Kameni cvet | Jasenovac, 1966 | ravna livada uz Savu, vrbe, staza od železničkih pragova | ljuska cveta |
-| Bubanj | Niš, 1963 | park sa stazom | tri pesnice |
-
-**Kretanje.** Hod iz trećeg lica, kao sada, i trk; mapa muzeja (dugme) sa stanicama, na koju se klikne i posetilac se prebaci do platoa. Kada posetilac stigne na plato, kamera jednom kratko obiđe spomenik, pa vraća kontrolu.
-
-**Elementi igre.** Pasoš posetioca: pečat za svaki obiđen spomenik (zadrška na platou), brojač „3/9” i završni ekran kad su svi obiđeni. Kartica na platou: ime, mesto, godina, autor i događaj kome je posvećen, iz [texts.js](../scenes/texts.js). Foto režim: bez interfejsa, slobodna kamera.
-
-**Animacije i ambijent.** Zastave već vijore; dodati ptice nad šumom, oblake koji se kreću, maglu u dolinama i počasnu stražu na ulazu (postojeći pozdrav).
-
-- [ ] Claude: tekstovi kartica i pečata po istorijskim izvorima ([istorijska vernost](IGRE.md#istorijska-vernost)) i podacima o spomenicima sa [mudroljub.github.io/spomeniks](https://mudroljub.github.io/spomeniks/); vlasnik ih pregleda kad scena bude gotova.
-- [ ] Claude: novi spomenici Tjentište, Kozara, Kameni cvet i Bubanj, svaki kao model sa README-om i pričom u katalogu ([Spomenici](http://localhost:8080/pages/catalog.html#3d/scenografija/spomenici/spomenik-na-kosmaju)), sa podacima u [Spomenik.js](../core3d/actor/buildings/Spomenik.js); mesta na reljefu su izračunata uz postojeće: Kameni cvet (−7, −84) i Kozara (−3, −27) na stazi Podgarić–ulaz, Tjentište (13, 73) i Bubanj (111, 69) na kraju staze.
-- [ ] Claude: mapa muzeja sa prelaskom do stanice, kratak obilazak kamerom, pasoš sa pečatima i završni ekran.
-- [ ] Claude: ambijent svakog platoa (drveće, kamen, trava, magla) i animacije (ptice, oblaci, straža).
-- [ ] Claude: dugme koje menja dan i noć; noću spomenike osvetljavaju reflektori odozdo, a nebo ima zvezde.
+- [ ] Prva vožnja sa topovima u pregledaču, kad je vlasnik odobri: scena se ne pokreće u unit testovima.
 
 ## Ideje za kasnije
 

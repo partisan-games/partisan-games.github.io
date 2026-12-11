@@ -3,6 +3,7 @@ import { grenadier, dressOf } from '/core3d/actor/derived/ww2/GermanLowpoly.js'
 import { mountainTroops } from '/core3d/actor/derived/ww2/heerUnits.js'
 import withClips from '/core3d/actor/characters/withClips.js'
 import { clips, modelsOf as bomberModels } from '/core3d/actor/soldiers/Bomber.js'
+import { models as cannonModels, hitModel, wreckModel } from '/core3d/actor/derived/Cannon.js'
 
 /**
  * The Germans along the road throw stick grenades at the car, as rifle fire does nothing to armour (owner). They are
@@ -15,8 +16,8 @@ export const bomber = {
   grenade: 'stick',
 }
 
-/** What to load for the Germans. */
-export const models = bomberModels(bomber)
+/** What to load for the Germans: the bombers and the field gun of Kraljevo, with its damaged and destroyed looks. */
+export const models = [...bomberModels(bomber), ...cannonModels, hitModel, wreckModel]
 
 /**
  * The ambushes along the road, each `at` metres from the start: its men behind short dry-stone walls, `aside` metres
@@ -34,6 +35,13 @@ export const ambushes = [
     { aside: -16, ahead: 12 }] },
 ]
 
+/**
+ * The anti-tank guns by the road, each `at` metres from the start and `aside` metres off its middle, by an ambush
+ * without logs, so that the car drives past at speed. Prinz Eugen's own anti-tank guns of 1943 are not recorded; the
+ * pool has no Pak 36, so they are the field gun of Kraljevo (owner). How many and where is a first guess.
+ */
+export const guns = [{ at: 840, aside: 22 }, { at: 1360, aside: -22 }]
+
 /** How long a man's wall is, in metres, and how far before him toward the road it stands. */
 const cover = { length: 3, before: 1.2 }
 
@@ -41,6 +49,12 @@ const cover = { length: 3, before: 1.2 }
 export function roadAt(curve, at) {
   const u = THREE.MathUtils.clamp(at / curve.getLength(), 0, 1)
   return { point: curve.getPointAt(u), way: curve.getTangentAt(u) }
+}
+
+/** Where `gun` stands by the road of `curve`, `{ x, z }`, and the `front` of it on the road. */
+export function gunPlace(curve, { at, aside }) {
+  const { point, way } = roadAt(curve, at)
+  return { x: point.x - way.z * aside, z: point.z + way.x * aside, front: { x: point.x, z: point.z } }
 }
 
 /**

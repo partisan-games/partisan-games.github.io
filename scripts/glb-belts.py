@@ -49,23 +49,25 @@ LINKS = {
     'sdkfz-251': 56,  # 55 or 56 by side; the longer (panzernet.net, Sd.Kfz. 251)
     # estimates, as no count was found: the length round the track over a link the size of its kind's
     'semovente-m42': 110,  # half of a kit's 220 links for the M13/40 family
-    'panzer-ii': 108, 'panzer-ii-lowpoly': 108, 'panzer-ii-lowpoly-2': 108,
+    'panzer-ii-lowpoly': 108,
+    'panzer-ii-luchs': 92,  # estimate: about 11 m round the track over a link of about 12 cm
     't-28': 120,  # estimate: about 16.8 m round the track (the kit at 1:56) over a link of about 14 cm
     'l3': 80, 'tk3': 80, 'l6-40': 84, 'semovente-l40': 84, 'toldi': 94, 'nimrod': 104, 'zrinyi-ii': 100,
 }
 # materials of the tracks where they are not `track`: pictures of tracks in models made elsewhere; or, where the tracks
 # are part of the hull's picture, the box they fill in the tank's frame and the model's units: how far to either side
-# (`across`) and how high (`up`); `level` makes the top run straight
+# (`across`) and how high (`up`); `level` makes the top run straight; `convex` takes the whole band, outlined round its
+# outside, for tracks that are only a band
 TRACKS = {
     'panzer-III-lowpoly': {'across': (.7, 2), 'up': (-2, -.3)},
     'panzer-III-ausf-e': {'across': (.55, 2), 'up': (-1, .3)},
-    'panzer-ii-lowpoly': {'across': (200, 999), 'up': (-1, 200)},
-    'panzer-ii': {'across': (1.45, 9), 'up': (-1, 1.5)},
+    'panzer-ii-lowpoly': {'across': (1.45, 9), 'up': (-1, 1.5)},
     'panzer-iv-ausf-g': {'across': (.31, 9), 'up': (-1, .4)},
     'sherman-v': {'across': (.79, 9), 'up': (-1, .75)},
     'panzer-III-detailed': {'across': (1, 9), 'up': (-2, -.15)},
     'isu-122': {'across': (1.15, 9), 'up': (-2, .2)},
     't-28': {'materials': {'track'}, 'level': True},
+    'panzer-ii-luchs': {'materials': {'panzer-ii-lynx-tracks_2'}, 'convex': True},
     't-34-85': {'tread_metal_t34tread'}, 't-34-85-zis-s-53': {'T-34-85_track_mtr-material'},
     'sherman-us': {'US_Sherman_treads_mat_1'}, 'm4-sherman-lowpoly': {'VTrackL_Sherman', 'VTrackR_Sherman'},
     'su-76': {'MI_R24_SU-76_track'}, 'isu-152': {'trackrtrack.mtl'},
@@ -81,12 +83,15 @@ POOL = Path(__file__).resolve().parent.parent / 'data' / 'ww2Vehicles.json'
 
 
 def record(source):
-    """The name of the model's folder and the pool's record of it, a look of a vehicle taking the vehicle's front."""
+    """
+    The name of the model's folder and the pool's record of it, a look of a vehicle taking the vehicle's front. The
+    record is found by the folder, as the pool may show a variation made from the model beside it.
+    """
     pool = json.loads(POOL.read_text(encoding='utf-8'))
-    path = source.replace('\\', '/').lower()
+    folder = source.replace('\\', '/').lower().rsplit('/', 1)[0]
     for entry in pool.values():
         for look in [entry, *({**entry, **look} for look in entry.get('looks', []) if 'file' in look)]:
-            if path.endswith(look['file'].lower()):
+            if folder.endswith(look['file'].lower().rsplit('/', 1)[0]):
                 return look['file'].split('/')[-2], look
     return None, None
 
@@ -355,10 +360,15 @@ def belts(entry, links, names):
         mine = [f for f in faces if f[4] * sign > 0]
         points = [((o.matrix_world @ o.data.vertices[i].co).dot(ahead), (o.matrix_world @ o.data.vertices[i].co).z)
                   for o, p, *_ in mine for i in p.vertices]
-        sharp, stays = traced(points, height, level=box.get('level', False))
+        if box.get('convex'):
+            # a track that is only a band round the wheels: its outline is the whole of it, and all of it goes
+            sharp = convex([(round(x, 4), round(z, 4)) for x, z in points])
+        else:
+            sharp, stays = traced(points, height, level=box.get('level', False))
         ring = rounded(sharp, RADIUS * height)
-        belt = [f for f in mine if f[3] < stays(f[2]) and (not inside(ring, Vector(f[2:4]))
-                or distance(ring, Vector(f[2:4])) < NEAR * height or distance(sharp, Vector(f[2:4])) < NEAR * height)]
+        belt = mine if box.get('convex') else [
+            f for f in mine if f[3] < stays(f[2]) and (not inside(ring, Vector(f[2:4]))
+            or distance(ring, Vector(f[2:4])) < NEAR * height or distance(sharp, Vector(f[2:4])) < NEAR * height)]
         spans = [abs((o.matrix_world @ o.data.vertices[i].co).dot(left) - middle) for o, p, *_ in belt for i in p.vertices]
         band(name, frame, ring, (sign * min(spans), sign * max(spans)), links, material, height)
         for o, p, *_ in belt:

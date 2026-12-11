@@ -1571,6 +1571,22 @@
     "armament": "2 cm KwK 30 ili 38, 7,92 mm MG 34",
     "crew": "3"
   },
+  "panzer-ii-luchs": {
+    "name": "Panzer II Luchs",
+    "description": "Nemački izviđački laki tenk sa topom od 2 cm, izrađen u 100 primeraka 1943–1944; nije potvrđen u Jugoslaviji, nego u izviđačkim bataljonima 4. i 9. oklopne divizije, na Istočnom frontu i u Francuskoj 1944.",
+    "group": "tank",
+    "source": "https://en.wikipedia.org/wiki/Luchs_(tank)",
+    "note": "Masa, snaga, brzina, naoružanje i posada iz infoboksa Vikipedije, [Luchs](https://en.wikipedia.org/wiki/Luchs_(tank)); oklop iz [Panzer II](https://en.wikipedia.org/wiki/Panzer_II).",
+    "speedKmh": 60,
+    "massKg": 11800,
+    "powerHp": 180,
+    "armorMm": [
+      30,
+      20
+    ],
+    "armament": "2 cm KwK 38, 7,92 mm MG 34",
+    "crew": "4"
+  },
   "panzer-iii": {
     "name": "Panzer III",
     "description": "Nemački srednji tenk; nemačke oklopne divizije koristile su ga u napadu na Jugoslaviju 1941.",

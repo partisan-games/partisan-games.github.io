@@ -203,11 +203,6 @@ export const texts = {
     outOfFuel: 'Out of fuel, platform missed!',
     lost: 'Lost in space!',
   },
-  spomenici: {
-    // the place a signpost of the museum points to, as the boards of the land are written
-    places: { kosmaj: 'KOSMAJ', 'kosovska-mitrovica': 'KOSOVSKA MITROVICA', podgaric: 'PODGARIĆ', kadinjaca: 'KADINJAČA',
-      'ilirska-bistrica': 'ILIRSKA BISTRICA', entrance: 'ULAZ' },
-  },
   avatar: {
     lava: 'Get out of the lava, you\'re burning!',
     motivation: {
