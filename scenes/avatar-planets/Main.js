@@ -40,7 +40,7 @@ export default class AvatarPlanetsScene extends Scene3D {
 
     const solids = [...this.planets.map(o => o.mesh), this.terrain, moon]
     this.player = lead(this, makeAvatar({ skin: 'DISCO', ...worldQueries(solids) }),
-      { input: { buttonDict: { jump: '' } }, view: { showHealthBar: false, distance: 4, speed: 4 } }).body
+      { input: { buttonDict: { jump: '' } }, view: { distance: 4, speed: 4 } }).body
     this.add(this.stars)
   }
 

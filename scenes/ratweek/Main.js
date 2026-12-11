@@ -20,7 +20,7 @@ import ChaseCamera from '/core3d/actor/ChaseCamera.js'
 import { vehicleTravel } from '/core3d/actor/derived/vehicleTravel.js'
 import Cooldown from '/core/gameplay/Cooldown.js'
 import { requestModels } from '/core3d/assets/models.js'
-import { createLandmark, landmarkModels, loadShotFlash, railwayTurn } from './utils.js'
+import { createLandmark, landmarkModels, railwayTurn } from './utils.js'
 import { createLandPiece, showTracks } from './landscape.js'
 import { trackModel } from '/core3d/actor/buildings/Railway.js'
 import { trees, woodFir } from '/core3d/actor/nature/Tree.js'
@@ -170,8 +170,7 @@ export default class WarplaneScene extends Scene3D {
 
   async prepare(plane) {
     const { models, description, looks, paint } = await import(`/core3d/aircraft/derived/${plane}.js`)
-    const [flashPicture] = await Promise.all([loadShotFlash(), requestModels([...models, ...fighterModels, ...landmarkModels])])
-    this.flashPicture = flashPicture
+    await requestModels([...models, ...fighterModels, ...landmarkModels])
     if (this.ui.ended) return
     const { impactAt } = worldQueries(this.grounds)
     const groundAt = (x, z) => {
@@ -251,7 +250,7 @@ export default class WarplaneScene extends Scene3D {
     }
     while (this.landmarks[0]?.u < near) {
       const thing = this.landmarks.shift()
-      const building = createLandmark(thing, { clock: this.session.clock, targets: this.enemyTargets, flashPicture: this.flashPicture })
+      const building = createLandmark(thing, { clock: this.session.clock, targets: this.enemyTargets })
       const { body, model } = building
       Object.assign(body, { x: thing.x, z: this.travelled - thing.u })
       building.counted = false
@@ -408,14 +407,12 @@ export default class WarplaneScene extends Scene3D {
     if (this.sinceEnd >= endDelay) finish()
   }
 
-  /** Top left, the bomber's health and the score. */
+  /** The bomber's health top right, the score top left. */
   sceneUI() {
     const health = this.player?.health
     return /* html */`
-      <div class="top-left">
-        ${health ? healthBar(health.current / health.maximum) : ''}
-        <div>${text.score}: ${this.score}</div>
-      </div>
+      ${health ? healthBar(health.current / health.maximum, 'top-right') : ''}
+      <div class="top-left">${text.score}: ${this.score}</div>
     `
   }
 

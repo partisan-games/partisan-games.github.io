@@ -44,7 +44,7 @@ import MouseLook from '/core3d/actor/characters/MouseLook.js'
 import TouchLook from '/core3d/actor/characters/TouchLook.js'
 import FirstPersonView from '/core3d/actor/characters/FirstPersonView.js'
 import ParachutistSprite, { parachutistArt, parachuteCollapseArt, parachutistLandingArt } from '/core3d/actor/soldiers/ParachutistSprite.js'
-import CoverSoldierModel, { coverSoldiers, flash, models as coverSoldierModels } from '/core3d/actor/soldiers/CoverSoldierModel.js'
+import CoverSoldierModel, { coverSoldiers, models as coverSoldierModels } from '/core3d/actor/soldiers/CoverSoldierModel.js'
 import { dressesOfRiflemen } from '/core3d/actor/derived/ww2/GermanSoldier.js'
 import Ju52, { models as ju52Models } from '/core3d/actor/aircraft/Ju52.js'
 import Corpses from '/core3d/actor/Corpses.js'
@@ -147,7 +147,7 @@ export default class DrvarScene extends Scene3D {
   }
 
   async init() {
-    const pictures = [parachutistArt.picture, parachuteCollapseArt.picture, parachutistLandingArt.picture, flash.picture]
+    const pictures = [parachutistArt.picture, parachuteCollapseArt.picture, parachutistLandingArt.picture]
     const [textures] = await Promise.all([
       Promise.all(pictures.map(loadPixelArt)).then(loaded => new Map(pictures.map((src, i) => [src, loaded[i]]))),
       // what the Germans on foot bring loads after it (`loadOnFoot`)
@@ -572,7 +572,7 @@ export default class DrvarScene extends Scene3D {
       this.enemies.push(soldier)
       // each with the next of the rifleman's faces, so no two neighbours look alike
       const dress = dressesOfRiflemen[this.landed++ % dressesOfRiflemen.length]
-      const view = new CoverSoldierModel(soldier, { flashPicture: this.textures.get(flash.picture), front: this.player,
+      const view = new CoverSoldierModel(soldier, { front: this.player,
         viewer: this.player, soldier: { ...coverSoldiers.german, dress } })
       this.soldierViews.add(view)
       this.add(soldier, view)

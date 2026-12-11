@@ -187,9 +187,9 @@ export const texts = {
     report: 'Dalmatia, September 1943\n\nItaly has capitulated and the partisans hold Split. Germans advancing from Mostar.\n\nDrive a captured vehicle and warn the comrades in Split.',
     chooseVehicle: 'Choose your vehicle',
     vehicles: { sdkfz222: 'Sd.Kfz. 222', sdkfz231: 'Sd.Kfz. 231', sdkfz233: 'Sd.Kfz. 233', panhard178: 'Panhard 178' },
-    checkpoint: (passed, all) => `Landmark ${passed} of ${all} passed`,
     remaining: time => `Time: ${time}`,
     late: 'Too late: the Germans reached Split before the warning.',
+    destroyed: 'The Germans destroyed the car.',
     victory: 'The staff in Split has the warning in time.',
   },
   'moon-landing': {

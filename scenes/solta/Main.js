@@ -234,14 +234,12 @@ export default class CamacScene extends Scene2D {
     else if (!this.landing && toFinish <= 0) this.finishStage()
   }
 
-  /** The boat's health and the rockets it has left. */
+  /** The boat's health top right and the rockets it has left top left. */
   sceneUI() {
     const { health, rockets } = this.player
     return /* html */`
-      <div class="top-left">
-        ${healthBar(health.current / health.maximum)}
-        <div>${icons.rocket.repeat(rockets)}</div>
-      </div>
+      ${healthBar(health.current / health.maximum, 'top-right')}
+      <div class="top-left">${icons.rocket.repeat(rockets)}</div>
     `
   }
 

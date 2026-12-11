@@ -6,31 +6,27 @@ import { loadedModel } from '/core3d/assets/models.js'
 import { Ammo, createRigidBody } from '/core3d/physics/index.js'
 
 /** The seconds the courier has from the start to the staff. */
-export const timeLimit = 180
+export const timeLimit = 480
 /** How near the car must pass a landmark, in metres along the ground. */
 export const passDistance = 7
 
 /**
- * The route over the 257 m map: the start, the landmarks of the karst the courier passes in order (a boulder or a lone
- * tree, not a race flag; owner), the staff house, and the ramps between two landmarks.
+ * The route over the karst, about 2 km (owner): the start, the landmarks the courier passes in order (a boulder or a
+ * lone tree, not a race flag; owner), about a hundred metres apart, the staff house, and the ramps on the road halfway
+ * between two landmarks.
  */
 export const route = {
-  // on level ground, where the car does not roll away before the player drives
-  start: { x: -104, z: -60 },
-  landmarks: [{ x: -40, z: -60, kind: 'rock' }, { x: 30, z: -90, kind: 'lowpoly-dead' }, { x: 90, z: -20, kind: 'rock' },
-    { x: 60, z: 60, kind: 'burnt-oak' }, { x: -10, z: 40, kind: 'rock' }],
-  staff: { x: -80, z: 100 },
-  ramps: [[0, 1], [2, 3]],
-}
-
-/**
- * The ground height at `x, z` of a heightfield made by `getHeightData` and lifted by `lift`, as `createTerrain` places
- * it: one sample a metre, the first row at the far edge (−z).
- */
-export function heightAt({ data, width, depth }, lift, { x, z }) {
-  const column = THREE.MathUtils.clamp(Math.round(x + (width - 1) / 2), 0, width - 1)
-  const row = THREE.MathUtils.clamp(Math.round(z + (depth - 1) / 2), 0, depth - 1)
-  return data[row * width + column] + lift
+  start: { x: 0, z: 0 },
+  landmarks: [
+    { x: 100, z: 15, kind: 'rock' }, { x: 200, z: -45, kind: 'lowpoly-dead' }, { x: 310, z: -20, kind: 'rock' },
+    { x: 400, z: 60, kind: 'burnt-oak' }, { x: 500, z: 45, kind: 'rock' }, { x: 590, z: -35, kind: 'lowpoly-dead' },
+    { x: 700, z: -70, kind: 'rock' }, { x: 800, z: -5, kind: 'burnt-oak' }, { x: 870, z: 90, kind: 'rock' },
+    { x: 970, z: 140, kind: 'lowpoly-dead' }, { x: 1080, z: 105, kind: 'rock' }, { x: 1180, z: 160, kind: 'burnt-oak' },
+    { x: 1260, z: 240, kind: 'rock' }, { x: 1360, z: 215, kind: 'lowpoly-dead' }, { x: 1460, z: 265, kind: 'rock' },
+    { x: 1550, z: 330, kind: 'burnt-oak' },
+  ],
+  staff: { x: 1660, z: 300 },
+  ramps: [[1, 2], [5, 6], [9, 10], [13, 14]],
 }
 
 /** The turn about y that faces from `from` toward `to`, for a model whose front is +z. */
@@ -98,12 +94,11 @@ export function flagAt(ground, place) {
   return flag
 }
 
-/** A ramp halfway between two places, rising toward the second, its low edge in the ground. */
-export function rampBetween(ground, from, to) {
+/** A ramp on the road `at` a place, rising the way the road runs `along`, its low edge in the ground. */
+export function rampOn(ground, { at, along }) {
   const ramp = createTremplin({ color: 0x9a9890 })
-  const middle = { x: (from.x + to.x) / 2, z: (from.z + to.z) / 2 }
-  ramp.position.set(middle.x, ground(middle) - 1.5, middle.z)
-  ramp.quaternion.setFromEuler(new THREE.Euler(-Math.PI / 15, yawToward(from, to), 0, 'YXZ'))
+  ramp.position.set(at.x, ground(at) - 1.5, at.z)
+  ramp.quaternion.setFromEuler(new THREE.Euler(-Math.PI / 15, Math.atan2(along.x, along.z), 0, 'YXZ'))
   return ramp
 }
 

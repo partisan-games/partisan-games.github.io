@@ -9,6 +9,7 @@ Ispravka se javlja tek kad isti snimci na kojima se greška videla pokažu da je
 
 ## Pre pregledača
 
+0. Uzrok se prvo traži u kodu (vlasnik): kako se deo pravi, postavlja i pomera; pregledač dolazi tek kad kod ne odgovori.
 1. Kad se izmena od malopre ne vidi, prvo važi [stara stranica](../../../docs/TESTING.md#granice-provera).
 2. Ono što se dâ izmeriti meri se bez pregledača ([snimci](../../../docs/DOCS.md#rad-agenata)); česte greške modela su u [obradi 3D modela](../../../docs/OBRADA-3D.md#česte-greške-preuzetih-modela).
 3. Pregledač i snimci čekaju vlasnikovu dozvolu i „pokreni” ([browser](../../../docs/DOCS.md#rad-agenata)).

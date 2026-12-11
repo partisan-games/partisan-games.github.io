@@ -8,6 +8,8 @@ import leadCharacter from '/core3d/actor/characters/leadCharacter.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import { Ammo, ammoReady } from '/core3d/physics/index.js'
 import PowerMeter from '/ui/PowerMeter.js'
+import { healthBar, powerBar } from '/ui/components.js'
+import { currentStyleClasses } from '/ui/styles.js'
 import { requestModels } from '/core3d/assets/models.js'
 import InstancedParts from '/core3d/assets/InstancedParts.js'
 import { keys } from '/core/io/keys.js'
@@ -96,20 +98,12 @@ export default class CannonScene extends Scene3D {
     chase.update(0)
     this.add(new GunHit(body, model.mesh))
     this.crew = new Crew(model.mesh)
-    this.crewMeter = chase.view.healthBar
-    this.crewMeter.dataset.cannonMeter = 'health'
-    this.crewMeter.title = 'Crew health'
-    this.crewMeter.setAttribute('aria-label', 'Crew health')
     this.shotSound = new Sound('cannon-shot.mp3', { profile: 'cannon', spatial: { getPosition: () => this.shotPoint } })
     model.sounds.push(this.shotSound)
     model.audioScene?.output.preload('rafal.mp3')
     model.audioScene?.output.preload('rifle.mp3')
     model.audioScene?.output.preload('rifle-burst.mp3')
     this.power = new PowerMeter({ min: 10, max: 25, chargePerSecond: 12 })
-    this.power.element.dataset.cannonMeter = 'power'
-    this.power.element.setAttribute('aria-label', 'Shot power')
-    this.power.element.title = 'Shot power'
-    this.session.scope.add(() => this.power.end())
     this.surrender = new SurrenderChoice(this)
 
     this.physics = new PhysicsWorld({ scene: this.scene })
@@ -260,7 +254,6 @@ export default class CannonScene extends Scene3D {
         const damage = Math.min(member.health.current, gunner.damage)
         this.crew.hit(member, damage, this.scene)
         player.takeHit(damage)
-        this.crewMeter.value = player.health.current
       }
     }
   }
@@ -296,7 +289,7 @@ export default class CannonScene extends Scene3D {
     if (this.input.pressed.pointer || spaceHeld) this.power.charge(dt)
     if (this.spaceHeld && !spaceHeld) this.fire()
     this.spaceHeld = spaceHeld
-    this.crew.update(dt, (this.power.value - this.power.min) / (this.power.max - this.power.min),
+    this.crew.update(dt, this.power.share,
       this.input.pressed.pointer || spaceHeld || this.queuedShot)
     if (this.queuedShot && this.crew.ready) this.fire()
 
@@ -327,5 +320,13 @@ export default class CannonScene extends Scene3D {
 
     // the battle is lost once the last of the crew lies on the ground, so his fall plays out
     if (this.player.dead && this.crew.members.every(member => !member.fallMixer)) this.defeat(text.crewKilled)
+  }
+
+  sceneUI() {
+    const { health } = this.player
+    return /* html */`
+      ${healthBar(health.current / health.maximum, 'top-right')}
+      <div class="top-left ${currentStyleClasses().score}">${powerBar(this.power.share)}</div>
+    `
   }
 }

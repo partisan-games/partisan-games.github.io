@@ -6,10 +6,9 @@ import Tower, { tower } from '/core/gameplay/bodies/buildings/Tower.js'
 import { frontSoldier } from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
 import { hits, toughness } from '/core/gameplay/durability.js'
 import { guns } from '/core3d/actor/derived/ww2Guns.js'
-import CoverSoldierModel, { coverSoldiers, flash } from '/core3d/actor/soldiers/CoverSoldierModel.js'
+import CoverSoldierModel, { coverSoldiers } from '/core3d/actor/soldiers/CoverSoldierModel.js'
 import { meshModel as lowpolyGerman, dressOf as dressLowpolyGerman } from '/core3d/actor/derived/ww2/GermanLowpoly.js'
 import { mountainTroops } from '/core3d/actor/derived/ww2/heerUnits.js'
-import { loadPixelArt } from '/core3d/assets/pixelArt.js'
 import BuildingModel from '/core3d/actor/buildings/BuildingModel.js'
 import { towerLowpolyModel, factoryModel, factoryChimney } from '/core3d/actor/buildings/buildingModels.js'
 import { bridgeModel } from '/core3d/actor/buildings/Railway.js'
@@ -32,9 +31,6 @@ const rifleman = { ...coverSoldiers.german, model: { ...coverSoldiers.german.mod
 /** What the route's landmarks are drawn with, to load before the flight. */
 export const landmarkModels = [factoryModel, towerLowpolyModel, bridgeModel, ...trainModelsOf([...freightEngine, ...wagons]),
   guns['flakvierling-38'].model, rifleman.model, rifleman.weapon, ...Object.values(columnModels)]
-
-/** The picture of a rifleman's shot flashing, to load before the flight. */
-export const loadShotFlash = () => loadPixelArt(flash.picture)
 
 /**
  * What the guns on the ground fire, as a tower's gun does: the Flakvierling's four 20 mm barrels, faster than a
@@ -164,9 +160,9 @@ export const railwayTurn = u => Math.atan2(railwayAt(u - 1) - railwayAt(u + 1), 
 /**
  * The body and model of a landmark of the route: a house is civil, a factory, a bridge and a train are what the
  * bomber is sent for, as a column's trucks and tanks, a station is neither, and a tower, a Flakvierling, a column's
- * armoured car and a German rifleman fire at `targets`. A rifleman's shots flash with `flashPicture`.
+ * armoured car and a German rifleman fire at `targets`.
  */
-export function createLandmark(thing, { clock, targets, flashPicture }) {
+export function createLandmark(thing, { clock, targets }) {
   switch (thing.kind) {
     case 'house': return make(Building, 'civil', createHouse(thing))
     case 'factory': return make(Building, 'factory', loadedModel(factoryModel), { look: { chimney: factoryChimney } })
@@ -196,7 +192,7 @@ export function createLandmark(thing, { clock, targets, flashPicture }) {
       const body = new Tower({ kind: 'rifleman', size: frontSoldier.size, y: frontSoldier.size.height / 2, clock, targets,
         gun: groundFire.rifle, ...toughness('soldier') })
       const model = new CoverSoldierModel(riflemanView(body),
-        { flashPicture, soldier: rifleman, viewer: targets[0], front: { x: thing.x, z: -1e4 } })
+        { soldier: rifleman, viewer: targets[0], front: { x: thing.x, z: -1e4 } })
       return { body, model }
     }
   }

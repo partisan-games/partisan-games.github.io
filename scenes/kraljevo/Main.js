@@ -16,7 +16,8 @@ import EnemyTank from '/core3d/actor/tank/EnemyTank.js'
 import EnemyTankModel from '/core3d/actor/tank/EnemyTankModel.js'
 import { descriptionOf, vehicles } from '/core3d/actor/derived/ww2Vehicles.js'
 import Health from '/core/gameplay/Health.js'
-import { healthBar } from '/ui/components.js'
+import { healthBar, powerBar } from '/ui/components.js'
+import { currentStyleClasses } from '/ui/styles.js'
 import { baseControls } from '/ui/Controls.js'
 import { BigSmoke, Fire } from '/core3d/Particles.js'
 import { gunModels, kraljevo, layKraljevo, lines, shotCover, townTaken } from './kraljevo.js'
@@ -282,7 +283,12 @@ export default class Tank3DScene extends Scene3D {
   }
 
   sceneUI() {
-    return this.ui.scoreUI('Comrades', this.comrades.filter(comrade => !comrade.dead).length) +
-      healthBar(this.armor.current / this.armor.maximum, 'top-right')
+    return /* html */`
+      ${healthBar(this.armor.current / this.armor.maximum, 'top-right')}
+      <div class="top-left ${currentStyleClasses().score}">
+        ${powerBar(this.tankGun.powerShare)}
+        <div>Comrades: ${this.comrades.filter(comrade => !comrade.dead).length}</div>
+      </div>
+    `
   }
 }

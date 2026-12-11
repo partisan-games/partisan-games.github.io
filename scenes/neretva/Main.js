@@ -15,6 +15,7 @@ import AirAttack from './AirAttack.js'
 import Battlefield from './Battlefield.js'
 import BridgeCrossing from './BridgeCrossing.js'
 import { texts } from '/scenes/texts.js'
+import { currentStyleClasses } from '/ui/styles.js'
 
 const text = texts.neretva
 
@@ -258,8 +259,10 @@ export default class NeretvaScene extends Scene2D {
     const energija = Math.round(this.energija)
 
     return /* html */`
-    ${this.ui.scoreUI('Score', this.pogoci, 'Evacuation in', Math.ceil(this.preostaloVreme))}
     <progress class="progress top-right" value="${energija}" max='100'></progress>
+    <div class="top-left ${currentStyleClasses().score}">
+      <div>Score: ${this.pogoci}<br><small>Evacuation in: ${Math.ceil(this.preostaloVreme)}</small></div>
+    </div>
     `
   }
 }

@@ -2,6 +2,7 @@ import { description as rifleman, models as riflemanModels, meshModel as riflema
 import uniformDress from '/core3d/actor/characters/uniformDress.js'
 import soldierDress from '/core3d/actor/characters/soldierDress.js'
 import { jaegerTroops } from './heerUnits.js'
+import { withGrenades } from '/core3d/actor/characters/armedWith.js'
 
 /**
  * A simple German rifleman of some seven hundred triangles, his helmet, belt and gas-mask can on him, rigged in
@@ -53,3 +54,6 @@ export const youngSnowDress = soldierDress(youngFaces.snow)()
 
 /** How it looks, sounds and acts, for a character made of a body and its model. */
 export const description = { ...rifleman, model: meshModel, dress }
+
+/** The same rifleman with stick grenades, as the German rifleman's grenadier. */
+export const grenadier = withGrenades(description, 'stick')

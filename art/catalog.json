@@ -4263,13 +4263,6 @@
        ]
       },
       {
-       "name": "wiki-smooth-terrain",
-       "files": [
-        ["model.glb",0.0]
-       ],
-       "folders": []
-      },
-      {
        "name": "yu-crop-light-terrain",
        "files": [
         ["model.glb",0.0]
@@ -5015,14 +5008,13 @@
         {
          "name": "sdkfz-222",
          "files": [
-          ["model.glb",0.1]
+          ["model.glb",0.4]
          ],
          "folders": [
           {
            "name": "art-source",
            "files": [
-            ["marked.glb",0.2],
-            ["model.glb",0.2]
+            ["marked.glb",0.2]
            ],
            "folders": []
           }
@@ -5031,14 +5023,7 @@
         {
          "name": "sdkfz-222-2",
          "files": [
-          ["model.glb",0.5]
-         ],
-         "folders": []
-        },
-        {
-         "name": "sdkfz-222-3",
-         "files": [
-          ["model.glb",0.1]
+          ["model.glb",0.4]
          ],
          "folders": []
         },

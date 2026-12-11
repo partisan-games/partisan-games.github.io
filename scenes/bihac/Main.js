@@ -140,7 +140,7 @@ export default class LiberatedCityScene extends Scene3D {
     const world = worldQueries(this.solids)
     // the fighter starts in the first corridor, facing the middle of the city
     this.fighter = leadCharacter(this, resistanceFighter, { ...maze.tilePosition(1, 1), ...world,
-      input: { buttonDict: { attack: icons.shoot } }, view: { showHealthBar: false, distance: 1.5 } }).body
+      input: { buttonDict: { attack: icons.shoot } }, view: { distance: 1.5 } }).body
     this.fighter.face({ x: 0, z: 0 })
 
     this.errands = new Errands()

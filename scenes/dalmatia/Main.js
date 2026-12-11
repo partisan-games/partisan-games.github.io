@@ -2,29 +2,47 @@ import * as THREE from 'three'
 import Scene3D from '/core/Scene3D.js'
 import { createSun } from '/core3d/light.js'
 import PhysicsWorld from '/core3d/physics/PhysicsWorld.js'
-import { getHeightData } from '/core3d/terrain/heightmap.js'
-import { ammoReady, createTerrain } from '/core3d/physics/index.js'
-import { heightColors } from '/core3d/ground.js'
-import { loadModel } from '/core3d/loaders.js'
-import { createSphere } from '/core3d/geometry/index.js'
+import { ammoReady, createTerrainBodyFromData } from '/core3d/physics/index.js'
+import limitVisibility from '/core3d/visibility.js'
 import TownHouse, { modelOf as houseModel } from '/core3d/actor/buildings/TownHouse.js'
 import ArmoredCar, { modelsOf } from './ArmoredCar.js'
 import customStartScreen, { vehicleChoices } from './startScreen.js'
 import { requestModels } from '/core3d/assets/models.js'
 import { keys } from '/core/io/keys.js'
 import { baseControls } from '/ui/Controls.js'
+import { healthBar } from '/ui/components.js'
+import Health from '/core/gameplay/Health.js'
+import { hits, toughness } from '/core/gameplay/durability.js'
+import makeBomber from '/core3d/actor/soldiers/Bomber.js'
 import { uiTexts } from '/ui/texts.js'
 import { currentStyleClasses } from '/ui/styles.js'
 import { texts } from '/scenes/texts.js'
-import { Course, route, timeLimit, heightAt, yawToward, flagAt, boulderAt, treeAt, landmarkModels, rampBetween } from './route.js'
+import { Course, route, timeLimit, yawToward, flagAt, boulderAt, treeAt, landmarkModels, rampOn } from './route.js'
+import { midway, roadCurve, roadMesh } from './road.js'
+import { dryStoneWalls, groundColour, groveModels, groves, meadows, vegetation, wallLines } from './nature.js'
+import { carvedGround, farMountains, tileHeights, tileMesh, tiles, tilesAlong } from './terrain.js'
+import { stoneWallMaterial } from '/core3d/geometry/stoneWall.js'
+import { ambushPlaces, ambushes, barricadeAt, bomber, models as enemyModels } from './enemies.js'
+import { layWarTraces, models as warModels } from './warTraces.js'
+import Convoy, { models as convoyModels } from './convoy.js'
 
 const text = texts.dalmatia
 // the stone house of the staff, a Dalmatian one
 const staffHouse = 'rock-house'
-// the Dalmatian karst, from the low ground up: scrub in the hollows, then grey limestone, paler on the heights
-const karstColors = [0x66704c, 0x7d7f72, 0x9a9890, 0xbab8b0]
-
-const { randFloatSpread } = THREE.MathUtils
+// a clear September day over the karst, as on the owner's photo; a light blue haze far off still hides where the land
+// along the road ends
+const haze = { metres: 150, clear: 95, color: 0xbcd4e6 }
+// the field walls stand as high as on the photo; the Germans crouch behind lower ones and fire over them
+const fieldWall = 1.2
+// where the sun stands from the car, so that its light and shadows go along
+const sunAside = new THREE.Vector3(15, 50, 50)
+/**
+ * The Germans throw stick grenades at the car, whose burst within `blast` metres of its middle takes a grenade's
+ * damage from its armour; rifle fire would do nothing to it (owner). A man the car drives over at `runOver.speed` km/h
+ * or faster, nearer than `runOver.near` metres to its middle, dies. The car has no gun to fire, as fighting does not
+ * fit the drive (owner).
+ */
+const fight = { blast: 3, runOver: { near: 2, speed: 5 }, coverHeight: .8 }
 
 export default class DriveToSplitScene extends Scene3D {
   constructor() {
@@ -35,26 +53,42 @@ export default class DriveToSplitScene extends Scene3D {
   }
 
   async init() {
-    await Promise.all([requestModels([houseModel(staffHouse), ...landmarkModels]), ammoReady])
+    await Promise.all([requestModels([houseModel(staffHouse), ...landmarkModels, ...enemyModels, ...groveModels, ...warModels, ...convoyModels]), ammoReady])
+    if (this.ui.ended) return
     this.physics = new PhysicsWorld({ scene: this.scene })
     this.session.scope.add(() => this.physics.dispose())
 
-    this.addMesh(createSun({ planetColor: 0xB0E0E6 }))
+    this.sun = createSun({ planetColor: 0xB0E0E6 })
+    this.addMesh(this.sun)
+    this.backgroundColor = haze.color
+    limitVisibility({ scene: this.scene, camera: this.camera, ...haze })
+    // just inside what the camera draws
+    this.mountains = farMountains({ radius: haze.metres - 10, haze: haze.color })
+    this.addMesh(this.mountains)
 
-    const { data, width, depth } = await getHeightData('/assets/images/heightmaps/wiki-smooth.png', 5)
-    const terrain = await createTerrain({ data, width, depth, minHeight: -2, maxHeight: 16, own: this.physics.own })
-    // drawn from its simplified model, at most 30 cm off the smoothed heightfield the wheels roll on
-    const drawn = await loadModel({ file: 'nature/wiki-smooth-terrain/model.glb', scale: 1, castShadow: false })
-    terrain.geometry.dispose()
-    terrain.geometry = drawn.getObjectByProperty('isMesh', true).geometry
-    // over the heights the drawn ground spans once lowered, from about −7 to 5 m
-    await heightColors({ geometry: terrain.geometry, minY: -7, maxY: 5, terrainColors: karstColors })
-    this.physics.add(terrain)
-
-    // createTerrain lowers the field by its middle height
-    const ground = place => heightAt({ data, width, depth }, -7, place)
     const { start, landmarks, staff, ramps } = route
-    for (const [from, to] of ramps) this.physics.add(rampBetween(ground, landmarks[from], landmarks[to]), 0)
+    const curve = roadCurve(route)
+    const { height: groundAt, roadDistance } = carvedGround(curve)
+    this.groundAt = groundAt
+    const ground = place => groundAt(place.x, place.z)
+    const squares = tilesAlong(curve).map(centre => ({ centre, heights: tileHeights(groundAt, centre) }))
+    const low = Math.min(...squares.map(({ heights }) => heights.min))
+    const high = Math.max(...squares.map(({ heights }) => heights.max))
+    this.lowest = low
+    const colourAt = (y, colour) => groundColour((y - low) / (high - low), colour)
+    for (const { centre, heights } of squares) {
+      const { data, width, depth, min, max } = heights
+      // a level square still needs some height for its body
+      const middle = (min + max + .1) / 2
+      const square = tileMesh(heights, groundAt, centre, middle, colourAt)
+      square.userData.body = createTerrainBodyFromData({ data, width, depth, mapWidth: width - 1, mapDepth: depth - 1,
+        minHeight: min, maxHeight: max + .1, x: centre.x, z: centre.z, own: this.physics.own })
+      this.physics.add(square)
+    }
+    this.addMesh(roadMesh(curve, groundAt))
+    // the start is the road's first point, each landmark the next
+    const rampPlaces = ramps.map(([from, to]) => midway(curve, from + 1, to + 1))
+    for (const place of rampPlaces) this.physics.add(rampOn(ground, place), 0)
     // the boulders stop the car; it drives past a tree
     for (const place of landmarks)
       if (place.kind === 'rock') boulderAt(this.physics, ground, place)
@@ -67,14 +101,62 @@ export default class DriveToSplitScene extends Scene3D {
     this.addMesh(house)
     this.course = new Course()
 
-    for (let i = 0; i < 5; i++) {
-      const ball = createSphere({ color: 0xfffacd })
-      ball.position.set(randFloatSpread(40), 0, randFloatSpread(40))
-      this.physics.add(ball, 800)
-    }
+    // the soldiers look toward the car, which waits here until it is chosen
+    this.startAt = new THREE.Vector3(start.x, ground(start), start.z)
+    const along = curve.getTangent(0)
+    this.startFacing = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.atan2(along.x, along.z))
+    // while the car is chosen: from behind and above the start, down the road into the valley
+    const ahead = curve.getPointAt(60 / curve.getLength())
+    this.camera.position.set(start.x - along.x * 14, ground(start) + 7, start.z - along.z * 14)
+    this.camera.lookAt(ahead.x, groundAt(ahead.x, ahead.z) + 2, ahead.z)
 
-    this.startAt = new THREE.Vector3(start.x, ground(start) + 2, start.z)
-    this.startFacing = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), yawToward(start, landmarks[0]))
+    const posts = ambushes.flatMap(ambush => ambushPlaces(curve, ambush))
+    for (const { at, barricade } of ambushes) if (barricade) barricadeAt(this.physics, curve, at - barricade, groundAt)
+    this.ambush(posts, groundAt)
+    this.convoy = new Convoy({ curve, groundAt, physics: this.physics })
+    this.session.scope.add(() => this.convoy.end())
+
+    // the war's traces, walls and growth keep off the landmarks, the ramps, the start, the staff house and the Germans'
+    // posts, walls and growth off the traces too, growth off the road
+    const kept = [...landmarks.map(({ x, z }) => [x, z, 9]), ...rampPlaces.map(({ at }) => [at.x, at.z, 10]),
+      [start.x, start.z, 12], [behind.x, behind.z, 16], ...posts.map(({ x, z }) => [x, z, 5])]
+    const war = layWarTraces({ curve, groundAt, physics: this.physics, clear: kept })
+    kept.push(...war.taken)
+    this.addMesh(...war.patches)
+    this.session.scope.add(() => war.wrecks.forEach(wreck => wreck.end()))
+    const { lines, pens } = wallLines({ curve, clear: kept, roadDistance })
+    const material = stoneWallMaterial(), walls = { groundAt, physics: this.physics, material, size: tiles.size }
+    this.addMesh(...dryStoneWalls({ lines, height: fieldWall, ...walls }),
+      ...dryStoneWalls({ lines: posts.map(({ wall }) => wall), height: fight.coverHeight, ...walls }))
+    this.addMesh(meadows({ pens, groundAt }), groves({ pens, lines, groundAt, clear: kept, roadDistance }))
+    this.addMesh(...vegetation({ curve, groundAt, roadDistance, clear: kept,
+      heightAt: (x, z) => (groundAt(x, z) - low) / (high - low) }))
+
+  }
+
+  /**
+   * The Germans at their `posts` along the road, each crouched behind his wall facing it, who rise and throw a stick
+   * grenade where the car will be once it comes within a throw; the car is their target once it is chosen.
+   */
+  ambush(posts, groundAt) {
+    const scene = this
+    const car = { get x() {
+      return scene.vehicle?.mesh.position.x ?? 0
+    }, get z() {
+      return scene.vehicle?.mesh.position.z ?? 0
+    }, get alive() {
+      return Boolean(scene.vehicle) && scene.armor.alive
+    } }
+    const onBurst = point => {
+      if (car.alive && Math.hypot(car.x - point.x, car.z - point.z) <= fight.blast) this.armor.damage(hits.grenade.damage)
+    }
+    this.enemies = posts.map(({ x, z, front }) => {
+      const { body, controller, parts } = makeBomber(bomber, { x, z, groundAt, targets: [car], onBurst, landOn: groundAt })
+      body.face(front)
+      this.controllers.push(controller)
+      this.add(body, ...parts)
+      return body
+    })
   }
 
   handleClick(e) {
@@ -85,23 +167,50 @@ export default class DriveToSplitScene extends Scene3D {
   async prepare(choice) {
     await requestModels(modelsOf(choice))
     if (this.ui.ended) return
-    this.vehicle = new ArmoredCar({ id: choice, camera: this.camera, world: this.physics, pos: this.startAt,
-      quaternion: this.startFacing })
+    this.vehicle = new ArmoredCar({ id: choice, camera: this.camera, world: this.physics, at: this.startAt,
+      quaternion: this.startFacing, groundAt: this.groundAt })
     this.audioPlayer = () => this.vehicle
     this.add(this.vehicle)
     this.addMesh(...this.vehicle.wheelMeshes)
+
+    this.armor = new Health({ maximum: toughness('armoredCar').health })
+    // the car's body meets nothing but what stands up from the ground, as its wheels are rays
+    this.carVelocity = new THREE.Vector3()
+    const watch = () => this.physics.contacts.once(this.vehicle.body, (point, other) => {
+      this.armor.damage(this.convoy.hit(other, this.carVelocity))
+      watch()
+    })
+    watch()
+  }
+
+  /** A German the car drives over dies. */
+  runOver() {
+    const { position } = this.vehicle.mesh
+    if (Math.abs(this.vehicle.speed) < fight.runOver.speed) return
+    for (const enemy of this.enemies)
+      if (enemy.alive && Math.hypot(enemy.x - position.x, enemy.z - position.z) < fight.runOver.near)
+        enemy.takeHit(enemy.health.current)
   }
 
   update(dt, t) {
     super.update(dt, t)
+    if (this.vehicle) {
+      const velocity = this.vehicle.body.getLinearVelocity()
+      this.carVelocity.set(velocity.x(), 0, velocity.z())
+      this.convoy.drive(dt, this.vehicle.mesh.position)
+    }
     this.physics?.update(dt)
+    if (this.mountains) this.camera.getWorldPosition(this.mountains.position)
     if (!this.vehicle) return
 
-    if (this.vehicle.isFlipped) this.defeat()
+    const { position } = this.vehicle.mesh
+    this.sun.position.copy(position).add(sunAside)
+    this.runOver()
+    // off the edge of the land along the road
+    if (this.vehicle.isFlipped || position.y < this.lowest - 20) this.defeat()
+    if (!this.armor.alive) this.lose(text.destroyed)
     if (this.timeLeft <= 0) this.defeat(text.late)
-    if (!this.course.reach(this.vehicle.mesh.position)) return
-    if (this.course.done) this.victory(text.victory)
-    else this.ui.showMessage(text.checkpoint(this.course.passed, route.landmarks.length))
+    if (this.course.reach(this.vehicle.mesh.position) && this.course.done) this.victory(text.victory)
   }
 
   get timeLeft() {
@@ -112,6 +221,7 @@ export default class DriveToSplitScene extends Scene3D {
     const remaining = Math.max(0, Math.ceil(this.timeLeft))
     const time = `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, '0')}`
     return /* html */`
+      ${this.armor ? healthBar(this.armor.current / this.armor.maximum, 'top-right') : ''}
       <div class="top-left ${currentStyleClasses().score}">${text.remaining(time)}</div>
     `
   }

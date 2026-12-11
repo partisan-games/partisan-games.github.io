@@ -565,19 +565,6 @@ progress.potisak::-moz-progress-bar {
   background-color: var(--olive);
 }
 
-progress[data-cannon-meter] {
-  left: var(--spacing);
-  right: auto;
-  width: min(220px, 40vw);
-  min-width: 0;
-}
-
-/* a second bar in a corner, as the power under the health */
-progress[data-cannon-meter="power"],
-.top-right[data-row="second"] {
-  top: calc(var(--spacing) + 32px);
-}
-
 /* BOJE */
 
 .red {

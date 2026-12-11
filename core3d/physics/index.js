@@ -155,10 +155,15 @@ export async function createTerrain({ data, width, depth, minHeight = 0, maxHeig
   return mesh
 }
 
-export function createTerrainBodyFromData({ data, width, depth, mapWidth, mapDepth, minHeight, maxHeight }) {
-  const shape = createTerrainShape({ data, width, depth, mapWidth, mapDepth, minHeight, maxHeight })
-  const position = new THREE.Vector3(0, (maxHeight + minHeight) / 2, 0)
-  return createRigidBody({ mesh: { position }, mass: 0, shape })
+/**
+ * A fixed body of the heights `data`, `width` by `depth` samples over `mapWidth` by `mapDepth` metres, its middle at
+ * `x, z`, so that a land laid in squares puts each in its place.
+ */
+export function createTerrainBodyFromData({ data, width, depth, mapWidth, mapDepth, minHeight, maxHeight, x = 0, z = 0,
+  own = unowned }) {
+  const shape = createTerrainShape({ data, width, depth, mapWidth, mapDepth, minHeight, maxHeight, own })
+  const position = new THREE.Vector3(x, (maxHeight + minHeight) / 2, z)
+  return createRigidBody({ own, mesh: { position }, mass: 0, shape })
 }
 
 export function updateMeshTransform(mesh, transform) {

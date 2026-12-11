@@ -1231,3 +1231,21 @@ test('only an explicitly allowed nonspatial UI or ambience sound may play in the
   session.setState('paused')
   assert.equal(cue.paused, true)
 })
+
+test('a looping sound plays at its pitch, set before it binds or while it plays, over its own variation', async t => {
+  const { engine } = fixture()
+  t.after(() => engine.dispose())
+  const { default: SoundSource } = await import('/core/io/audio/SoundSource.js')
+  const scene = new SceneAudio({ engine })
+  const engineSound = new SoundSource('engine.ogg', { loop: true })
+  engineSound.pitch = 1.5
+  await scene.unlock()
+  scene.sync([{ sounds: [engineSound] }], 'running')
+  engineSound.setPlaying(true)
+  const voice = engineSound.playback.audio
+  await voice.play()
+  assert.equal(voice.playbackRate, voice.variationRate * 1.5)
+  engineSound.pitch = .8
+  assert.equal(voice.playbackRate, voice.variationRate * .8)
+  scene.end()
+})

@@ -9,6 +9,7 @@ import leadCharacter from '/core3d/actor/characters/leadCharacter.js'
 import worldQueries from '/core3d/actor/characters/worldQueries.js'
 import { icons } from '/core/io/icons.js'
 import { thirdPersonControls } from '/ui/Controls.js'
+import { healthBar } from '/ui/components.js'
 import { requestModels } from '/core3d/assets/models.js'
 import { spomenici } from '/core3d/actor/buildings/Spomenik.js'
 import { texts } from '/scenes/texts.js'
@@ -69,8 +70,8 @@ export default class SpomeniciScene extends Scene3D {
     const groundAt = (x, z, y) => world.groundAt(x, z, y) + .7
     this.addMesh(...solids)
     // born on the ground, as the body looks for it down from where it stands
-    leadCharacter(this, partisan, { x, z: z + 2, y: groundAt(x, z + 2), ...world, groundAt,
-      input: { buttonDict: { attack: icons.shoot, jump: '' } }, view: { height: 1.6 } })
+    this.player = leadCharacter(this, partisan, { x, z: z + 2, y: groundAt(x, z + 2), ...world, groundAt,
+      input: { buttonDict: { attack: icons.shoot, jump: '' } }, view: { height: 1.6 } }).body
   }
 
   update(delta, time) {
@@ -79,5 +80,10 @@ export default class SpomeniciScene extends Scene3D {
 
     wave({ geometry: this.redCanvas.geometry, time: time * 2, amplitude: 2.5, frequency: 2 })
     wave({ geometry: this.yuCanvas.geometry, time: time * 2, amplitude: 2.5, frequency: 2 })
+  }
+
+  sceneUI() {
+    const { health } = this.player
+    return healthBar(health.current / health.maximum, 'top-right')
   }
 }

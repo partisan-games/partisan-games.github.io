@@ -1,26 +1,12 @@
 import ChaseCamera from '/core3d/actor/ChaseCamera.js'
-import { currentStyleClasses, onStyleChange } from '/ui/styles.js'
 
-/** The player's HUD and camera read gameplay state; they do not drive movement or own health. */
+/** The player's camera, reading gameplay state; the game draws the player's health in its own corner. */
 export default class PlayerView {
-  constructor({ mesh, height, health, camera, showHealthBar }) {
-    this.health = health
+  constructor({ mesh, height, camera }) {
     if (camera) {
       this.alignCamera = true
       this.chaseCamera = new ChaseCamera({ camera, mesh, height })
     }
-    if (showHealthBar) {
-      this.healthBar = document.createElement('progress')
-      this.healthBar.max = health.maximum
-      this.restyle()
-      this.stopRestyling = onStyleChange(this.restyle)
-      this.updateHealthBar()
-      document.body.appendChild(this.healthBar)
-    }
-  }
-
-  updateHealthBar() {
-    if (this.healthBar) this.healthBar.value = this.health.current
   }
 
   update(dt, state) {
@@ -29,15 +15,5 @@ export default class PlayerView {
       this.alignCamera = false
     }
     this.chaseCamera?.update(dt, state)
-    this.updateHealthBar()
-  }
-
-  restyle = () => {
-    this.healthBar.className = `progress top-right ${currentStyleClasses().healthBar}`
-  }
-
-  end() {
-    this.stopRestyling?.()
-    this.healthBar?.remove()
   }
 }

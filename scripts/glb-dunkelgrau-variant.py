@@ -5,7 +5,7 @@ darker. The tone is that of the Panhard's, RAL 7021 a little lighter from afar; 
 another, as the tyres in the wheels' picture. Each picture gets PALETTE colours without dithering and is stored as
 lossless WebP. The GLB is a copy of the model with only its pictures changed; its markings are add-ons.
 
-python -B scripts/glb-dunkelgrau-variant.py sdkfz-231|sdkfz-222
+python -B scripts/glb-dunkelgrau-variant.py sdkfz-231
 """
 import importlib.util
 import io
@@ -28,18 +28,12 @@ LOOK = 'Pixel art'
 # how much of the fine detail stays, its reach in pixels, and the lightness under which an opening darkens, to how dark
 DETAIL, REACH, DARK, DARKEST = .7, 3, (8, 35), .55
 # each model: its folder, and per material its tone and, for a part of its picture, its place and tone: a box
-# (u0, v0, u1, v1), or a ring ('ring', u, v, inner, outer) with its radii in the picture's width
+# (u0, v0, u1, v1)
 SUBJECTS = {'sdkfz-231': ('vehicle/armored-car/sdkfz-231', {
     'bodybase.mtl.001': (DUNKELGRAU, []),
     'detail4all_wheels01.mtl.001': (DUNKELGRAU, []),
     # the treads in the left of the wheels' picture, the hubs in the paint
     'wheell1all_wheels01.mtl.001': (DUNKELGRAU, [((0, 0, .56, 1), RUBBER)]),
-}), 'sdkfz-222': ('vehicle/armored-car/sdkfz-222', {
-    'Body1Mtl': (DUNKELGRAU, []),
-    # its tyres share the wheels' picture: the tread in its left and the spare's in the strip beside it, and the
-    # sidewalls the ring of the wheel's disc out of its rim, two thirds of its radius, as glb-wheels cut them
-    'Wheels1Mtl': (DUNKELGRAU, [((0, 0, .4, 1), RUBBER), ((.4, .23, .5, 1), RUBBER),
-                                (('ring', .743, .721, .163, .26), RUBBER)]),
 })}
 
 
@@ -53,15 +47,8 @@ def redrawn(data, tone, parts):
     shade = np.clip((ndimage.gaussian_filter(lightness, 2) - DARK[0]) / (DARK[1] - DARK[0]), DARKEST, 1)
     tones = np.broadcast_to(np.array(tone, float), lightness.shape + (3,)).copy()
     height, width = lightness.shape
-    v, u = np.mgrid[:height, :width] / np.array([height, width])[:, None, None]
-    for place, own in parts:
-        if place[0] == 'ring':
-            _, cu, cv, inner, outer = place
-            distance = np.hypot((u - cu) * width, (v - cv) * height) / width
-            tones[(distance >= inner) & (distance <= outer)] = own
-        else:
-            u0, v0, u1, v1 = place
-            tones[int(v0 * height):int(v1 * height), int(u0 * width):int(u1 * width)] = own
+    for (u0, v0, u1, v1), own in parts:
+        tones[int(v0 * height):int(v1 * height), int(u0 * width):int(u1 * width)] = own
     out = Image.fromarray(np.clip(tones * shade[..., None] + DETAIL * detail[..., None], 0, 255).round().astype(np.uint8))
     out = out.quantize(PALETTE, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert('RGB')
     if alpha is not None:

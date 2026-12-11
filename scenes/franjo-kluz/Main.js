@@ -521,12 +521,12 @@ export default class FranjoKluzScene extends Scene2D {
     })
   }
 
-  /** The plane's health, then rounds above bombs, as similar games show them, top left as in Vis. */
+  /** The plane's health top right, as a player's always is; rounds above bombs top left. */
   sceneUI() {
     const { bombs, ammo, health } = this.player
     return /* html */`
+      ${healthBar(health.current / health.maximum, 'top-right')}
       <div class="top-left">
-        ${healthBar(health.current / health.maximum)}
         <div>
           <img src="${assets.images}${iconImages.ammunition}" alt="Rounds" width="32" height="8"> ${ammo}
           <br>${icons.bomb.repeat(bombs)}

@@ -22,3 +22,10 @@ test('a terrain built again with the same heights reuses their copy in the Ammo 
   terrain(heights.map(height => height + .5))
   assert.equal(malloc.mock.callCount(), 2, 'other heights get their own copy')
 })
+
+test('a terrain body stands with its middle where it is put, so that squares of land lie side by side', () => {
+  const body = createTerrainBodyFromData({ data: Array(16).fill(2), width: 4, depth: 4, mapWidth: 30, mapDepth: 30,
+    minHeight: 0, maxHeight: 4, x: 128, z: -64 })
+  const origin = body.getWorldTransform().getOrigin()
+  assert.deepEqual([origin.x(), origin.y(), origin.z()], [128, 2, -64])
+})

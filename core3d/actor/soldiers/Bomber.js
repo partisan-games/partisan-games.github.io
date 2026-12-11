@@ -9,7 +9,7 @@ import { grenadier as germanGrenadier } from '/core3d/actor/derived/ww2/GermanSo
 import { description as chetnik } from '/core3d/actor/derived/ww2/Chetnik.js'
 
 /** The clips of a bomber: he waits crouched, stands and throws, flinches and falls. */
-const clips = ['idle', 'crouch', 'throw', 'hit', 'dead']
+export const clips = ['idle', 'crouch', 'throw', 'hit', 'dead']
 
 /** The bombers: the German rifleman with his stick grenades, and the Chetnik with spoon grenades. */
 export const bombers = {

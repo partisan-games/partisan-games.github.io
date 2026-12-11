@@ -531,7 +531,7 @@
     "kind": "armoredCar",
     "paint": "dunkelgrau",
     "shell": "cannon20",
-    "file": "vehicle/armored-car/sdkfz-222/german-dunkelgrau.glb",
+    "file": "vehicle/armored-car/sdkfz-222/model.glb",
     "size": 2.17,
     "noseDeg": 90,
     "muzzle": [-0.004, 1.922, -1.39]
@@ -546,17 +546,6 @@
     "size": 3.11,
     "noseDeg": 90,
     "muzzle": [-0.03, 1.725, -1.655]
-  },
-  "sdkfz-222-3": {
-    "name": "Sd.Kfz. 222 (3)",
-    "physicalModel": "sdkfz-222",
-    "kind": "armoredCar",
-    "paint": "dunkelgrau",
-    "shell": "cannon20",
-    "file": "vehicle/armored-car/sdkfz-222-3/model.glb",
-    "size": 2.38,
-    "noseDeg": 180,
-    "muzzle": [0.047, 1.583, -1.515]
   },
   "sdkfz-231": {
     "name": "Sd.Kfz. 231",

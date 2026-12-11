@@ -66,6 +66,12 @@ export default class TankGun {
     return end
   }
 
+  /** How much of its range the held trigger has charged, from 0 to 1, as the player's power bar shows it. */
+  get powerShare() {
+    const [min, max] = tankGun.range
+    return (this.power - min) / (max - min)
+  }
+
   /** The point the barrel is laid on at the charged `range`, which a view turns the turret and gun toward. */
   aimPoint(range = this.power) {
     const { muzzle, way } = this.line

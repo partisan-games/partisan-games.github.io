@@ -18,6 +18,7 @@ export default class SoundEmitter {
     this.beforeStart = Boolean(options.beforeStart)
     this.loop = loop
     this.level = volume
+    this.tone = 1
     this.active = null
     this.playing = false
     this.playId = 0
@@ -33,6 +34,15 @@ export default class SoundEmitter {
   set volume(value) {
     this.level = value
     if (this.persistent && this.audio && !this.audio.disposed) this.audio.volume = value
+  }
+
+  /** How much faster, and so higher, than its recording a loop or stream plays, as an engine at its revs. */
+  get pitch() {
+    return this.tone
+  }
+  set pitch(value) {
+    this.tone = value
+    if (this.persistent && this.audio && !this.audio.disposed) this.audio.playbackRate = this.audio.variationRate * value
   }
 
   track(voice) {
@@ -70,6 +80,7 @@ export default class SoundEmitter {
       this.track(this.session.createPlayback(this.file, this.options))
     const voice = this.audio, playId = ++this.playId
     voice.volume = this.level
+    voice.playbackRate = voice.variationRate * this.tone
     voice.play().catch(() => {
       if (this.playId !== playId) return
       this.failed = true

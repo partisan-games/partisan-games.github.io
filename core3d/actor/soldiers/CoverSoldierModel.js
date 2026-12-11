@@ -3,8 +3,7 @@ import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js'
 import Animator from '/core3d/actor/Animator.js'
 import { loadedModel } from '/core3d/assets/models.js'
 import optimizeGeometry from '/core3d/assets/optimizeGeometry.js'
-import { billboard, showFrame } from '/core3d/assets/pixelArt.js'
-import spriteArt from '/core/actor/spriteArt.js'
+import BarrelFlash, { barrelFlashes } from '/core3d/actor/BarrelFlash.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import { audioPoint } from '/core/io/audio/audio3d.js'
 import { dress as dressGerman, meshModel as germanModel } from '/core3d/actor/derived/ww2/GermanSoldier.js'
@@ -42,10 +41,6 @@ export const modelsOf = soldier => [soldier.model, soldier.weapon]
 /** What to load for the German, whom a view shows unless told otherwise. */
 export const models = modelsOf(coverSoldiers.german)
 
-/** The flash of a shot, drawn for the 2D games: one of its frames shows `flash.seconds` at the muzzle, `flash.size` metres across. */
-const flashArt = spriteArt['muzzle-flash']
-export const flash = { picture: flashArt.src, size: .45, seconds: flashArt.clips.fire.seconds / flashArt.columns }
-
 /** Seconds one clip blends into the next, and that a hit makes him flinch. */
 const fade = .25
 /** The clips he holds as long as he waits or runs, which each soldier goes through from his own point of them. */
@@ -63,11 +58,11 @@ export const far = { distance: 50, frames: 3 }
  * A `CoverSoldier` as a 3D rifleman of `coverSoldiers`, the German unless told otherwise, fighting from cover, who faces where he runs, then his target, and otherwise the `front`
  * `{ x, z }` he holds. In the open he stands aiming; behind cover he crouches until he rises to aim and fire, and he
  * flinches at a hit that does not fell him, falls where he is shot, and lies still. His burst sounds from where he is, and each of its shots flashes at his
- * muzzle, from the `flashPicture` texture of `flash.picture`, its sound carrying as far as its audio `profile`
+ * muzzle with the fire out of the barrel that every 3D gun in hands shows (`BarrelFlash`), its sound carrying as far as its audio `profile`
  * lets it. A `viewer` `{ x, z }` lets a far one cost less.
  */
 export default class CoverSoldierModel {
-  constructor(body, { flashPicture, front = { x: 0, z: 0 }, viewer = null, profile = 'rifle', soldier = coverSoldiers.german }) {
+  constructor(body, { front = { x: 0, z: 0 }, viewer = null, profile = 'rifle', soldier = coverSoldiers.german }) {
     Object.assign(this, { body, front, viewer })
     // so that a line of the same soldier never crouches or aims as one (owner)
     this.phase = Math.random()
@@ -80,12 +75,9 @@ export default class CoverSoldierModel {
       twoHandedWeapon: soldier.weapon })
     this.tracers = soldier.tracers
     if (this.tracers) this.rounds = new TracerRounds({ speed: tracer.speed })
-    // the flash is its own object in the scene, at its own size, not scaled with the model's bones
-    this.flash = billboard(flashPicture, { pxPerMeter: flashArt.frame.width / flash.size, columns: flashArt.columns })
-    this.flash.center.set(.5, .5)
-    this.flash.visible = false
-    this.mesh = new Group().add(this.model, this.flash)
-    this.flashing = 0
+    // the flash burns in the world, beside his group, not scaled with the model's bones
+    this.flash = new BarrelFlash(barrelFlashes.smallArm)
+    this.mesh = new Group().add(this.model)
     this.shots = body.shotsFired
     this.hits = body.hitsTaken
     this.flinching = 0
@@ -147,21 +139,18 @@ export default class CoverSoldierModel {
     this.showFlash(dt)
   }
 
-  /** A shot of his burst shows one frame of the flash at his muzzle for a moment. */
+  /** Each shot of his burst lights the fire out of his barrel, which follows the barrel while it burns. */
   showFlash(dt) {
-    const { body, flash: picture } = this
-    this.flashing = Math.max(0, this.flashing - dt)
+    const { body, flash } = this
     const fired = body.shotsFired > this.shots
-    if (fired) {
-      this.flashing = flash.seconds
-      showFrame(picture, Math.floor(Math.random() * flashArt.columns))
-    }
     if (this.rounds) this.showTracers(dt, fired)
     this.shots = body.shotsFired
-    picture.visible = this.flashing > 0
-    if (!picture.visible) return
+    if (!flash.mesh.parent) this.mesh.parent?.add(flash.mesh)
+    if (!fired && !flash.mesh.visible) return
     this.mesh.updateMatrixWorld(true)
-    picture.position.copy(this.mesh.worldToLocal(this.anim.muzzle.getWorldPosition(new Vector3())))
+    const at = this.anim.muzzle.getWorldPosition(new Vector3()), way = this.anim.muzzle.getWorldDirection(new Vector3())
+    if (fired) flash.fire(at, way)
+    flash.update(dt, { at, way, hidden: !body.alive })
   }
 
   /**
@@ -184,6 +173,11 @@ export default class CoverSoldierModel {
   end() {
     this.rounds?.end()
     this.rounds?.mesh.removeFromParent()
+    const { mesh } = this.flash
+    mesh.geometry.dispose()
+    mesh.material.map?.dispose()
+    mesh.material.dispose()
+    mesh.removeFromParent()
   }
 
   get lying() {

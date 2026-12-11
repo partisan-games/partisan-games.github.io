@@ -50,6 +50,8 @@ WHEELS = {
     # the four tyres and their hub caps are the material `Wheels1Mtl`; the front is +x, as its nose turns -z in the game
     'assets/models/vehicle/armored-car/sdkfz-222/model.glb': {'material': 'Wheels1Mtl', 'front': '+x', 'steered': ['front']},
     # eight tyres, each with its hub of the paint's material, two discs of up to 189 faces; the gun points to +y. The real car steered all eight wheels
+    # the second 222 (Sketchfab): the four tyres and their hubs are the material `Material.002`; the front is +x
+    'assets/models/vehicle/armored-car/sdkfz-222-2/model.glb': {'material': 'Material.002', 'caps': True, 'front': '+x', 'steered': ['front']},
     # (Wikipedia, Sd.Kfz. 234), but `wheelMotion` steers only the axles ahead of the fixed ones, so the two front axles steer
     'assets/models/vehicle/armored-car/sdkfz-234-3/model.glb': {'material': 'tyre', 'caps': True, 'cap_faces': 200, 'front': '+y',
                                                                 'steered': ['front', 'middle-1']},

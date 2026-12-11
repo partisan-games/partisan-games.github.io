@@ -15,8 +15,18 @@ const BACK_RIGHT = 3
 // one for every vehicle and frame: a new native transform each frame would never be freed
 let chassisTransform
 
-const steeringIncrement = .04
-const steeringClamp = .5
+/**
+ * How a vehicle steers: its front wheels turn at most `lock` radians standing, down to `fast` at `speed` km/h and over,
+ * as a driver turns less the faster he goes; the arrows turn them `rate` times full lock a second, and they come back
+ * straight `back` times as fast.
+ */
+const steering = { lock: .5, fast: .08, speed: 80, rate: 1.5, back: 3 }
+/**
+ * The tyres hold the road as `grip`, Bullet's friction slip, about the friction of a tyre on the ground, so a vehicle
+ * turned too sharply slides before it rolls over; the sideways pull of the tyres acts `roll` of the way up from the
+ * body's middle, as on a vehicle whose weight sits low.
+ */
+const tyres = { grip: 1, roll: .05 }
 
 function createWheelMesh(radius, width) {
   const geometry = new THREE.CylinderGeometry(radius, radius, width, 24, 1)
@@ -116,12 +126,10 @@ export default class Vehicle {
   }
 
   createWheel(isFront, position, radius, tuning) {
-    const friction = 1000
     const suspensionStiffness = 20.0
     const suspensionDamping = 2.3
     const suspensionCompression = 4.4
     const suspensionRestLength = 0.6
-    const rollInfluence = 0.2
 
     const { own } = this.world
     const wheelDirection = own(new Ammo.btVector3(0, -1, 0))
@@ -135,8 +143,8 @@ export default class Vehicle {
     wheelInfo.set_m_suspensionStiffness(suspensionStiffness)
     wheelInfo.set_m_wheelsDampingRelaxation(suspensionDamping)
     wheelInfo.set_m_wheelsDampingCompression(suspensionCompression)
-    wheelInfo.set_m_frictionSlip(friction)
-    wheelInfo.set_m_rollInfluence(rollInfluence)
+    wheelInfo.set_m_frictionSlip(tyres.grip)
+    wheelInfo.set_m_rollInfluence(tyres.roll)
     wheelInfo.set_m_maxSuspensionForce(suspensionLimit(this.mass))
   }
 
@@ -190,23 +198,16 @@ export default class Vehicle {
     this.engineForce = 0.0
   }
 
-  handleInput() {
+  /** Reads the arrows for the next `dt` seconds. */
+  handleInput(dt) {
     const { input } = this
     if (input.up) this.forward()
     if (input.down) this.backward()
 
-    if (input.left) {
-      if (this.vehicleSteering < steeringClamp)
-        this.vehicleSteering += steeringIncrement
-    } else if (input.right) {
-      if (this.vehicleSteering > -steeringClamp)
-        this.vehicleSteering -= steeringIncrement
-    } else if (this.vehicleSteering < -steeringIncrement)
-      this.vehicleSteering += steeringIncrement
-    else if (this.vehicleSteering > steeringIncrement)
-      this.vehicleSteering -= steeringIncrement
-    else
-      this.vehicleSteering = 0
+    const limit = THREE.MathUtils.lerp(steering.lock, steering.fast, Math.min(1, Math.abs(this.speed) / steering.speed))
+    const wanted = input.left ? limit : input.right ? -limit : 0
+    const turn = (wanted ? steering.rate : steering.back) * steering.lock * dt
+    this.vehicleSteering += THREE.MathUtils.clamp(wanted - this.vehicleSteering, -turn, turn)
 
     if (this.brakesOnSpace && input.jump) this.break()
   }
@@ -225,10 +226,10 @@ export default class Vehicle {
     vehicle.setSteeringValue(this.vehicleSteering, FRONT_RIGHT)
   }
 
-  /** Reads the input and sets the forces for the next step; the meshes follow after the step. */
-  update() {
+  /** Reads the input and sets the forces for the next step of `dt` seconds; the meshes follow after the step. */
+  update(dt) {
     this.break(.5)
-    this.handleInput()
+    this.handleInput(dt)
     this.updatePhysics()
   }
 

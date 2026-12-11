@@ -247,13 +247,12 @@ test('the camera hurries after a falling character, even one with no clips', asy
   const { default: CharacterChase } = await import('/core3d/actor/characters/CharacterChase.js')
   const climb = body => {
     const mesh = new THREE.Object3D(), camera = new THREE.PerspectiveCamera()
-    const chase = new CharacterChase(body, { mesh, clip: null }, { camera, showHealthBar: false })
+    const chase = new CharacterChase(body, { mesh, clip: null }, { camera })
     // the first frame puts the camera in its place
     chase.update(0)
     const start = camera.position.y
     mesh.position.y = 10
     chase.update(1 / 30)
-    chase.end()
     return camera.position.y - start
   }
   const standing = climb(new Character())

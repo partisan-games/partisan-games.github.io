@@ -107,6 +107,18 @@ test('no glTF model shows its picture only as a glow over a black paint, which t
   assert.deepEqual(glowing, [])
 })
 
+test('every material of a model names its metalness, which glTF otherwise takes as 1, so the model shines like steel', async() => {
+  const { readdir, readFile } = await import('node:fs/promises')
+  const shining = []
+  for (const file of (await readdir('assets/models', { recursive: true })).filter(file => /\.gl(b|tf)$/.test(file))) {
+    const bytes = await readFile(`assets/models/${file}`)
+    const json = file.endsWith('.gltf') ? bytes.toString() : bytes.subarray(20, 20 + bytes.readUInt32LE(12)).toString()
+    for (const material of JSON.parse(json).materials ?? [])
+      if (!('metallicFactor' in (material.pbrMetallicRoughness ?? {}))) shining.push(`${file}: ${material.name}`)
+  }
+  assert.deepEqual(shining, [])
+})
+
 test('every picture inside a GLB model has its bytes, so no part of the model is drawn white', async() => {
   const { readdir, readFile } = await import('node:fs/promises')
   const empty = []

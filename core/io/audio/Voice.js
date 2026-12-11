@@ -32,6 +32,8 @@ export default class Voice extends EventTarget {
     /** RMS of the recording; unknown until decoded, and streams are never measured, so full scale until then. */
     this.loudness = 1
     this.loop = loop
+    /** The rate its profile's pitch range drew for it, which a sound's own `pitch` multiplies. */
+    this.variationRate = playbackRate
     this.rate = playbackRate
     this.dopplerRate = 1
     this.level = 1

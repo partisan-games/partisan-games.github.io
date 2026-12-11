@@ -52,7 +52,7 @@ test('the Kraljevo scene fields ten insurgents behind their parapet against thir
   })
   await Kraljevo.prototype.init.call(scene)
   const hud = Kraljevo.prototype.sceneUI.call(scene)
-  assert.ok(hud.startsWith('Comrades 10'))
+  assert.match(hud, /Comrades: 10/)
   assert.match(hud, /<progress[^>]*value="100"/, 'the tank whole, its armor bar full')
   assert.equal(scene.guns.length, 2, 'two German guns fire at it')
   assert.deepEqual(entries.map(({ seconds }) => seconds), kraljevo.panzers.entries.map(({ after }) => after), 'two German tanks follow, at their times')

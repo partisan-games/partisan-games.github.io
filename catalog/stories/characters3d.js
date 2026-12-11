@@ -415,10 +415,12 @@ function enableInfantryLooks(stage, { mesh, anim }) {
  * `dressOf` the `choices` made in the lists of his looks, or in the pictures of `maps` over his own clothes, or,
  * without them, in his own clothes.
  */
-async function createHeavyInfantry(stage, { maps, dress: own, dressOf } = {}, module, choices = {}) {
-  await requestModels(soldierModels(stage, module.models, module.description), { parallelAnimations: true })
+async function createHeavyInfantry(stage, { maps, dress: own, dressOf } = {}, module, choices = {}, bomb) {
+  await requestModels([...soldierModels(stage, module.models, module.description), ...bomb ? [grenadeModels[bomb]] : []],
+    { parallelAnimations: true })
   const dress = dressOf?.(choices) ?? own
   const { body, model } = makeCharacter(soldierOf(stage, dress ? { ...module.description, dress } : module.description))
+  if (bomb && !stage.bareHands) addGrenades(stage, body, model, bomb)
   if (maps) {
     const textures = new Map()
     pixelOutfitLook(maps).value.dress(model.mesh, textures)
@@ -983,8 +985,12 @@ const ww2Stories = [
     ],
     lookOptions: lowpolyFaceOptions,
     weapons: offered(germanGuns, germanLowpolyModule.description),
-    create: (stage, way, look, weapon, choices = firstChoices(lowpolyFaceOptions)) =>
-      createHeavyInfantry(stage, look, armedModule(germanLowpolyModule, weapon), choices),
+    // he throws a stick grenade, as he does at the armoured car in Dalmatia, tried here first (owner)
+    create: (stage, way, look, weapon, choices = firstChoices(lowpolyFaceOptions)) => {
+      const { grenadier, models, meshModel } = germanLowpolyModule
+      const module = { models: [grenadier.model, ...models.filter(model => model !== meshModel)], description: grenadier }
+      return createHeavyInfantry(stage, look, armedModule(module, weapon), choices, 'stick')
+    },
   },
   // a civilian suit names no army; the agent stays with the Germans by his role
   { ...character('nacisticki-agent-3d', 'SD agent', naziAgentModule), catalogGroup: ['Vojnici', 'Nemci'],

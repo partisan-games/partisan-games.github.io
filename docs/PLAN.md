@@ -26,7 +26,7 @@ Redosled: prvo ono od čega drugo zavisi ili što menja iste fajlove, da se svak
 ### AR-50 · Novi art
 
 - [ ] Codex: slike igrača u prvom licu sa automatom (MP 40) i sa puškomitraljezom, po uzoru na sadašnju sliku sa puškom [savo.png](../assets/images/ui/savo.png), prvo za [Rajlovac](../scenes/rajlovac/Main.js); savo.png je crtao alat za slike koji Claude Code nema.
-- [ ] Codex: nova Dunkelgrau tekstura za [Sd.Kfz. 222](../assets/models/vehicle/armored-car/sdkfz-222/README.md), po uzoru na [Panhard 178](../assets/models/vehicle/armored-car/panhard-178/README.md): slike trupa (`Body1Mtl`) i točkova (`Wheels1Mtl`, gazište levo i bokovi guma na krugu felne su gumeni) po rasporedu slika u [model.glb](../assets/models/vehicle/armored-car/sdkfz-222/model.glb), bez oznaka, jer su one dodaci. Pixel art je izgledao veoma loše, a sadašnja [german-dunkelgrau.glb](../assets/models/vehicle/armored-car/sdkfz-222/german-dunkelgrau.glb) je samo očišćena stara slika; Claude novu ugrađuje u nju.
+- [ ] Codex: nova Dunkelgrau tekstura za [Sd.Kfz. 222](../assets/models/vehicle/armored-car/sdkfz-222/README.md), po uzoru na [Panhard 178](../assets/models/vehicle/armored-car/panhard-178/README.md): slike trupa (`Body1Mtl`) i točkova (`Wheels1Mtl`, gazište levo i bokovi guma na krugu felne su gumeni) po rasporedu slika u [model.glb](../assets/models/vehicle/armored-car/sdkfz-222/model.glb), bez oznaka, jer su one dodaci. Pixel art i očišćena siva varijanta su odbačeni, pa je podrazumevan original; Claude novu ugrađuje kao izbor izgleda.
 
 <a id="tz-01"></a>
 ### TZ-01 · Merenje težine nivoa botom
@@ -55,9 +55,7 @@ Lanac likova, Tito i dvorana su u igri ([pravila](../scenes/bihac/README.md#prav
 
 Igra među ratnim igrama na naslovnoj ([scena](../scenes/dalmatia/)), posle Rajlovca: partizan bira oteta oklopna kola (Sd.Kfz. 222, 231, 233 ili Panhard 178) i vozi preko krasa da upozori drugove u Splitu pre isteka vremena ([README](../scenes/dalmatia/README.md)).
 
-- [ ] Claude: put nacrtan na tlu od starta do Splita, preko orijentira i skakaonica; teren duž puta izmeren i ublažen gde je prestrm da ga oklopna kola pređu.
-- [ ] Claude: priroda krasa (kamen, suva trava, niska šuma) umesto probnih kugli za sudare.
-- [ ] Claude: neprijatelji i prepreke duž puta: nemački vojnici koje kola gaze ili koji pucaju na njih, neprijateljska vozila i barikade; kola pucaju iz svog oružja.
+- [ ] Odluka vlasnika: protivoklopni top. Izvori ne navode topove protivoklopnog diviziona Prinz Eugena 1943; Pak 36 od 37 mm bio je čest u drugorazrednim divizijama do 1943 ([Pak 36](https://en.wikipedia.org/wiki/3.7_cm_Pak_36), [7. SS divizija](https://en.wikipedia.org/wiki/7th_SS_Volunteer_Mountain_Division_Prinz_Eugen)). Zajednički neprijateljski top iz Kraljeva puca granatom od 37 mm, ali mu je model poljski top od 75 mm, a bazen nema Pak 36 sa oštećenim i uništenim izgledom, pa da li uzeti taj top ili prvo nabaviti model Pak 36.
 
 <a id="ig-43"></a>
 ### IG-43 · Scena Spomenici

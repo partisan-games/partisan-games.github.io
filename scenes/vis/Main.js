@@ -410,25 +410,29 @@ export default class VisScene extends Scene2D {
     return `${healthBar(body.health.current / body.health.maximum)} ${icons.bomb.repeat(body.bombs)}`
   }
 
+  /** One pilot's energy top right, as a player's always is, and his bombs and the score top left. */
+  soloStatus({ body }) {
+    return /* html */`
+      ${healthBar(body.health.current / body.health.maximum, 'top-right')}
+      <div class="top-left"><div>${icons.bomb.repeat(body.bombs)}</div><div>Score: ${this.score}</div></div>`
+  }
+
   sceneUI() {
     const [first, second] = this.pilots
+    const players = second ? /* html */`
+      <div class="top-left"><div>${this.pilotStatus(first)}<div>Score: ${this.score}</div></div></div>
+      <div class="top-right">${this.pilotStatus(second)}</div>` : this.soloStatus(first)
     return /* html */`
-      <div class="top-left">
-        <div>
-          Score: ${this.score}
-          ${this.pilotStatus(first)}
-        </div>
-      </div>
-      ${second ? /* html */`<div class="top-right">${this.pilotStatus(second)}</div>` : ''}
-      ${this.bossBar(second ? 'top-center' : 'top-right')}
+      ${players}
+      ${this.bossBar()}
       `
   }
 
-  /** The boss's energy, in `place`: top right, or in the middle when the second player's stand there. */
-  bossBar(place) {
+  /** The boss's energy in the middle, as the players' stand in the corners. */
+  bossBar() {
     const boss = this.waves.boss?.body
     if (!boss?.alive) return ''
-    return healthBar(boss.health.current / boss.health.maximum, place)
+    return healthBar(boss.health.current / boss.health.maximum, 'top-center')
   }
 
   end() {

@@ -188,21 +188,21 @@ test('the surviving crew member can fire and losing the last one ends the battle
   t.mock.method(game.posts[0].gunner, 'update', () => ({ hit: true }))
   const [first, second] = game.crew.members
   t.mock.method(game.crew, 'pickTarget', () => game.crew.members.find(member => member.health.alive))
-  const fullHealth = game.crewMeter.max
+  const fullHealth = game.player.health.maximum
   game.update(1 / 60, 0)
-  const damage = fullHealth - game.crewMeter.value
+  const damage = fullHealth - game.player.health.current
   assert.ok(damage > 0 && first.health.alive)
-  assert.equal(game.crewMeter.value, first.health.current + second.health.current)
+  assert.equal(game.player.health.current, first.health.current + second.health.current)
   for (let left = first.health.current; left > 0; left -= damage) game.fireBack(0)
   const fallen = game.crew.members.find(member => !member.health.alive)
   assert.equal(fallen.mesh.parent, game.scene)
-  assert.equal(game.crewMeter.value, second.health.current)
+  assert.equal(game.player.health.current, second.health.current)
   assert.equal(game.session.state, 'running')
   game.shoot()
   assert.equal(game.shells.length, 1)
   for (let left = second.health.current; left > damage; left -= damage) game.fireBack(0)
   game.update(1 / 60, 1 / 60)
-  assert.equal(game.crewMeter.value, 0)
+  assert.equal(game.player.health.current, 0)
   assert.equal(game.session.state, 'running', 'the last of the crew is still falling')
   play(game, game.crew.deathClip.duration + .2)
   assert.equal(game.session.state, 'finished')
@@ -231,7 +231,7 @@ test('only enemy bursts draw tracers and a fallen flank fighter costs the crew n
   assert.equal(bursts.mock.calls[0].arguments[0], post.position)
   assert.equal(fighter.alive, false)
   assert.equal(game.player.health.current, health)
-  assert.equal(game.crewMeter.value, health)
+  assert.equal(game.player.health.current, health)
   fighter.gun.wait = 0
   fighter.update(1)
   assert.equal(fighter.gun.shots, 1)

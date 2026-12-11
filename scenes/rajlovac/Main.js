@@ -552,11 +552,10 @@ export default class FpsAirportScene extends Scene3D {
   sceneUI() {
     const { score, healthBar } = currentStyleClasses()
     const { current, maximum } = this.player.health
-    // the player's health top left, over the count (owner)
-    return /* html */`<div class="top-left ${score}">
-      <progress class="progress ${healthBar}" max="${maximum}" value="${current}" aria-label="Health"></progress>
-      ${text.aircraftLeft}: ${this.aircraft.filter(plane => !plane.dead).length}
-    </div>`
+    // the player's health top right, the count top left (owner)
+    return /* html */`
+      <progress class="progress top-right ${healthBar}" max="${maximum}" value="${current}" aria-label="Health"></progress>
+      <div class="top-left ${score}">${text.aircraftLeft}: ${this.aircraft.filter(plane => !plane.dead).length}</div>`
   }
 
   createAircraftInstances() {

@@ -6,21 +6,18 @@ import { createPageElements } from './helpers/dom.js'
 
 register('./setup/ammo-node.js', import.meta.url)
 
-test('the meter shows the charge, then the flash, trail and impact play in order', async t => {
+test('the flash, trail and impact play in order', async() => {
   createPageElements()
   const { default: TankGunModel } = await import('/core3d/physics/TankGunModel.js')
   const from = new THREE.Vector3(0, 1, 2), to = new THREE.Vector3(0, 1, 62)
   const gun = { tank: { mesh: new THREE.Object3D() }, power: 70, lastShot: null, blasts: 0, lastScar: null, lastBlast: to }
   const model = new TankGunModel(gun)
-  t.after(() => model.end())
   const sounds = []
   model.audioScene = { emit: name => sounds.push(name) }
   model.update(0)
-  assert.equal(model.power.element.value, .5)
   gun.power = 20
   gun.lastShot = { from, to, way: new THREE.Vector3(0, 0, 1), age: 0, duration: .25 }
   model.update(0)
-  assert.equal(model.power.element.value, 0)
   assert.ok(model.flash.mesh.visible && model.flash.mesh.position.distanceTo(from) < .2)
   assert.ok(model.smoke.visible)
   assert.equal(model.shell.visible, false)

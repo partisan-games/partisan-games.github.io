@@ -4,8 +4,6 @@ import Sound from '/core/io/audio/SoundSource.js'
 import { audioPoint } from '/core/io/audio/audio3d.js'
 import { shootDecals } from '/core3d/decals.js'
 import { tracerMesh, trailLength } from '/core3d/actor/ProjectilesModel.js'
-import PowerMeter from '/ui/PowerMeter.js'
-import { tankGun } from './TankGun.js'
 import BarrelFlash from '/core3d/actor/BarrelFlash.js'
 
 const shotLook = { shellReveal: .024, muzzleSmoke: .58, fireball: .28, impactSmoke: 1.1, trail: 12 }
@@ -31,11 +29,6 @@ export default class TankGunModel {
     this.mesh = new THREE.Group()
     this.shotSound = new Sound('cannon-shot.mp3', { profile: 'cannon', spatial: audioPoint(gun.tank) })
     this.sounds = [this.shotSound]
-    const [min, max] = tankGun.range
-    this.power = new PowerMeter({ min, max, chargePerSecond: tankGun.charge })
-    this.power.element.setAttribute('aria-label', 'Shot power')
-    // the power stands under the health, as it always does; an attribute, as a change of style sets its classes anew
-    this.power.element.dataset.row = 'second'
 
     const fire = textureLoader.load(`${assets.textures}particles/fireball.png`)
     const smoke = textureLoader.load(`${assets.textures}particles/smoke.png`)
@@ -106,8 +99,6 @@ export default class TankGunModel {
 
   update(dt = 0) {
     const { gun, seen } = this
-    this.power.value = gun.power
-    this.power.render()
     if (gun.lastShot !== seen.shot) {
       seen.shot = gun.lastShot
       this.shotSound.play()
@@ -121,9 +112,5 @@ export default class TankGunModel {
       this.announceImpact()
     }
     this.showImpact()
-  }
-
-  end() {
-    this.power.end()
   }
 }

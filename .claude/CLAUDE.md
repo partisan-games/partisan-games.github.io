@@ -15,7 +15,8 @@ Small 2D and 3D browser games in plain ES modules, no build step. `index.html` m
 ## Working rules
 
 - Lessons and rules go into the project's docs and skills in this repository, never into an agent's private memory (owner).
-- A reported look bug is reproduced in the catalog first, once the owner approves a browser, and a fix is reported only once the same shots show it gone; no guessed causes ([visual-bug skill](../.agents/skills/visual-bug/SKILL.md)).
+- Files are deleted to the Recycle Bin with `powershell -NoProfile -File .claude/recycle.ps1 <path>...`, the one delete the project's permissions allow; any other delete command is refused.
+- A reported look bug is first investigated in the code (owner); the browser and catalog shots come after, once the owner approves them, and a cause is reported only as found in the code or seen in shots, never guessed ([visual-bug skill](../.agents/skills/visual-bug/SKILL.md)).
 - Styles, the audio mix, keys, asset paths, the frame-rate unit (30 fps; vis 60) and the texts a game shows the player each have one source: `ui/styles.js`, `core/io/audio/audioProfiles.js`, `core/io/keys.js`, `config.assets`, `core/constants.js`, `scenes/texts.js`. Read from there instead of writing the value again; `/pages/texts.html` lists the texts.
 - New and renamed identifiers are in English; existing Serbian names (mostly in game code) stay until a change renames them. Rename instead of adding an alias.
 - `core/`, `core3d/` and `ui/` are shared by all games: a change there needs a unit test. `npm run verify` precedes a commit when the owner asks for it ([DOCS](../docs/DOCS.md#rad-agenata), [commit-prep](../.agents/skills/commit-prep/SKILL.md)) and includes `npm run smoke`; outside it smoke runs only on the owner's approval.

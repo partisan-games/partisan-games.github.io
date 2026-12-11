@@ -16,6 +16,8 @@ U svakom nivou u kom se bore partizani oko 20–25% boraca su žene (vlasnik), u
 
 Novi akteri ulaze tek na izričit izbor vlasnika. Battle for Krupanj ne dobija nove aktere, a Uprising in Montenegro i Syrmian Front ostaju fino podešeni dvoboji. Nove frontalne likove vlasnik prvo bira u katalogu; frontalnu pešadiju dele Battle of the Neretva i Liberation of Belgrade, a godišnje doba ograničava izbor po nivou (šinjel je samo zimski).
 
+**Prikaz igrača** u igri za jednog igrača (vlasnik): zdravlje ili energija uvek gore desno, a poeni i ostalo (municija, vreme, snaga hica) gore levo, u najviše dva reda. Protivnički šef stoji gore u sredini. Sa dva igrača drugi igrač je gore desno. Zajedničke trake (`healthBar`, `powerBar`) igra crta u svom bloku; zajednički kod ne stavlja svoje trake na ekran.
+
 **Redosled na naslovnoj.** War Games idu hronološki, po godini i mesecu događaja iz istorije igre (vlasnik); mesec se ne prikazuje. Igre bez jednog datuma dobijaju mesec kad počinju (vlasnik): Partisan Railway oktobar 1942, kad Vrhovni štab stiže u vagone na Oštrelju; Partisan Squadron oktobar 1944, kad odred eskadrile stiže na Vis, odmah posle Operation Ratweek; Syrmian Front oktobar 1944; Trieste Operation mart 1945, iz Like 20. marta.
 
 ### Istorijska vernost

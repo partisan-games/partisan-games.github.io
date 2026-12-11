@@ -25,10 +25,11 @@ export default class ChaseCamera {
     rotate = true,
   }) {
     Object.assign(this, { mesh, camera, rotate, speed, offset, lookAt })
-    this.currentPosition = new THREE.Vector3()
-    this.currentLookAt = new THREE.Vector3()
-    this.camera.position.copy(calc(mesh, offset, rotate))
-    this.camera.lookAt(calc(mesh, lookAt, rotate))
+    // from the first frame it looks where it will, not at the world's middle
+    this.currentPosition = calc(mesh, offset, rotate)
+    this.currentLookAt = calc(mesh, lookAt, rotate)
+    this.camera.position.copy(this.currentPosition)
+    this.camera.lookAt(this.currentLookAt)
   }
 
   set height(y) {

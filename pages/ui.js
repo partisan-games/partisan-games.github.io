@@ -6,9 +6,8 @@ import { styleChoices, styleClasses } from '/ui/styles.js'
 import { defeatOutcome, endScreen, markPaid, messageScreen, pauseButton, pauseScreen, scoreBoard, settingsScreen,
   startScreen, victoryOutcome } from '/ui/UI.js'
 import Controls, { baseControls } from '/ui/Controls.js'
-import PowerMeter from '/ui/PowerMeter.js'
 import Report from '/ui/Report.js'
-import { healthBar } from '/ui/components.js'
+import { healthBar, powerBar } from '/ui/components.js'
 import { createWallet, showBalance } from '/ui/Arcade.js'
 import avatarStart from '/scenes/avatar/startScreen.js'
 import ratweekStart from '/scenes/ratweek/startScreen.js'
@@ -40,13 +39,7 @@ const reportText = 'Adriatic Sea, autumn 1944\n\nThe partisan squadron moves to 
 const hud = [
   ['Rezultat', classes => scoreBoard(classes, { text: 'Score', points: 12, subtext: 'Time left', subpoints: 45, smallClass: 'blink' })],
   ['Zdravlje', () => healthBar(.7)],
-  ['Snaga hica', classes => {
-    const meter = new PowerMeter({ min: 0, max: 1, chargePerSecond: 1 })
-    meter.stopRestyling()
-    meter.charge(.6)
-    meter.element.className = `progress potisak ${classes.healthBar}`.trim()
-    return meter.element
-  }],
+  ['Snaga hica', () => powerBar(.6)],
   ['Municija i bombe', () => `<div><img src="${assets.images}${iconImages.ammunition}" alt="Rounds" width="32" height="8"> 120
     <br>${icons.bomb.repeat(3)}</div>`],
   ['Molotovljevi kokteli (Otpisani)', () => `<button class="hud-button" aria-label="Molotov cocktails" aria-pressed="true"><img src="${assets.images}${iconImages.molotov}" alt="" width="40" height="40"> 3</button>`],

@@ -95,6 +95,12 @@ test('every train in the catalog opens its Info with its description', () => {
   for (const story of trains) assert.match(story.intro ?? '', /^[A-ZČĆŠĐŽ].*\.$/u, story.name)
 })
 
+test('3D comes before 2D', () => {
+  const root = document.createElement('nav')
+  createCatalog(root, kinds)
+  assert.deepEqual([...root.querySelectorAll(':scope > div > details > summary')].map(summary => summary.textContent), ['3D', '2D'])
+})
+
 test('the partisan women stand after the men, set apart by a line', () => {
   const root = document.createElement('nav')
   createCatalog(root, kinds)

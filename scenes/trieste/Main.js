@@ -497,17 +497,22 @@ export default class ToTriesteScene extends Scene2D {
 
   /** The health of a player's vehicle, and the charge of the tank's shot or the bombs left to the plane. */
   status(body) {
-    const more = body === this.tank ? powerBar(body.forceShare) : `<div>${icons.bomb.repeat(body.bombs)}</div>`
-    return healthBar(body.health.current / body.health.maximum) + more
+    return healthBar(body.health.current / body.health.maximum) + this.extra(body)
   }
 
-  /** The score and the first player's vehicle top left, and with two players the second's top right. */
+  /** The tank's shot power or the plane's bombs. */
+  extra(body) {
+    return body === this.tank ? powerBar(body.forceShare) : `<div>${icons.bomb.repeat(body.bombs)}</div>`
+  }
+
+  /** The score and the first player's vehicle top left, and with two players the second's top right; one player's health stands top right, as a player's always does. */
   sceneUI() {
     const second = this.flying ? this.tank : this.partisanPlane
     return /* html */`
+      ${this.players > 1 ? '' : healthBar(this.player.health.current / this.player.health.maximum, 'top-right')}
       <main class="top-left">
-        Score: ${this.score}
-        ${this.status(this.player)}
+        ${this.players > 1 ? this.status(this.player) : this.extra(this.player)}
+        <div>Score: ${this.score}</div>
       </main>
       ${this.players > 1 ? /* html */`<div class="top-right">${this.status(second)}</div>` : ''}
     `

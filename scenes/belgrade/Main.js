@@ -425,11 +425,9 @@ export default class OtpisaniScene extends Scene2D {
 
   sceneUI() {
     return /* html */`
+      ${healthBar(this.health.current / this.health.maximum, 'top-right')}
       <div class="top-left">
-        Score: ${this.poeni} <br>
-      </div>
-      <div class="top-right">
-        ${healthBar(this.health.current / this.health.maximum)}
+        <div>Score: ${this.poeni}</div>
         <div>${this.reloadTime > 0 ? 'Reloading…' : `Ammo: ${this.ammunition}`}</div>
         <button class="hud-button" data-molotov aria-label="Molotov cocktails" aria-pressed="${this.molotovArmed}" ${this.molotovs ? '' : 'disabled'}><img src="${assets.images}${iconImages.molotov}" alt="" width="40" height="40"> ${this.molotovs}</button>
       </div>

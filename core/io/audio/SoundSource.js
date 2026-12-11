@@ -9,6 +9,7 @@ export default class SoundSource {
     this.file = file
     this.options = options
     this.level = volume
+    this.tone = 1
     this.afterFinish = Boolean(options.afterFinish)
     this.beforeStart = Boolean(options.beforeStart)
     this.desired = false
@@ -28,6 +29,17 @@ export default class SoundSource {
     })
   }
 
+  /** How much faster, and so higher, than its recording a loop plays, as an engine at its revs. */
+  get pitch() {
+    return this.tone
+  }
+  set pitch(value) {
+    this.tone = value
+    if (this.playback) optionalEffect(this, 'sound pitch', () => {
+      this.playback.pitch = value
+    })
+  }
+
   get active() {
     return Boolean(this.playback?.active)
   }
@@ -38,6 +50,7 @@ export default class SoundSource {
     this.manager = manager
     optionalEffect(this, 'sound binding', () => {
       this.playback = manager.createSound(this.file, { ...this.options, volume: this.level })
+      this.playback.pitch = this.tone
       if (!this.options.stream && !this.options.loop) manager.output.preload(this.file, this.options.variants)
       if (this.desired && this.options.loop) this.playback.setPlaying(true)
     })

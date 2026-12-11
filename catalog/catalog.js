@@ -133,9 +133,10 @@ const sectionOrder = ['Vojnici', 'Partizani', 'Nemci', 'Četnici', 'Italijani', 
 const rank = title => (index => index < 0 ? sectionOrder.length : index)(sectionOrder.indexOf(title))
 
 /**
- * The stories of the `kinds` with their place in the tree, the dimension first, sorted by `sectionOrder`; in a group
- * those of its `secondBand` stand after the rest, as the women after the men (owner, 2026-12-03) and the wagons after
- * the locomotives (owner, 2026-12-05), and each band by name in the alphabet (owner, 2026-12-04).
+ * The stories of the `kinds` with their place in the tree, the dimension first, 3D before 2D (owner, 2026-12-11),
+ * sorted by `sectionOrder`; in a group those of its `secondBand` stand after the rest, as the women after the men
+ * (owner, 2026-12-03) and the wagons after the locomotives (owner, 2026-12-05), and each band by name in the alphabet
+ * (owner, 2026-12-04).
  */
 function placed(kinds) {
   const rows = kinds.flatMap(kind => kind.stories.map(story =>
@@ -145,7 +146,7 @@ function placed(kinds) {
       if (a[i] === b[i]) continue
       // a story stands in its group before the groups under it
       if (a[i] === undefined || b[i] === undefined) return a[i] === undefined ? -1 : 1
-      return i === 0 ? a[i].localeCompare(b[i]) : rank(a[i]) - rank(b[i])
+      return i === 0 ? b[i].localeCompare(a[i]) : rank(a[i]) - rank(b[i])
     }
     return 0
   }

@@ -129,3 +129,42 @@ test('a vehicle that fires on Space has a fire button for a touch screen; one th
   car.end()
   world.dispose()
 })
+
+test('a tall, heavy car turned hard at 80 km/h steers only a little and stays on its wheels', async() => {
+  const { default: Vehicle } = await import('/core3d/physics/Vehicle.js')
+  const { Ammo } = await import('/core3d/physics/index.js')
+  const world = new PhysicsWorld()
+  const ground = new THREE.Mesh(new THREE.BoxGeometry(800, 1, 800))
+  ground.position.y = -.5
+  world.add(ground, 0)
+  // as an armoured car: five to six tonnes, about 2.2 m high
+  const car = new Vehicle({ world, mesh: new THREE.Mesh(new THREE.BoxGeometry(2, 2.2, 5)), pos: { x: 0, y: 1.5, z: 0 },
+    mass: 6000, maxEngineForce: 5000 })
+  Object.defineProperty(car.input, 'left', { get: () => true })
+  for (let i = 0; i < 30; i++) world.update(1 / 60)
+  car.body.setLinearVelocity(new Ammo.btVector3(0, 0, 80 / 3.6))
+  let most = 0
+  for (let i = 0; i < 120; i++) {
+    car.update(1 / 60)
+    world.update(1 / 60)
+    most = Math.max(most, Math.abs(car.vehicleSteering))
+  }
+  assert.ok(most < .15, `steered ${most.toFixed(2)} rad`)
+  assert.ok(!car.isFlipped, 'rolled over')
+  car.end()
+  world.dispose()
+})
+
+test('the arrows turn the front wheels as fast whatever the frame rate', async() => {
+  const { default: Vehicle } = await import('/core3d/physics/Vehicle.js')
+  const world = new PhysicsWorld()
+  const steered = fps => {
+    const car = new Vehicle({ world, mesh: new THREE.Mesh(new THREE.BoxGeometry(2, 1, 4)), pos: { x: 0, y: 1, z: 0 } })
+    Object.defineProperty(car.input, 'left', { get: () => true })
+    for (let i = 0; i < fps / 5; i++) car.handleInput(1 / fps)
+    car.end()
+    return car.vehicleSteering
+  }
+  assert.ok(Math.abs(steered(30) - steered(60)) < 1e-9, `${steered(30)} at 30 fps, ${steered(60)} at 60`)
+  world.dispose()
+})

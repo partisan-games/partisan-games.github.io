@@ -47,11 +47,10 @@ import { rayBoxEntry } from '/core/collision/ray.js'
 import CharacterModel from '/core3d/actor/characters/CharacterModel.js'
 import MouseLook from '/core3d/actor/characters/MouseLook.js'
 import TouchLook from '/core3d/actor/characters/TouchLook.js'
-import CoverSoldierModel, { flash } from '/core3d/actor/soldiers/CoverSoldierModel.js'
+import CoverSoldierModel from '/core3d/actor/soldiers/CoverSoldierModel.js'
 import makeBomber from '/core3d/actor/soldiers/Bomber.js'
 import makeMiner from '/core3d/actor/soldiers/Miner.js'
 import { bombers, germanDressOf, models as enemyModels, modelsOf as enemyModelsOf, soldiers } from './enemies.js'
-import { loadPixelArt } from '/core3d/assets/pixelArt.js'
 import LineCover, { lineCovers, models as coverModels } from '/core3d/actor/buildings/LineCover.js'
 import Rural, { rurals } from '/core3d/actor/buildings/Rural.js'
 import { narrowTrackModel } from '/core3d/actor/buildings/Railway.js'
@@ -357,12 +356,11 @@ export default class OstreljScene extends Scene3D {
     const cars = [...ostrelj.train, ...ostrelj.staff.cars], loads = new Set(ostrelj.load.map(([kind]) => kind))
     const houseKinds = new Set([ostrelj.house.kind, ...defence.houses.map(({ kind }) => kind)])
     // what is played only later loads after it (`loadLater`)
-    const [, relief, flashPicture] = await this.session.keep(Promise.all([requestModels([...trainModelsOf(cars), narrowTrackModel,
+    const [, relief] = await this.session.keep(Promise.all([requestModels([...trainModelsOf(cars), narrowTrackModel,
       ...modelsOf(everyone), ...womenWear, ...[...houseKinds].map(houseModel), ...[...loads].map(kind => warDebris[kind].model),
       guns[flak].model, ...airAttack.plane.models, trees[woodFir].model, ...firstGroupModels, ...coverModels, rurals['water-tower'].model, rurals['trestle-bridge'].model]),
-    getHeightData(`${assets.images}heightmaps/${ostrelj.relief.file}`), loadPixelArt(flash.picture)]))
+    getHeightData(`${assets.images}heightmaps/${ostrelj.relief.file}`)]))
     this.relief = relief
-    this.flashPicture = flashPicture
 
     hemLight({ ...morning.hemisphere, scene: this.scene })
     this.sun = dirLight({ scene: this.scene, target: new THREE.Object3D(), ...morning.sun, pos: [-30, 40, 20], area: 40, mapSize: 2048 })
@@ -1284,7 +1282,7 @@ export default class OstreljScene extends Scene3D {
   enemyAt(man, at) {
     const z = lineZ(at), side = Math.sign(man.x)
     const groundAt = (x, z) => this.heightAt(x, z)
-    const looks = { flashPicture: this.flashPicture, front: { x: 0, z }, viewer: this.player, profile: 'distantFire' }
+    const looks = { front: { x: 0, z }, viewer: this.player, profile: 'distantFire' }
     const enemy = { man, at, parts: [], controllers: [] }
     if (man.bomber) {
       const { body, controller, parts } = makeBomber(bombers[man.bomber], { x: man.x, z, groundAt, yaw: side < 0 ? 0 : Math.PI,
