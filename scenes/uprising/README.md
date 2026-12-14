@@ -6,7 +6,7 @@
 
 - **Hitac.** Nišan je strm, a mina leti visokim lukom, dovoljno brzo da let ne deluje usporeno. Nišanjenje nema tajmer: W/S menja ugao, držanje Space puni snagu, puštanje ispaljuje.
 - **Tempo** se bira na početku: potezni (podrazumevan) ili real time, u kome oba oruđa pucaju istovremeno, svako čim mu padne prethodni hitac, a drugi igrač koristi strelice i Enter. U potezima igra samo aktivni igrač, a potez se menja tek posle leta, eksplozije i štete.
-- **AI** koristi istu fiziku i koriguje početne promašaje.
+- **AI** koristi istu fiziku i koriguje početne promašaje, a hitac pušta do 4 % pored snage koju cilja, kao igrač koji taster drži desetinku sekunde predugo ili prekratko; tako prosečan igrač dobija oko polovine mečeva ([TZ-01](../../docs/PLAN.md#tz-01)).
 - **Avioni.** Mina koja u letu naiđe na avion obara ga, bez kratera; oboreni avion pada, a olupina mu ostaje na polju do sledeće runde, i dotle on više ne preleće.
 
 **Ljudi i poraz:** svaka strana ima poslužioca, strelca i zastavnika. Strelac kleči dovoljno daleko ispred minobacača da ga ni najniži hitac ne zakači; puca ka drugoj strani bez štete i uticaja na poteze. Minobacač izdrži jednu direktnu minu, a mina ubija svakog čoveka koga pogodi, i saborca. Kad poslužilac pogine, prvi preživeli, redom strelac pa zastavnik, odlazi do minobacača i postaje poslužilac; dok ne stigne, minobacač ne puca. Strana gubi rundu kad joj je minobacač uništen ili padnu svi ljudi. Nema trake zdravlja ni poruka o pogotku, jer se ishod vidi na terenu.

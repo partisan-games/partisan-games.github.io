@@ -52,6 +52,11 @@ WHEELS = {
     # eight tyres, each with its hub of the paint's material, two discs of up to 189 faces; the gun points to +y. The real car steered all eight wheels
     # the second 222 (Sketchfab): the four tyres and their hubs are the material `Material.002`; the front is +x
     'assets/models/vehicle/armored-car/sdkfz-222-2/model.glb': {'material': 'Material.002', 'caps': True, 'front': '+x', 'steered': ['front']},
+    # the BA-20 of Night Sky Miniatures: the BA-64's wheels (`glb-wheel-reuse.mjs`), tyre and hub; the front is +y. Its spare,
+    # of tyre too, stands off the ground and stays on the hull
+    'assets/models/vehicle/armored-car/ba-20/model.glb': {'material': 'tyre', 'caps': True, 'cap_faces': 400, 'front': '+y', 'steered': ['front']},
+    # the M3A1 Scout Car of the print set: the BA-64's wheels too, the front +y; the print's spare stays on the hull
+    'assets/models/vehicle/armored-car/m3a1-scout-car/model.glb': {'material': 'tyre', 'caps': True, 'cap_faces': 400, 'front': '+y', 'steered': ['front']},
     # (Wikipedia, Sd.Kfz. 234), but `wheelMotion` steers only the axles ahead of the fixed ones, so the two front axles steer
     'assets/models/vehicle/armored-car/sdkfz-234-3/model.glb': {'material': 'tyre', 'caps': True, 'cap_faces': 200, 'front': '+y',
                                                                 'steered': ['front', 'middle-1']},

@@ -15,14 +15,12 @@ export const stageEnemies = {
     air: [[{ kind: 'fighter' }, { kind: 'fighter', ahead: 14 }], [{ kind: 'diveBomber' }]],
   },
   rijeka: {
-    ground: ['halftrack', 'germanTank', 'marder-ii', 'tank'],
-    air: [[{ kind: 'diveBomber' }, { kind: 'diveBomber', ahead: 25 }, { kind: 'diveBomber', ahead: 50 },
-      { kind: 'fighter', ahead: 10 }, { kind: 'fighter', ahead: 40 }]],
+    ground: ['halftrack', 'marder-ii', 'tank'],
+    air: [[{ kind: 'diveBomber' }, { kind: 'fighter', ahead: 10 }]],
   },
   trst: {
-    ground: ['elefant', 'germanTank', 'halftrack'],
-    air: [[{ kind: 'bomber' }, { kind: 'bomber', ahead: 22 }, { kind: 'bomber', ahead: 44 },
-      { kind: 'fighter', ahead: 10 }, { kind: 'fighter', ahead: 34 }]],
+    ground: ['halftrack', 'tank', 'halftrack'],
+    air: [[{ kind: 'bomber' }, { kind: 'fighter', ahead: 10 }]],
   },
 }
 

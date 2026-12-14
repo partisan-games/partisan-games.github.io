@@ -70,6 +70,8 @@ export default class MoonLandingScene extends Scene3D {
     ambLight({ scene: this.scene })
     const moonLight = createMoon({ pos: [30, 30, 30], intensity: Math.PI * .2 })
     const platform = new Platform({ pos: [0, -10, 0], axis: 'x', range: 29, randomDirChange: true })
+    // the pad starts anywhere along its way, not right under the lander, so a landing takes steering (owner, 2026-12-14)
+    platform.position.x = (Math.random() * 2 - 1) * platform.range
     markLandingPad(platform)
     const stars = new Stars({ minRadius: 150, minVelocity: 0.25, maxVelocity: 1.5 })
 
@@ -80,11 +82,11 @@ export default class MoonLandingScene extends Scene3D {
     this.saturn.position.set(85, 20, -50)
 
     const [arcology] = await Promise.all([
-      loadModel({ file: 'space/arcology-ring/model.fbx', scale: .5, shouldCenter: true }),
+      loadModel({ file: 'space/arcology-ring/model.fbx', scale: .325, shouldCenter: true }),
       requestModel(landerModel),
     ])
     this.arcology = arcology
-    this.arcology.position.z = -100
+    this.arcology.position.z = -180
     this.addMesh(this.jupiter, this.saturn, this.moon, moonLight, this.arcology)
 
     this.lander = new Lander({ platform })

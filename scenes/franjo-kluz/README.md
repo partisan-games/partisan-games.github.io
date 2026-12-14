@@ -17,6 +17,8 @@
 
 **Art:** obe oznake dele isti model u piksel stilu posade; posada i pokretni delovi su odvojeni, a glave posade porede se sa drugim vojnicima u veličini igre.
 
+**Atmosfera:** prigušeno plavo nebo prelazi u svetliji sivkast horizont, u paleti šume i terena. Oblaci koriste [izvoz postojećeg pikselnog crteža iz Trsta](../../assets/images/sources/scenery/clouds-from-trieste/source.json), prozračniji su i sporiji, pa avion i protivnici ostaju važniji od pozadine. Parallax zadržava razmeru sveta i smer kamere u sve tri misije; menjaju se samo svetlo i dekorativni slojevi, bez novog nacrta i pravila leta.
+
 <a id="kozara-majjul-1942"></a>
 
 ## Istorija: Kozara, maj–jul 1942

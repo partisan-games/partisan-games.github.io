@@ -1,0 +1,92 @@
+{
+  "sourceSha256": "5110cda42529b254cc92dffec51bca842a688a1e65944036edd18b396c10719e",
+  "outputSha256": "538b62eb84e39a5e9b1ccb0d021909b8dcb1b05c7467f308daeb3daa3e97d688",
+  "pictures": [
+    {
+      "file": "atlas-0.webp",
+      "size": [
+        256,
+        256
+      ],
+      "colors": 48,
+      "sha256": "a10da190a2074f0e7c537e1d1a8c395102c3733f46447473db8d34d2abf28d97",
+      "generatedSha256": "e795c3c1852eba6be985d485a1eb7acf73705bbb23a948f395ea811c8fa24797"
+    },
+    {
+      "file": "atlas-1.webp",
+      "size": [
+        256,
+        256
+      ],
+      "colors": 48,
+      "sha256": "059e73a85c2dcbf17191992b3c7825e19e93b2e6808d766b1c0be755aa0aea45",
+      "generatedSha256": "4b197997cf977ace5989bdfd3140a264d4eac2038096b030ce6e9578b1dfd71c"
+    }
+  ],
+  "method": "New image-generator drawings on clean UV guides, registered to existing UV islands, 256px / 48 colours without dithering.",
+  "geometry": "No changes to compressed geometry, UVs, node hierarchy, wheel metadata or unlit shading.",
+  "alpha": "Original atlas alpha preserved; only shadow mesh uses BLEND. Solid accessories and tyres use OPAQUE with depth writes.",
+  "markings": [
+    {
+      "mark": "white-star-ring",
+      "at": [
+        0.003998029424026717,
+        1.0280917329542667,
+        0.9378831206216836
+      ],
+      "normal": [
+        0.014896196795435628,
+        0.999812645903906,
+        -0.012360275549610406
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "width": 0.6679304577715508,
+      "height": 0.7321387575511422
+    },
+    {
+      "mark": "white-star",
+      "at": [
+        0.7114731166682328,
+        0.92980042836018,
+        -1.2926356741776535
+      ],
+      "normal": [
+        0.9992279367218517,
+        -0.017731197098137832,
+        0.03505902343274839
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "width": 0.13488203560821843,
+      "height": 0.13480819589768178
+    },
+    {
+      "mark": "white-star",
+      "at": [
+        -0.7032111349876742,
+        0.9273497966089825,
+        -1.3078542779405682
+      ],
+      "normal": [
+        -0.999956138200796,
+        -0.0075616951320768445,
+        0.005526521625771304
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "width": 0.14648723709751243,
+      "height": 0.13306640849414306
+    }
+  ],
+  "optimization": "1036 triangles and 4 materials including the separate soft shadow; no mesh simplification needed."
+}

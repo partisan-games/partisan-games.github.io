@@ -369,6 +369,9 @@
     "note": "Pregled raspoređuje Panzerzug 21, 24 i 25 na Balkan za protivpartizansko dejstvo 1944. ([Panzerzug BP.42](https://tank-afv.com/armored-trains/ww2/germany/panzerzug-bp-42.php))."
   },
   "opel-blitz": {
+    "models": [
+      "3d/kamioni/opel-blitz"
+    ],
     "name": "Opel Blitz",
     "description": "Nemački kamion; arhivska fotografija iz policijske operacije u Jugoslaviji 1943. beleži verovatni Opel Blitz.",
     "group": "truck",
@@ -382,6 +385,9 @@
     "powerHp": 75
   },
   "fiat-626": {
+    "models": [
+      "3d/kamioni/fiat-626"
+    ],
     "name": "Fiat 626",
     "description": "Italijanski srednji kamion; 2. divizion artiljerijskog puka 51 vukao je njime haubice leFH 18M kod Mrkalja blizu Vlasenice, decembra 1943.",
     "group": "truck",
@@ -392,6 +398,9 @@
     "note": "Wikipedija daje oko 3 t bez podele na praznu i punu masu. Upotreba u Jugoslaviji: [BK 0114](https://bandenkampf.blogspot.com/2015/12/bk0114.html)."
   },
   "fiat-618": {
+    "models": [
+      "3d/kamioni/fiat-618"
+    ],
     "name": "Fiat 618",
     "description": "Italijanski laki kamion; njegova upotreba na jugoslovenskom ratištu nije potvrđena.",
     "group": "truck",
@@ -453,6 +462,64 @@
     "source": "https://en.wikipedia.org/wiki/BMW_R12_and_R17",
     "note": "Fotografija jedinice „Das Reich” uoči invazije prikazuje BMW R12; lokacija snimka je Budimpešta, pre ulaska u Jugoslaviju ([izvor fotografije i opis](https://en.topwar.ru/280438-kak-ruhnula-jugoslavija.html)). [Priručnik R12](https://vintagebmw.org/library_data/R12_owners_english_1935.pdf) navodi 188 kg solo; sudar koristi masu R75 kao zamenu. Brzina je donja granica iz infoboksa (110–120 km/h)."
   },
+  "fw-189": {
+    "size": {
+      "length": 12.03,
+      "height": 3.1,
+      "width": 18.4
+    },
+    "sizeSource": "https://en.wikipedia.org/wiki/Focke-Wulf_Fw_189_Uhu",
+    "name": "Focke-Wulf Fw 189 Uhu",
+    "description": "Nemački dvotrupni izviđač sa ostakljenom kabinom; jedna nemačka eskadrila u Zagrebu imala ih je šest za izviđanje protiv partizana.",
+    "group": "aircraft",
+    "unladenMassKg": 2690,
+    "speedKmh": 357,
+    "powerHp": 930,
+    "armament": "2 × 7,92 mm MG 17 u korenu krila, 2 × MG 81Z nazad; 4 × 50 kg bombi",
+    "crew": "3",
+    "source": "https://en.wikipedia.org/wiki/Focke-Wulf_Fw_189_Uhu",
+    "variant": "A-2",
+    "forwardGuns": [
+      {
+        "gun": "mg17",
+        "count": 2,
+        "place": "u korenu krila; mitraljezi nazad igra ne gađa",
+        "rounds": 500,
+        "estimated": true
+      }
+    ],
+    "bombLoad": "4 × 50 kg",
+    "armamentSource": "https://en.wikipedia.org/wiki/Focke-Wulf_Fw_189_Uhu",
+    "note": "Snaga je dva motora Argus As 410 po 465 KS. Broj metaka nije nađen, pa je uzeto 500 kao kod drugih MG 17."
+  },
+  "potez-630": {
+    "size": {
+      "length": 11.07,
+      "height": 3.6,
+      "width": 16.0
+    },
+    "sizeSource": "https://en.wikipedia.org/wiki/Potez_630",
+    "name": "Potez 630",
+    "description": "Francuski dvomotorni teški lovac; Kraljevina Jugoslavija ih je imala dva u Aprilskom ratu 1941.",
+    "group": "aircraft",
+    "unladenMassKg": 2450,
+    "speedKmh": 460,
+    "powerHp": 1450,
+    "armament": "2 × 20 mm Hispano-Suiza HS.404 pod trupom, 1 × 7,5 mm nazad",
+    "crew": "2–3",
+    "source": "https://en.wikipedia.org/wiki/Potez_630",
+    "forwardGuns": [
+      {
+        "gun": "hispano",
+        "count": 2,
+        "place": "u gondolama pod trupom; mitraljez pozadi igra ne gađa",
+        "rounds": 60,
+        "estimated": true
+      }
+    ],
+    "armamentSource": "https://en.wikipedia.org/wiki/Potez_630",
+    "note": "Izvori se razilaze: prazna masa 2.450–3.135 kg, brzina 440–460 km/h (460 je prototip); snaga je dva motora Hispano-Suiza 14AB po 725 KS. Broj granata nije nađen, pa je uzet doboš od 60 kao kod HS.404."
+  },
   "potez": {
     "name": "Potez 25",
     "description": "Francuski izviđački dvokrilac; NDH ga je slala protiv partizana, a Franjo Kluz je njime 1942. preleteo partizanima.",
@@ -484,7 +551,7 @@
       "width": 9.92
     },
     "sizeSource": "https://www.awm.gov.au/visit/exhibitions/striking/planes/german/bf109",
-    "name": "Bf 109 G-6",
+    "name": "Messerschmitt Bf 109 G-6",
     "description": "Nemački lovac; nad Jugoslavijom od Aprilskog rata 1941, a pred kraj rata partizani su ga i zaplenili.",
     "group": "aircraft",
     "massKg": 2247,
@@ -522,7 +589,7 @@
     "note": "Snaga iz Vikipedije, [Messerschmitt Bf 109](https://en.wikipedia.org/wiki/Messerschmitt_Bf_109)."
   },
   "ju-87": {
-    "name": "Ju 87 D-3",
+    "name": "Junkers Ju 87 D-3",
     "description": "Nemački obrušavajući bombarder; nad Jugoslavijom od Aprilskog rata 1941, a imala ga je i NDH.",
     "group": "aircraft",
     "powerHp": 1400,
@@ -555,7 +622,7 @@
       "width": 22.6
     },
     "sizeSource": "https://www.deutsches-museum.de/en/flugwerft-schleissheim/exhibition/military-aviation/casa-2111",
-    "name": "He 111 H-6",
+    "name": "Heinkel He 111 H-6",
     "description": "Nemački bombarder; bombardovao je Beograd u Aprilskom ratu 1941.",
     "group": "aircraft",
     "unladenMassKg": 8680,
@@ -605,7 +672,7 @@
     "note": "Italijansko vazduhoplovstvo ih je koristilo u malom broju; pregledani izvori ne potvrđuju dejstva u Jugoslaviji ([Aeronautica Militare](https://www.aeronautica.difesa.it/en/2023/10/06/imam-ro-57-2/))."
   },
   "storch": {
-    "name": "Fieseler Storch",
+    "name": "Fieseler Fi 156 Storch",
     "description": "Nemački laki avion za vezu; partizani su do kraja rata zaplenili osam.",
     "group": "aircraft",
     "armament": "1 × MG 15",
@@ -627,7 +694,7 @@
       "width": 11.23
     },
     "sizeSource": "https://www.aeronautica.difesa.it/en/2023/05/26/spitfire-v-ix/",
-    "name": "Spitfire Mk Vb",
+    "name": "Supermarine Spitfire Mk Vb",
     "description": "Britanski lovac; na njemu je od 1944. letela jugoslovenska eskadrila RAF-a.",
     "group": "aircraft",
     "crew": "1",
@@ -643,7 +710,7 @@
       "width": 11.23
     },
     "sizeSource": "https://www.aeronautica.difesa.it/en/2023/05/26/spitfire-v-ix/",
-    "name": "Spitfire Mk Vc",
+    "name": "Supermarine Spitfire Mk Vc",
     "description": "Britanski lovac; na njemu je od 1944. letela jugoslovenska eskadrila RAF-a.",
     "group": "aircraft",
     "crew": "1",
@@ -670,32 +737,8 @@
     "armamentSource": "https://en.wikipedia.org/wiki/No._352_Squadron_RAF",
     "note": "352. eskadrila je bacala bombe po fotografiji, bez zapisa o teretu."
   },
-  "spitfire-xvi": {
-    "name": "Spitfire Mk XVI",
-    "description": "Britanski lovac-bombarder sa motorom Packard Merlin 266; nad Jugoslavijom nije potvrđen.",
-    "group": "aircraft",
-    "armament": "2 × 20 mm Hispano, 2 × 12,7 mm Browning",
-    "crew": "1",
-    "source": "https://en.wikipedia.org/wiki/Supermarine_Spitfire_(late_Merlin-powered_variants)",
-    "variant": "Mk XVI, krilo E; nad Jugoslavijom nije potvrđen",
-    "forwardGuns": [
-      {
-        "gun": "hispano",
-        "count": 2,
-        "place": "na dužim cevima modela",
-        "rounds": 120
-      },
-      {
-        "gun": "m2Browning",
-        "count": 2,
-        "place": "spolja od njih",
-        "rounds": 250
-      }
-    ],
-    "bombLoad": "3: 500 lb i 2 × 250 lb"
-  },
   "la-5fn": {
-    "name": "La-5FN",
+    "name": "Lavochkin La-5FN",
     "description": "Sovjetski lovac; 295. lovačka divizija Crvene armije vodila ga je u Beogradskoj operaciji 1944.",
     "group": "aircraft",
     "armament": "2 × 20 mm ShVAK",
@@ -716,25 +759,6 @@
     "powerHp": 1958,
     "note": "Brzina, masa, snaga iz infoboksa Vikipedije, [Lavochkin La-5](https://en.wikipedia.org/wiki/Lavochkin_La-5)."
   },
-  "spitfire-iv": {
-    "name": "Spitfire Mk IV",
-    "description": "Britanski lovac sa motorom Griffon, samo prototip DP845 iz 1941; nije se borio.",
-    "group": "aircraft",
-    "armament": "4 × 20 mm Hispano",
-    "crew": "1",
-    "source": "https://en.wikipedia.org/wiki/Supermarine_Spitfire_(Griffon-powered_variants)",
-    "note": "Oznaka Mk IV promenjena je u Mk XX, a zatim Mk XII, da se ne meša sa izviđačkim PR Mk IV; oružje je ono koje model pokazuje, četiri cevi.",
-    "variant": "Mk IV, prototip sa Griffonom; nije se borio",
-    "forwardGuns": [
-      {
-        "gun": "hispano",
-        "count": 4,
-        "place": "na cevima modela",
-        "rounds": 120
-      }
-    ],
-    "bombLoad": "nema"
-  },
   "hurricane": {
     "size": {
       "length": 9.84,
@@ -742,7 +766,7 @@
       "width": 12.19
     },
     "sizeSource": "https://www.baesystems.com/heritage/page/hawker-hurricane",
-    "name": "Hurricane Mk IV",
+    "name": "Hawker Hurricane Mk IV",
     "description": "Britanski lovac; na njemu je 1944. počela jugoslovenska eskadrila RAF-a.",
     "group": "aircraft",
     "powerHp": 1185,
@@ -780,7 +804,7 @@
       "width": 10
     },
     "sizeSource": "https://airpages.ru/ru/yak1.shtml",
-    "name": "Yak-1b",
+    "name": "Yakovlev Yak-1b",
     "description": "Sovjetski lovac; jugoslovenski lovački pukovi dobili su Jakove od SSSR-a krajem 1944.",
     "group": "aircraft",
     "unladenMassKg": 2316,
@@ -802,7 +826,7 @@
       "width": 14.6
     },
     "sizeSource": "https://airandspace.si.edu/collection-objects/ilyushin-il-2-shturmovik/nasm_A19950142000",
-    "name": "Il-2",
+    "name": "Ilyushin Il-2",
     "description": "Sovjetski jurišnik; leteo je u Beogradskoj operaciji 1944, a 1945. dobili su ga jurišni pukovi jugoslovenskog vazduhoplovstva.",
     "group": "aircraft",
     "unladenMassKg": 4425,
@@ -841,7 +865,7 @@
       "width": 16.25
     },
     "sizeSource": "https://www.awm.gov.au/visit/exhibitions/striking/planes/german/bf110",
-    "name": "Bf 110 G-2",
+    "name": "Messerschmitt Bf 110 G-2",
     "description": "Nemački dvomotorni lovac; nad Jugoslavijom od Aprilskog rata 1941.",
     "group": "aircraft",
     "speedKmh": 475,
@@ -882,7 +906,7 @@
       "width": 10.5
     },
     "sizeSource": "https://luftfahrtmuseum-hannover.de/index.php/en/infotext/schild-focke-wulf-190gb",
-    "name": "Fw 190 A-5",
+    "name": "Focke-Wulf Fw 190 A-5",
     "description": "Nemački lovac-bombarder; jurišne jedinice Luftwaffe napadale su njime kolone u Jugoslaviji 1944.",
     "group": "aircraft",
     "unladenMassKg": 3200,
@@ -930,7 +954,7 @@
       "width": 14.2
     },
     "sizeSource": "https://en.wikipedia.org/wiki/Henschel_Hs_129",
-    "name": "Hs 129 B-2",
+    "name": "Henschel Hs 129 B-2",
     "description": "Nemački jurišnik; izvori ga na jugoslovenskom ratištu ne navode.",
     "group": "aircraft",
     "unladenMassKg": 4020,
@@ -967,7 +991,7 @@
       "width": 14.8
     },
     "sizeSource": "https://en.wikipedia.org/wiki/Heinkel_He_70_Blitz",
-    "name": "He 70 F-2",
+    "name": "Heinkel He 70 F-2 Blitz",
     "description": "Nemački izviđač; imalo ga je mađarsko vazduhoplovstvo, ali let nad Jugoslavijom nije potvrđen.",
     "group": "aircraft",
     "unladenMassKg": 2360,
@@ -982,7 +1006,7 @@
     "armamentSource": "https://en.wikipedia.org/wiki/Heinkel_He_70"
   },
   "bf-109-e3": {
-    "name": "Bf 109 E-3",
+    "name": "Messerschmitt Bf 109 E-3",
     "description": "Nemački lovac; u Aprilskom ratu 1941. leteo je i u Luftwaffe i u jugoslovenskom vazduhoplovstvu.",
     "group": "aircraft",
     "speedKmh": 560,
@@ -1011,7 +1035,7 @@
     "armamentSource": "https://en.wikipedia.org/wiki/Messerschmitt_Bf_109_variants"
   },
   "bf-109-k4": {
-    "name": "Bf 109 K-4",
+    "name": "Messerschmitt Bf 109 K-4",
     "description": "Nemački lovac poslednje serije Bf 109, sa topom MK 108 kroz glavčinu elise.",
     "group": "aircraft",
     "crew": "1",
@@ -1043,7 +1067,7 @@
     "speedKmh": 710
   },
   "g-50": {
-    "name": "Fiat G.50 bis",
+    "name": "Fiat G.50 bis Freccia",
     "description": "Italijanski lovac; vazduhoplovstvo NDH dobilo ga je 1942.",
     "group": "aircraft",
     "crew": "1",
@@ -1066,7 +1090,7 @@
     "armament": "2 × 12,7 mm Breda-SAFAT"
   },
   "b-17": {
-    "name": "B-17G",
+    "name": "Boeing B-17G Flying Fortress",
     "description": "Američki teški bombarder; 15. vazduhoplovna armija iz Fođe njime je u septembru 1944. gađala pruge i mostove u Jugoslaviji, u operaciji Ratweek.",
     "group": "aircraft",
     "massKg": 16391,
@@ -1080,7 +1104,7 @@
     "source": "https://en.wikipedia.org/wiki/Boeing_B-17_Flying_Fortress"
   },
   "b-24": {
-    "name": "B-24J",
+    "name": "Consolidated B-24J Liberator",
     "description": "Američki teški bombarder; saveznici su njime 1944. iz Italije gađali nemačke saobraćajnice u Jugoslaviji.",
     "group": "aircraft",
     "massKg": 16556,
@@ -1096,7 +1120,7 @@
     "note": "Bombe iz infoboksa Vikipedije, [Consolidated B-24 Liberator](https://en.wikipedia.org/wiki/Consolidated_B-24_Liberator)."
   },
   "b-25": {
-    "name": "B-25J",
+    "name": "North American B-25J Mitchell",
     "description": "Američki srednji bombarder; saveznici su njime 1944. gađali nemačke ciljeve u Jugoslaviji.",
     "group": "aircraft",
     "massKg": 8836,
@@ -1129,7 +1153,7 @@
     "armamentSource": "https://en.wikipedia.org/wiki/North_American_B-25_Mitchell"
   },
   "p-51": {
-    "name": "P-51 Mustang",
+    "name": "North American P-51 Mustang",
     "description": "Američki lovac-bombarder; RAF 213. eskadrila napadala je njime nemački transport kod Doboja 1944.",
     "group": "aircraft",
     "source": "https://film.iwmcollections.org.uk/record/35536",
@@ -1158,7 +1182,7 @@
     "note": "Brzina, masa, snaga, naoružanje, posada iz infoboksa Vikipedije, [North American P-51 Mustang](https://en.wikipedia.org/wiki/North_American_P-51_Mustang)."
   },
   "p-38": {
-    "name": "P-38 Lightning",
+    "name": "Lockheed P-38 Lightning",
     "description": "Američki dvomotorni lovac; američki P-38 napadali su nemačke kolone na jugu Srbije 7. novembra 1944, kada je došlo do sukoba sa sovjetskim lovcima.",
     "group": "aircraft",
     "source": "https://www.odbrana.mod.gov.rs/odbrana/59/059%20Odbrana.pdf#page=57",
@@ -1188,7 +1212,7 @@
     "note": "Brzina, masa, snaga, broj motora, naoružanje, posada iz infoboksa Vikipedije, [Lockheed P-38 Lightning](https://en.wikipedia.org/wiki/Lockheed_P-38_Lightning)."
   },
   "yak-9": {
-    "name": "Jak-9",
+    "name": "Yakovlev Yak-9",
     "description": "Sovjetski lovac; dalekometni Yak-9DD iz Barija pratio je sovjetske transporte u podršci partizanima u Jugoslaviji od avgusta do novembra 1944.",
     "group": "aircraft",
     "source": "https://www.rafmuseum.org.uk/documents/Research/RAF-Historical-Society-Journals/Journal_46_Seminar_N_Med_Ops_in_WW_II_Italy_Balkans_Greece.pdf#page=68",
@@ -1213,7 +1237,7 @@
     "note": "Posada iz infoboksa Vikipedije, [Yakovlev Yak-9](https://en.wikipedia.org/wiki/Yakovlev_Yak-9)."
   },
   "ju-88": {
-    "name": "Ju 88",
+    "name": "Junkers Ju 88",
     "description": "Nemački bombarder; VIII vazdušni korpus koristio ga je u napadu na Jugoslaviju u aprilu 1941.",
     "group": "aircraft",
     "source": "https://dokumen.pub/yugoslavia-and-greece-1940-1941.html",
@@ -1236,7 +1260,7 @@
     "note": "Brzina, masa, snaga, broj motora, posada iz infoboksa Vikipedije, [Junkers Ju 88](https://en.wikipedia.org/wiki/Junkers_Ju_88)."
   },
   "hs-123": {
-    "name": "Hs 123",
+    "name": "Henschel Hs 123",
     "description": "Nemački jurišni dvokrilac; učestvovao je u napadu na Jugoslaviju 6. aprila 1941, pošto je njegova jedinica prebačena u Bugarsku.",
     "group": "aircraft",
     "source": "https://www.historyofwar.org/articles/weapons_henschel_hs_123.html",
@@ -1259,7 +1283,7 @@
     "note": "Brzina, masa, snaga, naoružanje, posada iz infoboksa Vikipedije, [Henschel Hs 123](https://en.wikipedia.org/wiki/Henschel_Hs_123)."
   },
   "ju-52": {
-    "name": "Ju 52/3m g3e",
+    "name": "Junkers Ju 52/3m g3e",
     "description": "Nemački transportni avion; iz njega su padobranci skočili na Drvar 1944.",
     "group": "aircraft",
     "massKg": 5720,
@@ -1281,7 +1305,7 @@
       "width": 12.43
     },
     "sizeSource": "https://en.wikipedia.org/wiki/Republic_P-47_Thunderbolt",
-    "name": "P-47D",
+    "name": "Republic P-47D Thunderbolt",
     "description": "Američki lovac-bombarder; nad Jugoslavijom u ratu nije potvrđen, a JRV ga je dobilo posle rata.",
     "group": "aircraft",
     "massKg": 4536,
@@ -1312,7 +1336,7 @@
       "width": 29.11
     },
     "sizeSource": "https://en.wikipedia.org/wiki/Douglas_C-47_Skytrain",
-    "name": "C-47B",
+    "name": "Douglas C-47B Skytrain",
     "description": "Američki transportni avion; saveznici su njime 1944. spuštali pomoć partizanima i izvlačili ranjenike.",
     "group": "aircraft",
     "massKg": 8226,
@@ -1334,7 +1358,7 @@
       "width": 18
     },
     "sizeSource": "https://en.wikipedia.org/wiki/Dornier_Do_17",
-    "name": "Do 17 Z-2",
+    "name": "Dornier Do 17 Z-2",
     "description": "Nemački bombarder; leteo je u Aprilskom ratu 1941, a vazduhoplovstvo NDH slalo ga je protiv partizana do kraja 1944.",
     "group": "aircraft",
     "massKg": 5210,
@@ -1426,6 +1450,9 @@
     "note": "Partizani su koristili zarobljeni četvorocevni Flakvierling 38 na tenku Stuart; to je drugi model i ne potvrđuje upotrebu ovog jednocevnog topa ([Tank Encyclopedia](https://tanks-encyclopedia.com/light-tank-m3a1-a3-in-yugoslav-service/))."
   },
   "flak-18": {
+    "models": [
+      "3d/artiljerija/flak-18"
+    ],
     "name": "Flak 18",
     "description": "Nemački 88-mm protivavionski top; topovi ove porodice branili su Beograd 1944.",
     "group": "gun",
@@ -1467,6 +1494,9 @@
     "note": "Ne treba ga poistovetiti sa Schneider-ovom haubicom 155 C, od koje je Kraljevina Jugoslavija imala primerke; ovaj model je duga cev 155 L. Nema potvrde njegove upotrebe u Jugoslaviji ([Field Artillery Journal](https://tradocfcoeccafcoepfwprod.blob.core.usgovcloudapi.net/fires-bulletin-archive/1944/SEP_1944/SEP_1944_FULL_EDITION.pdf#page=51), [pregled jugoslovenske artiljerije](https://www.chakoten.dk/wp-content/uploads/2023/05/The-Yugoslav-Army-in-1941.pdf#page=5))."
   },
   "skoda-149": {
+    "models": [
+      "3d/artiljerija/skoda-149-mm"
+    ],
     "name": "Škoda 15 cm M 14/16",
     "description": "Austrougarska teška haubica; posle Aprilskog rata Italijani su je zaplenili i koristili.",
     "group": "gun",
@@ -1476,6 +1506,9 @@
     "note": "Model je naslovljen samo „Škoda 149 mm”; tip je prepoznat po sanduku lafeta i kratkoj cevi."
   },
   "fk-96": {
+    "models": [
+      "3d/artiljerija/7-7-cm-fk-96"
+    ],
     "name": "7,7 cm FK 96 n.A.",
     "description": "Nemački poljski top iz Prvog svetskog rata; upotreba u Drugom svetskom ratu mu nije potvrđena.",
     "group": "gun",
@@ -1491,6 +1524,9 @@
     "note": "Model je naslovljen samo „German 77 FK”; tip je prepoznat po odnosu cevi i širine. Upotreba u Drugom svetskom ratu nije potvrđena; imala ga je i Bugarska."
   },
   "m1a1-howitzer": {
+    "models": [
+      "3d/artiljerija/m1a1-haubica"
+    ],
     "name": "M1A1 75 mm",
     "description": "Američka brdska haubica; saveznici su je od 1944. slali partizanima.",
     "group": "gun",
@@ -1500,6 +1536,9 @@
     "note": "Saveznici su je od 1944. slali partizanima."
   },
   "flakvierling-38": {
+    "models": [
+      "3d/artiljerija/flakvierling-38"
+    ],
     "name": "2 cm Flakvierling 38",
     "firearm": "flakvierling38",
     "description": "Nemački četvorocevni protivavionski top; partizani su ga zaplenili od Nemaca i postavili na Stuart.",
@@ -1509,6 +1548,9 @@
     "source": "https://en.wikipedia.org/wiki/2_cm_Flak_30/38/Flakvierling"
   },
   "flak-88": {
+    "models": [
+      "3d/artiljerija/flak-88"
+    ],
     "name": "Flak 36",
     "description": "Nemački 88-mm protivavionski top; topovi ove porodice branili su Beograd 1944.",
     "group": "gun",
@@ -1519,26 +1561,19 @@
     "note": "Pregledi borbi navode nemačku 88-mm protivavionsku vatru kod Beograda i u borbi s bugarskim tenkovima kod Pirota; izvori ne utvrđuju da li je konkretno Flak 18 ili Flak 36 ([Beograd](https://plane-encyclopedia.com/ww2/8-8-cm-flak-18-36-37/), [Pirot](https://tanks-encyclopedia.com/88-flak-18-flak-36-and-flak-37/))."
   },
   "mortar-81": {
+    "models": [
+      "3d/artiljerija/italijanski-minobacac"
+    ],
     "name": "Minobacač 81 mm",
     "description": "Italijanski pešadijski minobacač 81 mm Mod. 35, kakav je italijanska vojska vodila i u Jugoslaviji.",
     "group": "gun",
     "caliberMm": 81,
     "source": "https://en.wikipedia.org/wiki/Mortaio_da_81/14_Modello_35"
   },
-  "f4u-corsair": {
-    "name": "F4U Corsair",
-    "description": "Američki pomorski lovac; nad Jugoslavijom nije leteo.",
-    "group": "aircraft",
-    "source": "https://en.wikipedia.org/wiki/Vought_F4U_Corsair",
-    "speedKmh": 717,
-    "massKg": 4238,
-    "powerHp": 2380,
-    "armament": "6 × 12,7 mm M2 Browning",
-    "bombLoad": "do 1.814 kg",
-    "crew": "1",
-    "note": "Brzina, masa, snaga, naoružanje, bombe, posada iz infoboksa Vikipedije, [Vought F4U Corsair](https://en.wikipedia.org/wiki/Vought_F4U_Corsair)."
-  },
   "field-gun-75": {
+    "models": [
+      "3d/artiljerija/poljski-top"
+    ],
     "name": "Poljski top 75 mm",
     "description": "Poljski top iz Jablanice, neprepoznatog porekla.",
     "group": "gun",
@@ -1933,6 +1968,10 @@
     "note": "Infookvir Wikipedije važi za ceo niz, i šestotočkaše; oklop je iz teksta o 232, a od jula 1942. bio je do 30 mm. Upotreba u Jugoslaviji: [BK 0470](https://bandenkampf.blogspot.com/2020/06/bk0470.html)."
   },
   "ba-20": {
+    "models": [
+      "3d/oklopna-vozila/ba-20",
+      "3d/oklopna-vozila/ba-20-2"
+    ],
     "name": "BA-20",
     "description": "Sovjetska oklopna kola sa mitraljezom; jedna zaplenjena na Istočnom frontu bila su 1942. kod SS divizije Prinz Eugen u Jugoslaviji, a početkom 1943. su u operaciji Weiss pala niz zaleđenu padinu u Bosni i Hercegovini.",
     "group": "tank",
@@ -1962,6 +2001,9 @@
     "crew": "2"
   },
   "kettenkrad": {
+    "models": [
+      "3d/automobili/kettenkrad"
+    ],
     "name": "Kettenkrad",
     "description": "Nemački polugusenični motocikl i laki traktor, korišćen kao vozilo Wehrmachta tokom Drugog svetskog rata.",
     "group": "motorcycle",
@@ -1972,6 +2014,11 @@
     "powerHp": 36
   },
   "kubelwagen": {
+    "models": [
+      "3d/automobili/kubelwagen",
+      "3d/automobili/kubelwagen-s-krovom"
+    ],
+    "defaultModel": "3d/automobili/kubelwagen",
     "name": "Kübelwagen",
     "description": "Nemački laki vojni automobil Volkswagen Typ 82, široko korišćen u jedinicama Wehrmachta.",
     "group": "car",
@@ -1982,6 +2029,9 @@
     "note": "[Vikipedija](https://en.wikipedia.org/wiki/Volkswagen_K%C3%BCbelwagen): prazan 725 kg, najveća ukupna masa 1.160 kg, brzina 80 km/h. Sudar koristi ukupnu masu."
   },
   "schwimmwagen": {
+    "models": [
+      "3d/automobili/schwimmwagen"
+    ],
     "name": "Schwimmwagen",
     "description": "Nemački amfibijski automobil Volkswagen Typ 166 za izviđačke i inženjerijske jedinice; konkretna upotreba u Jugoslaviji nije potvrđena.",
     "group": "car",
@@ -1992,6 +2042,9 @@
     "powerHp": 25
   },
   "volkswagen-82e": {
+    "models": [
+      "3d/automobili/volkswagen-82e"
+    ],
     "name": "Volkswagen 82E",
     "description": "Nemački putnički automobil na šasiji Kübelwagena sa karoserijom nalik Beetleu; upotreba u Jugoslaviji nije potvrđena.",
     "group": "car",
@@ -2001,6 +2054,12 @@
     "note": "Procena (nema podatka u izvorima): masa i brzina kao Kübelwagen, na čijem je postolju 82E."
   },
   "willys-mb": {
+    "models": [
+      "3d/automobili/willys-mb",
+      "3d/automobili/willys-mb-sa-krovom",
+      "3d/automobili/willys-mb-lowpoly"
+    ],
+    "defaultModel": "3d/automobili/willys-mb",
     "name": "Willys MB",
     "description": "Američki laki terenski automobil, džip; nemački padobranci zaplenili su nekoliko savezničkih džipova posle desanta na Drvar 1944.",
     "group": "car",
@@ -2014,6 +2073,9 @@
     "note": "Džipovi u Drvaru: [Bandenkampf 0299](https://bandenkampf.blogspot.com/2017/12/bk0299.html)."
   },
   "ford-model-a": {
+    "models": [
+      "3d/automobili/ford-model-a"
+    ],
     "name": "Ford Model A",
     "description": "Putnički automobil američkog proizvođača Ford iz međuratnog perioda; njegova upotreba na jugoslovenskom ratištu nije potvrđena.",
     "group": "car",
@@ -2023,6 +2085,9 @@
     "note": "Infoboks: 1.027–1.118 kg prazan, brzina oko 105 km/h; masa je donja granica."
   },
   "ford-model-a-sedan": {
+    "models": [
+      "3d/automobili/ford-a-limuzina"
+    ],
     "name": "Ford A limuzina",
     "description": "Limuzinska karoserijska varijanta američkog automobila Ford Model A; njena upotreba na jugoslovenskom ratištu nije potvrđena.",
     "group": "car",
@@ -2032,6 +2097,9 @@
     "note": "Infoboks: 1.027–1.118 kg prazan, brzina oko 105 km/h; limuzina uzima gornju granicu."
   },
   "gaz-aaa": {
+    "models": [
+      "3d/kamioni/gaz-aaa"
+    ],
     "name": "GAZ-AAA",
     "description": "Sovjetski troosovinski kamion; korišćen je u Crvenoj armiji, ali konkretna isporuka ili upotreba u Jugoslaviji nije potvrđena.",
     "group": "truck",
@@ -2041,6 +2109,9 @@
     "note": "Masa 2.390 kg prazan je iz infoboksa. Procena (nema podatka u izvorima): brzina 60 km/h kao ZIS-5, sovjetski kamion istog doba."
   },
   "opel-blitz-sanitet": {
+    "models": [
+      "3d/kamioni/sanitetski-blitz"
+    ],
     "name": "Sanitetski Blitz",
     "description": "Nemački sanitetski kamion na šasiji Opel Blitz, sa zatvorenim prostorom za prevoz ranjenika.",
     "group": "truck",
@@ -2052,6 +2123,9 @@
     "powerHp": 75
   },
   "zis-5": {
+    "models": [
+      "3d/kamioni/zis-5"
+    ],
     "name": "ZIS-5",
     "description": "Sovjetski srednji kamion za prevoz tereta; široko korišćen u Crvenoj armiji, ali konkretna upotreba u Jugoslaviji nije potvrđena.",
     "group": "truck",
@@ -2061,6 +2135,9 @@
     "note": "Masa 3.100 kg i brzina 60 km/h su iz izvora; izvor ne kaže da li je masa prazna ili puna."
   },
   "katyusha": {
+    "models": [
+      "3d/kamioni/katjusa"
+    ],
     "name": "Katjuša",
     "description": "Sovjetski višecevni raketni bacač BM-13; gardijski minobacački pukovi Crvene armije koristili su ga u borbama za oslobođenje Srbije i na pravcu prema Beogradu 1944.",
     "group": "truck",
@@ -2181,6 +2258,36 @@
     "source": "https://en.wikipedia.org/wiki/M3_half-track",
     "note": "Procena (nema podatka u izvorima): masa i brzina kao M3, čija je M5A1 inačica (infoboks: 17.650 lb, 72 km/h)."
   },
+  "m3a1-scout-car": {
+    "name": "M3A1 Scout Car",
+    "description": "Američka izviđačka oklopna kola sa mitraljezom .50 na šini; partizani su dva imali u 1. tenkovskoj brigadi 1944–1945.",
+    "group": "carrier",
+    "massKg": 5670,
+    "speedKmh": 80,
+    "powerHp": 110,
+    "armament": ".50 M2 Browning, 1–2 .30 Browning",
+    "crew": "8",
+    "structure": "armored",
+    "source": "https://en.wikipedia.org/wiki/M3_scout_car",
+    "note": "Posada: vozač i komandir i šest mesta pozadi. Oklop najviše 13 mm, najtanji nije naveden."
+  },
+  "m7-priest": {
+    "name": "M7 Priest",
+    "description": "Američka samohodna haubica 105 mm na postolju tenka M3/M4; partizani su je imali u proleće 1945. i zvali je „Šerman”.",
+    "group": "tank",
+    "massKg": 22970,
+    "speedKmh": 39,
+    "powerHp": 400,
+    "armorMm": [
+      62,
+      12
+    ],
+    "armament": "105 mm haubica M1/M2, 12,7 mm M2 Browning",
+    "crew": "8",
+    "structure": "armored",
+    "source": "https://en.wikipedia.org/wiki/M7_Priest",
+    "note": "Snaga: infoboks daje 400 ili 340 KS za dva motora, ne kaže koji je koji; uzeto je 400. Top se diže do 35°."
+  },
   "humber-lrc": {
     "name": "Humber LRC",
     "description": "Britanski laki izviđački oklopni automobil; služio je u Italiji, a u Jugoslaviji nije potvrđen.",
@@ -2193,6 +2300,9 @@
     "source": "https://en.wikipedia.org/wiki/Humber_Light_Reconnaissance_Car"
   },
   "opel-maultier": {
+    "models": [
+      "3d/kamioni/opel-maultier"
+    ],
     "name": "Opel Maultier",
     "description": "Nemački polugusenični kamion Opel Blitz; njegova upotreba u Jugoslaviji nije potvrđena.",
     "group": "truck",
@@ -2205,6 +2315,9 @@
     "powerHp": 75
   },
   "polski-fiat-621": {
+    "models": [
+      "3d/kamioni/polski-fiat-621"
+    ],
     "name": "Polski Fiat 621",
     "description": "Poljski kamion, posle 1939. i u nemačkoj službi; njegova upotreba u Jugoslaviji nije potvrđena.",
     "group": "truck",
@@ -2411,6 +2524,9 @@
     "crew": "4"
   },
   "maxim-1910": {
+    "models": [
+      "3d/artiljerija/maxim-m1910"
+    ],
     "name": "Maxim M1910",
     "description": "Sovjetski teški mitraljez 7,62 mm na Sokolovljevom postolju sa točkovima i štitom.",
     "group": "gun",
@@ -2611,20 +2727,6 @@
     "structure": "tank",
     "source": "https://en.wikipedia.org/wiki/Jagdpanther"
   },
-  "goliath": {
-    "name": "Goliath (Sd.Kfz. 303)",
-    "description": "Nemačka daljinski upravljana gusenična mina; nije bila u Jugoslaviji, nego u Italiji, Varšavi, Normandiji i južnoj Francuskoj.",
-    "group": "carrier",
-    "massKg": 430,
-    "speedKmh": 6,
-    "powerHp": 12.5,
-    "armament": "100 kg eksploziva",
-    "crew": "daljinski",
-    "structure": "soft",
-    "basis": "benzinska inačica Sd.Kfz. 303",
-    "source": "https://en.wikipedia.org/wiki/Goliath_tracked_mine",
-    "note": "Električna inačica Sd.Kfz. 302 ima 370 kg i 60 kg eksploziva."
-  },
   "me-262": {
     "size": {
       "length": 10.6,
@@ -2632,7 +2734,7 @@
       "width": 12.6
     },
     "sizeSource": "https://en.wikipedia.org/wiki/Messerschmitt_Me_262",
-    "name": "Me 262 A-1a",
+    "name": "Messerschmitt Me 262 A-1a",
     "description": "Nemački mlazni lovac; nije bio u Jugoslaviji, nego nad Nemačkom i zapadnom Evropom 1944–1945.",
     "group": "aircraft",
     "unladenMassKg": 3795,
@@ -2652,7 +2754,7 @@
       "width": 9
     },
     "sizeSource": "https://en.wikipedia.org/wiki/Polikarpov_I-16",
-    "name": "I-16 tip 24",
+    "name": "Polikarpov I-16 tip 24",
     "description": "Sovjetski lovac; nije bio u Jugoslaviji, nego u Španiji i na sovjetskom frontu.",
     "group": "aircraft",
     "unladenMassKg": 1490,

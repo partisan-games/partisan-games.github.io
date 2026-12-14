@@ -115,6 +115,8 @@ export default class CampEnvironment {
       tower.setState('sweeping')
       // the beam stops at walls on screen as it does for the guards (`litAt`)
       for (const light of tower.lights) {
+        // Snow keeps its surface detail inside the beam; detection uses its cone, not its power.
+        light.intensity *= .35
         light.castShadow = true
         light.shadow.mapSize.set(searchlightShadow, searchlightShadow)
         light.shadow.camera.far = light.distance

@@ -7,25 +7,64 @@
   ],
   "variant": {
     "path": "assets/models/vehicle/armored-car/sdkfz-222/german-dunkelgrau.glb",
-    "sha256": "fbe42d7bc3c73702fa6f82fe5313d01fac381fcbad1a07993b3b40f542015c06"
+    "sha256": "d58c5334cb451d9e35c262c472fb2493cf53e2bcf118e41da58bd8cebadc02e5"
   },
-  "referenceSha256": {
+  "initialReferenceSha256": {
     "assets/models/vehicle/armored-car/sdkfz-222/model.glb": "eca9a866a4939860c3736ae7822ef9ed0426aa4cef25ed3b4ad7a24cec13e46e",
     "assets/models/vehicle/armored-car/panhard-178/german-dunkelgrau.glb": "24efffa455989dcc9dacacb2dbcb2fccce5424219276e6a5e1b7025dee0435f7"
   },
   "sha256": {
     "assets/images/sources/vehicles/sdkfz-222-dunkelgrau/body-generated.png": "6e5f5ec40af5013244ac618ad1d77be9ea44f7e9d3fc33a37739e79848cef56b",
     "assets/images/sources/vehicles/sdkfz-222-dunkelgrau/body.webp": "66ccb9063ec8395f1f91d3d5b180a426d7ab954b545332b3b7d75c37e3df4e59",
-    "assets/images/sources/vehicles/sdkfz-222-dunkelgrau/wheels-generated.png": "71008acfd8c158c0ae712d7d5b6ef7007969b36b26f75a829585dc580d78a04a",
-    "assets/images/sources/vehicles/sdkfz-222-dunkelgrau/wheels.webp": "2f594401846d820543ff014597c56e8eb6ff7bf2aa3da417263c34a26e914a0c"
+    "assets/images/sources/vehicles/sdkfz-222-dunkelgrau/wheels-before-details.png": "71008acfd8c158c0ae712d7d5b6ef7007969b36b26f75a829585dc580d78a04a",
+    "assets/images/sources/vehicles/sdkfz-222-dunkelgrau/wheels-before-details.webp": "2f594401846d820543ff014597c56e8eb6ff7bf2aa3da417263c34a26e914a0c",
+    "assets/images/sources/vehicles/sdkfz-222-dunkelgrau/wheels-generated.png": "7558c54ac443af54200a033478de281b3fe6abf62bf96ca43e8e13a3ba0c022e",
+    "assets/images/sources/vehicles/sdkfz-222-dunkelgrau/wheels.webp": "bd6dd9236492ef564ffde7f30cd8f0bf13f1ea2ef2c20d5d71d4461a9e7e980b"
   },
   "generations": [
+    {
+      "output": "wheels-generated.png",
+      "references": [
+        "assets/images/sources/vehicles/sdkfz-222-dunkelgrau/wheels-before-details.png"
+      ],
+      "prompt": "Edit this square 3D vehicle wheel UV texture atlas. Make a LOCAL surface-detail addition only on the circular wheel side in the lower-right quadrant. Preserve the exact center, all concentric ring diameters, triangular hub, positions and shapes of every UV island. Add a few clearly visible asymmetric wear details that help the eye see the wheel rotate: on the charcoal RUBBER SIDEWALL put a small grouping of three shallow molded bars near 1 o'clock, two uneven dusty grey scuff marks near 7 o'clock, and a short thin crescent scratch near 10 o'clock. Keep most of the sidewall dark, with these individual marks around 20–35 RGB levels lighter so they survive reduction to 512px. On the dark cool-grey METAL RIM ring add several small bolt-head details and a few short irregular pale-grey paint chips concentrated in the lower-left arc, with one darker scrape at 3 o'clock. The wear is restrained and is not distributed identically around the circle. The rubber stays rubber and the rim stays painted steel. Use the existing subtle realistic texture style, dark palette and soft highlights. Preserve all existing tread geometry on the left, the top-right hardware and the triangular wheel hub drawing. No lettering, logos, symbols or change to the black atlas background. Flat square UV image, edge to edge.",
+      "preparation": "python -B assets/images/sources/vehicles/sdkfz-222-dunkelgrau/prepare-wheel-details.py",
+      "mask": {
+        "center": [
+          383.65,
+          369.27
+        ],
+        "innerRadius": 0,
+        "outerRadius": 136,
+        "canvas": [
+          512,
+          512
+        ]
+      },
+      "verification": {
+        "changedImagePixels": 54708,
+        "protectedRegions": "Pikseli van kružnog UV ostrva, uključujući gazište i zasebne delove atlasa, isti su kao pre dorade.",
+        "model": "Promenjen je samo bufferView slike točkova. Ostali bufferView podaci, čvorovi, materijali, accessori i animacije upoređeni su i isti su.",
+        "visual": "Pregledan vlasnikov WebM sa ekscentričnim izgledom točkova i lokalni prikaz istog boka pre i posle ispravke. Vlasnik je proverio ispravku u radu.",
+        "alignment": {
+          "cause": "Nelinearno UV poravnanje pomeralo je i krivilo nacrtane kružnice u odnosu na projekciju ose točka.",
+          "measuredRimOffsetPixelsBefore": 14.423,
+          "measuredRimOffsetPixelsAfter": 0.414,
+          "method": "Kružni deo poravnat radijalno prema izmerenoj projekciji ose u UV-u. Ostala ostrva koriste postojeće poravnanje."
+        },
+        "ownerFeedback": {
+          "date": "2026-12-14",
+          "message": "vidim, radi."
+        }
+      },
+      "reconstruction": "Raspored zavrtanja, reljefnih crtica, prašine i ogrebotina predstavlja likovnu rekonstrukciju."
+    },
     {
       "output": "body-generated.png",
       "prompt": "Create a replacement game UV atlas for a 3D Sd.Kfz. 222 armored car. Image 1 is the exact technical layout of the current UV atlas: maintain the 512x512 square framing and pixel-exact locations, extents and outlines of every existing panel, turret strip, grille, hatch, port, recessed cavity and vehicle detail. Trace and redraw the details in place in the visual treatment of image 2 (a Panhard atlas used only as a style reference, NEVER copy its layout). Use a uniform matte cool charcoal armor color around RGB 61,64,66 with clean fine dark recessed lines, highlights on hardware, little surface grain. Redraw all dirt and mottled green brown material areas as clean dark gray armor, preserve deliberate vent holes dark. Avoid decorative new greebles, lettering, vehicle emblems, heavy scratches and stains. Orthographic flattened UV atlas, square canvas edge to edge, no perspective view, no frame."
     },
     {
-      "output": "wheels-generated.png",
+      "output": "wheels-before-details.png",
       "prompt": "Create a replacement square game UV atlas of Sd.Kfz. 222 wheels. Image 1 is the exact technical layout: reproduce the position, orientation, scale and boundaries of every shape without moving any shape. Image 2 is style reference only, never its layout. In the leftmost approximately 40 percent of the square, redraw the long upright wrapping tire tread, same individual diagonal tread-block layout as the original, in clean dark charcoal rubber. In the lower-right quadrant, redraw the wheel side concentric with the original, tire sidewall in dark rubber, the metal wheel rim and distinctive triangular hub inside it in cool charcoal painted armor RGB 61,64,66. The upper right multipart hubs and brackets stay exactly put, in the same charcoal paint. Small holes remain dark. No text, symbols, heavy grime or scratches. Subtle realistic rubber and steel tones, clean legible edges like the style reference; flat orthographic technical atlas. Fill the entire square canvas; no frame."
     }
   ]

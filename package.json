@@ -20,7 +20,8 @@
     "mobile-check": "node scripts/mobile-check.js",
     "load-size": "node scripts/load-size.js",
     "catalog-address": "node --disable-warning=ExperimentalWarning --import ./tests/unit/setup/register.js scripts/catalog-address.js",
-    "verify": "npm run lint && npm test && npm run check && npm run smoke"
+    "verify": "npm run lint && npm test && npm run check && npm run smoke",
+    "bot": "node --disable-warning=ExperimentalWarning --import ./tests/unit/setup/register.js scripts/bot.js"
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",

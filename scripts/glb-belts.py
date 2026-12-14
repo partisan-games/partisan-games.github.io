@@ -42,7 +42,7 @@ LINKS = {
     'stug-iii': 93, 'stug-iii-g': 93,  # the Panzer III's track
     'su-85': 72,  # the T-34's track
     'isu-122': 86,
-    'panzer-i-ausf-a': 99, 'panzer-iv-ausf-g': 99,
+    'panzer-i-lowpoly': 99, 'panzer-iv-ausf-g': 99,
     'sherman-v': 83,  # the M4A4's longer hull (VVSS)
     'su-76': 72,  # Osprey, Machine of the month: SU-76M
     'isu-152': 86,  # the IS-2's track

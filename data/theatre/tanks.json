@@ -120,7 +120,9 @@
       "country": "SAD",
       "armies": ["Partizani"],
       "whereWhen": "Proleće 1945; partizani su ga zvali „Šerman”",
-      "sources": "[Pokret otpora](https://tanks-encyclopedia.com/ww2/yugoslav-resistance/)"
+      "sources": "[Pokret otpora](https://tanks-encyclopedia.com/ww2/yugoslav-resistance/)",
+      "models": ["3d/tenkovi/m7-priest"],
+      "statistics": ["m7-priest"]
     },
     {
       "name": "M8 HMC",
@@ -181,7 +183,8 @@
       "armies": ["NDH"],
       "whereWhen": "1941–1945",
       "sources": "[NDH](https://tanks-encyclopedia.com/ww2/croatia/)",
-      "models": ["3d/tenkovi/panzer-i", "3d/tenkovi/panzer-i-ausf-a"],
+      "models": ["3d/tenkovi/panzer-i", "3d/tenkovi/panzer-i-lowpoly"],
+      "defaultModel": "3d/tenkovi/panzer-i",
       "statistics": ["panzer-i"]
     },
     {
@@ -200,6 +203,7 @@
       "whereWhen": "Aprilski rat, sa Panzerom IV oko 400 tenkova; kolona Grupe armija E 1944 ([foto](https://commons.wikimedia.org/wiki/File:Breakthrough_of_Army_Group_E_from_Greece.jpg))",
       "sources": "[Kraljevina](https://tanks-encyclopedia.com/ww2/yugoslavia/), [Commons](https://commons.wikimedia.org/wiki/File:Breakthrough_of_Army_Group_E_from_Greece.jpg)",
       "models": ["3d/tenkovi/panzer-iii", "3d/tenkovi/panzer-iii-teski", "3d/tenkovi/panzer-iii-lowpoly", "3d/tenkovi/panzer-iii-l", "3d/tenkovi/panzer-iii-n"],
+      "defaultModel": "3d/tenkovi/panzer-iii",
       "statistics": ["panzer-iii", "panzer-iii-heavy"]
     },
     {
@@ -259,6 +263,7 @@
       "whereWhen": "19. i 20. oklopni puk u Trstu, 2. maj 1945",
       "sources": "[DigitalNZ](https://digitalnz.org/records/22317247), [Race for Trieste](https://en.wikipedia.org/wiki/Race_for_Trieste)",
       "models": ["3d/tenkovi/sherman-m4-lowpoly", "3d/tenkovi/sherman-m4", "3d/tenkovi/sherman-m4a4", "3d/tenkovi/sherman-m4a1", "3d/tenkovi/sherman-m4a3", "3d/tenkovi/sherman-76-lowpoly", "3d/tenkovi/sherman-firefly"],
+      "defaultModel": "3d/tenkovi/sherman-m4-lowpoly",
       "statistics": ["m4-sherman", "m4a1-sherman", "m4a3-sherman", "m4a4-sherman", "sherman-76", "sherman-firefly"]
     },
     {

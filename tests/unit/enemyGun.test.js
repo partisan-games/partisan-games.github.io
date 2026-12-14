@@ -41,6 +41,21 @@ test('a German gun turns to the tank in reach and hits it each time it has reloa
   assert.equal(taken(), enemyGun.damage * 2)
 })
 
+test('a level may have its gun fire less often, every interval of its own', () => {
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(3, 2, 6))
+  const target = { x: 0, y: 1, z: 40, mesh, alive: true, takeHit() {} }
+  const clock = new GameClock()
+  const gun = new EnemyGun({ x: 0, z: 0, target, world: { rigidBodies: [mesh] }, clock, random: () => 0, interval: 12 })
+  wait(clock, enemyGun.firstShot)
+  gun.update()
+  wait(clock, 11)
+  gun.update()
+  assert.equal(gun.shotsFired, 1, 'not again before its own interval')
+  wait(clock, 1)
+  gun.update()
+  assert.equal(gun.shotsFired, 2)
+})
+
 test('it holds fire beyond its reach, and a wall in the way takes its shell', () => {
   const far = range(enemyGun.reach + 5)
   wait(far.clock, enemyGun.firstShot)

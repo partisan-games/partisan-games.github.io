@@ -70,3 +70,21 @@ test('computer ranging does not bypass the permission to fire, nor spend its wai
   ai.update()
   assert.equal(cannon.shotsFired, 1)
 })
+
+for (const spread of [.02, .05])
+  test(`the computer lets fire go within ${spread * 100} % of the power it means`, () => {
+    const clock = new GameClock()
+    const target = new FieldGun({ x: 20 })
+    // the highest draw of Math.random is just under 1
+    const forces = [0, 1 - 1e-12].map(draw => {
+      const cannon = new FieldGun({ x: 80, yaw: Math.PI, targets: [target] })
+      const ai = new CannonAI({ cannon, target, clock, spread, random: () => draw })
+      ai.prepareAim()
+      const meant = ai.nextForce
+      clock.advance(1.2)
+      ai.update()
+      return ai.lastShot.force / meant
+    })
+    assert.ok(Math.abs(forces[0] - (1 - spread)) < 1e-9, `${forces[0]} is ${spread} short`)
+    assert.ok(Math.abs(forces[1] - (1 + spread)) < 1e-9, `${forces[1]} is ${spread} long`)
+  })

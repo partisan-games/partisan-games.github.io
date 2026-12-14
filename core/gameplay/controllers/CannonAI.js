@@ -3,13 +3,15 @@ import Cooldown from '../Cooldown.js'
 /**
  * The computer at a field gun: it opens on the target at a random elevation with a power somewhat short or long,
  * watches where each shot lands and corrects the next towards the target, halving its correction once it has missed
- * on both sides. It fires once each wait of the game `clock` is over and the gun may fire. The gun has `forward`,
+ * on both sides. It fires once each wait of the game `clock` is over and the gun may fire, at a power within `spread`
+ * of the one it means, a share of it, as a held key lets fire go. The gun has `forward`,
  * `elevation`, `force`, `forceFor(point, elevation)`, `launch()`, `hasActiveShot`, `shells` and `settings`, with its
  * `minForce`, `maxForce` and the `aimElevations` to open with; the target has `x`, `y` and `health`.
  */
 export default class CannonAI {
-  constructor({ cannon, target, clock, random = Math.random }) {
+  constructor({ cannon, target, clock, spread = .02, random = Math.random }) {
     this.cannon = cannon
+    this.spread = spread
     this.target = target
     this.random = random
     this.nextForce = null
@@ -74,7 +76,7 @@ export default class CannonAI {
     const { minForce, maxForce } = cannon.settings
     if (this.nextForce === null) this.prepareAim()
     cannon.elevation = this.elevation
-    cannon.force = Math.max(minForce, Math.min(maxForce, this.nextForce * (.98 + this.random() * .04)))
+    cannon.force = Math.max(minForce, Math.min(maxForce, this.nextForce * (1 + this.spread * (2 * this.random() - 1))))
     const { force } = cannon
     const health = this.target.health.current
     if (cannon.launch()) {

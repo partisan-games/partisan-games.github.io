@@ -4,10 +4,12 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { createTexture } from '/core3d/helpers.js'
 import { dirLight, hemLight } from '/core3d/light.js'
 import { Ammo, createRigidBody } from '/core3d/physics/index.js'
+import limitVisibility from '/core3d/visibility.js'
+import { isTouchScreen } from '/config.js'
 
 export const canyon = { river: { near: -24, far: -28 }, riverBed: -1.5, water: -.4, wall: { width: 160 } }
 
-const palette = { haze: 0xc7d1d6, limestone: 0xd4cbb5, soil: 0x92917a, water: 0x497e7e }
+const palette = { haze: 0xc7d1d6, limestone: 0xc3c1b5, soil: 0x989b90, water: 0x497e7e }
 
 // Cross-section from the river to the gun. The shallow terrace is a scenic reconstruction.
 const profile = [[-23, 0], [-18, 1.2], [-10, 1.2], [-5, .4], [-2, 0]]
@@ -26,8 +28,46 @@ function material(file, color, repeat = 1) {
   const map = createTexture({ file, repeat })
   map.colorSpace = THREE.SRGBColorSpace
   map.magFilter = THREE.LinearFilter
+  map.minFilter = THREE.LinearMipmapLinearFilter
+  map.anisotropy = 4
   const made = new THREE.MeshLambertMaterial({ map, color })
   made.userData.outlineParameters = { visible: false }
+  return made
+}
+
+/** Damp earth and pale river gravel form broad patches, in metres, without another terrain draw. */
+function earthMaterial() {
+  const made = material('terrain/rocks.jpg', palette.soil)
+  const soil = createTexture({ file: 'terrain/dirt.jpg' })
+  const gravel = createTexture({ file: 'terrain/sand.jpg' })
+  for (const map of [soil, gravel]) {
+    map.colorSpace = THREE.SRGBColorSpace
+    map.magFilter = THREE.LinearFilter
+    map.minFilter = THREE.LinearMipmapLinearFilter
+    map.anisotropy = 4
+  }
+  made.onBeforeCompile = shader => {
+    Object.assign(shader.uniforms, { soilMap: { value: soil }, gravelMap: { value: gravel } })
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec2 vGround;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGround = (modelMatrix * vec4(transformed, 1.)).xz;')
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying vec2 vGround;\nuniform sampler2D soilMap;\nuniform sampler2D gravelMap;')
+      .replace('#include <map_fragment>', `
+        vec4 stone = texture2D(map, vMapUv);
+        float patches = sin(vGround.x * .23 + sin(vGround.y * .19)) * .3
+          + cos(vGround.y * .31 - vGround.x * .13) * .25 + .5;
+        float grit = dot(stone.rgb, vec3(.18));
+        vec4 earth = texture2D(soilMap, vGround / 5.) * vec4(.83, .88, .91, 1.);
+        vec4 sand = texture2D(gravelMap, vGround / 3.) * vec4(.92, .97, 1., 1.);
+        vec4 ground = mix(stone, earth, smoothstep(.22, .7, patches + grit));
+        diffuseColor *= mix(ground, sand, smoothstep(.76, 1.12, patches - grit * .3) * .55);`)
+  }
+  made.customProgramCacheKey = () => 'jablanica-earth'
+  made.addEventListener('dispose', () => {
+    soil.dispose()
+    gravel.dispose()
+  })
   return made
 }
 
@@ -228,9 +268,9 @@ function wire(scenery) {
   }
 }
 
-export function buildCanyon({ scene, physics, scenery, scope, fortFront }) {
+export function buildCanyon({ scene, camera, physics, scenery, scope, fortFront }) {
   const random = seeded(1943)
-  const earth = material('terrain/rocks.jpg', palette.soil)
+  const earth = earthMaterial()
   const rock = material('walls/stone-wall.jpg', palette.limestone)
   rock.vertexColors = true
   const looseRock = material('terrain/rocks.jpg', 0xc2baa4)
@@ -256,13 +296,16 @@ export function buildCanyon({ scene, physics, scenery, scope, fortFront }) {
   scene.add(water, new THREE.LineSegments(rippleGeometry, foam), skyline(rock), bankDetails(random, looseRock, scope, scenery))
   wire(scenery)
   courtyardTree(scenery, fortFront)
-  scene.fog = new THREE.Fog(palette.haze, 17, 75)
-  hemLight({ scene, skyColor: 0xe3edf0, groundColor: 0x9e937d, intensity: 1.5 })
+  limitVisibility({ scene, camera, clear: 24, metres: 75, color: palette.haze })
+  hemLight({ scene, skyColor: 0xe3edf0, groundColor: 0x8f9691, intensity: 1.5 })
   const focus = new THREE.Object3D()
   focus.position.set(0, 0, -13)
   scene.add(focus)
-  const sun = dirLight({ scene, target: focus, pos: [-24, 32, 12], color: 0xffe1b0,
-    intensity: 2.25, area: 22, mapSize: 2048 })
+  const sun = dirLight({ scene, target: focus, pos: [-24, 32, 12], color: 0xffebd4,
+    intensity: 2, area: 22, mapSize: 2048 })
+  sun.castShadow = !isTouchScreen
+  sun.shadow.camera.near = 1
+  sun.shadow.camera.far = 80
   sun.shadow.normalBias = .025
   sun.shadow.bias = -.0002
 }

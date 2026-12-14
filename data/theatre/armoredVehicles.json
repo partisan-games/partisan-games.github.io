@@ -15,7 +15,7 @@
       "country": "Italija",
       "armies": ["Italijani", "Nemci", "NDH", "partizani"],
       "whereWhen": "Italijanski vodovi u Sloveniji i Dalmaciji od 1942, IV oklopna grupa „Nizza” u Albaniji; Brlog, april 1943; posle kapitulacije Italije Nemci protiv partizana, a partizani su neke zaplenili septembra 1943",
-      "sources": "[Tanks Encyclopedia](https://tanks-encyclopedia.com/ww2/italy/autoblinda-ab41/), po Dimitrijeviću i Saviću, *Oklopne jedinice na jugoslovenskom ratištu*",
+      "sources": "[Tanks Encyclopedia](https://tanks-encyclopedia.com/ww2/italy/autoblinda-ab41/), po Dimitrijeviću i Saviću, *Oklopne jedinice na jugoslovenskom ratištu*. Oprema: [WARCARS](https://warcars.net/autoblindo-ab41/) opisuje radio RF 3 M i preklopnu antenu na levom boku, uspravljenu na 3 m i potpuno izvučenu do 7 m; [Regio Esercito](https://www.regioesercito.it/pages/ab41.html) opisuje njen zadnji oslonac uz bok pri prikazu trupa municijske varijante. Sekundarni opisi opreme, bez potvrde konkretnog vozila ili jedinice i bez lokalne kopije.",
       "models": ["3d/oklopna-vozila/ab-41"],
       "statistics": ["ab-41"]
     },
@@ -32,7 +32,7 @@
       "armies": ["Nemci"],
       "whereWhen": "Zaplenjen, kod SS divizije Prinz Eugen; izgubljen na zaleđenoj padini, 1942",
       "sources": "[BK 0445](https://bandenkampf.blogspot.com/2019/08/bk0445.html)",
-      "models": ["3d/oklopna-vozila/ba-20"],
+      "models": ["3d/oklopna-vozila/ba-20", "3d/oklopna-vozila/ba-20-2"],
       "statistics": ["ba-20"]
     },
     {
@@ -50,14 +50,6 @@
       "armies": ["Nemci"],
       "whereWhen": "Zaplenjen, komandno vozilo SS divizije Prinz Eugen na putu Imotski–Split, septembar 1943",
       "sources": "[BK 0267](https://bandenkampf.blogspot.com/2017/09/bk0267.html), [BK 0334](https://bandenkampf.blogspot.com/2018/05/bk0334.html)"
-    },
-    {
-      "name": "Goliath (Sd.Kfz. 303)",
-      "country": "Nemačka",
-      "whereWhen": "Nije bio na jugoslovenskom ratištu; model je u katalogu.",
-      "models": ["3d/tenkovi/goliath"],
-      "statistics": ["goliath"],
-      "outOfWar": true
     },
     {
       "name": "Humber LRC",
@@ -78,7 +70,9 @@
       "country": "SAD",
       "armies": ["Partizani", "Sovjeti"],
       "whereWhen": "Dva u 1. tenkovskoj brigadi, 1944–1945; sovjetski 4. gardijski mehanizovani korpus u Beogradskoj operaciji, oktobar 1944",
-      "sources": "[Tanks Encyclopedia](https://www.tanks-encyclopedia.com/ww2/yugoslavia/light-tank-m3a3-with-7-5-cm-pak-40), [Beogradska operacija](http://www.promacedonia.org/bo/index.htm)"
+      "sources": "[Tanks Encyclopedia](https://www.tanks-encyclopedia.com/ww2/yugoslavia/light-tank-m3a3-with-7-5-cm-pak-40), [Beogradska operacija](http://www.promacedonia.org/bo/index.htm)",
+      "models": ["3d/oklopna-vozila/m3a1-scout-car"],
+      "statistics": ["m3a1-scout-car"]
     },
     {
       "name": "M5A1 polugusenično",
@@ -93,7 +87,7 @@
       "armies": ["Nemci"],
       "whereWhen": "Borbena grupa Eberlein, pruga Busovača–Lašva kod Travnika, 25. 2. 1945",
       "sources": "[BK 0208](https://bandenkampf.blogspot.com/2017/03/bk0208.html)",
-      "models": ["3d/vozovi/oklopna-lokomotiva-br-57", "3d/vozovi/oklopni-vagon"]
+      "models": ["3d/vozovi/oklopni-vozovi/oklopna-lokomotiva-br-57", "3d/vozovi/oklopni-vozovi/oklopni-vagon"]
     },
     {
       "name": "Oklopni voz BP-42",
@@ -142,7 +136,7 @@
       "armies": ["Nemci"],
       "whereWhen": "Split, septembar 1943 (fotografija); LSSAH u Makedoniji, april 1941; grenadirski puk 92 u Splitu, 27. 9. 1943",
       "sources": "[Bundesarchiv](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-049-1553-34,_Jugoslawien,_Split,_Flagge_auf_Panzer.jpg), [BK 0027](https://bandenkampf.blogspot.com/2015/08/bk0027.html), [BK 0031](https://bandenkampf.blogspot.com/2015/08/bk0031.html), [BK 0209](https://bandenkampf.blogspot.com/2017/03/bk0209.html), [BK 0336](https://bandenkampf.blogspot.com/2018/05/bk0336.html)",
-      "models": ["3d/oklopna-vozila/sd-kfz-222", "3d/oklopna-vozila/sd-kfz-222-2", "3d/oklopna-vozila/sd-kfz-222-3"],
+      "models": ["3d/oklopna-vozila/sd-kfz-222", "3d/oklopna-vozila/sd-kfz-222-2"],
       "statistics": ["sdkfz-222"]
     },
     {

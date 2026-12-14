@@ -9,8 +9,9 @@ export const interceptor = { overtake: 4.87, passOffset: 3.89, clearance: 3.25 }
 
 /**
  * Flies a fighter past `plane` once: head on at its own speed, or from behind slowly overtaking it, at the plane's
- * height just above or below it, whichever side `random` picks where there is room. The body has `forward`, `dead`
- * and `steer(vx, vy)`; the plane has `x`, `y`, `vx` and `dead`.
+ * height just above or below it, whichever side `random` picks where there is room. It starts at that height, so it
+ * never meets the plane before it gets there. The body has `forward`, `dead` and `steer(vx, vy)`; the plane has `x`,
+ * `y`, `vx` and `dead`.
  */
 export default class Interceptor {
   constructor(body, { plane, groundAt = () => 0, random = Math.random }) {
@@ -19,6 +20,7 @@ export default class Interceptor {
     const roomBelow = plane.y - interceptor.passOffset > groundAt(plane.x) + interceptor.clearance
     /** 1 passes above the plane, -1 below. */
     this.passSide = roomBelow && random() < .5 ? -1 : 1
+    body.y = plane.y + this.passSide * interceptor.passOffset
   }
 
   update() {

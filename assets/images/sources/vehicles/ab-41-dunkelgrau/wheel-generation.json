@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-14",
+  "tool": "built-in image_gen",
+  "guide": "guide-wheels.png",
+  "output": "painted-wheels.png",
+  "prompt": "Create a fresh production game albedo texture sheet, exactly two front-on circular AB41 armoured-car wheels side by side on the attached clean guide. Image1 is the clean target layout. Image2 and3 are OLD original wheel textures as hardware-layout reference ONLY: draw fresh, do not recolour their pixels. Match their FIVE-spoked wheel and plain six-bolt cap respectively. Image4 is the previous new drawing as palette/material style ONLY, its six-spoked wheel and oversized rim were incorrect. Keep image1 framing and aspect ratio 2:1. The left wheel centre is (256,256) and right centre (768,256) in a1024x512 sheet. Both tyres have radius240. Both outer STEEL rims have radius149, only62percent of tyre radius. Both central hubs have radius27. All rings and hubs must be EXACTLY concentric, perfectly round, straight-on orthographic, with no perspective, ellipticity, tilt or directional lighting. LEFT: steel wheel with exactly FIVE straight narrow spokes spaced equally72degrees apart, one spoke pointing straight UP at12o'clock, others at2:24,4:48,7:12,9:36. Simple small circular centre hub. Five deep nearly-black triangular recesses between spokes. Preserve thin old-style rim, not a modern wide six-spoke alloy wheel. RIGHT: solid circular grey steel cover with small central axle cap and six restrained perimeter bolt heads. Rubber tyre sidewall surrounds both in a thick annulus. No rubber tread drawn across the front face, only thin subtle radial shoulders at the outermost edge. Style coherent restrained realistic PIXEL ART, sharp blocky deliberate clusters designed for final128x128 wheel texture. Matte cool charcoal Dunkelgrau painted steel RGB61,64,66, modest edges75,78,80, dark recesses25,27,28; rubber26,26,24 with restrained edge wear. Very low contrast, even albedo illumination, no strong baked highlight, no rust, no camouflage, logos, numerals, text, watermark, extra wheels or borders. Fresh original brushwork. Paint outside tyres a matching dark rubber padding. Exact mechanical proportions in the blank guide are mandatory.",
+  "references": [
+    {
+      "path": "guide-wheels.png",
+      "role": "Clean drawing guide with measured tyre/rim ratio."
+    },
+    {
+      "role": "Original five-spoke hardware layout; no source pixels reused.",
+      "historicalSourceFile": "assets/models/vehicle/armored-car/ab-41/model.glb#image45",
+      "sourceModelSha256": "77047de80c821dc0c0238fd31ab0253126171f152ae16dec7cfc2bb208bf914a"
+    },
+    {
+      "role": "Original six-bolt covered wheel layout; no source pixels reused.",
+      "historicalSourceFile": "assets/models/vehicle/armored-car/ab-41/model.glb#image48",
+      "sourceModelSha256": "77047de80c821dc0c0238fd31ab0253126171f152ae16dec7cfc2bb208bf914a"
+    },
+    {
+      "path": "painted-1.png#image45",
+      "role": "Prior new drawing, material palette only."
+    }
+  ],
+  "correction": "Replace six spokes and oversized rim. Register new circular details to original UV centre and hub/rim/tyre radii using wheel-registration.json.",
+  "verification": {
+    "ownerAcceptance": "pending",
+    "changedImages": [
+      45,
+      46,
+      48
+    ],
+    "unchangedImageCount": 94,
+    "unchangedMaterials": true,
+    "geometry": "prepare.py asserts original nodes, meshes, accessors, scenes and every non-image buffer payload unchanged.",
+    "rimMeasurements": [
+      {
+        "image": 45,
+        "uvAxlePixels": [
+          62.8174,
+          62.5526
+        ],
+        "fittedRimCenterPixels": [
+          62.8037,
+          62.5303
+        ],
+        "fittedRimRadiusPixels": 38.2817,
+        "rimCenterOffsetPixels": 0.0262
+      },
+      {
+        "image": 46,
+        "uvAxlePixels": [
+          63.7552,
+          62.6221
+        ],
+        "fittedRimCenterPixels": [
+          63.7325,
+          62.6184
+        ],
+        "fittedRimRadiusPixels": 38.3989,
+        "rimCenterOffsetPixels": 0.023
+      },
+      {
+        "image": 48,
+        "uvAxlePixels": [
+          63.2875,
+          62.9711
+        ],
+        "fittedRimCenterPixels": [
+          63.2275,
+          62.901
+        ],
+        "fittedRimRadiusPixels": 38.3996,
+        "rimCenterOffsetPixels": 0.0922
+      }
+    ],
+    "catalog": {
+      "result": "no problems",
+      "steps": [
+        "click:[aria-label=Pribli?i]",
+        "drag:120,-25",
+        "wait:600",
+        "shot:ab41-wheels-fixed-comparison",
+        "drag:400,0",
+        "wait:600",
+        "shot:ab41-wheels-fixed-opposite"
+      ],
+      "sameViewComparison": [
+        "test-results/probe/ab41-wheels-before-comparison.png",
+        "test-results/probe/ab41-wheels-fixed-comparison.png",
+        "test-results/probe/ab41-wheels-original-comparison.png"
+      ],
+      "oppositeSide": "test-results/probe/ab41-wheels-fixed-opposite.png"
+    }
+  },
+  "referenceNote": "Original camouflage model references are historical inputs used when drawing the wheels. That runtime variant was removed by owner selection."
+}

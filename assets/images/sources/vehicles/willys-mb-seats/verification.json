@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-14",
+  "approval": "Owner approved a short catalog check of both retained Willys models, textures, seats and damage phases.",
+  "catalog": "Browser probe completed with no resource or page errors. Healthy, HIT, DEAD and WRECK screenshots visually reviewed.",
+  "tests": "No unit or smoke suite run.",
+  "geometry": "Decoded POSITION, NORMAL, TEXCOORD_0, indices, material assignment and nodes exactly match the pre-paint decoded model.",
+  "visual": "Six brown upholstery components reviewed from above; metal parts unchanged and persistent damage remains visible.",
+  "screenshots": [
+    "willys-seats-healthy.png",
+    "willys-seats-hit.png",
+    "willys-seats-dead.png",
+    "willys-seats-wreck.png"
+  ]
+}

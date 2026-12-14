@@ -44,13 +44,19 @@ test('the Kraljevo scene fields ten insurgents behind their parapet against thir
     },
     ui: { scoreUI: (label, value) => `${label} ${value}` },
     arm: Kraljevo.prototype.arm, burst: Kraljevo.prototype.burst, loadThrow: Kraljevo.prototype.loadThrow,
-    sendPanzers: Kraljevo.prototype.sendPanzers,
+    sendPanzers: Kraljevo.prototype.sendPanzers, prepare: Kraljevo.prototype.prepare,
   }
   t.after(() => {
     for (const object of objects) object.end?.()
     for (const cleanup of cleanups) cleanup()
   })
   await Kraljevo.prototype.init.call(scene)
+  assert.ok(scene.camera.position.z < kraljevo.start.z, 'the choice screen looks from behind the starting line')
+  assert.ok(scene.camera.position.y > 2, 'the preview is above the ground before a tank is chosen')
+  assert.ok(scene.camera.getWorldDirection(new THREE.Vector3()).z > 0, 'it looks towards the defenders')
+  await scene.prepare('renault')
+  assert.equal(scene.player.maxSpeed, 20, 'the player drives the Renault he chose')
+  assert.ok(scene.ally, 'and the Hotchkiss goes in beside it')
   const hud = Kraljevo.prototype.sceneUI.call(scene)
   assert.match(hud, /Comrades: 10/)
   assert.match(hud, /<progress[^>]*value="100"/, 'the tank whole, its armor bar full')
@@ -103,4 +109,25 @@ test('the tank on the square takes Kraljevo only with a living comrade there too
   assert.equal(townTaken(onSquare, [{ ...onSquare, alive: false }]), false, 'only a fallen comrade by it')
   assert.equal(townTaken(onSquare, [{ ...behind, alive: true }, { ...onSquare, alive: true }]), true)
   assert.equal(townTaken(behind, [{ ...onSquare, alive: true }]), false, 'the comrades there without the tank')
+})
+
+test('each German gun and tank fights the nearer insurgent tank, and the Renault the nearest German machine in sight', async() => {
+  createPageElements()
+  const { default: Kraljevo } = await import('/scenes/kraljevo/Main.js')
+  const at = (x, z, alive = true) => ({ x, z, alive })
+  const scene = {
+    armored: at(0, 0), ally: at(-3, 50),
+    guns: [at(8, 76), at(-8, 76, false)], panzers: [at(2, 10)], enemies: [at(-3, 60), at(0, 200)],
+  }
+  Kraljevo.prototype.chooseTargets.call(scene)
+  assert.equal(scene.guns[0].target, scene.ally, 'the gun by the trench at the Renault before it')
+  assert.equal(scene.panzers[0].target, scene.armored, 'the German tank at the tank beside it')
+  assert.equal(scene.ally.target, scene.guns[0], 'the Renault at the gun, not at the wrecked one nor the men')
+  scene.guns[0].alive = false
+  scene.panzers[0] = at(0, 200)
+  Kraljevo.prototype.chooseTargets.call(scene)
+  assert.equal(scene.ally.target, scene.enemies[0], 'with no machine in sight, at the nearest German')
+  scene.ally.alive = false
+  Kraljevo.prototype.chooseTargets.call(scene)
+  assert.equal(scene.panzers[0].target, scene.armored, 'its wreck draws no fire')
 })

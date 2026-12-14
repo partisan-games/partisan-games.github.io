@@ -197,7 +197,9 @@ for option in picks:
         narrow = all(max(p[axis] for p in points) - min(p[axis] for p in points) < float(thin) for axis in (1, 2))
         if narrow and all(low[axis] <= middle[axis] <= high[axis] for axis in range(3)):
             face.material_index = index
-bpy.ops.object.shade_auto_smooth(angle=math.radians(30))
+# shade_auto_smooth needs the Smooth by Angle asset, which a factory-startup Blender lacks, and then does nothing
+bpy.ops.object.shade_smooth_by_angle(angle=math.radians(30))
+assert all(face.use_smooth for face in hull.data.polygons), 'the model was left flat'
 for modifier in list(hull.modifiers):
     bpy.ops.object.modifier_apply(modifier=modifier.name)
 print('triangles', sum(len(face.vertices) - 2 for face in hull.data.polygons))

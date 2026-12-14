@@ -18,6 +18,8 @@ Novi akteri ulaze tek na izričit izbor vlasnika. Battle for Krupanj ne dobija n
 
 **Prikaz igrača** u igri za jednog igrača (vlasnik): zdravlje ili energija uvek gore desno, a poeni i ostalo (municija, vreme, snaga hica) gore levo, u najviše dva reda. Protivnički šef stoji gore u sredini. Sa dva igrača drugi igrač je gore desno. Zajedničke trake (`healthBar`, `powerBar`) igra crta u svom bloku; zajednički kod ne stavlja svoje trake na ekran.
 
+**Težina.** Svaki nivo je uravnotežen: prosečan igrač, kako ga igra bot ([TZ-01](PLAN.md#tz-01)), pobeđuje u trećini do dve trećine partija (vlasnik). Prosečan igrač su sve taktike bota zajedno, svaka sa istim brojem partija (vlasnik). Nivo van tog raspona dobija nove vrednosti i novo merenje. Težina se ne podešava zdravljem čoveka iznad 100: niko ne podnosi duplo više pogodaka, to je varanje (vlasnik); podešavaju se neprijatelji i okolnosti. Prioritet su statistike vozila i oružja (oklop, zdravlje, šteta, domet, brzina paljbe) verne izvorima: pretežak nivo prvo dobija manje neprijatelja ili lakše okolnosti, a statistika se menja samo unutar onoga što je realno, na primer nišanjena paljba sporija od najveće brzine paljbe (vlasnik: treba naći balans). Agent sam podešava i ponovo meri svaki nivo dok ne uđe u raspon, bez pitanja po koraku (vlasnik).
+
 **Redosled na naslovnoj.** War Games idu hronološki, po godini i mesecu događaja iz istorije igre (vlasnik); mesec se ne prikazuje. Igre bez jednog datuma dobijaju mesec kad počinju (vlasnik): Partisan Railway oktobar 1942, kad Vrhovni štab stiže u vagone na Oštrelju; Partisan Squadron oktobar 1944, kad odred eskadrile stiže na Vis, odmah posle Operation Ratweek; Syrmian Front oktobar 1944; Trieste Operation mart 1945, iz Like 20. marta.
 
 ### Istorijska vernost

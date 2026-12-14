@@ -53,18 +53,18 @@ const enemyPlane = type => (stage, way, src = attackPlaneImages[type][0]) => {
 }
 
 /** The pictures the enemy fighters are drawn as, one picked for each plane in the game. */
-const fighterLooks = [['bf109', 'Bf 109 (Vis)'], ['fw190', 'Fw 190'], ['sivi', 'Sivi lovac'], ['pustinjski', 'Pustinjski lovac'],
+const fighterLooks = [['bf109', 'Messerschmitt Bf 109 (Vis)'], ['fw190', 'Focke-Wulf Fw 190'], ['sivi', 'Sivi lovac'], ['pustinjski', 'Pustinjski lovac'],
   ['zeleni', 'Zeleni lovac'], ['zuti-nos', 'Žutonosi lovac']]
   .map(([id, name], i) => ({ id, name, value: attackPlaneImages.fighter[i] }))
 
 export const aircraft = [
-  { id: 'vis-spitfire', name: 'Spitfire', pxPerMeter, block: fighterBomberModule, create: player('spitfire') },
-  { id: 'vis-hurricane', name: 'Hurricane', pxPerMeter, block: fighterBomberModule, create: player('hurricane') },
+  { id: 'vis-spitfire', name: 'Supermarine Spitfire', pxPerMeter, block: fighterBomberModule, create: player('spitfire') },
+  { id: 'vis-hurricane', name: 'Hawker Hurricane', pxPerMeter, block: fighterBomberModule, create: player('hurricane') },
   { id: 'vis-breguet', name: 'Breguet 19', pxPerMeter, block: fighterBomberModule, create: player('breguet') },
-  { id: 'vis-yak', name: 'Yak-1b', pxPerMeter, block: fighterBomberModule, create: player('yak') },
+  { id: 'vis-yak', name: 'Yakovlev Yak-1b', pxPerMeter, block: fighterBomberModule, create: player('yak') },
   // no level flies it yet; it waits in the catalogue for one
-  { id: 'il-2', name: 'Il-2', pxPerMeter, block: fighterBomberModule, create: player('il2') },
+  { id: 'il-2', name: 'Ilyushin Il-2', pxPerMeter, block: fighterBomberModule, create: player('il2') },
   { id: 'vis-lovac', name: 'Nemački lovac', pxPerMeter, block: attackPlaneModule, looks: fighterLooks, create: enemyPlane('fighter') },
-  { id: 'vis-bf110', name: 'Bf 110', pxPerMeter, block: attackPlaneModule, create: enemyPlane('heavy') },
-  { id: 'vis-he111', name: 'He 111 (Vis)', pxPerMeter, block: attackPlaneModule, create: enemyPlane('boss') },
+  { id: 'vis-bf110', name: 'Messerschmitt Bf 110', pxPerMeter, block: attackPlaneModule, create: enemyPlane('heavy') },
+  { id: 'vis-he111', name: 'Heinkel He 111 (Vis)', pxPerMeter, block: attackPlaneModule, create: enemyPlane('boss') },
 ].flatMap(story => story.looks ? separateModels(story) : [story])

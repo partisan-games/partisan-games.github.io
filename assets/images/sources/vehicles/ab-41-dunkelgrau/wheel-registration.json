@@ -1,0 +1,83 @@
+{
+  "method": "Piecewise radial registration of freshly drawn hub, rim and tyre ellipses to original UV circles. Ellipses measured from strongest local image gradients and robust least squares. All values in source pixels; target centres and radii in UV units.",
+  "drawings": {
+    "spoked": [
+      [
+        443.7993,
+        439.0984,
+        46.9398,
+        48.2261
+      ],
+      [
+        442.1108,
+        439.1421,
+        255.1736,
+        260.3269
+      ],
+      [
+        442.9267,
+        441.002,
+        414.6529,
+        423.0189
+      ]
+    ],
+    "covered": [
+      [
+        1330.3629,
+        440.087,
+        44.8391,
+        44.4557
+      ],
+      [
+        1329.1168,
+        439.0132,
+        255.0687,
+        260.2916
+      ],
+      [
+        1329.9481,
+        440.9411,
+        414.7057,
+        423.0117
+      ]
+    ]
+  },
+  "targets": {
+    "45": {
+      "drawing": "spoked",
+      "center": [
+        0.49466756,
+        0.49259856
+      ],
+      "radii": [
+        0.055,
+        0.298,
+        0.481
+      ]
+    },
+    "46": {
+      "drawing": "covered",
+      "center": [
+        0.501993645,
+        0.493141645
+      ],
+      "radii": [
+        0.06,
+        0.299,
+        0.481
+      ]
+    },
+    "48": {
+      "drawing": "covered",
+      "center": [
+        0.49834008,
+        0.49586781
+      ],
+      "radii": [
+        0.06,
+        0.299,
+        0.482
+      ]
+    }
+  }
+}

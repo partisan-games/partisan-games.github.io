@@ -35,6 +35,7 @@ U ratnim nivoima scenografijom pokaži šta je mesto pretrpelo.
 - Kreni od promene koja daje najveći vizuelni pomak u normalnom pogledu igrača. U Drvaru su položaj kamere, postojeća ruševina i odvojene boje svetla i daljine dali čitljiv kadar. Izmene položaja kamere ili objekata proveri uz prolaze, sudare, nišan i animacije. Promene pravila igre i interfejsa prate dogovoreni obim i [pravila projekta](../../../docs/DOCS.md).
 - Proveri početni kadar, najgušći trenutak igre i završnicu u meri u kojoj ih dorada dotiče. Snimak praviš samo uz vlasnikovo odobrenje ([pravila rada](../../../docs/DOCS.md#rad-agenata)), a bez njega se oslanjaš na merenje i vlasnikovu povratnu informaciju. Odobren snimak praviš probom (`npm run probe -- <igra> --size=1200x750 shot`), umanjen pre pregleda, i porediš isti pogled pre i posle; ne skrivaj interfejs postavljanjem `visibility`, jer podređeni sloj sa sopstvenim `visibility: visible` tada ostaje i boji snimak.
 - Precizno reci šta je provereno u stvarnoj igri, šta na izdvojenom prikazu i šta je potvrđeno tehničkim testom. Trajne usvojene likovne odluke upiši u [ART](../../../docs/ART.md).
+- Na kraju dorade proveri aktuelnost snimka igre na naslovnoj i drugih slika koje je predstavljaju. Zastarele snimke osveži prema [pravilu za snimke ekrana](../../../docs/ART.md#snimci-ekrana-igara).
 
 ## Završna optimizacija nivoa
 

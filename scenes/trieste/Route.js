@@ -32,6 +32,42 @@ const VILLAGE_DEPTHS = [
   { speed: .6, setback: 15, scale: 1, alpha: .88, trees: [100], houses: [[0, 500], [1, 700], [2, 930]] },
 ]
 
+// Scenic interpretations of the route, using the same houses and trees; road and combat stay in place.
+const LANDSCAPES = {
+  lika: {
+    sky: ['#9aafb9', '#cbd3ca', '#dedcc8'],
+    ridges: [[150, 42, '#8d9f9b'], [95, 27, '#718778'], [64, 10, '#87946d']],
+    field: '#7c885b', verge: '#596e43', village: VILLAGE_DEPTHS,
+  },
+  senj: {
+    sky: ['#92b2c5', '#cbdedb', '#e0e1cd'],
+    ridges: [[128, 22, '#9baeb3'], [100, 16, '#95a5a3']],
+    sea: ['#8fb5bd', '#5f919f'], field: '#969d7a', verge: '#6b7e60',
+    village: [
+      { speed: .32, setback: 30, scale: .75, alpha: .74, trees: [], houses: [[0, 130], [1, 440]] },
+      { speed: .6, setback: 15, scale: 1, alpha: .88, trees: [1250], houses: [[0, 260], [2, 590], [1, 890]] },
+    ],
+  },
+  rijeka: {
+    sky: ['#98adb6', '#c9d1cc', '#dcdccf'],
+    ridges: [[135, 33, '#91a2a4'], [94, 19, '#82948d']],
+    sea: ['#92aaad', '#6d9498'], field: '#969a80', verge: '#6b7865',
+    village: [
+      { speed: .32, setback: 32, scale: .8, alpha: .7, trees: [], houses: [[1, 100], [0, 300], [1, 520], [0, 780]] },
+      { speed: .6, setback: 14, scale: 1.15, alpha: .9, trees: [1420], houses: [[0, 50], [1, 260], [0, 510], [2, 780], [1, 1060], [0, 1260]] },
+    ],
+  },
+  trst: {
+    sky: ['#9db7c1', '#d1d9d0', '#e4dfc8'],
+    ridges: [[133, 27, '#98a9a5'], [88, 17, '#7f9487'], [60, 7, '#8d9b7a']],
+    field: '#8f9877', verge: '#64795a',
+    village: [
+      { speed: .3, setback: 45, scale: .8, alpha: .7, trees: [1460], houses: [[1, 80], [0, 320], [2, 570], [1, 830], [0, 1090]] },
+      { speed: .6, setback: 14, scale: 1.15, alpha: .9, trees: [], houses: [[0, 110], [1, 330], [0, 610], [1, 860], [0, 1120], [1, 1370]] },
+    ],
+  },
+}
+
 /** Decorative scenery has no collision targets or simulation of its own. */
 export default class Route extends GameObject2D {
   constructor({ groundY, distance, length }) {
@@ -48,6 +84,8 @@ export default class Route extends GameObject2D {
     ]
     this.children.push(this.forest, ...this.buildings)
     this.clouds = []
+    this.skies = new Map()
+    this.seas = new Map()
     this.road = null
     this.sprites = new Map()
     this.alignRoad(groundY)
@@ -66,10 +104,16 @@ export default class Route extends GameObject2D {
   prepare() {
     this.road = this.createRoad()
     this.clouds = CLOUD_SHAPES.map(profile => this.createCloud(profile))
-    this.sky = ctx.createLinearGradient(0, 0, 0, this.groundY)
-    this.sky.addColorStop(0, '#9db8bd')
-    this.sky.addColorStop(.8, '#d0d8c9')
-    this.sky.addColorStop(1, '#e0dfc4')
+    for (const [id, landscape] of Object.entries(LANDSCAPES)) {
+      const sky = ctx.createLinearGradient(0, 0, 0, this.groundY)
+      landscape.sky.forEach((color, index) => sky.addColorStop([0, .8, 1][index], color))
+      this.skies.set(id, sky)
+      if (!landscape.sea) continue
+      const water = ctx.createLinearGradient(0, this.groundY - 100, 0, this.groundY - 20)
+      water.addColorStop(0, landscape.sea[0])
+      water.addColorStop(1, landscape.sea[1])
+      this.seas.set(id, water)
+    }
     for (const sprite of this.children) {
       const canvas = document.createElement('canvas')
       canvas.width = Math.ceil(sprite.width)
@@ -148,27 +192,29 @@ export default class Route extends GameObject2D {
 
   drawSprite(sprite, x, bottom, scale = 1) {
     if (!sprite.image.naturalWidth || !Number.isFinite(sprite.height)) return
+    if (x + sprite.width * scale < 0 || x > viewport.width) return
     ctx.drawImage(this.sprites.get(sprite) || sprite.image, x, bottom - sprite.height * scale, sprite.width * scale, sprite.height * scale)
   }
 
-  village(distance) {
+  village(distance, depths) {
     const tileWidth = 1600
     ctx.save()
-    for (const depth of VILLAGE_DEPTHS) {
+    const opacity = ctx.globalAlpha
+    for (const depth of depths) {
       const phase = distance * depth.speed % tileWidth
       const bottom = this.groundY - depth.setback
-      ctx.globalAlpha = depth.alpha
+      ctx.globalAlpha = opacity * depth.alpha
       for (let origin = -tileWidth - phase; origin < viewport.width; origin += tileWidth) {
         for (const x of depth.trees) this.drawSprite(this.forest, origin + x, bottom + 3, depth.scale)
         for (const [index, x] of depth.houses) {
           const sprite = this.buildings[index]
           this.drawSprite(sprite, origin + x, bottom, depth.scale)
-          if (depth.scale !== 1) continue
+          if (depth.setback > 15) continue
           ctx.strokeStyle = '#7f8062'
           ctx.lineWidth = 1.5
           ctx.beginPath()
           // Short fences frame each house.
-          for (const start of [origin + x - 35, origin + x + sprite.width + 5]) {
+          for (const start of [origin + x - 35, origin + x + sprite.width * depth.scale + 5]) {
             ctx.moveTo(start, bottom - 7)
             ctx.lineTo(start + 30, bottom - 7)
             for (let post = start; post <= start + 30; post += 10) {
@@ -186,6 +232,7 @@ export default class Route extends GameObject2D {
   renderClouds(distance) {
     const phase = distance * .04 % CLOUD_SPACING
     ctx.save()
+    const opacity = ctx.globalAlpha
     for (let origin = -CLOUD_SPACING - phase; origin < viewport.width; origin += CLOUD_SPACING)
       for (const cloud of CLOUDS) {
         const image = this.clouds[cloud.shape]
@@ -193,31 +240,49 @@ export default class Route extends GameObject2D {
         const width = image.width * cloud.scale
         const height = image.height * cloud.scale
         if (x + width < 0 || x > viewport.width) continue
-        ctx.globalAlpha = cloud.alpha
+        ctx.globalAlpha = opacity * cloud.alpha
         ctx.drawImage(image, x, this.groundY * cloud.height - height, width, height)
       }
 
     ctx.restore()
   }
 
-  render() {
-    if (!this.road) return
-    const distance = this.distance()
+  renderLandscape(id, distance) {
     const ground = this.groundY
+    const landscape = LANDSCAPES[id]
     ctx.save()
-    ctx.fillStyle = this.sky
+    ctx.fillStyle = this.skies.get(id)
     ctx.fillRect(0, 0, viewport.width, viewport.height)
     this.renderClouds(distance)
-    this.ridge(distance * .1, ground - 120, 27, '#9ba99a')
-    this.ridge(distance * .24, ground - 65, 20, '#7d9276')
-    this.ridge(distance * .28, ground - 82, 5, '#87946d')
-    this.village(distance)
-    ctx.fillStyle = '#7c885b'
+    landscape.ridges.forEach(([setback, height, color], index) =>
+      this.ridge(distance * [.1, .24, .28][index], ground - setback, height, color))
+    if (landscape.sea) {
+      ctx.fillStyle = this.seas.get(id)
+      ctx.fillRect(0, ground - 100, viewport.width, 100)
+      this.ridge(distance * .22, ground - 40, 7, '#8e987d')
+    }
+    this.village(distance, landscape.village)
+    ctx.fillStyle = landscape.field
     ctx.fillRect(0, ground - 8, viewport.width, viewport.height - ground + 8)
+    ctx.restore()
+  }
+
+  render() {
+    if (!this.road) return
+    const distance = this.distance(), ground = this.groundY
+    const stage = this.stageAt(distance), index = stages.indexOf(stage)
+    const blend = Math.min(1, (distance - index * this.stageLength) / 400)
+    ctx.save()
+    if (index > 0 && blend < 1) {
+      this.renderLandscape(stages[index - 1].id, distance)
+      ctx.globalAlpha = blend
+    }
+    this.renderLandscape(stage.id, distance)
+    ctx.globalAlpha = 1
     const phase = distance % TILE_WIDTH
     for (let x = -phase; x < viewport.width; x += TILE_WIDTH)
       ctx.drawImage(this.road, x, this.roadTop)
-    ctx.fillStyle = '#596e43'
+    ctx.fillStyle = LANDSCAPES[stage.id].verge
     const verge = this.roadHeight + this.roadTop
     ctx.fillRect(0, verge, viewport.width, 3)
     // Small tufts frame the road without crossing the aiming area.

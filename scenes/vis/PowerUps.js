@@ -4,7 +4,7 @@ import { viewport } from '/core/io/canvas2d.js'
 export const powerUp = { fallSpeed: 100, scale: .5 }
 
 /** A formation shot down to the last plane leaves one of these, in this order, round and round. */
-export const order = ['fire', 'bomb', 'fire', 'life']
+export const order = ['fire', 'life', 'bomb', 'life']
 const images = { fire: 'items/municija.png', bomb: 'items/bomba.png', life: 'items/zdravlje.png' }
 
 /** A power-up that slowly falls down the screen until a pilot picks it up or it is past the bottom. */

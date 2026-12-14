@@ -3,7 +3,7 @@ import Pokretno from './Pokretno.js'
 
 export default class Cloud2D extends Pokretno {
   constructor(thrust) {
-    super('nature/oblak.gif', { thrust, shadow: true })
+    super('game-ready/scenery/cloud-trieste-1.webp', { thrust, scale: .75 })
   }
 
   postaviBrzinu() {

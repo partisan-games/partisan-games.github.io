@@ -124,11 +124,15 @@ export const yardDefenders = [
   { ...reliefLeaders[0], post: { x: 0, z: -1, yaw: Math.PI / 2 } },
   { ...reliefLeaders[1], post: { x: 0, z: 1, yaw: -Math.PI / 2 } },
   { ...reliefLeaders[2], post: { x: -1, z: .4, yaw: Math.PI } },
-  // two of the seven are women (owner, 2026-12-02)
+  // two of the first seven are women (owner, 2026-12-02)
   // a woman's rifle reaches a little further ahead than a man's, so she kneels a little further from the wall
   { figure: yardFigure(milka.description), post: { x: 1, z: .68, yaw: 0, inset: comradeInset + .1 } },
   { figure: yardFigure(resistanceFighter), look: variants.plava, post: { x: .66, z: -1, yaw: Math.PI / 2 } },
   { figure: yardFigure(danica.description), post: { x: -1, z: -.62, yaw: Math.PI, inset: comradeInset + .1 } },
+  // three more hold the yard, so an average player outlasts the assault (owner, 2026-12-14)
+  { figure: yardFigure(partisanLowpoly), look: variants.vuna, post: { x: .66, z: 1, yaw: -Math.PI / 2 } },
+  { figure: yardFigure(resistanceFighter), look: variants.smedji, post: { x: -.66, z: -1, yaw: Math.PI / 2 } },
+  { figure: yardFigure(partisanLowpoly), look: variants.smedja, post: { x: -.66, z: 1, yaw: -Math.PI / 2 } },
 ]
 
 /**

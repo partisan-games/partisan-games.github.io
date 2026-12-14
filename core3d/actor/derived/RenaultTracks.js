@@ -1,7 +1,7 @@
 import { DataTexture, MathUtils, MeshStandardMaterial, RepeatWrapping, SRGBColorSpace, Vector3 } from 'three'
 import { pixelate } from '/core3d/assets/pixelArt.js'
 
-// The two continuous belts in the Renault FBX. Wheels and suspension keep their original UVs.
+// The two continuous belts in the Renault's hull (scripts/renault-ft-glb.mjs). Wheels and suspension keep their original UVs.
 const tracks = [
   { start: 492, count: 270, across: [-86.72, -52.51], side: -1 },
   { start: 1314, count: 270, across: [55.14, 89.35], side: 1 },
@@ -53,6 +53,22 @@ function alongBelt(y, z) {
   return distance * links / perimeter
 }
 
+/** Whether the triangle from vertex `i` takes the right, steel half of the picture, as the wheels and suspension do. */
+const steelAt = (uv, i) => uv.getX(i) + uv.getX(i + 1) + uv.getX(i + 2) >= 1.5
+
+/** `source` drawn green and steel as its picture halves are, by materials 0 and 1, as the turret and gun. */
+function paintedGeometry(source) {
+  const geometry = source.clone()
+  const { position, uv } = geometry.attributes
+  const halves = [[], []]
+  for (let i = 0; i < position.count; i += 3) halves[+steelAt(uv, i)].push(i, i + 1, i + 2)
+  geometry.clearGroups()
+  geometry.setIndex(halves.flat())
+  geometry.addGroup(0, halves[0].length, 0)
+  geometry.addGroup(halves[0].length, halves[1].length, 1)
+  return geometry
+}
+
 function beltGeometry(source) {
   const geometry = source.clone()
   const { position, uv } = geometry.attributes
@@ -60,9 +76,7 @@ function beltGeometry(source) {
   for (let i = 0; i < position.count; i += 3) {
     const belt = tracks.findIndex(({ start, count }) => i >= start && i < start + count)
     if (belt < 0) {
-      // the wheels and suspension take the right, steel half of the picture, the hull the left, green one
-      const steel = uv.getX(i) + uv.getX(i + 1) + uv.getX(i + 2) >= 1.5
-      ;(steel ? runningGear : body).push(i, i + 1, i + 2)
+      ;(steelAt(uv, i) ? runningGear : body).push(i, i + 1, i + 2)
       continue
     }
     const [left, right] = tracks[belt].across
@@ -94,7 +108,7 @@ for (let v = 0; v < 8; v++) for (let u = 0; u < 16; u++) {
 
 export default function renaultTracks(mesh, body) {
   const part = mesh.getObjectByName('GUN_FT17P_LP')
-  if (!part?.isMesh || part.geometry.attributes.position.count !== 2592) return null
+  if (!part?.isMesh || part.geometry.attributes.position.count !== 2214) return null
   const geometry = beltGeometry(part.geometry)
   const armor = matt(part.material, hullColour)
   const runningGear = matt(part.material, runningGearColour)
@@ -109,6 +123,12 @@ export default function renaultTracks(mesh, body) {
   })
   part.geometry = geometry
   part.material = [armor, ...materials, runningGear]
+  const turning = ['turret', 'gun'].map(name => mesh.getObjectByName(name)).filter(piece => piece?.isMesh)
+  const turningGeometries = turning.map(piece => {
+    piece.geometry = paintedGeometry(piece.geometry)
+    piece.material = [armor, runningGear]
+    return piece.geometry
+  })
   part.updateWorldMatrix(true, false)
   const worldScale = part.getWorldScale(new Vector3()).x
   const linkLength = perimeter * worldScale / links
@@ -132,6 +152,7 @@ export default function renaultTracks(mesh, body) {
     },
     dispose() {
       geometry.dispose()
+      for (const each of turningGeometries) each.dispose()
       for (const material of materials) {
         material.map.dispose()
         material.dispose()

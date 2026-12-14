@@ -1,6 +1,6 @@
 import { clamp } from '/core/utils.js'
-import { DataTexture, LinearMipmapNearestFilter,
-  MeshStandardMaterial, NearestFilter, RGBAFormat, SRGBColorSpace } from 'three'
+import { DataTexture, LinearFilter, LinearMipmapLinearFilter,
+  MeshStandardMaterial, RGBAFormat, SRGBColorSpace } from 'three'
 import { createGround } from '/core3d/ground.js'
 
 const groundSize = 130, groundPixels = 512
@@ -67,8 +67,9 @@ function groundColorMap({ rooms, maze, walls, storehouse, towers, gate }) {
     }
   }
   const map = texture(data, groundPixels, groundPixels)
-  map.magFilter = NearestFilter
-  map.minFilter = LinearMipmapNearestFilter
+  map.magFilter = LinearFilter
+  map.minFilter = LinearMipmapLinearFilter
+  map.anisotropy = 4
   map.generateMipmaps = true
   return map
 }

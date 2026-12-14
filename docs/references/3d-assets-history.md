@@ -40,7 +40,7 @@ Pregledano: svih 46 foldera u [ww2/armored cars](https://github.com/mudroljub/3d
 
 | Model u izvoru | U Jugoslaviji | Stanje |
 |---|---|---|
-| Soviet/BA-20 | zaplenjen, kod SS divizije Prinz Eugen, 1942 ([oklopna vozila](../../pages/enciklopedija.html#oklopna-vozila)) | uvezen ([README](../../assets/models/vehicle/armored-car/ba-20/README.md)) |
+| Soviet/BA-20 | zaplenjen, kod SS divizije Prinz Eugen, 1942 ([oklopna vozila](../../pages/enciklopedija.html#oklopna-vozila)) | uvezen ([README](../../assets/models/vehicle/armored-car/ba-20-2/README.md)) |
 | German/sdkfz232 Pusher-rad | osmotočkaš SS divizije Reich u Alibunaru, 1941 ([oklopna vozila](../../pages/enciklopedija.html#oklopna-vozila)) | uvezen ([README](../../assets/models/vehicle/armored-car/sdkfz-232-8rad/README.md)) |
 | German/SDKFZ 231 8-Rad, sdkfz233, sdkfz234, sdkfz263, Sdkfz-250, Sdkfz-251, Kubelwagen, Kettenkrad; Soviet/BA-64 | | već u projektu |
 | German/SDKFZ 231 6-Rad, sdkfz231_6 Radial, sdkfz263_6 Radial | šestotočkaši, nepotvrđeni ([oklopna vozila](../../pages/enciklopedija.html#oklopna-vozila)) | ne uvozi se |

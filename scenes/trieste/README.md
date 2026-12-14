@@ -7,13 +7,19 @@
 - **Avion** je partizanski Spitfire Mk Vc, samo pratnja: obara nemačke avione i gađa vozila ispred kolone topovima od 20 mm, koji probijaju oklop i ne ostaju bez municije, i bombama; nema zadnjeg strelca. Avion koji dotakne put se ruši, jer na putu nema aerodroma.
 - **Ishod.** Igra je dobijena kad tenk sa pešadijom uđe u Trst, a izgubljena kad tenk padne; kad sam igrač leti, i kad padne njegov avion, a u igri za dvojicu tenk nastavlja bez aviona.
 
-**Talasi:** svaka etapa je teža od prethodne, kao nivoi u Visu ([talasi](waves.js)). U Lici dolaze pojedinačni lovci, laka vozila i bunkeri pored puta; u Senju par lovaca pa Ju 87, oklopna kola i protivtenkovski top; u Rijeci tri Ju 87 sa lovcima pratnje, polugusenice i tenkovi; pred Trstom tri He 111 sa lovcima i Elefant. Novi talas aviona kreće kad prethodni nestane ili mu istekne vreme, posle kratkog predaha.
+**Talasi:** svaka etapa je teža od prethodne, kao nivoi u Visu ([talasi](waves.js)). U Lici dolaze pojedinačni lovci, laka vozila i bunkeri pored puta; u Senju par lovaca pa Ju 87, oklopna kola i protivtenkovski top; u Rijeci Ju 87 sa lovcem pratnje, polugusenice, Marder i zaplenjena Somua; pred Trstom He 111 sa lovcem, polugusenice i jedna Somua. Izvori odbranu Trsta opisuju kao pešadiju, policiju i uporišta, a Luftwaffe je 1945. nad Jugoslavijom bila slaba, pa nema Tigra, Elefanta ni jata bombardera ([težina](../../docs/IGRE.md#sastav-igara)). Novi talas aviona kreće kad prethodni nestane ili mu istekne vreme, posle kratkog predaha.
+
+**Neprijateljska vatra:** neprijatelj na zemlji puca na tenk tek kad je tenk u dometu njegovog oružja, a nišan mu polako vijuga do 5 m oko tačke pogotka, dužinom puta i po visini, pa granata ode preko tenka ili padne ispred njega. Nišan štuke vijuga do 12 m duž puta, jer bombe nikad nisu bile precizne (vlasnik). Sd.Kfz. 231 puca iz topa 20 mm do 30 m daleko i jednom u 0,75 s, kao oklopni automobil.
 
 **Pešadija:** borci Četvrte armije prate tenk i pucaju dok je neprijatelj na zemlji u kadru; neprijatelj ih gađa i mogu da poginu. Dok je tenk živ, za svakog palog stiže pojačanje odpozadi, jedno po jedno ([pratnja](Escort.js)). Jedna iz pratnje je partizanka sa Stenom, koja puca brzinom automata, jače od pušaka.
 
 **Sudari:** tenk gazi lakša vozila, a sudar sa drugim tenkom nanosi veliku obostranu štetu i zaustavlja preživele, po [zajedničkim pravilima mašina](../../docs/ARHITEKTURA.md#gradivni-blokovi).
 
-**Pozadina:** stari slojeviti pejzaž sa naslovne, sa kućama, crkvom, drvećem, oblacima i putem ([pejzaž](Route.js)).
+**Pozadina:** postojeće kuće, crkva, drveće i oblaci grade četiri varijante [slojevitog pejzaža](Route.js): šumovitiju Liku sa višim obrisima brda, Senj sa morem u daljini, gušće naselje nad zalivom kod Rijeke i gradski prilaz Trstu. Paleta i gustina kuća se postepeno pretapaju na granicama etapa, dok put, ciljevi, sudari i razmere aktera ostaju isti. To je stilski prikaz trase postojećim artom, bez rekonstrukcije tačnih zgrada i položaja.
+
+**Iscrtavanje:** nebo, more i postojeće svedene slike zgrada pripremaju se pri učitavanju; slike dekoracije sasvim van vidljivog prostora preskaču se. U istom izdvojenom završnom pejzažu to smanjuje broj Canvas `drawImage` poziva sa 48 na 27, sa potpuno istim pikselima. To je broj poziva za taj sloj, ne mera FPS-a uređaja.
+
+**Vizuelna provera:** pregledane su sve četiri etape, gužva sa postojećim sastavom završnog talasa, završni ekran, široki i 4:3 prikaz i emulirani dodirni prikaz. Kasnije etape, gužva i kraj namenski su postavljeni za proveru izgleda; to nije dokaz pobede kroz celu partiju, balansa ili mobilne igrivosti. Unit testovi nisu pokrenuti.
 
 <a id="lika-rijeka-istra-i-trst-martmaj-1945"></a>
 

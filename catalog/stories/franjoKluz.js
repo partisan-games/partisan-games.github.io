@@ -110,10 +110,10 @@ export const aircraft = [
   { id: 'potez', name: 'Potez 25', pxPerMeter,
     looks: [{ id: 'ndh', name: 'NDH', value: markings.ndh }, { id: 'partizanski', name: 'Partizanski', value: markings.partisan }],
     block: potezModule, create: plane },
-  { id: 'bf109', name: 'Bf 109', pxPerMeter, way: -1, block: fighterModule, create: fighter },
-  { id: 'ju87-obrusavac', name: 'Ju 87', pxPerMeter, way: -1, block: diveBomberModule, create: diveBomber },
-  { id: 'he111-bombarder', name: 'He 111', pxPerMeter, way: -1, block: levelBomberModule, create: levelBomber },
-  { id: 'storch-izvidjac', name: 'Fieseler Storch', pxPerMeter, way: -1, block: scoutModule, create: scout },
+  { id: 'bf109', name: 'Messerschmitt Bf 109', pxPerMeter, way: -1, block: fighterModule, create: fighter },
+  { id: 'ju87-obrusavac', name: 'Junkers Ju 87', pxPerMeter, way: -1, block: diveBomberModule, create: diveBomber },
+  { id: 'he111-bombarder', name: 'Heinkel He 111', pxPerMeter, way: -1, block: levelBomberModule, create: levelBomber },
+  { id: 'storch-izvidjac', name: 'Fieseler Fi 156 Storch', pxPerMeter, way: -1, block: scoutModule, create: scout },
 ]
 
 export const artillery = [

@@ -17,7 +17,23 @@ const both = (record, read) => {
   return escape(theirs === undefined ? shown[0] : shown.join(' / '))
 }
 
-const named = ({ name }) => escape(name)
+const catalogAddress = address => `/pages/catalog.html#${escape(address)}`
+const modelLink = (address, label = address.split('/').at(-1)) => `<a class="model" href="${catalogAddress(address)}">${escape(label)}</a>`
+const lowpoly = address => /-lowpoly(-\d+)?$/.test(address)
+
+/**
+ * A name linked to its model, with separate links for additional models and conversions; the one lowpoly model among
+ * them is called just "lowpoly" (owner).
+ */
+export const modelName = ({ name, models = [], variantModels = [], defaultModel }) => {
+  const own = models.filter(address => !variantModels.includes(address))
+  const primary = own.includes(defaultModel) ? defaultModel : own.length === 1 ? own[0] : undefined
+  const others = own.filter(address => address !== primary)
+  const onlyLowpoly = others.filter(lowpoly).length === 1
+  return [primary ? `<a href="${catalogAddress(primary)}">${escape(name)}</a>` : escape(name),
+    ...others.map(address => onlyLowpoly && lowpoly(address) ? modelLink(address, 'lowpoly') : modelLink(address))]
+    .concat(variantModels.map(address => modelLink(address))).join(' ')
+}
 const tons = kg => kg && number(kg / 1000)
 const speed = ({ speedKmh, terrainSpeedKmh }) => speedKmh && (terrainSpeedKmh ? `${number(speedKmh)} put, ${number(terrainSpeedKmh)} teren` : number(speedKmh))
 const power = ({ powerHp, engines }) => powerHp && (engines ? `${engines} × ${powerHp}` : String(powerHp))
@@ -32,19 +48,29 @@ const crewColumn = ['Posada', plain('crew')]
 /** The columns of a tank or armoured vehicle the vehicles page shows: a heading and how a record shows in it. */
 export const tankFrontColumns = [speedColumn, tonsColumn, powerColumn, armamentColumn, crewColumn]
 
-/** The columns of an aircraft the vehicles page shows, its mass empty where it is known: a heading and how a record shows in it. */
+/** An aircraft's `armament` split into its guns and, after the last semicolon, the bombs it names, if any. */
+export const gunsAndBombs = ({ armament = '' }) => {
+  const cut = armament.lastIndexOf(';'), tail = armament.slice(cut + 1).trim()
+  return cut >= 0 && /bomb/i.test(tail) ? [armament.slice(0, cut).trim(), tail] : [armament, undefined]
+}
+
+/**
+ * The columns of an aircraft the vehicles page shows, its mass empty where it is known: a heading and how a record shows
+ * in it. Bombs show only under Bombe: the load the game carries, else those its armament names.
+ */
 export const aircraftFrontColumns = [speedColumn,
   ['Masa t', record => both(record, ({ massKg, unladenMassKg }) => tons(unladenMassKg ?? massKg))],
-  powerColumn, armamentColumn, ['Bombe', plain('bombLoad')], crewColumn]
+  powerColumn, ['Naoružanje', record => escape(gunsAndBombs(record)[0] || '—')],
+  ['Bombe', record => escape(record.bombLoad ?? gunsAndBombs(record)[1] ?? '—')], crewColumn]
 
 /** The columns of a car or motorcycle, light enough to weigh in kilograms: a heading and how a record shows in it. */
-const lightVehicleColumns = [['Model', named], speedColumn, ['Masa kg', record => both(record, ({ massKg }) => massKg && number(massKg))],
+const lightVehicleColumns = [['Model', modelName], speedColumn, ['Masa kg', record => both(record, ({ massKg }) => massKg && number(massKg))],
   powerColumn]
 
 /** The columns of each group of machines: a heading and how a record shows in it. */
 const machineColumns = {
-  truck: [['Model', named], speedColumn, tonsColumn, powerColumn], car: lightVehicleColumns, motorcycle: lightVehicleColumns,
-  gun: [['Model', named], ['Kalibar', ({ caliberMm }) => escape(caliberMm ? `${number(caliberMm)} mm` : '—')],
+  truck: [['Model', modelName], speedColumn, tonsColumn, powerColumn], car: lightVehicleColumns, motorcycle: lightVehicleColumns,
+  gun: [['Model', modelName], ['Kalibar', ({ caliberMm }) => escape(caliberMm ? `${number(caliberMm)} mm` : '—')],
     ['Masa t', ({ massKg }) => escape(tons(massKg) || '—')],
     ['Paljba /min', record => escape(record.rate ?? (rateOf(firingOf(record)) || '—'))],
     ['Brzina zrna m/s', record => escape(record.velocity ? span(record.velocity) : firingOf(record).velocity ?? '—')],
@@ -68,7 +94,7 @@ export const weaponPerformanceColumns = [
 ]
 
 /** The columns of the aircraft weapon table: a heading and how a record shows in it. */
-const aircraftWeaponColumns = [['Model', named], ['Tip', plain('type')], ['Kalibar', plain('caliber')], ...weaponPerformanceColumns]
+const aircraftWeaponColumns = [['Model', modelName], ['Tip', plain('type')], ['Kalibar', plain('caliber')], ...weaponPerformanceColumns]
 
 /** The id and title of the section of each group of machines. */
 const machineSections = { truck: ['kamioni', 'Kamioni'], car: ['automobili', 'Automobili'], motorcycle: ['motocikli', 'Motocikli'],

@@ -52,8 +52,9 @@ export default {
     'physicalModel': 'sdkfz-231',
     'armed': true,
     'gun': {
-      'reload': 0.35,
+      'reload': 0.75,
       'speed': 40,
+      'reach': 30,
       'hit': 'cannon20',
       'muzzle': {
         'ahead': 2.1619565217391306,

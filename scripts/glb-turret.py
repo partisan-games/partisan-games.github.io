@@ -159,7 +159,7 @@ TURRETS = {
         'ring': 1.42, 'trunnion': (0, -.85, 1.62), 'elevation': (-10, 25),
     },
     # the textured Panzer I A, its front along -x
-    'assets/models/tank/panzer-i-ausf-a/model.glb': {
+    'assets/models/tank/panzer-i-lowpoly/model.glb': {
         'turret': [{'z': (47.2, None), 'x': (None, 655)}],
         'gun': [{'x': (None, 575), 'z': (57, None), 'y': (37, 67)}],
         'ring': 47, 'trunnion': (580, 46.5, 60), 'elevation': (-12, 18),
@@ -245,6 +245,14 @@ TURRETS = {
                    {'x': (1.1, 1.8), 'y': (.8, 4), 'z': (9.9, 10.8)}, {'x': (-2.2, -1.6), 'y': (.8, 4), 'z': (9.9, 10.8)}],
         'gun': [{'x': (1.1, 1.8), 'y': (.8, 4), 'z': (9.9, 10.8)}, {'x': (-2.2, -1.6), 'y': (.8, 4), 'z': (9.9, 10.8)}],
         'ring': 9.5, 'trunnion': (-.2, .8, 10.3), 'elevation': (-10, 30),
+    },
+    # the BA-20 of Night Sky Miniatures (1:56, mm), its front along +y: the turret above the hull roof, its peg left in the
+    # roof's socket, and the DT in its ball mount. No source gives its laying, so it is an estimate, as of the
+    # machine-gun mounts of the other armoured cars
+    'assets/models/vehicle/armored-car/ba-20/model.glb': {
+        'turret': [{'z': (29.4, None), 'x': (-9, 9), 'y': (-29, -3)}],
+        'gun': [{'x': (.8, 2.4), 'y': (-9.2, None), 'z': (31, 33)}],
+        'ring': 29.2, 'axis': (0, -19.66), 'trunnion': (1.6, -9.6, 32), 'elevation': (-10, 30),
     },
     # armoured trains, printed at 1:72: a list cuts several turrets, `turret-2` and so on after the first
     # the Panzer IV H turret ahead, its gun laid up 20 degrees in the print, so it lays from -28 to 0 degrees of that,

@@ -75,6 +75,6 @@ export default class Scene2D extends Scene {
   render() {
     this.renderer.cameraX = this.cameraX
     this.renderer.cameraY = this.cameraY
-    this.renderer.drawObjects(this.children)
+    this.renderer.drawObjects(this.children, { width: this.width, height: this.height })
   }
 }

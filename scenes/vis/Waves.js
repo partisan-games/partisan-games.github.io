@@ -104,7 +104,8 @@ export default class Waves {
     const distanceScale = 10 / this.projection.pxPerMeter
     const base = attackPlaneKinds[type]
     const toughness = this.pilots.length > 1 ? settings.twoPlayers.enemyHealth : 1
-    const kind = { ...base, health: base.health * toughness, size: enemyAircraftSize(src), speed: base.speed * distanceScale }
+    const kind = { ...base, health: base.health * toughness, size: enemyAircraftSize(src), speed: base.speed * distanceScale,
+      fire: settings.enemies[type].fire }
     const pilots = this.pilots.map(pilot => pilot.body)
     const body = new AttackPlane({ kind, distanceScale, clock: this.scene.session.clock, targets: pilots,
       view: this.scene.screenView, onBulletHit: ({ target, point, damaged }) => {

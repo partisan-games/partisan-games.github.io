@@ -44,6 +44,37 @@ function besideRoad(curve, from, to) {
 /** Whether `x, z` is clear of every `[x, z, radius]` of `clear`. */
 const isClear = (clear, x, z) => clear.every(([cx, cz, radius]) => Math.hypot(x - cx, z - cz) >= radius)
 
+/** Copies keep their transforms and colours, in patches the camera and the sun can cull separately. */
+function growthPatches(source) {
+  const patches = new Map(), matrix = new THREE.Matrix4(), position = new THREE.Vector3()
+  const colour = new THREE.Color(), size = 128
+  for (let i = 0; i < source.count; i++) {
+    source.getMatrixAt(i, matrix)
+    position.setFromMatrixPosition(matrix)
+    const key = `${Math.floor(position.x / size)} ${Math.floor(position.z / size)}`
+    if (!patches.has(key)) patches.set(key, [])
+    patches.get(key).push(i)
+  }
+  const meshes = [...patches.values()].map(indices => {
+    const mesh = new THREE.InstancedMesh(source.geometry, source.material, indices.length)
+    mesh.name = source.name
+    mesh.castShadow = source.castShadow
+    mesh.receiveShadow = source.receiveShadow
+    indices.forEach((index, i) => {
+      source.getMatrixAt(index, matrix)
+      mesh.setMatrixAt(i, matrix)
+      if (source.instanceColor) {
+        source.getColorAt(index, colour)
+        mesh.setColorAt(i, colour)
+      }
+    })
+    mesh.computeBoundingSphere()
+    return mesh
+  })
+  source.dispose()
+  return meshes
+}
+
 /**
  * The juniper, sage and dry grass strewn over the karst beside the road of `curve`, more in the hollows, none on the
  * road (`roadDistance`) nor in the places `clear` keeps (`[x, z, radius]`), standing on the ground `groundAt` gives;
@@ -52,9 +83,10 @@ const isClear = (clear, x, z) => clear.every(([cx, cz, radius]) => Math.hypot(x 
 export function vegetation({ curve, groundAt, heightAt, roadDistance, clear }) {
   const placement = new THREE.Object3D(), colour = new THREE.Color()
   const hectares = curve.getLength() * reach * 2 / 10000
-  return Object.values(plants).map(({ shape, perHectare, size, colours }) => {
+  const meshes = Object.entries(plants).map(([kind, { shape, perHectare, size, colours }]) => {
     const count = Math.round(perHectare * hectares)
     const mesh = new THREE.InstancedMesh(shape, new THREE.MeshLambertMaterial({ flatShading: true }), count)
+    mesh.name = `KarstGrowth-${kind}`
     for (let i = 0; i < count; i++) {
       let x, z
       do [x, z] = besideRoad(curve, 0, reach)
@@ -71,6 +103,7 @@ export function vegetation({ curve, groundAt, heightAt, roadDistance, clear }) {
     mesh.receiveShadow = true
     return mesh
   })
+  return meshes.flatMap(growthPatches)
 }
 
 /**
@@ -202,6 +235,19 @@ export function meadows({ pens, groundAt }) {
  */
 const grove = { kinds: ['oak'], count: [2, 3], aside: [3, 7], size: [.7, 1.1] }
 
+/** The existing oak picture keeps its cutout and detail, with a subdued olive leaf response in this scene. */
+function oakLeaves(material) {
+  if (material.name !== 'oakblaetter') return material
+  const look = material.clone()
+  look.onBeforeCompile = shader => {
+    shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+      float leafTone = dot(diffuseColor.rgb, vec3(.2126, .7152, .0722));
+      diffuseColor.rgb = mix(vec3(leafTone), diffuseColor.rgb, .45) * vec3(.68, .72, .54);`)
+  }
+  look.customProgramCacheKey = () => 'dalmatia-oak-leaves'
+  return look
+}
+
 /** What to load before `groves` plants a tree. */
 export const groveModels = grove.kinds.map(kind => trees[kind].model)
 
@@ -224,6 +270,12 @@ export function groves({ pens, lines, groundAt, clear, roadDistance }) {
     around((ax + bx) / 2 - (bz - az) / length * out, (az + bz) / 2 + (bx - ax) / length * out)
   }
   const group = new THREE.Group(), tree = new THREE.Object3D(), matrix = new THREE.Matrix4()
+  group.name = 'KarstGroves'
+  const looks = new Map()
+  const lookOf = material => {
+    if (!looks.has(material)) looks.set(material, oakLeaves(material))
+    return looks.get(material)
+  }
   for (const kind of grove.kinds) {
     const model = loadedModel(trees[kind].model), parts = []
     model.updateMatrixWorld(true)
@@ -231,7 +283,8 @@ export function groves({ pens, lines, groundAt, clear, roadDistance }) {
       if (part.isMesh) parts.push(part)
     })
     for (const part of parts) {
-      const batch = new THREE.InstancedMesh(part.geometry, part.material, places[kind].length)
+      const material = Array.isArray(part.material) ? part.material.map(lookOf) : lookOf(part.material)
+      const batch = new THREE.InstancedMesh(part.geometry, material, places[kind].length)
       places[kind].forEach(({ x, y, z }, i) => {
         tree.position.set(x, y, z)
         tree.rotation.y = Math.random() * Math.PI * 2
@@ -244,5 +297,7 @@ export function groves({ pens, lines, groundAt, clear, roadDistance }) {
       group.add(batch)
     }
   }
+  const patches = group.children.flatMap(growthPatches)
+  group.clear().add(...patches)
   return group
 }

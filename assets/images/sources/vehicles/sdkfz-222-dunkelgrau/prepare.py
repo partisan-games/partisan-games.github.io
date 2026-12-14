@@ -15,6 +15,8 @@ ROOT = SOURCE.parents[4]
 MODEL = ROOT / 'assets/models/vehicle/armored-car/sdkfz-222'
 TOOLS = runpy.run_path(str(ROOT / 'scripts/paint-vehicles.py'))
 SIZE = 512
+# The axle's projection into the circular UV island, measured on the wheel side faces.
+WHEEL_CENTRE = (383.65, 369.27)
 
 # Matching landmarks in the original 512px atlas and in the resized drawing.
 # These keep the details on the intended panels when sampled by the old UVs.
@@ -52,9 +54,19 @@ def registered(name, landmarks):
     pixels = np.column_stack((x.ravel(), y.ravel()))
     delta = RBFInterpolator(target, drawn - target, smoothing=22)(pixels)
     uv = (pixels + delta).T[::-1].reshape(2, SIZE, SIZE)
+    wheel_radius = np.hypot(x - WHEEL_CENTRE[0], y - WHEEL_CENTRE[1])
+    if name == 'wheels':
+        # A wheel needs concentric circles about its axle. The general landmark warp
+        # bends the rim and sidewall and makes them orbit while the mesh rotates.
+        circular = wheel_radius <= 136
+        blend = np.clip((wheel_radius - 88) / 15, 0, 1)
+        source_x = 380.71 * (1 - blend) + 379.50 * blend
+        source_y = 367.47 * (1 - blend) + 369.71 * blend
+        uv[0, circular] = (source_y + (y - WHEEL_CENTRE[1]) * 1.0065)[circular]
+        uv[1, circular] = (source_x + (x - WHEEL_CENTRE[0]) * 1.0065)[circular]
     rgb = np.stack([map_coordinates(channel, uv, order=1, mode='nearest') for channel in image.transpose(2, 0, 1)], axis=-1)
     if name == 'wheels':
-        rubber = (x < 207) | ((x > 250) & (y > 248) & (np.hypot(x - 385, y - 387) > 88))
+        rubber = (x < 207) | ((wheel_radius > 88) & (wheel_radius <= 136))
         gray = rgb[rubber].mean(axis=1)
         rubber_color = gray * .74 + 9
         rgb[rubber] = np.column_stack((rubber_color, rubber_color, rubber_color - 1))

@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-14",
+  "tool": "image_gen.imagegen (built-in)",
+  "sha256": {
+    "assets/images/sources/vehicles/ab-41-dunkelgrau/guide-0.png": "d405e5202fac52f43fc86547ee1dcdf452a707f6db050def4b92948ca2887581",
+    "assets/images/sources/vehicles/ab-41-dunkelgrau/guide-1.png": "f4868e8c1825d21de624bb66dfd319cb82106b8b1850e7c5428bc9f87121ea4a",
+    "assets/images/sources/vehicles/ab-41-dunkelgrau/guide-2.png": "da694bf615440445af667308b82834ae1f420b552af4432175b3b85664c30f5a",
+    "assets/images/sources/vehicles/ab-41-dunkelgrau/guides.py": "bcd9088f265f8e5a426b9dd17fbe3509b394a6fb4bae4dd4c5e88dc7dd9b6074",
+    "assets/images/sources/vehicles/ab-41-dunkelgrau/layout.json": "03cba1b29c83e05fe9193b8696632a39ddc72b7f8611260f0d3f8e1d4ec90ecf",
+    "assets/images/sources/vehicles/ab-41-dunkelgrau/painted-0.png": "50ca6a99f5ba03f628eeb1f747ffaba96997b9291b467017adfeacd1777e5d8d",
+    "assets/images/sources/vehicles/ab-41-dunkelgrau/painted-1.png": "6527ac16c76ad1ac679a5243ddb60c71e96dd4e8369092020d24f4f81ba31248",
+    "assets/images/sources/vehicles/ab-41-dunkelgrau/painted-2.png": "83acb56c5bfa0df3dfe47dd1b44dfd691ddd08b6be83af8450a64bbebaf81922",
+    "assets/images/sources/vehicles/ab-41-dunkelgrau/prepare.py": "938c376ab34bb5778d5b9eeccf59c3379aedea55a9e5fed826f2ebf5d2c91d5a",
+    "assets/images/sources/vehicles/panhard-178-german/body.webp": "426cb16e753d42cd01dbc5a141d076722a4345b984dbc85fe7ef0bfb26f7f19b",
+    "assets/images/sources/vehicles/ab-41-dunkelgrau/wheel-guide.py": "00fbe4acf1dc2a250130ab5e5eda512318433161f0847f3a9fa54888a66e2fe0",
+    "assets/images/sources/vehicles/ab-41-dunkelgrau/guide-wheels.png": "c7220bb5472b53127cb930b5f466515f08cebd3315f20304c2db4c8c0cc6b3f4",
+    "assets/images/sources/vehicles/ab-41-dunkelgrau/painted-wheels.png": "642f58c075be1b776ee53108e226e11c81b9c196bd62585dee1e1973d8a0637d",
+    "assets/images/sources/vehicles/ab-41-dunkelgrau/wheel-registration.json": "cf832e8f2144c0738d312caf62d233be6b209bcc7cb071b3cb209345f4f81596",
+    "assets/images/sources/vehicles/ab-41-dunkelgrau/wheel-generation.json": "ec5c15f65f183d994010134faa93451fd63586221b5503831a02f51f821af422"
+  },
+  "verification": {
+    "browserOpened": true,
+    "reviewed": [
+      "healthy",
+      "hit",
+      "dead",
+      "wreck",
+      "return to Original"
+    ],
+    "screenshots": [
+      "test-results/probe/ab41-drawn-front.png",
+      "test-results/probe/ab41-drawn-rear.png",
+      "test-results/probe/ab41-drawn-hit.png",
+      "test-results/probe/ab41-drawn-dead.png",
+      "test-results/probe/ab41-drawn-wreck.png",
+      "test-results/probe/ab41-original-return.png"
+    ],
+    "ownerVisualAcceptance": "pending"
+  },
+  "guideOrigin": "UV boundaries from original AB 41 geometry; no source camouflage pixels.",
+  "styleReference": "assets/images/sources/vehicles/panhard-178-german/body.webp",
+  "calls": [
+    {
+      "guide": "guide-0.png",
+      "output": "painted-0.png",
+      "prompt": "Paint BRAND NEW game textures on image1, a CLEAN BLANK UV guide sheet for an existing AB41 armored car. It contains geometry outlines and NO original camouflage pixels. Image2 is style reference only from the approved Panhard, never copy its layout. Keep the exact 6 by6 grid, tile positions, number labels, rectangular image areas and every shape in the same place, size and orientation. Output the same square sheet, ideally1536x1536. Each numbered cell is an independent texture which will be cropped along its existing rectangular dark area. Paint all of that rectangle and its unused UV space in the matching base material to provide seamless padding. Grid separators and labels stay in the guide margin outside each texture.\nSTYLE for ALL cells: coherent original realistic pixel-art albedo for a low-poly WW2 game, clean deliberate pixel clusters, uniform matte cool charcoal Dunkelgrau armor RGB61,64,66 with restrained highlights74,77,79 and recesses35,38,40. Rubber RGB30,30,28 with grooves18,19,18 and worn ridges45,45,41. Steel painted in the same grey. Approximately12 muted material shades, no photographic grain or granular noise, no strong baked light, mild edge highlights. The runtime lights the model. Draw fresh rivets, bolt heads, hinges, hatches, vision slits and mechanical detail at sensible scale based on the guide labels and contours. Border edges are not necessarily seams: paint grey beyond UV outlines. Keep the same low contrast and density as image2. Draw twin rectangular hull hatches in cell00, clean armor around the wheel-arch outlines in04/05/16, louvers in11 and on the two panels in12, vision-port lids with narrow dark horizontal viewing slits in17 and35, turret rivets and an unobtrusive inset in19, small rear hatch in21, restrained riveted side plate in22, small hinge details in32. Other cells get restrained metal paint, edge rivets only where sensible; narrow strips have only fine scuffs.\nThis is a production flat UV sheet, not a scene, vehicle rendering, illustration of separate parts in perspective or recoloring of an old texture. No camouflage patches, colored outlines, emblems, crosses, tactical numbers, flags or lettering inside the texture areas. Preserve guide labels outside them. Fresh evenly painted armor with restrained asymmetrical abrasion. Keep sheet framing exactly as attached and paint the specified numbered cells only."
+    },
+    {
+      "guide": "guide-1.png",
+      "output": "painted-1.png",
+      "prompt": "Paint BRAND NEW game textures on image1, a CLEAN BLANK UV guide sheet for an existing AB41 armored car. It contains geometry outlines and NO original camouflage pixels. Image2 is style reference only from the approved Panhard, never copy its layout. Keep the exact 6 by6 grid, tile positions, number labels, rectangular image areas and every shape in the same place, size and orientation. Output the same square sheet, ideally1536x1536. Each numbered cell is an independent texture which will be cropped along its existing rectangular dark area. Paint all of that rectangle and its unused UV space in the matching base material to provide seamless padding. Grid separators and labels stay in the guide margin outside each texture.\nSTYLE for ALL cells: coherent original realistic pixel-art albedo for a low-poly WW2 game, clean deliberate pixel clusters, uniform matte cool charcoal Dunkelgrau armor RGB61,64,66 with restrained highlights74,77,79 and recesses35,38,40. Rubber RGB30,30,28 with grooves18,19,18 and worn ridges45,45,41. Steel painted in the same grey. Approximately12 muted material shades, no photographic grain or granular noise, no strong baked light, mild edge highlights. The runtime lights the model. Draw fresh rivets, bolt heads, hinges, hatches, vision slits and mechanical detail at sensible scale based on the guide labels and contours. Border edges are not necessarily seams: paint grey beyond UV outlines. Keep the same low contrast and density as image2. Cell45 is one circular rubber tyre with a grey six-spoked steel rim, cell46 and48 are tyres with plain grey hubcap discs and six small nuts. Their centers and all ring radii must exactly match the guide. Draw dark rubber sidewalls with three tiny molded bars on one arc and two asymmetric scuffs. Cell47 is the tall thin rubber tread strip: repeating modest diagonal tread grooves. Cell51 and56 are narrow vent grilles,52 is rear armor and a hatch,60 has narrow vision slots,67 is rear plate with small fittings. The cross-like technical shape in65 must have plain grey paint, matching the surrounding armor exactly, with no emblem.\nThis is a production flat UV sheet, not a scene, vehicle rendering, illustration of separate parts in perspective or recoloring of an old texture. No camouflage patches, colored outlines, emblems, crosses, tactical numbers, flags or lettering inside the texture areas. Preserve guide labels outside them. Fresh evenly painted armor with restrained asymmetrical abrasion. Keep sheet framing exactly as attached and paint the specified numbered cells only."
+    },
+    {
+      "guide": "guide-2.png",
+      "output": "painted-2.png",
+      "prompt": "Paint BRAND NEW game textures on image1, a CLEAN BLANK UV guide sheet for an existing AB41 armored car. It contains geometry outlines and NO original camouflage pixels. Image2 is style reference only from the approved Panhard, never copy its layout. Keep the exact 6 by6 grid, tile positions, number labels, rectangular image areas and every shape in the same place, size and orientation. Output the same square sheet, ideally1536x1536. Each numbered cell is an independent texture which will be cropped along its existing rectangular dark area. Paint all of that rectangle and its unused UV space in the matching base material to provide seamless padding. Grid separators and labels stay in the guide margin outside each texture.\nSTYLE for ALL cells: coherent original realistic pixel-art albedo for a low-poly WW2 game, clean deliberate pixel clusters, uniform matte cool charcoal Dunkelgrau armor RGB61,64,66 with restrained highlights74,77,79 and recesses35,38,40. Rubber RGB30,30,28 with grooves18,19,18 and worn ridges45,45,41. Steel painted in the same grey. Approximately12 muted material shades, no photographic grain or granular noise, no strong baked light, mild edge highlights. The runtime lights the model. Draw fresh rivets, bolt heads, hinges, hatches, vision slits and mechanical detail at sensible scale based on the guide labels and contours. Border edges are not necessarily seams: paint grey beyond UV outlines. Keep the same low contrast and density as image2. These are small steel fittings, trims and narrow edges. Draw restrained small-scale edge wear and shallow joins, keeping plain paint on broad flat areas. Cell82 is a small hatch hinge. Cell92 has dark grey steel tool shafts and muted dark walnut handle portions only. Cell96 is a dark heat-stained steel exhaust muffler, no bright rust. Avoid large hardware motifs on tiny trim cells.\nThis is a production flat UV sheet, not a scene, vehicle rendering, illustration of separate parts in perspective or recoloring of an old texture. No camouflage patches, colored outlines, emblems, crosses, tactical numbers, flags or lettering inside the texture areas. Preserve guide labels outside them. Fresh evenly painted armor with restrained asymmetrical abrasion. Keep sheet framing exactly as attached and paint the specified numbered cells only."
+    }
+  ],
+  "markings": [
+    {
+      "mark": "cross",
+      "at": [
+        16.171771,
+        63.392074,
+        21.980932
+      ],
+      "normal": [
+        -0.363851,
+        0.931457,
+        0
+      ],
+      "up": [
+        0.931593,
+        0.363503,
+        0
+      ],
+      "width": 13.67495,
+      "height": 15.16046
+    },
+    {
+      "mark": "cross",
+      "at": [
+        81.047334,
+        77.061687,
+        58.552713
+      ],
+      "normal": [
+        0,
+        0.464278,
+        0.885689
+      ],
+      "up": [
+        0,
+        0.885772,
+        -0.464121
+      ],
+      "width": 14.39124,
+      "height": 16.05434
+    }
+  ],
+  "wheelCorrection": "wheel-generation.json",
+  "soleModel": "assets/models/vehicle/armored-car/ab-41/german-dunkelgrau-retopo.glb"
+}

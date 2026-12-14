@@ -8,7 +8,7 @@ import { getHeightData } from '/core3d/terrain/heightmap.js'
 import { Smoke } from '/core3d/Particles.js'
 import { createFirTree } from '/core3d/geometry/trees.js'
 import { plantedFirs, trees, woodFir } from '/core3d/actor/nature/Tree.js'
-import { bodyBox, createTexture } from '/core3d/helpers.js'
+import { bodyBox } from '/core3d/helpers.js'
 import { createCrate, createPlayerBox } from '/core3d/geometry/index.js'
 import { salute } from '/core3d/actor/characters/salute.js'
 import { loadedModel, requestModels } from '/core3d/assets/models.js'
@@ -66,6 +66,7 @@ import Sound from '/core/io/audio/SoundSource.js'
 import StrafedTarget from '/core/gameplay/bodies/aircraft/StrafedTarget.js'
 import makeInterceptor from '/core3d/actor/aircraft/makeInterceptor.js'
 import { creekAt, cutAt, defence, gradeAt, liftAt, menOf, nextSpeed, slopeAt, stretchAt, trackHeight } from './defence.js'
+import forestFloor, { surfaceTexture } from './groundMaterial.js'
 
 const messages = texts.ostrelj
 /** Where the fight begins, metres down the line, given in the address as `?at=` to try a part of it. */
@@ -185,6 +186,8 @@ export const ostrelj = {
   // at it takes it turned to `yaw`, ahead and to the left, past the cars, which stop its fire; it reaches down to
   // `pitch.min` and up to `pitch.max`
   gun: { along: .3, yaw: Math.PI * .8, pitch: { min: -Math.PI / 18, max: Math.PI * .45 } },
+  // the gunner's health: with a man's 100 the difficulty bot won 19 games of 20 (owner, 2026-12-14)
+  gunnerHealth: 60,
   // the enemies and the riders fire at each other from `enemyRange` metres; a man behind cover kneels `beyondCover`
   // metres beyond it, away from the line; a round striking within `pin` metres of him pins him down; a grenade's
   // burst reaches the men within `blast.reach` metres of it
@@ -572,10 +575,10 @@ export default class OstreljScene extends Scene3D {
     const { width, cell, piece } = ostrelj.land
     const { from: start, to: end } = ostrelj.firs
     const middle = (start + end) / 2, length = Math.ceil((end - start + 100) / piece) * piece
-    const grass = createTexture({ file: 'terrain/meadow.jpg', repeat: 60 })
+    const grass = surfaceTexture({ file: 'terrain/meadow.jpg', repeat: 60 })
     // the grass keeps its size down the long line
     grass.repeat.y = 60 * length / width
-    const material = new THREE.MeshLambertMaterial({ map: grass, color: 0xc9cfb4 })
+    const material = forestFloor(grass)
     const slope = new THREE.Vector3()
     // in square pieces, so the camera skips those beyond the haze, behind it or aside; their normals come from the
     // heights themselves, not from each piece's triangles, so no seam shows where two meet
@@ -599,7 +602,7 @@ export default class OstreljScene extends Scene3D {
     grass.colorSpace = THREE.SRGBColorSpace
     const { half, from, to } = ostrelj.clearing
     const stones = new THREE.Mesh(new THREE.PlaneGeometry(half * 2, to - from),
-      new THREE.MeshLambertMaterial({ map: createTexture({ file: 'terrain/rocks.jpg', repeat: 6 }), color: 0xb8b4aa }))
+      new THREE.MeshLambertMaterial({ map: surfaceTexture({ file: 'terrain/rocks.jpg', repeat: 6 }), color: 0xb8b4aa }))
     stones.rotation.x = -Math.PI / 2
     stones.position.set(0, .01, (from + to) / 2)
     stones.receiveShadow = true
@@ -613,7 +616,7 @@ export default class OstreljScene extends Scene3D {
     const floor = this.floorHeight()
     const { edge, out, from, to } = ostrelj.platform
     this.onPlatform = (x, z) => x < edge && x > out && z > from && z < to ? floor : 0
-    const map = createTexture({ file: 'terrain/rocks.jpg', repeat: 3 })
+    const map = surfaceTexture({ file: 'terrain/rocks.jpg', repeat: 3 })
     map.colorSpace = THREE.SRGBColorSpace
     const platform = new THREE.Mesh(new THREE.BoxGeometry(edge - out, floor, to - from),
       new THREE.MeshLambertMaterial({ map, color: 0xa8a49a }))
@@ -744,7 +747,7 @@ export default class OstreljScene extends Scene3D {
       position.setXYZ(i, across[column], this.bankAt(across[column]), row ? to : from)
     }
     geometry.computeVertexNormals()
-    const map = createTexture({ file: 'terrain/rocks.jpg', repeat: 1 })
+    const map = surfaceTexture({ file: 'terrain/rocks.jpg', repeat: 1 })
     map.colorSpace = THREE.SRGBColorSpace
     map.repeat.set((top - foot) / 6, (to - from) / 6)
     const bank = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ map, color: 0x9a9888, side: THREE.DoubleSide,
@@ -777,6 +780,8 @@ export default class OstreljScene extends Scene3D {
     /** How long a rail is, between the joints the wheels clack over. */
     this.rail = length
     const group = new THREE.Group()
+    group.name = 'RailwayTrack'
+    const batches = new Map()
     for (let z = from + length / 2; z - length / 2 < to; z += length) {
       const segment = piece.clone(true)
       // the model runs along x
@@ -785,7 +790,24 @@ export default class OstreljScene extends Scene3D {
       const laid = new THREE.Group().add(segment)
       laid.position.set(x, trackHeight(travelOf(z)), z)
       laid.rotation.x = Math.atan(slopeAt(travelOf(z)))
-      group.add(laid)
+      laid.updateMatrixWorld(true)
+      segment.traverse(part => {
+        if (!part.isMesh || !part.visible) return
+        const materials = Array.isArray(part.material) ? part.material : [part.material]
+        const key = `${Math.floor(z / ostrelj.firs.piece)} ${part.geometry.uuid} ${materials.map(material => material.uuid).join('/')}`
+        if (!batches.has(key)) batches.set(key, { part, matrices: [] })
+        batches.get(key).matrices.push(part.matrixWorld.clone())
+      })
+    }
+    // Short bands retain frustum culling; identical rail parts share their drawing within each band.
+    for (const { part, matrices } of batches.values()) {
+      const mesh = new THREE.InstancedMesh(part.geometry, part.material, matrices.length)
+      mesh.castShadow = part.castShadow
+      mesh.receiveShadow = part.receiveShadow
+      mesh.renderOrder = part.renderOrder
+      matrices.forEach((matrix, index) => mesh.setMatrixAt(index, matrix))
+      mesh.computeBoundingSphere()
+      group.add(mesh)
     }
     return group
   }
@@ -1073,7 +1095,7 @@ export default class OstreljScene extends Scene3D {
   placePlayer() {
     const yaw = -Math.PI / 2
     this.eye = this.eyeAt(yaw)
-    this.player = flakGunner({ yaw, pitchRange: ostrelj.gun.pitch, targets: this.targets,
+    this.player = flakGunner({ yaw, health: ostrelj.gunnerHealth, pitchRange: ostrelj.gun.pitch, targets: this.targets,
       obstacleAt: (from, direction, reach) => this.obstacleAt(from, direction, reach),
       groundAt: () => feetFor(this.eye.y) })
     this.atGun()

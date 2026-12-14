@@ -6,21 +6,7 @@ import uniforms from '/data/theatre/uniforms.json' with { type: 'json' }
 import insignia from '/data/theatre/insignia.json' with { type: 'json' }
 import weaponStatistics from '/data/weaponStatistics.json' with { type: 'json' }
 import modelStatistics from '/data/modelStatistics.json' with { type: 'json' }
-import { aircraftWeaponSection, escape, machineSection, ordered, aircraftFrontColumns, tankFrontColumns, weaponPerformanceColumns, withoutLinks } from '/pages/karakteristike.js'
-
-const catalogAddress = address => `/pages/catalog.html#${escape(address)}`
-
-const modelLink = address => `<a class="model" href="${catalogAddress(address)}">${escape(address.split('/').at(-1))}</a>`
-
-/**
- * A machine's name, a link to its model in the catalogue when it has one besides its `variantModels`, the conversions
- * of that model, else followed by a link to each of its other models; a link to each variant model follows.
- */
-const named = ({ name, models = [], variantModels = [] }) => {
-  const own = models.filter(address => !variantModels.includes(address))
-  return (own.length === 1 ? [`<a href="${catalogAddress(own[0])}">${escape(name)}</a>`] : [escape(name), ...own.map(modelLink)])
-    .concat(variantModels.map(modelLink)).join(' ')
-}
+import { aircraftWeaponSection, escape, machineSection, modelName as named, ordered, aircraftFrontColumns, tankFrontColumns, weaponPerformanceColumns, withoutLinks } from '/pages/karakteristike.js'
 
 const text = key => record => record[key] ? withoutLinks(record[key]) : ''
 
@@ -89,9 +75,18 @@ const infantryRows = () => [...infantryWeapons, ...Object.entries(weaponStatisti
   .filter(([key, { type }]) => !transcribed.has(key) && infantryTypes.has(type))
   .map(([key, { name, type, caliber, rounds }]) => ({ name, type, caliber, rounds, statistics: key }))]
 
-/** The `columns` of a vehicle's characteristics, its `statistics`: each known value under its name where it has several. */
+/** The `names` without the words they all begin with, so variants of one type read G-6 and E-3; whole names where that leaves one empty. */
+export const variantLabels = names => {
+  const words = names.map(name => name.split(' '))
+  let shared = 0
+  while (words.length > 1 && words.every(each => each.length > shared + 1 && each[shared] === words[0][shared])) shared++
+  return words.map(each => each.slice(shared).join(' '))
+}
+
+/** The `columns` of a vehicle's characteristics, its `statistics`: each known value under its variant where it has several. */
 const statisticsColumns = columns => columns.map(([heading, cell]) => [heading, ({ statistics = [] }) => {
-  const values = statistics.map(key => [modelStatistics[key].name, cell(modelStatistics[key])]).filter(([, value]) => value !== '—')
+  const labels = variantLabels(statistics.map(key => modelStatistics[key].name))
+  const values = statistics.map((key, index) => [labels[index], cell(modelStatistics[key])]).filter(([, value]) => value !== '—')
   const same = values.length === statistics.length && values.every(([, value]) => value === values[0][1])
   return same ? values[0]?.[1] ?? '' : values.map(([name, value]) => statistics.length > 1 ? `${escape(name)}: ${value}` : value).join('<br>')
 }])

@@ -137,6 +137,42 @@ test('the bombers and the Spitfire turn each of their propellers about its own s
   }
 })
 
+test('the three blades of the Spitfire and the La-5FN turn about the shaft their shape has, so a third of a turn lays them on themselves', async t => {
+  createPageElements()
+  t.mock.method(THREE.ImageBitmapLoader.prototype, 'load', (url, onLoad) => {
+    queueMicrotask(() => onLoad({ width: 4, height: 4 }))
+    return {}
+  })
+  t.mock.method(GLTFLoader.prototype, 'loadAsync', async url => {
+    const bytes = await readFile(url.slice(1))
+    return new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
+  })
+  const { aircraft } = await import('/core3d/aircraft/derived/ww2Aircraft.js')
+  for (const plane of [await import('/core3d/aircraft/derived/Spitfire.js'), aircraft['la-5fn']]) {
+    await requestModels(plane.models)
+    const { model } = makeWarplane(plane.description, { clock: new GameClock() })
+    model.mesh.updateMatrixWorld(true)
+    const [propeller] = model.propellers
+    const shaft = model.mesh.worldToLocal(propeller.getWorldPosition(new THREE.Vector3()))
+    const points = []
+    propeller.traverse(part => {
+      if (!part.isMesh) return
+      const { position } = part.geometry.attributes
+      for (let i = 0; i < position.count; i++)
+        points.push(model.mesh.worldToLocal(new THREE.Vector3().fromBufferAttribute(position, i).applyMatrix4(part.matrixWorld)))
+    })
+    const radius = Math.max(...points.map(point => Math.hypot(point.x - shaft.x, point.y - shaft.y)))
+    const turn = 2 * Math.PI / 3, cos = Math.cos(turn), sin = Math.sin(turn)
+    // a blade turned a third about a shaft beside the true one lands beside the next blade
+    const miss = points.reduce((sum, { x, y }) => {
+      const tx = shaft.x + (x - shaft.x) * cos - (y - shaft.y) * sin, ty = shaft.y + (x - shaft.x) * sin + (y - shaft.y) * cos
+      return sum + Math.min(...points.map(point => Math.hypot(point.x - tx, point.y - ty)))
+    }, 0) / points.length
+    assert.ok(miss < radius * .02, `${plane.description.model.file}: the blades turned a third miss themselves by ${(miss / radius * 100).toFixed(1)} % of their radius`)
+    model.end()
+  }
+})
+
 test('a propeller turns with the speed of its plane, but never so far in a frame that its blades seem to turn back', async() => {
   const { propellerTurn } = await import('/core3d/actor/aircraft/WarplaneModel.js')
   assert.equal(propellerTurn(10, 1 / 60), 10 / 60)

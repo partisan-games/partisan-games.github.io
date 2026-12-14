@@ -11,7 +11,8 @@ export const roadVehicleKinds = Object.fromEntries(Object.entries(profiles).map(
 
 /**
  * Fixed-gun road vehicles and unarmed transport, sharing their art and physical profiles across scenes; each is as
- * tough as its kind of `durability`, and its gun's shells deal the damage of their kind of `hits`.
+ * tough as its kind of `durability`, and its gun's shells deal the damage of their kind of `hits`; a gun with a `reach`
+ * fires no farther, in metres, and one without fires as far as it sees.
  */
 export default class RoadVehicle extends Vehicle {
   constructor({ kind, clock, targets = [], canFire = () => true, ...rest }) {
@@ -34,7 +35,7 @@ export default class RoadVehicle extends Vehicle {
   }
 
   get reach() {
-    return Infinity
+    return this.kind.gun.reach ?? Infinity
   }
   get shots() {
     return this.kind.armed ? { straight: { x: 15, y: 0 } } : {}

@@ -19,7 +19,7 @@ const windowSpot = (left, right, top, bottom, man = far) => ({ from: (left + rig
 
 export default [
   {
-    image: 'background/otpisani/bulevar-kralja-aleksandra.webp', quota: 10, vehicle: 'tank',
+    image: 'background/otpisani/bulevar-kralja-aleksandra.webp', quota: 15, vehicle: 'tank',
     supplies: [[590, 870], [1800, 873], [3270, 881], [4710, 883]],
     spots: [
       door(252, 860), door(1365, 830), door(1688, 858), door(2030, 860), door(3025, 866), door(3925, 870),
@@ -38,7 +38,7 @@ export default [
     streets: [{ feet: 950, man: near, from: 0, to: 5000 }],
   },
   {
-    image: 'background/otpisani/terazije.webp', quota: 12, vehicle: 'armoredCar',
+    image: 'background/otpisani/terazije.webp', quota: 18, vehicle: 'armoredCar',
     supplies: [[315, 879], [1730, 894], [2760, 925], [4450, 929]],
     spots: [
       door(152, 862), door(555, 862), door(872, 857), door(1230, 858), door(1465, 852), door(1528, 852),
@@ -59,7 +59,7 @@ export default [
     streets: [{ feet: 950, man: near, from: 0, to: 5000 }],
   },
   {
-    image: 'background/otpisani/kalemegdan.webp', quota: 12, vehicle: 'halftrack',
+    image: 'background/otpisani/kalemegdan.webp', quota: 18, vehicle: 'halftrack',
     supplies: [[212, 879], [1260, 884], [3030, 863], [4480, 870]],
     spots: [
       door(62, 862), door(3360, 852), door(3960, 838),
@@ -73,7 +73,7 @@ export default [
     streets: [{ feet: 950, man: near, from: 0, to: 5000 }],
   },
   {
-    image: 'background/otpisani/savski-most.webp', quota: 14, vehicle: 'tank',
+    image: 'background/otpisani/savski-most.webp', quota: 21, vehicle: 'tank',
     supplies: [[390, 792], [1190, 792], [3185, 744], [4525, 744]],
     spots: [
       // the warehouse on the quay

@@ -125,9 +125,14 @@ export function farMountains({ radius, haze, color = 0x98a4ab }) {
     const angle = i / segments * Math.PI * 2, x = Math.sin(angle) * radius, z = Math.cos(angle) * radius
     // the same noise all round, so that the outline closes without a step
     const top = radius * (.03 + .1 * patches(Math.sin(angle) * 60 + 100, Math.cos(angle) * 60 + 100, 14))
-    positions.push(x, low, z, x, top, z)
-    colors.push(...hazy.toArray(), ...peak.toArray())
-    if (i < segments) index.push(2 * i, 2 * i + 2, 2 * i + 1, 2 * i + 1, 2 * i + 2, 2 * i + 3)
+    // Fade out at the horizon, before the fogged foreground can cut a hard lower edge into the distant ridge.
+    const fade = Math.min(top, -radius * .01)
+    positions.push(x, low, z, x, fade, z, x, top, z)
+    colors.push(...hazy.toArray(), ...hazy.toArray(), ...peak.toArray())
+    if (i < segments) for (let row = 0; row < 2; row++) {
+      const a = 3 * i + row
+      index.push(a, a + 3, a + 1, a + 1, a + 3, a + 4)
+    }
   }
   const geometry = new THREE.BufferGeometry()
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))

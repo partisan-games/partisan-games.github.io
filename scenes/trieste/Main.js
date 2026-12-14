@@ -81,6 +81,12 @@ const enemy = { tankReload: 4.5, cruise: .372 }
 const tankModels = { german: 'tiger-i', somua: 'somua-s35' }
 /** A Za Trst fighter's gun: short bursts of light, fast rounds. */
 const fighterGun = { reload: .16, speed: 40.04, damage: hits.machineGun.damage, burst: 3, pause: 5 }
+/**
+ * How far the enemy's aim sways either side of where he means to hit, in metres, and how long a sway takes, in
+ * seconds: a gunner's beyond and short of the tank and over and under it, so that a shot laid long or high flies over
+ * it and one laid short or low falls before it, and a dive bomber's along the road, as bombs were never precise (owner).
+ */
+const aimSway = { gun: { axes: ['x', 'y'], metres: 5, period: 2.7 }, bomb: { axes: ['x'], metres: 12, period: 2.7 } }
 /** How far from a bomb's impact the tank takes its damage, beyond its body, in metres, and the damage of a bomb. */
 const bomb = { radius: 1.76, damage: hits.bomb.damage }
 
@@ -271,10 +277,10 @@ export default class ToTriesteScene extends Scene2D {
       y - halfHeight < viewport.height
   }
 
-  /** An enemy may fire only while the game runs and its gun is on the screen. */
+  /** An enemy may fire only while the game runs, its gun is on the screen and the tank within its reach. */
   mayFire(body) {
     return () => {
-      if (!this.running) return false
+      if (!this.running || Math.abs(this.tank.x - body.x) > (body.reach ?? Infinity)) return false
       const { x } = this.projection.point(body.muzzle ?? body)
       return x >= this.cameraX && x <= this.cameraX + viewport.width
     }
@@ -283,9 +289,19 @@ export default class ToTriesteScene extends Scene2D {
   /** It sees the tank while the tank is on the screen. */
   sees = target => target.alive && this.inView(target)
 
-  /** An enemy fires at the marching tank, ahead of it by the flight of its shot at `speed`. */
+  /** Where `aim` gives, swaying along its `axes` as `sway` has it, from a moment of its own. */
+  swaying(aim, { axes, metres, period }) {
+    const phase = Math.random() * 2 * Math.PI, { clock } = this.session
+    return (target, body) => {
+      const point = { ...aim(target, body) }, off = metres * Math.sin(phase + clock.now * 2 * Math.PI / period)
+      for (const axis of axes) point[axis] += off
+      return point
+    }
+  }
+
+  /** An enemy fires at the marching tank, ahead of it by the flight of its shot at `speed`, laying his gun only so well. */
   marksman(body, speed, rest) {
-    return new Marksman(body, this.tank, { rest, sees: this.sees, aim: lead(speed) })
+    return new Marksman(body, this.tank, { rest, sees: this.sees, aim: this.swaying(lead(speed), aimSway.gun) })
   }
 
   /** A bunker by the road at `x` metres, firing at the tank; the fortified house has its machine gunner in its right window. */
@@ -346,11 +362,11 @@ export default class ToTriesteScene extends Scene2D {
     if (kind !== 'fighter') {
       body.enter()
       const { pull } = body.bomb ?? body.bombBay[0]
-      return { sort: 'plane', kind, body, view, controllers: [new Bombardier(body, this.tank, { sees: this.sees, aim: dropLead(pull) })] }
+      return { sort: 'plane', kind, body, view, controllers: [new Bombardier(body, this.tank, { sees: this.sees,
+        aim: this.swaying(dropLead(pull), aimSway.bomb) })] }
     }
     // a fighter flies past the plane at its height and fires at it on the way
     if (this.flying) {
-      body.y = this.player.y
       const controllers = [new Interceptor(body, { plane: this.player }), new Gunner(body, this.player, { aim: lead(fighterGun.speed), rest: 'move' })]
       return { sort: 'plane', kind, body, view, controllers }
     }

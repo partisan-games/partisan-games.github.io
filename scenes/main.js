@@ -102,9 +102,9 @@ document.addEventListener('click', async e => {
   const button = e.target.closest('button')
   const card = e.target.closest('.arcade-cabinet[data-path]')
 
-  // Finish the cabinet animation before routing; the game asks for a token at Start.
+  // Finish the cabinet animation before routing; the game asks for a token at Start and, with none left, does not open.
   if (card) {
-    if (openingCabinet || location.hash) return
+    if (openingCabinet || location.hash || arcade.refuse(card.dataset.path)) return
     // The first report is shown after the cabinet animation and scene loading.
     if (e.isTrusted) audioEngine.unlock().then(() => manager.scene?.syncSounds()).catch(() => {})
     openingCabinet = true

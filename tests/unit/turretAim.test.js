@@ -57,22 +57,25 @@ test('the turret turns the short way round, and the gun stays within its elevati
   assert.ok(Math.abs(liftOf(tank.gun) + THREE.MathUtils.degToRad(16)) < 1e-9, 'and no lower than its lowest')
 })
 
-test('the Hotchkiss of Kraljevo turns its turret and gun toward a point, and its shots leave from the barrel it points', async t => {
+for (const kind of ['hotchkiss', 'renault']) test(`the ${kind} of Kraljevo faces ahead, turns its turret and gun toward a point, and its shots leave from the barrel it points`, async t => {
   t.mock.method(THREE.ImageBitmapLoader.prototype, 'load', (_url, onLoad) => {
     queueMicrotask(() => onLoad({ width: 32, height: 64 }))
     return {}
   })
+  // the Renault's pictures, given apart from its model
+  t.mock.method(THREE.TextureLoader.prototype, 'loadAsync', async() => new THREE.Texture())
+  t.mock.method(THREE.TextureLoader.prototype, 'load', () => new THREE.Texture())
   t.mock.method(GLTFLoader.prototype, 'loadAsync', async url => {
     const bytes = await readFile('.' + decodeURI(url))
     return new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
   const { default: PhysicsWorld } = await import('/core3d/physics/PhysicsWorld.js')
   await (await import('/core3d/physics/index.js')).ammoReady
-  const { default: Tank, models } = await import('/core3d/physics/Tank.js')
+  const { default: Tank, tanks } = await import('/core3d/physics/Tank.js')
   const { requestModels } = await import('/core3d/assets/models.js')
-  await requestModels(models)
+  await requestModels([tanks[kind].model])
   const world = new PhysicsWorld()
-  const tank = new Tank({ world, pos: { x: 0, y: 1, z: 0 } })
+  const tank = new Tank({ kind, world, pos: { x: 0, y: 1, z: 0 } })
   t.after(() => {
     tank.end()
     world.dispose()
@@ -81,6 +84,7 @@ test('the Hotchkiss of Kraljevo turns its turret and gun toward a point, and its
   mesh.updateMatrixWorld(true)
   const gun = mesh.getObjectByName('gun')
   assert.deepEqual(gun.userData.elevation, [-16, 20], 'the 37 mm SA 18 lays from -16 to +20 degrees')
+  assert.ok(tank.muzzle.z > gun.getWorldPosition(new THREE.Vector3()).z, 'its gun points ahead, along +z, the way it drives')
   const point = mesh.localToWorld(new THREE.Vector3(-40, 12, 40))
   for (let i = 0; i < 400; i++) tank.aimAt(point, .1)
   mesh.updateMatrixWorld(true)

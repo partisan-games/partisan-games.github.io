@@ -6,11 +6,12 @@ import { avatarControls } from '/ui/Controls.js'
 import createRandomBoxes from './createRandomBoxes.js'
 import Coin from '/core3d/objects/Coin.js'
 import LiftPlatform from './LiftPlatform.js'
-import { Box3 } from 'three'
+import { Box3, LinearFilter, LinearMipmapLinearFilter } from 'three'
 import coinPosition from './coinPosition.js'
 import { jumpArc, reachableBoxes } from './reachableBoxes.js'
 import customStartScreen from './startScreen.js'
 import { texts } from '/scenes/texts.js'
+import cubeBatches from './renderBatches.js'
 
 const text = texts.avatar
 
@@ -36,11 +37,14 @@ export default class AvatarScene extends Scene3D {
     this.camera.position.set(0, 2, 56)
     hemLight({ intensity: Math.PI * 1.25, scene: this.scene })
     this.ground = createGround({ file: 'terrain/ground.jpg' })
+    this.ground.material.map.magFilter = LinearFilter
+    this.ground.material.map.minFilter = LinearMipmapLinearFilter
+    this.ground.material.map.anisotropy = 4
     this.boxes = createRandomBoxes({ n: numBoxes, mapSize })
     this.lava = await createLava({ size: lavaSize })
 
     this.player = null
-    this.addMesh(this.ground, ...this.boxes, this.lava)
+    this.addMesh(this.ground, ...this.boxes, ...cubeBatches(this.boxes), this.lava)
 
     this.score = 0
   }
@@ -97,7 +101,8 @@ export default class AvatarScene extends Scene3D {
     const bounds = this.boxes.map(box => new Box3().setFromObject(box))
     const reachable = new Set(reachableBoxes(bounds, jumpArc(groundAt => makeAvatar({ skin, maxLift, groundAt }).body)))
     this.createCoins(this.boxes.filter((_, i) => reachable.has(bounds[i])).slice(0, numCoins))
-    lead(this, made, { input: { buttonDict: { jump: '' } }, view: { distance: 6, speed: 4 } })
+    lead(this, made, { input: { buttonDict: { jump: '' } },
+      view: { height: 6, distance: 9, lookAt: [0, 5, -4], speed: 4 } })
     this.player.face({ x: 0, z: 0 })
   }
 

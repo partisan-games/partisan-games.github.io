@@ -4,11 +4,11 @@ import { createPageElements } from './helpers/dom.js'
 import Health from '/core/gameplay/Health.js'
 import { durability } from '/core/gameplay/durability.js'
 
-let Camac, collideWithWreck, Boat, SBoat, GameClock, canvas2d
+let Camac, stages, collideWithWreck, Boat, SBoat, GameClock, canvas2d
 
 before(async() => {
   createPageElements()
-  ;({ default: Camac } = await import('/scenes/solta/Main.js'))
+  ;({ default: Camac, stages } = await import('/scenes/solta/Main.js'))
   ;({ default: collideWithWreck } = await import('/scenes/solta/wreckCollision.js'))
   ;({ default: Boat } = await import('/core/gameplay/bodies/boats/Boat.js'))
   ;({ default: SBoat } = await import('/core/gameplay/bodies/boats/SBoat.js'))
@@ -172,10 +172,10 @@ test('each stage deploys its fleet in order, and transitions remove its vessel, 
       assert.equal(scene.hitsSeen.has(enemy.body), false)
     }
   }
-  assert.deepEqual([...all].sort(), ['german-launch', 'german-patrol-vessel', 'german-skiff', 'mfp', 'rboot', 'sboat', 'vorpostenboot'])
+  assert.deepEqual([...all].sort(), stages.flatMap(({ fleet }) => fleet).sort())
 })
 
-test('a continuous full-throttle crossing meets every vessel type and returns home', t => {
+test('a continuous full-throttle crossing meets every vessel of the fleets and returns home', t => {
   const { scene, play } = createScene(t, 0)
   // Isolate route and encounter timing from survival; real shots and enemies still run.
   scene.player.health = new Health({ maximum: 10000 })
@@ -191,7 +191,7 @@ test('a continuous full-throttle crossing meets every vessel type and returns ho
       bossOnReturn ||= scene.stage === 2 && scene.encounter.boat.id === 'sboat'
     }
   }
-  assert.deepEqual([...met].sort(), ['german-launch', 'german-patrol-vessel', 'german-skiff', 'mfp', 'rboot', 'sboat', 'vorpostenboot'])
+  assert.deepEqual([...met].sort(), stages.flatMap(({ fleet }) => fleet).sort())
   assert.ok(bossOnReturn, 'the strongest enemy is visible on the return crossing')
   assert.equal(scene.stage, 2)
   assert.match(scene.ui.outro, /returned safely to Vis/)

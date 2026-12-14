@@ -67,7 +67,27 @@ const SPECS = {
     // the hub takes the picture's tan at the hub of the old wheel
     donor: 'assets/models/vehicle/armored-car/sdkfz-234-4/model.glb',
     fit: { file: 'assets/models/vehicle/armored-car/sdkfz-234-puma/wheel.glb', scale: .5, axes: [[0, 1], [2, -1], [1, 1]], node: 'wheel-rear-left', materials: { paint: '01_-_Default1' }, uv: [0.9375, 0.1758], added: ['tyre'] }
-  }
+  },
+  // the BA-20 of Night Sky Miniatures (1:56, mm): its print wheels, 5000 triangles each, give way to the BA-64's low poly
+  // wheel (wheel.glb, cut from it with the tyre outside a radius of 6.7 as `tyre`), the same 7.00-16 tyre, scaled from
+  // its 20.94 to this model's 14. The spare stays the print's: it is fused with the rear plate, which has no face behind
+  // it, so a smaller wheel in its place leaves a hole
+  'assets/models/vehicle/armored-car/ba-20/model.glb': {
+    axle: 0, up: 1, forward: 2, mirror: 0, centre: 7, radius: 7.4, inner: 10.8, outer: 15.6,
+    forwards: [-26.67, 23.33], source: [1, -26.67], pieces: 'region',
+    donor: 'assets/models/vehicle/armored-car/ba-20/wheel.glb',
+    fit: { file: 'assets/models/vehicle/armored-car/ba-20/wheel.glb', scale: .6686, axes: [[0, 1], [1, 1], [2, 1]], node: 'wheel' }
+  },
+  // the M3A1 Scout Car of the print set (1:100, mm): its print tyres, fused with the rims and mudguards, give way to the
+  // BA-20's wheel from the BA-64, scaled from 20.94 to this model's 10.1 (the 8.25-20 tyre is larger than the 7.00-16)
+  'assets/models/vehicle/armored-car/m3a1-scout-car/model.glb': {
+    axle: 0, up: 1, forward: 2, mirror: -.06, centre: 5.05, radius: 5.25, inner: 7.5, outer: 10.25,
+    forwards: [-16.97, 14.75], source: [1, -16.97], pieces: 'region',
+    donor: 'assets/models/vehicle/armored-car/ba-20/wheel.glb',
+    fit: { file: 'assets/models/vehicle/armored-car/ba-20/wheel.glb', scale: .4823, axes: [[0, 1], [1, 1], [2, 1]], node: 'wheel' }
+  },
+  // the BA-64's wheel alone, its node on the right side of the axle
+  'assets/models/vehicle/armored-car/ba-20/wheel.glb': { axle: 0, mirror: 0 }
 }
 
 const SMOOTH_ANGLE = 35

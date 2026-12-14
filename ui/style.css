@@ -407,6 +407,61 @@ button {
   }
 }
 
+/* Two tanks fit the report's width together, on desktop and landscape touch screens. */
+.tank-select {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+
+  label {
+    width: auto;
+    min-width: 0;
+  }
+
+  input[type="image"] {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    max-height: 13dvh;
+    aspect-ratio: 300 / 256;
+  }
+}
+
+/* In landscape, the report sits beside the two choices rather than pushing them below the screen. */
+@media (max-height: 600px) and (min-width: 650px) {
+  .central-screen.kraljevo-start:has(> .report) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(720px, calc(100vw - var(--edge) * 2));
+    gap: var(--spacing) 24px;
+
+    > .report {
+      grid-row: 1 / span 3;
+      grid-column: 1;
+      align-self: stretch;
+      height: 100%;
+      aspect-ratio: auto;
+      max-height: calc(100dvh - var(--edge) * 2 - var(--padding) * 2);
+      overflow-y: auto;
+    }
+
+    > p,
+    > h2 {
+      grid-column: 2;
+      margin: 0;
+    }
+
+    .tank-select {
+      grid-column: 2;
+      max-height: none;
+
+      input[type="image"] {
+        max-height: 22dvh;
+      }
+    }
+  }
+}
+
 /* SCENE UI */
 
 /* shown only while a phone that should lie sideways is held upright: over the whole game, controls included */

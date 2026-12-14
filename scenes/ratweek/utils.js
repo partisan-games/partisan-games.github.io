@@ -36,13 +36,15 @@ export const landmarkModels = [factoryModel, towerLowpolyModel, bridgeModel, ...
  * What the guns on the ground fire, as a tower's gun does: the Flakvierling's four 20 mm barrels, faster than a
  * tower's one; a tower's gun; and a rifleman's rifle, short-ranged, its rounds too slow to meet the plane but by
  * chance; and the 20 mm gun of a column's armoured car, which rose almost upright, a tower's gun at its own pace. Each
- * does half the harm of its round, so the bomber lives through them (owner, 2026-12-07).
+ * does half the harm of its round, so the bomber lives through them (owner, 2026-12-07), and scatters its rounds round
+ * a plane that rushes over it (owner, 2026-12-14).
  */
 const groundFire = {
-  tower: { ...tower, damage: tower.damage / 2 },
-  flak: { range: 220, interval: .3, damage: hits.cannon20.damage / 2, explosive: true, speed: 100, life: 5 },
-  rifle: { range: 140, interval: 1.6, damage: hits.rifle.damage / 2, speed: 300, life: 1 },
-  armoredCar: { ...tower, interval: .6, damage: hits.cannon20.damage / 2 },
+  // a tower's single barrel fires once a second, as it reloads its clip (owner, 2026-12-14)
+  tower: { ...tower, interval: 1, spread: .4, damage: tower.damage / 2 },
+  flak: { range: 220, interval: .3, spread: .4, damage: hits.cannon20.damage / 2, explosive: true, speed: 100, life: 5 },
+  rifle: { range: 140, interval: 1.6, spread: .4, damage: hits.rifle.damage / 2, speed: 300, life: 1 },
+  armoredCar: { ...tower, interval: .6, spread: .4, damage: hits.cannon20.damage / 2 },
 }
 
 /** A vehicle of a column, its front to -z, north, where the column drives along the flight. */

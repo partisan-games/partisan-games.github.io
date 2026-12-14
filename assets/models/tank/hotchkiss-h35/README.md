@@ -2,7 +2,7 @@
 
 Katalog prikazuje [Dunkelgrau](../../../../pages/catalog.html#3d/tenkovi/hotchkiss-h35). Neizmenjeni [izvorni model](../hotchkiss-h35.glb), sa francuskom kamuflažom, ostaje kao izvor geometrije, ali ga katalog više ne nudi.
 
-Dunkelgrau je nova jednobojna Dunkelgrau RAL 7021 podloga, bez oznaka. Oznake su dodaci u [markings.json](../../../../data/markings.json): ustaničke (crvena petokraka na jednom i [zastava četnika](../../../../pages/oznake.html) na drugom boku, po zahtevu vlasnika) nosi pri učitavanju, a katalog nudi i nemačke krstove i partizanske zvezde na istim mestima. Ustaničke oznake su projektni izbor i nisu potvrđene na referentnim fotografijama.
+Dunkelgrau je nova jednobojna Dunkelgrau RAL 7021 podloga, bez oznaka. Oznake su dodaci u [markings.json](../../../../data/markings.json): ustaničke (crvena petokraka na jednom i [zastava četnika](../../../../pages/oznake.html) na drugom boku, po zahtevu vlasnika) nosi pri učitavanju, a katalog nudi i nemačke krstove i partizanske zvezde na istim mestima, kao i četničke: zastavu na oba boka, na levom 28 × 14 cm, koliko je visoka ravna kosa ploča iznad izbočine. Ustaničke oznake su projektni izbor i nisu potvrđene na referentnim fotografijama.
 
 Boja se oslanja na [projektnu bazu RAL boja](../../../../docs/references/ww2-yu/nemacke-uniforme/istrazivanje.md), približno #2E3234 za ekran, i [istorijske izvore](../../../../docs/references/ww2-yu/oznake-tenkova/README.md). Crno-bele [fotografije ustanika](../../../../docs/references/ww2-yu/ustanicki-tenk/README.md) ne potvrđuju tačnu nijansu ni podtip vozila; H35 ostaje približan postojeći model. Nije pripisana konkretna nemačka jedinica ni taktički broj.
 

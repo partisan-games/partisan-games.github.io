@@ -25,7 +25,7 @@ export const vehicles = Object.fromEntries(Object.entries(pool).map(([id, { file
 const poolTravel = (mesh, body) => vehicleTravel(mesh, () => body)
 
 /** How fast each class drives, as the Hotchkiss and the Renault of the games do. */
-const speeds = { lightTank: 2, mediumTank: 2, heavyTank: 2, armoredCar: 3, car: 3, truck: 3, mine: 1 }
+const speeds = { lightTank: 2, mediumTank: 2, heavyTank: 2, armoredCar: 3, car: 3, truck: 3 }
 
 /** How the vehicle `id` looks and fights: a body of its class, whose gun, if it has one, fires as its shot. */
 export function descriptionOf(id) {

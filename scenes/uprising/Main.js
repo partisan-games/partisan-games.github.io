@@ -52,6 +52,11 @@ const phoneField = { ...field, width: 960, ground: .5, planes: [.2, .1] }
  * On the half as wide field of a phone a mortar throws with 1/√2 of its force, charged as fast to the full, so each
  * shot flies half as far and half as high as the same one on a computer, and the duel is the same at half the size (owner).
  */
+/**
+ * How far off the power it means the computer lets fire go, a share of it, as a player who holds the key about a
+ * tenth of a second too long or short: as sure as an average player, so he wins about half the matches (TZ-01).
+ */
+const computerSpread = .04
 const phoneMortar = { ...mortar, ...Object.fromEntries(['minForce', 'maxForce', 'chargeRate']
   .map(setting => [setting, mortar[setting] * Math.SQRT1_2])) }
 /**
@@ -185,7 +190,7 @@ export default class UstanakScene extends Scene2D {
     this.add(...this.roundObjects)
     this.shotsSeen = [0, 0]
     this.bindKeys()
-    this.ai = new CannonAI({ cannon: this.guns[1], target: this.guns[0], clock: this.session.clock })
+    this.ai = new CannonAI({ cannon: this.guns[1], target: this.guns[0], clock: this.session.clock, spread: computerSpread })
   }
 
   /** A crewman of `side` at `x` metres, standing by its mortar, with his view. */

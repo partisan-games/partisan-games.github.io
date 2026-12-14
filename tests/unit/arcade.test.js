@@ -34,3 +34,29 @@ test('only the token in the pocket turns, while one is left; those on the cabine
   arcade.refresh()
   assert.ok(pocket().endsWith(iconImages.coinStill))
 })
+
+test('with no token left a paid cabinet stays closed and says why, a free one opens', async t => {
+  const { uiTexts } = await import('/ui/texts.js')
+  document.body.insertAdjacentHTML('beforeend', `
+    <div data-path="paid-game" class="arcade-cabinet"><h3>Paid</h3><button class="arcade-slot" aria-label="Play Paid"><img class="arcade-coin" alt=""><span class="arcade-slot-label">INSERT COIN</span><span class="arcade-slot-mouth"></span></button></div>
+    <div data-path="free-game" class="arcade-cabinet"><h3>Free</h3><button class="arcade-slot" aria-label="Try Free"><span class="arcade-slot-label">TRY</span></button></div>`)
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  const arcade = new Arcade()
+  t.after(() => arcade.dispose())
+  const slot = document.querySelector('[data-path="paid-game"] .arcade-slot')
+  t.mock.method(arcade.coins, 'read', () => ({ remaining: 1 }))
+  assert.equal(arcade.refuse('paid-game'), false)
+
+  arcade.coins.read.mock.mockImplementation(() => ({ remaining: 0 }))
+  assert.equal(arcade.refuse('free-game'), false)
+  assert.equal(arcade.refuse('paid-game'), true)
+  assert.equal(slot.textContent, uiTexts.noCoins)
+  assert.equal(slot.getAttribute('aria-label'), uiTexts.noCoins)
+  t.mock.timers.tick(2000)
+  arcade.refuse('paid-game')
+  t.mock.timers.tick(2000)
+  assert.equal(slot.textContent, uiTexts.noCoins, 'another click keeps the words up, with no second copy')
+  t.mock.timers.tick(1000)
+  assert.equal(slot.textContent, 'INSERT COIN')
+  assert.equal(slot.getAttribute('aria-label'), 'Play Paid')
+})

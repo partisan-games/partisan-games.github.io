@@ -8,6 +8,10 @@
 
 **Prizor:** top i stara austrijska kasarna su na istoj obali Neretve. Utvrđenje počinje čitavo, na uzvišenoj terasi, sa sivim blokovima, puškarnicama i zaobljenim delom prema ratnoj fotografiji, a pogoci ga pretvaraju u hrpu blokova; branioci pucaju samo kroz otvore. Zimska klisura, magla, slab sneg i garež daju osećaj duge borbe; uniforme, M33 šlemovi, lica i oznake razlikuju Italijane.
 
+**Završni izgled:** posada i top stoje ispred tamnije vlažne zemlje, svetlija kamena kasarna ostaje čitljiva meta, a hladnija izmaglica razdvaja dalju klisuru. Postojeće slike stene, zemlje i peska pretapaju se u nepravilne mrlje u jednom crtanju tla, sa razmerom u metrima i filtriranjem pod kosim pogledom ([priprema](Canyon.js)). Granica kamere prati kraj magle. Računar crta usmerene senke, a telefon zadržava meko svetlo bez njih.
+
+**Provera izgleda:** pregledani su početni kadar, stvarna paljba i rušenje, dodirni prikaz i završni ekran predaje. Predaja je namenski postavljena i njeno kretanje ubrzano za pregled završnice; to ne dokazuje pobedu kroz celu partiju niti težinu igre. U istom dodirnom kadru izostavljanje senki smanjuje predaje rendereru sa 770 na 414; vreme prve predaje sa senkama uključuje pripremu šejdera i nije poređenje brzine uređaja. Unit testovi nisu pokrenuti.
+
 <a id="jablanica-prozor-drežnica-i-rama-februar-1943"></a>
 
 ## Istorija: Jablanica, Prozor, Drežnica i Rama, februar 1943

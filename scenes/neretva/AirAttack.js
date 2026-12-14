@@ -10,7 +10,7 @@ import { blastDamage, hits } from '/core/gameplay/durability.js'
  * far down the screen the defenders lie, as a share of its height. Its bomb deals all its damage within `lethal` metres
  * of where it bursts, and less farther off.
  */
-export const airAttack = { first: 15, wait: { least: 20, most: 30 }, altitude: 10, fall: 3, defendersAt: .85, lethal: 3 }
+export const airAttack = { first: 15, wait: { least: 8, most: 12 }, altitude: 10, fall: 3, defendersAt: .85, lethal: 3 }
 
 /** The harm of a bomb that bursts `distance` metres from a defender. */
 export const bombHarm = distance => blastDamage(hits.bomb.damage, distance, airAttack.lethal)

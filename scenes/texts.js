@@ -40,6 +40,8 @@ export const texts = {
     victory: 'You broke through to the town centre.',
     comradesFallen: 'Your comrades have fallen. The tank cannot take the town alone.',
     tankDestroyed: 'The tank is destroyed. Kraljevo holds.',
+    chooseTank: 'Choose your tank',
+    tanks: { hotchkiss: 'Hotchkiss H35', renault: 'Renault R35' },
   },
   'crveni-krst': {
     report: 'Crveni Krst camp, Niš, 12 February 1942\n\nThe prisoners have planned their breakout. You have overpowered a guard and taken his rifle. Find a way out.',

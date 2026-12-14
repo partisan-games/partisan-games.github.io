@@ -254,7 +254,7 @@ test('the first gunshot sounds the siren, turns the searchlights to it and sends
   assert.equal(siren.plays, 1)
   assert.equal(light.intensity, 2400)
   assert.ok(Math.hypot(light.target.position.x - 60, light.target.position.z - 10) < 16, 'the beam searches where the shot came from')
-  assert.equal(guard.reach, 80)
+  assert.equal(guard.reach, 40)
   assert.equal(controller.doing, 'pursue')
 })
 
@@ -300,7 +300,7 @@ test('a sentry fires only at a man close by until the alarm', async t => {
   assert.equal(sentry.shotsFired ?? 0, 0, 'a man 30 m off in the dark is not seen')
 
   game.alert(controller)
-  assert.equal(sentry.reach, 80)
+  assert.equal(sentry.reach, 40)
   for (let i = 0; i < 60; i++) controller.update(1 / 30)
   assert.equal(controller.doing, 'attack')
 })
@@ -376,7 +376,7 @@ test('long after the alarm, lorries from Sarajevo set down alerted reinforcement
   assert.equal(reinforcements.length, 0)
   for (let i = 0; i < 60; i++) game.update(1)
   assert.equal(reinforcements.length, 6)
-  assert.ok(reinforcements.every(controller => controller.doing === 'pursue' && controller.body.reach === 80))
+  assert.ok(reinforcements.every(controller => controller.doing === 'pursue' && controller.body.reach === 40))
   assert.equal(messages.length, 1, 'the player is warned once')
   assert.equal(outcomes.length, 0)
 })

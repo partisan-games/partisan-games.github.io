@@ -49,6 +49,16 @@ test('armed vehicles launch at their muzzle, actually damage targets, and cannot
   }
 })
 
+test('a road vehicle with a 20 mm cannon fires it no faster over a while, nor farther, than the armoured car fires the same gun', async() => {
+  const { gunCarrierKinds } = await import('/core/gameplay/bodies/vehicles/GunCarrier.js')
+  const { reach, gun: { reload, burst, pause } } = gunCarrierKinds.armoredCar
+  const burstRate = burst / ((burst - 1) * reload + pause)
+  for (const kind of Object.values(roadVehicleKinds).filter(({ gun }) => gun.hit === 'cannon20')) {
+    assert.ok(1 / kind.gun.reload <= burstRate * 1.05, `${kind.name} fires ${1 / kind.gun.reload} rounds a second`)
+    assert.ok(new RoadVehicle({ kind, clock: new GameClock() }).reach <= reach, `${kind.name} fires as far as it sees`)
+  }
+})
+
 test('the art covers natural size and wrecks hold their last frame without changing the body', async() => {
   createPageElements()
   const { default: RoadVehicleSprite, roadVehicleArt } = await import('/core/actor/vehicles/RoadVehicleSprite.js')

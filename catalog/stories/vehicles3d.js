@@ -7,7 +7,7 @@ import { inCatalog } from '../outOfWar.js'
 import modelStatistics from '/data/modelStatistics.json' with { type: 'json' }
 
 const subgroups = { lightTank: 'Tenkovi', mediumTank: 'Tenkovi', heavyTank: 'Tenkovi', armoredCar: 'Oklopna vozila',
-  car: 'Automobili', truck: 'Kamioni', mine: 'Tenkovi' }
+  car: 'Automobili', truck: 'Kamioni' }
 
 /**
  * The record of vehicle `id`; a lowpoly, detailed or paper-like copy, another model of a type or one with its top up

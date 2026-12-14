@@ -6,18 +6,20 @@ import { hits } from '../../durability.js'
 
 /**
  * A tower's gun, measured from the earlier tower: it fires at a target within `range` metres every `interval` seconds,
- * rounds that fly at `speed` metres a second for `life` seconds and deal the `damage` of a 20 mm flak shell.
+ * rounds that fly at `speed` metres a second for `life` seconds and deal the `damage` of a 20 mm flak shell. A gun
+ * with a `spread` lays each round up to so many radians off its aim, either way and up or down.
  */
-export const tower = { range: 200, interval: .5, damage: hits.cannon20.damage, explosive: true, speed: 100, life: 5 }
+export const tower = { range: 200, interval: .5, damage: hits.cannon20.damage, explosive: true, speed: 100, life: 5, spread: 0 }
 
 /**
  * A tower with a gun on its top, which fires at the nearest living one of `targets` within its range, at where it is
- * when the round leaves; out of range, its rounds in the air are spent. `clock` is the game clock.
+ * when the round leaves; out of range, its rounds in the air are spent. `clock` is the game clock, `random` scatters
+ * the rounds of a gun with a spread.
  */
 export default class Tower extends Building {
-  constructor({ clock, targets = [], gun = tower, ...rest } = {}) {
+  constructor({ clock, targets = [], gun = tower, random = Math.random, ...rest } = {}) {
     super({ kind: 'tower', ...rest })
-    Object.assign(this, { targets, gun })
+    Object.assign(this, { targets, gun, random })
     this.reload = new Cooldown({ seconds: gun.interval, clock })
     this.rounds = new ProjectilePool(() => new Bullet({ life: gun.life, damage: { min: gun.damage, max: gun.damage }, explosive: gun.explosive }))
   }
@@ -43,7 +45,9 @@ export default class Tower extends Building {
     if (!target) for (const round of this.rounds.projectiles) round.setState('idle')
     else if (this.alive && this.reload.ready) {
       const way = { x: target.x - muzzle.x, y: target.y - muzzle.y, z: target.z - muzzle.z }
-      this.rounds.fire(muzzle, Math.atan2(-way.z, way.x), Math.atan2(way.y, Math.hypot(way.x, way.z)), this.gun.speed)
+      const { spread = 0, speed } = this.gun
+      const off = () => spread * (this.random() * 2 - 1)
+      this.rounds.fire(muzzle, Math.atan2(-way.z, way.x) + off(), Math.atan2(way.y, Math.hypot(way.x, way.z)) + off(), speed)
       this.shotsFired++
       this.reload.start()
     }

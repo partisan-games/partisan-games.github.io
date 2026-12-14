@@ -179,6 +179,17 @@ test('an enemy fighter makes pass after pass at the bomber, firing when it has i
   assert.ok(fighter.y > interceptor.floor - 5, `it keeps above the ground: ${fighter.y}`)
 })
 
+test('a fighter whose rounds all go wide misses a bomber that swings side to side, as it does a steady one', () => {
+  const clock = new GameClock(), bomber = new Warplane({ clock, size: { length: 10, height: 3, width: 12 } })
+  const fighter = new Interceptor({ target: bomber, clock, x: 20, y: bomber.y + 10, z: -200, hitShare: 0 })
+  for (let second = 0; second < 30; second++) {
+    bomber.steer({ across: second % 2 ? 1 : -1 })
+    play(clock, [bomber, fighter], 1)
+  }
+  assert.ok(fighter.shotsFired > 0, 'it fires')
+  assert.equal(bomber.hitsTaken, 0)
+})
+
 test('a fighter told to pull away, as the catalogue does, flies on and comes round again', () => {
   const clock = new GameClock(), bomber = new Warplane({ clock })
   const fighter = new Interceptor({ target: bomber, clock, y: bomber.y, z: -100 })

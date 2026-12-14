@@ -7,14 +7,17 @@ import { isTouchScreen } from '/config.js'
 import { Object3D } from 'three'
 import limitVisibility from '/core3d/visibility.js'
 import TrackMarks from '/core3d/physics/TrackMarks.js'
-import Tank, { models as tankModels } from '/core3d/physics/Tank.js'
+import Tank, { tanks } from '/core3d/physics/Tank.js'
 import TankGun from '/core3d/physics/TankGun.js'
 import TankGunModel from '/core3d/physics/TankGunModel.js'
 import EnemyGun from '/core3d/actor/artillery/EnemyGun.js'
 import EnemyGunModel from '/core3d/actor/artillery/EnemyGunModel.js'
-import EnemyTank from '/core3d/actor/tank/EnemyTank.js'
+import EnemyTank, { enemyTank } from '/core3d/actor/tank/EnemyTank.js'
+import { description as hotchkiss } from '/core3d/actor/derived/Hotchkiss.js'
+import customStartScreen, { tankChoices } from './startScreen.js'
 import EnemyTankModel from '/core3d/actor/tank/EnemyTankModel.js'
 import { descriptionOf, vehicles } from '/core3d/actor/derived/ww2Vehicles.js'
+import { wearMarkings } from '/core3d/markings.js'
 import Health from '/core/gameplay/Health.js'
 import { healthBar, powerBar } from '/ui/components.js'
 import { currentStyleClasses } from '/ui/styles.js'
@@ -78,6 +81,10 @@ const formation = [
   { description: { ...chetnikSubara, dress: dressSubaraOf(subaraFaces.angular) }, x: -10.5, z: -40 },
 ]
 
+/** The tank beside the player's, the one not chosen, as a tank the game drives, its model facing -z. */
+// each wears the markings of the army that held it in the rising, as the tank to drive does
+const allies = { hotchkiss: { ...hotchkiss, army: tanks.hotchkiss.army }, renault: { ...descriptionOf('renault-r35'), army: tanks.renault.army } }
+
 const defenders = { machineGun: germanMachineGunner, rifle: germanRifleman, grenadier: germanRifleman, officer: naziOfficer,
   ss: ssSoldier }
 /** Every man of the battle, to load. */
@@ -88,14 +95,14 @@ export default class Tank3DScene extends Scene3D {
     super({
       controlKeys: { ...baseControls, [attackLabels.Space]: uiTexts.controls.chargeAndFire },
       reportText: text.report,
-      intro: text.intro,
+      customStartScreen,
       canvasBackground: kraljevo.sky,
     })
   }
 
   async init() {
     // the tank, every man and the German guns fight from the start; the way in loads piece by piece
-    await Promise.all([requestModels([...tankModels, ...modelsOf(characters), ...wornModels(women), ...gunModels, vehicles[kraljevo.panzers.kind].model, grenadeModels.stick]), ammoReady])
+    await Promise.all([requestModels([...Object.values(tanks).map(({ model }) => model), ...Object.values(allies).map(({ model }) => model), ...modelsOf(characters), ...wornModels(women), ...gunModels, vehicles[kraljevo.panzers.kind].model, grenadeModels.stick]), ammoReady])
     if (this.ui.ended) return
     hemLight({ ...morning.hemisphere, scene: this.scene })
     // the sun follows the tank, so its shadows fall round it; a phone draws none (owner, 2026-11-30)
@@ -127,8 +134,29 @@ export default class Tank3DScene extends Scene3D {
     this.distantPieces = await buildNear(pieces, { from: kraljevo.start, within: kraljevo.nearby, scope: this.session.scope })
     if (this.ui.ended) return
 
+    this.layout = { cover, gunVisuals, obstacleAt, sees, squad, lineBodies }
+    // The choice screen already looks down the approach, before a chosen tank brings its chase camera.
+    const { x, z } = kraljevo.start
+    const y = groundHeight(x, z)
+    this.camera.position.set(x + 6, y + 5, z - 12)
+    this.camera.lookAt(x, y + 1, z + 25)
+    const [aside, above, along] = kraljevo.sun.from
+    this.sun.target.position.set(x, y, z)
+    this.sun.position.set(x + aside, above, z + along)
+  }
+
+  handleClick(e) {
+    if (e.target.tagName === 'INPUT' && tankChoices.includes(e.target.id)) this.play(e.target.id)
+  }
+
+  /**
+   * Puts the tank the player chose at the start and the other beside it as an ally (history: the platoon of two), and
+   * every fighter of the battle, which fights the tanks from the start.
+   */
+  async prepare(choice) {
+    const { cover, gunVisuals, obstacleAt, sees, squad, lineBodies } = this.layout
     // a tank has no jump, so it fires on Space and brakes by driving back
-    this.player = new Tank({ world: this.physics, camera: this.camera, pos: { ...kraljevo.start, y: 1 }, attackKey: 'Space' })
+    this.player = new Tank({ kind: choice, world: this.physics, camera: this.camera, pos: { ...kraljevo.start, y: 1 }, attackKey: 'Space' })
     this.add(this.player)
 
     // a house in the street burns at its door
@@ -143,13 +171,14 @@ export default class Tank3DScene extends Scene3D {
     // The soldiers' bullets do not harm the tank; the insurgents can fall.
     const tank = meshTarget(this.player.mesh, { facesPositiveZ: true })
     // the shells of the German guns do
-    // the Renault FT, a light tank
+    // a light tank, either of the two
     this.armor = new Health({ maximum: durability.lightTank.health })
     const armored = Object.assign(meshTarget(this.player.mesh, {
       facesPositiveZ: true, takeHit: damage => this.armor.damage(damage), alive: () => this.armor.alive,
     }), { mesh: this.player.mesh })
     this.guns = kraljevo.guns.map((at, i) => {
-      const gun = new EnemyGun({ ...at, target: armored, world: this.physics, clock: this.session.clock, mesh: gunVisuals[i].body })
+      const gun = new EnemyGun({ ...at, target: armored, world: this.physics, clock: this.session.clock, mesh: gunVisuals[i].body,
+        interval: kraljevo.gunInterval })
       gun.crushedBy(this.player.body)
       this.add(gun, new EnemyGunModel(gun, gunVisuals[i]))
       return gun
@@ -168,7 +197,13 @@ export default class Tank3DScene extends Scene3D {
     })
     this.controllers.push(...attackers)
     this.comrades = attackers.map(({ body }) => body)
-    const germanTargets = [tank, ...this.comrades]
+    const ally = allies[tankChoices.find(kind => kind !== choice)]
+    this.ally = new EnemyTank({ mesh: loadedModel(ally.model).clone(), path: kraljevo.ally.path, target: this.guns[0],
+      solids: cover, clock: this.session.clock, groundAt: groundHeight, canSee: sees })
+    if (ally.army) wearMarkings(this.ally.mesh, ally.model.file, ally.army)
+    this.add(this.ally, new EnemyTankModel(this.ally, { partMotion: ally.partMotion }))
+    // the German riflemen fire at both tanks too, which their bullets do not harm
+    const germanTargets = [tank, meshTarget(this.ally.mesh, { alive: () => this.ally.alive }), ...this.comrades]
     // each holds his post behind his cover, facing down the road (-z), and fights as the insurgents do, from where he
     // stands: a squad with no line to take
     const holding = new Squad({ lines: [], spots: [] })
@@ -191,6 +226,8 @@ export default class Tank3DScene extends Scene3D {
     this.tankGun = new TankGun({ tank: this.player, world: this.physics, targets: [...this.enemies, ...this.guns], clock: this.session.clock,
       groundAt: groundHeight })
     this.add(this.tankGun, new TankGunModel(this.tankGun))
+    this.armored = armored
+    this.panzers = []
     this.sendPanzers(armored, sees, cover)
     this.loadThrow()
   }
@@ -207,8 +244,24 @@ export default class Tank3DScene extends Scene3D {
       const tank = new EnemyTank({ mesh: loadedModel(vehicles[kind].model).clone(), path, target, solids: cover,
         clock: this.session.clock, kind: vehicles[kind].kind, groundAt: groundHeight, canSee })
       this.tankGun.targets.push(tank)
+      this.panzers.push(tank)
       this.add(tank, new EnemyTankModel(tank, { partMotion }))
     })
+  }
+
+  /**
+   * Each German gun and tank fights the nearer of the two insurgent tanks still standing, and the Renault the nearest
+   * German gun or tank in its sight, else the nearest German.
+   */
+  chooseTargets() {
+    const { ally, armored } = this
+    const away = (a, b) => Math.hypot(a.x - b.x, a.z - b.z)
+    const nearest = bodies => bodies.filter(body => body.alive)
+      .reduce((best, body) => !best || away(ally, body) < away(ally, best) ? body : best, null)
+    const armour = [...this.guns, ...this.panzers]
+    for (const german of armour) german.target = ally.alive && away(german, ally) < away(german, armored) ? ally : armored
+    const machine = nearest(armour)
+    ally.target = machine && away(ally, machine) <= enemyTank.sight ? machine : nearest(this.enemies) ?? machine ?? ally.target
   }
 
   /**
@@ -254,6 +307,9 @@ export default class Tank3DScene extends Scene3D {
   }
 
   update(dt, t) {
+    // the battle stands till the tank is chosen
+    if (!this.player) return super.update(dt)
+    this.chooseTargets()
     super.update(dt)
     this.loadThrow()
 
@@ -283,6 +339,7 @@ export default class Tank3DScene extends Scene3D {
   }
 
   sceneUI() {
+    if (!this.player) return ''
     return /* html */`
       ${healthBar(this.armor.current / this.armor.maximum, 'top-right')}
       <div class="top-left ${currentStyleClasses().score}">

@@ -1,11 +1,12 @@
-import { BoxGeometry, Group, Mesh, MeshLambertMaterial, PlaneGeometry } from 'three'
+import { BoxGeometry, Group, Mesh, MeshLambertMaterial, PlaneGeometry, SRGBColorSpace, TextureLoader } from 'three'
+import { assets } from '/config.js'
 import textBoard from '/core3d/geometry/textBoard.js'
 import { texts } from '/scenes/texts.js'
 
 /**
  * The hall of the First Session of AVNOJ, in the annex of the Kloster in Bihać, as a reconstruction: its size, stage,
- * presidium table, benches and the slogan above the stage are not from a source; the portraits and allied flags on its
- * walls that Dedijer's diary names wait for their art ([history](README.md#bihać-novembar-1942)).
+ * presidium table, benches and the slogan above the stage are not from a source, nor is where on its walls hang the
+ * portraits and allied flags that Dedijer's diary names ([history](README.md#bihać-novembar-1942)).
  */
 export const hallSize = { width: 20, depth: 24, height: 6 }
 const wall = .4
@@ -20,10 +21,36 @@ const seatsOnBench = [-1.5, 1.5]
 const presidiumSeats = [-2, 0, 2]
 /** How far before his seat's middle a sitter's body stands, as the clip sits him a little behind it. */
 const sitterAhead = .12
+/**
+ * On the back wall under the slogan, from the left as seen from the door, each portrait with its country's flag on its
+ * right: the middle of the portrait across the wall (+x is the left, facing the stage), and the heights of portrait and
+ * flag, which keep the shape of their pictures (owner).
+ */
+const portraits = [['stalin', 'ussr', 6], ['churchill', 'uk', 0], ['roosevelt', 'usa', -6]]
+const portrait = { height: 1.8, flag: 1, y: 2.95, gap: .3 }
+const pictures = 'game-ready/bihac-avnoj-hall/'
 
 const plaster = new MeshLambertMaterial({ color: 0xd9d0bc })
 const wood = new MeshLambertMaterial({ color: 0x6b4a2f })
 const boards = new MeshLambertMaterial({ color: 0x8a6a48 })
+
+/** A picture `height` metres high on the inside of the back wall, facing the hall, and its width once it is loaded. */
+function hung(file, height, y, z) {
+  const material = new MeshLambertMaterial()
+  const mesh = new Mesh(new PlaneGeometry(1, 1), material)
+  mesh.rotation.y = Math.PI
+  // nothing shows until the picture gives the width
+  mesh.scale.set(0, height, 1)
+  mesh.position.set(0, y, z)
+  const width = new TextureLoader().loadAsync(`${assets.images}${pictures}${file}.webp`).then(map => {
+    map.colorSpace = SRGBColorSpace
+    material.map = map
+    material.needsUpdate = true
+    mesh.scale.x = height * map.image.width / map.image.height
+    return mesh.scale.x
+  })
+  return { mesh, width }
+}
 
 function box(width, height, depth, material, x, z, y = height / 2) {
   const mesh = new Mesh(new BoxGeometry(width, height, depth), material)
@@ -70,7 +97,18 @@ export default function createHall({ x, z }) {
   const rows = Array.from({ length: benchRows }, (_, row) => stageFront - bench.first - row * bench.apart)
   const benches = rows.flatMap(benchZ => [-bench.aside, bench.aside].map(benchX =>
     box(bench.length, bench.height, bench.depth, wood, benchX, benchZ)))
-  group.add(...walls, doorLeaf, stageMesh, floor, roof, table, banner, ...benches)
+  const onWall = back - wall / 2 - .01
+  const hangingReady = []
+  const hangings = portraits.flatMap(([person, country, across]) => {
+    const face = hung(`portrait-${person}`, portrait.height, portrait.y, onWall)
+    const flag = hung(`flag-${country}`, portrait.flag, portrait.y, onWall)
+    face.mesh.position.x = across
+    hangingReady.push(Promise.all([face.width, flag.width]).then(([faceWidth, flagWidth]) => {
+      flag.mesh.position.x = across - faceWidth / 2 - portrait.gap - flagWidth / 2
+    }))
+    return [face.mesh, flag.mesh]
+  })
+  group.add(...walls, doorLeaf, stageMesh, floor, roof, table, banner, ...benches, ...hangings)
 
   const world = (place, faces) => ({ x: x + place.x, z: z + place.z, faces: { x: x + place.x, z: z + faces } })
   const delegates = rows.flatMap(benchZ => [-bench.aside, bench.aside].flatMap(benchX =>
@@ -83,7 +121,7 @@ export default function createHall({ x, z }) {
   // the walls are where the hall stands before it is first drawn, for the rays that find them
   group.updateMatrixWorld(true)
   return {
-    group, door: doorLeaf, solids: [...walls, stageMesh, doorLeaf], delegates, presidium,
+    group, ready: Promise.all(hangingReady), door: doorLeaf, solids: [...walls, stageMesh, doorLeaf], delegates, presidium,
     inside: point => Math.abs(point.x - x) < width / 2 - wall && point.z > z + wall * 2 && point.z < z + depth,
   }
 }

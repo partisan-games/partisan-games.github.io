@@ -1,5 +1,6 @@
 import { keys, attackLabels } from '/core/io/keys.js'
 import Scene3D from '/core/Scene3D.js'
+import { LinearFilter, LinearMipmapLinearFilter } from 'three'
 import { createSun } from '/core3d/light.js'
 import { description as resistanceFighter, models as resistanceFighterModels } from '/core3d/actor/derived/ww2/ResistanceFighter.js'
 import { thirdPersonControls } from '/ui/Controls.js'
@@ -122,8 +123,14 @@ export default class LiberatedCityScene extends Scene3D {
     await requestModels([...resistanceFighterModels, ...modelsOf([...comrades, ...womenComrades, ...people]),
       ...wornModels([...women, zora, mira]), ...capModels])
     const floor = createFloor({ file: 'terrain/ground.jpg' })
+    floor.material.map.magFilter = LinearFilter
+    floor.material.map.minFilter = LinearMipmapLinearFilter
+    floor.material.map.anisotropy = 4
     this.addMesh(floor)
-    this.addMesh(createSun({ pos: [50, 100, 50], intensity: 2 * Math.PI }))
+    const sun = createSun({ pos: [50, 100, 50], intensity: 2.8 })
+    // At this distance the point light's six shadow passes change no visible pixels.
+    sun.children.find(light => light.isPointLight).castShadow = false
+    this.addMesh(sun)
 
     const maze = new Maze({ rows, columns: rows, algorithm: truePrims, cellSize })
     const city = maze.toGraffitiCity({ maxHeight: cellSize * .5, posters, slogans, postersPath: 'posters/partisan/', textures, graffitiBgTexture: 'terrain/concrete.jpg' })
@@ -133,6 +140,8 @@ export default class LiberatedCityScene extends Scene3D {
     const exit = maze.exitPosition
     this.hall = createHall({ x: exit.x, z: exit.z + cellSize / 2 })
     this.addMesh(this.hall.group)
+    await this.hall.ready
+    if (this.ui.ended) return
     this.solids = [city, ...this.hall.solids]
 
     const coords = maze.getEmptyCoords(true, cellSize - 1)
@@ -172,9 +181,13 @@ export default class LiberatedCityScene extends Scene3D {
     // the delegates on the benches and the presidium at its table
     const seats = [...this.hall.delegates, ...this.hall.presidium]
     const sitting = menComrades(seats.length).map(seated)
+    this.hallActors = []
     for (const [i, { x, z, faces }] of seats.entries()) {
       const { body, model } = makeCharacter(sitting[i], { x, z, ...world })
       body.face(faces)
+      // The opaque hall and closed door hide them until the player is sent inside.
+      model.mesh.visible = false
+      this.hallActors.push(model.mesh)
       this.add(body, model)
     }
   }
@@ -209,5 +222,6 @@ export default class LiberatedCityScene extends Scene3D {
     const { door } = this.hall
     this.solids.splice(this.solids.indexOf(door), 1)
     door.visible = false
+    for (const mesh of this.hallActors) mesh.visible = true
   }
 }

@@ -5,8 +5,9 @@ export const uiTexts = {
   turnPhone: 'Change your device orientation.',
   back: 'Back',
   shootHint: 'Tap anywhere on the screen to shoot.',
-  // a paid game's window once the day's tokens are spent: its buttons are greyed out
-  noCoins: 'No coins left today. New ones come tomorrow.',
+  // once the day's tokens are spent: on a paid game's cabinet in place of INSERT COIN, and in the window of a paid
+  // game opened by its link, whose buttons are greyed out
+  noCoins: 'No coins left. Come back tomorrow.',
   // the button that skips the picture a game begins with, for one who has seen it
   skipIntro: 'Skip intro',
   // under Start on a computer: the browser's own full screen, which Esc does not leave, so Esc still pauses

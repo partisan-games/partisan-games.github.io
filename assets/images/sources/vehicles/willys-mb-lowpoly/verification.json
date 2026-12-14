@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-14",
+  "approval": "Owner approved a short catalog check of both retained Willys models, textures, seats and damage phases.",
+  "catalog": "Browser probe completed with no resource or page errors. Healthy, HIT, DEAD and WRECK screenshots visually reviewed.",
+  "tests": "No unit or smoke suite run.",
+  "geometry": "All non-image bufferView payloads, nodes, accessors and primitive attributes/indices match original.glb. Only shadow material assignment and alpha modes intentionally changed.",
+  "alpha": "Original accessories alpha exactly matches nearest-resized alpha in atlas-0.webp.",
+  "visual": "Front and rear reviewed; original markings on hood and both rear sides, wheel circles aligned to axle UV, healthy wheel motion checked.",
+  "screenshots": [
+    "willys-paper-healthy.png",
+    "willys-paper-hit.png",
+    "willys-paper-dead.png",
+    "willys-paper-wreck.png",
+    "willys-paper-back.png",
+    "willys-paper-wheels-a.png",
+    "willys-paper-wheels-b.png"
+  ],
+  "transparency": {
+    "cause": "Source accessories and tyres used BLEND shared with the soft shadow. GLTFLoader disables depthWrite for BLEND even for alpha=255 texels.",
+    "measurement": "Rasterized UV coverage: every non-shadow accessory/tyre mesh sampled alpha 255 only. Partial alpha occurs only on Shadows_Accesories_0.",
+    "fix": "Solid accessories and tyres OPAQUE. Only Shadows_Accesories_0 assigned a copied BLEND material. Atlas pixels unchanged.",
+    "beforeSha256": "d814330e61bc708e7641c7db776a7490627d5d8b64ddf9affacdaf6c0a69be34",
+    "afterSha256": "538b62eb84e39a5e9b1ccb0d021909b8dcb1b05c7467f308daeb3daa3e97d688",
+    "review": "Same front/side/rear and bare-material browser steps before and after; no page or resource errors.",
+    "screenshots": [
+      "willys-alpha-before-front.png",
+      "willys-alpha-before-side.png",
+      "willys-alpha-before-back.png",
+      "willys-alpha-before-bare.png",
+      "willys-alpha-after-front.png",
+      "willys-alpha-after-side.png",
+      "willys-alpha-after-back.png",
+      "willys-alpha-after-bare.png"
+    ]
+  }
+}

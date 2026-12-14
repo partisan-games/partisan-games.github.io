@@ -15,16 +15,16 @@ export const settings = {
   twoPlayers: { enemyHealth: 1.5 }, // two pilots have twice the guns, so each enemy plane takes more hits
   enemies: {
     fighter: {
-      scale: .5, points: 100, speed: 190,
-      fire: { interval: 2.5, spread: [0] }, // seconds between shots, angles of one shot
+      points: 100, speed: 190,
+      fire: { interval: 5, spread: [0] }, // seconds between shots, angles of one shot
     },
     heavy: {
-      scale: .5, points: 500, speed: 110,
-      fire: { interval: 2, spread: [-.25, 0, .25] },
+      points: 500, speed: 110,
+      fire: { interval: 4, spread: [-.25, 0, .25] },
     },
     boss: {
-      scale: .5, points: 5000, speed: 60,
-      fire: { interval: 1.2, spread: [-.5, -.25, 0, .25, .5] },
+      points: 5000, speed: 60,
+      fire: { interval: 2.4, spread: [-.5, -.25, 0, .25, .5] },
     },
   },
 }

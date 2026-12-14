@@ -52,7 +52,8 @@ export default class Lander extends GameObject {
   }
 
   reset() {
-    this.fuel = 300
+    // enough for an average player to land about half the time, as the difficulty bot measures it (owner, 2026-12-14)
+    this.fuel = 180
     this.position.set(0, 5, 0)
     this.mesh.rotation.z = 0
     this.velocity = new Vector2()

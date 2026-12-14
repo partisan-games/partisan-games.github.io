@@ -74,7 +74,7 @@ test('crouching keeps feet on the ground, slows movement, and uses a real stone 
   }
 })
 
-test('all seven comrades keep their boots grounded and their crouching poses inside the churchyard', async t => {
+test('all ten comrades keep their boots grounded and their crouching poses inside the churchyard', async t => {
   createPageElements()
   t.mock.method(TextureLoader.prototype, 'load', () => new Texture())
   t.mock.method(FBXLoader.prototype, 'loadAsync', async url => {
@@ -84,7 +84,7 @@ test('all seven comrades keep their boots grounded and their crouching poses ins
   motionFilesFromDisk(t)
   const { default: DrvarScene, yardDefenders } = await import('/scenes/drvar/Main.js')
   await requestModels([...coverSoldierModels, ...yardModels(yardDefenders)])
-  assert.equal(yardDefenders.length, 7)
+  assert.equal(yardDefenders.length, 10)
   const positions = []
   for (const defender of yardDefenders) {
     const { figure, post } = defender

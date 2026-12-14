@@ -24,23 +24,19 @@ export const models = [...bomberModels(bomber), ...cannonModels, hitModel, wreck
  * off the road's middle (+ on its right as it runs) and `ahead` metres along it from the ambush; and whether a `barricade` of logs blocks the road `barricade` metres before it.
  */
 export const ambushes = [
-  { at: 260, men: [{ aside: 14, ahead: 0 }, { aside: 16, ahead: 8 }, { aside: -15, ahead: 4 }] },
-  { at: 520, barricade: 25, men: [{ aside: 12, ahead: 0 }, { aside: 15, ahead: 9 }, { aside: -13, ahead: -6 },
-    { aside: -16, ahead: 6 }] },
-  { at: 820, men: [{ aside: -14, ahead: 0 }, { aside: -17, ahead: 10 }, { aside: 15, ahead: 5 }] },
-  { at: 1080, barricade: 25, men: [{ aside: 13, ahead: 0 }, { aside: 16, ahead: 10 }, { aside: -14, ahead: 3 },
-    { aside: -17, ahead: 12 }] },
-  { at: 1340, men: [{ aside: 15, ahead: 0 }, { aside: -15, ahead: 6 }, { aside: -18, ahead: 14 }] },
-  { at: 1620, barricade: 25, men: [{ aside: 12, ahead: 0 }, { aside: -12, ahead: 2 }, { aside: 16, ahead: 11 },
-    { aside: -16, ahead: 12 }] },
+  { at: 260, men: [{ aside: 14, ahead: 0 }, { aside: -15, ahead: 4 }] },
+  { at: 520, barricade: 25, men: [{ aside: 12, ahead: 0 }, { aside: -13, ahead: -6 }] },
+  { at: 820, men: [{ aside: -14, ahead: 0 }, { aside: 15, ahead: 5 }] },
+  { at: 1080, barricade: 25, men: [{ aside: 13, ahead: 0 }, { aside: -14, ahead: 3 }] },
+  { at: 1620, barricade: 25, men: [{ aside: 12, ahead: 0 }, { aside: -12, ahead: 2 }] },
 ]
 
 /**
  * The anti-tank guns by the road, each `at` metres from the start and `aside` metres off its middle, by an ambush
  * without logs, so that the car drives past at speed. Prinz Eugen's own anti-tank guns of 1943 are not recorded; the
- * pool has no Pak 36, so they are the field gun of Kraljevo (owner). How many and where is a first guess.
+ * pool has no Pak 36, so they are the field gun of Kraljevo (owner). One only: two, with the grenades, wrecked the car on every drive.
  */
-export const guns = [{ at: 840, aside: 22 }, { at: 1360, aside: -22 }]
+export const guns = [{ at: 1360, aside: -22 }]
 
 /** How long a man's wall is, in metres, and how far before him toward the road it stands. */
 const cover = { length: 3, before: 1.2 }

@@ -14,6 +14,11 @@ table { border-collapse: collapse; font-size: 14px; }
 th, td { padding: 6px 10px; border-bottom: 1px solid #3a3d34; text-align: left; vertical-align: top; }
 th { color: #999; font-weight: 600; }
 td { min-width: 90px; }
+td:first-child { white-space: nowrap; }
+/* Aircraft have the most columns: they share the page's width instead of scrolling, where and when a quarter of it. */
+#avioni + table { width: 100%; }
+#avioni + table td { min-width: 0; }
+#avioni + table th:last-child { width: 25%; }
 .model { display: block; font-size: 13px; }
 .images span { display: inline-block; margin: 0 6px 6px 0; white-space: nowrap; text-decoration: none; }
 .images img { vertical-align: top; }

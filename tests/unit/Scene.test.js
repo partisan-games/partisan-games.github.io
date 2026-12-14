@@ -546,11 +546,16 @@ test('a 2D scene shows the part of the world it needs whole on any screen, and m
     Object.assign(canvas2d, { width, height })
     const scene = new Scene2D({ view: { width: 1920, height: 1080 } })
     t.after(() => scene.end())
+    let drawnSize
+    scene.add({ render: (ctx, camera) => {
+      drawnSize = [camera.width, camera.height]
+    } })
     assert.ok(Math.abs(view.scale - scale) < 1e-9, `${width}×${height} draws ${view.scale} screen pixels a world pixel`)
     assert.ok(Math.abs(scene.width - worldWidth) < 1 && Math.abs(scene.height - worldHeight) < 1,
       `and shows ${scene.width}×${scene.height} of the world`)
     scene.draw()
     assert.deepEqual(transforms.at(-2), [scale, 0, 0, scale, 0, 0])
+    assert.deepEqual(drawnSize, [scene.width, scene.height], 'views cover the same world area as the scaled context')
   }
   const plain = new Scene2D({})
   t.after(() => plain.end())

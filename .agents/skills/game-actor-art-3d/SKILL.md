@@ -15,6 +15,8 @@ Odaberi komplet odgovarajućeg čina: generalske i oficirske detalje ne prenosi 
 
 **Precrtavanje 3D modela radi se samo na postojećim teksturama i maskama.** Pri precrtavanju se ne dodaje geometrija, ne preoblikuje postojeća i ne zamenjuju delovi geometrijom drugog modela; oblik se menja samo na vlasnikov nalog, kao poseban zadatak, po [doradi 3D likova](../../../docs/LIKOVI-3D.md#rigovani-likovi). Detalje poput kape, kose i brade nacrtaj na postojećoj UV mapi.
 
+Novu varijaciju vozila, uključujući Dunkelgrau, izrađuj kao nov crtež generatorom na čistom UV šablonu. Postojeće slike služe za razumevanje rasporeda i detalja. Programska priprema poravnava novi crtež, uređuje paletu, pakuje slike i čuva njihove izvore. Uzor postupka je [novi crtež Panharda 178](../../../assets/images/sources/vehicles/panhard-178-german/README.md).
+
 Kad precrtavaš generičke vojnike, napravi novu varijaciju sa prepoznatljivo drugačijim licem, kosom ili obrvama. Kod regularnih vojski sačuvaj istorijski potvrđenu propisanu boju, šaru i oznake za jedinicu i period; postojeći art nije dokaz njihove tačnosti. Za imenovane likove prati odobreni identitet, a partizansku odeću prilagodi dogovorenom izgledu.
 
 1. Pronađi model, materijale i potrošače. Pogledaj stvarni model i njegove UV mape, uključujući ugrađene FBX ili GLB teksture, pre crtanja. Kod zajedničkog atlasa proveri koji UV delovi zaista pripadaju pojedinačnim materijalima i akterima, uključujući preklopljena ostrva. Istorijske boje i oznake uzmi iz potvrđenih projektnih izvora.

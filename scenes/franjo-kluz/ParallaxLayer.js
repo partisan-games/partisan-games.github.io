@@ -7,10 +7,11 @@ import { ctx, viewport } from '/core/io/canvas2d.js'
  * `drift` moves the layer by itself, in pixels per second, as wind moves clouds.
  */
 export default class ParallaxLayer {
-  constructor({ src, count, depth, z, camera, place, drift = 0 }) {
+  constructor({ src, count, depth, z, camera, place, drift = 0, opacity = 1 }) {
     this.depth = depth
     this.drift = drift
     this.camera = camera
+    this.opacity = opacity
     this.position = { z }
     this.sprites = Array.from({ length: count }, () => ({ x: Math.random() * viewport.width, y: 0 }))
     this.image = new Image()
@@ -35,9 +36,12 @@ export default class ParallaxLayer {
     const { naturalWidth: width, naturalHeight: height } = this.image
     const span = viewport.width + width
     const left = this.camera.cameraX
+    ctx.save()
+    ctx.globalAlpha *= this.opacity
     for (const sprite of this.sprites) {
       const screenX = ((sprite.x - left * this.depth) % span + span) % span - width / 2
       ctx.drawImage(this.image, left + screenX - width / 2, sprite.y - height / 2, width, height)
     }
+    ctx.restore()
   }
 }

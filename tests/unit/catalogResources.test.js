@@ -30,7 +30,7 @@ test('the Bf 109 in the catalogue shows its states, deflects its control surface
   const stage = { controllers: [], session: { clock, scope: { add: fn => cleanup.push(fn) } }, add: (...blocks) => added.push(...blocks), addBehind() {} }
   t.after(() => cleanup.reverse().forEach(fn => fn()))
   const story = aircraft.find(({ id }) => id === 'lovac-bf-109-3d')
-  assert.equal(story.name, 'Bf 109')
+  assert.equal(story.name, 'Messerschmitt Bf 109')
   const body = await story.create(stage, 1)
   assert.ok(['move', 'land', 'attack', 'extend', 'dead'].every(state => body.states.includes(state)))
   const controls = stage.controllers.find(controller => controller.input)

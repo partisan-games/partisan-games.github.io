@@ -175,6 +175,23 @@ test('an interceptor flies head on at the fighter speed, or from behind overtake
   }
 })
 
+test('an interceptor that comes head on at a level plane passes it without ramming it', () => {
+  for (const side of [0, .9]) {
+    const { body, plane, live } = fighterAlone()
+    // it comes in 20 m ahead, as a raider entering just outside a narrow view meets the plane flying on toward it
+    body.x = plane.x + 20
+    const controller = new Interceptor(body, { plane, random: () => side })
+    let nearest = Infinity
+    for (let i = 0; i < 30; i++) {
+      plane.x += plane.vx / 30
+      live(1 / 30, controller)
+      if (Math.abs(body.x - plane.x) < (body.size.length + plane.size.length) / 2)
+        nearest = Math.min(nearest, Math.abs(body.y - plane.y))
+    }
+    assert.ok(nearest > (body.size.height + plane.size.height) / 2, `it passes ${nearest} m off`)
+  }
+})
+
 test('an interceptor passes above the plane when there is no room below it', () => {
   const { body, plane } = fighterAlone()
   plane.y = interceptor.passOffset

@@ -181,6 +181,7 @@
 }
 .arcade-empty .arcade-slot-mouth { box-shadow: 0 0 0 5px #1c211d, 0 -9px 7px -3px #e16e52; }
 .arcade-empty .arcade-balance { color: #ef8c74; }
+.arcade-refused .arcade-slot-label { color: #ef8c74; }
 @media (max-width: 1100px) {
   .homepage { padding-top: 112px; }
 }

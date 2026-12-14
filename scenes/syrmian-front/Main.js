@@ -33,6 +33,11 @@ export const battlefieldOrder = ['sremFront1944', 'batina', 'sremFront1945']
 /** The enemy grows stronger from one battlefield to the next, up to the Tiger I (owner's decision). */
 const opponents = { sremFront1944: m15, batina: stug, sremFront1945: germanTank }
 let nextBattlefield = 0
+/**
+ * How many seconds the computer takes to lay its gun again between two shots: a player's while, so the stronger
+ * German tanks do not win on its quickness alone (TZ-01).
+ */
+const computerFireWait = 2.55
 
 export default class TenkiciScene extends Scene2D {
   constructor() {
@@ -84,7 +89,7 @@ export default class TenkiciScene extends Scene2D {
       new TankKeys(this.tenk, { keyboard: this.keyboard, keys: leftPlayerKeys, screen: this.touchScreen }),
       this.mode === 'dva-igraca'
         ? new TankKeys(this.tenk2, { keyboard: this.keyboard, keys: rightPlayerKeys })
-        : new TankAI(this.tenk2, { clock, targets: this.tenk2.targets }),
+        : new TankAI(this.tenk2, { clock, targets: this.tenk2.targets, fireWait: computerFireWait }),
     )
   }
 

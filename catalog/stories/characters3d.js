@@ -5,6 +5,7 @@ import { partisanMixed, chetnikMixed, chetnikField, kocaUniform, savaUniform, ge
 import { DoubleSide, MathUtils } from 'three'
 import { pixelate } from '/core3d/assets/pixelArt.js'
 import Stage3D from '../Stage3D.js'
+import turretKeys, { turretsOf } from '../turretKeys.js'
 import dressFighter from '/core3d/actor/characters/dressFighter.js'
 import soldierDress from '/core3d/actor/characters/soldierDress.js'
 import { variants, regular, workerFace, workerCapSlot, workerCaps } from '/core3d/actor/derived/ww2/partisanLooks.js'
@@ -1170,6 +1171,9 @@ function tankStory(id, name, module, { aimBarrel = false, physical } = {}) {
           turnBarrel?.(dt)
         },
       })
+      // a turret of its own turns and its gun rises by the standard keys, as the pool's tanks
+      const turrets = aimBarrel ? [] : turretsOf(model.mesh)
+      if (turrets.length) stage.controllers.push(turretKeys(turrets))
       return body
     },
   }

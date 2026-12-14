@@ -1,0 +1,40 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "Precise local image edit for a game UV texture. Image1 is the CURRENT full square UV atlas to edit. Image2 is an edit mask: change ONLY its WHITE regions, preserve everything in BLACK exactly. Image3 is an enlarged view of the current lower-left running-gear UV island, supplying EXACT mechanical layout and perspective. The track shape and the positions of the wheels in the source are CORRECT, but they are very ugly and noisy. Repaint ONLY these track regions as beautiful restrained hand-pixelled military game art, eliminating random speckling and messy photographic fragments. Preserve ALL existing contours and feature coordinates exactly. The oddly placed wheels and elongated wheel shapes are intentional UV projections, NOT a normal side illustration: DO NOT reorganize, shift, round out, move down, or reinterpret them into a conventional six-wheel tank drawing. Keep the existing row of round wheels near the UPPER part of the side island and the existing elongated lower shapes at their exact positions. Keep the existing rising upper track run and straight lower run, the same end curvatures and width, and all cutouts. Draw coherent connected steel links along this EXACT path, with small repeatable joints and a subtle raised central ridge on each shoe, consistent link size, no gaps or detached pieces. Make wheel rims, hubs and openings clearly readable using a few deliberate pixel clusters. Do not add new wheels, wheels on the hull, suspension bars, decorative rivets, camouflage or white highlights. Use 5 to8 restrained shades across these parts, dark steel and rubber, base grey around RGB45,53,59, lit edges around RGB75,84,90, deep joints around RGB24,30,35. Avoid pale silver or a thick bright outline. Tiny restrained dirt low on the track only. Clean negative space, consistent subtle light from above, no baked cast shadows. The four narrow vertical tread strips at the far right of the atlas must use the same new link design and spacing while keeping their existing UV shapes. Aim for deliberate readable clusters on an effective256x256 pixel grid, pixel sizes uniform across the entire atlas, crisp flat color steps, NO dithering, NO antialiased edges, NO speckle noise, NO smooth gradients, NO photographic texture. Keep the existing plain grey hull and turret, hatch art, crosses, background and all other parts completely unchanged. Output one square atlas in the exact same composition as image1, not a model render, no text or labels.",
+  "inputs": [
+    {
+      "file": "tracks-input.webp",
+      "derivedSize": [
+        1024,
+        1024
+      ],
+      "role": "Current complete UV atlas, edit target."
+    },
+    {
+      "file": "track-uv-mask.png",
+      "derivedSize": [
+        1024,
+        1024
+      ],
+      "role": "Only white UV slots may change."
+    },
+    {
+      "file": "tracks-input.webp",
+      "crop": [
+        0,
+        132,
+        165,
+        212
+      ],
+      "derivedSize": [
+        990,
+        480
+      ],
+      "role": "Exact existing running-gear layout close-up."
+    }
+  ],
+  "generated": "tracks-generated.png",
+  "output": "armor.webp",
+  "preparation": "prepare.py; most frequent color per256px cell, existing palette, deterministic mask composite",
+  "constraint": "All pixels outside the confirmed track mask and both hatch maps must remain identical."
+}

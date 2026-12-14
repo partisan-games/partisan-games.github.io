@@ -185,7 +185,8 @@ export default class FpsBaseScene extends Scene3D {
     this.snow = new Snow()
     this.addMesh(this.snow.mesh)
 
-    this.fire = new Fire({ pos: this.maze.exitPosition })
+    this.fire = new Fire({ pos: this.maze.exitPosition, size: 2, num: 18, opacity: .5,
+      minRadius: .15, maxRadius: .5, min: -.8, max: .2, minVelocity: .3, maxVelocity: .8 })
     this.addMesh(this.fire.mesh)
   }
 

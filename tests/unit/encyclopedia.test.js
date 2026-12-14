@@ -1,7 +1,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import renderEncyclopedia, { partNames } from '/pages/enciklopedija.js'
-import { escape } from '/pages/karakteristike.js'
+import renderEncyclopedia, { partNames, variantLabels } from '/pages/enciklopedija.js'
+import { escape, gunsAndBombs } from '/pages/karakteristike.js'
+import { createPageElements } from './helpers/dom.js'
 
 /** Every part of the encyclopedia, drawn one after another. */
 const renderAll = () => partNames.map(name => {
@@ -56,9 +57,72 @@ test('the encyclopedia links only to 3D models in the catalogue, besides its tab
   assert.deepEqual(links.filter(href => !allowed(href)), [])
 })
 
+test('vehicle and artillery tables display every registered model link on its own row, leaving unmodelled types plain', async() => {
+  const { default: machines } = await import('/data/modelStatistics.json', { with: { type: 'json' } })
+  const root = document.createElement('main')
+  const rows = ['vozila', 'artiljerija'].flatMap(part => {
+    renderEncyclopedia(root, part)
+    return [...root.querySelectorAll('tbody tr')].map(row => row.firstElementChild)
+  })
+  for (const record of Object.values(machines).filter(({ group }) => ['truck', 'car', 'motorcycle', 'gun'].includes(group))) {
+    const cell = rows.find(cell => cell.textContent === record.name || cell.textContent.startsWith(record.name + ' '))
+    assert.ok(cell, record.name)
+    assert.deepEqual([...cell.querySelectorAll('a')].map(link => link.getAttribute('href')),
+      (record.models ?? []).map(address => `/pages/catalog.html#${address}`), record.name)
+  }
+})
+
+test('vehicle and artillery links name existing catalogue stories, and pool vehicles with statistics are linked', async() => {
+  createPageElements()
+  const [{ default: kinds }, { addressOf }, { default: pool }, { default: machines }] = await Promise.all([
+    import('/catalog/stories/index.js'), import('/catalog/catalog.js'),
+    import('/data/ww2Vehicles.json', { with: { type: 'json' } }),
+    import('/data/modelStatistics.json', { with: { type: 'json' } }),
+  ])
+  const entries = kinds.flatMap(kind => kind.stories.map(story => ({ story, address: addressOf(kind, story) })))
+  const available = new Set(entries.map(({ address }) => address))
+  const html = ['vozila', 'artiljerija'].map(part => {
+    const root = { innerHTML: '' }
+    renderEncyclopedia(root, part)
+    return root.innerHTML
+  }).join('')
+  const linked = new Set([...html.matchAll(/href="\/pages\/catalog.html#([^"]*)"/g)].map(([, address]) => address))
+  for (const address of linked) assert.ok(available.has(address), address)
+  for (const [id, record] of Object.entries(pool)) {
+    const statistics = machines[record.physicalModel ?? id] ?? machines[id.replace(/(-lowpoly|-top|-paper|-detailed)?(-\d+)?$/, '')]
+    if (!['truck', 'car', 'motorcycle'].includes(statistics?.group)) continue
+    const entry = entries.find(({ story }) => story.id === `${id}-3d`)
+    if (entry) assert.ok(linked.has(entry.address), entry.story.name)
+  }
+})
+
+test('the one lowpoly model beside a machine\'s own is linked as just lowpoly, two keep their addresses', async() => {
+  const { modelName } = await import('/pages/karakteristike.js')
+  const one = modelName({ name: 'Spitfire', models: ['3d/avioni/spitfire', '3d/avioni/spitfire-lowpoly'], defaultModel: '3d/avioni/spitfire' })
+  assert.match(one, />lowpoly<\/a>$/)
+  const two = modelName({ name: 'Sherman', models: ['3d/tenkovi/m4', '3d/tenkovi/m4-lowpoly', '3d/tenkovi/m4-76-lowpoly'], defaultModel: '3d/tenkovi/m4' })
+  assert.match(two, />m4-lowpoly<\/a> .*>m4-76-lowpoly<\/a>$/)
+})
+
 test('encyclopedia tables list their records by country, those without one last, then by name with numbers by size', async() => {
   const { ordered } = await import('/pages/karakteristike.js')
   const names = ordered([{ name: 'He 111', country: 'Nemačka' }, { name: 'Fury', country: 'Britanija, licenca' }, { name: 'Bez' },
     { name: 'He 70', country: 'Nemačka' }]).map(({ name }) => name)
   assert.deepEqual(names, ['Fury', 'He 70', 'He 111', 'Bez'])
+})
+
+test('variants of one type are labelled by what tells them apart, each by a word at least, unrelated names in full', () => {
+  assert.deepEqual(variantLabels(['Messerschmitt Bf 109 G-6', 'Messerschmitt Bf 109 E-3']), ['G-6', 'E-3'])
+  assert.deepEqual(variantLabels(['Panzer IV', 'Panzer IV G']), ['IV', 'IV G'])
+  assert.deepEqual(variantLabels(['Fiat G.50', 'Ikarus IK-2']), ['Fiat G.50', 'Ikarus IK-2'])
+  assert.deepEqual(variantLabels([]), [])
+  assert.deepEqual(variantLabels(['Fiat G.50']), ['Fiat G.50'])
+})
+
+test('an aircraft\'s bombs are taken out of its armament for their own column', () => {
+  assert.deepEqual(gunsAndBombs({ armament: '2 × 13 mm MG 131; 250 kg bombi' }), ['2 × 13 mm MG 131', '250 kg bombi'])
+  assert.deepEqual(gunsAndBombs({ armament: '2 × 7,92 mm MG 17' }), ['2 × 7,92 mm MG 17', undefined])
+  const page = { innerHTML: '' }
+  renderEncyclopedia(page, 'avioni')
+  assert.doesNotMatch(page.innerHTML, /Messerschmitt Bf 109 G-6: /)
 })

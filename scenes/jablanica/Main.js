@@ -110,7 +110,7 @@ export default class CannonScene extends Scene3D {
     this.session.scope.add(() => this.physics.dispose())
     this.scenery = new SceneryPhysics(this.physics)
     this.session.scope.add(() => this.scenery.end())
-    buildCanyon({ scene: this.scene, physics: this.physics, scenery: this.scenery, scope: this.session.scope, fortFront })
+    buildCanyon({ scene: this.scene, camera: this.camera, physics: this.physics, scenery: this.scenery, scope: this.session.scope, fortFront })
     const snow = new Snow({ num: 240, size: .07, opacity: .65, minRadius: 8, maxRadius: 14,
       minVelocity: .45, maxVelocity: 1.1, blending: THREE.NormalBlending, pos: { x: 0, y: 1, z: -8 } })
     const flakes = snow.mesh.geometry.attributes.position

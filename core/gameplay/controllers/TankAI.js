@@ -9,12 +9,12 @@ export const tankAI = { push: .07, turn: .3, fireWait: 1.5, turnBack: .4, backZo
 
 /**
  * A tank that drives itself: it drives now ahead, now back, in pushes of random throttle, keeps to its ground, and
- * fires at the nearest living one of `targets` as often as it waits. Its waits go by the game `clock` and start with
+ * fires at the nearest living one of `targets` each `fireWait` seconds at most. Its waits go by the game `clock` and start with
  * the controller. The body has `x`, `y`, `forward`, `bounds`, `dead`, `drive(way, dt, power)`, `aimAt(point)` and
  * `shoot()`.
  */
 export default class TankAI {
-  constructor(body, { clock, targets, random = Math.random }) {
+  constructor(body, { clock, targets, fireWait = tankAI.fireWait, random = Math.random }) {
     this.body = body
     this.targets = targets
     this.random = random
@@ -22,7 +22,7 @@ export default class TankAI {
     this.power = 0
     this.pushWait = new Cooldown({ seconds: tankAI.push, clock })
     this.turnWait = new Cooldown({ seconds: tankAI.turn, clock })
-    this.fireWait = new Cooldown({ seconds: tankAI.fireWait, clock })
+    this.fireWait = new Cooldown({ seconds: fireWait, clock })
     ;[this.pushWait, this.turnWait, this.fireWait].forEach(wait => wait.start())
   }
 

@@ -25,6 +25,19 @@ test('the AI tank fires first after its wait of game time, however long the game
   assert.equal(tank.shotsFired, 1)
 })
 
+test('an AI tank given a longer wait between shots holds its first shot for it', () => {
+  const clock = new GameClock()
+  const targets = [enemy(10)]
+  const tank = new Tank({ kind: tankKinds.german, x: 60, yaw: Math.PI, clock, targets, bounds: { min: 40, max: 80 } })
+  const ai = new TankAI(tank, { clock, targets, fireWait: tankAI.fireWait * 2, random: () => .5 })
+  clock.advance(tankAI.fireWait)
+  ai.update(1 / 30)
+  assert.equal(tank.shotsFired, 0)
+  clock.advance(tankAI.fireWait)
+  ai.update(1 / 30)
+  assert.equal(tank.shotsFired, 1)
+})
+
 test('the AI aims at the nearest living target and holds fire with none', t => {
   const { clock, tank, ai, targets } = selfDriven()
   const near = enemy(40), far = enemy(5)

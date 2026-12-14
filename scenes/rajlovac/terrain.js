@@ -1,4 +1,4 @@
-import { BufferGeometry, Float32BufferAttribute, LinearFilter, MathUtils, Mesh, MeshLambertMaterial, SRGBColorSpace } from 'three'
+import { BufferGeometry, Float32BufferAttribute, LinearFilter, LinearMipmapLinearFilter, MathUtils, Mesh, MeshLambertMaterial, SRGBColorSpace } from 'three'
 import { createTexture } from '/core3d/helpers.js'
 import { createHillyTerrain } from '/core3d/ground.js'
 
@@ -46,8 +46,31 @@ function groundPicture(file) {
   const texture = createTexture({ file, repeat: 100 })
   texture.colorSpace = SRGBColorSpace
   texture.magFilter = LinearFilter
+  texture.minFilter = LinearMipmapLinearFilter
   texture.anisotropy = 8
   return texture
+}
+
+/** Broad worn patches break up the repeated meadow without another ground mesh or draw. */
+function groundCover(material) {
+  material.map = groundPicture('terrain/meadow.jpg')
+  const soil = groundPicture('terrain/dirt.jpg')
+  material.onBeforeCompile = shader => {
+    shader.uniforms.soilMap = { value: soil }
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec2 vGround;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGround = (modelMatrix * vec4(transformed, 1.)).xz;')
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying vec2 vGround;\nuniform sampler2D soilMap;')
+      .replace('#include <map_fragment>', `
+        vec4 grass = texture2D(map, vMapUv);
+        vec4 earth = texture2D(soilMap, vGround / 5.) * vec4(.82, .86, .9, 1.);
+        float patches = sin(vGround.x * .19 + sin(vGround.y * .13)) * .3
+          + cos(vGround.y * .23 - vGround.x * .11) * .25 + .5;
+        diffuseColor *= mix(grass, earth, smoothstep(.35, .85, patches) * .65);`)
+  }
+  material.customProgramCacheKey = () => 'rajlovac-ground-cover'
+  material.addEventListener('dispose', () => soil.dispose())
 }
 
 function tintGroundCover(ground) {
@@ -132,7 +155,7 @@ export async function createRajlovacTerrain() {
   ground.geometry.computeBoundingSphere()
 
   tintGroundCover(ground)
-  ground.material.map = groundPicture('terrain/meadow.jpg')
+  groundCover(ground.material)
   const heightAt = heightSampler(ground.geometry, segments)
   const water = rivers.map(line => strip(line, riverHalfWidth * 2.4, heightAt, 0x34464f, { lift: .1, pieces: 3 }))
   const ways = [strip(railway, 5, heightAt, 0x4a4540, { pieces: 60 }), strip(road, 6, heightAt, 0x8a7f6c, { pieces: 60, lift: .06 })]

@@ -19,6 +19,7 @@ test('a Flakvierling stands out, twice its size in a ring of sandbags, and wears
     return new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
   await requestModels([guns['flakvierling-38'].model])
+  t.mock.method(Math, 'random', () => .5)
   const clock = new GameClock()
   const plane = new Warplane({ clock, groundAt: () => 0 })
   plane.x = plane.z = 0

@@ -88,12 +88,12 @@
     "noseDeg": 0,
     "sizeNote": "stvarna dužina i širina Ausf. A"
   },
-  "panzer-i-ausf-a": {
-    "name": "Panzer I Ausf. A",
+  "panzer-i-lowpoly": {
+    "name": "Panzer I lowpoly",
     "physicalModel": "panzer-i",
     "kind": "lightTank",
     "paint": "dunkelgrau",
-    "file": "tank/panzer-i-ausf-a/model.glb",
+    "file": "tank/panzer-i-lowpoly/model.glb",
     "size": 1.64,
     "noseDeg": -90
   },
@@ -127,6 +127,17 @@
     "size": 1.28,
     "noseDeg": 180,
     "muzzle": [-0.352, 0.859, -1.965]
+  },
+  "m7-priest": {
+    "name": "M7 Priest",
+    "kind": "mediumTank",
+    "paint": "oliveDrab",
+    "shell": "shell75",
+    "file": "tank/m7-priest/model.glb",
+    "size": 2.441,
+    "noseDeg": 180,
+    "muzzle": [0.22, 1.283, -3.01],
+    "sizeNote": "stvarna dužina, 6,02 m"
   },
   "semovente-l40": {
     "name": "Semovente L40",
@@ -512,19 +523,19 @@
     "kind": "armoredCar",
     "paint": "dunkelgrau",
     "shell": "cannon20",
-    "file": "vehicle/armored-car/sdkfz-222/model.glb",
+    "file": "vehicle/armored-car/sdkfz-222/german-dunkelgrau.glb",
     "size": 2.17,
     "noseDeg": 90,
     "muzzle": [-0.004, 1.922, -1.39],
     "looks": [
       {
-        "id": "original",
-        "name": "Original"
+        "id": "dunkelgrau",
+        "name": "Dunkelgrau"
       },
       {
-        "id": "dunkelgrau",
-        "name": "Dunkelgrau",
-        "file": "vehicle/armored-car/sdkfz-222/german-dunkelgrau.glb",
+        "id": "original",
+        "name": "Original",
+        "file": "vehicle/armored-car/sdkfz-222/model.glb",
         "size": 2.17
       }
     ]
@@ -589,7 +600,7 @@
     "kind": "armoredCar",
     "paint": "dunkelgrau",
     "shell": "cannon20",
-    "file": "vehicle/armored-car/ab-41/model.glb",
+    "file": "vehicle/armored-car/ab-41/german-dunkelgrau-retopo.glb",
     "size": 2.345,
     "noseDeg": -90,
     "muzzle": [-0.006, 2.118, -2.503],
@@ -646,6 +657,15 @@
     "kind": "armoredCar",
     "paint": "dunkelgrau",
     "file": "vehicle/armored-car/ba-20/model.glb",
+    "size": 2.2,
+    "noseDeg": 0
+  },
+  "ba-20-2": {
+    "name": "BA-20 (2)",
+    "physicalModel": "ba-20",
+    "kind": "armoredCar",
+    "paint": "dunkelgrau",
+    "file": "vehicle/armored-car/ba-20-2/model.glb",
     "size": 2.19,
     "noseDeg": 0,
     "muzzle": [0.078, 1.78, -0.207]
@@ -663,18 +683,9 @@
     "kind": "car",
     "paint": "dunkelgrau",
     "file": "vehicle/kettenkrad/model.glb",
-    "size": 1.236,
+    "size": 1.238,
     "noseDeg": -90,
     "sizeNote": "stvarna dužina, 3 m"
-  },
-  "kettenkrad-2": {
-    "name": "Kettenkrad (2)",
-    "physicalModel": "kettenkrad",
-    "kind": "car",
-    "paint": "dunkelgrau",
-    "file": "vehicle/kettenkrad-2/model.glb",
-    "size": 1.24,
-    "noseDeg": 0
   },
   "sdkfz-250-11": {
     "name": "Sd.Kfz. 250/11",
@@ -821,20 +832,11 @@
     "noseDeg": 180,
     "sizeNote": "stvarna dužina i širina, 3,35 i 1,57 m"
   },
-  "willys-mb-detailed": {
-    "name": "Willys MB detaljni",
+  "willys-mb-lowpoly": {
+    "name": "Willys MB lowpoly",
     "kind": "car",
     "paint": "oliveDrab",
-    "file": "vehicle/car/willys-mb-detailed/model.glb",
-    "size": 2.532,
-    "noseDeg": 90,
-    "sizeNote": "stvarna dužina i širina, 3,35 i 1,57 m, do vrha antene"
-  },
-  "willys-mb-paper": {
-    "name": "Willys MB papirni",
-    "kind": "car",
-    "paint": "oliveDrab",
-    "file": "vehicle/car/willys-mb-paper/model.glb",
+    "file": "vehicle/car/willys-mb-lowpoly/model.glb",
     "size": 1.631,
     "noseDeg": 180,
     "sizeNote": "stvarna dužina i širina, 3,35 i 1,57 m"
@@ -846,16 +848,6 @@
     "file": "vehicle/truck/GAZ-AAA.fbx",
     "size": 2.004,
     "noseDeg": 180
-  },
-  "opel-blitz-2": {
-    "name": "Opel Blitz (2)",
-    "physicalModel": "opel-blitz",
-    "kind": "truck",
-    "paint": "dunkelgrau",
-    "file": "vehicle/truck/opel-blitz-2/model.glb",
-    "size": 2.075,
-    "noseDeg": 180,
-    "sizeNote": "stvarna dužina i širina"
   },
   "opel-blitz-sanitet": {
     "name": "Sanitetski Blitz",
@@ -911,14 +903,6 @@
     "size": 1.93,
     "noseDeg": 90,
     "sizeNote": "stvarno međuosovinsko rastojanje, 3,05 m"
-  },
-  "goliath": {
-    "name": "Goliath",
-    "kind": "mine",
-    "paint": "dunkelgrau",
-    "file": "vehicle/goliath/model.glb",
-    "size": 0.535,
-    "noseDeg": 90
   },
   "su-100": {
     "name": "SU-100",
@@ -1033,6 +1017,15 @@
     "file": "vehicle/armored-car/universal-carrier/model.glb",
     "size": 1.57,
     "noseDeg": 180
+  },
+  "m3a1-scout-car": {
+    "name": "M3A1 Scout Car",
+    "kind": "armoredCar",
+    "paint": "oliveDrab",
+    "file": "vehicle/armored-car/m3a1-scout-car/model.glb",
+    "size": 2.08,
+    "noseDeg": 0,
+    "sizeNote": "stvarna dužina, 5,62 m"
   },
   "m5a1-half-track": {
     "name": "M5A1 polugusenično",

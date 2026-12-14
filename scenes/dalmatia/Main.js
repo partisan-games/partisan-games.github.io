@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import Scene3D from '/core/Scene3D.js'
-import { createSun } from '/core3d/light.js'
+import { createSun, dirLight, hemLight } from '/core3d/light.js'
+import { isTouchScreen } from '/config.js'
 import PhysicsWorld from '/core3d/physics/PhysicsWorld.js'
 import { ammoReady, createTerrainBodyFromData } from '/core3d/physics/index.js'
 import limitVisibility from '/core3d/visibility.js'
@@ -67,8 +68,15 @@ export default class DriveToSplitScene extends Scene3D {
     this.physics = new PhysicsWorld({ scene: this.scene })
     this.session.scope.add(() => this.physics.dispose())
 
-    this.sun = createSun({ planetColor: 0xB0E0E6 })
-    this.addMesh(this.sun)
+    this.sun = createSun({ planetColor: 0xB0E0E6, addLight: false })
+    this.sunlight = dirLight({ color: 0xfff1d4, intensity: 2.2, pos: [0, 0, 0],
+      target: new THREE.Object3D(), area: 32, mapSize: 1024 })
+    this.sunlight.castShadow = !isTouchScreen
+    this.sunlight.shadow.camera.near = 1
+    this.sunlight.shadow.camera.far = 140
+    this.sun.add(this.sunlight)
+    this.addMesh(this.sun, this.sunlight.target)
+    hemLight({ scene: this.scene, skyColor: 0xdce7ed, groundColor: 0x8c8577, intensity: 2.2 })
     this.backgroundColor = haze.color
     limitVisibility({ scene: this.scene, camera: this.camera, ...haze })
     // just inside what the camera draws
@@ -248,6 +256,7 @@ export default class DriveToSplitScene extends Scene3D {
 
     const { position } = this.vehicle.mesh
     this.sun.position.copy(position).add(sunAside)
+    this.sunlight.target.position.copy(position)
     this.runOver()
     // off the edge of the land along the road
     if (this.vehicle.isFlipped || position.y < this.lowest - 20) this.defeat()

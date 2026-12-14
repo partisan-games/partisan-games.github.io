@@ -75,12 +75,13 @@ export default class Renderer2D {
     if (predmet.burning) predmet.flame.render(predmet.smoky)
   }
 
-  drawObjects(children) {
+  /** Views receive the visible size in drawing units; a standalone renderer defaults to canvas pixels. */
+  drawObjects(children, { width = this.canvas.width, height = this.canvas.height } = {}) {
     this.ctx.save()
     this.ctx.translate(-this.cameraX, -this.cameraY)
 
     // a view draws itself with the context and the camera; a body has nothing to draw
-    const camera = { x: this.cameraX, y: this.cameraY, width: this.canvas.width, height: this.canvas.height }
+    const camera = { x: this.cameraX, y: this.cameraY, width, height }
     // what draws nothing of its own, as a helper that keeps a view's flashes, has no depth and would break the order
     poravnajNiz(children)
       .filter(predmet => !(predmet instanceof Body) && (predmet.render || predmet.image || 'shown' in predmet))

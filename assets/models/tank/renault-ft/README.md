@@ -10,6 +10,10 @@
 
 Pregled u katalogu i kroz igranje radi vlasnik.
 
+## Kupola i top
+
+[Model za igru](model.glb) je isti FBX sa kupolom, topom i ustima cevi u čvorovima `turret`, `gun` i `muzzle`, pa ga može voziti i [tenk kojim vodi igra](../../../../core3d/actor/tank/EnemyTank.js) ([skript](../../../../scripts/renault-ft-glb.mjs)). Kupola su poslednji trouglovi FBX-a, a top niz među njima; trup zadržava ostale istim redom, jer [gusenice](../../../../core3d/actor/derived/RenaultTracks.js) traži po mestu u nizu, pa je model bez Draco-a. Cev i cev ispod nje, u FBX-u četvorostrane prizme koje su jedva izlazile iz kućišta i izgledale uglasto (vlasnik), u modelu su dva valjka od 12 strana, priljubljena jedan uz drugi, koji vire oko 25 cm, kao na FT-u u [Vojnom muzeju u Beogradu](https://c8.alamy.com/comp/3DEM6BK/dark-gray-french-renault-ft-17-revolutionary-light-tank-in-sunny-day-3DEM6BK.jpg) (vlasnik), otvoreni pozadi u kućištu; bljesak pucnja je na ustima cevi. Kupola se okreće oko sredine svojih zidova, a top oko zatvarača, od −16° do +20°: granice FT-a postoje samo u igrama, pa su uzete od istog topa SA 18 u kupoli APX-R tenka R35 ([littlewars.se](https://www.littlewars.se/french1940/r35.html)), kao procena. Provereno snimkom sa kupolom okrenutom za 50° i podignutim topom: sa trupa se ništa ne pomera, a od kupole ništa ne ostaje. [FBX](textured.fbx) ostaje kao izvor skripta.
+
 ## Bez oznaka
 
 Tenk je bez oznaka (vlasnik). Krst na boku je skinut iz [atlasa oklopa](../../../images/textures/vehicles/renault-ft-plates.webp) dopunom iz okolnih piksela; [izvor bez oznake](plates-unmarked.webp) je isti atlas. [Sloj krsta](markings-layer.png) i [njegovi parametri](markings.json) ostaju kao zapis ranijeg izvoza.

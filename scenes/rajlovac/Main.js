@@ -152,7 +152,7 @@ export const barricadePositions = postDegrees.flatMap(degrees => {
 export const sentryPosts = postDegrees.map(degrees => ({ ...arcPoint(degrees, arc.radius - 2), facing: arcPoint(degrees, 400) }))
 const patrols = [{ start: { x: -36, z: -32 }, facing: { x: -36, z: 100 }, distance: 50 },
   { start: { x: 5, z: 30 }, facing: { x: 5, z: -100 }, distance: 50 }]
-export const difficulty = { guardSight: 12, litGuardSight: 100, darkGuardSight: 40, fireLightRadius: 20, guardFireRange: 80 }
+export const difficulty = { guardSight: 12, litGuardSight: 100, darkGuardSight: 40, fireLightRadius: 20, guardFireRange: 40 }
 const truckModel = warDebris.truck.model
 const staticAircraftModel = model => ({ ...model, mergeStill: true })
 const aircraftByKind = {
@@ -389,8 +389,13 @@ export default class FpsAirportScene extends Scene3D {
     this.add(this.molotovHand, this.molotovHand.grenade, new MolotovView(this.molotovHand.grenade))
 
     const parked = this.aircraft.map(({ x, z, size }, i) => ({ x, z, size, yaw: parkedAircraft[i].yaw }))
+    const moon = createMoon({ color: 0x9fbaff, planetColor: 0xe7edff, intensity: 1.2 })
+    // At this distance its point-light shadows are imperceptible; avoid rendering six shadow faces per frame.
+    moon.traverse(part => {
+      if (part.isLight) part.castShadow = false
+    })
     this.addMesh(ground, ...features, runwayMesh, airfieldMarkings(mapSize, parked, heightAt), ...cornFields.map(field => this.corn(field, heightAt)),
-      createMoon({ color: 0x9fbaff, planetColor: 0xe7edff, intensity: 1.2 }), ...hangarMeshes, shelter, ...towers.map(({ mesh }) => mesh), ...bunkers)
+      moon, ...hangarMeshes, shelter, ...towers.map(({ mesh }) => mesh), ...bunkers)
   }
 
   addComrade(x, z, i, { bounds, world }) {

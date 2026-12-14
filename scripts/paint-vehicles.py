@@ -23,6 +23,7 @@ import json
 import struct
 import subprocess
 import sys
+from pathlib import Path
 
 import numpy as np
 from PIL import Image
@@ -49,6 +50,8 @@ DUNKELGELB = [.71, .62, .43]
 # US Olive Drab, in which the Stuarts of the Partisan 1st Tank Brigade came from the British in 1944 (tanks-encyclopedia.com)
 # and the upper surfaces of American bombers until 1944; the shade model makers paint it, an approximation
 OLIVE_DRAB = [.30, .31, .20]
+# the bare aluminium of USAAF fighters from 1944, as the P-51D over Yugoslavia, matte grey for it, an approximation
+NATURAL_METAL = [.62, .63, .64]
 # Neutral Gray 43, the lower surfaces of American bombers under Olive Drab (airandspace.si.edu, military aircraft
 # camouflage); the shade model makers paint it, an approximation
 NEUTRAL_GRAY = [.39, .40, .41]
@@ -58,6 +61,13 @@ LOCOMOTIVE_BLACK = [.12, .12, .12]
 LOCOMOTIVE_RED = [.655, .161, .125]
 # RLM 71 Dunkelgrün, the upper green of German aircraft in April 1941, the shade model makers paint it, an approximation
 RLM_71 = [.28, .31, .22]
+# RLM 65 Hellblau, the lower surfaces of German aircraft, and RLM 70 Schwarzgrün, their propellers; the shades model
+# makers paint them, an approximation
+RLM_65, RLM_70 = [.56, .66, .75], [.16, .19, .15]
+# the light blue-grey under French aircraft of the late 1930s, as the Potez 630 came to Yugoslavia, an approximation
+FRENCH_UNDER = [.62, .66, .68]
+# the glazing of a canopy, dark with what lies behind it
+GLASS = [.22, .27, .31]
 # the olive green sampled from the owner's Potez 25A2 model photo; a visual reference, not a historical paint source
 POTEZ_25_GREEN = [.405, .384, .224]
 # the dark green base of the Hungarian three-tone camouflage of 1941, the shade model makers paint it, an approximation
@@ -71,6 +81,8 @@ ITALIAN_SAND = [.70, .60, .42]
 POTEZ_25_YELLOW = [.9, .74, .2]
 # the black of weapons and small fittings
 BLACK = [.06, .06, .06]
+# Owner's upholstery reference: the detailed Willys MB palette, sRGB #6e6048.
+SCOUT_SEAT_LEATHER = [110 / 255, 96 / 255, 72 / 255]
 
 
 def from_afar(srgb):
@@ -85,6 +97,8 @@ TRACK = [.23, .21, .19]
 # road wheels without a tyre of their own, where they lie on the tracks: a shade lighter, so they show (owner)
 ROAD_WHEEL = [1.35 * c for c in TRACK]
 WOOD = [.45, .33, .19]
+# the pale grey limestone of the dry stone walls of the Dinaric karst, an approximation
+STONE = [.62, .60, .55]
 
 
 def original(path, commit=ORIGINAL):
@@ -620,8 +634,6 @@ def ford_wider_tyres():
 DO17_PICTURED = ('Cylinder51-FACES', 'Object11-FACES', 'Object09-FACES', 'Torus10-FACES', 'Cylinder62-FACES', 'Line12-FACES', 'Cylinder56-FACES', 'Object10-FACES', 'Cylinder37-FACES', 'Cylinder55-FACES', 'Object16-FACES', 'Cylinder64-FACES', 'kr21-FACES', 'Line06-FACES', 'Sphere02-FACES', 'Box01-FACES_0', 'Cylinder08-FACES', 'Line26-FACES', 'Object01-FACES', 'Cylinder02-FACES', 'kr20-FACES', 'fuz-FACES')
 
 GLB_COLOURS = {
-    # the Corsair lowpoly in overall Glossy Sea Blue (ANA 623) of US Navy aircraft from 1944, an approximation, matte
-    'assets/models/aircraft/vought-f4u-corsair-lowpoly/model.glb': {'Chassis': from_afar([.12, .16, .27]), 'Chassis_white': from_afar([.12, .16, .27])},
     # the old boxcar's frame, wheels and buffers in the steel of tracks
     'assets/models/vehicle/train/old-boxcar/model.glb': {'steel': TRACK},
     # imports from print STLs: the paint of their army, Dunkelgrau for the German ones (owner), guns in the paint of the vehicle (owner), rubber tyres
@@ -638,16 +650,16 @@ GLB_COLOURS = {
     'assets/models/tank/t-28/model.glb': {'paint': from_afar(GREEN_4BO), 'track': from_afar(GREEN_4BO)},
     'assets/models/tank/l6-40/model.glb': {'paint': from_afar(ITALIAN_GREY_GREEN), 'track': TRACK, 'gun': from_afar(ITALIAN_GREY_GREEN)},
     'assets/models/tank/nimrod/model.glb': {'paint': from_afar(HUNGARIAN_GREEN), 'gun': from_afar(HUNGARIAN_GREEN), 'track': TRACK},
+    'assets/models/tank/m7-priest/model.glb': {'paint': from_afar(OLIVE_DRAB), 'gun': from_afar(OLIVE_DRAB), 'track': TRACK},
     'assets/models/tank/m5a1-stuart/model.glb': {'paint': from_afar(OLIVE_DRAB), 'gun': from_afar(OLIVE_DRAB), 'track': TRACK},
     'assets/models/tank/sherman-firefly/model.glb': {'paint': from_afar(OLIVE_DRAB), 'gun': from_afar(OLIVE_DRAB), 'track': TRACK},
     'assets/models/vehicle/armored-car/humber-lrc/model.glb': {'paint': from_afar(OLIVE_DRAB), 'gun': from_afar(OLIVE_DRAB), 'tyre': RUBBER},
+    'assets/models/vehicle/armored-car/m3a1-scout-car/model.glb': {
+        'paint': from_afar(OLIVE_DRAB), 'tyre': RUBBER, 'seat-leather': SCOUT_SEAT_LEATHER},
     'assets/models/vehicle/armored-car/m5a1-half-track/model.glb': {'paint': from_afar(OLIVE_DRAB), 'gun': from_afar(OLIVE_DRAB), 'tyre': RUBBER, 'track': TRACK},
     'assets/models/vehicle/armored-car/universal-carrier/model.glb': {'paint': from_afar(OLIVE_DRAB), 'track': TRACK},
     'assets/models/weapon/cannon/m1-155mm-howitzer/model.glb': {'paint': from_afar(OLIVE_DRAB), 'tyre': RUBBER},
     'assets/models/weapon/cannon/m5-3-inch/model.glb': {'paint': from_afar(OLIVE_DRAB), 'tyre': RUBBER},
-    # the inner rims of its mudguards and a few small parts, white without a picture, in the dark brown of its
-    # camouflage, measured on the pictures of its hull
-    'assets/models/vehicle/armored-car/ab-41/model.glb': {'Merged_materials': [.329, .212, .133]},
     # the German field gun in Dunkelgrau, the muzzle and the hubs of its wheels bare steel
     'assets/models/weapon/cannon/fk-96/model.glb': {'Metal': from_afar(GREY), 'Metal.001': from_afar(GREY),
                                                     'Material.003': TRACK},
@@ -744,8 +756,19 @@ GLB_COLOURS = {
     'assets/models/vehicle/train/t3/model.glb': {'paint': LOCOMOTIVE_BLACK},
     'assets/models/vehicle/train/tank-locomotive/model.glb': {'paint': from_afar(LOCOMOTIVE_BLACK),
                                                               'wheel': from_afar(LOCOMOTIVE_RED)},
-    # the Hs 123 from a print STL, one material, in its upper green all over
-    'assets/models/aircraft/henschel-hs-123/model.glb': {'paint': from_afar(RLM_71)},
+    # the aircraft from print STLs, their parts given by scripts/glb-aircraft-parts.py: German ones in RLM 71 over RLM 65
+    # with RLM 70 propellers, the Fw 189 under a glazed nacelle
+    'assets/models/aircraft/henschel-hs-123/model.glb': {'paint': from_afar(RLM_71), 'under': from_afar(RLM_65),
+                                                         'propeller': RLM_70},
+    'assets/models/aircraft/focke-wulf-fw-189/model.glb': {'paint': from_afar(RLM_71), 'under': from_afar(RLM_65),
+                                                           'propeller': RLM_70, 'glass': GLASS},
+    # the P-51D bare aluminium all over, its canopy glazed
+    'assets/models/aircraft/north-american-p-51d-print/model.glb': {'paint': from_afar(NATURAL_METAL),
+                                                                    'under': from_afar(NATURAL_METAL), 'glass': GLASS},
+    # the Potez 630 of the Royal Yugoslav air force in the Potez 25's green over French blue-grey, an approximation:
+    # its paint is not known
+    'assets/models/aircraft/potez-630/model.glb': {'paint': from_afar(POTEZ_25_GREEN), 'under': from_afar(FRENCH_UNDER),
+                                                   'propeller': BLACK, 'glass': GLASS},
     # the Potez 25 from a print STL, olive green with rubber tyres, black guns and propeller, yellow wing tips
     'assets/models/aircraft/potez-25/model.glb': {'paint': from_afar(POTEZ_25_GREEN), 'tyre': RUBBER,
                                                   'gun': BLACK, 'propeller': BLACK,
@@ -759,12 +782,13 @@ GLB_COLOURS = {
     'assets/models/vehicle/truck/fiat-626/model.glb': {'paint': from_afar(ITALIAN_GREY_GREEN), 'tyre': RUBBER},
     'assets/models/vehicle/truck/fiat-626-cerada/model.glb': {'paint': from_afar(ITALIAN_GREY_GREEN), 'tyre': RUBBER,
                                                               'canvas': from_afar(ITALIAN_SAND)},
-    'assets/models/vehicle/armored-car/ba-20/model.glb': {'paint': from_afar(GREY), 'tyre': RUBBER, 'gun': from_afar(GREY)},
+    'assets/models/vehicle/armored-car/ba-20-2/model.glb': {'paint': from_afar(GREY), 'tyre': RUBBER, 'gun': from_afar(GREY)},
+    'assets/models/vehicle/armored-car/ba-20/model.glb': {'paint': from_afar(GREY), 'tyre': RUBBER},
     'assets/models/vehicle/armored-car/sdkfz-232-8rad/model.glb': {'paint': from_afar(GREY), 'tyre': RUBBER,
                                                                    'gun': from_afar(GREY)},
     # the Panzer I from SketchUp, in Dunkelgrau as the NDH had it from 1942: its light grey hull and the white of its
     # middle, and the white low along its sides, its running gear, in steel
-    'assets/models/tank/panzer-i-ausf-a/model.glb': {'material': from_afar(GREY), 'material_0': from_afar(GREY),
+    'assets/models/tank/panzer-i-lowpoly/model.glb': {'material': from_afar(GREY), 'material_0': from_afar(GREY),
                                                      'Pz.Kpfw.I_Ausf': TRACK},
     # the Panzer II in its author's near black, its hull, turret and boxes in Dunkelgrau, its tracks in steel; its wheels
     # stay black, and the cross on its turret white; its guns took the hull's material in the model itself
@@ -802,18 +826,6 @@ GLB_COLOURS = {
         'Color_006': [.337, .337, .337], 'Color_008': [.118, .118, .118], 'Color_004': [.557, .557, .557],
         'Color_002': [.776, .776, .776], 'Color_003': [.667, .667, .667], 'Color_C06': [.467, .298, .02],
         'Charcoal': [.137, .137, .137], 'Color_007': [.227, .227, .227], 'Burnt_Umber_1': [.027, .012, .008]},
-    # the Spitfire XVI from SketchUp in its author's colours, written as linear by its export; its glass keeps its own
-    'assets/models/aircraft/supermarine-spitfire-xvi/model.glb': {
-        '0048_PaleGoldenrod': [.859, .847, .737], '0059_DarkOliveGreen': [.333, .42, .184], '0100_SteelBlue': [.153, .333, .482],
-        '0018_Brown': [.647, .165, .165], '0133_Gray': [.502, .502, .502], '0056_Yellow': [1, 1, 0], '0136_Charcoal': [.137, .137, .137]},
-    # the Spitfire Mk IV from SketchUp in its author's desert colours, written as linear by its export; its glass keeps its
-    # own, its white has none
-    'assets/models/aircraft/supermarine-spitfire-mk-iv/model.glb': {
-        'Color_A06': [.8, 0, 0], 'Charcoal': [.137, .137, .137], 'Color_C17': [.714, .58, .463],
-        '0058_Olive': [.255, .298, .224], 'material': [.671, .69, .8], 'Color_003': [.667, .667, .667],
-        'jean_blue': [.141, .184, .259], 'material_3': [.486, .796, .988], 'Color_E01': [1, 1, 0],
-        'Burnt_Umber_1': [.027, .012, .008], 'DimGray': [.412, .412, .412], 'Beige_1': [.557, .498, .38],
-        'LightGray': [.663, .663, .663]},
     # the La-5FN from SketchUp in its author's colours, written as linear by its export; its glass keeps its own, its
     # pictured parts and its white have none
     'assets/models/aircraft/lavochkin-la-5fn/model.glb': {
@@ -821,13 +833,6 @@ GLB_COLOURS = {
         'Color_I10': [.525, .522, .514], 'Color_F20': [.357, .4, .318], 'Color_007': [.286, .286, .286],
         'Color_002': [.498, .498, .498], 'Color_003': [.667, .667, .667], 'Color_F19': [.369, .424, .255],
         'Color_C18': [.4, .278, .157]},
-    # the second La-5FN, likewise
-    'assets/models/aircraft/lavochkin-la-5fn-2/model.glb': {
-        'Color_007_1': [.227, .227, .227], 'material': [.643, .698, .733], 'Sophie_Hair': [.118, .118, .118],
-        'Color_I03': [.459, .596, .918], '0096_SkyBlue': [.529, .808, .922], '0133_Gray': [.502, .502, .502],
-        'Sophie_Shirt_Red': [.757, .082, .157], 'material_1': [.376, .376, .376], 'Color_C18': [.4, .278, .157],
-        'Color_F19': [.369, .424, .255], 'Color_F20': [.357, .4, .318], 'Color_007': [.286, .286, .286],
-        'Color_002': [.498, .498, .498]},
     # the M4A1 from SketchUp, one grey piece rebuilt with its running gear picked out (scripts/stl-to-glb.py), in Olive
     # Drab with steel tracks and wheels, as the New Zealanders' at Trieste
     'assets/models/tank/m4a1-sherman/model.glb': {'paint': from_afar(OLIVE_DRAB), 'track': TRACK},
@@ -843,6 +848,8 @@ GLB_COLOURS = {
     'assets/models/tank/is-2-lowpoly/model.glb': {'paint': from_afar(GREEN_4BO), 'track': TRACK},
     # the Do 17's pictures as they are, not under the grey of its export that dulled them
     'assets/models/aircraft/dornier-do-17/model.glb': {name: [1, 1, 1] for name in DO17_PICTURED},
+    # the dry stone walls of the JOD print set (scripts/stl-bake-lowpoly.py), in limestone
+    **{path.as_posix(): {'stone': STONE} for path in Path('assets/models/props/stone-walls').glob('*.glb')},
 }
 
 
@@ -851,7 +858,7 @@ BARE_COLOURS = {
     # its wheels, set apart from the airframe's material, black (owner)
     'assets/models/aircraft/fieseler-fi-156-storch/model.glb': {'tyre': BLACK},
     # its whole wheels, their sides one face of tyre and hub (scripts/glb-treads-to-material.py --whole), black (owner)
-    'assets/models/vehicle/car/willys-mb-paper/model.glb': {'tyre': BLACK},
+    'assets/models/vehicle/car/willys-mb-lowpoly/model.glb': {'tyre': BLACK},
     # German vehicles with Dunkelgelb pictures, in Dunkelgrau as all German vehicles in Yugoslavia (owner)
     'assets/models/tank/stug-iii-g/model.glb': {name: from_afar(GREY) for name in
                                                 ('mat_0-118e1e0.jpg', 'mat_4-e89e9e0.jpg', 'mat_5-14967860.jpg')},

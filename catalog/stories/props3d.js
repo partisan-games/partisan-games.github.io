@@ -12,6 +12,7 @@ import RailwayPiece, * as railwayModule from '/core3d/actor/buildings/Railway.js
 import { requestModels } from '/core3d/assets/models.js'
 import Sandbags, * as sandbagsModule from '/core3d/actor/buildings/Sandbags.js'
 import SandbagWalls, * as sandbagWallsModule from '/core3d/actor/buildings/SandbagWalls.js'
+import StoneWalls, * as stoneWallsModule from '/core3d/actor/buildings/StoneWalls.js'
 import LineCover, * as lineCoverModule from '/core3d/actor/buildings/LineCover.js'
 import Barricade, * as barricadeModule from '/core3d/actor/buildings/Barricade.js'
 import WireFence, * as wireModule from '/core3d/actor/buildings/WireFence.js'
@@ -107,6 +108,17 @@ const sandbagWalls = Object.entries(sandbagWallsModule.sandbagWalls).map(([kind,
   create: async stage => {
     await requestModels([model])
     const block = new SandbagWalls(kind)
+    stage.add(block)
+    return block
+  },
+}))
+
+/** The dry stone walls of the JOD print set (owner, 2026-12-14), each a model and an item of its own. */
+const stoneWalls = Object.entries(stoneWallsModule.stoneWalls).map(([kind, { name, model }]) => ({
+  id: `suvozid-${kind}`, name, block: stoneWallsModule, stage: Stage3D, catalogGroup: ['Scenografija', 'Zakloni'],
+  create: async stage => {
+    await requestModels([model])
+    const block = new StoneWalls(kind)
     stage.add(block)
     return block
   },
@@ -421,6 +433,24 @@ const grenades = [
   },
 }))
 
+/** The bombs and torpedoes taken off the planes that carried them, each on its own (owner). */
+const ordnance = [
+  // 164 cm long with its tail (Wikipedia, SC250 bomb)
+  [{ file: 'weapon/bomb/sc-250/model.glb', size: .408, shouldCenter: true }, 'sc-250', 'SC 250',
+    'Nemačka razorna bomba od 250 kg, duga 1,64 m s repom; nosili su je Ju 87, He 111 i drugi nemački bombarderi.'],
+  // 45 cm across (navweaps), the model's body made that wide
+  [{ file: 'weapon/torpedo/lt-f5b/model.glb', size: .473, shouldCenter: true }, 'lt-f5b', 'Torpedo LT F5b',
+    'Nemački vazdušni torpedo prečnika 45 cm; He 111 H-6 nosio je dva pod trupom.'],
+].map(([model, id, name, intro]) => ({
+  id, name, intro, block: grenadeModule, stage: Stage3D, catalogGroup: ['Oružje'],
+  create: async stage => {
+    await requestModels([model])
+    const block = new GrenadeProp(model)
+    stage.add(block)
+    return block
+  },
+}))
+
 const firstAid = {
   id: 'prva-pomoc', name: 'Prva pomoć', block: firstAidModule, stage: Stage3D,
   catalogGroup: ['Scenografija', 'Predmeti'],
@@ -432,4 +462,4 @@ const firstAid = {
   },
 }
 
-export const props = [...camp, church, milutin, ...railway, partisanCap, workerCap, ...guns, ...grenades, firstAid, sandbags, ...sandbagWalls, ...lineCovers, barricade, ...barriers, wireFence, facadeHouse, ...town, ...debris, ...trees, ...ruins, ...reserveRuins, ...spomenici, ...village, ...airfieldProps, ...trains, ...ships, ...guns3d]
+export const props = [...camp, church, milutin, ...railway, partisanCap, workerCap, ...guns, ...grenades, ...ordnance, firstAid, sandbags, ...sandbagWalls, ...stoneWalls, ...lineCovers, barricade, ...barriers, wireFence, facadeHouse, ...town, ...debris, ...trees, ...ruins, ...reserveRuins, ...spomenici, ...village, ...airfieldProps, ...trains, ...ships, ...guns3d]

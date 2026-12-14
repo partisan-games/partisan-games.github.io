@@ -1,0 +1,17 @@
+{
+  "source": "scenes/trieste/Route.js",
+  "sourceSha256": "f1c9276708bf23afd01fbec18bc0fc0345d383a5f00f6915521a76fa0535f2b0",
+  "method": "Direct 260x44 raster export of existing CLOUD_SHAPES and CLOUD_COLORS; hard pixels, no dithering.",
+  "files": [
+    {
+      "path": "assets/images/game-ready/scenery/cloud-trieste-0.webp",
+      "bytes": 232,
+      "sha256": "1037a7e9ad93a9ef50c77ace7f185e9a631ab03a80d1d361fa81ed7b8b13a243"
+    },
+    {
+      "path": "assets/images/game-ready/scenery/cloud-trieste-1.webp",
+      "bytes": 206,
+      "sha256": "487dc7f6ea3d4a4877bf9267a28cbe28c478a3851c792138b35c593174017348"
+    }
+  ]
+}

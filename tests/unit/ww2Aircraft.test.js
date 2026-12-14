@@ -39,6 +39,9 @@ test('every pool plane in the catalogue flies there, holding its fire, its prope
       const propeller = new THREE.Box3().setFromObject(mesh.getObjectByName(name), true)
       assert.ok(propeller.max.z < box.min.z + .25 * (box.max.z - box.min.z), `${id}: ${name} on the nose`)
     }
+    // the loader sizes a model by a quick box of its parts, which a part under a turned node swells: both He 111s
+    // keep the real wingspan
+    if (id.startsWith('he-111')) assert.ok(Math.abs(box.max.x - box.min.x - 22.6) < .3, `${id} spans ${(box.max.x - box.min.x).toFixed(2)} m`)
     const reach = box.clone().expandByScalar(.3)
     for (const { gun, rounds, at } of description.guns) {
       assert.ok(firearmOf(gun) && rounds > 0, `${id}: ${gun}`)

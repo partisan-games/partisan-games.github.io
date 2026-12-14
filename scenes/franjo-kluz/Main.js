@@ -177,8 +177,8 @@ export default class FranjoKluzScene extends Scene2D {
     this.scenery = [
       new ParallaxLayer({ src: 'game-ready/scenery/shumarak.webp', count: 10, depth: .2, z: 2, camera,
         place: height => this.groundLevel + 5 - height / 2 }),
-      new ParallaxLayer({ src: 'nature/oblak.gif', count: 3, depth: .1, drift: -32, z: 3, camera,
-        place: () => randomInRange(0, this.groundLevel) }),
+      new ParallaxLayer({ src: 'game-ready/scenery/cloud-trieste-0.webp', count: 3, depth: .1, drift: -16, z: 3, camera, opacity: .8,
+        place: () => randomInRange(this.groundLevel * .08, this.groundLevel * .65) }),
       new ParallaxLayer({ src: 'nature/zbun.png', count: 10, depth: 1, z: -2, camera,
         place: height => randomInRange(this.groundLevel - height / 2, this.groundLevel) }),
     ]
@@ -366,8 +366,8 @@ export default class FranjoKluzScene extends Scene2D {
   }
 
   /**
-   * A raider comes `distance` pixels outside the view: a fighter at the plane's height, flying past it, a Ju 87 at its
-   * own. It is drawn behind the plane.
+   * A raider comes `distance` pixels outside the view: a fighter just above or below the plane, flying past it, a Ju 87
+   * at its own. It is drawn behind the plane.
    */
   enterRaider(raider, { fromBehind, distance = raiderMargin }) {
     const { body, view } = raider
@@ -378,10 +378,8 @@ export default class FranjoKluzScene extends Scene2D {
       body.y = this.groundAt(body.x) + (body instanceof LevelBomber ? bomberAltitude : diveBomberAltitude)
       body.enter()
     } else if (body instanceof Scout) body.y = this.groundAt(body.x) + scoutAltitude
-    else {
-      body.y = this.player.y
+    else
       this.controllers.push(new Interceptor(body, { plane: this.player, groundAt: x => this.groundAt(x) }))
-    }
     this.inPlay.add(body)
     this.targets.push(body)
     this.fighters.push(body)
@@ -536,7 +534,7 @@ export default class FranjoKluzScene extends Scene2D {
   }
 
   clear() {
-    drawSky(this.groundLevel - this.cameraY, 'blue', 'lightblue', -this.cameraY)
+    drawSky(this.groundLevel - this.cameraY, '#6f9ebc', '#d0d7cd', -this.cameraY)
   }
 
   update(dt, t) {

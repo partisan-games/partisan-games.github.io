@@ -91,7 +91,7 @@ const plane = name => (stage, way) => levelFighter(stage, way, { kind: fighterMo
   view: (body, views) => new PictureAircraftSprite(body, { picture: aircraftPictures[name], ...views }) })
 
 export const aircraft = [
-  { id: 'fiat-cr42', name: 'Fiat CR.42', pxPerMeter, way: -1, block: fighterModule, create: plane('fiatCr42') },
+  { id: 'fiat-cr42', name: 'Fiat CR.42 Falco', pxPerMeter, way: -1, block: fighterModule, create: plane('fiatCr42') },
   { id: 'imam-ro57', name: 'IMAM Ro.57', pxPerMeter, way: -1, block: fighterModule, create: plane('imamRo57') },
 ]
 

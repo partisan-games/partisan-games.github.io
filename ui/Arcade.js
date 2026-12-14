@@ -2,10 +2,13 @@ import DailyCoins from './DailyCoins.js'
 import DevelopmentCoins, { isLocalCoinHost } from './DevelopmentCoins.js'
 import { iconImages } from '/core/io/icons.js'
 import { assets } from '/config.js'
+import { uiTexts } from './texts.js'
 
 /** The drawn token of the paid buttons; only the one in the pocket turns, on the cabinets it stands (owner, 2026-11-27). */
 const coin = `<img class="arcade-coin" src="${assets.images}${iconImages.coinStill}" alt="" width="32" height="32">`
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+// how long a cabinet says that no token is left before it invites a coin again
+const refusalTime = 3000
 
 /** The pocket of tokens: the coin, `note` over it, and the coins left, which `showBalance` fills. */
 export function createWallet(note) {
@@ -35,6 +38,8 @@ export default class Arcade {
     this.games = new Map(this.cards.map(card => [card.dataset.path, card.querySelector('h3').textContent]))
 
     this.wallet = this.createWallet()
+    // the slots that now say no token is left: their timer, and the words and name to bring back
+    this.refusals = new Map()
 
     window.addEventListener('storage', this.handleStorage)
     window.addEventListener('focus', this.refresh)
@@ -49,15 +54,21 @@ export default class Arcade {
     return wallet
   }
 
-  /** The original cabinet animation; spending the token still belongs to the game's Start button. */
-  async insertCoin(path) {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  /** The token of the cabinet at `path` and the way to its slot's mouth, or nothing while it is not on screen. */
+  coinPath(path) {
     const card = this.cards.find(item => item.dataset.path === path)
     const token = card?.querySelector('.arcade-slot .arcade-coin')
-    if (!token?.isConnected || !token.getClientRects().length) return
+    if (!token?.isConnected || !token.getClientRects().length) return null
     const from = token.getBoundingClientRect(), to = card.querySelector('.arcade-slot-mouth').getBoundingClientRect()
-    const x = to.left + to.width / 2 - from.left - from.width / 2
-    const y = to.top + to.height / 2 - from.top - from.height / 2
+    return { token, x: to.left + to.width / 2 - from.left - from.width / 2, y: to.top + to.height / 2 - from.top - from.height / 2 }
+  }
+
+  /** The original cabinet animation; spending the token still belongs to the game's Start button. */
+  async insertCoin(path) {
+    if (reducedMotion.matches) return
+    const flight = this.coinPath(path)
+    if (!flight) return
+    const { token, x, y } = flight
     const animation = token.animate([
       { transform: 'translateY(0) rotateY(0)', opacity: 1 },
       { transform: `translate(${x * .7}px, ${y - 6}px) rotateY(65deg)`, opacity: 1, offset: .7 },
@@ -65,6 +76,58 @@ export default class Arcade {
     ], { duration: 320, easing: 'ease-in', fill: 'forwards' })
     await animation.finished.catch(() => {})
     animation.cancel()
+  }
+
+  /**
+   * Keeps a paid game closed once the day's tokens are spent: the token bounces back from the slot, which says why
+   * instead of inviting a coin, and another click only keeps it saying so. Returns whether the game stays closed;
+   * a free cabinet, with no token, and an unknown pocket let it open, as the game's own window then decides.
+   */
+  refuse(path) {
+    const slot = this.cards.find(item => item.dataset.path === path)?.querySelector('.arcade-slot')
+    if (!slot?.querySelector('.arcade-coin')) return false
+    let remaining
+    try {
+      ({ remaining } = this.coins.read())
+    } catch {
+      return false
+    }
+    if (remaining !== 0) return false
+
+    const label = slot.querySelector('.arcade-slot-label')
+    const refusal = this.refusals.get(slot) ?? { html: label.innerHTML, name: slot.getAttribute('aria-label') }
+    clearTimeout(refusal.timer)
+    refusal.timer = setTimeout(() => this.restoreSlot(slot), refusalTime)
+    this.refusals.set(slot, refusal)
+    label.textContent = uiTexts.noCoins
+    slot.setAttribute('aria-label', uiTexts.noCoins)
+    slot.classList.add('arcade-refused')
+    this.bounceCoin(path)
+    return true
+  }
+
+  restoreSlot(slot) {
+    const refusal = this.refusals.get(slot)
+    clearTimeout(refusal.timer)
+    slot.querySelector('.arcade-slot-label').innerHTML = refusal.html
+    slot.setAttribute('aria-label', refusal.name)
+    slot.classList.remove('arcade-refused')
+    this.refusals.delete(slot)
+  }
+
+  bounceCoin(path) {
+    if (reducedMotion.matches) return
+    const flight = this.coinPath(path)
+    if (!flight) return
+    const { token, x, y } = flight
+    // a bounce under way plays out; cutting it short would only make the token jump
+    if (token.getAnimations().length) return
+    token.animate([
+      { transform: 'translate(0, 0)' },
+      { transform: `translate(${x * .4}px, ${y * .4 - 6}px) rotateY(40deg)`, offset: .4 },
+      { transform: 'translate(-4px, 0)', offset: .75 },
+      { transform: 'translate(0, 0)' },
+    ], { duration: 380, easing: 'ease-out' })
   }
 
   handleStorage = event => {
@@ -78,6 +141,7 @@ export default class Arcade {
   /** The cabinet lives as long as the page; a test that builds one removes it, or its midnight timer keeps Node running for hours. */
   dispose() {
     clearTimeout(this.resetTimer)
+    this.refusals.forEach((refusal, slot) => this.restoreSlot(slot))
     window.removeEventListener('storage', this.handleStorage)
     window.removeEventListener('focus', this.refresh)
     document.removeEventListener('visibilitychange', this.handleVisibilityChange)

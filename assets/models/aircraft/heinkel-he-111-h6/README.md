@@ -15,3 +15,7 @@ python -B scripts/glb-pieces-apart.py assets/models/aircraft/heinkel-he-111-h6/m
 Ima 15543 trouglova, materijala 2, slika 3; fajl 1,64 MB. U katalogu je zasebna stavka „He 111” iz [bazena](../../../../data/ww2Aircraft.json), a nije u nivoima. Autor [pasquill](https://sketchfab.com/pasquill), [izvorna stranica](https://sketchfab.com/3d-models/he111-low-poly-7fde0575493d41df913eff0cfc6ae74a).
 
 Elise su uz vlasnikovo odobrenje [decimirane](../../../../scripts/glb-decimate.py) same (`--only`, `--keep 0 --shading 3 --tolerance .01`, slika najviše .03), sa 656 na 300 trouglova; model sada ima 15.187.
+
+Trup je stajao pod zarotiranim čvorom, pa je brza kutija učitavača bila 1,8 puta viša od modela i avion je u igri imao raspon 12,4 m umesto 22,6 m. Transformacije čvorova upisane su u temena, a delovi (i elise) dobili su ishodište u sredini svoje kutije, elise u sredini lopatica ([pravilo](../../../../docs/OBRADA-3D.md#suvišni-delovi-i-pogrešan-položaj)); izgled je isti.
+
+Bomba SC 250 i torpedo LT F5b koje je nosio pod trupom odvojeni su u svoje modele, [SC 250](../../weapon/bomb/sc-250/README.md) i [LT F5b](../../weapon/torpedo/lt-f5b/README.md), zasebne stavke kataloga (vlasnik); avion ih više ne nosi, a bombe koje baca crta igra.

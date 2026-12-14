@@ -190,16 +190,16 @@ const gunTower = model => async stage => {
 const pooledBombers = new Set(['ju-88', 'b-25-lowpoly', 'he-111', 'he-111-b', 'ju-87-lowpoly', 'he-70', 'do-17', 'c-47'])
 
 export const aircraft = [
-  { id: 'bombarder-b-17-3d', name: 'B-17 Flying Fortress', block: warplaneModule, stage: Stage3D,
+  { id: 'bombarder-b-17-3d', name: 'Boeing B-17 Flying Fortress', block: warplaneModule, stage: Stage3D,
     create: bomber(flyingFortressModule) },
-  { id: 'bombarder-b-24-3d', name: 'B-24 Liberator', block: warplaneModule, stage: Stage3D,
+  { id: 'bombarder-b-24-3d', name: 'Consolidated B-24 Liberator', block: warplaneModule, stage: Stage3D,
     looks: liberatorModule.looks, create: bomber(liberatorModule, liberatorModule.paint) },
-  { id: 'bombarder-b-25-3d', name: 'B-25 Mitchell', block: warplaneModule, stage: Stage3D,
+  { id: 'bombarder-b-25-3d', name: 'North American B-25 Mitchell', block: warplaneModule, stage: Stage3D,
     looks: mitchellModule.looks, create: bomber(mitchellModule, mitchellModule.paint) },
-  { id: 'lovac-bf-109-3d', name: 'Bf 109',
+  { id: 'lovac-bf-109-3d', name: 'Messerschmitt Bf 109',
     block: interceptorModule, stage: Stage3D,
     create: fighter(messerschmittModule) },
-  { id: 'lovac-spitfire-3d', name: 'Spitfire', block: interceptorModule,
+  { id: 'lovac-spitfire-3d', name: 'Supermarine Spitfire', block: interceptorModule,
     stage: Stage3D, create: fighter(spitfireModule) },
   // the planes of the pool, for games to fly (owner, 2026-12-03)
   ...Object.entries(aircraftPool).filter(inCatalog).map(([id, plane]) => ({ id: `${id}-3d`, name: plane.name,

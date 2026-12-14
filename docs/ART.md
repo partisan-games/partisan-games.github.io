@@ -70,6 +70,8 @@ Igra i katalog dele jedan atlas sa dovoljno detalja za najveći uobičajeni prik
 ### Crtež i animacija
 
 - **Kadar iz prvog lica:** pre crtanja proveri da li se vide 3D ruke i oružje ili gotova 2D slika preko ekrana. Za zamenu 2D kadra (kao `savo.png` u [FPSRenderer](../core3d/actor/FPSRenderer.js)) nacrtaj celu istu perspektivu ruku i puške, uz postojeću veličinu, sidrište i providnost; UV teksture 3D modela ne zamenjuju taj kadar. Prednji nišan i tačku na osi sanduka zabeleži uz art: polazište je produžena osa usmerena ka centru ekrana; dogovoreni mali optički pomak vodi se uz art kao deo bočnog odstupanja, da prati razmeru prikaza. Cela puška ostaje malo ispod slobodnog nišana na ekranu i pri kretanju, a odsečeni rukav uz donju ivicu, uz očuvane proporcije i oštre piksele.
+- **Oblik oružja i mesto hvata.** Pre crtanja pregledaj stvarni primerak ili muzejske fotografije i fotografiju držanja. Razlikuj cev, kućište, ležište okvira, okvir i postojeće drške, pa odredi koji deo šaka obuhvata. Siluetu i broj delova proveri prema tom uzoru i posle svake dorade šake. Pri varijanti istog kadra prenesi ispravan oblik oružja i hvat u novi crtež.
+- **Anatomija i čvrstina šake.** Iz ugla kamere proveri levu/desnu šaku, položaj palca, stranu na koju se savijaju ostali prsti i spoj sa ručnim zglobom. Za čvrst hvat nacrtaj zatvorenu šaku, savijen palac, prste obavijene oko predmeta i pritisak dlana i korena palca na površinu. Zaklon prstiju prati predmet i perspektivu. Pregledaj i uvećan crtež i završnu veličinu, gde stisak mora ostati čitljiv.
 - **Pre izmene** utvrdi identitet, pogled, smer, razmeru, sidrište, oslonac i šta sme da se menja. Sačuvaj prihvaćene delove: za ograničen pokret proveri piksele van dozvoljene maske. Nova poza ne menja razmeru postojećih kadrova; poze jednog lika dele razmeru i registraciju.
 - **Mirovanje** ne sme da se trese: kroz ceo `idle` uporedi čizme, vrh glave, ramena i oružje. Dovoljan je jedan registrovan kadar sa diskretnim disanjem. Pri stabilizovanju ne prelepljuj trake preko ruku i oružja — lomi ih.
 - **Hod** prati pređeni put i smer na ekranu, uz smenu oslonca i mirno oružje.
@@ -164,17 +166,32 @@ Uzor je početni kadar Drvara; paleta se prilagođava mestu i dobu dana.
 - Kadar se slaže sa stvarne početne pozicije i visine pogleda: prvi plan (zid, saborac), orijentir u srednjem planu (ruševina sa zabatom) i otvoreno nebo gde se čita radnja. [Raspored Drvara](../scenes/drvar/scenery.js).
 - Planove razdvajaju svetlo i boja u sceni: toplo usmereno svetlo blizu, hladnija izmaglica u daljini. Globalni filter poput sepije daje isti ton svemu, pa se ne koristi. [Svetlo Drvara](../scenes/drvar/Main.js).
 - Rajlovac zadržava noćno nebo i hladnu izmaglicu, uz jaku, hladnu mesečinu koja osvetljava teren skoro kao dan. [Svetlo Rajlovca](../scenes/rajlovac/Main.js).
+- U Crvenom krstu sneg ima glatke prelaze utabanih staza, a reflektor ostavlja vidljive detalje tla. Mali postojeći plamen označava izlaz bez zaklanjanja otvorene kapije; oblik snopa, senke zaklona i pravila otkrivanja ostaju vezani za logorsku scenu. [Tlo](../scenes/crveni-krst/campTerrain.js) · [Reflektori](../scenes/crveni-krst/CampEnvironment.js).
+- Rajlovac pretapa postojeće slike livade i zemlje u široke nepravilne površine u jednom crtanju. Početni kukuruz ostaje zaklon iz koga igrač izlazi na pregledno polje. [Teren](../scenes/rajlovac/terrain.js).
+- Oštrelj zadržava postojeće modele i raspored jela; šumsko tlo pretapa travu i zemlju, a strmi useci otkrivaju kamen. Slike tla i kamenog perona imaju glatko filtriranje pod kosim uglom; promena materijala ne menja reljef ni zaklone. [Materijali tla](../scenes/ostrelj/groundMaterial.js).
+- Drive to Split čuva svetli krečnjak, zelene ograđene pašnjake i blage tragove točkova. Hrastovo lišće dobija prigušen maslinast odziv u materijalu scene, pod usmerenim suncem i mekim svetlom neba; bliske senke se crtaju na računaru. Udaljeni planinski obris prelazi u boju izmaglice kod horizonta, da ga maglovito tlo ne odseče oštrom donjom ivicom. [Raslinje](../scenes/dalmatia/nature.js) · [Svetlo](../scenes/dalmatia/Main.js) · [Planine](../scenes/dalmatia/terrain.js).
+- Zimska Jablanica razdvaja tamniju vlažnu zemlju uz top, svetliju kamenu metu i hladniju daljinu. Postojeće slike zemlje, peska i kamenja pretapaju se u jednom crtanju, bez promene geometrije i prolaza. [Klisura Jablanice](../scenes/jablanica/Canyon.js).
 - Magla i domet pogleda postavljaju se zajedno kroz [vidljivost](../core3d/visibility.js): ista daljina skriva prizor i ograničava pogled boraca, pa niko ne puca iz magle; nebo ili pozadina dobijaju boju magle.
 - Sve ruine su uništene i spaljene u ratu, pa nose garež (vlasnik).
 - Karakteristične jugoslovenske kuće su [Oštećena prizemnica](../assets/models/building/ruins/single-floor-house/README.md) i [Porušena kamena kuća](../assets/models/building/ruins/readme.txt) (vlasnik).
 - Odvojeni modeli dele razmeru materijala u metrima, da se tekstura nastavlja preko delova; nagorelo je tamnije. [Priprema kuće](../scripts/build-drvar-props.py).
 - Tlo nije jedna ponovljena slika: prirodna trava se po nepravilnim mrljama pretapa u suvu travu i zemlju, u jednom crtanju, a slike tla se crtaju glatko i oštro pod kosim uglom (`LinearFilter`, `anisotropy`), vezane za metre. [Livada](../scenes/kraljevo/valley.js) · [Drum i kaldrma](../scenes/kraljevo/kraljevo.js)
 - Crne konture (`toon`) ima samo Avatar; parametar `outline` u adresi (`on`, `soft`, `off`) služi za poređenje.
+- Avatar zadržava nasumično rasute sive kocke, konture i tri postojeća izgleda igrača. Viša i odmaknuta kamera gleda unapred, tako da se bolje vide površine za doskok, a igrač ostaje u donjem delu kadra; postojeća slika tla ima glatko filtriranje. [Kadar](../scenes/avatar/Main.js).
+- Kraljevo već pri izboru tenka gleda niz prilaz od početne linije, sa svetlom postavljenim uz taj kadar; nakon izbora pogled preuzima kamera vozila. Obe slike i imena tenkova stoje zajedno, a na niskom pejzažnom ekranu izbor je pored uvodnog izveštaja. [Početni kadar](../scenes/kraljevo/Main.js) · [Izbor](../scenes/kraljevo/startScreen.js).
+- Bihać zadržava postojeće fasade, plakate i rekonstrukciju dvorane. Slabije toplo opšte svetlo čuva boju maltera, drveta i slika umesto presvetljenog zida; postojeća slika tla ima glatko filtriranje pod kosim uglom. Svi portreti i zastave dobijaju konačnu razmeru pre početka igre. [Svetlo](../scenes/bihac/Main.js) · [Dvorana](../scenes/bihac/hall.js).
 - Na kraju proveri kadar sa najviše terena i ponovljenih objekata; brzinu potvrđuje merenje u igri.
 
 ## UI ikonice
 
 Igre uzimaju ikonice samo preko [icons.js](../core/io/icons.js), iz koordinata [atlasa](../assets/images/ui/pixel-icons.webp), koji ima samo ikonice koje neka igra prikazuje. Svaka je nacrtana u punoj rezoluciji, sa jasnom siluetom i podebljanom konturom; uvećan stari crtež nije prihvatljiv. Posle izmene pokreni [draw.py](../assets/images/sources/ui-icons/draw.py); nov atlas dobija novu adresu, pa ga pregledač ne uzima iz keša.
+
+## Snimci ekrana igara
+
+- Posle značajne promene igre proveriti da li njeni snimci ekrana još predstavljaju trenutno stanje. Kada se promene art, scena, kamera, vidljiv interfejs ili sadržaj prikazane radnje, zastarele snimke zameniti u sklopu iste izmene. Ovo prati i Codex pri doradi arta i Claude pri izmenama igre.
+- Snimak za karticu na [naslovnoj stranici](../index.html) treba da pokazuje reprezentativan trenutak stvarnog igranja iz pogleda igrača. Koristiti završni art i aktuelni prikaz igre. Kadar iz kataloga ili posebno složena ilustracija nisu zamena za snimak igre.
+- Pri zameni proveriti sva mesta koja koriste sliku, pripremiti odgovarajuću veličinu i format i osvežiti putanju ili oznaku verzije gde je potrebno da pregledač ne prikazuje staru sliku iz keša. Pravljenje i pregled snimaka prate postojeće [dozvole za izvršne provere](DOCS.md#rad-agenata).
+- Provera aktuelnosti snimaka deo je završetka značajne izmene i final touch postupka. Već zastareli snimci vode se kao konkretan posao u [PLAN-u](PLAN.md), bez vođenja paralelnog spiska.
 
 ## Završetak posla
 
@@ -184,3 +201,4 @@ Igre uzimaju ikonice samo preko [icons.js](../core/io/icons.js), iz koordinata [
 4. Novo vozilo ili avion dobija stvarne podatke u [STATISTIKE](STATISTIKE.md) i [modelStatistics](../data/modelStatistics.json) i izvedene vrednosti igre u [modelPerformance](../core/gameplay/modelPerformance.js), da se modeli razlikuju i u igri.
 5. Proveri učitavanje, pokret, oba smera, pauzu, reset i završetak u katalogu i pogođenim nivoima, u granicama važeće dozvole za izvršne provere.
 6. Izvor i metapodatke sačuvaj uz resurs; vlasniku javi šta je provereno, a šta čeka njegov pregled.
+7. Posle značajne promene igre proveri i po potrebi zameni njene [snimke ekrana](#snimci-ekrana-igara).

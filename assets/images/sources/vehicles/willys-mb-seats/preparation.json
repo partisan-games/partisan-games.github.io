@@ -1,0 +1,15 @@
+{
+  "method": "UV-local colour change on six upholstery components, preserving original shading and all pixels outside their masks.",
+  "reference": "../willys-seat-leather/palette.png",
+  "leatherSrgb": [
+    110,
+    96,
+    72
+  ],
+  "selectedComponents": 6,
+  "selectedTriangles": 597,
+  "changedPixels": 16577,
+  "geometry": "Original compressed geometry payloads, UV coordinates, nodes, materials and indices are retained.",
+  "sourceSha256": "15c1a2f25a83dd18bc6ba319b0ccd1c3398644a13ae9a7cdce7c277c75dd43ce",
+  "outputSha256": "e6d356dd918ce6235c90305801341ac29c0fdcf17f813fcd6bdbf708fa70d34f"
+}

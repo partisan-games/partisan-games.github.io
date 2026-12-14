@@ -29,7 +29,7 @@ const text = texts.solta
 
 /** How many pixels a metre of the sea is drawn. */
 const pxPerMeter = 25
-/** How far before a stage's end, in pixels, its one fighter raid comes. */
+/** How far before the end of a stage with a raid, in pixels, its one fighter comes. */
 const airRaidBefore = 2500
 /** Seconds the game rests between two stages, telling the player one is done. */
 const stagePause = 2
@@ -37,14 +37,15 @@ const stagePause = 2
 /**
  * The stages, sailed in turn without a new coin: the name a stage is announced by, the coast painted along it, how
  * far the boat sails it, in pixels, the sides its islands lie on in turn when it has its own (-1 above, 1 below, 0
- * both), its fleet, which comes along the way, and whether it ends
+ * both), its fleet, which comes along the way, whether a fighter raids it near its end, and whether it ends
  * landing troops at a pier: out of the harbour of Vis by night, among rocky islands on both sides, the landing on
- * Šolta, and back across the channel.
+ * Šolta, and back across the channel. One vessel a stage, none leaving Vis and a fighter only on the way back, as the
+ * boat sinks under five machine-gun rounds (TZ-01).
  */
 export const stages = [
-  { name: 'Out of Vis harbour', coast: 'vis-luka', length: 20000, sides: [0, 1, 0, -1, 0], fleet: ['german-skiff', 'german-launch', 'vorpostenboot', 'rboot', 'german-patrol-vessel', 'sboat'] },
-  { name: 'Assault on Šolta', coast: 'solta', length: 9000, fleet: ['german-launch', 'german-skiff', 'mfp', 'german-patrol-vessel', 'sboat'], landing: true },
-  { name: 'Back to Vis', coast: 'vis-kanal', length: 8000, fleet: ['sboat', 'rboot', 'german-patrol-vessel', 'german-skiff', 'german-launch'] },
+  { name: 'Out of Vis harbour', coast: 'vis-luka', length: 20000, sides: [0, 1, 0, -1, 0], fleet: [] },
+  { name: 'Assault on Šolta', coast: 'solta', length: 9000, fleet: ['mfp'], landing: true },
+  { name: 'Back to Vis', coast: 'vis-kanal', length: 8000, fleet: ['sboat'], airRaid: true },
 ]
 
 export default class CamacScene extends Scene2D {
@@ -214,7 +215,7 @@ export default class CamacScene extends Scene2D {
       body.alive && this.onScreen(body) && (this.player.z - body.z) * body.side < 0)
     const toFinish = this.finishX - this.projection.point(this.player).x
     this.encounter.update({ allowSpawn: !underShoreFire && toFinish > 800 })
-    this.airRaids.update({ nearEnd: toFinish > 800 && toFinish < airRaidBefore })
+    this.airRaids.update({ nearEnd: stages[this.stage].airRaid && toFinish > 800 && toFinish < airRaidBefore })
     const wreck = this.encounter.boat
     const before = { player: { x: this.player.x, z: this.player.z }, wreck: wreck && { x: wreck.body.x, z: wreck.body.z } }
     const trails = [this.playerView, wreck?.view].filter(Boolean).map(view => ({ view, x: view.x, y: view.y }))

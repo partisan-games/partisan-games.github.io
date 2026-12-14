@@ -25,3 +25,15 @@ test('a helper among the children that draws nothing, as one keeping flashes, le
   renderer.drawObjects([view('boat', 0, [flashes]), view('water', 5), view('wake', 1)])
   assert.deepEqual(drawn, ['water', 'wake', 'boat', 'flash'])
 })
+
+test('a scaled world view receives its full logical size and camera offset', () => {
+  const ctx = { save() {}, restore() {}, translate() {} }
+  const renderer = new Renderer2D({ canvas: { width: 800, height: 600, getContext: () => ctx } })
+  Object.assign(renderer, { cameraX: 175, cameraY: 40 })
+  let seen
+  renderer.drawObjects([{ render: (context, camera) => {
+    seen = { context, camera }
+  } }],
+  { width: 1600, height: 1200 })
+  assert.deepEqual(seen, { context: ctx, camera: { x: 175, y: 40, width: 1600, height: 1200 } })
+})

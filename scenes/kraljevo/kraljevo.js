@@ -57,17 +57,22 @@ export const kraljevo = {
   trench: { z: 58, half: 38, gap: 4.5 },
   nests: [{ x: -16, z: 62 }, { x: 18, z: 62 }],
   bunker: { x: -30, z: 72 },
-  // the two German guns behind the trench, either side of the road, which fire at the tank (owner, 2026-11-28)
-  guns: [{ x: 8, z: 76 }, { x: -8, z: 76 }],
+  // the two German guns behind the trench, either side of the road, which fire at the tank (owner, 2026-11-28), every
+  // `interval` seconds, half as often as a gun elsewhere: the bot lost every game to them (owner, 2026-12-14)
+  guns: [{ x: 8, z: 76 }, { x: -8, z: 76 }], gunInterval: 12,
   // the two tanks the Germans send down the road against the attack, `after` seconds of the game, each along its `path`
   // of a lane of the road and stopping where it ends: the siege records two German tanks at the Ružić hill on 21
   // October, without their type, and the Germans used captured French ones in Serbia, so each is a Renault R35 of the
   // pool in German Dunkelgrau; their number is history, their times, lanes and stops are chosen for play
   // ([history](README.md#kraljevo-oktobar-1941))
   panzers: { kind: 'renault-r35', entries: [
-    { after: 20, path: [{ x: -2, z: 104 }, { x: -2, z: 68 }] },
-    { after: 40, path: [{ x: 2, z: 104 }, { x: 2, z: 74 }] },
+    { after: 90, path: [{ x: -2, z: 104 }, { x: -2, z: 68 }] },
+    { after: 120, path: [{ x: 2, z: 104 }, { x: 2, z: 74 }] },
   ] },
+  // the tank the player did not choose goes into the attack beside the tank: the final attack had a platoon of two captured tanks, a
+  // Hotchkiss and a Renault ([history](README.md#kraljevo-oktobar-1941)); it sets out from before the camp on the left
+  // of the road and stops short of the wire, its lane and stop chosen for play
+  ally: { path: [{ x: -3, z: -30 }, { x: -3, z: 40 }] },
   // a stick grenade that bursts within `tank` metres of the tank's middle takes its damage, a fifth of a light tank,
   // and kills a man within `men` metres of it, German or insurgent
   grenade: { tank: 3, damage: hits.grenade.damage, men: 3 },

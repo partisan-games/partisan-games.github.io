@@ -7,6 +7,15 @@
     280
   ],
   "alpha": "binary",
+  "attempts": [
+    {
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen (built-in)",
+      "status": "input moderation rejected (violence); no generated image",
+      "requestId": "b046901c-fece-4920-bc93-2cc8e3a0eeec",
+      "prompt": "Edit the LEFT HAND AND WRIST only in this transparent pixel-art game sprite of an MP 40. Replace the current loose touching pose with a visibly CLOSED, CLENCHED grasp around the SAME existing vertical magazine socket. The hand should be a compact fist surrounding the socket: palm and web between thumb and index are pressed firmly against its near-left corner, the thumb is sharply FLEXED at both joints and wraps across the near face, and the four fingers curl tightly around the far side. Show the thumb pointing across and slightly downward, with a clear angular bend and a foreshortened nail, rather than lying straight up the metal. Add natural compressed skin at the thumb web, flexed tendon shapes and a neutral wrist aligned with the forearm. The near side faces the camera and visibly shows one bent thumb and its broad base; far fingers are behind the metal, with at most narrow fingertip edges around the far corner. The pressure and enclosure of the grasp must read clearly at 576x280. Keep the magazine socket exactly where it already is, its single straight magazine extending below the fist, and the narrow barrel and rest of the weapon exactly as supplied. Keep the female hand proportions, sun-browned forearm and beige rolled shirt sleeve. Same frame, silhouette of the weapon, lighting and detailed crisp pixel-art style. Genuine transparent background, clean edges, no new objects or extra vertical handles."
+    }
+  ],
   "anchorUnits": "pixels from top left; visually measured on exported files",
   "anchors": {
     "rifle": {
@@ -52,15 +61,41 @@
     "assets/images/sources/weapons/rajlovac-fps/partizanka-mp40-initial.png": "9823336de57f8bc36781edc20c144cd7066b85ae035e5f5b0e4719274b295ee7",
     "assets/images/sources/weapons/rajlovac-fps/partizanka-mp40-extra-grip.png": "9292691289145a63aadd3ce973d960b10c6b2dc193f86b0595cba4b0977d2ba3",
     "assets/images/sources/weapons/rajlovac-fps/partizanka-mp40-weapon-reference.png": "d6161e427f1307d50d00478467d364d5bf92ee14d9f36420f10c3c4d13f8a15b",
-    "assets/images/sources/weapons/rajlovac-fps/partizanka-mp40-generated.png": "d3bf668e9f9dedfc51d07229358043a272fc353620fe00adf4326aefabe81833",
+    "assets/images/sources/weapons/rajlovac-fps/partizanka-mp40-loose-grip.png": "d3bf668e9f9dedfc51d07229358043a272fc353620fe00adf4326aefabe81833",
+    "assets/images/sources/weapons/rajlovac-fps/partizanka-mp40-firm-grip-reference.png": "60385a533a5af2639db8034fb9da9691955b7dff2f76a4d5306aa0d23beda21c",
+    "assets/images/sources/weapons/rajlovac-fps/partizanka-mp40-generated.png": "5099337b0deaccf692f2db8c2b3e59d71e589a1dbf920c931fd5f3830b53ab56",
     "assets/images/sources/weapons/rajlovac-fps/partizanka-rifle-generated.png": "d6012b06d188053de6024716e32c16ed86a40c4287dc6046b21c0704759d6e08",
     "assets/images/game-ready/rajlovac-fps/partizanka-bren.webp": "fafae59575ca7f8e6582db17c24e62d5ebc15cbe4e7eb61d229e0bff6210049e",
-    "assets/images/game-ready/rajlovac-fps/partizanka-mp40.webp": "243e39955746a26e9c35fa4274472e386a21052972986800b774291f7739160b",
+    "assets/images/game-ready/rajlovac-fps/partizanka-mp40.webp": "c19ba6c8e8a3ce553ca2c37680b75c66cfe117f2549a16d4470fb8fc1b0ef138",
     "assets/images/game-ready/rajlovac-fps/partizanka-rifle.webp": "12b8768f8b73258e63bf4dcb5bc91a2e92d0ba410c8f22e7f8d1b61d66d52f86"
   },
   "generations": [
     {
       "output": "partizanka-mp40-generated.png",
+      "references": [
+        "assets/images/sources/weapons/rajlovac-fps/partizanka-mp40-firm-grip-reference.png",
+        "assets/images/sources/weapons/rajlovac-fps/partizanka-mp40-loose-grip.png"
+      ],
+      "prompt": "Create the adult female Partisan counterpart of image 1, a transparent pixel-art game sprite holding an MP 40. Retain image 1's tightly closed left hand: the bent thumb wraps across the near face toward the camera, and the fingers curl firmly around the far side. Give the wrist and hand modestly slimmer proportions. Use image 2 solely as a clothing reference for the beige rolled civilian shirt sleeve and bare sun-browned forearm. Preserve the weapon, grip position, perspective, lighting, frame and transparent background from image 1.",
+      "review": {
+        "previousProblem": "Leva šaka labavo dodiruje hvat. Palac je ispružen, a šaka deluje otvoreno.",
+        "visualInspection": "Izvor i izvoz 576 × 280 pregledani. Palac savijen preko bliže strane hvata, dlan i koren palca pritisnuti uz metal. Prsti savijeni oko suprotne strane.",
+        "ownerFeedback": {
+          "date": "2026-12-14",
+          "message": "BOLJE je, zapamti pouke"
+        },
+        "lessons": [
+          "Oblik MP 40 proveravati prema stvarnom primerku. Izložena cev, kućište i jedan prav okvir moraju ostati prepoznatljivi kroz dorade.",
+          "U ovom uglu leva šaka ima palac na strani kamere, a ostala četiri prsta obuhvataju suprotnu stranu gornjeg dela okvira i njegovog ležišta.",
+          "Čvrst hvat se čita kroz zatvorenu šaku, savijen palac i pritisak dlana i korena palca na predmet, uz prirodan spoj sa zglobom.",
+          "Muški i ženski kadar dele oblik oružja i logiku hvata. Odeću i proporcije šake prilagoditi uz isti položaj.",
+          "Pregledati anatomiju uvećano i stisak u završnoj veličini 576 × 280."
+        ],
+        "gamePreview": "Prikaz u igri nije pokretan."
+      }
+    },
+    {
+      "output": "partizanka-mp40-loose-grip.png",
       "references": [
         "assets/images/sources/weapons/rajlovac-fps/partizanka-mp40-weapon-reference.png",
         "assets/images/sources/weapons/rajlovac-fps/partizanka-mp40-extra-grip.png"

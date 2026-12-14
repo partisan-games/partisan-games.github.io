@@ -93,5 +93,5 @@ export const artillery = [
 ]
 
 export const aircraft = [{
-  id: 'spitfire-partisan-side', name: 'Spitfire Mk Vc', pxPerMeter, block: potezModule, create: spitfire,
+  id: 'spitfire-partisan-side', name: 'Supermarine Spitfire Mk Vc', pxPerMeter, block: potezModule, create: spitfire,
 }]

@@ -1,0 +1,87 @@
+{
+  "operation": "Owner-requested removal of the folded side radio antenna and its mounting assembly from every AB 41 look.",
+  "tool": "scripts/glb-without-pieces.py",
+  "command": "python -B scripts/glb-without-pieces.py decoded-copy.glb 38,84,57:189,89,62",
+  "worldBox": {
+    "low": [
+      38,
+      84,
+      57
+    ],
+    "high": [
+      189,
+      89,
+      62
+    ]
+  },
+  "removedTriangles": 578,
+  "removedComponents": [
+    {
+      "mesh": 11,
+      "triangles": 70
+    },
+    {
+      "mesh": 11,
+      "triangles": 31
+    },
+    {
+      "mesh": 50,
+      "triangles": 360
+    },
+    {
+      "mesh": 97,
+      "triangles": 46
+    },
+    {
+      "mesh": 97,
+      "triangles": 48
+    },
+    {
+      "mesh": 97,
+      "triangles": 22
+    },
+    {
+      "mesh": 98,
+      "triangles": 1
+    }
+  ],
+  "previousFiles": [
+    {
+      "file": "model.glb",
+      "sha256": "77047de80c821dc0c0238fd31ab0253126171f152ae16dec7cfc2bb208bf914a"
+    },
+    {
+      "file": "german-dunkelgrau.glb",
+      "sha256": "6f6e7ca6315302e1ccb3f466f7ab4d5bd7d750aac7f303070c1b259769a5b12c"
+    },
+    {
+      "file": "german-dunkelgrau-retopo.glb",
+      "sha256": "b81ac65da554b35e540ca03a0a007e1a67e68aed2a6bbc73d0ead4ad1c44cfd3"
+    }
+  ],
+  "preCompressionVerification": "Every surviving triangle, including all corner attribute bytes, is present unchanged in the source. Nodes and materials identical. No whole mesh or material removed.",
+  "regeneration": [
+    "The former inputs and their hashes record the geometry operation before consolidation.",
+    "The sole accepted runtime model is german-dunkelgrau-retopo.glb. Refresh its painted textures with assets/images/sources/vehicles/ab-41-dunkelgrau/prepare.py, which preserves the accepted geometry."
+  ],
+  "catalogVerification": {
+    "result": "no problems",
+    "screenshots": [
+      "test-results/probe/ab41-without-antenna.png",
+      "test-results/probe/ab41-original-without-antenna.png",
+      "test-results/probe/ab41-retopo-without-antenna.png",
+      "test-results/probe/ab41-without-antenna-side.png"
+    ]
+  },
+  "variants": [
+    {
+      "file": "german-dunkelgrau-retopo.glb",
+      "triangles": 11213,
+      "bytes": 374264,
+      "sha256": "8c409f918d3ddd6303359ae4118e95495e1354635f41bfa2542ae8347df5df1f",
+      "antennaComponentsRemaining": 0,
+      "unchangedImagePayloads": 97
+    }
+  ],
+  "selection": "Owner requested removal of all runtime variants except the light model."
+}
