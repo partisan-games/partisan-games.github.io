@@ -85,6 +85,7 @@ export const texts = {
   rajlovac: {
     report: 'Near Sarajevo, August 1943\n\nThe German planes that sow death among our fighters are stationed at Rajlovac Airfield.\n\nEnter the airfield and destroy all enemy aircraft.',
     intro: 'Destroy all enemy aircraft.',
+    fighter: { legend: 'Fighter', male: 'Male', female: 'Female' },
     victory: 'All enemy planes were destroyed.',
     withdraw: 'Withdraw to the maize by the road!',
     aircraftLeft: 'Aircraft left',

@@ -6,8 +6,8 @@ axis the wheel rolls about, in glTF coordinates and signed so that a positive an
 a steered axle hangs from a node `steer-<axle>-<side>` at the same place, which a game turns about its own up axis.
 
 The wheels are chosen by `nodes` (each named node is one wheel), by `material` (the large connected pieces of that material
-that rest on the ground, grouped by where their middles lie; with `caps`, small pieces of other materials lying within a
-tyre, as its hub cap, join it) or by `at` (a locomotive's, whose wheels touch each other and so are not pieces of their
+that rest on the ground, grouped by where their middles lie; its small pieces lying within a tyre, as its hub cap, join
+it, and so, with `caps`, do those of other materials) or by `at` (a locomotive's, whose wheels touch each other and so are not pieces of their
 own: the faces lying wholly in the disc of the `radius` (or of `reach`, taking a face by its middle, with the disc's middle at `centre` over the ground) about each position `at`, along the vehicle's front, with the
 tyres standing on the ground, and across it between the two distances of `across` from the middle; the middle of
 the wheel is exact then, and its radius is `radius`). A coupling rod, a piece that reaches from one axle to another of
@@ -190,8 +190,8 @@ def discs(spec):
 
 
 def candidates(spec):
-    """The tyre pieces as `(object, faces, low, high)`, in world coordinates, and the small pieces of other materials that
-    may be hub caps, if the model says so with `caps`."""
+    """The tyre pieces as `(object, faces, low, high)`, in world coordinates, and the small pieces that may be hub caps:
+    those of the tyre material and, if the model says so with `caps`, those of other materials."""
     if 'at' in spec:
         return discs(spec), []
     found, caps = [], []
@@ -211,10 +211,15 @@ def candidates(spec):
         # a tyre material also covers small pieces and a spare tyre: the wheels are the large pieces that rest on the ground
         tall = max(piece[3].z - piece[2].z for piece in found)
         ground = min(piece[2].z for piece in found if piece[3].z - piece[2].z > tall / 2)
-        found = [piece for piece in found if piece[3].z - piece[2].z > tall / 2 and piece[2].z < ground + tall / 8]
+        wheels = [piece for piece in found if piece[3].z - piece[2].z > tall / 2 and piece[2].z < ground + tall / 8]
+        # the small pieces of the tyre material are hub caps where they lie within a tyre
+        own_caps = [piece for piece in found if piece not in wheels and len(piece[1]) <= spec.get('cap_faces', CAP_FACES)]
+        found = wheels
+    else:
+        own_caps = []
     if not found:
         sys.exit('no wheel pieces found')
-    return found, caps if spec.get('caps') else []
+    return found, own_caps + (caps if spec.get('caps') else [])
 
 
 def group(found, caps, front, up, middle):

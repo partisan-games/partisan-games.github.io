@@ -40,6 +40,7 @@ import Barricade, { models as barricadeModels } from '/core3d/actor/buildings/Ba
 import MouseLook from '/core3d/actor/characters/MouseLook.js'
 import TouchLook from '/core3d/actor/characters/TouchLook.js'
 import FirstPersonView from '/core3d/actor/characters/FirstPersonView.js'
+import { heldWeapons } from '/core3d/actor/FPSRenderer.js'
 import BuildingModel from '/core3d/actor/buildings/BuildingModel.js'
 import { rurals } from '/core3d/actor/buildings/Rural.js'
 import Airfield, { airfieldThings } from '/core3d/actor/buildings/Airfield.js'
@@ -59,6 +60,7 @@ import { wearMarkings } from '/core3d/markings.js'
 import fpsControlChoice from '/scenes/fpsControlChoice.js'
 import { fpsTouchButtons } from '/scenes/fpsTouchButtons.js'
 import seesAtEyeHeight from './seesAtEyeHeight.js'
+import fighterStartScreen, { fighters } from './startScreen.js'
 
 const text = texts.rajlovac
 
@@ -235,12 +237,19 @@ export default class FpsAirportScene extends Scene3D {
       usePointerLock: true,
       canvasBackground: skyGradients.night,
       controlKeys: { ...fpsControls, [keys.crouch.label]: uiTexts.controls.sneak, [keys.special.label]: uiTexts.controls.grenade },
-      intro: text.intro,
       reportText: text.report,
       controlModeChoice: fpsControlChoice(),
+      customStartScreen: classes => fighterStartScreen(classes, { intro: text.intro, startText: this.ui.startButtonText,
+        controlModeChoice: this.controlModeChoice, chosen: this.fighter }),
     })
+    /** Whose hands and weapon the first-person view shows, as chosen on the start screen (owner). */
+    this.fighter = fighters[0]
     this.siren = { sounds: [new Sound('air-raid-siren.mp3', { profile: 'ambience' })] }
     this.audioChildren.push(this.siren)
+  }
+
+  handleClick(e) {
+    if (this.ui.screen === 'start' && e.target.name === 'fighter') this.fighter = e.target.value
   }
 
   async init() {
@@ -278,7 +287,8 @@ export default class FpsAirportScene extends Scene3D {
     this.controllers.push(new CharacterKeys(this.player, this.playerInput), new MouseLook(this.player), this.touchLook)
     const playerModel = new CharacterModel(this.player, { mesh: createPlayerBox({ visible: false }), attackSound: mp40.attackSound })
     this.audioPlayer = () => playerModel
-    this.add(this.player, playerModel, new FirstPersonView(this.player, { camera: this.camera }))
+    this.add(this.player, playerModel, new FirstPersonView(this.player, { camera: this.camera,
+      weaponSrc: () => `${assets.images}${heldWeapons[this.fighter].mp40}` }))
     this.molotovs = molotovCount
     this.exitOpen = false
     this.alarmed = false

@@ -6,7 +6,7 @@ Trajni spisak otvorenih poslova i ideja, bez istorije: urađena stavka se briše
 
 | # | ID | Posao | Ko | Status |
 |---|---|---|---|---|
-| 1 | [AR-50](#ar-50) | Novi art: slike igrača u prvom licu sa automatom i puškomitraljezom, nova tekstura Sd.Kfz. 222 | Codex | 📋 TODO |
+| 1 | [AR-50](#ar-50) | Detalji točkova Dunkelgrau Sd.Kfz. 222 | Codex | 📋 TODO |
 | 2 | [TZ-01](#tz-01) | Merenje i korekcija težine svih igara botom, bez pregledača; odloženo | Claude | 📋 TODO |
 
 **Razrađivanje igara**
@@ -23,8 +23,7 @@ Redosled: prvo ono od čega drugo zavisi ili što menja iste fajlove, da se svak
 <a id="ar-50"></a>
 ### AR-50 · Novi art
 
-- [ ] Codex: slike igrača u prvom licu sa automatom (MP 40) i sa puškomitraljezom, po uzoru na sadašnju sliku sa puškom [savo.png](../assets/images/ui/savo.png), prvo za [Rajlovac](../scenes/rajlovac/Main.js); savo.png je crtao alat za slike koji Claude Code nema.
-- [ ] Codex: nova Dunkelgrau tekstura za [Sd.Kfz. 222](../assets/models/vehicle/armored-car/sdkfz-222/README.md), po uzoru na [Panhard 178](../assets/models/vehicle/armored-car/panhard-178/README.md): slike trupa (`Body1Mtl`) i točkova (`Wheels1Mtl`, gazište levo i bokovi guma na krugu felne su gumeni) po rasporedu slika u [model.glb](../assets/models/vehicle/armored-car/sdkfz-222/model.glb), bez oznaka, jer su one dodaci. Pixel art i očišćena siva varijanta su odbačeni, pa je podrazumevan original; Claude novu ugrađuje kao izbor izgleda.
+- [ ] Codex: na slici točkova (`Wheels1Mtl`) [Dunkelgrau Sd.Kfz. 222](../assets/models/vehicle/armored-car/sdkfz-222/german-dunkelgrau.glb) dodati sitne detalje na bok gume i felnu, na primer natpis na gumi, zavrtnje i ogrebotine na felni. Sada je bok gume ravna crna, a felna ravan sivi prsten, pa se u vožnji okretanje točka vidi samo po kapici glavčine i deluje kao da točak klizi. Vrtnja je u kodu tačna, a na originalu se vidi po blatu i rđi. Detalji ne smeju biti kružno simetrični, jer se okretanje onda ne vidi. Raspored slike i UV ostaju isti.
 
 <a id="tz-01"></a>
 ### TZ-01 · Merenje težine nivoa botom
@@ -45,8 +44,7 @@ Zadatak: avantura u kojoj igrač po oslobođenom Bihaću traži gde se održava 
 
 Lanac likova, Tito i dvorana su u igri ([pravila](../scenes/bihac/README.md#pravila)).
 
-- [ ] Claude: tekstovi Bihaća u [texts.js](../scenes/texts.js) (izveštaj, uvod, replike, natpisi, parola u dvorani, pobeda) ostaju privremeno (vlasnik), do konačnih.
-- [ ] Codex: za zidove dvorane veliki portreti Staljina, Čerčila i Ruzvelta i zastave SSSR-a, Velike Britanije i SAD iz 1942, kako ih beleži Dedijer ([istorija](../scenes/bihac/README.md#bihać-novembar-1942)); Claude ih zatim kači u [hall.js](../scenes/bihac/hall.js).
+- [ ] Claude postavlja [tri portreta i tri zastave](../assets/images/game-ready/bihac-avnoj-hall/) na zidove u [hall.js](../scenes/bihac/hall.js), prema [opisu dvorane](../scenes/bihac/README.md#bihać-novembar-1942). Zadržati odnos stranica pojedinačnih slika i proveriti čitljivost iz ulaza u dvoranu.
 
 ## Ideje za kasnije
 

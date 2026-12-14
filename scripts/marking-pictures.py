@@ -8,6 +8,8 @@
 - star-and-bars: the star and bars of American aircraft from 1943, white edged in Insignia Blue;
 - serbian-tricolor: the Serbian tricolour of the insurgents of 1941, red, blue and white from the top, without arms;
 - number-421: a turret number in red edged in white, as on a Panzer III of 1941;
+- number-333: the turret number of the Panzer IV G in the pale yellow of its picture, without the outline that
+  parted it from the camouflage, lighter than the grey it now stands on;
 - chetnik-flag: the words and the skull and crossbones of the Chetniks' flag as painted on a tank, white, without the
   cloth, in a pixel font of its own.
 - unit-sign and wh-plate: the unit sign and the Wehrmacht number plate of the Sd.Kfz. 222, cut from its own picture
@@ -28,12 +30,15 @@ from PIL import Image
 OUT = Path(__file__).resolve().parents[1] / 'assets/images/markings'
 PIXELS = 32
 CLEAR, BLACK, WHITE, RED = (0, 0, 0, 0), (20, 20, 20, 255), (240, 238, 230, 255), (200, 20, 20, 255)
+# the turret number's colour, measured in its picture on the Panzer IV G
+YELLOW = (212, 194, 129, 255)
 # Insignia Blue (ANA 605) of American aircraft markings, an approximation
 BLUE = (35, 48, 85, 255)
 TRICOLOR_BLUE = (20, 60, 150, 255)
 # the digits, five pixels wide and seven high
 DIGITS = {'1': ['00100', '01100', '00100', '00100', '00100', '00100', '01110'],
           '2': ['01110', '10001', '00001', '00110', '01000', '10000', '11111'],
+          '3': ['11110', '00001', '00001', '01110', '00001', '00001', '11110'],
           '4': ['00010', '00110', '01010', '10010', '11111', '00010', '00010']}
 
 
@@ -210,20 +215,29 @@ def wh_plate():
     return plate.convert('RGBA')
 
 
-def number_421():
+def number(text):
+    """`text` in DIGITS, centred in a picture twice as wide as high."""
     grid = np.zeros((PIXELS, PIXELS * 2), int)
     scale = PIXELS // 10
-    digits = [np.kron(np.array([[int(c) for c in row] for row in DIGITS[d]]), np.ones((scale, scale), int)) for d in '421']
+    digits = [np.kron(np.array([[int(c) for c in row] for row in DIGITS[d]]), np.ones((scale, scale), int)) for d in text]
     width = sum(d.shape[1] for d in digits) + scale * 2
     x, top = (grid.shape[1] - width) // 2, (PIXELS - digits[0].shape[0]) // 2
     for digit in digits:
         grid[top:top + digit.shape[0], x:x + digit.shape[1]] |= digit
         x += digit.shape[1] + scale
-    red = grid == 1
+    return grid == 1
+
+
+def number_421():
+    red = number('421')
     return picture([CLEAR, WHITE, RED], np.where(red, 2, np.where(edged(red), 1, 0)))
+
+
+def number_333():
+    return picture([CLEAR, YELLOW], number('333').astype(int))
 
 
 if __name__ == '__main__':
     OUT.mkdir(exist_ok=True)
-    for draw in (cross, swastika, ndh, red_star, white_star, star_and_bars, number_421, serbian_tricolor, chetnik_flag, unit_sign, wh_plate):
+    for draw in (cross, swastika, ndh, red_star, white_star, star_and_bars, number_421, number_333, serbian_tricolor, chetnik_flag, unit_sign, wh_plate):
         draw().save(OUT / f"{draw.__name__.replace('_', '-')}.webp", lossless=True)

@@ -2,7 +2,9 @@
 looks (owner): each picture becomes one clean tone with only the drawing of its plates (rivets, hatches, panel lines),
 the fine detail of its lightness, without the grime and shade of the photo, and openings that are black in it stay
 darker. The tone is that of the Panhard's, RAL 7021 a little lighter from afar; a region of a picture can take
-another, as the tyres in the wheels' picture. Each picture gets PALETTE colours without dithering and is stored as
+another, as the tyres in the wheels' picture. A camouflage of patches of a few colours would leave their edges in
+the drawing, so its colours are first brought to one lightness. The tone is the material's colour: a dimming the
+model had over its picture goes. Each picture gets PALETTE colours without dithering and is stored as
 lossless WebP. The GLB is a copy of the model with only its pictures changed; its markings are add-ons.
 
 python -B scripts/glb-dunkelgrau-variant.py sdkfz-231
@@ -15,6 +17,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 from scipy import ndimage
+from scipy.cluster.vq import kmeans2
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('paint_vehicles', ROOT / 'scripts/paint-vehicles.py')
@@ -27,8 +30,8 @@ PALETTE = 48
 LOOK = 'Pixel art'
 # how much of the fine detail stays, its reach in pixels, and the lightness under which an opening darkens, to how dark
 DETAIL, REACH, DARK, DARKEST = .7, 3, (8, 35), .55
-# each model: its folder, and per material its tone and, for a part of its picture, its place and tone: a box
-# (u0, v0, u1, v1)
+# each model: its folder, and per material its tone, for a part of its picture its place and tone: a box
+# (u0, v0, u1, v1), and how many colours its camouflage has, if it has one
 SUBJECTS = {'sdkfz-231': ('vehicle/armored-car/sdkfz-231', {
     'bodybase.mtl.001': (DUNKELGRAU, []),
     'detail4all_wheels01.mtl.001': (DUNKELGRAU, []),
@@ -37,14 +40,29 @@ SUBJECTS = {'sdkfz-231': ('vehicle/armored-car/sdkfz-231', {
 }), 'panzer-ii-luchs': ('tank/panzer-ii-luchs', {
     # its tracks keep their steel
     f'panzer-ii-lynx-{part}': (DUNKELGRAU, []) for part in ('hull_0', 'extras_5', 'alpha-grids_6', 'wheels_1', 'turret_4')
+}), 'panzer-iv-ausf-g': ('tank/panzer-iv-ausf-g', {
+    # the hull, turret and wheels, and the plates of its turret number; its tracks keep their steel
+    'mat_0-149666c0.jpg': (DUNKELGRAU, [], 3), 'mat_11-14970aa0.jpg': (DUNKELGRAU, []),
 })}
 
 
-def redrawn(data, tone, parts):
+def evened(colours, count):
+    """The lightness of `colours`, each of the `count` colours of its camouflage brought to the lightness of all."""
+    lightness = colours @ pv.WEIGHTS
+    pixels = colours.reshape(-1, 3)
+    _, kinds = kmeans2(pixels, count, seed=1943, minit='++')
+    flat = lightness.reshape(-1)
+    for kind in range(count):
+        flat[kinds == kind] += flat.mean() - flat[kinds == kind].mean()
+    return flat.reshape(lightness.shape)
+
+
+def redrawn(data, tone, parts, camouflage=0):
     """The picture in `data` in one tone with only its fine detail, as lossless WebP."""
     picture = Image.open(io.BytesIO(data))
     alpha = picture.getchannel('A') if 'A' in picture.getbands() else None
-    lightness = np.asarray(picture.convert('RGB')).astype(float) @ pv.WEIGHTS
+    colours = np.asarray(picture.convert('RGB')).astype(float)
+    lightness = evened(colours, camouflage) if camouflage else colours @ pv.WEIGHTS
     calm = ndimage.median_filter(lightness, 3)
     detail = calm - ndimage.gaussian_filter(calm, REACH)
     shade = np.clip((ndimage.gaussian_filter(lightness, 2) - DARK[0]) / (DARK[1] - DARK[0]), DARKEST, 1)
@@ -71,6 +89,7 @@ def main(name):
             changes[view] = lambda data, spec=materials[material['name']]: redrawn(data, *spec)
             # the name the catalog's button gives the pictures (owner)
             material.setdefault('extras', {})['look'] = LOOK
+            material['pbrMetallicRoughness'].pop('baseColorFactor', None)
     pv.write_glb(ROOT / 'assets/models' / folder / 'german-dunkelgrau.glb', gltf, pv.with_pictures(gltf, binary, changes))
 
 

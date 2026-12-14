@@ -280,14 +280,6 @@
       "statistics": ["stug-iii"]
     },
     {
-      "name": "StuIG 33B",
-      "country": "Nemačka",
-      "whereWhen": "Nije bio na jugoslovenskom ratištu; model je u katalogu.",
-      "models": ["3d/tenkovi/stuig-33b"],
-      "statistics": ["stuig-33b"],
-      "outOfWar": true
-    },
-    {
       "name": "SU-76",
       "country": "SSSR",
       "armies": ["Sovjeti"],

@@ -2525,23 +2525,6 @@
     "source": "https://en.wikipedia.org/wiki/Sd.Kfz._8",
     "note": "Oklop od 14,5 mm je samo na motoru."
   },
-  "stuig-33b": {
-    "name": "StuIG 33B",
-    "description": "Nemačko jurišno oruđe sa teškim pešadijskim topom 150 mm; nije bilo u Jugoslaviji, nego kod Staljingrada i na Istočnom frontu.",
-    "group": "tank",
-    "massKg": 21000,
-    "speedKmh": 20,
-    "powerHp": 296,
-    "armorMm": [
-      80,
-      30
-    ],
-    "armament": "150 mm sIG 33/1, 7,92 mm MG 34",
-    "crew": "5",
-    "structure": "tank",
-    "source": "https://en.wikipedia.org/wiki/StuIG_33B",
-    "note": "Wikipedija daje oklop samo kao raspon 10–80 mm; najveći je na čelu, bočni je procenjen."
-  },
   "t-28": {
     "name": "T-28",
     "description": "Sovjetski srednji tenk sa tri kupole; nije bio u Jugoslaviji, nego u Poljskoj 1939, Zimskom ratu i na sovjetskom frontu.",

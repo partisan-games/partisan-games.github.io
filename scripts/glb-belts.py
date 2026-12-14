@@ -56,12 +56,12 @@ LINKS = {
 }
 # materials of the tracks where they are not `track`: pictures of tracks in models made elsewhere; or, where the tracks
 # are part of the hull's picture, the box they fill in the tank's frame and the model's units: how far to either side
-# (`across`) and how high (`up`); `level` makes the top run straight; `convex` takes the whole band, outlined round its
-# outside, for tracks that are only a band
+# (`across`), how high (`up`) and, where plates at the ends would widen the outline, how far along (`along`); `level`
+# makes the top run straight; `convex` takes the whole band, outlined round its outside, for tracks that are only a band
 TRACKS = {
     'panzer-III-lowpoly': {'across': (.7, 2), 'up': (-2, -.3)},
     'panzer-ii-lowpoly': {'across': (1.45, 9), 'up': (-1, 1.5)},
-    'panzer-iv-ausf-g': {'across': (.31, 9), 'up': (-1, .4)},
+    'panzer-iv-ausf-g': {'across': (.31, 9), 'up': (-1, .4), 'along': (-1.17, .93), 'level': True},
     'sherman-v': {'across': (.79, 9), 'up': (-1, .75)},
     'panzer-III-detailed': {'across': (1, 9), 'up': (-2, -.15)},
     'isu-122': {'across': (1.15, 9), 'up': (-2, .2)},
@@ -315,10 +315,11 @@ def traced(points, height, bins=48, level=False):
     return thinned(ring, CLOSE * height), stays
 
 
-def within(box, across, up):
-    """Whether a face this far to the side and this high is in a `box` of the tracks: ranges of across and up."""
+def within(box, across, up, along):
+    """Whether a face this far to the side, this high and this far along is in a `box` of the tracks."""
     return all(lo <= value <= hi for value, (lo, hi) in ((across, box.get('across', (0, math.inf))),
-                                                         (up, box.get('up', (-math.inf, math.inf)))))
+                                                         (up, box.get('up', (-math.inf, math.inf))),
+                                                         (along, box.get('along', (-math.inf, math.inf)))))
 
 
 def belts(entry, links, names):
@@ -349,7 +350,7 @@ def belts(entry, links, names):
         world = o.matrix_world
         for p in o.data.polygons:
             c = world @ p.center
-            if p.material_index in tracks and within(box, abs(c.dot(left) - middle), c.z):
+            if p.material_index in tracks and within(box, abs(c.dot(left) - middle), c.z, c.dot(ahead)):
                 faces.append((o, p, c.dot(ahead), c.z, c.dot(left) - middle))
     if not faces:
         sys.exit(f'no faces in the materials {names}')

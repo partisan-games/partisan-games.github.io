@@ -5,7 +5,7 @@ import { createPageElements } from './helpers/dom.js'
 import GameClock from '/core/runtime/GameClock.js'
 import ResourceScope from '/core/runtime/ResourceScope.js'
 
-let UI
+let UI, startScreen
 const fakeScene = { sceneUI: () => '' }
 
 /** A scene whose game time the test moves on: what a message waits on. */
@@ -16,7 +16,7 @@ function timedScene() {
 
 before(async() => {
   createPageElements()
-  UI = (await import('/ui/UI.js')).default
+  ;({ default: UI, startScreen } = await import('/ui/UI.js'))
 })
 
 test('start, pause and end screens never add a full screen button', () => {
@@ -40,6 +40,16 @@ test('the start screen on a computer points to the browser full screen, which Es
   ui.renderStartScreen()
   assert.match(document.querySelector('#start-screen .key-hint').textContent, /F11/)
   ui.end()
+})
+
+test('a game\'s own choices stand on the standard start screen, above its Start button', t => {
+  const ui = new UI(fakeScene, { customStartScreen: classes => startScreen(classes, { intro: 'Go', startText: 'Start',
+    choices: '<fieldset id="own"><input type="radio" name="own" value="a"></fieldset>' }) })
+  t.after(() => ui.end())
+  ui.renderStartScreen()
+  const own = document.querySelector('#start-screen #own')
+  assert.ok(own, 'the choice is shown')
+  assert.ok(own.compareDocumentPosition(document.querySelector('#start')) & Node.DOCUMENT_POSITION_FOLLOWING)
 })
 
 test('a supported game can offer mouse or screen controls on its start screen', t => {

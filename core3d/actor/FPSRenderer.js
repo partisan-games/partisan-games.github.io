@@ -1,11 +1,31 @@
 import { iconImages } from '/core/io/icons.js'
 import imageReady from '/core/io/imageReady.js'
 import { assets } from '/config.js'
+import male from '/assets/images/sources/weapons/rajlovac-fps/generation.json' with { type: 'json' }
+import female from '/assets/images/sources/weapons/rajlovac-fps/partizanka-generation.json' with { type: 'json' }
 
 const targetSrc = `${assets.images}${iconImages.sight}`
-// The front sight in the 576 × 280 held-rifle drawing, as fractions of its frame.
-const rifleSight = { x: 274 / 576, y: 16 / 280 }
-const rifleReceiver = { x: 430 / 576, y: 192 / 280 }
+const rajlovac = 'game-ready/rajlovac-fps/'
+
+/** The pictures of the weapon held in first person, of a partisan and of a partisan woman. */
+export const heldWeapons = {
+  male: { rifle: 'ui/savo.png', ...Object.fromEntries(Object.keys(male.anchors).map(gun => [gun, `${rajlovac}${gun}.webp`])) },
+  female: Object.fromEntries(Object.keys(female.anchors).map(gun => [gun, `${rajlovac}partizanka-${gun}.webp`])),
+}
+
+/**
+ * The front sight and a point on the receiver's axis of each picture, as fractions of its frame, as they were measured
+ * when it was drawn; the rifle's of the original drawing.
+ */
+const anchors = new Map([
+  [heldWeapons.male.rifle, { frontSight: [274, 16], receiverAxis: [430, 192] }, [576, 280]],
+  ...Object.entries(male.anchors).map(([gun, points]) => [heldWeapons.male[gun], points, male.canvas]),
+  ...Object.entries(female.anchors).map(([gun, points]) => [heldWeapons.female[gun], points, female.canvas]),
+].map(([picture, { frontSight, receiverAxis }, [width, height]]) => [`${assets.images}${picture}`, {
+  sight: { x: frontSight[0] / width, y: frontSight[1] / height },
+  receiver: { x: receiverAxis[0] / width, y: receiverAxis[1] / height },
+}]))
+const rifle = `${assets.images}${heldWeapons.male.rifle}`
 
 const style = `
   background-color: transparent;
@@ -19,7 +39,7 @@ const style = `
 let time = 0
 
 export default class FPSRenderer extends HTMLCanvasElement {
-  constructor({ weaponSrc = '/assets/images/ui/savo.png' } = {}) {
+  constructor({ weaponSrc = rifle } = {}) {
     super()
     this.width = window.innerWidth
     this.height = window.innerHeight
@@ -89,7 +109,8 @@ export default class FPSRenderer extends HTMLCanvasElement {
   }
 
   handleLoad(img, src, drawMethod, elapsedTime) {
-    if (img.complete && img.naturalWidth) this[drawMethod](elapsedTime)
+    // another picture asked for is loaded anew, not the last one drawn again
+    if (img.src?.endsWith(src) && img.complete && img.naturalWidth) this[drawMethod](elapsedTime)
     else {
       img.onload = () => this[drawMethod](elapsedTime)
       img.src = src
@@ -107,16 +128,19 @@ export default class FPSRenderer extends HTMLCanvasElement {
 
   drawWeaponOnLoad(elapsedTime = 1) {
     const { weaponImg: img, ctx, width, height } = this
-    const sightX = img.width * rifleSight.x, sightY = img.height * rifleSight.y
-    const axisX = img.width * (rifleReceiver.x - rifleSight.x)
-    const axisY = img.height * (rifleReceiver.y - rifleSight.y)
+    const { sight, receiver } = anchors.get(this.weaponSrc) ?? anchors.get(rifle)
+    const sightX = img.width * sight.x, sightY = img.height * sight.y
+    const axisX = img.width * (receiver.x - sight.x)
+    const axisY = img.height * (receiver.y - sight.y)
     // Leave the crosshair clear even during sway; geometric aim is the starting position.
     const clearance = (this.targetImg.height || 48) / 2 + 16
     const scale = (height / 2 - clearance + 10) / img.height
     const below = clearance + sightY * scale
     const shaking = this.moving ? 6 : 1
-    // Bring the front sight a quarter closer to the screen's centre for visual balance.
-    const sideways = below * axisX / axisY * .75
+    // Bring the front sight a quarter closer to the screen's centre for visual balance, the barrel still aimed within
+    // the crosshair, as a steep one on a tall screen would not be.
+    const aimed = below * axisX / axisY
+    const sideways = aimed - Math.sign(aimed) * Math.min(Math.abs(aimed) / 4, (this.targetImg.width || 48) / 2)
     const x = width / 2 + sideways - sightX * scale + Math.cos(elapsedTime * 2) * shaking
     const y = height / 2 + clearance + Math.sin(elapsedTime * 4) * shaking
     ctx.imageSmoothingEnabled = false

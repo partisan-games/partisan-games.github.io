@@ -48,10 +48,11 @@ export function markPaid(screen, left) {
   }
 }
 
-/** The window a game starts with: its one-sentence task and the Start button. */
-export const startScreen = ({ container, button }, { intro, startText, controlModeChoice }) => /* html */`
+/** The window a game starts with: its one-sentence task, the game's own `choices` if it has any, and the Start button. */
+export const startScreen = ({ container, button }, { intro, startText, controlModeChoice, choices = '' }) => /* html */`
   <div class="central-screen flex-column ${container}" id="start-screen">
     <p>${intro}</p>
+    ${choices}
     ${controlModeChoice ? /* html */`<fieldset class="mode-choice" aria-label="${controlModeChoice.legend}">
       <label><input type="radio" name="controlMode" value="mouse" ${controlModeChoice.default === 'mouse' ? 'checked' : ''}> ${controlModeChoice.mouse}</label>
       <label><input type="radio" name="controlMode" value="screen" ${controlModeChoice.default === 'screen' ? 'checked' : ''}> ${controlModeChoice.screen}</label>

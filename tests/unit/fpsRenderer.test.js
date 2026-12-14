@@ -1,6 +1,9 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { loadImages } from './helpers/images.js'
+import { iconImages } from '/core/io/icons.js'
+
+const sight = `/assets/images/${iconImages.sight}`
 
 test('first-person pictures finish loading before the view is ready to start', async t => {
   loadImages(t)
@@ -18,8 +21,35 @@ test('first-person pictures finish loading before the view is ready to start', a
   assert.ok(renderer.targetImg.naturalWidth > 0)
 })
 
-test('the rifle sits slightly inward from geometric aim, keeping the crosshair clear after resizing and while moving', async t => {
-  const { default: FPSRenderer } = await import('/core3d/actor/FPSRenderer.js')
+test('another weapon picture asked for is drawn once it loads, not the one drawn before', async t => {
+  loadImages(t)
+  const { default: FPSRenderer, heldWeapons } = await import('/core3d/actor/FPSRenderer.js')
+  const renderer = new FPSRenderer()
+  t.after(() => renderer.remove())
+  const drawn = []
+  Object.defineProperty(renderer, 'ctx', { value: { clearRect() {}, drawImage: image => drawn.push(image.src) } })
+  await renderer.imagesLoaded()
+  const woman = `/assets/images/${heldWeapons.female.mp40}`
+  renderer.weaponSrc = woman
+  renderer.render()
+  assert.ok(!drawn.some(src => src.endsWith('savo.png')), 'the old picture is not drawn in its place')
+  await new Promise(resolve => {
+    queueMicrotask(resolve)
+  })
+  drawn.length = 0
+  renderer.render()
+  assert.equal(drawn[0], woman)
+})
+
+test('each held weapon sits slightly inward from geometric aim, keeping the crosshair clear after resizing and while moving', async t => {
+  const { default: FPSRenderer, heldWeapons } = await import('/core3d/actor/FPSRenderer.js')
+  const { default: male } = await import('/assets/images/sources/weapons/rajlovac-fps/generation.json', { with: { type: 'json' } })
+  const { default: female } = await import('/assets/images/sources/weapons/rajlovac-fps/partizanka-generation.json', { with: { type: 'json' } })
+  // the points each picture was measured with: the original rifle's, then those of the drawings made after it
+  const measured = [[heldWeapons.male.rifle, { frontSight: [274, 16], receiverAxis: [430, 192] }],
+    ...Object.entries(male.anchors).map(([gun, points]) => [heldWeapons.male[gun], points]),
+    ...Object.entries(female.anchors).map(([gun, points]) => [heldWeapons.female[gun], points])]
+  assert.equal(measured.length, 6)
   const dimensions = ['innerWidth', 'innerHeight'].map(key => [key, Object.getOwnPropertyDescriptor(window, key)])
   const renderer = new FPSRenderer()
   t.after(() => {
@@ -31,15 +61,16 @@ test('the rifle sits slightly inward from geometric aim, keeping the crosshair c
   const drawn = []
   const ctx = { clearRect() {}, drawImage: (...args) => drawn.push(args) }
   Object.defineProperty(renderer, 'ctx', { value: ctx })
-  renderer.weaponImg = { complete: true, naturalWidth: 576, width: 576, height: 280 }
-  renderer.targetImg = { complete: true, naturalWidth: 48, width: 48, height: 48 }
+  renderer.targetImg = { src: sight, complete: true, naturalWidth: 48, width: 48, height: 48 }
 
-  for (const [width, height] of [[1536, 704], [640, 360], [390, 844], [3840, 2160]]) {
+  for (const [picture, { frontSight, receiverAxis }] of measured) for (const [width, height] of [[1536, 704], [640, 360], [390, 844], [3840, 2160]]) {
     Object.defineProperties(window, {
       innerWidth: { value: width, configurable: true },
       innerHeight: { value: height, configurable: true },
     })
     renderer.handleResize()
+    renderer.weaponSrc = `/assets/images/${picture}`
+    renderer.weaponImg = { src: renderer.weaponSrc, complete: true, naturalWidth: 576, width: 576, height: 280 }
     for (const moving of [false, true]) {
       renderer.moving = moving
       for (const time of [0, .41, Math.PI / 4, 2.3]) {
@@ -50,16 +81,17 @@ test('the rifle sits slightly inward from geometric aim, keeping the crosshair c
         const [, x, y, w, h] = gun
         const centreX = target[1] + renderer.targetImg.width / 2
         const centreY = target[2] + renderer.targetImg.height / 2
-        const front = { x: x + 274 * w / 576, y: y + 16 * h / 280 }
-        const receiver = { x: x + 430 * w / 576, y: y + 192 * h / 280 }
+        const front = { x: x + frontSight[0] * w / 576, y: y + frontSight[1] * h / 280 }
+        const receiver = { x: x + receiverAxis[0] * w / 576, y: y + receiverAxis[1] * h / 280 }
         const slope = (receiver.x - front.x) / (receiver.y - front.y)
         const aimedX = front.x + (centreY - front.y) * slope
-        const inwardShift = (front.y - centreY) * slope / 4
+        const quarter = (front.y - centreY) * slope / 4
+        const inwardShift = Math.sign(quarter) * Math.min(Math.abs(quarter), renderer.targetImg.width / 2)
         const tolerance = (moving ? 6 : 1) * (1 + Math.abs(slope)) + 1e-8
         assert.equal(gun[0], renderer.weaponImg)
         assert.ok(y > target[2] + renderer.targetImg.height, 'the whole weapon stays below the crosshair')
         assert.ok(Math.abs(aimedX - (centreX - inwardShift)) <= tolerance,
-          'the visual shift removes one quarter of the geometric sideways offset')
+          'the visual shift removes one quarter of the geometric sideways offset, at most half the crosshair')
         assert.ok(Math.abs(aimedX - centreX) <= renderer.targetImg.width / 2 + tolerance,
           'the barrel still points close to the crosshair')
         assert.ok(y + h >= height, 'cropped sleeve stays against the bottom, including when swaying')
@@ -76,7 +108,7 @@ test('the crosshair is centred on the screen, where the shots go, however long t
   t.after(() => renderer.remove())
   const drawn = []
   Object.defineProperty(renderer, 'ctx', { value: { clearRect() {}, drawImage: (img, x, y) => drawn.push([x, y]) } })
-  renderer.targetImg = { complete: true, naturalWidth: 32, width: 32, height: 32 }
+  renderer.targetImg = { src: sight, complete: true, naturalWidth: 32, width: 32, height: 32 }
 
   renderer.render(0)
   renderer.render(1.3)

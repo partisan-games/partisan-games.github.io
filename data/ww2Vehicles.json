@@ -349,7 +349,7 @@
     "kind": "mediumTank",
     "paint": "dunkelgrau",
     "shell": "shell75",
-    "file": "tank/panzer-iv-ausf-g/model.glb",
+    "file": "tank/panzer-iv-ausf-g/german-dunkelgrau.glb",
     "size": 2.93,
     "noseDeg": 90,
     "muzzle": [0.024, 1.966, -3.481]
@@ -515,7 +515,19 @@
     "file": "vehicle/armored-car/sdkfz-222/model.glb",
     "size": 2.17,
     "noseDeg": 90,
-    "muzzle": [-0.004, 1.922, -1.39]
+    "muzzle": [-0.004, 1.922, -1.39],
+    "looks": [
+      {
+        "id": "original",
+        "name": "Original"
+      },
+      {
+        "id": "dunkelgrau",
+        "name": "Dunkelgrau",
+        "file": "vehicle/armored-car/sdkfz-222/german-dunkelgrau.glb",
+        "size": 2.17
+      }
+    ]
   },
   "sdkfz-222-2": {
     "name": "Sd.Kfz. 222 (2)",
@@ -698,14 +710,6 @@
     "file": "vehicle/armored-car/sdkfz-8-flak-18/model.glb",
     "size": 2.77,
     "noseDeg": 0
-  },
-  "stuig-33b": {
-    "name": "StuIG 33B",
-    "kind": "mediumTank",
-    "paint": "dunkelgrau",
-    "file": "tank/stuig-33b/model.glb",
-    "size": 2.3,
-    "noseDeg": -90
   },
   "t-28": {
     "name": "T-28",

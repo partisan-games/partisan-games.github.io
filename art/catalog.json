@@ -4665,6 +4665,7 @@
       {
        "name": "panzer-iv-ausf-g",
        "files": [
+        ["german-dunkelgrau.glb",0.3],
         ["model.glb",0.2]
        ],
        "folders": []
@@ -4750,13 +4751,6 @@
        "name": "stug-iii-g",
        "files": [
         ["model.glb",0.2]
-       ],
-       "folders": []
-      },
-      {
-       "name": "stuig-33b",
-       "files": [
-        ["model.glb",0.3]
        ],
        "folders": []
       },
@@ -4988,6 +4982,7 @@
         {
          "name": "sdkfz-222",
          "files": [
+          ["german-dunkelgrau.glb",0.5],
           ["model.glb",0.4]
          ],
          "folders": [

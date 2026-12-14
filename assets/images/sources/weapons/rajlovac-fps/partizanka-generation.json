@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-14",
+  "tool": "image_gen.imagegen (built-in)",
+  "subject": "Neimenovana jugoslovenska partizanka. Civilna košulja sa zavrnutim rukavima po uzoru na fotografiju 4. proleterske brigade na Sutjesci, leto 1942. Bež boja je likovna rekonstrukcija.",
+  "canvas": [
+    576,
+    280
+  ],
+  "alpha": "binary",
+  "anchorUnits": "pixels from top left; visually measured on exported files",
+  "anchors": {
+    "rifle": {
+      "frontSight": [
+        278,
+        16
+      ],
+      "receiverAxis": [
+        431,
+        190
+      ]
+    },
+    "mp40": {
+      "frontSight": [
+        255,
+        24
+      ],
+      "receiverAxis": [
+        370,
+        140
+      ]
+    },
+    "bren": {
+      "frontSight": [
+        266,
+        9
+      ],
+      "receiverAxis": [
+        353,
+        133
+      ]
+    }
+  },
+  "preparation": "Run prepare(name) from the adjacent prepare.py with partizanka-rifle, partizanka-mp40 and partizanka-bren.",
+  "referenceSha256": {
+    "docs/references/ww2-yu/partizanke/partizanke-4-proleterske.jpg": "dd2b30452462933fc3bed8708436859b0f76205c69252d27a57c7d2b9b50378d",
+    "assets/images/ui/savo.png": "13346b1f716eb7e5c1fdc3f90670e38425a879e019648773c86738f3afccf64b",
+    "assets/images/sources/weapons/rajlovac-fps/mp40-initial-reference.webp": "86ac78f95be5e286043a6bdd9b3bdc4d4ed0104bd2086918c51088bd9559c5a4",
+    "assets/images/game-ready/rajlovac-fps/bren.webp": "e1ac6b70a377e579c24b75aca49e3dde9d9155f4e949159fa754939c816bead1"
+  },
+  "sha256": {
+    "assets/images/sources/weapons/rajlovac-fps/partizanka-bren-generated.png": "e643da53d573c7e9af7d745fef9faa70fe82e07f4c01b66b4ec82ca6f8804424",
+    "assets/images/sources/weapons/rajlovac-fps/partizanka-mp40-initial.png": "9823336de57f8bc36781edc20c144cd7066b85ae035e5f5b0e4719274b295ee7",
+    "assets/images/sources/weapons/rajlovac-fps/partizanka-mp40-extra-grip.png": "9292691289145a63aadd3ce973d960b10c6b2dc193f86b0595cba4b0977d2ba3",
+    "assets/images/sources/weapons/rajlovac-fps/partizanka-mp40-weapon-reference.png": "d6161e427f1307d50d00478467d364d5bf92ee14d9f36420f10c3c4d13f8a15b",
+    "assets/images/sources/weapons/rajlovac-fps/partizanka-mp40-generated.png": "d3bf668e9f9dedfc51d07229358043a272fc353620fe00adf4326aefabe81833",
+    "assets/images/sources/weapons/rajlovac-fps/partizanka-rifle-generated.png": "d6012b06d188053de6024716e32c16ed86a40c4287dc6046b21c0704759d6e08",
+    "assets/images/game-ready/rajlovac-fps/partizanka-bren.webp": "fafae59575ca7f8e6582db17c24e62d5ebc15cbe4e7eb61d229e0bff6210049e",
+    "assets/images/game-ready/rajlovac-fps/partizanka-mp40.webp": "243e39955746a26e9c35fa4274472e386a21052972986800b774291f7739160b",
+    "assets/images/game-ready/rajlovac-fps/partizanka-rifle.webp": "12b8768f8b73258e63bf4dcb5bc91a2e92d0ba410c8f22e7f8d1b61d66d52f86"
+  },
+  "generations": [
+    {
+      "output": "partizanka-mp40-generated.png",
+      "references": [
+        "assets/images/sources/weapons/rajlovac-fps/partizanka-mp40-weapon-reference.png",
+        "assets/images/sources/weapons/rajlovac-fps/partizanka-mp40-extra-grip.png"
+      ],
+      "prompt": "Edit image 1, the corrected transparent first-person pixel-art game asset of a Partisan holding an MP 40. Create the corresponding adult female Partisan version by redrawing only the visible hand, wrist, forearm and sleeve. Preserve the weapon's shape, perspective, narrow exposed barrel, single straight magazine, socket, sight position and placement from image 1. The LEFT hand must keep the same anatomical orientation: its thumb and thumb base face the viewer, while the four fingers curl around the far side of the upper magazine socket. Give the hand and wrist modestly slimmer natural proportions. Image 2 is a clothing reference only: use its faded stone-beige civilian work shirt sleeve rolled back in two loose folds and its exposed sun-browned forearm. Preserve the weapon and grip layout of image 1 throughout. The single straight magazine continues below the left hand, and the empty area under the barrel ahead of the hand stays transparent. Match the existing detailed pixel-art style, olive-brown skin shadows and restrained steel highlights. Same panoramic canvas around 2.06:1, with sleeve entering lower-left and rear cropped at the bottom. Genuine alpha transparency and clean edges.",
+      "review": {
+        "previousProblem": "Dodatna vertikalna drška ispred okvira na prethodnom ženskom kadru.",
+        "visualInspection": "Pregledani izvor i izvoz 576 × 280. Jedan prav okvir, palac leve šake na strani kamere, prsti na suprotnoj strani. Izložena cev i kućište prate ispravljeni muški kadar. Vlasnikovo vizuelno prihvatanje čeka.",
+        "gamePreview": "Prikaz u igri nije pokretan."
+      }
+    },
+    {
+      "output": "partizanka-mp40-extra-grip.png",
+      "references": [
+        "assets/images/sources/weapons/rajlovac-fps/partizanka-mp40-initial.png"
+      ],
+      "prompt": "Precisely edit the supplied first-person pixel-art game sprite on a transparent background. Repair the position of the visible left hand. The corrected hand is clearly LOWER, around the dark forward grip beneath the front of the weapon, immediately forward of the hanging straight magazine. Show fingers curled around that lower front grip, the top of the fist at roughly 54–60 percent of the full image height, with believable contact. The bare upper edge of the barrel assembly near the muzzle is fully visible, with no skin against it or above it. Remove the old hand and fingertips high against or peeking over the barrel. The visible wrist and stone-beige rolled civilian shirt cuff and slimmer bare forearm enter from the lower left at the same lower edge, naturally meeting the relocated hand. Keep the exact diagonally foreshortened weapon, front sight position, rear receiver, straight magazine, lower/right crop, and roughly 2.06:1 aspect ratio. The front grip should read as part of the same dark period game prop, with no rail or modern fittings. Same crisp pixel clusters and restrained palette. Empty area is genuine alpha transparency without red or yellow halos; no backdrop, text, UI or extra objects."
+    },
+    {
+      "output": "partizanka-rifle-generated.png",
+      "references": [
+        "assets/images/ui/savo.png",
+        "docs/references/ww2-yu/partizanke/partizanke-4-proleterske.jpg"
+      ],
+      "prompt": "Edit image 1, the actual transparent first-person pixel-art overlay for a WWII video game. Change only the visible clothing and the hands/forearms to depict an adult Yugoslav Partisan woman. Image 2 is period clothing reference only: use the rolled civilian work shirt cuff visible on the seated woman near the lower center, without depicting any person from the photo. In the sprite draw one faded warm stone-beige coarse cotton work-shirt sleeve (base midtone approximately #a79673), rolled back with two irregular folds short of the wrist, showing a short band of sun-browned bare forearm. Use a naturally narrower wrist and modestly slimmer fingers on the support hand, anatomically believable gripping the same surface. Keep calloused unadorned short fingernails, no jewelry, makeup, gloves or insignia. Keep the wooden-stock bolt-action rifle from image 1, its exact sight location, receiver angle, cropped edges, perspective and visual size. Keep the sleeve entering from the same lower-left point, preserve the pose, camera and negative space. Match the source's aspect ratio, around 2.06:1, edge-to-edge. Render as exactly the same style of detailed pixel clusters with crisp silhouettes and compact palette groups, light from upper left, cool charcoal steel. True alpha transparency outside the sprite, no fringes. No text, UI, environment, person other than the hands and arm, cutout shadow, outline, or extra objects."
+    },
+    {
+      "output": "partizanka-mp40-initial.png",
+      "references": [
+        "assets/images/sources/weapons/rajlovac-fps/mp40-initial-reference.webp",
+        "docs/references/ww2-yu/partizanke/partizanke-4-proleterske.jpg"
+      ],
+      "prompt": "Edit image 1, the actual transparent first-person pixel-art overlay for a WWII video game. Change only the visible clothing and the hands/forearms to depict an adult Yugoslav Partisan woman. Image 2 is period clothing reference only: use the rolled civilian work shirt cuff visible on the seated woman near the lower center, without depicting any person from the photo. In the sprite draw one faded warm stone-beige coarse cotton work-shirt sleeve (base midtone approximately #a79673), rolled back with two irregular folds short of the wrist, showing a short band of sun-browned bare forearm. Use a naturally narrower wrist and modestly slimmer fingers on the support hand, anatomically believable gripping the same surface. Keep calloused unadorned short fingernails, no jewelry, makeup, gloves or insignia. Keep the dark MP 40 submachine gun from image 1, its exact sight location, receiver angle, cropped edges, perspective and visual size. Keep the sleeve entering from the same lower-left point, preserve the pose, camera and negative space. Match the source's aspect ratio, around 2.06:1, edge-to-edge. Render as exactly the same style of detailed pixel clusters with crisp silhouettes and compact palette groups, light from upper left, cool charcoal steel. True alpha transparency outside the sprite, no fringes. No text, UI, environment, person other than the hands and arm, cutout shadow, outline, or extra objects."
+    },
+    {
+      "output": "partizanka-bren-generated.png",
+      "references": [
+        "assets/images/game-ready/rajlovac-fps/bren.webp",
+        "docs/references/ww2-yu/partizanke/partizanke-4-proleterske.jpg"
+      ],
+      "prompt": "Edit image 1, the actual transparent first-person pixel-art overlay for a WWII video game. Change only the visible clothing and the hands/forearms to depict an adult Yugoslav Partisan woman. Image 2 is period clothing reference only: use the rolled civilian work shirt cuff visible on the seated woman near the lower center, without depicting any person from the photo. In the sprite draw one faded warm stone-beige coarse cotton work-shirt sleeve (base midtone approximately #a79673), rolled back with two irregular folds short of the wrist, showing a short band of sun-browned bare forearm. Use a naturally narrower wrist and modestly slimmer fingers on the support hand, anatomically believable gripping the same surface. Keep calloused unadorned short fingernails, no jewelry, makeup, gloves or insignia. Keep the Bren light machine gun with its curved top magazine completely visible from image 1, its exact sight location, receiver angle, cropped edges, perspective and visual size. Keep the sleeve entering from the same lower-left point, preserve the pose, camera and negative space. Match the source's aspect ratio, around 2.06:1, edge-to-edge. Render as exactly the same style of detailed pixel clusters with crisp silhouettes and compact palette groups, light from upper left, cool charcoal steel. True alpha transparency outside the sprite, no fringes. No text, UI, environment, person other than the hands and arm, cutout shadow, outline, or extra objects."
+    }
+  ]
+}
