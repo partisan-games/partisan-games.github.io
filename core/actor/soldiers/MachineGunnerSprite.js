@@ -3,6 +3,7 @@ import BulletSprite from '/core/actor/projectiles/BulletSprite.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import art from './machineGunnerArt.js'
 import atlasFrame from '../atlasFrame.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 /**
  * How a machine gunner looks and sounds from above: lying behind his gun, which he turns where he aims about its
@@ -12,7 +13,7 @@ import atlasFrame from '../atlasFrame.js'
 export default class MachineGunnerSprite extends BodySprite {
   constructor(body, { projection, camera, roundArt = { scale: .4 } }) {
     super(body, art.src, { projection, camera, z: -1 })
-    this.shotSound = new Sound('rifle.mp3', { profile: 'rifle', spatial: { getPosition: () => this.position } })
+    this.shotSound = new Sound(gunSounds.rifle.shot, { profile: 'rifle', spatial: { getPosition: () => this.position } })
     this.sounds.push(this.shotSound)
     this.sinceShot = art.fireDuration
     this.shotsSeen = body.shotsFired

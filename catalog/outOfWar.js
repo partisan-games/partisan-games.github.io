@@ -1,8 +1,12 @@
-/**
- * The models of the pools with no part in the Second World War in Yugoslavia: the catalogue shows them, as it shows
- * every model we have made ready (owner), but they are not worked on further.
- */
-export const outOfWar = new Set(['tiger-i',
-  'sdkfz-234-puma', 'hs-129',
-  'wespe', 'sdkfz-7-2', 't-70',
-  'panzer-ii-luchs'])
+import tanks from '/data/theatre/tanks.json' with { type: 'json' }
+import armoredVehicles from '/data/theatre/armoredVehicles.json' with { type: 'json' }
+import aircraft from '/data/theatre/aircraft.json' with { type: 'json' }
+import { slug } from './catalog.js'
+
+const hidden = [...tanks.records, ...armoredVehicles.records, ...aircraft.records].filter(record => record.outOfWar)
+
+// An explicit model link takes precedence over statistics that several variants can share.
+const hiddenModels = new Set(hidden.flatMap(({ models, statistics = [] }) =>
+  models?.length ? models.map(address => address.split('/').at(-1)) : statistics))
+
+export const outOfWar = (id, name) => hiddenModels.has(id) || hiddenModels.has(slug(name))

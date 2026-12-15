@@ -1,6 +1,7 @@
 import BulletSprite from '/core/actor/projectiles/BulletSprite.js'
 import MuzzleFlash, { flashWidths } from '/core/actor/effects/MuzzleFlash.js'
 import Sound from '/core/io/audio/SoundSource.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 /** How far along the nose, in pixels of the picture, the flash points from its muzzle. */
 const ahead = 10
@@ -13,7 +14,7 @@ const ahead = 10
 export default class AircraftGun {
   constructor(sprite, { muzzle = null, facing = sprite.facing } = {}) {
     Object.assign(this, { sprite, muzzle, facing })
-    this.sound = new Sound('aircraft-gun.mp3', { profile: 'rifle', spatial: { getPosition: () => sprite.position } })
+    this.sound = new Sound(gunSounds.aircraftGun.shot, { profile: 'rifle', spatial: { getPosition: () => sprite.position } })
     sprite.sounds.push(this.sound)
     this.shotsSeen = sprite.body.shotsFired
     if (muzzle) {

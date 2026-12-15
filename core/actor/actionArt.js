@@ -1,4 +1,5 @@
 import { partisanMixed, italianField } from './uniforms.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 /** The existing Italian rifleman's rise and eight steps, registered to his combat atlas. */
 export const italianMovement = {
@@ -28,7 +29,7 @@ export const partisanMovement = {
   view: 'side',
   src: 'game-ready/vojnici/partizanski-strelac-standard.webp',
   width: 256, height: 224, gutter: 4, anchor: { x: 128, y: 196 },
-  standingPixels: 180, bounds: [28, -4, 228, 196], stride: 1, sound: 'rifle.mp3', soundVolume: .25,
+  standingPixels: 180, bounds: [28, -4, 228, 196], stride: 1, sound: gunSounds.rifle.shot, soundVolume: .25,
   parts: [partisanStanding],
   clips: {
     crouch: { row: 0, ms: [350, 350, 350, 350], loop: true },

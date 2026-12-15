@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import TrainSounds, { trainSounds } from '/scenes/ostrelj/TrainSounds.js'
+import TrainSounds, { trainSounds } from '/core3d/actor/derived/TrainSounds.js'
 
 const rail = 12
 /** The train's sounds, recording what it plays, file by file. */

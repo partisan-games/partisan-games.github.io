@@ -212,7 +212,6 @@ if __name__ == '__main__':
     if phase == 'maps':
         for part in ('body', 'running-gear', 'turret'):
             apply(f'tank/hotchkiss-h35/art-source/dunkelgrau-{part}.webp', resize_picture)
-        apply('tank/tiger-i/a80e4e1c-82ed-4e8f-9efc-2c3f907dbb71.webp', resize_picture)
         apply('vehicle/car/volkswagen-typ-82e/ColormapGloss1_baseColor.webp', resize_picture)
         apply('vehicle/armored-car/sdkfz-233/model.glb', sdkfz233)
     elif phase == 'br50':

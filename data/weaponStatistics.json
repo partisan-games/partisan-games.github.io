@@ -1,6 +1,7 @@
 {
   "kar98k": {
-    "name": "Karabiner 98",
+    "name": "Karabiner 98k",
+    "whereWhen": "Jugoslovensko ratište. Partizani su ih zaplenjivali od nemačkih jedinica.",
     "description": "Nemačka puška; partizani su je zaplenili od Nemaca.",
     "type": "Puška",
     "caliber": "7,92x57",
@@ -16,6 +17,7 @@
   },
   "mauserM24": {
     "name": "Mauser M24",
+    "whereWhen": "Kod Virovitice, 24. maj 1942. Puške M.24 u popisu plena partizanskog voda iz Bilogore ([Zbornik NOR, V/5, dok. 12](https://znaci.org/zb/4_5_5.pdf#page=33)).",
     "type": "Puška",
     "caliber": "8x57 IS",
     "rounds": "5",
@@ -30,6 +32,8 @@
   },
   "berthier": {
     "name": "Berthier",
+    "country": "Francuska",
+    "whereWhen": "Jugoslavija, od 1941. Partizani su je uzeli iz zaliha Kraljevske vojske.",
     "description": "Francuska puška iz zaliha srpske vojske iz Prvog svetskog rata; partizani su je uzeli iz magacina Kraljevske vojske posle sloma 1941.",
     "type": "Puška",
     "caliber": "8x50R",
@@ -39,7 +43,8 @@
     "note": "Nije u Oružju NOB, pa su kalibar i broj metaka sa Vikipedije."
   },
   "mosinNagant": {
-    "name": "Mosin-Nagant M1891/30",
+    "name": "Mosin–Nagant M1891/30",
+    "whereWhen": "Jugoslavija, 1944. Partizani su je dobili u sovjetskoj pomoći.",
     "description": "Sovjetska puška; partizani su je dobili sovjetskom pomoći 1944.",
     "type": "Puška",
     "caliber": "7,62x54R",
@@ -61,7 +66,8 @@
     "source": "https://en.wikipedia.org/wiki/Carcano"
   },
   "luger": {
-    "name": "Luger Parabellum P-08",
+    "whereWhen": "Jugoslovensko ratište. Partizani su ih zaplenjivali od nemačkih jedinica.",
+    "name": "Pistole 08 (Parabellum)",
     "description": "Nemački pištolj; partizani su ga zaplenili od Nemaca.",
     "type": "Pištolj",
     "caliber": "9x19",
@@ -79,6 +85,7 @@
     "note": "Brzina zrna je donja granica infoboksa (350–400)."
   },
   "nagant": {
+    "whereWhen": "Jugoslavija, u zalihama Kraljevske vojske iz kojih su se snabdevali partizani.",
     "name": "Nagant M1895",
     "description": "Ruski revolver, kakav je nosila i Kraljevska vojska; partizani su ga uzeli iz njenih zaliha.",
     "type": "Pištolj",
@@ -94,6 +101,7 @@
     "note": "Revolver iz projekta je neodređene marke; brojke su Nagana M1895, revolvera Kraljevske vojske i partizana. Praktična brzina je donja granica infoboksa (14–21)."
   },
   "mp40": {
+    "whereWhen": "Jugoslovensko ratište. Partizani su ih zaplenjivali od nemačkih jedinica.",
     "name": "MP 40",
     "description": "Nemački automat; partizani su ga zaplenili od Nemaca.",
     "type": "Automat",
@@ -128,6 +136,7 @@
   },
   "sten": {
     "name": "Sten Mk.II",
+    "whereWhen": "Jugoslavija, od 1943. Savezničke isporuke partizanima padobranima.",
     "description": "Britanski automat; partizanima su ga Saveznici bacali padobranima od 1943.",
     "type": "Automat",
     "caliber": "9x19",
@@ -192,6 +201,7 @@
     "source": "https://en.wikipedia.org/wiki/ZB_vz._26"
   },
   "bren": {
+    "whereWhen": "Jugoslavija, od 1943. Savezničke isporuke partizanima padobranima.",
     "name": "Bren Mk I",
     "description": "Britanski puškomitraljez; partizanima su ga Saveznici bacali padobranima od 1943.",
     "type": "Puškomitraljez",
@@ -228,6 +238,7 @@
     "source": "https://en.wikipedia.org/wiki/Breda_30"
   },
   "mg34": {
+    "whereWhen": "Jugoslovensko ratište. Partizani su ih zaplenjivali od nemačkih jedinica.",
     "name": "MG-34",
     "description": "Nemački mitraljez; partizani su ga zaplenili od Nemaca.",
     "type": "Univerzalni mitraljez",
@@ -245,6 +256,7 @@
     "note": "Infoboks u polju dometa navodi opseg nišana (200–2000 m), ne efikasan domet, pa domet nije prenet; igre uzimaju 1000 m sa dvonošca, kao puškomitraljez ZB vz.26 istog metka."
   },
   "mg42": {
+    "whereWhen": "Jugoslovensko ratište. Partizani su ih zaplenjivali od nemačkih jedinica.",
     "name": "MG-42",
     "description": "Nemački mitraljez; partizani su ga zaplenili od Nemaca.",
     "type": "Univerzalni mitraljez",

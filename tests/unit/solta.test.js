@@ -9,7 +9,7 @@ let Camac, stages, collideWithWreck, Boat, SBoat, GameClock, canvas2d
 before(async() => {
   createPageElements()
   ;({ default: Camac, stages } = await import('/scenes/solta/Main.js'))
-  ;({ default: collideWithWreck } = await import('/scenes/solta/wreckCollision.js'))
+  ;({ default: collideWithWreck } = await import('/core/gameplay/collideWithWreck.js'))
   ;({ default: Boat } = await import('/core/gameplay/bodies/boats/Boat.js'))
   ;({ default: SBoat } = await import('/core/gameplay/bodies/boats/SBoat.js'))
   ;({ default: GameClock } = await import('/core/runtime/GameClock.js'))

@@ -11,7 +11,7 @@ import Input from '/core/io/Input.js'
 import { inputLayouts } from '/core/io/inputLayouts.js'
 import { icons } from '/core/io/icons.js'
 import optionalEffect from '/core/io/optionalEffect.js'
-import Character from '/core/gameplay/bodies/characters/Character.js'
+import Character, { character, manSize } from '/core/gameplay/bodies/characters/Character.js'
 import Parachutist from '/core/gameplay/bodies/characters/Parachutist.js'
 import Transport from '/core/gameplay/bodies/aircraft/Transport.js'
 import Firearm, { firearmOf } from '/core/gameplay/Firearm.js'
@@ -25,7 +25,7 @@ import placeWarTraces, { models as warTraceModels } from './warTraces.js'
 import { openingPost, placeRuins, placeTrees, ridgeTrees, treeModels } from './scenery.js'
 import Streets from './Streets.js'
 import ReliefColumn, { columnDepth } from './ReliefColumn.js'
-import WeaponView from './WeaponView.js'
+import WeaponView from '/core3d/actor/WeaponView.js'
 import { keys } from '/core/io/keys.js'
 import Defender, { standingEye } from '/core/gameplay/controllers/Defender.js'
 import { yardCrouch } from './yardCover.js'
@@ -52,6 +52,7 @@ import { description as sovietPartisan } from '/core3d/actor/derived/ww2/SovietP
 import { description as resistanceFighter } from '/core3d/actor/derived/ww2/ResistanceFighter.js'
 import { description as partisanLowpoly } from '/core3d/actor/derived/ww2/PartisanLowpoly.js'
 import { facesOf, figureOf } from '/core3d/actor/looks/lookBook.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 /** The German rifleman in each of his faces of the look book, given in turn. */
 const riflemanDresses = facesOf('germanRifleman').map(({ dress }) => dress)
@@ -245,7 +246,7 @@ export default class DrvarScene extends Scene3D {
    * out of the `church` `Box3` and off his living comrades; the stronghold is surrounded, so he never leaves it.
    */
   placePlayer(church, trunks) {
-    const size = { length: .4, height: 1.78, width: .4 }
+    const size = { ...manSize }
     const inside = { x: yard.length / 2 - yard.wall.thickness / 2 - size.length / 2, z: yard.width / 2 - yard.wall.thickness / 2 - size.width / 2 }
     const isBlocked = (from, direction, distance) => {
       const x = from.x + direction.x * distance, z = from.z + direction.z * distance, margin = size.length / 2
@@ -268,7 +269,7 @@ export default class DrvarScene extends Scene3D {
     })
     this.session.scope.add(() => this.disposeScene(this.weaponView.overlay.scene))
     this.controllers.push(new WalkKeys(this.player, input), new MouseLook(this.player), this.touchLook, this.trigger)
-    const playerModel = new CharacterModel(this.player, { mesh: createPlayerBox({ visible: false }), attackSound: 'rifle.mp3' })
+    const playerModel = new CharacterModel(this.player, { mesh: createPlayerBox({ visible: false }), attackSound: gunSounds.rifle.shot })
     this.audioPlayer = () => playerModel
     this.add(this.player, playerModel, new FirstPersonView(this.player, { camera: this.camera, weaponSrc: null, behind: 0,
       readiness: () => this.trigger.firearm.readiness }))
@@ -293,7 +294,7 @@ export default class DrvarScene extends Scene3D {
     const { body, model } = makeCharacter(this.dressedAs(figure, look), { ...postAt(post, post.inset ?? comradeInset), yaw: post.yaw,
       walks: false, targets: this.targets, strikeHeight, reach, damage: [damage, damage], pitchRange: { min: -Math.PI / 6, max: Math.PI / 2.5 },
       groundAt, obstacleAt: this.obstacleAt, crouch: yardCrouch, crouched: true, gun: null })
-    if (gun.automatic) body.actions.attack = .21
+    if (gun.automatic) body.actions.attack = character.automaticSwing
     const defender = new Defender(body, { enemies: this.enemies, gun, sees: this.sees })
     this.controllers.push(defender)
     this.add(body, model)

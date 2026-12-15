@@ -1528,7 +1528,6 @@
         ["128mm.png",407,113],
         ["elefant-01.png",379,143],
         ["hummel-01.png",298,139],
-        ["jagdpanther-01.png",409,116],
         ["jagdpanzer.png",422,120],
         ["jagdpanzer38.png",277,96],
         ["jagdpanzer4.png",759,204],
@@ -4683,6 +4682,13 @@
        "folders": []
       },
       {
+       "name": "m13-40",
+       "files": [
+        ["model.glb",0.5]
+       ],
+       "folders": []
+      },
+      {
        "name": "m3a3-stuart-flak",
        "files": [
         ["model.glb",0.1]
@@ -4735,6 +4741,13 @@
        "name": "nimrod",
        "files": [
         ["model.glb",0.2]
+       ],
+       "folders": []
+      },
+      {
+       "name": "panzer-35t",
+       "files": [
+        ["model.glb",0.1]
        ],
        "folders": []
       },
@@ -4825,6 +4838,14 @@
        "folders": []
       },
       {
+       "name": "panzer-iv-h",
+       "files": [
+        ["german-dunkelgrau.glb",0.2],
+        ["model.glb",0.1]
+       ],
+       "folders": []
+      },
+      {
        "name": "renault-ft",
        "files": [
         ["model.glb",0.1],
@@ -4910,6 +4931,13 @@
        "folders": []
       },
       {
+       "name": "stug-iv",
+       "files": [
+        ["model.glb",0.4]
+       ],
+       "folders": []
+      },
+      {
        "name": "su-100",
        "files": [
         ["model.glb",0.2]
@@ -4960,13 +4988,6 @@
        "folders": []
       },
       {
-       "name": "tiger-i",
-       "files": [
-        ["model.fbx",0.1]
-       ],
-       "folders": []
-      },
-      {
        "name": "tk3",
        "files": [
         ["model.glb",0.1]
@@ -4975,13 +4996,6 @@
       },
       {
        "name": "toldi",
-       "files": [
-        ["model.glb",0.2]
-       ],
-       "folders": []
-      },
-      {
-       "name": "wespe",
        "files": [
         ["model.glb",0.2]
        ],
@@ -5217,6 +5231,21 @@
          "folders": []
         },
         {
+         "name": "sdkfz-251-applepie",
+         "files": [
+          ["german-dunkelgrau.glb",0.3],
+          ["model.glb",0.2]
+         ],
+         "folders": []
+        },
+        {
+         "name": "sdkfz-251-lowpoly",
+         "files": [
+          ["model.glb",0.1]
+         ],
+         "folders": []
+        },
+        {
          "name": "sdkfz-252",
          "files": [
           ["model.glb",0.2]
@@ -5349,6 +5378,33 @@
         ["model.glb",0.1]
        ],
        "folders": []
+      },
+      {
+       "name": "motorcycle",
+       "files": [],
+       "folders": [
+        {
+         "name": "zundapp-ks750",
+         "files": [
+          ["model.glb",0.1]
+         ],
+         "folders": []
+        },
+        {
+         "name": "zundapp-ks750-2",
+         "files": [
+          ["model.glb",0.2]
+         ],
+         "folders": []
+        },
+        {
+         "name": "zundapp-ks750-solo",
+         "files": [
+          ["model.glb",0.1]
+         ],
+         "folders": []
+        }
+       ]
       },
       {
        "name": "train",
@@ -5630,9 +5686,24 @@
          "folders": []
         },
         {
+         "name": "steyr-rso",
+         "files": [
+          ["german-dunkelgrau.glb",1.2],
+          ["model.glb",0.9]
+         ],
+         "folders": []
+        },
+        {
          "name": "zis-5",
          "files": [
           ["model.glb",0.2]
+         ],
+         "folders": []
+        },
+        {
+         "name": "zis-5-flatbed",
+         "files": [
+          ["model.glb",0.1]
          ],
          "folders": []
         }

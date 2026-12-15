@@ -3,6 +3,7 @@ import { vehicleTravel } from './vehicleTravel.js'
 import { hits, toughness } from '/core/gameplay/durability.js'
 import { paints } from './ww2/paints.js'
 import pool from '/data/ww2Vehicles.json' with { type: 'json' }
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 /**
  * A model as a game loads it, measured in three.js: `size` is the vehicle's real height in metres, or what its
@@ -25,7 +26,7 @@ export const vehicles = Object.fromEntries(Object.entries(pool).map(([id, { file
 const poolTravel = (mesh, body) => vehicleTravel(mesh, () => body)
 
 /** How fast each class drives, as the Hotchkiss and the Renault of the games do. */
-const speeds = { lightTank: 2, mediumTank: 2, heavyTank: 2, armoredCar: 3, car: 3, truck: 3 }
+const speeds = { lightTank: 2, mediumTank: 2, heavyTank: 2, armoredCar: 3, car: 3, truck: 3, motorcycle: 3 }
 
 /** How the vehicle `id` looks and fights: a body of its class, whose gun, if it has one, fires as its shot. */
 export function descriptionOf(id) {
@@ -34,7 +35,7 @@ export function descriptionOf(id) {
   const description = { model, animDict: {}, partMotion: tankCondition(poolTravel), deathPose: 'armor', body }
   if (!shell) return description
   const { damage } = hits[shell]
-  return { ...description, attackSound: 'cannon-shot.mp3', attackProfile: 'cannon', cannonFlash: { muzzle, muzzleNode: 'muzzle' },
+  return { ...description, attackSound: gunSounds.cannon.shot, attackProfile: 'cannon', cannonFlash: { muzzle, muzzleNode: 'muzzle' },
     body: { ...body, damage: [damage, damage], reach: 40, strikeHeight: muzzle[1], strikeAhead: -muzzle[2], actions: { attack: .8 } } }
 }
 

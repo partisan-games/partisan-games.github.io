@@ -11,6 +11,39 @@ const renderAll = () => partNames.map(name => {
   return root.innerHTML
 }).join('')
 
+test('encyclopedia tables show wartime context except for uniforms and insignia', () => {
+  for (const part of partNames) {
+    const root = { innerHTML: '' }
+    renderEncyclopedia(root, part)
+    const tables = [...root.innerHTML.matchAll(/<table>\s*<thead><tr>(.*?)<\/tr><\/thead>/g)]
+    assert.ok(tables.length, part)
+    for (const [, headings] of tables) {
+      assert.match(headings, /^<th>Model<\/th><th>Zemlja<\/th>/)
+      if (['uniforme', 'oznake'].includes(part)) assert.doesNotMatch(headings, /<th>Na ratištu<\/th>/)
+      else assert.match(headings, /<th>Na ratištu<\/th>$/)
+    }
+  }
+})
+
+test('truck rows show known provenance and distinguish uncertain identifications', () => {
+  const page = { innerHTML: '' }
+  renderEncyclopedia(page, 'vozila')
+  const rows = page.innerHTML.split('</tr>')
+  const chevrolet = rows.find(row => row.includes('Chevrolet G7107'))
+  assert.match(chevrolet, /<td>SAD<\/td>/)
+  assert.match(chevrolet, /Beogradska operacija, oktobar 1944/)
+  const spa = rows.find(row => row.includes('SPA CL39'))
+  assert.match(spa, /<td>Italija<\/td>/)
+  assert.match(spa, /Prozor, februar 1943\. Mogući tip/)
+})
+
+test('short wartime descriptions can also be clipped when the column is narrow', () => {
+  const root = { innerHTML: '' }
+  renderEncyclopedia(root, 'oklopna')
+  const row = root.innerHTML.split('</tr>').find(markup => markup.includes('title="Sd.Kfz. 254"'))
+  assert.match(row, /<td><span class="clip">April 1941\.[^<]+<\/span><\/td>$/)
+})
+
 test('encyclopedia tables hide notes while the JSON data retains them', async() => {
   const [models, weapons] = await Promise.all([
     import('/data/modelStatistics.json', { with: { type: 'json' } }),
@@ -125,4 +158,17 @@ test('an aircraft\'s bombs are taken out of its armament for their own column', 
   const page = { innerHTML: '' }
   renderEncyclopedia(page, 'avioni')
   assert.doesNotMatch(page.innerHTML, /Messerschmitt Bf 109 G-6: /)
+})
+
+test('every model the encyclopedia pictures has its saved small picture', async() => {
+  const { picturedModel } = await import('/pages/karakteristike.js')
+  const { default: thumbnails } = await import('/assets/images/thumbnails/thumbnails.json', { with: { type: 'json' } })
+  const { default: modelStatistics } = await import('/data/modelStatistics.json', { with: { type: 'json' } })
+  const json = async name => (await import(`/data/theatre/${name}.json`, { with: { type: 'json' } })).default
+  const tables = [...await Promise.all(['tanks', 'armoredVehicles', 'aircraft', 'ships'].map(async name => (await json(name)).records)),
+    await json('infantryWeapons')]
+  const machines = Object.values(modelStatistics).filter(({ group }) => ['truck', 'car', 'motorcycle', 'gun'].includes(group))
+  const pictured = new Set([...tables.flat(), ...machines].filter(({ outOfWar }) => !outOfWar).map(picturedModel).filter(Boolean))
+  // scripts/thumbnails.mjs saves them: `node scripts/thumbnails.mjs <address>...`
+  assert.deepEqual([...pictured].filter(address => !thumbnails.includes(address)), [])
 })

@@ -713,6 +713,15 @@ GLB_COLOURS = {
     'assets/models/vehicle/car/kubelwagen-2/model.glb': {'paint': from_afar(GREY), 'tyre': RUBBER},
     # the Jagdpanzer 38(t) from a print STL, in Dunkelgrau (owner): its tracks and running gear steel
     'assets/models/tank/jagdpanzer-38t/model.glb': {'paint': from_afar(GREY), 'track': TRACK},
+    # the StuG IV from a Blender scene: hull, gun, skirts, wheels, rollers and boxes Dunkelgrau, the grilles over its
+    # vents darker, its machine gun black
+    'assets/models/tank/stug-iv/model.glb': {'dark bule': from_afar(GREY), 'Metal': from_afar(GREY),
+                                             'metal 1 road wheel humb': from_afar(GREY), 'Metall_Box': from_afar(GREY),
+                                             'Cable': [.6 * c for c in from_afar(GREY)], 'GunMetal': BLACK},
+    # the crude LT vz. 35 from SketchUp: hull, turret, barrels, road wheels and an inner face with a camouflage picture
+    # Dunkelgrau, its vision blocks glass
+    'assets/models/tank/panzer-35t/model.glb': {'Color_F08': from_afar(GREY), 'Color_M07': from_afar(GREY),
+                                                'material_2': from_afar(GREY), 'Color_M06': GLASS},
     # the Polish TK3 the Germans handed to the NDH in 1942 kept its Polish paint, whose colour no source gives: olive drab, the
     # nearest here to the Polish protective khaki (estimate); its tracks steel, its machine gun in the paint
     'assets/models/tank/tk3/model.glb': {'paint': from_afar(OLIVE_DRAB), 'track': TRACK, 'gun': from_afar(OLIVE_DRAB)},
@@ -799,23 +808,30 @@ GLB_COLOURS = {
     'assets/models/weapon/mortar-rm-38/model.glb': {'paint': from_afar(GREEN_4BO)},
     'assets/models/weapon/cannon/maxim-1910/model.glb': {'paint': from_afar(GREEN_4BO), 'gun': from_afar(GREEN_4BO), 'track': from_afar(GREEN_4BO)},
     'assets/models/vehicle/truck/katyusha/model.glb': {'paint': from_afar(GREEN_4BO), 'tyre': RUBBER},
-    # the He 111 from SketchUp in its author's colours, which its export wrote as linear: its propellers dark green, its
-    # small fittings pale blue-grey
-    'assets/models/aircraft/heinkel-he-111-b/model.glb': {'0059_DarkOliveGreen': [.141, .176, .078],
-                                                          'material': [.671, .69, .8]},
+    # the Zündapp KS 750 with its sidecar, Dunkelgrau, its three wheels, drawn as flat strips, in rubber
+    'assets/models/vehicle/motorcycle/zundapp-ks750/model.glb': {'paint': from_afar(GREY), 'tyre': RUBBER},
+    # the Zündapp KS 750 from a print: Dunkelgrau, its three tyres, picked out of the print, in rubber
+    'assets/models/vehicle/motorcycle/zundapp-ks750-2/model.glb': {'paint': from_afar(GREY), 'tyre': RUBBER},
+    # the same print's KS 750 without its sidecar
+    'assets/models/vehicle/motorcycle/zundapp-ks750-solo/model.glb': {'paint': from_afar(GREY), 'tyre': RUBBER},
+    # the Steyr RSO: its frame, fittings and the inside of its cab, sand and white under the camouflage of its pictures,
+    # Dunkelgrau, as the variation its pictures take
+    'assets/models/vehicle/truck/steyr-rso/model.glb': {'BR_blinn': from_afar(GREY), 'lambert2': from_afar(GREY),
+                                                        'Interior_Color_blinn': from_afar(GREY)},
+    # the ZIS-5 with an open bed: body, chassis, rims, fuel tank and bolts one 4BO material, its bed, its load of crates
+    # and the back of its cab wood, its tyres split from the chassis, its headlights steel grey as the T-34 lowpoly's
+    'assets/models/vehicle/truck/zis-5-flatbed/model.glb': {
+        'paint': from_afar(GREEN_4BO), 'tyre': RUBBER, 'wood': WOOD, 'glass': GLASS, 'light': [.62, .63, .62]},
+    # the He 111 from SketchUp: its propellers dark green, and its underside, apart from the camouflage above under its
+    # pixel art picture, light blue
+    'assets/models/aircraft/heinkel-he-111-b/model.glb': {'0059_DarkOliveGreen': [.2471, .2902, .1882],
+                                                          'material': [.5373, .6392, .6706]},
     # the Fw 190 from SketchUp in its author's colours, which its export wrote as linear
     'assets/models/aircraft/focke-wulf-fw-190-wurger/model.glb': {
         'Color_007': [.227, .227, .227], 'Color_D25': [.2, .188, .157], 'material': [.671, .69, .8],
         'Color_003': [.667, .667, .667], 'Color_001': [.886, .886, .886], 'Color_008': [.118, .118, .118],
         'Color_C25': [.2, .176, .157], 'Color_C01': [1, .498, 0], 'Color_B25': [.2, .169, .157],
         'Charcoal': [.137, .137, .137], 'Color_C20': [.4, .357, .318]},
-    # the Ju 87 from SketchUp in its author's colours, which its export wrote as linear; its glass keeps its own, as a
-    # colour here would make it opaque
-    'assets/models/aircraft/junkers-ju-87-stuka-2/model.glb': {
-        'material': [.671, .69, .8], 'Color_E01': [.918, .827, 0], 'Color_005': [.447, .447, .447],
-        'Color_006': [.337, .337, .337], 'Color_008': [.118, .118, .118], 'Color_004': [.557, .557, .557],
-        'Color_002': [.776, .776, .776], 'Color_003': [.667, .667, .667], 'Color_C06': [.467, .298, .02],
-        'Charcoal': [.137, .137, .137], 'Color_007': [.227, .227, .227], 'Burnt_Umber_1': [.027, .012, .008]},
     # the La-5FN from SketchUp in its author's colours, written as linear by its export; its glass keeps its own, its
     # pictured parts and its white have none
     'assets/models/aircraft/lavochkin-la-5fn/model.glb': {

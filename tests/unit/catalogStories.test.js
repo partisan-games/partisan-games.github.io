@@ -152,7 +152,6 @@ test('the Chetniks are real side and front soldiers drawn by the shared views, b
   const { soldiers } = await import('/catalog/stories/cetnici.js')
   const { findStory, groupOf } = await import('/catalog/catalog.js')
   const { default: SideSoldierSprite } = await import('/core/actor/soldiers/SideSoldierSprite.js')
-  const { default: FrontSoldierSprite } = await import('/core/actor/soldiers/FrontSoldierSprite.js')
   const kind = kinds.find(({ id }) => id === 'vojnici')
   for (const story of soldiers) {
     assert.deepEqual(groupOf(kind, story), ['Vojnici', 'Četnici'])
@@ -162,13 +161,14 @@ test('the Chetniks are real side and front soldiers drawn by the shared views, b
     assert.equal(view.art, story.artViews.side)
     assert.ok(Math.abs(view.scale * view.art.standingPixels - 1.8 * stage.projection.pxPerMeter) < 1e-8)
   }
-  for (const id of ['cetnik-jurisnik', 'cetnik-mitraljezac']) {
+  for (const id of ['cetnik-rov', 'cetnik-jurisnik', 'cetnik-mitraljezac']) {
     const front = findStory(kinds, addressByIds(kinds, `vojnici/${id}/spreda`))
     assert.equal(front.story, findStory(kinds, addressByIds(kinds, `vojnici/${id}/bocno`)).story)
     const { block, stage } = staged(t, front.story, front.look)
     const view = stage.children.find(child => child.body === block)
-    assert.ok(view instanceof FrontSoldierSprite)
+    assert.ok(view instanceof SideSoldierSprite)
     assert.equal(view.art, front.story.artViews.front)
+    assert.equal(block.bullets, null, 'seen from the front he fires at the viewer, not across the view')
   }
 })
 
@@ -233,7 +233,7 @@ test('the Chetnik machine gunner fires a stream of bullets, one recording for ev
 
 test('the Chetnik rifleman joins both existing views and keeps their renderers', async t => {
   const { findStory } = await import('/catalog/catalog.js')
-  const { default: FrontSoldierSprite } = await import('/core/actor/soldiers/FrontSoldierSprite.js')
+  const { default: SideSoldierSprite } = await import('/core/actor/soldiers/SideSoldierSprite.js')
   const front = findStory(kinds, '2d/vojnici/cetnici/strelac-sajkaca/spreda')
   const side = findStory(kinds, '2d/vojnici/cetnici/strelac-sajkaca')
   assert.equal(front.story, side.story)
@@ -243,7 +243,7 @@ test('the Chetnik rifleman joins both existing views and keeps their renderers',
   assert.equal(kinds.find(kind => kind.id === 'vojnici').stories.some(story => story.id === 'cetnik-strelac-bocno'), false)
   const { stage, block } = staged(t, front.story, front.look)
   const view = stage.children.find(child => child.body === block)
-  assert.ok(view instanceof FrontSoldierSprite)
+  assert.ok(view instanceof SideSoldierSprite)
   assert.equal(view.art, front.story.artViews.front)
   assert.equal(block.y - block.size.height / 2, 0)
   assert.equal(view.y + view.height / 2, stage.groundY)

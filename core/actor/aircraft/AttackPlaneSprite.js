@@ -2,6 +2,7 @@ import TopViewSprite from './TopViewSprite.js'
 import AircraftPropellers from './AircraftPropellers.js'
 import { engineRunning } from '/core/gameplay/bodies/aircraft/planeStates.js'
 import Sound from '/core/io/audio/SoundSource.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 /** The pictures each kind of attack plane is drawn as, one picked for each plane. */
 export const attackPlaneImages = {
@@ -21,7 +22,7 @@ export default class AttackPlaneSprite extends TopViewSprite {
     this.propellers = new AircraftPropellers(src)
     this.engineSound = new Sound('engine-aircraft.mp3', { loop: true, profile: 'engine', volume: .2, spatial: { getPosition: () => this.position } })
     this.explosionSound = new Sound('explosion.mp3', { profile: 'explosion', spatial: { getPosition: () => this.position } })
-    this.shotSound = new Sound('rifle.mp3', { profile: 'rifle', spatial: { getPosition: () => this.position } })
+    this.shotSound = new Sound(gunSounds.rifle.shot, { profile: 'rifle', spatial: { getPosition: () => this.position } })
     this.sounds.push(this.engineSound, this.explosionSound, this.shotSound)
     this.seen = { shots: body.shotsFired, alive: body.alive }
   }

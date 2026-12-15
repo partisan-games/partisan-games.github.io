@@ -9,7 +9,6 @@ import WarplaneKeys from '/core/gameplay/controllers/WarplaneKeys.js'
 import { inputLayouts } from '/core/io/inputLayouts.js'
 import { ordnance } from '/core/gameplay/bodies/aircraft/Warplane.js'
 import { icons } from '/core/io/icons.js'
-import { blastDamage, hits } from '/core/gameplay/durability.js'
 import { Explosion } from '/core3d/Particles.js'
 import Missile from '/core/gameplay/bodies/projectiles/Missile.js'
 import GunTurrets from '/core/gameplay/bodies/aircraft/GunTurrets.js'
@@ -33,6 +32,8 @@ import ReturnFlight from './ReturnFlight.js'
 import customStartScreen, { planes } from './startScreen.js'
 import { texts } from '/scenes/texts.js'
 import { uiTexts } from '/ui/texts.js'
+import blast from '/core/gameplay/blast.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 const text = texts.ratweek
 
@@ -257,7 +258,7 @@ export default class WarplaneScene extends Scene3D {
     /** What the enemy guns fire at, till the bomber heads home. */
     this.enemyTargets = [body]
     this.guns = new GunTurrets({ plane: body, targets: this.fighters, clock: this.session.clock, turrets: description.turrets })
-    this.add(this.guns, new ProjectilesModel(this.guns, { shotSound: 'aircraft-gun.mp3' }))
+    this.add(this.guns, new ProjectilesModel(this.guns, { shotSound: gunSounds.aircraftGun.shot }))
     this.fighterWait.start(fighterWaits.first)
     this.keys = new WarplaneKeys(body, new Input(rocketLayout), { bombKey: rocketLayout.bombKey, guns: this.guns })
     this.controllers.push(this.keys)
@@ -478,15 +479,12 @@ export default class WarplaneScene extends Scene3D {
       if (rocket.bursts === (this.bursts.get(rocket) ?? 0)) continue
       this.bursts.set(rocket, rocket.bursts)
       this.flare({ x: rocket.x, y: rocket.y, z: rocket.z })
-      for (const { body } of this.buildings) {
-        if (!body.alive) continue
-        const { length, height, width } = body.size
-        const off = [rocket.x - body.x, rocket.y - body.y, rocket.z - body.z]
-        // the point the rocket struck lies on the box of what it hit
-        if (Math.abs(off[0]) <= length / 2 + .05 && Math.abs(off[1]) <= height / 2 + .05 && Math.abs(off[2]) <= width / 2 + .05) continue
-        const distance = Math.hypot(off[0], off[2])
-        if (distance < rocketLethal * 6) body.takeHit(blastDamage(hits.rocket.damage, distance, rocketLethal))
-      }
+      // the point the rocket struck lies on the box of what it hit
+      const struck = ({ body: { x, y, z, size: { length, height, width } } }) => Math.abs(rocket.x - x) <= length / 2 + .05
+        && Math.abs(rocket.y - y) <= height / 2 + .05 && Math.abs(rocket.z - z) <= width / 2 + .05
+      const around = this.buildings.filter(building => !struck(building)).map(({ body }) => body)
+      for (const { body, damage } of blast(rocket, around, 'rocket', { radius: rocketLethal, falls: true, far: rocketLethal * 6 }))
+        body.takeHit(damage)
     }
   }
 

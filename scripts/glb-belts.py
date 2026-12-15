@@ -37,17 +37,20 @@ LINKS = {
     'sherman-us': 79, 'm4-sherman-lowpoly': 79,
     't-34-lowpoly': 72,
     'panzer-38t': 93,  # tanks-encyclopedia.com
+    'panzer-35t': 107,  # historyofwar.org
+    'steyr-rso': 116,  # counted on the model, no source found
+    'stug-iv': 99,  # the Panzer IV's track, on whose hull it is built
     'panzer-III-lowpoly': 93, 'panzer-III-heavy': 93, 'panzer-III-detailed': 93,
     'stug-iii': 93, 'stug-iii-g': 93,  # the Panzer III's track
     'su-85': 72,  # the T-34's track
     'isu-122': 86,
-    'panzer-i-lowpoly': 99, 'panzer-iv-ausf-g': 99,
+    'panzer-i-lowpoly': 99, 'panzer-iv-ausf-g': 99, 'panzer-iv-h': 99,
     'sherman-v': 83,  # the M4A4's longer hull (VVSS)
     'su-76': 72,  # Osprey, Machine of the month: SU-76M
     'isu-152': 86,  # the IS-2's track
-    'sdkfz-251': 56,  # 55 or 56 by side; the longer (panzernet.net, Sd.Kfz. 251)
+    'sdkfz-251': 56, 'sdkfz-251-lowpoly': 56, 'sdkfz-251-applepie': 56,  # 55 or 56 by side; the longer (panzernet.net, Sd.Kfz. 251)
     # estimates, as no count was found: the length round the track over a link the size of its kind's
-    'semovente-m42': 110,  # half of a kit's 220 links for the M13/40 family
+    'semovente-m42': 110, 'm13-40': 110,  # half of a kit's 220 links for the M13/40 family
     'panzer-ii-lowpoly': 108,
     'panzer-ii-luchs': 92,  # estimate: about 11 m round the track over a link of about 12 cm
     'l3': 80, 'tk3': 80, 'l6-40': 84, 'semovente-l40': 84, 'toldi': 94, 'nimrod': 104, 'zrinyi-ii': 100,
@@ -64,8 +67,15 @@ TRACKS = {
     'panzer-III-detailed': {'across': (1, 9), 'up': (-2, -.15)},
     'isu-122': {'across': (1.15, 9), 'up': (-2, .2)},
     'panzer-ii-luchs': {'materials': {'panzer-ii-lynx-tracks_2'}, 'convex': True},
+    'panzer-iv-h': {'materials': {'Treads1Mtl'}, 'convex': True},
+    'm13-40': {'materials': {'Material__805'}, 'convex': True},
+    'panzer-35t': {'materials': {'Color_M08'}, 'convex': True, 'up': (-1, 30)},
+    'steyr-rso': {'materials': {'Track_blinn'}, 'convex': True},
+    'stug-iv': {'materials': {'rubber'}, 'convex': True},
     't-34-85': {'tread_metal_t34tread'}, 't-34-85-zis-s-53': {'T-34-85_track_mtr-material'},
     'sherman-us': {'US_Sherman_treads_mat_1'}, 'm4-sherman-lowpoly': {'VTrackL_Sherman', 'VTrackR_Sherman'},
+    'sdkfz-251-lowpoly': {'VTrackL_Sdkfz251', 'VTrackR_Sdkfz251'},
+    'sdkfz-251-applepie': {'materials': {'Treads1Mtl'}, 'convex': True},
     'su-76': {'MI_R24_SU-76_track'}, 'isu-152': {'trackrtrack.mtl'},
 }
 # TRACK of scripts/paint-vehicles.py, made linear as glTF's colour factor is
@@ -437,4 +447,5 @@ def main():
         print(f'bake the shade again: python -B scripts/glb-bake-occlusion.py --moving=turret,gun,track-left,track-right {out}')
 
 
-main()
+if __name__ == '__main__':
+    main()

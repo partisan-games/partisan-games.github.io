@@ -6,6 +6,7 @@ import MuzzleFlash from '/core/actor/effects/MuzzleFlash.js'
 import { barrel } from '/core/gameplay/bodies/artillery/Flak.js'
 import { wreckFor } from '/core/actor/wreckView.js'
 import GunCrew from './GunCrew.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 /** The base picture is 204 px wide; the barrel picture is drawn at the base's scale, turned about its middle. */
 const baseWidth = 204
@@ -26,7 +27,7 @@ export default class FlakSprite extends BodySprite {
     this.muzzleFlash = new MuzzleFlash(camera)
     this.burstView = new Explosion(camera, { scale: .75, smoke: true })
     this.children.push(this.barrel, this.shell, this.burstView, this.muzzleFlash)
-    this.shotSound = new Sound('cannon-shot.mp3', { volume: .5, profile: 'rifle', spatial: { getPosition: () => this.position } })
+    this.shotSound = new Sound(gunSounds.cannon.shot, { volume: .5, profile: 'rifle', spatial: { getPosition: () => this.position } })
     this.sounds.push(this.shotSound)
     this.shotsSeen = body.shotsFired
     this.burstsSeen = body.shell.bursts

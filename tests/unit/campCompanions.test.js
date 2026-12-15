@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import Character from '/core/gameplay/bodies/characters/Character.js'
-import CampCompanion from '/scenes/crveni-krst/EscapingPrisoners.js'
+import Companion from '/core/gameplay/controllers/Companion.js'
 import CampNavigation from '/scenes/crveni-krst/CampNavigation.js'
 import PursuitAI, { alarm, raiseAlarm } from '/core/gameplay/controllers/PursuitAI.js'
 import { description as flameThrower } from '/core3d/actor/derived/ww2/GermanFlameThrower.js'
@@ -15,7 +15,7 @@ function setup({ enemyX = 15, coverPoints = [], sees = () => true, postureDurati
   const enemy = new Character({ x: enemyX, reach: 25, health: 100 })
   enemy.face(body)
   body.targets = [enemy]
-  const controller = new CampCompanion(body, { leader, enemies: [enemy], index: 0, coverPoints, sees,
+  const controller = new Companion(body, { leader, enemies: [enemy], index: 0, coverPoints, sees,
     navigation: new CampNavigation(() => false), postureDurations, postureShift })
   return { body, leader, enemy, controller }
 }
@@ -229,7 +229,7 @@ test('the prisoner collision height follows the companion posture without moving
   const body = prisoner()
   const leader = new Character({ x: -8 })
   const { size: { height }, feet } = body
-  const controller = new CampCompanion(body, { leader, enemies: [], index: 0, coverPoints: [],
+  const controller = new Companion(body, { leader, enemies: [], index: 0, coverPoints: [],
     sees: () => true, navigation: new CampNavigation(() => false), postureDurations: { crouchDown: 1, crouchUp: 1 } })
   controller.update(.25)
   body.update(.25)
@@ -308,7 +308,7 @@ test('companions choose distinct places behind the leader and do not orbit when 
   const leader = prisoner({ x: 12 })
   const companions = [leader, ...[-1, 0, 1].map(z => prisoner({ z, speed: 1.5 }))]
   const navigation = new CampNavigation(() => false)
-  const controllers = companions.slice(1).map((body, index) => new CampCompanion(body, {
+  const controllers = companions.slice(1).map((body, index) => new Companion(body, {
     leader, index, companions, navigation, enemies: [], coverPoints: [], sees: () => true,
   }))
   for (let frame = 0; frame < 1800; frame++) {
@@ -330,7 +330,7 @@ test('a companion goes around a stationary companion instead of passing through 
   const leader = prisoner({ x: 9 })
   const body = prisoner({ speed: 1.5 })
   const parked = prisoner({ x: 3, z: -.35 })
-  const controller = new CampCompanion(body, { leader, companions: [leader, body, parked], index: 0,
+  const controller = new Companion(body, { leader, companions: [leader, body, parked], index: 0,
     enemies: [], coverPoints: [], sees: () => true, navigation: new CampNavigation(() => false) })
   for (let frame = 0; frame < 1500; frame++) {
     controller.update(1 / 30)
@@ -349,7 +349,7 @@ test('a companion waits in a narrow passage and continues after the person block
   const leader = prisoner({ x: 9 })
   const body = prisoner({ speed: 1.5, isBlocked })
   const parked = prisoner({ x: 3 })
-  const controller = new CampCompanion(body, { leader, companions: [leader, body, parked], index: 0,
+  const controller = new Companion(body, { leader, companions: [leader, body, parked], index: 0,
     enemies: [], coverPoints: [], sees: () => true, navigation: new CampNavigation(isBlocked) })
   for (let frame = 0; frame < 600; frame++) {
     controller.update(1 / 30)
@@ -369,7 +369,7 @@ test('the group keeps its spacing and rejoins after the leader walks and changes
   const leader = prisoner({ x: 8 })
   const companions = [leader, ...[-1, 0, 1].map(z => prisoner({ z, speed: 1.5 }))]
   const navigation = new CampNavigation(() => false)
-  const controllers = companions.slice(1).map((body, index) => new CampCompanion(body, {
+  const controllers = companions.slice(1).map((body, index) => new Companion(body, {
     leader, index, companions, navigation, enemies: [], coverPoints: [], sees: () => true, postureDurations: { crouchDown: 1, crouchUp: 1 },
   }))
   for (let frame = 0; frame < 2400; frame++) {
@@ -401,7 +401,7 @@ test('all companions close a gap during a long player sprint and settle when he 
   const leader = prisoner({ x: 12 })
   const companions = [leader, ...[-1, 0, 1].map((z, index) => prisoner({ z, speed: 1.5 + index * .12 }))]
   const navigation = new CampNavigation(() => false)
-  const controllers = companions.slice(1).map((body, index) => new CampCompanion(body, {
+  const controllers = companions.slice(1).map((body, index) => new Companion(body, {
     leader, index, companions, navigation, enemies: [], coverPoints: [], sees: () => true, postureDurations: { crouchDown: 1.567, crouchUp: 1.567 },
   }))
   leader.steer({ ahead: 1, running: true })

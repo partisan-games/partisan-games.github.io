@@ -34,3 +34,19 @@ test('a horse walks: its legs move as time passes, and two horses walk apart', a
   one.end()
   other.end()
 })
+
+test('a fallen horse lies on its side, its walk stopped', async() => {
+  await requestModels(models)
+  const horse = new Horse()
+  horse.update(.1)
+  horse.lie()
+  const bones = []
+  horse.mesh.traverse(part => part.isBone && bones.push(part))
+  const pose = () => bones.map(bone => bone.quaternion.toArray().join())
+  const lying = pose()
+  horse.update(.3)
+  assert.deepEqual(pose(), lying)
+  const box = new THREE.Box3().setFromObject(horse.mesh)
+  assert.ok(box.max.y < 1.6, `lower lying than standing: ${box.max.y}`)
+  horse.end()
+})

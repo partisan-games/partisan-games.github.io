@@ -1,4 +1,5 @@
 import { murgeInfantry } from '/core/actor/uniforms.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 const frame = {
   width: 288, height: 224, gutter: 4, anchor: { x: 144, y: 208 },
@@ -45,7 +46,7 @@ const side = {
     note: 'Kandidat sa oznakama Murge; nije univerzalna pripadnost starog lika svim igrama. Novi crtež i Carcano M91, postojeća kataloška simulacija Kar98k do Claude-ovog povezivanja.',
     reference: { title: 'Izvori italijanskog poljskog kompleta', href: '/docs/references/ww2-yu/italijanske-uniforme/README.md' },
   },
-  firearm: 'carcanoM91', stride: 1, sound: 'rifle.mp3', soundVolume: .25,
+  firearm: 'carcanoM91', stride: 1, sound: gunSounds.rifle.shot, soundVolume: .25,
   clips: {
     idle: { row: 0, ms: [750, 750, 750, 750], loop: true },
     aim: { row: 1, frameColumns: [0], ms: [1000], loop: true },

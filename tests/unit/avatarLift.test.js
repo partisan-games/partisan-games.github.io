@@ -5,7 +5,7 @@ import World from '/core/World.js'
 import CharacterKeys from '/core/gameplay/controllers/CharacterKeys.js'
 import makeAvatar from '/core3d/actor/characters/Avatar.js'
 import worldQueries from '/core3d/actor/characters/worldQueries.js'
-import LiftPlatform from '/scenes/avatar/LiftPlatform.js'
+import LiftPlatform from '/core3d/objects/LiftPlatform.js'
 import { createPageElements } from './helpers/dom.js'
 
 function riding(t, axis = 'x', speed = 2) {

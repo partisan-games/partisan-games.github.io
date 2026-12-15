@@ -2,6 +2,7 @@ import { rifle } from '/core3d/actor/weaponModels.js'
 import { withGrenades } from '/core3d/actor/characters/armedWith.js'
 import pixelDress from '/core3d/actor/characters/pixelDress.js'
 import pixelOutfit from '/core3d/actor/characters/pixelOutfit.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 export { partisanOutfits } from './sutjeskaLook.js'
 
@@ -31,7 +32,7 @@ export const looks = [{ id: 'pixel-art', name: 'Pixel art', dress: pixelOutfit({
   Tex_0534_0_dds: 'partisan/sutjeska-pixel-art/face.webp',
   Tex_0532_0_dds: 'partisan/sutjeska-pixel-art/eyes.webp',
 }) }]
-export const partisanTraits = { attackSound: 'rifle.mp3', body: { reach: 50 } }
+export const partisanTraits = { attackSound: gunSounds.rifle.shot, body: { reach: 50 } }
 const meshModel = { ...partisanModel, animDict }
 
 /** What to load; a game awaits requestModels(models) before it creates one of these. */

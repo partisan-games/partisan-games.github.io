@@ -18,10 +18,12 @@ const folders = {
     'ShoreMachineGunSprite.js', 'ShoreDestruction.js', 'shoreNestArt.js'],
   'core/actor/soldiers': ['courierArt.js', 'machineGunnerArt.js', 'SideSoldierSprite.js', 'CannonCrewSprite.js', 'MortarCrewSprite.js',
     'FlagBearerSprite.js', 'flagBearerArt.js', 'Flag.js', 'MachineGunnerSprite.js', 'grenadierArt.js',
-    'FrontSoldierSprite.js', 'frontAnimation.js', 'frontEnemyArt.js', 'frontStandingArt.js', 'cetnikArt.js', 'kerovicArt.js',
+    'frontAnimation.js', 'frontEnemyArt.js', 'frontStandingArt.js', 'cetnikArt.js', 'kerovicArt.js',
     'partisanWomenArt.js'],
+  // the vehicles crossing a street look as the Panzer III, the T-34-85 and the gun carriers already shown in the catalog,
+  // whose stories also fell the commander and burn the vehicle out to its wreck (owner)
   'core/actor/vehicles': ['TankSprite.js', 'VehicleSprite.js', 'GunCarrierSprite.js', 'RoadVehicleSprite.js', 'roadVehicleArt.js',
-    'CrossingVehicle.js'],
+    'CrossingVehicle.js', 'CrossingTank.js', 'CrossingArmoredCar.js', 'ReliefTank.js'],
   // a bomber's guns are seen in the story of the fighter they fire at; what a plane strafes is a level's target, not
   // an atom with a look (owner)
   'core/gameplay/bodies/aircraft': ['wreck.js', 'GunTurrets.js', 'planeStates.js', 'StrafedTarget.js'],
@@ -29,18 +31,16 @@ const folders = {
   // the Bunker game's machine gunner lies in the window of the house bunker, whose story shows him (owner's decision)
   'core/gameplay/bodies/soldiers': ['MachineGunner.js'],
   'core/gameplay/bodies/vehicles': ['CannonVehicle.js'],
-  'scenes/trieste': ['Main.js', 'BattleFeedback.js', 'Route.js', 'Escort.js', 'ColumnTank.js', 'startScreen.js', 'waves.js'],
+  'scenes/trieste': ['Main.js', 'Route.js', 'Escort.js', 'startScreen.js', 'waves.js'],
   'scenes/solta': [
-    'Main.js', 'Landing.js', 'Passengers.js', 'ShoreDefenses.js', 'SBoatEncounter.js', 'AirRaids.js', 'BoatCamera.js', 'wreckCollision.js',
+    'Main.js', 'Landing.js', 'Passengers.js', 'ShoreDefenses.js', 'SBoatEncounter.js', 'AirRaids.js', 'BoatCamera.js',
     'WaterEffects.js', 'Obala.js', 'coastlines.js', 'Minefield.js',
   ],
   'core/actor/boats': ['HullSprite.js', 'BoatSprite.js', 'SBoatSprite.js', 'PatrolBoatSprite.js', 'SinkingWreck.js', 'SeaMineSprite.js', 'sBoatArt.js'],
   'core/gameplay/bodies/boats': ['SeaMine.js'],
-  'scenes/krupanj': ['Main.js', 'Mina.js', 'roundArt.js', 'Scenery.js'],
+  'scenes/krupanj': ['Main.js', 'roundArt.js', 'Scenery.js'],
   'scenes/neretva': ['Main.js', 'AirAttack.js', 'Battlefield.js', 'BridgeCrossing.js'],
-  // The street tank views reuse the Panzer III and T-34-85 already shown in the catalog.
-  'scenes/belgrade': ['Main.js', 'streets.js', 'Panorama.js', 'AmbushView.js', 'CrossingTank.js', 'CrossingArmoredCar.js',
-    'ThrownMolotov.js', 'ReliefTank.js'],
+  'scenes/belgrade': ['Main.js', 'streets.js', 'Panorama.js'],
   'scenes/uprising': [
     'Main.js', 'startScreen.js', 'Turns.js', 'CrewRelief.js', 'Flyby.js', 'Battlefield.js', 'GroundLayer.js', 'Terrain.js', 'Wind.js',
     'WindEffects.js', 'ShellMarkers.js',
@@ -48,7 +48,7 @@ const folders = {
   'scenes/syrmian-front': ['Main.js', 'startScreen.js', 'BattleBackground.js', 'renderLayers.js'],
   'scenes/vis': [
     'Main.js', 'startScreen.js', 'settings.js', 'levels.js', 'paths.js', 'formations.js', 'Waves.js', 'Baza.js',
-    'Oblak.js', 'PokretnaPozadina.js', 'Pokretno.js', 'PowerUps.js', 'HitSparks.js',
+    'Oblak.js', 'PokretnaPozadina.js', 'Pokretno.js', 'PowerUps.js',
   ],
   // PartisanAim is the existing Partisan's aiming configuration; look libraries and mesh dressers are shown
   // through their owning character stories rather than as duplicate actors.
@@ -62,7 +62,9 @@ const folders = {
     'sutjeskaLook.js', 'ssGunnerLook.js', 'ssRiflemanLook.js', 'ssOfficerLook.js', 'ssUnits.js', 'heerUnits.js',
     'weaponPackages.js', 'accessoryPackages.js', 'paints.js', 'Tito.js'],
   // the ships' pool holds only the U-boot, which the catalogue leaves out with the models out of the war (KT-04)
-  'core3d/actor/derived': ['RenaultTracks.js', 'HotchkissTracks.js', 'trackMotion.js', 'wheelMotion.js', 'rodMotion.js', 'vehicleTravel.js', 'tankCondition.js', 'turretAim.js', 'aimsAtTarget.js', 'ww2Ships.js'],
+  'core3d/actor/derived': ['RenaultTracks.js', 'HotchkissTracks.js', 'trackMotion.js', 'wheelMotion.js', 'rodMotion.js', 'vehicleTravel.js', 'tankCondition.js', 'turretAim.js', 'aimsAtTarget.js', 'ww2Ships.js',
+    // a train's sounds are heard in the story of its game
+    'TrainSounds.js'],
   // bases of the planes, and a plane's look, seen in the planes' stories
   // the planes are looks of the Warplane body, seen in its' stories, and the pool's planes fly in theirs as interceptors
   'core3d/aircraft/derived': ['Beaufighter.js', 'FlyingFortress.js', 'Liberator.js', 'Messerschmitt.js', 'Mitchell.js', 'Spitfire.js',

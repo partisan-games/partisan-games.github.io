@@ -23,7 +23,7 @@ import dressFighter from '/core3d/actor/characters/dressFighter.js'
 import withClips, { fighterClips, guardClips, modelsOf } from '/core3d/actor/characters/withClips.js'
 import { requestModels, loadedModel } from '/core3d/assets/models.js'
 import { createPlayerBox } from '/core3d/geometry/index.js'
-import Character from '/core/gameplay/bodies/characters/Character.js'
+import Character, { manSize } from '/core/gameplay/bodies/characters/Character.js'
 import GrenadeHand, { grenades } from '/core/gameplay/bodies/characters/GrenadeHand.js'
 import Building from '/core/gameplay/bodies/buildings/Building.js'
 import CharacterKeys from '/core/gameplay/controllers/CharacterKeys.js'
@@ -49,7 +49,7 @@ import { warDebris } from '/core3d/actor/buildings/WarDebris.js'
 import Igniter from './Igniter.js'
 import Sortie from './Sortie.js'
 import airfieldMarkings, { runway } from './airfieldMarkings.js'
-import MolotovView from './MolotovView.js'
+import MolotovView from '/core3d/actor/MolotovView.js'
 import Comrade, { comrade } from './Comrade.js'
 import { texts } from '/scenes/texts.js'
 import { toughness } from '/core/gameplay/durability.js'
@@ -289,7 +289,7 @@ export default class FpsAirportScene extends Scene3D {
         special: `<img src="${assets.images}${iconImages.molotov}" alt="Molotovljev koktel" width="40" height="40">` } },
       ...this.controlMode && { mode: this.controlMode } })
     this.controlInput = this.playerInput
-    this.player = new Character({ ...playerStart, size: { length: .4, height: 1.78, width: .4 }, gun: firearmOf(mp40.firearm), jumping: 'fly', health: playerHealth,
+    this.player = new Character({ ...playerStart, size: { ...manSize }, gun: firearmOf(mp40.firearm), jumping: 'fly', health: playerHealth,
       actions: { attack: .3, throw: 1.6 }, strikeHeight: .82, crouch: true, targets: this.guards, ...world })
     this.player.face({ x: 0, z: playerStart.z })
     this.touchLook = new TouchLook(this.player, { onTap: () => this.playerInput.queueTapAttack() })

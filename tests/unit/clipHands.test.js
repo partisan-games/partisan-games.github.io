@@ -44,7 +44,7 @@ test('a machine gun brings its stance, walk, run and two bursts, standing and cr
   assert.equal(gunner.model.animDict.crouch, 'Crouch Aim')
   assert.equal(gunner.twoHandedWeapon, weapons.mg34)
   assert.equal(gunner.firearm, 'mg34')
-  assert.equal(gunner.attackSound, 'rifle-burst.mp3')
+  assert.equal(gunner.attackSound, 'rafal.mp3')
   // what is his own, his hit and fall, stays
   assert.deepEqual([gunner.animDict.hit, gunner.animDict.dead], [rifleman.animDict.hit, rifleman.animDict.dead])
   assert.deepEqual(misfits(gunner), [])
@@ -55,7 +55,7 @@ test('a submachine gun is carried as a rifle, but fires bursts by its own firear
   const armed = armedWith(rifleman, weapons.mp40)
   assert.deepEqual(armed.animDict, rifleman.animDict)
   assert.equal(armed.firearm, 'mp40')
-  assert.equal(armed.attackSound, 'rifle-burst.mp3')
+  assert.equal(armed.attackSound, 'rafal.mp3')
   assert.equal(armed.twoHandedWeapon, weapons.mp40)
   // a rifle, whose make is the army's, fires as the character's own
   assert.equal(armedWith(rifleman, weapons.rifle).firearm, rifleman.firearm)

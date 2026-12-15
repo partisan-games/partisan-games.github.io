@@ -3,6 +3,7 @@ import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
 import { partisanArt } from '/core/actor/reinforcementArt.js'
 import { partisanMovement } from '/core/actor/actionArt.js'
 import { partisanWomanRifle } from '/core/actor/soldiers/partisanWomenArt.js'
+import PostFighter from '/core/gameplay/controllers/PostFighter.js'
 
 /**
  * Where the guards of a partisan airfield stand, in pixels from the middle of its building: beside the runway ahead
@@ -18,22 +19,21 @@ const womanPost = 820
 /**
  * Partisan riflemen guarding the airfields: they stand by, and kneel and fire at the sky while `underAttack()`. Their
  * fire hits nothing the game counts. `airfields` have their middle `x` in pixels; `groundAt(x)` is in metres. The
- * scene adds their `drawables`; `guards` are `{ body, view }`.
+ * scene adds their `drawables`; `guards` are `{ body, view, fighter }`.
  */
 export default class AirfieldGuard {
   constructor({ airfields, groundAt, pxPerMeter, views, underAttack }) {
-    this.underAttack = underAttack
     this.guards = airfields.flatMap(airfield => guardPosts.map(offset => {
       const body = new SideSoldier({ kind: sideSoldiers.skirmisher, x: (airfield.x + offset) / pxPerMeter, groundAt, yaw: 0 })
       const art = offset === womanPost ? partisanWomanRifle : partisanMovement
-      return { body, view: new SideSoldierSprite(body, { art, ...views }) }
+      return { body, view: new SideSoldierSprite(body, { art, ...views }), fighter: new PostFighter(body, { danger: underAttack }) }
     }))
     for (const airfield of airfields)
       for (const [role, offset] of [['loader', 220], ['loader', 350], ['lmg', 940]]) {
         const body = new SideSoldier({ kind: sideSoldiers[role], role, x: (airfield.x + offset) / pxPerMeter, groundAt })
-        this.guards.push({ body, view: new SideSoldierSprite(body, { art: partisanArt[role], ...views }) })
+        const fighter = new PostFighter(body, { danger: underAttack, ...role === 'loader' && { calm: 'special', alarm: 'idle' } })
+        this.guards.push({ body, view: new SideSoldierSprite(body, { art: partisanArt[role], ...views }), fighter })
       }
-
   }
 
   get drawables() {
@@ -41,14 +41,6 @@ export default class AirfieldGuard {
   }
 
   update() {
-    const wanted = this.underAttack() ? 'attack' : 'idle'
-    for (const { body } of this.guards) {
-      if (body.role) {
-        body.aimAt(body.ahead(15))
-        body.setState(body.role === 'loader' ? (this.underAttack() ? 'idle' : 'special') : this.underAttack() ? 'attack' : 'idle')
-        continue
-      }
-      if (body.alive && body.state !== wanted && body.state !== 'kneel') body.setState(wanted)
-    }
+    for (const { fighter } of this.guards) fighter.update()
   }
 }

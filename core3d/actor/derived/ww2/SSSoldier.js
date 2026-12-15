@@ -2,6 +2,7 @@ import { rifle } from '/core3d/actor/weaponModels.js'
 import { dressSSRiflemanCamouflageOf, dressSSRiflemanOf, dressSSRiflemanPixelOf, dressSSRiflemanSnowOf }
   from '/core3d/actor/derived/ww2/ssRiflemanLook.js'
 import { waffenSSGreatcoat, waffenSSGreatcoatCamouflage, waffenSSSnow } from '/core/actor/uniforms.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 const animDict = {
   idle: 'Rifle Aiming Idle',
   walk: 'Rifle Walk',
@@ -31,5 +32,5 @@ export const looks = [
 export const models = [meshModel, rifle]
 
 /** How it looks, sounds and acts, for a character made of a body and its model. */
-export const description = { firearm: 'kar98k', uniform: waffenSSGreatcoat, model: meshModel, animDict, twoHandedWeapon: rifle, attackSound: 'rifle.mp3', raise: .1,
+export const description = { firearm: 'kar98k', uniform: waffenSSGreatcoat, model: meshModel, animDict, twoHandedWeapon: rifle, attackSound: gunSounds.rifle.shot, raise: .1,
   body: { speed: 1.75 } }

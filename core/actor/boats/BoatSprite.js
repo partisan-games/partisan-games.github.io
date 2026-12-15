@@ -3,6 +3,7 @@ import Sound from '/core/io/audio/SoundSource.js'
 import { bodyImage, wreckFor } from '/core/actor/wreckView.js'
 import BulletSprite from '/core/actor/projectiles/BulletSprite.js'
 import LaunchFlashes from '/core/actor/effects/LaunchFlashes.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 const boatPicture = 'game-ready/brodovi/partizanski-camac.webp'
 
@@ -14,7 +15,7 @@ export default class BoatSprite extends HullSprite {
   constructor(body, { projection, camera }) {
     super(body, boatPicture, { projection, camera, z: -1 })
     wreckFor(boatPicture)
-    this.shotSound = new Sound('rifle.mp3', { profile: 'rifle', spatial: { getPosition: () => this.position } })
+    this.shotSound = new Sound(gunSounds.rifle.shot, { profile: 'rifle', spatial: { getPosition: () => this.position } })
     this.engineSound = new Sound('engine-boat.mp3', { steady: true, loop: true, profile: 'engine', spatial: { getPosition: () => this.position } })
     this.wakeSound = new Sound('water-wake.mp3', { volume: .2, mixOffset: -1, loop: true, profile: 'water', spatial: { getPosition: () => this.position } })
     this.launchSound = new Sound('fire-swoosh.mp3', { profile: 'cannon', spatial: { getPosition: () => this.position } })

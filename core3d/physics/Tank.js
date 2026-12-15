@@ -9,8 +9,7 @@ import { vehicleTravel } from '/core3d/actor/derived/vehicleTravel.js'
 import { wearMarkings } from '/core3d/markings.js'
 import turretAim from '/core3d/actor/derived/turretAim.js'
 import { Smoke } from '/core3d/Particles.js'
-import Sound from '/core/io/audio/SoundSource.js'
-import { audioPoint } from '/core/io/audio/audio3d.js'
+import EngineSound from '/core3d/physics/EngineSound.js'
 
 const wheelFront = { x: .75, y: .1, z: 1.25 }
 const wheelBack = { x: .75, y: .1, z: -1.25 }
@@ -31,6 +30,9 @@ export const tanks = {
 
 /** What to load for the Hotchkiss, the tank of `kind` none is given; a game awaits requestModels(models) before it creates one. */
 export const models = [tanks.hotchkiss.model]
+
+/** How loud a tank's engine runs, idling and at full throttle. */
+const tankEngineVolume = { idle: .15, full: .35 }
 
 const smokeParam = { size: .5, num: 25, maxRadius: .22, color: 0xffffff, opacity: .5 }
 
@@ -59,8 +61,7 @@ export default class Tank extends Vehicle {
     this.tracks = tracks(mesh, pose)
     const turret = this.mesh.getObjectByName('turret')
     this.turret = turret && turretAim(turret, turret.getObjectByName('gun'))
-    this.zvuk = new Sound('engine-6000.mp3', { volume: .2, loop: true, profile: 'engine', spatial: audioPoint(this) })
-    this.sounds.push(this.zvuk)
+    this.engine = new EngineSound(this, 'engine-6000.mp3', { volume: tankEngineVolume })
     this.smokeLeft = this.createSmoke()
     this.smokeLeft.mesh.translateX(.4)
     this.smokeRight = this.createSmoke()
@@ -90,7 +91,7 @@ export default class Tank extends Vehicle {
   end() {
     super.end()
     this.tracks?.dispose()
-    this.zvuk.stop() // the engine must not go on in the next game
+    this.engine.stop() // the engine must not go on in the next game
   }
 
   updateMeshes() {
@@ -100,8 +101,7 @@ export default class Tank extends Vehicle {
 
   update(delta, t) {
     super.update(delta)
-    this.zvuk.volume = .15 + .2 * Math.min(1, Math.abs(this.engineForce) / this.maxEngineForce)
-    this.zvuk.setPlaying(true)
+    this.engine.update(delta)
 
     const maxVelocity = mapRange(this.speed, 0, 30, 3, 8)
     const options = { min: -1.25, minVelocity: maxVelocity / 2, maxVelocity, loop: this.input.keyPressed }

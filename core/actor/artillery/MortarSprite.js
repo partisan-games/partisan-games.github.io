@@ -6,6 +6,7 @@ import { mortarShape } from '/core/gameplay/bodies/artillery/Mortar.js'
 import { damageVisible } from '/core/actor/wreckView.js'
 import FadingSmoke from '/core/actor/effects/FadingSmoke.js'
 import LaunchFlashes, { cannonFlash } from '/core/actor/effects/LaunchFlashes.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 const folder = 'game-ready/artiljerija/minobacac/'
 
@@ -23,7 +24,7 @@ export default class MortarSprite extends BodySprite {
     this.damagedParts = Object.fromEntries(['cev', 'dvonozac', 'ploca'].map(name =>
       [name, new GameObject2D(folder + name + '-damaged.webp', { visible: false })]))
     this.children.push(this.bipod, this.plate, this.wreck, ...Object.values(this.damagedParts))
-    this.shotSound = new Sound('cannon-shot.mp3', { volume: .7, profile: 'cannon', spatial: { getPosition: () => this.muzzle } })
+    this.shotSound = new Sound(gunSounds.cannon.shot, { volume: .7, profile: 'cannon', spatial: { getPosition: () => this.muzzle } })
     this.sounds.push(this.shotSound)
     this.shotsSeen = body.shotsFired
     this.children.push(new LaunchFlashes(this, [body.shells], cannonFlash))

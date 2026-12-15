@@ -7,16 +7,9 @@ import uniforms from '/data/theatre/uniforms.json' with { type: 'json' }
 import insignia from '/data/theatre/insignia.json' with { type: 'json' }
 import weaponStatistics from '/data/weaponStatistics.json' with { type: 'json' }
 import modelStatistics from '/data/modelStatistics.json' with { type: 'json' }
-import { escape, machineSection, modelName as named, ordered, aircraftFrontColumns, tankFrontColumns, weaponPerformanceColumns, withoutLinks } from '/pages/karakteristike.js'
+import { escape, machineSection, ordered, aircraftFrontColumns, tankFrontColumns, weaponPerformanceColumns, withoutLinks, renderTable, standardColumns } from '/pages/karakteristike.js'
 
 const text = key => record => record[key] ? withoutLinks(record[key]) : ''
-
-/** Where and when shows at most about four lines, 150 characters, which three of four records fit; a longer one opens on a click. */
-const longest = 150
-const whereWhen = record => {
-  const shown = text('whereWhen')(record)
-  return shown.length > longest ? `<span class="clip" title="Klik za ceo tekst">${shown}</span>` : shown
-}
 
 /** The variants a machine had on the front, then those its models are, where their names do not already say it. */
 const variants = record => {
@@ -25,34 +18,18 @@ const variants = record => {
   return text('variants')(record) + modelled.map(variant => `<span class="model">model: ${escape(variant)}</span>`).join('')
 }
 
-/** Every column of the encyclopedia, in one order for all its tables: the name first, then what a table's records have; sources stay in the data. */
-const columns = [['Naziv', named], ['Tip', text('type')], ['Zemlja', text('country')], ['Varijante', variants], ['Kalibar', text('caliber')],
-  ['Broj metaka', text('rounds')], ['Gde i kada', whereWhen]]
-
-const keysOf = { Tip: ['type'], Zemlja: ['country'], Varijante: ['variants'], Kalibar: ['caliber'],
-  'Broj metaka': ['rounds'], 'Gde i kada': ['whereWhen'] }
-
-/** The columns some record of `records` fills. */
-const columnsOf = records => columns.filter(([heading]) => !keysOf[heading] || records.some(record => keysOf[heading].some(key => key in record)))
-
-const table = (columns, records) => `<table>
-  <thead><tr>${columns.map(([heading]) => `<th>${heading}</th>`).join('')}</tr></thead>
-  <tbody>${ordered(records).map(record => `<tr>${columns.map(([, cell]) => `<td>${cell(record)}</td>`).join('')}</tr>`).join('')}</tbody>
-</table>`
+const optionalColumns = [['type', 'Tip', text('type')], ['variants', 'Varijante', variants],
+  ['caliber', 'Kalibar', text('caliber')], ['rounds', 'Broj metaka', text('rounds')]]
 
 const picture = ({ src, alt, width, height }, index, all) =>
   `<span>${all.length > 1 ? `<b>${index + 1}.</b>` : ''}<img src="${escape(src)}" alt="${escape(alt)}" width="${width}" height="${height}" loading="lazy"></span>`
 
 /** A table of pictured records, uniforms or insignia: the name, description, project folders when a record has them, and thumbnails. */
-const pictureTable = records => {
-  const withFolders = records.some(record => record.folders)
-  const cells = record => [escape(record.name), withoutLinks(record.description), ...withFolders ? [withoutLinks(record.folders ?? '')] : [],
-    `<span class="images">${record.images.map(picture).join('')}</span>`]
-  const headings = ['Naziv', 'Opis', ...withFolders ? ['Folder'] : [], 'Slike']
-  return `<table>
-  <thead><tr>${headings.map(heading => `<th>${heading}</th>`).join('')}</tr></thead>
-  <tbody>${records.map(record => `<tr>${cells(record).map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody>
-</table>`
+const pictureTable = ({ country, records }) => {
+  const columns = [['Opis', text('description')]]
+  if (records.some(record => record.folders)) columns.push(['Folder', text('folders')])
+  columns.push(['Slike', record => `<span class="images">${record.images.map(picture).join('')}</span>`])
+  return renderTable(standardColumns(columns, { showWartimeContext: false }), records.map(record => ({ country, ...record })))
 }
 
 /**
@@ -61,15 +38,16 @@ const pictureTable = records => {
  */
 const armySections = (groups, idOf) => [...new Set(groups.map(({ army }) => army))].map(army => {
   const own = groups.filter(group => group.army === army)
-  const shown = ({ records }) => pictureTable(records)
-  return own.length === 1 ? [own[0].id, army, shown(own[0])] : [idOf(army), army, '', own.map(group => [group.id, group.title, shown(group)])]
+  return own.length === 1 ? [own[0].id, army, pictureTable(own[0])] :
+    [idOf(army), army, '', own.map(group => [group.id, group.title, pictureTable(group)])]
 })
 
-const last = 'Gde i kada'
-
-/** A section of the front's records, but those that were not on it, with the columns `shown` in their order, but where and when always last. */
-const theatreSection = (id, title, records, shown = columnsOf(records)) => [id, title,
-  table([...shown.filter(([heading]) => heading !== last), ...shown.filter(([heading]) => heading === last)], records.filter(({ outOfWar }) => !outOfWar))]
+/** A section of the front's records with any applicable optional columns. */
+const theatreSection = (id, title, records, extra) => {
+  const shown = records.filter(({ outOfWar }) => !outOfWar)
+  const columns = optionalColumns.filter(([key]) => shown.some(record => key in record)).map(([, heading, cell]) => [heading, cell])
+  return [id, title, renderTable(standardColumns([...columns, ...extra]), ordered(shown))]
+}
 
 /** How a weapon fires, from its characteristics, its `statistics`; empty where it has none. */
 const performanceColumns = weaponPerformanceColumns.map(([heading, cell]) =>
@@ -79,9 +57,12 @@ const transcribed = new Set(infantryWeapons.map(({ statistics }) => statistics))
 const infantryTypes = new Set(infantryWeapons.map(({ type }) => type))
 
 /** The transcript of Oružje NOB, then the infantry weapons with characteristics that it lacks. */
-const infantryRows = () => [...infantryWeapons, ...Object.entries(weaponStatistics)
+const infantryRows = () => [...infantryWeapons.map(record => ({
+  whereWhen: weaponStatistics[record.statistics]?.whereWhen,
+  ...record,
+})), ...Object.entries(weaponStatistics)
   .filter(([key, { type }]) => !transcribed.has(key) && infantryTypes.has(type))
-  .map(([key, { name, type, caliber, rounds }]) => ({ name, type, caliber, rounds, statistics: key }))]
+  .map(([key, record]) => ({ ...record, statistics: key }))]
 
 /** The `names` without the words they all begin with, so variants of one type read G-6 and E-3; whole names where that leaves one empty. */
 export const variantLabels = names => {
@@ -91,41 +72,63 @@ export const variantLabels = names => {
   return words.map(each => each.slice(shared).join(' '))
 }
 
+/** Group Sherman's main guns by variant and print their shared machine guns once. */
+const shermanArmament = values => {
+  const separator = values[0]?.[1].indexOf(', ') ?? -1
+  if (separator === -1) return
+
+  const machineGuns = values[0][1].slice(separator + 2)
+  const sharedSuffix = `, ${machineGuns}`
+  if (!values.every(([, value]) => value.endsWith(sharedSuffix))) return
+
+  const guns = new Map()
+  for (const [name, value] of values) {
+    const gun = value.slice(0, -sharedSuffix.length)
+    if (!guns.has(gun)) guns.set(gun, [])
+    guns.get(gun).push(escape(name))
+  }
+  const rows = [...guns].map(([gun, names]) => `${names.join(', ')}: ${gun}`)
+  return [...rows, `Zajednički mitraljezi: ${machineGuns.replaceAll(', ', ' + ')}`].join('<br>')
+}
+
 /** The `columns` of a vehicle's characteristics, its `statistics`: each known value under its variant where it has several. */
 const statisticsColumns = columns => columns.map(([heading, cell]) => [heading, ({ statistics = [] }) => {
   const labels = variantLabels(statistics.map(key => modelStatistics[key].name))
   const values = statistics.map((key, index) => [labels[index], cell(modelStatistics[key])]).filter(([, value]) => value !== '—')
   const same = values.length === statistics.length && values.every(([, value]) => value === values[0][1])
-  return same ? values[0]?.[1] ?? '' : values.map(([name, value]) => statistics.length > 1 ? `${escape(name)}: ${value}` : value).join('<br>')
+  if (same) return values[0]?.[1] ?? ''
+  if (statistics.includes('m4-sherman') && heading === 'Naoružanje' && values.length === statistics.length) {
+    const grouped = shermanArmament(values)
+    if (grouped) return grouped
+  }
+  return values.map(([label, value]) => statistics.length > 1 ? `${escape(label)}: ${value}` : value).join('<br>')
 }])
 
 /** What a ship carries, from its record: tonnage, armament and crew. */
 const shipColumns = [['Deplasman t', text('tons')], ['Naoružanje', text('armament')], ['Posada', text('crew')]]
 
-/** The columns of `records`, headed by their model instead of their name. */
-const modelColumns = records => [['Model', named], ...columnsOf(records).slice(1)]
-
 /** The encyclopedia's parts, a page and a tab each, with the heading of the page: the tanks, armoured and other vehicles, artillery, aircraft, ships, arms, uniforms and insignia of the Yugoslav front. */
 const parts = {
   tenkovi: { title: 'Tenkovi', heading: 'Tenkovi u NOB', page: 'enciklopedija.html',
-    sections: () => [theatreSection('tenkovi', 'Tenkovi', tankData.records, [...modelColumns(tankData.records), ...statisticsColumns(tankFrontColumns)])] },
+    sections: () => [theatreSection('tenkovi', 'Tenkovi', tankData.records, statisticsColumns(tankFrontColumns))] },
   oklopna: { title: 'Oklopna vozila', heading: 'Oklopna vozila u NOB', page: 'oklopna.html',
-    sections: () => [theatreSection('oklopna-vozila', 'Oklopna vozila', armoredData.records, [...modelColumns(armoredData.records), ...statisticsColumns(tankFrontColumns)])] },
+    sections: () => [theatreSection('oklopna-vozila', 'Oklopna vozila', armoredData.records, statisticsColumns(tankFrontColumns))] },
   vozila: { title: 'Ostala vozila', heading: 'Ostala vozila u NOB', page: 'vozila.html',
     sections: () => [machineSection('truck'), machineSection('car'), machineSection('motorcycle')] },
   artiljerija: { title: 'Artiljerija', heading: 'Artiljerija u NOB', page: 'artiljerija.html', sections: () => [machineSection('gun')] },
   avioni: { title: 'Avioni', heading: 'Avioni u NOB', page: 'avioni.html',
-    sections: () => [theatreSection('avioni', 'Avioni', aircraftData.records, [...modelColumns(aircraftData.records), ...statisticsColumns(aircraftFrontColumns)])] },
+    sections: () => [theatreSection('avioni', 'Avioni', aircraftData.records, statisticsColumns(aircraftFrontColumns))] },
   brodovi: { title: 'Brodovi', heading: 'Brodovi u NOB', page: 'brodovi.html',
-    sections: () => [theatreSection('brodovi', 'Brodovi', shipData.records, [...modelColumns(shipData.records), ...shipColumns])] },
+    sections: () => [theatreSection('brodovi', 'Brodovi', shipData.records, shipColumns)] },
   naoruzanje: { title: 'Naoružanje', page: 'naoruzanje.html',
-    sections: () => [theatreSection('pesadijsko-naoruzanje', 'Pešadijsko naoružanje u NOB', infantryRows(),
-      [...modelColumns(infantryWeapons), ...performanceColumns])] },
+    sections: () => [theatreSection('pesadijsko-naoruzanje', 'Pešadijsko naoružanje u NOB', infantryRows(), performanceColumns)] },
   uniforme: { title: 'Uniforme', heading: 'Uniforme u NOB', page: 'uniforme.html', sections: () => armySections(uniforms, army => `uniforme-${army.toLowerCase()}`) },
   oznake: { title: 'Oznake', heading: 'Oznake u NOB', page: 'oznake.html', sections: () => armySections(insignia, army => army.toLowerCase()) },
 }
 
 export const partNames = Object.keys(parts)
+
+const canToggleClip = clip => clip.classList.contains('open') || clip.scrollHeight > clip.clientHeight
 
 /**
  * Draws the encyclopedia part `name` into `root`: the tabs to every part's page, then the part's contents, when it has
@@ -148,5 +151,15 @@ export default function renderEncyclopedia(root, name) {
   const [[id, , html]] = sections
   const main = !heading ? body(sections, 1) : sections.length === 1 ? `<div id="${id}">${html}</div>` : body(sections, 2)
   root.innerHTML = `${tabs}${heading ? `<h1>${heading}</h1>` : ''}${contents}${main}`
-  root.onclick = ({ target }) => target.closest('.clip')?.classList.toggle('open')
+  root.onpointerover = ({ target }) => {
+    const clip = target.closest('.clip')
+    if (!clip) return
+    const canToggle = canToggleClip(clip)
+    clip.classList.toggle('expandable', canToggle)
+    clip.title = canToggle ? 'Klik za ceo tekst' : ''
+  }
+  root.onclick = ({ target }) => {
+    const clip = target.closest('.clip')
+    if (clip && canToggleClip(clip)) clip.classList.toggle('open')
+  }
 }

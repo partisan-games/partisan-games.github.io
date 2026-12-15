@@ -1,4 +1,5 @@
 import { germanLateInfantry } from '../uniforms.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 // Measurements of the art, kept by hand.
 export const coveredMachineGunner = {
@@ -10,9 +11,8 @@ export const coveredMachineGunner = {
   anchor: { x: 144, y: 244 },
   standingPixels: 285,
   muzzle: [141, 114],
-  attackMuzzles: [[141, 114], [143, 112], [141, 112], [144, 116]],
   targetPixels: { idle: 200, attack: 215 },
-  sound: 'rafal.mp3', stride: 1, burst: 1.2, burstShotInterval: .1,
+  sound: gunSounds.burst.shot, stride: 1, burst: 1.2,
   clips: {
     idle: { row: 0, frameColumns: [0, 1, 0, 1], ms: [700, 700, 700, 700], loop: true },
     'walkLeft': { row: 1, ms: [170, 170, 170, 170], loop: true },
@@ -24,7 +24,7 @@ export const coveredMachineGunner = {
 }
 
 export const submachineGunner = {
-  sound: 'rafal.mp3', stride: 1.36, burst: .8, burstShotInterval: .1,
+  sound: gunSounds.burst.shot, stride: 1.36, burst: .8,
   view: 'front', uniform: germanLateInfantry, firearm: 'mp40',
   src: 'game-ready/vojnici/otpisani-submachine-gunner-pixel-sprites.webp',
   width: 256,
@@ -33,7 +33,6 @@ export const submachineGunner = {
   anchor: { x: 128, y: 244 },
   standingPixels: 231,
   muzzle: [128, 70],
-  attackMuzzles: [[128, 70], [128, 62], [128, 57], [128, 73]],
   clips: {
     idle: { row: 0, frameColumns: [0, 1, 3, 1], ms: [700, 700, 700, 700], loop: true },
     'walkLeft': { row: 1, ms: [170, 170, 170, 170], loop: true },
@@ -49,7 +48,7 @@ const frontEnemyArt = {
   machineGunner: coveredMachineGunner,
   'rifleman': {
     view: 'front', uniform: germanLateInfantry, firearm: 'kar98k',
-    sound: 'rifle.mp3', stride: 1.27,
+    sound: gunSounds.rifle.shot, stride: 1.27,
     'src': 'game-ready/vojnici/otpisani-rifleman-pixel-sprites.webp',
     'width': 512,
     'height': 512,
@@ -59,7 +58,6 @@ const frontEnemyArt = {
       'y': 496
     },
     'standingPixels': 421,
-    'effectStandingPixels': 194,
     'muzzle': [
       273.1165501165501,
       163.5081585081585
@@ -127,7 +125,7 @@ const frontEnemyArt = {
   },
   'sentry': {
     view: 'front', uniform: germanLateInfantry, firearm: 'kar98k',
-    sound: 'rifle.mp3', stride: 1.34,
+    sound: gunSounds.rifle.shot, stride: 1.34,
     'src': 'game-ready/vojnici/otpisani-sentry-pixel-sprites.webp',
     'width': 512,
     'height': 512,
@@ -137,7 +135,6 @@ const frontEnemyArt = {
       'y': 496
     },
     'standingPixels': 448,
-    'effectStandingPixels': 194,
     'muzzle': [
       258.58490566037733,
       138.52830188679246
@@ -202,12 +199,33 @@ const frontEnemyArt = {
   }
 }
 
+/** The rifleman is drawn only from the front; his body's box, half as wide as he is tall, was measured on his picture. */
+const { rifleman } = frontEnemyArt
+const riflemanBounds = [151, 75, 361, 496]
+const riflemanWalk = {
+  ...rifleman, view: 'side', bounds: riflemanBounds,
+  clips: { walk: rifleman.clips.walkRight, walkLeft: rifleman.clips.walkLeft },
+}
+const riflemanFront = {
+  ...rifleman, bounds: riflemanBounds,
+  clips: {
+    idle: rifleman.clips.idle,
+    aim: { row: 3, frameColumns: [0], ms: [1000], loop: true },
+    attack: { ...rifleman.clips.attack, loop: false, muzzle: { x: rifleman.muzzle[0], y: rifleman.muzzle[1], flash: .12 } },
+    hit: rifleman.clips.hit,
+    dead: rifleman.clips.dead,
+  },
+  parts: [riflemanWalk],
+}
+
+export const riflemanViews = { front: riflemanFront }
+
 /** Both combat views retain this winter outfit and the original standing scale. */
 const sentryUniform = { ...frontEnemyArt.sentry.uniform, name: 'Zimski šinjel, šlem i šal',
   note: 'Šinjel je nacrtan smeđe, a nemački šinjel je sivozelen.' }
 const sentryWalk = {
   ...frontEnemyArt.sentry, uniform: sentryUniform, view: 'side', bounds: [144, 48, 368, 496],
-  clips: { walk: frontEnemyArt.sentry.clips.walkRight },
+  clips: { walk: frontEnemyArt.sentry.clips.walkRight, walkLeft: frontEnemyArt.sentry.clips.walkLeft },
 }
 const sentryFront = {
   ...frontEnemyArt.sentry, uniform: sentryUniform, bounds: [144, 48, 368, 496],
@@ -226,7 +244,7 @@ const sentrySide = {
   src: 'game-ready/vojnici/otpisani-strazar-bocno.webp',
   width: 288, height: 224, gutter: 4, anchor: { x: 144, y: 208 },
   bounds: [99, 28, 189, 208], standingPixels: 180, stride: frontEnemyArt.sentry.stride,
-  sound: 'rifle.mp3', soundVolume: .25,
+  sound: gunSounds.rifle.shot, soundVolume: .25,
   clips: {
     idle: { row: 0, ms: [700, 700, 700, 700], loop: true },
     aim: { row: 1, frameColumns: [0], ms: [1000], loop: true },
@@ -242,10 +260,10 @@ export const sentryViews = { front: sentryFront, side: sentrySide }
 /** The submachine gunner keeps the same gait in both combat views. */
 const submachineWalk = {
   ...submachineGunner, view: 'side', bounds: [70, 13, 186, 244],
-  clips: { walk: submachineGunner.clips.walkRight },
+  clips: { walk: submachineGunner.clips.walkRight, walkLeft: submachineGunner.clips.walkLeft },
 }
 const submachineFront = {
-  ...submachineGunner, bounds: [70, 13, 186, 244], soundVolume: .25, shotsPerSound: 5,
+  ...submachineGunner, bounds: [70, 13, 186, 244], soundVolume: .25, shotsPerSound: gunSounds.burst.reports,
   clips: {
     idle: submachineGunner.clips.idle,
     aim: { row: 3, frameColumns: [0], ms: [1000], loop: true },
@@ -260,7 +278,7 @@ const submachineSide = {
   src: 'game-ready/vojnici/otpisani-automatar-bocno.webp',
   width: 320, height: 272, gutter: 4, anchor: { x: 160, y: 256 },
   bounds: [102, 25, 218, 256], standingPixels: 231, stride: submachineGunner.stride,
-  sound: 'rafal.mp3', soundVolume: .25, shotsPerSound: 5,
+  sound: gunSounds.burst.shot, soundVolume: .25, shotsPerSound: gunSounds.burst.reports,
   clips: {
     idle: { row: 0, frameColumns: [0, 1, 0, 1], ms: [700, 700, 700, 700], loop: true },
     aim: { row: 1, frameColumns: [0], ms: [1000], loop: true },
@@ -275,10 +293,10 @@ export const submachineViews = { front: submachineFront, side: submachineSide }
 /** 285 px is the standing reference; the actual kneeling figure stays about 200 px tall. */
 const coveredWalk = {
   ...coveredMachineGunner, view: 'side', bounds: [73, -41, 215, 244],
-  clips: { walk: coveredMachineGunner.clips.walkRight },
+  clips: { walk: coveredMachineGunner.clips.walkRight, walkLeft: coveredMachineGunner.clips.walkLeft },
 }
 const coveredFront = {
-  ...coveredMachineGunner, bounds: [73, -41, 215, 244], soundVolume: .25, shotsPerSound: 5,
+  ...coveredMachineGunner, bounds: [73, -41, 215, 244], soundVolume: .25, shotsPerSound: gunSounds.burst.reports,
   clips: {
     idle: coveredMachineGunner.clips.idle,
     aim: { row: 3, frameColumns: [0], ms: [1000], loop: true },
@@ -293,7 +311,7 @@ const coveredSide = {
   src: 'game-ready/vojnici/otpisani-mitraljezac-bocno.webp',
   width: 320, height: 256, gutter: 4, anchor: { x: 160, y: 244 },
   bounds: [89, -41, 231, 244], standingPixels: 285, targetPixels: { idle: 200, attack: 200 },
-  stride: coveredMachineGunner.stride, sound: 'rafal.mp3', soundVolume: .25, shotsPerSound: 5,
+  stride: coveredMachineGunner.stride, sound: gunSounds.burst.shot, soundVolume: .25, shotsPerSound: gunSounds.burst.reports,
   clips: {
     idle: { row: 0, frameColumns: [0, 3, 0, 3], ms: [700, 700, 700, 700], loop: true },
     aim: { row: 1, frameColumns: [0], ms: [1000], loop: true },

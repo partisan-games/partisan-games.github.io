@@ -3,6 +3,7 @@ import SideSoldier, { sideGun, sideSoldiers } from '/core/gameplay/bodies/soldie
 import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
 import { partisanArt } from '/core/actor/reinforcementArt.js'
 import { partisanWomanDrvar } from '/core/actor/soldiers/partisanWomenArt.js'
+import PostFighter, { fireAhead } from '/core/gameplay/controllers/PostFighter.js'
 
 /**
  * The partisan riflemen of the Fourth Army along the road: how many hold positions at a time, how far apart, in
@@ -50,7 +51,8 @@ export default class Escort {
     view.position.z = this.z
     this.allies.push(body)
     scene.add(body, view)
-    return { body, view }
+    const fighter = role === 'runner' ? null : new PostFighter(body, { danger: this.enemyInSight })
+    return { body, view, fighter }
   }
 
   /** The view's left edge in metres, less the margin behind it. */
@@ -84,7 +86,7 @@ export default class Escort {
     this.reinforce(dt)
     this.bury()
     const fighting = this.enemyInSight()
-    for (const [i, { body }] of this.soldiers.entries()) {
+    for (const [i, { body, fighter }] of this.soldiers.entries()) {
       if (body.dead) continue
       if (body.role === 'runner') {
         const distance = scene.tank.x - 3 - i * 2 - body.x
@@ -92,18 +94,14 @@ export default class Escort {
         body.speed = dt > 0 ? Math.min(body.kind.speed, Math.abs(distance) / dt) : 0
         body.setState(Math.abs(distance) > .1 ? 'move' : 'idle')
         body.vx = body.forward * body.speed
-        if (fighting && body.forward > 0) {
-          body.aimAt(body.ahead(15))
-          body.setState('attack')
-        }
+        if (fighting && body.forward > 0) fireAhead(body)
         continue
       }
       if (projection.point(body).x < scene.cameraX - escort.behind) {
         body.x = Math.max(...this.soldiers.map(other => other.body.x)) + escort.apart
         body.setState('idle')
       }
-      body.aimAt(body.ahead(15))
-      body.setState(fighting ? 'attack' : 'idle')
+      fighter.update()
     }
   }
 }

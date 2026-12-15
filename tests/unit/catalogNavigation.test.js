@@ -192,7 +192,7 @@ test('Partizani and Nemci are the first two army groups in both dimensions', () 
 test('models that share a factory are separate actors, each with its own address', () => {
   for (const [kind, ids] of [
     ['brodovi', ['nemacki-patrolni-camac', 'nemacki-mali-camac', 'rboot']],
-    ['vozila', ['nemacki-tenk', 'm15-42', 'stug-iii', 'hotchkiss']],
+    ['vozila', ['m15-42', 'stug-iii', 'hotchkiss']],
   ]) {
     const resolved = ids.map(id => findStory(kinds, addressByIds(kinds, `${kind}/${id}`)).story)
     assert.deepEqual(resolved.map(({ id }) => id), ids)

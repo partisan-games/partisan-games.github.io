@@ -16,7 +16,7 @@ import { keys } from '/core/io/keys.js'
 import { baseControls } from '/ui/Controls.js'
 import { healthBar } from '/ui/components.js'
 import Health from '/core/gameplay/Health.js'
-import { hits, toughness } from '/core/gameplay/durability.js'
+import { toughness } from '/core/gameplay/durability.js'
 import makeBomber from '/core3d/actor/soldiers/Bomber.js'
 import { uiTexts } from '/ui/texts.js'
 import { currentStyleClasses } from '/ui/styles.js'
@@ -30,6 +30,8 @@ import { stoneWallMaterial } from '/core3d/geometry/stoneWall.js'
 import { ambushPlaces, ambushes, barricadeAt, bomber, gunPlace, guns, models as enemyModels } from './enemies.js'
 import { layWarTraces, models as warModels } from './warTraces.js'
 import Convoy, { models as convoyModels } from './convoy.js'
+import blast from '/core/gameplay/blast.js'
+import runOver from '/core/gameplay/runOver.js'
 
 const text = texts.dalmatia
 // the stone house of the staff, a Dalmatian one
@@ -44,12 +46,12 @@ const sunAside = new THREE.Vector3(15, 50, 50)
 /** The solid that stands for a field gun, in metres, as in Kraljevo; the car crushes it. */
 const gunSolid = { x: 1.6, y: 1.3, z: 4 }
 /**
- * The Germans throw stick grenades at the car, whose burst within `blast` metres of its middle takes a grenade's
- * damage from its armour; rifle fire would do nothing to it (owner). A man the car drives over at `runOver.speed` km/h
- * or faster, nearer than `runOver.near` metres to its middle, dies. The car has no gun to fire, as fighting does not
- * fit the drive (owner).
+ * The Germans throw stick grenades at the car, whose burst within a grenade's reach of its middle takes a grenade's
+ * damage from its armour; rifle fire would do nothing to it (owner). A man the car drives over dies, as under any
+ * armoured car (`runOver`). The car has no gun to fire, as fighting does not fit the drive (owner); `coverHeight` is
+ * how tall the walls the Germans crouch behind are, in metres.
  */
-const fight = { blast: 3, runOver: { near: 2, speed: 5 }, coverHeight: .8 }
+const fight = { coverHeight: .8 }
 
 /** The ground kept clear round a gun and on its way to its `front` on the road, so that it sees the road. */
 const gunField = ({ x, z, front }) => [0, .25, .5, .75].map(share =>
@@ -185,7 +187,7 @@ export default class RaceThroughDalmatiaScene extends Scene3D {
   ambush(posts, groundAt) {
     const car = this.target
     const onBurst = point => {
-      if (car.alive && Math.hypot(car.x - point.x, car.z - point.z) <= fight.blast) this.armor.damage(hits.grenade.damage)
+      for (const { body, damage } of blast(point, [car], 'grenade')) body.takeHit(damage)
     }
     this.enemies = posts.map(({ x, z, front }) => {
       const { body, controller, parts } = makeBomber(bomber, { x, z, groundAt, targets: [car], onBurst, landOn: groundAt })
@@ -243,11 +245,9 @@ export default class RaceThroughDalmatiaScene extends Scene3D {
 
   /** A German the car drives over dies. */
   runOver() {
-    const { position } = this.vehicle.mesh
-    if (Math.abs(this.vehicle.speed) < fight.runOver.speed) return
-    for (const enemy of this.enemies)
-      if (enemy.alive && Math.hypot(enemy.x - position.x, enemy.z - position.z) < fight.runOver.near)
-        enemy.takeHit(enemy.health.current)
+    const { x, z } = this.vehicle.mesh.position
+    for (const enemy of runOver({ x, z, speed: this.vehicle.speed, kind: 'armoredCar' }, this.enemies))
+      enemy.takeHit(enemy.health.current)
   }
 
   update(dt, t) {

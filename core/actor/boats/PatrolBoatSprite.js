@@ -7,6 +7,7 @@ import looks from '../patrolBoatLooks.js'
 import { vesselLooks, actorArt } from '../reinforcementArt.js'
 import ArtClip from '../ArtClip.js'
 import { bodyImage } from '../wreckView.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 /** The shared generated hull, fixed bow gun and wreck, with the existing sea effects and sounds. */
 export default class PatrolBoatSprite extends HullSprite {
@@ -26,7 +27,7 @@ export default class PatrolBoatSprite extends HullSprite {
     this.elapsed = 0
     const spatial = { getPosition: () => this.position }
     this.engineSound = new Sound('engine-boat.mp3', { loop: true, profile: 'engine', spatial })
-    this.shotSound = new Sound('rifle.mp3', { profile: 'rifle', spatial })
+    this.shotSound = new Sound(gunSounds.rifle.shot, { profile: 'rifle', spatial })
     this.sinkingSound = new Sound('water-impact.mp3', { profile: 'impact', spatial })
     this.sounds.push(this.engineSound, this.shotSound, this.sinkingSound)
     this.seen = { shots: body.shotsFired, alive: body.alive }

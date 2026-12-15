@@ -3,6 +3,7 @@ import ArtClip from '/core/actor/ArtClip.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import ShellSprite from '/core/actor/projectiles/ShellSprite.js'
 import { damageVisible } from '../wreckView.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 /**
  * How a truck, tank or train body looks in 2D, from its atlas `art`, which points the way `facing` says: standing with
@@ -19,7 +20,7 @@ export default class VehicleSprite extends AtlasSprite {
         this.muzzleFlash = new ArtClip(attack.effect)
         this.children.push(this.muzzleFlash)
       }
-      this.shotSound = new Sound('cannon-shot.mp3', { profile: 'cannon', spatial: { getPosition: () => this.projection.point(this.body.muzzle) } })
+      this.shotSound = new Sound(gunSounds.cannon.shot, { profile: 'cannon', spatial: { getPosition: () => this.projection.point(this.body.muzzle) } })
       this.sounds.push(this.shotSound)
       this.shotsSeen = body.shotsFired
       this.sinceShot = Infinity

@@ -1,5 +1,6 @@
 import { partisanMixed } from './uniforms.js'
 import { partisanCrewDeath, italianCrewDeath } from './actionArt.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 // Measurements of the art, kept by hand.
 export const actorArt = {
@@ -821,7 +822,7 @@ export const actorArt = {
   },
   'partisan-runner': {
     uniform: partisanMixed, firearm: 'mauserM24',
-    sound: 'rifle.mp3', soundVolume: .25,
+    sound: gunSounds.rifle.shot, soundVolume: .25,
     stride: 4.48,
     view: 'side',
     'src': 'game-ready/vojnici/partisan-runner-sprites.webp',
@@ -901,7 +902,7 @@ export const actorArt = {
   },
   'partisan-lmg': {
     uniform: partisanMixed, firearm: 'zb26',
-    sound: 'rafal.mp3', soundVolume: .25,
+    sound: gunSounds.burst.shot, soundVolume: .25,
     view: 'side',
     'src': 'game-ready/vojnici/partisan-lmg-sprites.webp',
     'width': 288,
@@ -978,7 +979,7 @@ export const actorArt = {
   },
   'partisan-rear': {
     uniform: partisanMixed, firearm: 'mauserM24',
-    sound: 'rifle.mp3', soundVolume: .25,
+    sound: gunSounds.rifle.shot, soundVolume: .25,
     view: 'rear',
     'src': 'game-ready/vojnici/partisan-rear-sprites.webp',
     'width': 160,

@@ -22,6 +22,18 @@
       "whereWhen": "Oklopni vozovi 21, 24 i 25 protiv partizana na Balkanu, 1944",
       "sources": "[tank-afv](https://tank-afv.com/armored-trains/ww2/germany/panzerzug-bp-42.php)",
       "statistics": ["bp-42"]
+    },
+    {
+      "name": "Steyr K-2670",
+      "country": "Nemačka",
+      "whereWhen": "Oklopna motorna kola u lakim i teškim nemačkim kompozicijama. Tip je u popisu plena iz 1945.",
+      "sources": "[Dimitrijević, str. 37](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=37), [Dimitrijević, str. 456](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456)"
+    },
+    {
+      "name": "Ansaldo-Fossati Littorine blindate ALn56",
+      "country": "Italija",
+      "whereWhen": "Oklopna motorna kola italijanske proizvodnje, u nemačkoj upotrebi kao Panzertreibwagen. JA ih je zaplenila 1945. i vodila kao Fijat.",
+      "sources": "[Dimitrijević, str. 38](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=38), [Dimitrijević, str. 456](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456)"
     }
   ]
 }

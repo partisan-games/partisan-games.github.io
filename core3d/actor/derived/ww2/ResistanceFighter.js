@@ -1,5 +1,6 @@
 import { rifle } from '/core3d/actor/weaponModels.js'
 import pixelDress from '/core3d/actor/characters/pixelDress.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 const animDict = {
   idle: 'Rifle Idle',
   walk: 'Rifle Walk',
@@ -40,5 +41,5 @@ export const workerCapPixelArt = 'resistance-fighter/worker-cap-star/pixel-art.w
  */
 export const looks = [{ id: 'plava', name: 'Pixel plava', dress: pixelDress({ ...workerPixelMaps, [cap]: workerCapPixelArt }) }]
 
-export const description = { firearm: 'mauserM24', model: meshModel, animDict, twoHandedWeapon: rifle, attackSound: 'rifle.mp3',
+export const description = { firearm: 'mauserM24', model: meshModel, animDict, twoHandedWeapon: rifle, attackSound: gunSounds.rifle.shot,
   raise: .05, clipRaise: { crouch: 0, crouchAttack: .02, dead: .015 } }

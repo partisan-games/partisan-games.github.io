@@ -46,6 +46,7 @@
     },
     {
       "name": "Messerschmitt Bf 109",
+      "modelLabels": {"messerschmitt-bf-109-lowpoly-2":"Messerschmitt Bf 109 (lowpoly)","messerschmitt-bf-109-e-3":"Messerschmitt Bf 109 E-3"},
       "country": "Nemačka",
       "armies": ["Kraljevina", "Nemci", "NDH", "Bugari", "partizani"],
       "variants": "E, G, K",
@@ -124,15 +125,17 @@
     },
     {
       "name": "Macchi C.202 Folgore",
+      "whereWhen": "Zapadno od Zagreba, mart 1944. NDH. Tokom 1944. i u Borovu i na Borongaju.",
       "country": "Italija",
       "armies": ["NDH"],
-      "sources": "[NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
+      "sources": "[Macchi C.202](https://en.wikipedia.org/wiki/Macchi_C.202_Folgore), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
     },
     {
       "name": "Macchi C.205 Veltro",
+      "whereWhen": "Kod Bjelovara, 30. jun 1944. Lovci NDH u presretanju savezničkih bombardera.",
       "country": "Italija",
       "armies": ["NDH"],
-      "sources": "[NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
+      "sources": "[Macchi C.205](https://en.wikipedia.org/wiki/Macchi_C.205_Veltro), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
     },
     {
       "name": "Caproni Ca.135",
@@ -223,12 +226,14 @@
     },
     {
       "name": "Hawker Fury II",
+      "whereWhen": "Kosančić i Režanovačka kosa, aprila 1941. Kraljevsko vazduhoplovstvo.",
       "country": "Britanija",
       "armies": ["Kraljevina", "NDH"],
-      "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
+      "sources": "[Raspored, april 1941](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Yugoslav), [Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
     },
     {
       "name": "Focke-Wulf Fw 190 A-5",
+      "modelLabels": {"focke-wulf-fw-190-wurger":"Focke-Wulf Fw 190 „Würger”","focke-wulf-fw-190-a-4":"Focke-Wulf Fw 190 A-4"},
       "country": "Nemačka",
       "armies": ["Nemci"],
       "whereWhen": "Napadaju savezničke transporte pod zaštitom 1. eskadrile NOVJ, 26. 3. 1945; varijanta nije navedena; grupe od 2–4 nad dravskim mostobranom, Donji Miholjac i Vukovar, mart 1945; sa Bf 109 protiv 1. eskadrile NOVJ kod Šibenika i Drniša, 24. 9. 1944; napadi u Banatu i kod Sunje i Kostajnice 7. 10. 1944",
@@ -266,6 +271,7 @@
     },
     {
       "name": "Heinkel He 111",
+      "modelLabels": {"heinkel-he-111-b":"Heinkel He 111 B"},
       "country": "Nemačka",
       "armies": ["Nemci"],
       "variants": "H",
@@ -287,6 +293,7 @@
     },
     {
       "name": "Henschel Hs 123",
+      "modelLabels": {"henschel-hs-123":"Henschel Hs 123","henschel-hs-123-2":"Henschel Hs 123 (2)"},
       "country": "Nemačka",
       "armies": ["Nemci"],
       "variants": "A",
@@ -322,9 +329,10 @@
     },
     {
       "name": "Ikarus IK-2",
+      "whereWhen": "Bosanski Aleksandrovac, april 1941, Kraljevsko vazduhoplovstvo. Rajlovac, 1942, u službi NDH.",
       "country": "Jugoslavija",
       "armies": ["Kraljevina", "NDH"],
-      "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
+      "sources": "[Raspored, april 1941](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Yugoslav), [IK Fighters, str. 13 PDF-a](https://www.gruppofalchi.com/files/Profile-Publications-Aircraft-242--Ik-Fighters.pdf#page=13), [Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia)"
     },
     {
       "name": "Rogožarski IK-3",
@@ -335,6 +343,7 @@
     },
     {
       "name": "Ilyushin Il-2",
+      "modelLabels": {"ilyushin-il-2":"Ilyushin Il-2","ilyushin-il-2-sa-tockovima":"Ilyushin Il-2 (2)"},
       "country": "SSSR",
       "armies": ["Sovjeti", "partizani"],
       "whereWhen": "Sovjetske jurišne divizije od Beogradske operacije do maja 1945 ([3. ukrajinski front](/docs/references/ww2-yu/avijacija/README.md#sovjetski-3-ukrajinski-front)); partizanska jurišna divizija od januara 1945; 122 Il-2 i 3 dvoseda za obuku u 10. gardijskoj jurišnoj diviziji, 10. 11. 1944; 421, 422. i 423. puk 42. vazduhoplovne divizije na Drini, Dravi i Sremskom frontu, januar – maj 1945, 19 izgubljenih; uobičajen tovar 300 kg bombi (FAB, AO, PTAB) i 4 RS-82; od 2. 5. 1945. trobojka na repu i petokraka u plavom krugu umesto sovjetskih oznaka",
@@ -397,6 +406,7 @@
     },
     {
       "name": "Junkers Ju 87",
+      "modelLabels": {"junkers-ju-87-lowpoly":"Junkers Ju 87 (lowpoly 1)","junkers-ju-87-a":"Junkers Ju 87 A","junkers-ju-87-b-2":"Junkers Ju 87 B-2","junkers-ju-87-lowpoly-2":"Junkers Ju 87 (lowpoly 2)"},
       "country": "Nemačka",
       "armies": ["Nemci", "Italijani", "NDH", "Bugari", "partizani"],
       "variants": "B, R, D",
@@ -409,7 +419,7 @@
       "name": "Junkers Ju 88",
       "country": "Nemačka",
       "armies": ["Nemci"],
-      "variants": "A i D",
+      "variants": "A, D",
       "whereWhen": "Aprilski rat; nad dravskim mostobranom, mart 1945; Kozara 1942 i operacija Weiss 1943",
       "sources": "[Osovina](https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia_order_of_battle:_Axis), [Pejčić 42. VD, str. 247](https://znaci.org/00001/238_12.pdf), [Vazduhoplovstvo u strategiji NOR, str. 80](https://znaci.org/00003/741.pdf)",
       "models": ["3d/avioni/junkers-ju-88"],
@@ -427,6 +437,7 @@
     },
     {
       "name": "Messerschmitt Me 262 A-1a",
+      "modelLabels": {"messerschmitt-me-262":"Messerschmitt Me 262 A-1a","messerschmitt-me-262-b":"Messerschmitt Me 262 B"},
       "country": "Nemačka",
       "whereWhen": "Moguće prisustvo u Jugoslaviji: Jack Oliver je u naknadnom svedočenju opisao napad aviona identifikovanog kao Me 262 posle bombardovanja Zagreba. Njegova 53. misija datirana je 30. 6. 1944. u biografskom članku, a muzej USAF prvi dokumentovani borbeni napad Me 262 datira 25. 7. 1944. Razlika od 25 dana ostavlja mogućnost greške u datumu ili sećanju; svedočenje se ne odbacuje, ali traži nezavisnu potvrdu. Baziranje i organizovana borbena upotreba na jugoslovenskom ratištu nisu potvrđeni.",
       "sources": "[Svedočenje Jacka Olivera, str. 8](https://www.glo.texas.gov/sites/default/files/oral-histories/oral-history/assets/oliver/Oliver_Jack_transcript.pdf#page=8), [biografski datum 53. misije](https://saladovillagevoice.com/jack-oliver-day-in-bell-county/), [prvi borbeni napad, muzej USAF](https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196266/USAFmuseum/messerschmitt-me-262a-schwalbe/), [provera navoda i ograničenja](/docs/references/ww2-yu/me-262/README.md#prisustvo-u-jugoslaviji)",
@@ -557,6 +568,7 @@
     },
     {
       "name": "Supermarine Spitfire",
+      "modelLabels": {"supermarine-spitfire-lowpoly":"Supermarine Spitfire (lowpoly)"},
       "country": "Britanija",
       "armies": ["Partizani", "Britanci"],
       "variants": "Vb, Vc, IX",

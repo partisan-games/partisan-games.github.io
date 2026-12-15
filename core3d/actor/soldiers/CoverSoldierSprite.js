@@ -6,6 +6,7 @@ import { billboard } from '/core3d/assets/pixelArt.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import { audioPoint } from '/core/io/audio/audio3d.js'
 import { germanLateInfantry } from '/core/actor/uniforms.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 export const coverSoldierArt = {
   uniform: germanLateInfantry, firearm: 'kar98k',
@@ -92,7 +93,7 @@ export default class CoverSoldierSprite {
     this.walkName = 'walkRight'
     this.hitsSeen = body.hitsTaken
     this.hitTime = Infinity
-    this.burstSound = new Sound('rafal.mp3', { loop: true, profile: 'rifle', spatial: audioPoint(this) })
+    this.burstSound = new Sound(gunSounds.burst.shot, { loop: true, profile: 'rifle', spatial: audioPoint(this) })
     this.sounds = [this.burstSound]
     this.update(0)
   }

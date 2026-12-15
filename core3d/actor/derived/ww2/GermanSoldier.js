@@ -2,6 +2,7 @@ import { rifle } from '/core3d/actor/weaponModels.js'
 import { germanMountain } from '/core/actor/uniforms.js'
 import soldierDress from '/core3d/actor/characters/soldierDress.js'
 import { withGrenades } from '/core3d/actor/characters/armedWith.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 const animDict = {
   idle: 'Rifle Aiming Idle',
@@ -78,7 +79,7 @@ export const dressRiflemanTropicalOf = riflemanDress('tropical',
 export const models = [meshModel, rifle]
 
 /** How it looks, sounds and acts, for a character made of a body and its model. */
-export const description = { firearm: 'kar98k', uniform: germanMountain, model: meshModel, animDict, twoHandedWeapon: rifle, attackSound: 'rifle.mp3' }
+export const description = { firearm: 'kar98k', uniform: germanMountain, model: meshModel, animDict, twoHandedWeapon: rifle, attackSound: gunSounds.rifle.shot }
 
 /** The same rifleman with stick grenades. */
 export const grenadier = withGrenades(description, 'stick')

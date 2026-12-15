@@ -20,7 +20,8 @@ const footsteps = ['footstep-gravel-02.mp3', 'footstep-gravel-03.mp3', 'footstep
  * How a soldier seen from the side looks and sounds, from his atlas `art` of standard clips, the same in every game of
  * that view and upright also in a game seen from above; clips drawn in other atlases come from `art.parts`. At ease
  * (`idle`), aiming (`aim`), walking (`walk`) or running (`run`), the one he is drawn in, or both and running from
- * `runFrom`, as far as he goes (a clip's own `stride` metres a cycle, or `art.stride`), kneeling (`kneel`) or rising
+ * `runFrom`, as far as he goes (a clip's own `stride` metres a cycle, or `art.stride`), walking left in its own clip
+ * (`walkLeft`) where one is drawn and else in the mirrored walk, kneeling (`kneel`) or rising
  * (`standUp`), either played backwards for the other, firing level (`attack`) or raised (`raisedAttack`) with his
  * `art.sound` and a flash where the clip marks its `muzzle`, then aiming or at ease till the next shot, or throwing his
  * grenade for as long as his throw lasts, reloading (`reload`), doing his role's own action (`special`), hit (`hit`)
@@ -199,7 +200,7 @@ export default class SideSoldierSprite extends BodySprite {
     const { body } = this
     if (body.state === 'move' || this.movementSpeed > still) {
       const walks = this.has('walk') && (!this.has('run') || this.movementSpeed < runFrom)
-      const name = this.pose(walks ? 'walk' : 'run')
+      const name = walks && this.way < 0 && this.has('walkLeft') ? 'walkLeft' : this.pose(walks ? 'walk' : 'run')
       const { stride = this.art.stride } = this.sheetOf(name).art.clips[name]
       return { name, time: stride ? this.walked / stride * this.seconds(name) : this.elapsed }
     }
@@ -211,6 +212,18 @@ export default class SideSoldierSprite extends BodySprite {
       if (this.has(this.attackName)) return { name: this.attackName, time: 0 }
     }
     return { name: this.pose('idle'), time: this.elapsed }
+  }
+
+  /** How tall the part of him that can be hit is: one drawn lower at ease than firing, `art.targetPixels`, is lower. */
+  get targetHeight() {
+    const { targetPixels, bounds: [, top, , bottom] } = this.art
+    return targetPixels ? this.height * targetPixels[this.body.state === 'attack' ? 'attack' : 'idle'] / (bottom - top)
+      : this.height
+  }
+
+  /** Whether his fall leaves him lying, as a figure with a fall drawn does. */
+  get leavesBody() {
+    return this.has('dead')
   }
 
   /** How many screen pixels each pixel of the atlas `part` takes: his body's box is as tall as his body. */
@@ -225,10 +238,10 @@ export default class SideSoldierSprite extends BodySprite {
   }
 
   /** Where the anchor of the atlas `part` goes on the screen: his body's box centred on him, its bottom on his feet. */
-  anchorAt(part) {
+  anchorAt(part, way = this.way) {
     const { anchor, bounds: [left, , right, bottom] } = part
     const scale = this.scaleOf(part)
-    return { x: this.x + this.way * (anchor.x - (left + right) / 2) * scale, y: this.y + this.height / 2 + (anchor.y - bottom) * scale }
+    return { x: this.x + way * (anchor.x - (left + right) / 2) * scale, y: this.y + this.height / 2 + (anchor.y - bottom) * scale }
   }
 
   render(ctx) {
@@ -238,7 +251,9 @@ export default class SideSoldierSprite extends BodySprite {
     if (!sheet) return
     const shaken = body.alive && !animation.name.startsWith('hit') && this.sinceHit < flinch.seconds
     const shake = shaken ? Math.sin(Math.PI * this.sinceHit / flinch.seconds) * flinch.pixels : 0
-    const { x, y } = this.anchorAt(sheet.art)
-    sheet.draw(ctx, { ...animation, x: x - way * shake, y, scaleX: this.scaleOf(sheet.art), flip: way })
+    // a walk to the left drawn as such is not mirrored
+    const flip = animation.name === 'walkLeft' ? 1 : way
+    const { x, y } = this.anchorAt(sheet.art, flip)
+    sheet.draw(ctx, { ...animation, x: x - way * shake, y, scaleX: this.scaleOf(sheet.art), flip })
   }
 }

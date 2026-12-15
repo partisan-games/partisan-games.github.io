@@ -29,10 +29,10 @@ import MouseLook from '/core3d/actor/characters/MouseLook.js'
 import TouchLook from '/core3d/actor/characters/TouchLook.js'
 import FirstPersonView from '/core3d/actor/characters/FirstPersonView.js'
 import CampWeapons, { takeWeapon } from './CampWeapons.js'
-import PrisonerAvatar, { prisonerModel } from './PrisonerAvatar.js'
+import PrisonerAvatar, { prisonerModel } from '/core3d/actor/characters/PrisonerAvatar.js'
 import PursuitAI, { raiseAlarm } from '/core/gameplay/controllers/PursuitAI.js'
-import CampCompanion from './EscapingPrisoners.js'
-import Character from '/core/gameplay/bodies/characters/Character.js'
+import Companion from '/core/gameplay/controllers/Companion.js'
+import Character, { manSize } from '/core/gameplay/bodies/characters/Character.js'
 import CharacterKeys from '/core/gameplay/controllers/CharacterKeys.js'
 import { keys } from '/core/io/keys.js'
 import PrisonerModel, { PrisonerFootsteps, models as escapeModels, prisonerLooks } from '/core3d/actor/derived/ww2/Prisoner.js'
@@ -92,7 +92,7 @@ export default class FpsBaseScene extends Scene3D {
     const coords = [...this.layout.spawnPoints]
     const enemyWorld = this.camp.queries()
     const { impactAt, ...playerWorld } = this.camp.queries()
-    this.player = new Character({ crouch: true, ...this.maze.tilePosition(1, 1), size: { length: .4, height: 1.78, width: .4 },
+    this.player = new Character({ crouch: true, ...this.maze.tilePosition(1, 1), size: { ...manSize },
       reach: 1.65, actions: { attack: .9 }, jumping: 'fly', strikeHeight: .89, ...playerWorld })
     this.player.face({ x: 0, z: 0 })
     // on a touch screen two more buttons stand for the keys to sneak and to take a weapon
@@ -179,7 +179,7 @@ export default class FpsBaseScene extends Scene3D {
       const model = new PrisonerModel(body, { index, textures: this.companionTextures ??= new Map(), impactAt,
         ground: footing })
       this.prisoners.push(body)
-      const controller = new CampCompanion(body, { leader: this.player, enemies: this.enemies,
+      const controller = new Companion(body, { leader: this.player, enemies: this.enemies,
         navigation, coverPoints, sees: enemyWorld.sees, index, companions: this.prisoners,
         postureDurations: model.postureDurations,
         postureShift: (name, time) => model.shownPostureShift(name, time) })

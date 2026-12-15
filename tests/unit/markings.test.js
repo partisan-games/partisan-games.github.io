@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
-import { BoxGeometry, Group, ImageBitmapLoader, Matrix4, Mesh, MeshStandardMaterial, PlaneGeometry, TextureLoader, Vector3 } from 'three'
+import { Box3, BoxGeometry, Group, ImageBitmapLoader, Matrix4, Mesh, MeshStandardMaterial, PlaneGeometry, TextureLoader, Vector3 } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { armiesOf, layMarkings, wearMarkings, wearOwnMarkings } from '/core3d/markings.js'
 import { choose, takeOffAccessory } from '/core3d/actor/characters/accessories.js'
@@ -70,6 +70,43 @@ test('every marking of every model lies on its model, on faces that face out und
       const laid = wearMarkings(scene, file, army).map(mark => mark.geometry.attributes.position.count > 0)
       assert.deepEqual(laid, places[file][army].map(() => true), `${file} ${army}`)
     }
+  }
+})
+
+test('a pool vehicle drawn from a variant of its model wears the markings placed for that variant, as its file is named', async() => {
+  const pool = JSON.parse(await readFile(new URL('../../data/ww2Vehicles.json', import.meta.url), 'utf8'))
+  const folder = file => file.replace(/[^/]+$/, '')
+  const lost = []
+  for (const { file, looks = [] } of Object.values(pool)) {
+    if ([file, ...looks.map(look => look.file)].some(own => places[own])) continue
+    const placed = Object.keys(places).filter(placed => folder(placed) === folder(file))
+    if (!placed.length) continue
+    const bytes = await readFile(new URL(`../../${assets.models.slice(1)}${file}`, import.meta.url))
+    // a variant may carry its markings in its own file, as a part of the model (Panhard 178)
+    if (JSON.parse(bytes.toString('utf8', 20, 20 + bytes.readUInt32LE(12))).nodes.some(node => node.name === 'Markings')) continue
+    lost.push(...placed)
+  }
+  assert.deepEqual(lost, [])
+})
+
+test('no marking of a tracked vehicle sits down among its tracks, under its fenders', async() => {
+  for (const file of Object.keys(places)) {
+    const bytes = await readFile(new URL(`../../${assets.models.slice(1)}${file}`, import.meta.url))
+    const { scene } = await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
+    scene.updateMatrixWorld(true)
+    const tracks = new Box3(), point = new Vector3()
+    scene.traverse(part => {
+      if (!part.isMesh) return
+      const materials = [part.material].flat(), { geometry } = part, { position } = geometry.attributes
+      const groups = geometry.groups.length ? geometry.groups : [{ start: 0, count: (geometry.index ?? position).count, materialIndex: 0 }]
+      for (const { start, count, materialIndex } of groups)
+        if (/track|tread/i.test(materials[materialIndex]?.name ?? ''))
+          for (let i = start; i < start + count; i++)
+            tracks.expandByPoint(point.fromBufferAttribute(position, geometry.index ? geometry.index.getX(i) : i).applyMatrix4(part.matrixWorld))
+    })
+    for (const [army, marks] of Object.entries(places[file]))
+      for (const { at } of marks)
+        assert.ok(!tracks.containsPoint(new Vector3(...at)), `${file} ${army} at ${at}`)
   }
 })
 

@@ -14,8 +14,10 @@ import { salute } from '/core3d/actor/characters/salute.js'
 import { loadedModel, requestModels } from '/core3d/assets/models.js'
 import Train, { modelsOf as trainModelsOf } from '/core3d/actor/derived/Train.js'
 import makeCharacter from '/core3d/actor/characters/makeCharacter.js'
+import { character } from '/core/gameplay/bodies/characters/Character.js'
 import withClips, { modelsOf } from '/core3d/actor/characters/withClips.js'
 import { bareHandClips } from '/core3d/actor/characters/armedWith.js'
+import { labourClips, poseClips } from '/core3d/actor/characters/poses.js'
 import { learnClip, requestClip } from '/core3d/actor/characters/laterClips.js'
 import dressFighter from '/core3d/actor/characters/dressFighter.js'
 import { description as partisan } from '/core3d/actor/derived/ww2/Partisan.js'
@@ -50,19 +52,21 @@ import { bombers, germanDressOf, models as enemyModels, modelsOf as enemyModelsO
 import LineCover, { lineCovers, models as coverModels } from '/core3d/actor/buildings/LineCover.js'
 import Rural, { rurals } from '/core3d/actor/buildings/Rural.js'
 import { narrowTrackModel } from '/core3d/actor/buildings/Railway.js'
-import { hits } from '/core/gameplay/durability.js'
 import { guns } from '/core3d/actor/derived/ww2Guns.js'
 import { gunnerEye } from '/core3d/actor/flak/FlakView.js'
 import flakGunner, { feetFor, flakSeat } from '/core3d/actor/flak/FlakGunner.js'
-import Impacts from './Impacts.js'
+import Impacts from '/core3d/actor/Impacts.js'
 import EnemyMarks from './EnemyMarks.js'
 import { airAttack } from './AirAttack.js'
-import TrainSounds, { trainSounds } from './TrainSounds.js'
+import TrainSounds from '/core3d/actor/derived/TrainSounds.js'
+import { stationSounds } from './stationSounds.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import StrafedTarget from '/core/gameplay/bodies/aircraft/StrafedTarget.js'
 import makeInterceptor from '/core3d/actor/aircraft/makeInterceptor.js'
 import { creekAt, cutAt, defence, gradeAt, liftAt, menOf, nextSpeed, slopeAt, stretchAt, trackHeight } from './defence.js'
 import forestFloor, { surfaceTexture } from './groundMaterial.js'
+import blast from '/core/gameplay/blast.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 const messages = texts.ostrelj
 /** Where the fight begins, metres down the line, given in the address as `?at=` to try a part of it. */
@@ -189,7 +193,7 @@ export const ostrelj = {
   // the enemies and the riders fire at each other from `enemyRange` metres; a man behind cover kneels `beyondCover`
   // metres beyond it, away from the line; a round striking within `pin` metres of him pins him down; a grenade's
   // burst reaches the men within `blast.reach` metres of it
-  enemyRange: 140, beyondCover: .6, pin: 2.5, blast: { reach: 3, damage: hits.grenade.damage },
+  enemyRange: 140, beyondCover: .6, pin: 2.5,
   // the water station's tower, its tank `aside` of the line, turned `facing` so its spout reaches over it, and its barrels
   water: { aside: -3.4, facing: 0, barrels: [[-1.2, 3, .3], [-.4, 3.6, 1.1], [-1.6, -3.2, 0]] },
   // a man lying on the bank across the line the whole time, watching the train
@@ -223,19 +227,15 @@ export const poses = {
   ground: { rest: 'ground', unarmed: true },
   lie: { rest: 'lie', unarmed: true },
 }
-/** The clips of the poses, by their animation files. */
-const poseClips = { yell: 'Yelling', sit: 'Sitting Idle', sitGun: 'Sitting Gun Motion', ground: 'Sitting On Ground Idle',
-  lie: 'Lying Idle', clap: 'Sitting Clap', fist: 'Sitting Fist Pump', greet: 'Standing Greeting', ...salute }
-
 /**
  * The clips of the riders' work at the felled fir, by their animation files: running there and back with bare hands,
  * their guns left on the wagon (owner), pushing it, and climbing back aboard.
  */
-const workClips = { run: bareHandClips.run, push: 'Pushing', climb: 'Climbing Up Wall' }
+const workClips = { run: bareHandClips.run, ...labourClips }
 
 /** A description that also has the clips of every pose and of the work, under their names. */
 const posing = description => {
-  const animDict = { ...description.animDict, ...poseClips, ...workClips }
+  const animDict = { ...description.animDict, ...poseClips, ...salute, ...workClips }
   return { ...description, animDict, model: { ...description.model, animDict } }
 }
 /**
@@ -370,8 +370,8 @@ export default class OstreljScene extends Scene3D {
     this.addMesh(staff.mesh)
     this.sounds = new TrainSounds({ emit: (file, options) => this.sceneAudio.emit(file, options), rail: this.rail })
     const loop = file => new Sound(file, { profile: 'ambience', loop: true, autoplay: true, beforeStart: true })
-    this.birds = loop(trainSounds.birds)
-    this.audioChildren.push({ sounds: [loop(trainSounds.wind), this.birds] })
+    this.birds = loop(stationSounds.birds)
+    this.audioChildren.push({ sounds: [loop(stationSounds.wind), this.birds] })
     this.outfits = new Map()
     /** Each man's model, and the figure of his first clips, by his body. */
     this.models = new Map()
@@ -1049,7 +1049,10 @@ export default class OstreljScene extends Scene3D {
     stand.y += Math.abs(Math.sin(this.time * steps * Math.PI)) * bob * pace
     // a step on the gravel each time his head is lowest
     const step = Math.floor(this.time * steps)
-    if (pace > .3 && step !== this.lastStep) this.sounds.step()
+    if (pace > .3 && step !== this.lastStep) {
+      const { steps } = stationSounds
+      this.sceneAudio.emit(steps[Math.floor(Math.random() * steps.length)], { profile: 'ambience', beforeStart: true, volume: 1 })
+    }
     this.lastStep = step
     this.camera.position.copy(stand)
     this.camera.lookAt(look.lerp(new THREE.Vector3(0, 1.5, this.train.mesh.position.z),
@@ -1121,7 +1124,7 @@ export default class OstreljScene extends Scene3D {
     this.firearm = firearm
     this.flakView = gun
     const playerModel = new CharacterModel(this.player, { mesh: createPlayerBox({ visible: false }),
-      attackSound: 'aircraft-gun.mp3', attackProfile: 'cannon' })
+      attackSound: gunSounds.aircraftGun.shot, attackProfile: 'cannon' })
     this.audioPlayer = () => playerModel
     this.birds.stop()
     this.sounds.atGun()
@@ -1180,7 +1183,7 @@ export default class OstreljScene extends Scene3D {
       const gun = { ...body.gun, reach: ostrelj.enemyRange }
       body.arm(null)
       Object.assign(body, { reach: gun.reach, damage: [gun.damage, gun.damage] })
-      if (gun.automatic) body.actions.attack = .21
+      if (gun.automatic) body.actions.attack = character.automaticSwing
       boarder.defender = new Defender(body, { enemies: this.targetsAboard, gun, sees, rises: false })
       this.controllers.push(boarder.defender)
     }
@@ -1664,9 +1667,7 @@ export default class OstreljScene extends Scene3D {
 
   /** A grenade bursts at `point`: it wounds or fells the player and the riders within its reach. */
   blast(point) {
-    const { reach, damage } = ostrelj.blast
-    for (const defender of this.defenders)
-      if (defender.alive && Math.hypot(defender.x - point.x, defender.z - point.z) <= reach) defender.takeHit(damage)
+    for (const { body, damage } of blast(point, this.defenders, 'grenade')) body.takeHit(damage)
   }
 
   /**

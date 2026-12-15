@@ -5,6 +5,7 @@ import { blackSS, waffenSSOfficerGreatcoat } from '/core/actor/uniforms.js'
 import armedWith from '/core3d/actor/characters/armedWith.js'
 import { modelsOf } from '/core3d/actor/characters/withClips.js'
 import { motionHips } from '/core3d/loaders.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 // he walks with his pistol raised
 const animDict = {
@@ -33,7 +34,7 @@ export const looks = [
 ]
 
 /** The officer as a body, before his pistol. */
-const officer = { uniform: looks[0].uniform, model: meshModel, animDict, attackSound: 'rifle.mp3', body: { speed: 1.9 } }
+const officer = { uniform: looks[0].uniform, model: meshModel, animDict, attackSound: gunSounds.rifle.shot, body: { speed: 1.9 } }
 
 /** How it looks, sounds and acts, for a character made of a body and its model. */
 export const description = armedWith(officer, luger)

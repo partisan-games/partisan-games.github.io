@@ -6,6 +6,7 @@ import ArtClip from '../ArtClip.js'
 import art from './sBoatArt.js'
 import geometry from '/core/gameplay/sBoatGeometry.js'
 import LaunchFlashes from '/core/actor/effects/LaunchFlashes.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 /**
  * How the German S-boat looks and sounds from above: its hull with its two deck guns turned to their aim, its engine
@@ -19,7 +20,7 @@ export default class SBoatSprite extends HullSprite {
     super(body, art.src, { projection, camera })
     this.gun = new ArtClip(art.gun)
     this.children.push(this.gun)
-    this.shotSound = new Sound('rifle.mp3', { profile: 'rifle', spatial: { getPosition: () => this.position } })
+    this.shotSound = new Sound(gunSounds.rifle.shot, { profile: 'rifle', spatial: { getPosition: () => this.position } })
     this.engineSound = new Sound('engine-boat.mp3', { volume: .25, loop: true, profile: 'engine', spatial: { getPosition: () => this.position } })
     this.sinkingSound = new Sound('water-impact.mp3', { profile: 'impact', spatial: { getPosition: () => this.position } })
     this.sounds.push(this.shotSound, this.engineSound, this.sinkingSound)

@@ -10,7 +10,8 @@ Pregledano: svih 75 foldera u [ww2/tanks](https://github.com/mudroljub/3d-assets
 |---|---|---|
 | German/Panzer I easy print | NDH je od Nemaca dobila Panzer I 1942, za borbu protiv partizana; broj se razlikuje po izvorima, 4 ili 21 ([difesaonline](https://en.difesaonline.it/node/18122), [Wikipedia](https://en.wikipedia.org/wiki/List_of_Croatian_military_equipment_of_World_War_II)) | uvezen ([README](../../assets/models/tank/panzer-i/README.md)) |
 | Hungarian/Toldi I | mađarske brigade u Aprilskom ratu 1941, pri zauzimanju Bačke i Baranje ([tanks-encyclopedia](https://tanks-encyclopedia.com/ww2/hungary/Toldi_Tank.php), [Wikipedia](https://en.wikipedia.org/wiki/38M_Toldi)) | uvezen ([README](../../assets/models/tank/toldi/README.md)) |
-| German/Panzer 38t, Panzer III, Panzer IV, Tiger I, Panther I | nemačke jedinice | već u projektu |
+| German/Panzer 38t, Panzer III, Panzer IV | nemačke jedinice | već u projektu |
+| German/Panther I | dokumentovan kao plen JA, borbena upotreba na ratištu nije potvrđena | istorijska napomena u [podacima o tenkovima](../../data/theatre/tanks.json) |
 | French/R35, SOMUA S35, Hotchkiss H35-39; Yugoslav/Somua, Stuart sa Pak 40 i sa flakom | Jugoslovenska vojska, Nemci, partizani | već u projektu |
 | USA/M4 Sherman; Soviet/SU-85, T-34 | saveznici, Crvena armija 1944 | već u projektu (T-34 kao T-34-85) |
 | German/Jagdpanzer IV/Hetzer easy print | Jagdpanzer 38(t): Nemci, a partizani su zaplenjene vozili do maja 1945 ([tenkovi](../../pages/enciklopedija.html#tenkovi), [BK 0184](https://bandenkampf.blogspot.com/2016/08/bk0184.html)) | uvezen ([README](../../assets/models/tank/jagdpanzer-38t/README.md)) |

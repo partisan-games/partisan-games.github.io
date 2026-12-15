@@ -9,6 +9,17 @@
     "noseDeg": 180,
     "muzzle": [0, 1.701, -2.139]
   },
+  "panzer-35t": {
+    "name": "Panzer 35(t)",
+    "kind": "lightTank",
+    "paint": "dunkelgrau",
+    "shell": "shell37",
+    "file": "tank/panzer-35t/model.glb",
+    "size": 2.423,
+    "noseDeg": 180,
+    "sizeNote": "stvarna visina 2,20 m, bez antene",
+    "muzzle": [0, 1.653, -2.336]
+  },
   "panzer-iii": {
     "name": "Panzer III",
     "kind": "mediumTank",
@@ -159,6 +170,16 @@
     "noseDeg": 180,
     "muzzle": [0.086, 1.434, -2.657]
   },
+  "m13-40": {
+    "name": "M13/40",
+    "kind": "mediumTank",
+    "paint": "italianSand",
+    "shell": "shell37",
+    "file": "tank/m13-40/model.glb",
+    "size": 2.61,
+    "noseDeg": 180,
+    "muzzle": [-0.04, 1.94, -2.069]
+  },
   "zrinyi-ii": {
     "name": "Zrínyi II",
     "kind": "mediumTank",
@@ -201,17 +222,6 @@
     "noseDeg": 0,
     "muzzle": [0.016, 1.904, -4.99],
     "sizeNote": "srednja razmera stvarne dužine i širine trupa, 6,77 i 3,07 m"
-  },
-  "tiger-i": {
-    "name": "Tiger I",
-    "kind": "heavyTank",
-    "paint": "dunkelgrau",
-    "shell": "shell75",
-    "file": "tank/tiger-i/model.fbx",
-    "size": 2.74,
-    "noseDeg": 180,
-    "muzzle": [0.009, 2.076, -4.177],
-    "sizeNote": "model je duži i širi nego što visina daje: stvarna dužina i širina"
   },
   "t-34-lowpoly": {
     "name": "T-34 lowpoly",
@@ -322,6 +332,27 @@
     "size": 2.93,
     "noseDeg": 90,
     "muzzle": [0.024, 1.966, -3.481]
+  },
+  "panzer-iv-h": {
+    "name": "Panzer IV H",
+    "physicalModel": "panzer-iv",
+    "kind": "mediumTank",
+    "paint": "dunkelgrau",
+    "shell": "shell75",
+    "file": "tank/panzer-iv-h/german-dunkelgrau.glb",
+    "size": 2.51,
+    "noseDeg": 0,
+    "muzzle": [0, 1.945, -3.518]
+  },
+  "stug-iv": {
+    "name": "StuG IV",
+    "kind": "mediumTank",
+    "paint": "dunkelgrau",
+    "shell": "shell75",
+    "file": "tank/stug-iv/model.glb",
+    "size": 2.2,
+    "noseDeg": 90,
+    "muzzle": [0.025, 1.351, -3.45]
   },
   "stug-iii-g": {
     "name": "StuG III G",
@@ -548,6 +579,24 @@
     "size": 2.141,
     "noseDeg": 180
   },
+  "sdkfz-251-lowpoly": {
+    "name": "Sd.Kfz. 251 (lowpoly)",
+    "physicalModel": "sdkfz-251",
+    "kind": "armoredCar",
+    "paint": "dunkelgrau",
+    "file": "vehicle/armored-car/sdkfz-251-lowpoly/model.glb",
+    "size": 2.133,
+    "noseDeg": 180
+  },
+  "sdkfz-251-applepie": {
+    "name": "Sd.Kfz. 251 (Applepie)",
+    "physicalModel": "sdkfz-251",
+    "kind": "armoredCar",
+    "paint": "dunkelgrau",
+    "file": "vehicle/armored-car/sdkfz-251-applepie/german-dunkelgrau.glb",
+    "size": 2.11,
+    "noseDeg": 0
+  },
   "sdkfz-232-8rad": {
     "name": "Sd.Kfz. 232 (8-Rad)",
     "kind": "armoredCar",
@@ -604,14 +653,6 @@
     "size": 2.26,
     "noseDeg": -90,
     "muzzle": [-0.05, 1.69, -1.51]
-  },
-  "wespe": {
-    "name": "Wespe",
-    "kind": "mediumTank",
-    "paint": "dunkelgrau",
-    "file": "tank/wespe/model.glb",
-    "size": 2.3,
-    "noseDeg": 90
   },
   "sdkfz-7-2": {
     "name": "Sd.Kfz. 7/2",
@@ -732,6 +773,43 @@
     "file": "vehicle/truck/zis-5/model.glb",
     "size": 2.907,
     "noseDeg": 90
+  },
+  "zis-5-flatbed": {
+    "name": "ZIS-5 (bez cerade)",
+    "physicalModel": "zis-5",
+    "kind": "truck",
+    "paint": "green4BO",
+    "file": "vehicle/truck/zis-5-flatbed/model.glb",
+    "size": 2.168,
+    "noseDeg": 90
+  },
+  "zundapp-ks750": {
+    "name": "Zündapp KS 750",
+    "physicalModel": "zundapp-ks750",
+    "kind": "motorcycle",
+    "paint": "dunkelgrau",
+    "file": "vehicle/motorcycle/zundapp-ks750/model.glb",
+    "size": 1.076,
+    "noseDeg": 180,
+    "sizeNote": "stvarna dužina, 2,385 m"
+  },
+  "zundapp-ks750-solo": {
+    "name": "Zündapp KS 750 (bez prikolice)",
+    "physicalModel": "zundapp-ks750",
+    "kind": "motorcycle",
+    "paint": "dunkelgrau",
+    "file": "vehicle/motorcycle/zundapp-ks750-solo/model.glb",
+    "size": 0.995,
+    "noseDeg": 180,
+    "sizeNote": "u razmeri kompleta, po dužini KS 750 sa prikolicom, 2,385 m"
+  },
+  "steyr-rso": {
+    "name": "Steyr RSO",
+    "kind": "truck",
+    "paint": "dunkelgrau",
+    "file": "vehicle/truck/steyr-rso/german-dunkelgrau.glb",
+    "size": 2.53,
+    "noseDeg": 180
   },
   "katyusha": {
     "name": "Katjuša",

@@ -52,6 +52,8 @@ import { durability } from '/core/gameplay/durability.js'
 import { texts } from '/scenes/texts.js'
 import { uiTexts } from '/ui/texts.js'
 import { attackLabels } from '/core/io/keys.js'
+import blast from '/core/gameplay/blast.js'
+import runOver from '/core/gameplay/runOver.js'
 
 /** The dresses of `character`'s default look in each of its faces of the look book, for a level to give in turn. */
 const facedDresses = character => facesOf(character).map(({ dress }) => dress)
@@ -302,12 +304,12 @@ export default class Tank3DScene extends Scene3D {
     this.add(hand, hand.grenade, new GrenadeModel(hand.grenade), new GrenadeInHand(hand, model.mesh, grenadeModels.stick))
   }
 
-  /** A grenade's burst at `point` takes armour from the tank close by and kills the men by it. */
+  /**
+   * A grenade's burst at `point` takes a fifth of a light tank from the tank close by and kills the men by it, German
+   * or insurgent.
+   */
   burst(point, tank) {
-    const { grenade } = kraljevo
-    const away = body => Math.hypot(body.x - point.x, body.z - point.z)
-    if (away(tank) <= grenade.tank) tank.takeHit(grenade.damage)
-    for (const man of [...this.enemies, ...this.comrades]) if (man.alive && away(man) <= grenade.men) man.takeHit(grenade.damage)
+    for (const { body, damage } of blast(point, [tank, ...this.enemies, ...this.comrades], 'grenade')) body.takeHit(damage)
   }
 
   update(dt, t) {
@@ -333,9 +335,7 @@ export default class Tank3DScene extends Scene3D {
     this.sun.target.position.set(x, 0, z)
     this.sun.position.set(x + aside, above, z + along)
     // a soldier the tank drives over dies
-    this.enemies.forEach(enemy => {
-      if (Math.hypot(enemy.x - x, enemy.z - z) < 1.5) enemy.takeHit(enemy.health.current)
-    })
+    for (const enemy of runOver({ x, z, speed: this.player.speed, kind: 'tank' }, this.enemies)) enemy.takeHit(enemy.health.current)
 
     if (townTaken({ x, z }, this.comrades)) this.victory(text.victory)
     if (this.comrades.every(comrade => comrade.dead)) this.lose(text.comradesFallen)

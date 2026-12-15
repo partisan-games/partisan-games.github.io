@@ -44,21 +44,6 @@
     ],
     "lossless": true
   },
-  "tank/tiger-i/a80e4e1c-82ed-4e8f-9efc-2c3f907dbb71.webp": {
-    "inputSha256": "dcebce5a476156f08868c4fd514a7515c8e338bbb2372d1b7afb785da37d48eb",
-    "outputSha256": "cdb360be2c5a53befc91c4a305867a469a510dee32496d73d8e8bcbc6ee70c69",
-    "bytesBefore": 289662,
-    "bytesAfter": 80822,
-    "pixelsBefore": [
-      1024,
-      1024
-    ],
-    "pixelsAfter": [
-      512,
-      512
-    ],
-    "lossless": false
-  },
   "vehicle/car/volkswagen-typ-82e/ColormapGloss1_baseColor.webp": {
     "inputSha256": "6f00015377dba8d310391067d60575dd5aff5caecbd480ee10b0b28c8f61e33b",
     "outputSha256": "e50bb9e14d43a117c8405ca1e2d0415888013f4969220ac9cc154a84153bd2e6",

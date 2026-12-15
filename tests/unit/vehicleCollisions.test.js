@@ -8,10 +8,10 @@ import Vehicle, { vehicleKinds } from '/core/gameplay/bodies/vehicles/Vehicle.js
 import GunCarrier, { gunCarrierKinds } from '/core/gameplay/bodies/vehicles/GunCarrier.js'
 import GameClock from '/core/runtime/GameClock.js'
 
-function pair(model = 'tiger-i') {
+function pair(model = 'isu-152') {
   const clock = new GameClock()
   const driver = new Tank({ clock, x: 0, random: () => 1 })
-  const other = new Tank({ clock, x: 10, yaw: Math.PI, performance: modelPerformance[model], random: () => 1 })
+  const other = new Tank({ clock, x: 10, yaw: Math.PI, performance: { physical: stats[model] }, random: () => 1 })
   driver.vx = 8
   other.vx = -4
   return { driver, other, contacts: new VehicleCollisions(driver) }
@@ -20,7 +20,7 @@ function pair(model = 'tiger-i') {
 test('bodies share the physical model, including performance variants with a shared drawing', () => {
   const clock = new GameClock()
   assert.equal(new Tank({ clock }).physical, stats.partisanTank)
-  assert.equal(new Tank({ clock, kind: tankKinds.german }).physical, stats['tiger-i'])
+  assert.equal(new Tank({ clock, kind: tankKinds.german }).physical, stats['panzer-iv'])
   assert.equal(new Tank({ clock, performance: modelPerformance['m15-42'] }).physical, stats['m15-42'])
   assert.equal(new Vehicle({ kind: vehicleKinds.truck }).physical, stats['opel-blitz'])
   assert.equal(new GunCarrier({ clock, kind: gunCarrierKinds.halftrack }).physical, stats['sdkfz-251'])
@@ -31,20 +31,20 @@ test('bodies share the physical model, including performance variants with a sha
 })
 
 test('physical masses give four collision ranks; damage scales with speed and the opponent mass', () => {
-  assert.deepEqual(['bmw-r75', 'opel-blitz', 'sdkfz-222', 'sdkfz-251', 'somua-s35', 'tiger-i']
+  assert.deepEqual(['bmw-r75', 'opel-blitz', 'sdkfz-222', 'sdkfz-251', 'somua-s35', 'isu-152']
     .map(id => collisionRank(stats[id])), [1, 1, 2, 2, 3, 4])
   const damage = id => collisionDamage(stats.partisanTank, stats[id], 12).first
   assert.ok(damage('bmw-r75') < damage('opel-blitz'))
   assert.ok(damage('opel-blitz') < damage('sdkfz-251'))
   assert.ok(damage('sdkfz-251') < damage('somua-s35'))
-  assert.ok(damage('somua-s35') < damage('tiger-i'))
-  const slow = collisionDamage(stats.partisanTank, stats['tiger-i'], 6)
-  assert.equal(slow.first * 4, damage('tiger-i'))
-  const reverse = collisionDamage(stats['tiger-i'], stats.partisanTank, 6)
+  assert.ok(damage('somua-s35') < damage('isu-152'))
+  const slow = collisionDamage(stats.partisanTank, stats['isu-152'], 6)
+  assert.equal(slow.first * 4, damage('isu-152'))
+  const reverse = collisionDamage(stats['isu-152'], stats.partisanTank, 6)
   assert.equal(slow.first, reverse.second)
   assert.equal(slow.second, reverse.first)
-  assert.equal(collisionDamage(undefined, stats['tiger-i'], 12), null)
-  assert.equal(collisionDamage(stats.partisanTank, stats['tiger-i'], 0), null)
+  assert.equal(collisionDamage(undefined, stats['isu-152'], 12), null)
+  assert.equal(collisionDamage(stats.partisanTank, stats['isu-152'], 0), null)
 })
 
 test('a heavy tank crushes soft and light armored vehicles, but not another tank', () => {
@@ -71,7 +71,7 @@ test('head-on contact stops both tanks and damages once until they separate', ()
   other.x = 6
   contacts.resolve([other], 1)
   assert.ok(driver.alive && other.alive)
-  assert.ok(driver.health.current < driver.health.maximum * .5, 'a Tiger inflicts substantial damage')
+  assert.ok(driver.health.current < driver.health.maximum * .5, 'a heavy tank inflicts substantial damage')
   assert.equal(driver.vx, 0)
   assert.equal(other.vx, 0)
   assert.equal(contacts.blocked, true)

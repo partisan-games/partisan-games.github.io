@@ -8,7 +8,7 @@ Tri spoljašnja albeda izvornog izgleda Hotchkissa H35 sada imaju 512 × 512. Po
 
 Sd.Kfz. 233 ima albedo ploča 512 × 512 umesto 1024 × 1024. Slika guma, UV, normale, svi čvorovi i komprimovani geometrijski tokovi ostaju bajtovski isti. Fajl je 274.984 umesto 348.772 bajta.
 
-Tiger I koristi mapu 512 × 512 umesto 1024 × 1024, a Volkswagen 82E mapu 512 × 256 umesto 1024 × 512. FBX fajlovi i svi čitaoci mapa ostaju isti. To su postojeće teksture, umanjene Lanczos filtrom. Hotchkiss i Sd.Kfz. 233 čuvaju umanjene piksele lossless WebP-om. Dve fotografske mape koriste postojeći standard q90.
+Volkswagen 82E koristi mapu 512 × 256, umanjenu Lanczos filtrom i čuvanu kao WebP u kvalitetu q90. Hotchkiss i Sd.Kfz. 233 čuvaju umanjene piksele lossless WebP-om.
 
 ## Hrapavost BR 50
 

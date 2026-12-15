@@ -90,7 +90,7 @@ Vlasnikovi nazivi koji se koriste u razgovoru, a nisu očigledni iz koda.
 | Kraljica | Boss, najjači protivnik nivoa; u Visu He 111 ([AttackPlane](../core/gameplay/bodies/aircraft/AttackPlane.js) vrste `boss`) | Vis |
 | Kuća-bunker | [Bunker](../core/objects/Bunker.js) sa [mitraljescem](../core/gameplay/bodies/soldiers/MachineGunner.js) u prozoru; betonski bunker Za Trst je drugo telo ([Bunker](../core/gameplay/bodies/artillery/Bunker.js)) | Krupanj, Ustanak |
 | Minobacač | [Mortar](../core/gameplay/bodies/artillery/Mortar.js); [posada](../core/gameplay/bodies/soldiers/CannonCrew.js) je zaseban akter | Ustanak |
-| Molotovljev koktel | [ThrownMolotov](../scenes/belgrade/ThrownMolotov.js): obara pešake i pali vozilo | Otpisani |
+| Molotovljev koktel | [ThrownMolotov](../core/actor/effects/ThrownMolotov.js): obara pešake i pali vozilo | Otpisani |
 | Nišandžija, punilac | Posada topa; pogoci prvo obore nišandžiju | Jablanica |
 | Odred, juriš | [Assault](../core/gameplay/controllers/Assault.js) sa odredom `Squad`: skokovi od zaklona do zaklona | Kraljevo |
 | Poljski top | [FieldGun](../core/gameplay/bodies/artillery/FieldGun.js) | katalog |
@@ -100,5 +100,5 @@ Vlasnikovi nazivi koji se koriste u razgovoru, a nisu očigledni iz koda.
 | Potisak | Napunjena snaga hica tenka, traka gore desno ([TankGun](../core3d/physics/TankGun.js)) | Kraljevo |
 | Predaja | Spuštanje zastave i ponuda predaje branilaca ([SurrenderChoice](../scenes/jablanica/SurrenderChoice.js)) | Jablanica |
 | Tenkić | [Tank](../core/gameplay/bodies/vehicles/Tank.js), isto telo za igrača i neprijatelje | Tenkići, Za Trst |
-| Vojnici bočno | Telo [SideSoldier](../core/gameplay/bodies/soldiers/SideSoldier.js) i prikaz [SideSoldierSprite](../core/actor/soldiers/SideSoldierSprite.js), zajednički za sve bočne igre | Ustanak, Franjo Kluz, Za Trst, Neretva, Krupanj, The Germans Advance |
-| Vojnici spreda | Telo [FrontSoldier](../core/gameplay/bodies/soldiers/FrontSoldier.js) i prikaz [FrontSoldierSprite](../core/actor/soldiers/FrontSoldierSprite.js), zajednički za sve igre spreda | Neretva, Otpisani, Drvar |
+| Vojnici bočno | Telo [SideSoldier](../core/gameplay/bodies/soldiers/SideSoldier.js) i prikaz [SideSoldierSprite](../core/actor/soldiers/SideSoldierSprite.js), zajednički za sve 2D igre, bočne i spreda; pogled bira atlas | Ustanak, Franjo Kluz, Za Trst, Neretva, Otpisani, Krupanj, The Germans Advance |
+| Vojnici spreda | U 2D isti vojnik kao bočno, sa pogledom spreda, upravljačem [ViewerFighter](../core/gameplay/controllers/ViewerFighter.js) koji puca na igrača i otvorom [OpeningView](../core/actor/OpeningView.js) (rov, zaklon, prozor); u 3D telo [FrontSoldier](../core/gameplay/bodies/soldiers/FrontSoldier.js) | Neretva, Otpisani, Drvar |

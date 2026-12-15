@@ -9,6 +9,7 @@ import * as mitchellModule from '/core3d/aircraft/derived/Mitchell.js'
 import * as spitfireModule from '/core3d/aircraft/derived/Spitfire.js'
 import * as messerschmittModule from '/core3d/aircraft/derived/Messerschmitt.js'
 import { aircraft as aircraftPool } from '/core3d/aircraft/derived/ww2Aircraft.js'
+import { outOfWar } from '../outOfWar.js'
 import * as towerModule from '/core/gameplay/bodies/buildings/Tower.js'
 import * as warplaneModule from '/core/gameplay/bodies/aircraft/Warplane.js'
 import * as interceptorModule from '/core/gameplay/bodies/aircraft/Interceptor.js'
@@ -33,6 +34,7 @@ import EnemyGun, * as enemyGunModule from '/core3d/actor/artillery/EnemyGun.js'
 import EnemyGunModel from '/core3d/actor/artillery/EnemyGunModel.js'
 import { flightInPlace } from './helpers.js'
 import controlSurfaces from '/core3d/actor/aircraft/controlSurfaces.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 /** Seconds the loaded field gun waits before it recoils. */
 const firingPause = 1
@@ -155,7 +157,7 @@ const bomber = (plane, looks) => async(stage, _way, look) => {
     stage.setLook(look)
   }
   const guns = new GunTurrets({ plane: body, clock: stage.session.clock, turrets: plane.description.turrets })
-  stage.add(body, model, guns, new ProjectilesModel(guns, { shotSound: 'aircraft-gun.mp3' }))
+  stage.add(body, model, guns, new ProjectilesModel(guns, { shotSound: gunSounds.aircraftGun.shot }))
   const steered = steeredBy(stage, model, body)
   playerControls(stage, input => new WarplaneKeys(steered, input, { bombKey: inputLayouts.warplane.bombKey, guns,
     release: () => body.dropBomb() }), inputLayouts.warplane)
@@ -201,7 +203,7 @@ export const aircraft = [
   { id: 'lovac-spitfire-3d', name: 'Supermarine Spitfire', block: interceptorModule,
     stage: Stage3D, create: fighter(spitfireModule) },
   // the planes of the pool, for games to fly (owner, 2026-12-03)
-  ...Object.entries(aircraftPool).map(([id, plane]) => ({ id: `${id}-3d`, name: plane.name,
+  ...Object.entries(aircraftPool).filter(([id, { name }]) => !outOfWar(id, name)).map(([id, plane]) => ({ id: `${id}-3d`, name: plane.name,
     block: interceptorModule, stage: Stage3D,
     create: fighter(plane),
     bomber: pooledBombers.has(id) })),

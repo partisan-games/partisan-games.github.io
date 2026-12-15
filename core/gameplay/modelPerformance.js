@@ -29,6 +29,6 @@ export const modelPerformance = {
   partisanTank: { speed: 1.05, ...toughness('mediumTank'), firepower: 1.1, physical: modelStatistics.partisanTank },
   'stug-iii': { speed: .95, ...toughness('mediumTank'), firepower: 1.1, physical: modelStatistics['stug-iii'] },
   'm15-42': { speed: .9, ...toughness('mediumTank'), firepower: .8, physical: modelStatistics['m15-42'] },
-  'tiger-i': { speed: .9, ...toughness('heavyTank'), firepower: 1.3, physical: modelStatistics['tiger-i'] },
+  'panzer-iv': { speed: .9, ...toughness('heavyTank'), firepower: 1.3, physical: modelStatistics['panzer-iv'] },
   'somua-s35': { speed: .8, ...toughness('mediumTank'), firepower: .7, physical: modelStatistics['somua-s35'] },
 }

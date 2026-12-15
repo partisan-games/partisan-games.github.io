@@ -5,6 +5,7 @@ import Sound from '/core/io/audio/SoundSource.js'
 import { wreckFor } from '/core/actor/wreckView.js'
 import GunCrew from './GunCrew.js'
 import LaunchFlashes, { cannonFlash } from '/core/actor/effects/LaunchFlashes.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 const base = 'game-ready/artiljerija/pak38-postolje.webp'
 
@@ -22,7 +23,7 @@ export default class AntiTankGunSprite extends BodySprite {
     this.barrel = new Barrel({ src: 'game-ready/artiljerija/pak38-cev.webp', facing: -1, crop: [0, 0, 90, 8] }, this)
     this.barrel.position.z = z
     this.children.push(this.barrel)
-    this.shotSound = new Sound('cannon-shot.mp3', { profile: 'cannon', spatial: { getPosition: () => this.position } })
+    this.shotSound = new Sound(gunSounds.cannon.shot, { profile: 'cannon', spatial: { getPosition: () => this.position } })
     this.sounds.push(this.shotSound)
     this.shotsSeen = body.shotsFired
     this.children.push(new LaunchFlashes(this, [body.shells], cannonFlash))

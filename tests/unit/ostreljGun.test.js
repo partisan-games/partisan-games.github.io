@@ -31,7 +31,7 @@ async function gunScene(t) {
   const { default: Train, modelsOf } = await import('/core3d/actor/derived/Train.js')
   const { guns } = await import('/core3d/actor/derived/ww2Guns.js')
   const { default: OstreljScene } = await import('/scenes/ostrelj/Main.js')
-  const { default: TrainSounds } = await import('/scenes/ostrelj/TrainSounds.js')
+  const { default: TrainSounds } = await import('/core3d/actor/derived/TrainSounds.js')
   await requestModels([...modelsOf(ostrelj.train), guns['flakvierling-38'].model])
   const train = new Train(ostrelj.train)
   const scene = Object.assign(Object.create(OstreljScene.prototype),

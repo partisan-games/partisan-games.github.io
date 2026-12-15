@@ -31,4 +31,4 @@
 - **Batina, 11–29. novembar 1944:** dokumentovan je divizion jurišnih topova 7. SS divizije 17. novembra; verzija pojedinačnog vozila nije poznata ([zapis o divizionu](https://znaci.org/00001/200_17.pdf), [SABA RH](https://sabh.hr/spomen-na-batinsku-bitku/)). Sovjetske i jugoslovenske jedinice forsirale su Dunav; 51. divizija za prve talase koristila je ribarske i druge lokalno prikupljene čamce ([pregled](https://sh.wikipedia.org/wiki/Batinska_bitka), [Batinska operacija, str. 31](https://znaci.org/00001/152_3.pdf#page=9)).
 - **Trajanje:** Sremski front od 21. oktobra 1944. do proboja 12. aprila 1945 ([Ministarstvo odbrane](https://www.mod.gov.rs/lat/10820/proboj-sremskog-fronta-10820)).
 
-Zamena crteža zadržava prethodne sudarne mere, osu i dužinu cevi, putanju granate, brzinu i snagu tenkova. Poslednji protivnik zato koristi prethodni borbeni profil tiger-i, koji čuva postojeći balans duela. [Priključak arta](Main.js).
+Poslednji protivnik koristi crtež i masu Panzera IV. Borbeni profil čuva dosadašnje sudarne mere, geometriju cevi, brzinu i snagu u duelu. [Priključak arta](Main.js).

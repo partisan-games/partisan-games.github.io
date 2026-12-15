@@ -1,5 +1,6 @@
 import { partisanMixed, italianField } from './uniforms.js'
 import { italianMovement } from './actionArt.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 const four = ms => [ms, ms, ms, ms]
 
@@ -39,7 +40,7 @@ const italianRiseFront = {
 /** The Italian rifleman shares the skirmisher's 2.2 × 2 m box; the sheet retains detail at 5×, his walk in its own. */
 const italianRifleman = {
   uniform: italianField, firearm: 'carcanoM91',
-  view: 'side', src: 'game-ready/vojnici/italijanski-strelac-sprites.webp', sound: 'rifle.mp3', soundVolume: .25,
+  view: 'side', src: 'game-ready/vojnici/italijanski-strelac-sprites.webp', sound: gunSounds.rifle.shot, soundVolume: .25,
   width: 440, height: 400, gutter: 4, anchor: { x: 220, y: 340 }, bounds: [0, -60, 440, 340],
   clips: {
     crouch: { row: 0, ms: four(350), loop: true },

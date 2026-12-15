@@ -6,6 +6,7 @@ import ShellSprite from '/core/actor/projectiles/ShellSprite.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import { bodyImage, wreckFor } from '/core/actor/wreckView.js'
 import atlasFrame from '/core/actor/atlasFrame.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 /**
  * How a tank body looks and sounds in 2D, from its atlas `art` (vehicleArt.js), which points the way `facing` says
@@ -25,7 +26,7 @@ export default class TankSprite extends BodySprite {
     this.flash.position.z = z
     this.armorHits = art.damageSrc && new GameObject2D(art.damageSrc, { visible: false })
     this.shellViews = this.projectileViews
-    this.shotSound = new Sound('cannon-shot.mp3', { volume: .8, profile: 'cannon', spatial: { getPosition: () => this.shotPoint ?? this.position } })
+    this.shotSound = new Sound(gunSounds.cannon.shot, { volume: .8, profile: 'cannon', spatial: { getPosition: () => this.shotPoint ?? this.position } })
     this.loadSound = new Sound('cannon-load.mp3', { volume: .4, profile: 'cannon', spatial: { getPosition: () => this.position } })
     this.engineSound = new Sound('engine-diesel.mp3', { volume: .2, loop: true, profile: 'engine', spatial: { getPosition: () => this.position } })
     this.sounds.push(this.shotSound, this.loadSound, this.engineSound)

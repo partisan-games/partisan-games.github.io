@@ -4,9 +4,11 @@
 
 Katalog je za predmete i aktere, ne za scene: pozornica prikazuje jednog aktera, a protivnika ili metu zamenjuje nevidljivi zamenik, kao lovcu Bf 109 zamenik bombardera. Više aktera koji deluju jedan na drugog uvodi se tek ako vlasnik to zatraži. U katalogu su samo akteri iz Drugog svetskog rata; drugi, kao Humvee i lopta avatara, nisu ni kad ih igre koriste. Akter koga igra vozi kroz fiziku prikazuje se izgledom i animacijama, bez fizike.
 
-Katalog pokazuje i modele van jugoslovenskog ratišta ([spisak](../catalog/outOfWar.js), `outOfWar`), sve koje imamo sređene (vlasnik), i druge modele istog aviona.
+Katalog i enciklopedija koriste istu oznaku `outOfWar` iz [podataka o ratištu](STATISTIKE.md#mašine) i iz prikaza izostavljaju tako označene modele (vlasnik).
 
-Bazen nije beskonačan: uvozi se samo tip koji je bio, ili je mogao biti, na jugoslovenskom ratištu ili blizu njega, kao Tiger I ili sovjetska vozila koja su prošla kroz Mađarsku, Rumuniju ili Bugarsku; tip sa udaljenih ratišta, kao japanska vozila, ne uvozi se ni kad je model dostupan (vlasnik). Izuzetak su oklopni vozovi: uvozi se svaki koji je u Drugom svetskom ratu imala neka od zaraćenih strana u Evropi, i kad nije bio u Jugoslaviji (vlasnik).
+Iz projekta se uklanjaju modeli i pripadajući resursi za tipove koji se vode kao odsutni sa jugoslovenskog ratišta. Sporni i nepotvrđeni tipovi ostaju u projektu sa zabeleženim istorijskim statusom (vlasnik).
+
+Predlažemo samo 3D modele dostupne za preuzimanje sa najviše 100.000 poligona (vlasnik). Pre predloga proveravamo da li se tip vozila već vodi u enciklopediji. Ako zapis nedostaje, prvo ga dodajemo sa izvorom i statusom prisustva na ratištu (vlasnik).
 
 ## Pominjanje likova u razgovoru
 
@@ -23,13 +25,13 @@ Kad agent pominje konkretnog lika, uz ime daje klikabilan link do njegove stavke
 
 ## 2D katalog kao bazen predmeta
 
-2D katalog je bazen kompletnih predmeta sa standardnim stanjima, zajednički za sve igre; cilj je da svi vojnici postanu [kompletni likovi](ART.md#kompletan-lik-i-pogledi). Svaki predmet mora moći da uđe u svaku igru svog pogleda, na primer svaki vojnik spreda i u Neretvu i u Otpisane. Pogled se čita iz atlasa (`art.view`, odnosno `artViews`), ne iz igre ili imena fajla.
+2D katalog je bazen kompletnih predmeta sa standardnim stanjima, zajednički za sve igre; cilj je da svi vojnici postanu [kompletni likovi](ART.md#kompletan-lik-i-pogledi). Svaki predmet mora moći da uđe u svaku igru svog pogleda, na primer svaki vojnik spreda i u Neretvu i u Otpisane: igre uzimaju isto telo, prikaz i atlas kao katalog, a dodaju samo upravljač i scenografiju (otvor rova ili prozora). Pogled se čita iz atlasa (`art.view`, odnosno `artViews`), ne iz igre ili imena fajla.
 
 Isti vojnik sa oba borbena pogleda ima jednu stavku direktno na vrhu svoje frakcije i izbor „Pogled: Bočno / Spreda”, koji čuva veličinu figure i kadriranje. Partizani su frakcija igrača: bočni prikaz im je dovoljan i stoje direktno u frakciji, bez podnaslova „Bočno”. Kod neprijatelja podgrupe „Bočno” i „Spreda” služe likovima sa jednim borbenim pogledom. Avioni su grupisani bočno i odozgo; vozila se ne grupišu po pogledu.
 
 ## Stavke kataloga i varijante
 
-- **Jedan tip i model vozila je jedna stavka.** Mali čamac, patrolni brod, desantna teglenica i različiti modeli tenkova imaju zasebne stavke, i kad koriste istu klasu; različiti modeli se ne skrivaju pod „Varijacije”. Svaki 3D model je zasebna stavka, i drugi model istog tipa, kao lakši ili detaljniji, i nikad se dva modela ne spajaju u jednu stavku kao njeni izgledi; lakši model nosi čist naziv i adresu (`ba-20`, „BA-20”), a teži redni broj (`ba-20-2`, „BA-20 (2)”), pa i fascikla modela prati to ime; varijacije su samo izgledi jednog modela (vlasnik; [bazen vozila](../data/ww2Vehicles.json)). Svi 3D modeli iz Drugog svetskog rata koje projekat ima su u katalogu, osim preteških, kao [haubice](../assets/models/weapon/cannon/ww2-gun.fbx) sa tri puta više trouglova od poljskog topa (vlasnik).
+- **Jedan tip i model vozila je jedna stavka.** Mali čamac, patrolni brod, desantna teglenica i različiti modeli tenkova imaju zasebne stavke, i kad koriste istu klasu; različiti modeli se ne skrivaju pod „Varijacije”. Svaki 3D model je zasebna stavka, i drugi model istog tipa, kao lakši ili detaljniji, i nikad se dva modela ne spajaju u jednu stavku kao njeni izgledi; lakši model nosi čist naziv i adresu (`ba-20`, „BA-20”), a teži redni broj (`ba-20-2`, „BA-20 (2)”), pa i fascikla modela prati to ime; varijacije su samo izgledi jednog modela (vlasnik; [bazen vozila](../data/ww2Vehicles.json)). Za prikaz model mora da ispuni kriterijum ratišta i da bude dovoljno lagan za pozornicu kataloga (vlasnik).
 - **Jedan vojnik ima jedno mesto.** Isti lik sa svojim licem ostaje jedna stavka, a različiti ljudi zasebne, i kad dele 3D model tela. Izuzetak su stavke koje je vlasnik spojio u jednu sa izborom „Lik”, kao [italijanski vojnik](../pages/catalog.html#3d/vojnici/italijani/vojnik) i Radnik sa licima Brke i logoraša (vlasnik). Lik menja samo lice, ne visinu modela (vlasnik). Isti akter okrenut na drugu stranu nije posebna stavka.
 - **Jedan model je jedna stavka, ma koliko igara ga koristi.** Igra koja upotrebi postojeći model, i kad ga obavija svojim telom, fizikom ili podacima o mecima, ne dodaje novu stavku pod drugim imenom, nego se upisuje u igre postojeće (`game`); pre dodavanja stavke proveri da li njen model već ima stavku (vlasnik).
 - **Katalog ne prikazuje scene borbe** (vlasnik): stavka je model sa svojim izgledima, oružjem i pokretima, a ne prizor iz nivoa, kao vojnik iza zaklona koji puca na nevidljivu metu ili bombaš koji gađa vagon koji prolazi.

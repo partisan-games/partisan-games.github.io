@@ -12,6 +12,7 @@ import { canvas2d } from '/core/io/canvas2d.js'
 import { ambush } from './Ambush.js'
 import { cameraAt, soldiers, tankAt, tanks } from './Battle.js'
 import { focalLength, horizon, width } from './Meadow.js'
+import blast from '/core/gameplay/blast.js'
 
 const kinds = { rifleman: sideSoldiers.germanInfantry, gunner: sideSoldiers.germanGunner,
   backpack: sideSoldiers.germanPackInfantry, officer: sideSoldiers.germanOfficer }
@@ -111,9 +112,8 @@ export default class BattleScene {
     const target = this.tanks.at(-1)
     if (Math.abs(point.x - target.x) < 2.5 && Math.abs(point.z - target.z) < 1.5)
       target.actor.takeHit(hits.grenade.damage)
-    for (const { body } of this.infantry)
-      if (Math.hypot(body.x - point.x, body.z - point.z) <= ambush.blastRadius)
-        body.takeHit(hits.grenade.damage, this.bomber)
+    for (const { body, damage } of blast(point, this.infantry.map(({ body }) => body), 'grenade'))
+      body.takeHit(damage, this.bomber)
 
   }
 

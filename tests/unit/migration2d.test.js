@@ -31,15 +31,15 @@ test('neretva aiming waits for game updates and its health cannot fall below zer
   scene.init()
   scene.clear = () => {}
   t.after(() => scene.end())
-  const [{ body: soldier }] = scene.sveSvabe
+  const [{ body: soldier, fighter }] = scene.sveSvabe
   for (const rovovi of scene.ucestalost.keys()) scene.ucestalost.set(rovovi, 0)
-  soldier.setState('aim')
-  scene.update(soldier.aimTime - .1)
-  assert.equal(soldier.state, 'aim')
+  fighter.raise()
+  scene.update(fighter.aimTime - .1)
+  assert.ok(soldier.aiming && soldier.state === 'idle')
   assert.equal(scene.energija, 100)
   scene.update(.11)
   assert.equal(soldier.state, 'attack')
-  scene.update(soldier.shotInterval)
+  scene.update(soldier.kind.weapon.interval)
   assert.ok(scene.energija < 100, 'his round hits the defender')
   scene.health.damage(1000)
   assert.equal(scene.energija, 0)
@@ -53,23 +53,21 @@ test('neretva: a German rifleman ducks after two rounds, a gunner after a short 
   t.after(() => scene.end())
   for (const rovovi of scene.ucestalost.keys()) scene.ucestalost.set(rovovi, 0)
   const fire = firearm => {
-    const { body } = scene.bliziRovovi.find(({ view }) => view.art.firearm === firearm)
+    const { fighter } = scene.bliziRovovi.find(({ art }) => art.firearm === firearm)
     const before = scene.energija
-    body.setState('aim')
+    fighter.raise()
     let time = 0
-    for (; body.state !== 'idle' && time < 20; time += 1 / 30) scene.update(1 / 30)
+    for (; fighter.risen && time < 20; time += 1 / 30) scene.update(1 / 30)
     return { time, harm: before - scene.energija }
   }
-  // each draws his muzzle flash as he fires
-  for (const { body, view } of scene.bliziRovovi.slice(0, 2)) {
-    body.setState('aim')
-    scene.update(body.aimTime + .01)
-    view.clip.draw = () => true
-    view.flash = { naturalWidth: 8, naturalHeight: 8 }
-    const ctx = { drawImage: t.mock.fn(), save() {}, restore() {}, beginPath() {}, rect() {}, clip() {} }
-    view.render(ctx)
-    assert.equal(ctx.drawImage.mock.callCount(), 1, view.art.firearm)
-    body.ceaseFire()
+  // each shows his muzzle flash as he fires
+  for (const { body, view, fighter } of scene.bliziRovovi.slice(0, 2)) {
+    const flash = t.mock.method(view.view.flash, 'start')
+    fighter.raise()
+    let time = 0
+    for (; !body.shotsFired && time < 10; time += 1 / 30) scene.update(1 / 30)
+    assert.equal(flash.mock.callCount(), 1, view.view.art.firearm)
+    fighter.duck()
   }
   const rifle = fire('kar98k')
   const burst = fire('mp40')
@@ -85,17 +83,17 @@ test('neretva raises hidden soldiers now and then, the routed Chetniks half as o
   t.after(() => scene.end())
   t.mock.method(Math, 'random', () => .012)
   scene.update(.5)
-  assert.ok(scene.daljiRovovi.every(({ body }) => body.state === 'idle'), 'the far row rises less often')
-  assert.ok(scene.bliziRovovi.every(({ body }) => body.state === 'aim'))
+  assert.ok(scene.daljiRovovi.every(({ fighter }) => !fighter.risen), 'the far row rises less often')
+  assert.ok(scene.bliziRovovi.every(({ body }) => body.aiming))
 
   scene.manTrenches(scene.chetniks)
   scene.update(2.9)
-  assert.ok(scene.sveSvabe.every(({ body }) => body.state === 'idle'), 'none rises in the calm after the crossing')
+  assert.ok(scene.sveSvabe.every(({ fighter }) => !fighter.risen), 'none rises in the calm after the crossing')
   scene.update(.5)
-  assert.ok(scene.bliziRovovi.every(({ body }) => body.state === 'idle'), 'half as often as the Germans')
+  assert.ok(scene.bliziRovovi.every(({ fighter }) => !fighter.risen), 'half as often as the Germans')
   Math.random.mock.mockImplementation(() => .007)
   scene.update(.5)
-  assert.ok(scene.bliziRovovi.every(({ body }) => body.state === 'aim'))
+  assert.ok(scene.bliziRovovi.every(({ body }) => body.aiming))
 })
 
 test('neretva replaces a fallen defender only after his collapse and reuses his cover and view', async t => {
@@ -145,18 +143,20 @@ test('neretva owns separate covers, keeps its shot window and replaces the whole
     drawImage(...args) {
       draws.push({ args, smooth: this.imageSmoothingEnabled })
     } }
-  for (const { body, view, cover } of original) {
+  for (const { body, view, cover, fighter } of original) {
     loadAtlas(cover, 200, 300)
     assert.ok(cover.image.src.endsWith('/neretva/rov-prazan.webp'))
     assert.ok(scene.children.indexOf(cover) > scene.children.indexOf(view), 'cover is drawn in front of the figure')
-    const { scale } = view
-    assert.equal(view.y, cover.y - 24 * scale)
+    const { scale } = view.view
+    assert.ok(Math.abs(view.opening.bottom - (cover.y + 14 * scale)) < 1e-9, 'the trench\'s lip')
+    assert.ok(Math.abs(view.view.y - view.view.height / 2 - (view.opening.bottom - 76 * scale)) < 1e-9,
+      'his head and shoulders show above the lip')
     assert.deepEqual([cover.width, cover.height], [100 * scale, 150 * scale])
     cover.render(ctx)
     assert.equal(draws.at(-1).smooth, false, 'far and near covers keep the pixel sampling')
     assert.equal(draws.at(-1).args[0], cover.image)
-    body.setState('aim')
-    scene.proveriPogotke([{ body, view, cover }], { x: cover.x + 45 * scale, y: cover.y })
+    fighter.raise()
+    scene.proveriPogotke([{ body, view, cover, fighter }], { x: cover.x + 45 * scale, y: cover.y })
     assert.equal(body.state, 'dead', 'the existing shot window is preserved')
   }
   scene.preostaloVreme = 59
@@ -173,8 +173,8 @@ test('neretva: the Germans hold the trenches first, the partisans cross the rive
   scene.init()
   scene.clear = () => {}
   t.after(() => scene.end())
-  const { chetnikTrenchArt } = await import('/core/actor/soldiers/frontStandingArt.js')
-  const factions = () => new Set(scene.sveSvabe.map(({ view }) => view.art === chetnikTrenchArt ? 'cetnici' : 'nemci'))
+  const { chetnikRiflemanViews } = await import('/core/actor/soldiers/cetnikArt.js')
+  const factions = () => new Set(scene.sveSvabe.map(({ art }) => art === chetnikRiflemanViews.front ? 'cetnici' : 'nemci'))
   t.mock.method(scene.ui, 'showMessage')
   assert.deepEqual([...factions()], ['nemci'])
   assert.ok(scene.background.image.src.endsWith('/neretva-1943-nemci.webp'))
@@ -246,7 +246,7 @@ test('neretva trenches lie in groups, not evenly, and a click on the lower half 
   const [post] = scene.daljiRovovi
   // the trench picture does not load here; its opening is the shot window
   for (const { cover } of scene.sveSvabe) Object.assign(cover, { width: 30, height: 20 })
-  post.body.setState('aim')
+  post.fighter.raise()
   scene.session.ready()
   scene.session.start()
   // a click lands where the screen draws the trench, at the screen's scale

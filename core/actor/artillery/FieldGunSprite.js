@@ -7,6 +7,7 @@ import ArtClip from '/core/actor/ArtClip.js'
 import { actorArt } from '../reinforcementArt.js'
 import DamageSmoke from '../effects/DamageSmoke.js'
 import LaunchFlashes, { cannonFlash } from '/core/actor/effects/LaunchFlashes.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 const wreck = {
   src: 'game-ready/wrecks/field-gun.webp', width: 500, height: 260, anchor: { x: 240, y: 164.5 },
@@ -31,7 +32,7 @@ export default class FieldGunSprite extends BodySprite {
     this.wreckArt = new ArtClip(wreck)
     this.children.push(this.carriage, this.wreckArt)
     this.children.push(new DamageSmoke(this))
-    this.shotSound = new Sound('cannon-shot.mp3', { profile: 'cannon', spatial: { getPosition: () => this.muzzle } })
+    this.shotSound = new Sound(gunSounds.cannon.shot, { profile: 'cannon', spatial: { getPosition: () => this.muzzle } })
     this.sounds.push(this.shotSound)
     this.shotsSeen = body.shotsFired
     this.children.push(new LaunchFlashes(this, [body.shells], cannonFlash))

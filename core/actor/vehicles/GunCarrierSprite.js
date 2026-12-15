@@ -6,6 +6,7 @@ import { actorArt } from '../reinforcementArt.js'
 import MuzzleFlash from '../effects/MuzzleFlash.js'
 import DamageSmoke from '../effects/DamageSmoke.js'
 import { damageVisible } from '../wreckView.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 /**
  * The prepared atlas of each kind, the way its front points (1 right, -1 left), and the
@@ -25,7 +26,7 @@ export default class GunCarrierSprite extends BodySprite {
   constructor(body, { picture, projection, camera, z }) {
     super(body, picture.src, { projection, camera, facing: picture.facing, flammable: true, z })
     this.engineSound = new Sound(picture.engine, { steady: true, loop: true, volume: .5, profile: 'engine', spatial: { getPosition: () => this.position } })
-    this.gunSound = new Sound('rafal.mp3', { profile: 'rifle', spatial: { getPosition: () => this.position } })
+    this.gunSound = new Sound(gunSounds.burst.shot, { profile: 'rifle', spatial: { getPosition: () => this.position } })
     this.sounds.push(this.engineSound, this.gunSound)
     this.shotsSeen = body.shotsFired
     this.sheet = new ActorAtlas(picture)

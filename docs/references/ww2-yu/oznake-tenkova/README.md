@@ -1,5 +1,13 @@
 # Oznake tenkova
 
+## Prva i Druga tenkovska brigada NOVJ/JA
+
+Bojan B. Dimitrijević, *Oklopne jedinice Jugoslovenske narodne armije 1945–1992*, Arhiv Vojvodine i Institut za savremenu istoriju, 2024. Ključne reči: Trst, Stuart, T-34, trobojka, petokraka, taktički brojevi. Javni PDF je dostupan kod izdavača, a lokalna kopija se ne čuva u projektu. [Monografija, sadržaj](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=5)
+
+- **Prva brigada.** Britanske šeme bile su pretežno zelene, ređe pustinjski žute ili kombinovane. Tenkovi su nosili jugoslovensku trobojku s petokrakom na oba boka, a deo vozila u Tršćanskoj operaciji parole na trupu. Fotografija delova brigade koji su se borili za Trst prikazuje Stuarte i Panhard. Precizni tonovi nisu navedeni. [Str. 44–45](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=44)
+- **Druga brigada.** Sovjetska vozila bila su tamnozelena. Za oznake pojedinačnih vozila na Sremskom frontu potreban je datiran snimak s tog ratišta. [Str. 44](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=44)
+- **Trofejna vozila.** U popisu plena iz 1945. nalaze se, između ostalih, Panzer I Ausf. F, StuG IV, Hetzer, Panhard AMD 178 i oklopna motorna kola Štajer i Fijat. Potvrda borbene upotrebe, mesta i datuma traži poseban dokaz. [Str. 455–456](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=455)
+
 ## Nemački Hotchkiss u Jugoslaviji
 
 [Bundesarchiv Bild 101I-169-0916-19](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-169-0916-19,_Jugoslawien,_Beutepanzer_H39.jpg), Heber, Jugoslavija, 1941, Wehrmacht, jedinica nije navedena. [Lokalna kopija](h39-1941.jpg), bez izmene. Licenca: [CC BY-SA 3.0 Germany](https://creativecommons.org/licenses/by-sa/3.0/de/deed.en); atribucija: Bundesarchiv, Bild 101I-169-0916-19 / Heber / CC-BY-SA 3.0.

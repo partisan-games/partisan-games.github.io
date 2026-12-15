@@ -22,19 +22,20 @@ import SceneryPhysics from './SceneryPhysics.js'
 import Garrison from './Garrison.js'
 import FortFlag from './FortFlag.js'
 import Blasts from './Blasts.js'
-import Shell from './Shell.js'
-import SmokeTrail from './SmokeTrail.js'
+import FlyingShell from '/core3d/actor/FlyingShell.js'
+import DustPuffs from '/core3d/actor/DustPuffs.js'
 import Defenders, { defenderModels } from './Defenders.js'
 import { gunner } from './Gunner.js'
 import Crew, { memberHealth, models as crewModels, stations } from '/core3d/actor/artillery/Crew.js'
 import GunHit from '/core3d/actor/artillery/GunHit.js'
 import Infantry, { allyFire, exposure } from './Infantry.js'
 import { models as fighterModels } from './positions.js'
-import Tracers from './Tracers.js'
+import TracerBursts from '/core3d/actor/TracerBursts.js'
 import SurrenderChoice from './SurrenderChoice.js'
 import ScorchMarks from './ScorchMarks.js'
 import { texts } from '/scenes/texts.js'
 import { uiTexts } from '/ui/texts.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 const text = texts.jablanica
 
@@ -97,11 +98,10 @@ export default class CannonScene extends Scene3D {
     chase.update(0)
     this.add(new GunHit(body, model.mesh))
     this.crew = new Crew(model.mesh)
-    this.shotSound = new Sound('cannon-shot.mp3', { profile: 'cannon', spatial: { getPosition: () => this.shotPoint } })
+    this.shotSound = new Sound(gunSounds.cannon.shot, { profile: 'cannon', spatial: { getPosition: () => this.shotPoint } })
     model.sounds.push(this.shotSound)
-    model.audioScene?.output.preload('rafal.mp3')
-    model.audioScene?.output.preload('rifle.mp3')
-    model.audioScene?.output.preload('rifle-burst.mp3')
+    model.audioScene?.output.preload(gunSounds.burst.shot)
+    model.audioScene?.output.preload(gunSounds.rifle.shot)
     this.power = new PowerMeter({ min: 10, max: 25, chargePerSecond: 12 })
     this.surrender = new SurrenderChoice(this)
 
@@ -140,9 +140,9 @@ export default class CannonScene extends Scene3D {
     this.session.scope.add(() => this.blasts.end())
     this.scorches = new ScorchMarks(this.scene)
     this.session.scope.add(() => this.scorches.end())
-    this.smoke = new SmokeTrail(this.scene)
+    this.smoke = new DustPuffs(this.scene)
     this.session.scope.add(() => this.smoke.end())
-    this.tracers = new Tracers(this.scene, point => this.smoke.puff(point))
+    this.tracers = new TracerBursts(this.scene, point => this.smoke.puff(point))
     this.session.scope.add(() => this.tracers.end())
     this.impacts = []
     this.shells = []
@@ -195,7 +195,7 @@ export default class CannonScene extends Scene3D {
     const velocity = new Ammo.btVector3(way.x, way.y, way.z)
     ball.userData.body.setLinearVelocity(velocity) // the body copies it
     Ammo.destroy(velocity)
-    const shell = new Shell(ball, this.shellRadius)
+    const shell = new FlyingShell(ball, this.shellRadius)
     this.addMesh(shell.mesh)
     this.shells.push(shell)
     this.power.reset()
@@ -248,7 +248,7 @@ export default class CannonScene extends Scene3D {
       if (!clearFortPath(grip, post.position, this.stones) || !clearFortPath(post.position, target, this.stones)) continue
       this.tracers.burst(post.position, target, post.rounds === 1 ? 1 : undefined)
       if (allyHit) ally.fall()
-      this.cannon.audioScene?.emit(post.rounds === 1 ? 'rifle.mp3' : 'rafal.mp3', { profile: enemyBurstProfile, spatial: { position: post.position } })
+      this.cannon.audioScene?.emit(post.rounds === 1 ? gunSounds.rifle.shot : gunSounds.burst.shot, { profile: enemyBurstProfile, spatial: { position: post.position } })
       if (member) {
         const damage = Math.min(member.health.current, gunner.damage)
         this.crew.hit(member, damage, this.scene)

@@ -7,7 +7,7 @@ import Firearm, { firearmOf } from '/core/gameplay/Firearm.js'
 import { requestModels } from '/core3d/assets/models.js'
 import { description as rifle } from '/core3d/actor/derived/ww2/ResistanceFighter.js'
 import { description as machineGun } from '/core3d/actor/derived/ww2/SovietPartisan.js'
-import WeaponView from '/scenes/drvar/WeaponView.js'
+import WeaponView from '/core3d/actor/WeaponView.js'
 
 function visibleShape(model, camera) {
   let top = -1, vertices = 0

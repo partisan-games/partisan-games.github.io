@@ -10,9 +10,9 @@ export const partisanTank = {
   barrel: { src: folder + 'partizanski-tenk-cev-pixel.webp' },
 }
 
-export const germanTank = {
-  id: 'tiger-i', name: 'Tigar I', kind: tankKinds.german, art: vehicleArt.germanTank, facing: -1,
-  barrel: { src: folder + 'nemacki-tenk-cev-pixel.webp', facing: -1 },
+const profileClips = {
+  idle: { row: 0, seconds: 1.4, loop: true },
+  drive: { row: 1, seconds: .64, loop: true },
 }
 
 export const somuaTank = {
@@ -25,7 +25,7 @@ function profile(id, name, rearAim = true) {
   const { kind, frame, barrelBehind = false } = profiles[id]
   return { id, name, kind, rearAim, facing: -1, barrel: { src: folder + id + '-barrel.webp', facing: -1, behind: barrelBehind },
     art: { src: folder + id + '-layers.webp', damageSrc: folder + id + '-armor-hits.webp',
-      frame, columns: 4, clips: vehicleArt.germanTank.clips, wreckRow: 6, gutter: 4 } }
+      frame, columns: 4, clips: profileClips, wreckRow: 6, gutter: 4 } }
 }
 
 export const m15 = profile('m15-42', 'M15/42')

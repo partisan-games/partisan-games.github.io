@@ -1,0 +1,9 @@
+# ZIS-5 (bez cerade)
+
+[model.glb](model.glb) je ZIS-5 sa praznim otvorenim tovarnim sandukom, bez cerade, za razliku od [ZIS-5](../zis-5/README.md). Bez slika: materijali autora preimenovani su po delovima i obojeni u [paint-vehicles.py](../../../../../scripts/paint-vehicles.py): trup, šasija, felne, rezervoar i šrafovi u 4BO, sanduk i zadnji zid kabine u drvetu, staklo, svetla u čeliku, a gume (sedam komada, sa rezervnom ispod sanduka) odvojene su iz materijala šasije u svoj. Točkovi su isečeni [skriptom](../../../../../scripts/glb-wheels.py), prednji se okreću; uklonjeni su skriveni trouglovi (19.336 → 16.662), a [smanjivanje](../../../../../scripts/glb-decimate.py) sa ciljem 12.500 i 8.300 dalo je 14.133 i 14.285, jer skript ostale delove ne dira: 14.133 izgleda isto kao pun model. Pa senke u uglovima, Draco i 1.401 prazan čvor iz izvora uklonjen.
+
+Drveni sanduci iz izvornog modela uklonjeni su [skriptom glb-without-pieces.py](../../../../../scripts/glb-without-pieces.py) (kutija `-2.94,2.89,-1.052:0.04,3.52,1.05`). Proverena je površina otkrivenog poda i ponovo su izračunate [senke](../../../../../scripts/glb-bake-occlusion.py).
+
+Dodatno smanjenje primenjeno je na obojenu geometriju trupa (`glb-decimate.py ... 3550 ... --only Body --materials paint --shading .65`). Pri izabranom pragu skript je smanjio trup sa 9.113 na 5.404 trougla. Poređenje siluete iz šest ortogonalnih pravaca pokazalo je do 0,15% različitih preseka. Provera u katalogu nije pokrenuta.
+
+Ima 9.109 trouglova i 5 materijala. Fajl ima 93 KB. Dimenzije 6,11 × 2,23 × 2,17 m, kao pravi ZIS-5 ([izvor](https://truck-encyclopedia.com/ww2/ussr/zis-5-truck.php)). U [bazenu](../../../../../data/ww2Vehicles.json) i katalogu, a nije u nivoima. Autor [alex.yefremov](https://sketchfab.com/alex.yefremov), [izvorna stranica](https://sketchfab.com/3d-models/soviet-truck-zis5-from-world-war-2-78d4f763fc254920aa584f5b2128db43), CC-BY-4.0.

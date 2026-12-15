@@ -3,6 +3,7 @@ import Sound from '/core/io/audio/SoundSource.js'
 import AircraftPropellers from './AircraftPropellers.js'
 import { engineRunning } from '/core/gameplay/bodies/aircraft/planeStates.js'
 import aircraftDamage from './aircraftDamage.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 /**
  * How it looks: seconds between solid and faint while it is safe; the propeller seen edge on, in shares of the plane's
@@ -21,7 +22,7 @@ const propellerFrames = [{ span: 1, alpha: .55 }, { span: .82, alpha: .35 }, { s
 export default class FighterBomberSprite extends TopViewSprite {
   constructor(body, { src, projection, camera, roundArt }) {
     super(body, src, { projection, camera, roundArt })
-    this.gunSound = new Sound('aircraft-gun.mp3', { profile: 'rifle', spatial: { getPosition: () => this.position } })
+    this.gunSound = new Sound(gunSounds.aircraftGun.shot, { profile: 'rifle', spatial: { getPosition: () => this.position } })
     this.bombSound = new Sound('explosion.mp3', { profile: 'explosion', spatial: { getPosition: () => this.position } })
     this.sounds.push(this.gunSound, this.bombSound)
     this.propellerTime = 0

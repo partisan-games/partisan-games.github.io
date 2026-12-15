@@ -39,7 +39,7 @@ const plainPerformance = { speed: 1, firepower: 1, ...toughness('mediumTank') }
  */
 export const tankKinds = {
   partisan: { physical: modelStatistics.partisanTank, size: { length: 5.98, height: 2.55, width: 2.64 }, turretAxis: 0, barrel: { ahead: .7, above: .7, length: 3.61 } },
-  german: { physical: modelStatistics['tiger-i'], size: { length: 6.51, height: 2.73, width: 2.9 }, turretAxis: -.33, barrel: { ahead: 1.1, above: .79, length: 3.29 } },
+  german: { physical: modelStatistics['panzer-iv'], size: { length: 6.51, height: 2.73, width: 2.9 }, turretAxis: -.33, barrel: { ahead: 1.1, above: .79, length: 3.29 } },
   somua: { physical: modelStatistics['somua-s35'], size: { length: 7.57, height: 3.34, width: 1.85 }, turretAxis: 1.09, barrel: { ahead: 2.32, above: .72, length: 1 } },
 }
 

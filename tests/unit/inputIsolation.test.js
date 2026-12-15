@@ -224,7 +224,8 @@ test('shooting handlers reject inactive phases and UI clicks, and aim at the tri
   for (const SceneType of [Neretva, Otpisani]) {
     let shots = 0, hits = 0, aim = null
     // a soldier standing in each row and an occupier, all drawn where the click lands
-    const target = { body: { alive: true, standing: true, setState: () => hits++ }, view: { x: 123, y: 45, width: 10, height: 10 } }
+    const target = { body: { alive: true, setState: () => hits++ },
+      view: { view: { x: 123, y: 45, width: 10, height: 10, targetHeight: 10 }, sunk: 0, seen: () => true } }
     const scene = {
       session: { state: 'ready' }, ui: { screen: null }, energija: 100, player: { shotSound: { play: () => shots++ } },
       proveriPogotke: (rows, point) => {

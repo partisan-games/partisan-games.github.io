@@ -5,19 +5,23 @@ import { showCrosshair, hideCrosshair } from '/core/io/crosshair.js'
 import Scene2D from '/core/Scene2D.js'
 import Background from '/core/objects/Background.js'
 import imageReady from '/core/io/imageReady.js'
-import FrontSoldier, { frontSoldier, trenchSoldier, viewerTarget } from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
-import FrontSoldierSprite from '/core/actor/soldiers/FrontSoldierSprite.js'
-import { germanTrenchViews, chetnikTrenchArt } from '/core/actor/soldiers/frontStandingArt.js'
+import { frontSoldier, viewerTarget } from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
+import SideSoldier, { sideSoldiers, sideGun } from '/core/gameplay/bodies/soldiers/SideSoldier.js'
+import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
+import OpeningView from '/core/actor/OpeningView.js'
+import ViewerFighter from '/core/gameplay/controllers/ViewerFighter.js'
+import { germanTrenchViews } from '/core/actor/soldiers/frontStandingArt.js'
+import { chetnikRiflemanViews } from '/core/actor/soldiers/cetnikArt.js'
 import { advanceGunnerViews } from '/core/actor/advanceArt.js'
 import Cover from '/core/objects/Cover.js'
 import { sideProjection } from '/core/actor/projection.js'
 import Health from '/core/gameplay/Health.js'
-import { firearmOf } from '/core/gameplay/Firearm.js'
 import AirAttack from './AirAttack.js'
 import Battlefield from './Battlefield.js'
 import BridgeCrossing from './BridgeCrossing.js'
 import { texts } from '/scenes/texts.js'
 import { currentStyleClasses } from '/ui/styles.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 const text = texts.neretva
 
@@ -43,8 +47,15 @@ const chetniksAt = holdTime / 2
  * scaled with the row's art, the same each game.
  */
 const dug = { group: [2, 3], close: 1.15, apart: 1.8, bow: 24, rise: 8 }
-/** A soldier in the trenches, who aims only `aimTime` seconds after he rises before he fires. */
-const neretvaSoldier = { ...trenchSoldier, aimTime: 1.5 }
+/** A soldier in the trenches aims only `aimTime` seconds after he rises before he fires. */
+const aimTime = 1.5
+/**
+ * The soldiers in the trenches are drawn at the pixels a metre of their pictures, the far row half as big; the lip of
+ * a trench and its soldier's feet lie that many pixels below the point it is dug at, so above the lip he shows his
+ * head and shoulders, 76 px of his 180.
+ */
+const figurePxPerMeter = 100
+const trench = { lip: 14, feet: 118 }
 /**
  * What a risen soldier fires before he ducks again, by his weapon: a rifleman two aimed rounds, a gunner a short burst
  * of his MP 40. Each round takes `harm` of the player's 100 health, a burst about as much as one rifle round: few
@@ -52,16 +63,12 @@ const neretvaSoldier = { ...trenchSoldier, aimTime: 1.5 }
  */
 const rifleVolley = { rounds: 2, harm: 5 }
 const volleys = { kar98k: rifleVolley, mauserM24: rifleVolley, mp40: { rounds: 24, harm: .2 } }
-/** Every `gunners`-th German along a row carries an MP 40 and fires bursts, the rest fire rifles (owner's decision). */
+/**
+ * Every `gunners`-th German along a row carries an MP 40 and fires bursts, the rest fire rifles (owner's decision); the
+ * gunner is the advancing infantry's MP 40 man, the Chetnik the rifleman of his catalogue story.
+ */
 const gunners = 3
-const germanRifleman = germanTrenchViews.front
-/** The gunner is the advancing infantry's MP 40 man, his figure's top above the trench's lip as the rifleman's. */
-const { front: gunnerFront } = advanceGunnerViews
-const { x: muzzleX, y: muzzleY } = gunnerFront.clips.attack.muzzle
-const germanGunner = { ...gunnerFront, cover: { top: gunnerFront.anchor.y - gunnerFront.standingPixels, height: 76 },
-  muzzle: [muzzleX, muzzleY],
-  burstShotInterval: firearmOf('mp40').repeat,
-  clips: { ...gunnerFront.clips, attack: { ...gunnerFront.clips.attack, loop: true } } }
+const arts = { rifleman: germanTrenchViews.front, gunner: advanceGunnerViews.front, chetnik: chetnikRiflemanViews.front }
 /**
  * The chance per second that a hidden soldier of the far and the near row rises: the Chetniks, routed after the
  * crossing, half as often as the Germans (owner's decision); `calm` is how many seconds pass before the first rises.
@@ -79,7 +86,7 @@ export default class NeretvaScene extends Scene2D {
   init() {
     // The stationary gunner's world position is a model point, independent of the aim cursor.
     this.player = { position: { x: this.width * .5, y: this.height * .95 }, sounds: [] }
-    this.player.shotSound = new Sound('pucanj.mp3', { profile: 'rifle', spatial: { getPosition: () => this.player.position } })
+    this.player.shotSound = new Sound(gunSounds.rifle.own, { profile: 'rifle', spatial: { getPosition: () => this.player.position } })
     this.player.sounds.push(this.player.shotSound)
     this.pogoci = 0
     this.rekord = 0
@@ -171,41 +178,54 @@ export default class NeretvaScene extends Scene2D {
     }
     const unit = width / (steps.reduce((sum, step) => sum + step, 0) + 1)
     const ground = projection.point({ x: 0, y: 0 }).y
+    const figures = sideProjection({ pxPerMeter: figurePxPerMeter * scale, groundY: 0 })
     let x = unit / 2
     return Array.from({ length: n }, (_, i) => {
       if (i) x += steps[i - 1] * unit
       const along = x / width
       const at = { x, y: ground + (dug.bow * 4 * along * (1 - along) + dug.rise * (random() * 2 - 1)) * scale }
-      const art = faction === 'cetnici' ? chetnikTrenchArt : i % gunners === 1 ? germanGunner : germanRifleman
-      const body = this.soldier(projection.toWorld(at), art)
-      const view = new FrontSoldierSprite(body, { art, scale, projection, inTrench: true })
-      const cover = new Cover({ ...projection.point(body), scale, kind, flipY: i % 2 ? -1 : 1 })
-      return { body, view, cover }
+      const art = faction === 'cetnici' ? arts.chetnik : i % gunners === 1 ? arts.gunner : arts.rifleman
+      const post = { art, projection: figures, feet: { x: at.x, y: at.y + trench.feet * scale } }
+      this.soldier(post)
+      post.view = new OpeningView(new SideSoldierSprite(post.body, { art, projection: figures }),
+        { opening: { bottom: at.y + trench.lip * scale }, riseTime: 0, risen: () => post.fighter.risen, sinks: true })
+      post.cover = new Cover({ ...at, scale, kind, flipY: i % 2 ? -1 : 1 })
+      return post
     })
   }
 
-  /** A soldier of the trenches standing `at`, armed and drawn as `art`, who fires at the player. */
-  soldier(at, art) {
-    const body = new FrontSoldier({ ...neretvaSoldier, ...at, firearm: art.firearm,
-      damage: volleys[art.firearm].harm / frontSoldier.hitShare })
-    body.target = this.defender
-    return body
+  /**
+   * A new soldier at `post`, his feet at its `feet`, armed and drawn as its `art`: he rises to fire at the player and
+   * ducks after his volley.
+   */
+  soldier(post) {
+    const { art, projection, feet } = post
+    const { harm, rounds } = volleys[art.firearm]
+    const infantry = sideSoldiers.germanInfantry
+    const weapon = { ...infantry.weapon, ...sideGun(art.firearm), bullets: false, waits: true, magazine: Infinity,
+      damage: harm / frontSoldier.hitShare }
+    const { x, y } = projection.toWorld(feet)
+    post.body = new SideSoldier({ kind: { ...infantry, kneel: undefined, weapon }, x, y: y + infantry.size.height / 2 })
+    post.fighter = new ViewerFighter(post.body, { target: this.defender, aimTime, rounds })
   }
 
-  /** Now and then a hidden soldier rises to fire and ducks after his burst; one who has just fallen waits until he lies in the trench. */
+  /**
+   * Now and then a hidden soldier rises to fire and ducks after his volley, none in the calm; one who has just fallen
+   * is replaced once he has sunk into the trench.
+   */
   podizi(dt) {
     this.calm = Math.max(0, this.calm - dt)
     for (const [rovovi, ucestalost] of this.ucestalost)
       for (const post of rovovi) {
         if (post.body.dead && post.body.stateTime >= frontSoldier.fallTime) {
           const previous = post.body
-          post.body = this.soldier({ x: previous.x, y: previous.y, z: previous.z }, post.view.art)
-          post.view.body = post.body
+          this.soldier(post)
+          post.view.view = new SideSoldierSprite(post.body, { art: post.art, projection: post.projection })
           this.remove(previous)
           this.addBehind(post.body)
         }
-        if (post.body.state === 'attack' && post.body.burstIndex >= volleys[post.view.art.firearm].rounds) post.body.ceaseFire()
-        if (!this.calm && post.body.state === 'idle' && Math.random() < ucestalost * dt) post.body.setState('aim')
+        post.fighter.rise = this.calm ? 0 : ucestalost
+        post.fighter.update(dt)
       }
   }
 
@@ -231,8 +251,8 @@ export default class NeretvaScene extends Scene2D {
   /** Whether the aim hits a risen soldier at his trench's opening, the shot window, whatever the figure's art bounds. */
   proveriPogotke(rovovi, aim) {
     let hit = false
-    for (const { body, cover } of rovovi)
-      if (body.standing && Math.abs(aim.x - cover.x) < cover.width / 2 && Math.abs(aim.y - cover.y) < cover.height / 2) {
+    for (const { body, fighter, cover } of rovovi)
+      if (fighter.risen && Math.abs(aim.x - cover.x) < cover.width / 2 && Math.abs(aim.y - cover.y) < cover.height / 2) {
         body.setState('dead')
         this.pogoci++
         hit = true

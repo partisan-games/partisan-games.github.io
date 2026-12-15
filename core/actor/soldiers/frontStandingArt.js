@@ -1,4 +1,5 @@
 import { germanM40, chetnikField } from '../uniforms.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 // Measurements of the art, kept by hand.
 export const germanTrenchArt = {
@@ -6,7 +7,7 @@ export const germanTrenchArt = {
   view: 'front',
   src: 'game-ready/vojnici/nemac-u-rovu.webp', width: 240, height: 212, gutter: 4,
   anchor: { x: 120, y: 196 }, standingPixels: 180, pixelsPerMetre: 100, muzzle: [120, 58], stride: 1.3,
-  cover: { top: 16, height: 76 }, sound: 'rifle.mp3',
+  sound: gunSounds.rifle.shot,
   clips: {
     idle: { row: 0, ms: [1000] },
     walkLeft: { row: 1, ms: [180, 180, 180, 180], loop: true },
@@ -23,7 +24,7 @@ export const chetnikTrenchArt = {
   view: 'front',
   src: 'game-ready/vojnici/cetnik-strelac-spreda-outline.webp', width: 240, height: 212, gutter: 4,
   anchor: { x: 120, y: 196 }, standingPixels: 180, pixelsPerMetre: 100, muzzle: [120, 70], stride: 1.3,
-  cover: { top: 16, height: 76 }, sound: 'rifle.mp3', soundLoops: false, soundVolume: .25,
+  sound: gunSounds.rifle.shot, soundVolume: .25,
   clips: {
     idle: { row: 0, frameColumns: [0], ms: [1000], loop: true },
     walkLeft: { row: 1, ms: [180, 180, 180, 180], loop: true },
@@ -34,10 +35,10 @@ export const chetnikTrenchArt = {
   },
 }
 
-/** The existing right-facing walk is shared by both combat views, at the same physical scale. */
+/** The existing walks, right and left, are shared by both combat views, at the same physical scale. */
 const germanTrenchWalk = {
   ...germanTrenchArt, view: 'side', bounds: [75, 16, 165, 196],
-  clips: { walk: germanTrenchArt.clips.walkRight },
+  clips: { walk: germanTrenchArt.clips.walkRight, walkLeft: germanTrenchArt.clips.walkLeft },
 }
 
 const germanTrenchFront = {
@@ -57,7 +58,7 @@ const germanTrenchSide = {
   src: 'game-ready/vojnici/nemac-u-rovu-bocno.webp',
   width: 288, height: 224, gutter: 4, anchor: { x: 144, y: 208 },
   bounds: [99, 28, 189, 208], standingPixels: 180, stride: germanTrenchArt.stride,
-  sound: 'rifle.mp3', soundVolume: .25,
+  sound: gunSounds.rifle.shot, soundVolume: .25,
   clips: {
     idle: { row: 0, ms: [700, 700, 700, 700], loop: true },
     aim: { row: 1, frameColumns: [0], ms: [1000], loop: true },

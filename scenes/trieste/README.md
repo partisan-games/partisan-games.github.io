@@ -2,7 +2,7 @@
 
 **Okvir:** T-34-85 sa oznakom Druge tenkovske brigade napreduje prema Trstu u završnim operacijama 1945 ([polazište](#lika-rijeka-istra-i-trst-martmaj-1945)). Četiri etape redom trase: Lika, Senj i primorje, Rijeka, Trst.
 
-**Igrači:** jedan igrač bira tenk ili avion, a drugo vozilo vodi računar; dvojica dele tastaturu ([levi i desni igrač](../../core/io/keys.js)), prvi u izabranom vozilu, drugi u drugom. Za dvojicu su napadi iz vazduha češći. Računarov tenk vozi i gađa kao igrač ([ColumnTank](ColumnTank.js)): drži kolonu u pokretu, prvo gađa naoružane neprijatelje na zemlji, beži od bombe i ne nabija se na vozila.
+**Igrači:** jedan igrač bira tenk ili avion, a drugo vozilo vodi računar; dvojica dele tastaturu ([levi i desni igrač](../../core/io/keys.js)), prvi u izabranom vozilu, drugi u drugom. Za dvojicu su napadi iz vazduha češći. Računarov tenk vozi i gađa kao igrač ([TankGunner](../../core/gameplay/controllers/TankGunner.js)): drži kolonu u pokretu, prvo gađa naoružane neprijatelje na zemlji, beži od bombe i ne nabija se na vozila.
 
 - **Avion** je partizanski Spitfire Mk Vc, samo pratnja: obara nemačke avione i gađa vozila ispred kolone topovima od 20 mm, koji probijaju oklop i ne ostaju bez municije, i bombama; nema zadnjeg strelca. Avion koji dotakne put se ruši, jer na putu nema aerodroma.
 - **Ishod.** Igra je dobijena kad tenk sa pešadijom uđe u Trst, a izgubljena kad tenk padne; kad sam igrač leti, i kad padne njegov avion, a u igri za dvojicu tenk nastavlja bez aviona.
@@ -35,4 +35,4 @@ Prva tenkovska brigada u sastavu Četvrte armije nastupa prema Trstu 1945 ([Vojn
 
 T-34-85 Druge brigade predstavlja igrača kao likovni izbor. Borbe za Trst vodila je Prva tenkovska brigada, a Druga je u grad stigla posle borbi. [Fotografija ulaska 21. maja 1945, str. 46](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=46).
 
-T-34-85 i Panzer IV koriste prethodne sudarne mere, osu i dužinu cevi, brzinu, zdravlje i snagu vozila koja zamenjuju. Interni borbeni profil tiger-i zadržan je radi očuvanja balansa. Raspored talasa ostaje u [waves.js](waves.js). Panzer IV zamenjuje izgled nemačkog tenka gde ga pozivalac zatraži. [Priključak arta](Main.js).
+T-34-85 i Panzer IV koriste dosadašnje sudarne mere, osu i dužinu cevi, brzinu, zdravlje i snagu. Panzer IV koristi svoju masu pri sudaru. [Priključak arta](Main.js).

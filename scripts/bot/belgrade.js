@@ -25,7 +25,7 @@ const shooter = ({ reaction, pace, misses }) => (scene, look) => {
   const seen = body => look.since.get(body) <= now - reaction
   const inView = x => x > scene.cameraX && x < scene.cameraX + scene.width
   for (const { body, view } of scene.occupiers)
-    if (body.alive && inView((view.view ?? view).x)) look.since.set(body, look.since.get(body) ?? now)
+    if (body.alive && inView(view.view.x)) look.since.set(body, look.since.get(body) ?? now)
     else look.since.delete(body)
   const { tank } = scene
   if (tank && !tank.destroyed && !tank.burning && scene.molotovs && inView(tank.x)) {
@@ -39,7 +39,7 @@ const shooter = ({ reaction, pace, misses }) => (scene, look) => {
   else {
     // where he would hit each German, but not one behind a vehicle or its wreck, which takes the round
     const at = ({ view: shown }) => {
-      const view = shown.view ?? shown
+      const { view } = shown
       const { opening } = shown
       let y = scene.middleOf(shown)
       if (opening) y = Math.max(opening.top + 4, Math.min(opening.bottom - 4, y))

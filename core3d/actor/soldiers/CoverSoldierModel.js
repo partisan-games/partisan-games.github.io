@@ -13,6 +13,7 @@ import { description as germanGunner } from '/core3d/actor/derived/ww2/GermanMac
 import { description as chetnikGunner } from '/core3d/actor/derived/ww2/ChetnikSubara.js'
 import { mg34, rifle as rifleModel } from '/core3d/actor/weaponModels.js'
 import TracerRounds from '/core3d/actor/TracerRounds.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 /** The clips of a rifleman fighting from cover, the same for each who does, as Drvar's view of him plays them. */
 const animDict = { run: 'Rifle Run', crouch: 'Crouching Idle', aim: 'Rifle Aiming Idle', attack: 'Firing Rifle',
@@ -82,7 +83,7 @@ export default class CoverSoldierModel {
     this.shots = body.shotsFired
     this.hits = body.hitsTaken
     this.flinching = 0
-    this.burstSound = new Sound(soldier.sound ?? 'rafal.mp3', { loop: true, profile, spatial: audioPoint(this) })
+    this.burstSound = new Sound(soldier.sound ?? gunSounds.burst.shot, { loop: true, profile, spatial: audioPoint(this) })
     this.sounds = [this.burstSound]
     this.clip = null
     this.yaw = 0

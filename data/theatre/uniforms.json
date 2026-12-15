@@ -3,9 +3,11 @@
     "id": "poljske-jednobojne-uniforme",
     "title": "Poljske jednobojne uniforme",
     "army": "Nemci",
+    "country": "Nemačka",
     "records": [
       {
         "name": "Feldgrau poljska uniforma",
+        "whereWhen": "Vis, 1944. Fotografija pripadnika 118. lovačke divizije.",
         "description": "Sivozelena bluza sa četiri džepa, pantalone, šlem ili bočna kapa i oprema na opasaču. M36 ima tamnu kragnu i džepove sa naborima, M43 kragnu u boji bluze i džepove bez nabora. Slika 4: lovci 118. divizije, Vis 1944.",
         "images": [
           {
@@ -75,6 +77,7 @@
       },
       {
         "name": "Jednobojna poljska uniforma Waffen-SS",
+        "whereWhen": "Jugoslavija, u upotrebi 7. SS divizije „Prinz Eugen”.",
         "description": "Jednobojna SS bluza sa orlom na levom rukavu i oznakom jedinice na kragni, bočna ili brdska kapa. U Jugoslaviji je to pre svega 7. SS „Prinz Eugen”: Odal runa na kragni i manžetna traka sa imenom divizije ([oznake](/pages/oznake.html#oznake-jedinica)).",
         "images": [
           {
@@ -103,9 +106,11 @@
     "id": "brdske-uniforme",
     "title": "Brdske uniforme",
     "army": "Nemci",
+    "country": "Nemačka",
     "records": [
       {
         "name": "Brdska uniforma — vojnički komplet",
+        "whereWhen": "Jugoslavija, 1943–1944. Fotografije 1. brdske divizije.",
         "description": "Brdska kapa sa runolistom, poljska bluza, pantalone sa dokolenicama i niske brdske cipele. Fotografije 1. brdske divizije iz Jugoslavije 1943–1944.",
         "images": [
           {
@@ -130,6 +135,7 @@
       },
       {
         "name": "Brdska uniforma — generalski komplet",
+        "whereWhen": "Crna Gora, jun 1943. General Walter Stettner.",
         "description": "General Walter Stettner, Crna Gora, jun 1943. Posebne kragne, naramenice i odlikovanja služe kao uzor generalske uniforme.",
         "images": [
           {
@@ -146,9 +152,11 @@
     "id": "letnje-uniforme",
     "title": "Letnje uniforme",
     "army": "Nemci",
+    "country": "Nemačka",
     "records": [
       {
         "name": "Letnji komplet Jäger jedinica",
+        "whereWhen": "Kotor, 1943. Pripadnici 118. lovačke divizije.",
         "description": "Svetlija letnja odeća, otvorena kragna ili košulja kratkih rukava, kratke pantalone, kapa i niska obuća. Lovci 118. divizije u Kotoru 1943; oznaka lovaca je hrastovo lišće, ne runolist.",
         "images": [
           {
@@ -172,9 +180,11 @@
     "id": "maskirne-uniforme-i-navlake",
     "title": "Maskirne uniforme i navlake",
     "army": "Nemci",
+    "country": "Nemačka",
     "records": [
       {
         "name": "Maskirna navlaka preko jednobojne uniforme",
+        "whereWhen": "Jugoslavija, 1942. Pripadnik divizije „Prinz Eugen”.",
         "description": "Gornji maskirni sloj preko bluze i jednobojnih pantalona. Slike prikazuju različite uzorke i pripadnosti: Totenkopf, snajperista iz 1943. i Prinz Eugen u Jugoslaviji 1942.",
         "images": [
           {
@@ -203,6 +213,7 @@
     "id": "zimske-uniforme-i-sinjeli",
     "title": "Zimske uniforme i šinjeli",
     "army": "Nemci",
+    "country": "Nemačka",
     "records": [
       {
         "name": "Brdski i zimski spoljni slojevi",
@@ -239,6 +250,7 @@
       },
       {
         "name": "Zimska odeća sa maskirnim gornjim slojem",
+        "whereWhen": "Jugoslavija, zima 1942. Pripadnici divizije „Prinz Eugen”.",
         "description": "Maskirni gornji sloj, ponekad i maskirne pantalone, preko zimske odeće: kasnoratni grenadir na tabli i Prinz Eugen u snegu 1942. Šara pripada konkretnom komadu.",
         "images": [
           {
@@ -258,6 +270,7 @@
       },
       {
         "name": "Jednobojna zimska jakna sa kapuljačom",
+        "whereWhen": "Kod Jajca, januar 1944. Pripadnik jedinice „Brandenburg”.",
         "description": "Muzejski prikaz toplog kompleta i dve ratne fotografije iz januara 1944: vojnik u Sovjetskom Savezu i Brandenburg kod Jajca. Krojevi i materijali nisu potvrđeni kao identični; čin i tip izvora navedeni su uz svaku sliku.",
         "images": [
           {
@@ -282,6 +295,7 @@
       },
       {
         "name": "Bela zimska navlaka",
+        "whereWhen": "Kod Bosanskog Grahova, mart 1943, i u Prijepolju, decembar 1943.",
         "description": "Beli gornji sloj ili ceo beli komplet preko uniforme: Prinz Eugen kod Bosanskog Grahova u martu 1943. i 1. brdska divizija u Prijepolju u decembru 1943.",
         "images": [
           {
@@ -304,6 +318,7 @@
     "id": "tenkisticke-uniforme",
     "title": "Tenkističke uniforme",
     "army": "Nemci",
+    "country": "Nemačka",
     "records": [
       {
         "name": "Tenkistička odeća i odeća posada jurišnih oruđa",
@@ -323,6 +338,7 @@
     "id": "uniforme-pojedinih-jedinica",
     "title": "Uniforme pojedinih jedinica",
     "army": "Nemci",
+    "country": "Nemačka",
     "records": [
       {
         "name": "Waffen-SS uniforma sa fesom — Handschar",
@@ -392,6 +408,7 @@
       },
       {
         "name": "Uniforma 1. kozačke divizije",
+        "whereWhen": "Srem, Slavonija i Bosna, od septembra 1943.",
         "description": "Nemačka poljska bluza sa papahom ili kubankom umesto kape: crnom kod Kubanaca, belom kod Sibiraca. Na desnom rukavu oznaka puka; oficiri na svečanostima nose čerkesku sa kinžalom i šaškom. Od septembra 1943. u Sremu, Slavoniji, Hrvatskoj i Bosni ([istorija jedinice](https://sh.wikipedia.org/wiki/1._koza%C4%8Dka_divizija_(Wehrmacht))). Boja pantalona i štrafte nije potvrđena.",
         "images": [
           {
@@ -427,9 +444,11 @@
     "id": "padobranske-uniforme",
     "title": "Padobranske uniforme",
     "army": "Nemci",
+    "country": "Nemačka",
     "records": [
       {
         "name": "Padobranska borbena oprema",
+        "whereWhen": "Drvar, 25. maj 1944. SS padobranski bataljon 500.",
         "description": "Padobranski šlem, maskirna ili tamna padobranska bluza, uprtači i automatsko oružje: SS padobranski bataljon 500 u desantu na Drvar, 25. maja 1944. Pojedinci na grupnim fotografijama nisu posebno identifikovani.",
         "images": [
           {
@@ -458,9 +477,11 @@
     "id": "projektni-art",
     "title": "Projektni art nemačkih vojnika",
     "army": "Nemci",
+    "country": "Nemačka",
     "records": [
       {
         "name": "Feldgrau pešadija Heer-a",
+        "whereWhen": "Istorijski uzor uključuje fotografiju sa Visa iz 1944.",
         "description": "Opšta poljska uniforma; može da predstavlja bilo koju diviziju Heer-a. Šahovnica legionarskih divizija i hrastovo lišće lovaca na ovoj veličini se ne vide. Istorijski uzor: [Feldgrau poljska uniforma](#poljske-jednobojne-uniforme).",
         "folders": "[vojnici](/assets/images/armies/nemci/vojnici/), [biciklisti](/assets/images/armies/nemci/biciklisti/), [lekari](/assets/images/armies/nemci/lekari/)",
         "images": [
@@ -487,6 +508,7 @@
       },
       {
         "name": "Maskirni gornji sloj",
+        "whereWhen": "Istorijski uzor uključuje fotografiju iz Jugoslavije iz 1942.",
         "description": "Šarena bluza preko jednobojnih pantalona; tip šare nije određen. Istorijski uzor: [Maskirna navlaka](#maskirne-uniforme-i-navlake).",
         "folders": "[vojnici](/assets/images/armies/nemci/vojnici/)",
         "images": [
@@ -500,6 +522,7 @@
       },
       {
         "name": "Zimska odeća",
+        "whereWhen": "Istorijski uzori uključuju Bosansko Grahovo i Prijepolje, 1943.",
         "description": "Bela navlaka samo gore, ceo beli komplet, svetli ogrtač u hodu i dugi tamni šinjel sa kapom sa štitnikom. Bela odeća samo za nivo sa snegom. Istorijski uzor: [Zimske uniforme](#zimske-uniforme-i-sinjeli).",
         "folders": "[vojnici](/assets/images/armies/nemci/vojnici/), [vojnici/pokret](/assets/images/armies/nemci/vojnici/pokret/), [vojnici/mitraljesci](/assets/images/armies/nemci/vojnici/mitraljesci/)",
         "images": [
@@ -531,6 +554,7 @@
       },
       {
         "name": "7. SS „Prinz Eugen”",
+        "whereWhen": "Jugoslavija, 1942–1943. Prema ratnim fotografijama.",
         "description": "Odgovara fotografijama iz Jugoslavije 1942–1943: maskirna bluza, brdska kapa i runolist na rukavu. Istorijski uzor: [Maskirna navlaka](#maskirne-uniforme-i-navlake), [oznake](/pages/oznake.html#oznake-jedinica).",
         "folders": "[artiljerija/posada](/assets/images/armies/nemci/artiljerija/posada/): princ-eugen-01–06, maskirna-01–07",
         "images": [
@@ -569,6 +593,7 @@
       },
       {
         "name": "1. kozačka divizija",
+        "whereWhen": "Srem, Slavonija i Bosna, od septembra 1943.",
         "description": "Kubanka i nemačka bluza odgovaraju [fotografijama divizije](#uniforme-pojedinih-jedinica). Plave pantalone sa crvenim štraftom crno-bele fotografije ne potvrđuju.",
         "folders": "[vojnici/kozaci](/assets/images/armies/nemci/vojnici/kozaci/)",
         "images": [
@@ -620,9 +645,11 @@
     "id": "partizanska-odeca",
     "title": "Partizanska odeća",
     "army": "Partizani",
+    "country": "Jugoslavija",
     "records": [
       {
         "name": "Civilna i mešovita odeća, 1941–1942",
+        "whereWhen": "Jugoslavija, 1941–1942.",
         "description": "Bez propisane uniforme: svetle i tamne košulje, džemperi, prsluci i sakoi, pantalone dokolenice ili jahaće, opanci, cokule i čizme. Kape se razlikuju: titovka, šajkača, kačket. Opasač sa futrolama preko odeće, preko ramena redenik ili kaiš torbice. Delovi zaplenjenih italijanskih i jugoslovenskih uniformi mešaju se sa civilnim.",
         "images": [
           {
@@ -647,6 +674,7 @@
       },
       {
         "name": "Titovka i petokraka",
+        "whereWhen": "Jugoslavija, među partizanima od 1942.",
         "description": "Bočna kapa sa crvenom petokrakom spreda, od 1942. najčešći deo uniforme; ponegde šajkača ili kačket sa zvezdom. Zvezda je platnena ili metalna, crvena.",
         "images": [
           {
@@ -665,6 +693,7 @@
       },
       {
         "name": "Kaputi i šinjeli, zima 1942",
+        "whereWhen": "Jugoslavija, zima 1942.",
         "description": "Dugi kaputi i šinjeli, često zaplenjeni, preko civilne odeće; titovke, jahaće pantalone i čizme ili dokolenice, opasači sa municijom.",
         "images": [
           {
@@ -683,6 +712,7 @@
       },
       {
         "name": "Partizanke: civilna odeća, 1942 — glavni uzor",
+        "whereWhen": "Jugoslavija, 1942.",
         "description": "Muške košulje, prsluk, prugast vuneni džemper, sako; tamne široke pantalone ili suknje. Opasač sa kopčom, futrola ili čuturica, kaiš torbice preko ramena. Kosa u pletenicama ili kratka, glava uglavnom gola; ponegde kačket ili beretka. Prva slika je [glavni uzor](/docs/references/ww2-yu/partizanke/README.md#glavni-uzor) za 3D partizanke (vlasnik).",
         "images": [
           {
@@ -713,6 +743,7 @@
       },
       {
         "name": "Partizanke: vojnička bluza i jahaće pantalone, 1943–1944",
+        "whereWhen": "Jugoslavija, 1943–1944.",
         "description": "Kako snabdevanje raste: vojnička bluza sa opasačem, jahaće pantalone, čizme ili dokolenice, titovka; opremljenije figure su iz 1944. Peta slika, isečak treće, je uzor za partizanku u uniformi (vlasnik).",
         "images": [
           {
@@ -784,9 +815,11 @@
     "id": "projektni-art-partizana",
     "title": "Projektni art partizana",
     "army": "Partizani",
+    "country": "Jugoslavija",
     "records": [
       {
         "name": "Mešovita odeća sa titovkom",
+        "whereWhen": "Jugoslavija, 1941–1944. Jednobojniji kompleti odgovaraju periodu 1943–1944.",
         "description": "Bluze, kaputi i pantalone različitih boja i krojeva, titovka, puška ili MP40. Odgovara [civilnoj i mešovitoj odeći](#partizanska-odeca) i titovci; jednobojniji kompleti više liče na 1943–1944. nego na 1941–1942.",
         "folders": "[vojnici](/assets/images/armies/partizani/vojnici/): partizan-01–30, stoji-01–04, mp40-01–05, vojnik-01–04",
         "images": [
@@ -818,6 +851,7 @@
       },
       {
         "name": "Sten",
+        "whereWhen": "Jugoslavija, savezničke isporuke partizanima od 1943.",
         "description": "Ista odeća sa savezničkim automatom Sten, koji partizani dobijaju bacanjem iz aviona od 1943; ne za 1941–1942.",
         "folders": "[vojnici](/assets/images/armies/partizani/vojnici/): sten-02–06",
         "images": [
@@ -831,6 +865,7 @@
       },
       {
         "name": "Ustanici 1941",
+        "whereWhen": "Jugoslavija, 1941.",
         "description": "Sivomaslinasta odeća sa šajkačom ili titovkom podseća na predratnu jugoslovensku uniformu, kakvu su nosili ustanici 1941; fotografija te uniforme još nije u mapi.",
         "folders": "[vojnici/ustanici](/assets/images/armies/partizani/vojnici/ustanici/)",
         "images": [
@@ -850,6 +885,7 @@
       },
       {
         "name": "Civilna odeća",
+        "whereWhen": "Jugoslavija, 1941–1942.",
         "description": "Košulje, kaputi i kačketi; odgovara civilnoj odeći 1941–1942. Plave pantalone nalik farmerkama fotografije ne potvrđuju.",
         "folders": "[vojnici/komunisti](/assets/images/armies/partizani/vojnici/komunisti/), [vojnici/kuriri](/assets/images/armies/partizani/vojnici/kuriri/)",
         "images": [
@@ -875,6 +911,7 @@
       },
       {
         "name": "Kaputi i kapuljače",
+        "whereWhen": "Jugoslavija, zima 1942.",
         "description": "Dugi tamni kaputi, kapuljače i šubare; odgovara [kaputima i šinjelima zime 1942](#partizanska-odeca).",
         "folders": "[vojnici/zimski](/assets/images/armies/partizani/vojnici/zimski/), komesar-02",
         "images": [
@@ -913,6 +950,7 @@
       },
       {
         "name": "Partizanke u civilnoj odeći",
+        "whereWhen": "Jugoslavija, 1942.",
         "description": "Suknje, košulje, džemperi, beretke i marame; odgovara [glavnom uzoru 1942](#partizanska-odeca).",
         "folders": "[vojnici/zene](/assets/images/armies/partizani/vojnici/zene/): drugarica-01–11, mitraljezac-01",
         "images": [
@@ -932,6 +970,7 @@
       },
       {
         "name": "Partizanke u vojničkoj bluzi",
+        "whereWhen": "Jugoslavija, 1943–1944.",
         "description": "Bluza sa opasačem, pantalone i titovka; odgovara odeći 1943–1944.",
         "folders": "[vojnici/zene](/assets/images/armies/partizani/vojnici/zene/): partizanka-01–04, ranjenica-01",
         "images": [

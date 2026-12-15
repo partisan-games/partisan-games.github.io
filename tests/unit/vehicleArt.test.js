@@ -19,7 +19,7 @@ before(async() => {
 
 for (const [name, kindName, artName, width, height, yaw] of [
   ['partisan', 'partisan', 'partisanTank', 300, 129, 0],
-  ['German', 'german', 'germanTank', 327, 137, Math.PI],
+  ['Panzer IV', null, 'panzerIV', 233, 96, Math.PI],
   ['Somua', 'somua', 'somuaS35', 379, 166, Math.PI],
   ['M15/42', null, 'm15', 202, 102, Math.PI],
   ['StuG III', null, 'stug', 216, 89, Math.PI],
@@ -101,7 +101,7 @@ test('a tank barrel leads with its mouth: art pointing left is mirrored, never t
 test('a tank view mirrors its art only when the body faces the other way than the art points', () => {
   const projection = sideProjection({ pxPerMeter: 22, groundY: 300 })
   const flip = (yaw, facing) => new TankSprite(new Tank({ yaw, clock: new GameClock() }),
-    { art: vehicleArt.germanTank, facing, barrel: { src: 'barrel.png' }, projection }).flipY
+    { art: looks.panzerIV.art, facing, barrel: { src: 'barrel.png' }, projection }).flipY
   assert.deepEqual([flip(Math.PI, -1), flip(0, -1), flip(0, 1), flip(Math.PI, 1)], [1, -1, 1, -1])
 })
 

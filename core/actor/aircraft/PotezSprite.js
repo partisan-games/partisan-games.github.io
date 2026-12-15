@@ -8,6 +8,7 @@ import Sound from '/core/io/audio/SoundSource.js'
 import { assets } from '/config.js'
 import { wreckFor } from '/core/actor/wreckView.js'
 import LaunchFlashes from '/core/actor/effects/LaunchFlashes.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 /** The plane in partisan markings, and in the NDH markings it flew in until it went over to the partisans. */
 export const markings = {
@@ -63,7 +64,7 @@ export default class PotezSprite extends BodySprite {
       ...body.bombBay.map(bomb => new BombSprite(bomb, { projection, camera })))
     this.engineSound = new Sound('engine-aircraft.mp3', { volume: .2, loop: true, profile: 'engine', spatial: { getPosition: () => this.position } })
     this.explosionSound = new Sound('explosion.mp3', { profile: 'explosion', spatial: { getPosition: () => this.position } })
-    this.gunSound = new Sound('aircraft-gun.mp3', { profile: 'rifle', spatial: { getPosition: () => this.position } })
+    this.gunSound = new Sound(gunSounds.aircraftGun.shot, { profile: 'rifle', spatial: { getPosition: () => this.position } })
     this.sounds.push(this.engineSound, this.explosionSound, this.gunSound)
     /** Game seconds into the crew's breathing loop, and the propeller's turn as a share of its loop. */
     this.crewTime = 0

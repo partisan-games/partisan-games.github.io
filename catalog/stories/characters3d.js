@@ -14,6 +14,7 @@ import { loadedModel, requestModels } from '/core3d/assets/models.js'
 import optimizeGeometry from '/core3d/assets/optimizeGeometry.js'
 import makeCharacter, { makeCharacterBody } from '/core3d/actor/characters/makeCharacter.js'
 import { salute, saluting } from '/core3d/actor/characters/salute.js'
+import { poseClips } from '/core3d/actor/characters/poses.js'
 import Character from '/core/gameplay/bodies/characters/Character.js'
 import CharacterModel from '/core3d/actor/characters/CharacterModel.js'
 import * as workerPipeModule from '/core3d/actor/derived/ww2/WorkerPipe.js'
@@ -502,12 +503,13 @@ const resistanceFighter = infantryStory('borac-pokreta-otpora-3d', 'Radnik', res
 /** What a worker of the resistance holds besides a partisan gun, whatever he wears. */
 const bareHands = { id: 'goloruk', name: 'Bez oružja', value: 'unarmed' }
 /**
- * The clips a soldier with bare hands can stand at rest in, his own `own` first, offered only while he has bare hands
- * (owner).
+ * The clips a soldier with bare hands can stand at rest in, his own `own` first, and the poses games give him
+ * (`poseClips`) but the one with a gun in the lap, offered only while he has bare hands (owner).
  */
 const idleOption = own => ({ id: 'idle', name: 'Mirovanje', weapon: bareHands.value,
-  choices: [...new Set([own, 'Standing Idle', 'Neutral Idle', 'Breathing Idle'])]
-    .map(clip => ({ id: clip.toLowerCase().replace(' ', '-'), name: clip.replace(' Idle', ''), value: clip })) })
+  choices: [...new Set([own, 'Standing Idle', 'Neutral Idle', 'Breathing Idle',
+    ...Object.entries(poseClips).filter(([pose]) => pose !== 'sitGun').map(([, clip]) => clip)])]
+    .map(clip => ({ id: clip.toLowerCase().replaceAll(' ', '-'), name: clip.replace(' Idle', ''), value: clip })) })
 const pipe = { id: 'cev', name: 'Cev', value: 'pipe', block: workerPipeModule }
 
 const workerFaceChoices = lookBook.worker.options.find(({ id }) => id === 'face').choices

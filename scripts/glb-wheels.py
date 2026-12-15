@@ -51,6 +51,11 @@ WHEELS = {
     'assets/models/vehicle/armored-car/sdkfz-222/model.glb': {'material': 'Wheels1Mtl', 'front': '+x', 'steered': ['front']},
     # eight tyres, each with its hub of the paint's material, two discs of up to 189 faces; the gun points to +y. The real car steered all eight wheels
     # the second 222 (Sketchfab): the four tyres and their hubs are the material `Material.002`; the front is +x
+    # the Zündapp KS 750: each wheel a node of its own, the motorcycle's two and the sidecar's; the front one steers
+    'assets/models/vehicle/motorcycle/zundapp-ks750/model.glb': {'nodes': ['Object_2', 'Object_3', 'Object_4'], 'front': '-y',
+                                                                 'steered': ['front']},
+    # the ZIS-5 with an open bed: twin rear tyres a wheel on each side, its spare lying in the bed off the ground
+    'assets/models/vehicle/truck/zis-5-flatbed/model.glb': {'material': 'tyre', 'caps': True, 'front': '+x', 'steered': ['front']},
     'assets/models/vehicle/armored-car/sdkfz-222-2/model.glb': {'material': 'Material.002', 'caps': True, 'front': '+x', 'steered': ['front']},
     # the BA-20 of Night Sky Miniatures: the BA-64's wheels (`glb-wheel-reuse.mjs`), tyre and hub; the front is +y. Its spare,
     # of tyre too, stands off the ground and stays on the hull
@@ -75,6 +80,8 @@ WHEELS = {
     # a half-track: only the two front tyres rest on the ground; the rubber on the road wheels inside the belts
     # (`glb-belts.py`) is higher and is left. The front is -y, as its nose turns to -z in the game
     'assets/models/vehicle/armored-car/sdkfz-251/model.glb': {'material': 'tyre', 'caps': True, 'front': '-y', 'steered': ['front']},
+    'assets/models/vehicle/armored-car/sdkfz-251-applepie/model.glb': {'nodes': ['front-left', 'front-right'], 'front': '+y', 'steered': ['front']},
+    'assets/models/vehicle/armored-car/sdkfz-251-lowpoly/model.glb': {'material': 'VT_Sdkfz251_tire', 'front': '-y', 'steered': ['front']},
     # Proleterka (`scripts/build-proleterka.py`): four coupled axles of wheels of .425 m, the front +y; the coupling rods
     # (the two engines' pairs of axles) reach out beyond the wheel rims, the crank pins at their ends sit in the wheels
     # the armoured BR 57 (an STL in millimetres of a print): five axles of wheels of 9.6 units, 20.7 units apart, the chimney toward -y.

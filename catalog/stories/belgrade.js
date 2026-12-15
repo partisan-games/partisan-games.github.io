@@ -1,10 +1,7 @@
 import SideSoldier, * as sideSoldierModule from '/core/gameplay/bodies/soldiers/SideSoldier.js'
 import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
-import FrontSoldier, * as frontSoldierModule from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
-import FrontSoldierSprite from '/core/actor/soldiers/FrontSoldierSprite.js'
-import enemyKinds from '/core/gameplay/frontEnemyKinds.js'
 import { yawOf } from './helpers.js'
-import frontEnemyArt, { sentryViews, submachineViews, coveredGunnerViews } from '/core/actor/soldiers/frontEnemyArt.js'
+import { riflemanViews, sentryViews, submachineViews, coveredGunnerViews } from '/core/actor/soldiers/frontEnemyArt.js'
 import scales from '../scales.js'
 
 /** The catalogue holds an automatic burst for two seconds before lowering the weapon. */
@@ -15,15 +12,15 @@ class AutomaticInfantryPreview extends SideSoldier {
   }
 }
 
-/** One identity, its combat views and the same body and gait for either view. */
+/** One identity, its combat views, front and, where drawn, side, and the same body and gait for either view. */
 function infantryWithViews(id, name, artViews, Soldier = SideSoldier) {
   return {
     id, name, art: artViews.front, artViews,
     way: 1, block: sideSoldierModule, pxPerMeter: scales.front,
-    looks: [
+    ...artViews.side && { looks: [
       { id: 'spreda', name: 'Spreda', value: 'front' },
       { id: 'bocno', name: 'Bočno', value: 'side' },
-    ],
+    ] },
     create(stage, way, view = 'front') {
       const infantry = sideSoldierModule.sideSoldiers.germanInfantry
       const kind = { ...infantry, kneel: undefined, weapon: { ...infantry.weapon, ...sideSoldierModule.sideGun(artViews.front.firearm) } }
@@ -35,22 +32,13 @@ function infantryWithViews(id, name, artViews, Soldier = SideSoldier) {
   }
 }
 
-const multiView = {
+const occupiers = {
+  rifleman: infantryWithViews('otpisani-strelac', 'Lovački strelac', riflemanViews),
   sentry: infantryWithViews('otpisani-strazar', 'Lovački strelac (šinjel)', sentryViews),
   submachineGunner: infantryWithViews('otpisani-automatar', 'Lovački mitraljezac', submachineViews, AutomaticInfantryPreview),
   machineGunner: infantryWithViews('otpisani-mitraljezac', 'Lovački mitraljezac (oprtač)', coveredGunnerViews,
     AutomaticInfantryPreview),
 }
 
-export const soldiers = [
-  ['rifleman', 'otpisani-strelac', 'Lovački strelac'],
-  ['sentry', 'otpisani-strazar', 'Lovački strelac (šinjel)'],
-  ['submachineGunner', 'otpisani-automatar', 'Lovački mitraljezac'],
-  ['machineGunner', 'otpisani-mitraljezac', 'Lovački mitraljezac (oprtač)'],
-].map(([kind, id, name]) => multiView[kind] ?? ({ id, name, art: frontEnemyArt[kind], way: 1, block: frontSoldierModule, pxPerMeter: scales.front,
-  create(stage, way) {
-    const body = new FrontSoldier({ ...frontSoldierModule.occupier, x: stage.width / 2 / stage.projection.pxPerMeter, y: .9,
-      yaw: yawOf(way), shotInterval: enemyKinds[kind].shotInterval })
-    stage.add(body, new FrontSoldierSprite(body, { art: frontEnemyArt[kind], projection: stage.projection, camera: stage }))
-    return body
-  } }))
+/** The occupiers of Belgrade, each one story. */
+export const soldiers = Object.values(occupiers)

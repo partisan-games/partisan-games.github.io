@@ -7,11 +7,11 @@ import Tank from '/core/gameplay/bodies/vehicles/Tank.js'
 import GameClock from '/core/runtime/GameClock.js'
 
 test('the catalog shows a tank model its real mass, top speed and gun, not balance shares', () => {
-  const tiger = new Tank({ clock: new GameClock(), performance: modelPerformance['tiger-i'] })
-  const text = infoSection(blockStats(tiger)).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
-  assert.match(text, /Masa 57 t/)
-  assert.match(text, /Brzina 45 km\/h/)
-  assert.match(text, /Naoružanje 88 mm KwK 36/)
+  const panzer = new Tank({ clock: new GameClock(), performance: modelPerformance['panzer-iv'] })
+  const text = infoSection(blockStats(panzer)).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
+  assert.match(text, /Masa 25 t/)
+  assert.match(text, /Brzina 38 km\/h/)
+  assert.match(text, /Naoružanje 7,5 cm KwK 40 L\/48/)
   assert.doesNotMatch(text, /%/)
 })
 

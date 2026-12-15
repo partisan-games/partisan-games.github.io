@@ -1,11 +1,12 @@
 import { germanM43 } from './uniforms.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 /** Measurements of the art, kept by hand. */
 export default {
   'rifleman': {
     uniform: germanM43, firearm: 'mp40',
     view: 'side', src: 'game-ready/vojnici/nemacki-strelac-sprites.webp', width: 240, height: 228, gutter: 4,
-    anchor: { x: 124, y: 211 }, bounds: [62, 31, 186, 211], sound: 'rifle.mp3',
+    anchor: { x: 124, y: 211 }, bounds: [62, 31, 186, 211], sound: gunSounds.rifle.shot,
     clips: {
       aim: { row: 0, ms: [350, 350, 350, 350], loop: true },
       attack: { row: 0, frameColumns: [4, 5, 6, 7], ms: [80, 80, 80, 80], muzzle: { x: 192, y: 91 } },

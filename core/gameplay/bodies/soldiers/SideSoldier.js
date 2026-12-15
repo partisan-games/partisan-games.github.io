@@ -100,7 +100,8 @@ const baseStates = {
   idle: { enter: stop },
   move: {
     enter: (soldier, from) => {
-      if (soldier.kind.kneel?.rests && from !== 'standUp') soldier.setState('standUp')
+      // one made walking enters it before he has his numbers, and starts standing
+      if (soldier.kind?.kneel?.rests && from !== 'standUp') soldier.setState('standUp')
     },
     update: soldier => {
       if (!soldier.steered) soldier.vx = soldier.forward * soldier.speed * (soldier.crouched ? soldier.kind.kneel.pace : 1)

@@ -18,19 +18,19 @@ function setup() {
 test('wake spacing follows traveled distance and marks stay in world space', () => {
   const { effects, boat } = setup()
   effects.trail(boat, { x: 0, y: 200 }, 1)
-  assert.equal(effects.wakeIndex, 10)
-  const positions = effects.wakes.slice(0, 10).map(mark => [mark.x, mark.y])
+  assert.equal(effects.wake.wakeIndex, 10)
+  const positions = effects.wake.wakes.slice(0, 10).map(mark => [mark.x, mark.y])
   boat.x = 0
   effects.update(.1)
-  assert.deepEqual(effects.wakes.slice(0, 10).map(mark => [mark.x, mark.y]), positions)
+  assert.deepEqual(effects.wake.wakes.slice(0, 10).map(mark => [mark.x, mark.y]), positions)
   effects.trail(boat, { x: 120, y: 200 }, 1)
-  assert.ok(effects.wakes[10].x > boat.x, 'reverse travel leaves foam behind its direction of motion')
+  assert.ok(effects.wake.wakes[10].x > boat.x, 'reverse travel leaves foam behind its direction of motion')
 })
 
 test('stationary boats emit nothing; effects pause, expire and reuse bounded storage', () => {
   const { effects, boat, session } = setup()
   effects.trail(boat, boat, 1)
-  assert.equal(effects.wakeIndex, 0)
+  assert.equal(effects.wake.wakeIndex, 0)
   for (let i = 0; i < 100; i++) effects.hit(i, 200, i % 2 === 0)
   assert.equal(effects.hits.length, 24)
   assert.equal(effects.splashes.length, 24, 'a hit on the water splashes, from bounded storage too')

@@ -30,14 +30,14 @@ const shoot = (scene, x, y) => scene.handleClick({ target: target(), pageX: x - 
 test('a German crossing the street walks in from the edge of the view for a while, then fires until he is shot', t => {
   const scene = createScene(t, .9)
   const [{ body: occupier, view }] = scene.occupiers
-  assert.equal(view.x, scene.cameraX + 60, 'he comes in at the left edge of the view')
+  assert.equal(view.view.x, scene.cameraX + 60, 'he comes in at the left edge of the view')
   assert.equal(occupier.forward, 1, 'he walks into the view')
   const { walkTime } = scene.walks.get(occupier)
   scene.update(walkTime - .05, 0)
   assert.equal(occupier.state, 'move')
   scene.update(.1, 0)
   assert.equal(occupier.state, 'attack')
-  scene.update(occupier.shotInterval, 0)
+  scene.update(occupier.kind.weapon.interval, 0)
   assert.ok(scene.energija < 100, 'his round hits the player')
   for (const { body } of scene.occupiers) body.setState('dead')
   const health = scene.energija
@@ -110,7 +110,8 @@ test('each German in the lineup falls to a shot in the chest two times in three,
 })
 
 test('the new gunners fire from doorways and cover, then stop after a hit', async t => {
-  const { default: frontEnemyArt } = await import('/core/actor/soldiers/frontEnemyArt.js')
+  const { submachineViews, coveredGunnerViews } = await import('/core/actor/soldiers/frontEnemyArt.js')
+  const arts = { submachineGunner: submachineViews.front, machineGunner: coveredGunnerViews.front }
   const scene = createScene(t, .1)
   const door = streets[0].spots.find(spot => !spot.opening && spot.from > 60)
   const cover = streets[0].spots.find(spot => spot.opening && spot.opening.top === undefined)
@@ -118,19 +119,18 @@ test('the new gunners fire from doorways and cover, then stop after a hit', asyn
     scene.cameraX = Math.max(0, spot.from * scene.scale - 100)
     scene.ambush(spot)
     // The first enemy in each rotation remains a rifleman.
-    if (scene.occupiers.at(-1).view.view.art !== frontEnemyArt[kind]) scene.ambush(spot)
+    if (scene.occupiers.at(-1).view.view.art !== arts[kind]) scene.ambush(spot)
     const { body, view: shown } = scene.occupiers.at(-1)
     const { view } = shown
-    assert.equal(view.art, frontEnemyArt[kind])
-    assert.equal(view.animation.name, 'idle')
+    assert.equal(view.art, arts[kind])
+    assert.equal(view.animation.name, 'aim', 'he rises aiming')
     assert.equal(body.shotsFired, 0)
-    shown.update(shown.riseTime)
     const { aim } = scene.ambushes.get(body)
-    scene.lieInWait(aim + .01)
-    assert.equal(view.animation.name, 'attack')
-    assert.equal(body.shotsFired, 1)
     const energy = scene.energija
-    body.update(2)
+    scene.update(aim + .01, 0)
+    scene.update(.3, 0)
+    assert.equal(view.animation.name, 'attack')
+    assert.ok(body.shotsFired > 0)
     assert.ok(scene.energija < energy)
     const chest = view.y + view.height / 2 - view.targetHeight * .65
     shoot(scene, view.x, chest)
@@ -280,7 +280,7 @@ test('a Molotov cocktail flies in an arc from the bottom of the screen, then fel
     pageX: view.x + metre - scene.cameraX, pageY: near.view.opening.bottom + 5 })
   assert.equal(near.body.alive, true, 'the bottle flies before it shatters')
   const [bottle] = scene.thrown
-  const { flight } = await import('/scenes/belgrade/ThrownMolotov.js')
+  const { flight } = await import('/core/actor/effects/ThrownMolotov.js')
   bottle.update(flight.duration / 2)
   const middle = bottle.at(.5), straight = (bottle.from.y + bottle.to.y) / 2
   assert.ok(middle.y < straight, 'it flies in an arc above the straight way')
@@ -294,7 +294,7 @@ test('a Molotov cocktail flies in an arc from the bottom of the screen, then fel
 })
 
 test('on Terazije an armoured car and by Kalemegdan a half-track cross instead, shrug off bullets and burn out after one Molotov cocktail', async t => {
-  const { default: CrossingArmoredCar } = await import('/scenes/belgrade/CrossingArmoredCar.js')
+  const { default: CrossingArmoredCar } = await import('/core/actor/vehicles/CrossingArmoredCar.js')
   const { burnTime } = await import('/core/actor/vehicles/CrossingVehicle.js')
   for (const stage of [1, 2]) {
     const scene = createScene(t, .9)
@@ -377,7 +377,7 @@ test('the music starts with the first thing the player does, a right-click throw
 })
 
 test('once a street a Red Army T-34 crosses the other way, fells up to three Germans in sight for the player, and goes', async t => {
-  const { default: ReliefTank } = await import('/scenes/belgrade/ReliefTank.js')
+  const { default: ReliefTank } = await import('/core/actor/vehicles/ReliefTank.js')
   const scene = createScene(t, .9)
   scene.update(23.9, 0)
   assert.equal(scene.relief, null, 'not before its time')

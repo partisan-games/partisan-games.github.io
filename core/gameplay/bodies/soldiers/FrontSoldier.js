@@ -12,12 +12,6 @@ import { hits, bulletDamage } from '../../durability.js'
 export const frontSoldier = { aimTime: 2.5, shotInterval: .18, hitShare: .03, fallTime: 1.2, speed: 2.5,
   size: { length: .5, height: 1.8, width: .5 }, crouch: 1.05, falloff: { near: 20, far: 120, least: .25 } }
 
-/** A soldier in a trench, who rises from it to fire; who fires at him, and how, is up to the world. */
-export const trenchSoldier = { speed: 1.15, size: { length: 1.6, height: 1.8, width: 1 } }
-
-/** An occupier who walks across the street and fires at the viewer at once, without aiming first. */
-export const occupier = { speed: 1.98, shotInterval: .5, size: { length: .5, height: 1.8, width: .25 } }
-
 /** The player as the target of the soldiers who fire at the viewer: their rounds take his `health`. */
 export const viewerTarget = health => ({
   get alive() {
@@ -90,9 +84,9 @@ const states = {
 }
 
 /**
- * A soldier on foot seen from the front, facing right (yaw 0) or left (yaw π), the same in every game of that view;
- * each game sets him going and gives his numbers, as `trenchSoldier` and `occupier`. Set to `move` he walks the way he
- * faces; sent to a `goal` `{ x, z, cover }` he runs there, by the points `{ x, z }` of his route first, and, if `cover`
+ * A soldier on foot of the 3D games seen from the front, facing right (yaw 0) or left (yaw π); each game sets him going
+ * and gives his numbers. The 2D games seen from the front fight a `SideSoldier` with `ViewerFighter`. Set to `move` he
+ * walks the way he faces; sent to a `goal` `{ x, z, cover }` he runs there, by the points `{ x, z }` of his route first, and, if `cover`
  * gives the height of a cover there in metres, ducks behind it, seen still if it is `overlooked`. Set to `aim` he rises
  * and aims for a while, so the other side can shoot him first, then fires; told to fire at a `target`, any body with
  * `alive` and `takeHit`, each of his rounds hits it until told to cease fire or the target dies. Given the `firearm` he

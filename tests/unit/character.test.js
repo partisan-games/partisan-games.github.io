@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import Character, { character } from '/core/gameplay/bodies/characters/Character.js'
+import Character, { character, manSize } from '/core/gameplay/bodies/characters/Character.js'
 import { rayBoxEntry } from '/core/collision/ray.js'
 import { firearmOf } from '/core/gameplay/Firearm.js'
 
@@ -323,4 +323,11 @@ test('a shot leaves at the moment given for its kind, as its clip\'s recoil, and
   assert.equal(shooter.shotsFired, 1)
   shooter.update(.1)
   assert.equal(shooter.shotsFired, 2, 'halfway with no moment given')
+})
+
+test('a man\'s body is the same in each game seen through his eyes, and his crouch changes only his own copy', () => {
+  const man = new Character({ size: { ...manSize }, crouch: true, crouched: true })
+  play(man, 1)
+  assert.ok(man.size.height < manSize.height)
+  assert.deepEqual(manSize, { length: .4, height: 1.78, width: .4 })
 })

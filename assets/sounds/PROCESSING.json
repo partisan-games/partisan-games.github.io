@@ -228,16 +228,6 @@
       "bytes": 385610
     },
     {
-      "file": "rifle-burst.mp3",
-      "original": "assets/sounds/rifle-burst.mp3",
-      "original_sha256": "810540770496c4e2a932e1d63184225c61f22911643834589fcd812054d8b728",
-      "processed": true,
-      "license": "See assets/sounds/SOURCES.md for documented recordings; other legacy provenance remains unconfirmed",
-      "review": "Measured after processing; not auditioned, checked in a browser, or verified in a full game mix",
-      "prepared_sha256": "e72749ce7c325fa4121dc940fabc6295cd0fb41784c18d1a67bb31af32cf3d9b",
-      "bytes": 20771
-    },
-    {
       "file": "rifle.mp3",
       "original": "assets/sounds/rifle.mp3",
       "original_sha256": "4ba67d3d8c18fa6e2da79c31d5c1814aef4db774b456d31ad25e2db849868dbe",

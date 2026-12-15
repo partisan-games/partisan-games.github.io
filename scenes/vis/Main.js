@@ -10,7 +10,7 @@ import { topProjection } from '/core/actor/projection.js'
 import { screenView } from '/core/actor/worldView.js'
 import FighterBomber from '/core/gameplay/bodies/aircraft/FighterBomber.js'
 import FighterBomberSprite from '/core/actor/aircraft/FighterBomberSprite.js'
-import HitSparks from './HitSparks.js'
+import HitSparks from '/core/actor/effects/HitSparks.js'
 import { aircraftRoundArt } from '/core/actor/projectiles/BulletSprite.js'
 import TopDownKeys from '/core/gameplay/controllers/TopDownKeys.js'
 import RunwayLanding from '/core/gameplay/controllers/RunwayLanding.js'
@@ -29,8 +29,8 @@ import { fighterBomberPlane } from '/core/actor/aircraft/fighterBomberPlanes.js'
 import { modelPerformance } from '/core/gameplay/modelPerformance.js'
 import customStartScreen, { planes } from './startScreen.js'
 import { texts } from '/scenes/texts.js'
-import { blastDamage, hits } from '/core/gameplay/durability.js'
 import { uiTexts } from '/ui/texts.js'
+import blast from '/core/gameplay/blast.js'
 
 const text = texts.vis
 
@@ -257,8 +257,8 @@ export default class VisScene extends Scene2D {
       const { x, y } = this.projection.point(body)
       return Math.hypot(x - centre.x, y - centre.y) < reach
     }
-    for (const plane of this.targets.filter(body => body.alive && inBlast(body))) {
-      plane.takeHit(blastDamage(hits.bomb.damage, Math.hypot(plane.x - bomber.x, plane.z - bomber.z), rules.bombLethal))
+    for (const { body: plane, damage } of blast(bomber, this.targets.filter(inBlast), 'bomb', { radius: rules.bombLethal, falls: true })) {
+      plane.takeHit(damage)
       const { x, y } = this.projection.point(plane)
       this.explode(x, y)
     }

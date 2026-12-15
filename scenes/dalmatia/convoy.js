@@ -4,6 +4,7 @@ import { loadedModel } from '/core3d/assets/models.js'
 import { TruckDebris, warDebris } from '/core3d/actor/buildings/WarDebris.js'
 import { vehicles } from '/core3d/actor/derived/ww2Vehicles.js'
 import { roadAt } from './enemies.js'
+import statistics from '/data/modelStatistics.json' with { type: 'json' }
 
 /**
  * The Germans come up from Mostar down the road toward the car, which has to get round them (owner): each kind of
@@ -12,8 +13,8 @@ import { roadAt } from './enemies.js'
  * chosen for play. The lorry is the light Opel Blitz of the wrecks, of some 2,600 triangles.
  */
 const kinds = {
-  lorry: { model: warDebris.truck.model, mass: 5500, speed: 10, ram: 6 },
-  car: { model: vehicles['kubelwagen-2'].model, mass: 1160, speed: 13, ram: 2.5 },
+  lorry: { model: warDebris.truck.model, mass: statistics['opel-blitz'].massKg, speed: 10, ram: 6 },
+  car: { model: vehicles['kubelwagen-2'].model, mass: statistics.kubelwagen.massKg, speed: 13, ram: 2.5 },
 }
 
 /** The columns, each waiting `at` metres from the start, its `vehicles` one behind the other up the road. */

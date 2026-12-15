@@ -20,8 +20,8 @@ const shooter = ({ reaction, pace, misses }) => (scene, look) => {
   if ((look.wait -= dt) > 0) return
   const seen = body => (look.since.get(body) ?? Infinity) <= scene.session.clock.now - reaction
   const { now } = scene.session.clock
-  for (const { body } of scene.sveSvabe)
-    if (body.standing) look.since.set(body, look.since.get(body) ?? now)
+  for (const { body, fighter } of scene.sveSvabe)
+    if (fighter.risen) look.since.set(body, look.since.get(body) ?? now)
     else look.since.delete(body)
   const { plane } = scene.airAttack
   if (plane?.body.alive && plane.view.visible) look.since.set(plane.body, look.since.get(plane.body) ?? now)
@@ -30,7 +30,7 @@ const shooter = ({ reaction, pace, misses }) => (scene, look) => {
     aim = plane.view
     look.atPlanes++
   } else {
-    const up = scene.sveSvabe.filter(({ body }) => body.standing && seen(body))
+    const up = scene.sveSvabe.filter(({ body, fighter }) => fighter.risen && seen(body))
       .sort((a, b) => look.since.get(a.body) - look.since.get(b.body))[0]
     aim = up?.cover
   }

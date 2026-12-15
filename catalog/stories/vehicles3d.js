@@ -1,4 +1,5 @@
 import Stage3D from '../Stage3D.js'
+import { outOfWar } from '../outOfWar.js'
 import turretKeys, { turretsOf } from '../turretKeys.js'
 import { requestModels } from '/core3d/assets/models.js'
 import makeCharacter from '/core3d/actor/characters/makeCharacter.js'
@@ -6,7 +7,7 @@ import * as pool from '/core3d/actor/derived/ww2Vehicles.js'
 import modelStatistics from '/data/modelStatistics.json' with { type: 'json' }
 
 const subgroups = { lightTank: 'Tenkovi', mediumTank: 'Tenkovi', heavyTank: 'Tenkovi', armoredCar: 'Oklopna vozila',
-  car: 'Automobili', truck: 'Kamioni' }
+  car: 'Automobili', truck: 'Kamioni', motorcycle: 'Motocikli' }
 
 /**
  * The record of vehicle `id`; a lowpoly, detailed or paper-like copy, another model of a type or one with its top up
@@ -14,8 +15,10 @@ const subgroups = { lightTank: 'Tenkovi', mediumTank: 'Tenkovi', heavyTank: 'Ten
  */
 const statisticsOf = id => modelStatistics[id] ?? modelStatistics[id.replace(/(-lowpoly|-top|-paper|-detailed)?(-\d+)?$/, '')]
 
-/** The vehicles of the pool, each a body of a game no game uses yet (owner, 2026-12-03). */
-export const vehicles = Object.entries(pool.vehicles).map(([id, { name, kind, paint, model: made, looks }]) => ({
+const catalogVehicles = Object.entries(pool.vehicles).filter(([id, { name }]) => !outOfWar(id, name))
+
+/** The catalogued vehicles of the pool, each a body of a game no game uses yet (owner, 2026-12-03). */
+export const vehicles = catalogVehicles.map(([id, { name, kind, paint, model: made, looks }]) => ({
   id: `${id}-3d`, name, block: pool, stage: Stage3D, catalogGroup: ['Vozila'],
   subgroup: subgroups[kind],
   looks: looks?.map(({ id: look, name: lookName, model: other }) => ({ id: look, name: lookName, value: other ?? made })),

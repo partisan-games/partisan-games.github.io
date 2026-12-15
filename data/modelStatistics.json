@@ -35,31 +35,25 @@
     "basis": "combat weight",
     "source": "https://en.wikipedia.org/wiki/IS_tank_family"
   },
-  "tiger-i": {
-    "name": "Tigar I",
-    "description": "Nemački teški tenk; nije bio u Jugoslaviji (vlasnik), nego u SSSR-u, Africi, Italiji i Francuskoj.",
+  "m13-40": {
+    "name": "Carro armato M13/40",
+    "description": "Italijanski srednji tenk; divizija Littorio ga je vodila u Aprilskom ratu kod Rijeke, a JA ga je imala u plenu 1945.",
     "group": "tank",
-    "massKg": 57000,
-    "speedKmh": 45,
-    "terrainSpeedKmh": 20,
-    "powerHp": 700,
+    "massKg": 14000,
+    "speedKmh": 32,
+    "powerHp": 125,
     "armorMm": [
-      100,
-      82
+      30,
+      25
     ],
-    "armament": "88 mm KwK 36",
-    "crew": "5",
+    "armament": "47 mm L/32",
+    "crew": "4",
     "structure": "tank",
     "basis": "combat weight",
-    "source": "https://en.wikipedia.org/wiki/Tiger_I",
-    "warThunder": {
-      "massKg": 57300,
-      "powerHp": 650
-    },
-    "note": "Wikipedija navodi 54–57 t, a [Tank Museum](https://tankmuseum.org/tank-nuts/tank-collection/tiger-i) 57 t."
+    "source": "https://en.wikipedia.org/wiki/M13/40"
   },
   "m15-42": {
-    "name": "M15/42 u nemačkoj službi",
+    "name": "Carro armato M15/42",
     "description": "Italijanski tenk; posle kapitulacije Italije 1943. preuzeli su ga Nemci, a partizani su ga od njih zaplenili.",
     "group": "tank",
     "massKg": 15500,
@@ -79,8 +73,28 @@
       "powerHp": 185
     }
   },
+  "stug-iv": {
+    "name": "Sturmgeschütz IV",
+    "description": "Nemački jurišni top na trupu Panzera IV; JA ga je 1945. popisala kao plen.",
+    "group": "tank",
+    "massKg": 23000,
+    "speedKmh": 40,
+    "powerHp": 300,
+    "armorMm": [
+      80,
+      30
+    ],
+    "armament": "75 mm StuK 40 L/48, MG 34",
+    "crew": "4",
+    "structure": "tank",
+    "source": "https://en.wikipedia.org/wiki/Sturmgesch%C3%BCtz_IV",
+    "note": "Masa, snaga 300 PS, brzina, posada i naoružanje iz infoboksa Vikipedije, [Sturmgeschütz IV](https://en.wikipedia.org/wiki/Sturmgesch%C3%BCtz_IV); oklop je tamo dat samo kao raspon 10–80 mm, pa je bok od 30 mm uzet od trupa Panzera IV, na kom je građen.",
+    "models": [
+      "3d/tenkovi/stug-iv"
+    ]
+  },
   "stug-iii": {
-    "name": "StuG III G",
+    "name": "Sturmgeschütz III Ausf. G",
     "description": "Nemački jurišni top; vodili su ga Nemci i Bugari, a partizani su jedan zaplenili.",
     "group": "tank",
     "massKg": 23900,
@@ -117,7 +131,7 @@
     "note": "Partizanski primerci: [nemački plen partizana](https://tanks-encyclopedia.com/category/ww2-yugoslav-partisan-armor-of-german-origin/), [BK 0184](https://bandenkampf.blogspot.com/2016/08/bk0184.html)."
   },
   "somua-s35": {
-    "name": "Somua S35",
+    "name": "SOMUA S35",
     "description": "Francuski tenk; Nemci su ga od 1941. slali protiv partizana, koji su ga iste godine zaplenili u zapadnoj Srbiji.",
     "group": "tank",
     "massKg": 19500,
@@ -163,7 +177,7 @@
     }
   },
   "marder-ii": {
-    "name": "Marder II, 76 mm",
+    "name": "Marder II (Sd.Kfz. 132)",
     "description": "Nemački samohodni protivtenkovski top; vozilo iz Pz.Jg.-Abt. 171 fotografisano je u Puli septembra 1943.",
     "group": "tank",
     "massKg": 10800,
@@ -237,7 +251,7 @@
     "note": "War Thunder ima samo inačicu 251/9 sa topom od 75 mm, pa su njegova masa, snaga i oklop od nje."
   },
   "sdkfz-231": {
-    "name": "Sd.Kfz. 231, osmotočkaš",
+    "name": "Sd.Kfz. 231 (8-Rad)",
     "description": "Nemačka teška oklopna kola; nemačke policijske jedinice patrolirale su njima protiv partizana na Balkanu.",
     "group": "tank",
     "massKg": 8300,
@@ -281,23 +295,6 @@
     "basis": "234/2 variant",
     "source": "https://en.wikipedia.org/wiki/Sd.Kfz._234",
     "note": "Sd.Kfz. 234/2 ušao je u službu krajem 1943; pronađeni pregledi jedinica ne potvrđuju ga u Jugoslaviji ([Weaponsystems](https://weaponsystems.net/system/361-Sd.Kfz.%20234/2%20Puma))."
-  },
-  "panzerwerfer-42": {
-    "name": "Panzerwerfer 42 auf Maultier (Sd.Kfz. 4/1)",
-    "description": "Nemački polugusenični raketni bacač; borba u Jugoslaviji mu nije potvrđena.",
-    "group": "tank",
-    "massKg": 7100,
-    "speedKmh": 40,
-    "powerHp": 68,
-    "armorMm": [
-      14.5,
-      6
-    ],
-    "armament": "15 cm Nebelwerfer 41 (10 cevi), MG 34 ili MG 42",
-    "crew": "3",
-    "structure": "armored",
-    "source": "https://en.wikipedia.org/wiki/Panzerwerfer",
-    "note": "Opel je napravio 300 komada, 1943–1945; borbe su potvrđene na istoku, u Francuskoj i Ardenima, a u Jugoslaviji nisu."
   },
   "csaba-39m": {
     "name": "39M Csaba",
@@ -369,11 +366,13 @@
     "note": "Pregled raspoređuje Panzerzug 21, 24 i 25 na Balkan za protivpartizansko dejstvo 1944. ([Panzerzug BP.42](https://tank-afv.com/armored-trains/ww2/germany/panzerzug-bp-42.php))."
   },
   "opel-blitz": {
+    "country": "Nemačka",
+    "whereWhen": "Jugoslavija, 1943. Arhivska identifikacija kamiona na snimku prevoza trupa trajektom je uslovna.",
     "models": [
       "3d/kamioni/opel-blitz"
     ],
     "name": "Opel Blitz",
-    "description": "Nemački kamion; arhivska fotografija iz policijske operacije u Jugoslaviji 1943. beleži verovatni Opel Blitz.",
+    "description": "Nemački kamion. Na snimku nemačkog transporta trupa trajektom u Jugoslaviji 1943. arhiv je kamion uslovno identifikovao kao Opel Blitz.",
     "group": "truck",
     "speedKmh": 80,
     "massKg": 5500,
@@ -381,23 +380,209 @@
     "structure": "soft",
     "basis": "3.6-36 S, maximum laden weight",
     "source": "https://en.wikipedia.org/wiki/Opel_Blitz",
-    "note": "Arhiv u opisu fotografije iz Jugoslavije 1943. označava kamion na brodu kao Opel Blitz sa znakom pitanja ([Bundesarchiv, Bild 101I-005-0015-30](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-005-0015-30,_Jugoslawien,_Polizeieinsatz,_Truppentransport.jpg)). Infoboks je bez brojeva; mase su iz [zbirke DISG](https://www.disg-ev.de/fahrzeugsammlung/opel-blitz) za 3.6-36 S, a sudar koristi najveću ukupnu masu. Brzina 80 km/h na putu je iz iste zbirke DISG. Snaga iz Vikipedije, [Opel Blitz](https://en.wikipedia.org/wiki/Opel_Blitz) (motor od 1937).",
+    "note": "[Bundesarchiv, Bild 101I-005-0015-30](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-005-0015-30,_Jugoslawien,_Polizeieinsatz,_Truppentransport.jpg) opisuje prevoz trupa trajektom i daje oznaku Opel Blitz sa znakom pitanja. Wikimedia Commons svrstava istu fotografiju pod Fiat 621. Prevoz ljudstva u samom kamionu na tom snimku ostaje nepotvrđen. Mase i brzina su iz [zbirke DISG](https://www.disg-ev.de/fahrzeugsammlung/opel-blitz) za 3.6-36 S, a sudar koristi najveću ukupnu masu. Snaga je iz [Vikipedije](https://en.wikipedia.org/wiki/Opel_Blitz) za motor od 1937.",
     "powerHp": 75
   },
+  "krupp-protze": {
+    "name": "Krupp-Protze",
+    "group": "truck",
+    "country": "Nemačka",
+    "description": "Nemački laki troosovinski kamion 6×4 iz porodice L 2 H 43 i L 2 H 143, korišćen za prevoz ljudstva ili kao artiljerijski tegljač.",
+    "whereWhen": "Kod Nevesinja, februar 1945. Partizanska 29. hercegovačka divizija zaplenila je kamion od 369. pešadijske divizije.",
+    "speedKmh": 70,
+    "source": "https://en.wikipedia.org/wiki/Krupp_Protze",
+    "note": "Izvor za brzinu daje podatak za porodicu Krupp-Protze. Fotografija iz Muzeja Jugoslavije objavljena je uz identifikaciju vozila u [BK 0319](https://bandenkampf.blogspot.com/2018/02/bk0319.html). Podtip kamiona s fotografije nije naveden."
+  },
+  "einheitsdiesel": {
+    "name": "Einheitsdiesel",
+    "group": "truck",
+    "country": "Nemačka",
+    "description": "Standardizovani nemački laki terenski kamion 6×6 koji je proizvodilo više fabrika.",
+    "whereWhen": "Jugoslavija, 1941. Ratna fotografija prikazuje Einheitsdiesel. Mesto i jedinica nisu navedeni uz snimak.",
+    "speedKmh": 70,
+    "unladenMassKg": 4925,
+    "massKg": 7300,
+    "powerHp": 80,
+    "source": "https://de.wikipedia.org/wiki/Einheitsdiesel",
+    "note": "Ukupna masa je zbir 4.925 kg praznog kamiona i 2.375 kg korisnog tereta. Isti pregled donosi fotografiju s potpisom koji je datira u Jugoslaviju 1941."
+  },
+  "ford-v3000s": {
+    "name": "Ford V 3000 S",
+    "group": "truck",
+    "country": "Nemačka",
+    "description": "Nemački teretni kamion 4×2 sa motorom Ford V8.",
+    "whereWhen": "Skoplje, novembar 1944. Na fotografiji ulaska bugarske vojske, kamion je na Wikimedia Commonsu označen kao Ford V 3000 S.",
+    "speedKmh": 85,
+    "unladenMassKg": 2540,
+    "massKg": 5830,
+    "powerHp": 95,
+    "source": "https://upload.wikimedia.org/wikipedia/commons/0/00/D_666-9_Lastkraftwagen_3_t_Ford_V_3000_S.pdf#page=10",
+    "note": "Tehnički podaci potiču iz priručnika D 666/9, str. 7–9, za otvoreni teretni sanduk. [Fotografija iz Skoplja](https://commons.wikimedia.org/wiki/File:Skopje_on_November_13,_1944.jpg) objavljena je u bugarskoj istoriji rata. Identifikacija kamiona potiče iz kategorije na Commonsu. Naslov fajla navodi 13. novembar, a opis 14. novembar."
+  },
+  "chevrolet-g7107": {
+    "whereWhen": "Beogradska operacija, oktobar 1944. Prevoz pešadije 14. gardijske mehanizovane brigade Crvene armije.",
+    "name": "Chevrolet G7107",
+    "description": "Američki teretni kamion 4×4 bez vitla. Snimak iz Beogradske operacije u oktobru 1944. prikazuje kako prevozi pešadiju 14. gardijske mehanizovane brigade Crvene armije u Jugoslaviji.",
+    "group": "truck",
+    "country": "SAD",
+    "speedKmh": 77,
+    "massKg": 4928,
+    "unladenMassKg": 3422,
+    "powerHp": 83,
+    "structure": "soft",
+    "basis": "G-7107 cargo without winch, maximum laden weight",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/0/09/TM_9-805_1_1-2_Ton_Truck%2C_4x4%2C_%28Chevrolet%29%2C_1943_%28IA_TM9-805%29.pdf#page=13",
+    "note": "[TM 9-805, str. 11](https://upload.wikimedia.org/wikipedia/commons/0/09/TM_9-805_1_1-2_Ton_Truck%2C_4x4%2C_%28Chevrolet%29%2C_1943_%28IA_TM9-805%29.pdf#page=13) za G-7107 navodi 7.545 lb mase praznog vozila, 10.865 lb ukupne mase i 48 mph u četvrtoj brzini. Snaga od 83 hp je neto vrednost ([IPMS/USA](https://reviews.ipmsusa.org/review/wwii-military-patrol)). Snimak br. 85 iz RGAKFD objavljen je u monografiji [Beogradska operacija, Ljvov i Moščanski](https://macedonia.kroraina.com/bo/lvov_moshchanskij_belgradskaya_operacija.pdf#page=55)."
+  },
+  "raba-38m-botond": {
+    "whereWhen": "Baranja, aprila 1941. Snimljen između Petlovca i Baranjskog Petrovog Sela.",
+    "name": "Rába 38M Botond A",
+    "description": "Mađarski terenski kamion 6×4 za prevoz pešadijskog odeljenja od 12 vojnika na platou. Prvi put je upotrebljen u Aprilskom ratu 1941. Fotografisan je između Petlovca i Baranjskog Petrovog Sela.",
+    "group": "truck",
+    "country": "Mađarska",
+    "speedKmh": 60,
+    "massKg": 5500,
+    "powerHp": 65,
+    "structure": "soft",
+    "basis": "38M Botond A, maximum laden weight",
+    "source": "https://www.masodikvh.hu/haditechnika/pancelosok/harckocsik/magyar-harckocsik/2912-botond-terepjaro-rajkocsi",
+    "note": "Tehničke vrednosti i prva ratna upotreba su za 38M Botond A. [Leo Niehorster, The Royal Hungarian Army 1920–1945](https://www.niehorster.org/015_hungary/book/Royal_Hungarian_Army_1920-1945.pdf#page=42) navodi 12 ljudi u pešadijskom odeljenju. [Fortepan 71511](https://fortepan.hu/hu/photos/?id=71511) beleži prisustvo kamiona u Baranji 1941. Broj ukrcanih vojnika na tom snimku nije utvrđen."
+  },
   "fiat-626": {
+    "country": "Italija",
+    "whereWhen": "Kod Mrkalja blizu Vlasenice, decembar 1943, u nemačkoj službi. Fiat 626NM prepoznat je i na ratnom snimku iz Kopra.",
     "models": [
       "3d/kamioni/fiat-626"
     ],
     "name": "Fiat 626",
-    "description": "Italijanski srednji kamion; 2. divizion artiljerijskog puka 51 vukao je njime haubice leFH 18M kod Mrkalja blizu Vlasenice, decembra 1943.",
+    "description": "Italijanski srednji kamion. Fotografisan je u nemačkoj službi kod Mrkalja blizu Vlasenice decembra 1943, a neoklopni Fiat 626NM identifikovan je i na ratnom snimku kolone u Kopru.",
     "group": "truck",
     "massKg": 3000,
     "speedKmh": 65,
     "structure": "soft",
     "source": "https://en.wikipedia.org/wiki/Fiat_626",
-    "note": "Wikipedija daje oko 3 t bez podele na praznu i punu masu. Upotreba u Jugoslaviji: [BK 0114](https://bandenkampf.blogspot.com/2015/12/bk0114.html)."
+    "note": "Vikipedija daje oko 3 t bez podele na praznu i punu masu. Kod Mrkalja ih je koristio 2. divizion nemačkog artiljerijskog puka 51 za vuču haubica leFH 18M ([BK 0114](https://bandenkampf.blogspot.com/2015/12/bk0114.html)). [Giusti](https://tanks-encyclopedia.com/fiat-665nm-protetto/) u koloni jedinice „Mazza di Ferro” u Kopru identifikuje jedan običan Fiat 626NM uz zaseban hibrid s oklopnom kabinom. Upotreba na Neretvi početkom 1943. ostaje nepotvrđena."
+  },
+  "spa-38r": {
+    "whereWhen": "Kopar, posle primirja u septembru 1943. Dva kamiona u koloni jedinice „Mazza di Ferro”.",
+    "name": "Fiat-SPA 38R",
+    "description": "Italijanski laki kamion 4×2. Dva primerka su identifikovana na ratnom snimku kolone jedinice „Mazza di Ferro” u Kopru posle italijanskog primirja.",
+    "group": "truck",
+    "country": "Italija",
+    "speedKmh": 51,
+    "massKg": 5700,
+    "powerHp": 55,
+    "structure": "soft",
+    "basis": "SPA 38R, full weight",
+    "source": "https://truck-encyclopedia.com/ww2/italy/fiat-spa-38.php",
+    "note": "Identifikacija vozila u Kopru je iz opisa ratne fotografije kod [Giustija](https://tanks-encyclopedia.com/fiat-665nm-protetto/). Pripadnost konkretnih kamiona u mešovitoj koloni, broj prevoženih ljudi i upotreba na Neretvi početkom 1943. ostaju nepotvrđeni."
+  },
+  "om-taurus": {
+    "whereWhen": "Kopar, posle primirja u septembru 1943. Dva kamiona u koloni jedinice „Mazza di Ferro”.",
+    "name": "OM Taurus",
+    "description": "Italijanski srednji kamion. Postojala je vojna verzija s ceradom za prevoz trupa. Dva primerka tipa Taurus identifikovana su na ratnom snimku kolone jedinice „Mazza di Ferro” u Kopru.",
+    "group": "truck",
+    "country": "Italija",
+    "speedKmh": 60,
+    "massKg": 6500,
+    "unladenMassKg": 3500,
+    "powerHp": 67,
+    "structure": "soft",
+    "basis": "diesel troop transport variant, maximum laden weight",
+    "source": "https://heyjoe.fbk.eu/index.php/amusig/article/download/1607/1607/1608#page=16",
+    "note": "Finazzer i Zendri navode 3.500 kg mase, 3.000 kg nosivosti i 60 km/h u tabeli, uz 67 KS za dizel motor u tekstu. Ukupna masa od 6.500 kg je zbir mase i nosivosti. [Giusti](https://tanks-encyclopedia.com/fiat-665nm-protetto/) identifikuje kamione na snimku iz Kopra. Tačna varijanta tih primeraka, prevoz trupa tim vozilima i upotreba na Neretvi početkom 1943. ostaju nepotvrđeni."
+  },
+  "bianchi-miles": {
+    "whereWhen": "Balkansko ratište. Dva kamiona na snimku italijanske kolone. Mesto, datum i divizija nisu utvrđeni.",
+    "name": "Bianchi Miles",
+    "description": "Italijanski srednji vojni kamion 4×2. Dva primerka identifikovana su na fotografiji italijanske kolone na Balkanu. Divizija i tačna lokacija ostaju nepoznate.",
+    "group": "truck",
+    "country": "Italija",
+    "speedKmh": 60,
+    "massKg": 6500,
+    "unladenMassKg": 3500,
+    "powerHp": 65,
+    "structure": "soft",
+    "basis": "military truck, maximum laden weight",
+    "source": "https://museodellaguerra.it/wp-content/uploads/2022/02/12_Enrico-Finazzer-e-Davide-Zendri_La-collezione-di-autocarri-militari-italiani-del-Regio-Esercito.pdf#page=11",
+    "note": "Finazzer i Zendri navode 3.500 kg mase, 3.000 kg nosivosti i 60 km/h. [Podatak o snazi](https://wardrawings.be/WW2/Files/1-Vehicles/Axis/2-Italy/10-Trucks/Others/Files/Bianchi.htm) i [identifikacija kamiona u balkanskoj koloni](https://tanks-encyclopedia.com/renault-adr-blindato/) potiču iz zasebnih izvora. Fotografija je objavljena bez tačne lokacije ili datuma."
+  },
+  "fiat-666nm": {
+    "whereWhen": "Balkansko ratište. Mesto, datum i divizija u Jugoslaviji nisu utvrđeni.",
+    "name": "Fiat 666NM",
+    "description": "Italijanski teški vojni kamion 4×2. Izvori beleže balkansko ratište, dok konkretna divizija i mesto u Jugoslaviji ostaju nepoznati.",
+    "group": "truck",
+    "country": "Italija",
+    "speedKmh": 48.3,
+    "massKg": 12000,
+    "unladenMassKg": 6000,
+    "powerHp": 95,
+    "structure": "soft",
+    "basis": "666NM Regio Esercito, maximum laden weight",
+    "source": "https://tanks-encyclopedia.com/autoprotetto-fiat-666nm-per-regia-marina/",
+    "note": "Vrednosti su za neoklopljenu vojnu verziju sa motorom ograničenim na 95 KS. [Pregled Fiatovih teretnih vozila](https://www.zuckerfabrik24.de/fiat/fiatdaten_nfz49.htm) navodi ukupnu masu od 12 t. Italijanski vojni časopis na Balkanu beleži i zasebnu oklopljenu izvedbu Fiat 666 ([Rivista Militare](https://www.esercito.difesa.it/assets/allegati/rivista_militare_2002_-_numero_3.2026.05.04.20.52.51.259.pdf#page=94))."
+  },
+  "lancia-3ro": {
+    "whereWhen": "Oklopljeni primerci dokumentovani na Balkanu. Upotreba običnog kamiona u Jugoslaviji nije potvrđena.",
+    "name": "Lancia 3Ro",
+    "description": "Italijanski teški dizel kamion 4×2. Italijanski vojni časopis beleži oklopljene primerke na Balkanu. Upotreba običnog kamiona kod konkretne italijanske divizije u Jugoslaviji ostaje otvorena.",
+    "group": "truck",
+    "country": "Italija",
+    "speedKmh": 45,
+    "massKg": 12000,
+    "unladenMassKg": 5610,
+    "powerHp": 93,
+    "structure": "soft",
+    "basis": "3Ro military diesel truck, maximum laden weight",
+    "source": "https://www.societaitalianastoriamilitare.org/quaderni/quad%201999.pdf#page=157",
+    "note": "Mase su za običnu vojnu verziju prema Società Italiana di Storia Militare. Brzina i snaga su prema [pregledu Regio Esercito](https://www.regioesercito.it/pages/100-17lancia3RO.html). [Rivista Militare](https://www.esercito.difesa.it/assets/allegati/rivista_militare_2002_-_numero_3.2026.05.04.20.52.51.259.pdf#page=94) beleži oklopljenu verziju na Balkanu. [Ratna fotografija iz zbirke Muzeja istorije Jugoslavije](https://commons.wikimedia.org/wiki/File:Chetniks_and_Germans.jpg) ranije je u opisu na Wikimedia Commons imala oznaku Lancia 3Ro. Aktuelni opis ne identifikuje kamion."
+  },
+  "fiat-621": {
+    "whereWhen": "Opatija, maj 1944. Kamion sa ljudstvom SS-Wachmannschaften. Podtip i zemlja proizvodnje primerka nisu utvrđeni.",
+    "name": "Fiat 621",
+    "description": "Porodica italijanskih lakih kamiona. Kamion sa ljudstvom SS-Wachmannschaften u Opatiji u maju 1944. identifikovan je kao Fiat 621. Poreklo proizvodnje i podtip tog primerka ostaju nepoznati.",
+    "group": "truck",
+    "country": "Italija",
+    "speedKmh": 56,
+    "massKg": 4796,
+    "powerHp": 45,
+    "structure": "soft",
+    "basis": "Italian 621 L, representative maximum laden weight",
+    "source": "https://www.zuckerfabrik24.de/fiat/fiatdaten_nfz49.htm",
+    "note": "Vrednosti su za italijanski 621 L kao referentnu verziju porodice. [Identifikacija Stefana Di Giusta](https://www.tapatalk.com/groups/missinglynx/vehicle-id-s-t334823-s10.html) zasniva se na arhivskom snimku iz Opatije. Upotreba italijanskog 621 L kod okupacionih divizija nije potvrđena tim snimkom."
+  },
+  "om-autocarretta": {
+    "whereWhen": "Prozor, februar 1943. Dve zaplenjene autokarete, bez zabeleženog tipa. OM je mogući kandidat.",
+    "name": "OM Autocarretta",
+    "description": "Porodica italijanskih lakih terenskih vozila 4×4. U Prozoru su u februaru 1943. popisane dve zaplenjene autokarete bez proizvođača i modela. OM je jedan od mogućih tipova.",
+    "group": "truck",
+    "country": "Italija",
+    "speedKmh": 34,
+    "massKg": 2460,
+    "unladenMassKg": 1660,
+    "powerHp": 23,
+    "structure": "soft",
+    "basis": "OM 36 Mt, representative maximum laden weight",
+    "source": "https://www.regioesercito.it/pages/om32.html",
+    "note": "Vrednosti su za teretni OM 36 Mt. Ukupna masa je zbir 1.660 kg mase praznog vozila i nosivosti od 800 kg. [Regio Esercito](https://www.regioesercito.it/pages/om32.html) navodi upotrebu izvedbi 36 P i DM na Balkanu. [Popis plena u Prozoru](https://znaci.org/00003/380.pdf#page=95) ne razlikuje OM i SPA."
+  },
+  "spa-cl39": {
+    "whereWhen": "Prozor, februar 1943. Mogući tip dve autokarete iz popisa plena.",
+    "name": "Fiat-SPA CL39",
+    "description": "Italijanski laki kamion 4×2 za snabdevanje i prevoz ljudstva. U italijanskim izvorima zvan i autokareta SPA. Moguć je kandidat za vozila iz popisa plena u Prozoru u februaru 1943.",
+    "group": "truck",
+    "country": "Italija",
+    "speedKmh": 38,
+    "massKg": 2630,
+    "unladenMassKg": 1630,
+    "powerHp": 27,
+    "structure": "soft",
+    "basis": "CL39, maximum laden weight",
+    "source": "https://museodellaguerra.it/wp-content/uploads/2022/02/12_Enrico-Finazzer-e-Davide-Zendri_La-collezione-di-autocarri-militari-italiani-del-Regio-Esercito.pdf#page=9",
+    "note": "Muzejska publikacija navodi 1.630 kg mase, nosivost od 1.000 kg ili 10 ljudi, 27 KS i brzinu 38 km/h. Ukupna masa je izračunata sabiranjem mase i nosivosti. [Popis plena u Prozoru](https://znaci.org/00003/380.pdf#page=95) navodi autokarete bez tačnog modela."
   },
   "fiat-618": {
+    "country": "Italija",
     "models": [
       "3d/kamioni/fiat-618"
     ],
@@ -414,7 +599,8 @@
     "note": "Izvori potvrđuju italijansku vojnu verziju, ali pregledani zapisi o njenoj upotrebi je smeštaju u Etiopiju i Španiju; za Jugoslaviju nema potvrde ([Truck Encyclopedia](https://truck-encyclopedia.com/ww2/italy/fiat-618.php)). Mase, brzina i snaga su za vojni 618; sudar koristi najveću ukupnu masu."
   },
   "mercedes-830bl": {
-    "name": "Horch 830 BL, oficirski",
+    "country": "Nemačka",
+    "name": "Horch 830 BL",
     "description": "Nemački oficirski automobil; njegova upotreba na jugoslovenskom ratištu nije potvrđena.",
     "group": "car",
     "massKg": 2500,
@@ -426,8 +612,10 @@
     "note": "Stari naziv resursa je `mercedes-830bl`; [zbirka WHZ](https://www.whz.de/fileadmin/service/historische_sammlung/kraftfahrzeug/docs/horch_830_bl.pdf) navodi Horch, 1.950 kg praznog i 550 kg nosivosti."
   },
   "bmw-r75": {
-    "name": "Motociklista, BMW R75 sa prikolicom",
-    "description": "Nemački motocikl sa prikolicom; upotreba na jugoslovenskom ratištu nije potvrđena.",
+    "country": "Nemačka",
+    "name": "BMW R 75",
+    "description": "Nemački motocikl sa prikolicom. Primerak u Jugoslaviji identifikovan je kao R 75 u naknadnom opisu ratne fotografije.",
+    "whereWhen": "Banat, april 1941. Na ratnom snimku motociklista SS divizije „Reich” s motociklom koji naknadni opis identifikuje kao BMW R 75.",
     "group": "motorcycle",
     "speedKmh": 90,
     "massKg": 840,
@@ -436,10 +624,27 @@
     "structure": "soft",
     "basis": "maximum laden weight, including sidecar",
     "source": "https://en.wikipedia.org/wiki/BMW_R75",
-    "note": "[BMW-ov priručnik](https://vintagebmw.org/library_data/Workshop_R75_German.pdf) navodi 420 kg sa prikolicom i 840 kg ukupne mase. Procena (nema podatka u izvorima): brzina 90 km/h, sporije od BMW R12 solo (110 km/h), jer vuče prikolicu."
+    "note": "[BMW-ov priručnik](https://vintagebmw.org/library_data/Workshop_R75_German.pdf) navodi 420 kg sa prikolicom i 840 kg ukupne mase. Procena (nema podatka u izvorima): brzina 90 km/h, sporije od BMW R12 solo (110 km/h), jer vuče prikolicu. [BK 0234](https://bandenkampf.blogspot.com/2017/07/bk0234.html) prepoznaje R 75 na fotografiji Friedricha Zschäckela (Nationaal Archief, 27021A 010). Originalni potpis nije poznat. Serijska proizvodnja je počela u junu 1941. prema [nemačkoj Vikipediji](https://de.wikipedia.org/wiki/BMW_R_75_Gespann), ali Zoltán Ocskay navodi vojnu probu R 75 u Mađarskoj u leto 1940. ([Haditechnika, 2018/4, str. 60](https://real-j.mtak.hu/11526/4/HT_2018-4_internet.pdf#page=62))."
+  },
+  "steyr-rso": {
+    "country": "Nemačka",
+    "name": "Steyr RSO",
+    "description": "Nemački gusenični tegljač Raupenschlepper Ost; JA ga je 1945. popisala kao plen.",
+    "group": "truck",
+    "speedKmh": 30,
+    "massKg": 3000,
+    "powerHp": 85,
+    "crew": "2",
+    "structure": "soft",
+    "source": "https://en.wikipedia.org/wiki/Raupenschlepper_Ost",
+    "note": "Masa (2,5–3 t, uzeta gornja), snaga 85 PS benzinskog Steyr V8 (RSO/01), brzina 30 km/h i posada iz infoboksa Vikipedije, [Raupenschlepper Ost](https://en.wikipedia.org/wiki/Raupenschlepper_Ost).",
+    "models": [
+      "3d/kamioni/steyr-rso"
+    ]
   },
   "zundapp-k600": {
-    "name": "Zündapp K600 sa dvojicom",
+    "country": "Nemačka",
+    "name": "Zündapp K 600",
     "description": "Nemački motocikl; upotreba na jugoslovenskom ratištu nije potvrđena.",
     "group": "motorcycle",
     "speedKmh": 110,
@@ -450,8 +655,10 @@
     "note": "Masa sa posadom je procena (193 kg i dva vojnika po 75 kg), ne objavljen podatak. Fotografija iz Splita 1943. označava motocikl kao mogući KS 750, ne K600 ([Bundesarchiv, Bild 101I-049-1553-39](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-049-1553-39,_Jugoslawien,_Split,_Soldat_mit_Motorrad.jpg)). Procena (nema podatka u izvorima): brzina 110 km/h kao BMW R12, motocikl iste klase."
   },
   "bmw-r12": {
-    "name": "BMW R12 sa dvojicom",
-    "description": "Nemački motocikl; fotografisan je u sastavu jedinice „Das Reich” na putu ka invaziji Jugoslavije 1941.",
+    "country": "Nemačka",
+    "name": "BMW R 12",
+    "description": "Nemački motocikl korišćen i sa bočnom prikolicom.",
+    "whereWhen": "Celje, 11. april 1941, kod 1. brdske divizije. U Jugoslaviji snimljen i u koloni SS divizije „Prinz Eugen” 1943.",
     "group": "motorcycle",
     "speedKmh": 110,
     "massKg": 840,
@@ -460,7 +667,26 @@
     "structure": "soft",
     "basis": "R12 solo 188 kg; sidecar collision mass uses explicit R75 laden proxy",
     "source": "https://en.wikipedia.org/wiki/BMW_R12_and_R17",
-    "note": "Fotografija jedinice „Das Reich” uoči invazije prikazuje BMW R12; lokacija snimka je Budimpešta, pre ulaska u Jugoslaviju ([izvor fotografije i opis](https://en.topwar.ru/280438-kak-ruhnula-jugoslavija.html)). [Priručnik R12](https://vintagebmw.org/library_data/R12_owners_english_1935.pdf) navodi 188 kg solo; sudar koristi masu R75 kao zamenu. Brzina je donja granica iz infoboksa (110–120 km/h)."
+    "note": "Fotografija jedinice „Das Reich” uoči invazije prikazuje BMW R12; lokacija snimka je Budimpešta, pre ulaska u Jugoslaviju ([izvor fotografije i opis](https://en.topwar.ru/280438-kak-ruhnula-jugoslavija.html)). Primerke s prikolicom u Jugoslaviji beleže [BK 0277, fotografija Josipa Pelikana](https://bandenkampf.blogspot.com/2017/10/bk0277.html) i [BK 0161](https://bandenkampf.blogspot.com/2016/05/bk0161.html). [Priručnik R12](https://vintagebmw.org/library_data/R12_owners_english_1935.pdf) navodi 188 kg solo; sudar koristi masu R75 kao zamenu. Brzina je donja granica iz infoboksa (110–120 km/h)."
+  },
+  "zundapp-ks750": {
+    "name": "Zündapp KS 750",
+    "country": "Nemačka",
+    "group": "motorcycle",
+    "description": "Nemački vojni motocikl sa bočnom prikolicom.",
+    "whereWhen": "Žumberak, jun 1944, kod 1. rezervnog lovačkog puka. Mogući primerak fotografisan je i u Splitu, septembra 1943.",
+    "speedKmh": 100,
+    "massKg": 840,
+    "unladenMassKg": 420,
+    "powerHp": 26,
+    "structure": "soft",
+    "source": "https://muzej-policije.gov.hr/UserDocsImages/dokumenti/Cestovna_vozila_hrvatske_policije_web.pdf#page=59",
+    "note": "Tehnički podaci su iz publikacije Muzeja policije, čija je fotografija iz 1958. Ratni primerak sa Žumberka identifikovan je u opisu [BK 0194](https://bandenkampf.blogspot.com/2016/10/bk0194.html). Identifikacija na snimku iz Splita je uslovna ([Bundesarchiv 101I-049-1553-39](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-049-1553-39,_Jugoslawien,_Split,_Soldat_mit_Motorrad.jpg)). Masa 420 kg sa prikolicom i 840 kg natovaren je iz [CycleChaos](https://www.cyclechaos.com/wiki/Z%C3%BCndapp_KS750).",
+    "models": [
+      "3d/vozila/zundapp-ks-750",
+      "3d/vozila/zundapp-ks-750-bez-prikolice"
+    ],
+    "defaultModel": "3d/vozila/zundapp-ks-750"
   },
   "fw-189": {
     "size": {
@@ -1488,11 +1714,14 @@
     "note": "Pregled nemačkih jedinica navodi da je flotila formirana u Jadranu i raspoređena na zadatke obezbeđenja ([Sicherungsflottillen](https://lexikon-der-wehrmacht.de/Gliederungen/Sicherungsflott/SichFlot-R.htm)). Infoboks je bez brojeva."
   },
   "flak-38": {
+    "country": "Nemačka",
     "models": [
-      "3d/artiljerija/flak-38",
-      "3d/artiljerija/flak-38-2"
+      "3d/artiljerija/flak-38-2",
+      "3d/artiljerija/flak-38"
     ],
-    "name": "Flak 38",
+    "defaultModel": "3d/artiljerija/flak-38-2",
+    "name": "2 cm FlaK 38",
+    "modelLabels": {"flak-38":"2 cm FlaK 38 (1)","flak-38-2":"2 cm FlaK 38 (2)"},
     "description": "Nemački protivavionski top; upotreba ovog jednocevnog topa na jugoslovenskom ratištu nije potvrđena.",
     "group": "gun",
     "caliberMm": 20,
@@ -1507,10 +1736,11 @@
     "note": "Partizani su koristili zarobljeni četvorocevni Flakvierling 38 na tenku Stuart; to je drugi model i ne potvrđuje upotrebu ovog jednocevnog topa ([Tank Encyclopedia](https://tanks-encyclopedia.com/light-tank-m3a1-a3-in-yugoslav-service/)). Ni posle pretrage (decembar 2026) nije nađen izvor za jednocevni Flak 38 kod Nemaca ili NDH u Jugoslaviji; JNA je posle rata koristila zaplenjene Flakvierlinge 38 ([Wikipedia](https://en.wikipedia.org/wiki/2_cm_Flak_30,_Flak_38_and_Flakvierling_38)). Visina 1,6 m, širina 1,81 m ([Quartermaster Section](https://www.quartermastersection.com/german/artillery/536/2cmFlak38))."
   },
   "flak-18": {
+    "country": "Nemačka",
     "models": [
       "3d/artiljerija/flak-18"
     ],
-    "name": "Flak 18",
+    "name": "8,8 cm FlaK 18",
     "description": "Nemački 88-mm protivavionski top; topovi ove porodice branili su Beograd 1944.",
     "group": "gun",
     "caliberMm": 88,
@@ -1520,10 +1750,11 @@
     "note": "Pregledi borbi navode nemačku 88-mm protivavionsku vatru kod Beograda i u borbi s bugarskim tenkovima kod Pirota; izvori ne utvrđuju da li je konkretno Flak 18 ili Flak 36 ([Beograd](https://plane-encyclopedia.com/ww2/8-8-cm-flak-18-36-37/), [Pirot](https://tanks-encyclopedia.com/88-flak-18-flak-36-and-flak-37/))."
   },
   "pak-38": {
+    "country": "Nemačka",
     "models": [
       "3d/artiljerija/5-cm-pak-38"
     ],
-    "name": "PaK 38",
+    "name": "5 cm PaK 38",
     "description": "Nemački protivtenkovski top; partizani su zarobili jedan na poluguseničaru Sd.Kfz. 250 u Jugoslaviji.",
     "group": "gun",
     "caliberMm": 50,
@@ -1541,7 +1772,8 @@
     "note": "Zarobljeni Sd.Kfz. 250 sa PaK 38 prikazan je kao partizansko vozilo; tačan datum i borba nisu utvrđeni ([Tank Encyclopedia](https://tanks-encyclopedia.com/ww2-germany-sdkfz250-mit-5-cm-pak-38/))."
   },
   "schneider-155": {
-    "name": "Schneider 155 L",
+    "country": "Francuska",
+    "name": "Canon de 155 L Schneider",
     "description": "Francuski teški top; njegova upotreba na jugoslovenskom ratištu nije potvrđena.",
     "group": "gun",
     "caliberMm": 155,
@@ -1554,18 +1786,20 @@
     "note": "Ne treba ga poistovetiti sa Schneider-ovom haubicom 155 C, od koje je Kraljevina Jugoslavija imala primerke; ovaj model je duga cev 155 L. Nema potvrde njegove upotrebe u Jugoslaviji ([Field Artillery Journal](https://tradocfcoeccafcoepfwprod.blob.core.usgovcloudapi.net/fires-bulletin-archive/1944/SEP_1944/SEP_1944_FULL_EDITION.pdf#page=51), [pregled jugoslovenske artiljerije](https://www.chakoten.dk/wp-content/uploads/2023/05/The-Yugoslav-Army-in-1941.pdf#page=5))."
   },
   "skoda-149": {
+    "country": "Austrougarska",
     "models": [
       "3d/artiljerija/skoda-149-mm"
     ],
-    "name": "Škoda 15 cm M 14/16",
-    "description": "Austrougarska teška haubica; posle Aprilskog rata Italijani su je zaplenili i koristili.",
+    "name": "15 cm schwere Feldhaubitze M 14/16",
+    "description": "Austrougarska teška haubica iz porodice M.14. Italijanska varijanta Obice da 149/13 dokumentovana je kod Dubrovnika u septembru 1943.",
     "group": "gun",
     "caliberMm": 149,
     "massKg": 2765,
     "source": "https://en.wikipedia.org/wiki/15_cm_schwere_Feldhaubitze_M_14",
-    "note": "Model je naslovljen samo „Škoda 149 mm”; tip je prepoznat po sanduku lafeta i kratkoj cevi."
+    "note": "Model je naslovljen samo „Škoda 149 mm”, a M.14/16 je procena prema lafetu i kratkoj cevi. [Pregled 5. artiljerijske grupe](https://www.regioesercito.it/pages/rgtartca5.html) navodi jedinice sa 149/13 u Jugoslaviji 1941–1943. [Svedočenje italijanskog artiljerca](https://clueb.it/wp-content/uploads/2015/05/Quaderni_del_Savena_13_2013.pdf#page=93) potvrđuje prisustvo oruđa kod Dubrovnika u septembru 1943, uz naređenje njegovoj jedinici da ne otvara vatru."
   },
   "fk-96": {
+    "country": "Nemačka",
     "models": [
       "3d/artiljerija/7-7-cm-fk-96"
     ],
@@ -1584,18 +1818,20 @@
     "note": "Model je naslovljen samo „German 77 FK”; tip je prepoznat po odnosu cevi i širine. Upotreba u Drugom svetskom ratu nije potvrđena; imala ga je i Bugarska."
   },
   "m1a1-howitzer": {
+    "country": "SAD",
     "models": [
       "3d/artiljerija/m1a1-haubica"
     ],
-    "name": "M1A1 75 mm",
-    "description": "Američka brdska haubica; saveznici su je od 1944. slali partizanima.",
+    "name": "75 mm Pack Howitzer M1A1",
+    "description": "Američka brdska haubica od 75 mm; saveznički odred koristio je haubicu te porodice na Pelješcu u junu 1944.",
     "group": "gun",
     "caliberMm": 75,
     "massKg": 653,
     "source": "https://en.wikipedia.org/wiki/M116_howitzer",
-    "note": "Saveznici su je od 1944. slali partizanima."
+    "note": "John W. Urban beleži britansku posadu koja je s američkim odredom krenula sa Visa i 24. juna 1944. dejstvovala haubicom od 75 mm na Pelješcu. Njegov izveštaj ne navodi tačan podtip ni lafet. [Izveštaj učesnika, str. 31–34](https://mcoecbamcoepwprd01.blob.core.usgovcloudapi.net/library/DonovanPapers/wwii/STUP2/S-Z/UrbanJohnW%20MAJ.pdf#page=32). Partizansku upotrebu tipa M1A1 beleži [War History](https://warhistory.org/article/75-mm-pack-howitzer-m1a1?amp=1)."
   },
   "flakvierling-38": {
+    "country": "Nemačka",
     "models": [
       "3d/artiljerija/flakvierling-38"
     ],
@@ -1608,10 +1844,11 @@
     "source": "https://en.wikipedia.org/wiki/2_cm_Flak_30/38/Flakvierling"
   },
   "flak-88": {
+    "country": "Nemačka",
     "models": [
       "3d/artiljerija/flak-88"
     ],
-    "name": "Flak 36",
+    "name": "8,8 cm FlaK 36",
     "description": "Nemački 88-mm protivavionski top; topovi ove porodice branili su Beograd 1944.",
     "group": "gun",
     "caliberMm": 88,
@@ -1621,10 +1858,11 @@
     "note": "Pregledi borbi navode nemačku 88-mm protivavionsku vatru kod Beograda i u borbi s bugarskim tenkovima kod Pirota; izvori ne utvrđuju da li je konkretno Flak 18 ili Flak 36 ([Beograd](https://plane-encyclopedia.com/ww2/8-8-cm-flak-18-36-37/), [Pirot](https://tanks-encyclopedia.com/88-flak-18-flak-36-and-flak-37/))."
   },
   "mortar-81": {
+    "country": "Italija",
     "models": [
       "3d/artiljerija/italijanski-minobacac"
     ],
-    "name": "Minobacač 81 mm",
+    "name": "Mortaio da 81 Mod. 35",
     "description": "Italijanski pešadijski minobacač 81 mm Mod. 35, kakav je italijanska vojska vodila i u Jugoslaviji.",
     "group": "gun",
     "caliberMm": 81,
@@ -1641,8 +1879,20 @@
     "crew": "2",
     "note": "Model iz Jablanice nije prepoznat, pa nema izvora: bez štita i vidljivog povratnika, na drvenim točkovima sa jednim krakom, liči na krute poljske topove 1870–1890, kakvi su de Bangeov i Kruppov, ali je previše uprošćen da bi se odredio."
   },
+  "panzer-35t": {
+    "name": "Panzerkampfwagen 35(t)",
+    "description": "Čehoslovački laki tenk LT vz. 35; Bugari su ga 1944. vodili u Niškoj, kosovskoj i kumanovskoj operaciji.",
+    "group": "tank",
+    "source": "https://en.wikipedia.org/wiki/Panzer_35(t)",
+    "massKg": 10500,
+    "powerHp": 120,
+    "armament": "37 mm KwK 34(t), 2 × 7,92 mm MG 37(t)",
+    "crew": "4",
+    "speedKmh": 34,
+    "note": "Masa, snaga, naoružanje, posada i brzina iz infoboksa Vikipedije, [Panzer 35(t)](https://en.wikipedia.org/wiki/Panzer_35(t))."
+  },
   "panzer-38t": {
-    "name": "Panzer 38(t)",
+    "name": "Panzerkampfwagen 38(t)",
     "description": "Čehoslovački laki tenk u nemačkoj službi; korišćen je u nemačkom napadu na Jugoslaviju 1941.",
     "group": "tank",
     "source": "https://tanks-encyclopedia.com/ww2/germany/panzer-38t.php",
@@ -1655,7 +1905,7 @@
     "terrainSpeedKmh": 15
   },
   "panzer-ii": {
-    "name": "Panzer II",
+    "name": "Panzerkampfwagen II",
     "description": "Nemački laki tenk sa topom od 2 cm; bio je u oklopnoj koloni Grupe armija E koja se u septembru 1944. probijala iz Grčke preko Makedonije i Srbije.",
     "group": "tank",
     "source": "https://en.wikipedia.org/wiki/Panzer_II",
@@ -1667,7 +1917,7 @@
     "crew": "3"
   },
   "panzer-ii-luchs": {
-    "name": "Panzer II Luchs",
+    "name": "Panzerkampfwagen II Ausf. L „Luchs”",
     "description": "Nemački izviđački laki tenk sa topom od 2 cm, izrađen u 100 primeraka 1943–1944; nije potvrđen u Jugoslaviji, nego u izviđačkim bataljonima 4. i 9. oklopne divizije, na Istočnom frontu i u Francuskoj 1944.",
     "group": "tank",
     "source": "https://en.wikipedia.org/wiki/Luchs_(tank)",
@@ -1683,7 +1933,7 @@
     "crew": "4"
   },
   "panzer-iii": {
-    "name": "Panzer III",
+    "name": "Panzerkampfwagen III",
     "description": "Nemački srednji tenk; nemačke oklopne divizije koristile su ga u napadu na Jugoslaviju 1941.",
     "group": "tank",
     "source": "https://www.ibiblio.org/hyperwar/ETO/East/Balkans/Campaigns/Campaigns-2.html",
@@ -1696,7 +1946,7 @@
     "note": "Brzina, brzina na terenu, masa, snaga, naoružanje, posada iz infoboksa Vikipedije, [Panzer III](https://en.wikipedia.org/wiki/Panzer_III)."
   },
   "panzer-iii-heavy": {
-    "name": "Panzer III teški",
+    "name": "Panzerkampfwagen III (2)",
     "description": "Nemački Panzer III, prikazan u težoj varijanti modela; upotreba baš ove varijante u Jugoslaviji nije potvrđena.",
     "group": "tank",
     "source": "https://en.wikipedia.org/wiki/Panzer_III",
@@ -1708,7 +1958,7 @@
     "massKg": 23000
   },
   "panzer-iv": {
-    "name": "Panzer IV",
+    "name": "Panzerkampfwagen IV",
     "description": "Nemački srednji tenk; nemačke oklopne divizije koristile su ga u napadu na Jugoslaviju 1941.",
     "group": "tank",
     "source": "https://www.ibiblio.org/hyperwar/ETO/East/Balkans/Campaigns/Campaigns-2.html",
@@ -1721,7 +1971,7 @@
     "note": "Brzina, brzina na terenu, masa, snaga, naoružanje, posada iz infoboksa Vikipedije, [Panzer IV](https://en.wikipedia.org/wiki/Panzer_IV)."
   },
   "panzer-i": {
-    "name": "Panzer I",
+    "name": "Panzerkampfwagen I",
     "description": "Nemački laki tenk naoružan mitraljezima; kasnija upotreba ovog modela u Jugoslaviji nije potvrđena.",
     "group": "tank",
     "source": "https://en.wikipedia.org/wiki/Panzer_I",
@@ -1830,7 +2080,7 @@
     "note": "Brzina, masa, snaga, naoružanje, posada iz infoboksa Vikipedije, [Renault R35](https://en.wikipedia.org/wiki/Renault_R35)."
   },
   "toldi": {
-    "name": "Toldi",
+    "name": "38M Toldi",
     "description": "Mađarski laki tenk; prvi put je korišćen u borbi tokom napada na Jugoslaviju u aprilu 1941.",
     "group": "tank",
     "source": "https://tanks-encyclopedia.com/ww2/hungary/toldi_tank.php",
@@ -1875,13 +2125,13 @@
     "note": "Masa, naoružanje, posada iz infoboksa Vikipedije, [Semovente da 75/18](https://en.wikipedia.org/wiki/Semovente_da_75/18)."
   },
   "zrinyi-ii": {
-    "name": "Zrínyi II",
+    "name": "43M Zrínyi II",
     "description": "Mađarski jurišni top; mađarska vojska ga je koristila i u okupiranim delovima Jugoslavije.",
     "group": "tank",
     "source": "https://tanks-encyclopedia.com/ww2/hungary/40-43m-zrinyi-ii/"
   },
   "m3a3-stuart-pak40": {
-    "name": "Stuart sa PaK 40",
+    "name": "M3A3 Stuart (PaK 40)",
     "description": "Američki laki tenk M3A3, preuređen u partizanskoj 1. tenkovskoj brigadi sa zarobljenim nemačkim topom PaK 40.",
     "group": "tank",
     "massKg": 15200,
@@ -1891,7 +2141,7 @@
     "note": "Masa i brzina su procena po M5A1 iz infoboksa [M3 Stuart](https://en.wikipedia.org/wiki/M3_Stuart), jer za M3A3 izvor nema brojeve; naoružanje je iz opisa preuređenja."
   },
   "m3a3-stuart-flak": {
-    "name": "Stuart sa flakom",
+    "name": "M3A3 Stuart (Flakvierling 38)",
     "description": "Američki laki tenk M3A3, preuređen u partizanskoj 1. tenkovskoj brigadi sa zarobljenim četvorocevnim topom Flakvierling 38.",
     "group": "tank",
     "massKg": 15200,
@@ -1988,7 +2238,7 @@
     "note": "Brzina, masa, snaga, naoružanje, posada iz infoboksa Vikipedije, [SU-85](https://en.wikipedia.org/wiki/SU-85)."
   },
   "t-34-85-zis-s-53": {
-    "name": "T-34-85 ZiS-S-53",
+    "name": "T-34-85 (ZiS-S-53)",
     "description": "Sovjetski srednji tenk sa topom ZiS-S-53; Crvena armija ga je koristila u Jugoslaviji, a partizani su potom dobili T-34-85.",
     "group": "tank",
     "source": "https://tanks-encyclopedia.com/t-34-76-and-t-34-85-in-yugoslav-partisan-service/",
@@ -2033,6 +2283,7 @@
       "3d/oklopna-vozila/ba-20-2"
     ],
     "name": "BA-20",
+    "modelLabels": {"ba-20":"BA-20","ba-20-2":"BA-20 (2)"},
     "description": "Sovjetska oklopna kola sa mitraljezom; jedna zaplenjena na Istočnom frontu bila su 1942. kod SS divizije Prinz Eugen u Jugoslaviji, a početkom 1943. su u operaciji Weiss pala niz zaleđenu padinu u Bosni i Hercegovini.",
     "group": "tank",
     "massKg": 2270,
@@ -2061,6 +2312,8 @@
     "crew": "2"
   },
   "kettenkrad": {
+    "country": "Nemačka",
+    "whereWhen": "Jeleč kod Foče, maj–jun 1943. Fotografisan kod 118. lovačke divizije tokom operacije Schwarz.",
     "models": [
       "3d/automobili/kettenkrad"
     ],
@@ -2070,38 +2323,77 @@
     "massKg": 1560,
     "speedKmh": 70,
     "source": "https://www.rand.org/content/dam/rand/pubs/research_reports/RR700/RR718/RAND_RR718.pdf#page=168",
-    "note": "[Vikipedija](https://en.wikipedia.org/wiki/Kettenkrad): masa 1.560 kg, brzina 70 km/h. Snaga iz infoboksa Vikipedije, [Kettenkrad](https://en.wikipedia.org/wiki/Kettenkrad).",
+    "note": "[Vikipedija](https://en.wikipedia.org/wiki/Kettenkrad): masa 1.560 kg, brzina 70 km/h i snaga. Fotografija u knjizi Đorđa Nestorova Sutjeska (str. 13) objavljena je na [Bandenkampfu](https://bandenkampf.blogspot.com/2015/09/bk0065.html), uz datum jun 1943, i na [Slikama partizana](https://slikepartizana.wordpress.com/2016/11/17/neobicna-vozila-na-sutjesci/), uz citat potpisa iz knjige koji navodi maj 1943. Fotografija potvrđuje prisustvo kod Jeleča, bez podataka o brojnosti vozila.",
     "powerHp": 36
   },
+  "horch-901": {
+    "name": "Horch 901",
+    "group": "car",
+    "country": "Nemačka",
+    "description": "Srednji nemački terenski putnički automobil sa pogonom na sva četiri točka.",
+    "whereWhen": "Jugoslavija, 1943–1944. Horch 901 Kfz. 15 divizije „Prinz Eugen” fotografisan je sa tablicom SS-401152.",
+    "speedKmh": 95,
+    "unladenMassKg": 2700,
+    "massKg": 2700,
+    "powerHp": 80,
+    "source": "https://real-j.mtak.hu/11408/1/HT_2015-1_teljes_red.pdf#page=42",
+    "note": "Brzina i snaga su referentni podaci za osnovni Typ 901, a prikazana je masa praznog vozila. Tačna proizvodna izvedba sa ratnih snimaka nije utvrđena. Fotografije 53 i 54 u monografiji [Beogradska operacija](https://macedonia.kroraina.com/bo/lvov_moshchanskij_belgradskaya_operacija.pdf#page=31) identifikuju vozilo kao Horch 901 Kfz. 15."
+  },
+  "horch-108": {
+    "name": "Horch 108",
+    "group": "car",
+    "country": "Nemačka",
+    "description": "Teški nemački terenski putnički automobil sa pogonom na sva četiri točka.",
+    "whereWhen": "Balkanski pohod, 1941. Bundesarchiv na snimku jedinice „Leibstandarte” navodi Horch 108 kao moguću identifikaciju. Tačno mesto nije navedeno.",
+    "speedKmh": 84,
+    "source": "https://360carmuseum.com/en/museum/37/exhibit/1942",
+    "note": "Brzina prema muzejskom prikazu porodice vozila. [Bundesarchiv 101I-158-0094-35](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-158-0094-35,_Balkan,_PKW_der_Leibstandarte_Adolf_Hitler.jpg) navodi Balkan, 1941. U opisu su Horch 108 i Horch 801 navedeni sa znakom pitanja."
+  },
+  "fiat-1100": {
+    "name": "Fiat 1100",
+    "description": "Italijanski putnički automobil. U opisu fotografije iz jula 1942. kod Bugojna ili Donjeg Vakufa vozilo uz oficire NDH i nemačke oficire identifikovano je kao Fiat 1100.",
+    "group": "car",
+    "country": "Italija",
+    "speedKmh": 110,
+    "massKg": 850,
+    "powerHp": 32,
+    "basis": "Fiat 508 C Balilla 1100 (1937)",
+    "source": "https://www.centrostoricofiat.com/assets/Dante_Giacosa_I_miei_40_anni_di_progettazione_alla_Fiat.pdf#page=57",
+    "note": "[Fotografija Ivana Softe](https://commons.wikimedia.org/wiki/File:Jure_Franceti%C4%87_and_Franjo_%C5%A0imi%C4%87_with_German_officers.png) objavljena je u knjizi Davora Marijana Borbe za Kupres 1942. Oznaka Fiat 1100 potiče iz opisa na Wikimedia Commons. Tačna varijanta vozila ostaje nepoznata. Vrednosti su za Fiat 508 C Balilla 1100 iz 1937. prema konstruktoru Danteu Đakozi."
+  },
   "kubelwagen": {
+    "country": "Nemačka",
     "models": [
       "3d/automobili/kubelwagen",
       "3d/automobili/kubelwagen-s-krovom"
     ],
     "defaultModel": "3d/automobili/kubelwagen",
     "name": "Kübelwagen",
-    "description": "Nemački laki vojni automobil Volkswagen Typ 82, široko korišćen u jedinicama Wehrmachta.",
+    "modelLabels": {"kubelwagen-s-krovom":"Kübelwagen (mit Verdeck)"},
+    "description": "Nemački laki vojni automobil Volkswagen Typ 82, fotografisan uz nemačke vojnike kod srušenog mosta u Splitu u septembru 1943.",
     "group": "car",
     "massKg": 1160,
     "unladenMassKg": 725,
     "speedKmh": 80,
     "source": "https://www.lexikon-der-wehrmacht.de/Waffen/Fahrzeuge-R.htm",
-    "note": "[Vikipedija](https://en.wikipedia.org/wiki/Volkswagen_K%C3%BCbelwagen): prazan 725 kg, najveća ukupna masa 1.160 kg, brzina 80 km/h. Sudar koristi ukupnu masu."
+    "note": "[Vikipedija](https://en.wikipedia.org/wiki/Volkswagen_K%C3%BCbelwagen): prazan 725 kg, najveća ukupna masa 1.160 kg, brzina 80 km/h. Sudar koristi ukupnu masu. Izvor za Split je [Bundesarchiv, Bild 101I-049-1553-03](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-049-1553-03,_Jugoslawien,_K%C3%BCbelwagen,_zerst%C3%B6rte_Br%C3%BCcke.jpg)."
   },
   "schwimmwagen": {
+    "country": "Nemačka",
     "models": [
       "3d/automobili/schwimmwagen"
     ],
     "name": "Schwimmwagen",
-    "description": "Nemački amfibijski automobil Volkswagen Typ 166 za izviđačke i inženjerijske jedinice; konkretna upotreba u Jugoslaviji nije potvrđena.",
+    "description": "Nemački amfibijski automobil Volkswagen Typ 166. Vojni vozač Leonhard Kuhn opisuje dolazak u Jugoslaviju sa dodeljenim Schwimmwagenom u julu 1943.",
     "group": "car",
     "massKg": 1345,
     "speedKmh": 80,
     "source": "https://www.lexikon-der-wehrmacht.de/Waffen/Fahrzeuge-R.htm",
-    "note": "[Vikipedija](https://en.wikipedia.org/wiki/Schwimmwagen): najveća ukupna masa 1.345 kg, brzina 80 km/h na kopnu. Snaga iz infoboksa Vikipedije, [Volkswagen Schwimmwagen](https://en.wikipedia.org/wiki/Volkswagen_Schwimmwagen).",
+    "note": "[Vikipedija](https://en.wikipedia.org/wiki/Schwimmwagen): najveća ukupna masa 1.345 kg, brzina 80 km/h na kopnu. Snaga iz infoboksa Vikipedije, [Volkswagen Schwimmwagen](https://en.wikipedia.org/wiki/Volkswagen_Schwimmwagen). [Kuhnova sećanja, str. 23](https://grabfeld-geschichte.de/wp-content/uploads/2022/10/30.pdf#page=23) ne navode tačno mesto. [Fotografija iz zbirke Robina Lumsdena](https://bandenkampf.blogspot.com/2016/07/bk0178.html) identifikovana je kao Schwimmwagen 13. SS brdske divizije u Jugoslaviji u proleće 1944. Lokacija i originalni opis snimka su nepoznati.",
     "powerHp": 25
   },
   "volkswagen-82e": {
+    "country": "Nemačka",
     "models": [
       "3d/automobili/volkswagen-82e"
     ],
@@ -2114,6 +2406,7 @@
     "note": "Procena (nema podatka u izvorima): masa i brzina kao Kübelwagen, na čijem je postolju 82E."
   },
   "willys-mb": {
+    "country": "SAD",
     "models": [
       "3d/automobili/willys-mb",
       "3d/automobili/willys-mb-sa-krovom",
@@ -2121,6 +2414,7 @@
     ],
     "defaultModel": "3d/automobili/willys-mb",
     "name": "Willys MB",
+    "modelLabels": {"willys-mb-sa-krovom":"Willys MB (with canvas top)","willys-mb-lowpoly":"Willys MB (lowpoly)"},
     "description": "Američki laki terenski automobil, džip; nemački padobranci zaplenili su nekoliko savezničkih džipova posle desanta na Drvar 1944.",
     "group": "car",
     "massKg": 1113,
@@ -2133,6 +2427,7 @@
     "note": "Džipovi u Drvaru: [Bandenkampf 0299](https://bandenkampf.blogspot.com/2017/12/bk0299.html)."
   },
   "ford-model-a": {
+    "country": "SAD",
     "models": [
       "3d/automobili/ford-model-a"
     ],
@@ -2145,10 +2440,11 @@
     "note": "Infoboks: 1.027–1.118 kg prazan, brzina oko 105 km/h; masa je donja granica."
   },
   "ford-model-a-sedan": {
+    "country": "SAD",
     "models": [
       "3d/automobili/ford-a-limuzina"
     ],
-    "name": "Ford A limuzina",
+    "name": "Ford Model A Sedan",
     "description": "Limuzinska karoserijska varijanta američkog automobila Ford Model A; njena upotreba na jugoslovenskom ratištu nije potvrđena.",
     "group": "car",
     "massKg": 1118,
@@ -2157,6 +2453,7 @@
     "note": "Infoboks: 1.027–1.118 kg prazan, brzina oko 105 km/h; limuzina uzima gornju granicu."
   },
   "gaz-aaa": {
+    "country": "SSSR",
     "models": [
       "3d/kamioni/gaz-aaa"
     ],
@@ -2169,10 +2466,12 @@
     "note": "Masa 2.390 kg prazan je iz infoboksa. Procena (nema podatka u izvorima): brzina 60 km/h kao ZIS-5, sovjetski kamion istog doba."
   },
   "opel-blitz-sanitet": {
+    "country": "Nemačka",
+    "whereWhen": "Upotreba sanitetske varijante u Jugoslaviji nije potvrđena.",
     "models": [
       "3d/kamioni/sanitetski-blitz"
     ],
-    "name": "Sanitetski Blitz",
+    "name": "Opel Blitz Krankenwagen",
     "description": "Nemački sanitetski kamion na šasiji Opel Blitz, sa zatvorenim prostorom za prevoz ranjenika.",
     "group": "truck",
     "massKg": 5500,
@@ -2183,10 +2482,14 @@
     "powerHp": 75
   },
   "zis-5": {
+    "country": "SSSR",
     "models": [
-      "3d/kamioni/zis-5"
+      "3d/kamioni/zis-5",
+      "3d/kamioni/zis-5-bez-cerade"
     ],
-    "name": "ZIS-5",
+    "defaultModel": "3d/kamioni/zis-5",
+    "modelLabels": { "zis-5-bez-cerade": "Bez cerade" },
+    "name": "ZiS-5",
     "description": "Sovjetski srednji kamion za prevoz tereta; široko korišćen u Crvenoj armiji, ali konkretna upotreba u Jugoslaviji nije potvrđena.",
     "group": "truck",
     "massKg": 3100,
@@ -2195,10 +2498,11 @@
     "note": "Masa 3.100 kg i brzina 60 km/h su iz izvora; izvor ne kaže da li je masa prazna ili puna."
   },
   "katyusha": {
+    "country": "SSSR",
     "models": [
       "3d/kamioni/katjusa"
     ],
-    "name": "Katjuša",
+    "name": "BM-13 Katyusha",
     "description": "Sovjetski višecevni raketni bacač BM-13; gardijski minobacački pukovi Crvene armije koristili su ga u borbama za oslobođenje Srbije i na pravcu prema Beogradu 1944.",
     "group": "truck",
     "massKg": 6100,
@@ -2223,7 +2527,7 @@
     "source": "https://en.wikipedia.org/wiki/SU-100"
   },
   "l6-40": {
-    "name": "L6/40",
+    "name": "Carro armato L6/40",
     "description": "Italijanski laki tenk; u Jugoslaviji su ga koristili Italijani, a posle kapitulacije Italije Nemci, NDH i partizani.",
     "group": "tank",
     "massKg": 6800,
@@ -2285,7 +2589,7 @@
     "source": "https://en.wikipedia.org/wiki/M3_Stuart"
   },
   "nimrod": {
-    "name": "Nimród",
+    "name": "40M Nimród",
     "description": "Mađarski samohodni protivavionski top Bofors 40 mm, korišćen i kao lovac tenkova; mađarska vojska ga je koristila na svojoj teritoriji, uz jugoslovensko ratište.",
     "group": "tank",
     "massKg": 10900,
@@ -2309,7 +2613,7 @@
     "source": "https://en.wikipedia.org/wiki/Universal_Carrier"
   },
   "m5a1-half-track": {
-    "name": "M5A1 polugusenično",
+    "name": "M5A1 Half-track",
     "description": "Američki polugusenični transporter sa mitraljezom .50; u Jugoslaviji nije potvrđen.",
     "group": "carrier",
     "massKg": 8006,
@@ -2332,7 +2636,7 @@
     "note": "Posada: vozač i komandir i šest mesta pozadi. Oklop najviše 13 mm, najtanji nije naveden."
   },
   "m7-priest": {
-    "name": "M7 Priest",
+    "name": "Howitzer Motor Carriage M7",
     "description": "Američka samohodna haubica 105 mm na postolju tenka M3/M4; partizani su je imali u proleće 1945. i zvali je „Šerman”.",
     "group": "tank",
     "massKg": 22970,
@@ -2360,6 +2664,7 @@
     "source": "https://en.wikipedia.org/wiki/Humber_Light_Reconnaissance_Car"
   },
   "opel-maultier": {
+    "country": "Nemačka",
     "models": [
       "3d/kamioni/opel-maultier"
     ],
@@ -2375,6 +2680,7 @@
     "powerHp": 75
   },
   "polski-fiat-621": {
+    "country": "Poljska",
     "models": [
       "3d/kamioni/polski-fiat-621"
     ],
@@ -2529,7 +2835,7 @@
     "crew": "2 + 10"
   },
   "sdkfz-251-1-stuka": {
-    "name": "Sd.Kfz. 251/1 Stuka zu Fuß",
+    "name": "Sd.Kfz. 251/1 „Stuka zu Fuß”",
     "description": "Nemački polugusenični transporter sa okvirima za rakete od 28 i 32 cm; ova verzija na jugoslovenskom ratištu nije potvrđena.",
     "group": "carrier",
     "massKg": 7810,
@@ -2540,7 +2846,7 @@
     "powerHp": 99
   },
   "sdkfz-251-8": {
-    "name": "Sd.Kfz. 251/8 sanitetski",
+    "name": "Sd.Kfz. 251/8 Krankenpanzerwagen",
     "description": "Nemački polugusenični sanitetski transporter; ova verzija na jugoslovenskom ratištu nije potvrđena.",
     "group": "carrier",
     "massKg": 7810,
@@ -2584,10 +2890,12 @@
     "crew": "4"
   },
   "maxim-1910": {
+    "country": "SSSR",
+    "whereWhen": "Mesto i vreme ratne upotrebe u Jugoslaviji nisu utvrđeni.",
     "models": [
       "3d/artiljerija/maxim-m1910"
     ],
-    "name": "Maxim M1910",
+    "name": "Maxim PM M1910",
     "description": "Sovjetski teški mitraljez 7,62 mm na Sokolovljevom postolju sa točkovima i štitom.",
     "group": "gun",
     "caliberMm": 7.62,
@@ -2611,41 +2919,6 @@
     "source": "https://en.wikipedia.org/wiki/Panther_tank",
     "note": "Wikipedija ne razdvaja Ausf. A od ostalih; brzina 46 km/h je za kasnije inačice (55 km/h za rane). Spominje Istočni front, Francusku, Ardene i Varšavski ustanak, a Jugoslaviju ne."
   },
-  "su-122": {
-    "name": "SU-122",
-    "description": "Sovjetsko samohodno oruđe sa haubicom 122 mm; nije bilo u Jugoslaviji, nego na sovjetskom frontu od 1943.",
-    "group": "tank",
-    "massKg": 30900,
-    "speedKmh": 55,
-    "powerHp": 493,
-    "armorMm": [
-      45,
-      45
-    ],
-    "armament": "122 mm M-30S",
-    "crew": "5",
-    "structure": "tank",
-    "basis": "proizvodna masa",
-    "source": "https://en.wikipedia.org/wiki/SU-122",
-    "note": "Wikipedija daje samo oklop od 45 mm na čelu; bočni je procenjen istim."
-  },
-  "wespe": {
-    "name": "Wespe",
-    "description": "Nemačka samohodna haubica; nije bila u Jugoslaviji, nego na Istočnom frontu, u Rumuniji i Normandiji.",
-    "group": "tank",
-    "massKg": 11000,
-    "speedKmh": 40,
-    "powerHp": 138,
-    "armorMm": [
-      30,
-      15
-    ],
-    "armament": "105 mm leFH 18/2 L/28",
-    "crew": "5",
-    "structure": "armored",
-    "source": "https://en.wikipedia.org/wiki/Wespe",
-    "note": "Wikipedija daje oklop samo kao raspon 5–30 mm; prednji je najveći, a bočni je procenjen."
-  },
   "sdkfz-7": {
     "name": "Sd.Kfz. 7/2",
     "description": "Nemački polugusenični vučni tegljač sa protivavionskim topom 37 mm; njegova upotreba u Jugoslaviji nije potvrđena.",
@@ -2664,25 +2937,6 @@
     "source": "https://en.wikipedia.org/wiki/Sd.Kfz._7",
     "note": "Oklop od 8 mm imaju kabina i poklopac motora na mnogim primercima."
   },
-  "sdkfz-8-flak-18": {
-    "name": "Sd.Kfz. 8 sa Flak 18",
-    "description": "Nemački polugusenični tegljač sa topom 88 mm; njegova upotreba u Jugoslaviji nije potvrđena.",
-    "group": "carrier",
-    "massKg": 20000,
-    "speedKmh": 51,
-    "terrainSpeedKmh": 21,
-    "powerHp": 182,
-    "armorMm": [
-      14.5,
-      14.5
-    ],
-    "armament": "88 mm Flak 18",
-    "crew": "2 + 11",
-    "structure": "armored",
-    "basis": "inačica sa Flak 18; brzine osnovnog Sd.Kfz. 8",
-    "source": "https://en.wikipedia.org/wiki/Sd.Kfz._8",
-    "note": "Oklop od 14,5 mm je samo na motoru."
-  },
   "t-70": {
     "name": "T-70",
     "description": "Sovjetski laki tenk; nije bio u Jugoslaviji, nego na sovjetskom frontu od 1942.",
@@ -2700,22 +2954,6 @@
     "structure": "tank",
     "basis": "model 1942, dva motora GAZ-202",
     "source": "https://en.wikipedia.org/wiki/T-70"
-  },
-  "jagdpanther": {
-    "name": "Jagdpanther",
-    "description": "Nemački lovac tenkova sa topom 88 mm; nije bio u Jugoslaviji, nego na Istočnom frontu, u Normandiji i Ardenima.",
-    "group": "tank",
-    "massKg": 45500,
-    "speedKmh": 46,
-    "powerHp": 690,
-    "armorMm": [
-      80,
-      50
-    ],
-    "armament": "88 mm Pak 43/3, 7,92 mm MG 34",
-    "crew": "5",
-    "structure": "tank",
-    "source": "https://en.wikipedia.org/wiki/Jagdpanther"
   },
   "me-262": {
     "size": {

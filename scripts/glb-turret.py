@@ -133,6 +133,14 @@ TURRETS = {
         'ring': 355, 'trunnion': (3, 95, 400), 'elevation': (-3, 20),
     },
     # the Panzer 38(t); its 3.7 cm KwK 38(t) lays from -10 to +25 degrees (tanks-encyclopedia.com, Panzer 38(t))
+    # the crude SketchUp LT vz. 35, its front along -y: the turret everything above the hull roof round the ring, the gun
+    # both barrels ahead of the mantlet; the 3.7 cm vz. 34 lays from -10 to +25 degrees (tanks-encyclopedia.com)
+    'assets/models/tank/panzer-35t/model.glb': {
+        'turret': [{'z': (57.5, None), 'y': (1460, 1545), 'x': (1133, 1209)},
+                   {'z': (60, 80), 'y': (1415, 1471), 'x': (1150, 1192)}],
+        'gun': [{'y': (None, 1471), 'z': (60, 80), 'x': (1150, 1192)}],
+        'ring': 57, 'trunnion': (1171, 1471, 69), 'elevation': (-10, 25),
+    },
     'assets/models/tank/panzer-38t/model.glb': {
         'turret': [{'z': (1.45, None), 'y': (-1.15, .9)}, {'y': (None, -.8), 'z': (1.5, None), 'x': (-.45, .45)}],
         'gun': [{'y': (None, -.8), 'z': (1.5, None), 'x': (-.45, .45)}],
@@ -188,6 +196,14 @@ TURRETS = {
     'assets/models/tank/panzer-iv-ausf-g/model.glb': {
         'turret nodes': ['Object_19', 'Object_25', 'Object_27'], 'gun nodes': ['Object_7', 'Object_39'],
         'ring': .6, 'trunnion': (.25, 0, .7), 'elevation': (-8, 20),
+    },
+    'assets/models/tank/panzer-iv-h/model.glb': {
+        'turret': [{'z': (7.4, None)}], 'gun': [{'y': (148.5, None), 'x': (115.5, 118.6)}],
+        'ring': 7.4, 'axis': (117.07, 145), 'trunnion': (117.07, 149, 8.4), 'elevation': (-8, 20),
+    },
+    'assets/models/tank/m13-40/model.glb': {
+        'turret nodes': ['Object_3'], 'gun nodes': ['Object_4'],
+        'ring': .065, 'axis': (-.0025, -.003), 'trunnion': (-.0025, -.033, .075), 'elevation': (-10, 20),
     },
     'assets/models/tank/sherman-v/model.glb': {
         'turret': [{'z': (2, None)}],

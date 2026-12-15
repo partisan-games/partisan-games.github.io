@@ -61,10 +61,11 @@ test('airfield loaders work in peace and take cover during a raid while the new 
   const loaders = scene.guard.guards.filter(({ body }) => body.role === 'loader')
   const gunners = scene.guard.guards.filter(({ body }) => body.role === 'lmg')
   assert.ok(loaders.length > 0 && gunners.length > 0)
-  t.mock.method(scene.guard, 'underAttack', () => false)
+  let raid = false
+  for (const { fighter } of scene.guard.guards) fighter.danger = () => raid
   play(scene, .1)
   assert.ok(loaders.every(({ body }) => body.state === 'special' && body.shotsFired === 0))
-  t.mock.method(scene.guard, 'underAttack', () => true)
+  raid = true
   play(scene, .1)
   assert.ok(loaders.every(({ body }) => body.state === 'idle' && body.shotsFired === 0))
   assert.ok(gunners.every(({ body, view }) => body.shotsFired > 0 && view.art.src.includes('partisan-lmg')))

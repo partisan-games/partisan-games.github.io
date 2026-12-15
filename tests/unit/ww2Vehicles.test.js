@@ -258,3 +258,40 @@ test('a vehicle driven by poses alone, as a column of Ratweek, scrolls the belts
   assert.ok(car.mesh.getObjectByName('wheel-front-left').quaternion.angleTo(new THREE.Quaternion()) > 0, 'a wheel rolls')
   car.motion.dispose()
 })
+
+test('the Sd.Kfz. 251/1 A has no slab or sliver left by the cut of its tracks: both end with its running gear, and nothing reaches out of its hull', async t => {
+  createPageElements()
+  t.mock.method(GLTFLoader.prototype, 'loadAsync', async url => {
+    const bytes = await readFile('.' + url)
+    return new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
+  })
+  const { vehicles } = await import('/core3d/actor/derived/ww2Vehicles.js')
+  const { loadedModel, requestModels } = await import('/core3d/assets/models.js')
+  const { model } = vehicles['sdkfz-251-1-a']
+  await requestModels([model])
+  const mesh = loadedModel(model), whole = new THREE.Box3(), tracks = new THREE.Box3(), left = new THREE.Box3(), right = new THREE.Box3()
+  mesh.updateMatrixWorld(true)
+  whole.setFromObject(mesh)
+  mesh.traverse(part => {
+    if (!part.isMesh) return
+    const materials = [part.material].flat(), { geometry } = part, { position } = geometry.attributes
+    const groups = geometry.groups.length ? geometry.groups : [{ start: 0, count: (geometry.index ?? position).count, materialIndex: 0 }]
+    for (const { start, count, materialIndex } of groups)
+      if (materials[materialIndex]?.name === 'track')
+        for (let i = start; i < start + count; i++) {
+          const point = new THREE.Vector3()
+            .fromBufferAttribute(position, geometry.index ? geometry.index.getX(i) : i).applyMatrix4(part.matrixWorld)
+          tracks.expandByPoint(point);
+          (point.x < 0 ? left : right).expandByPoint(point)
+        }
+  })
+  assert.ok(!tracks.isEmpty())
+  // its tracks end under the troop compartment, a metre short of the hull's ends
+  assert.ok(whole.max.z - tracks.max.z > .5 && tracks.min.z - whole.min.z > .5,
+    `tracks ${tracks.min.z.toFixed(2)}..${tracks.max.z.toFixed(2)} in a hull of ${whole.min.z.toFixed(2)}..${whole.max.z.toFixed(2)}`)
+  // nothing reaches out of one side of the hull, so the model, centred on its box, has its tracks centred under it
+  assert.ok(Math.abs(tracks.min.x + tracks.max.x) < .01, `tracks at ${tracks.min.x.toFixed(3)} and ${tracks.max.x.toFixed(3)}`)
+  // the two tracks are alike, one as long as the other
+  assert.ok(Math.abs(left.min.z - right.min.z) < .05 && Math.abs(left.max.z - right.max.z) < .05,
+    `left ${left.min.z.toFixed(2)}..${left.max.z.toFixed(2)}, right ${right.min.z.toFixed(2)}..${right.max.z.toFixed(2)}`)
+})

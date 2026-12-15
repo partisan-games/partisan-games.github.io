@@ -37,6 +37,7 @@ import { missions } from './missions.js'
 import Airfield from './Airfield.js'
 import ParallaxLayer from './ParallaxLayer.js'
 import { texts } from '/scenes/texts.js'
+import blast from '/core/gameplay/blast.js'
 
 const text = texts['franjo-kluz']
 
@@ -94,7 +95,7 @@ const missionToTry = () => {
  */
 const landing = { airspeed: 19.5, hardSink: 4.87, crashSink: 11.36, stopped: .65 }
 /** How close to a bomb's impact a target is destroyed, in metres: the reach of the burst beyond its body. */
-export const blast = { radius: 3.89 }
+export const bombBlast = { radius: 3.89 }
 /** The ruin comes back this far ahead after the plane passes it, as the old scrolling scenery did. */
 const ruinReturn = { min: 1920, max: 5760 }
 /** A raider enters this far outside the view unless its raid says otherwise, and has gone this far past it, in px. */
@@ -283,19 +284,20 @@ export default class FranjoKluzScene extends Scene2D {
     return new Gunner(body, this.player, { rest, ...body instanceof Flak && { aim: lead(flak.shellSpeed) } })
   }
 
-  /** Every living target whose body reaches into a burst at `point` is destroyed. */
-  destroyAround({ x, y }) {
-    for (const target of this.targets) {
-      const reach = blast.radius + Math.max(target.size.length, target.size.height) / 2
-      if (target.alive && Math.hypot(target.x - x, target.y - y) <= reach) target.setState('dead')
-    }
+  /** The living ones of `bodies` whose body reaches into a bomb's burst at `point`. */
+  bombed(point, bodies) {
+    return blast(point, bodies, 'bomb', { radius: bombBlast.radius, reach: 'edge', plane: 'xy' }).map(({ body }) => body)
+  }
+
+  /** Every living target whose body reaches into a burst at `point` is destroyed outright, a group of men all of them. */
+  destroyAround(point) {
+    for (const target of this.bombed(point, this.targets)) target.setState('dead')
   }
 
   /** A Ju 87's bomb destroys the plane standing on the ground when its body reaches into the blast. */
-  bombGround({ x, y }) {
+  bombGround(point) {
     const { player } = this
-    if (player.dead || !player.isGrounded) return
-    if (Math.hypot(player.x - x, player.y - y) > blast.radius + Math.max(player.size.length, player.size.height) / 2) return
+    if (!player.isGrounded || !this.bombed(point, [player]).length) return
     this.crashReason = text.bombedOnGround
     player.setState('dead')
   }

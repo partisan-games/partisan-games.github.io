@@ -20,8 +20,8 @@ import { vehicles } from '/core3d/actor/derived/ww2Vehicles.js'
 import { assets } from '/config.js'
 import { horseCart } from '/core3d/actor/animals/HorseCart.js'
 import { horse } from '/core3d/actor/animals/Horse.js'
-import HorseModel from './HorseModel.js'
-import CivilianModel, { civilianModels } from './CivilianModel.js'
+import HorseModel from '/core3d/actor/animals/HorseModel.js'
+import CivilianModel, { models as civilianModels } from '/core3d/actor/characters/CivilianModel.js'
 import { railway, railwayAt } from './route.js'
 
 /** The route is seen only from the air, so its vehicles, tower and riflemen are the lightest models of theirs (owner). */

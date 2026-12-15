@@ -3,6 +3,7 @@ import { loadedModel } from '/core3d/assets/models.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import BarrelFlash from '/core3d/actor/BarrelFlash.js'
 import { vehicleTravel } from './vehicleTravel.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 /**
  * The rolling stock of a train, each its model in metres along z, from buffer to buffer; an `engine` pulls, turned to
@@ -128,7 +129,7 @@ export default class Train {
     this.acts = ['attack']
     this.flashes = this.guns.map(() => new BarrelFlash())
     for (const flash of this.flashes) this.mesh.add(flash.mesh)
-    this.sounds = [new Sound('cannon-shot.mp3', { profile: 'cannon', spatial: { getPosition: () => this.mesh.position } })]
+    this.sounds = [new Sound(gunSounds.cannon.shot, { profile: 'cannon', spatial: { getPosition: () => this.mesh.position } })]
   }
 
   /** Every gun of its cars fires along its barrel as it points now, with one report. */

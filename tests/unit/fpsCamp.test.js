@@ -52,7 +52,7 @@ test('camp weapon shots play with active 3D audio at the moving player eye posit
   const player = new Character({ crouch: true, x: -35, z: -35 })
   const audio = new SceneAudio({ engine, coordinates: { dimensions: 3, unitsPerAudioUnit: 1 },
     getListener: () => ({ position: player.eye, forward: player.aim, up: { x: 0, y: 1, z: 0 } }) })
-  const weapons = new CampWeapons({ player, guardSounds: ['rifle.mp3', 'rifle-burst.mp3'] })
+  const weapons = new CampWeapons({ player, guardSounds: ['rifle.mp3', 'rafal.mp3'] })
   t.after(async() => {
     weapons.end()
     audio.end()

@@ -1,4 +1,5 @@
 import { partisanMixed } from '../uniforms.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 /**
  * The frame of each atlas of the partisan women seen from the side, drawn at 100 px a metre with the standard clips of
@@ -34,7 +35,7 @@ export const partisanWomanRifle = {
     note: 'Boje prate projektnu skicu; crno-bela fotografija potvrđuje kroj i opremu, ne boju ili jedinicu.',
     reference: { title: 'Partizanke — fotografije odeće i opreme', href: '/docs/references/ww2-yu/partizanke/README.md' },
   },
-  firearm: 'mauserM24', stride: 1, sound: 'rifle.mp3', soundVolume: .25,
+  firearm: 'mauserM24', stride: 1, sound: gunSounds.rifle.shot, soundVolume: .25,
   parts: [riflemanStanding],
   clips: {
     crouch: { row: 0, ms: [350, 350, 350, 350], loop: true },
@@ -56,7 +57,7 @@ export const partisanWomanCape = {
     note: 'Odeća i boje prate figuru 3 desno na ilustraciji; tačan model automata, čin, jedinica i godina nisu potvrđeni.',
     reference: { title: 'Partizanske uniforme — ilustracija i ograničenja izvora', href: '/docs/references/ww2-yu/partizanske-uniforme/README.md' },
   },
-  stride: 1, sound: 'rifle.mp3', soundVolume: .25,
+  stride: 1, sound: gunSounds.rifle.shot, soundVolume: .25,
   parts: [capeStanding],
   clips: {
     crouch: { row: 0, ms: [350, 350, 350, 350], loop: true },
@@ -82,7 +83,7 @@ export const partisanWomanDrvar = {
     reference: { title: 'Partizanke — fotografija iz Drvara i ograničenja izvora', href: '/docs/references/ww2-yu/partizanke/README.md' },
   },
   // her Sten fires bursts, one sound for every five shots, as a machine gun's
-  stride: 1, sound: 'rafal.mp3', soundVolume: .25, shotsPerSound: 5,
+  stride: 1, sound: gunSounds.burst.shot, soundVolume: .25, shotsPerSound: gunSounds.burst.reports,
   clips: {
     idle: { row: 0, ms: [700, 700, 700, 700], loop: true },
     crouch: { row: 0, frameColumns: [4, 5, 6, 7], ms: [350, 350, 350, 350], loop: true },

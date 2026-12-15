@@ -227,7 +227,7 @@
       "sources": "[Pribilović, str. 139, 150, 192](https://znaci.org/00003/652.pdf), [Zbornik, str. 273](https://znaci.org/00003/740.pdf)"
     },
     {
-      "name": "Razarač TA",
+      "name": "Torpedoboot Ausland (TA)",
       "type": "razarač i velika torpiljarka",
       "country": "Italija",
       "armies": ["Nemci"],
@@ -254,7 +254,7 @@
       "sources": "[Pribilović, str. 89](https://znaci.org/00003/652.pdf)"
     },
     {
-      "name": "Desantno-jurišni čamac „I”",
+      "name": "Infanterietransporter (I-Boot)",
       "type": "desantno-jurišni čamac",
       "country": "Nemačka",
       "armies": ["Nemci"],
@@ -272,7 +272,7 @@
       "sources": "[Pribilović, str. 117](https://znaci.org/00003/652.pdf), [Zbornik, str. 30](https://znaci.org/00003/740.pdf)"
     },
     {
-      "name": "Torpedni čamac KS",
+      "name": "KS",
       "type": "torpedni čamac",
       "country": "Italija",
       "armies": ["NDH"],
@@ -304,7 +304,7 @@
       "sources": "[Pribilović, str. 117](https://znaci.org/00003/652.pdf), [Zbornik, str. 260–263](https://znaci.org/00003/740.pdf)"
     },
     {
-      "name": "MGB i ML",
+      "name": "MGB / ML",
       "type": "topovnjača i motorni patrolni čamac",
       "country": "Britanija",
       "armies": ["Britanci"],
@@ -312,7 +312,7 @@
       "sources": "[Zbornik, str. 260–263, 279](https://znaci.org/00003/740.pdf)"
     },
     {
-      "name": "LCI i LCT",
+      "name": "LCI / LCT",
       "type": "desantni brod",
       "country": "Britanija",
       "armies": ["Britanci"],
@@ -336,7 +336,7 @@
       "sources": "[Zbornik, str. 263–266, 279](https://znaci.org/00003/740.pdf)"
     },
     {
-      "name": "U-boot tip VII",
+      "name": "U-Boot Typ VII",
       "type": "podmornica",
       "country": "Nemačka",
       "armies": ["Nemci"],

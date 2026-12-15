@@ -24,28 +24,6 @@ export default {
       }
     }
   },
-  'germanTank': {
-    gutter: 4,
-    'src': 'game-ready/tenkovi/nemacki-tenk-layers.webp',
-    damageSrc: 'game-ready/tenkovi/tiger-i-armor-hits.webp',
-    'frame': {
-      'width': 327,
-      'height': 137
-    },
-    'columns': 4,
-    'clips': {
-      'idle': {
-        'row': 0,
-        'seconds': 1.4,
-        'loop': true
-      },
-      'drive': {
-        'row': 1,
-        'seconds': 0.64,
-        'loop': true
-      }
-    }
-  },
   'somuaS35': {
     gutter: 4,
     'src': 'game-ready/tenkovi/somua-s35-layers.webp',

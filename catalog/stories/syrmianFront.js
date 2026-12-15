@@ -1,7 +1,6 @@
-import { separateModels } from './catalogEntries.js'
 import Tank, * as tankModule from '/core/gameplay/bodies/vehicles/Tank.js'
 import TankSprite from '/core/actor/vehicles/TankSprite.js'
-import { partisanTank, germanTank, m15, stug, hotchkiss, t34Brigade, panzerIV } from '/core/actor/tankLooks.js'
+import { partisanTank, m15, stug, hotchkiss, t34Brigade, panzerIV } from '/core/actor/tankLooks.js'
 import { modelPerformance } from '/core/gameplay/modelPerformance.js'
 import modelStatistics from '/data/modelStatistics.json' with { type: 'json' }
 import { yawOf } from './helpers.js'
@@ -36,8 +35,6 @@ export const vehicles = [
     create: (stage, way) => tank(stage, way, panzerIV) },
   { id: 'partizanski-tenk', name: 'Partizanski tenk', pxPerMeter, way: 1, block: tankModule, subgroup: 'Tenkovi',
     create: (stage, way) => tank(stage, way, partisanTank) },
-  { id: 'nemacki-tenk', name: 'Nemački tenk', pxPerMeter, way: -1, block: tankModule, subgroup: 'Tenkovi',
-    modelIds: { 'tiger-i': 'nemacki-tenk', 'm15-42': 'm15-42', 'stug-iii': 'stug-iii', hotchkiss: 'hotchkiss' },
-    looks: [germanTank, m15, stug, hotchkiss].map(value => ({ id: value.id, name: value.name, value })),
-    create: (stage, way, look = germanTank) => tank(stage, way, look) },
-].flatMap(story => story.looks ? separateModels(story) : [story])
+  ...[m15, stug, hotchkiss].map(look => ({ id: look.id, name: look.name, pxPerMeter, way: -1, block: tankModule, subgroup: 'Tenkovi',
+    create: (stage, way) => tank(stage, way, look) })),
+]

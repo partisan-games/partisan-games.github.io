@@ -1,8 +1,7 @@
 import * as THREE from 'three'
-import Sound from '/core/io/audio/SoundSource.js'
-import { audioPoint } from '/core/io/audio/audio3d.js'
 import { loadedModel } from '/core3d/assets/models.js'
 import Vehicle from '/core3d/physics/Vehicle.js'
+import EngineSound, { gearedTone } from '/core3d/physics/EngineSound.js'
 import wheelMotion from '/core3d/actor/derived/wheelMotion.js'
 import UprightCamera from './UprightCamera.js'
 import { vehicles } from '/core3d/actor/derived/ww2Vehicles.js'
@@ -48,33 +47,18 @@ function hung(car) {
 }
 
 /**
- * A captured armoured car of the pool, `id` of `armoredCars`: as heavy and as strong as the real one, slower to
- * gather speed than a light car and heavy enough to shove loose stones aside; it stands with its wheels on the ground
- * at `at`, a hand above it so that the slope does not bury a wheel, and its camera stays upright over the ground
- * `groundAt`.
- */
-/**
  * How loud the engine runs, idling and at full throttle: its recording is quiet (about −24 dB), and much lower than
  * this the mix, which leaves out a voice under −45 dB, never plays it at the game's usual volume, so the car drives
  * in silence (owner).
  */
 export const engineVolume = { idle: .8, full: 1 }
+
 /**
- * The engine's note rises with its revs, as the standard way gives them: through each gear, up to the `gears` shares of
- * top speed, from `low` to `high` times its recording's pitch, idling at `idle`, a little higher, `load`, on the gas; it
- * follows the revs within about 1 / `ease` seconds, so that a change of gear drops the note quickly but without a jump.
+ * A captured armoured car of the pool, `id` of `armoredCars`: as heavy and as strong as the real one, slower to
+ * gather speed than a light car and heavy enough to shove loose stones aside; it stands with its wheels on the ground
+ * at `at`, a hand above it so that the slope does not bury a wheel, and its camera stays upright over the ground
+ * `groundAt`.
  */
-const engineTone = { idle: .8, low: .85, high: 1.3, load: .06, gears: [.2, .4, .65, 1], ease: 8 }
-
-/** The engine's pitch at `share` of its top speed, on the gas or not. */
-function revs(speedShare, onGas) {
-  const { idle, low, high, load, gears } = engineTone
-  const share = Math.min(1, speedShare)
-  if (share < .02) return idle + (onGas ? load : 0)
-  const gear = gears.findIndex(top => share <= top), top = gears.at(gear) ?? 1, from = gears[gear - 1] ?? 0
-  return THREE.MathUtils.lerp(low, high, THREE.MathUtils.clamp((share - from) / (top - from), 0, 1)) + (onGas ? load : 0)
-}
-
 export default class ArmoredCar extends Vehicle {
   constructor({ id, at, groundAt, ...param }) {
     const { body, radius, standing, wheelFront, wheelBack } = hung(loadedModel(models[id]).clone(true))
@@ -92,19 +76,12 @@ export default class ArmoredCar extends Vehicle {
       ahead.set(0, 0, 1).applyQuaternion(body.quaternion)
       return { x: body.position.x, z: body.position.z, yaw: Math.atan2(-ahead.z, ahead.x), dead: this.isFlipped }
     })
-    this.engineSound = new Sound('engine-diesel.mp3', { volume: engineVolume.idle, loop: true, profile: 'engine',
-      spatial: audioPoint(this) })
-    this.engineSound.pitch = engineTone.idle
-    this.sounds.push(this.engineSound)
+    this.engine = new EngineSound(this, 'engine-diesel.mp3', { volume: engineVolume, tone: gearedTone })
   }
 
   update(delta) {
     super.update(delta)
     this.rolling.update()
-    const { idle, full } = engineVolume
-    this.engineSound.volume = idle + (full - idle) * Math.min(1, Math.abs(this.engineForce) / this.maxEngineForce)
-    const wanted = revs(Math.abs(this.speed) / this.maxSpeed, this.engineForce > 0)
-    this.engineSound.pitch += (wanted - this.engineSound.pitch) * Math.min(1, delta * engineTone.ease)
-    this.engineSound.setPlaying(true)
+    this.engine.update(delta)
   }
 }

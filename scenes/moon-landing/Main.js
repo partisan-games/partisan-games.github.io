@@ -9,7 +9,7 @@ import { createSphere } from '/core3d/geometry/index.js'
 import { addRings } from '/core3d/geometry/planets.js'
 import { texts } from '/scenes/texts.js'
 import { requestModel } from '/core3d/assets/models.js'
-import Lander, { model as landerModel } from './Lander.js'
+import Lander, { model as landerModel } from '/core3d/objects/Lander.js'
 
 const text = texts['moon-landing']
 

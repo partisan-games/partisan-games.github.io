@@ -1,5 +1,4 @@
 import * as THREE from 'three'
-import { hits } from '/core/gameplay/durability.js'
 import groundPicture from './groundPicture.js'
 import { loadedModel } from '/core3d/assets/models.js'
 import Milutin, { models as monumentModels } from '/core3d/actor/buildings/Milutin.js'
@@ -8,7 +7,7 @@ import Tree, { trees } from '/core3d/actor/nature/Tree.js'
 import TownHouse, { modelOf as townHouseModel } from '/core3d/actor/buildings/TownHouse.js'
 import FacadeHouse, { facades as facadeKinds } from '/core3d/actor/buildings/FacadeHouse.js'
 import SandbagWall, { models as sandbagsModels } from '/core3d/actor/buildings/SandbagWall.js'
-import { models as cannonModels, hitModel, wreckModel } from '/core3d/actor/derived/Cannon.js'
+import { models as cannonModels, hitBox, hitModel, wreckModel } from '/core3d/actor/derived/Cannon.js'
 import Barricade, { models as barricadeModels } from '/core3d/actor/buildings/Barricade.js'
 import WireFence, { models as wireModels } from '/core3d/actor/buildings/WireFence.js'
 import WarDebris, { TruckDebris, createScorch, scorchPicture, warDebris } from '/core3d/actor/buildings/WarDebris.js'
@@ -73,9 +72,6 @@ export const kraljevo = {
   // Hotchkiss and a Renault ([history](README.md#kraljevo-oktobar-1941)); it sets out from before the camp on the left
   // of the road and stops short of the wire, its lane and stop chosen for play
   ally: { path: [{ x: -3, z: -30 }, { x: -3, z: 40 }] },
-  // a stick grenade that bursts within `tank` metres of the tank's middle takes its damage, a fifth of a light tank,
-  // and kills a man within `men` metres of it, German or insurgent
-  grenade: { tank: 3, damage: hits.grenade.damage, men: 3 },
   school: { x: 31, z: 96 },
   street: { half: 13, from: 130, length: 18, gap: 2, houses: 4, height: [9, 13] },
   barricades: [58, 140, 175],
@@ -297,7 +293,7 @@ export function layKraljevo(physics, addSpot) {
   // Each gun turns to its target. Its damaged and destroyed models wait at the same anchor.
   const gunVisuals = guns.map(at => {
     const visual = loadedModel(cannonModels[0]).clone(true)
-    const body = solid(visual, { x: 1.6, y: 1.3, z: 4 }, at)
+    const body = solid(visual, hitBox, at)
     const damaged = loadedModel(hitModel).clone(true)
     const wreck = loadedModel(wreckModel).clone(true)
     for (const mesh of [damaged, wreck]) {

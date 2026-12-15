@@ -20,8 +20,11 @@ import TownHouse, * as townHouseModule from '/core3d/actor/buildings/TownHouse.j
 import WarDebris, { hasTruckWreck, TruckDebris } from '/core3d/actor/buildings/WarDebris.js'
 import * as warDebrisModule from '/core3d/actor/buildings/WarDebris.js'
 import Tree, * as treeModule from '/core3d/actor/nature/Tree.js'
-import Horse, * as horseModule from '/core3d/actor/animals/Horse.js'
+import * as horseModule from '/core3d/actor/animals/Horse.js'
 import HorseCart, * as horseCartModule from '/core3d/actor/animals/HorseCart.js'
+import HorseModel from '/core3d/actor/animals/HorseModel.js'
+import CivilianModel, * as civilianModule from '/core3d/actor/characters/CivilianModel.js'
+import Building from '/core/gameplay/bodies/buildings/Building.js'
 import Airfield, * as airfieldModule from '/core3d/actor/buildings/Airfield.js'
 import Train, * as trainModule from '/core3d/actor/derived/Train.js'
 import Ship, * as shipModule from '/core3d/actor/derived/ww2Ships.js'
@@ -237,14 +240,37 @@ const trees = Object.entries(treeModule.trees).map(([kind, { name, model }]) => 
   },
 }))
 
-/** A farm horse walking on the spot, for a peasant cart. */
+/** A farm horse walking on the spot, for a peasant cart, led among refugees; struck dead, it lies on its side. */
 const horse = {
   id: 'konj', name: horseModule.horse.name, block: horseModule, stage: Stage3D, catalogGroup: ['Scenografija', 'Životinje'],
   create: async stage => {
     await requestModels(horseModule.models)
-    const block = new Horse()
-    stage.add(block)
-    return block
+    const body = new Building({ kind: 'horse', size: { length: 2.4, height: 1.7, width: .7 }, y: .85 })
+    stage.add(body, new HorseModel(body))
+    return body
+  },
+}
+
+/**
+ * One who fled the towns, as the bomber's crew sees them below: a woman with a pack or a man in peasant clothes, who
+ * waits standing or sitting, or walks on, and falls when struck.
+ */
+const refugee = {
+  id: 'izbeglica', name: 'Izbeglica', block: civilianModule, stage: Stage3D, catalogGroup: ['Scenografija', 'Civili'],
+  looks: [
+    { id: 'zena', name: 'Žena', value: 0 },
+    { id: 'muskarac', name: 'Muškarac', value: 1 },
+  ],
+  lookOptions: [{ id: 'poza', name: 'Poza', choices: [
+    { id: 'stoji', name: 'Stoji', value: {} },
+    { id: 'sedi', name: 'Sedi', value: { sitting: true } },
+    { id: 'hoda', name: 'Hoda', value: { walk: true } },
+  ] }],
+  create: async(stage, _way, look = 0, _weapon, { poza: pose = {} } = {}) => {
+    await requestModels(civilianModule.models, { parallelAnimations: true })
+    const body = new Building({ kind: 'civilian', size: { length: .5, height: 1.8, width: .5 }, y: .9 })
+    stage.add(body, new CivilianModel(body, { look, ...pose }))
+    return body
   },
 }
 
@@ -486,4 +512,4 @@ const firstAid = {
   },
 }
 
-export const props = [...camp, church, milutin, ...railway, partisanCap, workerCap, ...guns, ...grenades, ...ordnance, firstAid, sandbags, ...sandbagWalls, ...stoneWalls, ...lineCovers, barricade, ...barriers, wireFence, facadeHouse, ...town, ...debris, ...trees, horse, horseCart, ...ruins, ...reserveRuins, ...spomenici, ...village, ...airfieldProps, ...trains, ...ships, ...guns3d]
+export const props = [...camp, church, milutin, ...railway, partisanCap, workerCap, ...guns, ...grenades, ...ordnance, firstAid, sandbags, ...sandbagWalls, ...stoneWalls, ...lineCovers, barricade, ...barriers, wireFence, facadeHouse, ...town, ...debris, ...trees, horse, horseCart, refugee, ...ruins, ...reserveRuins, ...spomenici, ...village, ...airfieldProps, ...trains, ...ships, ...guns3d]

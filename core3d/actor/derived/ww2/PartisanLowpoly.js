@@ -1,6 +1,7 @@
 import { rifle } from '/core3d/actor/weaponModels.js'
 import pixelOutfit from '/core3d/actor/characters/pixelOutfit.js'
 import shapeSavoBlouse from './savoBlouse.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 const animDict = {
   idle: 'Rifle Idle',
   walk: 'Rifle Walk',
@@ -45,4 +46,4 @@ export const looks = [
   { id: 'maslinasta', name: 'Maslinasta', dress: savaPixel({ 'army.green': 'partisan-lowpoly/savo-pixel-art/uniform-folds-back.webp' }) },
 ]
 
-export const description = { firearm: 'mauserM24', model: meshModel, animDict, twoHandedWeapon: rifle, attackSound: 'rifle.mp3' }
+export const description = { firearm: 'mauserM24', model: meshModel, animDict, twoHandedWeapon: rifle, attackSound: gunSounds.rifle.shot }

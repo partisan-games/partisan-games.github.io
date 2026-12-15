@@ -17,6 +17,7 @@ import { description as worker } from '/core3d/actor/derived/ww2/Worker.js'
 import { commander } from '/core3d/actor/derived/ww2/Tito.js'
 import { models as capModels } from '/core3d/actor/derived/ww2/PartisanCap.js'
 import withClips, { modelsOf } from '/core3d/actor/characters/withClips.js'
+import { poseClips } from '/core3d/actor/characters/poses.js'
 import { requestModels } from '/core3d/assets/models.js'
 import makeCharacter from '/core3d/actor/characters/makeCharacter.js'
 import facesInTurn from '/core3d/actor/characters/facesInTurn.js'
@@ -80,8 +81,8 @@ const posters = [
 const textures = ['ruin-01.jpg', 'ruin-02.jpg', 'ruin-03.jpg', 'ruin-04.jpg', 'ruin-back.jpg', 'warehouse.jpg']
 
 /** `description` that can also sit, as the delegates in the hall do. */
-const canSit = description => ({ ...description, animDict: { ...description.animDict, sit: 'Sitting Idle' },
-  model: { ...description.model, animDict: { ...description.model.animDict, sit: 'Sitting Idle' } } })
+const canSit = description => ({ ...description, animDict: { ...description.animDict, sit: poseClips.sit },
+  model: { ...description.model, animDict: { ...description.model.animDict, sit: poseClips.sit } } })
 /** `description` sitting at rest, its model the same, so it loads once with the comrades who walk. */
 const seated = description => ({ ...description, animDict: { ...description.animDict, idle: description.animDict.sit } })
 

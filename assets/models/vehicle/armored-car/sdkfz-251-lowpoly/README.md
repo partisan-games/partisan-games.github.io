@@ -1,0 +1,7 @@
+# Sd.Kfz. 251 (lowpoly)
+
+[model.glb](model.glb) je „Sd.Kfz. 251 Halftrack” autora SidewalkNZ ([Sketchfab](https://sketchfab.com/3d-models/sdkfz-251-halftrack-15afbba0be46482284cac05bf9e795a2), CC-BY-4.0), lowpoly nemački polugusenični transporter u sivoj boji, sa slikama. Uz [Sd.Kfz. 251](../sdkfz-251/README.md) od 9.771 trougla ovo je lak model istog tipa, za poređenje.
+
+Skinut mu je kostur, koji je samo nosio delove ([glb-without-skin.py](../../../../../scripts/glb-without-skin.py)). Krstovi su bili zaseban deo sa slikom (`Object_41`), pa su obrisani i postali [dodaci](../../../../../data/markings.json) na istim mestima i u istoj veličini (0,32 m): na kosim bočnim pločama pozadi i na haubi; partizani nose crvene zvezde. Gusenice su glatke trake sa 56 karika po strani ([glb-belts.py](../../../../../scripts/glb-belts.py)), a prednji točkovi se vrte i skreću ([glb-wheels.py](../../../../../scripts/glb-wheels.py), materijal `VT_Sdkfz251_tire`).
+
+Ima 1.570 trouglova (1.379 u izvoru; trake dodaju 416 umesto 144 trougla gusenica), materijala 10, slika 11 do 512 px u WebP-u; fajl 180 → 61 KB, sa Dracom. Skrivene strane su uklonjene (1.645 → 1.570); stroga decimacija ne skida ništa, a labava (`--texels 1 --shading 3`) na 1.348 razmazuje točkove u gusenici, pa je model ostao ceo. Autor modelira u metrima: visok je 2,13 m, dug 6,17 m (pravi 5,80 m). Napred je +z. U [bazenu vozila](../../../../../data/ww2Vehicles.json) i katalogu.

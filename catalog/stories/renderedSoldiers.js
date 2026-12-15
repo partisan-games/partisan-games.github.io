@@ -3,6 +3,7 @@ import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
 import { yawOf } from './helpers.js'
 import scales from '../scales.js'
 import { germanMountain, savaUniform } from '/core/actor/uniforms.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 /**
  * Soldiers of the 3D catalogue drawn from the side as 2D pixel art, by scripts/sprites-from-3d: the same model, clothes,
@@ -15,7 +16,7 @@ const frame = {
 
 /** The side view of the soldier in `uniform` drawn into `folder`, firing his `firearm` with its flash at `muzzle`, in pixels. */
 const drawn = (folder, uniform, firearm, muzzle) => ({
-  ...frame, uniform, view: 'side', src: `game-ready/vojnici/${folder}/side.webp`, firearm, stride: 1, sound: 'rifle.mp3',
+  ...frame, uniform, view: 'side', src: `game-ready/vojnici/${folder}/side.webp`, firearm, stride: 1, sound: gunSounds.rifle.shot,
   soundVolume: .25,
   clips: {
     idle: { row: 0, ms: [700, 700, 700, 700], loop: true },

@@ -5,6 +5,7 @@ import WarplaneModel from './WarplaneModel.js'
 import { restingPose } from './restingPose.js'
 import ProjectilesModel from '../ProjectilesModel.js'
 import { createPropeller } from '/core3d/geometry/propeller.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 /**
  * An enemy fighter from a plane module's `description`, once its models are loaded: a body as big as its model, square
@@ -24,7 +25,7 @@ export default function makeInterceptor({ model, propeller, propellerNames, draw
   return {
     body,
     model: new WarplaneModel(body, { mesh, propellerNames, impactAt, ...propellerOf(body, { propeller, drawnPropeller }) }),
-    guns: new ProjectilesModel(body, { shotSound: 'aircraft-gun.mp3' }),
+    guns: new ProjectilesModel(body, { shotSound: gunSounds.aircraftGun.shot }),
   }
 }
 

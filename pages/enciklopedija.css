@@ -14,13 +14,16 @@ table { border-collapse: collapse; font-size: 14px; }
 th, td { padding: 6px 10px; border-bottom: 1px solid #3a3d34; text-align: left; vertical-align: top; }
 th { color: #999; font-weight: 600; }
 td { min-width: 90px; }
-td:first-child { white-space: nowrap; }
+td:first-child { max-width: 14rem; overflow-wrap: anywhere; cursor: default; }
+td:first-child a[href] { cursor: pointer; }
+.model-name { display: block; max-width: 14rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* Aircraft have the most columns: they share the page's width instead of scrolling, where and when a quarter of it. */
 #avioni table { width: 100%; }
 #avioni table td { min-width: 0; }
 #avioni table th:last-child { width: 25%; }
 /* A long where and when shows four lines until clicked. */
-.clip { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; max-width: 32em; cursor: pointer; }
+.clip { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; max-width: 32em; }
+.clip.expandable { cursor: pointer; }
 .clip.open { display: block; -webkit-line-clamp: none; }
 .model { display: block; font-size: 13px; }
 .thumbnail { display: block; width: 80px; height: 60px; margin-bottom: 4px; object-fit: contain; }

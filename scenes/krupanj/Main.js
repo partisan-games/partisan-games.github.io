@@ -10,18 +10,18 @@ import { topProjection } from '/core/actor/projection.js'
 import { screenView } from '/core/actor/worldView.js'
 import SideSoldier, { sideSoldiers } from '/core/gameplay/bodies/soldiers/SideSoldier.js'
 import { grenade } from '/core/gameplay/bodies/projectiles/Grenade.js'
-import { hits } from '/core/gameplay/durability.js'
 import MachineGunner from '/core/gameplay/bodies/soldiers/MachineGunner.js'
 import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
 import { grenadierArt } from '/core/actor/soldiers/grenadierArt.js'
 import MachineGunnerSprite from '/core/actor/soldiers/MachineGunnerSprite.js'
 import Gunner from '/core/gameplay/controllers/Gunner.js'
 import GrenadierKeys from '/core/gameplay/controllers/GrenadierKeys.js'
-import Mina from './Mina.js'
+import Mina from '/core/actor/Mina.js'
 import Scenery from './Scenery.js'
 import { roundArt } from './roundArt.js'
 import { texts } from '/scenes/texts.js'
 import { uiTexts } from '/ui/texts.js'
+import blast from '/core/gameplay/blast.js'
 
 const text = texts.krupanj
 
@@ -89,16 +89,19 @@ export default class BunkerScene extends Scene2D {
 
   /**
    * A grenade destroys the mines its burst reaches; one that bursts at the bunker deals its damage to the machine gunner
-   * inside, and the bunker falls with him.
+   * inside, and the bunker falls with him. The burst reaches the grenade's own size beyond the edge of what it strikes,
+   * measured on the screen, where the mines and the bunker lie.
    */
   blast(point) {
     if (this.session.state !== 'running') return
-    const { x, y } = this.projection.point(point)
-    const reaches = item => Math.hypot(x - item.x, y - item.y) <= item.width / 2 + this.projection.length(grenade.radius)
-    for (const mina of this.mine) if (mina.alive && reaches(mina)) mina.die()
-    if (!this.bunker.alive || !reaches(this.bunker)) return
-    this.mitraljezac.takeHit(hits.grenade.damage)
-    if (this.mitraljezac.dead) this.destroyBunker()
+    const onScreen = item => ({ x: item.x, y: item.y, alive: item.alive, size: { length: item.width }, item })
+    const struck = blast(this.projection.point(point), [...this.mine, this.bunker].map(onScreen), 'grenade',
+      { radius: this.projection.length(grenade.radius), reach: 'edge', plane: 'xy' })
+    for (const { body: { item }, damage } of struck)
+      if (item === this.bunker) {
+        this.mitraljezac.takeHit(damage)
+        if (this.mitraljezac.dead) this.destroyBunker()
+      } else item.die()
   }
 
   destroyBunker() {

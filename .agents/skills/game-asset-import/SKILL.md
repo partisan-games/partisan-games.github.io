@@ -48,7 +48,7 @@ Prikaz uporedi sa odgovarajućom uniformom i činom, bez korišćenja visokog of
 
 Vozilo ili avion dobija stvarne podatke i svoje vrednosti igre ([obavezan korak](../../../docs/ART.md#završetak-posla)):
 
-- masu, najveću brzinu i naoružanje iz izvora, sa `source` i `note`, u [modelStatistics](../../../data/modelStatistics.json), koji prikazuje [enciklopedija](../../../pages/enciklopedija.html); pravila su u [STATISTIKE](../../../docs/STATISTIKE.md);
+- masu, najveću brzinu i naoružanje iz izvora, sa `source` i `note`, u [modelStatistics](../../../data/modelStatistics.json), koji prikazuje [enciklopedija](../../../pages/enciklopedija.html); pravila su u [STATISTIKE](../../../docs/STATISTIKE.md). Pre upisa potraži tip po imenu i id-u: postojeći zapis se dopunjuje, jer drugi ključ istog imena u JSON-u tiho briše prvi;
 - brzinu, izdržljivost, vatrenu moć i bombe izvedene iz tih podataka, u [modelPerformance](../../../core/gameplay/modelPerformance.js), da se modeli razlikuju u igri.
 
 Vrednost koje nema u izvoru procenjuje se po srodnim modelima i označava kao procena ([pravilo istorije](../../../docs/DOCS.md#rad-agenata)).
@@ -60,6 +60,7 @@ Vrednost koje nema u izvoru procenjuje se po srodnim modelima i označava kao pr
 
 ## 5. Provere
 
-1. Posle dodavanja, premeštanja ili brisanja modela obnovi art katalog: `python -B scripts/build-art-catalog.py`, a model koji enciklopedija povezuje dobija sličicu u njenoj koloni modela: `node scripts/thumbnails.mjs <adresa u katalogu>`.
-2. Pokreni `node scripts/check-project.js`. Testovi kataloga i modela koje izmena dotiče, uključujući pokrivenost kataloga i učitavanje opisa modela, pokreću se po [pravilima rada](../../../docs/DOCS.md#rad-agenata).
-3. Vlasniku daj adresu priče u katalogu (`http://localhost:8080/pages/catalog.html#...`) i reci šta nisi video na ekranu.
+1. Posle dodavanja, premeštanja ili brisanja modela obnovi art katalog: `python -B scripts/build-art-catalog.py`.
+2. **Obavezno (vlasnik):** svaki model koji enciklopedija povezuje, i nov unos u `data/theatre/` sa modelom, dobija sličicu u njenoj koloni modela: `node scripts/thumbnails.mjs <adresa u katalogu>`, pa se sličica pogleda. Uvoz bez nje nije gotov; test u [encyclopedia.test.js](../../../tests/unit/encyclopedia.test.js) pada dok neka fali.
+3. Pokreni `node scripts/check-project.js`. Testovi kataloga i modela koje izmena dotiče, uključujući pokrivenost kataloga i učitavanje opisa modela, pokreću se po [pravilima rada](../../../docs/DOCS.md#rad-agenata).
+4. Vlasniku daj adresu priče u katalogu (`http://localhost:8080/pages/catalog.html#...`) i reci šta nisi video na ekranu.

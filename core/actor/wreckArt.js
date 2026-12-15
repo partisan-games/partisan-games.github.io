@@ -15,21 +15,6 @@ export default {
     'width': 300,
     'height': 129
   },
-  'game-ready/tenkovi/nemacki-tenk-bez-cevi-pixel.webp': {
-    'src': 'game-ready/wrecks/german-tank.webp',
-    'width': 327,
-    'height': 137
-  },
-  'game-ready/tenkovi/nemacki-tenk-sprites.webp': {
-    'src': 'game-ready/wrecks/german-tank.webp',
-    'width': 327,
-    'height': 137
-  },
-  'game-ready/tenkovi/nemacki-tenk-layers.webp': {
-    'src': 'game-ready/wrecks/german-tank.webp',
-    'width': 327,
-    'height': 137
-  },
   'game-ready/tenkovi/somua-s35-body-readable.webp': {
     'src': 'game-ready/wrecks/somua-s35.webp',
     'width': 379,

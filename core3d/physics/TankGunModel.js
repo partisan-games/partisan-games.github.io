@@ -5,6 +5,7 @@ import { audioPoint } from '/core/io/audio/audio3d.js'
 import { shootDecals } from '/core3d/decals.js'
 import { tracerMesh, trailLength } from '/core3d/actor/ProjectilesModel.js'
 import BarrelFlash from '/core3d/actor/BarrelFlash.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 const shotLook = { shellReveal: .024, muzzleSmoke: .58, fireball: .28, impactSmoke: 1.1, trail: 12 }
 const textureLoader = new THREE.TextureLoader()
@@ -27,7 +28,7 @@ export default class TankGunModel {
   constructor(gun) {
     this.gun = gun
     this.mesh = new THREE.Group()
-    this.shotSound = new Sound('cannon-shot.mp3', { profile: 'cannon', spatial: audioPoint(gun.tank) })
+    this.shotSound = new Sound(gunSounds.cannon.shot, { profile: 'cannon', spatial: audioPoint(gun.tank) })
     this.sounds = [this.shotSound]
 
     const fire = textureLoader.load(`${assets.textures}particles/fireball.png`)

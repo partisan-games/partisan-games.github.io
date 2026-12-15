@@ -1,10 +1,11 @@
 import { partisanMixed } from '../uniforms.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 /** Preserved courier poses and measurements, independent of the German replacement. */
 export default {
   uniform: partisanMixed, firearm: 'mauserM24',
   view: 'side', src: 'game-ready/vojnici/partizanski-kurir-sprites.webp', width: 288, height: 256, gutter: 4,
-  anchor: { x: 150, y: 244 }, bounds: [50, 70, 250, 244], stride: .776, sound: 'rifle.mp3',
+  anchor: { x: 150, y: 244 }, bounds: [50, 70, 250, 244], stride: .776, sound: gunSounds.rifle.shot,
   clips: {
     aim: { row: 0, ms: [350, 350, 350, 350], loop: true },
     attack: { row: 1, ms: [80, 80, 80, 80], muzzle: { x: 247, y: 141, angle: 0 } },

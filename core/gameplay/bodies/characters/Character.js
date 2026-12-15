@@ -11,17 +11,24 @@ import { rayBoxEntry } from '../../../collision/ray.js'
  * It falls `fall` times its world's gravity; `lift`, the push of a flying jump, is metres a second squared, `fallSpeed` the fastest it falls or
  * rises, and `climb` how fast it follows the ground up or down, in metres a second. It is airborne once its feet
  * are `airborne` of its height above the ground. A blow reaches `reach` metres the way it aims from `strikeHeight`
- * of its height and deals `damage`; a swing with no measured length lasts `swing` seconds, and one lands halfway
- * through, or `blowsAt` the seconds into it given for its kind, as a shot at its clip's recoil.
+ * of its height and deals `damage`; a swing with no measured length lasts `swing` seconds, a shot of an automatic
+ * `automaticSwing`, and one lands halfway through, or `blowsAt` the seconds into it given for its kind, as a shot at its
+ * clip's recoil.
  * Crouched, it is `crouch.height` of its standing height, walks at `crouch.speed` of its pace, neither runs nor
  * jumps, and goes down or up at `crouch.pace` metres a second.
  */
 export const character = {
   speed: 2, run: 2, back: .75, keep: .5 ** 30, turn: Math.PI / 2,
   fall: 42 / earthGravity, lift: 42 * 1.66, fallSpeed: 14, climb: 2, airborne: .25,
-  reach: 1.5, strikeHeight: .66, damage: [35, 55], swing: .3,
+  reach: 1.5, strikeHeight: .66, damage: [35, 55], swing: .3, automaticSwing: .21,
   crouch: { height: .7, speed: .45, pace: 3.5 },
 }
+
+/**
+ * A man's body in metres, as the player's in the games seen through his eyes; each body takes a copy, since a crouch
+ * changes its height.
+ */
+export const manSize = { length: .4, height: 1.78, width: .4 }
 
 /**
  * The kinds of attack that deal a blow, `crouchAttack` fired crouched whether it crouches or not; another kind, as

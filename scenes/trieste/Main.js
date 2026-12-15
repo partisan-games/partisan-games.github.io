@@ -17,7 +17,7 @@ import { makeAircraft, makeGunCarrier } from '/core/actor/enemies.js'
 import RoadVehicle, { roadVehicleKinds } from '/core/gameplay/bodies/vehicles/RoadVehicle.js'
 import RoadVehicleSprite from '/core/actor/vehicles/RoadVehicleSprite.js'
 import Escort from './Escort.js'
-import ColumnTank from './ColumnTank.js'
+import TankGunner from '/core/gameplay/controllers/TankGunner.js'
 import AntiTankGun from '/core/gameplay/bodies/artillery/AntiTankGun.js'
 import Bunker, { bunker, bunkerKinds } from '/core/gameplay/bodies/artillery/Bunker.js'
 import TankKeys from '/core/gameplay/controllers/TankKeys.js'
@@ -36,7 +36,7 @@ import BunkerSprite from '/core/actor/artillery/BunkerSprite.js'
 import spriteArt from '/core/actor/spriteArt.js'
 import Route from './Route.js'
 import AirWaves, { stageEnemies } from './waves.js'
-import BattleFeedback from './BattleFeedback.js'
+import BattleFeedback from '/core/actor/effects/BattleFeedback.js'
 import { texts } from '/scenes/texts.js'
 import { hits } from '/core/gameplay/durability.js'
 import Potez, { planeKinds } from '/core/gameplay/bodies/aircraft/Potez.js'
@@ -46,6 +46,7 @@ import Interceptor from '/core/gameplay/controllers/Interceptor.js'
 import Input from '/core/io/Input.js'
 import { icons } from '/core/io/icons.js'
 import customStartScreen, { vehicles } from './startScreen.js'
+import blast from '/core/gameplay/blast.js'
 
 const text = texts.trieste
 
@@ -78,7 +79,7 @@ const noBreakdown = { drive: 0, gun: 0 }
  */
 const enemy = { tankReload: 4.5, cruise: .372 }
 /** The model of each enemy tank. */
-const tankModels = { german: 'tiger-i', somua: 'somua-s35' }
+const tankModels = { german: 'panzer-iv', somua: 'somua-s35' }
 /** A Za Trst fighter's gun: short bursts of light, fast rounds. */
 const fighterGun = { reload: .16, speed: 40.04, damage: hits.machineGun.damage, burst: 3, pause: 5 }
 /**
@@ -88,7 +89,7 @@ const fighterGun = { reload: .16, speed: 40.04, damage: hits.machineGun.damage, 
  */
 const aimSway = { gun: { axes: ['x', 'y'], metres: 5, period: 2.7 }, bomb: { axes: ['x'], metres: 12, period: 2.7 } }
 /** How far from a bomb's impact the tank takes its damage, beyond its body, in metres, and the damage of a bomb. */
-const bomb = { radius: 1.76, damage: hits.bomb.damage }
+const bomb = { radius: 1.76 }
 
 export default class ToTriesteScene extends Scene2D {
   constructor() {
@@ -146,12 +147,12 @@ export default class ToTriesteScene extends Scene2D {
     else this.play(this.chosen[0])
   }
 
-  /** The heading over the pictures says who picks now. */
   /** The tank driven and fired as a player would, by the computer. */
   columnTank() {
-    return new ColumnTank(this, { bombBurst: bomb.radius })
+    return new TankGunner(this.tank, { hostiles: () => this.hostiles, inView: body => this.inView(body), bombBurst: bomb.radius })
   }
 
+  /** The heading over the pictures says who picks now. */
   askPlayer(heading) {
     const title = document.getElementById('vehicle-title')
     if (title) title.textContent = heading
@@ -412,12 +413,10 @@ export default class ToTriesteScene extends Scene2D {
     this.blast(point, this.targets)
   }
 
-  /** A bomb's burst at `x`, `y` damages each living one of `bodies` it reaches. */
-  blast({ x, y }, bodies) {
-    for (const body of bodies) {
-      const reach = bomb.radius + Math.max(body.size.length, body.size.height) / 2
-      if (body.alive && Math.hypot(body.x - x, body.y - y) <= reach) body.takeHit(bomb.damage)
-    }
+  /** A bomb's burst at `point` damages each living one of `bodies` whose body it reaches. */
+  blast(point, bodies) {
+    for (const { body, damage } of blast(point, bodies, 'bomb', { radius: bomb.radius, reach: 'edge', plane: 'xy' }))
+      body.takeHit(damage)
   }
 
   /** The right edge of the farthest enemy of `sort`, in metres. */

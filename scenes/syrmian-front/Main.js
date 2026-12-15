@@ -81,7 +81,7 @@ export default class TenkiciScene extends Scene2D {
     const leftRadius = tankKinds.partisan.size.length / 2, rightRadius = enemyKind.size.length / 2
     this.tenk = new Tank({ kind: tankKinds.partisan, performance: dueling(modelPerformance.partisanTank), x: randomInRange(leftRadius, fieldLength * .3), clock,
       bounds: { min: leftRadius, max: half - leftRadius }, breakdown })
-    this.tenk2 = new Tank({ kind: enemyKind, rearAim: enemy.rearAim, performance: dueling(modelPerformance[enemy === panzerIV ? 'tiger-i' : enemy.id]), x: randomInRange(fieldLength * .7, fieldLength - rightRadius),
+    this.tenk2 = new Tank({ kind: enemyKind, rearAim: enemy.rearAim, performance: dueling(modelPerformance[enemy.id]), x: randomInRange(fieldLength * .7, fieldLength - rightRadius),
       yaw: Math.PI, clock, bounds: { min: half + rightRadius, max: fieldLength - rightRadius }, breakdown })
     this.tenk.targets.push(this.tenk2)
     this.tenk2.targets.push(this.tenk)

@@ -93,18 +93,6 @@ export default {
     'faction': null,
     'layer': 1
   },
-  'german-tank': {
-    'src': 'game-ready/wrecks/german-tank.webp',
-    'width': 327,
-    'height': 137,
-    'anchor': {
-      'x': 163.5,
-      'y': 137
-    },
-    'kind': 'wreck',
-    'faction': null,
-    'layer': 1
-  },
   'somua-s35': {
     'src': 'game-ready/wrecks/somua-s35.webp',
     'width': 379,

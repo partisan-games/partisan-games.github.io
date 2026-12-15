@@ -1,4 +1,5 @@
 import { germanM36 } from './uniforms.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 // Measurements of the art, kept by hand.
 const advanceArt = {
@@ -7,7 +8,7 @@ const advanceArt = {
     view: 'side',
     src: 'game-ready/vojnici/advance-rifleman.webp', width: 224, height: 192, gutter: 4,
     anchor: { x: 80, y: 176 }, standingPixels: 155, bounds: [41.25, 21, 118.75, 176], stride: .91,
-    sound: 'rifle.mp3', soundVolume: .25,
+    sound: gunSounds.rifle.shot, soundVolume: .25,
     clips: {
       idle: { row: 3, frameColumns: [10], ms: [1000], loop: true },
       walk: { row: 0, ms: [72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72], loop: true },
@@ -27,7 +28,7 @@ const advanceArt = {
     view: 'side',
     src: 'game-ready/vojnici/advance-backpack.webp', width: 288, height: 212, gutter: 4,
     anchor: { x: 104, y: 196 }, standingPixels: 180, bounds: [59, 16, 149, 196], stride: .91,
-    sound: 'rifle.mp3', soundVolume: .25,
+    sound: gunSounds.rifle.shot, soundVolume: .25,
     clips: {
       idle: { row: 1, ms: [1000], loop: true },
       walk: { row: 0, ms: [72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72], loop: true },
@@ -42,7 +43,7 @@ const advanceArt = {
     view: 'side',
     src: 'game-ready/vojnici/advance-officer.webp', width: 288, height: 212, gutter: 4,
     anchor: { x: 104, y: 196 }, standingPixels: 179, bounds: [59.25, 17, 148.75, 196], stride: .91,
-    sound: 'rifle.mp3', soundVolume: .25,
+    sound: gunSounds.rifle.shot, soundVolume: .25,
     clips: {
       idle: { row: 1, frameColumns: [10], ms: [1000], loop: true },
       walk: { row: 0, ms: [72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72], loop: true },
@@ -56,7 +57,7 @@ const advanceArt = {
     view: 'side',
     src: 'game-ready/vojnici/advance-gunner.webp', width: 256, height: 212, gutter: 4,
     anchor: { x: 88, y: 196 }, standingPixels: 180, bounds: [43, 16, 133, 196], stride: .91,
-    sound: 'rafal.mp3', soundVolume: .25, shotsPerSound: 5,
+    sound: gunSounds.burst.shot, soundVolume: .25, shotsPerSound: gunSounds.burst.reports,
     clips: {
       idle: { row: 1, ms: [1000], loop: true },
       walk: { row: 0, ms: [72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72], loop: true },
@@ -109,7 +110,7 @@ const gunnerFront = {
   src: 'game-ready/vojnici/advance-gunner-spreda.webp',
   width: 288, height: 224, gutter: 4, anchor: { x: 144, y: 208 },
   standingPixels: 180, bounds: [99, 28, 189, 208], stride: advanceArt.gunner.stride,
-  sound: 'rafal.mp3', soundVolume: .25, shotsPerSound: 5,
+  sound: gunSounds.burst.shot, soundVolume: .25, shotsPerSound: gunSounds.burst.reports,
   clips: {
     idle: { row: 0, ms: [700, 700, 700, 700], loop: true },
     aim: { row: 1, frameColumns: [0], ms: [1000], loop: true },
@@ -126,7 +127,7 @@ const backpackFront = {
   src: 'game-ready/vojnici/advance-backpack-spreda.webp',
   width: 288, height: 224, gutter: 4, anchor: { x: 144, y: 208 },
   standingPixels: 180, bounds: [99, 28, 189, 208], stride: advanceArt.backpack.stride,
-  sound: 'rifle.mp3', soundVolume: .25,
+  sound: gunSounds.rifle.shot, soundVolume: .25,
   clips: {
     idle: { row: 0, frameColumns: [0, 1, 1, 0], ms: [700, 700, 700, 700], loop: true },
     aim: { row: 1, frameColumns: [0], ms: [1000], loop: true },

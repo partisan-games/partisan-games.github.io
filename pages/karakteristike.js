@@ -42,21 +42,31 @@ export const thumbnailOf = address => `/assets/images/thumbnails/${address}.webp
  * them is called just "lowpoly" (owner).
  */
 export const modelName = record => {
-  const { name, variantModels = [] } = record
+  const { name, modelLabels = {}, variantModels = [] } = record
   const { own, primary } = modelsOf(record)
   const others = own.filter(address => address !== primary)
   const onlyLowpoly = others.filter(lowpoly).length === 1
   const pictured = picturedModel(record)
   const picture = thumbnails.includes(pictured)
     ? `<img class="thumbnail" src="${thumbnailOf(pictured)}" alt="" width="80" height="60" loading="lazy">` : ''
-  return picture + [primary ? `<a href="${catalogAddress(primary)}">${escape(name)}</a>` : escape(name),
-    ...others.map(address => onlyLowpoly && lowpoly(address) ? modelLink(address, 'lowpoly') : modelLink(address))]
-    .concat(variantModels.map(address => modelLink(address))).join(' ')
+  const labelFor = address => modelLabels[address.split('/').at(-1)]
+  const label = escape(name)
+  return picture + [`<span class="model-name" title="${label}">${primary ? `<a href="${catalogAddress(primary)}">${label}</a>` : label}</span>`,
+    ...others.map(address => modelLink(address, labelFor(address) ?? (onlyLowpoly && lowpoly(address) ? 'lowpoly' : undefined)))]
+    .concat(variantModels.map(address => modelLink(address, labelFor(address)))).join(' ')
 }
 const tons = kg => kg && number(kg / 1000)
 const speed = ({ speedKmh, terrainSpeedKmh }) => speedKmh && (terrainSpeedKmh ? `${number(speedKmh)} put, ${number(terrainSpeedKmh)} teren` : number(speedKmh))
 const power = ({ powerHp, engines }) => powerHp && (engines ? `${engines} × ${powerHp}` : String(powerHp))
 const plain = key => record => escape(record[key] ?? '—')
+
+const whereWhen = ({ whereWhen }) => whereWhen ? `<span class="clip">${withoutLinks(whereWhen)}</span>` : '—'
+
+export const standardColumns = (extra, { showWartimeContext = true } = {}) => {
+  const columns = [['Model', modelName], ['Zemlja', plain('country')], ...extra]
+  if (showWartimeContext) columns.push(['Na ratištu', whereWhen])
+  return columns
+}
 
 const speedColumn = ['Brzina km/h', record => both(record, speed)]
 const tonsColumn = ['Masa t', record => both(record, ({ massKg }) => tons(massKg))]
@@ -83,13 +93,13 @@ export const aircraftFrontColumns = [speedColumn,
   ['Bombe', record => escape(record.bombLoad ?? gunsAndBombs(record)[1] ?? '—')], crewColumn]
 
 /** The columns of a car or motorcycle, light enough to weigh in kilograms: a heading and how a record shows in it. */
-const lightVehicleColumns = [['Model', modelName], speedColumn, ['Masa kg', record => both(record, ({ massKg }) => massKg && number(massKg))],
+const lightVehicleColumns = [speedColumn, ['Masa kg', record => both(record, ({ massKg }) => massKg && number(massKg))],
   powerColumn]
 
 /** The columns of each group of machines: a heading and how a record shows in it. */
 const machineColumns = {
-  truck: [['Model', modelName], speedColumn, tonsColumn, powerColumn], car: lightVehicleColumns, motorcycle: lightVehicleColumns,
-  gun: [['Model', modelName], ['Kalibar', ({ caliberMm }) => escape(caliberMm ? `${number(caliberMm)} mm` : '—')],
+  truck: [speedColumn, tonsColumn, powerColumn], car: lightVehicleColumns, motorcycle: lightVehicleColumns,
+  gun: [['Kalibar', ({ caliberMm }) => escape(caliberMm ? `${number(caliberMm)} mm` : '—')],
     ['Masa t', ({ massKg }) => escape(tons(massKg) || '—')],
     ['Paljba /min', record => escape(record.rate ?? (rateOf(firingOf(record)) || '—'))],
     ['Brzina zrna m/s', record => escape(record.velocity ? span(record.velocity) : firingOf(record).velocity ?? '—')],
@@ -117,20 +127,25 @@ const machineSections = { truck: ['kamioni', 'Kamioni'], car: ['automobili', 'Au
   gun: ['topovi', 'Topovi'] }
 
 const collator = new Intl.Collator('sr-Latn', { numeric: true })
-const countryOf = ({ country }) => country?.split(',')[0] ?? ''
+const countryOf = ({ country, sortCountry = country }) => sortCountry?.split(',')[0] ?? ''
 
-/** Records in the order of every encyclopedia table: by country of origin, those without one last, then by name, numbers by size. */
+/** Order by country (or the model family's country when specified), then by name, with unspecified countries last. */
 export const ordered = records => records.toSorted((a, b) => (!countryOf(a) - !countryOf(b))
   || collator.compare(countryOf(a), countryOf(b)) || collator.compare(a.name, b.name))
 
-/** A record shows only when it has a value beside its name. */
-const filled = (columns, record) => columns.slice(1).some(([, cell]) => !['', '—'].includes(cell(record) || ''))
+/** A machine shows when it has at least one technical characteristic. */
+const filled = (columns, record) => columns.some(([, cell]) => !['', '—'].includes(cell(record) || ''))
 
-const table = (columns, records) => `<table>
+export const renderTable = (columns, records) => `<table>
   <thead><tr>${columns.map(([heading]) => `<th>${heading}</th>`).join('')}</tr></thead>
-  <tbody>${ordered(records).filter(record => filled(columns, record)).map(record => `<tr>${columns.map(([, cell]) => `<td>${cell(record)}</td>`).join('')}</tr>`).join('')}</tbody>
+  <tbody>${records.map(record => `<tr>${columns.map(([, cell]) => `<td>${cell(record)}</td>`).join('')}</tr>`).join('')}</tbody>
 </table>`
 
 /** The characteristics of the machines of `group`: truck, car, motorcycle or gun. */
-export const machineSection = group => [...machineSections[group],
-  table(machineColumns[group], Object.values(modelStatistics).filter(record => record.group === group))]
+export const machineSection = group => {
+  const columns = machineColumns[group]
+  const records = Object.values(modelStatistics)
+    .filter(record => record.group === group && filled(columns, record))
+    .map(record => ({ ...record, whereWhen: record.whereWhen ?? record.description }))
+  return [...machineSections[group], renderTable(standardColumns(columns), ordered(records))]
+}

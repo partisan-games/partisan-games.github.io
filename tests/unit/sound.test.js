@@ -28,12 +28,12 @@ async function audioFor(t, dimensions = 2) {
 
 test('different soldiers have independent shot points and sound randomness does not consume gameplay random', async t => {
   const { audio, engine } = await audioFor(t)
-  const { default: FrontSoldier, occupier } = await import('/core/gameplay/bodies/soldiers/FrontSoldier.js')
-  const { default: FrontSoldierSprite } = await import('/core/actor/soldiers/FrontSoldierSprite.js')
-  const { default: frontEnemyArt } = await import('/core/actor/soldiers/frontEnemyArt.js')
+  const { default: SideSoldier } = await import('/core/gameplay/bodies/soldiers/SideSoldier.js')
+  const { default: SideSoldierSprite } = await import('/core/actor/soldiers/SideSoldierSprite.js')
+  const { riflemanViews } = await import('/core/actor/soldiers/frontEnemyArt.js')
   const { sideProjection } = await import('/core/actor/projection.js')
   const projection = sideProjection({ pxPerMeter: 22, groundY: 600 })
-  const [first, second] = [5, 25].map(x => new FrontSoldierSprite(new FrontSoldier({ ...occupier, x }), { art: frontEnemyArt.rifleman, projection }))
+  const [first, second] = [5, 25].map(x => new SideSoldierSprite(new SideSoldier({ x }), { art: riflemanViews.front, projection }))
   audio.sync([first, second], 'running')
   for (const soldier of [first, second]) soldier.shotSound.play()
   assert.notEqual(first.shotSound.playback.audio, second.shotSound.playback.audio)
@@ -49,26 +49,6 @@ test('different soldiers have independent shot points and sound randomness does 
   const group = audio.output.groupDestination('effects', engine.context)
   assert.equal(group.gain.value, audio.output.groupLevels.effects)
   assert.equal(voice.processing.gain.gain.value, voice.volume * voice.profile.trim * voice.variationVolume * voice.spatialState.gain)
-})
-
-test('a trench firing transition starts one repeating burst instead of replaying the entire clip per bullet', async t => {
-  const { audio } = await audioFor(t)
-  const { default: FrontSoldier, trenchSoldier } = await import('/core/gameplay/bodies/soldiers/FrontSoldier.js')
-  const { default: FrontSoldierSprite } = await import('/core/actor/soldiers/FrontSoldierSprite.js')
-  const { germanTrenchArt } = await import('/core/actor/soldiers/frontStandingArt.js')
-  const { sideProjection } = await import('/core/actor/projection.js')
-  const body = new FrontSoldier(trenchSoldier)
-  const soldier = new FrontSoldierSprite(body, { art: { ...germanTrenchArt, sound: 'rafal.mp3', soundLoops: true },
-    projection: sideProjection({ pxPerMeter: 22, groundY: 400 }) })
-  audio.sync([soldier], 'running')
-  body.setState('aim'); body.setState('attack')
-  soldier.update(0); soldier.update(.1)
-  await settle()
-  assert.equal(soldier.shotSound.options.loop, true)
-  assert.equal(soldier.shotSound.playback.voices.size, 1)
-  body.setState('dead')
-  soldier.update(0)
-  assert.equal(soldier.shotSound.playing, false)
 })
 
 test('3D points include parent transforms and remain independent of camera placement', () => {

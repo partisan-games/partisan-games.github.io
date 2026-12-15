@@ -1,9 +1,12 @@
 import { attackLabels } from '/core/io/keys.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import Scene2D from '/core/Scene2D.js'
-import FrontSoldier, { occupier, viewerTarget } from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
-import frontEnemyArt, { coveredMachineGunner } from '/core/actor/soldiers/frontEnemyArt.js'
-import FrontSoldierSprite from '/core/actor/soldiers/FrontSoldierSprite.js'
+import { viewerTarget } from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
+import SideSoldier, { sideSoldiers, sideGun } from '/core/gameplay/bodies/soldiers/SideSoldier.js'
+import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
+import ViewerFighter from '/core/gameplay/controllers/ViewerFighter.js'
+import { riflemanViews, sentryViews, submachineViews, coveredGunnerViews } from '/core/actor/soldiers/frontEnemyArt.js'
+import { germanTrenchViews } from '/core/actor/soldiers/frontStandingArt.js'
 import enemyKinds from '/core/gameplay/frontEnemyKinds.js'
 import { firearmOf } from '/core/gameplay/Firearm.js'
 import { sideProjection } from '/core/actor/projection.js'
@@ -17,17 +20,26 @@ import { gameplayInputAllowed } from '/core/io/inputContext.js'
 import { randomInRange } from '/core/utils.js'
 import streets from './streets.js'
 import Panorama from './Panorama.js'
-import AmbushView from './AmbushView.js'
-import CrossingTank from './CrossingTank.js'
-import CrossingArmoredCar from './CrossingArmoredCar.js'
+import OpeningView from '/core/actor/OpeningView.js'
+import CrossingTank from '/core/actor/vehicles/CrossingTank.js'
+import CrossingArmoredCar from '/core/actor/vehicles/CrossingArmoredCar.js'
 import SupplyCrate from '/core/objects/SupplyCrate.js'
-import { germanTrenchArt } from '/core/actor/soldiers/frontStandingArt.js'
-import ThrownMolotov from './ThrownMolotov.js'
-import ReliefTank from './ReliefTank.js'
+import ThrownMolotov from '/core/actor/effects/ThrownMolotov.js'
+import ReliefTank from '/core/actor/vehicles/ReliefTank.js'
 import { texts } from '/scenes/texts.js'
 import { uiTexts } from '/ui/texts.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 const text = texts.belgrade
+
+/**
+ * A German of the street: his pace in metres a second and his hit box; `shotInterval` is how often the German with a
+ * rifle once fired, twice a second.
+ */
+const occupier = { speed: 1.98, shotInterval: .5, size: { length: .5, height: 1.8, width: .25 } }
+/** How each kind of German is drawn: the soldiers of the catalogue seen from the front. */
+const arts = { rifleman: riflemanViews.front, sentry: sentryViews.front, submachineGunner: submachineViews.front,
+  machineGunner: coveredGunnerViews.front, nemac: germanTrenchViews.front }
 
 /** The Germans come in turn: the rifleman, the sentry and the full figure shared with Neretva. */
 const lineup = ['rifleman', 'sentry', 'nemac']
@@ -67,7 +79,7 @@ export default class OtpisaniScene extends Scene2D {
   init() {
     // The stationary gunner stands in the middle of what the camera shows, independent of the aim cursor.
     this.player = { position: { x: this.width * .5, y: this.height * .95 }, sounds: [] }
-    this.player.shotSound = new Sound('pucanj.mp3', { profile: 'rifle', spatial: { getPosition: () => this.player.position } })
+    this.player.shotSound = new Sound(gunSounds.rifle.own, { profile: 'rifle', spatial: { getPosition: () => this.player.position } })
     this.player.sounds.push(this.player.shotSound)
     this.health = new Health()
     const viewer = viewerTarget(this.health)
@@ -148,19 +160,29 @@ export default class OtpisaniScene extends Scene2D {
   }
 
   /**
-   * A German at `x` panorama pixels, with what draws him there. The German with a rifle fires as seldom as the other
-   * riflemen, each round as hard as the rounds he once fired twice a second, so the street stays as hard (owner).
+   * A German of `kind` at `x` panorama pixels, with what draws him there and what makes him fire, `aimTime` seconds
+   * after he rises. A rifleman fires a round each `shotInterval` of his kind; a gunner fires his automatic at its rate
+   * in bursts as long as his picture draws them, one each `shotInterval`, its rounds together as hard as one round of
+   * his gun. The German with a rifle fires as seldom as the other riflemen, each round as hard as the rounds he once
+   * fired twice a second, so the street stays as hard (owner).
    */
-  occupierAt(place, x, kind, options = {}) {
+  occupierAt(place, x, kind, { aimTime = 0, ...options } = {}) {
     const projection = this.projectionAt(place)
-    const art = kind === 'nemac' ? germanTrenchArt : frontEnemyArt[kind]
-    const fire = kind === 'nemac' ? { shotInterval: enemyKinds.rifleman.shotInterval,
-      damage: firearmOf(art.firearm).damage * enemyKinds.rifleman.shotInterval / occupier.shotInterval } : enemyKinds[kind]
-    const body = new FrontSoldier({ ...occupier, x: x * this.scale / projection.length(1), y: .9, firearm: art.firearm,
-      ...fire, ...options })
-    body.target = this.defender
-    const view = new FrontSoldierSprite(body, { art, projection, camera: this })
-    return { body, view }
+    const art = arts[kind]
+    const { shotInterval } = enemyKinds[kind === 'nemac' ? 'rifleman' : kind]
+    const gun = sideGun(art.firearm)
+    let { damage } = firearmOf(art.firearm)
+    if (kind === 'nemac') damage *= shotInterval / occupier.shotInterval
+    const { burst } = art
+    const infantry = sideSoldiers.germanInfantry
+    const weapon = { ...infantry.weapon, ...gun, bullets: false, waits: true, magazine: Infinity,
+      ...burst ? { damage: damage * gun.interval / burst } : { interval: shotInterval, damage } }
+    const kindOf = { ...infantry, kneel: undefined, size: occupier.size, speed: occupier.speed, weapon }
+    const body = new SideSoldier({ kind: kindOf, x: x * this.scale / projection.length(1), y: .9, ...options })
+    const fighter = new ViewerFighter(body, { target: this.defender, aimTime,
+      ...burst && { burst, again: shotInterval - burst } })
+    const view = new SideSoldierSprite(body, { art, projection, camera: this })
+    return { body, view, fighter }
   }
 
   /** Most Germans step out of a door or rise behind cover in sight; the others cross a street from an edge. */
@@ -174,10 +196,12 @@ export default class OtpisaniScene extends Scene2D {
     const street = this.stage.streets.find(street => street.from <= edge && edge <= street.to)
     if (!street) return
     const kind = lineup[this.spawned++ % lineup.length]
-    const { body, view } = this.occupierAt(street, edge, kind, { yaw: fromLeft ? 0 : Math.PI, initial: 'move' })
-    this.occupiers.push({ body, view })
+    const { body, view, fighter } = this.occupierAt(street, edge, kind, { yaw: fromLeft ? 0 : Math.PI })
+    body.setState('move')
+    const shown = new OpeningView(view)
+    this.occupiers.push({ body, view: shown, fighter })
     this.walks.set(body, { walked: 0, walkTime: randomInRange(1, 3.5) })
-    this.add(body, view)
+    this.add(body, shown)
   }
 
   /**
@@ -191,29 +215,31 @@ export default class OtpisaniScene extends Scene2D {
     const kinds = covered ? coverLineup : doorLineup
     let kind = kinds[this.ambushesSpawned[covered ? 'cover' : 'door']++ % kinds.length]
     if (kind === 'machineGunner') {
-      const { anchor, muzzle, standingPixels } = coveredMachineGunner
-      const muzzleHeight = spot.man * (anchor.y - muzzle[1]) / standingPixels
+      const { anchor, bounds: [, top, , bottom], clips: { attack: { muzzle } } } = arts.machineGunner
+      const muzzleHeight = spot.man * (anchor.y - muzzle.y) / (bottom - top)
       if (spot.feet - spot.opening.bottom >= muzzleHeight) kind = 'rifleman'
     }
-    const { body, view } = this.occupierAt(spot, x, kind)
+    const wait = { out: 0, aim: randomInRange(...pace.aim), exposed: randomInRange(...pace.exposed) }
+    const { body, view, fighter } = this.occupierAt(spot, x, kind, { aimTime: wait.aim })
+    fighter.raise()
     const opening = spot.opening && Object.fromEntries(Object.entries(spot.opening).map(([side, at]) => [side, at * this.scale]))
-    const shown = new AmbushView(view, { opening })
-    this.occupiers.push({ body, view: shown, spot })
-    this.ambushes.set(body, { out: 0, aim: randomInRange(...pace.aim), exposed: randomInRange(...pace.exposed) })
+    const shown = new OpeningView(view, { opening })
+    this.occupiers.push({ body, view: shown, fighter, spot })
+    this.ambushes.set(body, wait)
     this.add(body, shown)
   }
 
-  /** Sets each occupier who has walked his while to fire; a fallen one walks no more. */
+  /** Each occupier who has walked his while fires; a fallen one walks no more. */
   attack(dt) {
     for (const [occupier, walk] of this.walks)
       if (occupier.dead) this.walks.delete(occupier)
       else if ((walk.walked += dt) > walk.walkTime) {
-        occupier.setState('attack')
+        this.occupiers.find(({ body }) => body === occupier).fighter.fire()
         this.walks.delete(occupier)
       }
   }
 
-  /** A German out of hiding fires once he has aimed, and hides again once he has been out his while. */
+  /** A German out of hiding, who fires once he has aimed, hides again once he has been out his while. */
   lieInWait(dt) {
     for (const [body, wait] of this.ambushes) {
       if (body.dead) {
@@ -223,7 +249,6 @@ export default class OtpisaniScene extends Scene2D {
         continue
       }
       wait.out += dt
-      if (wait.out > wait.aim && body.state !== 'attack') body.setState('attack')
       if (wait.out < wait.aim + wait.exposed) continue
       this.removeAmbush(body)
     }
@@ -300,13 +325,13 @@ export default class OtpisaniScene extends Scene2D {
   reliefShot() {
     const { from, to } = this.shown
     const inSight = this.occupiers.filter(({ body, view: shown }) => {
-      const x = (shown.view ?? shown).x / this.scale
+      const x = shown.view.x / this.scale
       return body.alive && x > from && x < to
     })
     if (!inSight.length) return false
-    const distance = ({ view: shown }) => Math.abs((shown.view ?? shown).x - this.relief.x)
+    const distance = ({ view: shown }) => Math.abs(shown.view.x - this.relief.x)
     const target = inSight.reduce((nearest, occupier) => distance(occupier) < distance(nearest) ? occupier : nearest)
-    const view = target.view.view ?? target.view
+    const { view } = target.view
     this.blast.start(view.x, this.middleOf(target.view))
     this.fell(target.body, { scored: false })
     return true
@@ -343,7 +368,7 @@ export default class OtpisaniScene extends Scene2D {
     this.fireSound.play()
     if (this.tank?.ignite(x, y)) this.poeni += 3
     for (const { body, view: shown } of this.occupiers) {
-      const view = shown.view ?? shown
+      const { view } = shown
       const metre = view.height / body.size.height
       if (body.alive && Math.hypot(x - view.x, y - this.middleOf(shown)) <= fireReach * metre) this.fell(body)
     }
@@ -351,9 +376,9 @@ export default class OtpisaniScene extends Scene2D {
 
   /** Where the middle of what can be hit of a German is now, rising as he rises from hiding. */
   middleOf(shown) {
-    const view = shown.view ?? shown
-    const sunk = (shown.sunk ?? 0) * view.height
-    const height = view.targetHeight ?? view.height
+    const { view } = shown
+    const sunk = shown.sunk * view.height
+    const height = view.targetHeight
     return view.y + (view.height - height) / 2 + sunk
   }
 
@@ -393,9 +418,9 @@ export default class OtpisaniScene extends Scene2D {
       return
     }
     for (const { body, view: shown } of this.occupiers) {
-      const view = shown.view ?? shown
-      const height = view.targetHeight ?? view.height
-      if (body.alive && (shown.seen?.(x, y) ?? true) && Math.abs(x - view.x) < view.width / 2
+      const { view } = shown
+      const height = view.targetHeight
+      if (body.alive && shown.seen(x, y) && Math.abs(x - view.x) < view.width / 2
         && Math.abs(y - this.middleOf(shown)) < height / 2 && Math.random() < toughness.fell) this.fell(body)
     }
   }
@@ -420,6 +445,7 @@ export default class OtpisaniScene extends Scene2D {
       this.reloadTime = Math.max(0, this.reloadTime - dt)
       if (this.reloadTime === 0) this.ammunition = supplies.magazine
     }
+    for (const { fighter } of this.occupiers) fighter.update(dt)
     this.updateTank(dt)
     this.updateRelief(dt)
     this.attack(dt)

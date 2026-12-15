@@ -7,7 +7,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { requestModels } from '/core3d/assets/models.js'
 import { wornPackName } from '/core3d/actor/derived/ww2/CapturedPack.js'
 import Building from '/core/gameplay/bodies/buildings/Building.js'
-import CivilianModel, { civilianModels } from '/scenes/ratweek/CivilianModel.js'
+import CivilianModel, { models as civilianModels } from '/core3d/actor/characters/CivilianModel.js'
 import { motionFilesFromDisk } from './helpers/motions.js'
 
 test('refugees are women with packs and men between them, unarmed, and they fall when killed', async t => {

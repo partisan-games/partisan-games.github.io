@@ -1,4 +1,5 @@
 import { italianField } from '/core/actor/uniforms.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 const frame = {
   width: 288, height: 224, gutter: 4, anchor: { x: 144, y: 208 },
@@ -51,7 +52,7 @@ const side = {
     reference: { title: 'Intelligence Bulletin, decembar 1942, str. 59–63', href: 'https://www.bulletpicker.com/pdf/Intelligence-Bulletin-Vol-1-No-04.pdf' },
   },
   view: 'side', src: 'game-ready/vojnici/italijanski-strelac-02/side.webp', firearm: 'carcanoM91',
-  stride: 1, sound: 'rifle.mp3', soundVolume: .25,
+  stride: 1, sound: gunSounds.rifle.shot, soundVolume: .25,
   clips: {
     idle: { row: 0, ms: [700, 700, 700, 700], loop: true },
     attack: { row: 1, ms: [90, 70, 120, 120], muzzle: { x: 243, y: 75, flash: .3 } },

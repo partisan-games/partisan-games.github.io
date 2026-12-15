@@ -3,6 +3,7 @@ import { createTexture } from '/core3d/helpers.js'
 import { bankHeight } from './Canyon.js'
 import makeInfantryFighter from '/core3d/actor/characters/InfantryFighter.js'
 import { positions } from './positions.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 const gunfireProfile = {
   nearDistance: 4, fadeStart: 25, maxDistance: 40, farCutoff: 1100,
@@ -98,7 +99,7 @@ export default class Infantry {
       if (!shot) continue
       shots.push(shot)
       const burst = fighter.rounds > 1
-      audio?.emit(burst ? 'rifle-burst.mp3' : 'rifle.mp3', {
+      audio?.emit(burst ? gunSounds.burst.shot : gunSounds.rifle.shot, {
         profile: gunfireProfile, spatial: { position: shot.from },
       })
     }

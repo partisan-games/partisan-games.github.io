@@ -10,7 +10,10 @@ export const horse = { name: 'Konj', model: { file: 'animal/horse/model.glb', si
 
 export const models = [horse.model]
 
-/** A horse walking on the spot, its walk repeated for as long as it stands. */
+/** Metres the horse's middle stands above the ground when it lies on its side. */
+const lyingHeight = .4
+
+/** A horse walking on the spot, its walk repeated for as long as it stands; a fallen one lies on its side, still. */
 export default class Horse {
   constructor() {
     const prepared = loadedModel(horse.model)
@@ -19,10 +22,18 @@ export default class Horse {
     this.mixer = new AnimationMixer(this.mesh)
     const [walk] = prepared.userData.animations
     this.walk = this.mixer.clipAction(walk).setLoop(LoopRepeat, Infinity).play()
+    this.lying = false
+  }
+
+  /** It falls on its side where it stands, and walks no more. */
+  lie() {
+    this.lying = true
+    this.mesh.rotation.z = Math.PI / 2
+    this.mesh.position.y = lyingHeight
   }
 
   update(dt) {
-    this.mixer.update(dt)
+    if (!this.lying) this.mixer.update(dt)
   }
 
   end() {

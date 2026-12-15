@@ -1,4 +1,5 @@
 import { chetnikMixed } from '../uniforms.js'
+import { gunSounds } from '/core/actor/gunSounds.js'
 
 const uniform = {
   ...chetnikMixed, name: 'Go torzo, kožni remen i vojničke pantalone',
@@ -11,7 +12,7 @@ function art(view, muzzle) {
   return {
     uniform, view, firearm: 'luger', src: `game-ready/vojnici/kerovic-${view}.webp`,
     width: 288, height: 224, gutter: 4, anchor: { x: 144, y: 208 }, bounds: [99, 28, 189, 208],
-    standingPixels: 180, stride: .95, sound: 'rifle.mp3', soundVolume: .25,
+    standingPixels: 180, stride: .95, sound: gunSounds.rifle.shot, soundVolume: .25,
     clips: {
       idle: { row: 0, frameColumns: [0], ms: [1000], loop: true },
       walk: { row: 1, ms: [180, 180, 180, 180], loop: true },
@@ -34,7 +35,7 @@ const shirtUniform = {
 
 function clothed(view, muzzle) {
   const original = art(view, muzzle)
-  return { ...original, width: 320, uniform: shirtUniform, firearm: 'zb26', sound: 'rafal.mp3', shotsPerSound: 5,
+  return { ...original, width: 320, uniform: shirtUniform, firearm: 'zb26', sound: gunSounds.burst.shot, shotsPerSound: gunSounds.burst.reports,
     src: `game-ready/vojnici/kerovic-uniform-mg-${view}.webp`,
     clips: { ...original.clips,
       attack: { row: 3, frameColumns: [0, 1, 2, 3], ms: [30, 30, 30, 30], loop: true, muzzle },

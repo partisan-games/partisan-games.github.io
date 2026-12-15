@@ -24,7 +24,7 @@ async function mission(t) {
   const rajlovac = await import('/scenes/rajlovac/Main.js')
   const RajlovacScene = rajlovac.default
   ;({ exit } = rajlovac)
-  const { default: MolotovView } = await import('/scenes/rajlovac/MolotovView.js')
+  const { default: MolotovView } = await import('/core3d/actor/MolotovView.js')
   const { default: BuildingModel } = await import('/core3d/actor/buildings/BuildingModel.js')
   await import('/core3d/Particles.js')
   const messages = [], outcomes = [], audioEvents = [], preloads = []

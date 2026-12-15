@@ -36,7 +36,8 @@ export const durability = {
 /**
  * The damage of one hit of each kind of weapon on the same scale, and whether it is a `bullet`, which armour stops,
  * or an explosion: a rifle or machine-gun round fells a soldier in one or two hits, a stick grenade takes a fifth of a
- * light tank, a 37 mm shell a third of a light tank and a 75 mm shell half.
+ * light tank, a 37 mm shell a third of a light tank and a 75 mm shell half. A burst reaches `radius` metres (`blast`),
+ * a grenade's 3 m in every game that throws one.
  */
 export const hits = {
   pistol: { damage: 40, bullet: true },
@@ -46,7 +47,7 @@ export const hits = {
   // a 12.7 or 13 mm round, which no source puts on this scale: between a rifle round and a 20 mm shell (estimate)
   heavyMachineGun: { damage: 100, bullet: true },
   cannon20: { damage: 150, bullet: false },
-  grenade: { damage: 160, bullet: false },
+  grenade: { damage: 160, bullet: false, radius: 3 },
   shell37: { damage: 270, bullet: false },
   shell75: { damage: 400, bullet: false },
   rocket: { damage: 800, bullet: false },
