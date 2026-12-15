@@ -542,6 +542,39 @@
     "armamentSource": "https://en.wikipedia.org/wiki/Potez_630",
     "note": "Izvori se razilaze: prazna masa 2.450–3.135 kg, brzina 440–460 km/h (460 je prototip); snaga je dva motora Hispano-Suiza 14AB po 725 KS. Broj granata nije nađen, pa je uzet doboš od 60 kao kod HS.404."
   },
+  "blenheim-iv": {
+    "size": {
+      "length": 12.98,
+      "height": 3.0,
+      "width": 17.17
+    },
+    "sizeSource": "https://en.wikipedia.org/wiki/Bristol_Blenheim",
+    "name": "Bristol Blenheim",
+    "variant": "Mk IV",
+    "description": "Britanski laki bombarder; Kraljevina Jugoslavija je Blenheime pravila po licenci, a Blenheimi IV RAF-a iz Grčke napadali su u aprilu 1941. nemačke kolone kod Bitolja.",
+    "group": "aircraft",
+    "unladenMassKg": 4441,
+    "speedKmh": 428,
+    "engines": 2,
+    "powerHp": 920,
+    "armament": "1 × 7,7 mm Browning u levom krilu, 2 × 7,7 mm Browning u leđnoj kupoli, 1–2 × 7,7 mm Browning nazad ispod nosa; 540 kg bombi",
+    "crew": "3",
+    "structure": "aircraft",
+    "basis": "Blenheim Mk IV, empty weight; speed at 3.600 m",
+    "source": "https://en.wikipedia.org/wiki/Bristol_Blenheim",
+    "forwardGuns": [
+      {
+        "gun": "browning303",
+        "count": 1,
+        "place": "u levom krilu; kupola i mitraljezi ispod nosa pucaju nazad, pa ih igra ne gađa",
+        "rounds": 350,
+        "estimated": true
+      }
+    ],
+    "bombLoad": "4 × 250 lb (113 kg), ili 2 × 500 lb unutra i 8 × 40 lb spolja",
+    "armamentSource": "https://en.wikipedia.org/wiki/Bristol_Blenheim",
+    "note": "Snaga je po motoru (Bristol Mercury XV); odeljak varijanti iste stranice daje 905 KS. Broj metaka krilnog mitraljeza nije nađen, pa je procena kao kod Brauninga Spitfire-a. Mk IV se od Mk I razlikuje dužim nosom i jačim motorima, pa u igrama stoji i za Mk I Kraljevine i NDH."
+  },
   "potez": {
     "name": "Potez 25",
     "description": "Francuski izviđački dvokrilac; NDH ga je slala protiv partizana, a Franjo Kluz je njime 1942. preleteo partizanima. Model je jugoslovenski, po licenci Ikarusa.",
@@ -1455,6 +1488,10 @@
     "note": "Pregled nemačkih jedinica navodi da je flotila formirana u Jadranu i raspoređena na zadatke obezbeđenja ([Sicherungsflottillen](https://lexikon-der-wehrmacht.de/Gliederungen/Sicherungsflott/SichFlot-R.htm)). Infoboks je bez brojeva."
   },
   "flak-38": {
+    "models": [
+      "3d/artiljerija/flak-38",
+      "3d/artiljerija/flak-38-2"
+    ],
     "name": "Flak 38",
     "description": "Nemački protivavionski top; upotreba ovog jednocevnog topa na jugoslovenskom ratištu nije potvrđena.",
     "group": "gun",
@@ -1467,7 +1504,7 @@
     "rate": 180,
     "crew": "5",
     "source": "https://en.wikipedia.org/wiki/2_cm_Flak_30,_Flak_38_and_Flakvierling_38",
-    "note": "Partizani su koristili zarobljeni četvorocevni Flakvierling 38 na tenku Stuart; to je drugi model i ne potvrđuje upotrebu ovog jednocevnog topa ([Tank Encyclopedia](https://tanks-encyclopedia.com/light-tank-m3a1-a3-in-yugoslav-service/))."
+    "note": "Partizani su koristili zarobljeni četvorocevni Flakvierling 38 na tenku Stuart; to je drugi model i ne potvrđuje upotrebu ovog jednocevnog topa ([Tank Encyclopedia](https://tanks-encyclopedia.com/light-tank-m3a1-a3-in-yugoslav-service/)). Ni posle pretrage (decembar 2026) nije nađen izvor za jednocevni Flak 38 kod Nemaca ili NDH u Jugoslaviji; JNA je posle rata koristila zaplenjene Flakvierlinge 38 ([Wikipedia](https://en.wikipedia.org/wiki/2_cm_Flak_30,_Flak_38_and_Flakvierling_38)). Visina 1,6 m, širina 1,81 m ([Quartermaster Section](https://www.quartermastersection.com/german/artillery/536/2cmFlak38))."
   },
   "flak-18": {
     "models": [
@@ -1483,6 +1520,9 @@
     "note": "Pregledi borbi navode nemačku 88-mm protivavionsku vatru kod Beograda i u borbi s bugarskim tenkovima kod Pirota; izvori ne utvrđuju da li je konkretno Flak 18 ili Flak 36 ([Beograd](https://plane-encyclopedia.com/ww2/8-8-cm-flak-18-36-37/), [Pirot](https://tanks-encyclopedia.com/88-flak-18-flak-36-and-flak-37/))."
   },
   "pak-38": {
+    "models": [
+      "3d/artiljerija/5-cm-pak-38"
+    ],
     "name": "PaK 38",
     "description": "Nemački protivtenkovski top; partizani su zarobili jedan na poluguseničaru Sd.Kfz. 250 u Jugoslaviji.",
     "group": "gun",
@@ -2786,6 +2826,39 @@
     "armament": "4 × 20 mm Hispano u nosu, 1 × 7,7 mm Vickers K pozadi, 8 raketa RP-3",
     "crew": "2",
     "source": "https://en.wikipedia.org/wiki/Bristol_Beaufighter"
+  },
+  "halifax": {
+    "size": {
+      "length": 21.82,
+      "height": 6.32,
+      "width": 30.12
+    },
+    "sizeSource": "https://pl.wikipedia.org/wiki/Handley_Page_Halifax",
+    "name": "Handley Page Halifax B Mk II Series IA",
+    "description": "Britanski četvoromotorni teški bombarder; 148. eskadrila RAF-a je njime od 1944. iz Brindizija spuštala oružje i opremu partizanima u Jugoslaviji.",
+    "group": "aircraft",
+    "massKg": 17350,
+    "speedKmh": 418,
+    "powerHp": 1480,
+    "engines": 4,
+    "armament": "9 × 7,7 mm: Vickers K u nosu, po četiri Browninga u leđnoj i repnoj kupoli; do 5.900 kg bombi",
+    "crew": "7",
+    "structure": "aircraft",
+    "basis": "B Mk II Series IA, empty weight",
+    "source": "https://pl.wikipedia.org/wiki/Handley_Page_Halifax",
+    "variant": "B Mk II Series IA",
+    "forwardGuns": [
+      {
+        "gun": "vickers",
+        "count": 1,
+        "place": "u nosu, iz ruke",
+        "rounds": 100,
+        "estimated": true
+      }
+    ],
+    "bombLoad": "do 5.900 kg",
+    "armamentSource": "https://en.wikipedia.org/wiki/Handley_Page_Halifax",
+    "note": "Mere, masa praznog aviona, brzina (418 km/h) i snaga motora Merlin 22 iz tabele za B Mk II s.IA poljske Vikipedije, [Handley Page Halifax](https://pl.wikipedia.org/wiki/Handley_Page_Halifax); engleska Vikipedija daje tabelu samo za Mk III. Bombe (13.000 lb) i naoružanje iz engleske Vikipedije. Broj metaka Vickersa K (jedan doboš od 100) je procena."
   },
   "ar-196": {
     "size": {

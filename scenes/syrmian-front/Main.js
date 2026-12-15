@@ -13,7 +13,7 @@ import { inputLayouts } from '/core/io/inputLayouts.js'
 import { isTouchScreen } from '/config.js'
 import TankAI from '/core/gameplay/controllers/TankAI.js'
 import { sideProjection } from '/core/actor/projection.js'
-import { partisanTank, germanTank, m15, stug } from '/core/actor/tankLooks.js'
+import { t34Brigade, panzerIV, m15, stug } from '/core/actor/tankLooks.js'
 import { modelPerformance } from '/core/gameplay/modelPerformance.js'
 import { leftPlayerKeys, rightPlayerKeys } from '/core/io/keys.js'
 import { randomInRange } from '/core/utils.js'
@@ -30,12 +30,12 @@ export const fieldLength = 74.8
  * (owner's decision): the Srem front in autumn 1944, Batina, then the Srem breakthrough in 1945.
  */
 export const battlefieldOrder = ['sremFront1944', 'batina', 'sremFront1945']
-/** The enemy grows stronger from one battlefield to the next, up to the Tiger I (owner's decision). */
-const opponents = { sremFront1944: m15, batina: stug, sremFront1945: germanTank }
+/** The last opponent retains the duel's established strength with the Panzer IV art. */
+const opponents = { sremFront1944: m15, batina: stug, sremFront1945: panzerIV }
 let nextBattlefield = 0
 /**
  * How many seconds the computer takes to lay its gun again between two shots: a player's while, so the stronger
- * German tanks do not win on its quickness alone (TZ-01).
+ * German tanks do not win on its quickness alone.
  */
 const computerFireWait = 2.55
 /** How many times its usual health a tank has here, so a duel lasts a few more hits (owner). */
@@ -77,15 +77,16 @@ export default class TenkiciScene extends Scene2D {
     // its tanks do not break down: the fight is decided by health alone
     const breakdown = { drive: 0, gun: 0 }
     const enemy = opponents[this.battlefield]
-    const leftRadius = tankKinds.partisan.size.length / 2, rightRadius = enemy.kind.size.length / 2
+    const enemyKind = enemy === panzerIV ? tankKinds.german : enemy.kind
+    const leftRadius = tankKinds.partisan.size.length / 2, rightRadius = enemyKind.size.length / 2
     this.tenk = new Tank({ kind: tankKinds.partisan, performance: dueling(modelPerformance.partisanTank), x: randomInRange(leftRadius, fieldLength * .3), clock,
       bounds: { min: leftRadius, max: half - leftRadius }, breakdown })
-    this.tenk2 = new Tank({ kind: enemy.kind, rearAim: enemy.rearAim, performance: dueling(modelPerformance[enemy.id]), x: randomInRange(fieldLength * .7, fieldLength - rightRadius),
+    this.tenk2 = new Tank({ kind: enemyKind, rearAim: enemy.rearAim, performance: dueling(modelPerformance[enemy === panzerIV ? 'tiger-i' : enemy.id]), x: randomInRange(fieldLength * .7, fieldLength - rightRadius),
       yaw: Math.PI, clock, bounds: { min: half + rightRadius, max: fieldLength - rightRadius }, breakdown })
     this.tenk.targets.push(this.tenk2)
     this.tenk2.targets.push(this.tenk)
     const view = (body, art, barrel, facing) => new TankSprite(body, { art, facing, barrel, projection: this.projection })
-    this.tenkView = view(this.tenk, partisanTank.art, partisanTank.barrel)
+    this.tenkView = view(this.tenk, t34Brigade.art, t34Brigade.barrel, t34Brigade.facing)
     this.tenk2View = view(this.tenk2, enemy.art, enemy.barrel, enemy.facing)
     this.add(this.tenk, this.tenkView, this.tenk2, this.tenk2View)
     this.controllers.splice(0, this.controllers.length,

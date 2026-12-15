@@ -34,15 +34,47 @@ test('neretva aiming waits for game updates and its health cannot fall below zer
   const [{ body: soldier }] = scene.sveSvabe
   for (const rovovi of scene.ucestalost.keys()) scene.ucestalost.set(rovovi, 0)
   soldier.setState('aim')
-  scene.update(2)
+  scene.update(soldier.aimTime - .1)
   assert.equal(soldier.state, 'aim')
   assert.equal(scene.energija, 100)
-  scene.update(.51)
+  scene.update(.11)
   assert.equal(soldier.state, 'attack')
   scene.update(soldier.shotInterval)
   assert.ok(scene.energija < 100, 'his round hits the defender')
   scene.health.damage(1000)
   assert.equal(scene.energija, 0)
+})
+
+test('neretva: a German rifleman ducks after two rounds, a gunner after a short burst that harms less', async t => {
+  const { default: Neretva } = await import('/scenes/neretva/Main.js')
+  const scene = new Neretva()
+  scene.init()
+  scene.clear = () => {}
+  t.after(() => scene.end())
+  for (const rovovi of scene.ucestalost.keys()) scene.ucestalost.set(rovovi, 0)
+  const fire = firearm => {
+    const { body } = scene.bliziRovovi.find(({ view }) => view.art.firearm === firearm)
+    const before = scene.energija
+    body.setState('aim')
+    let time = 0
+    for (; body.state !== 'idle' && time < 20; time += 1 / 30) scene.update(1 / 30)
+    return { time, harm: before - scene.energija }
+  }
+  // each draws his muzzle flash as he fires
+  for (const { body, view } of scene.bliziRovovi.slice(0, 2)) {
+    body.setState('aim')
+    scene.update(body.aimTime + .01)
+    view.clip.draw = () => true
+    view.flash = { naturalWidth: 8, naturalHeight: 8 }
+    const ctx = { drawImage: t.mock.fn(), save() {}, restore() {}, beginPath() {}, rect() {}, clip() {} }
+    view.render(ctx)
+    assert.equal(ctx.drawImage.mock.callCount(), 1, view.art.firearm)
+    body.ceaseFire()
+  }
+  const rifle = fire('kar98k')
+  const burst = fire('mp40')
+  assert.ok(rifle.time < 20 && rifle.harm === 10, 'two rifle rounds, then he ducks')
+  assert.ok(burst.time < rifle.time && burst.harm > 0 && burst.harm < rifle.harm, 'a short burst, then he ducks')
 })
 
 test('neretva raises hidden soldiers now and then, the routed Chetniks half as often and only after a calm', async t => {
@@ -141,9 +173,8 @@ test('neretva: the Germans hold the trenches first, the partisans cross the rive
   scene.init()
   scene.clear = () => {}
   t.after(() => scene.end())
-  const { germanTrenchArt, chetnikTrenchArt } = await import('/core/actor/soldiers/frontStandingArt.js')
-  const factionOf = new Map([[germanTrenchArt, 'nemci'], [chetnikTrenchArt, 'cetnici']])
-  const factions = () => new Set(scene.sveSvabe.map(({ view }) => factionOf.get(view.art)))
+  const { chetnikTrenchArt } = await import('/core/actor/soldiers/frontStandingArt.js')
+  const factions = () => new Set(scene.sveSvabe.map(({ view }) => view.art === chetnikTrenchArt ? 'cetnici' : 'nemci'))
   t.mock.method(scene.ui, 'showMessage')
   assert.deepEqual([...factions()], ['nemci'])
   assert.ok(scene.background.image.src.endsWith('/neretva-1943-nemci.webp'))

@@ -1,4 +1,4 @@
-import { partisanTank, germanTank, somuaTank } from '/core/actor/tankLooks.js'
+import { t34Brigade, panzerIV, somuaTank } from '/core/actor/tankLooks.js'
 import { ctx, viewport } from '/core/io/canvas2d.js'
 import Scene2D from '/core/Scene2D.js'
 import { healthBar, powerBar } from '/ui/components.js'
@@ -17,10 +17,10 @@ import { makeAircraft, makeGunCarrier } from '/core/actor/enemies.js'
 import RoadVehicle, { roadVehicleKinds } from '/core/gameplay/bodies/vehicles/RoadVehicle.js'
 import RoadVehicleSprite from '/core/actor/vehicles/RoadVehicleSprite.js'
 import Escort from './Escort.js'
+import ColumnTank from './ColumnTank.js'
 import AntiTankGun from '/core/gameplay/bodies/artillery/AntiTankGun.js'
 import Bunker, { bunker, bunkerKinds } from '/core/gameplay/bodies/artillery/Bunker.js'
 import TankKeys from '/core/gameplay/controllers/TankKeys.js'
-import TankAI from '/core/gameplay/controllers/TankAI.js'
 import EscortPilot from '/core/gameplay/controllers/EscortPilot.js'
 import Touch from '/core/io/Touch.js'
 import { inputLayouts } from '/core/io/inputLayouts.js'
@@ -147,6 +147,11 @@ export default class ToTriesteScene extends Scene2D {
   }
 
   /** The heading over the pictures says who picks now. */
+  /** The tank driven and fired as a player would, by the computer. */
+  columnTank() {
+    return new ColumnTank(this, { bombBurst: bomb.radius })
+  }
+
   askPlayer(heading) {
     const title = document.getElementById('vehicle-title')
     if (title) title.textContent = heading
@@ -165,7 +170,7 @@ export default class ToTriesteScene extends Scene2D {
     this.playerView = this.flying ? this.partisanPlaneView : this.tankView
     if (this.players > 1) this.shareKeyboard()
     else if (this.flying)
-      this.controllers.push(new TankAI(this.tank, { clock: this.session.clock, targets: this.targets }), this.planeKeys())
+      this.controllers.push(this.columnTank(), this.planeKeys())
     else
       this.controllers.push(this.tankKeys(), new EscortPilot(this.partisanPlane, { fighters: this.fighters,
         ground: () => this.hostiles.filter(({ sort }) => sort !== 'plane').map(({ body }) => body), inView: body => this.inView(body) }))
@@ -207,8 +212,8 @@ export default class ToTriesteScene extends Scene2D {
       canFire: () => this.running, breakdown: noBreakdown, rearAim: false, performance: modelPerformance.partisanTank })
     this.tank.y = this.tank.size.height / 2
     this.vehicleCollisions = new VehicleCollisions(this.tank)
-    this.tankView = new TankSprite(this.tank, { art: partisanTank.art, ...this.views, z: layers.player,
-      barrel: partisanTank.barrel, shellLayer: layers.projectile })
+    this.tankView = new TankSprite(this.tank, { art: t34Brigade.art, ...this.views, z: layers.player,
+      barrel: t34Brigade.barrel, facing: t34Brigade.facing, shellLayer: layers.projectile })
   }
 
   /** The player's keys on the tank; on a touch screen a joystick and a fire button drive it, as the keys do. */
@@ -338,7 +343,7 @@ export default class ToTriesteScene extends Scene2D {
         breakdown: noBreakdown, performance })
       view = new TankSprite(body, { ...this.views, z: layers.unit, shellLayer: layers.projectile, facing: -1,
         ...tankKind === 'german'
-          ? { art: germanTank.art, barrel: germanTank.barrel } : { art: somuaTank.art, barrel: somuaTank.barrel } })
+          ? { art: panzerIV.art, barrel: panzerIV.barrel } : { art: somuaTank.art, barrel: somuaTank.barrel } })
     }
     body.canFire = this.mayFire(body)
     body.y = body.size.height / 2

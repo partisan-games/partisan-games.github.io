@@ -1,0 +1,28 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-12-15",
+  "authorization": "User: hoću sneg u prvom planu da se vidi, ne samo iza",
+  "canvas": [
+    1536,
+    1024
+  ],
+  "prompts": "prompts.json",
+  "inputs": "before.json",
+  "generatorOutputs": [
+    {
+      "id": "nemci",
+      "path": "C:\\Users\\d_pavlica\\.codex\\generated_images\\01a279fe-2895-7211-8ce5-41afed0f2fb3\\exec-d24ab207-a889-44bc-8788-88380dfb91a9.png"
+    },
+    {
+      "id": "cetnici",
+      "path": "C:\\Users\\d_pavlica\\.codex\\generated_images\\01a279fe-2895-7211-8ce5-41afed0f2fb3\\exec-6a554c22-c263-465c-978e-9754c6b2defc.png"
+    },
+    {
+      "id": "most",
+      "path": "C:\\Users\\d_pavlica\\.codex\\generated_images\\01a279fe-2895-7211-8ce5-41afed0f2fb3\\exec-8713fff7-3b5a-4a3d-bf6e-f792b14e8c59.png"
+    }
+  ],
+  "preparation": "python -B assets/images/sources/scenery/neretva-snow/foreground/prepare.py",
+  "outputs": "preparation.json",
+  "scope": "Foreground snow on the three active Neretva images; existing distant scenery preserved outside ground masks. No game code changed."
+}

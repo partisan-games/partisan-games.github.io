@@ -89,3 +89,9 @@ Koraci za prvi kadar su `wait:1400`, čitanje `document.querySelector('#catalog-
 Za svih sedam izlaza prema sačuvanim ulazima provereni su identični meševi, pristupnici (uključujući UV), čvorovi, kosturi i animacije, te bajtovi svakog bufferView-a koji nije slika. Sve slike imaju identične dekodirane RGBA piksele; jedina promena kodiranja je lossless WebP Ju 87 B-2. Kod sRGB korekcija alfa ostaje ista. Prihvaćeni crteži i geometrija nisu ponovo generisani.
 
 Statička provera strogih duplikata (uključujući `extras`, bez imena) pokazuje da kod većine ponavljanja materijali pripadaju odvojenim meševima: samo spajanje definicija tada ne smanjuje broj crtanja. Storch ima tri različite definicije kada se sačuvaju `extras.bare`, pa ga ne treba spajati prema nepotpunom potpisu. C-47 ima 31 ponavljanje unutar istih meševa, B-25 jedno: to su kandidati za zasebnu optimizaciju uz očuvanje imenovanih izgleda, a ne dokaz različite boje ili sjaja. U ovom prolazu nije menjana struktura meševa.
+
+## Arhivski modeli pre ponovne upotrebe
+
+Bristol F2B i Sopwith ostaju FBX arhive sa izvornim adresama u svojim readme.txt fajlovima. He 111 ostaje arhivski FBX sa ispravljenim vezama tekstura. Do 217 i stari Ju 87 Stuka ostaju OBJ arhive. Lancaster ostaje GLB arhiva sa ugrađenim WebP mapama i odvojenim pokušajem pixel art mapa. Nijedan od ovih šest modela nema aktivnu registraciju u tekućem katalogu ili scenama.
+
+[prepare-archives.py](prepare-archives.py) čuva i ponavlja uklanjanje izgubljene He 111 veze i pripremu tri Do 217 mape do 512 px. [archives-preparation.json](archives-preparation.json) sadrži otiske i mere. Potvrđene su iste definicije geometrije i materijala He 111 i potpuno isti dekodirani pikseli umanjenih Do 217 mapa. Poreklo ravnih boja Lancastera ostaje dokumentovano ograničenje pre eventualnog ponovnog uključivanja, uz očuvan model.

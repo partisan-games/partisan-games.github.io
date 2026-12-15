@@ -29,8 +29,7 @@ import { gunner } from './Gunner.js'
 import Crew, { memberHealth, models as crewModels, stations } from '/core3d/actor/artillery/Crew.js'
 import GunHit from '/core3d/actor/artillery/GunHit.js'
 import Infantry, { allyFire, exposure } from './Infantry.js'
-import { models as womenModels } from './positions.js'
-import { infantryModels } from '/core3d/actor/derived/ww2/partisanLooks.js'
+import { models as fighterModels } from './positions.js'
 import Tracers from './Tracers.js'
 import SurrenderChoice from './SurrenderChoice.js'
 import ScorchMarks from './ScorchMarks.js'
@@ -74,7 +73,7 @@ export default class CannonScene extends Scene3D {
   }
 
   async init() {
-    await Promise.all([requestModels([...new Set([...cannonModels, ...crewModels, ...infantryModels, ...womenModels, ...defenderModels])], { parallelAnimations: true }), ammoReady])
+    await Promise.all([requestModels([...new Set([...cannonModels, ...crewModels, ...fighterModels, ...defenderModels])], { parallelAnimations: true }), ammoReady])
     // the keyboard also tracks a held pointer, which charges the shot on touch screens too; the fire button there
     // stands for Space, held to charge and let go to fire
     // it faces the fort, down -z

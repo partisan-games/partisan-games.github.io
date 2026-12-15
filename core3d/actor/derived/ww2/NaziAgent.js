@@ -2,7 +2,6 @@ import { luger } from '/core3d/actor/weaponModels.js'
 import { civilianSuit } from '/core/actor/uniforms.js'
 import armedWith from '/core3d/actor/characters/armedWith.js'
 import { modelsOf } from '/core3d/actor/characters/withClips.js'
-import wearPartyArmband from '/core3d/actor/derived/ww2/partyArmband.js'
 
 // he strolls with his pistol down, and raises it to pursue
 const animDict = {
@@ -16,8 +15,7 @@ const animDict = {
 const meshModel = { file: 'nazi-agent/model.fbx', prefix: 'character/soldier/', animDict, angle: Math.PI + .3, size: 1.8 }
 
 /** How it looks, sounds and acts, for a character made of a body and its model. */
-export const description = armedWith({ uniform: civilianSuit, model: meshModel, animDict, attackSound: 'rifle.mp3',
-  dress: wearPartyArmband }, luger)
+export const description = armedWith({ uniform: civilianSuit, model: meshModel, animDict, attackSound: 'rifle.mp3' }, luger)
 
 /** What to load; a game awaits requestModels(models) before it creates one of these. */
 export const models = modelsOf([description])

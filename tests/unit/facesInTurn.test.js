@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import facesInTurn from '/core3d/actor/characters/facesInTurn.js'
+import { createPageElements } from './helpers/dom.js'
 
 test('men of one model wear all its faces before one comes again, each model counted apart, others as they are', () => {
   const rifleman = { name: 'rifleman' }, gunner = { name: 'gunner' }, officer = { name: 'officer' }
@@ -12,17 +13,11 @@ test('men of one model wear all its faces before one comes again, each model cou
   assert.equal(rifleman.dress, undefined, 'the description itself stays undressed')
 })
 
-test('the SS rifleman has four faces and the SS gunner three in the games, the first of each as he looks by default', async() => {
-  const { default: rifleman, ssRiflemanDresses } = await import('/core3d/actor/derived/ww2/ssRiflemanLook.js')
-  const { default: gunner, ssGunnerDresses } = await import('/core3d/actor/derived/ww2/ssGunnerLook.js')
-  for (const [own, dresses, count] of [[rifleman, ssRiflemanDresses, 4], [gunner, ssGunnerDresses, 3]]) {
-    assert.equal(new Set(dresses).size, count)
-    assert.equal(dresses[0], own)
-  }
-})
-
-test('the German rifleman has two faces in the games, his own with hair first', async() => {
-  const { dress, dressesOfRiflemen } = await import('/core3d/actor/derived/ww2/GermanSoldier.js')
-  assert.equal(new Set(dressesOfRiflemen).size, 2)
-  assert.equal(dressesOfRiflemen[0], dress)
+test('the camp\'s guards of one model come in each of its faces of the look book', async() => {
+  createPageElements()
+  const { guardFaces, soldiers } = await import('/scenes/crveni-krst/Main.js')
+  const faced = guardFaces()
+  const [gunner, ssRifleman, , rifleman] = soldiers
+  for (const guard of [gunner, ssRifleman, rifleman])
+    assert.notEqual(faced(guard).dress, faced(guard).dress, `${guard.model.file} changes his face`)
 })

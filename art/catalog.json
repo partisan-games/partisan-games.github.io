@@ -3079,6 +3079,13 @@
        "folders": []
       },
       {
+       "name": "bristol-blenheim-iv",
+       "files": [
+        ["model.glb",0.2]
+       ],
+       "folders": []
+      },
+      {
        "name": "consolidated-b-24-liberator",
        "files": [
         ["model.glb",0.1],
@@ -3118,9 +3125,17 @@
       {
        "name": "douglas-c-47",
        "files": [
-        ["model.glb",0.3]
+        ["model.glb",0.2]
        ],
-       "folders": []
+       "folders": [
+        {
+         "name": "art-source",
+         "files": [
+          ["materials-merge-before.glb",0.3]
+         ],
+         "folders": []
+        }
+       ]
       },
       {
        "name": "fiat-g-50",
@@ -3173,6 +3188,13 @@
        "folders": []
       },
       {
+       "name": "handley-page-halifax",
+       "files": [
+        ["model.glb",0.4]
+       ],
+       "folders": []
+      },
+      {
        "name": "hawker-hurricane",
        "files": [
         ["model.glb",0.3]
@@ -3184,7 +3206,15 @@
        "files": [
         ["model.fbx",0.1]
        ],
-       "folders": []
+       "folders": [
+        {
+         "name": "art-source",
+         "files": [
+          ["texture-links-before.fbx",0.1]
+         ],
+         "folders": []
+        }
+       ]
       },
       {
        "name": "heinkel-he-111-b",
@@ -3409,7 +3439,15 @@
        "files": [
         ["model.glb",0.2]
        ],
-       "folders": []
+       "folders": [
+        {
+         "name": "art-source",
+         "files": [
+          ["materials-merge-before.glb",0.2]
+         ],
+         "folders": []
+        }
+       ]
       },
       {
        "name": "north-american-b-25-mitchell-lowpoly",
@@ -5044,8 +5082,8 @@
         {
          "name": "sdkfz-222",
          "files": [
-          ["german-dunkelgrau.glb",0.5],
-          ["model.glb",0.4]
+          ["german-dunkelgrau.glb",0.3],
+          ["model.glb",0.2]
          ],
          "folders": [
           {
@@ -5355,13 +5393,13 @@
         {
          "name": "br50",
          "files": [
-          ["model.glb",0.1]
+          ["model.glb",0.2]
          ],
          "folders": [
           {
            "name": "art-source",
            "files": [
-            ["model.glb",0.1]
+            ["model.glb",0.2]
            ],
            "folders": []
           }
@@ -5668,6 +5706,20 @@
          "folders": []
         },
         {
+         "name": "flak-38",
+         "files": [
+          ["model.glb",0.2]
+         ],
+         "folders": []
+        },
+        {
+         "name": "flak-38-2",
+         "files": [
+          ["model.glb",0.2]
+         ],
+         "folders": []
+        },
+        {
          "name": "flak-88",
          "files": [
           ["model.glb",0.0]
@@ -5728,6 +5780,13 @@
          "name": "maxim-1910",
          "files": [
           ["model.glb",0.1]
+         ],
+         "folders": []
+        },
+        {
+         "name": "pak-38",
+         "files": [
+          ["model.glb",0.5]
          ],
          "folders": []
         },
@@ -5841,13 +5900,6 @@
       },
       {
        "name": "stick-grenade",
-       "files": [
-        ["model.glb",0.0]
-       ],
-       "folders": []
-      },
-      {
-       "name": "stick-grenade-pbr",
        "files": [
         ["model.glb",0.0]
        ],

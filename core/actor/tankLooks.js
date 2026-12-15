@@ -22,8 +22,8 @@ export const somuaTank = {
 
 /** Historical profiles use their own barrel, track loop, turret layers and final wreck frame. */
 function profile(id, name, rearAim = true) {
-  const { kind, frame } = profiles[id]
-  return { id, name, kind, rearAim, facing: -1, barrel: { src: folder + id + '-barrel.webp', facing: -1 },
+  const { kind, frame, barrelBehind = false } = profiles[id]
+  return { id, name, kind, rearAim, facing: -1, barrel: { src: folder + id + '-barrel.webp', facing: -1, behind: barrelBehind },
     art: { src: folder + id + '-layers.webp', damageSrc: folder + id + '-armor-hits.webp',
       frame, columns: 4, clips: vehicleArt.germanTank.clips, wreckRow: 6, gutter: 4 } }
 }
@@ -31,3 +31,5 @@ function profile(id, name, rearAim = true) {
 export const m15 = profile('m15-42', 'M15/42')
 export const stug = profile('stug-iii', 'StuG III', false)
 export const hotchkiss = profile('hotchkiss', 'Hotchkiss')
+export const t34Brigade = profile('t34-85-brigade', 'T-34-85 · 2. tenkovska brigada')
+export const panzerIV = profile('panzer-iv', 'Panzer IV Ausf. H')

@@ -23,6 +23,7 @@ td:first-child { white-space: nowrap; }
 .clip { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; max-width: 32em; cursor: pointer; }
 .clip.open { display: block; -webkit-line-clamp: none; }
 .model { display: block; font-size: 13px; }
+.thumbnail { display: block; width: 80px; height: 60px; margin-bottom: 4px; object-fit: contain; }
 .images span { display: inline-block; margin: 0 6px 6px 0; white-space: nowrap; text-decoration: none; }
 .images img { vertical-align: top; }
 .images b { margin-right: 3px; font-size: 13px; }

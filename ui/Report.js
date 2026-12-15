@@ -50,6 +50,11 @@ const css = /* css */`
 
   /* on a phone lying sideways the report gives way and scrolls, so the button under it stays on the screen */
   @media (max-height: 500px) {
+    /* there the screen's height no longer bounds the window, and its labels and choices need the width */
+    .central-screen:has(> .report) {
+      width: var(--window-max-width);
+    }
+
     .report {
       min-height: 0;
       aspect-ratio: auto;

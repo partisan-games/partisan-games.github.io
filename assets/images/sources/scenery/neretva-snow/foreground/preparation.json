@@ -1,0 +1,86 @@
+{
+  "nemci": {
+    "baselineSha256": "36f7abeb9d224dd45fe68d0513ccd170b2760647aa2ef7fe31d13a075d99329f",
+    "generatedSha256": "0f6262ad9c5346206be8d0cc18b2f7d77b8d26e7b5b5957d41c04722ba2d22b5",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "snowGrid": [
+      2,
+      2
+    ],
+    "addedSnowPaletteMax": 16,
+    "selectedSnowPixels": 568892,
+    "selectedPercent": 36.1692,
+    "protectedPixelsIdenticalInPng": true,
+    "outputs": {
+      "png": {
+        "path": "assets/images/background/neretva-1943-nemci.png",
+        "sha256": "52589240bf29ca349af80c2ad2c5573510426bf29c1a62be37fc2b43b7e81d4e",
+        "bytes": 1782601
+      },
+      "webp": {
+        "path": "assets/images/background/neretva-1943-nemci.webp",
+        "sha256": "ba1c5d8ff0a243e3621763aa941d5974b2b3a49c2759eaf3958895692dfb9c63",
+        "bytes": 325608
+      }
+    }
+  },
+  "cetnici": {
+    "baselineSha256": "a4a0c2163348c1ad8757259a674eafdc1e4e8a8b573eaf1854909151e59aebb0",
+    "generatedSha256": "09b5beda7f479934f05c3c341ac5a0f9c0c183b578e8bad96a86f6f05fa53c94",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "snowGrid": [
+      2,
+      2
+    ],
+    "addedSnowPaletteMax": 16,
+    "selectedSnowPixels": 645860,
+    "selectedPercent": 41.0627,
+    "protectedPixelsIdenticalInPng": true,
+    "outputs": {
+      "png": {
+        "path": "assets/images/background/neretva-1943-cetnici.png",
+        "sha256": "05684ead1c4ad4ee93901bb8b7f52da9c74949b35e16806e8242d0e2199a4108",
+        "bytes": 1832965
+      },
+      "webp": {
+        "path": "assets/images/background/neretva-1943-cetnici.webp",
+        "sha256": "f3f3a0c46767c6f8d7d68084206051bf2bd6cde084f37c258684aba30533d25c",
+        "bytes": 378036
+      }
+    }
+  },
+  "most": {
+    "baselineSha256": "dae8c49461f6e60da61ebfac275a830570ba11d94cfde9d40ac7122146b4e95e",
+    "generatedSha256": "bc924cff9e8e16f69082078895e0f114d7c95eb7fdfafb37d701abbd53ba1903",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "snowGrid": [
+      2,
+      2
+    ],
+    "addedSnowPaletteMax": 16,
+    "selectedSnowPixels": 151616,
+    "selectedPercent": 9.6395,
+    "protectedPixelsIdenticalInPng": true,
+    "outputs": {
+      "png": {
+        "path": "assets/images/background/neretva-late-winter-1943-pixel.png",
+        "sha256": "adf27f6657d218acc1119a1c9d3a47625e8f548f3ddede1464d54b3acf9673d6",
+        "bytes": 2408265
+      },
+      "webp": {
+        "path": "assets/images/background/neretva-late-winter-1943-pixel.webp",
+        "sha256": "1a9bfd473912279898e99a8e6a9091caea1bac7262c362b122277ddd0eebbbc6",
+        "bytes": 390554
+      }
+    }
+  }
+}

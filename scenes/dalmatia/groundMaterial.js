@@ -23,6 +23,7 @@ export default function groundMaterial() {
     return texture
   })
   const material = new MeshLambertMaterial({ vertexColors: true })
+  material.userData.stoneMap = stone
   material.onBeforeCompile = shader => {
     shader.uniforms.karstStone = { value: stone }
     shader.uniforms.karstGrass = { value: grass }
@@ -38,16 +39,17 @@ export default function groundMaterial() {
       varying float vGrassCover;
       ${shader.fragmentShader}`.replace('#include <map_fragment>', `#include <map_fragment>
       vec2 broadUV = mat2(.8, -.6, .6, .8) * vKarstXZ / 13.0;
-      vec3 stone = mix(texture2D(karstStone, vKarstXZ / 3.5).rgb,
-        texture2D(karstStone, broadUV).rgb, .35);
-      stone = mix(vec3(.73, .74, .70), stone, .42);
+      vec3 fineStone = texture2D(karstStone, vKarstXZ / 3.5).rgb;
+      vec3 broadStone = texture2D(karstStone, broadUV).rgb;
+      vec3 stone = mix(fineStone, broadStone, .28);
+      stone = mix(vec3(.73, .74, .70), stone, .46);
       vec3 grass = mix(texture2D(karstGrass, vKarstXZ / 3.0).rgb,
         texture2D(karstGrass, broadUV).rgb, .35);
       float grey = dot(grass, vec3(.2126, .7152, .0722));
       grass = mix(vec3(grey), grass, .65) * vec3(.88, .96, .76);
       diffuseColor.rgb *= mix(stone, grass, clamp(vGrassCover, 0.0, 1.0));`)
   }
-  material.customProgramCacheKey = () => 'dalmatia-karst-grass'
+  material.customProgramCacheKey = () => 'dalmatia-karst-rock-planes'
   material.addEventListener('dispose', () => {
     stone.dispose()
     grass.dispose()

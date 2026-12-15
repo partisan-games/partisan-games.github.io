@@ -1,5 +1,22 @@
 // Measurements of the art, kept by hand.
 export default {
+  't34-85-brigade': {
+    barrelBehind: true,
+    frame: { width: 241, height: 103 },
+    kind: {
+      size: { length: 6.1, height: 2.607, width: 3 },
+      turretAxis: 0.544,
+      barrel: { ahead: 1.481, above: 0.570, length: 2.911 }
+    }
+  },
+  'panzer-iv': {
+    frame: { width: 233, height: 96 },
+    kind: {
+      size: { length: 5.89, height: 2.427, width: 2.88 },
+      turretAxis: -0.442,
+      barrel: { ahead: 0.872, above: 0.518, length: 2.225 }
+    }
+  },
   'm15-42': {
     'frame': {
       'width': 202,

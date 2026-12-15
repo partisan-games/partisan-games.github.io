@@ -15,7 +15,7 @@ const startScreen = ({ container }) => {
   return /* html */`
     <div class="central-screen flex-column ${container}" id="start-screen">
         <h2>Choose your aircraft</h2>
-        <div class="game-screen-select aircraft-select two-by-two-select">
+        <div class="game-screen-select aircraft-select filled-two-by-two-select">
             ${options}
         </div>
     </div>

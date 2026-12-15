@@ -1,0 +1,102 @@
+{
+  "before": {
+    "geometryHash": "676e68947199d0eb1394359fc659de6ae1ff4539ec8d240d988dbc955fa84adb",
+    "existingGeometryHash": "676e68947199d0eb1394359fc659de6ae1ff4539ec8d240d988dbc955fa84adb",
+    "rockInstances": 0,
+    "totalTriangles": 464643,
+    "meshCount": 1352,
+    "records": [
+      {
+        "name": "start",
+        "calls": 48,
+        "triangles": 74823
+      },
+      {
+        "name": "quarter",
+        "calls": 52,
+        "triangles": 65936
+      },
+      {
+        "name": "middle",
+        "calls": 72,
+        "triangles": 72664
+      },
+      {
+        "name": "late",
+        "calls": 53,
+        "triangles": 63971
+      },
+      {
+        "name": "staff",
+        "calls": 23,
+        "triangles": 35190
+      }
+    ],
+    "errors": []
+  },
+  "after": {
+    "geometryHash": "5e1f07d716cbc94d0cb085d800b49ae4e181c30cda5190484b67dad65e76d194",
+    "existingGeometryHash": "676e68947199d0eb1394359fc659de6ae1ff4539ec8d240d988dbc955fa84adb",
+    "rockInstances": 498,
+    "totalTriangles": 474603,
+    "meshCount": 1377,
+    "records": [
+      {
+        "name": "start",
+        "calls": 52,
+        "triangles": 76183
+      },
+      {
+        "name": "quarter",
+        "calls": 55,
+        "triangles": 67496
+      },
+      {
+        "name": "middle",
+        "calls": 77,
+        "triangles": 74364
+      },
+      {
+        "name": "late",
+        "calls": 57,
+        "triangles": 65711
+      },
+      {
+        "name": "staff",
+        "calls": 24,
+        "triangles": 35830
+      }
+    ],
+    "errors": []
+  },
+  "existingGeometryUnchanged": true,
+  "trianglesPerNewRock": 20,
+  "extraTrianglesWholeScene": 9960,
+  "perView": [
+    {
+      "name": "start",
+      "extraTriangles": 1360,
+      "extraCalls": 4
+    },
+    {
+      "name": "quarter",
+      "extraTriangles": 1560,
+      "extraCalls": 3
+    },
+    {
+      "name": "middle",
+      "extraTriangles": 1700,
+      "extraCalls": 5
+    },
+    {
+      "name": "late",
+      "extraTriangles": 1740,
+      "extraCalls": 4
+    },
+    {
+      "name": "staff",
+      "extraTriangles": 640,
+      "extraCalls": 1
+    }
+  ]
+}

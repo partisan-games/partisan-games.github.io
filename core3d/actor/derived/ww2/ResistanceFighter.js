@@ -41,4 +41,4 @@ export const workerCapPixelArt = 'resistance-fighter/worker-cap-star/pixel-art.w
 export const looks = [{ id: 'plava', name: 'Pixel plava', dress: pixelDress({ ...workerPixelMaps, [cap]: workerCapPixelArt }) }]
 
 export const description = { firearm: 'mauserM24', model: meshModel, animDict, twoHandedWeapon: rifle, attackSound: 'rifle.mp3',
-  raise: .05, clipRaise: { crouch: 0, crouchAttack: .02, dead: .015 }, dress: looks[0].dress }
+  raise: .05, clipRaise: { crouch: 0, crouchAttack: .02, dead: .015 } }

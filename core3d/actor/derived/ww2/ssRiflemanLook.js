@@ -1,5 +1,4 @@
 import soldierDress from '/core3d/actor/characters/soldierDress.js'
-import { prinzEugen } from './ssUnits.js'
 
 const coat = ['3753F2C0', [2]]
 
@@ -72,16 +71,6 @@ const pixelDressOf = soldierDress({
  * cut to half and painted in a few colours (scripts/pixel-pictures.py), and any of his faces in it.
  */
 export const dressSSRiflemanPixelOf = ({ unit, face } = {}) => pixelDressOf({ unit, face: pixelFaces.get(face) ?? face })
-
-/**
- * His figure in it with the badges of Prinz Eugen: what he looks like in the games and the catalog unless a level or a
- * look of the catalog dresses him otherwise; his pixel art is his default (owner, 2026-12-10).
- */
-export default dressSSRiflemanPixelOf({ unit: prinzEugen })
-
-/** His dress of the games with each of his faces, his own first, for a level to give in turn. */
-export const ssRiflemanDresses = [undefined, ...Object.values(ssRiflemanFaces)]
-  .map(face => dressSSRiflemanPixelOf({ unit: prinzEugen, face }))
 
 /**
  * The SS rifleman's figure in the same greatcoat and his helmet's cover in the SS plane tree pattern, Platanen, as the

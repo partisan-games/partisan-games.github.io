@@ -81,9 +81,6 @@ test('after a refused surrender only the death of the last defender ends combat'
 
 test('Battle for Jablanica initializes its actual model and puts the camera close to the barrel', async t => {
   const game = await level(t)
-  const partisan = game.infantry.fighters[0].figure.getObjectByProperty('isSkinnedMesh', true)
-  const uniform = partisan.material.find(({ name }) => name === '_1___Default')
-  assert.ok(uniform.uniforms.sutjeskaTrousers.value.isTexture)
   const introPosition = game.camera.position.clone()
   const introDirection = game.camera.getWorldDirection(new THREE.Vector3())
   play(game, 1)

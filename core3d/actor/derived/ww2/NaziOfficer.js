@@ -33,8 +33,7 @@ export const looks = [
 ]
 
 /** The officer as a body, before his pistol. */
-const officer = { uniform: looks[0].uniform, model: meshModel, animDict, attackSound: 'rifle.mp3', body: { speed: 1.9 },
-  dress: looks[0].dressOf() }
+const officer = { uniform: looks[0].uniform, model: meshModel, animDict, attackSound: 'rifle.mp3', body: { speed: 1.9 } }
 
 /** How it looks, sounds and acts, for a character made of a body and its model. */
 export const description = armedWith(officer, luger)

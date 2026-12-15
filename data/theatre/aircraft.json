@@ -68,10 +68,12 @@
     {
       "name": "Bristol Blenheim",
       "country": "Britanija",
-      "armies": ["Kraljevina", "NDH"],
-      "variants": "I",
-      "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [Vazduhoplovstvo u strategiji NOR, str. 91](https://znaci.org/00003/741.pdf)",
-      "whereWhen": "Sedam u NDH"
+      "armies": ["Kraljevina", "NDH", "Britanci"],
+      "variants": "I, IV",
+      "sources": "[Kraljevina](https://en.wikipedia.org/wiki/Royal_Yugoslav_Air_Force), [NDH](https://en.wikipedia.org/wiki/Air_Force_of_the_Independent_State_of_Croatia), [Vazduhoplovstvo u strategiji NOR, str. 91](https://znaci.org/00003/741.pdf), [Blenheim](https://en.wikipedia.org/wiki/Bristol_Blenheim), [RAF 1939–1945, gl. X](https://ibiblio.org/hyperwar/UN/UK/UK-RAF-I/UK-RAF-I-10.html), [84. eskadrila](https://www.historyofwar.org/air/units/RAF/84_wwII.html)",
+      "whereWhen": "Sedam u NDH; I u Aprilskom ratu, a licencna proizvodnja IV počela je pred njega; britanski IV iz Grčke nad Bitoljem, 10. i 13. 4. 1941",
+      "models": ["3d/avioni/bristol-blenheim-iv"],
+      "statistics": ["blenheim-iv"]
     },
     {
       "name": "Fiat BR.20 Cicogna",
@@ -249,7 +251,9 @@
       "country": "Britanija",
       "armies": ["Britanci"],
       "whereWhen": "Uništen na zemlji kod Grabovnice, 31. 12. 1944; 148. eskadrila BAF, snabdevanje iz Brindizija od juna 1944",
-      "sources": "[vazdušni rat](https://en.wikipedia.org/wiki/Air_warfare_in_Yugoslavia_(1941%E2%80%931945)), [Pejčić, str. 270–271](https://znaci.org/00001/115_10.pdf)"
+      "sources": "[vazdušni rat](https://en.wikipedia.org/wiki/Air_warfare_in_Yugoslavia_(1941%E2%80%931945)), [Pejčić, str. 270–271](https://znaci.org/00001/115_10.pdf), [148. eskadrila](https://en.wikipedia.org/wiki/No._148_Squadron_RAF)",
+      "models": ["3d/avioni/handley-page-halifax"],
+      "statistics": ["halifax"]
     },
     {
       "name": "Heinkel He 70 Blitz",

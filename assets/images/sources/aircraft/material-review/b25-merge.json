@@ -1,0 +1,59 @@
+{
+  "input": {
+    "file": "assets/models/aircraft/north-american-b-25-mitchell/art-source/materials-merge-before.glb",
+    "bytes": 171120,
+    "sha256": "dd4d856f69c57c108a01a078fede021db43136437564785532e857435ec4b141"
+  },
+  "output": {
+    "file": "assets/models/aircraft/north-american-b-25-mitchell/model.glb",
+    "bytes": 170844,
+    "sha256": "081d466377ddd8a8f83558e59fbe7c4490e6260a16e43facf17a5dc9e6e761ec"
+  },
+  "comparison": {
+    "triangles": 12254,
+    "maxPosition": 4.191696643829346e-05,
+    "maxUV": 7.68899917602539e-06,
+    "maxNormal": 0,
+    "nodes": "identical",
+    "materialNames": "identical",
+    "images": "identical bytes"
+  },
+  "renderer": [
+    {
+      "version": "before",
+      "calls": 31,
+      "triangles": 11924,
+      "scale": [
+        0.5847028787984587,
+        0.5847028988111018,
+        0.5847028787984587
+      ],
+      "materials": [
+        "Line03-FACES",
+        "Line04-FACES"
+      ]
+    },
+    {
+      "version": "candidate",
+      "calls": 30,
+      "triangles": 11924,
+      "scale": [
+        0.5847028787984587,
+        0.5847028988111018,
+        0.5847028787984587
+      ],
+      "materials": [
+        "Line03-FACES"
+      ]
+    }
+  ],
+  "materials": {
+    "before": 16,
+    "after": 16
+  },
+  "primitives": {
+    "before": 24,
+    "after": 23
+  },
+  "recipe": "node assets/images/sources/aircraft/material-review/merge-b25.mjs NEW_OUTPUT.glb"
+}

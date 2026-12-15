@@ -13,7 +13,8 @@ const flashSize = .65
 /**
  * How a soldier seen from the front looks and sounds, from his atlas `art` of standard clips (`idle`, `walkLeft`,
  * `walkRight`, `attack`, `hit`, `dead`), the same in every game of that view: at ease, walking across as far as he
- * goes, firing with a flash at his muzzle and his `art.sound`, once a shot or, `art.soundLoops`, all the burst long,
+ * goes, firing with a flash at his muzzle and his `art.sound`, once each `art.shotsPerSound` shots (one by default) or,
+ * `art.soundLoops`, all the burst long,
  * hit, and fallen. A gun that fires in bursts shows them `art.burst` seconds of each shot (`burst` changes it). He is
  * drawn as tall as his body, or at `scale` of his picture where a game draws its rows smaller; in a trench
  * (`inTrench`) the upper part of the figure rises behind the separate scenery to fire and sinks into it when he falls.
@@ -60,7 +61,8 @@ export default class FrontSoldierSprite extends BodySprite {
     this.previousX = body.x
     const shot = body.alive && body.shotsFired > this.shotsSeen
     if (this.art.soundLoops) this.shotSound.setPlaying(body.alive && body.state === 'attack')
-    else if (shot) this.shotSound.play()
+    // a burst's recording holds several reports
+    else if (shot && (body.shotsFired - 1) % (this.art.shotsPerSound ?? 1) === 0) this.shotSound.play()
     this.shotTime = shot ? 0 : this.shotTime + dt
     this.hitTime = body.dead ? Infinity : body.hitsTaken > this.hitsSeen ? 0 : this.hitTime + dt
     this.shotsSeen = body.shotsFired
@@ -102,7 +104,8 @@ export default class FrontSoldierSprite extends BodySprite {
     const drawn = this.inTrench ? this.renderInTrench(ctx, name, time)
       : this.clip.draw(ctx, { name, time, x: this.x, y: this.y + this.height / 2, scaleX: scale })
     const flashTime = art.burstShotInterval ? time % art.burstShotInterval : this.shotTime
-    if (!drawn || name !== 'attack' || flashTime >= flashShown || !this.flash.naturalWidth) return
+    // aiming shows the first frame of firing, without a flash
+    if (!drawn || body.state !== 'attack' || name !== 'attack' || flashTime >= flashShown || !this.flash.naturalWidth) return
     const { anchor, attackMuzzles, muzzle: level } = art
     const muzzle = attackMuzzles ? attackMuzzles[this.clip.sample(name, time).frame] : level
     const feet = this.inTrench ? this.y - art.cover.height / 2 * scale + (anchor.y - art.cover.top) * scale

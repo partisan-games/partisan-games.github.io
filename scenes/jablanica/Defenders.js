@@ -1,16 +1,23 @@
 import * as THREE from 'three'
 import { Ammo, createRigidBody } from '/core3d/physics/index.js'
-import { italianLooks } from '/core3d/actor/derived/ww2/italianLooks.js'
+import { figureOf } from '/core3d/actor/looks/lookBook.js'
 import makeInfantryFighter from '/core3d/actor/characters/InfantryFighter.js'
 import Gunner from './Gunner.js'
 import { bankHeight } from './Canyon.js'
 import { clearFortPath } from './fortPath.js'
 
+/** An Italian soldier of the look book, of his `face`, the `kit` he carries, his `branch` and his `weapon`, by their names. */
+const italian = (face, kit, branch, weapon) => figureOf('italian', 'grigioverde', { face, kit, branch, weapon })
 const infantry = [
-  [-3.95, -2.45, italianLooks.rifle], [-.9, -3.1, italianLooks.rifleBag], [.65, -4.15, italianLooks.mp40],
-  [2.5, -2, italianLooks.riflePouches], [4.15, -3.1, italianLooks.mp40Bag], [2.6, -4.15, italianLooks.rifleRoll],
+  [-3.95, -2.45, italian('lik-1', 'torbice', 'pesadija', 'kar98k')], [-.9, -3.1, italian('lik-3', 'torba', 'pesadija', 'kar98k')],
+  [.65, -4.15, italian('lik-5', 'torbice', 'pesadija', 'mab-38')], [2.5, -2, italian('lik-2', 'torbice', 'pesadija', 'kar98k')],
+  [4.15, -3.1, italian('lik-6', 'torba', 'pesadija', 'mab-38')], [2.6, -4.15, italian('lik-4', 'cebe', 'pesadija', 'kar98k')],
 ]
-export const defenderModels = [...new Set(Object.values(italianLooks).flatMap(look => [look.model, look.weapon.model]))]
+const gunners = [italian('lik-7', 'torbice', 'mitraljeski-bataljon', 'breda-30'),
+  italian('lik-9', 'torbice', 'mitraljeski-bataljon', 'breda-30'), italian('lik-8', 'cebe', 'mitraljeski-bataljon', 'breda-30'),
+  italian('lik-10', 'torba', 'mitraljeski-bataljon', 'breda-30')]
+export const defenderModels = [...new Set([...infantry.map(([, , look]) => look), ...gunners]
+  .flatMap(look => [look.model, look.weapon.model]))]
 const up = new THREE.Vector3(0, 1, 0)
 const surrenderSpeed = 1.45
 /** How likely a shell bursting near a defender brings him down; a third live through it, so the fight lasts longer (owner). */
@@ -74,7 +81,6 @@ export default class Defenders {
       member.collider = hitBody(physics, segments[0][0], segments)
       this.contacts.set(Ammo.getPointer(member.collider.userData.body), member)
     }
-    const gunners = [italianLooks.mg, italianLooks.mgPouches, italianLooks.mgRoll, italianLooks.mgBag]
     slits.forEach((slit, index) => add(slit.position.clone(), gunners[index % gunners.length], slit))
     for (const [x, dz, look] of infantry) {
       const z = front + dz

@@ -69,7 +69,7 @@
   { "country": "GER", "type": "Plamenobacač", "name": "Flammenwerfer 42", "caliber": "/", "rounds": "/" },
   { "country": "GER", "type": "Plamenobacač", "name": "Flammenwerfer 35", "caliber": "/", "rounds": "/", "models": ["3d/oruzje/bacac-plamena"], "statistics": "flammenwerfer35" },
   { "country": "GER", "type": "Ručna granata", "name": "Eihandgranate 39", "caliber": "/", "rounds": "/" },
-  { "country": "GER", "type": "Ručna granata", "name": "Stielhandgranate 24", "caliber": "/", "rounds": "/", "models": ["3d/oruzje/bomba-s-drskom", "3d/oruzje/bomba-s-drskom-pbr"] },
+  { "country": "GER", "type": "Ručna granata", "name": "Stielhandgranate 24", "caliber": "/", "rounds": "/", "models": ["3d/oruzje/bomba-s-drskom"] },
   { "country": "GER", "type": "Ručna granata", "name": "Stielhandgranate 43", "caliber": "/", "rounds": "/" },
   { "country": "GRE", "type": "Puškomitraljez", "name": "Hotchkiss M1926", "caliber": "6,5x55", "rounds": "24" },
   { "country": "HUN", "type": "Pištolj", "name": "FEG 37M", "caliber": ".32 ACP", "rounds": "7" },

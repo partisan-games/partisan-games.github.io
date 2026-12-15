@@ -5,3 +5,5 @@
 Ima 1752 trougla, materijala 12, slika 14; fajl 0,19 MB. U katalogu je zasebna stavka „Sherman M4 lowpoly” iz [bazena](../../../../data/ww2Vehicles.json), a nije u nivoima. Autor [SidewalkNZ](https://sketchfab.com/SidewalkNZ), [izvorna stranica](https://sketchfab.com/3d-models/m4-sherman-4897446cf9b04ca09514357c845e91a2).
 
 Skrivene strane i naličja [model.glb](model.glb) skinuti su [glb-without-backfaces.py](../../../../scripts/glb-without-backfaces.py) i [glb-without-hidden.py](../../../../scripts/glb-without-hidden.py), sa 1.768 na 1.707 trouglova; delovi koji se pomeraju ostali su celi, a snimci iz osam uglova su isti.
+
+Proverom tekućeg GLB-a sve ugrađene slike imaju čitaoca preko materijala i tekstura. Čišćenje nekorišćenih slika zato nije potrebno. [Pregled materijala](../../../images/sources/vehicles/material-review/README.md).

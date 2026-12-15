@@ -1,5 +1,5 @@
 /**
- * The difficulty bot ([plan](../docs/PLAN.md#tz-01)): plays a level `runs` times through the game's own logic, without
+ * The difficulty bot ([IGRE](../docs/IGRE.md#sastav-igara)): plays a level `runs` times through the game's own logic, without
  * a browser, each run with its own seed for Math.random, and prints how often and how fast it is won and at what cost.
  * A level is a module of `scripts/bot/` that exports its `tactics` and `play({ tactic })`.
  *

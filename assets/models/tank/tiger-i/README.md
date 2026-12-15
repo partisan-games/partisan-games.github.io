@@ -9,3 +9,7 @@ Izbor među tri preuzeta kandidata: 3D Tiger I ranije nije postojao u projektu; 
 Pregledač nije pokretan; ovo je izbor rezerve, bez promene nivoa.
 
 U katalogu je kao vozilo iz [bazena](../../../../data/ww2Vehicles.json), a nije u nivoima.
+
+## Priprema materijala vozila
+
+Spoljašnja mapa a80e4e1c-82ed-4e8f-9efc-2c3f907dbb71.webp ima 512 × 512 umesto 1024 × 1024, uz 80.822 umesto 289.662 bajta. Koristi postojeće q90 WebP kodiranje fotografskih mapa. Isti FBX i njegovi materijali čitaju istu putanju. Pregledan je završni prikaz u katalogu. [Ulazi, ponovljivi postupak i merenja](../../../images/sources/vehicles/material-review/README.md).

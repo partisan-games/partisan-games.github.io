@@ -15,3 +15,7 @@ Oznake su [dodaci](../../../../../data/markings.json), tačno one koje je slika 
 Bokovi guma i felne Dunkelgrau izgleda imaju asimetrične tragove prašine, kratke reljefne crtice, zavrtnje i ogrebotine, da se okretanje lakše vidi. To je likovna rekonstrukcija detalja. [Priprema detalja točkova](../../../../images/sources/vehicles/sdkfz-222-dunkelgrau/prepare-wheel-details.py) koristi sačuvanu sliku pre dorade i masku kružnog UV ostrva, pa zadržava piksele ostalih delova atlasa. Ugrađuje sliku u aktuelni GLB.
 
 Kružnice felne i gume poravnate su sa projekcijom osovine u UV mapu, približno (383,65 i 369,27 px). Ranije nelinearno poravnanje pomeralo je i krivilo nacrtane krugove, što se u vožnji videlo kao ekscentrično okretanje. Izmereni pomeraj felne smanjen je sa 14,4 na 0,4 px. Vlasnikov snimak pokazao je grešku, a posle ispravke vlasnik je potvrdio da radi (14. 12. 2026).
+
+## Priprema materijala vozila
+
+Oba modela sabijena su Dracom uz postojeće postavke. model.glb ima 184.012 umesto 381.628 bajtova, german-dunkelgrau.glb 287.836 umesto 485.448. Poređenje GLTFLoader-om i oba kataloška izgleda potvrđuju geometriju u granicama postojeće preciznosti. Vožnja je proverena sa sva četiri pokretna točka u obe varijacije. [Ulazi, ponovljivi postupak i merenja](../../../../images/sources/vehicles/material-review/README.md).

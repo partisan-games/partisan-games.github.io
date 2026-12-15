@@ -29,7 +29,7 @@ const folders = {
   // the Bunker game's machine gunner lies in the window of the house bunker, whose story shows him (owner's decision)
   'core/gameplay/bodies/soldiers': ['MachineGunner.js'],
   'core/gameplay/bodies/vehicles': ['CannonVehicle.js'],
-  'scenes/trieste': ['Main.js', 'BattleFeedback.js', 'Route.js', 'Escort.js', 'startScreen.js', 'waves.js'],
+  'scenes/trieste': ['Main.js', 'BattleFeedback.js', 'Route.js', 'Escort.js', 'ColumnTank.js', 'startScreen.js', 'waves.js'],
   'scenes/solta': [
     'Main.js', 'Landing.js', 'Passengers.js', 'ShoreDefenses.js', 'SBoatEncounter.js', 'AirRaids.js', 'BoatCamera.js', 'wreckCollision.js',
     'WaterEffects.js', 'Obala.js', 'coastlines.js', 'Minefield.js',

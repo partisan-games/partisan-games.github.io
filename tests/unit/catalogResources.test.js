@@ -12,6 +12,10 @@ import wreckArt from '/core/actor/wreckArt.js'
 import { createPageElements } from './helpers/dom.js'
 import { loadImages } from './helpers/images.js'
 import { motionClip, motionFilesFromDisk } from './helpers/motions.js'
+import { dressedAs } from '/core3d/actor/looks/lookBook.js'
+
+/** The first choice of each list of `story`'s looks, as the catalogue makes it before any is chosen. */
+const firstChoices = story => Object.fromEntries((story.lookOptions ?? []).map(({ id, choices }) => [id, choices[0].value]))
 
 test('the Bf 109 in the catalogue shows its states, deflects its control surfaces and fires with the game keys', async t => {
   createPageElements()
@@ -542,7 +546,7 @@ test('switching Koča variants keeps him in the same scene and pose', async t =>
   // a game's Nikoletina, who does not salute, loads the plain model
   const { requestModels } = await import('/core3d/assets/models.js')
   await requestModels(story.block.models)
-  const runtime = makeCharacter(story.block.description)
+  const runtime = makeCharacter(dressedAs(story.block.description, 'koca'))
   const runtimeSkin = runtime.model.mesh.getObjectByProperty('isSkinnedMesh', true)
   const runtimeClothes = runtimeSkin.material.find(({ name }) => name === '_1___Default')
   assert.notEqual(runtimeSkin.geometry, originalGeometry)
@@ -579,7 +583,7 @@ test('the worker uses his rifle model with the pixel-art maps in the existing UV
   assert.equal(story.weapons[0].id, 'kar98k')
   const objects = []
   const stage = { add: (...items) => objects.push(...items), session: { scope: { add() {} } } }
-  const body = await story.create(stage, 1, look.value, story.weapons[0].value)
+  const body = await story.create(stage, 1, look.value, story.weapons[0].value, firstChoices(story))
   const [, view] = objects
   // the catalogue's soldier also salutes, so his model is the saluting one
   const { saluting } = await import('/core3d/actor/characters/salute.js')
@@ -619,7 +623,7 @@ test('the worker with Brka\'s face wears his moustache, and his pixel-art face i
   const made = async look => {
     const objects = []
     const stage = { add: (...items) => objects.push(...items), session: { scope: { add() {} } } }
-    await worker.create(stage, 1, look.value, worker.weapons[0].value, { face: brka.value })
+    await worker.create(stage, 1, look.value, worker.weapons[0].value, { ...firstChoices(worker), face: brka.value })
     const [, view] = objects
     return view.mesh.getObjectsByProperty('isSkinnedMesh', true).find(part => part.material.name === 'mat_12-27374460.jpg')
   }
@@ -632,7 +636,7 @@ test('the worker with Brka\'s face wears his moustache, and his pixel-art face i
   assert.equal(pixel.geometry.attributes.position.count, face.geometry.attributes.position.count)
 })
 
-test('Sava opens in his SMB pixel art, switches looks on the same mesh and back to its own materials', async t => {
+test('Sava opens in his SMB pixel art and switches looks on the same mesh', async t => {
   createPageElements()
   t.mock.method(THREE.TextureLoader.prototype, 'load', url => Object.assign(new THREE.Texture(), { name: url }))
   t.mock.method(FBXLoader.prototype, 'loadAsync', async url => {
@@ -655,14 +659,22 @@ test('Sava opens in his SMB pixel art, switches looks on the same mesh and back 
   const [, view] = objects
   const parts = view.mesh.getObjectsByProperty('isSkinnedMesh', true)
   assert.ok(parts.some(part => part.name === 'brkovi'))
-  const before = parts.map(({ geometry, skeleton, material }) => ({ geometry, skeleton, material }))
+  const smb = () => parts.find(part => part.name === 'Partisan').material.find(item => item.name === 'army.green').map.name
+  assert.match(smb(), /\/uniform-smb-back\.webp$/)
+  const before = parts.map(({ geometry, skeleton }) => ({ geometry, skeleton }))
+  // his blouse as his model has it, before the reshaping of his pixel art; the catalogue's soldier salutes, so it is the
+  // saluting model's
+  const { loadedModel } = await import('/core3d/assets/models.js')
+  const { saluting } = await import('/core3d/actor/characters/salute.js')
+  const bare = clone(loadedModel(saluting(savo.block.description).model))
+  optimizeGeometry(bare)
+  const originalGeometry = bare.getObjectByName('Partisan').geometry
   const { actions } = view
   const rifle = view.anim.twoHandedWeapon
   stage.setLook(olive.value)
   const maps = new Set()
   for (const [i, part] of parts.entries()) {
     if (part.name === 'Partisan') {
-      const originalGeometry = before[i].geometry
       assert.notEqual(part.geometry, originalGeometry)
       assert.equal(part.geometry.index.count, originalGeometry.index.count - (44 - 16) * 3)
       assert.deepEqual(part.geometry.attributes.skinWeight.array, originalGeometry.attributes.skinWeight.array)
@@ -713,8 +725,7 @@ test('Sava opens in his SMB pixel art, switches looks on the same mesh and back 
   const oliveMap = material('army.green').map
   const blouseIndices = torso.geometry.index.count
   stage.setLook(brown.value)
-  assert.equal(brown.value.weapon, undefined, 'clothes hold no gun; the gun is chosen apart')
-  assert.equal(view.anim.twoHandedWeapon, rifle)
+  assert.equal(view.anim.twoHandedWeapon, rifle, 'clothes hold no gun; the gun is chosen apart')
   assert.equal(torso.geometry.index.count, blouseIndices)
   assert.equal(material('avocado').color.getHex(), variants.smedji.outfit.avocado)
   assert.deepEqual(['skin', 'brown', 'navy.blue'].map(name => material(name).map), shared)
@@ -725,18 +736,16 @@ test('Sava opens in his SMB pixel art, switches looks on the same mesh and back 
   stage.setLook(olive.value)
   assert.equal(material('army.green').map, oliveMap)
   assert.equal(view.anim.twoHandedWeapon, rifle)
-  stage.setLook(undefined)
-  for (const [i, part] of parts.entries()) {
-    assert.equal(part.material, before[i].material)
-    assert.equal(part.geometry, before[i].geometry)
-  }
+  stage.setLook(savo.looks[0].value)
+  assert.match(smb(), /\/uniform-smb-back\.webp$/)
+  assert.equal(torso.geometry.index.count, blouseIndices)
 
   const berthier = savo.weapons.find(weapon => weapon.id === 'berthier').value
   assert.equal(berthier.model.file, 'weapon/rifle-berthier/model.fbx')
   objects.length = 0
   await savo.create(stage, 1, brown.value, berthier)
   const [, armed] = objects
-  stage.setLook(undefined)
+  stage.setLook(olive.value)
   assert.equal(armed.anim.grip, armed.anim.grips.get(berthier.model), 'any clothes, the chosen gun')
 })
 
@@ -768,7 +777,7 @@ test('the SS gunner wears six pixel maps in the games as in the catalog, and the
   await story.create(stage, 1, story.looks[0].value)
   const [dressed] = views
   await requestModels(models)
-  const { model: inGame } = makeCharacter(gunner)
+  const { model: inGame } = makeCharacter(dressedAs(gunner, 'ssGunner'))
   const skin = view => view.mesh.getObjectByProperty('isSkinnedMesh', true)
   const textures = new Set(skin(dressed).material.map(({ map }) => map).filter(map => map?.name.includes('/german-machine-gunner/')))
   assert.equal(textures.size, 6)
@@ -864,10 +873,7 @@ test('the SS officer wears the feldgrau greatcoat with the badges of his unit in
   })
   motionFilesFromDisk(t)
   const { ww2 } = await import('/catalog/stories/characters3d.js')
-  const { description: officer } = await import('/core3d/actor/derived/ww2/NaziOfficer.js')
   const story = ww2.find(({ id }) => id === 'nacisticki-oficir-3d')
-  assert.equal(story.looks[0].value.dressOf({ unit: story.lookOptions[0].choices[0].value }), officer.dress,
-    'in the games as first in the catalog')
   const views = []
   const stage = { add: (body, view) => views.push(view), session: { scope: { add() {} } } }
   const dressed = async(look, choices) => {
@@ -930,7 +936,7 @@ test('the German rifleman wears feldgrau and the face with hair, with the badges
   const { requestModels } = await import('/core3d/assets/models.js')
   const { default: makeCharacter } = await import('/core3d/actor/characters/makeCharacter.js')
   await requestModels(models)
-  const { model: inGame } = makeCharacter(description)
+  const { model: inGame } = makeCharacter(dressedAs(description, 'germanRifleman'))
   assert.equal(inGame.mesh.getObjectByProperty('isSkinnedMesh', true).material.map.name, material.map.name, 'in a game as in the catalog')
   // the army's eagle and collar braids, and the edelweiss of the mountain troops on his right sleeve and cap, each moving
   // with his body, arm or head
@@ -1044,7 +1050,7 @@ test('the Jäger wears the army\'s eagle and collar braids and his unit\'s badge
   assert.deepEqual(await badges('maskirna'), [])
 })
 
-test('Nikoletina keeps the same cap when his trouser colors and pixel art change', async t => {
+test('Nikoletina keeps the same cap when his looks change', async t => {
   createPageElements()
   t.mock.method(THREE.TextureLoader.prototype, 'load', url => Object.assign(new THREE.Texture(), { name: url }))
   t.mock.method(FBXLoader.prototype, 'loadAsync', async url => {
@@ -1054,60 +1060,41 @@ test('Nikoletina keeps the same cap when his trouser colors and pixel art change
   motionFilesFromDisk(t)
   const { ww2 } = await import('/catalog/stories/characters3d.js')
   const story = ww2.find(({ id }) => id === 'sovjetski-partizan-3d')
+  const [grey] = story.looks
   const pixelArt = story.looks.find(({ id }) => id === 'pixel-art')
-  assert.equal(story.looks[0].id, 'siva-pixel-art', 'the default look')
-  // his own brown trousers and the navy ones of the games' machine gunner, which the catalogue no longer shows
-  const { default: dressNikoletina, dressNikoletinaNavy } = await import('/core3d/actor/derived/ww2/nikoletinaLook.js')
-  const yugoslav = { value: { dress: dressNikoletina } }
-  const machineGunner = { value: { dress: dressNikoletinaNavy } }
+  assert.equal(grey.id, 'siva-pixel-art', 'the default look')
   const objects = []
   const stage = { add: (...items) => objects.push(...items), session: { scope: { add() {} } } }
-  await story.create(stage, 1, yugoslav.value)
+  await story.create(stage, 1, grey.value)
   const [, view] = objects
   const skin = view.mesh.getObjectByProperty('isSkinnedMesh', true)
-  const { skeleton, geometry: reshaped, material: recolored } = skin
+  const { skeleton, geometry: reshaped } = skin
   const gun = view.anim.twoHandedWeapon
   assert.ok(gun.parent)
+  assert.match(skin.material.map.name, /\/nikoletina-grey-pixel-art\.webp$/)
 
   const { default: makeCharacter } = await import('/core3d/actor/characters/makeCharacter.js')
   const { loadedModel } = await import('/core3d/assets/models.js')
   const { saluting } = await import('/core3d/actor/characters/salute.js')
   // the catalogue's soldier also salutes, so its model is the saluting one
-  const source = loadedModel(saluting(story.block.description).model).getObjectByProperty('isSkinnedMesh', true)
-  const { geometry, material } = source
+  const { geometry } = loadedModel(saluting(story.block.description).model).getObjectByProperty('isSkinnedMesh', true)
   geometry.computeBoundingBox()
   const capDrop = geometry.boundingBox.max.x - reshaped.boundingBox.max.x
   assert.ok(capDrop > 0 && capDrop < .02)
   assert.deepEqual(reshaped.attributes.skinWeight.array, geometry.attributes.skinWeight.array)
   assert.deepEqual(reshaped.attributes.skinIndex.array, geometry.attributes.skinIndex.array)
-  assert.equal(recolored.map, material.map)
-  const brownShader = { ...THREE.ShaderLib.phong, uniforms: {} }
-  recolored.onBeforeCompile(brownShader)
-  assert.match(brownShader.vertexShader, /vNikoletinaHeight = position.x/)
-  assert.match(brownShader.fragmentShader, /mix\(cloth, wool, leg \* fabric\)/)
-  const brown = brownShader.uniforms.nikoletinaWool.value
-  assert.ok(brown.x > brown.y && brown.y > brown.z)
 
   // a game's Nikoletina, who does not salute, loads the plain model
   const { requestModels } = await import('/core3d/assets/models.js')
   await requestModels(story.block.models)
-  const runtime = makeCharacter(story.block.description)
+  const runtime = makeCharacter(dressedAs(story.block.description, 'nikoletina'))
   const runtimeSkin = runtime.model.mesh.getObjectByProperty('isSkinnedMesh', true)
   assert.deepEqual(runtimeSkin.geometry.attributes.position.array, reshaped.attributes.position.array)
   assert.match(runtimeSkin.material.map.name, /\/nikoletina-grey-pixel-art\.webp$/, 'a game\'s Nikoletina wears his first look')
 
-  stage.setLook(machineGunner.value)
-  assert.equal(view.anim.twoHandedWeapon, gun, 'his trousers change, not his gun')
-  assert.deepEqual(skin.geometry.attributes.position.array, reshaped.attributes.position.array)
-  const navyShader = { ...THREE.ShaderLib.phong, uniforms: {} }
-  skin.material.onBeforeCompile(navyShader)
-  assert.equal(navyShader.fragmentShader, brownShader.fragmentShader)
-  const navy = navyShader.uniforms.nikoletinaWool.value
-  assert.ok(navy.z > navy.y && navy.y > navy.x)
-
   view.actions.idle.time = .18
   stage.setLook(pixelArt.value)
-  assert.equal(view.anim.twoHandedWeapon, gun)
+  assert.equal(view.anim.twoHandedWeapon, gun, 'his clothes change, not his gun')
   assert.equal(view.actions.idle.time, .18)
   assert.equal(skin.skeleton, skeleton)
   for (const key of ['position', 'normal', 'uv', 'skinWeight', 'skinIndex'])
@@ -1118,14 +1105,12 @@ test('Nikoletina keeps the same cap when his trouser colors and pixel art change
   assert.match(map.name, /\/nikoletina-pixel-art-clean\.webp$/)
   assert.equal((await readFile('.' + map.name)).toString('ascii', 8, 12), 'WEBP')
 
-  stage.setLook(yugoslav.value)
+  stage.setLook(grey.value)
   assert.equal(view.anim.twoHandedWeapon, gun)
   assert.ok(gun.parent)
   assert.equal(skin.skeleton, skeleton)
   assert.equal(skin.geometry.boundingBox.max.x, reshaped.boundingBox.max.x)
-  const restoredShader = { ...THREE.ShaderLib.phong, uniforms: {} }
-  skin.material.onBeforeCompile(restoredShader)
-  assert.deepEqual(restoredShader.uniforms.nikoletinaWool.value, brown)
+  assert.match(skin.material.map.name, /\/nikoletina-grey-pixel-art\.webp$/)
 })
 
 test('the 3D Chetnik uses the rifle animations and the reshaped cap follows the head', async t => {
@@ -1226,11 +1211,7 @@ test('the second Chetnik wears a fur cap and uses hair and beard textures on the
   const { ww2 } = await import('/catalog/stories/characters3d.js')
   const story = ww2.find(({ id }) => id === 'cetnik-subara-3d')
   const objects = []
-  const cleanups = []
-  const stage = {
-    add: (...items) => objects.push(...items),
-    session: { scope: { add: cleanup => cleanups.push(cleanup) } },
-  }
+  const stage = { add: (...items) => objects.push(...items), session: { scope: { add() {} } } }
   assert.deepEqual(story.looks.map(({ id }) => id), ['original', 'pixel-art'])
   await story.create(stage, undefined, story.looks[0].value)
   const [, view] = objects
@@ -1255,29 +1236,20 @@ test('the second Chetnik wears a fur cap and uses hair and beard textures on the
   assert.equal(shader.uniforms.chetnikHairShown.value, true)
   assert.equal(shader.uniforms.chetnikFaceShown.value, false, 'his own face')
   assert.match(shader.fragmentShader, /mix\(sampledDiffuseColor\.rgb, hair\.rgb, hair\.a\)/)
-  const original = skin.material
-  const { geometry, skeleton } = skin
-  stage.setLook(story.looks[1].value)
-  const pixel = skin.material
-  assert.notEqual(pixel, original)
-  assert.equal(skin.geometry, geometry)
-  assert.equal(skin.skeleton, skeleton)
-  assert.deepEqual(head.children.filter(child => child.isMesh), [hat])
+  // his pixel art, another look, is his figure made anew in it
+  await story.create(stage, undefined, story.looks[1].value)
+  const [, , , pixelView] = objects
+  const pixelSkin = pixelView.mesh.getObjectByProperty('isSkinnedMesh', true)
+  const pixel = pixelSkin.material
+  assert.notEqual(pixel, skin.material)
+  assert.equal(pixelSkin.geometry.index.count, skin.geometry.index.count)
+  assert.equal(pixelView.mesh.getObjectByName('mixamorigHead').children.filter(child => child.isMesh).length, 1)
   assert.match(pixel.map.name, /cetnik-subara-pixel-art\.webp$/)
   assert.equal(pixel.map.magFilter, THREE.NearestFilter)
   assert.equal((await readFile('.' + pixel.map.name)).toString('ascii', 8, 16), 'WEBPVP8L')
   const pixelShader = { ...THREE.ShaderLib.phong, uniforms: {} }
   pixel.onBeforeCompile(pixelShader)
-  assert.deepEqual(pixelShader.uniforms.nikoletinaWool, shader.uniforms.nikoletinaWool)
   assert.equal(pixelShader.uniforms.chetnikHairShown.value, false, 'his pixel art has his hair and beard drawn in')
-  stage.setLook(story.looks[0].value)
-  assert.equal(skin.material, original)
-  assert.equal(cleanups.length, 1)
-  const dispose = t.mock.method(pixel.map, 'dispose')
-  const disposeMaterial = t.mock.method(pixel, 'dispose')
-  cleanups[0]()
-  assert.equal(dispose.mock.callCount(), 1)
-  assert.equal(disposeMaterial.mock.callCount(), 1)
   view.mesh.updateMatrixWorld(true)
   const before = hat.localToWorld(new THREE.Vector3(1, .05, 0))
   view.actions.dead.reset().play()

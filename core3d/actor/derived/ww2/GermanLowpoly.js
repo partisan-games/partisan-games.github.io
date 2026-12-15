@@ -1,7 +1,6 @@
 import { description as rifleman, models as riflemanModels, meshModel as riflemanModel } from './GermanSoldier.js'
 import uniformDress from '/core3d/actor/characters/uniformDress.js'
 import soldierDress from '/core3d/actor/characters/soldierDress.js'
-import { jaegerTroops } from './heerUnits.js'
 import { withGrenades } from '/core3d/actor/characters/armedWith.js'
 
 /**
@@ -35,9 +34,6 @@ const insignia = [
 /** His figure in the Wehrmacht's feldgrau, RAL 6006, with the army's badges, by his `unit`. */
 export const dressOf = soldierDress(picture('feldgrau'), { insignia })
 
-/** His figure in feldgrau as the Jäger he is unless a level has him in another unit. */
-export const dress = dressOf({ unit: jaegerTroops })
-
 /** His figure in a smock of the army's splinter pattern, which bore no badges, over his feldgrau trousers. */
 export const splinterDress = uniformDress(picture('splittertarn'))
 
@@ -53,7 +49,7 @@ export const youngSplinterDress = soldierDress(youngFaces.splittertarn)()
 export const youngSnowDress = soldierDress(youngFaces.snow)()
 
 /** How it looks, sounds and acts, for a character made of a body and its model. */
-export const description = { ...rifleman, model: meshModel, dress }
+export const description = { ...rifleman, model: meshModel }
 
 /** The same rifleman with stick grenades, as the German rifleman's grenadier. */
 export const grenadier = withGrenades(description, 'stick')

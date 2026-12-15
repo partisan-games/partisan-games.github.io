@@ -1,0 +1,55 @@
+{
+  "authorization": "User: dodaj sve ali stedi trouglove",
+  "scope": "Materials and existing road texture only; zero added geometry intended",
+  "before": {
+    "scenes/dalmatia/groundMaterial.js": "7261ca59a14e12a0234ad2f4956ffc4d8a72e706b6c61aa75a18540d6c369e03",
+    "scenes/dalmatia/nature.js": "cc88176dead104e7d407ca29c9c76a9ce670d90d7315b13515d07e147112b17e",
+    "scenes/dalmatia/road.js": "77f7b21ae7a2dc96ab8939e6d41ed6f681c62c7ec7bae14a339985c23407443d"
+  },
+  "textures": {
+    "assets/images/textures/terrain/rocks.jpg": "1298642ad5daf9248df50e08eda5a5bfe4e2efee5923860dc7da41ad03bf1cae",
+    "assets/images/textures/terrain/grass.jpg": "629e1ebc5d35eada726316f18cc1d1ab7ad6a4f3f754633e2e5426bbe24f42a0"
+  },
+  "after": {
+    "scenes/dalmatia/groundMaterial.js": "561d14c474d384bdaff026c303918b2d18439fd7e63d9735087565d5c62b1ff4",
+    "scenes/dalmatia/nature.js": "f768845286ed6bc86d4dc220a24464bf347d23f3072915e068405a7be5173551",
+    "scenes/dalmatia/road.js": "9241d3108042786a9909945d49bd77d6d3113a48f29f16782141207a86868f80",
+    "scenes/dalmatia/terrain.js": "6fbc786e4d23aa360458efa22c4640b3c5d6df8e6f171274eae013dca53a1e3a"
+  },
+  "captureReport": [
+    {
+      "name": "gameplay",
+      "state": "running",
+      "position": [
+        5.968658447265625,
+        14.188981056213379,
+        1.1831367015838623
+      ],
+      "errors": []
+    },
+    {
+      "name": "phone",
+      "state": "running",
+      "position": [
+        0.045009810477495193,
+        14.656824111938477,
+        -0.0020274631679058075
+      ],
+      "errors": []
+    }
+  ],
+  "homeScreenshot": {
+    "authorization": "User explicitly approved replacing the Dalmatia home card screenshot",
+    "source": "home-screenshot.png",
+    "sourceSha256": "9105b4b6fe4c94debf1e21ca576b90b910366ff4bbf264a00cf723b7b1eef054",
+    "output": "assets/images/scenes/dalmatia.webp",
+    "outputSha256": "19907c8e1fa0b9f3ba6c1fee6d3121c3c91183d44f207a2d841a99700d6421cb",
+    "size": [
+      600,
+      375
+    ],
+    "preparation": "Pillow RGB Lanczos 600x375, WebP quality=90 method=6",
+    "capture": "Actual start and 2.4 seconds ArrowUp; no artificial placement for cover"
+  },
+  "canopyChoice": "User requested restoring muted gray-olive canopies; same oak geometry retained"
+}

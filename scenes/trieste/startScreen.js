@@ -19,7 +19,7 @@ const startScreen = ({ container }) => /* html */`
     <div class="game-screen-select aircraft-select">
       ${Object.entries(vehicles).map(([id, name]) => /* html */`
         <label data-paid>
-          <input type="image" id="${id}" src="${assets.images}scenes/to-trieste/${id}.webp" alt="${name}">
+          <input type="image" id="${id}" src="${assets.images}scenes/to-trieste/${id}.webp${id === 'tank' ? '?v=t34-85' : ''}" alt="${name}">
           <span>${name}</span>
         </label>
       `).join('')}

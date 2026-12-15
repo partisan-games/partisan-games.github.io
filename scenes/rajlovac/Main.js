@@ -10,7 +10,7 @@ import { icons, iconImages } from '/core/io/icons.js'
 import { assets, isTouchScreen } from '/config.js'
 import { loadModel } from '/core3d/loaders.js'
 import { aircraft as aircraftModels } from '/core3d/aircraft/derived/ww2Aircraft.js'
-import { description as germanSoldier, dressesOfRiflemen } from '/core3d/actor/derived/ww2/GermanSoldier.js'
+import { description as germanSoldier } from '/core3d/actor/derived/ww2/GermanSoldier.js'
 import { description as germanLowpoly } from '/core3d/actor/derived/ww2/GermanLowpoly.js'
 import facesInTurn from '/core3d/actor/characters/facesInTurn.js'
 import { description as partisan } from '/core3d/actor/derived/ww2/Partisan.js'
@@ -18,7 +18,7 @@ import { withGrenades } from '/core3d/actor/characters/armedWith.js'
 import { mp40 } from '/core3d/actor/weaponModels.js'
 import { description as resistanceFighter } from '/core3d/actor/derived/ww2/ResistanceFighter.js'
 import { danica } from '/core3d/actor/derived/ww2/PartisanWomen.js'
-import { variants } from '/core3d/actor/derived/ww2/partisanLooks.js'
+import { dressedAs, facesOf, figureOf } from '/core3d/actor/looks/lookBook.js'
 import dressFighter from '/core3d/actor/characters/dressFighter.js'
 import withClips, { fighterClips, guardClips, modelsOf } from '/core3d/actor/characters/withClips.js'
 import { requestModels, loadedModel } from '/core3d/assets/models.js'
@@ -190,8 +190,9 @@ function placeOnTerrain(mesh, heightAt) {
 }
 
 /** Generic guards, without presenting the mixed garrison as one uniform or a historical headcount; the two men by turns. */
-const guards = [germanSoldier, germanLowpoly].map(description => withClips(description, guardClips))
-const guardFaces = new Map([[guards[0], dressesOfRiflemen]])
+const guards = [dressedAs(germanSoldier, 'germanRifleman'), dressedAs(germanLowpoly, 'germanLowpoly')]
+  .map(description => withClips(description, guardClips))
+const guardFaces = new Map([[guards[0], facesOf('germanRifleman').map(({ dress }) => dress)]])
 // The field the fighters move in: the planes, the crossing of the Bosna where the company starts and the way out.
 export const fieldBounds = { min: { x: -160, z: -110 }, max: { x: 140, z: 110 } }
 /**
@@ -199,8 +200,8 @@ export const fieldBounds = { min: { x: -160, z: -110 }, max: { x: 140, z: 110 } 
  * (owner); one is a woman, as a woman fought in the attack (docs/IGRE.md, Rajlovac history).
  */
 const comradeLooks = [
-  { figure: partisan },
-  { figure: resistanceFighter, look: variants.plava },
+  { figure: dressedAs(partisan, 'koca') },
+  { figure: resistanceFighter, look: figureOf('worker', 'plava') },
   { figure: danica.description, models: danica.models },
 ].map(({ figure, look, models = [] }) => ({ look, models,
   description: withClips(withGrenades(figure, 'molotov'), [...fighterClips, 'throw']) }))

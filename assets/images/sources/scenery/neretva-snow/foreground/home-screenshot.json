@@ -1,0 +1,16 @@
+{
+  "source": "home-screenshot.png",
+  "sourceSha256": "feeac11f70b22d4f776580e6a43fb18394b8c7230d4507da873e7d5552e8eb09",
+  "sourceSize": [
+    1280,
+    720
+  ],
+  "output": "assets/images/scenes/neretva.webp",
+  "outputSha256": "c0b0f666cce9aa97b1a4a23192d53217f330c37e8e322f0c2cb867ebf0af572f",
+  "outputSize": [
+    600,
+    338
+  ],
+  "preparation": "Pillow RGB, resize 600x338 Lanczos, WebP quality=90 method=6",
+  "capture": "Local Neretva scene, several targets deliberately set to aim for art review, no full round played."
+}

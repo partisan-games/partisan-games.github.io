@@ -23,19 +23,19 @@ export const models = [description.model]
 
 const toe = new Vector3()
 
-/** `man`'s face over `clothes` of the worker's variations, his own clothes if none. */
-const prisonerOutfit = (man, clothes = {}) =>
+/** `man`'s face over `clothes` of the worker's variations. */
+const prisonerOutfit = (man, clothes) =>
   ({ ...clothes, [workerFace.slot]: `resistance-fighter/prisoners-pixel-art/${man}.webp` })
 
 /**
  * The three men who break out with the player, each with his own face and proportions, in clothes of the worker's
- * variations (owner, 2026-12-03): Ilija in the wool shirt, Petar in the worker's
- * pixel art one, as the blue one is no more (owner, 2026-12-06), Jovan in the worker's own.
+ * variations (owner, 2026-12-03): Ilija in the wool shirt, Petar in the worker's pixel art one, as the blue one is no
+ * more (owner, 2026-12-06), Jovan in the brown pixel art one, as the worker's own is no look of the catalogue.
  */
 export const prisonerLooks = [
   { name: 'Ilija', height: 1.70, breadth: 1.09, outfit: prisonerOutfit('ilija', variants.vuna.outfit) },
   { name: 'Petar', height: 1.82, breadth: .94, outfit: prisonerOutfit('petar', variants.plava.pixelMaps) },
-  { name: 'Jovan', height: 1.76, breadth: 1, outfit: prisonerOutfit('jovan') },
+  { name: 'Jovan', height: 1.76, breadth: 1, outfit: prisonerOutfit('jovan', variants.smedja.pixelMaps) },
 ]
 /** The prisoners' faces, which other men in the worker's clothes can wear too. */
 export const prisonerFaces = prisonerLooks.map(({ outfit }) => outfit[workerFace.slot])

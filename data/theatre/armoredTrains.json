@@ -1,0 +1,27 @@
+{
+  "records": [
+    {
+      "name": "Italijanski oklopni voz",
+      "country": "Italija",
+      "armies": ["Italijani", "partizani"],
+      "whereWhen": "Partizani su ga zaplenili 1943",
+      "sources": "[Commons](https://commons.wikimedia.org/wiki/File:Zarobljen_italijanski_oklopni_voz.jpg)"
+    },
+    {
+      "name": "Nemački oklopni voz",
+      "country": "Nemačka",
+      "armies": ["Nemci"],
+      "whereWhen": "Borbena grupa Eberlein, pruga Busovača–Lašva kod Travnika, 25. 2. 1945",
+      "sources": "[BK 0208](https://bandenkampf.blogspot.com/2017/03/bk0208.html)",
+      "models": ["3d/vozovi/oklopni-vozovi/oklopna-lokomotiva-br-57", "3d/vozovi/oklopni-vozovi/oklopni-vagon"]
+    },
+    {
+      "name": "Oklopni voz BP-42",
+      "country": "Nemačka",
+      "armies": ["Nemci"],
+      "whereWhen": "Oklopni vozovi 21, 24 i 25 protiv partizana na Balkanu, 1944",
+      "sources": "[tank-afv](https://tank-afv.com/armored-trains/ww2/germany/panzerzug-bp-42.php)",
+      "statistics": ["bp-42"]
+    }
+  ]
+}

@@ -297,7 +297,7 @@
   "c-47": {
     "name": "Douglas C-47 Skytrain",
     "file": "aircraft/douglas-c-47/model.glb",
-    "size": 6.561,
+    "size": 7.518405811545706,
     "noseDeg": -129.3166,
     "propellerNames": ["Propeller_1", "Propeller_2"],
     "physical": "c-47"
@@ -636,6 +636,23 @@
       }
     ]
   },
+  "blenheim-iv": {
+    "name": "Bristol Blenheim IV",
+    "file": "aircraft/bristol-blenheim-iv/model.glb",
+    "size": 4.761,
+    "propellerNames": ["PropellerL", "PropellerR"],
+    "physical": "blenheim-iv",
+    "bombs": 4,
+    "guns": [
+      {
+        "gun": "browning303",
+        "rounds": 350,
+        "at": [
+          { "ahead": 3.7, "up": 0, "side": -4.0 }
+        ]
+      }
+    ]
+  },
   "potez-25": {
     "name": "Potez 25",
     "file": "aircraft/potez-25/model.glb",
@@ -968,6 +985,23 @@
           { "ahead": 3.0, "up": 1.4, "side": 0.3 },
           { "ahead": 3.0, "up": 1.4, "side": -0.6 },
           { "ahead": 3.0, "up": 1.4, "side": 0.6 }
+        ]
+      }
+    ]
+  },
+  "halifax": {
+    "name": "Handley Page Halifax",
+    "file": "aircraft/handley-page-halifax/model.glb",
+    "size": 6.909,
+    "propellerNames": ["Propeller_1", "Propeller_2", "Propeller_3", "Propeller_4"],
+    "physical": "halifax",
+    "bombs": 8,
+    "guns": [
+      {
+        "gun": "vickers",
+        "rounds": 100,
+        "at": [
+          { "ahead": 10.56, "up": 1.81, "side": 0 }
         ]
       }
     ]

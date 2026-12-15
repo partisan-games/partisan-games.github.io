@@ -1,9 +1,10 @@
 import * as THREE from 'three'
-import { grenadier, dressOf } from '/core3d/actor/derived/ww2/GermanLowpoly.js'
-import { mountainTroops } from '/core3d/actor/derived/ww2/heerUnits.js'
+import { grenadier } from '/core3d/actor/derived/ww2/GermanLowpoly.js'
+import { dressedAs } from '/core3d/actor/looks/lookBook.js'
 import withClips from '/core3d/actor/characters/withClips.js'
 import { clips, modelsOf as bomberModels } from '/core3d/actor/soldiers/Bomber.js'
 import { models as cannonModels, hitModel, wreckModel } from '/core3d/actor/derived/Cannon.js'
+import { mayRest } from './resting.js'
 
 /**
  * The Germans along the road throw stick grenades at the car, as rifle fire does nothing to armour (owner). They are
@@ -12,7 +13,7 @@ import { models as cannonModels, hitModel, wreckModel } from '/core3d/actor/deri
  * division, whose own uniform the pool does not have.
  */
 export const bomber = {
-  description: withClips({ ...grenadier, dress: dressOf({ unit: mountainTroops }) }, clips),
+  description: withClips(dressedAs(grenadier, 'germanLowpoly', 'feldgrau', { unit: 'brdske-jedinice' }), clips),
   grenade: 'stick',
 }
 
@@ -89,5 +90,6 @@ export function barricadeAt(physics, curve, at, groundAt) {
     log.rotation.set(0, yaw, Math.PI / 2, 'YXZ')
     log.castShadow = log.receiveShadow = true
     physics.add(log, logs.mass)
+    mayRest(log)
   }
 }

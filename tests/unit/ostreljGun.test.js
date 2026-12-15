@@ -179,7 +179,7 @@ test('as the train sets out, everyone staying at the station salutes it, each at
   // a body as the scene makes it, its actions as long as its clips, which learns the farewell's once they have come;
   // only the clips are stand-ins
   const man = (pose, gun = null) => {
-    const { animDict } = figureOf({ look: 'smedja' }, pose)
+    const { animDict } = figureOf({ character: 'worker', look: 'smedja' }, pose)
     const clips = [...new Set(Object.values(animDict))].map(name => new THREE.AnimationClip(name, 2, []))
     const body = new Character({ x: 3, z: 4, groundAt: () => .5, actions: clipLengths(clips, animDict) })
     body.pose = pose

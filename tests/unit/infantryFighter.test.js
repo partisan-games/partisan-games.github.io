@@ -5,7 +5,8 @@ import { BoxGeometry, Mesh, MeshBasicMaterial, Texture, TextureLoader, Vector3 }
 import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js'
 import { requestModels } from '/core3d/assets/models.js'
 import makeInfantryFighter from '/core3d/actor/characters/InfantryFighter.js'
-import { infantryModels, variants } from '/core3d/actor/derived/ww2/partisanLooks.js'
+import { infantryModels } from '/core3d/actor/derived/ww2/partisanLooks.js'
+import { figureOf } from '/core3d/actor/looks/lookBook.js'
 import { createPageElements } from './helpers/dom.js'
 import { motionFilesFromDisk } from './helpers/motions.js'
 
@@ -18,7 +19,7 @@ test('a fighter in a fort is reached by a blast at his limbs, not through a wall
   })
   motionFilesFromDisk(t)
   await requestModels(infantryModels, { parallelAnimations: true })
-  const fighter = makeInfantryFighter(variants.strelac, [{ position: new Vector3(0, 1, 20) }], new Map())
+  const fighter = makeInfantryFighter(figureOf('koca', 'strelac'), [{ position: new Vector3(0, 1, 20) }], new Map())
   fighter.place(new Vector3(), () => 0)
   fighter.measureLimbs()
   const head = fighter.limbs[0].line.start.clone()

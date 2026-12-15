@@ -11,3 +11,7 @@ STL je izvezen iz GLB-a sa dužinom duž z (x' = −z, y' = y, z' = x). Nos je �
 Rezervni točak na zadnjoj ploči je isti točak kao ostali ([glb-wheel-reuse.mjs](../../../../../scripts/glb-wheel-reuse.mjs), `spares`) i ostaje nepokretan; zbog njega je trouglova 51 manje.
 
 Ima 2846 trouglova sa krstovima, 2702 bez njih (izvor 4.378, posle preslaganja 3.733), materijala 3, slike 2 (ploče, 1024 px, i gume, 256 px, WebP bez gubitka); fajl 345 KB, pre slike 32 KB. [Decimiran](../../../../../docs/OBRADA-3D.md#smanjenje-trouglova) binarnom pretragom (`--keep 0 --texels 1 --shading 10 --tolerance .01`), bez razlike na snimcima iz kataloga sa strane, odozgo, odozdo i pozadi; pre rezervnog točka, na 2.463, gume su postajale uglaste. U katalogu je stavka „Sd.Kfz. 233” iz [bazena](../../../../../data/ww2Vehicles.json), a nije u nivoima. Autor [mudroljub](https://sketchfab.com/mudroljub), [izvorna stranica](https://sketchfab.com/3d-models/armoured-car-233-e10f3563bf174aa0a80385e9840bca7b).
+
+## Priprema materijala vozila
+
+Albedo ploča sada ima 512 × 512, a mapa guma svoju prethodnu rezoluciju. GLB ima 274.984 umesto 348.772 bajtova. Komprimovani tokovi geometrije, UV i drugi slikovni podaci poređeni su bajtovski. Izgled je upoređen u katalogu. [Ulazi, ponovljivi postupak i merenja](../../../../images/sources/vehicles/material-review/README.md).

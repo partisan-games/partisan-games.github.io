@@ -357,7 +357,8 @@ const guns3d = Object.entries(gunModule.guns).map(([id, { name, model }]) => ({
   id, name, block: gunModule, stage: Stage3D, catalogGroup: ['Artiljerija'],
   create: async stage => {
     await requestModels([model])
-    const block = new Gun(model, modelStatistics[id])
+    // another model of a type, as `flak-38-2`, shares the record of the type
+    const block = new Gun(model, modelStatistics[id] ?? modelStatistics[id.replace(/-\d+$/, '')])
     stage.add(block)
     return block
   },
@@ -445,7 +446,6 @@ const guns = [
 const grenades = [
   [grenadeModels.spoon, 'kasikara', 'Kašikara', 'Ručna bomba sa polugom, „kašikom”, koja pri bacanju odleti i pali upaljač.'],
   [grenadeModels.stick, 'bomba-s-drskom', 'Bomba s drškom', 'Nemačka ručna bomba s drvenom drškom, koja se baca dalje od obične.'],
-  [{ ...grenadeModels.stick, file: 'weapon/stick-grenade-pbr/model.glb' }, 'bomba-s-drskom-pbr', 'Bomba s drškom PBR', 'Drugi model nemačke bombe s drškom.'],
   [grenadeModels.molotov, 'molotovljev-koktel', 'Molotovljev koktel', 'Flaša sa benzinom i fitiljem, kojom pešak pali vozilo.'],
 ].map(([model, id, name, intro]) => ({
   id, name, intro, block: grenadeModule, stage: Stage3D, catalogGroup: ['Oružje'],

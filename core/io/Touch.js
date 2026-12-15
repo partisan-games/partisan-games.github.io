@@ -11,6 +11,10 @@ const css = /* css */`
     touch-action: none;
     z-index: var(--z-top);
   }
+  /* they do nothing while a window is open, so they do not cover its text either */
+  body:has(#modal > *) :is(.joystick, .button-container) {
+    visibility: hidden;
+  }
   .joystick {
     left: var(--edge);
     display: grid;

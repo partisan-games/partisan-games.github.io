@@ -5,7 +5,7 @@
 **Igra:** pucačina po uzoru na mehaniku Operation Wolf.
 
 - **Ulice.** Prizor sam klizi kroz četiri ulice, redom borbi: Bulevar kralja Aleksandra, Terazije sa Palatom Albanijom, Kalemegdan i Savski most.
-- **Etapa** traje dok igrač ne obori zadati broj Nemaca (15, 18, 18 i 21, da prosečan igrač pobedi u oko polovini partija, [TZ-01](../../docs/PLAN.md#tz-01)), koji izlaze na vrata, iza zaklona, u prozorima ili prelaze ulicu ([ulice](streets.js)).
+- **Etapa** traje dok igrač ne obori zadati broj Nemaca (15, 18, 18 i 21, da prosečan igrač pobedi u oko polovini partija, [težina](../../docs/IGRE.md#sastav-igara)), koji izlaze na vrata, iza zaklona, u prozorima ili prelaze ulicu ([ulice](streets.js)).
 - **Vozila.** Po etapi ulicu prelazi jedno nemačko vozilo: Panzer III na Bulevaru i mostu, Sd.Kfz. 222 na Terazijama, Sd.Kfz. 251 na Kalemegdanu; puca dok je na vidiku, ali jedan prolaz ne može sam da ubije igrača. Metak u komandira koji viri iz kupole Panzera obara njega, a tenk vozi dalje.
 - **Trajanje.** Borba je ravnomerno teža i sporija nego na početku (vlasnik): pogodak obori Nemca u dva od tri slučaja, a svaki pogodak u igrača nanosi dve trećine štete.
 

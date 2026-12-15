@@ -792,6 +792,9 @@ GLB_COLOURS = {
     # the German light field howitzer of 1942, in Dunkelgrau as all German vehicles in Yugoslavia (owner), and the
     # Soviet 50 mm company mortar in 4BO; both one material, as their print STLs are not closed for cutting out the tyres
     'assets/models/weapon/cannon/lefh-18-40/model.glb': {'paint': from_afar(GREY)},
+    # the two single 2 cm Flak 38 from print STLs, one material each, in Dunkelgrau
+    'assets/models/weapon/cannon/flak-38/model.glb': {'paint': from_afar(GREY)},
+    'assets/models/weapon/cannon/flak-38-2/model.glb': {'paint': from_afar(GREY)},
     # the Flak 18 from a print kit (3DBreed, 1:56), one material, in Dunkelgrau as all German weapons in Yugoslavia (owner)
     'assets/models/weapon/mortar-rm-38/model.glb': {'paint': from_afar(GREEN_4BO)},
     'assets/models/weapon/cannon/maxim-1910/model.glb': {'paint': from_afar(GREEN_4BO), 'gun': from_afar(GREEN_4BO), 'track': from_afar(GREEN_4BO)},

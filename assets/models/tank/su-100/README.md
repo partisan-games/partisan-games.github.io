@@ -7,3 +7,7 @@
 Ima 23.199 trouglova, materijala 3 (`paint`, `track`, `gun`) i oznake, bez slike; fajl 205 KB. Gusenice su sabijene posebno (`--materials track`), binarnom pretragom sa 17.017: 8.500 i 6.374 izgledaju isto, na 5.300 rubovi točkova dobijaju ivice, na 4.250 i gusenica; ostaje 6.374. Napred je +z (`ahead`). Dužina sa cevi i širina daju razmeru 1,033 i 1,0, a visina 0,886, pa je meren po srednjoj razmeri dužine i širine: visok je 2,58 m sa kupolicom (stvarno 2,25 m do krova, dužina 9,45 m, širina 3,00 m, [Wikipedia](https://en.wikipedia.org/wiki/SU-100)).
 
 U katalogu je zasebna stavka „SU-100” iz bazena, a nije u nivoima.
+
+## Priprema materijala vozila
+
+Strogo jednake definicije materijala objedinjene su sa četiri na dve, uz identične komprimovane geometrijske tokove i čvorove. Katalog meri sedam umesto devet crtanja. Fajl je 168.236 umesto 168.628 bajtova. Provereni su izgled, vožnja i uništenje, kao i zasebni materijali i pomeranje obe gusenice. [Ulazi, ponovljivi postupak i merenja](../../../images/sources/vehicles/material-review/README.md).

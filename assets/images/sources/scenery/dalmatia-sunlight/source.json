@@ -1,0 +1,54 @@
+{
+  "request": "A little more sunshine in Dalmatia, retaining accepted scenery and triangle budget",
+  "file": "scenes/dalmatia/Main.js",
+  "beforeSha256": "aca8c09920629700db1762651c8b9b685c27d36f8aac7ce10a3aa6c7c58d4fef",
+  "scope": "Existing light colors/intensities, sky/haze color and existing sun-disc color only",
+  "afterSha256": "ba2dc389d69dd2802226a42453beb3e6a7f58abb077fdfe1cde4c7234dcf323a",
+  "lighting": {
+    "directionalColor": "#fff2da",
+    "directionalIntensity": 3,
+    "skyColor": "#d8e9f7",
+    "groundColor": "#7b8067",
+    "hemisphereIntensity": 1.75,
+    "hazeColor": "#a9cde6",
+    "hazeClearMetres": 95,
+    "hazeFarMetres": 150,
+    "sunDiscColor": "#fff1c6",
+    "sunDiscEmissive": "#ffe9ae",
+    "sunDiscEmissiveIntensity": 0.6
+  },
+  "captureReport": [
+    {
+      "name": "gameplay",
+      "state": "running",
+      "position": [
+        8.680973052978516,
+        13.953618049621582,
+        1.742838978767395
+      ],
+      "errors": []
+    },
+    {
+      "name": "phone",
+      "state": "running",
+      "position": [
+        0.04513387009501457,
+        14.657033920288086,
+        -0.0018170669209212065
+      ],
+      "errors": []
+    }
+  ],
+  "homeScreenshot": {
+    "authorization": "User explicitly approved refreshing Dalmatia home screenshot earlier in session",
+    "source": "home-screenshot.png",
+    "sourceSha256": "c920ab0594e3fbfc20d89339dc422ba430e4b05af51b5aa1ab17c80fe6078da5",
+    "output": "assets/images/scenes/dalmatia.webp",
+    "outputSha256": "02e93b6fa09df7c3cb3ce0a3318b062351bc3d7dbe2ee643089ea47f6b5bab19",
+    "size": [
+      600,
+      375
+    ],
+    "preparation": "Pillow RGB Lanczos 600x375, WebP quality=90 method=6"
+  }
+}

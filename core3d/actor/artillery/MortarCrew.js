@@ -4,14 +4,16 @@ import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js'
 import Health from '/core/gameplay/Health.js'
 import { loadedModel } from '/core3d/assets/models.js'
 import dressFighter from '/core3d/actor/characters/dressFighter.js'
-import { italianLooks } from '/core3d/actor/derived/ww2/italianLooks.js'
+import { figureOf } from '/core3d/actor/looks/lookBook.js'
 import { regular } from '/core3d/actor/derived/ww2/partisanLooks.js'
 import { fitCrewPose } from './crewPose.js'
 import { makeMortar, makeRound, models as mortarModels } from './mortarModel.js'
 import { durability } from '/core/gameplay/durability.js'
 import BarrelFlash from '/core3d/actor/BarrelFlash.js'
 
-const looks = [italianLooks.rifle, italianLooks.rifleBag]
+// two soldiers of the look book's Italians, as at Jablanica
+const looks = [figureOf('italian', 'grigioverde', { face: 'lik-1', kit: 'torbice', branch: 'pesadija', weapon: 'kar98k' }),
+  figureOf('italian', 'grigioverde', { face: 'lik-3', kit: 'torba', branch: 'pesadija', weapon: 'kar98k' })]
 export const models = [...mortarModels, ...looks.map(look => look.model), regular]
 const point = (x, y, z) => new THREE.Vector3(x, y, z)
 const up = point(0, 1, 0)

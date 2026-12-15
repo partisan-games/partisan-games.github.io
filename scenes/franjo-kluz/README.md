@@ -8,7 +8,7 @@
 - **Dužina.** Misija traje oko dva minuta: posle prvog dela dolaze novi rasporedi istih vrsta neprijatelja (skladište, pojas PVO, kolone, poslednja linija pred pistom), bez doslovnog ponavljanja (vlasnik).
 - **Municija** je ograničena za ceo let, bez goriva; metaka ima četiri puta više nego što ih avion sam nosi, a bombi 16, koliko je Potez 25 nosio na nosačima ispod krila ([izvor](https://1000aircraftphotos.com/Contributions/BregeriePierre/9409.htm)).
 - **Šteta.** Oklop izdrži više metaka, a bomba uništava svaki cilj; oboren lovac pada goreći i na tlu uništava sve u krugu bombe.
-- **Lovci** prolaze iznad ili ispod aviona; sudar sa živim neprijateljem ruši oba, a olupina samo teško ošteti Potez. Osmatrač sam gađa lovce iza aviona, a igrač puca iz prednjeg mitraljeza.
+- **Lovci** prolaze iznad ili ispod aviona; sudar sa živim neprijateljem ruši oba, a olupina samo teško ošteti Potez. Osmatrač sam gađa lovce iza aviona, ali u maskiranom letu tek one koji su otvorili vatru ili posle uzbune, da ne oda avion; igrač puca iz prednjeg mitraljeza.
 - **Redosled.** Misije idu redom bez ekrana izbora, sledeća ne troši žeton, a nova igra počinje prvom ([Potez](../../core/gameplay/bodies/aircraft/Potez.js), [scena](Main.js), [misije](missions.js)).
 
 **Misije:**

@@ -1,5 +1,29 @@
 import globals from 'globals'
 
+const lookBookOnly = 'A character in a game is a look of the look book: choose it by name with figureOf of /core3d/actor/looks/lookBook.js.'
+/** The raw figures of the partisans, `names` of their looks' module, which only the look book dresses. */
+const rawFigures = names => [{ name: '/core3d/actor/derived/ww2/partisanLooks.js', importNames: names, message: lookBookOnly }]
+
+// browser timers caused bugs in games: they keep running through pause, game over and a switch to another game
+const gameTimeOnly = [{
+  selector: "MethodDefinition[key.name='update'] CallExpression[callee.name='setTimeout']",
+  message: 'update() runs every frame, so this schedules a new timer each frame; count game time with dt instead.',
+}, {
+  selector: "CallExpression[callee.name='setTimeout']:not(MethodDefinition[key.name='update'] CallExpression)",
+  message: 'A browser timer keeps running through pause and into the next game; use after() of the session scopes (this.session.gameplay or presentation) or of an actor clock.',
+}, {
+  selector: "CallExpression[callee.name='setInterval'], CallExpression[callee.property.name='setInterval']",
+  message: 'An interval keeps running through pause and after the game ends; count game time with dt in update() instead.',
+}, {
+  selector: "CallExpression[callee.object.name=/^(Date|performance)$/][callee.property.name='now'], NewExpression[callee.name='Date']",
+  message: 'Wall-clock time runs on through pause and after the game ends; count game time with dt or read the session clock.',
+}]
+/** A path to a character's model written in a game: it dresses a raw figure the look book does not know. */
+const characterModelPath = {
+  selector: 'Literal[value=/(^|\\W)character\\W/], TemplateElement[value.raw=/(^|\\W)character\\W/]',
+  message: lookBookOnly,
+}
+
 export default [{
   ignores: ['libs/**', 'node_modules/**', 'test-results/**'],
 }, {
@@ -136,22 +160,9 @@ export default [{
     }],
   },
 }, {
-  // browser timers caused bugs in games: they keep running through pause, game over and a switch to another game
   files: ['core/**/*.js', 'core3d/**/*.js', 'scenes/**/*.js'],
   rules: {
-    'no-restricted-syntax': ['error', {
-      selector: "MethodDefinition[key.name='update'] CallExpression[callee.name='setTimeout']",
-      message: 'update() runs every frame, so this schedules a new timer each frame; count game time with dt instead.',
-    }, {
-      selector: "CallExpression[callee.name='setTimeout']:not(MethodDefinition[key.name='update'] CallExpression)",
-      message: 'A browser timer keeps running through pause and into the next game; use after() of the session scopes (this.session.gameplay or presentation) or of an actor clock.',
-    }, {
-      selector: "CallExpression[callee.name='setInterval'], CallExpression[callee.property.name='setInterval']",
-      message: 'An interval keeps running through pause and after the game ends; count game time with dt in update() instead.',
-    }, {
-      selector: "CallExpression[callee.object.name=/^(Date|performance)$/][callee.property.name='now'], NewExpression[callee.name='Date']",
-      message: 'Wall-clock time runs on through pause and after the game ends; count game time with dt or read the session clock.',
-    }],
+    'no-restricted-syntax': ['error', ...gameTimeOnly],
   },
 }, {
   // layers, lowest first: core/runtime, core/gameplay and core/collision, core/io, ui, core, core3d, scenes; a module imports only from lower layers
@@ -203,7 +214,19 @@ export default [{
         regex: '(^|/)scenes/',
         message: 'A story shows a block of the library: it does not import games; move what it needs next to the block.',
       }],
+      paths: rawFigures(['variants', 'resistanceFighterModel', 'lowpoly', 'riflemanModel', 'infantryModels']),
     }],
+  },
+}, {
+  // a game dresses a character only in a look of the look book, so a look dropped from the catalogue is gone everywhere
+  files: ['scenes/**/*.js'],
+  rules: {
+    'no-restricted-imports': ['error', {
+      paths: [...rawFigures(['variants', 'regular', 'resistanceFighterModel', 'lowpoly', 'riflemanModel', 'infantryModels']),
+        { name: '/core3d/actor/derived/ww2/Partisan.js', importNames: ['partisanModel'], message: lookBookOnly }],
+    }],
+    // the rule of every game's time, with the path of a character's model, as a later rule of a file replaces an earlier one
+    'no-restricted-syntax': ['error', ...gameTimeOnly, characterModelPath],
   },
 }, {
   // the rules, the runtime and collision geometry are plain logic that every game shares: they must not reach into games, the page or rendering

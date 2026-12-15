@@ -5,6 +5,7 @@ import WarDebris, { TruckDebris, createScorch, scorchPicture, warDebris } from '
 import { wreckModel as gunWreck } from '/core3d/actor/derived/Cannon.js'
 import { assets } from '/config.js'
 import { roadAt } from './enemies.js'
+import { mayRest } from './resting.js'
 
 /**
  * Where the fighting of the days before passed along the road, between the ambushes: at each place `at` metres from
@@ -23,7 +24,7 @@ export const battlefields = [
 
 /**
  * Everything lies loose, for the car to hit and shove, each of its `mass` in kilograms: a lorry burnt to its frame, a
- * gun, a barrel, an ammunition box. `litter` pieces lie `spread` metres round each wreck, `scorch` metres across the
+ * gun, a barrel, an ammunition box. `litter` pieces lie `spread` metres round each wreck, always clear of it, `scorch` metres across the
  * burnt patch on the first level ground from it toward the road; a place blocked by something kept clear moves `shift` metres along the road.
  */
 const mass = { lorry: 1500, gun: 1000, barrel: 60, 'ammunition-box': 25 }
@@ -44,7 +45,8 @@ export function layWarTraces({ curve, groundAt, physics, clear, random = seeded(
   const scorchMap = new THREE.TextureLoader().load(assets.images + scorchPicture)
   const blocked = (x, z, apart) => clear.some(([cx, cz, r]) => Math.hypot(cx - x, cz - z) < r + apart)
 
-  // a visual inside an unseen box of its size, the box's bottom on the highest ground under it
+  // a visual inside an unseen box of its size, the box's bottom on the highest ground under it; gives how far its
+  // corners reach from its middle
   const loose = (visual, x, z, yaw, kilograms) => {
     const box = new THREE.Box3().setFromObject(visual)
     const size = box.getSize(new THREE.Vector3()), middle = box.getCenter(new THREE.Vector3())
@@ -58,6 +60,8 @@ export function layWarTraces({ curve, groundAt, physics, clear, random = seeded(
     body.position.set(x, ground + size.y / 2 + .05, z)
     body.rotation.y = yaw
     physics.add(body, kilograms)
+    mayRest(body)
+    return reach
   }
 
   const flat = (x, z) => {
@@ -90,16 +94,18 @@ export function layWarTraces({ curve, groundAt, physics, clear, random = seeded(
 
     // pushed off the road, at a slant to it
     const yaw = Math.atan2(way.x, way.z) + (random() - .5) * 1.2
+    let reach
     if (wreck === 'lorry') {
       const lorry = new TruckDebris('truck')
       lorry.setState('wreck')
       wrecks.push(lorry)
-      loose(lorry.mesh, x, z, yaw, mass.lorry)
-    } else loose(loadedModel(gunWreck).clone(true), x, z, yaw + Math.PI / 2, mass.gun)
+      reach = loose(lorry.mesh, x, z, yaw, mass.lorry)
+    } else reach = loose(loadedModel(gunWreck).clone(true), x, z, yaw + Math.PI / 2, mass.gun)
 
     for (let i = 0; i < litter.count; i++) {
       const kind = i === 1 ? 'ammunition-box' : 'barrel'
-      const angle = random() * Math.PI * 2, away = THREE.MathUtils.lerp(...litter.spread, random())
+      // never inside the wreck, out of which the ground's solver would push it down through the land
+      const angle = random() * Math.PI * 2, away = Math.max(THREE.MathUtils.lerp(...litter.spread, random()), reach + 1)
       loose(new WarDebris(kind).mesh, x + Math.cos(angle) * away, z + Math.sin(angle) * away, random() * Math.PI * 2,
         mass[kind])
     }

@@ -6,7 +6,7 @@ Zajednička osnova za razvoj 2D i 3D igara, sa istorijski zasnovanim sadržajem.
 
 | Oblast | Autoritativno mesto | Sadržaj |
 |---|---|---|
-| Tenkovi | [Enciklopedija](../pages/enciklopedija.html#tenkovi), podaci u [tanks](../data/theatre/tanks.json) i [armoredVehicles](../data/theatre/armoredVehicles.json) | Tenkovi, tankete, samohodni topovi i oklopna vozila svih vojski na jugoslovenskom ratištu, sa izvorima i napomenama o neutvrđenim tipovima. |
+| Tenkovi | [Tenkovi](../pages/enciklopedija.html#tenkovi) i [oklopna vozila](../pages/oklopna.html), podaci u [tanks](../data/theatre/tanks.json) i [armoredVehicles](../data/theatre/armoredVehicles.json) | Tenkovi, tankete, samohodni topovi i oklopna vozila svih vojski na jugoslovenskom ratištu, sa izvorima i napomenama o neutvrđenim tipovima. |
 | Avioni | [Enciklopedija](../pages/avioni.html), podaci u [aircraft](../data/theatre/aircraft.json), istraživanje u [avijaciji](references/ww2-yu/avijacija/README.md) | Avioni svih vojski na jugoslovenskom ratištu, i oružje koje puca napred, municija i bombe svakog 3D aviona, sa izvorima. |
 | Brodovi | [Enciklopedija](../pages/brodovi.html), podaci u [ships](../data/theatre/ships.json), istraživanje u [mornarici](references/ww2-yu/mornarica/README.md) | Brodovi Mornarice NOVJ, njihovih protivnika i saveznika na Jadranu, sa izvorima. |
 | Statistike modela | [STATISTIKE](STATISTIKE.md) | Stvarni podaci tenkova, vozila, aviona, brodova i topova, kao izvor vrednosti u kodu. |

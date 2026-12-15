@@ -122,6 +122,12 @@ canvas {
   display: none;
 }
 
+/* a finger on the game plays it, never scrolling or zooming the page, however many fingers tap at once */
+#canvas-2d,
+#canvas-3d {
+  touch-action: none;
+}
+
 img {
   max-width: 100%;
   height: auto;
@@ -247,6 +253,11 @@ button {
   overflow-y: auto;
 }
 
+/* a message over the game is only words: a finger on it reaches the game and its controls beneath */
+.message .central-screen {
+  pointer-events: none;
+}
+
 .central-screen .key-hint {
   font-size: .8em;
   opacity: .6;
@@ -270,6 +281,17 @@ button {
   margin: 0;
   padding: 0;
   border: 0;
+}
+
+/* a finger hits the whole label of a choice, so on a touch screen it is as tall as a button */
+@media (pointer: coarse) {
+  .mode-choice label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 6px;
+  }
 }
 
 /*
@@ -341,20 +363,9 @@ button {
   }
 }
 
-/* a choice of four under the start report, in two rows of two, so it does not widen the window past the report */
-.two-by-two-select {
-  display: grid;
-  grid-template-columns: repeat(2, auto);
-  justify-content: center;
-}
-
-/* the last of an odd number takes both columns, in their middle */
-.two-by-two-select > :last-child:nth-child(odd) {
-  grid-column: span 2;
-  justify-self: center;
-}
-
+/* in a window too low for it the window scrolls, rather than squeezing the pictures too flat for a finger */
 .aircraft-select {
+  flex-shrink: 0;
   gap: 16px;
   max-height: 55vh;
   overflow-y: auto;
@@ -378,7 +389,8 @@ button {
   }
 }
 
-/* on a phone lying sideways the choices shrink so they fit on the screen side by side */
+/* on a phone lying sideways the choices shrink so they fit on the screen side by side; four do not fit the narrow
+   window of a start report, and so take `filled-two-by-two-select` */
 @media (max-height: 500px) {
   .game-screen-select input[type="image"] {
     min-width: 130px;
@@ -395,10 +407,6 @@ button {
       min-width: 0;
       height: 64px;
     }
-  }
-
-  .two-by-two-select {
-    grid-template-columns: repeat(4, auto);
   }
 }
 
@@ -424,6 +432,11 @@ button {
 @media (max-height: 500px) {
   .filled-two-by-two-select {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    /* the font's own size, so the longest name, Supermarine, fits a quarter of the window */
+    label {
+      font-size: 8px;
+    }
   }
 }
 
@@ -580,6 +593,11 @@ body:has(#ui .top-right) .pause-button {
 body:has(#ui .top-right):has(#ui .top-left) .pause-button {
   left: 50%;
   transform: translateX(-50%);
+}
+
+/* the corners keep clear of a pause button in the middle of the top edge, a long row, as of bombs, wrapping instead */
+body:has(#ui .top-right):has(#ui .top-left):has(.pause-button:not([hidden])) :is(.top-left, .top-right) {
+  max-width: calc(50% - var(--pause-size) / 2 - var(--spacing) * 2);
 }
 
 /* the pause button of a touch screen in the middle of the top edge moves what the HUD has there below it */

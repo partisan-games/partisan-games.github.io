@@ -7,3 +7,7 @@ Ima 7223 trouglova, materijala 6, slika 0; fajl 0,79 MB. U katalogu je zasebna s
 Gusenice ostaju originalne, bez [trake](../../../../docs/OBRADA-3D.md#delovi-koje-igra-okreće), jer traka ne prati ovu gusenicu (vlasnik: ne mora).
 
 Skrivene strane i naličja [model.glb](model.glb) skinuti su [glb-without-backfaces.py](../../../../scripts/glb-without-backfaces.py) i [glb-without-hidden.py](../../../../scripts/glb-without-hidden.py), sa 7.223 na 5.959 trouglova; delovi koji se pomeraju ostali su celi, a snimci iz osam uglova su isti.
+
+## Priprema materijala vozila
+
+Strogo jednake definicije materijala objedinjene su sa šest na četiri, uz identične komprimovane geometrijske tokove i čvorove. Katalog meri osam umesto deset crtanja istog kadra. Fajl je 316.232 umesto 316.580 bajtova. Provereni su izgled, vožnja i uništenje. [Ulazi, ponovljivi postupak i merenja](../../../images/sources/vehicles/material-review/README.md).

@@ -1,0 +1,21 @@
+{
+  "terrainFile": "scenes/jablanica/Canyon.js",
+  "terrainBeforeSha256": "d4594a5ec6ba3bae7bb5c75d69cd9a9bed913de44e6eac09b45260d1d1cd3d43",
+  "texture": "assets/images/textures/terrain/snow.jpg",
+  "textureSha256": "fd1c04e1401b4a9694ddd004b132f6dc9d919b57a183cdd6ae6b94e459375fee",
+  "textureOrigin": "Existing repository texture, reused without changes",
+  "scope": "Ground material only; no geometry, collisions, camera, weapon or balance changes",
+  "terrainAfterSha256": "db100cbf9cf17daf928490e78dead22acb1af02635b97d9950545c731c771eac",
+  "homeScreenshot": {
+    "source": "home-screenshot.png",
+    "sourceSha256": "32520f8dc8f411cea496e64582b49dd71df8f2fb5f077ae154bc84825efa4af9",
+    "capture": "Started via Start mission; held Space 850ms, released, waited 900ms. A short real firing sequence, not a completed round.",
+    "output": "assets/images/scenes/jablanica.webp",
+    "outputSha256": "d0d0ed867a97b3fc0628d8d895d2ec89140b4721df7f4169f6a4f11c6207dcf8",
+    "outputSize": [
+      600,
+      375
+    ],
+    "preparation": "Pillow RGB, Lanczos 600x375, WebP quality=90 method=6"
+  }
+}

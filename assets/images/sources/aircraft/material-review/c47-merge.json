@@ -1,0 +1,55 @@
+{
+  "input": {
+    "file": "assets/models/aircraft/douglas-c-47/art-source/materials-merge-before.glb",
+    "bytes": 258872,
+    "sha256": "7c6c3eb9e77a2addb027f488a8ab3f9cb7b1b16a6d8fe89723d3ec64073e315d"
+  },
+  "output": {
+    "file": "assets/models/aircraft/douglas-c-47/model.glb",
+    "bytes": 223696,
+    "sha256": "c4562182af74d426dd131371aa762873b64b4be4afad1ac48cf0f6c6fe4fd961"
+  },
+  "comparison": {
+    "triangles": 12550,
+    "maxPosition": 0.091064453125,
+    "maxNormal": 0,
+    "maxUV": 1.2040138244628906e-05,
+    "size": 7.518405811545706,
+    "images": "identical bytes",
+    "nodes": "identical",
+    "runtimeMaxPositionMetres": 8.432743184050976e-05
+  },
+  "renderer": [
+    {
+      "version": "before",
+      "loaded": 1,
+      "calls": 56,
+      "triangles": 12798
+    },
+    {
+      "version": "candidate",
+      "loaded": 1,
+      "calls": 23,
+      "triangles": 12798
+    },
+    {
+      "version": "exact",
+      "loaded": 1,
+      "calls": 23,
+      "triangles": 12798
+    }
+  ],
+  "materials": {
+    "before": 46,
+    "after": 18
+  },
+  "primitives": {
+    "before": 51,
+    "after": 20
+  },
+  "scale": {
+    "before": 6.561,
+    "after": 7.518405811545706
+  },
+  "recipe": "node assets/images/sources/aircraft/material-review/merge-c47.mjs NEW_OUTPUT.glb"
+}

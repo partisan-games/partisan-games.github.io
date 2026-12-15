@@ -7,13 +7,14 @@ import GrenadeInHand from '/core3d/actor/characters/GrenadeInHand.js'
 import GrenadeModel, { grenadeModels } from '/core3d/actor/GrenadeModel.js'
 import { grenadier as germanGrenadier } from '/core3d/actor/derived/ww2/GermanSoldier.js'
 import { description as chetnik } from '/core3d/actor/derived/ww2/Chetnik.js'
+import { dressedAs } from '/core3d/actor/looks/lookBook.js'
 
 /** The clips of a bomber: he waits crouched, stands and throws, flinches and falls. */
 export const clips = ['idle', 'crouch', 'throw', 'hit', 'dead']
 
 /** The bombers: the German rifleman with his stick grenades, and the Chetnik with spoon grenades. */
 export const bombers = {
-  german: { description: withClips(germanGrenadier, clips), grenade: 'stick' },
+  german: { description: withClips(dressedAs(germanGrenadier, 'germanRifleman'), clips), grenade: 'stick' },
   chetnik: { description: withClips(withGrenades(chetnik, 'spoon'), clips), grenade: 'spoon' },
 }
 

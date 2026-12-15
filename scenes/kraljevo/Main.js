@@ -28,10 +28,9 @@ import { buildValleyFloor, groundHeight, layValley } from './valley.js'
 import { description as germanMachineGunnerFull } from '/core3d/actor/derived/ww2/GermanMachineGunnerMG34.js'
 import { description as ssSoldierFull } from '/core3d/actor/derived/ww2/SSSoldier.js'
 import facesInTurn from '/core3d/actor/characters/facesInTurn.js'
-import { ssGunnerDresses } from '/core3d/actor/derived/ww2/ssGunnerLook.js'
-import { ssRiflemanDresses } from '/core3d/actor/derived/ww2/ssRiflemanLook.js'
+import { dressedAs, facesOf } from '/core3d/actor/looks/lookBook.js'
 import { description as naziOfficerFull } from '/core3d/actor/derived/ww2/NaziOfficer.js'
-import { grenadier as germanGrenadier, dressesOfRiflemen } from '/core3d/actor/derived/ww2/GermanSoldier.js'
+import { grenadier as germanGrenadier } from '/core3d/actor/derived/ww2/GermanSoldier.js'
 import withClips, { fighterClips, modelsOf } from '/core3d/actor/characters/withClips.js'
 import { learnClip, requestClip } from '/core3d/actor/characters/laterClips.js'
 import GrenadeHand from '/core/gameplay/bodies/characters/GrenadeHand.js'
@@ -46,22 +45,27 @@ import Assault, { Squad } from '/core/gameplay/controllers/Assault.js'
 import { description as partisanFull } from '/core3d/actor/derived/ww2/Partisan.js'
 import { description as partisanLowpolyFull } from '/core3d/actor/derived/ww2/PartisanLowpoly.js'
 import { description as resistanceFighterFull } from '/core3d/actor/derived/ww2/ResistanceFighter.js'
-import { description as chetnikFull, chetnikFaces } from '/core3d/actor/derived/ww2/Chetnik.js'
-import { description as chetnikSubaraFull, dressSubaraOf, subaraFaces } from '/core3d/actor/derived/ww2/ChetnikSubara.js'
+import { description as chetnikFull } from '/core3d/actor/derived/ww2/Chetnik.js'
+import { description as chetnikSubaraFull } from '/core3d/actor/derived/ww2/ChetnikSubara.js'
 import { danica, wornModels, zora } from '/core3d/actor/derived/ww2/PartisanWomen.js'
 import { durability } from '/core/gameplay/durability.js'
 import { texts } from '/scenes/texts.js'
 import { uiTexts } from '/ui/texts.js'
 import { attackLabels } from '/core/io/keys.js'
 
+/** The dresses of `character`'s default look in each of its faces of the look book, for a level to give in turn. */
+const facedDresses = character => facesOf(character).map(({ dress }) => dress)
+
 const text = texts.kraljevo
 
 // each man only fights where he stands or moves up; the German riflemen share one model, whose grenadiers also throw,
 // a clip that loads after it (`loadThrow`)
 const [partisan, partisanLowpoly, resistanceFighter, chetnik, chetnikSubara, germanMachineGunner, ssSoldier, naziOfficer] =
-  [partisanFull, partisanLowpolyFull, resistanceFighterFull, chetnikFull, chetnikSubaraFull, germanMachineGunnerFull, ssSoldierFull,
-    naziOfficerFull].map(description => withClips(description, fighterClips))
-const germanRifleman = withClips(germanGrenadier, fighterClips)
+  [dressedAs(partisanFull, 'koca'), dressedAs(partisanLowpolyFull, 'sava'), dressedAs(resistanceFighterFull, 'worker'),
+    dressedAs(chetnikFull, 'chetnikRifleman'), dressedAs(chetnikSubaraFull, 'chetnikGunner'),
+    dressedAs(germanMachineGunnerFull, 'ssGunner'), dressedAs(ssSoldierFull, 'ssRifleman'), dressedAs(naziOfficerFull, 'ssOfficer')]
+    .map(description => withClips(description, fighterClips))
+const germanRifleman = withClips(dressedAs(germanGrenadier, 'germanRifleman'), fighterClips)
 // two of the six partisans are women (owner, 2026-12-02)
 const women = [danica, zora]
 const [danicaFighter, zoraFighter] = women.map(({ description }) => withClips(description, fighterClips))
@@ -77,8 +81,8 @@ const formation = [
   { description: partisanLowpoly, x: 8, z: -40 },
   { description: zoraFighter, x: 10.5, z: -40 },
   // the second Chetnik of each kind with another face, so the two do not look alike
-  { description: { ...chetnik, dress: chetnikFaces.young }, x: -8, z: -40 },
-  { description: { ...chetnikSubara, dress: dressSubaraOf(subaraFaces.angular) }, x: -10.5, z: -40 },
+  { description: dressedAs(chetnik, 'chetnikRifleman', 'original', { face: 'mladji' }), x: -8, z: -40 },
+  { description: dressedAs(chetnikSubara, 'chetnikGunner', 'original', { face: 'ostrije' }), x: -10.5, z: -40 },
 ]
 
 /** The tank beside the player's, the one not chosen, as a tank the game drives, its model facing -z. */
@@ -207,8 +211,8 @@ export default class Tank3DScene extends Scene3D {
     // each holds his post behind his cover, facing down the road (-z), and fights as the insurgents do, from where he
     // stands: a squad with no line to take
     const holding = new Squad({ lines: [], spots: [] })
-    const faced = facesInTurn(new Map([[ssSoldier, ssRiflemanDresses], [germanMachineGunner, ssGunnerDresses],
-      [germanRifleman, dressesOfRiflemen]]))
+    const faced = facesInTurn(new Map([[ssSoldier, facedDresses('ssRifleman')], [germanMachineGunner, facedDresses('ssGunner')],
+      [germanRifleman, facedDresses('germanRifleman')]]))
     lines.forEach((line, i) => {
       for (const { arm, kind = arm, ...post } of line) {
         const { body, model } = makeCharacter(faced(defenders[kind]),

@@ -138,9 +138,13 @@ export default class FranjoKluzScene extends Scene2D {
     this.airfields = [departure, this.aerodrom].filter(Boolean)
     this.ruina = new WorldSprite('game-ready/scenery/franjo-kluz/ruina.webp', { camera, groundY: this.groundLevel, x: ruinX })
 
-    /** What the plane's guns and bombs can hit, what the observer fires back at, and what it can crash into. */
+    /**
+     * What the plane's guns and bombs can hit, the raiders its rounds can hit, those the observer fires back at, and
+     * what it can crash into. The observer fires only at raiders that know the plane is hostile, or he gives it away.
+     */
     this.targets = []
     this.fighters = []
+    this.foes = []
     this.solids = []
     /** The view's left and right in metres, which keep the plane in it. */
     this.bounds = { min: 0, max: toMeters(viewport.width) }
@@ -157,7 +161,7 @@ export default class FranjoKluzScene extends Scene2D {
     this.audioPlayer = () => this.playerView
     this.input = new Input(inputLayouts.potez)
     this.controllers.push(new PlaneKeys(this.player, { input: this.input, bombKey: inputLayouts.potez.bombKey }),
-      new RearGunner(this.player, { fighters: this.fighters }))
+      new RearGunner(this.player, { fighters: this.foes }))
     /** How many shots and bombs the plane has let go, which give away a disguised plane to the enemy who sees them. */
     this.attacksSeen = 0
 
@@ -307,6 +311,7 @@ export default class FranjoKluzScene extends Scene2D {
     for (const body of bodies) {
       if (body.dead || this.alerted.has(body)) continue
       this.alerted.add(body)
+      if (this.fighters.includes(body)) this.foes.push(body)
       this.release(body, Sentry)
       this.controllers.push(this.gunnerFor(body))
     }
@@ -383,6 +388,7 @@ export default class FranjoKluzScene extends Scene2D {
     this.inPlay.add(body)
     this.targets.push(body)
     this.fighters.push(body)
+    if (this.alarm.raised || this.alerted.has(body)) this.foes.push(body)
     this.solids.push(body)
     this.world.objects.splice(this.world.objects.indexOf(this.player), 0, body, view)
     this.syncSounds()
@@ -390,7 +396,7 @@ export default class FranjoKluzScene extends Scene2D {
 
   /** Takes `body` out of the lists the plane fights; its view stays to show its crash. */
   leaveFight(body) {
-    for (const list of [this.targets, this.fighters, this.solids]) if (list.includes(body)) list.splice(list.indexOf(body), 1)
+    for (const list of [this.targets, this.fighters, this.foes, this.solids]) if (list.includes(body)) list.splice(list.indexOf(body), 1)
   }
 
   /**
@@ -423,6 +429,7 @@ export default class FranjoKluzScene extends Scene2D {
     this.alarm.raised = true
     this.siren.sounds[0].play()
     this.openFire(this.armed)
+    this.foes.splice(0, this.foes.length, ...this.fighters)
   }
 
   /**

@@ -20,7 +20,7 @@ export default class TankSprite extends BodySprite {
     wreckFor(art.src)
     this.shellLayer = shellLayer
     this.barrel = new Barrel(barrel, this)
-    this.barrel.position.z = z
+    this.barrel.position.z = z + (barrel.behind ? .01 : 0)
     this.flash = new MuzzleFlash(camera ?? { cameraX: 0, cameraY: 0 })
     this.flash.position.z = z
     this.armorHits = art.damageSrc && new GameObject2D(art.damageSrc, { visible: false })

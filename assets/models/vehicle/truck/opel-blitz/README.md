@@ -13,3 +13,7 @@ Ima 2.562 trougla (od 5.241), materijala 3, slika 9; fajl je 144 KB (od 266 KB):
 Pixel art je podrazumevani izgled (`scripts/pixel-models.py opel-blitz`); original bez krstova na vratima je u `art-source/`. Krstovi su dodaci u `data/markings.json`, uz partizanske zvezde na istim mestima.
 
 Skrivene strane i naličja [model.glb](model.glb) skinuti su [glb-without-backfaces.py](../../../../../scripts/glb-without-backfaces.py) i [glb-without-hidden.py](../../../../../scripts/glb-without-hidden.py), sa 2.610 na 2.500 trouglova; delovi koji se pomeraju ostali su celi, a snimci iz osam uglova su isti.
+
+## Priprema materijala vozila
+
+Potvrđeno crna emisivna mapa trupa uklonjena je zajedno sa faktorom emisije, pa efektivna emisija ostaje nula. Zatim je uklonjena samo oslobođena slika i tekstura. GLB je manji za 276 bajtova, a registrovani izvorni izgled za 272. UV, normale i komprimovani geometrijski tokovi čuvaju iste bajtove. Prikaz je upoređen u katalogu. [Ulazi, ponovljivi postupak i merenja](../../../../images/sources/vehicles/material-review/README.md).

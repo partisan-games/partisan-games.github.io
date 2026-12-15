@@ -6,3 +6,7 @@ Vlasnik ju je preuzeo kao GLB „Steam locomotive DRB Baureihe 50”, autor [Dav
 
 Ima 2.340 trouglova (pre decimacije 3.120; BR 52 sa tenderom 5.995), jedan materijal i dve slike smanjene sa 1024 na 512 px, WebP; fajl je 110 KB (bio 2,2 MB). U igri vuče vozove na stanicama u [Ratweeku](../../../../../scenes/ratweek/route.js), preko [Train](../../../../../core3d/actor/derived/Train.js); u katalogu pod Vozovi. [Decimirana](../../../../../docs/OBRADA-3D.md#smanjenje-trouglova) binarnom pretragom (`--texels 1 --shading 3 --tolerance .004`), bez razlike na snimcima iz kataloga; na 2.241 i ispod menja se senčenje tendera, a na 1.560 i oblik tendera i dimnjaka.
 Crna je po vlasnikovom zahtevu: sivi delovi slike potamnjeni na 30%, crveni i beli ostaju.
+
+## Priprema materijala vozila
+
+U pakovanoj mapi povećan je samo zeleni kanal hrapavosti na neprozirnim crnim i crvenim bojenim površinama. Najmanja nova vrednost je 217/255. Svetli metalni detalji, alfa izrezi, paoci i ostali kanali čuvaju prethodne podatke. Ista obrada postoji u izvornom izgledu. Bezgubitna mapa uvećava svaki GLB za 117.108 bajtova. Dva ista kataloška ugla potvrđuju uklonjen široki beli odsjaj kotla. [Ulazi, ponovljivi postupak i merenja](../../../../images/sources/vehicles/material-review/README.md).

@@ -128,6 +128,7 @@ test('Franjo Kluz: far along the valley, the front gun fires in view at a fighte
 
 test('Franjo Kluz: far along the valley, the observer fires back in view at a fighter chasing the plane and hits it', async t => {
   const scene = await kluz(t)
+  scene.soundAlarm()
   const { player } = scene
   const raider = scene.raiders.find(({ body }) => body.constructor.name === 'Fighter')
   scene.enterRaider(raider, { fromBehind: true })

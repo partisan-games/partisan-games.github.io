@@ -7,8 +7,8 @@ import { frontSoldier } from '/core/gameplay/bodies/soldiers/FrontSoldier.js'
 import { hits, toughness } from '/core/gameplay/durability.js'
 import { guns } from '/core3d/actor/derived/ww2Guns.js'
 import CoverSoldierModel, { coverSoldiers } from '/core3d/actor/soldiers/CoverSoldierModel.js'
-import { meshModel as lowpolyGerman, dressOf as dressLowpolyGerman } from '/core3d/actor/derived/ww2/GermanLowpoly.js'
-import { mountainTroops } from '/core3d/actor/derived/ww2/heerUnits.js'
+import { meshModel as lowpolyGerman } from '/core3d/actor/derived/ww2/GermanLowpoly.js'
+import { dressedAs } from '/core3d/actor/looks/lookBook.js'
 import BuildingModel from '/core3d/actor/buildings/BuildingModel.js'
 import { towerLowpolyModel, factoryModel, factoryChimney } from '/core3d/actor/buildings/buildingModels.js'
 import { bridgeModel } from '/core3d/actor/buildings/Railway.js'
@@ -32,8 +32,8 @@ const columnModels = { truck: warDebris.truck.model, 'armored-car': vehicles['sd
 const walkingHorse = { length: 2.4, height: 1.7, width: .7 }
 
 /** The German rifleman of cover as the lowpoly one, in his unit of the mountain troops. */
-const rifleman = { ...coverSoldiers.german, model: { ...coverSoldiers.german.model, file: lowpolyGerman.file },
-  dress: dressLowpolyGerman({ unit: mountainTroops }) }
+const rifleman = dressedAs({ ...coverSoldiers.german, model: { ...coverSoldiers.german.model, file: lowpolyGerman.file } },
+  'germanLowpoly', 'feldgrau', { unit: 'brdske-jedinice' })
 
 /** What the route's landmarks are drawn with, to load before the flight. */
 export const landmarkModels = [factoryModel, towerLowpolyModel, bridgeModel, ...trainModelsOf([...freightEngine, ...wagons]),

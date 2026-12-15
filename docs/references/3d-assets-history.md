@@ -40,10 +40,10 @@ Pregledano: svih 46 foldera u [ww2/armored cars](https://github.com/mudroljub/3d
 
 | Model u izvoru | U Jugoslaviji | Stanje |
 |---|---|---|
-| Soviet/BA-20 | zaplenjen, kod SS divizije Prinz Eugen, 1942 ([oklopna vozila](../../pages/enciklopedija.html#oklopna-vozila)) | uvezen ([README](../../assets/models/vehicle/armored-car/ba-20-2/README.md)) |
-| German/sdkfz232 Pusher-rad | osmotočkaš SS divizije Reich u Alibunaru, 1941 ([oklopna vozila](../../pages/enciklopedija.html#oklopna-vozila)) | uvezen ([README](../../assets/models/vehicle/armored-car/sdkfz-232-8rad/README.md)) |
+| Soviet/BA-20 | zaplenjen, kod SS divizije Prinz Eugen, 1942 ([oklopna vozila](../../pages/oklopna.html#oklopna-vozila)) | uvezen ([README](../../assets/models/vehicle/armored-car/ba-20-2/README.md)) |
+| German/sdkfz232 Pusher-rad | osmotočkaš SS divizije Reich u Alibunaru, 1941 ([oklopna vozila](../../pages/oklopna.html#oklopna-vozila)) | uvezen ([README](../../assets/models/vehicle/armored-car/sdkfz-232-8rad/README.md)) |
 | German/SDKFZ 231 8-Rad, sdkfz233, sdkfz234, sdkfz263, Sdkfz-250, Sdkfz-251, Kubelwagen, Kettenkrad; Soviet/BA-64 | | već u projektu |
-| German/SDKFZ 231 6-Rad, sdkfz231_6 Radial, sdkfz263_6 Radial | šestotočkaši, nepotvrđeni ([oklopna vozila](../../pages/enciklopedija.html#oklopna-vozila)) | ne uvozi se |
+| German/SDKFZ 231 6-Rad, sdkfz231_6 Radial, sdkfz263_6 Radial | šestotočkaši, nepotvrđeni ([oklopna vozila](../../pages/oklopna.html#oklopna-vozila)) | ne uvozi se |
 | British/AEC 1 | partizani su imali AEC Mk II sa topom 57 mm, a Mk I ima drugu kupolu | ne uvozi se |
 | Fiat F2F i Crossley 29M (Mađarska) | izvor o Jugoslaviji nije nađen | nepotvrđeno |
 | Vespa-Caproni; ostala britanska, čehoslovačka, francuska, japanska, poljska, sovjetska (BA-6, BA-10, BA-11, D-8, D-12) i američka kola; Pantservagen M38 | nisu bili u Jugoslaviji ili nema izvora | ne uvozi se |
@@ -55,7 +55,7 @@ Pregledano: [armored trains](https://github.com/mudroljub/3d-assets-history/tree
 | Model u izvoru | U Jugoslaviji | Stanje |
 |---|---|---|
 | Panzerlok BR57; artillery/ww2-gun, 105mm leFH 18/40, soviet/RM-38; Ju 87, Bf 109 | | već u projektu |
-| BP 45, vagoni sa topom, flakom i Panzerwerferom | na Balkanu su bili vozovi BP-42 ([oklopna vozila](../../pages/enciklopedija.html#oklopna-vozila)); izvor za ove vagone nije nađen | komandni vagon uvezen ([README](../../assets/models/vehicle/train/bp-command-car/README.md)); artiljerijsko-PVO vagon ne, jer nijedan izvor ne stavlja Panzerwerfer 42 na oklopni voz |
+| BP 45, vagoni sa topom, flakom i Panzerwerferom | na Balkanu su bili vozovi BP-42 ([oklopni vozovi](../../data/theatre/armoredTrains.json)); izvor za ove vagone nije nađen | komandni vagon uvezen ([README](../../assets/models/vehicle/train/bp-command-car/README.md)); artiljerijsko-PVO vagon ne, jer nijedan izvor ne stavlja Panzerwerfer 42 na oklopni voz |
 | 155mm Howitzer easy print (M1918) i better_howitzer | izvor o Jugoslaviji nije nađen | nepotvrđeno |
 | Panzerjäger-Triebwagen 51, sovjetski, poljski i čehoslovački vozovi | nema izvora | Tatra T18 uvezena, pa obrisana (vlasnik); 28mm Tatra ne, ista drezina; Panzerjäger-Triebwagen uvezen na vlasnikov zahtev ([README](../../assets/models/vehicle/train/panzerjaeger-triebwagen-51/README.md)), iako nijedan nije upotrebljen ([tank-afv](https://tank-afv.com/armored-trains/ww2/germany/panzerjagertriebwagen.php)); Danuta uvezena, pa obrisana: loš model (vlasnik); Krasnaja Zvezda ne, nema točkove (kit za kupljen N pogon), a delovi nisu u sklopu; `soviet-armoured-train-wagon-with-guns` uvezen na vlasnikov zahtev ([README](../../assets/models/vehicle/train/soviet-gun-wagon/README.md)), iako tip nije poznat |
 | soldiers | nepokretne figure za štampu; likovi u igri su rigovani ([OBRADA-3D](../LIKOVI-3D.md#rigovani-likovi)) | ne uvozi se |

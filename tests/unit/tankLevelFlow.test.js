@@ -22,6 +22,7 @@ test('the complete level keeps scrolling through its stages, ground combat, airc
   t.after(() => scene.end())
   await scene.init()
   await scene.prepare()
+  assert.match(scene.tankView.art.src, /t34-85-brigade-layers\.webp$/)
   t.mock.method(scene.ui, 'showMessage', () => {})
   // isolate the road's progress from survival skill; weapons and health have their own checks
   scene.player.health = new Health({ maximum: 1_000_000 })

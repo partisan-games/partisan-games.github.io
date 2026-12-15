@@ -31,7 +31,7 @@ export const looks = [{ id: 'pixel-art', name: 'Pixel art', dress: pixelOutfit({
   Tex_0534_0_dds: 'partisan/sutjeska-pixel-art/face.webp',
   Tex_0532_0_dds: 'partisan/sutjeska-pixel-art/eyes.webp',
 }) }]
-export const partisanTraits = { attackSound: 'rifle.mp3', body: { reach: 50 }, dress: looks[0].dress }
+export const partisanTraits = { attackSound: 'rifle.mp3', body: { reach: 50 } }
 const meshModel = { ...partisanModel, animDict }
 
 /** What to load; a game awaits requestModels(models) before it creates one of these. */
@@ -46,12 +46,6 @@ export const kocaPortrait = pixelDress({
   Tex_0534_0_dds: 'partisan/sutjeska-pixel-art/face-koca-1943.webp',
   Tex_0532_0_dds: 'partisan/sutjeska-pixel-art/eyes-koca-1943.webp',
 })
-
-/** The faces of `description`'s figure, as its dresses: his own, and his portrait over the rest of his dress. */
-export const kocaFacesOf = ({ dress }) => [dress, mesh => {
-  dress?.(mesh)
-  kocaPortrait(mesh)
-}]
 
 /** The same partisan with spoon grenades. */
 export const grenadier = withGrenades(description, 'spoon')

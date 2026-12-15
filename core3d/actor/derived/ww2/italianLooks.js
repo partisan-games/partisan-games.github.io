@@ -4,7 +4,6 @@ import { description as soldier } from './Soldier.js'
 import shapeM33 from './shapeM33.js'
 import soldierFace from './soldierFace.js'
 import { murgeInfantry, murgeMachineGunner } from '/core/actor/uniforms.js'
-import withDefaultLook from '/core/actor/withDefaultLook.js'
 import { accessory, wearAccessory } from '/core3d/actor/characters/accessories.js'
 
 const model = { ...soldier.model, size: 1.74, fitVisible: true, animDict: {} }
@@ -166,21 +165,3 @@ export function italianSoldier({ face = italianFaces[0], kits = [italianKits.pou
       } }
     } }
 }
-
-const named = (face, kit, branch, weapon) => italianSoldier({ face: italianFaces[face], kits: [italianKits[kit]],
-  branch: italianBranches[branch], weapon })
-
-// the soldiers of Jablanica and of the mortar crew, by name; a look a game asks for that is no longer here is the
-// default, the first
-export const italianLooks = withDefaultLook({
-  rifle: named(0, 'pouches', 'infantry', rifle),
-  riflePouches: named(1, 'pouches', 'infantry', rifle),
-  rifleBag: named(2, 'satchel', 'infantry', rifle),
-  rifleRoll: named(3, 'blanket', 'infantry', rifle),
-  mp40: named(4, 'pouches', 'infantry', mp40),
-  mp40Bag: named(5, 'satchel', 'infantry', mp40),
-  mg: named(6, 'pouches', 'machineGuns', mg),
-  mgRoll: named(7, 'blanket', 'machineGuns', mg),
-  mgPouches: named(8, 'pouches', 'machineGuns', mg),
-  mgBag: named(9, 'satchel', 'machineGuns', mg),
-}, 'rifle')

@@ -2,23 +2,19 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createPageElements } from './helpers/dom.js'
 
-// a character in a game looks as the first look of its story in the catalogue (docs/KATALOG.md)
-test('a character with looks of its own wears the first in the games, and its catalogue story shows it first', async() => {
-  createPageElements()
-  const { default: kinds } = await import('/catalog/stories/index.js')
-  const { prinzEugen } = await import('/core3d/actor/derived/ww2/ssUnits.js')
-  const modules = await Promise.all(['Partisan', 'PartisanLowpoly', 'SovietPartisan', 'ResistanceFighter', 'NaziOfficer',
-    'SSSoldier']
-    .map(name => import(`/core3d/actor/derived/ww2/${name}.js`)))
-  const stories = kinds.flatMap(kind => kind.stories)
-  for (const module of modules) {
-    const [first] = module.looks
-    // a look dressing by the unit and face chosen dresses the games with the badges of Prinz Eugen and its own face
-    assert.equal(module.description.dress, first.dress ?? first.dressOf({ unit: prinzEugen }), `${first.name} dresses the figure of the games`)
-    const story = stories.find(({ block, looks }) => looks && block?.description?.model?.file === module.description.model.file)
-    assert.ok(story, `a catalogue story of the figure in ${first.name}`)
-    assert.equal(story.looks[0].id, first.id, `${story.name} shows ${first.name} first`)
+// a game dresses a character only in a look of the look book, so its module gives a body and no clothes of its own
+test('the module of a character of the look book gives no dress, so a game wears only a look of the book', async() => {
+  const names = ['Partisan', 'PartisanAim', 'PartisanLowpoly', 'SovietPartisan', 'ResistanceFighter', 'NaziOfficer', 'SSSoldier',
+    'GermanSoldier', 'GermanLowpoly', 'GermanMachineGunner', 'GermanMachineGunnerMG34', 'GermanFlameThrower', 'ChetnikSubara',
+    'NaziAgent', 'Peko']
+  for (const name of names) {
+    const { description, grenadier } = await import(`/core3d/actor/derived/ww2/${name}.js`)
+    assert.equal(description.dress, undefined, name)
+    assert.equal(grenadier?.dress, undefined, `${name}'s grenadier`)
   }
+  const { commander, marshalLowpolyModule } = await import('/core3d/actor/derived/ww2/Tito.js')
+  assert.equal(marshalLowpolyModule.description.dress, undefined, 'Tito')
+  assert.equal(commander.dress, undefined, 'Tito as commander')
 })
 
 test('a bomber with looks of its own flies in the first, and its catalogue story shows it first', async() => {

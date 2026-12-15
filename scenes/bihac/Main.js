@@ -7,7 +7,8 @@ import { thirdPersonControls } from '/ui/Controls.js'
 import Maze from '/core3d/mazes/Maze.js'
 import { truePrims } from '/core3d/mazes/algorithms.js'
 import { createFloor } from '/core3d/ground.js'
-import { description as partisan, kocaFacesOf } from '/core3d/actor/derived/ww2/Partisan.js'
+import { description as partisan } from '/core3d/actor/derived/ww2/Partisan.js'
+import { dressedAs, facesOf } from '/core3d/actor/looks/lookBook.js'
 import { description as partisanAim } from '/core3d/actor/derived/ww2/PartisanAim.js'
 import { description as partisanLowpoly } from '/core3d/actor/derived/ww2/PartisanLowpoly.js'
 import { description as sovietPartisan } from '/core3d/actor/derived/ww2/SovietPartisan.js'
@@ -88,13 +89,15 @@ const seated = description => ({ ...description, animDict: { ...description.anim
  * The comrades, who stand and wander the streets or sit in the hall, and the women among them, three of the ten in the
  * streets.
  */
-const comrades = [partisan, partisanAim, partisanLowpoly, sovietPartisan].map(description =>
+const comrades = [dressedAs(partisan, 'koca'), dressedAs(partisanAim, 'koca'), dressedAs(partisanLowpoly, 'sava'),
+  dressedAs(sovietPartisan, 'nikoletina')].map(description =>
   withClips(canSit(description), ['idle', 'walk', 'run', 'sit']))
 const women = partisanWomen.slice(0, 3)
 const womenComrades = women.map(({ description }) => withClips(description, ['idle', 'walk', 'run']))
 /** Koča's two faces for the two comrades of his model, the second starting with the other, so both come before one again. */
 const [koca, kocaAiming] = comrades
-const comradeFaces = new Map([[koca, kocaFacesOf(koca)], [kocaAiming, kocaFacesOf(kocaAiming).reverse()]])
+const kocaFaces = facesOf('koca', 'pixel-art').map(({ dress }) => dress)
+const comradeFaces = new Map([[koca, kocaFaces], [kocaAiming, [...kocaFaces].reverse()]])
 /** `count` men of the comrades, each of the four in turn, so none comes twice before all have come. */
 export function menComrades(count) {
   const faced = facesInTurn(comradeFaces)
@@ -110,7 +113,7 @@ const errandPeople = {
   committee: { description: withClips(worker, ['idle']), tile: [11, 1], sign: text.signs.committee },
   teacher: { description: withClips(mira.description, ['idle']), tile: [1, 11] },
   courier: { description: comrades[2], tile: [5, 5] },
-  tito: { description: withClips(commander, ['idle']), tile: [7, 9], sign: text.signs.tito },
+  tito: { description: withClips(dressedAs(commander, 'tito', 'komandant'), ['idle']), tile: [7, 9], sign: text.signs.tito },
 }
 
 export default class LiberatedCityScene extends Scene3D {
@@ -149,7 +152,7 @@ export default class LiberatedCityScene extends Scene3D {
 
     const world = worldQueries(this.solids)
     // the fighter starts in the first corridor, facing the middle of the city
-    this.fighter = leadCharacter(this, resistanceFighter, { ...maze.tilePosition(1, 1), ...world,
+    this.fighter = leadCharacter(this, dressedAs(resistanceFighter, 'worker'), { ...maze.tilePosition(1, 1), ...world,
       input: { buttonDict: { attack: icons.shoot } }, view: { distance: 1.5 } }).body
     this.fighter.face({ x: 0, z: 0 })
 

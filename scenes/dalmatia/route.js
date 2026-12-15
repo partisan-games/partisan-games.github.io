@@ -4,6 +4,7 @@ import { createRock, rockMaterial } from '/core3d/geometry/rocks.js'
 import { trees } from '/core3d/actor/nature/Tree.js'
 import { loadedModel } from '/core3d/assets/models.js'
 import { Ammo, createRigidBody } from '/core3d/physics/index.js'
+import { mayRest } from './resting.js'
 
 /** The seconds the courier has from the start to the staff. */
 export const timeLimit = 480
@@ -71,6 +72,7 @@ function withHull(physics, rock, mass) {
   }
   rock.userData.body = createRigidBody({ own: physics.own, mesh: rock, mass, shape: hull, friction: .8 })
   physics.add(rock, mass)
+  if (mass) mayRest(rock)
   return rock
 }
 

@@ -6,12 +6,12 @@ export const germanTrenchArt = {
   view: 'front',
   src: 'game-ready/vojnici/nemac-u-rovu.webp', width: 240, height: 212, gutter: 4,
   anchor: { x: 120, y: 196 }, standingPixels: 180, pixelsPerMetre: 100, muzzle: [120, 58], stride: 1.3,
-  cover: { top: 16, height: 76 }, sound: 'rafal.mp3', soundLoops: true,
+  cover: { top: 16, height: 76 }, sound: 'rifle.mp3',
   clips: {
     idle: { row: 0, ms: [1000] },
     walkLeft: { row: 1, ms: [180, 180, 180, 180], loop: true },
     walkRight: { row: 2, ms: [180, 180, 180, 180], loop: true },
-    attack: { row: 3, ms: [60, 60, 60, 60], loop: true },
+    attack: { row: 3, ms: [60, 60, 60, 60] },
     hit: { row: 4, ms: [80, 80, 80, 100] },
     dead: { row: 5, ms: [120, 180, 200, 300] },
   },
@@ -41,11 +41,11 @@ const germanTrenchWalk = {
 }
 
 const germanTrenchFront = {
-  ...germanTrenchArt, bounds: [75, 16, 165, 196], sound: 'rifle.mp3', soundLoops: false,
+  ...germanTrenchArt, bounds: [75, 16, 165, 196],
   clips: {
     idle: { ...germanTrenchArt.clips.idle, loop: true },
     aim: { row: 3, frameColumns: [0], ms: [1000], loop: true },
-    attack: { ...germanTrenchArt.clips.attack, loop: false, muzzle: { x: 120, y: 58, flash: .12 } },
+    attack: { ...germanTrenchArt.clips.attack, muzzle: { x: 120, y: 58, flash: .12 } },
     hit: germanTrenchArt.clips.hit,
     dead: germanTrenchArt.clips.dead,
   },

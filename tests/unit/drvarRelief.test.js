@@ -6,7 +6,7 @@ import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js'
 import GameSession from '/core/runtime/GameSession.js'
 import { requestModels } from '/core3d/assets/models.js'
 import { description, models } from '/core3d/actor/derived/ww2/PartisanLowpoly.js'
-import { variants } from '/core3d/actor/derived/ww2/partisanLooks.js'
+import { figureOf } from '/core3d/actor/looks/lookBook.js'
 import ReliefColumn, { columnDepth, columnSize } from '/scenes/drvar/ReliefColumn.js'
 import { formationFor, waves } from '/scenes/drvar/assault.js'
 import { createPageElements } from './helpers/dom.js'
@@ -108,7 +108,7 @@ test('the moving reserve draws the real riflemen as shared geometry within the w
   })
   motionFilesFromDisk(t)
   await requestModels(models)
-  const column = new ReliefColumn(description, variants.smedji.outfit, new Map())
+  const column = new ReliefColumn(description, figureOf('sava', 'smedji'), new Map())
   t.after(() => column.end())
   assert.equal(column.mesh.visible, false)
 
@@ -162,4 +162,10 @@ test('a plane that has let its men go and flown out of sight leaves the game; on
   assert.deepEqual(scene.planes.map(({ name }) => name), ['aboard', 'shot'])
   assert.deepEqual(removed, [planes[0], { of: planes[0] }])
   assert.equal(scene.views.has(planes[0]), false)
+})
+
+test('every man of the yard wears a look of his own figure, not clothes of another model over his bare one', async() => {
+  const { yardDefenders } = await import('/scenes/drvar/Main.js')
+  for (const { figure, look } of yardDefenders)
+    if (look) assert.equal(look.model.file, figure.model.file)
 })

@@ -14,7 +14,7 @@ export const sovietPartisanModel = { file: 'soviet-partisan/model.fbx', prefix: 
  * Nikoletina as a body, carrying and firing as whatever he holds; a machine gunner, a little taller than the average
  * man (owner, 2026-12-03), about 1.82 m as he stands.
  */
-export const nikoletina = { animDict, dress: dressNikoletina, model: { ...sovietPartisanModel, size: 1.86 } }
+export const nikoletina = { animDict, model: { ...sovietPartisanModel, size: 1.86 } }
 
 const degree = Math.PI / 180
 
@@ -41,7 +41,7 @@ export const looks = [
  * How it looks, sounds and acts, for a character made of a body and its model; the Chetnik gunner made on him takes
  * `nikoletina`, in his own wool.
  */
-export const description = armedWith({ ...nikoletina, dress: looks[0].dress }, mg42)
+export const description = armedWith(nikoletina, mg42)
 
 /** What to load; a game awaits requestModels(models) before it creates one of these. */
 export const models = modelsOf([description])

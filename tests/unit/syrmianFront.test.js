@@ -62,19 +62,22 @@ test('a match goes to two won rounds, each on the next battlefield; both lost at
 
 test('each new match goes on to the next battlefield, starting over after the last', async() => {
   const { default: Tenkici, battlefieldOrder, fieldLength } = await import('/scenes/syrmian-front/Main.js')
-  const { germanTank, m15, stug } = await import('/core/actor/tankLooks.js')
+  const { panzerIV, m15, stug } = await import('/core/actor/tankLooks.js')
+  const { tankKinds } = await import('/core/gameplay/bodies/vehicles/Tank.js')
   assert.deepEqual(battlefieldOrder, ['sremFront1944', 'batina', 'sremFront1945'])
-  const looks = { sremFront1944: m15, batina: stug, sremFront1945: germanTank }
+  const looks = { sremFront1944: m15, batina: stug, sremFront1945: panzerIV }
   const seen = []
   for (let i = 0; i <= battlefieldOrder.length; i++) {
     const scene = new Tenkici()
     scene.init()
     seen.push(scene.battlefield)
     const enemy = looks[scene.battlefield]
-    assert.equal(scene.tenk2.kind, enemy.kind)
+    assert.equal(scene.tenk2.kind, enemy === panzerIV ? tankKinds.german : enemy.kind)
+    assert.equal(scene.tenk.kind, tankKinds.partisan, 'the art replacement preserves collision and firing geometry')
     assert.equal(scene.tenk2View.art, enemy.art)
     assert.equal(scene.tenk2.rearAim, enemy !== stug, 'only a turret can turn behind the hull')
-    assert.match(scene.tenkView.art.src, /partizanski-tenk-layers\.webp$/)
+    assert.match(scene.tenkView.art.src, /t34-85-brigade-layers\.webp$/)
+    assert.equal(scene.tenkView.facing, -1)
     for (const [tank, left, right] of [[scene.tenk, 0, fieldLength / 2], [scene.tenk2, fieldLength / 2, fieldLength]]) {
       const radius = tank.size.length / 2
       assert.ok(tank.x >= tank.bounds.min && tank.x <= tank.bounds.max)

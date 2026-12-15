@@ -1,0 +1,53 @@
+{
+  "request": "More visible rocks; retain triangle savings, green canopies and existing gameplay",
+  "before": {
+    "scenes/dalmatia/nature.js": "cc88176dead104e7d407ca29c9c76a9ce670d90d7315b13515d07e147112b17e",
+    "scenes/dalmatia/Main.js": "ceca18a138991646a9c155a5009efac7c6ae0e1a6d91290444639d884a122a75",
+    "scenes/dalmatia/groundMaterial.js": "561d14c474d384bdaff026c303918b2d18439fd7e63d9735087565d5c62b1ff4"
+  },
+  "existingTexture": "assets/images/textures/terrain/rocks.jpg",
+  "after": {
+    "scenes/dalmatia/nature.js": "f768845286ed6bc86d4dc220a24464bf347d23f3072915e068405a7be5173551",
+    "scenes/dalmatia/Main.js": "aca8c09920629700db1762651c8b9b685c27d36f8aac7ce10a3aa6c7c58d4fef",
+    "scenes/dalmatia/groundMaterial.js": "898e0ac4f464955e2d7c52e2041ef517a5b80772e3c5b66161d2137f3b990576"
+  },
+  "seed": 19430918,
+  "rockInstances": 498,
+  "trianglesPerRock": 20,
+  "existingTextureSha256": "1298642ad5daf9248df50e08eda5a5bfe4e2efee5923860dc7da41ad03bf1cae",
+  "homeScreenshot": {
+    "authorization": "User has explicitly approved refreshing the Dalmatia home card screenshot in this session",
+    "source": "home-screenshot.png",
+    "sourceSha256": "c030ce91ce953fb82bbac8e8210f14fafbad6b350c3d4f355a45485676b3fc39",
+    "output": "assets/images/scenes/dalmatia.webp",
+    "outputSha256": "f02c534e09138d893e88777aa739a9ff38ba1053c03f4ed50dd9d209d8024222",
+    "size": [
+      600,
+      375
+    ],
+    "preparation": "Pillow RGB Lanczos 600x375, WebP quality=90 method=6"
+  },
+  "captureReport": [
+    {
+      "name": "gameplay",
+      "state": "running",
+      "position": [
+        8.101828575134277,
+        14.00443172454834,
+        1.6249247789382935
+      ],
+      "errors": []
+    },
+    {
+      "name": "phone",
+      "state": "running",
+      "position": [
+        0.04520302265882492,
+        14.657269477844238,
+        -0.001611371641047299
+      ],
+      "errors": []
+    }
+  ],
+  "canopyChoice": "User requested restoring muted gray-olive canopies; same oak geometry retained"
+}

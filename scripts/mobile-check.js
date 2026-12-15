@@ -1,6 +1,7 @@
 // Plays every game of the home page as a phone lying sideways would, as every game is played, and prints one line per
-// game: what breaks, what does not fit or cannot be reached, which touch controls change nothing, and how heavy a frame
-// is on a slow phone. Usage: npm run mobile-check -- [game...] [--throttle=4]
+// game: what breaks, what does not fit or cannot be reached, which touch controls change nothing, how heavy a frame
+// is on a slow phone, and which of pause, continue, playing again and the way home do not work by touch.
+// Usage: npm run mobile-check -- [game...] [--throttle=4] [--portrait] [--size=667x375] [--shots]
 import { spawn } from 'node:child_process'
 import { createServer } from 'node:net'
 import { readFileSync } from 'node:fs'
@@ -12,11 +13,17 @@ const options = Object.fromEntries(args.filter(arg => arg.startsWith('--')).map(
 const chosen = args.filter(arg => !arg.startsWith('--'))
 const games = [...readFileSync('index.html', 'utf8').matchAll(/data-path="([^"]+)"/g)].map(([, path]) => path)
   .filter(game => !chosen.length || chosen.includes(game))
-const viewport = { width: 844, height: 390 }
+// lying sideways, as games are played, or held upright with --portrait
+const upright = 'portrait' in options
+// a phone's screen, 844 × 390 unless --size gives another, as 667x375 of a small one
+const [long, short] = (options.size ?? '844x390').split('x').map(Number).sort((a, b) => b - a)
+const viewport = upright ? { width: short, height: long } : { width: long, height: short }
 const throttle = Number(options.throttle ?? 4)
 /** The smallest side of a control a finger hits reliably, in CSS pixels. */
 const minTouchSize = 44
 const pressMs = 600
+// --shots saves the start screen and the game at play, to judge by eye whether texts read on a phone
+const shots = 'shots' in options && 'test-results/mobile'
 
 const freePort = () => new Promise(done => {
   const probe = createServer().listen(0, () => {
@@ -67,16 +74,20 @@ const layoutFindings = ({ minTouchSize }) => {
     const rect = element.getBoundingClientRect()
     return rect.left < -1 || rect.top < -1 || rect.right > innerWidth + 1 || rect.bottom > innerHeight + 1
   }).map(name)
+  // a finger hits the label around an input as well
+  const hit = element => (element.closest('label') ?? element).getBoundingClientRect()
   const small = touchable.filter(element => !element.classList.contains('joystick')).filter(element => {
-    const rect = element.getBoundingClientRect()
+    const rect = hit(element)
     return Math.min(rect.width, rect.height) < minTouchSize
-  }).map(element => `${name(element)} ${Math.round(element.getBoundingClientRect().width)}x${Math.round(element.getBoundingClientRect().height)}`)
+  }).map(element => `${name(element)} ${Math.round(hit(element).width)}x${Math.round(hit(element).height)}`)
   const overlaps = []
   const controls = touchable.filter(element => element.matches('.joystick, .game-btn, .button-container *, #pause-button, .pause-button'))
   for (const control of controls) {
     const a = control.getBoundingClientRect()
     for (const box of [...boxes, ...controls]) {
       if (box === control || box.contains(control) || control.contains(box)) continue
+      // words a finger passes through, as a passing message, take no touch from the control
+      if (getComputedStyle(box).pointerEvents === 'none') continue
       const b = box.getBoundingClientRect()
       if (a.left < b.right - 2 && b.left < a.right - 2 && a.top < b.bottom - 2 && b.top < a.bottom - 2) overlaps.push(`${name(control)}/${name(box)}`)
     }
@@ -180,6 +191,60 @@ const startGame = async page => {
   await page.waitForTimeout(1000)
 }
 
+const stateIs = (page, state) => page.waitForFunction(wanted => window.sceneManager.instance.scene?.session?.state === wanted,
+  state, { timeout: 15_000 })
+
+/**
+ * Goes through the windows by touch, as a player would: pause and continue, playing again after a lost game, and back
+ * to the home page from the pause window. Returns the steps that did not work.
+ */
+const windowsFlow = async page => {
+  const failed = []
+  const step = async(name, act) => {
+    try {
+      await act()
+    } catch (error) {
+      failed.push(process.env.WHY ? `${name}(${error.message.split('\n')[0]})` : name)
+    }
+  }
+  // a game left alone may already be over, as a plane with no one at the controls, and then has no pause
+  const running = () => page.evaluate(() => window.sceneManager.instance.scene.session.state === 'running')
+  if (await running()) {
+    await step('pause', async() => {
+      await page.locator('.pause-button:visible').tap({ timeout: 5000 })
+      await stateIs(page, 'paused')
+    })
+    await step('continue', async() => {
+      await page.locator('#continue:visible').tap({ timeout: 5000 })
+      await stateIs(page, 'running')
+    })
+  }
+  await step('play-again', async() => {
+    const played = await page.evaluateHandle(() => window.sceneManager.instance.scene)
+    await page.evaluate(() => window.sceneManager.instance.scene.defeat(''))
+    await page.locator('#play-again:visible').tap({ timeout: 15_000 })
+    await page.waitForFunction(old => window.sceneManager.instance.scene !== old, played, { timeout: 15_000 })
+    await startGame(page)
+  })
+  await step('menu', async() => {
+    if (await running()) await page.locator('.pause-button:visible').tap({ timeout: 5000 })
+    await page.locator('#menu:visible').tap({ timeout: 5000 })
+    await page.waitForFunction(() => !location.hash && document.querySelector('.main-menu')?.checkVisibility(), null, { timeout: 15_000 })
+  })
+  return failed
+}
+
+/** Held upright, a game covers itself with the request to turn the phone: it must be seen, and its way home work. */
+const turnPhone = async page => {
+  if (!await page.locator('.turn-phone').isVisible()) return 'no turn-phone request'
+  const back = page.locator('.turn-phone #menu')
+  const { width, height } = await back.boundingBox()
+  if (Math.min(width, height) < minTouchSize) return `small back ${Math.round(width)}x${Math.round(height)}`
+  await back.tap({ timeout: 5000 })
+  await page.waitForFunction(() => !location.hash && document.querySelector('.main-menu')?.checkVisibility(), null, { timeout: 15_000 })
+  return 'turn-phone ok'
+}
+
 const port = await freePort()
 const server = spawn(process.execPath, ['scripts/serve.js'], { env: { ...process.env, PORT: String(port) }, stdio: ['ignore', 'pipe', 'inherit'] })
 await new Promise(ready => {
@@ -209,21 +274,28 @@ try {
       await page.goto(`http://localhost:${port}/#${game}`)
       await page.waitForFunction(() => window.sceneManager?.instance?.scene, null, { timeout: 90_000 })
       await page.waitForTimeout(1500)
-      const start = await page.evaluate(layoutFindings, { minTouchSize })
-      await startGame(page)
-      const play = await page.evaluate(layoutFindings, { minTouchSize })
-      const controls = await touchControls(page)
-      const cost = await frameCost(page, await context.newCDPSession(page))
-      const list = (label, items) => items.length && line.push(`${label} ${items.join(' ')}`)
-      list('start-outside', start.outside)
-      list('start-small', start.small)
-      list('outside', play.outside)
-      list('small', play.small)
-      list('overlap', play.overlaps)
-      line.push(`canvas ${play.canvas}`, `touch ${controls.count}`)
-      list('dead', controls.dead)
-      line.push(`frame ${cost.median?.toFixed(1)}/${cost.p95?.toFixed(1)} ms ×${throttle} (${cost.frames} f)`)
-      if (cost.draws) line.push(`draws ${cost.draws.calls} tris ${Math.round(cost.draws.triangles / 1000)}k`)
+      if (upright) line.push(await turnPhone(page))
+      else {
+        const start = await page.evaluate(layoutFindings, { minTouchSize })
+        if (shots) await page.screenshot({ path: `${shots}/${game}-start.png` })
+        await startGame(page)
+        const play = await page.evaluate(layoutFindings, { minTouchSize })
+        if (shots) await page.screenshot({ path: `${shots}/${game}-play.png` })
+        const controls = await touchControls(page)
+        const cost = await frameCost(page, await context.newCDPSession(page))
+        const flow = await windowsFlow(page)
+        const list = (label, items) => items.length && line.push(`${label} ${items.join(' ')}`)
+        list('start-outside', start.outside)
+        list('start-small', start.small)
+        list('outside', play.outside)
+        list('small', play.small)
+        list('overlap', play.overlaps)
+        line.push(`canvas ${play.canvas}`, `touch ${controls.count}`)
+        list('dead', controls.dead)
+        line.push(`frame ${cost.median?.toFixed(1)}/${cost.p95?.toFixed(1)} ms ×${throttle} (${cost.frames} f)`)
+        if (cost.draws) line.push(`draws ${cost.draws.calls} tris ${Math.round(cost.draws.triangles / 1000)}k`)
+        list('windows-failed', flow)
+      }
     } catch (error) {
       failed = true
       line.push(`FAILED ${error.message.split('\n')[0]}`)

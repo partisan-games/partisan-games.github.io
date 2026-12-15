@@ -40,7 +40,7 @@ const stagePause = 2
  * both), its fleet, which comes along the way, whether a fighter raids it near its end, and whether it ends
  * landing troops at a pier: out of the harbour of Vis by night, among rocky islands on both sides, the landing on
  * Šolta, and back across the channel. One vessel a stage, none leaving Vis and a fighter only on the way back, as the
- * boat sinks under five machine-gun rounds (TZ-01).
+ * boat sinks under five machine-gun rounds.
  */
 export const stages = [
   { name: 'Out of Vis harbour', coast: 'vis-luka', length: 20000, sides: [0, 1, 0, -1, 0], fleet: [] },

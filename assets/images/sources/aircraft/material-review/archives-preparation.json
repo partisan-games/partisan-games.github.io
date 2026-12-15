@@ -1,0 +1,58 @@
+{
+  "heinkelHe111": {
+    "file": "assets\\models\\aircraft\\heinkel-he-111\\model.fbx",
+    "inputSha256": "8308c6ec0d2ce851da30794671ecb39a330968261d8d090b24abfa3f3a6f2bb4",
+    "outputSha256": "09a38cd5e2100304dd2f47cd7836cc0a94cf7e385f955ff758db2a78d769c1d1",
+    "removedTextureObjects": 2,
+    "removedVideos": 1,
+    "removedConnections": 4,
+    "geometryAndMaterials": "identical"
+  },
+  "dornierDo217": [
+    {
+      "file": "assets\\models\\aircraft\\dornier-do-217\\DORNFU3D.webp",
+      "before": [
+        1000,
+        249
+      ],
+      "after": [
+        512,
+        127
+      ],
+      "inputSha256": "da390f5945fee048e5bb519d2a06dc69b4be9d436f64aba5e2a47cffb1d9d959",
+      "outputSha256": "defe3c7bee9af713aaa4d596042abe6227c5ae42c566cd21dc1b4912475b4f68",
+      "bytesBefore": 7400,
+      "bytesAfter": 15550
+    },
+    {
+      "file": "assets\\models\\aircraft\\dornier-do-217\\DORNFU5D.webp",
+      "before": [
+        640,
+        1041
+      ],
+      "after": [
+        315,
+        512
+      ],
+      "inputSha256": "878dfb92758002883520498c312881d89aea99eeb492c0b5a385c053651d56cb",
+      "outputSha256": "8bdf5dc4ceec0ed9c9cfee36a1621ad49cf380e5805e50e7e632ded3333d1010",
+      "bytesBefore": 6460,
+      "bytesAfter": 16494
+    },
+    {
+      "file": "assets\\models\\aircraft\\dornier-do-217\\DORNFU6D.webp",
+      "before": [
+        1000,
+        234
+      ],
+      "after": [
+        512,
+        120
+      ],
+      "inputSha256": "c417c8fce77f6835ccbe8610d23acc33ded1b95b9962d0dcdce107a3bebe8b45",
+      "outputSha256": "2e84c6cf46853a9de48e77d7d6ed9d0de6077420946e1e7fba88b08f53ec31db",
+      "bytesBefore": 4000,
+      "bytesAfter": 6866
+    }
+  ]
+}

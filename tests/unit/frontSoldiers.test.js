@@ -100,6 +100,50 @@ test('the full front figure steps only as it covers ground', async() => {
   assert.notEqual(frameOf(new FrontSoldier(occupier)), 0, 'walking farther advances the step')
 })
 
+test('a burst plays its recording once for the reports it holds, a rifle once a shot', async t => {
+  createPageElements()
+  const { default: FrontSoldierSprite } = await import('/core/actor/soldiers/FrontSoldierSprite.js')
+  const { germanTrenchArt } = await import('/core/actor/soldiers/frontStandingArt.js')
+  const { sideProjection } = await import('/core/actor/projection.js')
+  const projection = sideProjection({ pxPerMeter: 100, groundY: 500 })
+  for (const [shotsPerSound, plays] of [[undefined, 10], [5, 2]]) {
+    const body = new FrontSoldier({ ...trenchSoldier, shotInterval: .1, aimTime: 0 })
+    const view = new FrontSoldierSprite(body, { art: { ...germanTrenchArt, soundLoops: false, shotsPerSound }, projection })
+    const play = t.mock.method(view.shotSound, 'play', () => {})
+    body.setState('attack')
+    view.update(0)
+    for (let i = 0; i < 9; i++) {
+      live(body, .1)
+      view.update(.1)
+    }
+    assert.equal(play.mock.callCount(), plays, `${shotsPerSound} shots a recording`)
+  }
+})
+
+test('a gunner aiming shows no muzzle flash until he fires', async() => {
+  createPageElements()
+  const { default: FrontSoldierSprite } = await import('/core/actor/soldiers/FrontSoldierSprite.js')
+  const { submachineGunner } = await import('/core/actor/soldiers/frontEnemyArt.js')
+  const { sideProjection } = await import('/core/actor/projection.js')
+  const body = new FrontSoldier({ ...trenchSoldier, aimTime: 1 })
+  const view = new FrontSoldierSprite(body, { art: submachineGunner, projection: sideProjection({ pxPerMeter: 100, groundY: 500 }) })
+  view.clip.draw = () => true
+  view.flash = { naturalWidth: 8, naturalHeight: 8 }
+  const flashes = () => {
+    let drawn = 0
+    view.render({ drawImage: () => drawn++ })
+    return drawn
+  }
+  body.setState('aim')
+  view.update(0)
+  assert.equal(flashes(), 0, 'aiming')
+  live(body, 1.1)
+  view.update(1.1)
+  body.stateTime = 0
+  assert.equal(body.state, 'attack')
+  assert.equal(flashes(), 1, 'firing')
+})
+
 test('the redrawn German and Chetnik have a hit reaction and a terminal fall in both games', async() => {
   createPageElements()
   const { default: FrontSoldierSprite } = await import('/core/actor/soldiers/FrontSoldierSprite.js')
@@ -139,4 +183,14 @@ test('seen from the front a soldier shows a hit over his steps and fires each sh
   assert.equal(frontAnimation(soldier, art, view).name, 'idle')
   soldier.takeHit(soldier.health.maximum)
   assert.equal(frontAnimation(soldier, art, { ...view, hitTime: 0 }).name, 'dead')
+})
+
+test('rounds quicker than the drawn firing run it on through the burst instead of restarting it', async() => {
+  const { default: frontAnimation } = await import('/core/actor/soldiers/frontAnimation.js')
+  const { clipSeconds } = await import('/core/actor/atlasFrame.js')
+  const { submachineGunner: art } = await import('/core/actor/soldiers/frontEnemyArt.js')
+  const soldier = new FrontSoldier({ shotInterval: clipSeconds(art.clips.attack) / 2 })
+  soldier.setState('attack')
+  live(soldier, 1)
+  assert.equal(frontAnimation(soldier, art, { hitTime: Infinity }).time, soldier.stateTime)
 })

@@ -2,7 +2,8 @@ import * as THREE from 'three'
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js'
 import Health from '/core/gameplay/Health.js'
 import { loadedModel } from '/core3d/assets/models.js'
-import { regular, resistanceFighterModel, variants } from '/core3d/actor/derived/ww2/partisanLooks.js'
+import { regular } from '/core3d/actor/derived/ww2/partisanLooks.js'
+import { figureOf } from '/core3d/actor/looks/lookBook.js'
 import dressFighter from '/core3d/actor/characters/dressFighter.js'
 import optimizeGeometry from '/core3d/assets/optimizeGeometry.js'
 import { fitCrewPose } from './crewPose.js'
@@ -10,12 +11,12 @@ import { playOnce, restOnGround } from '/core3d/actor/characters/fall.js'
 import { durability } from '/core/gameplay/durability.js'
 
 /**
- * The two who serve the gun, each in a look of the catalog (owner): the gunner at the trail in the partisan's
- * `Osnovna`, and the loader at the breech in the worker's own `Maskirna`.
+ * The two who serve the gun, each in a look of the look book (owner): the gunner at the trail Koča in his brown wool,
+ * and the loader at the breech the worker in his default look.
  */
 export const stations = [
-  { x: .87, z: .48, yaw: 1.02, loader: false, look: variants.strelac },
-  { x: -.45, z: .98, yaw: -.68, loader: true, look: { model: resistanceFighterModel } },
+  { x: .87, z: .48, yaw: 1.02, loader: false, look: figureOf('koca', 'strelac') },
+  { x: -.45, z: .98, yaw: -.68, loader: true, look: figureOf('worker') },
 ]
 /** Each of them is as tough as a soldier. */
 export const memberHealth = durability.soldier.health

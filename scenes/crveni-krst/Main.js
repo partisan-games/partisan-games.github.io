@@ -10,10 +10,9 @@ import limitVisibility from '/core3d/visibility.js'
 import { description as germanMachineGunner } from '/core3d/actor/derived/ww2/GermanMachineGunner.js'
 import { description as ssSoldier } from '/core3d/actor/derived/ww2/SSSoldier.js'
 import facesInTurn from '/core3d/actor/characters/facesInTurn.js'
-import { ssGunnerDresses } from '/core3d/actor/derived/ww2/ssGunnerLook.js'
-import { ssRiflemanDresses } from '/core3d/actor/derived/ww2/ssRiflemanLook.js'
+import { dressedAs, facesOf } from '/core3d/actor/looks/lookBook.js'
 import { description as naziOfficer } from '/core3d/actor/derived/ww2/NaziOfficer.js'
-import { description as germanSoldier, dressesOfRiflemen } from '/core3d/actor/derived/ww2/GermanSoldier.js'
+import { description as germanSoldier } from '/core3d/actor/derived/ww2/GermanSoldier.js'
 import withClips, { guardClips, modelsOf } from '/core3d/actor/characters/withClips.js'
 import FirstAid, { models as firstAidModels } from '/core3d/objects/FirstAid.js'
 import { fpsControls } from '/ui/Controls.js'
@@ -42,11 +41,19 @@ import { texts } from '/scenes/texts.js'
 import { uiTexts } from '/ui/texts.js'
 import fpsControlChoice from '/scenes/fpsControlChoice.js'
 
+/** The dresses of `character`'s default look in each of its faces of the look book, for a level to give in turn. */
+const facedDresses = character => facesOf(character).map(({ dress }) => dress)
+
 const text = texts['crveni-krst']
 
 /** The guards, who only patrol, chase and fire, with guns alone: no flamethrower, whose burst of fire looks like a blast (owner). */
-const soldiers = [germanMachineGunner, ssSoldier, naziOfficer, germanSoldier]
+const [gunner, ssRifleman, officer, rifleman] = [dressedAs(germanMachineGunner, 'ssGunner'), dressedAs(ssSoldier, 'ssRifleman'),
+  dressedAs(naziOfficer, 'ssOfficer'), dressedAs(germanSoldier, 'germanRifleman')]
   .map(description => withClips(description, guardClips))
+export const soldiers = [gunner, ssRifleman, officer, rifleman]
+/** The guards' faces in turn, of each model of `soldiers` but the officer's. */
+export const guardFaces = () => facesInTurn(new Map([[ssRifleman, facedDresses('ssRifleman')], [gunner, facedDresses('ssGunner')],
+  [rifleman, facedDresses('germanRifleman')]]))
 const halt = 'halt.mp3'
 /** Everyone in the camp walks on snow. */
 const footing = 'snow'
@@ -106,7 +113,7 @@ export default class FpsBaseScene extends Scene3D {
     this.prisonerAvatar = avatar
     const weapons = new CampWeapons({ player: this.player, playerView: playerModel, avatar, queries: enemyWorld,
       canTake: () => this.session.state === 'running', touch: input.screen, guardSounds: soldiers.map(soldier => soldier.attackSound) })
-    weapons.equip(germanSoldier.twoHandedWeapon, germanSoldier.attackSound, germanSoldier.firearm)
+    weapons.equip(rifleman.twoHandedWeapon, rifleman.attackSound, rifleman.firearm)
     this.add(this.player, playerModel, new FirstPersonView(this.player, { camera: this.camera,
       weaponSrc: () => avatar.current.pose === 'longGun' ? '/assets/images/ui/savo.png' : null, behind: 0 }),
     avatar, weapons)
@@ -120,8 +127,7 @@ export default class FpsBaseScene extends Scene3D {
     const sees = (guard, prisoner) => throughMist(guard.eye, prisoner.eye) && enemyWorld.sees(guard.eye, prisoner.eye)
     const litAt = point => this.camp.litAt(point, enemyWorld.sees)
     this.prisoners = [this.player]
-    const faced = facesInTurn(new Map([[ssSoldier, ssRiflemanDresses], [germanMachineGunner, ssGunnerDresses],
-      [germanSoldier, dressesOfRiflemen]]))
+    const faced = guardFaces()
     this.enemies = Array.from({ length: 10 }, () => {
       const index = coords.findIndex(point => Math.hypot(point.x - this.player.x, point.z - this.player.z) > 12)
       const { x, z } = coords.splice(index, 1)[0]

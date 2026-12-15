@@ -90,7 +90,7 @@ function spinnerOff(propeller, spinner) {
   return off < .02 ? off : 0
 }
 
-const levelled = new Set(['he-111-3d', 'he-111-b-3d', 'hs-129-3d', 'hs-123-2-3d'])
+const levelled = new Set(['he-111-3d', 'he-111-b-3d', 'hs-129-3d', 'hs-123-2-3d', 'blenheim-iv-3d'])
 
 test('every pool plane in the catalogue flies there, holding its fire, its propellers on its nose ahead and its guns on it', async t => {
   createPageElements()
@@ -124,7 +124,8 @@ test('every pool plane in the catalogue flies there, holding its fire, its prope
     const mesh = loadedModel(description.model), box = new THREE.Box3().setFromObject(mesh, true)
     for (const name of description.propellerNames) {
       const propeller = new THREE.Box3().setFromObject(mesh.getObjectByName(name), true)
-      assert.ok(propeller.max.z < box.min.z + .25 * (box.max.z - box.min.z), `${id}: ${name} on the nose`)
+      // in the front third: the outer engines of a four-engined bomber, as the Halifax's, sit 27 % of its length back
+      assert.ok(propeller.max.z < box.min.z + (box.max.z - box.min.z) / 3, `${id}: ${name} on the nose`)
       // a model built standing on the ground flies nose up; these were levelled with glb-level-propeller.mjs
       const tilt = levelled.has(id) ? shaftTilt(mesh.getObjectByName(name)) : 0
       assert.ok(tilt < 3, `${id}: ${name} turns about a level shaft, not one tilted ${tilt.toFixed(1)}° as a plane on the ground`)

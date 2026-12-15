@@ -24,8 +24,12 @@ def without(gltf, names):
         key = 'children' if 'children' in holder else 'nodes'
         if key in holder:
             holder[key] = [i for i in holder[key] if i not in gone]
-    for i in gone:
-        gltf['nodes'][i].pop('mesh', None)
+    # a named node may only hold the nodes with its meshes, as a Sketchfab export's do
+    under = list(gone)
+    while under:
+        node = gltf['nodes'][under.pop()]
+        node.pop('mesh', None)
+        under += node.get('children', [])
 
 
 def drop_unused(gltf):

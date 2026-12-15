@@ -7,3 +7,7 @@ Ima 9.798 trouglova (od 78.548), materijala 2, sa slikom šare: gotov model je d
 Bez slike (dugme „Tekstura” u katalogu) je u boji *Dunkelgrau*, kao siva varijanta (vlasnik, 2026-12-08).
 
 Skrivene strane i naličja [model.glb](model.glb) skinuti su [glb-without-backfaces.py](../../../../../scripts/glb-without-backfaces.py) i [glb-without-hidden.py](../../../../../scripts/glb-without-hidden.py), sa 9.798 na 9.319 trouglova; delovi koji se pomeraju ostali su celi, a snimci iz osam uglova su isti.
+
+## Priprema materijala vozila
+
+Jedna PNG slika pretvorena je u bezgubitni WebP sa potpuno istim RGBA pikselima. GLB ima 150.124 umesto 151.484 bajta. Komprimovana geometrija je bajtovski ista, a tender pregledan uz lokomotivu u katalogu. [Ulazi, ponovljivi postupak i merenja](../../../../images/sources/vehicles/material-review/README.md).

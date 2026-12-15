@@ -13,7 +13,7 @@ const lift = .08
  * The ruts the wheels wore into the karst, a field track's and not a laid road's (owner): `apart` metres from the
  * road's middle on either side, about `wide`, worn `deep` at most, their pattern repeating every `metres`.
  */
-const ruts = { apart: .95, wide: .25, deep: .4, metres: 8 }
+const ruts = { apart: .95, wide: .29, deep: .48, metres: 8 }
 
 /** Two soft, patchy ruts of darker earth on clear ground, across the road's width and `ruts.metres` along it. */
 function rutsTexture() {
@@ -29,7 +29,7 @@ function rutsTexture() {
     const rut = Math.max(...[-ruts.apart, ruts.apart].map(at => Math.exp(-(((metres - at) / ruts.wide) ** 2))))
     const worn = .65 + .2 * wave(y, 3) + .15 * wave(y + x * 2, 11)
     const i = (y * canvas.width + x) * 4
-    image.data.set([88, 76, 60, 255 * ruts.deep * rut * worn * (.8 + .2 * Math.random())], i)
+    image.data.set([76, 73, 62, 255 * ruts.deep * rut * worn * (.8 + .2 * Math.random())], i)
   }
   context.putImageData(image, 0, 0)
   const texture = new THREE.CanvasTexture(canvas)

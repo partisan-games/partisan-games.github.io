@@ -3,6 +3,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { createStoneWall } from '/core3d/geometry/stoneWall.js'
 import { loadedModel } from '/core3d/assets/models.js'
 import { trees } from '/core3d/actor/nature/Tree.js'
+import { seeded } from '/core/utils.js'
 
 const { randFloat, randInt } = THREE.MathUtils
 
@@ -18,8 +19,18 @@ export function groundColour(height, colour = new THREE.Color()) {
   return colour.copy(limestone[i]).lerp(limestone[i + 1], at - i)
 }
 
-/** A low clump of juniper or sage, a metre across and about half as high. */
-const shrubShape = new THREE.IcosahedronGeometry(.5, 0).scale(1, .7, 1).translate(0, .25, 0)
+/** Three crossing leaf sprays give a broken silhouette with six triangles per shrub. */
+const shrubShape = (() => {
+  const cards = [0, 1, 2].map(i => {
+    const height = [.58, .66, .61][i]
+    return new THREE.PlaneGeometry([1, .88, .94][i], height)
+      .rotateZ([.08, -.1, .04][i]).rotateY(i * 1.05)
+      .translate([-.06, .07, 0][i], height / 2, [0, -.04, .06][i])
+  })
+  const shape = mergeGeometries(cards)
+  cards.forEach(card => card.dispose())
+  return shape
+})()
 /** A tuft of grass, five open blades fanned out, 40 cm high. */
 const tuftShape = mergeGeometries([0, 1, 2, 3, 4].map(i => new THREE.ConeGeometry(.03, .4, 3, 1, true).translate(0, .2, 0)
   .rotateZ(.4 * Math.cos(i * 1.26)).rotateX(.4 * Math.sin(i * 1.26))))
@@ -29,7 +40,7 @@ const tuftShape = mergeGeometries([0, 1, 2, 3, 4].map(i => new THREE.ConeGeometr
  * sage, and tufts of grass, green and some dried; within `reach` metres of the road, beyond which the haze hides them.
  */
 const plants = {
-  shrub: { shape: shrubShape, perHectare: 40, size: [.6, 1.6], colours: [0x2f4128, 0x4a6332, 0x56702f, 0x7d8a6e] },
+  shrub: { shape: shrubShape, perHectare: 40, size: [.6, 1.6], colours: [0xa7b29a, 0x9eac92, 0xb8beaa, 0x8d9e86] },
   tuft: { shape: tuftShape, perHectare: 110, size: [.7, 1.2], colours: [0x6f8a3c, 0x7f9a46, 0x8c9a52, 0xb5a165] },
 }
 const reach = 80
@@ -43,6 +54,23 @@ function besideRoad(curve, from, to) {
 
 /** Whether `x, z` is clear of every `[x, z, radius]` of `clear`. */
 const isClear = (clear, x, z) => clear.every(([cx, cz, radius]) => Math.hypot(x - cx, z - cz) >= radius)
+
+/** Reuse the loaded oak leaf cutout; opaque depth-tested cards need no transparency sorting. */
+function shrubMaterial() {
+  let leaves
+  loadedModel(trees.oak.model).traverse(part => {
+    const materials = part.material ? [].concat(part.material) : []
+    leaves ||= materials.find(material => material.name === 'oakblaetter')
+  })
+  const material = new THREE.MeshLambertMaterial({ map: leaves.map, alphaTest: .5, side: THREE.DoubleSide })
+  material.onBeforeCompile = shader => {
+    shader.fragmentShader = shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+      float leafTone = dot(diffuseColor.rgb, vec3(.2126, .7152, .0722));
+      diffuseColor.rgb = mix(vec3(leafTone), diffuseColor.rgb, .35) * vec3(.70, .75, .61);`)
+  }
+  material.customProgramCacheKey = () => 'dalmatia-shrub-leaf-sprays'
+  return material
+}
 
 /** Copies keep their transforms and colours, in patches the camera and the sun can cull separately. */
 function growthPatches(source) {
@@ -85,7 +113,8 @@ export function vegetation({ curve, groundAt, heightAt, roadDistance, clear }) {
   const hectares = curve.getLength() * reach * 2 / 10000
   const meshes = Object.entries(plants).map(([kind, { shape, perHectare, size, colours }]) => {
     const count = Math.round(perHectare * hectares)
-    const mesh = new THREE.InstancedMesh(shape, new THREE.MeshLambertMaterial({ flatShading: true }), count)
+    const material = kind === 'shrub' ? shrubMaterial() : new THREE.MeshLambertMaterial({ flatShading: true })
+    const mesh = new THREE.InstancedMesh(shape, material, count)
     mesh.name = `KarstGrowth-${kind}`
     for (let i = 0; i < count; i++) {
       let x, z
@@ -104,6 +133,62 @@ export function vegetation({ curve, groundAt, heightAt, roadDistance, clear }) {
     return mesh
   })
   return meshes.flatMap(growthPatches)
+}
+
+/** Low limestone outcrops: twenty faces each, grouped off the driving corridor without physics bodies. */
+export function rockOutcrops({ curve, groundAt, roadDistance, clear, pens, lines, map }) {
+  const random = seeded(19430918), range = (a, b) => a + random() * (b - a)
+  const length = curve.getLength(), stones = []
+  const awayFromWall = (x, z, radius) => lines.every(line => line.slice(1).every(([bx, bz], i) => {
+    const [ax, az] = line[i], dx = bx - ax, dz = bz - az
+    const t = THREE.MathUtils.clamp(((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1), 0, 1)
+    return Math.hypot(x - ax - t * dx, z - az - t * dz) > radius + 1
+  }))
+  for (let along = 28; along < length - 25; along += 44) {
+    const at = curve.getPointAt(along / length), way = curve.getTangentAt(along / length)
+    for (const side of [-1, 1]) {
+      const aside = along < 72 ? range(11, 16) : random() < .65 ? range(12, 25) : range(28, 68)
+      const cx = at.x - way.z * aside * side, cz = at.z + way.x * aside * side
+      const count = 5 + Math.floor(random() * 4)
+      for (let i = 0; i < count; i++) {
+        const width = i ? range(1.8, 4.2) : range(4.5, 7), depth = width * range(.55, .9)
+        const height = width * range(.3, .45), radius = width * .58
+        const x = cx + range(-6, 6), z = cz + range(-6, 6)
+        if (roadDistance(x, z) < 6 + radius
+          || !clear.every(([px, pz, r]) => Math.hypot(x - px, z - pz) > r + radius)
+          || pens.some(([px, pz, size]) => x > px - radius && x < px + size + radius
+            && z > pz - radius && z < pz + size + radius)
+          || !awayFromWall(x, z, radius)) continue
+        // Sink the base to the lowest nearby ground, rather than balancing it above a slope.
+        const y = Math.min(groundAt(x, z), groundAt(x - width / 2, z), groundAt(x + width / 2, z),
+          groundAt(x, z - depth / 2), groundAt(x, z + depth / 2)) - height * .12
+        stones.push({ x, y, z, width, height, depth, yaw: range(0, Math.PI * 2), shade: range(.88, 1) })
+      }
+    }
+  }
+  const shape = new THREE.IcosahedronGeometry(1, 0), { position, uv } = shape.attributes
+  for (let i = 0; i < position.count; i++) {
+    const x = position.getX(i), y = position.getY(i), z = position.getZ(i)
+    const rx = x * (1 + .15 * Math.sin(z * 5 + y * 3)), rz = z * (1 + .13 * Math.cos(x * 4 - y * 2))
+    const ry = Math.max(y, -.4) + .4
+    position.setXYZ(i, rx, ry, rz)
+    uv.setXY(i, (rx + rz) * .7, ry * .7)
+  }
+  shape.computeVertexNormals()
+  const material = new THREE.MeshLambertMaterial({ map, color: 0xd1d0c5, flatShading: true })
+  const mesh = new THREE.InstancedMesh(shape, material, stones.length)
+  mesh.name = 'KarstRocks'
+  mesh.receiveShadow = true
+  const placement = new THREE.Object3D(), colour = new THREE.Color()
+  stones.forEach(({ x, y, z, width, height, depth, yaw, shade }, i) => {
+    placement.position.set(x, y, z)
+    placement.rotation.set(0, yaw, 0)
+    placement.scale.set(width / 2, height / 1.4, depth / 2)
+    placement.updateMatrix()
+    mesh.setMatrixAt(i, placement.matrix)
+    mesh.setColorAt(i, colour.setRGB(shade, shade, shade * .97))
+  })
+  return growthPatches(mesh)
 }
 
 /**
@@ -249,11 +334,11 @@ function oakLeaves(material) {
   if (material.name !== 'oakblaetter') return material
   const look = material.clone()
   look.onBeforeCompile = shader => {
-    shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+    shader.fragmentShader = shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
       float leafTone = dot(diffuseColor.rgb, vec3(.2126, .7152, .0722));
-      diffuseColor.rgb = mix(vec3(leafTone), diffuseColor.rgb, .55) * vec3(.55, .64, .43);`)
+      diffuseColor.rgb = mix(vec3(leafTone), diffuseColor.rgb, .30) * vec3(.52, .57, .46);`)
   }
-  look.customProgramCacheKey = () => 'dalmatia-oak-leaves'
+  look.customProgramCacheKey = () => 'dalmatia-oak-muted-leaves'
   return look
 }
 

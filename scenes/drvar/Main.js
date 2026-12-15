@@ -45,14 +45,16 @@ import TouchLook from '/core3d/actor/characters/TouchLook.js'
 import FirstPersonView from '/core3d/actor/characters/FirstPersonView.js'
 import ParachutistSprite, { parachutistArt, parachuteCollapseArt, parachutistLandingArt } from '/core3d/actor/soldiers/ParachutistSprite.js'
 import CoverSoldierModel, { coverSoldiers, models as coverSoldierModels } from '/core3d/actor/soldiers/CoverSoldierModel.js'
-import { dressesOfRiflemen } from '/core3d/actor/derived/ww2/GermanSoldier.js'
 import Ju52, { models as ju52Models } from '/core3d/actor/aircraft/Ju52.js'
 import Corpses from '/core3d/actor/Corpses.js'
 import dressFighter from '/core3d/actor/characters/dressFighter.js'
 import { description as sovietPartisan } from '/core3d/actor/derived/ww2/SovietPartisan.js'
 import { description as resistanceFighter } from '/core3d/actor/derived/ww2/ResistanceFighter.js'
 import { description as partisanLowpoly } from '/core3d/actor/derived/ww2/PartisanLowpoly.js'
-import { variants } from '/core3d/actor/derived/ww2/partisanLooks.js'
+import { facesOf, figureOf } from '/core3d/actor/looks/lookBook.js'
+
+/** The German rifleman in each of his faces of the look book, given in turn. */
+const riflemanDresses = facesOf('germanRifleman').map(({ dress }) => dress)
 import { danica, milka, wornModels } from '/core3d/actor/derived/ww2/PartisanWomen.js'
 import withClips, { modelsOf } from '/core3d/actor/characters/withClips.js'
 import { learnClip, requestClip } from '/core3d/actor/characters/laterClips.js'
@@ -113,26 +115,26 @@ const yardFigures = [...inYard.values()]
 const yardWomen = [milka, danica]
 
 const reliefLeaders = [
-  { figure: yardFigure(resistanceFighter), look: variants.vuna },
-  { figure: yardFigure(partisanLowpoly), look: variants.smedji },
-  { figure: yardFigure(resistanceFighter), look: variants.smedja },
+  { figure: yardFigure(resistanceFighter), look: figureOf('worker', 'vuna') },
+  { figure: yardFigure(partisanLowpoly), look: figureOf('sava', 'smedji') },
+  { figure: yardFigure(resistanceFighter), look: figureOf('worker', 'smedja') },
 ]
 
 export const yardDefenders = [
   // his machine gun, aimed as he crouches, reaches so much further ahead, short of the wall
-  { figure: yardFigure(sovietPartisan), post: { x: 1, z: -.4, yaw: 0, inset: comradeInset + .4 } },
+  { figure: yardFigure(sovietPartisan), look: figureOf('nikoletina'), post: { x: 1, z: -.4, yaw: 0, inset: comradeInset + .4 } },
   { ...reliefLeaders[0], post: { x: 0, z: -1, yaw: Math.PI / 2 } },
   { ...reliefLeaders[1], post: { x: 0, z: 1, yaw: -Math.PI / 2 } },
   { ...reliefLeaders[2], post: { x: -1, z: .4, yaw: Math.PI } },
   // two of the first seven are women (owner, 2026-12-02)
   // a woman's rifle reaches a little further ahead than a man's, so she kneels a little further from the wall
   { figure: yardFigure(milka.description), post: { x: 1, z: .68, yaw: 0, inset: comradeInset + .1 } },
-  { figure: yardFigure(resistanceFighter), look: variants.plava, post: { x: .66, z: -1, yaw: Math.PI / 2 } },
+  { figure: yardFigure(resistanceFighter), look: figureOf('worker', 'plava'), post: { x: .66, z: -1, yaw: Math.PI / 2 } },
   { figure: yardFigure(danica.description), post: { x: -1, z: -.62, yaw: Math.PI, inset: comradeInset + .1 } },
   // three more hold the yard, so an average player outlasts the assault (owner, 2026-12-14)
-  { figure: yardFigure(partisanLowpoly), look: variants.vuna, post: { x: .66, z: 1, yaw: -Math.PI / 2 } },
-  { figure: yardFigure(resistanceFighter), look: variants.smedji, post: { x: -.66, z: -1, yaw: Math.PI / 2 } },
-  { figure: yardFigure(partisanLowpoly), look: variants.smedja, post: { x: -.66, z: 1, yaw: -Math.PI / 2 } },
+  { figure: yardFigure(partisanLowpoly), look: figureOf('sava', 'maslinasta'), post: { x: .66, z: 1, yaw: -Math.PI / 2 } },
+  { figure: yardFigure(resistanceFighter), look: figureOf('worker', 'oker'), post: { x: -.66, z: -1, yaw: Math.PI / 2 } },
+  { figure: yardFigure(partisanLowpoly), look: figureOf('sava', 'smb'), post: { x: -.66, z: 1, yaw: -Math.PI / 2 } },
 ]
 
 /**
@@ -221,7 +223,7 @@ export default class DrvarScene extends Scene3D {
     this.onFoot = null
     this.loadOnFoot()
     this.comrades = yardDefenders.map(defender => this.placeComrade(defender.post, defender))
-    this.reliefColumn = new ReliefColumn(yardFigure(partisanLowpoly), variants.smedji.outfit, this.outfits)
+    this.reliefColumn = new ReliefColumn(yardFigure(partisanLowpoly), figureOf('sava', 'smedji'), this.outfits)
     this.addMesh(this.reliefColumn.mesh)
     this.session.scope.add(() => this.reliefColumn.end())
     this.partisans = [this.player, ...this.comrades]
@@ -575,7 +577,7 @@ export default class DrvarScene extends Scene3D {
       const soldier = landedSoldier(body, { x, z, groundAt })
       this.enemies.push(soldier)
       // each with the next of the rifleman's faces, so no two neighbours look alike
-      const dress = dressesOfRiflemen[this.landed++ % dressesOfRiflemen.length]
+      const dress = riflemanDresses[this.landed++ % riflemanDresses.length]
       const view = new CoverSoldierModel(soldier, { front: this.player,
         viewer: this.player, soldier: { ...coverSoldiers.german, dress } })
       this.soldierViews.add(view)

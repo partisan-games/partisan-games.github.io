@@ -328,14 +328,14 @@ test('a woman of the Partisans stands, walks and crouches on the ground in the m
 
 test('Peko wears the common cap in his own look, in either of his clothes, his modelled cap taken off', async t => {
   modelFiles(t)
-  const { ww2 } = await import('/catalog/stories/characters3d.js')
+  const peko = await import('/core3d/actor/derived/ww2/Peko.js')
+  const { figureOf } = await import('/core3d/actor/looks/lookBook.js')
   const { wornAccessory } = await import('/core3d/actor/characters/accessories.js')
   const { clone } = await import('three/examples/jsm/utils/SkeletonUtils.js')
-  const peko = ww2.find(({ id }) => id === 'peko-dapcevic-3d')
-  await requestModels(peko.block.models)
+  await requestModels(peko.models)
   for (const [look, picture] of [['bluza-1944', 'cap-art.webp'], ['pixel-art', 'pixel-art/cap-art.webp']]) {
-    const mesh = clone(loadedModel(peko.block.description.model))
-    peko.looks.find(({ id }) => id === look).value.dressOf({})(mesh)
+    const mesh = clone(loadedModel(peko.description.model))
+    figureOf('peko', look).dress(mesh)
     const [cap] = wornAccessory(mesh, 'kapa')
     assert.equal(cap.parent.name, 'mixamorigHead', look)
     assert.equal(cap.material.map.userData.url, `/assets/models/character/soldier/peko-dapcevic/${picture}`, look)

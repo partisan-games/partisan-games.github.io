@@ -6,7 +6,8 @@ import optimizeGeometry from '/core3d/assets/optimizeGeometry.js'
 import BarrelFlash, { barrelFlashes } from '/core3d/actor/BarrelFlash.js'
 import Sound from '/core/io/audio/SoundSource.js'
 import { audioPoint } from '/core/io/audio/audio3d.js'
-import { dress as dressGerman, meshModel as germanModel } from '/core3d/actor/derived/ww2/GermanSoldier.js'
+import { meshModel as germanModel } from '/core3d/actor/derived/ww2/GermanSoldier.js'
+import { figureOf } from '/core3d/actor/looks/lookBook.js'
 import { description as chetnik } from '/core3d/actor/derived/ww2/Chetnik.js'
 import { description as germanGunner } from '/core3d/actor/derived/ww2/GermanMachineGunnerMG34.js'
 import { description as chetnikGunner } from '/core3d/actor/derived/ww2/ChetnikSubara.js'
@@ -30,10 +31,10 @@ const nest = { weapon: mg34, sound: mg34.attackSound, tracers: 4 }
  * with the MG 34 and the Chetnik in his šubara.
  */
 export const coverSoldiers = {
-  german: { model: fromCover(germanModel), weapon: rifleModel, dress: dressGerman },
+  german: { model: fromCover(germanModel), weapon: rifleModel, dress: figureOf('germanRifleman').dress },
   chetnik: { model: fromCover(chetnik.model), weapon: chetnik.twoHandedWeapon },
-  germanNest: { ...nest, model: fromCover(germanGunner.model, gunnerClips), dress: germanGunner.dress },
-  chetnikNest: { ...nest, model: fromCover(chetnikGunner.model, gunnerClips), dress: chetnikGunner.dress },
+  germanNest: { ...nest, model: fromCover(germanGunner.model, gunnerClips), dress: figureOf('ssGunner').dress },
+  chetnikNest: { ...nest, model: fromCover(chetnikGunner.model, gunnerClips), dress: figureOf('chetnikGunner').dress },
 }
 
 /** What to load for a soldier of `coverSoldiers`. */

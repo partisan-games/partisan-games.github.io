@@ -19,7 +19,7 @@ const startScreen = ({ container }) => /* html */`
       <label><input type="radio" name="players" value="2"> 2 players</label>
     </fieldset>` : ''}
     <h2 id="aircraft-title">${text.chooseAircraft}</h2>
-    <div class="game-screen-select aircraft-select">
+    <div class="game-screen-select aircraft-select filled-two-by-two-select">
       ${planes.map(plane => /* html */`
         <label data-paid>
           <input type="image" data-aircraft="${plane.id}" src="${assets.images}${plane.image}" alt="Fly ${plane.name}">

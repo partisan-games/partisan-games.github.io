@@ -359,6 +359,7 @@ test('the observer fires back on his own at a fighter behind the plane, not at o
   const scene = createScene(t)
   const { player } = scene
   const [behind, ahead] = scene.raiders
+  scene.soundAlarm()
   scene.enterRaider(ahead, { fromBehind: false })
   scene.enterRaider(behind, { fromBehind: true })
   Object.assign(ahead.body, { x: player.x + 10, y: player.y })
@@ -373,6 +374,20 @@ test('the observer fires back on his own at a fighter behind the plane, not at o
   key('keyup', 'Space')
   assert.equal(player.bullets.projectiles.length, 1, 'the fire key fires the front gun')
   assert.equal(player.rearBullets.projectiles.length, 1, 'and not the observer, who waits for his reload')
+})
+
+test('in NDH markings the observer holds his fire at a fighter behind until it knows the plane is hostile', t => {
+  const scene = createScene(t)
+  const { player } = scene
+  const [behind] = scene.raiders
+  scene.enterRaider(behind, { fromBehind: true })
+  Object.assign(behind.body, { x: player.x - 8.57, y: player.y + 1.43 })
+  scene.update(1 / 30, 0)
+  assert.equal(player.rearBullets.projectiles.length, 0, 'his fire would give the plane away')
+  assert.equal(scene.alerted.has(behind.body), false, 'the fighter stays fooled')
+  scene.openFire([behind.body])
+  scene.update(1 / 30, 0)
+  assert.equal(player.rearBullets.projectiles.length, 1, 'he fires back once it attacks')
 })
 
 test('the second mission starts standing on a runway, takes off with up, and has no fighters', t => {
@@ -599,7 +614,7 @@ test('in the air raid a raider not shot down comes back from the other side; in 
 test('in the air raid landing wins only once no raider is left', t => {
   const scene = airRaid(t)
   const { player, aerodrom } = scene
-  const kept = scene.raiders[scene.mission.raids.findIndex(raid => raid.kind === 'fighter')].body
+  const kept = scene.raiders[scene.mission.raids.findIndex(raid => raid.kind === 'scout')].body
   for (const { body } of scene.raiders) if (body !== kept) body.setState('dead')
   scene.release(kept, Gunner) // it does not fire on the landing plane
   player.x = (aerodrom.runway.left + 100) / P

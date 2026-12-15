@@ -1,5 +1,6 @@
 import weaponStatistics from '/data/weaponStatistics.json' with { type: 'json' }
 import modelStatistics from '/data/modelStatistics.json' with { type: 'json' }
+import thumbnails from '/assets/images/thumbnails/thumbnails.json' with { type: 'json' }
 
 export const escape = value => String(value).replace(/[&<>"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[char])
 
@@ -21,16 +22,34 @@ const catalogAddress = address => `/pages/catalog.html#${escape(address)}`
 const modelLink = (address, label = address.split('/').at(-1)) => `<a class="model" href="${catalogAddress(address)}">${escape(label)}</a>`
 const lowpoly = address => /-lowpoly(-\d+)?$/.test(address)
 
+/** A record's own models, without its variants', and the one its name links: the default, or the only one. */
+const modelsOf = ({ models = [], variantModels = [], defaultModel }) => {
+  const own = models.filter(address => !variantModels.includes(address))
+  return { own, primary: own.includes(defaultModel) ? defaultModel : own.length === 1 ? own[0] : undefined }
+}
+
+/** The model a record's small picture shows: the one its name links, else its first own. */
+export const picturedModel = record => {
+  const { own, primary } = modelsOf(record)
+  return primary ?? own[0]
+}
+
+/** Where the small picture of the catalogue model at `address` lies, as `scripts/thumbnails.mjs` saves it. */
+export const thumbnailOf = address => `/assets/images/thumbnails/${address}.webp`
+
 /**
- * A name linked to its model, with separate links for additional models and conversions; the one lowpoly model among
+ * A name linked to its model, under its small picture where one is saved, with separate links for additional models and conversions; the one lowpoly model among
  * them is called just "lowpoly" (owner).
  */
-export const modelName = ({ name, models = [], variantModels = [], defaultModel }) => {
-  const own = models.filter(address => !variantModels.includes(address))
-  const primary = own.includes(defaultModel) ? defaultModel : own.length === 1 ? own[0] : undefined
+export const modelName = record => {
+  const { name, variantModels = [] } = record
+  const { own, primary } = modelsOf(record)
   const others = own.filter(address => address !== primary)
   const onlyLowpoly = others.filter(lowpoly).length === 1
-  return [primary ? `<a href="${catalogAddress(primary)}">${escape(name)}</a>` : escape(name),
+  const pictured = picturedModel(record)
+  const picture = thumbnails.includes(pictured)
+    ? `<img class="thumbnail" src="${thumbnailOf(pictured)}" alt="" width="80" height="60" loading="lazy">` : ''
+  return picture + [primary ? `<a href="${catalogAddress(primary)}">${escape(name)}</a>` : escape(name),
     ...others.map(address => onlyLowpoly && lowpoly(address) ? modelLink(address, 'lowpoly') : modelLink(address))]
     .concat(variantModels.map(address => modelLink(address))).join(' ')
 }

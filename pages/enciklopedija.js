@@ -105,11 +105,15 @@ const shipColumns = [['Deplasman t', text('tons')], ['Naoružanje', text('armame
 /** The columns of `records`, headed by their model instead of their name. */
 const modelColumns = records => [['Model', named], ...columnsOf(records).slice(1)]
 
-/** The encyclopedia's parts, a page and a tab each, with the heading of the page: the vehicles, aircraft, ships, arms, artillery, uniforms and insignia of the Yugoslav front. */
+/** The encyclopedia's parts, a page and a tab each, with the heading of the page: the tanks, armoured and other vehicles, artillery, aircraft, ships, arms, uniforms and insignia of the Yugoslav front. */
 const parts = {
-  vozila: { title: 'Vozila', heading: 'Vozila u NOB', page: 'enciklopedija.html', sections: () => [theatreSection('tenkovi', 'Tenkovi', tankData.records, [...modelColumns(tankData.records), ...statisticsColumns(tankFrontColumns)]),
-    theatreSection('oklopna-vozila', 'Oklopna vozila', armoredData.records, [...modelColumns(armoredData.records), ...statisticsColumns(tankFrontColumns)]),
-    machineSection('truck'), machineSection('car'), machineSection('motorcycle')] },
+  tenkovi: { title: 'Tenkovi', heading: 'Tenkovi u NOB', page: 'enciklopedija.html',
+    sections: () => [theatreSection('tenkovi', 'Tenkovi', tankData.records, [...modelColumns(tankData.records), ...statisticsColumns(tankFrontColumns)])] },
+  oklopna: { title: 'Oklopna vozila', heading: 'Oklopna vozila u NOB', page: 'oklopna.html',
+    sections: () => [theatreSection('oklopna-vozila', 'Oklopna vozila', armoredData.records, [...modelColumns(armoredData.records), ...statisticsColumns(tankFrontColumns)])] },
+  vozila: { title: 'Ostala vozila', heading: 'Ostala vozila u NOB', page: 'vozila.html',
+    sections: () => [machineSection('truck'), machineSection('car'), machineSection('motorcycle')] },
+  artiljerija: { title: 'Artiljerija', heading: 'Artiljerija u NOB', page: 'artiljerija.html', sections: () => [machineSection('gun')] },
   avioni: { title: 'Avioni', heading: 'Avioni u NOB', page: 'avioni.html',
     sections: () => [theatreSection('avioni', 'Avioni', aircraftData.records, [...modelColumns(aircraftData.records), ...statisticsColumns(aircraftFrontColumns)])] },
   brodovi: { title: 'Brodovi', heading: 'Brodovi u NOB', page: 'brodovi.html',
@@ -117,7 +121,6 @@ const parts = {
   naoruzanje: { title: 'Naoružanje', page: 'naoruzanje.html',
     sections: () => [theatreSection('pesadijsko-naoruzanje', 'Pešadijsko naoružanje u NOB', infantryRows(),
       [...modelColumns(infantryWeapons), ...performanceColumns])] },
-  artiljerija: { title: 'Artiljerija', heading: 'Artiljerija u NOB', page: 'artiljerija.html', sections: () => [machineSection('gun')] },
   uniforme: { title: 'Uniforme', heading: 'Uniforme u NOB', page: 'uniforme.html', sections: () => armySections(uniforms, army => `uniforme-${army.toLowerCase()}`) },
   oznake: { title: 'Oznake', heading: 'Oznake u NOB', page: 'oznake.html', sections: () => armySections(insignia, army => army.toLowerCase()) },
 }

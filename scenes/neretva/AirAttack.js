@@ -2,18 +2,18 @@ import { viewport } from '/core/io/canvas2d.js'
 import DiveBomber from '/core/gameplay/bodies/aircraft/DiveBomber.js'
 import DiveBomberSprite from '/core/actor/aircraft/DiveBomberSprite.js'
 import Bombardier from '/core/gameplay/controllers/Bombardier.js'
-import { blastDamage, hits } from '/core/gameplay/durability.js'
+import { blastDamage } from '/core/gameplay/durability.js'
 
 /**
  * A Ju 87 attack on the crossing: seconds before the first and between two, at least and at most; how high above the
  * near trenches the plane comes in, in metres; how long a shot down one falls before it is gone, in seconds; and how
- * far down the screen the defenders lie, as a share of its height. Its bomb deals all its damage within `lethal` metres
- * of where it bursts, and less farther off.
+ * far down the screen the defenders lie, as a share of its height. Its bomb takes `harm` of the player's 100 health within
+ * `lethal` metres of where it bursts, and less farther off: it weakens the defenders, one alone never kills.
  */
-export const airAttack = { first: 15, wait: { least: 8, most: 12 }, altitude: 10, fall: 3, defendersAt: .85, lethal: 3 }
+export const airAttack = { first: 15, wait: { least: 8, most: 12 }, altitude: 10, fall: 3, defendersAt: .85, lethal: 3, harm: 40 }
 
 /** The harm of a bomb that bursts `distance` metres from a defender. */
-export const bombHarm = distance => blastDamage(hits.bomb.damage, distance, airAttack.lethal)
+export const bombHarm = distance => blastDamage(airAttack.harm, distance, airAttack.lethal)
 
 /** Nothing in the scene moves the camera; the plane's burst and bomb are drawn where they are. */
 const still = { cameraX: 0, cameraY: 0 }

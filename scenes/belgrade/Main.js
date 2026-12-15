@@ -5,6 +5,7 @@ import FrontSoldier, { occupier, viewerTarget } from '/core/gameplay/bodies/sold
 import frontEnemyArt, { coveredMachineGunner } from '/core/actor/soldiers/frontEnemyArt.js'
 import FrontSoldierSprite from '/core/actor/soldiers/FrontSoldierSprite.js'
 import enemyKinds from '/core/gameplay/frontEnemyKinds.js'
+import { firearmOf } from '/core/gameplay/Firearm.js'
 import { sideProjection } from '/core/actor/projection.js'
 import { showCrosshair, hideCrosshair } from '/core/io/crosshair.js'
 import { healthBar } from '/ui/components.js'
@@ -146,12 +147,17 @@ export default class OtpisaniScene extends Scene2D {
     return sideProjection({ pxPerMeter: man / 1.8 * this.scale, groundY: feet * this.scale })
   }
 
-  /** A German at `x` panorama pixels, with what draws him there. */
+  /**
+   * A German at `x` panorama pixels, with what draws him there. The German with a rifle fires as seldom as the other
+   * riflemen, each round as hard as the rounds he once fired twice a second, so the street stays as hard (owner).
+   */
   occupierAt(place, x, kind, options = {}) {
     const projection = this.projectionAt(place)
     const art = kind === 'nemac' ? germanTrenchArt : frontEnemyArt[kind]
+    const fire = kind === 'nemac' ? { shotInterval: enemyKinds.rifleman.shotInterval,
+      damage: firearmOf(art.firearm).damage * enemyKinds.rifleman.shotInterval / occupier.shotInterval } : enemyKinds[kind]
     const body = new FrontSoldier({ ...occupier, x: x * this.scale / projection.length(1), y: .9, firearm: art.firearm,
-      shotInterval: enemyKinds[kind]?.shotInterval ?? occupier.shotInterval, ...options })
+      ...fire, ...options })
     body.target = this.defender
     const view = new FrontSoldierSprite(body, { art, projection, camera: this })
     return { body, view }

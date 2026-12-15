@@ -16,3 +16,11 @@ Ima samo pixel art izgled (vlasnik); slike izvornog izgleda ostaju u modelu samo
 Materijali sa slikom i jednobojni delovi su mat (hrapavost .9, kao boja tenkova), a senke u uglovima su već upečene.
 
 Skrivene strane i naličja skinuti su [glb-without-backfaces.py](../../../../scripts/glb-without-backfaces.py) i [glb-without-hidden.py](../../../../scripts/glb-without-hidden.py), sa 13.753 na 12.254 trouglova; elise i pokretni delovi ostali su celi, a snimci iz osam uglova su isti.
+
+## Opterećenje horizontalnog kormila
+
+Dva primitiva u čvoru elevator spojena su u jedan. Njihovi materijali Line03-FACES i Line04-FACES koriste istu izvornu sliku i istu nacrtanu mapu tailplane. Oba imenovana materijala ostaju u modelu zbog kormila koja ih koriste, kao i svih 16 materijala i postojeći nazivi čvorova.
+
+Broj primitiva je 24 → 23, a izmeren broj crtanja istog kadra u katalogu 31 → 30. Fajl je 170.844 bajta umesto 171.120. Model zadržava 12.254 trougla i istu runtime razmeru. Bajtovi ugrađenih slika, normale i transformacije čvorova ostaju isti. Standardno ponovno Draco kodiranje donosi najviše 0,00004192 jedinice modela odstupanja položaja i 0,00000769 UV-a. Pixel art i prikaz bez teksture pregledani su pre i posle spajanja.
+
+[Ulaz za poređenje](art-source/materials-merge-before.glb), [merenja i hashovi](../../../images/sources/aircraft/material-review/b25-merge.json) i [ponovljiva priprema](../../../images/sources/aircraft/material-review/merge-b25.mjs). Iz korena projekta pokrenuti node assets/images/sources/aircraft/material-review/merge-b25.mjs sa novom izlaznom putanjom kao argumentom.

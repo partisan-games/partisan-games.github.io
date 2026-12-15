@@ -1,5 +1,4 @@
 import soldierDress from '/core3d/actor/characters/soldierDress.js'
-import { prinzEugen } from './ssUnits.js'
 
 /** The SS gunner's pictures, `map`s of his folder, by the slots of the materials of his model's `source` picture. */
 const maps = entries => Object.fromEntries(entries.flatMap(([source, map, slots]) => slots.map(slot =>
@@ -59,16 +58,6 @@ const insignia = [
  * `face`.
  */
 export const dressSSGunnerOf = soldierDress(pictures('feldgrau'), { insignia, takenOff })
-
-/**
- * His figure in it with the badges of Prinz Eugen (owner, 2026-12-03): what he looks like in the games and the catalog
- * unless a level or a look of the catalog dresses him otherwise.
- */
-export default dressSSGunnerOf({ unit: prinzEugen })
-
-/** His dress of the games with each of his faces, his second first, for a level to give in turn. */
-export const ssGunnerDresses = [undefined, gunnerFaces.first, gunnerFaces.young]
-  .map(face => dressSSGunnerOf({ unit: prinzEugen, face }))
 
 /**
  * The SS gunner's figure in his smock and helmet cover in the SS plane tree pattern, Platanen, over his feldgrau

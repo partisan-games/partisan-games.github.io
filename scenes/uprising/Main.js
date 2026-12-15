@@ -54,7 +54,7 @@ const phoneField = { ...field, width: 960, ground: .5, planes: [.2, .1] }
  */
 /**
  * How far off the power it means the computer lets fire go, a share of it, as a player who holds the key about a
- * tenth of a second too long or short: as sure as an average player, so he wins about half the matches (TZ-01).
+ * tenth of a second too long or short: as sure as an average player, so he wins about half the matches.
  */
 const computerSpread = .04
 const phoneMortar = { ...mortar, ...Object.fromEntries(['minForce', 'maxForce', 'chargeRate']

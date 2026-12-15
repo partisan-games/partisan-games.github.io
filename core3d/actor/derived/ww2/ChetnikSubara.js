@@ -5,6 +5,7 @@ import { mg34 } from '/core3d/actor/weaponModels.js'
 import armedWith from '/core3d/actor/characters/armedWith.js'
 import { modelsOf } from '/core3d/actor/characters/withClips.js'
 import { machineGunShift, nikoletina, sovietPartisanModel } from './SovietPartisan.js'
+import dressNikoletina from './nikoletinaLook.js'
 import { pixelate } from '/core3d/assets/pixelArt.js'
 
 // Rings are in the source FBX's coordinates: height, forward, across.
@@ -149,7 +150,7 @@ uniform bool chetnikFaceShown;
 }
 
 function prepareSubara(figure) {
-  nikoletina.dress(figure)
+  dressNikoletina(figure)
   const skin = figure.getObjectByProperty('isSkinnedMesh', true)
   const { geometry } = skin
   const { position, uv } = geometry.attributes
@@ -174,32 +175,22 @@ function prepareSubara(figure) {
 /** His dress in his šubara, with `face`, one of `subaraFaces`, or his own. */
 export const dressSubaraOf = face => figure => paintFace(prepareSubara(figure).material, { face })
 
-/** His looks, his own or his pixel art as `enabled` asks, both with `face`, one of `subaraFaces`, or his own. */
-export function subaraLooks(figure, scope, face) {
+// the pixel art picture, loaded once for every figure that wears it
+const pixelPictures = new Map()
+/** His dress in his pixel art, with `face`, one of `subaraFaces`, or his own. */
+export const dressSubaraPixelOf = face => figure => {
   const skin = prepareSubara(figure)
-  const original = skin.material
-  const paintUniform = original.onBeforeCompile
-  paintFace(original, { face })
-  let pixel
-  return enabled => {
-    if (enabled && !pixel) {
-      pixel = original.clone()
-      pixel.onBeforeCompile = paintUniform
-      paintFace(pixel, { face, hair: false })
-      pixel.map = outfitTexture('soviet-partisan/cetnik-subara-pixel-art.webp', original.map, new Map())
-      pixelate(pixel.map)
-      scope.add(() => {
-        pixel.map.dispose()
-        pixel.dispose()
-      })
-    }
-    skin.material = enabled ? pixel : original
-  }
+  const pixel = skin.material.clone()
+  pixel.onBeforeCompile = skin.material.onBeforeCompile
+  paintFace(pixel, { face, hair: false })
+  pixel.map = outfitTexture('soviet-partisan/cetnik-subara-pixel-art.webp', skin.material.map, pixelPictures)
+  pixelate(pixel.map)
+  skin.material = pixel
 }
 
 const heldMG34 = { ...mg34, hold: { ...mg34.hold, shift: machineGunShift } }
 
 /** Nikoletina with the older MG 34 in place of his MG 42, held as he holds his. */
-export const description = armedWith({ ...nikoletina, model: sovietPartisanModel, dress: dressSubaraOf() }, heldMG34)
+export const description = armedWith({ ...nikoletina, model: sovietPartisanModel }, heldMG34)
 
 export const models = modelsOf([description])

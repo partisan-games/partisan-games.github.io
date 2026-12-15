@@ -58,7 +58,8 @@ test('a trench firing transition starts one repeating burst instead of replaying
   const { germanTrenchArt } = await import('/core/actor/soldiers/frontStandingArt.js')
   const { sideProjection } = await import('/core/actor/projection.js')
   const body = new FrontSoldier(trenchSoldier)
-  const soldier = new FrontSoldierSprite(body, { art: germanTrenchArt, projection: sideProjection({ pxPerMeter: 22, groundY: 400 }) })
+  const soldier = new FrontSoldierSprite(body, { art: { ...germanTrenchArt, sound: 'rafal.mp3', soundLoops: true },
+    projection: sideProjection({ pxPerMeter: 22, groundY: 400 }) })
   audio.sync([soldier], 'running')
   body.setState('aim'); body.setState('attack')
   soldier.update(0); soldier.update(.1)

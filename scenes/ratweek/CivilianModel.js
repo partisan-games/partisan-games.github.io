@@ -6,6 +6,7 @@ import dressFighter from '/core3d/actor/characters/dressFighter.js'
 import { description as partisanLowpoly } from '/core3d/actor/derived/ww2/PartisanLowpoly.js'
 import { jela, milka } from '/core3d/actor/derived/ww2/PartisanWomen.js'
 import { packed } from '/core3d/actor/derived/ww2/partisanFigure.js'
+import { figureOf } from '/core3d/actor/looks/lookBook.js'
 
 const { file, angle, prefix, size } = partisanLowpoly.model
 /** The lightest figure of a man the games have, with the clips of one who waits standing or sitting, and falls. */
@@ -16,9 +17,9 @@ export const civilianModel = { file, angle, prefix, size,
  * Women fleeing with what they could carry: the two lightest partisan women in their own clothes, with no cap and no
  * arms, each with a pack on her back (owner, 2026-12-15).
  */
-const women = [milka, jela].map(woman => {
+const women = [[milka, 'milka'], [jela, 'jela']].map(([woman, character]) => {
   const model = { ...woman.description.model, animDict: civilianModel.animDict }
-  const [{ outfit }] = Object.values(woman.looks)
+  const { outfit } = figureOf(character)
   return packed({ models: [model], description: { model, dress: mesh => dressFighter(mesh, outfit) } })
 })
 /** Every model a civilian may need loaded. */

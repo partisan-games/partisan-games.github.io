@@ -15,37 +15,22 @@ const bombs = 16
 const firstRaids = [
   { x: 4000, kind: 'fighter', fromBehind: false },
   { x: 6000, kind: 'scout', fromBehind: false },
-  { x: 8000, kind: 'fighter', fromBehind: true },
   { x: 11_500, kind: 'fighter', fromBehind: false },
-  { x: 14_000, kind: 'fighter', fromBehind: false },
   { x: 16_500, kind: 'fighter', fromBehind: true },
-  { x: 19_500, kind: 'fighter', fromBehind: false },
-  // over the depot a Storch looks, a He 111 passes high and two fighters come together
+  // over the depot a Storch looks, then a fighter and a Ju 87 come
   { x: 23_500, kind: 'scout', fromBehind: false },
-  { x: 26_000, kind: 'fighter', fromBehind: true },
-  { x: 29_000, kind: 'bomber', fromBehind: false },
   { x: 32_000, kind: 'fighter', fromBehind: false },
-  { x: 32_000, kind: 'fighter', fromBehind: false, distance: 600 },
   { x: 36_500, kind: 'diveBomber', fromBehind: false },
-  { x: 40_000, kind: 'fighter', fromBehind: true },
   { x: 43_500, kind: 'scout', fromBehind: false },
   // after the alarm they come from both sides
   { x: 47_000, kind: 'fighter', fromBehind: false },
-  { x: 47_000, kind: 'fighter', fromBehind: true },
   { x: 50_500, kind: 'diveBomber', fromBehind: false },
-  { x: 54_000, kind: 'fighter', fromBehind: false },
-  { x: 57_000, kind: 'bomber', fromBehind: false },
   { x: 61_000, kind: 'fighter', fromBehind: true },
-  { x: 61_000, kind: 'fighter', fromBehind: false, distance: 600 },
   { x: 65_000, kind: 'diveBomber', fromBehind: false },
   // the last line before the partisan airfield
   { x: 68_500, kind: 'scout', fromBehind: false },
-  { x: 71_500, kind: 'fighter', fromBehind: false },
   { x: 74_000, kind: 'fighter', fromBehind: true },
-  { x: 77_500, kind: 'diveBomber', fromBehind: false },
-  { x: 77_500, kind: 'diveBomber', fromBehind: false, distance: 500 },
   { x: 81_000, kind: 'fighter', fromBehind: false },
-  { x: 84_500, kind: 'fighter', fromBehind: true },
   { x: 86_500, kind: 'fighter', fromBehind: false },
 ]
 
@@ -162,38 +147,27 @@ const secondEnemies = [
 
 /**
  * The third mission, after the German air raid on the partisan airfield in July 1942: the plane stands on the runway
- * under the siren. Two Ju 87s come at once, from farther out, so that the first bomb falls some 5 to 8 seconds after
+ * under the siren. A Ju 87 comes at once, from farther out, so that the first bomb falls some 5 to 8 seconds after
  * the start on screens 1024 to 1920 px wide: `distance` is how far outside the view a raider enters, in pixels.
  */
 const thirdRaids = [
   { x: 0, kind: 'diveBomber', fromBehind: false, distance: 2000 },
-  { x: 3000, kind: 'fighter', fromBehind: true },
   { x: 5000, kind: 'diveBomber', fromBehind: false },
-  { x: 6000, kind: 'bomber', fromBehind: false },
-  { x: 7000, kind: 'fighter', fromBehind: false },
   { x: 9000, kind: 'diveBomber', fromBehind: false },
-  { x: 9000, kind: 'diveBomber', fromBehind: false, distance: 500 },
-  // He 111s with an escort, then Ju 87s in pairs, and a Storch that looks where the bombs fell
+  // a He 111, then Ju 87s, and a Storch that looks where the bombs fell
   { x: 13_000, kind: 'bomber', fromBehind: false },
-  { x: 13_000, kind: 'fighter', fromBehind: true },
   { x: 17_000, kind: 'diveBomber', fromBehind: false },
-  { x: 17_000, kind: 'diveBomber', fromBehind: false, distance: 500 },
-  { x: 21_000, kind: 'fighter', fromBehind: false },
-  { x: 24_000, kind: 'bomber', fromBehind: false },
   { x: 28_000, kind: 'scout', fromBehind: false },
   { x: 31_000, kind: 'diveBomber', fromBehind: false },
-  { x: 38_000, kind: 'diveBomber', fromBehind: false },
-  { x: 38_000, kind: 'diveBomber', fromBehind: false, distance: 500 },
 ]
 
-/** Few enemies on the ground, far from the airfield: the fight is in the air. */
+/** Few enemies on the ground, far from the airfield, and no machine guns: the fight is in the air. */
 const thirdEnemies = [
-  { kind: 'motorcycle', x: 5700 }, { kind: 'truck', x: 6000 }, { kind: 'truck', x: 6300 },
-  { kind: 'armoredCar', x: 7400 }, { kind: 'flak', x: 8000 },
-  { kind: 'motorcycle', x: 15_200 }, { kind: 'flak', x: 16_000 },
-  { kind: 'truck', x: 22_500 }, { kind: 'truck', x: 22_800 }, { kind: 'halftrack', x: 23_100 },
+  { kind: 'truck', x: 6000 }, { kind: 'truck', x: 6300 }, { kind: 'flak', x: 8000 },
+  { kind: 'flak', x: 16_000 },
+  { kind: 'truck', x: 22_500 }, { kind: 'truck', x: 22_800 },
   { kind: 'flak', x: 26_000 },
-  { kind: 'armoredCar', x: 30_500 }, { kind: 'soldier', x: 30_900 }, { kind: 'soldier', x: 31_020 },
+  { kind: 'soldier', x: 30_900 }, { kind: 'soldier', x: 31_020 },
   { kind: 'flak', x: 36_000 },
   { kind: 'tank', x: 40_000 },
   { kind: 'flak', x: 44_000 },

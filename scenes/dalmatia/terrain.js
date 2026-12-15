@@ -198,8 +198,11 @@ export function tileMesh({ data, width }, height, centre, middle, colourAt, mate
     position.setY(i, at(column, row) - middle)
     slope.set(at(column - 1, row) - at(column + 1, row), 2, at(column, row - 1) - at(column, row + 1)).normalize()
     normal.setXYZ(i, slope.x, slope.y, slope.z)
-    cover[i] = coverAt(centre.x + position.getX(i), centre.z + position.getZ(i), slope.y)
-    colourAt(at(column, row), colour).toArray(colours, i * 3)
+    const x = centre.x + position.getX(i), z = centre.z + position.getZ(i)
+    // Bake broad limestone exposure into existing attributes, shared across tile boundaries.
+    const exposure = THREE.MathUtils.smoothstep(patches(x + 180, z - 470, 24), .28, .68)
+    cover[i] = coverAt(x, z, slope.y) * (1 - exposure * .2)
+    colourAt(at(column, row), colour).multiplyScalar(.86 + exposure * .24).toArray(colours, i * 3)
   }
   geometry.setAttribute('color', new THREE.BufferAttribute(colours, 3))
   geometry.setAttribute('grassCover', new THREE.BufferAttribute(cover, 1))

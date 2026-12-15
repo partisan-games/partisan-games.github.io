@@ -99,9 +99,8 @@ export const marshalLowpolyModule = {
   models: [marshalLowpolyModel, ...partisanCapModels],
   description: { ...naziOfficer, model: marshalLowpolyModel, animDict: marshalLowpolyClips,
     uniform: marshalLowpolyUniform, firearm: undefined, rightHandWeapon: undefined, twoHandedWeapon: undefined,
-    attackSound: undefined, unarmed: undefined,
-    dress: marshalLowpolyDressOf({ unit: marshal1944, face: tito1943Face }) },
+    attackSound: undefined, unarmed: undefined },
 }
 
 /** Tito as commander in 1942, bare-handed: the look the Bihać of 1942 shows (owner). */
-export const commander = { ...marshalLowpolyModule.description, uniform: commanderUniform, dress: commanderDressOf() }
+export const commander = { ...marshalLowpolyModule.description, uniform: commanderUniform }

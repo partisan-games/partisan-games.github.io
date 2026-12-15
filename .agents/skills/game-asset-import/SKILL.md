@@ -60,6 +60,6 @@ Vrednost koje nema u izvoru procenjuje se po srodnim modelima i označava kao pr
 
 ## 5. Provere
 
-1. Posle dodavanja, premeštanja ili brisanja modela obnovi art katalog: `python -B scripts/build-art-catalog.py`.
+1. Posle dodavanja, premeštanja ili brisanja modela obnovi art katalog: `python -B scripts/build-art-catalog.py`, a model koji enciklopedija povezuje dobija sličicu u njenoj koloni modela: `node scripts/thumbnails.mjs <adresa u katalogu>`.
 2. Pokreni `node scripts/check-project.js`. Testovi kataloga i modela koje izmena dotiče, uključujući pokrivenost kataloga i učitavanje opisa modela, pokreću se po [pravilima rada](../../../docs/DOCS.md#rad-agenata).
 3. Vlasniku daj adresu priče u katalogu (`http://localhost:8080/pages/catalog.html#...`) i reci šta nisi video na ekranu.

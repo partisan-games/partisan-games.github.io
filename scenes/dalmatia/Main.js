@@ -23,7 +23,7 @@ import { currentStyleClasses } from '/ui/styles.js'
 import { texts } from '/scenes/texts.js'
 import { Course, route, timeLimit, yawToward, flagAt, boulderAt, treeAt, landmarkModels, rampOn } from './route.js'
 import { midway, roadCurve, roadMesh } from './road.js'
-import { dryStoneWalls, groundColour, groveModels, groves, meadows, vegetation, wallLines } from './nature.js'
+import { dryStoneWalls, groundColour, groveModels, groves, meadows, rockOutcrops, vegetation, wallLines } from './nature.js'
 import { carvedGround, farMountains, tileHeights, tileMesh, tiles, tilesAlong } from './terrain.js'
 import groundMaterial, { grassCover } from './groundMaterial.js'
 import { stoneWallMaterial } from '/core3d/geometry/stoneWall.js'
@@ -36,7 +36,7 @@ const text = texts.dalmatia
 const staffHouse = 'rock-house'
 // a clear September day over the karst, as on the owner's photo; a light blue haze far off still hides where the land
 // along the road ends
-const haze = { metres: 150, clear: 95, color: 0xbcd4e6 }
+const haze = { metres: 150, clear: 95, color: 0xa9cde6 }
 // the field walls stand as high as on the photo; the Germans crouch behind lower ones and fire over them
 const fieldWall = 1.2
 // where the sun stands from the car, so that its light and shadows go along
@@ -69,15 +69,17 @@ export default class RaceThroughDalmatiaScene extends Scene3D {
     this.physics = new PhysicsWorld({ scene: this.scene })
     this.session.scope.add(() => this.physics.dispose())
 
-    this.sun = createSun({ planetColor: 0xB0E0E6, addLight: false })
-    this.sunlight = dirLight({ color: 0xfffaf0, intensity: 2.2, pos: [0, 0, 0],
+    this.sun = createSun({ planetColor: 0xfff1c6, addLight: false })
+    this.sun.material.emissive.setHex(0xffe9ae)
+    this.sun.material.emissiveIntensity = .6
+    this.sunlight = dirLight({ color: 0xfff2da, intensity: 3, pos: [0, 0, 0],
       target: new THREE.Object3D(), area: 32, mapSize: 1024 })
     this.sunlight.castShadow = !isTouchScreen
     this.sunlight.shadow.camera.near = 1
     this.sunlight.shadow.camera.far = 140
     this.sun.add(this.sunlight)
     this.addMesh(this.sun, this.sunlight.target)
-    hemLight({ scene: this.scene, skyColor: 0xdce7ed, groundColor: 0x737f60, intensity: 2.2 })
+    hemLight({ scene: this.scene, skyColor: 0xd8e9f7, groundColor: 0x7b8067, intensity: 1.75 })
     this.backgroundColor = haze.color
     limitVisibility({ scene: this.scene, camera: this.camera, ...haze })
     // just inside what the camera draws
@@ -155,6 +157,8 @@ export default class RaceThroughDalmatiaScene extends Scene3D {
     this.addMesh(meadows({ pens, groundAt, material: surface }), groves({ pens, lines, groundAt, clear: kept, roadDistance }))
     this.addMesh(...vegetation({ curve, groundAt, roadDistance, clear: kept,
       heightAt: (x, z) => (groundAt(x, z) - low) / (high - low) }))
+    this.addMesh(...rockOutcrops({ curve, groundAt, roadDistance, clear: kept, pens, lines,
+      map: surface.userData.stoneMap }))
 
   }
 

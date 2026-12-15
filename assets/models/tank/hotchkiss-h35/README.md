@@ -26,10 +26,14 @@ Tri zajedničke spoljašnje AO mape `ao-clean-*.webp` imaju 512 × 512 px. [Pono
 
 ## Trošak i pregled
 
-4.916 trouglova, šest mesh delova, pet materijala i šest osnovnih poziva za iscrtavanje ostaju isti. Podrazumevani pixel art čita tri albeda od 256 × 256, tri AO mape od 512 × 512 i gusenicu 32 × 64: oko 5,01 MiB RGBA sa mip nivoima. Izvorni izgled zadržava albeda od 1024 px i deli manje AO mape, oko 20,01 MiB. Smanjenje tri AO mape štedi procenjenih 12 MiB po izgledu; zajedno imaju 77.286 umesto 104.038 bajtova. U Kraljevu je jedan tenk; zahvat u geometriji nije potreban.
+4.916 trouglova, šest mesh delova, pet materijala i šest osnovnih poziva za iscrtavanje ostaju isti. Podrazumevani pixel art čita tri albeda od 256 × 256, tri AO mape od 512 × 512 i gusenicu 32 × 64: oko 5,01 MiB RGBA sa mip nivoima. Izvorni izgled ima albeda od 512 px i deli manje AO mape, oko 8,01 MiB. Smanjenje tri AO mape štedi procenjenih 12 MiB po izgledu; zajedno imaju 77.286 umesto 104.038 bajtova. U Kraljevu je jedan tenk; zahvat u geometriji nije potreban.
 
 Pregledane su nove slike boje i senki, proverene relativne putanje i nepromenjenost geometrije. U katalogu su sva tri izgleda pregledana iz više uglova, sa stanjima Pogođen, uništenje i Olupina; [Kraljevo](../../../../scenes/kraljevo/Main.js) vozi ustanički izgled.
 
 Naknadno smanjenje AO mapa provereno je samo numerički, po vlasnikovom izboru bez pregledača; raniji vizuelni pregled iznad odnosi se na prethodni art, ne potvrđuje izgled novih manjih mapa.
 
 **Nemački Hotchkiss u Bosni** je bio bez originalne komandirske kupolice, koju su Nemci obično skidali (zapažanje vlasnika). Na [fotografiji](https://znaci.org/fotografija.php?br=14461) 7. SS divizije, na čelnom tenku „Rose Marie”, na vrhu kupole se vidi otvoren poklopac umesto francuske kupolice; ovaj model još nosi francusku kupolicu.
+
+## Priprema materijala vozila
+
+Izvorni izgled sada ima tri albeda od 512 × 512, pripremljena iz sačuvanih 1024 px WebP ulaza. Smanjenje oslobađa oko 12 MiB RGBA sa mip nivoima. Tri WebP fajla zajedno imaju 23.460 umesto 20.418 bajtova radi bezgubitnog čuvanja umanjenih piksela. Pregledan je izbor Osnovna u katalogu. [Ulazi, ponovljivi postupak i merenja](../../../images/sources/vehicles/material-review/README.md).

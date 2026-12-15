@@ -1,7 +1,6 @@
 import { rifle } from '/core3d/actor/weaponModels.js'
 import { germanMountain } from '/core/actor/uniforms.js'
 import soldierDress from '/core3d/actor/characters/soldierDress.js'
-import { mountainTroops } from './heerUnits.js'
 import { withGrenades } from '/core3d/actor/characters/armedWith.js'
 
 const animDict = {
@@ -75,20 +74,11 @@ export const dressRiflemanSplinterOf = riflemanDress('splittertarn', insignia.fi
 export const dressRiflemanTropicalOf = riflemanDress('tropical',
   insignia.map(badge => badge.picture ? { ...badge, picture: badge.picture.replace(/\.webp$/, '-tropical.webp') } : badge))
 
-/**
- * His figure with the badges of the mountain troops and his face with hair, his mountain cap on: the first look of the
- * catalog and so his in the games (owner, 2026-12-03).
- */
-export const dress = dressRiflemanOf({ unit: mountainTroops, face: riflemanFaces.hair })
-
-/** His figures with each of his faces, his own first, for a level to give in turn. */
-export const dressesOfRiflemen = [dress, dressRiflemanOf({ unit: mountainTroops, face: riflemanFaces.stern })]
-
 /** What to load; a game awaits requestModels(models) before it creates one of these. */
 export const models = [meshModel, rifle]
 
 /** How it looks, sounds and acts, for a character made of a body and its model. */
-export const description = { firearm: 'kar98k', uniform: germanMountain, model: meshModel, animDict, twoHandedWeapon: rifle, attackSound: 'rifle.mp3', dress }
+export const description = { firearm: 'kar98k', uniform: germanMountain, model: meshModel, animDict, twoHandedWeapon: rifle, attackSound: 'rifle.mp3' }
 
 /** The same rifleman with stick grenades. */
 export const grenadier = withGrenades(description, 'stick')

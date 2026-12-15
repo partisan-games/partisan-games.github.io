@@ -188,7 +188,7 @@ export const texts = {
     victory: 'You have reached the hall of the First Session of AVNOJ, 26 November 1942.',
   },
   dalmatia: {
-    report: 'Dalmatia, September 1943\n\nItaly has capitulated and the partisans hold Split. Germans advancing from Mostar.\n\nDrive a captured vehicle and warn the comrades in Split.',
+    report: 'Dalmatia, September 1943\n\nItaly has capitulated and the partisans have liberated Split. The Germans are advancing toward the city.\n\nDrive a captured vehicle and warn the comrades in Split.',
     chooseVehicle: 'Choose your vehicle',
     vehicles: { sdkfz222: 'Sd.Kfz. 222', sdkfz231: 'Sd.Kfz. 231', sdkfz233: 'Sd.Kfz. 233', panhard178: 'Panhard 178' },
     remaining: time => `Time: ${time}`,

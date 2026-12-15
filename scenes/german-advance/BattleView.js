@@ -79,5 +79,7 @@ export default class BattleView {
     this.meadow.drawTufts(camera, time, .65, 4.5)
     ctx.restore()
     this.frame.drawImage(canvas2d, 0, 0, width * scale, height * scale, 0, 0, width, height)
+    // the borrowed canvas goes back empty, or the game opened next shows the battle behind its first screen
+    ctx.clearRect(0, 0, canvas2d.width, canvas2d.height)
   }
 }

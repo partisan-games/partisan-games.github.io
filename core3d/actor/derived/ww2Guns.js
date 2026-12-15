@@ -47,10 +47,20 @@ export const guns = {
   // the US 3-inch anti-tank gun, 1.62 m tall, from a print STL with its barrel along +x
   'm5-3-inch': { name: '3-inch M5', model: { file: 'weapon/cannon/m5-3-inch/model.glb', size: 1.62, angle: Math.PI / 2,
     fitVisible: true, mergeStill: true } },
+  // the German 50 mm anti-tank gun, its barrel along -z; its barrel, 3.175 m long with the muzzle brake (L/63.5,
+  // de.wikipedia.org/wiki/5-cm-PaK_38), gives its size, as its length and width do within 5 %
+  'pak-38': { name: '5 cm PaK 38', model: { file: 'weapon/cannon/pak-38/model.glb', size: 1.21, fitVisible: true,
+    mergeStill: true } },
   // the US 155 mm howitzer M1, from a print STL with its barrel along +z; the model stands ready to fire, but its size is
   // the only height the source gives, 1.8 m on the march
   'm1-155mm-howitzer': { name: '155 mm M1 haubica', model: { file: 'weapon/cannon/m1-155mm-howitzer/model.glb', size: 1.8,
     angle: Math.PI, fitVisible: true, mergeStill: true } },
+  // the single 2 cm Flak 38 on its cross mount, its barrel raised, from two print STLs with the barrel along +z: a 1:72
+  // print, whose scale gives its height, and RKX Miniatures' 28 mm print, taken as 1:56
+  'flak-38': { name: 'Flak 38', model: { file: 'weapon/cannon/flak-38/model.glb', size: 2.1, angle: Math.PI,
+    fitVisible: true, mergeStill: true } },
+  'flak-38-2': { name: 'Flak 38 (2)', model: { file: 'weapon/cannon/flak-38-2/model.glb', size: 1.665, angle: Math.PI,
+    fitVisible: true, mergeStill: true } },
 }
 
 export const models = Object.values(guns).map(({ model }) => model)

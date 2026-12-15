@@ -42,8 +42,8 @@ const firingPause = 1
  */
 const circling = { turn: .4, ahead: 40, above: 25, across: 15 }
 
-/** A gun's crew shown or not, a look of the gun (owner, 2026-12-04). */
-const crewLooks = [{ id: 'sa-posadom', name: 'Sa posadom', value: true }, { id: 'bez-posade', name: 'Bez posade', value: false }]
+/** A gun's crew shown or not, a look of the gun (owner, 2026-12-04); first without, as the field gun (owner). */
+const crewLooks = [{ id: 'bez-posade', name: 'Bez posade', value: false }, { id: 'sa-posadom', name: 'Sa posadom', value: true }]
 const fieldGunLooks = [{ id: 'bez-posade', name: 'Bez posade', value: false },
   { id: 'partizanska-posada', name: 'Partizanska posada', value: true },
   { id: 'nemacka-posada', name: 'Nemačka posada', value: 'german', block: enemyGunModule }]
@@ -186,7 +186,7 @@ const gunTower = model => async stage => {
  * fighters.
  */
 
-const pooledBombers = new Set(['ju-88', 'b-25-lowpoly', 'he-111', 'he-111-b', 'ju-87-lowpoly', 'he-70', 'do-17', 'c-47'])
+const pooledBombers = new Set(['ju-88', 'b-25-lowpoly', 'he-111', 'he-111-b', 'ju-87-lowpoly', 'he-70', 'do-17', 'c-47', 'halifax', 'blenheim-iv'])
 
 export const aircraft = [
   { id: 'bombarder-b-17-3d', name: 'Boeing B-17 Flying Fortress', block: warplaneModule, stage: Stage3D,

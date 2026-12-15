@@ -59,7 +59,7 @@ function bakePose(part, layout) {
   return pose.setAttribute('position', vertices).setAttribute('normal', directions)
 }
 
-function bakeRun(figure, outfit, textures) {
+function bakeRun(figure, look, textures) {
   const source = loadedModel(figure.model)
   const mesh = clone(source)
   mesh.rotation.y = -Math.PI / 2
@@ -71,7 +71,8 @@ function bakeRun(figure, outfit, textures) {
     parts.push(part)
     for (const material of [part.material].flat()) sharedMaterials.add(material)
   })
-  dressFighter(mesh, outfit, textures)
+  dressFighter(mesh, look.outfit, textures, look.hatColor)
+  look.dress?.(mesh, textures)
   const tracks = parts.map(part => ({ layout: batchLayout(part), material: part.material, poses: [] }))
   const { duration } = anim.run.getClip()
   anim.run.play()
@@ -93,8 +94,8 @@ function bakeRun(figure, outfit, textures) {
 
 /** The distant ranks share sampled 3D running poses and have no bodies, mixers, or per-soldier audio. */
 export default class ReliefColumn {
-  constructor(figure, outfit, textures) {
-    const { tracks, duration, sharedMaterials } = bakeRun(figure, outfit, textures)
+  constructor(figure, look, textures) {
+    const { tracks, duration, sharedMaterials } = bakeRun(figure, look, textures)
     this.mesh = new Group()
     this.mesh.visible = false
     this.duration = duration
