@@ -7,8 +7,11 @@ import { attackLabels } from '/core/io/keys.js'
 import Input from '/core/io/Input.js'
 import WarplaneKeys from '/core/gameplay/controllers/WarplaneKeys.js'
 import { inputLayouts } from '/core/io/inputLayouts.js'
-import { icons } from '/core/io/icons.js'
 import { ordnance } from '/core/gameplay/bodies/aircraft/Warplane.js'
+import { icons } from '/core/io/icons.js'
+import { blastDamage, hits } from '/core/gameplay/durability.js'
+import { Explosion } from '/core3d/Particles.js'
+import Missile from '/core/gameplay/bodies/projectiles/Missile.js'
 import GunTurrets from '/core/gameplay/bodies/aircraft/GunTurrets.js'
 import makeWarplane from '/core3d/actor/aircraft/makeWarplane.js'
 import controlSurfaces from '/core3d/actor/aircraft/controlSurfaces.js'
@@ -24,7 +27,7 @@ import { createLandmark, landmarkModels, railwayTurn } from './utils.js'
 import { createLandPiece, showTracks } from './landscape.js'
 import { trackModel } from '/core3d/actor/buildings/Railway.js'
 import { trees, woodFir } from '/core3d/actor/nature/Tree.js'
-import { column, createRoute, railwayAt, segmentLength, tunnel } from './route.js'
+import { column, createRoute, railwayAt, refugees, segmentLength, tunnel } from './route.js'
 import ScoreMark from './ScoreMark.js'
 import ReturnFlight from './ReturnFlight.js'
 import customStartScreen, { planes } from './startScreen.js'
@@ -43,9 +46,9 @@ const land = { piece: 100, ahead: 460, behind: 260 }
 const endDelay = 2.5 // seconds between the end of the flight and the end screen
 /**
  * Seconds of game time before the first enemy fighter, and between one shot down and the next: `next`, `sooner` for
- * each kilometre flown, never under `least` (owner, 2026-12-07).
+ * each kilometre flown, never under `least` (owner, 2026-12-07; sooner since 2026-12-15, as the bot won four flights of five).
  */
-const fighterWaits = { first: 40, next: 30, sooner: 2, least: 12 }
+const fighterWaits = { first: 30, next: 25, sooner: 2, least: 12 }
 /** A `gun` that reaches only half as far along the ground, firing up at a plane `height` metres above it. */
 export const firingBehind = (gun, height) => {
   const along = Math.sqrt(Math.max(0, gun.range ** 2 - height ** 2)) / 2
@@ -54,25 +57,69 @@ export const firingBehind = (gun, height) => {
 /** The wait for the next fighter, `travelled` metres into the flight. */
 export const fighterWait = travelled => Math.max(fighterWaits.least, fighterWaits.next - fighterWaits.sooner * Math.floor(travelled / 1000))
 /**
- * The points of each destroyed kind, a civil house costing them; the flight goes on until the plane falls or has
+ * The points of each destroyed kind, a civil house or cart, a civilian and a refugee's horse costing them; the flight goes on until the plane falls or has
  * `scoreGoal` points (owner, 2026-12-07).
  */
 const points = { 'fleeing-train': 60, factory: 50, bridge: 40, train: 30, fighter: 25, flak: 20, 'armored-car': 20, tank: 25, tower: 15,
-  truck: 10, rifleman: 5, civil: -20 }
-const scoreGoal = 500
+  truck: 10, rifleman: 5, civil: -20, civilian: -10, horse: -10 }
+const scoreGoal = 600
 /** The enemy fighter: a Bf 109 G-6, its guns the weakest of the German fighters (owner, 2026-12-07). */
 const { description: fighterPlane, models: fighterModels } = aircraft['bf-109-lowpoly-2']
 /** The bomber smokes only once it is down to this share of its health (owner, 2026-12-07). */
 const bomberSmokes = .6
-/** The bomber fires rockets that fly ahead to the mark on the ground, as the owner plays it best (2026-12-07). */
-const rocketLayout = { ...inputLayouts.warplane, buttonDict: { ...inputLayouts.warplane.buttonDict, special: icons.rocket } }
 /**
  * The chase camera: `above` (here below, as it is negative) and `behind` the plane, in metres, looking at a point
  * `ahead` of it and `below` it, so the plane sits high in the picture, its underside in view, over the ground it
- * attacks (owner's decision, 2026-11-26). Its height follows the plane's `lag` seconds late, so a climb shows the
- * plane from below and a dive from above, as a body in space rather than a picture (owner).
+ * attacks (owner's decision, 2026-11-26; on 2026-12-15 the owner tried views from above, nearly straight down and
+ * aslant, and came back to it, with marks over the targets). Its height follows the plane's `lag` seconds late, so a
+ * climb shows the plane from below and a dive from above, as a body in space rather than a picture (owner).
  */
-const chaseView = { above: -1.5, behind: 16, ahead: 25, below: 6, lag: .125 }
+const chaseView = { above: -1.5, behind: 16, ahead: 25, below: 9, lag: .125 }
+/**
+ * The mark over each target still standing, as flight games show what to attack: a cone pointing down, `height` metres
+ * long, `above` metres over the target's top, seen through the haze and the land; farther from the camera than
+ * `readableAt` metres it grows with the distance, so it keeps its size on the screen.
+ */
+const targetMark = { radius: 1.2, height: 2.4, above: 5, color: 0xff3b2f, opacity: .9, readableAt: 40 }
+/**
+ * How high the plane cruises, in metres: higher than the plain warplane's, so the land passes slower under the camera
+ * at the same speed (owner, 2026-12-15).
+ */
+const flightHeight = 90
+/** The lowest it may come down to, in metres over the ground: lower than half its cruising height (owner, 2026-12-15). */
+const lowestFlight = 30
+/** Every plane here flies at this share of its speed in the other games, so the land passes slower (owner, 2026-12-15). */
+const pace = 2 / 3
+/**
+ * The wait between two rockets is this many times a plane's wait between bombs in the other games, so it fires
+ * measured shots, not salvos: about .75 s on a B-24 (owner, 2026-12-15).
+ */
+const rocketWait = 1.5
+/**
+ * It fires rockets 45° below level, steeper than the RP-3s of a Beaufighter in its shallow attack dive, to
+ * strike nearer, at the mark on the ground ahead, where the camera looks and the hits are seen (owner, 2026-12-15;
+ * bombs burst under the plane, out of the camera's view).
+ */
+const rocketDive = 45 * Math.PI / 180
+/**
+ * Metres a second a rocket flies, about an RP-3's: so fast that a vehicle driving on moves less than half its length
+ * before the rocket comes down on it; the slow rockets of the other games fell behind the column (owner, 2026-12-15).
+ */
+export const rocketSpeed = 400
+/** Seconds a rocket lasts: longer than it flies down to the ground from the plane's highest, twice its cruising height. */
+const rocketLife = Math.ceil(2 * flightHeight / (rocketSpeed * Math.sin(rocketDive)))
+const weapon = { ...ordnance.rocket, dive: rocketDive, speed: rocketSpeed, life: rocketLife,
+  make: groundAt => new Missile({ groundAt, life: rocketLife }) }
+/**
+ * Metres round a rocket's burst within which all its blast strikes, less farther off with the square of the distance:
+ * a man in the open falls up to about 8 m off, a truck up to about 4 m and a tank up to about 3 m (owner, 2026-12-15:
+ * men on the ground lived through bursts beside them).
+ */
+export const rocketLethal = 3
+/** Metres the camera keeps at least over the ground under it. */
+const cameraClearance = 2
+/** Its fire button shows a rocket. */
+const rocketLayout = { ...inputLayouts.warplane, buttonDict: { ...inputLayouts.warplane.buttonDict, special: icons.rocket } }
 /**
  * The aim on the ground: a ring of `radius` metres, `width` thick, `lift` above the ground so it is not hidden; farther
  * from the camera than `readableAt` metres it grows with the distance, so it keeps its size on the screen.
@@ -89,6 +136,20 @@ function createAimMark() {
   mark.rotation.x = -Math.PI / 2
   mark.visible = false
   return mark
+}
+
+/** The marks over the targets: one cone, drawn over everything, shared by them all. */
+function createTargetMarks() {
+  const { radius, height, color, opacity } = targetMark
+  const material = new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthTest: false, depthWrite: false,
+    fog: false })
+  material.userData.outlineParameters = { visible: false }
+  const geometry = new THREE.ConeGeometry(radius, height, 12).rotateX(Math.PI).translate(0, height / 2, 0)
+  return { make: () => Object.assign(new THREE.Mesh(geometry, material), { renderOrder: 10 }),
+    dispose: () => {
+      geometry.dispose()
+      material.dispose()
+    } }
 }
 
 export default class WarplaneScene extends Scene3D {
@@ -182,13 +243,16 @@ export default class WarplaneScene extends Scene3D {
     }
     Object.assign(this, { groundAt, impactAt })
     const { body, model } = makeWarplane(description,
-      { clock: this.session.clock, limit: mapSize * .25, groundAt, ordnance: ordnance.rocket, targets: this.buildings.map(({ body }) => body) }, { impactAt, smokesBelow: bomberSmokes })
+      { clock: this.session.clock, limit: mapSize * .25, height: flightHeight, groundAt, ordnance: weapon, targets: this.buildings.map(({ body }) => body) }, { impactAt, smokesBelow: bomberSmokes })
     // in its default look, the catalogue's first
     if (paint) {
       const setLook = await paint(model.mesh, this.session.scope)
       if (this.ui.ended) return
       setLook(looks[0].value)
     }
+    body.speed *= pace
+    body.reload.seconds *= rocketWait
+    body.heights.min = lowestFlight
     this.player = body
     /** What the enemy guns fire at, till the bomber heads home. */
     this.enemyTargets = [body]
@@ -208,6 +272,10 @@ export default class WarplaneScene extends Scene3D {
     this.chase = chase
     this.aimMark = createAimMark()
     this.addMesh(this.aimMark)
+    this.targetMarks = createTargetMarks()
+    this.session.scope.add(() => this.targetMarks.dispose())
+    // the fireballs of the rockets' bursts, each burning out on its own though the next rocket bursts meanwhile
+    this.blasts = []
     this.add(body, model, { update: dt => this.followPlane(dt) })
   }
 
@@ -221,17 +289,32 @@ export default class WarplaneScene extends Scene3D {
     aimMark.scale.setScalar(Math.max(1, this.camera.position.distanceTo(aimMark.position) / aimRing.readableAt))
   }
 
+  /** A mark over each target still standing, till the bomber heads home. */
+  showTargetMarks() {
+    for (const { body, mark } of this.buildings) {
+      if (!mark) continue
+      mark.visible = body.alive && !this.returnFlight
+      if (!mark.visible) continue
+      mark.position.set(body.x, body.y + body.size.height + targetMark.above, body.z)
+      mark.scale.setScalar(Math.max(1, this.camera.position.distanceTo(mark.position) / targetMark.readableAt))
+    }
+  }
+
   /**
    * The camera keeps to the plane, its height `chaseView.lag` late; on its way home, the flight films it.
    */
   followPlane(dt) {
     this.showAim()
+    this.showTargetMarks()
     if (this.returnFlight) return this.returnFlight.film(dt, this.groundStep)
     const { chase, camera } = this
     chase.alignCamera()
     const height = camera.position.y
     this.cameraHeight = this.cameraHeight === undefined ? height
       : this.cameraHeight + (height - this.cameraHeight) * (1 - Math.exp(-dt / chaseView.lag))
+    // never under the land, as when the falling plane rolls over and its chase view with it, as in Dalmatia (owner)
+    const floor = this.groundAt(camera.position.x, camera.position.z) + cameraClearance
+    this.cameraHeight = Math.max(this.cameraHeight, floor)
     camera.position.y = this.cameraHeight
     camera.lookAt(chase.currentLookAt)
   }
@@ -255,11 +338,16 @@ export default class WarplaneScene extends Scene3D {
       Object.assign(body, { x: thing.x, z: this.travelled - thing.u })
       building.counted = false
       if (thing.kind === 'fleeing-train') building.flight = { u: thing.u, tunnel: thing.tunnel }
+      if (thing.walk) building.walk = { u: thing.u, aside: thing.x - this.route.roadOn(thing.u) }
       if (thing.column) {
         building.drive = { u: thing.u }
         // wheels roll and belts run with the vehicle's own drive along the road, not with the ground that scrolls under the plane
         building.rolling = vehicleTravel(model.mesh, () => this.columnPose(building.drive.u))
         this.session.scope.add(() => building.rolling?.dispose())
+      }
+      if ((points[body.kind] ?? 0) > 0) {
+        building.mark = this.targetMarks.make()
+        this.addMesh(building.mark)
       }
       this.buildings.push(building)
       this.player.targets.push(body)
@@ -273,6 +361,7 @@ export default class WarplaneScene extends Scene3D {
       target: this.player, clock: this.session.clock, groundAt: this.groundAt,
       x: randFloatSpread(mapSize * .2), y: this.player.y + 15, z: -buildingDistance * .8,
     }, { impactAt: this.impactAt })
+    body.speed *= pace
     this.fighters.push(body)
     this.fighterParts.push({ body, model, guns, counted: false })
     this.add(body, model, guns)
@@ -308,11 +397,13 @@ export default class WarplaneScene extends Scene3D {
       body.z -= step
       body.x = railwayAt(flight.u)
       model.mesh.rotation.y = railwayTurn(flight.u)
-      if (flight.u - body.size.length / 2 < flight.tunnel) continue
+      // the train runs along z, across its hit box's width
+      if (flight.u - body.size.width / 2 < flight.tunnel) continue
       this.buildings.splice(this.buildings.indexOf(building), 1)
       this.player.targets.splice(this.player.targets.indexOf(body), 1)
       this.remove(body, model)
       model.end()
+      if (building.mark) this.removeMesh(building.mark)
     }
   }
 
@@ -334,6 +425,18 @@ export default class WarplaneScene extends Scene3D {
     }
   }
 
+  /** Refugees walk north on the road, each keeping to its side of it; one who falls lies where he fell. */
+  walkRefugees(delta) {
+    for (const { body, model, walk } of this.buildings) {
+      if (!walk || !body.alive) continue
+      const step = refugees.speed * delta
+      walk.u += step
+      body.z -= step
+      body.x = this.route.roadOn(walk.u) + walk.aside
+      model.mesh.rotation.y = Math.atan2(this.route.roadOn(walk.u - 1) - this.route.roadOn(walk.u + 1), 2)
+    }
+  }
+
   /**
    * Buildings come at the plane with the ground and are gone once behind it. A gun the plane has passed keeps firing
    * after it only half as far along the ground as it reaches (owner, 2026-12-07).
@@ -351,18 +454,49 @@ export default class WarplaneScene extends Scene3D {
       this.player.targets.splice(this.player.targets.indexOf(body), 1)
       this.remove(body, model)
       model.end()
+      if (building.mark) this.removeMesh(building.mark)
       building.rolling?.dispose()
       building.rolling = null
     }
   }
 
-  /** Each destroyed building scores its `points`, a civil one costs them. */
+  /** A fireball as wide as the blast that kills, at `point`, over the plane's own small flare: one burnt out, or a new one. */
+  flare(point) {
+    let blast = this.blasts.find(each => !each.mesh.visible)
+    if (!blast) {
+      blast = new Explosion({ size: rocketLethal * 2.5, num: 40 })
+      this.blasts.push(blast)
+      this.addMesh(blast.mesh)
+    }
+    blast.reset({ pos: new THREE.Vector3(point.x, point.y, point.z), unitAngle: .35 })
+  }
+
+  /** Each rocket that burst since the last frame flares and strikes with its blast all round it but what it hit itself. */
+  blastAround() {
+    this.bursts ??= new Map()
+    for (const rocket of this.player.bombs.projectiles) {
+      if (rocket.bursts === (this.bursts.get(rocket) ?? 0)) continue
+      this.bursts.set(rocket, rocket.bursts)
+      this.flare({ x: rocket.x, y: rocket.y, z: rocket.z })
+      for (const { body } of this.buildings) {
+        if (!body.alive) continue
+        const { length, height, width } = body.size
+        const off = [rocket.x - body.x, rocket.y - body.y, rocket.z - body.z]
+        // the point the rocket struck lies on the box of what it hit
+        if (Math.abs(off[0]) <= length / 2 + .05 && Math.abs(off[1]) <= height / 2 + .05 && Math.abs(off[2]) <= width / 2 + .05) continue
+        const distance = Math.hypot(off[0], off[2])
+        if (distance < rocketLethal * 6) body.takeHit(blastDamage(hits.rocket.damage, distance, rocketLethal))
+      }
+    }
+  }
+
+  /** Each destroyed building scores its `points`; a civil one or a civilian costs them, a war crime. */
   countDestroyed() {
     for (const building of this.buildings) {
       if (building.counted || building.body.alive) continue
       building.counted = true
       this.scorePoints(points[building.body.kind] ?? 0, building.body)
-      if (building.body.kind === 'civil') this.ui.showMessage(text.warCrime)
+      if ((points[building.body.kind] ?? 0) < 0) this.ui.showMessage(text.warCrime)
     }
   }
 
@@ -426,11 +560,18 @@ export default class WarplaneScene extends Scene3D {
     this.moveLand(deltaSpeed)
     this.driveTrains(delta)
     this.driveColumns(delta)
+    this.walkRefugees(delta)
     this.moveBuildings(deltaSpeed)
     this.moveFighters(deltaSpeed)
     this.moveScoreMarks(deltaSpeed)
     super.update(delta, time)
     this.showTracks()
+    this.blastAround()
+    for (const blast of this.blasts) {
+      // it burns where the rocket struck, coming at the plane with the ground
+      blast.mesh.position.z += deltaSpeed
+      blast.expand({ velocity: 1.1, maxRounds: 30 })
+    }
     this.countDestroyed()
 
     if (this.player.dead)

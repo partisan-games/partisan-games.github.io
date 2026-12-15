@@ -174,6 +174,7 @@ export const texts = {
     // the boards by the doors, and the slogan above the stage of the hall
     signs: { committee: 'NARODNI ODBOR', tito: 'VRHOVNI ŠTAB' },
     hallSlogan: 'SMRT FAŠIZMU – SLOBODA NARODU!',
+    dialogue: { title: 'Comrade', confirm: 'Continue' },
     // what each says when the player comes up once his turn has come, in the order they send him on
     lines: {
       guard: 'Where the Council meets is a secret, comrade. Ask at the People\'s Committee.',

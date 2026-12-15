@@ -29,7 +29,7 @@ async function bihac(t) {
     solids: ['city', ...hall.solids], errands: new Errands(), world: new World(),
     people: errandOrder.map((who, i) => ({ who, body: new Character({ x: i * 10, z: 0 }) })),
     door: { who: 'door', body: door }, fighter: new Character({ x: -20, z: -20 }),
-    ui: { showMessage: message => said.push(message) },
+    ui: {}, dialogue: { open: false, show: message => said.push(message) },
   })
   scene.victory = message => {
     scene.won = message
@@ -80,6 +80,20 @@ test('the fighter standing by one of the people hears him once, until he walks a
   stepTo(scene, guard.body)
   stepTo(scene, { x: guard.body.x + 2, z: guard.body.z })
   assert.equal(said.length, 1)
+})
+
+test('an unconfirmed conversation cannot be replaced or advance another errand', async t => {
+  const { scene, said } = await bihac(t)
+  stepTo(scene, scene.people[0].body)
+  scene.dialogue.open = true
+  const { done } = scene.errands
+  stepTo(scene, scene.people[1].body)
+  scene.talk()
+  assert.equal(said.length, 1)
+  assert.equal(scene.errands.done, done)
+  scene.dialogue.open = false
+  stepTo(scene, scene.people[1].body)
+  assert.equal(said.at(-1), text.lines.committee)
 })
 
 test('the delegates in the hall sit facing the stage and the presidium faces them', async t => {

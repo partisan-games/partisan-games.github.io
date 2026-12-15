@@ -153,10 +153,11 @@ export const ostrelj = {
   // metres down the line, he is at the gun
   camera: {
     shots: [
-      [0, [-2.2, 1.65, -25.75], [0, 1.8, -17.25]], [3, [-2.2, 1.65, -25.75], [0, 1.8, -17.25]],
-      [6.5, [-4.2, 1.65, -22.25], [-4, 1.7, -12.75]],
+      [0, [-3.3, 1.65, -23.5], [0, 1.65, -15]], [3, [-3.3, 1.65, -23.5], [0, 1.65, -15]],
+      [6.5, [-4.2, 1.65, -16], [-2, 1.7, -7.5]],
+      [8.25, [-4.8, 1.65, -12.2], [-1.5, 2.2, -3]],
       // up onto the platform
-      [9, [-5, 2.7, -17], [-1.5, 2.2, -7.5]],
+      [9.5, [-5, 2.56, -10], [-1.5, 2.2, -1]],
     ],
     bob: .025, steps: 1.8, turn: 8, cut: 35,
   },
@@ -166,14 +167,15 @@ export const ostrelj = {
   // crowd stands; the first sets out `begin` seconds into the picture, as the late fighter comes up to them
   board: { begin: 8, apart: .9, from: [-3.6, -5.4] },
   // the raised platform the crowd stands on and the riders step from straight onto the wagons, as high as their floor:
-  // from `edge` beside the line out to `out`, from `from` to `to` along it, beside the locomotive and the flat wagons
+  // from `edge` beside the line out to `out`, from `from` to `to` along it, by the cab and the flat wagons;
+  // its front leaves the locomotive's wheels visible, while every boarding start remains on the platform
   // behind it as the train stands at the station (owner)
-  platform: { edge: -1.05, out: -8, from: -18.5, to: 9.5 },
+  platform: { edge: -1.05, out: -8, from: -11.5, to: 9.5 },
   // the station as the photographs of Mlinište and Oštrelj show it: a log cabin past the platform's front end, facing
   // the line, the platform's load of barrels along its back, and beyond the siding a stony bank
   // rising `rise` metres from `foot` to `top` across the line, with firs on it
   house: { kind: 'cabin', x: -12, z: -23.5, turn: Math.PI / 2 },
-  load: [['barrel', -7.3, -17.1], ['barrel', -7.5, -16.3, .4], ['barrel', -6.8, -16.7, 1], ['barrel', -7.4, -8],
+  load: [['barrel', -7.3, -10.1], ['barrel', -7.5, -9.3, .4], ['barrel', -6.8, -9.7, 1], ['barrel', -7.4, -8],
     ['barrel', -7.6, -7.2, .7]],
   bank: { foot: 9, top: 32, rise: 5 },
   riders: [
@@ -201,7 +203,7 @@ export const ostrelj = {
     { look: 'smedja', x: 2.8, z: -.5, turn: .4 }],
   // the crowd that stays on the platform and sees them off, each with his own gesture after the train now and then,
   // `cheer` seconds apart or so, and the first within the second number of seconds of its leaving
-  crowd: [{ woman: 'jela', x: -4, z: -13.5, pose: 'wave' }, { look: 'smedja', x: -5.5, z: -10.5, turn: .3, pose: 'sit' },
+  crowd: [{ woman: 'jela', x: -4, z: -9.5, pose: 'wave' }, { look: 'smedja', x: -5.5, z: -8.5, turn: .3, pose: 'sit' },
     { woman: 'danica', x: -3.8, z: -6.5, turn: -.2 }, { look: 'zelenkasti', x: -6, z: -3.5, pose: 'sitGun' },
     { look: 'teget', x: -4.5, z: .5, turn: .4, pose: 'ground' }, { look: 'snezna', x: -6.2, z: 4.5, turn: -.3, pose: 'salute' }],
   cheer: [5, 11],

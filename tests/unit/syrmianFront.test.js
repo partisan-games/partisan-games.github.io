@@ -118,3 +118,18 @@ test('each later round announces its verified place and period, preserving the n
   assert.equal(seen.size, 2, 'the two later rounds are fought at two other places')
   for (const place of seen) assert.ok(place in labels)
 })
+
+test('a tank in the duel takes twice its usual hits: the partisan one falls to 7, 5 and 4, and fells its foes in 5, 5 and 7', async t => {
+  const { modelPerformance } = await import('/core/gameplay/modelPerformance.js')
+  const { shell } = await import('/core/gameplay/bodies/projectiles/Shell.js')
+  const game = scene(t)
+  const hitsToKill = (shooter, target) => Math.ceil(target.health.maximum / (shell.damage.max * shooter.performance.firepower))
+  const counts = []
+  for (let round = 0; round < 3; round++) {
+    if (round) game.setUpRound()
+    const { tenk, tenk2 } = game
+    assert.equal(tenk.health.maximum, 2 * modelPerformance.partisanTank.health)
+    counts.push([hitsToKill(tenk2, tenk), hitsToKill(tenk, tenk2)])
+  }
+  assert.deepEqual(counts.sort((a, b) => b[0] - a[0]), [[7, 5], [5, 5], [4, 7]])
+})

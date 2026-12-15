@@ -16,9 +16,12 @@ th { color: #999; font-weight: 600; }
 td { min-width: 90px; }
 td:first-child { white-space: nowrap; }
 /* Aircraft have the most columns: they share the page's width instead of scrolling, where and when a quarter of it. */
-#avioni + table { width: 100%; }
-#avioni + table td { min-width: 0; }
-#avioni + table th:last-child { width: 25%; }
+#avioni table { width: 100%; }
+#avioni table td { min-width: 0; }
+#avioni table th:last-child { width: 25%; }
+/* A long where and when shows four lines until clicked. */
+.clip { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; max-width: 32em; cursor: pointer; }
+.clip.open { display: block; -webkit-line-clamp: none; }
 .model { display: block; font-size: 13px; }
 .images span { display: inline-block; margin: 0 6px 6px 0; white-space: nowrap; text-decoration: none; }
 .images img { vertical-align: top; }

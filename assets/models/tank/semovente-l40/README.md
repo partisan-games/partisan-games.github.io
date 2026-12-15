@@ -7,3 +7,5 @@ Trup je sivozelen kao [L3](../l3/README.md) (procena), gusenice sa točkovima u 
 Ima 9.798 trouglova (od 573.000), materijala 2, bez slike; fajl 130 KB. U [bazenu vozila](../../../../data/ww2Vehicles.json) je visok 1,63 m, a top od 47 mm puca granatom 37 mm, najbližom u igri.
 
 Gusenice ostaju originalne, bez [trake](../../../../docs/OBRADA-3D.md#delovi-koje-igra-okreće), jer traka ne prati ovu gusenicu (vlasnik: ne mora).
+
+Skrivene strane i naličja [model.glb](model.glb) skinuti su [glb-without-backfaces.py](../../../../scripts/glb-without-backfaces.py) i [glb-without-hidden.py](../../../../scripts/glb-without-hidden.py), sa 9.798 na 9.430 trouglova; delovi koji se pomeraju ostali su celi, a snimci iz osam uglova su isti.

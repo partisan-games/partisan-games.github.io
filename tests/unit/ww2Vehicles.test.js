@@ -139,21 +139,18 @@ test('a tank whose wheels are pictures on squares draws them without the corners
     return {}
   })
   t.mock.method(THREE.TextureLoader.prototype, 'load', () => new THREE.Texture())
-  for (const Loader of [GLTFLoader, FBXLoader])
-    t.mock.method(Loader.prototype, 'loadAsync', async url => {
-      const bytes = await readFile('.' + url), buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength)
-      return Loader === GLTFLoader ? new GLTFLoader().parseAsync(buffer, '') : new FBXLoader().parse(buffer, '')
-    })
+  t.mock.method(GLTFLoader.prototype, 'loadAsync', async url => {
+    const bytes = await readFile('.' + url)
+    return new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
+  })
   const { vehicles } = await import('/core3d/actor/derived/ww2Vehicles.js')
   const { loadedModel, requestModels } = await import('/core3d/assets/models.js')
-  for (const [id, wheel] of [['panther', /atlas/], ['t-34-85', /wheel/]]) {
-    const { model } = vehicles[id]
-    await requestModels([model])
-    const wheels = []
-    loadedModel(model).traverse(part => part.isMesh && wheels.push(...[part.material].flat().filter(({ name }) => wheel.test(name))))
-    assert.ok(wheels.length, id)
-    assert.ok(wheels.every(({ alphaTest }) => alphaTest > 0), id)
-  }
+  const { model } = vehicles['t-34-85']
+  await requestModels([model])
+  const wheels = []
+  loadedModel(model).traverse(part => part.isMesh && wheels.push(...[part.material].flat().filter(({ name }) => /wheel/.test(name))))
+  assert.ok(wheels.length)
+  assert.ok(wheels.every(({ alphaTest }) => alphaTest > 0))
 })
 
 test('every pool vehicle has the paint of an army, which the catalogue shows where its pictures are taken off', async() => {

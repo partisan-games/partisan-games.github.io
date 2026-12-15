@@ -8,7 +8,7 @@ const { randFloat, randInt } = THREE.MathUtils
 
 /**
  * The pale limestone gravel of the karst, as on the owner's photo of a Velebit pasture, from the land's lowest to its
- * highest, whiter on the heights; plain, without a repeated picture of stone (owner).
+ * highest, whiter on the heights; the world-space grass and gravel material supplies its surface detail.
  */
 const limestone = [0x9e9d92, 0xbdbbb2, 0xd8d6cf].map(hex => new THREE.Color(hex))
 
@@ -29,8 +29,8 @@ const tuftShape = mergeGeometries([0, 1, 2, 3, 4].map(i => new THREE.ConeGeometr
  * sage, and tufts of grass, green and some dried; within `reach` metres of the road, beyond which the haze hides them.
  */
 const plants = {
-  shrub: { shape: shrubShape, perHectare: 17, size: [.6, 1.4], colours: [0x2f4128, 0x4a6332, 0x56702f, 0x7d8a6e] },
-  tuft: { shape: tuftShape, perHectare: 60, size: [.7, 1.2], colours: [0x6f8a3c, 0x7f9a46, 0x8c9a52, 0xb5a165] },
+  shrub: { shape: shrubShape, perHectare: 40, size: [.6, 1.6], colours: [0x2f4128, 0x4a6332, 0x56702f, 0x7d8a6e] },
+  tuft: { shape: tuftShape, perHectare: 110, size: [.7, 1.2], colours: [0x6f8a3c, 0x7f9a46, 0x8c9a52, 0xb5a165] },
 }
 const reach = 80
 
@@ -165,7 +165,7 @@ export function dryStoneWalls({ lines, height, groundAt, physics, material, size
  */
 const layout = {
   beside: 5, stretches: [[.03, .06], [.19, .22], [.35, .38], [.52, .55], [.68, .71], [.84, .87]],
-  pens: 8, pen: [16, 26], away: [15, 60],
+  pens: 18, pen: [18, 30], away: [18, 52],
 }
 
 /**
@@ -189,7 +189,15 @@ export function wallLines({ curve, clear, roadDistance }) {
   }
   const pens = []
   for (let tries = 0; pens.length < layout.pens && tries < 500; tries++) {
-    const side = randInt(...layout.pen), [x, z] = besideRoad(curve, ...layout.away)
+    const side = randInt(...layout.pen)
+    let [x, z] = besideRoad(curve, ...layout.away)
+    // A first pasture appears at the approach, then others along the whole route, rather than a lucky empty start.
+    if (tries < layout.pens) {
+      const at = curve.getPointAt(.035 + tries / layout.pens * .9), way = curve.getTangentAt(.035 + tries / layout.pens * .9)
+      const aside = (15 + side / 2) * (tries % 2 ? -1 : 1)
+      x = at.x - way.z * aside - side / 2
+      z = at.z + way.x * aside - side / 2
+    }
     const corners = [[x, z], [x + side, z], [x + side, z + side], [x, z + side]]
     const keep = [...clear, ...pens.map(([px, pz, ps]) => [px + ps / 2, pz + ps / 2, ps + side])]
     const free = ([cx, cz]) => isClear(keep, cx, cz) && roadDistance(cx, cz) > 12
@@ -202,13 +210,13 @@ export function wallLines({ curve, clear, roadDistance }) {
 }
 
 /** The meadow of a walled pasture, a grid of `cell` metres in greens, `above` metres over the ground it follows. */
-const meadow = { cell: 2, above: .06, colours: [0x6d8c3a, 0x7a9844, 0x86a04c, 0x627f34].map(hex => new THREE.Color(hex)) }
+const meadow = { cell: 2, above: .06, colours: [0xa2ad92, 0xabb49c, 0xb2baa4, 0x9da88c].map(hex => new THREE.Color(hex)) }
 
 /**
  * The green meadows inside the walled `pens` (`[x, z, side]`) on the ground `groundAt` gives, grazed short, as one
  * mesh: the karst within the walls is grass, without them gravel.
  */
-export function meadows({ pens, groundAt }) {
+export function meadows({ pens, groundAt, material }) {
   const pieces = pens.map(([x, z, side]) => {
     const inner = side - wall.thickness, cells = Math.ceil(inner / meadow.cell)
     const geometry = new THREE.PlaneGeometry(inner, inner, cells, cells).rotateX(-Math.PI / 2)
@@ -219,10 +227,11 @@ export function meadows({ pens, groundAt }) {
       colours.push(...meadow.colours[randInt(0, meadow.colours.length - 1)].toArray())
     }
     geometry.setAttribute('color', new THREE.Float32BufferAttribute(colours, 3))
+    geometry.setAttribute('grassCover', new THREE.Float32BufferAttribute(new Float32Array(position.count).fill(1), 1))
     geometry.computeVertexNormals()
     return geometry
   })
-  const mesh = new THREE.Mesh(mergeGeometries(pieces), new THREE.MeshLambertMaterial({ vertexColors: true }))
+  const mesh = new THREE.Mesh(mergeGeometries(pieces), material ?? new THREE.MeshLambertMaterial({ vertexColors: true }))
   pieces.forEach(piece => piece.dispose())
   mesh.receiveShadow = true
   return mesh
@@ -233,7 +242,7 @@ export function meadows({ pens, groundAt }) {
  * beside the walled pastures and along the walls by the road, `aside` metres off a wall, each of its own height of
  * `size` times its model's.
  */
-const grove = { kinds: ['oak'], count: [2, 3], aside: [3, 7], size: [.7, 1.1] }
+const grove = { kinds: ['oak'], count: [3, 5], aside: [3, 7], size: [.7, 1.1] }
 
 /** The existing oak picture keeps its cutout and detail, with a subdued olive leaf response in this scene. */
 function oakLeaves(material) {
@@ -242,7 +251,7 @@ function oakLeaves(material) {
   look.onBeforeCompile = shader => {
     shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
       float leafTone = dot(diffuseColor.rgb, vec3(.2126, .7152, .0722));
-      diffuseColor.rgb = mix(vec3(leafTone), diffuseColor.rgb, .45) * vec3(.68, .72, .54);`)
+      diffuseColor.rgb = mix(vec3(leafTone), diffuseColor.rgb, .55) * vec3(.55, .64, .43);`)
   }
   look.customProgramCacheKey = () => 'dalmatia-oak-leaves'
   return look

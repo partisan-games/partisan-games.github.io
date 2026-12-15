@@ -5,3 +5,5 @@
 Ima 9.798 trouglova (od 78.548), materijala 2, sa slikom šare: gotov model je decimiran [skriptom](../../../../../scripts/glb-decimate.py), sa `9800 --keep 150 --texels 1 --shading 3 --tolerance .02`, bez razlike na snimcima. Fajl je 143 KB. U [Train](../../../../../core3d/actor/derived/Train.js) je u razmeri 0,072 i ulazi 0,92 m pod kabinu, koliko i u sklopu. U katalogu: Vozovi.
 
 Bez slike (dugme „Tekstura” u katalogu) je u boji *Dunkelgrau*, kao siva varijanta (vlasnik, 2026-12-08).
+
+Skrivene strane i naličja [model.glb](model.glb) skinuti su [glb-without-backfaces.py](../../../../../scripts/glb-without-backfaces.py) i [glb-without-hidden.py](../../../../../scripts/glb-without-hidden.py), sa 9.798 na 9.319 trouglova; delovi koji se pomeraju ostali su celi, a snimci iz osam uglova su isti.

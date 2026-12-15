@@ -13,16 +13,20 @@ import sys
 import pymeshlab
 
 
-def shrunk(source, triangles):
+def shrunk(source, triangles, repair=False):
     meshes = pymeshlab.MeshSet()
     meshes.load_new_mesh(source)
-    # a print falls apart at the first collapse with non-manifold corners left in it, and does not shrink at all with
-    # non-manifold edges (the BA-20 of Night Sky Miniatures)
-    meshes.meshing_repair_non_manifold_edges()
-    meshes.meshing_repair_non_manifold_vertices()
+    # a print with non-manifold edges may not shrink at all, or fall apart at the first collapse with non-manifold
+    # corners left in it (the BA-20 of Night Sky Miniatures); the repair deletes the faces on those edges, which opens
+    # slits where two shells of a body meet (the Breguet 14's fuselage), so it is done only when shrinking fails
+    if repair:
+        meshes.meshing_repair_non_manifold_edges()
+        meshes.meshing_repair_non_manifold_vertices()
     if triangles < meshes.current_mesh().face_number():
         meshes.meshing_decimation_quadric_edge_collapse(targetfacenum=triangles, preservenormal=True,
                                                         preservetopology=True, planarquadric=True, qualitythr=.5)
+    if not repair and meshes.current_mesh().face_number() > 1.1 * triangles:
+        return shrunk(source, triangles, repair=True)
     return meshes
 
 

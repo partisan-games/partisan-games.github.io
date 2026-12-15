@@ -40,6 +40,6 @@ export const positions = [
     { ...variants.smedja, outfit: { [workerFace.slot]: prisonerFaces[0] } },
     womanAtPost(milka),
   ] },
-  // a rifleman beside the gun, in the open
-  { x: -2.25, z: -.35, fighters: [{ model: riflemanModel, weapon: infantryWeapons.rifle, dress: dressNikoletina }] },
+  // a rifleman beside the gun, behind logs too, so every fighter keeps under cover (owner)
+  { x: -2.25, z: -.35, cover: 'logs', fighters: [{ model: riflemanModel, weapon: infantryWeapons.rifle, dress: dressNikoletina }] },
 ]

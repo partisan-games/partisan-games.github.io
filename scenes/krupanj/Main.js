@@ -5,7 +5,6 @@ import Input from '/core/io/Input.js'
 import { inputLayouts } from '/core/io/inputLayouts.js'
 import { attackLabels } from '/core/io/keys.js'
 import { baseControls } from '/ui/Controls.js'
-import Background from '/core/objects/Background.js'
 import Bunker, { gunnerWindow } from '/core/objects/Bunker.js'
 import { topProjection } from '/core/actor/projection.js'
 import { screenView } from '/core/actor/worldView.js'
@@ -19,6 +18,8 @@ import MachineGunnerSprite from '/core/actor/soldiers/MachineGunnerSprite.js'
 import Gunner from '/core/gameplay/controllers/Gunner.js'
 import GrenadierKeys from '/core/gameplay/controllers/GrenadierKeys.js'
 import Mina from './Mina.js'
+import Scenery from './Scenery.js'
+import { roundArt } from './roundArt.js'
 import { texts } from '/scenes/texts.js'
 import { uiTexts } from '/ui/texts.js'
 
@@ -48,7 +49,6 @@ export default class BunkerScene extends Scene2D {
   }
 
   init() {
-    this.background = new Background('textures/terrain/beton.gif')
     this.projection = topProjection({ pxPerMeter })
     /** What the screen shows, where rounds leave play. */
     this.screenView = screenView(this.projection, this)
@@ -68,13 +68,18 @@ export default class BunkerScene extends Scene2D {
     // the gunner lies at the bunker's window, his rounds flying at the grenadier
     this.mitraljezac = new MachineGunner({ ...this.projection.toWorld({ x: this.bunker.x + gunnerWindow.x, y: this.bunker.y + gunnerWindow.y }),
       clock: this.session.clock, targets: [this.player], canFire: () => this.session.state === 'running', view: this.screenView })
-    this.gunnerView = new MachineGunnerSprite(this.mitraljezac, { projection: this.projection })
+    this.gunnerView = new MachineGunnerSprite(this.mitraljezac, { projection: this.projection, roundArt })
     this.controllers.push(new Gunner(this.mitraljezac, this.player))
 
     this.mine = pozicije
       .filter(p => !najdaljeTacke.some(tacka => tacka.x === p.x && tacka.y === p.y))
       .map(p => new Mina(p))
     this.add(this.bunker, this.mitraljezac, this.gunnerView, this.player, this.playerView, ...this.mine)
+    this.background = new Scenery({ yard, actors: [
+      { ...this.projection.point(this.player), radius: 65 },
+      { x: this.bunker.x, y: this.bunker.y, radius: 170 },
+      ...this.mine.map(({ x, y }) => ({ x, y, radius: 32 })),
+    ] })
   }
 
   proveriPobedu() {
@@ -118,6 +123,7 @@ export default class BunkerScene extends Scene2D {
   }
 
   update(dt, t) {
+    this.background?.update(dt)
     super.update(dt, t)
     if (this.ui.outro) return
     this.checkMines()

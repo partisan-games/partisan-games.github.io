@@ -1,0 +1,11 @@
+# Beaufighter · prednji prsten motora
+
+Reference za vlasnikov zahtev da se upadljiva crvena boja kod propelera [Beaufightera](http://localhost:8080/pages/catalog.html#3d/avioni/bristol-beaufighter) zameni prikladnijim tonom.
+
+- [Fotografija muzejskog TF.X u Hendonu](https://commons.wikimedia.org/wiki/File:London_RAF_Museum_Hendon_Bristol_Beaufighter_TF.X_03.jpg), Ad Meskens, 19. 10. 2024: prikazuje tamne prstenove ispred gondola motora. [Lokalna kopija za pregled](hendon-collector-reference.webp) je smanjena na 1200 px; [preuzeti JPEG](hendon-collector-reference.jpg) je sačuvan neizmenjen. Autor © Ad Meskens / Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); izvorni URL, hash i mere su u [source.json](source.json). Muzejsko osvetljenje i restauracija nisu dokaz tačnog ratnog RGB tona.
+- [Istorijat muzejskog RD253, RAF Museum](https://www.rafmuseum.org.uk/documents/collections/74-A-13_Beaufighter_X_RD253.pdf): izvor za poreklo i restauraciju tog primerka; njegov kompletan izgled ne prenosi se na projektni model.
+- [Ratna fotografija IWM CNA1415, preko PICRYL-a](https://picryl.com/media/royal-air-force-italy-the-balkans-and-south-east-europe-1942-1945-cna1415-aa3a6f): mehaničari pričvršćuju izduvni kolektorski prsten motora Hercules VI na Beaufighter VIF, 600. eskadrila RAF-a, Cassibile na Siciliji. Potvrđuje namenu i položaj dela; crno-bela fotografija ne potvrđuje nijansu.
+- [Tamiya Beaufighter X, opis izrade Thomasa Cleavera, april 2004](https://modelingmadness.com/review/allies/gb/cleaverbeaux.htm): sekundarni maketarski uzor koristi „Burnt Iron” za izduvni kolektor i izduvne cevi.
+- [FineScale Modeler, Beaufighter Mk.VI, mart 1999](https://finescale.com/product-info/kit-reviews/1999/03/tamiya-1-48-scale-bristol-beaufighter-mkvi-2/): sekundarni maketarski uzor navodi bronzani završni ton kolektorskih prstenova i izduva. Nijansa zavisi od primerka, premaza i upotrebe; ne tvrdi se da su svi Beaufighteri imali isti završni izgled.
+
+Izabran je prigušen tamni sivosmeđi ton sa blagim bronzanim karakterom, bez jarke crvene ili sjajnog bakra. To je likovna aproksimacija za postojeći model, ne kalibrisan istorijski uzorak niti potvrda jedinice. [Priprema i obim maske](../../../../assets/images/sources/aircraft/beaufighter-collector/README.md) čuvaju promenu lokalno na oba prstena.

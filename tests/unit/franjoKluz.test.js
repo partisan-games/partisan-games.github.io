@@ -132,7 +132,8 @@ test('the airfield stays at its place in the world while the plane flies on', t 
   t.mock.method(scene.player, 'takeHit', () => false)
   t.mock.method(scene.player, 'checkCollisions', () => {})
   const airfieldX = scene.aerodrom.x
-  for (let i = 0; i < 90 * 30; i++) {
+  // till the view is past the airfield, within the length of a mission at the slowest airspeed
+  for (let i = 0; i < 400 * 30 && scene.cameraX <= airfieldX; i++) {
     scene.player.y = 14.29 // it flies level
     play(scene, 1 / 30)
   }

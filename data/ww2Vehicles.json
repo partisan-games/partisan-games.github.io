@@ -224,16 +224,6 @@
     "noseDeg": 180,
     "muzzle": [0, 2.01, -3.103]
   },
-  "tiger-i-lowpoly": {
-    "name": "Tiger I lowpoly",
-    "kind": "heavyTank",
-    "paint": "dunkelgrau",
-    "shell": "shell75",
-    "file": "tank/tiger-i-lowpoly/model.glb",
-    "size": 2.64,
-    "noseDeg": 180,
-    "muzzle": [0, 2.076, -3.98]
-  },
   "panzer-ii-lowpoly": {
     "name": "Panzer II lowpoly",
     "physicalModel": "panzer-ii",
@@ -255,38 +245,6 @@
     "noseDeg": 90,
     "muzzle": [-0.001, 1.773, -2.241],
     "sizeNote": "model je u stvarnoj veličini, visok kao pravi, 2,21 m"
-  },
-  "tiger-i-lowpoly-2": {
-    "name": "Tiger I lowpoly 2",
-    "kind": "heavyTank",
-    "paint": "dunkelgrau",
-    "shell": "shell75",
-    "file": "tank/tiger-i-lowpoly-2/model.glb",
-    "size": 2.71,
-    "noseDeg": -90,
-    "muzzle": [0, 2.144, -4.137]
-  },
-  "panther": {
-    "name": "Panther",
-    "kind": "mediumTank",
-    "paint": "dunkelgrau",
-    "shell": "shell75",
-    "file": "tank/panther-a/model.fbx",
-    "size": 2.99,
-    "noseDeg": 0,
-    "muzzle": [-0.011, 2.383, -4.443],
-    "alphaTest": 0.5
-  },
-  "panther-a-2": {
-    "name": "Panther A",
-    "physicalModel": "panther",
-    "kind": "mediumTank",
-    "paint": "dunkelgrau",
-    "shell": "shell75",
-    "file": "tank/panther-a-2/model.glb",
-    "size": 2.99,
-    "noseDeg": 180,
-    "muzzle": [-0.017, 2.279, -4.416]
   },
   "t-34-85": {
     "name": "T-34-85",
@@ -365,28 +323,6 @@
     "noseDeg": 90,
     "muzzle": [0.024, 1.966, -3.481]
   },
-  "tiger-i-ausf-h": {
-    "name": "Tiger I H",
-    "physicalModel": "tiger-i",
-    "kind": "heavyTank",
-    "paint": "dunkelgrau",
-    "shell": "shell75",
-    "file": "tank/tiger-i-ausf-h/model.glb",
-    "size": 2.84,
-    "noseDeg": 90,
-    "muzzle": [-0.059, 2.027, -4.113]
-  },
-  "tiger-i-e": {
-    "name": "Tiger I E",
-    "physicalModel": "tiger-i",
-    "kind": "heavyTank",
-    "paint": "dunkelgrau",
-    "shell": "shell75",
-    "file": "tank/tiger-i-e/model.glb",
-    "size": 2.98,
-    "noseDeg": 180,
-    "muzzle": [0.002, 2.272, -4.349]
-  },
   "stug-iii-g": {
     "name": "StuG III G",
     "physicalModel": "stug-iii",
@@ -427,27 +363,6 @@
     "size": 2.51,
     "noseDeg": 90,
     "muzzle": [-0.201, 1.639, -2.237]
-  },
-  "su-122": {
-    "name": "SU-122",
-    "kind": "mediumTank",
-    "paint": "green4BO",
-    "shell": "shell75",
-    "file": "tank/su-122/model.glb",
-    "size": 3.204,
-    "noseDeg": 0,
-    "muzzle": [0.141, 1.714, -3.474]
-  },
-  "t-26": {
-    "name": "T-26",
-    "kind": "lightTank",
-    "paint": "green4BO",
-    "shell": "shell37",
-    "file": "tank/t-26/model.glb",
-    "size": 2.18,
-    "noseDeg": 90,
-    "muzzle": [-0.174, 1.739, -2.328],
-    "sizeNote": "model je duži i širi nego što visina daje: stvarna dužina i širina"
   },
   "sherman-lowpoly": {
     "name": "Sherman M4 lowpoly",
@@ -617,14 +532,6 @@
     "muzzle": [0.002, 1.775, -2.229],
     "sizeNote": "antene iznad kupole"
   },
-  "panzerwerfer-42": {
-    "name": "Panzerwerfer 42",
-    "kind": "armoredCar",
-    "paint": "dunkelgrau",
-    "file": "vehicle/armored-car/panzerwerfer-42/model.glb",
-    "size": 2.5,
-    "noseDeg": 90
-  },
   "sdkfz-250": {
     "name": "Sd.Kfz. 250",
     "kind": "armoredCar",
@@ -714,52 +621,12 @@
     "size": 2.62,
     "noseDeg": 90
   },
-  "sdkfz-8-flak-18": {
-    "name": "Sd.Kfz. 8 sa Flak 18",
-    "kind": "armoredCar",
-    "paint": "dunkelgrau",
-    "file": "vehicle/armored-car/sdkfz-8-flak-18/model.glb",
-    "size": 2.77,
-    "noseDeg": 0
-  },
-  "t-28": {
-    "name": "T-28",
-    "kind": "mediumTank",
-    "paint": "green4BO",
-    "file": "tank/t-28/model.glb",
-    "size": 2.82,
-    "noseDeg": -90
-  },
-  "t-40": {
-    "name": "T-40",
-    "kind": "lightTank",
-    "paint": "green4BO",
-    "file": "tank/t-40/model.glb",
-    "size": 1.9,
-    "noseDeg": -90
-  },
-  "t-60": {
-    "name": "T-60",
-    "kind": "lightTank",
-    "paint": "green4BO",
-    "file": "tank/t-60/model.glb",
-    "size": 1.75,
-    "noseDeg": 90
-  },
   "t-70": {
     "name": "T-70",
     "kind": "lightTank",
     "paint": "green4BO",
     "file": "tank/t-70/model.glb",
     "size": 2.04,
-    "noseDeg": 90
-  },
-  "jagdpanther": {
-    "name": "Jagdpanther",
-    "kind": "heavyTank",
-    "paint": "dunkelgrau",
-    "file": "tank/jagdpanther/model.glb",
-    "size": 2.71,
     "noseDeg": 90
   },
   "kubelwagen": {

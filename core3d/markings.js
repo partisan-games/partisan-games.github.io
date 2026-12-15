@@ -10,6 +10,7 @@ import places from '/data/markings.json' with { type: 'json' }
  * along `up` (to the nose on a wing, up elsewhere), `width` by `height` big, read from outside. It is laid onto the part
  * under it, as its child, so a marking on a turret turns with it, and cast straight along its normal, so it stretches
  * where the part curves away: it goes where the part is flat. A model wears its first army's when it is loaded.
+ * `acrossMaterials` projects one marking across the sibling material meshes of the same rigid body.
  */
 
 // the name the catalogue's bare look hides markings by
@@ -50,12 +51,28 @@ function facing(geometry, normal) {
 }
 
 /** A marking's mesh, in the space of `part`, by its place there. */
-function laid(part, { at, normal, up, width, height }, material) {
+function laid(part, { at, normal, up, width, height, acrossMaterials }, material) {
   const z = normal.clone().normalize()
   const y = up.clone().projectOnPlane(z).normalize()
   const x = new Vector3().crossVectors(y, z)
   const orientation = new Euler().setFromRotationMatrix(new Matrix4().makeBasis(x, y, z))
-  const surface = facing(part.geometry, z)
+  let surface
+  if (acrossMaterials) {
+    // glTF represents one body with several materials as sibling meshes. A decal
+    // crossing that material boundary must project onto the whole rigid body.
+    const positions = []
+    const toPart = part.matrixWorld.clone().invert()
+    for (const sibling of part.parent.children) {
+      if (!sibling.isMesh || sibling.isSkinnedMesh || isMarking(sibling)) continue
+      const transformed = sibling.geometry.clone().applyMatrix4(toPart.clone().multiply(sibling.matrixWorld))
+      const faces = facing(transformed, z)
+      positions.push(...faces.attributes.position.array)
+      faces.dispose()
+      transformed.dispose()
+    }
+    surface = new BufferGeometry()
+    surface.setAttribute('position', new Float32BufferAttribute(positions, 3))
+  } else surface = facing(part.geometry, z)
   const geometry = new DecalGeometry(new Mesh(surface), at, orientation,
     new Vector3(width, height, Math.max(width, height) / 2))
   surface.dispose()
@@ -69,7 +86,7 @@ function laid(part, { at, normal, up, width, height }, material) {
 const ray = new Raycaster()
 
 /** The part of `root` under the place `place` of its space, and the place in that part's space; none over a gap. */
-function onPart(root, { at, normal, up, width, height }) {
+function onPart(root, { at, normal, up, width, height, acrossMaterials }) {
   const reach = Math.max(width, height)
   const out = new Vector3(...normal).normalize()
   ray.set(root.localToWorld(new Vector3(...at).addScaledVector(out, reach)), out.clone().transformDirection(root.matrixWorld).negate())
@@ -80,7 +97,7 @@ function onPart(root, { at, normal, up, width, height }) {
   const toPart = part.matrixWorld.clone().invert().multiply(root.matrixWorld)
   const scale = toPart.getMaxScaleOnAxis()
   return { part, at: new Vector3(...at).applyMatrix4(toPart), normal: out.transformDirection(toPart),
-    up: new Vector3(...up).transformDirection(toPart), width: width * scale, height: height * scale }
+    up: new Vector3(...up).transformDirection(toPart), width: width * scale, height: height * scale, acrossMaterials }
 }
 
 /** The armies whose markings the model `file` (as config.assets.models names it) can wear. */

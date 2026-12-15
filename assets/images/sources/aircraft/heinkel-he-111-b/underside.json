@@ -1,0 +1,16 @@
+{
+  "lowerTriangles": 604,
+  "colour": [
+    137,
+    163,
+    171
+  ],
+  "existingMaterial": "material",
+  "downwardNormalThreshold": 0.65,
+  "positionsNormalsUVExactlyPreserved": true,
+  "totalTrianglesPreserved": true,
+  "upperIndicesAndTexturesPreserved": true,
+  "noseGlassExcluded": true,
+  "additionalDrawCalls": 1,
+  "compression": "changed primitive stores shared lossless attributes; other Draco primitives unchanged"
+}

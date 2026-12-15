@@ -13,6 +13,8 @@ const infantry = [
 export const defenderModels = [...new Set(Object.values(italianLooks).flatMap(look => [look.model, look.weapon.model]))]
 const up = new THREE.Vector3(0, 1, 0)
 const surrenderSpeed = 1.45
+/** How likely a shell bursting near a defender brings him down; a third live through it, so the fight lasts longer (owner). */
+const blastKill = 2 / 3
 const prisonerStep = new THREE.Vector3()
 
 // Boxes follow the firing pose. Ammo tests them as one body instead of one broad-phase entry per limb.
@@ -95,7 +97,7 @@ export default class Defenders {
 
   blast(point, radius, walls) {
     for (const member of this.members)
-      if (member.fighter.alive && member.fighter.reachedBy(point, radius, walls)) this.kill(member)
+      if (member.fighter.alive && member.fighter.reachedBy(point, radius, walls) && Math.random() < blastKill) this.kill(member)
   }
 
   kill(member) {

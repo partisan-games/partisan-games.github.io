@@ -40,6 +40,7 @@
     <input type="text" id="query" placeholder="npr. german tank" value="tank" required>
     <input type="number" id="maxFaces" value="4000" min="0" title="max poligona (Sketchfab)">
     <label class="chk"><input type="checkbox" id="downloadable" checked> samo downloadable (Sketchfab)</label>
+    <label class="chk"><input type="checkbox" id="animated"> samo animirani (Sketchfab)</label>
     <select id="sort" title="redosled (Sketchfab)">
       <option value="">podrazumevano</option>
       <option value="asc">najmanje poligona</option>
@@ -56,15 +57,17 @@
   const sites = [
     {
       title: 'Sketchfab',
-      async fetchPage({ query, maxFaces, downloadable }, cursor) {
+      async fetchPage({ query, maxFaces, downloadable, animated }, cursor) {
         const params = new URLSearchParams({ type: 'models', q: query, max_face_count: maxFaces })
         if (downloadable) params.set('downloadable', 'true')
+        if (animated) params.set('animated', 'true')
         if (cursor) params.set('cursor', cursor)
         const data = await json('https://api.sketchfab.com/v3/search?' + params)
         const models = (data.results || []).map(m => {
           const best = (m.thumbnails?.images || []).reduce((a, b) => (b.width > (a?.width || 0) ? b : a), null)
           return { name: m.name, url: m.viewerUrl || m.uri, image: best?.url, faces: m.faceCount,
-            stats: `${m.faceCount ?? '?'} poligona` + (m.license?.label ? ` · ${m.license.label}` : '') }
+            stats: `${m.faceCount ?? '?'} poligona` + (m.animationCount ? ` · animacija: ${m.animationCount}` : '')
+              + (m.license?.label ? ` · ${m.license.label}` : '') }
         })
         return { models, next: data.cursors?.next }
       },
@@ -181,6 +184,7 @@
       query,
       maxFaces: document.getElementById('maxFaces').value || '0',
       downloadable: document.getElementById('downloadable').checked,
+      animated: document.getElementById('animated').checked,
     }
     for (const site of sites) search(site, false)
   })

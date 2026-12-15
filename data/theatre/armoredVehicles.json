@@ -110,14 +110,14 @@
       "name": "Panzerwerfer 42 auf Maultier (Sd.Kfz. 4/1)",
       "country": "Nemačka",
       "whereWhen": "Nije bio na jugoslovenskom ratištu; model je u katalogu.",
-      "models": ["3d/oklopna-vozila/panzerwerfer-42"],
       "statistics": ["panzerwerfer-42"],
       "outOfWar": true
     },
     {
       "name": "Sd.Kfz. 7/2",
       "country": "Nemačka",
-      "whereWhen": "Nije bio na jugoslovenskom ratištu; model je u katalogu.",
+      "whereWhen": "Nije potvrđen na jugoslovenskom ratištu; osnovni Sd.Kfz. 7 su partizani zarobljavali, a dobijala ga je i Bugarska 1941–1944; model je u katalogu.",
+      "sources": "[Wikipedia](https://en.wikipedia.org/wiki/Sd.Kfz._7)",
       "models": ["3d/oklopna-vozila/sd-kfz-7-2"],
       "statistics": ["sdkfz-7"],
       "outOfWar": true
@@ -126,7 +126,6 @@
       "name": "Sd.Kfz. 8 sa Flak 18",
       "country": "Nemačka",
       "whereWhen": "Nije bio na jugoslovenskom ratištu; model je u katalogu.",
-      "models": ["3d/oklopna-vozila/sd-kfz-8-sa-flak-18"],
       "statistics": ["sdkfz-8-flak-18"],
       "outOfWar": true
     },
@@ -169,7 +168,8 @@
     {
       "name": "Sd.Kfz. 234/2 Puma",
       "country": "Nemačka",
-      "whereWhen": "Nije bio na jugoslovenskom ratištu; model je u katalogu.",
+      "whereWhen": "Nije potvrđena na jugoslovenskom ratištu; imala ju je i 1. SS oklopna divizija, koja se početkom 1945. borila u Mađarskoj; model je u katalogu.",
+      "sources": "[Wikipedia](https://en.wikipedia.org/wiki/Sd.Kfz._234)",
       "models": ["3d/oklopna-vozila/puma"],
       "statistics": ["sdkfz-234-puma"],
       "outOfWar": true

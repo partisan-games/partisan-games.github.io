@@ -120,6 +120,20 @@ test('each press of the bomb key drops one bomb, no faster than its interval, an
   assert.ok(impacts[0].x > 10 + airspeed.start, 'a bomb keeps the plane speed')
 })
 
+test('a game that loads the plane otherwise drops as many bombs as it gave', () => {
+  const impacts = []
+  const bombs = plane.bombs + 3
+  const { body, input, live } = planeAlone({ bombs, onBombImpact: point => impacts.push(point) })
+  for (let i = 0; i < bombs + 2; i++) {
+    input.keyboard.pressed.Enter = true
+    live(1 / 30)
+    input.keyboard.pressed.Enter = false
+    live(plane.bombInterval)
+  }
+  live(3)
+  assert.deepEqual([body.bombs, body.bombsDropped, impacts.length], [0, bombs, bombs])
+})
+
 test('a tilted plane levels out exactly once no key tilts it, also with uneven frames', () => {
   const { body, input, live } = planeAlone()
   input.up = true

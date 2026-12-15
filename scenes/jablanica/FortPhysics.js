@@ -1,6 +1,12 @@
 import * as THREE from 'three'
 import { Ammo } from '/core3d/physics/index.js'
 
+/**
+ * How many shells bursting near a piece of masonry breach it; the fort was made half again as hard to bring down as at
+ * first, as was everything in the fight (owner).
+ */
+export const breachHits = 6
+
 /** Mortar holds the masonry through repeated hits; only a breached section becomes loose rubble. */
 export default class FortPhysics {
   constructor({ parts, physics }) {
@@ -31,7 +37,7 @@ export default class FortPhysics {
       if (distance >= radius) continue
       const damage = this.damage.get(part) + 1
       this.damage.set(part, damage)
-      if (damage >= 4) pending.push(part)
+      if (damage >= breachHits) pending.push(part)
     }
     for (const part of pending) {
       if (!this.fixed.delete(part)) continue

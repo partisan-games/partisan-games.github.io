@@ -2,20 +2,25 @@ import * as THREE from 'three'
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js'
 import Health from '/core/gameplay/Health.js'
 import { loadedModel } from '/core3d/assets/models.js'
-import { regular, resistanceFighterModel } from '/core3d/actor/derived/ww2/partisanLooks.js'
+import { regular, resistanceFighterModel, variants } from '/core3d/actor/derived/ww2/partisanLooks.js'
+import dressFighter from '/core3d/actor/characters/dressFighter.js'
+import optimizeGeometry from '/core3d/assets/optimizeGeometry.js'
 import { fitCrewPose } from './crewPose.js'
 import { playOnce, restOnGround } from '/core3d/actor/characters/fall.js'
 import { durability } from '/core/gameplay/durability.js'
 
-/** The two who serve the gun: the gunner at the trail and the loader at the breech. */
+/**
+ * The two who serve the gun, each in a look of the catalog (owner): the gunner at the trail in the partisan's
+ * `Osnovna`, and the loader at the breech in the worker's own `Maskirna`.
+ */
 export const stations = [
-  { x: .87, z: .48, yaw: 1.02, loader: false, model: regular },
-  { x: -.45, z: .98, yaw: -.68, loader: true, model: resistanceFighterModel },
+  { x: .87, z: .48, yaw: 1.02, loader: false, look: variants.strelac },
+  { x: -.45, z: .98, yaw: -.68, loader: true, look: { model: resistanceFighterModel } },
 ]
 /** Each of them is as tough as a soldier. */
 export const memberHealth = durability.soldier.health
 /** What to load; a game awaits requestModels(models) before it makes a crew. */
-export const models = stations.map(station => station.model)
+export const models = stations.map(station => station.look.model)
 
 function cartridge() {
   const profile = [[0, -.18], [.04, -.18], [.04, -.17], [.036, -.167], [.036, .045],
@@ -66,8 +71,11 @@ export default class Crew {
   constructor(carriage, { elevation = carriage.getObjectByName('Elevation'), positions = stations, fallModel = regular } = {}) {
     this.elevation = elevation
     this.deathClip = loadedModel(fallModel).userData.animations.find(clip => clip.name === fallModel.animDict.dead)
-    this.members = positions.map(({ x, z, yaw, loader, model }) => {
-      const mesh = new THREE.Group(), figure = clone(loadedModel(model))
+    this.members = positions.map(({ x, z, yaw, loader, look }) => {
+      const mesh = new THREE.Group(), figure = clone(loadedModel(look.model))
+      dressFighter(figure, look.outfit, undefined, look.hatColor)
+      look.dress?.(figure)
+      optimizeGeometry(figure)
       const pose = fitCrewPose(figure, loader)
       mesh.add(figure)
       mesh.position.set(x, 0, z)

@@ -213,6 +213,26 @@ button {
 
 /* GAME SCREEN */
 
+.bihac-dialogue {
+  color: var(--white);
+  width: min(36rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  text-align: center;
+}
+
+.bihac-dialogue:not([open]) {
+  display: none;
+}
+
+.bihac-dialogue p {
+  line-height: 1.7;
+}
+
+.bihac-dialogue::backdrop {
+  background: rgb(0 0 0 / 35%);
+}
+
 .central-screen {
   left: 50%;
   position: absolute;

@@ -18,11 +18,18 @@ import Train, { freightEngine, modelsOf as trainModelsOf, wagons } from '/core3d
 import { warDebris } from '/core3d/actor/buildings/WarDebris.js'
 import { vehicles } from '/core3d/actor/derived/ww2Vehicles.js'
 import { assets } from '/config.js'
+import { horseCart } from '/core3d/actor/animals/HorseCart.js'
+import { horse } from '/core3d/actor/animals/Horse.js'
+import HorseModel from './HorseModel.js'
+import CivilianModel, { civilianModels } from './CivilianModel.js'
 import { railway, railwayAt } from './route.js'
 
 /** The route is seen only from the air, so its vehicles, tower and riflemen are the lightest models of theirs (owner). */
 const columnModels = { truck: warDebris.truck.model, 'armored-car': vehicles['sdkfz-222'].model,
   tank: vehicles['panzer-iii-lowpoly'].model }
+
+/** A horse led among the refugees, its hit box as big as a horse, in metres. */
+const walkingHorse = { length: 2.4, height: 1.7, width: .7 }
 
 /** The German rifleman of cover as the lowpoly one, in his unit of the mountain troops. */
 const rifleman = { ...coverSoldiers.german, model: { ...coverSoldiers.german.model, file: lowpolyGerman.file },
@@ -30,7 +37,7 @@ const rifleman = { ...coverSoldiers.german, model: { ...coverSoldiers.german.mod
 
 /** What the route's landmarks are drawn with, to load before the flight. */
 export const landmarkModels = [factoryModel, towerLowpolyModel, bridgeModel, ...trainModelsOf([...freightEngine, ...wagons]),
-  guns['flakvierling-38'].model, rifleman.model, rifleman.weapon, ...Object.values(columnModels)]
+  guns['flakvierling-38'].model, rifleman.model, rifleman.weapon, ...Object.values(columnModels), horseCart.model, horse.model, ...civilianModels]
 
 /**
  * What the guns on the ground fire, as a tower's gun does: the Flakvierling's four 20 mm barrels, faster than a
@@ -116,9 +123,14 @@ function createBridge(spans) {
   return group
 }
 
-/** A body of `kind` drawn as `mesh`, as big as the mesh, its foot `base` metres above the ground; and its model. */
+/**
+ * A body of `kind` drawn as `mesh`, as big as the mesh, its foot `base` metres above the ground; and its model. Its hit
+ * box has its `length` along x and its `width` along z, as projectiles read it; a bridge or a train runs along z, the
+ * way of the route.
+ */
 function make(Body, kind, mesh, { base = 0, look = {}, ...options } = {}) {
-  const size = modelSize(mesh)
+  const { length, height, width } = modelSize(mesh)
+  const size = { length: width, height, width: length }
   const body = new Body({ kind, size, y: base + size.height / 2, ...options })
   return { body, model: new BuildingModel(body, { mesh, ...look }) }
 }
@@ -167,6 +179,20 @@ export const railwayTurn = u => Math.atan2(railwayAt(u - 1) - railwayAt(u + 1), 
 export function createLandmark(thing, { clock, targets }) {
   switch (thing.kind) {
     case 'house': return make(Building, 'civil', createHouse(thing))
+    case 'cart': {
+      const mesh = loadedModel(horseCart.model).clone()
+      mesh.rotation.y = thing.turn
+      return make(Building, 'civil', mesh)
+    }
+    case 'walking-horse': {
+      const body = new Building({ kind: 'horse', size: walkingHorse, y: walkingHorse.height / 2, ...toughness('soldier') })
+      return { body, model: new HorseModel(body) }
+    }
+    case 'refugee':
+    case 'civilian': {
+      const body = new Building({ kind: 'civilian', size: frontSoldier.size, y: frontSoldier.size.height / 2, ...toughness('soldier') })
+      return { body, model: new CivilianModel(body, thing) }
+    }
     case 'factory': return make(Building, 'factory', loadedModel(factoryModel), { look: { chimney: factoryChimney } })
     case 'station': {
       const mesh = createWarehouse()

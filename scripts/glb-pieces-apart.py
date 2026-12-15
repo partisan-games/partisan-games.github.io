@@ -3,7 +3,11 @@ pieces of triangles lying wholly inside each box become one node, NAME_1 for the
 the place of the node they came from. A box is given in the model's own coordinates, as its nodes place it; no
 triangle is added or lost, and the script prints what each node took.
 
-python -B scripts/glb-pieces-apart.py model.glb NAME X0,Y0,Z0:X1,Y1,Z1 [...]   (rewrites the file in place)
+python -B scripts/glb-pieces-apart.py model.glb NAME X0,Y0,Z0:X1,Y1,Z1 [...] [--from=NODE] [--reaching=Z]   (rewrites the file in place)
+
+`--from` takes pieces only from the node named, and `--reaching` only pieces with a corner at least as far ahead as
+Z, where a box around a propeller would also hold whole parts behind its hub, as the exhausts and cylinders of the
+Hs 123 (2).
 """
 import importlib.util
 import sys
@@ -17,7 +21,7 @@ spec.loader.exec_module(pieces)
 skin = pieces.skin
 
 
-def apart(gltf, binary, name, boxes):
+def apart(gltf, binary, name, boxes, source_name=None, reaching=None):
     nodes = gltf['nodes']
     assert not any(node.get('name', '').startswith(name + '_') for node in nodes), 'already apart'
     parents = {child: i for i, node in enumerate(nodes) for child in node.get('children', [])}
@@ -25,7 +29,7 @@ def apart(gltf, binary, name, boxes):
         world = skin.worlds(gltf)
         taken = []
         for i, node in enumerate(list(nodes)):
-            if 'mesh' not in node:
+            if 'mesh' not in node or source_name and node.get('name') != source_name:
                 continue
             moved = []
             for primitive in gltf['meshes'][node['mesh']]['primitives']:
@@ -36,7 +40,7 @@ def apart(gltf, binary, name, boxes):
                 inside = np.zeros(len(triangles), bool)
                 for p in np.unique(piece):
                     corners = placed[triangles[piece == p].reshape(-1)]
-                    if np.all(corners >= low) and np.all(corners <= high):
+                    if np.all(corners >= low) and np.all(corners <= high) and (reaching is None or corners[:, 2].max() >= reaching):
                         inside |= piece == p
                 if not inside.any():
                     continue
@@ -74,5 +78,8 @@ def apart(gltf, binary, name, boxes):
 if __name__ == '__main__':
     path = Path(sys.argv[1])
     gltf, binary = skin.glb.read(path)
-    binary = apart(gltf, binary, sys.argv[2], [pieces.box(text) for text in sys.argv[3:]])
+    source_name = next((word[len('--from='):] for word in sys.argv[3:] if word.startswith('--from=')), None)
+    reaching = next((float(word[len('--reaching='):]) for word in sys.argv[3:] if word.startswith('--reaching=')), None)
+    boxes = [pieces.box(text) for text in sys.argv[3:] if not text.startswith('--')]
+    binary = apart(gltf, binary, sys.argv[2], boxes, source_name, reaching)
     skin.parts.save(path, gltf, binary)

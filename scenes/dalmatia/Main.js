@@ -25,6 +25,7 @@ import { Course, route, timeLimit, yawToward, flagAt, boulderAt, treeAt, landmar
 import { midway, roadCurve, roadMesh } from './road.js'
 import { dryStoneWalls, groundColour, groveModels, groves, meadows, vegetation, wallLines } from './nature.js'
 import { carvedGround, farMountains, tileHeights, tileMesh, tiles, tilesAlong } from './terrain.js'
+import groundMaterial, { grassCover } from './groundMaterial.js'
 import { stoneWallMaterial } from '/core3d/geometry/stoneWall.js'
 import { ambushPlaces, ambushes, barricadeAt, bomber, gunPlace, guns, models as enemyModels } from './enemies.js'
 import { layWarTraces, models as warModels } from './warTraces.js'
@@ -54,7 +55,7 @@ const fight = { blast: 3, runOver: { near: 2, speed: 5 }, coverHeight: .8 }
 const gunField = ({ x, z, front }) => [0, .25, .5, .75].map(share =>
   [x + (front.x - x) * share, z + (front.z - z) * share, 6])
 
-export default class DriveToSplitScene extends Scene3D {
+export default class RaceThroughDalmatiaScene extends Scene3D {
   constructor() {
     super({
       controlKeys: { ...baseControls, [keys.jump.label]: uiTexts.controls.brake },
@@ -69,14 +70,14 @@ export default class DriveToSplitScene extends Scene3D {
     this.session.scope.add(() => this.physics.dispose())
 
     this.sun = createSun({ planetColor: 0xB0E0E6, addLight: false })
-    this.sunlight = dirLight({ color: 0xfff1d4, intensity: 2.2, pos: [0, 0, 0],
+    this.sunlight = dirLight({ color: 0xfffaf0, intensity: 2.2, pos: [0, 0, 0],
       target: new THREE.Object3D(), area: 32, mapSize: 1024 })
     this.sunlight.castShadow = !isTouchScreen
     this.sunlight.shadow.camera.near = 1
     this.sunlight.shadow.camera.far = 140
     this.sun.add(this.sunlight)
     this.addMesh(this.sun, this.sunlight.target)
-    hemLight({ scene: this.scene, skyColor: 0xdce7ed, groundColor: 0x8c8577, intensity: 2.2 })
+    hemLight({ scene: this.scene, skyColor: 0xdce7ed, groundColor: 0x737f60, intensity: 2.2 })
     this.backgroundColor = haze.color
     limitVisibility({ scene: this.scene, camera: this.camera, ...haze })
     // just inside what the camera draws
@@ -93,11 +94,13 @@ export default class DriveToSplitScene extends Scene3D {
     const high = Math.max(...squares.map(({ heights }) => heights.max))
     this.lowest = low
     const colourAt = (y, colour) => groundColour((y - low) / (high - low), colour)
+    const surface = groundMaterial()
+    const coverAt = (x, z, up) => grassCover(x, z, up, roadDistance(x, z))
     for (const { centre, heights } of squares) {
       const { data, width, depth, min, max } = heights
       // a level square still needs some height for its body
       const middle = (min + max + .1) / 2
-      const square = tileMesh(heights, groundAt, centre, middle, colourAt)
+      const square = tileMesh(heights, groundAt, centre, middle, colourAt, surface, coverAt)
       square.userData.body = createTerrainBodyFromData({ data, width, depth, mapWidth: width - 1, mapDepth: depth - 1,
         minHeight: min, maxHeight: max + .1, x: centre.x, z: centre.z, own: this.physics.own })
       this.physics.add(square)
@@ -149,7 +152,7 @@ export default class DriveToSplitScene extends Scene3D {
     const material = stoneWallMaterial(), walls = { groundAt, physics: this.physics, material, size: tiles.size }
     this.addMesh(...dryStoneWalls({ lines, height: fieldWall, ...walls }),
       ...dryStoneWalls({ lines: posts.map(({ wall }) => wall), height: fight.coverHeight, ...walls }))
-    this.addMesh(meadows({ pens, groundAt }), groves({ pens, lines, groundAt, clear: kept, roadDistance }))
+    this.addMesh(meadows({ pens, groundAt, material: surface }), groves({ pens, lines, groundAt, clear: kept, roadDistance }))
     this.addMesh(...vegetation({ curve, groundAt, roadDistance, clear: kept,
       heightAt: (x, z) => (groundAt(x, z) - low) / (high - low) }))
 

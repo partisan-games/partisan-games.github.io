@@ -1,0 +1,240 @@
+{
+  "method": "new image_gen painting on clean UV guide; 4x4 modal grid; 46-colour palette; detached native pixel markings",
+  "originalSha256": "3869d0458074992d809c3c4226738dd29a4ce6934bbb32558a3363db25fcec57",
+  "outputSha256": "6bbd84e1bce55ff95529e1f447c1418b55dd883d13776ffdca6a2387d683d1de",
+  "originalBytes": 115536,
+  "outputBytes": 91652,
+  "textures": [
+    {
+      "image": 0,
+      "size": [
+        512,
+        512
+      ],
+      "colours": 39,
+      "sha256": "23803e8179d8b36c1a5491778d19b7b7f66c79197aeebff4843a3e6b4a0cf729"
+    },
+    {
+      "image": 1,
+      "size": [
+        8,
+        8
+      ],
+      "colours": 1,
+      "sha256": "8bea20a01cfee2e899f608312ef85f07f67b6a99f44ab3ff528ecbc4deff7bde"
+    },
+    {
+      "image": 2,
+      "size": [
+        16,
+        16
+      ],
+      "colours": 4,
+      "sha256": "7c3dde054593a66ea9ad72881b73ddbc2891963d65ee06610bb7107a27b7aba0"
+    }
+  ],
+  "basePreparationUnchangedPayloads": [
+    {
+      "bufferView": 3,
+      "sha256": "476d49c1e491d21e662cfeae634dadfd15564a851058470f1d084535152075d9",
+      "bytes": 777
+    },
+    {
+      "bufferView": 4,
+      "sha256": "9b81d27e65c79e3bf5e3d37b285843c4cc8a5e5c5b0f86bc40f9c11986a18cc2",
+      "bytes": 284
+    },
+    {
+      "bufferView": 5,
+      "sha256": "e0305b971e4630dea075e832d26637bcff01756c68158bebc7e845168d4ddd86",
+      "bytes": 779
+    },
+    {
+      "bufferView": 6,
+      "sha256": "df8b7729debaeb06745a3af7cb9b157a3c5cfbe93593d8d9cc80d35e04ae97a2",
+      "bytes": 284
+    },
+    {
+      "bufferView": 7,
+      "sha256": "53049a367527ca39b1986a08b8f282dc59a1e754cde77a25129ddcb6ddfd21ba",
+      "bytes": 350
+    },
+    {
+      "bufferView": 8,
+      "sha256": "aaf5755cdcbc0b51a934b4e4d70d3b7e84dc80b3d25bea4bd80c4b760ff524f4",
+      "bytes": 291
+    },
+    {
+      "bufferView": 9,
+      "sha256": "0d72b7013ad43faa5153e79e69bf14546a6cf2313172c835533927d2b93e52b2",
+      "bytes": 15132
+    },
+    {
+      "bufferView": 10,
+      "sha256": "2986bb0f8242f748d51ab7ddf3afdfa94989b8e21e31bbaa64002683c3c2c9a7",
+      "bytes": 139
+    },
+    {
+      "bufferView": 11,
+      "sha256": "5a9ae3b11fcd377330d4239afdc19ca714173a002acce5d37e0145f96ba05eb7",
+      "bytes": 522
+    },
+    {
+      "bufferView": 12,
+      "sha256": "f72c5f62fdff32e3b415036e23786c5c205dc5a455e64785b3434ab9ba90e371",
+      "bytes": 225
+    }
+  ],
+  "geometryUVNodesAnimationsUnchanged": true,
+  "meshPrimitiveLayoutUnchanged": false,
+  "underside": {
+    "lowerTriangles": 604,
+    "colour": [
+      137,
+      163,
+      171
+    ],
+    "existingMaterial": "material",
+    "downwardNormalThreshold": 0.65,
+    "positionsNormalsUVExactlyPreserved": true,
+    "totalTrianglesPreserved": true,
+    "upperIndicesAndTexturesPreserved": true,
+    "noseGlassExcluded": true,
+    "additionalDrawCalls": 1,
+    "compression": "changed primitive stores shared lossless attributes; other Draco primitives unchanged"
+  },
+  "markings": [
+    {
+      "mark": "cross",
+      "at": [
+        36.580632,
+        -19.680792,
+        -261.471672
+      ],
+      "normal": [
+        0.969509,
+        -0.229504,
+        -0.085911
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "width": 96,
+      "height": 84,
+      "acrossMaterials": true
+    },
+    {
+      "mark": "cross",
+      "at": [
+        -36.579905,
+        -19.684559,
+        -261.467673
+      ],
+      "normal": [
+        -0.969381,
+        -0.230067,
+        -0.085842
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "width": 96,
+      "height": 84,
+      "acrossMaterials": true
+    },
+    {
+      "mark": "cross",
+      "at": [
+        424.283097,
+        -50.387031,
+        68.517995
+      ],
+      "normal": [
+        0.109735,
+        0.993961,
+        9e-06
+      ],
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "width": 165,
+      "height": 113
+    },
+    {
+      "mark": "cross",
+      "at": [
+        -424.28306,
+        -50.387031,
+        68.517995
+      ],
+      "normal": [
+        -0.109735,
+        0.993961,
+        9e-06
+      ],
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "width": 165,
+      "height": 113
+    },
+    {
+      "mark": "luftwaffe-fin",
+      "at": [
+        -5.072054,
+        71.627329,
+        -427.897485
+      ],
+      "normal": [
+        -0.999791,
+        3.3e-05,
+        0.020455
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "width": 73,
+      "height": 67
+    },
+    {
+      "mark": "luftwaffe-fin",
+      "at": [
+        5.072054,
+        71.627329,
+        -427.897485
+      ],
+      "normal": [
+        0.999791,
+        3.3e-05,
+        0.020455
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "width": 73,
+      "height": 67
+    }
+  ],
+  "markingNotes": "Existing mirrored UV locations transferred to both fuselage sides, both wing tops and both fin sides. Wing footprint simplified to rectangular decal bounds. No new army or unit attribution; unreadable code retained as silhouettes.",
+  "cost": {
+    "triangles": 2774,
+    "materials": 7,
+    "baseDrawCalls": 11,
+    "markingDecals": 6,
+    "inGameScenes": 0,
+    "geometryOptimization": "already simplified from 6192; no remeshing; existing underside faces share flat material"
+  },
+  "browserOrModelRenderChecked": false
+}

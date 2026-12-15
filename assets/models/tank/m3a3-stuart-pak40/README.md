@@ -7,3 +7,5 @@ Boja je *Olive Drab*, kao kod Stuarta koje su partizani 1944. dobili od Britanac
 Ima 9.798 trouglova (od 47.488), bez slike: gotov model je decimiran [skriptom](../../../../scripts/glb-decimate.py), sa `9800 --keep 150 --texels 1 --shading 3 --tolerance .02`, bez razlike na snimcima. Fajl je 114 KB. Duž je x ose, a top gleda ka −x. U [bazenu vozila](../../../../data/ww2Vehicles.json) dobija pravu dužinu trupa, 4,53 m, pa je visok 2,83 m. Ispaljuje granatu 7,5 cm. U katalogu je među tenkovima.
 
 Gusenice ostaju originalne, bez [trake](../../../../docs/OBRADA-3D.md#delovi-koje-igra-okreće), jer traka ne prati ovu gusenicu (vlasnik: ne mora).
+
+Skrivene strane i naličja [model.glb](model.glb) skinuti su [glb-without-backfaces.py](../../../../scripts/glb-without-backfaces.py) i [glb-without-hidden.py](../../../../scripts/glb-without-hidden.py), sa 9.654 na 9.261 trouglova; delovi koji se pomeraju ostali su celi, a snimci iz osam uglova su isti.

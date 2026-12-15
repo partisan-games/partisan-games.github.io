@@ -3030,6 +3030,13 @@
      "files": [],
      "folders": [
       {
+       "name": "arado-ar-196",
+       "files": [
+        ["model.glb",0.1]
+       ],
+       "folders": []
+      },
+      {
        "name": "biplane-bristol-f2b",
        "files": [
         ["model.fbx",0.1]
@@ -3058,10 +3065,31 @@
        "folders": []
       },
       {
+       "name": "breguet-14",
+       "files": [
+        ["model.glb",0.1]
+       ],
+       "folders": []
+      },
+      {
+       "name": "bristol-beaufighter",
+       "files": [
+        ["model.glb",0.3]
+       ],
+       "folders": []
+      },
+      {
        "name": "consolidated-b-24-liberator",
        "files": [
         ["model.glb",0.1],
         ["propeller.glb",0.0]
+       ],
+       "folders": []
+      },
+      {
+       "name": "curtiss-p-40-warhawk",
+       "files": [
+        ["model.glb",0.3]
        ],
        "folders": []
       },
@@ -3131,9 +3159,23 @@
        "folders": []
       },
       {
+       "name": "focke-wulf-fw-190-a-4",
+       "files": [
+        ["model.glb",0.0]
+       ],
+       "folders": []
+      },
+      {
        "name": "focke-wulf-fw-190-wurger",
        "files": [
         ["model.glb",0.1]
+       ],
+       "folders": []
+      },
+      {
+       "name": "hawker-hurricane",
+       "files": [
+        ["model.glb",0.3]
        ],
        "folders": []
       },
@@ -3149,7 +3191,16 @@
        "files": [
         ["model.glb",0.1]
        ],
-       "folders": []
+       "folders": [
+        {
+         "name": "art-source",
+         "files": [
+          ["marked.glb",0.1],
+          ["model.glb",0.2]
+         ],
+         "folders": []
+        }
+       ]
       },
       {
        "name": "heinkel-he-111-h6",
@@ -3173,9 +3224,16 @@
        "folders": []
       },
       {
-       "name": "henschel-hs-129",
+       "name": "henschel-hs-123-2",
        "files": [
         ["model.glb",0.3]
+       ],
+       "folders": []
+      },
+      {
+       "name": "henschel-hs-129",
+       "files": [
+        ["model.glb",0.2]
        ],
        "folders": []
       },
@@ -3196,7 +3254,7 @@
       {
        "name": "ju52",
        "files": [
-        ["model.glb",0.1]
+        ["model.glb",0.2]
        ],
        "folders": [
         {
@@ -3205,8 +3263,29 @@
           ["model.glb",0.2]
          ],
          "folders": []
+        },
+        {
+         "name": "pixel-art",
+         "files": [
+          ["model.glb",0.1]
+         ],
+         "folders": []
         }
        ]
+      },
+      {
+       "name": "junkers-ju-87-a",
+       "files": [
+        ["model.glb",0.1]
+       ],
+       "folders": []
+      },
+      {
+       "name": "junkers-ju-87-b-2",
+       "files": [
+        ["model.glb",0.0]
+       ],
+       "folders": []
       },
       {
        "name": "junkers-ju-87-lowpoly",
@@ -3216,16 +3295,24 @@
        "folders": []
       },
       {
+       "name": "junkers-ju-87-lowpoly-2",
+       "files": [
+        ["model.glb",0.1]
+       ],
+       "folders": [
+        {
+         "name": "art-source",
+         "files": [
+          ["model.glb",0.1]
+         ],
+         "folders": []
+        }
+       ]
+      },
+      {
        "name": "junkers-ju-87-stuka",
        "files": [
         ["B6L6UIB83ZKUE6YOCT94DAHM3.obj",0.1,"B6L6UIB83ZKUE6YOCT94DAHM3.mtl"]
-       ],
-       "folders": []
-      },
-      {
-       "name": "junkers-ju-87-stuka-2",
-       "files": [
-        ["model.glb",0.1]
        ],
        "folders": []
       },
@@ -3265,13 +3352,6 @@
        "folders": []
       },
       {
-       "name": "messerschmitt-bf-109-lowpoly",
-       "files": [
-        ["model.glb",0.1]
-       ],
-       "folders": []
-      },
-      {
        "name": "messerschmitt-bf-109-lowpoly-2",
        "files": [
         ["model.glb",0.0]
@@ -3295,6 +3375,30 @@
       },
       {
        "name": "messerschmitt-me-262",
+       "files": [
+        ["model.glb",0.1]
+       ],
+       "folders": [
+        {
+         "name": "art-source",
+         "files": [
+          ["geometry.glb",0.1],
+          ["model.glb",0.1],
+          ["with-lines.glb",0.1]
+         ],
+         "folders": []
+        }
+       ]
+      },
+      {
+       "name": "messerschmitt-me-262-b",
+       "files": [
+        ["model.glb",0.3]
+       ],
+       "folders": []
+      },
+      {
+       "name": "morane-saulnier-ms-406",
        "files": [
         ["model.glb",0.1]
        ],
@@ -3322,16 +3426,9 @@
        "folders": []
       },
       {
-       "name": "north-american-p-51d-print",
+       "name": "polikarpov-po-2",
        "files": [
-        ["model.glb",0.1]
-       ],
-       "folders": []
-      },
-      {
-       "name": "polikarpov-i-16",
-       "files": [
-        ["model.glb",0.7]
+        ["model.glb",0.2]
        ],
        "folders": []
       },
@@ -3364,13 +3461,6 @@
        "folders": []
       },
       {
-       "name": "supermarine-spitfire-graphix",
-       "files": [
-        ["model.glb",0.1]
-       ],
-       "folders": []
-      },
-      {
        "name": "supermarine-spitfire-lowpoly",
        "files": [
         ["model.glb",0.0]
@@ -3378,16 +3468,50 @@
        "folders": []
       },
       {
-       "name": "supermarine-spitfire-lowpoly-2",
+       "name": "westland-lysander",
        "files": [
-        ["model.glb",0.1]
+        ["model.glb",0.3]
+       ],
+       "folders": []
+      },
+      {
+       "name": "yakovlev-yak-1",
+       "files": [
+        ["model.glb",0.3]
+       ],
+       "folders": []
+      },
+      {
+       "name": "yakovlev-yak-3",
+       "files": [
+        ["model.glb",0.3]
+       ],
+       "folders": []
+      },
+      {
+       "name": "yakovlev-yak-7",
+       "files": [
+        ["model.glb",0.3]
        ],
        "folders": []
       },
       {
        "name": "yakovlev-yak-9",
        "files": [
-        ["model.glb",0.2]
+        ["model.glb",0.1]
+       ],
+       "folders": []
+      }
+     ]
+    },
+    {
+     "name": "animal",
+     "files": [],
+     "folders": [
+      {
+       "name": "horse",
+       "files": [
+        ["model.glb",0.1]
        ],
        "folders": []
       }
@@ -3474,7 +3598,7 @@
         ["gate.glb",0.1],
         ["storehouse.glb",0.3],
         ["timber-screen.glb",0.1],
-        ["watchtower.glb",0.1]
+        ["watchtower.glb",0.0]
        ],
        "folders": []
       },
@@ -4486,13 +4610,6 @@
        "folders": []
       },
       {
-       "name": "jagdpanther",
-       "files": [
-        ["model.glb",0.6]
-       ],
-       "folders": []
-      },
-      {
        "name": "jagdpanzer-38t",
        "files": [
         ["model.glb",0.1]
@@ -4580,20 +4697,6 @@
        "name": "nimrod",
        "files": [
         ["model.glb",0.2]
-       ],
-       "folders": []
-      },
-      {
-       "name": "panther-a",
-       "files": [
-        ["model.fbx",0.1]
-       ],
-       "folders": []
-      },
-      {
-       "name": "panther-a-2",
-       "files": [
-        ["model.glb",0.1]
        ],
        "folders": []
       },
@@ -4776,13 +4879,6 @@
        "folders": []
       },
       {
-       "name": "su-122",
-       "files": [
-        ["model.glb",0.2]
-       ],
-       "folders": []
-      },
-      {
        "name": "su-76",
        "files": [
         ["model.glb",0.3]
@@ -4793,20 +4889,6 @@
        "name": "su-85",
        "files": [
         ["model.glb",0.3]
-       ],
-       "folders": []
-      },
-      {
-       "name": "t-26",
-       "files": [
-        ["model.glb",0.4]
-       ],
-       "folders": []
-      },
-      {
-       "name": "t-28",
-       "files": [
-        ["model.glb",0.1]
        ],
        "folders": []
       },
@@ -4833,20 +4915,6 @@
        "folders": []
       },
       {
-       "name": "t-40",
-       "files": [
-        ["model.glb",0.4]
-       ],
-       "folders": []
-      },
-      {
-       "name": "t-60",
-       "files": [
-        ["model.glb",0.3]
-       ],
-       "folders": []
-      },
-      {
        "name": "t-70",
        "files": [
         ["model.glb",0.1]
@@ -4857,34 +4925,6 @@
        "name": "tiger-i",
        "files": [
         ["model.fbx",0.1]
-       ],
-       "folders": []
-      },
-      {
-       "name": "tiger-i-ausf-h",
-       "files": [
-        ["model.glb",0.4]
-       ],
-       "folders": []
-      },
-      {
-       "name": "tiger-i-e",
-       "files": [
-        ["model.glb",0.2]
-       ],
-       "folders": []
-      },
-      {
-       "name": "tiger-i-lowpoly",
-       "files": [
-        ["model.glb",0.0]
-       ],
-       "folders": []
-      },
-      {
-       "name": "tiger-i-lowpoly-2",
-       "files": [
-        ["model.glb",0.0]
        ],
        "folders": []
       },
@@ -4998,13 +5038,6 @@
          "files": [
           ["german-dunkelgrau.glb",0.2],
           ["model.glb",0.1]
-         ],
-         "folders": []
-        },
-        {
-         "name": "panzerwerfer-42",
-         "files": [
-          ["model.glb",0.2]
          ],
          "folders": []
         },
@@ -5174,13 +5207,6 @@
          "folders": []
         },
         {
-         "name": "sdkfz-8-flak-18",
-         "files": [
-          ["model.glb",0.7]
-         ],
-         "folders": []
-        },
-        {
          "name": "steyr-adgz",
          "files": [
           ["model.glb",0.2]
@@ -5271,6 +5297,13 @@
          "folders": []
         }
        ]
+      },
+      {
+       "name": "horse-cart",
+       "files": [
+        ["model.glb",0.1]
+       ],
+       "folders": []
       },
       {
        "name": "kettenkrad",
@@ -5607,7 +5640,7 @@
        "name": "cannon",
        "files": [
         ["civil-war-cannon.fbx",0.4],
-        ["field-gun-75-hit.glb",0.1],
+        ["field-gun-75-hit.glb",0.0],
         ["field-gun-75-wreck.glb",0.1],
         ["field-gun-75.glb",0.0],
         ["ww2-gun.fbx",0.6]
@@ -5659,7 +5692,7 @@
         {
          "name": "lefh-18-40",
          "files": [
-          ["model.glb",0.2]
+          ["model.glb",0.1]
          ],
          "folders": []
         },

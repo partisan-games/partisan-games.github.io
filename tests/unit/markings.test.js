@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
-import { BoxGeometry, Group, ImageBitmapLoader, Mesh, MeshStandardMaterial, TextureLoader, Vector3 } from 'three'
+import { BoxGeometry, Group, ImageBitmapLoader, Matrix4, Mesh, MeshStandardMaterial, PlaneGeometry, TextureLoader, Vector3 } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { armiesOf, layMarkings, wearMarkings, wearOwnMarkings } from '/core3d/markings.js'
 import { choose, takeOffAccessory } from '/core3d/actor/characters/accessories.js'
@@ -25,6 +25,31 @@ function plated(file, army) {
   }
   return model
 }
+
+test('He 111 fuselage cross spans the upper and lower material meshes as one complete marking', t => {
+  pictures(t)
+  const file = 'aircraft/heinkel-he-111-b/model.glb'
+  const place = places[file].wehrmacht[0]
+  assert.equal(place.acrossMaterials, true)
+  const root = new Group(), body = new Group()
+  const z = new Vector3(...place.normal).normalize()
+  const y = new Vector3(...place.up).projectOnPlane(z).normalize()
+  const x = new Vector3().crossVectors(y, z)
+  body.quaternion.setFromRotationMatrix(new Matrix4().makeBasis(x, y, z))
+  body.position.fromArray(place.at)
+  for (const side of [-1, 1]) {
+    const half = new Mesh(new PlaneGeometry(place.width, place.height / 2), new MeshStandardMaterial())
+    half.position.y = side * place.height / 4
+    body.add(half)
+  }
+  root.add(body)
+  const laid = layMarkings(root, file, 'wehrmacht')
+  assert.equal(laid.length, 1)
+  laid[0].geometry.computeBoundingBox()
+  const bounds = laid[0].geometry.boundingBox
+  assert.ok(Math.abs(bounds.max.y - bounds.min.y - place.height) < .001)
+  assert.ok(Math.abs(bounds.max.x - bounds.min.x - place.width) < .001)
+})
 
 test('every marking of every model has its picture', () => {
   const marks = new Set(Object.values(places).flatMap(armies => Object.values(armies).flat().map(place => place.mark)))

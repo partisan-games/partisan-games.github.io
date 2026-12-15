@@ -66,6 +66,8 @@ const pictures = [
   { id: 'krater-neretva', name: 'Krater', group: 'Tragovi rata', src: 'game-ready/scenery/neretva-crater.webp' },
   { id: 'granata', name: 'Granata', group: 'Predmeti',
     src: iconImages.ammunition, view: { scale: 4, onGround: false } },
+  { id: 'nagazna-mina', name: 'Nagazna mina', group: 'Predmeti',
+    src: 'game-ready/predmeti/krupanj-mine.webp', view: { scale: 4, onGround: false } },
   { id: 'molotovljev-koktel-zuta-flasa', name: 'Molotovljev koktel (žuta flaša)', group: 'Predmeti',
     src: 'game-ready/predmeti/molotov/yellow-lit.webp', view: { scale: 4, onGround: false } },
 ]

@@ -23,9 +23,9 @@ const valleyKinds = { plain: { floor: [220, 270], hills: [34, 42] }, gorge: { fl
 export const chapter = [
   { valley: 'plain', river: -1, packages: ['station'], column: true },
   { valley: 'gorge', river: 0, packages: [] },
-  { valley: 'plain', river: -1, packages: ['factory', 'village'], near: true, column: true },
-  { valley: 'plain', river: -1, packages: ['factory'], escape: true, column: true },
-  { valley: 'plain', river: -1, packages: ['village'], column: true },
+  { valley: 'plain', river: -1, packages: ['factory', 'village'], near: true, column: true, refugees: true },
+  { valley: 'plain', river: -1, packages: ['factory', 'refuge'], escape: true, column: true },
+  { valley: 'plain', river: -1, packages: ['village', 'refuge'], column: true, refugees: true },
 ]
 /** The plan of segment `index`; the land before the flight is as its first segment. */
 export const planOf = index => chapter[Math.max(0, index) % chapter.length]
@@ -68,6 +68,12 @@ const roadSide = -chapter.find(plan => plan.river).river
  * metres into its segment, before the road turns towards a tunnel.
  */
 export const column = { tanks: [1, 3], trucks: [5, 8], gap: 16, speed: 8, start: [250, 480] }
+/**
+ * A column of refugees walking north on the road, `behind` metres behind the German column of their segment, never
+ * catching it (owner): `people` of them and `horses` led among them, `gap` metres apart, at `speed` metres a second,
+ * each up to `spread` metres to either side of the middle of the road.
+ */
+export const refugees = { people: [8, 14], horses: [1, 2], gap: 3.5, speed: 1.3, behind: 60, spread: 1.2 }
 
 /** Metres between the tracks of a station, the first siding beside the main line. */
 export const sidingGap = 5.5
@@ -94,8 +100,8 @@ const ripple = (x, u) => Math.sin(x * .031 + u * .017) * Math.sin(u * .023 - x *
 
 /**
  * The packages that stand by the railway (owner, 2026-12-07): a village of civilian houses, which costs points; a
- * station with sidings, trains, towers and one Flakvierling, in plain sight (owner, 2026-12-07); factories with a tower; and at each crossing of the river a bridge with its
- * tower and riflemen. Each takes `length` metres of the railway; a village stands
+ * station with sidings, trains and one Flakvierling, in plain sight (owner, 2026-12-07); factories with a tower; and at each crossing of the river a bridge with its
+ * Flakvierling and riflemen. Each takes `length` metres of the railway; a village stands
  * `apart` metres from a station or factories, unless its plan puts it right by them, to make the game harder.
  */
 const packages = {
@@ -103,7 +109,13 @@ const packages = {
   factory: { length: 180 },
   village: { length: [160, 300], apart: 120 },
   bridge: { reach: 90 },
+  refuge: { length: 50, apart: 120 },
 }
+/**
+ * A refuge of people who fled the towns (owner): a peasant cart and `people` of them round it, standing or sitting on
+ * the ground, `aside` metres off the railway, on the side away from the river.
+ */
+const refuge = { people: [6, 10], aside: [60, 90], sitting: .4 }
 /** Metres at either end of a segment kept free, so packages of neighbouring segments never meet. */
 const segmentMargin = 40
 /**
@@ -132,12 +144,13 @@ export const growth = { apart: [55, 95], width: 8, reach: 190, yard: 2, houses: 
 const villageInner = 22
 /** The metres round its middle that what stands by the railway keeps clear of the others, a house its yard. */
 export const room = { house: house => house.radius, station: () => 15, factory: () => 18, tower: () => 4, flak: () => 7, rifleman: () => 1,
-  truck: () => 4, 'armored-car': () => 4, tank: () => 4 }
+  truck: () => 4, 'armored-car': () => 4, tank: () => 4, cart: () => 4, civilian: () => 1, refugee: () => 1,
+  'walking-horse': () => 1.5 }
 
 /**
  * The route of `seed`: its valley, river and railway, and segment by segment what stands by the railway. Each thing is
  * `{ kind, u, x }` with `kind` one of house, station, factory, train, fleeing-train, bridge, tower, flak, rifleman, truck,
- * armored-car and tank; a vehicle of a column drives north on the road; a house has its
+ * armored-car, tank, cart, civilian, refugee and walking-horse; a vehicle of a column drives north on the road; a house has its
  * size, its `turn` about the upright, its `facade` and the `radius` its yard keeps clear, a train its `cars` from the
  * locomotive back, a fleeing one the mouth of its `tunnel`, a bridge its `spans`, a Flakvierling its `turn`.
  */
@@ -381,6 +394,8 @@ export function createRoute(seed) {
   const offRoad = (kind, u, x) => Math.abs(x - roadOn(u)) >= room[kind]() + room.truck()
   /** A tower at `u`, `x`, if it stands on dry floor off the road. */
   const tower = (u, x) => onFloor(x, u, 8) && offRoad('tower', u, x) ? [{ kind: 'tower', u, x }] : []
+  /** A Flakvierling at `u`, `x`, turned at random, if it stands on dry floor off the road. */
+  const flak = (u, x, random) => onFloor(x, u, 8) && offRoad('flak', u, x) ? [{ kind: 'flak', u, x, turn: random() * Math.PI * 2 }] : []
   /** Riflemen, `count` of them, a few metres apart from `u` on, `aside` metres to `side` of the railway. */
   function riflemen(u, side, aside, count, random) {
     const men = []
@@ -391,18 +406,24 @@ export function createRoute(seed) {
     return men
   }
 
-  /** A bridge with a tower past it and two or three riflemen at its end. */
+  /**
+   * A bridge with a Flakvierling past it, as the Germans guarded bridges and stations with flak and the open line with
+   * towers (owner, 2026-12-15), and two or three riflemen at its end.
+   */
   function bridgePackage({ u, spans }, random) {
     const side = awayFromRiver(u + 30)
     const end = u + spans * railway.span / 2 + 6
     return [
       { kind: 'bridge', u, x: railwayAt(u), spans },
-      ...tower(u + 70, railwayAt(u + 70) + side * 45),
+      ...flak(u + 70, railwayAt(u + 70) + side * 45, random),
       ...riflemen(end, side, 10, 2 + Math.floor(random() * 2), random),
     ]
   }
 
-  /** A station in the middle of `from` to `to`, with its sidings and trains on them, two towers and a Flakvierling past it. */
+  /**
+   * A station in the middle of `from` to `to`, with its sidings and trains on them and a Flakvierling past it; its two
+   * towers gave way to the bridges' flak, so the fire the bomber meets stays about as it was (owner, 2026-12-15).
+   */
   function stationPackage(from, to, random) {
     const middle = (from + to) / 2, side = awayFromRiver(middle)
     const tracks = 2 + Math.floor(random() * 2)
@@ -417,8 +438,6 @@ export function createRoute(seed) {
       things: [
         { kind: 'station', u: middle, x: stationX(middle), width: 9, depth: 30, height: 7 },
         ...trains,
-        ...tower(from + 10, railwayAt(from + 10) - side * 40),
-        ...tower(to - 10, railwayAt(to - 10) - side * 40),
         ...onFloor(stationX(middle + 50), middle + 50, 8) ? [{ kind: 'flak', u: middle + 50, x: stationX(middle + 50), turn: random() * Math.PI * 2 }] : [],
       ],
     }
@@ -429,6 +448,25 @@ export function createRoute(seed) {
     const u = found.mouth - tunnel.start
     const cars = [...freightEngine, ...Array.from({ length: 2 + Math.floor(random() * 2) }, () => wagons[Math.floor(random() * wagons.length)])]
     return { kind: 'fleeing-train', u, x: railwayAt(u), cars, tunnel: found.mouth }
+  }
+
+  /** A refuge in the middle of `from` to `to`: its cart, and its people standing or sitting round it. */
+  function refugePackage(from, to, random) {
+    const u = (from + to) / 2, side = awayFromRiver(u)
+    const x = railwayAt(u) + side * between(random, refuge.aside)
+    if (!onFloor(x, u, 15) || !offRoad('cart', u, x)) return []
+    const people = Math.round(between(random, refuge.people))
+    const found = [{ kind: 'cart', u, x, turn: random() * Math.PI * 2 }]
+    // each keeps the room of what stands, from the cart and from one another
+    const clear = at => found.every(other => Math.hypot(at.u - other.u, at.x - other.x) >= room[other.kind]() + room.civilian())
+    for (let i = 0, tries = 0; i < people && tries < people * 4; tries++) {
+      const angle = random() * Math.PI * 2, distance = room.cart() + 2 + random() * 8
+      const at = { u: u + Math.cos(angle) * distance, x: x + Math.sin(angle) * distance }
+      if (!clear(at) || !onFloor(at.x, at.u, 2) || !offRoad('civilian', at.u, at.x)) continue
+      found.push({ kind: 'civilian', ...at, look: i, sitting: random() < refuge.sitting, turn: random() * Math.PI * 2 })
+      i++
+    }
+    return found
   }
 
   /** One to three factories by the railway from `from` on, and a tower across from them. */
@@ -498,6 +536,18 @@ export function createRoute(seed) {
     })
   }
 
+  /** The refugees walking behind `vehicles`, the column of segment `index`, its people with their horses among them. */
+  function refugeesOf(index, vehicles, random) {
+    const tail = vehicles.length ? Math.min(...vehicles.map(({ u }) => u)) : index * segmentLength + column.start[0]
+    const kinds = Array(Math.round(between(random, refugees.people))).fill('refugee')
+    for (let i = Math.round(between(random, refugees.horses)); i > 0; i--)
+      kinds.splice(1 + Math.floor(random() * (kinds.length - 1)), 0, 'walking-horse')
+    return kinds.flatMap((kind, i) => {
+      const u = tail - refugees.behind - i * refugees.gap, x = roadOn(u) + (random() * 2 - 1) * refugees.spread
+      return u > quietStart && onFloor(x, u, 1) ? [{ kind, u, x, walk: true, look: i }] : []
+    })
+  }
+
   const segments = new Map()
   /** What stands on segment `index` of the route, in the order of `u`, and the sidings of its station. */
   function segment(index) {
@@ -520,11 +570,15 @@ export function createRoute(seed) {
         taken.push({ from: found.mouth - tunnel.start - 40, to: found.end + 20 })
       }
       for (const kind of plan.packages) {
-        const civil = kind === 'village'
-        const length = civil ? between(random, packages.village.length) : packages[kind].length
+        const civil = kind === 'village' || kind === 'refuge'
+        const length = kind === 'village' ? between(random, packages.village.length) : packages[kind].length
         const stretch = findStretch(length, from, to, taken, random, other => !other.bridge && other.civil !== civil ? gap : 0)
         if (!stretch) continue
         taken.push({ ...stretch, civil })
+        if (kind === 'refuge') {
+          things.push(...refugePackage(stretch.from, stretch.to, random))
+          continue
+        }
         if (civil) {
           const village = { from: stretch.from, to: stretch.to, side: awayFromRiver((stretch.from + stretch.to) / 2), inner: villageInner }
           const { houses, streets } = villageHouses(village, random)
@@ -543,7 +597,9 @@ export function createRoute(seed) {
       things.push(...postedRiflemen(from, to, taken, random))
     }
     things.push(...reinforcements(index, military, things, random))
-    if (planOf(index).column) things.push(...columnOf(index, segmentRandom(seed, index, 2)))
+    const vehicles = planOf(index).column ? columnOf(index, segmentRandom(seed, index, 2)) : []
+    things.push(...vehicles)
+    if (planOf(index).refugees) things.push(...refugeesOf(index, vehicles, segmentRandom(seed, index, 3)))
     const laid = { things: things.sort((a, b) => a.u - b.u), sidings, villages }
     segments.set(index, laid)
     return laid

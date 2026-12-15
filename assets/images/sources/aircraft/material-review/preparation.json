@@ -1,0 +1,880 @@
+[
+  {
+    "model": "assets/models/aircraft/junkers-ju-87-b-2/model.glb",
+    "sourceSnapshot": "assets/models/aircraft/junkers-ju-87-b-2/art-source/materials-before.glb",
+    "sourceSnapshotSHA256": "248c6882c924030788ca0ba954717f05228809389b67ee797f65993f2f326d77",
+    "outputSHA256": "5e89f826dda90ae2d6a55fbcaa633230c4215e79b24de30606df24ce6a6c45ef",
+    "geometryUVNodesAnimationsUnchanged": true,
+    "nonImagePayloadsUnchanged": true,
+    "encodedImagePayloadsUnchanged": false,
+    "decodedImagePixelsUnchanged": true,
+    "conversions": [
+      {
+        "image": 0,
+        "beforeBytes": 216,
+        "afterBytes": 134,
+        "decodedPixelsEqual": true
+      }
+    ],
+    "materials": [
+      {
+        "name": "Scene_-_Root",
+        "doubleSided": true,
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughnessFactor": 0.6000000238418579,
+          "metallicFactor": 0,
+          "baseColorTexture": {
+            "index": 0
+          }
+        },
+        "extensions": {
+          "KHR_materials_specular": {
+            "specularFactor": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "model": "assets/models/aircraft/junkers-ju-88/model.glb",
+    "sourceSnapshot": "assets/models/aircraft/junkers-ju-88/art-source/materials-before.glb",
+    "sourceSnapshotSHA256": "1712274209b9a41dd6c3292b4379e65aebb59171251a5296f8818b57584860a3",
+    "outputSHA256": "1df9fb6abf992f00a1b965c86f9cfc41d9a820198ff5f6909816cb5e9c00938b",
+    "geometryUVNodesAnimationsUnchanged": true,
+    "nonImagePayloadsUnchanged": true,
+    "encodedImagePayloadsUnchanged": true,
+    "decodedImagePixelsUnchanged": true,
+    "conversions": [],
+    "materials": [
+      {
+        "name": "Front_Glass_Frame",
+        "doubleSided": true,
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 0
+          },
+          "metallicRoughnessTexture": {
+            "index": 2
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 1
+        },
+        "normalTexture": {
+          "index": 1
+        }
+      },
+      {
+        "name": "Main_Wings",
+        "doubleSided": true,
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 3
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9
+        },
+        "normalTexture": {
+          "index": 4
+        }
+      },
+      {
+        "name": "Cockpit_frame_glass",
+        "doubleSided": true,
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 6
+          },
+          "metallicRoughnessTexture": {
+            "index": 8
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 1
+        },
+        "normalTexture": {
+          "index": 7
+        }
+      },
+      {
+        "name": "Secondary_Wing",
+        "doubleSided": true,
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 9
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9
+        },
+        "normalTexture": {
+          "index": 10
+        }
+      },
+      {
+        "name": "Main_Plane_Body",
+        "doubleSided": true,
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 12
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9
+        },
+        "normalTexture": {
+          "index": 13
+        }
+      },
+      {
+        "name": "Engine",
+        "doubleSided": true,
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 15
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9
+        },
+        "normalTexture": {
+          "index": 16
+        }
+      }
+    ]
+  },
+  {
+    "model": "assets/models/aircraft/boeing-b-17-flying-fortress/model.glb",
+    "sourceSnapshot": "assets/models/aircraft/boeing-b-17-flying-fortress/art-source/materials-before.glb",
+    "sourceSnapshotSHA256": "e284645e98bb8e82628028783d7f9c11b3689fec997f0d25f67b5e99e9eb7a92",
+    "outputSHA256": "51f44e1fa141a0998c9c5d742e2ae43429edc6029d96757230b205952d7e469d",
+    "geometryUVNodesAnimationsUnchanged": true,
+    "nonImagePayloadsUnchanged": true,
+    "encodedImagePayloadsUnchanged": true,
+    "decodedImagePixelsUnchanged": true,
+    "conversions": [],
+    "materials": [
+      {
+        "name": "Green_Medium",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.09989999979734421,
+            0.1054999977350235,
+            0.053300000727176666,
+            1
+          ],
+          "roughnessFactor": 0.6000000238418579,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "Medium_Gray",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.15690000355243683,
+            0.16419999301433563,
+            0.17170000076293945,
+            1
+          ],
+          "roughnessFactor": 0.6000000238418579,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "0137_Black",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "roughnessFactor": 0.6000000238418579,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "material",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.21223075741405523,
+            0.21223075741405523,
+            0.5711248294648731,
+            1
+          ],
+          "roughnessFactor": 0.6000000238418579,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "Cristal_blanco_translcido",
+        "alphaMode": "BLEND",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.9046611743911496,
+            0.9046611743911496,
+            1.0,
+            0.5019609928131104
+          ],
+          "roughnessFactor": 0.6000000238418579,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "material_0",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.7454042095403874,
+            0.7454042095403874,
+            0.5711248294648731,
+            1
+          ],
+          "roughnessFactor": 0.6000000238418579,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "Green_ZincChromate",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.09758734714186246,
+            0.1714411007328226,
+            0.03433980680868217,
+            1
+          ],
+          "roughnessFactor": 0.6000000238418579,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "escanear0001",
+        "pbrMetallicRoughness": {
+          "roughnessFactor": 0.6000000238418579,
+          "metallicFactor": 0,
+          "baseColorTexture": {
+            "index": 0
+          }
+        }
+      },
+      {
+        "name": "Markings",
+        "alphaMode": "MASK",
+        "alphaCutoff": 0.5,
+        "pbrMetallicRoughness": {
+          "roughnessFactor": 0.8999999761581421,
+          "metallicFactor": 0,
+          "baseColorTexture": {
+            "index": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "model": "assets/models/aircraft/lavochkin-la-5fn/model.glb",
+    "sourceSnapshot": "assets/models/aircraft/lavochkin-la-5fn/art-source/materials-before.glb",
+    "sourceSnapshotSHA256": "38893cdbeb6bf07796d3a3e9c7241679a274fb29c715aab2251e4cc7c11b107f",
+    "outputSHA256": "0a0b0d8b3339a5582dd642a964f3744a5e5093d83089c276f80712c842a3a97b",
+    "geometryUVNodesAnimationsUnchanged": true,
+    "nonImagePayloadsUnchanged": true,
+    "encodedImagePayloadsUnchanged": true,
+    "decodedImagePixelsUnchanged": true,
+    "conversions": [],
+    "materials": [
+      {
+        "name": "material_0",
+        "pbrMetallicRoughness": {
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "material",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.4078,
+            0.4339,
+            0.6038,
+            1
+          ],
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "Metal_Aluminum_Anodized",
+        "pbrMetallicRoughness": {
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0,
+          "baseColorTexture": {
+            "index": 0
+          }
+        }
+      },
+      {
+        "name": "Color_I03",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.178,
+            0.3139,
+            0.8235,
+            1
+          ],
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "Color_007_1",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.0421,
+            0.0421,
+            0.0421,
+            1
+          ],
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "la5aiv-4_3_2",
+        "pbrMetallicRoughness": {
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0,
+          "baseColorTexture": {
+            "index": 1
+          }
+        }
+      },
+      {
+        "name": "la5aiv-6_1_1",
+        "pbrMetallicRoughness": {
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0,
+          "baseColorTexture": {
+            "index": 2
+          }
+        }
+      },
+      {
+        "name": "la5aiv-4_2_3",
+        "pbrMetallicRoughness": {
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0,
+          "baseColorTexture": {
+            "index": 3
+          }
+        }
+      },
+      {
+        "name": "Color_I10",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.2379,
+            0.235,
+            0.2272,
+            1
+          ],
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "material_2",
+        "alphaMode": "BLEND",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.19806931955994886,
+            0.21586050011389926,
+            0.08021982031446832,
+            0.45098
+          ],
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "Color_F20",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.1047,
+            0.1329,
+            0.0825,
+            1
+          ],
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "Color_007",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.0665,
+            0.0665,
+            0.0665,
+            1
+          ],
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "Color_002",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.2122,
+            0.2122,
+            0.2122,
+            1
+          ],
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "Color_003",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.4024,
+            0.4024,
+            0.4024,
+            1
+          ],
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "Color_F19",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.1122,
+            0.1503,
+            0.0529,
+            1
+          ],
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "Color_C18",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.1329,
+            0.0628,
+            0.0213,
+            1
+          ],
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "material_3",
+        "pbrMetallicRoughness": {
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0,
+          "baseColorTexture": {
+            "index": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "model": "assets/models/aircraft/republic-p-47-thunderbolt/model.glb",
+    "sourceSnapshot": "assets/models/aircraft/republic-p-47-thunderbolt/art-source/materials-before.glb",
+    "sourceSnapshotSHA256": "bee81993cb82367f32886f6dcef1b0d0903d6c74ccfabd269250334e898c786d",
+    "outputSHA256": "71514f1dccdeb7f8ec4018801cc8e7d613868055d46d47443ab9a0c25a2b2653",
+    "geometryUVNodesAnimationsUnchanged": true,
+    "nonImagePayloadsUnchanged": true,
+    "encodedImagePayloadsUnchanged": true,
+    "decodedImagePixelsUnchanged": true,
+    "conversions": [],
+    "materials": [
+      {
+        "name": "material",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.670588,
+            0.690196,
+            0.8,
+            1
+          ],
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "Translucent_Glass_Gray",
+        "alphaMode": "BLEND",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.21586050011389926,
+            0.21586050011389926,
+            0.21586050011389926,
+            0.501961
+          ],
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "material_4",
+        "pbrMetallicRoughness": {
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0,
+          "baseColorTexture": {
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "model": "assets/models/aircraft/messerschmitt-me-262/model.glb",
+    "sourceSnapshot": "assets/models/aircraft/messerschmitt-me-262/art-source/materials-before.glb",
+    "sourceSnapshotSHA256": "3bbce6c270f890d1c22b6d235cbd399587174d5722a30da15f49fa2aa874e6b8",
+    "outputSHA256": "b0115d350361830413fad7c7fd6758a2edb2c24216f45544769644ff05231586",
+    "geometryUVNodesAnimationsUnchanged": true,
+    "nonImagePayloadsUnchanged": true,
+    "encodedImagePayloadsUnchanged": true,
+    "decodedImagePixelsUnchanged": true,
+    "conversions": [],
+    "materials": [
+      {
+        "name": "material",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.4125426,
+            0.5028865,
+            0.5149177,
+            1
+          ],
+          "roughnessFactor": 0.75,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "edge_color239237196255",
+        "pbrMetallicRoughness": {
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "material_6",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughnessFactor": 0.75,
+          "metallicFactor": 0,
+          "baseColorTexture": {
+            "index": 2
+          }
+        }
+      },
+      {
+        "name": "Color_H10",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.0822827,
+            0.1778884,
+            0.2501583,
+            1
+          ],
+          "roughnessFactor": 0.28,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "edge_color000255",
+        "pbrMetallicRoughness": {
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "edge_color219217179255",
+        "pbrMetallicRoughness": {
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "edge_color13014389255",
+        "pbrMetallicRoughness": {
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "edge_color15315391255",
+        "pbrMetallicRoughness": {
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "edge_color10210261255",
+        "pbrMetallicRoughness": {
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "edge_color163204204255",
+        "pbrMetallicRoughness": {
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "cammo",
+        "pbrMetallicRoughness": {
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0,
+          "baseColorTexture": {
+            "index": 0,
+            "extensions": {
+              "KHR_texture_transform": {
+                "scale": [
+                  0.17045252300216582,
+                  0.17045252300216582
+                ],
+                "offset": [
+                  -0.49260761777335554,
+                  1.7287948580782255
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "edge_color225242242255",
+        "pbrMetallicRoughness": {
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "edge_color875230255",
+        "pbrMetallicRoughness": {
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "material_13",
+        "pbrMetallicRoughness": {
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0,
+          "baseColorTexture": {
+            "index": 1
+          }
+        }
+      },
+      {
+        "name": "Burnt_Umber_1",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.0021246888848418626,
+            0.0009105809506465125,
+            0.000607053967097675,
+            1
+          ],
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "Color_007",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.042311410620809675,
+            0.042311410620809675,
+            0.042311410620809675,
+            1
+          ],
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "edge_color170170170255",
+        "pbrMetallicRoughness": {
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "Color_003",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.4019777798321958,
+            0.4019777798321958,
+            0.4019777798321958,
+            1
+          ],
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "Color_002",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.5647115057049292,
+            0.5647115057049292,
+            0.5647115057049292,
+            1
+          ],
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "edge_color198198198255",
+        "pbrMetallicRoughness": {
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "edge_color169169169255",
+        "pbrMetallicRoughness": {
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "LightGray",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.39675523072562685,
+            0.39675523072562685,
+            0.39675523072562685,
+            1
+          ],
+          "roughnessFactor": 0.6,
+          "metallicFactor": 0
+        }
+      }
+    ]
+  },
+  {
+    "model": "assets/models/aircraft/junkers-ju-87-lowpoly/model.glb",
+    "sourceSnapshot": "assets/models/aircraft/junkers-ju-87-lowpoly/art-source/materials-before.glb",
+    "sourceSnapshotSHA256": "04144f3d06439ca9364831ccf4fa666a65f776afcb93e5a586585498002db099",
+    "outputSHA256": "b1c760a6324a880f8db39333b2e53b3a569c00f530122af40888599f65c13158",
+    "geometryUVNodesAnimationsUnchanged": true,
+    "nonImagePayloadsUnchanged": true,
+    "encodedImagePayloadsUnchanged": true,
+    "decodedImagePixelsUnchanged": true,
+    "conversions": [],
+    "materials": [
+      {
+        "name": "Black",
+        "doubleSided": true,
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.01743449234673024,
+            0.016992951813891256,
+            0.016992951813891256,
+            1
+          ],
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "DarkerG",
+        "doubleSided": true,
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.12817593751057546,
+            0.12817593751057546,
+            0.12817593751057546,
+            1
+          ],
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "MainG",
+        "doubleSided": true,
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.05050571454309848,
+            0.0758955803843573,
+            0.05030578595159316,
+            1
+          ],
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "Windows",
+        "alphaMode": "BLEND",
+        "doubleSided": true,
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.0822827071298148,
+            0.17788841598362912,
+            0.25015828472995344,
+            0.99
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.28
+        }
+      },
+      {
+        "name": "material",
+        "doubleSided": true,
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.1410743112,
+            0.015912079,
+            0.015912079,
+            1
+          ],
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "Underside",
+        "doubleSided": true,
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.3542571835,
+            0.4594144284999999,
+            0.4213177049996116,
+            1
+          ],
+          "metallicFactor": 0
+        }
+      },
+      {
+        "name": "Yelloow",
+        "doubleSided": true,
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.1681438084,
+            0.0187749781,
+            0.0187749781,
+            1
+          ],
+          "metallicFactor": 0
+        }
+      }
+    ]
+  }
+]

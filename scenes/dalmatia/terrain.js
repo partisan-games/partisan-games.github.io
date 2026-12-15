@@ -18,8 +18,10 @@ export const tiles = { size: 128, drawn: 4, reach: 150 }
  * The hills on either side of the road, up to `height` metres above the land along it, rising from `from` metres off
  * its middle to their full height at `to`, so that the road runs up a karst valley (owner).
  */
-const valley = { from: 20, to: 130, height: 80 }
-const hills = (x, z) => valley.height * (.35 + .65 * patches(x - 3000, z + 2000, 220))
+const valley = { from: 35, to: 150, height: 68 }
+const hills = (x, z) => valley.height * (.3 + .48 * patches(x - 3000, z + 2000, 220)
+  + .22 * patches(x + 600, z - 300, 48))
+  + 7 * (1 - Math.abs(2 * noise(x / 19, z / 25) - 1))
 /** The metres between the road's points and between the samples of the distance to them that the hills rise with. */
 const far = 8
 
@@ -79,8 +81,11 @@ export function carvedGround(curve) {
     roadDistance: (x, z) => nearest(x, z).distance,
     height(x, z) {
       const { distance, index } = nearest(x, z)
-      const rising = smoothstep(offRoad(x, z), valley.from, valley.to)
-      const ground = landHeight(x, z) + (rising && rising * hills(x, z))
+      const distanceOff = offRoad(x, z)
+      const rising = smoothstep(distanceOff, valley.from, valley.to)
+      const crags = smoothstep(distanceOff, 12, 35)
+        * (2.8 * noise(x / 8, z / 11) + 1.8 * noise(x / 4.5 + 100, z / 6))
+      const ground = landHeight(x, z) + rising * hills(x, z) + crags
       if (distance === Infinity) return ground
       const keep = smoothstep(clamp((distance - flat) / blend, 0, 1), 0, 1)
       return profile[index] * (1 - keep) + ground * keep
@@ -179,11 +184,12 @@ export function tileHeights(height, centre) {
  * itself, so that neighbouring squares meet without a seam of light; each vertex is coloured `colourAt(y)` for its
  * height `y`.
  */
-export function tileMesh({ data, width }, height, centre, middle, colourAt) {
+export function tileMesh({ data, width }, height, centre, middle, colourAt, material, coverAt = () => 0) {
   const { size, drawn } = tiles, segments = size / drawn
   const geometry = new THREE.PlaneGeometry(size, size, segments, segments).rotateX(-Math.PI / 2)
   const { position, normal } = geometry.attributes
   const colours = new Float32Array(position.count * 3)
+  const cover = new Float32Array(position.count)
   const at = (column, row) => column < 0 || row < 0 || column >= width || row >= width
     ? height(centre.x - size / 2 + column, centre.z - size / 2 + row) : data[row * width + column]
   const slope = new THREE.Vector3(), colour = new THREE.Color()
@@ -192,10 +198,12 @@ export function tileMesh({ data, width }, height, centre, middle, colourAt) {
     position.setY(i, at(column, row) - middle)
     slope.set(at(column - 1, row) - at(column + 1, row), 2, at(column, row - 1) - at(column, row + 1)).normalize()
     normal.setXYZ(i, slope.x, slope.y, slope.z)
+    cover[i] = coverAt(centre.x + position.getX(i), centre.z + position.getZ(i), slope.y)
     colourAt(at(column, row), colour).toArray(colours, i * 3)
   }
   geometry.setAttribute('color', new THREE.BufferAttribute(colours, 3))
-  const mesh = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ vertexColors: true }))
+  geometry.setAttribute('grassCover', new THREE.BufferAttribute(cover, 1))
+  const mesh = new THREE.Mesh(geometry, material ?? new THREE.MeshLambertMaterial({ vertexColors: true }))
   mesh.position.set(centre.x, middle, centre.z)
   mesh.receiveShadow = true
   return mesh

@@ -57,6 +57,7 @@ async function mission(t) {
     aimedAircraftBody: null,
     exitOpen: false,
     exitMarker: { visible: false },
+    escapeWays: rajlovac.escapeWays([]),
     trucks: [],
     heightAt: () => 0,
     truckMesh: () => new Group(),
@@ -558,4 +559,54 @@ test('the bunker garrison waits under the roof and runs out by a way no wall sta
         `nothing stands between ${from.x}, ${from.z} and ${to.x}, ${to.z}`)
   }
   assert.ok(!hit(way.at(-1), { x: 0, y: 1, z: 0 }), 'the way ends out in the open')
+})
+
+test('the arrows to the exit lead round the bunkers, not through their walls', async t => {
+  const { readFile } = await import('node:fs/promises')
+  const realFetch = globalThis.fetch
+  t.mock.method(globalThis, 'fetch', async(request, ...rest) => {
+    const url = new URL(request.url ?? String(request), location.href)
+    if (url.hostname !== location.hostname) return realFetch(request, ...rest)
+    return new Response(await readFile(decodeURIComponent(url.pathname.slice(1))))
+  })
+  t.mock.method(TextureLoader.prototype, 'loadAsync', async() => new Texture())
+  const { loadModel } = await import('/core3d/loaders.js')
+  const { default: RajlovacScene, bunkerPosts, escapeWays, exit: way } = await import('/scenes/rajlovac/Main.js')
+  const model = await loadModel({ file: 'building/bunker.fbx', size: 3, texture: 'terrain/concrete.jpg' })
+  const bunkers = bunkerPosts.map(({ x, z }, i) => {
+    const bunker = i ? model.clone(true) : model
+    bunker.position.set(x, 0, z)
+    bunker.rotation.y = -Math.PI / 2
+    bunker.updateMatrixWorld(true)
+    return bunker
+  })
+  const game = Object.assign(Object.create(RajlovacScene.prototype), {
+    escapeWays: escapeWays(bunkers), heightAt: () => 0, markerMaterial: new MeshBasicMaterial(),
+  })
+  const raycaster = new Raycaster()
+  const blocked = (from, to) => [.5, 1.2].some(y => {
+    raycaster.set(new Vector3(from.x, y, from.z), new Vector3(to.x - from.x, 0, to.z - from.z).normalize())
+    raycaster.far = Math.hypot(to.x - from.x, to.z - from.z)
+    return raycaster.intersectObjects(bunkers, true).length > 0
+  })
+  // on every side of both bunkers, the first the one where the straight way hit the southern bunker's wall
+  const starts = bunkerPosts.flatMap(({ x, z }) => [[4, -8], [8, 0], [0, -8], [0, 8], [-8, 0]].map(([dx, dz]) => ({ x: x + dx, z: z + dz })))
+  assert.ok(blocked(starts[0], way), 'the straight way from the first start runs into the bunker')
+  for (const from of starts) {
+    const route = game.escapeRoute(from)
+    for (let i = 1; i < route.length; i++)
+      assert.ok(!blocked(route[i - 1], route[i]), `from ${from.x}, ${from.z} the leg to ${route[i].x.toFixed(1)}, ${route[i].z.toFixed(1)} is clear`)
+    const arrows = game.escapeArrows(from)
+    assert.ok(arrows.length > 0)
+    for (const arrow of arrows) {
+      const leg = route.slice(1).findIndex((to, i) => {
+        const start = route[i], dx = to.x - start.x, dz = to.z - start.z, length = Math.hypot(dx, dz)
+        const share = ((arrow.position.x - start.x) * dx + (arrow.position.z - start.z) * dz) / length ** 2
+        const off = Math.hypot(start.x + dx * share - arrow.position.x, start.z + dz * share - arrow.position.z)
+        return share >= 0 && share <= 1 && off < 1e-6 && Math.abs(arrow.rotation.y - Math.atan2(-dz, dx)) < 1e-6
+      })
+      assert.ok(leg >= 0, 'each arrow lies on the route and points along its leg')
+    }
+  }
+  assert.deepEqual(game.escapeRoute({ x: -150, z: 85 }), [{ x: -150, z: 85 }, way], 'in the open the way runs straight')
 })

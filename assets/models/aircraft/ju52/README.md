@@ -4,6 +4,8 @@
 
 Sve četiri teksture su ugrađene u GLB; fajl je 181 KB (od 239 KB): slike unutrašnjosti kabine i senki (`detail1`, `detail2`) su na 256 px, a slika spoljašnjosti i oznaka na 512 px.
 
+Model podrazumevano nosi osnovne slike (vlasnik); pixel art je u [pixel-art/model.glb](pixel-art/model.glb), a katalog nudi oba izgleda. Oba pravi [pixel-models.py](../../../../scripts/pixel-models.py) iz [art-source/model.glb](art-source/model.glb).
+
 Model ima 9.061 trougao, 5 materijala i 12 primitiva za iscrtavanje; prozirni delovi i tri propelera su odvojeni.
 
 [Telo transporta](../../../../core/gameplay/bodies/aircraft/Transport.js) ima samo `idle` (mirovanje), `move` (let) i `dead` (pad i zaustavljanje na tlu). Pogodak dodaje dim; obaranje ne dozvoljava ponovni let. Katalog prikazuje samo avion: desant i stvaranje padobranaca pripadaju nivou.

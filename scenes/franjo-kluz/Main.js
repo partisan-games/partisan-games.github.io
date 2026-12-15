@@ -150,7 +150,7 @@ export default class FranjoKluzScene extends Scene2D {
       x: toMeters(start.x), y: toMeters(this.groundLevel - start.y), onGround: Boolean(departure),
       clock: this.session.clock, groundAt: x => this.groundAt(x), bounds: this.bounds, canFire: () => this.running,
       targets: this.targets, fighters: this.fighters, solids: this.solids, onBombImpact: point => this.destroyAround(point),
-      view: this.screenView, sink: potezSink,
+      view: this.screenView, sink: potezSink, ammo: this.mission.ammo, bombs: this.mission.bombs,
     })
     this.playerView = new PotezSprite(this.player, { src: this.mission.disguised ? markings.ndh : markings.partisan,
       ...this.views })

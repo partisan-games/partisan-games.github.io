@@ -1,0 +1,82 @@
+[
+  {
+    "image": 8,
+    "material": "VM_Stuka_top",
+    "rect": [
+      0,
+      0,
+      512,
+      512
+    ]
+  },
+  {
+    "image": 7,
+    "material": "VM_Stuka_bottom",
+    "rect": [
+      512,
+      0,
+      512,
+      512
+    ]
+  },
+  {
+    "image": 2,
+    "material": "VM_Stuka_left",
+    "rect": [
+      0,
+      512,
+      512,
+      256
+    ]
+  },
+  {
+    "image": 0,
+    "material": "VM_Stuka_nosetip",
+    "rect": [
+      0,
+      768,
+      128,
+      128
+    ]
+  },
+  {
+    "image": 4,
+    "material": "VM_Stuka_plates",
+    "rect": [
+      128,
+      768,
+      128,
+      128
+    ]
+  },
+  {
+    "image": 5,
+    "material": "VM_Stuka_wheelcover",
+    "rect": [
+      256,
+      768,
+      128,
+      128
+    ]
+  },
+  {
+    "image": 6,
+    "material": "VT_Stuka_wheel",
+    "rect": [
+      384,
+      768,
+      128,
+      128
+    ]
+  },
+  {
+    "image": 3,
+    "material": "VM_Stuka_bomb",
+    "rect": [
+      512,
+      512,
+      256,
+      256
+    ]
+  }
+]

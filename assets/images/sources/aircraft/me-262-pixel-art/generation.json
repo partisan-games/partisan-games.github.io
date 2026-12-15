@@ -1,0 +1,28 @@
+{
+  "tool": "image_gen.imagegen",
+  "promptFile": "prompt.txt",
+  "promptSha256": "2e6f8691ba2eb1abed9d4d3db9f8d4679c6206d87e4fd28db6f17774e0bdbbca",
+  "referencedImages": [
+    {
+      "file": "uv-guide.png",
+      "sha256": "7154b3fdadb78a51e0c7753e48f0f890280070adc44cc8cd169ece1a15403c88",
+      "role": "clean numeric UV registration guide; not old painted art"
+    },
+    {
+      "file": "docs/references/ww2-yu/me-262/eduard-4420-scheme-a.png",
+      "sha256": "b08a9ae096cbf4c3776dacdf8d3670452a4dbb3d94e836f5ac00596270031a9e",
+      "role": "historical palette and broad pattern reference only; no identity copied"
+    }
+  ],
+  "output": {
+    "file": "generated.png",
+    "sha256": "88fa588c16d0ea14089b6720c81dbae58f9bc97cb1d98394cba2d98007e3c796",
+    "size": [
+      1254,
+      1254
+    ]
+  },
+  "transparent_background": false,
+  "date": "2026-12-15",
+  "browserOrModelRenderChecked": false
+}

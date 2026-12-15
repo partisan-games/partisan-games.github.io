@@ -38,6 +38,9 @@ let nextBattlefield = 0
  * German tanks do not win on its quickness alone (TZ-01).
  */
 const computerFireWait = 2.55
+/** How many times its usual health a tank has here, so a duel lasts a few more hits (owner). */
+export const duelToughness = 2
+const dueling = performance => ({ ...performance, health: performance.health * duelToughness })
 
 export default class TenkiciScene extends Scene2D {
   constructor() {
@@ -75,9 +78,9 @@ export default class TenkiciScene extends Scene2D {
     const breakdown = { drive: 0, gun: 0 }
     const enemy = opponents[this.battlefield]
     const leftRadius = tankKinds.partisan.size.length / 2, rightRadius = enemy.kind.size.length / 2
-    this.tenk = new Tank({ kind: tankKinds.partisan, performance: modelPerformance.partisanTank, x: randomInRange(leftRadius, fieldLength * .3), clock,
+    this.tenk = new Tank({ kind: tankKinds.partisan, performance: dueling(modelPerformance.partisanTank), x: randomInRange(leftRadius, fieldLength * .3), clock,
       bounds: { min: leftRadius, max: half - leftRadius }, breakdown })
-    this.tenk2 = new Tank({ kind: enemy.kind, rearAim: enemy.rearAim, performance: modelPerformance[enemy.id], x: randomInRange(fieldLength * .7, fieldLength - rightRadius),
+    this.tenk2 = new Tank({ kind: enemy.kind, rearAim: enemy.rearAim, performance: dueling(modelPerformance[enemy.id]), x: randomInRange(fieldLength * .7, fieldLength - rightRadius),
       yaw: Math.PI, clock, bounds: { min: half + rightRadius, max: fieldLength - rightRadius }, breakdown })
     this.tenk.targets.push(this.tenk2)
     this.tenk2.targets.push(this.tenk)

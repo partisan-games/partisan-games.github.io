@@ -1,6 +1,16 @@
 # Battle for Krupanj
 
-**Okvir:** bitka za Krupanj 1941; Žikica Jovanović Španac je bombaš koji napada bunker ([činjenice](#krupanj-julseptembar-1941)). Istorijski je predvodio bombaše protiv nemačkog garnizona u bolnici; bunker je umetnička zamena za tu zgradu, a mine su arkadna prepreka. Novi ambijent tek treba da prati istraživanje i [pouke uklapanja scene](../../docs/ART.md#uklapanje-scene).
+**Okvir:** bitka za Krupanj 1941; Žikica Jovanović Španac je bombaš koji napada bunker ([činjenice](#krupanj-julseptembar-1941)). Istorijski je predvodio bombaše protiv nemačkog garnizona u bolnici; bunker je umetnička zamena za tu zgradu, a mine su arkadna prepreka. Ambijent prati istraživanje i [pouke uklapanja scene](../../docs/ART.md#uklapanje-scene).
+
+## Izgled i prikaz
+
+- [Scenografija](Scenery.js) prikazuje mokru travnatu čistinu, ugažen prilaz, lokve i sitnu kišu. Listopadne krošnje i široko senčenje rubova daju naznaku šumovitih strana doline u postojećoj projekciji odozgo. U dodatnom prostoru ispod minskog polja uži, krivudav tok ostavlja vidljivu zemlju na obe obale. To je sažeta umetnička interpretacija prilaza uz Likodru, bez potvrđene geometrije položaja iz 1941. Bunker, mine i njihov raspored ostaju postojeća arkadna scena.
+- Koriste se postojeće slike `textures/terrain/dirt.jpg`, `textures/terrain/meadow.jpg`, `nature/drvece-odozgo/drvo-07.png`, `nature/drvece-odozgo/drvo-06.png` i `nature/zbun.png`. Trava čini osnovu čistine, sa nepravilnim površinama mokre zemlje i ugaženim prilazom. Prilaz nije oznaka bezbedne putanje kroz mine. Rastinje i lokve ostavljaju čist prostor oko mina, početnog položaja igrača i bunkera; krošnje ostaju van vode. Tamnija gornja ivica odvaja beli tajmer od tla.
+- Paleta zadržava prirodnu tamnosmeđu zemlju i zelenu travu, bez sivog preliva; noćni utisak daje niža svetlina. Voda je tamna plava. Ovo je likovno tumačenje opisane kišne noći; izvori ne potvrđuju tačne boje prizora.
+- Meci mitraljeza koriste [svetao trag sa tamnim rubom](roundArt.js), vidljiv preko mokrog tla i na umanjenom prikazu celog polja. Menja se samo njihov crtež; brzina, domet, sudari, šteta i ritam rafala ostaju isti.
+- Mine koriste [tehnički obrađeni izvorni crtež](../../assets/images/sources/items/krupanj-mine/source.json): slika je spljoštena po visini i prigušena, bez novog precrtavanja ili tvrdnje o istorijskom tipu mine. Okvir ostaje 67 × 50 px, faktor .75 i zona aktiviranja 50,25 × 37,5 piksela scene. Isti resurs je u katalogu među predmetima. Odbijeni pokušaj generisanja zabeležen je zasebno uz izvor; igri je povezana vlasnikova izričito odobrena tehnička obrada.
+- Nepokretni ambijent se priprema u jednom keširanom platnu, ponovo samo kada se promeni veličina prikaza. Po kadru se crta jedna gotova slika i jedna putanja sitne kiše; biljke i površine tla ne slažu se iznova. Scenografija koristi sopstveni izvor slučajnosti, pa ne menja slučajni raspored ili borbu.
+- U ciljanoj proveri računara i dodirnog prikaza učitani su svi resursi bez grešaka; isti kontrolisani početak zadržao je raspored aktera. Provereni su kretanje i bačena bomba do eksplozije, a uništenje bunkera pozvano je zasebno radi pregleda postojećeg završnog prikaza. To nije prolazak cele partije. Keš je ostao jedan tokom ponovljenog crtanja i radnje; dodata regresiona provera nije pokrenuta.
 
 <a id="krupanj-julseptembar-1941"></a>
 

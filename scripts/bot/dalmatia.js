@@ -1,5 +1,5 @@
 /**
- * The Drive to Split played by the difficulty bot (`scripts/bot.js`): the scene's own init and update run on a game
+ * Race through Dalmatia played by the difficulty bot (`scripts/bot.js`): the scene's own init and update run on a game
  * clock of 30 frames a second, and a tactic drives the armoured car along the road in place of the arrows.
  */
 import * as THREE from 'three'

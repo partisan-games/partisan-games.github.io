@@ -492,6 +492,28 @@
     "armamentSource": "https://en.wikipedia.org/wiki/Focke-Wulf_Fw_189_Uhu",
     "note": "Snaga je dva motora Argus As 410 po 465 KS. Broj metaka nije nađen, pa je uzeto 500 kao kod drugih MG 17."
   },
+  "ms-406": {
+    "size": {
+      "length": 8.17,
+      "height": 3.25,
+      "width": 10.61
+    },
+    "sizeSource": "https://en.wikipedia.org/wiki/Morane-Saulnier_M.S.406",
+    "name": "Morane-Saulnier M.S.406",
+    "description": "Francuski lovac; NDH je 1943. dobila oko 48 iz francuskih zaliha, a partizani su 1944. zaplenili tri u Zalužanima.",
+    "group": "aircraft",
+    "unladenMassKg": 1895,
+    "speedKmh": 490,
+    "powerHp": 860,
+    "armament": "1 × 20 mm Hispano-Suiza HS.404 kroz glavčinu elise, 2 × 7,5 mm MAC 1934 u krilima",
+    "crew": "1",
+    "source": "https://en.wikipedia.org/wiki/Morane-Saulnier_M.S.406",
+    "forwardGuns": [
+      { "gun": "hispano", "count": 1, "place": "kroz glavčinu elise", "rounds": 60 },
+      { "gun": "browning303", "count": 2, "place": "u krilima; igra MAC 1934 od 7,5 mm crta kao mitraljez od 7,7 mm", "rounds": 300 }
+    ],
+    "armamentSource": "https://en.wikipedia.org/wiki/Morane-Saulnier_M.S.406"
+  },
   "potez-630": {
     "size": {
       "length": 11.07,
@@ -522,7 +544,7 @@
   },
   "potez": {
     "name": "Potez 25",
-    "description": "Francuski izviđački dvokrilac; NDH ga je slala protiv partizana, a Franjo Kluz je njime 1942. preleteo partizanima.",
+    "description": "Francuski izviđački dvokrilac; NDH ga je slala protiv partizana, a Franjo Kluz je njime 1942. preleteo partizanima. Model je jugoslovenski, po licenci Ikarusa.",
     "group": "aircraft",
     "unladenMassKg": 1370,
     "speedKmh": 230,
@@ -530,7 +552,6 @@
     "armament": "2 × 7,7 mm napred, 1 × 7,7 mm nazad; 200 kg bombi",
     "crew": "2",
     "source": "https://en.wikipedia.org/wiki/Potez_25",
-    "variant": "jugoslovenski, licenca Ikarus",
     "forwardGuns": [
       {
         "gun": "vickers",
@@ -718,7 +739,7 @@
     "warThunder": {
       "durability": 2028
     },
-    "variant": "Mk Vc, 352. (jugoslovenska) eskadrila",
+    "variant": "Mk Vc",
     "forwardGuns": [
       {
         "gun": "hispano",
@@ -1121,7 +1142,7 @@
   },
   "b-25": {
     "name": "North American B-25J Mitchell",
-    "description": "Američki srednji bombarder; saveznici su njime 1944. gađali nemačke ciljeve u Jugoslaviji.",
+    "description": "Američki srednji bombarder; saveznici su njime 1944. gađali nemačke ciljeve u Jugoslaviji. Model ima stakleni nos.",
     "group": "aircraft",
     "massKg": 8836,
     "speedKmh": 438,
@@ -1132,7 +1153,7 @@
     "structure": "aircraft",
     "basis": "B-25J, empty weight",
     "source": "https://en.wikipedia.org/wiki/North_American_B-25_Mitchell",
-    "variant": "J sa staklenim nosom",
+    "variant": "J",
     "forwardGuns": [
       {
         "gun": "m2Browning",
@@ -1216,7 +1237,6 @@
     "description": "Sovjetski lovac; dalekometni Yak-9DD iz Barija pratio je sovjetske transporte u podršci partizanima u Jugoslaviji od avgusta do novembra 1944.",
     "group": "aircraft",
     "source": "https://www.rafmuseum.org.uk/documents/Research/RAF-Historical-Society-Journals/Journal_46_Seminar_N_Med_Ops_in_WW_II_Italy_Balkans_Greece.pdf#page=68",
-    "variant": "osnovni",
     "forwardGuns": [
       {
         "gun": "shvak",
@@ -2569,24 +2589,6 @@
     "source": "https://en.wikipedia.org/wiki/SU-122",
     "note": "Wikipedija daje samo oklop od 45 mm na čelu; bočni je procenjen istim."
   },
-  "t-26": {
-    "name": "T-26",
-    "description": "Sovjetski laki tenk; nije bio u Jugoslaviji, nego u Španiji, na Dalekom istoku i na sovjetskom frontu.",
-    "group": "tank",
-    "massKg": 9600,
-    "speedKmh": 31.1,
-    "terrainSpeedKmh": 16,
-    "powerHp": 90,
-    "armorMm": [
-      15,
-      15
-    ],
-    "armament": "45 mm 20K, 7,62 mm DT",
-    "crew": "3",
-    "structure": "tank",
-    "basis": "model 1933",
-    "source": "https://en.wikipedia.org/wiki/T-26"
-  },
   "wespe": {
     "name": "Wespe",
     "description": "Nemačka samohodna haubica; nije bila u Jugoslaviji, nego na Istočnom frontu, u Rumuniji i Normandiji.",
@@ -2640,58 +2642,6 @@
     "basis": "inačica sa Flak 18; brzine osnovnog Sd.Kfz. 8",
     "source": "https://en.wikipedia.org/wiki/Sd.Kfz._8",
     "note": "Oklop od 14,5 mm je samo na motoru."
-  },
-  "t-28": {
-    "name": "T-28",
-    "description": "Sovjetski srednji tenk sa tri kupole; nije bio u Jugoslaviji, nego u Poljskoj 1939, Zimskom ratu i na sovjetskom frontu.",
-    "group": "tank",
-    "massKg": 28000,
-    "speedKmh": 43.5,
-    "powerHp": 500,
-    "armorMm": [
-      30,
-      20
-    ],
-    "armament": "76,2 mm KT-28, 4–5 × 7,62 mm DT",
-    "crew": "6",
-    "structure": "tank",
-    "basis": "osnovna inačica, pre dodatnog oklopa",
-    "source": "https://en.wikipedia.org/wiki/T-28_(medium_tank)",
-    "note": "Wikipedija daje oklop 20–40 mm i protivrečne vrednosti za dodatni oklop; ovde su čelo 30 mm i bok 20 mm, procenjeno."
-  },
-  "t-40": {
-    "name": "T-40",
-    "description": "Sovjetski laki amfibijski izviđački tenk; nije bio u Jugoslaviji, nego u odbrani Moskve 1941.",
-    "group": "tank",
-    "massKg": 5900,
-    "speedKmh": 45,
-    "powerHp": 85,
-    "armorMm": [
-      13,
-      10
-    ],
-    "armament": "12,7 mm DShK, 7,62 mm DT",
-    "crew": "2",
-    "structure": "armored",
-    "source": "https://en.wikipedia.org/wiki/T-40",
-    "note": "Wikipedija daje oklop samo kao raspon 4–13 mm; bočni je procenjen."
-  },
-  "t-60": {
-    "name": "T-60",
-    "description": "Sovjetski laki izviđački tenk; nije bio u Jugoslaviji, nego u odbrani Moskve i na sovjetskom frontu.",
-    "group": "tank",
-    "massKg": 5800,
-    "speedKmh": 44,
-    "powerHp": 70,
-    "armorMm": [
-      20,
-      15
-    ],
-    "armament": "20 mm TNSh, 7,62 mm DT",
-    "crew": "2",
-    "structure": "armored",
-    "source": "https://en.wikipedia.org/wiki/T-60_tank",
-    "note": "Wikipedija daje oklop samo kao raspon 7–20 mm; bočni je procenjen."
   },
   "t-70": {
     "name": "T-70",
@@ -2747,23 +2697,111 @@
     "note": "Pogon su dva mlazna motora Jumo 004B-1, svaki 8,8 kN potiska, pa snaga u konjskim snagama nije data. Bombe iz infoboksa Vikipedije, [Messerschmitt Me 262](https://en.wikipedia.org/wiki/Messerschmitt_Me_262).",
     "bombLoad": "2 × 250 kg"
   },
-  "i-16": {
-    "size": {
-      "length": 6.13,
-      "height": 3.25,
-      "width": 9
-    },
-    "sizeSource": "https://en.wikipedia.org/wiki/Polikarpov_I-16",
-    "name": "Polikarpov I-16 tip 24",
-    "description": "Sovjetski lovac; nije bio u Jugoslaviji, nego u Španiji i na sovjetskom frontu.",
+  "yak-3": {
+    "name": "Yakovlev Yak-3",
+    "description": "Sovjetski lovac; leteo nad Jugoslavijom u Vitrukovoj grupi 1944–1945, a krajem rata ga je dobilo i partizansko vazduhoplovstvo.",
     "group": "aircraft",
-    "unladenMassKg": 1490,
-    "speedKmh": 489,
-    "powerHp": 900,
-    "armament": "4 × 7,62 mm ShKAS; do 500 kg bombi",
+    "unladenMassKg": 2105,
+    "speedKmh": 646,
+    "powerHp": 1290,
+    "armament": "1 × 20 mm ŠVAK kroz glavčinu elise, 2 × 12,7 mm UBS iznad motora",
     "crew": "1",
-    "source": "https://en.wikipedia.org/wiki/Polikarpov_I-16",
-    "variant": "tip 24",
-    "note": "Wikipedija za motor M-63 navodi 1.100 KS u tablici i 900 KS u tekstu za tip 24; uzeto 900."
+    "source": "https://en.wikipedia.org/wiki/Yakovlev_Yak-3"
+  },
+  "yak-7": {
+    "name": "Yakovlev Yak-7",
+    "description": "Sovjetski lovac, nastao od školskog Jak-7; leteo u Vitrukovoj grupi 1944–1945, a jedan školski je imala 236. lovačka divizija.",
+    "group": "aircraft",
+    "unladenMassKg": 2450,
+    "speedKmh": 571,
+    "powerHp": 1050,
+    "armament": "1 × 20 mm ŠVAK kroz glavčinu elise, 2 × 7,62 mm ŠKAS iznad motora",
+    "crew": "1",
+    "source": "https://en.wikipedia.org/wiki/Yakovlev_Yak-7"
+  },
+  "p-40": {
+    "size": {
+      "length": 9.665,
+      "height": 3.25,
+      "width": 11.367
+    },
+    "sizeSource": "https://en.wikipedia.org/wiki/Curtiss_P-40_Warhawk",
+    "name": "Curtiss P-40 Warhawk",
+    "description": "Američki lovac-bombarder; jedan je oboren kod Čapljine 13. 11. 1943.",
+    "group": "aircraft",
+    "unladenMassKg": 2686,
+    "speedKmh": 581,
+    "powerHp": 1240,
+    "armament": "6 × 12,7 mm M2 Browning u krilima",
+    "crew": "1",
+    "source": "https://en.wikipedia.org/wiki/Curtiss_P-40_Warhawk"
+  },
+  "po-2": {
+    "size": {
+      "length": 8.17,
+      "height": 3.1,
+      "width": 11.4
+    },
+    "sizeSource": "https://en.wikipedia.org/wiki/Polikarpov_Po-2",
+    "name": "Polikarpov Po-2 (U-2)",
+    "description": "Sovjetski školski dvokrilac; partizani su ga koristili za vezu sa Visa od 1944, a Sovjeti za noćno bombardovanje.",
+    "group": "aircraft",
+    "unladenMassKg": 770,
+    "speedKmh": 152,
+    "powerHp": 125,
+    "armament": "1 × 7,62 mm ŠKAS pozadi, do 250 kg bombi",
+    "crew": "2",
+    "source": "https://en.wikipedia.org/wiki/Polikarpov_Po-2"
+  },
+  "lysander": {
+    "size": {
+      "length": 9.3,
+      "height": 4.42,
+      "width": 15.24
+    },
+    "sizeSource": "https://en.wikipedia.org/wiki/Westland_Lysander",
+    "name": "Westland Lysander",
+    "description": "Britanski avion za vezu, koji sleće na kratke livade; od 1944. leteo za partizane, i do Podića kod Glamoča.",
+    "group": "aircraft",
+    "unladenMassKg": 1980,
+    "speedKmh": 341,
+    "powerHp": 870,
+    "armament": "2 × 7,7 mm Browning u oklopima točkova, 2 × 7,7 mm pozadi, do 227 kg bombi",
+    "crew": "2",
+    "source": "https://en.wikipedia.org/wiki/Westland_Lysander"
+  },
+  "beaufighter": {
+    "size": {
+      "length": 12.6,
+      "height": 4.83,
+      "width": 17.63
+    },
+    "sizeSource": "https://en.wikipedia.org/wiki/Bristol_Beaufighter",
+    "name": "Bristol Beaufighter",
+    "description": "Britanski dvomotorni teški lovac sa raketama; 39. eskadrila Balkanskog vazduhoplovstva napadala je iz Italije ciljeve u Jugoslaviji 1944–1945.",
+    "group": "aircraft",
+    "unladenMassKg": 7072,
+    "speedKmh": 510,
+    "powerHp": 3200,
+    "armament": "4 × 20 mm Hispano u nosu, 1 × 7,7 mm Vickers K pozadi, 8 raketa RP-3",
+    "crew": "2",
+    "source": "https://en.wikipedia.org/wiki/Bristol_Beaufighter"
+  },
+  "ar-196": {
+    "size": {
+      "length": 11.0,
+      "height": 4.45,
+      "width": 12.4
+    },
+    "sizeSource": "https://en.wikipedia.org/wiki/Arado_Ar_196",
+    "name": "Arado Ar 196",
+    "description": "Nemački izviđački hidroavion na plovcima; leteo nad severnim Jadranom 1943.",
+    "group": "aircraft",
+    "unladenMassKg": 2990,
+    "speedKmh": 332,
+    "powerHp": 1050,
+    "armament": "2 × 20 mm MG FF u krilima, 1 × 7,92 mm MG 17 u motoru, 1–2 × 7,92 mm MG 15 pozadi, 2 bombe od 50 kg",
+    "crew": "2",
+    "source": "https://en.wikipedia.org/wiki/Arado_Ar_196"
   }
 }

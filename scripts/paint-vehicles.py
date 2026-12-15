@@ -50,8 +50,6 @@ DUNKELGELB = [.71, .62, .43]
 # US Olive Drab, in which the Stuarts of the Partisan 1st Tank Brigade came from the British in 1944 (tanks-encyclopedia.com)
 # and the upper surfaces of American bombers until 1944; the shade model makers paint it, an approximation
 OLIVE_DRAB = [.30, .31, .20]
-# the bare aluminium of USAAF fighters from 1944, as the P-51D over Yugoslavia, matte grey for it, an approximation
-NATURAL_METAL = [.62, .63, .64]
 # Neutral Gray 43, the lower surfaces of American bombers under Olive Drab (airandspace.si.edu, military aircraft
 # camouflage); the shade model makers paint it, an approximation
 NEUTRAL_GRAY = [.39, .40, .41]
@@ -376,9 +374,6 @@ def with_pictures(gltf, binary, changes):
     return rebuilt
 
 
-T_26 = 'assets/models/tank/t-26/model.glb'
-# the red star on the turret side, in pixels of the 512 px picture
-STAR = (slice(310, 340), slice(112, 144))
 WEIGHTS = np.array([.299, .587, .114])
 
 
@@ -405,20 +400,6 @@ def png(pixels):
     out = io.BytesIO()
     Image.fromarray(pixels.round().astype(np.uint8)).save(out, 'PNG', optimize=True)
     return out.getvalue()
-
-
-def t26_without_red():
-    """The T-26's picture with its red streaks 4BO of the same lightness, the star kept."""
-    gltf, binary = read_glb(open(T_26, 'rb').read())
-    pixels = picture(gltf, binary, 0)
-    # a fade into the green would leave pixels a little red, which another run would paint again
-    red = pixels[..., 0] - pixels[..., 1:].max(-1) > 30
-    red[STAR] = 0
-    if not red.any():
-        return
-    green = np.array(GREEN_4BO) / (np.array(GREEN_4BO) @ WEIGHTS) * (pixels @ WEIGHTS)[..., None]
-    redrawn = encoded(gltf, 0, np.where(red[..., None], np.clip(green, 0, 255), pixels))
-    write_glb(T_26, gltf, with_pictures(gltf, binary, {gltf['images'][0]['bufferView']: lambda _: redrawn}))
 
 
 T_34_LOWPOLY = 'assets/models/tank/t-34-lowpoly/model.glb'
@@ -645,9 +626,6 @@ GLB_COLOURS = {
     'assets/models/vehicle/truck/opel-maultier/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'tyre': RUBBER},
     'assets/models/vehicle/truck/polski-fiat-621/model.glb': {'paint': from_afar(GREY), 'tyre': RUBBER},
     'assets/models/tank/su-100/model.glb': {'paint': from_afar(GREEN_4BO), 'gun': from_afar(GREEN_4BO), 'track': from_afar(GREEN_4BO)},
-    # the T-28 of the print kit (scripts/stl-to-glb.py), Soviet 4BO; what is left of its track after the belts (side plate,
-    # wheels) is in army colour, the belts steel
-    'assets/models/tank/t-28/model.glb': {'paint': from_afar(GREEN_4BO), 'track': from_afar(GREEN_4BO)},
     'assets/models/tank/l6-40/model.glb': {'paint': from_afar(ITALIAN_GREY_GREEN), 'track': TRACK, 'gun': from_afar(ITALIAN_GREY_GREEN)},
     'assets/models/tank/nimrod/model.glb': {'paint': from_afar(HUNGARIAN_GREEN), 'gun': from_afar(HUNGARIAN_GREEN), 'track': TRACK},
     'assets/models/tank/m7-priest/model.glb': {'paint': from_afar(OLIVE_DRAB), 'gun': from_afar(OLIVE_DRAB), 'track': TRACK},
@@ -725,10 +703,6 @@ GLB_COLOURS = {
     'assets/models/tank/panzer-iv/model.glb': {'paint': from_afar(GREY), 'track': TRACK, 'belt': TRACK},
     # the downloaded Luchs, its belts steel as its tracks
     'assets/models/tank/panzer-ii-luchs/model.glb': {'belt': TRACK},
-    # the Tiger I E (mid production) from a print STL, a lighter choice beside the FBX Tiger (owner), in Dunkelgrau with steel running gear
-    'assets/models/tank/tiger-i-e/model.glb': {'paint': from_afar(GREY), 'track': TRACK},
-    # the Panther A from a print STL, a lighter choice beside the FBX Panther (owner), the same way
-    'assets/models/tank/panther-a-2/model.glb': {'paint': from_afar(GREY), 'track': TRACK},
     # the Panzerjäger-Triebwagen 51 from a print STL, in Dunkelgrau with steel bogies
     'assets/models/vehicle/train/panzerjaeger-triebwagen-51/model.glb': {'paint': from_afar(GREY), 'steel': TRACK, 'shade': from_afar([.75 * c for c in GREY])},
     # the Soviet armoured wagon with guns, in 4BO with steel bogies
@@ -760,15 +734,30 @@ GLB_COLOURS = {
     # with RLM 70 propellers, the Fw 189 under a glazed nacelle
     'assets/models/aircraft/henschel-hs-123/model.glb': {'paint': from_afar(RLM_71), 'under': from_afar(RLM_65),
                                                          'propeller': RLM_70},
+    # the second Hs 123 keeps its painted wings; the parts its source left without a picture's coordinates take paint
+    'assets/models/aircraft/henschel-hs-123-2/model.glb': {'paint': from_afar(RLM_71), 'under': from_afar(RLM_65),
+                                                           'propeller': RLM_70},
     'assets/models/aircraft/focke-wulf-fw-189/model.glb': {'paint': from_afar(RLM_71), 'under': from_afar(RLM_65),
                                                            'propeller': RLM_70, 'glass': GLASS},
-    # the P-51D bare aluminium all over, its canopy glazed
-    'assets/models/aircraft/north-american-p-51d-print/model.glb': {'paint': from_afar(NATURAL_METAL),
-                                                                    'under': from_afar(NATURAL_METAL), 'glass': GLASS},
     # the Potez 630 of the Royal Yugoslav air force in the Potez 25's green over French blue-grey, an approximation:
     # its paint is not known
     'assets/models/aircraft/potez-630/model.glb': {'paint': from_afar(POTEZ_25_GREEN), 'under': from_afar(FRENCH_UNDER),
                                                    'propeller': BLACK, 'glass': GLASS},
+    # the Fw 190 A-4 from a print STL: RLM 71 over RLM 65, glass apart
+    'assets/models/aircraft/focke-wulf-fw-190-a-4/model.glb': {'paint': from_afar(RLM_71),
+                                                               'under': from_afar(RLM_65), 'glass': GLASS},
+    # the Ju 87 A from a print STL, standing in for the Ju 87 B: RLM 71 over RLM 65, glass apart
+    'assets/models/aircraft/junkers-ju-87-a/model.glb': {'paint': from_afar(RLM_71), 'under': from_afar(RLM_65),
+                                                         'glass': GLASS},
+    # the M.S.406 the NDH got from French stocks in 1943, in the same French green over blue-grey, an approximation: no
+    # source gives its paint in NDH service
+    'assets/models/aircraft/morane-saulnier-ms-406/model.glb': {'paint': from_afar(POTEZ_25_GREEN),
+                                                                'under': from_afar(FRENCH_UNDER), 'propeller': BLACK,
+                                                                'glass': GLASS},
+    # the Breguet 14 standing in for the Breguet 19 of the Kingdom and the NDH, in the Potez 25's green over French
+    # blue-grey, an approximation: no source gives its paint
+    'assets/models/aircraft/breguet-14/model.glb': {'paint': from_afar(POTEZ_25_GREEN), 'under': from_afar(FRENCH_UNDER),
+                                                    'propeller': BLACK},
     # the Potez 25 from a print STL, olive green with rubber tyres, black guns and propeller, yellow wing tips
     'assets/models/aircraft/potez-25/model.glb': {'paint': from_afar(POTEZ_25_GREEN), 'tyre': RUBBER,
                                                   'gun': BLACK, 'propeller': BLACK,
@@ -794,8 +783,6 @@ GLB_COLOURS = {
     # stay black, and the cross on its turret white; its guns took the hull's material in the model itself
     'assets/models/tank/panzer-ii-lowpoly/model.glb': {'Material.001': from_afar(GREY), 'Material.002': from_afar(GREY),
                                                'Material.004': TRACK},
-    # the second lowpoly Tiger I, white in one material, in the Dunkelgrau of the first Tigers
-    'assets/models/tank/tiger-i-lowpoly-2/model.glb': {'Scene_-_Root': from_afar(GREY)},
     # the B-17, its upper surfaces Olive Drab and its lower ones Neutral Gray, where the model has its green and its
     # light grey
     'assets/models/aircraft/boeing-b-17-flying-fortress/model.glb': {'Green_Medium': from_afar(OLIVE_DRAB),
@@ -864,8 +851,6 @@ BARE_COLOURS = {
                                                 ('mat_0-118e1e0.jpg', 'mat_4-e89e9e0.jpg', 'mat_5-14967860.jpg')},
     'assets/models/tank/panzer-iv-ausf-g/model.glb': {name: from_afar(GREY) for name in
                                                       ('mat_0-149666c0.jpg', 'mat_4-14949ae0.jpg', 'mat_11-14970aa0.jpg')},
-    'assets/models/tank/tiger-i-ausf-h/model.glb': {name: from_afar(GREY) for name in (
-        'mat_0-14441160.jpg', 'mat_1-144e3fa0.jpg', 'mat_2-144e46e0.jpg', 'mat_3-14c804e0.jpg', 'mat_5-170fea0.jpg')},
     # its tyres, cut from the wheels by radius from the rim's lip out, a copy of the wheels' material with its picture;
     # the hubs in the paint
     'assets/models/vehicle/armored-car/sdkfz-222/model.glb': {'tyre': RUBBER},
@@ -873,9 +858,6 @@ BARE_COLOURS = {
     'assets/models/vehicle/armored-car/sdkfz-231/model.glb': {'tyre': RUBBER},
     # Dunkelgrau, the colour German vehicles in Yugoslavia are shown in (owner), under its picture of plates
     'assets/models/vehicle/armored-car/sdkfz-233/model.glb': {'paint': from_afar(GREY)},
-    'assets/models/vehicle/armored-car/panzerwerfer-42/model.glb': {
-        **{name: from_afar(GREY) for name in ('wheell4basealfa.mtl', 'wheelr1all_wheels01.mtl.002', 'enumeratornumber1.mtl', 'enumeratornumber2.mtl', 'enumeratornumber3.mtl')},
-        'trackrtrack.mtl': TRACK},
     # the camouflaged armoured train, in Dunkelgrau without its picture, as a grey look of it (owner)
     **{f'assets/models/vehicle/train/{car}/model.glb': {'paint': from_afar(GREY)} for car in ('br57-armored', 'br57-armored-tender')},
     # the B-25 has only its pixel art (owner): bare, all its pictured parts the olive drab of its pixel-art wings (owner)
@@ -958,7 +940,6 @@ if __name__ == '__main__':
     fbx = [path for path, paint in ((KUBELWAGEN, paint_kubelwagen), (PANZER_III, paint_panzer_iii)) if paint()]
     lit_pictures()
     round_wheels()
-    t26_without_red()
     type159_museum_green()
     t34_lowpoly_palette()
     locomotives_black()

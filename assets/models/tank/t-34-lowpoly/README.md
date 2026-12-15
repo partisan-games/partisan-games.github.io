@@ -5,3 +5,5 @@
 Ima 921 trougao (T-34-85 1.515), materijal 1, slika 1; fajl 11 KB. U katalogu je stavka „T-34 lowpoly” iz [bazena](../../../../data/ww2Vehicles.json), a nije u nivoima. [Izvorna stranica](https://sketchfab.com/3d-models/t-34-low-poly-tank-fc128adffa18499f85205a6743d1e671).
 
 Gusenice ostaju originalne, bez [trake](../../../../docs/OBRADA-3D.md#delovi-koje-igra-okreće), jer traka ne prati ovu gusenicu (vlasnik: ne mora).
+
+Skrivene strane i naličja [model.glb](model.glb) skinuti su [glb-without-backfaces.py](../../../../scripts/glb-without-backfaces.py) i [glb-without-hidden.py](../../../../scripts/glb-without-hidden.py), sa 921 na 877 trouglova; delovi koji se pomeraju ostali su celi, a snimci iz osam uglova su isti.

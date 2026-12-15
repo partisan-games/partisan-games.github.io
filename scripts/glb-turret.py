@@ -60,26 +60,6 @@ TURRETS = {
         'gun': [{'x': (None, -5.8), 'z': (13.5, None)}],
         'ring': 14.2, 'trunnion': (-4.5, -.6, 16), 'elevation': (-16, 20),
     },
-    # the T-28 of the print kit, its front along -x: the main turret is every piece wholly above the hull's ring, its 76.2 mm
-    # KT-28 lays from -5 to +25 degrees (War Thunder wiki, T-28 1938; tank-afv.com); the turret turns about the axis of the
-    # hull's ring, which is not the middle of its skirt
-    'assets/models/tank/t-28/model.glb': {
-        'turret': [], 'turret pieces': [{'z': (32.5, None), 'x': (-46, 20), 'y': (-18, 18)}],
-        'gun': [{'x': (None, -28.4), 'y': (-4.5, 4.5), 'z': (35, None)}],
-        'ring': 33, 'axis': (-11.9, 0), 'trunnion': (-28.4, 0, 41.5), 'elevation': (-5, 25),
-    },
-    # the Panther A; its 7.5 cm KwK 42 lays from -8 to +18 degrees (Jentz, Germany's Panther Tank)
-    'assets/models/tank/panther-a-2/model.glb': {
-        'turret': [{'z': (21.6, None), 'y': (None, 25), 'x': (-11, 11)}],
-        'gun': [{'y': (None, -1.3)}],
-        'ring': 21.3, 'trunnion': (.1, -1, 23), 'elevation': (-8, 18),
-    },
-    # the Tiger E; its 8.8 cm KwK 36 lays from -8 to +15 degrees (Tiger I workshop manual of the Tank Museum, Bovington)
-    'assets/models/tank/tiger-i-e/model.glb': {
-        'turret': [{'z': (21.6, None), 'y': (None, 28), 'x': (-13.5, 14)}],
-        'gun': [{'y': (None, -5)}],
-        'ring': 21.3, 'trunnion': (0, -4, 22.7), 'elevation': (-8, 15),
-    },
     # the Panzer I; its twin MG 13 lay from -12 to +18 degrees (landmarkscout.com, Panzerkampfwagen I Ausf. A)
     'assets/models/tank/panzer-i/model.glb': {
         'turret': [{'z': (13.6, None)}],

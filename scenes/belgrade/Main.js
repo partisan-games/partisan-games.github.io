@@ -43,6 +43,11 @@ const tankArrival = 9
  * it, a T-34 drives across the other way and fells a few of the Germans in sight.
  */
 const relief = { arrival: 24 }
+/**
+ * The fight is evenly harder and slower than at first (owner): a shot fells a German two times in three, and what hits
+ * the player takes two thirds of its damage.
+ */
+const toughness = { fell: 2 / 3, harm: 2 / 3 }
 const supplies = { magazine: 24, roundsPerCrate: 12, molotovs: 3, reloadTime: 1.6 }
 /** How far, in metres at each German's own distance, a Molotov cocktail's fire fells the men round where it shatters. */
 const fireReach = 2
@@ -64,7 +69,10 @@ export default class OtpisaniScene extends Scene2D {
     this.player.shotSound = new Sound('pucanj.mp3', { profile: 'rifle', spatial: { getPosition: () => this.player.position } })
     this.player.sounds.push(this.player.shotSound)
     this.health = new Health()
-    this.defender = viewerTarget(this.health)
+    const viewer = viewerTarget(this.health)
+    this.defender = { get alive() {
+      return viewer.alive
+    }, takeHit: damage => viewer.takeHit(damage * toughness.harm) }
     this.audio = new Sound('otpisani.mp3', { stream: true, profile: 'music', loop: true })
     this.player.sounds.push(this.audio)
     this.fireSound = new Sound('fire-swoosh.mp3')
@@ -240,8 +248,9 @@ export default class OtpisaniScene extends Scene2D {
     const place = this.crossingFrom(this.germanDirection)
     if (!place) return
     const { vehicle } = this.stage
-    const tank = vehicle === 'tank' ? new CrossingTank({ ...place, onShot: damage => this.health.damage(damage) })
-      : new CrossingArmoredCar({ kind: vehicle, ...place, onShot: damage => this.health.damage(damage) })
+    const onShot = damage => this.health.damage(damage * toughness.harm)
+    const tank = vehicle === 'tank' ? new CrossingTank({ ...place, onShot })
+      : new CrossingArmoredCar({ kind: vehicle, ...place, onShot })
     this.tank = tank
     this.tankSpawned = true
     this.add(tank)
@@ -381,7 +390,7 @@ export default class OtpisaniScene extends Scene2D {
       const view = shown.view ?? shown
       const height = view.targetHeight ?? view.height
       if (body.alive && (shown.seen?.(x, y) ?? true) && Math.abs(x - view.x) < view.width / 2
-        && Math.abs(y - this.middleOf(shown)) < height / 2) this.fell(body)
+        && Math.abs(y - this.middleOf(shown)) < height / 2 && Math.random() < toughness.fell) this.fell(body)
     }
   }
 

@@ -2,7 +2,7 @@
 
 **Okvir:** noćni prepad Prve krajiške proleterske brigade na aerodrom Rajlovac kod Sarajeva, 10/11. avgusta 1943 ([činjenice](#rajlovac-1011-avgust-1943)). Igra sažima događaj u misiju igrača i tri saborca. Svaki akter je negde s razlogom (vlasnik):
 
-- **Četa** je prešla Bosnu i kreće zajedno iz kukuruza na obali; povlači se u kukuruz kod puta Kiseljak–Sarajevo na jugozapadu, gde čeka bataljon. Kad izgori poslednji avion, poruka i svetle strelice na tlu vode igrača do izlaza (vlasnik).
+- **Četa** je prešla Bosnu i kreće zajedno iz kukuruza na obali; povlači se u kukuruz kod puta Kiseljak–Sarajevo na jugozapadu, gde čeka bataljon. Kad izgori poslednji avion, poruka i svetle strelice na tlu vode igrača do izlaza (vlasnik), oko bunkera i drugih prepreka, a ne kroz njih.
 - **Avioni** stoje razmešteni protiv napada iz vazduha, po dva-tri, svaki okrenut drugačije, u zapadnom delu polja iza luka položaja od džakova, kao na [karti Geografskog instituta JNA](#rajlovac-1011-avgust-1943).
 - **Straža** stoji na šest položaja od džakova okrenuta ka reci, sa prolazom od kukuruza do najbližih aviona, da četa zapali prvi pre nego što je otkriju (vlasnik), odakle se napad očekuje, i drži mesto i posle uzbune; par stražara obilazi avione stalnom stazom.
 - **Posada** spava u dva hangara uz pistu. Na uzbunu po jedan čovek trči sa kanisterom do svakog stoga sena, poliva ga i pali, pa se vatra postepeno razgoreva; ubijen usput, stog ostaje taman. Ostali idu na partizane.

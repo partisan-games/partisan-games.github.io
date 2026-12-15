@@ -9,3 +9,5 @@ Pre sažimanja su izdvojene gume: četiri točka (prsten 3,2–5,1 oko osovina, 
 Jastuci i nasloni sedišta imaju zaseban mat materijal `seat-leather`, u prigušenoj smeđoj `#6e6048` iz sačuvane [palete Willysa MB](../../../../images/sources/vehicles/willys-seat-leather/palette.png), po vlasnikovom izboru. Metalna postolja, pod, pregrade i pokretni točkovi zadržavaju svoje materijale. [Priprema presvlaka](paint-seats.py) samo preraspoređuje postojeće trouglove, a [otisci i provera](seats.json) čuvaju rezultat. Boja je likovni uzor, bez istorijske tvrdnje o vrsti presvlake.
 
 Ima 18.794 trougla, materijala 3, bez slike; fajl oko 152 KB. Napred je −z. U [bazenu vozila](../../../../../data/ww2Vehicles.json) dobija pravu dužinu, 5,62 m, pa je visok 2,08 m.
+
+Skrivene strane i naličja [model.glb](model.glb) skinuti su [glb-without-backfaces.py](../../../../../scripts/glb-without-backfaces.py) i [glb-without-hidden.py](../../../../../scripts/glb-without-hidden.py), sa 18.794 na 17.769 trouglova; delovi koji se pomeraju ostali su celi, a snimci iz osam uglova su isti.

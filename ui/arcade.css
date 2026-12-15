@@ -130,7 +130,7 @@
   aspect-ratio: 16 / 10;
   object-fit: cover;
 }
-/* in the corner of its screen a game says whether it is drawn flat or in depth, and that two can play it */
+/* in the corner of its screen a game says its genre, and that two can play it */
 .arcade-tags {
   position: absolute;
   top: 6px;

@@ -1,0 +1,28 @@
+{
+  "tool": "image_gen.imagegen",
+  "promptFile": "prompt.txt",
+  "promptSha256": "1f22fdf2b442b6064cd863f2613d369b6f4cf9d3f815ccae4cef4d4ccfa8be0e",
+  "inputs": [
+    {
+      "file": "edit-target.png",
+      "sha256": "1cf3cf9c403f177f6a5dab34b2ff26ec6beae04bb1143dfc222befa3c7ae5d0c",
+      "role": "existing engine atlases; edit target"
+    },
+    {
+      "file": "docs/references/ww2-yu/beaufighter/hendon-collector-reference.webp",
+      "sha256": "42d835e85c3df993ed57e837bad499e92698b8fe99e4904eea0eed44e7c6a89b",
+      "role": "museum photograph, material appearance reference only"
+    }
+  ],
+  "output": {
+    "file": "generated.png",
+    "sha256": "43a5e9a32acf34684b7bab772e1f6a4b52e13103011721ac90f6a6cdf4f0f49b",
+    "size": [
+      1254,
+      1254
+    ]
+  },
+  "transparent_background": false,
+  "date": "2026-12-15",
+  "browserOrModelRenderChecked": false
+}

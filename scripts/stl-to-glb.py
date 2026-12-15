@@ -1,6 +1,9 @@
 """A print STL as a game GLB: welded, standing centred on the ground, simplified to TRIANGLES, smooth up to 30°.
 
-blender -b --factory-startup -P scripts/stl-to-glb.py -- model.stl model.glb TRIANGLES [UP] [ROTATION] [--part ...]
+blender -b --factory-startup -P scripts/stl-to-glb.py -- model.stl model.glb TRIANGLES [UP] [ROTATION] [--part ...] [--smooth DEG]
+
+`--smooth` raises the angle up to which the model is shaded smooth, for rounded bumps a simplified print keeps as a
+few steep faces, as the cowling of the Hs 123, which 30° shows as pyramids.
 
 A model printed in parts is given as `a.stl;b.stl@0,0,-664.5#steel`, each part moved by its offset in the STL's
 units before they are joined into one, and in its own material after `#` (`paint` without one); parts exported from
@@ -28,7 +31,8 @@ from mathutils.bvhtree import BVHTree
 
 argv = sys.argv[sys.argv.index('--') + 1:]
 options = [argv[i + 1] for i, word in enumerate(argv) if word == '--part']
-argv = [word for i, word in enumerate(argv) if word != '--part' and (i == 0 or argv[i - 1] != '--part')]
+smooth = float(argv[argv.index('--smooth') + 1]) if '--smooth' in argv else 30
+argv = [word for i, word in enumerate(argv) if word not in ('--part', '--smooth') and (i == 0 or argv[i - 1] not in ('--part', '--smooth'))]
 source, target, triangles = argv[0], argv[1], int(argv[2])
 up = argv[3] if len(argv) > 3 else 'Y'
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -198,7 +202,7 @@ for option in picks:
         if narrow and all(low[axis] <= middle[axis] <= high[axis] for axis in range(3)):
             face.material_index = index
 # shade_auto_smooth needs the Smooth by Angle asset, which a factory-startup Blender lacks, and then does nothing
-bpy.ops.object.shade_smooth_by_angle(angle=math.radians(30))
+bpy.ops.object.shade_smooth_by_angle(angle=math.radians(smooth))
 assert all(face.use_smooth for face in hull.data.polygons), 'the model was left flat'
 for modifier in list(hull.modifiers):
     bpy.ops.object.modifier_apply(modifier=modifier.name)

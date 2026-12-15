@@ -23,6 +23,15 @@ Kad precrtavaš generičke vojnike, napravi novu varijaciju sa prepoznatljivo dr
 2. Referenci iz 2D arta daj ulogu likovnog uzora, a postojećoj UV mapi ulogu tehničkog rasporeda. Nacrtaj nove bojene površine i detalje u čitljivim grupama oštrih piksela. Za raster koristi imagegen ako zadatak traži generisanje ili precrtavanje, pa rezultat svedi na pravu mrežu i paletu prema [pravilu za generisan pixel art](../../../docs/ART.md#generisan-pixel-art). Čuvaj traženi identitet, osnovne materijale, oznake i oblik. Za jednobojan materijal ostavi jednobojnu teksturu kad je tako dogovoreno, pa neka volumen daje svetlo scene.
 3. Poravnaj novi crtež sa stvarnim UV koordinatama. Za pomerena ostrva koristi uparene tačke kao u [pripremi Kočinih tekstura](../../../scripts/prepare-sutjeska-pixel-art.py). Za oznaku koja prelazi UV šav proveri veličinu i položaj na samom modelu. Za lokalnu doradu izmeni samo pripadajuću mapu ili njenu masku. Postojeće mere, geometrija, UV koordinate, kostur i animacije vode prikaz i posle precrtavanja. Sačuvaj izvornik, poreklo i ponovljivu pripremu.
 
+## Boje i granice na avionima
+
+- **Paleta čuva materijale.** Paletu računaj iz korišćenih UV ostrva, bez dominacije prazne podloge. Staklu rezerviši sopstvene plave nijanse da ga svođenje boja ne pretvori u zeleno; okvire, alfu i ostale površine čuvaj lokalnom maskom.
+- **Traka i oznaka su jasni oblici.** Identifikaciona traka ima punu boju i oštre granice, a oznaka čitljiv geometrijski obrazac u svojoj razmeri. Razmrljane piksele izvornika ne vraćaj preko novog crteža kao završnu oznaku. Proveri oba boka, gornju i donju stranu; ponovljeni UV može preneti jednu masku na neočekivanu površinu.
+- **Donja boja ostaje pri dnu.** Za traženu jednobojnu donju stranu sačuvaj jednu osnovnu boju, uz senčenje scene. Granicu proceni prema preseku i visini boka, ne samo predznaku normale: blago nadole okrenut bok nije isto što i donja ploha. Posle promene uporedi bočni izgled, ne samo pogled odozdo. Prag nagiba određuje se za konkretan model; vrednost iz jednog aviona nije opšte pravilo ni istorijski dokaz.
+- **Zajednički UV nije nezavisan crtež.** Pre bojenja izmeri preklapanje gornjih i donjih ploha. Kada dele iste piksele, nezavisnu donju boju po potrebi dodeli postojećim trouglovima kroz materijal; sačuvaj pozicije, normale, UV, staklo i pokretne delove, pa zabeleži dodatni trošak. Promenu oblika ne podrazumevaj.
+- **Granica materijala ne seče oznaku.** Posle razdvajanja ploha proveri svaki dodatak preko spoja. Za delove istog krutog tela koristi postojeći `acrossMaterials` prema [postupku za oznake](../../../docs/OBRADA-3D.md#oznake-vojske), uz isti položaj i veličinu. Ne pomeraj ili smanjuj oznaku da sakriješ odsecanje.
+- **Dokaz prati obim provere.** Jednake koordinate i broj trouglova ne potvrđuju dobru visinu granice ili lepo naleganje oznake. Bez odobrenog pregleda modela jasno navedi da su provereni samo teksture i numerički podaci; izgled ne proglašavaj vizuelno potvrđenim.
+
 ## Pixel art od postojećih slika
 
 Bez generatora slika pixel art je postojeća slika prepolovljena i obojena sa nekoliko svojih boja, bez ditheringa, sa oštrim pikselima:

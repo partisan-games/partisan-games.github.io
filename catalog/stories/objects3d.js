@@ -8,7 +8,6 @@ import * as liberatorModule from '/core3d/aircraft/derived/Liberator.js'
 import * as mitchellModule from '/core3d/aircraft/derived/Mitchell.js'
 import * as spitfireModule from '/core3d/aircraft/derived/Spitfire.js'
 import * as messerschmittModule from '/core3d/aircraft/derived/Messerschmitt.js'
-import { inCatalog } from '../outOfWar.js'
 import { aircraft as aircraftPool } from '/core3d/aircraft/derived/ww2Aircraft.js'
 import * as towerModule from '/core/gameplay/bodies/buildings/Tower.js'
 import * as warplaneModule from '/core/gameplay/bodies/aircraft/Warplane.js'
@@ -202,7 +201,7 @@ export const aircraft = [
   { id: 'lovac-spitfire-3d', name: 'Supermarine Spitfire', block: interceptorModule,
     stage: Stage3D, create: fighter(spitfireModule) },
   // the planes of the pool, for games to fly (owner, 2026-12-03)
-  ...Object.entries(aircraftPool).filter(inCatalog).map(([id, plane]) => ({ id: `${id}-3d`, name: plane.name,
+  ...Object.entries(aircraftPool).map(([id, plane]) => ({ id: `${id}-3d`, name: plane.name,
     block: interceptorModule, stage: Stage3D,
     create: fighter(plane),
     bomber: pooledBombers.has(id) })),
@@ -220,7 +219,7 @@ const germanGun = async(stage, _way, crewShown) => {
   const mesh = new Group().add(visual, damaged, wreck, crewFrame)
   stage.scene.add(mesh)
   const crew = new Crew(crewFrame, { elevation: visual.getObjectByName('Elevation'),
-    positions: stations.map(station => ({ ...station, model: germanCrewman })), fallModel: germanCrewman })
+    positions: stations.map(station => ({ ...station, look: { model: germanCrewman } })), fallModel: germanCrewman })
   // Place the off-camera target straight ahead of the gun's resting heading.
   const target = { x: 0, y: 1, z: 30, mesh: null, alive: true, takeHit: () => {} }
   const gun = new EnemyGun({ x: 0, z: 0, target, world: { rigidBodies: [] }, clock: stage.session.clock, firstShot: 0, mesh,

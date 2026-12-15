@@ -4,6 +4,8 @@
 
 **Igra:** partizanska posada teškim topom razara italijansko utvrđenje dok branioci uzvraćaju vatru. Saborci sa oba boka pucaju ka utvrđenju, van linije vatre topa. Svaki hitac pogađa sa verovatnoćom koja zavisi od zaklona mete: Italijani iza celih zidova i sa mitraljezima imaju prednost, saborci retko pogode mitraljesca na otvoru, a branioce obaraju tek kad top probije zid ispred njih. Posadu čine nišandžija i punilac; pogoci prvo obore nišandžiju, a punilac puni i puca dok i on ne padne. Pali mitraljezac može biti zamenjen preživelim vojnikom.
 
+**Trajanje:** borba je ravnomerno teža i sporija nego na početku (vlasnik): zid izdrži 6 pogodaka umesto 4, eksplozija obori branioca u dva od tri slučaja, a mitraljesci i saborci pogađaju trećinu ređe. Svi saborci su iza zaklona, pa ih rafal pogađa upola ređe.
+
 **Predaja:** kad manje od polovine branilaca ostane živo, obe strane prekidaju vatru dok se italijanska zastava spušta i bela podiže, a preživeli nude predaju. Prihvatanje je pobeda; odbijanje nastavlja borbu sa belom zastavom dok ne pogine poslednji branilac. To je pravilo igre; istorijski je predaju izazvao pogodak skladišta municije.
 
 **Prizor:** top i stara austrijska kasarna su na istoj obali Neretve. Utvrđenje počinje čitavo, na uzvišenoj terasi, sa sivim blokovima, puškarnicama i zaobljenim delom prema ratnoj fotografiji, a pogoci ga pretvaraju u hrpu blokova; branioci pucaju samo kroz otvore. Zimska klisura, magla, slab sneg i garež daju osećaj duge borbe; uniforme, M33 šlemovi, lica i oznake razlikuju Italijane.

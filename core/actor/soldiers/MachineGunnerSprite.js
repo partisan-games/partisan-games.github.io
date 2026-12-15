@@ -10,12 +10,13 @@ import atlasFrame from '../atlasFrame.js'
  * It only reads the body.
  */
 export default class MachineGunnerSprite extends BodySprite {
-  constructor(body, { projection, camera }) {
+  constructor(body, { projection, camera, roundArt = { scale: .4 } }) {
     super(body, art.src, { projection, camera, z: -1 })
     this.shotSound = new Sound('rifle.mp3', { profile: 'rifle', spatial: { getPosition: () => this.position } })
     this.sounds.push(this.shotSound)
     this.sinceShot = art.fireDuration
     this.shotsSeen = body.shotsFired
+    this.roundArt = roundArt
   }
 
   fit() {
@@ -33,7 +34,7 @@ export default class MachineGunnerSprite extends BodySprite {
       this.shotSound.play()
     }
     this.shotsSeen = body.shotsFired
-    this.syncViews(body.bullets.projectiles, round => new BulletSprite(round, this.projection, { scale: .4 }))
+    this.syncViews(body.bullets.projectiles, round => new BulletSprite(round, this.projection, this.roundArt))
   }
 
   render(ctx) {

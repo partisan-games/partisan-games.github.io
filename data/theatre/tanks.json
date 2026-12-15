@@ -46,7 +46,6 @@
       "name": "Jagdpanther",
       "country": "Nemačka",
       "whereWhen": "Nije bio na jugoslovenskom ratištu; model je u katalogu.",
-      "models": ["3d/tenkovi/jagdpanther"],
       "statistics": ["jagdpanther"],
       "outOfWar": true
     },
@@ -157,8 +156,7 @@
       "name": "Panther",
       "country": "Nemačka",
       "whereWhen": "Nije bio na jugoslovenskom ratištu; model je u katalogu.",
-      "models": ["3d/tenkovi/panther", "3d/tenkovi/panther-a"],
-      "statistics": ["panther"],
+            "statistics": ["panther"],
       "outOfWar": true
     },
     {
@@ -313,24 +311,7 @@
       "name": "SU-122",
       "country": "SSSR",
       "whereWhen": "Nije bio na jugoslovenskom ratištu; model je u katalogu.",
-      "models": ["3d/tenkovi/su-122"],
       "statistics": ["su-122"],
-      "outOfWar": true
-    },
-    {
-      "name": "T-26",
-      "country": "SSSR",
-      "whereWhen": "Nije bio na jugoslovenskom ratištu; model je u katalogu.",
-      "models": ["3d/tenkovi/t-26"],
-      "statistics": ["t-26"],
-      "outOfWar": true
-    },
-    {
-      "name": "T-28",
-      "country": "SSSR",
-      "whereWhen": "Nije bio na jugoslovenskom ratištu; model je u katalogu.",
-      "models": ["3d/tenkovi/t-28"],
-      "statistics": ["t-28"],
       "outOfWar": true
     },
     {
@@ -352,22 +333,6 @@
       "statistics": ["t-34-85", "t-34-85-zis-s-53"]
     },
     {
-      "name": "T-40",
-      "country": "SSSR",
-      "whereWhen": "Nije bio na jugoslovenskom ratištu; model je u katalogu.",
-      "models": ["3d/tenkovi/t-40"],
-      "statistics": ["t-40"],
-      "outOfWar": true
-    },
-    {
-      "name": "T-60",
-      "country": "SSSR",
-      "whereWhen": "Nije bio na jugoslovenskom ratištu; model je u katalogu.",
-      "models": ["3d/tenkovi/t-60"],
-      "statistics": ["t-60"],
-      "outOfWar": true
-    },
-    {
       "name": "Panzer II Luchs",
       "country": "Nemačka",
       "whereWhen": "Nije potvrđen na jugoslovenskom ratištu; model je u katalogu.",
@@ -378,7 +343,8 @@
     {
       "name": "T-70",
       "country": "SSSR",
-      "whereWhen": "Nije bio na jugoslovenskom ratištu; model je u katalogu.",
+      "whereWhen": "Nije potvrđen na jugoslovenskom ratištu, ali je bio u službi do 1948; model je u katalogu.",
+      "sources": "[Wikipedia](https://en.wikipedia.org/wiki/T-70)",
       "models": ["3d/tenkovi/t-70"],
       "statistics": ["t-70"],
       "outOfWar": true
@@ -410,7 +376,7 @@
       "name": "Tigar I",
       "country": "Nemačka",
       "whereWhen": "Nije bio na jugoslovenskom ratištu; model je u katalogu.",
-      "models": ["3d/tenkovi/tiger-i", "3d/tenkovi/tiger-i-lowpoly", "3d/tenkovi/tiger-i-lowpoly-2", "3d/tenkovi/tiger-i-h", "3d/tenkovi/tiger-i-e"],
+      "models": ["3d/tenkovi/tiger-i"],
       "statistics": ["tiger-i"],
       "outOfWar": true
     },
@@ -424,7 +390,8 @@
     {
       "name": "Wespe",
       "country": "Nemačka",
-      "whereWhen": "Nije bio na jugoslovenskom ratištu; model je u katalogu.",
+      "whereWhen": "Nije bila na jugoslovenskom ratištu, ali jeste blizu njega, u Rumuniji 1944; model je u katalogu.",
+      "sources": "[Wikipedia](https://en.wikipedia.org/wiki/Wespe)",
       "models": ["3d/tenkovi/wespe"],
       "statistics": ["wespe"],
       "outOfWar": true

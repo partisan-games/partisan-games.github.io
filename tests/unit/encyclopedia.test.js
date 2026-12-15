@@ -37,7 +37,7 @@ test('encyclopedia shows every uniform section, and each uniform and insignia pi
   }
 })
 
-test('each weapon\'s characteristics show, through its transcript record, its gun or its own row', async() => {
+test('each weapon\'s characteristics show, through its transcript record, its gun or its own row, but aircraft guns, which have no table (owner)', async() => {
   const [{ default: weapons }, { default: infantry }, { default: machines }] = await Promise.all([
     import('/data/weaponStatistics.json', { with: { type: 'json' } }),
     import('/data/theatre/infantryWeapons.json', { with: { type: 'json' } }),
@@ -46,7 +46,7 @@ test('each weapon\'s characteristics show, through its transcript record, its gu
   const shownNames = renderAll().split('<tr>').slice(1).map(row => row.slice('<td>'.length, row.indexOf('</td>'))
     .replace(/ <a class="model".*/, '').replace(/<[^>]+>/g, ''))
   const linked = new Set([...infantry.map(({ statistics }) => statistics), ...Object.values(machines).map(({ firearm }) => firearm)])
-  for (const [key, { name }] of Object.entries(weapons))
+  for (const [key, { name }] of Object.entries(weapons).filter(([, { type }]) => !/^(teški )?avionski /i.test(type)))
     assert.ok(linked.has(key) || shownNames.includes(escape(name)), name)
   for (const key of linked) if (key) assert.ok(weapons[key], key)
 })

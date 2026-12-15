@@ -59,6 +59,7 @@ import InstancedParts from '/core3d/assets/InstancedParts.js'
 import { wearMarkings } from '/core3d/markings.js'
 import fpsControlChoice from '/scenes/fpsControlChoice.js'
 import { fpsTouchButtons } from '/scenes/fpsTouchButtons.js'
+import Streets from '/scenes/drvar/Streets.js'
 import seesAtEyeHeight from './seesAtEyeHeight.js'
 import fighterStartScreen, { fighters } from './startScreen.js'
 
@@ -73,6 +74,14 @@ export const exit = { x: -125, z: 85 }
 const exitRadius = 5
 /** The arrows on the ground the way to the exit once it opens: their length and the gap between them, in metres. */
 const escapeArrow = { length: 1.6, gap: 10 }
+
+/** The ways round `solids`, the meshes that block, each taken as its footprint, for the arrows to the exit. */
+export function escapeWays(solids) {
+  return new Streets(solids.map(solid => {
+    const { min, max } = new Box3().setFromObject(solid)
+    return { min: { x: min.x, z: min.z }, max: { x: max.x, z: max.z } }
+  }))
+}
 export const playerStart = { x: -150, z: 0 }
 const playerHealth = 100
 /**
@@ -97,7 +106,7 @@ const crewCount = 5
  * with a searchlight on top that a shot can break.
  */
 const watchtowers = [{ x: 30, z: -2 }, { x: -20, z: 80 }]
-const bunkerPosts = [{ x: -98, z: -50 }, { x: -104, z: 58 }]
+export const bunkerPosts = [{ x: -98, z: -50 }, { x: -104, z: 58 }]
 /**
  * The garrison of each bunker, at rest in its room until the alarm: then they run out by the doorway and the open
  * trench before it, and fight; with no alarm the partisans may walk in on them (owner). In metres from the bunker's
@@ -157,7 +166,7 @@ const truckModel = warDebris.truck.model
 const staticAircraftModel = model => ({ ...model, mergeStill: true })
 const aircraftByKind = {
   do17: { model: staticAircraftModel(aircraftModels['do-17'].description.model) },
-  ju87: { model: staticAircraftModel(aircraftModels['ju-87-2'].description.model) },
+  ju87: { model: staticAircraftModel(aircraftModels['ju-87-b-2'].description.model) },
   storch: { model: staticAircraftModel(aircraftModels.storch.description.model) },
 }
 
@@ -361,6 +370,7 @@ export default class FpsAirportScene extends Scene3D {
     this.solids.push(...hangarMeshes, shelter, ...towers.map(({ mesh }) => mesh), ...bunkers, ...this.haystackFires.map(({ view }) => view.mesh), ...barricades)
     this.addMesh(...barricades)
     playerSolids.push(...this.solids)
+    this.escapeWays = escapeWays(this.solids)
     const bounds = fieldBounds
     this.scene.updateMatrixWorld(true)
     this.createAircraftInstances()
@@ -814,22 +824,39 @@ export default class FpsAirportScene extends Scene3D {
     this.addMesh(...this.escapeArrows(this.player))
   }
 
-  /** Glowing arrows on the ground from `from` the way to the exit, as the night hides the maize by the road. */
+  /** The points from `from` to the exit, turning round whatever blocks the straight way. */
+  escapeRoute(from) {
+    return [{ x: from.x, z: from.z }, ...this.escapeWays.route(from, exit) ?? [], exit]
+  }
+
+  /**
+   * Glowing arrows on the ground from `from` the way to the exit, as the night hides the maize by the road, each
+   * pointing along its leg of the route.
+   */
   escapeArrows(from) {
-    const dx = exit.x - from.x, dz = exit.z - from.z
-    const distance = Math.hypot(dx, dz)
     const { length, gap } = escapeArrow
     const outline = new Shape()
       .moveTo(length / 2, 0).lineTo(-length / 2, length / 2).lineTo(-length / 4, 0).lineTo(-length / 2, -length / 2).closePath()
     const geometry = new ShapeGeometry(outline).rotateX(-Math.PI / 2)
+    const route = this.escapeRoute(from)
+    const legs = route.slice(1).map((to, i) => {
+      const start = route[i], dx = to.x - start.x, dz = to.z - start.z
+      return { start, dx, dz, distance: Math.hypot(dx, dz) }
+    })
+    const total = legs.reduce((sum, { distance }) => sum + distance, 0)
     const arrows = []
-    for (let along = gap / 2; along < distance - exitRadius; along += gap) {
-      const x = from.x + dx / distance * along, z = from.z + dz / distance * along
-      const arrow = new Mesh(geometry, this.markerMaterial)
-      arrow.position.set(x, this.heightAt(x, z) + .05, z)
-      // a turn of r about y lays the arrow's x along (cos r, -sin r)
-      arrow.rotation.y = Math.atan2(-dz, dx)
-      arrows.push(arrow)
+    let along = gap / 2, legStart = 0
+    for (const { start, dx, dz, distance } of legs) {
+      for (; along < legStart + distance && along < total - exitRadius; along += gap) {
+        const share = (along - legStart) / distance
+        const x = start.x + dx * share, z = start.z + dz * share
+        const arrow = new Mesh(geometry, this.markerMaterial)
+        arrow.position.set(x, this.heightAt(x, z) + .05, z)
+        // a turn of r about y lays the arrow's x along (cos r, -sin r)
+        arrow.rotation.y = Math.atan2(-dz, dx)
+        arrows.push(arrow)
+      }
+      legStart += distance
     }
     return arrows
   }

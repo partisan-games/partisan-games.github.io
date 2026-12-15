@@ -5,3 +5,5 @@
 U katalogu je stavka „C-47 Skytrain” iz [bazena](../../../../data/ww2Aircraft.json); naoružanja i bombi nije imao. Nije u nivoima.
 
 Elise su uz vlasnikovo odobrenje [decimirane](../../../../scripts/glb-decimate.py) same (`--only`, `--keep 0 --shading 3 --tolerance .01`, slika najviše .03), sa 2.006 na 1.658 trouglova; model sada ima 14.128.
+
+Skrivene strane i naličja skinuti su [glb-without-backfaces.py](../../../../scripts/glb-without-backfaces.py) i [glb-without-hidden.py](../../../../scripts/glb-without-hidden.py), sa 14.128 na 12.550 trouglova; elise i pokretni delovi ostali su celi, a snimci iz osam uglova su isti.

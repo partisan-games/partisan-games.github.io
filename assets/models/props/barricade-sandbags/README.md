@@ -7,3 +7,5 @@ Model ima 699 trouglova ([decimiran](../../../../scripts/glb-decimate.py) sa 1.3
 Ugrađeni metapodaci navode autora [fertator99](https://sketchfab.com/fertator99) i [izvornu stranicu](https://sketchfab.com/3d-models/barricade-sandbags-lod0-18d348bd76004edd9a1c39155970382d).
 
 Koristi ga [Barricade](../../../../core3d/actor/buildings/Barricade.js): tri dela čine svaku barikadu na drumu i u ulici Kraljeva, a u katalogu je „Barikada od džakova“.
+
+Skrivene strane i naličja [model.glb](model.glb) skinuti su [glb-without-backfaces.py](../../../../scripts/glb-without-backfaces.py) i [glb-without-hidden.py](../../../../scripts/glb-without-hidden.py), sa 699 na 672 trouglova; delovi koji se pomeraju ostali su celi, a snimci iz osam uglova su isti.

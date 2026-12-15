@@ -36,7 +36,7 @@ const folders = {
   ],
   'core/actor/boats': ['HullSprite.js', 'BoatSprite.js', 'SBoatSprite.js', 'PatrolBoatSprite.js', 'SinkingWreck.js', 'SeaMineSprite.js', 'sBoatArt.js'],
   'core/gameplay/bodies/boats': ['SeaMine.js'],
-  'scenes/krupanj': ['Main.js', 'Mina.js'],
+  'scenes/krupanj': ['Main.js', 'Mina.js', 'roundArt.js', 'Scenery.js'],
   'scenes/neretva': ['Main.js', 'AirAttack.js', 'Battlefield.js', 'BridgeCrossing.js'],
   // The street tank views reuse the Panzer III and T-34-85 already shown in the catalog.
   'scenes/belgrade': ['Main.js', 'streets.js', 'Panorama.js', 'AmbushView.js', 'CrossingTank.js', 'CrossingArmoredCar.js',
@@ -65,7 +65,7 @@ const folders = {
   'core3d/actor/derived': ['RenaultTracks.js', 'HotchkissTracks.js', 'trackMotion.js', 'wheelMotion.js', 'rodMotion.js', 'vehicleTravel.js', 'tankCondition.js', 'turretAim.js', 'aimsAtTarget.js', 'ww2Ships.js'],
   // bases of the planes, and a plane's look, seen in the planes' stories
   // the planes are looks of the Warplane body, seen in its' stories, and the pool's planes fly in theirs as interceptors
-  'core3d/aircraft/derived': ['FlyingFortress.js', 'Liberator.js', 'Messerschmitt.js', 'Mitchell.js', 'Spitfire.js',
+  'core3d/aircraft/derived': ['Beaufighter.js', 'FlyingFortress.js', 'Liberator.js', 'Messerschmitt.js', 'Mitchell.js', 'Spitfire.js',
     'ww2Aircraft.js'],
   // nothing stands in a level before it stands in the catalog (owner, 2026-11-28): the scenery and cover of the games
   // the list of models, and the view of a tower, seen in the tower's story

@@ -93,9 +93,6 @@ export const weaponPerformanceColumns = [
   ['Domet m', ({ range }) => escape(range ? span(range) : '—')],
 ]
 
-/** The columns of the aircraft weapon table: a heading and how a record shows in it. */
-const aircraftWeaponColumns = [['Model', modelName], ['Tip', plain('type')], ['Kalibar', plain('caliber')], ...weaponPerformanceColumns]
-
 /** The id and title of the section of each group of machines. */
 const machineSections = { truck: ['kamioni', 'Kamioni'], car: ['automobili', 'Automobili'], motorcycle: ['motocikli', 'Motocikli'],
   gun: ['topovi', 'Topovi'] }
@@ -114,10 +111,6 @@ const table = (columns, records) => `<table>
   <thead><tr>${columns.map(([heading]) => `<th>${heading}</th>`).join('')}</tr></thead>
   <tbody>${ordered(records).filter(record => filled(columns, record)).map(record => `<tr>${columns.map(([, cell]) => `<td>${cell(record)}</td>`).join('')}</tr>`).join('')}</tbody>
 </table>`
-
-/** The guns aircraft fire, their characteristics. */
-export const aircraftWeaponSection = () => ['avionsko-naoruzanje', 'Avionsko naoružanje',
-  table(aircraftWeaponColumns, Object.values(weaponStatistics).filter(({ type }) => /^(teški )?avionski /i.test(type)))]
 
 /** The characteristics of the machines of `group`: truck, car, motorcycle or gun. */
 export const machineSection = group => [...machineSections[group],

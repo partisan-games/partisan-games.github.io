@@ -19,3 +19,12 @@ Elise su uz vlasnikovo odobrenje [decimirane](../../../../scripts/glb-decimate.p
 Trup je stajao pod zarotiranim čvorom, pa je brza kutija učitavača bila 1,8 puta viša od modela i avion je u igri imao raspon 12,4 m umesto 22,6 m. Transformacije čvorova upisane su u temena, a delovi (i elise) dobili su ishodište u sredini svoje kutije, elise u sredini lopatica ([pravilo](../../../../docs/OBRADA-3D.md#suvišni-delovi-i-pogrešan-položaj)); izgled je isti.
 
 Bomba SC 250 i torpedo LT F5b koje je nosio pod trupom odvojeni su u svoje modele, [SC 250](../../weapon/bomb/sc-250/README.md) i [LT F5b](../../weapon/torpedo/lt-f5b/README.md), zasebne stavke kataloga (vlasnik); avion ih više ne nosi, a bombe koje baca crta igra.
+
+Model je stajao kao na pisti, osovinom elisa 9,5° naviše, pa je u letu spuštao rep; ispravljen je tako da osovina bude vodoravna ([postupak](../../../../docs/OBRADA-3D.md#suvišni-delovi-i-pogrešan-položaj)), a visina u bazenu (`size`) i mesto topa preračunati su da raspon i top ostanu isti:
+
+```
+node scripts/glb-level-propeller.mjs assets/models/aircraft/heinkel-he-111-h6/model.glb
+node scripts/glb-draco.mjs assets/models/aircraft/heinkel-he-111-h6/model.glb
+```
+
+Skrivene strane i naličja skinuti su [glb-without-backfaces.py](../../../../scripts/glb-without-backfaces.py) i [glb-without-hidden.py](../../../../scripts/glb-without-hidden.py), sa 14.587 na 14.245 trouglova; elise i pokretni delovi ostali su celi, a snimci iz osam uglova su isti.

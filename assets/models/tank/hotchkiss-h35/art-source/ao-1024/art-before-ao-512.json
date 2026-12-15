@@ -1,0 +1,338 @@
+{
+  "date": "2026-12-04",
+  "generator": "image_gen.imagegen, native tool",
+  "modelSource": "../hotchkiss-h35.glb",
+  "sourceModelSha256": "a285d3d5f547745138604e8a205a688233f59110ecf793bef5f06d5d2525ae19",
+  "references": [
+    "../../../../docs/references/ww2-yu/ustanicki-tenk/README.md",
+    "../../../../docs/references/ww2-yu/oznake-tenkova/README.md",
+    "../../../../docs/references/ww2-yu/nemacke-uniforme/istrazivanje.md"
+  ],
+  "germanMarkings": {
+    "date": "2026-12-04",
+    "source": "Existing project Balkenkreuz from scripts/glb-decals.py picture(None), top-left 128x128 tile",
+    "preparation": "UV image rasterization with interpolate from assets/images/sources/partizani/savo-pixel-art/prepare.py, then alpha composite. Existing helpers used without modification. No geometry/UV/material-group changes.",
+    "outputEncoding": "lossless WebP, exact alpha",
+    "visualReview": "Browser not started. Multi-angle and damage-state review remains in PLAN AR-26.",
+    "layer": "nemacki-markings-layer.png",
+    "projection": {
+      "material": "body",
+      "coordinateSystem": "Blender world coordinates, Z up, imported GLB",
+      "centerYZ": [
+        0.45,
+        1.22
+      ],
+      "width": 0.24,
+      "minAbsX": 0.6,
+      "minAbsNormalX": 0.65,
+      "minTriangleArea": 0.08,
+      "normalZ": ">=0",
+      "outwardNormal": "normalX * meanX > 0",
+      "dark": [
+        28,
+        28,
+        28
+      ],
+      "light": "Saved exact marking-layer colors retained"
+    }
+  },
+  "optimization": {
+    "triangles": 4916,
+    "meshParts": 6,
+    "materials": 5,
+    "baseDrawCalls": 6,
+    "albedoMaps": 3,
+    "occlusionMaps": 3,
+    "fullMapSize": [
+      1024,
+      1024
+    ],
+    "treadSize": [
+      32,
+      64
+    ],
+    "rgbaWithMipsMiB": 32.01,
+    "sceneCopies": 1,
+    "sharedMaps": [
+      "dunkelgrau-running-gear.webp",
+      "dunkelgrau-turret.webp",
+      "ao-clean-body.webp",
+      "ao-clean-running-gear.webp",
+      "ao-clean-turret.webp",
+      "tracks.webp"
+    ],
+    "geometryOptimizationNeeded": false,
+    "totalNewAlbedoFiles": 4,
+    "runtimeAlbedoFiles": 4,
+    "preparationBaseAlbedoFiles": 0
+  },
+  "sources": {
+    "neutralUVTemplate": "uv-guide.png",
+    "newPainting": "paint-source.png",
+    "actualPrompt": "paint-prompt.txt",
+    "geometryOnlyAOSources": [
+      "ao-clean-body.png",
+      "ao-clean-running-gear.png",
+      "ao-clean-turret.png"
+    ]
+  },
+  "uvTemplatePreparation": {
+    "input": "../hotchkiss-h35.glb geometry accessors only, no source images read",
+    "tool": "Existing glb-textures-webp.py glb.read and weld.skin.accessor, Pillow polygon drawing",
+    "size": [
+      3072,
+      1024
+    ],
+    "panels": [
+      {
+        "materialIndex": 0,
+        "name": "body",
+        "triangles": 1599
+      },
+      {
+        "materialIndex": 1,
+        "name": "running_g",
+        "triangles": 2200
+      },
+      {
+        "materialIndex": 2,
+        "name": "tower including gun",
+        "triangles": 701
+      }
+    ],
+    "uvConvention": "glTF u*1024, v*1024; v=0 at image top",
+    "backgroundRGB": [
+      245,
+      245,
+      245
+    ],
+    "faceRGB": [
+      205,
+      210,
+      215
+    ],
+    "wireRGB": [
+      159,
+      170,
+      180
+    ]
+  },
+  "paintingPreparation": {
+    "imagegenImageInputs": [
+      "uv-guide.png"
+    ],
+    "oldColorImagesUsed": false,
+    "generatedSourceSize": [
+      2172,
+      724
+    ],
+    "panelOrder": [
+      "body",
+      "running-gear",
+      "turret"
+    ],
+    "panelSize": 724,
+    "paletteColors": 96,
+    "dithering": "NONE",
+    "runtimeSize": [
+      1024,
+      1024
+    ],
+    "resample": "NEAREST",
+    "output": "lossless WebP, exact=True, method=6",
+    "clonePatches": false,
+    "variantDerivation": "Reconstruct the shared unmarked base in memory, then composite the respective retained German or insurgent marking layer. Both marked output images reproduce exactly from these retained sources.",
+    "neutralBase": "Reconstruct in memory from first paint-source.png panel: crop 724x724, quantize 96 colors without dithering, RGB, resize 1024x1024 NEAREST. The redundant unmarked WebP is not stored."
+  },
+  "paint": {
+    "standard": "Dunkelgrau RAL 7021",
+    "approximateSRGB": "#2E3234",
+    "sharedByBothVariants": true,
+    "camouflage": false,
+    "newInsurgentSymbols": true,
+    "historicalLimit": "Period-standard reconstruction; black-and-white photographs do not establish exact hue or captured vehicle subtype."
+  },
+  "aoPreparation": {
+    "tool": "Blender 4.5.1 Cycles CPU image AO bake",
+    "input": "../hotchkiss-h35.glb geometry only",
+    "oldMaterialNodesCleared": true,
+    "bakeMaterial": "white Principled BSDF, no input images",
+    "bakeType": "AO",
+    "samples": 32,
+    "imageSize": [
+      1024,
+      1024
+    ],
+    "blankCanvasRGBA": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "colorSpace": "Non-Color",
+    "margin": 8,
+    "clear": false,
+    "selection": "All six mesh parts, no geometry export",
+    "targetMaterials": {
+      "body": "ao-clean-body.png",
+      "running_g": "ao-clean-running-gear.png",
+      "tower": "ao-clean-turret.png"
+    },
+    "preparation": [
+      "Convert to grayscale",
+      "GaussianBlur radius=1.0 to remove ray-sampling grain",
+      "Bounce-light floor: output=round(89+166*value/255)",
+      "Convert to RGB and lossless WebP"
+    ],
+    "oldAOMapsUsed": false
+  },
+  "runtimeMaps": {
+    "nemacki-dunkelgrau.glb": [
+      "ao-clean-body.webp",
+      "nemacki-dunkelgrau-body.webp",
+      "ao-clean-running-gear.webp",
+      "dunkelgrau-running-gear.webp",
+      "ao-clean-turret.webp",
+      "dunkelgrau-turret.webp",
+      "tracks.webp"
+    ],
+    "ustanicki-dunkelgrau.glb": [
+      "ao-clean-body.webp",
+      "ustanicki-dunkelgrau-body.webp",
+      "ao-clean-running-gear.webp",
+      "dunkelgrau-running-gear.webp",
+      "ao-clean-turret.webp",
+      "dunkelgrau-turret.webp",
+      "tracks.webp"
+    ]
+  },
+  "packaging": {
+    "tools": [
+      "scripts/glb-textures-webp.py glb.read/glb.write"
+    ],
+    "geometryAccessorBytesIdenticalToOriginal": true,
+    "uvAccessorBytesIdenticalToOriginal": true,
+    "nodeHierarchyIdenticalToOriginal": true,
+    "samplersUnchanged": true,
+    "oldColorAndAOReferencesAbsent": true,
+    "catalogueLooks": [
+      "Ustanički",
+      "Nemački",
+      "Francuski"
+    ],
+    "originalFrenchModelPreserved": "../hotchkiss-h35.glb",
+    "markedBodyPixels": {
+      "German cross": 642,
+      "Insurgent star and flag": 849
+    },
+    "baseUnchangedOutsideRespectiveMarkingMasks": true
+  },
+  "review": "New paint and new AO atlas images inspected. Geometry accessor and hierarchy comparisons completed during packing. Browser, animations and damage-state visual review not run; remains in PLAN AR-26.",
+  "sha256": {
+    "ao-clean-body.png": "e19b9d06d9e608c2a9e875011c9e040d353c675a30d10408decd544983087c0d",
+    "ao-clean-body.webp": "760ac36f3e73f796597807c813f2a937a5d2b645fcd06df6840450826ef16de2",
+    "ao-clean-running-gear.png": "50c3913d5b4488ff1a914e31aa53098633c25da064eacf58c7087b7e1a18f256",
+    "ao-clean-running-gear.webp": "dbbbab40f1498e8d095c3918acc8ea5a9196aa2eeb0ec773d5138320afcc5d6e",
+    "ao-clean-turret.png": "d1d38bd19bba92003f78d743c47747eec30d6d07bc7cd8a941c66d7adb7c29d6",
+    "ao-clean-turret.webp": "9d8aa6c890de641effa6d587eed9d5a14603bf7bba23be5eefb667ef79a11944",
+    "dunkelgrau-running-gear.webp": "faf8b0fe719afce0c875a2ce854a2ccc6ba3877517eb2b6959ff21e660e36ae3",
+    "dunkelgrau-turret.webp": "81434273f29fa36994d6aa9e8eedce48557b3ae97365bba5dcf6536ccd02ab79",
+    "nemacki-dunkelgrau-body.webp": "9cfbf6916e9631426af75e52ddef56ee6ab3ffefac28f5f06680f3e759551860",
+    "nemacki-dunkelgrau.glb": "783fcf7b59f00630037c3144c93594d1384e3dad7aa8d5d748d835c30e5385a9",
+    "nemacki-markings-layer.png": "146b03b7a1bba616146bf8184af275119114703b86a64c7eb615008e13414706",
+    "paint-prompt.txt": "18314440c63b8ecdb44101ef62d73df4de726fccc940c9603963fe558d3483ab",
+    "paint-source.png": "03c007cb98108ef3cbde1c92896cf55c048cf80e228ab8580d861be2a3738a78",
+    "srpska-trobojka.png": "abdf1d6d48cd9b7c6234c6fef2c21eb5690dca547ad71ae796459c60fe4572a3",
+    "tracks.webp": "5ab55b2f4e58830160e98d3b343610e2fadc572f8605e41c3a63de768212d0b1",
+    "ustanicki-dunkelgrau-body.webp": "a6c66d95440a5dd1cff4d2e0f25a2ffcb43dfc841b5bfe521d8fdba55e09da33",
+    "ustanicki-dunkelgrau.glb": "928a48709b38d5fa810fc571a0ce80ea12941d84445d917a8543b20812e46c97",
+    "ustanicki-markings-layer.png": "77ebdc5ec5d260aed38fecb1df0099c811e5b0832540ff8493b398dca6d4f4e2",
+    "uv-guide.png": "831aeee51988050109b0628f5082c85adfb23a022967b50eefc0cf0c259edd88"
+  },
+  "insurgentMarkings": {
+    "source": "Existing project red star and a new simple three-band tricolor stencil",
+    "ownerRequest": "One side a red five-pointed star, opposite side a Serbian tricolor ordered red, blue, white, without coat of arms",
+    "historicalStatus": "Project choice requested by owner, not confirmed in source photographs",
+    "layer": "ustanicki-markings-layer.png",
+    "output": "ustanicki-dunkelgrau-body.webp",
+    "projection": {
+      "material": "body",
+      "coordinateSystem": "Blender world coordinates, Z up, imported GLB",
+      "centerYZ": [
+        0.45,
+        1.22
+      ],
+      "width": "Per-symbol width and height from symbols[]",
+      "minAbsX": 0.6,
+      "minAbsNormalX": 0.65,
+      "minTriangleArea": 0.08,
+      "normalZ": ">=0",
+      "outwardNormal": "normalX * meanX > 0"
+    },
+    "markedTexels": 849,
+    "baseUnchangedOutsideMask": true,
+    "placementVerification": "Same measured hull coordinates as existing German marks; star and flag assigned to opposite model X signs. Red band is physically above blue, blue above white.",
+    "symbols": [
+      {
+        "type": "red star",
+        "sideModelX": "positive",
+        "sizeMeters": [
+          0.24,
+          0.24
+        ],
+        "source": "scripts/glb-decals.py picture(None), region (128,0,256,128)",
+        "fillRGBA": [
+          180,
+          25,
+          25,
+          255
+        ],
+        "edgeRGBA": [
+          235,
+          235,
+          230,
+          255
+        ]
+      },
+      {
+        "type": "Serbian tricolor without coat of arms",
+        "sideModelX": "negative",
+        "sizeMeters": [
+          0.3,
+          0.2
+        ],
+        "source": "srpska-trobojka.png",
+        "stencilSize": [
+          189,
+          126
+        ],
+        "bandsTopToBottom": [
+          "red",
+          "blue",
+          "white"
+        ],
+        "bandRGBA": [
+          [
+            180,
+            25,
+            25,
+            255
+          ],
+          [
+            32,
+            64,
+            125,
+            255
+          ],
+          [
+            235,
+            235,
+            230,
+            255
+          ]
+        ],
+        "physicalBandOrderVerified": true
+      }
+    ]
+  }
+}

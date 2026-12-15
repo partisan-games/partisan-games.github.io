@@ -1,0 +1,13 @@
+{
+  "method": "existing scripts/glb-without-lines.py; remove mode 1 only",
+  "sourceSha256": "802a8a5db99c1a6cfa24a5be74d39db2ef2b1c9c113f591976b0934be73f42fd",
+  "modelSha256": "c75ee3b488c32d2e0e5ef4ed410b1523142df087fd84957f0fe97e3b6e11a7bd",
+  "removedLinePrimitives": 12,
+  "removedSegments": 5923,
+  "trianglePrimitives": 10,
+  "triangles": 10332,
+  "allBinaryPayloadsUnchanged": true,
+  "trianglePrimitivesUnchanged": true,
+  "materialsTexturesAndNodeTransformsUnchanged": true,
+  "browserOrModelRenderChecked": false
+}

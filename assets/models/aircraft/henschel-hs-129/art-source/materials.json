@@ -1,0 +1,140 @@
+{
+  "method": "material correction only; no texture recolouring",
+  "sourceSha256": "71baaa0e387f93946c1d13eb8cd872dfd16c4e1cf2e84907af44022cb20c109d",
+  "modelSha256": "0eede88b8fc5a67e6055a291a94aefebe93bc70c1d1ef9008ca5ee9ec7863b0d",
+  "binaryChunkSha256": "40a203492b2077abd4588c7bb21073c4ac371ac5ce64395a3d7d51e33e3b16ec",
+  "triangles": 9071,
+  "geometryUVTexturesNodesAnimationsUnchanged": true,
+  "alphaAndSidednessUnchanged": true,
+  "changes": [
+    {
+      "material": "hecadirt",
+      "before": {
+        "name": "hecadirt",
+        "doubleSided": true,
+        "pbrMetallicRoughness": {
+          "roughnessFactor": 0.92,
+          "metallicFactor": 0,
+          "baseColorTexture": {
+            "index": 0
+          },
+          "baseColorFactor": [
+            0.40197778,
+            0.50888132,
+            0.53947949,
+            1
+          ]
+        },
+        "extras": {
+          "bare": [
+            0.4470588235294118,
+            0.5450980392156862,
+            0.5647058823529412
+          ]
+        }
+      },
+      "after": {
+        "name": "hecadirt",
+        "doubleSided": true,
+        "pbrMetallicRoughness": {
+          "roughnessFactor": 0.92,
+          "metallicFactor": 0,
+          "baseColorTexture": {
+            "index": 0
+          },
+          "baseColorFactor": [
+            0.14126329,
+            0.18782077,
+            0.19461783,
+            1
+          ]
+        },
+        "extras": {
+          "bare": [
+            0.27450980392156865,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        }
+      }
+    }
+  ],
+  "gunMaterial": {
+    "name": "Hs129_Gunmetal",
+    "sRGB": [
+      63,
+      67,
+      65
+    ],
+    "meshes": [
+      "Object_7",
+      "Object_8"
+    ],
+    "onlyPrimitiveMaterialAssignmentsChanged": true
+  },
+  "noWhite": {
+    "textureTintSRGB": {
+      "hecadirt": [
+        105,
+        120,
+        122
+      ],
+      "hefilter": [
+        64,
+        69,
+        61
+      ],
+      "hetopder": [
+        195,
+        202,
+        181
+      ],
+      "hetopala": [
+        195,
+        202,
+        181
+      ],
+      "hetopizq": [
+        195,
+        202,
+        181
+      ]
+    },
+    "bareSRGB": {
+      "hecadirt": [
+        70,
+        85,
+        85
+      ],
+      "hefilter": [
+        64,
+        69,
+        61
+      ],
+      "hetopder": [
+        89,
+        94,
+        77
+      ],
+      "hetopala": [
+        89,
+        94,
+        77
+      ],
+      "hetopizq": [
+        89,
+        94,
+        77
+      ]
+    },
+    "scope": "includes pale markings and radiator stripes, per owner instruction"
+  },
+  "catalogReview": {
+    "shots": [
+      "test-results/probe/hs129-colours-front.png",
+      "test-results/probe/hs129-colours-side.png"
+    ],
+    "result": "two-angle review found pale gear supports; hecadirt darkened further afterwards",
+    "finalDarkeningVisuallyChecked": false
+  }
+}

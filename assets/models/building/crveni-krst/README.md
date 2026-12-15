@@ -20,3 +20,7 @@ Paket koriste katalog i [Escape Concentration Camp / Crveni krst](../../../../in
 
 
 [Licenca originalnog koda i modela](LICENSE.txt).
+
+Skrivene strane i naličja [fence-corner.glb](fence-corner.glb) skinuti su [glb-without-backfaces.py](../../../../scripts/glb-without-backfaces.py) i [glb-without-hidden.py](../../../../scripts/glb-without-hidden.py), sa 540 na 472 trouglova; delovi koji se pomeraju ostali su celi, a snimci iz osam uglova su isti.
+
+Skrivene strane i naličja [watchtower.glb](watchtower.glb) skinuti su [glb-without-backfaces.py](../../../../scripts/glb-without-backfaces.py) i [glb-without-hidden.py](../../../../scripts/glb-without-hidden.py), sa 726 na 620 trouglova; delovi koji se pomeraju ostali su celi, a snimci iz osam uglova su isti.

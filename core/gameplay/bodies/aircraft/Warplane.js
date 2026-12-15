@@ -4,6 +4,7 @@ import ProjectilePool from '../projectiles/ProjectilePool.js'
 import FallingBomb, { fallingBomb } from '../projectiles/FallingBomb.js'
 import Missile, { missile } from '../projectiles/Missile.js'
 import { bombPull } from '../projectiles/Bomb.js'
+import { slabEntry } from '../../../collision/slab.js'
 import { toughness } from '../../durability.js'
 import { mayEnter, stillOnGround, touchdown } from './planeStates.js'
 
@@ -83,17 +84,38 @@ export default class Warplane extends Body {
   }
 
   /**
+   * When the step from `start` to `end` first enters its hit box: its `size.length` along its way, which is along z as
+   * it flies, its `size.height` up and its `size.width` across; or null.
+   */
+  hitTime(start, end) {
+    const local = point => [point.z - this.z, point.y - this.y, point.x - this.x]
+    const from = local(start), to = local(end)
+    return slabEntry(from, to.map((value, i) => value - from[i]), [this.size.length / 2, this.size.height / 2, this.size.width / 2])
+  }
+
+  /**
    * Where the ground is now that a bomb or rocket let go now would strike, as the ground ahead comes at the plane at its
-   * speed, the world moving past it; found within `step` seconds of its flight. Null if it would not come down in its life.
+   * speed, the world moving past it: its flight is followed `step` seconds at a time, and the ground met between two steps
+   * is found where its height above it comes to nothing, so the mark glides as the plane climbs or sinks, not in
+   * jumps of a step's flight. Null if it would not come down in its life.
    */
   aim(step = .02) {
     const from = this.launchPoint, { speed, dive, life, falls } = this.ordnance
     const pull = falls ? bombPull(this.gravity) : 0, level = Math.cos(dive) * speed, sink = Math.sin(dive) * speed
-    for (let time = 0; time <= life; time += step) {
+    const at = time => {
       const x = from.x + Math.cos(this.yaw) * level * time
       const z = from.z - Math.sin(this.yaw) * level * time - this.speed * time
-      const ground = this.groundAt(x, z)
-      if (from.y - sink * time - pull * time * time / 2 <= ground) return { x, y: ground, z }
+      return { x, z, above: from.y - sink * time - pull * time * time / 2 - this.groundAt(x, z) }
+    }
+    let before = at(0)
+    for (let time = step; time <= life + step; time += step) {
+      const now = at(Math.min(time, life))
+      if (now.above <= 0) {
+        const share = before.above > 0 ? before.above / (before.above - now.above) : 0
+        const x = before.x + (now.x - before.x) * share, z = before.z + (now.z - before.z) * share
+        return { x, y: this.groundAt(x, z), z }
+      }
+      before = now
     }
     return null
   }

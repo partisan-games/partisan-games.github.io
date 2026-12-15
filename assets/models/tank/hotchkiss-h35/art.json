@@ -43,15 +43,11 @@
     "baseDrawCalls": 6,
     "albedoMaps": 3,
     "occlusionMaps": 3,
-    "fullMapSize": [
-      1024,
-      1024
-    ],
     "treadSize": [
       32,
       64
     ],
-    "rgbaWithMipsMiB": 32.01,
+    "rgbaWithMipsMiB": 5.0104,
     "sceneCopies": 1,
     "sharedMaps": [
       "dunkelgrau-running-gear.webp",
@@ -64,7 +60,20 @@
     "geometryOptimizationNeeded": false,
     "totalNewAlbedoFiles": 4,
     "runtimeAlbedoFiles": 4,
-    "preparationBaseAlbedoFiles": 0
+    "preparationBaseAlbedoFiles": 0,
+    "albedoMapSize": [
+      256,
+      256
+    ],
+    "occlusionMapSize": [
+      512,
+      512
+    ],
+    "originalLookAlbedoMapSize": [
+      1024,
+      1024
+    ],
+    "originalLookRgbaWithMipsMiB": 20.0104
   },
   "sources": {
     "neutralUVTemplate": "uv-guide.png",
@@ -230,11 +239,11 @@
   "review": "New paint and new AO atlas images inspected. Geometry accessor and hierarchy comparisons completed during packing. Browser, animations and damage-state visual review not run; remains in PLAN AR-26.",
   "sha256": {
     "ao-clean-body.png": "e19b9d06d9e608c2a9e875011c9e040d353c675a30d10408decd544983087c0d",
-    "ao-clean-body.webp": "760ac36f3e73f796597807c813f2a937a5d2b645fcd06df6840450826ef16de2",
+    "ao-clean-body.webp": "89fdf2e4c38d0660f92405d5d10f486e4adf6cd577f5aa5aaa5e581b100c886d",
     "ao-clean-running-gear.png": "50c3913d5b4488ff1a914e31aa53098633c25da064eacf58c7087b7e1a18f256",
-    "ao-clean-running-gear.webp": "dbbbab40f1498e8d095c3918acc8ea5a9196aa2eeb0ec773d5138320afcc5d6e",
+    "ao-clean-running-gear.webp": "e1cc0202a4c988ffa0c487a24c9e3757ffd8098d4dea2a7d4b58d33cf291bc3e",
     "ao-clean-turret.png": "d1d38bd19bba92003f78d743c47747eec30d6d07bc7cd8a941c66d7adb7c29d6",
-    "ao-clean-turret.webp": "9d8aa6c890de641effa6d587eed9d5a14603bf7bba23be5eefb667ef79a11944",
+    "ao-clean-turret.webp": "22a255179ba318329de9e6493851c8141acbbbd09ce790bfadaedcdf18a7dcb9",
     "dunkelgrau-running-gear.webp": "faf8b0fe719afce0c875a2ce854a2ccc6ba3877517eb2b6959ff21e660e36ae3",
     "dunkelgrau-turret.webp": "81434273f29fa36994d6aa9e8eedce48557b3ae97365bba5dcf6536ccd02ab79",
     "nemacki-dunkelgrau-body.webp": "9cfbf6916e9631426af75e52ddef56ee6ab3ffefac28f5f06680f3e759551860",
@@ -334,5 +343,19 @@
         "physicalBandOrderVerified": true
       }
     ]
+  },
+  "aoRuntimePreparation": {
+    "procedure": "../../../images/sources/vehicles/hotchkiss-h35-ao-512/prepare.py",
+    "report": "../../../images/sources/vehicles/hotchkiss-h35-ao-512/preparation.json",
+    "size": [
+      512,
+      512
+    ],
+    "filter": "Lanczos",
+    "encoding": "smallest WebP with channel error <= 12/255 from resized source",
+    "sharedByBothRegisteredLooks": true,
+    "colouredTexturesUnchanged": true,
+    "originalPngMastersRetainedAt1024": true,
+    "browserOrRenderChecked": false
   }
 }

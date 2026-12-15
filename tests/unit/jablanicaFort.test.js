@@ -7,11 +7,11 @@ import { buildFort, standing } from '/scenes/jablanica/Fort.js'
 import World from '/core/World.js'
 
 register('./setup/ammo-node.js', import.meta.url)
-let PhysicsWorld, FortPhysics, CannonScene, Ammo
+let PhysicsWorld, FortPhysics, breachHits, CannonScene, Ammo
 before(async() => {
   createPageElements()
   PhysicsWorld = (await import('/core3d/physics/PhysicsWorld.js')).default
-  FortPhysics = (await import('/scenes/jablanica/FortPhysics.js')).default
+  ;({ default: FortPhysics, breachHits } = await import('/scenes/jablanica/FortPhysics.js'))
   CannonScene = (await import('/scenes/jablanica/Main.js')).default
   const physics = await import('/core3d/physics/index.js')
   await physics.ammoReady
@@ -103,13 +103,13 @@ test('the first impacts cannot move masonry, while repeated hits breach a local 
   const bodies = new Map(stones.map(part => [part, part.userData.body]))
   const hit = stones.find(part => part.position.y < .2 && Math.abs(part.position.x) < .3)
   const point = hit.position.clone().add(new THREE.Vector3(.2, 0, .1))
-  for (let shot = 0; shot < 3; shot++) {
+  for (let shot = 0; shot < breachHits - 1; shot++) {
     game.explode(point)
     advance(physics, 1)
     assert.equal(fortPhysics.fixed.size, stones.length)
     assert.equal(standing(stones), stones.length)
   }
-  for (let shot = 0; shot < 3; shot++) game.explode(point)
+  for (let shot = 0; shot < breachHits - 1; shot++) game.explode(point)
   assert.ok(fortPhysics.fixed.size > 0, 'distant masonry stays fixed')
   assert.ok(fortPhysics.fixed.size < stones.length, 'nearby masonry becomes dynamic')
   for (const part of stones) {
@@ -138,8 +138,8 @@ test('focused repeated blasts can eventually release the whole fort without perm
       return nearby > best.nearby ? { part, nearby } : best
     }, { part: remaining[0], nearby: 0 }).part
     const point = target.position.clone().add(new THREE.Vector3(0, -.05, .2))
-    for (let hit = 0; hit < 4; hit++) game.explode(point)
-    shots += 4
+    for (let hit = 0; hit < breachHits; hit++) game.explode(point)
+    shots += breachHits
   }
   advance(game.physics, 5)
   t.diagnostic(`Full release: ${shots} shots, ${standing(game.stones)} parts near their starting places`)
@@ -188,7 +188,7 @@ test('the stones are drawn together, each where its body lies, and the fragments
   assert.ok(built.every(stone => !stone.material.visible), 'no stone draws itself')
 
   const point = built.find(part => part.position.y < .2 && Math.abs(part.position.x) < .3).position.clone()
-  for (let shot = 0; shot < 6; shot++) game.explode(point)
+  for (let shot = 0; shot < breachHits; shot++) game.explode(point)
   const strip = built.find(part => part.userData.fragments && stones.includes(part))
   game.fortPhysics.fracture(strip)
   advance(physics, 2)

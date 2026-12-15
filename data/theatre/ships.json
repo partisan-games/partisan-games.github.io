@@ -1,0 +1,349 @@
+{
+  "notes": ["Brodovi Mornarice NOVJ, njihovih protivnika i saveznika na Jadranu; istraživanje sa izvorima je u [mornarici](/docs/references/ww2-yu/mornarica/README.md)."],
+  "records": [
+    {
+      "name": "NB-1",
+      "type": "naoružani brod NOVJ",
+      "country": "Italija",
+      "armies": ["partizani"],
+      "tons": "120",
+      "armament": "40 mm, 4 × 20 mm, 15 mm, 2 × 8 mm",
+      "crew": "16",
+      "whereWhen": "Nemački HZ-9, bivša italijanska koča, zaplenjen na Hvaru 12. 1943; potopljen avionima u Telašćici 20. 3. 1944",
+      "sources": "[Pribilović, str. 111, 123, 486](https://znaci.org/00003/652.pdf)"
+    },
+    {
+      "name": "NB-2 „Koča”",
+      "type": "naoružani brod NOVJ",
+      "country": "Italija",
+      "armies": ["partizani"],
+      "tons": "120",
+      "armament": "40 mm, 2 × 20 mm, 2 × 8 mm",
+      "crew": "14",
+      "whereWhen": "Nemački HZ-8, zaplenjen 12. 1943; potopili ga S-36 i S-61 kod Lastova 17. 3. 1944",
+      "sources": "[Pribilović, str. 111, 192, 486](https://znaci.org/00003/652.pdf)"
+    },
+    {
+      "name": "NB-3 „Jadran”",
+      "type": "naoružani brod NOVJ, tunolovac",
+      "country": "Jugoslavija",
+      "armies": ["partizani"],
+      "tons": "64",
+      "armament": "40 mm, 3 × 20 mm, četvorocevni i 2 dvocevna 12,7 mm, 3 × 8 mm, raketni bacač",
+      "crew": "24",
+      "whereWhen": "Od 12. 1943; oborio Messerschmitt kod Visa u aprilu 1944; Kvarnerski sastav i Trst, maj 1945",
+      "sources": "[Pribilović, str. 114, 486](https://znaci.org/00003/652.pdf), [Zbornik, str. 413, 449](https://znaci.org/00003/740.pdf)"
+    },
+    {
+      "name": "NB-4 „Topčider”",
+      "type": "naoružani brod NOVJ, motorni jedrenjak",
+      "country": "Jugoslavija",
+      "armies": ["partizani"],
+      "tons": "33",
+      "armament": "40 mm, 4 × 20 mm, 2 × 8 mm",
+      "crew": "19",
+      "whereWhen": "Od 2. 1944; od 6. 1944. bolnički brod sa 24 kreveta i 2 × 20 mm; Rijeka 15. 5. 1945",
+      "sources": "[Pribilović, str. 163, 270, 486](https://znaci.org/00003/652.pdf), [Zbornik, str. 474](https://znaci.org/00003/740.pdf)"
+    },
+    {
+      "name": "NB-5 „Ivan”",
+      "type": "naoružani brod NOVJ, putnički motorni brod",
+      "country": "Jugoslavija",
+      "armies": ["partizani"],
+      "tons": "80",
+      "armament": "2 × 20 mm, 6 × 8 mm",
+      "crew": "14",
+      "whereWhen": "Trogir 1943; potopljen avionima kod Hvara 27. 12. 1943",
+      "sources": "[Pribilović, str. 56, 486](https://znaci.org/00003/652.pdf)"
+    },
+    {
+      "name": "NB-6 „Napredak”",
+      "type": "naoružani brod NOVJ, tunolovac",
+      "country": "Jugoslavija",
+      "armies": ["partizani"],
+      "tons": "30",
+      "armament": "40 mm, 2 × 20 mm, 4 × 8 mm; isprva protivtenkovski top 47 mm",
+      "crew": "16",
+      "whereWhen": "Bol 1943; potopljen avionima kod Kornata 20. 3. 1944",
+      "sources": "[Pribilović, str. 56, 486](https://znaci.org/00003/652.pdf)"
+    },
+    {
+      "name": "NB-7 „Enare II”",
+      "type": "naoružani brod NOVJ, ribarski kočar",
+      "country": "Jugoslavija",
+      "armies": ["partizani"],
+      "tons": "35",
+      "armament": "40 mm, 20 mm, 4 × 8 mm; isprva top 47 mm",
+      "crew": "17",
+      "whereWhen": "Iž 1943; potonuo posle sudara sa NB-8 kod Mljeta 22/23. 4. 1944",
+      "sources": "[Pribilović, str. 46, 486](https://znaci.org/00003/652.pdf)"
+    },
+    {
+      "name": "NB-8 „Kornat”",
+      "type": "naoružani brod NOVJ",
+      "country": "Jugoslavija",
+      "armies": ["partizani"],
+      "tons": "61",
+      "armament": "40 mm, 3 × 20 mm, 3 × 8 mm",
+      "crew": "23",
+      "whereWhen": "Vrboska 12. 1943; odbio četiri nemačka broda kod Blitvenice 31. 5./1. 6. 1944; nasukan kod Bola 24/25. 7. 1944",
+      "sources": "[Pribilović, str. 486](https://znaci.org/00003/652.pdf), [Zbornik, str. 408–409](https://znaci.org/00003/740.pdf)"
+    },
+    {
+      "name": "NB-9 „Biokovac”",
+      "type": "naoružani brod NOVJ, stražarski čamac",
+      "country": "Italija",
+      "armies": ["partizani"],
+      "tons": "15",
+      "armament": "13 mm, 4 × 8 mm; isprva 2 mitraljeza i minobacač 45 mm",
+      "crew": "9",
+      "whereWhen": "Zaplenjen na Hvaru 9. 1943; sa „Turistom” zarobio „Jadro” 8/9. 12. 1943; potopio ga britanski razarač u Viškom kanalu 19/20. 2. 1944",
+      "sources": "[Pribilović, str. 39, 112, 197, 486](https://znaci.org/00003/652.pdf)"
+    },
+    {
+      "name": "NB-10 „Sloga”",
+      "type": "naoružani brod NOVJ, motorni brod",
+      "country": "Jugoslavija",
+      "armies": ["partizani"],
+      "tons": "28",
+      "armament": "20 mm, 3 × 8 mm",
+      "crew": "10",
+      "whereWhen": "Gradac; zarobila ga tri nemačka desantna čamca kod Mljeta 8. 2. 1944",
+      "sources": "[Pribilović, str. 486](https://znaci.org/00003/652.pdf)"
+    },
+    {
+      "name": "NB-11 „Crvena zvijezda”",
+      "type": "naoružani brod NOVJ, motorni jedrenjak",
+      "country": "Italija",
+      "armies": ["partizani"],
+      "tons": "180",
+      "armament": "40 mm, 2 × 37 mm, 4 × 20 mm, 2 dvocevna 12,7 mm, 2 × 8 mm, minobacači 81 i 35 mm",
+      "crew": "29",
+      "whereWhen": "Italijanski „Stella Bianca”, nemački protivpartizanski brod, zaplenjen kod Oliba 27. 4. 1944; na mini kod Suska 1. 4. 1945",
+      "sources": "[Pribilović, str. 270, 486](https://znaci.org/00003/652.pdf), [Zbornik, str. 449](https://znaci.org/00003/740.pdf)"
+    },
+    {
+      "name": "NB-12 „Borac”",
+      "type": "naoružani brod NOVJ, ribarska koča",
+      "country": "Italija",
+      "armies": ["partizani"],
+      "tons": "60",
+      "armament": "40 mm, 4 × 20 mm, 2 × 8 mm",
+      "crew": "20",
+      "whereWhen": "Predali saveznici bazi u Italiji, 1944",
+      "sources": "[Pribilović, str. 271, 486](https://znaci.org/00003/652.pdf)"
+    },
+    {
+      "name": "NB-13 „Partizan”",
+      "type": "naoružani brod NOVJ, tunolovac",
+      "country": "Jugoslavija",
+      "armies": ["partizani"],
+      "tons": "24",
+      "armament": "2 × 40 mm, 3 × 20 mm, 2 × 8 mm",
+      "crew": "20",
+      "whereWhen": "Tunolovac „Jadran” iz Crikvenice, naoružan u Monopoliju 20. 6. 1944; potopili ga saveznički avioni kod Oliba 21. 10. 1944",
+      "sources": "[Pribilović, str. 296, 486](https://znaci.org/00003/652.pdf), [Zbornik, str. 434](https://znaci.org/00003/740.pdf)"
+    },
+    {
+      "name": "NB-14 „Pionir”",
+      "type": "naoružani brod NOVJ",
+      "country": "Jugoslavija",
+      "armies": ["partizani"],
+      "tons": "33",
+      "armament": "2 × 40 mm, 20 mm, dvocevni 20 mm, 2 dvocevna 12,7 mm",
+      "crew": "22",
+      "whereWhen": "„K-16” NDH u nemačkoj službi, potopljen 14. 4. 1944, izvađen u Vrboskoj; od 22. 8. 1944; Trst, maj 1945",
+      "sources": "[Pribilović, str. 316, 486](https://znaci.org/00003/652.pdf), [Zbornik, str. 449](https://znaci.org/00003/740.pdf)"
+    },
+    {
+      "name": "NB-15 „Split”",
+      "type": "naoružani brod NOVJ, desantno-jurišni čamac",
+      "country": "Nemačka",
+      "armies": ["partizani"],
+      "tons": "23",
+      "armament": "2 dvocevna 12,7 mm",
+      "crew": "8",
+      "whereWhen": "Nemački čamac tipa „I”, izvađen u Vrboskoj; od 22. 8. 1944",
+      "sources": "[Pribilović, str. 316, 396, 486](https://znaci.org/00003/652.pdf)"
+    },
+    {
+      "name": "„Partizanka”",
+      "type": "brod Štaba Mornarice NOVJ, motorna jahta",
+      "country": "Jugoslavija",
+      "armies": ["partizani"],
+      "tons": "62",
+      "armament": "3 × 20 mm, 2 raketna bacača",
+      "crew": "12",
+      "whereWhen": "Bivša jahta „Lala IV”; specijalni zadaci 1944–1945",
+      "sources": "[Pribilović, str. 232](https://znaci.org/00003/652.pdf)"
+    },
+    {
+      "name": "KS-5",
+      "type": "torpedni čamac NOVJ",
+      "country": "Nemačka",
+      "armies": ["NDH", "partizani"],
+      "tons": "18",
+      "armament": "2 torpedne cevi 450 mm, 15 mm, dvocevni 12,7 mm, 3 × 7,9 mm",
+      "whereWhen": "Nemački obalni torpedni čamac NDH, prebegao iz Rijeke u Ankonu 15. 12. 1944; Split 1945",
+      "sources": "[Pribilović, str. 396](https://znaci.org/00003/652.pdf)"
+    },
+    {
+      "name": "Patrolni čamac PČ",
+      "type": "patrolni čamac NOVJ, ribarski motorni leut",
+      "country": "Jugoslavija",
+      "armies": ["partizani"],
+      "tons": "3–15",
+      "armament": "1–2 × 8 mm; PČ-53 „Zora” 2 × 20 i dvocevni 12,7 mm",
+      "crew": "4–10",
+      "whereWhen": "PČ-41 do PČ-82 na srednjem Jadranu 1943–1945; 69 na kraju rata; PČ-8 „Udarnik” prvi u Trstu 5. 5. 1945",
+      "sources": "[Pribilović, str. 488–490](https://znaci.org/00003/652.pdf), [Zbornik, str. 29, 439, 449–450](https://znaci.org/00003/740.pdf)"
+    },
+    {
+      "name": "Desantni splav MS",
+      "type": "desantni splav NOVJ",
+      "country": "Britanija",
+      "armies": ["partizani"],
+      "tons": "35",
+      "crew": "4",
+      "whereWhen": "MS-1 do MS-12 od saveznika 1944, tri flotile po šest uz 4. sektor; desanti na kvarnerska ostrva i Istru 1945",
+      "sources": "[Pribilović, str. 296, 491](https://znaci.org/00003/652.pdf), [Zbornik, str. 34–36, 238–239](https://znaci.org/00003/740.pdf)"
+    },
+    {
+      "name": "Dragerska koča D",
+      "type": "minolovac NOVJ, ribarska koča",
+      "country": "Jugoslavija",
+      "armies": ["partizani"],
+      "whereWhen": "D-1 do D-8 sa improvizovanim minolovkama, 1945",
+      "sources": "[Zbornik, str. 477](https://znaci.org/00003/740.pdf)"
+    },
+    {
+      "name": "Schnellboot",
+      "type": "torpedni čamac",
+      "country": "Nemačka",
+      "armies": ["Nemci"],
+      "tons": "50",
+      "armament": "2 torpedne cevi, 3 × 20 mm",
+      "whereWhen": "3., 7. i 24. flotila; S-36 i S-61 potapaju NB-2 17. 3. 1944; S-55 potopljen 10. 1. 1944",
+      "sources": "[Pribilović, str. 139, 150, 192](https://znaci.org/00003/652.pdf), [Zbornik, str. 273](https://znaci.org/00003/740.pdf)"
+    },
+    {
+      "name": "Razarač TA",
+      "type": "razarač i velika torpiljarka",
+      "country": "Italija",
+      "armies": ["Nemci"],
+      "armament": "razarač 6 × 120 i 4 × 37 mm; torpiljarka 3 × 100 i 2 × 37 mm",
+      "whereWhen": "Bivši italijanski brodovi pod nemačkom zastavom (TA-20, TA-21, TA-22), Jadran 1943–1945",
+      "sources": "[Pribilović, str. 150](https://znaci.org/00003/652.pdf), [Zbornik, str. 274, 277](https://znaci.org/00003/740.pdf)"
+    },
+    {
+      "name": "Marinefährprahm (F)",
+      "type": "artiljerijska maona",
+      "country": "Nemačka",
+      "armies": ["Nemci"],
+      "armament": "3 topa 88 mm i 20 mm",
+      "whereWhen": "Više od 30 na Jadranu 1944–1945; tri kod Bakra 13. 4. 1945",
+      "sources": "[Zbornik, str. 39, 277, 565](https://znaci.org/00003/740.pdf)"
+    },
+    {
+      "name": "Siebelfähre",
+      "type": "desantni splav sa dva trupa",
+      "country": "Nemačka",
+      "armies": ["Nemci"],
+      "tons": "50",
+      "whereWhen": "10. desantna flotila, Split; do 200 vojnika, 4 kamiona ili 2 tenka",
+      "sources": "[Pribilović, str. 89](https://znaci.org/00003/652.pdf)"
+    },
+    {
+      "name": "Desantno-jurišni čamac „I”",
+      "type": "desantno-jurišni čamac",
+      "country": "Nemačka",
+      "armies": ["Nemci"],
+      "tons": "35",
+      "armament": "20 mm, 15 mm",
+      "whereWhen": "10. desantna flotila, Split 1944; zarobljavaju NB-10 kod Mljeta 8. 2. 1944",
+      "sources": "[Pribilović, str. 150](https://znaci.org/00003/652.pdf), [Zbornik, str. 450](https://znaci.org/00003/740.pdf)"
+    },
+    {
+      "name": "Niobe",
+      "type": "krstarica",
+      "country": "Jugoslavija",
+      "armies": ["Nemci"],
+      "whereWhen": "Bivša jugoslovenska „Dalmacija”; nasukana kod Silbe 19. 12. 1943, uništili je MTB-298 i MTB-276",
+      "sources": "[Pribilović, str. 117](https://znaci.org/00003/652.pdf), [Zbornik, str. 30](https://znaci.org/00003/740.pdf)"
+    },
+    {
+      "name": "Torpedni čamac KS",
+      "type": "torpedni čamac",
+      "country": "Italija",
+      "armies": ["NDH"],
+      "whereWhen": "22. flotila sa 8 čamaca u nemačkoj službi, Rijeka 1944",
+      "sources": "[Zbornik, str. 280](https://znaci.org/00003/740.pdf)"
+    },
+    {
+      "name": "TA-48",
+      "type": "torpiljarka",
+      "country": "Jugoslavija",
+      "armies": ["NDH", "Nemci"],
+      "whereWhen": "Bivša jugoslovenska T-3 u službi NDH i Nemaca",
+      "sources": "[Zbornik, str. 280](https://znaci.org/00003/740.pdf)"
+    },
+    {
+      "name": "Linse",
+      "type": "eksplozivni čamac",
+      "country": "Nemačka",
+      "armies": ["Nemci"],
+      "whereWhen": "Napad na Split 12. 2. 1945",
+      "sources": "[Pribilović, str. sl. 96](https://znaci.org/00003/652.pdf)"
+    },
+    {
+      "name": "MTB",
+      "type": "torpedni čamac",
+      "country": "Britanija",
+      "armies": ["Britanci"],
+      "whereWhen": "24. i 57. flotila, Vis i Ist 1944–1945 (MTB-226, 276, 279, 297, 298, 637, 649, 651)",
+      "sources": "[Pribilović, str. 117](https://znaci.org/00003/652.pdf), [Zbornik, str. 260–263](https://znaci.org/00003/740.pdf)"
+    },
+    {
+      "name": "MGB i ML",
+      "type": "topovnjača i motorni patrolni čamac",
+      "country": "Britanija",
+      "armies": ["Britanci"],
+      "whereWhen": "Obalne snage na Visu i Istu 1944–1945; HDML-1163 potopljen kod Maknara 4/5. 1. 1945",
+      "sources": "[Zbornik, str. 260–263, 279](https://znaci.org/00003/740.pdf)"
+    },
+    {
+      "name": "LCI i LCT",
+      "type": "desantni brod",
+      "country": "Britanija",
+      "armies": ["Britanci"],
+      "whereWhen": "18 manjih desantnih brodova na Visu, leto 1944; desanti na kvarnerska ostrva 1945",
+      "sources": "[Zbornik, str. 260–261, 439](https://znaci.org/00003/740.pdf)"
+    },
+    {
+      "name": "HMS Delhi",
+      "type": "krstarica",
+      "country": "Britanija",
+      "armies": ["Britanci"],
+      "whereWhen": "Split 11. 11. 1944",
+      "sources": "[Zbornik, str. 263](https://znaci.org/00003/740.pdf)"
+    },
+    {
+      "name": "HMS Colombo",
+      "type": "krstarica",
+      "country": "Britanija",
+      "armies": ["Britanci"],
+      "whereWhen": "Zadar od 19. 11. 1944; nemački torpedni čamci je napadaju 18/19. 1. 1945",
+      "sources": "[Zbornik, str. 263–266, 279](https://znaci.org/00003/740.pdf)"
+    },
+    {
+      "name": "U-boot tip VII",
+      "type": "podmornica",
+      "country": "Nemačka",
+      "armies": ["Nemci"],
+      "variants": "C",
+      "whereWhen": "Pula, nemačka baza podmornica 1943–1944: U-81 potopljen u luci bombama američkih aviona 9. 1. 1944, izvađen 22. 4. 1944. i izrezan; još dve nemačke podmornice na popravci u Puli",
+      "sources": "[U-81](https://en.wikipedia.org/wiki/German_submarine_U-81_(1941)), [uboat.net, poslednja patrola U-81](https://www.uboat.net/boats/patrols/patrol_3612.html), [Frka, Navy Operations in the Adriatic](https://www.parkvojaskezgodovine.si/wp-content/uploads/2023/03/Navy-Operations-in-the-Adriatic-from-September-1943-to-May-1945_Danijel-Frka_ANG.pdf)",
+      "models": ["3d/brodovi/u-boot"]
+    }
+  ]
+}

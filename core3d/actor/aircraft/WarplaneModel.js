@@ -95,6 +95,9 @@ function onShaft(part, mesh) {
  */
 export const propellerTurn = (speed, dt) => Math.min(speed * dt, Math.PI / 8)
 
+/** The states in which a plane has its wheels out, the parts of its model named Gear_1, Gear_2…; in flight it draws them up. */
+const gearStates = new Set(['still', 'land'])
+
 /** How high above a plane's middle its smoke trails, a share of its height: low on its fuselage (owner). */
 const smokeHeight = .2
 
@@ -104,7 +107,8 @@ const smokeHeight = .2
  * `propellerPlace`, or the blades of `discPropellers` over the discs its model has for them, smoke trailing once hit with `smokesBelow` of its health or less left, from the first hit by default, low on its fuselage, its engine while it flies and, when it comes down shot, the
  * blast and crash of its fall, its wreck burning and the scorch on the ground under it, which `impactAt(from, direction, far)` finds, as `worldQueries` gives; its bombs or rockets,
  * if it has them, and the blast and bang where each one bursts; the bombs its model carries outside, its parts named
- * Bomb_1, Bomb_2…, are gone from it one by one as it drops its first. It only reads the body.
+ * Bomb_1, Bomb_2…, are gone from it one by one as it drops its first. Its wheels, if its model has them apart, are out only
+ * as `gearStates` says. It only reads the body.
  */
 export default class WarplaneModel {
   constructor(body, { mesh, propeller, propellerPlace = [0, .63, -.5], propellerNames = [], discPropellers, impactAt, smokesBelow = 1 }) {
@@ -141,6 +145,10 @@ export default class WarplaneModel {
       if (/^Bomb_\d+$/.test(part.name)) this.carried.push(part)
     })
     this.carried.sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }))
+    this.gear = []
+    this.mesh.traverse(part => {
+      if (/^Gear_\d+$/.test(part.name)) this.gear.push(part)
+    })
     this.bursts = new Map()
     this.engineSound = new Sound('engine-aircraft.mp3', { volume: .25, loop: true, profile: 'engine', spatial: audioPoint(this) })
     this.crashSound = new Sound('metal-impact.mp3', { profile: 'impact', spatial: audioPoint(this) })
@@ -267,6 +275,11 @@ export default class WarplaneModel {
     }
     // the smoke trails longer the more of its health it has lost, whatever its health
     this.smoke?.update(dt, t, { min: 5 * body.health.current / body.health.maximum - 5 })
+    // its wheels are out only on the ground and as it comes down to land, drawn up in flight
+    const wheelsOut = gearStates.has(body.state)
+    this.gear.forEach(part => {
+      part.visible = wheelsOut
+    })
     // still, its propellers stand still
     if (body.state !== 'still')
       this.propellers.forEach((propeller, i) => propeller.rotateOnAxis(this.propellerAxes[i], -propellerTurn(body.speed, dt)))

@@ -15,18 +15,29 @@ export default class Missile extends Bullet {
     this.bursts = 0
   }
 
+  /**
+   * Flies on; a step that reaches the ground stops on it, still in flight, so what it passed through on the way is hit
+   * first, and only the next step bursts it on the ground.
+   */
   update(dt) {
+    if (this.grounded && this.state === 'flight') {
+      this.grounded = false
+      this.from = null
+      this.bursts++
+      this.setState('idle')
+      return
+    }
     super.update(dt)
     if (this.state !== 'flight') return
     const ground = this.groundAt(this.x, this.z)
     if (this.y > ground) return
     this.y = ground
-    this.bursts++
-    this.setState('idle')
+    this.grounded = true
   }
 
   strike(hit) {
     super.strike(hit)
+    this.grounded = false
     this.bursts++
   }
 }

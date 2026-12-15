@@ -28,7 +28,7 @@ MODELS = ASSETS / 'models'
 PIXEL_ART = ASSETS.parent / 'data/pixelArt.json'
 # each model: its folder, per material the name of its picture and how many colours it takes, and whether it is a plane
 # models that wear their original by default, the pixel art in pixel-art/ beside it (owner)
-WEAR_ORIGINAL = {'proleterka'}
+WEAR_ORIGINAL = {'proleterka', 'ju-52'}
 SUBJECTS = {
     # the big pictures of the airframe take more colours than the small parts; a white speck's two pixels stay its own
     'do-17': ('aircraft/dornier-do-17', {

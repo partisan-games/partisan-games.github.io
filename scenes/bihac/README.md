@@ -4,6 +4,8 @@
 
 ## Pravila
 
+Bihać je među glavnim igrama na naslovnoj, na hronološkom mestu posle Partisan Railway. [Razgovor](Dialogue.js) ostaje otvoren dok igrač ne potvrdi **Continue**; nema tajmera za čitanje. Dok se čita, likovi i kretanje miruju, a drugi razgovor ne može da zameni postojeći. Potvrda vraća upravljanje, dok odlazak i povratak ponovo pokreću sagovornikovu poruku.
+
 Avantura bez borbe: igrač traži gde se sastaje AVNOJ. Lik progovori kad mu igrač priđe, porukom na ekranu, i ponovi je kad se igrač vrati; ko još nije na redu kaže da je zauzet. Redom ga upućuju dalje: stražarka na polazištu u narodni odbor, službenik odbora s lecima kod učiteljice tečaja opismenjavanja, učiteljica kod kurira, kurir s izveštajem u Vrhovni štab, a Tito, u izgledu komandanta iz 1942, kaže da je zasedanje u dvorani kod Klostera (vlasnik). Odbor i štab imaju natpis, a dvorana stoji iza izlaza iz lavirinta: vrata su zatvorena dok Tito ne pošalje igrača, a ulazak u dvoranu je pobeda. Likovi su izmišljeni, umetnička rekonstrukcija.
 
 <a id="bihać-novembar-1942"></a>

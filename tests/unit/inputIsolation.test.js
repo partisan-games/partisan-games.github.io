@@ -219,6 +219,8 @@ test('shooting handlers reject inactive phases and UI clicks, and aim at the tri
   const button = document.createElement('button')
   document.body.append(button)
   t.after(() => button.remove())
+  // a shot that lands fells for sure, though Otpisani lets some live through it
+  t.mock.method(Math, 'random', () => 0)
   for (const SceneType of [Neretva, Otpisani]) {
     let shots = 0, hits = 0, aim = null
     // a soldier standing in each row and an occupier, all drawn where the click lands

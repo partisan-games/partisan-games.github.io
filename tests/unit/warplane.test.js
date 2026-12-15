@@ -8,6 +8,7 @@ import WarplaneKeys from '/core/gameplay/controllers/WarplaneKeys.js'
 import Interceptor, { interceptor } from '/core/gameplay/bodies/aircraft/Interceptor.js'
 import GunTurrets, { gunTurrets } from '/core/gameplay/bodies/aircraft/GunTurrets.js'
 import { durability } from '/core/gameplay/durability.js'
+import { firstHit } from '/core/gameplay/bodies/projectiles/hits.js'
 
 const near = (actual, expected, within = 1e-6) => assert.ok(Math.abs(actual - expected) <= within, `${actual} is not ${expected}`)
 
@@ -312,4 +313,24 @@ test('a bomber flies, lasts, fires and hits as its model does', () => {
   guns.update(1 / 30)
   const [round] = guns.rounds.projectiles
   assert.ok(round.damage >= gunTurrets.damage.min * 2, `twice the firepower: ${round.damage}`)
+})
+
+test('a warplane is hit along its fuselage and across its wings, not turned a quarter round', () => {
+  // as wide across the wings as a B-24, longer across than along
+  const plane = new Warplane({ size: { length: 20, height: 5, width: 33 }, clock: new GameClock() })
+  const struck = (x, z) => Boolean(firstHit({ start: { x, y: plane.y + 20, z }, end: { x, y: plane.y - 20, z } }, [plane]))
+  assert.ok(struck(15, 0), 'out on a wing')
+  assert.ok(!struck(0, 15), 'ahead of its nose')
+})
+
+test('the aim glides with the plane\'s height, not in jumps of a fast rocket\'s flight between two looks', () => {
+  const fast = { ...ordnance.rocket, speed: 400, dive: Math.PI / 4, life: 2 }
+  const plane = new Warplane({ clock: new GameClock(), groundAt: () => 0, ordnance: fast })
+  const aims = [60, 60.25, 60.5, 60.75, 61].map(height => {
+    plane.y = height
+    return plane.aim().z
+  })
+  // a rocket at 45° strikes as much farther ahead as the plane is higher, here a quarter of a metre a look
+  aims.slice(1).forEach((z, i) => assert.ok(Math.abs(aims[i] - z - .25 * (1 + plane.speed / (400 * Math.SQRT1_2))) < .05,
+    `from ${aims[i]} to ${z}`))
 })

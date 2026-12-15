@@ -14,3 +14,5 @@ Dvadeset četiri jednobojna materijala (cevi, topovi, kupole, nepokretni delovi)
 
 Ima samo pixel art izgled (vlasnik); slike izvornog izgleda ostaju u modelu samo kao izvor rasporeda pixel art slika ([bomberLooks.js](../../../../core3d/actor/aircraft/bomberLooks.js)). Bez teksture svi delovi sa slikom imaju istu boju, maslinastozelenu boju krila iz pixel art slike (vlasnik) (`extras.bare`, iz `BARE_COLOURS` u [paint-vehicles.py](../../../../scripts/paint-vehicles.py)).
 Materijali sa slikom i jednobojni delovi su mat (hrapavost .9, kao boja tenkova), a senke u uglovima su već upečene.
+
+Skrivene strane i naličja skinuti su [glb-without-backfaces.py](../../../../scripts/glb-without-backfaces.py) i [glb-without-hidden.py](../../../../scripts/glb-without-hidden.py), sa 13.753 na 12.254 trouglova; elise i pokretni delovi ostali su celi, a snimci iz osam uglova su isti.

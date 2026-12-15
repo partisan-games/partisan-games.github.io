@@ -3,7 +3,6 @@ import turretKeys, { turretsOf } from '../turretKeys.js'
 import { requestModels } from '/core3d/assets/models.js'
 import makeCharacter from '/core3d/actor/characters/makeCharacter.js'
 import * as pool from '/core3d/actor/derived/ww2Vehicles.js'
-import { inCatalog } from '../outOfWar.js'
 import modelStatistics from '/data/modelStatistics.json' with { type: 'json' }
 
 const subgroups = { lightTank: 'Tenkovi', mediumTank: 'Tenkovi', heavyTank: 'Tenkovi', armoredCar: 'Oklopna vozila',
@@ -16,7 +15,7 @@ const subgroups = { lightTank: 'Tenkovi', mediumTank: 'Tenkovi', heavyTank: 'Ten
 const statisticsOf = id => modelStatistics[id] ?? modelStatistics[id.replace(/(-lowpoly|-top|-paper|-detailed)?(-\d+)?$/, '')]
 
 /** The vehicles of the pool, each a body of a game no game uses yet (owner, 2026-12-03). */
-export const vehicles = Object.entries(pool.vehicles).filter(inCatalog).map(([id, { name, kind, paint, model: made, looks }]) => ({
+export const vehicles = Object.entries(pool.vehicles).map(([id, { name, kind, paint, model: made, looks }]) => ({
   id: `${id}-3d`, name, block: pool, stage: Stage3D, catalogGroup: ['Vozila'],
   subgroup: subgroups[kind],
   looks: looks?.map(({ id: look, name: lookName, model: other }) => ({ id: look, name: lookName, value: other ?? made })),

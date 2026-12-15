@@ -22,8 +22,13 @@ const lead = .4
  * side, a way every `weave` seconds, and only then lines up; guesses, not measured on players.
  */
 const settle = 150, weave = 1
-/** The metres around a civil house a player keeps his ring from, so as not to strike it. */
-const spare = 8
+/**
+ * The metres around a civil house, a cart, a refugee or his horse a player keeps his ring from, so that neither the
+ * rocket nor its blast, which fells a man about 8 m off, strikes them.
+ */
+const spare = 10
+/** What costs points, which a player spares. */
+const civil = new Set(['civil', 'civilian', 'horse'])
 
 /** The points of what a player fires at, as the scene scores them; civil houses and what scores nothing he spares. */
 const points = { 'fleeing-train': 60, factory: 50, bridge: 40, train: 30, flak: 20, 'armored-car': 20, tank: 25, tower: 15,
@@ -41,16 +46,16 @@ const pilot = order => (scene, keys, aims) => {
   if (!aim) return
   // only what the ring has not yet passed can still be struck
   const living = buildings.map(({ body }) => body)
-    .filter(body => body.alive && body.kind in points && body.z < aim.z + body.size.length / 2 && Math.abs(body.x) <= player.limit)
+    .filter(body => body.alive && body.kind in points && body.z < aim.z + body.size.width / 2 && Math.abs(body.x) <= player.limit)
   if (!living.includes(aims.target)) {
     aims.target = living.sort((a, b) => order(a, b) || b.z - a.z)[0]
     aims.seen = reaction
   }
   const { target } = aims
-  // whatever the ring passes over, he fires at
-  const onTarget = body => Math.abs(body.x - aim.x) <= across + body.size.width / 2
-    && Math.abs(body.z - aim.z) <= body.size.length / 2 + across
-  const civilNear = buildings.some(({ body }) => body.kind === 'civil' && body.alive
+  // whatever the ring passes over, he fires at; a landmark's length lies across the route, along x, as its hit box
+  const onTarget = body => Math.abs(body.x - aim.x) <= across + body.size.length / 2
+    && Math.abs(body.z - aim.z) <= body.size.width / 2 + across
+  const civilNear = buildings.some(({ body }) => civil.has(body.kind) && body.alive
     && Math.hypot(body.x - aim.x, body.z - aim.z) < spare)
   if (living.some(onTarget) && !civilNear) player.dropBomb()
   const swing = Math.floor(scene.session.clock.now / weave) % 2 ? 1 : -1

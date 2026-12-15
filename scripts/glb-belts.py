@@ -26,7 +26,6 @@ from mathutils import Matrix, Vector
 LINKS = {
     'panzer-iii-l': 93, 'panzer-iii-n': 93,  # Kgs 61/400/120 (Jentz, Panzer Tracts 3-3)
     'jagdpanzer-iv': 99, 'jagdpanzer-iv-l70': 99,  # the Panzer IV's track
-    'panther-a-2': 87,
     'panzer-i': 99,  # lonesentry.com
     'jagdpanzer-38t': 96,  # Hetzer, armorama.com forum after a published source
     **dict.fromkeys(('m4a1-sherman', 'm4a3-sherman', 'sherman-76-lowpoly', 'sherman-firefly'), 79),  # VVSS
@@ -51,7 +50,6 @@ LINKS = {
     'semovente-m42': 110,  # half of a kit's 220 links for the M13/40 family
     'panzer-ii-lowpoly': 108,
     'panzer-ii-luchs': 92,  # estimate: about 11 m round the track over a link of about 12 cm
-    't-28': 120,  # estimate: about 16.8 m round the track (the kit at 1:56) over a link of about 14 cm
     'l3': 80, 'tk3': 80, 'l6-40': 84, 'semovente-l40': 84, 'toldi': 94, 'nimrod': 104, 'zrinyi-ii': 100,
 }
 # materials of the tracks where they are not `track`: pictures of tracks in models made elsewhere; or, where the tracks
@@ -65,7 +63,6 @@ TRACKS = {
     'sherman-v': {'across': (.79, 9), 'up': (-1, .75)},
     'panzer-III-detailed': {'across': (1, 9), 'up': (-2, -.15)},
     'isu-122': {'across': (1.15, 9), 'up': (-2, .2)},
-    't-28': {'materials': {'track'}, 'level': True},
     'panzer-ii-luchs': {'materials': {'panzer-ii-lynx-tracks_2'}, 'convex': True},
     't-34-85': {'tread_metal_t34tread'}, 't-34-85-zis-s-53': {'T-34-85_track_mtr-material'},
     'sherman-us': {'US_Sherman_treads_mat_1'}, 'm4-sherman-lowpoly': {'VTrackL_Sherman', 'VTrackR_Sherman'},

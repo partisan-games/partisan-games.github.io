@@ -1,5 +1,8 @@
 {
  "original": {
+  "models/aircraft/messerschmitt-me-262/model.glb": "models/aircraft/messerschmitt-me-262/art-source/model.glb",
+  "models/aircraft/heinkel-he-111-b/model.glb": "models/aircraft/heinkel-he-111-b/art-source/model.glb",
+  "models/aircraft/junkers-ju-87-lowpoly-2/model.glb": "models/aircraft/junkers-ju-87-lowpoly-2/art-source/model.glb",
   "images/textures/pixel-art/terrain/beton.webp": "images/textures/terrain/beton.gif",
   "images/textures/pixel-art/terrain/concrete.webp": "images/textures/terrain/concrete.jpg",
   "images/textures/pixel-art/terrain/rocks.webp": "images/textures/terrain/rocks.jpg",
@@ -7,7 +10,6 @@
   "images/textures/pixel-art/walls/stone-wall.webp": "images/textures/walls/stone-wall.jpg",
   "models/aircraft/dornier-do-17/model.glb": "models/aircraft/dornier-do-17/art-source/model.glb",
   "models/aircraft/fieseler-fi-156-storch/model.glb": "models/aircraft/fieseler-fi-156-storch/art-source/model.glb",
-  "models/aircraft/ju52/model.glb": "models/aircraft/ju52/art-source/model.glb",
   "models/building/airfield/arched-hangar/model.glb": "models/building/airfield/arched-hangar/art-source/model.glb",
   "models/building/airfield/field-shelter/model.glb": "models/building/airfield/field-shelter/art-source/model.glb",
   "models/building/airfield/jerry-can/model.glb": "models/building/airfield/jerry-can/art-source/model.glb",
@@ -82,6 +84,7 @@
   "models/weapon/cannon/flakvierling-38/model.glb": "models/weapon/cannon/flakvierling-38/art-source/model.glb"
  },
  "pixelArt": {
+  "models/aircraft/ju52/model.glb": "models/aircraft/ju52/pixel-art/model.glb",
   "models/vehicle/train/proleterka/model.glb": "models/vehicle/train/proleterka/pixel-art/model.glb"
  }
 }

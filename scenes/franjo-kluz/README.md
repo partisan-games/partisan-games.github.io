@@ -5,7 +5,8 @@
 **Igra:** horizontalna pucačina u Potezu 25, koji leti samo napred i napada mitraljezom i bombama.
 
 - **Sletanje** završava misiju; promašena pista gubi misiju, a sletanje je namerno lako.
-- **Municija** je ograničena za ceo let, bez goriva.
+- **Dužina.** Misija traje oko dva minuta: posle prvog dela dolaze novi rasporedi istih vrsta neprijatelja (skladište, pojas PVO, kolone, poslednja linija pred pistom), bez doslovnog ponavljanja (vlasnik).
+- **Municija** je ograničena za ceo let, bez goriva; metaka ima četiri puta više nego što ih avion sam nosi, a bombi 16, koliko je Potez 25 nosio na nosačima ispod krila ([izvor](https://1000aircraftphotos.com/Contributions/BregeriePierre/9409.htm)).
 - **Šteta.** Oklop izdrži više metaka, a bomba uništava svaki cilj; oboren lovac pada goreći i na tlu uništava sve u krugu bombe.
 - **Lovci** prolaze iznad ili ispod aviona; sudar sa živim neprijateljem ruši oba, a olupina samo teško ošteti Potez. Osmatrač sam gađa lovce iza aviona, a igrač puca iz prednjeg mitraljeza.
 - **Redosled.** Misije idu redom bez ekrana izbora, sledeća ne troši žeton, a nova igra počinje prvom ([Potez](../../core/gameplay/bodies/aircraft/Potez.js), [scena](Main.js), [misije](missions.js)).
@@ -27,7 +28,7 @@
 - **Borba:** prva partizanska vazduhoplovna baza je u maju 1942. u Međuvođu, sredinom juna premeštena u Lušci Palanku; prvi borbeni letovi su 4. juna 1942. iz Prijedora i Međuvođa kod Kozare. Nemačka avijacija 6. jula uništava Potez na zemlji ([znaci.org](https://www.znaci.org/00001/115_12.pdf)). Čajavec gine ubrzo; datum se u izvorima razlikuje (4. jun ili 2. jul 1942).
 - **Kluz:** rođen u Jošiku kod Bosanske Dubice; kasnije pilot 1. lovačke eskadrile, oboren 14. septembra 1944. kod Omiša, narodni heroj ([Franjo Kluz](https://en.wikipedia.org/wiki/Franjo_Kluz)).
 
-**Protivnici u ofanzivi na Kozaru (10. jun – sredina jula 1942):** oko 15.000 Nemaca i oko 22.000 vojnika NDH (domobrani i ustaše), uz mađarske rečne monitore ili topovnjače na Savi (izvori navode 5 ili 6) i podršku artiljerije i avijacije ([Kozara Offensive](https://en.wikipedia.org/wiki/Kozara_Offensive)). Koji avioni i vozila su tačno učestvovali, opšti izvor ne kaže.
+**Protivnici u ofanzivi na Kozaru (10. jun – sredina jula 1942):** oko 15.000 Nemaca i oko 22.000 vojnika NDH (domobrani i ustaše), uz mađarske rečne monitore ili topovnjače na Savi (izvori navode 5 ili 6) i podršku artiljerije i avijacije ([Kozara Offensive](https://en.wikipedia.org/wiki/Kozara_Offensive)). Neprijatelj je na Kozari imao četiri eskadrile: NDH Breguet 19 iz Banje Luke i Dubice, patrole Rogožarski R-100 i Ca.311 koji 24. juna bombarduje Lušci Palanku ([Leković, str. 54–59](https://znaci.org/00001/295.pdf)); Potez 6. jula uništava nemački „foke vulf” (podtip nenaveden), a Kluz leti na Potezu 25, Čajavec na Breguetu 19 sa jednim mitraljezom u zadnjem sedištu, bombe se bacaju rukom ([Lazarević, str. 41–47](https://znaci.org/00001/239_2.pdf); [istraživanje avijacije](../../docs/references/ww2-yu/avijacija/README.md#tipovi-iz-knjiga-sa-znaciorg)). Vozila opšti izvor ne navodi.
 
 **Slike aviona:** [POT-001: Potkozarje](../../docs/references/ww2-yu/potkozarje/README.md) i [AV-001: Antifašistički vjesnik](../../docs/references/ww2-yu/antifasisticki-vjesnik/README.md).
 

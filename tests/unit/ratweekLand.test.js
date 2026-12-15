@@ -217,25 +217,28 @@ test('each destroyed kind scores its points, shown rising over it, a house costi
 
 test('the fighters come sooner the farther the bomber flies, never too soon', async() => {
   const { fighterWait } = await import('/scenes/ratweek/Main.js')
-  assert.equal(fighterWait(500), 30)
-  assert.equal(fighterWait(3000), 24)
+  assert.equal(fighterWait(500), 25)
+  assert.equal(fighterWait(3000), 19)
   assert.equal(fighterWait(50000), 12)
 })
 
-test('a fleeing train runs on for its tunnel and is gone in it, scoring nothing, unless hit first', async t => {
+test('a fleeing train runs on for its tunnel and is gone in it with its mark, scoring nothing, unless hit first', async t => {
   const scene = await standIn(t, { remove() {} })
-  const train = (u, alive = true) => ({ body: { kind: 'fleeing-train', alive, x: 0, z: -100, size: { length: 40 } },
-    model: { mesh: { rotation: { y: 0 } }, end() {} }, flight: { u, tunnel: u + 20 } })
+  const train = (u, alive = true) => ({ body: { kind: 'fleeing-train', alive, x: 0, z: -100, size: { width: 40 } },
+    model: { mesh: { rotation: { y: 0 } }, end() {} }, flight: { u, tunnel: u + 20 }, mark: {} })
   const fleeing = train(500), hit = train(500, false)
   scene.buildings = [fleeing, hit]
+  scene.addMesh(fleeing.mark)
   scene.player.targets = [fleeing.body, hit.body]
   scene.driveTrains(1)
   assert.equal(fleeing.body.z, -100 - tunnel.speed, 'it runs ahead along the railway')
   assert.equal(fleeing.body.x, railwayAt(500 + tunnel.speed))
   assert.equal(hit.body.z, -100, 'a hit one stops')
+  assert.deepEqual(scene.buildings, [fleeing, hit], 'short of the tunnel it runs on')
   scene.driveTrains(1)
   assert.deepEqual(scene.buildings, [hit], 'in the tunnel it is gone')
   assert.deepEqual(scene.player.targets, [hit.body])
+  assert.ok(!scene.meshes.has(fleeing.mark), 'its mark goes with it')
   assert.equal(scene.score, 0)
 })
 

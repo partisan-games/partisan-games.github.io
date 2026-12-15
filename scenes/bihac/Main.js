@@ -26,6 +26,7 @@ import { icons } from '/core/io/icons.js'
 import { uiTexts } from '/ui/texts.js'
 import { texts } from '/scenes/texts.js'
 import Errands, { errandOrder } from './errands.js'
+import Dialogue from './Dialogue.js'
 import createHall from './hall.js'
 import { signpost } from './boards.js'
 
@@ -153,6 +154,8 @@ export default class LiberatedCityScene extends Scene3D {
     this.fighter.face({ x: 0, z: 0 })
 
     this.errands = new Errands()
+    this.dialogue = new Dialogue(text.dialogue)
+    this.session.scope.add(() => this.dialogue.end())
     this.people = errandOrder.map(who => {
       const { description, tile, aside = 0, sign } = errandPeople[who]
       const place = maze.tilePosition(...tile)
@@ -193,6 +196,7 @@ export default class LiberatedCityScene extends Scene3D {
   }
 
   update(dt, t) {
+    if (this.dialogue?.open) return
     super.update(dt, t)
     this.talk()
     if (this.errands.hallOpen && this.hall.inside(this.fighter)) this.victory(text.victory)
@@ -203,17 +207,18 @@ export default class LiberatedCityScene extends Scene3D {
    * door that it is closed until Tito has sent him there, when it opens.
    */
   talk() {
+    if (this.dialogue.open || this.ui.screen || this.ui.outro) return
     const { errands, hall } = this
     const near = errands.arrive(errands.hallOpen ? this.people : [...this.people, this.door], this.fighter)
     if (!near) return
     if (near === this.door) {
-      this.ui.showMessage(text.closed)
+      this.dialogue.show(text.closed)
       return
     }
 
     near.body.face(this.fighter)
     const said = errands.meet(near.who)
-    this.ui.showMessage(text.lines[said])
+    this.dialogue.show(text.lines[said])
     if (errands.hallOpen && this.solids.includes(hall.door)) this.openDoor()
   }
 

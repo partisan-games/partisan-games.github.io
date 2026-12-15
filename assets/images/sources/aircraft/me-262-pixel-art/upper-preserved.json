@@ -1,0 +1,25 @@
+{
+  "upperImageSha256": "c26bf9ba3236057db985bceb86d72045fbc6778a7328a701998167bea9fb6d24",
+  "upperMaterial": {
+    "name": "cammo",
+    "pbrMetallicRoughness": {
+      "roughnessFactor": 0.6,
+      "metallicFactor": 0,
+      "baseColorTexture": {
+        "index": 0,
+        "extensions": {
+          "KHR_texture_transform": {
+            "scale": [
+              0.17045252300216582,
+              0.17045252300216582
+            ],
+            "offset": [
+              -0.49260761777335554,
+              1.7287948580782255
+            ]
+          }
+        }
+      }
+    }
+  }
+}

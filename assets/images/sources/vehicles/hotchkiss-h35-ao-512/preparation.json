@@ -1,0 +1,344 @@
+{
+  "method": "Three shared external AO maps: Lanczos 1024 to 512, smallest WebP with channel error <= 12/255. No painting or GLB writes.",
+  "outputs": [
+    {
+      "file": "assets/models/tank/hotchkiss-h35/ao-clean-body.webp",
+      "source": "assets/models/tank/hotchkiss-h35/art-source/ao-1024/ao-clean-body.webp",
+      "sourceSha256": "62ebae64bc78f305c46a4a1f07d147d2bba95ca52421eec116790bc671824581",
+      "outputSha256": "89fdf2e4c38d0660f92405d5d10f486e4adf6cd577f5aa5aaa5e581b100c886d",
+      "sourceBytes": 56868,
+      "outputBytes": 41938,
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "outputSize": [
+        512,
+        512
+      ],
+      "meanAbsoluteRoundTripByteError": 1.3282,
+      "p95AbsoluteRoundTripByteError": 7.0,
+      "losslessEncodingOfResizedPixels": false,
+      "webpQuality": 95,
+      "maximumEncodingByteError": 10,
+      "meanEncodingByteError": 0.5278,
+      "encodingByteErrorLimit": 12
+    },
+    {
+      "file": "assets/models/tank/hotchkiss-h35/ao-clean-running-gear.webp",
+      "source": "assets/models/tank/hotchkiss-h35/art-source/ao-1024/ao-clean-running-gear.webp",
+      "sourceSha256": "237903ad49507a050c354fd543b55b23d3740c754e74a9799d7f00c529e045d4",
+      "outputSha256": "e1cc0202a4c988ffa0c487a24c9e3757ffd8098d4dea2a7d4b58d33cf291bc3e",
+      "sourceBytes": 36050,
+      "outputBytes": 27790,
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "outputSize": [
+        512,
+        512
+      ],
+      "meanAbsoluteRoundTripByteError": 0.868,
+      "p95AbsoluteRoundTripByteError": 6.0,
+      "losslessEncodingOfResizedPixels": false,
+      "webpQuality": 95,
+      "maximumEncodingByteError": 10,
+      "meanEncodingByteError": 0.3059,
+      "encodingByteErrorLimit": 12
+    },
+    {
+      "file": "assets/models/tank/hotchkiss-h35/ao-clean-turret.webp",
+      "source": "assets/models/tank/hotchkiss-h35/art-source/ao-1024/ao-clean-turret.webp",
+      "sourceSha256": "9def2a16b9c24fbef6190fd159370cfd2e9ec1619a4effd6dd2f783640d832ed",
+      "outputSha256": "22a255179ba318329de9e6493851c8141acbbbd09ce790bfadaedcdf18a7dcb9",
+      "sourceBytes": 11120,
+      "outputBytes": 7558,
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "outputSize": [
+        512,
+        512
+      ],
+      "meanAbsoluteRoundTripByteError": 0.2531,
+      "p95AbsoluteRoundTripByteError": 1.0,
+      "losslessEncodingOfResizedPixels": false,
+      "webpQuality": 95,
+      "maximumEncodingByteError": 8,
+      "meanEncodingByteError": 0.106,
+      "encodingByteErrorLimit": 12
+    }
+  ],
+  "protectedFilesSha256": {
+    "assets/models/tank/hotchkiss-h35/ao-clean-body.png": "e19b9d06d9e608c2a9e875011c9e040d353c675a30d10408decd544983087c0d",
+    "assets/models/tank/hotchkiss-h35/dunkelgrau-body.webp": "29fabc63720d0456fbca516c67c17c70a2d7f621dfb0aeea0d3c4da23b94ae74",
+    "assets/models/tank/hotchkiss-h35/dunkelgrau-turret.webp": "6cf60e3001579c29f3dde6c7adf5fd475616b84b9f298968db84ef4c38b9a13e",
+    "assets/models/tank/hotchkiss-h35/tracks.webp": "5ab55b2f4e58830160e98d3b343610e2fadc572f8605e41c3a63de768212d0b1",
+    "assets/models/tank/hotchkiss-h35/art-source/dunkelgrau-turret.webp": "d01a2fc4ef68a634b257c528f006396ef5f0e4b5cdf24f3212b131cdd9e98897",
+    "assets/models/tank/hotchkiss-h35/dunkelgrau-running-gear.webp": "1cdafc01959610b4d627175d620a170b55495cda74cb8d22426a099d6b16b8c6",
+    "assets/models/tank/hotchkiss-h35.glb": "5320220c2170b5c9ff92ce30ab3ee3dfdfa343d1d1fd4e5d2d77148f527ae4f6",
+    "assets/models/tank/hotchkiss-h35/dunkelgrau.glb": "d75fdcf915c59180be450ccf459a88827c901e2a1cc2a02c28a5b6a9b70ff4e9",
+    "assets/models/tank/hotchkiss-h35/art-source/dunkelgrau-body.webp": "dd5bf16cb0e56903c03c18a839e19ae0969206e6eae011dc3a28652648757580",
+    "assets/models/tank/hotchkiss-h35/ao-clean-running-gear.png": "50c3913d5b4488ff1a914e31aa53098633c25da064eacf58c7087b7e1a18f256",
+    "assets/models/tank/hotchkiss-h35/art-source/dunkelgrau.glb": "531a68c4d3e4a0fa48646c3dad586cd70f0a505c3f71b1727c2708c5e0b64f1a",
+    "assets/models/tank/hotchkiss-h35/ao-clean-turret.png": "d1d38bd19bba92003f78d743c47747eec30d6d07bc7cd8a941c66d7adb7c29d6",
+    "assets/models/tank/hotchkiss-h35/art-source/dunkelgrau-running-gear.webp": "b97fd16657df4af0da80c0eef7d9d286999af894b25561bf7541b51a829e1c71"
+  },
+  "glbFilesByteIdentical": true,
+  "colouredTexturesByteIdentical": true,
+  "originalAOPngMastersUnchanged": true,
+  "looks": {
+    "assets/models/tank/hotchkiss-h35/dunkelgrau.glb": {
+      "before": {
+        "maps": [
+          {
+            "file": "assets/models/tank/hotchkiss-h35/ao-clean-body.webp",
+            "size": [
+              1024,
+              1024
+            ],
+            "rgbaWithMipsBytes": 5592404
+          },
+          {
+            "file": "assets/models/tank/hotchkiss-h35/dunkelgrau-body.webp",
+            "size": [
+              256,
+              256
+            ],
+            "rgbaWithMipsBytes": 349524
+          },
+          {
+            "file": "assets/models/tank/hotchkiss-h35/ao-clean-running-gear.webp",
+            "size": [
+              1024,
+              1024
+            ],
+            "rgbaWithMipsBytes": 5592404
+          },
+          {
+            "file": "assets/models/tank/hotchkiss-h35/dunkelgrau-running-gear.webp",
+            "size": [
+              256,
+              256
+            ],
+            "rgbaWithMipsBytes": 349524
+          },
+          {
+            "file": "assets/models/tank/hotchkiss-h35/ao-clean-turret.webp",
+            "size": [
+              1024,
+              1024
+            ],
+            "rgbaWithMipsBytes": 5592404
+          },
+          {
+            "file": "assets/models/tank/hotchkiss-h35/dunkelgrau-turret.webp",
+            "size": [
+              256,
+              256
+            ],
+            "rgbaWithMipsBytes": 349524
+          },
+          {
+            "file": "assets/models/tank/hotchkiss-h35/tracks.webp",
+            "size": [
+              32,
+              64
+            ],
+            "rgbaWithMipsBytes": 10924
+          }
+        ],
+        "rgbaWithMipsBytes": 17836708
+      },
+      "after": {
+        "maps": [
+          {
+            "file": "assets/models/tank/hotchkiss-h35/ao-clean-body.webp",
+            "size": [
+              512,
+              512
+            ],
+            "rgbaWithMipsBytes": 1398100
+          },
+          {
+            "file": "assets/models/tank/hotchkiss-h35/dunkelgrau-body.webp",
+            "size": [
+              256,
+              256
+            ],
+            "rgbaWithMipsBytes": 349524
+          },
+          {
+            "file": "assets/models/tank/hotchkiss-h35/ao-clean-running-gear.webp",
+            "size": [
+              512,
+              512
+            ],
+            "rgbaWithMipsBytes": 1398100
+          },
+          {
+            "file": "assets/models/tank/hotchkiss-h35/dunkelgrau-running-gear.webp",
+            "size": [
+              256,
+              256
+            ],
+            "rgbaWithMipsBytes": 349524
+          },
+          {
+            "file": "assets/models/tank/hotchkiss-h35/ao-clean-turret.webp",
+            "size": [
+              512,
+              512
+            ],
+            "rgbaWithMipsBytes": 1398100
+          },
+          {
+            "file": "assets/models/tank/hotchkiss-h35/dunkelgrau-turret.webp",
+            "size": [
+              256,
+              256
+            ],
+            "rgbaWithMipsBytes": 349524
+          },
+          {
+            "file": "assets/models/tank/hotchkiss-h35/tracks.webp",
+            "size": [
+              32,
+              64
+            ],
+            "rgbaWithMipsBytes": 10924
+          }
+        ],
+        "rgbaWithMipsBytes": 5253796
+      }
+    },
+    "assets/models/tank/hotchkiss-h35/art-source/dunkelgrau.glb": {
+      "before": {
+        "maps": [
+          {
+            "file": "assets/models/tank/hotchkiss-h35/ao-clean-body.webp",
+            "size": [
+              1024,
+              1024
+            ],
+            "rgbaWithMipsBytes": 5592404
+          },
+          {
+            "file": "assets/models/tank/hotchkiss-h35/art-source/dunkelgrau-body.webp",
+            "size": [
+              1024,
+              1024
+            ],
+            "rgbaWithMipsBytes": 5592404
+          },
+          {
+            "file": "assets/models/tank/hotchkiss-h35/ao-clean-running-gear.webp",
+            "size": [
+              1024,
+              1024
+            ],
+            "rgbaWithMipsBytes": 5592404
+          },
+          {
+            "file": "assets/models/tank/hotchkiss-h35/art-source/dunkelgrau-running-gear.webp",
+            "size": [
+              1024,
+              1024
+            ],
+            "rgbaWithMipsBytes": 5592404
+          },
+          {
+            "file": "assets/models/tank/hotchkiss-h35/ao-clean-turret.webp",
+            "size": [
+              1024,
+              1024
+            ],
+            "rgbaWithMipsBytes": 5592404
+          },
+          {
+            "file": "assets/models/tank/hotchkiss-h35/art-source/dunkelgrau-turret.webp",
+            "size": [
+              1024,
+              1024
+            ],
+            "rgbaWithMipsBytes": 5592404
+          },
+          {
+            "file": "assets/models/tank/hotchkiss-h35/tracks.webp",
+            "size": [
+              32,
+              64
+            ],
+            "rgbaWithMipsBytes": 10924
+          }
+        ],
+        "rgbaWithMipsBytes": 33565348
+      },
+      "after": {
+        "maps": [
+          {
+            "file": "assets/models/tank/hotchkiss-h35/ao-clean-body.webp",
+            "size": [
+              512,
+              512
+            ],
+            "rgbaWithMipsBytes": 1398100
+          },
+          {
+            "file": "assets/models/tank/hotchkiss-h35/art-source/dunkelgrau-body.webp",
+            "size": [
+              1024,
+              1024
+            ],
+            "rgbaWithMipsBytes": 5592404
+          },
+          {
+            "file": "assets/models/tank/hotchkiss-h35/ao-clean-running-gear.webp",
+            "size": [
+              512,
+              512
+            ],
+            "rgbaWithMipsBytes": 1398100
+          },
+          {
+            "file": "assets/models/tank/hotchkiss-h35/art-source/dunkelgrau-running-gear.webp",
+            "size": [
+              1024,
+              1024
+            ],
+            "rgbaWithMipsBytes": 5592404
+          },
+          {
+            "file": "assets/models/tank/hotchkiss-h35/ao-clean-turret.webp",
+            "size": [
+              512,
+              512
+            ],
+            "rgbaWithMipsBytes": 1398100
+          },
+          {
+            "file": "assets/models/tank/hotchkiss-h35/art-source/dunkelgrau-turret.webp",
+            "size": [
+              1024,
+              1024
+            ],
+            "rgbaWithMipsBytes": 5592404
+          },
+          {
+            "file": "assets/models/tank/hotchkiss-h35/tracks.webp",
+            "size": [
+              32,
+              64
+            ],
+            "rgbaWithMipsBytes": 10924
+          }
+        ],
+        "rgbaWithMipsBytes": 20982436
+      }
+    }
+  },
+  "browserOrRenderChecked": false,
+  "reviewLimit": "Owner explicitly requested preparation without browser. Numeric preservation and resampling checked only."
+}

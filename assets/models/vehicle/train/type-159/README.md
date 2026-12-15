@@ -7,3 +7,5 @@ Izvor: „Type 159 Narrow-gauge Locomotive”, autor frantommor, [Sketchfab](htt
 U rezervi je: partizansku šumsku prugu u [Train](../../../../../core3d/actor/derived/Train.js) predstavlja [Proleterka](../proleterka/README.md), oštrih uglova kao prava. Visok 2,7 m bio bi 4,98 × 1,84 m. Iz blizine se vide greške generisanja: šiljci na kotlu, razmazan donji stroj. Kabina je stigla tirkizna; [paint-vehicles.py](../../../../../scripts/paint-vehicles.py) je boji svetlozelenom bojom rezervoara muzejske Proleterke ([fotografija](../../../../../docs/references/ww2-yu/partizanska-zeljeznica/proleterka-ostrelj-2022.jpg)), iste svetline, jer boje iz 1942. nisu poznate (vlasnik);
 
 U katalogu i u igrama nije.
+
+Skrivene strane i naličja [model.glb](model.glb) skinuti su [glb-without-backfaces.py](../../../../../scripts/glb-without-backfaces.py) i [glb-without-hidden.py](../../../../../scripts/glb-without-hidden.py), sa 9.877 na 9.097 trouglova; delovi koji se pomeraju ostali su celi, a snimci iz osam uglova su isti.

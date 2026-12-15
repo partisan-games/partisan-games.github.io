@@ -1,14 +1,22 @@
 import tankData from '/data/theatre/tanks.json' with { type: 'json' }
 import armoredData from '/data/theatre/armoredVehicles.json' with { type: 'json' }
 import aircraftData from '/data/theatre/aircraft.json' with { type: 'json' }
+import shipData from '/data/theatre/ships.json' with { type: 'json' }
 import infantryWeapons from '/data/theatre/infantryWeapons.json' with { type: 'json' }
 import uniforms from '/data/theatre/uniforms.json' with { type: 'json' }
 import insignia from '/data/theatre/insignia.json' with { type: 'json' }
 import weaponStatistics from '/data/weaponStatistics.json' with { type: 'json' }
 import modelStatistics from '/data/modelStatistics.json' with { type: 'json' }
-import { aircraftWeaponSection, escape, machineSection, modelName as named, ordered, aircraftFrontColumns, tankFrontColumns, weaponPerformanceColumns, withoutLinks } from '/pages/karakteristike.js'
+import { escape, machineSection, modelName as named, ordered, aircraftFrontColumns, tankFrontColumns, weaponPerformanceColumns, withoutLinks } from '/pages/karakteristike.js'
 
 const text = key => record => record[key] ? withoutLinks(record[key]) : ''
+
+/** Where and when shows at most about four lines, 150 characters, which three of four records fit; a longer one opens on a click. */
+const longest = 150
+const whereWhen = record => {
+  const shown = text('whereWhen')(record)
+  return shown.length > longest ? `<span class="clip" title="Klik za ceo tekst">${shown}</span>` : shown
+}
 
 /** The variants a machine had on the front, then those its models are, where their names do not already say it. */
 const variants = record => {
@@ -19,7 +27,7 @@ const variants = record => {
 
 /** Every column of the encyclopedia, in one order for all its tables: the name first, then what a table's records have; sources stay in the data. */
 const columns = [['Naziv', named], ['Tip', text('type')], ['Zemlja', text('country')], ['Varijante', variants], ['Kalibar', text('caliber')],
-  ['Broj metaka', text('rounds')], ['Gde i kada', text('whereWhen')]]
+  ['Broj metaka', text('rounds')], ['Gde i kada', whereWhen]]
 
 const keysOf = { Tip: ['type'], Zemlja: ['country'], Varijante: ['variants'], Kalibar: ['caliber'],
   'Broj metaka': ['rounds'], 'Gde i kada': ['whereWhen'] }
@@ -91,17 +99,21 @@ const statisticsColumns = columns => columns.map(([heading, cell]) => [heading, 
   return same ? values[0]?.[1] ?? '' : values.map(([name, value]) => statistics.length > 1 ? `${escape(name)}: ${value}` : value).join('<br>')
 }])
 
+/** What a ship carries, from its record: tonnage, armament and crew. */
+const shipColumns = [['Deplasman t', text('tons')], ['Naoružanje', text('armament')], ['Posada', text('crew')]]
+
 /** The columns of `records`, headed by their model instead of their name. */
 const modelColumns = records => [['Model', named], ...columnsOf(records).slice(1)]
 
-/** The encyclopedia's parts, a page and a tab each, with the heading of the page: the vehicles, aircraft, arms, artillery, uniforms and insignia of the Yugoslav front. */
+/** The encyclopedia's parts, a page and a tab each, with the heading of the page: the vehicles, aircraft, ships, arms, artillery, uniforms and insignia of the Yugoslav front. */
 const parts = {
   vozila: { title: 'Vozila', heading: 'Vozila u NOB', page: 'enciklopedija.html', sections: () => [theatreSection('tenkovi', 'Tenkovi', tankData.records, [...modelColumns(tankData.records), ...statisticsColumns(tankFrontColumns)]),
     theatreSection('oklopna-vozila', 'Oklopna vozila', armoredData.records, [...modelColumns(armoredData.records), ...statisticsColumns(tankFrontColumns)]),
     machineSection('truck'), machineSection('car'), machineSection('motorcycle')] },
   avioni: { title: 'Avioni', heading: 'Avioni u NOB', page: 'avioni.html',
-    sections: () => [theatreSection('avioni', 'Avioni', aircraftData.records, [...modelColumns(aircraftData.records), ...statisticsColumns(aircraftFrontColumns)]),
-      aircraftWeaponSection()] },
+    sections: () => [theatreSection('avioni', 'Avioni', aircraftData.records, [...modelColumns(aircraftData.records), ...statisticsColumns(aircraftFrontColumns)])] },
+  brodovi: { title: 'Brodovi', heading: 'Brodovi u NOB', page: 'brodovi.html',
+    sections: () => [theatreSection('brodovi', 'Brodovi', shipData.records, [...modelColumns(shipData.records), ...shipColumns])] },
   naoruzanje: { title: 'Naoružanje', page: 'naoruzanje.html',
     sections: () => [theatreSection('pesadijsko-naoruzanje', 'Pešadijsko naoružanje u NOB', infantryRows(),
       [...modelColumns(infantryWeapons), ...performanceColumns])] },
@@ -129,6 +141,9 @@ export default function renderEncyclopedia(root, name) {
     `<a href="/pages/${page}"${key === name ? ' aria-current="page"' : ''}>${title}</a>`).join('')}</nav>`
   const contents = sections.length > 1 ? `<nav class="contents">${contentsOf(sections)}</nav>` : ''
   const { heading } = parts[name]
-  // A page without a heading of its own has one section, whose title heads it.
-  root.innerHTML = `${tabs}${heading ? `<h1>${heading}</h1>` : ''}${contents}${body(sections, heading ? 2 : 1)}`
+  // A page without a heading of its own has one section, whose title heads it; a page with one has no second title over a lone section (owner).
+  const [[id, , html]] = sections
+  const main = !heading ? body(sections, 1) : sections.length === 1 ? `<div id="${id}">${html}</div>` : body(sections, 2)
+  root.innerHTML = `${tabs}${heading ? `<h1>${heading}</h1>` : ''}${contents}${main}`
+  root.onclick = ({ target }) => target.closest('.clip')?.classList.toggle('open')
 }

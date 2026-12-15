@@ -6,8 +6,9 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { requestModels } from '/core3d/assets/models.js'
 import makeWarplane from '/core3d/actor/aircraft/makeWarplane.js'
 import GameClock from '/core/runtime/GameClock.js'
+import { planes } from '/scenes/ratweek/startScreen.js'
 
-test('every gun of a Ratweek bomber fires from on its model, not from the air above it', async t => {
+test('every gun of a Ratweek plane fires from on its model, not from the air above it', async t => {
   t.mock.method(THREE.ImageBitmapLoader.prototype, 'load', (url, onLoad) => {
     queueMicrotask(() => onLoad({ width: 64, height: 64 }))
     return {}
@@ -16,7 +17,7 @@ test('every gun of a Ratweek bomber fires from on its model, not from the air ab
     const bytes = await readFile(url.slice(1))
     return new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
-  for (const name of ['Liberator', 'FlyingFortress', 'Mitchell']) {
+  for (const { id: name } of planes) {
     const { models, description } = await import(`/core3d/aircraft/derived/${name}.js`)
     await requestModels(models)
     const { body, model } = makeWarplane(description, { clock: new GameClock() })

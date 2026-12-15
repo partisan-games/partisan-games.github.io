@@ -12,11 +12,12 @@ const gunfireProfile = {
 
 /**
  * How likely a rifle shot brings down a defender it can reach: a gunner at his narrow slit, or one the gun has bared
- * by breaching the wall in front of him. Behind whole masonry no shot reaches him.
+ * by breaching the wall in front of him. Behind whole masonry no shot reaches him. A third less likely than at first,
+ * so the fight lasts longer (owner).
  */
-export const allyFire = { slit: .006, open: .03 }
-/** How likely a burst that sweeps the flank brings down the fighter it is aimed at, by his cover. */
-export const exposure = { logs: .3, stone: .3, open: .7 }
+export const allyFire = { slit: .004, open: .02 }
+/** How likely a burst that sweeps the flank brings down the fighter it is aimed at, by his cover: half as likely as at first, as the fighters keep down (owner). */
+export const exposure = { logs: .15, stone: .15, open: .35 }
 
 function buildCover(scene, scope, scenery, logs, stones) {
   function place(geometry, file, color, transforms) {

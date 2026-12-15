@@ -31,3 +31,35 @@ test('a round points the way it moves on the screen, as a camera following its s
   live({ x: 40, y: 0 })
   assert.ok(Math.abs(sprite.angle - Math.PI / 4) < 1e-9, 'a round fired again starts anew')
 })
+
+test('Krupanj gives real machine-gun rounds a visible tracer while the default picture and projectile physics stay intact', async() => {
+  const { default: MachineGunner } = await import('/core/gameplay/bodies/soldiers/MachineGunner.js')
+  const { default: MachineGunnerSprite } = await import('/core/actor/soldiers/MachineGunnerSprite.js')
+  const { topProjection } = await import('/core/actor/projection.js')
+  const { roundArt } = await import('/scenes/krupanj/roundArt.js')
+  const clock = { now: 0 }
+  const body = new MachineGunner({ clock })
+  clock.now = 4
+  assert.equal(body.shoot(), true)
+  const [round] = body.bullets.projectiles
+  const physical = () => [round.x, round.y, round.z, round.vx, round.vy, round.vz, round.state, round.damage]
+  const before = physical()
+  const projection = topProjection({ pxPerMeter: 40 })
+  const normal = new MachineGunnerSprite(body, { projection })
+  normal.update(0)
+  assert.equal(normal.projectileViews.get(round).tracer, undefined)
+  const night = new MachineGunnerSprite(body, { projection, roundArt })
+  night.update(0)
+  const tracer = night.projectileViews.get(round)
+  assert.equal(tracer.tracer, roundArt.tracer)
+  assert.ok(tracer.tracer.length * .625 >= 12 && tracer.tracer.width * .625 >= 3,
+    'the tracer remains readable when the full yard is reduced to a 1200px screen')
+  const fills = []
+  const paint = { ...context, fillRect() {
+    fills.push(this.fillStyle)
+  } }
+  tracer.update()
+  tracer.render(paint, { x: 0, y: 0 })
+  assert.deepEqual(fills, [roundArt.tracer.outline, roundArt.tracer.color, roundArt.tracer.core])
+  assert.deepEqual(physical(), before)
+})

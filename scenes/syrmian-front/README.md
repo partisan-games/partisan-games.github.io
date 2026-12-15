@@ -16,6 +16,8 @@
 
 **Granice:** partizanski tenk nalik zarobljenom Pantheru nije vezan za ovaj front; naoružanje 2. tenkovske brigade (pretpostavlja se T-34-85) treba potvrditi pre novog crteža, najverovatnije u studiji „Sremski front 1944–1945” (Pajović, Uzelac, Džlebdžić, 1979).
 
+**Zdravlje:** tenkovi u duelu imaju dvostruko zdravlje svog modela, pa duel ostaje brz, ali traje nekoliko pogodaka duže (vlasnik): partizanski tenk uništava M15/42 i StuG III u 5 pogodaka, a Tigra u 7, dok sam pada od 7, 5 i 4 pogotka.
+
 **Igrači:** dvojica igraju za jednom tastaturom; uređaj bez miša nudi samo igru protiv računara. Računar pogađa skoro svaki hitac, pa top ponovo nanišani tek posle 2,55 s, kao igrač; inače bi jači nemački tenkovi pobeđivali samo njegovom brzinom ([TZ-01](../../docs/PLAN.md#tz-01)).
 
 <a id="sremski-front-oktobar-1944--april-1945"></a>

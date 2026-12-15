@@ -13,11 +13,13 @@ export const modelPerformance = {
   breguet: { speed: .7, ...toughness('lightPlane'), firepower: .6, bombs: 5, physical: modelStatistics.breguet },
   yak: { speed: 1.15, ...toughness('fighter'), firepower: 1.1, bombs: 2, physical: modelStatistics.yak },
   il2: { physical: modelStatistics.il2 },
-  // Ratweek bombers, against the B-24: firepower from their guns, `bombRate` from their bomb loads, the light B-25
+  // Ratweek's planes, against the B-24: firepower from their guns, `bombRate` from their bomb loads, the light B-25
   // quicker to steer
   'b-17': { speed: .95, ...toughness('bomber'), firepower: 1.3, bombRate: 1 },
   'b-24': { speed: 1, ...toughness('bomber'), firepower: 1, bombRate: 1 },
   'b-25': { speed: 1.15, ...toughness('bomber'), firepower: 1.2, bombRate: .6 },
+  // the RAF's rocket-firing strike fighter of Ratweek: quicker than the B-24, four cannon ahead, eight rockets
+  beaufighter: { speed: 1.1, ...toughness('diveBomber'), firepower: 1.3, bombRate: .5 },
   partisanTank: { speed: 1.05, ...toughness('mediumTank'), firepower: 1.1, physical: modelStatistics.partisanTank },
   'stug-iii': { speed: .95, ...toughness('mediumTank'), firepower: 1.1, physical: modelStatistics['stug-iii'] },
   'm15-42': { speed: .9, ...toughness('mediumTank'), firepower: .8, physical: modelStatistics['m15-42'] },

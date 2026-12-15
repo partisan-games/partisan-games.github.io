@@ -11,12 +11,14 @@ import GameLoop from '/core/GameLoop.js'
 import World from '/core/World.js'
 
 register('./setup/ammo-node.js', import.meta.url)
-let CannonScene, UI, reload
+let CannonScene, UI, reload, stations, loadedModel, breachHits
 before(async() => {
   createPageElements()
   CannonScene = (await import('/scenes/jablanica/Main.js')).default
   UI = (await import('/ui/UI.js')).default
-  ;({ reload } = await import('/core3d/actor/artillery/Crew.js'))
+  ;({ reload, stations } = await import('/core3d/actor/artillery/Crew.js'))
+  ;({ loadedModel } = await import('/core3d/assets/models.js'))
+  ;({ breachHits } = await import('/scenes/jablanica/FortPhysics.js'))
 })
 
 async function level(t) {
@@ -149,14 +151,14 @@ test('releasing fire early lets the loader finish and fires the queued shot', as
   assert.equal(game.shells.length, 1)
 })
 
-test('three hits leave the real fort motionless while all surviving machine guns keep firing', async t => {
+test('the hits short of a breach leave the real fort motionless while all surviving machine guns keep firing', async t => {
   const game = await level(t)
   const crewHealth = () => game.crew.members.reduce((total, member) => total + member.health.current, 0)
   const health = crewHealth()
   const foundation = Math.min(...game.stones.map(stone => stone.position.y))
   const part = game.stones.find(stone => stone.position.y === foundation && Math.abs(stone.position.x) < .3)
   const point = part.position.clone().add(new THREE.Vector3(0, 0, .2))
-  for (let shot = 0; shot < 3; shot++) {
+  for (let shot = 0; shot < breachHits - 1; shot++) {
     game.explode(point)
     play(game, 2)
     assert.ok(game.stones.every(stone => stone.position.distanceTo(stone.userData.home) < .5))
@@ -249,6 +251,23 @@ test('the flank reaches only gunners at their slits until the masonry in front o
   game.stones = []
   fire()
   assert.ok(game.defenders.members.every(member => !member.fighter.alive))
+})
+
+test('the gunner wears a look of the catalog, not the bare texture of his model file', async t => {
+  const game = await level(t)
+  const { look } = stations[0]
+  const [slot] = Object.keys(look.outfit)
+  const mapsOf = figure => {
+    const maps = []
+    figure.traverse(part => {
+      if (part.isMesh) maps.push(...[part.material].flat().filter(material => material.name === slot).map(material => material.map))
+    })
+    return maps
+  }
+  const own = mapsOf(loadedModel(look.model))
+  const worn = mapsOf(game.crew.members[0].figure)
+  assert.ok(own.length && worn.length)
+  assert.ok(worn.every(map => !own.includes(map)), 'his clothes are the catalog look\'s picture')
 })
 
 test('the gunner always falls first, so the loader keeps the gun firing until the last of the crew', async t => {

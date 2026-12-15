@@ -100,12 +100,12 @@ const states = {
  * the ground, where `onBombImpact(point)` deals the damage. `clock` is the game clock, and it fires only while
  * `canFire()`. In level flight its wings hold it up; a game that wants it to sink unless it is flown gives `sink`, in
  * metres a second squared, one that shows less sky gives a lower `ceiling`, in metres above the ground, and one that
- * arms it otherwise gives its gun's `ammo`, Infinity for no limit.
+ * arms it otherwise gives its gun's `ammo`, Infinity for no limit, and the `bombs` it carries.
  */
 export default class Potez extends Body {
   constructor({ kind = planeKinds.potez25, clock, groundAt = () => 0, bounds = { min: -Infinity, max: Infinity }, targets = [], fighters = [],
     solids = [], canFire = () => true, onBombImpact = () => {}, onGround = false, sink = 0, ceiling = plane.ceiling,
-    ammo = plane.ammo, random = Math.random, view = null, ...rest } = {}) {
+    ammo = plane.ammo, bombs = plane.bombs, random = Math.random, view = null, ...rest } = {}) {
     super({ size: kind.size, health: kind.health, ...rest, states,
       initial: onGround ? 'still' : 'move', wreckState: true })
     this.physical = kind.physical
@@ -118,7 +118,7 @@ export default class Potez extends Body {
     this.vx = this.airspeed
     if (onGround) this.y = groundAt(this.x) + this.size.height / 2
     this.ammo = ammo
-    this.bombs = plane.bombs
+    this.bombs = bombs
     this.bombsDropped = 0
     /** Whether the shot down plane has hit the ground. */
     this.wrecked = false
@@ -136,7 +136,7 @@ export default class Potez extends Body {
     this.reload = new Cooldown({ seconds: kind.gun.reload, clock })
     this.rearReload = new Cooldown({ seconds: rearGun.reload, clock })
     this.bombInterval = new Cooldown({ seconds: plane.bombInterval, clock })
-    this.bombBay = Array.from({ length: plane.bombs }, () => new Bomb({ gravity: this.gravity, groundAt, onImpact: onBombImpact }))
+    this.bombBay = Array.from({ length: bombs }, () => new Bomb({ gravity: this.gravity, groundAt, onImpact: onBombImpact }))
     /** The fighter the observer aims at, and where his gun points, in radians from +x; at rest straight back. */
     this.rearTarget = null
     this.rearAim = Math.PI

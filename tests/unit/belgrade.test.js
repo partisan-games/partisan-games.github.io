@@ -83,18 +83,28 @@ test('a German in a window rises from its sill, and is hit only inside the windo
   assert.equal(body.dead, true, 'a shot inside the window hits him')
 })
 
-test('each German in the lineup falls when shot in the chest, crossing or in hiding', t => {
+test('each German in the lineup falls to a shot in the chest two times in three, crossing or in hiding', t => {
   for (const chance of [.9, .1]) {
     const scene = createScene(t, chance)
     scene.dodajNeprijatelja()
     scene.dodajNeprijatelja()
     scene.update(.3, 0)
-    for (const { body, view: shown } of scene.occupiers) {
+    // the chest is two thirds of the way up the figure, whose feet are at the bottom of its picture
+    const chests = scene.occupiers.map(({ body, view: shown }) => {
       const view = shown.view ?? shown
-      // the chest is two thirds of the way up the figure, whose feet are at the bottom of its picture
       const feet = view.y + view.height / 2
-      shoot(scene, view.x, feet - (view.targetHeight ?? view.height) * .65)
-      assert.equal(body.dead, true, `${view.constructor.name} falls when shot in the chest`)
+      return { body, name: view.constructor.name, shoot: () => shoot(scene, view.x, feet - (view.targetHeight ?? view.height) * .65) }
+    })
+    // Germans crossing from one edge overlap, so a shot at one may fell his neighbour too
+    Math.random.mock.mockImplementation(() => .7)
+    for (const { body, name, shoot: chest } of chests) {
+      chest()
+      assert.equal(body.dead, false, `${name} lives through a shot in three`)
+    }
+    Math.random.mock.mockImplementation(() => .6)
+    for (const { body, name, shoot: chest } of chests) {
+      chest()
+      assert.equal(body.dead, true, `${name} falls when shot in the chest`)
     }
   }
 })

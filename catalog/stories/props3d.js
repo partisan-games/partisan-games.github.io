@@ -20,6 +20,8 @@ import TownHouse, * as townHouseModule from '/core3d/actor/buildings/TownHouse.j
 import WarDebris, { hasTruckWreck, TruckDebris } from '/core3d/actor/buildings/WarDebris.js'
 import * as warDebrisModule from '/core3d/actor/buildings/WarDebris.js'
 import Tree, * as treeModule from '/core3d/actor/nature/Tree.js'
+import Horse, * as horseModule from '/core3d/actor/animals/Horse.js'
+import HorseCart, * as horseCartModule from '/core3d/actor/animals/HorseCart.js'
 import Airfield, * as airfieldModule from '/core3d/actor/buildings/Airfield.js'
 import Train, * as trainModule from '/core3d/actor/derived/Train.js'
 import Ship, * as shipModule from '/core3d/actor/derived/ww2Ships.js'
@@ -34,7 +36,6 @@ import weaponStatistics from '/data/weaponStatistics.json' with { type: 'json' }
 import modelStatistics from '/data/modelStatistics.json' with { type: 'json' }
 import Gun, * as gunModule from '/core3d/actor/derived/ww2Guns.js'
 import * as weapons from '/core3d/actor/weaponModels.js'
-import { inCatalog } from '../outOfWar.js'
 import turretKeys, { turretsOf } from '../turretKeys.js'
 
 /** The props of a camp, each with its group by what it is, so any game can take the same one. */
@@ -236,6 +237,29 @@ const trees = Object.entries(treeModule.trees).map(([kind, { name, model }]) => 
   },
 }))
 
+/** A farm horse walking on the spot, for a peasant cart. */
+const horse = {
+  id: 'konj', name: horseModule.horse.name, block: horseModule, stage: Stage3D, catalogGroup: ['Scenografija', 'Životinje'],
+  create: async stage => {
+    await requestModels(horseModule.models)
+    const block = new Horse()
+    stage.add(block)
+    return block
+  },
+}
+
+/** A peasant cart with its horse, as the people who fled the towns took with them. */
+const horseCart = {
+  id: 'seljacka-kola', name: horseCartModule.horseCart.name, block: horseCartModule, stage: Stage3D,
+  catalogGroup: ['Scenografija', 'Životinje'],
+  create: async stage => {
+    await requestModels(horseCartModule.models)
+    const block = new HorseCart()
+    stage.add(block)
+    return block
+  },
+}
+
 const ruins = Object.entries(drvarModule.drvarProps).map(([kind, { name, model }]) => ({
   id: `drvar-${kind}`, name, block: drvarModule, stage: Stage3D,
   catalogGroup: ['Scenografija', 'Ruine'],
@@ -340,7 +364,7 @@ const guns3d = Object.entries(gunModule.guns).map(([id, { name, model }]) => ({
 }))
 
 /** The ships of the war, each on the ground that stands for the water. */
-const ships = Object.entries(shipModule.ships).filter(inCatalog).map(([id, { name, model }]) => ({
+const ships = Object.entries(shipModule.ships).map(([id, { name, model }]) => ({
   id, name, block: shipModule, stage: Stage3D, catalogGroup: ['Brodovi'],
   create: async stage => {
     await requestModels([model])
@@ -462,4 +486,4 @@ const firstAid = {
   },
 }
 
-export const props = [...camp, church, milutin, ...railway, partisanCap, workerCap, ...guns, ...grenades, ...ordnance, firstAid, sandbags, ...sandbagWalls, ...stoneWalls, ...lineCovers, barricade, ...barriers, wireFence, facadeHouse, ...town, ...debris, ...trees, ...ruins, ...reserveRuins, ...spomenici, ...village, ...airfieldProps, ...trains, ...ships, ...guns3d]
+export const props = [...camp, church, milutin, ...railway, partisanCap, workerCap, ...guns, ...grenades, ...ordnance, firstAid, sandbags, ...sandbagWalls, ...stoneWalls, ...lineCovers, barricade, ...barriers, wireFence, facadeHouse, ...town, ...debris, ...trees, horse, horseCart, ...ruins, ...reserveRuins, ...spomenici, ...village, ...airfieldProps, ...trains, ...ships, ...guns3d]

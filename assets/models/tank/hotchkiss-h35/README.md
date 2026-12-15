@@ -22,10 +22,14 @@ Tri slike Dunkelgrau su pixel art koji [pixel-paint-glb.py](../../../../scripts/
 
 Geometrija, accessor podaci, UV koordinate, hijerarhija, `gun`/`muzzle`, gusenice i materijali osim izvora slika ostaju isti. Pri pakovanju je svaki accessor poređen sa izvornikom. Skripte i ponašanje igre nisu menjani.
 
+Tri zajedničke spoljašnje AO mape `ao-clean-*.webp` imaju 512 × 512 px. [Ponovljiva priprema](../../../images/sources/vehicles/hotchkiss-h35-ao-512/README.md) čuva tačne prethodne WebP fajlove u `art-source/ao-1024/`, a PNG mastere ostavlja na 1024 px. Bojene mape, oba GLB-a i svi njihovi podaci ostali su bajtovski identični. WebP kodiranje ima izmereno maksimalno odstupanje do 10/255 od umanjenih AO podataka; ne menja se prostor boje.
+
 ## Trošak i pregled
 
-4.916 trouglova, šest mesh delova, pet materijala i šest osnovnih poziva za iscrtavanje ostaju isti. Jedan izgled čita tri albeda i tri AO mape od 1024 × 1024 i gusenicu 32 × 64, oko 32 MiB RGBA sa mip nivoima. U Kraljevu je jedan tenk; zahvat u geometriji nije potreban.
+4.916 trouglova, šest mesh delova, pet materijala i šest osnovnih poziva za iscrtavanje ostaju isti. Podrazumevani pixel art čita tri albeda od 256 × 256, tri AO mape od 512 × 512 i gusenicu 32 × 64: oko 5,01 MiB RGBA sa mip nivoima. Izvorni izgled zadržava albeda od 1024 px i deli manje AO mape, oko 20,01 MiB. Smanjenje tri AO mape štedi procenjenih 12 MiB po izgledu; zajedno imaju 77.286 umesto 104.038 bajtova. U Kraljevu je jedan tenk; zahvat u geometriji nije potreban.
 
 Pregledane su nove slike boje i senki, proverene relativne putanje i nepromenjenost geometrije. U katalogu su sva tri izgleda pregledana iz više uglova, sa stanjima Pogođen, uništenje i Olupina; [Kraljevo](../../../../scenes/kraljevo/Main.js) vozi ustanički izgled.
+
+Naknadno smanjenje AO mapa provereno je samo numerički, po vlasnikovom izboru bez pregledača; raniji vizuelni pregled iznad odnosi se na prethodni art, ne potvrđuje izgled novih manjih mapa.
 
 **Nemački Hotchkiss u Bosni** je bio bez originalne komandirske kupolice, koju su Nemci obično skidali (zapažanje vlasnika). Na [fotografiji](https://znaci.org/fotografija.php?br=14461) 7. SS divizije, na čelnom tenku „Rose Marie”, na vrhu kupole se vidi otvoren poklopac umesto francuske kupolice; ovaj model još nosi francusku kupolicu.

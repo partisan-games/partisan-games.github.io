@@ -17,3 +17,5 @@ Elise su uz vlasnikovo odobrenje [decimirane](../../../../scripts/glb-decimate.p
 [art-source/model.glb](art-source/model.glb) je model sa očišćenim slikama, bez oznaka; [model.glb](model.glb) iz njega pravi [skript](../../../../scripts/pixel-models.py), sa pixel artom upisanim umesto slika, oštrih piksela. Drugog izgleda nema (vlasnik).
 
 Točkovi (gume, glavčine i repni točak, 788 trouglova) izdvojeni su iz materijala trupa u materijal `tyre`, kopiju sa istom slikom, pa su bez slike crni ([boje bez slike](../../../../scripts/paint-vehicles.py), vlasnik).
+
+Skrivene strane i naličja skinuti su [glb-without-backfaces.py](../../../../scripts/glb-without-backfaces.py) i [glb-without-hidden.py](../../../../scripts/glb-without-hidden.py), sa 8.190 na 7.966 trouglova; elise i pokretni delovi ostali su celi, a snimci iz osam uglova su isti.
