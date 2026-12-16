@@ -87,7 +87,7 @@ Odeljci, odozgo, a bitno ide pre ukrasa (vlasnik):
 
 [Stage2D](../catalog/Stage2D.js) je prazna 2D scena: nebo, tlo, kamera i nevidljivi zamenik igrača (`stage.target`), koga prate blokovi koji lete ili voze za igračem. Zamenik prima pogotke, ali ne strada; razmera dolazi iz priče.
 
-[Stage3D](../catalog/Stage3D.js) je prazna 3D scena: svetlo, pod i kamera koja se okreće oko sredine prevlačenjem mišem ili dva prsta na touchpadu, a zumira širenjem prstiju. Promena izgleda i animacije ne resetuje ugao. Pri promeni pešadijske varijante prvo se vraća sačuvana izvorna geometrija, zatim primenjuje oprema, pa tek onda [optimizacija](../core3d/assets/optimizeGeometry.js). Ljudi, vozila, železnička vozila, topovi, lovci i bombarderi kadriraju se po zajedničkom okviru svoje vrste iz [razmera](../catalog/scales.js), sa iste udaljenosti i od tla na kom stoje, ljudi bez obzira na oružje, pa manji izgleda manje i mogu da se porede. Lovci obuhvataju i jurišnike i laku avijaciju, a bombarderi i obrušavajuće bombardere i Ju 52. Vozovi i ostali blokovi ispunjavaju pogled, jer se previše razlikuju po veličini; 2D blokovi se porede i bez toga, jer ih priče istog pogleda crtaju u istoj razmeri.
+[Stage3D](../catalog/Stage3D.js) je prazna 3D scena: svetlo, pod i kamera koja se okreće oko sredine prevlačenjem mišem ili dva prsta na touchpadu, a zumira širenjem prstiju. Promena izgleda i animacije ne resetuje ugao. Ljudi, vozila, železnička vozila, topovi, lovci i bombarderi kadriraju se po zajedničkom okviru svoje vrste iz [razmera](../catalog/scales.js), sa iste udaljenosti i od tla na kom stoje, ljudi bez obzira na oružje, pa manji izgleda manje i mogu da se porede. Lovci obuhvataju i jurišnike i laku avijaciju, a bombarderi i obrušavajuće bombardere i Ju 52. Vozovi i ostali blokovi ispunjavaju pogled, jer se previše razlikuju po veličini; 2D blokovi se porede i bez toga, jer ih priče istog pogleda crtaju u istoj razmeri.
 
 ## Dodavanje priče
 
@@ -126,18 +126,14 @@ Proveri direktan izbor `dead` i `wreck`, dugme `hit` i **Reset**, zdravlje tik i
 
 ## Provere
 
-[Spremnost modela](SPREMNOST-MODELA.md) prikazuje tenkove, drumska vozila i avione sa oznakom `lowpoly` ili `game-ready`, sa brojem trouglova, stanjima i stavkama koje nedostaju. Izveštaj i podatke za filtere kataloga ([modelReadiness.json](../data/modelReadiness.json)) osvežava `npm run models`; [test](../tests/unit/modelReadiness.test.js) pada dok podaci zaostaju za modelima. Za filtrirani prikaz u terminalu pokreni [skriptu](../scripts/model-readiness.js) sa `--lowpoly`, `--game-ready` ili oba. [Funkcija](../scripts/model-readiness.js) čita kataloške modele i izglede iz bazena pri svakom pozivu.
+[Spremnost modela](SPREMNOST-MODELA.md) prikazuje tenkove, drumska vozila i avione sa oznakom `lowpoly` ili `game-ready`, sa brojem trouglova, stanjima i stavkama koje nedostaju. Izveštaj i podatke za filtere kataloga ([modelReadiness.json](../data/modelReadiness.json)) osvežava `npm run models`; [test](../tests/unit/modelReadiness.test.js) pada dok podaci zaostaju za modelima.
 
 - Oznaku `lowpoly` u ovom izveštaju dobijaju modeli sa najviše 3.000 trouglova (vlasnik).
 - `game-ready` traži pokrete i stanja prema ulozi i do 50.000 trouglova. Tenk sa kupolom traži dve pokretne gusenice, okret kupole i elevaciju cevi. Jurišni top traži gusenice i elevaciju. Kamion traži okretanje točkova i skretanje. Svaki avion traži elisu koja se okreće. Avion koji igrač vozi i vidi (bombarderi [Ratweeka](../scenes/ratweek/startScreen.js)) traži i krilca, visinsko i pravac kormilo; kod ostalih su to dodatak (vlasnik). Stanja se čitaju iz tela koje koristi bazen.
 - Blaži `enemyReady`, za neprijatelja (vlasnik), traži ista stanja i budžet trouglova, a od pokreta samo ono čime nišani i leti: kupolu i cev tenka, cev jurišnog topa i tanketa, elisu aviona; okretanje gusenica i točkova, skretanje i kormila ne traži.
 - Oznake se računaju za svaki fajl. `gameReady: null` označava art za koji nema profila provere ili fajl koji nije mogao da se izmeri.
 
-- [catalogStories](../tests/unit/catalogStories.test.js) pravi svaku priču, prolazi kroz sva stanja i proverava da svako pucanje ispali metak.
-- [catalogCoverage](../tests/unit/catalogCoverage.test.js) traži priču za svakog aktera i varijantu iz foldera sa svog spiska; nova vrsta bloka van njih dodaje svoj folder u spisak.
-- [catalogNavigation](../tests/unit/catalogNavigation.test.js) proverava stvarne 2D/3D grupe, adrese, redosled sekcija i pretragu.
-- [catalogStage2D](../tests/unit/catalogStage2D.test.js) proverava pozornicu, praćenje kamerom i gašenje bez ostataka na stranici.
-- 3D lik se ne može napraviti u unit testu bez modela, a izgled se proverava okom.
+- [catalogCoverage](../tests/unit/catalogCoverage.test.js) traži priču za svakog aktera sa spiska svojih foldera; nova vrsta bloka van njih dodaje svoj folder u spisak.
 
 Sklopive sekcije koriste native `details`/`summary`; `summary` mora biti UI cilj u [inputContext](../core/io/inputContext.js), da tastatura igre ne presretne Space i Enter.
 

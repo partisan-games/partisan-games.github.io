@@ -9,7 +9,7 @@ Prati [odobreni stil](../../../docs/ART.md#3d). Uporedi Kočin odobreni izgled u
 
 ## Izvor i novi crtež
 
-Za svaki nemački art obavezno prvo pročitaj [bazu nemačkih uniformi u Jugoslaviji](../../../docs/ART.md#mapa-uniformi) i otvori odgovarajući vizuelni izvor. Uz poreklo teksture zabeleži mesto, datum, organizaciju/rod, jedinicu ako je poznata, ulogu i šta je rekonstrukcija. Pravilo važi i za varijacije, posade i pale borce. Postojeći model, AI art i kolorizacija nisu dokaz istorijske uniforme.
+Nemački art i art drugih regularnih vojski kreće od [referencu pre crtanja](../../../docs/ART.md#uniforme), i za varijacije, posade i pale borce; uz poreklo teksture beleži mesto, datum, rod, jedinicu ako je poznata, ulogu i šta je rekonstrukcija.
 
 Odaberi komplet odgovarajućeg čina: generalske i oficirske detalje ne prenosi na običnog vojnika. Mapa ima jedan unos po uniformi sa više slika prema [pravilima mape](../../../docs/ART.md#pravila-mape); nova tekstura ili drugi izvor nisu zasebna grupa. Potvrđene krojeve, boje i oznake razlikuj od stilskog uzora i proveri [prateće istraživanje](../../../docs/references/ww2-yu/nemacke-uniforme/istrazivanje.md) kada treba razjasniti period, rod ili jedinicu.
 
@@ -19,7 +19,7 @@ Novu varijaciju vozila, uključujući Dunkelgrau, izrađuj kao nov crtež genera
 
 Svaku buduću novu teksturu postojećeg modela poveži kao zaseban izgled u katalogu, uz dostupan original za poređenje, prema [pravilu za nove teksture](../../../docs/ART.md#3d). Koristi istu geometriju i postojeće izbore materijala. Odobrenje novog izgleda ne znači brisanje originala; za to je potreban izričit nalog vlasnika. Ranije zamenjene teksture ne vraćaj bez naloga.
 
-Ispravka postojeće teksture ili UV mape zamenjuje neispravni prikaz: za nju se ne čuva prethodna tekstura niti dodaje nova varijacija (vlasnik). Popuna nedostajućeg crteža na kupoli je ispravka, čak i kada se nedostajući deo crta generatorom.
+Ispravka postojeće teksture ili UV mape, i popuna nedostajućeg crteža generatorom, zamenjuje neispravni prikaz: za nju se ne čuva prethodna tekstura niti dodaje nova varijacija (vlasnik).
 
 Kad precrtavaš generičke vojnike, napravi novu varijaciju sa prepoznatljivo drugačijim licem, kosom ili obrvama. Kod regularnih vojski sačuvaj istorijski potvrđenu propisanu boju, šaru i oznake za jedinicu i period; postojeći art nije dokaz njihove tačnosti. Za imenovane likove prati odobreni identitet, a partizansku odeću prilagodi dogovorenom izgledu.
 
@@ -29,11 +29,7 @@ Kad precrtavaš generičke vojnike, napravi novu varijaciju sa prepoznatljivo dr
 
 ## Teksture tenkova
 
-- Pre izrade označenog UV vodiča proveri smer nosa i vertikalu u stvarnom modelu. Različite ose izvora moraju se prevesti u isti prostor za oznake „napred”, „pozadi”, „levo” i „desno”; tek onda crtaj rešetke, vizire i poklopce. Uzor je [priprema atlasa](../../../scripts/glb-tank-art-atlas.py).
-- Kada vlasnik traži više detalja, nacrtaj prepoznatljive delove prema modelu i referenci, poput šrafova, šarki, rešetki, otvora i nosača. Za raspored i poravnanje koristi [postupak za teksture tenkova](../../../docs/OBRADA-3D.md#teksture-tenkova). Pri lokalnoj doradi čuvaj prihvaćene površine maskom.
-- Pregledaj posebno bokove kupole: detaljan krov ne znači da bočne plohe koriste nacrtane detalje. Kad UV deli skoro jednobojne uzorke s drugim delovima, premesti samo tražene plohe u dokazano slobodne oblasti atlasa i zaštiti sve ostale korišćene piksele; uzor je [T-34 priprema](../../../scripts/glb-t34-front-turret.py).
-- Pregled obuhvata oba boka, prednju i zadnju stranu i palubu odozgo. Točkove proveri po centrima glavčina i obručima, a gusenice i po gazištu viđenom spreda i otpozadi. Posle crtanja oklopa proveri da bočne felne nisu ostale prazne; različiti tipovi točkova traže različite detalje i očuvanu dvostranost izvornih ploha. Kupolu okreni u oba smera uz podignutu cev i posmatraj spoj s krovom trupa u svakom traženom izgledu.
-- Kada vlasnik traži uklanjanje izgleda, primeni [uklanjanje varijacije](../../../docs/KATALOG.md#uklanjanje-varijacije-modela), a njegove izvore obriši po [pravilu](../../../docs/ART.md#samo-ono-sto-se-ucitava).
+Pravila (ose vodiča, bokovi kupole, točkovi i gazište, lokalna dorada) su u [teksturama tenkova](../../../docs/OBRADA-3D.md#teksture-tenkova). Pregled obuhvata oba boka, prednju i zadnju stranu, palubu odozgo i kupolu okrenutu u oba smera uz podignutu cev, u svakom traženom izgledu. Uklanjanje izgleda ide po [uklanjanju varijacije](../../../docs/KATALOG.md#uklanjanje-varijacije-modela).
 
 ## Boje i granice na avionima
 
@@ -75,7 +71,7 @@ Procena optimizacije je deo precrtavanja. Zahvate u geometriji predloži kao zas
 
 ## Katalog i provera
 
-- Za uništiva vozila i oruđa obavezno uporedi ispravan model, trajno nacrtan **Pogođen**, aktivno uništenje (`dead`) i hladnu **Olupinu** (`wreck`) iz istih uglova i pri istom svetlu. Sačuvaj tragove pogotka i pojačaj ih na završnom modelu. Pre predaje proveri dugmad i razliku koja ostaje vidljiva i posle kratkih efekata, prema [obaveznim fazama u katalogu](../../../docs/KATALOG.md#obavezne-faze-unistenja).
+- Uništivo vozilo i oruđe ima sve [obavezne faze uništenja](../../../docs/KATALOG.md#obavezne-faze-unistenja), upoređene iz istih uglova pri istom svetlu; tragovi pogotka ostaju i pojačavaju se na završnom modelu.
 - Za svakog aktera prvo poveži jednu Pixel art varijaciju u katalogu, uz iste animacije i položaj pregleda. Zatim precrtaj sve njegove postojeće varijacije, zadržavajući njihov identitet i deleći teksture tamo gde odgovaraju istom izgledu. Sledi dogovoreni obim za promenu podrazumevanog prikaza i upotrebu zajedničke teksture u igrama.
 - Pregledaj model spreda, sa strane i otpozadi, pri uobičajenoj veličini prikaza i izbliza. Proveri šavove, ivice uz različite materijale, boje pod svetlom i čitljivost oznaka. Za lik proveri pokret lica i odeće koji otkriva šavove, a za vozilo i opremu odvojene pokretne delove. Preglede pokreći u okviru [pravila projekta](../../../docs/DOCS.md).
 - Ciljana tehnička provera treba da potvrdi da se mape učitavaju, da promena varijacije čuva isti model i animacije i da se druge varijacije pravilno vraćaju. U izveštaju razlikuj šta si proverio na modelu od vlasnikovog vizuelnog odobrenja.

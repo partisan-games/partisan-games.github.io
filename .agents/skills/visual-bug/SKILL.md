@@ -12,7 +12,7 @@ Ispravka se javlja tek kad isti snimci na kojima se greška videla pokažu da je
 0. Uzrok se prvo traži u kodu (vlasnik): kako se deo pravi, postavlja i pomera; pregledač dolazi tek kad kod ne odgovori.
 1. Kad se izmena od malopre ne vidi, prvo važi [stara stranica](../../../docs/TESTING.md#granice-provera).
 2. Ono što se dâ izmeriti meri se bez pregledača ([snimci](../../../docs/DOCS.md#rad-agenata)); česte greške modela su u [obradi 3D modela](../../../docs/OBRADA-3D.md#česte-greške-preuzetih-modela).
-3. Primeni postojeće [dozvole za pregledač i snimke](../../../docs/DOCS.md#rad-agenata). Trajno odobrenje za ciljanu proveru arta u jednom lokalnom pregledaču važi i pri ponavljanju probe posle popravke.
+3. Pregledač i snimci idu po [dozvolama](../../../docs/DOCS.md#rad-agenata); dozvola za proveru važi i za ponovljenu probu posle popravke.
 
 ## Ponavljanje u katalogu
 

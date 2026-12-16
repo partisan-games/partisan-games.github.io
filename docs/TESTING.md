@@ -22,7 +22,7 @@ Za browser je potreban Chromium.
 ## Trajanje provera
 
 - **Granica.** Ceo `npm run verify` traje dva do tri minuta, a nijedna provera ne sme da traje duže od pet: posle pet minuta se obustavlja, gasi se server na portu 4173 i javlja šta je stalo, umesto da se čeka.
-- **Port.** Pre pokretanja se proverava da port 4173 nije zauzet od ranijeg prolaza.
+- **Port.** Port 4173 ([serve.js](../scripts/serve.js)) služi samo testovima i probi; vlasnik gleda sajt na 8080 (`npm start`). Skripta koja pokrene `serve.js` u pozadini ostavlja port zauzet, pa se proces posle gasi, inače sledeći smoke koristi zastareli server; pre pokretanja se proverava da port nije zauzet.
 - **Posle pada** se ponovo pokreće samo fajl koji je pao, a ceo `verify` tek jednom na kraju, kad svi popravljeni fajlovi prolaze. Fajl koji je pao čita se iz `location:` u TAP izlazu; `--test-name-pattern` preko cele serije i dalje učitava sve testove i traje koliko `npm test`.
 - **Memorija ili visi.** Test koji pukne zbog memorije (`heap out of memory`, `Array buffer allocation failed`) ili visi ne pokreće se ponovo dok se ne nađe uzrok u kodu.
 
@@ -36,8 +36,6 @@ Za browser je potreban Chromium.
 - **Nivo.** Lint i testovi blokova ne dokazuju da nivo radi. Izmena nivoa dobija test koji sa pravim modulima i modelima prolazi njegove ključne puteve: hitac igrača od tastera do štete na meti, mesto montiranih delova u okviru roditelja i dolazak do svakog zaustavljanja i ishoda. Scena se pravi kao `Object.create(Scena.prototype)` sa potrebnim poljima, kao u [ostreljGun](../tests/unit/ostreljGun.test.js); geometrija se pre toga meri skriptom iz scratchpada, pokrenutom sa `node --import ./tests/unit/setup/register.js`.
 - **Slike i fizika.** Test sam postavlja mere i simulira učitavanje slika; lažna slika ne dokazuje rasterizaciju. Geometrija stvarnog GLB-a može da se proveri uz simulirano učitavanje njegovih slika: `ImageBitmapLoader` za slike GLTFLoader-a i `TextureLoader` za spoljne zamene mapa kroz `materials`. Prelazak na spoljne teksture zahteva proveru oba puta; simuliranje samo prvog može ostaviti `requestModels()` bez završetka. Testovi rasporeda mogu koristiti zamenski model. Ammo se učitava preko [adaptera](../tests/unit/setup/ammo-node.js), bez provere WebGL prikaza.
 - **Promena arta menja i ugovor testa.** Posle izmene modela, podataka, materijala ili komandi pronađi njegove direktne potrošače među testovima. Uskladi pripremu sesije i resursa i proveri tvrdnje prema traženom ponašanju; zastareo podatak, poput izlaza cevi, popravi u izvoru. Odloženo pokretanje testova ne odlaže njihovo održavanje.
-- **Mere 2D prikaza.** [Scene](../tests/unit/Scene.test.js) proverava da pri različitim skalama prikazi dobijaju logičku vidljivu širinu i visinu, a [renderer2D](../tests/unit/renderer2D.test.js) i pomeraj kamere i postojeći samostalni rad u pikselima platna. To štiti pozadine poput mora Šolte od pravougaonog prekida pri skaliranju.
-- **Dvorana Bihaća.** [Učitavanje](../tests/unit/bihacHallLoading.test.js) čeka svih šest slika i prijavljuje neuspeh, a [lanac razgovora](../tests/unit/bihacErrands.test.js) proverava redosled, ponovni razgovor, zatvorena vrata, prikaz delegata posle otvaranja i ulazak do pobede.
 - **Happy DOM** ne završava sve browser animacije; zamenjuje se samo ono što je na granici potrebnoj testu.
 
 ### Stranica i moduli
