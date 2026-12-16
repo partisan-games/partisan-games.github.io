@@ -47,8 +47,6 @@ WHEELS = {
     # the grey Panhard 178: each wheel is a node of its own; the gun points to +x
     'assets/models/vehicle/armored-car/panhard-178/german-dunkelgrau.glb': {
         'nodes': ['Object_17', 'Object_18', 'Object_19', 'Object_20'], 'front': '+x', 'steered': ['front']},
-    # the four tyres and their hub caps are the material `Wheels1Mtl`; the front is +x, as its nose turns -z in the game
-    'assets/images/sources/vehicles/sdkfz-222-dunkelgrau/model-source.glb': {'material': 'Wheels1Mtl', 'front': '+x', 'steered': ['front']},
     # eight tyres, each with its hub of the paint's material, two discs of up to 189 faces; the gun points to +y. The real car steered all eight wheels
     # the second 222 (Sketchfab): the four tyres and their hubs are the material `Material.002`; the front is +x
     # the Zündapp KS 750: each wheel a node of its own, the motorcycle's two and the sidecar's; the front one steers

@@ -18,6 +18,8 @@
 
 **Prizor:** gusta sivoplava snežna magla skriva daljinu, nebo je iste boje, a nijedan stražar ne vidi kroz nju ([alat](../../core3d/visibility.js)).
 
+- U Crvenom krstu sneg ima glatke prelaze utabanih staza, a reflektor ostavlja vidljive detalje tla. Mali postojeći plamen označava izlaz bez zaklanjanja otvorene kapije; oblik snopa, senke zaklona i pravila otkrivanja ostaju vezani za logorsku scenu. [Tlo](campTerrain.js) · [Reflektori](CampEnvironment.js).
+
 <a id="crveni-krst-12-februar-1942"></a>
 
 ## Istorija: Crveni krst, 12. februar 1942

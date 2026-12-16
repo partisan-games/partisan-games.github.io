@@ -18,4 +18,4 @@ Vidljiva je svetlija koža, kratka smeđasta kosa kod slepoočnice, obrijano lic
 
 ## Poreklo i upotreba
 
-[Registar](sources.json) čuva pune adrese, dimenzije i SHA-256 kopija. Sve tri PixPast slike su neizmenjeni javni pregledi sa sačuvanim vodenim žigovima, samo kao istraživački uzori. Prava pripadaju navedenoj zbirci; nije kupljena licenca za izvorne snimke i fotografije nisu resursi igre ili kataloga. [Izrada drugog lica](../../../../assets/images/sources/nemci/german-lowpoly-face-02/README.md) beleži istraživanje, pokušaje i završnu obradu; uspešni zahtev generatoru sadržao je samo tekstualni opis, bez fotografija.
+[Registar](sources.json) čuva pune adrese, dimenzije i SHA-256 kopija. Sve tri PixPast slike su neizmenjeni javni pregledi sa sačuvanim vodenim žigovima, samo kao istraživački uzori. Prava pripadaju navedenoj zbirci; nije kupljena licenca za izvorne snimke i fotografije nisu resursi igre ili kataloga. Izrada drugog lica beleži istraživanje, pokušaje i završnu obradu; uspešni zahtev generatoru sadržao je samo tekstualni opis, bez fotografija.

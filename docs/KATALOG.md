@@ -18,7 +18,7 @@ Kad agent pominje konkretnog lika, uz ime daje klikabilan link do njegove stavke
 
 Kada vlasnik zatraži uklanjanje varijacije, ukloni njen izbor iz podataka aktera. Kada ostane jedan izgled, upiši ga kao osnovni fajl i ukloni suvišan spisak varijacija. Proveri potrošače stare putanje i ukloni njene zasebne oznake tek kada ih više niko ne koristi.
 
-Izvorni GLB potreban za obnovu prihvaćene teksture čuva se uz pripremu, npr. kao `model-source.glb` u `assets/images/sources/vehicles/<model>/`. Pri premeštanju uskladi ulaz pripreme, konfiguracije alata koje ga koriste, README i hashove. Ponovljena priprema treba da reprodukuje prihvaćeni rezultat.
+Izvorni GLB uklonjenog izgleda se ne čuva: README modela beleži commit iz kog se vraća ([pravilo](ART.md#samo-ono-sto-se-ucitava)).
 
 Ako je model u [izveštaju o spremnosti](SPREMNOST-MODELA.md), obnovi ga preko `npm run models`. Proveri da izveštaj povezuje preostali izgled i da se osnovna adresa kataloga otvara bez uklonjenog izbora. Primeri su [Sherman M4 lowpoly](../pages/catalog.html#3d/tenkovi/sherman-m4-lowpoly) i [T-34 lowpoly](../pages/catalog.html#3d/tenkovi/t-34-lowpoly).
 

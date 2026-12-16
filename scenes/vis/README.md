@@ -6,7 +6,7 @@
 
 **Dva igrača:** igraju zajedno protiv računara, na jednoj tastaturi, pa ih telefon nema. Rezultat je zajednički. Oboren avion ispada do sledećeg aerodroma, odakle poleće popravljen sa ostalima; igra je izgubljena kad padnu oba, a dobijena kad avioni u vazduhu slete na Vis. Protivnici tada imaju više zdravlja ([množilac](settings.js)).
 
-**Završni prikaz:** oblaci koriste [izvoz postojećeg pikselnog crteža iz Trsta](../../assets/images/sources/scenery/clouds-from-trieste/source.json), manji su i bez crne pomerene senke, da se borba i siluete aviona jasnije čitaju preko mora. Nema novog nacrta, sudara ni promene kretanja aviona; mala WebP slika zamenjuje stari GIF.
+**Završni prikaz:** oblaci koriste izvoz postojećeg pikselnog crteža iz Trsta, manji su i bez crne pomerene senke, da se borba i siluete aviona jasnije čitaju preko mora. Nema novog nacrta, sudara ni promene kretanja aviona; mala WebP slika zamenjuje stari GIF.
 
 **Težina:** formacije imaju dva do tri aviona, a svaki drugi dodatak posle oborene formacije je zdravlje ([talasi](levels.js), [dodaci](PowerUps.js)); bot tako pobeđuje 10 od 30 ([težina](../../docs/IGRE.md#sastav-igara)).
 

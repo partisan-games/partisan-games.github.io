@@ -1,3 +1,3 @@
 # Dodatna lica četničkog mitraljesca
 
-[Oštrije lice](face-angular.webp) i [Punije lice](face-full.webp) su zakrpe lica 280 × 270, RGBA lossless WebP: pravougaonik lica (310, 285 na atlasu 1024) iz [celih Pixel art atlasa sa novim licem](../../../../../images/sources/cetnici/cetnik-subara-faces-02-03/README.md), providan van maske lica. Igra ih crta preko lica u obe varijacije, ispod nacrtane brade ([ChetnikSubara](../../../../../../core3d/actor/derived/ww2/ChetnikSubara.js)); u katalogu se biraju kroz `Lik`. Zakrpe pravi [cut-patches.py](../../../../../images/sources/cetnici/cetnik-subara-faces-02-03/cut-patches.py).
+[Oštrije](face-angular.webp) i [Punije lice](face-full.webp) su zakrpe lica (RGBA WebP, providne van maske). Igra ih crta preko lica u obe varijacije, ispod nacrtane brade ([ChetnikSubara](../../../../../../core3d/actor/derived/ww2/ChetnikSubara.js)); u katalogu se biraju kroz `Lik`. Zakrpe pravi cut-patches.py.

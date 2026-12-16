@@ -92,8 +92,6 @@ def from_afar(srgb):
 RUBBER, SHEEN = [.12, .12, .11], [.1] * 3
 # bare steel of tracks, dark with oil and dirt, the standard of every tank (owner: the Panzer I's and the Firefly's)
 TRACK = [.23, .21, .19]
-# road wheels without a tyre of their own, where they lie on the tracks: a shade lighter, so they show (owner)
-ROAD_WHEEL = [1.35 * c for c in TRACK]
 WOOD = [.45, .33, .19]
 # the pale grey limestone of the dry stone walls of the Dinaric karst, an approximation
 STONE = [.62, .60, .55]
@@ -400,26 +398,6 @@ def png(pixels):
     out = io.BytesIO()
     Image.fromarray(pixels.round().astype(np.uint8)).save(out, 'PNG', optimize=True)
     return out.getvalue()
-
-
-T_34_LOWPOLY = 'assets/images/sources/vehicles/t-34-lowpoly-detail/model-source.glb'
-# its 32 px palette as squares of 4 px in the bottom row, left to right, and their paints (owner): the two greens and
-# the dark green road wheels, whose tyres share their square, steel with the tracks, the orange headlight steel grey
-# its tracks in TRACK, as the Panzer I's, and its road wheels a shade lighter so they show against them (owner)
-T_34_LOWPOLY_SQUARES = {0: from_afar(GREEN_4BO), 1: [.92 * c for c in from_afar(GREEN_4BO)], 2: TRACK, 4: ROAD_WHEEL,
-                        5: [.62, .63, .62]}
-
-
-def t34_lowpoly_palette():
-    """The lowpoly T-34's palette squares in the paints of T_34_LOWPOLY_SQUARES."""
-    gltf, binary = read_glb(open(T_34_LOWPOLY, 'rb').read())
-    pixels = picture(gltf, binary, 0)
-    painted = pixels.copy()
-    for square, paint in T_34_LOWPOLY_SQUARES.items():
-        painted[28:32, 4 * square:4 * square + 4] = np.round(np.array(paint) * 255)
-    if (painted != pixels).any():
-        redrawn = encoded(gltf, 0, painted)
-        write_glb(T_34_LOWPOLY, gltf, with_pictures(gltf, binary, {gltf['images'][0]['bufferView']: lambda _: redrawn}))
 
 
 BR_50, BR_52 ='assets/models/vehicle/train/br50/model.glb', 'assets/models/vehicle/train/br52/model.glb'
@@ -872,13 +850,8 @@ BARE_COLOURS = {
     # its whole wheels, their sides one face of tyre and hub (scripts/glb-treads-to-material.py --whole), black (owner)
     'assets/models/vehicle/car/willys-mb-lowpoly/model.glb': {'tyre': BLACK},
     # German vehicles with Dunkelgelb pictures, in Dunkelgrau as all German vehicles in Yugoslavia (owner)
-    'assets/images/sources/vehicles/stug-iii-g/model-source.glb': {name: from_afar(GREY) for name in
-                                                                  ('mat_0-118e1e0.jpg', 'mat_4-e89e9e0.jpg', 'mat_5-14967860.jpg')},
     'assets/models/tank/panzer-iv-ausf-g/model.glb': {name: from_afar(GREY) for name in
                                                       ('mat_0-149666c0.jpg', 'mat_4-14949ae0.jpg', 'mat_11-14970aa0.jpg')},
-    # its tyres, cut from the wheels by radius from the rim's lip out, a copy of the wheels' material with its picture;
-    # the hubs in the paint
-    'assets/images/sources/vehicles/sdkfz-222-dunkelgrau/model-source.glb': {'tyre': RUBBER},
     # its tyres, the triangles drawn from the treads' half of the wheels' picture (scripts/glb-uv-to-material.mjs)
     'assets/models/vehicle/armored-car/sdkfz-231/model.glb': {'tyre': RUBBER},
     # Dunkelgrau, the colour German vehicles in Yugoslavia are shown in (owner), under its picture of plates
@@ -903,7 +876,6 @@ BARE_COLOURS = {
 
 # GLB pictures whose material is too glossy (roughness .6 from the export) for painted armour: matte as the vehicles' paints are
 MATTE_GLB = {'assets/models/vehicle/armored-car/sdkfz-234-puma/model.glb': ['01_-_Default1'],
-             'assets/images/sources/vehicles/sdkfz-222-dunkelgrau/model-source.glb': ['Body1Mtl', 'Wheels1Mtl', 'tyre'],
              # the B-25's painted parts, matt as the tanks' paint (owner)
              'assets/models/aircraft/north-american-b-25-mitchell/model.glb': [
                  'DVIG_LEV-FACES', 'DVIG_PRAV-FACES', 'KRILO_LEV-FACES', 'Line02-FACES', 'Line03-FACES', 'Line04-FACES',
@@ -966,7 +938,6 @@ if __name__ == '__main__':
     lit_pictures()
     round_wheels()
     type159_museum_green()
-    t34_lowpoly_palette()
     locomotives_black()
     ba64_without_snow()
     marked = [path for path, paint in ((PANZER_III_DETAILED, panzer_iii_detailed_dunkelgrau),

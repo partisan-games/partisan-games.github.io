@@ -107,12 +107,6 @@ TURRETS = {
         'turret': [{'z': (.42, None)}], 'gun nodes': ['Gun_Material.001_0'],
         'ring': .4, 'trunnion': (0, -.8, .6), 'elevation': (-10, 20),
     },
-    # the downloaded lowpoly T-34, its gun a part of its own; the 76 mm F-34 lays from -5 to +25 degrees (Zaloga, T-34/76
-    # Medium Tank 1941-45)
-    'assets/images/sources/vehicles/t-34-lowpoly-detail/model-source.glb': {
-        'turret': [{'z': (.42, None)}], 'gun nodes': ['Gun_Material_0'],
-        'ring': .4, 'trunnion': (0, -.9, .55), 'elevation': (-5, 25),
-    },
     # the downloaded Luchs, its turret, mantlet and guns parts of their own; the 2 cm KwK 38 lays from -9.5 to +20
     # degrees (Wikipedia, 2 cm KwK 30)
     'assets/models/tank/panzer-ii-luchs/model.glb': {
@@ -156,10 +150,6 @@ TURRETS = {
         'turret': [], 'turret nodes': ['PZ3_Torre', 'PZ3_Escotilha_1', 'PZ3_Escotilha_2', 'PZ3_Mantelete', 'PZ3_Arma'],
         'gun': [{'y': (None, -1.45), 'z': (1.7, None), 'x': (-.35, .45)}],
         'ring': 1.55, 'trunnion': (.07, -1.3, 1.93), 'elevation': (-10, 20),
-    },
-    'assets/images/sources/vehicles/sherman-m4-pixel/model-source.glb': {
-        'turret': [], 'turret nodes': ['Object_55', 'Object_56', 'Object_58', 'Object_59'], 'gun nodes': ['Object_57'],
-        'ring': 2.05, 'trunnion': (0, -.85, 2.4), 'elevation': (-10, 25),
     },
     # the T-34-85; its 85 mm ZiS-S-53 lays from -5 to +20 degrees (Zaloga, T-34-85 Medium Tank 1944-94)
     'assets/models/tank/t-34-85/model.glb': {
@@ -218,14 +208,6 @@ TURRETS = {
         'turret': [{'z': (.6, None)}],
         'gun': [{'y': (None, -.95), 'z': (.6, None)}],
         'ring': .58, 'trunnion': (.4, -.9, .84), 'elevation': (-10, 20),
-    },
-    # the Sd.Kfz. 222, its front along +x: an open-topped turret, its sloping skirt and mesh frame in one piece above
-    # the hull roof, and the 2 cm KwK 30 with its mount. The laying is an estimate: the KwK 30 dips to -9.5 degrees
-    # (Wikipedia, 2 cm KwK 30) and the same open turret of the Sd.Kfz. 234/1 raises its gun to +70 (Wikipedia, Sd.Kfz. 234)
-    'assets/images/sources/vehicles/sdkfz-222-dunkelgrau/model-source.glb': {
-        'turret': [{'z': (7.03, None), 'x': (90.8, 101), 'y': (-132.3, -125.3)}],
-        'gun': [{'x': (97.9, None), 'y': (-129, -128.5)}, {'x': (95.8, 97.9), 'y': (-129.1, -128.35), 'z': (7.3, 8.3)}],
-        'ring': 7, 'trunnion': (96, -128.7, 7.8), 'elevation': (-9.5, 70),
     },
     # the Sd.Kfz. 234/2 Puma, its front along +y: the hexagonal turret above the deck, and the 5 cm KwK 39/1 with its
     # mantlet; the gun lays from -10 to +20 degrees (tanks-encyclopedia.com, Sd.Kfz. 234 Puma)

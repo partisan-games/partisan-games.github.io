@@ -1,7 +1,7 @@
 [
   ["aircraft/dornier-do-17/art-source/model.glb", "aircraft/dornier-do-17/model.glb"],
   ["aircraft/heinkel-he-111-b/art-source/marked.glb", "aircraft/heinkel-he-111-b/art-source/model.glb"],
-  ["aircraft/ju52/art-source/model.glb", "aircraft/ju52/model.glb", "aircraft/ju52/pixel-art/model.glb"],
+  ["aircraft/ju52/model.glb", "aircraft/ju52/pixel-art/model.glb"],
   ["aircraft/messerschmitt-me-262/art-source/geometry.glb", "aircraft/messerschmitt-me-262/model.glb"],
   ["building/airfield/arched-hangar/art-source/model.glb", "building/airfield/arched-hangar/model.glb"],
   ["building/airfield/field-shelter/art-source/model.glb", "building/airfield/field-shelter/model.glb"],
@@ -31,7 +31,6 @@
   ["tank/hotchkiss-h35.glb", "tank/hotchkiss-h35/art-source/dunkelgrau.glb", "tank/hotchkiss-h35/dunkelgrau.glb"],
   ["tank/panzer-iv-ausf-g/german-dunkelgrau.glb", "tank/panzer-iv-ausf-g/model.glb"],
   ["tank/panzer-iv-h/german-dunkelgrau.glb", "tank/panzer-iv-h/model.glb"],
-  ["vehicle/armored-car/sdkfz-222/art-source/marked.glb", "vehicle/armored-car/sdkfz-222/german-dunkelgrau.glb"],
   ["vehicle/armored-car/sdkfz-251-applepie/german-dunkelgrau.glb", "vehicle/armored-car/sdkfz-251-applepie/model.glb"],
   ["vehicle/car/horch-108/german-dunkelgrau.glb", "vehicle/car/horch-108/model.glb"],
   ["vehicle/train/boxcar/art-source/model.glb", "vehicle/train/boxcar/model.glb"],
@@ -39,7 +38,7 @@
   ["vehicle/train/narrow-boxcar/art-source/model.glb", "vehicle/train/narrow-boxcar/model.glb"],
   ["vehicle/train/narrow-flatcar/art-source/model.glb", "vehicle/train/narrow-flatcar/model.glb"],
   ["vehicle/train/old-boxcar/art-source/model.glb", "vehicle/train/old-boxcar/model.glb"],
-  ["vehicle/train/proleterka/art-source/model.glb", "vehicle/train/proleterka/model.glb", "vehicle/train/proleterka/pixel-art/model.glb"],
+  ["vehicle/train/proleterka/model.glb", "vehicle/train/proleterka/pixel-art/model.glb"],
   ["vehicle/truck/krupp-protze/german-dunkelgrau.glb", "vehicle/truck/krupp-protze/model.glb"],
   ["vehicle/truck/steyr-rso/german-dunkelgrau.glb", "vehicle/truck/steyr-rso/model.glb"],
   ["weapon/cannon/flakvierling-38/art-source/model.glb", "weapon/cannon/flakvierling-38/model.glb"]

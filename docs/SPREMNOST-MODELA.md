@@ -1,6 +1,6 @@
 # Spremnost 3D modela
 
-94 modela · 24 low poly · 88 game-ready
+95 modela · 25 low poly · 88 game-ready
 
 Crtica označava podatak koji nije utvrđen ili se ne primenjuje.
 
@@ -27,17 +27,18 @@ Crtica označava podatak koji nije utvrđen ili se ne primenjuje.
 | [Panzerkampfwagen IV Ausf. G](<http://localhost:8080/pages/catalog.html#3d/tenkovi/panzer-iv-g>) | tank/panzer-iv-ausf-g/german-dunkelgrau.glb | 11793 | Da | idle, move, attack, dead, wreck | — |
 | [SOMUA S35](<http://localhost:8080/pages/catalog.html#3d/tenkovi/somua-s35>) | tank/somua-s35/model.glb | 11959 | Da | idle, move, attack, dead, wreck | — |
 | [Panzerkampfwagen IV](<http://localhost:8080/pages/catalog.html#3d/tenkovi/panzer-iv>) | tank/panzer-iv/model.glb | 12880 | Da | idle, move, attack, dead, wreck | — |
+| [Sherman Firefly](<http://localhost:8080/pages/catalog.html#3d/tenkovi/sherman-firefly>) | tank/sherman-firefly/model.glb | 15359 | Da | idle, move, attack, dead, wreck | — |
+| [M5A1 Stuart](<http://localhost:8080/pages/catalog.html#3d/tenkovi/m5a1-stuart>) | tank/m5a1-stuart/model.glb | 15381 | Da | idle, move, attack, dead, wreck | — |
 | [38M Toldi](<http://localhost:8080/pages/catalog.html#3d/tenkovi/toldi>) | tank/toldi/model.glb | 15846 | Da | idle, move, attack, dead, wreck | — |
-| [M5A1 Stuart](<http://localhost:8080/pages/catalog.html#3d/tenkovi/m5a1-stuart>) | tank/m5a1-stuart/model.glb | 18741 | Da | idle, move, attack, dead, wreck | — |
-| [Carro armato M13/40](<http://localhost:8080/pages/catalog.html#3d/tenkovi/m13-40>) | tank/m13-40/model.glb | 18831 | Da | idle, move, attack, dead, wreck | — |
-| [Sherman Firefly](<http://localhost:8080/pages/catalog.html#3d/tenkovi/sherman-firefly>) | tank/sherman-firefly/model.glb | 19531 | Da | idle, move, attack, dead, wreck | — |
-| [40M Nimród](<http://localhost:8080/pages/catalog.html#3d/tenkovi/nimrod>) | tank/nimrod/model.glb | 22574 | Da | idle, move, attack, dead, wreck | — |
-| [Carro armato L6/40](<http://localhost:8080/pages/catalog.html#3d/tenkovi/l6-40>) | tank/l6-40/model.glb | 28340 | Da | idle, move, attack, dead, wreck | — |
+| [Carro armato M13/40](<http://localhost:8080/pages/catalog.html#3d/tenkovi/m13-40>) | tank/m13-40/model.glb | 18569 | Da | idle, move, attack, dead, wreck | — |
+| [40M Nimród](<http://localhost:8080/pages/catalog.html#3d/tenkovi/nimrod>) | tank/nimrod/model.glb | 19328 | Da | idle, move, attack, dead, wreck | — |
+| [Carro armato L6/40](<http://localhost:8080/pages/catalog.html#3d/tenkovi/l6-40>) | tank/l6-40/model.glb | 20902 | Da | idle, move, attack, dead, wreck | — |
 
 ## Kopnena vozila
 
 | Model | Fajl | Trouglovi | Game-ready | Stanja | Nedostaje / merenje |
 | --- | --- | ---: | --- | --- | --- |
+| [Willys MB lowpoly](<http://localhost:8080/pages/catalog.html#3d/automobili/willys-mb-lowpoly>) | vehicle/car/willys-mb-lowpoly/model.glb | 1036 | Ne | idle, move, dead, wreck | wheels, steering |
 | [Ford A limuzina](<http://localhost:8080/pages/catalog.html#3d/automobili/ford-a-limuzina>) | vehicle/car/ford-model-a-sedan/model.glb | 1200 | Ne | idle, move, dead, wreck | wheels, steering |
 | [Sd.Kfz. 251 (lowpoly)](<http://localhost:8080/pages/catalog.html#3d/oklopna-vozila/sd-kfz-251-lowpoly>) | vehicle/armored-car/sdkfz-251-lowpoly/model.glb | 1570 | Da | idle, move, dead, wreck | — |
 | [Sanitetski Blitz](<http://localhost:8080/pages/catalog.html#3d/kamioni/sanitetski-blitz>) | vehicle/truck/opel-blitz-ambulance/model.glb | 2066 | Ne | idle, move, dead, wreck | wheels, steering |
@@ -55,10 +56,10 @@ Crtica označava podatak koji nije utvrđen ili se ne primenjuje.
 | [Sd.Kfz. 234/4](<http://localhost:8080/pages/catalog.html#3d/oklopna-vozila/sd-kfz-234-4>) | vehicle/armored-car/sdkfz-234-4/model.glb | 12421 | Da | idle, move, dead, wreck | — |
 | [Einheitsdiesel](<http://localhost:8080/pages/catalog.html#3d/kamioni/einheitsdiesel>) | vehicle/truck/einheitsdiesel/model.glb | 14484 | Da | idle, move, dead, wreck | — |
 | [Krupp-Protze](<http://localhost:8080/pages/catalog.html#3d/kamioni/krupp-protze>) | vehicle/truck/krupp-protze/german-dunkelgrau.glb | 16175 | Da | idle, move, dead, wreck | — |
+| [BA-20](<http://localhost:8080/pages/catalog.html#3d/oklopna-vozila/ba-20>) | vehicle/armored-car/ba-20/model.glb | 16625 | Da | idle, move, dead, wreck | — |
 | [M3A1 Scout Car](<http://localhost:8080/pages/catalog.html#3d/oklopna-vozila/m3a1-scout-car>) | vehicle/armored-car/m3a1-scout-car/model.glb | 17769 | Da | idle, move, dead, wreck | — |
-| [BA-20](<http://localhost:8080/pages/catalog.html#3d/oklopna-vozila/ba-20>) | vehicle/armored-car/ba-20/model.glb | 17925 | Da | idle, move, dead, wreck | — |
-| [Sd.Kfz. 232 (8-Rad)](<http://localhost:8080/pages/catalog.html#3d/oklopna-vozila/sd-kfz-232-8-rad>) | vehicle/armored-car/sdkfz-232-8rad/model.glb | 30452 | Da | idle, move, attack, dead, wreck | — |
-| [Horch 108](<http://localhost:8080/pages/catalog.html#3d/automobili/horch-108>) | vehicle/car/horch-108/german-dunkelgrau.glb | 46388 | Da | idle, move, dead, wreck | — |
+| [Sd.Kfz. 232 (8-Rad)](<http://localhost:8080/pages/catalog.html#3d/oklopna-vozila/sd-kfz-232-8-rad>) | vehicle/armored-car/sdkfz-232-8rad/model.glb | 29154 | Da | idle, move, attack, dead, wreck | — |
+| [Horch 108](<http://localhost:8080/pages/catalog.html#3d/automobili/horch-108>) | vehicle/car/horch-108/german-dunkelgrau.glb | 40316 | Da | idle, move, dead, wreck | — |
 
 ## Avioni
 
@@ -102,13 +103,13 @@ Crtica označava podatak koji nije utvrđen ili se ne primenjuje.
 | [Messerschmitt Bf 110](<http://localhost:8080/pages/catalog.html#3d/avioni/messerschmitt-bf-110>) | aircraft/messerschmitt-bf-110/model.glb | 13781 | Da | idle, move, still, land, attack, extend, flown, dead | — |
 | [Potez 25](<http://localhost:8080/pages/catalog.html#3d/avioni/potez-25>) | aircraft/potez-25/model.glb | 13982 | Da | idle, move, still, land, attack, extend, flown, dead | — |
 | [Morane-Saulnier M.S.406](<http://localhost:8080/pages/catalog.html#3d/avioni/morane-saulnier-m-s-406>) | aircraft/morane-saulnier-ms-406/model.glb | 14126 | Da | idle, move, still, land, attack, extend, flown, dead | — |
+| [Focke-Wulf Fw 189 Uhu](<http://localhost:8080/pages/catalog.html#3d/avioni/focke-wulf-fw-189-uhu>) | aircraft/focke-wulf-fw-189/model.glb | 14186 | Da | idle, move, still, land, attack, extend, flown, dead | — |
 | [Heinkel He 111](<http://localhost:8080/pages/catalog.html#3d/avioni/heinkel-he-111>) | aircraft/heinkel-he-111-h6/model.glb | 14245 | Da | idle, move, still, land, attack, extend, flown, dead | — |
 | [Yakovlev Yak-3](<http://localhost:8080/pages/catalog.html#3d/avioni/yakovlev-yak-3>) | aircraft/yakovlev-yak-3/model.glb | 14411 | Da | idle, move, still, land, attack, extend, flown, dead | — |
 | [Hawker Hurricane](<http://localhost:8080/pages/catalog.html#3d/avioni/hawker-hurricane>) | aircraft/hawker-hurricane/model.glb | 14656 | Da | idle, move, still, land, attack, extend, flown, dead | — |
 | [Dornier Do 17](<http://localhost:8080/pages/catalog.html#3d/avioni/dornier-do-17>) | aircraft/dornier-do-17/model.glb | 14782 | Da | idle, move, still, land, attack, extend, flown, dead | — |
 | [Junkers Ju 88](<http://localhost:8080/pages/catalog.html#3d/avioni/junkers-ju-88>) | aircraft/junkers-ju-88/model.glb | 14906 | Da | idle, move, still, land, attack, extend, flown, dead | — |
 | [Bristol Blenheim](<http://localhost:8080/pages/catalog.html#3d/avioni/bristol-blenheim-iv>) | aircraft/bristol-blenheim-iv/model.glb | 15017 | Da | idle, move, still, land, attack, extend, flown, dead | — |
+| [Henschel Hs 123 (2)](<http://localhost:8080/pages/catalog.html#3d/avioni/henschel-hs-123-2>) | aircraft/henschel-hs-123-2/model.glb | 16098 | Da | idle, move, still, land, attack, extend, flown, dead | — |
 | [DFS 230](<http://localhost:8080/pages/catalog.html#3d/avioni/dfs-230>) | aircraft/dfs-230/light.glb | 18150 | Da | idle, move, still, land, attack, extend, flown, dead | — |
-| [Henschel Hs 123 (2)](<http://localhost:8080/pages/catalog.html#3d/avioni/henschel-hs-123-2>) | aircraft/henschel-hs-123-2/model.glb | 20757 | Da | idle, move, still, land, attack, extend, flown, dead | — |
-| [Focke-Wulf Fw 189 Uhu](<http://localhost:8080/pages/catalog.html#3d/avioni/focke-wulf-fw-189-uhu>) | aircraft/focke-wulf-fw-189/model.glb | 25092 | Da | idle, move, still, land, attack, extend, flown, dead | — |
 | [Handley Page Halifax](<http://localhost:8080/pages/catalog.html#3d/avioni/handley-page-halifax>) | aircraft/handley-page-halifax/light.glb | 25306 | Da | idle, move, still, land, attack, extend, flown, dead | — |

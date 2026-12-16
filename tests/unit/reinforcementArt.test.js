@@ -111,8 +111,8 @@ test('a hit is a finite view reaction, freezes at zero time, and never overrides
 
 test('the skirmisher hit preserves the visible kneeling height and foot line in both directions', async t => {
   const { partisanMovement } = await import('/core/actor/actionArt.js')
-  const { readFile } = await import('node:fs/promises')
-  const { bounds } = JSON.parse(await readFile('assets/images/sources/partizani/ustanak-strelac-standard/generation.json', 'utf8'))
+  // the drawn figure's box in the cells of standing and of the hit, as its sheet was measured when it was made
+  const bounds = { '0,0': [44, 59, 241, 196], '1,4': [35, 57, 192, 196] }
   const draws = []
   t.mock.method(ctx, 'drawImage', (...args) => draws.push(args))
   for (const yaw of [0, Math.PI]) {

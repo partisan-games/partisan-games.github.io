@@ -1,5 +1,6 @@
 // Checks what the browser would only report at runtime: broken imports, missing assets, menu entries without a scene,
-// pages that reach a bare import, as `three`, without the import map that names it, and models copied for a colour.
+// pages that reach a bare import, as `three`, without the import map that names it, models copied for a colour, and
+// sources of a preparation.
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { dirname, join, relative, resolve, sep } from 'node:path'
@@ -209,6 +210,11 @@ for (const file of markdownFiles)
         report(file, index + 1, `link to a missing heading: ${link}`)
     }
   })
+
+// the project keeps what the games load and the scripts that make it; sources of a preparation live only in git
+// (docs/ART.md#samo-ono-sto-se-ucitava)
+for (const source of assets.filter(path => path.startsWith('assets/images/sources/')))
+  report(join(root, source), 1, 'a source of a preparation: delete it, and name the commit it is restored from in the README')
 
 // A colour of a model is a look that paints its one file anew (`materials`, docs/KATALOG.md), not a copy of its geometry;
 // the copies made before that rule are listed in model-copies.json until each is folded into one file

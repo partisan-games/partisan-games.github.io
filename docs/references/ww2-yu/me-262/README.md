@@ -6,7 +6,7 @@ Ovi uzori služe za [Me 262 u katalogu](http://localhost:8080/pages/catalog.html
 - [Tamiya 61091, Me 262 A-1a](https://cdn.simba-dickie-group.de/downloads/300061091/300061091_Messerschmitt__Me262_A-1a_Clear_Edition.pdf#page=12): tekst o varijantama šeme 81/82/76 i ranijim sivim šemama. Potvrđuje da jedna šema nije zajednička svim Me 262; ne izvoditi tačnu RGB vrednost iz skenirane crno-bele table.
 - [Australian War Memorial, W.Nr. 500200](https://collection.awm.gov.au/C111055): primarni muzejski zapis o sačuvanom Me 262 A-2. Posebno beleži posleratne britanske oznake i ostatke svetloplavosive boje RAAF-a iz 1955. Zato muzejska fotografija nije sama po sebi dokaz izvorne nijanse donje boje lovca A-1a. Fotografija nije preuzeta niti korišćena kao ulaz generatoru.
 
-Projektne RGB vrednosti su likovno prilagođene razmeri, bez tvrdnje o kalibrisanom istorijskom uzorku. [Novi crtež i priprema](../../../../assets/images/sources/aircraft/me-262-pixel-art/README.md) čuvaju stvarni prompt, UV vodič i ograničenja provere.
+Projektne RGB vrednosti su likovno prilagođene razmeri, bez tvrdnje o kalibrisanom istorijskom uzorku. Novi crtež i priprema čuvaju stvarni prompt, UV vodič i ograničenja provere.
 
 ## Prisustvo u Jugoslaviji
 

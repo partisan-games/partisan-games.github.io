@@ -43,8 +43,7 @@ test('another weapon picture asked for is drawn once it loads, not the one drawn
 
 test('each held weapon sits slightly inward from geometric aim, keeping the crosshair clear after resizing and while moving', async t => {
   const { default: FPSRenderer, heldWeapons } = await import('/core3d/actor/FPSRenderer.js')
-  const { default: male } = await import('/assets/images/sources/weapons/rajlovac-fps/generation.json', { with: { type: 'json' } })
-  const { default: female } = await import('/assets/images/sources/weapons/rajlovac-fps/partizanka-generation.json', { with: { type: 'json' } })
+  const { default: { male, female } } = await import('/assets/images/game-ready/rajlovac-fps/anchors.json', { with: { type: 'json' } })
   // the points each picture was measured with: the original rifle's, then those of the drawings made after it
   const measured = [[heldWeapons.male.rifle, { frontSight: [274, 16], receiverAxis: [430, 192] }],
     ...Object.entries(male.anchors).map(([gun, points]) => [heldWeapons.male[gun], points]),

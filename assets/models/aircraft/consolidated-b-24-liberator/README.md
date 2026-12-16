@@ -1,13 +1,5 @@
 # Consolidated B-24 Liberator
 
-[Model](model.glb) je vlasnikov `b-24_liberator.glb` (26. 11. 2026), bombarder Ratweek-a i kataloga. Ima 8.917 trouglova i 0,53 MB: 13 meševa i deset materijala bez slika, a pixel art mu daje [izgled](../../../../core3d/actor/aircraft/liberatorLooks.js) iz tri nacrtana pogleda.
+[model.glb](model.glb) je bombarder Ratweek-a i kataloga, vlasnikov `b-24_liberator.glb`, bez slika; pixel art mu daje [izgled](../../../../core3d/actor/aircraft/liberatorLooks.js) iz tri nacrtana pogleda. Prost model ne treba više od 9.000 trouglova (vlasnik).
 
-Prost model ne treba više od 9.000 trouglova (vlasnik), pa je sa 25.971 [decimiran](../../../../scripts/glb-decimate.py) uz labave granice (`--texels 1 --shading 3 --tolerance .01`), jer nema slika koje bi klizile; snimci u katalogu pre i posle su isti. Uklonjene su UV koordinate, koje bez slika ništa ne čita, a ista temena su spojena ([zavarivanje](../../../../scripts/glb-weld.py)).
-
-Četiri elise su [pripremom](../../../../scripts/split-b24-propellers.py) izdvojene u čvorove `Propeller1` do `Propeller4`, svaka oko svoje osovine, da se okreću u letu. Jedna od njih je [izdvojena](../../../../scripts/extract-b24-propeller.py) u [propeller.glb](propeller.glb), prečnika jednog metra, za B-25 i B-17, koji su leteli sa istom trokrakom elisom Hamilton Standard. Posle izdvajanja je uz vlasnikovo odobrenje [decimirana](../../../../scripts/glb-decimate.py) sa 1.140 na 147 trouglova (`--keep 0 --texels 1 --shading 3 --tolerance .01`), jer B-17 nosi četiri.
-
-Elise su uz vlasnikovo odobrenje [decimirane](../../../../scripts/glb-decimate.py) same (`--only`, `--keep 0 --shading 3 --tolerance .01`, slika najviše .03), sa 1.266 na 592 trouglova; model sada ima 8.243.
-
-Krilca, horizontalni stabilizator i oba kormila su čvorovi `aileron-left`, `aileron-right`, `elevator`, `rudder` i `rudder-2` ([skript](../../../../scripts/glb-control-surfaces.py)), pa ih igra otklanja strelicama. Kormila su u modelu već bila tanke ploče na zadnjoj ivici repnih peraja, stabilizatorov kormilo traka sa sopstvenom ivicom, a krilce spoljni deo trake uz zadnju ivicu krila (unutrašnji je zakrilce, seče se na 3,3 od sredine): to je 8.243 → 8.349 trouglova (+1,3 %). Otklon je procena, jer ga nijedan izvor u dohvatu ne navodi: krilca 20 gore i 15 dole, kormilo visine 25 gore i 20 dole, kormila 25 u obe strane.
-
-Jednobojne delove koje igra ne nalazi po imenu (crna i žuta boja svake elise u njenom čvoru, nepokretni crni i sivi delovi) [spaja](../../../../scripts/glb-merge-flat-materials.mjs) u jedno crtanje sa bojama temena, uz `--static --named '^Fuselage(Main|Bottom|DarkGrey)'`, jer [pixel art](../../../../core3d/actor/aircraft/liberatorLooks.js) boji trup po imenu materijala: sa 25 na 18 crtanja, isti trouglovi (8.349), boje svakog trougla iste; fajl 84 KB (bio 90 KB). Čvorovi krilaca, kormila i elisa su isti.
+[propeller.glb](propeller.glb) je izdvojena trokraka elisa Hamilton Standard, prečnika jednog metra, koju dele B-25 i B-17.

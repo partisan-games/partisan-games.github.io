@@ -4,7 +4,7 @@
 
 [Sačuvan portret](tito-bihac-1942.jpg), 412 × 538 px, sa [Commons stranice](https://commons.wikimedia.org/wiki/File:Josip_Broz_Tito_Biha%C4%87_1942.jpg). Nepoznat fotograf; izvor i obavezna atribucija: **Marxists Internet Archive**. Commons prenosi dozvolu za korišćenje u sve svrhe uz navođenje tog izvora; preuzeta slika je neizmenjena, sa adresom i SHA-256 u [metapodacima](sources.json).
 
-Profil jasno pokazuje gustu kosu češljanu unazad i iza uha, koja se skraćuje prema vratu; potiljak ispod kape ne treba ostaviti ćelav. Tačan obris sredine zadnje linije i boja kose nisu potvrđeni ovim crno-belim profilom. Za [dopunu teksture](../../../../assets/images/sources/partizani/tito-face-1943/README.md) zadržana je postojeća prigušena paleta i rekonstruisan kontinuitet zadnjeg dela frizure; lice i uši nisu precrtavani.
+Profil jasno pokazuje gustu kosu češljanu unazad i iza uha, koja se skraćuje prema vratu; potiljak ispod kape ne treba ostaviti ćelav. Tačan obris sredine zadnje linije i boja kose nisu potvrđeni ovim crno-belim profilom. Za dopunu teksture zadržana je postojeća prigušena paleta i rekonstruisan kontinuitet zadnjeg dela frizure; lice i uši nisu precrtavani.
 
 ## Komandant 1942
 
@@ -49,4 +49,4 @@ Adrese Commons stranica, atribucije, oznake javnog dobra i otisci kopija su u [m
 
 Ratni snimak sa Visa i opis muzejskog kompleta odnose se na 1944. Pre primene u ranijem periodu, kao što je [Bihać krajem 1942](../../../../scenes/bihac/README.md#pravila), razjasniti vremenski okvir; ove slike same ne potvrđuju izgled u ranijoj godini. Uniformu i oznake prilagoditi izabranom periodu, bez prenošenja nemačkih simbola sa polaznog 3D modela.
 
-Ključne reči: Tito, maršalska uniforma, NOVJ, Vis 1944, šapka, kragna, epolete, opasač, muzejski predmet. Slike su vizuelne reference trećih lica, ne gotovi resursi igre; crteži za igru su u [tito-1944](../../../../assets/images/sources/partizani/tito-1944/README.md).
+Ključne reči: Tito, maršalska uniforma, NOVJ, Vis 1944, šapka, kragna, epolete, opasač, muzejski predmet. Slike su vizuelne reference trećih lica, ne gotovi resursi igre; crteži za igru su u tito-1944.

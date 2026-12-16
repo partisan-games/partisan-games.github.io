@@ -1,11 +1,11 @@
 import { iconImages } from '/core/io/icons.js'
 import imageReady from '/core/io/imageReady.js'
 import { assets } from '/config.js'
-import male from '/assets/images/sources/weapons/rajlovac-fps/generation.json' with { type: 'json' }
-import female from '/assets/images/sources/weapons/rajlovac-fps/partizanka-generation.json' with { type: 'json' }
+import drawn from '/assets/images/game-ready/rajlovac-fps/anchors.json' with { type: 'json' }
 
 const targetSrc = `${assets.images}${iconImages.sight}`
 const rajlovac = 'game-ready/rajlovac-fps/'
+const { male, female } = drawn
 
 /** The pictures of the weapon held in first person, of a partisan and of a partisan woman. */
 export const heldWeapons = {

@@ -1,9 +1,7 @@
 # Partizanka Milka
 
-[model.fbx](model.fbx): kratka kosa, gologlava; košulja i pantalone. Ima 3.560 trouglova; fajl je 1,12 MB. Savremena oprema je isečena iz Mixamo originala: skinute su torbice i futrola na butini. Mixamo je dodatnu teksturu vezao kao providnost (`TransparencyFactor`), pa je ta veza uklonjena.
+[model.fbx](model.fbx): kratka kosa, gologlava, košulja i pantalone. Ženski lik koji je vlasnik rigovao u Mixamo-u. Animacije su zajedničke ([animations](../animations/)); varijacije odeće prebojava na njegovoj teksturi [prepare-partisan-women.py](../../../../../scripts/prepare-partisan-women.py) po [fotografiji partizanki Četvrte proleterske](../../../../../docs/references/ww2-yu/partizanke/README.md#glavni-uzor). Opis lika je u [PartisanWomen.js](../../../../../core3d/actor/derived/ww2/PartisanWomen.js).
 
-Ženski lik koji je vlasnik preuzeo i rigovao u Mixamo-u (2026-12-01), posle pripreme u Blenderu (jedan mesh, 1,7 m, licem napred). Animacije su zajedničke animacije vojnika ([animations](../animations/)); uz model ide odeća prebojena na njegovoj teksturi po [fotografiji partizanki Četvrte proleterske](../../../../../docs/references/ww2-yu/partizanke/README.md#glavni-uzor), skriptom [prepare-partisan-women.py](../../../../../scripts/prepare-partisan-women.py), koja i seče opremu (Mixamo originali nisu u projektu). Opis lika je u [PartisanWomen.js](../../../../../core3d/actor/derived/ww2/PartisanWomen.js).
-
-Varijacija: maslinasta košulja sa kožnim tregerima i kaišem, i braon pantalone (`braon-pantalone-0.jpg`). Pancir modela je sam njen trup, bez ičega ispod, pa se ne može iseći: obojen je kao košulja, a ploče, kaiševi, natpis i amblem sa rukava su utopljeni u tkaninu; nacrtane rukavice su obojene bojom kože. Farmerke su prebojene u vunene pantalone i proširene u nogavicama, a patike u tamne kožne cokule.
+Varijacije: maslinasta košulja sa kožnim tregerima i kaišem i braon pantalone (`braon-pantalone-0.jpg`).
 
 U katalogu: Vojnici › Partizani › Milka; u igri još nije.

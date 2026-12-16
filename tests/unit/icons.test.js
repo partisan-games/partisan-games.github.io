@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import atlas from '/assets/images/sources/ui-icons/source.json' with { type: 'json' }
+import atlas from '/data/pixelIcons.json' with { type: 'json' }
 import { icons } from '/core/io/icons.js'
 
 test('every icon shows its own cell of the atlas, whatever size its place gives it', () => {

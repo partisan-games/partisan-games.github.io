@@ -1,5 +1,3 @@
 # M5A1 polugusenično vozilo
 
-[model.glb](model.glb) je američko polugusenično vozilo M5A1 sa prstenom i mitraljezom .50; STL (`1-100 m5a1-2`, 70.276 trouglova) smanjen je u pymeshlab-u na 10.000 (quadric edge collapse, `preservenormal`, `preservetopology`, `planarquadric`, `qualitythr .5`; na 7.028 se kvare opruga i detalji, a na 10.000 samo se slila opruga vitla).
-
-Izrada bez decimacije celog modela: mitraljez izdvojen u `gun.stl#gun` (trouglovi iznad ravni prstena, y ≥ 22,7, u kutiji oko oružja), gusenice u `track` (`box` za |x| 6,6–11,6, y do 9,6, z −26 do −1), prednje gume u `tyre` (`ring:21.2,4.4,2.9,4.6,6`); rez daje 12.386, skrivene strane 11.837. Deo `track` posle sabijen posebno (`--materials track --keep 150 --texels 1 --shading 3 --tolerance .02`) sa 3.110 na 1.555 (granice ne puštaju niže), bez razlike na snimcima. Model ima 10.282 trouglova, 4 materijala, bez slike, fajl 107 KB (stari 14.733 i 140 KB). Napred je +z. Visina 2,26 m po M3 ([Wikipedia](https://en.wikipedia.org/wiki/M3_half-track)). U katalogu je zasebna stavka iz bazena, a nije u nivoima.
+[model.glb](model.glb) je američko polugusenično vozilo M5A1 sa prstenom i mitraljezom .50, STL za štampu (`1-100 m5a1-2`). Napred je +z. Visina po M3 ([Wikipedia](https://en.wikipedia.org/wiki/M3_half-track)). U katalogu je zasebna stavka iz bazena, a nije u nivoima.

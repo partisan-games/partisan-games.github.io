@@ -1,0 +1,68 @@
+{
+  "male": {
+    "canvas": [
+      576,
+      280
+    ],
+    "anchors": {
+      "mp40": {
+        "frontSight": [
+          254,
+          24
+        ],
+        "receiverAxis": [
+          370,
+          140
+        ]
+      },
+      "bren": {
+        "frontSight": [
+          265,
+          10
+        ],
+        "receiverAxis": [
+          353,
+          133
+        ]
+      }
+    }
+  },
+  "female": {
+    "canvas": [
+      576,
+      280
+    ],
+    "anchors": {
+      "rifle": {
+        "frontSight": [
+          278,
+          16
+        ],
+        "receiverAxis": [
+          431,
+          190
+        ]
+      },
+      "mp40": {
+        "frontSight": [
+          255,
+          24
+        ],
+        "receiverAxis": [
+          370,
+          140
+        ]
+      },
+      "bren": {
+        "frontSight": [
+          266,
+          9
+        ],
+        "receiverAxis": [
+          353,
+          133
+        ]
+      }
+    }
+  }
+}

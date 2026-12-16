@@ -1,4 +1,4 @@
-import atlas from '/assets/images/sources/ui-icons/source.json' with { type: 'json' }
+import atlas from '/data/pixelIcons.json' with { type: 'json' }
 import { assets } from '/config.js'
 
 const columns = atlas.atlas.width / atlas.cell.width

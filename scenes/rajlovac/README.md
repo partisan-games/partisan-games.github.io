@@ -15,13 +15,16 @@ Stražari pre uzbune primećuju igrača tek izbliza, a posle nje daleko u svetlu
 
 **Avioni:** nivo prati broj iz nemačkog izveštaja: 12 Do 17, tri „Ju” i dve kurirske mašine uništene. Pošto izvor ne navodi podtipove, nivo koristi Ju 87 i Fi 156 Storch kao približak; sedam nemačkih aviona koje je eskadrila odbranila nisu mete.
 
-**Igrač:** partizan sa zaplenjenim MP 40, koji brigada ima prema Todorovićevom sećanju ([izvori](#rajlovac-1011-avgust-1943)); kreće iz kukuruza na obali, sa drugovima. U uvodnom prozoru igrač bira borca ili borkinju (vlasnik); u prvom licu se vidi MP 40 u rukama izabranog lika, nacrtan ([slike](../../assets/images/game-ready/rajlovac-fps/), [poreklo](../../assets/images/sources/weapons/rajlovac-fps/generation.json)) umesto ruku i oružja iz 3D modela, koji su izgledali veoma loše (vlasnik). Borkinja je i među drugovima. Pada od dva do četiri pogotka, nasumično po jačini svakog metka, uz traku zdravlja; pogibija od jednog metka bila je preteška za igru (vlasnik).
+**Igrač:** partizan sa zaplenjenim MP 40, koji brigada ima prema Todorovićevom sećanju ([izvori](#rajlovac-1011-avgust-1943)); kreće iz kukuruza na obali, sa drugovima. U uvodnom prozoru igrač bira borca ili borkinju (vlasnik); u prvom licu se vidi MP 40 u rukama izabranog lika, nacrtan ([slike](../../assets/images/game-ready/rajlovac-fps/), poreklo) umesto ruku i oružja iz 3D modela, koji su izgledali veoma loše (vlasnik). Borkinja je i među drugovima. Pada od dva do četiri pogotka, nasumično po jačini svakog metka, uz traku zdravlja; pogibija od jednog metka bila je preteška za igru (vlasnik).
 
 **Saborci:** tri partizana prate igrača i čuče kad i on; stražari ih ne primećuju do uzbune. Posle nje svaki prvo ubija stražare koje vidi u dometu, pucajući čučeći da bi bio što skriveniji (vlasnik), a tek kad nijednog ne vidi ustaje i trči do najbližeg aviona koji niko drugi nije uzeo i pali ga flašom; njihovi avioni se računaju u 17 meta. Uzbunjeni stražari gone najbližeg živog partizana; pogibija saboraca nije poraz.
 
 **Molotovi:** zaliha je izuzetak od realnosti, dovoljna da nijedan avion ne ostane nezapaljen (vlasnik); držanje dugmeta ponavlja bacanje tek kad igrač i prethodna flaša budu spremni. Uništen avion daje zvuk eksplozije; promašaj ne nanosi štetu.
 
 **Ishod:** po uništenju svih 17 meta igrač stiže do označenog izlaza, bez vremenskog ograničenja, jer su čete sa strane zaustavile oklopni voz, a brigada se izvukla pre tenkova iz Sarajeva; izlazak je pobeda, a pogibija poraz. Broj zapaljivih flaša i izlazna tačka su igračke pretpostavke, ne istorijske pojedinosti; stražare nije potrebno ubiti ([scena](Main.js)).
+
+- Rajlovac zadržava noćno nebo i hladnu izmaglicu, uz jaku, hladnu mesečinu koja osvetljava teren skoro kao dan. [Svetlo Rajlovca](Main.js).
+- Rajlovac pretapa postojeće slike livade i zemlje u široke nepravilne površine u jednom crtanju. Početni kukuruz ostaje zaklon iz koga igrač izlazi na pregledno polje. [Teren](terrain.js).
 
 <a id="rajlovac-1011-avgust-1943"></a>
 

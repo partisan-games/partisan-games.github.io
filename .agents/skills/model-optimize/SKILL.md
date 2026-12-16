@@ -5,7 +5,7 @@ description: "Olakšava 3D model u Partisan Games bez promene izgleda: manje tro
 
 # Optimizacija modela
 
-Pravila, granice i tehnike su u [obaveznim optimizacijama](../../../docs/OBRADA-3D.md#obavezne-optimizacije) i [smanjenju trouglova](../../../docs/OBRADA-3D.md#smanjenje-trouglova); ovde je redosled rada. Nova tehnika ili granica upisuje se tamo i u README modela, u istom prolazu.
+Pravila, granice i tehnike su u [obaveznim optimizacijama](../../../docs/OBRADA-3D.md#obavezne-optimizacije) i [smanjenju trouglova](../../../docs/OBRADA-3D.md#smanjenje-trouglova); ovde je redosled rada. Nova tehnika ili granica upisuje se tamo, u istom prolazu.
 
 ## Redosled
 
@@ -13,6 +13,8 @@ Pravila, granice i tehnike su u [obaveznim optimizacijama](../../../docs/OBRADA-
 2. **Polazni fajl:** GLB bez Draco-a, a izvorni mesh se sabija pre pretvaranja u GLB (korak 6 [obaveznih optimizacija](../../../docs/OBRADA-3D.md#obavezne-optimizacije)).
 3. **Skrivene strane**, pa **binarna pretraga** [glb-decimate.py](../../../scripts/glb-decimate.py) (lik sa kostima [fbx-decimate.py](../../../scripts/fbx-decimate.py)), nikad Blenderov Decimate direktno; pravila pretrage i sabijanje po delovima su u [smanjenju trouglova](../../../docs/OBRADA-3D.md#smanjenje-trouglova).
 4. **Ostali koraci** [obaveznih optimizacija](../../../docs/OBRADA-3D.md#obavezne-optimizacije) redom, do Draco-a i poređenja.
-5. **Stari model** ostaje dok ga vlasnik ne uporedi sa lakšim ([uvoz](../game-asset-import/SKILL.md#1-izbor-i-smeštaj)), a README modela beleži pokušaj i granicu.
+5. **Stari model** ostaje dok ga vlasnik ne uporedi sa lakšim ([uvoz](../game-asset-import/SKILL.md#1-izbor-i-smeštaj)).
+
+Kada je prethodna decimacija već došla do zabeležene granice, za traženi novi pokušaj razmotri [glb-attribute-simplify.mjs](../../../scripts/glb-attribute-simplify.mjs) prema [drugom algoritmu posle decimacije](../../../docs/OBRADA-3D.md#smanjenje-trouglova). Vizire, zakivke, otvore i obruče proveri izbliza. Parametre prilagodi modelu i njegovim pokretnim delovima.
 
 Snimci pre i posle svakog pokušaja idu po veštini [visual-bug](../visual-bug/SKILL.md), sa strane, odozgo i odozdo, i izbliza delove koje README pominje.

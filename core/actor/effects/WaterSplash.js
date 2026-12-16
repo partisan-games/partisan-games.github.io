@@ -3,7 +3,7 @@ import atlasFrame from '/core/actor/atlasFrame.js'
 import { ctx } from '/core/io/canvas2d.js'
 
 /**
- * The drawn splash, as its [preparation](../../../assets/images/sources/effects/water-splash/generation.json) gives it:
+ * The drawn splash, as its preparation measured it:
  * cells of `cell` pixels in one row, where the water is struck at `anchor`, `frames` drawn phases of `frameSeconds`.
  */
 const art = { src: 'game-ready/effects/water-splash/splash.webp', cell: 256, anchor: { x: 128, y: 182 }, frames: 8, frameSeconds: .08 }

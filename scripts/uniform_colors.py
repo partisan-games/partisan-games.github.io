@@ -1,8 +1,7 @@
 """
-The colours of the project's uniforms, as red, green and blue of 0 to 255, each only here: after a change, the
-textures in it are made again by
-  python -B scripts/prepare-german-feldgrau.py
-  python -B scripts/prepare-german-field-uniforms.py
+The colours of the project's uniforms, as red, green and blue of 0 to 255, each only here. The scripts that made the
+textures from them, prepare-german-feldgrau.py and prepare-german-field-uniforms.py, are restored from commit
+3bbb923f when a colour changes.
 """
 
 # the Wehrmacht's standard feldgrau from 1935 to the end of the war, RAL 6006 Grauoliv (owner, 2026-12-03), as the

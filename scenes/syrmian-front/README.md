@@ -14,7 +14,7 @@
 
 **Batina** ima [slojevitu pozadinu sa pokretnim oblacima](../../assets/images/background/batina-1944/layout.json), bez ljudi, civila i platnene zastave; obrisane alternative ne vraćati.
 
-**Granice:** T-34-85 Druge tenkovske brigade potvrđen je za proboj u aprilu 1945. Isti crtež u ranijim rundama predstavlja pojednostavljenje. Boja prati prihvaćen partizanski tenk, a centralna petokraka izbor vlasnika. [Izvornici i reference](../../assets/images/sources/tenkovi/t34-85-panzer-iv/generation.json).
+**Granice:** T-34-85 Druge tenkovske brigade potvrđen je za proboj u aprilu 1945. Isti crtež u ranijim rundama predstavlja pojednostavljenje. Boja prati prihvaćen partizanski tenk, a centralna petokraka izbor vlasnika. Izvornici i reference.
 
 **Zdravlje:** tenkovi u duelu imaju dvostruko zdravlje svog modela, pa duel ostaje brz, ali traje nekoliko pogodaka duže (vlasnik): partizanski tenk uništava M15/42 i StuG III u 5 pogodaka, a Panzer IV u 7, dok sam pada od 7, 5 i 4 pogotka.
 

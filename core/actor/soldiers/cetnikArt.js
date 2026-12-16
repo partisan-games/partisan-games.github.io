@@ -2,7 +2,6 @@ import { chetnikMixed } from '../uniforms.js'
 import { chetnikTrenchArt } from './frontStandingArt.js'
 import { gunSounds } from '/core/actor/gunSounds.js'
 
-// Cell measurements are reproduced by scripts/prepare-cetnik-art.py.
 const width = 232
 const height = 164
 const gutter = 4

@@ -5,7 +5,7 @@ description: "Priprema 3D model u Partisan Games za pokrete koje igra pravi: kup
 
 # Model spreman za igru
 
-Pravila, tehnike, uzori i provera svakog dela su u [delovima koje igra okreće](../../../docs/OBRADA-3D.md#delovi-koje-igra-okreće); ovde je redosled rada. Nova tehnika ili greška upisuje se tamo i u README modela, u istom prolazu.
+Pravila, tehnike, uzori i provera svakog dela su u [delovima koje igra okreće](../../../docs/OBRADA-3D.md#delovi-koje-igra-okreće); ovde je redosled rada. Nova tehnika ili greška upisuje se tamo, u istom prolazu.
 
 ## Redosled
 
