@@ -1,5 +1,6 @@
 import { DataTexture, MathUtils, MeshStandardMaterial, RepeatWrapping, SRGBColorSpace, Vector3 } from 'three'
 import { pixelate } from '/core3d/assets/pixelArt.js'
+import * as partNames from '/core3d/assets/partNames.js'
 
 // The two continuous belts in the Renault's hull (scripts/renault-ft-glb.mjs). Wheels and suspension keep their original UVs.
 const tracks = [
@@ -123,7 +124,7 @@ export default function renaultTracks(mesh, body) {
   })
   part.geometry = geometry
   part.material = [armor, ...materials, runningGear]
-  const turning = ['turret', 'gun'].map(name => mesh.getObjectByName(name)).filter(piece => piece?.isMesh)
+  const turning = [partNames.turret, partNames.gun].map(name => mesh.getObjectByName(name)).filter(piece => piece?.isMesh)
   const turningGeometries = turning.map(piece => {
     piece.geometry = paintedGeometry(piece.geometry)
     piece.material = [armor, runningGear]

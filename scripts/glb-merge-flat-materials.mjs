@@ -18,8 +18,12 @@ import { NodeIO } from '@gltf-transform/core'
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions'
 import { prune } from '@gltf-transform/functions'
 import draco3d from 'draco3dgltf'
+import parts from '../data/modelParts.json' with { type: 'json' }
 
-const moved = /^(Propeller|Bomb_|aileron|elevator|rudder|turret|gun|muzzle|Elevation|wheel|Wheel)/
+// the parts the game finds by name (data/modelParts.json), and propellers
+const standard = [parts.turret, parts.gun, parts.muzzle, parts.elevator, parts.rudder, parts.pilot, ...parts.tracks, ...parts.ailerons,
+  parts.wheelPrefix, parts.steerPrefix, parts.rodPrefix, parts.gearPrefix, parts.bombPrefix]
+const moved = new RegExp(`^(Propeller|Wheel|${standard.join('|')})`)
 const args = process.argv.slice(2)
 const option = name => {
   const at = args.indexOf(name)

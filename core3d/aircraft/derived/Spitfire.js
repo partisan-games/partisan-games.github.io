@@ -9,6 +9,6 @@ const body = { file: 'aircraft/supermarine-spitfire/model.glb', size: 3.72, angl
 export const models = [body]
 
 /** How it looks, for a warplane made of a body and its model, and what it really was: a Supermarine Spitfire Mk Vc. */
-export const description = { model: body, propellerNames: ['Object001'],
+export const description = { model: body,
   physical: modelStatistics['spitfire-vc'],
   ...spitfireVc({ ahead: 3.97, up: .93, side: 2.25 }, { ahead: 3.15, up: .95 }) }

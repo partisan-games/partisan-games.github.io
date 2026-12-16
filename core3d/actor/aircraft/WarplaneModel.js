@@ -5,6 +5,7 @@ import { audioPoint } from '/core/io/audio/audio3d.js'
 import { shootDecals } from '/core3d/decals.js'
 import { engineRunning } from '/core/gameplay/bodies/aircraft/planeStates.js'
 import wreckPaint from './wreckPaint.js'
+import * as partNames from '/core3d/assets/partNames.js'
 
 /** The scorch a crashed plane leaves on the ground, as wide as its wingspan at most, in metres. */
 const scorchSize = { least: 6, most: 9 }
@@ -96,7 +97,7 @@ function onShaft(part, mesh) {
  */
 export const propellerTurn = (speed, dt) => Math.min(speed * dt, Math.PI / 8)
 
-/** The states in which a plane has its wheels out, the parts of its model named Gear_1, Gear_2…; in flight it draws them up. */
+/** The states in which a plane has its wheels out, the parts of its model named gear-1, gear-2…; in flight it draws them up. */
 const gearStates = new Set(['still', 'land'])
 
 /** How high above a plane's middle its smoke trails, a share of its height: low on its fuselage (owner). */
@@ -104,26 +105,22 @@ const smokeHeight = .2
 
 /**
  * How a warplane looks and sounds in 3D: its model where the body flies, nosed up as it pitches and banked as it rolls,
- * its propellers turning as fast as it flies, its own ones named in `propellerNames` and the `propeller` given, set at
+ * its propellers turning as fast as it flies, its own ones, `propeller-1`, `propeller-2`…, and the `propeller` given, set at
  * `propellerPlace`, or the blades of `discPropellers` over the discs its model has for them, smoke trailing once hit with `smokesBelow` of its health or less left, from the first hit by default, low on its fuselage, its engine while it flies and, when it comes down shot, the
  * blast and crash of its fall, its wreck burning and the scorch on the ground under it, which `impactAt(from, direction, far)` finds, as `worldQueries` gives; its bombs or rockets,
  * if it has them, and the blast and bang where each one bursts; the bombs its model carries outside, its parts named
- * Bomb_1, Bomb_2…, are gone from it one by one as it drops its first. Its wheels, if its model has them apart, are out only
+ * bomb-1, bomb-2…, are gone from it one by one as it drops its first. Its wheels, if its model has them apart, are out only
  * as `gearStates` says. It only reads the body.
  */
 export default class WarplaneModel {
-  constructor(body, { mesh, propeller, propellerPlace = [0, .63, -.5], propellerNames = [], discPropellers, impactAt, smokesBelow = 1 }) {
+  constructor(body, { mesh, propeller, propellerPlace = [0, .63, -.5], discPropellers, impactAt, smokesBelow = 1 }) {
     this.body = body
     this.smokesBelow = smokesBelow
     this.impactAt = impactAt
     this.mesh = mesh.clone()
     this.mesh.rotation.order = 'YXZ'
     this.mesh.updateMatrixWorld(true)
-    this.propellers = propellerNames.map(name => {
-      const own = this.mesh.getObjectByName(name)
-      if (!own) throw new Error(`Missing aircraft propeller: ${name}`)
-      return onShaft(own, this.mesh)
-    })
+    this.propellers = partNames.propellerNamesOf(this.mesh).map(name => onShaft(this.mesh.getObjectByName(name), this.mesh))
     if (propeller) {
       const added = propeller.clone()
       added.position.set(propellerPlace[0], propellerPlace[1], propellerPlace[2] * body.size.length)
@@ -143,12 +140,12 @@ export default class WarplaneModel {
     this.bombs = []
     this.carried = []
     this.mesh.traverse(part => {
-      if (/^Bomb_\d+$/.test(part.name)) this.carried.push(part)
+      if (partNames.isBomb(part.name)) this.carried.push(part)
     })
     this.carried.sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }))
     this.gear = []
     this.mesh.traverse(part => {
-      if (/^Gear_\d+$/.test(part.name)) this.gear.push(part)
+      if (partNames.isGear(part.name)) this.gear.push(part)
     })
     this.bursts = new Map()
     this.engineSound = new Sound('engine-aircraft.mp3', { volume: .25, loop: true, profile: 'engine', spatial: audioPoint(this) })
@@ -163,6 +160,8 @@ export default class WarplaneModel {
       if (this.seen.crashed && !this.ended && !this.cold) this.lightFire()
     })
     this.wreckLook = wreckPaint(this.mesh)
+    // the pilot some models seat in the cockpit is gone once the plane is shot down (owner)
+    this.pilot = this.mesh.getObjectByName(partNames.pilot)
     this.place()
   }
 
@@ -292,6 +291,7 @@ export default class WarplaneModel {
       if (this.cold) this.wreckLook.show()
       else this.wreckLook.hide()
     }
+    if (this.pilot) this.pilot.visible = !body.dead && !this.cold
     this.burn(dt, t)
     const hurt = body.hitsTaken > 0 && body.health.current / body.health.maximum <= this.smokesBelow
     if ((hurt || body.dead) && !this.cold && !this.smoke && this.Smoke) {

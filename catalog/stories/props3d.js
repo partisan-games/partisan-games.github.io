@@ -41,6 +41,7 @@ import modelStatistics from '/data/modelStatistics.json' with { type: 'json' }
 import Gun, * as gunModule from '/core3d/actor/derived/ww2Guns.js'
 import * as weapons from '/core3d/actor/weaponModels.js'
 import turretKeys, { turretsOf } from '../turretKeys.js'
+import { vehicleGroup } from '../vehicleGroups.js'
 
 /** The props of a camp, each with its group by what it is, so any game can take the same one. */
 const camp = [
@@ -197,13 +198,12 @@ const town = Object.entries(townHouseModule.townHouses).map(([kind, { name }]) =
   },
 }))
 
-const debrisSubgroups = { truck: 'Kamioni', 'henschel-33': 'Kamioni', 'lancia-1zm': 'Oklopna vozila' }
+const debrisGroups = { truck: vehicleGroup('truck'), 'henschel-33': vehicleGroup('truck'), 'lancia-1zm': vehicleGroup('armoredCar') }
 
 /** What the war leaves on the ground, each alone. */
 const debris = Object.entries(warDebrisModule.warDebris).map(([kind, { name, model }]) => ({
   id: `rat-${kind}`, name, block: warDebrisModule, stage: Stage3D,
-  catalogGroup: model.file.startsWith('vehicle/') ? ['Vozila'] : ['Scenografija', 'Tragovi rata'],
-  subgroup: debrisSubgroups[kind],
+  catalogGroup: model.file.startsWith('vehicle/') ? debrisGroups[kind] ?? ['Vozila'] : ['Scenografija', 'Tragovi rata'],
   create: async stage => {
     await requestModels([model])
     const block = hasTruckWreck(kind) ? new TruckDebris(kind) : new WarDebris(kind)

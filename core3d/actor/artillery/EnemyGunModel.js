@@ -4,6 +4,7 @@ import { Explosion, FlameUp, Smoke } from '/core3d/Particles.js'
 import GunImpactCloud from './GunImpactCloud.js'
 import BarrelFlash from '/core3d/actor/BarrelFlash.js'
 import { gunSounds } from '/core/actor/gunSounds.js'
+import * as partNames from '/core3d/assets/partNames.js'
 
 const recoilTime = .24
 const smokeTime = 2.4
@@ -16,10 +17,10 @@ export default class EnemyGunModel {
     this.mesh = new THREE.Group()
     this.seen = { shots: gun.shotsFired, blasts: gun.blasts, hits: gun.hitsTaken }
     this.recoilAge = this.smokeAge = Infinity
-    this.elevation = visual.getObjectByName('Elevation')
-    this.damagedElevation = damaged?.getObjectByName('Elevation')
+    this.elevation = visual.getObjectByName(partNames.gun)
+    this.damagedElevation = damaged?.getObjectByName(partNames.gun)
     this.restZ = this.elevation?.position.z
-    this.muzzle = visual.getObjectByName('Muzzle')
+    this.muzzle = visual.getObjectByName(partNames.muzzle)
     this.effectPoint = new THREE.Vector3()
     this.flashWay = new THREE.Vector3()
     this.shotSound = new Sound(gunSounds.cannon.shot, { profile: 'cannon', spatial: { getPosition: () => visual.position } })

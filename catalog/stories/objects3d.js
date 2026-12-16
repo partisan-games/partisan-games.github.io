@@ -35,6 +35,7 @@ import EnemyGunModel from '/core3d/actor/artillery/EnemyGunModel.js'
 import { flightInPlace } from './helpers.js'
 import controlSurfaces from '/core3d/actor/aircraft/controlSurfaces.js'
 import { gunSounds } from '/core/actor/gunSounds.js'
+import * as partNames from '/core3d/assets/partNames.js'
 
 /** Seconds the loaded field gun waits before it recoils. */
 const firingPause = 1
@@ -220,7 +221,7 @@ const germanGun = async(stage, _way, crewShown) => {
   const crewFrame = new Group()
   const mesh = new Group().add(visual, damaged, wreck, crewFrame)
   stage.scene.add(mesh)
-  const crew = new Crew(crewFrame, { elevation: visual.getObjectByName('Elevation'),
+  const crew = new Crew(crewFrame, { elevation: visual.getObjectByName(partNames.gun),
     positions: stations.map(station => ({ ...station, look: { model: germanCrewman } })), fallModel: germanCrewman })
   // Place the off-camera target straight ahead of the gun's resting heading.
   const target = { x: 0, y: 1, z: 30, mesh: null, alive: true, takeHit: () => {} }

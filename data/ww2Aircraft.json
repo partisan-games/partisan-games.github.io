@@ -4,7 +4,6 @@
     "file": "aircraft/focke-wulf-fw-190/model.glb",
     "size": 2.273,
     "noseDeg": 180,
-    "propellerNames": ["Propeller_1", "Plane007_0", "Circle002_0"],
     "physical": "fw-190",
     "bombs": 1,
     "guns": [
@@ -78,7 +77,6 @@
     "file": "aircraft/focke-wulf-fw-190-wurger/model.glb",
     "size": 2.608,
     "noseDeg": 0,
-    "propellerNames": ["Propeller_1"],
     "physical": "fw-190",
     "bombs": 1,
     "guns": [
@@ -113,7 +111,6 @@
     "file": "aircraft/north-american-p-51-mustang/model.glb",
     "size": 3.274,
     "noseDeg": 180,
-    "propellerNames": ["Nose_6"],
     "physical": "p-51",
     "bombs": 2,
     "guns": [
@@ -197,7 +194,6 @@
     "noseWheel": true,
     "size": 3.005,
     "noseDeg": -90,
-    "propellerNames": ["Propeller_1", "Propeller_2"],
     "physical": "p-38",
     "bombs": 2,
     "guns": [
@@ -231,7 +227,6 @@
     "file": "aircraft/yakovlev-yak-9/model.glb",
     "size": 2.797,
     "noseDeg": 90,
-    "propellerNames": ["Yak-9_Propellor_0"],
     "physical": "yak-9",
     "guns": [
       {
@@ -255,7 +250,6 @@
     "file": "aircraft/junkers-ju-88/model.glb",
     "size": 4.611,
     "noseDeg": 180,
-    "propellerNames": ["Propeller_1", "Propeller_2"],
     "physical": "ju-88",
     "bombs": 4,
     "guns": [
@@ -280,7 +274,6 @@
     "file": "aircraft/dornier-do-17/model.glb",
     "size": 4.15,
     "noseDeg": -119.9774,
-    "propellerNames": ["Cylinder63", "Cylinder51"],
     "physical": "do-17",
     "bombs": 4,
     "guns": [
@@ -305,7 +298,6 @@
     "file": "aircraft/douglas-c-47/model.glb",
     "size": 7.518405811545706,
     "noseDeg": -129.3166,
-    "propellerNames": ["Propeller_1", "Propeller_2"],
     "physical": "c-47"
   },
   "dfs-230": {
@@ -321,7 +313,6 @@
     "noseWheel": true,
     "size": 4.799,
     "noseDeg": 90,
-    "propellerNames": ["Propeller_1", "Propeller_2"],
     "physical": "b-25",
     "bombs": 6,
     "guns": [
@@ -362,7 +353,6 @@
     "file": "aircraft/messerschmitt-bf-110/model.glb",
     "size": 4.165,
     "noseDeg": 180,
-    "propellerNames": ["Propeller_1", "Propeller_2"],
     "physical": "bf-110",
     "bombs": 2,
     "guns": [
@@ -397,7 +387,6 @@
     "file": "aircraft/henschel-hs-129/model.glb",
     "size": 4.225,
     "noseDeg": 90,
-    "propellerNames": ["Propeller_1", "Propeller_2"],
     "physical": "hs-129",
     "bombs": 4,
     "guns": [
@@ -424,7 +413,6 @@
     "file": "aircraft/heinkel-he-111-h6/model.glb",
     "size": 5.777,
     "noseDeg": 180,
-    "propellerNames": ["Propeller_1", "Propeller_2"],
     "physical": "he-111",
     "bombs": 8,
     "guns": [
@@ -443,7 +431,6 @@
     "pixelated": true,
     "size": 4.81,
     "noseDeg": 180,
-    "propellerNames": ["Propeller_1", "Propeller_2"],
     "physical": "he-111",
     "bombs": 8,
     "guns": [
@@ -461,7 +448,6 @@
     "file": "aircraft/heinkel-he-70/model.glb",
     "size": 3.725,
     "noseDeg": -116.1385,
-    "propellerNames": ["VINT-FACES"],
     "physical": "he-70",
     "bombs": 6
   },
@@ -470,7 +456,6 @@
     "file": "aircraft/messerschmitt-bf-109-lowpoly-2/model.glb",
     "size": 3.67,
     "noseDeg": 180,
-    "propellerNames": ["Propellor_1"],
     "physical": "bf-109",
     "bombs": 1,
     "guns": [
@@ -496,7 +481,6 @@
     "file": "aircraft/supermarine-spitfire-lowpoly/model.glb",
     "size": 3.2,
     "noseDeg": 180,
-    "propellerNames": ["Propeller"],
     "physical": "spitfire-vc",
     "bombs": 2,
     "guns": [
@@ -531,7 +515,6 @@
     "file": "aircraft/lavochkin-la-5fn/model.glb",
     "size": 3.336,
     "noseDeg": -90,
-    "propellerNames": ["Propeller_1"],
     "physical": "la-5fn",
     "guns": [
       {
@@ -549,7 +532,6 @@
     "file": "aircraft/henschel-hs-123/model.glb",
     "size": 3.598,
     "noseDeg": 180,
-    "propellerNames": ["Propeller_1"],
     "physical": "hs-123",
     "bombs": 4,
     "guns": [
@@ -568,7 +550,6 @@
     "file": "aircraft/henschel-hs-123-2/model.glb",
     "size": 3.2,
     "noseDeg": 180,
-    "propellerNames": ["Propeller_1"],
     "physical": "hs-123",
     "bombs": 4,
     "guns": [
@@ -587,7 +568,6 @@
     "file": "aircraft/focke-wulf-fw-189/model.glb",
     "size": 2.329,
     "noseDeg": 180,
-    "propellerNames": ["Propeller_1", "Propeller_2"],
     "physical": "fw-189",
     "bombs": 4,
     "guns": [
@@ -606,7 +586,6 @@
     "file": "aircraft/morane-saulnier-ms-406/model.glb",
     "size": 2.855,
     "noseDeg": 180,
-    "propellerNames": ["Propeller_1"],
     "physical": "ms-406",
     "guns": [
       { "gun": "hispano", "rounds": 60, "at": [{ "ahead": 3.5, "up": 1.08, "side": 0 }] },
@@ -625,7 +604,6 @@
     "file": "aircraft/breguet-14/model.glb",
     "size": 3.453,
     "noseDeg": 180,
-    "propellerNames": ["Propeller_1"],
     "physical": "breguet",
     "guns": [
       { "gun": "vickers", "rounds": 500, "at": [{ "ahead": 2.6, "up": 2.4, "side": -0.3 }] }
@@ -636,7 +614,6 @@
     "file": "aircraft/potez-630/model.glb",
     "size": 3.072,
     "noseDeg": 180,
-    "propellerNames": ["Propeller_1", "Propeller_2"],
     "physical": "potez-630",
     "guns": [
       {
@@ -653,7 +630,6 @@
     "name": "Bristol Blenheim IV",
     "file": "aircraft/bristol-blenheim-iv/model.glb",
     "size": 4.761,
-    "propellerNames": ["PropellerL", "PropellerR"],
     "physical": "blenheim-iv",
     "bombs": 4,
     "guns": [
@@ -671,7 +647,6 @@
     "file": "aircraft/potez-25/model.glb",
     "size": 3.66,
     "noseDeg": 180,
-    "propellerNames": ["Propeller_1"],
     "physical": "potez",
     "bombs": 4,
     "guns": [
@@ -690,7 +665,6 @@
     "file": "aircraft/fieseler-fi-156-storch/model.glb",
     "size": 3.756,
     "noseDeg": 0,
-    "propellerNames": ["Propeller_1"],
     "physical": "storch"
   },
   "ju-87-lowpoly": {
@@ -698,7 +672,6 @@
     "file": "aircraft/junkers-ju-87-lowpoly/model.glb",
     "size": 4.177,
     "noseDeg": 180,
-    "propellerNames": ["Cylinder"],
     "physical": "ju-87",
     "bombs": 5,
     "guns": [
@@ -780,7 +753,6 @@
     "file": "aircraft/fiat-cr42/model.glb",
     "size": 3.49,
     "noseDeg": 180,
-    "propellerNames": ["Propeller"],
     "physical": "fiat-cr42",
     "bombs": 2,
     "guns": [
@@ -798,7 +770,6 @@
     "file": "aircraft/fiat-g-50/model.glb",
     "size": 3.372,
     "noseDeg": 0,
-    "propellerNames": ["Propeller"],
     "physical": "g-50",
     "bombs": 2,
     "guns": [
@@ -817,7 +788,6 @@
     "file": "aircraft/ilyushin-il-2/model.glb",
     "size": 3.857,
     "noseDeg": 180,
-    "propellerNames": ["Propeller_1"],
     "physical": "il2",
     "bombs": 4,
     "guns": [
@@ -844,7 +814,6 @@
     "file": "aircraft/ilyushin-il-2-sturmovik/model.glb",
     "size": 4.097,
     "noseDeg": 90,
-    "propellerNames": ["propeller_propeller001_17"],
     "physical": "il2",
     "bombs": 4,
     "guns": [
@@ -871,7 +840,6 @@
     "file": "aircraft/yakovlev-yak-1/model.glb",
     "size": 3.339,
     "noseDeg": 180,
-    "propellerNames": ["Propeller_1"],
     "physical": "yak",
     "guns": [
       { "gun": "shvak", "rounds": 120, "at": [{ "ahead": 3.7, "up": 1.84, "side": 0 }] },
@@ -883,7 +851,6 @@
     "file": "aircraft/yakovlev-yak-3/model.glb",
     "size": 3.341,
     "noseDeg": 180,
-    "propellerNames": ["Propeller_1"],
     "physical": "yak-3",
     "guns": [
       { "gun": "shvak", "rounds": 150, "at": [{ "ahead": 3.8, "up": 1.83, "side": 0 }] },
@@ -902,7 +869,6 @@
     "file": "aircraft/yakovlev-yak-7/model.glb",
     "size": 2.488,
     "noseDeg": 180,
-    "propellerNames": ["Propeller_1"],
     "physical": "yak-7",
     "drawnPropeller": {
       "blades": 3,
@@ -927,7 +893,6 @@
     "file": "aircraft/hawker-hurricane/model.glb",
     "size": 2.764,
     "noseDeg": 180,
-    "propellerNames": ["Propeller_1"],
     "physical": "hurricane",
     "drawnPropeller": {
       "blades": 3,
@@ -953,7 +918,6 @@
     "file": "aircraft/curtiss-p-40-warhawk/model.glb",
     "size": 2.538,
     "noseDeg": 180,
-    "propellerNames": ["Propeller_1"],
     "physical": "p-40",
     "drawnPropeller": {
       "blades": 3,
@@ -981,7 +945,6 @@
     "file": "aircraft/polikarpov-po-2/model.glb",
     "size": 3.454,
     "noseDeg": 180,
-    "propellerNames": ["Propeller_1"],
     "physical": "po-2",
     "bombs": 6
   },
@@ -990,7 +953,6 @@
     "file": "aircraft/westland-lysander/model.glb",
     "size": 4.284,
     "noseDeg": 180,
-    "propellerNames": ["Propeller_1"],
     "physical": "lysander",
     "bombs": 4,
     "guns": [
@@ -1009,7 +971,6 @@
     "file": "aircraft/bristol-beaufighter/light.glb",
     "size": 4.78,
     "noseDeg": 180,
-    "propellerNames": ["Propeller_1", "Propeller_2"],
     "physical": "beaufighter",
     "guns": [
       {
@@ -1028,7 +989,6 @@
     "name": "Handley Page Halifax",
     "file": "aircraft/handley-page-halifax/light.glb",
     "size": 6.909,
-    "propellerNames": ["Propeller_1", "Propeller_2", "Propeller_3", "Propeller_4"],
     "physical": "halifax",
     "bombs": 8,
     "guns": [
@@ -1046,7 +1006,6 @@
     "file": "aircraft/arado-ar-196/model.glb",
     "size": 4.225,
     "noseDeg": 180,
-    "propellerNames": ["Propeller_1"],
     "physical": "ar-196",
     "bombs": 2,
     "guns": [
@@ -1066,7 +1025,6 @@
     "pixelated": true,
     "size": 4.086,
     "noseDeg": 180,
-    "propellerNames": ["Propeller_1"],
     "physical": "ju-87",
     "bombs": 5,
     "drawnPropeller": {
@@ -1091,7 +1049,6 @@
     "file": "aircraft/junkers-ju-87-b-2/model.glb",
     "size": 4.343,
     "noseDeg": 180,
-    "propellerNames": ["Propeller_1"],
     "physical": "ju-87",
     "bombs": 5,
     "drawnPropeller": {

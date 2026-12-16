@@ -2,6 +2,7 @@ import { selectedUniform } from './uniformStats.js'
 import Stage2D from './Stage2D.js'
 import scales from './scales.js'
 import readiness from '/data/modelReadiness.json' with { type: 'json' }
+import { vehicleGroups, vehiclePages } from './vehicleGroups.js'
 
 // Flat art can need a 3D stage (billboards); its renderer does not define its art dimension.
 export const dimensionOf = story => story.dimension ?? (!story.stage || story.stage === Stage2D ? '2d' : '3d')
@@ -17,6 +18,7 @@ export function frameOf(kind, story) {
   if (dimensionOf(story) !== '3d') return
   const { frames3D: frames } = scales
   const [section] = armyGroupOf(kind, story)
+  if (vehiclePages.includes(section)) return frames.machine
   return { Vojnici: frames.soldier, Vozila: frames.machine, Artiljerija: frames.machine, Avioni: frames.plane }[section]
 }
 
@@ -129,7 +131,7 @@ function armyGroupOf(kind, story) {
  * partisans and the Germans (owner, 2026-11-30); each level of the tree follows it, and a name it lacks comes after.
  */
 const sectionOrder = ['Vojnici', 'Partizani', 'Nemci', 'Četnici', 'Italijani', 'Bočno', 'Spreda', 'Odozgo',
-  'Tenkovi', 'Oklopna vozila', 'Vozila', 'Kamioni', 'Automobili', 'Motocikli', 'Vozovi', 'Oklopni vozovi', 'Lokomotive', 'Vagoni', 'Avioni', 'Brodovi', 'Artiljerija', 'Oružje', 'Scenografija', 'Građevine', 'Kuće grada', 'Ruine', 'Spomenici', 'Selo',
+  ...vehicleGroups, 'Vozila', 'Vozovi', 'Oklopni vozovi', 'Lokomotive', 'Vagoni', 'Avioni', 'Brodovi', 'Artiljerija', 'Oružje', 'Scenografija', 'Građevine', 'Kuće grada', 'Ruine', 'Spomenici', 'Selo',
   'Ograde i kapije', 'Zakloni', 'Tragovi rata', 'Olupine', 'Pali borci', 'Krv', 'Predmeti', 'Drveće', 'Teren', 'Efekti']
 const rank = title => (index => index < 0 ? sectionOrder.length : index)(sectionOrder.indexOf(title))
 

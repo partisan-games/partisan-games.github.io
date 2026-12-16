@@ -44,7 +44,7 @@ Dokaz upotrebe proveravati u pouzdanom izvoru za konkretan kontekst, prvenstveno
 
 Brzina, šteta, učestalost pojavljivanja i druga podešavanja igre vode se kao balans, odvojeno od istorijskih karakteristika. Novi zapis dodati po predmetu ili jedinici kada postoji dovoljno podataka; izvorne zbirke ispod ostaju dokazni materijal, bez prepisivanja svih podataka u više kataloga.
 
-U nivoe ulaze samo tenkovi, tankete, samohodni topovi, oklopna vozila i avioni koji su od aprila 1941. do maja 1945. bili na tlu Jugoslavije, kod bilo koje vojske, i po tom spisku se proverava svaki novi model. Tipovi sa ratišta su u [tenkovima](../pages/enciklopedija.html#tenkovi), [oklopnim vozilima](../pages/oklopna.html#oklopna-vozila) i [avionima](../pages/avioni.html#avioni), a prioritetni izvor za izbor oružja je [Oružje NOB](#oruzje-nob).
+U nivoe ulaze samo tenkovi, tankete, samohodni topovi, oklopna vozila i avioni koji su od aprila 1941. do maja 1945. bili na tlu Jugoslavije, kod bilo koje vojske, i po tom spisku se proverava svaki novi model. Tipovi sa ratišta su u [tenkovima](../pages/enciklopedija.html#tenkovi), [oklopnim vozilima](../pages/oklopna.html) i [avionima](../pages/avioni.html#avioni), a prioritetni izvor za izbor oružja je [Oružje NOB](#oruzje-nob).
 
 <a id="oruzje-nob"></a>
 

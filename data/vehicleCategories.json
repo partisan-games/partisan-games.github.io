@@ -1,0 +1,10 @@
+{
+  "tank": { "title": "Tenkovi", "page": "Tenkovi", "tracked": true },
+  "casemate": { "title": "Samohodna oruđa", "page": "Tenkovi", "tracked": true },
+  "tankette": { "title": "Tankete", "page": "Tenkovi", "tracked": true },
+  "armoredCar": { "title": "Oklopna kola", "page": "Oklopna vozila" },
+  "halfTrack": { "title": "Poluguseničari", "page": "Oklopna vozila" },
+  "truck": { "title": "Kamioni", "page": "Obična vozila" },
+  "car": { "title": "Automobili", "page": "Obična vozila" },
+  "motorcycle": { "title": "Motocikli", "page": "Obična vozila" }
+}

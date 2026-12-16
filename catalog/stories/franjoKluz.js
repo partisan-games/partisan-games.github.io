@@ -22,6 +22,7 @@ import { groundUnitLooks as kinds } from '/core/actor/groundUnitLooks.js'
 import { yawOf, levelFighter, flightInPlace } from './helpers.js'
 import scales from '../scales.js'
 import modelStatistics from '/data/modelStatistics.json' with { type: 'json' }
+import { vehicleGroup } from '../vehicleGroups.js'
 /** Where a block stands or flies on the stage, in metres: the middle of the view, `height` above the ground. */
 const middle = (stage, height = 0) => ({ x: stage.width / 2 / stage.projection.pxPerMeter, y: height })
 /** What every view on the stage draws with. */
@@ -100,9 +101,9 @@ export const soldiers = [
 ]
 
 export const vehicles = [
-  { id: 'hummel', name: 'Hummel', subgroup: 'Tenkovi', pxPerMeter, way: kinds.tank.facing, block: hummelModule, create: vehicle('tank') },
-  { id: 'opel-blitz', name: 'Opel Blitz', subgroup: 'Kamioni', pxPerMeter, way: kinds.truck.facing, block: vehicleModule, create: vehicle('truck') },
-  { id: 'opel-blitz-legija', name: 'Opel (legija)', subgroup: 'Kamioni', pxPerMeter, way: kinds.legionTruck.facing, block: vehicleModule, create: vehicle('legionTruck') },
+  { id: 'hummel', name: 'Hummel', catalogGroup: vehicleGroup('casemate'), pxPerMeter, way: kinds.tank.facing, block: hummelModule, create: vehicle('tank') },
+  { id: 'opel-blitz', name: 'Opel Blitz', catalogGroup: vehicleGroup('truck'), pxPerMeter, way: kinds.truck.facing, block: vehicleModule, create: vehicle('truck') },
+  { id: 'opel-blitz-legija', name: 'Opel (legija)', catalogGroup: vehicleGroup('truck'), pxPerMeter, way: kinds.legionTruck.facing, block: vehicleModule, create: vehicle('legionTruck') },
   { id: 'bp42', name: 'Oklopni voz', subgroup: 'Vozovi', pxPerMeter, way: kinds.train.facing, block: trainModule, create: vehicle('train') },
 ]
 

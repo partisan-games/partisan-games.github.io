@@ -7,12 +7,13 @@ triangle any of them shows. The places, pictures and materials of what stays are
 The parts a game moves, and everything under them, stay whole and hide nothing, since a turn or a drop shows what they
 covered: by the names the game looks for, propellers and spinners, control surfaces, bombs and landing gear, a turret
 and its gun, wheels, rods, steering and gates; every node marked `moves` in its extras (core3d/geometry/mergeParts.js);
-and the nodes named with `--keep`, such as a plane's own `propellerNames`.
+and the nodes named with `--keep`, such as a part a scene finds by its own name.
 
 blender -b --factory-startup -P scripts/glb-without-hidden.py -- model.glb [...] [--keep NODE,NODE...]
     (rewrites the files in place)
 """
 import importlib.util
+import json
 import re
 import sys
 from math import cos, sin, sqrt
@@ -25,10 +26,13 @@ from mathutils.bvhtree import BVHTree
 # how many rays leave each point, spread over its side of the face
 RAYS = 40
 
-# the nodes a game moves, by the names its code looks for: planes (WarplaneModel, controlSurfaces.js, Ju52.js), tanks
-# (Tank.js, RenaultTracks.js), guns (Crew.js), wheels, rods and steering of vehicles, gates and searchlights
-MOVING = re.compile(r'propel|spinner|^aileron-|^elevator$|^rudder|^Bomb_\d+$|^Gear_\d+$|^turret$|^gun$|^Elevation$'
-                    r'|^GUN_FT17P_LP$|^wheel-|^rod-|^steer-|^Gate(Left|Right)$|^SearchlightAim$', re.IGNORECASE)
+# the nodes a game moves: the parts it finds by name (data/modelParts.json), and propellers, a tank's own gun (FT-17),
+# gates and searchlights some scenes look for by their own names
+PARTS = json.loads((Path(__file__).parent.parent / 'data' / 'modelParts.json').read_text(encoding='utf-8'))
+_standard = [PARTS[key] for key in ('turret', 'gun', 'muzzle', 'elevator', 'pilot')] + PARTS['tracks'] + PARTS['ailerons']
+MOVING = re.compile('|'.join([f'^{re.escape(name)}$' for name in _standard]
+                             + [f'^{re.escape(PARTS[key])}' for key in ('rudder', 'wheelPrefix', 'steerPrefix', 'rodPrefix', 'gearPrefix', 'bombPrefix')]
+                             + [r'propel', r'spinner', r'^GUN_FT17P_LP$', r'^Gate(Left|Right)$', r'^SearchlightAim$']), re.IGNORECASE)
 
 
 def module(name, file):

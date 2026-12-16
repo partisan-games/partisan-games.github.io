@@ -1,4 +1,5 @@
 import { Vector3 } from 'three'
+import * as partNames from '/core3d/assets/partNames.js'
 
 /**
  * Move the coupling rods of a model, the parts `rod-<axle>-<side>`, as the wheel `wheel-<axle>-<side>` they couple
@@ -10,7 +11,7 @@ import { Vector3 } from 'three'
 export default function rodMotion(mesh) {
   const rods = []
   mesh.traverse(part => {
-    const wheel = part.name.startsWith('rod-') && part.userData.crank && mesh.getObjectByName(part.name.replace('rod-', 'wheel-'))
+    const wheel = partNames.wheelOfRod(part.name) && part.userData.crank && mesh.getObjectByName(partNames.wheelOfRod(part.name))
     // the rod and its wheel hang from one parent, so the wheel's turn and the rod's place are in the same frame
     if (wheel?.parent === part.parent) rods.push({ part, wheel, rest: part.position.clone(), crank: new Vector3(...part.userData.crank) })
   })

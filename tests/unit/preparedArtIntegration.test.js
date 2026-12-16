@@ -151,6 +151,20 @@ test('the partisan rises before walking, kneels before firing, and uses the stan
   assert.deepEqual(ctx.draws[1].slice(1, 5), [796, 700, 256, 224])
 })
 
+test('the Italian keeps adult stature across his combat, movement and reaction sheets in both views', () => {
+  const body = new SideSoldier({ kind: sideSoldiers.skirmisher })
+  const expectedHeight = viewOptions().projection.length(body.size.height)
+  for (const portrait of Object.values(italianRiflemanViews)) {
+    const view = new SideSoldierView(body, { art: portrait, ...viewOptions() })
+    for (const sheet of view.sheets) {
+      // The standing sprite measures 295 visible pixels in both views, not the 400px padded frame.
+      assert.ok(Math.abs(295 * view.scaleOf(sheet.art) - expectedHeight) < 1, sheet.art.src)
+      const anchor = view.anchorAt(sheet.art)
+      assert.equal(anchor.y, view.y + view.height / 2, 'all sheets keep the same foot contact')
+    }
+  }
+})
+
 test('the Italian rises, walks, reacts upright and uses his drawn standing fall', () => {
   for (const way of [1, -1]) {
     const body = new SideSoldier({ kind: sideSoldiers.skirmisher, x: 5, yaw: way === 1 ? 0 : Math.PI })
@@ -179,7 +193,7 @@ test('the Italian rises, walks, reacts upright and uses his drawn standing fall'
       const draw = ctx.draws.at(-1)
       assert.equal(draw[0], walking.image)
       assert.equal(draw[2], 412)
-      assert.equal(draw[6], -68, 'the atlas uses the original foot baseline')
+      assert.ok(Math.abs(draw[6] + 340 * view.scaleOf(walking.art)) < 1e-9, 'the measured foot baseline stays on the ground')
       frames.add(draw[1])
     }
     assert.equal(frames.size, 8)

@@ -5,11 +5,12 @@ import SideSoldierSprite from '/core/actor/soldiers/SideSoldierSprite.js'
 import { yawOf } from './helpers.js'
 import * as advanceArt from '/core/actor/advanceArt.js'
 import scales from '../scales.js'
+import { vehicleGroup } from '../vehicleGroups.js'
 
 const pxPerMeter = scales.side
 
 function story(kind, id, name, physical) {
-  return { id, name, art: advanceArt.default[kind], pxPerMeter, way: 1, block: advanceArt, subgroup: 'Tenkovi',
+  return { id, name, art: advanceArt.default[kind], pxPerMeter, way: 1, block: advanceArt, catalogGroup: vehicleGroup('tank'),
     create(stage, way) {
       const actor = createAdvanceActor(kind, { x: stage.width / 2,
         get feet() {

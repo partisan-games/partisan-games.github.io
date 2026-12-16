@@ -69,7 +69,8 @@ export const battlefields = {
   },
   sremFront1944: {
     label: 'Syrmian Front, October 1944',
-    src: 'background/sremski-front-1944-static.webp', width: 768, height: 512, ground: 828 / 1024,
+    src: 'background/srem-mirno/jesen-1944.webp', width: 768, height: 512, ground: 828 / 1024,
+    paintedSmoke: true, preserveAspect: true,
     props: [
       { id: 'pak38', x: 941, y: 727, scale: .49 },
       { id: 'german-fallen-supine', x: 1001, y: 740, scale: .42, flip: true },
@@ -82,7 +83,7 @@ export const battlefields = {
   // Selected animated Batina: sky, drifting clouds, environment and ambient characters.
   batina: {
     label: 'Batina, November 1944',
-    src: 'background/batina-1944/base.webp', layers: 'background/batina-1944/', actors: false,
+    src: 'background/srem-mirno/batina.webp', layers: 'background/batina-1944/', actors: false, preserveAspect: true,
     width: 768, height: 512, ground: 852 / 1024, pozari: [], stuboviDima: [],
     props: [
       { id: 'partisan-fallen-prone', x: 461, y: 812, scale: .47, flip: true },
@@ -92,25 +93,29 @@ export const battlefields = {
   },
   sremFront1945: {
     label: 'Syrmian Front, April 1945',
-    src: 'background/sremski-front-1945-static.webp', width: 768, height: 512, ground: 852 / 1024,
+    src: 'background/srem-mirno/prolece-1945.webp', width: 768, height: 512, ground: 852 / 1024,
+    paintedSmoke: true, preserveAspect: true,
     props: [
+      { id: 'field-gun-wreck', x: 1340, y: 610, scale: .42 },
       { id: 'opel-blitz', x: 1233, y: 699, scale: .39, flip: true },
       { id: 'german-fallen-supine', x: 1093, y: 766, scale: .44 },
       { id: 'blood-pool', x: 449, y: 826, scale: .38 },
       { id: 'partisan-fallen-prone', x: 462, y: 821, scale: .56 },
     ],
     // the ruined house, the trench and the wrecked gun
-    ...burningSpots([[280, 390, .45, 3.2, 3.9], [1065, 575, .3, .9, 2.1], [1340, 578, .3, 5.3, 4.6]]),
+    ...burningSpots([[280, 390, .45, 3.2, 3.9], [1065, 575, .3, .9, 2.1], [1340, 598, .3, 5.3, 4.6]]),
   },
   grahovo: {
     label: 'Grahovo, 1941',
-    src: 'background/grahovo-1941-war-sparse-static.webp', width: 768, height: 512, ground: 852 / 1024,
+    src: 'background/ustanak-mirno/grahovo.webp', width: 768, height: 512, ground: 852 / 1024,
+    paintedSmoke: true, preserveAspect: true,
     props: [{ id: 'italian-fallen-side', x: 557, y: 753, scale: .41, flip: true }],
     ...burning(220, 387, .25, .6, 1.6),
   },
   vilusi: {
     label: 'Vilusi, 1941',
-    src: 'background/vilusi-1941-static.webp', width: 768, height: 512, ground: 854 / 1024,
+    src: 'background/ustanak-mirno/vilusi.webp', width: 768, height: 512, ground: 854 / 1024,
+    paintedSmoke: true, preserveAspect: true,
     props: [
       { id: 'italian-fallen-side', x: 881, y: 772, scale: .42 },
       { id: 'blood-patch', x: 600, y: 828, scale: .35 },
@@ -120,7 +125,8 @@ export const battlefields = {
   },
   niksic: {
     label: 'Nikšić area, 1941',
-    src: 'background/niksic-1941-static.webp', width: 768, height: 512, ground: 798 / 1024,
+    src: 'background/ustanak-mirno/niksic.webp', width: 768, height: 512, ground: 798 / 1024,
+    paintedSmoke: true, preserveAspect: true,
     props: [
       { id: 'partisan-fallen-prone', x: 472, y: 754, scale: .46 },
       { id: 'italian-fallen-side', x: 876, y: 767, scale: .43 },
@@ -158,6 +164,11 @@ export default class BattleBackground {
     if (place.props?.length) {
       this.scenery = new SceneryLayer(place.props)
       this.imageLoaded = Promise.all([this.imageLoaded, this.scenery.ready])
+    }
+    if (place.paintedSmoke) {
+      this.smokeImage = new Image()
+      this.smokeImage.src = `${assets.images}game-ready/efekti/dim-pramenovi/sprites.webp`
+      this.imageLoaded = Promise.all([this.imageLoaded, imageReady(this.smokeImage)])
     }
     // Scene.imagesLoaded owns the rejection; loading may fail before it starts waiting.
     this.imageLoaded?.catch(() => {})
@@ -213,22 +224,32 @@ export default class BattleBackground {
     return this.sceneGroundY ?? viewport.height * this.place.ground
   }
 
+  /** Crop a narrow viewport instead of stretching the houses and mountains vertically. */
+  get pictureWidth() {
+    const { width, height, ground, preserveAspect } = this.place
+    return preserveAspect ? Math.max(viewport.width, this.groundY * width / (height * ground)) : viewport.width
+  }
+
   /** A point of the effects layer on the screen, above and below the ground line as the picture is drawn. */
   toCanvas(x, y) {
     const { width, height, ground } = this.place
     const horizon = height * ground, { groundY } = this
     return {
-      x: x * viewport.width / width,
-      y: y < horizon ? y * groundY / horizon : groundY + (y - horizon) * (viewport.height - groundY) / (height - horizon),
+      x: (viewport.width - this.pictureWidth) / 2 + x * this.pictureWidth / width,
+      y: y < horizon
+        ? (this.place.preserveAspect ? groundY + (y - horizon) * this.pictureWidth / width : y * groundY / horizon)
+        : groundY + (y - horizon) * (viewport.height - groundY) / (height - horizon),
     }
   }
 
   /** Draws `picture` with its ground strip on the ground line: the part above stretched to it, the rest below it. */
   drawOnGround(picture, width, height, ctx = this.ctx) {
-    const { groundY } = this
+    const { groundY, pictureWidth } = this
+    const left = (viewport.width - pictureWidth) / 2
     const horizon = height * this.place.ground
-    ctx.drawImage(picture, 0, 0, width, horizon, 0, 0, viewport.width, groundY)
-    ctx.drawImage(picture, 0, horizon, width, height - horizon, 0, groundY, viewport.width, viewport.height - groundY)
+    const visibleHeight = this.place.preserveAspect ? groundY * width / pictureWidth : horizon
+    ctx.drawImage(picture, 0, horizon - visibleHeight, width, visibleHeight, left, 0, pictureWidth, groundY)
+    ctx.drawImage(picture, 0, horizon, width, height - horizon, left, groundY, pictureWidth, viewport.height - groundY)
   }
 
   update(dt) {
@@ -238,6 +259,21 @@ export default class BattleBackground {
 
   gustiDim(t, profil, windSpeed) {
     const ctx = this.crtez
+    if (this.place.paintedSmoke) {
+      if (!this.smokeImage.complete || !this.smokeImage.naturalWidth) return
+      const { x, y, faza, broj, trajanje, speed, vetar, seme } = profil
+      const life = Math.min(trajanje, 10), count = Math.min(broj, 12)
+      for (let i = 0; i < count; i++) {
+        const age = (t + faza + i * life / count) % life
+        const frame = Math.min(7, Math.floor(age / life * 8))
+        const size = 12 + Math.sqrt(age) * 6
+        const across = x + age * (windSpeed ?? vetar) + Math.sin(age + seme + i) * age
+        const up = y - 4 - age * speed * .65
+        ctx.drawImage(this.smokeImage, frame * 128, 0, 128, 128,
+          Math.round(across - size / 2), Math.round(up - size / 2), Math.ceil(size), Math.ceil(size))
+      }
+      return
+    }
     const { x: izvorX, y: izvorY, faza, broj, trajanje, speed, vetar, sirenje, vijuganje, seme, nijansa } = profil
     for (let i = 0; i < broj; i++) {
       const starost = (t + faza + i * trajanje / broj) % trajanje
@@ -333,7 +369,7 @@ export default class BattleBackground {
     const { ctx, efekti } = this
     this.crtez.clearRect(0, 0, this.efekti.width, this.efekti.height)
     for (const profil of this.place.stuboviDima) this.gustiDim(t, profil, windSpeed)
-    this.dim(t, windSpeed)
+    if (!this.place.paintedSmoke) this.dim(t, windSpeed)
     this.vatra(t, windSpeed)
     ctx.save()
     ctx.imageSmoothingEnabled = false

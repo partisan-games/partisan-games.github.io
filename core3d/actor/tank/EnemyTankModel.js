@@ -4,6 +4,7 @@ import { audioPoint } from '/core/io/audio/audio3d.js'
 import { Explosion, FlameUp, Smoke } from '/core3d/Particles.js'
 import BarrelFlash from '/core3d/actor/BarrelFlash.js'
 import { gunSounds } from '/core/actor/gunSounds.js'
+import * as partNames from '/core3d/assets/partNames.js'
 
 const smokeTime = 2.4
 const smokeOpacity = .36
@@ -22,7 +23,7 @@ export default class EnemyTankModel {
     this.mesh = new THREE.Group()
     this.seen = { shots: tank.shotsFired, blasts: tank.blasts, dead: tank.dead }
     this.smokeAge = Infinity
-    this.gun = tank.mesh.getObjectByName('gun')
+    this.gun = tank.mesh.getObjectByName(partNames.gun)
     this.shotSound = new Sound(gunSounds.cannon.shot, { profile: 'cannon', spatial: audioPoint(tank) })
     this.sounds = [this.shotSound]
     this.explosion = new Explosion({ size: 3 })

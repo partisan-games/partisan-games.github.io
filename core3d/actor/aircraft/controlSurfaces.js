@@ -1,4 +1,5 @@
 import { MathUtils, Quaternion, Vector3 } from 'three'
+import * as partNames from '/core3d/assets/partNames.js'
 
 /** How fast a surface follows the stick, as a share of the way left to its goal each second (an exponential approach). */
 const following = 8
@@ -6,7 +7,7 @@ const following = 8
 /** A pilot turns by the ailerons and only helps with the rudder, so it goes a third of its way (owner). */
 const rudderShare = 1 / 3
 
-const kinds = { 'aileron-left': 'aileronLeft', 'aileron-right': 'aileronRight', elevator: 'elevator' }
+const kinds = { [partNames.ailerons[0]]: 'aileronLeft', [partNames.ailerons[1]]: 'aileronRight', [partNames.elevator]: 'elevator' }
 
 /**
  * The control surfaces of a plane's model that its steering deflects: nodes `aileron-left`, `aileron-right`, `elevator`
@@ -18,7 +19,7 @@ const kinds = { 'aileron-left': 'aileronLeft', 'aileron-right': 'aileronRight', 
 export function controlSurfacesOf(model) {
   const surfaces = []
   model.traverse(node => {
-    const kind = node.name.startsWith('rudder') ? 'rudder' : kinds[node.name]
+    const kind = partNames.isRudder(node.name) ? 'rudder' : kinds[node.name]
     if (kind) surfaces.push({ kind, node, rest: node.quaternion.clone() })
   })
   return surfaces

@@ -2,8 +2,8 @@ import WorldPart from '/core/actor/WorldPart.js'
 
 // Both pictures share a frame and firing window. The stone pile ends higher in the frame.
 const covers = {
-  trench: { file: 'rov-prazan', ground: .335 },
-  stones: { file: 'gomila-kamenja', ground: .265 },
+  trench: { file: 'rov', ground: .335 },
+  stones: { file: 'kamenje', ground: .265 },
 }
 /** The size a cover shows in front of a soldier of the near row (scale 1), in pixels. */
 const size = { width: 100, height: 150 }
@@ -11,7 +11,7 @@ const size = { width: 100, height: 150 }
 /** The foreground lip of a trench or stone pile, placed independently of its soldier. */
 export default class Cover extends WorldPart {
   constructor({ kind = 'trench', scale = 1, ...options } = {}) {
-    super(`game-ready/polozaji/neretva/${covers[kind].file}.webp`,
+    super(`background/neretva-mirno/${covers[kind].file}.webp`,
       { ...options, width: size.width * scale, height: size.height * scale })
     this.kind = kind
   }

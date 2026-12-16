@@ -7,7 +7,8 @@ import uniforms from '/data/theatre/uniforms.json' with { type: 'json' }
 import insignia from '/data/theatre/insignia.json' with { type: 'json' }
 import weaponStatistics from '/data/weaponStatistics.json' with { type: 'json' }
 import modelStatistics from '/data/modelStatistics.json' with { type: 'json' }
-import { escape, machineSection, ordered, aircraftFrontColumns, tankFrontColumns, weaponPerformanceColumns, withoutLinks, renderTable, standardColumns } from '/pages/karakteristike.js'
+import vehicleCategories from '/data/vehicleCategories.json' with { type: 'json' }
+import { categorySection, escape, machineSection, ordered, aircraftFrontColumns, tankFrontColumns, weaponPerformanceColumns, withoutLinks, renderTable, standardColumns } from '/pages/karakteristike.js'
 
 const text = key => record => record[key] ? withoutLinks(record[key]) : ''
 
@@ -127,14 +128,24 @@ const statisticsColumns = columns => columns.map(([heading, cell]) => [heading, 
 /** What a ship carries, from its record: tonnage, armament and crew. */
 const shipColumns = [['Deplasman t', text('tons')], ['Naoružanje', text('armament')], ['Posada', text('crew')]]
 
+/** The vehicle categories on `page`, as the list places them. */
+const categoriesOn = page => Object.keys(vehicleCategories).filter(id => vehicleCategories[id].page === page)
+
+/** The vehicles of the front on `page`, a section per category of it that has any. */
+const vehicleRecords = [...tankData.records, ...armoredData.records]
+const categorySections = page => categoriesOn(page)
+  .map(id => [id, vehicleRecords.filter(({ category }) => category === id)])
+  .filter(([, records]) => records.some(({ outOfWar }) => !outOfWar))
+  .map(([id, records]) => theatreSection(...categorySection(id), records, statisticsColumns(tankFrontColumns)))
+
 /** The encyclopedia's parts, a page and a tab each, with the heading of the page: the tanks, armoured and other vehicles, artillery, aircraft, ships, arms, uniforms and insignia of the Yugoslav front. */
 const parts = {
   tenkovi: { title: 'Tenkovi', heading: 'Tenkovi u NOB', page: 'enciklopedija.html',
-    sections: () => [theatreSection('tenkovi', 'Tenkovi', tankData.records, statisticsColumns(tankFrontColumns))] },
+    sections: () => categorySections('Tenkovi') },
   oklopna: { title: 'Oklopna vozila', heading: 'Oklopna vozila u NOB', page: 'oklopna.html',
-    sections: () => [theatreSection('oklopna-vozila', 'Oklopna vozila', armoredData.records, statisticsColumns(tankFrontColumns))] },
-  vozila: { title: 'Ostala vozila', heading: 'Ostala vozila u NOB', page: 'vozila.html',
-    sections: () => [machineSection('truck'), machineSection('car'), machineSection('motorcycle')] },
+    sections: () => categorySections('Oklopna vozila') },
+  vozila: { title: 'Obična vozila', heading: 'Obična vozila u NOB', page: 'vozila.html',
+    sections: () => categoriesOn('Obična vozila').map(category => machineSection(category, vehicleRecords)) },
   artiljerija: { title: 'Artiljerija', heading: 'Artiljerija u NOB', page: 'artiljerija.html', sections: () => [machineSection('gun')] },
   avioni: { title: 'Avioni', heading: 'Avioni u NOB', page: 'avioni.html',
     sections: () => [theatreSection('avioni', 'Avioni', aircraftData.records, statisticsColumns(aircraftFrontColumns))] },

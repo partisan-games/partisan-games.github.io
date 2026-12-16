@@ -1,4 +1,5 @@
 import { Box3, MathUtils, Quaternion, Vector3 } from 'three'
+import * as partNames from '/core3d/assets/partNames.js'
 
 /** The most a wheel turns from straight ahead, as a lorry's or a car's of the 1940s: about 30 degrees. */
 export const maxSteer = MathUtils.degToRad(30)
@@ -19,8 +20,8 @@ export default function wheelMotion(mesh, readPose, { halfGauge = 0 } = {}) {
   const wheels = []
   const steers = []
   mesh.traverse(part => {
-    if (part.name.startsWith('wheel-') && part.userData.radius) wheels.push(part)
-    else if (part.name.startsWith('steer-')) steers.push(part)
+    if (partNames.isWheel(part.name) && part.userData.radius) wheels.push(part)
+    else if (partNames.isSteer(part.name)) steers.push(part)
   })
   if (!wheels.length) return null
   mesh.updateWorldMatrix(true, true)
@@ -34,7 +35,7 @@ export default function wheelMotion(mesh, readPose, { halfGauge = 0 } = {}) {
   const middleOf = places => places.reduce((sum, at) => sum.add(at), new Vector3()).divideScalar(places.length).setY(0)
   const fixed = wheels.filter(part => !steers.includes(part.parent)).map(part => part.getWorldPosition(new Vector3()))
   // a belt's origin is not its middle, which lies where its track meets the ground
-  for (const name of ['track-left', 'track-right']) {
+  for (const name of partNames.tracks) {
     const belt = mesh.getObjectByName(name)
     if (belt) fixed.push(new Box3().setFromObject(belt, true).getCenter(new Vector3()))
   }

@@ -5,7 +5,8 @@ import { gunSounds } from '/core/actor/gunSounds.js'
 export const italianMovement = {
   uniform: italianField,
   view: 'side', src: 'game-ready/vojnici/italijanski-strelac-hod.webp',
-  width: 440, height: 400, gutter: 4, anchor: { x: 220, y: 340 }, bounds: [0, -60, 440, 340], stride: 1,
+  // The standing silhouette runs from helmet y=45 to sole y=340; the padded 400px cell is not body height.
+  width: 440, height: 400, gutter: 4, anchor: { x: 220, y: 340 }, bounds: [0, 45, 440, 340], standingPixels: 295, stride: 1,
   clips: {
     standUp: { row: 0, ms: [150, 150, 150, 150] },
     walk: { row: 1, ms: [125, 125, 125, 125, 125, 125, 125, 125], loop: true },

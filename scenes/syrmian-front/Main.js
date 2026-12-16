@@ -70,7 +70,10 @@ export default class TenkiciScene extends Scene2D {
   /** The next battlefield, two whole tanks on it and what drives them. */
   setUpRound() {
     this.battlefield = battlefieldOrder[nextBattlefield++ % battlefieldOrder.length]
-    this.background = new BattleBackground(this.canvas, battlefields[this.battlefield], { groundY: groundLevel })
+    // Pale monochrome scenery separates the coloured tanks and dark shells from the battlefield.
+    this.background = new BattleBackground(this.canvas, battlefields[this.battlefield], {
+      groundY: groundLevel, pictureFilter: 'grayscale(100%) contrast(65%) brightness(135%)',
+    })
     const { clock } = this.session
     const half = fieldLength / 2
     // its tanks do not break down: the fight is decided by health alone

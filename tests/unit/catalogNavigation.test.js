@@ -132,10 +132,9 @@ test('2D and 3D name their sections alike and show them in one order', () => {
     .find(group => group.querySelector(':scope > summary').textContent === dimension)
     .querySelectorAll(':scope > details > summary')].map(summary => summary.textContent)
   const twoD = sections('2D'), threeD = sections('3D')
-  assert.deepEqual(twoD, ['Vojnici', 'Tenkovi', 'Vozila', 'Avioni', 'Brodovi', 'Artiljerija', 'Scenografija'])
-  // the guns on their own are only 3D models (owner, 2026-12-02), and so are enough trains, armoured cars, trucks and
-  // cars for a section
-  const shared = threeD.filter(name => !['Oružje', 'Vozovi', 'Oklopna vozila', 'Kamioni', 'Automobili'].includes(name))
+  assert.deepEqual(twoD, ['Vojnici', 'Tenkovi', 'Oklopna vozila', 'Obična vozila', 'Vozila', 'Avioni', 'Brodovi', 'Artiljerija', 'Scenografija'])
+  // the guns on their own are only 3D models (owner, 2026-12-02), and so are enough trains for a section
+  const shared = threeD.filter(name => !['Oružje', 'Vozovi'].includes(name))
   assert.deepEqual(shared, twoD.filter(name => shared.includes(name)), 'every other 3D section is a 2D one, in the same order')
 })
 
@@ -362,7 +361,7 @@ test('the lowpoly and game-ready filters leave only measured models that pass, b
   assert.equal(shownWhen('').length, all)
 })
 
-test('3D soldiers, machines on the ground and planes each share one frame, so they compare; 2D ones keep their scale, and the rest are too unlike', () => {
+test('3D soldiers, machines on the ground and planes each share one frame, so they compare; 2D ones keep their scale, and the rest are too unlike', async() => {
   const { soldier, machine, plane } = scales.frames3D
   const frame = id => {
     const kind = kinds.find(({ stories }) => stories.some(story => story.id === id))
@@ -374,7 +373,8 @@ test('3D soldiers, machines on the ground and planes each share one frame, so th
     'vagon-br52': machine, 'vagon-narrow-boxcar': machine, 'partizanski-tenk': undefined }
   for (const [id, box] of Object.entries(expected)) assert.equal(frame(id), box, id)
   const soldiers = kinds.find(kind => kind.id === 'drugi-svetski-rat-3d')
-  assert.ok(soldiers.stories.every(story => story.catalogGroup?.[0] === 'Vozila' || frameOf(soldiers, story) === soldier))
+  const { vehiclePages } = await import('/catalog/vehicleGroups.js')
+  assert.ok(soldiers.stories.every(story => vehiclePages.includes(story.catalogGroup?.[0]) || frameOf(soldiers, story) === soldier))
 })
 
 test('every soldier who can hold a gun in both hands has the same gun setting, the worker too', async() => {

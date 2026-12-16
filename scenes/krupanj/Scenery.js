@@ -14,6 +14,13 @@ export function sceneryRandom(seed = 19410901) {
 export const clearOfActors = (x, y, radius, actors) => actors.every(actor =>
   Math.hypot(x - actor.x, y - actor.y) > radius + actor.radius)
 
+/** The whole upright silhouette, not just the root, must leave the player and mines visible. */
+export const growthClearOfActors = ({ x, y, width, height }, actors) => actors.every(actor => {
+  const nearestX = Math.max(x, Math.min(x + width, actor.x))
+  const nearestY = Math.max(y, Math.min(y + height, actor.y))
+  return Math.hypot(actor.x - nearestX, actor.y - nearestY) > actor.radius
+})
+
 /** A narrow, bending watercourse in the spare foreground, with visible land on both banks. */
 export function riverCourse(width, height, yardHeight) {
   const extra = height - yardHeight
@@ -35,10 +42,9 @@ export default class Scenery {
     this.actors = actors
     this.time = 0
     this.builds = 0
-    this.children = ['textures/terrain/dirt.jpg', 'textures/terrain/meadow.jpg',
-      'nature/drvece-odozgo/drvo-07.png', 'nature/zbun.png', 'nature/drvece-odozgo/drvo-06.png'].map(src => {
+    this.children = ['zemlja.webp', 'trava.webp', 'hrast.webp', 'zbun-bocno.webp', 'grab.webp'].map(src => {
       const image = new Image()
-      image.src = assets.images + src
+      image.src = `${assets.images}background/krupanj-mirno/${src}`
       return { image }
     })
   }
@@ -55,12 +61,13 @@ export default class Scenery {
     canvas.height = Math.ceil(height * scale)
     const paint = canvas.getContext('2d')
     paint.scale(scale, scale)
+    paint.imageSmoothingEnabled = false
     const [earth, grass, tree, tuft, broadTree] = this.children.map(child => child.image)
     // A late-summer meadow, interrupted by wet, trodden soil rather than a bare gravel field.
-    paint.filter = 'saturate(.95) brightness(.72)'
+    paint.filter = 'brightness(.92)'
     paint.fillStyle = paint.createPattern(grass, 'repeat')
     paint.fillRect(0, 0, width, height)
-    paint.filter = 'saturate(.9) brightness(.65)'
+    paint.filter = 'brightness(.9)'
     const mud = paint.createPattern(earth, 'repeat')
     for (let i = 0; i < 25; i++) {
       const x = pick(-100, width + 100), y = pick(-80, height + 80)
@@ -89,13 +96,13 @@ export default class Scenery {
     paint.lineWidth = 1
     paint.lineCap = 'butt'
     // Cold, wet ground, with enough moonlit value for dark mines and the grenadier to remain legible.
-    paint.fillStyle = 'rgba(20, 14, 7, .16)'
+    paint.fillStyle = 'rgba(16, 27, 33, .07)'
     paint.fillRect(0, 0, width, height)
-    // Broad tonal shoulders and wooded edges imply the sides of a valley in the game's overhead projection.
+    // A side view across the clearing, with upright trees at its edges even though the sky is outside the frame.
     for (const x of [-width * .12, width * 1.13]) {
       const slope = paint.createRadialGradient(x, height * .28, 0, x, height * .28, width * .48)
-      slope.addColorStop(0, 'rgba(15, 36, 18, .52)')
-      slope.addColorStop(.55, 'rgba(25, 43, 20, .16)')
+      slope.addColorStop(0, 'rgba(15, 36, 18, .22)')
+      slope.addColorStop(.55, 'rgba(25, 43, 20, .07)')
       slope.addColorStop(1, 'rgba(25, 43, 20, 0)')
       paint.fillStyle = slope
       paint.fillRect(0, 0, width, height)
@@ -139,22 +146,24 @@ export default class Scenery {
       }
       paint.restore()
     }
-    for (let i = 0; i < 220; i++) {
-      const x = pick(-50, width + 50), y = pick(85, height - 25)
-      const border = x < 110 || x > this.yard.width - 80 || y > this.yard.height - 15
-      const size = border ? pick(90, 165) : pick(22, 42)
-      if (!clearOfActors(x, y, size * .55, this.actors)) continue
-      const water = river[Math.max(0, Math.min(river.length - 1, Math.round((x + 40) / 20)))]
-      if (water && Math.abs(y - water.y) < water.half + size * .65) continue
-      paint.save()
-      paint.globalCompositeOperation = 'multiply'
-      paint.globalAlpha = border ? .8 : .6
+    this.growth = []
+    const trees = Math.min(32, Math.ceil(height / 110) * 2)
+    for (let i = 0; i < trees + 30; i++) {
+      const border = i < trees
+      const x = border ? (i % 2 ? pick(width - 30, width + 25) : pick(-25, 30)) : pick(30, width - 30)
+      const y = pick(85, height - 18)
       const image = border ? (random() < .6 ? tree : broadTree) : tuft
-      paint.drawImage(image, x - size / 2, y - size * .6, size, size * image.height / image.width)
-      paint.restore()
+      const drawHeight = border ? pick(180, 260) : pick(14, 28)
+      const drawWidth = drawHeight * image.naturalWidth / image.naturalHeight
+      const placement = { x: x - drawWidth / 2, y: y - drawHeight * .955, width: drawWidth, height: drawHeight }
+      if (!growthClearOfActors(placement, this.actors)) continue
+      const water = river[Math.max(0, Math.min(river.length - 1, Math.round((x + 40) / 20)))]
+      if (water && placement.y < water.y + water.half && placement.y + placement.height > water.y - water.half) continue
+      this.growth.push(placement)
+      paint.drawImage(image, placement.x, placement.y, placement.width, placement.height)
     }
     const top = paint.createLinearGradient(0, 0, 0, 145)
-    top.addColorStop(0, 'rgba(10, 19, 28, .72)')
+    top.addColorStop(0, 'rgba(10, 19, 28, .48)')
     top.addColorStop(1, 'rgba(10, 19, 28, 0)')
     paint.fillStyle = top
     paint.fillRect(0, 0, width, 145)

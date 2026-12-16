@@ -187,3 +187,25 @@ test('every model the encyclopedia pictures has its saved small picture', async(
   // scripts/thumbnails.mjs saves them: `node scripts/thumbnails.mjs <address>...`
   assert.deepEqual([...pictured].filter(address => !thumbnails.includes(address)), [])
 })
+
+test('each vehicle category has its section on one page only, and every vehicle of the front shows', async() => {
+  const { default: categories } = await import('/data/vehicleCategories.json', { with: { type: 'json' } })
+  const { categorySection } = await import('/pages/karakteristike.js')
+  const { default: modelStatistics } = await import('/data/modelStatistics.json', { with: { type: 'json' } })
+  const pages = partNames.map(name => {
+    const root = { innerHTML: '' }
+    renderEncyclopedia(root, name)
+    return root.innerHTML
+  })
+  for (const id of Object.keys(categories)) {
+    const [section] = categorySection(id)
+    assert.ok(pages.filter(page => page.includes(`id="${section}"`)).length <= 1, `${section} on more than one page`)
+  }
+  const all = pages.join('')
+  for (const file of ['tanks', 'armoredVehicles']) {
+    const { default: { records } } = await import(`/data/theatre/${file}.json`, { with: { type: 'json' } })
+    // one told on the row of its statistics shows under their name
+    for (const { name, outOfWar, statistics = [] } of records) if (!outOfWar) assert.ok([name, ...[statistics].flat()
+      .map(id => modelStatistics[id]?.name)].some(shown => shown && all.includes(escape(shown))), `${name} shows nowhere`)
+  }
+})

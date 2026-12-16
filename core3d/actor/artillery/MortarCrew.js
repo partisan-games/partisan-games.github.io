@@ -10,6 +10,7 @@ import { fitCrewPose } from './crewPose.js'
 import { makeMortar, makeRound, models as mortarModels } from './mortarModel.js'
 import { durability } from '/core/gameplay/durability.js'
 import BarrelFlash from '/core3d/actor/BarrelFlash.js'
+import * as partNames from '/core3d/assets/partNames.js'
 
 // two soldiers of the look book's Italians, as at Jablanica
 const looks = [figureOf('italian', 'grigioverde', { face: 'lik-1', kit: 'torbice', branch: 'pesadija', weapon: 'kar98k' }),
@@ -30,7 +31,7 @@ export default class MortarCrew {
     this.state = 'idle'
     this.health = new Health({ maximum: looks.length * durability.soldier.health })
     this.shotsFired = 0
-    this.muzzle = this.mesh.getObjectByName('Muzzle')
+    this.muzzle = this.mesh.getObjectByName(partNames.muzzle)
     const death = loadedModel(regular).userData.animations.find(clip => clip.name === regular.animDict.dead)
     this.members = looks.map((look, index) => {
       const figure = clone(loadedModel(look.model)), mesh = new THREE.Group()

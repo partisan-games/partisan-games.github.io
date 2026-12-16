@@ -1,6 +1,6 @@
 # Spremnost 3D modela
 
-99 modela · 26 low poly · 99 game-ready
+100 modela · 26 low poly · 100 game-ready
 
 Crtica označava podatak koji nije utvrđen ili se ne primenjuje.
 
@@ -8,60 +8,61 @@ Crtica označava podatak koji nije utvrđen ili se ne primenjuje.
 
 | Model | Fajl | Trouglovi | Game-ready | Stanja | Nedostaje / merenje |
 | --- | --- | ---: | --- | --- | --- |
-| [T-34-76](<http://localhost:8080/pages/catalog.html#3d/tenkovi/t-34-lowpoly>) | tank/t-34-lowpoly/detail.glb | 908 | ✅ | idle, move, attack, dead, wreck | — |
-| [Renault FT](<http://localhost:8080/pages/catalog.html#3d/tenkovi/renault-ft>) | tank/renault-ft/model.glb | 916 | ✅ | idle, move, attack, dead, wreck | — |
-| [Panzerkampfwagen III (lowpoly)](<http://localhost:8080/pages/catalog.html#3d/tenkovi/panzer-iii-lowpoly>) | tank/panzer-III-lowpoly/model.glb | 974 | ✅ | idle, move, attack, dead, wreck | — |
-| [T-34-85](<http://localhost:8080/pages/catalog.html#3d/tenkovi/t-34-85/pixel-art>) | tank/t-34-85/model.glb | 1493 | ✅ | idle, move, attack, dead, wreck | — |
-| [M4 Sherman](<http://localhost:8080/pages/catalog.html#3d/tenkovi/sherman-m4-lowpoly>) | tank/m4-sherman-lowpoly/pixel.glb | 1700 | ✅ | idle, move, attack, dead, wreck | — |
-| [Panzerkampfwagen II](<http://localhost:8080/pages/catalog.html#3d/tenkovi/panzer-ii-lowpoly>) | tank/panzer-ii-lowpoly/model.glb | 2122 | ✅ | idle, move, attack, dead, wreck | — |
-| [Panzerkampfwagen I (lowpoly)](<http://localhost:8080/pages/catalog.html#3d/tenkovi/panzer-i-lowpoly/pixel-art>) | tank/panzer-i-lowpoly/model.glb | 2144 | ✅ | idle, move, attack, dead, wreck | — |
-| [Panzerkampfwagen III](<http://localhost:8080/pages/catalog.html#3d/tenkovi/panzer-iii/dunkelgrau>) | tank/panzer-III-detailed/model.glb | 2289 | ✅ | idle, move, attack, dead, wreck | — |
-| [T-34-85 (ZiS-S-53)](<http://localhost:8080/pages/catalog.html#3d/tenkovi/t-34-85-zis-s-53>) | tank/t-34-85-zis-s-53/model.glb | 4058 | ✅ | idle, move, attack, dead, wreck | — |
-| [M4A4 Sherman](<http://localhost:8080/pages/catalog.html#3d/tenkovi/sherman-m4a4>) | tank/sherman-v/model.glb | 4744 | ✅ | idle, move, attack, dead, wreck | — |
-| [Hotchkiss H35](<http://localhost:8080/pages/catalog.html#3d/tenkovi/hotchkiss-h35>) | tank/hotchkiss-h35/dunkelgrau.glb | 4912 | ✅ | idle, move, attack, dead, wreck | — |
-| [SU-76](<http://localhost:8080/pages/catalog.html#3d/tenkovi/su-76>) | tank/su-76/model.glb | 5169 | ✅ | idle, move, attack, dead, wreck | — |
-| [M4 Sherman](<http://localhost:8080/pages/catalog.html#3d/tenkovi/sherman-m4>) | tank/sherman-us/model.glb | 5854 | ✅ | idle, move, attack, dead, wreck | — |
-| [Renault R35](<http://localhost:8080/pages/catalog.html#3d/tenkovi/renault-r35>) | tank/renault-r35/model.glb | 5922 | ✅ | idle, move, attack, dead, wreck | — |
-| [M3A3 Stuart (Flakvierling 38)](<http://localhost:8080/pages/catalog.html#3d/tenkovi/stuart-sa-flakom>) | tank/m3a3-stuart-flak/model.glb | 9692 | ✅ | idle, move, attack, dead, wreck | — |
-| [Panzerkampfwagen IV Ausf. H](<http://localhost:8080/pages/catalog.html#3d/tenkovi/panzer-iv-h>) | tank/panzer-iv-h/german-dunkelgrau.glb | 10849 | ✅ | idle, move, attack, dead, wreck | — |
-| [Panzerkampfwagen 35(t)](<http://localhost:8080/pages/catalog.html#3d/tenkovi/panzer-35-t>) | tank/panzer-35t/model.glb | 11528 | ✅ | idle, move, attack, dead, wreck | — |
-| [Panzerkampfwagen IV Ausf. G](<http://localhost:8080/pages/catalog.html#3d/tenkovi/panzer-iv-g>) | tank/panzer-iv-ausf-g/german-dunkelgrau.glb | 11780 | ✅ | idle, move, attack, dead, wreck | — |
-| [SOMUA S35](<http://localhost:8080/pages/catalog.html#3d/tenkovi/somua-s35>) | tank/somua-s35/model.glb | 11959 | ✅ | idle, move, attack, dead, wreck | — |
-| [Panzerkampfwagen IV](<http://localhost:8080/pages/catalog.html#3d/tenkovi/panzer-iv>) | tank/panzer-iv/model.glb | 12880 | ✅ | idle, move, attack, dead, wreck | — |
-| [Sherman Firefly](<http://localhost:8080/pages/catalog.html#3d/tenkovi/sherman-firefly>) | tank/sherman-firefly/model.glb | 15359 | ✅ | idle, move, attack, dead, wreck | — |
-| [M5A1 Stuart](<http://localhost:8080/pages/catalog.html#3d/tenkovi/m5a1-stuart>) | tank/m5a1-stuart/model.glb | 15381 | ✅ | idle, move, attack, dead, wreck | — |
-| [38M Toldi](<http://localhost:8080/pages/catalog.html#3d/tenkovi/toldi>) | tank/toldi/model.glb | 15614 | ✅ | idle, move, attack, dead, wreck | — |
-| [Carro armato M13/40](<http://localhost:8080/pages/catalog.html#3d/tenkovi/m13-40>) | tank/m13-40/model.glb | 18505 | ✅ | idle, move, attack, dead, wreck | — |
-| [40M Nimród](<http://localhost:8080/pages/catalog.html#3d/tenkovi/nimrod>) | tank/nimrod/model.glb | 19328 | ✅ | idle, move, attack, dead, wreck | — |
-| [Carro armato L6/40](<http://localhost:8080/pages/catalog.html#3d/tenkovi/l6-40>) | tank/l6-40/model.glb | 19550 | ✅ | idle, move, attack, dead, wreck | — |
+| [T-34-76](<http://localhost:8080/pages/catalog.html#3d/tenkovi/tenkovi/t-34-lowpoly>) | tank/t-34-lowpoly/detail.glb | 908 | ✅ | idle, move, attack, dead, wreck | — |
+| [Renault FT](<http://localhost:8080/pages/catalog.html#3d/tenkovi/tenkovi/renault-ft>) | tank/renault-ft/model.glb | 916 | ✅ | idle, move, attack, dead, wreck | — |
+| [Panzerkampfwagen III (lowpoly)](<http://localhost:8080/pages/catalog.html#3d/tenkovi/tenkovi/panzer-iii-lowpoly>) | tank/panzer-III-lowpoly/model.glb | 974 | ✅ | idle, move, attack, dead, wreck | — |
+| [T-34-85](<http://localhost:8080/pages/catalog.html#3d/tenkovi/tenkovi/t-34-85/pixel-art>) | tank/t-34-85/model.glb | 1493 | ✅ | idle, move, attack, dead, wreck | — |
+| [M4 Sherman](<http://localhost:8080/pages/catalog.html#3d/tenkovi/tenkovi/sherman-m4-lowpoly>) | tank/m4-sherman-lowpoly/pixel.glb | 1700 | ✅ | idle, move, attack, dead, wreck | — |
+| [Panzerkampfwagen II](<http://localhost:8080/pages/catalog.html#3d/tenkovi/tenkovi/panzer-ii-lowpoly>) | tank/panzer-ii-lowpoly/model.glb | 2122 | ✅ | idle, move, attack, dead, wreck | — |
+| [Panzerkampfwagen I (lowpoly)](<http://localhost:8080/pages/catalog.html#3d/tenkovi/tenkovi/panzer-i-lowpoly/pixel-art>) | tank/panzer-i-lowpoly/model.glb | 2144 | ✅ | idle, move, attack, dead, wreck | — |
+| [Panzerkampfwagen III](<http://localhost:8080/pages/catalog.html#3d/tenkovi/tenkovi/panzer-iii/dunkelgrau>) | tank/panzer-III-detailed/model.glb | 2289 | ✅ | idle, move, attack, dead, wreck | — |
+| [T-34-85 (ZiS-S-53)](<http://localhost:8080/pages/catalog.html#3d/tenkovi/tenkovi/t-34-85-zis-s-53>) | tank/t-34-85-zis-s-53/model.glb | 4058 | ✅ | idle, move, attack, dead, wreck | — |
+| [M4A4 Sherman](<http://localhost:8080/pages/catalog.html#3d/tenkovi/tenkovi/sherman-m4a4>) | tank/sherman-v/model.glb | 4744 | ✅ | idle, move, attack, dead, wreck | — |
+| [Hotchkiss H35](<http://localhost:8080/pages/catalog.html#3d/tenkovi/tenkovi/hotchkiss-h35>) | tank/hotchkiss-h35/dunkelgrau.glb | 4912 | ✅ | idle, move, attack, dead, wreck | — |
+| [SU-76](<http://localhost:8080/pages/catalog.html#3d/tenkovi/samohodna-orudja/su-76>) | tank/su-76/model.glb | 5169 | ✅ | idle, move, attack, dead, wreck | — |
+| [M4 Sherman](<http://localhost:8080/pages/catalog.html#3d/tenkovi/tenkovi/sherman-m4>) | tank/sherman-us/model.glb | 5854 | ✅ | idle, move, attack, dead, wreck | — |
+| [Renault R35](<http://localhost:8080/pages/catalog.html#3d/tenkovi/tenkovi/renault-r35>) | tank/renault-r35/model.glb | 5922 | ✅ | idle, move, attack, dead, wreck | — |
+| [M3A3 Stuart (Flakvierling 38)](<http://localhost:8080/pages/catalog.html#3d/tenkovi/tenkovi/stuart-sa-flakom>) | tank/m3a3-stuart-flak/model.glb | 9692 | ✅ | idle, move, attack, dead, wreck | — |
+| [Panzerkampfwagen IV Ausf. H](<http://localhost:8080/pages/catalog.html#3d/tenkovi/tenkovi/panzer-iv-h>) | tank/panzer-iv-h/german-dunkelgrau.glb | 10849 | ✅ | idle, move, attack, dead, wreck | — |
+| [Panzerkampfwagen 35(t)](<http://localhost:8080/pages/catalog.html#3d/tenkovi/tenkovi/panzer-35-t>) | tank/panzer-35t/model.glb | 11528 | ✅ | idle, move, attack, dead, wreck | — |
+| [Panzerkampfwagen IV Ausf. G](<http://localhost:8080/pages/catalog.html#3d/tenkovi/tenkovi/panzer-iv-g>) | tank/panzer-iv-ausf-g/german-dunkelgrau.glb | 11780 | ✅ | idle, move, attack, dead, wreck | — |
+| [SOMUA S35](<http://localhost:8080/pages/catalog.html#3d/tenkovi/tenkovi/somua-s35>) | tank/somua-s35/model.glb | 11959 | ✅ | idle, move, attack, dead, wreck | — |
+| [Panzerkampfwagen IV](<http://localhost:8080/pages/catalog.html#3d/tenkovi/tenkovi/panzer-iv>) | tank/panzer-iv/model.glb | 12880 | ✅ | idle, move, attack, dead, wreck | — |
+| [Sherman Firefly](<http://localhost:8080/pages/catalog.html#3d/tenkovi/tenkovi/sherman-firefly>) | tank/sherman-firefly/model.glb | 15359 | ✅ | idle, move, attack, dead, wreck | — |
+| [M5A1 Stuart](<http://localhost:8080/pages/catalog.html#3d/tenkovi/tenkovi/m5a1-stuart>) | tank/m5a1-stuart/model.glb | 15381 | ✅ | idle, move, attack, dead, wreck | — |
+| [38M Toldi](<http://localhost:8080/pages/catalog.html#3d/tenkovi/tenkovi/toldi>) | tank/toldi/model.glb | 15614 | ✅ | idle, move, attack, dead, wreck | — |
+| [Carro armato M13/40](<http://localhost:8080/pages/catalog.html#3d/tenkovi/tenkovi/m13-40>) | tank/m13-40/model.glb | 18505 | ✅ | idle, move, attack, dead, wreck | — |
+| [40M Nimród](<http://localhost:8080/pages/catalog.html#3d/tenkovi/tenkovi/nimrod>) | tank/nimrod/model.glb | 19328 | ✅ | idle, move, attack, dead, wreck | — |
+| [Carro armato L6/40](<http://localhost:8080/pages/catalog.html#3d/tenkovi/tenkovi/l6-40>) | tank/l6-40/model.glb | 19550 | ✅ | idle, move, attack, dead, wreck | — |
 
 ## Kopnena vozila
 
 | Model | Fajl | Trouglovi | Game-ready | Stanja | Nedostaje / merenje |
 | --- | --- | ---: | --- | --- | --- |
-| [Willys MB lowpoly](<http://localhost:8080/pages/catalog.html#3d/automobili/willys-mb-lowpoly>) | vehicle/car/willys-mb-lowpoly/model.glb | 1036 | ✅ | idle, move, dead, wreck | — |
-| [Ford A limuzina](<http://localhost:8080/pages/catalog.html#3d/automobili/ford-a-limuzina>) | vehicle/car/ford-model-a-sedan/model.glb | 1200 | ✅ | idle, move, dead, wreck | — |
-| [Sd.Kfz. 251 (lowpoly)](<http://localhost:8080/pages/catalog.html#3d/oklopna-vozila/sd-kfz-251-lowpoly>) | vehicle/armored-car/sdkfz-251-lowpoly/model.glb | 1314 | ✅ | idle, move, dead, wreck | — |
-| [Sanitetski Blitz](<http://localhost:8080/pages/catalog.html#3d/kamioni/sanitetski-blitz>) | vehicle/truck/opel-blitz-ambulance/model.glb | 2066 | ✅ | idle, move, dead, wreck | — |
-| [Horch 108 lowpoly](<http://localhost:8080/pages/catalog.html#3d/automobili/horch-108-lowpoly>) | vehicle/car/horch-108-lowpoly/model.glb | 2437 | ✅ | idle, move, dead, wreck | — |
-| [Sd.Kfz. 233](<http://localhost:8080/pages/catalog.html#3d/oklopna-vozila/sd-kfz-233>) | vehicle/armored-car/sdkfz-233/model.glb | 2684 | ✅ | idle, move, attack, dead, wreck | — |
-| [Sd.Kfz. 222](<http://localhost:8080/pages/catalog.html#3d/oklopna-vozila/sd-kfz-222/dunkelgrau>) | vehicle/armored-car/sdkfz-222/german-dunkelgrau.glb | 4330 | ✅ | idle, move, attack, dead, wreck | — |
-| [Sd.Kfz. 231 (8-Rad)](<http://localhost:8080/pages/catalog.html#3d/oklopna-vozila/sd-kfz-231>) | vehicle/armored-car/sdkfz-231/german-dunkelgrau.glb | 4958 | ✅ | idle, move, attack, dead, wreck | — |
-| [Panhard 178 (P 204(f))](<http://localhost:8080/pages/catalog.html#3d/oklopna-vozila/panhard-178>) | vehicle/armored-car/panhard-178/german-dunkelgrau.glb | 5321 | ✅ | idle, move, attack, dead, wreck | — |
-| [Sd.Kfz. 222 (2)](<http://localhost:8080/pages/catalog.html#3d/oklopna-vozila/sd-kfz-222-2>) | vehicle/armored-car/sdkfz-222-2/model.glb | 6713 | ✅ | idle, move, attack, dead, wreck | — |
-| [Zündapp KS 750](<http://localhost:8080/pages/catalog.html#3d/vozila/zundapp-ks-750>) | vehicle/motorcycle/zundapp-ks750/model.glb | 8042 | ✅ | idle, move, dead, wreck | — |
-| [ZIS-5 (bez cerade)](<http://localhost:8080/pages/catalog.html#3d/kamioni/zis-5-bez-cerade>) | vehicle/truck/zis-5-flatbed/model.glb | 9109 | ✅ | idle, move, dead, wreck | — |
-| [Horch 901](<http://localhost:8080/pages/catalog.html#3d/automobili/horch-901>) | vehicle/car/horch-901/model.glb | 9189 | ✅ | idle, move, dead, wreck | — |
-| [Sd.Kfz. 251](<http://localhost:8080/pages/catalog.html#3d/oklopna-vozila/sd-kfz-251>) | vehicle/armored-car/sdkfz-251/model.glb | 9767 | ✅ | idle, move, dead, wreck | — |
-| [Sd.Kfz. 234/3](<http://localhost:8080/pages/catalog.html#3d/oklopna-vozila/sd-kfz-234-3>) | vehicle/armored-car/sdkfz-234-3/model.glb | 11637 | ✅ | idle, move, dead, wreck | — |
-| [Sd.Kfz. 251 (Applepie)](<http://localhost:8080/pages/catalog.html#3d/oklopna-vozila/sd-kfz-251-applepie>) | vehicle/armored-car/sdkfz-251-applepie/german-dunkelgrau.glb | 11947 | ✅ | idle, move, dead, wreck | — |
-| [Sd.Kfz. 234/4](<http://localhost:8080/pages/catalog.html#3d/oklopna-vozila/sd-kfz-234-4>) | vehicle/armored-car/sdkfz-234-4/model.glb | 12421 | ✅ | idle, move, dead, wreck | — |
-| [Einheitsdiesel](<http://localhost:8080/pages/catalog.html#3d/kamioni/einheitsdiesel>) | vehicle/truck/einheitsdiesel/model.glb | 14484 | ✅ | idle, move, dead, wreck | — |
-| [Krupp-Protze](<http://localhost:8080/pages/catalog.html#3d/kamioni/krupp-protze>) | vehicle/truck/krupp-protze/german-dunkelgrau.glb | 16175 | ✅ | idle, move, dead, wreck | — |
-| [BA-20](<http://localhost:8080/pages/catalog.html#3d/oklopna-vozila/ba-20>) | vehicle/armored-car/ba-20/model.glb | 16625 | ✅ | idle, move, dead, wreck | — |
-| [M3A1 Scout Car](<http://localhost:8080/pages/catalog.html#3d/oklopna-vozila/m3a1-scout-car>) | vehicle/armored-car/m3a1-scout-car/model.glb | 17769 | ✅ | idle, move, dead, wreck | — |
-| [Sd.Kfz. 232 (8-Rad)](<http://localhost:8080/pages/catalog.html#3d/oklopna-vozila/sd-kfz-232-8-rad>) | vehicle/armored-car/sdkfz-232-8rad/model.glb | 29154 | ✅ | idle, move, attack, dead, wreck | — |
-| [Horch 108](<http://localhost:8080/pages/catalog.html#3d/automobili/horch-108>) | vehicle/car/horch-108/german-dunkelgrau.glb | 40316 | ✅ | idle, move, dead, wreck | — |
+| [Willys MB lowpoly](<http://localhost:8080/pages/catalog.html#3d/obicna-vozila/automobili/willys-mb-lowpoly>) | vehicle/car/willys-mb-lowpoly/model.glb | 1036 | ✅ | idle, move, dead, wreck | — |
+| [Ford A limuzina](<http://localhost:8080/pages/catalog.html#3d/obicna-vozila/automobili/ford-a-limuzina>) | vehicle/car/ford-model-a-sedan/model.glb | 1200 | ✅ | idle, move, dead, wreck | — |
+| [Sd.Kfz. 251 (lowpoly)](<http://localhost:8080/pages/catalog.html#3d/oklopna-vozila/polugusenicari/sd-kfz-251-lowpoly>) | vehicle/armored-car/sdkfz-251-lowpoly/model.glb | 1314 | ✅ | idle, move, dead, wreck | — |
+| [Sanitetski Blitz](<http://localhost:8080/pages/catalog.html#3d/obicna-vozila/kamioni/sanitetski-blitz>) | vehicle/truck/opel-blitz-ambulance/model.glb | 2066 | ✅ | idle, move, dead, wreck | — |
+| [Horch 108 lowpoly](<http://localhost:8080/pages/catalog.html#3d/obicna-vozila/automobili/horch-108-lowpoly>) | vehicle/car/horch-108-lowpoly/model.glb | 2437 | ✅ | idle, move, dead, wreck | — |
+| [Sd.Kfz. 233](<http://localhost:8080/pages/catalog.html#3d/oklopna-vozila/oklopna-kola/sd-kfz-233>) | vehicle/armored-car/sdkfz-233/model.glb | 2684 | ✅ | idle, move, attack, dead, wreck | — |
+| [Sd.Kfz. 222](<http://localhost:8080/pages/catalog.html#3d/oklopna-vozila/oklopna-kola/sd-kfz-222/dunkelgrau>) | vehicle/armored-car/sdkfz-222/german-dunkelgrau.glb | 4330 | ✅ | idle, move, attack, dead, wreck | — |
+| [Sd.Kfz. 231 (8-Rad)](<http://localhost:8080/pages/catalog.html#3d/oklopna-vozila/oklopna-kola/sd-kfz-231>) | vehicle/armored-car/sdkfz-231/german-dunkelgrau.glb | 4958 | ✅ | idle, move, attack, dead, wreck | — |
+| [Panhard 178 (P 204(f))](<http://localhost:8080/pages/catalog.html#3d/oklopna-vozila/oklopna-kola/panhard-178>) | vehicle/armored-car/panhard-178/german-dunkelgrau.glb | 5321 | ✅ | idle, move, attack, dead, wreck | — |
+| [Sd.Kfz. 222 (2)](<http://localhost:8080/pages/catalog.html#3d/oklopna-vozila/oklopna-kola/sd-kfz-222-2>) | vehicle/armored-car/sdkfz-222-2/model.glb | 6713 | ✅ | idle, move, attack, dead, wreck | — |
+| [Zündapp KS 750](<http://localhost:8080/pages/catalog.html#3d/obicna-vozila/motocikli/zundapp-ks-750>) | vehicle/motorcycle/zundapp-ks750/model.glb | 8042 | ✅ | idle, move, dead, wreck | — |
+| [ZIS-5 (bez cerade)](<http://localhost:8080/pages/catalog.html#3d/obicna-vozila/kamioni/zis-5-bez-cerade>) | vehicle/truck/zis-5-flatbed/model.glb | 9109 | ✅ | idle, move, dead, wreck | — |
+| [Horch 901](<http://localhost:8080/pages/catalog.html#3d/obicna-vozila/automobili/horch-901>) | vehicle/car/horch-901/model.glb | 9189 | ✅ | idle, move, dead, wreck | — |
+| [Sd.Kfz. 251](<http://localhost:8080/pages/catalog.html#3d/oklopna-vozila/polugusenicari/sd-kfz-251>) | vehicle/armored-car/sdkfz-251/model.glb | 9767 | ✅ | idle, move, dead, wreck | — |
+| [Sd.Kfz. 234/3](<http://localhost:8080/pages/catalog.html#3d/oklopna-vozila/oklopna-kola/sd-kfz-234-3>) | vehicle/armored-car/sdkfz-234-3/model.glb | 11637 | ✅ | idle, move, dead, wreck | — |
+| [Sd.Kfz. 251 (Applepie)](<http://localhost:8080/pages/catalog.html#3d/oklopna-vozila/polugusenicari/sd-kfz-251-applepie>) | vehicle/armored-car/sdkfz-251-applepie/german-dunkelgrau.glb | 11947 | ✅ | idle, move, dead, wreck | — |
+| [Sd.Kfz. 234/4](<http://localhost:8080/pages/catalog.html#3d/oklopna-vozila/oklopna-kola/sd-kfz-234-4>) | vehicle/armored-car/sdkfz-234-4/model.glb | 12421 | ✅ | idle, move, dead, wreck | — |
+| [Einheitsdiesel](<http://localhost:8080/pages/catalog.html#3d/obicna-vozila/kamioni/einheitsdiesel>) | vehicle/truck/einheitsdiesel/model.glb | 14484 | ✅ | idle, move, dead, wreck | — |
+| [Krupp-Protze](<http://localhost:8080/pages/catalog.html#3d/obicna-vozila/kamioni/krupp-protze>) | vehicle/truck/krupp-protze/german-dunkelgrau.glb | 16175 | ✅ | idle, move, dead, wreck | — |
+| [BA-20](<http://localhost:8080/pages/catalog.html#3d/oklopna-vozila/oklopna-kola/ba-20>) | vehicle/armored-car/ba-20/model.glb | 16625 | ✅ | idle, move, dead, wreck | — |
+| [M3A1 Scout Car](<http://localhost:8080/pages/catalog.html#3d/oklopna-vozila/oklopna-kola/m3a1-scout-car>) | vehicle/armored-car/m3a1-scout-car/model.glb | 17769 | ✅ | idle, move, dead, wreck | — |
+| [Sd.Kfz. 232 (8-Rad)](<http://localhost:8080/pages/catalog.html#3d/oklopna-vozila/oklopna-kola/sd-kfz-232-8-rad>) | vehicle/armored-car/sdkfz-232-8rad/model.glb | 29154 | ✅ | idle, move, attack, dead, wreck | — |
+| [Steyr Raupenschlepper Ost (RSO)](<http://localhost:8080/pages/catalog.html#3d/obicna-vozila/kamioni/steyr-rso>) | vehicle/truck/steyr-rso/german-dunkelgrau.glb | 35688 | ✅ | idle, move, dead, wreck | — |
+| [Horch 108](<http://localhost:8080/pages/catalog.html#3d/obicna-vozila/automobili/horch-108>) | vehicle/car/horch-108/german-dunkelgrau.glb | 40316 | ✅ | idle, move, dead, wreck | — |
 
 ## Avioni
 

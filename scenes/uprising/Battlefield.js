@@ -3,7 +3,7 @@ import imageReady from '/core/io/imageReady.js'
 import { viewport } from '/core/io/canvas2d.js'
 import GroundLayer from './GroundLayer.js'
 
-export const landscapeFilter = 'sepia(12%) saturate(76%) brightness(92%)'
+export const landscapeFilter = 'saturate(125%) brightness(106%) contrast(104%)'
 
 /** The places of the 1941 uprising on Sava Kovačević's path, one for each round (owner's decision). */
 export const placeOrder = ['grahovo', 'vilusi', 'niksic']

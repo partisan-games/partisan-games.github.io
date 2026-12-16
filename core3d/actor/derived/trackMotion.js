@@ -1,4 +1,5 @@
 import { MathUtils, Vector3 } from 'three'
+import * as partNames from '/core3d/assets/partNames.js'
 
 /**
  * Scroll the pictures of a model's belts, the parts `track-left` and `track-right`, each by its own distance between two
@@ -6,8 +7,7 @@ import { MathUtils, Vector3 } from 'three'
  * lies from the middle, both in the belts' own units. Null when the model has no pictured belts.
  */
 export default function trackMotion(mesh, readPose, { linkPitch, halfGauge }) {
-  const names = ['track-left', 'track-right']
-  const belts = names.map(name => mesh.getObjectByName(name))
+  const belts = partNames.tracks.map(name => mesh.getObjectByName(name))
   if (belts.some(part => !part?.material.map)) return null
   const originals = belts.map(part => part.material)
   const materials = originals.map(original => {

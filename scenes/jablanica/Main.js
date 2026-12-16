@@ -36,6 +36,7 @@ import ScorchMarks from './ScorchMarks.js'
 import { texts } from '/scenes/texts.js'
 import { uiTexts } from '/ui/texts.js'
 import { gunSounds } from '/core/actor/gunSounds.js'
+import * as partNames from '/core3d/assets/partNames.js'
 
 const text = texts.jablanica
 
@@ -87,9 +88,9 @@ export default class CannonScene extends Scene3D {
     this.camera.fov = 64
     this.camera.near = .04
     this.camera.updateProjectionMatrix()
-    this.barrel = model.mesh.getObjectByName('Elevation')
+    this.barrel = model.mesh.getObjectByName(partNames.gun)
     this.barrel.rotation.x = body.pitch
-    this.muzzle = this.barrel.getObjectByName('Muzzle')
+    this.muzzle = this.barrel.getObjectByName(partNames.muzzle)
     this.shellRadius = this.muzzle.userData.boreRadius
     const sight = model.mesh.worldToLocal(this.barrel.getWorldPosition(new THREE.Vector3()))
     this.aimCamera.offset[0] = this.aimCamera.lookAt[0] = sight.x

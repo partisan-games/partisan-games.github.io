@@ -18,6 +18,7 @@ import { playerControls } from '../playerControls.js'
 
 import { yawOf, flightInPlace } from './helpers.js'
 import scales from '../scales.js'
+import { vehicleGroup } from '../vehicleGroups.js'
 
 /** Za Trst draws its road at 20 px a metre. */
 const pxPerMeter = scales.side
@@ -67,21 +68,22 @@ const bunker = kind => (stage, way) => {
   return put(stage, body, new BunkerSprite(body, { kind, ...views(stage) }))
 }
 
-const roadVehicleSubgroups = { 'zundapp-k600': 'Motocikli', 'bmw-r12': 'Motocikli', 'sdkfz-231': 'Oklopna vozila',
-  'pzkpf-612': 'Oklopna vozila', 'mercedes-830bl': 'Automobili', 'marder-ii': 'Tenkovi', elefant: 'Tenkovi' }
+const roadVehicleGroups = Object.fromEntries(Object.entries({ 'zundapp-k600': 'motorcycle', 'bmw-r12': 'motorcycle',
+  'sdkfz-231': 'armoredCar', 'pzkpf-612': 'armoredCar', 'mercedes-830bl': 'car', 'marder-ii': 'casemate', elefant: 'casemate' })
+  .map(([id, category]) => [id, vehicleGroup(category)]))
 
 export const vehicles = [
   ...Object.entries(roadVehicleModule.roadVehicleKinds).map(([id, kind]) => ({
-    id, name: kind.name, subgroup: roadVehicleSubgroups[id], pxPerMeter, way: -1, block: roadVehicleModule,
+    id, name: kind.name, catalogGroup: roadVehicleGroups[id], pxPerMeter, way: -1, block: roadVehicleModule,
     create: (stage, way) => {
       const body = new RoadVehicle({ ...placed(stage, kind.size, way), kind, wreckState: true })
       return put(stage, body, new RoadVehicleSprite(body, { id, ...views(stage) }))
     },
   })),
-  { id: 'somua-s35', name: 'Somua S35', subgroup: 'Tenkovi', pxPerMeter, way: -1, block: tankModule, create: somua },
-  { id: 'motociklista', name: 'Motociklista', subgroup: 'Motocikli', pxPerMeter, way: -1, block: gunCarrierModule, create: gunCarrier('motorcycle') },
-  { id: 'sdkfz-251', name: 'Sd.Kfz. 251', subgroup: 'Oklopna vozila', pxPerMeter, way: -1, block: gunCarrierModule, create: gunCarrier('halftrack') },
-  { id: 'sdkfz-222', name: 'Sd.Kfz. 222', subgroup: 'Oklopna vozila', pxPerMeter, way: -1, block: gunCarrierModule, create: gunCarrier('armoredCar') },
+  { id: 'somua-s35', name: 'Somua S35', catalogGroup: vehicleGroup('tank'), pxPerMeter, way: -1, block: tankModule, create: somua },
+  { id: 'motociklista', name: 'Motociklista', catalogGroup: vehicleGroup('motorcycle'), pxPerMeter, way: -1, block: gunCarrierModule, create: gunCarrier('motorcycle') },
+  { id: 'sdkfz-251', name: 'Sd.Kfz. 251', catalogGroup: vehicleGroup('halfTrack'), pxPerMeter, way: -1, block: gunCarrierModule, create: gunCarrier('halftrack') },
+  { id: 'sdkfz-222', name: 'Sd.Kfz. 222', catalogGroup: vehicleGroup('armoredCar'), pxPerMeter, way: -1, block: gunCarrierModule, create: gunCarrier('armoredCar') },
 ]
 
 export const artillery = [

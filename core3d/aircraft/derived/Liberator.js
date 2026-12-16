@@ -22,5 +22,5 @@ export const models = [body]
 const turrets = [{ ahead: .46, above: -.08 }, { ahead: .2, above: .2 }, { ahead: -.49, above: .03 }]
 
 /** How it looks, for a warplane made of a body and its model, and what it really was: a Consolidated B-24 Liberator. */
-export const description = { model: body, propellerNames: ['Propeller1', 'Propeller2', 'Propeller3', 'Propeller4'],
+export const description = { model: body,
   physical: modelStatistics['b-24'], performance: modelPerformance['b-24'], turrets }

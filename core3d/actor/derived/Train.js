@@ -4,6 +4,7 @@ import Sound from '/core/io/audio/SoundSource.js'
 import BarrelFlash from '/core3d/actor/BarrelFlash.js'
 import { vehicleTravel } from './vehicleTravel.js'
 import { gunSounds } from '/core/actor/gunSounds.js'
+import * as partNames from '/core3d/assets/partNames.js'
 
 /**
  * The rolling stock of a train, each its model in metres along z, from buffer to buffer; an `engine` pulls, turned to
@@ -116,7 +117,7 @@ export default class Train {
       if (motion) this.motions.push(motion)
       car.traverse(part => {
         if (!/^gun(-\d+)?$/.test(part.name)) return
-        const muzzle = part.children.find(child => child.name.startsWith('muzzle'))
+        const muzzle = part.children.find(child => child.name.startsWith(partNames.muzzle))
         if (muzzle) this.guns.push({ gun: part, muzzle })
       })
     }

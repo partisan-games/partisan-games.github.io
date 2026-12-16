@@ -5,7 +5,9 @@ import { LoadingManager, PropertyBinding, Texture } from 'three'
 import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js'
 import { createPageElements } from '../tests/unit/helpers/dom.js'
 import { ownStates } from '../catalog/attackControls.js'
+import * as partNames from '/core3d/assets/partNames.js'
 import vehicles from '/data/ww2Vehicles.json' with { type: 'json' }
+import vehicleCategories from '/data/vehicleCategories.json' with { type: 'json' }
 import aircraft from '/data/ww2Aircraft.json' with { type: 'json' }
 import tanks from '/data/theatre/tanks.json' with { type: 'json' }
 import armoredVehicles from '/data/theatre/armoredVehicles.json' with { type: 'json' }
@@ -17,10 +19,6 @@ const transportCategories = new Map([
 ])
 const lowpolyLimit = 3000
 const gameTriangleLimit = 50000
-const tracked = /Tank$/
-const casemate = /^(stug-|jagdpanzer-|su-|isu-|semovente-|zrinyi-)/
-const halfTracks = /^(sdkfz-25[0-3](?:-|$)|sdkfz-7-2$|opel-maultier$|steyr-rso$)/
-const tankettes = new Set(['tk3', 'l3'])
 const unpoweredAircraft = new Set(['dfs-230'])
 
 async function readGlb(file) {
@@ -82,19 +80,10 @@ async function fbxTriangleCount(file) {
   return sceneTriangleCount(new FBXLoader(manager).parse(data, ''))
 }
 
-function vehicleRole({ id, kind }) {
-  if (tracked.test(kind)) {
-    if (casemate.test(id)) return 'casemate'
-    return tankettes.has(id) ? 'tankette' : 'tank'
-  }
-  if (halfTracks.test(id)) return 'half-track'
-  if (kind === 'motorcycle') return 'motorcycle'
-  return 'wheeled'
-}
-
 const movement = {
   tank: ['tracks', 'turret', 'gun'], casemate: ['tracks', 'gun'], tankette: ['tracks', 'gun'],
-  'half-track': ['tracks', 'wheels', 'steering'], wheeled: ['wheels', 'steering'], motorcycle: ['wheels', 'steering'],
+  halfTrack: ['tracks', 'wheels', 'steering'], armoredCar: ['wheels', 'steering'], truck: ['wheels', 'steering'],
+  car: ['wheels', 'steering'], motorcycle: ['wheels', 'steering'], tracked: ['tracks'],
   // every aircraft needs its turning propeller; the plane a player flies and sees needs its control surfaces too (owner)
   aircraft: ['propeller'], glider: [], 'player-aircraft': ['propeller', 'ailerons', 'elevator', 'rudder'],
 }
@@ -116,25 +105,25 @@ function capabilities(layout, nodes, entry) {
       && layout.meshes?.[node.mesh]?.primitives.some(primitive =>
         layout.materials?.[primitive.material]?.pbrMetallicRoughness?.baseColorTexture)
   }
-  const wheels = nodes.filter(node => node.name?.startsWith('wheel-') && node.extras?.moves && node.extras.radius > 0
+  const wheels = nodes.filter(node => partNames.isWheel(node.name ?? '') && node.extras?.moves && node.extras.radius > 0
     && node.extras.axle?.length === 3 && node.extras.axle.every(Number.isFinite))
-  const steered = nodes.filter(node => node.name?.startsWith('steer-'))
+  const steered = nodes.filter(node => partNames.isSteer(node.name ?? ''))
     .flatMap(node => (node.children ?? []).map(index => layout.nodes[index]).filter(child => wheels.includes(child)))
   const bothSides = parts => ['-left', '-right'].every(side => parts.some(node => node.name.endsWith(side)))
   const steering = entry.role === 'motorcycle' ? steered.length > 0 : bothSides(steered)
-  const minimumWheels = entry.role === 'half-track' || entry.role === 'motorcycle' ? 2 : 4
+  const minimumWheels = entry.role === 'halfTrack' || entry.role === 'motorcycle' ? 2 : 4
   const enoughWheels = wheels.length >= minimumWheels && (entry.role === 'motorcycle' || bothSides(wheels))
-  const turret = named.get('turret'), gun = named.get('gun')
+  const turret = named.get(partNames.turret), gun = named.get(partNames.gun)
   const gunMoves = Boolean(gun?.extras?.moves) && isRanged(gun, 'elevation')
     && turret?.children?.some(index => layout.nodes[index] === gun)
   return {
-    tracks: Boolean(entry.tracksInCode) || ['track-left', 'track-right'].every(isBelt), turret: Boolean(turret?.extras?.moves), gun: Boolean(gunMoves),
+    tracks: Boolean(entry.tracksInCode) || partNames.tracks.every(isBelt), turret: Boolean(turret?.extras?.moves), gun: Boolean(gunMoves),
     wheels: enoughWheels, steering,
-    propeller: Boolean(entry.drawnPropeller) || Boolean(entry.propellerNames?.length && entry.propellerNames.every(name => named.has(name)))
+    propeller: Boolean(entry.drawnPropeller) || nodes.some(node => partNames.isPropeller(PropertyBinding.sanitizeNodeName(node.name ?? '')))
       || Boolean(entry.discPropellers?.engines.flat().every(name => named.has(name))),
-    ailerons: ['aileron-left', 'aileron-right'].every(name => isRanged(named.get(name), 'travel')),
-    elevator: isRanged(named.get('elevator'), 'travel'),
-    rudder: nodes.some(node => node.name?.startsWith('rudder') && isRanged(node, 'travel')),
+    ailerons: partNames.ailerons.every(name => isRanged(named.get(name), 'travel')),
+    elevator: isRanged(named.get(partNames.elevator), 'travel'),
+    rudder: nodes.some(node => partNames.isRudder(node.name ?? '') && isRanged(node, 'travel')),
   }
 }
 
@@ -175,10 +164,11 @@ async function registeredEntries() {
   const entries = []
   for (const [id, record] of Object.entries(vehicles)) {
     if (outOfWar(id, record.name)) continue
-    const role = vehicleRole({ id, kind: record.kind })
+    // a vehicle that runs on other gear than its category's says so: a half-tracked truck, a tracked tractor
+    const role = record.drive ?? record.category
     const { states } = new Character({ actions: {}, ...descriptionOf(id).body, wreckState: true })
     const requiredStates = ['idle', 'move', 'dead', 'wreck']
-    if (tracked.test(record.kind) || record.shell) requiredStates.push('attack')
+    if (vehicleCategories[record.category].tracked || record.shell) requiredStates.push('attack')
     for (const file of new Set([record.file, ...(record.looks ?? []).map(look => look.file).filter(Boolean)]))
       entries.push({ id, name: record.name, file, role, states, requiredStates })
   }
@@ -202,7 +192,7 @@ async function registeredEntries() {
     const story = aircraftStories.find(candidate => candidate.name.endsWith(name))
     entries.push({ id: story?.id.replace(/-3d$/, '') ?? name, name: story?.name ?? name, file: description.model.file,
       role: 'player-aircraft', states: aircraftStates, requiredStates: ['idle', 'move', 'land', 'dead', 'wreck', 'attack'],
-      propellerNames: description.propellerNames, discPropellers: description.discPropellers })
+      discPropellers: description.discPropellers })
   }
   return entries
 }

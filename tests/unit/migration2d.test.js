@@ -126,9 +126,9 @@ test('in neretva only the Germans use trenches and the Chetniks rise from behind
   scene.clear = () => {}
   t.after(() => scene.end())
   const images = () => new Set(scene.sveSvabe.map(({ cover }) => cover.image.src.split('/').at(-1)))
-  assert.deepEqual([...images()], ['rov-prazan.webp'])
+  assert.deepEqual([...images()], ['rov.webp'])
   scene.manTrenches(scene.chetniks)
-  assert.deepEqual([...images()], ['gomila-kamenja.webp'])
+  assert.deepEqual([...images()], ['kamenje.webp'])
 })
 
 test('neretva owns separate covers, keeps its shot window and replaces the whole formation together', async t => {
@@ -145,7 +145,7 @@ test('neretva owns separate covers, keeps its shot window and replaces the whole
     } }
   for (const { body, view, cover, fighter } of original) {
     loadAtlas(cover, 200, 300)
-    assert.ok(cover.image.src.endsWith('/neretva/rov-prazan.webp'))
+    assert.ok(cover.image.src.endsWith('/neretva-mirno/rov.webp'))
     assert.ok(scene.children.indexOf(cover) > scene.children.indexOf(view), 'cover is drawn in front of the figure')
     const { scale } = view.view
     assert.ok(Math.abs(view.opening.bottom - (cover.y + 14 * scale)) < 1e-9, 'the trench\'s lip')
@@ -177,7 +177,7 @@ test('neretva: the Germans hold the trenches first, the partisans cross the rive
   const factions = () => new Set(scene.sveSvabe.map(({ art }) => art === chetnikRiflemanViews.front ? 'cetnici' : 'nemci'))
   t.mock.method(scene.ui, 'showMessage')
   assert.deepEqual([...factions()], ['nemci'])
-  assert.ok(scene.background.image.src.endsWith('/neretva-1943-nemci.webp'))
+  assert.ok(scene.background.image.src.endsWith('/neretva-mirno/nemci.webp'))
   // a bomb that bursts along the line far from the player only wounds him
   const impact = { x: scene.width * .1, y: scene.height * .85 }
   scene.airAttack.onBomb(scene.airAttack.projection.toWorld(impact))
@@ -195,7 +195,7 @@ test('neretva: the Germans hold the trenches first, the partisans cross the rive
   assert.deepEqual([...factions()], [])
   scene.update(1)
   assert.deepEqual([...factions()], ['cetnici'])
-  assert.ok(scene.background.image.src.endsWith('/neretva-1943-cetnici.webp'))
+  assert.ok(scene.background.image.src.endsWith('/neretva-mirno/cetnici.webp'))
   assert.equal(scene.ui.showMessage.mock.calls[1].arguments[0], 'Chetniks are next')
   assert.ok(!scene.ui.outro, 'not won yet')
   scene.update(1)

@@ -13,7 +13,7 @@ test('Krupanj reuses its scenery between frames, rebuilds on resize and keeps gr
   canvas.id = 'canvas-2d'
   document.body.append(canvas)
   t.after(() => canvas.remove())
-  const { default: Scenery, clearOfActors, riverCourse } = await import('/scenes/krupanj/Scenery.js')
+  const { default: Scenery, clearOfActors, growthClearOfActors, riverCourse } = await import('/scenes/krupanj/Scenery.js')
   for (const [width, height, yardHeight] of [[1920, 1200, 900], [960, 480, 450]]) {
     const river = riverCourse(width, height, yardHeight)
     assert.ok(river.length > 2)
@@ -28,6 +28,9 @@ test('Krupanj reuses its scenery between frames, rebuilds on resize and keeps gr
   assert.equal(clearOfActors(180, 240, 30, actors), false, 'growth cannot hide a mine')
   assert.equal(clearOfActors(760, 80, 60, actors), false, 'growth cannot hide the bunker')
   assert.equal(clearOfActors(400, 300, 30, actors), true)
+  assert.equal(growthClearOfActors({ x: 120, y: 10, width: 40, height: 250 }, actors), false,
+    'an upright canopy cannot hide an actor even when its root is elsewhere')
+  assert.equal(growthClearOfActors({ x: 350, y: 10, width: 40, height: 250 }, actors), true)
   const scenery = new Scenery({ yard: { width: 960, height: 450 }, actors })
   for (const { image } of scenery.children) {
     Object.defineProperty(image, 'naturalWidth', { value: 128 })
@@ -35,6 +38,7 @@ test('Krupanj reuses its scenery between frames, rebuilds on resize and keeps gr
     image.width = image.height = 128
   }
   scenery.render()
+  assert.ok(scenery.growth.every(placement => growthClearOfActors(placement, actors)))
   const original = scenery.cache
   const before = imagesDrawn
   for (let frame = 0; frame < 30; frame++) {

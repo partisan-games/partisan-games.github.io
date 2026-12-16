@@ -2,13 +2,14 @@ import { Vector3 } from 'three'
 import trackMotion from './trackMotion.js'
 import wheelMotion from './wheelMotion.js'
 import rodMotion from './rodMotion.js'
+import * as partNames from '/core3d/assets/partNames.js'
 
 /**
  * The belts of a pool model that has them pictured, scrolling as `body` drives: the model gives the length of a link
  * (`linkPitch` in the belt's extras), and the belt's own place gives the gauge.
  */
 function poolTracks(mesh, readPose) {
-  const belt = mesh.getObjectByName('track-left')
+  const belt = mesh.getObjectByName(partNames.tracks[0])
   if (!belt?.userData.linkPitch) return null
   belt.geometry.computeBoundingBox()
   const halfGauge = Math.abs(belt.geometry.boundingBox.getCenter(new Vector3()).x)

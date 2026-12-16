@@ -1,4 +1,5 @@
 import { DynamicDrawUsage, InstancedMesh, Matrix4 } from 'three'
+import * as partNames from '/core3d/assets/partNames.js'
 
 /** Draw repeated tracked wheels together while their original pivots keep independent motion and attachments. */
 export default function instanceTankWheels(root) {
@@ -8,7 +9,7 @@ export default function instanceTankWheels(root) {
       Array.isArray(part.material) || !part.visible) return
     let pivot = part
     while (pivot !== root && !pivot.userData.trackSide) pivot = pivot.parent
-    if (pivot === root || !pivot.name.startsWith('wheel-')) return
+    if (pivot === root || !partNames.isWheel(pivot.name)) return
     const key = part.geometry.uuid + '/' + part.material.uuid
     if (!groups.has(key)) groups.set(key, [])
     groups.get(key).push(part)

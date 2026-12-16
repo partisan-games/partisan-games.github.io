@@ -54,7 +54,7 @@ test('a picture is drawn with its own ground strip on the scene ground line', as
   Object.assign(canvas2d, { width: 800, height: 600 })
   viewport.required = null
   const canvas = { getContext: () => ({ drawImage: (...args) => calls.push(args) }) }
-  const background = new BattleBackground(canvas, battlefields.sremFront1945, { groundY: 480 })
+  const background = new BattleBackground(canvas, { ...battlefields.sremFront1945, preserveAspect: false }, { groundY: 480 })
   const { width, height, ground } = battlefields.sremFront1945
   background.drawOnGround('picture', width, height)
   assert.deepEqual(calls.map(call => call.slice(1)), [
@@ -140,7 +140,7 @@ test('optional props are awaited and composed afresh without changing the source
     clearRect: () => calls.push('clear'), drawImage: image => calls.push(image),
   }))
   const props = [{ id: 'partisan-fallen-prone', x: 700, y: 780 }]
-  const background = new BattleBackground({ width: 800, height: 600, getContext: () => ({}) }, { ...battlefields.grahovo, props })
+  const background = new BattleBackground({ width: 800, height: 600, getContext: () => ({}) }, { ...battlefields.grahovo, paintedSmoke: false, props })
   const { default: Scene } = await import('/core/Scene2D.js')
   let ready = false
   const waiting = Scene.prototype.imagesLoaded.call({ children: [], background }).then(() => {
@@ -164,4 +164,47 @@ test('optional props are awaited and composed afresh without changing the source
   assert.equal(background.picture(2), picture)
   assert.deepEqual(calls, ['clear', images[0], images[1], 'clear', images[0], images[1]])
   assert.equal(background.image, images[0])
+})
+
+test('portrait scenery preserves its proportions and maps effects onto the same cropped ground', async t => {
+  const { canvas2d, viewport } = await import('/core/io/canvas2d.js')
+  const original = { width: canvas2d.width, height: canvas2d.height }
+  t.after(() => Object.assign(canvas2d, original))
+  Object.assign(canvas2d, { width: 390, height: 844 })
+  viewport.required = null
+  const draws = []
+  const background = new BattleBackground({ getContext: () => ({ drawImage: (...args) => draws.push(args) }) },
+    { ...battlefields.grahovo, props: [], paintedSmoke: false }, { groundY: 600 })
+  background.drawOnGround('picture', 1536, 1024)
+  const [, , , sourceWidth, sourceHeight, left, , width, height] = draws[0]
+  assert.ok(left < 0, 'portrait crops the sides rather than making tall narrow houses')
+  assert.ok(Math.abs(width / sourceWidth - height / sourceHeight) < 1e-9)
+  assert.equal(background.toCanvas(384, 512 * battlefields.grahovo.ground).x, 195)
+  assert.equal(background.toCanvas(384, 512 * battlefields.grahovo.ground).y, 600)
+  Object.assign(canvas2d, { width: 844, height: 390 })
+  background.sceneGroundY = 200
+  draws.length = 0
+  background.drawOnGround('picture', 1536, 1024)
+  const wide = draws[0]
+  assert.ok(wide[2] > 0, 'a wide low viewport crops the top instead of flattening the mountains')
+  assert.ok(Math.abs(wide[7] / wide[3] - wide[8] / wide[4]) < 1e-9)
+  assert.ok(background.toCanvas(384, 0).y < 0, 'effects share the vertical crop')
+})
+
+test('painted smoke keeps its frame at a fixed scene time and follows signed wind without drawing circles', () => {
+  const draws = []
+  const background = new BattleBackground({ getContext: () => ({ drawImage: (...args) => draws.push(args) }) },
+    { ...battlefields.grahovo, props: [] })
+  background.crtez = { drawImage: (...args) => draws.push(args) }
+  Object.defineProperties(background.smokeImage, { complete: { value: true }, naturalWidth: { value: 1024 } })
+  const profile = battlefields.grahovo.stuboviDima[0]
+  background.gustiDim(2, profile, 12)
+  const right = draws.splice(0)
+  background.gustiDim(2, profile, 12)
+  assert.deepEqual(draws, right, 'scene pause freezes frame, position and size')
+  draws.length = 0
+  background.gustiDim(2, profile, -12)
+  assert.equal(draws.length, right.length)
+  assert.ok(right.some((args, i) => args[5] > draws[i][5]))
+  assert.ok(draws.every(args => args[0] === background.smokeImage && args[1] % 128 === 0 && args[3] === 128))
 })

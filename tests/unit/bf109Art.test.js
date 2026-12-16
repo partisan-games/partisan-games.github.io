@@ -38,7 +38,7 @@ test('the replacement Bf 109 embeds its textures, points forward and rotates its
   const box = new THREE.Box3().setFromObject(mesh)
   // the airframe's points span 9.468 m; 9.92 was the span a stale bound in the file's header claimed, which a loader trusts
   assert.ok(Math.abs(box.getSize(new THREE.Vector3()).x - 9.468) < .001)
-  const propeller = mesh.getObjectByName('Propeller')
+  const propeller = mesh.getObjectByName('propeller-1')
   const shaft = propeller.getWorldPosition(new THREE.Vector3())
   assert.ok(shaft.z < box.min.z + 1, 'shaft is at the nose facing -Z')
   const clock = new GameClock()
@@ -187,10 +187,10 @@ test('a propeller whose origin is on its shaft, ahead of its blades, turns about
     0, 0, -.2, .05, .6, -.2, -.05, .6, -.2, 0, 0, -.2, .5, -.3, -.2, .55, -.25, -.2, 0, 0, -.2, -.5, -.3, -.2, -.55, -.25, -.2,
   ], 3))
   const propeller = new THREE.Mesh(blades)
-  propeller.name = 'Propeller'
+  propeller.name = 'propeller-1'
   propeller.position.set(0, 1, 2)
   const mesh = new THREE.Group().add(propeller)
   const body = { size: { length: 4, height: 1, width: 4 }, speed: 100, state: 'idle', health: { current: 1, maximum: 1 } }
-  const model = new WarplaneModel(body, { mesh, propellerNames: ['Propeller'], impactAt: () => null })
-  assert.equal(model.propellers[0].name, 'Propeller')
+  const model = new WarplaneModel(body, { mesh, impactAt: () => null })
+  assert.equal(model.propellers[0].name, 'propeller-1')
 })

@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises'
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { createPageElements } from './helpers/dom.js'
+import * as partNames from '/core3d/assets/partNames.js'
 
 /** How far, in degrees, a propeller's shaft (the axis along which its blades spread least) is from level. */
 function shaftTilt(propeller) {
@@ -122,7 +123,8 @@ test('every pool plane in the catalogue flies there, holding its fire, its prope
     assert.ok(body.states.includes('attack'), id)
     assert.equal(body.state, 'idle', `${id} flies on at rest, holding its fire until told`)
     const mesh = loadedModel(description.model), box = new THREE.Box3().setFromObject(mesh, true)
-    for (const name of description.propellerNames) {
+    const propellerNames = partNames.propellerNamesOf(mesh)
+    for (const name of propellerNames) {
       const propeller = new THREE.Box3().setFromObject(mesh.getObjectByName(name), true)
       // in the front third: the outer engines of a four-engined bomber, as the Halifax's, sit 27 % of its length back
       assert.ok(propeller.max.z < box.min.z + (box.max.z - box.min.z) / 3, `${id}: ${name} on the nose`)
@@ -130,7 +132,7 @@ test('every pool plane in the catalogue flies there, holding its fire, its prope
       const tilt = levelled.has(id) ? shaftTilt(mesh.getObjectByName(name)) : 0
       assert.ok(tilt < 3, `${id}: ${name} turns about a level shaft, not one tilted ${tilt.toFixed(1)}° as a plane on the ground`)
       // the blades turn, not some small part behind them that a model's node took for its propeller
-      const ahead = standingAhead(mesh, propeller, description.propellerNames)
+      const ahead = standingAhead(mesh, propeller, propellerNames)
       assert.ok(ahead < .2, `${id}: a still part stands ${ahead.toFixed(2)} of ${name}'s size ahead of it, as blades left unturned`)
       mesh.getObjectByName(name).traverse(part => {
         if (!/^Spinner/.test(part.name) || !part.isMesh) return

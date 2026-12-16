@@ -9,6 +9,7 @@ import optimizeGeometry from '/core3d/assets/optimizeGeometry.js'
 import { fitCrewPose } from './crewPose.js'
 import { playOnce, restOnGround } from '/core3d/actor/characters/fall.js'
 import { durability } from '/core/gameplay/durability.js'
+import * as partNames from '/core3d/assets/partNames.js'
 
 /**
  * The two who serve the gun, each in a look of the look book (owner): the gunner at the trail Koča in his brown wool,
@@ -49,7 +50,7 @@ function loadRound(member, elevation, dt) {
   round.visible = insert < 1
   if (withdraw === 1) return
 
-  // The rear face of the breech casting is at z=.47 in the GLB's Elevation node.
+  // The rear face of the breech casting is at z=.47 in the GLB's `gun` node.
   // Track that moving face in the loader's coordinates, including when the player changes pitch.
   const atBreech = z => mesh.worldToLocal(elevation.localToWorld(new THREE.Vector3(0, 0, z)))
   const opening = atBreech(.47)
@@ -69,7 +70,7 @@ function loadRound(member, elevation, dt) {
 }
 
 export default class Crew {
-  constructor(carriage, { elevation = carriage.getObjectByName('Elevation'), positions = stations, fallModel = regular } = {}) {
+  constructor(carriage, { elevation = carriage.getObjectByName(partNames.gun), positions = stations, fallModel = regular } = {}) {
     this.elevation = elevation
     this.deathClip = loadedModel(fallModel).userData.animations.find(clip => clip.name === fallModel.animDict.dead)
     this.members = positions.map(({ x, z, yaw, loader, look }) => {

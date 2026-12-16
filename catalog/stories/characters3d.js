@@ -55,6 +55,7 @@ import modelStatistics from '/data/modelStatistics.json' with { type: 'json' }
 import { marshalLowpolyModule } from '/core3d/actor/derived/ww2/Tito.js'
 import * as pekoModule from '/core3d/actor/derived/ww2/Peko.js'
 import * as hotchkissModule from '/core3d/actor/derived/Hotchkiss.js'
+import { vehicleGroup } from '../vehicleGroups.js'
 
 const { mountMetalPipe, pipeSwingModel, smoothPipeSwing } = workerPipeModule
 /** The looks of `character` of the look book as the catalogue lists them, each by its id, which `figureOf` takes. */
@@ -776,7 +777,7 @@ export const ww2 = ww2Stories.map(withGunTuning).map(withBareHands)
 function tankStory(id, name, module, { physical } = {}) {
   const story = characterStory(id, name, module)
   return {
-    ...story, catalogGroup: ['Vozila'], subgroup: 'Tenkovi',
+    ...story, catalogGroup: vehicleGroup('tank'),
     ...module.looks && { looks: module.looks },
     async create(stage, _way, look) {
       const description = look?.model ? { ...module.description, model: look.model } : module.description

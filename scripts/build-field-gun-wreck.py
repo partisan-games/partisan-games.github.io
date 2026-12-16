@@ -42,7 +42,7 @@ def islands(mesh):
 
 
 def classify(obj, faces, points):
-    if obj.parent.name == "Elevation":
+    if obj.parent.name == "gun":
         return "barrel"
     if obj.name == "Mesh_10" and len(faces) == 12:
         return "plate"

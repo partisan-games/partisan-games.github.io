@@ -6,6 +6,7 @@ import { restingPose } from './restingPose.js'
 import ProjectilesModel from '../ProjectilesModel.js'
 import { createPropeller } from '/core3d/geometry/propeller.js'
 import { gunSounds } from '/core/actor/gunSounds.js'
+import * as partNames from '/core3d/assets/partNames.js'
 
 /**
  * An enemy fighter from a plane module's `description`, once its models are loaded: a body as big as its model, square
@@ -14,17 +15,17 @@ import { gunSounds } from '/core/actor/gunSounds.js'
  * takes it. A model whose propeller is grown into it has one drawn on its nose, `drawnPropeller`: its blades, how far
  * across they reach and where its middle is in the model, `at`.
  */
-export default function makeInterceptor({ model, propeller, propellerNames, drawnPropeller, noseWheel, guns, bombs, physical }, options = {},
+export default function makeInterceptor({ model, propeller, drawnPropeller, noseWheel, guns, bombs, physical }, options = {},
   { impactAt } = {}) {
   const mesh = loadedModel(model)
   const size = modelSize(mesh)
   const span = Math.max(size.length, size.width)
-  const body = new Interceptor({ size: { ...size, length: span, width: span }, guns, bombs, ...restingPose(mesh, propellerNames, { noseWheel }),
+  const body = new Interceptor({ size: { ...size, length: span, width: span }, guns, bombs, ...restingPose(mesh, partNames.propellerNamesOf(mesh), { noseWheel }),
     ...options })
   body.physical = physical
   return {
     body,
-    model: new WarplaneModel(body, { mesh, propellerNames, impactAt, ...propellerOf(body, { propeller, drawnPropeller }) }),
+    model: new WarplaneModel(body, { mesh, impactAt, ...propellerOf(body, { propeller, drawnPropeller }) }),
     guns: new ProjectilesModel(body, { shotSound: gunSounds.aircraftGun.shot }),
   }
 }

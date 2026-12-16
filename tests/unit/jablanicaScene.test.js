@@ -106,7 +106,7 @@ test('Battle for Jablanica initializes its actual model and puts the camera clos
   play(game, .4)
   game.input.keyboard.pressed.Space = false
 
-  // Read the front ring from the visible tube independently of the Muzzle marker.
+  // Read the front ring from the visible tube independently of the `muzzle` marker.
   const tube = game.barrel.getObjectByName('Barrel')
   const coords = tube.geometry.attributes.position
   tube.geometry.computeBoundingBox()

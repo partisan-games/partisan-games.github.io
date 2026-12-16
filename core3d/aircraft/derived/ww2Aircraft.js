@@ -16,14 +16,14 @@ export const spitfireVc = (cannon, { ahead, up }) => ({ bombs: 2, guns: [pair('h
 
 /**
  * A plane as a game loads it, measured in three.js: `size` is the height of the whole model that makes its wingspan the
- * real one, `noseDeg` turns its nose to -z, as the game flies it, `propellerNames` are its parts that turn as one, and
+ * real one, `noseDeg` turns its nose to -z, as the game flies it, and
  * `noseWheel` says it stands on a nose wheel, not a tail wheel.
  * Its `guns` and `bombs` are those of the variant its `physical` record names ([armament](../../../docs/ARHITEKTURA.md)),
  * each muzzle where the model has the barrel, or where the gun was on the real plane, in the model's metres.
  */
-function plane({ name, file, size, noseDeg = 0, propellerNames = [], noseWheel = false, physical, drawnPropeller, guns = [], bombs = 0 }) {
+function plane({ name, file, size, noseDeg = 0, noseWheel = false, physical, drawnPropeller, guns = [], bombs = 0 }) {
   const body = { file, size, angle: noseDeg * Math.PI / 180 }
-  return { name, models: [body], description: { model: body, propellerNames, noseWheel, guns, bombs,
+  return { name, models: [body], description: { model: body, noseWheel, guns, bombs,
     ...physical && { physical: modelStatistics[physical] }, ...drawnPropeller && { drawnPropeller } } }
 }
 

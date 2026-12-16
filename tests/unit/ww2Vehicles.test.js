@@ -311,3 +311,24 @@ test('the Sd.Kfz. 251/1 A has no slab or sliver left by the cut of its tracks: b
   assert.ok(Math.abs(left.min.z - right.min.z) < .05 && Math.abs(left.max.z - right.max.z) < .05,
     `left ${left.min.z.toFixed(2)}..${left.max.z.toFixed(2)}, right ${right.min.z.toFixed(2)}..${right.max.z.toFixed(2)}`)
 })
+
+test('every vehicle is of one category of the list, and its statistics group it under the same', async() => {
+  const { default: pool } = await import('/data/ww2Vehicles.json', { with: { type: 'json' } })
+  const { default: categories } = await import('/data/vehicleCategories.json', { with: { type: 'json' } })
+  const { default: statistics } = await import('/data/modelStatistics.json', { with: { type: 'json' } })
+  for (const [id, { category }] of Object.entries(pool)) {
+    assert.ok(Object.hasOwn(categories, category), `${id} is of no category of the list`)
+    if (statistics[id]) assert.equal(statistics[id].group, category, `${id}: the statistics group it apart from its category`)
+  }
+  for (const file of ['tanks', 'armoredVehicles']) {
+    const { default: { records } } = await import(`/data/theatre/${file}.json`, { with: { type: 'json' } })
+    for (const { name, category, statistics: own = [] } of records) {
+      assert.ok(Object.hasOwn(categories, category), `${name} in the encyclopedia is of no category of the list`)
+      for (const id of [own].flat())
+        if (statistics[id]) assert.equal(statistics[id].group, category, `${name}: the encyclopedia and its statistics part`)
+    }
+  }
+  const other = new Set(['aircraft', 'ship', 'gun', 'train', undefined])
+  for (const [id, { group }] of Object.entries(statistics))
+    assert.ok(other.has(group) || Object.hasOwn(categories, group), `${id} is grouped under ${group}, no category of the list`)
+})

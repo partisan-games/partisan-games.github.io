@@ -49,6 +49,13 @@ const picture = (stage, src, { scale = 1, onGround = true } = {}) => {
 }
 
 const pictures = [
+  { id: 'hrast-krupanj', name: 'Hrast (bočno)', group: 'Teren', src: 'background/krupanj-mirno/hrast.webp', view: { scale: .4 } },
+  { id: 'grab-krupanj', name: 'Grab (bočno)', group: 'Teren', src: 'background/krupanj-mirno/grab.webp', view: { scale: .4 } },
+  { id: 'zbun-krupanj', name: 'Žbun (bočno)', group: 'Teren', src: 'background/krupanj-mirno/zbun-bocno.webp' },
+  { id: 'trava-krupanj', name: 'Mokra trava', group: 'Teren', src: 'background/krupanj-mirno/trava.webp', view: { onGround: false } },
+  { id: 'zemlja-krupanj', name: 'Mokra zemlja', group: 'Teren', src: 'background/krupanj-mirno/zemlja.webp', view: { onGround: false } },
+  { id: 'rov-neretva-sneg', name: 'Rov (sneg)', group: 'Zakloni', src: 'background/neretva-mirno/rov.webp' },
+  { id: 'kamenje-neretva-sneg', name: 'Gomila kamenja (sneg)', group: 'Zakloni', src: 'background/neretva-mirno/kamenje.webp' },
   { id: 'crkva-do-trsta', name: 'Crkva', group: 'Građevine', src: 'game-ready/scenery/crkva-do-trsta.webp' },
   { id: 'kamena-kuca-do-trsta', name: 'Kamena kuća', group: 'Građevine',
     src: 'game-ready/scenery/do-trsta/kuca-04.webp' },
@@ -74,6 +81,41 @@ const pictures = [
 
 export const scenery = [
   ...props,
+  ...[
+    ['grahovo-pozadina', 'Grahovo', 'grahovo-1941-war-sparse-static.webp', 'ustanak-mirno/grahovo.webp'],
+    ['vilusi-pozadina', 'Vilusi', 'vilusi-1941-static.webp', 'ustanak-mirno/vilusi.webp'],
+    ['niksic-pozadina', 'Nikšić', 'niksic-1941-static.webp', 'ustanak-mirno/niksic.webp'],
+    ['srem-jesen-pozadina', 'Srem (jesen 1944)', 'sremski-front-1944-static.webp', 'srem-mirno/jesen-1944.webp'],
+    ['srem-prolece-pozadina', 'Srem (proleće 1945)', 'sremski-front-1945-static.webp', 'srem-mirno/prolece-1945.webp'],
+    ['batina-pozadina', 'Batina', 'batina-1944/base.webp', 'srem-mirno/batina.webp'],
+    ['neretva-nemci-pozadina', 'Neretva (Nemci)', 'neretva-1943-nemci.webp', 'neretva-mirno/nemci.webp'],
+    ['neretva-cetnici-pozadina', 'Neretva (četnici)', 'neretva-1943-cetnici.webp', 'neretva-mirno/cetnici.webp'],
+  ].map(([id, name, original, revised]) => ({
+    id, name, block: pictureModule, catalogGroup: ['Scenografija', 'Pozadine'],
+    looks: [
+      { id: 'mirnija', name: 'Mirnija', value: `background/${revised}` },
+      { id: 'original', name: 'Original', value: `background/${original}` },
+    ],
+    create: (stage, _way, src = `background/${revised}`) => picture(stage, src, { scale: .3, onGround: false }),
+  })),
+  {
+    id: 'presek-zemlje-ustanak', name: 'Presek zemlje', block: pictureModule,
+    catalogGroup: ['Scenografija', 'Teren'],
+    looks: [
+      { id: 'povrsina', name: 'Površina', value: 'background/ustanak-mirno/tlo.webp' },
+      { id: 'krater', name: 'Zid kratera', value: 'background/ustanak-mirno/zid.webp' },
+      { id: 'nagorelo', name: 'Nagorela ivica', value: 'background/ustanak-mirno/ivica.webp' },
+    ],
+    create: (stage, _way, src = 'background/ustanak-mirno/tlo.webp') => picture(stage, src, { onGround: false }),
+  },
+  {
+    id: 'dim-pramenovi', name: 'Dim (pramenovi)', block: spriteModule,
+    catalogGroup: ['Scenografija', 'Efekti'],
+    create: stage => put(stage, new Sprite('game-ready/efekti/dim-pramenovi/sprites.webp', {
+      x: stage.width / 2, y: stage.groundY - 64, width: 128, height: 128,
+      names: ['idle'], frameCount: 8, defaultAnimation: 'idle', animationTime: 1.6,
+    })),
+  },
   {
     id: 'olupina-poljskog-topa', name: 'Olupina poljskog topa', block: sceneryModule,
     catalogGroup: ['Scenografija', 'Olupine'],

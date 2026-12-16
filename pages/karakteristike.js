@@ -1,6 +1,7 @@
 import weaponStatistics from '/data/weaponStatistics.json' with { type: 'json' }
 import modelStatistics from '/data/modelStatistics.json' with { type: 'json' }
 import thumbnails from '/assets/images/thumbnails/thumbnails.json' with { type: 'json' }
+import vehicleCategories from '/data/vehicleCategories.json' with { type: 'json' }
 
 export const escape = value => String(value).replace(/[&<>"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[char])
 
@@ -122,8 +123,15 @@ export const weaponPerformanceColumns = [
   ['Domet m', ({ range }) => escape(range ? span(range) : '—')],
 ]
 
-/** The id and title of the section of each group of machines. */
-const machineSections = { truck: ['kamioni', 'Kamioni'], car: ['automobili', 'Automobili'], motorcycle: ['motocikli', 'Motocikli'],
+/** The id and title of the section of vehicle category `id`, its title in the address as the catalogue writes it. */
+export const categorySection = id => {
+  const { title } = vehicleCategories[id]
+  return [title.toLocaleLowerCase('sr-Latn').normalize('NFD').replace(/\p{Diacritic}/gu, '').replaceAll('đ', 'dj')
+    .replace(/[^a-z0-9]+/g, '-'), title]
+}
+
+/** The id and title of the section of each group of machines: a vehicle's that of its category. */
+const machineSections = { ...Object.fromEntries(Object.keys(vehicleCategories).map(id => [id, categorySection(id)])),
   gun: ['topovi', 'Topovi'] }
 
 const collator = new Intl.Collator('sr-Latn', { numeric: true })
@@ -141,11 +149,18 @@ export const renderTable = (columns, records) => `<table>
   <tbody>${records.map(record => `<tr>${columns.map(([, cell]) => `<td>${cell(record)}</td>`).join('')}</tr>`).join('')}</tbody>
 </table>`
 
-/** The characteristics of the machines of `group`: truck, car, motorcycle or gun. */
-export const machineSection = group => {
+/**
+ * The characteristics of the machines of `group`: truck, car, motorcycle or gun; with them the vehicles of the front of
+ * that category, `front`, each told on the row of its statistics or, without them, on its own.
+ */
+export const machineSection = (group, front = []) => {
   const columns = machineColumns[group]
-  const records = Object.values(modelStatistics)
-    .filter(record => record.group === group && filled(columns, record))
-    .map(record => ({ ...record, whereWhen: record.whereWhen ?? record.description }))
-  return [...machineSections[group], renderTable(standardColumns(columns), ordered(records))]
+  const told = front.filter(({ category, outOfWar }) => category === group && !outOfWar)
+  const story = new Map(told.flatMap(record => [record.statistics ?? []].flat().map(id => [id, record])))
+  const records = Object.entries(modelStatistics)
+    .filter(([, record]) => record.group === group && filled(columns, record))
+    .map(([id, record]) => ({ ...record, whereWhen: story.get(id)?.whereWhen ?? record.whereWhen ?? record.description }))
+  const tabled = new Set(records.map(({ name }) => name))
+  const alone = told.filter(record => ![record.statistics ?? []].flat().some(id => tabled.has(modelStatistics[id]?.name)))
+  return [...machineSections[group], renderTable(standardColumns(columns), ordered([...records, ...alone]))]
 }

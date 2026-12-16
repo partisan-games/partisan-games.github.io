@@ -1,6 +1,6 @@
 # Dokumentacija
 
-Zajednička osnova za razvoj 2D i 3D igara, sa istorijski zasnovanim sadržajem. Pokretanje projekta opisuje [README](../README.md), a podelu uloga agenata [pravila projekta](../AGENTS.md): Codex radi art i stavlja ga u katalog, a Claude programsku logiku i povezivanje sa igrom.
+Zajednička osnova za razvoj 2D i 3D igara, sa istorijski zasnovanim sadržajem. Pokretanje projekta opisuje [README](../README.md), a uloge agenata i ovlašćenja za art i kodiranje [pravila projekta](../AGENTS.md).
 
 ## Gde pripada znanje
 

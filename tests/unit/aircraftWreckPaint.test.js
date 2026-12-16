@@ -92,3 +92,23 @@ test('a plane wears its drawn wreck only while it lies a cold wreck, and its pai
   assert.equal(wings.material, paint, 'its end, as Reset ends it, gives its paint back')
   assert.equal(plane.children[0].material, paint, 'the loaded model keeps its own')
 })
+
+test('a plane shot down, falling or lying a cold wreck, has no pilot in its cockpit, and Reset seats the pilot again', () => {
+  createPageElements()
+  const body = new Warplane({ clock: new GameClock(), size: { length: 8, height: 1.5, width: 10 }, y: 30 })
+  const { plane } = planeOf()
+  const seated = new THREE.Group().add(new THREE.Mesh(new THREE.BoxGeometry(.4, .8, .4)))
+  seated.name = 'pilot'
+  plane.add(seated)
+  const model = new WarplaneModel(body, { mesh: plane })
+  const pilot = model.mesh.getObjectByName('pilot')
+  model.update(1 / 30, 0)
+  assert.equal(pilot.visible, true, 'in flight the pilot sits in the cockpit')
+  for (const state of ['dead', 'wreck']) {
+    body.setState(state)
+    model.update(1 / 30, 0)
+    assert.equal(pilot.visible, false, state)
+  }
+  model.end()
+  assert.equal(seated.visible, true, 'the loaded model keeps its pilot')
+})

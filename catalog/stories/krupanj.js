@@ -8,7 +8,7 @@ import { playerControls } from '../playerControls.js'
 import { inputLayouts } from '/core/io/inputLayouts.js'
 import GrenadierKeys from '/core/gameplay/controllers/GrenadierKeys.js'
 
-/** Bunker is seen from above at 40 px a metre. */
+/** Side-view figures move across the depth of the clearing at 40 px a metre. */
 const pxPerMeter = scales.top
 const views = stage => {
   fromAbove(stage)

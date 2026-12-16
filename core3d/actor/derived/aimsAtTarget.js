@@ -1,5 +1,6 @@
 import { Vector3 } from 'three'
 import turretAim from './turretAim.js'
+import * as partNames from '/core3d/assets/partNames.js'
 
 const point = new Vector3()
 
@@ -9,7 +10,7 @@ const point = new Vector3()
  * stays as it is. Null when the model has no such parts.
  */
 export default function aimsAtTarget(mesh, shooter) {
-  const turret = mesh.getObjectByName('turret'), gun = turret?.getObjectByName('gun')
+  const turret = mesh.getObjectByName(partNames.turret), gun = turret?.getObjectByName(partNames.gun)
   if (!gun) return null
   const aim = turretAim(turret, gun)
   return {

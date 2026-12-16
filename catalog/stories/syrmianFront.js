@@ -8,6 +8,7 @@ import scales from '../scales.js'
 import { playerControls } from '../playerControls.js'
 import TankKeys from '/core/gameplay/controllers/TankKeys.js'
 import { leftPlayerKeys } from '/core/io/keys.js'
+import { vehicleGroup } from '../vehicleGroups.js'
 
 const catalogStatistics = { hotchkiss: 'hotchkiss-h35', 't34-85-brigade': 't-34-85', 'panzer-iv': 'panzer-iv' }
 
@@ -29,12 +30,13 @@ const tank = (stage, way, { id, kind, art, barrel, facing = 1, rearAim = true })
 const pxPerMeter = scales.side
 
 export const vehicles = [
-  { id: t34Brigade.id, name: t34Brigade.name, pxPerMeter, way: 1, block: tankModule, subgroup: 'Tenkovi',
+  { id: t34Brigade.id, name: t34Brigade.name, pxPerMeter, way: 1, block: tankModule, catalogGroup: vehicleGroup('tank'),
     create: (stage, way) => tank(stage, way, t34Brigade) },
-  { id: panzerIV.id, name: panzerIV.name, pxPerMeter, way: -1, block: tankModule, subgroup: 'Tenkovi',
+  { id: panzerIV.id, name: panzerIV.name, pxPerMeter, way: -1, block: tankModule, catalogGroup: vehicleGroup('tank'),
     create: (stage, way) => tank(stage, way, panzerIV) },
-  { id: 'partizanski-tenk', name: 'Partizanski tenk', pxPerMeter, way: 1, block: tankModule, subgroup: 'Tenkovi',
+  { id: 'partizanski-tenk', name: 'Partizanski tenk', pxPerMeter, way: 1, block: tankModule, catalogGroup: vehicleGroup('tank'),
     create: (stage, way) => tank(stage, way, partisanTank) },
-  ...[m15, stug, hotchkiss].map(look => ({ id: look.id, name: look.name, pxPerMeter, way: -1, block: tankModule, subgroup: 'Tenkovi',
+  ...[m15, stug, hotchkiss].map(look => ({ id: look.id, name: look.name, pxPerMeter, way: -1, block: tankModule,
+    catalogGroup: vehicleGroup(look === stug ? 'casemate' : 'tank'),
     create: (stage, way) => tank(stage, way, look) })),
 ]

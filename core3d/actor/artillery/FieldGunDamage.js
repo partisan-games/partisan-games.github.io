@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import * as partNames from '/core3d/assets/partNames.js'
 
 const point = (x, y, z) => new THREE.Vector3(x, y, z)
 const pivots = {
@@ -45,7 +46,7 @@ export default class FieldGunDamage {
     gun.traverse(part => {
       if (part.isMesh) this.originals.push({ mesh: part, visible: part.visible })
     })
-    this.elevation = gun.getObjectByName('Elevation')
+    this.elevation = gun.getObjectByName(partNames.gun)
     this.mesh = new THREE.Group()
     this.mesh.name = 'FieldGunDamage'
     this.mesh.visible = false

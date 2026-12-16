@@ -11,6 +11,7 @@ import { ALL_EXTENSIONS } from '@gltf-transform/extensions'
 import { compactPrimitive, draco, listTextureInfoByMaterial, prune } from '@gltf-transform/functions'
 import { MeshoptSimplifier } from 'meshoptimizer'
 import draco3d from 'draco3dgltf'
+import partNames from '../data/modelParts.json' with { type: 'json' }
 
 const [source, output, reportPath, errorText = '.001', excluded = '^$', seams = 'locked', movingErrorText = '.0003'] = process.argv.slice(2)
 if (!source || !output || !reportPath) throw new Error('Expected source, output and report paths')
@@ -39,7 +40,7 @@ const processed = new Set()
 for (const node of root.listNodes()) {
   let moving = false
   for (let parent = node; parent; parent = parent.getParentNode())
-    moving ||= !!parent.getExtras().moves || /^(wheel-|steer-|track-|turret|gun$|Propeller_|Gear_)/.test(parent.getName())
+    moving ||= !!parent.getExtras().moves || new RegExp(`^(${partNames.wheelPrefix}|${partNames.steerPrefix}|track-|${partNames.turret}|${partNames.gun}$|Propeller_|${partNames.gearPrefix})`).test(parent.getName())
   for (const primitive of node.getMesh()?.listPrimitives() ?? []) {
     if (processed.has(primitive)) continue
     processed.add(primitive)

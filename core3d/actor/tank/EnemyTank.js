@@ -3,6 +3,7 @@ import Cooldown from '/core/gameplay/Cooldown.js'
 import Health from '/core/gameplay/Health.js'
 import { durability, hits } from '/core/gameplay/durability.js'
 import turretAim from '/core3d/actor/derived/turretAim.js'
+import * as partNames from '/core3d/assets/partNames.js'
 
 /**
  * How an enemy tank fights, in metres and seconds. It sees the target within `sight` metres, looking every `look`
@@ -41,8 +42,8 @@ export default class EnemyTank {
     this.y = groundAt(this.x, this.z) + enemyTank.height
     this.hitWidth = enemyTank.hitWidth
     this.health = new Health({ maximum: durability[kind].health })
-    this.aim = turretAim(mesh.getObjectByName('turret'), mesh.getObjectByName('gun'))
-    this.muzzle = mesh.getObjectByName('muzzle')
+    this.aim = turretAim(mesh.getObjectByName(partNames.turret), mesh.getObjectByName(partNames.gun))
+    this.muzzle = mesh.getObjectByName(partNames.muzzle)
     this.reload = new Cooldown({ seconds: enemyTank.interval, clock })
     this.reload.start(enemyTank.firstShot)
     this.raycaster = new THREE.Raycaster()

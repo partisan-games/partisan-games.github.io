@@ -10,11 +10,11 @@ test('a plane has its wheels out on the ground and coming down to land, drawn up
   createPageElements()
   const mesh = new THREE.Group()
   const gear = new THREE.Group()
-  gear.name = 'Gear_1'
+  gear.name = 'gear-1'
   mesh.add(gear)
   const body = new Warplane({ clock: new GameClock(), size: { length: 9, height: 3, width: 10 }, y: 30 })
   const model = new WarplaneModel(body, { mesh, impactAt: () => null })
-  const wheels = model.mesh.getObjectByName('Gear_1')
+  const wheels = model.mesh.getObjectByName('gear-1')
   model.update(1 / 30, 0)
   assert.equal(wheels.visible, false, 'in flight')
   body.setState('land')

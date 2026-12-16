@@ -1,11 +1,12 @@
 import { gunSpeed, liftOf, setLift, setTurn, turretSpeed } from '/core3d/actor/derived/turretAim.js'
 import Input from '/core/io/Input.js'
+import * as partNames from '/core3d/assets/partNames.js'
 
 /** The turrets of `model`, each with its gun, if it has one: nodes `turret`, `turret-2`, ..., and `gun`, `gun-2`, ... under them. */
 export function turretsOf(model) {
   const turrets = []
   model.traverse(part => {
-    if (/^turret(-\d+)?$/.test(part.name)) turrets.push([part, part.getObjectByName(part.name.replace('turret', 'gun'))])
+    if (partNames.isTurret(part.name)) turrets.push([part, part.getObjectByName(partNames.gunOfTurret(part.name))])
   })
   return turrets
 }

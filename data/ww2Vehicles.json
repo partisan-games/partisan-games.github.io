@@ -2,6 +2,7 @@
   "panzer-38t": {
     "name": "Panzer 38(t)",
     "kind": "lightTank",
+    "category": "tank",
     "paint": "dunkelgrau",
     "shell": "shell37",
     "file": "tank/panzer-38t/model.glb",
@@ -12,6 +13,7 @@
   "panzer-35t": {
     "name": "Panzer 35(t)",
     "kind": "lightTank",
+    "category": "tank",
     "paint": "dunkelgrau",
     "shell": "shell37",
     "file": "tank/panzer-35t/model.glb",
@@ -23,6 +25,7 @@
   "panzer-iii": {
     "name": "Panzer III",
     "kind": "mediumTank",
+    "category": "tank",
     "paint": "dunkelgrau",
     "shell": "shell37",
     "file": "tank/panzer-III-detailed/model.glb",
@@ -37,6 +40,7 @@
   "panzer-iii-heavy": {
     "name": "Panzer III teški",
     "kind": "mediumTank",
+    "category": "tank",
     "paint": "dunkelgrau",
     "shell": "shell37",
     "file": "tank/panzer-III-heavy/model.glb",
@@ -47,6 +51,7 @@
   "panzer-iii-lowpoly": {
     "name": "Panzer III lowpoly",
     "kind": "mediumTank",
+    "category": "tank",
     "paint": "dunkelgrau",
     "shell": "shell37",
     "file": "tank/panzer-III-lowpoly/model.glb",
@@ -57,6 +62,7 @@
   "panzer-iv": {
     "name": "Panzer IV",
     "kind": "mediumTank",
+    "category": "tank",
     "paint": "dunkelgrau",
     "shell": "shell75",
     "file": "tank/panzer-iv/model.glb",
@@ -67,6 +73,7 @@
   "somua-s35": {
     "name": "Somua S35",
     "kind": "mediumTank",
+    "category": "tank",
     "paint": "dunkelgrau",
     "shell": "shell37",
     "file": "tank/somua-s35/model.glb",
@@ -77,6 +84,7 @@
   "panzer-i": {
     "name": "Panzer I",
     "kind": "lightTank",
+    "category": "tank",
     "paint": "dunkelgrau",
     "file": "tank/panzer-i/model.glb",
     "size": 1.72,
@@ -85,6 +93,7 @@
   "tk3": {
     "name": "TK3",
     "kind": "lightTank",
+    "category": "tankette",
     "paint": "oliveDrab",
     "file": "tank/tk3/model.glb",
     "size": 1.3,
@@ -95,6 +104,7 @@
     "name": "Panzer I lowpoly",
     "physicalModel": "panzer-i",
     "kind": "lightTank",
+    "category": "tank",
     "paint": "dunkelgrau",
     "shell": "machineGun",
     "file": "tank/panzer-i-lowpoly/model.glb",
@@ -114,6 +124,7 @@
   "renault-r35": {
     "name": "Renault R35",
     "kind": "lightTank",
+    "category": "tank",
     "paint": "dunkelgrau",
     "shell": "shell37",
     "file": "tank/renault-r35/model.glb",
@@ -124,6 +135,7 @@
   "toldi": {
     "name": "Toldi",
     "kind": "lightTank",
+    "category": "tank",
     "paint": "hungarianGreen",
     "shell": "cannon20",
     "file": "tank/toldi/model.glb",
@@ -135,6 +147,7 @@
   "l3": {
     "name": "L3",
     "kind": "lightTank",
+    "category": "tankette",
     "paint": "italianGreyGreen",
     "shell": "cannon20",
     "file": "tank/l3/model.glb",
@@ -145,6 +158,7 @@
   "m7-priest": {
     "name": "M7 Priest",
     "kind": "mediumTank",
+    "category": "tank",
     "paint": "oliveDrab",
     "shell": "shell75",
     "file": "tank/m7-priest/model.glb",
@@ -156,6 +170,7 @@
   "semovente-l40": {
     "name": "Semovente L40",
     "kind": "lightTank",
+    "category": "casemate",
     "paint": "italianGreyGreen",
     "shell": "shell37",
     "file": "tank/semovente-l40/model.glb",
@@ -166,6 +181,7 @@
   "semovente-m42": {
     "name": "Semovente M42",
     "kind": "mediumTank",
+    "category": "casemate",
     "paint": "italianSand",
     "shell": "shell75",
     "file": "tank/semovente-m42/model.glb",
@@ -176,6 +192,7 @@
   "m13-40": {
     "name": "M13/40",
     "kind": "mediumTank",
+    "category": "tank",
     "paint": "italianSand",
     "shell": "shell37",
     "file": "tank/m13-40/model.glb",
@@ -186,6 +203,7 @@
   "zrinyi-ii": {
     "name": "Zrínyi II",
     "kind": "mediumTank",
+    "category": "casemate",
     "paint": "hungarianGreen",
     "shell": "shell75",
     "file": "tank/zrinyi-ii/model.glb",
@@ -196,6 +214,7 @@
   "m3a3-stuart-pak40": {
     "name": "Stuart sa Pak 40",
     "kind": "lightTank",
+    "category": "tank",
     "paint": "oliveDrab",
     "shell": "shell75",
     "file": "tank/m3a3-stuart-pak40/model.glb",
@@ -207,6 +226,7 @@
   "m3a3-stuart-flak": {
     "name": "Stuart sa flakom",
     "kind": "lightTank",
+    "category": "tank",
     "paint": "oliveDrab",
     "shell": "cannon20",
     "file": "tank/m3a3-stuart-flak/model.glb",
@@ -218,6 +238,7 @@
   "is-2-lowpoly": {
     "name": "IS-2 lowpoly",
     "kind": "heavyTank",
+    "category": "tank",
     "paint": "green4BO",
     "shell": "shell75",
     "file": "tank/is-2-lowpoly/model.glb",
@@ -230,6 +251,7 @@
     "name": "T-34 lowpoly",
     "physicalModel": "t-34",
     "kind": "mediumTank",
+    "category": "tank",
     "paint": "green4BO",
     "shell": "shell75",
     "file": "tank/t-34-lowpoly/detail.glb",
@@ -241,6 +263,7 @@
     "name": "Panzer II lowpoly",
     "physicalModel": "panzer-ii",
     "kind": "lightTank",
+    "category": "tank",
     "paint": "dunkelgrau",
     "shell": "cannon20",
     "file": "tank/panzer-ii-lowpoly/model.glb",
@@ -251,6 +274,7 @@
   "panzer-ii-luchs": {
     "name": "Panzer II Luchs",
     "kind": "lightTank",
+    "category": "tank",
     "paint": "dunkelgrau",
     "shell": "cannon20",
     "file": "tank/panzer-ii-luchs/german-dunkelgrau.glb",
@@ -262,6 +286,7 @@
   "t-34-85": {
     "name": "T-34-85",
     "kind": "mediumTank",
+    "category": "tank",
     "paint": "green4BO",
     "shell": "shell75",
     "file": "tank/t-34-85/model.glb",
@@ -289,6 +314,7 @@
   "t-34-85-zis-s-53": {
     "name": "T-34-85 ZiS-S-53",
     "kind": "mediumTank",
+    "category": "tank",
     "paint": "green4BO",
     "shell": "shell75",
     "file": "tank/t-34-85-zis-s-53/model.glb",
@@ -300,6 +326,7 @@
   "stug-iii": {
     "name": "StuG III",
     "kind": "mediumTank",
+    "category": "casemate",
     "paint": "dunkelgrau",
     "shell": "shell75",
     "file": "tank/stug-iii/model.glb",
@@ -311,6 +338,7 @@
   "jagdpanzer-38t": {
     "name": "Jagdpanzer 38(t)",
     "kind": "mediumTank",
+    "category": "casemate",
     "paint": "dunkelgrau",
     "shell": "shell75",
     "file": "tank/jagdpanzer-38t/model.glb",
@@ -321,6 +349,7 @@
   "su-85": {
     "name": "SU-85",
     "kind": "mediumTank",
+    "category": "casemate",
     "paint": "green4BO",
     "shell": "shell75",
     "file": "tank/su-85/model.glb",
@@ -333,6 +362,7 @@
     "name": "Panzer IV G",
     "physicalModel": "panzer-iv",
     "kind": "mediumTank",
+    "category": "tank",
     "paint": "dunkelgrau",
     "shell": "shell75",
     "file": "tank/panzer-iv-ausf-g/german-dunkelgrau.glb",
@@ -344,6 +374,7 @@
     "name": "Panzer IV H",
     "physicalModel": "panzer-iv",
     "kind": "mediumTank",
+    "category": "tank",
     "paint": "dunkelgrau",
     "shell": "shell75",
     "file": "tank/panzer-iv-h/german-dunkelgrau.glb",
@@ -354,6 +385,7 @@
   "stug-iv": {
     "name": "StuG IV",
     "kind": "mediumTank",
+    "category": "casemate",
     "paint": "dunkelgrau",
     "shell": "shell75",
     "file": "tank/stug-iv/model.glb",
@@ -365,6 +397,7 @@
     "name": "StuG III G",
     "physicalModel": "stug-iii",
     "kind": "mediumTank",
+    "category": "casemate",
     "paint": "dunkelgrau",
     "shell": "shell75",
     "file": "tank/stug-iii-g/pixel.glb",
@@ -375,6 +408,7 @@
   "isu-122": {
     "name": "ISU-122",
     "kind": "heavyTank",
+    "category": "casemate",
     "paint": "green4BO",
     "shell": "shell75",
     "file": "tank/isu-122/model.glb",
@@ -385,6 +419,7 @@
   "isu-152": {
     "name": "ISU-152",
     "kind": "heavyTank",
+    "category": "casemate",
     "paint": "green4BO",
     "shell": "shell75",
     "file": "tank/isu-152/model.glb",
@@ -395,6 +430,7 @@
   "su-76": {
     "name": "SU-76",
     "kind": "lightTank",
+    "category": "casemate",
     "paint": "green4BO",
     "shell": "shell75",
     "file": "tank/su-76/model.glb",
@@ -406,6 +442,7 @@
     "name": "Sherman M4 lowpoly",
     "physicalModel": "m4-sherman",
     "kind": "mediumTank",
+    "category": "tank",
     "paint": "oliveDrab",
     "shell": "shell75",
     "file": "tank/m4-sherman-lowpoly/pixel.glb",
@@ -418,6 +455,7 @@
     "name": "Sherman M4",
     "physicalModel": "m4-sherman",
     "kind": "mediumTank",
+    "category": "tank",
     "paint": "oliveDrab",
     "shell": "shell75",
     "file": "tank/sherman-us/model.glb",
@@ -430,6 +468,7 @@
     "name": "Sherman M4A4",
     "physicalModel": "m4a4-sherman",
     "kind": "mediumTank",
+    "category": "tank",
     "paint": "oliveDrab",
     "shell": "shell75",
     "file": "tank/sherman-v/model.glb",
@@ -441,6 +480,7 @@
   "m4a1-sherman": {
     "name": "Sherman M4A1",
     "kind": "mediumTank",
+    "category": "tank",
     "paint": "oliveDrab",
     "shell": "shell75",
     "file": "tank/m4a1-sherman/model.glb",
@@ -452,6 +492,7 @@
   "m4a3-sherman": {
     "name": "Sherman M4A3",
     "kind": "mediumTank",
+    "category": "tank",
     "paint": "oliveDrab",
     "shell": "shell75",
     "file": "tank/m4a3-sherman/model.glb",
@@ -463,6 +504,7 @@
   "sherman-76-lowpoly": {
     "name": "Sherman 76 lowpoly",
     "kind": "mediumTank",
+    "category": "tank",
     "paint": "oliveDrab",
     "shell": "shell75",
     "file": "tank/sherman-76-lowpoly/model.glb",
@@ -474,6 +516,7 @@
   "sdkfz-222": {
     "name": "Sd.Kfz. 222",
     "kind": "armoredCar",
+    "category": "armoredCar",
     "paint": "dunkelgrau",
     "shell": "cannon20",
     "file": "vehicle/armored-car/sdkfz-222/german-dunkelgrau.glb",
@@ -500,6 +543,7 @@
     "name": "Sd.Kfz. 222 (2)",
     "physicalModel": "sdkfz-222",
     "kind": "armoredCar",
+    "category": "armoredCar",
     "paint": "dunkelgrau",
     "shell": "cannon20",
     "file": "vehicle/armored-car/sdkfz-222-2/model.glb",
@@ -510,6 +554,7 @@
   "sdkfz-231": {
     "name": "Sd.Kfz. 231",
     "kind": "armoredCar",
+    "category": "armoredCar",
     "paint": "dunkelgrau",
     "shell": "cannon20",
     "file": "vehicle/armored-car/sdkfz-231/german-dunkelgrau.glb",
@@ -521,6 +566,7 @@
   "sdkfz-233": {
     "name": "Sd.Kfz. 233",
     "kind": "armoredCar",
+    "category": "armoredCar",
     "paint": "dunkelgrau",
     "shell": "shell75",
     "file": "vehicle/armored-car/sdkfz-233/model.glb",
@@ -532,6 +578,7 @@
   "sdkfz-234-puma": {
     "name": "Puma",
     "kind": "armoredCar",
+    "category": "armoredCar",
     "paint": "dunkelgrau",
     "shell": "shell37",
     "file": "vehicle/armored-car/sdkfz-234-puma/model.glb",
@@ -543,6 +590,7 @@
   "csaba-39m": {
     "name": "Csaba",
     "kind": "armoredCar",
+    "category": "armoredCar",
     "paint": "hungarianGreen",
     "shell": "cannon20",
     "file": "vehicle/armored-car/csaba-39m/model.glb",
@@ -554,6 +602,7 @@
   "ab-41": {
     "name": "AB 41",
     "kind": "armoredCar",
+    "category": "armoredCar",
     "paint": "dunkelgrau",
     "shell": "cannon20",
     "file": "vehicle/armored-car/ab-41/german-dunkelgrau-retopo.glb",
@@ -565,6 +614,7 @@
   "panhard-178": {
     "name": "Panhard 178",
     "kind": "armoredCar",
+    "category": "armoredCar",
     "paint": "dunkelgrau",
     "shell": "shell37",
     "file": "vehicle/armored-car/panhard-178/german-dunkelgrau.glb",
@@ -576,6 +626,7 @@
   "sdkfz-250": {
     "name": "Sd.Kfz. 250",
     "kind": "armoredCar",
+    "category": "halfTrack",
     "paint": "dunkelgrau",
     "file": "vehicle/armored-car/sdkfz-250/model.glb",
     "size": 2.02,
@@ -584,6 +635,7 @@
   "sdkfz-251": {
     "name": "Sd.Kfz. 251",
     "kind": "armoredCar",
+    "category": "halfTrack",
     "paint": "dunkelgrau",
     "file": "vehicle/armored-car/sdkfz-251/model.glb",
     "size": 2.141,
@@ -593,6 +645,7 @@
     "name": "Sd.Kfz. 251 (lowpoly)",
     "physicalModel": "sdkfz-251",
     "kind": "armoredCar",
+    "category": "halfTrack",
     "paint": "dunkelgrau",
     "file": "vehicle/armored-car/sdkfz-251-lowpoly/model.glb",
     "size": 2.133,
@@ -602,6 +655,7 @@
     "name": "Sd.Kfz. 251 (Applepie)",
     "physicalModel": "sdkfz-251",
     "kind": "armoredCar",
+    "category": "halfTrack",
     "paint": "dunkelgrau",
     "file": "vehicle/armored-car/sdkfz-251-applepie/german-dunkelgrau.glb",
     "size": 2.11,
@@ -610,6 +664,7 @@
   "sdkfz-232-8rad": {
     "name": "Sd.Kfz. 232 (8-Rad)",
     "kind": "armoredCar",
+    "category": "armoredCar",
     "paint": "dunkelgrau",
     "shell": "cannon20",
     "file": "vehicle/armored-car/sdkfz-232-8rad/model.glb",
@@ -621,6 +676,7 @@
   "ba-20": {
     "name": "BA-20",
     "kind": "armoredCar",
+    "category": "armoredCar",
     "paint": "dunkelgrau",
     "file": "vehicle/armored-car/ba-20/model.glb",
     "size": 2.2,
@@ -630,6 +686,7 @@
     "name": "BA-20 (2)",
     "physicalModel": "ba-20",
     "kind": "armoredCar",
+    "category": "armoredCar",
     "paint": "dunkelgrau",
     "file": "vehicle/armored-car/ba-20-2/model.glb",
     "size": 2.19,
@@ -639,6 +696,7 @@
   "ba-64": {
     "name": "BA-64",
     "kind": "armoredCar",
+    "category": "armoredCar",
     "paint": "green4BO",
     "file": "vehicle/armored-car/ba-64/model.glb",
     "size": 1.9,
@@ -647,6 +705,8 @@
   "kettenkrad": {
     "name": "Kettenkrad",
     "kind": "car",
+    "category": "motorcycle",
+    "drive": "halfTrack",
     "paint": "dunkelgrau",
     "file": "vehicle/kettenkrad/model.glb",
     "size": 1.238,
@@ -657,6 +717,7 @@
     "name": "Sd.Kfz. 250/11",
     "physicalModel": "sdkfz-250",
     "kind": "armoredCar",
+    "category": "halfTrack",
     "paint": "dunkelgrau",
     "shell": "cannon20",
     "file": "vehicle/armored-car/sdkfz-250-11/model.glb",
@@ -667,6 +728,7 @@
   "sdkfz-7-2": {
     "name": "Sd.Kfz. 7/2",
     "kind": "armoredCar",
+    "category": "halfTrack",
     "paint": "dunkelgrau",
     "file": "vehicle/armored-car/sdkfz-7-2/model.glb",
     "size": 2.62,
@@ -675,6 +737,7 @@
   "t-70": {
     "name": "T-70",
     "kind": "lightTank",
+    "category": "tank",
     "paint": "green4BO",
     "file": "tank/t-70/model.glb",
     "size": 2.04,
@@ -683,6 +746,7 @@
   "kubelwagen": {
     "name": "Kübelwagen",
     "kind": "car",
+    "category": "car",
     "paint": "dunkelgrau",
     "file": "vehicle/car/kubelwagen/model.fbx",
     "size": 1.676,
@@ -692,6 +756,7 @@
     "name": "Kübelwagen s krovom",
     "physicalModel": "kubelwagen",
     "kind": "car",
+    "category": "car",
     "paint": "dunkelgrau",
     "file": "vehicle/car/kubelwagen-2/model.glb",
     "size": 1.676,
@@ -700,6 +765,7 @@
   "schwimmwagen": {
     "name": "Schwimmwagen",
     "kind": "car",
+    "category": "car",
     "paint": "dunkelgrau",
     "file": "vehicle/car/schwimmwagen/model.glb",
     "size": 1.47,
@@ -709,6 +775,7 @@
   "volkswagen-82e": {
     "name": "Volkswagen 82E",
     "kind": "car",
+    "category": "car",
     "paint": "dunkelgrau",
     "file": "vehicle/car/volkswagen-typ-82e/model.fbx",
     "size": 1.448,
@@ -717,6 +784,7 @@
   "ford-model-a": {
     "name": "Ford Model A",
     "kind": "car",
+    "category": "car",
     "paint": "carBlack",
     "file": "vehicle/car/ford-model-a/model.glb",
     "size": 1.866,
@@ -726,6 +794,7 @@
   "ford-model-a-sedan": {
     "name": "Ford A limuzina",
     "kind": "car",
+    "category": "car",
     "paint": "carBlack",
     "file": "vehicle/car/ford-model-a-sedan/model.glb",
     "size": 1.827,
@@ -735,6 +804,7 @@
   "willys-mb": {
     "name": "Willys MB",
     "kind": "car",
+    "category": "car",
     "paint": "oliveDrab",
     "file": "vehicle/car/willys-mb/model.glb",
     "size": 1.572,
@@ -744,6 +814,7 @@
   "willys-mb-top": {
     "name": "Willys MB sa krovom",
     "kind": "car",
+    "category": "car",
     "paint": "oliveDrab",
     "file": "vehicle/car/willys-mb-top/model.glb",
     "size": 1.648,
@@ -753,6 +824,7 @@
   "willys-mb-lowpoly": {
     "name": "Willys MB lowpoly",
     "kind": "car",
+    "category": "car",
     "paint": "oliveDrab",
     "file": "vehicle/car/willys-mb-lowpoly/model.glb",
     "size": 1.631,
@@ -762,6 +834,7 @@
   "gaz-aaa": {
     "name": "GAZ-AAA",
     "kind": "truck",
+    "category": "truck",
     "paint": "green4BO",
     "file": "vehicle/truck/GAZ-AAA.fbx",
     "size": 2.004,
@@ -770,6 +843,7 @@
   "opel-blitz-sanitet": {
     "name": "Sanitetski Blitz",
     "kind": "truck",
+    "category": "truck",
     "paint": "dunkelgrau",
     "file": "vehicle/truck/opel-blitz-ambulance/model.glb",
     "size": 3.122,
@@ -779,6 +853,7 @@
   "zis-5": {
     "name": "ZIS-5",
     "kind": "truck",
+    "category": "truck",
     "paint": "green4BO",
     "file": "vehicle/truck/zis-5/model.glb",
     "size": 2.907,
@@ -788,6 +863,7 @@
     "name": "ZIS-5 (bez cerade)",
     "physicalModel": "zis-5",
     "kind": "truck",
+    "category": "truck",
     "paint": "green4BO",
     "file": "vehicle/truck/zis-5-flatbed/model.glb",
     "size": 2.168,
@@ -797,6 +873,7 @@
     "name": "Zündapp KS 750",
     "physicalModel": "zundapp-ks750",
     "kind": "motorcycle",
+    "category": "motorcycle",
     "paint": "dunkelgrau",
     "file": "vehicle/motorcycle/zundapp-ks750/model.glb",
     "size": 1.076,
@@ -807,6 +884,7 @@
     "name": "Zündapp KS 750 (bez prikolice)",
     "physicalModel": "zundapp-ks750",
     "kind": "motorcycle",
+    "category": "motorcycle",
     "paint": "dunkelgrau",
     "file": "vehicle/motorcycle/zundapp-ks750-solo/model.glb",
     "size": 0.995,
@@ -817,6 +895,7 @@
     "name": "Horch 108 lowpoly",
     "physicalModel": "horch-108",
     "kind": "car",
+    "category": "car",
     "paint": "dunkelgrau",
     "file": "vehicle/car/horch-108-lowpoly/model.glb",
     "size": 1.94,
@@ -826,6 +905,7 @@
   "horch-108": {
     "name": "Horch 108",
     "kind": "car",
+    "category": "car",
     "paint": "dunkelgrau",
     "file": "vehicle/car/horch-108/german-dunkelgrau.glb",
     "size": 1.94,
@@ -835,6 +915,7 @@
   "horch-901": {
     "name": "Horch 901",
     "kind": "car",
+    "category": "car",
     "paint": "dunkelgrau",
     "file": "vehicle/car/horch-901/model.glb",
     "size": 1.94,
@@ -843,6 +924,7 @@
   "einheitsdiesel": {
     "name": "Einheitsdiesel",
     "kind": "truck",
+    "category": "truck",
     "paint": "dunkelgrau",
     "file": "vehicle/truck/einheitsdiesel/model.glb",
     "size": 2.22,
@@ -851,6 +933,7 @@
   "krupp-protze": {
     "name": "Krupp-Protze",
     "kind": "truck",
+    "category": "truck",
     "paint": "dunkelgrau",
     "file": "vehicle/truck/krupp-protze/german-dunkelgrau.glb",
     "size": 1.96,
@@ -859,6 +942,8 @@
   "steyr-rso": {
     "name": "Steyr RSO",
     "kind": "truck",
+    "category": "truck",
+    "drive": "tracked",
     "paint": "dunkelgrau",
     "file": "vehicle/truck/steyr-rso/german-dunkelgrau.glb",
     "size": 2.53,
@@ -867,6 +952,7 @@
   "katyusha": {
     "name": "Katjuša",
     "kind": "truck",
+    "category": "truck",
     "paint": "green4BO",
     "file": "vehicle/truck/katyusha/model.glb",
     "size": 2.52,
@@ -876,6 +962,7 @@
   "fiat-626": {
     "name": "Fiat 626",
     "kind": "truck",
+    "category": "truck",
     "paint": "italianGreyGreen",
     "file": "vehicle/truck/fiat-626/model.glb",
     "size": 2.39,
@@ -896,6 +983,7 @@
   "fiat-618": {
     "name": "Fiat 618",
     "kind": "truck",
+    "category": "truck",
     "paint": "italianGreyGreen",
     "file": "vehicle/truck/fiat-618/model.glb",
     "size": 1.93,
@@ -905,6 +993,7 @@
   "su-100": {
     "name": "SU-100",
     "kind": "mediumTank",
+    "category": "casemate",
     "paint": "green4BO",
     "shell": "shell75",
     "file": "tank/su-100/model.glb",
@@ -916,6 +1005,7 @@
   "l6-40": {
     "name": "L6/40",
     "kind": "lightTank",
+    "category": "tank",
     "paint": "italianGreyGreen",
     "shell": "cannon20",
     "file": "tank/l6-40/model.glb",
@@ -928,6 +1018,7 @@
     "name": "Panzer III L",
     "physicalModel": "panzer-iii",
     "kind": "mediumTank",
+    "category": "tank",
     "paint": "dunkelgrau",
     "shell": "shell37",
     "file": "tank/panzer-iii-l/model.glb",
@@ -939,6 +1030,7 @@
     "name": "Panzer III N",
     "physicalModel": "panzer-iii",
     "kind": "mediumTank",
+    "category": "tank",
     "paint": "dunkelgrau",
     "shell": "shell75",
     "file": "tank/panzer-iii-n/model.glb",
@@ -949,6 +1041,7 @@
   "jagdpanzer-iv": {
     "name": "Jagdpanzer IV",
     "kind": "mediumTank",
+    "category": "casemate",
     "paint": "dunkelgrau",
     "shell": "shell75",
     "file": "tank/jagdpanzer-iv/model.glb",
@@ -959,6 +1052,7 @@
   "jagdpanzer-iv-l70": {
     "name": "Jagdpanzer IV/70",
     "kind": "mediumTank",
+    "category": "casemate",
     "paint": "dunkelgrau",
     "shell": "shell75",
     "file": "tank/jagdpanzer-iv-l70/model.glb",
@@ -969,6 +1063,7 @@
   "sherman-firefly": {
     "name": "Sherman Firefly",
     "kind": "mediumTank",
+    "category": "tank",
     "paint": "oliveDrab",
     "shell": "shell75",
     "file": "tank/sherman-firefly/model.glb",
@@ -979,6 +1074,7 @@
   "m5a1-stuart": {
     "name": "M5A1 Stuart",
     "kind": "lightTank",
+    "category": "tank",
     "paint": "oliveDrab",
     "shell": "shell37",
     "file": "tank/m5a1-stuart/model.glb",
@@ -990,6 +1086,7 @@
   "nimrod": {
     "name": "Nimród",
     "kind": "lightTank",
+    "category": "tank",
     "paint": "hungarianGreen",
     "shell": "shell37",
     "file": "tank/nimrod/model.glb",
@@ -1001,6 +1098,7 @@
     "name": "Sd.Kfz. 250/9",
     "physicalModel": "sdkfz-250",
     "kind": "armoredCar",
+    "category": "halfTrack",
     "paint": "dunkelgrau",
     "shell": "cannon20",
     "file": "vehicle/armored-car/sdkfz-250-9/model.glb",
@@ -1011,6 +1109,7 @@
   "universal-carrier": {
     "name": "Universal Carrier",
     "kind": "armoredCar",
+    "category": "armoredCar",
     "paint": "oliveDrab",
     "file": "vehicle/armored-car/universal-carrier/model.glb",
     "size": 1.57,
@@ -1019,6 +1118,7 @@
   "m3a1-scout-car": {
     "name": "M3A1 Scout Car",
     "kind": "armoredCar",
+    "category": "armoredCar",
     "paint": "oliveDrab",
     "file": "vehicle/armored-car/m3a1-scout-car/model.glb",
     "size": 2.08,
@@ -1028,6 +1128,7 @@
   "m5a1-half-track": {
     "name": "M5A1 polugusenično",
     "kind": "armoredCar",
+    "category": "halfTrack",
     "paint": "oliveDrab",
     "file": "vehicle/armored-car/m5a1-half-track/model.glb",
     "size": 2.26,
@@ -1037,6 +1138,7 @@
   "humber-lrc": {
     "name": "Humber LRC",
     "kind": "armoredCar",
+    "category": "armoredCar",
     "paint": "oliveDrab",
     "file": "vehicle/armored-car/humber-lrc/model.glb",
     "size": 2.11,
@@ -1045,6 +1147,8 @@
   "opel-maultier": {
     "name": "Opel Maultier",
     "kind": "truck",
+    "category": "truck",
+    "drive": "halfTrack",
     "paint": "dunkelgrau",
     "file": "vehicle/truck/opel-maultier/model.glb",
     "size": 2.21,
@@ -1053,6 +1157,7 @@
   "polski-fiat-621": {
     "name": "Polski Fiat 621",
     "kind": "truck",
+    "category": "truck",
     "paint": "dunkelgrau",
     "file": "vehicle/truck/polski-fiat-621/model.glb",
     "size": 2.62,
@@ -1061,6 +1166,7 @@
   "sdkfz-263-8rad": {
     "name": "Sd.Kfz. 263 (8-Rad)",
     "kind": "armoredCar",
+    "category": "armoredCar",
     "paint": "dunkelgrau",
     "file": "vehicle/armored-car/sdkfz-263-8rad/model.glb",
     "size": 2.793,
@@ -1070,6 +1176,7 @@
   "sdkfz-234-3": {
     "name": "Sd.Kfz. 234/3",
     "kind": "armoredCar",
+    "category": "armoredCar",
     "paint": "dunkelgrau",
     "file": "vehicle/armored-car/sdkfz-234-3/model.glb",
     "size": 2.19,
@@ -1079,6 +1186,7 @@
   "sdkfz-234-4": {
     "name": "Sd.Kfz. 234/4",
     "kind": "armoredCar",
+    "category": "armoredCar",
     "paint": "dunkelgrau",
     "file": "vehicle/armored-car/sdkfz-234-4/model.glb",
     "size": 2.421,
@@ -1088,6 +1196,7 @@
   "sdkfz-247": {
     "name": "Sd.Kfz. 247 Ausf. B",
     "kind": "armoredCar",
+    "category": "armoredCar",
     "paint": "dunkelgrau",
     "file": "vehicle/armored-car/sdkfz-247/model.glb",
     "size": 2.109,
@@ -1097,6 +1206,7 @@
   "steyr-adgz": {
     "name": "Steyr ADGZ",
     "kind": "armoredCar",
+    "category": "armoredCar",
     "paint": "dunkelgrau",
     "file": "vehicle/armored-car/steyr-adgz/model.glb",
     "size": 2.632,
@@ -1106,6 +1216,7 @@
   "sdkfz-250-7": {
     "name": "Sd.Kfz. 250/7",
     "kind": "armoredCar",
+    "category": "halfTrack",
     "paint": "dunkelgrau",
     "file": "vehicle/armored-car/sdkfz-250-7/model.glb",
     "size": 1.803,
@@ -1115,6 +1226,7 @@
   "sdkfz-251-1-a": {
     "name": "Sd.Kfz. 251/1 Ausf. A",
     "kind": "armoredCar",
+    "category": "halfTrack",
     "paint": "dunkelgrau",
     "file": "vehicle/armored-car/sdkfz-251-1-a/model.glb",
     "size": 1.973,
@@ -1124,6 +1236,7 @@
   "sdkfz-251-1-stuka": {
     "name": "Sd.Kfz. 251/1 Stuka zu Fuß",
     "kind": "armoredCar",
+    "category": "halfTrack",
     "paint": "dunkelgrau",
     "file": "vehicle/armored-car/sdkfz-251-1-stuka/model.glb",
     "size": 1.986,
@@ -1133,6 +1246,7 @@
   "sdkfz-251-8": {
     "name": "Sd.Kfz. 251/8 sanitetski",
     "kind": "armoredCar",
+    "category": "halfTrack",
     "paint": "dunkelgrau",
     "file": "vehicle/armored-car/sdkfz-251-8/model.glb",
     "size": 2.059,
@@ -1142,6 +1256,7 @@
   "sdkfz-251-17": {
     "name": "Sd.Kfz. 251/17",
     "kind": "armoredCar",
+    "category": "halfTrack",
     "paint": "dunkelgrau",
     "file": "vehicle/armored-car/sdkfz-251-17/model.glb",
     "size": 2.335,
@@ -1151,6 +1266,7 @@
   "sdkfz-252": {
     "name": "Sd.Kfz. 252",
     "kind": "armoredCar",
+    "category": "halfTrack",
     "paint": "dunkelgrau",
     "file": "vehicle/armored-car/sdkfz-252/model.glb",
     "size": 1.693,
@@ -1160,6 +1276,7 @@
   "sdkfz-253": {
     "name": "Sd.Kfz. 253",
     "kind": "armoredCar",
+    "category": "halfTrack",
     "paint": "dunkelgrau",
     "file": "vehicle/armored-car/sdkfz-253/model.glb",
     "size": 1.692,

@@ -12,7 +12,7 @@
 
 **Ranije razmatrani protivnički oklop:** Drvar, Užice i Bihać nisu deo Tenkića; njihovi nalazi su u istoriji [Drvara](../drvar/README.md#drvar-25-maj-1944), [Užica](../kraljevo/README.md#užice-jesen-1941) i [Bihaća](../bihac/README.md#bihać-novembar-1942).
 
-**Batina** ima [slojevitu pozadinu sa pokretnim oblacima](../../assets/images/background/batina-1944/layout.json), bez ljudi, civila i platnene zastave; obrisane alternative ne vraćati.
+**Izgled bojišta:** [mirniji pejzaži](../../assets/images/background/srem-mirno/README.md) daju prednost tenkovima, uz manje sitnih detalja tla i rastinja. Dim koristi [nacrtane pramenove](../../assets/images/game-ready/efekti/dim-pramenovi/README.md). **Batina** čuva [slojeve pokretnih oblaka](../../assets/images/background/batina-1944/layout.json) uz novu osnovu sa providnim nebom, bez ljudi, civila i platnene zastave; obrisane alternative ne vraćati.
 
 **Granice:** T-34-85 Druge tenkovske brigade potvrđen je za proboj u aprilu 1945. Isti crtež u ranijim rundama predstavlja pojednostavljenje. Boja prati prihvaćen partizanski tenk, a centralna petokraka izbor vlasnika. Izvornici i reference.
 

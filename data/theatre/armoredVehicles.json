@@ -3,24 +3,27 @@
   "records": [
     {
       "name": "39M Csaba",
+      "category": "armoredCar",
       "country": "Mađarska",
       "armies": ["Mađari"],
       "whereWhen": "Prvi borbeni angažman u Aprilskom ratu 1941, sa oklopnim jedinicama mađarskog Brzog korpusa u sastavu 3. armije.",
       "sources": "[Katonai Logisztika, str. 296](https://epa.oszk.hu/02700/02735/00105/pdf/EPA02735_katlog_2025_03-04.pdf#page=297), [Wikipedia](https://en.wikipedia.org/wiki/39M_Csaba)",
-      "models": ["3d/oklopna-vozila/csaba"],
+      "models": ["3d/oklopna-vozila/oklopna-kola/csaba"],
       "statistics": ["csaba-39m"]
     },
     {
       "name": "Autoblinda AB 41",
+      "category": "armoredCar",
       "country": "Italija",
       "armies": ["Italijani", "Nemci", "NDH", "partizani"],
       "whereWhen": "Italijanski vodovi u Sloveniji i Dalmaciji od 1942, IV oklopna grupa „Nizza” u Albaniji; Brlog, april 1943; posle kapitulacije Italije Nemci protiv partizana, a partizani su neke zaplenili septembra 1943. Prilog navodi porodicu AB 40/41/43 u plenu, bez razdvajanja broja primeraka po varijanti.",
       "sources": "[Tanks Encyclopedia](https://tanks-encyclopedia.com/ww2/italy/autoblinda-ab41/), po Dimitrijeviću i Saviću, *Oklopne jedinice na jugoslovenskom ratištu*. Oprema: [WARCARS](https://warcars.net/autoblindo-ab41/) opisuje radio RF 3 M i preklopnu antenu na levom boku, uspravljenu na 3 m i potpuno izvučenu do 7 m; [Regio Esercito](https://www.regioesercito.it/pages/ab41.html) opisuje njen zadnji oslonac uz bok pri prikazu trupa municijske varijante. Sekundarni opisi opreme, bez potvrde konkretnog vozila ili jedinice i bez lokalne kopije., [Dimitrijević, str. 456](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456)",
-      "models": ["3d/oklopna-vozila/ab-41"],
+      "models": ["3d/oklopna-vozila/oklopna-kola/ab-41"],
       "statistics": ["ab-41"]
     },
     {
       "name": "AEC Mk II",
+      "category": "armoredCar",
       "country": "Britanija",
       "armies": ["Partizani"],
       "whereWhen": "Prva tenkovska brigada dobila je 24 vozila sa topom 57 mm. Devet je upućeno za odbranu Visa 1944. Vozila su dejstvovala u Dalmaciji i kod Bune u Hercegovini, ušla u Bihać 24. marta 1945. i u Trst u maju 1945.",
@@ -28,26 +31,29 @@
     },
     {
       "name": "BA-20",
+      "category": "armoredCar",
       "modelLabels": {"ba-20":"BA-20","ba-20-2":"BA-20 (2)"},
       "country": "SSSR",
       "armies": ["Nemci"],
       "whereWhen": "Zaplenjen, kod SS divizije Prinz Eugen; izgubljen na zaleđenoj padini, 1942",
       "sources": "[BK 0445](https://bandenkampf.blogspot.com/2019/08/bk0445.html)",
-      "models": ["3d/oklopna-vozila/ba-20", "3d/oklopna-vozila/ba-20-2"],
-      "defaultModel": "3d/oklopna-vozila/ba-20",
+      "models": ["3d/oklopna-vozila/oklopna-kola/ba-20", "3d/oklopna-vozila/oklopna-kola/ba-20-2"],
+      "defaultModel": "3d/oklopna-vozila/oklopna-kola/ba-20",
       "statistics": ["ba-20"]
     },
     {
       "name": "BA-64",
+      "category": "armoredCar",
       "country": "SSSR",
       "armies": ["Sovjeti", "partizani"],
       "whereWhen": "Sovjetski 4. gardijski mehanizovani korpus u Beogradskoj operaciji, oktobar 1944. Postoji podatak o sovjetskoj isporuci partizanima 1944. Broj stvarno isporučenih primeraka 2. brigadi ostaje otvoren. Prilog uz sastav 2. brigade navodi tri oklopna automobila bez podtipa. Broj šest BA-64 u knjizi je zbir iz plana opremanja dve brigade, sa zabeleženim kašnjenjem isporuka.",
       "sources": "[WWII after WWII](https://wwiiafterwwii.wordpress.com/2015/11/20/ba-64-armored-car-post-wwii-use/), [Beogradska operacija](http://www.promacedonia.org/bo/index.htm), [Dimitrijević, str. 15](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=15), [Dimitrijević, str. 35](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=35)",
-      "models": ["3d/oklopna-vozila/ba-64"],
+      "models": ["3d/oklopna-vozila/oklopna-kola/ba-64"],
       "statistics": ["ba-64"]
     },
     {
       "name": "Autoprotetto Fiat-SPA S.37",
+      "category": "armoredCar",
       "country": "Italija",
       "armies": ["Italijani", "Nemci"],
       "whereWhen": "Italijanski oklopni transporter dodeljen 1118. mešovitoj autosekciji divizije „Macerata” i 998. autosekciji u Crnoj Gori. Zaplenjeni primerak služio je kao komandno vozilo SS divizije Prinz Eugen na putu Imotski–Split u septembru 1943. U popisu plena JA iz 1945. naveden je Fiat AS 37, pod izvornom oznakom iz priloga.",
@@ -55,38 +61,43 @@
     },
     {
       "name": "Humber LRC",
+      "category": "armoredCar",
       "country": "Britanija",
       "whereWhen": "Prisustvo na jugoslovenskom ratištu nije provereno; model je u katalogu.",
-      "models": ["3d/oklopna-vozila/humber-lrc"],
+      "models": ["3d/oklopna-vozila/oklopna-kola/humber-lrc"],
       "statistics": ["humber-lrc"]
     },
     {
       "name": "M3A1 Scout Car",
+      "category": "armoredCar",
       "country": "SAD",
       "armies": ["Partizani", "Sovjeti"],
-      "models": ["3d/oklopna-vozila/m3a1-scout-car"],
+      "models": ["3d/oklopna-vozila/oklopna-kola/m3a1-scout-car"],
       "statistics": ["m3a1-scout-car"],
       "whereWhen": "Dva komandna vozila u Prvoj tenkovskoj brigadi pri formiranju 16. jula 1944. Sovjetski 4. gardijski mehanizovani korpus koristio je tip u Beogradskoj operaciji, oktobar 1944.",
       "sources": "[Aleksandar Radić, Arsenal 15](https://www.odbrana.mod.gov.rs/arsenal/15/060%20Odbrana%20Arsenal%2015.pdf#page=27), [Tanks Encyclopedia](https://www.tanks-encyclopedia.com/ww2/yugoslavia/light-tank-m3a3-with-7-5-cm-pak-40), [Beogradska operacija](http://www.promacedonia.org/bo/index.htm)"
     },
     {
       "name": "M5A1 Half-track",
+      "category": "halfTrack",
       "country": "SAD",
-      "models": ["3d/oklopna-vozila/m5a1-polugusenicno"],
+      "models": ["3d/oklopna-vozila/polugusenicari/m5a1-polugusenicno"],
       "statistics": ["m5a1-half-track"],
       "whereWhen": "Prisustvo na jugoslovenskom ratištu nije provereno; model je u katalogu."
     },
     {
       "name": "Panhard 178 (P 204(f))",
+      "category": "armoredCar",
       "country": "Francuska",
       "armies": ["Nemci", "Jugoslovenska armija"],
       "whereWhen": "11. policijska oklopna četa, protiv partizana u Hrvatskoj od decembra 1943. Fotografija delova Prve brigade koji su se borili za Trst prikazuje Panhard među Stuartima. AMD 178 je popisan i kao plen 1945.",
       "sources": "[Forum der Wehrmacht](https://www.forum-der-wehrmacht.de/index.php?postID=165250&thread/17524-polizei-panzer-kompanie-11/), po Regenbergu, *Panzerfahrzeuge und Panzereinheiten der OrPo 1936–1945*, str. 126–127, [Dimitrijević, str. 45](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=45), [Dimitrijević, str. 456](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456)",
-      "models": ["3d/oklopna-vozila/panhard-178"],
+      "models": ["3d/oklopna-vozila/oklopna-kola/panhard-178"],
       "statistics": ["panhard-178"]
     },
     {
       "name": "Sd.Kfz. 7/2",
+      "category": "halfTrack",
       "country": "Nemačka",
       "whereWhen": "Nije potvrđen na jugoslovenskom ratištu; osnovni Sd.Kfz. 7 su partizani zarobljavali, a dobijala ga je i Bugarska 1941–1944; model je u katalogu.",
       "sources": "[Wikipedia](https://en.wikipedia.org/wiki/Sd.Kfz._7)",
@@ -96,44 +107,49 @@
     },
     {
       "name": "Sd.Kfz. 222",
+      "category": "armoredCar",
       "modelLabels": {"sd-kfz-222-2":"Sd.Kfz. 222 (2)"},
       "country": "Nemačka",
       "armies": ["Nemci"],
       "whereWhen": "Split, septembar 1943 (fotografija); LSSAH u Makedoniji, april 1941; grenadirski puk 92 u Splitu, 27. 9. 1943. Prilog zajedno navodi Sd.Kfz. 221/222/223 u plenu JA 1945.",
       "sources": "[Bundesarchiv](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-049-1553-34,_Jugoslawien,_Split,_Flagge_auf_Panzer.jpg), [BK 0027](https://bandenkampf.blogspot.com/2015/08/bk0027.html), [BK 0031](https://bandenkampf.blogspot.com/2015/08/bk0031.html), [BK 0209](https://bandenkampf.blogspot.com/2017/03/bk0209.html), [BK 0336](https://bandenkampf.blogspot.com/2018/05/bk0336.html), [Dimitrijević, str. 456](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456)",
-      "models": ["3d/oklopna-vozila/sd-kfz-222", "3d/oklopna-vozila/sd-kfz-222-2"],
-      "defaultModel": "3d/oklopna-vozila/sd-kfz-222",
+      "models": ["3d/oklopna-vozila/oklopna-kola/sd-kfz-222", "3d/oklopna-vozila/oklopna-kola/sd-kfz-222-2"],
+      "defaultModel": "3d/oklopna-vozila/oklopna-kola/sd-kfz-222",
       "statistics": ["sdkfz-222"]
     },
     {
       "name": "Sd.Kfz. 231 (8-Rad)",
+      "category": "armoredCar",
       "country": "Nemačka",
       "armies": ["Nemci"],
       "whereWhen": "Policijske jedinice u patrolama protiv partizana na Balkanu; SS divizija Reich u Aprilskom ratu i na paradi u Petrovgradu, 20. 4. 1941. Popis plena beleži Sd.Kfz. 231 bez eksplicitne potvrde koja je šasija zaplenjena.",
       "sources": "[Wikipedia](https://en.wikipedia.org/wiki/Schwerer_Panzersp%C3%A4hwagen), [BK 0024](https://bandenkampf.blogspot.com/2015/08/bk0024.html), [BK 0289](https://bandenkampf.blogspot.com/2017/11/bk0289.html), [Dimitrijević, str. 456](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456)",
-      "models": ["3d/oklopna-vozila/sd-kfz-231"],
+      "models": ["3d/oklopna-vozila/oklopna-kola/sd-kfz-231"],
       "statistics": ["sdkfz-231"]
     },
     {
       "name": "Sd.Kfz. 232 (8-Rad)",
+      "category": "armoredCar",
       "country": "Nemačka",
       "armies": ["Nemci"],
       "whereWhen": "SS divizija Reich u Alibunaru, 11. 4. 1941. Popis plena beleži Sd.Kfz. 232 (8,5 t), bez podatka o mestu zaplene.",
       "sources": "[BK 0470](https://bandenkampf.blogspot.com/2020/06/bk0470.html), [Dimitrijević, str. 456](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456)",
-      "models": ["3d/oklopna-vozila/sd-kfz-232-8-rad"],
+      "models": ["3d/oklopna-vozila/oklopna-kola/sd-kfz-232-8-rad"],
       "statistics": ["sdkfz-232-8rad"]
     },
     {
       "name": "Sd.Kfz. 233",
+      "category": "armoredCar",
       "country": "Nemačka",
       "armies": ["Nemci"],
       "whereWhen": "Grenadirski puk 92 u Splitu i Dalmaciji, septembar 1943",
       "sources": "[BK 0027](https://bandenkampf.blogspot.com/2015/08/bk0027.html), [BK 0031](https://bandenkampf.blogspot.com/2015/08/bk0031.html), [BK 0134](https://bandenkampf.blogspot.com/2016/02/bk0134.html)",
-      "models": ["3d/oklopna-vozila/sd-kfz-233"],
+      "models": ["3d/oklopna-vozila/oklopna-kola/sd-kfz-233"],
       "statistics": ["sdkfz-233"]
     },
     {
       "name": "Sd.Kfz. 234/2 Puma",
+      "category": "armoredCar",
       "country": "Nemačka",
       "whereWhen": "Nije potvrđena na jugoslovenskom ratištu; imala ju je i 1. SS oklopna divizija, koja se početkom 1945. borila u Mađarskoj; model je u katalogu.",
       "sources": "[Wikipedia](https://en.wikipedia.org/wiki/Sd.Kfz._234)",
@@ -143,63 +159,71 @@
     },
     {
       "name": "Sd.Kfz. 234/3",
+      "category": "armoredCar",
       "country": "Nemačka",
       "whereWhen": "Prisustvo na jugoslovenskom ratištu nije provereno; model je u katalogu.",
-      "models": ["3d/oklopna-vozila/sd-kfz-234-3"],
+      "models": ["3d/oklopna-vozila/oklopna-kola/sd-kfz-234-3"],
       "statistics": ["sdkfz-234-3"]
     },
     {
       "name": "Sd.Kfz. 234/4",
+      "category": "armoredCar",
       "country": "Nemačka",
       "whereWhen": "Prisustvo na jugoslovenskom ratištu nije provereno; model je u katalogu.",
-      "models": ["3d/oklopna-vozila/sd-kfz-234-4"],
+      "models": ["3d/oklopna-vozila/oklopna-kola/sd-kfz-234-4"],
       "statistics": ["sdkfz-234-4"]
     },
     {
       "name": "Sd.Kfz. 247 Ausf. B",
+      "category": "armoredCar",
       "country": "Nemačka",
       "whereWhen": "Prisustvo na jugoslovenskom ratištu nije provereno; model je u katalogu.",
-      "models": ["3d/oklopna-vozila/sd-kfz-247-ausf-b"],
+      "models": ["3d/oklopna-vozila/oklopna-kola/sd-kfz-247-ausf-b"],
       "statistics": ["sdkfz-247"]
     },
     {
       "name": "Sd.Kfz. 250",
+      "category": "halfTrack",
       "modelLabels": {"sd-kfz-250-11":"Sd.Kfz. 250/11","sd-kfz-250-9":"Sd.Kfz. 250/9","sd-kfz-250-7":"Sd.Kfz. 250/7"},
       "country": "Nemačka",
       "armies": ["Nemci", "partizani"],
       "whereWhen": "Zarobljen primerak sa topom PaK 38; 250/9 divizije Nordland u Topolovcu kod Siska, novembar 1943. Među plenom su navedeni Sd.Kfz. 250 s PaK-om od 75 mm i 250 n.A.",
       "sources": "[Tanks Encyclopedia](https://tanks-encyclopedia.com/ww2-germany-sdkfz250-mit-5-cm-pak-38/), [BK 0231](https://bandenkampf.blogspot.com/2017/07/bk0231.html), [BK 0366](https://bandenkampf.blogspot.com/2018/09/bk0366.html), [Dimitrijević, str. 455](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=455), [Dimitrijević, str. 456](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456)",
-      "models": ["3d/oklopna-vozila/sd-kfz-250", "3d/oklopna-vozila/sd-kfz-250-11", "3d/oklopna-vozila/sd-kfz-250-9", "3d/oklopna-vozila/sd-kfz-250-7"],
-      "defaultModel": "3d/oklopna-vozila/sd-kfz-250",
+      "models": ["3d/oklopna-vozila/polugusenicari/sd-kfz-250", "3d/oklopna-vozila/polugusenicari/sd-kfz-250-11", "3d/oklopna-vozila/polugusenicari/sd-kfz-250-9", "3d/oklopna-vozila/polugusenicari/sd-kfz-250-7"],
+      "defaultModel": "3d/oklopna-vozila/polugusenicari/sd-kfz-250",
       "statistics": ["sdkfz-250", "sdkfz-250-7"]
     },
     {
       "name": "Sd.Kfz. 251",
+      "category": "halfTrack",
       "modelLabels": {"sd-kfz-251":"Sd.Kfz. 251","sd-kfz-251-1-ausf-a":"Sd.Kfz. 251/1 Ausf. A","sd-kfz-251-1-stuka-zu-fu":"Sd.Kfz. 251/1 „Stuka zu Fuß”","sd-kfz-251-8-sanitetski":"Sd.Kfz. 251/8 Krankenpanzerwagen","sd-kfz-251-17":"Sd.Kfz. 251/17"},
       "country": "Nemačka",
       "armies": ["Nemci", "partizani"],
       "whereWhen": "Partizani su ga zaplenili; 11. oklopna divizija 1941; 251/1 i 251/10 učnog puka 901 u Bosni, decembar 1943. Fotografija prikazuje zaplenjeni 251/17 s PVO topom od 20 mm. Popis plena navodi 251/17, 251/22 i osnovno vozilo.",
       "sources": "[Wikipedia](https://en.wikipedia.org/wiki/Sd.Kfz._251), [BK 0110](https://bandenkampf.blogspot.com/2015/12/bk0110.html), [BK 0179](https://bandenkampf.blogspot.com/2016/07/bk0179.html), [BK 0249](https://bandenkampf.blogspot.com/2017/08/bk0249.html), [Dimitrijević, str. 47](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=47), [Dimitrijević, str. 455](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=455), [Dimitrijević, str. 456](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456)",
-      "models": ["3d/oklopna-vozila/sd-kfz-251", "3d/oklopna-vozila/sd-kfz-251-1-ausf-a", "3d/oklopna-vozila/sd-kfz-251-1-stuka-zu-fu", "3d/oklopna-vozila/sd-kfz-251-8-sanitetski", "3d/oklopna-vozila/sd-kfz-251-17"],
-      "defaultModel": "3d/oklopna-vozila/sd-kfz-251",
+      "models": ["3d/oklopna-vozila/polugusenicari/sd-kfz-251", "3d/oklopna-vozila/polugusenicari/sd-kfz-251-1-ausf-a", "3d/oklopna-vozila/polugusenicari/sd-kfz-251-1-stuka-zu-fu", "3d/oklopna-vozila/polugusenicari/sd-kfz-251-8-sanitetski", "3d/oklopna-vozila/polugusenicari/sd-kfz-251-17"],
+      "defaultModel": "3d/oklopna-vozila/polugusenicari/sd-kfz-251",
       "statistics": ["sdkfz-251", "sdkfz-251-1-a", "sdkfz-251-1-stuka", "sdkfz-251-8", "sdkfz-251-17"]
     },
     {
       "name": "Sd.Kfz. 252",
+      "category": "halfTrack",
       "country": "Nemačka",
       "whereWhen": "Prisustvo na jugoslovenskom ratištu nije provereno; model je u katalogu.",
-      "models": ["3d/oklopna-vozila/sd-kfz-252"],
+      "models": ["3d/oklopna-vozila/polugusenicari/sd-kfz-252"],
       "statistics": ["sdkfz-252"]
     },
     {
       "name": "Sd.Kfz. 253",
+      "category": "halfTrack",
       "country": "Nemačka",
       "whereWhen": "Prisustvo na jugoslovenskom ratištu nije provereno; model je u katalogu.",
-      "models": ["3d/oklopna-vozila/sd-kfz-253"],
+      "models": ["3d/oklopna-vozila/polugusenicari/sd-kfz-253"],
       "statistics": ["sdkfz-253"]
     },
     {
       "name": "Sd.Kfz. 254",
+      "category": "armoredCar",
       "country": "Nemačka",
       "armies": ["Nemci"],
       "whereWhen": "April 1941. Oklopno osmatračko vozilo 11. oklopne divizije kod Caribroda i 14. kod Virovitice. Razvijeno na osnovi austrijskog tegljača Saurer RR-7.",
@@ -207,21 +231,24 @@
     },
     {
       "name": "Sd.Kfz. 263 (8-Rad)",
+      "category": "armoredCar",
       "country": "Nemačka",
       "whereWhen": "Prisustvo na jugoslovenskom ratištu nije provereno; model je u katalogu.",
-      "models": ["3d/oklopna-vozila/sd-kfz-263-8-rad"],
+      "models": ["3d/oklopna-vozila/oklopna-kola/sd-kfz-263-8-rad"],
       "statistics": ["sdkfz-263-8rad"]
     },
     {
       "name": "Steyr ADGZ",
+      "category": "armoredCar",
       "country": "Austrija",
       "whereWhen": "Nemačke policijske jedinice na Balkanu; mesto i vreme u Jugoslaviji nisu provereni. Prilog potvrđuje ADGZ u plenu JA iz 1945, bez mesta i okolnosti zaplene.",
-      "models": ["3d/oklopna-vozila/steyr-adgz"],
+      "models": ["3d/oklopna-vozila/oklopna-kola/steyr-adgz"],
       "statistics": ["steyr-adgz"],
       "sources": "[Dimitrijević, str. 456](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456)"
     },
     {
       "name": "Lynx II",
+      "category": "armoredCar",
       "country": "Kanada",
       "armies": ["Partizani"],
       "whereWhen": "Dva komandna oklopna automobila na listi tereta savezničkog broda koji je stigao u Šibenik 12. aprila 1945. Konkretna ratna borbena upotreba nije utvrđena.",
@@ -229,21 +256,24 @@
     },
     {
       "name": "Universal Carrier",
+      "category": "armoredCar",
       "country": "Britanija",
       "armies": ["Partizani"],
-      "models": ["3d/oklopna-vozila/universal-carrier"],
+      "models": ["3d/oklopna-vozila/oklopna-kola/universal-carrier"],
       "statistics": ["universal-carrier"],
       "whereWhen": "Prva tenkovska brigada koristila je dva kao tegljače PaK 40. Ratna fotografija Danila Gavrovića prikazuje partizanski primerak na prilazima Sarajevu 1945.",
       "sources": "[Aleksandar Radić, Arsenal 38, str. 15–16](https://www.odbrana.mod.gov.rs/arsenal/38/106%20Odbrana%20Arsenal%2038.pdf#page=16)"
     },
     {
       "name": "Fiat 626W",
+      "category": "truck",
       "country": "Italija",
       "whereWhen": "Oklopni kamion od 3 t, popisan kao plen JA iz 1945.",
       "sources": "[Dimitrijević, str. 456](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456)"
     },
     {
       "name": "Fiat 665NM Protetto",
+      "category": "truck",
       "country": "Italija",
       "armies": ["Italijani"],
       "whereWhen": "Literatura navodi dodelu Fiat 665NM Scudato divizijama „Murge” i „Re” i upotrebu na Balkanu. Učešće tipa na Neretvi u februaru 1943. ostaje nepotvrđeno. Fiat 665 popisan je kao oklopni kamion od 5 t u plenu JA iz 1945.",
@@ -251,52 +281,60 @@
     },
     {
       "name": "Lancia 1ZM",
+      "category": "armoredCar",
       "country": "Italija",
       "whereWhen": "Oklopni automobil popisan kao plen JA iz 1945.",
       "sources": "[Dimitrijević, str. 456](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456)"
     },
     {
       "name": "Renault UE / AMX UE",
+      "category": "tankette",
       "country": "Francuska",
       "whereWhen": "Tegljač popisan kao plen JA iz 1945.",
       "sources": "[Dimitrijević, str. 456](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456)"
     },
     {
       "name": "Sd.Kfz. 7",
+      "category": "halfTrack",
       "country": "Nemačka",
       "whereWhen": "Fotografisan u vuči artiljerijskog oruđa na defileu u Kragujevcu 1. maja 1945.",
       "sources": "[Dimitrijević, str. 48](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=48)"
     },
     {
       "name": "Sd.Kfz. 9",
+      "category": "halfTrack",
       "country": "Nemačka",
       "whereWhen": "Poluguseničar popisan kao plen JA iz 1945.",
       "sources": "[Dimitrijević, str. 456](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456)"
     },
     {
       "name": "Sd.Kfz. 10",
+      "category": "halfTrack",
       "country": "Nemačka",
       "whereWhen": "U plenu JA iz 1945. popisani su osnovni Sd.Kfz. 10 i 10/5 u zapisu s četvorocevnim Flakom 38. Konfiguracija i mesto upotrebe traže dodatnu potvrdu.",
       "sources": "[Dimitrijević, str. 456](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456)"
     },
     {
       "name": "Sd.Kfz. 221",
+      "category": "armoredCar",
       "country": "Nemačka",
       "whereWhen": "U popisu plena JA iz 1945. naveden zajedno sa Sd.Kfz. 222 i 223.",
       "sources": "[Dimitrijević, str. 456](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456)"
     },
     {
       "name": "Sd.Kfz. 223",
+      "category": "armoredCar",
       "country": "Nemačka",
       "whereWhen": "U popisu plena JA iz 1945. naveden zajedno sa Sd.Kfz. 221 i 222.",
       "sources": "[Dimitrijević, str. 456](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456)"
     },
     {
       "name": "Steyr Raupenschlepper Ost (RSO)",
+      "category": "truck",
       "country": "Nemačka",
       "whereWhen": "Gusenični tegljač popisan kao plen JA iz 1945.",
       "sources": "[Dimitrijević, str. 456](https://arhivvojvodine.org.rs/wp-content/uploads/2025/01/Oklopne-jedinice-JNA_compressed.pdf#page=456)",
-      "models": ["3d/kamioni/steyr-rso"],
+      "models": ["3d/obicna-vozila/kamioni/steyr-rso"],
       "statistics": ["steyr-rso"]
     }
   ]

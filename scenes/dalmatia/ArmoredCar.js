@@ -6,6 +6,7 @@ import wheelMotion from '/core3d/actor/derived/wheelMotion.js'
 import UprightCamera from './UprightCamera.js'
 import { vehicles } from '/core3d/actor/derived/ww2Vehicles.js'
 import statistics from '/data/modelStatistics.json' with { type: 'json' }
+import * as partNames from '/core3d/assets/partNames.js'
 
 /** The captured armoured cars to choose from, by the id of their choice: the pool's vehicle of each. */
 export const armoredCars = { sdkfz222: 'sdkfz-222', sdkfz231: 'sdkfz-231', sdkfz233: 'sdkfz-233', panhard178: 'panhard-178' }
@@ -36,7 +37,7 @@ function hung(car) {
   const body = new THREE.Group().add(car)
   body.updateMatrixWorld(true)
   const wheels = []
-  body.traverse(part => part.name.startsWith('wheel-') && part.userData.radius && wheels.push(part))
+  body.traverse(part => partNames.isWheel(part.name) && part.userData.radius && wheels.push(part))
   const places = wheels.map(part => part.getWorldPosition(new THREE.Vector3()))
   const radius = wheels[0].userData.radius * wheels[0].getWorldScale(new THREE.Vector3()).y
   const x = Math.max(...places.map(at => Math.abs(at.x)))

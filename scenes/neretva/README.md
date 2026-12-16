@@ -4,6 +4,8 @@
 
 **Napad iz vazduha:** dok Nemci drže rovove, povremeno dolazi Ju 87 ([AirAttack](AirAttack.js)), obrušava se na branioce ispred rovova i bombom im smanjuje snagu; igrač ga može oboriti klikom. Konkretan napad nije rekonstruisan.
 
+**Izgled bojišta:** [mirniji snežni pejzaži i zakloni](../../assets/images/background/neretva-mirno/README.md) koriste velike povezane površine snega i zemlje; zakloni imaju sneg i zemlju uz osnovu. Prelazni crtež mosta i putanja prelaska ostaju sačuvani.
+
 **Likovi:** protivnici su odrasli, prekaljeni vojnici ozbiljnih, pretećih lica, bez karikature. Četnici imaju guste brade i brkove, čitljive i u daljini, koji polaze sa obraza i brade, a ne liče na maramu; to je izbor prikaza igre.
 
 **Sneg:** u sva tri kadra nepravilni snežni pojasevi prate udaljena brda i planine. U oba borbena pogleda široke snežne površine vide se i u prvom planu sve do donje ivice, sa otkrivenom zemljom i travom između njih; kod mosta sneg se vidi i na bližoj obali i putu. To je vlasnikov izbor izgleda. Most i putanja prelaska čuvaju prethodni crtež, a obale i tlo svoju kompoziciju. Izvori, maske i ponovljiva priprema čuvaju prethodne slike i tačne zahteve generatoru. Izgled je pregledan sa likovima u 1280 × 720 i 1024 × 768; ponašanje igre nije menjano.

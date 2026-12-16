@@ -10,6 +10,7 @@ import { wearMarkings } from '/core3d/markings.js'
 import turretAim from '/core3d/actor/derived/turretAim.js'
 import { Smoke } from '/core3d/Particles.js'
 import EngineSound from '/core3d/physics/EngineSound.js'
+import * as partNames from '/core3d/assets/partNames.js'
 
 const wheelFront = { x: .75, y: .1, z: 1.25 }
 const wheelBack = { x: .75, y: .1, z: -1.25 }
@@ -59,8 +60,8 @@ export default class Tank extends Vehicle {
       dead: false,
     }
     this.tracks = tracks(mesh, pose)
-    const turret = this.mesh.getObjectByName('turret')
-    this.turret = turret && turretAim(turret, turret.getObjectByName('gun'))
+    const turret = this.mesh.getObjectByName(partNames.turret)
+    this.turret = turret && turretAim(turret, turret.getObjectByName(partNames.gun))
     this.engine = new EngineSound(this, 'engine-6000.mp3', { volume: tankEngineVolume })
     this.smokeLeft = this.createSmoke()
     this.smokeLeft.mesh.translateX(.4)
@@ -80,7 +81,7 @@ export default class Tank extends Vehicle {
 
   /** The centre of the muzzle ring, which goes down with the gun. */
   get muzzle() {
-    return this.mesh.getObjectByName('muzzle')?.getWorldPosition(new Vector3())
+    return this.mesh.getObjectByName(partNames.muzzle)?.getWorldPosition(new Vector3())
   }
 
   /** Turns the turret and raises the gun toward `point`, in world coordinates, for `dt` seconds. */

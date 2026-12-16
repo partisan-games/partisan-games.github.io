@@ -30,7 +30,7 @@ for (const slug of ['hotchkiss-h35', 'is-2-lowpoly', 'renault-ft'])
   test(`${slug}: shared tank driving, aiming, firing and wreck controls`, async({ page }) => {
     const errors = []
     page.on('pageerror', error => errors.push(error.message))
-    await page.goto(`/pages/catalog.html#3d/tenkovi/${slug}`)
+    await page.goto(`/pages/catalog.html#3d/tenkovi/tenkovi/${slug}`)
     await page.waitForFunction(() => window.tankInspection?.stage.meshOf(window.tankInspection.block))
     const idle = await sample(page)
     await hold(page, 'ArrowLeft')

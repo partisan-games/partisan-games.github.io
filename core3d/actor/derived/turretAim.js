@@ -1,4 +1,5 @@
 import { MathUtils, Vector3 } from 'three'
+import * as partNames from '/core3d/assets/partNames.js'
 
 /** How far a turret turns in a second, in radians: a full turn in about 20 s, as a hand-cranked one (owner). */
 export const turretSpeed = .3
@@ -11,7 +12,7 @@ const local = new Vector3()
 const pivot = new Vector3()
 
 /** Which way along z the barrel of `gun` points in its model, +1 or -1, as its `muzzle` stands; -1 where there is none. */
-const facing = gun => (gun.getObjectByName('muzzle')?.position.z ?? -1) > 0 ? 1 : -1
+const facing = gun => (gun.getObjectByName(partNames.muzzle)?.position.z ?? -1) > 0 ? 1 : -1
 
 /** How far `gun` may rise above or sink below level, in radians, from the degrees in its `elevation`; none if it has none. */
 const limitsOf = gun => (gun.userData.elevation ?? [0, 0]).map(degToRad)

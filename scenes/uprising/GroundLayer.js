@@ -25,9 +25,9 @@ export default class GroundLayer {
     this.surface = surface
     this.width = width
     this.height = height
-    this.earth = image('ustanak-tlo.png')
-    this.wall = image('ustanak-tlo-zid.png')
-    this.rim = image('ustanak-tlo-ivica.png')
+    this.earth = image('ustanak-mirno/tlo.png')
+    this.wall = image('ustanak-mirno/zid.png')
+    this.rim = image('ustanak-mirno/ivica.png')
     this.cuts = []
     this.dirty = true
     this.canvas = null

@@ -7,7 +7,7 @@ const four = ms => [ms, ms, ms, ms]
 /** Standing supplements retain the combat atlas's scale and ground contact. */
 const standing = (view, src, muzzle) => ({
   view, src, width: 440, height: 400, gutter: 4,
-  anchor: { x: 220, y: 340 }, bounds: [0, -60, 440, 340],
+  anchor: { x: 220, y: 340 }, bounds: italianMovement.bounds, standingPixels: italianMovement.standingPixels,
   clips: {
     idle: { row: 0, ms: four(700), loop: true },
     attack: { row: 1, ms: [90, 70, 120, 120], muzzle },
@@ -18,7 +18,7 @@ const italianStandingFront = standing('front', 'game-ready/vojnici/italijanski-s
 
 const reactions = (view, src) => ({
   view, src, width: 440, height: 400, gutter: 4,
-  anchor: { x: 220, y: 340 }, bounds: [0, -60, 440, 340],
+  anchor: { x: 220, y: 340 }, bounds: italianMovement.bounds, standingPixels: italianMovement.standingPixels,
   clips: {
     hit: { row: 0, ms: [70, 80, 90, 80] },
     dead: { row: 1, ms: [100, 180, 220, 350] },
@@ -28,23 +28,23 @@ const italianReactions = reactions('side', 'game-ready/vojnici/italijanski-strel
 const italianReactionsFront = reactions('front', 'game-ready/vojnici/italijanski-strelac-reactions-spreda.webp')
 const italianRun = {
   view: 'side', src: 'game-ready/vojnici/italijanski-strelac-run.webp',
-  width: 440, height: 400, gutter: 4, anchor: { x: 220, y: 340 }, bounds: [0, -60, 440, 340],
+  width: 440, height: 400, gutter: 4, anchor: { x: 220, y: 340 }, bounds: italianMovement.bounds, standingPixels: italianMovement.standingPixels,
   clips: { run: { row: 0, ms: Array(8).fill(80), stride: 1.8, loop: true } },
 }
 const italianRiseFront = {
   view: 'front', src: 'game-ready/vojnici/italijanski-strelac-rise-spreda.webp',
-  width: 440, height: 400, gutter: 4, anchor: { x: 220, y: 340 }, bounds: [0, -60, 440, 340],
+  width: 440, height: 400, gutter: 4, anchor: { x: 220, y: 340 }, bounds: italianMovement.bounds, standingPixels: italianMovement.standingPixels,
   clips: { standUp: { row: 0, ms: four(150) } },
 }
 
-/** The Italian rifleman shares the skirmisher's 2.2 × 2 m box; the sheet retains detail at 5×, his walk in its own. */
+/** The Italian rifleman's clips share one measured adult scale and foot anchor within the skirmisher's body box. */
 const italianRifleman = {
   uniform: italianField, firearm: 'carcanoM91',
   view: 'side', src: 'game-ready/vojnici/italijanski-strelac-sprites.webp', sound: gunSounds.rifle.shot, soundVolume: .25,
-  width: 440, height: 400, gutter: 4, anchor: { x: 220, y: 340 }, bounds: [0, -60, 440, 340],
+  width: 440, height: 400, gutter: 4, anchor: { x: 220, y: 340 }, bounds: italianMovement.bounds, standingPixels: italianMovement.standingPixels,
   clips: {
     crouch: { row: 0, ms: four(350), loop: true },
-    crouchAttack: { row: 1, ms: four(100), muzzle: { x: 288, y: 223, flash: .38 } },
+    crouchAttack: { row: 1, ms: four(100), muzzle: { x: 306, y: 186, flash: .38 } },
     crouchHit: { row: 2, ms: [70, 80, 90, 80] },
     crouchDead: { row: 3, ms: four(200) },
   },
