@@ -1,0 +1,23 @@
+{
+  "kadar.webp": {
+    "size": [
+      1280,
+      720
+    ],
+    "sha256": "192296332b0be2f61edd7d03eed7f65de95493d13cf586378e0db0b89b640159"
+  },
+  "nemci.png": {
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "cd08c3ed2e4a149ffd8909e147fbaa1c33960a66faca82eea0488f7f314d3cc3"
+  },
+  "nemci.webp": {
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "517f87617f6fb023caa86cf3b7caa18f0bcf7d30e1021799fc7ae5814c22afcd"
+  }
+}

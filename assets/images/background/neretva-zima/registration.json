@@ -1,0 +1,30 @@
+{
+  "cetnici.png": {
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "b2298096b12fc5f8cf02e07c76370b8b707551abea89f163e01cf393cc62262e"
+  },
+  "cetnici.webp": {
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "7eb750e516a619d12d54c47e8893cdb7ed322dbe2c1f9406a2801ee7b8b4e586"
+  },
+  "nemci.png": {
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "a1d01f302b81e0340ba0ac723537fe6960f1d036d0731799fd03d4d33e56a8aa"
+  },
+  "nemci.webp": {
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "559818c101341add466662eb084f4c1a324f0a88921d1637ca6dd63d94e14fc3"
+  }
+}

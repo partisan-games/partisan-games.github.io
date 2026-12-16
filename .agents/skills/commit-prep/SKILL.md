@@ -11,7 +11,7 @@ Kada se komituje i šta obuhvata, i kada „uradi komit” znači komit bez prov
 
 ## Postupak
 
-1. **Pregled koda.** Iz `git status` i `git diff --stat` pročitaj diff samo koda, testova i pravila (`.js`, `.mjs`, `.py`, `.html`, `package.json`, skilovi i `docs` sa pravilima), svih izmena, i tuđih. Ne čitaj binarne fajlove, sličice, README modela ni izveštaje koje skripte generišu (`SPREMNOST-MODELA.md`, `modelReadiness.json`, `thumbnails.json`). Očima tražiš samo ono što provere ne hvataju: zaostao privremeni kod, slučajno izmenjen fajl i komentar koji izmena čini netačnim. Nađena regresija blokira komit i popravlja se, ne odlaže se u plan.
+1. **Pregled koda.** Iz `git status` i `git diff --stat` pročitaj diff samo koda, testova i pravila (`.js`, `.mjs`, `.py`, `.html`, `package.json`, skilovi i `docs` sa pravilima), svih izmena, i tuđih. Ne čitaj binarne fajlove, sličice, README modela ni izveštaje koje skripte generišu (`modelReadiness.json`, `thumbnails.json`). Očima tražiš samo ono što provere ne hvataju: zaostao privremeni kod, slučajno izmenjen fajl i komentar koji izmena čini netačnim. Nađena regresija blokira komit i popravlja se, ne odlaže se u plan.
 2. **Novi fajlovi** po [pravilima komita](../../../docs/DOCS.md#rad-agenata); prepisan postojeći fajl se vraća iz gita pre komita.
 3. **Dokaz ispravke**, samo za ispravku čiji test tokom rada nije već viđen kako pada bez nje; test koji je pao pre ispravke je dokaz. Inače:
    - kopiraj izmenjene fajlove u scratchpad, vrati ispravku, pokreni samo taj test i kopiraj fajlove nazad;

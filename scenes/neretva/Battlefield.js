@@ -17,11 +17,11 @@ function haze(ctx, width, height, stops) {
 }
 
 function shadow(ctx, { x, groundY, width, height }) {
-  ctx.fillStyle = '#28211838'
+  ctx.fillStyle = '#28354038'
   ctx.beginPath()
   ctx.ellipse(x, groundY, width * .49, height * .061, 0, 0, Math.PI * 2)
   ctx.fill()
-  ctx.fillStyle = '#241c1548'
+  ctx.fillStyle = '#202b3b48'
   ctx.beginPath()
   ctx.ellipse(x, groundY - height * .015, width * .43, height * .037, 0, 0, Math.PI * 2)
   ctx.fill()
@@ -82,7 +82,7 @@ export default class Battlefield {
     const ctx = canvas.getContext('2d')
     if (this.posts.length) {
       haze(ctx, width, height, [[0, '#a5b5c544'], [.18, '#98a6af21'], [.48, '#98a6af00'],
-        [.71, '#26201200'], [1, '#26201263']])
+        [.71, '#52678000'], [1, '#52678024']])
       if (this.crater.naturalWidth) {
         ctx.save()
         ctx.imageSmoothingEnabled = false

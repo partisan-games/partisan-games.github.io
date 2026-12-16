@@ -23,7 +23,6 @@ Zajednička osnova za razvoj 2D i 3D igara, sa istorijski zasnovanim sadržajem.
 | UI | [UI](UI.md) | Odobravanje elemenata i tekstova, prozori, komande, naslovna i novčići. |
 | Provere | [TESTING](TESTING.md) | Komande, pokrivenost i ograničenja provera. |
 | Katalog | [KATALOG](KATALOG.md) | Upotreba kataloga i dodavanje priča za blokove. |
-| Spremnost modela | [SPREMNOST-MODELA](SPREMNOST-MODELA.md) | Lista low poly i game-ready modela sa linkovima do kataloga. |
 | Otvoreni poslovi | [PLAN](PLAN.md) | Jedini plan agenata, po sekcijama. |
 | Nazivi iz razgovora | [POJMOVNIK](POJMOVNIK.md) | Vlasnikovi nazivi i gde su u kodu. |
 

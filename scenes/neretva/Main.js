@@ -77,6 +77,10 @@ const armies = {
   nemci: { rises: { far: .02, near: .03 }, calm: 0, kind: 'trench' },
   cetnici: { rises: { far: .01, near: .015 }, calm: 3, kind: 'stones' },
 }
+const armyBackgrounds = {
+  nemci: 'background/neretva-zima/nemci.webp',
+  cetnici: 'background/neretva-zima/cetnici.webp',
+}
 
 export default class NeretvaScene extends Scene2D {
   constructor() {
@@ -112,7 +116,7 @@ export default class NeretvaScene extends Scene2D {
     const { kind, ...army } = armies[faction]
     return {
       ...army,
-      background: new Background(`background/neretva-mirno/${faction}.webp`),
+      background: new Background(armyBackgrounds[faction]),
       near: this.praviSvabe(8, sideProjection({ pxPerMeter, groundY: viewport.height * view.rows.near }), { scale: 1, faction, kind }),
       far: this.praviSvabe(12, sideProjection({ pxPerMeter: pxPerMeter / 2, groundY: viewport.height * view.rows.far }),
         { scale: .5, faction, kind }),

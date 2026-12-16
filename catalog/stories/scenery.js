@@ -88,16 +88,17 @@ export const scenery = [
     ['srem-jesen-pozadina', 'Srem (jesen 1944)', 'sremski-front-1944-static.webp', 'srem-mirno/jesen-1944.webp', 'srem-crno-belo/jesen-1944.webp'],
     ['srem-prolece-pozadina', 'Srem (proleće 1945)', 'sremski-front-1945-static.webp', 'srem-mirno/prolece-1945.webp', 'srem-crno-belo/prolece-1945.webp'],
     ['batina-pozadina', 'Batina', 'batina-1944/base.webp', 'srem-mirno/batina.webp', 'srem-crno-belo/batina.webp'],
-    ['neretva-nemci-pozadina', 'Neretva (Nemci)', 'neretva-1943-nemci.webp', 'neretva-mirno/nemci.webp'],
-    ['neretva-cetnici-pozadina', 'Neretva (četnici)', 'neretva-1943-cetnici.webp', 'neretva-mirno/cetnici.webp'],
-  ].map(([id, name, original, revised, monochrome]) => ({
+    ['neretva-nemci-pozadina', 'Neretva (Nemci)', 'neretva-1943-nemci.webp', 'neretva-mirno/nemci.webp', 'neretva-proba/nemci.webp', 'neretva-zima/nemci.webp'],
+    ['neretva-cetnici-pozadina', 'Neretva (četnici)', 'neretva-1943-cetnici.webp', 'neretva-mirno/cetnici.webp', null, 'neretva-zima/cetnici.webp'],
+  ].map(([id, name, original, revised, monochrome, winter]) => ({
     id, name, block: pictureModule, catalogGroup: ['Scenografija', 'Pozadine'],
     looks: [
+      ...winter ? [{ id: 'zimska', name: 'Zimska (u boji)', value: `background/${winter}` }] : [],
       ...monochrome ? [{ id: 'crno-bela', name: 'Crno-bela (novi crtež)', value: `background/${monochrome}` }] : [],
       { id: 'mirnija', name: 'Mirnija', value: `background/${revised}` },
       { id: 'original', name: 'Original', value: `background/${original}` },
     ],
-    create: (stage, _way, src = `background/${monochrome ?? revised}`) => picture(stage, src, { scale: .3, onGround: false }),
+    create: (stage, _way, src = `background/${winter ?? monochrome ?? revised}`) => picture(stage, src, { scale: .3, onGround: false }),
   })),
   {
     id: 'presek-zemlje-ustanak', name: 'Presek zemlje', block: pictureModule,

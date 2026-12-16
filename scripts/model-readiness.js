@@ -304,10 +304,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
       import('/catalog/stories/index.js'), import('/catalog/catalog.js'),
     ])
     const report = markdownReport(matches, slug, catalogLinks(kinds, lastingAddressOf, slug))
+    // the report is read once, as printed; only the catalogue's data is kept (owner)
     if (!args.includes('--write')) console.log(report)
-    else await Promise.all([
-      writeFile(new URL('../docs/SPREMNOST-MODELA.md', import.meta.url), report + '\n'),
-      writeFile(new URL('../data/modelReadiness.json', import.meta.url), JSON.stringify(catalogData(list), null, 2) + '\n'),
-    ])
+    else await writeFile(new URL('../data/modelReadiness.json', import.meta.url), JSON.stringify(catalogData(list), null, 2) + '\n')
   }
 }
