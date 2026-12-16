@@ -168,14 +168,15 @@ const vlado = {
   options: [],
 }
 
-// his cap is of his model as marshal, and of his clothes as commander
+// his cap is of his model as marshal, and an accessory as commander
+// the commander first, his default look (owner)
 const tito = {
-  uniform: marshalLowpolyUniform,
+  uniform: commanderUniform,
   looks: [
-    { id: 'marsalska-1944', name: 'Maršalska 1944', uniform: marshalLowpolyUniform, ...armedFigure(marshalLowpolyModule.description),
-      dressOf: ({ unit = marshal1944, face = tito1943Face }) => marshalLowpolyDressOf({ unit, face }) },
     { id: 'komandant', name: 'Komandant', uniform: commanderUniform, ...armedFigure(marshalLowpolyModule.description),
       dressOf: commanderDressOf },
+    { id: 'marsal', name: 'Maršal', uniform: marshalLowpolyUniform, ...armedFigure(marshalLowpolyModule.description),
+      dressOf: ({ unit = marshal1944, face = tito1943Face }) => marshalLowpolyDressOf({ unit, face }) },
   ],
   options: [
     { id: 'unit', name: 'Oznake', choices: [

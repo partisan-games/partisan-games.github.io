@@ -6,15 +6,18 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js'
 import { createPageElements } from './helpers/dom.js'
 
-test('a pool vehicle has the health of its class, and only one with a gun fires it from its muzzle', async() => {
+test('a pool vehicle has the health of its class, and only one with a gun fires it from its muzzle, a machine gun in bursts', async() => {
   createPageElements()
   const { vehicles, descriptionOf } = await import('/core3d/actor/derived/ww2Vehicles.js')
-  const { toughness } = await import('/core/gameplay/durability.js')
+  const { toughness, hits } = await import('/core/gameplay/durability.js')
+  const { gunSounds } = await import('/core/actor/gunSounds.js')
   for (const [id, { kind, shell, muzzle }] of Object.entries(vehicles)) {
-    const { body, cannonFlash } = descriptionOf(id)
+    const { body, cannonFlash, attackSound } = descriptionOf(id)
+    const cannon = Boolean(shell) && !hits[shell].bullet
     assert.equal(body.health, toughness(kind).health, id)
     assert.equal(Boolean(body.damage), Boolean(shell), id)
-    assert.deepEqual(cannonFlash?.muzzle, shell ? muzzle : undefined, id)
+    assert.deepEqual(cannonFlash?.muzzle, cannon ? muzzle : undefined, id)
+    if (shell && !cannon) assert.equal(attackSound, gunSounds.burst.shot, id)
     if (shell) assert.equal(body.strikeAhead, -muzzle[2], id)
   }
 })
@@ -50,7 +53,7 @@ test('a pool tank stands on the ground at its real height, its gun ahead along -
   assert.ok(front.distanceToPoint(new THREE.Vector3(...look.muzzle)) < .05, 'its flash at the barrel')
 })
 
-test('every pool gun flashes at the mouth of its barrel, a small ring, not on a broad front of the hull', async t => {
+test('every pool cannon flashes at the mouth of its barrel, a small ring, not on a broad front of the hull', async t => {
   createPageElements()
   t.mock.method(THREE.ImageBitmapLoader.prototype, 'load', (_url, onLoad) => {
     queueMicrotask(() => onLoad({ width: 512, height: 512 }))
@@ -68,7 +71,8 @@ test('every pool gun flashes at the mouth of its barrel, a small ring, not on a 
     })
   const { vehicles } = await import('/core3d/actor/derived/ww2Vehicles.js')
   const { loadedModel, requestModels } = await import('/core3d/assets/models.js')
-  for (const [id, { model, muzzle }] of Object.entries(vehicles).filter(([, { shell }]) => shell)) {
+  const { hits } = await import('/core/gameplay/durability.js')
+  for (const [id, { model, muzzle }] of Object.entries(vehicles).filter(([, { shell }]) => shell && !hits[shell].bullet)) {
     await requestModels([model])
     const mesh = loadedModel(model), mouth = new THREE.Box3()
     mesh.updateMatrixWorld(true)

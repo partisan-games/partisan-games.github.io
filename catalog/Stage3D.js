@@ -93,10 +93,11 @@ export const gradientStops = css => [...css.matchAll(/(rgba?\([^)]*\)|#[\da-f]{3
   .map(([, color, percent]) => [color, Number(percent) / 100])
 
 export default class Stage3D extends Scene3D {
-  constructor({ previewPixelsPerMeter, frame } = {}) {
+  constructor({ previewPixelsPerMeter, frame, openingZoom } = {}) {
     super({ disableEvents: true, showControls: false })
     this.previewPixelsPerMeter = previewPixelsPerMeter
     this.frameSize = frame
+    this.openingZoom = openingZoom
     this.takenMaps = new Map()
     this.keptLook = new Map()
   }
@@ -294,12 +295,15 @@ export default class Stage3D extends Scene3D {
     return true
   }
 
-  /** Frame the actor itself, including the initial altitude of birds and airships, and come two zoom steps nearer. */
+  /**
+   * Frame the actor itself, including the initial altitude of birds and airships, and come nearer by `openingZoom`: two
+   * zoom steps, unless its story sets its own.
+   */
   frame(block) {
     const mesh = this.meshOf(block)
     if (!mesh) return
     const slope = Math.tan(this.camera.fov * Math.PI / 360)
-    if (this.frameBillboard(mesh, slope) || this.frameWhole(mesh, slope)) this.zoomBy(openingZoom3D)
+    if (this.frameBillboard(mesh, slope) || this.frameWhole(mesh, slope)) this.zoomBy(this.openingZoom ?? openingZoom3D)
   }
 
   /** Aims the camera at all of `mesh`, or at its sort's shared frame, from where it just fits; false when it is empty. */

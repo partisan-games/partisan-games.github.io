@@ -4,4 +4,4 @@
 
 Oznake su dodaci ([markings.json](../../../../data/markings.json), [OZNAKE](../../../../pages/oznake.html#ndh-ustase-i-domobrani)), ne deo slika.
 
-[art-source/model.glb](art-source/model.glb) je model sa očišćenim slikama, bez oznaka; [model.glb](model.glb) iz njega pravi [skript](../../../../scripts/pixel-models.py), sa pixel artom upisanim umesto slika. Drugog izgleda nema (vlasnik).
+[art-source/](art-source/) čuva očišćene slike, bez oznaka, po materijalu; iz njih [skript](../../../../scripts/pixel-models.py) crta pixel art upisan u [model.glb](model.glb). Drugog izgleda nema (vlasnik).

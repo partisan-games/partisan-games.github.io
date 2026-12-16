@@ -63,7 +63,7 @@ Posle rigovanja:
 
 ## U igri
 
-- **Kosa kroz kapu** uvlači se pod kapu sa `tuckHair`, u položaju kape (`PartisanWomen.js`).
+- **Kosa kroz kapu** uvlači se pod kapu kod svakog lika, u svakom položaju kape ([PartisanCap.js](../core3d/actor/derived/ww2/PartisanCap.js)) (vlasnik).
 - **Tuđa oprema** se iseca iz modela drugog lika i kači na kost: Kočina futrola (`PistolHolster.js`) kao najveći komad njegovog materijala sa njenog dela teksture, na kukove; ranac SS mitraljesca (`CapturedPack.js`) po materijalima ranca, na gornji deo leđa, srazmerno širini ramena i priljubljen uz leđa kao kod njega.
 - **Lik koji tone.** Zajednički Mixamo klip nosi visinu kukova lika na kom je snimljen, pa lik dužih nogu u njemu tone (SS mitraljezac u `Standing Idle` 8 cm). Dubina se meri privremenim unit testom (najniža tačka kože posle nekoliko `update`), a model dobija podizanje, kao `bareHandsRaise` za gole ruke, ili `clipRaise` po klipu kad ne tone u svakom isto: Radnik u stojećim klipovima tone 5 cm, a čučeći ne ([ResistanceFighter](../core3d/actor/derived/ww2/ResistanceFighter.js)).
 - **Uniforma u drugoj boji** (prepare-german-feldgrau.py) prvo traži delove koji imaju svoj materijal ili geometriju: rukavice su deo materijala koji pomeraju kosti šaka, a partijska traka je zaseban prsten na rukavu, pa se uklanja (`null` u mapama izgleda), a ne boji.

@@ -183,14 +183,6 @@ TURRETS = {
         'gun': [{'y': (-15.5, -12), 'z': (17, None), 'x': (-6, 6)}, {'y': (None, -15), 'z': (17.5, None), 'x': (-2, 2)}],
         'ring': 18.5, 'trunnion': (0, -12, 18.9), 'elevation': (-10, 20),
     },
-    'assets/models/tank/panzer-iv-ausf-g/model.glb': {
-        'turret nodes': ['Object_19', 'Object_25', 'Object_27'], 'gun nodes': ['Object_7', 'Object_39'],
-        'ring': .6, 'trunnion': (.25, 0, .7), 'elevation': (-8, 20),
-    },
-    'assets/models/tank/panzer-iv-h/model.glb': {
-        'turret': [{'z': (7.4, None)}], 'gun': [{'y': (148.5, None), 'x': (115.5, 118.6)}],
-        'ring': 7.4, 'axis': (117.07, 145), 'trunnion': (117.07, 149, 8.4), 'elevation': (-8, 20),
-    },
     'assets/models/tank/m13-40/model.glb': {
         'turret nodes': ['Object_3'], 'gun nodes': ['Object_4'],
         'ring': .065, 'axis': (-.0025, -.003), 'trunnion': (-.0025, -.033, .075), 'elevation': (-10, 20),

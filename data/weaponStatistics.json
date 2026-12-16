@@ -100,6 +100,59 @@
     "source": "https://en.wikipedia.org/wiki/Nagant_M1895",
     "note": "Revolver iz projekta je neodređene marke; brojke su Nagana M1895, revolvera Kraljevske vojske i partizana. Praktična brzina je donja granica infoboksa (14–21)."
   },
+  "p38": {
+    "name": "Walther P38",
+    "whereWhen": "Jugoslovensko ratište. Partizani su ih zaplenjivali od nemačkih jedinica; Tito ga je nosio većim delom rata.",
+    "description": "Nemački pištolj; Tito ga je nosio većim delom rata, verovatno zaplenjen leta 1941.",
+    "type": "Pištolj",
+    "caliber": "9x19",
+    "rounds": "8",
+    "rate": [
+      116,
+      116
+    ],
+    "velocity": 320,
+    "range": [
+      50,
+      50
+    ],
+    "source": "https://en.wikipedia.org/wiki/Walther_P38",
+    "note": "Domet je daljina na koju su nišani podešeni."
+  },
+  "c96": {
+    "name": "Mauser C96",
+    "whereWhen": "Jugoslovensko ratište. Titov C96 „Schnellfeuer” sa drvenom futrolom-kundakom čuva Vojni muzej u Beogradu.",
+    "description": "Nemački pištolj sa drvenom futrolom koja se kači kao kundak; jedan je imao i Tito.",
+    "type": "Pištolj",
+    "caliber": "7,63x25",
+    "rounds": "10",
+    "rate": [
+      120,
+      120
+    ],
+    "velocity": 425,
+    "range": [
+      150,
+      200
+    ],
+    "source": "https://en.wikipedia.org/wiki/Mauser_C96",
+    "note": "Model je obični C96 sa nepomičnim okvirom od 10 metaka; Titov M712 „Schnellfeuer” ima odvojiv okvir od 10 ili 20 metaka i rafal od 900–1000 metaka u minuti."
+  },
+  "waltherPp": {
+    "name": "Walther PP",
+    "whereWhen": "Jugoslovensko ratište. Tito ga je dobio od saradnika pred kraj rata.",
+    "description": "Nemački mali pištolj; Tito ga je dobio od saradnika pred kraj rata.",
+    "type": "Pištolj",
+    "caliber": ".32 ACP",
+    "rounds": "8",
+    "velocity": 320,
+    "range": [
+      50,
+      50
+    ],
+    "source": "https://en.wikipedia.org/wiki/Walther_PP",
+    "note": "Domet je procena po Waltheru P38, jer ga izvor ne daje; brzina zrna je u izvoru bez potvrde."
+  },
   "mp40": {
     "whereWhen": "Jugoslovensko ratište. Partizani su ih zaplenjivali od nemačkih jedinica.",
     "name": "MP 40",

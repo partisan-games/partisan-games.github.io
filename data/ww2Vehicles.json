@@ -96,9 +96,11 @@
     "physicalModel": "panzer-i",
     "kind": "lightTank",
     "paint": "dunkelgrau",
+    "shell": "machineGun",
     "file": "tank/panzer-i-lowpoly/model.glb",
     "size": 1.64,
     "noseDeg": -90,
+    "muzzle": [0.139, 1.453, -0.872],
     "looks": [
       { "id": "pixel", "name": "Pixel art" },
       { "id": "camo", "name": "Kamuflaža", "materials": {
@@ -810,6 +812,16 @@
     "size": 0.995,
     "noseDeg": 180,
     "sizeNote": "u razmeri kompleta, po dužini KS 750 sa prikolicom, 2,385 m"
+  },
+  "horch-108-lowpoly": {
+    "name": "Horch 108 lowpoly",
+    "physicalModel": "horch-108",
+    "kind": "car",
+    "paint": "dunkelgrau",
+    "file": "vehicle/car/horch-108-lowpoly/model.glb",
+    "size": 1.94,
+    "noseDeg": 180,
+    "sizeNote": "visina modela; izvor ne daje mere"
   },
   "horch-108": {
     "name": "Horch 108",

@@ -6,7 +6,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js'
 import { createPageElements } from './helpers/dom.js'
 import { motionFilesFromDisk } from './helpers/motions.js'
-import { germanGuns, ownFirst, partisanGuns } from '/core3d/actor/derived/ww2/weaponPackages.js'
+import { germanGuns, ownFirst, partisanGuns, titoGuns } from '/core3d/actor/derived/ww2/weaponPackages.js'
 import weaponStatistics from '/data/weaponStatistics.json' with { type: 'json' }
 import * as weaponModels from '/core3d/actor/weaponModels.js'
 
@@ -30,11 +30,13 @@ test('every partisan and German soldier of the catalogue offers his army\'s pack
   const kind = { id: 'drugi-svetski-rat-3d', stories: ww2 }
   const packs = { Partizani: partisanGuns, Nemci: germanGuns }
   const soldiers = ww2.filter(story => packs[groupOf(kind, story)[1]])
+  // Tito holds no gun of his own; his package is the partisans' after his own pistols (owner)
+  const own = { 'marsal-tito-3d': titoGuns }
   assert.ok(soldiers.length > 15)
   for (const story of soldiers) {
     const { twoHandedWeapon, rightHandWeapon } = story.block.description ?? {}
     const offered = story.weapons?.map(({ value }) => value).filter(value => value?.model) ?? []
-    const expected = ownFirst(packs[groupOf(kind, story)[1]], twoHandedWeapon ?? rightHandWeapon)
+    const expected = own[story.id] ?? ownFirst(packs[groupOf(kind, story)[1]], twoHandedWeapon ?? rightHandWeapon)
     assert.equal(offered.length, expected.length, story.id)
     assert.ok(offered.every((gun, index) => gun === expected[index]), story.id)
   }
@@ -61,6 +63,7 @@ test('a soldier of the catalogue holds a pistol of his package in his right hand
       const gun = story.weapons.find(weapon => weapon.id === gunId).value
       const views = []
       const stage = { add: (...items) => views.push(...items.filter(item => item.anim)),
+        meshOf: block => views.find(({ body }) => body === block)?.mesh,
         session: { scope: { add() {} } }, scene: new THREE.Scene(), children: [] }
       await story.create(stage, 1, story.looks?.[0]?.value, gun)
       const [view] = views

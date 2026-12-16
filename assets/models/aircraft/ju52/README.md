@@ -2,7 +2,7 @@
 
 [model.glb](model.glb) koriste [katalog](../../../../pages/catalog.html#3d/letelice/ju-52) i nivo Drvar kroz isti prikaz.
 
-Izgledi: model podrazumevano nosi osnovne slike (vlasnik); pixel art je u [pixel-art/model.glb](pixel-art/model.glb), a katalog nudi oba. Oba pravi [pixel-models.py](../../../../scripts/pixel-models.py) iz art-source/model.glb.
+Izgledi: model podrazumevano nosi osnovne slike (vlasnik); pixel art su slike u [pixel-art/](pixel-art/), koje katalog nudi na istom modelu, a crta ih [pixel-models.py](../../../../scripts/pixel-models.py).
 
 ## Poreklo i prava korišćenja
 

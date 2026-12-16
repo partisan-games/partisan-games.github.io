@@ -29,14 +29,19 @@ const poolTravel = (mesh, body) => vehicleTravel(mesh, () => body)
 /** How fast each class drives, as the Hotchkiss and the Renault of the games do. */
 const speeds = { lightTank: 2, mediumTank: 2, heavyTank: 2, armoredCar: 3, car: 3, truck: 3, motorcycle: 3 }
 
-/** How the vehicle `id` looks and fights: a body of its class, whose gun, if it has one, fires as its shot. */
+/**
+ * How the vehicle `id` looks and fights: a body of its class, whose gun, if it has one, fires as its shot: a cannon's
+ * with its bang and flash, a machine gun's, whose shot is a bullet, with a burst.
+ */
 export function descriptionOf(id) {
   const { kind, shell, model, muzzle } = vehicles[id]
   const body = { speed: speeds[kind], ...toughness(kind) }
   const description = { model, animDict: {}, partMotion: tankCondition(poolTravel), deathPose: 'armor', body }
   if (!shell) return description
-  const { damage } = hits[shell]
-  return { ...description, attackSound: gunSounds.cannon.shot, attackProfile: 'cannon', cannonFlash: { muzzle, muzzleNode: 'muzzle' },
+  const { damage, bullet } = hits[shell]
+  const fire = bullet ? { attackSound: gunSounds.burst.shot, attackProfile: 'rifle' }
+    : { attackSound: gunSounds.cannon.shot, attackProfile: 'cannon', cannonFlash: { muzzle, muzzleNode: 'muzzle' } }
+  return { ...description, ...fire,
     body: { ...body, damage: [damage, damage], reach: 40, strikeHeight: muzzle[1], strikeAhead: -muzzle[2], actions: { attack: .8 } } }
 }
 

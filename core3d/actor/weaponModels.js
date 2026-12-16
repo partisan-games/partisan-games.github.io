@@ -67,3 +67,9 @@ export const luger = { file: 'weapon/luger/model.fbx', scale: .18, carries: ['pi
 
 // laid in its file as the Luger lies in the hand, its barrel on the Luger's line, and as long as a Nagant, 235 mm
 export const revolver = { ...luger, file: 'weapon/revolver/model.fbx', scale: .19, firearm: 'nagant', tip: [.88, 1, .51] }
+
+// laid in their files as the Luger lies in the hand (their node Hand), and as long as a C96, 312 mm, and a PP, 170 mm
+export const c96 = { ...luger, file: 'weapon/mauser-c96/model.glb', scale: 12.72, firearm: 'c96', tip: [.9, 1, .5],
+  mergeStill: true }
+export const waltherPp = { ...luger, file: 'weapon/walther-pp/model.glb', scale: .0572, firearm: 'waltherPp',
+  tip: [.9, 1, .5] }

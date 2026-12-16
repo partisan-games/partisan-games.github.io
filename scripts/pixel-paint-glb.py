@@ -4,8 +4,8 @@
 Each triangle is painted in the picture where its UV lies: lit from above and ahead by how it faces, darkened by the
 model's occlusion picture, in a ramp of a few tones of its paint. Each UV island's border is a pixel darker, as a panel
 line, and lit edges a pixel lighter, as worn paint; mud lies low on it and a few light pixels are chipped paint. The
-pictures go beside the GLB, the originals into art-source/ with a copy of the GLB that wears them and reaches its other
-pictures in the folder above, which the catalogue offers as `Osnovna`. The model takes them with `pixelated`.
+pictures go beside the GLB and the originals into art-source/, which data/pixelArt.json names by material and the
+catalogue offers as `Osnovna` on the same model. The model takes them with `pixelated`.
 
 python -B scripts/pixel-paint-glb.py
 """
@@ -123,18 +123,8 @@ def paint_glb(model, ramp, materials):
             shutil.copy(target.parent / picture, sources / picture)
         with Image.open(target.parent / occlusion) as shade:
             paint(found[material], ramp, shade, seed).save(target.parent / picture, lossless=True, method=6)
-    data, size, gltf = read_glb(target)
-    worn = {picture for picture, _ in materials.values()}
-    for image in gltf['images']:
-        if image['uri'] not in worn:
-            image['uri'] = '../' + image['uri']
-    text = json.dumps(gltf, separators=(',', ':')).encode()
-    text += b' ' * (-len(text) % 4)
-    rest = data[20 + size:]
-    (sources / target.name).write_bytes(data[:8] + struct.pack('<II', 20 + len(text) + len(rest), len(text)) + b'JSON'
-                                        + text + rest)
-    pixel_textures.record({target.relative_to(MODELS.parent).as_posix():
-                           (sources / target.name).relative_to(MODELS.parent).as_posix()})
+    pixel_textures.record({target.relative_to(MODELS.parent).as_posix(): {
+        material: (sources / picture).relative_to(MODELS.parent).as_posix() for material, (picture, _) in materials.items()}})
 
 
 if __name__ == '__main__':

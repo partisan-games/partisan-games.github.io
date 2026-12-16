@@ -1,8 +1,11 @@
 /** The two shots a barrel or a rifle moves between: level and raised, which `aimUp` and `aimDown` step through. */
 const aimed = ['straight', 'up']
 
-/** The states a plane passes through on its own, which no button sets: pulling away, flown by keys and falling. */
-const ownStates = ['extend', 'flown', 'falling']
+/**
+ * The states a plane passes through on its own, which no button sets: pulling away, flown by keys and falling; the
+ * catalog and the readiness report leave them out.
+ */
+export const ownStates = ['extend', 'flown', 'falling']
 
 /**
  * Give a single attack one entry; several aimed attacks replace its generic entry. A block that aims `straight` and

@@ -59,8 +59,13 @@ LINKS = {
 # are part of the hull's picture, the box they fill in the tank's frame and the model's units: how far to either side
 # (`across`), how high (`up`) and, where plates at the ends would widen the outline, how far along (`along`); `level`
 # makes the top run straight; `convex` takes the whole band, outlined round its outside, for tracks that are only a band
+# `objects` names the parts that hold the tracks, where they share their material with the hull; `rim` is a solid block
+# with the track painted on its side: the belt runs round the painted track, as a side view of it shows (`painted`), and
+# the block's faces turned to the side stay
 TRACKS = {
     'panzer-III-lowpoly': {'across': (.7, 2), 'up': (-2, -.3)},
+    't-34-lowpoly': {'objects': {'Tracks_Material_0'}},
+    'panzer-i-lowpoly': {'across': (24, 45), 'up': (-1, 33), 'rim': True},
     'panzer-ii-lowpoly': {'across': (1.45, 9), 'up': (-1, 1.5)},
     'panzer-iv-ausf-g': {'across': (.31, 9), 'up': (-1, .4), 'along': (-1.17, .93), 'level': True},
     'sherman-v': {'across': (.79, 9), 'up': (-1, .75)},
@@ -85,6 +90,14 @@ STEEL = [c ** 2.2 for c in (.23, .21, .19)] + [1]
 THICK, NEAR, RADIUS, CLOSE = .022, .05, .095, .03
 # a corner of the outline that turns more than this, in degrees, is rounded
 SHARPEST = 80
+# a face of a `rim` track turned more than this to the side, as cos of its angle with the side, is the painted side
+SIDEWAYS = .7
+# a pixel of a painted track is less blue than the hull's grey by this much of blue over red, of 1
+HULL_BLUE = 12 / 255
+# and between the black and the white of the plates over it, of 1
+PLATE_BLACK, PLATE_WHITE = 20 / 255, 100 / 255
+# how many pixels of the side view a line must be thick to be track
+THIN = 3
 POOL = Path(__file__).resolve().parent.parent / 'data' / 'ww2Vehicles.json'
 
 
@@ -329,6 +342,69 @@ def within(box, across, up, along):
                                                          (along, box.get('along', (-math.inf, math.inf)))))
 
 
+def painted(sign, left, ahead, top):
+    """
+    The corners (along, up) of the track painted on the tank's side `sign` (1 its left), as a flat side view shows it:
+    the largest patch of opaque pixels below `top` that are neither the hull's bluish grey nor the black or white of its plates.
+    """
+    scene = bpy.context.scene
+    corners = [o.matrix_world @ v.co for o in scene.objects if o.type == 'MESH' for v in o.data.vertices]
+    middle = sum(corners, Vector()) / len(corners)
+    reach = max(c.dot(ahead) for c in corners) - min(c.dot(ahead) for c in corners)
+    width, height = 1600, 800
+    scale = reach * 1.1 / width
+    scene.render.engine = 'BLENDER_WORKBENCH'
+    scene.display.shading.light = 'FLAT'
+    scene.display.shading.color_type = 'TEXTURE'
+    scene.render.film_transparent = True
+    scene.render.resolution_x, scene.render.resolution_y = width, height
+    camera = bpy.data.cameras.new('side')
+    camera.type, camera.ortho_scale, camera.clip_end = 'ORTHO', reach * 1.1, reach * 100
+    view = bpy.data.objects.new('side', camera)
+    scene.collection.objects.link(view)
+    view.location = middle + left * sign * reach * 10
+    view.rotation_euler = (-left * sign).to_track_quat('-Z', 'Z').to_euler()
+    scene.camera = view
+    picture = Path(bpy.app.tempdir) / f'side-{sign}.png'
+    scene.render.filepath = str(picture)
+    bpy.ops.render.render(write_still=True)
+    turn, eye = view.rotation_euler.to_matrix(), view.location.copy()
+    bpy.data.objects.remove(view)
+    image = bpy.data.images.load(str(picture))
+    pixels = list(image.pixels)
+    across, up = turn @ Vector((1, 0, 0)), turn @ Vector((0, 1, 0))
+    track = set()
+    for row in range(height):
+        for column in range(width):
+            r, _, b, a = pixels[4 * (row * width + column):4 * (row * width + column) + 4]
+            point = eye + across * (column + .5 - width / 2) * scale + up * (row + .5 - height / 2) * scale
+            if a > .5 and b - r < HULL_BLUE and PLATE_BLACK < r < PLATE_WHITE and point.z <= top:
+                track.add((column, row))
+    # thin lines, as the dark edges of plates, are not track: a pixel stays only with track all round it
+    reach = [(dx, dy) for dx in (-THIN, 0, THIN) for dy in (-THIN, 0, THIN)]
+    track = {(column, row) for column, row in track if all((column + dx, row + dy) in track for dx, dy in reach)}
+    patches, seen = [], set()
+    for start in track:
+        if start in seen:
+            continue
+        patch, todo = [], [start]
+        seen.add(start)
+        while todo:
+            column, row = todo.pop()
+            patch.append((column, row))
+            for step in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                near = (column + step[0], row + step[1])
+                if near in track and near not in seen:
+                    seen.add(near)
+                    todo.append(near)
+        patches.append(patch)
+    points = []
+    for column, row in max(patches, key=len):
+        point = eye + across * (column + .5 - width / 2) * scale + up * (row + .5 - height / 2) * scale
+        points.append((round(point.dot(ahead), 4), round(point.z, 4)))
+    return points
+
+
 def belts(entry, links, names):
     """
     Each side's sculpted track, but for the wheels inside it, replaced by a belt; `entry` gives the tank's front, `names`
@@ -352,8 +428,11 @@ def belts(entry, links, names):
     frame = Matrix.Translation(left * middle) @ frame
     faces = []  # (object, polygon index, along, up, across to the left)
     for o in meshes:
-        tracks = ({i for i, m in enumerate(o.data.materials) if m and re.sub(r'\.\d{3}$', '', m.name) in materials}
-                  if materials else set(range(max(1, len(o.data.materials)))))
+        if 'objects' in box:
+            tracks = set(range(max(1, len(o.data.materials)))) if o.name in box['objects'] else set()
+        else:
+            tracks = ({i for i, m in enumerate(o.data.materials) if m and re.sub(r'\.\d{3}$', '', m.name) in materials}
+                      if materials else set(range(max(1, len(o.data.materials)))))
         world = o.matrix_world
         for p in o.data.polygons:
             c = world @ p.center
@@ -367,15 +446,22 @@ def belts(entry, links, names):
         mine = [f for f in faces if f[4] * sign > 0]
         points = [((o.matrix_world @ o.data.vertices[i].co).dot(ahead), (o.matrix_world @ o.data.vertices[i].co).z)
                   for o, p, *_ in mine for i in p.vertices]
-        if box.get('convex'):
+        if box.get('rim'):
+            sharp = convex(painted(sign, left, ahead, box.get('up', (0, math.inf))[1]))
+        elif box.get('convex'):
             # a track that is only a band round the wheels: its outline is the whole of it, and all of it goes
             sharp = convex([(round(x, 4), round(z, 4)) for x, z in points])
         else:
             sharp, stays = traced(points, height, level=box.get('level', False))
         ring = rounded(sharp, RADIUS * height)
-        belt = mine if box.get('convex') else [
-            f for f in mine if f[3] < stays(f[2]) and (not inside(ring, Vector(f[2:4]))
-            or distance(ring, Vector(f[2:4])) < NEAR * height or distance(sharp, Vector(f[2:4])) < NEAR * height)]
+        if box.get('rim'):
+            # of the block, the faces round the painted track go; its sides and its ends past the track stay
+            belt = [f for f in mine if abs((f[0].matrix_world.to_3x3() @ f[1].normal).normalized().dot(left)) < SIDEWAYS
+                    and (inside(ring, Vector(f[2:4])) or distance(ring, Vector(f[2:4])) < NEAR * height)]
+        else:
+            belt = mine if box.get('convex') else [
+                f for f in mine if f[3] < stays(f[2]) and (not inside(ring, Vector(f[2:4]))
+                or distance(ring, Vector(f[2:4])) < NEAR * height or distance(sharp, Vector(f[2:4])) < NEAR * height)]
         spans = [abs((o.matrix_world @ o.data.vertices[i].co).dot(left) - middle) for o, p, *_ in belt for i in p.vertices]
         band(name, frame, ring, (sign * min(spans), sign * max(spans)), links, material, height)
         for o, p, *_ in belt:

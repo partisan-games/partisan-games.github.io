@@ -2387,7 +2387,8 @@
     "note": "Brzina prema muzejskom prikazu porodice vozila. [Bundesarchiv 101I-158-0094-35](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-158-0094-35,_Balkan,_PKW_der_Leibstandarte_Adolf_Hitler.jpg) navodi Balkan, 1941. U opisu su Horch 108 i Horch 801 navedeni sa znakom pitanja."
 ,
     "models": [
-      "3d/automobili/horch-108"
+      "3d/automobili/horch-108",
+      "3d/automobili/horch-108-lowpoly"
     ]
   },
   "fiat-1100": {

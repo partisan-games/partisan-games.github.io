@@ -55,11 +55,18 @@ WHEELS = {
     # the ZIS-5 with an open bed: twin rear tyres a wheel on each side, its spare lying in the bed off the ground
     # the hubs are the ends of the axles, small pieces of the chassis' nodes
     'assets/models/vehicle/truck/einheitsdiesel/model.glb': {'nodes': [f'Cylinder{n}_{m}_0' for n in ('', '.001', '.002', '.010', '.011', '.012') for m in ('ruega_goma', 'rueda_llanta')], 'caps': True, 'cap_faces': 200, 'front': '+y', 'steered': ['front']},
-    # its tyres, rims and hubs are pieces of nodes that hold all four, so a wheel is the faces in its disc
-    'assets/models/vehicle/car/horch-108/model.glb': {'at': [-1.26, 1.51], 'radius': .41, 'across': (.4, .9), 'front': '-y', 'steered': ['front']},
     # its spare wheels, hung free amidships to help it over rough ground, stay on the body
     'assets/models/vehicle/car/horch-901/model.glb': {'nodes': ['wheel_low_wheel_0', 'wheel_low004_wheel_0', 'wheel_low005_wheel_0', 'wheel_low007_wheel_0'], 'front': '+y', 'steered': ['front']},
-    'assets/models/vehicle/truck/krupp-protze/model.glb': {'material': 'Material__26', 'front': '+y', 'steered': ['front']},
+    # the PSX jeep: each wheel a node of its own, its tyre; the spare on the back stays. The bonnet lies toward +z in glTF
+    'assets/models/vehicle/car/willys-mb-lowpoly/model.glb': {
+        'nodes': [f'wheel{w}_Accesories_0' for w in ('FL', 'FR', 'BL', 'BR')], 'front': '-y', 'steered': ['front']},
+    # each wheel a node of tyre and hub; the spare on the boot stays. The bonnet lies toward +z in glTF
+    'assets/models/vehicle/car/ford-model-a-sedan/model.glb': {
+        'nodes': [f'{w}_Wheel_Material.{m:03}_0' for w, ms in (('FL', (6, 7)), ('FR', (10, 11)), ('BL', (8, 9)), ('BR', (12, 13)))
+                  for m in ms], 'front': '-y', 'steered': ['front']},
+    # each wheel a node of its own, the rear ones twin tyres; the bonnet lies toward +x
+    'assets/models/vehicle/truck/opel-blitz-ambulance/model.glb': {
+        'nodes': ['Object_13', 'Object_15', 'Object_16', 'Object_17'], 'front': '+x', 'steered': ['front']},
     'assets/models/vehicle/truck/zis-5-flatbed/model.glb': {'material': 'tyre', 'caps': True, 'front': '+x', 'steered': ['front']},
     'assets/models/vehicle/armored-car/sdkfz-222-2/model.glb': {'material': 'Material.002', 'caps': True, 'front': '+x', 'steered': ['front']},
     # the BA-20 of Night Sky Miniatures: the BA-64's wheels (`glb-wheel-reuse.mjs`), tyre and hub; the front is +y. Its spare,
@@ -85,7 +92,6 @@ WHEELS = {
     # a half-track: only the two front tyres rest on the ground; the rubber on the road wheels inside the belts
     # (`glb-belts.py`) is higher and is left. The front is -y, as its nose turns to -z in the game
     'assets/models/vehicle/armored-car/sdkfz-251/model.glb': {'material': 'tyre', 'caps': True, 'front': '-y', 'steered': ['front']},
-    'assets/models/vehicle/armored-car/sdkfz-251-applepie/model.glb': {'nodes': ['front-left', 'front-right'], 'front': '+y', 'steered': ['front']},
     'assets/models/vehicle/armored-car/sdkfz-251-lowpoly/model.glb': {'material': 'VT_Sdkfz251_tire', 'front': '-y', 'steered': ['front']},
     # Proleterka (`scripts/build-proleterka.py`): four coupled axles of wheels of .425 m, the front +y; the coupling rods
     # (the two engines' pairs of axles) reach out beyond the wheel rims, the crank pins at their ends sit in the wheels

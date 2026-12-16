@@ -1,8 +1,8 @@
 """A model's pixel art, made from its own pictures and put in its model (AR-51): the colour picture of each named
-material of art-source/model.glb, its pictures without markings, is redrawn and takes the place of the old one in
-model.glb, drawn sharp. Markings are add-ons (core3d/markings.js), not in its pictures, so one pixel art serves every
-army; a model without art-source/ gets one, a copy of its model.glb as it was. A model named by its file, not its
-folder, keeps its source in art-source/ beside it, under its own name. A picture's transparency, as of leaves, is cut
+material's original picture, without markings, is redrawn and takes the place of the old one in model.glb, drawn
+sharp. Markings are add-ons (core3d/markings.js), not in its pictures, so one pixel art serves every army. The originals
+are files in art-source/ beside the model, by material, which data/pixelArt.json names and the catalogue shows as
+`Osnovna` on the same geometry; at the first drawing they are the model's own pictures, written there. A picture's transparency, as of leaves, is cut
 with it and kept whole or none, so the edge of a leaf stays sharp too.
 
 The picture is cut to half its side, sharpened so its edges stay crisp after the cut, and painted in a few colours of
@@ -14,8 +14,8 @@ wipes the photo's grime smears its panels and frames too (owner), so none is.
 python -B scripts/pixel-models.py do-17|storch|arched-hangar|...   (then set_bare_colours of paint-vehicles.py, which writes into model.glb)
 """
 import io
-import shutil
 import json
+import re
 import struct
 import sys
 from pathlib import Path
@@ -170,30 +170,56 @@ def record(pairs, worn='original'):
     PIXEL_ART.write_text(json.dumps(known, indent=1) + '\n', encoding='utf-8', newline='\n')
 
 
+EXTENSIONS = {'image/webp': 'webp', 'image/png': 'png', 'image/jpeg': 'jpg'}
+
+
+def picture_name(model, material):
+    """The file a picture of `material` keeps beside `model`'s folder, named by the material (and the model, if the
+    folder holds others)."""
+    name = re.sub(r'[^a-z0-9]+', '-', material.lower()).strip('-') or 'material'
+    return name if model.stem == 'model' else f'{model.stem}-{name}'
+
+
 def main(name):
     folder, materials, plane = SUBJECTS[name]
     model = MODELS / folder if folder.endswith('.glb') else MODELS / folder / 'model.glb'
-    source = model.parent / 'art-source' / model.name
-    if not source.exists():
-        source.parent.mkdir(exist_ok=True)
-        shutil.copyfile(model, source)
-    gltf, binary = read(source)
+    key = model.relative_to(ASSETS).as_posix()
+    known = json.loads(PIXEL_ART.read_text(encoding='utf-8')) if PIXEL_ART.exists() else {}
+    originals = known.get('original', {}).get(key, {})
+    gltf, binary = read(model)
     views = gltf['bufferViews']
     # pixels drawn sharp, as they are; mipmaps only far away
     gltf.setdefault('samplers', []).append({'magFilter': 9728, 'minFilter': 9986})
     sharp = len(gltf['samplers']) - 1
-    redrawn = {}
+    redrawn, other = {}, {}
     for material in gltf['materials']:
         if material['name'] not in materials:
             continue
         texture = material['pbrMetallicRoughness']['baseColorTexture']['index']
-        view = gltf['images'][source_of(gltf, texture)]['bufferView']
+        image = gltf['images'][source_of(gltf, texture)]
+        view = image['bufferView']
         start = views[view].get('byteOffset', 0)
+        worn = binary[start:start + views[view]['byteLength']]
+        # the original, without markings: kept beside the model at the first drawing, read from there after
+        source = (ASSETS / originals[material['name']]).read_bytes() if material['name'] in originals else worn
         picture = io.BytesIO()
-        pixel_art(binary[start:start + views[view]['byteLength']], *materials[material['name']][1:], plane=plane).save(
-            picture, 'WEBP', lossless=True, method=6)
-        redrawn[view] = picture.getvalue()
-        gltf['textures'][texture]['sampler'] = sharp
+        pixel_art(source, *materials[material['name']][1:], plane=plane).save(picture, 'WEBP', lossless=True, method=6)
+        if name in WEAR_ORIGINAL:
+            path = model.parent / 'pixel-art' / f'{picture_name(model, material["name"])}.webp'
+            path.parent.mkdir(exist_ok=True)
+            path.write_bytes(picture.getvalue())
+        else:
+            redrawn[view] = picture.getvalue()
+            gltf['textures'][texture]['sampler'] = sharp
+            path = ASSETS / originals[material['name']] if material['name'] in originals else (
+                model.parent / 'art-source' / f'{picture_name(model, material["name"])}.{EXTENSIONS[image["mimeType"]]}')
+            if not path.exists():
+                path.parent.mkdir(exist_ok=True)
+                path.write_bytes(source)
+        other[material['name']] = path.relative_to(ASSETS).as_posix()
+    if name in WEAR_ORIGINAL:
+        record({key: other}, 'pixelArt')
+        return
     # every view in its order, the redrawn pictures in place of the old
     out = b''
     for i, view in enumerate(views):
@@ -203,15 +229,8 @@ def main(name):
         view.update(byteOffset=len(out), byteLength=len(data))
         out += data
     gltf['buffers'][0]['byteLength'] = len(out)
-    if name in WEAR_ORIGINAL:
-        pixel = model.parent / 'pixel-art' / model.name
-        pixel.parent.mkdir(exist_ok=True)
-        write(pixel, gltf, out)
-        shutil.copyfile(source, model)
-        record({model.relative_to(ASSETS).as_posix(): pixel.relative_to(ASSETS).as_posix()}, 'pixelArt')
-    else:
-        write(model, gltf, out)
-        record({model.relative_to(ASSETS).as_posix(): source.relative_to(ASSETS).as_posix()})
+    write(model, gltf, out)
+    record({key: {**originals, **other}})
 
 
 if __name__ == '__main__':

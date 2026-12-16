@@ -1,3 +1,4 @@
+import { zoomStep } from '/catalog/scales.js'
 import Stage3D from '../Stage3D.js'
 import * as campModule from '/core3d/actor/buildings/CampProp.js'
 import Church, * as churchModule from '/core3d/actor/buildings/Church.js'
@@ -405,13 +406,9 @@ const ships = Object.entries(shipModule.ships).map(([id, { name, model }]) => ({
 const partisanCap = {
   id: 'partizanska-kapa', name: 'Partizanska kapa', block: capModule, stage: Stage3D,
   catalogGroup: ['Scenografija', 'Predmeti'],
-  looks: [
-    { id: 'osnovna', name: 'Osnovna', value: 'osnovna' },
-    { id: 'sutjeska', name: 'Sutjeska', value: 'sutjeska' },
-    { id: 'pop-vlado', name: 'Pop Vlado', value: 'pop-vlado' },
-    { id: 'peko', name: 'Peko', value: 'peko' },
-    { id: 'peko-pixel-art', name: 'Peko · Pixel art', value: 'peko-pixel-art' },
-  ],
+  // a small thing, shown whole with room round it (owner)
+  openingZoom: zoomStep,
+  looks: capModule.capLooks.map(({ id, name }) => ({ id, name, value: id })),
   create: async(stage, _way, look = 'osnovna') => {
     await requestModels(capModule.models)
     const block = new PartisanCap(look)
@@ -424,6 +421,8 @@ const partisanCap = {
 const workerCap = {
   id: 'radnicka-kapa', name: 'Radnička kapa', block: workerCapModule, stage: Stage3D,
   catalogGroup: ['Scenografija', 'Predmeti'],
+  // a small thing, shown whole with room round it (owner)
+  openingZoom: zoomStep,
   // pixel art first, the default (owner)
   looks: Object.entries(workerCaps).map(([id, { name }]) => ({ id, name, value: id })),
   create: async(stage, _way, look = 'pixel-art') => {
@@ -439,6 +438,9 @@ const workerCap = {
  * The PS1 MP40 lies on its side, its barrel along +x and its magazine down along +z.
  */
 const mp40Ps1 = { file: 'weapon/mp40-ps1/model.glb', scale: 1, barrel: [1, 0, 0], tip: [1, .5, .105] }
+
+/** Tito's other pistol, as measured on its model, at its real length, 216 mm. */
+const p38 = { file: 'weapon/walther-p38/model.glb', scale: .216 / 44.52, barrel: [-1, 0, 0], tip: [0, .92, .5] }
 
 /**
  * The guns the games' characters hold, each on its own, at its real length (owner, 2026-12-02), with the real values
@@ -458,6 +460,9 @@ const guns = [
   // a Luger P08 is 22 cm long
   [weapons.luger, 'luger', 'Luger', .22],
   [weapons.revolver, 'revolver', 'Revolver', .235],
+  [p38, 'walther-p38', 'Walther P38', undefined, 'p38'],
+  [weapons.c96, 'mauser-c96', 'Mauser C96', .312],
+  [weapons.waltherPp, 'walther-pp', 'Walther PP', .17],
 ].map(([model, id, name, length, firearm = model.firearm]) => ({
   id, name, firearm, intro: weaponStatistics[firearm].description, block: weaponPropModule, stage: Stage3D, catalogGroup: ['Oružje'],
   create: async stage => {

@@ -1,4 +1,5 @@
 import soldierDress from '/core3d/actor/characters/soldierDress.js'
+import { accessory, wearAccessory } from '/core3d/actor/characters/accessories.js'
 import { bareHandClips } from '/core3d/actor/characters/armedWith.js'
 import { salute } from '/core3d/actor/characters/salute.js'
 import { description as naziOfficer } from '/core3d/actor/derived/ww2/NaziOfficer.js'
@@ -78,12 +79,14 @@ const commanderMaps = {
 const commanderClothesOf = soldierDress(commanderMaps, {
   insignia: marshalInsignia.filter(({ on }) => on === marshalCoat), takenOff: marshalCap,
 })
-export const commanderCapSeat = { look: 'osnovna', fit: .95, sink: .08, shift: { size: 1, up: -.075 } }
+export const commanderCapSeat = { look: 'peko', fit: .95, sink: .08, shift: { size: .78, up: -.083, forward: .016 } }
+/** The commander's partisan cap, an accessory, as the catalogue takes it off and puts it back. */
+export const commanderCap = accessory('kapa', 'Kapa', partisanCapModels, mesh => wearPartisanCap(mesh, commanderCapSeat))
 export const commanderDressOf = ({ unit = commander1942, face = tito1943Face } = {}) => {
   const clothes = commanderClothesOf({ unit, face })
   return mesh => {
     clothes(mesh)
-    wearPartisanCap(mesh, commanderCapSeat)
+    wearAccessory(mesh, commanderCap)
   }
 }
 export const commanderUniform = { name: 'Komandantska bluza i partizanska kapa · 1942', army: 'Partizani', branch: 'Vrhovni štab',

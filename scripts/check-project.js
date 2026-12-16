@@ -216,8 +216,7 @@ for (const file of markdownFiles)
 for (const source of assets.filter(path => path.startsWith('assets/images/sources/')))
   report(join(root, source), 1, 'a source of a preparation: delete it, and name the commit it is restored from in the README')
 
-// A colour of a model is a look that paints its one file anew (`materials`, docs/KATALOG.md), not a copy of its geometry;
-// the copies made before that rule are listed in model-copies.json until each is folded into one file
+// A colour of a model is a look that paints its one file anew (`materials`, docs/KATALOG.md), not a copy of its geometry
 const geometryOf = path => {
   const bytes = readFileSync(path), length = bytes.readUInt32LE(12)
   const { meshes = [], accessors, bufferViews } = JSON.parse(bytes.subarray(20, 20 + length))
@@ -239,11 +238,8 @@ for (const model of assets.filter(path => path.startsWith('assets/models/') && p
   const geometry = geometryOf(join(root, model))
   if (geometry) copies.set(geometry, [...copies.get(geometry) ?? [], model.slice('assets/models/'.length)])
 }
-const knownCopiesFile = join(root, 'scripts/model-copies.json')
-const knownCopies = new Set(JSON.parse(readFileSync(knownCopiesFile, 'utf8')).map(group => group.join(' ')))
-for (const group of [...copies.values()].filter(group => group.length > 1).map(group => group.sort().join(' ')))
-  if (!knownCopies.delete(group)) report(knownCopiesFile, 1, `same geometry in ${group}: give a colour as a look with materials, not as a copy`)
-for (const group of knownCopies) report(knownCopiesFile, 1, `no longer copies, take them off the list: ${group}`)
+for (const group of [...copies.values()].filter(group => group.length > 1))
+  report(join(root, 'assets/models', group[0]), 1, `same geometry in ${group.sort().join(' ')}: give a colour as a look with materials, not as a copy`)
 
 if (problems.length) {
   console.error(problems.join('\n'))

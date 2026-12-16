@@ -40,25 +40,6 @@ SUBJECTS = {'sdkfz-231': ('vehicle/armored-car/sdkfz-231', {
 }), 'panzer-ii-luchs': ('tank/panzer-ii-luchs', {
     # its tracks keep their steel
     f'panzer-ii-lynx-{part}': (DUNKELGRAU, []) for part in ('hull_0', 'extras_5', 'alpha-grids_6', 'wheels_1', 'turret_4')
-}), 'panzer-iv-ausf-g': ('tank/panzer-iv-ausf-g', {
-    # the hull, turret and wheels, and the plates of its turret number; its tracks keep their steel
-    'mat_0-149666c0.jpg': (DUNKELGRAU, [], 3), 'mat_11-14970aa0.jpg': (DUNKELGRAU, []),
-}), 'panzer-iv-h': ('tank/panzer-iv-h', {
-    # one picture for hull, turret and wheels under a camouflage of a light ground and dark stripes
-    'Wheels1Mtl': (DUNKELGRAU, [], 2),
-}), 'steyr-rso': ('vehicle/truck/steyr-rso', {
-    # the cab, the sides of the bed and the road wheels under a camouflage of sand and green; the bed's floor keeps its wood
-    'Car_Color_A_blinn': (DUNKELGRAU, [], 2), 'Car_Color_B_blinn': (DUNKELGRAU, [], 2),
-    'Rims_Color_blinn': (DUNKELGRAU, [], 2),
-}), 'krupp-protze': ('vehicle/truck/krupp-protze', {
-    # one picture for cab, bed and seats under a camouflage of three colours on a dark ground; the wheels keep their picture
-    'Material__30': (DUNKELGRAU, [], 4),
-}), 'horch-108': ('vehicle/car/horch-108', {
-    # the body, its hood and the rims and frame in Dunkelgelb; the tyres, seats and glass keep theirs
-    'body_metal1': (DUNKELGRAU, []), 'metal1': (DUNKELGRAU, []),
-}), 'sdkfz-251-applepie': ('vehicle/armored-car/sdkfz-251-applepie', {
-    # hull and wheels in one picture under a camouflage of three colours; its machine gun keeps its own
-    'Main1Mtl': (DUNKELGRAU, [], 3),
 })}
 
 

@@ -798,10 +798,6 @@ GLB_COLOURS = {
     'assets/models/vehicle/motorcycle/zundapp-ks750-2/model.glb': {'paint': from_afar(GREY), 'tyre': RUBBER},
     # the same print's KS 750 without its sidecar
     'assets/models/vehicle/motorcycle/zundapp-ks750-solo/model.glb': {'paint': from_afar(GREY), 'tyre': RUBBER},
-    # the Steyr RSO: its frame, fittings and the inside of its cab, sand and white under the camouflage of its pictures,
-    # Dunkelgrau, as the variation its pictures take
-    'assets/models/vehicle/truck/steyr-rso/model.glb': {'BR_blinn': from_afar(GREY), 'lambert2': from_afar(GREY),
-                                                        'Interior_Color_blinn': from_afar(GREY)},
     # the ZIS-5 with an open bed: body, chassis, rims, fuel tank and bolts one 4BO material, its bed, its load of crates
     # and the back of its cab wood, its tyres split from the chassis, its headlights steel grey as the T-34 lowpoly's
     'assets/models/vehicle/truck/zis-5-flatbed/model.glb': {
@@ -849,9 +845,6 @@ BARE_COLOURS = {
     'assets/models/aircraft/fieseler-fi-156-storch/model.glb': {'tyre': BLACK},
     # its whole wheels, their sides one face of tyre and hub (scripts/glb-treads-to-material.py --whole), black (owner)
     'assets/models/vehicle/car/willys-mb-lowpoly/model.glb': {'tyre': BLACK},
-    # German vehicles with Dunkelgelb pictures, in Dunkelgrau as all German vehicles in Yugoslavia (owner)
-    'assets/models/tank/panzer-iv-ausf-g/model.glb': {name: from_afar(GREY) for name in
-                                                      ('mat_0-149666c0.jpg', 'mat_4-14949ae0.jpg', 'mat_11-14970aa0.jpg')},
     # its tyres, the triangles drawn from the treads' half of the wheels' picture (scripts/glb-uv-to-material.mjs)
     'assets/models/vehicle/armored-car/sdkfz-231/model.glb': {'tyre': RUBBER},
     # Dunkelgrau, the colour German vehicles in Yugoslavia are shown in (owner), under its picture of plates

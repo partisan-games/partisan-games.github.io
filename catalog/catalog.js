@@ -1,6 +1,7 @@
 import { selectedUniform } from './uniformStats.js'
 import Stage2D from './Stage2D.js'
 import scales from './scales.js'
+import readiness from '/data/modelReadiness.json' with { type: 'json' }
 
 // Flat art can need a 3D stage (billboards); its renderer does not define its art dimension.
 export const dimensionOf = story => story.dimension ?? (!story.stage || story.stage === Stage2D ? '2d' : '3d')
@@ -154,6 +155,19 @@ function placed(kinds) {
     || a.story.name.localeCompare(b.story.name, 'sr'))
 }
 
+/** The measured files of a 3D story, from `npm run models`: none for art without a measured model. */
+const measuredFiles = story => story.id.endsWith('-3d') ? readiness.models[story.id.slice(0, -3)] ?? [] : []
+
+/** A checkbox with its label and, after the label, what it needs. */
+function filterOption(text, ...extra) {
+  const label = document.createElement('label')
+  label.className = 'catalog-filter'
+  const box = document.createElement('input')
+  box.type = 'checkbox'
+  label.append(box, text, ...extra)
+  return { label, box }
+}
+
 /**
  * Navigation owns its disclosure state; stage resets never rebuild this tree. Every group starts closed and nothing of
  * it is remembered past the page (owner, 2026-12-01); a search opens what matches and, cleared, leaves the groups as
@@ -168,8 +182,38 @@ export function createCatalog(root, kinds) {
   const empty = document.createElement('p')
   empty.textContent = 'Nema pronađenih aktera.'
   empty.hidden = true
+  const limit = document.createElement('input')
+  limit.type = 'number'
+  limit.min = '1'
+  limit.step = '500'
+  limit.value = String(readiness.lowpolyLimit)
+  limit.setAttribute('aria-label', 'Najviše trouglova')
+  const lowpoly = filterOption('Lowpoly do ', limit)
+  const enemyReady = filterOption('Game-ready')
   const tree = document.createElement('div')
-  root.append(search, tree, empty)
+  const filters = document.createElement('div')
+  filters.className = 'catalog-filters'
+  filters.id = 'catalog-filters'
+  filters.hidden = true
+  filters.append(lowpoly.label, enemyReady.label)
+  const toggle = document.createElement('button')
+  toggle.type = 'button'
+  toggle.className = 'catalog-filters-toggle'
+  toggle.title = 'Filteri'
+  toggle.setAttribute('aria-label', 'Filteri')
+  toggle.setAttribute('aria-controls', filters.id)
+  toggle.setAttribute('aria-expanded', 'false')
+  toggle.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2h14l-5.5 6.5V14l-3-1.5V8.5z"/></svg>'
+  toggle.addEventListener('click', () => {
+    filters.hidden = !filters.hidden
+    toggle.setAttribute('aria-expanded', String(!filters.hidden))
+  })
+  const field = document.createElement('div')
+  field.className = 'catalog-search'
+  field.append(search, toggle)
+  root.append(field, filters, tree, empty)
+  const words = () => normalize(search.value.trim()).split(/\s+/).filter(Boolean)
+  const filtering = () => words().length > 0 || lowpoly.box.checked || enemyReady.box.checked
   const groups = new Map(), entries = []
   for (const { kind, story, path } of placed(kinds)) {
     let parent = tree
@@ -183,7 +227,7 @@ export function createCatalog(root, kinds) {
         summary.textContent = title
         group.append(summary)
         group.addEventListener('toggle', () => {
-          if (search.value.trim()) return
+          if (filtering()) return
           if (group.open) opened.add(key)
           else opened.delete(key)
           // a dimension opened by hand shows its first story, as the page opens on the first of 2D (owner, 2026-12-02)
@@ -202,7 +246,8 @@ export function createCatalog(root, kinds) {
     if (story.secondBand) link.classList.add('catalog-second-band')
     if (story.artViews) parent.insertBefore(link, parent.querySelector(':scope > details'))
     else parent.append(link)
-    entries.push({ link, ancestors, text: normalize([...path, story.name, ...(story.looks ?? []).map(look => look.name)].join(' ')) })
+    entries.push({ link, ancestors, files: measuredFiles(story),
+      text: normalize([...path, story.name, ...(story.looks ?? []).map(look => look.name)].join(' ')) })
   }
   // the dimension, its sections and their groups fold, as soldiers' armies; a deeper group, as a view, is a heading
   for (const [key, group] of groups) {
@@ -215,16 +260,27 @@ export function createCatalog(root, kinds) {
     groups.set(key, section)
     for (const entry of entries) entry.ancestors = entry.ancestors.filter(ancestor => ancestor !== group)
   }
+  // a story passes when one of its files passes every filter: a lowpoly copy among its looks is enough
+  const fits = ({ triangles, enemyReady: ready }) => (!lowpoly.box.checked || triangles <= Number(limit.value))
+    && (!enemyReady.box.checked || ready)
+  const passes = files => !(lowpoly.box.checked || enemyReady.box.checked) || files.some(fits)
   const filter = () => {
-    const query = normalize(search.value.trim()).split(/\s+/).filter(Boolean)
-    for (const { link, text } of entries) link.hidden = !query.every(word => text.includes(word))
+    const query = words()
+    for (const { link, text, files } of entries) link.hidden = !query.every(word => text.includes(word)) || !passes(files)
     for (const [key, group] of [...groups].reverse()) {
       group.hidden = ![...group.querySelectorAll('a')].some(link => !link.hidden)
-      if (group.tagName === 'DETAILS') group.open = query.length ? !group.hidden : opened.has(key)
+      if (group.tagName === 'DETAILS') group.open = filtering() ? !group.hidden : opened.has(key)
     }
     empty.hidden = entries.some(({ link }) => !link.hidden)
+    // closed filters still narrow the list: the icon says so
+    toggle.classList.toggle('catalog-filters-on', lowpoly.box.checked || enemyReady.box.checked)
   }
   search.addEventListener('input', filter)
+  for (const control of [lowpoly.box, enemyReady.box]) control.addEventListener('change', filter)
+  limit.addEventListener('input', () => {
+    lowpoly.box.checked = true
+    filter()
+  })
   return {
     select(kind, story) {
       const address = `#${addressOf(kind, story)}`

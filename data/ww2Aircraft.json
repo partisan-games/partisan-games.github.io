@@ -146,7 +146,7 @@
   "p-47": {
     "name": "Republic P-47 Thunderbolt",
     "file": "aircraft/republic-p-47-thunderbolt/model.glb",
-    "size": 3.597,
+    "size": 3.17507,
     "noseDeg": -90,
     "physical": "p-47",
     "bombs": 3,
@@ -183,7 +183,13 @@
           { "ahead": -1.6, "up": 1.13, "side": 3.4 }
         ]
       }
-    ]
+    ],
+    "drawnPropeller": {
+      "blades": 4,
+      "across": 3.13,
+      "at": [0, 1.563508, 0],
+      "spinner": false
+    }
   },
   "p-38": {
     "name": "Lockheed P-38 Lightning",
@@ -747,7 +753,8 @@
     "drawnPropeller": {
       "blades": 3,
       "across": 3.1,
-      "at": [0, 0.575, -3.66]
+      "at": [0, 0.57538, -3.28955],
+      "spinner": false
     },
     "guns": [
       {
@@ -900,7 +907,8 @@
     "drawnPropeller": {
       "blades": 3,
       "across": 3.0,
-      "at": [0, 0.95, -3.9]
+      "at": [-0.019291, 0.966382, -3.652],
+      "spinner": false
     },
     "guns": [
       { "gun": "shvak", "rounds": 120, "at": [{ "ahead": 3.7, "up": 0.95, "side": 0 }] },
@@ -924,7 +932,8 @@
     "drawnPropeller": {
       "blades": 3,
       "across": 3.4,
-      "at": [0, 1.14, -4.55]
+      "at": [-0.002199, 1.142072, -4.227],
+      "spinner": false
     },
     "guns": [
       {
@@ -949,7 +958,8 @@
     "drawnPropeller": {
       "blades": 3,
       "across": 3.4,
-      "at": [0, 0.95, -4.55]
+      "at": [-0.008331, 0.986039, -4.13],
+      "spinner": false
     },
     "guns": [
       {
@@ -1062,7 +1072,8 @@
     "drawnPropeller": {
       "blades": 3,
       "across": 3.4,
-      "at": [0, 2.42, -5.2]
+      "at": [0.002684, 2.422265, -4.78],
+      "spinner": false
     },
     "guns": [
       {
@@ -1086,7 +1097,8 @@
     "drawnPropeller": {
       "blades": 3,
       "across": 3.4,
-      "at": [0, 2.42, -5.4]
+      "at": [1e-06, 2.420545, -5.042],
+      "spinner": false
     },
     "guns": [
       {

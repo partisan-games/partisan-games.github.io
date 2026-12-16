@@ -1,12 +1,12 @@
 import { SRGBColorSpace, TextureLoader } from 'three'
 import others from '/data/pixelArt.json' with { type: 'json' }
-import { loadGlb } from '/core3d/loaders.js'
 import { pixelate } from '/core3d/assets/pixelArt.js'
 
 /**
  * The other look of a model of pixel art (AR-51), `Osnovna` or `Pixel art`: each file a model wears, by its path under
- * assets/, is listed with the file of its other look by scripts/pixel-models.py and scripts/pixel-textures.py, under
- * `original` if it wears the pixel art, under `pixelArt` if its original.
+ * assets/, is listed by scripts/pixel-models.py and scripts/pixel-textures.py with its other look, under `original` if
+ * it wears the pixel art, under `pixelArt` if its original: a picture with its other picture, a model with the other
+ * pictures of its materials by their names, so one geometry serves both looks.
  */
 const assets = '/assets/'
 const loader = new TextureLoader()
@@ -27,16 +27,6 @@ function otherPicture(path, like, pixelArt) {
   return loaded.get(path)
 }
 
-/** The colour pictures of a model's other look, by the names of their materials; loaded once. */
-function otherModel(path) {
-  if (!loaded.has(path)) loaded.set(path, loadGlb({ file: path.replace(/^models\//, '') }).then(model => {
-    const maps = new Map()
-    model.traverse(({ material }) => [material ?? []].flat().forEach(({ name, map }) => map && maps.set(name, map)))
-    return maps
-  }))
-  return loaded.get(path)
-}
-
 /** The look a file is worn in, `original` for pixel art and `pixelArt` for an original, and its other look's file. */
 function otherOf(url) {
   const path = pathOf(url)
@@ -48,9 +38,9 @@ function otherOf(url) {
 function lookSlots(root) {
   const slots = []
   root.traverse(object => {
-    const [modelSide, model] = otherOf(object.userData.file ?? '/')
-    if (model) object.traverse(({ material }) => [material ?? []].flat().forEach(slot => {
-      if (slot.map) slots.push([slot, modelSide, () => otherModel(model).then(maps => maps.get(slot.name))])
+    const [modelSide, pictures] = otherOf(object.userData.file ?? '/')
+    if (pictures) object.traverse(({ material }) => [material ?? []].flat().forEach(slot => {
+      if (slot.map && pictures[slot.name]) slots.push([slot, modelSide, () => otherPicture(pictures[slot.name], slot.map, modelSide === 'pixelArt')])
     }))
     ;[object.material ?? []].flat().forEach(slot => {
       const [side, picture] = slot.map?.image?.src ? otherOf(slot.map.image.src) : []

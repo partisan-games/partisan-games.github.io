@@ -88,12 +88,15 @@ const chosenAccessories = new Map()
 /** The figure of the shown block, which wears its accessories. */
 const shownFigure = () => shown.stage.meshOf?.(shown.block)
 
+/** Whether `accessory` can be worn by `figure`: one that fits only some of a story's looks says so (`fits`). */
+const fits = (accessory, figure) => !accessory.fits || accessory.fits(figure)
+
 /** The shown figure wearing or not each accessory of its story as chosen, its tuning set on what it wears anew. */
 async function wearChosen() {
   const { story, stage, weapon } = shown, figure = shownFigure()
   const chosen = chosenAccessories.get(story)
   if (!figure || !chosen) return
-  for (const accessory of story.accessories) {
+  for (const accessory of story.accessories.filter(each => fits(each, figure))) {
     if (!chosen.has(accessory.id) || chosen.get(accessory.id) === wornAccessory(figure, accessory.id).length > 0) continue
     if (!chosen.get(accessory.id)) {
       takeOffAccessory(figure, accessory.id)
@@ -179,6 +182,8 @@ async function make({ restart = false } = {}) {
     && previous.stage.setLook) {
     previous.stage.setLook(look?.value)
     previous.look = look
+    // a look dresses the figure anew, in what its story wears by default: what was taken off or put on stays so
+    if (story.accessories) return wearChosen().then(() => shown && drawPanel())
     drawPanel()
     return
   }
@@ -205,7 +210,7 @@ async function make({ restart = false } = {}) {
     return
   }
   const stage = new Stage({ pxPerMeter: story.pxPerMeter, previewPixelsPerMeter: soldierPreviewScale(kind, story),
-    frame: frameOf(kind, story) })
+    frame: frameOf(kind, story), openingZoom: story.openingZoom })
   // a 3D block waits for its models
   await stage.init()
   stage.untextured = untextured
@@ -300,7 +305,8 @@ const gunParts = story => (story.tuning ?? []).filter(part => !part.accessory)
  */
 const accessoryButtons = (story, figure) => {
   const worn = ({ id }) => wornAccessory(figure, id).length > 0
-  const off = story.accessories.filter(accessory => !worn(accessory))
+  const offered = story.accessories.filter(accessory => fits(accessory, figure))
+  const off = offered.filter(accessory => !worn(accessory))
   return /* html */`
   <fieldset>
     <legend>Dodaci</legend>
@@ -308,7 +314,7 @@ const accessoryButtons = (story, figure) => {
       <option value="" selected disabled hidden>${off.every(item => item.group === 'markings') ? 'Oznake' : 'Dodaj…'}</option>
       ${off.map(({ id, name }) => `<option value="${id}">${name}</option>`).join('')}
     </select>` : ''}
-    ${story.accessories.filter(worn).map(({ id, name }) => `<button data-accessory="${id}" aria-pressed="true">${name}</button>`).join('')}
+    ${offered.filter(worn).map(({ id, name }) => `<button data-accessory="${id}" aria-pressed="true">${name}</button>`).join('')}
     ${partsFold('Pozicioniranje', 'dodaci', (story.tuning ?? []).filter(part => part.accessory && wornAccessory(figure, part.accessory).length))}
   </fieldset>`
 }

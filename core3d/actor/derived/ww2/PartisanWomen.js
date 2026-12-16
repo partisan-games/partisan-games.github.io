@@ -31,7 +31,7 @@ export const milka = packed(capped(armed(holding(woman('woman-rebecca', {
   [rifle, { along: .015, up: .012, aside: .026, pitch: -5 * degree, yaw: -15 * degree }],
 ]), [
   ['spoon', { around: -1.265, above: -.045 }],
-]), { shift: { forward: .014 }, tuckHair: true }))
+]), { shift: { forward: .014 } }))
 
 /** Her hair in plaits: a man's jacket and trousers. */
 export const danica = capped(armed(holding(woman('woman-jacket', {
@@ -43,7 +43,7 @@ export const danica = capped(armed(holding(woman('woman-jacket', {
   // on her belt, which is lower than her waist
   ['spoon', { around: 1.4, above: -.07 }],
   ['spoon', { around: -1.6, above: -.07 }],
-]), { fit: .88, sink: .2, back: -.08, shift: { size: .89, up: -.03, forward: .016 }, tuckHair: true })
+]), { fit: .88, sink: .2, back: -.08, shift: { size: .89, up: -.03, forward: .016 } })
 
 /**
  * Her hair let down: a man's shirt with long sleeves and trousers; Koča's partisan cap, two spoon grenades on her belt
@@ -60,7 +60,7 @@ export const jela = packed(capped(armed(carrying(holding(woman('woman-shirt', {
 ]), mg42), [
   ['spoon', { around: 1.15, above: .01 }],
   ['spoon', { around: 1.5, above: .01 }],
-]), { shift: { size: .97, up: -.006, forward: .004 }, tuckHair: true }))
+]), { shift: { size: .97, up: -.006, forward: .004 } }))
 
 /**
  * Short-haired: a blouse with short sleeves and trousers; her bare forearms turn with her hands, as her wrist, which
@@ -72,7 +72,7 @@ export const zora = packed(capped(holding(woman('woman-blouse', {
   [rifle, { along: -.035, up: -.008, pitch: 1 * degree }],
   [mp40, { along: .16, up: .036, pitch: 4 * degree, yaw: -15 * degree }],
 ]), {
-  look: 'osnovna', fit: .97, sink: .33, back: -.1, shift: { size: .94, up: -.009, forward: -.014 }, tuckHair: true,
+  look: 'osnovna', fit: .97, sink: .33, back: -.1, shift: { size: .94, up: -.009, forward: -.014 },
 }))
 
 /**
@@ -99,7 +99,7 @@ export const mira = capped(wearing(carrying(holding(playingAs(woman('woman-suit'
   // she fires it as she stands with it, a burst shaken by its recoil (owner, 2026-12-02)
   [{ ...mp40, clips: { attack: 'Woman Idle Burst' } }, { along: .145, up: .03, aside: .008, pitch: 4 * degree, yaw: -14 * degree }],
 ]), mp40), holster), {
-  look: 'sutjeska', fit: 1.05, back: 0, shift: { size: .93, up: -.018, forward: .002 }, tuckHair: true,
+  look: 'sutjeska', fit: 1.05, back: 0, shift: { size: .93, up: -.018, forward: .002 },
 })
 
 /**

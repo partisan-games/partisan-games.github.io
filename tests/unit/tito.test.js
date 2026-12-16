@@ -9,7 +9,7 @@ test('Tito as commander in 1942 stands bare-handed, in his commander\'s clothes,
   assert.ok(!commander.firearm && !commander.twoHandedWeapon && !commander.rightHandWeapon)
   assert.equal(commander.animDict.idle, bareHandClips.idle)
   assert.equal(commander.uniform.period, '1942')
-  assert.notEqual(figureOf('tito', 'komandant').dress, figureOf('tito').dress)
+  assert.notEqual(figureOf('tito', 'komandant').dress, figureOf('tito', 'marsal').dress)
 })
 
 test('what loads for Tito holds the partisan cap his commander\'s look puts on him', () => {

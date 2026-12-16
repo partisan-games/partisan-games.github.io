@@ -4,6 +4,17 @@ import * as THREE from 'three'
 import { createPropeller } from '/core3d/geometry/propeller.js'
 import { propellerOf } from '/core3d/actor/aircraft/makeInterceptor.js'
 
+test('a plane with its own spinner adds only blades, without a second cone ahead of its shaft', () => {
+  const body = { size: { length: 12 } }
+  const { propeller, propellerPlace } = propellerOf(body, {
+    drawnPropeller: { blades: 4, across: 3.13, at: [0, 1.563508, 0], spinner: false },
+  })
+  assert.equal(propeller.children.length, 4)
+  assert.ok(propeller.children.every(part => part.geometry.type === 'BoxGeometry'))
+  assert.deepEqual(propellerPlace, [0, 1.563508, 0])
+  assert.equal(createPropeller({ blades: 4, across: 3.13 }).children.length, 5)
+})
+
 test('a drawn propeller reaches its span across the line of flight, about which it turns', () => {
   const propeller = createPropeller({ blades: 3, across: 3.1 })
   propeller.updateMatrixWorld(true)

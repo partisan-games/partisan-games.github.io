@@ -20,7 +20,7 @@ const hiker = figure('winston', 1.8, {
     materials: { [body]: 'maslinasta-bluza-3.jpg', [pack]: 'maslinasta-bluza-0.jpg' } },
 })
 
-const seat = { look: 'pop-vlado', shift: { size: .82, forward: .032, aside: .002 }, tuckHair: true }
+const seat = { look: 'pop-vlado', shift: { size: .82, forward: .032, aside: .002 } }
 
 /**
  * Pop Vlado, after Vlado Zečević, the Orthodox priest who joined the Partisans in 1941

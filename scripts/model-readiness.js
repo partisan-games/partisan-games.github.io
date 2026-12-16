@@ -1,9 +1,10 @@
-import { open, readFile } from 'node:fs/promises'
+import { open, readFile, writeFile } from 'node:fs/promises'
 import { basename, extname, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { LoadingManager, Texture } from 'three'
+import { LoadingManager, PropertyBinding, Texture } from 'three'
 import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js'
 import { createPageElements } from '../tests/unit/helpers/dom.js'
+import { ownStates } from '../catalog/attackControls.js'
 import vehicles from '/data/ww2Vehicles.json' with { type: 'json' }
 import aircraft from '/data/ww2Aircraft.json' with { type: 'json' }
 import tanks from '/data/theatre/tanks.json' with { type: 'json' }
@@ -97,9 +98,16 @@ const movement = {
   // every aircraft needs its turning propeller; the plane a player flies and sees needs its control surfaces too (owner)
   aircraft: ['propeller'], glider: [], 'player-aircraft': ['propeller', 'ailerons', 'elevator', 'rudder'],
 }
+// the catalogue's weaker check, for an enemy (owner): only what it aims and fights with, no turning tracks, wheels or
+// control surfaces
+const enemyMovement = {
+  tank: ['turret', 'gun'], casemate: ['gun'], tankette: ['gun'],
+  aircraft: ['propeller'], 'player-aircraft': ['propeller'],
+}
 
 function capabilities(layout, nodes, entry) {
-  const named = new Map(nodes.map(node => [node.name, node]))
+  // by the names the game finds them under: three.js drops dots and other reserved marks from a node's name
+  const named = new Map(nodes.map(node => [PropertyBinding.sanitizeNodeName(node.name ?? ''), node]))
   const isRanged = (node, key) => node?.extras?.[key]?.length === 2
     && node.extras[key].every(Number.isFinite) && node.extras[key][1] > node.extras[key][0]
   const isBelt = name => {
@@ -132,13 +140,17 @@ function capabilities(layout, nodes, entry) {
 
 function resultFor(entry, triangles, parts = {}) {
   const lowpoly = triangles === null ? null : triangles > 0 && triangles <= lowpolyLimit
-  const missing = (movement[entry.role] ?? []).filter(part => !parts[part])
-  missing.push(...(entry.requiredStates ?? []).filter(state => !entry.states.includes(state)).map(state => `state:${state}`))
-  if (triangles !== null && (triangles === 0 || triangles > gameTriangleLimit)) missing.push('triangle-budget')
-  const gameReady = entry.role && triangles !== null ? missing.length === 0 : null
+  const common = (entry.requiredStates ?? []).filter(state => !entry.states.includes(state)).map(state => `state:${state}`)
+  if (triangles !== null && (triangles === 0 || triangles > gameTriangleLimit)) common.push('triangle-budget')
+  const lacking = needed => [...needed.filter(part => !parts[part]), ...common]
+  const missing = lacking(movement[entry.role] ?? [])
+  const measured = entry.role && triangles !== null
+  const gameReady = measured ? missing.length === 0 : null
+  const enemyReady = measured ? lacking(enemyMovement[entry.role] ?? []).length === 0 : null
   const labels = [lowpoly && 'lowpoly', gameReady && 'game-ready'].filter(Boolean)
   const { id, name, file, role, states } = entry
-  return { id, name, file, role: role ?? null, triangles, lowpoly, gameReady, labels, states: states ?? [], missing }
+  return { id, name, file, role: role ?? null, triangles, lowpoly, gameReady, enemyReady, labels, states: states ?? [],
+    missing }
 }
 
 async function registeredEntries() {
@@ -255,7 +267,7 @@ function catalogLinks(kinds, addressOf, slug) {
 function markdownReport(list, slug, catalogLink) {
   const cell = value => String(value ?? '—').replace(/[\r\n]+/g, ' ').replace(/\\/g, '\\\\').replace(/\|/g, '\\|')
   const modelName = encyclopediaNames(slug)
-  const flag = value => value === null ? '—' : value ? 'Da' : 'Ne'
+  const flag = value => value === null ? '—' : value ? '✅' : '❌'
   const lowpoly = list.filter(model => model.lowpoly).length
   const ready = list.filter(model => model.gameReady).length
   const report = [
@@ -275,12 +287,20 @@ function markdownReport(list, slug, catalogLink) {
     for (const model of models) {
       const name = cell(modelName(model)).replace(/[\[\]]/g, '\\$&')
       const row = [model.file, model.triangles, flag(model.gameReady),
-        model.states.join(', ') || '—', model.measurement ?? (model.missing.join(', ') || '—')]
+        model.states.filter(state => !ownStates.includes(state)).join(', ') || '—', model.measurement ?? (model.missing.join(', ') || '—')]
       const link = catalogLink(model)
       report.push(`| ${link ? `[${name}](<${link}>)` : name} | ${row.map(cell).join(' | ')} |`)
     }
   }
   return report.join('\n')
+}
+
+/** What the catalogue filters its stories by: the lowpoly limit and every measured file of a model, by the model's id. */
+export function catalogData(list) {
+  const models = {}
+  for (const { id, file, triangles, enemyReady } of list.filter(model => model.triangles !== null))
+    (models[id] ??= []).push({ file, triangles, enemyReady })
+  return { lowpolyLimit, models }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
@@ -293,6 +313,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     const [{ default: kinds }, { addressOf, slug }] = await Promise.all([
       import('/catalog/stories/index.js'), import('/catalog/catalog.js'),
     ])
-    console.log(markdownReport(matches, slug, catalogLinks(kinds, addressOf, slug)))
+    const report = markdownReport(matches, slug, catalogLinks(kinds, addressOf, slug))
+    if (!args.includes('--write')) console.log(report)
+    else await Promise.all([
+      writeFile(new URL('../docs/SPREMNOST-MODELA.md', import.meta.url), report + '\n'),
+      writeFile(new URL('../data/modelReadiness.json', import.meta.url), JSON.stringify(catalogData(list), null, 2) + '\n'),
+    ])
   }
 }

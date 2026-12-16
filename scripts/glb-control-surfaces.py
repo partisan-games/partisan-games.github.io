@@ -15,7 +15,8 @@ snapping to its edges.
 Each surface is a node `aileron-left`, `aileron-right`, `elevator`, `rudder` (a twin tail also `rudder-2`) with its origin on its hinge line and its
 x axis along it, so a game deflects it by turning the node about its own x axis (its rest rotation, not `rotation.x`, which turns about the parent's x), from `travel[0]` to `travel[1]` degrees, kept in its
 extras with `moves`. Positive turns the trailing edge down, or the rudder to the right; the x axes of both ailerons and
-of the elevator point to the right, that of the rudder up. The hinge line is fitted to the corners of the opening
+of the elevator point to the plane's right, that of the rudder up, so a model with its nose along -y gives `axis`
+(-1, 0, 0) and the rudder's `side` (-1, 0, 0), and its `aileron-right` lies at -x (tests/unit/controlSurfaceModels.test.js). The hinge line is fitted to the corners of the opening
 the cut leaves in the hinge plane. A surface that is its own parts in the model would be cut by nodes, as the turret is.
 
 blender -b --factory-startup -P scripts/glb-control-surfaces.py -- model.glb [out.glb]
@@ -97,7 +98,8 @@ SURFACES = {
          'cut': {'x': (-4.95, -3.2), 'y': (-.2, .45), 'z': (0, .3)}, 'ends': [('x', -3.33)],
          'axis': (1, 0, 0), 'side': (0, 0, 1), 'travel': (-20, 15)},
     ],
-    # the B-17 of Ratweek (Sketchfab model, nose along -y, 37.6 units to the metre): its fin has an edge down the front of
+    # the B-17 of Ratweek (Sketchfab model, nose along -y, 37.6 units to the metre, so the plane's right is -x and the
+    # axes point the other way): its fin has an edge down the front of
     # the rudder, the stabiliser one in front of the elevator, and the wing one along the front of its trailing-edge
     # panels, from which the aileron is cut. Travel: estimates, no source found.
     'assets/models/aircraft/boeing-b-17-flying-fortress/model.glb': [
@@ -105,22 +107,22 @@ SURFACES = {
          'hinge': ((-100, 310.6), (100, 310.6)),
          'boxes': [{'x': (26.2, 258), 'y': (310, 360), 'z': (-80, -45)}, {'x': (-258, -26.2), 'y': (310, 360), 'z': (-80, -45)}],
          'cut': [{'x': (26.2, 262), 'y': (300, 360), 'z': (-80, -45)}, {'x': (-262, -26.2), 'y': (300, 360), 'z': (-80, -45)}],
-         'ends': [], 'axis': (1, 0, 0), 'side': (0, 0, 1), 'travel': (-25, 20)},
+         'ends': [], 'axis': (-1, 0, 0), 'side': (0, 0, 1), 'travel': (-25, 20)},
         {'name': 'rudder', 'forward': (0, -1, 0), 'unit': 37.6,
          'hinge': ((-50, 357.4), (50, 357.4)),
          'boxes': [{'x': (-14, 14), 'y': (357.4, 440), 'z': (-13.8, 130)}],
          'cut': {'x': (-14, 14), 'y': (350, 440), 'z': (-13.8, 130)}, 'ends': [],
          'axis': (0, 0, 1), 'side': (1, 0, 0), 'travel': (-25, 25)},
-        {'name': 'aileron-right', 'forward': (0, -1, 0), 'unit': 37.6,
+        {'name': 'aileron-left', 'forward': (0, -1, 0), 'unit': 37.6,
          'hinge': ((301.1, -105.6), (509.2, -99.8)),
          'boxes': [{'x': (370, 532), 'y': (-112, -60), 'z': (-110, -70)}],
          'cut': {'x': (360, 540), 'y': (-125, -60), 'z': (-110, -70)}, 'ends': [('x', 370)],
-         'axis': (1, 0, 0), 'side': (0, 0, 1), 'travel': (-20, 15)},
-        {'name': 'aileron-left', 'forward': (0, -1, 0), 'unit': 37.6,
+         'axis': (-1, 0, 0), 'side': (0, 0, 1), 'travel': (-20, 15)},
+        {'name': 'aileron-right', 'forward': (0, -1, 0), 'unit': 37.6,
          'hinge': ((-301.1, -105.6), (-509.2, -99.8)),
          'boxes': [{'x': (-532, -370), 'y': (-112, -60), 'z': (-110, -70)}],
          'cut': {'x': (-540, -360), 'y': (-125, -60), 'z': (-110, -70)}, 'ends': [('x', -370)],
-         'axis': (1, 0, 0), 'side': (0, 0, 1), 'travel': (-20, 15)},
+         'axis': (-1, 0, 0), 'side': (0, 0, 1), 'travel': (-20, 15)},
     ],
     # the B-25 Mitchell of Ratweek (Sketchfab model, nose along -x, the plane's right being +y): every part is lofted
     # between stations across the span, so the hinges of the rudders (the line of stations at x 6.8) and of the ailerons
@@ -154,6 +156,33 @@ SURFACES = {
          'boxes': [{'x': (-1.6, .6), 'y': (-9.35, -5.2), 'z': (-.6, .6)}],
          'cut': {'x': (-1.6, .6), 'y': (-9.35, -5.1), 'z': (-.6, .6)}, 'ends': [('y', -5.2)],
          'axis': (0, 1, 0), 'side': (0, 0, 1), 'travel': (-30, 20)},
+    ],
+    # the Beaufighter of Ratweek (Sketchfab model from 3DS, in millimetres, nose along -y, so the plane's right is -x and
+    # the axes point the other way): the hinges follow the painted lines, the elevator's at y 4800 across the tailplane
+    # (its horn balances at the tips stay), the rudder's the fin's edge at y 5310 (its horn balance at the top stays), the
+    # ailerons' the line along the outer wing's trailing edge between its panel lines at 5.74 and 8.116 m out. The wing,
+    # tailplane and fin are few large triangles, which the cuts split. Travel: estimates as the B-24's, no source found.
+    'assets/models/aircraft/bristol-beaufighter/model.glb': [
+        {'name': 'elevator', 'forward': (0, -1, 0), 'unit': 1000,
+         'hinge': ((-1, 4800), (1, 4800)),
+         'boxes': [{'x': (150, 2830), 'y': (4800, None), 'z': (2850, 3250)}, {'x': (-2830, -150), 'y': (4800, None), 'z': (2850, 3250)}],
+         'cut': [{'x': (150, 2830), 'y': (4700, 5700), 'z': (2850, 3250)}, {'x': (-2830, -150), 'y': (4700, 5700), 'z': (2850, 3250)}],
+         'ends': [], 'axis': (-1, 0, 0), 'side': (0, 0, 1), 'travel': (-25, 20)},
+        {'name': 'rudder', 'forward': (0, -1, 0), 'unit': 1000,
+         'hinge': ((-1, 5310), (1, 5310)),
+         'boxes': [{'x': (-120, 120), 'y': (5310, None), 'z': (2200, 4800)}],
+         'cut': {'x': (-120, 120), 'y': (5295, 6500), 'z': (2200, 4800)}, 'ends': [],
+         'axis': (0, 0, 1), 'side': (-1, 0, 0), 'travel': (-25, 25)},
+        {'name': 'aileron-right', 'forward': (0, -1, 0), 'unit': 1000,
+         'hinge': ((-5720, -2140), (-8100, -2460)),
+         'boxes': [{'x': (-8116, -5740), 'y': (-2700, None), 'z': (2600, 3200)}],
+         'cut': {'x': (-8200, -5650), 'y': (-2700, None), 'z': (2600, 3200)}, 'ends': [('x', -5740), ('x', -8116)],
+         'axis': (-1, 0, 0), 'side': (0, 0, 1), 'travel': (-20, 15)},
+        {'name': 'aileron-left', 'forward': (0, -1, 0), 'unit': 1000,
+         'hinge': ((5720, -2140), (8100, -2460)),
+         'boxes': [{'x': (5740, 8116), 'y': (-2700, None), 'z': (2600, 3200)}],
+         'cut': {'x': (5650, 8200), 'y': (-2700, None), 'z': (2600, 3200)}, 'ends': [('x', 5740), ('x', 8116)],
+         'axis': (-1, 0, 0), 'side': (0, 0, 1), 'travel': (-20, 15)},
     ],
 }
 # how near a plane a corner has to be to count as on it, in metres: a cut then keeps the model's own edge

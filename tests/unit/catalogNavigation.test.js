@@ -214,6 +214,34 @@ test('the worker chooses his weapon apart from his clothes and opens with a rifl
   assert.equal(at('radnik-3d/smedja/goloruk').weapon.value, 'unarmed')
 })
 
+test('a cap of a figure\'s model, with no head modelled under it, is no accessory to take off', () => {
+  const at = path => findStory(kinds, addressByIds(kinds, `drugi-svetski-rat-3d/${path}`)).story
+  for (const id of ['partizan-3d', 'partizan-jednostavan-model-3d', 'sovjetski-partizan-3d'])
+    assert.ok(!at(id).accessories.some(accessory => accessory.id === 'kapa'), id)
+  assert.ok(at('radnik-3d').accessories.some(accessory => accessory.id === 'kapa'), 'the worker\'s comes off')
+})
+
+test('every partisan who wears a partisan cap chooses any of its looks where it is moved, as the cap shows them', async() => {
+  const { capLooks } = await import('/core3d/actor/derived/ww2/PartisanCap.js')
+  const cap = findStory(kinds, addressByIds(kinds, 'scenografija-3d/partizanska-kapa')).story
+  assert.deepEqual(cap.looks.map(({ id }) => id), capLooks.map(({ id }) => id))
+  const kind = kinds.find(({ stories }) => stories.some(({ id }) => id === 'marsal-tito-3d'))
+  const capped = withSubgroups([kind])[0].stories.filter(story => groupOf(kind, story)[1] === 'Partizani'
+    && story.accessories?.some(({ id }) => id === 'kapa') && story.id !== 'radnik-3d')
+  assert.ok(capped.length >= 8, capped.map(({ id }) => id).join())
+  for (const story of capped) {
+    const look = story.tuning.find(({ id }) => id === 'kapa')?.controls.find(({ key }) => key === 'look')
+    assert.deepEqual(look?.options.map(({ value }) => value), capLooks.map(({ id }) => id), story.id)
+  }
+})
+
+test('Tito opens as commander with his Walther PP and can still go bare-handed', () => {
+  const tito = findStory(kinds, addressByIds(kinds, 'drugi-svetski-rat-3d/marsal-tito-3d'))
+  assert.equal(tito.look.id, 'komandant')
+  assert.equal(tito.weapon.firearm, 'waltherPp')
+  assert.ok(tito.story.weapons.some(({ value }) => value === 'unarmed'))
+})
+
 test('infantry looks open the equipment of the right individual, and an unknown look the default', () => {
   const open = path => findStory(kinds, addressByIds(kinds, `drugi-svetski-rat-3d/${path}`))
   const { story: lowpoly, look: lowpolyDefault } = open('partizan-jednostavan-model-3d')
@@ -290,6 +318,41 @@ test('search opens matching paths, cleared closes them again, and selection open
   search.value = 'nema-takvog-aktera'
   search.dispatchEvent(new Event('input'))
   assert.equal(root.querySelector('p').hidden, false)
+})
+
+test('the lowpoly and enemy filters leave only measured models that pass, by the limit the owner sets', async() => {
+  const { default: readiness } = await import('/data/modelReadiness.json', { with: { type: 'json' } })
+  const root = document.createElement('nav')
+  createCatalog(root, kinds)
+  const filters = root.querySelector('.catalog-filters')
+  assert.equal(filters.hidden, true, 'the filters wait behind the icon in the search field')
+  root.querySelector('.catalog-search button').click()
+  assert.equal(filters.hidden, false)
+  const [lowpoly, limit, enemy] = [...filters.querySelectorAll('input')]
+  assert.equal(Number(limit.value), readiness.lowpolyLimit)
+  const shownFiles = () => [...root.querySelectorAll('a')].filter(link => !link.hidden).map(link => {
+    const { story } = findStory(kinds, link.getAttribute('href').slice(1))
+    return readiness.models[story.id.replace(/-3d$/, '')] ?? []
+  })
+  const shownUnder = triangles => {
+    limit.value = String(triangles)
+    limit.dispatchEvent(new Event('input'))
+    const shown = shownFiles()
+    assert.ok(shown.every(files => files.some(file => file.triangles <= triangles)), String(triangles))
+    return shown.length
+  }
+  const all = root.querySelectorAll('a').length
+  const under3000 = shownUnder(3000)
+  assert.equal(lowpoly.checked, true, 'setting the limit turns the filter on')
+  assert.ok(under3000 > 0 && shownUnder(1000) < under3000)
+  lowpoly.checked = false
+  enemy.checked = true
+  enemy.dispatchEvent(new Event('change'))
+  const ready = shownFiles()
+  assert.ok(ready.length > 0 && ready.every(files => files.some(file => file.enemyReady)))
+  enemy.checked = false
+  enemy.dispatchEvent(new Event('change'))
+  assert.equal(shownFiles().length, all)
 })
 
 test('3D soldiers, machines on the ground and planes each share one frame, so they compare; 2D ones keep their scale, and the rest are too unlike', () => {

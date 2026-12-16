@@ -43,6 +43,12 @@ Uzor za kroj bluze i džepova, crvene oznake kragne i obod šapke, zlatne detalj
 
 Adrese Commons stranica, atribucije, oznake javnog dobra i otisci kopija su u [metapodacima](sources.json). Ovo su crno-bele fotografije: potvrđuju crte i tonske odnose, ali ne tačnu boju kože, kose ili dužice. Generatoru se prenosi opis, bez fotografija; postojeća uniforma i oznake ne precrtavaju se zbog nove varijante lica.
 
+## Lično oružje u ratu
+
+Revolver nije nosio. Na većini ratnih fotografija, po futroli, nosi nemački pištolj Walther P38 (9 mm), verovatno trofej iz leta 1941. u zapadnoj Srbiji. Vojni muzej u Beogradu čuva njegov Mauser C96 „Schnellfeuer” sa drvenom futrolom-kundakom; Walther PP dobio je od saradnika pred kraj rata. Parabellum (P08) se u izvorima ne pominje kao njegov.
+
+Izvori: [Basta Balkana](https://www.bastabalkana.com/2015/04/koje-oruzje-su-nosili-tito-i-draza-mihajlovic-pistolji-i-automati/), [Oružje online](https://oruzjeonline.com/2021/08/03/oruzje-josipa-broza-tita/), [Kalibar](https://kalibar.rs/kolekcionarstvo/oruzje-vladara-srbije-i-jugoslavije/9555/).
+
 ## Primena
 
 [Muzej Jugoslavije — Maršalska uniforma](https://muzej-jugoslavije.org/art/marsalska-uniforma/) daje zvaničan kontekst zbirke i zvanja maršala. Stranica sama ne utvrđuje datum pojedinačne šapke ili detaljan raspored ratnih oznaka; za crtanje tih detalja ostaju merodavni gornji fotografski uzori.

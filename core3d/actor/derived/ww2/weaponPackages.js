@@ -1,4 +1,4 @@
-import { berthier, bren, luger, mg34, mg42, mosinNagant, mp40, revolver, rifle, sten } from '/core3d/actor/weaponModels.js'
+import { berthier, bren, c96, luger, mg34, mg42, mosinNagant, mp40, revolver, rifle, sten, waltherPp } from '/core3d/actor/weaponModels.js'
 
 /**
  * The guns of the armies' standard packages, each its model of `weaponModels`, its `firearm` of `weaponStatistics`, by
@@ -16,6 +16,8 @@ const guns = Object.fromEntries([
   gun(bren, 'bren', 'Bren'),
   gun(luger, 'luger', 'Parabellum'),
   gun(revolver, 'nagant', 'Nagan'),
+  gun(c96, 'c96', 'Mauser C96'),
+  gun(waltherPp, 'waltherPp', 'Walther PP'),
 ].map(each => [each.firearm, each]))
 
 /**
@@ -24,6 +26,12 @@ const guns = Object.fromEntries([
  */
 export const partisanGuns = ['kar98k', 'berthier', 'mosinNagant', 'mp40', 'sten', 'mg42', 'mg34', 'bren', 'luger',
   'nagant'].map(firearm => guns[firearm])
+
+/**
+ * Tito's guns: the partisans' after his own Walther PP, the lighter of the two pistols that fit his holster, and his
+ * Mauser C96 (owner).
+ */
+export const titoGuns = [guns.waltherPp, guns.c96, ...partisanGuns]
 
 /** The guns every German soldier can hold (owner, 2026-12-06). */
 export const germanGuns = ['kar98k', 'mp40', 'mg34', 'mg42', 'luger'].map(firearm => guns[firearm])

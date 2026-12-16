@@ -506,7 +506,7 @@ test('switching Koča variants keeps him in the same scene and pose', async t =>
   const address = addressByIds([kind], `${kind.id}/${story.id}`)
   assert.equal(findStory([kind], address).look, pixelArt)
   const objects = []
-  const stage = { add: (...items) => objects.push(...items), session: { scope: { add() {} } } }
+  const stage = { add: (...items) => objects.push(...items), meshOf: block => objects.find(({ body }) => body === block)?.mesh, session: { scope: { add() {} } } }
   const body = await story.create(stage, 1, findStory([kind], address).look.value)
   // his grenades are on the stage before him
   const view = objects.find(object => object.body === body)
@@ -582,22 +582,26 @@ test('the worker uses his rifle model with the pixel-art maps in the existing UV
   const look = story.looks.find(({ id }) => id === 'plava')
   assert.equal(story.weapons[0].id, 'kar98k')
   const objects = []
-  const stage = { add: (...items) => objects.push(...items), session: { scope: { add() {} } } }
+  const stage = { add: (...items) => objects.push(...items), meshOf: block => objects.find(({ body }) => body === block)?.mesh, session: { scope: { add() {} } } }
   const body = await story.create(stage, 1, look.value, story.weapons[0].value, firstChoices(story))
   const [, view] = objects
   // the catalogue's soldier also salutes, so his model is the saluting one
   const { saluting } = await import('/core3d/actor/characters/salute.js')
   const original = makeCharacter(saluting(description))
-  const maps = []
+  const maps = new Set()
   view.mesh.traverse(part => {
-    if (!part.isSkinnedMesh) return
-    const source = original.model.mesh.getObjectByName(part.name)
-    assert.equal(part.geometry, source.geometry)
-    assert.equal(part.skeleton.bones.length, source.skeleton.bones.length)
-    if (/\/(crni-pixel-art|worker-cap-star)\//.test(part.material.map.name)) maps.push(part.material.map)
+    if (!part.isMesh) return
+    if (part.isSkinnedMesh) {
+      // the points of his model, his cap, an accessory, worn on his head apart from them
+      const source = original.model.mesh.getObjectByName(part.name)
+      assert.equal(part.geometry.getAttribute('position'), source.geometry.getAttribute('position'))
+      assert.equal(part.skeleton.bones.length, source.skeleton.bones.length)
+    }
+    for (const { map } of [].concat(part.material))
+      if (/\/(crni-pixel-art|worker-cap-star)\//.test(map?.name)) maps.add(map)
   })
-  assert.equal(maps.length, 5)
-  assert.ok(maps.some(map => map.name.endsWith('/worker-cap-star/pixel-art.webp')))
+  assert.equal(maps.size, 5)
+  assert.ok([...maps].some(map => map.name.endsWith('/worker-cap-star/pixel-art.webp')))
   for (const map of maps) {
     assert.equal(map.magFilter, THREE.NearestFilter)
     assert.equal((await readFile('.' + map.name)).toString('ascii', 8, 12), 'WEBP')
@@ -622,7 +626,7 @@ test('the worker with Brka\'s face wears his moustache, and his pixel-art face i
   // each look is the worker made anew in it, with Brka's face and the rifle chosen apart
   const made = async look => {
     const objects = []
-    const stage = { add: (...items) => objects.push(...items), session: { scope: { add() {} } } }
+    const stage = { add: (...items) => objects.push(...items), meshOf: block => objects.find(({ body }) => body === block)?.mesh, session: { scope: { add() {} } } }
     await worker.create(stage, 1, look.value, worker.weapons[0].value, { ...firstChoices(worker), face: brka.value })
     const [, view] = objects
     return view.mesh.getObjectsByProperty('isSkinnedMesh', true).find(part => part.material.name === 'mat_12-27374460.jpg')
@@ -654,7 +658,7 @@ test('Sava opens in his SMB pixel art and switches looks on the same mesh', asyn
   const { variants } = await import('/core3d/actor/derived/ww2/partisanLooks.js')
   const objects = []
   // its views, as a stage's children
-  const stage = { add: (...items) => objects.push(...items), children: objects, session: { scope: { add() {} } } }
+  const stage = { add: (...items) => objects.push(...items), meshOf: block => objects.find(({ body }) => body === block)?.mesh, children: objects, session: { scope: { add() {} } } }
   await savo.create(stage, 1)
   const [, view] = objects
   const parts = view.mesh.getObjectsByProperty('isSkinnedMesh', true)
@@ -922,7 +926,7 @@ test('the German rifleman wears feldgrau and the face with hair, with the badges
   })
   const objects = []
   const cleanups = []
-  const stage = { add: (...items) => objects.push(...items), session: { scope: { add: cleanup => cleanups.push(cleanup) } } }
+  const stage = { add: (...items) => objects.push(...items), meshOf: block => objects.find(({ body }) => body === block)?.mesh, session: { scope: { add: cleanup => cleanups.push(cleanup) } } }
   const body = await story.create(stage, 1, feldgrau.value)
   // his grenades are on the stage before him
   const view = objects.find(object => object.body === body)
@@ -1021,7 +1025,7 @@ test('the Jäger wears the army\'s eagle and collar braids and his unit\'s badge
     return new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
   })
   const objects = []
-  const stage = { add: (...items) => objects.push(...items), session: { scope: { add() {} } } }
+  const stage = { add: (...items) => objects.push(...items), meshOf: block => objects.find(({ body }) => body === block)?.mesh, session: { scope: { add() {} } } }
   const badges = async(look, unit) => {
     objects.length = 0
     const body = await story.create(stage, 1, story.looks.find(({ id }) => id === look).value, undefined,
@@ -1064,7 +1068,7 @@ test('Nikoletina keeps the same cap when his looks change', async t => {
   const pixelArt = story.looks.find(({ id }) => id === 'pixel-art')
   assert.equal(grey.id, 'siva-pixel-art', 'the default look')
   const objects = []
-  const stage = { add: (...items) => objects.push(...items), session: { scope: { add() {} } } }
+  const stage = { add: (...items) => objects.push(...items), meshOf: block => objects.find(({ body }) => body === block)?.mesh, session: { scope: { add() {} } } }
   await story.create(stage, 1, grey.value)
   const [, view] = objects
   const skin = view.mesh.getObjectByProperty('isSkinnedMesh', true)
@@ -1125,7 +1129,7 @@ test('the 3D Chetnik uses the rifle animations and the reshaped cap follows the 
   const story = ww2.find(({ id }) => id === 'cetnik-strelac-3d')
   const objects = []
   const cleanups = []
-  const stage = { add: (...items) => objects.push(...items), session: { scope: { add: cleanup => cleanups.push(cleanup) } } }
+  const stage = { add: (...items) => objects.push(...items), meshOf: block => objects.find(({ body }) => body === block)?.mesh, session: { scope: { add: cleanup => cleanups.push(cleanup) } } }
   const body = await story.create(stage)
   const [, view] = objects
   assert.equal(objects[0], body)
@@ -1211,7 +1215,7 @@ test('the second Chetnik wears a fur cap and uses hair and beard textures on the
   const { ww2 } = await import('/catalog/stories/characters3d.js')
   const story = ww2.find(({ id }) => id === 'cetnik-subara-3d')
   const objects = []
-  const stage = { add: (...items) => objects.push(...items), session: { scope: { add() {} } } }
+  const stage = { add: (...items) => objects.push(...items), meshOf: block => objects.find(({ body }) => body === block)?.mesh, session: { scope: { add() {} } } }
   assert.deepEqual(story.looks.map(({ id }) => id), ['original', 'pixel-art'])
   await story.create(stage, undefined, story.looks[0].value)
   const [, view] = objects

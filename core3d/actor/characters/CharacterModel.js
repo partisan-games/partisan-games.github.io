@@ -360,6 +360,8 @@ export default class CharacterModel {
     // the right hand lets go of the gun to throw a grenade, or to salute, and the left holds it
     this.anim?.grip?.holdLeft(this.clip === 'throw')
     this.anim?.grip?.holdUpright(this.clip === 'salute')
+    // a pistol has no left hand to take it: it is put away while the right hand salutes
+    if (this.anim?.rightHandWeapon) this.anim.rightHandWeapon.visible = this.clip !== 'salute'
     this.anim?.update(dt)
     if (body.dead) {
       this.showDeath(dt)

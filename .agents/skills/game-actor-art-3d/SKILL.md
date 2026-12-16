@@ -17,6 +17,8 @@ Odaberi komplet odgovarajućeg čina: generalske i oficirske detalje ne prenosi 
 
 Novu varijaciju vozila, uključujući Dunkelgrau, izrađuj kao nov crtež generatorom na čistom UV šablonu. Postojeće slike služe za razumevanje rasporeda i detalja. Programska priprema poravnava novi crtež, uređuje paletu, pakuje slike i čuva njihove izvore. Uzor postupka je novi crtež Panharda 178.
 
+Svaku buduću novu teksturu postojećeg modela poveži kao zaseban izgled u katalogu, uz dostupan original za poređenje, prema [pravilu za nove teksture](../../../docs/ART.md#3d). Koristi istu geometriju i postojeće izbore materijala. Odobrenje novog izgleda ne znači brisanje originala; za to je potreban izričit nalog vlasnika. Ranije zamenjene teksture ne vraćaj bez naloga.
+
 Kad precrtavaš generičke vojnike, napravi novu varijaciju sa prepoznatljivo drugačijim licem, kosom ili obrvama. Kod regularnih vojski sačuvaj istorijski potvrđenu propisanu boju, šaru i oznake za jedinicu i period; postojeći art nije dokaz njihove tačnosti. Za imenovane likove prati odobreni identitet, a partizansku odeću prilagodi dogovorenom izgledu.
 
 1. Pronađi model, materijale i potrošače. Pogledaj stvarni model i njegove UV mape, uključujući ugrađene FBX ili GLB teksture, pre crtanja. Kod zajedničkog atlasa proveri koji UV delovi zaista pripadaju pojedinačnim materijalima i akterima, uključujući preklopljena ostrva. Istorijske boje i oznake uzmi iz potvrđenih projektnih izvora.
@@ -25,8 +27,9 @@ Kad precrtavaš generičke vojnike, napravi novu varijaciju sa prepoznatljivo dr
 
 ## Teksture tenkova
 
+- Pre izrade označenog UV vodiča proveri smer nosa i vertikalu u stvarnom modelu. Različite ose izvora moraju se prevesti u isti prostor za oznake „napred”, „pozadi”, „levo” i „desno”; tek onda crtaj rešetke, vizire i poklopce. Uzor je [priprema atlasa](../../../scripts/glb-tank-art-atlas.py).
 - Kada vlasnik traži više detalja, nacrtaj prepoznatljive delove prema modelu i referenci, poput šrafova, šarki, rešetki, otvora i nosača. Za raspored i poravnanje koristi [postupak za teksture tenkova](../../../docs/OBRADA-3D.md#teksture-tenkova). Pri lokalnoj doradi čuvaj prihvaćene površine maskom.
-- Pregled obuhvata oba boka, prednju i zadnju stranu i palubu odozgo. Točkove proveri po centrima glavčina i obručima, a gusenice i po gazištu viđenom spreda i otpozadi. Kupolu okreni u oba smera uz podignutu cev i posmatraj spoj s krovom trupa u svakom traženom izgledu.
+- Pregled obuhvata oba boka, prednju i zadnju stranu i palubu odozgo. Točkove proveri po centrima glavčina i obručima, a gusenice i po gazištu viđenom spreda i otpozadi. Posle crtanja oklopa proveri da bočne felne nisu ostale prazne; različiti tipovi točkova traže različite detalje i očuvanu dvostranost izvornih ploha. Kupolu okreni u oba smera uz podignutu cev i posmatraj spoj s krovom trupa u svakom traženom izgledu.
 - Kada vlasnik traži uklanjanje izgleda, primeni [uklanjanje varijacije](../../../docs/KATALOG.md#uklanjanje-varijacije-modela), a njegove izvore obriši po [pravilu](../../../docs/ART.md#samo-ono-sto-se-ucitava).
 
 ## Boje i granice na avionima
@@ -58,7 +61,7 @@ Oznake vojske naslikane u teksturi vozila ili aviona (krst, zvezda, šahovnica, 
 2. Izbriši ih iz slike: maska samo piksela oznake, popuna okolnom kamuflažom razlivanjem sa ivica, bez crne pozadine između ostrva i sivih šavova. Najbliži piksel ostavlja vidljive tragove; uporedi uvećan isečak pre i posle.
 3. Mesta upiši u [markings.json](../../../data/markings.json); [markings.js](../../../core3d/markings.js) ih lepi kao `DecalGeometry`, dete dela. Slike oznaka su pixel art od 32 piksela sa oštrim pikselima ([marking-pictures.py](../../../scripts/marking-pictures.py)); 16 je pregrubo, a 64 ne donosi vidljivu razliku.
    Novu oznaku nacrtaj ručno, piksel po piksel, kao zvezdu: samo ono što je naslikano na vozilu, bez platna ili pozadine oko njega, i bez prozirnih ili istačkanih piksela kao senke. Umanjena ili precrtana slika iz izvora (zastava, fotografija) nije pixel art: sitni delovi i slova se raspadnu, a pozadina ostane. Natpis piši sopstvenim pikselskim fontom, slova 3 do 5 piksela široka i 5 visoka; odnos širine i visine mesta u [markings.json](../../../data/markings.json) uskladi sa slikom.
-4. Očišćeni model sačuvaj kao `art-source/model.glb`, a pixel art iz njega upiši u sam `model.glb`, umesto starih slika, sa oštrim pikselima ([pixel-models.py](../../../scripts/pixel-models.py)); stara slika i posebno učitavanje tada ne trebaju. U katalogu su oznake „Dodaci”, a padajući meni piše „Oznake”.
+4. Očišćene slike ostaju u `art-source/` po materijalu, a pixel art iz njih se upisuje u sam `model.glb`, umesto starih slika, sa oštrim pikselima ([pixel-models.py](../../../scripts/pixel-models.py)); drugi izgled je samo slike na istoj geometriji ([pixelArt.json](../../../data/pixelArt.json)), nikad drugi GLB. U katalogu su oznake „Dodaci”, a padajući meni piše „Oznake”.
 5. Proveri u katalogu oznake sa obe strane, a asimetrične (zvezda) i sa vrha i dna, iz ugla koji ne vara: dugačka traka pokazuje pravac pouzdanije od zvezde viđene ukoso.
 
 ## Optimizacija modela

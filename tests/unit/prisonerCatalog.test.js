@@ -22,7 +22,8 @@ test('a prisoner in the catalog, his face on the worker, crouches, rests and pee
   const clothes = worker.looks.find(({ id }) => id === 'vuna')
 
   const objects = [], controllers = []
-  const stage = { add: (...items) => objects.push(...items), controllers, session: { scope: { add() {} } } }
+  const stage = { add: (...items) => objects.push(...items), meshOf: block => objects.find(({ body }) => body === block)?.mesh,
+    controllers, session: { scope: { add() {} } } }
   const body = await worker.create(stage, 1, clothes.value, 'pipe', { face: faces[2].value })
   const [, view] = objects
   // Ilija, in the wool shirt he wears in his level

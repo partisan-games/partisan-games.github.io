@@ -4,9 +4,9 @@ import { MathUtils } from 'three'
 import Stage3D from '../Stage3D.js'
 import turretKeys, { turretsOf } from '../turretKeys.js'
 import dressFighter from '/core3d/actor/characters/dressFighter.js'
-import { regular, workerCapSlot } from '/core3d/actor/derived/ww2/partisanLooks.js'
+import { regular } from '/core3d/actor/derived/ww2/partisanLooks.js'
 import { figureOf, lookBook } from '/core3d/actor/looks/lookBook.js'
-import { germanGuns, ownFirst, partisanGuns } from '/core3d/actor/derived/ww2/weaponPackages.js'
+import { germanGuns, ownFirst, partisanGuns, titoGuns } from '/core3d/actor/derived/ww2/weaponPackages.js'
 import { clipFor } from '/core3d/actor/characters/fall.js'
 import { italianWeapons } from '/core3d/actor/derived/ww2/italianLooks.js'
 import { poseSurrender, surrenderArms } from '/core3d/actor/characters/surrenderPose.js'
@@ -37,11 +37,12 @@ import * as partisanLowpolyModule from '/core3d/actor/derived/ww2/PartisanLowpol
 import * as resistanceFighterModule from '/core3d/actor/derived/ww2/ResistanceFighter.js'
 import * as partisanWomen from '/core3d/actor/derived/ww2/PartisanWomen.js'
 import { popVladoRecoloured } from '/core3d/actor/derived/ww2/PopVlado.js'
-import { tuneWornCap, wornCapName } from '/core3d/actor/derived/ww2/PartisanCap.js'
+import { capLooks, tuneWornCap, wornCapName } from '/core3d/actor/derived/ww2/PartisanCap.js'
+import { titoCap, workerCap } from '/catalog/ownCap.js'
 import { beltGrenadeName, tuneBeltGrenade } from '/core3d/actor/derived/ww2/BeltGrenade.js'
 import { tuneWornPack, wearOwnPack, wornPackName } from '/core3d/actor/derived/ww2/CapturedPack.js'
 import { spoonGrenadePlaces, spoonGrenades, withOwnAccessories } from '/core3d/actor/derived/ww2/accessoryPackages.js'
-import { accessory, wearAccessory } from '/core3d/actor/characters/accessories.js'
+import { accessory, takeOffAccessory, wearAccessory } from '/core3d/actor/characters/accessories.js'
 import * as sSSoldierModule from '/core3d/actor/derived/ww2/SSSoldier.js'
 import * as soldierModule from '/core3d/actor/derived/ww2/Soldier.js'
 import * as sovietPartisanModule from '/core3d/actor/derived/ww2/SovietPartisan.js'
@@ -433,14 +434,14 @@ function withPartisanAccessories(story, without = []) {
 }
 
 /**
- * Koča's cap on a partisan's head, in either of his looks, from the one worn, `look`, or a figure's own cap, without
- * one, moved and sized by hand to try how it sits (owner, 2026-12-02).
+ * The partisan cap on a partisan's head, in any of its looks (`capLooks`), from the one worn, `look`, as the figure's
+ * clothes draw it (`capLook`), as Peko's in pixel art; or a figure's own modelled cap, without one; moved and sized by
+ * hand to try how it sits (owner, 2026-12-02).
  */
 const capTuning = look => ({
   id: 'kapa', name: 'Kapa', accessory: 'kapa',
   controls: [
-    ...look ? [{ key: 'look', value: look, options: [{ value: 'osnovna', name: 'Osnovna' },
-      { value: 'sutjeska', name: 'Sutjeska' }, ...look === 'pop-vlado' ? [{ value: 'pop-vlado', name: 'Pop Vlado' }] : []] }] : [],
+    ...look ? [{ key: 'look', value: look, options: capLooks.map(({ id, name }) => ({ value: id, name })) }] : [],
     { key: 'size', name: 'Veličina', value: 1, min: .7, max: 1.3, step: .01 },
     { key: 'up', name: 'Visina', value: 0, min: -.05, max: .05, step: .002 },
     { key: 'forward', name: 'Nazad–napred', value: 0, min: -.05, max: .05, step: .002 },
@@ -450,7 +451,35 @@ const capTuning = look => ({
   ],
   apply(stage, values) {
     const cap = stage.scene.getObjectByName(wornCapName)
-    if (cap) tuneWornCap(cap, { ...values, tilt: values.tilt * Math.PI / 180 })
+    if (!cap) return
+    const own = values.look === look && cap.userData.worn.mesh.userData.capLook
+    tuneWornCap(cap, { ...values, ...own && { look: own }, tilt: values.tilt * Math.PI / 180 })
+  },
+})
+
+/**
+ * `story` of a figure that wears `cap` of its uniform: worn as it is made and as it changes its look, listed among its
+ * accessories and moved as the partisan cap is (owner).
+ */
+const withOwnCap = (story, cap) => ({
+  ...story,
+  accessories: [cap, ...(story.accessories ?? []).filter(({ id }) => id !== cap.id)],
+  tuning: [...story.tuning ?? [], ...story.tuning?.some(({ id }) => id === 'kapa') ? [] : [capTuning()]],
+  async create(stage, ...rest) {
+    const body = await story.create(stage, ...rest)
+    const putOn = () => {
+      const figure = stage.meshOf(body)
+      if (!figure) return
+      takeOffAccessory(figure, cap.id)
+      wearAccessory(figure, cap)
+    }
+    putOn()
+    const { setLook } = stage
+    if (setLook) stage.setLook = look => {
+      setLook(look)
+      putOn()
+    }
+    return body
   },
 })
 
@@ -522,27 +551,6 @@ const prisonerOf = faceId => workerFaceChoices.find(({ id }) => id === faceId)?.
 const workerOptions = bookOptions('worker').map(option => option.id !== 'face' ? option : { ...option,
   choices: option.choices.map(choice => prisonerOf(choice.id) === undefined ? choice : { ...choice, block: prisonerModule }) })
 
-/**
- * The worker's cap, a part of his model, as an accessory: taken off, it is put back where it was.
- */
-const workerCapAccessory = accessory('kapa', 'Kapa', [], mesh => {
-  if (!mesh.userData.cap) {
-    let cap
-    mesh.traverse(part => {
-      if (part.isMesh && part.material.name === workerCapSlot) cap = part
-    })
-    mesh.userData.cap = { cap, parent: cap.parent }
-  }
-  const { cap, parent } = mesh.userData.cap
-  parent.add(cap)
-  return cap
-})
-/** The worker's `clothes` with his cap as an accessory, to take off and put back on. */
-const withCapAccessory = clothes => ({ ...clothes, dress(mesh, textures) {
-  clothes.dress?.(mesh, textures)
-  wearAccessory(mesh, workerCapAccessory)
-} })
-
 /** Dresses `mesh` in `clothes`, as a look of the worker is, its pictures disposed with the stage. */
 function dressWorker(stage, mesh, clothes) {
   const textures = new Map()
@@ -559,7 +567,7 @@ const workerGuns = offered(partisanGuns, resistanceFighterModule.description)
  * level.
  */
 async function createWorker(stage, way, lookId, weapon = workerGuns[0].value, choices = {}) {
-  const dressed = withCapAccessory(figureOf('worker', lookId, choices))
+  const dressed = figureOf('worker', lookId, choices)
   const prisoner = prisonerOf(choices.face)
   if (prisoner !== undefined && weapon === 'pipe') return createPrisoner(stage, prisoner, dressed)
   if (weapon === 'unarmed' || weapon === 'pipe') {
@@ -582,7 +590,6 @@ const workerFighter = {
   catalogGroup: resistanceFighter.catalogGroup,
   looks: resistanceFighter.looks.map(look => ({ ...look, block: resistanceFighter.block })),
   lookOptions: [...workerOptions, idleOption(workerModule.description.animDict.idle)],
-  accessories: [workerCapAccessory],
   weapons: [...workerGuns, pipe, bareHands],
   create: createWorker,
 }
@@ -676,20 +683,22 @@ const ww2Stories = [
     create: (stage, way, lookId, weapon, choices) =>
       createHeavyInfantry(stage, armedModule(naziOfficerModule, weapon), dressOf('ssOfficer', lookId, choices)),
   },
-  // his cap is of his model as marshal, and of his clothes as commander
+  // his marshal's cap is of his model; his commander's cap is an accessory; he opens with his Walther PP (owner)
   withPartisanAccessories({
     ...bookStory('marsal-tito-3d', 'Tito', marshalLowpolyModule, 'tito'),
     catalogGroup: ['Vojnici', 'Partizani'], uniform: lookBook.tito.uniform,
-    weapons: [bareHands, ...offered(partisanGuns, marshalLowpolyModule.description)],
+    weapons: [...offered(titoGuns, marshalLowpolyModule.description), bareHands],
+    accessories: [titoCap],
+    tuning: [capTuning('peko')],
     create: (stage, way, lookId, weapon, choices) =>
       createHeavyInfantry(stage, armedModule(marshalLowpolyModule, weapon), dressOf('tito', lookId, choices)),
-  }, ['kapa']),
+  }),
   withPartisanAccessories({
     ...bookStory('peko-dapcevic-3d', 'Peko', pekoModule, 'peko'),
     catalogGroup: ['Vojnici', 'Partizani'], uniform: lookBook.peko.uniform,
     weapons: [bareHands, ...offered(partisanGuns, pekoModule.description)],
     accessories: [pekoModule.pekoCap],
-    tuning: [capTuning()],
+    tuning: [capTuning('peko')],
     create: (stage, way, lookId, weapon, choices) =>
       createHeavyInfantry(stage, armedModule(pekoModule, weapon), dressOf('peko', lookId, choices)),
   }),
@@ -699,7 +708,7 @@ const ww2Stories = [
   // his own cap is of his model
   withPartisanAccessories(withPartisanGuns(infantryStory('partizan-jednostavan-model-3d', 'Sava', partisanLowpolyModule,
     'sava')), ['kapa']),
-  withPartisanAccessories(workerFighter),
+  withPartisanAccessories(withOwnCap(workerFighter, workerCap)),
   withPartisanAccessories(vlado),
   ...women.map(woman => withPartisanAccessories(woman)),
   {
