@@ -79,7 +79,7 @@ const armies = {
 }
 const armyBackgrounds = {
   nemci: 'background/neretva-zima/nemci.webp',
-  cetnici: 'background/neretva-zima/cetnici.webp',
+  cetnici: 'background/neretva-mirno/cetnici.webp',
 }
 
 export default class NeretvaScene extends Scene2D {

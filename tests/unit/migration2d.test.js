@@ -195,7 +195,7 @@ test('neretva: the Germans hold the trenches first, the partisans cross the rive
   assert.deepEqual([...factions()], [])
   scene.update(1)
   assert.deepEqual([...factions()], ['cetnici'])
-  assert.ok(scene.background.image.src.endsWith('/neretva-zima/cetnici.webp'))
+  assert.ok(scene.background.image.src.endsWith('/neretva-mirno/cetnici.webp'))
   assert.equal(scene.ui.showMessage.mock.calls[1].arguments[0], 'Chetniks are next')
   assert.ok(!scene.ui.outro, 'not won yet')
   scene.update(1)
