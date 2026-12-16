@@ -235,7 +235,7 @@
     "file": "tank/t-34-lowpoly/detail.glb",
     "size": 2.45,
     "noseDeg": 180,
-    "muzzle": [0, 2.01, -3.103]
+    "muzzle": [0, 1.944, -3.048]
   },
   "panzer-ii-lowpoly": {
     "name": "Panzer II lowpoly",

@@ -5,7 +5,7 @@ import dressFighter from '/core3d/actor/characters/dressFighter.js'
 import { loadedModel } from '/core3d/assets/models.js'
 import { crouchAttackOf, infantryBody, regular, riflemanModel } from '/core3d/actor/derived/ww2/partisanLooks.js'
 import Rifleman from '/core3d/actor/artillery/Rifleman.js'
-import { poseSurrender, surrenderArms } from '/core3d/actor/characters/surrenderPose.js'
+import { poseSurrender, surrenderArms, surrenderWeight } from '/core3d/actor/characters/surrenderPose.js'
 import optimizeGeometry from '/core3d/assets/optimizeGeometry.js'
 import { clipFor, playOnce, restOnGround } from './fall.js'
 
@@ -123,12 +123,14 @@ export class InfantryFighter {
     this.gun.mixer.stopAllAction()
     this.gun.grip.rifle.removeFromParent()
     this.surrenderWalk = this.gun.mixer.clipAction(this.walkClip).reset().play()
+    this.surrenderTime = 0
   }
 
   updateSurrender(dt, moving) {
     this.surrenderWalk.paused = !moving
     this.gun.mixer.update(dt)
-    poseSurrender(this.figure, this.mesh, this.arms)
+    this.surrenderTime += dt
+    poseSurrender(this.figure, this.mesh, this.arms, surrenderWeight(this.surrenderTime))
   }
 
   update(dt) {

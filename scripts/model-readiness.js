@@ -192,7 +192,7 @@ async function registeredEntries() {
   for (const [id, record] of Object.entries(aircraft)) {
     if (outOfWar(id, record.name)) continue
     const role = unpoweredAircraft.has(id) ? 'glider' : flown.has(record.file) ? 'player-aircraft' : 'aircraft'
-    const requiredStates = ['idle', 'move', 'land', 'dead']
+    const requiredStates = ['idle', 'move', 'land', 'dead', 'wreck']
     if (record.guns?.length || record.bombs) requiredStates.push('attack')
     entries.push({ id, ...record, role, states: aircraftStates, requiredStates })
   }
@@ -201,7 +201,7 @@ async function registeredEntries() {
   for (const { name, description } of flownPlanes.filter(({ description }) => !pooled.has(description.model.file))) {
     const story = aircraftStories.find(candidate => candidate.name.endsWith(name))
     entries.push({ id: story?.id.replace(/-3d$/, '') ?? name, name: story?.name ?? name, file: description.model.file,
-      role: 'player-aircraft', states: aircraftStates, requiredStates: ['idle', 'move', 'land', 'dead', 'attack'],
+      role: 'player-aircraft', states: aircraftStates, requiredStates: ['idle', 'move', 'land', 'dead', 'wreck', 'attack'],
       propellerNames: description.propellerNames, discPropellers: description.discPropellers })
   }
   return entries

@@ -16,6 +16,24 @@ const facing = gun => (gun.getObjectByName('muzzle')?.position.z ?? -1) > 0 ? 1 
 /** How far `gun` may rise above or sink below level, in radians, from the degrees in its `elevation`; none if it has none. */
 const limitsOf = gun => (gun.userData.elevation ?? [0, 0]).map(degToRad)
 
+const rests = new WeakMap()
+
+/** The yaw `turret` has in its model, from which its `traverse` is measured: the one it has when first turned. */
+function restOf(turret) {
+  if (!rests.has(turret)) rests.set(turret, turret.rotation.y)
+  return rests.get(turret)
+}
+
+/**
+ * Turns `turret` to `yaw` radians about its upright axis, or as near as its `traverse` lets it: the degrees it may turn
+ * from where it stands in its model, least and most, as a casemate's gun mount; one without it turns all round.
+ */
+export function setTurn(turret, yaw) {
+  const arc = turret.userData.traverse
+  const rest = arc ? restOf(turret) : 0
+  turret.rotation.y = arc ? rest + clamp(yaw - rest, ...arc.map(degToRad)) : yaw
+}
+
 /** How far the barrel of `gun` stands above level, in radians. */
 export const liftOf = gun => -facing(gun) * gun.rotation.x
 
@@ -26,7 +44,7 @@ export function setLift(gun, lift) {
 
 /**
  * Turns `turret` of a model, and raises its `gun`, a child of the turret, toward a point of the world. The turret turns
- * about its upright axis at `turretSpeed` and the gun rises at `gunSpeed`, within the `elevation` of its extras, so the
+ * about its upright axis at `turretSpeed`, within the `traverse` of its extras, and the gun rises at `gunSpeed`, within the `elevation` of its extras, so the
  * barrel follows a point that moves, and the muzzle node, a child of the gun, goes where the shots leave from.
  */
 export default function turretAim(turret, gun) {
@@ -58,7 +76,7 @@ export default function turretAim(turret, gun) {
     /** Turns and raises toward `point`, in world coordinates, for `dt` seconds. */
     aimAt(point, dt) {
       const reach = turretSpeed * dt
-      turret.rotation.y += clamp(turnTo(point), -reach, reach)
+      setTurn(turret, turret.rotation.y + clamp(turnTo(point), -reach, reach))
       // the gun lifts toward the point from its own pivot, which the turret has just carried round
       const rise = gunSpeed * dt
       setLift(gun, liftOf(gun) + clamp(liftTo(point), -rise, rise))

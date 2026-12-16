@@ -21,7 +21,8 @@ function poolTracks(mesh, readPose) {
  * locomotive's wheels. Null when it has none.
  */
 export function vehicleTravel(mesh, readPose) {
-  const motions = [poolTracks(mesh, readPose), wheelMotion(mesh, readPose), rodMotion(mesh)].filter(Boolean)
+  const tracks = poolTracks(mesh, readPose)
+  const motions = [tracks, wheelMotion(mesh, readPose, { halfGauge: tracks?.halfGauge }), rodMotion(mesh)].filter(Boolean)
   if (!motions.length) return null
   return {
     update: () => motions.forEach(motion => motion.update()),

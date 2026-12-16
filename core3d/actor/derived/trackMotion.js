@@ -22,6 +22,7 @@ export default function trackMotion(mesh, readPose, { linkPitch, halfGauge }) {
   const scale = belts[0].getWorldScale(new Vector3()).x
   let { x, z, yaw } = readPose()
   return {
+    halfGauge: halfGauge * scale,
     update() {
       const pose = readPose()
       const turn = Math.atan2(Math.sin(pose.yaw - yaw), Math.cos(pose.yaw - yaw))

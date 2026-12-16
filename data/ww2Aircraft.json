@@ -1006,7 +1006,7 @@
   },
   "beaufighter": {
     "name": "Bristol Beaufighter",
-    "file": "aircraft/bristol-beaufighter/model.glb",
+    "file": "aircraft/bristol-beaufighter/light.glb",
     "size": 4.78,
     "noseDeg": 180,
     "propellerNames": ["Propeller_1", "Propeller_2"],

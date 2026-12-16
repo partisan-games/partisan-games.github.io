@@ -99,7 +99,9 @@ Svaki atlas nosi `view`: `side`, `front` ili `rear`, smer crteža u borbi nezavi
 
 ## 3D
 
-- **Nova tekstura kao zaseban izgled.** Kada se crta nova tekstura postojećeg modela, dodaje se kao zaseban izbor izgleda u katalogu, uz sačuvan i dostupan original za neposredno poređenje (vlasnik). Različiti izgledi dele istu geometriju kroz postojeće mogućnosti materijala. Original se uklanja tek na izričit nalog vlasnika; odobrenje novog crteža samo po sebi nije nalog za brisanje. Ovo pravilo važi za buduće dorade i ne zahteva vraćanje ranije zamenjenih tekstura.
+- **Nova tekstura kao zaseban izgled.** Kada se crta nova tekstura postojećeg modela, dodaje se kao zaseban izbor izgleda u katalogu, uz sačuvan i dostupan original za neposredno poređenje (vlasnik). Ispravka postojeće teksture, poput popune nedostajućih detalja ili popravke UV mape, zamenjuje neispravni prikaz i ne čuva se kao nova varijacija sa prethodnom teksturom (vlasnik). Različiti izgledi dele istu geometriju kroz postojeće mogućnosti materijala. Original zasebnog novog izgleda uklanja se tek na izričit nalog vlasnika; odobrenje novog crteža samo po sebi nije nalog za brisanje. Pravilo ne zahteva vraćanje ranije zamenjenih tekstura.
+
+- **Jedna geometrija, jedan GLB.** Promena teksture, boje ili oznaka koristi postojeći model i zasebne slike, bez kopije GLB-a za svaki izgled. I original i novi crtež dele tu geometriju. Pripremu i povezivanje vodi [jedna geometrija i odvojene teksture](OBRADA-3D.md#jedna-geometrija-i-odvojene-teksture); drugačija geometrija dobija zasebnu stavku prema [pravilima kataloga](KATALOG.md#stavke-kataloga-i-varijante).
 
 Postupke pripreme i dorade modela vodi [obrada 3D modela](OBRADA-3D.md); ovde su pravila izgleda.
 

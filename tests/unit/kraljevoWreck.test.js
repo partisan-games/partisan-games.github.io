@@ -15,6 +15,12 @@ before(async() => {
 })
 
 test('the Renault FT shoves a burnt-out lorry of Kraljevo aside, slowly', async t => {
+  // Tank.js also loads the Hotchkiss, whose paint maps come through TextureLoader rather than GLTFLoader.
+  t.mock.method(THREE.TextureLoader.prototype, 'load', (_url, onLoad) => {
+    const texture = new THREE.Texture({ width: 32, height: 64 })
+    if (onLoad) queueMicrotask(() => onLoad(texture))
+    return texture
+  })
   t.mock.method(THREE.ImageBitmapLoader.prototype, 'load', (_url, onLoad) => {
     queueMicrotask(() => onLoad({ width: 32, height: 64 }))
     return {}

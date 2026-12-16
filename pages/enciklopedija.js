@@ -64,6 +64,26 @@ const infantryRows = () => [...infantryWeapons.map(record => ({
   .filter(([key, { type }]) => !transcribed.has(key) && infantryTypes.has(type))
   .map(([key, record]) => ({ ...record, statistics: key }))]
 
+/** The weapon categories of the arms page, in its order, each with the types of the table it holds; the rest are Ostalo. */
+const weaponCategories = [
+  ['puske', 'Puške', ['Puška', 'PAP', 'Jurišna puška']],
+  ['pistolji', 'Pištolji', ['Pištolj', 'Signalni Pištolj']],
+  ['automati', 'Automati', ['Automat']],
+  ['mitraljezi', 'Mitraljezi', ['Puškomitraljez', 'Univerzalni mitraljez', 'Srednji mitraljez', 'Teški mitraljez', 'Mitraljez sa aviona']],
+  ['bombe', 'Bombe', ['Ručna granata']],
+  ['protivtenkovsko', 'Protivtenkovsko oružje', ['PT puška', 'Ručni bacač']],
+]
+
+/** The infantry weapons as a section per category that has any, then Ostalo for types no category names. */
+const weaponSections = () => {
+  const rows = infantryRows()
+  const named = new Set(weaponCategories.flatMap(([, , types]) => types))
+  return [...weaponCategories, ['ostalo', 'Ostalo', [...new Set(rows.map(({ type }) => type))].filter(type => !named.has(type))]]
+    .map(([id, title, types]) => [id, title, rows.filter(({ type }) => types.includes(type))])
+    .filter(([, , records]) => records.length)
+    .map(([id, title, records]) => theatreSection(id, title, records, performanceColumns))
+}
+
 /** The `names` without the words they all begin with, so variants of one type read G-6 and E-3; whole names where that leaves one empty. */
 export const variantLabels = names => {
   const words = names.map(name => name.split(' '))
@@ -120,8 +140,7 @@ const parts = {
     sections: () => [theatreSection('avioni', 'Avioni', aircraftData.records, statisticsColumns(aircraftFrontColumns))] },
   brodovi: { title: 'Brodovi', heading: 'Brodovi u NOB', page: 'brodovi.html',
     sections: () => [theatreSection('brodovi', 'Brodovi', shipData.records, shipColumns)] },
-  naoruzanje: { title: 'Naoružanje', page: 'naoruzanje.html',
-    sections: () => [theatreSection('pesadijsko-naoruzanje', 'Pešadijsko naoružanje u NOB', infantryRows(), performanceColumns)] },
+  naoruzanje: { title: 'Naoružanje', heading: 'Pešadijsko naoružanje u NOB', page: 'naoruzanje.html', sections: weaponSections },
   uniforme: { title: 'Uniforme', heading: 'Uniforme u NOB', page: 'uniforme.html', sections: () => armySections(uniforms, army => `uniforme-${army.toLowerCase()}`) },
   oznake: { title: 'Oznake', heading: 'Oznake u NOB', page: 'oznake.html', sections: () => armySections(insignia, army => army.toLowerCase()) },
 }

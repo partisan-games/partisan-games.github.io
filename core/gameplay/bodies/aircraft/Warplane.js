@@ -6,7 +6,7 @@ import Missile, { missile } from '../projectiles/Missile.js'
 import { bombPull } from '../projectiles/Bomb.js'
 import { slabEntry } from '../../../collision/slab.js'
 import { toughness } from '../../durability.js'
-import { mayEnter, stillOnGround, touchdown } from './planeStates.js'
+import { mayEnter, stillOnGround, touchdown, wreckOnGround } from './planeStates.js'
 
 /**
  * Measured from the earlier warplane, which flew on into the screen while the world came at it: its `speed` in
@@ -32,7 +32,7 @@ export const ordnance = {
 /** A model as the plain warplane, a bomber: its speed, firepower and rate of bombs as shares, and its toughness. */
 const plainPerformance = { speed: 1, ...toughness('bomber'), firepower: 1, bombRate: 1 }
 
-/** It flies, stands still, comes down to land, drops its bombs as fast as it reloads, or is shot down. */
+/** It flies, stands still, comes down to land, drops its bombs as fast as it reloads, is shot down, or lies wrecked. */
 const states = {
   idle: {},
   move: {},
@@ -40,6 +40,7 @@ const states = {
   land: {},
   attack: { update: plane => plane.dropBomb() },
   dead: {},
+  wreck: wreckOnGround,
 }
 
 /**

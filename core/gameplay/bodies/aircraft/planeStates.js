@@ -38,6 +38,18 @@ export const stillOnGround = {
   },
 }
 
+/**
+ * `wreck` of a plane of the 3D games: it lies cold where it is, at rest on the ground `groundAt(x, z)` gives, as a shot
+ * down plane ends its fall, without falling.
+ */
+export const wreckOnGround = {
+  enter: plane => {
+    stillState.enter(plane)
+    plane.y = plane.groundAt(plane.x, plane.z) + restHeightOf(plane)
+    plane.pitch = restPitchOf(plane)
+  },
+}
+
 /** Flies on along its yaw, level, at `speed`. */
 const flyOn = (plane, speed) => {
   plane.vx = Math.cos(plane.yaw) * speed

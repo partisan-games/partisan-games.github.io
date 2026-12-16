@@ -852,7 +852,7 @@ BARE_COLOURS = {
     # the camouflaged armoured train, in Dunkelgrau without its picture, as a grey look of it (owner)
     **{f'assets/models/vehicle/train/{car}/model.glb': {'paint': from_afar(GREY)} for car in ('br57-armored', 'br57-armored-tender')},
     # the B-25 has only its pixel art (owner): bare, all its pictured parts the olive drab of its pixel-art wings (owner)
-    'assets/models/aircraft/north-american-b-25-mitchell/model.glb': {name: [.325, .345, .224] for name in (
+    'assets/models/aircraft/north-american-b-25-mitchell/light.glb': {name: [.325, .345, .224] for name in (
         'DVIG_LEV-FACES', 'DVIG_PRAV-FACES', 'KRILO_LEV-FACES', 'Line02-FACES', 'Line03-FACES', 'Line04-FACES',
         'Line13-FACES', 'Line15-FACES', 'NOS-FACES', 'S_22-FACES')},
     # the Do 17 bare (owner): its airframe in the RLM 70/71 green of its own pictures, each other part in the mean colour
@@ -870,7 +870,7 @@ BARE_COLOURS = {
 # GLB pictures whose material is too glossy (roughness .6 from the export) for painted armour: matte as the vehicles' paints are
 MATTE_GLB = {'assets/models/vehicle/armored-car/sdkfz-234-puma/model.glb': ['01_-_Default1'],
              # the B-25's painted parts, matt as the tanks' paint (owner)
-             'assets/models/aircraft/north-american-b-25-mitchell/model.glb': [
+             'assets/models/aircraft/north-american-b-25-mitchell/light.glb': [
                  'DVIG_LEV-FACES', 'DVIG_PRAV-FACES', 'KRILO_LEV-FACES', 'Line02-FACES', 'Line03-FACES', 'Line04-FACES',
                  'Line13-FACES', 'Line15-FACES', 'NOS-FACES', 'S_22-FACES', 'Flat'],
              'assets/models/aircraft/dornier-do-17/model.glb': [*DO17_PICTURED, 'Line01-FACES']}

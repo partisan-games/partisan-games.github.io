@@ -5,7 +5,7 @@ import Bullet from '../projectiles/Bullet.js'
 import FallingBomb from '../projectiles/FallingBomb.js'
 import { hits, toughness } from '../../durability.js'
 import { firearmOf } from '../../Firearm.js'
-import { mayEnter, stillOnGround, touchdown } from './planeStates.js'
+import { mayEnter, stillOnGround, touchdown, wreckOnGround } from './planeStates.js'
 
 /**
  * A fighter that hunts a bomber, in the bomber's own frame, where the world flows past: it closes at `speed` metres a
@@ -95,6 +95,8 @@ const states = {
     },
   },
   dead: {},
+  /** It lies wrecked on the ground. */
+  wreck: wreckOnGround,
 }
 
 /**

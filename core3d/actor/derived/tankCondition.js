@@ -1,5 +1,6 @@
 import { Box3, Matrix4, NearestFilter, SRGBColorSpace, TextureLoader, Vector3 } from 'three'
 import { assets } from '/config.js'
+import instanceTankWheels from './instanceTankWheels.js'
 
 let paint
 const surfaceMaps = new Map()
@@ -66,8 +67,17 @@ function paintArmor(material, projection, condition, plates, truckWreck) {
     shader.vertexShader = 'uniform mat4 armorProjection;\n' + varyings
       + shader.vertexShader.replace('#include <begin_vertex>', /* glsl */ `
         #include <begin_vertex>
-        vArmorPoint = (armorProjection * vec4(position, 1.0)).xyz;
-        vArmorDirection = normalize(mat3(armorProjection) * normal);
+        vec4 armorPosition = vec4(position, 1.0);
+        vec3 armorNormal = normal;
+        #ifdef USE_INSTANCING
+          armorPosition = instanceMatrix * armorPosition;
+          mat3 armorInstance = mat3(instanceMatrix);
+          armorNormal /= vec3(dot(armorInstance[0], armorInstance[0]),
+            dot(armorInstance[1], armorInstance[1]), dot(armorInstance[2], armorInstance[2]));
+          armorNormal = armorInstance * armorNormal;
+        #endif
+        vArmorPoint = (armorProjection * armorPosition).xyz;
+        vArmorDirection = normalize(mat3(armorProjection) * armorNormal);
       `)
     shader.fragmentShader = 'uniform sampler2D armorHits, armorWreck;\nuniform int armorCondition;\n' + varyings
       + (plates ? plateSampling : '')
@@ -100,10 +110,11 @@ export function paintVehicleCondition(mesh, readCondition, { plateFile, wreckFil
   const bounds = new Box3()
   const parts = []
   mesh.traverse(part => {
-    if (!part.isMesh) return
-    part.geometry.computeBoundingBox()
+    if (!part.isMesh || part.userData.instancedWheelSource) return
+    if (part.isInstancedMesh) part.computeBoundingBox()
+    else part.geometry.computeBoundingBox()
     const local = new Matrix4().multiplyMatrices(inverse, part.matrixWorld)
-    bounds.union(part.geometry.boundingBox.clone().applyMatrix4(local))
+    bounds.union((part.isInstancedMesh ? part.boundingBox : part.geometry.boundingBox).clone().applyMatrix4(local))
     parts.push({ part, local, original: part.material })
   })
   if (bounds.isEmpty()) return undefined
@@ -137,15 +148,18 @@ export function paintVehicleCondition(mesh, readCondition, { plateFile, wreckFil
 export default function tankCondition(travel, plateFile) {
   return (mesh, body) => {
     const motion = travel?.(mesh, body)
+    const wheels = instanceTankWheels(mesh)
     const armor = paintVehicleCondition(mesh, () => body.dead ? 2 : body.health.current < body.health.maximum ? 1 : 0, { plateFile })
     return {
       paintedWreck: Boolean(armor),
       update() {
         motion?.update()
+        wheels?.update()
         armor?.update()
       },
       dispose() {
         armor?.dispose()
+        wheels?.dispose()
         motion?.dispose()
       },
     }

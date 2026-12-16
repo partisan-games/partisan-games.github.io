@@ -6,6 +6,38 @@ import wheelMotion, { maxSteer } from '/core3d/actor/derived/wheelMotion.js'
 const axle = [0, 0, -1]
 const radius = .5
 
+test('tracked wheels follow their own belt through a pivot, a curve and reverse, each at its own radius', () => {
+  const mesh = new Group()
+  const make = (trackSide, radius) => Object.assign(new Object3D(), {
+    name: `wheel-road-${trackSide}`, userData: { radius, axle, trackSide },
+  })
+  const left = make('left', .5), right = make('right', .25)
+  mesh.add(left, right)
+  const pose = { x: 0, z: 0, yaw: 0 }
+  const motion = wheelMotion(mesh, () => pose, { halfGauge: 1 })
+  const near = (part, angle) => assert.ok(part.quaternion.angleTo(
+    new Quaternion().setFromAxisAngle(new Vector3(...axle), angle)) < 1e-7)
+  pose.yaw = .25
+  motion.update()
+  near(left, -.25 / .5)
+  near(right, .25 / .25)
+  pose.x = 1
+  pose.yaw = .5
+  motion.update()
+  const ahead = Math.cos(.375)
+  near(left, (ahead - .5) / .5)
+  near(right, (ahead + .5) / .25)
+  pose.x = 0
+  motion.update()
+  near(left, (ahead - Math.cos(.5) - .5) / .5)
+  near(right, (ahead - Math.cos(.5) + .5) / .25)
+  const stopped = left.quaternion.clone()
+  pose.dead = true
+  pose.yaw = 1
+  motion.update()
+  assert.ok(left.quaternion.equals(stopped))
+})
+
 /** A model of a steered front axle, a fixed rear one and a wheelbase of 2 metres, at the scale `scale`. */
 function vehicle(scale = 1) {
   const mesh = new Group()

@@ -12,9 +12,10 @@ const up = new Vector3(0, 1, 0)
  * signs so that driving forward rolls it forward. The steered wheels turn as the front wheels of a car do, by the angle at
  * which the wheelbase, the distance from the steered axles to the others, follows the curve the vehicle drives, up to
  * `maxSteer`. `readPose` gives the vehicle's `x`, `z` and `yaw` (and `dead`), as for the belts of a tank. Null when the model has no
- * wheels.
+ * wheels. Tracked wheels declare `trackSide: 'left' | 'right'` in extras; `halfGauge`, in world metres, gives each wheel
+ * the same signed turning distance as its belt. Wheels without `trackSide` retain the centreline distance.
  */
-export default function wheelMotion(mesh, readPose) {
+export default function wheelMotion(mesh, readPose, { halfGauge = 0 } = {}) {
   const wheels = []
   const steers = []
   mesh.traverse(part => {
@@ -27,6 +28,8 @@ export default function wheelMotion(mesh, readPose) {
     part,
     axle: new Vector3(...part.userData.axle),
     radius: part.userData.radius * part.getWorldScale(new Vector3()).y,
+    turnOffset: part.userData.trackSide === 'left' ? -halfGauge : part.userData.trackSide === 'right' ? halfGauge : 0,
+    driven: 0,
   }))
   const middleOf = places => places.reduce((sum, at) => sum.add(at), new Vector3()).divideScalar(places.length).setY(0)
   const fixed = wheels.filter(part => !steers.includes(part.parent)).map(part => part.getWorldPosition(new Vector3()))
@@ -40,7 +43,6 @@ export default function wheelMotion(mesh, readPose) {
     : 0
   const turned = new Quaternion()
   let { x, z, yaw } = readPose()
-  let driven = 0
   let steer = 0
   return {
     update() {
@@ -50,8 +52,11 @@ export default function wheelMotion(mesh, readPose) {
       const ahead = (pose.x - x) * Math.cos(heading) - (pose.z - z) * Math.sin(heading)
       ;({ x, z, yaw } = pose)
       if (pose.dead || Math.abs(ahead) + Math.abs(turn) < 1e-7) return
-      driven += ahead
-      for (const { part, axle, radius } of rolling) part.quaternion.setFromAxisAngle(axle, MathUtils.euclideanModulo(driven / radius, 2 * Math.PI))
+      for (const wheel of rolling) {
+        const { part, axle, radius, turnOffset } = wheel
+        wheel.driven += ahead + turnOffset * turn
+        part.quaternion.setFromAxisAngle(axle, MathUtils.euclideanModulo(wheel.driven / radius, 2 * Math.PI))
+      }
       // turning on the spot has no curve to follow, so the wheels keep their angle
       if (Math.abs(ahead) > 1e-6) steer = MathUtils.clamp(Math.atan(wheelbase * turn / ahead), -maxSteer, maxSteer)
       for (const part of steers) part.quaternion.copy(turned.setFromAxisAngle(up, steer))

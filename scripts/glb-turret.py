@@ -7,7 +7,9 @@ the imported model (z up, x to the side), each axis given only where it is bound
 piece mostly inside goes whole, as a barrel whose underside dips below the box. The turret turns about the upright axis
 through the middle of its faces below `ring` plus a margin, or through `axis` (x, y) where that middle is not the axis of the hull's ring, at `ring` height, and its node faces the gun's way, so a
 game turns it with `rotateY`; the gun is the turret's child and turns about the line across it through `trunnion` with
-`rotation.x`, from `elevation[0]` to `elevation[1]` degrees, as the real gun, kept in its extras. A part `muzzle` sits
+`rotation.x`, from `elevation[0]` to `elevation[1]` degrees, as the real gun, kept in its extras; a casemate's mount
+turns only `traverse` degrees each way, kept in the turret's extras, and one whose whole gun rises is a `bare` turret,
+an axis without faces. A part `muzzle` sits
 at the tip of the barrel, for the flash. Both carry `moves` in their extras, which keeps them out of the merge of still
 parts; the markings on the turret go with it. Where the turret is parts of its own, `turret nodes` cut it: a box low
 enough for the turret's bottom also takes the hull roof round it, which then turns with the turret.
@@ -28,6 +30,22 @@ import bpy
 from mathutils import Matrix, Vector
 
 TURRETS = {
+    # casemates: the `turret` is the gun's mount, which turns only `traverse` degrees each way within the hull
+    # the SU-76M's ZiS-3Sh lays from -5 to +15 degrees and turns 15 each way (Osprey, SU-76M; Wikipedia, SU-76); its
+    # shield and the guard behind it turn; the barrel, the breech and the cradle with its recoil cylinders, pieces of the
+    # shield's part, rise
+    'assets/models/tank/su-76/model.glb': {
+        'turret': [], 'turret nodes': ['Object_10', 'Object_12', 'Object_18', 'Object_20'],
+        'gun nodes': ['Object_10', 'Object_20'], 'gun': [{'x': (-.2, .8), 'y': (.02, .32), 'z': (1.44, 1.97)}],
+        'ring': 1.23, 'axis': (.1, .17), 'trunnion': (.1, .17, 1.7), 'elevation': (-5, 15), 'traverse': (-15, 15),
+    },
+    # the SU-85's D-5S lays from -3 to +20 degrees and turns 10 each way (quartermastersection.com, SU-85); its mantlet
+    # and barrel, pieces of their own ahead of the front plate, rise together, so the mount is only an axis (`bare`)
+    'assets/models/tank/su-85/model.glb': {
+        'turret': [], 'turret pieces': [{'x': (.1, 1.2), 'y': (4.25, None), 'z': (2.85, 3.85)}],
+        'gun pieces': [{'x': (.1, 1.2), 'y': (4.25, None), 'z': (2.85, 3.85)}], 'bare': True,
+        'ring': 2.9, 'axis': (.635, 4.55), 'trunnion': (.635, 4.55, 3.35), 'elevation': (-3, 20), 'traverse': (-10, 10),
+    },
     # the print STL: the turret is everything painted above the hull roof, the gun what stands ahead of its front plate;
     # it lays its gun from -8 to +20 degrees, the 7.5 cm KwK 37 and 40 alike (Jentz, Panzer Tracts 4)
     'assets/models/tank/panzer-iv/model.glb': {
@@ -342,13 +360,18 @@ def unused_materials_off(obj):
             obj.data.materials.pop(index=index)
 
 
-def gather(objects, faces_of, name):
-    """Join the faces `faces_of(obj)` gives of each of `objects` into one new object `name`."""
+def gather(objects, faces_of, name, bare=False):
+    """Join the faces `faces_of(obj)` gives of each of `objects` into one new object `name`; one with none is an empty
+    mesh where `bare`."""
     parts = []
     for obj in objects:
         faces = faces_of(obj)
         if faces:
             parts.append(obj if len(faces) == len(obj.data.polygons) else split(obj, faces, name))
+    if not parts and bare:
+        part = bpy.data.objects.new(name, bpy.data.meshes.new(name))
+        bpy.context.scene.collection.objects.link(part)
+        return part
     if not parts:
         sys.exit(f'no faces for the {name}')
     for obj in bpy.context.scene.objects:
@@ -403,7 +426,7 @@ def cut(spec, suffix=''):
         return chosen & on_turret(obj)
 
     gun = gather(meshes(), gun_faces, 'gun' + suffix)
-    turret = gather(meshes(), on_turret, 'turret' + suffix)
+    turret = gather(meshes(), on_turret, 'turret' + suffix, spec.get('bare'))
     hull = [obj for obj in meshes() if obj not in (turret, gun)]
 
     low = [centre for centre in world_centres(turret).values() if centre.z < spec['ring'] + RING_MARGIN]
@@ -424,6 +447,8 @@ def cut(spec, suffix=''):
     place(gun, turret, trunnion, yaw)
     turret['moves'] = gun['moves'] = 1
     gun['elevation'] = list(spec['elevation'])
+    if 'traverse' in spec:
+        turret['traverse'] = list(spec['traverse'])
     # the middle of the barrel's end, which a gun laid up in the model lifts above the trunnion
     tip = max(vertex.co.y for vertex in gun.data.vertices)
     end = [vertex.co for vertex in gun.data.vertices if vertex.co.y > tip - .01 * gun.dimensions.length]

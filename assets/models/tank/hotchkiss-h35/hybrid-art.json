@@ -1,0 +1,41 @@
+{
+  "inputs": [
+    "detail-body.webp",
+    "detail-running-gear.webp",
+    "detail-turret.webp",
+    "dunkelgrau-body.webp",
+    "dunkelgrau-running-gear.webp",
+    "dunkelgrau-turret.webp"
+  ],
+  "preparation": "../../../../scripts/prepare-hotchkiss-hybrid.py",
+  "style": "70% painted hardware and edges, 30% existing pixel-art paint; nearest resampling; 32 colors from used UVs; no dithering",
+  "size": [
+    256,
+    256
+  ],
+  "outputs": {
+    "body": {
+      "file": "hybrid-body.webp",
+      "bytes": 19812,
+      "sha256": "beca7afbea61529c80d88bb7566f3efee478a5938470878c570c19f0b04695e6"
+    },
+    "running-gear": {
+      "file": "hybrid-running-gear.webp",
+      "bytes": 13008,
+      "sha256": "ebb44c55ade89d0006b6d3316c2810eb4681df080e6f9ea04b3422e7303c0018"
+    },
+    "turret": {
+      "file": "hybrid-turret.webp",
+      "bytes": 7206,
+      "sha256": "1740965938f125659ee3b8ab341afe05703409a1e7a330ec3273b80e32c7c51f"
+    }
+  },
+  "cost": {
+    "triangles": 4912,
+    "modelDraws": 8,
+    "rollingWheels": 4,
+    "wheelDraws": 2,
+    "newAlbedoBytes": 40026
+  },
+  "registration": "accepted combination is the default Pixel art; detailed and original looks remain available; prior pixel look is removed"
+}

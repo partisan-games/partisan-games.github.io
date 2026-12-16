@@ -168,6 +168,29 @@ function filterOption(text, ...extra) {
   return { label, box }
 }
 
+/** A choice of whether a model is game-ready, all of them last and checked, as radio buttons; `value` is the checked one's. */
+function readinessChoice() {
+  const label = document.createElement('div')
+  label.className = 'catalog-filter'
+  label.setAttribute('role', 'radiogroup')
+  label.setAttribute('aria-label', 'Game-ready')
+  label.append('Game-ready:')
+  const radios = [['ready', 'da'], ['unready', 'ne'], ['', 'svi']].map(([value, text]) => {
+    const option = document.createElement('label')
+    const radio = document.createElement('input')
+    radio.type = 'radio'
+    radio.name = 'catalog-game-ready'
+    radio.value = value
+    radio.checked = !value
+    option.append(radio, text)
+    label.append(option)
+    return radio
+  })
+  return { label, radios, get value() {
+    return radios.find(radio => radio.checked).value
+  } }
+}
+
 /**
  * Navigation owns its disclosure state; stage resets never rebuild this tree. Every group starts closed and nothing of
  * it is remembered past the page (owner, 2026-12-01); a search opens what matches and, cleared, leaves the groups as
@@ -189,7 +212,7 @@ export function createCatalog(root, kinds) {
   limit.value = String(readiness.lowpolyLimit)
   limit.setAttribute('aria-label', 'Najviše trouglova')
   const lowpoly = filterOption('Lowpoly do ', limit)
-  const enemyReady = filterOption('Game-ready')
+  const enemyReady = readinessChoice()
   const tree = document.createElement('div')
   const filters = document.createElement('div')
   filters.className = 'catalog-filters'
@@ -213,7 +236,8 @@ export function createCatalog(root, kinds) {
   field.append(search, toggle)
   root.append(field, filters, tree, empty)
   const words = () => normalize(search.value.trim()).split(/\s+/).filter(Boolean)
-  const filtering = () => words().length > 0 || lowpoly.box.checked || enemyReady.box.checked
+  const filtersOn = () => lowpoly.box.checked || enemyReady.value !== ''
+  const filtering = () => words().length > 0 || filtersOn()
   const groups = new Map(), entries = []
   for (const { kind, story, path } of placed(kinds)) {
     let parent = tree
@@ -262,8 +286,8 @@ export function createCatalog(root, kinds) {
   }
   // a story passes when one of its files passes every filter: a lowpoly copy among its looks is enough
   const fits = ({ triangles, enemyReady: ready }) => (!lowpoly.box.checked || triangles <= Number(limit.value))
-    && (!enemyReady.box.checked || ready)
-  const passes = files => !(lowpoly.box.checked || enemyReady.box.checked) || files.some(fits)
+    && (!enemyReady.value || ready === (enemyReady.value === 'ready'))
+  const passes = files => !filtersOn() || files.some(fits)
   const filter = () => {
     const query = words()
     for (const { link, text, files } of entries) link.hidden = !query.every(word => text.includes(word)) || !passes(files)
@@ -273,10 +297,10 @@ export function createCatalog(root, kinds) {
     }
     empty.hidden = entries.some(({ link }) => !link.hidden)
     // closed filters still narrow the list: the icon says so
-    toggle.classList.toggle('catalog-filters-on', lowpoly.box.checked || enemyReady.box.checked)
+    toggle.classList.toggle('catalog-filters-on', filtersOn())
   }
   search.addEventListener('input', filter)
-  for (const control of [lowpoly.box, enemyReady.box]) control.addEventListener('change', filter)
+  for (const control of [lowpoly.box, ...enemyReady.radios]) control.addEventListener('change', filter)
   limit.addEventListener('input', () => {
     lowpoly.box.checked = true
     filter()

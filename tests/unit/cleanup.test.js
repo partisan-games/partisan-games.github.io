@@ -42,9 +42,15 @@ test('a failed actor cannot prevent session, UI, input and 3D cleanup', async t 
   scene.pausePolicy = { end: () => ended.push('input') }
   scene.controls = { dispose: () => ended.push('controls') }
   scene.disposeScene = () => ended.push('gpu')
+  // a new frame number after the freeing, so the next game uploads the freed geometries again
+  scene.webglRenderer = { info: { render: { get frame() {
+    return 0
+  }, set frame(number) {
+    ended.push(`frame ${number}`)
+  } } } }
   assert.throws(() => Scene3D.prototype.end.call(scene), thrown => thrown === error)
   assert.equal(scene.session.state, 'disposed')
-  assert.deepEqual(ended, ['actor', 'scope', 'ui', 'input', 'controls', 'gpu'])
+  assert.deepEqual(ended, ['actor', 'scope', 'ui', 'input', 'controls', 'gpu', 'frame 1'])
   assert.equal(scene.canvas.style.display, 'none')
 })
 

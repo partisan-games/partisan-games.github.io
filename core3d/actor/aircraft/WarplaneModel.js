@@ -4,6 +4,7 @@ import Sound from '/core/io/audio/SoundSource.js'
 import { audioPoint } from '/core/io/audio/audio3d.js'
 import { shootDecals } from '/core3d/decals.js'
 import { engineRunning } from '/core/gameplay/bodies/aircraft/planeStates.js'
+import wreckPaint from './wreckPaint.js'
 
 /** The scorch a crashed plane leaves on the ground, as wide as its wingspan at most, in metres. */
 const scorchSize = { least: 6, most: 9 }
@@ -158,9 +159,10 @@ export default class WarplaneModel {
     import('/core3d/Particles.js').then(({ Explosion, Smoke, Fire }) => {
       this.explosion = new Explosion({ size: 4 })
       Object.assign(this, { Smoke, Fire })
-      // a wreck that came down before the particles loaded still burns
-      if (this.seen.crashed && !this.ended) this.lightFire()
+      // a wreck that came down before the particles loaded still burns, unless it lies cold
+      if (this.seen.crashed && !this.ended && !this.cold) this.lightFire()
     })
+    this.wreckLook = wreckPaint(this.mesh)
     this.place()
   }
 
@@ -194,8 +196,22 @@ export default class WarplaneModel {
     this.mesh.parent?.add(this.fire.mesh)
   }
 
-  /** The blast where the plane hits the ground, then its wreck burning and the scorch the ground keeps under it. */
+  /** A cold wreck, its `wreck` state: it lies without fire or smoke, as it does once they have died down, drawn torn and sooted. */
+  get cold() {
+    return this.body.state === 'wreck'
+  }
+
+  /**
+   * The blast where the plane hits the ground, then its wreck burning and the scorch the ground keeps under it; a cold
+   * wreck has only the scorch.
+   */
   crash() {
+    if (!this.cold) this.blast()
+    this.scorchGround()
+  }
+
+  /** The bang and flash of the plane hitting the ground, and its wreck set burning. */
+  blast() {
     const { body } = this
     const point = new THREE.Vector3(body.x, body.y, body.z)
     this.crashSound.play()
@@ -205,6 +221,11 @@ export default class WarplaneModel {
       if (!this.explosion.mesh.parent) this.mesh.parent?.add(this.explosion.mesh)
     }
     this.lightFire()
+  }
+
+  /** The scorch the ground keeps under the wreck. */
+  scorchGround() {
+    const { body } = this
     const ground = this.impactAt?.({ x: body.x, y: body.y + body.size.height, z: body.z }, down, body.size.height * 3)
     if (!ground || !this.mesh.parent) return
     this.scorch = shootDecals(ground, { scene: this.mesh.parent, size: [scorchSize.least, scorchSize.most] })
@@ -265,9 +286,15 @@ export default class WarplaneModel {
       this.seen.crashed = true
       this.crash()
     }
+    if (this.cold) this.putOut()
+    if (this.cold !== this.wreckShown) {
+      this.wreckShown = this.cold
+      if (this.cold) this.wreckLook.show()
+      else this.wreckLook.hide()
+    }
     this.burn(dt, t)
     const hurt = body.hitsTaken > 0 && body.health.current / body.health.maximum <= this.smokesBelow
-    if ((hurt || body.dead) && !this.smoke && this.Smoke) {
+    if ((hurt || body.dead) && !this.cold && !this.smoke && this.Smoke) {
       this.smoke = new this.Smoke()
       this.mesh.add(this.smoke.mesh)
       this.smoke.mesh.position.y += body.size.height * smokeHeight
@@ -280,8 +307,8 @@ export default class WarplaneModel {
     this.gear.forEach(part => {
       part.visible = wheelsOut
     })
-    // still, its propellers stand still
-    if (body.state !== 'still')
+    // still or wrecked, its propellers stand still
+    if (body.state !== 'still' && !this.cold)
       this.propellers.forEach((propeller, i) => propeller.rotateOnAxis(this.propellerAxes[i], -propellerTurn(body.speed, dt)))
     this.syncBombs()
     this.bombs.forEach(bomb => bomb.update())
@@ -289,8 +316,16 @@ export default class WarplaneModel {
     this.explosion?.expand({ velocity: 1.1, maxRounds: 30 })
   }
 
+  /** Its fire and smoke gone, as a wreck shot down before it lay cold. */
+  putOut() {
+    this.fire?.mesh.removeFromParent()
+    this.smoke?.mesh.removeFromParent()
+    this.fire = this.smoke = null
+  }
+
   end() {
     this.ended = true
+    this.wreckLook.dispose()
     this.bombs.forEach(bomb => bomb.mesh.removeFromParent())
     this.explosion?.mesh.removeFromParent()
     this.fire?.mesh.removeFromParent()

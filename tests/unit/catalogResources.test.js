@@ -13,6 +13,7 @@ import { createPageElements } from './helpers/dom.js'
 import { loadImages } from './helpers/images.js'
 import { motionClip, motionFilesFromDisk } from './helpers/motions.js'
 import { dressedAs } from '/core3d/actor/looks/lookBook.js'
+import ResourceScope from '/core/runtime/ResourceScope.js'
 
 /** The first choice of each list of `story`'s looks, as the catalogue makes it before any is chosen. */
 const firstChoices = story => Object.fromEntries((story.lookOptions ?? []).map(({ id, choices }) => [id, choices[0].value]))
@@ -170,7 +171,10 @@ test('the Renault and Hotchkiss use painted armor states and live tracks in the 
   for (const story of vehicles) {
     const added = []
     const scene = new THREE.Scene()
+    const scope = new ResourceScope()
+    t.after(() => scope.dispose())
     const stage = {
+      session: { scope },
       controllers: [],
       add(...args) {
         added.push(...args)
@@ -187,17 +191,26 @@ test('the Renault and Hotchkiss use painted armor states and live tracks in the 
       const muzzle = gun.getObjectByName('muzzle')
       assert.equal(gun.parent, turret)
       assert.equal(muzzle.parent, gun)
-      assert.ok(body.acts.includes('Spusti cev') && body.acts.includes('Podigni cev'))
+      assert.ok(!body.acts.includes('Spusti cev') && !body.acts.includes('Podigni cev'))
       assert.ok(!body.acts.includes('Poravnaj cev'))
       const tip = () => turret.worldToLocal(muzzle.getWorldPosition(new THREE.Vector3()))
       const atRest = tip()
       assert.ok(atRest.distanceTo(new THREE.Vector3(-.155, .367, 1.3664)) < 1e-5)
       const restingTurret = turret.quaternion.clone()
-      body.act('Spusti cev')
-      stage.controllers[0].update(.1)
+      const hold = (code, dt) => {
+        document.dispatchEvent(new KeyboardEvent('keydown', { code, bubbles: true }))
+        try {
+          stage.controllers[0].update(dt)
+        } finally {
+          document.dispatchEvent(new KeyboardEvent('keyup', { code, bubbles: true }))
+        }
+      }
+      hold('ArrowDown', .1)
       assert.ok(gun.rotation.x > 0 && gun.rotation.x < Math.PI / 30)
-      stage.controllers[0].update(.2)
-      assert.ok(Math.abs(tip().y - (atRest.y - Math.sin(Math.PI / 30) * .8164)) < 1e-5)
+      hold('ArrowDown', .2)
+      assert.ok(Math.abs(tip().y - (atRest.y - Math.sin(.06) * .8164)) < 1e-5)
+      assert.equal(body.steering.ahead, 0, 'aiming does not drive the hull')
+      assert.equal(body.steering.turn, 0, 'aiming does not steer the hull')
       assert.ok(turret.quaternion.equals(restingTurret))
       const front = turret.localToWorld(new THREE.Vector3(-.155, .47, 2))
       const inside = turret.localToWorld(new THREE.Vector3(-.155, .47, .4))
@@ -211,13 +224,12 @@ test('the Renault and Hotchkiss use painted armor states and live tracks in the 
       assert.ok(view.muzzleFlash.mesh.position.distanceTo(muzzle.getWorldPosition(new THREE.Vector3())) < 1e-5)
       body.update(.4)
       view.update(0, 0)
-      body.act('Podigni cev')
-      stage.controllers[0].update(.5)
-      assert.ok(Math.abs(tip().y - (atRest.y + Math.sin(Math.PI / 30) * .8164)) < 1e-5)
+      const [lower, upper] = gun.userData.elevation.map(THREE.MathUtils.degToRad)
+      hold('ArrowUp', 4)
+      assert.ok(Math.abs(tip().y - (atRest.y + Math.sin(upper) * .8164)) < 1e-5)
       assert.ok(turret.quaternion.equals(restingTurret))
-      body.act('Spusti cev')
-      stage.controllers[0].update(.5)
-      assert.ok(Math.abs(tip().y - (atRest.y - Math.sin(Math.PI / 30) * .8164)) < 1e-5)
+      hold('ArrowDown', 4)
+      assert.ok(Math.abs(tip().y - (atRest.y + Math.sin(lower) * .8164)) < 1e-5)
     }
     const part = view.mesh.getObjectByName(hotchkiss ? 'track-left' : 'GUN_FT17P_LP')
     const material = hotchkiss ? part.material : part.material[0]
@@ -253,7 +265,7 @@ test('the Renault and Hotchkiss use painted armor states and live tracks in the 
     assert.equal(armorCondition.value, 0)
     assert.ok(body.states.includes('wreck'))
     body.setState('move')
-    stage.controllers[0].update()
+    stage.controllers[0].update(.07)
     body.update(.07)
     view.update(.07, .07)
     assert.notEqual(track.offset.x, 0)

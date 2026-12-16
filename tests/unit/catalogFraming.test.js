@@ -146,9 +146,12 @@ test('the stage counts the triangles a block is drawn with: its visible meshes, 
   const box = new BoxGeometry()
   const hidden = new Mesh(box)
   hidden.visible = false
-  const mesh = new Group().add(new Mesh(box), new InstancedMesh(box, undefined, 3), hidden)
+  const source = new Mesh(box)
+  source.material.visible = false
+  source.add(new Mesh(box)) // an instanced wheel's attachment still draws, although its source material is hidden
+  const mesh = new Group().add(new Mesh(box), new InstancedMesh(box, undefined, 3), hidden, source)
   const stage = { children: [], meshOf: Stage3D.prototype.meshOf }
-  assert.equal(Stage3D.prototype.trianglesOf.call(stage, { mesh }), 12 * 4)
+  assert.equal(Stage3D.prototype.trianglesOf.call(stage, { mesh }), 12 * 5)
 })
 
 test('vehicles share one frame, so a smaller one shows smaller', async() => {

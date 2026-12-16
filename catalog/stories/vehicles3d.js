@@ -1,6 +1,7 @@
 import Stage3D from '../Stage3D.js'
 import { outOfWar } from '../outOfWar.js'
 import turretKeys, { turretsOf } from '../turretKeys.js'
+import tankPlayerControls from '../tankPlayerControls.js'
 import { requestModels } from '/core3d/assets/models.js'
 import makeCharacter from '/core3d/actor/characters/makeCharacter.js'
 import * as pool from '/core3d/actor/derived/ww2Vehicles.js'
@@ -29,13 +30,16 @@ export const vehicles = catalogVehicles.map(([id, { name, kind, paint, model: ma
     stage.add(body, model)
     // seen without its pictures, it shows the paint of its army
     stage.paint = paint
-    stage.controllers.push({
-      update() {
-        body.steer({ ahead: body.state === 'move' ? 1 : 0 })
-      },
-    })
     const turrets = turretsOf(model.mesh)
-    if (turrets.length) stage.controllers.push(turretKeys(turrets))
+    if (subgroups[kind] === 'Tenkovi') tankPlayerControls(stage, body, turrets)
+    else {
+      stage.controllers.push({
+        update() {
+          body.steer({ ahead: body.state === 'move' ? 1 : 0 })
+        },
+      })
+      if (turrets.length) stage.controllers.push(turretKeys(turrets))
+    }
     return body
   },
 }))

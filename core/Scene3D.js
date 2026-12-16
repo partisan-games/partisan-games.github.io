@@ -170,6 +170,11 @@ export default class Scene3D extends Scene {
       () => window.removeEventListener('resize', this.handleResize),
       () => screen.orientation.removeEventListener('change', this.handleResize),
       () => this.disposeScene(),
+      // Three.js r180 uploads a geometry at most once per frame number, and counts the frame after the main pass but
+      // before the shadows: a shadow caster freed after the last frame already carries the next game's first frame,
+      // which would draw it with no vertices. A new number uploads the freed geometries again. Three.js counts the frame
+      // before the main pass since #35099 (r188dev): drop this line after an upgrade past it.
+      () => this.webglRenderer.info.render.frame++,
     ])
   }
 

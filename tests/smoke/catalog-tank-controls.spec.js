@@ -1,0 +1,90 @@
+import { expect, test } from '@playwright/test'
+
+// Observe the real catalogue bodies through both registration paths; no replacement controls or clocks.
+test.beforeEach(async({ page }) => {
+  await page.route('**/catalog/Stage3D.js', async route => {
+    const response = await route.fetch()
+    await route.fulfill({ response, body: (await response.text()).replace('meshOf(block) {',
+      'meshOf(block) {window.tankInspection = {stage: this, block};') })
+  })
+})
+
+const sample = page => page.evaluate(async() => {
+  const { stage, block } = window.tankInspection
+  const root = stage.meshOf(block), turret = root.getObjectByName('turret'), gun = root.getObjectByName('gun')
+  const { liftOf } = await import('/core3d/actor/derived/turretAim.js')
+  return { x: block.x, z: block.z, yaw: block.yaw, turret: turret.rotation.y, lift: gun ? liftOf(gun) : 0,
+    ahead: block.steering.ahead, turn: block.steering.turn, shots: block.shotsFired ?? 0, dead: block.dead }
+})
+
+async function hold(page, key) {
+  await page.keyboard.down(key)
+  try {
+    await page.waitForTimeout(450)
+  } finally {
+    await page.keyboard.up(key)
+  }
+}
+
+for (const slug of ['hotchkiss-h35', 'is-2-lowpoly', 'renault-ft'])
+  test(`${slug}: shared tank driving, aiming, firing and wreck controls`, async({ page }) => {
+    const errors = []
+    page.on('pageerror', error => errors.push(error.message))
+    await page.goto(`/pages/catalog.html#3d/tenkovi/${slug}`)
+    await page.waitForFunction(() => window.tankInspection?.stage.meshOf(window.tankInspection.block))
+    const idle = await sample(page)
+    await hold(page, 'ArrowLeft')
+    await hold(page, 'ArrowUp')
+    const aimed = await sample(page)
+    expect(aimed.turret).toBeGreaterThan(idle.turret)
+    expect([aimed.x, aimed.z, aimed.yaw]).toEqual([idle.x, idle.z, idle.yaw])
+    if (slug !== 'renault-ft') expect(aimed.lift).toBeGreaterThan(idle.lift)
+
+    await hold(page, 'KeyW')
+    await expect.poll(async() => (await sample(page)).ahead).toBe(0)
+    const driven = await sample(page)
+    expect(Math.hypot(driven.x - aimed.x, driven.z - aimed.z)).toBeGreaterThan(.02)
+    expect([driven.turret, driven.lift]).toEqual([aimed.turret, aimed.lift])
+    await hold(page, 'KeyA')
+    const turned = await sample(page)
+    expect(turned.yaw).toBeGreaterThan(driven.yaw)
+    expect([turned.turret, turned.lift]).toEqual([aimed.turret, aimed.lift])
+
+    await hold(page, 'Space')
+    await expect.poll(async() => (await sample(page)).shots).toBeGreaterThan(turned.shots)
+    await expect(page.locator('.button-container .game-btn')).toHaveCount(1)
+    const right = page.locator('.joystick button').nth(3)
+    const box = await right.boundingBox()
+    const beforeScreen = await sample(page)
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+    await page.mouse.down()
+    await page.waitForTimeout(300)
+    await page.mouse.up()
+    const afterScreen = await sample(page)
+    expect(afterScreen.turret).toBeLessThan(beforeScreen.turret)
+    expect(afterScreen.turn).toBe(0)
+    expect(afterScreen.ahead).toBe(0)
+
+    await page.locator('[data-state="wreck"]').click()
+    const wreck = await sample(page)
+    await hold(page, 'ArrowLeft')
+    await hold(page, 'KeyW')
+    await hold(page, 'Space')
+    expect(await sample(page)).toEqual(wreck)
+
+    await page.evaluate(() => {
+      window.previousTank = window.tankInspection.block
+    })
+    await page.locator('[data-again]').click()
+    await page.waitForFunction(() => window.tankInspection.block !== window.previousTank
+      && window.tankInspection.stage.meshOf(window.tankInspection.block))
+    await expect(page.locator('.joystick')).toHaveCount(1)
+    await expect(page.locator('.button-container .game-btn')).toHaveCount(1)
+    expect((await sample(page)).dead).toBe(false)
+    await page.locator('[data-again]').blur()
+    await hold(page, 'KeyW')
+    await expect.poll(async() => (await sample(page)).ahead).toBe(0)
+    await hold(page, 'Space')
+    await expect.poll(async() => (await sample(page)).shots).toBeGreaterThan(0)
+    expect(errors).toEqual([])
+  })

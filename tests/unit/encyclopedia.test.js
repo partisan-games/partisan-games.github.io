@@ -84,6 +84,21 @@ test('each weapon\'s characteristics show, through its transcript record, its gu
   for (const key of linked) if (key) assert.ok(weapons[key], key)
 })
 
+test('the arms page splits every infantry weapon into one section of its category, rifles, pistols, guns and bombs first (owner)', async() => {
+  const [{ default: weapons }, { default: infantry }] = await Promise.all([
+    import('/data/weaponStatistics.json', { with: { type: 'json' } }),
+    import('/data/theatre/infantryWeapons.json', { with: { type: 'json' } }),
+  ])
+  const root = { innerHTML: '' }
+  renderEncyclopedia(root, 'naoruzanje')
+  const sections = root.innerHTML.split('<h2 id="').slice(1).map(part => [part.slice(0, part.indexOf('"')), part.split('<tr><td>').length - 1])
+  assert.deepEqual(sections.slice(0, 5).map(([id]) => id), ['puske', 'pistolji', 'automati', 'mitraljezi', 'bombe'])
+  const types = new Set(infantry.map(({ type }) => type))
+  const transcribed = new Set(infantry.map(({ statistics }) => statistics))
+  const extra = Object.entries(weapons).filter(([key, { type }]) => !transcribed.has(key) && types.has(type)).length
+  assert.equal(sections.reduce((sum, [, rows]) => sum + rows, 0), infantry.filter(({ outOfWar }) => !outOfWar).length + extra)
+})
+
 test('the encyclopedia links only to 3D models in the catalogue, besides its tabs and contents', () => {
   const links = [...renderAll().matchAll(/href="([^"]*)"/g)].map(([, href]) => href)
   const allowed = href => href.startsWith('/pages/catalog.html#3d/') || href.startsWith('#') || /^\/pages\/[a-z]+\.html$/.test(href)

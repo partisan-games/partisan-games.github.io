@@ -1,15 +1,15 @@
 import weaponStatistics from '/data/weaponStatistics.json' with { type: 'json' }
 import { murgeInfantry } from '/core/actor/uniforms.js'
-import { MathUtils } from 'three'
 import Stage3D from '../Stage3D.js'
-import turretKeys, { turretsOf } from '../turretKeys.js'
+import { turretsOf } from '../turretKeys.js'
+import tankPlayerControls from '../tankPlayerControls.js'
 import dressFighter from '/core3d/actor/characters/dressFighter.js'
 import { regular } from '/core3d/actor/derived/ww2/partisanLooks.js'
 import { figureOf, lookBook } from '/core3d/actor/looks/lookBook.js'
 import { germanGuns, ownFirst, partisanGuns, titoGuns } from '/core3d/actor/derived/ww2/weaponPackages.js'
 import { clipFor } from '/core3d/actor/characters/fall.js'
 import { italianWeapons } from '/core3d/actor/derived/ww2/italianLooks.js'
-import { poseSurrender, surrenderArms } from '/core3d/actor/characters/surrenderPose.js'
+import { poseSurrender, surrenderArms, surrenderWeight } from '/core3d/actor/characters/surrenderPose.js'
 import { loadedModel, requestModels } from '/core3d/assets/models.js'
 import optimizeGeometry from '/core3d/assets/optimizeGeometry.js'
 import makeCharacter, { makeCharacterBody } from '/core3d/actor/characters/makeCharacter.js'
@@ -214,7 +214,7 @@ async function createInfantry(stage, block, look, { weapon, bomb, worn = [], sur
     return body
   }
   const arms = surrenderArms(model.mesh)
-  let surrendered = false
+  let surrendered = false, raised = 0
   const act = body.act.bind(body)
   Object.defineProperty(body, 'acts', { value: [...body.acts, 'surrender'] })
   body.act = action => {
@@ -227,7 +227,11 @@ async function createInfantry(stage, block, look, { weapon, bomb, worn = [], sur
     setLook(next)
     if (surrendered) infantry.unarm()
   }
-  stage.add({ update: () => surrendered && poseSurrender(model.mesh, model.mesh, arms) })
+  stage.add({ update: dt => {
+    if (!surrendered) return
+    raised += dt
+    poseSurrender(model.mesh, model.mesh, arms, surrenderWeight(raised))
+  } })
   stage.setLook(look)
   return body
 }
@@ -769,42 +773,18 @@ const withGunTuning = story => story.tuning?.includes(gunTuning) || !story.weapo
   ? story : { ...story, tuning: [...story.tuning ?? [], gunTuning] }
 export const ww2 = ww2Stories.map(withGunTuning).map(withBareHands)
 
-/** Preview the Hotchkiss barrel above and below its level position. */
-function barrelControls(body, gun) {
-  const positions = { 'Spusti cev': MathUtils.degToRad(6), 'Podigni cev': MathUtils.degToRad(-6) }
-  const act = body.act.bind(body)
-  let target = gun.rotation.x
-  Object.defineProperty(body, 'acts', { value: [...body.acts, ...Object.keys(positions)] })
-  body.act = action => {
-    if (!Object.hasOwn(positions, action)) return act(action)
-    if (body.alive) target = positions[action]
-  }
-  return dt => {
-    if (body.dead) return
-    const step = MathUtils.degToRad(30) * dt
-    gun.rotation.x += MathUtils.clamp(target - gun.rotation.x, -step, step)
-  }
-}
-
-function tankStory(id, name, module, { aimBarrel = false, physical } = {}) {
+function tankStory(id, name, module, { physical } = {}) {
   const story = characterStory(id, name, module)
   return {
     ...story, catalogGroup: ['Vozila'], subgroup: 'Tenkovi',
-    async create(stage) {
-      await requestModels(module.models)
-      const { body, model } = makeCharacter(module.description, { wreckState: true })
+    ...module.looks && { looks: module.looks },
+    async create(stage, _way, look) {
+      const description = look?.model ? { ...module.description, model: look.model } : module.description
+      await requestModels(look?.model ? [look.model] : module.models)
+      const { body, model } = makeCharacter(description, { wreckState: true })
       body.physical = physical
-      const turnBarrel = aimBarrel ? barrelControls(body, model.mesh.getObjectByName('gun')) : null
       stage.add(body, model)
-      stage.controllers.push({
-        update(dt = 0) {
-          body.steer({ ahead: body.state === 'move' ? 1 : 0 })
-          turnBarrel?.(dt)
-        },
-      })
-      // a turret of its own turns and its gun rises by the standard keys, as the pool's tanks
-      const turrets = aimBarrel ? [] : turretsOf(model.mesh)
-      if (turrets.length) stage.controllers.push(turretKeys(turrets))
+      tankPlayerControls(stage, body, turretsOf(model.mesh))
       return body
     },
   }
@@ -812,5 +792,5 @@ function tankStory(id, name, module, { aimBarrel = false, physical } = {}) {
 
 export const vehicles = [
   tankStory('tenk-3d', 'Renault FT', tankModule, { physical: modelStatistics['renault-ft'] }),
-  tankStory('hotchkiss-h35-3d', 'Hotchkiss H35', hotchkissModule, { aimBarrel: true, physical: modelStatistics['hotchkiss-h35'] }),
+  tankStory('hotchkiss-h35-3d', 'Hotchkiss H35', hotchkissModule, { physical: modelStatistics['hotchkiss-h35'] }),
 ]

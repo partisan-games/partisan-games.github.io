@@ -46,6 +46,66 @@ test('a plane shot down bursts where it hits the ground, its wreck burns as it m
   assert.equal(model.scorch.parent, null)
 })
 
+test('every 3D plane set to wreck lies at once on the ground, dead and still, and stays there', async() => {
+  const { default: Interceptor } = await import('/core/gameplay/bodies/aircraft/Interceptor.js')
+  const { default: Transport } = await import('/core/gameplay/bodies/aircraft/Transport.js')
+  const groundAt = () => 5
+  const planes = [new Warplane({ clock: new GameClock(), groundAt, restPitch: .2 }),
+    new Interceptor({ target: { x: 100, y: 0, z: 0, alive: true }, clock: new GameClock(), groundAt, restPitch: .2 }),
+    new Transport({ y: 20, groundAt })]
+  for (const plane of planes) {
+    const { x, z } = plane
+    plane.setState('wreck')
+    for (let i = 0; i < 30; i++) plane.update(1 / 30)
+    assert.equal(plane.state, 'wreck', plane.constructor.name)
+    assert.ok(plane.dead, plane.constructor.name)
+    assert.ok(!plane.airborne, plane.constructor.name)
+    assert.equal(plane.y, 5 + plane.restHeight, plane.constructor.name)
+    assert.deepEqual([plane.x, plane.z, plane.pitch], [x, z, plane.restPitch ?? 0], plane.constructor.name)
+  }
+})
+
+test('a cold wreck keeps its scorch but has no blast, fire, smoke or turning propeller, even shot down first', async t => {
+  createPageElements()
+  const scene = new THREE.Scene()
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(200, 200).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial())
+  scene.add(ground)
+  const { impactAt } = worldQueries([ground])
+  await import('/core3d/Particles.js')
+  const made = () => {
+    const body = new Warplane({ clock: new GameClock(), size: { length: 9, height: 3, width: 10 }, y: 30 })
+    const model = new WarplaneModel(body, { mesh: new THREE.Group(), impactAt, propeller: new THREE.Group() })
+    scene.add(model.mesh)
+    model.audioScene = { emit: t.mock.fn() }
+    t.mock.method(model.crashSound, 'play', () => {})
+    return { body, model }
+  }
+  const cold = made()
+  while (!cold.model.Fire) await new Promise(setImmediate)
+  cold.body.takeHit(1)
+  cold.body.setState('wreck')
+  const turned = cold.model.propellers[0].quaternion.clone()
+  for (let i = 0; i < 3; i++) cold.model.update(1 / 30, 0)
+  assert.equal(cold.model.audioScene.emit.mock.callCount(), 0, 'no blast')
+  assert.equal(cold.model.crashSound.play.mock.callCount(), 0)
+  assert.ok(!cold.model.fire, 'no fire')
+  assert.ok(!cold.model.smoke, 'no smoke')
+  assert.equal(cold.model.scorch?.parent, ground, 'the ground keeps its scorch')
+  assert.ok(cold.model.propellers[0].quaternion.equals(turned), 'its propeller stands still')
+
+  const burning = made()
+  while (!burning.model.Fire) await new Promise(setImmediate)
+  burning.body.setState('dead')
+  burning.body.y = 0
+  burning.model.update(1 / 30, 0)
+  burning.model.update(1 / 30, 0)
+  const fire = burning.model.fire.mesh, smoke = burning.model.smoke.mesh
+  burning.body.setState('wreck')
+  burning.model.update(1 / 30, 0)
+  assert.equal(fire.parent, null, 'its fire goes out')
+  assert.equal(smoke.parent, null, 'and its smoke')
+})
+
 test('a plane that comes down before its particles have loaded still burns once they have', async() => {
   createPageElements()
   const scene = new THREE.Scene()

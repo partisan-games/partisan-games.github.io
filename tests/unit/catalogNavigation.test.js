@@ -320,7 +320,7 @@ test('search opens matching paths, cleared closes them again, and selection open
   assert.equal(root.querySelector('p').hidden, false)
 })
 
-test('the lowpoly and enemy filters leave only measured models that pass, by the limit the owner sets', async() => {
+test('the lowpoly and game-ready filters leave only measured models that pass, by the limit and the choice the owner sets', async() => {
   const { default: readiness } = await import('/data/modelReadiness.json', { with: { type: 'json' } })
   const root = document.createElement('nav')
   createCatalog(root, kinds)
@@ -328,7 +328,9 @@ test('the lowpoly and enemy filters leave only measured models that pass, by the
   assert.equal(filters.hidden, true, 'the filters wait behind the icon in the search field')
   root.querySelector('.catalog-search button').click()
   assert.equal(filters.hidden, false)
-  const [lowpoly, limit, enemy] = [...filters.querySelectorAll('input')]
+  const [lowpoly, limit] = [...filters.querySelectorAll('input')]
+  const choices = [...filters.querySelectorAll('input[type="radio"]')]
+  assert.deepEqual(choices.map(radio => radio.checked), [false, false, true], 'all models, ready or not, are the start')
   assert.equal(Number(limit.value), readiness.lowpolyLimit)
   const shownFiles = () => [...root.querySelectorAll('a')].filter(link => !link.hidden).map(link => {
     const { story } = findStory(kinds, link.getAttribute('href').slice(1))
@@ -346,13 +348,18 @@ test('the lowpoly and enemy filters leave only measured models that pass, by the
   assert.equal(lowpoly.checked, true, 'setting the limit turns the filter on')
   assert.ok(under3000 > 0 && shownUnder(1000) < under3000)
   lowpoly.checked = false
-  enemy.checked = true
-  enemy.dispatchEvent(new Event('change'))
-  const ready = shownFiles()
-  assert.ok(ready.length > 0 && ready.every(files => files.some(file => file.enemyReady)))
-  enemy.checked = false
-  enemy.dispatchEvent(new Event('change'))
-  assert.equal(shownFiles().length, all)
+  const shownWhen = value => {
+    const radio = choices.find(choice => choice.value === value)
+    radio.checked = true
+    for (const choice of choices) if (choice !== radio) choice.checked = false
+    radio.dispatchEvent(new Event('change'))
+    return shownFiles()
+  }
+  const gameReady = shownWhen('ready')
+  assert.ok(gameReady.length > 0 && gameReady.every(files => files.some(file => file.enemyReady)))
+  const unready = shownWhen('unready')
+  assert.ok(unready.length > 0 && unready.every(files => files.some(file => !file.enemyReady)))
+  assert.equal(shownWhen('').length, all)
 })
 
 test('3D soldiers, machines on the ground and planes each share one frame, so they compare; 2D ones keep their scale, and the rest are too unlike', () => {

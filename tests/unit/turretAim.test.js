@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises'
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { createPageElements } from './helpers/dom.js'
-import turretAim, { gunSpeed, liftOf, turretSpeed } from '/core3d/actor/derived/turretAim.js'
+import turretAim, { gunSpeed, liftOf, setTurn, turretSpeed } from '/core3d/actor/derived/turretAim.js'
 
 register('./setup/ammo-node.js', import.meta.url)
 before(createPageElements)
@@ -107,4 +107,16 @@ test('a vehicle that fires turns its turret to its shooter\'s target, and stays 
   const toTarget = new THREE.Vector3(30, 1.5, 0).sub(tank.turret.getWorldPosition(new THREE.Vector3())).normalize()
   assert.ok(barrel(tank).dot(toTarget) > .99, 'the barrel points at it')
   assert.equal(aimsAtTarget(new THREE.Group(), shooter), null, 'a model with no turret is left alone')
+})
+
+test('a casemate mount turns only within its traverse, from where it stands in the model, and still knows how far off it is', () => {
+  const tank = tankOf(-.8)
+  tank.turret.rotation.y = .4
+  tank.turret.userData.traverse = [-10, 15]
+  const point = new THREE.Vector3(-30, 1.5, 0).applyAxisAngle(new THREE.Vector3(0, 1, 0), .4)
+  for (let step = 0; step < 60; step++) tank.aim.aimAt(point, .1)
+  assert.ok(Math.abs(tank.turret.rotation.y - (.4 + THREE.MathUtils.degToRad(15))) < 1e-9, 'stops at the arc')
+  assert.ok(Math.abs(tank.aim.offBy(point).turn) > 1, 'the point is still well off the barrel')
+  setTurn(tank.turret, -5)
+  assert.ok(Math.abs(tank.turret.rotation.y - (.4 - THREE.MathUtils.degToRad(10))) < 1e-9, 'the other side of the arc')
 })

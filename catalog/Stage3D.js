@@ -266,7 +266,7 @@ export default class Stage3D extends Scene3D {
   trianglesOf(block) {
     let triangles = 0
     this.meshOf(block)?.traverseVisible(part => {
-      if (!part.isMesh) return
+      if (!part.isMesh || part.material.visible === false) return
       const { index, attributes: { position } } = part.geometry
       triangles += Math.floor((index ?? position).count / 3) * (part.count ?? 1)
     })

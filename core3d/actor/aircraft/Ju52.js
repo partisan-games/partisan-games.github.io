@@ -1,7 +1,8 @@
 import { loadedModel } from '/core3d/assets/models.js'
-import { Group, Vector3 } from 'three'
+import { Group, Matrix4, Vector3 } from 'three'
 import { Smoke } from '/core3d/Particles.js'
 import { engineRunning } from '/core/gameplay/bodies/aircraft/planeStates.js'
+import wreckPaint from './wreckPaint.js'
 
 export const ju52Model = {
   file: 'aircraft/ju52/model.glb',
@@ -35,6 +36,8 @@ export default class Ju52 {
       pivot.attach(blade)
       this.propellers.push(pivot)
     }
+    // its nose is +x: a quarter turn brings it to the art's -z
+    this.wreckLook = wreckPaint(this.mesh, new Matrix4().makeRotationY(Math.PI / 2))
     this.place()
   }
 
@@ -49,6 +52,18 @@ export default class Ju52 {
     this.place()
     if (engineRunning(body))
       this.propellers.forEach(pivot => pivot.rotateX(-30 * dt))
+    const cold = body.state === 'wreck'
+    if (cold !== this.wreckShown) {
+      this.wreckShown = cold
+      if (cold) this.wreckLook.show()
+      else this.wreckLook.hide()
+    }
+    // a cold wreck, its `wreck` state, does not smoke, and is drawn torn and sooted
+    if (cold) {
+      this.smoke?.mesh.removeFromParent()
+      this.smoke = null
+      return
+    }
     if ((body.hitsTaken || body.dead) && !this.smoke) {
       this.smoke = new Smoke({ num: 120, size: .65 })
       this.smoke.mesh.rotation.set(0, 0, -Math.PI / 2)
@@ -56,5 +71,9 @@ export default class Ju52 {
       this.mesh.add(this.smoke.mesh)
     }
     this.smoke?.update(dt, t, { min: -8, max: 0, rotateY: 0 })
+  }
+
+  end() {
+    this.wreckLook.dispose()
   }
 }

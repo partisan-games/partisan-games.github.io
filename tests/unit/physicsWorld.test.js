@@ -66,6 +66,12 @@ test('a driven vehicle\'s mesh moves on every frame, between the fixed steps, as
 })
 
 test('the Kraljevo Hotchkiss scrolls individual tracks after each physics step', async t => {
+  // The accepted paint uses external map overrides, loaded through TextureLoader rather than GLTFLoader.
+  t.mock.method(THREE.TextureLoader.prototype, 'load', (_url, onLoad) => {
+    const texture = new THREE.Texture({ width: 32, height: 64 })
+    if (onLoad) queueMicrotask(() => onLoad(texture))
+    return texture
+  })
   t.mock.method(THREE.ImageBitmapLoader.prototype, 'load', (_url, onLoad) => {
     queueMicrotask(() => onLoad({ width: 32, height: 64 }))
     return {}

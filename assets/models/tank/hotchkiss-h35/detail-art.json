@@ -1,0 +1,54 @@
+{
+  "generator": "image_gen.imagegen",
+  "source": "detail-source.webp",
+  "prompt": "detail-prompt.txt",
+  "uvGuide": "uv-guide.png",
+  "panelOrder": [
+    "body",
+    "running-gear",
+    "turret"
+  ],
+  "palette": "64 colors per map, sampled from used UV islands; no dithering",
+  "preserved": "texture preparation preserves GLB, positions, normals, UVs, node hierarchy, AO, tracks and separate markings",
+  "identity": "existing German-service Dunkelgrau; no new insignia, tactical number or unit attribution",
+  "historicalReference": "../../../../docs/references/ww2-yu/oznake-tenkova/README.md",
+  "sourceAssembly": "second generator pass hull panel; first pass running gear and turret panels, same pixel registration",
+  "cost": {
+    "triangles": 4912,
+    "modelDraws": 8,
+    "textureAddedGeometry": 0,
+    "textureAddedDraws": 0,
+    "newAlbedoBytes": 187172,
+    "texturePreparationModifiesGlb": false,
+    "newMapsSharedByAllCopiesOfThisLook": true
+  },
+  "outputs": {
+    "body": {
+      "file": "detail-body.webp",
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 82966,
+      "sha256": "a7f1b5f1943552e2d3b2ef1aaefaae3d6b80b4bb425899a2be33c3fca5f5359c"
+    },
+    "running-gear": {
+      "file": "detail-running-gear.webp",
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 61856,
+      "sha256": "c582df9039a41c2f453776ca80ab0df51fe15960c839237c9a5e66c059669c3e"
+    },
+    "turret": {
+      "file": "detail-turret.webp",
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 42350,
+      "sha256": "217997bbfe07d0334f7b9639c2c018523edb6488237182cf105a7d3c33f240fa"
+    }
+  }
+}

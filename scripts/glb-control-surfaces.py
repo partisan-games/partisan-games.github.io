@@ -130,7 +130,7 @@ SURFACES = {
     # straight line through the corners of its tip station, cuts only the faces near the root. The travel is an estimate
     # (a scan of a technical order names 25 degrees of rudder each way, 30 up and 20 down of elevator and 32 up and
     # 20 down of aileron without the aircraft being legible).
-    'assets/models/aircraft/north-american-b-25-mitchell/model.glb': [
+    'assets/models/aircraft/north-american-b-25-mitchell/light.glb': [
         {'name': 'elevator', 'forward': (-1, 0, 0),
          'hinge': ((6.78, -4), (6.78, 4)),
          'boxes': [{'x': (6.6, 7.7), 'y': (.45, 2.7), 'z': (.1, .4)}, {'x': (6.6, 7.7), 'y': (-2.95, -.65), 'z': (.1, .4)}],
@@ -162,7 +162,7 @@ SURFACES = {
     # (its horn balances at the tips stay), the rudder's the fin's edge at y 5310 (its horn balance at the top stays), the
     # ailerons' the line along the outer wing's trailing edge between its panel lines at 5.74 and 8.116 m out. The wing,
     # tailplane and fin are few large triangles, which the cuts split. Travel: estimates as the B-24's, no source found.
-    'assets/models/aircraft/bristol-beaufighter/model.glb': [
+    'assets/models/aircraft/bristol-beaufighter/light.glb': [
         {'name': 'elevator', 'forward': (0, -1, 0), 'unit': 1000,
          'hinge': ((-1, 4800), (1, 4800)),
          'boxes': [{'x': (150, 2830), 'y': (4800, None), 'z': (2850, 3250)}, {'x': (-2830, -150), 'y': (4800, None), 'z': (2850, 3250)}],
